@@ -1,6 +1,6 @@
 {
   "$schema": "block-qa/v1",
-  "label": "prf:knot-volumes-verification",
+  "label": "rem:knot-volumes-verification",
   "kind": "proof",
   "paths": {
     "ts": "folio/quantum-observable-universe/observations/knot-volumes-verification.ts",

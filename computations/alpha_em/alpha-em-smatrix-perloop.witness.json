@@ -49,7 +49,7 @@
   "durationMs": 3,
   "computation": "alpha-em-smatrix-perloop",
   "scriptFile": "alpha_em_smatrix_perloop_probe.py",
-  "scriptHash": "de8667a283e0",
+  "scriptHash": "8e6a8b0d3a90",
   "scriptCommitSha": "37e3a33bc6eb6f3b817a7fedacf29968f1610ac8",
   "precisionMetadata": {
     "compute_dps": 70,

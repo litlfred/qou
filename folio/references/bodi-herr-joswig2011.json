@@ -1,0 +1,43 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bodi-herr-joswig2011",
+  "library": {
+    "docId": "arxiv-1012.4941v2",
+    "dir": "library/arxiv-1012.4941v2",
+    "pdf": "library/arxiv-1012.4941v2/1012.4941v2.pdf",
+    "stage": "candidates",
+    "pages": 21,
+    "sections": 12,
+    "arxiv": "1012.4941v2"
+  },
+  "type": "article-journal",
+  "title": "Algorithms for Highly Symmetric Linear and Integer Programs",
+  "author": [
+    {
+      "family": "Bödi",
+      "given": "Richard"
+    },
+    {
+      "family": "Herr",
+      "given": "Katrin"
+    },
+    {
+      "family": "Joswig",
+      "given": "Michael"
+    }
+  ],
+  "container-title": "Mathematical Programming",
+  "volume": "137",
+  "issue": "1-2",
+  "page": "65-90",
+  "issued": {
+    "date-parts": [
+      [
+        2011
+      ]
+    ]
+  },
+  "DOI": "10.1007/s10107-011-0487-6",
+  "URL": "https://doi.org/10.1007/s10107-011-0487-6",
+  "note": "arXiv:1012.4941 [math.OC]. Crossref-verified DOI 10.1007/s10107-011-0487-6. Held at library/arxiv-1012.4941v2/. Rated supporting in the bean qou-jl8h library relevance triage (symmetry reduction for LP/ILP; relevant to the operator-selection LP)."
+}

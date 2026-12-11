@@ -628,11 +628,10 @@ def toricSpecMap {E M : ℕ} {R : Type*} [CommRing R]
 private lemma finset_prod_zpow_sum {ι G : Type*} [CommGroup G]
     (s : Finset ι) (u : G) (f : ι → ℤ) :
     (∏ i ∈ s, u ^ f i) = u ^ (∑ i ∈ s, f i) := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => simp
-  | @insert a s ha ih =>
-      rw [Finset.prod_insert ha, Finset.sum_insert ha, zpow_add, ih]
+  | cons a s ha ih =>
+      rw [Finset.prod_cons, Finset.sum_cons, zpow_add, ih]
 
 private lemma toric_unit_monomial_eq {E M : ℕ} {R : Type*} [CommRing R]
     (A_chem : Matrix (Fin E) (Fin M) ℤ) (t : Fin E → Rˣ) (ν : Fin M → ℕ) :

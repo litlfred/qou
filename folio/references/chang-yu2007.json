@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "chang-yu2007",
+  "type": "article-journal",
+  "title": "Determination of algebraic relations among special zeta values in positive characteristic",
+  "author": [
+    {
+      "family": "Chang",
+      "given": "Chieh-Yu"
+    },
+    {
+      "family": "Yu",
+      "given": "Jing"
+    }
+  ],
+  "container-title": "Advances in Mathematics",
+  "volume": "216",
+  "page": "321-345",
+  "issued": {
+    "date-parts": [
+      [
+        2007
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/math/0609347",
+  "note": "Algebraic relations among Carlitz zeta values and the Carlitz period."
+}

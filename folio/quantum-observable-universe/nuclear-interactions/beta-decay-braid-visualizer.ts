@@ -15,14 +15,16 @@ export default simulator({
     "skein-relation",
     "interactive",
   ],
-  uses: ["def:categorical-neutron"],
+  uses: ["def:categorical-neutron", "def:transfer-matrix-operator"],
   html: "simulators/beta_decay_braid.html",
   defaultView: {
     name: "default",
     title: "Neutron $\\beta^-$ decay braid insertion",
     params: {
-      nucleus: "neutron",
-      mode: "braid",
+      q: 1.11,
+      view: "full",
+      decay: "-",
+      labels: true,
     },
   },
 });

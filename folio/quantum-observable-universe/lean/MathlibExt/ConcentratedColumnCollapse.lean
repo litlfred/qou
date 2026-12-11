@@ -1,7 +1,7 @@
 import MathlibExt.SpectralCollapseCriteria
 
 /-!
-# QOU.Mathlib.ConcentratedColumnCollapse — the collapse the mass formula actually uses
+# ConcentratedColumnCollapse — the collapse the mass formula actually uses
 
 Bean `qou-fngs`.  `QOU/Mathlib/SpectralCollapseCriteria.lean` proves that bounded
 support forces collapse, and `legacyOfPaged` turns a collapsing `PagedSS` into the
@@ -62,11 +62,11 @@ takes the real page family rather than `PUnit`.
 -- Ref: [leitner2026] quantum-observable-universe/mass-theory
 -/
 
-namespace QOU.Mathlib.ConcentratedColumnCollapse
+namespace ConcentratedColumnCollapse
 
-open QOU.Mathlib.SpectralSequence
-open QOU.Mathlib.PagedSpectralSequence
-open QOU.Mathlib.SpectralCollapseCriteria
+open SpectralSequence
+open PagedSpectralSequence
+open SpectralCollapseCriteria
 
 universe u
 
@@ -173,4 +173,4 @@ theorem nonempty_pagedSS_concentrated :
   simp only [incoming, LinearMap.comp_zero, LinearMap.range_zero,
     Submodule.comap_bot, Submodule.ker_subtype]
 
-end QOU.Mathlib.ConcentratedColumnCollapse
+end ConcentratedColumnCollapse

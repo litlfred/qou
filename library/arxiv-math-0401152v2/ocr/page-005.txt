@@ -1,0 +1,49 @@
+Conjecture 2.3. Tout espace homogène SNK est un espace 3-symétrique naturellement
+réductif muni de sa structure presque complexe canonique.
+
+Désormais M = G/H désigne un espace homogène réductif simplement connexe de
+dimension 6. On cherche à quelles conditions il admet une structure presque hermitienne
+NK. Or
+
+Proposition 2.4. Soit M = G/H un espace homogène riemannien de dimension 6,
+non isométrique à la sphère standard S$. S'il admet une structure presque complexe
+NK, elle est unique et invariante pour l’action du groupe G.
+
+Démonstration. L’exposé ci-dessous suit le livre [2], surtout les section 5.2 et 5.3.
+
+En dimension 6, les variétés NK ont sont caractérisées par l’existence d’un spineur de
+Killing : si on note ZM le fibré des spineurs complexes, il existe 4 € F(ZM), 8 € R\{0}
+tel que
+
+Vxw = pXw
+
+en notant encore V la connexion induite sur l'(Z) par la connexion de Levi-Civita.
+Quant au point, il désigne la multiplication de Clifford. Comme on est en dimension
+paire on peut scinder ~ en une part négative € UM et une part positive yt € U+M
+suivant la décomposition en sous-espaces irréductibles de la représentation de Spin(6).
+Alors
+
+Vxdt = BX
+Vxd = BX
+si bien que le conjugué de w, 7 = y+ — #7 est encore un spineur de Killing :
+Vxb = -5X%
+
+De plus 6 et —{5 sont les seules valeurs possibles car il faut que la courbure scalaire
+vaille s = 46?n(n — 1), où n = 6 est la dimension de M. On définit alors la structure
+presque complexe J associée à 4 par
+
+(7) TXayt Lf ix pt
+
+après avoir vérifié que l’ensemble {X.t|X € T;,M} est un sous-espace complexe de
+UM en tout point æ € M. A présent si M n’est pas la sphère Sf, l’ensemble des
+spineurs de Killing pour la valeur 6 est de dimension 1 (proposition 1, p126) et la
+structure presque complexe associée est NK. Inversement si on se donne une structure
+presque complexe NK, J sur M, il existe un spineur de Killing tel qu’elle en soit la
+structure presque complexe associée (voir [9]). On en déduit qu'il y a une seule structure
+presque complexe NK sur M. De plus on peut définir une action du groupe d’isométrie
+sur les spineurs. Pour un espace homogène, les spineurs de Killing sont invariants et par
+conséquent J aussi, par (À. =
+
+Ainsi, tout espace homogène riemannien de dimension 6 hormis la sphère S5, muni
+; ;
+d’une structure presque complexe NK est un espace homogène presque hermitien.

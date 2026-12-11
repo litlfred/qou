@@ -461,7 +461,8 @@ def main() -> int:
     for name, val in ok.items():
         wb.add_assertion(name, computed=1 if val else 0, expected=1, tolerance=0,
                          source="GGM 2012.00062 / 2007.10190; m015 index")
-    wb.save()
+    wb.save({"q0Anchor": "independent",
+            "q0AnchorReason": "formal q-series (3d index Laurent coefficients); no substrate q0 is read"})
     print(f" assertions: {sum(ok.values())}/{len(ok)} passed")
     return 0 if allp else 1
 

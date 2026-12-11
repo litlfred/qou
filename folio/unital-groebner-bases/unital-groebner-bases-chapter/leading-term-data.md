@@ -1,14 +1,30 @@
-Let $B$ be a [monomial basis](#def:monomial-basis) well-ordered by $<$.
-For $f \in A$, write $f$ uniquely as
+Assume that $\mathcal{B}$ is well ordered by $<$. Let $f \in A$, then we may
+write $f$ uniquely as the finite sum:
 
 $$
-  f = c_1 b_1 + c_2 b_2 + \cdots + c_n b_n,
-  \qquad c_i \in R^* := R \setminus \{0\},\;
-  b_i \in B,\;
-  b_1 > b_2 > \cdots > b_n.
+f = c_1 b_1 + c_2 b_2 + \cdots + c_n b_n \quad \text{for } c_i \in R^{\ast} := R \setminus \{0\} \text{ and } b_i \in \mathcal{B}.
 $$
 
-Then define:
-- the **leading monomial** $\mathrm{LM}(f) := b_1$,
-- the **leading coefficient** $\mathrm{LC}(f) := c_1$,
-- the **leading term** $\mathrm{LT}(f) := \mathrm{LC}(f)\,\mathrm{LM}(f)$.
+such that $b_1 > b_2 > \cdots > b_n$. Then the *leading (or head) monomial of
+$f$ with respect to $\mathcal{B}$ and $<$* is defined as:
+
+$$
+\LM(f) := \LM_{<}(f) := b_1
+$$
+
+i.e. the largest basis element appearing. The *leading (or head) coefficient of
+$f$ with respect to $\mathcal{B}$ and $<$* is defined as:
+
+$$
+\LC(f) := \LC_{<}(f) := c_1
+$$
+
+while the *leading (or head) term of $f$ with respect to $\mathcal{B}$ and $<$*
+is defined as:
+
+$$
+\LT(f) := \LT_{<}(f) := \LC(f)\LM(f)
+$$
+
+*Editorial note.* The source writes the sum as
+"$c_1 b_1 + c_2 b_2 \cdots + c_n b_n$"; the missing $+$ is written.

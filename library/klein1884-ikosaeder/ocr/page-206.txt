@@ -1,0 +1,60 @@
+1, 3. Theorie der Hauptgleichungen. 197
+
+(48) N = (AA + A) + u, (— AT + 74,22,9)*)
+Es gilt jetzt, die Grössen Z,, m,, n, auf Grund der hiermit ge-
+gebenen Formeln (41)—(48) rational durch «a, ß, 7, V darzustellen.
+
+$ 7. Substitutionen der A, u; invariante Formen.
+Wir müssen jetzt die Umänderungen kennen lernen, welche die
+Ay, Ag, fu, Us bei den Vertauschungen der y erfahren. An sich sind
+diese Umänderungen allerdings nicht völlig bestimmt. Denn von den
+vier Grössen A, w ist eine, auch wenn wir den absoluten Werthen der
+Y%, Rechnung tragen, überzühlig. Wir fanden oben, dass bei den ge-
+raden Vertauschungen der %,, die wir mit S und 7’ bezeichneten,
+
+a die ebenso benannten Ikosaedersubstitutionen erfährt, während
+2
+
+Pr Substitutionen erleidet, die sich aus diesen durch Verwandlung
+2
+
+1,
+
+von & in &? ergeben. Wir bemerkten ferner, dass m aus 4 durch
+2 2
+die eyclische Vertauschung (Y,, Y5, 44, Y) hervorgeht und dass eine Wie-
+
+derholung dieser Operation aus Pr das — A entstehen lässt. Auf
+2 1
+
+Grund dieser Sätze werden wir jetzt für A,, Ag, U, U, homogene lineare
+Substitutionen von der Determinante Eins derart definiren, dass rück-
+wärts aus ihnen vermöge (40) die geeigneten Permutationen der y, folgen.
+
+Zu dem Zwecke setzen wir zunächst, unter Benutzung der homo-
+genen Ikosaedersubstitutionen von der Determinante Eins:
+
+(49) Sy, y—ih; WE, ir = hi
+Vllt
+V4=-(@—-9), +E- N;
+
+(50) T:
+
+WW -e- Nm tem
+
+v5 le Nm — (® — &),
+wobei die Formeln für die # aus denjenigen für die A wieder hervor-
+gehen, indem man & durch # ersetzt**). Bringen wir diese Substi-
+
+u ») Bei "Verification der für M,, N, mitgetheilten Ausdrücke wolle man be-
+achten, dass die Determinante
+
+om, 2M,
+7 Om,
+on 0N
+ET"
+
+einfach gleich H (A,, 4,) ist.
+1) Hierbei ändert, was man nicht übersehen darf, V =-ı:+.t—*— e®
+
+sein Vorzeichen.

@@ -33,31 +33,31 @@ open QOU.MathlibExt
 variable {K : Type*} [Field K]
 
 /-- `[2]_q = 1 + q` (sorry-free). -/
-theorem qInt_two (q : K) : qInt q 2 = 1 + q := by
-  simp [qInt, Finset.sum_range_succ]
+theorem qInt_two (q : K) : qIntGeo q 2 = 1 + q := by
+  simp [qIntGeo, Finset.sum_range_succ]
 
 /-- `[2]_q! = 1 + q` (sorry-free). -/
 theorem qFactorial_two (q : K) : qFactorial q 2 = 1 + q := by
-  simp [qFactorial, Finset.prod_range_succ, qInt, Finset.sum_range_succ]
+  simp [qFactorial, Finset.prod_range_succ, qIntGeo, Finset.sum_range_succ]
 
 /-- **The `H_2` discriminant = `[2]_q²` (sorry-free).**  The discriminant
     of `X² - (q-1)X - q` is `(q-1)² + 4q = (q+1)²`, which is exactly the
     square of the quantum integer `[2]_q = 1 + q`. -/
 theorem h2_disc_eq_qInt_two_sq (q : K) :
-    (q - 1) ^ 2 + 4 * q = qInt q 2 ^ 2 := by
+    (q - 1) ^ 2 + 4 * q = qIntGeo q 2 ^ 2 := by
   rw [qInt_two]; ring
 
 /-- **`H_2` Gram-determinant criterion (sorry-free).**  The Gram
     determinant `det = (q+1)² = [2]_q²` is nonzero iff `[2]_q! ≠ 0` iff
     `q ≠ -1` — the `n = 2` instance of Wenzl's semisimplicity criterion. -/
 theorem h2_gram_det_ne_zero_iff (q : K) :
-    qInt q 2 ^ 2 ≠ 0 ↔ qFactorial q 2 ≠ 0 := by
+    qIntGeo q 2 ^ 2 ≠ 0 ↔ qFactorial q 2 ≠ 0 := by
   rw [qInt_two, qFactorial_two, pow_ne_zero_iff (by norm_num : 2 ≠ 0)]
 
 /-- The criterion in bare-parameter form: `H_2(q)` is semisimple iff
     `q ≠ -1` (sorry-free). -/
 theorem h2_gram_det_ne_zero_iff_q_ne_neg_one (q : K) :
-    qInt q 2 ^ 2 ≠ 0 ↔ q ≠ -1 := by
+    qIntGeo q 2 ^ 2 ≠ 0 ↔ q ≠ -1 := by
   rw [qInt_two, pow_ne_zero_iff (by norm_num : 2 ≠ 0), ne_eq, ne_eq,
     not_iff_not]
   constructor
@@ -78,7 +78,7 @@ open Matrix in
     `2×2` determinant: `det = 2(q²+1) - (q-1)² = (q+1)² = [2]_q²`.  This is
     the actual regular-trace Gram determinant — the `n = 2` case of
     `det(Gram) = [n]_q!` (up to a unit) — now at the matrix level. -/
-theorem h2GramMatrix_det (q : K) : (h2GramMatrix q).det = qInt q 2 ^ 2 := by
+theorem h2GramMatrix_det (q : K) : (h2GramMatrix q).det = qIntGeo q 2 ^ 2 := by
   rw [h2GramMatrix, Matrix.det_fin_two_of, qInt_two]; ring
 
 /-- **`H_2` semisimple ⟺ nonzero Gram determinant ⟺ `[2]_q! ≠ 0`

@@ -1,0 +1,43 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "blatt-reiter-schikorra2015",
+  "library": {
+    "docId": "arxiv-1202.5426v2",
+    "dir": "library/arxiv-1202.5426v2",
+    "pdf": "library/arxiv-1202.5426v2/1202.5426v2.pdf",
+    "stage": "candidates",
+    "pages": 49,
+    "sections": 5,
+    "arxiv": "1202.5426v2"
+  },
+  "type": "article-journal",
+  "title": "Hard analysis meets critical knots (Stationary points of the Moebius energy are smooth)",
+  "author": [
+    {
+      "family": "Blatt",
+      "given": "Simon"
+    },
+    {
+      "family": "Reiter",
+      "given": "Philipp"
+    },
+    {
+      "family": "Schikorra",
+      "given": "Armin"
+    }
+  ],
+  "container-title": "Transactions of the American Mathematical Society",
+  "volume": "368",
+  "issue": "9",
+  "page": "6391-6438",
+  "issued": {
+    "date-parts": [
+      [
+        2015
+      ]
+    ]
+  },
+  "DOI": "10.1090/tran/6603",
+  "URL": "https://doi.org/10.1090/tran/6603",
+  "note": "arXiv:1202.5426 [math.AP]. Crossref-verified DOI 10.1090/tran/6603. Held at library/arxiv-1202.5426v2/. Rated supporting in the bean qou-jl8h library relevance triage (stationary points of Mobius energy are smooth)."
+}

@@ -30,6 +30,7 @@ And the gap on the mass-formula side:
 Everything here is over a generic field (§7c). No numerical value enters.
 -/
 import QOU.Nuclear.E0WeightCandidates
+import QOU.Core.QStep
 
 namespace QOU.Observations.ElectronUnitSplit
 
@@ -38,8 +39,7 @@ open QOU.QBeta.WeightSpaceMarkov QOU.QBeta.E0WeightCandidates
 variable {R : Type*} [Field R]
 
 /-- `ℏ_q = 1 − q⁻¹`. -/
-def hbar (q : R) : R := 1 - q⁻¹
-
+def hbarQ (q : R) : R := QStep.stepBwd q⁻¹
 /-- **The electron word has trace zero in the `(2,1)` block.** -/
 theorem electron_21_trace_zero (q : R) (hq : q ≠ 0) :
     (r21a q * r21b q * r21a q).trace = 0 := by
@@ -71,15 +71,15 @@ theorem y3_bar (q : R) : y3 q⁻¹ = y3 q := by
 /-- **The order-two part of `y₍₃₎` is `ℏ_q² · q²(q+1)²/(2(q²+1)²)`.** -/
 theorem y3_quantum_part_eq (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (h2 : (2 : R) ≠ 0) :
     (q - q⁻¹) ^ 2 / (2 * (q + q⁻¹) ^ 2) =
-      hbar q ^ 2 * (q ^ 2 * (q + 1) ^ 2 / (2 * (q ^ 2 + 1) ^ 2)) := by
+      hbarQ q ^ 2 * (q ^ 2 * (q + 1) ^ 2 / (2 * (q ^ 2 + 1) ^ 2)) := by
   have hs : q + q⁻¹ ≠ 0 := by
     intro h; apply hq2; field_simp at h; linear_combination h
-  unfold hbar
+  unfold hbarQ
   field_simp
   ring
 
-theorem hbar_ne_zero (q : R) (hq1 : q ≠ 1) : hbar q ≠ 0 := by
-  unfold hbar
+theorem hbar_ne_zero (q : R) (hq1 : q ≠ 1) : hbarQ q ≠ 0 := by
+  unfold hbarQ
   intro h
   apply hq1
   have : q⁻¹ = 1 := by linear_combination -h
@@ -88,8 +88,8 @@ theorem hbar_ne_zero (q : R) (hq1 : q ≠ 1) : hbar q ≠ 0 := by
 /-- **The unit ratio, exactly:** `τ_e/ℏ_q² = q³/(2ℏ_q²) + q⁵(q+1)²/(2(q²+1)²)`. -/
 theorem unit_ratio_split (q : R) (hq : q ≠ 0) (hq1 : q ≠ 1) (hq2 : q ^ 2 + 1 ≠ 0)
     (h2 : (2 : R) ≠ 0) :
-    tauD3 q (q ^ 3) (r21a q * r21b q * r21a q) / hbar q ^ 2 =
-      q ^ 3 / (2 * hbar q ^ 2) + q ^ 5 * (q + 1) ^ 2 / (2 * (q ^ 2 + 1) ^ 2) := by
+    tauD3 q (q ^ 3) (r21a q * r21b q * r21a q) / hbarQ q ^ 2 =
+      q ^ 3 / (2 * hbarQ q ^ 2) + q ^ 5 * (q + 1) ^ 2 / (2 * (q ^ 2 + 1) ^ 2) := by
   have hh := hbar_ne_zero q hq1
   rw [tau_electron_eq_framing_mul_y3 q hq, y3_split q hq hq2 h2,
     y3_quantum_part_eq q hq hq2 h2]

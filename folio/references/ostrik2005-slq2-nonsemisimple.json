@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ostrik2005-slq2-nonsemisimple",
+  "type": "article",
+  "title": "Module categories over representations of SL_q(2) in the non-semisimple case",
+  "author": [
+    {
+      "family": "Ostrik",
+      "given": "Victor"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2005
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/math/0509530",
+  "note": "Referenced source (text withheld, fair use): library/ostrik2005-slq2-nonsemisimple/. Uploaded copy: 0509530v2.pdf. ACCESS: licence unverified (publisher/arXiv, not fetched; container proxy blocks arxiv.org). PDF held in private litlfred/qou-private uploads only; no full text in public qou. Light ingest: citation only (owner 2026-12-04)."
+}

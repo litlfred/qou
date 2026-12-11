@@ -54,7 +54,7 @@ remainders across QOU knot invariants:
      (and at `d₀ = 1`, `∀ r : ℚ, ¬ S.InAllStages r`).
 
 -- Ref: [zagier2010] Zagier, Quantum Modular Forms, Clay Math. Proc. 11 (2010) 659-675
--- Ref: [dimofte-garoufalidis-2013] Dimofte & Garoufalidis, Geom. Topol. 17 (2013) 1253-1315
+-- Ref: [dimofte-garoufalidis-2013] Dimofte & Garoufalidis, Geom. Topol. 17 (2013) 1253-1315, §§1.2–1.3, Defns. 1.1–1.2, Thms. 1.3–1.4
 -- Ref: [garoufalidis2018] Garoufalidis, Quantum knot invariants, Res. Math. Sci. 5 (2018) 11 (OEIS A301732/A301733)
 -- Ref: [bettin-drappeau2019] Bettin & Drappeau, Math. Ann. 382 (2022) 1631-1679
 -- Ref: [garoufalidis-zagier2023] Garoufalidis & Zagier, Res. Math. Sci. 10 (2023)
@@ -405,14 +405,15 @@ theorem odd_saddle_cumulant_zero_of_even {F : PowerSeries ℚ}
   linarith
 
 /-- **Conjugate-Saddle Decomposition (`amphichiral_conjugate_saddle_split`):**
-For any single-saddle expansion `Φ : PowerSeries ℚ` and its amphichiral conjugate
-`Φ_bar = reflectSeries Φ` (`ħ ↦ -ħ`), odd coefficients cancel in `Φ + Φ_bar` while even
-coefficients cancel in `Φ - Φ_bar`. -/
-theorem amphichiral_conjugate_saddle_split (Φ : PowerSeries ℚ) (m : ℕ) :
-    PowerSeries.coeff (R := ℚ) (2 * m + 1) (Φ + reflectSeries Φ) = 0 ∧
-      PowerSeries.coeff (R := ℚ) (2 * m) (Φ - reflectSeries Φ) = 0 := by
-  have hodd : (-1 : ℚ) ^ (2 * m + 1) = -1 := by rw [pow_succ, pow_mul]; norm_num
-  have hev : (-1 : ℚ) ^ (2 * m) = 1 := by rw [pow_mul]; norm_num
+Over any commutative ring `R`, for any single-saddle expansion `Φ : PowerSeries R` and its
+amphichiral conjugate `Φ_bar = reflectSeries Φ` (`ħ ↦ -ħ`), odd coefficients cancel in
+`Φ + Φ_bar` while even coefficients cancel in `Φ - Φ_bar`. -/
+theorem amphichiral_conjugate_saddle_split {R : Type*} [CommRing R] (Φ : PowerSeries R)
+    (m : ℕ) :
+    PowerSeries.coeff (R := R) (2 * m + 1) (Φ + reflectSeries Φ) = 0 ∧
+      PowerSeries.coeff (R := R) (2 * m) (Φ - reflectSeries Φ) = 0 := by
+  have hodd : (-1 : R) ^ (2 * m + 1) = -1 := by rw [pow_succ, pow_mul]; simp
+  have hev : (-1 : R) ^ (2 * m) = 1 := by rw [pow_mul]; simp
   refine ⟨?_, ?_⟩
   · rw [map_add, coeff_reflectSeries, hodd]
     ring
@@ -789,6 +790,57 @@ theorem no_rat_point_of_not_admits_deg_one (S : StagedCut) {pSeq qSeq : ℕ → 
   rw [hid, abs_mul, abs_of_nonneg hL0]
 
 end GenericMultiKnotCuts
+
+/-! ## Bundled statement of `thm:all-orders-saddle-and-knot-cut-separation` -/
+
+/-- **`thm:all-orders-saddle-and-knot-cut-separation`, parts 1–3.**
+1. Every all-orders Poincaré jet gives a one-loop saddle equivalence, which with a sublinear
+   `|ℓ_N|` gives the crude bracket `[V, V]`; `(V, c₀)` and every `ω_k` (`k ≥ 1`) are unique.
+2. Over any commutative ring, the reflection `ħ ↦ -ħ` splits conjugate-saddle sums into even and odd sub-towers; the
+   `4₁` coefficients `ω̂₁, …, ω̂₈ ∈ ℚ[√3]` obey Galois parity and `288 ω̂₁² = 121 ω̂₂`.
+3. A strict slope gap `V⁺(K₁) < V⁻(K₂)` forbids every unit-rate morphism `K₁ → K₂`, and the
+   five canonical cuts `3₁, 4₁, 5₂, 5²₁, B₃` admit no morphism `Kᵢ → Kⱼ` for `i < j` and are
+   pairwise non-isomorphic. -/
+theorem all_orders_saddle_and_knot_cut_separation :
+    -- Part 1: the hierarchy and constructive uniqueness over `ℚ`
+    (∀ (L : ℕ → ℚ) (V p : ℚ) (logSeq : ℕ → ℚ) (c₀ : ℚ) (ω : ℕ → ℚ),
+      PoincareAllOrdersJet L V p logSeq c₀ ω →
+        SaddleAsymptoticEquiv L V p logSeq c₀ ∧
+        (IsSublinearRat (fun N => |logSeq N|) → CrudeLogGrowth L V V)) ∧
+    (∀ (L : ℕ → ℚ) (V₁ V₂ p : ℚ) (logSeq : ℕ → ℚ) (c₁ c₂ : ℚ),
+      SaddleAsymptoticEquiv L V₁ p logSeq c₁ → SaddleAsymptoticEquiv L V₂ p logSeq c₂ →
+        V₁ = V₂ ∧ c₁ = c₂) ∧
+    (∀ (L : ℕ → ℚ) (V p : ℚ) (logSeq : ℕ → ℚ) (c₀ : ℚ) (ω₁ ω₂ : ℕ → ℚ),
+      PoincareAllOrdersJet L V p logSeq c₀ ω₁ → PoincareAllOrdersJet L V p logSeq c₀ ω₂ →
+        ∀ k : ℕ, 1 ≤ k → ω₁ k = ω₂ k) ∧
+    -- Part 2: reflection split over any commutative ring; Galois parity of the `4₁` tower
+    (∀ (R : Type) [CommRing R] (Φ : PowerSeries R) (m : ℕ),
+      PowerSeries.coeff (R := R) (2 * m + 1) (Φ + reflectSeries Φ) = 0 ∧
+        PowerSeries.coeff (R := R) (2 * m) (Φ - reflectSeries Φ) = 0) ∧
+    ((∀ m ∈ ([1, 2, 3, 4] : List ℕ),
+      (omega41Quad (2 * m)).irrat = 0 ∧ 0 < (omega41Quad (2 * m)).rat ∧
+        QuadThree.conj (omega41Quad (2 * m)) = omega41Quad (2 * m)) ∧
+    (∀ m ∈ ([0, 1, 2, 3] : List ℕ),
+      (omega41Quad (2 * m + 1)).rat = 0 ∧ 0 < (omega41Quad (2 * m + 1)).irrat ∧
+        QuadThree.conj (omega41Quad (2 * m + 1)) = QuadThree.neg (omega41Quad (2 * m + 1)))) ∧
+    QuadThree.smul 288 (QuadThree.mul (omega41Quad 1) (omega41Quad 1)) =
+      QuadThree.smul 121 (omega41Quad 2) ∧
+    -- Part 3: slope-gap obstruction and pairwise five-knot separation
+    (∀ K₁ K₂ : GenericKnotStagedCut, K₁.volHi < K₂.volLo → ¬ Nonempty (UnitRateHom K₁ K₂)) ∧
+    (∀ i j : Fin 5, i < j →
+      ¬ Nonempty (UnitRateHom (canonicalFiveKnots i) (canonicalFiveKnots j))) ∧
+    (∀ i j : Fin 5, i ≠ j →
+      ¬ Nonempty (UnitRateIso (canonicalFiveKnots i) (canonicalFiveKnots j))) :=
+  ⟨fun _ _ _ _ _ _ h => ⟨h.toSaddleAsymptoticEquiv,
+      fun hlog => h.toSaddleAsymptoticEquiv.toCrudeLogGrowth hlog⟩,
+    fun _ _ _ _ _ _ _ h₁ h₂ => h₁.unique_slope_and_const h₂,
+    fun _ _ _ _ _ _ _ h₁ h₂ => h₁.unique_jet_coeffs h₂,
+    fun _ _ Φ m => amphichiral_conjugate_saddle_split Φ m,
+    omega41Quad_galois_parity,
+    omega41Quad_k1_sq_rel_k2,
+    fun _ _ hgap ⟨f⟩ => no_bounded_hom_of_strict_slope_gap hgap f,
+    five_canonical_knots_pairwise_nonisomorphic.1,
+    five_canonical_knots_pairwise_nonisomorphic.2⟩
 
 end AllOrdersSaddleAndGenericKnotCuts
 end QOU.Core

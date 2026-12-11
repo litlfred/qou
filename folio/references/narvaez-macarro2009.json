@@ -1,0 +1,38 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "narvaez-macarro2009",
+  "library": {
+    "docId": "arxiv-0903.0246v1",
+    "dir": "library/arxiv-0903.0246v1",
+    "pdf": "library/arxiv-0903.0246v1/0903.0246v1.pdf",
+    "stage": "candidates",
+    "pages": 30,
+    "sections": 11,
+    "arxiv": "0903.0246v1"
+  },
+  "type": "article-journal",
+  "title": "Hasse–Schmidt derivations, divided powers and differential smoothness",
+  "author": [
+    {
+      "family": "Narváez Macarro",
+      "given": "Luis"
+    }
+  ],
+  "container-title": "Annales de l'Institut Fourier",
+  "volume": "59",
+  "issue": "7",
+  "page": "2979-3014",
+  "issued": {
+    "date-parts": [
+      [
+        2009
+      ]
+    ]
+  },
+  "DOI": "10.5802/aif.2513",
+  "URL": "https://arxiv.org/abs/0903.0246",
+  "_comment": [
+    "Primary-source verification (qou-nq4h): arXiv record for Narvaez Macarro (2009) is arXiv:0903.0246v1 (also OA at Centre Mersenne https://aif.centre-mersenne.org/item/10.5802/aif.2513.pdf; not 0909.2470, which is Fermi GRB 090902B)."
+  ],
+  "note": "PDF library/arxiv-0903.0246v1/ — arXiv:0903.0246v1 (also OA at Centre Mersenne DOI 10.5802/aif.2513). Connects Hasse–Schmidt derivations (ring endomorphisms A -> A[[t]] replacing exp(tD)), divided-power structures on rings of differential operators, and differential smoothness over arbitrary base rings (Pillar 4, bean qou-oaex)."
+}

@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/prop-centered-hecke-variance-positive",
@@ -27,7 +26,7 @@
     "wenzl-positivity",
     "established"
   ],
-  "leanRef": "qou:QOU.Observations.centered_hecke_variance_positive.centeredVariance_pos",
+  "leanRef": "qou:QOU.Observations.centered_hecke_variance_positive",
   "text": "centered-hecke-variance-positive.md",
   "provenance": "authored"
 }

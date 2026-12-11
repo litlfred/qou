@@ -1,0 +1,35 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "hitchin2000",
+  "library": {
+    "docId": "arxiv-math-0010054v1",
+    "dir": "library/arxiv-math-0010054v1",
+    "pdf": "library/arxiv-math-0010054v1/arxiv-math-0010054v1.pdf",
+    "stage": "candidates",
+    "pages": 38,
+    "sections": 28,
+    "arxiv": "math/0010054v1"
+  },
+  "type": "article-journal",
+  "title": "The geometry of three-forms in six and seven dimensions",
+  "author": [
+    {
+      "family": "Hitchin",
+      "given": "Nigel"
+    }
+  ],
+  "container-title": "Journal of Differential Geometry",
+  "volume": "55",
+  "issue": "3",
+  "page": "547-576",
+  "issued": {
+    "date-parts": [
+      [
+        2000
+      ]
+    ]
+  },
+  "DOI": "10.4310/jdg/1090341263",
+  "URL": "https://arxiv.org/abs/math/0010054",
+  "note": "PDF library/arxiv-math-0010054v1/ — arXiv:math/0010054v1 [math.DG]; journal metadata verified via CrossRef (DOI 10.4310/jdg/1090341263)."
+}

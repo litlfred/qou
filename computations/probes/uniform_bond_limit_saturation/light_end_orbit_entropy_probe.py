@@ -30,6 +30,7 @@ is 0.759 quanta (comparison only), so no single bond word gives 2H at q = 1.
 Scope (a). Nothing fitted; AME only in comparison columns. Decays are not re-scored: no derived binding
 comes out of this.
 """
+import json
 import sys
 from itertools import product
 from pathlib import Path
@@ -52,7 +53,10 @@ except ImportError:  # pragma: no cover
 
 mp.mp.dps = 50
 q = mp.mpf(Q_50_DIGIT_STR)
-E0 = mp.mpf("4.2274833556")
+# E0 read from the dashboard witness that carries it at full precision, not
+# typed to 11 digits (witness_value_copy_audit).
+with open(COMP / "per-observable-100x-status.witness.json", encoding="utf-8") as _fh:
+    E0 = mp.mpf(json.load(_fh)["data"]["qbeta_ruled_base"]["E0_MeV"])
 LT1 = mp.mpf("-0.0014388708415464")  # ln tr(x) per nucleon, from uniform_bond_limit_saturation witness
 AME = {2: AME_B_DEUTERON_MEV_VALIDATION, 3: AME_B_TRITIUM_MEV_VALIDATION}  # comparison only
 # junction-only uniform limit at q0, power average to L = 1024, produced by junction_uniform_limit_q0.py

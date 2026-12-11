@@ -1,72 +1,52 @@
 import { chapter, section } from "../../schema/builders";
 
 /**
- * Chapter 1: Unital Gröbner Bases
+ * §2 Unital Gröbner Bases of Leitner & Pawloski, arXiv:math/0409565v2
+ * (pp. 2–9), one block per item in the paper's order and with its numbering:
+ * the standing hypothesis, Definition 3 (3.1–3.6), the remark on the division
+ * algorithm, Definition 4, the division algorithm, Definition 5 (5.1–5.3) and
+ * the remark after it, Lemma 6 and its proof, the proof of Theorem 2,
+ * Proposition 7, Theorem 8 and Corollary 9 with their proofs.
  *
- * Definitions, division algorithm, the main decomposition theorem, and — from
- * the original single-chapter draft this directory also carries — Buchberger's
- * theorem over R and PBW as a corollary.
- *
- * The 2004 import laid down three chapter directories but wired only this one,
- * which is a self-complete monolith. Wiring all three (owner ruling, bean
- * `qou-3yel`) brings in a parallel treatment of several blocks; those live in
- * this directory and are now listed beside the block each one restates. The
- * overlap is real and left visible on purpose — deciding which treatment the
- * paper keeps is an editorial call, not a manifest repair.
+ * Restored 2026-11-28 (owner ruling "Restore to paper, move extras"). The two
+ * parallel generations of blocks and the third chapter were retired; the
+ * jet-stratified block moved to quantum-observable-universe.
  */
 export default chapter({
-  title: "Unital Gröbner--Shirshov Bases over Arbitrary Commutative Ground Rings",
+  title: "Unital Gröbner Bases",
   label: "chap:ugb",
   sections: [
     section({
-      title: "Introduction",
-      label: "sec:ugb-introduction",
+      title: "Unital Gröbner Bases",
+      label: "sec:ugb-unital-groebner-bases",
+      lead: true,
       blocks: [
-        "introduction",
-        "motivating-examples",
-      ],
-    }),
-
-    section({
-      title: "Monomials, orderings, and admissible systems",
-      label: "sec:ugb-definitions",
-      blocks: [
+        "ugb-standing-hypothesis",
+        // Definition 3
+        "monomial",
         "monomial-basis",
         "leading-term-data",
-        // Second-generation counterpart, placed beside the block it restates.
-        "leading-terms",
+        "monomial-ordering",
         "admissible-system",
+        "divisibility",
+        "division-algorithm-remark",
+        // Definition 4 and the division algorithm
         "remainder-module",
-        "remainder-modules",
-      ],
-    }),
-
-    section({
-      title: "Division algorithm and Gröbner--Shirshov bases",
-      label: "sec:ugb-division",
-      blocks: [
         "division-algorithm",
+        // Definition 5
         "groebner-basis",
         "unital",
-        // Required by ch0 `thm:ugb-main` and by all three ch2 blocks.
-        "unital-groebner-basis",
         "s-polynomial",
-      ],
-    }),
-
-    section({
-      title: "Main results",
-      label: "sec:ugb-main-results",
-      blocks: [
+        "unital-remark",
+        // Lemma 6, then the proof of Theorem 2
         "generator-choice-lemma",
         "generator-choice-lemma-proof",
-        "lemma-generator-choice",
-        "main-theorem",
-        "main-theorem-proof",
-        // Proves `thm:ugb-main`, stated in the introduction chapter.
+        "erratum-ugb-lemma6-lean",
         "ugb-main-theorem-proof",
+        // Proposition 7, Theorem 8, Corollary 9
         "s-polynomial-decomposition",
         "s-polynomial-decomposition-proof",
+        "erratum-ugb-prop7-lean",
         "buchberger",
         "buchberger-proof",
         "pbw-corollary",

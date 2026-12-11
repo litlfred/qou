@@ -5,7 +5,7 @@ export default conjecture({
   title:
     "Joint mass-tower confinement SDP at $q_0$ with GB-filtration + jet-order tracking",
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.BraidKnot.JointTowerSdp",
+    ref: "qou:QOU.BraidKnot.JointTowerSdp",
     validation: "not_checked",
   },
   uses: ["conj:atom-knot-mass-derivation"],
@@ -26,6 +26,11 @@ export default conjecture({
     status: "verified",
   },
   authorNotes: [
+    {
+      kind: "note",
+      date: "2026-11-28",
+      body: "Conjecture audit M2 (docs/audits/2026-11-28-conjecture-audit-M2.md): verdict NOT-A-CONJECTURE. A design specification for an SDP optimisation; the Lean carries only data well-formedness.",
+    },
     {
       kind: "caveat",
       date: "2026-11-20",

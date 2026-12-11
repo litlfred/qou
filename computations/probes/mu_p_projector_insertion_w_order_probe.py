@@ -135,7 +135,10 @@ def main() -> int:
     coeffs = {k: taylor(v, 3) for k, v in obs.items()}
     z_w = to_w(Z)
     den_w = sp.Poly(sp.fraction(sp.together(z_w))[0], w)
-    roots = mp.polyroots([mp.mpf(int(c)) for c in den_w.all_coeffs()], maxsteps=200, extraprec=200)
+    import sys as _sx; from pathlib import Path as _Px  # noqa: E401
+    _sx.path.insert(0, str(_Px(__file__).resolve().parents[1]))
+    from exact_algebraic import all_roots_mp  # exact: Z-poly + CRootOf cut (qou-sdx8)
+    roots = all_roots_mp([int(c) for c in den_w.all_coeffs()], multiplicity=True)
     w_star_exact = 2 * sp.cos(sp.pi / 10) - 2
     w_star_is_root = sp.simplify(den_w.as_expr().subs(w, w_star_exact)) == 0
 

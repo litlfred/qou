@@ -1,0 +1,38 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "boden-shimoda2023",
+  "library": {
+    "docId": "amc-2730",
+    "dir": "library/amc-2730",
+    "pdf": "library/amc-2730/amc_2730.pdf",
+    "stage": "candidates",
+    "pages": 27,
+    "sections": 9
+  },
+  "type": "article-journal",
+  "title": "Braid representatives minimizing the number of simple walks",
+  "author": [
+    {
+      "family": "Boden",
+      "given": "Hans U."
+    },
+    {
+      "family": "Shimoda",
+      "given": "Matthew"
+    }
+  ],
+  "container-title": "Ars Mathematica Contemporanea",
+  "volume": "23",
+  "issue": "1",
+  "page": "P1.10",
+  "issued": {
+    "date-parts": [
+      [
+        2023
+      ]
+    ]
+  },
+  "DOI": "10.26493/1855-3974.2730.6ac",
+  "URL": "https://doi.org/10.26493/1855-3974.2730.6ac",
+  "note": "Verified DOI 10.26493/1855-3974.2730.6ac. Held at library/amc-2730/. Rated supporting in bean qou-xjfp non-arXiv library triage (walk models on braids for the colored Jones polynomial)."
+}

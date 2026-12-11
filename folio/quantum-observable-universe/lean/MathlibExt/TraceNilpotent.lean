@@ -30,7 +30,7 @@ Jacobson ideal (`Ring.jacobson` / `TwoSidedIdeal`) and
 the noncommutative ideal API is the identified hard joint.
 -/
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open Algebra
 
@@ -70,4 +70,4 @@ theorem regTraceForm_eq_zero_of_mul_isNilpotent {x y : A}
     (hxy : IsNilpotent (x * y)) : regTraceForm K A x y = 0 :=
   trace_lmul_eq_zero_of_isNilpotent hxy
 
-end QOU.MathlibExt
+end MathlibExt

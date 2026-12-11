@@ -3,14 +3,14 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:q-beta-c-k-leading-bias-correction-identity",
   title:
-    "Leading-bias correction identity for joint-fit extraction of the $c_k$ ladder — $\\hat c_k - \\hat c_{k+1} \\cdot u_0 = c_k^{\\mathrm{alg}}$ when the extraction bias is $\\hat c_k = c_k^{\\mathrm{alg}} + c_{k+1}^{\\mathrm{alg}} \\cdot u_0$ (one-line ring)",
+    "Leading-bias correction identity for joint-fit extraction of the $c_k$ ladder — $\\hat c_k - \\hat c_{k+1} \\cdot u_0 = c_k^{\\mathrm{alg}} - c_{k+2}^{\\mathrm{alg}} \\cdot u_0^2$ under $\\hat c_j = c_j^{\\mathrm{alg}} + c_{j+1}^{\\mathrm{alg}} \\cdot u_0$",
   lean: {
-    ref: "qou:QOU.Nuclear.QBeta.CkLeadingBiasCorrection.bias_correction_recovers_alg",
-    validation: "not_checked",
+    ref: "qou:QOU.QBeta.CkLeadingBiasCorrection.bias_correction_recovers_alg",
+    validation: "leanok",
   },
   uses: [
     "prop:q-beta-c-2-eq-neg-one-structural",
-    "prop:q-beta-c-k-recursion-from-habiro-q-difference",
+    "conj:q-beta-c-k-recursion-from-habiro-q-difference",
   ],
   cites: ["jones1987"],
   computation: {

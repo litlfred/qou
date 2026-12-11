@@ -1,0 +1,57 @@
+and g has to be positive:
+(X,Y) 4 o( X,Y) =u(X, JY) > 0 (11)
+
+This is at the algebraic level. At the geometric level, Salamon and Chiossi
+have shown that the 1-jet of the SU(3)-structure (or the intrinsic torsion)
+is completely determined by the differentials of w, w, ¢. In particular, nearly
+Kahler manifolds are viewed, in this section, as SU (3)-manifolds satisfying a first
+order condition. Thus, they’re characterized by a differential system involving
+these three forms:
+
+{ yp = 3dw
+
+dp = -2pwAw (12)
+
+where pz € R. This differential system was first written by Reyes Carrion in
+
+As a consequence, looking for a nearly Kahler structure on a manifold is
+as same as looking for a pair of forms (w, 7) satisfying (8)-(L) together with
+[12) or, considering the particular form of (12! 2), for a 2-form w only, satisfying a
+highly non linear second order differential equation. We shall resolve this system
+on the space of invariant 2-forms of S® x S$°.
+
+We work with a class of co-frames (e1,€2,e3, fi, f2, f3), called cyclic co-
+frames, satisfying:
+(i) (e1, €2, €3, fi, fa, fg) is invariant for the action of SU(2) x SU(2) on itself.
+(ii) the 1-forms e; (resp. f;), i = 1,2,3 vanish on the tangent space of the first
+(resp. the second) factor.
+(iii) de; = ei41 A ei42 where the subscripts are viewed as elements of Z3. Simi-
+
+larly, dfi = fiti A fi+2-
+
+The group of isometries of the sphere $? ~ SU(2), equipped with its round
+biinvariant metric is SO(4), with isotropy subgroup SO(3). Moreover the
+isotropy representation lifts to the adjoint representation of SU(2) ~ Spin(3).
+We denote (u,1) ++ u.l the action of SO(3) on the dual su(2)* of the Lie algebra.
+Then, SO(3) x SO(3) acts transitively on the set of cyclic co-frames by
+
+(u, v).(e1, €2, e3, fi, fa, f3)  (u-e1, U-e2, U.e3, U-f'1, U- fo, U-f3) (13)
+
+In other words, two such co-frames are exchanged by a diffeomorphism of S* x S?
+and more precisely by an isometry of the canonical metric.
+Now, a generic invariant 2-form may be written in the form
+
+3
+
+3 3
+w= SO aieiys A €i42 +30 bifisa A fitn + cigei A fj (14)
+
+i=1 i=l ij=l
+
+Let A be the column vector of the a;, B the column vector of the b; and C the
+square matrix (¢,j)i,j=1,2,3- The latter is subject to the following transformation
+rule in a change of cyclic co-frame (13):
+
+C+ MCN, (15)
+
+10

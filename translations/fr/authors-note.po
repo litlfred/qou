@@ -60,8 +60,8 @@ msgid "Conditional"
 msgstr "Conditionnel"
 
 #: folio/quantum-observable-universe/authors-note/authors-note-contributions.md:1
-msgid "Corrections and contributions are welcome through the repository. To keep reports checkable, an issue must carry a Lean counterexample, a failing Python test, or a citation that names a theorem or equation and a page; the policy is set out in the repository's contributing guide. A contributor whose pull request is merged into the paper's source is listed among its authors."
-msgstr "Les corrections et contributions sont les bienvenues par l'intermédiaire du dépôt. Afin que les signalements restent vérifiables, un ticket doit comporter un contre-exemple en Lean, un test Python en échec, ou une citation désignant un théorème ou une équation ainsi qu'une page ; la politique correspondante est exposée dans le guide de contribution du dépôt. Tout contributeur dont la demande de fusion (pull request) est intégrée à la source de l'article figure parmi ses auteurs."
+msgid "Corrections and contributions are welcome through <a0>the repository</a0>. To keep reports checkable, an issue must carry a Lean counterexample, a failing Python test, or a citation that names a theorem or equation and a page; the policy is set out in the repository's <a1>contributing guide</a1>. A contributor whose pull request is merged into the paper's source is listed among its authors."
+msgstr "Les corrections et contributions sont les bienvenues par l'intermédiaire du <a0>dépôt</a0>. Afin que les signalements restent vérifiables, un ticket doit comporter un contre-exemple en Lean, un test Python en échec, ou une citation désignant un théorème ou une équation ainsi qu'une page ; la politique correspondante est exposée dans le <a1>guide de contribution</a1> du dépôt. Tout contributeur dont la demande de fusion (pull request) est intégrée à la source de l'article figure parmi ses auteurs."
 
 #: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:5
 msgid "Derived"
@@ -224,3 +224,28 @@ msgstr "Note des auteurs"
 #: folio/quantum-observable-universe/authors-note/authors-note-status.md:3
 msgid "Where the gaps are. The open problems are collected where they arise. The two main collections are the <a0>open problems of the mass theory</a0> and the <a1>open problems of the Standard Model appendix</a1>. Each chapter also marks its conjectures as conjectures, and a theorem that depends on one states that dependence in its first line."
 msgstr "Où se trouvent les lacunes. Les problèmes ouverts sont rassemblés là où ils se posent. Les deux principaux recueils sont les <a0>problèmes ouverts de la théorie des masses</a0> et les <a1>problèmes ouverts de l'annexe sur le Modèle standard</a1>. Chaque chapitre signale en outre ses conjectures comme telles, et tout théorème qui dépend de l'une d'elles énonce cette dépendance dès sa première ligne."
+
+#: folio/quantum-observable-universe/authors-note/authors-note.ts
+msgctxt "title"
+msgid "Status: a work in progress"
+msgstr "Statut : un travail en cours"
+
+#: folio/quantum-observable-universe/authors-note/authors-note.ts
+msgctxt "title"
+msgid "Verification and source"
+msgstr "Vérification et source"
+
+#: folio/quantum-observable-universe/authors-note/authors-note.ts
+msgctxt "title"
+msgid "Authoring method"
+msgstr "Méthode de rédaction"
+
+#: folio/quantum-observable-universe/authors-note/authors-note.ts
+msgctxt "title"
+msgid "Compute infrastructure"
+msgstr "Infrastructure de calcul"
+
+#: folio/quantum-observable-universe/authors-note/authors-note.ts
+msgctxt "title"
+msgid "Contributions and authorship"
+msgstr "Contributions et qualité d'auteur"

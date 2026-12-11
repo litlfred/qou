@@ -1,0 +1,31 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "koekoek-lesky-swarttouw2010",
+  "type": "book",
+  "title": "Hypergeometric Orthogonal Polynomials and Their $q$-Analogues",
+  "author": [
+    {
+      "family": "Koekoek",
+      "given": "Roelof"
+    },
+    {
+      "family": "Lesky",
+      "given": "Peter A."
+    },
+    {
+      "family": "Swarttouw",
+      "given": "René F."
+    }
+  ],
+  "publisher": "Springer",
+  "collection-title": "Springer Monographs in Mathematics",
+  "issued": {
+    "date-parts": [
+      [
+        2010
+      ]
+    ]
+  },
+  "DOI": "10.1007/978-3-642-05014-5",
+  "URL": "https://doi.org/10.1007/978-3-642-05014-5"
+}

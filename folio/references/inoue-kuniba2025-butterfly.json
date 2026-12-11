@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "inoue-kuniba2025-butterfly",
+  "type": "article",
+  "title": "Solutions of 3D reflection equation from quantum cluster algebra associated with symmetric butterfly quiver",
+  "author": [
+    {
+      "family": "Inoue",
+      "given": "Rei"
+    },
+    {
+      "family": "Kuniba",
+      "given": "Atsuo"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2025
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/2512.22004",
+  "note": "Referenced source (text withheld, fair use): library/inoue-kuniba2025-butterfly/. Uploaded copy: 2512.22004v1.pdf."
+}

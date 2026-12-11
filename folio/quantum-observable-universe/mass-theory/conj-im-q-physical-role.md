@@ -1,5 +1,5 @@
 *The :refterm[aether parameter]{#aether-parameter} $q$ admits a complex extension
-([prop:q-zero-complex-extension](q-zero-complex-extension.md)).
+([complex base-ring polymorphism of the pre-archimedean aether](q-zero-complex-extension.md)).
 The current QOU framework's observables (categorical masses
 $\mathfrak{m}_{q,\mathcal{K}} = |\mathrm{tr}_M|$ and per-braid
 mass tower) are real-valued and **insensitive to $\mathrm{Im}(q)$
@@ -37,13 +37,13 @@ $\mathrm{Im}(q)$ away. Since $\mathfrak{Q}_\beta$ is a measured Q-value it is
 real, and $\mathrm{Im}\,\mathfrak{Q}_\beta = 0$ is one real equation on
 $(\mathrm{Re}\,q, \mathrm{Im}\,q)$.
 
-| candidate | conclusion at $q_0$ | scope | carrier |
-|---|---|---|---|
-| (i) chirality | the identification $\text{chirality} = (q \mapsto \bar q)$ holds exactly on $\lvert q\rvert = 1$; the aether sits $18.83\,\%$ of $q_0$ away from it | (b) | `qou:QOU.QBeta.conj_eq_inv_iff_modulus_one` |
-| (ii) phase dual to CAL-2 | $\mathrm{Im}\,q = 0$ on the whole admissible set | (b) | `qou:QOU.QBeta.im_qbeta_zero_iff_e2` |
-| (iii) non-Hermitian | premise correct; **open**, but re-scoped — the framework *does* carry a categorical decay rate, and that rate is built entirely at real $q$ | (a) | `qou:QOU.QBeta.two_width_mechanisms_are_independent` |
+| candidate | conclusion at $q_0$ |
+|---|---|
+| (i) chirality | the identification $\text{chirality} = (q \mapsto \bar q)$ holds exactly on $\lvert q\rvert = 1$; the aether sits $18.83\,\%$ of $q_0$ away from it |
+| (ii) phase dual to CAL-2 | $\mathrm{Im}\,q = 0$ on the whole admissible set |
+| (iii) non-Hermitian | premise correct; **open**, but re-scoped — the framework *does* carry a categorical decay rate, and that rate is built entirely at real $q$ |
 
-For (i), the corpus's own chirality operation is the **bar involution**
+For (i), the framework's chirality operation is the **bar involution**
 $q \mapsto q^{-1}$ — the mirror knot, $J_{\bar K}(q) = J_K(q^{-1})$ — and
 $\bar q = q^{-1}$ exactly when $\lvert q\rvert = 1$. At $q_0$ the mirror is
 $q_0^{-1} \approx 0.9009182840$, a real number carrying no $\mathrm{Im}(q)$,
@@ -53,11 +53,11 @@ $P_{\mathrm{skew}}$ part of the bar decomposition.
 For (iii), a width obtained as $\mathfrak{D} = \hbar / \mathfrak{Q}$ with
 $\mathfrak{Q}$ real is a different mechanism from a width obtained as
 $-2\,\mathrm{Im}\,E$: on a real spectrum the second vanishes identically while
-the first does not. That much is arithmetic and is scope (a), not (b).
+the first does not. That distinction is purely arithmetic.
 
 What it does **not** establish is that the framework realises the first
 mechanism. CAL-2 is named the neutron $\beta$-sector bar-skew channel $P_{\mathrm{skew}}^{\beta}$,
-and the corpus relates it to the CAL-2 proxy by
+and the calibration relates it to the CAL-2 proxy by
 $\mathfrak{Q}_\beta = P_{\mathrm{skew}}^{\beta}$; but a width and a lifetime are
 reciprocal by definition, so if $P_{\mathrm{skew}}^{\beta}$ is the width then
 $P_{\mathrm{skew}}^{\beta}$ is the neutron lifetime, $878.4\;\mathrm{s}$, and not
@@ -73,8 +73,7 @@ while a width additionally requires the coupling and the phase-space integral.
 The framework reproduces the $Q$-value to $0.17\,\%$ — that result is untouched —
 and $\Gamma_n$ is a width the reciprocal mechanism demonstrably fails to produce.
 
-The coupling and the phase-space integral are, however, **supplied elsewhere in
-the corpus**. The rate formula
+The coupling and the phase-space integral are, however, **supplied independently**. The rate formula
 of [hadron half-life](../predicted-spectra/hadron-half-life.md) is
 
 $$
@@ -100,7 +99,7 @@ squared, $[2]_q = q + q^{-1}$, a trace ratio, and $Q^5$. The framework therefore
 produces a decay width with **no $\mathrm{Im}\,q$ anywhere** — the same posture
 the mass formula takes. What (iii) needs is not a width the framework lacks but
 a reason a width should require $\mathrm{Im}\,q$ when the framework's own does
-not. Scope (a): this says the corpus's construction needs no
+not: this shows that the framework's construction needs no
 $\mathrm{Im}\,q$, not that no construction does.
 
 What the rate formula genuinely lacks is its **scale**, not its shape. The
@@ -126,7 +125,7 @@ gives counterclockwise. The categorical mass formula is invariant
 under $q \mapsto \bar q$ (complex conjugation under modulus
 projection), consistent with mass being chirality-invariant.
 
-**Testable (fibre)**. Scope (b) at $q_0$, by the section above. The
+**Testable on the fibre** (excluded at $q_0$ by the modulus identity above). The
 surviving question is whether $\arg q$ is a chirality coordinate on the
 fibre, in the Kashaev regime $\lvert q\rvert = 1$ where $\bar q = q^{-1}$
 and the two candidate operations coincide. There the identification is
@@ -147,17 +146,17 @@ The framework's real-axis solution $q_0 \approx 1.10998$ is one
 point on this circle; Im(q) is the arc coordinate parametrizing
 the other admissible q values.
 
-**Testable (fibre)**. Scope (b) at $q_0$. This candidate
+**Testable on the fibre** (excluded at $q_0$). This candidate
 states its own closure condition — *"if only real solutions exist,
 candidate (ii) is closed"* — and the second constraint it asks for is
 $\mathrm{Im}\,\mathfrak{Q}_\beta = 0$, from the CAL-2 proxy itself. Under
-both complex extensions the corpus supports, the zero set factors as
+both admissible complex extensions, the zero set factors as
 $y \cdot (\text{branch})$ with every branch empty on
 $\mathrm{Re}\,q > 1/2$, and the Apollonius circle above lies entirely in
 that half-plane: its centre is $1.0099145$ and its radius $0.1000641$, so
 its leftmost point is $0.9098504$ — closed forms $1/(1-k^2)$, $k/(1-k^2)$ and
 $1/(1+k)$ with $k^2 = \mathrm{Vol}(4_1)/(m_\mu/m_e)$, reproduced exactly; **no $q_0$ enters**: CAL-2 is the equation that
-*defines* $q_0$, so neither the anchor question nor the CODATA vintage reaches
+*defines* $q_0$, so neither the anchor question nor the CODATA \cite{codata2022} vintage reaches
 these three numbers. Only the two real intersections survive,
 and the circle's arc coordinate is not a live degree of freedom. The
 surviving question is the fibre one: whether $\mathrm{Im}(q)$ parametrises
@@ -188,7 +187,7 @@ Each candidate was stated as requiring an observable the framework does not
 yet provide. Two of those three requirements are met by observables already
 present; the third is not.
 
-- (i) asked for a chirality-sensitive observable. The corpus already carries a
+- (i) asked for a chirality-sensitive observable. The framework already carries a
   chirality operation — the bar involution $q \mapsto q^{-1}$, the mirror knot —
   and it acts at real $q$.
 - (ii) asked for a second CAL-2-like constraint.
@@ -197,7 +196,7 @@ present; the third is not.
 - (iii) asked for a categorical formula for decay widths $\Gamma$. That
   requirement is **met**: [hadron half-life](../predicted-spectra/hadron-half-life.md)
   states one, with a closed-form coupling. What stands in (iii)'s way is the
-  opposite of an absence — the corpus's rate is manifestly real at real $q$, so
+  opposite of an absence — the rate formula is manifestly real at real $q$, so
   it exhibits a width needing no $\mathrm{Im}\,q$. Separately, the reciprocal
   mechanism $\Gamma = \hbar/\mathfrak{Q}_\beta$ misses $\Gamma_n$ by $24.02$
   orders of magnitude, and the rate's overall scale is imported pending the
@@ -228,7 +227,7 @@ canonical choice is **$\mathrm{Im}(q_0) = 0$** (real q). This is:
 - **Empirically sufficient**: all known mass observables fit
   with real $q_0$ to the documented per-observable precision.
 - **Structurally forced at the archimedean layer**, and no longer a
-  convention. `qou:QOU.QBeta.im_qbeta_zero_iff_e2` derives
+  convention. The zero-locus factorization derives
   $\mathrm{Im}(q_0) = 0$ from the reality of $\mathfrak{Q}_\beta$ on
   $\mathrm{Re}\,q > 1/2$, which contains the whole CAL-2 admissible set.
   The Im-sensitive measurement this clause was waiting for is

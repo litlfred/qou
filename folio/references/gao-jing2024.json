@@ -1,0 +1,34 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "gao-jing2024",
+  "library": {
+    "docId": "arxiv-2408.04921v2",
+    "dir": "library/arxiv-2408.04921v2",
+    "pdf": "library/arxiv-2408.04921v2/2408.04921v2.pdf",
+    "stage": "candidates",
+    "pages": 24,
+    "sections": 8,
+    "arxiv": "2408.04921v2"
+  },
+  "type": "article",
+  "title": "Irreducible characters of the generalized symmetric group",
+  "author": [
+    {
+      "family": "Gao",
+      "given": "Huimin"
+    },
+    {
+      "family": "Jing",
+      "given": "Naihuan"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2024
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/2408.04921",
+  "note": "arXiv:2408.04921 [math.RT]. arXiv preprint (metadata verified via arXiv API). Held at library/arxiv-2408.04921v2/. Rated supporting in the bean qou-jl8h library relevance triage (characters of generalised symmetric groups C_k wr S_n)."
+}

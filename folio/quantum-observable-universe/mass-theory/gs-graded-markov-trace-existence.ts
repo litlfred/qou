@@ -5,13 +5,13 @@ export default conjecture({
   title:
     "Existence of the graded Markov trace on the GS filtration (categorical existence)",
   lean: {
-    ref: "qou:HeckeTemperleyLieb.IwahoriHecke.MarkovTrace.GradedMarkovTraceExistence",
+    ref: "qou:QOU.IwahoriHecke.MarkovTrace.GradedMarkovTraceExistence",
     validation: "not_checked",
   },
   uses: [
     "prop:gb-spectral-sequence",
     "prop:graded-markov-trace-from-gs-filtration",
-    "thm:jones-markov-trace",
+    "thm:markov-trace-ring-level",
   ],
   computation: {
     engine: "python",

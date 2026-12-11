@@ -1,0 +1,61 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "voice-branch-jargon": [
+      {
+        "field_hash": {
+          "md": "6b3c97b788ee",
+          "ts": "06b0b12dd97d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vbjg-bni2-tranche3-2026-11-28",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-28T22:55:41.708Z",
+        "reviewed_sha": "cce1e95fb1c82fd7b53a90bfc879ec6e6360818d",
+        "notes": "Remediated branch/formalisation commentary, raw labels, and mechanical titles into direct third-person Milnor prose (qou-bni2, qou-vbjg Tranche 3)."
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6b3c97b788ee",
+          "ts": "06b0b12dd97d",
+          "lean": "b805e6e8a92a",
+          "lean_statement": "710ac90225c6"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:36:22.918Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "[disagree] Lean proves a character-table identity, not a statement about H^0(B,K): h0K_is_signed_strand_charges (:65) is '∀ i, chi2111 i = sign(reps i) * (fixedStrands (reps i) - 1)' by decide, where chi2111 is the hard-coded [2,1,1,1] row of the S5 table (BringHarmonicTypes.lean:97). The .md statement asserts as fact 'H^0(B,K) = [2,1,1,1], has character χ_{H^0(K)}(g) = sgn(g)(#fix - 1)' and 'H^0(B,K) ≅ [4,1] ⊗ sgn'. The step χ_{H^0(K)} = χ_[2,1,1,1] is not formalised: hopf_trace_h1 (BringHarmonicTypes.lean:353) is an identity of integer class functions with the cell characters chiC0/C1/C2 built from hard-coded stabiliser data (:338-342), the Hopf trace formula itself and Hodge 'H^1 = H^0(K) ⊕ conj' are prose only (docstring :363 'Halving with Hodge ...'), and h0K_character_forced (BringSymmetryQuotientGenus.lean:148) takes the Chevalley–Weil genus facts as hypotheses hS5/hA5/htau. The narrative proof says 'Hodge theory gives' (honest), but the statement does not scope this. Items 'only 4-dim irreps are [4,1],[2,1,1,1]' (four_dim_irreps :74) and 'n-1=4 ⇒ n=5' (strand_count_of_h0K :85) match. No sorry.",
+        "notes": "Proposed fix: Scope the statement: say the character [2,1,1,1] equals sgn·(#fix − 1) on every class (proved), and that H^0(B,K) carries [2,1,1,1] by the cellular Hopf trace plus the Hodge splitting H^1 = H^0(K) ⊕ conj (cited, not formalised; Lean checks the class-function arithmetic). Or add a Lean object for H^0(B,K) and prove its character; do not weaken the existing Lean."
+      },
+      {
+        "field_hash": {
+          "md": "c53d41483315",
+          "ts": "d616ad6ea9e7",
+          "lean": "b805e6e8a92a",
+          "lean_statement": "710ac90225c6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-rereview-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:02:57.087Z",
+        "reviewed_sha": "d492e6a3e46898bc2ecdfe13c7f96cf13f371a08",
+        "notes": "Re-review after statement scoping. The statement now proves the class-function identity and takes H^0(B,K) = [2,1,1,1] as a cited input (.md:7 'Take as input ... by the cellular Hopf trace formula and the Hodge splitting ... \\cite{farkas-kra1992}', a key present in references.bib:5266). Matches: h0K_is_signed_strand_charges (:65, decide over 7 reps, with Perm.sign and fixedStrands computed rather than tabulated), four_dim_irreps (:74), irrep_dims (:70), strand_count_of_h0K (:85). The chi2111 row is table data, but the table is checked by column_orthogonality in BringHarmonicTypes.lean:112 and is the standard S5 table: [2,1,1,1]"
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T00:02:57.087Z"
+}

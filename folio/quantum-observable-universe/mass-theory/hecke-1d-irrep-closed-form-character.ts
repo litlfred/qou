@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:hecke-1d-irrep-closed-form-character",
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.BraidKnot.Hecke1dIrrep.hecke_1d_irrep_closed_form_character",
+    ref: "qou:QOU.BraidKnot.Hecke1dIrrep.hecke_1d_irrep_closed_form_character",
     validation: "not_checked",
   },
   title:
@@ -13,7 +13,7 @@ export default proposition({
     // but absent here and unreachable in the uses[] graph at any depth
     // until 2026-08-30 — the dependency was recorded in prose only
     // (bean `qou-s3zd`). Not transitively reachable, so not redundant.
-    "conj:borromean-quark",
+    "def:borromean-quark",
     "prop:q-beta-cos-resummation",
   ],
   cites: [

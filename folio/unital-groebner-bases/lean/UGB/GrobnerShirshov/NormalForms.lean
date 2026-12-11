@@ -722,7 +722,7 @@ structure DistAlgGenerators where
     system at `n = 4` is not a GS basis
     (`Hecke.NotAGSBasis.hecke_not_gs_basis_four`), which refutes it; the
     refutation is `dist_algebra_gs_basis_false` in
-    `UGB.GrobnerShirshov.HeckeGS` (it cannot live here, because `HeckeGS`
+    `QOU.GrobnerShirshov.HeckeGS` (QOU package; it cannot live here, because `HeckeGS`
     imports this file).
 
     The true statement ([leitner2005, Proposition 3.8]) needs the concrete

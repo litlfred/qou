@@ -26,11 +26,12 @@ etc.) where the conjecture is actually proved.
   https://doi.org/10.1007/BF02392716
 - [leitner2026] Ch 3 §sec:calibration-algebraic-mass /
   kashaev-volume-conjecture
+- [thurston1978] https://library.slmath.org/books/gt3m/
 -/
 
 namespace QOU.Kashaev
 
-open QOU.PhiQPiece
+open PhiQPiece
 
 /-- Figure-eight braid `4₁` = closure of `(σ₀σ₁⁻¹)²` on 3 strands
     (`Bool = true` marks a negative crossing). -/
@@ -97,10 +98,11 @@ class VolumeConjecture (q : ℝ) where
     kashaevInvariant borromeanBraid = QOU.Knot.FigureEightVolume.borromeanKashaev
   /-- **Anchor (4₁).** The hyperbolic volume of the figure-eight complement is
       `VOL_4_1 = 2·Cl₂(π/3)` (Thurston; corpus definition). -/
+  -- Ref: [thurston1978] §3.1, §4.3, and Ch. 7 (two-tetrahedra hyperbolic structure and Lobachevsky volume 2·Cl₂(π/3) of the figure-eight knot complement) — held copy, library/thurston
   hypVolume_fourOne : hypVolume fourOneBraid = QOU.Knot.FigureEightVolume.VOL_4_1
   /-- **Anchor (𝓑₃).** The hyperbolic volume of the Borromean complement is
       `Vol_Borromean = 8·Cl₂(π/2)` (corpus definition). -/
-  hypVolume_borromean : hypVolume borromeanBraid = QOU.Archimedean.Vol_Borromean
+  hypVolume_borromean : hypVolume borromeanBraid = ClausenFunctionMathlibFiller.Vol_Borromean
 
 /-- **CONJECTURE.** A combinatorial constructor for subLink and its hyperbolic volume. -/
 class PieceVolumeConjecture (q : ℝ) [VolumeConjecture q] where
@@ -161,7 +163,7 @@ theorem kashaevLimit_fourOne (q : ℝ) [inst : VolumeConjecture q] :
   exact tendsto_nhds_unique h QOU.Knot.FigureEightVolume.tendsto_log_kashaev_vol
 
 theorem kashaevLimit_borromean (q : ℝ) [inst : VolumeConjecture q] :
-    inst.kashaevLimit borromeanBraid = QOU.Archimedean.Vol_Borromean := by
+    inst.kashaevLimit borromeanBraid = ClausenFunctionMathlibFiller.Vol_Borromean := by
   have h := inst.kashaevLimit_spec borromeanBraid
   rw [inst.kashaevInvariant_borromean] at h
   exact tendsto_nhds_unique h QOU.Knot.FigureEightVolume.tendsto_log_borromeanKashaev_vol
@@ -195,7 +197,7 @@ from the abstract class, so they are cited, not asserted here. -/
 
 namespace QOU.Kashaev
 
-open QOU.PhiQPiece
+open PhiQPiece
 
 /-- **CONDITIONAL** (from `kvc_holds`). If the Volume Conjecture holds, the
     figure-eight braid's hyperbolic volume equals its Kashaev limit. (The value

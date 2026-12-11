@@ -1,0 +1,27 @@
+{
+  "$schema": "folio-intake/v1",
+  "doc_id": "leitner2005-thesis",
+  "title": "Deformation Theory of Non-Commutative Formal Groups in Positive Characteristic",
+  "_comment": "PhD dissertation of Frederick Carl Leitner, University of Arizona, 2005 (hdl 10150/193802). Uploaded by the author (repository owner litlfred) on 2026-11-28 with the instruction to ingest it fully into the KG and rebuild the leitner2005-formal-groups folio from it. The PDF cover page states that further reproduction needs the author's permission; the author is the owner who asked for this ingestion.",
+  "source": {
+    "upstream": "http://hdl.handle.net/10150/193802",
+    "capturedAt": "2026-11-28T17:35:00Z",
+    "capturedBy": "litlfred (author), uploaded to the agent session"
+  },
+  "files": [
+    {
+      "path": "leitner2005-thesis.pdf",
+      "bytes": 695326,
+      "sha256": "26365162cfb7f939648e38ce1e3d7d33e0e11f3f10718355e42afb891d34eb12",
+      "mimetype_sniffed": "application/pdf",
+      "type": "publication",
+      "role": "original-bitstream"
+    }
+  ],
+  "licence": {
+    "status": "stated",
+    "id": "LicenseRef-author-permission-required",
+    "basis": "Cover page of the University of Arizona repository PDF: 'Copyright is held by the author. ... Further transmission, reproduction or presentation ... of protected items is prohibited except with permission of the author.'",
+    "note": "The author, Frederick Leitner (repository owner litlfred), uploaded the PDF on 2026-11-28 and asked for it to be ingested fully into the KG and rendered as a folio. That request is the author's permission for this repository's use."
+  }
+}

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Is the q-Serre rewriting system a Gröbner–Shirshov basis?  (bean qou-18s7)
 
-`UGB.GrobnerShirshov.qSerre_is_gs_basis` asserts that it is. While
+`QOU.GrobnerShirshov.qSerre_is_gs_basis` asserts that it is. While
 `qSerreRewritingSystem` was itself an axiom that assertion was unfalsifiable —
 an opaque system trivially "has" whatever property one asserts of it. Bean
 qou-ix9e made the system a definition (five explicit rules), which turned the
@@ -204,7 +204,7 @@ def main():
         "status": "derived",
         "description": (
             "Overlap-ambiguity (critical pair) check of the q-Serre rewriting "
-            "system. Tests whether UGB.GrobnerShirshov.qSerre_is_gs_basis holds "
+            "system. Tests whether QOU.GrobnerShirshov.qSerre_is_gs_basis holds "
             "of the five explicit rules built in NormalForms.lean §3.1, and of "
             "the seven-rule completion."
         ),

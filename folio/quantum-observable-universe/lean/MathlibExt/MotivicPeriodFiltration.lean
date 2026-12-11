@@ -5,7 +5,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
 /-!
-# `MathlibExt.MotivicPeriodFiltration` — Borel $K$-Ranks, Motivic Rungs & Period Dimension Accounting
+# `MotivicPeriodFiltration` — Borel $K$-Ranks, Motivic Rungs & Period Dimension Accounting
 
 Workplan Track C (`qou-s028`). Purely algebraic (`0 sorry`, `0` `Real.*`, `0` `Field` binders or
 division tactics), staged in `MathlibExt/` with Mathlib-only imports.
@@ -49,7 +49,7 @@ division tactics), staged in `MathlibExt/` with Mathlib-only imports.
    milestones (`PeriodProofStatus`, `PeriodMilestone`).
 -/
 
-namespace QOU.MathlibExt.MotivicPeriodFiltration
+namespace MotivicPeriodFiltration
 
 /-! ## §1 — Number-Field Signatures and Borel $K$-Theory Ranks -/
 
@@ -446,4 +446,4 @@ theorem classical_vs_open_milestone_summary :
     chudnovskyNesterenkoCMMilestone.trDeg < openNonCM50a1Milestone.trDeg := by
   decide
 
-end QOU.MathlibExt.MotivicPeriodFiltration
+end MotivicPeriodFiltration

@@ -1,0 +1,39 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "isaev-ogievetsky2008",
+  "library": {
+    "docId": "arxiv-0804.4214v1",
+    "dir": "library/arxiv-0804.4214v1",
+    "pdf": "library/arxiv-0804.4214v1/0804.4214v1.pdf",
+    "stage": "candidates",
+    "pages": 11,
+    "sections": 5,
+    "arxiv": "0804.4214v1"
+  },
+  "type": "article-journal",
+  "title": "On the idempotents of Hecke algebras",
+  "author": [
+    {
+      "family": "Isaev",
+      "given": "A. P."
+    },
+    {
+      "family": "Ogievetsky",
+      "given": "O. V."
+    }
+  ],
+  "container-title": "Letters in Mathematical Physics",
+  "volume": "85",
+  "issue": "1",
+  "page": "79-90",
+  "issued": {
+    "date-parts": [
+      [
+        2008
+      ]
+    ]
+  },
+  "DOI": "10.1007/s11005-008-0254-7",
+  "URL": "https://arxiv.org/abs/0804.4214",
+  "note": "PDF library/arxiv-0804.4214v1/ — arXiv:0804.4214v1. Explicit primitive idempotents and spectral projectors of type-A Iwahori–Hecke algebras expressed as rational functions of multiplicative Jucys–Murphy elements J_k = T_{k-1} ... T_1^2 ... T_{k-1} (Pillar 6, bean qou-oaex)."
+}

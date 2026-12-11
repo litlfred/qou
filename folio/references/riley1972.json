@@ -1,0 +1,27 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "riley1972",
+  "type": "article-journal",
+  "title": "Parabolic Representations of Knot Groups, I",
+  "author": [
+    {
+      "family": "Riley",
+      "given": "Robert"
+    }
+  ],
+  "container-title": "Proceedings of the London Mathematical Society",
+  "series": "3",
+  "volume": "24",
+  "issue": "2",
+  "page": "217-242",
+  "issued": {
+    "date-parts": [
+      [
+        1972
+      ]
+    ]
+  },
+  "DOI": "10.1112/plms/s3-24.2.217",
+  "URL": "https://doi.org/10.1112/plms/s3-24.2.217",
+  "note": "Parabolic SL_2 representations of two-bridge and low-crossing knot groups; metadata verified via OpenAlex/CrossRef (DOI 10.1112/plms/s3-24.2.217)."
+}

@@ -24,6 +24,8 @@ electrons. The crossing types are:
 - [jones1987] https://doi.org/10.2307/1971403
 -/
 
+set_option autoImplicit false
+
 namespace QOU.Molecular
 
 open QOU.Archimedean
@@ -100,7 +102,7 @@ theorem four_ne_zero_Rq : (4 : R_q) ≠ 0 := by
   norm_num at h2
 
 /-- `T 2 − 1 = toLaurent(X² − 1) ≠ 0`. -/
-theorem T2_sub_one_ne_zero : (LaurentPolynomial.T 2 - 1 : R_q) ≠ 0 := by
+theorem t2_sub_one_ne_zero : (LaurentPolynomial.T 2 - 1 : R_q) ≠ 0 := by
   have e : (LaurentPolynomial.T 2 - 1 : R_q) = Polynomial.toLaurent (Polynomial.X ^ 2 - 1) := by
     rw [map_sub, map_one, map_pow, Polynomial.toLaurent_X, LaurentPolynomial.T_pow]
     norm_num
@@ -110,7 +112,7 @@ theorem T2_sub_one_ne_zero : (LaurentPolynomial.T 2 - 1 : R_q) ≠ 0 := by
   simp at h0
 
 /-- `T 4 − T 2 + 1 = toLaurent(X⁴ − X² + 1) ≠ 0`. -/
-theorem T4_sub_T2_add_one_ne_zero :
+theorem t4_sub_T2_add_one_ne_zero :
     (LaurentPolynomial.T 4 - LaurentPolynomial.T 2 + 1 : R_q) ≠ 0 := by
   have e : (LaurentPolynomial.T 4 - LaurentPolynomial.T 2 + 1 : R_q)
       = Polynomial.toLaurent (Polynomial.X ^ 4 - Polynomial.X ^ 2 + 1) := by
@@ -123,17 +125,17 @@ theorem T4_sub_T2_add_one_ne_zero :
 
 /-- HA = q − q⁻¹ is nonzero in ℤ[q, q⁻¹]. -/
 -- Ref: [iwahori1964] Iwahori, "On the structure of a Hecke ring of a Chevalley group over a finite field," J. Fac. Sci. Univ. Tokyo 10 (1964)
-theorem HA_ne_zero : HA ≠ 0 := by
+theorem ha_ne_zero : HA ≠ 0 := by
   -- HA = T(−1)·(T 2 − 1): a unit times a nonzero element of the integral domain R_q.
   have hfac : HA = LaurentPolynomial.T (-1) * (LaurentPolynomial.T 2 - 1) := by
     unfold HA q q_inv
     rw [mul_sub, mul_one, ← LaurentPolynomial.T_add]; norm_num
   rw [hfac]
-  exact mul_ne_zero (LaurentPolynomial.isUnit_T (-1)).ne_zero T2_sub_one_ne_zero
+  exact mul_ne_zero (LaurentPolynomial.isUnit_T (-1)).ne_zero t2_sub_one_ne_zero
 
 /-- `HA² + 1 ≠ 0`.  Clearing by the unit `T(−2)` reduces this to `T 4 − T 2 + 1 ≠ 0`. -/
 -- Ref: [iwahori1964] Iwahori, "On the structure of a Hecke ring of a Chevalley group over a finite field," J. Fac. Sci. Univ. Tokyo 10 (1964)
-theorem HA_sq_add_one_ne_zero : (HA ^ 2 + 1 : R_q) ≠ 0 := by
+theorem ha_sq_add_one_ne_zero : (HA ^ 2 + 1 : R_q) ≠ 0 := by
   have hHA : HA = LaurentPolynomial.T (-1) * (LaurentPolynomial.T 2 - 1) := by
     unfold HA q q_inv; rw [mul_sub, mul_one, ← LaurentPolynomial.T_add]; norm_num
   have hsq : (LaurentPolynomial.T (-1) : R_q) ^ 2 = LaurentPolynomial.T (-2) := by
@@ -147,14 +149,14 @@ theorem HA_sq_add_one_ne_zero : (HA ^ 2 + 1 : R_q) ≠ 0 := by
     rw [hHA, mul_pow, hsq]
     linear_combination (LaurentPolynomial.T 2 - 1) * hT22 - hT4
   rw [hfac]
-  exact mul_ne_zero (LaurentPolynomial.isUnit_T (-2)).ne_zero T4_sub_T2_add_one_ne_zero
+  exact mul_ne_zero (LaurentPolynomial.isUnit_T (-2)).ne_zero t4_sub_T2_add_one_ne_zero
 
 /-- Hydrogen has 2 NF terms (both coefficients are nonzero). -/
 theorem hydrogen_terms_eq_two : hydrogen_nf 0 ≠ 0 ∧ hydrogen_nf 1 ≠ 0 := by
   constructor
   · -- −HA ≠ 0
     unfold hydrogen_nf h2_nuc_e_Z1
-    exact neg_ne_zero.mpr HA_ne_zero
+    exact neg_ne_zero.mpr ha_ne_zero
   · -- 1 ≠ 0
     unfold hydrogen_nf h2_nuc_e_Z1
     exact one_ne_zero
@@ -267,7 +269,7 @@ theorem helium_slot2_nonzero : helium_nf 2 ≠ 0 := by
     unfold h3_mul_s1 h3_add h3_smul h3_mul_s0 h2_to_h3 h2_nuc_e_Z2
     ring
   rw [hval]
-  exact mul_ne_zero four_ne_zero_Rq HA_sq_add_one_ne_zero
+  exact mul_ne_zero four_ne_zero_Rq ha_sq_add_one_ne_zero
 
 /-- Helium NF has nonzero σ₀σ₁-coefficient (slot 3).
     This is −4·(q² − 1)/q = −4·(T(1) − T(−1)) = −4·HA. -/
@@ -280,7 +282,7 @@ theorem helium_slot3_nonzero : helium_nf 3 ≠ 0 := by
     unfold h3_mul_s1 h3_add h3_smul h3_mul_s0 h2_to_h3 h2_nuc_e_Z2
     ring
   rw [hval]
-  exact neg_ne_zero.mpr (mul_ne_zero four_ne_zero_Rq HA_ne_zero)
+  exact neg_ne_zero.mpr (mul_ne_zero four_ne_zero_Rq ha_ne_zero)
 
 /-- Helium NF has zero σ₁σ₀-coefficient (slot 4). -/
 -- Ref: [iwahori1964] Iwahori, "On the structure of a Hecke ring of a Chevalley group over a finite field," J. Fac. Sci. Univ. Tokyo 10 (1964)
@@ -373,15 +375,34 @@ class ShellClosureNFTermCount where
     ∀ Z : ℕ, (Z + 1 ∉ magic_numbers ∧ Z ∉ magic_numbers) →
       nf_term_count (Z + 1) = nf_term_count Z
 
-/-- **Constant-count skeleton instance.**  Sets `nf_term_count ≡ 0`;
-    both `helium_base` and `shell_constant_between_magics` close by
-    `rfl` (every shell-step is `0 = 0`).  Encodes none of the actual
-    NF-term-count content but discharges the §3b-cond hypothesis. -/
+/-- **Constant-count skeleton (`def`, NOT `instance`, per `AGENTS.md §3b-tax`).**
+    Demoted from `instance` to `def` to match `QOU/Observations/ShellClosureNfTermCount.lean`
+    so `[ShellClosureNFTermCount]` is never silently discharged by `0 = 0`; see
+    `magicShellStaircase` below for a non-constant 8-plateau model matching `n(1) = n(2) = 2`. -/
 -- Ref: [leitner2026] conj:shell-closure-nf-term-count §"Skeleton"
-instance canonical : ShellClosureNFTermCount where
+def canonical : ShellClosureNFTermCount where
   nf_term_count := fun _ => 0
   helium_base := rfl
   shell_constant_between_magics := fun _ _ => rfl
+
+/-- **Non-constant 8-plateau magic-shell staircase model (`def`, per `§3b-tax`):**
+    `nf_term_count Z = 2 + |{m ∈ magic_numbers | m < Z}|`, matching `n(1) = n(2) = 2` and
+    jumping strictly at every magic number in `{2, 8, 20, 28, 50, 82, 126}`. -/
+def magicShellStaircase : ShellClosureNFTermCount where
+  nf_term_count Z := 2 + (magic_numbers.filter (· < Z)).card
+  helium_base := by decide
+  shell_constant_between_magics Z hZ := by
+    congr 2
+    ext m
+    simp only [Finset.mem_filter]
+    constructor
+    · rintro ⟨hm, hlt⟩
+      refine ⟨hm, ?_⟩
+      rcases Nat.lt_succ_iff_lt_or_eq.mp hlt with h | rfl
+      · exact h
+      · exact absurd hm hZ.2
+    · rintro ⟨hm, hlt⟩
+      exact ⟨hm, Nat.lt_succ_of_lt hlt⟩
 
 /-- **Downstream conditional theorem (AGENTS.md §3b-cond).**
     Conditional on `[ShellClosureNFTermCount]`, the term-count

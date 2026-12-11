@@ -26,7 +26,9 @@ The figure-eight knot $4_1$ is amphichiral. Its volume $\mathrm{Vol}(4_1) = 2.02
 
 See [Table 3](#tbl:building-block-knots-table3-data).
 
-## Table 4: Antiparticle completion
+## Table 4: Mirror completion
+
+Table 4 lists each word's mirror, which is the knot of its [antiparticle](#def:antiparticle): the antiparticle is the mirror word with the dual strand weights.
 
 See [Table 4](#tbl:building-block-knots-table4-data).
 
@@ -39,7 +41,7 @@ $$
   +  \sum_{\text{crossings}} \mathfrak{E}_{\times}(q)
 $$
 
-- **Torus knots** ($\mathrm{Vol} = 0$): Mass comes from crossing energy; in the preserved two-strand backup model the trefoil yields $m_{e} = 3 \cdot \mathfrak{E}_{\times}(q) \cdot \mu_0$.
+- **Torus knots** ($\mathrm{Vol} = 0$): Mass comes from crossing energy; in the two-strand torus-knot model the trefoil yields $m_{e} = 3 \cdot \mathfrak{E}_{\times}(q) \cdot \mu_0$.
 - **Hyperbolic knots** ($\mathrm{Vol} > 0$): Mass combines volume and crossing terms. At the active proton-pinned aether parameter $q_0$, the figure-eight Higgs period coupling gives $m_\mu / m_e = \mathrm{Vol}(4_1) / \hbar_{q_0}^2$ as a $+211.21\;\mathrm{ppb}$ forward prediction (while the ideal-layer CAL-2 muon-ratio pin stays on hold pending rederivation from the muon carrier).
 - **Links**: Linking numbers and hyperbolic link complements govern multi-component closures, including the primary three-strand charged-lepton ladder ($e^-: \sigma_0\sigma_1\sigma_0 \to 2^2_1$, $\mu^-: \sigma_0^4\sigma_1^{-1} \to 4^2_1$, and $\tau^-: \sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1} \to 5^2_1$ Whitehead link with $\mathrm{Vol}(5^2_1) = 4G \approx 3.6639$).
 

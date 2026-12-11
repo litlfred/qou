@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/conj-phi-q-wkb-greens-function",
@@ -41,7 +40,7 @@
     "archimedean",
     "open-problem"
   ],
-  "leanRef": "qou:QOU.QPochhammer.WKBGreensFunction",
+  "leanRef": "qou:QPochhammer.WKBGreensFunction",
   "text": "phi-q-wkb-greens-function.md",
   "leanSource": "phi-q-wkb-greens-function.lean",
   "provenance": "authored"

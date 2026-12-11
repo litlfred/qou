@@ -30,7 +30,7 @@ the algebraic factorization it states.
 
 **See also (sibling Rogers–Szegő formalization on main).** The binding period `S(m)` is the
 q-involution number — a moment of the **Rogers–Szegő / q-Hermite** family that
-`QOU.Mass.BindingQHermiteOscillator.FollowsRogersSzego` (the §3b recurrence class) and its concrete
+`BindingQHermiteOscillator.FollowsRogersSzego` (the §3b recurrence class) and its concrete
 instance `QOU.Mass.RogersSzegoInhabited.rsSeq` (`instFollowsRogersSzego`) formalize abstractly. That
 work axiomatizes the q-oscillator three-term recurrence; **this** file is the complementary,
 independent piece — the *log-coefficients* `L_m(q)` of the binding period's q-Gaussian EGF `Ŝ(z)`
@@ -43,6 +43,7 @@ parameter `q`, with no archimedean structure (AGENTS.md §7c). Sorry-free.
 -- Ref: [leitner2026] docs/audits/2026-06-27-lever1-qinvolution-cyclotomic-kernel.md §"Stage 5"
 -/
 import Mathlib.Tactic
+import MathlibExt.RingTheory.DividedPowers.ExpLog
 
 namespace QOU.Mass.BindingQGaussianHabiro
 
@@ -116,5 +117,54 @@ theorem L4num_vanishes_at_one : L4num (1 : R) = 0 := by
 
 theorem L5num_vanishes_at_one : L5num (1 : R) = 0 := by
   rw [L5_factor]; ring
+
+/-! ## DP-4 (`qou-xd62`): `[CommRing A]` Divided-Power Classical Gaussian Skeleton & `involution_ode` -/
+
+/-- Division-free classical ratio `2 · L2num(1) = L2den(1)` over any `[CommRing R]`. -/
+theorem L2_classical_cleared_two : 2 * L2num (1 : R) = L2den (1 : R) := by
+  simp only [L2num, L2den]; ring
+
+/-- Divided-power classical log-exponent `K_Gauss(a) = γ₁(a) X + γ₂(a) X² + Σ_{m=3}^5 L_m^num(1) γ_m(a) X^m`
+over `[CommRing A]`, replacing `a² X² / 2` by `γ₂(a) X²` so `2` is never inverted (valid even in char 2). -/
+noncomputable def qGaussianClassicalDPExponent {A : Type*} [CommRing A] {I : Ideal A}
+    (hI : DividedPowers I) (a : A) : PowerSeries A :=
+  PowerSeries.C (hI.dpow 1 a) * PowerSeries.X +
+    PowerSeries.C (hI.dpow 2 a) * PowerSeries.X ^ 2 +
+    PowerSeries.C (L3num (1 : A) * hI.dpow 3 a) * PowerSeries.X ^ 3 +
+    PowerSeries.C (L4num (1 : A) * hI.dpow 4 a) * PowerSeries.X ^ 4 +
+    PowerSeries.C (L5num (1 : A) * hI.dpow 5 a) * PowerSeries.X ^ 5
+
+/-- At `q = 1`, the `L₃..L₅` Habiro tail vanishes identically and `2! · γ₂(a) = a²` gives
+`d/dX K_Gauss(a) = a + a² X`, so the divided-power involution series satisfies
+`F_I' = K_Gauss'(a) · F_I` over **every** `[CommRing A]` via `DividedPowers.involution_ode`. -/
+theorem qGaussian_classical_dp_exponent_and_involution_ode {A : Type*} [CommRing A]
+    {I : Ideal A} (hI : DividedPowers I) {a : A} (ha : a ∈ I) :
+    qGaussianClassicalDPExponent hI a =
+        PowerSeries.C a * PowerSeries.X + PowerSeries.C (hI.dpow 2 a) * PowerSeries.X ^ 2 ∧
+      PowerSeries.derivative A (qGaussianClassicalDPExponent hI a) =
+        PowerSeries.C a + PowerSeries.C (a ^ 2) * PowerSeries.X ∧
+      PowerSeries.derivative A
+          (DividedPowers.dpSeries hI (fun m => (DividedPowers.involution m : A)) a) =
+        PowerSeries.derivative A (qGaussianClassicalDPExponent hI a) *
+          DividedPowers.dpSeries hI (fun m => (DividedPowers.involution m : A)) a := by
+  have hexp : qGaussianClassicalDPExponent hI a =
+      PowerSeries.C a * PowerSeries.X + PowerSeries.C (hI.dpow 2 a) * PowerSeries.X ^ 2 := by
+    unfold qGaussianClassicalDPExponent
+    rw [hI.dpow_one ha, L3num_vanishes_at_one, L4num_vanishes_at_one, L5num_vanishes_at_one]
+    simp
+  have h2dp : (2 : A) * hI.dpow 2 a = a ^ 2 := by
+    simpa [Nat.factorial] using hI.factorial_mul_dpow_eq_pow (n := 2) ha
+  have hderiv : PowerSeries.derivative A (qGaussianClassicalDPExponent hI a) =
+      PowerSeries.C a + PowerSeries.C (a ^ 2) * PowerSeries.X := by
+    rw [hexp]
+    ext n
+    rcases n with _ | _ | k
+    · simp
+    · simp [sq, PowerSeries.coeff_C_mul, PowerSeries.coeff_X]
+      linear_combination h2dp
+    · simp [sq, PowerSeries.coeff_C_mul, PowerSeries.coeff_X]
+  refine ⟨hexp, hderiv, ?_⟩
+  rw [hderiv]
+  exact DividedPowers.involution_ode hI ha
 
 end QOU.Mass.BindingQGaussianHabiro

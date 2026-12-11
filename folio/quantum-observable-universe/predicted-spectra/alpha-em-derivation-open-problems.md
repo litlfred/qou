@@ -1,11 +1,11 @@
-The bare singlet derivation ([prop:em-coupling-projection](#prop:em-coupling-projection)) gives
+The bare singlet derivation ([electromagnetic coupling from antisymmetric braiding](#prop:em-coupling-projection)) gives
 
 $$
   \frac{1}{\alpha_{\text{bare}}} \;=\; q\cdot[9]_q\cdot[10]_q
   \;\approx\; 136.823 \quad \text{at}\;\; q = q_0.
 $$
 
-This agrees with the CODATA-2022 value $137.035999177(21)$ to within $-0.155\%$. The bare formula reproduces the fine-structure constant to three significant figures with no free parameters. A relative gap of $1.55 \times 10^{-3}$ remains. Two prior attempts to close this gap are open conjectures:
+This agrees with the CODATA-2022 \cite{codata2022} value $137.035999177(21)$ to within $-0.155\%$. The bare formula reproduces the fine-structure constant to three significant figures with no free parameters. A relative gap of $1.55 \times 10^{-3}$ remains. Two prior attempts to close this gap are open conjectures:
 
 | Form | Statement | Residual at $q_0$ | Status |
 |------|-----------|-------------------|--------|
@@ -13,7 +13,7 @@ This agrees with the CODATA-2022 value $137.035999177(21)$ to within $-0.155\%$.
 | Form A (CS) | $\cdot\bigl(1+\delta_{CS}/(1-\delta_{CS}\kappa)\bigr)$ with $\kappa=1.722$ | $-4.68\times 10^{-7}$ | Conj.; $\kappa$ unproved; $\kappa \approx 1.9153$ needed for exact match |
 | Form B (gluon-octet) | $45[3]_q\,(1+\hbar_q^4[5]_q+8q(\hbar_q^4[5]_q)^2)$ | $+2.6\times 10^{-9}$ | Conj.; only $45$ rigorously derived; disagrees with Form A at $q\ne q_0$ |
 
-*Anchor and truncation sensitivity.* The rows above evaluate at the proton-anchored $q_0$ with the geometric tower resummed in closed form, matching [the Chern-Simons block](#rem:em-coupling-chern-simons). Evaluated instead at the lepton-anchored $q$ under the second-order truncation $1 + \delta_{CS} + \delta_{CS}^2\kappa$, Form A gives a residual of $-4.0\times 10^{-7}$ ($-399.53$ ppb) with exact-match parameter $\kappa \approx 1.888$ ($1.8880423$), while Form B evaluated at the lepton-anchored $q$ against CODATA-2018 gives $+6.7\times 10^{-9}$ ($6.672$ ppb).
+*Anchor and truncation sensitivity.* The rows above evaluate at the proton-anchored $q_0$ with the geometric tower resummed in closed form, matching [the Chern-Simons block](#rem:em-coupling-chern-simons). Evaluated instead at the lepton-anchored $q$ under the second-order truncation $1 + \delta_{CS} + \delta_{CS}^2\kappa$, Form A gives a residual of $-4.0\times 10^{-7}$ ($-399.53$ ppb) with exact-match parameter $\kappa \approx 1.888$ ($1.8880423$), while Form B evaluated at the lepton-anchored $q$ against CODATA-2018 \cite{codata2018} gives $+6.7\times 10^{-9}$ ($6.672$ ppb).
 
 ## Why both prior attempts fail
 

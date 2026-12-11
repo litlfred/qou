@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/prop-wedderburn-as-noncomm-fourier",
@@ -14,6 +13,13 @@
   "label": "prop:wedderburn-as-noncomm-fourier",
   "kind": "proposition",
   "title": "The Wedderburn--Artin mass sum is the inverse non-commutative Fourier transform on $H_n(q)$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-markov-trace-product",
+    "papers/quantum-observable-universe/blocks/thm-wedderburn-mass-formula"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-wedderburn-as-noncomm-fourier"
+  ],
   "cites": [
     "references/jones1987",
     "references/kassel1995",
@@ -26,7 +32,7 @@
     "hecke-algebra",
     "plancherel"
   ],
-  "leanRef": "qou:QOU.WedderburnFourier.peter_weyl_decomposition",
+  "leanRef": "qou:QOU.MassTheory.Backing.WedderburnAsNoncommFourier.trace_inverse_fourier",
   "text": "wedderburn-as-noncomm-fourier.md",
   "leanSource": "wedderburn-as-noncomm-fourier.lean",
   "provenance": "authored"

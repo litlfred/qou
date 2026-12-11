@@ -1,0 +1,42 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "voice-branch-jargon": [
+      {
+        "field_hash": {
+          "md": "70ae34985fda",
+          "ts": "40bfde7cc490"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vbjg-bni2-tranche3-2026-11-28",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-28T22:55:41.706Z",
+        "reviewed_sha": "cce1e95fb1c82fd7b53a90bfc879ec6e6360818d",
+        "notes": "Remediated branch/formalisation commentary, raw labels, and mechanical titles into direct third-person Milnor prose (qou-bni2, qou-vbjg Tranche 3)."
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "70ae34985fda",
+          "ts": "40bfde7cc490",
+          "lean": "90ad92ff9f3c",
+          "lean_statement": "3e9c0a17cc25"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:35:45.695Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "notes": "Exposition: ok. Self-conjugacy: conjLayer_eq (l.46) complement of a 1-subset is a (k-1)-subset; selfConj_iff (l.60) SelfConj k ↔ k = 2 for k = 1..5 by decide. (C) = ColourOK (2 ≤ k ∧ ¬SelfConj k, equivalent to the narrative's k ≥ 2, k ≠ 2 via selfConj_iff), (W) = WeakOK (2 ≤ m). colour_weak_split (l.73) forces (3,2); three_two_ok (l.82) and split_alternatives (l.88) cover the 'satisfies both' and 'every other split fails' sentences. The final step is trivial arithmetic, but the narrative states (C), (W) explicitly as inputs (.md:3-4, Scope), so it is not overclaiming."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:35:45.695Z"
+}

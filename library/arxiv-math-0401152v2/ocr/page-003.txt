@@ -1,0 +1,46 @@
+16 sous-espaces invariants D, W:, J C {1,2,3,4} on définit, après Gray et Hervella
+[8], 16 classes naturelles de variétés presque hermitiennes. En reprenant leurs notations,
+les variétés NK sont définies par Vw € W, = {v € V* @ AG@9+O2V* V(X y, 7) =
+—v(Y, X, Z)}. Autrement dit le tenseur VJ de type (2,1) est totalement antisymétrique.
+Maintenant, par l'intermédiaire de fonctions U(n)-équivariantes liant Vw à d'autres
+tenseurs géométriquement significatifs de la variété, on se rend compte que, par exem-
+ple, la composante sur W.&W2 est donnée par le tenseur de Nijenhuis ou la composante
+sur W3 ® WA par la partie de type (2,1)+(1,2) de dw. On démontre de cette façon que
+la structure presque complexe d’une variété NK n’est jamais intégrable à moins qu’elle
+soit kählerienne (i.e. avec Vw = 0) et que la différentielle de la forme de Kahler dw est
+de type (3,0)+(0,3).
+
+Soit M = G/H un espace homogène réductif c’est à dire qu’il existe une décompo-
+sition g = b@m, Ad(H)-invariante. La projection naturelle x : G + G/H est une
+fibration principale de groupe H. La restriction de la différentielle de la projection en
+e est un isomorphisme 7, : m + T,M où o = r(e). Cette identification est de plus H-
+équivariante : 7,(Ad),u) = h,n.(u), Vu € m (en notant encore g le difféomorphisme de
+M induit par la multiplication dans le groupe à gauche par g € G.) Ainsi la représenta-
+tion linéaire isotropique est vue comme la représentation Ad(H) sur m. Autrement dit le
+fibré associé G x 4gm/H est canoniquement isomorphe au fibré tangent par l'application
+
+Gxaam/H + TM
+[au] + qu)
+
+Une section d’un espace de tenseurs de M est identifiée à une fonction H-équivariante
+de G sur l’espace de tenseurs correspondant de m, c’est à dire d’un espace vectoriel
+fixe. Si cette section est de plus invariante pour l’action de G sur M induite par la
+multiplication à gauche, la fonction est constante égale à un tenseur Ad(H)-invariant.
+
+A l'intersection de ces deux notions, un espace homogène presque hermitien (M, g, J)
+est un espace homogène dont la métrique et la structure presque complexe sont invari-
+antes pour l’action de G et en font une variété presque hermitienne.
+
+Elles sont donc identifiées à un produit scalaire (.|.) et un endomorphisme de carré
+—1 de m, Ad(H)-invariants. La dérivée covariante V d’une connexion n'est pas un
+tenseur, en revanche A défini par Ax = Lx — Vx, si. Il y a donc une correspondance
+bijective entre les connexions G-invariantes et les applications À : m — so(m), c’est à
+dire vérifiant
+
+(1) (A(X)Y|Z) + (A(X)Z|Y) =0 pour tous X,Y Em
+
+donnée par A(X) = (—Ax)o, en identifiant m et T,M. Il s’agit du théorème de Wang
+spécialisé aux espaces homogènes réductifs (théorème 2.1, p191 de [L]]). Si V = V, la
+dérivée covariante de la connexion de Levi-Civitä, qui est sans torsion, on a de plus
+
+(2) A(X)Y — A(Y)X = [X,Y]m pour tous X,Y € m

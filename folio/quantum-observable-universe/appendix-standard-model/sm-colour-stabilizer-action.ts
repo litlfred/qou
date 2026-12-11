@@ -8,6 +8,12 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: ["def:gauge-action-groupoid", "conj:sm-gauge-truncation"],
+  cites: [
+    "baez2002",
+    "dubois-violette2016",
+    "furey2016",
+    "dubois-violette-todorov2018",
+  ],
   tags: [
     "appendix",
     "standard-model",
@@ -16,6 +22,7 @@ export default conjecture({
     "open-problem",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: VACUOUS-LEAN (self-documented). Class asks only for an injective linear map g → End V; true whenever dim g ≤ (dim V)² (`colourStabilizerAction_of_finrank_le`). Braiding-compatible reading is false on the single-fibre space (Lean). Intended multi-fibre state space is not defined.", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
     {
       kind: "status",
       date: "2026-08-01",

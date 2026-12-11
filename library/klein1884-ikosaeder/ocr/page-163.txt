@@ -1,0 +1,47 @@
+154 U, 1. Historische Einleitung.
+
+Kronecker beschränkt sich darauf, die folgende rationale Function der
+fünf Wurzeln einer Gleichung fünften Grades mitzutheilen:
+(29) fo, &, &ı, Ber %sr u)
+m=4ın=4
+
+= 2, = sin a (Em&n + n&mt2n + V Cn&m+n%m+2n),
+in welcher er » derart bestimmt denkt, dass 2/?—= 0 wird, um dann
+zu bemerken, dass die verschiedenen f, welche aus (29) durch gerade
+Vertauschungen der x entstehen, einer Gleichung zwölften Grades der
+folgenden Form genügen:
+(30) mM 09 +5 =uf,
+die mit Hülfe elliptischer Funetionen gelöst werden kann. Hier ist
+(30), sofern wir f?=z setzen, die Jacobi’sche Gleichung mit A= 0,
+und es entspricht das Verschwinden von A dem Verschwinden von Zf?.
+
+Es ist Herrn Brioschi’s Verdienst, die inneren Gedanken der
+Kronecker’schen Methode in durchsichtiger und zugleich verallgemei-
+nerter Form dem mathematischen Publikum zugänglich gemacht zu
+haben und zwar in der soeben schon genannten Abhandlung: Sul
+metodo di Kronecker ete. im ersten Bande der Atti des Istituto
+Lombardo (Nov. 1858). Wir recurriren hier nicht noch einmal auf
+die Beiträge, welche Brioschi daselbst zur allgemeinen Lehre von
+den Jacobi’schen Gleichungen sechsten Grades gegeben hat. Was uns
+hier interessirt ist dies, dass er ein allgemeines Bildungsgesetz für die
+Wurzeln z aufstellt, von welchem in Formel (29) ein specieller Fall vor-
+liegt. Es sei
+(31) Vl&, Byr Lg, By, 2)
+eine rationale Function der fünf x, welche bei der cyclischen Ver-
+tauschung:
+
+(© & % 25 9)
+
+ungeändert bleibt, es sei ferner:
+
+(82) V=Vliy, Ru I, Rgı U):
+Brioschi setzt dann
+(83) . v—V=Un
+
+und leitet aus dieser Function fünf neue Functionen %,, ı, U, U, %,
+ab, indem er die x zuvörderst der Substitution ©) = 2, % = 25,
+% —=%, % —=%, % =, unterwirft und dann die schon genannte
+eyclische Vertauschung in Anwendung bringt. Alsdann erweisen sich
+folgende Ausdrücke allgemein als Wurseln einer Jacobi’schen Gleichung
+sechsten Grades, die bei allen geraden Vertauschungen der x ungeändert
+bleibt und daher rationale Functionen der Coefficienten der Gleichung

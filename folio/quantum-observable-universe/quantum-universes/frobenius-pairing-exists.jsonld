@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/prop-frobenius-pairing-exists",
@@ -25,7 +24,7 @@
     "frobenius-pairing",
     "quantum-universe"
   ],
-  "leanRef": "qou:QOU.FrobeniusHopfData.frobeniusForm_exists",
+  "leanRef": "qou:QOU.FrobeniusPairing.pairing_bijective",
   "text": "frobenius-pairing-exists.md",
   "leanSource": "frobenius-pairing-exists.lean",
   "provenance": "authored"

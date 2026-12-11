@@ -84,7 +84,6 @@ there is nothing for the NO-FLOAT64 family to catch.
 from __future__ import annotations
 
 import itertools
-import json
 import os
 import re
 import sys
@@ -276,18 +275,22 @@ def main() -> int:
         ),
     }
     out = os.path.join(REPO, "computations/h4-markov-character-decomposition.witness.json")
-    with open(out, "w") as f:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
-        import os as _os  # noqa: E402 -- provenance stamp
-        from qou_substrate.witness import WitnessBuilder as _WB
-        witness.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine=None, q0_anchor=False)
-        json.dump(witness, f, indent=2, ensure_ascii=False)
-        f.write("\n")
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
+    import os as _os  # noqa: E402 -- provenance stamp
+    from qou_substrate.witness import WitnessBuilder as _WB
+    witness.setdefault("scriptFile", _os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine=None, q0_anchor=False)
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out,
+        witness,
+        indent=2,
+        ensure_ascii=False,
+    )
     print(f"  wrote {os.path.relpath(out, REPO)}")
     return 1 if bad else 0
 

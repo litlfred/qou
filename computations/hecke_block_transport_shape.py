@@ -328,7 +328,7 @@ def main():
         "at least two below it, and the run's net effect is "
         "a ++ (x :: (w ++ b)) -> a ++ (w ++ (x :: b)). That is "
         "farComm_transport_right, NOT farComm_transport_left.")
-    w.add_parameter("lean_lemma", "UGB.GrobnerShirshov.Hecke.farComm_transport_right")
+    w.add_parameter("lean_lemma", "QOU.GrobnerShirshov.Hecke.farComm_transport_right")
     w.add_parameter("transport_direction", "rightwards: high letter moves right")
     w.add_assertion("runs_whose_position_does_not_advance_by_one",
                     computed=str(bad_position), expected="0")

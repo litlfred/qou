@@ -5,7 +5,7 @@
 regime uses the quadratic rule **exactly twice** in the whole chain, each time
 immediately after a Yang–Baxter step, as the pair `Y_{a,a−1} Q_a`. Everything
 else in the chain is a pass of the loop already proved in Lean
-(`UGB.GrobnerShirshov.Hecke.CornerBlock.loopTwo` and friends) or a
+(`QOU.GrobnerShirshov.Hecke.CornerBlock.loopTwo` and friends) or a
 far-commutation. So those two steps are the only genuinely new Lean content,
 and `monicStep` cannot reach them: the quadratic rule has three words, so a
 single step by it turns one term into *two*.

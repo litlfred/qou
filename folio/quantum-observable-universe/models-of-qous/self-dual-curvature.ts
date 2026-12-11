@@ -9,4 +9,5 @@ export default example({
     validation: "leanok",
   },
   uses: ["prop:categorical-self-duality", "ex:c-quantum-observable-universe"],
+  cites: ["blair2010", "dragomir-tomassini2006"],
 });

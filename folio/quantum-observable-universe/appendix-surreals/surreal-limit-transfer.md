@@ -35,7 +35,7 @@ hypotheses of the conjecture:
    compatible with equal standard parts, so only $\le$ survives the
    wall.
 
-## Epistemic status
+## Model-theoretic scope
 
 The conjecture is stated as a precise hypothesis with **no
 proof** — it is open. For the concrete surreals the

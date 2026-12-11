@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/thm-birthday-axioms-do-not-pin-the-birthday",
@@ -29,7 +28,7 @@
     "hyperreals",
     "mixin"
   ],
-  "leanRef": "qou:QOU.Observations.AppendixSurreals.birthdayFaithful_independent_witnessed",
+  "leanRef": "qou:QOU.AppendixSurreals.birthday_axioms_do_not_pin_the_birthday",
   "text": "birthday-axioms-do-not-pin-the-birthday.md",
   "provenance": "authored"
 }

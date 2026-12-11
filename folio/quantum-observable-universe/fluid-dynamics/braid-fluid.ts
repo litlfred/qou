@@ -14,6 +14,7 @@ export default remark({
     "thm:jones-markov-trace",
     // The closure that turns the tangle's word into J_L.
     "prop:closure-unseen-subword",
+    "rem:skein-crossing-asymmetry",
   ],
   cites: [
     "arnold1966",

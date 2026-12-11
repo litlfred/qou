@@ -1,0 +1,216 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-1211.7094v2",
+ "source": {
+  "file": "1211.7094v2.pdf",
+  "sha256": "49c79a7359d7a6b8991aaaf7dbf5aa1841f50336ee14eddc842bb03cc807ea45",
+  "bytes": 441174,
+  "pages": 5,
+  "text_source": "embedded",
+  "extractor": "pymupdf",
+  "mtime": "2026-11-28T21:38:33Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "1211.7094",
+   "version": "2",
+   "primary_class": "quant-ph",
+   "stamp_date": "6 Dec 2012"
+  },
+  "doi": null,
+  "title": "Solid-state electronic spin coherence time approaching one second",
+  "authors_raw": "N. Bar-Gill,1, 2 L. M. Pham,3 A. Jarmola,4 D. Budker,4, 5 and R. L. Walsworth1, 2",
+  "title_lines": [
+   "Solid-state electronic spin coherence time approaching one second"
+  ],
+  "abstract": null,
+  "docinfo": {
+   "Producer": "GPL Ghostscript 10.01.2",
+   "Creator": "LaTeX with hyperref package",
+   "CreationDate": "D:20241127041848-05'00'"
+  },
+  "title_raw": "Solid-state electronic spin coherence time approaching one second",
+  "title_source": "heading",
+  "title_verified": true,
+  "title_evidence": {
+   "heading": "Solid-state electronic spin coherence time approaching one second",
+   "text": "Solid-state electronic spin coherence time approaching one second",
+   "corroborated_by": [
+    "text"
+   ],
+   "browser_print": false
+  }
+ },
+ "toc": [],
+ "toc_source": "undetermined",
+ "toc_undetermined_reason": "1 inferred entries with mean confidence 0.00, below the 0.6 floor \u2014 too little evidence agreed",
+ "granularity": "page",
+ "structure_note": "No outline, and no inferred contents could be trusted (1 inferred entries with mean confidence 0.00, below the 0.6 floor \u2014 too little evidence agreed): one section per page.",
+ "figures": [
+  {
+   "kind": "figure",
+   "number": "1",
+   "title": "(a) Lattice structure of diamond with a nitrogenvacancy (NV) color center. (b) Energy-level schematic of the negatively-charged NV center. (c) Measurement scheme: initialization and readout using 532 nm light, between which Carr-Purcell-Meiboom-Gill (CPMG) dynamical decoupling",
+   "page": 2,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "2"
+  },
+  {
+   "kind": "figure",
+   "number": "2",
+   "title": "Measured NV spin coherence decay used to determine T2 for n-pulse CPMG sequences (colored data points and solid line \ufb01ts to data), and longitudinal spin relaxation used to determine T1 (black data points and dashed line \ufb01ts to data), at (a) T = 300 K and (b) T = 160 K",
+   "page": 2,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "2"
+  },
+  {
+   "kind": "figure",
+   "number": "3",
+   "title": "(a) Measured coherence time T2 as a function of the number of pulses n in the applied CPMG sequence, for temperatures from 77 - 300 K. For T=160 K and above, the corresponding measured longitudinal relaxation time T1 is plotted as a dashed line",
+   "page": 3,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "3"
+  }
+ ],
+ "pages": [
+  {
+   "physical": 1,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 2,
+   "label": "2",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "3",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "4",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "5",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "page-001",
+   "number": null,
+   "title": "Page 1",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "n_chars": 5513,
+   "n_words": 871,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "page-002",
+   "number": null,
+   "title": "Page 2",
+   "level": 1,
+   "page_start": 2,
+   "page_end": 2,
+   "n_chars": 3834,
+   "n_words": 715,
+   "label_start": "2",
+   "label_end": "2"
+  },
+  {
+   "id": "page-003",
+   "number": null,
+   "title": "Page 3",
+   "level": 1,
+   "page_start": 3,
+   "page_end": 3,
+   "n_chars": 4713,
+   "n_words": 852,
+   "label_start": "3",
+   "label_end": "3"
+  },
+  {
+   "id": "page-004",
+   "number": null,
+   "title": "Page 4",
+   "level": 1,
+   "page_start": 4,
+   "page_end": 4,
+   "n_chars": 5716,
+   "n_words": 937,
+   "label_start": "4",
+   "label_end": "4"
+  },
+  {
+   "id": "page-005",
+   "number": null,
+   "title": "Page 5",
+   "level": 1,
+   "page_start": 5,
+   "page_end": 5,
+   "n_chars": 1508,
+   "n_words": 286,
+   "label_start": "5",
+   "label_end": "5"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 0,
+  "toc_inferred_entries": 1,
+  "toc_inferred_mean_confidence": 0.0,
+  "toc_inferred_empty_share": 0.0,
+  "toc_inferred_method": "regex",
+  "figure_entries": 3,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 5,
+  "chars_total": 21284,
+  "furniture_lines_stripped": 4
+ }
+}

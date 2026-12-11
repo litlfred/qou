@@ -1,0 +1,42 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "voice-branch-jargon": [
+      {
+        "field_hash": {
+          "md": "69bb8a6350ed",
+          "ts": "b5a785c79dd2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vbjg-bni2-tranche3-2026-11-28",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-28T22:55:41.707Z",
+        "reviewed_sha": "cce1e95fb1c82fd7b53a90bfc879ec6e6360818d",
+        "notes": "Remediated branch/formalisation commentary, raw labels, and mechanical titles into direct third-person Milnor prose (qou-bni2, qou-vbjg Tranche 3)."
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "69bb8a6350ed",
+          "ts": "b5a785c79dd2",
+          "lean": "c5eef623f51b",
+          "lean_statement": "270d1a32f8d8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:35:52.958Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "notes": "Exposition: ok. `braid` (l.47) matches the narrative's σ coefficientwise (checked: coefficient at k<l is f_lk; at k>l is f_lk + (q-q⁻¹) f_kl). Item 1: braid_hecke (l.61). Item 2: sign_iff (l.85), with hypotheses IsUnit q and IsUnit (q^2+1); the narrative's q(q+q⁻¹) = q^2+1 step is two_unit (l.78). Item 3: sym_iff (l.110), diag_isSym (l.130). Item 4: sign_one_iff_fermi (l.160) on Fin 5 over ℚ. Mirror paragraph: sign_mirror_iff_rev (l.190). Generic CommRing K. The narrative's 'q^2+1 ≠ 0' leaves q invertible implicit (it uses q⁻¹), which matches Lean over a field."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:35:52.958Z"
+}

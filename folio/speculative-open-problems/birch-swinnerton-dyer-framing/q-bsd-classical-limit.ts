@@ -9,7 +9,7 @@ export default remark({
     "rem:q-bsd-rank-zero",
     "quantum-observable-universe:def:categorical-mordell-weil",
     "quantum-observable-universe:rem:aether-gm-torsion",
-    "quantum-observable-universe:prop:ns-kummer-specialisation",
+    "quantum-observable-universe:conj:ns-kummer-specialisation",
     "quantum-observable-universe:thm:qu-to-qou",
   ],
   cites: ["tate1974"],

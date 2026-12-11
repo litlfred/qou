@@ -30,6 +30,7 @@ whole `det(Gram) = [n]_q!` ⇒ semisimplicity chain realised concretely at
 namespace QOU.Hecke
 
 open Polynomial Algebra QOU.MathlibExt
+open _root_.MathlibExt
 
 variable {K : Type*} [Field K]
 
@@ -127,7 +128,7 @@ theorem h2_regTraceGram_eq (q : K) :
     (sorry-free).** -/
 theorem h2_regTraceGram_det (q : K) :
     (BilinForm.toMatrix (h2Basis q)
-        (regTraceBilin K (AdjoinRoot (h2Poly q)))).det = qInt q 2 ^ 2 := by
+        (regTraceBilin K (AdjoinRoot (h2Poly q)))).det = qIntGeo q 2 ^ 2 := by
   rw [h2_regTraceGram_eq, h2GramMatrix_det]
 
 /-- **First fully axiom-free `WenzlCriterion` discharge (sorry-free).**  For

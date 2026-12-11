@@ -197,14 +197,14 @@ theorem rStar_lt_two : rStar < 2 := by
 /-- The balanced quantum integer `[n]_q = (q^n − q^{-n})/(q − q^{-1})`, written with real
 inverse powers `(q^n)⁻¹ = q^{-n}`. The α_EM-shape finite Habiro element `[k]_q·(1 − h²X)` has
 this as its dominant factor (the correction `(1−h²X)` is `≈ 1` for the categorical `X`). -/
-noncomputable def qInt (n : ℕ) (q : ℝ) : ℝ := (q ^ n - (q ^ n)⁻¹) / (q - q⁻¹)
+noncomputable def qIntBal (n : ℕ) (q : ℝ) : ℝ := (q ^ n - (q ^ n)⁻¹) / (q - q⁻¹)
 
 /-- **Bridge to the canonical balanced bracket.** The alias was refused — a proof
 below needs this literal body, with the inverse written `(q^n)⁻¹` rather than
 `q⁻¹^n` — so the consolidation is this equation rather than a substitution. -/
 theorem qInt_eq_canonical (n : ℕ) (q : ℝ) :
-    qInt n q = QOU.QInteger.qIntBal q n := by
-  simp [qInt, QOU.QInteger.qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal, inv_pow]
+    qIntBal n q = QOU.QInteger.qIntBal q n := by
+  simp [qIntBal, QOU.QInteger.qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal_eq_div, inv_pow]
 
 /-- `q − q⁻¹ ≠ 0` for `q > 1` (since `q⁻¹ < 1 < q`). -/
 theorem denom_ne (q : ℝ) (hq : 1 < q) : q - q⁻¹ ≠ 0 := by
@@ -214,14 +214,14 @@ theorem denom_ne (q : ℝ) (hq : 1 < q) : q - q⁻¹ ≠ 0 := by
   intro h; have := sub_eq_zero.mp h; linarith
 
 /-- `[1]_q = 1` exactly. -/
-theorem qInt_one (q : ℝ) (hq : 1 < q) : qInt 1 q = 1 := by
-  unfold qInt
+theorem qInt_one (q : ℝ) (hq : 1 < q) : qIntBal 1 q = 1 := by
+  unfold qIntBal
   simp only [pow_one]
   exact div_self (denom_ne q hq)
 
 /-- `[2]_q = q + q⁻¹`. -/
-theorem qInt_two (q : ℝ) (hq : 1 < q) : qInt 2 q = q + q⁻¹ := by
-  unfold qInt
+theorem qInt_two (q : ℝ) (hq : 1 < q) : qIntBal 2 q = q + q⁻¹ := by
+  unfold qIntBal
   have hq0 : (0:ℝ) < q := by linarith
   have hne : q - q⁻¹ ≠ 0 := denom_ne q hq
   have hnum : q ^ 2 - (q ^ 2)⁻¹ = (q + q⁻¹) * (q - q⁻¹) := by
@@ -235,7 +235,7 @@ between the quantum integers `[1]_q = 1` and `[2]_q = q + q⁻¹` for any `q` wi
 quantum integer `[k]_q`, no integer `k` lands on `r*`: `[1]_q = 1 < 3/2 < r* < 2 ≤ [2]_q`. A
 value hitting `r*` requires a NON-forced (fit) coefficient. -/
 theorem rStar_strictly_between_q1_q2 (q : ℝ) (hq : 1 < q) (hqq : 2 ≤ q + q⁻¹) :
-    qInt 1 q < rStar ∧ rStar < qInt 2 q := by
+    qIntBal 1 q < rStar ∧ rStar < qIntBal 2 q := by
   constructor
   · rw [qInt_one q hq]; linarith [rStar_gt_three_halves]
   · rw [qInt_two q hq]; linarith [rStar_lt_two]
@@ -244,7 +244,7 @@ theorem rStar_strictly_between_q1_q2 (q : ℝ) (hq : 1 < q) (hqq : 2 ≤ q + q�
 equal it; the α_EM-shape's leading factor cannot supply `r*` at any `q > 1` with
 `q + q⁻¹ ≥ 2` (0-fit). -/
 theorem no_bracketing_qInt_eq_rStar (q : ℝ) (hq : 1 < q) (hqq : 2 ≤ q + q⁻¹) :
-    qInt 1 q ≠ rStar ∧ qInt 2 q ≠ rStar := by
+    qIntBal 1 q ≠ rStar ∧ qIntBal 2 q ≠ rStar := by
   obtain ⟨h1, h2⟩ := rStar_strictly_between_q1_q2 q hq hqq
   exact ⟨ne_of_lt h1, (ne_of_lt h2).symm⟩
 

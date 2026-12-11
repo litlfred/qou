@@ -1,0 +1,24 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "hasse-schmidt-1937-differentialquotienten",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "bcad231230d697a538bd95e4458185f88cd7363144f96cce68b873c8bd432b2b",
+  "file": "hasse-schmidt-1937-differentialquotienten.pdf"
+ },
+ "provenance": {
+  "title": "Noch eine Begr\u00fcndung der Theorie der h\u00f6heren Differentialquotienten in einem algebraischen Funktionenk\u00f6rper einer Unbestimmten",
+  "authors": null,
+  "arxiv": null,
+  "doi": null
+ },
+ "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
+ "summary": {
+  "candidates": 0,
+  "by_kind": {},
+  "formalization_candidates": 0
+ },
+ "candidates": []
+}

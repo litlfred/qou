@@ -1,0 +1,39 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "gillard-sutcliffe2010",
+  "library": {
+    "docId": "arxiv-1007.2335v1",
+    "dir": "library/arxiv-1007.2335v1",
+    "pdf": "library/arxiv-1007.2335v1/1007.2335v1.pdf",
+    "stage": "candidates",
+    "pages": 11,
+    "sections": 6,
+    "arxiv": "1007.2335v1"
+  },
+  "type": "article-journal",
+  "title": "Hopf solitons in the Nicole model",
+  "author": [
+    {
+      "family": "Gillard",
+      "given": "Mike"
+    },
+    {
+      "family": "Sutcliffe",
+      "given": "Paul"
+    }
+  ],
+  "container-title": "Journal of Mathematical Physics",
+  "volume": "51",
+  "issue": "12",
+  "page": "122305",
+  "issued": {
+    "date-parts": [
+      [
+        2010
+      ]
+    ]
+  },
+  "DOI": "10.1063/1.3525805",
+  "URL": "https://doi.org/10.1063/1.3525805",
+  "note": "arXiv:1007.2335 [hep-th]. Crossref-verified DOI 10.1063/1.3525805. Held at library/arxiv-1007.2335v1/. Rated supporting in the bean qou-jl8h library relevance triage (Hopf solitons in the Nicole model)."
+}

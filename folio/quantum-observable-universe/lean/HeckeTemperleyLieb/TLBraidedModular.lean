@@ -26,7 +26,7 @@ proved here.
 No empirical input; everything is over an arbitrary field.
 
 -- Ref: [turaev1994] Quantum invariants of knots and 3-manifolds, ch. II.
--- Ref: [kirbymelvin1991] https://doi.org/10.1007/BF01239527
+-- Ref: [kirbymelvin1991] Kirby & Melvin, Invent. Math. 105 (1991) 473-545, https://doi.org/10.1007/BF01232277
 -/
 
 namespace QOU.HeckeTemperleyLieb.TLBraidedModular
@@ -51,7 +51,7 @@ noncomputable def braidS {δ ε : K} (A : K) (T : MarkovTower δ ε) (k : ℕ) :
     Matrix (Fin (k + 1)) (Fin (k + 1)) K :=
   fun i j => braidEntry A T i.val j.val
 
-theorem qInt_one' (ζ : Kˣ) : qInt ζ 1 = 1 := by simp [qInt]
+theorem qInt_one' (ζ : Kˣ) : qIntBal ζ 1 = 1 := by simp [qIntBal]
 
 /-- **`S` from braiding.** -/
 theorem braidS_eq_sMatrix (ω : Kˣ) (k : ℕ) (hζ : IsPrimitiveRoot (ω ^ 2) (2 * (k + 2))) {ε : K}
@@ -59,10 +59,10 @@ theorem braidS_eq_sMatrix (ω : Kˣ) (k : ℕ) (hζ : IsPrimitiveRoot (ω ^ 2) (
     (hε : (((ω ^ 2 : Kˣ) : K) + (((ω ^ 2)⁻¹ : Kˣ) : K)) * ε = 1) :
     braidS (ω : K) T k = sMatrix (ω ^ 2) k := by
   ext ⟨i, hi⟩ ⟨j, hj⟩
-  show braidEntry (ω : K) T i j = qInt (ω ^ 2) ((i + 1) * (j + 1))
+  show braidEntry (ω : K) T i j = qIntBal (ω ^ 2) ((i + 1) * (j + 1))
   match i, j, hi, hj with
   | 0, 0, _, _ =>
-    show T.τ 0 1 = qInt (ω ^ 2) 1
+    show T.τ 0 1 = qIntBal (ω ^ 2) 1
     rw [T.tr_one, qInt_one']
   | 0, j + 1, _, hj =>
     have h := vacuum_row_eq_sMatrix k hζ T hε j (by omega)
@@ -71,7 +71,7 @@ theorem braidS_eq_sMatrix (ω : Kˣ) (k : ℕ) (hζ : IsPrimitiveRoot (ω ^ 2) (
   | i + 1, 0, hi, _ =>
     have h := vacuum_row_eq_sMatrix k hζ T hε i (by omega)
     simp only [sMatrix, Fin.val_zero] at h
-    show (_ : K) ^ (i + 1) * T.τ i (jw _ i) = qInt (ω ^ 2) ((i + 1 + 1) * (0 + 1))
+    show (_ : K) ^ (i + 1) * T.τ i (jw _ i) = qIntBal (ω ^ 2) ((i + 1 + 1) * (0 + 1))
     rw [h, mul_comm]
   | i + 1, j + 1, hi, hj =>
     exact cable_row_eq_sMatrix ω k hζ T hε i j (by omega) (by omega)
@@ -99,7 +99,7 @@ theorem ribbon_jw (ω : Kˣ) (k : ℕ) {δ : K} (n : ℕ) (hS : JWSpec δ n) (hn
   rw [jw_mul_fullTwist hS, smul_smul, tMatrix, Matrix.diagonal_apply_eq,
     ← twist_eq_tMatrix ω n]
   congr 1
-  field_simp
+  rw [mul_comm _ (ω : K), ← mul_assoc, inv_mul_cancel₀ ω.ne_zero, one_mul]
 
 /-- **The modular relation for the braid-derived `S`.** `δ·(S T)³ = −G·S²`. -/
 theorem braid_modular_relation (ω : Kˣ) (k : ℕ) (hω : IsPrimitiveRoot ω (4 * (k + 2))) {ε : K}

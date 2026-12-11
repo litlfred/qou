@@ -1,0 +1,42 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "voice-branch-jargon": [
+      {
+        "field_hash": {
+          "md": "604351fb3993",
+          "ts": "e0119a8c91ce"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vbjg-bni2-tranche3-2026-11-28",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-28T22:55:41.706Z",
+        "reviewed_sha": "cce1e95fb1c82fd7b53a90bfc879ec6e6360818d",
+        "notes": "Remediated branch/formalisation commentary, raw labels, and mechanical titles into direct third-person Milnor prose (qou-bni2, qou-vbjg Tranche 3)."
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "604351fb3993",
+          "ts": "e0119a8c91ce",
+          "lean": "5bc0ed9eac6c",
+          "lean_statement": "73099aa36f9f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:35:42.565Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "notes": "Exposition: ok. Item 1: stateCharge_neg_alpha (l.46) is Q(-a)_S = -Q(a)_{s(S)}; even_neg_alpha_eq_odd (l.53) proves equality of Σ f(Q) for all f (so equal spectra) via the isoSwap reindex and sum_evenSubsets_eq_neg_odd (complement bijection), exactly the narrative's route. Item 2: stateCharge_toggle (l.66), toggle_even_iff_odd (l.78), electric_spectrum_even_eq_odd (l.85) at a=1/6 with qWeight5 4 = 0. Item 3: hypercharge_count_even = 6, hypercharge_count_odd = 0 (decide over 32 subsets) and no_hypercharge_bijection (l.114). 'Fixes the colour strands' is immediate (toggles only strand 4). The 'only their produc"
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:35:42.565Z"
+}

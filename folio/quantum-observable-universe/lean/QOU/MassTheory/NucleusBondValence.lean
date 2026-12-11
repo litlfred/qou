@@ -46,7 +46,6 @@ theorem two_mul_card_le_of_valence (E : Finset ι) (ends : ι → Finset V)
     (htwo : ∀ e ∈ E, (ends e).card = 2) (k : ℕ)
     (hval : ∀ v : V, (E.filter fun e => v ∈ ends e).card ≤ k) :
     2 * E.card ≤ k * Fintype.card V := by
-  classical
   have h1 : 2 * E.card = ∑ e ∈ E, (ends e).card := by
     rw [Finset.sum_congr rfl htwo, Finset.sum_const, smul_eq_mul, mul_comm]
   have h2 : ∑ e ∈ E, (ends e).card = ∑ v : V, (E.filter fun e => v ∈ ends e).card := by
@@ -80,7 +79,6 @@ theorem card_le_of_proper_colouring {k : ℕ} (E : Finset ι) (ends : ι → Fin
     (htwo : ∀ e ∈ E, (ends e).card = 2) (col : ι → Fin k)
     (hproper : ∀ e ∈ E, ∀ e' ∈ E, e ≠ e' → col e = col e' → Disjoint (ends e) (ends e')) :
     E.card ≤ k * (Fintype.card V / 2) := by
-  classical
   have hsplit : E.card = ∑ c : Fin k, (E.filter fun e => col e = c).card :=
     Finset.card_eq_sum_card_fiberwise (fun e _ => Finset.mem_univ (col e))
   rw [hsplit]
@@ -112,7 +110,7 @@ theorem tait_vs_valence (A : ℕ) :
 
 section Energy
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- **An attractive bond rewards the cap.** With bond value `b > 0`, the binding `b·M` of any bond
 count `M ≤ cap` is at most `b·cap`, with equality exactly at `M = cap`. -/
@@ -121,19 +119,29 @@ theorem binding_le_of_card_le (b : R) (hb : 0 < b) (M cap : ℕ) (h : M ≤ cap)
   refine ⟨mul_le_mul_of_nonneg_left (by exact_mod_cast h) hb.le, ?_⟩
   constructor
   · intro heq
-    exact_mod_cast mul_left_cancel₀ hb.ne' heq
+    exact_mod_cast (mul_right_injective₀ hb.ne' heq : (M : R) = cap)
   · rintro rfl
     rfl
 
 /-- **Per-nucleon bond count under a valence cap.** `2M ≤ kA` gives `M/A ≤ k/2`. At `k = 2`
-(the Artin chain's degree bound) this is `1`; at `k = N_c = 3` it is `3/2`. -/
-theorem perNucleon_le_of_valence (M A k : ℕ) (hA : 0 < A) (h : 2 * M ≤ k * A) :
-    (M : R) / A ≤ (k : R) / 2 := by
+(the Artin chain's degree bound) this is `1`; at `k = N_c = 3` it is `3/2`. Over an ordered
+ring, `A` and `2` are assumed units (automatic over an ordered field) and `/` is `Ring.inverse`. -/
+theorem perNucleon_le_of_valence (M A k : ℕ) (hA : 0 < A) (hAu : IsUnit (A : R))
+    (h2u : IsUnit (2 : R)) (h : 2 * M ≤ k * A) :
+    (M : R) * Ring.inverse (A : R) ≤ (k : R) * Ring.inverse 2 := by
   have hA' : (0 : R) < A := by exact_mod_cast hA
-  rw [div_le_div_iff₀ hA' (by norm_num : (0 : R) < 2)]
+  have ea : (A : R) * Ring.inverse (A : R) = 1 := Ring.mul_inverse_cancel _ hAu
+  have et : (2 : R) * Ring.inverse 2 = 1 := Ring.mul_inverse_cancel _ h2u
+  have ha : 0 < Ring.inverse (A : R) := by
+    by_contra hn; push_neg at hn; nlinarith
+  have ht : 0 < Ring.inverse (2 : R) := by
+    by_contra hn; push_neg at hn; nlinarith
   have : ((2 * M : ℕ) : R) ≤ ((k * A : ℕ) : R) := by exact_mod_cast h
   push_cast at this
-  linarith
+  have key : 2 * (M : R) * (Ring.inverse (A : R) * Ring.inverse 2) ≤
+      (k : R) * A * (Ring.inverse (A : R) * Ring.inverse 2) :=
+    mul_le_mul_of_nonneg_right this (mul_pos ha ht).le
+  linear_combination key - (M : R) * Ring.inverse (A : R) * et + (k : R) * Ring.inverse 2 * ea
 
 end Energy
 

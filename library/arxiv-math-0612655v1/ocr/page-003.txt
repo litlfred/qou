@@ -1,0 +1,44 @@
+The proof is systematic. We start (proposition by making a list of
+the pairs (G,H) such that G/H is likely, for topological reasons, to admit an
+invariant nearly Kahler structure. The homogeneous spaces that appear in this
+list are the four compact 6-dimensional examples of 3-symmetric spaces found
+i . Then, we show, for each space, that there exists no other homogeneous
+nearly Kahler structure than the canonical almost complex structure on it.
+
+As a consequence, this article is mainly focused on examples. However, the
+four spaces in question are quite representative of a number of features in nearly
+Kahler geometry. Thus, it might be read as a sort of survey on the topic (though
+very different from the one written by Nagy in the same handbook). Section
+2 contains the most difficult point in the proof of theorem[I] We look for left-
+invariant nearly Kahler structures on S° x S°. For this we had to use the algebra
+of differential forms on the manifold, nearly Kahler manifolds in dimension 6
+being characterized, by the work of Reyes-Carrién [38] or Hitchin [31], by a
+differential system on the canonical SU(3)-structure. Section 3 is devoted to
+two homogeneous spaces CP? and F* that are the twistor spaces of two 4-
+dimensional manifolds: respectively S4 and CP?. We take the opportunity to
+specify the relation between nearly Kahler geometry and twistor theory. Weak
+holonomy stands in the background of section 4 on the 6-sphere. Indeed, we
+may derive this notion from that of special holonomy trough the construction
+of the Riemannian cone. Six-dimensional nearly Kahler - or weak holonomy
+SU(3) — structures on S®° are in one-to-one correspondance with constant 3-
+forms, inducing a reduction of the holonomy to Gz on R’. Finally, in section
+1, we introduce the notions and speak of 3-symmetric spaces in general and in
+section 5, we provide the missing elements for the proof of theorems [I] and
+
+We should mention here the remaining conjecture on nearly Kahler mani-
+folds:
+
+Conjecture 2. Every compact nearly Kahler manifold is a 3-symmetric space.
+
+That this conjecture is still open means in particular that the homogeneous
+spaces presented along this article are the only known compact (or equivalently,
+complete) examples in dimension 6. Again by the work of Nagy [36], it may be
+separated in two restricted conjectures. The first one relates to a similar conjec-
+ture on quaternion-Kahler manifolds and symmetric spaces, for which there are
+many reasons to believe that it is true (to begin with, it was solved by Poon and
+Salamon [37] in dimension 8 and recently by Haydeé and Rafael Herrera [28] in
+dimension 12). The second may be formulated: the only compact, simply con-
+nected, irreducible (with respect to the holonomy of the intrinsic connection),
+6-dimensional, nearly Kahler manifold is the sphere S® — and concerns the core
+of the nearly Kahler geometry: the fundamental explanation of the rareness of
+such manifolds or the difficulty to produce non-homogeneous examples.

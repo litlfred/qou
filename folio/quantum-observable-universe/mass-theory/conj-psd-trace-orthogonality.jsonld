@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/conj-psd-trace-orthogonality",
@@ -28,7 +27,7 @@
     "open-conjecture",
     "bar-involution"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.PSDTraceOrthogonality.psd_trace_orthogonality_holds_for_all_atoms",
+  "leanRef": "qou:QOU.BraidKnot.PSDTraceOrthogonality.psd_trace_orthogonality_holds_for_all_atoms",
   "text": "conj-psd-trace-orthogonality.md",
   "leanSource": "conj-psd-trace-orthogonality.lean",
   "provenance": "authored"

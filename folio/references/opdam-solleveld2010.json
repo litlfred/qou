@@ -1,0 +1,34 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "opdam-solleveld2010",
+  "library": {
+    "docId": "arxiv-1011.0679v2",
+    "dir": "library/arxiv-1011.0679v2",
+    "pdf": "library/arxiv-1011.0679v2/1011.0679v2.pdf",
+    "stage": "candidates",
+    "pages": 22,
+    "sections": 12,
+    "arxiv": "1011.0679v2"
+  },
+  "type": "article",
+  "title": "A formula of Arthur and affine Hecke algebras",
+  "author": [
+    {
+      "family": "Opdam",
+      "given": "Eric"
+    },
+    {
+      "family": "Solleveld",
+      "given": "Maarten"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2010
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1011.0679",
+  "note": "arXiv:1011.0679 [math.RT]. arXiv preprint (metadata verified via arXiv API). Held at library/arxiv-1011.0679v2/. Rated supporting in the bean qou-jl8h library relevance triage (Euler-Poincare pairing of tempered reps of affine Hecke algebras)."
+}

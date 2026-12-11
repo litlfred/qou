@@ -1,0 +1,39 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lobo-ward2011",
+  "library": {
+    "docId": "arxiv-1012.4090v1",
+    "dir": "library/arxiv-1012.4090v1",
+    "pdf": "library/arxiv-1012.4090v1/1012.4090v1.pdf",
+    "stage": "candidates",
+    "pages": 5,
+    "sections": 5,
+    "arxiv": "1012.4090v1"
+  },
+  "type": "article-journal",
+  "title": "Generalized Skyrme Crystals",
+  "author": [
+    {
+      "family": "Lobo",
+      "given": "J. Silva"
+    },
+    {
+      "family": "Ward",
+      "given": "R. S."
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "volume": "696",
+  "issue": "3",
+  "page": "283-287",
+  "issued": {
+    "date-parts": [
+      [
+        2011
+      ]
+    ]
+  },
+  "DOI": "10.1016/j.physletb.2010.12.037",
+  "URL": "https://doi.org/10.1016/j.physletb.2010.12.037",
+  "note": "arXiv:1012.4090 [hep-th]. Crossref-verified DOI 10.1016/j.physletb.2010.12.037. Held at library/arxiv-1012.4090v1/. Rated supporting in the bean qou-jl8h library relevance triage (Skyrme crystals on squashed 3-sphere)."
+}

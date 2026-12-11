@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/conj-kashaev-volume-conjecture",
@@ -25,7 +24,15 @@
     "references/zagier1986",
     "references/neumann-zagier1985",
     "references/arxiv-hep-th-0306165v1",
-    "references/baseilhac2026"
+    "references/baseilhac2026",
+    "references/andersen-hansen2006",
+    "references/garoufalidis-le-2011",
+    "references/vanderveen2008",
+    "references/ohtsuki2016",
+    "references/ohtsuki-yokota2018",
+    "references/ohtsuki2017-seven-crossings",
+    "references/chen-zhu-twist-knots-ii-2023",
+    "references/kashaev-tirkkonen2014"
   ],
   "tags": [
     "tier:famous",
@@ -36,7 +43,7 @@
     "axiom-class",
     "open-problem"
   ],
-  "leanRef": "qou:BraidKnotOctonion.Kashaev.VolumeConjecture",
+  "leanRef": "qou:QOU.Kashaev.VolumeConjecture",
   "text": "kashaev-volume-conjecture.md",
   "leanSource": "kashaev-volume-conjecture.lean",
   "provenance": "authored"

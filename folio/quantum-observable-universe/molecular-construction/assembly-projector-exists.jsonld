@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/prop-assembly-projector-exists",
@@ -28,7 +27,7 @@
     "q-young-symmetrizer",
     "delocalization"
   ],
-  "leanRef": "qou:QOU.Molecular.symmetric_assembly_projector_exists",
+  "leanRef": "qou:QOU.Molecular.symmetric_assembly_projector_idempotent",
   "text": "assembly-projector-exists.md",
   "leanSource": "assembly-projector-exists.lean",
   "provenance": "authored"

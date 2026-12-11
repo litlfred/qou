@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration `y_lambda_cyclotomic_factorization` proves, for $n = 2$ only, that the stated cyclotomic denominator is nonzero, so the two numerators can be divided by it; that $y_\\lambda = P_\\lambda/D_n$ for the Jones–Markov coefficients, and the cases $n = 3, 4$, are not formalised." },
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
     {
       kind: "status",
@@ -43,7 +44,7 @@ Rewritten to assert the **structural** claim this proposition actually makes —
   title:
     "Cyclotomic factorisation of $y_\\lambda$ at $H_n(R, q)$ for small $n$ via Wenzl-bridge",
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.y_lambda_cyclotomic_factorization",
+    ref: "qou:QOU.MassTheory.Backing.YLambdaCyclotomicFactorization.y_lambda_cyclotomic_factorization",
     validation: "not_checked",
   },
   uses: ["prop:y-lambda-closed-form-wenzl-bridge"],

@@ -26,7 +26,7 @@ The read-back. Assembling it into `rskPair` injectivity, then surjectivity, then
 Pure combinatorics on `ℕ`; nothing archimedean.
 -/
 
-namespace QOU.Mathlib.Schensted
+namespace Schensted
 
 /-- Every entry of `Q` is strictly below `s` — the freshness invariant, in the form that
 propagates. -/
@@ -105,4 +105,4 @@ theorem qRowOf_qAppendSteps_zero (is : List ℕ) (k : ℕ) (hk : k < is.length) 
   have := qRowOf_qAppendSteps [] is 0 (allLt_nil 0) k hk
   simpa using this
 
-end QOU.Mathlib.Schensted
+end Schensted

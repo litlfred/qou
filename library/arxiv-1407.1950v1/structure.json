@@ -1,0 +1,407 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-1407.1950v1",
+ "source": {
+  "file": "1407.1950v1.pdf",
+  "sha256": "f2aea089fbe26a6addac115aa2cb75d1b30c26110553488c6f13d0f321dc2e3b",
+  "bytes": 5476376,
+  "pages": 10,
+  "text_source": "embedded",
+  "extractor": "pymupdf",
+  "mtime": "2026-11-28T21:39:37Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "1407.1950",
+   "version": "1",
+   "primary_class": "cond-mat.mes-hall",
+   "stamp_date": "8 Jul 2014"
+  },
+  "doi": null,
+  "title": "An addressable quantum dot qubit with fault-tolerant control \ufb01delity",
+  "authors_raw": "Dehollain,1 J.T. Muhonen,1 F.E. Hudson,1 K.M. Itoh,3 A. Morello,1 and A.S. Dzurak1",
+  "title_lines": [
+   "An addressable quantum dot qubit with fault-tolerant control fidelity",
+   "M. Veldhorst,1 J.C.C. Hwang,1 C.H. Yang,1 A.W. Leenstra,2 B. de Ronde,2 J.P"
+  ],
+  "abstract": null,
+  "docinfo": {
+   "Producer": "pdfTeX-1.40.12",
+   "Creator": "LaTeX with hyperref package",
+   "CreationDate": "D:20140709001833Z"
+  },
+  "title_raw": "An addressable quantum dot qubit with fault-tolerant control-fidelity",
+  "title_source": "heading",
+  "title_verified": true,
+  "title_evidence": {
+   "heading": "An addressable quantum dot qubit with fault-tolerant control \ufb01delity",
+   "outline": "References",
+   "text": "An addressable quantum dot qubit with fault-tolerant control-fidelity",
+   "corroborated_by": [
+    "text"
+   ],
+   "browser_print": false
+  }
+ },
+ "toc": [],
+ "toc_source": "undetermined",
+ "toc_undetermined_reason": "8 inferred entries, 100% of them starting on page(s) 7, 9 of 10 \u2014 a list found ON a page, not the document's structure",
+ "granularity": "page",
+ "structure_note": "No outline, and no inferred contents could be trusted (8 inferred entries, 100% of them starting on page(s) 7, 9 of 10 \u2014 a list found ON a page, not the document's structure): one section per page.",
+ "figures": [
+  {
+   "kind": "figure",
+   "number": "1",
+   "title": "Silicon quantum dot qubit with SET readout and on-chip microwave spin control. a SEM colored image and b schematic diagram of the device. The quantum dot structure (labels C and G) can be operated as a single or double quantum dot by appropriate biasing of gate electrodes G1-G4. The con\ufb01nement gate",
+   "page": 2,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "2"
+  },
+  {
+   "kind": "figure",
+   "number": "2",
+   "title": "Electron spin resonance (ESR) and Rabi oscillations. a Pulsing scheme for qubit control and readout. The Zeeman-split electron spin levels are plunged to an energy EP using gate G4 and ESR pulses are applied to rotate the spin on the Bloch sphere. Subsequently, the electron levels are increased to s",
+   "page": 3,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "3"
+  },
+  {
+   "kind": "figure",
+   "number": "3",
+   "title": "Qubit coherence. The spin state statistics are normalized with respect to the visibility to account for \ufb02uctuations between different measurements. a By varying the delay time \u03c4w between two \u03c0x/2 pulses (see inset), Ramsey oscillations arise in the spin-up",
+   "page": 4,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "4"
+  },
+  {
+   "kind": "figure",
+   "number": "4",
+   "title": "Control \ufb01delity analysis via randomized benchmarking of Clifford gates. The performance of each Clifford gate is tested by interleaving them with random Clifford gates. From the decay we infer an average \ufb01delity of 99.59%, above the threshold required for quantum error correction using surface codes",
+   "page": 5,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "5"
+  },
+  {
+   "kind": "figure",
+   "number": "5",
+   "title": "Gate-voltage tunability of the qubit operation frequency and of the valley splitting. a Measured valley splitting Evs, obtained using the method of Yang et al. [26], as a function of the con\ufb01nement gate potential VC. Inset: Electron spin states for the two-valley system, with an anticrossing when th",
+   "page": 5,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "5"
+  },
+  {
+   "kind": "figure",
+   "number": "6",
+   "title": "Single-shot readout of the last electron. 2D color map showing the SET readout signal ISET when a 3-pulse sequence applied to G4, consisting of a load, read and empty phase. The read phase level is tuned from -1.5 to 1.5 mV around the Fermi energy of the reservoir R. At 0 mV the Zeeman spin-split le",
+   "page": 7,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "7"
+  },
+  {
+   "kind": "figure",
+   "number": "7",
+   "title": "Minimum ESR linewidth. At -20 dBm we \ufb01nd the narrowest ESR linewidth of (2.4 \u00b1 0.2) kHz. This ESR linewidth is by far the narrowest obtained line width in any realized quantum dot qubit thus far and is the direct result of the long dephasing time in puri\ufb01ed",
+   "page": 8,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "8"
+  },
+  {
+   "kind": "figure",
+   "number": "8",
+   "title": "Peak histogram and tunnel times of single-shot readout. We have used the same data as for the Rabi oscillations shown in Fig. 2c, to calculate the qubit \ufb01delities. a Peak histogram as a function of the current. The black dotted line corresponds to the measurement, and the blue short-dashed, green da",
+   "page": 8,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "8"
+  },
+  {
+   "kind": "figure",
+   "number": "9",
+   "title": "Clifford based randomized benchmarking and CP sequences. a The spin up fraction (normalized with respect to the visibility) is measured as a function of number of \u03c0-pulses in a CP sequence. Inset: two \u03c0/2 pulses are applied with increasing phase difference, demonstrating that the full Bloch sphere c",
+   "page": 9,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "9"
+  },
+  {
+   "kind": "figure",
+   "number": "10",
+   "title": "Hot-spot relaxation rate \u03931 measurements to determine the valley anticrossing point. By measuring the magnetic \ufb01eld dependence of the relaxation rate, we can determine the valley splitting energy EV S. Using gate voltages C and G4 we can tune the valley splitting to be larger or smaller than the Zee",
+   "page": 9,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "9"
+  }
+ ],
+ "pages": [
+  {
+   "physical": 1,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 2,
+   "label": "2",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "3",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "4",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "5",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 6,
+   "label": "6",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 7,
+   "label": "7",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 8,
+   "label": "8",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 9,
+   "label": "9",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 10,
+   "label": "10",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "page-001",
+   "number": null,
+   "title": "Page 1",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "n_chars": 5826,
+   "n_words": 904,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "page-002",
+   "number": null,
+   "title": "Page 2",
+   "level": 1,
+   "page_start": 2,
+   "page_end": 2,
+   "n_chars": 3821,
+   "n_words": 661,
+   "label_start": "2",
+   "label_end": "2"
+  },
+  {
+   "id": "page-003",
+   "number": null,
+   "title": "Page 3",
+   "level": 1,
+   "page_start": 3,
+   "page_end": 3,
+   "n_chars": 3654,
+   "n_words": 625,
+   "label_start": "3",
+   "label_end": "3"
+  },
+  {
+   "id": "page-004",
+   "number": null,
+   "title": "Page 4",
+   "level": 1,
+   "page_start": 4,
+   "page_end": 4,
+   "n_chars": 4593,
+   "n_words": 782,
+   "label_start": "4",
+   "label_end": "4"
+  },
+  {
+   "id": "page-005",
+   "number": null,
+   "title": "Page 5",
+   "level": 1,
+   "page_start": 5,
+   "page_end": 5,
+   "n_chars": 4592,
+   "n_words": 719,
+   "label_start": "5",
+   "label_end": "5"
+  },
+  {
+   "id": "page-006",
+   "number": null,
+   "title": "Page 6",
+   "level": 1,
+   "page_start": 6,
+   "page_end": 6,
+   "n_chars": 2645,
+   "n_words": 416,
+   "label_start": "6",
+   "label_end": "6"
+  },
+  {
+   "id": "page-007",
+   "number": null,
+   "title": "Page 7",
+   "level": 1,
+   "page_start": 7,
+   "page_end": 7,
+   "n_chars": 5242,
+   "n_words": 920,
+   "label_start": "7",
+   "label_end": "7"
+  },
+  {
+   "id": "page-008",
+   "number": null,
+   "title": "Page 8",
+   "level": 1,
+   "page_start": 8,
+   "page_end": 8,
+   "n_chars": 4777,
+   "n_words": 850,
+   "label_start": "8",
+   "label_end": "8"
+  },
+  {
+   "id": "page-009",
+   "number": null,
+   "title": "Page 9",
+   "level": 1,
+   "page_start": 9,
+   "page_end": 9,
+   "n_chars": 5006,
+   "n_words": 907,
+   "label_start": "9",
+   "label_end": "9"
+  },
+  {
+   "id": "page-010",
+   "number": null,
+   "title": "Page 10",
+   "level": 1,
+   "page_start": 10,
+   "page_end": 10,
+   "n_chars": 847,
+   "n_words": 133,
+   "label_start": "10",
+   "label_end": "10"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 0,
+  "toc_inferred_entries": 8,
+  "toc_inferred_mean_confidence": 0.7,
+  "toc_inferred_empty_share": 0.0,
+  "toc_inferred_method": "font",
+  "figure_entries": 10,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 10,
+  "chars_total": 41003,
+  "furniture_lines_stripped": 9,
+  "outline_rejected": "0 of 2 outline entries name a heading the pages print (< 50%), e.g. \"References\""
+ }
+}

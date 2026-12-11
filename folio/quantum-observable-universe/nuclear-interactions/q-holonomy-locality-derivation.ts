@@ -13,6 +13,6 @@ export default remark({
     "kohno-drinfeld",
     "locality-derivation",
   ],
-  uses: ["rem:soft-confinement-at-q0"],
+  uses: ["rem:soft-confinement-at-q0", "conj:crossing-graded-mass-expansion"],
   cites: ["kohno1987"],
 });

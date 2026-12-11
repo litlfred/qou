@@ -1,54 +1,9 @@
-The framework's Standard-Model results are not confined to this appendix. They
-are distributed across several chapters, and the two strongest are not stated
-here at all. This section is the index; it moves no material, because each block
-is correctly placed for its own chapter's argument, and relocating them would
-create backward edges elsewhere. What was missing was a way to find them.
+The Standard-Model results of the framework do not all live in this appendix, and the two strongest are not stated here at all. Each block sits in the chapter whose argument needs it, so the results are scattered across the paper. This section says where they are and how much each one establishes.
 
-## What is derived
+Only two results are derived, with a third partial. The first is the Coulomb charge $Q = w/2$ together with the third isospin component $I_3$ on the nucleon doublet ([Coulomb charge](#def:coulomb-charge), [gauge truncation](#conj:sm-gauge-truncation)). Here the per-crossing coupling $c = 1/2$ is fixed by the structure, not fitted. Its reach is narrow, though: the identification of $I_3$ is a two-point match of sign and ratio on the proton–neutron doublet, scale-free, and it does not make $I_3$ an output for general states. Weak isospin is no longer counted: $T_3$ was read as the sign of the quark's crossing, but crossing orientation marks particle against antiparticle, so $T_3$ is the weight of the strand, a module datum like $Q$ and $Y$ ([up quark](#def:up-quark)). The second is partial: the fine-structure constant $\alpha_{\mathrm{EM}}$ to $0.313$ parts per billion under the proton pin, with three classes still unproved and the choice of anchor making up the residual. Everything else on this surface is standard representation theory, a proved negative, an identification without a derivation, or open.
 
-Three items, corpus-wide. Everything else on this surface is standard
-representation theory, a proved negative, a precise identification
-without a derivation, or open.
+The rest of the Standard-Model and flavour content is carried by eleven blocks in five chapters. The categorical Weinberg angle is in the nuclear-interactions chapter. The complex-mass constituent functional and the flavour-split Habiro derivation are in mass theory. The electroweak torus-link triplet and the involution pair are in the knots, particles and confinement chapter. The survey of CP violation is in physical observations, and the multiplet classification, with its null results, is in the eightfold-way chapter. Four results are not yet stated in any chapter: the weak-isospin grading $T_3$, the $T_3$ selection of meson operators, the $\alpha_{\mathrm{EM}}$ form ladder with its anchor dominance, and the scoping of a first-stage extraction of quark masses.
 
-| Result | Where | Status |
-|---|---|---|
-| Coulomb charge $Q = w/2$, and $I_3$ on the nucleon doublet | [Coulomb charge](#def:coulomb-charge), [gauge truncation](#conj:sm-gauge-truncation) | derived; the per-crossing coupling $c = 1/2$ is structurally fixed, not fitted |
-| Weak isospin $T_3 = \mathrm{sign}(\kappa)/2$ as a grading orthogonal to the generation winding | not yet stated in a chapter | derived from an oriented crossing already in the corpus; closes Gell-Mann–Nishijima |
-| $\alpha_{\mathrm{EM}}$ to $0.313$ parts per billion under the proton pin | not yet stated in a chapter | partial: three unproved classes remain, and the anchor choice constitutes the residual |
+What these derivations give is, first of all, the removal of false successes. Against one derived entry stand five withdrawals and several proved negatives, and the negatives are worth more. The Gell-Mann–Okubo formula, the decuplet equal-spacing rule behind the prediction of the $\Omega^-$, and the Coleman–Glashow relation are each proved to hold *identically* for any first-order breaking of the octet. Reproducing them is therefore evidence for nothing. Removing them as targets matters more than most positive results would, because it stops a success that carries no information from being counted as one.
 
-Scope on the first of these: the $I_3$ identification is a two-point
-sign-and-ratio match on the proton–neutron doublet. It matches sign and ratio,
-scale-free; it does not make $I_3$ an output for general states.
-
-## Where the rest is
-
-Eleven blocks outside this appendix carry Standard-Model or flavour content,
-across five chapters, together with results that no chapter yet states.
-
-| Chapter | Carries |
-|---|---|
-| `nuclear-interactions` | the categorical Weinberg angle |
-| `mass-theory` | the complex-mass constituent functional; the flavour-split Habiro derivation |
-| `knots-particles-confinement` | the electroweak torus-link triplet; the involution pair |
-| `observations` | the CP-violation survey |
-| `eightfold-way` | the multiplet classification and its null results |
-
-Not yet stated in any chapter: the weak-isospin grading $T_3$, the
-$T_3$ selection of meson operators, the $\alpha_{\mathrm{EM}}$ form ladder and
-its anchor dominance, and the stage-1 quark-mass extraction scoping.
-
-## The dominant mode of contribution is deletion
-
-A reader asking what these derivations give should be told this first. The
-surface carries five self-withdrawals and several proved negatives
-against one derived entry, and the negatives are worth more. Gell-Mann–Okubo,
-the decuplet equal-spacing rule behind the $\Omega^-$ prediction, and the
-Coleman–Glashow relation are each proved to hold *identically* for any
-first-order octet breaking. Reproducing them is therefore evidence for nothing,
-and removing them as derivation targets is a larger contribution than most
-positive results would have been, because it stops a zero-information success
-from being counted as one.
-
-The testable content is what remains: their deviations, respectively about
-$6\%$, $9.2\%$ and $0.8\%$. The framework derives no second-order term, so it
-predicts zero for all three.
+What remains testable is how far each relation fails: about $6\%$, $9.2\%$ and $0.8\%$ respectively. The framework derives no second-order term, so it predicts zero for all three.

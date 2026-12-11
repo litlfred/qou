@@ -19,6 +19,8 @@ import QOU.StandardModel.ElectroweakVevGaps
 import QOU.StandardModel.OqSU2HaarYukawaAndPodlesHiggs
 import QOU.Transcendental.MassTheory.AlphaEmFormCConditionalContent
 import QOU.Transcendental.MassTheory.BringSchwingerNormalizationDerivationReal
+import QOU.Transcendental.StandardModel.ElectroweakBringSchwingerBridgeReal
+import QOU.Transcendental.StandardModel.ElectroweakVevFixedPointDecompositionReal
 import QOU.Transcendental.StandardModel.ElectroweakVevGapsReal
 
 /-!
@@ -89,8 +91,8 @@ namespace ElectroweakConditionalDischarge
 
 open QOU.BringsSurface.BringMapChain (σ α numCycles_σ numCycles_α numCycles_σα
   bring_chi bring_genus bring_connected)
-open QOU.RiemannSurface.CombinatorialMapEuler (numCycles)
-open QOU.RiemannSurface.MapGenusNonneg (orbits)
+open CombinatorialMapEuler (numCycles)
+open MapGenusNonneg (orbits)
 open QOU.Core.LawvereCut (Cut Coev CutEvaluation)
 open QOU.MassTheory.EmVertexPairScalarChain (HeckeGen)
 open QOU.MassTheory.EmPhotonJoinRules (barOdd_eq)
@@ -609,7 +611,8 @@ def ewNvProtonCut : Cut ℚ :=
    `cH ∈ [392741669/5×10¹¹, 785483339/10¹²]`,
    `ewClearedVevCubic T H cH ewNvProtonLo < 0 < ewClearedVevCubic T H cH ewNvProtonHi` and every
    root `N ≥ 200` lies strictly inside `ewNvProtonCut` (`ewNvProtonCut.Contains N`);
-3. Under `[Coev E]`, any observable whose cut contains `x` and `y` pins `x = y` uniquely. -/
+3. Any two roots contained in `ewNvProtonCut` differ by at most `3 / 10¹⁰` (finite-resolution
+   comparison, no axiom; replaces a generic `[Coev E]` uniqueness clause, owner ruling 2026-11-30). -/
 theorem ewNvProton_cut_certified :
     ewNvProtonCut.WithinResolution (3 / 10000000000) ∧
     (∀ T H cH : ℚ,
@@ -619,15 +622,15 @@ theorem ewNvProton_cut_certified :
       ewClearedVevCubic T H cH ewNvProtonLo < 0 ∧
       0 < ewClearedVevCubic T H cH ewNvProtonHi ∧
       ∀ N : ℚ, 200 ≤ N → ewClearedVevCubic T H cH N = 0 → ewNvProtonCut.Contains N) ∧
-    (∀ {R : Type*} (E : CutEvaluation R ℚ) [Coev E] (r : R) (x y : ℚ),
-      (E.cut r).Contains x → (E.cut r).Contains y → x = y) := by
-  refine ⟨?_, ?_, fun E _ r x y hx hy => Coev.unique_value E r hx hy⟩
-  · have hres :=
-      Cut.ofInterval_withinResolution ewNvProtonLo ewNvProtonHi
-        (by unfold ewNvProtonLo ewNvProtonHi; norm_num)
-    have hwidth : ewNvProtonHi - ewNvProtonLo ≤ 3 / 10000000000 := by
-      unfold ewNvProtonLo ewNvProtonHi; norm_num
-    exact hres.mono hwidth
+    (∀ x y : ℚ, ewNvProtonCut.Contains x → ewNvProtonCut.Contains y →
+      |x - y| ≤ 3 / 10000000000) := by
+  have hres0 :=
+    Cut.ofInterval_withinResolution ewNvProtonLo ewNvProtonHi
+      (by unfold ewNvProtonLo ewNvProtonHi; norm_num)
+  have hwidth : ewNvProtonHi - ewNvProtonLo ≤ 3 / 10000000000 := by
+    unfold ewNvProtonLo ewNvProtonHi; norm_num
+  have hres : ewNvProtonCut.WithinResolution (3 / 10000000000) := hres0.mono hwidth
+  refine ⟨hres, ?_, fun x y hx hy => hres.abs_sub_le hx hy⟩
   · intro T H cH hTlo hThi hHlo hHhi hcHlo hcHhi
     have hlo_bound :
         ewClearedVevCubic (262418473706849 / 1000000000000) (80011044097 / 1000000000000)
@@ -695,7 +698,7 @@ class MinimalElectroweakVevBridgeClass (q Nv α_v : ℝ) : Prop where
       treeK q 1 +
       perCarrierZeroMode 3 ((bringMapBettiOne / 2 : ℤ) : ℝ) +
       signRule (oneLoopB0 (2 : ℝ) (12 * (1 / 2)) (1 / 2)) *
-        α_v * ewHabiroNorm q * (1 - (ewHbarQ q) ^ 2 * α_v)
+        α_v * ewHabiroNorm q * (1 - (hbarQ q) ^ 2 * α_v)
 
 /-- **Master Conditional Reduction Theorem (`MinimalElectroweakVevBridgeClass` ⇒ all 3 EW classes):**
 Under `[MinimalElectroweakVevBridgeClass q Nv α_v]`, `EwVevReducedHypotheses`, `EwVevHypotheses`,
@@ -706,11 +709,11 @@ theorem minimalEwBridge_discharges_legacy_classes (q Nv α_v : ℝ)
     EwVevReducedHypotheses
       q Nv (treeK q 1) (perCarrierZeroMode 3 4)
       (signRule (oneLoopB0 (2 : ℝ) (12 * (1 / 2)) (1 / 2)))
-      ((ewHbarQ q) ^ 2) α_v (oneLoopB0 (2 : ℝ) (12 * (1 / 2)) (1 / 2)) 1 ∧
+      ((hbarQ q) ^ 2) α_v (oneLoopB0 (2 : ℝ) (12 * (1 / 2)) (1 / 2)) 1 ∧
     EwVevHypotheses
       q Nv (treeK q 1) (perCarrierZeroMode 3 4)
       (signRule (oneLoopB0 (2 : ℝ) (12 * (1 / 2)) (1 / 2)))
-      ((ewHbarQ q) ^ 2) α_v ∧
+      ((hbarQ q) ^ 2) α_v ∧
     ElectroweakVevFixedPointClass q α_v ∧
     ewFixedPointCubic q α_v = 0 := by
   have hg4 : ((bringMapBettiOne / 2 : ℤ) : ℝ) = 4 := by
@@ -720,7 +723,7 @@ theorem minimalEwBridge_discharges_legacy_classes (q Nv α_v : ℝ)
       EwVevReducedHypotheses
         q Nv (treeK q 1) (perCarrierZeroMode 3 4)
         (signRule (oneLoopB0 (2 : ℝ) (12 * (1 / 2)) (1 / 2)))
-        ((ewHbarQ q) ^ 2) α_v (oneLoopB0 (2 : ℝ) (12 * (1 / 2)) (1 / 2)) 1 :=
+        ((hbarQ q) ^ 2) α_v (oneLoopB0 (2 : ℝ) (12 * (1 / 2)) (1 / 2)) 1 :=
     { Nv_pos := inst.Nv_pos
       assembly := by rw [← hg4]; exact inst.su2_vev_assembly
       tree := rfl
@@ -734,7 +737,7 @@ theorem minimalEwBridge_discharges_legacy_classes (q Nv α_v : ℝ)
       EwVevHypotheses
         q Nv (treeK q 1) (perCarrierZeroMode 3 4)
         (signRule (oneLoopB0 (2 : ℝ) (12 * (1 / 2)) (1 / 2)))
-        ((ewHbarQ q) ^ 2) α_v :=
+        ((hbarQ q) ^ 2) α_v :=
     @ewVevReduced_imp_hypotheses _ _ _ _ _ _ _ _ 1 hred
   have hcls : ElectroweakVevFixedPointClass q α_v :=
     @ewVevHypotheses_imp_class _ _ _ _ _ _ _ hhyp
@@ -770,7 +773,7 @@ noncomputable def trivialModelMinimalEwBridge :
     rw [hH_z']
     nlinarith
   obtain ⟨α_v, ⟨hα_in, hα_root⟩, _⟩ :=
-    ewShapeCubic_existsUnique_root hT_pos (le_of_lt hH_pos) (sq_nonneg (ewHbarQ q)) hHT
+    ewShapeCubic_existsUnique_root hT_pos (le_of_lt hH_pos) (sq_nonneg (hbarQ q)) hHT
   have hα_pos : 0 < α_v := hα_in.1
   have hα_ne : α_v ≠ 0 := ne_of_gt hα_pos
   have hfp : IsElectroweakVevFixedPoint q α_v := by
@@ -868,7 +871,7 @@ theorem electroweakDressingFactor_iff_half_qInt2 (q : ℝ) (hq : 1 < q) (D : ℝ
     have htarget : 2 * q * (qIntBal q 2 / 2) = 1 + q ^ 2 := by
       rw [hb2]; linear_combination hqq
     have hdiff : (2 * q) * (D - qIntBal q 2 / 2) = 0 := by
-      linear_combination hlin + htarget
+      linear_combination hlin - htarget
     have h2q_ne : 2 * q ≠ 0 := by linarith
     rcases mul_eq_zero.mp hdiff with h1 | h2
     · exact absurd h1 h2q_ne
@@ -909,7 +912,7 @@ class BringZeroModeScaleIdentification (q Nv : ℝ) : Prop where
         ewBareCrossingComplexity q * D +
         perCarrierZeroMode 3 ((bringMapBettiOne / 2 : ℤ) : ℝ) +
         signRule (oneLoopB0 (2 : ℝ) (12 * (1 / 2)) (1 / 2)) *
-          (1 / Nv) * ewHabiroNorm q * (1 - (ewHbarQ q) ^ 2 * (1 / Nv))
+          (1 / Nv) * ewHabiroNorm q * (1 - (hbarQ q) ^ 2 * (1 / Nv))
 
 /-- **Master Single-Premise Reduction (`BringZeroModeScaleIdentification` ⇒ all EW VEV classes):**
 Under the single premise `[BringZeroModeScaleIdentification q Nv]`, `ElectroweakDressingFactor`
@@ -931,7 +934,7 @@ theorem bringZeroModeScale_discharges_all_ew_classes (q Nv : ℝ)
         treeK q 1 +
         perCarrierZeroMode 3 ((bringMapBettiOne / 2 : ℤ) : ℝ) +
         signRule (oneLoopB0 (2 : ℝ) (12 * (1 / 2)) (1 / 2)) *
-          (1 / Nv) * ewHabiroNorm q * (1 - (ewHbarQ q) ^ 2 * (1 / Nv)) := by
+          (1 / Nv) * ewHabiroNorm q * (1 - (hbarQ q) ^ 2 * (1 / Nv)) := by
     rw [treeK_one]
     exact inst.scale_fixed_point (qIntBal q 2 / 2) hdress
   have hmin : MinimalElectroweakVevBridgeClass q Nv (1 / Nv) :=
@@ -968,7 +971,7 @@ noncomputable def trivialModelBringZeroModeScale :
     rw [hH_z']
     nlinarith
   obtain ⟨α_v, ⟨hα_in, hα_root⟩, _⟩ :=
-    ewShapeCubic_existsUnique_root hT_pos (le_of_lt hH_pos) (sq_nonneg (ewHbarQ q)) hHT
+    ewShapeCubic_existsUnique_root hT_pos (le_of_lt hH_pos) (sq_nonneg (hbarQ q)) hHT
   have hα_pos : 0 < α_v := hα_in.1
   have hα_ne : α_v ≠ 0 := ne_of_gt hα_pos
   have hfp : IsElectroweakVevFixedPoint q α_v := by

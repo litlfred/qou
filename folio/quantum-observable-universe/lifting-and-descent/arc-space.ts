@@ -8,7 +8,7 @@ export default definition({
   uses: [],
   cites: ["denef-loeser2001"],
   lean: {
-    ref: "qou:QOU.LiftingDescent.LiftingDescentRoot.ArcSpace",
+    ref: "qou:QOU.LiftingDescent.ArcSpace",
     validation: "not_checked",
   },
 });

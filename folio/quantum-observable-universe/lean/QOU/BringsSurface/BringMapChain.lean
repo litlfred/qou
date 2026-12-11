@@ -68,9 +68,9 @@ curve, not used in any proof here).
 
 namespace QOU.BringsSurface.BringMapChain
 
-open Equiv Relation QOU.BringRegularMap QOU.RiemannSurface.CombinatorialMapEuler
-  QOU.RiemannSurface.CombinatorialMapQuotient
-open QOU.RiemannSurface.MapGenusNonneg (orbits orbitSetoid)
+open Equiv Relation QOU.BringRegularMap CombinatorialMapEuler
+  CombinatorialMapQuotient
+open MapGenusNonneg (orbits orbitSetoid)
 
 /-- Darts of the Bring map. -/
 abbrev Dart := Perm (Fin 5)
@@ -96,9 +96,9 @@ theorem sameCycle_mulRight_iff {G : Type*} [Group G] (g x y : G) :
     exact mul_inv_cancel_left x y
 
 /-- **The cycles of `(· * g)` are the left cosets of `⟨g⟩`.** -/
-theorem numCycles_mulRight {G : Type*} [Group G] (g : G) :
+theorem numCycles_mulRight {G : Type*} [Group G] [Fintype G] [DecidableEq G] (g : G) :
     numCycles (Equiv.mulRight g) = (Subgroup.zpowers g).index := by
-  rw [Subgroup.index_eq_card, numCycles]
+  rw [Subgroup.index_eq_card, numCycles_eq_natCard]
   exact Nat.card_congr (Quotient.congr (Equiv.refl G) (sameCycle_mulRight_iff g))
 
 theorem orderOf_AS : orderOf (A * S) = 5 := orderOf_eq_prime (by decide) (by decide)
@@ -190,14 +190,14 @@ theorem bring_S5_stabilizers_cyclic :
       IsCyclic (MulAction.stabilizer (Perm (Fin 5)) v)) ∧
     (∀ f : Cycles (σ * α), letI := cycleAction (bring_S5_equivariant.1.mul bring_S5_equivariant.2);
       IsCyclic (MulAction.stabilizer (Perm (Fin 5)) f)) :=
-  ⟨fun v => QOU.RiemannSurface.VoltageLift.cycle_stabilizer_isCyclic _ bring_S5_free v,
-   fun f => QOU.RiemannSurface.VoltageLift.cycle_stabilizer_isCyclic _ bring_S5_free f⟩
+  ⟨fun v => VoltageLift.cycle_stabilizer_isCyclic _ bring_S5_free v,
+   fun f => VoltageLift.cycle_stabilizer_isCyclic _ bring_S5_free f⟩
 
 /-- **`A₅` acts freely on the edges.** If an even `h` fixes the edge through `x`, then `h • x` is
 `x` or `x * A`; the second would make `h = x A x⁻¹`, which is odd. -/
 theorem bring_A5_edges_free (h : alternatingGroup (Fin 5)) (x : Dart)
     (hx : α.SameCycle x ((h : Perm (Fin 5)) * x)) : h = 1 := by
-  rcases QOU.RiemannSurface.VoltageLift.sameCycle_involution bring_isMap.1 hx with h1 | h1
+  rcases VoltageLift.sameCycle_involution bring_isMap.1 hx with h1 | h1
   · exact Subtype.ext (bring_S5_free _ _ h1)
   · exfalso
     have hh : (h : Perm (Fin 5)) = x * A * x⁻¹ := by

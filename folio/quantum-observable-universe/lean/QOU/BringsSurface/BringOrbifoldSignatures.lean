@@ -60,7 +60,7 @@ transitively) and takes the quotient complex: orbits of cells, stabilisers, mirr
 derived in Lean. Burnside's lemma and the orbifold Euler characteristic (Thurston) are cited.
 No empirical value enters.
 
--- Ref: [thurston1980] W. P. Thurston, *The Geometry and Topology of Three-Manifolds*, ch. 13.
+-- Ref: [thurston1978] W. P. Thurston, *The Geometry and Topology of Three-Manifolds*, ch. 13.
 -/
 
 namespace QOU.Brings.OrbifoldSignatures

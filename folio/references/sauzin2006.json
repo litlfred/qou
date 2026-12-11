@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "sauzin2006",
+  "library": {
+    "docId": "arxiv-0706.0137v1",
+    "dir": "library/arxiv-0706.0137v1",
+    "pdf": "library/arxiv-0706.0137v1/0706.0137v1.pdf",
+    "stage": "candidates",
+    "pages": 70,
+    "sections": 44,
+    "arxiv": "0706.0137v1"
+  },
+  "type": "article-journal",
+  "title": "Resurgent functions and splitting problems",
+  "author": [
+    {
+      "family": "Sauzin",
+      "given": "David"
+    }
+  ],
+  "container-title": "RIMS Kôkyûroku",
+  "volume": "1493",
+  "page": "48-117",
+  "issued": {
+    "date-parts": [
+      [
+        2006
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/0706.0137",
+  "note": "PDF library/arxiv-0706.0137v1/ — arXiv:0706.0137v1. Exposition of resurgent functions, alien calculus, and separatrix splitting problems (bean qou-oatr)."
+}

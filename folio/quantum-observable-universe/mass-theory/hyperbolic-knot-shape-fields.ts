@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:hyperbolic-knot-shape-fields",
   title:
-    "Shape fields of hyperbolic knot triangulations, with the gluing equations verified exactly",
+    "Shape fields of hyperbolic knot triangulations, with the edge equations verified exactly",
   computation: {
     engine: "sympy",
     script:
@@ -21,9 +21,10 @@ export default proposition({
     "number-field",
   ],
   lean: {
-    ref: "qou:BraidKnotOctonion.GeneratedGluing.K61.edge_0",
+    ref: "qou:QOU.Knot.GeneratedGluing.K61.edge_0",
     validation: "leanok",
   },
   uses: ["prop:thurston-volume-additivity"],
+  proofs: ["prf:hyperbolic-knot-shape-fields"],
   cites: ["thurston1978", "neumann-zagier1985", "martelli2016"],
 });

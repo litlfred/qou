@@ -1,0 +1,45 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "arxiv-1302.3288v1",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "4943c7b34c8838fecfa367592a780b637aea3449f3d6225a8e95af7d4987b99e",
+  "file": "1302.3288v1.pdf"
+ },
+ "provenance": {
+  "title": "The nitrogen-vacancy colour centre in diamond",
+  "authors": "Fedor Jelezko,d J\u00f6rg Wrachtrupe and Lloyd C.L. Hollenberga\u2217",
+  "arxiv": {
+   "id": "1302.3288",
+   "version": "1",
+   "primary_class": "cond-mat.mtrl-sci",
+   "stamp_date": "14 Feb 2013"
+  },
+  "doi": null
+ },
+ "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
+ "summary": {
+  "candidates": 1,
+  "by_kind": {
+   "example": 1
+  },
+  "formalization_candidates": 0
+ },
+ "candidates": [
+  {
+   "kind": "example",
+   "source_kind": "example",
+   "number": null,
+   "name": null,
+   "statement": "ODMR spectra [9] demonstrating the hyper\ufb01ne structure due to",
+   "section_file": "sections/sec-002-12-overview-of-the-nv-in-the-quantum-technologie.md",
+   "section_title": "Overview of the NV in the quantum technologies context",
+   "pages": "11-15",
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null
+  }
+ ]
+}

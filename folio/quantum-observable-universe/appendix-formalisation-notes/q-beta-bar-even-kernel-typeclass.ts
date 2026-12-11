@@ -1,11 +1,13 @@
-import { proposition } from "../../schema/builders";
+import { definition } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:q-beta-bar-even-kernel-typeclass",
+export default definition({
+  label: "def:q-beta-bar-even-kernel-typeclass",
+  defines: ["q-beta-bar-even-kernel-typeclass"],
+  renamedFrom: ["prop:q-beta-bar-even-kernel-typeclass"],
   title:
-    "$\\mathfrak{Q}_\\beta$ formalize-first unified typeclass — bundling the four §4 invariants (bar-even, radius-of-convergence, $q=1$ shadow, direction sanity) into one parametric Lean typeclass so any future kernel candidate $F(q)$ becomes a single class-instance attempt",
+    "$\\mathfrak{Q}_\\beta$ formalize-first unified typeclass — bundling three §4 gates (radius-of-convergence, $q=1$ shadow, direction sanity) into one parametric Lean typeclass so any future kernel candidate $F(q)$ becomes a single class-instance attempt",
   lean: {
-    ref: "qou:QOU.Nuclear.QBeta.BarEvenKernelTypeclass.BarEvenKernel",
+    ref: "qou:QOU.QBeta.BarEvenKernelTypeclass.BarEvenKernel",
     validation: "not_checked",
   },
   uses: [
@@ -13,7 +15,7 @@ export default proposition({
     "conj:q-beta-radius-of-convergence-gate",
     "prop:q-beta-q-eq-one-shadow-gate",
     "rem:q-beta-direction-sanity-gate",
-    "prop:q-beta-c-k-recursion-from-habiro-q-difference",
+    "conj:q-beta-c-k-recursion-from-habiro-q-difference",
   ],
   cites: ["jones1987", "wenzl1988", "habiro2004"],
   tags: [
@@ -35,7 +37,7 @@ export default proposition({
     {
       kind: "status",
       body:
-        "**Theorem (this proposition).** Sorry-free Lean class definition " +
+        "**Definition (this block).** Sorry-free Lean class definition " +
         "(`q-beta-bar-even-kernel-typeclass.lean`) with three lifting lemmas " +
         "(`bar_even_kernel_implies_q_one_shadow`, " +
         "`bar_even_kernel_implies_direction_sanity`, " +

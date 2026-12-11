@@ -138,6 +138,8 @@ out = {
     "probe": "a5_least_hyperbolic_chi_probe",
     "bean": "qou-qhcr",
     "arithmetic": "exact int / Fraction; no float, no substrate parameter",
+    "q0Anchor": "independent",
+    "q0AnchorReason": "exact group and Euler-characteristic arithmetic for A5; no substrate q0 is read",
     "allowed_hyperbolic_genera_le_30": allowed,
     "signatures": {str(g): [genera[g][0], list(genera[g][1])] for g in allowed},
     "max_chi_orb": str(best[0]),

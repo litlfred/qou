@@ -42,7 +42,10 @@ except ImportError:  # pragma: no cover
 
 mp.mp.dps = 50
 q = mp.mpf(Q_50_DIGIT_STR)
-E0 = mp.mpf("4.2274833556")
+# E0 read from the dashboard witness that carries it at full precision, not
+# typed to 11 digits (witness_value_copy_audit).
+with open(COMP / "per-observable-100x-status.witness.json", encoding="utf-8") as _fh:
+    E0 = mp.mpf(json.load(_fh)["data"]["qbeta_ruled_base"]["E0_MeV"])
 SRC = COMP / "probes/bond_rules_length_bound"
 AME_B_MEV = {2: ("2H", "2.224566"), 3: ("3H", "8.481798"), 4: ("4He", "28.295673")}  # comparison only
 

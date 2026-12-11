@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
+import HeckeTemperleyLieb.QIntegerCanonical
 
 /-!
 # Why the brane tower weights level `n` by `ℏ_q^(2n)`: exponent = order × level
@@ -31,26 +32,30 @@ namespace QOU.MassTheory.LevelWeightOrder
 variable {R : Type*} [CommRing R]
 
 /-- The q-integer `[k]_u = Σ_{i<k} uⁱ`. -/
-def qInt (u : R) (k : ℕ) : R := ∑ i ∈ Finset.range k, u ^ i
+def qIntGeo (u : R) (k : ℕ) : R := ∑ i ∈ Finset.range k, u ^ i
+
+/-- **Bridge to the canonical geometric bracket (`qou-qint`).** -/
+theorem qIntGeo_eq_canonical (u : R) (k : ℕ) :
+    qIntGeo u k = QOU.QInteger.qIntGeo u k := rfl
 
 /-- **One difference carries one `ℏ_q`:** `1 − uᵏ = (1 − u)·[k]_u`. -/
-theorem diff_eig (u : R) (k : ℕ) : 1 - u ^ k = (1 - u) * qInt u k := by
-  unfold qInt
+theorem diff_eig (u : R) (k : ℕ) : 1 - u ^ k = (1 - u) * qIntGeo u k := by
+  unfold qIntGeo
   have h := geom_sum_mul u k
   linear_combination h
 
 /-- **Order `r`, level `n`:** `(1 − uᵏ)^(r n) = (1 − u)^(r n) · [k]_u^(r n)`. -/
 theorem level_eig (u : R) (k r n : ℕ) :
-    (1 - u ^ k) ^ (r * n) = (1 - u) ^ (r * n) * qInt u k ^ (r * n) := by
+    (1 - u ^ k) ^ (r * n) = (1 - u) ^ (r * n) * qIntGeo u k ^ (r * n) := by
   rw [diff_eig, mul_pow]
 
 /-- **Laplacian (`r = 2`):** level `n` carries `ℏ_q^(2n)`. -/
 theorem laplacian_level_eig (u : R) (k n : ℕ) :
-    (1 - u ^ k) ^ (2 * n) = (1 - u) ^ (2 * n) * qInt u k ^ (2 * n) :=
+    (1 - u ^ k) ^ (2 * n) = (1 - u) ^ (2 * n) * qIntGeo u k ^ (2 * n) :=
   level_eig u k 2 n
 
 /-- **The prefactor at the classical point:** `[k]_1 = k`. -/
-theorem qInt_one (k : ℕ) : qInt (1 : R) k = k := by
-  simp [qInt]
+theorem qInt_one (k : ℕ) : qIntGeo (1 : R) k = k := by
+  simp [qIntGeo]
 
 end QOU.MassTheory.LevelWeightOrder

@@ -1,0 +1,13 @@
+      scheme                    max V   tower Li2q (paper)  tower Phi_q (hist.)
+p     mixture (retained)    1.0551103        2.38277382846          5290391.968
+p     convention D          1.2824205        3.25173454574          36668624.72
+n     mixture (retained)    1.0883675         2.1726756165           26605390.0
+n     convention D          1.1337047        2.93972745675          26898258.35
+2H    mixture (retained)    1.0883675        3.24680464271          31895782.41
+2H    convention D          1.2824205         5.4340313672          63567318.69
+3H    mixture (retained)    1.0883675        4.98387804669          58501176.18
+3H    convention D          1.2824205        7.68653896384          90465690.97
+3He   mixture (retained)    1.0883675        5.08931257626          37186178.09
+3He   convention D          1.2824205         8.3410303154          100240950.2
+n/p on the paper's tower, mixture (retained): 0.9118262046
+n/p on the paper's tower, convention D: 0.9040490284

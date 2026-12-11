@@ -6,7 +6,7 @@ import { remark } from "../../schema/builders";
  */
 export default remark({
   label: "rem:isospin-singlet-binds-more-two-nucleon-reading",
-  title: "Which two-nucleon channel the singlet ordering selects",
+  title: "Two-nucleon channel selection under isospin-singlet ordering",
   interprets: "prop:isospin-singlet-binds-more",
   uses: ["prop:isospin-singlet-binds-more", "def:mass-identity"],
   authorNotes: [

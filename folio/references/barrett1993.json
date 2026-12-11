@@ -5,10 +5,13 @@
     "docId": "arxiv-hep-th-9310164v2",
     "dir": "library/arxiv-hep-th-9310164v2",
     "pdf": "library/arxiv-hep-th-9310164v2/9310164v2.pdf",
-    "stage": "sections",
+    "stage": "candidates",
     "pages": 16,
-    "sections": 13,
-    "arxiv": "hep-th/9310164v2"
+    "sections": 16,
+    "arxiv": "hep-th/9310164v2",
+    "alternates": [
+      "1-s20-s000187089891800x-main"
+    ]
   },
   "type": "article-journal",
   "title": "Spherical categories",
@@ -35,5 +38,5 @@
   },
   "DOI": "10.1006/aima.1999.1800",
   "URL": "https://arxiv.org/abs/hep-th/9310164",
-  "note": "Published in Adv. Math. 143(2) (1999), 357–375 (DOI 10.1006/aima.1999.1800); arXiv:hep-th/9310164 (1993 preprint; id 'barrett1993' retained for cross-ref stability). Defines spherical monoidal categories, the tensor ideal of negligible morphisms, and the semisimplified quotient category."
+  "note": "Published in Adv. Math. 143(2) (1999), 357–375 (DOI 10.1006/aima.1999.1800); arXiv:hep-th/9310164 (1993 preprint; id 'barrett1993' retained for cross-ref stability). Defines spherical monoidal categories, the tensor ideal of negligible morphisms, and the semisimplified quotient category. Published/alternate copy also at library/1-s20-s000187089891800x-main/."
 }

@@ -21,7 +21,7 @@ export default conjecture({
     "Habiro element for the flavor split $\\mathfrak{m}_{\\mathfrak{n}} - \\mathfrak{m}_{\\mathfrak{p}}$ via the $H_4$ alternating channel",
   lean: { ref: "qou:QOU.FlavorSplit.topological_flavor_split" },
   uses: [
-    "prop:neutron-proton-splitting",
+    "rem:neutron-proton-splitting",
     "prop:alpha-em-habiro-bar-involution",
   ],
   computation: {
@@ -31,6 +31,7 @@ export default conjecture({
     status: "verified",
   },
   authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "Tracking: bean qou-cj06 holds the open work on this conjecture (result-completeness case (b), issue #13032)." },
     {
       kind: "caveat",
       date: "2026-07-12",

@@ -5,7 +5,7 @@ export default remark({
   title:
     "Per-structure action of the archimedean realisation $\\tau$",
   interprets: "def:archimedean-realization-functor",
-  uses: ["prop:markov-trace-axiomatic-closed-form"],
+  uses: ["prop:markov-trace-axiomatic-closed-form", "def:spatial-realization-functor"],
   tags: [
     "archimedean",
     "realization-functor",

@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "levendorskii-soibelman1990",
+  "type": "article-journal",
+  "title": "Some applications of the quantum Weyl groups",
+  "author": [
+    {
+      "family": "Levendorskii",
+      "given": "S. Z."
+    },
+    {
+      "family": "Soibelman",
+      "given": "Ya. S."
+    }
+  ],
+  "container-title": "Journal of Geometry and Physics",
+  "volume": "7",
+  "issue": "2",
+  "page": "241-254",
+  "issued": {
+    "date-parts": [
+      [
+        1990
+      ]
+    ]
+  },
+  "DOI": "10.1016/0393-0440(90)90013-S",
+  "URL": "https://doi.org/10.1016/0393-0440(90)90013-S",
+  "note": "Quantum Weyl group operators and root-vector multiplicative factorization for quantized universal enveloping algebras (Pillar 3, bean qou-oaex). Closed-access Elsevier journal issue (OpenAlex is_oa=false)."
+}

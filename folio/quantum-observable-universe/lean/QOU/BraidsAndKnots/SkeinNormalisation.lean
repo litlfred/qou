@@ -1,4 +1,5 @@
 import QOU.BraidsAndKnots.WeakVertexCouplingNormalisation
+import QOU.Core.QStep
 
 /-!
 # Two Skein normalisations are live in this corpus, and they are not rescalings
@@ -66,8 +67,7 @@ open QOU.Braiding.WeakVertexT35
 variable {K : Type*} [Field K]
 
 /-- The **(H)** bridge of `AGENTS.md` §7a: `h₁ = q − q⁻¹`. -/
-noncomputable def hOne (q : K) : K := q - q⁻¹
-
+noncomputable def hOne (q : K) : K := QStep.stepTwo q q⁻¹
 /-- The **(J)** bridge `s = q^{1/2} − q^{-1/2}`, written in the square-root
 variable `u` (so `sJ u` is `s` at `q = u²`). Stating it this way keeps the
 file over a generic field: no `Real.sqrt`, no ordering hypothesis. -/

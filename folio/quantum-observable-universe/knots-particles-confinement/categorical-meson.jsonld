@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/def-categorical-meson",
@@ -17,7 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-hadron",
     "papers/quantum-observable-universe/blocks/def-quark-antiquark-production",
-    "papers/quantum-observable-universe/blocks/sec-knot-notation-convention"
+    "papers/quantum-observable-universe/blocks/sec-knot-notation-convention",
+    "papers/quantum-observable-universe/blocks/sec-introduction-named-choices",
+    "papers/quantum-observable-universe/blocks/def-antiparticle"
   ],
   "tags": [
     "meson",
@@ -29,7 +30,7 @@
   "defines": [
     "categorical-meson"
   ],
-  "leanRef": "qou:QOU.LiftingDescent.Torsion.CategoricalMeson",
+  "leanRef": "qou:QOU.Torsion.CategoricalMeson",
   "text": "categorical-meson.md",
   "leanSource": "categorical-meson.lean",
   "provenance": "authored"

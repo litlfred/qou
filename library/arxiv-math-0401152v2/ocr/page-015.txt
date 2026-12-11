@@ -1,0 +1,47 @@
+Un idéal est même une sous-algèbre de Lie. La variété étant simplement connexe est
+isomorphe à S° x S%. De plus puisque m ~ su(2) @ su(2), on peut toujours le munir
+de lPunique (à multiple près) 2-forme w susceptible de représenter une structure NK
+invariante d’après les résultats de la section 3. Mais ici H n’est plus trivial et il faut
+que w soit Ad(H)-invariante pour le plongement précis de H choisi. Par construction,
+c'est le cas dès que Ad(H) est inclus dans le sous-groupe diagonal. C’est de plus une
+condition nécéssaire, Ad(H) agissant séparément sur chaque facteur de la somme. Les
+seules possibilités pour H sont finalement les sous-groupes de S : {1}, ST et les quotients
+finis de S°. En effet un espace homogène qu'on écrit M = G/H peut toujours s’écrire
+différemment M = G’/H' où G’ est un sous-groupe d’isométries plus petit que G mais
+agissant toujours transitivement et H le sous-groupe d’isotropie dans G’.
+
+Oo
+
+5. L'ESPACE DES DRAPEAUX
+
+L’espace des drapeaux F(1,2) d’un espace vectoriel hermitien Æ de dimension 3 est
+l’espace des couples (1, p) où 1 est une droite de E et p un plan contenant cette droite.
+Il apparaît naturellement dans notre liste comme SU(3)/S1 x St mais on peut aussi
+l'écrire U(3)/U(1) x U(1) x U(1) : un point ({,p) est autrement défini par une base or-
+thonormée (ey, €2, e3) telle que 1 = Ce, et (e1, e2) est une base orthonormée de p; l’action
+naturelle de U(3) sur E induit une action sur les drapeaux dont le groupe d’isotropie
+en un point (/,p) est formé d’endomorphismes qui préservent les trois droites complexes
+Ce), Ces, Ces, c'est à dire d’endorphismes diagonaux dans la base (e1, €2, e3). De façon
+équivalente il existe trois fibrations F(1,2) — CP(2) à fibres isométriques à CP(1).
+Sur la fibre de la première c’est la droite qui varie dans le plan, sur celle de la seconde
+c’est le plan autour de la droite et sur la fibre de la troisième, la deuxième droite du
+plan, Ce, est fixe et la droite / varie dans le plan orthogonal et le plan p avec elle
+autour de eg. En fait chacune de ces fibrations est la fibration d’un espace de twisteurs
+au-dessus d’une variété de dimension 4. Cela permet que F(1,2) soit muni naturelle-
+ment de trois structures kähleriennes puis, par variation canonique de la submersion
+riemannienne, d’une structure NK (voir [T4] pour la construction d’une variété NK à
+partir d’une submersion kählerienne générale, [2] pour les espaces de twisteurs NK.)
+Pour chercher toutes les structures NK de F(1,2) on ne privilégie aucune fibration ou
+aucune direction complexe associée à un point de l’espace de drapeaux, on regarde la
+représentation complexe Ad(H) de H = U(1) x U(1) x U(1) associée au plongement
+naturel dans G = U(3). Tous les plongements de H dans G sont conjugués et induisent
+le méme espace homogéne G/H en fin de compte car leur image est un tore maximal.
+On choisit un supplémentaire m, Ad(H) invariant.
+
+Lemme 5.1. L'espace des métriques invariantes presque hermitiennes de F(1,2) est de
+dimension 3
+
+Démonstration. La représentation complexe Ad(H) sur m (ou la représentation linéaire
+isotropique) est réductible : elle se décompose en une somme de trois représentations
+irréductibles. En effet si on représente habituellement U(3) par les matrices unitaires et
+le sous-groupe H = St x St x S1 par les matrices diagonales, u(3) est l’ensemble des

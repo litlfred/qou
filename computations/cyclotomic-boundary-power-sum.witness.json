@@ -1,5 +1,7 @@
 {
  "description": "Power-sum test on the cleared tail P_n of D(n); see module docstring.",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact integer polynomial arithmetic on D(n); no substrate q0 is read",
  "checked_against_exact_tails": [
   10,
   22

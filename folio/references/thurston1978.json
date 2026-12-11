@@ -5,9 +5,9 @@
     "docId": "thurston",
     "dir": "library/thurston",
     "pdf": "library/thurston/Thurston.pdf",
-    "stage": "sections",
-    "pages": 33,
-    "sections": 22
+    "stage": "candidates",
+    "pages": 379,
+    "sections": 128
   },
   "type": "book",
   "title": "The Geometry and Topology of Three-Manifolds",
@@ -25,6 +25,6 @@
       ]
     ]
   },
-  "URL": "https://www.msri.org/publications/books/gt3m/",
-  "note": "Original lecture notes establishing the ideal-tetrahedron PDF library/thurston/ — the extractor had taken the byline as the title, so a title match could not find this entry.decomposition of hyperbolic 3-manifolds and the Bloch-Wigner volume formula $V = \\sum D(z_i)$ used in the crossing-graded expansion of the categorical mass endomorphism."
+  "URL": "https://library.slmath.org/books/gt3m/",
+  "note": "Electronic edition v1.1 (MSRI/SLMath, March 2002) of the 1978-1980 Princeton University lecture notes (Chapters 1-9, 11, 13, and index; Chapter 7 by J. W. Milnor), ingested in full at library/thurston/ (379 pp., 128 sections, 294 candidates). Establishes hyperbolic Dehn surgery, ideal-tetrahedron gluing consistency conditions (Ch. 4, §§4.1-4.5), the two-tetrahedra hyperbolic structure on the figure-eight knot complement (§3.1, §4.3), and the Lobachevsky/Bloch-Wigner ideal-simplex volume formula (Ch. 7)."
 }

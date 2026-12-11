@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/tbl-hadron-q-self-correction-table-data",
@@ -13,9 +12,9 @@
   ],
   "label": "tbl:hadron-q-self-correction-table-data",
   "kind": "table",
-  "title": "Data table from prop:hadron-q-self-correction",
+  "title": "Net linking numbers $\\ell_{\\mathrm{net}}$ and local aether-parameter shifts $\\delta q / q_0$ for $\\beta$-emitters",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-hadron-q-self-correction"
+    "papers/quantum-observable-universe/blocks/def-hadron-q-self-correction"
   ],
   "tags": [
     "extracted-table"

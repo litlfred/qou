@@ -18,14 +18,17 @@ export default proposition({
   title:
     "The canonical closure is a chain of $(2,\\mathrm{odd})$-torus knots: bridge number $2A+1$ and total curvature $2\\pi(2A+1)$",
   lean: {
-    ref: "qou:BraidKnotOctonion.TorusKnotPages.curvature_floor",
+    ref: "qou:QOU.Mass.TorusKnotPages.curvature_floor",
     sorryFree: true,
     validation: "not_checked",
   },
   uses: [
     "def:atomic-braid",
     "def:canonical-braid-interface-composition",
+    "prop:closed-braid-connected-sum",
+    "prop:milnor-total-curvature-bridge",
   ],
+  proofs: ["prf:canonical-closure-torus-chain"],
   cites: ["milnor1950", "birman1974"],
   tags: [
     "mass-theory",

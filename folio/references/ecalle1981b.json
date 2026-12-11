@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ecalle1981b",
+  "library": {
+    "docId": "ecalle-81-06",
+    "dir": "library/ecalle-81-06",
+    "pdf": "library/ecalle-81-06/ecalle-81-06.pdf",
+    "stage": "candidates",
+    "pages": 287,
+    "sections": 33
+  },
+  "type": "book",
+  "title": "Les fonctions résurgentes, Tome II: Les fonctions résurgentes appliquées à l'itération",
+  "author": [
+    {
+      "family": "Écalle",
+      "given": "Jean"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1981
+      ]
+    ]
+  },
+  "publisher": "Publications Mathématiques d'Orsay 81-06, Université Paris-Sud",
+  "URL": "https://bibliotheque.imo.universite-paris-saclay.fr/media/filer_public/e5/36/e536dfc6-da75-4a57-9a5f-00feaa06380f/e_ecalle_81_06.pdf",
+  "note": "PDF library/ecalle-81-06/ — Second volume of Écalle's resurgence monograph, applying resurgent functions and alien derivations to analytic iteration (bean qou-oatr)."
+}

@@ -1,0 +1,48 @@
+Notre but est de démontrer que la structure SNK ainsi décrite sur 5% x S® est la seule
+(bien sûr cela dépend de la métrique biinvariante choisie, mais comme SU(2) est simple
+elles sont toutes proportionnelles) :
+
+Proposition 3.1. Soit (g,J) une structure presque hermitienne invariante telle que
+(S3 x $3.9, J) est SNK. Elle est isomorphe, en tant qu’espace homogène presque her-
+mitien, à la construction de Ledger et Obata. En particulier elle est 3-symétrique.
+
+Définition 3.2. Étant donné un co-repére (€1, e2,e3, fi, fo, fa) de S% x 8°, on appelle
+2-forme canonique, la forme donnée en (Al).
+
+Les variétés SNK de dimension 6 sont caracterisées par la vérification par la forme de
+Kahler d’une équation différentielle donnée par Reyes Carriôn au théorème 4.9 page 48
+de [15] (pour une présentation et une demonstration différentes du même fait voir aussi
+
+{10}.
+(11) —2w A w = dp
+où À est une constante réelle, p est proportionnelle à la différentielle de w et quelle que
+
+soit la 3-forme a de type (3,0) + (0,3), à est l’unique 3-forme telle que a + id est une
+3-forme volume complexe. Plus précisement on notera
+
+(12) du = 3p
+
+Dès lors on cherche des 2-formes invariantes sur 5% x S% vérifiant (LI) ou encore des
+
+triplets (w, p, À) vérifiant (LI) et (2).
+
+Pour faciliter les calculs on introduit un repère approprié dans lequel l’expression de
+la forme de Kähler est proche de celle de la 2-forme canonique.
+
+Sur la sphère S il existe un repère global (X1, X2, X3) privilégié, invariant à gauche
+et vérifiant
+
+En prenant la base duale de l’espace cotangent en chaque point on obtient un repère
+des 1-formes (€1, €2,€3) tel que
+
+(13) de; = e;n1 A Ci42
+
+en notant les indices dans Z/3Z. On remarque que n’importe quel co-repére obtenu a
+partir d’un tel repère par une isométrie directe a encore la propriété (13).
+
+Définition 3.3. On appelle co-repère circulaire un co-repère (e1,e2,e3, fi, fo, fz) de
+S3 x S° tel que les trois premières (resp. les trois dernières) formes sont nulles en
+chaque point sur l’espace tangent a la fibre du second (resp. du premier) facteur passant
+par ce point et vérifient (73).
+
+C'est dans un tel repère que les calculs seront faits.

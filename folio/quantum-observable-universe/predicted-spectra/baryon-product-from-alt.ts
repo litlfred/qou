@@ -37,10 +37,15 @@ export default conjecture({
     "archimedean-universe",
   ],
   lean: {
-    ref: "qou:QOU.MassTheory.Archimedean.baryonProductFromAlt",
+    ref: "qou:QOU.Archimedean.baryonProductFromAlt",
     validation: "not_checked",
   },
   authorNotes: [
+    {
+      kind: "caveat",
+      date: "2026-11-28",
+      body: "Conjecture audit 2026-11-28 (chunk C): **KNOWN-THEOREM (math part).** Every alternating polynomial is the Vandermonde times a symmetric one (classical, any domain of characteristic ≠ 2). The S₃ monodromy is a computation. The identification with a baryon integrand is a definition. Lean proves the Vandermonde expansion. Audit table: docs/audits/2026-11-28-conjecture-audit-C.md.",
+    },
     {
       kind: "refined-framing",
       date: "2026-11-20",

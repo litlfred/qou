@@ -31,6 +31,11 @@ export default conjecture({
   ],
   authorNotes: [
     {
+      kind: "note",
+      date: "2026-11-28",
+      body: "Conjecture audit M2 (docs/audits/2026-11-28-conjecture-audit-M2.md): verdict VACUOUS-LEAN. Inhabited over R by z/sqrt(1+z^2) and empty over Q (theorems reebLinkingCWF_real, not_nonempty_reebLinkingCWF_rat); the physical identification is unformalized and rests on a near-match.",
+    },
+    {
       kind: "status",
       date: "2026-07-07",
       body:

@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/thm-state-integral-residue-holomorphic-blocks",
@@ -16,6 +15,9 @@
   "title": "State-integral $q$-Pochhammer pole residues, Hahn–Exton $q$-Bessel blocks for $4_1$, and unimodular Stokes bilinear invariance",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-ideal-tetrahedron-law-of-sines"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-state-integral-residue-holomorphic-blocks"
   ],
   "cites": [
     "references/andersen-kashaev2014",
@@ -33,7 +35,7 @@
     "figure-eight-knot",
     "q-pochhammer"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.StateIntegralResidueHolomorphicBlocks.holomorphicBlockPairing_naStokes_invariant",
+  "leanRef": "qou:QOU.MassTheory.Backing.StateIntegralResidueBlocks.state_integral_residue_holomorphic_blocks",
   "text": "state-integral-residue-holomorphic-blocks.md",
   "provenance": "authored"
 }

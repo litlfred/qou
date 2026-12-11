@@ -2,9 +2,9 @@
 
 Fix a level $n \in \mathbb{N}$ in the brane tower, with associated
 :refterm[descent]{#descent}-graded jet algebra $A_n = A_{n-1} \otimes \Omega^1(A_{n-1})$
-([def:direct-limit-algebra](#def:direct-limit-algebra)). The
+([direct-limit algebra construction](#def:direct-limit-algebra)). The
 Białynicki-Birula stratification of $\mathrm{Spec}(A_n)$ under the
-$\mathbb{C}^\times$-action induced by the :refterm[descent]{#descent} involution
+$\mathbb{C}^\times$-action induced by the :refterm[descent projection]{#descent-involution}
 $\hat\tau$ \cite{bialynicki1973} produces a filtration
 
 $$
@@ -13,7 +13,7 @@ $$
 
 with associated graded $\mathrm{gr}_F A_n$. The Gröbner–Shirshov
 spectral sequence
-([prop:gb-spectral-sequence](#prop:gb-spectral-sequence)) on this
+([the Hochschild length-filtration spectral sequence](#prop:gb-spectral-sequence)) on this
 filtration converges to the :refterm[descent]{#descent}-graded algebra:
 
 $$

@@ -1,0 +1,34 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "silliman1963",
+  "library": {
+    "docId": "silliman1963-smoke-rings",
+    "dir": "library/silliman1963-smoke-rings",
+    "pdf": "library/silliman1963-smoke-rings/silliman1963-smoke-rings.pdf",
+    "stage": "candidates",
+    "pages": 15,
+    "sections": 15
+  },
+  "type": "article-journal",
+  "title": "William Thomson: Smoke Rings and Nineteenth-Century Atomism",
+  "author": [
+    {
+      "family": "Silliman",
+      "given": "Robert H."
+    }
+  ],
+  "container-title": "Isis",
+  "volume": "54",
+  "issue": "4",
+  "page": "461-474",
+  "issued": {
+    "date-parts": [
+      [
+        1963
+      ]
+    ]
+  },
+  "DOI": "10.1086/349764",
+  "URL": "https://doi.org/10.1086/349764",
+  "note": "Verified DOI 10.1086/349764. Held at library/silliman1963-smoke-rings/. Rated supporting in bean qou-xjfp non-arXiv library triage (history of Kelvin's vortex-ring atomism (1867–1906))."
+}

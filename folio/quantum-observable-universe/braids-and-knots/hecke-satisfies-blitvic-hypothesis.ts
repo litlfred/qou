@@ -3,13 +3,13 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:hecke-satisfies-blitvic-hypothesis",
   title:
-    "The Hecke generators under the Markov trace do not satisfy Blitvić's pair-partition hypothesis",
-  lean: { ref: "qou:HeckeTemperleyLieb.hecke_satisfies_blitvic_hypothesis.markovTrace_centred_cube_ne_zero", validation: "not_checked" },
+    "The Hecke generators under the Markov trace do not satisfy the hypotheses of Blitvić's two-parameter CLT",
+  lean: { ref: "qou:QOU.Observations.markovTrace_centred_cube_ne_zero_of_pos", validation: "not_checked" },
   uses: [
     "rem:non-commutative-probability-dictionary",
     "thm:jones-markov-trace",
   ],
-  cites: ["blitvic2012", "wenzl1988"],
+  cites: ["blitvic2012-clt", "wenzl1988"],
   tags: [
     "q-clt",
     "blitvic",
@@ -75,6 +75,18 @@ export default proposition({
         "Whether `HeckeSatisfiesBlitvicHypothesisContext` can actually be " +
         "restated over a generic `CommRing` is an open Lean question — bean " +
         "`qou-emyt`.",
+    },
+    {
+      kind: "status",
+      date: "2026-11-29",
+      body:
+        "**Obstruction restated from the hypotheses; Lean generalised to every $q > 0$.** The block now argues from Condition 2(1) ($\\varphi(b_i b_i) = 0$ fails, since `centred_sq` gives $hz + 1 - z^2 > 0$) and the scalar commutation relation (10) of arXiv:1205.4003, not from the third moment, which eqs. (12)–(13) make a conclusion of Theorem 2. The 2026-11-18 note's \"for every Markov trace family\" covered only families at $q = 2$ over $\\mathbb{Q}$; `centred_cube_conventionD` and `markovTrace_centred_cube_ne_zero_of_pos` now prove the closed form $-(q^4+1)(q^4+q^2+1)/(q(q^2+1)^3) \\neq 0$ for every $q > 0$ in an ordered field (lean-direct exit 0, axioms propext / Classical.choice / Quot.sound). The label is kept because other blocks reference it; only the title changed. Refs #10321.",
+    },
+    {
+      kind: "note",
+      date: "2026-11-29",
+      body:
+        "**The 2026-08-08 and 2026-08-09 notes above are superseded.** They discuss `HeckeSatisfiesBlitvicHypothesisContext`, `pairWeight` and `centredMoment`, a conditional class that no longer exists in the Lean file, and bean `qou-emyt`, which was scrapped. They are kept as the record of what was claimed.",
     },
   ],
 });

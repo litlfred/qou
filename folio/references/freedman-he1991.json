@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "freedman-he1991",
+  "type": "article-journal",
+  "title": "Divergence-Free Fields: Energy and Asymptotic Crossing Number",
+  "author": [
+    {
+      "family": "Freedman",
+      "given": "Michael H."
+    },
+    {
+      "family": "He",
+      "given": "Zheng-Xu"
+    }
+  ],
+  "container-title": "Annals of Mathematics",
+  "volume": "134",
+  "issue": "1",
+  "page": "189-229",
+  "issued": {
+    "date-parts": [
+      [
+        1991
+      ]
+    ]
+  },
+  "DOI": "10.2307/2944336",
+  "URL": "https://doi.org/10.2307/2944336",
+  "note": "Registered 2026-11-28 (beans qou-1q3m, qou-hrz3); Crossref-verified Ann. of Math. (2) 134(1), 189-229 (1991), DOI 10.2307/2944336. Closed-access journal article (verified CLOSED with zero repository full-text copies in OpenAlex and Semantic Scholar). Primary source for: (i) the single-torus asymptotic-crossing energy bound ∫_T |ξ|² ≥ (16/(π Vol(T)))^{1/3} |Flux_ξ|² (2 genus(K) − 1) (verified in [khesin2003] Thm. 3.6, library/helicity03mmj/sections/sec-004-32-energy-estimates.md); and (ii) the multi-component link L^{3/2}-energy bound E_{3/2}(X) ≥ (π/16)^{1/4} (∑_{k=1}^n ac(L_k, L)|Flux(X_k)|) min_k |Flux(X_k)|, where ac(L_k, L) is the asymptotic crossing number of component L_k against the full link L and is bounded below for Borromean links by the minimal genus among oriented surfaces in ℝ³ ∖ (L ∖ L_k) bounding L_k (verified in [komendarczyk2008] §6 eq. (43), library/arxiv-0808.1533v1/sections/sec-005-energy-bound.md:62-63; frozen-2-form transport p. 224 verified in [komendarczyk2010] §3, library/arxiv-0906.3494v2/). Full audit: docs/audits/2026-11-28-freedman-he-laurence-stredulinsky-jl8h-intake.md."
+}

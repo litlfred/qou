@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/unital-groebner-bases/blocks/thm-buchberger",
@@ -13,11 +12,13 @@
   ],
   "label": "thm:buchberger",
   "kind": "theorem",
-  "title": "Buchberger's theorem over commutative rings",
+  "title": "Theorem 8 (Buchberger)",
   "uses": [
     "papers/unital-groebner-bases/blocks/def-admissible-system",
+    "papers/unital-groebner-bases/blocks/def-unital",
     "papers/unital-groebner-bases/blocks/def-groebner-basis",
-    "papers/unital-groebner-bases/blocks/prop-s-polynomial-decomposition"
+    "papers/unital-groebner-bases/blocks/def-s-polynomial",
+    "papers/unital-groebner-bases/blocks/def-division-algorithm"
   ],
   "proofs": [
     "papers/unital-groebner-bases/blocks/prf-buchberger"
@@ -27,8 +28,12 @@
     "buchberger",
     "s-polynomial"
   ],
-  "leanRef": "ugb:UGB.UnitalGroebner.buchberger",
+  "leanRef": "leitner2005:Leitner2005.DistPresentation.compositionDiamond_of_unit_lc",
   "text": "buchberger.md",
-  "leanSource": "buchberger.lean",
+  "meta": {
+    "paperNumber": "8",
+    "paperLocation": "§2, p. 8",
+    "formalStatus": "related-different-statement"
+  },
   "provenance": "authored"
 }

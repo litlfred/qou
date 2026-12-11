@@ -1,6 +1,6 @@
 ## The provable half — bar-parity of the even-twist carriers
 
-The even-twist carrier $T(2,2k)$ occupies the two-dimensional sym/alt Hecke block with eigenvalues $(q^{2k}, q^{-2k})$. The spin involution acts on this block as the swap $\sigma(x,y) = (y,x)$. This is precisely the bar involution $q \mapsto q^{-1}$ sending $q^{2k} \leftrightarrow q^{-2k}$. Its projections split the carrier:
+The even-twist carrier $T(2,2k)$ occupies the two-dimensional sym/alt Hecke block with eigenvalues $(q^{2k}, q^{-2k})$. The spin involution acts on this two-dimensional summand as the swap $\sigma(x,y) = (y,x)$. This is precisely the bar involution $q \mapsto q^{-1}$ sending $q^{2k} \leftrightarrow q^{-2k}$. Its projections split the carrier:
 
 1. **bar-even part** $a_+ \in A_+$, $\sigma$-fixed, with neutral (Markov-trace) value $q^{2k} + q^{-2k}$.
 2. **bar-odd part** $a_- \in A_-$, $\sigma$-negated, traceless with nonzero skew value $q^{2k} - q^{-2k}$.
@@ -27,7 +27,7 @@ $$
 
 So $Q(Z) = Q(\gamma) = 0$ forces $x = y = 0$, and $Q(Z)^2 + Q(\gamma)^2 = x^2 + y^2$. With $c = \cot\theta_W \cdot s$, one has $Q(Z) = s(\cot\theta_W \cdot x - y)$, which for $s \neq 0$ vanishes exactly when $\cot\theta_W \cdot x = y$.
 
-## The $\sigma_5^8$ bar-grading is derived from spin
+## The $\sigma_5^8$ bar-grading follows from the sector labels
 
 The Weinberg-angle block reads the Hoefsmit slot $\sigma_5^8$ as the $\mathrm{U}(1)_Y$ hypercharge gauge boson $B$. The triplet block reads $\sigma_5^8$ ($= T(2,8)$, strands $5$–$6$) as the Higgs. There is no conflict: $\sigma_5^8$ carries both, bar-graded by the spin involution. The Higgs boson $H$ is the $A_+$ (bar-even, scalar) part; the hypercharge gauge boson $B$ is the $A_-$ (bar-odd, vector) part.
 

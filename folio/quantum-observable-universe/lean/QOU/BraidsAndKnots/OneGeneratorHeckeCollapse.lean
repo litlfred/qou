@@ -1,7 +1,7 @@
 import Mathlib.Algebra.Ring.Defs
-import Mathlib.Algebra.Field.Basic
 import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.GroupWithZero.Units.Basic
+import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.LinearCombination
 
 /-!
@@ -166,18 +166,18 @@ V̂-margin divided by the σ-coefficient.
 So `α` is the amplification from "how far the convention moved" to "how far the
 pole moved": with `α` small the tower is insensitive to the C→D change, and with
 `α` large a 22.7 % shift in `z` can cross the singularity. -/
-theorem vHat_margin {R : Type*} [Field R] (q b z : R) {α : R} (hα : α ≠ 0) :
-    (q - vHat z (α, b)) / α = (q - b) / α - z := by
+theorem vHat_margin (q b z : R) {α : R} (hα : IsUnit α) :
+    (q - vHat z (α, b)) * Ring.inverse α = (q - b) * Ring.inverse α - z := by
+  have e := Ring.mul_inverse_cancel α hα
   simp only [vHat]
-  field_simp
-  ring
+  linear_combination (-z) * e
 
 /-- The pole is hit at exactly one Markov parameter, when the element carries a
 nonzero σ-coefficient. -/
-theorem vHat_eq_iff {R : Type*} [Field R] (q b : R) {α : R} (hα : α ≠ 0) (z : R) :
-    vHat z (α, b) = q ↔ z = (q - b) / α := by
+theorem vHat_eq_iff (q b : R) {α : R} (hα : IsUnit α) (z : R) :
+    vHat z (α, b) = q ↔ z = (q - b) * Ring.inverse α := by
   simp only [vHat]
-  rw [eq_div_iff hα]
+  rw [Ring.eq_mul_inverse_iff_mul_eq _ _ _ hα]
   constructor
   · intro h; linear_combination h
   · intro h; linear_combination h
@@ -204,7 +204,7 @@ the value `2d = −h` at which the σ-coefficient vanishes.
 averaged factor and reading off the identity coefficient is the same operation
 as appending the full factor and taking the Markov trace.**  Both compute
 `α − β·h/2`.  The measured equality is that identity at `x = (σ − h)³`, and it
-holds for every `x`, over any field — nothing about this particular word, this
+holds for every `x`, over any commutative ring — nothing about this particular word, this
 `q`, or this atom enters. -/
 
 /-- Appending the **averaged** factor `σ − h/2` and taking the identity
@@ -214,13 +214,12 @@ trace at `z = h/2`.
 The `h/2` in the trace is not a free choice: it is the Markov parameter forced
 by `markov_param_eq_half_h` for any normalised transpose-symmetric weighting,
 which is what the production weight scheme is. -/
-theorem identity_coeff_avg_eq_trace_full
-    {R : Type*} [Field R] (h : R) (two_ne : (2 : R) ≠ 0) (x : R × R) :
-    (collapseStep h x (1, -(h / 2))).2
-      = vHat (h / 2) (collapseStep h x (1, -h)) := by
+theorem identity_coeff_avg_eq_trace_full (h : R) (two_ne : IsUnit (2 : R)) (x : R × R) :
+    (collapseStep h x (1, -(h * Ring.inverse 2))).2
+      = vHat (h * Ring.inverse 2) (collapseStep h x (1, -h)) := by
+  have e2 := Ring.mul_inverse_cancel _ two_ne
   simp only [collapseStep, vHat]
-  field_simp
-  ring
+  linear_combination (-(x.2 * h)) * e2
 
 /-! ## The inter-nucleon generator contributes exactly the colour weighting
 
@@ -246,12 +245,18 @@ weighting.  Measured at 50 dps: `V̂ = 7.190162809336869…e-5`, which is the
 `δ = 0` is the colour-blind `strict_averaged` convention, and there the
 contribution vanishes identically — the p–n interface reaches the tower only
 through the colour weighting. -/
-theorem inter_nucleon_vHat {R : Type*} [Field R] (h δ : R) (four_ne : (4 : R) ≠ 0) :
-    vHat (h / 2) (collapseStep h (0, 1) (1, -(h * (1 / 2 - δ / 4))))
-      = h * δ / 4 := by
-  have two_ne : (2 : R) ≠ 0 := fun hc => four_ne (by rw [show (4:R) = 2*2 by norm_num, hc]; ring)
-  simp only [collapseStep, vHat]
-  field_simp
+theorem inter_nucleon_vHat (h δ : R) (four_ne : IsUnit (4 : R)) :
+    vHat (h * Ring.inverse 2)
+        (collapseStep h (0, 1) (1, -(h * (Ring.inverse 2 - δ * Ring.inverse 4))))
+      = h * δ * Ring.inverse 4 := by
+  have e4 := Ring.mul_inverse_cancel _ four_ne
+  have h22 : (4 : R) = 2 * 2 := by norm_num
+  have two_u : IsUnit (2 : R) := isUnit_of_mul_isUnit_left (h22 ▸ four_ne)
+  have e2 := Ring.mul_inverse_cancel _ two_u
+  have hI : Ring.inverse (2 : R) = 2 * Ring.inverse 4 := by
+    linear_combination (-Ring.inverse (2 : R)) * e4 + 2 * Ring.inverse (4 : R) * e2 +
+      Ring.inverse (2 : R) * Ring.inverse (4 : R) * h22
+  simp only [collapseStep, vHat, hI]
   ring
 
 /-! ## The Markov parameter `h/2` averages the two Hecke eigenvalues — and what that
@@ -306,20 +311,21 @@ makes the evaluations multiplicative. -/
 def evalAt (s : R) (ab : R × R) : R := ab.1 * s + ab.2
 
 /-- Both Hecke eigenvalues are roots of the generator's own quadratic. -/
-theorem isHeckeGen_q {R : Type*} [Field R] {q : R} (hq : q ≠ 0) :
-    IsHeckeGen q (q - q⁻¹) ∧ IsHeckeGen (-q⁻¹) (q - q⁻¹) := by
-  constructor <;> · simp only [IsHeckeGen]; field_simp; ring
+theorem isHeckeGen_q {q : R} (hq : IsUnit q) :
+    IsHeckeGen q (q - Ring.inverse q) ∧ IsHeckeGen (-Ring.inverse q) (q - Ring.inverse q) := by
+  have e := Ring.mul_inverse_cancel q hq
+  constructor <;> · simp only [IsHeckeGen]; linear_combination e
 
 /-- **The Markov parameter `h/2` is the average of the two eigenvalue
 evaluations.**  This is the conceptual content of `markov_param_eq_half_h`:
 transposing a shape swaps `q` and `−q⁻¹`, so pairing shapes with their
 transposes averages the two, and `h/2` is that average. -/
-theorem vHat_half_h_eq_avg_evals {R : Type*} [Field R] {q : R} (hq : q ≠ 0)
-    (two_ne : (2 : R) ≠ 0) (ab : R × R) :
-    vHat ((q - q⁻¹) / 2) ab = (evalAt q ab + evalAt (-q⁻¹) ab) / 2 := by
+theorem vHat_half_h_eq_avg_evals (q : R) (two_ne : IsUnit (2 : R)) (ab : R × R) :
+    vHat ((q - Ring.inverse q) * Ring.inverse 2) ab =
+      (evalAt q ab + evalAt (-Ring.inverse q) ab) * Ring.inverse 2 := by
+  have e2 := Ring.mul_inverse_cancel _ two_ne
   simp only [vHat, evalAt]
-  field_simp
-  ring
+  linear_combination (-ab.2) * e2
 
 /-- The `σ⁻¹` chain of length `n`: `σ⁻ⁿ`, since `σ − h = σ⁻¹`. -/
 def invChain (h : R) (n : ℕ) : R × R :=
@@ -352,25 +358,22 @@ many chain lengths leave `|V̂ₙ| < q`, and the production word's `n = 4` is th
 last even one.  The 1.95 % margin between `V̂₄` and the `Φ_q` pole is therefore
 the whole of the headroom — see the section note above for what this does and
 does not say about the choice of 4. -/
-theorem vHat_invChain {R : Type*} [Field R] {q : R} (hq : q ≠ 0)
-    (two_ne : (2 : R) ≠ 0) (n : ℕ) :
-    vHat ((q - q⁻¹) / 2) (invChain (q - q⁻¹) n)
-      = ((q⁻¹) ^ n + (-q) ^ n) / 2 := by
-  obtain ⟨hgq, hgn⟩ := isHeckeGen_q (R := R) hq
-  rw [vHat_half_h_eq_avg_evals hq two_ne]
-  have e₁ : evalAt q (invChain (q - q⁻¹) n) = (q⁻¹) ^ n := by
-    have := prod_eq_linear hgq (List.replicate n ((1 : R), -(q - q⁻¹)))
+theorem vHat_invChain {q : R} (hq : IsUnit q) (two_ne : IsUnit (2 : R)) (n : ℕ) :
+    vHat ((q - Ring.inverse q) * Ring.inverse 2) (invChain (q - Ring.inverse q) n)
+      = ((Ring.inverse q) ^ n + (-q) ^ n) * Ring.inverse 2 := by
+  obtain ⟨hgq, hgn⟩ := isHeckeGen_q hq
+  rw [vHat_half_h_eq_avg_evals q two_ne]
+  have e₁ : evalAt q (invChain (q - Ring.inverse q) n) = (Ring.inverse q) ^ n := by
+    have := prod_eq_linear hgq (List.replicate n ((1 : R), -(q - Ring.inverse q)))
     simp only [evalAt, invChain]
     rw [← this, factorProd_replicate]
     congr 1
-    field_simp
     ring
-  have e₂ : evalAt (-q⁻¹) (invChain (q - q⁻¹) n) = (-q) ^ n := by
-    have := prod_eq_linear hgn (List.replicate n ((1 : R), -(q - q⁻¹)))
+  have e₂ : evalAt (-Ring.inverse q) (invChain (q - Ring.inverse q) n) = (-q) ^ n := by
+    have := prod_eq_linear hgn (List.replicate n ((1 : R), -(q - Ring.inverse q)))
     simp only [evalAt, invChain]
     rw [← this, factorProd_replicate]
     congr 1
-    field_simp
     ring
   rw [e₁, e₂]
 

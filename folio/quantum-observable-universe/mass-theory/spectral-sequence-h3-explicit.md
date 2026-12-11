@@ -17,4 +17,4 @@ $$
 
 *The three surviving classes are independent: the trivial, sign and reflection characters separate them with determinant $(Q+1)(Q^2+Q+1)$, $Q = q^2$. Hence $\mathrm{HH}_0(H_3)$ has rank $3$, the number of partitions of $3$, whenever $[2]_Q[3]_Q$ is not a zero divisor.*
 
-Every identity holds over a generic commutative ring with the Hecke and braid relations, and the Lean sibling proves each one. A trace $\tau$ is therefore fixed by $\tau(\mathbf{1})$, $\tau(\sigma_1)$ and $\tau(\sigma_1\sigma_2)$. On the six :refterm[standard basis]{#su2-basis} words it takes the values $t_0, t_1, t_1, t_2, t_2, a t_2 + t_1$.
+Every identity holds over a generic commutative ring subject to the Hecke and braid relations. A trace $\tau$ is therefore fixed by $\tau(\mathbf{1})$, $\tau(\sigma_1)$ and $\tau(\sigma_1\sigma_2)$. On the six :refterm[standard basis]{#su2-basis} words it takes the values $t_0, t_1, t_1, t_2, t_2, a t_2 + t_1$.

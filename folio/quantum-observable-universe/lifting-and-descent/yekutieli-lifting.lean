@@ -18,7 +18,7 @@ what the proposition claims. They are replaced here by:
 * `QOU.YekutieliLifting.lift_iff`: the **group-level** criterion, derived for
   any tower of central group extensions `1 → Aₙ → Eₙ → Gₙ → 1` and
   homomorphisms `φₙ : Hₙ →* Gₙ` (`φₙ` lifts iff `κ(φₙ) = 1` in
-  `H²(Hₙ, Aₙ)`), from `QOU.CentralExtension.obstructionClass_eq_one_iff`;
+  `H²(Hₙ, Aₙ)`), from `CentralExtension.obstructionClass_eq_one_iff`;
 * `QOU.YekutieliLifting.perpetual_obstruction`: the perpetual-obstruction
   argument as a **conditional**, with persistence an explicit hypothesis
   rather than a field;
@@ -37,7 +37,7 @@ banded by `𝓑` whose Giraud class is `κₙ`). The torsor layer it needs is in
 
 namespace QOU.YekutieliLifting
 
-open QOU.CentralExtension
+open _root_.CentralExtension
 
 section Tower
 

@@ -1,0 +1,102 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "place2021",
+  "library": {
+    "docId": "arxiv-2003.00024v1",
+    "dir": "library/arxiv-2003.00024v1",
+    "pdf": "library/arxiv-2003.00024v1/2003.00024v1.pdf",
+    "stage": "candidates",
+    "pages": 37,
+    "sections": 21,
+    "arxiv": "2003.00024v1"
+  },
+  "type": "article-journal",
+  "title": "New material platform for superconducting transmon qubits with coherence times exceeding 0.3 milliseconds",
+  "author": [
+    {
+      "family": "Place",
+      "given": "Alex P. M."
+    },
+    {
+      "family": "Rodgers",
+      "given": "Lila V. H."
+    },
+    {
+      "family": "Mundada",
+      "given": "Pranav"
+    },
+    {
+      "family": "Smitham",
+      "given": "Basil M."
+    },
+    {
+      "family": "Fitzpatrick",
+      "given": "Mattias"
+    },
+    {
+      "family": "Leng",
+      "given": "Zhaoqi"
+    },
+    {
+      "family": "Premkumar",
+      "given": "Anjali"
+    },
+    {
+      "family": "Bryon",
+      "given": "Jacob"
+    },
+    {
+      "family": "Sussman",
+      "given": "Sara"
+    },
+    {
+      "family": "Cheng",
+      "given": "Guangming"
+    },
+    {
+      "family": "Madhavan",
+      "given": "Trisha"
+    },
+    {
+      "family": "Babla",
+      "given": "Harshvardhan K."
+    },
+    {
+      "family": "Jaeck",
+      "given": "Berthold"
+    },
+    {
+      "family": "Gyenis",
+      "given": "Andras"
+    },
+    {
+      "family": "Yao",
+      "given": "Nan"
+    },
+    {
+      "family": "Cava",
+      "given": "Robert J."
+    },
+    {
+      "family": "de Leon",
+      "given": "Nathalie P."
+    },
+    {
+      "family": "Houck",
+      "given": "Andrew A."
+    }
+  ],
+  "container-title": "Nature Communications",
+  "volume": "12",
+  "page": "1779",
+  "issued": {
+    "date-parts": [
+      [
+        2021
+      ]
+    ]
+  },
+  "DOI": "10.1038/s41467-021-22030-5",
+  "URL": "https://arxiv.org/abs/2003.00024",
+  "note": "Held at library/arxiv-2003.00024v1/ — arXiv:2003.00024v1 [quant-ph]; tantalum superconducting transmon qubits achieving T_1, T_2 > 0.3 ms (bean qou-oamr)."
+}

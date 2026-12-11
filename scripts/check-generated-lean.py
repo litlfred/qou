@@ -9,7 +9,7 @@ script in this repository writes:
     module header above the first block and the closing `end` line are
     hand-written, so the comparison runs from the first block's heading to the
     line before that `end`.
-  * `folio/unital-groebner-bases/lean/UGB/GrobnerShirshov/HeckeCompletion.lean`
+  * `folio/quantum-observable-universe/lean/QOU/GrobnerShirshov/HeckeCompletion.lean`
     — the depth-3 corner column (§4ae, `BokutShiaoCornerDepth3`), written by
     `scripts/gen-hecke-corner-column.py 3` and pasted in verbatim.
 
@@ -40,7 +40,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 GLUING = ROOT / "folio/quantum-observable-universe/lean/QOU/Knot/GeneratedGluing.lean"
-HECKE = ROOT / "folio/unital-groebner-bases/lean/UGB/GrobnerShirshov/HeckeCompletion.lean"
+HECKE = ROOT / "folio/quantum-observable-universe/lean/QOU/GrobnerShirshov/HeckeCompletion.lean"
 GLUING_END = "end QOU.Knot.GeneratedGluing"
 
 

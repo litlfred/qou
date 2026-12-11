@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "serre1965",
+  "type": "book",
+  "title": "Lie Algebras and Lie Groups: 1964 Lectures Given at Harvard University",
+  "author": [
+    {
+      "family": "Serre",
+      "given": "Jean-Pierre"
+    }
+  ],
+  "publisher": "W. A. Benjamin",
+  "publisher-place": "New York",
+  "issued": {
+    "date-parts": [
+      [
+        1965
+      ]
+    ]
+  },
+  "note": "Cited as [22] in the bibliography of Leitner's 2005 dissertation (leitner2005, library/leitner2005-thesis/sections/sec-020-references.md). Metadata as printed there."
+}

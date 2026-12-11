@@ -29,13 +29,14 @@ export default conjecture({
   // that the complement JSJ-splits into exactly Z proton and N neutron
   // pieces — is the conjectural half and is not separately formalised;
   // the axiom bundles it into the additivity statement.
-  lean: { ref: "qou:QOU.BraidsAndKnots.LinearJSJVolume.JSJ_volume_additivity" },
+  lean: { ref: "qou:QOU.BraidsKnots.JSJ_volume_additivity" },
   uses: [
     "def:atom-knot",
     "prop:thurston-volume-additivity",
   ],
   cites: ["thurston1978"],
   authorNotes: [
+    { kind: "status", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: PROVABLE on the pp/nn braid word; UNDEFINED for pn. If the atom word is the blocks ⊗ (σ₀σ₁⁻¹)³ joined by single crossings σ_{3k+2}^{±1}, its closure is the connected sum of A Borromean links (closure of β₁·σ_m·β₂ is β̂₁ # β̂₂), and hyperbolic volume is additive under connected sum, so Vol = A·Vol(B₃) ≈ 7.3277·A with Vol_p = Vol_n. The pn connector σ_avg = (σ + σ⁻¹)/2 is a Hecke element, not a braid, so the \"knot\" is undefined there; def:atom-knot's \"any braid representative of T_w\" is also not well defined. Lean projects the split from a context class.", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
     {
       kind: "note",
       date: "2026-08-08",

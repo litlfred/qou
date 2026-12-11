@@ -1015,7 +1015,7 @@
           "in_degree": 0,
           "cone_size": 97,
           "depth": 30,
-          "pagerank": 7.4e-05,
+          "pagerank": 0.000074,
           "edge_span_max": 28,
           "edge_span_mean": 15,
           "worst_target": ""
@@ -1151,6 +1151,21 @@
           "id": "local/branch-jargon-sweep",
           "agent_skill": "local/one-voice-audit"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ade55f1ef2cc",
+          "ts": "3f1ed64dad7a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vbjg-bni2-tranche3-2026-11-28",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-28T22:55:41.714Z",
+        "reviewed_sha": "cce1e95fb1c82fd7b53a90bfc879ec6e6360818d",
+        "notes": "Remediated branch/formalisation commentary, raw labels, and mechanical titles into direct third-person Milnor prose (qou-bni2, qou-vbjg Tranche 3)."
       }
     ],
     "uses-editorial-hygiene": [
@@ -1523,6 +1538,21 @@
         "severity": "minor",
         "evidence": "intensifier density across 4 sentences: 'perfectly match', 'denote strictly regions', 'emerge cleanly', 'mathematically translate'",
         "notes": "fixed: 'function precisely as' -> 'function as'. proposed: strip remaining perfectly/strictly/cleanly/mathematically (block-wide, >2 sentences)"
+      },
+      {
+        "field_hash": {
+          "md": "ade55f1ef2cc",
+          "ts": "3f1ed64dad7a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vbjg-bni2-tranche3-2026-11-28",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-28T22:55:41.714Z",
+        "reviewed_sha": "cce1e95fb1c82fd7b53a90bfc879ec6e6360818d",
+        "notes": "De-intensified synonym-inflation and adverb-stacked clauses into plain Milnor predicates with zero math/premise change (qou-bni2)."
       }
     ],
     "trap-nonspeakable": [
@@ -1579,6 +1609,6 @@
       }
     ]
   },
-  "updated_at": "2026-08-15T21:15:41.696Z",
+  "updated_at": "2026-11-28T22:55:41.714Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

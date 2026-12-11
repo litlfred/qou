@@ -44,7 +44,7 @@ predicate `IsGrobnerShirshovBasis` consequently held of everything:
    them near-uninhabited and the GS predicate vacuous in the other direction;
    they now take the order as a parameter.
 
-The acceptance test for the repair is `UGB.GrobnerShirshov.Hecke`'s
+The acceptance test for the repair is `QOU.GrobnerShirshov.Hecke`'s
 `one_does_not_reduce_to_zero`: the unit is in normal form for the Hecke system
 and is not zero, so "everything reduces to zero" no longer holds.
 
@@ -541,7 +541,7 @@ Worth having explicitly rather than as an aside: in any completeness proof the
 degenerate shapes are as much a proof obligation as the genuine overlaps, and
 this discharges every one of them whose two rules coincide. What it does *not*
 cover is two **distinct** rules leading on the same word — see
-`UGB.GrobnerShirshov.Hecke.DegenerateYbBs`, where that case is inhabited. -/
+`QOU.GrobnerShirshov.Hecke.DegenerateYbBs`, where that case is inhabited. -/
 theorem OverlapComposition.spoly_isZero_of_self {G : Type u} {k : Type v} [Ring k]
     [DecidableEq G] {ord : AdmissibleOrder G} (oc : OverlapComposition G k ord)
     (hrule : oc.rule₁ = oc.rule₂) (hleft : oc.left = []) (hright : oc.right = []) :

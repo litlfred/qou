@@ -1,22 +1,26 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:b1-torus-knot-rows-theorem",
+export default conjecture({
+  label: "conj:b1-torus-knot-rows-theorem",
+  renamedFrom: ["prop:b1-torus-knot-rows-theorem"],
+  tracking: ["qou-si8d"],
   title:
-    "The depth correspondence is theorem-level at the torus-knot rows (Bloch--Suslin + Garoufalidis--Lê)",
+    "The depth correspondence at the torus-knot rows (Bloch--Suslin + Kashaev--Tirkkonen)",
   lean: {
-    ref: "qou:QOU.Observations.B1TorusKnotRowsTheorem.b1_torus_knot_rows",
+    ref: "qou:QOU.AppendixSurreals.B1TorusKnotRowsTheorem.b1_torus_knot_rows",
     validation: "not_checked",
   },
-  uses: ["prop:b1-figure-8-row-theorem"],
-  cites: ["bloch2000", "suslin1991"],
+  uses: ["conj:b1-figure-8-row-theorem"],
+  cites: ["bloch2000", "suslin1991", "kashaev-tirkkonen2014"],
+  authorNotes: [
+    { kind: "status", date: "2026-12-08", body: "Demoted from prop: to conj: (owner card 2026-12-08, 'Fix all 16 in one math PR'). The inputs are external theorems (Seifert-fibred complements, rational Chern--Simons values, Kashaev--Tirkkonen), but their placement in the period filtration of the depth correspondence is this paper's step and is not formalised; the Lean ref applies an implication field of the uninstantiated class B1TorusKnotRowsContext. Tracking: qou-si8d." },
+  ],
   tags: [
     "B1-discharge",
     "torus-knots",
-    "garoufalidis-le",
+    "kashaev-tirkkonen",
     "chern-simons-rational",
     "tate-twist",
-    "theorem-level",
     "graded-mikusinski",
   ],
 });

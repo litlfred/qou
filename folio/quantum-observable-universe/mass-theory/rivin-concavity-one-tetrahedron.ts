@@ -12,9 +12,10 @@ export default theorem({
     "concavity",
   ],
   lean: {
-    ref: "qou:BraidKnotOctonion.RivinConcavity.strictConcaveOn_tetVolLine",
+    ref: "qou:QOU.Knot.Rivin.strictConcaveOn_tetVolLine",
     validation: "leanok",
   },
   uses: ["thm:kummer-bloch-wigner-identity"],
+  proofs: ["prf:rivin-concavity-one-tetrahedron"],
   cites: ["thurston1978", "milnor1982"],
 });

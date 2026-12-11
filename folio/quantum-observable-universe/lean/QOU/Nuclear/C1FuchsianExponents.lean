@@ -27,7 +27,7 @@ above is therefore the resonance condition of the actual recurrence, derived two
 independent ways.
 
 The roots `t` **are** the multiplicative weights at `0`, in exactly the sense of
-`QOU.Mathlib.QAlienBridge`: `t` is the `σ`-eigenvalue of the local solution.  So
+`QAlienBridge`: `t` is the `σ`-eigenvalue of the local solution.  So
 C1's `0`-side weights are
 
     t = ( −(q−1) ± √((q−1)(q−5)) ) / 2 ,     discriminant  (q−1)² − 4(q−1) = q² − 6q + 5.

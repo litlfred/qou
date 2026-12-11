@@ -16,7 +16,7 @@ export default proposition({
   title:
     "Subset cumulants of the bond model: reconstruction, the $c_k$-only recursion, and vanishing across a split",
   lean: {
-    ref: "qou:QOU.MassTheory.SubsetCumulantRecursion.cum_eq_sizeCum",
+    ref: "qou:QOU.MassTheory.Backing.SubsetCumulantRecursionBundle.subset_cumulant_recursion",
     sorryFree: true,
     validation: "not_checked",
   },
@@ -24,6 +24,7 @@ export default proposition({
     "def:atomic-braid",
     "def:canonical-braid-interface-composition",
   ],
+  proofs: ["prf:subset-cumulant-recursion"],
   cites: [],
   tags: [
     "mass-theory",

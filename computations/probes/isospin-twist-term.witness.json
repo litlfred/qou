@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-27T20:47:25.110800+00:00",
-  "commitSha": "e15b5b21359cf310acba7e1eccf925fcd7786669",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-11-28T21:24:54.395268+00:00",
+  "commitSha": "0c84f11a29bad2d96eb540eca45ceaceebdd6298",
   "assertions": [
     {
       "name": "n_composite_rows",
@@ -45,7 +45,7 @@
   "computation": "isospin-twist-term",
   "scriptFile": "isospin_twist_term_probe.py",
   "scriptHash": "7ff424e91b3b",
-  "scriptCommitSha": "e15b5b21359cf310acba7e1eccf925fcd7786669",
+  "scriptCommitSha": "19e6ce46a622cb40ce1574e83fe2ed9cb9dff816",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -54,8 +54,10 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
-    "mpmath": "1.4.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
     "cvxpy": "absent"
   },
   "invocation": {
@@ -143,5 +145,7 @@
       "58": 4,
       "59": 2
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

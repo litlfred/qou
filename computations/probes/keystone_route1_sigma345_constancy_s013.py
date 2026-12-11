@@ -46,7 +46,7 @@ constant geometric vacuum row can realize the fibre-level identity `BWVacuumRowI
 fitted-coincidence failure mode the three-calibration discipline rejects. Route 2 (colored
 Ẑ/F_K blocks) survives precisely because those are q-FUNCTIONS, not constants.
 
-# Ref: [hikami2005brieskorn] https://doi.org/10.1063/1.1834694  (math-ph/0405028; eqs. 2.11,
+# Ref: [hikami2005brieskorn] https://doi.org/10.1142/S0129167X05003004  (math-ph/0405028; eqs. 2.11,
 #      2.12, 3.1, 3.8, 4.2, 4.3, 5.1, Cor. 11 + §5 Σ(3,4,5) example)
 """
 from __future__ import annotations

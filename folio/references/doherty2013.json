@@ -1,0 +1,55 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "doherty2013",
+  "library": {
+    "docId": "arxiv-1302.3288v1",
+    "dir": "library/arxiv-1302.3288v1",
+    "pdf": "library/arxiv-1302.3288v1/1302.3288v1.pdf",
+    "stage": "candidates",
+    "pages": 101,
+    "sections": 26,
+    "arxiv": "1302.3288v1"
+  },
+  "type": "article-journal",
+  "title": "The nitrogen-vacancy colour centre in diamond",
+  "author": [
+    {
+      "family": "Doherty",
+      "given": "Marcus W."
+    },
+    {
+      "family": "Manson",
+      "given": "Neil B."
+    },
+    {
+      "family": "Delaney",
+      "given": "Paul"
+    },
+    {
+      "family": "Jelezko",
+      "given": "Fedor"
+    },
+    {
+      "family": "Wrachtrup",
+      "given": "Joerg"
+    },
+    {
+      "family": "Hollenberg",
+      "given": "Lloyd C. L."
+    }
+  ],
+  "container-title": "Physics Reports",
+  "volume": "528",
+  "issue": "1",
+  "page": "1-45",
+  "issued": {
+    "date-parts": [
+      [
+        2013
+      ]
+    ]
+  },
+  "DOI": "10.1016/j.physrep.2013.02.001",
+  "URL": "https://arxiv.org/abs/1302.3288",
+  "note": "Held at library/arxiv-1302.3288v1/ — arXiv:1302.3288v1 [cond-mat.mtrl-sci]; comprehensive review of diamond NV spin Hamiltonian, zero-field splitting, optical cycle, and coherence (bean qou-oamr)."
+}

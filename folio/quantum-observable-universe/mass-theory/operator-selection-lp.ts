@@ -13,7 +13,7 @@ export default proposition({
     "knot-operator",
     "motivic-shadows",
   ],
-  uses: ["prop:confinement-lp"],
+  uses: ["prop:confinement-lp", "def:motivic-base-ring"],
   computation: {
     engine: "python",
     script: "computations/operator_selection_lp_symbolic_qq.py",
@@ -21,6 +21,11 @@ export default proposition({
     status: "verified",
   },
   authorNotes: [
+    {
+      kind: "caveat",
+      date: "2026-11-29",
+      body: "The Lean declaration operator_selection_lp derives optimality of $x^*$ by weak duality from assumed feasibility of $x^*$ and an assumed zero duality gap; the existence of a minimiser and of the dual certificate for the Hecke program are not formalised.",
+    },
     {
       kind: "caveat",
       date: "2026-08-24",

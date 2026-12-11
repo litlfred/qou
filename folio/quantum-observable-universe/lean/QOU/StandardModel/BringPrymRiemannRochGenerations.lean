@@ -63,21 +63,34 @@ zero custom `axiom`s, `[propext, Classical.choice, Quot.sound]` only):
      $(d_1, d_2) = (3, 3)$, whereas among unramified $\mathbb{Z}_3$-covers $\tilde{\Sigma} \to \Sigma_{g_0}$,
      $(d_1, d_2) = (3, 3)$ holds **uniquely** at $g_0 = 4$ ($\tilde{g} = 10$).
 
-3. **§3 — Exact $S_5$ Normalizer of $C_3$ & $\mathbb{F}_3[S_5]$ Torsion Action on $\mathrm{Pic}^0(\mathcal{B})[3]$:**
+3. **§3 — Exact $S_5$ Normalizer of $C_3$ & $\mathbb{F}_3[S_5]$ Torsion Action on $\mathrm{Pic}^0(\mathcal{B})[3]$ (`[4,1]` vs True `[2,1,1,1]` Recheck, `qou-efxy`):**
    - Proves directly in `Equiv.Perm (Fin 5)` that for $C_3 = \langle(0\,1\,2)\rangle$,
      $|C_{S_5}(C_3)| = 6$ ($C_3 \times S_2$) and $|N_{S_5}(C_3)| = 12$ ($S_3 \times S_2$).
-   - Proves **algebraically** (`bringStdF3_simple_s5`) that $V_{\mathrm{std}}(\mathbb{F}_3) = \{\sum_{i=0}^4 v_i = 0\} \subset \mathbb{F}_3^5$
-     (`card = 81`) is a **simple** $\mathbb{F}_3[S_5]$-module with zero $C_5$-fixed vectors, and
-     deduces via `extension_fixed_eq_zero` that for **every** $\mathbb{F}_3[S_5]$-extension
-     $0 \to V_{\mathrm{std}}(\mathbb{F}_3) \to M \to V_{\mathrm{std}}(\mathbb{F}_3) \to 0$
-     (hence every $S_5$-invariant integral homology lattice of $\mathrm{Pic}^0(\mathcal{B})[3]$,
-     `card = 3^8 = 6561`), $M^{C_5} = M^{A_5} = M^{S_5} = \{0\}$: **no non-trivial $3$-torsion line
-     bundle on $\mathcal{B}$ can preserve $S_5$ or $A_5$**.
-   - Characterizes the exact fixed subspaces under $S_4$ (`card = 3`, giving $8$ non-trivial
-     $S_4$-invariant $3$-torsion classes in $V_{\mathrm{std}}(\mathbb{F}_3)^{\oplus 2}$),
-     $S_3 \times S_2$ (`card = 3`, $8$ non-trivial classes), and $C_3$ (`card = 9`).
+   - **Untwisted $[4,1]$ strand-charge lattice (`BringStdF3`, `permActStdF3`):** Proves
+     `bringStdF3_simple_s5`, `no_c5_a5_s5_fixed_in_any_pic3_extension`, and
+     `bringStdF3_stabilizer_subspaces` ($S_4$ and $S_3 \times S_2$ each fix $3^2 - 1 = 8$
+     non-trivial elements in $V_{\mathrm{std}}(\mathbb{F}_3)^{\oplus 2}$).
+   - **True canonical $[2,1,1,1] = V_{\mathrm{std}} \otimes \mathrm{sgn}$ $\mathrm{Pic}^0(\mathcal{B})[3]$ module (`permActAltF3`, `qou-efxy`):**
+     By Chevalley–Weil (`QOU.Brings.SymmetryQuotientGenus.h0K_character_forced`) and equivariant
+     adjunction $K_{\mathbb{P}(V_{\mathrm{std}})} \cong (\det V_{\mathrm{std}}^*) \otimes \mathcal{O}(-4) = \mathrm{sgn} \otimes \mathcal{O}(-4)$,
+     $H^0(\mathcal{B}, K_{\mathcal{B}}) \cong V_{\mathrm{std}} \otimes \mathrm{sgn} = [2,1,1,1]$, so
+     $\mathrm{Pic}^0(\mathcal{B})[3]$ is an $\mathbb{F}_3[S_5]$-extension of
+     $D^{(2,1,1,1)} = V_{\mathrm{std}}(\mathbb{F}_3) \otimes \mathrm{sgn}$ by itself:
+     * `bringAltF3_simple_s5` proves $D^{(2,1,1,1)}$ remains $\mathbb{F}_3[S_5]$-simple;
+     * `no_c5_a5_s5_s4_s3xs2_fixed_in_any_alt_pic3_extension` proves that **every** extension
+       $0 \to D^{(2,1,1,1)} \to M \to D^{(2,1,1,1)} \to 0$ satisfies both
+       $M^{C_5} = M^{A_5} = M^{S_5} = \{0\}$ ($S_5$- and $A_5$-breaking survive unconditionally)
+       **and** $M^{S_4} = M^{S_3 \times S_2} = \{0\}$ (**zero** non-trivial $S_4$-fixed or
+       $(S_3 \times S_2)$-fixed $3$-torsion classes exist on $\mathcal{B}$, matching
+       $g(\mathcal{B}/S_4) = g(\mathcal{B}/(S_3 \times S_2)) = 0$);
+     * `bringAltF3_stabilizer_subspaces` characterizes the exact fixed subspaces under the maximal
+       genus-$1$ stabilizer $A_4 = S_4 \cap A_5$ (`card = 3`, giving $8$ non-trivial $A_4$-fixed
+       $3$-torsion classes on which $S_4/A_4 \cong \mathbb{Z}_2$ acts by inversion
+       $\mathcal{L} \mapsto 2\mathcal{L}$), twisted $S_3^{\mathrm{tw}} = (S_3 \times S_2) \cap A_5$
+       (`card = 3`, $8$ non-trivial classes), $C_6 = \langle(0\,1\,2)(3\,4)\rangle$ (`card = 3`,
+       $8$ non-trivial classes), and $C_3$ (`card = 9`, $80$ non-trivial classes).
 
-4. **§4 — Central $Z(\mathrm{SU}(3)_c)$ Kummer Twist on $\Lambda^1 F \oplus \Lambda^2 F^*$, Gauge Anomalies, & $S_5 \to S_4$ Lepton Pairing:**
+4. **§4 — Central $Z(\mathrm{SU}(3)_c)$ Kummer Twist on $\Lambda^1 F \oplus \Lambda^2 F^*$, Gauge Anomalies, & Lepton Pairing (`[4,1]` vs True `[2,1,1,1]` Recheck, `qou-efxy`):**
    - Links the 5 Weyl multiplets of $\Lambda^1 F \oplus \Lambda^2 F^*$ ($F = W_2(y_2) \oplus W_3^*(y_3)$,
      $2y_2 + 3y_3 = 0$) to `QOU.Eightfold.TrialitySelectionRule.triality`: central $Z(\mathrm{SU}(3)_c) \cong \mu_3$
      holonomy ($\mathcal{W}_3 = \mathbb{C}^3 \otimes \mathcal{L}$, $\det \mathcal{W}_3 \cong \mathcal{O}_{\mathcal{B}}$)
@@ -90,12 +103,18 @@ zero custom `axiom`s, `[propext, Classical.choice, Quot.sound]` only):
      truncation $(N_q, N_\ell) = (3, 4)$ (which also violates Witten's $\mathrm{SU}(2)_L$ parity
      $4 + 3\cdot 3 = 13 \equiv 1 \pmod 2$) and confirming full anomaly cancellation for the
      Dolbeault index $(3 - 0, 4 - 1) = (3, 3)$.
-   - Proves `s5_protects_fourth_lepton_s4_unlocks_pairing` over any `[Field F]` (`(2 : F) ≠ 0`):
-     $\mathrm{Hom}_{S_5}(V_{\mathrm{std}}(F), F) = 0$ (unbroken $S_5$ forbids pairing the 4th lepton
-     mode with $H^1(K_{\mathcal{B}}) \cong F$), whereas under $S_4 = \mathrm{Stab}_{S_5}(4)$ (forced
-     once $\mathcal{L} \ne 0$ breaks $S_5$), $\dim_F \mathrm{Hom}_{S_4}(V_{\mathrm{std}}(F), F) = 1$,
-     and any nonzero $S_4$-invariant Dirac pairing cuts out a massless chiral lepton subspace
-     $\ker \Phi$ of exact `Module.finrank = 3`.
+   - Retains `s5_protects_fourth_lepton_s4_unlocks_pairing` as a pure module theorem for untwisted
+     $V_{\mathrm{std}}(F) = [4,1]$, and proves the true $H^0(\mathcal{B}, K_{\mathcal{B}}) \cong V_{\mathrm{std}}(F) \otimes \mathrm{sgn}$
+     counterparts (`permActH0K`, paired with $H^1(\mathcal{B}, K_{\mathcal{B}}) \cong H^0(\mathcal{B}, \mathcal{O}_{\mathcal{B}})^* \cong F_{\mathrm{triv}}$)
+     over any `[Field F]` (`(2 : F) ≠ 0`):
+     * `h0K_s5_a5_and_s4_forbid_trivial_pairing`: $\mathrm{Hom}_{S_4}(H^0(K), F_{\mathrm{triv}}) = 0$
+       (as well as $\mathrm{Hom}_{A_5} = 0$ and $\mathrm{Hom}_{S_5} = 0$) — **$S_4$ does not unlock
+       an $S_4$-trivial Dirac pairing on $H^0(\mathcal{B}, K_{\mathcal{B}})$**;
+     * `h0K_a4_unlocks_pairing_and_s4_sign_equivariance`: under the actual maximal Kummer stabilizer
+       $A_4 = S_4 \cap A_5$ (or equivalently as an $S_4$ sign-equivariant pairing
+       $\mathrm{Hom}_{S_4}(H^0(K), F_{\mathrm{sgn}})$), $\dim_F \mathrm{Hom}_{A_4}(H^0(K), F_{\mathrm{triv}}) = 1$,
+       and any nonzero $A_4$-invariant pairing cuts out an $S_4$-stable chiral lepton subspace
+       $\ker \Phi$ of exact `Module.finrank = 3`.
    - Isolates the surviving physical inputs in a Rule-13a zero-instance
      `class BringKummerGenerationClosureHypothesis`.
 
@@ -514,8 +533,10 @@ private theorem zmod3_three_add_pair_eq_zero {a b c : ZMod 3}
     _ = -b := by rw [h, show (3 : ZMod 3) = 0 from by decide]; ring
 
 /-- **Algebraic Simplicity of $V_{\mathrm{std}}(\mathbb{F}_3)$ as an $\mathbb{F}_3[S_5]$-Module**:
-    Because $5 \equiv 2 \not\equiv 0 \pmod 3$, the mod-$3$ reduction $D^{(4,1)} = V_{\mathrm{std}}(\mathbb{F}_3)$
-    of $H^0(\mathcal{B}, K_{\mathcal{B}})$ has **no** proper nonzero $S_5$-invariant submodule:
+    Because $5 \equiv 2 \not\equiv 0 \pmod 3$, the untwisted $[4,1]$ module
+    $D^{(4,1)} = V_{\mathrm{std}}(\mathbb{F}_3)$ has **no** proper nonzero $S_5$-invariant submodule
+    (for Bring's canonical module $H^0(\mathcal{B}, K_{\mathcal{B}}) \cong [2,1,1,1] = V_{\mathrm{std}} \otimes \mathrm{sgn}$,
+    see `bringAltF3_simple_s5` below):
     every $S_5$-stable submodule $W \le V_{\mathrm{std}}(\mathbb{F}_3)$ satisfies $W = \bot \lor W = \top$. -/
 theorem bringStdF3_simple_s5 (W : Submodule (ZMod 3) BringStdF3)
     (hW : ∀ (σ : Equiv.Perm (Fin 5)) {v : BringStdF3}, v ∈ W → permActStdF3 σ v ∈ W) :
@@ -660,13 +681,12 @@ theorem extension_fixed_eq_zero {G M₁ M M₂ : Type*}
   have hy0 : y = 0 := hfix₁ y (fun g => hi (by rw [hcomm_i g y, hx g]))
   rw [hy0, map_zero]
 
-/-- **Unconditional $S_5$- and $A_5$-Breaking by Any Non-Trivial $3$-Torsion Kummer Bundle**:
-    By Brauer–Nesbitt, every $S_5$-invariant integral lattice $H^1(\mathcal{B}, \mathbb{Z})$ in
-    $H^1(\mathcal{B}, \mathbb{Q}) \cong V_{(4,1)}^{\oplus 2}$ reduces mod $3$ to an extension
-    $0 \to V_{\mathrm{std}}(\mathbb{F}_3) \to M \to V_{\mathrm{std}}(\mathbb{F}_3) \to 0$.
-    Every such module $M$ has **zero** non-trivial $c_5$-fixed, $A_5$-fixed, or $S_5$-fixed elements:
-    choosing *any* $\mathcal{L} \in \mathrm{Pic}^0(\mathcal{B})[3] \setminus \{0\}$ necessarily
-    breaks $S_5$ (and $A_5$). -/
+/-- **$S_5$- and $A_5$-Breaking in Any Untwisted $V_{\mathrm{std}}(\mathbb{F}_3)$ Extension**:
+    Every $\mathbb{F}_3[S_5]$-extension $0 \to V_{\mathrm{std}}(\mathbb{F}_3) \to M \to V_{\mathrm{std}}(\mathbb{F}_3) \to 0$
+    has **zero** non-trivial $c_5$-fixed, $A_5$-fixed, or $S_5$-fixed elements.
+    (For Bring's true homology representation $H^1(\mathcal{B}, \mathbb{Q}) \cong [2,1,1,1]^{\oplus 2}$,
+    where $S_4$- and $(S_3 \times S_2)$-fixed classes also vanish, see
+    `no_c5_a5_s5_s4_s3xs2_fixed_in_any_alt_pic3_extension` below.) -/
 theorem no_c5_a5_s5_fixed_in_any_pic3_extension {M : Type*} [AddCommGroup M]
     (act : Equiv.Perm (Fin 5) → M → M)
     (i : BringStdF3 →+ M) (p : M →+ BringStdF3)
@@ -794,6 +814,334 @@ theorem bringStdF3_stabilizer_subspaces :
       fin_cases k <;>
         simp [permActStdF3, permVec, hc0, hc1, hc2, hc3, hc4, hab]
 
+/-! ### §3b. True $[2,1,1,1] = \mathrm{std} \otimes \mathrm{sgn}$ Action on $\mathrm{Pic}^0(\mathcal{B})[3]$ (`qou-efxy`) -/
+
+private theorem int_unit_eq_one_or_neg_one (u : ℤˣ) :
+    (u : ℤ) = 1 ∨ (u : ℤ) = -1 := by
+  have hm : (u : ℤ) * (↑u⁻¹ : ℤ) = 1 := u.val_inv
+  by_cases h0 : (0 : ℤ) ≤ (u : ℤ)
+  · left
+    have hu1 : 1 ≤ (u : ℤ) := by
+      by_contra hc; have huz : (u : ℤ) = 0 := by omega
+      rw [huz, zero_mul] at hm; exact zero_ne_one hm
+    have hv1 : 1 ≤ (↑u⁻¹ : ℤ) := by
+      by_contra hc; have hv0 : (↑u⁻¹ : ℤ) ≤ 0 := by omega
+      nlinarith
+    by_contra hne
+    have hu2 : 2 ≤ (u : ℤ) := by omega
+    nlinarith
+  · right
+    have hu1 : (u : ℤ) ≤ -1 := by omega
+    have hv1 : (↑u⁻¹ : ℤ) ≤ -1 := by
+      by_contra hc; have hv0 : 0 ≤ (↑u⁻¹ : ℤ) := by omega
+      nlinarith
+    by_contra hne
+    have hu2 : (u : ℤ) ≤ -2 := by omega
+    nlinarith
+
+/-- Sign character $\mathrm{sgn}(\sigma) \in \mathbb{F}_3$ of $\sigma \in S_5$. -/
+def permSignZMod3 (σ : Equiv.Perm (Fin 5)) : ZMod 3 :=
+  ((Equiv.Perm.sign σ : ℤ) : ZMod 3)
+
+private theorem permSignZMod3_sq (σ : Equiv.Perm (Fin 5)) :
+    permSignZMod3 σ * permSignZMod3 σ = 1 := by
+  rcases int_unit_eq_one_or_neg_one (Equiv.Perm.sign σ) with h | h <;>
+    simp [permSignZMod3, h]
+
+/-- Sign-twisted $\mathbb{F}_3$-linear action of $S_5$ on `BringStdF3` realizing
+    $D^{(2,1,1,1)} = V_{\mathrm{std}}(\mathbb{F}_3) \otimes \mathrm{sgn}$, the mod-$3$
+    reduction of Bring's canonical module $H^0(\mathcal{B}, K_{\mathcal{B}}) \cong [2, 1, 1, 1]$
+    (`QOU.Brings.SymmetryQuotientGenus.h0K_character_forced`). -/
+def permActAltF3 (σ : Equiv.Perm (Fin 5)) : BringStdF3 →ₗ[ZMod 3] BringStdF3 where
+  toFun v := permSignZMod3 σ • permActStdF3 σ v
+  map_add' _ _ := by simp [smul_add]
+  map_smul' c v := by
+    apply Subtype.ext; funext i
+    change permSignZMod3 σ * (c * v.1 (σ⁻¹ i)) = c * (permSignZMod3 σ * v.1 (σ⁻¹ i))
+    ring
+
+/-- Standard $6$-cycle generator $c_6 = (0\,1\,2)(3\,4) \in S_3 \times S_2 \subset S_5$. -/
+def c6Gen : Equiv.Perm (Fin 5) := c3Gen * Equiv.swap 3 4
+
+/-- **Simplicity of $D^{(2,1,1,1)} = V_{\mathrm{std}}(\mathbb{F}_3) \otimes \mathrm{sgn}$**:
+    Twisting by the scalar sign character $\pm 1 \in \mathbb{F}_3^\times$ preserves every
+    $\mathbb{F}_3$-submodule, so $D^{(2,1,1,1)}$ is a simple $\mathbb{F}_3[S_5]$-module. -/
+theorem bringAltF3_simple_s5 (W : Submodule (ZMod 3) BringStdF3)
+    (hW : ∀ (σ : Equiv.Perm (Fin 5)) {v : BringStdF3}, v ∈ W → permActAltF3 σ v ∈ W) :
+    W = ⊥ ∨ W = ⊤ := by
+  apply bringStdF3_simple_s5 W
+  intro σ v hv
+  have h1 : permSignZMod3 σ • permActAltF3 σ v ∈ W := W.smul_mem (permSignZMod3 σ) (hW σ hv)
+  have h2 : permSignZMod3 σ • permActAltF3 σ v = permActStdF3 σ v := by
+    change permSignZMod3 σ • (permSignZMod3 σ • permActStdF3 σ v) = permActStdF3 σ v
+    rw [smul_smul, permSignZMod3_sq σ, one_smul]
+  rwa [h2] at h1
+
+private theorem zmod3_neg_eq_self {x : ZMod 3} (h : -x = x) : x = 0 := by
+  have h2 : x + x = 0 := by
+    have h0 : -x + x = 0 := neg_add_cancel x
+    rwa [h] at h0
+  calc x = 2 * (x + x) - (3 : ZMod 3) * x := by ring
+    _ = 0 := by
+      rw [h2, show (3 : ZMod 3) = 0 from by decide]
+      ring
+
+/-- **Vanishing of $C_5$-, $S_4$-, and $(S_3 \times S_2)$-Fixed Points on $D^{(2,1,1,1)}$ (`qou-efxy`)**:
+    Under `permActAltF3` ($V_{\mathrm{std}}(\mathbb{F}_3) \otimes \mathrm{sgn}$):
+    1. $c_5 = (0\,1\,2\,3\,4)$ fixes only $0$;
+    2. $S_4 = \{\sigma \mid \sigma(4) = 4\}$ fixes **only $0$** (odd transpositions negate the
+       $A_4$-fixed line);
+    3. $S_3 \times S_2 = N_{S_5}(C_3)$ fixes **only $0$**. -/
+theorem bringAltF3_c5_s4_s3xs2_fixed_eq_zero :
+    (∀ v : BringStdF3, permActAltF3 c5Gen v = v → v = 0) ∧
+    (∀ v : BringStdF3,
+      (∀ σ : Equiv.Perm (Fin 5), σ 4 = 4 → permActAltF3 σ v = v) → v = 0) ∧
+    (∀ v : BringStdF3,
+      (∀ σ : Equiv.Perm (Fin 5),
+        (∀ i : Fin 5, i.val < 3 ↔ (σ i).val < 3) → permActAltF3 σ v = v) → v = 0) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro v hv
+    have hs5 : permSignZMod3 c5Gen = 1 := by decide
+    change permSignZMod3 c5Gen • permActStdF3 c5Gen v = v at hv
+    rw [hs5, one_smul] at hv
+    exact bringStdF3_c5_fixed_eq_zero hv
+  · intro v hfix
+    have hs01 : permSignZMod3 (Equiv.swap 0 1) = -1 := by decide
+    have hs23 : permSignZMod3 (Equiv.swap 2 3) = -1 := by decide
+    have h01 := hfix (Equiv.swap 0 1) (by decide)
+    have h23 := hfix (Equiv.swap 2 3) (by decide)
+    have hv2 := congrFun (congrArg Subtype.val h01) 2
+    have hv3 := congrFun (congrArg Subtype.val h01) 3
+    have hv4 := congrFun (congrArg Subtype.val h01) 4
+    have hv0 := congrFun (congrArg Subtype.val h23) 0
+    have hv1 := congrFun (congrArg Subtype.val h23) 1
+    simp only [permActAltF3, LinearMap.coe_mk, AddHom.coe_mk, Submodule.coe_smul_of_tower,
+      Pi.smul_apply, smul_eq_mul, hs01, hs23, permActStdF3, permVec, Equiv.swap_inv]
+      at hv0 hv1 hv2 hv3 hv4
+    have z0 : v.1 0 = 0 := zmod3_neg_eq_self (by simpa using hv0)
+    have z1 : v.1 1 = 0 := zmod3_neg_eq_self (by simpa using hv1)
+    have z2 : v.1 2 = 0 := zmod3_neg_eq_self (by simpa using hv2)
+    have z3 : v.1 3 = 0 := zmod3_neg_eq_self (by simpa using hv3)
+    have z4 : v.1 4 = 0 := zmod3_neg_eq_self (by simpa using hv4)
+    apply Subtype.ext
+    funext k
+    fin_cases k <;> simp [z0, z1, z2, z3, z4]
+  · intro v hfix
+    have hs01 : permSignZMod3 (Equiv.swap 0 1) = -1 := by decide
+    have hs34 : permSignZMod3 (Equiv.swap 3 4) = -1 := by decide
+    have h01 := hfix (Equiv.swap 0 1) (by decide)
+    have h34 := hfix (Equiv.swap 3 4) (by decide)
+    have hv2 := congrFun (congrArg Subtype.val h01) 2
+    have hv3 := congrFun (congrArg Subtype.val h01) 3
+    have hv4 := congrFun (congrArg Subtype.val h01) 4
+    have hv0 := congrFun (congrArg Subtype.val h34) 0
+    have hv1 := congrFun (congrArg Subtype.val h34) 1
+    simp only [permActAltF3, LinearMap.coe_mk, AddHom.coe_mk, Submodule.coe_smul_of_tower,
+      Pi.smul_apply, smul_eq_mul, hs01, hs34, permActStdF3, permVec, Equiv.swap_inv]
+      at hv0 hv1 hv2 hv3 hv4
+    have z0 : v.1 0 = 0 := zmod3_neg_eq_self (by simpa using hv0)
+    have z1 : v.1 1 = 0 := zmod3_neg_eq_self (by simpa using hv1)
+    have z2 : v.1 2 = 0 := zmod3_neg_eq_self (by simpa using hv2)
+    have z3 : v.1 3 = 0 := zmod3_neg_eq_self (by simpa using hv3)
+    have z4 : v.1 4 = 0 := zmod3_neg_eq_self (by simpa using hv4)
+    apply Subtype.ext
+    funext k
+    fin_cases k <;> simp [z0, z1, z2, z3, z4]
+
+/-- **True $\mathrm{Pic}^0(\mathcal{B})[3]$ Fixed-Point Vanishing Theorem (`qou-efxy`)**:
+    Because $H^1(\mathcal{B}, \mathbb{Q}) \cong [2, 1, 1, 1]^{\oplus 2}$, Brauer–Nesbitt modulo $3$
+    places $\mathrm{Pic}^0(\mathcal{B})[3]$ in an $\mathbb{F}_3[S_5]$-extension
+    $0 \to D^{(2,1,1,1)} \to M \to D^{(2,1,1,1)} \to 0$. For **every** such module $M$:
+    1. $M^{C_5} = M^{A_5} = M^{S_5} = \{0\}$ (every non-trivial $3$-torsion Kummer class still
+       breaks $S_5$ and $A_5$);
+    2. **$M^{S_4} = \{0\}$ and $M^{S_3 \times S_2} = \{0\}$**: **zero** non-trivial $3$-torsion
+       classes on Bring's curve are fixed by $S_4$ or $S_3 \times S_2$ (matching
+       $g(\mathcal{B}/S_4) = g(\mathcal{B}/(S_3 \times S_2)) = 0$ in
+       `QOU.Brings.SymmetryQuotientGenus.quotient_genus_table`). -/
+theorem no_c5_a5_s5_s4_s3xs2_fixed_in_any_alt_pic3_extension {M : Type*} [AddCommGroup M]
+    (act : Equiv.Perm (Fin 5) → M → M)
+    (i : BringStdF3 →+ M) (p : M →+ BringStdF3)
+    (hi : Function.Injective i)
+    (hexact : ∀ x : M, p x = 0 → ∃ y : BringStdF3, i y = x)
+    (hcomm_i : ∀ (σ : Equiv.Perm (Fin 5)) (y : BringStdF3), i (permActAltF3 σ y) = act σ (i y))
+    (hcomm_p : ∀ (σ : Equiv.Perm (Fin 5)) (x : M), p (act σ x) = permActAltF3 σ (p x)) :
+    (∀ x : M, act c5Gen x = x → x = 0) ∧
+    (∀ x : M, (∀ σ : Equiv.Perm (Fin 5), Equiv.Perm.sign σ = 1 → act σ x = x) → x = 0) ∧
+    (∀ x : M, (∀ σ : Equiv.Perm (Fin 5), act σ x = x) → x = 0) ∧
+    (∀ x : M, (∀ σ : Equiv.Perm (Fin 5), σ 4 = 4 → act σ x = x) → x = 0) ∧
+    (∀ x : M,
+      (∀ σ : Equiv.Perm (Fin 5),
+        (∀ j : Fin 5, j.val < 3 ↔ (σ j).val < 3) → act σ x = x) → x = 0) := by
+  obtain ⟨hz_c5, hz_s4, hz_s3xs2⟩ := bringAltF3_c5_s4_s3xs2_fixed_eq_zero
+  have hc5 : ∀ x : M, act c5Gen x = x → x = 0 := fun x hx =>
+    extension_fixed_eq_zero (G := Unit)
+      (fun _ => permActAltF3 c5Gen) (fun _ => act c5Gen) (fun _ => permActAltF3 c5Gen)
+      i p hi hexact (fun _ y => hcomm_i c5Gen y) (fun _ z => hcomm_p c5Gen z)
+      (fun y hy => hz_c5 y (hy ())) (fun z hz => hz_c5 z (hz ())) (fun _ => hx)
+  have hs4 : ∀ x : M, (∀ σ : Equiv.Perm (Fin 5), σ 4 = 4 → act σ x = x) → x = 0 := by
+    intro x hx
+    exact extension_fixed_eq_zero
+      (G := { σ : Equiv.Perm (Fin 5) // σ 4 = 4 })
+      (fun g => permActAltF3 g.1) (fun g => act g.1) (fun g => permActAltF3 g.1)
+      i p hi hexact (fun g y => hcomm_i g.1 y) (fun g z => hcomm_p g.1 z)
+      (fun y hy => hz_s4 y (fun σ hσ => hy ⟨σ, hσ⟩))
+      (fun z hz => hz_s4 z (fun σ hσ => hz ⟨σ, hσ⟩))
+      (fun g => hx g.1 g.2)
+  have hs3xs2 : ∀ x : M,
+      (∀ σ : Equiv.Perm (Fin 5),
+        (∀ j : Fin 5, j.val < 3 ↔ (σ j).val < 3) → act σ x = x) → x = 0 := by
+    intro x hx
+    exact extension_fixed_eq_zero
+      (G := { σ : Equiv.Perm (Fin 5) // ∀ j : Fin 5, j.val < 3 ↔ (σ j).val < 3 })
+      (fun g => permActAltF3 g.1) (fun g => act g.1) (fun g => permActAltF3 g.1)
+      i p hi hexact (fun g y => hcomm_i g.1 y) (fun g z => hcomm_p g.1 z)
+      (fun y hy => hz_s3xs2 y (fun σ hσ => hy ⟨σ, hσ⟩))
+      (fun z hz => hz_s3xs2 z (fun σ hσ => hz ⟨σ, hσ⟩))
+      (fun g => hx g.1 g.2)
+  have hsign5 : Equiv.Perm.sign c5Gen = 1 := by decide
+  exact ⟨hc5, fun x hx => hc5 x (hx c5Gen hsign5), fun x hx => hc5 x (hx c5Gen), hs4, hs3xs2⟩
+
+/-- **Exact Genus-$\ge 1$ Stabilizer Subspaces in $D^{(2,1,1,1)} = V_{\mathrm{std}}(\mathbb{F}_3) \otimes \mathrm{sgn}$ (`qou-efxy`)**:
+    1. **$A_4 = S_4 \cap A_5$ (`|A_4| = 12`, $g(\mathcal{B}/A_4) = 1$):** $1$-dimensional (`card = 3`),
+       spanned by `![1, 1, 1, 1, 2]` (`8` non-trivial $A_4$-fixed $3$-torsion classes in
+       $(D^{(2,1,1,1)})^{\oplus 2}$, maximal stabilizer order $|H| = 12$);
+    2. **$S_4$ sign-eigenspace (`permActAltF3 σ v = permSignZMod3 σ • v`):** coincides with the
+       $A_4$-fixed line (`![a, a, a, a, 2*a]`), so odd elements of $S_4 \setminus A_4$ invert
+       $\mathcal{L} \mapsto -\mathcal{L} = 2\mathcal{L}$ and stabilize the $4$ cyclic
+       $\mathbb{Z}_3$-covers dihedral-wise;
+    3. **Twisted $S_3^{\mathrm{tw}} = (S_3 \times S_2) \cap A_5$ (`|S_3^{tw}| = 6`, $g(\mathcal{B}/S_3^{\mathrm{tw}}) = 1$):**
+       $1$-dimensional (`card = 3`), spanned by `![1, 1, 1, 0, 0]` (`8` non-trivial classes);
+    4. **Cyclic $C_6 = \langle(0\,1\,2)(3\,4)\rangle$ (`|C_6| = 6`, $g(\mathcal{B}/C_6) = 1$):**
+       $1$-dimensional (`card = 3`), spanned by `![0, 0, 0, 1, -1]` (`8` non-trivial classes);
+    5. **Cyclic $C_3 = \langle(0\,1\,2)\rangle$ (`|C_3| = 3`, $g(\mathcal{B}/C_3) = 2$):**
+       $2$-dimensional (`card = 9`), `![a, a, a, b, -b]` (`80` non-trivial classes). -/
+theorem bringAltF3_stabilizer_subspaces :
+    (∀ v : BringStdF3,
+      (∀ σ : Equiv.Perm (Fin 5),
+        σ 4 = 4 → Equiv.Perm.sign σ = 1 → permActAltF3 σ v = v) ↔
+        ∃ a : ZMod 3, v.1 = ![a, a, a, a, 2 * a]) ∧
+    (∀ v : BringStdF3,
+      (∀ σ : Equiv.Perm (Fin 5),
+        σ 4 = 4 → permActAltF3 σ v = permSignZMod3 σ • v) ↔
+        ∃ a : ZMod 3, v.1 = ![a, a, a, a, 2 * a]) ∧
+    (∀ v : BringStdF3,
+      (∀ σ : Equiv.Perm (Fin 5),
+        (∀ i : Fin 5, i.val < 3 ↔ (σ i).val < 3) →
+        Equiv.Perm.sign σ = 1 → permActAltF3 σ v = v) ↔
+        ∃ a : ZMod 3, v.1 = ![a, a, a, 0, 0]) ∧
+    (∀ v : BringStdF3,
+      permActAltF3 c6Gen v = v ↔ ∃ b : ZMod 3, v.1 = ![0, 0, 0, b, -b]) ∧
+    (∀ v : BringStdF3,
+      permActAltF3 c3Gen v = v ↔ ∃ a b : ZMod 3, v.1 = ![a, a, a, b, -b]) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · -- Part 1: A_4
+    intro v
+    constructor
+    · intro hfix
+      let g012 : Equiv.Perm (Fin 5) := Equiv.swap 0 1 * Equiv.swap 1 2
+      let g013 : Equiv.Perm (Fin 5) := Equiv.swap 0 1 * Equiv.swap 1 3
+      have h12 := hfix g012 (by decide) (by decide)
+      have h13 := hfix g013 (by decide) (by decide)
+      have hv1 := congrFun (congrArg Subtype.val h12) 1
+      have hv2 := congrFun (congrArg Subtype.val h12) 2
+      have hv3 := congrFun (congrArg Subtype.val h13) 3
+      have hs12 : permSignZMod3 g012 = 1 := by decide
+      have hs13 : permSignZMod3 g013 = 1 := by decide
+      have hi1 : g012⁻¹ 1 = 0 := by decide
+      have hi2 : g012⁻¹ 2 = 1 := by decide
+      have hi3 : g013⁻¹ 3 = 1 := by decide
+      simp only [permActAltF3, LinearMap.coe_mk, AddHom.coe_mk, Submodule.coe_smul_of_tower,
+        Pi.smul_apply, smul_eq_mul, hs12, hs13, one_mul, permActStdF3, permVec, hi1, hi2, hi3]
+        at hv1 hv2 hv3
+      have e1 : v.1 1 = v.1 0 := hv1.symm
+      have e2 : v.1 2 = v.1 0 := hv2.symm.trans e1
+      have e3 : v.1 3 = v.1 0 := hv3.symm.trans e1
+      have hsum := v.2
+      change ∑ i : Fin 5, v.1 i = 0 at hsum
+      rw [Fin.sum_univ_five, e1, e2, e3] at hsum
+      have e4 : v.1 4 = 2 * v.1 0 := zmod3_four_add_eq_zero hsum
+      refine ⟨v.1 0, ?_⟩
+      ext k; fin_cases k <;> simp [e1, e2, e3, e4]
+    · rintro ⟨a, ha⟩ σ hσ4 hsign
+      have hs1 : permSignZMod3 σ = 1 := by simp [permSignZMod3, hsign]
+      change permSignZMod3 σ • permActStdF3 σ v = v
+      rw [hs1, one_smul]
+      exact (bringStdF3_stabilizer_subspaces.1 v).mpr ⟨a, ha⟩ σ hσ4
+  · -- Part 2: S_4 sign-eigenspace ↔ S_4 fixed in V_std
+    intro v
+    rw [← bringStdF3_stabilizer_subspaces.1 v]
+    constructor
+    · intro h σ hσ4
+      have h1 := h σ hσ4
+      have h2 := congrArg (fun w : BringStdF3 => permSignZMod3 σ • w) h1
+      change permSignZMod3 σ • (permSignZMod3 σ • permActStdF3 σ v) =
+        permSignZMod3 σ • (permSignZMod3 σ • v) at h2
+      simpa [smul_smul, permSignZMod3_sq σ] using h2
+    · intro h σ hσ4
+      change permSignZMod3 σ • permActStdF3 σ v = permSignZMod3 σ • v
+      rw [h σ hσ4]
+  · -- Part 3: S_3^{tw} = (S_3 × S_2) ∩ A_5
+    intro v
+    constructor
+    · intro hfix
+      have h12 := hfix c3Gen (by decide) (by decide)
+      let gtw : Equiv.Perm (Fin 5) := Equiv.swap 0 1 * Equiv.swap 3 4
+      have htw := hfix gtw (by decide) (by decide)
+      have hs3 : permSignZMod3 c3Gen = 1 := by decide
+      have hstw : permSignZMod3 gtw = 1 := by decide
+      change permSignZMod3 c3Gen • permActStdF3 c3Gen v = v at h12
+      rw [hs3, one_smul] at h12
+      obtain ⟨a, b, hab⟩ := (bringStdF3_stabilizer_subspaces.2.2 v).mp h12
+      have hv3 := congrFun (congrArg Subtype.val htw) 3
+      have hi3 : gtw⁻¹ 3 = 4 := by decide
+      simp only [permActAltF3, LinearMap.coe_mk, AddHom.coe_mk, Submodule.coe_smul_of_tower,
+        Pi.smul_apply, smul_eq_mul, hstw, one_mul, permActStdF3, permVec, hi3, hab] at hv3
+      have hb0 : b = 0 := zmod3_neg_eq_self (by simpa using hv3)
+      subst hb0
+      refine ⟨a, ?_⟩
+      ext k; fin_cases k <;> simp [hab]
+    · rintro ⟨a, ha⟩ σ hσ hsign
+      have hs1 : permSignZMod3 σ = 1 := by simp [permSignZMod3, hsign]
+      change permSignZMod3 σ • permActStdF3 σ v = v
+      rw [hs1, one_smul]
+      exact (bringStdF3_stabilizer_subspaces.2.1 v).mpr ⟨a, ha⟩ σ hσ
+  · -- Part 4: C_6 = ⟨(0 1 2)(3 4)⟩
+    intro v
+    have hs6 : permSignZMod3 c6Gen = -1 := by decide
+    have i0 : c6Gen⁻¹ 0 = 2 := by decide
+    have i1 : c6Gen⁻¹ 1 = 0 := by decide
+    have i2 : c6Gen⁻¹ 2 = 1 := by decide
+    have i3 : c6Gen⁻¹ 3 = 4 := by decide
+    have i4 : c6Gen⁻¹ 4 = 3 := by decide
+    constructor
+    · intro hfix
+      have h0 := congrFun (congrArg Subtype.val hfix) 0
+      have h1 := congrFun (congrArg Subtype.val hfix) 1
+      have h2 := congrFun (congrArg Subtype.val hfix) 2
+      have h4 := congrFun (congrArg Subtype.val hfix) 4
+      simp only [permActAltF3, LinearMap.coe_mk, AddHom.coe_mk, Submodule.coe_smul_of_tower,
+        Pi.smul_apply, smul_eq_mul, hs6, permActStdF3, permVec, i0, i1, i2, i4]
+        at h0 h1 h2 h4
+      have z0 : v.1 0 = 0 := by
+        have step : -v.1 0 = v.1 0 := by linear_combination h0 + h1 - h2
+        exact zmod3_neg_eq_self step
+      have z1 : v.1 1 = 0 := by linear_combination -h1 - z0
+      have z2 : v.1 2 = 0 := by linear_combination -h0 - z0
+      have e4 : v.1 4 = -v.1 3 := by linear_combination -h4
+      refine ⟨v.1 3, ?_⟩
+      ext k; fin_cases k <;> simp [z0, z1, z2, e4]
+    · rintro ⟨b, hb⟩
+      apply Subtype.ext
+      funext k
+      fin_cases k <;>
+        simp [permActAltF3, hs6, permActStdF3, permVec, i0, i1, i2, i3, i4, hb]
+  · -- Part 5: C_3 = ⟨(0 1 2)⟩
+    intro v
+    have hs3 : permSignZMod3 c3Gen = 1 := by decide
+    change permSignZMod3 c3Gen • permActStdF3 c3Gen v = v ↔ _
+    rw [hs3, one_smul]
+    exact bringStdF3_stabilizer_subspaces.2.2 v
+
 end S5NormalizerAndMod3Torsion
 
 -- ============================================================================
@@ -917,8 +1265,11 @@ theorem anomaly_matching_and_h0_only_refutation {R : Type*} [CommRing R] [IsDoma
 
 /-! ### Module-Level $S_5$ Chiral Protection vs $S_4$ Vector-Like Lepton Decoupling -/
 
-/-- Bring's $4$-dimensional canonical differential space $V_{\mathrm{std}}(F) = \{\sum_{i=0}^4 x_i = 0\}$
-    as an $F$-submodule of `Fin 5 → F` over any `[Field F]`. -/
+/-- The $4$-dimensional traceless hyperplane $V_{\mathrm{std}}(F) = \{\sum_{i=0}^4 x_i = 0\}$
+    as an $F$-submodule of `Fin 5 → F` over any `[Field F]`. Under `permActStd` this carries
+    the untwisted $[4,1]$ representation; under `permActH0K` below (twisting by $\mathrm{sgn}$)
+    it carries Bring's canonical differential representation $H^0(\mathcal{B}, K_{\mathcal{B}}) \cong [2,1,1,1]$
+    (`QOU.Brings.SymmetryQuotientGenus.h0K_character_forced`). -/
 def BringStdSubmodule (F : Type*) [Field F] : Submodule F (Fin 5 → F) where
   carrier := { x | ∑ i : Fin 5, x i = 0 }
   add_mem' {a b} ha hb := by
@@ -1138,6 +1489,292 @@ theorem s5_protects_fourth_lepton_s4_unlocks_pairing {F : Type*} [Field F]
     have hrn := LinearMap.finrank_range_add_finrank_ker Φ
     rw [finrank_bringStdSubmodule F, hrange] at hrn
     omega
+
+/-! ### §4b. True $H^0(\mathcal{B}, K_{\mathcal{B}}) \cong V_{\mathrm{std}}(F) \otimes \mathrm{sgn}$ Pairing Recheck (`qou-efxy`) -/
+
+/-- Sign scalar $\mathrm{sgn}(\sigma) \in F$ of a permutation $\sigma \in S_5$. -/
+def permSignField (F : Type*) [Ring F] (σ : Equiv.Perm (Fin 5)) : F :=
+  ((Equiv.Perm.sign σ : ℤ) : F)
+
+private theorem permSignField_sq {F : Type*} [Ring F] (σ : Equiv.Perm (Fin 5)) :
+    permSignField F σ * permSignField F σ = 1 := by
+  rcases int_unit_eq_one_or_neg_one (Equiv.Perm.sign σ) with h | h <;>
+    simp [permSignField, h]
+
+/-- True $S_5 = \mathrm{Aut}^+(\mathcal{B})$ action on Bring's canonical differential space
+    $H^0(\mathcal{B}, K_{\mathcal{B}}) \cong V_{\mathrm{std}}(F) \otimes \mathrm{sgn} = [2, 1, 1, 1]$
+    (`QOU.Brings.SymmetryQuotientGenus.h0K_character_forced`). -/
+def permActH0K {F : Type*} [Field F] (σ : Equiv.Perm (Fin 5)) :
+    BringStdSubmodule F →ₗ[F] BringStdSubmodule F where
+  toFun x := permSignField F σ • permActStd σ x
+  map_add' _ _ := by simp [smul_add]
+  map_smul' c x := by
+    apply Subtype.ext; funext i
+    change permSignField F σ * (c * x.1 (σ⁻¹ i)) = c * (permSignField F σ * x.1 (σ⁻¹ i))
+    ring
+
+@[simp] theorem permActH0K_one {F : Type*} [Field F] (x : BringStdSubmodule F) :
+    permActH0K (1 : Equiv.Perm (Fin 5)) x = x := by
+  change permSignField F 1 • permActStd 1 x = x
+  have hs1 : permSignField F 1 = 1 := by simp [permSignField]
+  rw [hs1, one_smul]
+  ext i; simp [permActStd]
+
+theorem permActH0K_mul {F : Type*} [Field F]
+    (σ τ : Equiv.Perm (Fin 5)) (x : BringStdSubmodule F) :
+    permActH0K (σ * τ) x = permActH0K σ (permActH0K τ x) := by
+  have hsm : permSignField F (σ * τ) = permSignField F σ * permSignField F τ := by
+    simp [permSignField, map_mul]
+  ext i
+  change permSignField F (σ * τ) * (permVec (σ * τ) x.1 i) =
+    permSignField F σ * (permSignField F τ * permVec τ x.1 (σ⁻¹ i))
+  rw [hsm, permVec_mul, mul_assoc]
+  rfl
+
+/-- Hadamard Klein-four vector `u₁ = (1, 1, -1, -1, 0) ∈ BringStdSubmodule F`. -/
+def kleinVec1 (F : Type*) [Field F] : BringStdSubmodule F :=
+  ⟨![1, 1, -1, -1, 0], by
+    change ∑ i : Fin 5, (![1, 1, -1, -1, 0] : Fin 5 → F) i = 0
+    rw [Fin.sum_univ_five]; dsimp; ring⟩
+
+/-- Hadamard Klein-four vector `u₂ = (1, -1, 1, -1, 0) ∈ BringStdSubmodule F`. -/
+def kleinVec2 (F : Type*) [Field F] : BringStdSubmodule F :=
+  ⟨![1, -1, 1, -1, 0], by
+    change ∑ i : Fin 5, (![1, -1, 1, -1, 0] : Fin 5 → F) i = 0
+    rw [Fin.sum_univ_five]; dsimp; ring⟩
+
+/-- Hadamard Klein-four vector `u₃ = (1, -1, -1, 1, 0) ∈ BringStdSubmodule F`. -/
+def kleinVec3 (F : Type*) [Field F] : BringStdSubmodule F :=
+  ⟨![1, -1, -1, 1, 0], by
+    change ∑ i : Fin 5, (![1, -1, -1, 1, 0] : Fin 5 → F) i = 0
+    rw [Fin.sum_univ_five]; dsimp; ring⟩
+
+/-- Exact Hadamard decomposition of any `x ∈ BringStdSubmodule F` (`(2 : F) ≠ 0`) into the
+    $A_4$-singlet `(1,1,1,1,-4)` and the three Klein-four vectors `kleinVec1..3`. -/
+theorem eq_hadamard_decomp_bringStd {F : Type*} [Field F] (h2 : (2 : F) ≠ 0)
+    (x : BringStdSubmodule F) :
+    x = (-(x.1 4 / 4)) • singletStd F +
+        ((x.1 0 + x.1 1 - x.1 2 - x.1 3) / 4) • kleinVec1 F +
+        ((x.1 0 - x.1 1 + x.1 2 - x.1 3) / 4) • kleinVec2 F +
+        ((x.1 0 - x.1 1 - x.1 2 + x.1 3) / 4) • kleinVec3 F := by
+  have h4 : (4 : F) ≠ 0 := by
+    have : (4 : F) = 2 * 2 := by norm_num
+    rw [this]; exact mul_ne_zero h2 h2
+  have hsum := x.2
+  change ∑ i : Fin 5, x.1 i = 0 at hsum
+  rw [Fin.sum_univ_five] at hsum
+  apply Subtype.ext
+  funext k
+  simp only [Submodule.coe_add, Submodule.coe_smul_of_tower, Pi.add_apply, Pi.smul_apply,
+    smul_eq_mul, singletStd, kleinVec1, kleinVec2, kleinVec3]
+  fin_cases k
+  · dsimp; field_simp [h4]; linear_combination hsum
+  · dsimp; field_simp [h4]; linear_combination hsum
+  · dsimp; field_simp [h4]; linear_combination hsum
+  · dsimp; field_simp [h4]; linear_combination hsum
+  · dsimp; field_simp [h4]; ring
+
+private theorem kleinVecs_zero_of_v4_inv {F : Type*} [Field F] (h2 : (2 : F) ≠ 0)
+    (Φ : BringStdSubmodule F →ₗ[F] F)
+    (hv4 : ∀ (σ : Equiv.Perm (Fin 5)) (x : BringStdSubmodule F),
+      σ 4 = 4 → Equiv.Perm.sign σ = 1 → Φ (permActH0K σ x) = Φ x) :
+    Φ (kleinVec1 F) = 0 ∧ Φ (kleinVec2 F) = 0 ∧ Φ (kleinVec3 F) = 0 := by
+  let g02_13 : Equiv.Perm (Fin 5) := Equiv.swap 0 2 * Equiv.swap 1 3
+  let g01_23 : Equiv.Perm (Fin 5) := Equiv.swap 0 1 * Equiv.swap 2 3
+  have hs1 : permSignField F g02_13 = 1 := by
+    have : Equiv.Perm.sign g02_13 = 1 := by decide
+    simp [permSignField, this]
+  have hs2 : permSignField F g01_23 = 1 := by
+    have : Equiv.Perm.sign g01_23 = 1 := by decide
+    simp [permSignField, this]
+  have i1_0 : g02_13⁻¹ 0 = 2 := by decide
+  have i1_1 : g02_13⁻¹ 1 = 3 := by decide
+  have i1_2 : g02_13⁻¹ 2 = 0 := by decide
+  have i1_3 : g02_13⁻¹ 3 = 1 := by decide
+  have i1_4 : g02_13⁻¹ 4 = 4 := by decide
+  have i2_0 : g01_23⁻¹ 0 = 1 := by decide
+  have i2_1 : g01_23⁻¹ 1 = 0 := by decide
+  have i2_2 : g01_23⁻¹ 2 = 3 := by decide
+  have i2_3 : g01_23⁻¹ 3 = 2 := by decide
+  have i2_4 : g01_23⁻¹ 4 = 4 := by decide
+  have hneg1 : permActH0K g02_13 (kleinVec1 F) = -kleinVec1 F := by
+    apply Subtype.ext; funext k
+    change permSignField F g02_13 * (![1, 1, -1, -1, 0] : Fin 5 → F) (g02_13⁻¹ k) =
+      - (![1, 1, -1, -1, 0] : Fin 5 → F) k
+    rw [hs1, one_mul]
+    fin_cases k <;> simp [i1_0, i1_1, i1_2, i1_3, i1_4]
+  have hneg2 : permActH0K g01_23 (kleinVec2 F) = -kleinVec2 F := by
+    apply Subtype.ext; funext k
+    change permSignField F g01_23 * (![1, -1, 1, -1, 0] : Fin 5 → F) (g01_23⁻¹ k) =
+      - (![1, -1, 1, -1, 0] : Fin 5 → F) k
+    rw [hs2, one_mul]
+    fin_cases k <;> simp [i2_0, i2_1, i2_2, i2_3, i2_4]
+  have hneg3 : permActH0K g01_23 (kleinVec3 F) = -kleinVec3 F := by
+    apply Subtype.ext; funext k
+    change permSignField F g01_23 * (![1, -1, -1, 1, 0] : Fin 5 → F) (g01_23⁻¹ k) =
+      - (![1, -1, -1, 1, 0] : Fin 5 → F) k
+    rw [hs2, one_mul]
+    fin_cases k <;> simp [i2_0, i2_1, i2_2, i2_3, i2_4]
+  have eq1 := hv4 g02_13 (kleinVec1 F) (by decide) (by decide)
+  rw [hneg1, map_neg] at eq1
+  have eq2 := hv4 g01_23 (kleinVec2 F) (by decide) (by decide)
+  rw [hneg2, map_neg] at eq2
+  have eq3 := hv4 g01_23 (kleinVec3 F) (by decide) (by decide)
+  rw [hneg3, map_neg] at eq3
+  exact ⟨(mul_eq_zero.mp (by linear_combination -eq1 : 2 * Φ (kleinVec1 F) = 0)).resolve_left h2,
+         (mul_eq_zero.mp (by linear_combination -eq2 : 2 * Φ (kleinVec2 F) = 0)).resolve_left h2,
+         (mul_eq_zero.mp (by linear_combination -eq3 : 2 * Φ (kleinVec3 F) = 0)).resolve_left h2⟩
+
+/-- **Sign-Twisted $S_4$ Pairing Obstruction Theorem (`qou-efxy`)**:
+    Over any `[Field F]` with `(2 : F) ≠ 0`, when $H^0(\mathcal{B}, K_{\mathcal{B}}) \cong V_{\mathrm{std}}(F) \otimes \mathrm{sgn}$
+    (`permActH0K`) and $H^1(\mathcal{B}, K_{\mathcal{B}}) \cong F_{\mathrm{triv}}$:
+    1. **$\mathrm{Hom}_{S_4}(H^0(K), F_{\mathrm{triv}}) = 0$**: every $S_4$-invariant linear pairing
+       $\Phi : H^0(K) \toₗ[F] F$ vanishes identically ($S_4$ does **not** unlock an $S_4$-trivial
+       Dirac pairing once the sign twist is included);
+    2. **$\mathrm{Hom}_{A_5}(H^0(K), F_{\mathrm{triv}}) = 0$**: every $A_5$-invariant linear pairing
+       vanishes identically;
+    3. **$\mathrm{Hom}_{S_5}(H^0(K), F_{\mathrm{triv}}) = 0$**: every $S_5$-invariant linear pairing
+       vanishes identically. -/
+theorem h0K_s5_a5_and_s4_forbid_trivial_pairing {F : Type*} [Field F]
+    (h2 : (2 : F) ≠ 0) :
+    (∀ Φ : BringStdSubmodule F →ₗ[F] F,
+      (∀ (σ : Equiv.Perm (Fin 5)) (x : BringStdSubmodule F),
+        σ 4 = 4 → Φ (permActH0K σ x) = Φ x) → Φ = 0) ∧
+    (∀ Φ : BringStdSubmodule F →ₗ[F] F,
+      (∀ (σ : Equiv.Perm (Fin 5)) (x : BringStdSubmodule F),
+        Equiv.Perm.sign σ = 1 → Φ (permActH0K σ x) = Φ x) → Φ = 0) ∧
+    (∀ Φ : BringStdSubmodule F →ₗ[F] F,
+      (∀ (σ : Equiv.Perm (Fin 5)) (x : BringStdSubmodule F),
+        Φ (permActH0K σ x) = Φ x) → Φ = 0) := by
+  have hs4_zero : ∀ Φ : BringStdSubmodule F →ₗ[F] F,
+      (∀ (σ : Equiv.Perm (Fin 5)) (x : BringStdSubmodule F),
+        σ 4 = 4 → Φ (permActH0K σ x) = Φ x) → Φ = 0 := by
+    intro Φ hΦ
+    obtain ⟨hk1, hk2, hk3⟩ := kleinVecs_zero_of_v4_inv h2 Φ (fun σ x hσ4 _ => hΦ σ x hσ4)
+    have hneg_sing : permActH0K (Equiv.swap 0 1) (singletStd F) = -singletStd F := by
+      have hs01 : permSignField F (Equiv.swap 0 1) = -1 := by
+        have : Equiv.Perm.sign (Equiv.swap (0 : Fin 5) 1) = -1 := by decide
+        simp [permSignField, this]
+      apply Subtype.ext; funext k
+      change permSignField F (Equiv.swap 0 1) *
+        (![1, 1, 1, 1, -4] : Fin 5 → F) ((Equiv.swap 0 1)⁻¹ k) =
+        - (![1, 1, 1, 1, -4] : Fin 5 → F) k
+      have s2 : (Equiv.swap (0 : Fin 5) 1) 2 = 2 := by decide
+      have s3 : (Equiv.swap (0 : Fin 5) 1) 3 = 3 := by decide
+      have s4 : (Equiv.swap (0 : Fin 5) 1) 4 = 4 := by decide
+      rw [hs01]
+      fin_cases k <;> simp [s2, s3, s4]
+    have eqs := hΦ (Equiv.swap 0 1) (singletStd F) (by decide)
+    rw [hneg_sing, map_neg] at eqs
+    have hsing : Φ (singletStd F) = 0 :=
+      (mul_eq_zero.mp (by linear_combination -eqs : 2 * Φ (singletStd F) = 0)).resolve_left h2
+    ext x
+    rw [eq_hadamard_decomp_bringStd h2 x]
+    simp [hsing, hk1, hk2, hk3]
+  refine ⟨hs4_zero, ?_, fun Φ hΦ => hs4_zero Φ (fun σ x _ => hΦ σ x)⟩
+  · -- Part 2: Hom_{A_5}(H^0(K), F_triv) = 0
+    intro Φ hΦ
+    obtain ⟨hk1, hk2, hk3⟩ := kleinVecs_zero_of_v4_inv h2 Φ (fun σ x _ hsign => hΦ σ x hsign)
+    let g01_34 : Equiv.Perm (Fin 5) := Equiv.swap 0 1 * Equiv.swap 3 4
+    have j0 : g01_34⁻¹ 0 = 1 := by decide
+    have j1 : g01_34⁻¹ 1 = 0 := by decide
+    have j2 : g01_34⁻¹ 2 = 2 := by decide
+    have j3 : g01_34⁻¹ 3 = 4 := by decide
+    have j4 : g01_34⁻¹ 4 = 3 := by decide
+    have hs34 : permSignField F g01_34 = 1 := by
+      have : Equiv.Perm.sign g01_34 = 1 := by decide
+      simp [permSignField, this]
+    have hneg_b3 : permActH0K g01_34 (stdBasisVec F 3) = -stdBasisVec F 3 := by
+      apply Subtype.ext; funext k
+      change permSignField F g01_34 * (stdBasisVec F 3).1 (g01_34⁻¹ k) = -(stdBasisVec F 3).1 k
+      rw [hs34, one_mul]
+      fin_cases k <;> simp [j0, j1, j2, j3, j4, stdBasisVec]
+    have eqb3 := hΦ g01_34 (stdBasisVec F 3) (by decide)
+    rw [hneg_b3, map_neg] at eqb3
+    have hb3 : Φ (stdBasisVec F 3) = 0 :=
+      (mul_eq_zero.mp (by linear_combination -eqb3 : 2 * Φ (stdBasisVec F 3) = 0)).resolve_left h2
+    have hsing_rel : singletStd F =
+        (4 : F) • stdBasisVec F 3 + kleinVec1 F + kleinVec2 F - kleinVec3 F := by
+      apply Subtype.ext; funext k
+      simp only [Submodule.coe_add, Submodule.coe_sub, Submodule.coe_smul_of_tower, Pi.add_apply,
+        Pi.sub_apply, Pi.smul_apply, smul_eq_mul, singletStd, stdBasisVec, kleinVec1, kleinVec2,
+        kleinVec3]
+      fin_cases k <;> (dsimp; ring)
+    have hsing : Φ (singletStd F) = 0 := by
+      rw [hsing_rel]; simp [hb3, hk1, hk2, hk3]
+    ext x
+    rw [eq_hadamard_decomp_bringStd h2 x]
+    simp [hsing, hk1, hk2, hk3]
+
+/-- **$A_4$ Pairing Unlock & $S_4$ Sign-Equivariant Three-Generation Kernel on $H^0(\mathcal{B}, K_{\mathcal{B}})$ (`qou-efxy`)**:
+    Over any `[Field F]` with `(2 : F) ≠ 0`, on $H^0(\mathcal{B}, K_{\mathcal{B}}) \cong V_{\mathrm{std}}(F) \otimes \mathrm{sgn}$
+    (`permActH0K`):
+    1. `evalFourStd F` transforms under $S_4 = \{\sigma \mid \sigma(4) = 4\}$ by $\mathrm{sgn}(\sigma)$
+       (`evalFourStd F (permActH0K σ x) = permSignField F σ * evalFourStd F x`), hence is
+       **$A_4$-invariant** under the actual maximal stabilizer $A_4 = S_4 \cap A_5$ of a non-trivial
+       Kummer class $\mathcal{L} \in \mathrm{Pic}^0(\mathcal{B})[3]^{A_4} \setminus \{0\}$;
+    2. **Uniqueness under $A_4$**: every $A_4$-invariant linear pairing
+       $\Phi : \mathrm{BringStdSubmodule}\ F \toₗ[F] F$ satisfies
+       $\Phi(x) = -(x_4 / 4)\,\Phi(\mathrm{singletStd}\ F)$;
+    3. **$S_4$-stable $3$-generation chiral kernel**: whenever $\Phi(\mathrm{singletStd}\ F) \ne 0$,
+       $\ker \Phi = \{x \mid x_4 = 0\}$ is invariant under **all** of $S_4$ (`permActH0K`) and has
+       exact dimension `Module.finrank F (LinearMap.ker Φ) = 3`. -/
+theorem h0K_a4_unlocks_pairing_and_s4_sign_equivariance {F : Type*} [Field F]
+    (h2 : (2 : F) ≠ 0) :
+    (∀ (σ : Equiv.Perm (Fin 5)) (x : BringStdSubmodule F),
+      σ 4 = 4 → evalFourStd F (permActH0K σ x) = permSignField F σ * evalFourStd F x) ∧
+    (∀ (σ : Equiv.Perm (Fin 5)) (x : BringStdSubmodule F),
+      σ 4 = 4 → Equiv.Perm.sign σ = 1 → evalFourStd F (permActH0K σ x) = evalFourStd F x) ∧
+    (∀ Φ : BringStdSubmodule F →ₗ[F] F,
+      (∀ (σ : Equiv.Perm (Fin 5)) (x : BringStdSubmodule F),
+        σ 4 = 4 → Equiv.Perm.sign σ = 1 → Φ (permActH0K σ x) = Φ x) →
+      (∀ x : BringStdSubmodule F, Φ x = -(x.1 4 / 4) * Φ (singletStd F)) ∧
+      (Φ (singletStd F) ≠ 0 →
+        (∀ x : BringStdSubmodule F, x ∈ LinearMap.ker Φ ↔ x.1 4 = 0) ∧
+        (∀ (σ : Equiv.Perm (Fin 5)) (x : BringStdSubmodule F),
+          σ 4 = 4 → x ∈ LinearMap.ker Φ → permActH0K σ x ∈ LinearMap.ker Φ) ∧
+        Module.finrank F (LinearMap.ker Φ) = 3)) := by
+  have h4 : (4 : F) ≠ 0 := by
+    have : (4 : F) = 2 * 2 := by norm_num
+    rw [this]; exact mul_ne_zero h2 h2
+  have hs4_sign : ∀ (σ : Equiv.Perm (Fin 5)) (x : BringStdSubmodule F),
+      σ 4 = 4 → evalFourStd F (permActH0K σ x) = permSignField F σ * evalFourStd F x := by
+    intro σ x hσ4
+    have hinv4 : σ⁻¹ 4 = 4 := σ.injective (by simp [hσ4])
+    simp [evalFourStd, permActH0K, permActStd, permVec, hinv4]
+  refine ⟨hs4_sign, ?_, ?_⟩
+  · intro σ x hσ4 hsign
+    rw [hs4_sign σ x hσ4]
+    have hs1 : permSignField F σ = 1 := by simp [permSignField, hsign]
+    rw [hs1, one_mul]
+  · intro Φ hΦ
+    obtain ⟨hk1, hk2, hk3⟩ := kleinVecs_zero_of_v4_inv h2 Φ hΦ
+    have hformula : ∀ x : BringStdSubmodule F, Φ x = -(x.1 4 / 4) * Φ (singletStd F) := by
+      intro x
+      conv_lhs => rw [eq_hadamard_decomp_bringStd h2 x]
+      simp [hk1, hk2, hk3]
+    refine ⟨hformula, ?_⟩
+    intro hm
+    have hker : ∀ x : BringStdSubmodule F, x ∈ LinearMap.ker Φ ↔ x.1 4 = 0 := by
+      intro x
+      rw [LinearMap.mem_ker, hformula x, mul_eq_zero, or_iff_left hm, neg_eq_zero,
+        div_eq_zero_iff, or_iff_left h4]
+    have hker_s4 : ∀ (σ : Equiv.Perm (Fin 5)) (x : BringStdSubmodule F),
+        σ 4 = 4 → x ∈ LinearMap.ker Φ → permActH0K σ x ∈ LinearMap.ker Φ := by
+      intro σ x hσ4 hx
+      rw [hker] at hx ⊢
+      have hinv4 : σ⁻¹ 4 = 4 := σ.injective (by simp [hσ4])
+      change permSignField F σ * x.1 (σ⁻¹ 4) = 0
+      rw [hinv4, hx, mul_zero]
+    have hsurj : Function.Surjective Φ := by
+      intro y
+      refine ⟨(y / Φ (singletStd F)) • singletStd F, ?_⟩
+      rw [map_smul, smul_eq_mul, div_mul_cancel₀ y hm]
+    have hrange : Module.finrank F (LinearMap.range Φ) = 1 := by
+      rw [LinearMap.range_eq_top.mpr hsurj, finrank_top, Module.finrank_self]
+    have hrn := LinearMap.finrank_range_add_finrank_ker Φ
+    rw [finrank_bringStdSubmodule F, hrange] at hrn
+    exact ⟨hker, hker_s4, by omega⟩
 
 /-- **Rule-13a Conditional Closure Carrier (Zero Instances)**:
     Packages the three physical inputs not derived by pure curve kinematics alone:

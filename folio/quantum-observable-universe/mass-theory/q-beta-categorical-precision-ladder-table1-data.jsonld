@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/tbl-q-beta-categorical-precision-ladder-table1-data",
@@ -13,9 +12,9 @@
   ],
   "label": "tbl:q-beta-categorical-precision-ladder-table1-data",
   "kind": "table",
-  "title": "Data table 1 from prop:q-beta-categorical-precision-ladder",
+  "title": "Categorical sources and empirical comparisons of the $\\mathfrak{Q}_\\beta$ ladder coefficients $c_1, \\dots, c_5$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-q-beta-categorical-precision-ladder"
+    "papers/quantum-observable-universe/blocks/rem-q-beta-categorical-precision-ladder"
   ],
   "tags": [
     "extracted-table"

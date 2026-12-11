@@ -1,0 +1,29 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "arxiv-cond-mat-0407325v1",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "0ec28195e5ddb1cd46e6982f6a0f35a4eac2efe2bd2e06aecd257f3cffa82aa4",
+  "file": "0407325v1.pdf"
+ },
+ "provenance": {
+  "title": "arXiv:cond-mat/0407325v1 [cond-mat.mes-hall] 13 Jul 2004",
+  "authors": "A. Wallraff, D. Schuster, A. Blais, L. Frunzio, R.-S. Huang,\u2217J. Majer, S. Kumar, S. M. Girvin, and R. J. Schoelkopf",
+  "arxiv": {
+   "id": "cond-mat/0407325",
+   "version": "1",
+   "primary_class": null,
+   "stamp_date": "13 Jul 2004"
+  },
+  "doi": null
+ },
+ "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
+ "summary": {
+  "candidates": 0,
+  "by_kind": {},
+  "formalization_candidates": 0
+ },
+ "candidates": []
+}

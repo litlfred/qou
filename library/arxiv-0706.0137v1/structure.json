@@ -1,0 +1,2078 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-0706.0137v1",
+ "source": {
+  "file": "0706.0137v1.pdf",
+  "sha256": "8cc1fa123896c2c9cc86d8f7c864bf8a706fa0ac16982955fd094ba6aee7ec13",
+  "bytes": 690368,
+  "pages": 70,
+  "text_source": "embedded",
+  "extractor": "pymupdf",
+  "mtime": "2026-11-28T21:35:42Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "0706.0137",
+   "version": "1",
+   "primary_class": "math.DS",
+   "stamp_date": "1 Jun 2007"
+  },
+  "doi": null,
+  "title": "Resurgent functions and splitting problems",
+  "authors_raw": "David Sauzin (CNRS\u2013IMCCE, Paris)",
+  "title_lines": [
+   "Resurgent functions and splitting problems"
+  ],
+  "abstract": "The present text is an introduction to \u00b4Ecalle\u2019s theory of resurgent functions and alien calculus, in connection with problems of exponentially small separatrix splitting. An outline of the resurgent treatment of Abel\u2019s equation for resonant dynamics in one complex variable is included. Some proofs and details are omitted. The emphasis is on examples of nonlinear di\ufb00erence equations, as a simple and natural way of introducing the concepts.",
+  "docinfo": {
+   "Title": "arXiv:0706.0137v1  [math.DS]  1 Jun 2007",
+   "Producer": "GPL Ghostscript GIT PRERELEASE 9.22",
+   "Creator": "dvips(k) 5.95a Copyright 2005 Radical Eye Software",
+   "CreationDate": "D:20181024091241-04'00'"
+  },
+  "title_raw": "Resurgent functions and splitting problems",
+  "title_source": "heading",
+  "title_verified": true,
+  "title_evidence": {
+   "metadata": "arXiv:0706.0137v1 [math.DS] 1 Jun 2007",
+   "heading": "Resurgent functions and splitting problems",
+   "text": "Resurgent functions and splitting problems",
+   "corroborated_by": [
+    "text"
+   ],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "The algebra of resurgent functions",
+   "page": 3,
+   "source": "inferred",
+   "number": "1",
+   "confidence": 0.95,
+   "evidence": [
+    "contents",
+    "body",
+    "style",
+    "number"
+   ],
+   "page_label": "3"
+  },
+  {
+   "level": 2,
+   "title": "Formal Borel transform",
+   "page": 3,
+   "source": "inferred",
+   "number": "1.1",
+   "confidence": 0.95,
+   "evidence": [
+    "contents",
+    "body",
+    "style",
+    "number"
+   ],
+   "page_label": "3"
+  },
+  {
+   "level": 3,
+   "title": "Fine Borel-Laplace summation",
+   "page": 3,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.9,
+   "evidence": [
+    "contents",
+    "body",
+    "style"
+   ],
+   "page_label": "3"
+  },
+  {
+   "level": 3,
+   "title": "Sectorial sums",
+   "page": 4,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.9,
+   "evidence": [
+    "contents",
+    "body",
+    "style"
+   ],
+   "page_label": "4"
+  },
+  {
+   "level": 3,
+   "title": "Resurgent functions",
+   "page": 6,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.9,
+   "evidence": [
+    "contents",
+    "body",
+    "style"
+   ],
+   "page_label": "6"
+  },
+  {
+   "level": 2,
+   "title": "Linear and nonlinear di\ufb00erence equations",
+   "page": 6,
+   "source": "inferred",
+   "number": "1.2",
+   "confidence": 0.95,
+   "evidence": [
+    "contents",
+    "body",
+    "style",
+    "number"
+   ],
+   "page_label": "6"
+  },
+  {
+   "level": 3,
+   "title": "Two linear equations",
+   "page": 6,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.9,
+   "evidence": [
+    "contents",
+    "body",
+    "style"
+   ],
+   "page_label": "6"
+  },
+  {
+   "level": 3,
+   "title": "Nonlinear equations",
+   "page": 8,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.9,
+   "evidence": [
+    "contents",
+    "body",
+    "style"
+   ],
+   "page_label": "8"
+  },
+  {
+   "level": 3,
+   "title": "The problem of analytic continuation",
+   "page": 8,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.9,
+   "evidence": [
+    "contents",
+    "body",
+    "style"
+   ],
+   "page_label": "8"
+  },
+  {
+   "level": 1,
+   "title": "Alien calculus and Abel\u2019s equation",
+   "page": 14,
+   "source": "inferred",
+   "number": "2",
+   "confidence": 0.95,
+   "evidence": [
+    "contents",
+    "body",
+    "style",
+    "number"
+   ],
+   "page_label": "14"
+  },
+  {
+   "level": 2,
+   "title": "Abel\u2019s equation and tangent-to-identity holomorphic germs of (C, 0)",
+   "page": 15,
+   "source": "inferred",
+   "number": "2.1",
+   "confidence": 0.95,
+   "evidence": [
+    "contents",
+    "body",
+    "style",
+    "number"
+   ],
+   "page_label": "15"
+  },
+  {
+   "level": 3,
+   "title": "Non-degenerate parabolic germs",
+   "page": 15,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.9,
+   "evidence": [
+    "contents",
+    "body",
+    "style"
+   ],
+   "page_label": "15"
+  },
+  {
+   "level": 3,
+   "title": "The related di\ufb00erence equations",
+   "page": 16,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.9,
+   "evidence": [
+    "contents",
+    "body",
+    "style"
+   ],
+   "page_label": "16"
+  },
+  {
+   "level": 3,
+   "title": "Resurgence in the case \u03c1 = 0",
+   "page": 17,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.9,
+   "evidence": [
+    "contents",
+    "body",
+    "style"
+   ],
+   "page_label": "17"
+  },
+  {
+   "level": 2,
+   "title": "Sectorial normalisations (Fatou coordinates) and nonlinear Stokes phenomenon (horn maps)",
+   "page": 19,
+   "source": "inferred",
+   "number": "2.2",
+   "confidence": 0.95,
+   "evidence": [
+    "contents",
+    "body",
+    "style",
+    "number"
+   ],
+   "page_label": "19"
+  },
+  {
+   "level": 3,
+   "title": "Splitting of the invariant foliation",
+   "page": 21,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.9,
+   "evidence": [
+    "contents",
+    "body",
+    "style"
+   ],
+   "page_label": "21"
+  },
+  {
+   "level": 3,
+   "title": "Note on another construction of the Fatou coordinates",
+   "page": 21,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.9,
+   "evidence": [
+    "contents",
+    "body",
+    "style"
+   ],
+   "page_label": "21"
+  },
+  {
+   "level": 2,
+   "title": "Alien calculus for simple resurgent fuctions",
+   "page": 23,
+   "source": "inferred",
+   "number": "2.3",
+   "confidence": 0.95,
+   "evidence": [
+    "contents",
+    "body",
+    "style",
+    "number"
+   ],
+   "page_label": "23"
+  },
+  {
+   "level": 3,
+   "title": "Simple resurgent functions",
+   "page": 23,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.9,
+   "evidence": [
+    "contents",
+    "body",
+    "style"
+   ],
+   "page_label": "23"
+  },
+  {
+   "level": 3,
+   "title": "Alien derivations",
+   "page": 25,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.9,
+   "evidence": [
+    "contents",
+    "body",
+    "style"
+   ],
+   "page_label": "25"
+  },
+  {
+   "level": 2,
+   "title": "Bridge equation for non-degenerate parabolic germs",
+   "page": 30,
+   "source": "inferred",
+   "number": "2.4",
+   "confidence": 0.95,
+   "evidence": [
+    "contents",
+    "body",
+    "style",
+    "number"
+   ],
+   "page_label": "30"
+  },
+  {
+   "level": 3,
+   "title": "\u00b4Ecalle\u2019s analytic invariants",
+   "page": 31,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.9,
+   "evidence": [
+    "contents",
+    "body",
+    "style"
+   ],
+   "page_label": "31"
+  },
+  {
+   "level": 3,
+   "title": "Relation with the horn maps",
+   "page": 32,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.9,
+   "evidence": [
+    "contents",
+    "body",
+    "style"
+   ],
+   "page_label": "32"
+  },
+  {
+   "level": 1,
+   "title": "Formalism of singularities, general resurgent functions and alien derivations",
+   "page": 38,
+   "source": "inferred",
+   "number": "3",
+   "confidence": 0.95,
+   "evidence": [
+    "contents",
+    "body",
+    "style",
+    "number"
+   ],
+   "page_label": "38"
+  },
+  {
+   "level": 2,
+   "title": "General singularities. Majors and minors. Integrable singularities",
+   "page": 39,
+   "source": "inferred",
+   "number": "3.1",
+   "confidence": 0.95,
+   "evidence": [
+    "contents",
+    "body",
+    "style",
+    "number"
+   ],
+   "page_label": "39"
+  },
+  {
+   "level": 2,
+   "title": "The convolution algebra SING",
+   "page": 42,
+   "source": "inferred",
+   "number": "3.2",
+   "confidence": 0.8,
+   "evidence": [
+    "contents",
+    "body",
+    "number"
+   ],
+   "page_label": "42"
+  },
+  {
+   "level": 3,
+   "title": "Convolution with integrable singularities",
+   "page": 43,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.9,
+   "evidence": [
+    "contents",
+    "body",
+    "style"
+   ],
+   "page_label": "43"
+  },
+  {
+   "level": 3,
+   "title": "Convolution of general singularities. The convolution algebra SING",
+   "page": 46,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.9,
+   "evidence": [
+    "contents",
+    "body",
+    "style"
+   ],
+   "page_label": "46"
+  },
+  {
+   "level": 3,
+   "title": "Extensions of the formal Borel transform",
+   "page": 50,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.9,
+   "evidence": [
+    "contents",
+    "body",
+    "style"
+   ],
+   "page_label": "50"
+  },
+  {
+   "level": 3,
+   "title": "Laplace transform of majors",
+   "page": 50,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.9,
+   "evidence": [
+    "contents",
+    "body",
+    "style"
+   ],
+   "page_label": "50"
+  },
+  {
+   "level": 2,
+   "title": "General resurgent functions and alien derivations",
+   "page": 51,
+   "source": "inferred",
+   "number": "3.3",
+   "confidence": 0.95,
+   "evidence": [
+    "contents",
+    "body",
+    "style",
+    "number"
+   ],
+   "page_label": "51"
+  },
+  {
+   "level": 1,
+   "title": "Splitting problems",
+   "page": 55,
+   "source": "inferred",
+   "number": "4",
+   "confidence": 0.95,
+   "evidence": [
+    "contents",
+    "body",
+    "style",
+    "number"
+   ],
+   "page_label": "55"
+  },
+  {
+   "level": 2,
+   "title": "Second-order di\ufb00erence equations and complex splitting problems",
+   "page": 55,
+   "source": "inferred",
+   "number": "4.1",
+   "confidence": 0.95,
+   "evidence": [
+    "contents",
+    "body",
+    "style",
+    "number"
+   ],
+   "page_label": "55"
+  },
+  {
+   "level": 3,
+   "title": "Formal separatrix",
+   "page": 55,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.9,
+   "evidence": [
+    "contents",
+    "body",
+    "style"
+   ],
+   "page_label": "55"
+  },
+  {
+   "level": 3,
+   "title": "First resurgence relations",
+   "page": 57,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.9,
+   "evidence": [
+    "contents",
+    "body",
+    "style"
+   ],
+   "page_label": "57"
+  },
+  {
+   "level": 3,
+   "title": "The parabolic curves p+(z) and p\u2212(z) and their splitting",
+   "page": 60,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.75,
+   "evidence": [
+    "contents",
+    "body"
+   ],
+   "page_label": "60"
+  },
+  {
+   "level": 3,
+   "title": "Formal integral and Bridge equation",
+   "page": 62,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.9,
+   "evidence": [
+    "contents",
+    "body",
+    "style"
+   ],
+   "page_label": "62"
+  },
+  {
+   "level": 2,
+   "title": "Real splitting problems",
+   "page": 64,
+   "source": "inferred",
+   "number": "4.2",
+   "confidence": 0.95,
+   "evidence": [
+    "contents",
+    "body",
+    "style",
+    "number"
+   ],
+   "page_label": "64"
+  },
+  {
+   "level": 3,
+   "title": "Two examples of exponentially small splitting",
+   "page": 64,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.9,
+   "evidence": [
+    "contents",
+    "body",
+    "style"
+   ],
+   "page_label": "64"
+  },
+  {
+   "level": 3,
+   "title": "The map F as \u201cinner system\u201d",
+   "page": 65,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.9,
+   "evidence": [
+    "contents",
+    "body",
+    "style"
+   ],
+   "page_label": "65"
+  },
+  {
+   "level": 3,
+   "title": "Towards parametric resurgence",
+   "page": 66,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.9,
+   "evidence": [
+    "contents",
+    "body",
+    "style"
+   ],
+   "page_label": "66"
+  },
+  {
+   "level": 2,
+   "title": "Parametric resurgence for a cohomological equation",
+   "page": 67,
+   "source": "inferred",
+   "number": "4.3",
+   "confidence": 0.95,
+   "evidence": [
+    "contents",
+    "body",
+    "style",
+    "number"
+   ],
+   "page_label": "67"
+  },
+  {
+   "level": 1,
+   "title": "References",
+   "page": 70,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.9,
+   "evidence": [
+    "contents",
+    "body",
+    "style"
+   ],
+   "page_label": "70"
+  }
+ ],
+ "toc_source": "inferred",
+ "toc_undetermined_reason": null,
+ "figures": [
+  {
+   "kind": "figure",
+   "number": "1",
+   "title": "Laplace integral in the direction \u03b8 gives rise to functions analytic in the half-plane \u211ce(z ei\u03b8) > \u03c4",
+   "page": 4,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "4"
+  },
+  {
+   "kind": "figure",
+   "number": "2",
+   "title": "Sectorial sums",
+   "page": 5,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "5"
+  },
+  {
+   "kind": "figure",
+   "number": "3",
+   "title": "Several Borel-Laplace sums, analytic in di\ufb00erent domains, may be attached to a single divergent series",
+   "page": 5,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "5"
+  },
+  {
+   "kind": "figure",
+   "number": "4",
+   "title": "Borel-Laplace summation for the di\ufb00erence equation (5)",
+   "page": 7,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "7"
+  },
+  {
+   "kind": "figure",
+   "number": "5",
+   "title": "Construction of an R-symmetrically contractile path \u0393 homotopic to \u03b3",
+   "page": 12,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "12"
+  },
+  {
+   "kind": "figure",
+   "number": "6",
+   "title": "Dynamics of w 7\u2192F0(w) =",
+   "page": 22,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "22"
+  },
+  {
+   "kind": "figure",
+   "number": "7",
+   "title": "Stable and unstable foliations for f and F",
+   "page": 22,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "22"
+  },
+  {
+   "kind": "figure",
+   "number": "8",
+   "title": "Paths for the de\ufb01nition of \u2206\u03c9 \u02c6\u03c7 or \u2206+",
+   "page": 26,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "26"
+  },
+  {
+   "kind": "figure",
+   "number": "9",
+   "title": "Derivation of formula (38)",
+   "page": 28,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "28"
+  },
+  {
+   "kind": "figure",
+   "number": "10",
+   "title": "Derivation of formula (39)",
+   "page": 28,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "28"
+  },
+  {
+   "kind": "figure",
+   "number": "11",
+   "title": "Illustration of the formula L\u2212\u25e6\u2206+ = L+. where the right-hand side is to be considered as a formal series in e\u22122\u03c0i z with coe\ufb03cients",
+   "page": 38,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "38"
+  },
+  {
+   "kind": "figure",
+   "number": "12",
+   "title": "Cauchy integral for a major associated with an integrable minor",
+   "page": 41,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "41"
+  },
+  {
+   "kind": "figure",
+   "number": "13",
+   "title": "Analytic continuation of",
+   "page": 44,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "44"
+  },
+  {
+   "kind": "figure",
+   "number": "14",
+   "title": "Top: integration path for",
+   "page": 46,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "46"
+  }
+ ],
+ "pages": [
+  {
+   "physical": 1,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 2,
+   "label": "2",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "3",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "4",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "5",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 6,
+   "label": "6",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 7,
+   "label": "7",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 8,
+   "label": "8",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 9,
+   "label": "9",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 10,
+   "label": "10",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 11,
+   "label": "11",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 12,
+   "label": "12",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 13,
+   "label": "13",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 14,
+   "label": "14",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 15,
+   "label": "15",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 16,
+   "label": "16",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 17,
+   "label": "17",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 18,
+   "label": "18",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 19,
+   "label": "19",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 20,
+   "label": "20",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 21,
+   "label": "21",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 22,
+   "label": "22",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 23,
+   "label": "23",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 24,
+   "label": "24",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 25,
+   "label": "25",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 26,
+   "label": "26",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 27,
+   "label": "27",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 28,
+   "label": "28",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 29,
+   "label": "29",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 30,
+   "label": "30",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 31,
+   "label": "31",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 32,
+   "label": "32",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 33,
+   "label": "33",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 34,
+   "label": "34",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 35,
+   "label": "35",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 36,
+   "label": "36",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 37,
+   "label": "37",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 38,
+   "label": "38",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 39,
+   "label": "39",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 40,
+   "label": "40",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 41,
+   "label": "41",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 42,
+   "label": "42",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 43,
+   "label": "43",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 44,
+   "label": "44",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 45,
+   "label": "45",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 46,
+   "label": "46",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 47,
+   "label": "47",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 48,
+   "label": "48",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 49,
+   "label": "49",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 50,
+   "label": "50",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 51,
+   "label": "51",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 52,
+   "label": "52",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 53,
+   "label": "53",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 54,
+   "label": "54",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 55,
+   "label": "55",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 56,
+   "label": "56",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 57,
+   "label": "57",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 58,
+   "label": "58",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 59,
+   "label": "59",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 60,
+   "label": "60",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 61,
+   "label": "61",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 62,
+   "label": "62",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 63,
+   "label": "63",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 64,
+   "label": "64",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 65,
+   "label": "65",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 66,
+   "label": "66",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 67,
+   "label": "67",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 68,
+   "label": "68",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 69,
+   "label": "69",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 70,
+   "label": "70",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 3,
+   "n_chars": 4849,
+   "n_words": 1452,
+   "label_start": null,
+   "label_end": "3"
+  },
+  {
+   "id": "sec-000-1-the-algebra-of-resurgent-functions",
+   "number": "1",
+   "title": "The algebra of resurgent functions",
+   "level": 1,
+   "page_start": 3,
+   "page_end": 3,
+   "n_chars": 333,
+   "n_words": 56,
+   "label_start": "3",
+   "label_end": "3"
+  },
+  {
+   "id": "sec-001-11-formal-borel-transform",
+   "number": "1.1",
+   "title": "Formal Borel transform",
+   "level": 2,
+   "page_start": 3,
+   "page_end": 3,
+   "n_chars": 1539,
+   "n_words": 300,
+   "label_start": "3",
+   "label_end": "3"
+  },
+  {
+   "id": "sec-002-fine-borel-laplace-summation",
+   "number": null,
+   "title": "Fine Borel-Laplace summation",
+   "level": 3,
+   "page_start": 3,
+   "page_end": 4,
+   "n_chars": 1374,
+   "n_words": 259,
+   "label_start": "3",
+   "label_end": "4"
+  },
+  {
+   "id": "sec-003-sectorial-sums",
+   "number": null,
+   "title": "Sectorial sums",
+   "level": 3,
+   "page_start": 4,
+   "page_end": 6,
+   "n_chars": 1614,
+   "n_words": 281,
+   "label_start": "4",
+   "label_end": "6"
+  },
+  {
+   "id": "sec-004-resurgent-functions",
+   "number": null,
+   "title": "Resurgent functions",
+   "level": 3,
+   "page_start": 6,
+   "page_end": 6,
+   "n_chars": 1120,
+   "n_words": 182,
+   "label_start": "6",
+   "label_end": "6"
+  },
+  {
+   "id": "sec-005-12-linear-and-nonlinear-di\ufb00erence-equations",
+   "number": "1.2",
+   "title": "Linear and nonlinear di\ufb00erence equations",
+   "level": 2,
+   "page_start": 6,
+   "page_end": 6,
+   "n_chars": 1169,
+   "n_words": 203,
+   "label_start": "6",
+   "label_end": "6"
+  },
+  {
+   "id": "sec-006-two-linear-equations",
+   "number": null,
+   "title": "Two linear equations",
+   "level": 3,
+   "page_start": 6,
+   "page_end": 8,
+   "n_chars": 2636,
+   "n_words": 504,
+   "label_start": "6",
+   "label_end": "8"
+  },
+  {
+   "id": "sec-007-nonlinear-equations",
+   "number": null,
+   "title": "Nonlinear equations",
+   "level": 3,
+   "page_start": 8,
+   "page_end": 8,
+   "n_chars": 1477,
+   "n_words": 268,
+   "label_start": "8",
+   "label_end": "8"
+  },
+  {
+   "id": "sec-008-the-problem-of-analytic-continuation",
+   "number": null,
+   "title": "The problem of analytic continuation",
+   "level": 3,
+   "page_start": 8,
+   "page_end": 14,
+   "n_chars": 15198,
+   "n_words": 2928,
+   "label_start": "8",
+   "label_end": "14"
+  },
+  {
+   "id": "sec-009-2-alien-calculus-and-abels-equation",
+   "number": "2",
+   "title": "Alien calculus and Abel\u2019s equation",
+   "level": 1,
+   "page_start": 14,
+   "page_end": 15,
+   "n_chars": 167,
+   "n_words": 26,
+   "label_start": "14",
+   "label_end": "15"
+  },
+  {
+   "id": "sec-010-21-abels-equation-and-tangent-to-identity-holomo",
+   "number": "2.1",
+   "title": "Abel\u2019s equation and tangent-to-identity holomorphic germs of (C, 0)",
+   "level": 2,
+   "page_start": 15,
+   "page_end": 15,
+   "n_chars": 1111,
+   "n_words": 190,
+   "label_start": "15",
+   "label_end": "15"
+  },
+  {
+   "id": "sec-011-non-degenerate-parabolic-germs",
+   "number": null,
+   "title": "Non-degenerate parabolic germs",
+   "level": 3,
+   "page_start": 15,
+   "page_end": 16,
+   "n_chars": 2599,
+   "n_words": 486,
+   "label_start": "15",
+   "label_end": "16"
+  },
+  {
+   "id": "sec-012-the-related-di\ufb00erence-equations",
+   "number": null,
+   "title": "The related di\ufb00erence equations",
+   "level": 3,
+   "page_start": 16,
+   "page_end": 17,
+   "n_chars": 2378,
+   "n_words": 470,
+   "label_start": "16",
+   "label_end": "17"
+  },
+  {
+   "id": "sec-013-resurgence-in-the-case-\u03c1-0",
+   "number": null,
+   "title": "Resurgence in the case \u03c1 = 0",
+   "level": 3,
+   "page_start": 17,
+   "page_end": 19,
+   "n_chars": 6161,
+   "n_words": 1205,
+   "label_start": "17",
+   "label_end": "19"
+  },
+  {
+   "id": "sec-014-22-sectorial-normalisations-fatou-coordinates-an",
+   "number": "2.2",
+   "title": "Sectorial normalisations (Fatou coordinates) and nonlinear Stokes phenomenon (horn maps)",
+   "level": 2,
+   "page_start": 19,
+   "page_end": 21,
+   "n_chars": 6271,
+   "n_words": 1237,
+   "label_start": "19",
+   "label_end": "21"
+  },
+  {
+   "id": "sec-015-splitting-of-the-invariant-foliation",
+   "number": null,
+   "title": "Splitting of the invariant foliation",
+   "level": 3,
+   "page_start": 21,
+   "page_end": 21,
+   "n_chars": 1573,
+   "n_words": 343,
+   "label_start": "21",
+   "label_end": "21"
+  },
+  {
+   "id": "sec-016-note-on-another-construction-of-the-fatou-coordi",
+   "number": null,
+   "title": "Note on another construction of the Fatou coordinates",
+   "level": 3,
+   "page_start": 21,
+   "page_end": 23,
+   "n_chars": 1661,
+   "n_words": 346,
+   "label_start": "21",
+   "label_end": "23"
+  },
+  {
+   "id": "sec-017-23-alien-calculus-for-simple-resurgent-fuctions",
+   "number": "2.3",
+   "title": "Alien calculus for simple resurgent fuctions",
+   "level": 2,
+   "page_start": 23,
+   "page_end": 23,
+   "n_chars": 628,
+   "n_words": 104,
+   "label_start": "23",
+   "label_end": "23"
+  },
+  {
+   "id": "sec-018-simple-resurgent-functions",
+   "number": null,
+   "title": "Simple resurgent functions",
+   "level": 3,
+   "page_start": 23,
+   "page_end": 25,
+   "n_chars": 4046,
+   "n_words": 773,
+   "label_start": "23",
+   "label_end": "25"
+  },
+  {
+   "id": "sec-019-alien-derivations",
+   "number": null,
+   "title": "Alien derivations",
+   "level": 3,
+   "page_start": 25,
+   "page_end": 30,
+   "n_chars": 11007,
+   "n_words": 2316,
+   "label_start": "25",
+   "label_end": "30"
+  },
+  {
+   "id": "sec-020-24-bridge-equation-for-non-degenerate-parabolic",
+   "number": "2.4",
+   "title": "Bridge equation for non-degenerate parabolic germs",
+   "level": 2,
+   "page_start": 30,
+   "page_end": 31,
+   "n_chars": 3482,
+   "n_words": 668,
+   "label_start": "30",
+   "label_end": "31"
+  },
+  {
+   "id": "sec-021-ecalles-analytic-invariants",
+   "number": null,
+   "title": "\u00b4Ecalle\u2019s analytic invariants",
+   "level": 3,
+   "page_start": 31,
+   "page_end": 32,
+   "n_chars": 2659,
+   "n_words": 517,
+   "label_start": "31",
+   "label_end": "32"
+  },
+  {
+   "id": "sec-022-relation-with-the-horn-maps",
+   "number": null,
+   "title": "Relation with the horn maps",
+   "level": 3,
+   "page_start": 32,
+   "page_end": 38,
+   "n_chars": 13927,
+   "n_words": 2776,
+   "label_start": "32",
+   "label_end": "38"
+  },
+  {
+   "id": "sec-023-3-formalism-of-singularities-general-resurgent-f",
+   "number": "3",
+   "title": "Formalism of singularities, general resurgent functions and alien derivations",
+   "level": 1,
+   "page_start": 38,
+   "page_end": 39,
+   "n_chars": 1260,
+   "n_words": 220,
+   "label_start": "38",
+   "label_end": "39"
+  },
+  {
+   "id": "sec-024-31-general-singularities-majors-and-minors-integ",
+   "number": "3.1",
+   "title": "General singularities. Majors and minors. Integrable singularities",
+   "level": 2,
+   "page_start": 39,
+   "page_end": 42,
+   "n_chars": 7324,
+   "n_words": 1473,
+   "label_start": "39",
+   "label_end": "42"
+  },
+  {
+   "id": "sec-025-32-the-convolution-algebra-sing",
+   "number": "3.2",
+   "title": "The convolution algebra SING",
+   "level": 2,
+   "page_start": 42,
+   "page_end": 43,
+   "n_chars": 1507,
+   "n_words": 277,
+   "label_start": "42",
+   "label_end": "43"
+  },
+  {
+   "id": "sec-026-convolution-with-integrable-singularities",
+   "number": null,
+   "title": "Convolution with integrable singularities",
+   "level": 3,
+   "page_start": 43,
+   "page_end": 46,
+   "n_chars": 6893,
+   "n_words": 1453,
+   "label_start": "43",
+   "label_end": "46"
+  },
+  {
+   "id": "sec-027-convolution-of-general-singularities-the-convolu",
+   "number": null,
+   "title": "Convolution of general singularities. The convolution algebra SING",
+   "level": 3,
+   "page_start": 46,
+   "page_end": 50,
+   "n_chars": 9676,
+   "n_words": 1977,
+   "label_start": "46",
+   "label_end": "50"
+  },
+  {
+   "id": "sec-028-extensions-of-the-formal-borel-transform",
+   "number": null,
+   "title": "Extensions of the formal Borel transform",
+   "level": 3,
+   "page_start": 50,
+   "page_end": 50,
+   "n_chars": 2109,
+   "n_words": 387,
+   "label_start": "50",
+   "label_end": "50"
+  },
+  {
+   "id": "sec-029-laplace-transform-of-majors",
+   "number": null,
+   "title": "Laplace transform of majors",
+   "level": 3,
+   "page_start": 50,
+   "page_end": 51,
+   "n_chars": 2332,
+   "n_words": 466,
+   "label_start": "50",
+   "label_end": "51"
+  },
+  {
+   "id": "sec-030-33-general-resurgent-functions-and-alien-derivat",
+   "number": "3.3",
+   "title": "General resurgent functions and alien derivations",
+   "level": 2,
+   "page_start": 51,
+   "page_end": 55,
+   "n_chars": 9913,
+   "n_words": 1953,
+   "label_start": "51",
+   "label_end": "55"
+  },
+  {
+   "id": "sec-031-4-splitting-problems",
+   "number": "4",
+   "title": "Splitting problems",
+   "level": 1,
+   "page_start": 55,
+   "page_end": 55,
+   "n_chars": 18,
+   "n_words": 2,
+   "label_start": "55",
+   "label_end": "55"
+  },
+  {
+   "id": "sec-032-41-second-order-di\ufb00erence-equations-and-complex",
+   "number": "4.1",
+   "title": "Second-order di\ufb00erence equations and complex splitting problems",
+   "level": 2,
+   "page_start": 55,
+   "page_end": 55,
+   "n_chars": 1364,
+   "n_words": 263,
+   "label_start": "55",
+   "label_end": "55"
+  },
+  {
+   "id": "sec-033-formal-separatrix",
+   "number": null,
+   "title": "Formal separatrix",
+   "level": 3,
+   "page_start": 55,
+   "page_end": 57,
+   "n_chars": 4273,
+   "n_words": 785,
+   "label_start": "55",
+   "label_end": "57"
+  },
+  {
+   "id": "sec-034-first-resurgence-relations",
+   "number": null,
+   "title": "First resurgence relations",
+   "level": 3,
+   "page_start": 57,
+   "page_end": 60,
+   "n_chars": 10304,
+   "n_words": 2051,
+   "label_start": "57",
+   "label_end": "60"
+  },
+  {
+   "id": "sec-035-the-parabolic-curves-pz-and-pz-and-their-splitti",
+   "number": null,
+   "title": "The parabolic curves p+(z) and p\u2212(z) and their splitting",
+   "level": 3,
+   "page_start": 60,
+   "page_end": 62,
+   "n_chars": 2938,
+   "n_words": 552,
+   "label_start": "60",
+   "label_end": "62"
+  },
+  {
+   "id": "sec-036-formal-integral-and-bridge-equation",
+   "number": null,
+   "title": "Formal integral and Bridge equation",
+   "level": 3,
+   "page_start": 62,
+   "page_end": 64,
+   "n_chars": 5806,
+   "n_words": 1106,
+   "label_start": "62",
+   "label_end": "64"
+  },
+  {
+   "id": "sec-037-42-real-splitting-problems",
+   "number": "4.2",
+   "title": "Real splitting problems",
+   "level": 2,
+   "page_start": 64,
+   "page_end": 64,
+   "n_chars": 209,
+   "n_words": 33,
+   "label_start": "64",
+   "label_end": "64"
+  },
+  {
+   "id": "sec-038-two-examples-of-exponentially-small-splitting",
+   "number": null,
+   "title": "Two examples of exponentially small splitting",
+   "level": 3,
+   "page_start": 64,
+   "page_end": 65,
+   "n_chars": 2498,
+   "n_words": 504,
+   "label_start": "64",
+   "label_end": "65"
+  },
+  {
+   "id": "sec-039-the-map-f-as-inner-system",
+   "number": null,
+   "title": "The map F as \u201cinner system\u201d",
+   "level": 3,
+   "page_start": 65,
+   "page_end": 66,
+   "n_chars": 3994,
+   "n_words": 784,
+   "label_start": "65",
+   "label_end": "66"
+  },
+  {
+   "id": "sec-040-towards-parametric-resurgence",
+   "number": null,
+   "title": "Towards parametric resurgence",
+   "level": 3,
+   "page_start": 66,
+   "page_end": 67,
+   "n_chars": 2502,
+   "n_words": 466,
+   "label_start": "66",
+   "label_end": "67"
+  },
+  {
+   "id": "sec-041-43-parametric-resurgence-for-a-cohomological-equ",
+   "number": "4.3",
+   "title": "Parametric resurgence for a cohomological equation",
+   "level": 2,
+   "page_start": 67,
+   "page_end": 70,
+   "n_chars": 5051,
+   "n_words": 988,
+   "label_start": "67",
+   "label_end": "70"
+  },
+  {
+   "id": "sec-042-references",
+   "number": null,
+   "title": "References",
+   "level": 1,
+   "page_start": 70,
+   "page_end": 70,
+   "n_chars": 3351,
+   "n_words": 474,
+   "label_start": "70",
+   "label_end": "70"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 43,
+  "toc_inferred_entries": 43,
+  "toc_inferred_mean_confidence": 0.912,
+  "toc_inferred_empty_share": 0.023,
+  "toc_inferred_method": "contents",
+  "figure_entries": 14,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "toc_alignment": {
+   "listed_not_found": {
+    "count": 0,
+    "items": []
+   },
+   "found_not_listed": {
+    "count": 2,
+    "items": [
+     "1.3 The Riemann surface R and the analytic continuation of convolution",
+     "1.4 Formal and convolutive models of the algebra of resurgent functions, \u02dcH"
+    ]
+   },
+   "page_mismatch": {
+    "count": 0,
+    "items": []
+   }
+  },
+  "sections": 44,
+  "chars_total": 172301,
+  "furniture_lines_stripped": 69
+ }
+}

@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/prop-markov-trace-hecke-functional",
@@ -17,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-markov-trace-recursive-reducer"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-markov-trace-hecke-functional"
+  ],
   "cites": [
     "references/jones1987"
   ],
@@ -26,7 +28,7 @@
     "linear-functional",
     "knot-factor"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.HeckeFunctional.towerTr_connectedSum",
+  "leanRef": "qou:QOU.BraidKnot.HeckeFunctional.markov_trace_hecke_functional",
   "text": "markov-trace-hecke-functional.md",
   "leanSource": "markov-trace-hecke-functional.lean",
   "provenance": "authored"

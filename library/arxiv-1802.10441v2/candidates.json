@@ -1,0 +1,29 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "arxiv-1802.10441v2",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "09567e3c413cfb2c3d6189a3f2450a8764aaf37b24d0ad6c71a8a8b4b2c187b9",
+  "file": "1802.10441v2.pdf"
+ },
+ "provenance": {
+  "title": "A Primer on Resurgent Transseries and Their Asymptotics",
+  "authors": "Santa Barbara, CA 93106, United States of America",
+  "arxiv": {
+   "id": "1802.10441",
+   "version": "2",
+   "primary_class": "hep-th",
+   "stamp_date": "31 Jan 2019"
+  },
+  "doi": null
+ },
+ "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
+ "summary": {
+  "candidates": 0,
+  "by_kind": {},
+  "formalization_candidates": 0
+ },
+ "candidates": []
+}

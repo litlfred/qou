@@ -8,7 +8,7 @@
 //!   `V^6 = (gamma_+ * gamma_-)^2`, `gamma_+^4`, `gamma_-^4`;
 //! - Single hadrons (`A = 1`): bare `γγ` nucleon `V^3`, production `uud` (`p`) and `udd` (`n`)
 //!   11-letter words (`PairSkeinMassConventionD`), symbolic charge-dressed split invariants
-//!   (`NucleonChargeDressedWords`), and charged pion `pi^+- = (sigma_0 sigma_1)^2 sigma_1 sigma_0` (`def:categorical-meson`).
+//!   (`NucleonChargeDressedWords`), and charged pion `pi^+- = sigma_0^2`.
 
 use crate::scalars::{fmt_dps, Q0Params};
 use rug::ops::{CompleteRound, Pow};
@@ -524,14 +524,8 @@ pub fn build_all_h3_rows(
     let gamma_plus_4 = gamma_plus.pow_u32(4, h);
     let gamma_minus_4 = gamma_minus.pow_u32(4, h);
 
-    // Charged pion pi^+- = (sigma_0 sigma_1)^2 sigma_1 sigma_0 in B_3, closure T(2,5)
-    // (`def:categorical-meson`; owner ruling 2026-11-28 retires the sigma_0^2 word).
-    let pion = s0
-        .mul(&s1, h)
-        .mul(&s0, h)
-        .mul(&s1, h)
-        .mul(&s1, h)
-        .mul(&s0, h);
+    // Charged pion pi^+- = sigma_0^2 = 1 + h*sigma_0
+    let pion = s0.pow_u32(2, h);
 
     // Production 11-letter proton (uud) and neutron (udd) in H_3(q) (`pyhecke.atom` / `hecke_flint.py`):
     // proton:  V^3 * s0 * (s0 - h/2) * (s1 - h/2) * s0 * s0
@@ -689,12 +683,12 @@ pub fn build_all_h3_rows(
             "meson_pion_charged",
             "hadron_a1",
             "\\pi^\\pm",
-            "(\\sigma_0\\sigma_1)^2 \\sigma_1 \\sigma_0",
+            "\\sigma_0^2 = 1 + h \\sigma_0",
             "Conditional",
             pion,
             braid_u1(
-                &[1, 2, 1, 2, 2, 1],
-                "Closes to the 1-component torus knot T(2,5) (def:categorical-meson)",
+                &[1, 1],
+                "Hopf link plus spectator unknot in B_3 (3 components, pairwise lk = [0, 0, +1]); charged state fails U(1) linking neutrality",
             ),
         ),
         (

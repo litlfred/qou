@@ -1,56 +1,31 @@
 #!/usr/bin/env python3
-r"""
-magnus_omega2_markov_window_scan_probe.py — the Magnus Omega_2 pairing as a function of the Markov
-parameter z, across the whole faithful window 0 <= z <= h (qou-uir6; owner ruling 2026-10-12)
+r"""magnus_omega2_markov_window_scan_probe.py — 85-dps faithful-window scan of the
+Magnus Omega_2 pairing P_A(z) across 0 <= z <= h (qou-uir6; owner ruling 2026-10-12).
 
-## The ruling this implements
+## Owner ruling (2026-10-12, options (ii) + (iii) of qou-uir6)
+  (ii)  Omega_2 is a binding quantity: report the scan of P_A(z) across the faithful
+        window 0 <= z <= h as THE result;
+  (iii) keep the convention-D numbers (z_D = q^3/(q^2+1) > h), relabelled as a
+        TWO-ROW (Temperley-Lieb) DIAGNOSTIC via `diagnostic_frame` emitted directly
+        by the three sign producers, with no number changed.
+  Beans `qou-uir6` and `qou-za3q` remain open; nothing here is wired to a dashboard.
 
-Owner, 2026-10-12, options (ii) + (iii) of qou-uir6:
-  (ii)  Omega_2 is a binding quantity: report the scan of P(z) across the faithful window as THE
-        result;
-  (iii) keep the convention-D numbers, relabelled as a TWO-ROW (Temperley-Lieb) DIAGNOSTIC, with no
-        number changed.
-The beans stay open (qou-uir6, qou-za3q).  Nothing here is wired to a dashboard.
+## Pre-registered checks (evaluated at >= 95 working / 85 output decimal digits)
+  W0  All three upstream sign witnesses (`deuteron`, `triton`, `he4`) emit the
+      `diagnostic_frame` two-row Temperley-Lieb diagnostic annotation.
+  W1  P_A(z_D) reproduces the recorded `P_total_wenzl` of each sign witness to
+      < 1e-40 at 95-dps proton-pinned `q_at(95)` (and < 1e-58 at the 50-digit witness
+      input `q0`).
+  W2  Normalisation sum_lambda dim_lambda w_lambda(z) = 1 at z in {0, h/4, h/2, 3h/4, h}
+      to < 1e-85.
+  W3  Every w_lambda(z) > 0 at 49 interior grid points across all partitions of n = 6, 9, 12.
+  W4  Exact 85-dps roots of each P_A in [0, h] (4000-point grid + 320-step bisection to
+      < 1e-95), sub-interval sign patterns, and window measure fractions over (A = 2, 3, 4).
+  W5  Every real root of P_A in [0, h] found by `mpmath.polyroots(..., extraprec=500)`
+      is bracketed by the grid.
 
-The original scan lived only in a stalled container and was lost; this rebuilds it from committed
-data.  Its recorded outcome ("(-,-,-) on >= 99 % of the window, (-,+,+) only within ~0.4 % h of the
-Molien end") is NOT used as a target: the checks below were fixed before the numbers were computed,
-and the comparison with that recollection is reported, not asserted.
-
-## The object
-
-For A = 2, 3, 4 (deuteron, triton, 4He; n = 3A) the sign probes record, per partition lambda |- n,
-the block trace t_lambda = tr(rho_lambda Omega_2) at the proton pin q0.  The pairing at Markov
-parameter z is
-
-    P_A(z) = sum_lambda w_lambda(q0, z) * t_lambda,
-
-with w the closed-form Ocneanu weight (`QOU.SchurWeyl.OcneanuWeight`): one affine-in-z factor per
-cell over the q^2-hook product, so P_A is an exact POLYNOMIAL in z of degree <= n.
-
-  * z = z_D = q^3/(q^2+1)  (convention D) — the recorded `P_total_wenzl`.  z_D > h, so convention D
-    lies OUTSIDE the faithful window; there every three-row weight vanishes
-    (`ocneanuWeight_conventionD_eq_zero_of_three_rows`), i.e. the D value sees only the two-row
-    (Temperley-Lieb) quotient.  Hence the relabel: a two-row diagnostic.
-  * 0 <= z <= h, h = q - 1/q — the faithful window: every weight positive
-    (`QOU.SchurWeyl.PositiveWindow.forall_pos_iff`).  z = 0 is the Molien symmetrising trace
-    (`ocneanuWeight_zero_eq_molienWeight`); z = h/2 is the sign-transpose fixed point.
-
-## Pre-registered checks (written before any number was computed)
-
-  W1  P_A(z_D) reproduces the recorded P_total_wenzl of each sign witness (tolerance 1e-40).
-  W2  normalisation sum_lambda dim_lambda w_lambda(z) = 1 at z in {0, h/4, h/2, 3h/4, h}.
-  W3  every w_lambda(z) > 0 at interior grid points of the window (n = 6, 9, 12).
-  W5  every real root of P_A in [0, h] (mpmath.polyroots) is one the grid bracketed.
-  W4  (measurement, no threshold) the real roots of each P_A in [0, h], the sign of P_A on each
-      sub-interval, the measure of the window carrying each sign pattern over (A=2,3,4), reported
-      as fractions of h.
-
-Arithmetic: mpmath 60 dps; polynomial coefficients exact up to the 60-digit inputs; roots by sign
-bracketing on a 4000-point grid then bisection to 1e-50.  No float64.
-Witness: computations/deltalambda/magnus-omega2-markov-window-scan.witness.json.
+# Ref: [manuscript] QOU.SchurWeyl.OcneanuWeight
 """
-
 from __future__ import annotations
 
 import json
@@ -58,207 +33,442 @@ import os
 import sys
 import time
 from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
 
-from mpmath import mp, mpf
+os.environ.setdefault("QOU_COMPUTE_DPS", "95")
+os.environ.setdefault("QOU_OUTPUT_DPS", "85")
 
-mp.dps = 60
+_HERE = Path(__file__).resolve().parent
+_COMPUTATIONS = _HERE.parent
+_REPO_ROOT = _COMPUTATIONS.parent
+for _p in (
+    str(_REPO_ROOT / "tools" / "qou-substrate" / "python"),
+    str(_COMPUTATIONS),
+    str(_COMPUTATIONS / "substrate"),
+):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 
-_HERE = os.path.dirname(os.path.abspath(__file__))
-_COMPUTATIONS = os.path.dirname(_HERE)
-if _COMPUTATIONS not in sys.path:
-    sys.path.insert(0, _COMPUTATIONS)
+import _path_bridge  # noqa: F401, E402
+import mpmath as mp  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
+from qou_substrate.constants import q_at  # noqa: E402
+from witness_base import WitnessBuilder, record_upstream  # noqa: E402
 
-from qou_substrate.constants import Q_50_DIGIT_STR, Q_MP  # noqa: E402
+WORK_DPS: int = 95
+OUT_DPS: int = 85
+set_compute_dps(WORK_DPS)
+mp.mp.dps = WORK_DPS
 
-Q = Q_MP
-H = Q - 1 / Q
-ZD = Q ** 3 / (Q ** 2 + 1)
-GRID = 4000
+GRID: int = 4000
+BISECT_STEPS: int = 320
 
-SOURCES = [
+SOURCES: list[tuple[int, str, str]] = [
     (2, "deuteron", "deuteron-magnus-omega2-sign.witness.json"),
     (3, "triton", "triton-magnus-omega2-sign.witness.json"),
     (4, "he4", "he4-magnus-omega2-sign.witness.json"),
 ]
 
+Shape = tuple[int, ...]
+Poly = list[mp.mpf]
 
-def hooks(lam):
+
+def hooks(lam: Shape) -> dict[tuple[int, int], int]:
+    """Hook lengths h(i, j) indexed by (row, col) for partition `lam`."""
     cols = [sum(1 for x in lam if x > j) for j in range(lam[0])]
-    return {(i, j): lam[i] - j - 1 + cols[j] - i - 1 + 1 for i in range(len(lam)) for j in range(lam[i])}
+    return {
+        (i, j): lam[i] - j - 1 + cols[j] - i - 1 + 1
+        for i in range(len(lam))
+        for j in range(lam[i])
+    }
 
 
-def poly_mul(a, b):
-    out = [mpf(0)] * (len(a) + len(b) - 1)
+def poly_mul(a: Poly, b: Poly) -> Poly:
+    """Exact polynomial product in ascending powers of z at current `mp.workdps`."""
+    out = [mp.mpf(0)] * (len(a) + len(b) - 1)
     for i, x in enumerate(a):
         for j, y in enumerate(b):
             out[i + j] += x * y
     return out
 
 
-def weight_poly(lam):
-    """Coefficients (ascending in z) of the Ocneanu weight w_lambda(q0, z)."""
-    num = [mpf(1)]
-    den = mpf(1)
+def weight_poly(lam: Shape, q_val: mp.mpf) -> Poly:
+    """Ascending-z polynomial coefficients of the closed-form Ocneanu weight w_lambda(q, z)."""
+    one = mp.mpf(1)
+    num: Poly = [one]
+    den = one
     hk = hooks(lam)
+    q2_minus_1 = q_val**2 - one
     for (i, j), hh in hk.items():
-        # factor q^{2i}(q^2 - 1 - q z) + q^{2j+1} z = q^{2i}(q^2-1) + z (q^{2j+1} - q^{2i+1})
-        num = poly_mul(num, [Q ** (2 * i) * (Q ** 2 - 1), Q ** (2 * j + 1) - Q ** (2 * i + 1)])
-        den *= Q ** (2 * hh) - 1
+        c0 = (q_val ** (2 * i)) * q2_minus_1
+        c1 = q_val ** (2 * j + 1) - q_val ** (2 * i + 1)
+        num = poly_mul(num, [c0, c1])
+        den *= q_val ** (2 * hh) - one
     return [c / den for c in num]
 
 
-def peval(p, z):
-    acc = mpf(0)
+def peval(p: Poly, z: mp.mpf) -> mp.mpf:
+    """Horner evaluation of ascending-degree polynomial `p` at `z`."""
+    acc = mp.mpf(0)
     for c in reversed(p):
         acc = acc * z + c
     return acc
 
 
 def main() -> int:
-    t0 = time.time()
-    results = []
+    set_compute_dps(WORK_DPS)
+    mp.mp.dps = WORK_DPS
+    t0_ns = time.perf_counter_ns()
+    results: list[dict[str, Any]] = []
+    upstream_records: list[dict[str, Any]] = []
 
-    def check(name, ok, detail):
+    def check(name: str, ok: bool, detail: str) -> None:
         results.append({"check": name, "pass": bool(ok), "detail": detail})
         print(f"[{'PASS' if ok else 'FAIL'}] {name}\n       {detail}", flush=True)
 
-    tol = mpf(10) ** -40
-    polys, recorded, wpolys, dims = {}, {}, {}, {}
-    for A, name, fn in SOURCES:
-        d = json.load(open(os.path.join(_HERE, fn)))["results"]
-        recorded[A] = mpf(d["P_total_wenzl"])
-        P = [mpf(0)]
-        wpolys[A], dims[A] = [], []
-        for row in d["per_partition"]:
-            lam = tuple(row["lambda"])
-            wp = weight_poly(lam)
-            wpolys[A].append(wp)
-            dims[A].append(int(row["dim"]))
-            t = mpf(row["tr_rho_Omega2"])
-            P = [(P[k] if k < len(P) else 0) + (wp[k] * t if k < len(wp) else 0)
-                 for k in range(max(len(P), len(wp)))]
-        polys[A] = P
+    with mp.workdps(WORK_DPS + 15):
+        one = mp.mpf(1)
+        two = mp.mpf(2)
+        three = mp.mpf(3)
+        four = mp.mpf(4)
+        hundred = mp.mpf(100)
 
-    # W1
-    w1 = {A: peval(polys[A], ZD) - recorded[A] for A in polys}
-    check("W1_reproduces_recorded_conventionD_values",
-          all(abs(v) < tol for v in w1.values()),
-          "; ".join(f"A={A}: P(z_D) = {mp.nstr(peval(polys[A], ZD), 15)} vs recorded "
-                    f"{mp.nstr(recorded[A], 15)} (diff {mp.nstr(abs(w1[A]), 3)})" for A in polys))
+        q0 = q_at(WORK_DPS + 15)
+        h_val = q0 - one / q0
+        zd_val = (q0**3) / (q0**2 + one)
 
-    # W2
-    worst2 = mpf(0)
-    for A in polys:
-        for z in [mpf(0), H / 4, H / 2, 3 * H / 4, H]:
-            s = sum(dims[A][i] * peval(wpolys[A][i], z) for i in range(len(dims[A])))
-            worst2 = max(worst2, abs(s - 1))
-    check("W2_weight_normalisation_in_window", worst2 < tol,
-          f"max |sum dim w(z) - 1| over A = 2,3,4 and 5 window points: {mp.nstr(worst2, 3)}")
+        tol_w1 = mp.mpf(10) ** (-40)
+        tol_w2 = mp.mpf(10) ** (-85)
 
-    # W3
-    neg = 0
-    for A in polys:
-        for k in range(1, 50):
-            z = H * k / 50
-            neg += sum(1 for wp in wpolys[A] if peval(wp, z) <= 0)
-    check("W3_weights_positive_in_window_interior", neg == 0,
-          f"non-positive weights at 49 interior points x all partitions of n = 6, 9, 12: {neg}")
+        polys: dict[int, Poly] = {}
+        polys_winput: dict[int, Poly] = {}
+        recorded: dict[int, mp.mpf] = {}
+        zd_winput: dict[int, mp.mpf] = {}
+        wpolys: dict[int, list[Poly]] = {}
+        dims: dict[int, list[int]] = {}
+        diag_frames_present: dict[int, bool] = {}
 
-    # W4 roots and sign pattern
-    roots = {}
-    for A, P in polys.items():
-        rs = []
-        prev_z, prev_v = mpf(0), peval(P, mpf(0))
-        for k in range(1, GRID + 1):
-            z = H * k / GRID
-            v = peval(P, z)
-            if prev_v == 0:
-                rs.append(prev_z)
-            elif prev_v * v < 0:
-                lo, hi = prev_z, z
-                for _ in range(200):
-                    mid = (lo + hi) / 2
-                    if peval(P, lo) * peval(P, mid) <= 0:
-                        hi = mid
-                    else:
-                        lo = mid
-                rs.append((lo + hi) / 2)
-            prev_z, prev_v = z, v
-        roots[A] = rs
-    cuts = sorted({mpf(0), H} | {r for rs in roots.values() for r in rs})
-    segments = []
-    for a, b in zip(cuts, cuts[1:]):
-        m = (a + b) / 2
-        pat = "".join("+" if peval(polys[A], m) > 0 else "-" for A in (2, 3, 4))
-        segments.append({"z_from": mp.nstr(a, 25), "z_to": mp.nstr(b, 25),
-                         "from_over_h": mp.nstr(a / H, 12), "to_over_h": mp.nstr(b / H, 12),
-                         "pattern_A234": pat})
-    measure = {}
-    for s, (a, b) in zip(segments, zip(cuts, cuts[1:])):
-        measure[s["pattern_A234"]] = measure.get(s["pattern_A234"], mpf(0)) + (b - a) / H
-    endpoint = {f"z={lbl}": "".join("+" if peval(polys[A], z) > 0 else "-" for A in (2, 3, 4))
-                for lbl, z in [("0 (Molien)", mpf(0)), ("h/2", H / 2), ("h", H), ("z_D", ZD)]}
-    values = {f"A={A}": {lbl: mp.nstr(peval(polys[A], z), 15)
-                         for lbl, z in [("0", mpf(0)), ("h/2", H / 2), ("h", H), ("z_D", ZD)]}
-              for A in polys}
-    check("W4_window_scan_measurement", True,
-          "roots in [0,h] (as z/h): "
-          + "; ".join(f"A={A}: {[mp.nstr(r / H, 10) for r in roots[A]]}" for A in polys)
-          + ". Pattern measure (fraction of h): "
-          + ", ".join(f"{k}: {mp.nstr(v * 100, 8)} %" for k, v in sorted(measure.items()))
-          + f". Endpoint patterns: {endpoint}.")
+        for a_mass, _name, fn in SOURCES:
+            wpath = _HERE / fn
+            raw_doc = record_upstream(wpath, upstream_records)
+            diag_frames_present[a_mass] = bool(
+                isinstance(raw_doc.get("diagnostic_frame"), str)
+                and "TWO-ROW (Temperley-Lieb) DIAGNOSTIC" in raw_doc["diagnostic_frame"]
+            )
+            q_in = mp.mpf(str(raw_doc["inputs"]["q0"]))
+            zd_winput[a_mass] = (q_in**3) / (q_in**2 + one)
 
-    # W5 robustness: every real root in [0, h] from mpmath.polyroots is one the grid bracketed
-    missed = {}
-    for A, P in polys.items():
-        coeffs = list(reversed(P))
-        while coeffs and coeffs[0] == 0:
-            coeffs.pop(0)
-        allr = mp.polyroots(coeffs, maxsteps=500, extraprec=400)
-        real_in = [mp.re(r) for r in allr if abs(mp.im(r)) < mpf(10) ** -30 and 0 <= mp.re(r) <= H]
-        missed[A] = [r for r in real_in if all(abs(r - g) > mpf(10) ** -30 for g in roots[A])]
-    check("W5_no_root_missed_by_grid", all(not m for m in missed.values()),
-          "real roots of P_A in [0,h] from polyroots (all-roots, extraprec 400) not bracketed by the "
-          + f"{GRID}-point grid: " + "; ".join(f"A={A}: {len(missed[A])}" for A in polys))
+            d_res = raw_doc["results"]
+            recorded[a_mass] = mp.mpf(str(d_res["P_total_wenzl"]))
+            p_acc: Poly = [mp.mpf(0)]
+            p_in_acc: Poly = [mp.mpf(0)]
+            wpolys[a_mass] = []
+            dims[a_mass] = []
+            for row in d_res["per_partition"]:
+                lam = tuple(int(x) for x in row["lambda"])
+                wp = weight_poly(lam, q0)
+                wp_in = weight_poly(lam, q_in)
+                wpolys[a_mass].append(wp)
+                dims[a_mass].append(int(row["dim"]))
+                t_trace = mp.mpf(str(row["tr_rho_Omega2"]))
+                max_len = max(len(p_acc), len(wp))
+                p_acc = [
+                    (p_acc[k] if k < len(p_acc) else mp.mpf(0))
+                    + (wp[k] * t_trace if k < len(wp) else mp.mpf(0))
+                    for k in range(max_len)
+                ]
+                p_in_acc = [
+                    (p_in_acc[k] if k < len(p_in_acc) else mp.mpf(0))
+                    + (wp_in[k] * t_trace if k < len(wp_in) else mp.mpf(0))
+                    for k in range(max_len)
+                ]
+            polys[a_mass] = p_acc
+            polys_winput[a_mass] = p_in_acc
 
-    n_ok = sum(1 for x in results if x["pass"])
-    print("\n" + "=" * 78)
-    print(f"{n_ok}/{len(results)} checks passed   [{time.time() - t0:.1f}s]")
-    print("=" * 78)
-    payload = {
-        "probe": "magnus_omega2_markov_window_scan_probe",
-        "bean": ["qou-uir6", "qou-za3q"],
-        "owner_ruling": "2026-10-12: (ii) the faithful-window scan is THE result; (iii) convention-D "
-                        "values relabelled as a two-row (Temperley-Lieb) diagnostic, numbers unchanged; "
-                        "beans stay open",
-        "computedAt": datetime.now(timezone.utc).isoformat(),
-        "q0Value": mp.nstr(Q, 50),
-        "q0_anchor": "physical_proton",
-        "dps": mp.dps,
-        "h": mp.nstr(H, 40),
-        "z_D": mp.nstr(ZD, 40),
-        "z_D_over_h": mp.nstr(ZD / H, 20),
-        "inputs": [fn for _, _, fn in SOURCES],
-        "polynomial_coefficients_ascending": {f"A={A}": [mp.nstr(c, 40) for c in polys[A]] for A in polys},
-        "roots_in_window_over_h": {f"A={A}": [mp.nstr(r / H, 20) for r in roots[A]] for A in polys},
-        "segments": segments,
-        "pattern_measure_fraction_of_h": {k: mp.nstr(v, 20) for k, v in measure.items()},
-        "endpoint_patterns": endpoint,
-        "values": values,
-        "checks": results,
-        "checks_passed": n_ok,
-        "checks_total": len(results),
-        "not_established": "which z inside the window is physical; any MeV normalisation; that the "
-                           "closed-form ocneanuWeight is the Markov weight system at n = 9, 12 "
-                           "(proved at n = 3, checked to n = 6)",
-    }
-    out = os.path.join(_HERE, "magnus-omega2-markov-window-scan.witness.json")
-    with open(out, "w") as fh:
-        json.dump(payload, fh, indent=2, sort_keys=True)
-        fh.write("\n")
-    print(f"witness -> {out}")
-    return 0 if n_ok == len(results) else 1
+        # W0: upstream producer `diagnostic_frame` emission check
+        w0_ok = all(diag_frames_present.values())
+        check(
+            "W0_sign_witnesses_emit_diagnostic_frame",
+            w0_ok,
+            "; ".join(f"A={a_m}: {diag_frames_present[a_m]}" for a_m in sorted(diag_frames_present)),
+        )
+
+        # W1: Convention-D reproduction
+        w1 = {a_m: peval(polys[a_m], zd_val) - recorded[a_m] for a_m in polys}
+        w1_in = {
+            a_m: peval(polys_winput[a_m], zd_winput[a_m]) - recorded[a_m]
+            for a_m in polys
+        }
+        w1_max_abs = max(abs(v) for v in w1.values())
+        w1_in_max_abs = max(abs(v) for v in w1_in.values())
+        w1_ok = bool(w1_max_abs < tol_w1 and w1_in_max_abs < mp.mpf(10) ** (-55))
+        check(
+            "W1_reproduces_recorded_conventionD_values",
+            w1_ok,
+            "; ".join(
+                f"A={a_m}: P(z_D) = {mp.nstr(peval(polys[a_m], zd_val), 18)} vs recorded "
+                f"{mp.nstr(recorded[a_m], 18)} (diff_95dps={mp.nstr(abs(w1[a_m]), 3)}, "
+                f"diff_witness_q0={mp.nstr(abs(w1_in[a_m]), 3)})"
+                for a_m in polys
+            ),
+        )
+
+        # W2: Weight normalisation across the faithful window [0, h]
+        worst2 = mp.mpf(0)
+        for a_m in polys:
+            for z_pt in (
+                mp.mpf(0),
+                h_val / four,
+                h_val / two,
+                three * h_val / four,
+                h_val,
+            ):
+                s_val = mp.fsum(
+                    mp.mpf(dims[a_m][i]) * peval(wpolys[a_m][i], z_pt)
+                    for i in range(len(dims[a_m]))
+                )
+                worst2 = max(worst2, abs(s_val - one))
+        w2_ok = bool(worst2 < tol_w2)
+        check(
+            "W2_weight_normalisation_in_window",
+            w2_ok,
+            f"max |sum dim w(z) - 1| over A = 2,3,4 and 5 window points: {mp.nstr(worst2, 4)}",
+        )
+
+        # W3: Strict positivity in interior of faithful window (0, h)
+        neg = 0
+        for a_m in polys:
+            for k in range(1, 50):
+                z_pt = h_val * mp.mpf(k) / mp.mpf(50)
+                neg += sum(1 for wp in wpolys[a_m] if peval(wp, z_pt) <= mp.mpf(0))
+        w3_ok = neg == 0
+        check(
+            "W3_weights_positive_in_window_interior",
+            w3_ok,
+            f"non-positive weights at 49 interior points x all partitions of n = 6, 9, 12: {neg}",
+        )
+
+        # W4: Exact 85-dps roots and sign pattern measures across [0, h]
+        roots: dict[int, list[mp.mpf]] = {}
+        for a_m, p_poly in polys.items():
+            rs: list[mp.mpf] = []
+            prev_z = mp.mpf(0)
+            prev_v = peval(p_poly, prev_z)
+            for k in range(1, GRID + 1):
+                z_pt = h_val * mp.mpf(k) / mp.mpf(GRID)
+                v_pt = peval(p_poly, z_pt)
+                if prev_v == mp.mpf(0):
+                    rs.append(prev_z)
+                elif prev_v * v_pt < mp.mpf(0):
+                    lo, hi = prev_z, z_pt
+                    v_lo = prev_v
+                    for _ in range(BISECT_STEPS):
+                        mid = (lo + hi) / two
+                        v_mid = peval(p_poly, mid)
+                        if v_lo * v_mid <= mp.mpf(0):
+                            hi = mid
+                        else:
+                            lo = mid
+                            v_lo = v_mid
+                    rs.append((lo + hi) / two)
+                prev_z, prev_v = z_pt, v_pt
+            roots[a_m] = rs
+
+        cuts = sorted({mp.mpf(0), h_val} | {r for rs in roots.values() for r in rs})
+        segments: list[dict[str, str]] = []
+        measure: dict[str, mp.mpf] = {}
+        for a_cut, b_cut in zip(cuts, cuts[1:]):
+            mid = (a_cut + b_cut) / two
+            pat = "".join(
+                "+" if peval(polys[a_m], mid) > mp.mpf(0) else "-"
+                for a_m in (2, 3, 4)
+            )
+            segments.append(
+                {
+                    "z_from": fmt(a_cut),
+                    "z_to": fmt(b_cut),
+                    "from_over_h": fmt(a_cut / h_val),
+                    "to_over_h": fmt(b_cut / h_val),
+                    "pattern_A234": pat,
+                }
+            )
+            measure[pat] = measure.get(pat, mp.mpf(0)) + (b_cut - a_cut) / h_val
+
+        measure_sum_dev = abs(mp.fsum(measure.values()) - one)
+        endpoint = {
+            f"z={lbl}": "".join(
+                "+" if peval(polys[a_m], z_pt) > mp.mpf(0) else "-"
+                for a_m in (2, 3, 4)
+            )
+            for lbl, z_pt in (
+                ("0 (Molien)", mp.mpf(0)),
+                ("h/2", h_val / two),
+                ("h", h_val),
+                ("z_D", zd_val),
+            )
+        }
+        values = {
+            f"A={a_m}": {
+                lbl: fmt(peval(polys[a_m], z_pt))
+                for lbl, z_pt in (
+                    ("0", mp.mpf(0)),
+                    ("h/2", h_val / two),
+                    ("h", h_val),
+                    ("z_D", zd_val),
+                )
+            }
+            for a_m in polys
+        }
+        w4_ok = bool(measure_sum_dev < mp.mpf(10) ** (-85))
+        check(
+            "W4_window_scan_measurement",
+            w4_ok,
+            "roots in [0,h] (as z/h): "
+            + "; ".join(
+                f"A={a_m}: {[mp.nstr(r / h_val, 14) for r in roots[a_m]]}"
+                for a_m in polys
+            )
+            + ". Pattern measure (fraction of h): "
+            + ", ".join(
+                f"{k}: {mp.nstr(v * hundred, 10)} %" for k, v in sorted(measure.items())
+            )
+            + f". Endpoint patterns: {endpoint}.",
+        )
+
+        # W5: All-roots polyroots completeness verification
+        missed: dict[int, list[mp.mpf]] = {}
+        root_tol = mp.mpf(10) ** (-60)
+        for a_m, p_poly in polys.items():
+            coeffs = list(reversed(p_poly))
+            while coeffs and coeffs[0] == mp.mpf(0):
+                coeffs.pop(0)
+            allr = mp.polyroots(coeffs, maxsteps=800, extraprec=500)
+            real_in = [
+                mp.re(r)
+                for r in allr
+                if abs(mp.im(r)) < root_tol and mp.mpf(0) <= mp.re(r) <= h_val
+            ]
+            missed[a_m] = [
+                r
+                for r in real_in
+                if all(abs(r - g) > root_tol for g in roots[a_m])
+            ]
+        total_missed = sum(len(v) for v in missed.values())
+        w5_ok = total_missed == 0
+        check(
+            "W5_no_root_missed_by_grid",
+            w5_ok,
+            "real roots of P_A in [0,h] from polyroots (all-roots, extraprec 500) not bracketed by the "
+            f"{GRID}-point grid: "
+            + "; ".join(f"A={a_m}: {len(missed[a_m])}" for a_m in polys),
+        )
+
+        n_ok = sum(1 for x in results if x["pass"])
+        elapsed_ms = (time.perf_counter_ns() - t0_ns) // 1_000_000
+        print("\n" + "=" * 78)
+        print(f"{n_ok}/{len(results)} checks passed   [{elapsed_ms} ms]")
+        print("=" * 78)
+
+        payload: dict[str, Any] = {
+            "probe": "magnus_omega2_markov_window_scan_probe",
+            "bean": ["qou-uir6", "qou-za3q"],
+            "owner_ruling": (
+                "2026-10-12: (ii) the faithful-window scan is THE result; (iii) convention-D "
+                "values relabelled as a two-row (Temperley-Lieb) diagnostic, numbers unchanged; "
+                "beans stay open"
+            ),
+            "computedAt": datetime.now(timezone.utc).isoformat(),
+            "q0Value": fmt(q0),
+            "q0_anchor": "physical_proton",
+            "dps": WORK_DPS,
+            "output_dps": OUT_DPS,
+            "h": fmt(h_val),
+            "z_D": fmt(zd_val),
+            "z_D_over_h": fmt(zd_val / h_val),
+            "inputs": [fn for _, _, fn in SOURCES],
+            "upstream_witness_hashes": upstream_records,
+            "polynomial_coefficients_ascending": {
+                f"A={a_m}": [fmt(c) for c in polys[a_m]] for a_m in polys
+            },
+            "roots_in_window_over_h": {
+                f"A={a_m}": [fmt(r / h_val) for r in roots[a_m]] for a_m in polys
+            },
+            "segments": segments,
+            "pattern_measure_fraction_of_h": {
+                k: fmt(v) for k, v in sorted(measure.items())
+            },
+            "endpoint_patterns": endpoint,
+            "values": values,
+            "checks": results,
+            "checks_passed": n_ok,
+            "checks_total": len(results),
+            "not_established": (
+                "which z inside the window is physical; any MeV normalisation; that the "
+                "closed-form ocneanuWeight is the Markov weight system at n = 9, 12 "
+                "(proved at n = 3, checked to n = 6)"
+            ),
+        }
+
+        wb = WitnessBuilder.wrap_legacy(
+            "magnus-omega2-markov-window-scan",
+            payload,
+            script_path=__file__,
+            engine="mpmath",
+            output_dir=_HERE,
+        )
+        wb.add_assertion(
+            "W0_sign_witnesses_emit_diagnostic_frame",
+            computed=int(w0_ok),
+            expected=1,
+            tolerance=0,
+            source="deuteron/triton/he4 sign witnesses emit qou-uir6 two-row diagnostic_frame",
+        )
+        wb.add_assertion(
+            "W1_convention_D_reproduction_max_abs_diff",
+            computed=fmt(w1_max_abs),
+            expected="0",
+            tolerance="1e-40",
+            source="P_A(z_D) reproduces recorded P_total_wenzl across A = 2, 3, 4",
+        )
+        wb.add_assertion(
+            "W2_window_weight_normalisation_max_dev",
+            computed=fmt(worst2),
+            expected="0",
+            tolerance="1e-85",
+            source="sum_lambda dim_lambda w_lambda(q_0, z) == 1 across {0, h/4, h/2, 3h/4, h}",
+        )
+        wb.add_assertion(
+            "W3_interior_nonpositive_weights_count",
+            computed=neg,
+            expected=0,
+            tolerance=0,
+            source="QOU.SchurWeyl.PositiveWindow: w_lambda(q_0, z) > 0 on (0, h)",
+        )
+        wb.add_assertion(
+            "W4_window_measure_partition_of_unity_dev",
+            computed=fmt(measure_sum_dev),
+            expected="0",
+            tolerance="1e-85",
+            source="Sub-interval sign-pattern measures partition [0, h] to 85 decimal digits",
+        )
+        wb.add_assertion(
+            "W5_polyroots_unbracketed_roots_count",
+            computed=total_missed,
+            expected=0,
+            tolerance=0,
+            source="All real roots of P_A in [0, h] from polyroots(extraprec=500) are grid-bracketed",
+        )
+        out_path = wb.save(
+            {
+                "q0Anchor": "proton",
+                "q0AnchorReason": "proton-ratio substrate pin q_at(95) for faithful-window Omega_2 scan",
+                "q0Value": fmt(q0),
+            }
+        )
+        print(f"witness -> {out_path}")
+        return 0 if n_ok == len(results) else 1
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(main())

@@ -155,12 +155,12 @@ theorem homogeneous_trace_ratio_at_one (h2 : (2 : K) ≠ 0) :
 /-- **Generic-field polynomial obstruction to `R(q) = τ_e(q) / ℏ_q² = 1`:**
 equality at `q ∉ {0, 1}` with `q² + 1 ≠ 0` forces `q⁵(q⁴ + 1) - (q - 1)²(q² + 1)² = 0`. -/
 theorem unit_ratio_eq_one_poly_obstruction (q : K) (hq : q ≠ 0) (hq1 : q ≠ 1)
-    (hq2 : q ^ 2 + 1 ≠ 0) (heq : tauElectron q / hbar q ^ 2 = 1) :
+    (hq2 : q ^ 2 + 1 ≠ 0) (heq : tauElectron q / hbarQ q ^ 2 = 1) :
     q ^ 5 * (q ^ 4 + 1) - (q - 1) ^ 2 * (q ^ 2 + 1) ^ 2 = 0 := by
-  have hh : hbar q ≠ 0 := hbar_ne_zero q hq1
+  have hh : hbarQ q ≠ 0 := hbar_ne_zero q hq1
   unfold tauElectron at heq
   rw [tau_electron q hq hq2] at heq
-  unfold hbar at heq
+  unfold hbarQ QStep.stepBwd at heq
   have hsub : 1 - q⁻¹ = (q - 1) / q := by field_simp
   rw [hsub] at heq
   have hq1' : q - 1 ≠ 0 := sub_ne_zero.mpr hq1
@@ -176,15 +176,15 @@ variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 /-- **Universal lower bound on the electron unit ratio (`q > 1`):** for **every** `q > 1` in any
 ordered field, `6 < τ_e(q) / ℏ_q²`. -/
 theorem unit_ratio_gt_six {q : K} (hq : 1 < q) :
-    6 < tauElectron q / hbar q ^ 2 := by
+    6 < tauElectron q / hbarQ q ^ 2 := by
   have hq0 : 0 < q := by linarith
   have hsub : 0 < q - 1 := sub_pos.mpr hq
   have hq2 : q ^ 2 + 1 ≠ 0 := by positivity
   unfold tauElectron
   rw [unit_ratio_split q hq0.ne' hq.ne' hq2 two_ne_zero]
   have hterm2 : 0 < q ^ 5 * (q + 1) ^ 2 / (2 * (q ^ 2 + 1) ^ 2) := by positivity
-  have hterm1_eq : q ^ 3 / (2 * hbar q ^ 2) = q ^ 5 / (2 * (q - 1) ^ 2) := by
-    unfold hbar
+  have hterm1_eq : q ^ 3 / (2 * hbarQ q ^ 2) = q ^ 5 / (2 * (q - 1) ^ 2) := by
+    unfold hbarQ QStep.stepBwd
     have he : 1 - q⁻¹ = (q - 1) / q := by field_simp
     rw [he]
     field_simp
@@ -203,7 +203,7 @@ theorem unit_ratio_gt_six {q : K} (hq : 1 < q) :
 
 /-- **Universal homogeneous obstruction (`R(q) ≠ 1`):** `τ_e(q) / ℏ_q² ≠ 1` for every `q > 1`. -/
 theorem unit_ratio_ne_one {q : K} (hq : 1 < q) :
-    tauElectron q / hbar q ^ 2 ≠ 1 := by
+    tauElectron q / hbarQ q ^ 2 ≠ 1 := by
   have h6 := unit_ratio_gt_six hq
   linarith
 
@@ -246,7 +246,7 @@ namespace InhomogeneousLoopResolvent
 
 /-- Singular saddle-cut branch `ℛ_X^sing(q) = ℏ_q⁻² Vol(X) · (1 + c_tors(X) ℏ_q + c₂(X) ℏ_q²)`. -/
 def singPart (R : InhomogeneousLoopResolvent ι K) (X : ι) (q : K) : K :=
-  hbarInvSq q * R.vol X * (1 + R.cTors X * hbar q + R.cTwo X * hbar q ^ 2)
+  hbarInvSq q * R.vol X * (1 + R.cTors X * hbarQ q + R.cTwo X * hbarQ q ^ 2)
 
 /-- Full inhomogeneous loop functional `W(X; q) = ℛ_X^reg(q) + ℛ_X^sing(q)`. -/
 def eval (R : InhomogeneousLoopResolvent ι K) (X : ι) (q : K) : K :=
@@ -273,11 +273,11 @@ theorem eval_eq_wAlg_of_vol_zero (R : InhomogeneousLoopResolvent ι K) {e : ι}
 purely algebraically that `ℏ_q² W(X; q)` recovers `Vol(X)` up to an explicit `ℏ_q`-multiple. -/
 theorem hbar_sq_mul_eval_sub_vol (R : InhomogeneousLoopResolvent ι K) (X : ι)
     {q : K} (hq1 : q ≠ 1) :
-    hbar q ^ 2 * R.eval X q - R.vol X =
-      hbar q * (R.vol X * R.cTors X + hbar q * (R.wAlg X q + R.vol X * R.cTwo X)) := by
-  have hh : hbar q ≠ 0 := hbar_ne_zero q hq1
-  have hh2 : hbar q ^ 2 ≠ 0 := pow_ne_zero 2 hh
-  have hinv : hbarInvSq q = (hbar q ^ 2)⁻¹ := rfl
+    hbarQ q ^ 2 * R.eval X q - R.vol X =
+      hbarQ q * (R.vol X * R.cTors X + hbarQ q * (R.wAlg X q + R.vol X * R.cTwo X)) := by
+  have hh : hbarQ q ≠ 0 := hbar_ne_zero q hq1
+  have hh2 : hbarQ q ^ 2 ≠ 0 := pow_ne_zero 2 hh
+  have hinv : hbarInvSq q = (hbarQ q ^ 2)⁻¹ := rfl
   unfold eval singPart
   rw [hinv]
   field_simp
@@ -291,7 +291,7 @@ theorem carrier_ratio_decomp (R : InhomogeneousLoopResolvent ι K) {e mu : ι} {
     R.eval mu q / R.eval e q =
       R.wAlg mu q / R.wAlg e q +
         (R.wAlg e q)⁻¹ * (hbarInvSq q * R.vol mu *
-          (1 + R.cTors mu * hbar q + R.cTwo mu * hbar q ^ 2)) := by
+          (1 + R.cTors mu * hbarQ q + R.cTwo mu * hbarQ q ^ 2)) := by
   rw [R.eval_eq_wAlg_of_vol_zero hve q]
   unfold eval singPart
   field_simp
@@ -303,10 +303,10 @@ with finite-`q` remainder `W_alg(μ; q) + (ℏ_q)⁻¹ Vol(μ) c_tors(μ) + Vol(
 theorem carrier_ratio_of_electron_unit_alg (R : InhomogeneousLoopResolvent ι K) {e mu : ι} {q : K}
     (hq1 : q ≠ 1) (hve : R.vol e = 0) (hwe : R.wAlg e q = 1) :
     R.eval mu q / R.eval e q - hbarInvSq q * R.vol mu =
-      R.wAlg mu q + (hbar q)⁻¹ * R.vol mu * R.cTors mu + R.vol mu * R.cTwo mu := by
-  have hh : hbar q ≠ 0 := hbar_ne_zero q hq1
-  have hh2 : hbar q ^ 2 ≠ 0 := pow_ne_zero 2 hh
-  have hinv : hbarInvSq q = (hbar q ^ 2)⁻¹ := rfl
+      R.wAlg mu q + (hbarQ q)⁻¹ * R.vol mu * R.cTors mu + R.vol mu * R.cTwo mu := by
+  have hh : hbarQ q ≠ 0 := hbar_ne_zero q hq1
+  have hh2 : hbarQ q ^ 2 ≠ 0 := pow_ne_zero 2 hh
+  have hinv : hbarInvSq q = (hbarQ q ^ 2)⁻¹ := rfl
   rw [R.carrier_ratio_decomp hve (by rw [hwe]; exact one_ne_zero), hwe, hinv]
   field_simp
   ring
@@ -360,8 +360,8 @@ variable {K : Type*} [Field K]
 def wCoord (m : K) : K := m + m⁻¹ - 2
 
 theorem wCoord_eq_mul_hbar_sq (m : K) (hm : m ≠ 0) :
-    wCoord m = m * hbar m ^ 2 := by
-  unfold wCoord hbar
+    wCoord m = m * hbarQ m ^ 2 := by
+  unfold wCoord hbarQ
   field_simp
   ring
 

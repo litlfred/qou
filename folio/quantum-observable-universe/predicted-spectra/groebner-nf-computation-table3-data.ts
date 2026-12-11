@@ -1,2 +1,2 @@
 import { table } from "../../schema/builders";
-export default table({ label: "tbl:groebner-nf-computation-table3-data", title: "Table 3 from rem:groebner-nf-computation", uses: ["rem:groebner-nf-computation"], tags: ["extracted-table"] });
+export default table({ label: "tbl:groebner-nf-computation-table3-data", title: "Pauli-suppression factors $F_{\\mathrm{Pauli}}^{(A)}$ across light nuclei and doubly magic closures", uses: ["rem:groebner-nf-computation"], tags: ["extracted-table"] });

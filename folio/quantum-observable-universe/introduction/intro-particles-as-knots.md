@@ -1,12 +1,10 @@
 The state space on which all of this lives is not free to take any
-shape. It is a compact Riemann surface, and its Euler characteristic,
-the integer $\chi = 2 - 2g$, records its genus $g$. The lifting obstructions of the
-foundational chapters force $g \geq 1$; the *Descartes condition*
+shape. It is a compact Riemann surface, and its Euler characteristic
+$\chi = 2 - 2g$ records its genus $g$. The lifting obstructions of the
+foundational chapters force $g \geq 1$; the *:refterm[Descartes condition]{#archimedean-condition}*
 $\chi = -6$ fixes $g = 4$. Among the universes satisfying that
-condition the paper works on Bring's curve of genus four, the projective variety
-$\Sigma_4 \subset \mathbb{P}^4_R$ cut out by the first three power sums, whose
-automorphism group is the symmetric group $S_5$, of order $120$, the
-largest possible in genus four
+condition one surface is terminal: Bring's curve of genus four, whose
+automorphism group is the symmetric group $S_5$
 ([Descartes theorem](#thm:descartes);
 [Bring's surface](#def:brings-surface)).
 
@@ -14,14 +12,10 @@ Particles are modelled as knots and links in this setting. The
 dictionary is a naming convention for constructions inside the model,
 in the way a topologist calls a particular knot "the trefoil": a loop
 with no crossings is the lightest, most elusive particle, the
-neutrino; the three-strand word $\sigma_0\sigma_1\sigma_0$, whose
-closure is two loops linked once (the Hopf link), is the electron,
-with the trefoil kept as a backup ([electron](#def:electron-knot));
-the pion is a six-crossing three-strand word whose closure is the
-cinquefoil knot $T(2,5)$ ([meson](#def:categorical-meson)); three
-loops linked so that no two are directly joined, the Borromean
-rings, is the proton or neutron. The particle is the braid word, and
-its closure is one invariant of it. The same objects can be read as
+:refterm[neutrino]{#neutrino-knot}; the three-strand braid $\sigma_0\sigma_1\sigma_0$, whose closure is a Hopf link, is the :refterm[electron]{#electron-knot}; two
+loops linked once, the Hopf link, is the strong binding of quarks;
+three loops linked so that no two are directly joined, the Borromean
+rings, is the :refterm[proton]{#categorical-proton} or :refterm[neutron]{#categorical-neutron}. The same objects can be read as
 vortex lines in a fluid, and the later chapters use both pictures.
 
 The idea that particles are knots has a history. Helmholtz proved in
@@ -54,11 +48,10 @@ assignments; the chapter on knots and particles gives a fuller account
 Two later programmes share the categorical setting without the knots.
 In algebraic quantum field theory in four spacetime dimensions, Sergio
 Doplicher, Rudolf Haag, and John E. Roberts showed that the local
-superselection sectors carry permutation statistics, so the braid
-group acts through the symmetric group
+superselection sectors form a symmetric tensor category in which the
+:refterm[braid group]{#braid-group} factors through the symmetric group
 \cite{doplicher-haag-roberts1971}, and Sergio Doplicher and John E.
-Roberts described the sectors as a symmetric tensor category and
-reconstructed a compact gauge group from it
+Roberts reconstructed a compact gauge group from that category
 \cite{doplicher-roberts1989}; braided sector statistics arise in two and
 three spacetime dimensions in the frameworks of Klaus Fredenhagen,
 Karl-Henning Rehren, and Bert Schroer
@@ -71,28 +64,27 @@ Coecke, Dusko Pavlovic, and Jamie Vicary proved that commutative special
 $\dagger$-Frobenius algebras correspond to orthonormal bases
 \cite{coecke-pavlovic-vicary2013}. Both programmes take particle masses
 as external parameters. This paper differs in working inside a braided
-category, where the braiding $\sigma_i$ satisfies $\sigma_i^2 \neq 1$, and testing whether dimensionless
+category with $\sigma_i^2 \neq 1$ and testing whether dimensionless
 invariants can be read off closed braids through a Markov trace. Four
 scope boundaries fix what is and is not claimed: every Frobenius object
 used in the construction has finite rank; the proton-to-electron ratio
-$m_{\mathfrak{p}}/m_e$ is the calibration that fixes the evaluation
-point $q_0$, not a derived output
-([which pin the numbers use](#rem:epistemic-status-of-calibrations)); the overall magnitude
+$m_{\mathfrak{p}}/m_e$ serves as the active calibration pin that fixes
+the evaluation point $q_0$, not as a derived output (the figure-eight muon
+relation $m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^2$ is recorded as a
+labelled calibration, not a derivation;
+[which pin the numbers use](#rem:epistemic-status-of-calibrations)); the overall magnitude
 of nuclear binding energies is open; and a derivation of the
 fermion generation count from Bring's curve is not established. How far
 the derived ratios agree with experiment within those boundaries is the
 subject of the comparison chapters.
 
 The algebra that describes how such strands cross is the
-Iwahori–Hecke algebra $H_n(R, q)$, the quotient of the group algebra
-of the braid group $B_n$ by the Hecke relation
-([Hecke algebra from braiding](#rem:hecke-algebra-from-braiding)); it is
-written $H_n(q)$ when the ring $R$ is understood. Its generator
-$\sigma_i \in H_n(R, q)$ crosses strand $i$ over strand $i+1$, and the
-only rule beyond the braid relations is one quadratic equation,
+Iwahori–Hecke algebra $H_n(q)$. Its generator $\sigma_i$ crosses
+strand $i$ over strand $i+1$, and the only rule beyond the braid
+relations is one quadratic equation,
 
 $$
-  (\sigma_i - q)(\sigma_i + q^{-1}) = 0 \quad \text{in } H_n(R, q),
+  (\sigma_i - q)(\sigma_i + q^{-1}) = 0,
 $$
 
 which says that a crossing has exactly two eigenvalues, $q$ and
@@ -102,29 +94,30 @@ group, which a first course in representation theory splits into
 matrix blocks, one for each irreducible representation. For
 $n = 3$ the splitting is
 $\mathbb{C}[S_3] \cong \mathbb{C} \oplus \mathbb{C} \oplus M_2(\mathbb{C})$,
-of total dimension six; for $q$ not a root of unity the deformation
-keeps this shape.
+of total dimension six; the deformation keeps this shape.
 
-The photon stands apart. It is not a knot but an element of the
-three-strand Hecke algebra $H_3(R, q)$, a blend of the four simplest
-operations ([photon](#def:photon)):
+The :refterm[photon]{#photon} stands apart. It is not a knot but a blend of the four
+simplest operations,
 
 $$
-  \gamma = 1 + \varphi_0\sigma_0 + \varphi_1\sigma_1 + \varphi_{01}\,\sigma_0\sigma_1^{-1} \;\in\; H_3(R, q),
-  \qquad (\varphi_0, \varphi_1, \varphi_{01}) \in R^3,
+  \gamma = 1 + \varphi_0\sigma_0 + \varphi_1\sigma_1 + \varphi_{01}\,\sigma_0\sigma_1^{-1} \in H_3(q),
 $$
 
-the identity together with the elementary crossings $\sigma_0$,
-$\sigma_1$ and the pair-production vertex $\sigma_0\sigma_1^{-1}$. This is what lets light build matter:
-products of two photons, with independent weights, multiply out under
-the quadratic relation and span the six-element basis of $H_3(q)$
-([pair production](#prop:gamma-gamma-generates-particles)).
-[Table](#tbl:intro-gg-hadron-highlights) follows the chain from two
-photons to the proton, the neutron and the two-nucleon bond, with the
-number each gives at $q_0$,
-and [Table](#tbl:intro-eightfold-status) records which Eightfold Way and
-first-generation multiplet statements are proved over generic
-commutative rings and which rest on assumed or open inputs.
+an element of $H_3(q)$, the Iwahori–Hecke algebra of three-strand braids: the identity together with the elementary crossings $\sigma_0$,
+$\sigma_1$ and the pair-production vertex $\sigma_0\sigma_1^{-1}$. So $\gamma$ lies on the affine
+$3$-plane $1 + W$ through the identity, with $(\varphi_0, \varphi_1, \varphi_{01})$ linear
+coordinates on $W = \mathrm{span}(\sigma_0, \sigma_1, \sigma_0\sigma_1^{-1})$; $W$ is the tangent space at $1$ of the photon family, where infinitesimal photons multiply by adding their weights. This is what lets light build matter:
+when two photons meet, their terms multiply out under the quadratic
+relation and reach every operator of a six-element basis of
+$H_3(q)$ ([pair production](#prop:gamma-gamma-generates-particles)).
+The embeddability bound on the genus-four surface keeps the operator
+content at exactly that six-dimensional algebra, so the list of
+elementary interactions is finite.
+Two tables in the section for physicists, which follows this
+section, summarise the resulting two-photon :refterm[hadron]{#hadron} and
+nuclear-junction invariants evaluated at $q_0$, and record which
+Eightfold Way and first-generation multiplet statements are proved
+over generic commutative rings and which rest on assumed or open inputs.
 
 One object recurs at the framework's hardest edges: an obstruction
 class, the precise measure of when local data fails to extend

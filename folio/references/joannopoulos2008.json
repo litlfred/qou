@@ -1,0 +1,45 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "joannopoulos2008",
+  "library": {
+    "docId": "joannopoulos2008",
+    "dir": "library/joannopoulos2008",
+    "pdf": "library/joannopoulos2008/joannopoulos2008.pdf",
+    "stage": "candidates",
+    "pages": 305,
+    "sections": 2
+  },
+  "type": "book",
+  "title": "Photonic Crystals: Molding the Flow of Light",
+  "edition": "2",
+  "author": [
+    {
+      "family": "Joannopoulos",
+      "given": "John D."
+    },
+    {
+      "family": "Johnson",
+      "given": "Steven G."
+    },
+    {
+      "family": "Winn",
+      "given": "Joshua N."
+    },
+    {
+      "family": "Meade",
+      "given": "Robert D."
+    }
+  ],
+  "publisher": "Princeton University Press",
+  "publisher-place": "Princeton, NJ",
+  "ISBN": "978-0-691-12456-8",
+  "issued": {
+    "date-parts": [
+      [
+        2008
+      ]
+    ]
+  },
+  "URL": "http://ab-initio.mit.edu/book/",
+  "note": "2nd ed., Princeton University Press (2008); author-hosted open-access edition held at library/joannopoulos2008/joannopoulos2008.pdf (periodic dielectric lattices and photonic band gaps; bean qou-oars)."
+}

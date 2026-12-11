@@ -12,7 +12,7 @@ Hydrogen couples an electron to a small Borromean :refterm[proton]{#categorical-
 \end{tikzcd}
 ```
 
-The Borromean volume pins the massive proton in place. The Hopf link has no hyperbolic volume. The electron mass $m_e$ is the CAL-1 input, not derived here. The Hopf link $\oplus$ provides the electromagnetic binding.
+The Borromean volume pins the massive proton in place. The Hopf link has no hyperbolic volume. The electron mass $m_e$ is an input (CAL-1). The Hopf link $\oplus$ provides the electromagnetic binding.
 
 **Shell transitions as strand-adding curls.**
 
@@ -35,13 +35,13 @@ $$
   \quad\text{for}\quad w = 3, 4, 5, \ldots
 $$
 
-This is item 1 of [the shell--writhe correspondence](#conj:hydrogen-shell-writhe). Where the added curls sit in the :refterm[brane]{#brane} tower is not re-derived for the ruled electron.
+This is item 1 of [the shell--writhe correspondence](#conj:hydrogen-shell-writhe). Where the added curls sit in the :refterm[brane]{#brane} tower is not re-derived for the three-strand electron braid $\sigma_0\sigma_1\sigma_0$.
 
 **Backup reading.** If the electron is the trefoil $\sigma_0^3 \in B_2$, a level step adds two Reidemeister I curls on the same strand, $w \to w + 2$, and $n = (w - 1)/2$. That reading puts the ground state ($w = 3$) in the base space $\mathcal{S}_0$ and the extra curls of $w = 5$ in the blow-up $\mathcal{S}_1$. The sub-shell count below is also built on it.
 
 **Sub-shells from resonance modes (backup reading).**
 
-This count has not been re-derived for the ruled electron. Its closure has two components, and no counterpart of the trefoil normal-bundle construction below is on record for it.
+This count has not been re-derived for the three-strand electron braid $\sigma_0\sigma_1\sigma_0$. Its closure has two components, and no counterpart of the trefoil normal-bundle construction below is on record for it.
 
 The embedded backup trefoil $T_{2,3}$ vibrates transversely within its normal bundle $N_{T_{2,3}}$ in the Bring surface. Laplacian eigenvalues on the trefoil curve govern the resonance frequencies. The mode integers $\ell = 0, 1, 2, \ldots$ label the standing-wave patterns:
 

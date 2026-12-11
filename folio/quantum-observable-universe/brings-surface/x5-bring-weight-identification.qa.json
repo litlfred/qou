@@ -24,6 +24,23 @@
           "id": "local/branch-jargon-sweep",
           "agent_skill": "local/one-voice-audit"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e37cc647f10f",
+          "ts": "9438cbfb7ac1",
+          "lean": "df9c53cd71e5",
+          "lean_statement": "1ceece99f1ae"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vbjg-9iqh-ch1-4-2026-11-28",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-28T22:22:57.359Z",
+        "reviewed_sha": "b60c4dd21aaf636ffd5a8859af8ddc34b7316619",
+        "notes": "Remediated raw labels / formalisation / branch commentary into direct third-person Milnor mathematical prose (qou-9iqh, qou-vbjg Ch1-4)."
       }
     ],
     "bib-cite-resolves": [
@@ -537,6 +554,25 @@
         },
         "reviewed_at": "2026-08-09T13:00:24.315Z",
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c"
+      },
+      {
+        "field_hash": {
+          "md": "c87f96c29fd7",
+          "ts": "14cf73cf9ad0",
+          "lean": "df9c53cd71e5",
+          "lean_statement": "1ceece99f1ae"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bring-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:36:11.587Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "vacuous: bring_weight_match proves only zeta5^4 = zeta5^-1; eigenvector facts are siblings, and the Z5-equivariant isomorphism of spans (.md:1) is not formalised.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
       }
     ],
     "proof-no-conj-propagation-violation": [
@@ -1174,6 +1210,25 @@
         "reviewed_sha": "845e2f8200142fec69a10571d6695218dce8525e",
         "severity": "major",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: 'We write its' became passive voice; the false one-dimensionality step is still there. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: [sidecar review 2026-11-15, issue #8030] Lean `bring_weight_match` proves only ζ₅⁴ = ζ₅⁻¹; no coordinate ring, no isotypic component, no map. (Ref namespace `QOU.HyperellipticQuintic`, file namespace `QOU.X5BringWeight`.) S↔P: the step \"x and w₁ span their weight-(−1) eigenspaces (one-dimensional in each coordinate ring)\" is **false**: y is φ₅-invariant, so x·y, x·y², x⁶, … are all weight-(−1); the isotypic component is infinite-dimensional and x ↦ w₁ alone does not define an isomorphism of it. The eigenvalue computation itself (ζ₅⁻¹ under σ·f = f∘σ⁻¹) is right. \"Regular functions\" needs an affine model (the projective curve has only constants)"
+      },
+      {
+        "field_hash": {
+          "md": "c87f96c29fd7",
+          "ts": "14cf73cf9ad0",
+          "lean": "df9c53cd71e5",
+          "lean_statement": "1ceece99f1ae"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bring-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:36:11.566Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "vacuous: bring_weight_match proves only zeta5^4 = zeta5^-1; eigenvector facts are siblings, and the Z5-equivariant isomorphism of spans (.md:1) is not formalised.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -2156,6 +2211,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-21T07:39:25.917Z",
+  "updated_at": "2026-12-07T23:36:11.587Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

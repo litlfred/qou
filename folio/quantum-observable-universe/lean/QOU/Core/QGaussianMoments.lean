@@ -35,9 +35,9 @@ namespace QOU.Core.QGaussianMoments
 open Polynomial
 
 /-- The `q`-integer `[n]_q = 1 + q + ⋯ + q^(n-1)` in `ℤ[q]`. -/
-noncomputable def qInt : ℕ → ℤ[X]
+noncomputable def qIntGeo : ℕ → ℤ[X]
   | 0 => 0
-  | n + 1 => qInt n + X ^ n
+  | n + 1 => qIntGeo n + X ^ n
 
 /-- Weighted Dyck paths: `dyck n h` is the total weight of paths with `n`
 steps left, starting at height `h` and ending at height `0`. An up-step has
@@ -46,7 +46,7 @@ noncomputable def dyck : ℕ → ℕ → ℤ[X]
   | 0, 0 => 1
   | 0, _ + 1 => 0
   | n + 1, 0 => dyck n 1
-  | n + 1, h + 1 => dyck n (h + 2) + qInt (h + 1) * dyck n h
+  | n + 1, h + 1 => dyck n (h + 2) + qIntGeo (h + 1) * dyck n h
 
 /-- The `n`-th q-Gaussian moment, an element of `ℤ[q]`. -/
 noncomputable def qGaussMoment (n : ℕ) : ℤ[X] := dyck n 0
@@ -68,23 +68,23 @@ theorem dyck_parity : ∀ n h : ℕ, (n + h) % 2 = 1 → dyck n h = 0
 theorem qGaussMoment_odd (k : ℕ) : qGaussMoment (2 * k + 1) = 0 :=
   dyck_parity _ _ (by omega)
 
-theorem qInt_one : qInt 1 = 1 := by simp [qInt]
-theorem qInt_two : qInt 2 = 1 + X := by simp [qInt]
-theorem qInt_three : qInt 3 = 1 + X + X ^ 2 := by simp [qInt]
+theorem qInt_one : qIntGeo 1 = 1 := by simp [qIntGeo]
+theorem qInt_two : qIntGeo 2 = 1 + X := by simp [qIntGeo]
+theorem qInt_three : qIntGeo 3 = 1 + X + X ^ 2 := by simp [qIntGeo]
 
 theorem qGaussMoment_zero : qGaussMoment 0 = 1 := rfl
 
 theorem qGaussMoment_two : qGaussMoment 2 = 1 := by
-  simp [qGaussMoment, dyck, qInt]
+  simp [qGaussMoment, dyck, qIntGeo]
 
 /-- `m₄ = 2 + q`: two non-crossing pairings and one crossing pairing. -/
 theorem qGaussMoment_four : qGaussMoment 4 = 2 + X := by
-  simp [qGaussMoment, dyck, qInt]; ring
+  simp [qGaussMoment, dyck, qIntGeo]; ring
 
 /-- `m₆ = 5 + 6q + 3q² + q³`: the crossing distribution of the 15 pairings
 of six points. -/
 theorem qGaussMoment_six : qGaussMoment 6 = 5 + 6 * X + 3 * X ^ 2 + X ^ 3 := by
-  simp [qGaussMoment, dyck, qInt]; ring
+  simp [qGaussMoment, dyck, qIntGeo]; ring
 
 /-- Free case `q = 0`: `m₄ = 2 = C₂`, the non-crossing pairings only. -/
 theorem qGaussMoment_four_eval_zero : (qGaussMoment 4).eval 0 = 2 := by

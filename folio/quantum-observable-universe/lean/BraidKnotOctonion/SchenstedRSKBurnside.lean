@@ -49,7 +49,7 @@ theorem card_pairs_eq_sum (n : ℕ) :
       (fun μ : YoungDiagram => μ.cells.card = n)),
     Nat.card_congr (Equiv.sigmaCongrLeft' (partitionShapeEquiv n).symm), Nat.card_sigma]
   refine Finset.sum_congr rfl (fun p _ => ?_)
-  rw [Nat.card_prod, dimSYT, numStandardYoungTableaux, sq, Equiv.symm_symm, partitionShapeEquiv_apply]
+  rw [Nat.card_prod, dimSYT, numStandardYoungTableaux_eq_natCard, sq, Equiv.symm_symm, partitionShapeEquiv_apply]
 
 /-- **Identity-I axiom (i), for every `n`** — `∑_{λ ⊢ n} (#SYT λ)² = n!`, proved from the
 Robinson–Schensted correspondence. -/

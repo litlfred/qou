@@ -1,0 +1,42 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "huke2008",
+  "type": "article-journal",
+  "title": "Enhancement of the Deuteron-Fusion Reactions in Metals and its Experimental Implications",
+  "author": [
+    {
+      "family": "Huke",
+      "given": "A."
+    },
+    {
+      "family": "Czerski",
+      "given": "K."
+    },
+    {
+      "family": "Heide",
+      "given": "P."
+    },
+    {
+      "family": "Ruprecht",
+      "given": "G."
+    },
+    {
+      "family": "Targosz",
+      "given": "N."
+    },
+    {
+      "family": "Zebrowski",
+      "given": "W."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2008
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/0805.4538",
+  "note": "arXiv:0805.4538. UNVERIFIED: authors, title and year taken from a cached arXiv abstract page; journal/volume/DOI inferred from DOI (Phys. Rev. C 78, 015803). Cited in qou audits but absent from the bibliography (inventory docs/audits/2026-12-05-literature-inventory.md). ACCESS (checked 2026-12-05, issue qou#12166): arXiv abstract page reached via cached copy, licence not stated there. Light ingest (owner 2026-12-04): citation only, no full text in public qou.",
+  "DOI": "10.1103/PhysRevC.78.015803"
+}

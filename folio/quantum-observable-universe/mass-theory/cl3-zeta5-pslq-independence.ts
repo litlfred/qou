@@ -3,9 +3,9 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:cl3-zeta5-pslq-independence",
   title:
-    "PSLQ certifies Cl$_3$(2$\\pi$/5) $-$ Cl$_3$(4$\\pi$/5) is independent of standard depth-3 periods up to coefficient norm 10$^8$",
+    "Cl$_3$(2$\\pi$/5) $-$ Cl$_3$(4$\\pi$/5) $= \\tfrac{\\sqrt5}{2}\\,L(3,\\chi_5)$, with PSLQ evidence of independence from standard depth-3 periods",
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.Cl3Zeta5PslqIndependence.cl3_diff_eq_sqrt5_L3_chi5",
+    ref: "qou:QOU.BraidKnot.Cl3Zeta5PslqIndependence.cl3_diff_eq_sqrt5_L3_chi5",
     validation: "not_checked",
   },
   computation: {
@@ -19,6 +19,7 @@ export default proposition({
   // not cited in the statement or proof. A remark carries no premise; the edge only put this block
   // downstream of a conjecture.
   uses: [],
+  proofs: ["prf:cl3-zeta5-pslq-independence"],
   cites: ["bloch2000", "zagier1986", "zhao2010-standard-relations"],
   tags: [
     "pslq",

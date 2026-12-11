@@ -1,0 +1,38 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "barrett-westbury1996",
+  "library": {
+    "docId": "s0002-9947-96-01660-1",
+    "dir": "library/s0002-9947-96-01660-1",
+    "pdf": "library/s0002-9947-96-01660-1/S0002-9947-96-01660-1.pdf",
+    "stage": "candidates",
+    "pages": 26,
+    "sections": 26
+  },
+  "type": "article-journal",
+  "title": "Invariants of piecewise-linear 3-manifolds",
+  "author": [
+    {
+      "family": "Barrett",
+      "given": "John W."
+    },
+    {
+      "family": "Westbury",
+      "given": "Bruce W."
+    }
+  ],
+  "container-title": "Transactions of the American Mathematical Society",
+  "volume": "348",
+  "issue": "10",
+  "page": "3997-4022",
+  "issued": {
+    "date-parts": [
+      [
+        1996
+      ]
+    ]
+  },
+  "DOI": "10.1090/S0002-9947-96-01660-1",
+  "URL": "https://doi.org/10.1090/S0002-9947-96-01660-1",
+  "note": "Verified DOI 10.1090/S0002-9947-96-01660-1. Held at library/s0002-9947-96-01660-1/. Rated core in bean qou-xjfp non-arXiv library triage (Barrett–Westbury state-sum 3-manifold invariant over spherical categories)."
+}

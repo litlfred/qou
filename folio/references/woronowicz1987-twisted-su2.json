@@ -1,6 +1,14 @@
 {
   "$schema": "folio-reference/v1",
   "id": "woronowicz1987-twisted-su2",
+  "library": {
+    "docId": "woronowicz1987-twisted-su2",
+    "dir": "library/woronowicz1987-twisted-su2",
+    "pdf": "library/woronowicz1987-twisted-su2/woronowicz1987-twisted-su2.pdf",
+    "stage": "sections",
+    "pages": 66,
+    "sections": 13
+  },
   "type": "article-journal",
   "title": "Twisted SU(2) group. An example of a non-commutative differential calculus",
   "author": [
@@ -21,5 +29,6 @@
   "issue": "1",
   "page": "117-181",
   "DOI": "10.2977/prims/1195176848",
-  "URL": "https://doi.org/10.2977/prims/1195176848"
+  "URL": "https://doi.org/10.2977/prims/1195176848",
+  "note": "Held at library/woronowicz1987-twisted-su2/."
 }

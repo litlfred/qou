@@ -17,7 +17,7 @@ exactly `β_Bor`'s conjugacy class, at any length.
    Burau representation at `t = −1`, `B₃ → SL(2, ℤ)` (`chi21_I`); for `β_Bor` it is 18.
 2. That image is conjugate to a positive word in `R = [[1,1],[0,1]]`, `L = [[1,0],[1,1]]`
    (`PositiveRepresentatives`, proved as `positiveRepresentatives` from
-   `QOU.MathlibExt.SL2Z.exists_conj_posProd`).
+   `SL2Z.exists_conj_posProd`).
 3. **Trace bound** (`ptr_ge`): `r` letters `R` and `l` letters `L` give trace at least
    `2 + r·l`. With one letter of a kind the trace is exactly `2 +` the other count
    (`ptr_oneL`, `ptr_oneR`).
@@ -38,7 +38,7 @@ exactly `β_Bor`'s conjugacy class, at any length.
   is `burauNeg_surjective`.
 * `PositiveRepresentatives`: every element of `SL(2, ℤ)` of trace `> 2` is conjugate to
   a positive `R/L` word. **Proved** (`positiveRepresentatives`, via
-  `QOU.MathlibExt.SL2Z.exists_conj_posProd`, sorry-free, standard axioms).
+  `SL2Z.exists_conj_posProd`, sorry-free, standard axioms).
 
 So `fibre_unconditional` holds with no hypotheses beyond the word's own.
 
@@ -357,29 +357,29 @@ def PositiveRepresentatives : Prop :=
     ∃ u : List Bool, IsConj M (burauNeg (eval (toWord u)))
 
 /-- `burauNeg` of a positive word is the matching `R/L` product of
-`QOU.MathlibExt.SL2Z`. -/
+`SL2Z`. -/
 theorem burauNeg_toWord_eq_posProd (u : List Bool) :
-    burauNeg (eval (toWord u)) = QOU.MathlibExt.SL2Z.posProd u := by
+    burauNeg (eval (toWord u)) = SL2Z.posProd u := by
   induction u with
   | nil => simp [toWord, eval]
   | cons x u ih =>
     cases x
     · simp only [toWord, List.map_cons, Bool.false_eq_true, if_false] at ih ⊢
-      rw [eval_cons, map_mul, ih, QOU.MathlibExt.SL2Z.posProd_cons_false]
+      rw [eval_cons, map_mul, ih, SL2Z.posProd_cons_false]
       congr 1
       simp only [evalLetter, Bool.false_eq_true, if_false, one_ne_zero, map_inv, burauNeg_σ]
       ext i j; fin_cases i <;> fin_cases j <;>
-        simp [burauGen, QOU.MathlibExt.SL2Z.L, Matrix.SpecialLinearGroup.coe_inv,
+        simp [burauGen, SL2Z.L, Matrix.SpecialLinearGroup.coe_inv,
           Matrix.adjugate_fin_two]
     · simp only [toWord, List.map_cons, if_true] at ih ⊢
-      rw [eval_cons, map_mul, ih, QOU.MathlibExt.SL2Z.posProd_cons_true]
+      rw [eval_cons, map_mul, ih, SL2Z.posProd_cons_true]
       congr 1
       simp only [evalLetter, if_true, burauNeg_σ]
-      ext i j; fin_cases i <;> fin_cases j <;> simp [burauGen, QOU.MathlibExt.SL2Z.R]
+      ext i j; fin_cases i <;> fin_cases j <;> simp [burauGen, SL2Z.R]
 
-/-- The classical fact (F2), now proved (`QOU.MathlibExt.SL2Z.exists_conj_posProd`). -/
+/-- The classical fact (F2), now proved (`SL2Z.exists_conj_posProd`). -/
 theorem positiveRepresentatives : PositiveRepresentatives := fun M hM => by
-  obtain ⟨u, hu⟩ := QOU.MathlibExt.SL2Z.exists_conj_posProd M hM
+  obtain ⟨u, hu⟩ := SL2Z.exists_conj_posProd M hM
   exact ⟨u, by rw [burauNeg_toWord_eq_posProd]; exact hu⟩
 
 theorem trace_isConj {M N : Matrix.SpecialLinearGroup (Fin 2) ℤ} (h : IsConj M N) :

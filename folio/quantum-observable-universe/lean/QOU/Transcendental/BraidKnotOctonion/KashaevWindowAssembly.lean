@@ -27,11 +27,18 @@
   -- Ref: [leitner2026] QOU/MathlibExt/GaussianWindowSum.lean
 -/
 import BraidKnotOctonion.KashaevWindowIndex
+import QOU.Transcendental.MathlibExt.GaussianWindowSumReal
 import QOU.Transcendental.BraidKnotOctonion.KashaevWindowSum
+
+/-!
+# KashaevWindowAssembly
+
+Symmetric Gaussian window assembly for the Kashaev saddle sum.
+-/
 
 namespace QOU.Knot.FigureEightVolume
 
-open Real QOU.MathlibExt
+open Real MathlibExt
 
 /-- The window error of `abs_sum_Icc_tilted_sub_le`, named. -/
 noncomputable def gaussWindowErr (a L : ℝ) (W : ℕ) : ℝ :=
@@ -97,7 +104,7 @@ theorem abs_sum_kashaevProd_window_sub_model_le {N k W : ℕ} (hkN : k < N)
         Real.exp (-a * ((k' : ℝ) - (k : ℝ)) ^ 2 + 2 * L * ((k' : ℝ) - (k : ℝ))))
       - Real.exp (L ^ 2 / a) * Real.sqrt (π / a)| ≤ gaussWindowErr a L W := by
     rw [hre]
-    exact abs_sum_Icc_tilted_sub_le ha W
+    exact _root_.MathlibExt.abs_sum_Icc_tilted_sub_le ha W
   have hSnn : (0 : ℝ) ≤ ∑ k' ∈ Finset.Icc (k - W) (k + W),
       Real.exp (-a * ((k' : ℝ) - (k : ℝ)) ^ 2 + 2 * L * ((k' : ℝ) - (k : ℝ))) :=
     Finset.sum_nonneg fun _ _ => (Real.exp_pos _).le

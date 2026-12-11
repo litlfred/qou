@@ -1,0 +1,5 @@
+T1 printed q_h^{1/2} consistent: False | corrected q_h^{-1/2} consistent: True
+T2 z(t_D)==z_D: True | T3 t_D == -q^3: True
+T4 y(1,1,1)=0: True
+   sum f y(n=3) = 1  y(3)=0.505404226504 y(2,1)=0.247297886748
+T5 q^-1/c(t_D) == z_D-(q-1/q): True | printed q/c: False

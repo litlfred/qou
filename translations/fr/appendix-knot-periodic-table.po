@@ -1,0 +1,32 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/appendix-knot-periodic-table/appendix-knot-periodic-table.ts
+msgctxt "title"
+msgid "Master Braid-Operator, Particle, Nuclear, and Molecular Reference Atlas"
+msgstr "Atlas de référence principal des opérateurs de tresses, des particules, des noyaux et des molécules"
+
+#: folio/quantum-observable-universe/appendix-knot-periodic-table/appendix-knot-periodic-table.ts
+msgctxt "title"
+msgid "Pre-Archimedean braid and Hecke operator dictionary"
+msgstr "Dictionnaire préarchimédien des opérateurs de tresses et de Hecke"
+
+#: folio/quantum-observable-universe/appendix-knot-periodic-table/appendix-knot-periodic-table.ts
+msgctxt "title"
+msgid "Calibration protocol, Fréchet--Jacobian error propagation, and Master Tables A.1--A.5"
+msgstr "Protocole d'étalonnage, propagation des erreurs par le jacobien de Fréchet et tableaux maîtres A.1–A.5"
+
+#: folio/quantum-observable-universe/appendix-knot-periodic-table/appendix-knot-periodic-table.ts
+msgctxt "title"
+msgid "Nuclide registry ($Z = 0\\ldots 118$) and light-atom knot diagrams"
+msgstr "Registre des nucléides ($Z = 0\\ldots 118$) et diagrammes de nœuds des atomes légers"
+
+#: folio/quantum-observable-universe/appendix-knot-periodic-table/appendix-knot-periodic-table.ts
+msgctxt "title"
+msgid "Knot-centric periodic table and interactive visualisations"
+msgstr "Tableau périodique centré sur les nœuds et visualisations interactives"

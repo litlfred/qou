@@ -1,0 +1,47 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
+msgctxt "title"
+msgid "Foundations"
+msgstr "Основания"
+
+#: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
+msgctxt "title"
+msgid "Quantum Universes"
+msgstr "Квантовые вселенные"
+
+#: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
+msgctxt "title"
+msgid "Introduction"
+msgstr "Введение"
+
+#: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
+msgctxt "title"
+msgid "Preliminary: rigid monoidal categories"
+msgstr "Предварительные сведения: жёсткие моноидальные категории"
+
+#: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
+msgctxt "title"
+msgid "The Quantum Universe"
+msgstr "Квантовая вселенная"
+
+#: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
+msgctxt "title"
+msgid "Uniqueness and the $\\mathrm{SU}(2)$ realisation"
+msgstr "Единственность и реализация $\\mathrm{SU}(2)$"
+
+#: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
+msgctxt "title"
+msgid "Consequences of the QU axioms"
+msgstr "Следствия аксиом QU"
+
+#: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
+msgctxt "title"
+msgid "Structures on a Quantum Universe"
+msgstr "Структуры на квантовой вселенной"

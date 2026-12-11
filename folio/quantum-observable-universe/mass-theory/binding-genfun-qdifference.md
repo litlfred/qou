@@ -5,26 +5,30 @@ Suppose $G$ satisfies a fibre-level $q$-difference equation
 
 $$
 G(qx;q) \;=\; R(q,x)\,G(x;q),
-\qquad R(q,x)\in\mathbb{Q}(q)[x,x^{-1}]\ \text{of bounded depth }d .
+\qquad R(q,x)=\sum_{j=0}^{d} r_j(q)\,x^j\in\mathbb{Q}(q)[x]\ \text{of depth }d .
 $$
 
-Then:
+Then the body terms satisfy the **linear $q$-recurrence**
 
-1. **Linear $q$-recurrence.** Writing $R = \sum_j r_j(q)\,x^j$, the body terms
-   satisfy an order-$d$ linear recurrence whose coefficients depend on the
-   position through $q^n$; for polynomial $R$,
-   $(q^n - r_0)\,B_n = \sum_{j=1}^{d} r_j\,B_{n-j}$. Every term is fixed by
-   $R$ and the first $d$ terms, so whatever growth the $B_n$ show is an
-   output of $R$, not a fitted constant. The coefficients are **not**
-   constant in $n$: for $R = 1 - x$ the solution $B_n = 1/(q;q)_n$ gives
-   $1, -1, 1/3, -1/21, 1/315$ at $q = 2$, which satisfies no constant-coefficient
-   recurrence of depth $1$ or $2$.
-2. **Archimedean image.** Under the realisation functor $\tau$ at $q=q_0$,
-   the $q$-difference equation passes to a linear (Dirac-type) differential
-   equation on the realised generating function: the fibre $q$-shift becomes
-   a derivation in the archimedean limit.
+$$
+(q^n - r_0)\,B_n \;=\; \sum_{j=1}^{\min(n,d)} r_j\,B_{n-j}, \qquad n \ge 0,
+$$
 
-The implications (1)--(2) are the standard passage from a $q$-holonomic
+whose coefficients depend on the position through $q^n$; conversely, the
+recurrence for all $n$ implies the $q$-difference equation. Every term $B_n$ with $q^n \neq r_0$ is fixed by
+$R$ and the earlier terms, so whatever growth the $B_n$ show is an output of $R$,
+not a fitted constant.
+
+The coefficients are not constant in $n$: for $R = 1 - x$ the solution
+$B_n = 1/(q;q)_n$ gives $1, -1, 1/3, -1/21, 1/315$ at $q = 2$, which satisfies no
+constant-coefficient recurrence of depth $1$ or $2$. If moreover $R$ depends
+smoothly on $q$ near $q = 1$ with $R(q,x) = 1 + (q-1)\,\rho(x) + O((q-1)^2)$, then
+in the **confluent limit** $q \to 1$ the $q$-difference equation passes to the
+linear (Dirac-type) differential equation $x\,\partial_x G = \rho(x)\,G$: the fibre
+$q$-shift becomes the derivation $x\,\partial_x$. At a fixed $q_0 \neq 1$ the
+realised relation remains a $q_0$-difference equation.
+
+The recurrence and its confluent limit are the standard passage from a $q$-holonomic
 generating function to a $q$-recursive coefficient sequence (coefficients
 polynomial in $q^n$) and its
 confluent (differential) limit; they hold for *any* such $R$. What is
@@ -65,7 +69,7 @@ the binding series.
 > depth $d$; the depth never enters the argument, only the degrees do.
 > This exclusion is proved.
 >
-> **Scope (b), structural exclusion, invariant cited.** The parity is the
+> **Structural exclusion via Newton slopes.** The parity is the
 > Newton-slope invariant: $L_{\mathcal{K}}$ is pure isoclinic of slope
 > $\tfrac12$ at infinity, every rank-1 $q$-difference module has *integer*
 > slope, and Newton slopes are additive on sub- and quotient modules.
@@ -74,7 +78,7 @@ the binding series.
 > non-integral slope $d/r$, $\gcd(d,r)=1$, and rank $r$ is $E(r,d,b)$ in
 > Bugeaud's notation \cite{bugeaud2011}, and it is irreducible.
 >
-> **What survives.** Implications (1)--(2) are unaffected and the depth-$2$
+> **What survives.** The recurrence and its confluent limit are unaffected and the depth-$2$
 > prediction stands — but *depth $2$ means rank $2$*: the kernel is a $2\times2$
 > matrix $A(q,x)$ acting on $(G, \sigma G)$, whose $\tau$-image is a first-order
 > two-component system, which is what "Dirac-type" already asks for. Restated

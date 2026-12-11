@@ -1,0 +1,49 @@
+arXiv:math/0401152v2 [math.DG] 15 Jan 2004
+
+Classification des variétés approximativement kähleriennes
+homogènes
+
+Jean-Baptiste Butruillef
+Centre de Mathématiques, École Polytechnique, UMR 7640 du CNRS, 91128 Palaiseau
+e-mail : jbbutruille@math.polytechnique.fr
+
+Résumé — On démontre la conjecture de Gray et Wolf que les seules variétés strictement approx-
+imativement kähleriennes homogènes sont les espaces 3-symmétriques. Pour cela on les classifie en
+dimension 6 puis la démonstration pour les dimensions supérieures provient d’un théorème de Nagy,
+s’appuyant sur des résulats précédents de Cleyton et Swann. Les espaces homogènes de dimension 6,
+S° x 53,56, CP(3) et l’espace des drapeaux F(1,2) portent une unique structure approximativement
+kählerienne invariante à homotétie près. Pour le premier, cela résulte de la résolution d’une équation
+différentielle donnée par Reyes Carriôn. Pour les deux derniers, il s’agit de leur structure presque her-
+mitienne d’espace de twisteurs sur une variété de dimension 4. Enfin, les structures approximativement
+
+kähleriennes sur la spère de dimension 6 correspondent à des 3-formes constantes sur R?.
+
+1. INTRODUCTION
+
+Une variété approximativement kählerienne (ou Nearly Kähler, en anglais : doréna-
+vant on note NK) est une variété presque hermitienne telle que la derivée covariante
+pour la connexion de Levi-Civité de la forme de Kahler w est antisymétrique.
+
+Les variétés strictement approximativement kähleriennes (SNK) — c’est à dire qui ne
+sont pas simplement kähleriennes — en dimension 6 sont particulières à plusieurs titres.
+Notamment elles admettent un spineur de Killing (voir [9]) et sont d’Einstein ((Z).
+Depuis les travaux de Nagy dans [13] on sait que de leur classification dépend beaucoup
+celle des variétés NK en toute dimension.
+
+Une voie privilégiée de construction des variétés NK est celle des espaces 3-symétriques.
+A. Gray a montré en 1972 que tout espace homogène 3-symétrique naturellement ré-
+ductif est muni canoniquement d'une structure NK (voir [8]). Auparavant A. Gray et
+J.A. Wolf avaient conjecturé en 1968 dans que tout espace homogéne SNK est
+3-symétrique. Retournant a l’intérêt manifesté dans les années 70 pour ces variétés,
+P.A. Nagy ([14]) a décomposé les variétés SNK de dimension quelconque en produits
+riemanniens d’espaces de twisteurs au-dessus de variétés Kähler-quaternioniques, d’es-
+paces homogènes et de variétés SNK de dimension 6. Si la variété est de plus homogène,
+il ne reste que des espaces homogènes, de divers types mais tous 3-symétriques et des
+variétés SNK homogènes de dimension 6 de telle sorte qu’il suffit pour que la conjecture
+soit vraie qu’elle le soit en dimension 6.
+
+Dans cet article on prouve la conjecture en classifiant totalement les variétés SNK
+homogénes simplement connexes de dimension 6.
+
+Theoréme 1.1. Tous les espaces homogènes strictement NK de dimension 6 sont des
+espaces 3-symétriques munis de leur structure presque complexe canonique.

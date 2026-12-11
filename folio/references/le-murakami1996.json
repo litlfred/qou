@@ -1,0 +1,37 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "le-murakami1996",
+  "library": {
+    "docId": "le-murakami-1996-universal-vassiliev-kontsevich",
+    "dir": "library/le-murakami-1996-universal-vassiliev-kontsevich",
+    "pdf": "library/le-murakami-1996-universal-vassiliev-kontsevich/le-murakami-1996-universal-vassiliev-kontsevich.pdf",
+    "stage": "candidates",
+    "pages": 25,
+    "sections": 8
+  },
+  "type": "article-journal",
+  "title": "The universal Vassiliev–Kontsevich invariant for framed oriented links",
+  "author": [
+    {
+      "family": "Le",
+      "given": "Thang T. Q."
+    },
+    {
+      "family": "Murakami",
+      "given": "Jun"
+    }
+  ],
+  "container-title": "Compositio Mathematica",
+  "volume": "102",
+  "issue": "1",
+  "page": "41-64",
+  "issued": {
+    "date-parts": [
+      [
+        1996
+      ]
+    ]
+  },
+  "URL": "https://www.numdam.org/item/CM_1996__102_1_41_0.pdf",
+  "note": "PDF library/le-murakami-1996-universal-vassiliev-kontsevich/ — NUMDAM open-access PDF (also preprint arXiv:hep-th/9401016). Extension of the Kontsevich iterated-integral invariant to framed oriented tangles and links via KZ associators and elementary braiding exponentials (Pillar 2, bean qou-oaex)."
+}

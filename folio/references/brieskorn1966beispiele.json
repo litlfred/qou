@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "brieskorn1966beispiele",
+  "type": "article-journal",
+  "title": "Beispiele zur Differentialtopologie von Singularitaeten",
+  "author": [
+    {
+      "family": "Brieskorn",
+      "given": "Egbert"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1966
+      ]
+    ]
+  },
+  "container-title": "Invent. Math. 2, 1-14",
+  "note": "Scan; Brieskorn manifolds. Details UNVERIFIED. Distinct from brieskorn1970 (different paper). ACCESS: PDF held by owner, light-ingested 2026-12-06 (bib entry only; no PDF in public qou)."
+}

@@ -1,0 +1,10 @@
+import { proposition } from "../../schema/builders";
+
+export default proposition({
+  label: "prop:spl1-to-fg1",
+  title: "Proposition 6.3.2 (Morphisms of SPL1 integrate)",
+  proofs: ["prf:spl1-to-fg1"],
+  tags: ["morphisms", "functor"],
+  uses: ["def:spl1", "def:fg1", "prop:integration", "lem:commutator-lemma"],
+  cites: ["leitner2005"],
+});

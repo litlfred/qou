@@ -31,5 +31,440 @@
     ]
   },
   "URL": "https://arxiv.org/abs/math/0409565",
-  "note": "Corrected 2026-06-23 (doth, author-confirmed arXiv id): title was a fabricated 'On the morphisms of non-commutative formal groups' — the actual paper at arXiv:math/0409565v2 is 'Unital Gröbner Bases over Arbitrary Commutative Ground Rings' (verified vs local library/arxiv-math-0409565v2/0409565v2.pdf + bib-qa-verifications.json; matches the unital-groebner-bases folio paper). Given-name corrected Jan Pawłowski → Robert Pawloski. This is the Gröbner paper; PDF-verified to contain NO inner products / intertwiners — The agent-fabricated separate pawlowski-leitner-rep entry (a 2026-05-19 wrong-work-split) is DEPRECATED per author 2026-06-24: there is ONE Pawloski-Leitner paper (this one), and its inner-product / intertwiner citation sites (pawlowski-leitner-inner-product.lean, RepresentationTheory.lean) were rewired to this key; inline .lean titles corrected. See docs/audits/2026-06-23-bibliography-doi-verification-doth.md §B."
+  "note": "Corrected 2026-06-23 (doth, author-confirmed arXiv id): title was a fabricated 'On the morphisms of non-commutative formal groups' — the actual paper at arXiv:math/0409565v2 is 'Unital Gröbner Bases over Arbitrary Commutative Ground Rings' (verified vs local library/arxiv-math-0409565v2/0409565v2.pdf + bib-qa-verifications.json; matches the unital-groebner-bases folio paper). Given-name corrected Jan Pawłowski → Robert Pawloski. This is the Gröbner paper; PDF-verified to contain NO inner products / intertwiners — The agent-fabricated separate pawlowski-leitner-rep entry (a 2026-05-19 wrong-work-split) is DEPRECATED per author 2026-06-24: there is ONE Pawloski-Leitner paper (this one), and its inner-product / intertwiner citation sites (pawlowski-leitner-inner-product.lean, RepresentationTheory.lean) were rewired to this key; inline .lean titles corrected. See docs/audits/2026-06-23-bibliography-doi-verification-doth.md §B. ERRATA (25 recorded, 4 settled by the author's delegated ruling of 2026-11-29): each deviation of qou from the printed text, with its nature and reason, is listed in folio/unital-groebner-bases and in the errata field of this entry.",
+  "errata": [
+    {
+      "id": "ugb-example-pbw",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Example 1.2",
+        "block": "ex:ugb-pbw-motivation",
+        "sourceFile": "folio/unital-groebner-bases/introduction/ugb-example-pbw.md"
+      },
+      "nature": "typographical",
+      "status": "corrected",
+      "description": "The source writes \"lie algebra\", \"lie bracket\" and \"Poincare-Birkhoff-Witt(PBW)\"; capitalisation, accent and spacing are corrected. It writes the basis as $k<x_i \\mid i \\in I>$, with less-than and greater-than signs; angle brackets are used here.",
+      "usedIn": [
+        "folio/unital-groebner-bases/introduction/ugb-example-pbw.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "ugb-main-theorem-statement-a",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Theorem 2",
+        "block": "thm:ugb-main",
+        "sourceFile": "folio/unital-groebner-bases/introduction/ugb-main-theorem-statement.md"
+      },
+      "nature": "typographical",
+      "status": "corrected",
+      "description": "The source has \"a $k$-module isomorphism\" in (1); no $k$ is in scope and the isomorphism is one of free $R$-modules, so $R$ is written.",
+      "usedIn": [
+        "folio/unital-groebner-bases/introduction/ugb-main-theorem-statement.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "ugb-main-theorem-statement-b",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Theorem 2",
+        "block": "thm:ugb-main",
+        "sourceFile": "folio/unital-groebner-bases/introduction/ugb-main-theorem-statement.md"
+      },
+      "nature": "mathematical",
+      "status": "settled",
+      "description": "\"Let $R$ be a commutative algebra with unity\" is kept as printed; the standing hypothesis of §2 reads \"$R$ is a commutative ring with unity\". **Settled 2026-11-29 (delegated by the author):** Read as \"commutative ring with unity\", the standing hypothesis of §2.",
+      "usedIn": [
+        "folio/unital-groebner-bases/introduction/ugb-main-theorem-statement.md"
+      ],
+      "reportedToAuthors": true
+    },
+    {
+      "id": "ugb-remark-left-ideals",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Remark (left ideals, quasi-zeros, and the PBW corollary)",
+        "block": "rem:ugb-left-ideals-and-pbw",
+        "sourceFile": "folio/unital-groebner-bases/introduction/ugb-remark-left-ideals.md"
+      },
+      "nature": "typographical",
+      "status": "corrected",
+      "description": "The source writes \"lie algebras\"; capitalised.",
+      "usedIn": [
+        "folio/unital-groebner-bases/introduction/ugb-remark-left-ideals.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "buchberger-proof-a",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Proof of Theorem 8",
+        "block": "prf:buchberger",
+        "sourceFile": "folio/unital-groebner-bases/unital-groebner-bases-chapter/buchberger-proof.md"
+      },
+      "nature": "typographical",
+      "status": "corrected",
+      "description": "The source writes the expansion of the right-hand factor as \"$h_i = \\sum_{k' \\in K'} c'_{k'} \\beta'_{k'}$\"; it is $h_i'$.",
+      "usedIn": [
+        "folio/unital-groebner-bases/unital-groebner-bases-chapter/buchberger-proof.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "buchberger-proof-b",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Proof of Theorem 8",
+        "block": "prf:buchberger",
+        "sourceFile": "folio/unital-groebner-bases/unital-groebner-bases-chapter/buchberger-proof.md"
+      },
+      "nature": "typographical",
+      "status": "corrected",
+      "description": "In the second term of $S_{i,j}$ the source writes $\\LM(h_i) \\cdot g_j \\cdot \\LM(h'_j)$; it is $\\LM(h_j)$.",
+      "usedIn": [
+        "folio/unital-groebner-bases/unital-groebner-bases-chapter/buchberger-proof.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "buchberger-proof-c",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Proof of Theorem 8",
+        "block": "prf:buchberger",
+        "sourceFile": "folio/unital-groebner-bases/unital-groebner-bases-chapter/buchberger-proof.md"
+      },
+      "nature": "typographical",
+      "status": "corrected",
+      "description": "The source repeats \"the the\" before \"$S$-polynomials\"; one is written.",
+      "usedIn": [
+        "folio/unital-groebner-bases/unital-groebner-bases-chapter/buchberger-proof.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "buchberger-proof-d",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Proof of Theorem 8",
+        "block": "prf:buchberger",
+        "sourceFile": "folio/unital-groebner-bases/unital-groebner-bases-chapter/buchberger-proof.md"
+      },
+      "nature": "typographical",
+      "status": "corrected",
+      "description": "As in the source, $g_i$ abbreviates $g_{\\gamma_i}$.",
+      "usedIn": [
+        "folio/unital-groebner-bases/unital-groebner-bases-chapter/buchberger-proof.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "divisibility",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Definition 3.6 (divisibility)",
+        "block": "def:divisibility",
+        "sourceFile": "folio/unital-groebner-bases/unital-groebner-bases-chapter/divisibility.md"
+      },
+      "nature": "typographical",
+      "status": "corrected",
+      "description": "The source writes \"$(B,<)$\" here for $(\\mathcal{B},<)$.",
+      "usedIn": [
+        "folio/unital-groebner-bases/unital-groebner-bases-chapter/divisibility.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "division-algorithm",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Division algorithm",
+        "block": "def:division-algorithm",
+        "sourceFile": "folio/unital-groebner-bases/unital-groebner-bases-chapter/division-algorithm.md"
+      },
+      "nature": "typographical",
+      "status": "corrected",
+      "description": "In the test of the **if** and in the assignment to $r_i$ the source writes $\\LT(h) \\mid f$ and $r_i := \\LT(f)$. Inside the loop the element being divided is $f_{i-1}$, as in the **else** branch, so $f_{i-1}$ is written.",
+      "usedIn": [
+        "folio/unital-groebner-bases/unital-groebner-bases-chapter/division-algorithm.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "generator-choice-lemma-proof-a",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Proof of Lemma 6",
+        "block": "prf:generator-choice",
+        "sourceFile": "folio/unital-groebner-bases/unital-groebner-bases-chapter/generator-choice-lemma-proof.md"
+      },
+      "nature": "typographical",
+      "status": "corrected",
+      "description": "The source writes $\\{ g_{\\gamma} \\mid \\gamma \\in \\mathcal{G} \\}$; the index set is $\\Gamma$.",
+      "usedIn": [
+        "folio/unital-groebner-bases/unital-groebner-bases-chapter/generator-choice-lemma-proof.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "generator-choice-lemma-proof-b",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Proof of Lemma 6",
+        "block": "prf:generator-choice",
+        "sourceFile": "folio/unital-groebner-bases/unital-groebner-bases-chapter/generator-choice-lemma-proof.md"
+      },
+      "nature": "typographical",
+      "status": "corrected",
+      "description": "In the displayed computation the source writes the right-hand factor of the terms $\\lambda_{k_1} u_{k_1} \\cdot g_{\\gamma_{k_1}} \\cdot u_{k_1}$, $\\lambda_{k_2} u_{k_2} \\cdot g_{\\gamma_{k_2}} \\cdot u_{k_2}$ and $\\lambda_k u_k \\cdot g_{\\gamma_k} \\cdot u_k$ as $u$; it is $v$, as in Equation 1.",
+      "usedIn": [
+        "folio/unital-groebner-bases/unital-groebner-bases-chapter/generator-choice-lemma-proof.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "generator-choice-lemma-proof-c",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Proof of Lemma 6",
+        "block": "prf:generator-choice",
+        "sourceFile": "folio/unital-groebner-bases/unital-groebner-bases-chapter/generator-choice-lemma-proof.md"
+      },
+      "nature": "mathematical",
+      "status": "settled",
+      "description": "The coefficient $\\lambda_{k_1} - \\lambda_{k_2} c_{k_2}/c_{k_1}$ in the last line is kept as printed. With $S$ as defined above, collecting the terms in $u_{k_1} \\cdot g_{\\gamma_{k_1}} \\cdot v_{k_1}$ gives $\\lambda_{k_1} + \\lambda_{k_2} c_{k_2}/c_{k_1}$; the argument that follows does not depend on this coefficient. **Settled 2026-11-29 (delegated by the author):** The coefficient is corrected to $\\lambda_{k_1} + \\lambda_{k_2} c_{k_2}/c_{k_1}$.",
+      "usedIn": [
+        "folio/unital-groebner-bases/unital-groebner-bases-chapter/generator-choice-lemma-proof.md"
+      ],
+      "reportedToAuthors": true
+    },
+    {
+      "id": "groebner-basis-a",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Definition 5.1 (Gröbner basis)",
+        "block": "def:groebner-basis",
+        "sourceFile": "folio/unital-groebner-bases/unital-groebner-bases-chapter/groebner-basis.md"
+      },
+      "nature": "typographical",
+      "status": "corrected",
+      "description": "The source reads \"a (two-sided) ideal in $I$\"; the ideal is in $A$.",
+      "usedIn": [
+        "folio/unital-groebner-bases/unital-groebner-bases-chapter/groebner-basis.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "groebner-basis-b",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Definition 5.1 (Gröbner basis)",
+        "block": "def:groebner-basis",
+        "sourceFile": "folio/unital-groebner-bases/unital-groebner-bases-chapter/groebner-basis.md"
+      },
+      "nature": "typographical",
+      "status": "corrected",
+      "description": "The source's bound reads $\\LM(f)$; no $f$ is in scope and the element represented is $h$, so $\\LM(h)$ is written.",
+      "usedIn": [
+        "folio/unital-groebner-bases/unital-groebner-bases-chapter/groebner-basis.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "leading-term-data",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Definition 3.3 (leading monomial, coefficient and term)",
+        "block": "def:leading-term-data",
+        "sourceFile": "folio/unital-groebner-bases/unital-groebner-bases-chapter/leading-term-data.md"
+      },
+      "nature": "typographical",
+      "status": "corrected",
+      "description": "The source writes the sum as \"$c_1 b_1 + c_2 b_2 \\cdots + c_n b_n$\"; the missing $+$ is written.",
+      "usedIn": [
+        "folio/unital-groebner-bases/unital-groebner-bases-chapter/leading-term-data.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "monomial-ordering",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Definition 3.4 (monomial ordering)",
+        "block": "def:monomial-ordering",
+        "sourceFile": "folio/unital-groebner-bases/unital-groebner-bases-chapter/monomial-ordering.md"
+      },
+      "nature": "typographical",
+      "status": "corrected",
+      "description": "The source reads \"a basis $\\mathcal{B}$ of an algebra $B$\"; the algebra is $A$.",
+      "usedIn": [
+        "folio/unital-groebner-bases/unital-groebner-bases-chapter/monomial-ordering.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "pbw-corollary",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Corollary 9 (PBW)",
+        "block": "cor:pbw",
+        "sourceFile": "folio/unital-groebner-bases/unital-groebner-bases-chapter/pbw-corollary.md"
+      },
+      "nature": "typographical",
+      "status": "corrected",
+      "description": "The source writes \"lie algebra\" and \"lie bracket\"; capitalised.",
+      "usedIn": [
+        "folio/unital-groebner-bases/unital-groebner-bases-chapter/pbw-corollary.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "s-polynomial-decomposition-proof-a",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Proof of Proposition 7",
+        "block": "prf:s-polynomial-decomposition",
+        "sourceFile": "folio/unital-groebner-bases/unital-groebner-bases-chapter/s-polynomial-decomposition-proof.md"
+      },
+      "nature": "typographical",
+      "status": "corrected",
+      "description": "The source writes \"$c_1 a_1 + \\cdots c_{n-1} a_{n-1}$\" and \"$c_1 a_1 + \\cdots c_n a_n$\"; the missing $+$ is written.",
+      "usedIn": [
+        "folio/unital-groebner-bases/unital-groebner-bases-chapter/s-polynomial-decomposition-proof.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "s-polynomial-decomposition-proof-b",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Proof of Proposition 7",
+        "block": "prf:s-polynomial-decomposition",
+        "sourceFile": "folio/unital-groebner-bases/unital-groebner-bases-chapter/s-polynomial-decomposition-proof.md"
+      },
+      "nature": "mathematical",
+      "status": "settled",
+      "description": "The first sentence is kept as printed: it states $\\sum_i c_i = 0$, while the last line of the computation uses $c_1 a_1 + \\cdots + c_n a_n = 0$, the coefficient of $\\alpha$ in $f$. **Settled 2026-11-29 (delegated by the author):** The hypothesis is read as $c_1 a_1 + \\cdots + c_n a_n = 0$, as the proof uses.",
+      "usedIn": [
+        "folio/unital-groebner-bases/unital-groebner-bases-chapter/s-polynomial-decomposition-proof.md"
+      ],
+      "reportedToAuthors": true
+    },
+    {
+      "id": "s-polynomial-a",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Definition 5.3 (S-polynomial)",
+        "block": "def:s-polynomial",
+        "sourceFile": "folio/unital-groebner-bases/unital-groebner-bases-chapter/s-polynomial.md"
+      },
+      "nature": "typographical",
+      "status": "corrected",
+      "description": "The source reads \"constructible about $f$ and $g$\"; the elements are $f$ and $f'$.",
+      "usedIn": [
+        "folio/unital-groebner-bases/unital-groebner-bases-chapter/s-polynomial.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "s-polynomial-b",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Definition 5.3 (S-polynomial)",
+        "block": "def:s-polynomial",
+        "sourceFile": "folio/unital-groebner-bases/unital-groebner-bases-chapter/s-polynomial.md"
+      },
+      "nature": "typographical",
+      "status": "corrected",
+      "description": "The source lists the multipliers as \"$u, u', v', v'$\"; they are $u, u', v, v'$.",
+      "usedIn": [
+        "folio/unital-groebner-bases/unital-groebner-bases-chapter/s-polynomial.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "ugb-main-theorem-proof",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Proof of Theorem 2",
+        "block": "prf:ugb-main",
+        "sourceFile": "folio/unital-groebner-bases/unital-groebner-bases-chapter/ugb-main-theorem-proof.md"
+      },
+      "nature": "typographical",
+      "status": "corrected",
+      "description": "The source writes \"$\\tilde(f) \\in I$\"; it is $\\tilde{f} \\in I$.",
+      "usedIn": [
+        "folio/unital-groebner-bases/unital-groebner-bases-chapter/ugb-main-theorem-proof.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "ugb-standing-hypothesis",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "ugb-standing-hypothesis",
+        "block": "sec:ugb-standing-hypothesis",
+        "sourceFile": "folio/unital-groebner-bases/unital-groebner-bases-chapter/ugb-standing-hypothesis.md"
+      },
+      "nature": "typographical",
+      "status": "corrected",
+      "description": "The source ends this sentence with a comma before Definition 3; a full stop is written.",
+      "usedIn": [
+        "folio/unital-groebner-bases/unital-groebner-bases-chapter/ugb-standing-hypothesis.md"
+      ],
+      "reportedToAuthors": false
+    },
+    {
+      "id": "unital-remark",
+      "found": "2026-11-28",
+      "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
+      "location": {
+        "item": "Remark (the unital conditions; the leading monomial of an S-polynomial)",
+        "block": "rem:ugb-unital-conditions",
+        "sourceFile": "folio/unital-groebner-bases/unital-groebner-bases-chapter/unital-remark.md"
+      },
+      "nature": "mathematical",
+      "status": "settled",
+      "description": "[Definition 5.2](#def:unital) lists two conditions; \"the third condition\" and \"the second condition\" are kept as printed. **Settled 2026-11-29 (delegated by the author):** Read as \"the second condition follows if the first condition holds\": when $\\mathcal{B}$ is closed under multiplication, $\\alpha\\cdot\\LM(g_\\gamma)\\cdot\\beta$ is a basis element and condition 1 gives condition 2.",
+      "usedIn": [
+        "folio/unital-groebner-bases/unital-groebner-bases-chapter/unital-remark.md"
+      ],
+      "reportedToAuthors": true
+    }
+  ],
+  "errataSource": {
+    "rule": "owner ruling 2026-11-28, docs/coordination/owner-rulings.md",
+    "source": "folio/unital-groebner-bases",
+    "generatedBy": "scripts/sync-reference-errata.py",
+    "count": 25,
+    "suspected": 0,
+    "settled": 4
+  }
 }

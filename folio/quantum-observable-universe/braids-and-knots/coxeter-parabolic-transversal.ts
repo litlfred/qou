@@ -2,8 +2,9 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:coxeter-parabolic-transversal",
+  proofs: ["prf:coxeter-parabolic-transversal"],
   lean: {
-    ref: "qou:HeckeTemperleyLieb.CoxeterParabolicTransversal.braid_at_pair",
+    ref: "qou:QOU.Machinery.CoxeterParabolic.coxeter_parabolic_transversal",
     validation: "not_checked",
   },
   title:

@@ -19,5 +19,6 @@
       ]
     ]
   },
-  "note": "PLACEHOLDER: Drinfeld's 1985 Doklady paper introducing the quantum Yang–Baxter / Hopf-algebra framework. Cited in R-matrix work; verify whether the QOU Lean Ref intends the 1985 Doklady note or the 1986 ICM (Berkeley) address 'Quantum Groups'."
+  "URL": "https://zbmath.org/?q=an:0588.17015",
+  "note": "Russian original Dokl. Akad. Nauk SSSR 283(5) (1985), 1060-1064 (zbMATH 0588.17015). Cited-only (not open access): introduces quantized universal enveloping Hopf algebras U_h(g) and universal R-matrices solving the quantum Yang-Baxter equation; for the quasi-Hopf KZ-associator half of the Drinfeld-Kohno theorem see drinfeld1990."
 }

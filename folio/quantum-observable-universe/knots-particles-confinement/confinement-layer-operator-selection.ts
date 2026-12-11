@@ -8,7 +8,7 @@ export default remark({
   interprets: "def:derived-atom",
   uses: [
     "def:derived-atom",
-    "prop:confinement-universality",
+    "rem:confinement-universality",
   ],
   cites: [
     "farkas1902",
@@ -16,7 +16,7 @@ export default remark({
     "dantzig-wolfe1960",
   ],
   lean: {
-    ref: "qou:ToricConicOpt.ConfinementLayerTower.ConfinementLayer",
+    ref: "qou:QOU.MathlibInfra.ConfinementLayerTower.ConfinementLayer",
     validation: "not_checked",
   },
   tags: [

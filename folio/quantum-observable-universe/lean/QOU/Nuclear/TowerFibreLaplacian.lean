@@ -54,12 +54,12 @@ section Generic
 variable {R : Type*} [Field R]
 
 /-- The balanced `q`-integer `[k]_q = (qᵏ - q⁻ᵏ) / (q - q⁻¹)`, for `k : ℤ`. -/
-def qInt (q : R) (k : ℤ) : R := (q ^ k - q⁻¹ ^ k) / (q - q⁻¹)
+def qIntBal (q : R) (k : ℤ) : R := (q ^ k - q⁻¹ ^ k) / (q - q⁻¹)
 
 /-- **Bridge to the canonical `ℤ`-indexed balanced bracket** (`qou-qint`). -/
 theorem qInt_eq_canonical (q : R) (k : ℤ) :
-    qInt q k = QOU.QInteger.qIntBalZ q k := by
-  simp [qInt, QOU.QInteger.qIntBalZ, zpow_neg]
+    qIntBal q k = QOU.QInteger.qIntBalZ q k := by
+  simp [qIntBal, QOU.QInteger.qIntBalZ_def, zpow_neg]
 
 /-- The symmetric `q`-derivative `D_q f (z) = (f(qz) - f(q⁻¹z)) / ((q - q⁻¹) z)`. -/
 def qDeriv (q : R) (f : R → R) (z : R) : R :=
@@ -77,16 +77,16 @@ theorem ne_zero_of_sub_inv_ne_zero {q : R} (hq : q - q⁻¹ ≠ 0) : q ≠ 0 := 
 /-- **The `q`-Euler operator on a monomial**, from the difference quotient:
 `z · D_q(wᵏ)(z) = [k]_q · zᵏ`. -/
 theorem qEuler_zpow (q z : R) (hq : q - q⁻¹ ≠ 0) (hz : z ≠ 0) (k : ℤ) :
-    z * qDeriv q (fun w => w ^ k) z = qInt q k * z ^ k := by
+    z * qDeriv q (fun w => w ^ k) z = qIntBal q k * z ^ k := by
   have hq0 : q ≠ 0 := ne_zero_of_sub_inv_ne_zero hq
-  unfold qDeriv qInt
+  unfold qDeriv qIntBal
   simp only [mul_zpow]
   field_simp
 
 /-- **The fibre `q`-Laplacian on a monomial**: `Δ_q(wᵏ)(z) = -[k]_q² zᵏ`.
 The only parameter in the eigenvalue is `q`. -/
 theorem qLaplacian_zpow (q z : R) (hq : q - q⁻¹ ≠ 0) (hz : z ≠ 0) (k : ℤ) :
-    qLaplacian q (fun w => w ^ k) z = -(qInt q k ^ 2 * z ^ k) := by
+    qLaplacian q (fun w => w ^ k) z = -(qIntBal q k ^ 2 * z ^ k) := by
   have hq0 : q ≠ 0 := ne_zero_of_sub_inv_ne_zero hq
   have hqz : q * z ≠ 0 := mul_ne_zero hq0 hz
   have hqiz : q⁻¹ * z ≠ 0 := mul_ne_zero (inv_ne_zero hq0) hz
@@ -95,7 +95,7 @@ theorem qLaplacian_zpow (q z : R) (hq : q - q⁻¹ ≠ 0) (hz : z ≠ 0) (k : �
   have e1 := qEuler_zpow q (q * z) hq hqz k
   have e2 := qEuler_zpow q (q⁻¹ * z) hq hqiz k
   have hin : qDeriv q (fun w => w * qDeriv q (fun w => w ^ k) w) z
-      = qInt q k * qDeriv q (fun w => w ^ k) z := by
+      = qIntBal q k * qDeriv q (fun w => w ^ k) z := by
     unfold qDeriv at e1 e2 ⊢
     simp only at e1 e2 ⊢
     rw [e1, e2]
@@ -104,8 +104,8 @@ theorem qLaplacian_zpow (q z : R) (hq : q - q⁻¹ ≠ 0) (hz : z ≠ 0) (k : �
   ring
 
 /-- `[1]_q = 1` whenever `q ≠ q⁻¹`. -/
-theorem qInt_one (q : R) (hq : q - q⁻¹ ≠ 0) : qInt q 1 = 1 := by
-  unfold qInt
+theorem qInt_one (q : R) (hq : q - q⁻¹ ≠ 0) : qIntBal q 1 = 1 := by
+  unfold qIntBal
   simp only [zpow_one]
   exact div_self hq
 
@@ -125,7 +125,7 @@ in the module docstring — NOT proved here), its leading-mode ratio is
 `[1]_q² = 1` and the iterated tower factor `(1 - ℏ_q² λ₁)⁻¹` is
 `(1 - ℏ_q²)⁻¹`, the value `qbeta_e0.tower_summed` uses. -/
 theorem towerFactor_fibre {q : ℝ} (hq : q - q⁻¹ ≠ 0) :
-    (1 - QOU.QBeta.hbarQ q ^ 2 * qInt q 1 ^ 2)⁻¹ = (1 - QOU.QBeta.hbarQ q ^ 2)⁻¹ := by
+    (1 - QOU.QBeta.hbarQ q ^ 2 * qIntBal q 1 ^ 2)⁻¹ = (1 - QOU.QBeta.hbarQ q ^ 2)⁻¹ := by
   rw [qInt_one q hq, one_pow, mul_one]
 
 end Archimedean

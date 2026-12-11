@@ -2,11 +2,11 @@ This remark records the derivation behind [LP dual for $CO$: covalent active-set
 
 ## Orthogonal channels, not one chain
 
-A multiple bond is not one braid chain made "tighter" by stacking shared pairs into a common orbital. Each bond is an independent covalent channel — the reduced $4$-strand $[\mathfrak{p}_A,\, e_B,\, e_A,\, \mathfrak{p}_B]$ channel of [$H_2$](#prop:h2-lp-dual-binding) — sitting in its own orthogonal orbital ($\sigma$ head-on, $\pi_x, \pi_y$ lateral). Because distinct orbitals are orthogonal, electrons in different channels share no $e$–$e$ crossing. The channels bind independently and additively. The single $\sigma$ channel binds at ${{ qou.computations.co-bond-order-active-set.data.sigma_channel_eV | precision: 4 }}\;\text{eV}$ (the $H_2$-scale covalent channel).
+A multiple bond is not one braid chain made "tighter" by stacking shared pairs into a common orbital. Each bond is an independent covalent channel — the reduced $4$-strand $[\mathfrak{p}_A,\, e_B,\, e_A,\, \mathfrak{p}_B]$ channel of [$H_2$](#conj:h2-lp-dual-binding) — sitting in its own orthogonal orbital ($\sigma$ head-on, $\pi_x, \pi_y$ lateral). Because distinct orbitals are orthogonal, electrons in different channels share no $e$–$e$ crossing. The channels bind independently and additively. The single $\sigma$ channel binds at ${{ qou.computations.co-bond-order-active-set.data.sigma_channel_eV | precision: 4 }}\;\text{eV}$ (the $H_2$-scale covalent channel).
 
 ## Failure of a single chain
 
-Modelling the shared pairs as one interleaved $(2k{+}2)$-strand chain is computationally refuted. Only the first ($\sigma$) pair binds. The second and third pairs anti-bind because forcing every bonding electron into one orbital accumulates $e$–$e$ repulsion — the braid-model expression of orbital exclusion. The bond-selection LP on that single-chain model has an active set of cardinality $1$, not $3$ ([witness `co-bond-order-active-set`](../../../computations/co-bond-order-active-set.witness.json)). The triple bond requires the orthogonal decomposition. A "decreasing-but-positive marginal in one chain" does not occur.
+Modelling the shared pairs as one interleaved $(2k{+}2)$-strand chain is computationally refuted. Only the first ($\sigma$) pair binds. The second and third pairs anti-bind because forcing every bonding electron into one orbital accumulates $e$–$e$ repulsion — the braid-model expression of orbital exclusion. The bond-selection LP on that single-chain model has an active set of cardinality $1$, not $3$. The triple bond requires the orthogonal decomposition. A "decreasing-but-positive marginal in one chain" does not occur.
 
 ## Bond order is occupied orthogonal channels
 

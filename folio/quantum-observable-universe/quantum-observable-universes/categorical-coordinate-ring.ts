@@ -2,8 +2,11 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:categorical-coordinate-ring",
+  authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration categorical_coordinate_ring_universal proves the universal property of $R[i,q^{\\pm1}]$ (a unique $R$-algebra map to any $S$ with a unit and a square root of $-1$); the factorisation of the chart-transition automorphism group as $\\langle q \\rangle \\rtimes \\langle \\iota \\rangle$ is not formalised." },
+  ],
   lean: {
-    ref: "qou:QOU.Core.QuantumObservableUniverse.CategoricalCoordinateRing",
+    ref: "qou:QOU.QuantumObservableUniverse.categorical_coordinate_ring_universal",
     validation: "not_checked",
   },
   title:

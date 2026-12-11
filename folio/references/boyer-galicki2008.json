@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "boyer-galicki2008",
+  "type": "book",
+  "title": "Sasakian Geometry",
+  "author": [
+    {
+      "family": "Boyer",
+      "given": "Charles P."
+    },
+    {
+      "family": "Galicki",
+      "given": "Krzysztof"
+    }
+  ],
+  "collection-title": "Oxford Mathematical Monographs",
+  "publisher": "Oxford University Press",
+  "publisher-place": "Oxford",
+  "issued": {
+    "date-parts": [
+      [
+        2008
+      ]
+    ]
+  },
+  "ISBN": "978-0-19-856495-9",
+  "DOI": "10.1093/acprof:oso/9780198564959.001.0001",
+  "URL": "https://doi.org/10.1093/acprof:oso/9780198564959.001.0001",
+  "note": "Crossref-verified (DOI 10.1093/acprof:oso/9780198564959.001.0001). Monograph on Sasakian, Sasaki-Einstein, and 3-Sasakian 5- and 7-manifolds."
+}

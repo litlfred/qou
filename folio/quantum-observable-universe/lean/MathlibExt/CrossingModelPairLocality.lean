@@ -11,7 +11,7 @@ consequence of putting them together.
   binding defined the standard way, `B := Σ(isolated self masses) − (assembled mass)`, the self
   energies cancel exactly and `B = −(mutual energy)`, where the mutual energy is the sum of
   `energy c` over the **inter-component** crossings of the assembled diagram.
-* `QOU.Mass.PairwiseCumulantVanishing.b3_eq_zero_of_isPairwise` (bean `qou-bhzt`, #6101) — a
+* `PairwiseCumulantVanishing.b3_eq_zero_of_isPairwise` (bean `qou-bhzt`, #6101) — a
   pairwise-additive binding has identically vanishing connected 3-body cumulant.
 
 The first is a sum over crossings, and **every crossing joins exactly two components**, so that
@@ -83,9 +83,9 @@ Base ring is a generic `CommRing` for everything but the sign corollary, which n
 Beans `qou-brng`, `qou-bhzt`.
 -/
 
-namespace QOU.Mass.CrossingModelPairLocality
+namespace CrossingModelPairLocality
 
-open QOU.Mass.PairwiseCumulantVanishing
+open PairwiseCumulantVanishing
 
 variable {R : Type*} [CommRing R]
 
@@ -225,11 +225,11 @@ theorem pairLocal_of_constant (w : Fin 4 → Fin 4 → R) :
     (CrossingModel.mk w (fun i j _ => w i j) w : CrossingModel R).PairLocal :=
   ⟨fun _ _ _ => rfl, fun _ _ => rfl⟩
 
-end QOU.Mass.CrossingModelPairLocality
+end CrossingModelPairLocality
 
 /-! ### The sign, over an ordered ring -/
 
-namespace QOU.Mass.CrossingModelPairLocality
+namespace CrossingModelPairLocality
 
 variable {R : Type*} [CommRing R] [PartialOrder R] [IsOrderedRing R]
 
@@ -245,4 +245,4 @@ theorem tripleMutual_neg_of_b3_pos {C : CrossingModel R} (hB : C.NoIsolatedPairE
   rw [b3_eq_neg_tripleMutual_of_noIsolatedPairEnergy hB] at hb
   exact neg_pos.mp hb
 
-end QOU.Mass.CrossingModelPairLocality
+end CrossingModelPairLocality

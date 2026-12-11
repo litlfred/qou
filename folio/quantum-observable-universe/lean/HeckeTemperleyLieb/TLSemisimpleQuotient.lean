@@ -41,7 +41,7 @@ in `TemperleyLiebMarkovNondegenerate`.
 No empirical input; everything is over an arbitrary field.
 
 -- Ref: [turaev1994] Quantum invariants of knots and 3-manifolds, ch. XII.
--- Ref: [kirbymelvin1991] https://doi.org/10.1007/BF01239527
+-- Ref: [kirbymelvin1991] Kirby & Melvin, Invent. Math. 105 (1991) 473-545, https://doi.org/10.1007/BF01232277
 -/
 
 namespace QOU.HeckeTemperleyLieb.TLSemisimpleQuotient

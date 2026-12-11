@@ -1,15 +1,10 @@
-Bring's curve has first cohomology
+By [Equivariant polarised Hodge data on 2W and on 2(W ⊗ sgn) form a three-parameter family](#thm:equivariant-hodge-moduli-three-parameters), the :refterm[equivariant polarised Hodge data]{#equivariant-polarised-hodge-datum} on the first real cohomology of Bring's curve form a three-parameter family $\mathbb{R}^{\times} \times \mathbb{H}$: a scale $|\lambda|$ and the two real coordinates of one period $\tau$. If the real structure is fixed as well, $\operatorname{Re}\tau = 0$ and two parameters remain.
 
-$$
-  H^1 = 2W, \qquad \mathrm{rank}\,H^1 = 8, \qquad \dim_{\mathbb{C}} W = 4,
-$$
+It is conjectured that two of the three calibrations are Hodge data of this family:
 
-two copies of the irreducible $4$-dimensional $S_5$ representation $W$ ([A fixed-depth recurrence for the prolonged periods exists (Cayley–Hamilton)](#prop:prolonged-periods-fixed-depth)). It is conjectured that applying the archimedean realisation $\tau$ leaves exactly three real degrees of freedom in its polarised Hodge structure:
+| Hodge datum | calibration |
+|---|---|
+| the scale $|\lambda|$ | CAL-1 $m_e$, the base period ([CAL-1 (m_e) is the n=0 base period of the prolongation tower](#prop:electron-period-base)) |
+| the period $\tau$ | CAL-2 $q_0$, through the $\mathrm{SL}_2$ trace of the prolongation ([Symplectic prolongation (det B = 1) gives a one-parameter recurrence](#prop:sl2-prolongation-recurrence)) |
 
-| cohomological datum | calibration | channel |
-|---|---|---|
-| **scale** of the rank-2 $W$-Hodge plane $= a_D^{(e)}$ | CAL-1 $m_e$ ([CAL-1 (m_e) is the n=0 base period of the prolongation tower](#prop:electron-period-base)) | $h^0$ prefactor |
-| **modulus** of that plane $=$ SL$_2$ trace $\tau = 2\cosh\theta$ | CAL-2 $q_0$ ([Symplectic prolongation (det B = 1) gives a one-parameter recurrence](#prop:sl2-prolongation-recurrence)) | cosh / bar-even |
-| **scale** of the $\mathrm{Vol}(\mathrm{Hopf})=0$ :refterm[meson]{#categorical-meson} sector | CAL-3 $m_\pi$ | orthogonal class |
-
-The rank-2 $W$-Hodge plane carries a scale and a modulus. The meson sector, having no geometric scale derivable from $(m_e, q_0)$ due to its zero hyperbolic volume, contributes an orthogonal scale. The count $2 + 1 = 3$ matches the three calibrations. These form the choice of units forced at the algebraic-to-archimedean wall.
+The third calibration, CAL-3 $m_\pi$, is not a datum of this family. The remaining parameter of the family is $\operatorname{Re}\tau$, and nothing in the first cohomology supplies a separate :refterm[meson]{#categorical-meson} scale. So the count of three calibrations agrees with the count of Hodge parameters, but the two sets of three are not matched term by term.

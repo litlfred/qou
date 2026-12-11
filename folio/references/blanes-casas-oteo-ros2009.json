@@ -38,6 +38,9 @@
   },
   "container-title": "Physics Reports",
   "volume": "470",
+  "issue": "5-6",
   "page": "151-238",
-  "note": "PDF library/phys-rep09/ — The Magnus expansion — the classical counterpart of the non-Abelian Stokes material."
+  "DOI": "10.1016/j.physrep.2008.11.001",
+  "URL": "https://arxiv.org/abs/0810.5488",
+  "note": "PDF library/phys-rep09/ — arXiv:0810.5488. Comprehensive review of the Magnus expansion (transfer operator = exp(Ω)), convergence radii, Chen–Strichartz iterated-integral formulas, and non-Abelian Stokes / time-ordered exponential counterparts (Pillar 1, bean qou-oaex)."
 }

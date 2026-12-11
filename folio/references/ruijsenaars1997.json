@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ruijsenaars1997",
+  "type": "article-journal",
+  "title": "First order analytic difference equations and integrable quantum systems",
+  "author": [
+    {
+      "family": "Ruijsenaars",
+      "given": "S. N. M."
+    }
+  ],
+  "container-title": "Journal of Mathematical Physics",
+  "volume": "38",
+  "issue": "2",
+  "page": "1069-1146",
+  "issued": {
+    "date-parts": [
+      [
+        1997
+      ]
+    ]
+  },
+  "DOI": "10.1063/1.531809",
+  "URL": "https://doi.org/10.1063/1.531809",
+  "note": "Registered 2026-11-28 (bean qou-qyms), Crossref-verified DOI 10.1063/1.531809. Section II.A (Theorem II.1) establishes existence and uniqueness (up to periodic multipliers, eliminated by strip analyticity and asymptotic growth bounds) of minimal meromorphic solutions of first-order analytic difference equations; Section III.A constructs the hyperbolic gamma function G(a_+, a_-; z) (equivalent up to exponential-quadratic prefactor to Faddeev's non-compact quantum dilogarithm Φ_b) and characterizes it uniquely via the dual ia_±-shift equations and strip asymptotics."
+}

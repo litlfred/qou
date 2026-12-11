@@ -1,0 +1,29 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "arxiv-1211.7094v2",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "49c79a7359d7a6b8991aaaf7dbf5aa1841f50336ee14eddc842bb03cc807ea45",
+  "file": "1211.7094v2.pdf"
+ },
+ "provenance": {
+  "title": "Solid-state electronic spin coherence time approaching one second",
+  "authors": "N. Bar-Gill,1, 2 L. M. Pham,3 A. Jarmola,4 D. Budker,4, 5 and R. L. Walsworth1, 2",
+  "arxiv": {
+   "id": "1211.7094",
+   "version": "2",
+   "primary_class": "quant-ph",
+   "stamp_date": "6 Dec 2012"
+  },
+  "doi": null
+ },
+ "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
+ "summary": {
+  "candidates": 0,
+  "by_kind": {},
+  "formalization_candidates": 0
+ },
+ "candidates": []
+}

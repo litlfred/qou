@@ -7,7 +7,12 @@ export default proposition({
   lean: { ref: "qou:QOU.BraidsAndKnots.ConfinementPhaseStratification",
     validation: "not_checked",
   },
-  uses: ["def:confined-particle", "prop:confinement-sdp"],
+  uses: [
+    "def:confined-particle",
+    "prop:confinement-sdp",
+    "prop:confinement-topological",
+    "def:confinement-category",
+  ],
   tags: [
     "phase",
     "phase-boundary",

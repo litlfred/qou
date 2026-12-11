@@ -90,9 +90,19 @@ def check_ball_reduces(max_a: int = 60) -> "mp.mpf":
     worst = mp.mpf(0)
     for A in range(2, max_a + 1):
         for Z in range(2, A + 1):
-            mine = em.em_energy_mev(Z, A, em.r_rms_cal3_conditional(A), f=em.F_UNIFORM_BALL)
-            old = coulomb_energy_mev(Z, A)
+            mine = em.em_energy_mev(Z, A, em.r_rms_cal3_conditional(A), shape="uniform_ball")
+            old = coulomb_energy_mev(Z, A, shape="uniform_ball", cell="one")
             worst = max(worst, abs(mine - old) / old)
+    return worst
+
+
+def check_derived_matches_coulomb_energy(max_a: int = 60) -> "mp.mpf":
+    worst = mp.mpf(0)
+    for A in range(2, max_a + 1):
+        for Z in range(2, A + 1):
+            mine = em.em_energy_mev(Z, A, em.r_rms_cal3_conditional(A))
+            canon = coulomb_energy_mev(Z, A, shape="derived", cell="one")
+            worst = max(worst, abs(mine - canon) / canon)
     return worst
 
 
@@ -103,27 +113,34 @@ def mirror_rows():
     rows = []
     for lo, zlo, hi, zhi, A in MIRROR_PAIRS:
         r = em.r_rms_cal3_conditional(A)
-        eps = em.pair_weight_mev(r)
+        eps_der = em.pair_weight_mev(r, A=A, shape="derived")
+        eps_qh = em.pair_weight_mev(r, f=em.F_QHANKEL)
         eps_ball = em.pair_weight_mev(r, f=em.F_UNIFORM_BALL)
-        model = eps * (A - 1) / 2
+        model = eps_qh * (A - 1) / 2
         model_ball = eps_ball * (A - 1) / 2
-        # identity check: E(hi) − E(lo) = ε (A−1)/2
         diff = em.em_energy_mev(zhi, A, r) - em.em_energy_mev(zlo, A, r)
-        assert abs(diff - model) < mp.mpf(10) ** (-(mp.mp.dps - 10))
+        # Since 2026-12-03 "derived" carries the p-shell f(Z) for 5 <= A <= 16, so the
+        # derived split is E(hi) - E(lo) itself; it equals ε_derived (A−1)/2 only where f
+        # does not depend on Z (A <= 4, or A > 16 on the ball). Check that identity there.
+        model_der = diff
+        if A <= 4 or A > 16:
+            assert abs(diff - eps_der * (A - 1) / 2) < mp.mpf(10) ** (-(mp.mp.dps - 10))
         t_lo, t_hi = ame.get((zlo, A)), ame.get((zhi, A))
         dB = (t_lo[0] - t_hi[0]) if (t_lo and t_hi) else None
         row = {
             "pair": f"{lo}/{hi}", "A": A,
             "eps_times_r_MeV_fm": mp.nstr(2 * em.F_QHANKEL * ahc, 15),
             "r_rms_cal3_conditional_fm": mp.nstr(r, 15),
+            "split_model_derived_MeV": mp.nstr(model_der, 15),
             "split_model_qhankel_MeV": mp.nstr(model, 15),
             "split_model_ball_MeV": mp.nstr(model_ball, 15),
         }
         if dB is not None:
-            # comparison only: what length would AME need at this f (diagnostic of the open scale)
-            r_req = 2 * em.F_QHANKEL * ahc * (A - 1) / 2 / dB
+            # comparison only: what length would AME need at canonical derived f(A)
+            r_req = model_der * r / dB   # E_C ∝ 1/r at fixed shape
             row.update({
                 "split_AME_MeV": mp.nstr(dB, 15),
+                "rel_err_derived": mp.nstr(model_der / dB - 1, 10),
                 "rel_err_qhankel": mp.nstr(model / dB - 1, 10),
                 "rel_err_ball": mp.nstr(model_ball / dB - 1, 10),
                 "r_rms_AME_would_need_fm (comparison only)": mp.nstr(r_req, 10),
@@ -138,6 +155,7 @@ def main() -> int:
     n_quark = check_quark()
     n_rank = check_rank_average()
     worst_ball = check_ball_reduces()
+    worst_derived = check_derived_matches_coulomb_energy()
     rows = mirror_rows()
 
     print("EM channel, charge structure (exact):")
@@ -148,23 +166,25 @@ def main() -> int:
     print(f"quark-level split failures (A ≤ 40): {n_quark}")
     print(f"rank-1/2 multiplet-average failures (2T ≤ 20): {n_rank}")
     print(f"uniform-ball special case vs coulomb_energy_mev, worst rel diff: {mp.nstr(worst_ball, 5)}")
+    print(f"canonical derived shape vs coulomb_energy_mev, worst rel diff: {mp.nstr(worst_derived, 5)}")
     print(f"f(q-Hankel)/f(ball) = {mp.nstr(em.F_QHANKEL / em.F_UNIFORM_BALL, 12)}")
     print("\nMirror splits, CONDITIONAL on the CAL-3 length (AME = comparison only):")
-    print("| pair | A | r_rms (fm, cond.) | ε(A−1)/2 q-Hankel | ball | ΔB_AME | err qH | err ball | r needed |")
+    print("| pair | A | r_rms (fm, cond.) | derived | q-Hankel | ball | ΔB_AME | err der | r needed |")
     print("|---|---|---|---|---|---|---|---|---|")
     for r in rows:
         print(f"| {r['pair']} | {r['A']} | {r['r_rms_cal3_conditional_fm'][:7]} | "
-              f"{r['split_model_qhankel_MeV'][:7]} | {r['split_model_ball_MeV'][:7]} | "
-              f"{r.get('split_AME_MeV', 'n/a')[:7]} | {r.get('rel_err_qhankel', 'n/a')[:7]} | "
-              f"{r.get('rel_err_ball', 'n/a')[:7]} | "
+              f"{r['split_model_derived_MeV'][:7]} | {r['split_model_qhankel_MeV'][:7]} | "
+              f"{r['split_model_ball_MeV'][:7]} | {r.get('split_AME_MeV', 'n/a')[:7]} | "
+              f"{r.get('rel_err_derived', 'n/a')[:7]} | "
               f"{r.get('r_rms_AME_would_need_fm (comparison only)', 'n/a')[:6]} |")
 
     w = WitnessBuilder("coulomb-isospin-channel-probe", engine="mpmath")
     w.set_description(
-        "Gap G3 (bean qou-tcl3): the EM channel of binding on the nucleus block. Exact charge "
-        "structure Z(Z-1)/2 = a + b T_z + c T_z^2 with a = A(A-2)/8, b = (A-1)/2, c = 1/2 "
-        "(Lean CoulombIsospinChannel.chargePairs_imme), one EM pair weight eps = 2 f alpha hbar_c "
-        "/ r_rms with f = q-Hankel 0.520011 (PR #9665). r_rms is OPEN; numbers use the CAL-3 "
+        "Gap G3 (beans qou-tcl3, qou-mm2j): the EM channel of binding on the nucleus block. "
+        "Exact charge structure Z(Z-1)/2 = a + b T_z + c T_z^2 with a = A(A-2)/8, b = (A-1)/2, "
+        "c = 1/2 (Lean CoulombIsospinChannel.chargePairs_imme), unified onto the canonical "
+        "coulomb_energy.shape_factor(A, 'derived') (derived 0s q-Hankel 0.520011 for A <= 4, "
+        "derived p-shell f(Z) for 5 <= A <= 16, classical uniform ball (3/5)^{3/2} otherwise). r_rms is OPEN; numbers use the CAL-3 "
         "length (coefficient selected, A^{1/3} assumed) and are CONDITIONAL. AME mirror splits "
         "are comparison only. Scope (a)."
     )
@@ -181,7 +201,10 @@ def main() -> int:
                     source="Lean rank_one_multiplet_sum / rank_two_multiplet_sum, 2T <= 20")
     w.add_assertion("uniform_ball_special_case_matches_coulomb_energy",
                     computed=mp.nstr(worst_ball, 5), expected="0", tolerance="1e-40",
-                    source="em_energy_mev(f=(3/5)^{3/2}, r_rms=sqrt(3/5) R) == coulomb_energy_mev")
+                    source="em_energy_mev(shape='uniform_ball') == coulomb_energy_mev(shape='uniform_ball')")
+    w.add_assertion("canonical_derived_shape_matches_coulomb_energy",
+                    computed=mp.nstr(worst_derived, 5), expected="0", tolerance="1e-40",
+                    source="em_energy_mev(shape='derived') == coulomb_energy_mev(shape='derived') across A=2..60")
     out = w.save()
     print(f"\nwitness → {out}")
     return 0

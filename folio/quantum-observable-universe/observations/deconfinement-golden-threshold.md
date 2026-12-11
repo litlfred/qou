@@ -29,8 +29,6 @@ The physical :refterm[aether]{#aether} has $q = q_0$. Temperature changes the **
 $$
   k_B T_c
    \sim 
-  |\mathfrak{E}_{\mathrm{cross}}(\mathfrak{p})|
-   \sim 
   \tfrac{1}{2}(q + q^{-1}) \cdot n_{\mathrm{link}},
 $$
 

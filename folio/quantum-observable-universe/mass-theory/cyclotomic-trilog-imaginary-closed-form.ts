@@ -28,7 +28,7 @@ export default proposition({
         "`imLi3ZetaPredicted (n : ℝ) = imLi3ZetaPredicted (n : ℝ)` by `rfl`, " +
         "with `2 ≤ n` introduced and discarded — a tautology under " +
         "§\"Strict Lean Discipline\" item 5. The real identification lives in " +
-        "`QOU.Infra.Polylogarithm.TheoremA`. Recorded during base-ring " +
+        "`Polylogarithm.TheoremA`. Recorded during base-ring " +
         "triage, deliberately not patched here.",
     },
   ],
@@ -36,7 +36,7 @@ export default proposition({
   title:
     "Trilogarithm imaginary part at $\\zeta_n$: closed form $(n - 1)(n - 2)\\pi^3 / (3 n^3)$ for every root of unity",
   lean: {
-    ref: "qou:BraidKnotOctonion.CyclotomicTrilogImaginary.imLi3_zeta_hasSum",
+    ref: "qou:QOU.BraidKnot.CyclotomicTrilogImaginary.imLi3_zeta_hasSum",
     validation: "not_checked",
   },
   computation: {

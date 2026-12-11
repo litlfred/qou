@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/rem-quantum-universe-axiom-motivation",
@@ -13,11 +12,25 @@
   ],
   "label": "rem:quantum-universe-axiom-motivation",
   "kind": "remark",
-  "title": "What each axiom buys",
+  "title": "Physical motivation for the quantum-universe axioms",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-universe"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-quantum-universe",
+  "cites": [
+    "references/lawvere1963",
+    "references/toen-vaquie2009",
+    "references/lack2004",
+    "references/pareigis1971",
+    "references/vandaele1998",
+    "references/lyubashenko1995",
+    "references/bartlett-rudolph-spekkens2007",
+    "references/giacomini-castro-ruiz-brukner2019",
+    "references/vanrietvelde-hohn-giroud-castro-ruiz2020",
+    "references/cooper-long1997",
+    "references/bigelow1999",
+    "references/ulbrich1990"
+  ],
   "tags": [
     "quantum-universe",
     "braiding",

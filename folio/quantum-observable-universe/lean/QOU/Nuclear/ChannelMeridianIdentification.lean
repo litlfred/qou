@@ -106,8 +106,8 @@ polynomial is trivial.
 Technically easy (`aesop` discharges it); its weight is in what it says, not in
 its proof.  It is nonetheless falsifiable — without `ht` it is false at
 `N = 5, t = 0`. -/
-theorem color_eq_one_of_re_eq_log {N k : ℕ} {t : ℝ} (ht : t ≠ 0)
-    (hRe : (meridian ((N : ℝ) * t) k).re = t) :
+theorem color_eq_one_of_re_eq_log {N k : ℕ} {P t : ℝ} (ht : t ≠ 0)
+    (hRe : (meridian P ((N : ℝ) * t) k).re = t) :
     N = 1 := by
   rw [meridian_re] at hRe
   have hN : (N : ℝ) = 1 := by
@@ -120,8 +120,8 @@ theorem color_eq_one_of_re_eq_log {N k : ℕ} {t : ℝ} (ht : t ≠ 0)
 /-- Contrapositive, in the form the deformed volume conjecture cares about: at
 any non-degenerate colour `N ≠ 1`, the substrate-matched meridian's real part is
 NOT `ln q₀`, so the T5 hypothesis `hRe` fails outright. -/
-theorem re_ne_log_of_color_ne_one {N k : ℕ} {t : ℝ} (ht : t ≠ 0) (hN : N ≠ 1) :
-    (meridian ((N : ℝ) * t) k).re ≠ t :=
+theorem re_ne_log_of_color_ne_one {N k : ℕ} {P t : ℝ} (ht : t ≠ 0) (hN : N ≠ 1) :
+    (meridian P ((N : ℝ) * t) k).re ≠ t :=
   fun hRe => hN (color_eq_one_of_re_eq_log ht hRe)
 
 /-! ## 3. Under the identification, a boost-dominated anchor has `ϑ = 0` -/

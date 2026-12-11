@@ -2,6 +2,7 @@ import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.Algebra.Polynomial.BigOperators
 import MathlibExt.CauchyBinet
 import BraidKnotOctonion.SYTBetaGapVandermonde
+import HeckeTemperleyLieb.QIntegerCanonical
 
 /-!
 # Exact 4×4 Hankel Determinant Identity for 4-Row SU(4) q-Plancherel Normalization
@@ -42,7 +43,7 @@ set_option autoImplicit false
 namespace QOU.Nuclear.SU4FourRowHankelNormalization
 
 open Matrix Finset Polynomial
-open QOU.MathlibExt.CauchyBinet (Selector minorA minorB det_mul_eq_sum_minors)
+open CauchyBinet (Selector minorA minorB det_mul_eq_sum_minors)
 open QOU.Mathlib.SYTBeta (prodHooksF descFactF betaNum prodHooksF_mul_pair_prod)
 
 /-! ## §1. Four-Row Partitions and the Frobenius Shifted-Part Selector Bijection -/
@@ -231,12 +232,17 @@ noncomputable section
 variable {K : Type*} [Field K]
 
 /-- Balanced quantum integer `[k]_q = (q^k - q^{-k}) / (q - q⁻¹)`. -/
-def qInt (q : K) (k : ℕ) : K :=
+def qIntBal (q : K) (k : ℕ) : K :=
   (q ^ k - (q ^ k)⁻¹) / (q - q⁻¹)
+
+/-- **Bridge to the canonical balanced bracket (`qou-qint`).** -/
+theorem qIntBal_eq_canonical (q : K) (k : ℕ) :
+    qIntBal q k = QOU.QInteger.qIntBal q k := by
+  simp [qIntBal, QOU.QInteger.qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal_eq_div, inv_pow]
 
 /-- Balanced quantum factorial `[m]_q! = [m]_q [m-1]_q ⋯ [1]_q`. -/
 def qFact (q : K) (m : ℕ) : K :=
-  descFactF (qInt q) m
+  descFactF (qIntBal q) m
 
 @[simp]
 theorem qFact_zero (q : K) : qFact q 0 = 1 := rfl
@@ -244,7 +250,7 @@ theorem qFact_zero (q : K) : qFact q 0 = 1 := rfl
 /-- Unnormalized balanced `q`-Plancherel weight `W_λ(q) = [n]_q! / (∏_{□ ∈ λ} [h(□)]_q)²`
 for a 4-row partition `p : FourRowPartition n`. -/
 def w4 (q : K) {n : ℕ} (p : FourRowPartition n) : K :=
-  qFact q n / (prodHooksF (qInt q) p.toList) ^ 2
+  qFact q n / (prodHooksF (qIntBal q) p.toList) ^ 2
 
 /-- The 4-row `SU(4)` `q`-Plancherel normalization (partition function)
 `Z_n^{(4)}(q) = ∑_{p : FourRowPartition n} W_p(q)`. -/
@@ -282,8 +288,8 @@ theorem hankelSeries_coeff_eq_zpow (q : K) (hq0 : q ≠ 0) (m ell : ℕ) :
 
 /-- Difference identity `[b - a]_q = ((q^b)² - (q^a)²) / ((q - q⁻¹) q^a q^b)` for `a ≤ b`. -/
 theorem qInt_sub_eq (q : K) (hq0 : q ≠ 0) {a b : ℕ} (hab : a ≤ b) :
-    qInt q (b - a) = ((q ^ b) ^ 2 - (q ^ a) ^ 2) / ((q - q⁻¹) * (q ^ a * q ^ b)) := by
-  unfold qInt
+    qIntBal q (b - a) = ((q ^ b) ^ 2 - (q ^ a) ^ 2) / ((q - q⁻¹) * (q ^ a * q ^ b)) := by
+  unfold qIntBal
   have hb : b = a + (b - a) := (Nat.add_sub_of_le hab).symm
   conv_rhs => rw [hb]
   rw [pow_add]
@@ -299,12 +305,12 @@ theorem det_hankelFactor_minor (q : K) {N : ℕ} (hq0 : q ≠ 0) (hqh : q - q⁻
     (f : Selector 4 (N + 1)) :
     (Matrix.of fun j r : Fin 4 => hankelFactorEntry q j (f.1 r).val).det =
       ((q - q⁻¹) ^ 6 *
-        (qInt q ((f.1 1).val - (f.1 0).val) *
-         qInt q ((f.1 2).val - (f.1 0).val) *
-         qInt q ((f.1 3).val - (f.1 0).val) *
-         qInt q ((f.1 2).val - (f.1 1).val) *
-         qInt q ((f.1 3).val - (f.1 1).val) *
-         qInt q ((f.1 3).val - (f.1 2).val))) /
+        (qIntBal q ((f.1 1).val - (f.1 0).val) *
+         qIntBal q ((f.1 2).val - (f.1 0).val) *
+         qIntBal q ((f.1 3).val - (f.1 0).val) *
+         qIntBal q ((f.1 2).val - (f.1 1).val) *
+         qIntBal q ((f.1 3).val - (f.1 1).val) *
+         qIntBal q ((f.1 3).val - (f.1 2).val))) /
       (qFact q (f.1 0).val * qFact q (f.1 1).val *
        qFact q (f.1 2).val * qFact q (f.1 3).val) := by
   have h01 : (f.1 0).val ≤ (f.1 1).val := le_of_lt (f.2 (by decide : (0 : Fin 4) < 1))
@@ -372,7 +378,7 @@ theorem w4_eq_minor_sq (q : K) {n : ℕ} (hq0 : q ≠ 0) (hqh : q - q⁻¹ ≠ 0
       (qFact q n / (q - q⁻¹) ^ 12) *
         ((Matrix.of fun j r : Fin 4 =>
             hankelFactorEntry q j (p.toSelector.1 r).val).det) ^ 2 := by
-  have hhook := fourRow_hook_shiftedPart_identity (qInt q) p
+  have hhook := fourRow_hook_shiftedPart_identity (qIntBal q) p
   have hs := p.hsum
   have hf1 : qFact q (p.lam1 + 3) ≠ 0 := hfact _ (by omega)
   have hf2 : qFact q (p.lam2 + 2) ≠ 0 := hfact _ (by omega)
@@ -382,7 +388,7 @@ theorem w4_eq_minor_sq (q : K) {n : ℕ} (hq0 : q ≠ 0) (hqh : q - q⁻¹ ≠ 0
       qFact q (p.lam1 + 3) * qFact q (p.lam2 + 2) *
         qFact q (p.lam3 + 1) * qFact q p.lam4 ≠ 0 :=
     mul_ne_zero (mul_ne_zero (mul_ne_zero hf1 hf2) hf3) hf4
-  have hhooks_ne : prodHooksF (qInt q) p.toList ≠ 0 := by
+  have hhooks_ne : prodHooksF (qIntBal q) p.toList ≠ 0 := by
     intro hz
     rw [hz, zero_mul] at hhook
     exact hrhs_ne hhook.symm
@@ -391,19 +397,19 @@ theorem w4_eq_minor_sq (q : K) {n : ℕ} (hq0 : q ≠ 0) (hqh : q - q⁻¹ ≠ 0
     FourRowPartition.toSelector_val_2, FourRowPartition.toSelector_val_3]
   unfold w4 qFact at *
   have hhook_sq :
-      (descFactF (qInt q) (p.lam1 + 3) * descFactF (qInt q) (p.lam2 + 2) *
-        descFactF (qInt q) (p.lam3 + 1) * descFactF (qInt q) p.lam4) ^ 2 =
-      (prodHooksF (qInt q) p.toList) ^ 2 *
-        (qInt q ((p.lam1 + 3) - (p.lam2 + 2)) *
-         qInt q ((p.lam1 + 3) - (p.lam3 + 1)) *
-         qInt q ((p.lam1 + 3) - p.lam4) *
-         qInt q ((p.lam2 + 2) - (p.lam3 + 1)) *
-         qInt q ((p.lam2 + 2) - p.lam4) *
-         qInt q ((p.lam3 + 1) - p.lam4)) ^ 2 := by
+      (descFactF (qIntBal q) (p.lam1 + 3) * descFactF (qIntBal q) (p.lam2 + 2) *
+        descFactF (qIntBal q) (p.lam3 + 1) * descFactF (qIntBal q) p.lam4) ^ 2 =
+      (prodHooksF (qIntBal q) p.toList) ^ 2 *
+        (qIntBal q ((p.lam1 + 3) - (p.lam2 + 2)) *
+         qIntBal q ((p.lam1 + 3) - (p.lam3 + 1)) *
+         qIntBal q ((p.lam1 + 3) - p.lam4) *
+         qIntBal q ((p.lam2 + 2) - (p.lam3 + 1)) *
+         qIntBal q ((p.lam2 + 2) - p.lam4) *
+         qIntBal q ((p.lam3 + 1) - p.lam4)) ^ 2 := by
     rw [← mul_pow, hhook]
   generalize q - q⁻¹ = h at hqh ⊢
   field_simp
-  linear_combination (descFactF (qInt q) n) * hhook_sq
+  linear_combination (descFactF (qIntBal q) n) * hhook_sq
 
 /-- Left rectangular matrix `A ∈ K[X]^{4 × (N+1)}` for the Hankel factorization. -/
 def hankelMatA (q : K) (N : ℕ) : Matrix (Fin 4) (Fin (N + 1)) (Polynomial K) :=
@@ -547,7 +553,7 @@ theorem oneRowPartition_ne_twoRowHookPartition {n : ℕ} (hn : 2 ≤ n) :
   simp [oneRowPartition, twoRowHookPartition] at h2
 
 theorem qInt_pos_of_one_lt {q : K} (hq : 1 < q) {k : ℕ} (hk : 0 < k) :
-    0 < qInt q k := by
+    0 < qIntBal q k := by
   have hq0 : 0 < q := lt_trans zero_lt_one hq
   have hinv_lt : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
   have hden : 0 < q - q⁻¹ := sub_pos.mpr (lt_trans hinv_lt hq)
@@ -576,14 +582,14 @@ theorem z4_eq_hankel_det_coeff_of_one_lt {q : K} (hq : 1 < q) (n : ℕ) :
 
 theorem w4_pos_of_one_lt {q : K} (hq : 1 < q) {n : ℕ} (p : FourRowPartition n) :
     0 < w4 q p := by
-  have hhook := fourRow_hook_shiftedPart_identity (qInt q) p
+  have hhook := fourRow_hook_shiftedPart_identity (qIntBal q) p
   have hrhs_pos :
-      0 < descFactF (qInt q) (p.lam1 + 3) * descFactF (qInt q) (p.lam2 + 2) *
-          descFactF (qInt q) (p.lam3 + 1) * descFactF (qInt q) p.lam4 := by
+      0 < descFactF (qIntBal q) (p.lam1 + 3) * descFactF (qIntBal q) (p.lam2 + 2) *
+          descFactF (qIntBal q) (p.lam3 + 1) * descFactF (qIntBal q) p.lam4 := by
     exact mul_pos (mul_pos (mul_pos
       (qFact_pos_of_one_lt hq _) (qFact_pos_of_one_lt hq _))
       (qFact_pos_of_one_lt hq _)) (qFact_pos_of_one_lt hq _)
-  have hhooks_ne : prodHooksF (qInt q) p.toList ≠ 0 := by
+  have hhooks_ne : prodHooksF (qIntBal q) p.toList ≠ 0 := by
     intro hz
     rw [hz, zero_mul] at hhook
     exact hrhs_pos.ne' hhook.symm

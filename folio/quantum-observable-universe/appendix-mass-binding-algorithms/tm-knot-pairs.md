@@ -27,7 +27,7 @@ This is the $c = 0, d = 1$ case.
 These three matrices govern all nuclear interactions.
 
 **2a. Proton--proton ($\mathfrak{p}$-$\mathfrak{p}$)**
-Strands: two up quarks, each an unknot strand of $\mathcal{B}_3$ with positive crossing orientation (lepton partner $T_{2,3}$).
+Strands: two up quarks, each an unknot strand of $\mathcal{B}_3$ with weight $T_3 = +\tfrac12$ (lepton partner $T_{2,3}$).
 Crossing coefficients: $c = 1$, $d = 0$.
 
 $$
@@ -58,15 +58,8 @@ Explicit entries are in [Table 3](#tbl:tm-knot-pairs-table3-data). Midpoint prop
 
 ## 3. Electromagnetic transfer matrices
 
-**3a. Photon--electron ($\gamma$-$e$)**
-Motifs: chiral photon superposition $1 + \phi_0\sigma_0 + \phi_1\sigma_1 + \phi_{01}\sigma_0\sigma_1^{-1}$ (bare identity sector $K_1 = \varnothing$), electron $e^- = \sigma_0\sigma_1\sigma_0 \in B_3$ closing to the positive Hopf link $T(2,2)$ (single-component alternative $T_{2,3}$).
-On the inter-strand crossing channel ($c = 1$, $d = 0$):
-
-$$
-  T_{\gamma e}(q) = T_{pp}(q) = \begin{pmatrix} q - q^{-1} & 1 \\ 1 & 0 \end{pmatrix}
-$$
-
-The bare photon identity channel contributes no crossing deformation.
+**3a. The photon has no crossing matrix.**
+The [photon](#def:photon) $\gamma(\varphi) = 1 + \varphi_0\sigma_0 + \varphi_1\sigma_1 + \varphi_{01}\sigma_0\sigma_1^{-1}$ is an element of $H_3(q)$, not a knot, so it has no crossing coefficients $c, d$. It acts on $H_3(q)$ by left multiplication $L_\gamma$. The vertex term $\varphi_{01}\sigma_0\sigma_1^{-1}$ uses two generators, so no single-generator $2 \times 2$ matrix can carry it ([the photon's action](#rem:transfer-matrix-operator-properties)). The earlier entries for photon--electron, photon--photon and photon--positron, all set equal to $T_{pp}$, came from a retired reading of the photon as an empty knot, and are withdrawn.
 
 **3b. Electron--electron ($e$-$e$)**
 Motifs: two electrons $e^- = \sigma_0\sigma_1\sigma_0 \in B_3$ (Hopf closure $T(2,2)$) of identical chirality:
@@ -75,21 +68,7 @@ $$
   T_{ee}(q) = T_{pp}(q) = \begin{pmatrix} q - q^{-1} & 1 \\ 1 & 0 \end{pmatrix}
 $$
 
-**3c. Photon--photon ($\gamma$-$\gamma$)**
-Bare identity sectors $K_1 = \varnothing$, $K_2 = \varnothing$:
-
-$$
-  T_{\gamma\gamma}(q) = T_{\nu\nu}(q) = \begin{pmatrix} q - q^{-1} & 1 \\ 1 & 0 \end{pmatrix}
-$$
-
-**3d. Photon--positron ($\gamma$-$e^+$)**
-Bare photon sector $K_1 = \varnothing$ paired with positron $e^+ = \sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1} \in B_3$ (mirror Hopf closure):
-
-$$
-  T_{\gamma e^+}(q) = T_{pp}(q) = \begin{pmatrix} q - q^{-1} & 1 \\ 1 & 0 \end{pmatrix}
-$$
-
-**3e. Electron--positron ($e^-$-$e^+$)**
+**3c. Electron--positron ($e^-$-$e^+$)**
 Opposite-chirality pair $e^- = \sigma_0\sigma_1\sigma_0$ and $e^+ = \sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$:
 
 $$
@@ -99,7 +78,7 @@ $$
 ## 4. Higher-generation transfer matrices
 
 **4a. Unknot--trefoil (general: any partner with unknot)**
-For any knot $K$ paired with the unknot $T_{1,0}$, the connected sum gives $c = 1$. In the nuclear context, the unknot contributes $c = 1, d = 0$. Therefore $T_{T_{1,0}, K}(q) = T_{pp}(q)$ for every knot $K$. The unknot is universally invisible. The same applies to the photon.
+For any knot $K$ paired with the unknot $T_{1,0}$, the connected sum gives $c = 1$. In the nuclear context, the unknot contributes $c = 1, d = 0$. Therefore $T_{T_{1,0}, K}(q) = T_{pp}(q)$ for every knot $K$. The unknot is universally invisible.
 
 **4b. Cinquefoil--cinquefoil ($\mathfrak{b}$-$\mathfrak{b}$)**
 Knots: $K_1 = T_{2,5}$, $K_2 = T_{2,5}$ (lepton partners; the quarks are unknot strands).
@@ -118,4 +97,4 @@ Via connected sum, $T_{K,K^{\sigma}} = T_{pp}$. But for nucleon crossings (via H
 
 ## 5. Summary: classification of all transfer matrices
 
-Every transfer matrix falls into one of three classes. See [Table 4](#tbl:tm-knot-pairs-table4-data). The identity matrix $\mathbb{I}$ is the degenerate $c = 0$, $d = 1$ case. Key identities: $T_{\mathrm{mix}} = \frac{1}{2}(T_{pp} + T_{nn})$, $T_{nn} = T_{pp} - (q - q^{-1}) \mathbb{I}$, and $T_{\gamma e} = T_{ee} = T_{\gamma\gamma} = T_{\nu\nu} = T_{\mathfrak{b}\mathfrak{b}} = T_{\mathfrak{t}\mathfrak{t}} = T_{pp}$.
+Every transfer matrix falls into one of three classes. See [Table 4](#tbl:tm-knot-pairs-table4-data). The identity matrix $\mathbb{I}$ is the degenerate $c = 0$, $d = 1$ case. Key identities: $T_{\mathrm{mix}} = \frac{1}{2}(T_{pp} + T_{nn})$, $T_{nn} = T_{pp} - (q - q^{-1}) \mathbb{I}$, and $T_{ee} = T_{\nu\nu} = T_{\mathfrak{b}\mathfrak{b}} = T_{\mathfrak{t}\mathfrak{t}} = T_{pp}$. The photon has no entry here (§3a).

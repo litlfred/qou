@@ -46,7 +46,10 @@ except ImportError:  # pragma: no cover
 mp.mp.dps = 50
 QR = sp.Rational(Q_50_DIGIT_STR)
 M_E = mp.mpf("0.51099895069")
-E0 = mp.mpf("4.2274833556")
+# E0 read from the dashboard witness that carries it at full precision, not
+# typed to 11 digits (witness_value_copy_audit).
+with open(COMP / "per-observable-100x-status.witness.json", encoding="utf-8") as _fh:
+    E0 = mp.mpf(json.load(_fh)["data"]["qbeta_ruled_base"]["E0_MeV"])
 AME_KEV = {k: mp.mpf(v) for k, v in {"2H": "2224.566", "3H": "8481.798", "3He": "7718.043", "4He": "28295.673"}.items()}  # comparison only
 
 q = sp.symbols("q", positive=True)

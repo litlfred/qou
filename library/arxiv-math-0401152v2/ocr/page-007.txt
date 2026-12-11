@@ -1,0 +1,48 @@
+même ligne du tableau ci-dessous :
+
+[aim BT [s |
+0 | {0} su(2) @ su(2)
+1 [aR aR @ su(2) @ su(2)
+
+2 |¢R@iR aR & iR © su(2)  su(2)
+iR@iR |su(3)
+
+3 | su(2) su(2) & su(2)  su(2)
+
+4 |iR@ su(2) | 2R @ su(2) @ su(2) @ su(2)
+iR @ su(2) | sp(2)
+
+8 | su(3) go
+
+Démonstration. Cette liste est établie, en commençant par b jusqu’à su(3) qui doit
+la contenir à cause de la proposition] à partir de la liste par ordre de dimension crois-
+sante des groupes simples, compacts, connexes : S? ~ SU(2) ~ Sp(1), SU(3), Spin(5) ~
+Sp(2), Go, etc. Le dernier groupe cité est de dimension 14 car SU(3) est de dimension
+8 et G/H de dimension 6.
+
+Outre les raisons de dimension qui peuvent l’empêcher, on se demande quelles h sont
+vraiment des sous-algèbres de Lie de su(3). C’est bien sûr le cas de iR, su(2) et (ROR.
+C'est encore le cas de iR @ su(2) via le plongement
+
+iR @ su(2) — su(3)
+
+ix+A wh (% aon )
+
+où A est une matrice 2 x 2 antihermitienne à trace nulle. En revanche ce n’est plus le
+cas de su(2) @ su(2). En effet à partir d’une application 4 : su(2) @ su(2) + su(3), non
+identiquement nulle, en restreignant à chaque facteur on obtient deux représentations
+complexes p1,p2 de su(2) de dimension 3 qui commutent. Alors de deux choses l’une : ou
+bien une représentation est irréductible et la seconde est triviale, par le lemme de Schur.
+Ou bien il existe pour chacune un sous-espace de de dimension 1 et un sous-espace de
+dimension 2 invariants, orthogonaux. Cette décomposition est la même pour p1 et p2 car
+elles commutent et les deux représentations sont nulles sur le premier espace car su(2)
+n’admet pas de représentation autre que triviale avant la dimension 2. Par conséquent
+y est le prolongement par zéro d’une application su(2)  su(2) — su(2). Dans ce cas,
+comme dans le précédent, elle ne saurait être un plongement. Enfin iR @ 4R © iR et
+toutes les algèbres qui le contiennent (en premier iR @ iR @ su(2)) ne peuvent pas être
+plongées dans su(3) car les sous-algébres de Cartan de celle-ci sont de dimension 2. 0
+
+Si G n’est pas simplement connexe, soit 7 : G > G son revêtement universel et H’ le
+sous-groupe de G, 7 '(H). Alors
+
+Lemme 2.7. Les deux espaces homogènes M = G/H et M' = G/H' sont isomorphes.

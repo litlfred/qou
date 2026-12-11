@@ -23,6 +23,11 @@ export default conjecture({
     status: "verified",
   },
   authorNotes: [
+    {
+      kind: "caveat",
+      date: "2026-11-28",
+      body: "Conjecture audit 2026-11-28 (chunk C): **VACUOUS-LEAN.** `HabiroMotivicCoherenceHypothesis` takes `habiro_terms` as free data, not the Habiro coefficients of tr_M(T_w), so it is not about the QOU trace. The finite-sum truncation at u = ζ_{2p} is correct (Habiro). The coherence into one M̂-valued function cannot be stated without a construction of M̂ (block's own status note). Audit table: docs/audits/2026-11-28-conjecture-audit-C.md.",
+    },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): **Lean status.** There is no Lean formalization of this instance. The\nmodule `QOU.LiftingDescent.MotivicPerpetualObstructionFromTrace`\n(prime-ideal collapse, $C = a_0(-1) + 2 a_1(-1)$) proves statements\nabout the perpetual obstruction and constructs no\n`MotivicGaloisCharacter`; it is a different result." },
     {
       kind: "status",

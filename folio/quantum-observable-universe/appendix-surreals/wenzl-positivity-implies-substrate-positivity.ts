@@ -6,7 +6,7 @@ export default conjecture({
   title:
     "Wenzl positivity at $q_0$ implies aether $C^*$-Frobenius positivity",
   lean: {
-    ref: "qou:QOU.Observations.AppendixSurreals.WenzlPositivityImpliesSubstratePositivity",
+    ref: "qou:QOU.AppendixSurreals.WenzlPositivityImpliesSubstratePositivity",
     validation: "not_checked",
   },
   uses: [
@@ -33,6 +33,12 @@ export default conjecture({
     "open-problem",
   ],
   authorNotes: [
+    {
+      kind: "deprecated",
+      date: "2026-11-28",
+      body:
+        "**Audit 2026-11-28 (chunk S): the bridge step is false.** Not every Frobenius algebra in a unitary C*-tensor category is positive: in Hilb, $\\mathbb{C}\\oplus\\mathbb{C}$ with counit $(x,y)\\mapsto x-y$ is Frobenius but $\\langle a^*, a\\rangle = |x|^2-|y|^2$ is indefinite. Positivity holds for Q-systems ($\\Delta = \\mu^\\dagger$). The open content is that the aether is a Q-system in $\\mathrm{Rep}\\,U_{q_0}(\\mathfrak{sl}_2)$; Wenzl unitarity alone does not give it. See docs/audits/2026-11-28-conjecture-audit-S.md.",
+    },
     {
       kind: "refined-framing",
       date: "2026-10-10",

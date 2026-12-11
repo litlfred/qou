@@ -1,6 +1,8 @@
 {
   "producer": "computations/probes/strand_end_merge_ceiling/compare_ame.py",
   "scope": "a",
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874",
   "comparisonOnly": true,
   "per_nucleon_bulk_MeV": {
     "Ra": "7.53033765148",

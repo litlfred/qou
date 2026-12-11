@@ -33,7 +33,7 @@ set_option linter.unusedSimpArgs false
 
 namespace QOU.UqSl2
 
-open TensorProduct QOU.Coproduct
+open TensorProduct _root_.Coproduct
 
 noncomputable section
 

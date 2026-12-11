@@ -47,13 +47,23 @@ export default folio({
     }),
     paperRef({
       dir: "leitner2005-formal-groups",
-      title: "Integration of Skewed-Poisson Structures on Non-commutative Formal Groups",
+      title: "Deformation Theory of Non-Commutative Formal Groups in Positive Characteristic",
       description:
-        "Skew-Poisson integration on formal groups over Z_p: " +
-        "lifts commutative formal groups to non-commutative ones via " +
-        "Gröbner-Shirshov deformation and strong multiplicativity.",
+        "F. C. Leitner's 2005 thesis, chapter by chapter with errata: " +
+        "a 1-geometric formal group in characteristic p is the weak " +
+        "deformation of a commutative one by a skewed-Poisson structure.",
       tags: ["formal-groups", "skew-poisson", "formalization"],
       url: "/viewer/#/view/leitner2005-formal-groups",
+    }),
+    paperRef({
+      dir: "fothleitner2003-quaternionic-flags",
+      title: "Geometry of Four-Vector Fields on Quaternionic Flag Manifolds",
+      description:
+        "Foth and Leitner, CMP 238 (2003), with errata: quatrisson " +
+        "structures, the Bruhat normal form over the quaternions, and " +
+        "the invariant 4-vector fields on HP^1.",
+      tags: ["quaternionic-flags", "quatrisson", "formalization"],
+      url: "/viewer/#/view/fothleitner2003-quaternionic-flags",
     }),
     paperRef({
       dir: "visualizer",

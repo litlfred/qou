@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "libedinsky2017",
+  "library": {
+    "docId": "arxiv-1702.00039v1",
+    "dir": "library/arxiv-1702.00039v1",
+    "pdf": "library/arxiv-1702.00039v1/1702.00039v1.pdf",
+    "stage": "candidates",
+    "pages": 47,
+    "sections": 50,
+    "arxiv": "1702.00039v1"
+  },
+  "type": "article",
+  "title": "Gentle introduction to Soergel bimodules I: The basics",
+  "author": [
+    {
+      "family": "Libedinsky",
+      "given": "Nicolas"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2017
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1702.00039",
+  "note": "arXiv:1702.00039 [math.RT]. arXiv preprint (metadata verified via arXiv API). Held at library/arxiv-1702.00039v1/. Rated supporting in the bean qou-jl8h library relevance triage (introduction to Soergel bimodules (Hecke categorification))."
+}

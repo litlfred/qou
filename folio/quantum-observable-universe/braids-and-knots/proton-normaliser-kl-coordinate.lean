@@ -24,7 +24,7 @@ consistent; satisfiability does not prove the identification.
 
 namespace QOU.BraidsAndKnots.ProtonNormaliserKLCoordinate
 
-open LaurentPolynomial QOU.MathlibExt.KLCoordinateLaurent
+open LaurentPolynomial KLCoordinateLaurent
 
 /-- The two conditions of `conj:proton-normaliser-kl-coordinate` on the
 coordinate `b = u·σ + v`. -/

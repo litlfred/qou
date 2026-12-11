@@ -2,7 +2,6 @@ import CompactQuantumMetrics.OqSU2Coproduct
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Tactic.Module
-import Mathlib.Tactic.FieldSimp
 
 /-!
 # The Haar state on `O_q(SU(2))`, built algebraically: torus invariance and modularity
@@ -70,7 +69,7 @@ noncomputable abbrev eb (R : Type*) [CommRing R] (a : ℤ) (b c : ℕ) : MonoMod
   Finsupp.single (a, b, c) 1
 
 /-- `q ^ z` in `R` for an integer `z`. -/
-noncomputable def qz (q : Rˣ) (z : ℤ) : R := ((q ^ z : Rˣ) : R)
+def qz (q : Rˣ) (z : ℤ) : R := ((q ^ z : Rˣ) : R)
 
 @[simp] theorem qz_mul (q : Rˣ) (x y : ℤ) : qz q x * qz q y = qz q (x + y) := by
   simp [qz, zpow_add]
@@ -501,19 +500,19 @@ theorem zeroWeightFunctional_modular (lam : ℕ → R) (hlam : IsModularMoments 
 
 end Modular
 
-/-! ## The Haar moments over a field -/
+/-! ## The Haar moments and Haar state over `[CommRing R]` (`qou-6a2z`) -/
 
-section Haar
+section HaarCommRing
 
-variable {K : Type*} [Field K] (q : Kˣ)
+variable {R : Type*} [CommRing R] (q : Rˣ)
 
-/-- `[k+1]_{q²} = 1 + q² + ⋯ + q^(2k)`. -/
-def qSqNum (k : ℕ) : K := ∑ j ∈ Finset.range (k + 1), (q : K) ^ (2 * j)
+/-- `[k+1]_{q²} = 1 + q² + ⋯ + q^(2k)` in any `[CommRing R]`. -/
+def qSqNum (k : ℕ) : R := ∑ j ∈ Finset.range (k + 1), (q : R) ^ (2 * j)
 
-theorem qSqNum_succ (k : ℕ) : qSqNum q (k + 1) = qSqNum q k + (q : K) ^ (2 * (k + 1)) := by
+theorem qSqNum_succ (k : ℕ) : qSqNum q (k + 1) = qSqNum q k + (q : R) ^ (2 * (k + 1)) := by
   rw [qSqNum, Finset.sum_range_succ]; rfl
 
-theorem qSqNum_succ' (k : ℕ) : qSqNum q (k + 1) = 1 + (q : K) ^ 2 * qSqNum q k := by
+theorem qSqNum_succ' (k : ℕ) : qSqNum q (k + 1) = 1 + (q : R) ^ 2 * qSqNum q k := by
   rw [qSqNum, Finset.sum_range_succ', qSqNum, Finset.mul_sum]
   simp only [mul_zero, pow_zero]
   rw [add_comm]
@@ -521,68 +520,8 @@ theorem qSqNum_succ' (k : ℕ) : qSqNum q (k + 1) = 1 + (q : K) ^ 2 * qSqNum q k
   refine Finset.sum_congr rfl fun j _ => ?_
   ring
 
-/-- Woronowicz's Haar moments `h((βγ)^k) = (-q)^k / [k+1]_{q²}`. -/
-noncomputable def haarMoment (k : ℕ) : K := (-(q : K)) ^ k / qSqNum q k
-
-theorem qz_eq_zpow (z : ℤ) : qz q z = (q : K) ^ z := by
-  simp [qz, Units.val_zpow_eq_zpow_val]
-
-/-- If no `[k+1]_{q²}` vanishes (e.g. `q` is not a root of unity), the Haar moments satisfy
-the modular recursion. -/
-theorem haarMoment_modular (hq : ∀ k, qSqNum q k ≠ 0) : IsModularMoments q (haarMoment q) := by
-  intro k
-  have h1 := hq k
-  have h2 := hq (k + 1)
-  have hq0 : (q : K) ≠ 0 := q.ne_zero
-  have ha := qSqNum_succ q k
-  have hb := qSqNum_succ' q k
-  simp only [haarMoment, qz_eq_zpow]
-  rw [show (-2 - 2 * (k : ℤ)) = -((2 * (k + 1) : ℕ) : ℤ) by push_cast; ring, zpow_neg,
-    zpow_natCast, zpow_one, zpow_neg, zpow_one]
-  have e1 : (-(q : K)) ^ k / qSqNum q k + (q : K) * ((-(q : K)) ^ (k + 1) / qSqNum q (k + 1)) =
-      (-(q : K)) ^ k / (qSqNum q k * qSqNum q (k + 1)) := by
-    field_simp
-    rw [hb]; ring
-  have e2 : (-(q : K)) ^ k / qSqNum q k + (q : K)⁻¹ * ((-(q : K)) ^ (k + 1) / qSqNum q (k + 1)) =
-      (-(q : K)) ^ k * (q : K) ^ (2 * (k + 1)) / (qSqNum q k * qSqNum q (k + 1)) := by
-    field_simp
-    rw [ha]; ring
-  rw [e1, e2]
-  have hp : (q : K) ^ (2 * (k + 1)) ≠ 0 := pow_ne_zero _ hq0
-  field_simp
-
-/-- The Haar functional on `O_q(SU(2))`, built algebraically. -/
-noncomputable def haarState : OqSU2 K q →ₗ[K] K := zeroWeightFunctional q (haarMoment q)
-
-theorem haarState_one : haarState q 1 = 1 := by
-  simp [haarState, zeroWeightFunctional_one, haarMoment, qSqNum]
-
-theorem haarState_beta_gamma : haarState q (β q * γ q) = -(q : K) / (1 + (q : K) ^ 2) := by
-  simp [haarState, zeroWeightFunctional_beta_gamma, haarMoment, qSqNum, Finset.sum_range_succ]
-
-/-- `haarState` is invariant under every torus automorphism. -/
-theorem haarState_torus (u v : Kˣ) (x : OqSU2 K q) :
-    haarState q (torusScaleAlgHom q u v x) = haarState q x :=
-  zeroWeightFunctional_torus q _ u v x
-
-/-- `haarState` is invariant under right translation by every diagonal character. -/
-theorem haarState_rightTrans_diagChar (u : Kˣ) (x : OqSU2 K q) :
-    haarState q (rightTrans q (diagCharAlgHom q u) x) = haarState q x :=
-  zeroWeightFunctional_rightTrans_diagChar q _ u x
-
-/-- `haarState` is invariant under left translation by every diagonal character. -/
-theorem haarState_leftTrans_diagChar (u : Kˣ) (x : OqSU2 K q) :
-    haarState q (leftTrans q (diagCharAlgHom q u) x) = haarState q x :=
-  zeroWeightFunctional_leftTrans_diagChar q _ u x
-
-/-- **Modular property of the Haar state**: `h(x y) = h(y σ(x))`, with
-`σ = (α, β, γ, δ) ↦ (q⁻² α, β, γ, q² δ)`, whenever no `[k+1]_{q²}` vanishes. -/
-theorem haarState_modular (hq : ∀ k, qSqNum q k ≠ 0) (x y : OqSU2 K q) :
-    haarState q (x * y) = haarState q (y * modularAut q x) :=
-  zeroWeightFunctional_modular q _ (haarMoment_modular q hq) x y
-
-theorem modularAut_alpha : modularAut q (α q) = (q : K)⁻¹ ^ 2 • α q := by
-  simp [modularAut, torusScaleAlgHom]
+theorem modularAut_alpha : modularAut q (α q) = (((q⁻¹ : Rˣ) : R) ^ 2) • α q := by
+  simp [modularAut, torusScaleAlgHom, Units.val_pow_eq_pow_val]
 
 theorem modularAut_beta : modularAut q (β q) = β q := by
   simp [modularAut, torusScaleAlgHom]
@@ -590,26 +529,184 @@ theorem modularAut_beta : modularAut q (β q) = β q := by
 theorem modularAut_gamma : modularAut q (γ q) = γ q := by
   simp [modularAut, torusScaleAlgHom]
 
-theorem modularAut_delta : modularAut q (δ q) = (q : K) ^ 2 • δ q := by
-  simp [modularAut, torusScaleAlgHom]
+theorem modularAut_delta : modularAut q (δ q) = ((q : R) ^ 2) • δ q := by
+  simp [modularAut, torusScaleAlgHom, Units.val_pow_eq_pow_val]
 
-/-- Woronowicz's rank-one Haar relations hold for `haarState` when `1 + q² ≠ 0`. -/
-theorem haarState_rankOne (hq : 1 + (q : K) ^ 2 ≠ 0) :
-    (1 + (q : K) ^ 2) * haarState q (β q * γ q) = -(q : K) * haarState q 1 ∧
-      (1 + (q : K) ^ 2) * haarState q (α q * δ q) = haarState q 1 ∧
-      (1 + (q : K) ^ 2) * haarState q (δ q * α q) = (q : K) ^ 2 * haarState q 1 := by
-  have hbg := haarState_beta_gamma q
-  have h1 := haarState_one q
-  have had : α q * δ q = 1 + (q : K) • (β q * γ q) := det_left' q
-  have hda : δ q * α q = 1 + (((q⁻¹ : Kˣ) : K)) • (β q * γ q) := by
+/-- Woronowicz's Haar moments `h((βγ)^k) = (-q)^k ([k+1]_{q²})⁻¹` over any `[CommRing R]`
+given explicit unit witnesses `uSq : ℕ → Rˣ` for `[k+1]_{q²}`. -/
+def haarMomentUnits (uSq : ℕ → Rˣ) (k : ℕ) : R :=
+  (-(q : R)) ^ k * (((uSq k)⁻¹ : Rˣ) : R)
+
+/-- **Constructive `[CommRing R]` Modularity of Woronowicz's Haar Moments:**
+Whenever `(uSq k : R) = qSqNum q k` for all `k : ℕ`, `haarMomentUnits q uSq` satisfies
+`IsModularMoments q` over `R` (`0` `[Field]`, `0` `field_simp`). -/
+theorem haarMomentUnits_modular (uSq : ℕ → Rˣ)
+    (huSq : ∀ k, (uSq k : R) = qSqNum q k) :
+    IsModularMoments q (haarMomentUnits q uSq) := by
+  intro k
+  have hk0 : qSqNum q k * (((uSq k)⁻¹ : Rˣ) : R) = 1 := by
+    rw [← huSq k]; exact (uSq k).mul_inv
+  have hk1 : qSqNum q (k + 1) * (((uSq (k + 1))⁻¹ : Rˣ) : R) = 1 := by
+    rw [← huSq (k + 1)]; exact (uSq (k + 1)).mul_inv
+  have ha := qSqNum_succ q k
+  have hb := qSqNum_succ' q k
+  have hqi : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := q.mul_inv
+  have hqz1 : qz q 1 = (q : R) := by simp [qz]
+  have hqzm1 : qz q (-1) = ((q⁻¹ : Rˣ) : R) := by simp [qz]
+  have hqzn : qz q (-2 - 2 * (k : ℤ)) = (((q⁻¹ : Rˣ) : R) ^ (2 * (k + 1))) := by
+    rw [show (-2 - 2 * (k : ℤ)) = -((2 * (k + 1) : ℕ) : ℤ) by push_cast; ring,
+      qz, zpow_neg, zpow_natCast, ← inv_pow, Units.val_pow_eq_pow_val]
+  rw [hqz1, hqzm1, hqzn]
+  unfold haarMomentUnits
+  have hpow_inv : (q : R) ^ (2 * (k + 1)) * (((q⁻¹ : Rˣ) : R) ^ (2 * (k + 1))) = 1 := by
+    rw [← mul_pow, hqi, one_pow]
+  have e1 :
+      qSqNum q k * qSqNum q (k + 1) *
+        ((-(q : R)) ^ k * (((uSq k)⁻¹ : Rˣ) : R) +
+          (q : R) * ((-(q : R)) ^ (k + 1) * (((uSq (k + 1))⁻¹ : Rˣ) : R))) =
+        (-(q : R)) ^ k := by
+    rw [pow_succ (-(q : R)) k]
+    linear_combination
+      (qSqNum q (k + 1) * (-(q : R)) ^ k) * hk0 +
+        ((q : R) * qSqNum q k * (-(q : R)) ^ k * (-(q : R))) * hk1 +
+        ((-(q : R)) ^ k) * hb
+  have e2 :
+      qSqNum q k * qSqNum q (k + 1) *
+        ((-(q : R)) ^ k * (((uSq k)⁻¹ : Rˣ) : R) +
+          ((q⁻¹ : Rˣ) : R) * ((-(q : R)) ^ (k + 1) * (((uSq (k + 1))⁻¹ : Rˣ) : R))) =
+        (q : R) ^ (2 * (k + 1)) * (-(q : R)) ^ k := by
+    rw [pow_succ (-(q : R)) k]
+    linear_combination
+      (qSqNum q (k + 1) * (-(q : R)) ^ k) * hk0 +
+        (((q⁻¹ : Rˣ) : R) * qSqNum q k * (-(q : R)) ^ k * (-(q : R))) * hk1 +
+        ((-(q : R)) ^ k) * ha -
+        (qSqNum q k * (-(q : R)) ^ k) * hqi
+  have cancel_prod : ∀ {x y : R},
+      qSqNum q k * qSqNum q (k + 1) * x = qSqNum q k * qSqNum q (k + 1) * y → x = y := by
+    intro x y hxy
+    have hprod_inv :
+        (((uSq (k + 1))⁻¹ : Rˣ) : R) * (((uSq k)⁻¹ : Rˣ) : R) *
+          (qSqNum q k * qSqNum q (k + 1)) = 1 := by
+      linear_combination
+        ((((uSq (k + 1))⁻¹ : Rˣ) : R) * qSqNum q (k + 1)) * hk0 + hk1
+    calc x = ((((uSq (k + 1))⁻¹ : Rˣ) : R) * (((uSq k)⁻¹ : Rˣ) : R) *
+              (qSqNum q k * qSqNum q (k + 1))) * x := by rw [hprod_inv, one_mul]
+      _ = (((uSq (k + 1))⁻¹ : Rˣ) : R) * (((uSq k)⁻¹ : Rˣ) : R) *
+            (qSqNum q k * qSqNum q (k + 1) * x) := by ring
+      _ = (((uSq (k + 1))⁻¹ : Rˣ) : R) * (((uSq k)⁻¹ : Rˣ) : R) *
+            (qSqNum q k * qSqNum q (k + 1) * y) := by rw [hxy]
+      _ = ((((uSq (k + 1))⁻¹ : Rˣ) : R) * (((uSq k)⁻¹ : Rˣ) : R) *
+            (qSqNum q k * qSqNum q (k + 1))) * y := by ring
+      _ = y := by rw [hprod_inv, one_mul]
+  apply cancel_prod
+  calc qSqNum q k * qSqNum q (k + 1) *
+          ((-(q : R)) ^ k * (((uSq k)⁻¹ : Rˣ) : R) +
+            (q : R) * ((-(q : R)) ^ (k + 1) * (((uSq (k + 1))⁻¹ : Rˣ) : R)))
+      = (-(q : R)) ^ k := e1
+    _ = (((q⁻¹ : Rˣ) : R) ^ (2 * (k + 1))) * ((q : R) ^ (2 * (k + 1)) * (-(q : R)) ^ k) := by
+          linear_combination -((-(q : R)) ^ k) * hpow_inv
+    _ = (((q⁻¹ : Rˣ) : R) ^ (2 * (k + 1))) *
+          (qSqNum q k * qSqNum q (k + 1) *
+            ((-(q : R)) ^ k * (((uSq k)⁻¹ : Rˣ) : R) +
+              ((q⁻¹ : Rˣ) : R) * ((-(q : R)) ^ (k + 1) * (((uSq (k + 1))⁻¹ : Rˣ) : R)))) := by
+          rw [e2]
+    _ = qSqNum q k * qSqNum q (k + 1) *
+          ((((q⁻¹ : Rˣ) : R) ^ (2 * (k + 1))) *
+            ((-(q : R)) ^ k * (((uSq k)⁻¹ : Rˣ) : R) +
+              ((q⁻¹ : Rˣ) : R) * ((-(q : R)) ^ (k + 1) * (((uSq (k + 1))⁻¹ : Rˣ) : R)))) := by
+          ring
+
+/-- The `[CommRing R]` Haar functional on `O_q(SU(2))` associated to unit witnesses `uSq`. -/
+noncomputable def haarStateUnits (uSq : ℕ → Rˣ) : OqSU2 R q →ₗ[R] R :=
+  zeroWeightFunctional q (haarMomentUnits q uSq)
+
+theorem haarStateUnits_one (uSq : ℕ → Rˣ) (h0 : (uSq 0 : R) = qSqNum q 0) :
+    haarStateUnits q uSq 1 = 1 := by
+  have hu0 : ((uSq 0 : Rˣ) : R) = 1 := by simpa [qSqNum] using h0
+  have hinv : (((uSq 0)⁻¹ : Rˣ) : R) = 1 := by
+    have hm := (uSq 0).mul_inv
+    rwa [hu0, one_mul] at hm
+  simp [haarStateUnits, zeroWeightFunctional_one, haarMomentUnits, hinv]
+
+theorem haarStateUnits_beta_gamma (uSq : ℕ → Rˣ) :
+    haarStateUnits q uSq (β q * γ q) = -(q : R) * (((uSq 1)⁻¹ : Rˣ) : R) := by
+  simp [haarStateUnits, zeroWeightFunctional_beta_gamma, haarMomentUnits]
+
+theorem haarStateUnits_torus (uSq : ℕ → Rˣ) (u v : Rˣ) (x : OqSU2 R q) :
+    haarStateUnits q uSq (torusScaleAlgHom q u v x) = haarStateUnits q uSq x :=
+  zeroWeightFunctional_torus q _ u v x
+
+theorem haarStateUnits_rightTrans_diagChar (uSq : ℕ → Rˣ) (u : Rˣ) (x : OqSU2 R q) :
+    haarStateUnits q uSq (rightTrans q (diagCharAlgHom q u) x) = haarStateUnits q uSq x :=
+  zeroWeightFunctional_rightTrans_diagChar q _ u x
+
+theorem haarStateUnits_leftTrans_diagChar (uSq : ℕ → Rˣ) (u : Rˣ) (x : OqSU2 R q) :
+    haarStateUnits q uSq (leftTrans q (diagCharAlgHom q u) x) = haarStateUnits q uSq x :=
+  zeroWeightFunctional_leftTrans_diagChar q _ u x
+
+theorem haarStateUnits_modular (uSq : ℕ → Rˣ) (huSq : ∀ k, (uSq k : R) = qSqNum q k)
+    (x y : OqSU2 R q) :
+    haarStateUnits q uSq (x * y) = haarStateUnits q uSq (y * modularAut q x) :=
+  zeroWeightFunctional_modular q _ (haarMomentUnits_modular q uSq huSq) x y
+
+/-- Woronowicz's rank-one Haar relations over `[CommRing R]` (`0` `field_simp`). -/
+theorem haarStateUnits_rankOne (uSq : ℕ → Rˣ)
+    (h0 : (uSq 0 : R) = qSqNum q 0) (h1 : (uSq 1 : R) = qSqNum q 1) :
+    (1 + (q : R) ^ 2) * haarStateUnits q uSq (β q * γ q) =
+        -(q : R) * haarStateUnits q uSq 1 ∧
+      (1 + (q : R) ^ 2) * haarStateUnits q uSq (α q * δ q) =
+        haarStateUnits q uSq 1 ∧
+      (1 + (q : R) ^ 2) * haarStateUnits q uSq (δ q * α q) =
+        (q : R) ^ 2 * haarStateUnits q uSq 1 := by
+  have hbg := haarStateUnits_beta_gamma q uSq
+  have hone := haarStateUnits_one q uSq h0
+  have hu1 : (1 + (q : R) ^ 2) * (((uSq 1)⁻¹ : Rˣ) : R) = 1 := by
+    have hq1 : qSqNum q 1 = 1 + (q : R) ^ 2 := by simp [qSqNum, Finset.sum_range_succ]
+    rw [← hq1, ← h1]
+    exact (uSq 1).mul_inv
+  have hqi : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := q.mul_inv
+  have had : α q * δ q = 1 + (q : R) • (β q * γ q) := det_left' q
+  have hda : δ q * α q = 1 + (((q⁻¹ : Rˣ) : R)) • (β q * γ q) := by
     rw [← rel_det_right q]; abel
-  have hq0 : (q : K) ≠ 0 := q.ne_zero
   refine ⟨?_, ?_, ?_⟩
-  · rw [hbg, h1]; field_simp
-  · rw [had, map_add, map_smul, hbg, h1, smul_eq_mul]; field_simp; ring
-  · rw [hda, map_add, map_smul, hbg, h1, smul_eq_mul, Units.val_inv_eq_inv_val]
-    field_simp; ring
+  · rw [hbg, hone]; linear_combination -(q : R) * hu1
+  · rw [had, map_add, map_smul, hbg, hone, smul_eq_mul]
+    linear_combination -(q : R) ^ 2 * hu1
+  · rw [hda, map_add, map_smul, hbg, hone, smul_eq_mul]
+    linear_combination -hu1 - ((1 + (q : R) ^ 2) * (((uSq 1)⁻¹ : Rˣ) : R)) * hqi
 
-end Haar
+/-- **Rank-one Haar functional over `[CommRing R]` needing ONLY `(1 + q²) ∈ Rˣ`
+(i.e. `QouUniversalInput R`, valid even when `[3]_{q²} = 0` in `ZMod 13`):** -/
+noncomputable def haarStateRankOne (u1 : Rˣ) : OqSU2 R q →ₗ[R] R :=
+  zeroWeightFunctional q fun
+    | 0 => 1
+    | 1 => -(q : R) * ((u1⁻¹ : Rˣ) : R)
+    | _ + 2 => 0
+
+theorem haarStateRankOne_rankOne (u1 : Rˣ) (hu1 : (u1 : R) = 1 + (q : R) ^ 2) :
+    haarStateRankOne q u1 1 = 1 ∧
+      (1 + (q : R) ^ 2) * haarStateRankOne q u1 (β q * γ q) =
+        -(q : R) * haarStateRankOne q u1 1 ∧
+      (1 + (q : R) ^ 2) * haarStateRankOne q u1 (α q * δ q) =
+        haarStateRankOne q u1 1 ∧
+      (1 + (q : R) ^ 2) * haarStateRankOne q u1 (δ q * α q) =
+        (q : R) ^ 2 * haarStateRankOne q u1 1 := by
+  have hone : haarStateRankOne q u1 1 = 1 := by simp [haarStateRankOne, zeroWeightFunctional_one]
+  have hbg : haarStateRankOne q u1 (β q * γ q) = -(q : R) * ((u1⁻¹ : Rˣ) : R) := by
+    simp [haarStateRankOne, zeroWeightFunctional_beta_gamma]
+  have hinv : (1 + (q : R) ^ 2) * ((u1⁻¹ : Rˣ) : R) = 1 := by
+    rw [← hu1]; exact u1.mul_inv
+  have hqi : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := q.mul_inv
+  have had : α q * δ q = 1 + (q : R) • (β q * γ q) := det_left' q
+  have hda : δ q * α q = 1 + (((q⁻¹ : Rˣ) : R)) • (β q * γ q) := by
+    rw [← rel_det_right q]; abel
+  refine ⟨hone, ?_, ?_, ?_⟩
+  · rw [hbg, hone]; linear_combination -(q : R) * hinv
+  · rw [had, map_add, map_smul, hbg, hone, smul_eq_mul]
+    linear_combination -(q : R) ^ 2 * hinv
+  · rw [hda, map_add, map_smul, hbg, hone, smul_eq_mul]
+    linear_combination -hinv - ((1 + (q : R) ^ 2) * ((u1⁻¹ : Rˣ) : R)) * hqi
+
+end HaarCommRing
 
 end QOU.AlgebraicSubstrate.OqSU2

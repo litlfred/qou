@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-03T04:48:33.967418+00:00",
-  "commitSha": "56e72932e96614dcd6c693a8e8293e401bfc3abd",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-02T20:28:04.573867+00:00",
+  "commitSha": "71d5c40ea03c68f49d0b6d67cd4c3cad0b9a0b62",
   "assertions": [
     {
       "name": "A1_illustration_stale_and_wrong",
@@ -10,7 +10,7 @@
       "expected": "1",
       "passed": true,
       "tolerance": 0,
-      "source": "q0 gap 1.280e-08; chi_std const -1 True; formula differs True"
+      "source": "q0 gap 1.28e-8; chi_std const -1 True; formula differs True"
     },
     {
       "name": "A2_D_weights_in_h_and_alt_annihilated",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 30,
+  "durationMs": 36,
   "computation": "metallic_silver_coincidence_weighting_probe",
   "scriptFile": "metallic_silver_coincidence_weighting_probe.py",
-  "scriptHash": "7cce69326dd0",
-  "scriptCommitSha": "4365b161f185645245badf12d506e9f1029930bb",
+  "scriptHash": "4f3951a819a9",
+  "scriptCommitSha": "71d5c40ea03c68f49d0b6d67cd4c3cad0b9a0b62",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -66,14 +66,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "19a366969fc47ce0"
   },
   "invocation": {
     "argv": [
@@ -83,7 +84,7 @@
   },
   "description": "Re-examines the PR #1999 metallic negative at convention D. The illustration is stale (q_0 off by 1.3e-8), plots chi^(2,1)(sigma_1 sigma_2) = h^2-1 where convention D gives the constant -1, and plots bare characters while claiming weighted ones; its own curve flips sign at the golden rung it says nothing flips at. Under D y_alt = 0, so only two blocks are live, and y_sym = (h^2+2)/(h^2+4), y_std = 1/[2]_q^2. Under the q-Plancherel weighting T(sigma) = (h/2) T(gamma) identically at every n — from W_lambda = W_lambda' plus the transpose-pair character sum — so the cost coincidence is at h = 2 = delta_silver for every strand count, generalising the Lean silver_lp_coincidence from n = 2. Under the convention-D Markov weighting the ratio is z = q^2/[2]_q instead and the coincidence moves to the supergolden ratio q^3 = q^2+1. S(3) also contains a non-metallic locus, refuting S(n) subset {delta_1..delta_n}.",
   "data": {
-    "q0_current": "1.1099785827513808",
+    "q0_current": "1.1099785827513808075916690956107688798744991218736",
     "q0_stale_in_illustration": "1.1099785955541805",
     "chi_std_on_3cycle_convention_D": "-1 (exact, all q)",
     "D_weights_in_h": {

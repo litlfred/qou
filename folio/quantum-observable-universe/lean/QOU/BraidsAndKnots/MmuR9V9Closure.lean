@@ -61,9 +61,7 @@ namespace QOU.BraidKnot
 noncomputable def quantumInt (n : ℕ) (q : ℝ) : ℝ :=
   (q ^ (n : ℤ) - q ^ (-(n : ℤ))) / (q - q⁻¹)
 
-/-- Substrate `ℏ_q = (q - 1) / q`, reused from
-`QBetaCategoricalPrecisionLadder` via `hbarQ'`. -/
-noncomputable def hbarQ (q : ℝ) : ℝ := hbarQ' q
+-- `hbarQ (q : ℝ) : ℝ := 1 - q⁻¹` is inherited directly from `QBetaLadderPrimitives` (`qou-6bla`).
 
 /-- **Universal Habiro building block** `T_{25}(q) = [3]_q / 25 = [3]_q / 5²`.
 
@@ -228,9 +226,9 @@ Each correction is proportional to `hbarQ 1 = (1-1)/1 = 0`. -/
 theorem corrections_vanish_at_q_one :
     delta_R9 1 = 0 ∧ delta_V9 1 = 0 ∧ qbetaC3Rung1 1 = 0 := by
   refine ⟨?_, ?_, ?_⟩
-  · unfold delta_R9 hbarQ hbarQ'; norm_num
-  · unfold delta_V9 hbarQ hbarQ'; norm_num
-  · unfold qbetaC3Rung1 hbarQ hbarQ'; norm_num
+  · unfold delta_R9 hbarQ; norm_num
+  · unfold delta_V9 hbarQ; norm_num
+  · unfold qbetaC3Rung1 hbarQ; norm_num
 
 /-- **Theorem 8 (proved).** Classical-limit consistency: the empirical
 3-rung Q_β c_3 closure formula reduces to `J_Hopf(q=1) = -2` at q = 1.
@@ -241,7 +239,7 @@ classical limit. Connects to `QbetaC3StructuralFormClass` in
 `QBetaCategoricalPrecisionLadder.lean` line 410. -/
 theorem qbetaC3Closure_at_q_one_equals_neg_two :
     qbetaC3Closure 1 = -(2 : ℝ) := by
-  unfold qbetaC3Closure qbetaC3Base qbetaC3Rung1 qbetaC3Rung2 hbarQ hbarQ'
+  unfold qbetaC3Closure qbetaC3Base qbetaC3Rung1 qbetaC3Rung2 hbarQ
   norm_num
 
 /-- **Theorem 9 (proved).** Classical-limit consistency for m_μ: at
@@ -253,7 +251,7 @@ Specifically, `1 - delta_total_mmu 1 = 1`, so the closure factor
 collapses to unity at the classical limit. -/
 theorem mmu_closure_factor_at_q_one :
     (1 : ℝ) - delta_total_mmu 1 = 1 := by
-  unfold delta_total_mmu delta_R9 delta_V9 hbarQ hbarQ'
+  unfold delta_total_mmu delta_R9 delta_V9 hbarQ
   norm_num
 
 /-! ## Bridge to QBetaCategoricalPrecisionLadder (proved)
@@ -380,10 +378,8 @@ theorem delta_total_mmu_factored (q : ℝ) :
 the physical regime `q > 1`. Foundational positivity lemma needed for
 downstream sign-tracking in the closure formulas. -/
 theorem hbarQ_pos_of_one_lt_q (q : ℝ) (hq : 1 < q) : 0 < hbarQ q := by
-  unfold hbarQ hbarQ'
-  apply div_pos
-  · linarith
-  · linarith
+  unfold hbarQ
+  linarith [inv_lt_one_of_one_lt₀ hq]
 
 /-- **Theorem 18 (proved).** Clearing the `25` denominator from
 `habiroT25`: multiplying by 25 recovers the bare quantum integer.

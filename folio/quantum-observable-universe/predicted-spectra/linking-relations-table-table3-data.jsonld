@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/tbl-linking-relations-table-table3-data",
@@ -13,7 +12,7 @@
   ],
   "label": "tbl:linking-relations-table-table3-data",
   "kind": "table",
-  "title": "Data table 3 from rem:linking-relations-table",
+  "title": "Three-component Borromean combinations $\\mathcal{B}_3(K_1, K_2, K_3)$ and baryon assignments",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-linking-relations-table"
   ],

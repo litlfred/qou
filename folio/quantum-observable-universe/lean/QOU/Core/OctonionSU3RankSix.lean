@@ -25,6 +25,8 @@ here it is proved from the corpus's own explicit `𝔤₂` basis. Structure:
 Base ring ℚ; nothing archimedean.
 
 -- Ref: [leitner2026] docs/audits/2026-07-17-octonion-su3-stabilizer-in-g2.md
+-- Ref: [gunaydin-gursey1973] J. Math. Phys. 14(11), 1651–1667
+-- Ref: [butruille2005] Thm. 1.2 & §7 (homogeneous nearly-Kähler S⁶ = G₂/SU(3); held copy, library/arxiv-math-0401152v2)
 -/
 
 namespace QOU.MathlibExt.OctonionDerivations

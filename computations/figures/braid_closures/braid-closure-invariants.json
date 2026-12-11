@@ -1,0 +1,239 @@
+{
+ "g = mu e^-1 equals s0^2 V s0^-2 (Burau, faithful on B3)": true,
+ "e": {
+  "components": 2,
+  "linking": {
+   "(0, 1)": "1"
+  },
+  "alexander": "t - 1",
+  "jones(s=t^1/2)": "-s**5 - s",
+  "writhe": 3
+ },
+ "mu": {
+  "components": 2,
+  "linking": {
+   "(0, 1)": "2"
+  },
+  "alexander": "(t - 1)*(t**2 + 1)",
+  "jones(s=t^1/2)": "-s**11 + s**9 - s**7 - s**3",
+  "writhe": 3
+ },
+ "V2": {
+  "components": 1,
+  "linking": {},
+  "alexander": "t**2 - 3*t + 1",
+  "jones(s=t^1/2)": "s**4 - s**2 + 1 - 1/s**2 + s**(-4)",
+  "writhe": 0
+ },
+ "V": {
+  "components": 1,
+  "linking": {},
+  "alexander": "1",
+  "jones(s=t^1/2)": "1",
+  "writhe": 0
+ },
+ "g": {
+  "components": 1,
+  "linking": {},
+  "alexander": "1",
+  "jones(s=t^1/2)": "1",
+  "writhe": 0
+ },
+ "C0": {
+  "components": 2,
+  "linking": {
+   "(0, 1)": "0"
+  },
+  "alexander": "(t - 1)**3",
+  "jones(s=t^1/2)": "s**7 - 2*s**5 + s**3 - 2*s + 1/s - 1/s**3",
+  "writhe": 1
+ },
+ "C2a": {
+  "components": 2,
+  "linking": {
+   "(0, 1)": "3"
+  },
+  "alexander": "(t - 1)*(t**2 - t + 1)*(t**2 + t + 1)",
+  "jones(s=t^1/2)": "-s**17 + s**15 - s**13 + s**11 - s**9 - s**5",
+  "writhe": 5
+ },
+ "K7": {
+  "components": 2,
+  "linking": {
+   "(0, 1)": "3"
+  },
+  "alexander": "(t - 1)*(t**2 - t + 1)*(t**2 + t + 1)",
+  "jones(s=t^1/2)": "-s**17 + s**15 - s**13 + s**11 - s**9 - s**5",
+  "writhe": 7
+ },
+ "C1": {
+  "components": 2,
+  "linking": {
+   "(0, 1)": "5"
+  },
+  "alexander": "(t - 1)*(t**4 + t**3 + t**2 + t + 1)*(t**8 - t**7 + t**5 - t**4 + t**3 - t + 1)",
+  "jones(s=t^1/2)": "-s**17 - s**13",
+  "writhe": 15
+ },
+ "C2b": {
+  "components": 2,
+  "linking": {
+   "(0, 1)": "3"
+  },
+  "alexander": "(t - 1)*(t**2 - t + 1)*(t**2 + t + 1)",
+  "jones(s=t^1/2)": "-s**17 + s**15 - s**13 + s**11 - s**9 - s**5",
+  "writhe": 7
+ },
+ "C3a": {
+  "components": 2,
+  "linking": {
+   "(0, 1)": "0"
+  },
+  "alexander": "(t - 1)**3",
+  "jones(s=t^1/2)": "s**11 - s**9 + s**7 - 2*s**5 + s**3 - 2*s",
+  "writhe": 3
+ },
+ "C3b": {
+  "components": 2,
+  "linking": {
+   "(0, 1)": "1"
+  },
+  "alexander": "(t - 1)*(t**4 - 2*t**3 + t**2 - 2*t + 1)",
+  "jones(s=t^1/2)": "s**13 - 2*s**11 + 2*s**9 - 3*s**7 + 2*s**5 - 2*s**3 + s - 1/s",
+  "writhe": 3
+ },
+ "C3c": {
+  "components": 2,
+  "linking": {
+   "(0, 1)": "0"
+  },
+  "alexander": "(t - 1)**3*(t**2 + 1)",
+  "jones(s=t^1/2)": "s**13 - 2*s**11 + 3*s**9 - 3*s**7 + 2*s**5 - 3*s**3 + s - 1/s",
+  "writhe": 3
+ },
+ "ref jones T(2,2) skein": "-s**5 - s",
+ "ref jones T(2,4) skein": "-s**11 + s**9 - s**7 - s**3",
+ "ref jones 4_1": "s^-4 - s^-2 + 1 - s^2 + s^4",
+ "e_reduced s0^2 in B2": {
+  "alexander": "t - 1",
+  "jones": "-s**5 - s"
+ },
+ "mu_reduced s0^4 in B2": {
+  "alexander": "(t - 1)*(t**2 + 1)",
+  "jones": "-s**11 + s**9 - s**7 - s**3"
+ },
+ "C2a_reduced s0^6 in B2": {
+  "alexander": "(t - 1)*(t**2 - t + 1)*(t**2 + t + 1)",
+  "jones": "-s**17 + s**15 - s**13 + s**11 - s**9 - s**5"
+ },
+ "K7_reduced s0^6 in B2 (positive Markov destabilisation of s0^6 s1)": {
+  "alexander": "(t - 1)*(t**2 - t + 1)*(t**2 + t + 1)",
+  "jones": "-s**17 + s**15 - s**13 + s**11 - s**9 - s**5"
+ },
+ "snappy": {
+  "e": {
+   "crossings_after_simplify": 2,
+   "identify": [],
+   "volume": "-6.46126794490165 E-6"
+  },
+  "mu": {
+   "crossings_after_simplify": 4,
+   "identify": [],
+   "volume": "0"
+  },
+  "V2": {
+   "crossings_after_simplify": 4,
+   "identify": [
+    "m004(0,0)",
+    "4_1(0,0)",
+    "K2_1(0,0)",
+    "K4a1(0,0)",
+    "otet02_00001(0,0)"
+   ],
+   "volume": "2.02988321282"
+  },
+  "C0": {
+   "crossings_after_simplify": 5,
+   "identify": [
+    "m129(0,0)(0,0)",
+    "5^2_1(0,0)(0,0)",
+    "L5a1(0,0)(0,0)",
+    "ooct01_00001(0,0)(0,0)"
+   ],
+   "volume": "3.6638623767"
+  },
+  "C2a": {
+   "crossings_after_simplify": 6,
+   "identify": [],
+   "volume": "0"
+  },
+  "K7": {
+   "crossings_after_simplify": 6,
+   "identify": [],
+   "volume": "0"
+  },
+  "C1": {
+   "crossings_after_simplify": 15,
+   "identify": [],
+   "volume": "0"
+  },
+  "C2b": {
+   "crossings_after_simplify": 6,
+   "identify": [],
+   "volume": "0"
+  },
+  "C3a": {
+   "crossings_after_simplify": 7,
+   "identify": [
+    "m129(0,0)(0,0)",
+    "5^2_1(0,0)(0,0)",
+    "L5a1(0,0)(0,0)",
+    "ooct01_00001(0,0)(0,0)"
+   ],
+   "volume": "3.66386237671"
+  },
+  "C3b": {
+   "crossings_after_simplify": 7,
+   "identify": [
+    "m367(0,0)(0,0)",
+    "7^2_1(0,0)(0,0)",
+    "L7a6(0,0)(0,0)"
+   ],
+   "volume": "4.74949998187"
+  },
+  "C3c": {
+   "crossings_after_simplify": 7,
+   "identify": [
+    "v2942(0,0)(0,0)",
+    "7^2_4(0,0)(0,0)",
+    "L7a3(0,0)(0,0)"
+   ],
+   "volume": "6.13813878909"
+  },
+  "connector mu e^-1 (RL)": {
+   "identify": [
+    "m004(0,0)",
+    "4_1(0,0)",
+    "K2_1(0,0)",
+    "K4a1(0,0)",
+    "otet02_00001(0,0)"
+   ],
+   "volume": "2.0298832128"
+  },
+  "connector C2a e^-1 (R^3L)": {
+   "identify": [
+    "m023(0,0)"
+   ],
+   "volume": "2.9891202829"
+  },
+  "trace rho(mu e^-1)": "3",
+  "trace rho(C0 e^-1)": "2",
+  "trace rho(C2a e^-1)": "5",
+  "trace rho(K7 e^-1)": "2",
+  "trace rho(C1 e^-1)": "2",
+  "trace rho(C2b e^-1)": "7",
+  "trace rho(C3a e^-1)": "6",
+  "trace rho(C3b e^-1)": "6",
+  "trace rho(C3c e^-1)": "7"
+ }
+}

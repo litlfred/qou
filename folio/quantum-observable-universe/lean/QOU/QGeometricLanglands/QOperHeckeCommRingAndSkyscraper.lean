@@ -18,7 +18,7 @@ zero `[Field]` / `field_simp` binders, zero `QOU/Transcendental/` or analytic im
 strictly preserving `AGENTS.md` §3b-tax (`0` global instances on `q_oper_hecke`):
 
 1. **§1 `[CommRing R]` Rank-2 `q`-Connections, `q`-Opers, Borel Transversality, and `q`-Riccati Criterion:**
-   - Lifts `QOU.Mathlib.QOper` (`MathlibExt/QOper.lean`, previously restricted to `[Field K]`)
+   - Lifts `QOper` (`MathlibExt/QOper.lean`, previously restricted to `[Field K]`)
      to an arbitrary commutative ring `[CommRing R]` with unit shift parameter `q : Rˣ`.
    - Proves **`borel_line_invariant_iff_a21_zero`** and **`not_borel_invariant_of_isUnit_a21`**:
      the standard Borel line $L_{\mathrm{Borel}} = R \cdot e_1$ is preserved by $A(x)$ if and only
@@ -49,7 +49,7 @@ strictly preserving `AGENTS.md` §3b-tax (`0` global instances on `q_oper_hecke`
 
 -- Ref: [frenkel2020] Frenkel, Koroteev, Sage & Zeitlin, Adv. Math. 404 (2022) 108464, arXiv:2002.07344
 -- Ref: [koroteev-zeitlin2022] Koroteev & Zeitlin, Sel. Math. 29 (2023) 38, arXiv:2108.04184
--- Ref: [aganagic-frenkel-okounkov2018] Aganagic, Frenkel & Okounkov, Trans. Moscow Math. Soc. 79 (2018) 1-83
+-- Ref: [aganagic2018] Aganagic, Frenkel & Okounkov, Trans. Moscow Math. Soc. 79 (2018) 1-83
 -/
 
 set_option autoImplicit false

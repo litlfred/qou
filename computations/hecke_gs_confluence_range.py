@@ -9,7 +9,7 @@ Bokut & Shiao's theorem is for all n, and nothing here bears on n > 4." This
 script removes that caveat as far as computation can: it runs the same engine at
 every rank from 2 to 12 and finds no failing composition anywhere.
 
-It also answers a question the Lean side ran into. `UGB.GrobnerShirshov.HeckeCompletion`
+It also answers a question the Lean side ran into. `QOU.GrobnerShirshov.HeckeCompletion`
 proves all 92 compositions at `n = 4`, and every family general in `n` **except**
 the four "corner" cases, where both rules are Bokut–Shiao at general depth. Those
 four are proved at fixed depths `(a,b) ∈ {(2,2),(3,2),(2,3),(3,3)}`, and it was
@@ -38,7 +38,7 @@ and `4` alike. Each column of the corner therefore stabilises two below the
 diagonal, and the depth below that point is inert rather than merely cheap.
 That is what makes a depth-general proof possible in the first place, and the
 `b = 2` column is now closed in Lean for every `a` as
-`UGB.GrobnerShirshov.Hecke.BokutShiaoCornerDepth.resolves`.
+`QOU.GrobnerShirshov.Hecke.BokutShiaoCornerDepth.resolves`.
 
 ## Method and faithfulness
 
@@ -250,7 +250,7 @@ def main() -> int:
     w.add_parameter("n_min", 2)
     w.add_parameter("n_max", N_MAX)
     w.add_parameter("deformation_symbol", "h = q - q^{-1}")
-    w.add_parameter("lean_module", "UGB.GrobnerShirshov.HeckeCompletion")
+    w.add_parameter("lean_module", "QOU.GrobnerShirshov.HeckeCompletion")
     w.add_parameter("corner_formula_a_le_b", "2ab - a^2 + 5a + 1 steps, 2 quadratic")
     w.add_parameter("corner_formula_a_gt_b", "b^2 + 3b + 5 steps, 0 quadratic")
     w.add_parameter("stabilisation_threshold", "a = b + 2")

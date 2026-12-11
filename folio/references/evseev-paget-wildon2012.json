@@ -1,0 +1,38 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "evseev-paget-wildon2012",
+  "library": {
+    "docId": "arxiv-1202.0067v3",
+    "dir": "library/arxiv-1202.0067v3",
+    "pdf": "library/arxiv-1202.0067v3/1202.0067v3.pdf",
+    "stage": "candidates",
+    "pages": 33,
+    "sections": 17,
+    "arxiv": "1202.0067v3"
+  },
+  "type": "article",
+  "title": "Character deflations and a generalization of the Murnaghan--Nakayama rule",
+  "author": [
+    {
+      "family": "Evseev",
+      "given": "Anton"
+    },
+    {
+      "family": "Paget",
+      "given": "Rowena"
+    },
+    {
+      "family": "Wildon",
+      "given": "Mark"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2012
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1202.0067",
+  "note": "arXiv:1202.0067 [math.RT]. arXiv preprint (metadata verified via arXiv API). Held at library/arxiv-1202.0067v3/. Rated supporting in the bean qou-jl8h library relevance triage (character deflations, generalised Murnaghan-Nakayama)."
+}

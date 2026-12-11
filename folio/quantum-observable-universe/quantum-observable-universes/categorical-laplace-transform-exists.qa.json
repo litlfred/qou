@@ -1343,6 +1343,80 @@
         "severity": "major",
         "evidence": "The Lean witness is the identity. There is a type error: tr_M lands in End(𝟙), not Hom(𝟙, A). The proof builds a different map, and monoidality is asserted.",
         "notes": "Hand review 2026-11-15 (statement vs Lean); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "e56430b085a1",
+          "ts": "28b20ba56f38",
+          "lean": "dfc542718b7b",
+          "lean_statement": "53a81c371097"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-qou-universes-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:53:34.978Z",
+        "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
+        "severity": "minor",
+        "evidence": "categorical-laplace-transform-exists.md: 'For every endomorphism f ∈ End_C(A) and every s, the value L[f](s) = tr_M(exp_q(-s·)·f) ... is a well-defined element of End(1), and f ↦ L[f](s) is linear.' categorical-laplace-transform-exists.lean:5-7: variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]; noncomputable def laplace (E : Module.End R M) : Module.End R M →ₗ[R] R := LinearMap.trace R M ∘ₗ LinearMap.mulLeft R E",
+        "notes": "Class B: the .md is about End_C(A) in an R-linear category and the Markov trace tr_M : End_C(A) → End(1) (proof: 'built from the evaluation and coevaluation maps'), but the Lean takes only the module model C = Mod_R with the ordinary LinearMap.trace, so it covers a special case of the claimed setting; linearity and the E-arbitrary form are otherwise right, no sorry. Fix (strengthen Lean): state it for an R-linear category C, object A, any R-linear tr_M : (A ⟶ A) →ₗ[R] (𝟙_ C ⟶ 𝟙_ C) and E : A ⟶ A, proving f ↦ tr_M (f ≫ E) (or E ∘ f) is R-linear via Linear.comp_smul / Preadditive.comp_add. Narrative proof is explanatory."
+      },
+      {
+        "field_hash": {
+          "md": "974246d3b5a0",
+          "ts": "1cd23991f728",
+          "lean": "dfc542718b7b",
+          "lean_statement": "53a81c371097"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-qou-universes-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:35:18.269Z",
+        "reviewed_sha": "47c818485d6209e4532f9f3f50969759a344f290",
+        "severity": "major",
+        "evidence": "categorical-laplace-transform-exists.lean:16 '⟨laplace E, fun _ => rfl⟩' with laplace E := LinearMap.trace R M ∘ₗ LinearMap.mulLeft R E",
+        "notes": "Narrowed statement (tr(E_s∘f) is a well-defined element of R and linear in f) is definitional: the witness is defined as trace ∘ₗ mulLeft and the existence is closed by rfl; linearity is by construction of ∘ₗ. E_s is an arbitrary endomorphism with no link to exp_q. Fix: demote to a definition of the Laplace transform, or strengthen the Lean to a substantive property (e.g. the composition law L_{s+t}[f] = L_s[E_t f] from E_{s+t} = E_s E_t via the q-exponential, or the monoidality conjecture)."
+      },
+      {
+        "field_hash": {
+          "md": "68f74b8e3352",
+          "ts": "1cd23991f728",
+          "lean": "d37f5ac12e29",
+          "lean_statement": "be16cf92a201"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-qou-universes-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T01:07:53.617Z",
+        "reviewed_sha": "cfc1c8ecbfb0f4b9db9da179f30ae9e3c5b370c8",
+        "severity": "minor",
+        "evidence": "categorical-laplace-transform-exists.md item 3: 'such that Λ[g](0) = tr(g) and D_{q,s}Λ[g] = -Λ[X ∘ g] for every g' vs categorical-laplace-transform-exists.lean (categorical_laplace_exists, last conjunct): '(∀ g, Dq u v (Λ g) = Λ (-(X * g))) → Λ = laplace w tr X'. For a non-linear Λ (the .md and proof both say no linearity of Λ is assumed) -Λ[X∘g] and Λ[-(X∘g)] differ, so the Lean uniqueness hypothesis is not the .md's; the -proof.md uniqueness step silently uses 'D_{q,s}Λ[g] = Λ[-(X ∘ g)]'.",
+        "notes": "Items 1 and 2 agree (Lean's Lapl[-(X*f)] equals -Lapl[X∘f] by item 1; general u,v cover the Jackson integers at u=1,v=q). Item 3's hypothesis drifts (class B): both versions are true by the same induction, but the Lean proves only the Λ(-(X*g)) form. Fix: change the Lean hypothesis to Dq u v (Λ g) = -(Λ (X * g)) (induction applies ih at X*g, then map_neg/smul_neg) or reword .md item 3 and the proof to Λ[-(X∘g)]. Narrative otherwise explains the recursion well."
+      },
+      {
+        "field_hash": {
+          "md": "68f74b8e3352",
+          "ts": "1cd23991f728",
+          "lean": "648ee20a2d0e",
+          "lean_statement": "ed3ae270a19d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-qou-universes-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T01:25:35.992Z",
+        "reviewed_sha": "cfc1c8ecbfb0f4b9db9da179f30ae9e3c5b370c8",
+        "notes": "Compared .md items 1-3 with categorical_laplace_exists (categorical-laplace-transform-exists.lean:65-72): additivity + c• compatibility (item 1), laplace f 0 = tr f and Dq (laplace f) = -(laplace (X*f)) (item 2), and uniqueness for any Λ : End A → ℕ → T with Λ g 0 = tr g and Dq (Λ g) = -(Λ (X*g)), no linearity assumed (item 3) -- exactly the .md hypotheses. Series recorded as coefficient sequences, [n+1]_q invertibility as chosen inverses w n (ring-first); qint u v with u,v unconstrained is a harmless generalisation covering q-Jackson integers. Narrative proof explains the coefficient recursion and the induction over all g at once, matching the Lean induction generalizing g with ih (X*g). No sorry/axiom in file. Not compiled here: Mathlib oleans absent in this checkout."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2600,6 +2674,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-15T21:55:12.744Z",
+  "updated_at": "2026-12-08T01:25:35.992Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

@@ -40,11 +40,14 @@ export default proposition({
   //  - the scope-(b) marked-pair obstruction (S₄ has no orbit of size ≤ 2 on
   //    P²) is verified in exact arithmetic by `s4_marked_pair_obstruction.py`,
   //    not in Lean;
-  //  - that the Günaydin–Gürsey triple IS complex type remains the cited
-  //    literature input (gunaydin-gursey1973); the theorem says what complex
-  //    type buys, not that this triple has it.
+  //  - the Frobenius–Schur singlet count `sym2Singlets` is the model, cited
+  //    (frobenius-schur1906), not derived.
+  // That the Günaydin–Gürsey triple IS complex type is proved sorry-free in
+  // QOU/StandardModel/OctonionColourTripletComplexType.lean
+  // (`colourTriple_not_selfConjugate`, `colourTriple_sym2_singlet_eq_zero`).
   cites: [
     "gunaydin-gursey1973",
+    "frobenius-schur1906",
     "greenberg1964",
     "han-nambu1965",
     "dixon1994",
@@ -54,8 +57,9 @@ export default proposition({
     "dubois-violette-todorov2018",
     "boyle2020",
   ],
-  lean: { ref: "qou:QOU.EightfoldWay.Sym2GateFSTrichotomy.gate_forces_complex_of_dim_three" },
+  lean: { ref: "qou:QOU.Eightfold.Sym2GateFSTrichotomy.gate_forces_complex_of_dim_three" },
   authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "Statement fix (review ew.json, verdict disagree): added a Scope note under the headline naming the two machine-checked steps (the $\\mathrm{Sym}^2$ gate at dimension three forces complex type, in the Frobenius--Schur singlet-count model cited as frobenius-schur1906; the Günaydin--Gürsey triple is complex type) and marking the Fano/$\\mathrm{PSL}(2,7)$/$S_4$/degeneration content as argument plus exact-arithmetic computation, not Lean. The proof and the body called the triple's complex type a cited input; `OctonionColourTripletComplexType.lean` proves it sorry-free, so both now cite `colourTriple_not_selfConjugate` and `colourTriple_sym2_singlet_eq_zero`, consistent with prop:schur-weyl-eightfold." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): and machine-verified in exact $\\mathbb{Z}[i]$ arithmetic\n(`s4_genus3_competitor_fermat.py`: element-order profile" },
   ],
 });

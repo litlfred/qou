@@ -1,0 +1,34 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "murasugi1958a",
+  "library": {
+    "docId": "murasugi-1958-genus-alternating-knot-i",
+    "dir": "library/murasugi-1958-genus-alternating-knot-i",
+    "pdf": "library/murasugi-1958-genus-alternating-knot-i/murasugi-1958-genus-alternating-knot-i.pdf",
+    "stage": "candidates",
+    "pages": 12,
+    "sections": 12
+  },
+  "type": "article-journal",
+  "title": "On the genus of the alternating knot, I",
+  "author": [
+    {
+      "family": "Murasugi",
+      "given": "Kunio"
+    }
+  ],
+  "container-title": "Journal of the Mathematical Society of Japan",
+  "volume": "10",
+  "issue": "1",
+  "page": "94-105",
+  "issued": {
+    "date-parts": [
+      [
+        1958
+      ]
+    ]
+  },
+  "DOI": "10.2969/jmsj/01010094",
+  "URL": "https://www.jstage.jst.go.jp/article/jmath1948/10/1/10_1_94/_article/-char/en",
+  "note": "Ingested 2026-11-28 (bean qou-oagn) from open-access J-STAGE PDF as library/murasugi-1958-genus-alternating-knot-i (12 pp, embedded English text layer; no PDF committed per public-repo policy). Metadata verified against Crossref (DOI 10.2969/jmsj/01010094) and PDF title page."
+}

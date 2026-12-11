@@ -1,0 +1,37 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "butruille2010",
+  "library": {
+    "docId": "arxiv-math-0612655v1",
+    "dir": "library/arxiv-math-0612655v1",
+    "pdf": "library/arxiv-math-0612655v1/0612655v1.pdf",
+    "stage": "candidates",
+    "pages": 25,
+    "sections": 5,
+    "arxiv": "math/0612655v1"
+  },
+  "type": "chapter",
+  "title": "Homogeneous nearly Kähler manifolds",
+  "author": [
+    {
+      "family": "Butruille",
+      "given": "Jean-Baptiste"
+    }
+  ],
+  "container-title": "Handbook of Pseudo-Riemannian Geometry and Supersymmetry",
+  "collection-title": "IRMA Lectures in Mathematics and Theoretical Physics",
+  "volume": "16",
+  "publisher": "European Mathematical Society",
+  "publisher-place": "Zürich",
+  "page": "399-423",
+  "issued": {
+    "date-parts": [
+      [
+        2010
+      ]
+    ]
+  },
+  "DOI": "10.4171/079-1/12",
+  "URL": "https://arxiv.org/abs/math/0612655",
+  "note": "arXiv:math/0612655v1, ingested with OCR and LaTeX headings at library/arxiv-math-0612655v1/ (25 pp., 5 sections, 29 candidates). English exposition of the 6-dimensional homogeneous nearly-Kahler classification (Theorem 1) and the S^6 = G_2/SU(3) cone/open-orbit construction (§4)."
+}

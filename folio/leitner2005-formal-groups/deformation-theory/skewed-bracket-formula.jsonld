@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/leitner2005-formal-groups/blocks/skewed-bracket-formula",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "skewed-bracket-formula",
+  "kind": "prose",
+  "title": "Display (2.2.2)",
+  "cites": [
+    "references/leitner2005"
+  ],
+  "text": "skewed-bracket-formula.md",
+  "provenance": "authored"
+}

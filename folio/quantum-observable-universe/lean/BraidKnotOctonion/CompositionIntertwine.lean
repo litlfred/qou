@@ -25,7 +25,7 @@ open QOU.BraidKnot.CompositionYoung QOU.BraidKnot.CompositionMinimal
 open QOU.BraidKnot.CompositionMurphy QOU.BraidKnot.HeckeMurphy Equiv
 open QOU.Hecke.TwBasis
 
-variable (K : Type*) [Field K] (q : K) {n : ℕ}
+variable (K : Type*) [CommRing K] (q : K) {n : ℕ}
 
 /-- Conjugation by `d` carries `c`'s Young subgroup into `c'`'s.  This is
 `youngOfComp_conj_of_blockMatch` read elementwise. -/

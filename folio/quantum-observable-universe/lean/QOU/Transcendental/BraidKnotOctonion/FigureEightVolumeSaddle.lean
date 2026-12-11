@@ -19,9 +19,9 @@
   remainder is genuinely research-grade and NOT closed here: (i) the Riemann
   sum `(1/N)∑ⱼ log(2 sin(πj/N)) → −Λ(·)/π` (Lobachevsky; Mathlib has
   `∫ log sin` in `LogTrigonometric`, not the Lobachevsky function); (ii) the
-  saddle/extremum over `k` giving `Vol(4₁) = 6Λ(π/3)`; (iii) the
-  `log(∑) ≈ max log-term` step (the sum is dominated by its largest term to
-  leading exponential order). Each is a separate brick; the full theorem is the
+  saddle/extremum over `k` at `θ = 5π/3` (`k* = ⌊5N/6⌋`) giving `Vol(4₁) = 2Cl₂(π/3)`; (iii) the
+  two-sided finite-sum sandwich `log(max_k P_k) ≤ log ⟨4₁⟩_N ≤ log N + log(max_k P_k)`
+  (`log_sup_le_log_kashaev` and `log_kashaev_le_log_add`). Each is a separate brick; the full theorem is the
   Andersen–Hansen/Ohtsuki analysis. Scoped in bean bca6 / el8w-saddle.
 
   Archimedean (ℝ).
@@ -184,8 +184,8 @@ theorem log_sup_le_log_kashaev (N : ℕ) (hN : 1 ≤ N) :
 /-- **Saddle brick E1, upper half (sorry-free).** `log kashaev` exceeds the max
     log-term by at most `log N`: the sum of `N` terms is at most `N · max`.
     Together with the lower half, `(2π/N)·log kashaev` and `(2π/N)·max log-term`
-    differ by at most `(2π/N)·log N → 0` — the `log(Σ) ≈ max log-term` step of
-    the saddle asymptotic at exponential scale (bean qou-3g69). -/
+    differ by at most `(2π/N)·log N → 0` — the exact two-sided finite-sum sandwich
+    of the saddle squeeze at exponential scale (bean qou-3g69). -/
 theorem log_kashaev_le_log_add (N : ℕ) (hN : 1 ≤ N) :
     Real.log (kashaev N)
       ≤ Real.log N + Real.log ((Finset.range N).sup'
@@ -214,29 +214,29 @@ theorem log_kashaev_le_log_add (N : ℕ) (hN : 1 ≤ N) :
     (E3b) rules out `π/3`. Hence the minimum is `Cl₂(5π/3) = −Cl₂(π/3)`.
     (bean qou-yzs2) -/
 theorem neg_Cl_2_pi_div_three_le {θ : ℝ} (hθ : θ ∈ Set.Icc (0 : ℝ) (2 * π)) :
-    -QOU.Archimedean.Cl_2 (π / 3) ≤ QOU.Archimedean.Cl_2 θ := by
+    -ClausenFunctionMathlibFiller.Cl_2 (π / 3) ≤ ClausenFunctionMathlibFiller.Cl_2 θ := by
   have hpi := Real.pi_pos
   obtain ⟨θ₀, hθ₀mem, hmin⟩ :=
     (isCompact_Icc (a := (0 : ℝ)) (b := 2 * π)).exists_isMinOn
       (Set.nonempty_Icc.mpr (by linarith)) QOU.Knot.continuous_Cl_2.continuousOn
-  have h53 : QOU.Archimedean.Cl_2 (5 * π / 3) = -QOU.Archimedean.Cl_2 (π / 3) := by
+  have h53 : ClausenFunctionMathlibFiller.Cl_2 (5 * π / 3) = -ClausenFunctionMathlibFiller.Cl_2 (π / 3) := by
     have h := QOU.Knot.Cl_2_two_pi_sub (π / 3)
     rw [show 2 * π - π / 3 = 5 * π / 3 by ring] at h
     exact h
-  have hminle : QOU.Archimedean.Cl_2 θ₀ ≤ -QOU.Archimedean.Cl_2 (π / 3) := by
+  have hminle : ClausenFunctionMathlibFiller.Cl_2 θ₀ ≤ -ClausenFunctionMathlibFiller.Cl_2 (π / 3) := by
     have h5mem : (5 * π / 3 : ℝ) ∈ Set.Icc (0 : ℝ) (2 * π) := ⟨by linarith, by linarith⟩
     have := hmin h5mem
     simp only [Set.mem_setOf_eq] at this
     rwa [h53] at this
-  have hneg : QOU.Archimedean.Cl_2 θ₀ < 0 := by
+  have hneg : ClausenFunctionMathlibFiller.Cl_2 θ₀ < 0 := by
     linarith [QOU.Knot.Cl_2_pi_div_three_pos]
   have h00 : θ₀ ≠ 0 := by
-    intro h; rw [h, QOU.Archimedean.Cl_2_zero] at hneg; linarith
+    intro h; rw [h, ClausenFunctionMathlibFiller.Cl_2_zero] at hneg; linarith
   have h2p : θ₀ ≠ 2 * π := by
-    intro h; rw [h, QOU.Archimedean.Cl_2_two_pi] at hneg; linarith
+    intro h; rw [h, ClausenFunctionMathlibFiller.Cl_2_two_pi] at hneg; linarith
   have hint : θ₀ ∈ Set.Ioo (0 : ℝ) (2 * π) :=
     ⟨lt_of_le_of_ne hθ₀mem.1 (Ne.symm h00), lt_of_le_of_ne hθ₀mem.2 h2p⟩
-  have hloc : IsLocalMin QOU.Archimedean.Cl_2 θ₀ :=
+  have hloc : IsLocalMin ClausenFunctionMathlibFiller.Cl_2 θ₀ :=
     hmin.isLocalMin (Icc_mem_nhds hint.1 hint.2)
   have hd := QOU.Knot.hasDerivAt_cl_2 hint.1 hint.2
   have hderiv0 : -Real.log (2 * Real.sin (θ₀ / 2)) = 0 := by
@@ -254,16 +254,16 @@ theorem neg_Cl_2_pi_div_three_le {θ : ℝ} (hθ : θ ∈ Set.Icc (0 : ℝ) (2 *
   · exfalso
     rw [h13] at hneg
     linarith [QOU.Knot.Cl_2_pi_div_three_pos]
-  · have hval : QOU.Archimedean.Cl_2 θ₀ = -QOU.Archimedean.Cl_2 (π / 3) := by
+  · have hval : ClausenFunctionMathlibFiller.Cl_2 θ₀ = -ClausenFunctionMathlibFiller.Cl_2 (π / 3) := by
       rw [h53']; exact h53
-    calc -QOU.Archimedean.Cl_2 (π / 3) = QOU.Archimedean.Cl_2 θ₀ := hval.symm
-      _ ≤ QOU.Archimedean.Cl_2 θ := hmin hθ
+    calc -ClausenFunctionMathlibFiller.Cl_2 (π / 3) = ClausenFunctionMathlibFiller.Cl_2 θ₀ := hval.symm
+      _ ≤ ClausenFunctionMathlibFiller.Cl_2 θ := hmin hθ
 
 /-- **E3 corollary — the saddle max bound.** For `x ∈ [0,1]`,
     `−2Cl₂(2πx) ≤ 2Cl₂(π/3)`: the continuum saddle functional is bounded by the
     figure-eight volume `Vol(4₁) = 2Cl₂(π/3)`. -/
 theorem neg_two_Cl_2_le {x : ℝ} (hx : x ∈ Set.Icc (0 : ℝ) 1) :
-    -2 * QOU.Archimedean.Cl_2 (2 * π * x) ≤ 2 * QOU.Archimedean.Cl_2 (π / 3) := by
+    -2 * ClausenFunctionMathlibFiller.Cl_2 (2 * π * x) ≤ 2 * ClausenFunctionMathlibFiller.Cl_2 (π / 3) := by
   have hpi := Real.pi_pos
   have h := neg_Cl_2_pi_div_three_le (θ := 2 * π * x)
     ⟨by nlinarith [hx.1], by nlinarith [hx.2]⟩
@@ -272,7 +272,7 @@ theorem neg_two_Cl_2_le {x : ℝ} (hx : x ∈ Set.Icc (0 : ℝ) 1) :
 /-- **E3 corollary — the saddle max is attained at `x = 5/6`.**
     `−2Cl₂(2π·(5/6)) = 2Cl₂(π/3)` — the Kashaev saddle location. -/
 theorem neg_two_Cl_2_at_five_sixths :
-    -2 * QOU.Archimedean.Cl_2 (2 * π * (5 / 6)) = 2 * QOU.Archimedean.Cl_2 (π / 3) := by
+    -2 * ClausenFunctionMathlibFiller.Cl_2 (2 * π * (5 / 6)) = 2 * ClausenFunctionMathlibFiller.Cl_2 (π / 3) := by
   have h := QOU.Knot.Cl_2_two_pi_sub (π / 3)
   rw [show 2 * π * (5 / 6 : ℝ) = 2 * π - π / 3 by ring, h]
   ring

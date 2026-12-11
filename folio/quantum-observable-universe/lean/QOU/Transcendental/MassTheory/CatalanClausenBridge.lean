@@ -1,5 +1,4 @@
-import MathlibExt.ClausenFunctionMathlibFiller
-import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence
+import QOU.Transcendental.MassTheory.CatalanClausenBridge.SummableCatalanSummand
 
 /-!
 # QOU.Archimedean.CatalanClausenBridge — the two Catalan definitions agree
@@ -9,7 +8,7 @@ other, and until now nothing connected them:
 
 * `QOU.Archimedean.HyperbolicVolumeTranscendence.catalan_G`
   `:= ∑' k, (-1)^k / (2k+1)^2` — the alternating series;
-* `QOU.Archimedean.ClausenFunctionMathlibFiller.Catalan_constant`
+* `ClausenFunctionMathlibFiller.Catalan_constant`
   `:= Cl_2 (π/2)`, where `Cl_2 θ := ∑' k, sin((k+1)θ) / (k+1)^2` — the Clausen value.
 
 The filler's `catalan_constant_eq_cl_2_pi_over_2` is `rfl`: it restates a *definition*
@@ -36,39 +35,18 @@ improper integrand, and still correctly classified External by
 `docs/audits/2026-06-03-lean-axiom-tractability-triage.md`. What this file does supply is
 the *other* half of that identity's bridge, so the residual gap is now exactly the
 integral representation and nothing else.
--/
 
-open Real QOU.Archimedean
+The earlier steps of this file are a chain of modules under `CatalanClausenBridge/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T1 catalan_G_eq_Cl_2_pi_div_two
+-/
+open Real QOU.Archimedean _root_.ConstantOffOnePoint _root_.ClausenFunctionMathlibFiller _root_.DilogReflection _root_.BlochWignerLobachevsky
+open _root_.ClausenFunctionMathlibFiller
 
 namespace QOU.Archimedean
-
-
-theorem cos_nat_mul_pi' (k : Nat) : Real.cos ((k : Real) * Real.pi) = (-1)^k := by
-  induction k with
-  | zero => simp
-  | succ n ih =>
-      have : ((n+1 : Nat) : Real) * Real.pi = (n : Real) * Real.pi + Real.pi := by
-        push_cast; ring
-      rw [this, Real.cos_add_pi, ih]; ring
-
--- summability of the Catalan summand, as its own step
-theorem summable_catalan_summand :
-    Summable (fun k : Nat => (-1 : Real)^k / (2*(k : Real)+1)^2) := by
-  have hbase : Summable (fun n : Nat => 1 / ((n + 1 : Nat) : Real) ^ 2) :=
-    (summable_nat_add_iff 1).mpr (Real.summable_one_div_nat_pow.mpr one_lt_two)
-  refine Summable.of_abs ?_
-  refine Summable.of_nonneg_of_le (fun k => abs_nonneg _) (fun k => ?_) hbase
-  have hk : (0 : Real) <= (k : Real) := k.cast_nonneg
-  have hpos : (0 : Real) < ((k : Real) + 1)^2 := by positivity
-  have h1 : |(-1 : Real)^k / (2*(k : Real)+1)^2| = 1 / (2*(k : Real)+1)^2 := by
-    rw [abs_div, abs_pow, abs_neg, abs_one, one_pow,
-        abs_of_nonneg (by positivity : (0:Real) <= (2*(k : Real)+1)^2)]
-  rw [h1]
-  have h2 : (1 : Real) / (((k : Nat) + 1 : Nat) : Real)^2 = 1 / ((k : Real)+1)^2 := by
-    push_cast; ring
-  rw [h2]
-  apply one_div_le_one_div_of_le hpos
-  nlinarith [hk]
+open _root_.BlochWignerLobachevsky _root_.DilogReflection _root_.ConstantOffOnePoint
+open _root_.ClausenFunctionMathlibFiller
 
 theorem catalan_G_eq_Cl_2_pi_div_two : catalan_G = Cl_2 (Real.pi / 2) := by
   set f : Nat -> Real := fun k => Real.sin (((k : Real) + 1) * (Real.pi/2)) / ((k : Real) + 1)^2

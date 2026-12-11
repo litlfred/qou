@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "beardon1983",
+  "type": "book",
+  "title": "The Geometry of Discrete Groups",
+  "author": [
+    {
+      "family": "Beardon",
+      "given": "Alan F."
+    }
+  ],
+  "publisher": "Springer",
+  "publisher-place": "New York",
+  "collection-title": "Graduate Texts in Mathematics",
+  "collection-number": "91",
+  "issued": {
+    "date-parts": [
+      [
+        1983
+      ]
+    ]
+  },
+  "DOI": "10.1007/978-1-4612-1146-4",
+  "URL": "https://doi.org/10.1007/978-1-4612-1146-4",
+  "note": "Graduate Texts in Mathematics 91; metadata verified via CrossRef (DOI 10.1007/978-1-4612-1146-4). Cited for Theorem 7.13.1 (the hyperbolic area of a geodesic triangle in H^2 equals its angle defect pi - alpha - beta - gamma) and Theorem 10.4.3 (hyperbolic Gauss-Bonnet area -2*pi*chi = 4*pi*(g - 1) of a compact Riemann surface of genus g >= 2)."
+}

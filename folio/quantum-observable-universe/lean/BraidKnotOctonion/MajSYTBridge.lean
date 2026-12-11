@@ -4,7 +4,7 @@ import HeckeTemperleyLieb.Mathlib.StandardYoungTableau
 /-!
 # QOU.Mathlib.MajSYTBridge — `SYTe` is the corpus's standard Young tableau
 
-`QOU.Mathlib.MajStandardization.SYTe μ` presents a standard tableau as an ordering of the cells
+`MajStandardization.SYTe μ` presents a standard tableau as an ordering of the cells
 (`e : Cell μ ≃ Fin |μ|`, increasing along rows and down columns, entries `0, …, |μ|−1`).
 `QOU.Mathlib.StandardYoungTableau μ` presents it as a semistandard tableau whose entry map is a
 bijection of the cells onto `{1, …, |μ|}`.
@@ -21,8 +21,9 @@ Pure finite combinatorics on `ℕ`; nothing archimedean.
 -/
 
 namespace QOU.Mathlib.MajSYTBridge
+open _root_.LagrangeCoeffSum _root_.VandermondeUpdateRatio
 
-open Finset YoungDiagram Polynomial QOU.Mathlib.MajStandardization QOU.Mathlib.MajFormula
+open Finset YoungDiagram Polynomial MajStandardization QOU.Mathlib.MajFormula
 
 variable {μ : YoungDiagram}
 
@@ -167,7 +168,7 @@ noncomputable def sytEquiv (μ : YoungDiagram) : SYTe μ ≃ StandardYoungTablea
 /-- The number of `SYTe μ` is the corpus's `#SYT(μ)`. -/
 theorem card_SYTe (μ : YoungDiagram) :
     Fintype.card (SYTe μ) = numStandardYoungTableaux μ := by
-  rw [numStandardYoungTableaux, ← Nat.card_eq_fintype_card]
+  rw [numStandardYoungTableaux_eq_natCard, ← Nat.card_eq_fintype_card]
   exact Nat.card_congr (sytEquiv μ)
 
 /-- **`maj` generating function at `q = 1`:** `∑_{T ∈ SYT(μ)} 1^{maj T} = #SYT(μ)`. -/

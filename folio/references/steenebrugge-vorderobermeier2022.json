@@ -1,0 +1,38 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "steenebrugge-vorderobermeier2022",
+  "library": {
+    "docId": "arxiv-2103.07383v1",
+    "dir": "library/arxiv-2103.07383v1",
+    "pdf": "library/arxiv-2103.07383v1/2103.07383v1.pdf",
+    "stage": "candidates",
+    "pages": 31,
+    "sections": 15,
+    "arxiv": "2103.07383v1"
+  },
+  "type": "article-journal",
+  "title": "On the Analyticity of Critical Points of the Generalized Integral Menger Curvature in the Hilbert Case",
+  "author": [
+    {
+      "family": "Steenebrügge",
+      "given": "Daniel"
+    },
+    {
+      "family": "Vorderobermeier",
+      "given": "Nicole"
+    }
+  ],
+  "container-title": "Nonlinear Analysis",
+  "volume": "221",
+  "page": "112858",
+  "issued": {
+    "date-parts": [
+      [
+        2022
+      ]
+    ]
+  },
+  "DOI": "10.1016/j.na.2022.112858",
+  "URL": "https://doi.org/10.1016/j.na.2022.112858",
+  "note": "arXiv:2103.07383 [math.AP]. Crossref-verified DOI 10.1016/j.na.2022.112858. Held at library/arxiv-2103.07383v1/. Rated supporting in the bean qou-jl8h library relevance triage (analyticity of critical points of Menger curvature energies)."
+}

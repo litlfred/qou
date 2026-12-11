@@ -1,0 +1,18 @@
+q0 = 1.109978582751380807591669  dps (quadrature) = 40
+== K1: Kenyon per-edge term = (2/pi) Ti_2(tan theta); dK/d ln c = 2 theta/pi ==
+  theta = 0.26179939: K = 0.16925488922028892208  (2/pi)Ti2 = 0.16925488922028892208
+  theta = 0.52359878: K = 0.35534119725439924159  (2/pi)Ti2 = 0.35534119725439924159
+  theta = 0.78539816: K = 0.58312180806163756028  (2/pi)Ti2 = 0.58312180806163756028
+  theta = 1.0471976: K = 0.90464734158845408729  (2/pi)Ti2 = 0.90464734158845408729
+  theta = 1.3: K = 1.4567802567000173906  (2/pi)Ti2 = 1.4567802567000173906
+  max |K - (2/pi) Ti_2| = 2.3e-41;  max |dK/dln c - 2 theta/pi| = 0.0
+== K2: f(x) = h ln (spanning-tree count of the radial parallel-edge network) ==
+  max |h ln det - f| = 8.48e-66;  max |df/dln x - h Sum P_UST| = 7.24e-71
+== K3: Sum_k f(1/r_k) as a spanning-tree count (unknot ladder, K = 6) ==
+  h ln(tree count) = 3.72947745674690444923858  Sum f(1/r_k) = 3.72947745674690444923858
+== K4: q -> 1 per rung; real and imaginary parts of Li_2(i sqrt c) ==
+  max |-Li2(-x) + 4 Re Li2(i sqrt x)|, |Ti2(c) - Im Li2(ic)| = 0.0
+  q = 1 + 1e-2: f_q(1/r) at r = 3: 0.309034100598812  vs -Li2(-1/3) = 0.309033126487808
+  q = 1 + 1e-3: f_q(1/r) at r = 3: 0.309033136316831  vs -Li2(-1/3) = 0.309033126487808
+  q = 1 + 1e-4: f_q(1/r) at r = 3: 0.309033126586187  vs -Li2(-1/3) = 0.309033126487808
+  reading: Kenyon (critical, 2D isoradial): log-det per edge = Int P_UST(e) d ln c with P = (2/pi) arctan c; QOU slot (real q): Int h Sum_m P_m d ln x with P_m = Fermi/ASEP occupation x q^-(2m+1)/(1 + x q^-(2m+1)).

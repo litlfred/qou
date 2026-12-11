@@ -1,0 +1,42 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "halacheva-et-al2021",
+  "library": {
+    "docId": "arxiv-2101.05931v3",
+    "dir": "library/arxiv-2101.05931v3",
+    "pdf": "library/arxiv-2101.05931v3/2101.05931v3.pdf",
+    "stage": "candidates",
+    "pages": 26,
+    "sections": 27,
+    "arxiv": "2101.05931v3"
+  },
+  "type": "article",
+  "title": "Categorical braid group actions and cactus groups",
+  "author": [
+    {
+      "family": "Halacheva",
+      "given": "Iva"
+    },
+    {
+      "family": "Licata",
+      "given": "Anthony"
+    },
+    {
+      "family": "Losev",
+      "given": "Ivan"
+    },
+    {
+      "family": "Yacobi",
+      "given": "Oded"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2021
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/2101.05931",
+  "note": "arXiv:2101.05931 [math.RT]. arXiv preprint (metadata verified via arXiv API). Held at library/arxiv-2101.05931v3/. Rated supporting in the bean qou-jl8h library relevance triage (categorical braid group actions via Rickard complexes)."
+}

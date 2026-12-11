@@ -20,5 +20,5 @@ export default definition({
   lean: { ref: "qou:QOU.Confinement.PerNucleonChannelDecomposition",
     validation: "not_checked",
   },
-  uses: ["def:typed-crossing-operator"],
+  uses: ["def:typed-crossing-operator", "thm:markov-trace-ring-level"],
 });

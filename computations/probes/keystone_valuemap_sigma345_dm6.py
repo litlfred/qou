@@ -38,7 +38,7 @@ No fit; the S-matrix is transcribed verbatim from the validated (2,3,5) probe
 
 Output: keystone-valuemap-sigma345-dm6.witness.json
 
-# Ref: [hikami2005brieskorn] https://doi.org/10.1063/1.1834694 (eqs. 3.1, 3.8)
+# Ref: [hikami2005brieskorn] https://doi.org/10.1142/S0129167X05003004 (eqs. 3.1, 3.8)
 """
 from __future__ import annotations
 

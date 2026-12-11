@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration Uq.casimir_central proves that FE + (qK + q⁻¹K⁻¹)/(q − q⁻¹)² is central in U_q(sl₂) over a field with q ≠ 0 and q − q⁻¹ ≠ 0; the action by [j]_q[j+1]_q on V_j and the case of a general ground ring are not formalised." },
     {
       kind: "caveat",
       date: "2026-11-15",
@@ -13,7 +14,7 @@ export default proposition({
   ],
   label: "prop:q-casimir-exists",
   title: "Existence of the $q$-Casimir element",
-  lean: { ref: "qou:QOU.QCasimir.not_exists_unconstrained",
+  lean: { ref: "qou:QOU.UqSl2.Uq.casimir_central",
     validation: "not_checked",
   },
   uses: ["def:q-casimir"],

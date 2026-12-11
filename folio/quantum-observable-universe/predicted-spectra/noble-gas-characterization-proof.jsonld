@@ -2,21 +2,21 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prf-noble-gas-characterization",
+  "@id": "papers/quantum-observable-universe/blocks/rem-noble-gas-characterization-sketch",
   "@type": [
-    "folio-assistant-sci:Proof",
+    "folio-assistant-core:Remark",
     "doco:Section"
   ],
-  "label": "prf:noble-gas-characterization",
-  "kind": "proof",
-  "title": "Proof of Noble gas characterization: a full shell has no free linking site",
+  "label": "rem:noble-gas-characterization-sketch",
+  "kind": "remark",
+  "title": "Argument sketch linking closed sub-Hopf partitions to chemical inertness",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-noble-gas-characterization"
+    "papers/quantum-observable-universe/blocks/rem-noble-gas-characterization"
   ],
+  "interprets": "papers/quantum-observable-universe/blocks/rem-noble-gas-characterization",
   "text": "noble-gas-characterization-proof.md",
   "provenance": "authored"
 }

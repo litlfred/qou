@@ -5,12 +5,15 @@ export default conjecture({
   title:
     "Osterwalder--Schrader reflection positivity from the Reeb $\\mathbb{Z}_2$",
   lean: {
-    ref: "qou:QOU.Observations.AppendixSurreals.OSReflectionPositivity",
+    ref: "qou:QOU.AppendixSurreals.OSReflectionPositivity",
     validation: "not_checked",
   },
   uses: [
     "prop:reeb-u1-chart-swap",
-    "thm:categorical-reeb-exists",
+    "def:reeb-thermal-circle",
+    "def:reeb-charge-circle",
+    "rem:reeb-u1-five-roles",
+    "conj:categorical-reeb-exists",
     "def:contact-affine-chart",
     "def:frobenius-hopf-aether",
     "def:archimedean-realization-functor",

@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "li2002",
+  "type": "book",
+  "title": "Noncommutative Gröbner Bases and Filtered-Graded Transfer",
+  "author": [
+    {
+      "family": "Li",
+      "given": "Huishi"
+    }
+  ],
+  "publisher": "Springer-Verlag",
+  "publisher-place": "Berlin",
+  "collection-title": "Lecture Notes in Mathematics",
+  "collection-number": 1795,
+  "issued": {
+    "date-parts": [
+      [
+        2002
+      ]
+    ]
+  },
+  "note": "Cited as [18] in the bibliography of Leitner's 2005 dissertation (leitner2005, library/leitner2005-thesis/sections/sec-020-references.md). Metadata as printed there."
+}

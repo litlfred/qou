@@ -1,0 +1,46 @@
+Theorème 1.2. Les seuls espaces homogènes strictement NK simplement connexes de
+dimension 6 sont isomorphes à G/H où G et H sont les groupes de Lie donnés dans la
+liste :
+-G=Sx $3 et H = {1}
+- G=G) et H est SU(3) (dans ce cas G/H est la sphère de dimension 6) ou un de
+ses sous-groupes finis
+- G= Sp(2) et H = $' x SU(2) (alors G/H est l’espace projectif complexe CP(3))
+ou un de ses sous-groupes finis
+-G=SU(3), H = St x St et G/H est l’espace de drapeaux F(1,2)
+De plus sur chacun de ces espaces homogènes il y a une seule structure presque complexe
+NK invariante à isomorphisme près.
+
+Pour achever la classification il faudra examiner les quotients finis des espaces ho-
+mogènes dont la liste est dans le théorème[L2] En effet les variétés SNK sont compactes,
+de groupe fondamental fini d’après Nagy ([13]). En dimension 6 cela résultait déjà de la
+démonstration par Gray dans [7] qu’elles sont d’Einstein, à courbure scalaire strictement
+positive.
+
+Dans la section 2, des préliminaires algébriques à la classification permettent d’établir
+une première liste des groupes G et H tels que leur quotient G/H est suceptible d’ad-
+mettre une structure SNK invariante. Dans la section 3, on traite le cas jugé le plus
+difficile du produit de sphères S° x S%. En résolvant l'équation différentielle de Reyes
+Carrion [15], qui caractérise les variétés SNK en dimension 6, sur l’espace des 2-formes
+invariantes, on montre que S° x S® admet une seule structure homogène SNK correspon-
+dant à la construction de Ledger et Obata dans [12] d'un espace 3-symétrique. Dans la
+section 4 on traite plusieurs cas qui se ramènent au précédent. Dans la section 5 et la
+section 6, le moyen de déterminer les structures presques hermitiennes invariantes de
+F(1,2) et CP(3) est de décomposer la représentation linéaire isotropique en représenta-
+tions irréductibles. Cette recherche apparaît liée à la théorie des espaces de twisteurs des
+variétés de dimension 4 (ici CP(2) et S* respectivement.) Il faut alors calculer quelles
+sont NK. Enfin dans la section 7, la donnée d'une structure NK de la sphère 55 est
+rappelée être équivalente à la donnée d’une 3-forme générique constante sur l’espace
+euclidien R’ et cela termine notre étude.
+
+2. PRELIMINAIRES
+
+Une variété riemannienne (M”,g,J) est dite presque hermitienne si la métrique g
+et la structure presque complexe J vérifient g(JX, JY) = g(X,Y) quels que soient les
+champs de vecteurs X et Y, donnant une reduction du fibré principal SO(M) a U(n),
+notée U(M). Soit V la connexion de Levi-Civitä de g, w = g(J.,.) la forme de Kahler.
+Soit AC:0+(02) M le sous-fibré des 2-formes v de M vérifiant v(JX, JY) = —v(X,Y). Le
+tenseur Vw est une section de T*M @ A@)+.2) 14, Il s'agit d’un fibré associé de U(M)
+et on peut voir alternativement Vw comme une fonction équivariante de U(M) dans
+V* @ AP)+O2)V* où V est un espace vectoriel hermitien avec dimgV = n. Or il se dé-
+compose, comme espace de représentation de U(n), en quatre sous-espaces irréductibles
+non isomorphes, notés W1,W2,W3, Wa. Selon que Vw prend ses valeurs dans un des

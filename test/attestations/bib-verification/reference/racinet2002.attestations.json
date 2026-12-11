@@ -1,0 +1,55 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "racinet2002",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 530,
+      "entry": {
+        "id": "racinet2002",
+        "source": {
+          "kind": "external",
+          "url": "https://arxiv.org/abs/math/0202142"
+        },
+        "status": "partial",
+        "verified_at": "2026-11-29T12:00:00Z",
+        "verified_by": {
+          "kind": "agent",
+          "model": "claude-opus-5-5"
+        },
+        "note": "Bibliographic metadata checked through the web-search route (see folio/references/racinet2002.json note). Full text NOT read and NOT ingested: arxiv.org, export.arxiv.org, doi.org and publisher hosts return 403 from the agent proxy (2026-11-29). Locators below are from abstract pages or rendered-HTML excerpts; confirm against the PDF before citing a theorem number.",
+        "relevance": {
+          "verdict": "supporting",
+          "rationale": "Double shuffle as a torsor (DMR) and its extension to roots of unity: the 'invariant' the owner asks about exists here as the set of group-like series satisfying both shuffle and stuffle, i.e. the overlap obstruction between two product structures on one alphabet.",
+          "keyResults": [
+            {
+              "locator": "Main theorem (DMR torsor; motivic \u21d2 double shuffle); numbers not read",
+              "statement": "The regularised double shuffle relations define a pro-unipotent torsor under a group DMR_0 whose Lie algebra is graded and free-polynomial; associator relations imply them; the theory extends to N-th roots of unity.",
+              "useForFolio": "Mapping note for the owner question on a higher analogue of S-polynomials/Gr\u00f6bner bases intermediating with polylogarithms and path-ordered exponentials (gs-polylog mapping.md, 2026-11-29).",
+              "targets": [
+                "QOU.MathlibExt (MagnusChenAndAssociatorConjugation.lean)",
+                "QOU.BraidsAndKnots.HAdicDrinfeld.FormalBridgeA (PR #10310)"
+              ]
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "ingest-full-text",
+              "rationale": "PDF needed in uploads/ (host blocked from sandbox).",
+              "target": "library/"
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-5-5"
+          },
+          "assessed_at": "2026-11-29T12:00:00Z"
+        }
+      }
+    }
+  ]
+}

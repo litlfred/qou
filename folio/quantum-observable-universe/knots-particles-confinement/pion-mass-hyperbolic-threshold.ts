@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   interprets: "prop:meson-scale-independence",
   label: "rem:pion-mass-hyperbolic-threshold",
-  title: "Why $m_\\pi$ is a calibration: the pion sits below the hyperbolic threshold",
+  title: "Calibration role of $m_\\pi$ below the hyperbolic volume threshold",
   tags: ["pion", "meson", "hyperbolic-volume", "calibration", "mass"],
   uses: [
     "prop:meson-scale-independence",

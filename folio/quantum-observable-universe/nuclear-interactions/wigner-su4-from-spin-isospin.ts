@@ -9,6 +9,7 @@ export default conjecture({
     validation: "not_checked",
   },
   authorNotes: [
+    { kind: "status", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: FALSE + EMPIRICAL-IN-STATEMENT + VACUOUS-LEAN. \"SU(4) = SU(2)_S × SU(2)_I\" is false: SU(2)×SU(2) (dim 6) is a proper subgroup of SU(4) (dim 15); Wigner's SU(4) *contains* it. The class uses the measured B_AME in a field, and both E_gate and c are free functions, so the two \"laws\" define them. Λ⁴ℂ⁴ = trivial rep is correct.", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
     {
       kind: "note",
       date: "2026-09-05",

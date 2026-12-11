@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "cottingham1963",
+  "type": "article-journal",
+  "title": "The neutron proton mass difference and electron scattering experiments",
+  "author": [
+    {
+      "family": "Cottingham",
+      "given": "W. N."
+    }
+  ],
+  "container-title": "Annals of Physics",
+  "volume": "25",
+  "issue": "3",
+  "page": "424-432",
+  "issued": {
+    "date-parts": [
+      [
+        1963
+      ]
+    ]
+  },
+  "DOI": "10.1016/0003-4916(63)90023-X",
+  "URL": "https://doi.org/10.1016/0003-4916(63)90023-X"
+}

@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/conj-color-superconductivity-borromean",
@@ -15,8 +14,9 @@
   "kind": "conjecture",
   "title": "Color superconductivity as Borromean-to-Hopf topological reconfiguration",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-borromean-hopf-energy-crossover",
-    "papers/quantum-observable-universe/blocks/rem-deconfinement-golden-threshold"
+    "papers/quantum-observable-universe/blocks/rem-borromean-hopf-energy-crossover",
+    "papers/quantum-observable-universe/blocks/rem-deconfinement-golden-threshold",
+    "papers/quantum-observable-universe/blocks/def-borromean-quark"
   ],
   "cites": [
     "references/alford1999"
@@ -32,7 +32,7 @@
     "color-flavor-locking",
     "neutron-star"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.first_order_transition",
+  "leanRef": "qou:QOU.Archimedean.first_order_transition",
   "text": "color-superconductivity-borromean.md",
   "leanSource": "color-superconductivity-borromean.lean",
   "provenance": "authored"

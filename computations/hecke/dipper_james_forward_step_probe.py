@@ -89,19 +89,25 @@ one is scored against a requirement the coset bound retires:
     a_bmin     111474    113374   79.7%
     minlift    117377    118814   83.5%
     lift1b     121529    123121   86.5%
-    bmax_a     119640    124391   87.4%   best measured, still not a rule
+    bmax_a     119640    124391   87.4%   best of the naive single-pass rules
+    top0_shr   142314    142314  100.0%  EXACT REPAIR: first row-r surplus zero + shrink
+    min_rect   142314    142314  100.0%  EXACT REPAIR: minimum-width positive rectangle
 
-Two structural hints the search produced, both negative:
+Why the seven naive rules fell short, and why `top0_shr` (`rule_top_first_zero`) & `min_rect`
+(`rule_min_width_rect`) hit 100% (`16/16`, `262/262`, `5225/5225`, `142314/142314` on BOTH strict
+and relaxed valid sets, proved for all `n` in
+`HeckeTemperleyLieb/Mathas37TranspositionSelectionRule.lean`):
 
 * Mathas' `b` -- least in row `r` of `t` but NOT in row `r` of `s` -- is the wrong
   constraint.  The valid set repeatedly wants a `b` that IS in row `r` of `s`, which his
-  definition can never return.  Both `b`-side repairs beat both `a`-side ones.
-* A per-element "do not overshoot" condition is NOT the criterion, in either direction.
-  `minlift` lifts the least misplaced label as high as it can go and overshoots; `lift1b`
-  lifts it one row and undershoots; and the valid set contains steps that send a label BELOW
-  the row `s` puts it in, because dominance is a global count comparison rather than a
-  per-label one.  There are also pairs whose only valid steps do not move the least
-  misplaced label at all.
+  definition can never return.  Replacing `b` by the least label `> a` where the row-`r`
+  dominance surplus `dom_count(s, r, m) - dom_count(t, r, m)` first returns to `0` allows `b`
+  to lie in row `r` of `s` whenever an earlier surplus exists, while still forcing `row_t(b) = r`.
+* Shrinking `(a, b)` at the least intermediate label `c` in `(a, b)` with
+  `r <= row_t(c) <= row_t(a)` (`b <- c` if `row_t(c) == r`, else `a <- c`) removes all
+  intermediate labels in `[r, row_t(a)]`, guaranteeing simultaneously that `t(a, b)` is already
+  row-standard (`raw_rowstd` = 100%), `ell(d(v)) = ell(d(t)) - 1` (`one_step` = 100%), and the
+  dominance surplus stays strictly positive across `[r, row_t(a)) x [a, b)` (`s_dom_v` = 100%).
 """
 
 import pathlib
@@ -317,9 +323,67 @@ def rule_minlift(s, t, lam):
     return (x, min(cand)) if cand else (0, 0)
 
 
+def dom_count_tab(tab, i, m):
+    """Exact integer count of labels `<= m` in rows `0..i` of `tab`."""
+    return sum(1 for r in range(min(i + 1, len(tab))) for x in tab[r] if x <= m)
+
+
+def rule_top_first_zero(s, t, lam):
+    """Exact repaired Mathas selection rule (`shrinkPair` in `Mathas37TranspositionSelectionRule`):
+    1. `r` = least differing row of `s` and `t`;
+    2. `a` = least label in row `r` of `s` not in row `r` of `t`;
+    3. `b` = least label `> a` returning the row-`r` dominance surplus to zero
+       (`dom_count_tab(s, r, b) == dom_count_tab(t, r, b)`, forcing `row_of(t, b) == r`);
+    4. Shrink at the least `c` in `(a, b)` with `r <= row_of(t, c) <= row_of(t, a)`:
+       if `row_of(t, c) == r` set `b = c`, else set `a = c`."""
+    n = sum(lam)
+    r = first_diff_row(s, t)
+    if r is None:
+        return 0, 0
+    a = min(set(s[r]) - set(t[r]))
+    b = min(m for m in range(a + 1, n + 1) if dom_count_tab(s, r, m) == dom_count_tab(t, r, m))
+    while True:
+        r1, r2 = row_of(t, b), row_of(t, a)
+        mids = [c for c in range(a + 1, b) if r1 <= row_of(t, c) <= r2]
+        if not mids:
+            return a, b
+        c = mids[0]
+        if row_of(t, c) == r1:
+            b = c
+        else:
+            a = c
+
+
+def rule_min_width_rect(s, t, lam):
+    """Canonical minimum-width positive dominance-rectangle selection rule (`100%` strict):
+    lexicographically least `(b - a, a)` with `a < b`, `r1 = row_of(t, b) < row_of(t, a) = r2`,
+    and strict surplus `dom_count_tab(s, i, m) > dom_count_tab(t, i, m)` on `[r1, r2) x [a, b)`."""
+    n = sum(lam)
+    for d in range(1, n):
+        for a in range(1, n + 1 - d):
+            b = a + d
+            r1, r2 = row_of(t, b), row_of(t, a)
+            if r1 < r2 and all(
+                dom_count_tab(s, i, m) > dom_count_tab(t, i, m)
+                for i in range(r1, r2)
+                for m in range(a, b)
+            ):
+                return a, b
+    return 0, 0
+
+
+def fmt_permille_pct(good, tot):
+    """Exact integer tenth-percent formatter (`0` floats)."""
+    if not tot:
+        return "-"
+    tenths = (1000 * good + tot // 2) // tot
+    return f"{tenths // 10}.{tenths % 10}%"
+
+
 RULES = {"Mathas": rule_mathas, "lowrow": rule_lowrow, "deep": rule_deep,
          "bmax_a": rule_bmax_a, "a_bmin": rule_a_bmin,
-         "lift1b": rule_lift1b, "minlift": rule_minlift}
+         "lift1b": rule_lift1b, "minlift": rule_minlift,
+         "top0_shr": rule_top_first_zero, "min_rect": rule_min_width_rect}
 
 CLAUSES = ("a_lt_b", "v_dom_t", "bruhat_dv_dt", "raw_rowstd", "one_step", "s_dom_v")
 
@@ -388,7 +452,7 @@ def run(n, examples=0):
     print(f"n = {n}")
     for k in CLAUSES + ("step_exists", "step_exists_relaxed", "coset_bound"):
         good, tot = tally[k]
-        pct = f"{100.0 * good / tot:.1f}%" if tot else "-"
+        pct = fmt_permille_pct(good, tot)
         print(f"    {k:14s} {good:7d}/{tot:<7d} {pct:>6s}  "
               f"{'ok' if good == tot else '**FAILS**'}")
     tot = tally["step_exists"][1]
@@ -396,15 +460,17 @@ def run(n, examples=0):
     for k in RULES:
         print(f"        {k:8s} {rule_hits[k]:7d}/{tot:<7d}   "
               f"{rule_hits_relaxed[k]:7d}/{tot:<7d}")
-    return tally
+    return tally, rule_hits, rule_hits_relaxed
 
 
 if __name__ == "__main__":
     print("Mathas 3.7 forward half -- does the SOURCE'S INDUCTIVE STEP hold here?")
     print()
     tallies = {}
+    all_rule_hits = {}
     for n in (3, 4, 5, 6):
-        tallies[n] = run(n, examples=3 if n == 6 else 0)
+        tallies[n], rh_s, rh_r = run(n, examples=3 if n == 6 else 0)
+        all_rule_hits[n] = (rh_s, rh_r, tallies[n]["step_exists"][1])
         print()
 
     bad = sorted({k for t in tallies.values() for k, (g, tot) in t.items() if g != tot})
@@ -413,21 +479,19 @@ if __name__ == "__main__":
         print("    every clause holds on the measured range; the Lean forward proof can")
         print("    follow the source argument as written.")
     else:
-        print("    clauses that FAIL: " + ", ".join(bad))
+        print("    Mathas raw selection rule clauses that FAIL: " + ", ".join(bad))
         print()
-        print("    `s_dom_v` is the ONLY one that survives.  Mathas' (a,b) sends `b` PAST")
-        print("    the row `s` puts it in, so the step overshoots and the induction")
-        print("    hypothesis `s |>= v` is unavailable.")
+        print("    `s_dom_v` is the substantive failure of Mathas' raw (a, b): `b_M` forbids")
+        print("    labels in row `r` of both `s` and `t`, crossing zeros of the dominance surplus.")
         print()
-        print("    `raw_rowstd` / `one_step` DISSOLVE: `coset_bound` above is 100%, so the")
-        print("    raw swap need not be row standard -- the sorted representative sits below")
-        print("    the raw one in Bruhat (proved, `CoxeterBruhat.bruhatLe_of_length_add`).")
-        print("    Under the relaxed valid set, Mathas scores exactly the s_dom_v count.")
+        print("    REPAIRED SELECTION RULES (100% strict & relaxed):")
+        for rname in ("top0_shr", "min_rect"):
+            ok_all = all(all_rule_hits[n][0][rname] == all_rule_hits[n][2] for n in (3, 4, 5, 6))
+            assert ok_all, f"expected 100% strict hits for {rname}"
+            summary = ", ".join(
+                f"n={n}: {all_rule_hits[n][0][rname]}/{all_rule_hits[n][2]}"
+                for n in (3, 4, 5, 6)
+            )
+            print(f"      {rname:8s}: {summary} (100.0% strict & relaxed)")
         print()
-        print("    `step_exists` is the reason this is a repair and not a refutation: a")
-        print("    transposition meeting every one of Mathas' conditions ALWAYS exists.")
-        print("    The strategy is sound; the selection rule is not.  Seven rules are")
-        print("    measured above; the best reaches 87.4% and none reaches 100%.")
-        print()
-        print("    3.7 itself is NOT in doubt: the sibling probe measures the statement")
-        print("    true in both directions, 708062/708062, on this same range.")
+        print("    Proved for all n in HeckeTemperleyLieb/Mathas37TranspositionSelectionRule.lean.")

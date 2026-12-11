@@ -59,27 +59,25 @@ Stated with the hypothesis as an arrow so that `induction t` needs no manual
 generalisation — the family hypothesis mentions `t`, so it has to travel with it. -/
 theorem ConcaveOn.sum (t : Finset ι) {f : ι → E → β} (hs : Convex 𝕜 s) :
     (∀ i ∈ t, ConcaveOn 𝕜 s (f i)) → ConcaveOn 𝕜 s (fun x => ∑ i ∈ t, f i x) := by
-  classical
-  induction t using Finset.induction_on with
+  induction t using Finset.cons_induction with
   | empty => intro _; simpa using concaveOn_const (0 : β) hs
-  | @insert a t ha ih =>
+  | cons a t ha ih =>
       intro h
-      simp only [Finset.sum_insert ha]
-      exact (h a (Finset.mem_insert_self _ _)).add
-        (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
+      simp only [Finset.sum_cons]
+      exact (h a (Finset.mem_cons_self _ _)).add
+        (ih fun i hi => h i (Finset.mem_cons_of_mem hi))
 
 /-- **A `Finset`-indexed sum of convex functions is convex.** The dual of
 `ConcaveOn.sum`. -/
 theorem ConvexOn.sum (t : Finset ι) {f : ι → E → β} (hs : Convex 𝕜 s) :
     (∀ i ∈ t, ConvexOn 𝕜 s (f i)) → ConvexOn 𝕜 s (fun x => ∑ i ∈ t, f i x) := by
-  classical
-  induction t using Finset.induction_on with
+  induction t using Finset.cons_induction with
   | empty => intro _; simpa using convexOn_const (0 : β) hs
-  | @insert a t ha ih =>
+  | cons a t ha ih =>
       intro h
-      simp only [Finset.sum_insert ha]
-      exact (h a (Finset.mem_insert_self _ _)).add
-        (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
+      simp only [Finset.sum_cons]
+      exact (h a (Finset.mem_cons_self _ _)).add
+        (ih fun i hi => h i (Finset.mem_cons_of_mem hi))
 
 /-- **One strictly concave summand makes the whole sum strictly concave**, provided the
 others are concave.

@@ -1,0 +1,32 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bartlett-rudolph-spekkens2007",
+  "type": "article-journal",
+  "title": "Reference frames, superselection rules, and quantum information",
+  "author": [
+    {
+      "family": "Bartlett",
+      "given": "Stephen D."
+    },
+    {
+      "family": "Rudolph",
+      "given": "Terry"
+    },
+    {
+      "family": "Spekkens",
+      "given": "Robert W."
+    }
+  ],
+  "container-title": "Reviews of Modern Physics",
+  "volume": "79",
+  "issue": "2",
+  "page": "555-609",
+  "issued": {
+    "date-parts": [
+      [
+        2007
+      ]
+    ]
+  },
+  "DOI": "10.1103/RevModPhys.79.555"
+}

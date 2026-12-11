@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/tbl-categorical-chain-convergence-mechanisms-table-data",
@@ -13,9 +12,9 @@
   ],
   "label": "tbl:categorical-chain-convergence-mechanisms-table-data",
   "kind": "table",
-  "title": "Data table from prop:categorical-chain-convergence-mechanisms",
+  "title": "Per-rung $c(K)$ brane-tower error ceilings for the $\\mathfrak{Q}_\\beta$ infinite product at $q_0$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-categorical-chain-convergence-mechanisms"
+    "papers/quantum-observable-universe/blocks/rem-categorical-chain-convergence-mechanisms"
   ],
   "tags": [
     "extracted-table"

@@ -1,0 +1,242 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "arxiv-0906.3494v2",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "293479db6f86a30f500df1549c8b5f05779d72e17e0ffbcf0d58626cfa12b5a0",
+  "file": "0906.3494v2.pdf"
+ },
+ "provenance": {
+  "title": "THE THIRD ORDER HELICITY OF MAGNETIC FIELDS VIA LINK MAPS II",
+  "authors": "R. KOMENDARCZYK\u2217",
+  "arxiv": {
+   "id": "0906.3494",
+   "version": "2",
+   "primary_class": "math.DS",
+   "stamp_date": "26 Oct 2010"
+  },
+  "doi": null
+ },
+ "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
+ "summary": {
+  "candidates": 16,
+  "by_kind": {
+   "theorem": 6,
+   "remark": 9,
+   "proposition": 1
+  },
+  "formalization_candidates": 7
+ },
+ "candidates": [
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "2.2",
+   "name": null,
+   "statement": "Suppose {Ti}i=1,2,3 are pairwise disjoint, compact, solid handlebodies Ti \u2282R3",
+   "section_file": "sections/sec-001-2-statement-of-results.md",
+   "section_title": "Statement of results",
+   "pages": "2-8",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "remark",
+   "source_kind": "remark",
+   "number": "2.3",
+   "name": null,
+   "statement": "The smooth boundary assumption in the above theorem is in general not",
+   "section_file": "sections/sec-001-2-statement-of-results.md",
+   "section_title": "Statement of results",
+   "pages": "2-8",
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null
+  },
+  {
+   "kind": "remark",
+   "source_kind": "remark",
+   "number": "2.4",
+   "name": null,
+   "statement": "Since the domain T of integration in (2.6) is assumed to be a product of",
+   "section_file": "sections/sec-001-2-statement-of-results.md",
+   "section_title": "Statement of results",
+   "pages": "2-8",
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null
+  },
+  {
+   "kind": "remark",
+   "source_kind": "remark",
+   "number": "2.5",
+   "name": null,
+   "statement": "Applying standard identities for Chen iterated integrals one may show that",
+   "section_file": "sections/sec-001-2-statement-of-results.md",
+   "section_title": "Statement of results",
+   "pages": "2-8",
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null
+  },
+  {
+   "kind": "remark",
+   "source_kind": "remark",
+   "number": "2.6",
+   "name": null,
+   "statement": "[Explanation of terminology] Note that the \ufb02ux formula for H123(B; T ), de-",
+   "section_file": "sections/sec-001-2-statement-of-results.md",
+   "section_title": "Statement of results",
+   "pages": "2-8",
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null
+  },
+  {
+   "kind": "remark",
+   "source_kind": "remark",
+   "number": "2.7",
+   "name": null,
+   "statement": "Woltjer\u2019s helicity H12(B) is a well de\ufb01ned invariant of volume preserving",
+   "section_file": "sections/sec-001-2-statement-of-results.md",
+   "section_title": "Statement of results",
+   "pages": "2-8",
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "2.8",
+   "name": null,
+   "statement": "Let \u00afB be a volume preserving vector \ufb01eld in R3, given a triple of compact",
+   "section_file": "sections/sec-001-2-statement-of-results.md",
+   "section_title": "Statement of results",
+   "pages": "2-8",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "3.1",
+   "name": "L1-Ergodic Theorem, [6]",
+   "statement": "Given a triple of volume preserving \ufb02ows B :=",
+   "section_file": "sections/sec-003-31-third-order-helicity.md",
+   "section_title": "Third order helicity",
+   "pages": "8-10",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "remark",
+   "source_kind": "remark",
+   "number": "3.2",
+   "name": null,
+   "statement": "As a consequence of homotopy invariance proven in Proposition 4.1 and the",
+   "section_file": "sections/sec-003-31-third-order-helicity.md",
+   "section_title": "Third order helicity",
+   "pages": "8-10",
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null
+  },
+  {
+   "kind": "remark",
+   "source_kind": "remark",
+   "number": "3.3",
+   "name": null,
+   "statement": "Notice that if we consider the action of Di\ufb000(R3) on forms \u03b9Bi\u03bdi by pullbacks:",
+   "section_file": "sections/sec-003-31-third-order-helicity.md",
+   "section_title": "Third order helicity",
+   "pages": "8-10",
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "4.1",
+   "name": null,
+   "statement": "For any f : S3 \u2212\u2192Conf3(R3) let",
+   "section_file": "sections/sec-007-42-whitehead-products-in-the-configuration-space.md",
+   "section_title": "Whitehead products in the configuration space Conf3(R3)",
+   "pages": "11-14",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": null,
+   "name": null,
+   "statement": ", (i), Equation (4.6) and d\u03b7i,j = \u03c9i,j we obtain",
+   "section_file": "sections/sec-007-42-whitehead-products-in-the-configuration-space.md",
+   "section_title": "Whitehead products in the configuration space Conf3(R3)",
+   "pages": "11-14",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "remark",
+   "source_kind": "remark",
+   "number": "4.2",
+   "name": null,
+   "statement": "The above proposition certainly can be obtained from theories developed",
+   "section_file": "sections/sec-007-42-whitehead-products-in-the-configuration-space.md",
+   "section_title": "Whitehead products in the configuration space Conf3(R3)",
+   "pages": "11-14",
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null
+  },
+  {
+   "kind": "remark",
+   "source_kind": "remark",
+   "number": "4.3",
+   "name": null,
+   "statement": "Let X be a smooth manifold, the argument in [17] \u201cruns\u201d as follows: let \u03c91",
+   "section_file": "sections/sec-007-42-whitehead-products-in-the-configuration-space.md",
+   "section_title": "Whitehead products in the configuration space Conf3(R3)",
+   "pages": "11-14",
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "4.4",
+   "name": "[12], for (b",
+   "statement": "also see [21]). Let \u02dcL = {L1, L2, L3} be a 3-component link in S3,",
+   "section_file": "sections/sec-008-43-link-maps.md",
+   "section_title": "Link maps.",
+   "pages": "14-15",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "4.5",
+   "name": "[23]",
+   "statement": "Let L = {L1, L2, L3} be a 3-component link in R3, then the map FL",
+   "section_file": "sections/sec-008-43-link-maps.md",
+   "section_title": "Link maps.",
+   "pages": "14-15",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  }
+ ]
+}

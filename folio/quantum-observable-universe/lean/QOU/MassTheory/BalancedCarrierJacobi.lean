@@ -52,7 +52,7 @@ PROVED here (sorry-free):
   `β_k → k` (index-shifted: `jacobiBeta 1 k = k+1` is `β_{k+1}`), the
   recurrence degenerates to Stein's `S(n+2) = S(n+1) + (n+1)S(n)`, and the
   moments are exactly the involution numbers `I(n)` of
-  `QOU.Mass.involutionNumber` — the Gaussian `N(1,1)` moment data.
+  `InvolutionNumbers.involutionNumber` — the Gaussian `N(1,1)` moment data.
 * `balancedNormalizer_two` / `balancedNormalizer_three` /
   `kernel_jacobi_beta_one` — the KERNEL-frame tie-in (audit §3 finding 1),
   reusing `BalancedMomentConfluence.balancedNormalizer` (NOT redefined): the
@@ -392,14 +392,14 @@ theorem carrierMoment_q_one_recurrence (n : ℕ) :
   simp
 
 /-- At `q = 1` the carrier moments ARE the involution numbers
-`I(n) = QOU.Mass.involutionNumber n` — the moments of the Gaussian
+`I(n) = InvolutionNumbers.involutionNumber n` — the moments of the Gaussian
 `N(1,1)` (audit §3: the classical fibre of the q-deformed Gaussian). -/
 theorem carrierMoment_q_one :
-    ∀ n, carrierMoment (1 : K) n = (QOU.Mass.involutionNumber n : K)
+    ∀ n, carrierMoment (1 : K) n = (InvolutionNumbers.involutionNumber n : K)
   | 0 => by simp
   | 1 => by simp
   | n + 2 => by
-      rw [carrierMoment_succ_succ, QOU.Mass.involutionNumber_succ_succ,
+      rw [carrierMoment_succ_succ, InvolutionNumbers.involutionNumber_succ_succ,
         carrierMoment_q_one (n + 1), carrierMoment_q_one n, qint_one]
       push_cast
       ring

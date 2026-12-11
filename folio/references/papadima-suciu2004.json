@@ -1,0 +1,39 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "papadima-suciu2004",
+  "library": {
+    "docId": "arxiv-math-0307087v1",
+    "dir": "library/arxiv-math-0307087v1",
+    "pdf": "library/arxiv-math-0307087v1/0307087v1.pdf",
+    "stage": "candidates",
+    "pages": 23,
+    "sections": 34,
+    "arxiv": "math/0307087v1"
+  },
+  "type": "article-journal",
+  "title": "Chen Lie algebras",
+  "author": [
+    {
+      "family": "Papadima",
+      "given": "Stefan"
+    },
+    {
+      "family": "Suciu",
+      "given": "Alexander I."
+    }
+  ],
+  "container-title": "International Mathematics Research Notices",
+  "volume": "2004",
+  "issue": "21",
+  "page": "1057-1086",
+  "issued": {
+    "date-parts": [
+      [
+        2004
+      ]
+    ]
+  },
+  "DOI": "10.1155/S1073792804132017",
+  "URL": "https://arxiv.org/abs/math/0307087",
+  "note": "PDF library/arxiv-math-0307087v1/ — arXiv:math/0307087v1. Connects Chen iterated integrals, Mal'cev completion, and Quillen's associated graded Lie algebra of completed group rings (with applications to pure braid groups and hyperplane arrangements; Pillar 5, bean qou-oaex)."
+}

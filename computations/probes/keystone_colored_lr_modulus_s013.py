@@ -57,7 +57,7 @@ fibres, or genuinely colored knot-complement blocks), as s013 already concluded.
 No fit; nothing wired; the Lean `loc_matches` gate stays open (evidence, not
 proof).
 
-# Ref: [hikami2005brieskorn] https://doi.org/10.1063/1.1834694
+# Ref: [hikami2005brieskorn] https://doi.org/10.1142/S0129167X05003004
 # Ref: [lawrence-zagier-1999] https://doi.org/10.4310/AJM.1999.v3.n1.a5
 """
 from __future__ import annotations

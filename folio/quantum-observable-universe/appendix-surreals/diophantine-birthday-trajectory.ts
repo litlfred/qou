@@ -16,7 +16,7 @@ export default theorem({
     "dyadic-approximation",
   ],
   lean: {
-    ref: "qou:QOU.Observations.AppendixSurreals.liouvilleWith_separates",
+    ref: "qou:QOU.AppendixSurreals.diophantine_birthday_trajectory",
     validation: "leanok",
   },
   uses: [

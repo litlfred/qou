@@ -1,0 +1,44 @@
+is that the Kahlerian structures are all distinct but the non-integrable nearly
+Kahler structures coincide: [_ = J. = K_. This observation was already made
+by Salamon in [40], section 6. We shall prove this at the infinitesimal level. As
+a consequence, the four above almost complex structures, and their opposites,
+exhaust all the 8 = 2 invariant almost complex structures on F? ~ U(3)/($")3.
+
+Let g = u(3) be the set of the trace-free, anti-Hermitian, 3 x 3 matrices.
+Then, 6 = 3u(1) is identified with the subgroup of the diagonal matrices and the
+set m of the matrices with zeros on the diagonal is an obvious Ad(H)-invariant
+complement of h in g. Denote
+
+0 -a@ »b
+(a, b,c) = a 0 -@
+-b c« 0
+for all a,b,c EC.
+e” 0 0 : ;
+Vh= 0 e* 0 € H, Ad;,(a,b,c) = (ec! Da, eb, ell") e) (23)
+0 0 et
+
+It is easily seen on that the isotropy representation decomposes into
+m=pOqer (24)
+where
+
+= {(a,0,0)|aeC}
+{(0, 6,0) |b © C}
+t = {(0,0,c)|ceC}
+
+Each of these 2-dimensional subspaces, a, has a natural scalar product ga
+and a natural complex structure Ja. For example, on p,
+
+gp((a, 0,0), (a’,0,0)) = Re(aa’) and J,(a,0,0) = (ia, 0,0)
+
+Moreover, we denote by p+ @p~ the decomposition of pc associated to Jp (and
+similarly for q, t). The relations between the three subspaces p, q and t are
+given by the Lie brackets:
+
+[(a, 0,0), (0, b,0)] = (0,0, ab), ete. (25)
+and
+[(a,0,0), (a’,0,0)] = diag (iy, -iy,0) €h, where y= 2Im(aa’), etc. (26)
+From and (26), it is easy to calculate
+
+pr.qt] ce, [pte] caqt and [p*,p*] = {0}, ete.
+
+15

@@ -5,11 +5,16 @@ export default conjecture({
   title:
     "Electron shell number from the writhe of the level word",
   tags: ["hydrogen", "shell", "writhe", "braid-word", "markov-stabilisation", "orbital"],
-  lean: { ref: "qou:QOU.BringsSurface.BringsSurfaceRoot.hydrogen_shell_writhe_ruled",
+  lean: { ref: "qou:QOU.BringsSurface.hydrogen_shell_writhe_ruled",
     validation: "not_checked",
   },
   uses: ["def:electron-knot", "conj:orbital-space-normal-bundle"],
   authorNotes: [
+    {
+      kind: "caveat",
+      date: "2026-11-28",
+      body: "Conjecture audit 2026-11-28 (chunk C): **NOT-A-CONJECTURE (part 1 proved).** Part 1 is proved (`hydrogen_shell_writhe_ruled`): σ₀σ₁σ₀ ~ σ₁σ₀² destabilises to σ₀² (Hopf), and appended σ₂…σ_n are stabilisations; checked by hand. Parts 2–3 have no two-component construction. The \"conditional on Borromean quark\" hypothesis is a trivial local class unrelated to the claim. Audit table: docs/audits/2026-11-28-conjecture-audit-C.md.",
+    },
     {
       kind: "caveat",
       date: "2026-11-24",

@@ -1,0 +1,252 @@
+{
+ "checks": {
+  "E11.ef_forced_zero": {
+   "pass": false,
+   "detail": "every solution has e*f = 0 (as preregistered)"
+  },
+  "E11.corrected.ef_zero_when_bc_nonzero": {
+   "pass": true,
+   "detail": "not preregistered: the solutions with e*f != 0 all have b = c = 0, i.e. the crossing does not exchange p and n: ['{a: 0, b: 0, c: 0, d: 0, e: f}', '{a: 0, b: 0, c: 0, d: f, e: f}', '{a: f, b: 0, c: 0, d: 0, e: f}', '{a: f, b: 0, c: 0, d: f, e: f}']"
+  },
+  "E11.b_not_gauge_repairable": {
+   "pass": true,
+   "detail": "e = -h/2, f = h/2; diagonal gauge g(x)g keeps e, f"
+  },
+  "E12.i_braid": {
+   "pass": true,
+   "detail": ""
+  },
+  "E12.ii_braid": {
+   "pass": true,
+   "detail": ""
+  },
+  "E12.b_braid_fails": {
+   "pass": true,
+   "detail": ""
+  },
+  "E12.i_same_spectrum_as_b": {
+   "pass": true,
+   "detail": "mixed [(q**2 + 1)/(2*q), -(q**2 + 1)/(2*q)]"
+  },
+  "E12.ii_quadratic": {
+   "pass": true,
+   "detail": "(sigma - q)(sigma - 1/q) = 0"
+  },
+  "E12.i_cubic": {
+   "pass": true,
+   "detail": "eigenvalues q, 1/q, +-[2]/2"
+  },
+  "E14.i_exchange.spelling_invariant": {
+   "pass": true,
+   "detail": ""
+  },
+  "E13.i_exchange.one_crossing_csb_h": {
+   "pass": true,
+   "detail": ""
+  },
+  "E13.i_exchange.mirror_is_bar": {
+   "pass": true,
+   "detail": "words where mirror != bar: []"
+  },
+  "E14.ii_quadratic.spelling_invariant": {
+   "pass": true,
+   "detail": ""
+  },
+  "E13.ii_quadratic.one_crossing_csb_h": {
+   "pass": true,
+   "detail": ""
+  },
+  "E13.ii_quadratic.mirror_is_bar": {
+   "pass": true,
+   "detail": "words where mirror != bar: []"
+  },
+  "E14.b_spelling_dependent": {
+   "pass": true,
+   "detail": "-(q - 1)**2*(q + 1)**2*(3*q**2 + 1)/(4*q**3), -(q - 1)**2*(q + 1)**2*(q**2 + 3)/(4*q**3)"
+  }
+ },
+ "ybe_equations": [
+  "-f*(b*c - d**2 + d*f)",
+  "b*e*f",
+  "-b*e*f",
+  "c*e*f",
+  "e*(b*c - d**2 + d*e)",
+  "-c*e*f",
+  "-f*(a**2 - a*f - b*c)",
+  "e*f*(e - f)",
+  "-e*f*(e - f)",
+  "e*(a**2 - a*e - b*c)"
+ ],
+ "ybe_solutions": [
+  "{e: 0, f: 0}",
+  "{e: 0, f: 0}",
+  "{a: d, b: d*(d - e)/c, f: 0}",
+  "{a: d, b: d*(d - f)/c, e: 0}",
+  "{a: -d + e, b: d*(d - e)/c, f: 0}",
+  "{a: -d + f, b: d*(d - f)/c, e: 0}",
+  "{b: 0, e: 0, f: 0}",
+  "{b: 0, c: 0, e: 0, f: 0}",
+  "{a: 0, b: 0, c: 0, d: 0, e: f}",
+  "{a: 0, b: 0, c: 0, d: f, e: f}",
+  "{a: f, b: 0, c: 0, d: 0, e: f}",
+  "{a: f, b: 0, c: 0, d: f, e: f}",
+  "{b: 0, c: 0, d: 0, e: 0, f: 0}",
+  "{b: 0, c: 0, d: 0, e: 0, f: 0}"
+ ],
+ "braid": {
+  "a_jimbo": true,
+  "b_label": false,
+  "i_exchange": true,
+  "ii_quadratic": true
+ },
+ "sector_traces": {
+  "a_jimbo": {
+   "2strand pp-nn": "0",
+   "spelling s0s1s0 vs s1s0s1, Tz=+1/2": "0",
+   "spelling s0s1s0 vs s1s0s1, Tz=-1/2": "0",
+   "sigma0 sigma1": {
+    "ppn": "(q - 1)*(q + 1)",
+    "pnn": "(q - 1)*(q + 1)",
+    "mirror ppn-pnn": "0",
+    "pnn equals ppn at 1/q": false
+   },
+   "photon vertex s0 s1^-1": {
+    "ppn": "-(q - 1)**2*(q + 1)**2/q**2",
+    "pnn": "-(q - 1)**2*(q + 1)**2/q**2",
+    "mirror ppn-pnn": "0",
+    "pnn equals ppn at 1/q": true
+   },
+   "proton core (s0 s1^-1)^3": {
+    "ppn": "-(q**12 - 3*q**10 + 3*q**8 - 5*q**6 + 3*q**4 - 3*q**2 + 1)/q**6",
+    "pnn": "-(q**12 - 3*q**10 + 3*q**8 - 5*q**6 + 3*q**4 - 3*q**2 + 1)/q**6",
+    "mirror ppn-pnn": "0",
+    "pnn equals ppn at 1/q": true
+   },
+   "electron s0 s1 s0": {
+    "ppn": "q**3",
+    "pnn": "q**3",
+    "mirror ppn-pnn": "0",
+    "pnn equals ppn at 1/q": false
+   },
+   "trefoil s0^3": {
+    "ppn": "(2*q**6 - 1)/q**3",
+    "pnn": "(2*q**6 - 1)/q**3",
+    "mirror ppn-pnn": "0",
+    "pnn equals ppn at 1/q": false
+   }
+  },
+  "b_label": {
+   "2strand pp-nn": "(q - 1)*(q + 1)/q",
+   "spelling s0s1s0 vs s1s0s1, Tz=+1/2": "-(q - 1)**2*(q + 1)**2*(3*q**2 + 1)/(4*q**3)",
+   "spelling s0s1s0 vs s1s0s1, Tz=-1/2": "-(q - 1)**2*(q + 1)**2*(q**2 + 3)/(4*q**3)",
+   "sigma0 sigma1": {
+    "ppn": "-(q - 1)**2*(q + 1)**2/(4*q**2)",
+    "pnn": "-(q - 1)**2*(q + 1)**2/(4*q**2)",
+    "mirror ppn-pnn": "0",
+    "pnn equals ppn at 1/q": true
+   },
+   "photon vertex s0 s1^-1": {
+    "ppn": "-(q - 1)**2*(q + 1)**2*(5*q**2 + 1)/(2*q**2*(q**2 + 1)**2)",
+    "pnn": "-(q - 1)**2*(q + 1)**2*(q**2 + 5)/(2*(q**2 + 1)**2)",
+    "mirror ppn-pnn": "(q - 1)**3*(q + 1)**3/(2*q**2*(q**2 + 1))",
+    "pnn equals ppn at 1/q": true
+   },
+   "proton core (s0 s1^-1)^3": {
+    "ppn": "-(71*q**18 - 795*q**16 + 1176*q**14 - 2016*q**12 + 126*q**10 + 18*q**8 - 96*q**6 - 24*q**4 + 3*q**2 + 1)/(8*q**6*(q**2 + 1)**6)",
+    "pnn": "-(q**18 + 3*q**16 - 24*q**14 - 96*q**12 + 18*q**10 + 126*q**8 - 2016*q**6 + 1176*q**4 - 795*q**2 + 71)/(8*(q**2 + 1)**6)",
+    "mirror ppn-pnn": "(q - 1)**5*(q + 1)**5*(q**12 + 7*q**10 - q**8 - 206*q**6 - q**4 + 7*q**2 + 1)/(8*q**6*(q**2 + 1)**5)",
+    "pnn equals ppn at 1/q": true
+   },
+   "electron s0 s1 s0": {
+    "ppn": "-(q**6 - 9*q**4 - q**2 + 1)/(8*q**3)",
+    "pnn": "-(q**6 - q**4 - 9*q**2 + 1)/(8*q**3)",
+    "mirror ppn-pnn": "(q - 1)*(q + 1)/q",
+    "pnn equals ppn at 1/q": true
+   },
+   "trefoil s0^3": {
+    "ppn": "q**3",
+    "pnn": "q**(-3)",
+    "mirror ppn-pnn": "(q - 1)*(q + 1)*(q**2 - q + 1)*(q**2 + q + 1)/q**3",
+    "pnn equals ppn at 1/q": true
+   }
+  },
+  "i_exchange": {
+   "2strand pp-nn": "(q - 1)*(q + 1)/q",
+   "spelling s0s1s0 vs s1s0s1, Tz=+1/2": "0",
+   "spelling s0s1s0 vs s1s0s1, Tz=-1/2": "0",
+   "sigma0 sigma1": {
+    "ppn": "0",
+    "pnn": "0",
+    "mirror ppn-pnn": "0",
+    "pnn equals ppn at 1/q": true
+   },
+   "photon vertex s0 s1^-1": {
+    "ppn": "0",
+    "pnn": "0",
+    "mirror ppn-pnn": "0",
+    "pnn equals ppn at 1/q": true
+   },
+   "proton core (s0 s1^-1)^3": {
+    "ppn": "3",
+    "pnn": "3",
+    "mirror ppn-pnn": "0",
+    "pnn equals ppn at 1/q": true
+   },
+   "electron s0 s1 s0": {
+    "ppn": "(q**2 + 1)**2/(4*q)",
+    "pnn": "(q**2 + 1)**2/(4*q**3)",
+    "mirror ppn-pnn": "(q - 1)*(q + 1)*(q**2 + 1)**2/(4*q**3)",
+    "pnn equals ppn at 1/q": true
+   },
+   "trefoil s0^3": {
+    "ppn": "q**3",
+    "pnn": "q**(-3)",
+    "mirror ppn-pnn": "(q - 1)*(q + 1)*(q**2 - q + 1)*(q**2 + q + 1)/q**3",
+    "pnn equals ppn at 1/q": true
+   }
+  },
+  "ii_quadratic": {
+   "2strand pp-nn": "(q - 1)*(q + 1)/q",
+   "spelling s0s1s0 vs s1s0s1, Tz=+1/2": "0",
+   "spelling s0s1s0 vs s1s0s1, Tz=-1/2": "0",
+   "sigma0 sigma1": {
+    "ppn": "q**2 + 1",
+    "pnn": "(q**2 + 1)/q**2",
+    "mirror ppn-pnn": "(q - 1)*(q + 1)*(q**2 + 1)/q**2",
+    "pnn equals ppn at 1/q": true
+   },
+   "photon vertex s0 s1^-1": {
+    "ppn": "(q**2 + 1)**2/q**2",
+    "pnn": "(q**2 + 1)**2/q**2",
+    "mirror ppn-pnn": "0",
+    "pnn equals ppn at 1/q": true
+   },
+   "proton core (s0 s1^-1)^3": {
+    "ppn": "(q**12 + 3*q**10 + 3*q**8 + 5*q**6 + 3*q**4 + 3*q**2 + 1)/q**6",
+    "pnn": "(q**12 + 3*q**10 + 3*q**8 + 5*q**6 + 3*q**4 + 3*q**2 + 1)/q**6",
+    "mirror ppn-pnn": "0",
+    "pnn equals ppn at 1/q": true
+   },
+   "electron s0 s1 s0": {
+    "ppn": "q**3",
+    "pnn": "q**(-3)",
+    "mirror ppn-pnn": "(q - 1)*(q + 1)*(q**2 - q + 1)*(q**2 + q + 1)/q**3",
+    "pnn equals ppn at 1/q": true
+   },
+   "trefoil s0^3": {
+    "ppn": "(2*q**6 + 1)/q**3",
+    "pnn": "(q**6 + 2)/q**3",
+    "mirror ppn-pnn": "(q - 1)*(q + 1)*(q**2 - q + 1)*(q**2 + q + 1)/q**3",
+    "pnn equals ppn at 1/q": true
+   }
+  }
+ },
+ "commutes_with_isospin_DeltaE": {
+  "a_jimbo": true,
+  "b_label": false,
+  "i_exchange": false,
+  "ii_quadratic": false
+ },
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact symbolic computation in sympy over Q(q); reads no numerical q0"
+}

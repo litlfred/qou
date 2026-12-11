@@ -339,8 +339,15 @@ theorem fDimSkew_branching (hle : inner ≤ outer) (hpos : 0 < (skewCellsOf oute
     fDimSkew outer inner
       = ∑ c : {c : ℕ × ℕ // IsCornerCell outer c ∧ c ∉ inner},
           fDimSkew (eraseCorner outer c.1 c.2.1) inner := by
-  rw [fDimSkew_of_le hle, card_skewSYT_branching hpos]
+  letI : Fintype (SkewStandardYoungTableau outer inner) := Fintype.ofFinite _
+  letI : ∀ c : {c : ℕ × ℕ // IsCornerCell outer c ∧ c ∉ inner},
+      Fintype (SkewStandardYoungTableau (eraseCorner outer c.1 c.2.1) inner) :=
+    fun _ => Fintype.ofFinite _
+  have hbij : Function.Bijective (skewBranchInv (outer := outer) (inner := inner)) :=
+    ⟨skewBranchInv_injective, skewBranchInv_surjective hpos⟩
+  rw [fDimSkew_of_le_fintype hle, ← Fintype.card_congr (Equiv.ofBijective _ hbij),
+    Fintype.card_sigma]
   refine Finset.sum_congr rfl (fun c _ => ?_)
-  exact (fDimSkew_of_le (le_eraseCorner_of_notMem hle c.2.1 c.2.2)).symm
+  exact (fDimSkew_of_le_fintype (le_eraseCorner_of_notMem hle c.2.1 c.2.2)).symm
 
 end QOU.BraidKnot.YoungTableauStandard

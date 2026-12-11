@@ -105,7 +105,7 @@ pub const NF_NAMES: [&str; 6] = ["gamma", "sigma_0", "sigma_1", "L_plus", "L_min
 /// `precision_scalar` and `laurent_poly_q`: test inputs exercising rounding
 /// and precision machinery, not the substrate anchor, with tolerances (down
 /// to 1e-4) orders of magnitude larger than the 1.15e-8 re-pin.
-pub const Q_0: f64 = 1.1099785827513808;
+pub const Q_0: f64 = qou_named_inputs::Q0_PROTON_PIN_16DP; // provenance-ok: f64 shadow of qou_constants::q0::proton, pinned by test q0_shadow_is_the_solved_proton_pin
 
 /// z = q³/(q² + 1) — Markov closure parameter, **trace convention D**
 /// (SU(2)/Temperley–Lieb, Jones).
@@ -121,15 +121,18 @@ pub const Q_0: f64 = 1.1099785827513808;
 /// longer calls `sqrt` at all — two correctly-rounded transcendental ops
 /// leave the path. The engine as a whole remains f64 (`Poly`, `[[f64; 6]; 6]`,
 /// `Q_0`); that is unchanged here and is tracked separately.
+///
+/// lean-ref: qou:QOU.MathlibExt.MarkovBondRule.markovZ computes
 #[inline]
 pub fn markov_z(q: f64) -> f64 {
-    q * q * q / (q * q + 1.0)
+    // exact at the rational q, one rounding (qou-sdx0)
+    crate::gram_exact::to_f64(&crate::gram_exact::markov_z(&crate::gram_exact::rat(q)))
 }
 
 /// h = q - q^{-1} — the Hecke relation coefficient.
 #[inline]
 pub fn hecke_h(q: f64) -> f64 {
-    q - 1.0 / q
+    crate::gram_exact::to_f64(&crate::gram_exact::hecke_h(&crate::gram_exact::rat(q)))
 }
 
 /// Markov-trace weights on the 6-element NF basis (convention D).
@@ -141,9 +144,10 @@ pub fn hecke_h(q: f64) -> f64 {
 /// Correcting it makes [`gram_matrix`] SINGULAR — see the module note. That
 /// is the mathematics, not a regression.
 pub fn trace_weights(q: f64) -> [f64; 6] {
-    let z = markov_z(q);
-    let h = hecke_h(q);
-    [1.0, z, z, z * z, z * z, h * z * z + z]
+    // EXACT (2026-12-04, qou-sdx0): each weight is exact in ℚ at the rational q
+    // and rounded once.
+    let w = crate::gram_exact::trace_weights(&crate::gram_exact::rat(q));
+    std::array::from_fn(|i| crate::gram_exact::to_f64(&w[i]))
 }
 
 /// Markov-trace weights with the CORRECT `TR_M[5] = h·z² + z`.
@@ -164,105 +168,11 @@ pub fn trace_weights_markov(q: f64) -> [f64; 6] {
 
 // ─── Word representation + Hecke reduction ───────────────────────────
 
-type Word = Vec<u8>;
-type Poly = rustc_hash::FxHashMap<Word, f64>;
+// Word/Poly reduction now lives in `gram_exact` (exact ℚ coefficients).
 
-fn word_key(w: &[u8]) -> Word {
-    w.to_vec()
-}
 
-fn poly_from(basis_idx: usize) -> Poly {
-    let mut p: Poly = Default::default();
-    p.insert(word_key(NF_BASIS[basis_idx]), 1.0);
-    p
-}
 
-/// Multiply two polynomial representations (concatenate letters).
-fn mul_polys(a: &Poly, b: &Poly) -> Poly {
-    let mut r: Poly = Default::default();
-    for (w1, c1) in a {
-        for (w2, c2) in b {
-            let mut w = w1.clone();
-            w.extend_from_slice(w2);
-            *r.entry(w).or_insert(0.0) += c1 * c2;
-        }
-    }
-    r.retain(|_, v| v.abs() > 1e-15);
-    r
-}
 
-/// Apply Hecke reductions until the polynomial is in NF.
-///
-/// Two rules:
-///   σ_i σ_i  →  h σ_i + 1
-///   σ_0 σ_1 σ_0  ↔  σ_1 σ_0 σ_1      (braid relation, canonical form)
-///
-/// The canonical form we keep matches the Python NF_BASIS, so any word
-/// whose reduction lands on that basis stabilises after finitely many
-/// rewrites.
-fn reduce_nf(mut terms: Poly, h: f64) -> Poly {
-    loop {
-        let mut new_terms: Poly = Default::default();
-        let mut changed = false;
-        for (word, coeff) in &terms {
-            if coeff.abs() < 1e-15 {
-                continue;
-            }
-            let mut done = false;
-
-            // Rule 1: σ_i σ_i = h σ_i + 1
-            for p in 0..word.len().saturating_sub(1) {
-                if word[p] == word[p + 1] {
-                    let pre = &word[..p];
-                    let suf = &word[p + 2..];
-                    let mut w1: Word = pre.to_vec();
-                    w1.push(word[p]);
-                    w1.extend_from_slice(suf);
-                    *new_terms.entry(w1).or_insert(0.0) += coeff * h;
-                    let mut w2: Word = pre.to_vec();
-                    w2.extend_from_slice(suf);
-                    *new_terms.entry(w2).or_insert(0.0) += coeff;
-                    changed = true;
-                    done = true;
-                    break;
-                }
-            }
-            if done {
-                continue;
-            }
-
-            // Rule 2: braid-commute to canonical form.
-            // σ_a σ_b σ_a (a != b) → σ_b σ_a σ_b iff (b, a, b) < (a, b, a)
-            for p in 0..word.len().saturating_sub(2) {
-                let a = word[p];
-                let b = word[p + 1];
-                let c = word[p + 2];
-                if a == c && a.abs_diff(b) == 1 {
-                    let candidate = [b, a, b];
-                    let original = [a, b, a];
-                    if candidate < original {
-                        let mut nw: Word = word[..p].to_vec();
-                        nw.extend_from_slice(&candidate);
-                        nw.extend_from_slice(&word[p + 3..]);
-                        *new_terms.entry(nw).or_insert(0.0) += coeff;
-                        changed = true;
-                        done = true;
-                        break;
-                    }
-                }
-            }
-            if !done {
-                *new_terms.entry(word.clone()).or_insert(0.0) += coeff;
-            }
-        }
-        new_terms.retain(|_, v| v.abs() > 1e-15);
-        terms = new_terms;
-        if !changed {
-            break;
-        }
-    }
-    terms
-}
 
 // ─── Gram matrix ─────────────────────────────────────────────────────
 
@@ -271,35 +181,11 @@ fn reduce_nf(mut terms: Poly, h: f64) -> Poly {
 /// `G[i, j] = tr_M(b_i · b_j)` where `b_k = NF_BASIS[k]` and
 /// `tr_M` is the Markov trace extended linearly.
 pub fn gram_matrix(q: f64) -> [[f64; 6]; 6] {
-    gram_from_weights(q, &trace_weights(q))
+    // EXACT (2026-12-04, qou-sdx0): Hecke reduction with rational coefficients
+    // (no |c| < 1e-15 pruning), each entry rounded once. See `gram_exact`.
+    crate::gram_exact::round_mat(&crate::gram_exact::gram_matrix(&crate::gram_exact::rat(q)))
 }
 
-/// Gram matrix built from an explicit weight vector.
-///
-/// Factored out of [`gram_matrix`] so the same NF reduction can be driven by
-/// either the legacy [`trace_weights`] (`z³`) or the correct
-/// [`trace_weights_markov`] (`h·z² + z`) without duplicating the loop. This is
-/// the whole mechanical content of the pending TR_M[5] repair: once the owner
-/// decision below is taken, `gram_matrix` repoints to `trace_weights_markov`
-/// and nothing else in this function changes.
-fn gram_from_weights(q: f64, tr_m: &[f64; 6]) -> [[f64; 6]; 6] {
-    let h = hecke_h(q);
-    let mut g = [[0.0f64; 6]; 6];
-    for i in 0..6 {
-        for j in 0..6 {
-            let prod = mul_polys(&poly_from(i), &poly_from(j));
-            let nf = reduce_nf(prod, h);
-            let mut acc = 0.0;
-            for (k, basis_word) in NF_BASIS.iter().enumerate() {
-                if let Some(c) = nf.get(*basis_word) {
-                    acc += c * tr_m[k];
-                }
-            }
-            g[i][j] = acc;
-        }
-    }
-    g
-}
 
 /// Gram matrix under the CORRECT Markov trace ([`trace_weights_markov`]).
 ///
@@ -322,11 +208,8 @@ pub fn gram_matrix_markov(q: f64) -> [[f64; 6]; 6] {
 /// independent rational `q` by
 /// `computations/probes/gram_radical_exact_probe.py`.
 pub fn gram_radical(q: f64) -> [f64; 6] {
-    let mut v = [0.0f64; 6];
-    for (i, w) in NF_BASIS.iter().enumerate() {
-        v[i] = (-1.0 / q).powi(w.len() as i32);
-    }
-    v
+    let v = crate::gram_exact::gram_radical(&crate::gram_exact::rat(q));
+    std::array::from_fn(|i| crate::gram_exact::to_f64(&v[i]))
 }
 
 /// Inverse of the Markov trace form on the quotient `H_3(q)/rad`.
@@ -354,30 +237,9 @@ pub fn gram_radical(q: f64) -> [f64; 6] {
 /// conditioned like `G` itself, rather than a hardcoded constant that would be
 /// badly scaled at extreme `q`.
 pub fn gram_quotient_inverse(q: f64) -> [[f64; 6]; 6] {
-    let g = gram_matrix_markov(q);
-
-    // Unit kernel vector.
-    let r = gram_radical(q);
-    let norm = r.iter().map(|x| x * x).sum::<f64>().sqrt();
-    let u: Vec<f64> = r.iter().map(|x| x / norm).collect();
-
-    let alpha = (0..6).map(|i| g[i][i].abs()).sum::<f64>() / 6.0;
-
-    let mut shifted = g;
-    for i in 0..6 {
-        for j in 0..6 {
-            shifted[i][j] += alpha * u[i] * u[j];
-        }
-    }
-
-    let mut inv = invert_6x6(&shifted)
-        .expect("rank-one shift of the Markov Gram must be invertible");
-    for i in 0..6 {
-        for j in 0..6 {
-            inv[i][j] -= u[i] * u[j] / alpha;
-        }
-    }
-    inv
+    // EXACT (2026-12-04, qou-sdx0): the same rank-one shift over ℚ with the
+    // unnormalised rational kernel vector (no sqrt), each entry rounded once.
+    crate::gram_exact::round_mat(&crate::gram_exact::gram_quotient_inverse(&crate::gram_exact::rat(q)))
 }
 
 // `gram_inverse` is REMOVED (2026-08-15), not deprecated and not repointed.
@@ -398,52 +260,6 @@ pub fn gram_quotient_inverse(q: f64) -> [[f64; 6]; 6] {
 // Replacement: [`gram_quotient_inverse`] (Moore-Penrose on `H_3(q)/rad`) and
 // [`gram_radical`] (the null direction).
 
-fn invert_6x6(a: &[[f64; 6]; 6]) -> Option<[[f64; 6]; 6]> {
-    // Augmented matrix [A | I].
-    let mut m = [[0.0f64; 12]; 6];
-    for i in 0..6 {
-        for j in 0..6 {
-            m[i][j] = a[i][j];
-        }
-        m[i][6 + i] = 1.0;
-    }
-    for i in 0..6 {
-        // Partial pivot
-        let mut best = i;
-        for r in i + 1..6 {
-            if m[r][i].abs() > m[best][i].abs() {
-                best = r;
-            }
-        }
-        if m[best][i].abs() < 1e-15 {
-            return None;
-        }
-        m.swap(i, best);
-        let pivot = m[i][i];
-        for j in 0..12 {
-            m[i][j] /= pivot;
-        }
-        for r in 0..6 {
-            if r == i {
-                continue;
-            }
-            let factor = m[r][i];
-            if factor == 0.0 {
-                continue;
-            }
-            for j in 0..12 {
-                m[r][j] -= factor * m[i][j];
-            }
-        }
-    }
-    let mut inv = [[0.0f64; 6]; 6];
-    for i in 0..6 {
-        for j in 0..6 {
-            inv[i][j] = m[i][6 + j];
-        }
-    }
-    Some(inv)
-}
 
 // ─── Temperley–Lieb quotient ─────────────────────────────────────────
 
@@ -482,14 +298,7 @@ pub const TL_BASIS_INDICES: [usize; 5] = [0, 1, 2, 3, 4];
 ///
 /// whose numerator has no real roots.
 pub fn gram_matrix_tl(q: f64) -> [[f64; 5]; 5] {
-    let g = gram_matrix_markov(q);
-    let mut out = [[0.0f64; 5]; 5];
-    for (a, &i) in TL_BASIS_INDICES.iter().enumerate() {
-        for (b, &j) in TL_BASIS_INDICES.iter().enumerate() {
-            out[a][b] = g[i][j];
-        }
-    }
-    out
+    crate::gram_exact::round_mat(&crate::gram_exact::gram_matrix_tl(&crate::gram_exact::rat(q)))
 }
 
 /// The genuine inverse of [`gram_matrix_tl`] — not a pseudoinverse.
@@ -509,12 +318,14 @@ pub fn gram_matrix_tl(q: f64) -> [[f64; 5]; 5] {
 /// determinant above forbids for real `q > 0`; a caller seeing `None` has
 /// passed a `q` outside that range.
 pub fn gram_tl_inverse(q: f64) -> Option<[[f64; 5]; 5]> {
-    invert_5x5(&gram_matrix_tl(q))
+    let g = crate::gram_exact::gram_matrix_tl(&crate::gram_exact::rat(q));
+    crate::gram_exact::invert(&g).map(|m| crate::gram_exact::round_mat(&m))
 }
 
 /// Determinant of the TL quotient form, by the same LU the inverse uses.
 pub fn det_gram_tl(q: f64) -> f64 {
-    det_5x5(&gram_matrix_tl(q))
+    let g = crate::gram_exact::gram_matrix_tl(&crate::gram_exact::rat(q));
+    crate::gram_exact::to_f64(&crate::gram_exact::det(&g))
 }
 
 /// Closed-form determinant of the TL quotient form (PR #5572).
@@ -523,88 +334,10 @@ pub fn det_gram_tl(q: f64) -> f64 {
 /// for real `q`, so this never vanishes — the structural content behind
 /// [`gram_tl_inverse`] always succeeding.
 pub fn det_gram_tl_closed_form(q: f64) -> f64 {
-    let q2 = q * q;
-    let num = (q2 * q2 + 1.0) * (q2 - q + 1.0).powi(4) * (q2 + q + 1.0).powi(4);
-    -num / (q2 + 1.0).powi(10)
+    crate::gram_exact::to_f64(&crate::gram_exact::det_gram_tl_closed_form(&crate::gram_exact::rat(q)))
 }
 
-fn det_5x5(a: &[[f64; 5]; 5]) -> f64 {
-    let mut m = *a;
-    let mut det = 1.0f64;
-    for i in 0..5 {
-        let mut best = i;
-        for r in i + 1..5 {
-            if m[r][i].abs() > m[best][i].abs() {
-                best = r;
-            }
-        }
-        if m[best][i].abs() < 1e-300 {
-            return 0.0;
-        }
-        if best != i {
-            m.swap(i, best);
-            det = -det;
-        }
-        det *= m[i][i];
-        let pivot = m[i][i];
-        for r in i + 1..5 {
-            let factor = m[r][i] / pivot;
-            if factor == 0.0 {
-                continue;
-            }
-            for j in i..5 {
-                m[r][j] -= factor * m[i][j];
-            }
-        }
-    }
-    det
-}
 
-fn invert_5x5(a: &[[f64; 5]; 5]) -> Option<[[f64; 5]; 5]> {
-    // Augmented matrix [A | I]; same Gauss–Jordan as `invert_6x6`.
-    let mut m = [[0.0f64; 10]; 5];
-    for i in 0..5 {
-        for j in 0..5 {
-            m[i][j] = a[i][j];
-        }
-        m[i][5 + i] = 1.0;
-    }
-    for i in 0..5 {
-        let mut best = i;
-        for r in i + 1..5 {
-            if m[r][i].abs() > m[best][i].abs() {
-                best = r;
-            }
-        }
-        if m[best][i].abs() < 1e-15 {
-            return None;
-        }
-        m.swap(i, best);
-        let pivot = m[i][i];
-        for j in 0..10 {
-            m[i][j] /= pivot;
-        }
-        for r in 0..5 {
-            if r == i {
-                continue;
-            }
-            let factor = m[r][i];
-            if factor == 0.0 {
-                continue;
-            }
-            for j in 0..10 {
-                m[r][j] -= factor * m[i][j];
-            }
-        }
-    }
-    let mut inv = [[0.0f64; 5]; 5];
-    for i in 0..5 {
-        for j in 0..5 {
-            inv[i][j] = m[i][5 + j];
-        }
-    }
-    Some(inv)
-}
 
 // ─── NF multiplication kernel ────────────────────────────────────────
 
@@ -636,7 +369,7 @@ pub fn hm(nf: &[f64; 6], c: f64, d: f64, gen: u8, h: f64) -> [f64; 6] {
         ]
     };
     for (si, tgts) in tables.iter() {
-        if nf[*si].abs() < 1e-15 {
+        if nf[*si] == 0.0 {
             continue;
         }
         for (ti, co) in tgts.iter() {
@@ -671,79 +404,11 @@ pub fn nf_net(nf: &[f64; 6]) -> f64 {
 /// `h` is `hecke_h(q)` for the target q; pass `hecke_h(Q_0)` to match
 /// the Python default.
 pub fn build_atom_nf(z_count: u32, n_count: u32, h: f64) -> [f64; 6] {
-    let a = z_count + n_count;
-    if a == 0 {
-        return [1.0, 0.0, 0.0, 0.0, 0.0, 0.0];
-    }
-
-    // Ground-state interleaved ordering.
-    let mut ordering: Vec<u8> = Vec::with_capacity(a as usize);
-    let (mut pc, mut nc) = (0u32, 0u32);
-    for k in 0..a {
-        if (k % 2 == 0 && pc < z_count) || nc >= n_count {
-            ordering.push(b'p');
-            pc += 1;
-        } else {
-            ordering.push(b'n');
-            nc += 1;
-        }
-    }
-
-    let mut nf = [1.0f64, 0.0, 0.0, 0.0, 0.0, 0.0];
-    let half_h = 0.5 * h;
-
-    for k in 0..a as usize {
-        // B_3 confinement: 3x (σ₀ σ₁⁻¹)
-        for _ in 0..3 {
-            nf = hm(&nf, 1.0, 0.0, 0, h);
-            nf = hm(&nf, 1.0, -h, 1, h);
-        }
-
-        if ordering[k] == b'p' {
-            // Proton: uud
-            nf = hm(&nf, 1.0, 0.0, 0, h);        // (0,1) uu → σ₀
-            nf = hm(&nf, 1.0, -half_h, 0, h);    // (0,2) ud → mixed
-            nf = hm(&nf, 1.0, -half_h, 1, h);    // (1,2) ud → mixed (gen 1)
-        } else {
-            // Neutron: udd
-            nf = hm(&nf, 1.0, -half_h, 0, h);    // (0,1) ud → mixed
-            nf = hm(&nf, 1.0, -half_h, 0, h);    // (0,2) ud → mixed
-            nf = hm(&nf, 1.0, -h, 1, h);         // (1,2) dd → σ₁⁻¹
-        }
-
-        // Gluon self-coupling: 2 × σ₀
-        nf = hm(&nf, 1.0, 0.0, 0, h);
-        nf = hm(&nf, 1.0, 0.0, 0, h);
-
-        // Inter-nucleon crossings with all previous nucleons
-        for prev in 0..k {
-            let (ti, tj) = (ordering[prev], ordering[k]);
-            if ti == b'p' && tj == b'p' {
-                nf = hm(&nf, 1.0, 0.0, 0, h);         // pp: σ₀
-            } else if ti == b'n' && tj == b'n' {
-                nf = hm(&nf, 1.0, -h, 0, h);          // nn: σ₀⁻¹
-            } else {
-                // pn/np interface. This reproduces the `-half_h` that used
-                // to be inlined here, bit-identically — the point of naming
-                // the convention is that `GRAM_PN_CONVENTION` is NOT the
-                // canonical one: bring_color_weighted differs by h*delta/4.
-                // `build_atom_nf` carries only `h`, hence the h-only entry
-                // point, which needs no inversion for this convention.
-                let d_pn = crate::color_weight::pn_offset_from_h(
-                    h,
-                    crate::color_weight::GRAM_PN_CONVENTION,
-                );
-                nf = hm(&nf, 1.0, d_pn, 0, h);
-            }
-        }
-    }
-
-    // Electrons: pe crossing (EM channel, gen=1)
-    for _ in 0..z_count {
-        nf = hm(&nf, 1.0, -h, 1, h);
-    }
-
-    nf
+    // The p-n offset is the one boundary input that needs `q` (see
+    // `pn_offset_from_h`); it is read once, then the whole Hecke product runs
+    // exactly over ℚ and is rounded once (milestone qou-sdx0).
+    let d_pn = crate::color_weight::pn_offset_from_h(h, crate::color_weight::GRAM_PN_CONVENTION);
+    crate::gram_exact::atom_nf_to_f64(&crate::gram_exact::build_atom_nf(z_count, n_count, h, d_pn))
 }
 
 // ─── Per-generator Wedderburn volumes ────────────────────────────────
@@ -972,7 +637,10 @@ pub fn certificate_at(q: f64) -> GramCertificate {
         matrix: g.iter().map(|r| r.to_vec()).collect(),
         quotient_inverse: qinv.iter().map(|r| r.to_vec()).collect(),
         radical: gram_radical(q).to_vec(),
-        determinant: det_6x6(&g),
+        // exact over ℚ: the Markov Gram is singular, so this is exactly 0
+        determinant: crate::gram_exact::to_f64(&crate::gram_exact::det(
+            &crate::gram_exact::gram_matrix(&crate::gram_exact::rat(q)),
+        )),
     }
 }
 
@@ -1014,6 +682,21 @@ pub fn det_6x6(a: &[[f64; 6]; 6]) -> f64 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Test-only: the Gram for explicit f64 weights, via the exact reduction.
+    fn gram_from_weights(q: f64, w: &[f64; 6]) -> [[f64; 6]; 6] {
+        use crate::gram_exact as ge;
+        let wr: [num_rational::BigRational; 6] = std::array::from_fn(|i| ge::rat(w[i]));
+        ge::round_mat(&ge::gram_with_weights(&ge::rat(q), &wr))
+    }
+
+    /// `Q_0` is an f64 shadow of the proton pin. It may not drift from the pin
+    /// `qou_constants::q0` solves from the KG's CODATA `m_p/m_e` (issue #11247).
+    #[test]
+    #[cfg(feature = "mpfr")]
+    fn q0_shadow_is_the_solved_proton_pin() {
+        assert_eq!(Q_0, qou_constants::q0::proton(320).to_f64());
+    }
 
     #[test]
     fn z_at_q0_matches_python() {
@@ -1280,7 +963,7 @@ mod tests {
     /// does not prejudge, that decision.
     #[test]
     fn quotient_inverse_matches_python_pinv() {
-        const Q_PROTON: f64 = 1.1099785827513808;
+        const Q_PROTON: f64 = qou_named_inputs::Q0_PROTON_PIN_16DP;
         let p = gram_quotient_inverse(Q_PROTON);
         // pyhecke.gram.G_PINV row 0 at the proton pin.
         let expected_row0 = [

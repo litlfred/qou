@@ -4,7 +4,7 @@ export default conjecture({
   label: "conj:knot-factor-frobenius-pairing",
   title:
     "Knot factor as Frobenius self-pairing ratio",
-  lean: { ref: "qou:QOU.BraidsAndKnots.BraidKnot.HeckeFunctional.markovKnotFactor",
+  lean: { ref: "qou:QOU.BraidKnot.HeckeFunctional.markovKnotFactor",
     validation: "not_checked",
   },
   uses: [
@@ -16,6 +16,11 @@ export default conjecture({
     "def:q-heat-equation",
       ],
   authorNotes: [
+    {
+      kind: "note",
+      date: "2026-11-28",
+      body: "Conjecture audit M2 (docs/audits/2026-11-28-conjecture-audit-M2.md): verdict KNOWN-THEOREM. The braid half is proved in-repo (markov_trace_eq_tau_mul_knotFactor); the binding half is a definition compared with AME, with E_0 fixed by neutron beta decay, an empirical value.",
+    },
     {
       kind: "status",
       date: "2026-11-22",

@@ -31,6 +31,8 @@ Lean declarations:
 
 /-! ## §3b-cond conditional-class hypothesis -/
 
+set_option autoImplicit false
+
 namespace QOU.FeynmanClassicalLimit.ConditionalAudit
 
 /-- **§3b-cond hypothesis class** for `conj:classical-limit-stpart`.
@@ -67,5 +69,25 @@ theorem classicalLimitStpart_not_trivial :
     ¬ ClassicalLimitStpart (fun _ _ => (0 : ℝ)) := fun h => by
   have := h.jones_trivial_at_one 0
   norm_num at this
+
+/-- Exact Jones polynomial $J_{T(2, 2K + 1)}(q) = q^K (1 + q^2 - q^{2K + 2})$ of the
+$(2, 2K + 1)$ torus-knot family ($K = 0$ unknot, $K = 1$ trefoil $3_1$, $K = 2$ cinquefoil $5_1$). -/
+def torusTwoKnotJones (K : ℕ) (q : ℝ) : ℝ :=
+  q ^ K * (1 + q ^ 2 - q ^ (2 * K + 2))
+
+/-- Constructive `ClassicalLimitStpart` instance for the $(2, 2K + 1)$ torus-knot Jones family:
+$J_{T(2, 2K + 1)}(1) = 1$ for every $K \in \mathbb{N}$. -/
+instance instClassicalLimitStpartTorusKnots : ClassicalLimitStpart torusTwoKnotJones where
+  jones_trivial_at_one K := by
+    simp [torusTwoKnotJones]
+
+/-- Non-triviality certificate: `torusTwoKnotJones` separates the trefoil ($K = 1$, value $-22$)
+from the unknot ($K = 0$, value $1$) at $q = 2$, while collapsing both to $1$ at $q = 1$. -/
+theorem torusTwoKnotJones_separates_at_two_and_collapses_at_one :
+    torusTwoKnotJones 1 2 ≠ torusTwoKnotJones 0 2 ∧
+      torusTwoKnotJones 1 1 = torusTwoKnotJones 0 1 := by
+  refine ⟨?_, feynman_classical_limit_g3_conditional torusTwoKnotJones 1 0⟩
+  simp [torusTwoKnotJones]
+  norm_num
 
 end QOU.FeynmanClassicalLimit.ConditionalAudit

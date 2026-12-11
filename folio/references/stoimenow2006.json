@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "stoimenow2006",
+  "library": {
+    "docId": "arxiv-math-0606435v2",
+    "dir": "library/arxiv-math-0606435v2",
+    "pdf": "library/arxiv-math-0606435v2/0606435v2.pdf",
+    "stage": "candidates",
+    "pages": 68,
+    "sections": 42,
+    "arxiv": "math/0606435v2"
+  },
+  "type": "article",
+  "title": "Properties of closed 3-braids",
+  "author": [
+    {
+      "family": "Stoimenow",
+      "given": "A."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2006
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/math/0606435",
+  "note": "arXiv:math/0606435 [math.GT]. arXiv preprint (metadata verified via arXiv API). Held at library/arxiv-math-0606435v2/. Rated supporting in the bean qou-jl8h library relevance triage (3-braid links with given Jones/Alexander polynomial)."
+}

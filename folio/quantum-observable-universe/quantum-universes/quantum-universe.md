@@ -1,31 +1,40 @@
-A **:defterm[quantum universe]{#quantum-universe}** is a tuple $(\mathbf{C}, A, \tau)$ consisting of:
-1. an $R$-linear braided [monoidal category](#def:rigid-monoidal-category) $\mathbf{C}$ over a commutative ring $R$, whose unit endomorphisms recover the ground ring: $R \xrightarrow{\ \sim\ } \mathrm{End}_{\mathbf{C}}(\mathbf{1})$, $r \mapsto r \cdot \mathrm{id}_{\mathbf{1}}$,
-2. a distinguished object $A \in \mathrm{Ob}(\mathbf{C})$ equipped with a Frobenius–Hopf algebra structure, spelled out in axiom 2,
-3. an $R$-linear faithful monoidal fibre functor $\tau \colon \mathbf{C} \to R\text{-}\mathbf{Mod}$, the **transcription functor**, which transcribes each object of $\mathbf{C}$ into an $R$-module,
+A **:defterm[quantum universe]{#quantum-universe}** is a ring-free pair $(\mathbf{C}, A)$ consisting of:
+1. a balanced :refterm[braided monoidal category]{#braided-monoidal-category} $(\mathbf{C}, \otimes, \mathbf{1}, \beta, \theta)$ ([monoidal category](#def:rigid-monoidal-category)), equipped with a braiding $\beta_{V,W} \colon V \otimes W \xrightarrow{\sim} W \otimes V$ and a balancing twist $\theta_X \colon X \xrightarrow{\sim} X$, with no commutative ground ring, preadditivity, linearity, or kernel assumption imposed on $\mathbf{C}$ itself (\cite{lawvere1963}, \cite{toen-vaquie2009}), and
+2. a distinguished Hopf--Haar aether object $A \in \mathrm{Ob}(\mathbf{C})$ carrying an associative unital multiplication $(\mu, \eta)$, a coassociative counital comultiplication $(\Delta, \varepsilon)$, an involutive braided anti-automorphic antipode $S$, and a left- and right-invariant **Haar integral** $\int_A \colon A \to \mathbf{1}$ satisfying $(\mathrm{id}_A \otimes \int_A) \circ \Delta = \eta \circ \int_A = (\int_A \otimes \mathrm{id}_A) \circ \Delta$ (\cite{vandaele1998}, \cite{lyubashenko1995}),
 
-satisfying the following four axioms:
-1. **(Temporal braiding)** The ordering $\prec_c$ induced by the braiding $c_{V,W} \colon V \otimes W \xrightarrow{\sim} W \otimes V$ on the basis of $A$ indexed by braid words is well-founded.
-2. **(Frobenius--Hopf)** $A$ carries compatible associative multiplication $\mu$, co-multiplication $\Delta$, unit $\eta$, co-unit $\varepsilon$, and antipode $S$. The space $A$ acts on every $V \in \mathbf{C}$ via a categorical representation $\rho_V \colon A \otimes V \to V$.
-3. **(Symmetric Frobenius)** The left and right categorical traces on $\mathrm{End}(A)$ coincide. These traces are defined by the self-duality of $A$, which the snake identities for the pairing $\int_A \circ\, \mu$ supply in axiom 2. (This equality specifies the untwisted $\nu = \mathrm{id}_A$ specialization, realized on $\mathcal{O}(G)$ at the symmetric point and on weight-centralizer endomorphism algebras; when the Haar state on a quantised coordinate ring carries a non-trivial modular Nakayama automorphism $\nu$, one has $\mathrm{tr}_L(f) = \mathrm{tr}_R(f \circ \nu)$ on $\mathrm{End}(A)$, while categorical traces on representations remain untwisted via the balancing twist.)
-4. **(Wedderburn semisimplicity)** $A$ is semisimple, with a finite index set $\widehat{A}$ of blocks. Each block $\lambda \in \widehat{A}$ carries a central idempotent $p_\lambda$, and these
+satisfying the following three axioms:
+1. **(Temporal braiding)** The ordering $\prec_\beta$ induced by the braiding $\beta_{V,W} \colon V \otimes W \xrightarrow{\sim} W \otimes V$ on braid words is well-founded.
+2. **(Frame coaction)** Every object $X \in \mathrm{Ob}(\mathbf{C})$ carries a **frame coaction** $\delta_X \colon X \to A \otimes X$ assembling into a natural transformation $\delta \colon \mathrm{Id}_{\mathbf{C}} \Rightarrow A \otimes \mathrm{Id}_{\mathbf{C}}$, so that $(\mathrm{id}_A \otimes f) \circ \delta_X = \delta_Y \circ f$ for every morphism $f \colon X \to Y$ (\cite{bartlett-rudolph-spekkens2007}, \cite{giacomini-castro-ruiz-brukner2019}, \cite{vanrietvelde-hohn-giroud-castro-ruiz2020}):
 
 ```tex
-\[
-\begin{aligned}
-\text{do not mix:} && p_\lambda \circ p_\mu &= 0 && (\lambda \neq \mu), \\
-\text{and span:}   && \textstyle\sum_{\lambda \in \widehat{A}} p_\lambda &= \mathrm{id}_A. &&
-\end{aligned}
-\]
+\begin{equation}\label{eq:qu-frame-coaction-naturality}
+\begin{tikzcd}[row sep=2.5em, column sep=4em]
+  X \ar[r, "\delta_X"] \ar[d, "f"']
+  & A \otimes X \ar[d, "\mathrm{id}_A \otimes f"]
+  \\
+  Y \ar[r, "\delta_Y"']
+  & A \otimes Y
+\end{tikzcd}
+\end{equation}
 ```
 
-   Each block further carries a Frobenius weight $\int_A p_\lambda$ invertible in $R$, and a quantum dimension $\dim_q(\lambda)$ invertible in $R$.
+Contracting $\delta_X$ against the Haar evaluation pairing $\mathrm{ev}_A = \int_A \circ\, \mu \colon A \otimes A \to \mathbf{1}$ defines the dual **convolution action**
+$$
+  \triangleright_X \;:=\; \lambda_X \circ (\mathrm{ev}_A \otimes \mathrm{id}_X) \circ \alpha_{A,A,X}^{-1} \circ (\mathrm{id}_A \otimes \delta_X) \colon A \otimes X \longrightarrow X,
+$$
+which inherits naturality in $X$: $f \circ \triangleright_X = \triangleright_Y \circ (\mathrm{id}_A \otimes f)$ for every $f \colon X \to Y$.
+3. **(Symmetric Frobenius truncations)** On each finite-rank Peter--Weyl subcoalgebra truncation $A_{\le J}$ carrying the coevaluation and [snake identities](#def:snake-identity) of a [Frobenius--Hopf aether](#def:frobenius-hopf-aether), the left and right categorical traces on $\mathrm{End}_{\mathbf{C}}(A_{\le J})$ coincide in $\mathrm{End}_{\mathbf{C}}(\mathbf{1})$. No global coevaluation $\mathbf{1} \to A \otimes A$ or identification $\Delta = \Delta_{\mathrm{Frob}}$ is imposed on full $A$, avoiding Pareigis's finite-projectivity collapse (\cite{pareigis1971}) so that infinite coordinate Hopf algebras such as $\mathcal{O}(\mathrm{SU}(2))$ and their braided deformations inhabit the axioms directly. (At the classical symmetric point on $\mathcal{O}(G)$ and on Cartan weight-centralizer endomorphism algebras the untwisted $\nu = \mathrm{id}$ trace equality holds directly; when a braided Haar state carries a modular Nakayama automorphism $\nu$, one has $\mathrm{tr}_L(f) = \mathrm{tr}_R(\nu \circ f)$ on $A_{\le J}$, while representation traces remain untwisted through $\theta$.)
 
-Rigidity of $\mathbf{C}$ is not required here. It is imposed one level up, on a :refterm[quantum observable universe]{#quantum-observable-universe} ([Quantum Observable Universes](#chap:qou)), where duals carry the antiparticles.
+**Models over a commutative ring.** Given a commutative counting ring $R$, a **model of a quantum universe** over $R$ is a triple $(\mathbf{C}, A, \tau)$ equipping a quantum universe $(\mathbf{C}, A)$ with a strong monoidal **transcription functor** (\cite{lawvere1963}, \cite{lack2004})
+$$
+  \tau \colon \mathbf{C} \xrightarrow{\ \tau_{\mathcal{D}}\ } \mathcal{D}_R \xrightarrow{\ F\ } R\text{-}\mathbf{Mod}
+$$
+factoring through an $R$-linear balanced braided monoidal category $\mathcal{D}_R$ equipped with a faithful $R$-linear strong monoidal fibre functor $F \colon \mathcal{D}_R \to R\text{-}\mathbf{Mod}$, such that on the transcribed target $\mathcal{D}_R$:
+1. **(Unit simplicity)** Scalar multiplication identifies the counting ring with the transcribed vacuum endomorphisms: $R \xrightarrow{\ \sim\ } \mathrm{End}_{\mathcal{D}_R}(\mathbf{1}_R)$, $r \mapsto r \cdot \mathrm{id}_{\mathbf{1}_R}$.
+2. **(Universal first-order calculus)** The transcribed multiplication $\tau_{\mathcal{D}}(\mu) \colon \tau_{\mathcal{D}}(A) \otimes \tau_{\mathcal{D}}(A) \to \tau_{\mathcal{D}}(A)$ admits a kernel $\Omega^1(\tau_{\mathcal{D}} A) = \ker \tau_{\mathcal{D}}(\mu)$ in $\mathcal{D}_R$.
 
-**On the transcription functor.** Item 3 is the bridge from the :refterm[aether]{#aether} to mathematics: $\tau$ transcribes each system of $\mathbf{C}$ into an $R$-module and each process into a linear map, faithfully and compatibly with composition of systems. The other items describe the aether; this one describes how it is written down. It does not transcribe the braiding, which reappears as structure on the coend $A$ of $\tau$; why the item is there and what the choice of $\tau$ costs is explained in the remark that follows.
+Rigidity and inner-product structures are not required here. Duals for arbitrary objects are imposed in [Quantum Observable Universes](#chap:qou), on models of a :refterm[quantum observable universe]{#quantum-observable-universe}, where they carry antiparticles and allow braid strands to close into links, and positive-definite unitarity emerges there as a theorem rather than an axiom.
 
-**On the ground ring.** $R$ is a commutative ring, not a field, and "invertible in $R$" in axiom 4 is strictly stronger than "nonzero" once $R$ has non-units. The two clauses coincide only over a field.
+**On the transcription functor and its observable quotient.** Global faithfulness of $\tau$ on raw $\mathbf{C}$ is not assumed: any strong monoidal functor $\tau \colon \mathbf{C} \to R\text{-}\mathbf{Mod}$ factors canonically as $\mathbf{C} \twoheadrightarrow \mathbf{C}_\tau \hookrightarrow R\text{-}\mathbf{Mod}$ through its faithful **observable quotient** $\mathbf{C}_\tau$ modulo $\ker \tau$, accommodating unfaithful finite-rank braid representations at four or more strands (\cite{cooper-long1997}, \cite{bigelow1999}). Moreover, $\tau$ is strong monoidal rather than braided into $(R\text{-}\mathbf{Mod}, \mathrm{flip})$: because $R\text{-}\mathbf{Mod}$ carries only the symmetric flip, the non-trivial braiding of $\mathbf{C}$ survives on the transcribed algebra $\tau(A)$ and on the endomorphism algebras $\mathrm{End}_R(\tau(X^{\otimes n}))$.
 
-**On the :refterm[aether parameter]{#aether-parameter}.** The axioms ask of $R$ only that it be a commutative ring. No deformation parameter appears among the data: the balancing twist supplied by the tensor product and the braiding determines one on the defining representation, it lands in $\mathrm{End}(\mathbf{1}) \cong R$, and [Quantum Observable Universes](#chap:qou) reads it off there. The invertibility in axiom 4 is quantified over *this* universe's own blocks, so it constrains the pair $(R, \mathbf{C})$ and not $R$ alone. A ring therefore limits which decompositions it can carry rather than being admissible or not. Which rings carry the non-degenerate decompositions the later chapters use is settled in [Quantum Observable Universes](#chap:qou), once the parameter is available, and the answer is a property of a construction of a quantum universe, not an extra axiom of the definition.
-
-The identification $R \cong \mathrm{End}_{\mathbf{C}}(\mathbf{1})$ in item 1 is a genuine hypothesis and not a consequence of $R$-linearity. Linearity supplies only the ring map $r \mapsto r \cdot \mathrm{id}_{\mathbf{1}}$; its bijectivity is the statement that $\mathbf{1}$ is simple, and it is what licenses reading the block data $\int_A p_\lambda$ and $\dim_q(\lambda)$ as elements of $R$ rather than as endomorphisms of the unit. It is stated here because the rest of the paper uses it silently — for instance in reading the aether parameter as an element of $\mathrm{End}(\mathbf{1})$.
+**On the counting ring.** A model $(\mathbf{C}, A, \tau)$ requires of $R$ only that it be a commutative ring, with no field assumption and no distinguished parameter carried as primitive data. Along any ring homomorphism $\varphi \colon R \to S$, scalar extension defines specialization morphisms $(R, \tau) \to (S, \tau')$ between models.

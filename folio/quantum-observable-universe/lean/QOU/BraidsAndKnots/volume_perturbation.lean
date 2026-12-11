@@ -5,7 +5,7 @@ import HeckeTemperleyLieb.QIntegerCanonical
 # QOU.BraidKnot.volume_perturbation
 
 Canonical Lean for content block
-[`prop:volume-perturbation-formula`](quantum-observable-universe/mass-theory/volume-perturbation-formula.md).
+[`rem:volume-perturbation-formula`](quantum-observable-universe/mass-theory/volume-perturbation-formula.md).
 
 **Proposition.** The vertex volume perturbation on going from `H_k` to
 `H_{k+1}` is
@@ -37,36 +37,43 @@ forbidden by AGENTS.md §3b-cond item 5.  This is corrected:
 
 namespace QOU.BraidKnot
 
+/-! Base ring (§7c): every statement holds over any commutative ring `K`
+(the quotient `1/(t + 1/t)` is stated with its denominator cleared); the real value of
+`Vol(4₁)` is one realisation, behind the cut. No `ℝ`. -/
+
+variable {K : Type*} [CommRing K]
+
 /-- The balanced (symmetric) `q`-integer
     `[m]_q = (q^m − q^{−m}) / (q − q^{−1})`. -/
-noncomputable abbrev qIntSym (q : ℝ) (m : ℤ) : ℝ :=
+noncomputable abbrev qIntSym (q : K) (m : ℤ) : K :=
   QOU.QInteger.qIntBalZ q m
 
 /-- **`[0]_q = 0`** — the unperturbed Hecke level (`k = 3`, i.e. `[k−3]_q`
     at `k = 3`) carries no volume perturbation.  Sorry-free. -/
-theorem qIntSym_zero (q : ℝ) : qIntSym q 0 = 0 := by
+theorem qIntSym_zero (q : K) : qIntSym q 0 = 0 := by
   simp [qIntSym]
 
 /-- Data of the `volume_perturbation` claim.  All fields are *inputs*
     (the substrate/geometry data, the vertex-volume-perturbation sequence,
     and the separated Markov-peel and strand-amplitude reductions). -/
-class VolumePerturbationContext where
-  /-- Substrate parameter `q : ℝ`. -/
-  q : ℝ
+class VolumePerturbationContext (K : Type*) [CommRing K] where
+  /-- Substrate parameter `q : K`. -/
+  q : K
   /-- Markov parameter `z = 1 / (√q + 1/√q)`. -/
-  z : ℝ
+  z : K
   /-- The figure-eight hyperbolic volume `Vol(4_1) ≈ 2.030`. -/
-  Vol_41 : ℝ
+  Vol_41 : K
   /-- The actual vertex volume perturbation at level `k`: `δΦ_k`
       (the categorical quantity, to be compared with the closed form). -/
-  δΦ : ℕ → ℝ
+  δΦ : ℕ → K
   /-- The Markov-reduced strand amplitude at level `k` after peeling `z²`. -/
-  strandAmplitude : ℕ → ℝ
+  strandAmplitude : ℕ → K
   /-- The square root of `q` as a symbol, `t² = q` (bean `qou-dk7p`). -/
-  t : ℝ
+  t : K
   t_sq : t ^ 2 = q
-  /-- Definitional link: the Markov parameter `z = 1 / (t + 1/t)`, `t = √q`. -/
-  z_def : z = 1 / (t + 1 / t)
+  /-- Definitional link: the Markov parameter `z = 1 / (t + 1/t) = t / (t² + 1)`,
+      `t = √q`, stated as `z · (t² + 1) = t`. -/
+  z_def : z * (t ^ 2 + 1) = t
   /-- Reduction 1 (Markov stabilization peel): going from `H_k` to `H_{k+1}`
       contributes a factor `z²` times the Markov-reduced strand amplitude. -/
   markov_peel_factor : ∀ k : ℕ, 4 ≤ k →
@@ -76,11 +83,11 @@ class VolumePerturbationContext where
   strand_amplitude_eq : ∀ k : ℕ, 4 ≤ k →
     strandAmplitude k = Vol_41 * QOU.QInteger.qIntBalZ q ((k : ℤ) - 3)
 
-/-- **Volume perturbation formula** ([`prop:volume-perturbation-formula`]).
+/-- **Volume perturbation formula** ([`rem:volume-perturbation-formula`]).
     Derived by combining the Markov stabilization peel (`markov_peel_factor`)
     with the figure-eight strand amplitude (`strand_amplitude_eq`). -/
 -- Ref: [leitner2026] quantum-observable-universe/mass-theory/volume-perturbation-formula.md
-theorem volume_perturbation [ctx : VolumePerturbationContext] :
+theorem volume_perturbation [ctx : VolumePerturbationContext K] :
     ∀ k : ℕ, 4 ≤ k →
       ctx.δΦ k = ctx.z ^ 2 * ctx.Vol_41 * qIntSym ctx.q ((k : ℤ) - 3) := by
   intro k hk
@@ -88,26 +95,27 @@ theorem volume_perturbation [ctx : VolumePerturbationContext] :
   simp only [qIntSym, mul_assoc]
 
 /-- Canonical concrete instance of `VolumePerturbationContext` for any
-    square-root symbol `t₀` (so `q = t₀²`) and volume `Vol₀`. -/
-noncomputable def canonicalVolumePerturbationContext (t₀ Vol₀ : ℝ) :
-    VolumePerturbationContext where
+    square-root symbol `t₀` (so `q = t₀²`), Markov parameter `z₀` with
+    `z₀ (t₀² + 1) = t₀`, and volume `Vol₀`. -/
+noncomputable def canonicalVolumePerturbationContext (t₀ z₀ Vol₀ : K)
+    (hz : z₀ * (t₀ ^ 2 + 1) = t₀) : VolumePerturbationContext K where
   q := t₀ ^ 2
-  z := 1 / (t₀ + 1 / t₀)
+  z := z₀
   Vol_41 := Vol₀
   δΦ := fun k =>
-    (1 / (t₀ + 1 / t₀)) ^ 2 *
+    z₀ ^ 2 *
       (Vol₀ * QOU.QInteger.qIntBalZ (t₀ ^ 2) ((k : ℤ) - 3))
   strandAmplitude := fun k =>
     Vol₀ * QOU.QInteger.qIntBalZ (t₀ ^ 2) ((k : ℤ) - 3)
   t := t₀
   t_sq := rfl
-  z_def := rfl
+  z_def := hz
   markov_peel_factor := fun _ _ => rfl
   strand_amplitude_eq := fun _ _ => rfl
 
 /-- `VolumePerturbationContext` is non-vacuously inhabitable. -/
-theorem nonempty_volumePerturbationContext : Nonempty VolumePerturbationContext :=
-  ⟨canonicalVolumePerturbationContext 2 1⟩
+theorem nonempty_volumePerturbationContext : Nonempty (VolumePerturbationContext K) :=
+  ⟨canonicalVolumePerturbationContext 0 0 1 (by ring)⟩
 
 end QOU.BraidKnot
 

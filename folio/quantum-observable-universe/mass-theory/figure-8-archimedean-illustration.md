@@ -1,7 +1,7 @@
 The figure-8 knot $4_1$ is the smallest hyperbolic knot
-[`thurston1978`] and serves as the cleanest illustration of the
+\cite{thurston1978} and serves as the cleanest illustration of the
 dual existence forced by
-[Uniqueness of the archimedean realization functor (Bloch-Suslin pentagon, conditional)](#prop:archimedean-functor-uniqueness):
+[Uniqueness of the archimedean realization functor (Bloch-Suslin pentagon, conditional)](#conj:archimedean-functor-uniqueness):
 *algebraic / motivic in the :refterm[aether]{#aether}, transcendental in the
 laboratory*.
 
@@ -43,7 +43,7 @@ The image of $\mathrm{Vol}_q(4_1)$ under $\tau_{\text{arch}}$ in
 the Faddeev-Kashaev quasi-classical limit is the *hyperbolic
 volume* of the figure-8 knot complement
 $S^3 \setminus 4_1$
-([Kashaev–Murakami–Murakami volume conjecture](#conj:kashaev-volume-conjecture)),
+([Kashaev–Murakami–Murakami volume conjecture](#conj:kashaev-volume-conjecture)) \cite{kashaev1997,murakami-murakami2001},
 which evaluates as the transcendental
 
 $$
@@ -61,9 +61,9 @@ $$
 where $D$ is the Bloch-Wigner dilogarithm and $\mathrm{Cl}_2$ is
 the Clausen function. The transcendence of $\mathrm{Cl}_2(\pi/3)$
 is conjectural in number theory but the *form* of the answer is
-forced by Bloch-Suslin pentagon-uniqueness: any archimedean
+forced by Bloch-Suslin pentagon-uniqueness \cite{suslin1991}: any archimedean
 realization of the aether's pentagon-coherent class must
-factor through $D$, and the figure-8's three ideal-tetrahedron
+factor through $D$, and the figure-8's two-ideal-tetrahedron
 triangulation pins down the specific shape parameter $z = e^{i\pi/3}$.
 
 **The dichotomy in one line.**
@@ -78,9 +78,9 @@ measurement. Both pictures are needed:
 | Archimedean | $\mathrm{Vol}(4_1) = 2\,\mathrm{Cl}_2(\pi/3)$ | $\mathbb{R}$ (transcendental) | Laboratory mass-scale, Higgs-like amphichiral mechanism |
 
 The bridge between the two columns is uniquely determined by
-[Uniqueness of the archimedean realization functor (Bloch-Suslin pentagon, conditional)](#prop:archimedean-functor-uniqueness):
+[Uniqueness of the archimedean realization functor (Bloch-Suslin pentagon, conditional)](#conj:archimedean-functor-uniqueness):
 no other archimedean image is admissible.
 
 The exact algebraic values ${{ qou.computations.q-pinning-50-digit.calibration_inputs.Vol_4_1_str | precision: 6 }}\ldots =
 2\,\mathrm{Cl}_2(\pi/3)$ matches the standard hyperbolic
-2-tetrahedra triangulation [`thurston1978`].
+2-tetrahedra triangulation \cite{thurston1978}.

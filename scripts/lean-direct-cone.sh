@@ -38,7 +38,7 @@ export PATH="$HOME/.elan/bin:$PATH"
 
 # LEAN_PATH: our own output dir, every fetched dependency package's olean dir,
 # plus the sibling *path* packages (ugb/leitner2005), which do NOT live under
-# .lake/packages — QOU imports UGB.GrobnerShirshov.HeckeGS.
+# .lake/packages — QOU imports UGB.GrobnerShirshov.NormalFormBasisProof.
 LP="$OUT"
 for p in "$ROOT"/.lake/packages/*/.lake/build/lib/lean; do
   [ -d "$p" ] && LP="$LP:$p"

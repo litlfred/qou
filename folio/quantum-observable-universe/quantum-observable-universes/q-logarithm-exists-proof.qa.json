@@ -951,6 +951,36 @@
         "severity": "critical",
         "evidence": "The Lean witness is trivial. The proof's series Σ(−1)^{n−1}xⁿ/[n]_q is not inverse to exp_q: at q = 2 the x³ coefficient of log_q(exp_q x) is −2/63 (checked with exact `Fraction`). It is also not primitive, because only multiples of x are primitive under the q-binomial coproduct.",
         "notes": "Hand review 2026-11-15 (statement vs narrative proof); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "056815d10da5",
+          "ts": "520f6835c27c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:19:15.000Z",
+        "reviewed_sha": "3f8675b71fc73d224aef55a7a20ef05fafa1014b",
+        "notes": "The objection targeted the old series sum (-1)^{n-1} x^n/[n]_q, which the statement and proof no longer use. The proof now constructs log_q as the compositional inverse of exp_q - 1 by coefficient recursion (unit linear coefficient, no division), derives the two-sided inverse by associativity, and checks the order-3 coefficient against the statement. It states that Lean's exists_in_shuffle_hopf only gives a degenerate witness."
+      },
+      {
+        "field_hash": {
+          "md": "da7e7336e4a3",
+          "ts": "520f6835c27c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:19:23.000Z",
+        "reviewed_sha": "3f8675b71fc73d224aef55a7a20ef05fafa1014b",
+        "notes": "The objection targeted the old series sum (-1)^{n-1} x^n/[n]_q, which the statement and proof no longer use. The proof now constructs log_q as the compositional inverse of exp_q - 1 by coefficient recursion (unit linear coefficient, no division), derives the two-sided inverse by associativity, and checks the order-3 coefficient against the statement. It states that Lean's exists_in_shuffle_hopf only gives a degenerate witness."
       }
     ],
     "da-lean-narrative-divergence": [

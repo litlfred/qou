@@ -411,8 +411,10 @@ def measure_surreal_laurent_and_staged_cuts() -> dict[str, object]:
                 "w2_four_one_ln_J_N": fmt80(ln_41_house),
                 "w2_four_one_ln_over_N": fmt80(ln_41_house / n),
                 "w2_over_w0_log_house_ratio": fmt80(ln_41_house / ln_trefoil_house),
+                # Exact. A decimal rendering of 1/2^(2n) is digit-for-digit
+                # a binary64 expansion, which witness_float64_padding_audit
+                # cannot tell from padding, so only the rational is written.
                 "staged_cut_width_rational": f"1/2^{2 * n}",
-                "staged_cut_width_mpf": fmt80(frac_to_mpf(width_frac)),
             }
         )
 

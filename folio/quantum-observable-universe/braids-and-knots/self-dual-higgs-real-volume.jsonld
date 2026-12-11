@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/prop-self-dual-higgs-real-volume",
@@ -14,6 +13,9 @@
   "label": "prop:self-dual-higgs-real-volume",
   "kind": "proposition",
   "title": "The self-dual Higgs ($4_1$) has a real complex volume ($\\mathrm{CS}=0$)",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-self-dual-higgs-real-volume"
+  ],
   "cites": [
     "references/rolfsen",
     "references/witten2011",
@@ -21,8 +23,10 @@
     "references/neumann-reid",
     "references/nguyen-tran-2021",
     "references/koelink-stokman-2003",
+    "references/neumann2004",
     "references/kashaev1997",
-    "references/murakami-murakami2001"
+    "references/murakami-murakami2001",
+    "references/murakami-murakami-okamoto-takata-yokota2002"
   ],
   "tags": [
     "figure-eight",
@@ -35,7 +39,7 @@
     "askey-wilson",
     "keystone"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.FigureEightSelfDuality.higgs_complex_volume_real",
+  "leanRef": "qou:QOU.Knot.SelfDuality.figure_eight_self_dual_real_volume",
   "text": "self-dual-higgs-real-volume.md",
   "provenance": "authored"
 }

@@ -1,0 +1,1887 @@
+{
+ "2": {
+  "n_edges_m1": 40,
+  "n_edges_m2": 4,
+  "n_edges_interior": 0,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "0.25177709",
+  "curvature coefficient R_eq/(3 pi)": "0.073881834"
+ },
+ "3": {
+  "n_edges_m1": 51,
+  "n_edges_m2": 9,
+  "n_edges_interior": 1,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "0.3025386",
+  "curvature coefficient R_eq/(3 pi)": "0.084573588"
+ },
+ "4": {
+  "n_edges_m1": 60,
+  "n_edges_m2": 12,
+  "n_edges_interior": 4,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "0.34923919",
+  "curvature coefficient R_eq/(3 pi)": "0.093085278"
+ },
+ "5": {
+  "n_edges_m1": 71,
+  "n_edges_m2": 17,
+  "n_edges_interior": 5,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "0.4000007",
+  "curvature coefficient R_eq/(3 pi)": "0.10027308"
+ },
+ "6": {
+  "n_edges_m1": 80,
+  "n_edges_m2": 20,
+  "n_edges_interior": 8,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "0.44670129",
+  "curvature coefficient R_eq/(3 pi)": "0.10655604"
+ },
+ "7": {
+  "n_edges_m1": 86,
+  "n_edges_m2": 26,
+  "n_edges_interior": 10,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "0.45888405",
+  "curvature coefficient R_eq/(3 pi)": "0.11217438"
+ },
+ "8": {
+  "n_edges_m1": 90,
+  "n_edges_m2": 30,
+  "n_edges_interior": 14,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "0.4670059",
+  "curvature coefficient R_eq/(3 pi)": "0.1172801"
+ },
+ "9": {
+  "n_edges_m1": 96,
+  "n_edges_m2": 36,
+  "n_edges_interior": 16,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "0.47918866",
+  "curvature coefficient R_eq/(3 pi)": "0.12197622"
+ },
+ "10": {
+  "n_edges_m1": 100,
+  "n_edges_m2": 40,
+  "n_edges_interior": 20,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "0.4873105",
+  "curvature coefficient R_eq/(3 pi)": "0.12633616"
+ },
+ "11": {
+  "n_edges_m1": 109,
+  "n_edges_m2": 43,
+  "n_edges_interior": 23,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "0.53401109",
+  "curvature coefficient R_eq/(3 pi)": "0.13041431"
+ },
+ "12": {
+  "n_edges_m1": 113,
+  "n_edges_m2": 47,
+  "n_edges_interior": 27,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "0.54213293",
+  "curvature coefficient R_eq/(3 pi)": "0.1342522"
+ },
+ "13": {
+  "n_edges_m1": 117,
+  "n_edges_m2": 51,
+  "n_edges_interior": 31,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "0.55025477",
+  "curvature coefficient R_eq/(3 pi)": "0.13788239"
+ },
+ "14": {
+  "n_edges_m1": 126,
+  "n_edges_m2": 54,
+  "n_edges_interior": 34,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "0.59695536",
+  "curvature coefficient R_eq/(3 pi)": "0.14133086"
+ },
+ "15": {
+  "n_edges_m1": 130,
+  "n_edges_m2": 58,
+  "n_edges_interior": 38,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "0.60507721",
+  "curvature coefficient R_eq/(3 pi)": "0.1446188"
+ },
+ "16": {
+  "n_edges_m1": 132,
+  "n_edges_m2": 60,
+  "n_edges_interior": 44,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "0.60913813",
+  "curvature coefficient R_eq/(3 pi)": "0.14776367"
+ },
+ "17": {
+  "n_edges_m1": 141,
+  "n_edges_m2": 63,
+  "n_edges_interior": 47,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "0.65583872",
+  "curvature coefficient R_eq/(3 pi)": "0.15078008"
+ },
+ "18": {
+  "n_edges_m1": 145,
+  "n_edges_m2": 67,
+  "n_edges_interior": 51,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "0.66396056",
+  "curvature coefficient R_eq/(3 pi)": "0.15368041"
+ },
+ "19": {
+  "n_edges_m1": 147,
+  "n_edges_m2": 69,
+  "n_edges_interior": 57,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "0.66802148",
+  "curvature coefficient R_eq/(3 pi)": "0.15647521"
+ },
+ "20": {
+  "n_edges_m1": 156,
+  "n_edges_m2": 72,
+  "n_edges_interior": 60,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "0.71472207",
+  "curvature coefficient R_eq/(3 pi)": "0.15917359"
+ },
+ "21": {
+  "n_edges_m1": 160,
+  "n_edges_m2": 76,
+  "n_edges_interior": 64,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "0.72284391",
+  "curvature coefficient R_eq/(3 pi)": "0.16178345"
+ },
+ "22": {
+  "n_edges_m1": 162,
+  "n_edges_m2": 78,
+  "n_edges_interior": 70,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "0.72690483",
+  "curvature coefficient R_eq/(3 pi)": "0.16431173"
+ },
+ "23": {
+  "n_edges_m1": 171,
+  "n_edges_m2": 81,
+  "n_edges_interior": 73,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "0.77360542",
+  "curvature coefficient R_eq/(3 pi)": "0.1667645"
+ },
+ "24": {
+  "n_edges_m1": 175,
+  "n_edges_m2": 85,
+  "n_edges_interior": 77,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "0.78172726",
+  "curvature coefficient R_eq/(3 pi)": "0.16914718"
+ },
+ "25": {
+  "n_edges_m1": 177,
+  "n_edges_m2": 87,
+  "n_edges_interior": 83,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "0.78578818",
+  "curvature coefficient R_eq/(3 pi)": "0.17146455"
+ },
+ "26": {
+  "n_edges_m1": 186,
+  "n_edges_m2": 90,
+  "n_edges_interior": 86,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "0.83248877",
+  "curvature coefficient R_eq/(3 pi)": "0.17372092"
+ },
+ "27": {
+  "n_edges_m1": 190,
+  "n_edges_m2": 94,
+  "n_edges_interior": 90,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "0.84061061",
+  "curvature coefficient R_eq/(3 pi)": "0.17592015"
+ },
+ "28": {
+  "n_edges_m1": 192,
+  "n_edges_m2": 96,
+  "n_edges_interior": 96,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "0.84467153",
+  "curvature coefficient R_eq/(3 pi)": "0.17806573"
+ },
+ "29": {
+  "n_edges_m1": 196,
+  "n_edges_m2": 100,
+  "n_edges_interior": 100,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "0.85279338",
+  "curvature coefficient R_eq/(3 pi)": "0.18016081"
+ },
+ "30": {
+  "n_edges_m1": 198,
+  "n_edges_m2": 102,
+  "n_edges_interior": 106,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "0.8568543",
+  "curvature coefficient R_eq/(3 pi)": "0.18220827"
+ },
+ "31": {
+  "n_edges_m1": 202,
+  "n_edges_m2": 106,
+  "n_edges_interior": 110,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "0.86497614",
+  "curvature coefficient R_eq/(3 pi)": "0.18421072"
+ },
+ "32": {
+  "n_edges_m1": 204,
+  "n_edges_m2": 108,
+  "n_edges_interior": 116,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "0.86903706",
+  "curvature coefficient R_eq/(3 pi)": "0.18617056"
+ },
+ "33": {
+  "n_edges_m1": 208,
+  "n_edges_m2": 112,
+  "n_edges_interior": 120,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "0.8771589",
+  "curvature coefficient R_eq/(3 pi)": "0.18808998"
+ },
+ "34": {
+  "n_edges_m1": 210,
+  "n_edges_m2": 114,
+  "n_edges_interior": 126,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "0.88121982",
+  "curvature coefficient R_eq/(3 pi)": "0.189971"
+ },
+ "35": {
+  "n_edges_m1": 214,
+  "n_edges_m2": 118,
+  "n_edges_interior": 130,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "0.88934166",
+  "curvature coefficient R_eq/(3 pi)": "0.19181549"
+ },
+ "36": {
+  "n_edges_m1": 216,
+  "n_edges_m2": 120,
+  "n_edges_interior": 136,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "0.89340258",
+  "curvature coefficient R_eq/(3 pi)": "0.19362518"
+ },
+ "37": {
+  "n_edges_m1": 220,
+  "n_edges_m2": 124,
+  "n_edges_interior": 140,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "0.90152443",
+  "curvature coefficient R_eq/(3 pi)": "0.19540166"
+ },
+ "38": {
+  "n_edges_m1": 222,
+  "n_edges_m2": 126,
+  "n_edges_interior": 146,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "0.90558535",
+  "curvature coefficient R_eq/(3 pi)": "0.19714641"
+ },
+ "39": {
+  "n_edges_m1": 226,
+  "n_edges_m2": 130,
+  "n_edges_interior": 150,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "0.91370719",
+  "curvature coefficient R_eq/(3 pi)": "0.19886081"
+ },
+ "40": {
+  "n_edges_m1": 228,
+  "n_edges_m2": 132,
+  "n_edges_interior": 156,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "0.91776811",
+  "curvature coefficient R_eq/(3 pi)": "0.20054615"
+ },
+ "41": {
+  "n_edges_m1": 237,
+  "n_edges_m2": 135,
+  "n_edges_interior": 159,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "0.9644687",
+  "curvature coefficient R_eq/(3 pi)": "0.20220363"
+ },
+ "42": {
+  "n_edges_m1": 246,
+  "n_edges_m2": 138,
+  "n_edges_interior": 162,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.0111693",
+  "curvature coefficient R_eq/(3 pi)": "0.20383438"
+ },
+ "43": {
+  "n_edges_m1": 255,
+  "n_edges_m2": 141,
+  "n_edges_interior": 165,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.0578699",
+  "curvature coefficient R_eq/(3 pi)": "0.20543944"
+ },
+ "44": {
+  "n_edges_m1": 264,
+  "n_edges_m2": 144,
+  "n_edges_interior": 168,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.1045705",
+  "curvature coefficient R_eq/(3 pi)": "0.20701981"
+ },
+ "45": {
+  "n_edges_m1": 268,
+  "n_edges_m2": 148,
+  "n_edges_interior": 172,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.1126923",
+  "curvature coefficient R_eq/(3 pi)": "0.2085764"
+ },
+ "46": {
+  "n_edges_m1": 270,
+  "n_edges_m2": 150,
+  "n_edges_interior": 178,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.1167532",
+  "curvature coefficient R_eq/(3 pi)": "0.21011011"
+ },
+ "47": {
+  "n_edges_m1": 272,
+  "n_edges_m2": 152,
+  "n_edges_interior": 184,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.1208142",
+  "curvature coefficient R_eq/(3 pi)": "0.21162174"
+ },
+ "48": {
+  "n_edges_m1": 274,
+  "n_edges_m2": 154,
+  "n_edges_interior": 190,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.1248751",
+  "curvature coefficient R_eq/(3 pi)": "0.21311209"
+ },
+ "49": {
+  "n_edges_m1": 276,
+  "n_edges_m2": 156,
+  "n_edges_interior": 196,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.128936",
+  "curvature coefficient R_eq/(3 pi)": "0.21458187"
+ },
+ "50": {
+  "n_edges_m1": 276,
+  "n_edges_m2": 156,
+  "n_edges_interior": 204,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.128936",
+  "curvature coefficient R_eq/(3 pi)": "0.21603179"
+ },
+ "51": {
+  "n_edges_m1": 280,
+  "n_edges_m2": 160,
+  "n_edges_interior": 208,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.1370578",
+  "curvature coefficient R_eq/(3 pi)": "0.21746251"
+ },
+ "52": {
+  "n_edges_m1": 282,
+  "n_edges_m2": 162,
+  "n_edges_interior": 214,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.1411188",
+  "curvature coefficient R_eq/(3 pi)": "0.21887464"
+ },
+ "53": {
+  "n_edges_m1": 284,
+  "n_edges_m2": 164,
+  "n_edges_interior": 220,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.1451797",
+  "curvature coefficient R_eq/(3 pi)": "0.22026879"
+ },
+ "54": {
+  "n_edges_m1": 286,
+  "n_edges_m2": 166,
+  "n_edges_interior": 226,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.1492406",
+  "curvature coefficient R_eq/(3 pi)": "0.2216455"
+ },
+ "55": {
+  "n_edges_m1": 288,
+  "n_edges_m2": 168,
+  "n_edges_interior": 232,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.1533015",
+  "curvature coefficient R_eq/(3 pi)": "0.22300532"
+ },
+ "56": {
+  "n_edges_m1": 288,
+  "n_edges_m2": 168,
+  "n_edges_interior": 240,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.1533015",
+  "curvature coefficient R_eq/(3 pi)": "0.22434876"
+ },
+ "57": {
+  "n_edges_m1": 292,
+  "n_edges_m2": 172,
+  "n_edges_interior": 244,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.1614234",
+  "curvature coefficient R_eq/(3 pi)": "0.2256763"
+ },
+ "58": {
+  "n_edges_m1": 294,
+  "n_edges_m2": 174,
+  "n_edges_interior": 250,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.1654843",
+  "curvature coefficient R_eq/(3 pi)": "0.2269884"
+ },
+ "59": {
+  "n_edges_m1": 296,
+  "n_edges_m2": 176,
+  "n_edges_interior": 256,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.1695452",
+  "curvature coefficient R_eq/(3 pi)": "0.22828551"
+ },
+ "60": {
+  "n_edges_m1": 298,
+  "n_edges_m2": 178,
+  "n_edges_interior": 262,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.1736061",
+  "curvature coefficient R_eq/(3 pi)": "0.22956804"
+ },
+ "61": {
+  "n_edges_m1": 300,
+  "n_edges_m2": 180,
+  "n_edges_interior": 268,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.177667",
+  "curvature coefficient R_eq/(3 pi)": "0.23083639"
+ },
+ "62": {
+  "n_edges_m1": 300,
+  "n_edges_m2": 180,
+  "n_edges_interior": 276,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.177667",
+  "curvature coefficient R_eq/(3 pi)": "0.23209096"
+ },
+ "63": {
+  "n_edges_m1": 304,
+  "n_edges_m2": 184,
+  "n_edges_interior": 280,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.1857889",
+  "curvature coefficient R_eq/(3 pi)": "0.23333212"
+ },
+ "64": {
+  "n_edges_m1": 306,
+  "n_edges_m2": 186,
+  "n_edges_interior": 286,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.1898498",
+  "curvature coefficient R_eq/(3 pi)": "0.2345602"
+ },
+ "65": {
+  "n_edges_m1": 308,
+  "n_edges_m2": 188,
+  "n_edges_interior": 292,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.1939107",
+  "curvature coefficient R_eq/(3 pi)": "0.23577556"
+ },
+ "66": {
+  "n_edges_m1": 310,
+  "n_edges_m2": 190,
+  "n_edges_interior": 298,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.1979716",
+  "curvature coefficient R_eq/(3 pi)": "0.23697852"
+ },
+ "67": {
+  "n_edges_m1": 312,
+  "n_edges_m2": 192,
+  "n_edges_interior": 304,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.2020326",
+  "curvature coefficient R_eq/(3 pi)": "0.23816939"
+ },
+ "68": {
+  "n_edges_m1": 312,
+  "n_edges_m2": 192,
+  "n_edges_interior": 312,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.2020326",
+  "curvature coefficient R_eq/(3 pi)": "0.23934846"
+ },
+ "69": {
+  "n_edges_m1": 321,
+  "n_edges_m2": 195,
+  "n_edges_interior": 315,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.2487332",
+  "curvature coefficient R_eq/(3 pi)": "0.24051603"
+ },
+ "70": {
+  "n_edges_m1": 325,
+  "n_edges_m2": 199,
+  "n_edges_interior": 319,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.256855",
+  "curvature coefficient R_eq/(3 pi)": "0.24167238"
+ },
+ "71": {
+  "n_edges_m1": 327,
+  "n_edges_m2": 201,
+  "n_edges_interior": 325,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.2609159",
+  "curvature coefficient R_eq/(3 pi)": "0.24281776"
+ },
+ "72": {
+  "n_edges_m1": 336,
+  "n_edges_m2": 204,
+  "n_edges_interior": 328,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.3076165",
+  "curvature coefficient R_eq/(3 pi)": "0.24395244"
+ },
+ "73": {
+  "n_edges_m1": 340,
+  "n_edges_m2": 208,
+  "n_edges_interior": 332,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.3157384",
+  "curvature coefficient R_eq/(3 pi)": "0.24507666"
+ },
+ "74": {
+  "n_edges_m1": 342,
+  "n_edges_m2": 210,
+  "n_edges_interior": 338,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.3197993",
+  "curvature coefficient R_eq/(3 pi)": "0.24619066"
+ },
+ "75": {
+  "n_edges_m1": 351,
+  "n_edges_m2": 213,
+  "n_edges_interior": 341,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.3664999",
+  "curvature coefficient R_eq/(3 pi)": "0.24729467"
+ },
+ "76": {
+  "n_edges_m1": 355,
+  "n_edges_m2": 217,
+  "n_edges_interior": 345,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.3746217",
+  "curvature coefficient R_eq/(3 pi)": "0.24838891"
+ },
+ "77": {
+  "n_edges_m1": 357,
+  "n_edges_m2": 219,
+  "n_edges_interior": 351,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.3786826",
+  "curvature coefficient R_eq/(3 pi)": "0.24947359"
+ },
+ "78": {
+  "n_edges_m1": 366,
+  "n_edges_m2": 222,
+  "n_edges_interior": 354,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.4253832",
+  "curvature coefficient R_eq/(3 pi)": "0.25054892"
+ },
+ "79": {
+  "n_edges_m1": 370,
+  "n_edges_m2": 226,
+  "n_edges_interior": 358,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.4335051",
+  "curvature coefficient R_eq/(3 pi)": "0.2516151"
+ },
+ "80": {
+  "n_edges_m1": 372,
+  "n_edges_m2": 228,
+  "n_edges_interior": 364,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.437566",
+  "curvature coefficient R_eq/(3 pi)": "0.25267232"
+ },
+ "81": {
+  "n_edges_m1": 374,
+  "n_edges_m2": 230,
+  "n_edges_interior": 370,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.4416269",
+  "curvature coefficient R_eq/(3 pi)": "0.25372076"
+ },
+ "82": {
+  "n_edges_m1": 376,
+  "n_edges_m2": 232,
+  "n_edges_interior": 376,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.4456878",
+  "curvature coefficient R_eq/(3 pi)": "0.25476061"
+ },
+ "83": {
+  "n_edges_m1": 378,
+  "n_edges_m2": 234,
+  "n_edges_interior": 382,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.4497487",
+  "curvature coefficient R_eq/(3 pi)": "0.25579205"
+ },
+ "84": {
+  "n_edges_m1": 380,
+  "n_edges_m2": 236,
+  "n_edges_interior": 388,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.4538097",
+  "curvature coefficient R_eq/(3 pi)": "0.25681522"
+ },
+ "85": {
+  "n_edges_m1": 382,
+  "n_edges_m2": 238,
+  "n_edges_interior": 394,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.4578706",
+  "curvature coefficient R_eq/(3 pi)": "0.25783031"
+ },
+ "86": {
+  "n_edges_m1": 384,
+  "n_edges_m2": 240,
+  "n_edges_interior": 400,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.4619315",
+  "curvature coefficient R_eq/(3 pi)": "0.25883747"
+ },
+ "87": {
+  "n_edges_m1": 386,
+  "n_edges_m2": 242,
+  "n_edges_interior": 406,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.4659924",
+  "curvature coefficient R_eq/(3 pi)": "0.25983686"
+ },
+ "88": {
+  "n_edges_m1": 388,
+  "n_edges_m2": 244,
+  "n_edges_interior": 412,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.4700533",
+  "curvature coefficient R_eq/(3 pi)": "0.26082861"
+ },
+ "89": {
+  "n_edges_m1": 390,
+  "n_edges_m2": 246,
+  "n_edges_interior": 418,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.4741143",
+  "curvature coefficient R_eq/(3 pi)": "0.26181288"
+ },
+ "90": {
+  "n_edges_m1": 392,
+  "n_edges_m2": 248,
+  "n_edges_interior": 424,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.4781752",
+  "curvature coefficient R_eq/(3 pi)": "0.2627898"
+ },
+ "91": {
+  "n_edges_m1": 394,
+  "n_edges_m2": 250,
+  "n_edges_interior": 430,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.4822361",
+  "curvature coefficient R_eq/(3 pi)": "0.26375951"
+ },
+ "92": {
+  "n_edges_m1": 396,
+  "n_edges_m2": 252,
+  "n_edges_interior": 436,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.486297",
+  "curvature coefficient R_eq/(3 pi)": "0.26472215"
+ },
+ "93": {
+  "n_edges_m1": 400,
+  "n_edges_m2": 256,
+  "n_edges_interior": 440,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.4944189",
+  "curvature coefficient R_eq/(3 pi)": "0.26567783"
+ },
+ "94": {
+  "n_edges_m1": 402,
+  "n_edges_m2": 258,
+  "n_edges_interior": 446,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.4984798",
+  "curvature coefficient R_eq/(3 pi)": "0.26662669"
+ },
+ "95": {
+  "n_edges_m1": 406,
+  "n_edges_m2": 262,
+  "n_edges_interior": 450,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.5066016",
+  "curvature coefficient R_eq/(3 pi)": "0.26756884"
+ },
+ "96": {
+  "n_edges_m1": 408,
+  "n_edges_m2": 264,
+  "n_edges_interior": 456,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.5106626",
+  "curvature coefficient R_eq/(3 pi)": "0.2685044"
+ },
+ "97": {
+  "n_edges_m1": 412,
+  "n_edges_m2": 268,
+  "n_edges_interior": 460,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.5187844",
+  "curvature coefficient R_eq/(3 pi)": "0.26943349"
+ },
+ "98": {
+  "n_edges_m1": 414,
+  "n_edges_m2": 270,
+  "n_edges_interior": 466,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.5228453",
+  "curvature coefficient R_eq/(3 pi)": "0.27035622"
+ },
+ "99": {
+  "n_edges_m1": 418,
+  "n_edges_m2": 274,
+  "n_edges_interior": 470,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.5309672",
+  "curvature coefficient R_eq/(3 pi)": "0.27127269"
+ },
+ "100": {
+  "n_edges_m1": 420,
+  "n_edges_m2": 276,
+  "n_edges_interior": 476,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.5350281",
+  "curvature coefficient R_eq/(3 pi)": "0.272183"
+ },
+ "101": {
+  "n_edges_m1": 424,
+  "n_edges_m2": 280,
+  "n_edges_interior": 480,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.5431499",
+  "curvature coefficient R_eq/(3 pi)": "0.27308727"
+ },
+ "102": {
+  "n_edges_m1": 426,
+  "n_edges_m2": 282,
+  "n_edges_interior": 486,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.5472108",
+  "curvature coefficient R_eq/(3 pi)": "0.27398559"
+ },
+ "103": {
+  "n_edges_m1": 430,
+  "n_edges_m2": 286,
+  "n_edges_interior": 490,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.5553327",
+  "curvature coefficient R_eq/(3 pi)": "0.27487806"
+ },
+ "104": {
+  "n_edges_m1": 432,
+  "n_edges_m2": 288,
+  "n_edges_interior": 496,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.5593936",
+  "curvature coefficient R_eq/(3 pi)": "0.27576477"
+ },
+ "105": {
+  "n_edges_m1": 434,
+  "n_edges_m2": 290,
+  "n_edges_interior": 502,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.5634545",
+  "curvature coefficient R_eq/(3 pi)": "0.27664581"
+ },
+ "106": {
+  "n_edges_m1": 434,
+  "n_edges_m2": 290,
+  "n_edges_interior": 510,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.5634545",
+  "curvature coefficient R_eq/(3 pi)": "0.27752128"
+ },
+ "107": {
+  "n_edges_m1": 436,
+  "n_edges_m2": 292,
+  "n_edges_interior": 516,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.5675154",
+  "curvature coefficient R_eq/(3 pi)": "0.27839126"
+ },
+ "108": {
+  "n_edges_m1": 436,
+  "n_edges_m2": 292,
+  "n_edges_interior": 524,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.5675154",
+  "curvature coefficient R_eq/(3 pi)": "0.27925583"
+ },
+ "109": {
+  "n_edges_m1": 438,
+  "n_edges_m2": 294,
+  "n_edges_interior": 530,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.5715764",
+  "curvature coefficient R_eq/(3 pi)": "0.28011509"
+ },
+ "110": {
+  "n_edges_m1": 438,
+  "n_edges_m2": 294,
+  "n_edges_interior": 538,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.5715764",
+  "curvature coefficient R_eq/(3 pi)": "0.2809691"
+ },
+ "111": {
+  "n_edges_m1": 440,
+  "n_edges_m2": 296,
+  "n_edges_interior": 544,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.5756373",
+  "curvature coefficient R_eq/(3 pi)": "0.28181796"
+ },
+ "112": {
+  "n_edges_m1": 440,
+  "n_edges_m2": 296,
+  "n_edges_interior": 552,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.5756373",
+  "curvature coefficient R_eq/(3 pi)": "0.28266173"
+ },
+ "113": {
+  "n_edges_m1": 442,
+  "n_edges_m2": 298,
+  "n_edges_interior": 558,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.5796982",
+  "curvature coefficient R_eq/(3 pi)": "0.28350049"
+ },
+ "114": {
+  "n_edges_m1": 442,
+  "n_edges_m2": 298,
+  "n_edges_interior": 566,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.5796982",
+  "curvature coefficient R_eq/(3 pi)": "0.28433432"
+ },
+ "115": {
+  "n_edges_m1": 444,
+  "n_edges_m2": 300,
+  "n_edges_interior": 572,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.5837591",
+  "curvature coefficient R_eq/(3 pi)": "0.28516329"
+ },
+ "116": {
+  "n_edges_m1": 444,
+  "n_edges_m2": 300,
+  "n_edges_interior": 580,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.5837591",
+  "curvature coefficient R_eq/(3 pi)": "0.28598747"
+ },
+ "117": {
+  "n_edges_m1": 446,
+  "n_edges_m2": 302,
+  "n_edges_interior": 586,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.58782",
+  "curvature coefficient R_eq/(3 pi)": "0.28680692"
+ },
+ "118": {
+  "n_edges_m1": 446,
+  "n_edges_m2": 302,
+  "n_edges_interior": 594,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.58782",
+  "curvature coefficient R_eq/(3 pi)": "0.28762172"
+ },
+ "119": {
+  "n_edges_m1": 448,
+  "n_edges_m2": 304,
+  "n_edges_interior": 600,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.591881",
+  "curvature coefficient R_eq/(3 pi)": "0.28843192"
+ },
+ "120": {
+  "n_edges_m1": 448,
+  "n_edges_m2": 304,
+  "n_edges_interior": 608,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.591881",
+  "curvature coefficient R_eq/(3 pi)": "0.2892376"
+ },
+ "121": {
+  "n_edges_m1": 450,
+  "n_edges_m2": 306,
+  "n_edges_interior": 614,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.5959419",
+  "curvature coefficient R_eq/(3 pi)": "0.29003882"
+ },
+ "122": {
+  "n_edges_m1": 450,
+  "n_edges_m2": 306,
+  "n_edges_interior": 622,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.5959419",
+  "curvature coefficient R_eq/(3 pi)": "0.29083563"
+ },
+ "123": {
+  "n_edges_m1": 452,
+  "n_edges_m2": 308,
+  "n_edges_interior": 628,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.6000028",
+  "curvature coefficient R_eq/(3 pi)": "0.2916281"
+ },
+ "124": {
+  "n_edges_m1": 452,
+  "n_edges_m2": 308,
+  "n_edges_interior": 636,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.6000028",
+  "curvature coefficient R_eq/(3 pi)": "0.29241629"
+ },
+ "125": {
+  "n_edges_m1": 454,
+  "n_edges_m2": 310,
+  "n_edges_interior": 642,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.6040637",
+  "curvature coefficient R_eq/(3 pi)": "0.29320025"
+ },
+ "126": {
+  "n_edges_m1": 454,
+  "n_edges_m2": 310,
+  "n_edges_interior": 650,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.6040637",
+  "curvature coefficient R_eq/(3 pi)": "0.29398004"
+ },
+ "127": {
+  "n_edges_m1": 456,
+  "n_edges_m2": 312,
+  "n_edges_interior": 656,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.6081247",
+  "curvature coefficient R_eq/(3 pi)": "0.29475572"
+ },
+ "128": {
+  "n_edges_m1": 456,
+  "n_edges_m2": 312,
+  "n_edges_interior": 664,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.6081247",
+  "curvature coefficient R_eq/(3 pi)": "0.29552734"
+ },
+ "129": {
+  "n_edges_m1": 465,
+  "n_edges_m2": 315,
+  "n_edges_interior": 667,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.6548252",
+  "curvature coefficient R_eq/(3 pi)": "0.29629494"
+ },
+ "130": {
+  "n_edges_m1": 469,
+  "n_edges_m2": 319,
+  "n_edges_interior": 671,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.6629471",
+  "curvature coefficient R_eq/(3 pi)": "0.29705859"
+ },
+ "131": {
+  "n_edges_m1": 471,
+  "n_edges_m2": 321,
+  "n_edges_interior": 677,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.667008",
+  "curvature coefficient R_eq/(3 pi)": "0.29781834"
+ },
+ "132": {
+  "n_edges_m1": 480,
+  "n_edges_m2": 324,
+  "n_edges_interior": 680,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.7137086",
+  "curvature coefficient R_eq/(3 pi)": "0.29857423"
+ },
+ "133": {
+  "n_edges_m1": 484,
+  "n_edges_m2": 328,
+  "n_edges_interior": 684,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.7218304",
+  "curvature coefficient R_eq/(3 pi)": "0.2993263"
+ },
+ "134": {
+  "n_edges_m1": 486,
+  "n_edges_m2": 330,
+  "n_edges_interior": 690,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.7258914",
+  "curvature coefficient R_eq/(3 pi)": "0.30007462"
+ },
+ "135": {
+  "n_edges_m1": 495,
+  "n_edges_m2": 333,
+  "n_edges_interior": 693,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.7725919",
+  "curvature coefficient R_eq/(3 pi)": "0.30081923"
+ },
+ "136": {
+  "n_edges_m1": 499,
+  "n_edges_m2": 337,
+  "n_edges_interior": 697,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.7807138",
+  "curvature coefficient R_eq/(3 pi)": "0.30156017"
+ },
+ "137": {
+  "n_edges_m1": 501,
+  "n_edges_m2": 339,
+  "n_edges_interior": 703,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.7847747",
+  "curvature coefficient R_eq/(3 pi)": "0.30229748"
+ },
+ "138": {
+  "n_edges_m1": 510,
+  "n_edges_m2": 342,
+  "n_edges_interior": 706,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.8314753",
+  "curvature coefficient R_eq/(3 pi)": "0.30303121"
+ },
+ "139": {
+  "n_edges_m1": 514,
+  "n_edges_m2": 346,
+  "n_edges_interior": 710,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.8395971",
+  "curvature coefficient R_eq/(3 pi)": "0.30376141"
+ },
+ "140": {
+  "n_edges_m1": 516,
+  "n_edges_m2": 348,
+  "n_edges_interior": 716,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.8436581",
+  "curvature coefficient R_eq/(3 pi)": "0.30448812"
+ },
+ "141": {
+  "n_edges_m1": 518,
+  "n_edges_m2": 350,
+  "n_edges_interior": 722,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.847719",
+  "curvature coefficient R_eq/(3 pi)": "0.30521137"
+ },
+ "142": {
+  "n_edges_m1": 520,
+  "n_edges_m2": 352,
+  "n_edges_interior": 728,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.8517799",
+  "curvature coefficient R_eq/(3 pi)": "0.30593121"
+ },
+ "143": {
+  "n_edges_m1": 522,
+  "n_edges_m2": 354,
+  "n_edges_interior": 734,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.8558408",
+  "curvature coefficient R_eq/(3 pi)": "0.30664768"
+ },
+ "144": {
+  "n_edges_m1": 524,
+  "n_edges_m2": 356,
+  "n_edges_interior": 740,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.8599017",
+  "curvature coefficient R_eq/(3 pi)": "0.30736082"
+ },
+ "145": {
+  "n_edges_m1": 526,
+  "n_edges_m2": 358,
+  "n_edges_interior": 746,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.8639627",
+  "curvature coefficient R_eq/(3 pi)": "0.30807066"
+ },
+ "146": {
+  "n_edges_m1": 528,
+  "n_edges_m2": 360,
+  "n_edges_interior": 752,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.8680236",
+  "curvature coefficient R_eq/(3 pi)": "0.30877725"
+ },
+ "147": {
+  "n_edges_m1": 530,
+  "n_edges_m2": 362,
+  "n_edges_interior": 758,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.8720845",
+  "curvature coefficient R_eq/(3 pi)": "0.30948061"
+ },
+ "148": {
+  "n_edges_m1": 532,
+  "n_edges_m2": 364,
+  "n_edges_interior": 764,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.8761454",
+  "curvature coefficient R_eq/(3 pi)": "0.3101808"
+ },
+ "149": {
+  "n_edges_m1": 534,
+  "n_edges_m2": 366,
+  "n_edges_interior": 770,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.8802063",
+  "curvature coefficient R_eq/(3 pi)": "0.31087784"
+ },
+ "150": {
+  "n_edges_m1": 536,
+  "n_edges_m2": 368,
+  "n_edges_interior": 776,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.8842673",
+  "curvature coefficient R_eq/(3 pi)": "0.31157176"
+ },
+ "151": {
+  "n_edges_m1": 538,
+  "n_edges_m2": 370,
+  "n_edges_interior": 782,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.8883282",
+  "curvature coefficient R_eq/(3 pi)": "0.31226261"
+ },
+ "152": {
+  "n_edges_m1": 540,
+  "n_edges_m2": 372,
+  "n_edges_interior": 788,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.8923891",
+  "curvature coefficient R_eq/(3 pi)": "0.31295042"
+ },
+ "153": {
+  "n_edges_m1": 542,
+  "n_edges_m2": 374,
+  "n_edges_interior": 794,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.89645",
+  "curvature coefficient R_eq/(3 pi)": "0.31363521"
+ },
+ "154": {
+  "n_edges_m1": 542,
+  "n_edges_m2": 374,
+  "n_edges_interior": 802,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.89645",
+  "curvature coefficient R_eq/(3 pi)": "0.31431703"
+ },
+ "155": {
+  "n_edges_m1": 544,
+  "n_edges_m2": 376,
+  "n_edges_interior": 808,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.900511",
+  "curvature coefficient R_eq/(3 pi)": "0.3149959"
+ },
+ "156": {
+  "n_edges_m1": 544,
+  "n_edges_m2": 376,
+  "n_edges_interior": 816,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.900511",
+  "curvature coefficient R_eq/(3 pi)": "0.31567186"
+ },
+ "157": {
+  "n_edges_m1": 546,
+  "n_edges_m2": 378,
+  "n_edges_interior": 822,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.9045719",
+  "curvature coefficient R_eq/(3 pi)": "0.31634494"
+ },
+ "158": {
+  "n_edges_m1": 546,
+  "n_edges_m2": 378,
+  "n_edges_interior": 830,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.9045719",
+  "curvature coefficient R_eq/(3 pi)": "0.31701516"
+ },
+ "159": {
+  "n_edges_m1": 548,
+  "n_edges_m2": 380,
+  "n_edges_interior": 836,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.9086328",
+  "curvature coefficient R_eq/(3 pi)": "0.31768256"
+ },
+ "160": {
+  "n_edges_m1": 548,
+  "n_edges_m2": 380,
+  "n_edges_interior": 844,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.9086328",
+  "curvature coefficient R_eq/(3 pi)": "0.31834717"
+ },
+ "161": {
+  "n_edges_m1": 550,
+  "n_edges_m2": 382,
+  "n_edges_interior": 850,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.9126937",
+  "curvature coefficient R_eq/(3 pi)": "0.31900902"
+ },
+ "162": {
+  "n_edges_m1": 550,
+  "n_edges_m2": 382,
+  "n_edges_interior": 858,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.9126937",
+  "curvature coefficient R_eq/(3 pi)": "0.31966813"
+ },
+ "163": {
+  "n_edges_m1": 552,
+  "n_edges_m2": 384,
+  "n_edges_interior": 864,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.9167546",
+  "curvature coefficient R_eq/(3 pi)": "0.32032454"
+ },
+ "164": {
+  "n_edges_m1": 552,
+  "n_edges_m2": 384,
+  "n_edges_interior": 872,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.9167546",
+  "curvature coefficient R_eq/(3 pi)": "0.32097826"
+ },
+ "165": {
+  "n_edges_m1": 554,
+  "n_edges_m2": 386,
+  "n_edges_interior": 878,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.9208156",
+  "curvature coefficient R_eq/(3 pi)": "0.32162933"
+ },
+ "166": {
+  "n_edges_m1": 554,
+  "n_edges_m2": 386,
+  "n_edges_interior": 886,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.9208156",
+  "curvature coefficient R_eq/(3 pi)": "0.32227778"
+ },
+ "167": {
+  "n_edges_m1": 556,
+  "n_edges_m2": 388,
+  "n_edges_interior": 892,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.9248765",
+  "curvature coefficient R_eq/(3 pi)": "0.32292363"
+ },
+ "168": {
+  "n_edges_m1": 556,
+  "n_edges_m2": 388,
+  "n_edges_interior": 900,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.9248765",
+  "curvature coefficient R_eq/(3 pi)": "0.32356691"
+ },
+ "169": {
+  "n_edges_m1": 558,
+  "n_edges_m2": 390,
+  "n_edges_interior": 906,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.9289374",
+  "curvature coefficient R_eq/(3 pi)": "0.32420764"
+ },
+ "170": {
+  "n_edges_m1": 558,
+  "n_edges_m2": 390,
+  "n_edges_interior": 914,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.9289374",
+  "curvature coefficient R_eq/(3 pi)": "0.32484584"
+ },
+ "171": {
+  "n_edges_m1": 560,
+  "n_edges_m2": 392,
+  "n_edges_interior": 920,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.9329983",
+  "curvature coefficient R_eq/(3 pi)": "0.32548155"
+ },
+ "172": {
+  "n_edges_m1": 560,
+  "n_edges_m2": 392,
+  "n_edges_interior": 928,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.9329983",
+  "curvature coefficient R_eq/(3 pi)": "0.32611478"
+ },
+ "173": {
+  "n_edges_m1": 562,
+  "n_edges_m2": 394,
+  "n_edges_interior": 934,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.9370592",
+  "curvature coefficient R_eq/(3 pi)": "0.32674557"
+ },
+ "174": {
+  "n_edges_m1": 562,
+  "n_edges_m2": 394,
+  "n_edges_interior": 942,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.9370592",
+  "curvature coefficient R_eq/(3 pi)": "0.32737393"
+ },
+ "175": {
+  "n_edges_m1": 564,
+  "n_edges_m2": 396,
+  "n_edges_interior": 948,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.9411202",
+  "curvature coefficient R_eq/(3 pi)": "0.32799988"
+ },
+ "176": {
+  "n_edges_m1": 564,
+  "n_edges_m2": 396,
+  "n_edges_interior": 956,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.9411202",
+  "curvature coefficient R_eq/(3 pi)": "0.32862346"
+ },
+ "177": {
+  "n_edges_m1": 573,
+  "n_edges_m2": 399,
+  "n_edges_interior": 959,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "1.9878208",
+  "curvature coefficient R_eq/(3 pi)": "0.32924467"
+ },
+ "178": {
+  "n_edges_m1": 582,
+  "n_edges_m2": 402,
+  "n_edges_interior": 962,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.0345213",
+  "curvature coefficient R_eq/(3 pi)": "0.32986356"
+ },
+ "179": {
+  "n_edges_m1": 591,
+  "n_edges_m2": 405,
+  "n_edges_interior": 965,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.0812219",
+  "curvature coefficient R_eq/(3 pi)": "0.33048013"
+ },
+ "180": {
+  "n_edges_m1": 600,
+  "n_edges_m2": 408,
+  "n_edges_interior": 968,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.1279225",
+  "curvature coefficient R_eq/(3 pi)": "0.3310944"
+ },
+ "181": {
+  "n_edges_m1": 604,
+  "n_edges_m2": 412,
+  "n_edges_interior": 972,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.1360444",
+  "curvature coefficient R_eq/(3 pi)": "0.33170641"
+ },
+ "182": {
+  "n_edges_m1": 606,
+  "n_edges_m2": 414,
+  "n_edges_interior": 978,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.1401053",
+  "curvature coefficient R_eq/(3 pi)": "0.33231616"
+ },
+ "183": {
+  "n_edges_m1": 610,
+  "n_edges_m2": 418,
+  "n_edges_interior": 982,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.1482271",
+  "curvature coefficient R_eq/(3 pi)": "0.33292369"
+ },
+ "184": {
+  "n_edges_m1": 612,
+  "n_edges_m2": 420,
+  "n_edges_interior": 988,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.152288",
+  "curvature coefficient R_eq/(3 pi)": "0.33352901"
+ },
+ "185": {
+  "n_edges_m1": 616,
+  "n_edges_m2": 424,
+  "n_edges_interior": 992,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.1604099",
+  "curvature coefficient R_eq/(3 pi)": "0.33413214"
+ },
+ "186": {
+  "n_edges_m1": 618,
+  "n_edges_m2": 426,
+  "n_edges_interior": 998,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.1644708",
+  "curvature coefficient R_eq/(3 pi)": "0.33473309"
+ },
+ "187": {
+  "n_edges_m1": 622,
+  "n_edges_m2": 430,
+  "n_edges_interior": 1002,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.1725926",
+  "curvature coefficient R_eq/(3 pi)": "0.3353319"
+ },
+ "188": {
+  "n_edges_m1": 624,
+  "n_edges_m2": 432,
+  "n_edges_interior": 1008,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.1766536",
+  "curvature coefficient R_eq/(3 pi)": "0.33592858"
+ },
+ "189": {
+  "n_edges_m1": 626,
+  "n_edges_m2": 434,
+  "n_edges_interior": 1014,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.1807145",
+  "curvature coefficient R_eq/(3 pi)": "0.33652314"
+ },
+ "190": {
+  "n_edges_m1": 628,
+  "n_edges_m2": 436,
+  "n_edges_interior": 1020,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.1847754",
+  "curvature coefficient R_eq/(3 pi)": "0.33711562"
+ },
+ "191": {
+  "n_edges_m1": 630,
+  "n_edges_m2": 438,
+  "n_edges_interior": 1026,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.1888363",
+  "curvature coefficient R_eq/(3 pi)": "0.33770601"
+ },
+ "192": {
+  "n_edges_m1": 630,
+  "n_edges_m2": 438,
+  "n_edges_interior": 1034,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.1888363",
+  "curvature coefficient R_eq/(3 pi)": "0.33829435"
+ },
+ "193": {
+  "n_edges_m1": 634,
+  "n_edges_m2": 442,
+  "n_edges_interior": 1038,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.1969582",
+  "curvature coefficient R_eq/(3 pi)": "0.33888065"
+ },
+ "194": {
+  "n_edges_m1": 636,
+  "n_edges_m2": 444,
+  "n_edges_interior": 1044,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.2010191",
+  "curvature coefficient R_eq/(3 pi)": "0.33946493"
+ },
+ "195": {
+  "n_edges_m1": 640,
+  "n_edges_m2": 448,
+  "n_edges_interior": 1048,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.2091409",
+  "curvature coefficient R_eq/(3 pi)": "0.3400472"
+ },
+ "196": {
+  "n_edges_m1": 642,
+  "n_edges_m2": 450,
+  "n_edges_interior": 1054,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.2132019",
+  "curvature coefficient R_eq/(3 pi)": "0.34062749"
+ },
+ "197": {
+  "n_edges_m1": 646,
+  "n_edges_m2": 454,
+  "n_edges_interior": 1058,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.2213237",
+  "curvature coefficient R_eq/(3 pi)": "0.34120581"
+ },
+ "198": {
+  "n_edges_m1": 648,
+  "n_edges_m2": 456,
+  "n_edges_interior": 1064,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.2253846",
+  "curvature coefficient R_eq/(3 pi)": "0.34178217"
+ },
+ "199": {
+  "n_edges_m1": 652,
+  "n_edges_m2": 460,
+  "n_edges_interior": 1068,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.2335065",
+  "curvature coefficient R_eq/(3 pi)": "0.34235659"
+ },
+ "200": {
+  "n_edges_m1": 654,
+  "n_edges_m2": 462,
+  "n_edges_interior": 1074,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.2375674",
+  "curvature coefficient R_eq/(3 pi)": "0.3429291"
+ },
+ "201": {
+  "n_edges_m1": 656,
+  "n_edges_m2": 464,
+  "n_edges_interior": 1080,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.2416283",
+  "curvature coefficient R_eq/(3 pi)": "0.3434997"
+ },
+ "202": {
+  "n_edges_m1": 658,
+  "n_edges_m2": 466,
+  "n_edges_interior": 1086,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.2456892",
+  "curvature coefficient R_eq/(3 pi)": "0.3440684"
+ },
+ "203": {
+  "n_edges_m1": 660,
+  "n_edges_m2": 468,
+  "n_edges_interior": 1092,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.2497501",
+  "curvature coefficient R_eq/(3 pi)": "0.34463524"
+ },
+ "204": {
+  "n_edges_m1": 660,
+  "n_edges_m2": 468,
+  "n_edges_interior": 1100,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.2497501",
+  "curvature coefficient R_eq/(3 pi)": "0.34520022"
+ },
+ "205": {
+  "n_edges_m1": 664,
+  "n_edges_m2": 472,
+  "n_edges_interior": 1104,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.257872",
+  "curvature coefficient R_eq/(3 pi)": "0.34576335"
+ },
+ "206": {
+  "n_edges_m1": 666,
+  "n_edges_m2": 474,
+  "n_edges_interior": 1110,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.2619329",
+  "curvature coefficient R_eq/(3 pi)": "0.34632466"
+ },
+ "207": {
+  "n_edges_m1": 668,
+  "n_edges_m2": 476,
+  "n_edges_interior": 1116,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.2659938",
+  "curvature coefficient R_eq/(3 pi)": "0.34688415"
+ },
+ "208": {
+  "n_edges_m1": 670,
+  "n_edges_m2": 478,
+  "n_edges_interior": 1122,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.2700547",
+  "curvature coefficient R_eq/(3 pi)": "0.34744184"
+ },
+ "209": {
+  "n_edges_m1": 672,
+  "n_edges_m2": 480,
+  "n_edges_interior": 1128,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.2741157",
+  "curvature coefficient R_eq/(3 pi)": "0.34799775"
+ },
+ "210": {
+  "n_edges_m1": 672,
+  "n_edges_m2": 480,
+  "n_edges_interior": 1136,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.2741157",
+  "curvature coefficient R_eq/(3 pi)": "0.34855188"
+ },
+ "211": {
+  "n_edges_m1": 676,
+  "n_edges_m2": 484,
+  "n_edges_interior": 1140,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.2822375",
+  "curvature coefficient R_eq/(3 pi)": "0.34910427"
+ },
+ "212": {
+  "n_edges_m1": 678,
+  "n_edges_m2": 486,
+  "n_edges_interior": 1146,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.2862984",
+  "curvature coefficient R_eq/(3 pi)": "0.3496549"
+ },
+ "213": {
+  "n_edges_m1": 680,
+  "n_edges_m2": 488,
+  "n_edges_interior": 1152,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.2903594",
+  "curvature coefficient R_eq/(3 pi)": "0.35020381"
+ },
+ "214": {
+  "n_edges_m1": 682,
+  "n_edges_m2": 490,
+  "n_edges_interior": 1158,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.2944203",
+  "curvature coefficient R_eq/(3 pi)": "0.35075101"
+ },
+ "215": {
+  "n_edges_m1": 684,
+  "n_edges_m2": 492,
+  "n_edges_interior": 1164,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.2984812",
+  "curvature coefficient R_eq/(3 pi)": "0.3512965"
+ },
+ "216": {
+  "n_edges_m1": 684,
+  "n_edges_m2": 492,
+  "n_edges_interior": 1172,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.2984812",
+  "curvature coefficient R_eq/(3 pi)": "0.3518403"
+ },
+ "217": {
+  "n_edges_m1": 686,
+  "n_edges_m2": 494,
+  "n_edges_interior": 1178,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.3025421",
+  "curvature coefficient R_eq/(3 pi)": "0.35238243"
+ },
+ "218": {
+  "n_edges_m1": 686,
+  "n_edges_m2": 494,
+  "n_edges_interior": 1186,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.3025421",
+  "curvature coefficient R_eq/(3 pi)": "0.3529229"
+ },
+ "219": {
+  "n_edges_m1": 688,
+  "n_edges_m2": 496,
+  "n_edges_interior": 1192,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.306603",
+  "curvature coefficient R_eq/(3 pi)": "0.35346171"
+ },
+ "220": {
+  "n_edges_m1": 688,
+  "n_edges_m2": 496,
+  "n_edges_interior": 1200,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.306603",
+  "curvature coefficient R_eq/(3 pi)": "0.35399889"
+ },
+ "221": {
+  "n_edges_m1": 690,
+  "n_edges_m2": 498,
+  "n_edges_interior": 1206,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.310664",
+  "curvature coefficient R_eq/(3 pi)": "0.35453444"
+ },
+ "222": {
+  "n_edges_m1": 690,
+  "n_edges_m2": 498,
+  "n_edges_interior": 1214,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.310664",
+  "curvature coefficient R_eq/(3 pi)": "0.35506838"
+ },
+ "223": {
+  "n_edges_m1": 692,
+  "n_edges_m2": 500,
+  "n_edges_interior": 1220,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.3147249",
+  "curvature coefficient R_eq/(3 pi)": "0.35560071"
+ },
+ "224": {
+  "n_edges_m1": 692,
+  "n_edges_m2": 500,
+  "n_edges_interior": 1228,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.3147249",
+  "curvature coefficient R_eq/(3 pi)": "0.35613146"
+ },
+ "225": {
+  "n_edges_m1": 694,
+  "n_edges_m2": 502,
+  "n_edges_interior": 1234,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.3187858",
+  "curvature coefficient R_eq/(3 pi)": "0.35666063"
+ },
+ "226": {
+  "n_edges_m1": 694,
+  "n_edges_m2": 502,
+  "n_edges_interior": 1242,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.3187858",
+  "curvature coefficient R_eq/(3 pi)": "0.35718824"
+ },
+ "227": {
+  "n_edges_m1": 696,
+  "n_edges_m2": 504,
+  "n_edges_interior": 1248,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.3228467",
+  "curvature coefficient R_eq/(3 pi)": "0.35771429"
+ },
+ "228": {
+  "n_edges_m1": 696,
+  "n_edges_m2": 504,
+  "n_edges_interior": 1256,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.3228467",
+  "curvature coefficient R_eq/(3 pi)": "0.3582388"
+ },
+ "229": {
+  "n_edges_m1": 698,
+  "n_edges_m2": 506,
+  "n_edges_interior": 1262,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.3269076",
+  "curvature coefficient R_eq/(3 pi)": "0.35876178"
+ },
+ "230": {
+  "n_edges_m1": 698,
+  "n_edges_m2": 506,
+  "n_edges_interior": 1270,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.3269076",
+  "curvature coefficient R_eq/(3 pi)": "0.35928323"
+ },
+ "231": {
+  "n_edges_m1": 700,
+  "n_edges_m2": 508,
+  "n_edges_interior": 1276,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.3309686",
+  "curvature coefficient R_eq/(3 pi)": "0.35980318"
+ },
+ "232": {
+  "n_edges_m1": 700,
+  "n_edges_m2": 508,
+  "n_edges_interior": 1284,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.3309686",
+  "curvature coefficient R_eq/(3 pi)": "0.36032163"
+ },
+ "233": {
+  "n_edges_m1": 702,
+  "n_edges_m2": 510,
+  "n_edges_interior": 1290,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.3350295",
+  "curvature coefficient R_eq/(3 pi)": "0.36083859"
+ },
+ "234": {
+  "n_edges_m1": 702,
+  "n_edges_m2": 510,
+  "n_edges_interior": 1298,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.3350295",
+  "curvature coefficient R_eq/(3 pi)": "0.36135407"
+ },
+ "235": {
+  "n_edges_m1": 704,
+  "n_edges_m2": 512,
+  "n_edges_interior": 1304,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.3390904",
+  "curvature coefficient R_eq/(3 pi)": "0.36186809"
+ },
+ "236": {
+  "n_edges_m1": 704,
+  "n_edges_m2": 512,
+  "n_edges_interior": 1312,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.3390904",
+  "curvature coefficient R_eq/(3 pi)": "0.36238065"
+ },
+ "237": {
+  "n_edges_m1": 706,
+  "n_edges_m2": 514,
+  "n_edges_interior": 1318,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.3431513",
+  "curvature coefficient R_eq/(3 pi)": "0.36289177"
+ },
+ "238": {
+  "n_edges_m1": 706,
+  "n_edges_m2": 514,
+  "n_edges_interior": 1326,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.3431513",
+  "curvature coefficient R_eq/(3 pi)": "0.36340145"
+ },
+ "239": {
+  "n_edges_m1": 708,
+  "n_edges_m2": 516,
+  "n_edges_interior": 1332,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.3472122",
+  "curvature coefficient R_eq/(3 pi)": "0.3639097"
+ },
+ "240": {
+  "n_edges_m1": 708,
+  "n_edges_m2": 516,
+  "n_edges_interior": 1340,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.3472122",
+  "curvature coefficient R_eq/(3 pi)": "0.36441654"
+ },
+ "241": {
+  "n_edges_m1": 710,
+  "n_edges_m2": 518,
+  "n_edges_interior": 1346,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.3512732",
+  "curvature coefficient R_eq/(3 pi)": "0.36492198"
+ },
+ "242": {
+  "n_edges_m1": 712,
+  "n_edges_m2": 520,
+  "n_edges_interior": 1352,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.3553341",
+  "curvature coefficient R_eq/(3 pi)": "0.36542601"
+ },
+ "243": {
+  "n_edges_m1": 714,
+  "n_edges_m2": 522,
+  "n_edges_interior": 1358,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.359395",
+  "curvature coefficient R_eq/(3 pi)": "0.36592866"
+ },
+ "244": {
+  "n_edges_m1": 716,
+  "n_edges_m2": 524,
+  "n_edges_interior": 1364,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.3634559",
+  "curvature coefficient R_eq/(3 pi)": "0.36642994"
+ },
+ "245": {
+  "n_edges_m1": 718,
+  "n_edges_m2": 526,
+  "n_edges_interior": 1370,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.3675168",
+  "curvature coefficient R_eq/(3 pi)": "0.36692984"
+ },
+ "246": {
+  "n_edges_m1": 720,
+  "n_edges_m2": 528,
+  "n_edges_interior": 1376,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.3715778",
+  "curvature coefficient R_eq/(3 pi)": "0.36742839"
+ },
+ "247": {
+  "n_edges_m1": 722,
+  "n_edges_m2": 530,
+  "n_edges_interior": 1382,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.3756387",
+  "curvature coefficient R_eq/(3 pi)": "0.36792558"
+ },
+ "248": {
+  "n_edges_m1": 724,
+  "n_edges_m2": 532,
+  "n_edges_interior": 1388,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.3796996",
+  "curvature coefficient R_eq/(3 pi)": "0.36842144"
+ },
+ "249": {
+  "n_edges_m1": 726,
+  "n_edges_m2": 534,
+  "n_edges_interior": 1394,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.3837605",
+  "curvature coefficient R_eq/(3 pi)": "0.36891597"
+ },
+ "250": {
+  "n_edges_m1": 728,
+  "n_edges_m2": 536,
+  "n_edges_interior": 1400,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.3878215",
+  "curvature coefficient R_eq/(3 pi)": "0.36940917"
+ },
+ "251": {
+  "n_edges_m1": 730,
+  "n_edges_m2": 538,
+  "n_edges_interior": 1406,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.3918824",
+  "curvature coefficient R_eq/(3 pi)": "0.36990106"
+ },
+ "252": {
+  "n_edges_m1": 732,
+  "n_edges_m2": 540,
+  "n_edges_interior": 1412,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.3959433",
+  "curvature coefficient R_eq/(3 pi)": "0.37039165"
+ },
+ "253": {
+  "n_edges_m1": 734,
+  "n_edges_m2": 542,
+  "n_edges_interior": 1418,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.4000042",
+  "curvature coefficient R_eq/(3 pi)": "0.37088094"
+ },
+ "254": {
+  "n_edges_m1": 736,
+  "n_edges_m2": 544,
+  "n_edges_interior": 1424,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.4040651",
+  "curvature coefficient R_eq/(3 pi)": "0.37136894"
+ },
+ "255": {
+  "n_edges_m1": 738,
+  "n_edges_m2": 546,
+  "n_edges_interior": 1430,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.4081261",
+  "curvature coefficient R_eq/(3 pi)": "0.37185566"
+ },
+ "256": {
+  "n_edges_m1": 740,
+  "n_edges_m2": 548,
+  "n_edges_interior": 1436,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.412187",
+  "curvature coefficient R_eq/(3 pi)": "0.37234111"
+ },
+ "257": {
+  "n_edges_m1": 742,
+  "n_edges_m2": 550,
+  "n_edges_interior": 1442,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.4162479",
+  "curvature coefficient R_eq/(3 pi)": "0.3728253"
+ },
+ "258": {
+  "n_edges_m1": 744,
+  "n_edges_m2": 552,
+  "n_edges_interior": 1448,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.4203088",
+  "curvature coefficient R_eq/(3 pi)": "0.37330824"
+ },
+ "259": {
+  "n_edges_m1": 746,
+  "n_edges_m2": 554,
+  "n_edges_interior": 1454,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.4243697",
+  "curvature coefficient R_eq/(3 pi)": "0.37378993"
+ },
+ "260": {
+  "n_edges_m1": 748,
+  "n_edges_m2": 556,
+  "n_edges_interior": 1460,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.4284307",
+  "curvature coefficient R_eq/(3 pi)": "0.37427038"
+ },
+ "261": {
+  "n_edges_m1": 750,
+  "n_edges_m2": 558,
+  "n_edges_interior": 1466,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.4324916",
+  "curvature coefficient R_eq/(3 pi)": "0.3747496"
+ },
+ "262": {
+  "n_edges_m1": 752,
+  "n_edges_m2": 560,
+  "n_edges_interior": 1472,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.4365525",
+  "curvature coefficient R_eq/(3 pi)": "0.37522759"
+ },
+ "263": {
+  "n_edges_m1": 754,
+  "n_edges_m2": 562,
+  "n_edges_interior": 1478,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.4406134",
+  "curvature coefficient R_eq/(3 pi)": "0.37570438"
+ },
+ "264": {
+  "n_edges_m1": 756,
+  "n_edges_m2": 564,
+  "n_edges_interior": 1484,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.4446743",
+  "curvature coefficient R_eq/(3 pi)": "0.37617995"
+ },
+ "265": {
+  "n_edges_m1": 765,
+  "n_edges_m2": 567,
+  "n_edges_interior": 1487,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.4913749",
+  "curvature coefficient R_eq/(3 pi)": "0.37665433"
+ },
+ "266": {
+  "n_edges_m1": 769,
+  "n_edges_m2": 571,
+  "n_edges_interior": 1491,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.4994968",
+  "curvature coefficient R_eq/(3 pi)": "0.37712751"
+ },
+ "267": {
+  "n_edges_m1": 771,
+  "n_edges_m2": 573,
+  "n_edges_interior": 1497,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.5035577",
+  "curvature coefficient R_eq/(3 pi)": "0.37759951"
+ },
+ "268": {
+  "n_edges_m1": 780,
+  "n_edges_m2": 576,
+  "n_edges_interior": 1500,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.5502583",
+  "curvature coefficient R_eq/(3 pi)": "0.37807033"
+ },
+ "269": {
+  "n_edges_m1": 784,
+  "n_edges_m2": 580,
+  "n_edges_interior": 1504,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.5583801",
+  "curvature coefficient R_eq/(3 pi)": "0.37853999"
+ },
+ "270": {
+  "n_edges_m1": 786,
+  "n_edges_m2": 582,
+  "n_edges_interior": 1510,
+  "C_edge (N_edge = C_edge * k, k in 1/b)": "2.562441",
+  "curvature coefficient R_eq/(3 pi)": "0.37900848"
+ },
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact algebra from the complex; never reads q0"
+}

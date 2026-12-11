@@ -1,16 +1,19 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:dilog-pentagon-is-associator",
-  title: "The pentagon coherence is equivalent to being a $q$-dilogarithm",
-  lean: {
-    ref: "qou:QOU.Core.DilogPentagonAssociator.pentagon_iff_isDilog",
-    validation: "not_checked",
-  },
+export default conjecture({
+  label: "conj:dilog-pentagon-is-associator",
+  title: "The pentagon coherence descends to the $q$-dilogarithm five-term relation",
   uses: ["def:q-dilogarithm", "prop:q-dilogarithm-exists"],
   cites: ["faddeev_kashaev1994", "mcphail-snyder-reshetikhin2025"],
-  tags: ["dilogarithm", "pentagon-identity", "associator", "monoidal"],
+  tags: ["dilogarithm", "pentagon-identity", "associator", "monoidal", "conditional"],
+  tracking: ["qou-61dc"],
   authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-08",
+      body:
+        "Restated as a conjecture (owner card 2026-12-08, narrow now). The former Lean pointer `QOU.QuantumObservableUniverses.DilogPentagonAssociator.pentagon_iff_isDilog` proves only that `FiveTerm A f` holds iff some `QDilogData` record has that field, a projection of the structure's definition; the cochain guise is `QOU.BringsSurface.PentagonTwist.assoc_pentagon`. The old proof block `prf:dilog-pentagon-is-associator` is no longer listed in proofs[].",
+    },
     {
       kind: "note",
       date: "2026-11-20",

@@ -14,7 +14,7 @@ export default remark({
     "binding-energy",
     "comparison",
   ],
-  uses: ["rem:atom-mass-full-hecke", "def:coulomb-charge"],
+  uses: ["rem:atom-mass-full-hecke", "def:coulomb-charge", "def:algebraic-quantum-volume", "rem:wedderburn-functional-atomic-reading"],
   cites: [
     "hammer2019",
     "jones1985",

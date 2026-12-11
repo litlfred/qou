@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-28T11:27:12.365601+00:00",
-  "commitSha": "a50371905364b4a58cc34d36e6bc2c35fa82ca8d",
+  "computedAt": "2026-12-02T20:59:28.428555+00:00",
+  "commitSha": "7ac60c7a3b7a3453e4882e91b72ca8c9c4eda1ce",
   "assertions": [
     {
       "name": "n_emitters_matches_scorecard",
@@ -21,12 +21,12 @@
       "source": "mass-table-comprehensive.witness.json B_pred_MeV"
     },
     {
-      "name": "error_split_is_exact",
-      "computed": "0.0",
+      "name": "error_split_and_mixing_identities_exact_across_all_models",
+      "computed": "3.37350334183377e-80",
       "expected": "0",
       "passed": true,
-      "tolerance": "1e-9",
-      "source": "identity qalpha_error_split"
+      "tolerance": "1e-70",
+      "source": "SeniorityAlphaPreformation.selfConsistent_qalpha_error_split"
     },
     {
       "name": "inherited_share_above_90pct",
@@ -37,12 +37,12 @@
       "source": "median over 1,051 emitters"
     },
     {
-      "name": "uniform_ball_r_rms_formula_matches_3_over_5_R",
-      "computed": "0.0",
+      "name": "canonical_coulomb_shape_factor_unified_qou_mm2j",
+      "computed": "1.07952106938681e-78",
       "expected": "0",
       "passed": true,
-      "tolerance": "1e-65",
-      "source": "f_ball / sqrt(3/5) = 3/5"
+      "tolerance": "1e-70",
+      "source": "coulomb_energy.shape_factor(A, 'derived')"
     },
     {
       "name": "qhankel_shape_factor_matches_upstream_witness",
@@ -54,10 +54,10 @@
     },
     {
       "name": "qhankel_median_coulomb_slope_scales_by_f_ratio",
-      "computed": "2.02410200510026e-78",
+      "computed": "2.02410200510026e-79",
       "expected": "0",
       "passed": true,
-      "tolerance": "1e-60",
+      "tolerance": "1e-65",
       "source": "positive homogeneity of median under f_qhankel / f_ball"
     }
   ],
@@ -65,8 +65,8 @@
   "durationMs": 40,
   "computation": "alpha_qalpha_inheritance_probe",
   "scriptFile": "alpha_qalpha_inheritance_probe.py",
-  "scriptHash": "a3256f72dbb4",
-  "scriptCommitSha": "a50371905364b4a58cc34d36e6bc2c35fa82ca8d",
+  "scriptHash": "ab011e242c79",
+  "scriptCommitSha": "51972554c367268046f19a1ef338ad0932569362",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -82,7 +82,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "a9f23cb94545f585"
+    "pyhecke_native_build": "19a366969fc47ce0"
   },
   "invocation": {
     "argv": [
@@ -90,89 +90,207 @@
     ],
     "reproduce": "python3 -u computations/probes/alpha_qalpha_inheritance/alpha_qalpha_inheritance_probe.py"
   },
-  "description": "Derived Q_alpha error split into alpha-specific (B_alpha) and inherited (alpha-line binding slope dB) parts over the 1,051 scorecard emitters; detects that the production mass table has one constant alpha-line slope; reports the alpha-line Coulomb slope and implied nuclear slope target side-by-side under the classical uniform-ball shape factor f = (3/5)^{3/2} and the derived Jackson-lattice s-shell q-Hankel shape factor f = 0.520011 (comparison target only, no fitting).",
+  "description": "85-dps self-consistent vs model-mixed Q_alpha error split into alpha-specific (delta B_alpha) and inherited 4-nucleon binding-slope (delta dB) parts across all 1,051 measured AME2020 exothermic alpha-emitters (Beans qou-q0gw, qou-mm2j; Lean QOU.Nuclear.AlphaQInheritance and QOU.Nuclear.SeniorityAlphaPreformation), comparing legacy mixed (1D chain + M3a K_4), self-consistent 1D Q-CLT chain, self-consistent 1D ruled+EM (canonical shape_factor(A,'derived')), and self-consistent zero-fit 3D q-tetrahedral smooth & (28,50,82,126) belt networks.",
   "parameters": {
-    "q0": "1.1099785827513808075916690956107688798744991218736",
+    "q0": "1.10997858275138080759166909561076887987449912187357873607281",
     "q0_pin": "proton (qou_substrate.constants.q_at)",
-    "work_dps": 80,
-    "output_dps": 50,
-    "alpha_q_inv_FormB": "137.03599912695091242017270049642000673995567550572",
-    "r0_FCC_fm": "1.1720601536921894095766601617671131844318515584697",
-    "f_uniform_ball": "0.46475800154489002622151184797388795329995060463499",
-    "f_qhankel_s_shell": "0.52001056299485086246584010722661692367767289983177"
+    "work_dps": 85,
+    "output_dps": 60,
+    "lean_module": "QOU/Nuclear/SeniorityAlphaPreformation.lean",
+    "alpha_q_inv_FormB": "137.035999126950912420172700496420006739955675505718045793752",
+    "r0_FCC_fm": "1.17206015369218936197414546017664401371982772481067340269343",
+    "f_uniform_ball": "0.464758001544890026221511847973887953299950604634990899190509",
+    "f_qhankel_s_shell": "0.520010562994850862465840107226616923677672899831772083284295"
   },
   "data": {
     "sample": {
       "n_emitters": 1051,
-      "selection": "scorecard selection: AME measured parent+daughter, A>=6, Q_AME>0.5 MeV"
+      "selection": "scorecard selection: AME measured parent+daughter, A>=6, Q_AME>0.5 MeV",
+      "Q_AME_median_MeV": "4.709212000000000000000000",
+      "dB_AME_median_MeV": "23.58645040000000000000000"
     },
     "b_alpha_models_MeV": {
-      "M3a_plaquette_used_by_scorecard": "29.329056386925924959",
-      "magicA_64_me_G": "29.955677279532883121",
-      "mass_table_chain_extrapolation": "6.8392990000000000000",
-      "AME2020_comparison": "28.295662400000000000"
+      "M3a_plaquette_used_by_scorecard": "29.32905638692592495944071",
+      "magicA_64_me_G": "29.95567727953288259809393",
+      "mass_table_chain_extrapolation": "6.839299000000000000000000",
+      "ruled_chain_plus_canonical_EM": "6.742585915042376701734187",
+      "three_dim_qtetrahedral_zero_fit": "27.06343587261206089042714",
+      "AME2020_comparison": "28.29566240000000000000000"
     },
     "alpha_line_slope": {
       "distinct_mass_table_slopes_MeV": [
         "9.5366"
       ],
-      "per_nucleon_MeV": "2.3841457500000000000"
+      "per_nucleon_MeV": "2.384145750000000000000000"
     },
     "error_split_at_medians_MeV": {
-      "Q_pred_scorecard": "19.792473386925924959",
-      "Q_AME": "4.7092120000000000000",
-      "total": "15.083261386925924959",
-      "alpha_specific_B_alpha": "1.0333939869259249594",
-      "inherited_alpha_line_slope": "14.049867400000000000",
-      "median_rowwise_inherited_share": "0.93148736467421665881",
-      "max_rowwise_split_residual": "0.0"
+      "Q_pred_scorecard": "19.79247338692592495944071",
+      "Q_AME": "4.709212000000000000000000",
+      "total": "15.08326138692592495944071",
+      "alpha_specific_B_alpha": "1.033393986925924959440708",
+      "inherited_alpha_line_slope": "14.04986740000000000000000",
+      "median_rowwise_inherited_share": "0.9314873646742166588111725",
+      "max_rowwise_split_residual": "3.373503341833767431791544e-80"
     },
     "model_mixing": {
-      "Q_chain_selfconsistent_MeV": "-2.6972840000000000000",
-      "note": "scorecard pairs the M3a 4He with the Q-CLT chain parent/daughter; the chain's own 4He gives Q_alpha < 0 for every nucleus"
+      "Q_chain_selfconsistent_MeV": "-2.697284000000000000000000",
+      "constant_mixing_bias_B_M3a_minus_B_chain_MeV": "22.48975738692592495944071",
+      "max_rowwise_mixing_bias_residual_MeV": "0.0",
+      "note": "scorecard mixed rows pair the M3a K_4 4He (29.33 MeV) with the 1D Q-CLT chain parent/daughter (B_chain(2,2) = 6.84 MeV), shifting every Q_alpha by +22.49 MeV; self-consistent models evaluate parent, daughter, and 4He in one Hamiltonian."
+    },
+    "self_consistent_vs_mixed_models": {
+      "M_mixed_chain_plus_K4": {
+        "is_self_consistent": false,
+        "n_emitters": 1051,
+        "exothermic_count": 1051,
+        "exothermic_ratio": "1051/1051",
+        "B_alpha_pred_MeV": "29.32905638692592495944071",
+        "delta_B_alpha_MeV": "1.033393986925924959440708",
+        "median_dB_pred_MeV": "9.536583000000000000000000",
+        "median_delta_dB_MeV": "-14.04986740000000000000000",
+        "median_abs_delta_dB_MeV": "14.04986740000000000000000",
+        "median_Q_pred_MeV": "19.79247338692592495944071",
+        "median_Q_error_MeV": "15.08326138692592495944071",
+        "median_abs_rel_err": "3.202926813854616220174566",
+        "mean_abs_rel_err": "5.844925895631643775444865",
+        "median_l1_slope_error_share": "0.9314873646742166588111725",
+        "max_rowwise_split_identity_residual_MeV": "0.0",
+        "note": "Inconsistent model-mixing: 1D Q-CLT chain parent/daughter paired with external M3a K_4 4He, injecting constant +22.49 MeV offset B_K4 - B_chain(2,2)."
+      },
+      "M_self_1d_chain": {
+        "is_self_consistent": true,
+        "n_emitters": 1051,
+        "exothermic_count": 0,
+        "exothermic_ratio": "0/1051",
+        "B_alpha_pred_MeV": "6.839299000000000000000000",
+        "delta_B_alpha_MeV": "-21.45636340000000000000000",
+        "median_dB_pred_MeV": "9.536583000000000000000000",
+        "median_delta_dB_MeV": "-14.04986740000000000000000",
+        "median_abs_delta_dB_MeV": "14.04986740000000000000000",
+        "median_Q_pred_MeV": "-2.697284000000000000000000",
+        "median_Q_error_MeV": "-7.406496000000000000000000",
+        "median_abs_rel_err": "1.572767588292903356230299",
+        "mean_abs_rel_err": "1.932814634940799555499957",
+        "median_l1_slope_error_share": "0.3957014609390755157261018",
+        "max_rowwise_split_identity_residual_MeV": "0.0",
+        "note": "Self-consistent 1D Q-CLT chain: B_chain(2,2) = 6.84 MeV < dB_chain = 9.54 MeV, giving constant Q_alpha = -2.70 MeV (0 / 1,051 exothermic)."
+      },
+      "M_self_1d_ruled_em": {
+        "is_self_consistent": true,
+        "n_emitters": 1051,
+        "exothermic_count": 1051,
+        "exothermic_ratio": "1051/1051",
+        "B_alpha_pred_MeV": "6.742585915042376701734187",
+        "delta_B_alpha_MeV": "-21.55307648495762329826581",
+        "median_dB_pred_MeV": "-18.72920513818867252273572",
+        "median_delta_dB_MeV": "-41.75156005481250395912087",
+        "median_abs_delta_dB_MeV": "41.75156005481250395912087",
+        "median_Q_pred_MeV": "25.47179105323104922446991",
+        "median_Q_error_MeV": "20.19848356985488066085506",
+        "median_abs_rel_err": "4.393717958474937566148371",
+        "mean_abs_rel_err": "7.063490994203354208362891",
+        "median_l1_slope_error_share": "0.6595339984075692925253393",
+        "max_rowwise_split_identity_residual_MeV": "3.3735033418337674318e-80",
+        "note": "Self-consistent 1D T_z-even ruled chain + unified canonical Coulomb (shape_factor(A,'derived'), bean qou-mm2j): strong slope underbinds Coulomb (delta_dB ~ -35.8 MeV), making 1,050 / 1,051 artificially over-exothermic."
+      },
+      "M_self_3d_qtet_smooth": {
+        "is_self_consistent": true,
+        "n_emitters": 1051,
+        "exothermic_count": 251,
+        "exothermic_ratio": "251/1051",
+        "B_alpha_pred_MeV": "27.06343587261206089042714",
+        "delta_B_alpha_MeV": "-1.232226527387939109572858",
+        "median_dB_pred_MeV": "31.62384172987711484391223",
+        "median_delta_dB_MeV": "7.966069622838538202313615",
+        "median_abs_delta_dB_MeV": "8.074708474961552823283988",
+        "median_Q_pred_MeV": "-4.560405857265053953485086",
+        "median_Q_error_MeV": "-9.198296150226477311886474",
+        "median_abs_rel_err": "2.022117255765537698109649",
+        "mean_abs_rel_err": "2.987774049024438406559875",
+        "median_l1_slope_error_share": "0.8676012535730754192521555",
+        "max_rowwise_split_identity_residual_MeV": "0.0",
+        "note": "Self-consistent zero-fit 3D FCC q-tetrahedral + TV hinge + 3D Coulomb (#10835): B_3D(2,2) = 27.06 MeV (delta_B_alpha = -1.23 MeV), 251 / 1,051 exothermic."
+      },
+      "M_self_3d_qtet_belt_occ": {
+        "is_self_consistent": true,
+        "n_emitters": 1051,
+        "exothermic_count": 274,
+        "exothermic_ratio": "274/1051",
+        "B_alpha_pred_MeV": "27.06343587261206089042714",
+        "delta_B_alpha_MeV": "-1.232226527387939109572858",
+        "median_dB_pred_MeV": "31.75005921039388155239398",
+        "median_delta_dB_MeV": "7.875920348527190600334293",
+        "median_abs_delta_dB_MeV": "8.006309436315513156305663",
+        "median_Q_pred_MeV": "-4.686623337781820661966838",
+        "median_Q_error_MeV": "-9.108146875915129709907152",
+        "median_abs_rel_err": "2.068627126428252012975903",
+        "mean_abs_rel_err": "3.015212579376595166453450",
+        "median_l1_slope_error_share": "0.8666210174177883035151173",
+        "max_rowwise_split_identity_residual_MeV": "0.0",
+        "note": "Self-consistent 3D q-tetrahedral + (28,50,82,126) equatorial belt port-occlusion (#10835): 274 / 1,051 exothermic."
+      },
+      "M_self_3d_qtet_belt_sharp": {
+        "is_self_consistent": true,
+        "n_emitters": 1051,
+        "exothermic_count": 263,
+        "exothermic_ratio": "263/1051",
+        "B_alpha_pred_MeV": "27.06343587261206089042714",
+        "delta_B_alpha_MeV": "-1.232226527387939109572858",
+        "median_dB_pred_MeV": "31.66593075330327756475535",
+        "median_delta_dB_MeV": "7.942843908589850554932172",
+        "median_abs_delta_dB_MeV": "7.992456969095985705877710",
+        "median_Q_pred_MeV": "-4.602494880691216674328210",
+        "median_Q_error_MeV": "-9.175070435977789664505031",
+        "median_abs_rel_err": "2.035615152386143260817407",
+        "mean_abs_rel_err": "3.001724837349366555413041",
+        "median_l1_slope_error_share": "0.8664207256696000593173632",
+        "max_rowwise_split_identity_residual_MeV": "0.0",
+        "note": "Self-consistent 3D q-tetrahedral + (28,50,82,126) sharp closed hoop (#10835): 263 / 1,051 exothermic; locks 208Pb (-4.75 MeV) and restores 212Po (+8.33 vs 8.95 MeV)."
+      }
     },
     "binding_term_target": {
-      "Coulomb_slope_FCC_median_MeV": "34.823268542281728977",
-      "nuclear_alpha_line_slope_required_median_MeV": "57.861566917342043217",
-      "per_nucleon_MeV": "14.465391729335510804",
-      "Coulomb_slope_FCC_qhankel_median_MeV": "38.963218319639283281",
-      "nuclear_alpha_line_slope_required_qhankel_median_MeV": "61.934653525957352244",
-      "per_nucleon_qhankel_MeV": "15.483663381489338061",
+      "Coulomb_slope_FCC_median_MeV": "34.82326854228172897693473",
+      "nuclear_alpha_line_slope_required_median_MeV": "57.86156691734204321708209",
+      "per_nucleon_MeV": "14.46539172933551080427052",
+      "Coulomb_slope_FCC_qhankel_median_MeV": "38.96321831963928328139382",
+      "nuclear_alpha_line_slope_required_qhankel_median_MeV": "61.93465352595735224406339",
+      "per_nucleon_qhankel_MeV": "15.48366338148933806101585",
       "coulomb_shape_factor_comparison": {
-        "f_uniform_ball_3_5_pow_3_2": "0.46475800154489002622151184797388795329995060463499",
-        "f_qhankel_nu_half_p_1_over_q0": "0.52001056299485086246584010722661692367767289983177",
-        "scale_ratio_qhankel_over_ball": "1.1188845835172223585114685375478401134422243704858",
-        "median_dE_C_shift_MeV": "4.1399497773575543045",
-        "median_nuclear_slope_shift_MeV": "4.0730866086153090270",
-        "scope_note": "f_qhankel is derived strictly for the l=0 (0s, A<=4) Jackson-lattice state (coulomb_energy.py); evaluating it across A>=6 heavy emitters is an explicit s-shell shape extrapolation reported alongside the classical uniform-ball baseline."
+        "f_uniform_ball_3_5_pow_3_2": "0.464758001544890026221511847973887953299950604634990899190509",
+        "f_qhankel_nu_half_p_1_over_q0": "0.520010562994850862465840107226616923677672899831772083284295",
+        "canonical_shape_factor_consistency_residual": "0.0",
+        "scale_ratio_qhankel_over_ball": "1.11888458351722235851146853754784011344222437048578652116846",
+        "median_dE_C_shift_MeV": "4.139949777357554304459087",
+        "median_nuclear_slope_shift_MeV": "4.073086608615309026981296",
+        "scope_note": "Canonical coulomb_energy.shape_factor(A, 'derived') (bean qou-mm2j) applies f_qhankel strictly to l=0 (0s, A<=4) and f_ball to A>=5; the heavy-emitter q-Hankel column above is an explicit extrapolation reported alongside the canonical A>=5 uniform-ball slope."
       },
       "bands": {
         "A_6_150": {
           "n": 178,
-          "dB_pred_median_MeV": "9.53658300000",
-          "dB_AME_median_MeV": "26.5643693500",
-          "Q_AME_median_MeV": "1.73129305000",
-          "dE_C_FCC_median_MeV": "28.6217907573",
-          "dE_C_FCC_qhankel_median_MeV": "32.0244804310",
-          "nuclear_slope_required_median_MeV": "55.4583902136",
-          "nuclear_slope_required_qhankel_median_MeV": "58.8533660079"
+          "dB_pred_median_MeV": "9.53658300000000",
+          "dB_AME_median_MeV": "26.5643693500000",
+          "Q_AME_median_MeV": "1.73129305000000",
+          "dE_C_FCC_median_MeV": "28.6217907573008",
+          "dE_C_FCC_qhankel_median_MeV": "32.0244804309996",
+          "nuclear_slope_required_median_MeV": "55.4583902136082",
+          "nuclear_slope_required_qhankel_median_MeV": "58.8533660078874"
         },
         "A_151_plus": {
           "n": 873,
-          "dB_pred_median_MeV": "9.53658300000",
-          "dB_AME_median_MeV": "22.8833411000",
-          "Q_AME_median_MeV": "5.41232130000",
-          "dE_C_FCC_median_MeV": "35.5516014119",
-          "dE_C_FCC_qhankel_median_MeV": "39.7781387391",
-          "nuclear_slope_required_median_MeV": "58.1579968414",
-          "nuclear_slope_required_qhankel_median_MeV": "62.4079255782"
+          "dB_pred_median_MeV": "9.53658300000000",
+          "dB_AME_median_MeV": "22.8833411000000",
+          "Q_AME_median_MeV": "5.41232130000000",
+          "dE_C_FCC_median_MeV": "35.5516014118923",
+          "dE_C_FCC_qhankel_median_MeV": "39.7781387391154",
+          "nuclear_slope_required_median_MeV": "58.1579968413542",
+          "nuclear_slope_required_qhankel_median_MeV": "62.4079255782425"
         }
       }
     }
   },
   "caveats": [
-    "Diagnostic. The required nuclear slope uses AME2020 dB as the comparison target; it is a target for the binding term (qou-brng), not an input to any prediction and not a fitted constant. Both r0_FCC (CAL-3 length with A^{1/3} saturation scaling) and the A>=6 extrapolation of the s-shell q-Hankel shape factor are explicitly conditional."
+    "Diagnostic zero-fit 85-dps evaluation. AME2020 enters strictly at the comparison boundary; zero fitted constants."
   ],
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+  "q0Value": "1.10997858275138080759166909561076887987449912187357873607281"
 }

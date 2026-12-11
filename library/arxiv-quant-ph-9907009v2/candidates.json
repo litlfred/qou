@@ -1,0 +1,29 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "arxiv-quant-ph-9907009v2",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "e3f207a1170ff3edb0765236fce4fbcaf4c73a9745664e3f35bdc38dafc20aab",
+  "file": "9907009v2.pdf"
+ },
+ "provenance": {
+  "title": "arXiv:quant-ph/9907009v2 10 Nov 1999",
+  "authors": "Max Tegmark",
+  "arxiv": {
+   "id": "quant-ph/9907009",
+   "version": "2",
+   "primary_class": null,
+   "stamp_date": "10 Nov 1999"
+  },
+  "doi": null
+ },
+ "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
+ "summary": {
+  "candidates": 0,
+  "by_kind": {},
+  "formalization_candidates": 0
+ },
+ "candidates": []
+}

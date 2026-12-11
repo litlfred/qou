@@ -1020,6 +1020,21 @@
         "severity": "major",
         "evidence": "The Lean matches exactly. The proof does not prove the statement: it assumes rank 2 (\"GL(2)\") and never derives N = 2 from dim Λ² = 1, and it claims G = SU(2) (equality) without an argument. Its unitarity half also depends on the dagger-unitarity lemma, which fails below.",
         "notes": "Hand review 2026-11-15 (statement vs narrative proof); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "8bc8e486f6be",
+          "ts": "84ceb0623258"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:15:25.000Z",
+        "reviewed_sha": "bfcf998ce4300033e02e6426ae684969bcf0d2f3",
+        "notes": "Proof rewritten: N = 2 is now derived from dim Lambda^2 V = 1 via the channel-rank count (r = N(N-1)/2, so (N-2)(N+1) = 0), stated as conditional on conj:fibre-rank-naturality; containment G in SU(N) follows from hypothesis (2) at every N. The proof claims containment, not equality, and no longer relies on the dagger-unitarity lemma."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -1620,6 +1635,21 @@
         "severity": "major",
         "evidence": "Block-final sentence restated the two lemmas already displayed as $G = SL(2) \\cap U(2) = SU(2)$, adding 'locking the gauge group exclusively to SU(2)'.",
         "notes": "fix applied: 'The volume constraint provides the special-linear condition ($\\det = 1$), while the positive-definite dagger structure provides the compactness (unitarity), locking the gauge group exclusively to $\\mathrm{SU}(2)$.' -> 'The volume constraint provides the special-linear condition ($\\det = 1$); the positive-definite dagger structure provides the compactness (unitarity).'"
+      },
+      {
+        "field_hash": {
+          "md": "8bc8e486f6be",
+          "ts": "84ceb0623258"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:15:25.000Z",
+        "reviewed_sha": "bfcf998ce4300033e02e6426ae684969bcf0d2f3",
+        "notes": "Closing restatement removed; the final paragraph now states what is assumed (rank-naturality, realisation hypothesis) and what Lean covers."
       }
     ],
     "trap-performed-warmth": [
@@ -1690,6 +1720,21 @@
         "severity": "minor",
         "evidence": "'locking the gauge group exclusively to SU(2)' - maximum-strength verb plus 'exclusively' on a conclusion already proved by set intersection one line above.",
         "notes": "fix applied: clause removed with the restatement (see trap-thesis-restatement entry)."
+      },
+      {
+        "field_hash": {
+          "md": "8bc8e486f6be",
+          "ts": "84ceb0623258"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:15:25.000Z",
+        "reviewed_sha": "bfcf998ce4300033e02e6426ae684969bcf0d2f3",
+        "notes": "No superlative: 'exclusively' and 'locking' are gone in the rewrite."
       }
     ],
     "trap-nonspeakable": [

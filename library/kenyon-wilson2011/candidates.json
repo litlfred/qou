@@ -1,0 +1,53 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "kenyon-wilson2011",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "6beb500f0f2055bf27e63c382cecc998143c524079ae627a7750c669beb996c7",
+  "file": "0608422v4.pdf"
+ },
+ "provenance": {
+  "title": "Boundary partitions in trees and dimers",
+  "authors": "Richard W. Kenyon, David B. Wilson",
+  "arxiv": "math/0608422v4",
+  "doi": "10.1090/S0002-9947-2010-04964-5"
+ },
+ "disposition": "fair-use directly cited results \u2014 full PDF stored in litlfred/qou-private",
+ "summary": {
+  "candidates": 1,
+  "by_kind": {
+   "theorem": 1
+  },
+  "formalization_candidates": 1
+ },
+ "candidates": [
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "1.1",
+   "name": "Grove boundary partition probabilities from the electrical response matrix",
+   "statement": "For any circular-planar resistor network (G, N) with Dirichlet-to-Neumann response matrix L = Delta / K (Schur complement), every planar boundary grove partition probability Pr(sigma) is a universal integer-coefficient polynomial in the response entries L_{i,j}, inverted via the Temperley-Lieb meander matrix M_q.",
+   "section_file": null,
+   "section_title": "Grove boundary partition probabilities from the electrical response matrix",
+   "pages": "3-4, 41",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "proof_excerpt": "Uses planar duality Pr(sigma) = Pr(sigma*) and bilinear grove-pairing transformations governed by the meander matrix M_q (\u00a72.4, \u00a75).",
+   "formalization_candidate": true,
+   "formalization_note": "Directly cited fair-use result; cropped PDF snapshot around this theorem is stored at folio/bib-qa-images/kenyon-wilson2011.png.",
+   "route_to": "formalizer",
+   "claim_domain": "math",
+   "block_id": "thm-cited-01",
+   "block_iri": "library/kenyon-wilson2011/blocks/thm-cited-01",
+   "claim_id": "kenyon-wilson2011#theorem:1.1",
+   "lean_status": "formalized",
+   "lean_decls": [
+    "ToricConicOpt.ElectricalCollisionSaddle",
+    "QOU.MassTheory.MTower.KenyonChainKron"
+   ],
+   "needs_lean_proof": false
+  }
+ ]
+}

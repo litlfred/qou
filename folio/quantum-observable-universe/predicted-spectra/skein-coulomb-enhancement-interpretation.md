@@ -1,4 +1,4 @@
-The leading-order half-life formula ([hadron half-life](#prop:hadron-half-life)) evaluates the Skein polynomial on the :refterm[nucleus]{#stable-nucleus} alone. It treats the emitted electron as a free particle. However, the electron $e^-$ ([electron](#def:electron-knot)) traverses the Coulomb field of $Z$ protons as it exits the nucleus. Each electron-proton crossing carries a Skein weight. Evaluate the Skein polynomial on the full outgoing link $e^- \cup \mathcal{N}(Z, N)$. This generates the Coulomb enhancement.
+The leading-order half-life formula ([hadron half-life](#def:hadron-half-life)) evaluates the Skein polynomial on the :refterm[nucleus]{#stable-nucleus} alone. It treats the emitted electron as a free particle. However, the electron $e^-$ ([electron](#def:electron-knot)) traverses the Coulomb field of $Z$ protons as it exits the nucleus. Each electron-proton crossing carries a Skein weight. Evaluate the Skein polynomial on the full outgoing link $e^- \cup \mathcal{N}(Z, N)$. This generates the Coulomb enhancement.
 
 Evaluate precisely the same Skein polynomial on the complete outgoing link rather than truncating at the weak vertex.
 
@@ -10,7 +10,7 @@ See [Table: Skein-Coulomb enhancement factors](#tbl:skein-coulomb-enhancement-ta
 These enhancements change decay rates by factors of 1.4 to 5. Shell closures, pairing, and deformation modify the Gamow--Teller strength $\sigma_{\mathrm{GT}}$ at the individual-nucleus level.
 
 **Transition classes.**
-The nuclear matrix element $|\mathcal{M}_q|^2$ varies by six orders of magnitude across the verification set. Measured $\log ft$ values (NNDC/ENSDF) classify the transitions.
+The nuclear matrix element $|\mathcal{M}_q|^2$ varies by six orders of magnitude across the verification set. Measured $\log ft$ values (NNDC \cite{nndc2024}/ENSDF) classify the transitions.
 
 See [Table: Beta-decay classification](#tbl:skein-coulomb-enhancement-table2-data).
 

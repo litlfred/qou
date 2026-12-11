@@ -162,7 +162,7 @@ inventory entries.
   # this gate unpassable: no qou branch could ever reach Step 2.
   python3 -c "
   import re, glob
-  pkgs = re.findall(r'name:\s*\"(\w+)\"', open('folio-assistant/schemas/lean-packages.ts').read())
+  pkgs = re.findall(r'name:\s*\"(\w+)\"', open('schemas/lean-packages.ts').read())
   bad = []
   for f in glob.glob('content/*/*/*.ts'):
       txt = open(f).read()
@@ -176,7 +176,7 @@ inventory entries.
 
 - If any check is non-zero, **do not proceed to Step 2**. Either run
   the migration with `--write`, register the missing package in
-  `folio-assistant/schemas/lean-packages.ts` + root `lakefile.toml`, or
+  `schemas/lean-packages.ts` + root `lakefile.toml`, or
   fix the offending block before continuing.
 
 ## 2. Integrate new content from upstream
@@ -649,6 +649,24 @@ is resolved.
   draining ratchet rather than a hard gate, so that a PR touching a leaky
   block is not made to fix that block's older leaks.
 
+## 4d. Recycle Bin deletion guard (WARN — not a merge block, owner card 2026-12-03)
+
+Owner, 2026-12-03: fsh-guts is the Recycle Bin; never delete; no agent deletes
+anything from a KG without the owner's explicit consent
+([`fsh-guts-recycle-bin`](../../skills/local/fsh-guts-recycle-bin.md)).
+
+```bash
+python3 scripts/fsh-guts-deletion-guard.py --base origin/main
+```
+
+Exit 1 lists every path the PR deletes that has no byte-identical copy on the
+fsh-guts branch and no entry in `docs/coordination/deletion-consent.json`.
+It does not block the merge; report each finding in the merge report and fix
+by retiring the files with `scripts/retire-to-fsh-guts.sh`, or ask the owner (decision card,
+"Move to the Recycle Bin" recommended). Never add a consent entry without the
+owner's own words. Exit 2 means the bin branch could not be read: the PR is
+unchecked, not clean.
+
 ## 5. Final rebase pass
 
 - After all fixes above, rebase once more onto the current `origin/main`
@@ -686,11 +704,10 @@ doing this step. You can fire off the review requests while the build runs.
   applies the branch's structured commits to `main` as a linear
   sequence. Do not restate the policy here; read rule 8.
   - `rebase` (**default**) — keeps every commit, no merge commit
-  - `merge` — only for a sub-merge of already-merged sibling branches,
-    where the merge commit is a useful boundary marker
-  - `squash` — **never** without explicit per-PR permission
-    ("squash this one" / "squash OK"). Treat it as destructive: do not
-    infer it from "merge", "ship", "land", or any generic verb.
+  - `merge` — when GitHub refuses the rebase because the branch has
+    `main` merged into it, or for a sub-merge of already-merged sibling
+    branches
+  - `squash` — **never**.
 
 ## Failure handling
 

@@ -10,7 +10,7 @@ export default definition({
   title:
     "Confinement layer, confined motif, and functorial column promotion",
   lean: {
-    ref: "qou:ToricConicOpt.ConfinementLayerTower.ConfinementLayer",
+    ref: "qou:QOU.MathlibInfra.ConfinementLayerTower.ConfinementLayer",
     validation: "not_checked",
   },
   uses: [

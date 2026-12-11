@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "meliot2010",
+  "library": {
+    "docId": "arxiv-1009.4034v1",
+    "dir": "library/arxiv-1009.4034v1",
+    "pdf": "library/arxiv-1009.4034v1/1009.4034v1.pdf",
+    "stage": "candidates",
+    "pages": 23,
+    "sections": 8,
+    "arxiv": "1009.4034v1"
+  },
+  "type": "article",
+  "title": "Kerov's central limit theorem for Schur-Weyl measures of parameter 1/2",
+  "author": [
+    {
+      "family": "Méliot",
+      "given": "Pierre-Loïc"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2010
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1009.4034",
+  "note": "arXiv:1009.4034 [math.RT]. arXiv preprint (metadata verified via arXiv API). Held at library/arxiv-1009.4034v1/. Rated supporting in the bean qou-jl8h library relevance triage (Kerov CLT for Schur-Weyl measures (Plancherel fluctuations))."
+}

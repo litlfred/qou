@@ -1,10 +1,10 @@
-The $q$-weighted method evaluates $\beta^-$ decay $Q$-values from $q$ with zero fitted parameters. The figures in [Table](#tbl:qvalue-observation-table-data) and the first two subsections below record an unregenerated float64 evaluation at the auxiliary loop parameter $z_{\mathrm{aux}} = q^{1/2}/(q+1)$; they are not reproduced at the canonical Markov parameter $z = q^3/(q^2+1)$, whose bare and combined evaluations are tabulated in the [spectral-decomposition interpretation](#rem:spectral-decomposition-qvalue-interpretation).
+The $q$-weighted method evaluates $\beta^-$ decay $Q$-values from $q$ with zero fitted parameters. The figures in [Table](#tbl:qvalue-observation-table-data) and the first two subsections below record a double-precision evaluation at the auxiliary loop parameter $z_{\mathrm{aux}} = q^{1/2}/(q+1)$; they are not reproduced at the canonical Markov parameter $z = q^3/(q^2+1)$, whose bare and combined evaluations are tabulated in the [spectral-decomposition interpretation](#rem:spectral-decomposition-qvalue-interpretation).
 
 **Tabulated $q$-weighted evaluation ($z_{\mathrm{aux}} = q^{1/2}/(q+1)$).**
 
 See [Table](#tbl:qvalue-observation-table-data).
 
-At $z_{\mathrm{aux}} = q^{1/2}/(q+1)$ the $q$-weighted table had MAE $\approx 4.4\%$ and RMS $\approx 5.4\%$ (errors $\leq 2.2\%$ for $A \leq 14$), using hard-coded heavy-nucleus factors $F_{\mathrm{deg2}} = 0.5904$ and $F_{\mathrm{Pauli}} = 0.6382$. At the canonical Markov parameter $z = q^3/(q^2+1)$, neither constant holds: the Rosso–Jones ratio evaluates to $F_{\mathrm{deg2}} \approx 3.68442 > 1$ (an amplification rather than a suppression), and the Markov-trace Pauli factor vanishes identically because $y_{(1^3)} = 0$ at $z = q^3/(q^2+1)$.
+At $z_{\mathrm{aux}} = q^{1/2}/(q+1)$ the $q$-weighted table had MAE $\approx 4.4\%$ and RMS $\approx 5.4\%$ (errors $\leq 2.2\%$ for $A \leq 14$), using fixed heavy-nucleus factors $F_{\mathrm{deg2}} = 0.5904$ and $F_{\mathrm{Pauli}} = 0.6382$. At the canonical Markov parameter $z = q^3/(q^2+1)$, neither constant holds: the Rosso–Jones ratio evaluates to $F_{\mathrm{deg2}} \approx 3.68442 > 1$ (an amplification rather than a suppression), and the Markov-trace Pauli factor vanishes identically because $y_{(1^3)} = 0$ at $z = q^3/(q^2+1)$.
 
 **Worked example: ${}^{90}\mathrm{Sr}$.**
 

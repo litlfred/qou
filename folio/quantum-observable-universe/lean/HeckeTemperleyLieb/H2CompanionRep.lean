@@ -74,7 +74,7 @@ theorem h2GramFromRep_eq (q : K) : h2GramFromRep q = h2GramMatrix q := by
     Composes `h2GramFromRep_eq` with the arithmetic determinant
     `h2GramMatrix_det` — the `n = 2` case of `det(Gram) = [n]_q!` (up to a
     unit), now grounded in the regular representation of `H_2(q)`. -/
-theorem h2GramFromRep_det (q : K) : (h2GramFromRep q).det = qInt q 2 ^ 2 := by
+theorem h2GramFromRep_det (q : K) : (h2GramFromRep q).det = qIntGeo q 2 ^ 2 := by
   rw [h2GramFromRep_eq, h2GramMatrix_det]
 
 /-- **`H_2` semisimple ⟺ nonzero regular-Gram determinant ⟺ `[2]_q! ≠ 0`

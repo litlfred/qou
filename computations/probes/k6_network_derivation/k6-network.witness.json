@@ -1,0 +1,25 @@
+{
+ "n_words_weights": 54,
+ "n_values": 144,
+ "n_comparisons": 288,
+ "chance_expected_hits": "2.468",
+ "n_hits": 0,
+ "hits": [],
+ "n_errors": 18,
+ "W331_chiral": {
+  "ceff": "0.8994243",
+  "tot": "15.878115"
+ },
+ "range_of_values": {
+  "ceff": [
+   "0.78048",
+   "1.4709"
+  ],
+  "tot": [
+   "7.8345",
+   "20.0"
+  ]
+ },
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

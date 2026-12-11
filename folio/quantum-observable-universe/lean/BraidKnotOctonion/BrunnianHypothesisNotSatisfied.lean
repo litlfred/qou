@@ -3,7 +3,7 @@ Copyright (c) 2026 litlfred. All rights reserved.
 
 # `CrossingModel.NoIsolatedPairEnergy` is NOT satisfied by the L6a4 carrier — and the corpus already proves it
 
-`QOU.Mass.CrossingModelPairLocality` defines
+`CrossingModelPairLocality` defines
 
     def Brunnian : Prop := ∀ i j, C.w2 i j = 0
 
@@ -69,7 +69,7 @@ import BraidKnotOctonion.BrunnianBindingChannel
 
 namespace QOU.Mass.BrunnianHypothesisNotSatisfied
 
-open QOU.Mass.CrossingModelPairLocality QOU.Mass.BrunnianBindingChannel
+open CrossingModelPairLocality QOU.Mass.BrunnianBindingChannel
 
 variable {R : Type*} [CommRing R]
 

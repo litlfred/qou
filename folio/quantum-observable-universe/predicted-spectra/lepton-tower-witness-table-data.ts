@@ -1,7 +1,7 @@
 import { table } from "../../schema/builders";
 export default table({
   label: "tbl:lepton-tower-witness-table-data",
-  title: "Data table from rem:lepton-tower-witness",
+  title: "Hecke normal-form coefficients $(a_n, b_n)$ and net weights of two-strand braids $T_{2,n}$ ($0 \\le n \\le 9$)",
   uses: ["rem:lepton-tower-witness"],
   tags: ["extracted-table"],
   authorNotes: [

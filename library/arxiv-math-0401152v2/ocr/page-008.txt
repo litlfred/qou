@@ -1,0 +1,49 @@
+Démonstration. L’isomorphisme est donné par
+M = M
+Igy] + [r(9)]
+
+qui est bien définie et injective car g et g' définissent la même classe, g’g~! € H’, si et
+seulement si r(g')r(g)! € H, c'est à dire 7(g), 7(g’) définissent la même classe de M.
+Elle est aussi surjective car 7 l’est. =
+
+Si le groupe fondamental de G est fini, G et H’ sont encore compactes, l’algébre de
+Lie de H’, h’ = b est encore incluse dans su(3) et bien sûr l'algèbre de Lie de G est g.
+Dans la suite on supposera donc que G est simplement connexe (sections 3, 5, 6, 7) ou G
+et H sont des produits finis des groupes S' et S* ou des quotients finis de ces produits
+(section 4). Dans le premier cas, comme les groupes sont connexes, la représentation
+linéaire isotropique de M, Ad(H), est donnée par la représentation de l’algébre de Lie,
+ad(h), sur le supplémentaire invariant choisi. On peut donc finalement se contenter de
+chercher les structures presque hermitiennes invariantes des espaces G/H ot G et H
+sont les groupes simples, compacts, connexes, dont les algébres de Lie apparaissent a
+une méme ligne du tableau 2.6)
+
+3. LE GROUPE DE LIE 5% x S®
+
+On se propose ici de chercher toutes les structures NK sur le groupe de Lie S* x S°,
+invariantes 4 gauche. On en connait d’avance une, correspondant 4 la construction de
+Ledger et Obata (voir [T]).
+
+Si G est un groupe de Lie compact, g son algébre de Lie, g une métrique biinvariante
+sur G, on appelle A le sous-groupe diagonal, isomorphe a G, de de G x G x G. L’espace
+homogène M = G x G x G/A est isomorphe à G x G et on choisit l’identification
+concréte
+
+GxGxG/A > GxG
+[Iz,y,1l] + (x,y)
+
+où [x, y, 1] désigne la classe de (x, y, 1). Toute classe contient un triplet de cette forme
+donc l’application est bien définie. On choisit alors pour supplémentaire Ad(H)-invariant
+de l’algébre de Lie h de A dans g@ g@ g, le sous-espace vectoriel m formé des vecteurs
+à composante tangente au premier facteur nulle de telle sorte que la restriction de
+g X g x g am donne une métrique sur M qui n’est pas la métrique produit de G x G
+mais le rend naturellement réductif. Maintenant la permutation circulaire de G x Gx G
+est un automorphisme d’ordre 3 qui induit une structure d’espace 3-symétrique sur M
+et, finalement, une structure NK.
+
+Lorsque G = SU(2) = S, si on joint deux bases orthonormées de g et qu’on prolonge
+par invariance à gauche, on obtient un repère sur M non orthonormé mais dans le
+co-repére associé (€1, 2, €3, fi, f2, fa) duquel la forme de Kahler s'écrit
+
+v3
+
+(10) w= Ferd fiterd fates fs)

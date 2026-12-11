@@ -75,6 +75,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
 import Mathlib.Algebra.Order.Field.Basic
+import QOU.Core.QStep
 
 namespace QOU.QuarkState.ChargedCurrentW
 
@@ -83,8 +84,7 @@ open Matrix
 variable {K : Type*} [Field K]
 
 /-- `h = q − q⁻¹`. -/
-def hh (q : K) : K := q - q⁻¹
-
+def hh (q : K) : K := QStep.stepTwo q q⁻¹
 /-! ## Part A: `V ⊗ V`, basis `uu, ud, du, dd` (columns are images) -/
 
 /-- Jimbo `Ř`. -/

@@ -17,7 +17,7 @@
   "durationMs": 22,
   "computation": "lr-modulus-bare-amplitude-exact",
   "scriptFile": "lr_modulus_bare_amplitude_exact.py",
-  "scriptHash": "477de2b59fb8",
+  "scriptHash": "ae4473150f0d",
   "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
   "precisionMetadata": {
     "compute_dps": 70,

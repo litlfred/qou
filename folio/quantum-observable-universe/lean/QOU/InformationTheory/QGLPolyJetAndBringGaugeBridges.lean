@@ -56,7 +56,7 @@ instances on open §3b classes, `0` `[Field]` binders, `0` `Real.*` imports):
      `q_gl_fiber_functor`'s uniqueness pattern without installing a global `q_gl_fiber_functor` instance.
 
 -- Ref: [frenkel-reshetikhin1998] E. Frenkel, N. Reshetikhin, Contemp. Math. 248 (1999), 163–207.
--- Ref: [aginat2024] M. Aganagic, E. Frenkel, A. Okounkov, Trans. Moscow Math. Soc. (2018), 1–83.
+-- Ref: [aganagic2018] M. Aganagic, E. Frenkel, A. Okounkov, Trans. Moscow Math. Soc. (2018), 1–83.
 -/
 
 set_option autoImplicit false

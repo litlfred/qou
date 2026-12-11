@@ -1,8 +1,13 @@
-import { proposition } from "../../schema/builders";
+import { definition } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:blowup-yekutieli",
+export default definition({
+  label: "def:blowup-yekutieli",
   authorNotes: [
+    {
+      kind: "refined-framing",
+      date: "2026-12-07",
+      body: "Reclassified from proposition `prop:blowup-yekutieli` to definition (owner: \"Fix all as proposed\", 2026-12-07): the block defines smoothness through the tower and the obstruction level; it proves nothing beyond them. The gerbe hypothesis of prop:yekutieli-lifting is now stated. The Sobolev-regularity section (\"Blowup as cohomological obstruction\") moved, in its original wording, to the remark rem:blowup-yekutieli-sobolev. Previous title: \"Blowup mechanism as Yekutieli lifting obstruction in the brane tower\". The first section previously read: \"The recursive brane tower with jet prolongations produces a sequence of central extensions of gerbes [...] A velocity field $v$ on the state bundle is **smooth** if and only if it lifts through the entire tower. It admits a compatible representative at every level $A_n$.\"",
+    },
     {
       kind: "note",
       date: "2026-11-24",
@@ -19,11 +24,13 @@ export default proposition({
   ],
   lean: { ref: "qou:QOU.FluidDynamics.BlowupYekutieli" },
   title:
-    "Blowup mechanism as Yekutieli lifting obstruction in the brane tower",
+    "Smoothness through the brane tower and obstruction level",
   uses: [
     // conj:regularity-breakdown removed (2026-06-08 §3b): this prop is the
     // unconditional reformulation "NS blowup ⟺ obstruction level n*", not a
     // result that assumes blow-up occurs; conjecture kept as a prose cross-ref.
+    "prop:yekutieli-lifting",
+    "def:quantum-characteristic-classes",
     "prop:descent-condition",
     "def:local-cohomology-group",
     "rem:vortex-reconnection",

@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-phase-boundary-variety",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:phase-boundary-variety",
+  "kind": "proof",
+  "title": "Proof that the phase-boundary variety is finite, Zariski-closed and measure-zero",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-phase-boundary-variety",
+    "papers/quantum-observable-universe/blocks/prop-shadow-price-continuity"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.PhaseBoundaryVariety",
+  "text": "phase-boundary-variety-proof.md",
+  "provenance": "authored"
+}

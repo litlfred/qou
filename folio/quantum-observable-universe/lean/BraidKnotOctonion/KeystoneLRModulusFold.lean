@@ -46,7 +46,7 @@ Generic: the fold lemmas need only `[CommRing R]` with a golden element
 (rational literals, no `ℝ`, no `Real.sqrt`, no ordering).
 
 Refs:
-- [hikami2005brieskorn] https://doi.org/10.1142/S0129167X05003004
+- [hikami2005brieskorn] https://doi.org/10.1142/S0129167X05003004 (eqs. 2.11–2.12, 3.1, 3.8, Thm. 10)
 - [lawrence-zagier-1999] https://doi.org/10.4310/AJM.1999.v3.n1.a5
 - [fintushelstern1990] https://doi.org/10.1112/plms/s3-61.1.109
 -/

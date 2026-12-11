@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/prop-borromean-decuplet",
@@ -22,7 +21,7 @@
     "references/greenberg1964",
     "references/han-nambu1965"
   ],
-  "leanRef": "qou:MathlibExt.RowCapObstruction.eightfold_channels_at_three",
+  "leanRef": "qou:QOU.Eightfold.HyperbolicMesonClaspAndDiquarkSplit.quantum_cube_3x3x3_and_decuplet_10",
   "text": "borromean-decuplet-derivation.md",
   "provenance": "authored"
 }

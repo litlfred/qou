@@ -5,18 +5,21 @@ import Mathlib.Data.Nat.Basic
 
 
 /-!
-# QOU.Archimedean.genus_filtration_ideal
+# QOU.MassTheory.genus_filtration_ideal
 
-Genus-filtration ideal: the genus g = 4 is DERIVED from Hecke
-completeness (not assumed), and the Chebyshev degree of the
+Genus-filtration ideal: at g = 4 the embeddable torus knots first
+number at least the 5 Hecke irreps (a count, not a spanning
+statement: the evaluation matrix has rank at most 4, see
+`rem:torus-evaluation-block-rank`), so g = 4 is taken as given; the Chebyshev degree of the
 Hecke coefficient a_p equals the Seifert genus (p-1)/2.  For
 p ≥ 11 the leading term generates the obstruction ideal I_4 = (u^5).
 
 ## The derivation chain (non-circular):
 1. SU_q(2) braiding → H_2(q) ⊕ H_3(q) (5 irreps)
-2. Completeness: evaluation matrix must have rank 5
-3. Genus scan: g = 3 gives ≤ 4 knots (insufficient), g = 4 gives 6 (sufficient)
-4. Therefore g = 4 is the minimal complete genus
+2. Count: the knots must number at least 5 (the evaluation matrix
+   itself has rank at most 4 at every genus, so it never spans)
+3. Genus scan: g = 3 gives 4 knots (fewer than 5), g = 4 gives 6
+4. Therefore g = 4 is the least genus passing the count
 5. Chebyshev: deg_u a_p = (p-1)/2 = Seifert genus
 6. At g = 4: a_9 saturates (deg 4), a_11 overflows (deg 5)
 7. Ideal I_4 = (u^5) kills T_{2,p} for all p ≥ 11
@@ -74,8 +77,9 @@ theorem genus3_insufficient :
     ¬ torusEmbeddable 3 5 3 := by
   unfold torusEmbeddable; omega
 
-/-- At genus 4, we have 6 embeddable torus knots —
-    sufficient to span 5 irreps (rank 5 verified numerically). -/
+/-- At genus 4, we have 6 embeddable torus knots, at least the
+    5 irreps in number; their evaluation matrix has rank at most 4,
+    so they do not span (`rem:torus-evaluation-block-rank`). -/
 -- Ref: [leitner2026] §6/genus-filtration-ideal
 theorem genus4_complete :
     torusEmbeddable 2 3 4 ∧
@@ -290,6 +294,40 @@ theorem leading_chebyshev_coeff_is_one (p : ℕ) (hp : Odd p) (hp3 : 3 ≤ p) :
     simpa using this
   rw [← hdeg]
   exact hmonic
+
+/-- The constant term of `a_p` is `1` for odd `p`: the ideal `(u⁵)` does not
+    annihilate `a_p`. -/
+-- Ref: [leitner2026] brings-surface/genus-filtration-ideal.md
+theorem heckePoly_coeff_zero_odd (m : ℕ) : (heckePoly (2 * m + 1)).coeff 0 = 1 := by
+  induction m with
+  | zero => show (heckePoly 1).coeff 0 = 1; rw [show heckePoly 1 = (1 : Polynomial ℤ) from rfl, Polynomial.coeff_one_zero]
+  | succ k ih =>
+    have hrec : heckePoly (2 * (k + 1) + 1) =
+        Polynomial.X * heckePoly (2 * k + 2) + heckePoly (2 * k + 1) := rfl
+    rw [hrec, Polynomial.coeff_add, Polynomial.mul_coeff_zero, Polynomial.coeff_X_zero,
+      zero_mul, zero_add, ih]
+
+/-- **Genus-filtration obstruction** ([`prop:genus-filtration-ideal`]): for odd
+    `p ≥ 3`, `a_p` has a nonzero coefficient in degree `≥ 10` in `s` (i.e. a
+    nonzero component in `𝔍₄ = (u⁵)`, `u = s²`) iff its Seifert genus
+    `(p − 1)/2` exceeds `4`, iff `p ≥ 11`; and its constant term is `1`. -/
+-- Ref: [leitner2026] brings-surface/genus-filtration-ideal.md
+theorem genus_filtration_obstruction (p : ℕ) (hp : Odd p) (hp3 : 3 ≤ p) :
+    ((∃ k, 10 ≤ k ∧ (heckePoly p).coeff k ≠ 0) ↔ 4 < (p - 1) / 2) ∧
+    (4 < (p - 1) / 2 ↔ 11 ≤ p) ∧ (heckePoly p).coeff 0 = 1 := by
+  obtain ⟨m, rfl⟩ := hp
+  have hdeg : (heckePoly (2 * m + 1)).natDegree = 2 * m := heckePoly_natDegree (2 * m)
+  have hlead : (heckePoly (2 * m + 1)).coeff (2 * m) = 1 := by
+    have := (heckePoly_monic_natDegree (2 * m)).1
+    rw [Polynomial.Monic, Polynomial.leadingCoeff, hdeg] at this
+    exact this
+  refine ⟨⟨?_, ?_⟩, by omega, heckePoly_coeff_zero_odd m⟩
+  · rintro ⟨k, hk, hc⟩
+    have := Polynomial.le_natDegree_of_ne_zero hc
+    omega
+  · intro h
+    exact ⟨2 * m, by omega, by rw [hlead]; exact one_ne_zero⟩
+
 
 /-- All primes p ≥ 11 are obstructed at the completeness-determined
     genus g = 4.  Their Hecke coefficients lie in I_4 = (u^5). -/

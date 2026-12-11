@@ -1063,7 +1063,24 @@
         "severity": "minor",
         "evidence": "Full read (10-row cohomology/knot-basis table). Dimension bookkeeping checked against genus 4: 4 rows of H^{1,0} and 4 of H^{0,1} sum to dim H^1 = 8, matching the parent block's decomposition. One defect found - the last two H^{0,1} rows name the SAME knot (4_1 and '4_1^{-1} = 4_1', by the table's own equality), so a 4-dimensional space is given only 3 distinct basis elements. Reported as ANOMALY 34. No prose trap constructions in the cells."
       }
+    ],
+    "voice-branch-jargon": [
+      {
+        "field_hash": {
+          "md": "0b7e3338a0c9",
+          "ts": "798fadf195e6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vbjg-9iqh-ch1-4-2026-11-28",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-28T22:22:57.798Z",
+        "reviewed_sha": "b60c4dd21aaf636ffd5a8859af8ddc34b7316619",
+        "notes": "Remediated raw labels / formalisation / branch commentary into direct third-person Milnor mathematical prose (qou-9iqh, qou-vbjg Ch1-4)."
+      }
     ]
   },
-  "updated_at": "2026-08-22T06:35:59.585Z"
+  "updated_at": "2026-11-28T22:22:57.798Z"
 }

@@ -43,7 +43,7 @@ consequence, via Pascal — not as a substitute for the above.
 ## Honest scope
 
 This file does **not** formalise the proposition on its own. The three missing pieces below
-are now proved in the UGB package, in `UGB/GrobnerShirshov/HeckeChainNormalForm.lean`
+are now proved in `QOU/GrobnerShirshov/HeckeChainNormalForm.lean` (in the UGB package until 2026-11-28)
 (2026-11-20); this file does not import that one, so its own declarations are unchanged.
 
 1. **No Hecke algebra here.** The block computation is stated for an arbitrary commutative ring

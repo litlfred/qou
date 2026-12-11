@@ -3,6 +3,11 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   authorNotes: [
     {
+      kind: "caveat",
+      date: "2026-12-07",
+      body: "Scope: the Lean declaration `photon_threading_mass` rewrites with the `PhotonThreadingMassContext` fields `mass_energy_equiv` and `crossing_energy_eq`, so it assumes the identity rather than proving it; the reduction-cost sum is not computed from the braid word. The statement has no narrative proof for the same reason. Owner card 2026-12-07T14:42:24Z.",
+    },
+    {
       kind: "note",
       date: "2026-08-08",
       body:
@@ -29,5 +34,5 @@ export default proposition({
     "yekutieli",
     "speed-of-light",
   ],
-  uses: ["def:mass-identity"],
+  uses: ["def:mass-identity", "thm:groebner-shirshov-energy"],
 });

@@ -1,0 +1,38 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "saito-zappala2026",
+  "library": {
+    "docId": "arxiv-2509.04267v3",
+    "dir": "library/arxiv-2509.04267v3",
+    "pdf": "library/arxiv-2509.04267v3/2509.04267v3.pdf",
+    "stage": "candidates",
+    "pages": 33,
+    "sections": 15,
+    "arxiv": "2509.04267v3"
+  },
+  "type": "article-journal",
+  "title": "Quantum Cocycle Invariants of Knots from Yang-Baxter Cohomology",
+  "author": [
+    {
+      "family": "Saito",
+      "given": "Masahico"
+    },
+    {
+      "family": "Zappala",
+      "given": "Emanuele"
+    }
+  ],
+  "container-title": "Journal of Geometry and Physics",
+  "volume": "230",
+  "page": "105985",
+  "issued": {
+    "date-parts": [
+      [
+        2026
+      ]
+    ]
+  },
+  "DOI": "10.1016/j.geomphys.2026.105985",
+  "URL": "https://doi.org/10.1016/j.geomphys.2026.105985",
+  "note": "arXiv:2509.04267 [math.GT]. Crossref-verified DOI 10.1016/j.geomphys.2026.105985. Held at library/arxiv-2509.04267v3/. Rated supporting in the bean qou-jl8h library relevance triage (quantum cocycle invariants from Yang-Baxter cohomology)."
+}

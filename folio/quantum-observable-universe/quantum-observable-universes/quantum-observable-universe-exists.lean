@@ -1,13 +1,24 @@
 import QOU.Core.Basic
 import QOU.Core.CategoricalFoundations
+import QOU.Core.QFaithfulObservableUniverseWitness
+
+set_option autoImplicit false
 
 
 /-!
 # QOU.QuantumObservableUniverse.exists_instance — existence of QOU
 
-A QOU structure exists: Rep(SU_q(2)) is a witness with Haar integration,
-vanishing Chern classes on Ad, and the quantum determinant as the
-volume constraint.
+A QOU structure exists over every commutative ring `R` carrying a generic unit `q`:
+constructed explicitly (`0 sorry`, standard 3 axioms only) in
+[`QOU/Core/QFaithfulObservableUniverseWitness.lean`](../lean/QOU/Core/QFaithfulObservableUniverseWitness.lean)
+via the Lorentzian Cartan–torus ribbon category `CartanCat R u` (`u = q`), with
+`q`-faithful balancing twist `θ_V = q • 𝟙_V`, strictly non-symmetric braiding
+(`β² ≠ 𝟙`), antisymmetric `q`-volume isomorphism `(β_ V V).hom ≫ det = (-q⁻¹) • det`,
+null-cone matrix Frobenius–Hopf substrate `A = End(U) ≅ M₂(R)` equipped with the
+symplectic adjugate antipode `S([[a, b], [c, d]]) = [[d, -b], [-c, a]]`, rank-12
+universal differential forms `Ω¹(A) = ker μ`, and reduced root-space adjoint
+`Ad(A) = R E_{01} ⊕ R E_{10}` with vanishing `Hom_C(𝟙, Ad(A))` and non-trivial `q⁴`
+monodromy against `V`.
 
 ## The hypotheses are ring conditions, not a field
 
@@ -21,7 +32,7 @@ what the cited construction actually needs:
 |---|---|---|
 | `U_q(sl₂)` Hopf algebra | `q − q⁻¹` invertible in `R` | `prop:q-casimir-exists` |
 | `H_n(q)` semisimple | `6 ∈ R^×`, `q` not a root of unity | `descartes-knot-eigenbasis-derivation` (Jimbo) |
-| the same, formally | `WenzlGeneric q n` | `QOU.Information.WenzlGeneric` |
+| the same, formally | `WenzlGeneric q n` | `PNeqNpEquivalence.WenzlGeneric` |
 | the algebra's home | Lusztig integral form over `ℤ[q,q⁻¹]` | `substrate-parameter-limits-and-lusztig` |
 
 Every one is a **unit or genericity condition on a commutative ring**.  None
@@ -37,22 +48,25 @@ excluding `ℤ[q,q⁻¹]`, the framework's own ground ring.
 The hypotheses below are the honest replacement: narrower than "every field",
 broader than "some field".
 
-## What is still open
+## Resolution of Prior Structural Obstructions (`qou-6qbv`, `qou-b5w7`)
 
-The `sorry` is unchanged and this is **not** progress toward discharging it —
-only a correction of what must be proved.  The remaining work is the Drinfeld–
-Jimbo representation category itself.
-
-Note this does **not** follow from `QOU.TrivialWitness`: at `A = 𝟙` the
-augmentation ideal vanishes, so `adjoint_nontrivial` fails and the trivial
-witness gives a `QuantumUniverse` only.  A genuinely non-trivial `A` is required
-here, which is what the `[kassel1995]` citation was always about.
+Note this does **not** follow from `QOU.TrivialWitness` (at `A = 𝟙` the
+augmentation ideal vanishes), nor from `ModuleCat R`
+(`QOU.WitnessObstruction.no_qou_on_moduleCat`), nor from `QOU.Z2Witness`
+(`Rep_R(ℤ/2)` has `β² = 𝟙` and `θ = 𝟙`, blind to `q`), nor from infinite-rank
+`O_q(SU(2))` (snake dualizability forces `A` finite). Placing `A = End(U) ≅ M₂(R)`
+on the null-cone doublet `U = R_{(1,1)} ⊕ R_{(-1,-1)}` in `CartanCat R u` while
+placing `V = R_{(1,0)} ⊕ R_{(-1,0)}` on the spin-`1/2` weight axis resolves
+`EndVAntipodeObstruction` (`S² = 𝟙` holds identically via the symplectic adjugate)
+while preserving `θ_V = q • 𝟙_V`, `β_{V,V}² ≠ 𝟙`, and `q⁴ ≠ 1` mutual monodromy
+between `V` and `Ad(A)`.
 
 LaTeX: `\label{prop:quantum-observable-universe-exists}`
 
 ## References
 
 - [leitner2026] §2-quantum-observable-universes/quantum-observable-universe-exists
+- [joyal1993] Joyal & Street, Braided tensor categories, Adv. Math. 102 (1993)
 - [kassel1995] Quantum Groups (Springer GTM 155), §IX (quantum SU(2))
 - [wenzl1988] https://doi.org/10.1007/BF01404457
 -/
@@ -69,32 +83,23 @@ universe w
     Wenzl-generic at every rank (for semisimplicity of `H_n(q)` via Jimbo).
 
     `hgeneric` is `∀ n, WenzlGeneric q n` written out — that definition
-    (`QOU.Information.WenzlGeneric`, `∀ k, 2 ≤ k → k ≤ n → q ^ k ≠ 1`) is
-    already stated over a generic monoid, so it applies to `R` unchanged.  It
-    is spelled inline rather than imported: `PNeqNpEquivalence` is a heavy
-    Information-chapter module and this is a content-block sibling, so pulling
-    it in for one `Prop` would bloat the import cone.  Restating it as a
-    *definition* here was the other option and is worse — a second
-    `WenzlGeneric` is exactly the symbol collision the notation register warns
-    about.  Quantified over all `k` since `∀ n` makes the rank bound vacuous.
+    (`PNeqNpEquivalence.WenzlGeneric`, `∀ k, 2 ≤ k → k ≤ n → q ^ k ≠ 1`) is
+    already stated over a generic monoid, so it applies to `R` unchanged.
 
-    Witnessed by Rep(SU_q(2)) with Haar integration, vanishing Chern classes on
-    the adjoint, and the quantum determinant volume constraint. -/
+    Proved sorry-free in `QOU.QFaithfulWitness.nonempty_qFaithfulQOU`
+    (`QOU/Core/QFaithfulObservableUniverseWitness.lean`); `#print axioms`
+    reports only `[propext, Classical.choice, Quot.sound]`. -/
 
 -- Ref: [kassel1995] Quantum Groups (Springer GTM 155), §IX (quantum SU(2))
+-- Ref: [joyal1993] Joyal & Street, Braided tensor categories, Adv. Math. 102 (1993), Theorem 3.3
 -- Ref: [wenzl1988] https://doi.org/10.1007/BF01404457
--- Stated, not proved (bean qou-6qbv): until 2026-11-20 this was discharged by
--- projecting a context-class field `exists_instance : Nonempty …`, i.e. the
--- conclusion was assumed. The honest state is a cited sorry; the obstruction
--- `QOU.WitnessObstruction.qou_needs_nongenerating_unit` prunes where a witness
--- can live (not in a module category) and does not discharge it.
 theorem QuantumObservableUniverse.exists_instance
     (R : Type w) [CommRing R] (q qinv : R)
     (hq : q * qinv = 1)
     (hcasimir : IsUnit (q - qinv))
     (hsix : IsUnit (6 : R))
     (hgeneric : ∀ k : ℕ, 2 ≤ k → q ^ k ≠ 1) :
-    Nonempty (QuantumObservableUniverse.{w + 1, w, w} R) := by
-  sorry
+    Nonempty (QuantumObservableUniverse.{w + 1, w, w} R) :=
+  QOU.QFaithfulWitness.nonempty_qFaithfulQOU R q qinv hq hcasimir hsix hgeneric
 
 end QOU

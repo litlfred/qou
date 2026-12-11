@@ -1,7 +1,7 @@
 import { definition } from "../../schema/builders";
 
 /**
- * The flavour fundamental W as an axiom datum.
+ * The rank-three (colour) fundamental W as an axiom datum.
  *
  * Owner ruling 2026-11-27 (bean qou-j3w6, option A; supersedes owner
  * decision 4d of 2026-10-10): keep condition (iii) of
@@ -14,13 +14,26 @@ import { definition } from "../../schema/builders";
 export default definition({
   label: "def:flavoured-quantum-observable-universe",
   title: "Flavoured quantum observable universe",
-  defines: ["flavoured-quantum-observable-universe", "flavour-fundamental"],
+  defines: ["flavoured-quantum-observable-universe", "colour-fundamental"],
   uses: ["def:quantum-observable-universe", "prop:schur-weyl-eightfold"],
+  cites: ["greenberg1964"],
   lean: {
     ref: "qou:QOU.FlavouredQuantumObservableUniverse",
   },
   tags: ["eightfold", "flavour", "axiom-datum", "volume-form"],
   authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "Provenance relocated from the block prose by the voice-leak drain (qou-d4kh, 2026-12-07); see docs/coordination/owner-rulings.md for each ruling: Since the 2026-12-05 owner ruling > $W$ is read; (owner ruling 2026-12-05: keep shared, do not split)" },
+    {
+      kind: "refined-framing",
+      date: "2026-12-05",
+      body:
+        "Owner ruling 2026-12-05 (card option B): W is the colour fundamental; " +
+        "flavour is derived from the strand labels (u, d = weights of V; s = the " +
+        "generation-two down strand) and flavour SU(3) is approximate. The defined " +
+        "term is now 'colour fundamental' (owner card 2026-12-05, option C: reader-facing term only); " +
+        "the Lean identifiers (flavourObj, ...) keep their names until the eightfold results are re-based on the derived triple. " +
+        "Record: docs/audits/2026-12-05-colour-vs-flavour-w.md.",
+    },
     {
       kind: "status",
       date: "2026-11-27",

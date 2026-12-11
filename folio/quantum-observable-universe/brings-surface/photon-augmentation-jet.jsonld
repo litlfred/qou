@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/prop-photon-augmentation-jet",
@@ -28,7 +27,7 @@
     "jet",
     "tangent-space"
   ],
-  "leanRef": "qou:QOU.StandardModel.PhotonJet.hecke_sub_mul_self",
+  "leanRef": "qou:QOU.PhotonJet.hecke_sub_mul_self",
   "text": "photon-augmentation-jet.md",
   "provenance": "authored"
 }

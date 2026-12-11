@@ -1,7 +1,7 @@
 import { table } from "../../schema/builders";
 export default table({
   label: "tbl:q-beta-categorical-precision-ladder-table1-data",
-  title: "Data table 1 from prop:q-beta-categorical-precision-ladder",
-  uses: ["prop:q-beta-categorical-precision-ladder"],
+  title: "Categorical sources and empirical comparisons of the $\\mathfrak{Q}_\\beta$ ladder coefficients $c_1, \\dots, c_5$",
+  uses: ["rem:q-beta-categorical-precision-ladder"],
   tags: ["extracted-table"],
 });

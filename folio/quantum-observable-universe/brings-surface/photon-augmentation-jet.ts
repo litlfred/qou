@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:photon-augmentation-jet",
   title: "The augmentation jet of $H_n(q)$ vanishes, and a photon is not augmentation-normalised",
-  lean: { ref: "qou:QOU.StandardModel.PhotonJet.hecke_sub_mul_self" },
+  lean: { ref: "qou:QOU.PhotonJet.hecke_sub_mul_self" },
   uses: ["def:photon"],
   cites: ["iwahori1964", "kassel2008"],
   tags: ["photon", "hecke-algebra", "augmentation", "jet", "tangent-space"],

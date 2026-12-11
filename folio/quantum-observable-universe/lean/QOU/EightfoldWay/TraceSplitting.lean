@@ -11,10 +11,10 @@ variable {U W : C}
 
 /-- The candidate singlet projector `d⁻¹ • (e ≫ c)` on `W`, where `c : U ⟶ W` plays the
 coevaluation and `e : W ⟶ U` the evaluation. -/
-noncomputable def proj (c : U ⟶ W) (e : W ⟶ U) (d : k) : W ⟶ W := d⁻¹ • (e ≫ c)
+def proj (c : U ⟶ W) (e : W ⟶ U) (d : k) : W ⟶ W := d⁻¹ • (e ≫ c)
 
 /-- The complementary (octet) projector `𝟙 − proj`. -/
-noncomputable def coproj (c : U ⟶ W) (e : W ⟶ U) (d : k) : W ⟶ W := 𝟙 W - proj c e d
+def coproj (c : U ⟶ W) (e : W ⟶ U) (d : k) : W ⟶ W := 𝟙 W - proj c e d
 
 variable (c : U ⟶ W) (e : W ⟶ U) (d : k)
 

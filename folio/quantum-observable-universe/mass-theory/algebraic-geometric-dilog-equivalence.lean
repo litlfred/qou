@@ -42,7 +42,7 @@ its negation.  (The inconsistency was latent only because
 
 And the corpus does not merely have the *mechanism*; it has the
 **concrete function and an unconditional vanishing theorem**.
-`QOU.Archimedean.BlochWigner_lob : ℂ → ℝ` is a real definition
+`BlochWignerLobachevsky.BlochWigner_lob : ℂ → ℝ` is a real definition
 (Milnor's `Λ(α)+Λ(β)+Λ(γ)`, not an `opaque`), and
 `QOU.Knot.FlatTet.BlochWigner_lob_ofReal` proves
 `BlochWigner_lob (x : ℂ) = 0` for **every** real `x`, with no
@@ -98,14 +98,14 @@ noncomputable def partialProductLocal (q x : ℝ) (n : ℕ) : ℝ :=
 -- Ref: [leitner2026] rem:kashaev-volume-density
 -- Ref: [zagier1986] https://doi.org/10.1007/BF01388528 (Bloch-Wigner D)
 noncomputable def BlochWignerD (z : ℍ) : ℝ :=
-  QOU.Archimedean.BlochWigner_lob (z : ℂ)
+  BlochWignerLobachevsky.BlochWigner_lob (z : ℂ)
 
 /-- **The discharge is definitional.**  `BlochWignerD` unfolds to the
     corpus's concrete Bloch-Wigner on the underlying complex point;
     nothing about the conjecture is hidden behind an `opaque` any
     more. -/
 theorem blochWignerD_eq (z : ℍ) :
-    BlochWignerD z = QOU.Archimedean.BlochWigner_lob (z : ℂ) := rfl
+    BlochWignerD z = BlochWignerLobachevsky.BlochWigner_lob (z : ℂ) := rfl
 
 /-! ## Why the shape may not be real (the retyping, justified)
 
@@ -201,7 +201,7 @@ class AlgebraicGeometricEquivalence (q x : ℝ) where
       volume). -/
   volume : ℝ
   /-- Hypothesis (i): the volume-conjecture saddle asymptotic. -/
-  -- Ref: [murakami-murakami2001] volume conjecture; Ohtsuki asymptotic for 4₁
+  -- Ref: [murakami-murakami2001] Conjecture 5.1; [ohtsuki2016], [andersen-hansen2006] asymptotic expansion for 4₁
   vc_asymptotic :
     ∀ ε > (0 : ℝ),
       ∃ N : ℕ, ∀ m, N ≤ m →
@@ -293,7 +293,7 @@ conditional** wiring of the bar-EVEN mass part (`Re 𝔙 = Vol`); the bar-ODD
     (the pole-cusp matched cusp volume), then the §2 Bloch–Wigner asymptotic
     holds. The content is the two hypotheses; the composition is a limit-point
     substitution. -/
--- Ref: [murakami-murakami2001] volume conjecture; Ohtsuki asymptotic expansion for 4₁
+-- Ref: [murakami-murakami2001] Conjecture 5.1; [ohtsuki2016], [andersen-hansen2006] asymptotic expansion for 4₁
 theorem asymptotic_volume_of_vc (q x V : ℝ) (z : ℍ)
     (h_vc_asymptotic : ∀ ε > (0 : ℝ), ∃ N : ℕ, ∀ m, N ≤ m →
       ‖(1 - q) * Real.log (partialProductLocal q x m) - V‖ < ε)

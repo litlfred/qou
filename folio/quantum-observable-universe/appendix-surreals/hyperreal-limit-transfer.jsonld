@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/thm-hyperreal-limit-transfer",
@@ -25,7 +24,8 @@
     "nonstandard-analysis",
     "limit-transfer"
   ],
-  "leanRef": "qou:QOU.Observations.AppendixSurreals.HyperrealTransfer.st_ofSeq_of_tendstoReal",
+  "leanRef": "qou:QOU.AppendixSurreals.HyperrealTransfer.hyperreal_limit_transfer",
   "text": "hyperreal-limit-transfer.md",
+  "leanSource": "hyperreal-limit-transfer.lean",
   "provenance": "authored"
 }

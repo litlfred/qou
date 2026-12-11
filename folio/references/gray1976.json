@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "gray1976",
+  "type": "article-journal",
+  "title": "The structure of nearly Kähler manifolds",
+  "author": [
+    {
+      "family": "Gray",
+      "given": "Alfred"
+    }
+  ],
+  "container-title": "Mathematische Annalen",
+  "volume": "223",
+  "issue": "3",
+  "page": "233-248",
+  "issued": {
+    "date-parts": [
+      [
+        1976
+      ]
+    ]
+  },
+  "DOI": "10.1007/BF01360955",
+  "URL": "https://doi.org/10.1007/BF01360955",
+  "note": "Crossref-verified (DOI 10.1007/BF01360955). Proves the de Rham splitting and 6-dimensional Einstein/3-symmetric structure theorems for strict nearly Kahler manifolds."
+}

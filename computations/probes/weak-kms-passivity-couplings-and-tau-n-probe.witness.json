@@ -1,0 +1,219 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-07T21:37:48.364631+00:00",
+  "commitSha": "1dd44b8c47f980c6df04f51e3c06ad5053c60dd2",
+  "assertions": [
+    {
+      "name": "qTwoUnit_sq_sub_one_eq_qThreeUnit",
+      "computed": "3.0437062085325219894020193356773883097682139607135",
+      "expected": "3.0437062085325219894020193356773883097682139607135",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "WeakDecayKMSPassivityAndCouplings.qTwoUnit_sq_sub_one"
+    },
+    {
+      "name": "four_qThree_sub_three_qTwo_sq_eq_h_sq",
+      "computed": "0.043706208532521989402019335677388309768213960713506",
+      "expected": "0.043706208532521989402019335677388309768213960713506",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "WeakDecayKMSPassivityAndCouplings.four_qThreeUnit_sub_three_qTwoUnit_sq"
+    },
+    {
+      "name": "gAZero_two_forms_agree",
+      "computed": "1.2545035220866090026562989193670602297169593314582",
+      "expected": "1.2545035220866090026562989193670602297169593314582",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "WeakDecayKMSPassivityAndCouplings.gAZero_eq_five_thirds_qThree_div_qTwo_sq"
+    },
+    {
+      "name": "cabibboCayleyDen_eq_five_h_sq_add_four",
+      "computed": "4.2185310426626099470100966783869415488410698035675",
+      "expected": "4.2185310426626099470100966783869415488410698035675",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "WeakDecayKMSPassivityAndCouplings.cabibboCayleyDen_eq_five_hSkein_sq_add_four"
+    },
+    {
+      "name": "cabibbo_cayley_unitarity_sum_eq_one",
+      "computed": "1.0",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "WeakDecayKMSPassivityAndCouplings.cabibbo_cayley_unitarity"
+    },
+    {
+      "name": "cabibbo_pade_inverse_identity",
+      "computed": "1.0",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "WeakDecayKMSPassivityAndCouplings.cabibbo_cayley_unitarity"
+    },
+    {
+      "name": "kms_ground_state_work_extraction_nonnegative",
+      "computed": "1.0",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "WeakDecayKMSPassivityAndCouplings.isPassive_groundState"
+    },
+    {
+      "name": "proton_ground_state_decay_width_exact_zero",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "WeakDecayKMSPassivityAndCouplings.proton_groundState_exact_stability"
+    },
+    {
+      "name": "ew_fixed_point_cubic_residual_zero",
+      "computed": "-9.3633527093843966543116988277173531398300466775884e-97",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "ElectroweakBringSchwingerBridge.ewFixedPoint_iff_cubicP"
+    },
+    {
+      "name": "fermi_rate_prefactor_matches_lean_alpha_v_form",
+      "computed": "0.00063686849674253608290346028444906022785875797499247",
+      "expected": "0.00063686849674253608290346028444906022785875797499247",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "WeakDecayKMSPassivityAndCouplings.neutron_lifetime_weak_bridge_derived"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 735,
+  "computation": "weak-kms-passivity-couplings-and-tau-n-probe",
+  "scriptFile": "weak_kms_passivity_couplings_and_tau_n_probe.py",
+  "scriptHash": "c1f3a659b2c2",
+  "scriptCommitSha": "23789e92db428dacf2968aed88e2dd190c3b919c",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "40f22203f532b1f1"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/weak_kms_passivity_couplings_and_tau_n_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/weak_kms_passivity_couplings_and_tau_n_probe.py"
+  },
+  "description": "85-dps zero-fit verification of QOU/StandardModel/WeakDecayKMSPassivityAndCouplings.lean: reflection-depleted axial charge g_A^(0)(q_0) = (5/3)([3]_{q_0}/[2]_{q_0}^2), unitary Cayley Cabibbo |V_ud(q_0)| = (1 + 4 P_q^coll)^(-1/2) with exact |V_ud|^2 + |V_us|^2 = 1, Pusz-Woronowicz KMS ground-state passivity (Gamma_p = 0 exact), Bring-Schwinger + Behrens-Buhring free-neutron lifetime tau_n in unit-consistent MeV*s, and T(3,5) (P_q^coll)^10 audit.",
+  "parameters": {
+    "compute_dps": 85,
+    "output_dps": 50,
+    "q0_anchor": "proton",
+    "zero_fitting": true
+  },
+  "data": {
+    "substrate_and_units": {
+      "q0_proton": "1.1099785827513808075916690956107688798744991218736",
+      "q2_balanced": "2.0108968667071222997524919780918628158892407484841",
+      "q3_balanced": "3.0437062085325219894020193356773883097682139607135",
+      "h_A_skein": "0.20906029879563931543084621312967494385975749526302",
+      "hbar_q": "0.099081716044258507839177117518906063985258373389446",
+      "hbar_MeV_s": "6.5821195695090656980735121824419313352863834738737e-22",
+      "m_e_MeV": "0.51099895069",
+      "m_e_unc_MeV": "1.6e-10",
+      "m_p_derived_MeV": "938.27208942732424736394",
+      "m_p_codata_MeV": "938.27208943",
+      "m_p_codata_unc_MeV": "2.9e-7",
+      "m_n_codata_MeV": "939.56542194",
+      "m_n_codata_unc_MeV": "4.8e-7"
+    },
+    "axial_and_cabibbo_couplings": {
+      "g_A_classical_fraction": "5/3",
+      "g_A_zero_pred": "1.2545035220866090026562989193670602297169593314582",
+      "g_A_pdg2024": "1.2754",
+      "g_A_pdg2024_unc": "0.0013",
+      "g_A_rel_err": "-0.016384254283668650889",
+      "g_A_rel_pct": "-1.63842542837",
+      "g_A_z_pull": "-16.0742137795",
+      "g_A_flag2024": "1.263",
+      "g_A_flag2024_unc": "0.01",
+      "g_A_flag2024_rel_err": "-0.0067272192505075196704",
+      "g_A_flag2024_z_pull": "-0.849647791339",
+      "g_A_comparison_scheme": "QCD-only (FLAG 2024 Nf=2+1+1); PDG lambda includes delta_RC^lambda; scheme assignment is a Reading",
+      "P_q_coll": "0.010808453007861606375117406480944551320702395499619",
+      "V_ud_sq_pred": "0.95855788843034238308754870253083395496073479316127",
+      "V_us_sq_pred": "0.041442111569657616912451297469166045039265206838726",
+      "V_ud_pred": "0.97905969605042081064534314380800555723559004033429",
+      "V_us_pred": "0.2035733567283735116640787829211405597805947788396",
+      "V_ud_pdg2024": "0.97373",
+      "V_ud_pdg2024_unc": "0.00031",
+      "V_ud_rel_err": "0.0054734844879184277421",
+      "V_ud_rel_pct": "0.547348448792",
+      "V_ud_z_pull": "17.1925679046",
+      "V_us_pdg2024": "0.22431",
+      "V_us_pdg2024_unc": "0.00085",
+      "V_us_rel_err": "-0.092446361159228248121",
+      "V_us_z_pull": "-24.3960509078",
+      "unitarity_sum_V_ud_sq_plus_V_us_sq": "1.0"
+    },
+    "kms_passivity_and_proton_stability": {
+      "baryon_B1_ground_state_MeV": "938.27208942732424736394",
+      "baryon_B1_first_excited_MeV": "939.5481788631634971547335",
+      "sample_doubly_stochastic_work_MeV": "0.01364507059676309175965385",
+      "Gamma_p_pred_MeV": "0",
+      "Gamma_p_exp_upper_bound_MeV": "5.79374397002893624e-59",
+      "tau_p_exp_lower_bound_yr": "3.6e29"
+    },
+    "neutron_lifetime_and_electroweak_bridge": {
+      "N_v_pred": "262.41816881923108883916431207783126215819974999427",
+      "v_weak_GeV": "246.2196435617122635841686",
+      "G_F_pred_GeV_m2": "0.00001166378768522126055601553",
+      "G_F_exp_GeV_m2": "1.1663787e-5",
+      "G_F_exp_unc_GeV_m2": "6.0e-12",
+      "G_F_rel_ppb": "58.74775152838572",
+      "W0_cal3_proxy": "2.530988582762484889438394",
+      "f0_bare_phase_space": "1.6360991820482809078412736874370949201629916182883",
+      "fC_behrens_buhring": "1.6887",
+      "fC_point_dirac_bare_alpha": "1.6925567122576894946551614977999899011284552835238",
+      "tau_n_bare_s": "959.71129434212480950552871247004115363705344636543",
+      "tau_n_bare_rel_err": "0.092567502666353380585",
+      "tau_n_bare_rel_pct": "9.25675026664",
+      "tau_n_bare_z_pull": "162.622588684",
+      "tau_n_behrens_buhring_s": "929.81753045280236959214956151246709789269642075733",
+      "tau_n_behrens_buhring_rel_err": "0.058535439950822369754",
+      "tau_n_behrens_buhring_rel_pct": "5.85354399508",
+      "tau_n_behrens_buhring_z_pull": "102.835060906",
+      "tau_n_point_dirac_s": "927.6988193684756848342524062763153077154260613238",
+      "rad_corr_input": "1.03993963234",
+      "tau_n_bare_with_rad_corr_s": "922.85288924189671344623187694641328514660640360669",
+      "tau_n_behrens_buhring_with_rad_corr_s": "894.10721693584413353136113203906081444486745346587",
+      "tau_n_point_dirac_rel_pct": "5.61234282428",
+      "tau_n_9strand_bare_s": "964.25690456260831925753630574431306124976785833395",
+      "tau_n_9strand_behrens_buhring_s": "934.22155080197236789728733750289354999969989784244",
+      "tau_n_pdg2024_s": "878.4",
+      "tau_n_pdg2024_unc_s": "0.5"
+    },
+    "t35_ten_crossing_audit": {
+      "P_q_coll_pow_10": "2.175882238305602422641085e-20",
+      "P_q_coll_pow_5": "1.475087196848241382850961e-10",
+      "P_half_angle_pow_10": "2.190793458604450057979774e-26",
+      "G_F_mp2_sq_eq_inv_2_Nv4": "1.054373305265474076918995e-10",
+      "G_F_me2_sq": "9.275968060639803633613489e-24",
+      "ratio_P_coll_10_to_GF_mp2_sq": "2.06367348968281268e-10",
+      "ratio_P_coll_5_to_GF_mp2_sq": "1.39901796591562832",
+      "ratio_P_half_10_to_GF_me2_sq": "0.00236179495690646175"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

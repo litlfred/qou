@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ohtsuki1996",
+  "type": "article-journal",
+  "title": "Finite type invariants of integral homology 3-spheres",
+  "author": [
+    {
+      "family": "Ohtsuki",
+      "given": "Tomotada"
+    }
+  ],
+  "container-title": "Journal of Knot Theory and Its Ramifications",
+  "volume": "5",
+  "issue": "1",
+  "page": "101-115",
+  "issued": {
+    "date-parts": [
+      [
+        1996
+      ]
+    ]
+  },
+  "DOI": "10.1142/S0218216596000084",
+  "URL": "https://doi.org/10.1142/S0218216596000084",
+  "note": "Introduces the Ohtsuki finite-type filtration on Z-homology 3-spheres (building on Ohtsuki, Math. Proc. Cambridge Philos. Soc. 117(1), 83-112, 1995, DOI 10.1017/S0305004100072935)."
+}

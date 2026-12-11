@@ -1,0 +1,42 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "voice-branch-jargon": [
+      {
+        "field_hash": {
+          "md": "1512c526a16e",
+          "ts": "6c5e9abec77f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vbjg-bni2-tranche3-2026-11-28",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-28T22:55:41.708Z",
+        "reviewed_sha": "cce1e95fb1c82fd7b53a90bfc879ec6e6360818d",
+        "notes": "Remediated branch/formalisation commentary, raw labels, and mechanical titles into direct third-person Milnor prose (qou-bni2, qou-vbjg Tranche 3)."
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "1512c526a16e",
+          "ts": "6c5e9abec77f",
+          "lean": "f78808731da3",
+          "lean_statement": "5d38e9d15348"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:36:26.572Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "notes": "Exposition: ok. Slot and dual assignments in the .md match defs slot (:61) and dual (:68) exactly (dual = uLbar, dLbar, uR, dR). Item 1 = slot_dual_injective (:72) and slot_alone_insufficient (:77). Item 2 = dual_eq_helicity (:83) 'dual x = !(chirality x == isParticle x)'. Item 3 = slotCharge_values (:100) colour 1/3, colIso3 2/3, colIso4 -1/3, colCol -2/3 (the .md order), derived from charges_at_one_sixth, charge_from_slot (:108) against smCharge, charge_colour_independent (:114) for every colour strand i < 3. GG assignment stated as input in both. No sorry. Proof is short ('case check over the eight states'"
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:36:26.572Z"
+}

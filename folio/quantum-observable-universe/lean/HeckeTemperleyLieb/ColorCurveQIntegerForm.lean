@@ -74,16 +74,16 @@ spectral curve is a **q-integer curve** — the structural handle for lifting th
 q-shift to `Σ`. -/
 theorem colorSpectralCubic_qInt_form {K : Type*} [Field K] (z X : K) :
     colorSpectralCubic z X
-      = QOU.MathlibExt.qInt z 1 * X ^ 3 + QOU.MathlibExt.qInt z 2 * X ^ 2
-        + QOU.MathlibExt.qInt z 3 * X + QOU.MathlibExt.qInt z 4 := by
-  simpa [QOU.MathlibExt.qInt] using colorSpectralCubic_geomSum_form z X
+      = QOU.MathlibExt.qIntGeo z 1 * X ^ 3 + QOU.MathlibExt.qIntGeo z 2 * X ^ 2
+        + QOU.MathlibExt.qIntGeo z 3 * X + QOU.MathlibExt.qIntGeo z 4 := by
+  simpa [QOU.MathlibExt.qIntGeo] using colorSpectralCubic_geomSum_form z X
 
 /-- **Coefficient q-integer ladder.** Consecutive coefficients differ by a pure power
 of `z`: `[k+1]_z = [k]_z + z^k` (`qInt_succ`). So the four coefficients
 `[1]_z, [2]_z, [3]_z, [4]_z` form a q-integer ladder — the functional-equation
 structure through which the base q-shift `z ↦ q·z` acts on `Σ`. -/
 theorem colorSpectralCubic_coeff_ladder {K : Type*} [Field K] (z : K) (k : ℕ) :
-    QOU.MathlibExt.qInt z (k + 1) = QOU.MathlibExt.qInt z k + z ^ k :=
+    QOU.MathlibExt.qIntGeo z (k + 1) = QOU.MathlibExt.qIntGeo z k + z ^ k :=
   qInt_succ z k
 
 end QOU.Mass.ColorCurveQIntegerForm

@@ -1,0 +1,34 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "van-der-hoeven2006",
+  "library": {
+    "docId": "van-der-hoeven2006",
+    "dir": "library/van-der-hoeven2006",
+    "pdf": "library/van-der-hoeven2006/van-der-hoeven2006.pdf",
+    "stage": "candidates",
+    "pages": 267,
+    "sections": 53
+  },
+  "type": "book",
+  "title": "Transseries and Real Differential Algebra",
+  "author": [
+    {
+      "family": "van der Hoeven",
+      "given": "Joris"
+    }
+  ],
+  "collection-title": "Lecture Notes in Mathematics",
+  "collection-number": "1888",
+  "publisher": "Springer",
+  "publisher-place": "Berlin, Heidelberg",
+  "issued": {
+    "date-parts": [
+      [
+        2006
+      ]
+    ]
+  },
+  "DOI": "10.1007/b104837",
+  "URL": "https://www.texmacs.org/joris/ln/ln.pdf",
+  "note": "PDF library/van-der-hoeven2006/ — Author-hosted monograph (Lecture Notes in Mathematics 1888) developing grid-based transseries and real differential algebra (bean qou-oatr)."
+}

@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/prop-wedderburn-weight-canonical",
@@ -17,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-wedderburn-as-noncomm-fourier",
     "papers/quantum-observable-universe/blocks/prop-plancherel-weight-boundedness"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-wedderburn-weight-canonical"
   ],
   "cites": [
     "references/jones1985",
@@ -34,7 +36,7 @@
     "self-conjugate",
     "consolidation"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.WedderburnWeightCanonical",
+  "leanRef": "qou:QOU.MassTheory.Backing.WedderburnWeightCanonical.wedderburn_weight_canonical",
   "text": "wedderburn-weight-canonical.md",
   "leanSource": "wedderburn-weight-canonical.lean",
   "provenance": "authored"

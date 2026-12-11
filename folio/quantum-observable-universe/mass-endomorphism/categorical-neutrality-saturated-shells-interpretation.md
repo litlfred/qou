@@ -12,7 +12,7 @@ The conjecture reformulates this homologically. Instead of verifying $\Phi_n$ wi
 
 ## Global topological neutrality
 
-The refactor identifies $\Phi_n$ as the global section of the mass functor over $\mathbf{C}$ ([rem:phi-n-global-section](#rem:phi-n-global-section)). A non-trivial full-twist action propagates unbounded ribbon flux through the brane tower. Finite observable mass demands global topological neutrality at saturation.
+Globally, $\Phi_n$ is identified as the global section of the mass functor over $\mathbf{C}$ ([$\Phi_n$ as global section of the mass functor](#rem:phi-n-global-section)). A non-trivial full-twist action propagates unbounded ribbon flux through the brane tower. Finite observable mass demands global topological neutrality at saturation.
 
 ## Operator-level support
 
@@ -24,7 +24,7 @@ $$
 \sum_{\lambda = \lambda'} w_\lambda \cdot \chi^\lambda(\beta_{\mathrm{atom}}).
 $$
 
-The character sum vanishes identically at certain atomic-braid cycle types. The binding-energy enhancement at magic shells derives from the non-vanishing of $\Phi_n$ on the self-conjugate isotypical operator blocks. Empirically, the GS-filtration Term 6 plus a magic-pair operator correction captures the magic-shell signal, correlating at $+0.74$ to the AME residual.
+The character sum vanishes identically at certain atomic-braid cycle types. The binding-energy enhancement at magic shells derives from the non-vanishing of $\Phi_n$ on the self-conjugate isotypical operator blocks. Empirically, the GS-filtration Term 6 plus a magic-pair operator correction captures the magic-shell signal, correlating at $+0.74$ to the AME \cite{ame2020} residual.
 
 ## Discussion
 

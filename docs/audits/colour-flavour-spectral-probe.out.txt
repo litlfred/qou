@@ -1,0 +1,41 @@
+PASS q=2: Hecke (s-q)(s+1/q)=0
+PASS q=2: braid s1 s2 s1 = s2 s1 s2
+PASS q=2: JM elements commute
+  joint JM eigenspaces on W^⊗3 at q=2, split by colour weight (n_1,n_2,n_3):
+    (3)   contents 0,1,2 : dim 10; weight multiplicities {(0, 0, 3): 1, (0, 1, 2): 1, (0, 2, 1): 1, (0, 3, 0): 1, (1, 0, 2): 1, (1, 1, 1): 1, (1, 2, 0): 1, (2, 0, 1): 1, (2, 1, 0): 1, (3, 0, 0): 1}
+PASS (3): dim 10 (Sym^3 W)
+    (2,1) contents 0,1,-1: dim 8; weight multiplicities {(0, 1, 2): 1, (0, 2, 1): 1, (1, 0, 2): 1, (1, 1, 1): 2, (1, 2, 0): 1, (2, 0, 1): 1, (2, 1, 0): 1}
+PASS (2,1) tableau: dim 8
+    (2,1) contents 0,-1,1: dim 8; weight multiplicities {(0, 1, 2): 1, (0, 2, 1): 1, (1, 0, 2): 1, (1, 1, 1): 2, (1, 2, 0): 1, (2, 0, 1): 1, (2, 1, 0): 1}
+PASS (2,1) tableau: dim 8
+    (1^3) contents 0,-1,-2: dim 1; weight multiplicities {(1, 1, 1): 1}
+PASS (1^3): one state, weight (1,1,1)
+PASS joint eigenspaces exhaust W^⊗3 (27)
+PASS q=2: dim ker(s+1/q) common = 1 (colour singlet Λ^3 W, sign character -1/q)
+PASS q=2: dim ker(s-q) common = 10 (Sym^3 W)
+PASS q=3/2: Hecke (s-q)(s+1/q)=0
+PASS q=3/2: braid s1 s2 s1 = s2 s1 s2
+PASS q=3/2: JM elements commute
+  joint JM eigenspaces on W^⊗3 at q=3/2, split by colour weight (n_1,n_2,n_3):
+    (3)   contents 0,1,2 : dim 10; weight multiplicities {(0, 0, 3): 1, (0, 1, 2): 1, (0, 2, 1): 1, (0, 3, 0): 1, (1, 0, 2): 1, (1, 1, 1): 1, (1, 2, 0): 1, (2, 0, 1): 1, (2, 1, 0): 1, (3, 0, 0): 1}
+PASS (3): dim 10 (Sym^3 W)
+    (2,1) contents 0,1,-1: dim 8; weight multiplicities {(0, 1, 2): 1, (0, 2, 1): 1, (1, 0, 2): 1, (1, 1, 1): 2, (1, 2, 0): 1, (2, 0, 1): 1, (2, 1, 0): 1}
+PASS (2,1) tableau: dim 8
+    (2,1) contents 0,-1,1: dim 8; weight multiplicities {(0, 1, 2): 1, (0, 2, 1): 1, (1, 0, 2): 1, (1, 1, 1): 2, (1, 2, 0): 1, (2, 0, 1): 1, (2, 1, 0): 1}
+PASS (2,1) tableau: dim 8
+    (1^3) contents 0,-1,-2: dim 1; weight multiplicities {(1, 1, 1): 1}
+PASS (1^3): one state, weight (1,1,1)
+PASS joint eigenspaces exhaust W^⊗3 (27)
+PASS q=3/2: dim ker(s+1/q) common = 1 (colour singlet Λ^3 W, sign character -1/q)
+PASS q=3/2: dim ker(s-q) common = 10 (Sym^3 W)
+PASS Cartan K_c commute with sigma_1 (weights live on the commutant side)
+product label: eigenvalues of one sigma on a quark pair are {a,-1/a}×{b,-1/b}
+  a=2,b=3 (different parameters): [6, -2/3, -3/2, 1/6]  distinct=True
+  a=b=2 (same parameter): [4, -1, -1, 1/4]  distinct=False
+PASS a≠±b: four (colour,weak) pair channels are separated by sigma alone
+PASS a=b: the two mixed channels (S,A),(A,S) coincide at eigenvalue -1
+annular relation residuals: ['-Q2*(Q1 - Q2)*(q - 1)*(q + 1)/q', '-Q3*(Q1 - Q3)*(q - 1)*(q + 1)/q', '-Q3*(Q2 - Q3)*(q - 1)*(q + 1)/q', '0', 'Q2*(Q1 - Q2)*(q - 1)*(q + 1)/q', 'Q3*(Q1 - Q3)*(q - 1)*(q + 1)/q', 'Q3*(Q2 - Q3)*(q - 1)*(q + 1)/q']
+solutions: [{Q1: Q2, Q3: 0}, {Q1: Q3, Q2: Q3}, {Q2: 0, Q3: 0}]
+PASS every invertible diagonal solution has Q1=Q2=Q3 (scalar): annular X cannot split colours on W
+PASS non-invertible solutions exist only with zero eigenvalues (projector-type, not group elements)
+ALL PASS

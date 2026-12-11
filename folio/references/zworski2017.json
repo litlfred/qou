@@ -1,0 +1,35 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "zworski2017",
+  "library": {
+    "docId": "arxiv-1609.03550v3",
+    "dir": "library/arxiv-1609.03550v3",
+    "pdf": "library/arxiv-1609.03550v3/1609.03550v3.pdf",
+    "stage": "candidates",
+    "pages": 91,
+    "sections": 25,
+    "arxiv": "1609.03550v3"
+  },
+  "type": "article-journal",
+  "title": "Mathematical study of scattering resonances",
+  "author": [
+    {
+      "family": "Zworski",
+      "given": "Maciej"
+    }
+  ],
+  "container-title": "Bulletin of Mathematical Sciences",
+  "volume": "7",
+  "issue": "1",
+  "page": "1-85",
+  "issued": {
+    "date-parts": [
+      [
+        2017
+      ]
+    ]
+  },
+  "DOI": "10.1007/s13373-017-0099-4",
+  "URL": "https://arxiv.org/abs/1609.03550",
+  "note": "Bull. Math. Sci. 7 (2017), no. 1, 1-85; arXiv:1609.03550v3 held at library/arxiv-1609.03550v3/1609.03550v3.pdf (bean qou-oars). Verified via Crossref and arXiv API (2026-11-28)."
+}

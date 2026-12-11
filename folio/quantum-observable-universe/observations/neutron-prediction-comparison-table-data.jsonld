@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/tbl-neutron-prediction-comparison-table-data",
@@ -13,9 +12,9 @@
   ],
   "label": "tbl:neutron-prediction-comparison-table-data",
   "kind": "table",
-  "title": "Data table from prop:neutron-prediction-comparison",
+  "title": "Distribution of neutron-number discrepancies $|\\Delta n|$ along the valley of stability ($Z \\le 103$)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-neutron-prediction-comparison"
+    "papers/quantum-observable-universe/blocks/rem-neutron-prediction-comparison"
   ],
   "tags": [
     "extracted-table"

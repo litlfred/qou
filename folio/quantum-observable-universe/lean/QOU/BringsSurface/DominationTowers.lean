@@ -61,7 +61,7 @@ Newton polygon, valued in a *lattice*-ordered group (`ℤⁿ`/`ℚⁿ`), where a
 order appears only after choosing a supporting functional. In that setting an
 archimedean inequality becomes a **face-membership / LP-feasibility test**
 against the polyhedron. The corpus already scaffolds the one-dimensional shadow
-of this in `QOU.Mathlib.QGevreyOrder` (slopes, `-- Ref: [ramis-sauloy-zhang2013]
+of this in `QGevreyOrder` (slopes, `-- Ref: [ramis-sauloy-zhang2013]
 q-difference Newton-polygon slopes / q-Gevrey`), whose own docstring lists the
 Newton-polygon convolution law as out of scope — and that law is exactly the
 abstract `le_val_add` axiom here. Tracked as bean `qou-filh`; not built in this

@@ -1,6 +1,8 @@
 ---
 name: one-voice-audit
 roles: [collaborator, owner]
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # One-Voice Audit
@@ -106,9 +108,17 @@ violation. Common breakages:
       "the Lean backing does not carry it", "absent from Mathlib",
       "honest conjecture class", "not a self-assuming projection");
     - *agent-discussion commentary* — "an agent found", "this session",
-      "we tried X and it failed", and the corpus narrating its own past
+      "we tried X and it failed", and **the corpus narrating its own past or
+      superseded internal prototypes / older failures of this paper**
       ("earlier drafts asserted", "an earlier formulation derived",
-      "an earlier version of this definition opened").
+      "improving on an earlier one-dimensional chain that under-predicted
+      heavy binding by 69%", "replacing an earlier two-parameter ansatz",
+      "the older muon relation", "deprecated model/wrapper/pin"; owner
+      ruling 2026-12-01, STRICT). **External literature is distinct:**
+      contrasting the live model in a remark or historical section with
+      named external theories or failures in published literature attributed
+      via `\cite{...}` (e.g. Kelvin's vortex atoms `\cite{thomson1867vortexatoms}`)
+      is scholarly exposition and passes cleanly.
 
     **Exception — open conjectures.** An open conjecture (a `conjecture`
     block, or a block interpreting one) may carry **one brief remark** —
@@ -128,6 +138,37 @@ violation. Common breakages:
     <date>". Measured 2026-10-11 on Chapters 1–2: the 13 `voice-*`
     checkers flagged 0 of 9 offending blocks; this detector flagged 9 of 9.
     See [`docs/audits/2026-10-11-paper-voice-commentary-ch1-ch2.md`](../../docs/audits/2026-10-11-paper-voice-commentary-ch1-ch2.md).
+
+13. **Negative-voice, agent-audit-update warning, subject-matter audience,
+    and empirical-reference consistency** (Bean `qou-nvqa`, 2026-11-28,
+    STRICT). Every narrative content block across all six `folio/` papers
+    must speak strictly in the **author's voice** to its **subject-matter
+    audience** (`folio/schema/subject-audiences.ts`, inherited down
+    `Paper -> Chapter -> Section -> Block`, e.g. `mathematician`,
+    `physicist`, `digital-health-technician`,
+    `scientific-visualization-user`, `software-engineer` [`code-by-design`]):
+    - `voice-no-internal-discussion` (`fail`, critical): forbids
+      agent-to-author speech (`owner ruling`, `the ruled electron/nucleon`,
+      `backup model/tower`, `structural directive`), agent-to-editor speech
+      (`earlier drafts/versions/revisions`, `demoted statement`,
+      `**Status: ...**` banners, `fails the render gate`, `topic grep`),
+      and agent-to-coder speech outside `code-by-design` blocks
+      (`float64`, `mp.dps`, `hard-coded`, `unregenerated`, `not wired`,
+      `Lean build`, `schemas/.../*.ts`, `computations/.../*.witness.json`).
+    - `voice-agent-audit-update` (`warn`, minor): warns on prose narrating
+      agent audit updates (`updated after the audit`, `reconciled against
+      the witness`, `## Witness scope`, `corpus claims have been caught`).
+    - `voice-subject-audience` (`fail`, major): enforces author voice and
+      audience-specific domain register.
+    - `empirical-reference-consistent` (`fail`, major): requires every
+      canonical empirical paper address
+      `{{ <instance>.library.<bib-slug>.empirical.<slug> }}` in narrative
+      prose to carry a matching bibliographic citation (`\cite{<bib-slug>}`
+      or `cites: ["<bib-slug>"]`).
+
+    Detector: `bun run folio/pipeline/negative-voice-audience-audit.ts --fail-on-warn`
+    (mirrors platform KG skill `negative-voice-and-audience-review` and
+    `cat-harness-tools/pipeline/qa-checkers-voice.ts`).
 
 ## When to use
 
@@ -178,6 +219,11 @@ grep -rEni \
 # required: a keyword grep found 4 weak hits where readers found 14 passages.
 bun run folio/pipeline/paper-commentary-audit.ts "$CONTENT/<chapter-dir>"
 
+# Negative-voice (agent-to-author/editor/coder), agent-audit-update warnings,
+# subject-matter audience register, and empirical-reference citation parity
+# across ALL 6 folio/ papers (Bean qou-nvqa):
+bun run folio/pipeline/negative-voice-audience-audit.ts --fail-on-warn
+
 # Section / subsection / chapter TITLE coherence (chapter-scoped —
 # runs on chapter manifests, not blocks): auto-split " : <tag>"
 # artifacts, trailing colons, over-long / compound titles. Hard
@@ -196,10 +242,10 @@ bun run content/pipeline/qa-section-title-audit.ts
 | **E. Unicode crash** | `↦`, `⁻`, `√`, `─`, `✅`, `·`, `²` | Replace with LaTeX command in math (`\mapsto`, `^{-1}`, `\sqrt{}`, `\cdot`, `^{2}`) or strip box-drawing comments. Add to preamble's `\newunicodechar` list only if widely used. |
 | **F. First-person work tone** | "we'll add", "I'll fix" | **Rewrite in passive/scholarly voice.** Often a sign the sentence shouldn't exist at all. |
 | **G. Structural-argument hedging** | "structural argument", "morally correct", "essentially the X", "heuristically", "simplification for exposition", "provides the mathematical framework", "amounts to" | **Strip** if the canonical derivation IS in the paper (most cases — paper is already too long). **Demote** to `remark` with `interprets:` if the block is asserting an unsupported analogy. **Keep** only if (i) the phrase is a category-theory term of art (e.g. `essentially surjective`) or (ii) the block has `tags: ["non-scholarly-voice-exception"]`. |
-| **H. Banner-in-prose** | `> **Status: theorem (sorry-free)...**`, `> **Caveat (over-permissive...)...**`, `> **Status (May 2026):...**`, `> **Refined-framing note (added when promoting...)...**` | **Migrate to `authorNotes` field** on the block's `.ts` manifest. Per AGENTS.md `BlockBase.authorNotes` (the schema field added 2026-05-24), author-tracking notes belong as metadata, not in scholarly prose. Render pipeline skips them by default; `WITH_AUTHOR_NOTES=1` env var exposes them in working drafts. **EXCEPTION:** `**Theorem (conditional on [conj:X])**` banners required by AGENTS.md §3b-cond are STRUCTURAL parts of the theorem statement, not author notes — keep in prose. |
+| **H. Banner-in-prose** | `> **Status: theorem (sorry-free)...**`, `> **Caveat (over-permissive...)...**`, `> **Status (May 2026):...**`, `> **Refined-framing note (added when promoting...)...**` | **Migrate to `authorNotes` field** on the block's `.ts` manifest (status and caveats only; a refined-framing or "earlier version" note is construction history and is **retired to fsh-guts** instead, owner 2026-12-07). Per AGENTS.md `BlockBase.authorNotes` (the schema field added 2026-05-24), author-tracking notes belong as metadata, not in scholarly prose. Render pipeline skips them by default; `WITH_AUTHOR_NOTES=1` env var exposes them in working drafts. **EXCEPTION:** `**Theorem (conditional on [conj:X])**` banners required by AGENTS.md §3b-cond are STRUCTURAL parts of the theorem statement, not author notes — keep in prose. |
 | **I. Audit-doc reference in paper** | `docs/audits/...`, `[audit](../../../docs/audits/...)`, `per audit`, `see audit doc` | **Remove.** Paper content must NOT reference audit documents. Audit docs are internal working artifacts — they are not part of the scholarly publication. If the audit contains a result needed in the paper, promote the result to a content block (proposition/theorem/remark) and cite that block instead. Empirical observations (percentage matches, ppm comparisons to CODATA) belong in audit docs only, never in paper `.md` blocks. |
 | **J. Empirical fit in scholarly prose** | "within X% of CODATA", "matches to Y ppm", "≈ Z MeV (close to...)", "near-match", "numerical observation" | **Remove from paper content.** Empirical comparisons are audit-doc material. Paper content states the derived formula; the audit doc records how well it matches experiment. **EXCEPTION:** a content block may state a formula's formal precision target (e.g. "the substrate identity matches CODATA to $0.24\,\mathrm{ppm}$") if the block IS a proposition about precision (e.g. `conj:proton-mass-substrate-identity`). |
-| **L. Audit / agent commentary** | "sorry-free", "not formalised", "absent from Mathlib", "earlier drafts asserted", "an earlier formulation derived", "measured on 2026-…", `qou-xxxx`, a backticked `lean/QOU/….lean` path, "this session", an audit-flag ledger table (`current` / `post-discharge` columns) | **Relocate** to the block's `authorNotes` (§4d) when the author may want it; **cut** to one brief scholarly status/routes remark when the block is (or interprets) an open conjecture; **delete** when it is pure agent chatter or a hedge ("in the loosest terms that are still honest"). Never change a number or a mathematical claim while doing so. A whole block that is an audit ledger leaves the paper; record its content in a `docs/audits/` doc. Surfaced by `paper-commentary-audit.ts`; `commentary-open-status` and `commentary-witness-ref` are advisory (agent decides). |
+| **L. Audit / agent commentary** | "sorry-free", "not formalised", "absent from Mathlib", "earlier drafts asserted", "an earlier formulation derived", "measured on 2026-…", `qou-xxxx`, a backticked `lean/QOU/….lean` path, "this session", an audit-flag ledger table (`current` / `post-discharge` columns) | **Retire** "earlier drafts" / old-formulation history to fsh-guts (the paper keeps no history of its own construction, owner 2026-12-07); **relocate** current status to the block's `authorNotes` (§4d) when the author may want it; **cut** to one brief scholarly status/routes remark when the block is (or interprets) an open conjecture; **delete** when it is pure agent chatter or a hedge ("in the loosest terms that are still honest"). Never change a number or a mathematical claim while doing so. A whole block that is an audit ledger leaves the paper; record its content in a `docs/audits/` doc. Surfaced by `paper-commentary-audit.ts`; `commentary-open-status` and `commentary-witness-ref` are advisory (agent decides). |
 | **K. Title coherence** | section/subsection title ending in `" : vs"` / `" : generation"` / `" : characterisation"` / `" : comparison"`; a comma-list title of 3+ concepts; a title meaningless without its chapter | **Rewrite from the section's story** — read the section's intro block, make it short + coherent against its responsible parent (paper→chapter→section→subsection) and distinct from the sibling. Surfaced by `qa-section-title-audit.ts`; conventions in `one-voice-style-guide.md` §Title Conventions. |
 
 ### 3. Apply mechanical fixes
@@ -328,5 +374,17 @@ outrank agent entries; agent entries outrank script entries — but
   (§4a delegates to `markdown-render-check`; §4b is this skill).
 - `proof-conciseness` — for trimming proofs that contain work-tracker
   language disguised as expository structure.
+- `ega-sga-remarks-audit` (`bun run folio/pipeline/ega-sga-remarks-audit.ts`) —
+  enforces the Franco-Russian pure-mathematics chapter architecture
+  (`Spine → Задачи: Worked Problems → Notes et remarques / Compléments sur …`,
+  see `one-voice-style-guide.md`) across the approved pure-math chapters and
+  section slices (`Chs 1–7`, `Ch 8 §§8.1–8.6`, `Chs 10–11`,
+  `Ch 12 §§12.1–12.47`, `Ch 21` pure-math sections, and `App D`, strictly
+  excluding physics/chemistry chapters `Chs 13–20, 22` and `Ch 9`). Runs in
+  ratchet mode by default (exiting `0` on the baseline while flagging any newly
+  added mid-spine sink `ex:*` or `rem:*`, Latin `"Zadachi:"` / unaccented
+  `"Complements sur"` titles, `> 35`-block terminal leaf sections, cross-block
+  ordering inversions, or deictic sentence-1 openers lacking `](#...)`
+  back-links).
 - `AGENTS.md` §4a *TodoItem lifecycle rules* — content TODOs are
   external to paper; live in `todos/`, never in `.md` content.

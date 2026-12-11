@@ -1,6 +1,6 @@
 *The $\mathfrak{m}_{\text{pred}}^{\mathrm{LO}}$ column is the $m_e$-scaled realization of the dimensionless mass ratio (CAL-1 sets the MeV scale by fiat); absolute mass in MeV is not a framework prediction. The binding column is the physical content.*
 
-| Atom | $\mathfrak{m}_{\text{pred}}^{\mathrm{LO}}$ (MeV) | $\mathfrak{m}_{\text{CODATA}}$ (MeV) | $\Delta$ (MeV) | rel err | binding (CODATA) |
+| Atom | $\mathfrak{m}_{\text{pred}}^{\mathrm{LO}}$ (MeV) | $\mathfrak{m}_{\text{CODATA}}$ (MeV) | $\Delta$ (MeV) | rel err | binding (CODATA \cite{codata2022}) |
 |---|---:|---:|---:|---:|---:|
 | $p$ † | 938.272088 | 938.272088 | 0.0000 | 0.000 % | (anchor) |
 | $n$ † | 939.565421 | 939.565421 | 0.0000 | 0.000 % | (anchor) |

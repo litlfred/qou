@@ -47,7 +47,7 @@ open Finset
 /-- The **quantum integer** `[n]_q = ∑_{i<n} qⁱ = 1 + q + ⋯ + q^{n-1}`.  Mirrors
 the corpus `QOU.MathlibExt.qInt` (`QIntegerFactorial.lean`); reproduced locally
 so this refutation verifies against Mathlib alone. -/
-noncomputable abbrev qInt {K : Type*} [Field K] (q : K) (n : ℕ) : K :=
+abbrev qIntGeo {K : Type*} [Field K] (q : K) (n : ℕ) : K :=
   QOU.QInteger.qIntGeo q n
 
 /-! ## 1. The `q = 1` vacuity engine — every integer is a `q=1` quantum integer -/
@@ -60,16 +60,16 @@ variable {K : Type*} [Field K]
 This is the vacuity engine: since *every* natural number `n` equals `[n]_1`, a
 match "integer `k` = `[k]_{q=1}`" (as for the Stokes constant `3 = [3]_1`)
 carries **no** categorical information — it holds for `8`, `46`, `90` alike. -/
-theorem qInt_at_one (n : ℕ) : qInt (1 : K) n = n := by
-  simp [qInt]
+theorem qInt_at_one (n : ℕ) : qIntGeo (1 : K) n = n := by
+  simp [qIntGeo]
 
 /-- `[3]_q = 1 + q + q²` — genuinely `q`-dependent (over any field). -/
-theorem qInt_three (q : K) : qInt q 3 = 1 + q + q ^ 2 := by
-  simp [qInt, Finset.sum_range_succ]
+theorem qInt_three (q : K) : qIntGeo q 3 = 1 + q + q ^ 2 := by
+  simp [qIntGeo, Finset.sum_range_succ]
 
 /-- The observed match `[3]_1 = 3`, exhibited as the **vacuous** `q=1`
 coincidence (a special case of `qInt_at_one`). -/
-theorem qInt_three_at_one : qInt (1 : K) 3 = 3 := by
+theorem qInt_three_at_one : qIntGeo (1 : K) 3 = 3 := by
   rw [qInt_at_one]; norm_num
 
 end Vacuity

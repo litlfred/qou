@@ -190,6 +190,9 @@ def main() -> int:
         else:
             print(f"n={n}: deg {len(P)-1}, coeffs {P}")
         out[n] = rec
+    # Top-level anchor beside the per-n records (q0_anchor_ratchet).
+    out["q0Anchor"] = "independent"
+    out["q0AnchorReason"] = "exact integer polynomial arithmetic on D(n); no substrate q0 is read"
     path = Path(__file__).with_name("cyclotomic-boundary-certificates.witness.json")
     path.write_text(json.dumps(out, indent=1) + "\n")
     return 0

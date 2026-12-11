@@ -6,7 +6,7 @@
   relation
 
       α⁻¹ = q·[9]_q·[10]_q + 2/(3π) + α·H·(1 − h²·α),
-             H = [2]_q/(8π),   h = (q−1)/q,
+             H = [2]_q/(8π),   h = q − q⁻¹,
 
   equivalently the cubic  P(α) = 0  with
 
@@ -22,7 +22,12 @@
       sorry-free `QOU.Archimedean.bringZeroModeValue` with the proved
       identity `hodgeRatio_at_g4` (PR #2114).
     · 8π = π·b₁ = π·dim H¹(M_Bring)  — PR #1552.
-    · Habiro deformation (1 − h²α), h = (q−1)/q — PR #1511.
+    · loop factor (1 − h²α), h = q − q⁻¹ the convention-D Hecke skein
+      parameter: the vertex-pair scalar −h² is `barOdd_eq`, and its use as
+      the α² coefficient is the 2026-11-28 bar-odd ruling. (Until 2026-11-29
+      this file used the PR #1511 Habiro reading h = (q−1)/q = ℏ_q; every
+      producer and the Lean certificate already used q − q⁻¹. Both theorems
+      below hold for any h.)
 
   OPEN (the ONLY conjectural input): the exact O(α²) normalization of the
   fixed point equals a B₃(ℂ) Bloch-class correction to H. This is the sole
@@ -41,10 +46,11 @@
   -- Ref: [leitner2026] prop:em-coupling-projection (tree q[9]_q[10]_q)
   -- Ref: [leitner2026] prop:em-coupling-bring-zero-mode (2/(3π))
   -- Ref: [leitner2026] prop:photon-ir-zero-mode-bring (8π = π·b₁)
-  -- Ref: [leitner2026] PR #1511 (Habiro deformation (1 − h²α))
+  -- Ref: [leitner2026] 2026-11-28 bar-odd ruling (vertex-pair scalar −h², `barOdd_eq`)
 -/
 
 import QOU.MassTheory.EmCouplingBringZeroMode
+import QOU.Transcendental.MassTheory.EmCouplingBringZeroModeReal
 import HeckeTemperleyLieb.QIntegerCanonical
 
 namespace QOU.ArchimedeanUniverse
@@ -78,27 +84,23 @@ noncomputable def alphaInvConst (q : ℝ) : ℝ :=
 noncomputable def habiroNorm (q : ℝ) : ℝ :=
   qIntReal 2 q / (8 * Real.pi)
 
-/-- The Hecke structure constant `h = q − q⁻¹`, from the quadratic relation
-    `σ² = h·σ + 1`. This is the `h` the fixed-point solve
-    `computations/alpha_em_4pi_fixed_point_solve.py` uses, and it is NOT the
-    mass-chain quantity `ℏ_q = 1 − q⁻¹` (they differ by the factor `q + 1`).
-    Corrected 2026-11-28 (owner decision): this definition previously read
-    `1 − q⁻¹`, which disagreed with the compute behind the scored residual. -/
-noncomputable def heckeH (q : ℝ) : ℝ := q - q⁻¹
+/-- The Hecke skein parameter `h = q − q⁻¹` of convention D, `σ² = hσ + 1`
+    (2026-11-28 bar-odd ruling; the vertex-pair scalar is `−h²`, `barOdd_eq`). -/
+noncomputable def hSkein (q : ℝ) : ℝ := q - q⁻¹
 
 /-- **Self-consistency (fixed-point) relation** for the fine-structure
     constant at substrate parameter `q`:
 
       `1/α = T + α·H·(1 − h²·α)`,
 
-    with `T = alphaInvConst q`, `H = habiroNorm q`, `h = heckeH q`. -/
+    with `T = alphaInvConst q`, `H = habiroNorm q`, `h = hSkein q`. -/
 def IsAlphaEmFixedPoint (q α : ℝ) : Prop :=
-  1 / α = alphaInvConst q + α * habiroNorm q * (1 - (heckeH q) ^ 2 * α)
+  1 / α = alphaInvConst q + α * habiroNorm q * (1 - (hSkein q) ^ 2 * α)
 
 /-- The characteristic cubic `P(α) = −h²H·α³ + H·α² + T·α − 1`. Its real
     positive root is the physical `α_EM`. -/
 noncomputable def alphaCubic (q α : ℝ) : ℝ :=
-  -(heckeH q) ^ 2 * habiroNorm q * α ^ 3 + habiroNorm q * α ^ 2
+  -(hSkein q) ^ 2 * habiroNorm q * α ^ 3 + habiroNorm q * α ^ 2
     + alphaInvConst q * α - 1
 
 /-- **Genuine derivation (sorry-free).** For any nonzero `α`, the

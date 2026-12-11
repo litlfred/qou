@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kato1950",
+  "type": "article-journal",
+  "title": "On the Adiabatic Theorem of Quantum Mechanics",
+  "author": [
+    {
+      "family": "Kato",
+      "given": "Tosio"
+    }
+  ],
+  "container-title": "Journal of the Physical Society of Japan",
+  "volume": "5",
+  "issue": "6",
+  "page": "435-439",
+  "issued": {
+    "date-parts": [
+      [
+        1950
+      ]
+    ]
+  },
+  "DOI": "10.1143/JPSJ.5.435",
+  "URL": "https://doi.org/10.1143/JPSJ.5.435"
+}

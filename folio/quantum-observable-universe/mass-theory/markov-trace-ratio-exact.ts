@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:markov-trace-ratio-exact",
   title:
     "Ratios of Markov traces are normalization-independent",
-  uses: ["prop:markov-trace-axiomatic-closed-form"],
+  uses: ["prop:markov-trace-axiomatic-closed-form", "def:archimedean-realization-functor"],
   cites: ["jones1987"],
   tags: [
     "normalization",
@@ -14,6 +14,6 @@ export default proposition({
     "gram-matrix",
   ],
   lean: {
-    ref: "qou:QOU.BraidsKnots.markov_trace_ratio_exact",
+    ref: "qou:QOU.MassTheory.Backing.MarkovTraceRatioExact.markov_trace_ratio_exact",
   },
 });

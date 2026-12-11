@@ -11,9 +11,10 @@ export default proposition({
     "law-of-sines",
   ],
   lean: {
-    ref: "qou:BraidKnotOctonion.IdealTriangulation.volume_rotate",
+    ref: "qou:QOU.MathlibExt.IdealTetrahedron.volume_rotate",
     validation: "leanok",
   },
   uses: ["thm:kummer-bloch-wigner-identity"],
+  proofs: ["prf:ideal-tetrahedron-relabelling-invariance"],
   cites: ["thurston1978", "neumann-zagier1985"],
 });

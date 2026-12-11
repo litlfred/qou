@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   interprets: "prop:pairwise-interaction-decomposition",
   label: "rem:two-particle-sufficiency",
-  title: "Why two-particle interactions suffice",
+  title: "Sufficiency of pairwise two-particle interactions",
   tags: [
     "braiding",
     "yang-baxter",

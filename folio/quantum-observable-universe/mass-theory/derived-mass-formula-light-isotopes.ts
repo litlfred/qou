@@ -1,8 +1,9 @@
-import { proposition } from "../../schema/builders";
+import { definition } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:derived-mass-formula-light-isotopes",
-  title: "Derived-only mass formula reproduces light atomic masses to sub-percent",
+export default definition({
+  label: "def:derived-mass-formula-light-isotopes",
+  renamedFrom: ["prop:derived-mass-formula-light-isotopes"],
+  title: "Derived-only mass formula for the light isotopes",
   lean: {
     ref: "qou:QOU.WedderburnMass.derivedLightIsotopeFormula",
     validation: "not_checked",
@@ -11,6 +12,7 @@ export default proposition({
     "prop:frobenius-s-classification",
   ],
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration derivedLightIsotopeFormula is a definition of the formula as a real-valued function of supplied parameters and functionals; the provenance of each term is not formalised." },
     {
       kind: "note",
       date: "2026-08-08",

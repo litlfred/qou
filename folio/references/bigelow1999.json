@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bigelow1999",
+  "type": "article-journal",
+  "title": "The Burau representation is not faithful for n = 5",
+  "author": [
+    {
+      "family": "Bigelow",
+      "given": "Stephen J."
+    }
+  ],
+  "container-title": "Geometry & Topology",
+  "volume": "3",
+  "page": "397-404",
+  "issued": {
+    "date-parts": [
+      [
+        1999
+      ]
+    ]
+  },
+  "DOI": "10.2140/gt.1999.3.397"
+}

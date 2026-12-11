@@ -4,6 +4,8 @@ description: Full autonomous prepare-merge → resolve → merge pipeline. Coord
 roles:
   - collaborator
   - owner
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # /prepare-merge-auto — Autonomous merge pipeline
@@ -60,7 +62,7 @@ When `>= 2` Ready PRs are queued, the `merge-steward` MUST NOT rebase, sweep, an
 3. **Run the Combined Gate Suite ONCE on `merge-train/<base>-<n>`:**
    - `python3 scripts/lean-library-sweep.py` (plus `bash scripts/lean-content-sweep.sh <changed content-block .lean>` if any content sibling `.lean` changed — require `VERDICT: GREEN`, exit `0`; exit `8` `INCOMPLETE` is NOT green),
    - `bun run scripts/run-validate.ts folio/quantum-observable-universe` (and `bash scripts/check-sidecars.sh`),
-   - `bun run folio/pipeline/voice-leak-audit.ts` (L1–L4 clean on touched blocks),
+   - `bun run folio/pipeline/voice-leak-audit.ts` (L1–L4 clean on touched blocks) and `bun run folio/pipeline/negative-voice-audience-audit.ts --fail-on-warn` (`0 fail, 0 warn-only` across all 6 `folio/` papers),
    - `python3 scripts/compute-qa.py --all --base origin/main` (diff/ratchet gates clean; revert any dirtied `qou-v0t8` tree-measuring audit witnesses via `git checkout -- computations/audits/ computations/*.witness.json`).
 4. **Bisect & Eject ONLY Red Culprits (`Process_MergeRefusal`):** If the combined train fails a gate, attribute (`Task_Attribute`) or bisect (`Task_Bisect`) to isolate ONLY the red culprit PR(s). Eject ONLY the culprit(s) — never abort the green members and never edit authored code inside the train — handing each culprit back via `Process_MergeRefusal` (`Merge refused: #<n> <cause>` blocking bean + in-place PR status comment), re-assemble the remaining green members on `merge-train/<base>-<n>`, and re-verify once.
 5. **Land in Train Order & Verify Replay (`Process_MergeToMain`):** Land each green member in train order under recorded owner authorisation (`merge-to-main.md`), **NEVER passing `--delete-branch` (`delete_branch_on_merge` is strictly forbidden — preserve every local and remote branch)**, verify EVERY landed member with `python3 scripts/verify-merge-replay.py --branch origin/<branch> --merged <merge-sha>` (`MISSING: 0`), run `post-merge-rebuild` (`bash scripts/publish-main-local.sh --deploy`) once on the new `main` tip, and post `done`.
@@ -402,7 +404,7 @@ do not skip it silently.
 ## Anti-patterns
 
 - Do NOT merge without resolving review comments (even if CI is green).
-- Do NOT squash unless the user explicitly says "squash" on this PR.
+- Do NOT squash, ever. Rebase-merge; a merge commit when GitHub refuses the rebase.
 - Do NOT wait on a Gemini review — Gemini Code Assist is sunset.
 - Do NOT **block** on a Copilot review — but do NOT skip reading it either.
   The "n=5, never enqueues" line that stood here is **refuted**; see the

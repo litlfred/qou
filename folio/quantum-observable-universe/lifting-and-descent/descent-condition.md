@@ -1,13 +1,15 @@
-Let $(\mathbf{C}, A, \tau)$ be a :refterm[quantum observable universe]{#quantum-observable-universe} with :refterm[recursive brane tower]{#recursive-brane-tower} $\{A_n\}_{n \geq 0}$ and :refterm[aether parameter]{#aether-parameter} $q$. Given Yekutieli triples $(x^{(n)}, g^{(n)}, a^{(n)})$ ([Yekutieli triple](#def:yekutieli-triple)) and the distributional connection $A_\infty = \sum_{n,i} c_{n,i} \alpha_{n,i}$ ([distributional connection](#rem:distributional-connection)), the global consistency of $A_\infty$ is equivalent to the *twisted $2$-cocycle condition*: for every triple intersection $U_i \cap U_j \cap U_k$,
+Let $(\mathbf{C}, A, \tau)$ be a :refterm[quantum observable universe]{#quantum-observable-universe} with :refterm[recursive brane tower]{#recursive-brane-tower} $\{A_n\}_{n \geq 0}$ and :refterm[aether parameter]{#aether-parameter} $q$. Given Yekutieli triples $(x^{(n)}, g^{(n)}, a^{(n)})$ ([Yekutieli triple](#def:yekutieli-triple)) and the distributional connection $A_\infty = \sum_{n,i} c_{n,i} \alpha_{n,i}$ ([distributional connection](#rem:distributional-connection)), let $\{U_i\}$ be a good cover trivialising the tower and let $g^{(n)}_{ijk} = g_{ij}^{(n)} \cdot g_{jk}^{(n)} \cdot (g_{ik}^{(n)})^{-1}$ be the cocycle deviation at level $n$. Then:
+
+1. each $g^{(n)} = (g^{(n)}_{ijk})$ is a Čech $2$-cocycle with values in $\mathcal{O}_M^{\times}$, and its class in $H^2(M, \mathcal{O}_M^{\times})$ is the obstruction class $\kappa_n$ ([quantum characteristic classes](#def:quantum-characteristic-classes)), independent of the lift data;
+2. the deviations satisfy the *twisted $2$-cocycle condition*
 
 ```tex
 \begin{equation}\label{eq:twisted-2-cocycle}
-  d\!\left(g_{ijk}^{(n)}\right)
-  = 
-  a_{ij}^{(n)} \cdot g_{ijk}^{(n)} \cdot \left(a_{jk}^{(n)}\right)^{-1},
+  g^{(n+1)} = \delta a^{(n)} \cdot g^{(n)},
+  \qquad
+  (\delta a^{(n)})_{ijk} = a_{ij}^{(n)}\, a_{jk}^{(n)}\, \bigl(a_{ik}^{(n)}\bigr)^{-1},
 \end{equation}
 ```
 
-where $g_{ijk}^{(n)} = g_{ij}^{(n)} \cdot g_{jk}^{(n)} \cdot (g_{ik}^{(n)})^{-1}$ is the Čech $1$-cocycle deviation at level $n$, $d(g_{ijk}^{(n)})$ is the Čech coboundary (measuring failure of the $1$-cocycle condition), and $a_{ij}^{(n)}, a_{jk}^{(n)} \in \mathcal{O}_M^{\times}$ are the $2$-morphisms (quantum deformation feedback from $\mathrm{SU}_{q_n}(2)$).
-
-Equivalently, the obstruction class $\kappa_n$ ([quantum characteristic classes](#def:quantum-characteristic-classes)) is the cohomology class of the twisted $2$-cocycle $[a_{ij}^{(n)} \cdot (\cdot) \cdot (a_{jk}^{(n)})^{-1}]$ in $H^2(M, \mathcal{O}_M^{\times})$.
+where $a_{ij}^{(n)} \in \mathcal{O}_M^{\times}$ are the $2$-morphisms (quantum deformation feedback from $\mathrm{SU}_{q_n}(2)$), so the twist changes $g^{(n)}$ by a coboundary;
+3. call $A_\infty$ *globally consistent* if at every level $n$ there are $\mathcal{O}_M^{\times}$-valued $1$-cochains $b^{(n)}$ such that the corrected transition functions $b^{(n)}_{ij} g^{(n)}_{ij}$ satisfy the cocycle condition on every triple overlap; then $A_\infty$ is globally consistent if and only if $\kappa_n = 0$ for every $n$, that is, if and only if each $g^{(n)}$ is a Čech coboundary.

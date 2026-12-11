@@ -13,7 +13,7 @@ export default proposition({
     "legacy-phi-q-tower",
   ],
   lean: {
-    ref: "qou:QOU.MassTheory.MassEndomorphism.delta_max_uniform_bound",
+    ref: "qou:QOU.Transcendental.MassTheory.Backing.DeltaMaxUniformBound.delta_max_uniform_bound",
     validation: "not_checked",
   },
   uses: [
@@ -24,8 +24,10 @@ export default proposition({
     // The End(A_{n+1}) splitting that puts every transient endomorphism in
     // ker tau-hat_n.
     "prop:descent-eigenspaces",
+    "thm:markov-trace-factorization",
   ],
   cites: ["kassel1995", "leitner2026"],
+  proofs: ["prf:delta-max-uniform-bound"],
   computation: {
     engine: "mpmath",
     script: "computations/gram-matrix-dual.py",

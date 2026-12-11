@@ -17,5 +17,6 @@ export default remark({
   uses: [
     "def:cmb-boundary-datum",
     "rem:breit-wheeler-vertex",
+    "rem:knot-basis-color-content",
   ],
 });

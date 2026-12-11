@@ -4,7 +4,7 @@ export default conjecture({
   label: "conj:kashaev-surreal",
   title:
     "Kashaev–Murakami–Murakami volume conjecture as a surreal standard-part identity",
-  lean: { ref: "qou:QOU.Observations.AppendixSurreals.KashaevSurreal", validation: "stub" },
+  lean: { ref: "qou:QOU.AppendixSurreals.KashaevSurreal", validation: "stub" },
   tags: [
     "tier:famous",
     "surreal-numbers",
@@ -35,6 +35,9 @@ export default conjecture({
   cites: [
     "kashaev1997",
     "murakami-murakami2001",
+    "andersen-hansen2006",
+    "murakami2004a",
+    "murakami2008-acta-vietnam",
     "berarducci-mantova2018",
     "ecalle1981",
     "garoufalidis-zagier-2024",
@@ -43,6 +46,17 @@ export default conjecture({
     "crew2023",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-04",
+      body: "Stale muon anchor removed: q0 is pinned by the proton (CAL-2), per the owner ruling of 2026-11-28 that the relation m_mu/m_e = Vol(4_1)/hbar_q^2 is a stale leftover. Found by conjecture audit S (docs/audits/2026-11-28-conjecture-audit-S.md).",
+    },
+    {
+      kind: "deprecated",
+      date: "2026-11-28",
+      body:
+        "**Audit 2026-11-28 (chunk S): the reformulation's premise is false.** $J_K(q,n)$ is not polynomial in $n$: for hyperbolic $K$, $|J_K(\\zeta_n,n)|$ grows exponentially in $n$ (that is the volume conjecture), and a polynomial would give $\\mathrm{st}(2\\pi\\log|J|/\\omega) = 0$. Evaluating the Kashaev sequence at $n=\\omega$ needs an $\\omega$-evaluation (conj:surreal-limit-transfer), after which the statement is equivalent to the classical VC. The $4_1$ case of the VC is due to Ekholm (full asymptotics: Andersen–Hansen 2006), not murakami-murakami2001. The muon-anchor sentence uses the CAL-2 relation ruled stale on 2026-11-28. See docs/audits/2026-11-28-conjecture-audit-S.md.",
+    },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): \"provenance and the Lean axiomatisation live in that block\"; \"Lean `c_pow_four_eq_third`\"; step 5: \"Use `QOU.AppendixSurreals.gonshorIn` and `omegaSurreal` to express the surreal evaluations.\"; **Required infrastructure**:\n- Coloured Jones polynomial in Lean (does not exist in mathlib).\n- Berarducci–Mantova exponential/logarithm on $\\mathbf{No}$\n (partial in mathlib).\n- Hyperbolic-volume formalisation (does not exist in mathlib). ; \"provable in Lean (transfer principle)\"." },
     {
       kind: "note",

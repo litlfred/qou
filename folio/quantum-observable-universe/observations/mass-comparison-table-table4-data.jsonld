@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/tbl-mass-comparison-table-table4-data",
@@ -13,7 +12,7 @@
   ],
   "label": "tbl:mass-comparison-table-table4-data",
   "kind": "table",
-  "title": "Table 4 from rem:mass-comparison-table",
+  "title": "AME2020 binding energies per nucleon, Pauli factors $F_{\\mathrm{Pauli}}$, and log-Skein magnitudes",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-mass-comparison-table"
   ],

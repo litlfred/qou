@@ -1,0 +1,35 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "sniady2005",
+  "library": {
+    "docId": "arxiv-math-0501112v3",
+    "dir": "library/arxiv-math-0501112v3",
+    "pdf": "library/arxiv-math-0501112v3/0501112v3.pdf",
+    "stage": "candidates",
+    "pages": 37,
+    "sections": 39,
+    "arxiv": "math/0501112v3"
+  },
+  "type": "article-journal",
+  "title": "Gaussian fluctuations of characters of symmetric groups and of Young diagrams",
+  "author": [
+    {
+      "family": "Sniady",
+      "given": "Piotr"
+    }
+  ],
+  "container-title": "Probability Theory and Related Fields",
+  "volume": "136",
+  "issue": "2",
+  "page": "263-297",
+  "issued": {
+    "date-parts": [
+      [
+        2005
+      ]
+    ]
+  },
+  "DOI": "10.1007/s00440-005-0483-y",
+  "URL": "https://doi.org/10.1007/s00440-005-0483-y",
+  "note": "arXiv:math/0501112 [math.CO]. Crossref-verified DOI 10.1007/s00440-005-0483-y. Held at library/arxiv-math-0501112v3/. Rated supporting in the bean qou-jl8h library relevance triage (Gaussian fluctuations of S_n characters)."
+}

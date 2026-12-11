@@ -1,0 +1,47 @@
+{
+ "recursion": {
+  "3/2": {
+   "cases": 784,
+   "nonzero": 0
+  },
+  "5/7": {
+   "cases": 784,
+   "nonzero": 0
+  },
+  "2": {
+   "cases": 784,
+   "nonzero": 0
+  }
+ },
+ "symbolic": {
+  "cases": 151,
+  "nonzero": 0
+ },
+ "unbalanced_vs_balanced": {
+  "labels": [
+   3,
+   2,
+   3,
+   2,
+   3,
+   2
+  ],
+  "per_term": [
+   {
+    "z": 8,
+    "balanced/unbalanced term": "q^-32"
+   },
+   {
+    "z": 9,
+    "balanced/unbalanced term": "q^-42"
+   },
+   {
+    "z": 10,
+    "balanced/unbalanced term": "q^-46"
+   }
+  ],
+  "constant_power": false
+ },
+ "q0Anchor": "independent",
+ "q0AnchorReason": "symbolic q and the test value q = 3/2 only; never evaluates at the aether modulus q0"
+}

@@ -1,0 +1,351 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-11-29T02:49:01.451826+00:00",
+  "commitSha": "b1d9e66ed07a0479fc8cf736b1985bc18c82f607",
+  "assertions": [
+    {
+      "name": "hecke_non_braid_counit_sandwich_and_14_nuclide_non_integrality",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "source": "EpCanonicalB3HeckeObstruction.lean §1-§2: min_dist_to_Z(log_q0(eps(W)))=0.00987120390922 across 14 nuclides"
+    },
+    {
+      "name": "protium_4of4_fkp_hyperbolic_and_4of4_sl2z_nonconjugate",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "source": "EpCanonicalB3HeckeObstruction.lean §3: traces=[-26,126,16,52], tr^2=[676,15876,256,2704]"
+    },
+    {
+      "name": "canonical_cell_l6a4_octahedral_and_quantum_simplex_vs_ep_b3_sign",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "source": "EpCanonicalB3HeckeObstruction.lean §4: Vol(L6a4)/V_tet=7.21984861704459, b3_unsigned_MeV=1.39797432243 > 0 > b3_ep_MeV=-1.35260742002"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 0,
+  "computation": "ep-canonical-b3-hecke-obstruction-probe",
+  "scriptFile": "ep_canonical_b3_hecke_obstruction_probe.py",
+  "scriptHash": "3efc3af164e1",
+  "scriptCommitSha": "b1d9e66ed07a0479fc8cf736b1985bc18c82f607",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "19a366969fc47ce0"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/ep_canonical_b3_hecke_obstruction_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/ep_canonical_b3_hecke_obstruction_probe.py"
+  },
+  "description": "85-dps physical_proton verification of the scope-(b) Hecke non-braid obstruction across 14 nuclides (1H to 56Fe), exact k=1 FKP hyperbolic normal form and 4/4 SL_2(Z) non-conjugacy on protium's four resolutions, canonical cell volumes on 4_1 and L6a4, and division-free quantum simplex b_3 > 0 vs Euler-Poincare b_3 < 0.",
+  "parameters": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "q0_anchor": "proton"
+  },
+  "data": {
+    "hecke_counit_obstruction_85dps": {
+      "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "delta0_flavor_split_85dps": "0.001375710807027096008551109274106550622225476011937039426149964855503758755158585181019",
+      "eps_averaged_85dps": "1.005448433353561149876245989045931407944620374242066458381966212952311014115358069954",
+      "eps_averaged_weighted_85dps": "1.005520334981654518573835029320763235746499121245077953285948426275797908464370142966",
+      "log_q0_eps_averaged_85dps": "0.05207597108386138927389016967744533923791432443642027735509775057997074360488795785813",
+      "log_q0_eps_averaged_weighted_85dps": "0.05276131658127341589563994778013809534420141733821922685798273878743032297751331106533",
+      "min_dist_to_integer_across_14_nuclides": "0.00987120390922157717",
+      "nuclide_table": [
+        {
+          "nuclide": "1H",
+          "Z": 1,
+          "N": 0,
+          "A": 1,
+          "letters": 11,
+          "pure_braid": 9,
+          "averaged": 2,
+          "averaged_weighted": 0,
+          "pure_writhe": 3,
+          "log_q0_counit_85dps": "3.104151942167722778547780339354890678475828648872840554710195501159941487209775915716",
+          "dist_to_nearest_integer": "0.104151942167722779"
+        },
+        {
+          "nuclide": "2H",
+          "Z": 1,
+          "N": 1,
+          "A": 2,
+          "letters": 23,
+          "pure_braid": 18,
+          "averaged": 4,
+          "averaged_weighted": 1,
+          "pure_writhe": 4,
+          "log_q0_counit_85dps": "4.261065200916718972991200626489919452295858715083900336278373741107313297397065142498",
+          "dist_to_nearest_integer": "0.261065200916718973"
+        },
+        {
+          "nuclide": "3H",
+          "Z": 1,
+          "N": 2,
+          "A": 3,
+          "letters": 35,
+          "pure_braid": 28,
+          "averaged": 6,
+          "averaged_weighted": 1,
+          "pure_writhe": 4,
+          "log_q0_counit_85dps": "4.365217143084441751538980965844810130771687363956740890988569242267254784606841058214",
+          "dist_to_nearest_integer": "0.365217143084441752"
+        },
+        {
+          "nuclide": "3He",
+          "Z": 2,
+          "N": 1,
+          "A": 3,
+          "letters": 35,
+          "pure_braid": 28,
+          "averaged": 6,
+          "averaged_weighted": 1,
+          "pure_writhe": 8,
+          "log_q0_counit_85dps": "8.365217143084441751538980965844810130771687363956740890988569242267254784606841058214",
+          "dist_to_nearest_integer": "0.365217143084441752"
+        },
+        {
+          "nuclide": "4He",
+          "Z": 2,
+          "N": 2,
+          "A": 4,
+          "letters": 47,
+          "pure_braid": 38,
+          "averaged": 8,
+          "averaged_weighted": 1,
+          "pure_writhe": 8,
+          "log_q0_counit_85dps": "8.46936908525216453008676130519970080924751601282958144569876474342719627181661697393",
+          "dist_to_nearest_integer": "0.46936908525216453"
+        },
+        {
+          "nuclide": "6Li",
+          "Z": 3,
+          "N": 3,
+          "A": 6,
+          "letters": 71,
+          "pure_braid": 58,
+          "averaged": 12,
+          "averaged_weighted": 1,
+          "pure_writhe": 12,
+          "log_q0_counit_85dps": "12.67767296958761008718232198390948216619917331057526255511915574574707924623616880536",
+          "dist_to_nearest_integer": "0.322327030412389913"
+        },
+        {
+          "nuclide": "7Li",
+          "Z": 3,
+          "N": 4,
+          "A": 7,
+          "letters": 83,
+          "pure_braid": 68,
+          "averaged": 14,
+          "averaged_weighted": 1,
+          "pure_writhe": 12,
+          "log_q0_counit_85dps": "12.78182491175533286573010232326437284467500195944810310982935124690702073344594472108",
+          "dist_to_nearest_integer": "0.218175088244667134"
+        },
+        {
+          "nuclide": "9Be",
+          "Z": 4,
+          "N": 5,
+          "A": 9,
+          "letters": 107,
+          "pure_braid": 88,
+          "averaged": 18,
+          "averaged_weighted": 1,
+          "pure_writhe": 16,
+          "log_q0_counit_85dps": "16.99012879609077842282566300197415420162665925719378421924974224922690370786549655251",
+          "dist_to_nearest_integer": "0.00987120390922157717"
+        },
+        {
+          "nuclide": "11B",
+          "Z": 5,
+          "N": 6,
+          "A": 11,
+          "letters": 131,
+          "pure_braid": 108,
+          "averaged": 22,
+          "averaged_weighted": 1,
+          "pure_writhe": 20,
+          "log_q0_counit_85dps": "21.19843268042622397992122368068393555857831655493946532867013325154678668228504838394",
+          "dist_to_nearest_integer": "0.19843268042622398"
+        },
+        {
+          "nuclide": "12C",
+          "Z": 6,
+          "N": 6,
+          "A": 12,
+          "letters": 143,
+          "pure_braid": 118,
+          "averaged": 24,
+          "averaged_weighted": 1,
+          "pure_writhe": 24,
+          "log_q0_counit_85dps": "25.30258462259394675846900402003882623705414520381230588338032875270672816949482429966",
+          "dist_to_nearest_integer": "0.302584622593946758"
+        },
+        {
+          "nuclide": "16O",
+          "Z": 8,
+          "N": 8,
+          "A": 16,
+          "letters": 191,
+          "pure_braid": 158,
+          "averaged": 32,
+          "averaged_weighted": 1,
+          "pure_writhe": 32,
+          "log_q0_counit_85dps": "33.71919239126483787266012537745838895095745979930366810222111075734649411833392796253",
+          "dist_to_nearest_integer": "0.280807608735162127"
+        },
+        {
+          "nuclide": "20Ne",
+          "Z": 10,
+          "N": 10,
+          "A": 20,
+          "letters": 239,
+          "pure_braid": 198,
+          "averaged": 40,
+          "averaged_weighted": 1,
+          "pure_writhe": 40,
+          "log_q0_counit_85dps": "42.13580015993572898685124673487795166486077439479503032106189276198626006717303162539",
+          "dist_to_nearest_integer": "0.135800159935728987"
+        },
+        {
+          "nuclide": "40Ca",
+          "Z": 20,
+          "N": 20,
+          "A": 40,
+          "letters": 479,
+          "pure_braid": 398,
+          "averaged": 80,
+          "averaged_weighted": 1,
+          "pure_writhe": 80,
+          "log_q0_counit_85dps": "84.21883900329018455780685352197576523437734737225184141526580278518508981136854993972",
+          "dist_to_nearest_integer": "0.218839003290184558"
+        },
+        {
+          "nuclide": "56Fe",
+          "Z": 26,
+          "N": 30,
+          "A": 56,
+          "letters": 671,
+          "pure_braid": 558,
+          "averaged": 112,
+          "averaged_weighted": 1,
+          "pure_writhe": 104,
+          "log_q0_counit_85dps": "109.8852700779737490145713389516540160899906057542172902906289308037441536067249645912",
+          "dist_to_nearest_integer": "0.114729922026250985"
+        }
+      ]
+    },
+    "protium_b3_resolutions_sl2z": [
+      {
+        "bits": "(+1,+1)",
+        "writhe": 5,
+        "fkp_central_power_k": 1,
+        "fkp_form": "C^1 * (1,1)(1,1)(1,2)",
+        "sl2_matrix": [
+          -21,
+          -8,
+          -13,
+          -5
+        ],
+        "sl2_det": 1,
+        "sl2_trace": -26,
+        "conj_invariant_trace_sq": 676,
+        "dilatation_lambda_85dps": "25.9614813968157204619319348721759933154104086141166930994227087956192347556880887428",
+        "topological_entropy_ln_lambda_85dps": "3.256613954800052409316227360599978522930945919421498167520760924052920152140858759144"
+      },
+      {
+        "bits": "(+1,-1)",
+        "writhe": 3,
+        "fkp_central_power_k": 0,
+        "fkp_form": "C^0 * (1,1)(1,1)(2,1)(3,1)",
+        "sl2_matrix": [
+          47,
+          128,
+          29,
+          79
+        ],
+        "sl2_det": 1,
+        "sl2_trace": 126,
+        "conj_invariant_trace_sq": 15876,
+        "dilatation_lambda_85dps": "125.9920629920944881574802755904960629094486889761668303567907404025100867745415844554",
+        "topological_entropy_ln_lambda_85dps": "4.836218912841156470897282140826484492647507300812044243201907872907045563807546642876"
+      },
+      {
+        "bits": "(-1,+1)",
+        "writhe": 3,
+        "fkp_central_power_k": 0,
+        "fkp_form": "C^0 * (1,1)(4,1)",
+        "sl2_matrix": [
+          5,
+          18,
+          3,
+          11
+        ],
+        "sl2_det": 1,
+        "sl2_trace": 16,
+        "conj_invariant_trace_sq": 256,
+        "dilatation_lambda_85dps": "15.93725393319377177150484726091778127713077754924735054110500337760320646969085088328",
+        "topological_entropy_ln_lambda_85dps": "2.768659383313573832732001409383745519872057893445600633657277561381764216167126915164"
+      },
+      {
+        "bits": "(-1,-1)",
+        "writhe": 1,
+        "fkp_central_power_k": 0,
+        "fkp_form": "C^0 * (1,1)(1,2)(3,1)",
+        "sl2_matrix": [
+          21,
+          50,
+          13,
+          31
+        ],
+        "sl2_det": 1,
+        "sl2_trace": 52,
+        "conj_invariant_trace_sq": 2704,
+        "dilatation_lambda_85dps": "51.98076211353315940291169512258808550414207880715570942083710469177899525363200055622",
+        "topological_entropy_ln_lambda_85dps": "3.950873690774450125875139041923905332080945914402549439305416770761380556249331928223"
+      }
+    ],
+    "canonical_cells_and_quantum_simplex_b3_85dps": {
+      "v_regular_ideal_tet_85dps": "1.014941606409653625021202554274520285941689307530299792017489106776597476258244022136",
+      "v_regular_ideal_oct_85dps": "3.663862376708876060218414059729536443096597497126688537065992478487052079105019077917",
+      "vol_figure_eight_4_1_85dps": "2.029883212819307250042405108549040571883378615060599584034978213553194952516488044273",
+      "vol_borromean_l6a4_85dps": "7.327724753417752120436828119459072886193194994253377074131984956974104158210038155835",
+      "vol_l6a4_over_v_oct_exact": "2",
+      "vol_l6a4_over_v_tet_85dps": "7.219848617044589816884692657064513117820392742817354985953945280485877968801088186147",
+      "e0_proton_mev_85dps": "4.185981363294475896945062158759008410143486890879609614761550261358465074622323506331",
+      "cleared_q_simplex_b3_num_85dps": "2.795363105466464993175470083124606528815809233434925336953287499802461357069753581598",
+      "cleared_ep_q_simplex_b3_num_85dps": "-2.704648302503754744458359309499213120125114631425384692254519179602190205652677241063",
+      "b3_q_simplex_unsigned_mev_85dps": "1.397974322432944658013599423760674552198124412762079280541666647494338164747709455608",
+      "b3_ep_q_simplex_alternating_mev_85dps": "-1.35260742002286549631016621108035088356648455451410025007295978752546482951679014056",
+      "raw_linear_counter_b3_values": {
+        "bonds_A_minus_1": -1,
+        "non_braid_2A_plus_1": -8,
+        "strands_3A": -9,
+        "pure_braid_10A_minus_2": -26,
+        "letters_12A_minus_1": -34
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

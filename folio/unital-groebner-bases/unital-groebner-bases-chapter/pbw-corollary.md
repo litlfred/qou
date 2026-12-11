@@ -1,17 +1,20 @@
-Let $\mathfrak{g}$ be a Lie algebra over $R$, a commutative ring with
-unity, which is free as an $R$-module, with Lie bracket $[\,{,}\,]_{\mathfrak{g}}$. Then the universal
-enveloping algebra
+Let $\mathfrak{g}$ be a Lie algebra over $R$, a commutative ring with unity,
+with Lie bracket $[\ ,\ ]_{\mathfrak{g}}$. Then:
 
 $$
-  U\mathfrak{g} = T\mathfrak{g} / J, \qquad
-  J = \bigl(xy - yx - [x,y]_{\mathfrak{g}}
-    \;\big|\; x, y \in \mathfrak{g} \hookrightarrow T\mathfrak{g}\bigr)
+\mathfrak{U}\mathfrak{g} = T\mathfrak{g}/J \text{ where } J = \left( xy - yx - [x,y]_{\mathfrak{g}} \mid x, y \in \mathfrak{g} \hookrightarrow T\mathfrak{g} \right)
 $$
 
-is isomorphic as an $R$-module to $S\mathfrak{g}$, the symmetric
-algebra on $\mathfrak{g}$.
+is isomorphic as an $R$-module to $S\mathfrak{g}$, the symmetric algebra on
+$\mathfrak{g}$.
 
-In particular, if $R$ is a $\mathbb{Q}$-algebra, we obtain a Gröbner--Shirshov
-basis proof of the equivalence of the category of (finite-dimensional)
-Lie algebras over $R$ and (finite-dimensional) smooth formal groups
-over $R$.
+*Editorial notes.* (a) The source writes "lie algebra" and "lie bracket";
+capitalised.
+
+(b) *Proposed erratum (2026-12-04, not yet settled by the author).* As printed
+the corollary has no hypothesis on the $R$-module $\mathfrak{g}$, and the proof
+begins by choosing a well-ordered basis of $\mathfrak{g}$. Without a basis the
+statement is false: Cohn (1963) gives a Lie algebra over a commutative ring of
+characteristic $p$ for which $\mathfrak{U}\mathfrak{g} \not\cong S\mathfrak{g}$
+\cite{cohn1963}. The proposed reading adds "which is free as an $R$-module",
+the hypothesis of [leitner2005] Corollary 3.2.2.

@@ -1,0 +1,176 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "arxiv-math-0401152v2",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "7cac3fb9925c754a7049fce5d922c9d82be65839ac8b1f81f6ecd4eea22070db",
+  "file": "0401152v2.pdf"
+ },
+ "provenance": {
+  "title": "Classification des vari\u00e9t\u00e9s approximativement k\u00e4hleriennes homog\u00e8nes",
+  "authors": "Jean-Baptiste Butruillef",
+  "arxiv": {
+   "id": "math/0401152",
+   "version": "2",
+   "primary_class": null,
+   "stamp_date": "15 Jan 2004"
+  },
+  "doi": null
+ },
+ "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
+ "summary": {
+  "candidates": 11,
+  "by_kind": {
+   "conjecture": 1,
+   "proposition": 10
+  },
+  "formalization_candidates": 10
+ },
+ "candidates": [
+  {
+   "kind": "conjecture",
+   "source_kind": "conjecture",
+   "number": "2.3",
+   "name": null,
+   "statement": "Tout espace homog\u00e8ne SNK est un espace 3-sym\u00e9trique naturellement",
+   "section_file": "sections/sec-001-2-pr\u00e9liminaires.md",
+   "section_title": "Pr\u00e9liminaires",
+   "pages": "2-8",
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "2.4",
+   "name": null,
+   "statement": "Soit M = G/H un espace homog\u00e8ne riemannien de dimension 6,",
+   "section_file": "sections/sec-001-2-pr\u00e9liminaires.md",
+   "section_title": "Pr\u00e9liminaires",
+   "pages": "2-8",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "2.5",
+   "name": null,
+   "statement": "Soit G/H un espace homog\u00e8ne SNK de dimension 6. Le groupe H",
+   "section_file": "sections/sec-001-2-pr\u00e9liminaires.md",
+   "section_title": "Pr\u00e9liminaires",
+   "pages": "2-8",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "3.1",
+   "name": null,
+   "statement": "Soit (g,J) une structure presque hermitienne invariante telle que",
+   "section_file": "sections/sec-002-3-le-groupe-de-lie-s3-s3.md",
+   "section_title": "Le groupe de Lie S3 S3",
+   "pages": "8-13",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "3.6",
+   "name": null,
+   "statement": "Soit une vari\u00e9t\u00e9 presque hermitienne de dimension 6, (M, g, J) munie",
+   "section_file": "sections/sec-002-3-le-groupe-de-lie-s3-s3.md",
+   "section_title": "Le groupe de Lie S3 S3",
+   "pages": "8-13",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "3.8",
+   "name": null,
+   "statement": "Soit w une 2-forme diff\u00e9rentielle sur S\u00b0 x S\u0178 v\u00e9rifiant l'\u00e9quation",
+   "section_file": "sections/sec-002-3-le-groupe-de-lie-s3-s3.md",
+   "section_title": "Le groupe de Lie S3 S3",
+   "pages": "8-13",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "4.1",
+   "name": null,
+   "statement": "Soit M = G/H un espace homog\u00e8ne NK simplement connexe de",
+   "section_file": "sections/sec-003-4-espaces-homog\u00e8nes-quotients-de-groupes-produit.md",
+   "section_title": "Espaces homog\u00e8nes quotients de groupes produits des sph\u00e8res",
+   "pages": "13-15",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "5.4",
+   "name": null,
+   "statement": "L'espace des drapeaux peut-\u00eatre muni d'une seule m\u00e9trique stricte-",
+   "section_file": "sections/sec-004-5-lespace-des-drapeaux.md",
+   "section_title": "L'espace des drapeaux",
+   "pages": "15-19",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "6.2",
+   "name": null,
+   "statement": "Dans la famille (g:):20 de m\u00e9triques homog\u00e8nes de CP(3) = Sp(2)/S'x",
+   "section_file": "sections/sec-005-6-lespace-projectif-complexe-de-dimension-3.md",
+   "section_title": "L'espace projectif complexe de dimension 3",
+   "pages": "19-20",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "7.1",
+   "name": null,
+   "statement": "La sph\u00e8re S\u00b0, vue comme l\u2019espace homog\u00e8ne G2/SU(3), admet une",
+   "section_file": "sections/sec-006-7-la-sph\u00e8re-de-dimension-six.md",
+   "section_title": "La sph\u00e8re de dimension six",
+   "pages": "20-22",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "7.2",
+   "name": null,
+   "statement": "L'ensemble J des structures presque compleres NK de la sph\u00e8re S\u00ae",
+   "section_file": "sections/sec-006-7-la-sph\u00e8re-de-dimension-six.md",
+   "section_title": "La sph\u00e8re de dimension six",
+   "pages": "20-22",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  }
+ ]
+}

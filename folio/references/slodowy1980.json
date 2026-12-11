@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "slodowy1980",
+  "type": "book",
+  "title": "Simple Singularities and Simple Algebraic Groups",
+  "author": [
+    {
+      "family": "Slodowy",
+      "given": "Peter"
+    }
+  ],
+  "collection-title": "Lecture Notes in Mathematics",
+  "volume": "815",
+  "publisher": "Springer",
+  "publisher-place": "Berlin",
+  "issued": {
+    "date-parts": [
+      [
+        1980
+      ]
+    ]
+  }
+}

@@ -4,7 +4,7 @@ export default definition({
   label: "def:rigid-dualizing-complex",
   defines: ["rigid-dualizing-complex"],
   title: "Rigid dualizing complex",
-  lean: { ref: "qou:QOU.Core.AlgebraicSubstrate.RigidDualizingComplex",
+  lean: { ref: "qou:QOU.AlgebraicSubstrate.RigidDualizingComplex",
     validation: "not_checked",
   },
   uses: ["def:frobenius-hopf-aether"],

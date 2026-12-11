@@ -1,3 +1,3 @@
 This completes the analysis of the categorical mass functional. Starting from the transfer-matrix operator and the three-calibration discipline on $H_3(q)$, the chapter has traced the mass endomorphism across the exceptional-divisor vertex factorisation, the Kashiwara–Jones quantum dilogarithm bridge, the archimedean realization $\tau_{\mathrm{arch}}$ to Kashaev hyperbolic volume, the Jucys–Murphy LP-dual shadow-price calculus, the Wenzl cyclotomic factorisation, and the six-term mass formula.
 
-The subsequent chapters apply this machinery to the many-body nuclear interaction engine, the predicted atomic and hadronic spectra, and the unified experimental comparison against CODATA, PDG, and AME benchmarks.
+The subsequent chapters apply this machinery to the many-body nuclear interaction engine, the predicted atomic and hadronic spectra, and the unified experimental comparison against CODATA \cite{codata2022}, PDG \cite{pdg2024}, and AME \cite{ame2020} benchmarks.

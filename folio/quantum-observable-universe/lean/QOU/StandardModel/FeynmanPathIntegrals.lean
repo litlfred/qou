@@ -51,7 +51,7 @@ noncomputable abbrev quantumDim (q : ℝ) (n : ℕ) : ℝ := qNum q n
 
 /-- At q = 1, the quantum number reduces to n. -/
 theorem qNum_at_one (n : ℕ) : qNum 1 n = (n : ℝ) := by
-  simp only [qNum, QOU.QInteger.qIntBalCl]; simp
+  simp only [qNum, QOU.QInteger.qIntBalCl, QOU.QInteger.qIntBal_def]; simp
 
 /-- The quantum number `[n]_q` is positive for `q > 0`, `q ≠ 1`, `n ≥ 1`.
 
@@ -62,6 +62,7 @@ theorem qNum_pos {q : ℝ} {n : ℕ} (hq : 0 < q) (hq1 : q ≠ 1) (hn : 0 < n) :
     0 < qNum q n := by
   simp only [qNum, QOU.QInteger.qIntBalCl]
   simp only [hq1, ↓reduceIte]
+  rw [QOU.QInteger.qIntBal_def]
   have hqi : 0 < q⁻¹ := inv_pos.mpr hq
   by_cases hq_gt : 1 < q
   · -- q > 1: numerator > 0, denominator > 0
@@ -120,13 +121,15 @@ theorem eigenbasis_decomposition
   -- Ref: [chari1994guide] https://doi.org/10.1017/CBO9780511623868
   decomp.partitions_length
 
-/-- **Trace collapse.**  Given the complete eigenbasis, the Feynman
-    path integral on V_phys = colim V^{⊗n} collapses to a finite
-    weighted sum over irreducible summands.  No regularisation is
-    needed because H_n(R, q) is semisimple at non-root-of-unity q.
-
-    The conclusion (partition count ≤ n/2 + 1) is the same as
-    `eigenbasis_decomposition`; the trace collapse is a corollary.
+/-- **Trace collapse (finiteness clause of the definition).**  The
+    content block `lem:feynman-trace-collapse` is a definition: on the
+    complete eigenbasis, the path-integral amplitude is *defined* as the
+    finite weighted sum `Σ_{λ ⊢ n, ℓ(λ) ≤ 2} w_λ · tr_{S_λ}(ρ(β))`, with no
+    measure on paths constructed.  What this declaration proves is the
+    finiteness that makes the definition well posed: the sum runs over at
+    most `n/2 + 1` partitions, the two-row partitions of `n`.  No
+    regularisation is needed because `H_n(R, q)` is semisimple at `q` not a
+    root of unity.  The bound is the same as `eigenbasis_decomposition`.
 
     LaTeX: `\label{lem:feynman-trace-collapse}` -/
 -- Ref: [feynman1948] Feynman, "Space-time approach to non-relativistic quantum mechanics," Rev. Mod. Phys. 20 (1948)
@@ -262,10 +265,10 @@ theorem jones_trace_generator_at_one
     (markov : PathIntegrals.MarkovTrace)
     -- At q = 1, T² = 1 for each generator
     (hT_sq : ∀ (i : Fin (markov.hecke.n - 1)),
-      markov.hecke.mul (markov.hecke.T i) (markov.hecke.T i) = markov.hecke.one)
+      markov.hecke.T i * markov.hecke.T i = 1)
     (i : Fin (markov.hecke.n - 1)) :
-    markov.tr (markov.hecke.mul (markov.hecke.T i) (markov.hecke.T i))
-    = markov.tr markov.hecke.one := by
+    markov.tr (markov.hecke.T i * markov.hecke.T i)
+    = markov.tr 1 := by
   rw [hT_sq]
 
 /-- The q-energy reduces to the classical action at q = 1:
@@ -284,8 +287,9 @@ theorem q_energy_classical_limit (action rot trans h_q : ℝ) (hq1 : h_q = 0) :
 structure ClassicalLimitDegeneration where
   /-- Number of strands. -/
   n : ℕ
-  /-- The Hecke algebra at generic q. -/
-  hecke_q : PathIntegrals.HeckeAlgebra
+  /-- The Hecke parameter at generic q; the algebra is `hecke_q.carrier`
+      (`QOU.SchurWeyl.Hecke ℝ q q⁻¹ (n − 1)`). -/
+  hecke_q : PathIntegrals.GenericHeckeParameter
   /-- Consistency: same n. -/
   n_eq : hecke_q.n = n
   /-- (1) At q = 1, T² = 1 (symmetric group relation).  The index ranges
@@ -293,7 +297,7 @@ structure ClassicalLimitDegeneration where
   symmetric_degeneration :
     hecke_q.q = 1 →
     ∀ (i : Fin (hecke_q.n - 1)),
-    hecke_q.mul (hecke_q.T i) (hecke_q.T i) = hecke_q.one
+    hecke_q.T i * hecke_q.T i = 1
   /-- (2) ℏ_q = 1 - q⁻¹ → 0 as q → 1. -/
   planck_limit : ∀ (ε : ℝ), 0 < ε →
     ∃ (δ : ℝ), 0 < δ ∧ ∀ (q : ℝ),

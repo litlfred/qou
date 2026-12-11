@@ -93,11 +93,11 @@ abbrev T4 (k A : Type*) [CommRing k] [Ring A] [Algebra k A] :=
   ((A ⊗[k] A) ⊗[k] A) ⊗[k] A
 
 /-- Omit strand 4: `x ↦ x ⊗ 1`. -/
-noncomputable def omit4 : (A ⊗[k] A) ⊗[k] A →ₐ[k] T4 k A :=
+def omit4 : (A ⊗[k] A) ⊗[k] A →ₐ[k] T4 k A :=
   Algebra.TensorProduct.includeLeft
 
 /-- Omit strand 3: `(a ⊗ b) ⊗ c ↦ ((a ⊗ b) ⊗ 1) ⊗ c`. -/
-noncomputable def omit3 : (A ⊗[k] A) ⊗[k] A →ₐ[k] T4 k A :=
+def omit3 : (A ⊗[k] A) ⊗[k] A →ₐ[k] T4 k A :=
   Algebra.TensorProduct.map Algebra.TensorProduct.includeLeft (AlgHom.id k A)
 
 /-- Omit strand 2: `(a ⊗ b) ⊗ c ↦ ((a ⊗ 1) ⊗ b) ⊗ c`. -/

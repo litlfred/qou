@@ -8,5 +8,5 @@ export default definition({
   lean: { ref: "qou:QOU.LocalizedHadron",
     validation: "not_checked",
   },
-  uses: ["def:hadron"],
+  uses: ["def:hadron", "def:categorical-point"],
 });

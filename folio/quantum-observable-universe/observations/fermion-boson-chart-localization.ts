@@ -12,6 +12,6 @@ export default remark({
     "substrate-parameter",
     "interpretation",
   ],
-  uses: ["rem:observation-fermion-action"],
+  uses: ["rem:observation-fermion-action", "rem:affine-chart-origin-of-i-and-q"],
   interprets: "def:fermion-boson-decomposition",
 });

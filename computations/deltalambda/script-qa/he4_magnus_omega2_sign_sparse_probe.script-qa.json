@@ -1,0 +1,316 @@
+{
+  "$schema": "script-qa/v1",
+  "script_path": "computations/deltalambda/he4_magnus_omega2_sign_sparse_probe.py",
+  "language": "python",
+  "source_hash": "d398de18f4bb",
+  "criteria": {
+    "does_not_default_to_float": [
+      {
+        "field_hash": {
+          "ts": "d398de18f4bb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "9b73d32158f1bc014a285edee4beab8db104d3b1"
+      },
+      {
+        "field_hash": {
+          "ts": "d398de18f4bb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "024eaf98711d726a938cc7bcf99598b71d266b5c"
+      }
+    ],
+    "compute_no_mpf_to_float_cast": [
+      {
+        "field_hash": {
+          "ts": "d398de18f4bb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "9b73d32158f1bc014a285edee4beab8db104d3b1"
+      },
+      {
+        "field_hash": {
+          "ts": "d398de18f4bb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "024eaf98711d726a938cc7bcf99598b71d266b5c"
+      }
+    ],
+    "respects_archimedean_wall": [
+      {
+        "field_hash": {
+          "ts": "d398de18f4bb"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "9b73d32158f1bc014a285edee4beab8db104d3b1"
+      },
+      {
+        "field_hash": {
+          "ts": "d398de18f4bb"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "024eaf98711d726a938cc7bcf99598b71d266b5c"
+      }
+    ],
+    "code_is_commented": [
+      {
+        "field_hash": {
+          "ts": "d398de18f4bb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "9b73d32158f1bc014a285edee4beab8db104d3b1"
+      },
+      {
+        "field_hash": {
+          "ts": "d398de18f4bb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "024eaf98711d726a938cc7bcf99598b71d266b5c"
+      }
+    ],
+    "variables_typed": [
+      {
+        "field_hash": {
+          "ts": "d398de18f4bb"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "9b73d32158f1bc014a285edee4beab8db104d3b1",
+        "severity": "minor",
+        "evidence": "computations/deltalambda/he4_magnus_omega2_sign_sparse_probe.py:140: `def partitions(…)` has 2 parameters without type annotation: n, maxpart — add `: type` (or `: Any` if the type genuinely is untyped) | computations/deltalambda/he4_magnus_omega2_sign_sparse_probe.py:151: `def _dim_estimate(…)` has 1 parameter without type annotation: shape — add `: type` (or `: Any` if the type genuinely is untyped) | computations/deltalambda/he4_magnus_omega2_sign_sparse_probe.py:162: `def q_int(…)` has 2 parameters without type annotation: k, q — add `: type` (or `: Any` if the type genuinely is untyped) | computations/deltalambda/he4_magnus_omega2_sign_sparse_probe.py:168: `def wedderburn_weight(…)` has 2 parameters without type annotation: shape, q — add `: type` (or `: Any` if the type genuinely is untyped) | computations/deltalambda/he4_magnus_omega2_sign_sparse_probe.py:243: `def block_structure(…)` has 1 parameter without type annotation: shape — add `: type` (or `: Any` if the type genuinely is untyped)"
+      },
+      {
+        "field_hash": {
+          "ts": "d398de18f4bb"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "024eaf98711d726a938cc7bcf99598b71d266b5c",
+        "severity": "minor",
+        "evidence": "computations/deltalambda/he4_magnus_omega2_sign_sparse_probe.py:140: `def partitions(…)` has 2 parameters without type annotation: n, maxpart — add `: type` (or `: Any` if the type genuinely is untyped) | computations/deltalambda/he4_magnus_omega2_sign_sparse_probe.py:151: `def _dim_estimate(…)` has 1 parameter without type annotation: shape — add `: type` (or `: Any` if the type genuinely is untyped) | computations/deltalambda/he4_magnus_omega2_sign_sparse_probe.py:162: `def q_int(…)` has 2 parameters without type annotation: k, q — add `: type` (or `: Any` if the type genuinely is untyped) | computations/deltalambda/he4_magnus_omega2_sign_sparse_probe.py:168: `def wedderburn_weight(…)` has 2 parameters without type annotation: shape, q — add `: type` (or `: Any` if the type genuinely is untyped) | computations/deltalambda/he4_magnus_omega2_sign_sparse_probe.py:243: `def block_structure(…)` has 1 parameter without type annotation: shape — add `: type` (or `: Any` if the type genuinely is untyped)"
+      }
+    ],
+    "has_references_to_paper": [
+      {
+        "field_hash": {
+          "ts": "d398de18f4bb"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "9b73d32158f1bc014a285edee4beab8db104d3b1",
+        "severity": "minor",
+        "evidence": "computations/deltalambda/he4_magnus_omega2_sign_sparse_probe.py:1: script's sidecar has no `references` field — the criterion reads metadata only and does not grep source for citations. Add an explicit `references: [...]` entry to the script's `.script-qa.json` (content-block labels like `prop:foo`, bibliography keys like `wenzl1988`), or set `references: []` if the script is pure infrastructure with no paper backing"
+      },
+      {
+        "field_hash": {
+          "ts": "d398de18f4bb"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "024eaf98711d726a938cc7bcf99598b71d266b5c",
+        "severity": "minor",
+        "evidence": "computations/deltalambda/he4_magnus_omega2_sign_sparse_probe.py:1: script's sidecar has no `references` field — the criterion reads metadata only and does not grep source for citations. Add an explicit `references: [...]` entry to the script's `.script-qa.json` (content-block labels like `prop:foo`, bibliography keys like `wenzl1988`), or set `references: []` if the script is pure infrastructure with no paper backing"
+      }
+    ],
+    "connected_to_ci_pipeline": [
+      {
+        "field_hash": {
+          "ts": "d398de18f4bb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "9b73d32158f1bc014a285edee4beab8db104d3b1"
+      },
+      {
+        "field_hash": {
+          "ts": "d398de18f4bb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "024eaf98711d726a938cc7bcf99598b71d266b5c"
+      }
+    ],
+    "deprecated": [
+      {
+        "field_hash": {
+          "ts": "d398de18f4bb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "9b73d32158f1bc014a285edee4beab8db104d3b1"
+      },
+      {
+        "field_hash": {
+          "ts": "d398de18f4bb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "024eaf98711d726a938cc7bcf99598b71d266b5c"
+      }
+    ],
+    "uses_library_framework_appropriately": [
+      {
+        "field_hash": {
+          "ts": "d398de18f4bb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "9b73d32158f1bc014a285edee4beab8db104d3b1"
+      },
+      {
+        "field_hash": {
+          "ts": "d398de18f4bb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "024eaf98711d726a938cc7bcf99598b71d266b5c"
+      }
+    ],
+    "assertions_are_falsifiable": [
+      {
+        "field_hash": {
+          "ts": "d398de18f4bb"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "9b73d32158f1bc014a285edee4beab8db104d3b1"
+      },
+      {
+        "field_hash": {
+          "ts": "d398de18f4bb"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "024eaf98711d726a938cc7bcf99598b71d266b5c"
+      }
+    ]
+  }
+}

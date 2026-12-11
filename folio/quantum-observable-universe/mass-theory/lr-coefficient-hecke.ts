@@ -4,8 +4,14 @@ export default proposition({
   label: "prop:lr-coefficient-hecke",
   title:
     "Littlewood-Richardson coefficient $c^\\lambda_{\\mu\\nu}$ for Iwahori-Hecke branching",
-  cites: ["wenzl1988", "ariki1996", "ram1991"],
+  cites: ["wenzl1988", "ariki1996", "ram1991", "macdonald1995", "geckpfeiffer2000", "stanley1999"],
+  provedIn: {
+    cite: "macdonald1995",
+    locator:
+      "Ch. I, §9 (Littlewood–Richardson rule and Yamanouchi skew-tableau count); q-invariance of parabolic restriction multiplicities for semisimple H_n(q) via Tits's deformation theorem in geckpfeiffer2000, Ch. 7",
+  },
   uses: [],
+  proofs: ["prf:lr-coefficient-hecke"],
   defines: [],
   tags: [
     "littlewood-richardson",
@@ -14,7 +20,7 @@ export default proposition({
     "wedderburn",
     "non-negative-integer",
   ],
-  lean: { ref: "qou:QOU.BraidsAndKnots.BraidKnot.LRCoefficientHecke" },
+  lean: { ref: "qou:QOU.BraidKnot.LRCoefficientHecke" },
   authorNotes: [
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring." },
     {

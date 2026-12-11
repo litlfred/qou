@@ -1,0 +1,2140 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-1510.00971v4",
+ "source": {
+  "file": "1510.00971v4.pdf",
+  "sha256": "456f1fff4cb8bf15c029231e65e5856612fe67764f22d3a9e49bbe564ed2f58c",
+  "bytes": 3025407,
+  "pages": 91,
+  "text_source": "embedded",
+  "extractor": "pymupdf",
+  "mtime": "2026-11-28T21:36:01Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "1510.00971",
+   "version": "4",
+   "primary_class": "math-ph",
+   "stamp_date": "24 Jan 2016"
+  },
+  "doi": null,
+  "title": "AN OVERVIEW OF PERIODIC ELLIPTIC OPERATORS",
+  "authors_raw": "PETER KUCHMENT",
+  "title_lines": [
+   "AN OVERVIEW OF PERIODIC ELLIPTIC",
+   "OPERATORS"
+  ],
+  "abstract": "The article surveys the main topics, techniques, and results of the theory of periodic operators arising in mathemati- cal physics and other areas. Close attention is paid to studying analytic properties of Bloch and Fermi varieties, which in\ufb02uence signi\ufb01cantly most spectral features of such operators. The approaches described are applicable not only to the stan- dard model example of Schr\u00a8odinger operator with periodic elec- tric potential \u2212\u2206+ V (x), but to a wide variety of elliptic periodic equations and systems, equations on graphs, \u2202-operator, and other operators on abelian coverings of compact bases. Important applications are mentioned. However, due to the size restrictions, they are not dealt with in details.",
+  "docinfo": {
+   "Producer": "pdfTeX-1.40.12",
+   "Creator": "LaTeX with hyperref package",
+   "CreationDate": "D:20160126025652Z"
+  },
+  "title_raw": "AN OVERVIEW OF PERIODIC ELLIPTIC OPERATORS",
+  "title_source": "text",
+  "title_verified": false,
+  "title_evidence": {
+   "heading": "AN OVERVIEW OF PERIODIC ELLIPTIC OPERATORS Contents Introduction 1 D - a brief sketch Euler\u2019s theorem Floquet-Lyapunov theory Hill operator Lattices in R n Periodic operators Floquet transform and direct integral decomposition Floquet transform Plancherel and Paley-Wiener type theorems Direct integr",
+   "outline": "Introduction",
+   "text": "AN OVERVIEW OF PERIODIC ELLIPTIC OPERATORS",
+   "corroborated_by": [],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Introduction",
+   "page": 3,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "3"
+  },
+  {
+   "level": 1,
+   "title": "1D - a brief sketch",
+   "page": 4,
+   "source": "outline",
+   "number": "1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "4"
+  },
+  {
+   "level": 2,
+   "title": "Euler's theorem",
+   "page": 4,
+   "source": "outline",
+   "number": "1.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "4"
+  },
+  {
+   "level": 2,
+   "title": "Floquet-Lyapunov theory",
+   "page": 4,
+   "source": "outline",
+   "number": "1.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "4"
+  },
+  {
+   "level": 2,
+   "title": "Hill operator",
+   "page": 6,
+   "source": "outline",
+   "number": "1.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "6"
+  },
+  {
+   "level": 1,
+   "title": "Lattices in Rn",
+   "page": 15,
+   "source": "outline",
+   "number": "2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "15"
+  },
+  {
+   "level": 1,
+   "title": "Periodic operators",
+   "page": 18,
+   "source": "outline",
+   "number": "3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "18"
+  },
+  {
+   "level": 1,
+   "title": "Floquet transform and direct integral decomposition",
+   "page": 20,
+   "source": "outline",
+   "number": "4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "20"
+  },
+  {
+   "level": 2,
+   "title": "Floquet transform",
+   "page": 20,
+   "source": "outline",
+   "number": "4.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "20"
+  },
+  {
+   "level": 2,
+   "title": "Plancherel and Paley-Wiener type theorems",
+   "page": 22,
+   "source": "outline",
+   "number": "4.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "22"
+  },
+  {
+   "level": 2,
+   "title": "Direct integral decomposition",
+   "page": 25,
+   "source": "outline",
+   "number": "4.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "25"
+  },
+  {
+   "level": 1,
+   "title": "Dispersion relation and all that",
+   "page": 25,
+   "source": "outline",
+   "number": "5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "25"
+  },
+  {
+   "level": 2,
+   "title": "Dispersion relation = Bloch variety",
+   "page": 25,
+   "source": "outline",
+   "number": "5.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "25"
+  },
+  {
+   "level": 2,
+   "title": "Dispersion relation and the spectrum",
+   "page": 26,
+   "source": "outline",
+   "number": "5.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "26"
+  },
+  {
+   "level": 2,
+   "title": "Periodic operators as perturbations of the free ones.",
+   "page": 28,
+   "source": "outline",
+   "number": "5.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Born-Karman approximation",
+   "page": 29,
+   "source": "outline",
+   "number": "5.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "29"
+  },
+  {
+   "level": 2,
+   "title": "Analytic properties of the dispersion relation BH",
+   "page": 30,
+   "source": "outline",
+   "number": "5.5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "30"
+  },
+  {
+   "level": 2,
+   "title": "Floquet variety",
+   "page": 30,
+   "source": "outline",
+   "number": "5.6",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "30"
+  },
+  {
+   "level": 2,
+   "title": "Non-algebraicity",
+   "page": 31,
+   "source": "outline",
+   "number": "5.7",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "31"
+  },
+  {
+   "level": 2,
+   "title": "Irreducibility",
+   "page": 31,
+   "source": "outline",
+   "number": "5.8",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "31"
+  },
+  {
+   "level": 2,
+   "title": "Extrema",
+   "page": 34,
+   "source": "outline",
+   "number": "5.9",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Dirac cones",
+   "page": 37,
+   "source": "outline",
+   "number": "5.10",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Fermi surfaces",
+   "page": 38,
+   "source": "outline",
+   "number": "5.11",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "38"
+  },
+  {
+   "level": 2,
+   "title": "Bloch bundles",
+   "page": 40,
+   "source": "outline",
+   "number": "5.12",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "40"
+  },
+  {
+   "level": 2,
+   "title": "Analyticity in the space of parameters",
+   "page": 41,
+   "source": "outline",
+   "number": "5.13",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "41"
+  },
+  {
+   "level": 2,
+   "title": "Inverse problems",
+   "page": 42,
+   "source": "outline",
+   "number": "5.14",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "42"
+  },
+  {
+   "level": 1,
+   "title": "Spectral structure of periodic elliptic operators",
+   "page": 45,
+   "source": "outline",
+   "number": "6",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "45"
+  },
+  {
+   "level": 2,
+   "title": "Spectral gaps",
+   "page": 46,
+   "source": "outline",
+   "number": "6.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "46"
+  },
+  {
+   "level": 2,
+   "title": "Eigenfunction expansion",
+   "page": 49,
+   "source": "outline",
+   "number": "6.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "49"
+  },
+  {
+   "level": 2,
+   "title": "Absolutely continuous, pure point, and singular continuous parts of the spectrum",
+   "page": 50,
+   "source": "outline",
+   "number": "6.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "50"
+  },
+  {
+   "level": 2,
+   "title": "Spectral asymptotics",
+   "page": 55,
+   "source": "outline",
+   "number": "6.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "55"
+  },
+  {
+   "level": 2,
+   "title": "Wannier functions",
+   "page": 55,
+   "source": "outline",
+   "number": "6.5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "55"
+  },
+  {
+   "level": 2,
+   "title": "Impurity spectra",
+   "page": 57,
+   "source": "outline",
+   "number": "6.6",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "57"
+  },
+  {
+   "level": 1,
+   "title": "Threshold effects",
+   "page": 58,
+   "source": "outline",
+   "number": "7",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "58"
+  },
+  {
+   "level": 2,
+   "title": "Homogenization",
+   "page": 58,
+   "source": "outline",
+   "number": "7.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "58"
+  },
+  {
+   "level": 2,
+   "title": "Liouville theorems",
+   "page": 59,
+   "source": "outline",
+   "number": "7.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "59"
+  },
+  {
+   "level": 2,
+   "title": "Green's function",
+   "page": 60,
+   "source": "outline",
+   "number": "7.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "60"
+  },
+  {
+   "level": 2,
+   "title": "Impurity spectra in gaps",
+   "page": 60,
+   "source": "outline",
+   "number": "7.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "60"
+  },
+  {
+   "level": 1,
+   "title": "Solutions",
+   "page": 60,
+   "source": "outline",
+   "number": "8",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "60"
+  },
+  {
+   "level": 2,
+   "title": "Floquet-Bloch expansions",
+   "page": 61,
+   "source": "outline",
+   "number": "8.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "61"
+  },
+  {
+   "level": 2,
+   "title": "Generalized eigenfunctions and Shnol'-Bloch theorems",
+   "page": 61,
+   "source": "outline",
+   "number": "8.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "61"
+  },
+  {
+   "level": 2,
+   "title": "Positive solutions",
+   "page": 63,
+   "source": "outline",
+   "number": "8.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "63"
+  },
+  {
+   "level": 2,
+   "title": "Inhomogeneous equations",
+   "page": 63,
+   "source": "outline",
+   "number": "8.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "63"
+  },
+  {
+   "level": 1,
+   "title": "Miscellany",
+   "page": 63,
+   "source": "outline",
+   "number": "9",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "63"
+  },
+  {
+   "level": 2,
+   "title": "Parabolic time-periodic equations",
+   "page": 63,
+   "source": "outline",
+   "number": "9.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "63"
+  },
+  {
+   "level": 2,
+   "title": "Semi-crystals",
+   "page": 64,
+   "source": "outline",
+   "number": "9.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "64"
+  },
+  {
+   "level": 2,
+   "title": "Photonic crystals",
+   "page": 64,
+   "source": "outline",
+   "number": "9.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "64"
+  },
+  {
+   "level": 2,
+   "title": "Waveguides",
+   "page": 65,
+   "source": "outline",
+   "number": "9.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "65"
+  },
+  {
+   "level": 2,
+   "title": "Coverings and non-commutative versions",
+   "page": 65,
+   "source": "outline",
+   "number": "9.5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "65"
+  },
+  {
+   "level": 1,
+   "title": "Acknowledgments",
+   "page": 66,
+   "source": "outline",
+   "number": "10",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "66"
+  },
+  {
+   "level": 1,
+   "title": "References",
+   "page": 66,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "66"
+  }
+ ],
+ "toc_source": "outline",
+ "toc_undetermined_reason": null,
+ "figures": [
+  {
+   "kind": "figure",
+   "number": "1",
+   "title": "The graph of the free discriminant. of the discriminant in presence of a periodic potential have also been studied thoroughly (see, e.g., [118,276,386]). As in the free case, it is an entire function of exponential order 1/2: |\u2206(\u03bb)| \u2264CeC|\u03bb|1/2",
+   "page": 8,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "2",
+   "title": "Discriminant for a periodic Hill equation. Notice that the extrema of the free discriminant are located exactly on the boundary of the horizontal strip |\u2206| \u22642. They get shifted in the periodic case (without any new ones being created), but cannot move into the interior of this strip (see detailed co",
+   "page": 8,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "3",
+   "title": "Stability zones (spectral bands), shown in red, are separated by the instability zones (spectral gaps)",
+   "page": 9,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "4",
+   "title": "The dispersion relation (over the whole quasi-momentum line) of the free operator",
+   "page": 12,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "5",
+   "title": "The dispersion relation of the free operator. One can see that the seeming complexity of the dispersion relation even in the free case, is an illusion, since one observes a single period view of a periodic sequence of parabolas",
+   "page": 12,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "6",
+   "title": "The dispersion relation in presence of a potential. some gaps are opening. However, it seems that over [0, \u03c0] each branch is still monotonic. Let us see why this is indeed true: Lemma 1.16",
+   "page": 13,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "7",
+   "title": "Non-monotonicity is impossible",
+   "page": 14,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "8",
+   "title": "No band overlap",
+   "page": 14,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "9",
+   "title": "A lattice and its fundamental domain (shaded)",
+   "page": 16,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "10",
+   "title": "A real and its reciprocal lattices",
+   "page": 16,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "11",
+   "title": "A Brillouin zone of a lattice. The particular choice of a lattice does not matter in many, and does matter in some results, but for the sake of simplicity, we will assume, unless noted otherwise, that (2.3)",
+   "page": 17,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "12",
+   "title": "The dispersion relation of a non-free operator, drawn over a Brillouin zone",
+   "page": 27,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "13",
+   "title": "Dirac cones for the tight-binding model of graphene. Such conical structures are usually unstable under perturbation of parameters (e.g., the potential) of the operator. However, it has been noticed that if the structure has honeycomb lattice symmetry, preserved under perturbation, this protects the",
+   "page": 37,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "14",
+   "title": "Dirac cones for the honeycomb structure. came into play) for the tight binding model of the discrete honeycomb lattice by Wallace [393], which provides an approximate picture of the graphene\u2019s \ufb01rst two dispersion bands. An in\ufb01nite-band quantum graph model, which has an in\ufb01nite-dimensional freedom of",
+   "page": 38,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "38"
+  },
+  {
+   "kind": "figure",
+   "number": "15",
+   "title": "The Fermi surface of Niobium (Nb). The picture is borrowed from the URL [141], where one can \ufb01nd many more (often more complex) pictures of Fermi surfaces",
+   "page": 40,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "40"
+  },
+  {
+   "kind": "figure",
+   "number": "16",
+   "title": "A composite band composed of three spectral bands",
+   "page": 41,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "41"
+  },
+  {
+   "kind": "figure",
+   "number": "17",
+   "title": "A decorated graph (left). An antenna implementing the concept(right)",
+   "page": 49,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "49"
+  },
+  {
+   "kind": "figure",
+   "number": "18",
+   "title": "A compactly supported eigenfunction on a quantum graph",
+   "page": 53,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "19",
+   "title": "a) Dispersion relation. b) The corresponding density of states",
+   "page": 55,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "55"
+  },
+  {
+   "kind": "figure",
+   "number": "20",
+   "title": "Impurity eigenvalues on a band-gap structured spectrum",
+   "page": 57,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "57"
+  }
+ ],
+ "pages": [
+  {
+   "physical": 1,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 2,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 3,
+   "label": "3",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "4",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 6,
+   "label": "6",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 7,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 8,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 9,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 10,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 11,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 12,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 13,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 14,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 15,
+   "label": "15",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 16,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 17,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 18,
+   "label": "18",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 19,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 20,
+   "label": "20",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 21,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 22,
+   "label": "22",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 23,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 24,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 25,
+   "label": "25",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 26,
+   "label": "26",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 27,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 28,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 29,
+   "label": "29",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 30,
+   "label": "30",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 31,
+   "label": "31",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 32,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 33,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 34,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 35,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 36,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 37,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 38,
+   "label": "38",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 39,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 40,
+   "label": "40",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 41,
+   "label": "41",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 42,
+   "label": "42",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 43,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 44,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 45,
+   "label": "45",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 46,
+   "label": "46",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 47,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 48,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 49,
+   "label": "49",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 50,
+   "label": "50",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 51,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 52,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 53,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 54,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 55,
+   "label": "55",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 56,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 57,
+   "label": "57",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 58,
+   "label": "58",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 59,
+   "label": "59",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 60,
+   "label": "60",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 61,
+   "label": "61",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 62,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 63,
+   "label": "63",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 64,
+   "label": "64",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 65,
+   "label": "65",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 66,
+   "label": "66",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 67,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 68,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 69,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 70,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 71,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 72,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 73,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 74,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 75,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 76,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 77,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 78,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 79,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 80,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 81,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 82,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 83,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 84,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 85,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 86,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 87,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 88,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 89,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 90,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 91,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 3,
+   "n_chars": 3081,
+   "n_words": 466,
+   "label_start": null,
+   "label_end": "3"
+  },
+  {
+   "id": "sec-000-introduction",
+   "number": null,
+   "title": "Introduction",
+   "level": 1,
+   "page_start": 3,
+   "page_end": 4,
+   "n_chars": 2833,
+   "n_words": 450,
+   "label_start": "3",
+   "label_end": "4"
+  },
+  {
+   "id": "sec-001-1-1d---a-brief-sketch",
+   "number": "1",
+   "title": "1D - a brief sketch",
+   "level": 1,
+   "page_start": 4,
+   "page_end": 4,
+   "n_chars": 1478,
+   "n_words": 257,
+   "label_start": "4",
+   "label_end": "4"
+  },
+  {
+   "id": "sec-002-12-floquet-lyapunov-theory",
+   "number": "1.2",
+   "title": "Floquet-Lyapunov theory",
+   "level": 2,
+   "page_start": 4,
+   "page_end": 6,
+   "n_chars": 2328,
+   "n_words": 424,
+   "label_start": "4",
+   "label_end": "6"
+  },
+  {
+   "id": "sec-003-13-hill-operator",
+   "number": "1.3",
+   "title": "Hill operator",
+   "level": 2,
+   "page_start": 6,
+   "page_end": 15,
+   "n_chars": 12981,
+   "n_words": 2288,
+   "label_start": "6",
+   "label_end": "15"
+  },
+  {
+   "id": "sec-004-2-lattices-in-rn",
+   "number": "2",
+   "title": "Lattices in Rn",
+   "level": 1,
+   "page_start": 15,
+   "page_end": 18,
+   "n_chars": 3381,
+   "n_words": 603,
+   "label_start": "15",
+   "label_end": "18"
+  },
+  {
+   "id": "sec-005-3-periodic-operators",
+   "number": "3",
+   "title": "Periodic operators",
+   "level": 1,
+   "page_start": 18,
+   "page_end": 20,
+   "n_chars": 4402,
+   "n_words": 708,
+   "label_start": "18",
+   "label_end": "20"
+  },
+  {
+   "id": "sec-006-4-floquet-transform-and-direct-integral-decompos",
+   "number": "4",
+   "title": "Floquet transform and direct integral decomposition",
+   "level": 1,
+   "page_start": 20,
+   "page_end": 22,
+   "n_chars": 3964,
+   "n_words": 706,
+   "label_start": "20",
+   "label_end": "22"
+  },
+  {
+   "id": "sec-007-42-plancherel-and-paley-wiener-type-theorems",
+   "number": "4.2",
+   "title": "Plancherel and Paley-Wiener type theorems",
+   "level": 2,
+   "page_start": 22,
+   "page_end": 25,
+   "n_chars": 5618,
+   "n_words": 1009,
+   "label_start": "22",
+   "label_end": "25"
+  },
+  {
+   "id": "sec-008-43-direct-integral-decomposition",
+   "number": "4.3",
+   "title": "Direct integral decomposition",
+   "level": 2,
+   "page_start": 25,
+   "page_end": 25,
+   "n_chars": 298,
+   "n_words": 54,
+   "label_start": "25",
+   "label_end": "25"
+  },
+  {
+   "id": "sec-009-5-dispersion-relation-and-all-that",
+   "number": "5",
+   "title": "Dispersion relation and all that",
+   "level": 1,
+   "page_start": 25,
+   "page_end": 25,
+   "n_chars": 233,
+   "n_words": 39,
+   "label_start": "25",
+   "label_end": "25"
+  },
+  {
+   "id": "sec-010-51-dispersion-relation-bloch-variety",
+   "number": "5.1",
+   "title": "Dispersion relation = Bloch variety",
+   "level": 2,
+   "page_start": 25,
+   "page_end": 26,
+   "n_chars": 617,
+   "n_words": 106,
+   "label_start": "25",
+   "label_end": "26"
+  },
+  {
+   "id": "sec-011-52-dispersion-relation-and-the-spectrum",
+   "number": "5.2",
+   "title": "Dispersion relation and the spectrum",
+   "level": 2,
+   "page_start": 26,
+   "page_end": 28,
+   "n_chars": 3781,
+   "n_words": 686,
+   "label_start": "26",
+   "label_end": null
+  },
+  {
+   "id": "sec-012-53-periodic-operators-as-perturbations-of-the-fr",
+   "number": "5.3",
+   "title": "Periodic operators as perturbations of the free ones.",
+   "level": 2,
+   "page_start": 28,
+   "page_end": 29,
+   "n_chars": 1616,
+   "n_words": 256,
+   "label_start": null,
+   "label_end": "29"
+  },
+  {
+   "id": "sec-013-54-born-karman-approximation",
+   "number": "5.4",
+   "title": "Born-Karman approximation",
+   "level": 2,
+   "page_start": 29,
+   "page_end": 30,
+   "n_chars": 1461,
+   "n_words": 249,
+   "label_start": "29",
+   "label_end": "30"
+  },
+  {
+   "id": "sec-014-55-analytic-properties-of-the-dispersion-relatio",
+   "number": "5.5",
+   "title": "Analytic properties of the dispersion relation BH",
+   "level": 2,
+   "page_start": 30,
+   "page_end": 30,
+   "n_chars": 1007,
+   "n_words": 172,
+   "label_start": "30",
+   "label_end": "30"
+  },
+  {
+   "id": "sec-015-56-floquet-variety",
+   "number": "5.6",
+   "title": "Floquet variety",
+   "level": 2,
+   "page_start": 30,
+   "page_end": 31,
+   "n_chars": 506,
+   "n_words": 90,
+   "label_start": "30",
+   "label_end": "31"
+  },
+  {
+   "id": "sec-016-57-non-algebraicity",
+   "number": "5.7",
+   "title": "Non-algebraicity",
+   "level": 2,
+   "page_start": 31,
+   "page_end": 31,
+   "n_chars": 441,
+   "n_words": 73,
+   "label_start": "31",
+   "label_end": "31"
+  },
+  {
+   "id": "sec-017-58-irreducibility",
+   "number": "5.8",
+   "title": "Irreducibility",
+   "level": 2,
+   "page_start": 31,
+   "page_end": 34,
+   "n_chars": 7187,
+   "n_words": 1203,
+   "label_start": "31",
+   "label_end": null
+  },
+  {
+   "id": "sec-018-59-extrema",
+   "number": "5.9",
+   "title": "Extrema",
+   "level": 2,
+   "page_start": 34,
+   "page_end": 37,
+   "n_chars": 7099,
+   "n_words": 1167,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-019-510-dirac-cones",
+   "number": "5.10",
+   "title": "Dirac cones",
+   "level": 2,
+   "page_start": 37,
+   "page_end": 38,
+   "n_chars": 2389,
+   "n_words": 359,
+   "label_start": null,
+   "label_end": "38"
+  },
+  {
+   "id": "sec-020-511-fermi-surfaces",
+   "number": "5.11",
+   "title": "Fermi surfaces",
+   "level": 2,
+   "page_start": 38,
+   "page_end": 40,
+   "n_chars": 3343,
+   "n_words": 584,
+   "label_start": "38",
+   "label_end": "40"
+  },
+  {
+   "id": "sec-021-512-bloch-bundles",
+   "number": "5.12",
+   "title": "Bloch bundles",
+   "level": 2,
+   "page_start": 40,
+   "page_end": 41,
+   "n_chars": 1679,
+   "n_words": 276,
+   "label_start": "40",
+   "label_end": "41"
+  },
+  {
+   "id": "sec-022-513-analyticity-in-the-space-of-parameters",
+   "number": "5.13",
+   "title": "Analyticity in the space of parameters",
+   "level": 2,
+   "page_start": 41,
+   "page_end": 42,
+   "n_chars": 536,
+   "n_words": 87,
+   "label_start": "41",
+   "label_end": "42"
+  },
+  {
+   "id": "sec-023-514-inverse-problems",
+   "number": "5.14",
+   "title": "Inverse problems",
+   "level": 2,
+   "page_start": 42,
+   "page_end": 45,
+   "n_chars": 6450,
+   "n_words": 1080,
+   "label_start": "42",
+   "label_end": "45"
+  },
+  {
+   "id": "sec-024-6-spectral-structure-of-periodic-elliptic-operat",
+   "number": "6",
+   "title": "Spectral structure of periodic elliptic operators",
+   "level": 1,
+   "page_start": 45,
+   "page_end": 46,
+   "n_chars": 678,
+   "n_words": 111,
+   "label_start": "45",
+   "label_end": "46"
+  },
+  {
+   "id": "sec-025-61-spectral-gaps",
+   "number": "6.1",
+   "title": "Spectral gaps",
+   "level": 2,
+   "page_start": 46,
+   "page_end": 49,
+   "n_chars": 7950,
+   "n_words": 1302,
+   "label_start": "46",
+   "label_end": "49"
+  },
+  {
+   "id": "sec-026-62-eigenfunction-expansion",
+   "number": "6.2",
+   "title": "Eigenfunction expansion",
+   "level": 2,
+   "page_start": 49,
+   "page_end": 50,
+   "n_chars": 1850,
+   "n_words": 303,
+   "label_start": "49",
+   "label_end": "50"
+  },
+  {
+   "id": "sec-027-63-absolutely-continuous-pure-point-and-singular",
+   "number": "6.3",
+   "title": "Absolutely continuous, pure point, and singular continuous parts of the spectrum",
+   "level": 2,
+   "page_start": 50,
+   "page_end": 55,
+   "n_chars": 9100,
+   "n_words": 1451,
+   "label_start": "50",
+   "label_end": "55"
+  },
+  {
+   "id": "sec-028-64-spectral-asymptotics",
+   "number": "6.4",
+   "title": "Spectral asymptotics",
+   "level": 2,
+   "page_start": 55,
+   "page_end": 55,
+   "n_chars": 431,
+   "n_words": 60,
+   "label_start": "55",
+   "label_end": "55"
+  },
+  {
+   "id": "sec-029-65-wannier-functions",
+   "number": "6.5",
+   "title": "Wannier functions",
+   "level": 2,
+   "page_start": 55,
+   "page_end": 57,
+   "n_chars": 3566,
+   "n_words": 566,
+   "label_start": "55",
+   "label_end": "57"
+  },
+  {
+   "id": "sec-030-66-impurity-spectra",
+   "number": "6.6",
+   "title": "Impurity spectra",
+   "level": 2,
+   "page_start": 57,
+   "page_end": 58,
+   "n_chars": 3089,
+   "n_words": 490,
+   "label_start": "57",
+   "label_end": "58"
+  },
+  {
+   "id": "sec-031-7-threshold-effects",
+   "number": "7",
+   "title": "Threshold effects",
+   "level": 1,
+   "page_start": 58,
+   "page_end": 58,
+   "n_chars": 644,
+   "n_words": 108,
+   "label_start": "58",
+   "label_end": "58"
+  },
+  {
+   "id": "sec-032-71-homogenization",
+   "number": "7.1",
+   "title": "Homogenization",
+   "level": 2,
+   "page_start": 58,
+   "page_end": 59,
+   "n_chars": 1182,
+   "n_words": 182,
+   "label_start": "58",
+   "label_end": "59"
+  },
+  {
+   "id": "sec-033-72-liouville-theorems",
+   "number": "7.2",
+   "title": "Liouville theorems",
+   "level": 2,
+   "page_start": 59,
+   "page_end": 60,
+   "n_chars": 3756,
+   "n_words": 596,
+   "label_start": "59",
+   "label_end": "60"
+  },
+  {
+   "id": "sec-034-74-impurity-spectra-in-gaps",
+   "number": "7.4",
+   "title": "Impurity spectra in gaps",
+   "level": 2,
+   "page_start": 60,
+   "page_end": 60,
+   "n_chars": 232,
+   "n_words": 35,
+   "label_start": "60",
+   "label_end": "60"
+  },
+  {
+   "id": "sec-035-8-solutions",
+   "number": "8",
+   "title": "Solutions",
+   "level": 1,
+   "page_start": 60,
+   "page_end": 61,
+   "n_chars": 227,
+   "n_words": 32,
+   "label_start": "60",
+   "label_end": "61"
+  },
+  {
+   "id": "sec-036-81-floquet-bloch-expansions",
+   "number": "8.1",
+   "title": "Floquet-Bloch expansions",
+   "level": 2,
+   "page_start": 61,
+   "page_end": 61,
+   "n_chars": 1483,
+   "n_words": 222,
+   "label_start": "61",
+   "label_end": "61"
+  },
+  {
+   "id": "sec-037-82-generalized-eigenfunctions-and-shnol-bloch-th",
+   "number": "8.2",
+   "title": "Generalized eigenfunctions and Shnol'-Bloch theorems",
+   "level": 2,
+   "page_start": 61,
+   "page_end": 63,
+   "n_chars": 3035,
+   "n_words": 509,
+   "label_start": "61",
+   "label_end": "63"
+  },
+  {
+   "id": "sec-038-83-positive-solutions",
+   "number": "8.3",
+   "title": "Positive solutions",
+   "level": 2,
+   "page_start": 63,
+   "page_end": 63,
+   "n_chars": 346,
+   "n_words": 55,
+   "label_start": "63",
+   "label_end": "63"
+  },
+  {
+   "id": "sec-039-84-inhomogeneous-equations",
+   "number": "8.4",
+   "title": "Inhomogeneous equations",
+   "level": 2,
+   "page_start": 63,
+   "page_end": 63,
+   "n_chars": 402,
+   "n_words": 61,
+   "label_start": "63",
+   "label_end": "63"
+  },
+  {
+   "id": "sec-040-9-miscellany",
+   "number": "9",
+   "title": "Miscellany",
+   "level": 1,
+   "page_start": 63,
+   "page_end": 63,
+   "n_chars": 0,
+   "n_words": 0,
+   "label_start": "63",
+   "label_end": "63"
+  },
+  {
+   "id": "sec-041-91-parabolic-time-periodic-equations",
+   "number": "9.1",
+   "title": "Parabolic time-periodic equations",
+   "level": 2,
+   "page_start": 63,
+   "page_end": 64,
+   "n_chars": 2579,
+   "n_words": 407,
+   "label_start": "63",
+   "label_end": "64"
+  },
+  {
+   "id": "sec-042-92-semi-crystals",
+   "number": "9.2",
+   "title": "Semi-crystals",
+   "level": 2,
+   "page_start": 64,
+   "page_end": 64,
+   "n_chars": 551,
+   "n_words": 84,
+   "label_start": "64",
+   "label_end": "64"
+  },
+  {
+   "id": "sec-043-93-photonic-crystals",
+   "number": "9.3",
+   "title": "Photonic crystals",
+   "level": 2,
+   "page_start": 64,
+   "page_end": 65,
+   "n_chars": 570,
+   "n_words": 83,
+   "label_start": "64",
+   "label_end": "65"
+  },
+  {
+   "id": "sec-044-94-waveguides",
+   "number": "9.4",
+   "title": "Waveguides",
+   "level": 2,
+   "page_start": 65,
+   "page_end": 65,
+   "n_chars": 828,
+   "n_words": 118,
+   "label_start": "65",
+   "label_end": "65"
+  },
+  {
+   "id": "sec-045-95-coverings-and-non-commutative-versions",
+   "number": "9.5",
+   "title": "Coverings and non-commutative versions",
+   "level": 2,
+   "page_start": 65,
+   "page_end": 66,
+   "n_chars": 2034,
+   "n_words": 311,
+   "label_start": "65",
+   "label_end": "66"
+  },
+  {
+   "id": "sec-046-references",
+   "number": null,
+   "title": "References",
+   "level": 1,
+   "page_start": 66,
+   "page_end": 66,
+   "n_chars": 0,
+   "n_words": 0,
+   "label_start": "66",
+   "label_end": "66"
+  },
+  {
+   "id": "sec-047-10-acknowledgments",
+   "number": "10",
+   "title": "Acknowledgments",
+   "level": 1,
+   "page_start": 66,
+   "page_end": 91,
+   "n_chars": 77953,
+   "n_words": 11621,
+   "label_start": "66",
+   "label_end": null
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 51,
+  "toc_inferred_entries": 0,
+  "figure_entries": 20,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "toc_alignment": {
+   "listed_not_found": {
+    "count": 3,
+    "items": [
+     "Extrema",
+     "Dirac cones",
+     "Waveguides"
+    ]
+   },
+   "found_not_listed": {
+    "count": 1,
+    "items": [
+     "5 19, the spectrum of the Schr\u00a8odinger operator with periodic potential is absolutely continuous."
+    ]
+   },
+   "page_mismatch": {
+    "count": 0,
+    "items": []
+   }
+  },
+  "sections": 49,
+  "chars_total": 201195,
+  "furniture_lines_stripped": 0
+ }
+}

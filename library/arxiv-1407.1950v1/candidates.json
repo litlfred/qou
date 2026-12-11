@@ -1,0 +1,29 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "arxiv-1407.1950v1",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "f2aea089fbe26a6addac115aa2cb75d1b30c26110553488c6f13d0f321dc2e3b",
+  "file": "1407.1950v1.pdf"
+ },
+ "provenance": {
+  "title": "An addressable quantum dot qubit with fault-tolerant control \ufb01delity",
+  "authors": "Dehollain,1 J.T. Muhonen,1 F.E. Hudson,1 K.M. Itoh,3 A. Morello,1 and A.S. Dzurak1",
+  "arxiv": {
+   "id": "1407.1950",
+   "version": "1",
+   "primary_class": "cond-mat.mes-hall",
+   "stamp_date": "8 Jul 2014"
+  },
+  "doi": null
+ },
+ "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
+ "summary": {
+  "candidates": 0,
+  "by_kind": {},
+  "formalization_candidates": 0
+ },
+ "candidates": []
+}

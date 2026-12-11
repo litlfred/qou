@@ -5,7 +5,7 @@ export default definition({
   defines: ["motivic-mass-measure"],
   title: "Motivic mass measure $\\mu$ on the brane arc space",
   tags: ["motivic", "mass", "lefschetz", "grobner-shirshov", "arc-space"],
-  uses: ["thm:wedderburn-mass-formula"],
+  uses: ["thm:wedderburn-mass-formula", "def:motivic-base-ring", "def:arc-space"],
   cites: ["kontsevich1995", "denef-loeser2001"],
   lean: {
     ref: "qou:QOU.BraidsKnots.MotivicMassMeasure",

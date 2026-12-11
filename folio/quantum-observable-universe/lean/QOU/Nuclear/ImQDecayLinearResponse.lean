@@ -22,7 +22,7 @@ Base ring is `ℂ` by necessity (§7c archimedean side): complex conjugation and
 `Im` projection are the content. No `sorry`.
 
 -- Ref: [leitner2026] conj:im-q-physical-role
--- Ref: [murakami-murakami2001] complex volume 𝔙 = Vol + i·CS
+-- Ref: [murakami-murakami2001] Theorem 4.9 & Conjecture 5.1 (real modulus); [murakami-murakami-okamoto-takata-yokota2002] complexified volume 𝔙 = Vol + i·CS
 -/
 
 namespace QOU.QBeta

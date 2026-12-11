@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "forster1981",
+  "type": "book",
+  "title": "Lectures on Riemann Surfaces",
+  "author": [
+    {
+      "family": "Forster",
+      "given": "Otto"
+    }
+  ],
+  "publisher": "Springer",
+  "publisher-place": "New York",
+  "collection-title": "Graduate Texts in Mathematics",
+  "collection-number": "81",
+  "issued": {
+    "date-parts": [
+      [
+        1981
+      ]
+    ]
+  },
+  "DOI": "10.1007/978-1-4612-5961-9",
+  "URL": "https://doi.org/10.1007/978-1-4612-5961-9",
+  "note": "Graduate Texts in Mathematics 81; metadata verified via CrossRef (DOI 10.1007/978-1-4612-5961-9). Cited for Theorem 17.14 (the Riemann-Hurwitz formula 2g - 2 = n*(2g' - 2) + b for a non-constant holomorphic map of compact Riemann surfaces)."
+}

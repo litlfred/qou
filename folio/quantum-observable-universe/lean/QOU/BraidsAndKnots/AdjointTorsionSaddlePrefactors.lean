@@ -44,8 +44,8 @@ $(-2,3,7)$ pretzel (`m016`), and the 2-component lepton / electroweak links:
      flattening `f' = (1, 1, 1)` on the `GeneratedGluing.K52` shape triple `(ξ, ξ² - ξ + 2, ξ)`
      for any root of `P(ξ) = ξ³ - 2ξ² + 3ξ - 1 = 0` over `[CommRing R]`.
    - Proves `twoTauDgMu52 ξ = 3ξ² - 3ξ + 5` with `ξ * twoTauDgMu52 ξ = 3ξ² - 4ξ + 3 = P'(ξ)`
-     (promoting the numerical closed form of `one_loop_ohtsuki_5_2_crosscheck_probe.py` to an
-     unconditional ring theorem), `twoTauDgLam52 ξ = -26ξ² + 38ξ - 50`, and exact cusp shape
+     (deriving the exact closed form in `ℤ[ξ]/(ξ³ - 2ξ² + 3ξ - 1)` unconditionally over any
+     `[CommRing R]`), `twoTauDgLam52 ξ = -26ξ² + 38ξ - 50`, and exact cusp shape
      `-4ξ² + 4ξ - 10`.
    - Along the Vieta locus `(e₁, e₂, e₃) = (2, 3, 1)`, proves the 3-saddle torsion norm
      `∏_{j=0}^2 (2 τ_{DG,μ}(5₂; ξ_j)) = 23 = -disc(P)` and the Vandermonde-cleared Euler–Jacobi
@@ -64,14 +64,15 @@ $(-2,3,7)$ pretzel (`m016`), and the 2-component lepton / electroweak links:
 
 4. **Section 4 — Division-Free Two-Variable Alexander Lepton-Link Ordering Inversion & Torus-Link
    Quantum Integers:**
-   - Proves over strict ordered commutative rings that at `1 < q` and `q - q⁻¹ < 1` (`q₀ ≈ 1.11`),
+   - Proves over strict ordered commutative rings that at `1 < q` and `q - q⁻¹ < 1` (`q² - q - 1 < 0`),
      the two-variable Alexander polynomials of `(e, μ, τ)` satisfy `0 < Δ_τ(q,q) < Δ_e(q,q) < Δ_μ(q,q)`
      and `Δ_τ(q,q⁻¹) < 0 < Δ_e(q,q⁻¹) < Δ_μ(q,q⁻¹)` (inverting physical mass order $e < \mu < \tau$),
      while diagonal symmetrized Alexander polynomials of `T(2, 2k)` reproduce `[k]_q` (`k = 1..4`).
 
--- Ref: [dimofte-garoufalidis2013] Dimofte & Garoufalidis, Adv. Theor. Math. Phys. 17 (2013), arXiv:1202.6268
+-- Ref: [dimofte-garoufalidis-2013] Dimofte & Garoufalidis, Geom. Topol. 17 (2013), 1253–1315; arXiv:1202.6268, Defns. 1.1–1.2, Thms. 1.3–1.4
 -- Ref: [ohtsuki2016] Ohtsuki, Quantum Topol. 7 (2016) 669-735
--- Ref: [garoufalidis-gu-marino2023peacock] Garoufalidis, Gu & Marino, Commun. Math. Phys. 386 (2021), arXiv:2012.00062
+-- Ref: [garoufalidis-gu-marino2021] Garoufalidis, Gu & Mariño, Commun. Math. Phys. 386 (2021), 469–493; arXiv:2007.10190
+-- Ref: [garoufalidis-gu-marino2023peacock] Garoufalidis, Gu & Mariño, Res. Math. Sci. 10 (2023), Paper No. 29; arXiv:2012.00062, §3.1 eq. (60)
 -/
 
 set_option autoImplicit false

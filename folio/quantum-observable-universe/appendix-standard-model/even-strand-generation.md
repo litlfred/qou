@@ -23,6 +23,6 @@ $p_2 = \sum_i y_i^2$. $\square$
 **Scope.** Each part contains exactly one of $\Lambda^1 = 5$ and $\Lambda^4 \cong \bar 5$, so
 neither contains a vector-like $5 \oplus \bar 5$. With odd strands, a two-strand state is a
 wedge, which is the Fermi channel of
-[`prop:hecke-sign-channel-is-fermi`](hecke-sign-channel-is-fermi.md). The $\mathbb{Z}/2$
+[the Hecke sign-channel proposition](hecke-sign-channel-is-fermi.md). The $\mathbb{Z}/2$
 grading by strand count is free. Two things are still inputs: that strands are odd, and the
 sign that takes the even part (rather than the odd part) as matter.

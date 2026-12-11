@@ -7,6 +7,7 @@
 # `publish-main` job of the platform's folio-staging.yml (which build.yml
 # calls), so the result is the same whichever route ran:
 #
+#   0a. beans remount   branch-store.ts mount --id beans: beans/ at its branch tip
 #   0. qa-gate          scripts/generate-accuracy-scorecard.py --check --qa-report
 #                       (fail-fast if ACCURACY.md drifted or an upstream witness failed)
 #   0b. qa-publish      scripts/qa-publish-local.sh: the QA writers qou.json
@@ -52,13 +53,49 @@ if [ "$SHA" != "$(git rev-parse origin/main)" ]; then
   echo "publish-main-local: HEAD $SHA is not origin/main; pull first." >&2; exit 2
 fi
 
+# The work plan (beans/) is a state-branch MOUNT, not part of main's tree, so
+# a checkout's copy is only as fresh as its last mount. A publish from a stale
+# mount overwrites the newer /beans/ page Actions published (2026-11-29: a
+# 14:18 mount reverted the 15:53 page and dropped milestone qou-b86f). Remount
+# at the branch tip first; the mount refuses rather than discard unpushed edits.
+echo "== publish-main-local: remount beans/ at its state-branch tip"
+# Only the beans graph: `state:mount` exits 1 here while qou lacks some of the
+# other declared state branches (health, issue-marks, merge-reviews).
+if ! bun run "$PLAT/cat-harness-tools/scripts/branch-store.ts" mount --id beans; then
+  echo "publish-main-local: the beans remount failed; publishing now would ship a stale work plan." >&2; exit 2
+fi
+
 echo "== publish-main-local: accuracy scorecard pre-publish QA gate"
+# The gate renders ACCURACY.md from the witnesses in THIS working tree, so a
+# witness a session re-ran locally (a probe, a producer) reads as "ACCURACY.md
+# is out of date" although main itself is current. That was taken for drift on
+# main twice on 2026-12-07 (after #12989 and #13047; both commits pass --check
+# on a clean tree). Name the local edits instead of blaming main.
+DIRTY=$(git status --porcelain --untracked-files=no -- computations ACCURACY.md \
+  scripts/templates scripts/generate-accuracy-scorecard.py 'folio/*/introduction/accuracy-dashboard.*')
+if [ -n "$DIRTY" ]; then
+  echo "publish-main-local: the working tree changes inputs of the accuracy scorecard:" >&2
+  echo "$DIRTY" | sed 's/^/  /' >&2
+  echo "main is not what is stale. Restore them (git restore <path>, or stash) and rerun." >&2
+  exit 2
+fi
 python3 scripts/generate-accuracy-scorecard.py --check --qa-report
 
+export PLATFORM_DIR=$PLAT
 if [ "$DEPLOY" = 1 ]; then bash scripts/qa-publish-local.sh; else bash scripts/qa-publish-local.sh --no-publish; fi
 
 rm -rf "$SITE"
 SITE_DIR="$SITE" bash scripts/build-site.sh
+# Per-block QA for the site's block panel (docs/qa/block-qa-format.md): the same
+# tree qa-publish-local.sh wrote to the qa-reports branch.
+if [ -d test/results/block-qa ]; then
+  mkdir -p "$SITE/qa-data" && rm -rf "$SITE/qa-data/block-qa" && cp -r test/results/block-qa "$SITE/qa-data/block-qa"
+fi
+# Glossary coverage (skills/local/glossary-coverage.md): per-paper term counts,
+# per-block gaps and the Mathlib / litlfred/mathlib4 link of each term.
+if [ -d test/results/glossary-coverage ]; then
+  mkdir -p "$SITE/qa-data" && rm -rf "$SITE/qa-data/glossary-coverage" && cp -r test/results/glossary-coverage "$SITE/qa-data/glossary-coverage"
+fi
 
 git worktree remove --force "$PAGES" 2>/dev/null || true
 git fetch -q --depth 1 origin +refs/heads/gh-pages:refs/remotes/origin/gh-pages

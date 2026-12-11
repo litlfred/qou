@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "seng-gorchtein-ramsey-musolf2019",
+  "type": "article-journal",
+  "title": "Dispersive evaluation of the inner radiative correction in neutron and nuclear beta decay",
+  "author": [
+    {
+      "literal": "Seng, Gorchtein, Ramsey-Musolf"
+    }
+  ],
+  "container-title": "Physical Review D",
+  "issued": {
+    "date-parts": [
+      [
+        2019
+      ]
+    ]
+  },
+  "volume": "100",
+  "page": "013001",
+  "DOI": "10.1103/PhysRevD.100.013001",
+  "URL": "https://doi.org/10.1103/PhysRevD.100.013001",
+  "note": "ACCESS: not ingested (light-ingest rule, owner 2026-12-04); no full text in public qou. arXiv:1812.03352. Title shortened in a search result; full title unverified. DOI from a search result URL."
+}

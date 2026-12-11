@@ -2,11 +2,12 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:mi-sw-abelianisation",
-  lean: { ref: "qou:QOU.BringsSurface.BringsSurfaceRoot.mi_sw_abelianisation",
+  lean: { ref: "qou:QOU.BringsSurface.mi_sw_abelianisation",
     validation: "stub",
   },
-  title: "Abelianisation of the MI integral on exceptional divisors",
+  title: "Abelianisation of the MI integral on exceptional divisors under a Cartan hypothesis",
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration mi_sw_abelianisation proves the equality of the two sequences only by projecting the field abelianises of the hypothesis class MISWAbelianisation, so it assumes the conclusion; the abelianisation of the multiplicative integral on the exceptional divisor is not formalised." },
     {
       kind: "note",
       date: "2026-11-28",

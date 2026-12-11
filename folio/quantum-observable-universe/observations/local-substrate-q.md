@@ -1,13 +1,13 @@
-In any sufficiently small neighbourhood $U \subset M$ of the observable universe, the aether parameter $q$ ([aether parameter](#def:aether-parameter)) satisfies
+Let $r$ be the muon--electron mass ratio $m_\mu / m_e$ entering the calibration CAL-2, and let $\mathrm{Vol}(4_1) = 2\,\mathrm{Cl}_2(\pi/3)$ be the hyperbolic volume of the figure-eight knot. In any sufficiently small neighbourhood $U \subset M$ of the observable universe, the aether parameter $q$ ([aether parameter](#def:aether-parameter)) is fixed by
 
 $$
-  q\big|_U \approx {{ qou.computations.q-pinning-50-digit.derived_50_digit.q | precision: 6 }}.
+  (1 - q^{-1})^{2} = \frac{\mathrm{Vol}(4_1)}{r}.
 $$
 
-Specifically, $q|_U$ is the unique real root $q > 1$ of the equation:
+If $r > \mathrm{Vol}(4_1)$, this equation has exactly one real root $q > 1$, namely
 
 $$
-  (1 - q^{-1})^{2} = \frac{\mathrm{Vol}(4_1)}{m_\mu / m_e}.
+  q\big|_U = \Bigl(1 - \sqrt{\mathrm{Vol}(4_1)/r}\,\Bigr)^{-1}.
 $$
 
-Here $\mathrm{Vol}(4_1) = 2\,\mathrm{Cl}_2(\pi/3) \approx {{ qou.computations.q-pinning-50-digit.calibration_inputs.Vol_4_1_str | precision: 6 }}$ is the hyperbolic volume of the figure-eight knot. The constant $m_\mu / m_e \approx {{ qou.computations.q-pinning-50-digit.calibration_inputs.m_mu_over_e_str | precision: 6 }}$ is the CODATA 2022 muon--electron mass ratio.
+The numerical value of $q|_U$ at the measured ratio is recorded in [the comparison remark](#rem:local-aether-q-comparison).

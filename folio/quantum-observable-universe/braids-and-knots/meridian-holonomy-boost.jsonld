@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/prop-meridian-holonomy-boost",
@@ -17,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-cusp-shape-bar-parity"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-meridian-holonomy-boost"
+  ],
   "tags": [
     "meridian",
     "holonomy",
@@ -26,7 +28,7 @@
     "hyperbolic-rotation",
     "cusp-shape"
   ],
-  "leanRef": "qou:BraidKnotOctonion.CuspShapeBarParity.holonomy_hyperbola",
+  "leanRef": "qou:QOU.Knot.CuspShapeBarParity.meridian_holonomy_boost",
   "text": "meridian-holonomy-boost.md",
   "provenance": "authored"
 }

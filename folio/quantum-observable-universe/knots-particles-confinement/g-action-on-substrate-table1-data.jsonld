@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/tbl-g-action-on-aether-table1-data",
@@ -13,7 +12,7 @@
   ],
   "label": "tbl:g-action-on-aether-table1-data",
   "kind": "table",
-  "title": "Data table 1 from conj:g-action-on-aether",
+  "title": "Electroweak $\\mathrm{SU}(2)_L \\times \\mathrm{U}(1)_Y$ irreducible summands of the Frobenius–Hopf aether",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-g-action-on-aether"
   ],

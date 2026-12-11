@@ -1,3 +1,5 @@
+The identity is the case $N = 5$, $n = 3$ of the distribution relation for polylogarithms at roots of unity. Taking real parts turns trilogarithms into $\mathrm{Cl}_3$ values, and the reflection $\theta \mapsto 2\pi - \theta$ folds the four roots into two pairs.
+
 **Step 1 (multiplication formula).** The classical $N$-th roots-of-unity
 multiplication identity for $\mathrm{Li}_n$:
 
@@ -42,19 +44,6 @@ $$
 
 giving the boxed sum identity.
 
-### canonical structural verification at 50 dps
-
-the canonical formalism,
-[witness](https://github.com/litlfred/qou/blob/main/computations/cl3-zeta5-orbit-sum.witness.json):
-
-| Quantity | Value (50 dps) |
-|---|---|
-| $\mathrm{Cl}_3(2\pi/5)$ | $0.18936791501083168387944480476641361363127422974423\ldots$ |
-| $\mathrm{Cl}_3(4\pi/5)$ | $-0.76635522852743694087131912229190960919846765006767\ldots$ |
-| Sum | $-0.57698731351660525699187431752549599556719342032344\ldots$ |
-| $-(12/25)\,\zeta(3)$ | $-0.57698731351660525699187431752549599556719342032344\ldots$ |
-| Residual | $1.34 \times 10^{-51}$ |
-
 ### The 2-dim Bring trilog regulator image
 
 Combining the reflection-formula reductions with the identity above, the
@@ -64,33 +53,20 @@ following decomposition:
 
 | Generator | Closed form / status | Dimension |
 |---|---|---|
-| **(a)** $\zeta(3)$-line (= sum of real parts $\times$ $-25/12$) | **theorem**: external; classical Apéry constant | 1 |
-| **(b)** Antisymmetric: $\mathrm{Cl}_3(2\pi/5) - \mathrm{Cl}_3(4\pi/5)$ | **open**: no closed form modulo $\zeta(3)$ + Tate | 1 |
+| **(a)** $\zeta(3)$-line (= sum of real parts $\times$ $-25/12$) | $\zeta(3)$, Apéry's constant | 1 |
+| **(b)** Antisymmetric: $\mathrm{Cl}_3(2\pi/5) - \mathrm{Cl}_3(4\pi/5)$ | no closed form modulo $\zeta(3)$ + Tate is known | 1 |
 | **Total** | | **2** (matches Borel rank) |
 
-The genuinely-new content of the depth correspondence at depth 3 over $\mathbb{Q}(\zeta_5)$
-is therefore **one specific real number**:
+What the identity leaves undetermined at depth 3 over $\mathbb{Q}(\zeta_5)$
+is the antisymmetric combination:
 
 $$
   \mathrm{Cl}_3\!\left(\tfrac{2\pi}{5}\right) - \mathrm{Cl}_3\!\left(\tfrac{4\pi}{5}\right)
   \;=\; 0.95572314353826862475076392705832322282974187981191\ldots
 $$
 
-Whether this admits a closed form modulo $\zeta(3)$ + Tate is **open**.
-Reflection-formula reductions and multiplication-formula
-reductions (the present proposition) have been exhausted at depth 3 over $\mathbb{Q}(\zeta_5)$;
-further reductions would require Goncharov's 22-term relation or
-similar weight-3 functional equations.
-
-### Reduction of the depth-3 surface
-
-| Item | Status before this proposition | Status after |
-|---|---|---|
-| Im Li_3(ζ_5) | Tate-rational (reflection formula) | Tate-rational (no change) |
-| Im Li_3($\zeta_5^2$) | candidate | **Tate-rational**: $2\pi^3/125$ |
-| Cl_3(2π/5) + Cl_3(4π/5) | candidate (open) | **theorem**: $-12\zeta(3)/25$ |
-| Cl_3(2π/5) - Cl_3(4π/5) | candidate (open) | **still open** — only remaining genuinely-new content |
-
-**The depth-3 unproved surface for the depth correspondence over $\mathbb{Q}(\zeta_5)$
-shrinks from "2 candidate generators, 4 unknowns" to "1 specific
-real number" ($\approx$ 0.955).** $\square$
+Whether this admits a closed form modulo $\zeta(3)$ + Tate is open.
+Neither the reflection formula nor the multiplication formula (the
+present proposition) reduces it further at depth 3 over $\mathbb{Q}(\zeta_5)$;
+a further reduction would require Goncharov's 22-term relation or a
+similar weight-3 functional equation. $\square$

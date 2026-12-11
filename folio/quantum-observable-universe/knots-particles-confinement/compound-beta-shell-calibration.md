@@ -15,4 +15,32 @@ $$
 
 *Equivalently, the shell-binding target $y_{\mathrm{target}}(A_{\mathrm{magic}})$ correlates to the cumulative β-decay chain reaching the magic anchor via the categorical trace. To formalize the full binding scale, one combines multiple β-decay Q-values along the isobar chain through the magic anchor.*
 
-**Scope.** The single magic-crossing Q-value identity above rests on the categorical trace. The compound-chain extension — combining Q-values along the isobar chain to isolate a shell-binding target — is exploratory: it subtracts model-predicted non-magic Q-values (a circular step) and carries an unresolved unit mismatch. It is therefore not a fit-free calibration and is not wired into any production shell-binding target.
+**Scope.** The single magic-crossing Q-value identity above rests on the categorical trace. The compound-chain extension — combining Q-values along the isobar chain to isolate a shell-binding target — is exploratory: it subtracts model-predicted non-magic Q-values (a circular step) and carries an unresolved unit mismatch. It is therefore not a fit-free calibration and does not enter any shell-binding derivation.
+
+**Bookkeeping.** The identity is energy bookkeeping. The Q-value of a decay is the
+mass of the parent minus the masses of everything it decays into, and in this
+reading each of those masses is the unit $E_0^{(2)}$ times the absolute value
+of a Markov trace. Substituting the second fact into the first gives the
+formula. Nothing in the argument uses the shell structure.
+
+By definition of the Q-value of $(Z, N) \to (Z+1, N-1) + e^- + \bar\nu$,
+$$
+  \mathfrak{Q}_\beta = M_{\mathrm{parent}} - M_{\mathrm{daughter}} - M_{e^- + \bar\nu}.
+$$
+This remark reads each mass as
+$M_X = E_0^{(2)}\,\lvert\mathrm{tr}_M^{X}\rvert$, with one common unit
+$E_0^{(2)}$, kept as a symbol. Substituting and collecting the common factor
+gives
+$$
+  \mathfrak{Q}_\beta = E_0^{(2)}\Bigl(\lvert\mathrm{tr}_M^{\mathrm{parent}}\rvert
+  - \lvert\mathrm{tr}_M^{\mathrm{daughter}}\rvert
+  - \lvert\mathrm{tr}_M^{e^- + \bar\nu}\rvert\Bigr).
+$$
+
+What the identity rests on: the reading $M_X = E_0^{(2)}\lvert\mathrm{tr}_M^X\rvert$
+is an input of this remark, and it differs
+from the unmoduled mass trace identity, which takes no absolute value.
+The hypotheses that the decay crosses a magic number, and that parent and
+daughter carry different shell operators, are not used: the identity holds for
+every β-decay under the same reading. The compound-chain extension described
+after the statement goes beyond this identity: it is a reading, not a result.

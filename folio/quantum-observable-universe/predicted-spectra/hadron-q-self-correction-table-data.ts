@@ -1,7 +1,7 @@
 import { table } from "../../schema/builders";
 export default table({
   label: "tbl:hadron-q-self-correction-table-data",
-  title: "Data table from prop:hadron-q-self-correction",
-  uses: ["prop:hadron-q-self-correction"],
+  title: "Net linking numbers $\\ell_{\\mathrm{net}}$ and local aether-parameter shifts $\\delta q / q_0$ for $\\beta$-emitters",
+  uses: ["def:hadron-q-self-correction"],
   tags: ["extracted-table"],
 });

@@ -15,6 +15,7 @@ export default algorithm({
     "def:hecke-normal-form",
     "prop:markov-trace-axiomatic-closed-form",
     "prop:wedderburn-trace-identity",
+    "prop:block-multiplicativity-v-free",
   ],
   cites: [
     "bokut2001",
@@ -28,7 +29,7 @@ export default algorithm({
     "orellana1998",
   ],
   lean: {
-    ref: "qou:HeckeTemperleyLieb.TemperleyLiebTower.markov_branching_general",
+    ref: "qou:QOU.QBeta.TemperleyLiebTower.markov_branching_general",
     validation: "not_checked",
   },
   computation: {

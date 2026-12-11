@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/tbl-categorical-neutron-table-data",
@@ -13,7 +12,7 @@
   ],
   "label": "tbl:categorical-neutron-table-data",
   "kind": "table",
-  "title": "Data table from def:categorical-neutron",
+  "title": "Hecke normal-form basis coefficients of the eleven-crossing categorical neutron",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-categorical-neutron"
   ],

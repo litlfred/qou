@@ -23,7 +23,7 @@
     <bpmn:participant id="Participant_LeanRegenerateAndDiff" name="Is the generated Lean in sync with its generators?" processRef="Process_LeanRegenerateAndDiff" />
   </bpmn:collaboration>
   <bpmn:process id="Process_LeanRegenerateAndDiff" name="Is the generated Lean in sync with its generators?" isExecutable="false">
-    <bpmn:documentation>Check that the Lean text a script in this repository writes is still exactly what that script writes. Two files carry such text: every knot block of `QOU/Knot/GeneratedGluing.lean` (from `scripts/gen-gluing-lean.py`) and the depth-3 corner column `BokutShiaoCornerDepth3` in `UGB/GrobnerShirshov/HeckeCompletion.lean` (from `scripts/gen-hecke-corner-column.py 3`).
+    <bpmn:documentation>Check that the Lean text a script in this repository writes is still exactly what that script writes. Two files carry such text: every knot block of `QOU/Knot/GeneratedGluing.lean` (from `scripts/gen-gluing-lean.py`) and the depth-3 corner column `BokutShiaoCornerDepth3` in `QOU/GrobnerShirshov/HeckeCompletion.lean` (from `scripts/gen-hecke-corner-column.py 3`).
 
 WHY IT IS STRICT. These are proofs. If a generator and its output part company, a Lean file that compiles is carrying certificates nothing in the repository produces, and the next regeneration silently changes a proof. The check is cheap (about nine seconds) and writes nothing, so strictness costs nothing.
 

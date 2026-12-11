@@ -19,7 +19,7 @@ import QOU.Transcendental.BraidKnotOctonion.Kashaev
 
 namespace QOU.BraidsKnots
 
-open QOU.Kashaev QOU.PhiQPiece
+open QOU.Kashaev PhiQPiece
 
 /-- Abstract archimedean target category Arch (e.g. smooth manifolds,
     real Hilbert spaces, or any chosen archimedean realization). -/

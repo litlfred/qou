@@ -1,0 +1,35 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "vasselli2014",
+  "library": {
+    "docId": "arxiv-1211.1812v5",
+    "dir": "library/arxiv-1211.1812v5",
+    "pdf": "library/arxiv-1211.1812v5/1211.1812v5.pdf",
+    "stage": "candidates",
+    "pages": 37,
+    "sections": 17,
+    "arxiv": "1211.1812v5"
+  },
+  "type": "article-journal",
+  "title": "Presheaves of superselection structures in curved spacetimes",
+  "author": [
+    {
+      "family": "Vasselli",
+      "given": "Ezio"
+    }
+  ],
+  "container-title": "Communications in Mathematical Physics",
+  "volume": "335",
+  "issue": "2",
+  "page": "895-933",
+  "issued": {
+    "date-parts": [
+      [
+        2014
+      ]
+    ]
+  },
+  "DOI": "10.1007/s00220-014-2251-2",
+  "URL": "https://doi.org/10.1007/s00220-014-2251-2",
+  "note": "arXiv:1211.1812 [math-ph]. Crossref-verified DOI 10.1007/s00220-014-2251-2. Held at library/arxiv-1211.1812v5/. Rated supporting in the bean qou-jl8h library relevance triage (superselection as Tannaka duals of presheaves of symmetric tensor categories)."
+}

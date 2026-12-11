@@ -1,7 +1,8 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:e-infinity-page-identifications",
+export default conjecture({
+  label: "conj:e-infinity-page-identifications",
+  renamedFrom: ["prop:e-infinity-page-identifications"],
   title:
     "$E_\\infty$-page identifications with the six mass-formula terms",
   lean: {
@@ -11,6 +12,7 @@ export default proposition({
   uses: [
     "conj:jet-prefix-gb-filtration",
     "prop:chirality-from-frobenius-self-pairing",
+    "prop:gb-spectral-sequence",
   ],
   tags: [
     "spectral-sequence",
@@ -28,6 +30,7 @@ export default proposition({
     requires: ["mpmath", "numpy", "scipy"],
   },
   authorNotes: [
+    { kind: "status", date: "2026-12-01", body: "Demoted from proposition to conjecture: uses `conj:jet-prefix-gb-filtration` (owner: propagation runs both ways). Flip back when `conj:jet-prefix-gb-filtration` is proved." },
     {
       kind: "caveat",
       date: "2026-11-24",

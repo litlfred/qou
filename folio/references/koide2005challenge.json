@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "koide2005challenge",
+  "type": "article",
+  "title": "Challenge to the mystery of the charged lepton mass formula",
+  "author": [
+    {
+      "family": "Koide",
+      "given": "Yoshio"
+    }
+  ],
+  "container-title": "arXiv",
+  "issued": {
+    "date-parts": [
+      [
+        2005
+      ]
+    ]
+  },
+  "number": "hep-ph/0506247",
+  "URL": "https://arxiv.org/abs/hep-ph/0506247"
+}

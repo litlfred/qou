@@ -7,8 +7,9 @@
     "pdf": "library/zagier-the-dilogarithm-function/zagier-the-dilogarithm-function.pdf",
     "stage": "candidates",
     "pages": 63,
-    "sections": 56,
+    "sections": 14,
     "alternates": [
+      "fulltext",
       "zagier-the-dilogarithm-function-copy-b"
     ]
   },
@@ -20,7 +21,7 @@
       "given": "Don"
     }
   ],
-  "note": "In Frontiers in Number Theory, Physics, and Geometry II, Springer, Berlin, Heidelberg (2007), 3-65. Held in library/zagier-the-dilogarithm-function/. Publisher metadata verified via Crossref REST API (DOI 10.1007/978-3-540-30308-4_1) (2026-11-28). Authoritative monograph-chapter on the 5-term relation, Bloch group B(F), hyperbolic 3-manifold volumes, Nahm's conjecture, and the quantum dilogarithm.",
+  "note": "In Frontiers in Number Theory, Physics, and Geometry II, Springer, Berlin, Heidelberg (2007), 3-65. Held in library/zagier-the-dilogarithm-function/. Publisher metadata verified via Crossref REST API (DOI 10.1007/978-3-540-30308-4_1) (2026-11-28). Authoritative monograph-chapter on the 5-term relation, Bloch group B(F), hyperbolic 3-manifold volumes, Nahm's conjecture, and the quantum dilogarithm. Published/alternate copy also at library/fulltext/.",
   "container-title": "Frontiers in Number Theory, Physics, and Geometry II",
   "page": "3-65",
   "publisher": "Springer",

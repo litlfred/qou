@@ -7,27 +7,29 @@ The framework's ground ring is fixed by an owner decision (2026-08-26) as
 
 — Laurent polynomials with every cyclotomic polynomial from the second on
 inverted. `Spec R` is the `q`-line with the roots of unity of order `≥ 2`
-deleted, which is exactly the locus `def:quantum-universe` axiom 4 forbids: no
-quantum dimension may be a non-unit.
+deleted, which is the exact locus where Hecke Wedderburn semisimplicity
+(`SemisimpleBlockData`, Chapter 5) holds uniformly across all strand counts:
+no quantum integer `[m]_q` (`m ≥ 1`) is a non-unit.
 
 ## Scope: this is CONSTRUCTION-side, not a hypothesis of the axioms
 
-`def:quantum-universe` asks of its base only `CommRing`, and that is correct and
-should not change. The invertibility it needs is stated as `dimQ_isUnit` /
-`frobWeight_isUnit`, quantified over a universe's *own* blocks — a condition on
-the pair `(R, C)`, never on `R` alone. More importantly `q` is **emergent**:
+`def:quantum-universe` asks of its base only `CommRing`, and per Owner Ruling
+`2026-11-19` (`qou-ig2d`) imposes no global Wedderburn semisimplicity on `A`.
+When a finite semisimple block decomposition `SemisimpleBlockData U` is supplied
+(as on `H_n(q)` in Chapter 5 when `[n]_q! ∈ Rˣ`), `dimQ_isUnit` and
+`frobWeight_isUnit` quantify over that slice's own blocks — a condition on
+the pair `(R, W)`, never on `R` alone. More importantly `q` is **emergent**:
 `QuantumUniverse` carries `unitEndEquiv : R ≃+* End (𝟙_ C)` and deliberately has
 **no `q` field**, because the twist axiom reads `q` off the ribbon structure and
 "a distinguished element would smuggle in as data the thing the framework claims
 to derive".
 
-`IsQGeneric R q` below takes `q` as a **parameter**, so it is exactly the shape
-the axioms refuse. It is therefore *not* a definition-layer constraint and must
-not be threaded into `QuantumUniverse`. Its use is the other direction of
-travel: when one **constructs** a Hecke-type universe, `q` is chosen first (one
-builds `H_n(q)`), and this class is what discharges the axiom-4 fields for that
-construction. Axiomatic direction — `R` generic, `q` emerges, nothing more
-required. Constructive direction — `q` given, and then this.
+`IsQGeneric R q` below takes `q` as a **parameter**, so it is *not* a
+definition-layer constraint and must not be threaded into `QuantumUniverse`. Its
+use is the constructive direction of travel: when one **constructs** a Hecke
+family `H_n(q)` in Chapter 5, `q` is given, and this class discharges the
+invertibility of every `[n]_q` needed by Dipper–James / Wenzl Wedderburn
+semisimplicity (`SemisimpleBlockData`).
 
 **The ring below is likewise an instance, not a requirement.** A
 neighbouring community works over a *related* base — `ℚ(q)` for generic-`q`

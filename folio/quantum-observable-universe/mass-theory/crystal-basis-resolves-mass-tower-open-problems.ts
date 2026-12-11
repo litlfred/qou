@@ -1,7 +1,8 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:crystal-basis-resolves-mass-tower-open-problems",
+export default conjecture({
+  label: "conj:crystal-basis-resolves-mass-tower-open-problems",
+  renamedFrom: ["prop:crystal-basis-resolves-mass-tower-open-problems"],
   title:
     "Crystal-basis correspondence (Brundan-Kleshchev + Type-B folding) reduces three mass-tower open problems to crystal-graph combinatorics",
   uses: [
@@ -27,10 +28,11 @@ export default proposition({
     "open-problem-reduction",
   ],
   lean: {
-    ref: "qou:QOU.MassTheory.Archimedean.crystal_basis_reduction",
+    ref: "qou:QOU.Archimedean.crystal_basis_reduction",
     validation: "not_checked",
   },
   authorNotes: [
+    { kind: "status", date: "2026-12-01", body: "Demoted from proposition to conjecture: uses `conj:kazhdan-lusztig-classical-limit` (owner: propagation runs both ways). Flip back when `conj:kazhdan-lusztig-classical-limit` is proved." },
     {
       kind: "status",
       body:

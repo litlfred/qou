@@ -17,11 +17,11 @@ export default proposition({
     "crossing-chirality",
     "symmetry-breaking",
   ],
-  lean: { ref: "qou:QOU.MassTheory.parity_violation_skein",
+  lean: { ref: "qou:QOU.Archimedean.parity_violation_skein_of_hecke",
     validation: "not_checked",
   },
   uses: [
     "def:beta-decay-skein",
-    "prop:reidemeister-action-table",
+    "rem:reidemeister-action-table",
   ],
 });

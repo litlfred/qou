@@ -56,7 +56,8 @@ THRESH = mp.mpf("0.010")  # MeV
 
 # Most complete ruled-law mass first: + Coulomb (PR #9691, conditional on the
 # CAL-3 length r_rms = sqrt(3/5)*lambda_pi*A^(1/3)), then the ruled law alone.
-MASS_KEYS = ("m_ruled_em_MeV", "m_ruled_MeV", "m_symbolic_MeV")
+# m_ruled_em_twist_MeV: ruled + EM + isospin twist (owner card 2026-12-01 "Wire twist, regenerate").
+MASS_KEYS = ("m_ruled_em_twist_MeV", "m_ruled_em_MeV", "m_ruled_MeV", "m_symbolic_MeV")
 
 
 def _mass_key(row):
@@ -172,6 +173,75 @@ def main() -> int:
         print(f"  line: {len(dzp)} isobars; mean |dZ*| = {mp.nstr(mp.fsum(dzp)/len(dzp), 4)}, "
               f"mean signed dZ* = {mp.nstr(mp.fsum(sgn)/len(sgn), 4)}")
 
+    # DIAGNOSTIC (unscored; owner card 2026-12-01 "Test derived 1/A (Rec.)"):
+    # the braid-channel T(T+1) coefficient is kappa * e / (N(N-1)), N = 3A, e = writhe
+    # of the nucleus word (Lean QOU/Nuclear/IsospinTwistWrithe.lean, PR #9747, qou-o8lo).
+    #   gg     e = 0 on gamma-gamma-selected words (GammaGammaWordSelection.writhe_eq_zero)
+    #   chain  e = A - 1, every bridge letter +1 (sign ASSUMED; G5)
+    #   bound  |coeff| <= 2 kappa / (9A) for any bond signs (abs_ttCoeff_le_of_chain)
+    #   full   e = N(N-1): the wired full twist (#9685/#9706), for comparison
+    # Masses: m_ruled_em_MeV (EM only) + coeff(A) * T(T+1). No constant is fitted.
+    def coeff(A, var):
+        if var == "full":
+            return kappa
+        if var == "chain":
+            return kappa * (A - 1) / (3 * A * (3 * A - 1))
+        if var == "bound":
+            return 2 * kappa / (9 * A)
+        return mp.mpf(0)
+
+    def m_diag(z, n, var):
+        r = by.get((z, n))
+        if not r or not r.get("m_ruled_em_MeV"):
+            return None
+        return mp.mpf(r["m_ruled_em_MeV"]) + coeff(z + n, var) * t_t1(z, n)
+
+    def q_diag(z, n, var):
+        a, b = m_diag(z, n, var), m_diag(z + 1, n - 1, var)
+        return None if a is None or b is None else a - b - M_E
+
+    diag = {}
+    chains_A = (16, 40, 56, 90, 120, 160, 208)
+    for var in ("gg", "chain", "bound", "full"):
+        pp = [(A, z, q_diag(z, A - z, var), qe) for A, z, _, qe in pairs]
+        pp = [p for p in pp if p[2] is not None]
+        sc = scores(pp)
+        by_v = collections.defaultdict(list)
+        for A, z, qm, qe in pp:
+            if A > 1:
+                by_v[A].append((z, qm, qe))
+        dzv = []
+        for A, seq in by_v.items():
+            zm, ze = crossing(seq, 1), crossing(seq, 2)
+            if zm is not None and ze is not None:
+                dzv.append(zm - ze)
+        valley = {}
+        for A in chains_A:
+            zs = None
+            for z in range(1, A):
+                v = q_diag(z, A - z, var)
+                if v is not None and v < 0:
+                    zs = z if (q_diag(z - 1, A - z + 1, var) or mp.mpf(-1)) > 0 else None
+                    break
+            valley[str(A)] = zs
+        diag[var] = {
+            "coeff_at_A208_MeV": mp.nstr(coeff(208, var), 6),
+            "direction": f"{sc[0]}/{sc[1]}",
+            "beta_minus_side": f"{sc[2]}/{sc[3]}",
+            "beta_plus_side": f"{sc[4]}/{sc[5]}",
+            "n_isobars_with_line": len(dzv),
+            "mean_abs_dZ": mp.nstr(mp.fsum(abs(d) for d in dzv) / len(dzv), 6) if dzv else None,
+            "valley_Z_first_negative_Q": valley,
+        }
+        print(f"DIAG {var:5s} coeff(208) = {diag[var]['coeff_at_A208_MeV']} MeV: "
+              f"beta-minus {sc[2]}/{sc[3]}, beta-plus/EC {sc[4]}/{sc[5]}, "
+              f"line {len(dzv)} isobars; valley Z* {valley}")
+    chains = {}
+    for A, zc in ((56, 26), (120, 50), (208, 82)):
+        chains[str(A)] = {var: {str(z): mp.nstr(q_diag(z, A - z, var), 6)
+                                for z in range(zc - 3, zc + 3) if q_diag(z, A - z, var) is not None}
+                          for var in ("bound", "full")}
+
     if WitnessBuilder is not None:
         wb = WitnessBuilder("beta-stability-line", engine="mpmath")
         wb.set_description(
@@ -181,6 +251,10 @@ def main() -> int:
         wb.add_assertion("scored_rows_nonempty", computed=str(len(scored) > 0), expected="True", tolerance="0")
         for k, v in {
             "wired_terms": wired,
+            # Owner 2026-12-01 (#10765) "Keep + flag (Rec.)": the scored line keeps the ruled twist.
+            "status_flag": ("ruled, not derived: the isospin twist kappa*T(T+1) is the ruled full twist "
+                            "(#9685/#9706); the derived braid twist (IsospinTwistWrithe, #9747) is "
+                            "about 1/540 too small (diagnostic_1overA_twist_UNSCORED)"),
             "n_scored": len(scored), "n_agree": agree,
             "beta_minus_side": f"{agree_pos}/{len(pos)}",
             "beta_plus_side": f"{agree_neg}/{len(neg)}",
@@ -193,9 +267,12 @@ def main() -> int:
             "preview_n_isobars_with_line": len(dzp),
             "preview_mean_abs_dZ": mp.nstr(mp.fsum(dzp) / len(dzp), 6) if dzp else None,
             "preview_mean_signed_dZ": mp.nstr(mp.fsum(sgn) / len(sgn), 6) if sgn else None,
+            "diagnostic_1overA_twist_UNSCORED": diag,
+            "diagnostic_1overA_chain_Q_MeV": chains,
         }.items():
             wb.add_data(k, v)
-        wb.save()
+        from q_parameter import Q_50_DIGIT_STR
+        wb.save({"q0Anchor": "proton", "q0Value": Q_50_DIGIT_STR})  # q_at() serves the proton pin
     return 0
 
 

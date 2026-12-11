@@ -84,14 +84,14 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+import QOU.Core.QStep
 
 namespace QOU.Hecke.FlavourSplitBarParity
 
 variable {R : Type*} [Field R]
 
 /-- `ℏ_q = 1 - q⁻¹`. -/
-noncomputable def hbarOf (q : R) : R := 1 - q⁻¹
-
+noncomputable def hbarQ (q : R) : R := QStep.stepBwd q⁻¹
 /-- The `k = 2` crossing-reversal value `q² - q⁻²`. -/
 noncomputable def symValue (q : R) : R := q ^ 2 - (q ^ 2)⁻¹
 
@@ -114,15 +114,15 @@ theorem pi_partner_bar_even (q : R) :
 `q·ℏ_q² = (q-1)²/q = -ℏ_q·ℏ_{q⁻¹}`, exactly.  This is the sharpest positive
 statement in the file, and it is an identity, not a derivation. -/
 theorem q_mul_hbarSq_eq_barNorm {q : R} (hq : q ≠ 0) :
-    q * hbarOf q ^ 2 = -(hbarOf q * hbarOf q⁻¹) := by
-  unfold hbarOf
+    q * hbarQ q ^ 2 = -(hbarQ q * hbarQ q⁻¹) := by
+  unfold hbarQ
   field_simp
   ring
 
 /-- `q·ℏ_q²` is **bar-even**, which is the same fact stated on the prefactor. -/
 theorem q_mul_hbarSq_bar_even {q : R} (hq : q ≠ 0) :
-    q⁻¹ * hbarOf q⁻¹ ^ 2 = q * hbarOf q ^ 2 := by
-  unfold hbarOf
+    q⁻¹ * hbarQ q⁻¹ ^ 2 = q * hbarQ q ^ 2 := by
+  unfold hbarQ
   field_simp
   ring
 
@@ -174,8 +174,8 @@ theorem barNorm_scaled_parity (f : R → R) {q : R} (hq : q ≠ 0) :
 exactly — so the corpus's prefactor is `q⁻¹` times the bar-norm of `ℏ_q`, and its
 parity is then a corollary of `barNorm_scaled_parity` rather than a coincidence. -/
 theorem hbarSq_eq_scaled_barNorm {q : R} (hq : q ≠ 0) :
-    q⁻¹ * barNorm hbarOf q = hbarOf q ^ 2 := by
-  unfold barNorm hbarOf
+    q⁻¹ * barNorm hbarQ q = hbarQ q ^ 2 := by
+  unfold barNorm hbarQ
   field_simp
   ring
 
@@ -186,8 +186,8 @@ variable [CharZero R]
 /-- The displayed baseline is the `k = 2` form `ℏ_q²(q² - q⁻²)/3` — the identity
 that locates the prefactor as `ℏ_q²/3`. -/
 theorem baselineX_eq_prefactor_mul_symValue {q : R} (hq : q ≠ 0) :
-    baselineX q = hbarOf q ^ 2 * symValue q / 3 := by
-  unfold baselineX hbarOf symValue
+    baselineX q = hbarQ q ^ 2 * symValue q / 3 := by
+  unfold baselineX hbarQ symValue
   field_simp
 
 /-- **The baseline is neither bar-even nor bar-odd**: the bar involution

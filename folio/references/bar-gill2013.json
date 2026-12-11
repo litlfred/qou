@@ -1,0 +1,50 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bar-gill2013",
+  "library": {
+    "docId": "arxiv-1211.7094v2",
+    "dir": "library/arxiv-1211.7094v2",
+    "pdf": "library/arxiv-1211.7094v2/1211.7094v2.pdf",
+    "stage": "candidates",
+    "pages": 5,
+    "sections": 5,
+    "arxiv": "1211.7094v2"
+  },
+  "type": "article-journal",
+  "title": "Solid-state electronic spin coherence time approaching one second",
+  "author": [
+    {
+      "family": "Bar-Gill",
+      "given": "Nir"
+    },
+    {
+      "family": "Pham",
+      "given": "Linh M."
+    },
+    {
+      "family": "Jarmola",
+      "given": "Andrejs"
+    },
+    {
+      "family": "Budker",
+      "given": "Dmitry"
+    },
+    {
+      "family": "Walsworth",
+      "given": "Ronald L."
+    }
+  ],
+  "container-title": "Nature Communications",
+  "volume": "4",
+  "page": "1743",
+  "issued": {
+    "date-parts": [
+      [
+        2013
+      ]
+    ]
+  },
+  "DOI": "10.1038/ncomms2771",
+  "URL": "https://arxiv.org/abs/1211.7094",
+  "note": "Held at library/arxiv-1211.7094v2/ — arXiv:1211.7094v2 [quant-ph]; dynamical-decoupling T_2 coherence times approaching 1 s in diamond NV electronic spins (bean qou-oamr)."
+}

@@ -7,7 +7,7 @@
     "pdf": "library/kohno1987-aif/kohno1987-aif.pdf",
     "stage": "candidates",
     "pages": 23,
-    "sections": 8
+    "sections": 6
   },
   "type": "article-journal",
   "title": "Monodromy representations of braid groups and Yang-Baxter equations",
@@ -29,5 +29,6 @@
     ]
   },
   "DOI": "10.5802/aif.1114",
-  "note": "Proves that monodromy of the Knizhnik-Zamolodchikov connection on the configuration space $X_n$ coincides with the quantum-group R-matrix representation of $U_q(g)$.  Flatness of the KZ connection at generic q is the mathematical content behind the lifted-crossing locality hypothesis in the mass-volume expansion.  PDF library/kohno1987-aif/ — Numdam copy."
+  "URL": "https://www.numdam.org/item/AIF_1987__37_4_139_0/",
+  "note": "Open-access NUMDAM copy ingested at library/kohno1987-aif/ (23 pp., 6 sections). Proves that the monodromy of the Knizhnik-Zamolodchikov connection over X_n is equivalent to the Jimbo quantum R-matrix representation factoring through Iwahori's Hecke algebra H_n(q) for sl(m,C) (Theorem 1.2.8, eq. 1.2.9, and Remark 1.3.14 for arbitrary complex coupling when completely reducible) and for higher spin-j representations of sl(2,C) (Theorem 2.2.4)."
 }

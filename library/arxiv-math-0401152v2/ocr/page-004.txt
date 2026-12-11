@@ -1,0 +1,48 @@
+La notation m en indice signifie la projection sur ce sous-espace du vecteur indicé. Les
+équations (I) et (2) définissent une unique application A donnée par la formule du
+théorème 3.3, p201 [T1]
+
+(3) A(X)Y = sx. Y]m +U(X,Y)
+(4) 2(U(X,Y)|Z) = ((Z, Ym X) + (2, X]ml¥)
+
+Si G est muni d’un endomorphisme o d’ordre 3 dont H est l’ensemble des points fixes
+et que le produit scalaire Ad(H)-invariant sur m représentant la métrique (.|.) est de
+plus o,-invariant, en passant au quotient on obtient une isométrie 6 vérifiant 6° = Id
+dont o est un point fixe isolé. En effet 6(7(g)) = 7(g) implique o(g) = hg où h € H est
+une racine cubique de l’unité. Par conséquent si on est assez proche de e, h = e et g doit
+appartenir à H. En conjuguant @ par l’action du groupe, transitive, chaque point de M
+est rapporté à une telle application. Cela signifie que M est un espace 3-symétrique au
+sens de la
+
+Définition 2.1. Un espace 3-symétrique est une variété M munie d'une famille d’i-
+sométries globales 6m, m € M telles que m est un point fixe isolé de 0, etVme M,
+63 = Id.
+
+Comme on écrit dans le plan complexe une racine cubique de l’unité, on associe à
+tout espace 3-symétrique une structure presque complexe dite canonique en posant
+
+1 3
+VMEM (Om)e= —5ldtgar + Si,
+
+En notant encore J l’endomorphisme de carré -1 de m associé, Gray a calculé dans
+que
+
+(5) VX,Y Em, [X,JY]m = —J[X,Y]m
+
+Tl en a déduit
+Theoréme 2.2. Soit M un espace homogène 3-symétrique. Les propositions suivantes
+sont équivalentes.
+
+(i) la structure presque complexe canonique de M est NK
+(ii) M est naturellement réductif
+
+Démonstration. Par naturellement réductif on entend que la métrique satisfait
+(6) ((X,Y]m|Z) = (X|[Y, Z]m) pour tous X,Y,Z em
+C'est le cas en particulier si (.|.) est la restriction à m d’une métrique biinvariante
+
+de G. A l’aide de (6) et (5) on peut calculer que pour tous X,Y € m (VxJ)JY =
+2U(X,Y)+T(X,Y). Par conséquent (i) et (ii) sont équivalents à U = 0. O
+
+Réciproquement on reformule géométriquement la conjecture de Gray et Wolf, énon-
+cée dans (à la fin, p113 ou dans l'introduction, p79) dans le langage de la théorie
+des groupes de Lie :

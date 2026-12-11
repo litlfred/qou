@@ -302,7 +302,7 @@ def CompositionDiamond [DecidableEq k] (ord : AdmissibleOrder G)
 forms of a non-confluent system are *not* a basis of the algebra it presents.
 
 This is why the Bokut–Shiao completion is not optional for the Hecke route to
-`H_k`, `k > 4`. `UGB.GrobnerShirshov.Hecke.hecke_not_gs_basis_four` refutes
+`H_k`, `k > 4`. `QOU.GrobnerShirshov.Hecke.hecke_not_gs_basis_four` refutes
 clause (i) for the uncompleted system at `n = 4`; by Theorem 4.4 clause (iii)
 fails too, so its 24 reduced words cannot be assumed to be a basis of
 `kC(X)/Id(S)` — they have to be obtained some other way, which is exactly what

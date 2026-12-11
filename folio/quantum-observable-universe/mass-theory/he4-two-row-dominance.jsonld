@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/prop-he4-two-row-dominance",
@@ -15,7 +14,11 @@
   "kind": "proposition",
   "title": "Two-row stratum carries $\\ge 80\\%$ of $\\mathrm{tr}_M(\\beta_{^4\\mathrm{He}})$ at $q_0$ (exactly $1$ empirically)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-two-row-stratum"
+    "papers/quantum-observable-universe/blocks/def-two-row-stratum",
+    "papers/quantum-observable-universe/blocks/def-atomic-braid"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-he4-two-row-dominance"
   ],
   "tags": [
     "he4",
@@ -27,7 +30,7 @@
     "f1-fingerprint",
     "verified-empirically"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.He4TwoRowDominance.HasHe4TwoRowDominance",
+  "leanRef": "qou:QOU.BraidKnot.He4TwoRowDominance.he4_twoRow_share_eq_one_of_wenzl",
   "text": "he4-two-row-dominance.md",
   "leanSource": "he4-two-row-dominance.lean",
   "provenance": "authored"

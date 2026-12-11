@@ -26,11 +26,11 @@ class QouCanonicalActionContext where
   q : ℝ
   /-- The categorical action `𝒮_q`. -/
   S_q : ℝ
-  /-- Gravity term `tr(q · R_∫)`. -/
+  /-- Curvature-of-`∫_A` term `tr(q · R_∫)`; read as gravity under named choice N28. -/
   S_grav : ℝ
-  /-- Gauge term `∫ tr(F ∧_q ⋆_q F)`. -/
+  /-- Connection-curvature term `∫ tr(F ∧_q ⋆_q F)`; read as Yang–Mills once `∧_q` is defined. -/
   S_gauge : ℝ
-  /-- Matter term `∫ (ψ* · D_∇ ψ)`. -/
+  /-- State-coupling term `∫ (ψ* · D_∇ ψ)`, a Frobenius pairing; read as matter. -/
   S_matter : ℝ
 
 /-- **Manuscript statement** (full body):
@@ -75,17 +75,17 @@ so the categorical action expands to three terms:
   = 
   \underbrace{%
     \mathrm{tr}\bigl(q \cdot R_{\int}\bigr)
-  }_{\text{gravity}}
+  }_{\text{curvature of } \int_A}
   + 
   \underbrace{%
     \int_A \!\circ \mathrm{tr}_A\bigl(
       F_\nabla \wedge_q \star_q F_\nabla
     \bigr)
-  }_{\text{gauge}}
+  }_{\text{curvature of } \nabla}
   + 
   \underbrace{%
     \int_A\!\bigl(\psi^* \cdot \mathcal{D}_\nabla\psi\bigr)
-  }_{\text{matter}},
+  }_{\text{coupling of the state } \psi},
 \end{equation}
 ```
 

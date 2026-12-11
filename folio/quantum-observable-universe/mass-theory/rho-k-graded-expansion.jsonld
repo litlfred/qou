@@ -2,20 +2,20 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-rho-k-graded-expansion",
+  "@id": "papers/quantum-observable-universe/blocks/rem-rho-k-graded-expansion",
   "@type": [
-    "folio-assistant-sci:Proposition",
+    "folio-assistant-core:Remark",
     "doco:Section"
   ],
-  "label": "prop:rho-k-graded-expansion",
-  "kind": "proposition",
+  "label": "rem:rho-k-graded-expansion",
+  "kind": "remark",
   "title": "Graded expansion of the categorical density $\\rho_K = \\rho_K^{\\mathrm{LO}} + \\rho_K^{\\text{single-gen}} + \\rho_K^{\\text{pair-gen}} + \\dots$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-atomic-mass-gb-nf"
+    "papers/quantum-observable-universe/blocks/def-atomic-mass-gb-nf",
+    "papers/quantum-observable-universe/blocks/thm-wedderburn-mass-formula"
   ],
   "cites": [
     "references/wenzl1988"
@@ -28,7 +28,7 @@
     "brane-tower",
     "wedderburn-coupling"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.rhoKGradedExpansion",
+  "leanRef": "qou:QOU.BraidKnot.GradedRhoKExpansion.rhoKGradedExpansion",
   "text": "rho-k-graded-expansion.md",
   "leanSource": "rho-k-graded-expansion.lean",
   "provenance": "authored"

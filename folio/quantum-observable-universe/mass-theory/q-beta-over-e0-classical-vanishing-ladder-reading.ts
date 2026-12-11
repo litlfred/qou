@@ -6,7 +6,7 @@ import { remark } from "../../schema/builders";
  */
 export default remark({
   label: "rem:q-beta-over-e0-classical-vanishing-ladder-reading",
-  title: "What the vanishing $S(1) = 0$ means for the $c_k$ ladder",
+  title: "Consequences of the classical vanishing $S(1) = 0$ for the $c_k$ precision ladder",
   interprets: "prop:q-beta-over-e0-classical-vanishing",
   uses: ["prop:q-beta-over-e0-classical-vanishing"],
   authorNotes: [

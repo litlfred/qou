@@ -6,6 +6,8 @@ description: >
   TL category) using Singular letterplace or Python hecke_division.py.
   Reduce nuclear braid words, compute Markov traces, extract Q-values.
 allowed-tools: Read Edit Bash Grep Glob Write Agent AskUserQuestion
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Gröbner Basis Skill

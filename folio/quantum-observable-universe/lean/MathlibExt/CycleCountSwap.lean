@@ -3,7 +3,7 @@ import Mathlib.Logic.Equiv.Fintype
 import Mathlib.Data.Fintype.Card
 
 /-!
-# `QOU.RiemannSurface.CycleCountSwap` — a transposition changes the cycle count by ±1
+# `CycleCountSwap` — a transposition changes the cycle count by ±1
 
 Bean `qou-m3tr` (Bring milestone M3, step 2), parent `qou-qhcr`.
 
@@ -27,10 +27,10 @@ and `|c(ρ) − c(π)| ≤ 1`. The sign homomorphism (`sign_eq_neg_one_pow`) for
 odd, which excludes `0` and fixes the sign of the change.
 -/
 
-namespace QOU.RiemannSurface.CycleCountSwap
+namespace CycleCountSwap
 
 open Equiv Equiv.Perm
-open QOU.RiemannSurface.CombinatorialMapEuler
+open CombinatorialMapEuler
 
 set_option linter.unusedSectionVars false
 
@@ -85,6 +85,10 @@ def Meets (π : Perm D) (a b : D) : Quotient (SameCycle.setoid π) → Prop :=
     propext ⟨fun h => h.imp (fun h' => hxy.symm.trans h') (fun h' => hxy.symm.trans h'),
       fun h => h.imp (fun h' => hxy.trans h') (fun h' => hxy.trans h')⟩
 
+instance (π : Perm D) (a b : D) : DecidablePred (Meets π a b) := fun q =>
+  Quotient.recOnSubsingleton q fun x =>
+    inferInstanceAs (Decidable (π.SameCycle x a ∨ π.SameCycle x b))
+
 /-- The restricted cycle relation on darts whose `π`-cycle avoids `{a, b}`. -/
 def avoidSetoid (π : Perm D) (a b : D) : Setoid {x // Avoids π a b x} :=
   Setoid.comap Subtype.val (SameCycle.setoid π)
@@ -108,11 +112,10 @@ def avoidEquivOther {π ρ : Perm D} {a b : D} (hag : Agree π ρ a b) (hag' : A
       exact sameCycle_iff_of_avoids hag x.2 y.1)
 
 theorem numCycles_eq (π : Perm D) (a b : D) :
-    numCycles π = Nat.card {q // Meets π a b q} + Nat.card {q // ¬ Meets π a b q} := by
-  classical
+    numCycles π = Fintype.card {q // Meets π a b q} + Fintype.card {q // ¬ Meets π a b q} := by
   unfold numCycles
-  rw [← Nat.card_sum]
-  exact Nat.card_congr (Equiv.sumCompl _).symm
+  rw [← Fintype.card_sum]
+  exact Fintype.card_congr (Equiv.sumCompl _).symm
 
 /-- The cycles meeting `{a, b}` are the classes of `a` and of `b`. -/
 theorem meets_iff (π : Perm D) (a b : D) (q : Quotient (SameCycle.setoid π)) :
@@ -123,7 +126,7 @@ theorem meets_iff (π : Perm D) (a b : D) (q : Quotient (SameCycle.setoid π)) :
     rw [Quotient.eq, Quotient.eq]
     rfl
 
-theorem card_meets_le (π : Perm D) (a b : D) : Nat.card {q // Meets π a b q} ≤ 2 := by
+theorem card_meets_le (π : Perm D) (a b : D) : Fintype.card {q // Meets π a b q} ≤ 2 := by
   have hs : Function.Surjective
       (fun i : Bool => (⟨Quotient.mk _ (if i then a else b), by
         rw [meets_iff]; cases i <;> simp⟩ : {q // Meets π a b q})) := by
@@ -131,16 +134,15 @@ theorem card_meets_le (π : Perm D) (a b : D) : Nat.card {q // Meets π a b q} �
     rcases (meets_iff π a b q).1 hq with rfl | rfl
     · exact ⟨true, rfl⟩
     · exact ⟨false, rfl⟩
-  simpa using Nat.card_le_card_of_surjective _ hs
+  simpa using Fintype.card_le_of_surjective _ hs
 
-theorem card_meets_pos (π : Perm D) (a b : D) : 1 ≤ Nat.card {q // Meets π a b q} :=
-  Nat.one_le_iff_ne_zero.2 (Nat.card_ne_zero.2
-    ⟨⟨⟨Quotient.mk _ a, (meets_iff π a b _).2 (Or.inl rfl)⟩⟩, inferInstance⟩)
+theorem card_meets_pos (π : Perm D) (a b : D) : 1 ≤ Fintype.card {q // Meets π a b q} :=
+  Fintype.card_pos_iff.2 ⟨⟨Quotient.mk _ a, (meets_iff π a b _).2 (Or.inl rfl)⟩⟩
 
 theorem card_meets_of_sameCycle {π : Perm D} {a b : D} (h : π.SameCycle a b) :
-    Nat.card {q // Meets π a b q} = 1 := by
+    Fintype.card {q // Meets π a b q} = 1 := by
   have hab : (Quotient.mk (SameCycle.setoid π) a) = Quotient.mk _ b := Quotient.sound h
-  rw [Nat.card_eq_one_iff_exists]
+  rw [Fintype.card_eq_one_iff]
   refine ⟨⟨Quotient.mk _ a, (meets_iff π a b _).2 (Or.inl rfl)⟩, ?_⟩
   rintro ⟨q, hq⟩
   apply Subtype.ext
@@ -149,7 +151,7 @@ theorem card_meets_of_sameCycle {π : Perm D} {a b : D} (h : π.SameCycle a b) :
   · exact hab.symm
 
 theorem card_meets_of_not_sameCycle {π : Perm D} {a b : D} (h : ¬ π.SameCycle a b) :
-    Nat.card {q // Meets π a b q} = 2 := by
+    Fintype.card {q // Meets π a b q} = 2 := by
   have hi : Function.Injective
       (fun i : Bool => (⟨Quotient.mk _ (if i then a else b), by
         rw [meets_iff]; cases i <;> simp⟩ : {q // Meets π a b q})) := by
@@ -160,7 +162,7 @@ theorem card_meets_of_not_sameCycle {π : Perm D} {a b : D} (h : ¬ π.SameCycle
     · exact absurd (Quotient.exact hq).symm h
     · exact absurd (Quotient.exact hq) h
     · rfl
-  have h2 := Nat.card_le_card_of_injective _ hi
+  have h2 := Fintype.card_le_of_injective _ hi
   have := card_meets_le π a b
   simp at h2
   omega
@@ -188,8 +190,9 @@ theorem odd_add_numCycles_mul_swap (π : Perm D) {a b : D} (hab : a ≠ b) :
 
 theorem numCycles_mul_swap_of_sameCycle (π : Perm D) {a b : D} (hab : a ≠ b)
     (h : π.SameCycle a b) : numCycles (π * swap a b) = numCycles π + 1 := by
-  have hN : Nat.card {q // ¬ Meets (π * swap a b) a b q} = Nat.card {q // ¬ Meets π a b q} :=
-    Nat.card_congr ((avoidEquivOther (agree_mul_swap π a b)
+  have hN : Fintype.card {q // ¬ Meets (π * swap a b) a b q} =
+      Fintype.card {q // ¬ Meets π a b q} :=
+    Fintype.card_congr ((avoidEquivOther (agree_mul_swap π a b)
       (agree_symm_mul_swap π a b)).trans (avoidEquivSelf π a b).symm)
   have hρ := numCycles_eq (π * swap a b) a b
   have hπ := numCycles_eq π a b
@@ -202,8 +205,9 @@ theorem numCycles_mul_swap_of_sameCycle (π : Perm D) {a b : D} (hab : a ≠ b)
 theorem numCycles_mul_swap_of_not_sameCycle (π : Perm D) {a b : D}
     (h : ¬ π.SameCycle a b) : numCycles (π * swap a b) + 1 = numCycles π := by
   have hab : a ≠ b := fun e => h (e ▸ SameCycle.refl _ _)
-  have hN : Nat.card {q // ¬ Meets (π * swap a b) a b q} = Nat.card {q // ¬ Meets π a b q} :=
-    Nat.card_congr ((avoidEquivOther (agree_mul_swap π a b)
+  have hN : Fintype.card {q // ¬ Meets (π * swap a b) a b q} =
+      Fintype.card {q // ¬ Meets π a b q} :=
+    Fintype.card_congr ((avoidEquivOther (agree_mul_swap π a b)
       (agree_symm_mul_swap π a b)).trans (avoidEquivSelf π a b).symm)
   have hρ := numCycles_eq (π * swap a b) a b
   have hπ := numCycles_eq π a b
@@ -213,4 +217,4 @@ theorem numCycles_mul_swap_of_not_sameCycle (π : Perm D) {a b : D}
   have hodd := odd_add_numCycles_mul_swap π hab
   omega
 
-end QOU.RiemannSurface.CycleCountSwap
+end CycleCountSwap

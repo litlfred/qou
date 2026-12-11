@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/tbl-gb-spectral-sequence-table-data",
@@ -13,7 +12,7 @@
   ],
   "label": "tbl:gb-spectral-sequence-table-data",
   "kind": "table",
-  "title": "Data table from prop:gb-spectral-sequence",
+  "title": "Contributions of Hochschild length-filtration $E_\\infty^{p,*}$ pages to the mass-formula terms",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-gb-spectral-sequence"
   ],

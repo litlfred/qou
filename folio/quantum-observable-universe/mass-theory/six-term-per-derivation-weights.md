@@ -1,4 +1,4 @@
-*The atomic binding energy is assembled from the six terms, with energy scales $E_{0,\beta}$ (the β-decay scale), $\alpha = m_e \cdot 8G$ ([conj:binding-scale-catalan](#conj:binding-scale-catalan)) and $m_e$:*
+*The atomic binding energy is assembled from the six terms, with energy scales $E_{0,\beta}$ (the β-decay scale), $\alpha = m_e \cdot 8G$ ([Catalan binding-scale conjecture $\alpha = 8 G m_e$](#conj:binding-scale-catalan)) and $m_e$:*
 
 $$
 \begin{aligned}
@@ -21,6 +21,6 @@ The scale difference separating $T_1$ from $T_2+T_3$ isolates the weak scale fro
 **Comparison boundary.** No derived value of $E_{0,\beta}$ is on record.
 The numerical evaluation sets it to the measured free-neutron β-decay
 $Q$-value (the CAL-2 proxy), and takes the free-particle baseline
-$Z\,m_{\mathfrak{p}} + N\,m_{\mathfrak{n}} + Z\,m_e$ from CODATA. Those
-inputs belong to the comparison with AME binding energies, not to the
+$Z\,m_{\mathfrak{p}} + N\,m_{\mathfrak{n}} + Z\,m_e$ from CODATA \cite{codata2022}. Those
+inputs belong to the comparison with AME \cite{ame2020} binding energies, not to the
 assembly stated above.

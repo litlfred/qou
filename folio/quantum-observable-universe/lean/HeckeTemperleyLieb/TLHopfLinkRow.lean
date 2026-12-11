@@ -30,7 +30,9 @@ namespace QOU.HeckeTemperleyLieb.TLHopfRow
 open QOU.MathlibExt.TemperleyLieb QOU.MathlibExt.TemperleyLiebMarkov
 open QOU.HeckeTemperleyLieb.TLPositiveLoop
 
-variable {K : Type*} [Field K] {δ A : K}
+section
+
+variable {K : Type*} [CommRing K] {δ A : K}
 
 /-! ## The Hopf word -/
 
@@ -93,19 +95,21 @@ noncomputable def wQ : ∀ n : ℕ, TLFin K δ n
   | 0 => 1
   | n + 1 => incl δ n (jw δ n)
 
-/-- `e_n·(p_n ⊗ 1)·e_n = ([n+2]/[n+1])·(Q_n ⊗ 1)·e_n`. -/
-theorem e_jw_e : ∀ (n : ℕ), (∀ k ≤ n, qint δ (k + 1) ≠ 0) →
+/-- `e_n·(p_n ⊗ 1)·e_n = ([n+2]/[n+1])·(Q_n ⊗ 1)·e_n`, each `[k+1]` (`k ≤ n`) a unit. -/
+theorem e_jw_e : ∀ (n : ℕ), (∀ k ≤ n, IsUnit (qint δ (k + 1))) →
     e K δ adjFin (Fin.last n) * (incl δ n (jw δ n) * e K δ adjFin (Fin.last n)) =
-      (qint δ (n + 2) / qint δ (n + 1)) • (incl δ n (wQ δ n) * e K δ adjFin (Fin.last n))
+      (qint δ (n + 2) * Ring.inverse (qint δ (n + 1))) •
+        (incl δ n (wQ δ n) * e K δ adjFin (Fin.last n))
   | 0, _ => by
     simp only [jw, wQ, map_one, one_mul, e_sq']
     congr 1
     simp [qint]
   | n + 1, hg => by
-    obtain ⟨-, -, hidem, -⟩ := jw_spec δ n (fun k hk => hg k (by omega))
-    have h2 : qint δ (n + 2) ≠ 0 := hg (n + 1) le_rfl
+    obtain ⟨-, -, hidem, -⟩ := jw_spec_of_isUnit δ n (fun k hk => hg k (by omega))
+    have h2 : qint δ (n + 2) * Ring.inverse (qint δ (n + 2)) = 1 :=
+      Ring.mul_inverse_cancel _ (hg (n + 1) le_rfl)
     set P := jw δ n
-    set c := qint δ (n + 1) / qint δ (n + 2)
+    set c := qint δ (n + 1) * Ring.inverse (qint δ (n + 2))
     set g := e K δ adjFin (Fin.last n)
     set ιP := incl δ n P
     have hιPP : ιP * ιP = ιP := by rw [← map_mul, hidem]
@@ -123,13 +127,12 @@ theorem e_jw_e : ∀ (n : ℕ), (∀ k ≤ n, qint δ (k + 1) ≠ 0) →
             simp only [mul_assoc]; rw [← mul_assoc g', ← hc, mul_assoc, hc]
         _ = incl δ (n + 1) ιP * g' := by
             rw [last_adj, mul_assoc, ← hc, ← mul_assoc, ← map_mul, hιPP]
-    have hδc : δ - c = qint δ (n + 3) / qint δ (n + 2) := by
-      rw [eq_div_iff h2, sub_mul,
-        show qint δ (n + 3) = δ * qint δ (n + 2) - qint δ (n + 1) from rfl]
+    have hδc : δ - c = qint δ (n + 3) * Ring.inverse (qint δ (n + 2)) := by
+      rw [show qint δ (n + 3) = δ * qint δ (n + 2) - qint δ (n + 1) from rfl]
       simp only [c]
-      rw [div_mul_cancel₀ _ h2]
+      linear_combination (-δ) * h2
     simp only [show n + 1 + 2 = n + 3 from rfl, show n + 1 + 1 = n + 2 from rfl, wQ]
-    rw [jw_succ, map_sub, map_smul, sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, hA, hB, ← hδc,
+    rw [jw_succ_inverse, map_sub, map_smul, sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, hA, hB, ← hδc,
       sub_smul]
 
 /-! ## The Hopf trace -/
@@ -138,37 +141,38 @@ variable {ε : K} (T : MarkovTower δ ε)
 
 /-- **The Hopf link of one strand with `p_n`.** With `Q₀ = 1` and `Q_{n+1} = p_n ⊗ 1`,
 `δ^{n+1}·τ_n(Q_n·hopfW_n) = [n+1]·(A^{2(n+1)} + A^{−2(n+1)})`. -/
-theorem hopf_trace (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2) (hε : δ * ε = 1) :
-    ∀ n : ℕ, (∀ k < n, qint δ (k + 1) ≠ 0) →
+theorem hopf_trace (hA : IsUnit A) (hδ : δ = A ^ 2 + Ring.inverse A ^ 2) (hε : δ * ε = 1) :
+    ∀ n : ℕ, (∀ k < n, IsUnit (qint δ (k + 1))) →
       δ ^ (n + 1) * T.τ n (wQ δ n * hopfW δ A n) =
-        qint δ (n + 1) * (A ^ (2 * (n + 1)) + A⁻¹ ^ (2 * (n + 1)))
+        qint δ (n + 1) * (A ^ (2 * (n + 1)) + Ring.inverse A ^ (2 * (n + 1)))
   | 0, _ => by
     simp only [wQ, hopfW, hopfList, List.map_nil, List.prod_nil, mul_one, T.tr_one, qint_one,
       zero_add, pow_one, one_mul, mul_one, hδ]
   | n + 1, hg => by
-    have hg' : ∀ k ≤ n, qint δ (k + 1) ≠ 0 := fun k hk => hg k (by omega)
-    have hS := jw_spec δ n hg'
+    have hg' : ∀ k ≤ n, IsUnit (qint δ (k + 1)) := fun k hk => hg k (by omega)
+    have hS := jw_spec_of_isUnit δ n hg'
     have ih := hopf_trace hA hδ hε n (fun k hk => hg' k (by omega))
-    have htj := tau_jw T hε n hg' (fun m hm => jw_spec δ m (fun k hk => hg' k (by omega)))
+    have htj := tau_jw_of_isUnit T hε n hg'
+      (fun m hm => jw_spec_of_isUnit δ m (fun k hk => hg' k (by omega)))
     have hkey := e_jw_e n hg'
-    have h1 : qint δ (n + 1) ≠ 0 := hg' n le_rfl
+    have h1 : IsUnit (qint δ (n + 1)) := hg' n le_rfl
     rw [hopfW_succ, show wQ δ (n + 1) = incl δ n (jw δ n) from rfl]
     set J := incl δ n (jw δ n)
     set M := incl δ n (hopfW δ A n)
     set g := e K δ adjFin (Fin.last n)
     set σ := crossing δ A (Fin.last n)
-    have hσ : σ = A • 1 - A⁻¹ • g := rfl
+    have hσ : σ = A • 1 - Ring.inverse A • g := rfl
     -- `τ(J σ M σ) = τ(σ J σ M)`
     have hcyc : T.τ (n + 1) (J * (σ * M * σ)) = T.τ (n + 1) (σ * J * σ * M) := by
       rw [show J * (σ * M * σ) = (J * σ * M) * σ by noncomm_ring, T.tr_comm]
       congr 1; noncomm_ring
     have hexp : σ * J * σ * M = (A ^ 2) • (J * M) - J * g * M - g * J * M +
-        (A⁻¹ ^ 2) • (g * (J * g) * M) := by
+        (Ring.inverse A ^ 2) • (g * (J * g) * M) := by
       rw [hσ]
-      have hAA : A * A⁻¹ = 1 := mul_inv_cancel₀ hA
+      have hAA : A * Ring.inverse A = 1 := Ring.mul_inverse_cancel _ hA
       simp only [sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, smul_sub,
         smul_smul]
-      rw [show A⁻¹ * A = 1 by rw [mul_comm, hAA], hAA, one_smul, one_smul]
+      rw [show Ring.inverse A * A = 1 by rw [mul_comm, hAA], hAA, one_smul, one_smul]
       simp only [mul_assoc, pow_two]
       abel
     have hJM : J * M = incl δ n (A ^ (2 * n) • jw δ n) := by
@@ -182,29 +186,33 @@ theorem hopf_trace (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2) (hε : δ * ε
     have t3 : T.τ (n + 1) (g * J * M) = ε * (A ^ (2 * n) * T.τ n (jw δ n)) := by
       rw [mul_assoc, T.tr_comm, hJM, T.tr_markov, map_smul, smul_eq_mul]
     have t4 : T.τ (n + 1) (g * (J * g) * M) =
-        (qint δ (n + 2) / qint δ (n + 1)) * (ε * T.τ n (wQ δ n * hopfW δ A n)) := by
+        (qint δ (n + 2) * Ring.inverse (qint δ (n + 1))) * (ε * T.τ n (wQ δ n * hopfW δ A n)) := by
       rw [hkey, smul_mul_assoc, map_smul, smul_eq_mul, T.tr_comm, ← mul_assoc, ← map_mul,
         T.tr_markov, T.tr_comm]
     rw [hcyc, hexp, map_add, map_sub,
       map_sub, map_smul, map_smul, smul_eq_mul, smul_eq_mul, t1, t2, t3, t4, htj]
     generalize T.τ n (wQ δ n * hopfW δ A n) = h at ih ⊢
-    have hAA : A * A⁻¹ = 1 := mul_inv_cancel₀ hA
-    have hq : qint δ (n + 2) / qint δ (n + 1) * qint δ (n + 1) = qint δ (n + 2) :=
-      div_mul_cancel₀ _ h1
+    have hAA : A * Ring.inverse A = 1 := Ring.mul_inverse_cancel _ hA
+    have hq : qint δ (n + 2) * Ring.inverse (qint δ (n + 1)) * qint δ (n + 1) = qint δ (n + 2) := by
+      rw [mul_assoc, Ring.inverse_mul_cancel _ h1, mul_one]
     have hpow : δ ^ (n + 1) * ε ^ (n + 1) = 1 := by rw [← mul_pow, hε, one_pow]
     simp only [show n + 1 + 1 = n + 2 from rfl]
     linear_combination (δ * A ^ (2 * n + 2) * qint δ (n + 2)
         - 2 * A ^ (2 * n) * qint δ (n + 2) * (δ * ε)) * hpow
       + (-2 * A ^ (2 * n) * qint δ (n + 2)
-        + A⁻¹ ^ 2 * (qint δ (n + 2) / qint δ (n + 1)) * (δ ^ (n + 1) * h)) * hε
-      + A⁻¹ ^ 2 * (qint δ (n + 2) / qint δ (n + 1)) * ih
-      + A⁻¹ ^ 2 * (A ^ (2 * (n + 1)) + A⁻¹ ^ (2 * (n + 1))) * hq
+        + Ring.inverse A ^ 2 * (qint δ (n + 2) * Ring.inverse (qint δ (n + 1))) * (δ ^ (n + 1) * h)) * hε
+      + Ring.inverse A ^ 2 * (qint δ (n + 2) * Ring.inverse (qint δ (n + 1))) * ih
+      + Ring.inverse A ^ 2 * (A ^ (2 * (n + 1)) + Ring.inverse A ^ (2 * (n + 1))) * hq
       + A ^ (2 * n + 2) * qint δ (n + 2) * hδ
-      + 2 * qint δ (n + 2) * A ^ (2 * n) * (A * A⁻¹ + 1) * hAA
+      + 2 * qint δ (n + 2) * A ^ (2 * n) * (A * Ring.inverse A + 1) * hAA
+
+end
 
 /-! ## At a root of unity: the row `S_{1,j}` -/
 
 section RootOfUnity
+
+variable {K : Type*} [Field K]
 
 open QOU.HeckeTemperleyLieb.TLRootOfUnity QOU.HeckeTemperleyLieb.TLVacuumRow
 
@@ -218,7 +226,7 @@ theorem coe_sq_zpow_neg (ω : Kˣ) (m : ℕ) :
 
 /-- `[2m] = [m]·(ζ^m + ζ^{−m})` with `ζ = ω²`. -/
 theorem qInt_two_mul (ω : Kˣ) (k : ℕ) (hζ : IsPrimitiveRoot (ω ^ 2) (2 * (k + 2))) (m : ℕ) :
-    qInt (ω ^ 2) (2 * m) = qInt (ω ^ 2) m * ((ω : K) ^ (2 * m) + (ω : K)⁻¹ ^ (2 * m)) := by
+    qIntBal (ω ^ 2) (2 * m) = qIntBal (ω ^ 2) m * ((ω : K) ^ (2 * m) + (ω : K)⁻¹ ^ (2 * m)) := by
   apply mul_left_cancel₀ (qDelta_ne_zero k hζ)
   rw [qDelta_mul_qInt, ← mul_assoc, qDelta_mul_qInt, coe_sq_zpow, coe_sq_zpow_neg, coe_sq_zpow,
     coe_sq_zpow_neg]
@@ -234,11 +242,12 @@ theorem hopf_row_eq_sMatrix (ω : Kˣ) (k : ℕ) (hζ : IsPrimitiveRoot (ω ^ 2)
         T.τ (n + 1) (incl _ n (jw _ n) *
           hopfW (((ω ^ 2 : Kˣ) : K) + (((ω ^ 2)⁻¹ : Kˣ) : K)) (ω : K) (n + 1)) =
       sMatrix (ω ^ 2) k ⟨1, by omega⟩ ⟨n + 1, by omega⟩ := by
-  have hδ : ((ω ^ 2 : Kˣ) : K) + (((ω ^ 2)⁻¹ : Kˣ) : K) = (ω : K) ^ 2 + (ω : K)⁻¹ ^ 2 := by
-    rw [Units.val_inv_eq_inv_val, Units.val_pow_eq_pow_val, inv_pow]
-  have hg : ∀ j < n + 1, qint (((ω ^ 2 : Kˣ) : K) + (((ω ^ 2)⁻¹ : Kˣ) : K)) (j + 1) ≠ 0 :=
-    fun j hj => by rw [qint_eq_qInt]; exact qInt_ne_zero k hζ (by omega) (by omega)
-  have h := hopf_trace T ω.ne_zero hδ hε (n + 1) hg
+  have hδ : ((ω ^ 2 : Kˣ) : K) + (((ω ^ 2)⁻¹ : Kˣ) : K) = (ω : K) ^ 2 + Ring.inverse (ω : K) ^ 2 := by
+    rw [Ring.inverse_eq_inv', Units.val_inv_eq_inv_val, Units.val_pow_eq_pow_val, inv_pow]
+  have hg : ∀ j < n + 1, IsUnit (qint (((ω ^ 2 : Kˣ) : K) + (((ω ^ 2)⁻¹ : Kˣ) : K)) (j + 1)) :=
+    fun j hj => by rw [qint_eq_qInt]; exact (qInt_ne_zero k hζ (by omega) (by omega)).isUnit
+  have h := hopf_trace T ω.isUnit hδ hε (n + 1) hg
+  rw [Ring.inverse_eq_inv'] at h
   rw [show wQ _ (n + 1) = incl _ n (jw _ n) from rfl] at h
   rw [h, qint_eq_qInt]
   simp only [sMatrix]

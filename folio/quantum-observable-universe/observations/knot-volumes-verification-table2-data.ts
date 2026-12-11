@@ -1,2 +1,2 @@
 import { table } from "../../schema/builders";
-export default table({ label: "tbl:knot-volumes-verification-table2-data", title: "Table 2 from prf:knot-volumes-verification", uses: ["prf:knot-volumes-verification"], tags: ["extracted-table"] });
+export default table({ label: "tbl:knot-volumes-verification-table2-data", title: "Consistency check of $m_\\mu / m_e$, the aether parameter $q$, and $\\hbar_q$", uses: ["rem:knot-volumes-verification"], tags: ["extracted-table"] });

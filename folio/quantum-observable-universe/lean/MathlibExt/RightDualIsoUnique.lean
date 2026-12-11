@@ -28,7 +28,7 @@ statement — which is why these live in their own file rather than alongside th
 that first motivated them.
 -/
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open CategoryTheory MonoidalCategory
 
@@ -109,4 +109,4 @@ theorem coev_comp_rightDualIso {A B₁ B₂ : C}
     simp
   rw [hL, hR]
 
-end QOU.MathlibExt
+end MathlibExt

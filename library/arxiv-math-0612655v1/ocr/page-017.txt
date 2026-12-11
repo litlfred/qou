@@ -1,0 +1,52 @@
+Proposition 4.2. The set J of almost complex structures J such that (S°, go, J)
+is nearly Kahler, is isomorphic to SO(7)/G2 ~ RP".
+
+Corollary 4.3. Nearly Kéhler structures compatible with the canonical metric
+on S®° — or almost complex structures J € J, are all conjugated by the isometry
+group SO(7) of go.
+
+To show this, we shall use a theorem of Bar [4]: the Riemannian cone of a
+nearly Kahler manifold has holonomy contained in Gz. However, in order to
+remain faithful to the point of view of differential forms adopted in this article
+we prefer the presentation by Hitchin of this fact. According to section 2,
+a nearly Kahler structure is determined by a pair of differential forms (w, 7)
+satisfying (I2) as well as algebraic conditions (8)-(LJ). Moreover there exists,
+around each point, an orthonormal co-frame (e1,...,¢6) such that
+
+Ww = e€12 + €34 + €56
+
+and = e135 — €146 — €236 — €245,
+
+where €12 = €1 A €2, e135 = €1 \e3 Aes, etc. Now, the cone of (M,g) is the
+Riemannian manifold (M@,g) where M = M x Rt and 7 = r?g + dr? in the
+coordinates (2,7). We define a section p of A7M by
+
+p=rdrAwtry (27)
+
+Let wo = dr and for alli=1,...,6, us = tej.
+
+P = Uo12 + Uos4 + W056 + U135 — W146 — U236 — W245
+
+Thus, p is a generic 3-form, inducing a Go-structure on the 7-manifold MW such
+that (uo,...,u6) is an orthonormal co-frame for the underlying Riemannian
+structure i.e. J is the metric determined by p, given the inclusion of G2 in
+SO(7). Moreover, if we denote by * the Hodge dual of 7,
+
+xp= —rdr A ot+ Sriw Aw
+
+dp = 0
+{ dxp = 0
+By Gray, Fernandez [18], the last. couple of equations is equivalent to V7p = 0,
+where V9 is the Levi-Civita connection of 7. In other words, the holonomy of
+(M,7) is contained in Go.
+Reciprocally, a parallel, generic 3-form on M can always be written (Pd)
+
+where (w,~) define a nearly Kahler SU(3)-structure on M.
+We are now ready to prove proposition
+
+Then, implies
+
+Proof. The Riemannian cone of the 6-sphere is the Euclidean space R’. Ac-
+cording to what precedes, nearly Kahler structure on S°, compatible with go,
+
+17

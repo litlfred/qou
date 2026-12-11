@@ -1,0 +1,172 @@
+import QOU.Transcendental.MassTheory.MTower.ColourFidelityReal.VermaWeightsHasSum
+
+/-!
+# The mass tower in the colour–fidelity chart — Archimedean Evaluation Layer (`ℝ`)
+
+Archimedean boundary half (§7c / `qou-dk7p`) of `QOU/MassTheory/MTower/ColourFidelity.lean`
+(`def:mass-tower-colour-fidelity` -> `QOU.MTower.ColourFidelity.towerMassS`).
+
+Carries `slotF`, `towerMass`, `towerMassSubtracted`, `colourWeight_hasSum`,
+`verma_weights_hasSum`, `slotF_nonneg`, `slotF_le_self`, `towerMass_summable`,
+`towerMass_nonneg`, `towerMass_le`, `slotF_summable`, `slotF_mono`, `towerMassD`,
+`towerMassD_vacuum`, `towerMassD_bounds`, `towerMassS`, `towerMassS_eq_neg_D`,
+`towerMassS_vacuum`, `towerMassS_bounds`. No `sorry`, no axiom.
+
+The earlier steps of this file are a chain of modules under `ColourFidelityReal/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T3 towerMassS_bounds
+-/
+
+set_option autoImplicit false
+namespace QOU.MTower.ColourFidelity
+
+/-- The slot functional `f(x) = h Σ_m ln(1 + x q^{−(2m+1)}) = −Li₂^q(−x)`. -/
+noncomputable def slotF (q x : ℝ) : ℝ :=
+  (q - q⁻¹) * ∑' m : ℕ, Real.log (1 + x * (q ^ (2 * m + 1))⁻¹)
+
+/-- **`def:mass-tower-colour-fidelity`** (unsubtracted): `M = Σ_k w_k f(x_k)`. -/
+noncomputable def towerMass (q : ℝ) (x : ℕ → ℝ) : ℝ :=
+  ∑' k : ℕ, colourWeight q q⁻¹ k * slotF q (x k)
+
+/-- The vacuum-subtracted variant `M − f(1) Σ_k w_k = Σ_k w_k (f(x_k) − f(1))`. -/
+noncomputable def towerMassSubtracted (q : ℝ) (x : ℕ → ℝ) : ℝ :=
+  towerMass q x - slotF q 1 * (q + q⁻¹) ^ 2
+
+theorem slotF_nonneg {q : ℝ} (hq : 1 < q) {x : ℝ} (hx : 0 ≤ x) : 0 ≤ slotF q x := by
+  have hq0 : 0 < q := by linarith
+  have hh : 0 ≤ q - q⁻¹ := by
+    have : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
+    linarith
+  unfold slotF
+  refine mul_nonneg hh (tsum_nonneg fun m => Real.log_nonneg ?_)
+  have : 0 ≤ x * (q ^ (2 * m + 1))⁻¹ := by positivity
+  linarith
+
+theorem slotF_le_self {q : ℝ} (hq : 1 < q) {x : ℝ} (hx : 0 ≤ x) : slotF q x ≤ x := by
+  have hq0 : 0 < q := by linarith
+  have hh : 0 < q - q⁻¹ := by
+    have : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
+    linarith
+  have hw := verma_weights_hasSum hq
+  have hwx : HasSum (fun m : ℕ => x * (q ^ (2 * m + 1))⁻¹) (x * (1 / (q - q⁻¹))) := hw.mul_left x
+  have hnn : ∀ m : ℕ, 0 ≤ Real.log (1 + x * (q ^ (2 * m + 1))⁻¹) := fun m =>
+    Real.log_nonneg (by have : 0 ≤ x * (q ^ (2 * m + 1))⁻¹ := by positivity
+                        linarith)
+  have hle : ∀ m : ℕ, Real.log (1 + x * (q ^ (2 * m + 1))⁻¹) ≤ x * (q ^ (2 * m + 1))⁻¹ := by
+    intro m
+    have hpos : 0 < 1 + x * (q ^ (2 * m + 1))⁻¹ := by
+      have : 0 ≤ x * (q ^ (2 * m + 1))⁻¹ := by positivity
+      linarith
+    have := Real.log_le_sub_one_of_pos hpos
+    linarith
+  have hs : Summable (fun m : ℕ => Real.log (1 + x * (q ^ (2 * m + 1))⁻¹)) :=
+    Summable.of_nonneg_of_le hnn hle hwx.summable
+  have htsum : ∑' m : ℕ, Real.log (1 + x * (q ^ (2 * m + 1))⁻¹) ≤ x * (1 / (q - q⁻¹)) :=
+    hs.tsum_le_of_sum_le fun s => (sum_le_hasSum s (fun m _ => by positivity) hwx).trans' <|
+      Finset.sum_le_sum fun m _ => hle m
+  unfold slotF
+  calc (q - q⁻¹) * ∑' m : ℕ, Real.log (1 + x * (q ^ (2 * m + 1))⁻¹)
+      ≤ (q - q⁻¹) * (x * (1 / (q - q⁻¹))) := mul_le_mul_of_nonneg_left htsum hh.le
+    _ = x := by rw [mul_one_div, mul_div_assoc', mul_comm, mul_div_assoc, div_self hh.ne', mul_one]
+
+theorem towerMass_summable {q : ℝ} (hq : 1 < q) {x : ℕ → ℝ} (hx : ∀ k, 0 ≤ x k ∧ x k ≤ 1) :
+    Summable (fun k => colourWeight q q⁻¹ k * slotF q (x k)) := by
+  refine Summable.of_norm_bounded ((colourWeight_hasSum hq).summable.mul_right 1) fun k => ?_
+  rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (colourWeight_pos_real hq k).le,
+    abs_of_nonneg (slotF_nonneg hq (hx k).1)]
+  exact mul_le_mul_of_nonneg_left ((slotF_le_self hq (hx k).1).trans (hx k).2)
+    (colourWeight_pos_real hq k).le
+
+theorem towerMass_nonneg {q : ℝ} (hq : 1 < q) {x : ℕ → ℝ} (hx : ∀ k, 0 ≤ x k ∧ x k ≤ 1) :
+    0 ≤ towerMass q x :=
+  tsum_nonneg fun k => mul_nonneg (colourWeight_pos_real hq k).le (slotF_nonneg hq (hx k).1)
+
+theorem towerMass_le {q : ℝ} (hq : 1 < q) {x : ℕ → ℝ} (hx : ∀ k, 0 ≤ x k ∧ x k ≤ 1) :
+    towerMass q x ≤ (q + q⁻¹) ^ 2 := by
+  have hw := colourWeight_hasSum hq
+  unfold towerMass
+  refine (towerMass_summable hq hx).tsum_le_of_sum_le fun s => ?_
+  calc ∑ k ∈ s, colourWeight q q⁻¹ k * slotF q (x k) ≤ ∑ k ∈ s, colourWeight q q⁻¹ k :=
+        Finset.sum_le_sum fun k _ => by
+          have h1 := (slotF_le_self hq (hx k).1).trans (hx k).2
+          nlinarith [(colourWeight_pos_real hq k).le]
+    _ ≤ (q + q⁻¹) ^ 2 := sum_le_hasSum s (fun k _ => (colourWeight_pos_real hq k).le) hw
+
+theorem slotF_summable {q : ℝ} (hq : 1 < q) {x : ℝ} (hx : 0 ≤ x) :
+    Summable (fun m : ℕ => Real.log (1 + x * (q ^ (2 * m + 1))⁻¹)) := by
+  have hq0 : 0 < q := by linarith
+  have hwx := (verma_weights_hasSum hq).mul_left x
+  refine Summable.of_nonneg_of_le (fun m => Real.log_nonneg ?_) (fun m => ?_) hwx.summable
+  · have : 0 ≤ x * (q ^ (2 * m + 1))⁻¹ := by positivity
+    linarith
+  · have hpos : 0 < 1 + x * (q ^ (2 * m + 1))⁻¹ := by
+      have : 0 ≤ x * (q ^ (2 * m + 1))⁻¹ := by positivity
+      linarith
+    have := Real.log_le_sub_one_of_pos hpos
+    linarith
+
+theorem slotF_mono {q : ℝ} (hq : 1 < q) {x y : ℝ} (hx : 0 ≤ x) (hxy : x ≤ y) :
+    slotF q x ≤ slotF q y := by
+  have hq0 : 0 < q := by linarith
+  have hh : 0 ≤ q - q⁻¹ := by
+    have : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
+    linarith
+  unfold slotF
+  refine mul_le_mul_of_nonneg_left ?_ hh
+  refine Summable.tsum_le_tsum (fun m => ?_) (slotF_summable hq hx)
+    (slotF_summable hq (hx.trans hxy))
+  have hpos : 0 < 1 + x * (q ^ (2 * m + 1))⁻¹ := by
+    have : 0 ≤ x * (q ^ (2 * m + 1))⁻¹ := by positivity
+    linarith
+  refine Real.log_le_log hpos ?_
+  have : x * (q ^ (2 * m + 1))⁻¹ ≤ y * (q ^ (2 * m + 1))⁻¹ :=
+    mul_le_mul_of_nonneg_right hxy (by positivity)
+  linarith
+
+noncomputable def towerMassD (q : ℝ) (x : ℕ → ℝ) : ℝ :=
+  ∑' k : ℕ, colourWeight q q⁻¹ k * (slotF q 1 - slotF q (x k))
+
+theorem towerMassD_vacuum (q : ℝ) : towerMassD q (fun _ => 1) = 0 := by
+  simp [towerMassD]
+
+theorem towerMassD_bounds {q : ℝ} (hq : 1 < q) {x : ℕ → ℝ} (hx : ∀ k, 0 ≤ x k ∧ x k ≤ 1) :
+    0 ≤ towerMassD q x ∧ towerMassD q x ≤ slotF q 1 * (q + q⁻¹) ^ 2 := by
+  have hw := colourWeight_hasSum hq
+  have hterm : ∀ k, 0 ≤ slotF q 1 - slotF q (x k) ∧ slotF q 1 - slotF q (x k) ≤ slotF q 1 :=
+    fun k => ⟨by linarith [slotF_mono hq (hx k).1 (hx k).2],
+      by linarith [slotF_nonneg hq (hx k).1]⟩
+  have hs : Summable (fun k => colourWeight q q⁻¹ k * (slotF q 1 - slotF q (x k))) :=
+    Summable.of_nonneg_of_le (fun k => mul_nonneg (colourWeight_pos_real hq k).le (hterm k).1)
+      (fun k => mul_le_mul_of_nonneg_left (hterm k).2 (colourWeight_pos_real hq k).le)
+      (hw.summable.mul_right _)
+  refine ⟨tsum_nonneg fun k => mul_nonneg (colourWeight_pos_real hq k).le (hterm k).1, ?_⟩
+  unfold towerMassD
+  calc ∑' k, colourWeight q q⁻¹ k * (slotF q 1 - slotF q (x k))
+      ≤ ∑' k, colourWeight q q⁻¹ k * slotF q 1 :=
+        Summable.tsum_le_tsum (fun k => mul_le_mul_of_nonneg_left (hterm k).2
+          (colourWeight_pos_real hq k).le) hs (hw.summable.mul_right _)
+    _ = slotF q 1 * (q + q⁻¹) ^ 2 := by rw [(hw.mul_right _).tsum_eq, mul_comm]
+
+/-- **`def:mass-tower-colour-fidelity` (`S`-form, owner ruling 2026-12-01):**
+`S = Σ_k w_k (f(x_k) − f(1)) ≤ 0`. -/
+noncomputable def towerMassS (q : ℝ) (x : ℕ → ℝ) : ℝ :=
+  ∑' k : ℕ, colourWeight q q⁻¹ k * (slotF q (x k) - slotF q 1)
+
+theorem towerMassS_eq_neg_D (q : ℝ) (x : ℕ → ℝ) : towerMassS q x = -towerMassD q x := by
+  unfold towerMassS towerMassD
+  rw [← tsum_neg]
+  congr 1
+  funext k
+  ring
+
+theorem towerMassS_vacuum (q : ℝ) : towerMassS q (fun _ => 1) = 0 := by
+  simp [towerMassS]
+
+theorem towerMassS_bounds {q : ℝ} (hq : 1 < q) {x : ℕ → ℝ} (hx : ∀ k, 0 ≤ x k ∧ x k ≤ 1) :
+    -(slotF q 1 * (q + q⁻¹) ^ 2) ≤ towerMassS q x ∧ towerMassS q x ≤ 0 := by
+  rw [towerMassS_eq_neg_D]
+  obtain ⟨h0, h1⟩ := towerMassD_bounds hq hx
+  exact ⟨by linarith, by linarith⟩
+
+end QOU.MTower.ColourFidelity

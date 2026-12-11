@@ -1063,7 +1063,24 @@
         "severity": "minor",
         "evidence": "Full read (7-row scale table). Two entries verified, one refuted, one unreproducible. Verified: '6 embeddable torus knots' at genus 4 (matches the genus-filtration table); '[A-1]_q! > [2]_q^{A-1} at A = 5' recomputed at q_0 - [4]_q! = 25.154 > [2]_q^4 = 16.350, and A = 5 is indeed the first crossover ([3]_q! = 6.121 < [2]_q^3 = 8.131). REFUTED: the P_{7,6} golden-ratio zero - reported as ANOMALY 35. Unreproducible: the '153.6 deg' phase - reported as ANOMALY 36. No prose trap constructions."
       }
+    ],
+    "voice-branch-jargon": [
+      {
+        "field_hash": {
+          "md": "1cd2cbb0b183",
+          "ts": "3aeef3095b8a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vbjg-9iqh-ch1-4-2026-11-28",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-28T22:22:57.985Z",
+        "reviewed_sha": "b60c4dd21aaf636ffd5a8859af8ddc34b7316619",
+        "notes": "Remediated raw labels / formalisation / branch commentary into direct third-person Milnor mathematical prose (qou-9iqh, qou-vbjg Ch1-4)."
+      }
     ]
   },
-  "updated_at": "2026-08-22T06:36:00.753Z"
+  "updated_at": "2026-11-28T22:22:57.985Z"
 }

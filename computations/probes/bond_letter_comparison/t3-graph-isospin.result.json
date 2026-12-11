@@ -1,0 +1,141 @@
+{
+ "A": 14,
+ "E0_MeV_used": "4.22748335563",
+ "kappa_star_comparison_MeV": "1.2084",
+ "graphs": {
+  "T3 Moebius ladder": {
+   "edges": 21,
+   "gap_T1_T0": "0.5837905870351888062449833",
+   "T_of_min": {
+    "0": "-4.2764235e-50",
+    "1": "1.0",
+    "2": "2.0",
+    "3": "3.0",
+    "4": "4.0",
+    "5": "5.0",
+    "6": "6.0",
+    "7": "7.0"
+   },
+   "lambda_min": {
+    "0": "-8.1433078144127720816",
+    "1": "-7.5595172273775832754",
+    "2": "-6.5177574135595661106",
+    "3": "-4.9719925716714633328",
+    "4": "-2.972481988235720848",
+    "5": "-0.54357991344296530223",
+    "6": "2.25",
+    "7": "5.25"
+   },
+   "max_res": "2.4e-41"
+  },
+  "chain": {
+   "edges": 13,
+   "gap_T1_T0": "0.2462320573997588224055413",
+   "T_of_min": {
+    "0": "-4.2764235e-50",
+    "1": "1.0",
+    "2": "2.0",
+    "3": "3.0",
+    "4": "4.0",
+    "5": "5.0",
+    "6": "6.0",
+    "7": "7.0"
+   },
+   "lambda_min": {
+    "0": "-6.0267246618621704612",
+    "1": "-5.7804926044624116388",
+    "2": "-5.0282801760857951605",
+    "3": "-3.8550209766272533978",
+    "4": "-2.3541491745262850458",
+    "5": "-0.61661800783661543692",
+    "6": "1.275072087818176393",
+    "7": "3.25"
+   },
+   "max_res": "5.9723e-35"
+  }
+ },
+ "comparison_only": {
+  "V(2)^3 [ruled B]": {
+   "T3 Moebius ladder": {
+    "kappa_eff_MeV": "0 (T = A/2)",
+    "over_kappa_star": "0"
+   },
+   "chain": {
+    "kappa_eff_MeV": "0 (T = A/2)",
+    "over_kappa_star": "0"
+   }
+  },
+  "e = q - s2": {
+   "T3 Moebius ladder": {
+    "kappa_eff_MeV": "0 (T = A/2)",
+    "over_kappa_star": "0"
+   },
+   "chain": {
+    "kappa_eff_MeV": "0 (T = A/2)",
+    "over_kappa_star": "0"
+   }
+  },
+  "T = (s2+s2^-1)/2": {
+   "T3 Moebius ladder": {
+    "kappa_eff_MeV": "0.63330187",
+    "over_kappa_star": "0.52408"
+   },
+   "chain": {
+    "kappa_eff_MeV": "0.267115",
+    "over_kappa_star": "0.22105"
+   }
+  },
+  "s2": {
+   "T3 Moebius ladder": {
+    "kappa_eff_MeV": "0.51027637",
+    "over_kappa_star": "0.42227"
+   },
+   "chain": {
+    "kappa_eff_MeV": "0.21522512",
+    "over_kappa_star": "0.17811"
+   }
+  },
+  "B10": {
+   "T3 Moebius ladder": {
+    "kappa_eff_MeV": "1.5745839",
+    "over_kappa_star": "1.303"
+   },
+   "chain": {
+    "kappa_eff_MeV": "0.66413033",
+    "over_kappa_star": "0.54959"
+   }
+  },
+  "B10 reverse": {
+   "T3 Moebius ladder": {
+    "kappa_eff_MeV": "1.1397747",
+    "over_kappa_star": "0.94321"
+   },
+   "chain": {
+    "kappa_eff_MeV": "0.48073588",
+    "over_kappa_star": "0.39783"
+   }
+  }
+ },
+ "checks": [
+  [
+   "T3 graph has 3*floor(A/2) = 21 bonds",
+   true
+  ],
+  [
+   "P4 T3 graph is bipartite",
+   true
+  ],
+  [
+   "P4 lowest state of every T_z sector has T = |T_z| (T3)",
+   true
+  ],
+  [
+   "P5 0.4 < gap(T3) < 0.7",
+   true
+  ],
+  [
+   "residuals < 1e-30",
+   true
+  ]
+ ]
+}

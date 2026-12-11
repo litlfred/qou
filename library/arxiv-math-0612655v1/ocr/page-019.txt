@@ -1,0 +1,48 @@
+6-dimensional vector space are parametrized by SO(6) /SU(3) so this constitutes
+a (differential) geometric proof of the isomorphism
+
+~RP(I) 27
+
+5 Classification of 3-symmetric spaces and proof
+of the theorems
+
+In this section, we draw all the useful conclusions of the facts gathered in the
+previous sections about nearly Kahler manifolds and synthesize all the results
+to achieve the proof of theorems [I] and 2]
+
+As such, the conjecture of Gray and Wolf is not easy to settle because the
+notion of a nearly Kahler manifold, or even of a 3-symmetric space, are too rich.
+Indeed, the classification of 3-symmetric spaces [45] discriminates between three
+types, that correspond to quite different geometries:
+
+1. The first type consists in twistor spaces of symmetric spaces. Indeed, the
+situation described in the beginning of section 3 has a wider application
+than the 6-dimensional twistor spaces of Einstein self-dual 4-manifolds.
+First, the study of quaternion-Kahler manifolds, i.e. Riemannian mani-
+folds whose holonomy is contained in Sp(q)S'p(1), provides an analog of
+that situation in dimension 4q, gq > 2. Such manifolds still admit a twistor
+space Z — M with fibre CP! and two almost complex structures J, and
+J_— related by
+
+Js\jv=—-J_\v, Isla =J-|n,
+
+where V is the vertical distribution, tangent to the fibres, and H is the
+horizontal distribution of the Levi-Civita connection of the base, such that
+the first one is always integrable (see for example [39]) while the second,
+J, is non-integrable. Moreover, for a positive quaternion-Kahler mani-
+fold, there exist two natural metrics gi, g2 such that (g2, J) is a Kahlerian
+structure and (gi, J_) is a nearly Kahler structure on Z (compare with
+proposition B.1). This includes the twistor spaces of the Wolf spaces: the
+compact, symmetric, quaternion-Kahler manifolds. Now, this construc-
+tion can be extended to a larger class of inner symmetric spaces G/K
+(see [40]). The total space G/H is a generalized flag manifold (i.e. H is
+the centralizer of a torus in G) and a 3-symmetric space. In particular
+HT contains a maximal torus of G (or has maximal rank) but it is not a
+maximal subgroup since the inclusion H C K is strict.
+
+%. The 3-symmetric spaces of the second type are those studied by Wolf [44],
+theorem 8.10.9, p280. They’re characterized by H being the connected
+centralizer of an element of order 3. Thus, H is not the centralizer of a
+torus anymore. However it still has maximal rank, i.e. the 3-symmetric
+
+19

@@ -7,10 +7,10 @@ export default proposition({
   // The proof lives in the library file PhiQConvergence.lean (sorry-free);
   // ref the library decl directly — no sibling stub (AGENTS.md no-shadowing).
   lean: {
-    ref: "qou:QOU.MassTheory.PhiQConvergence.quantumDilog_multipliable",
+    ref: "qou:QOU.MassEndomorphism.PhiQConvergence.quantumDilog_multipliable",
     validation: "not_checked",
   },
-  uses: ["cor:quantum-dilogarithm"],
+  uses: ["conj:quantum-dilogarithm"],
   cites: ["habiro2004cyclotomic"],
   tags: [
     "brane-tower",
@@ -22,21 +22,12 @@ export default proposition({
     {
       kind: "note",
       date: "2026-08-08",
-      body: `**Base ring (§7c) — \`ℝ\` is load-bearing.** The statements are \`Summable\` and \`Multipliable\` for the quantum-dilogarithm factors under \`1 < q\` and \`|z| < q\`. Convergence of an infinite product is a topological notion requiring a norm, and both hypotheses are order relations; a generic commutative ring supports none of it.`,
+      body: "**Base ring (§7c) — `ℝ` is load-bearing.** The statements are `Summable` and `Multipliable` for the quantum-dilogarithm factors under `1 < q` and `|z| < q`. Convergence of an infinite product is a topological notion requiring a norm, and both hypotheses are order relations; a generic commutative ring supports none of it.",
     },
     {
       kind: "status",
-      date: "2026-06-18",
-      body:
-        "**Promoted from infrastructure to proposition (2026-06-18).** The " +
-        "Multipliable statement `QOU.MassEndomorphism.PhiQConvergence." +
-        "quantumDilog_multipliable` is proved sorry-free (via " +
-        "`summable_q_inv_geometric` + `quantumDilog_factors_nonzero` + " +
-        "`Real.multipliable_one_add_of_summable`); this block elevates it to a " +
-        "first-class theorem. It is the convergence half of " +
-        "`conj:brane-tower-z-habiro` that survives the n⋆ refutation. Does NOT " +
-        "wire to the production mass table (see prop:mass-endomorphism-tower, " +
-        "which uses the bounded −Li₂^q form at the physical z = |V̂_i| < 1).",
+      date: "2026-12-07",
+      body: "`QOU.MassEndomorphism.PhiQConvergence.quantumDilog_multipliable` is proved sorry-free (via `summable_q_inv_geometric`, `quantumDilog_factors_nonzero`, `Real.multipliable_one_add_of_summable`). It is the convergence half of conj:brane-tower-z-habiro. It does not feed the production mass table: conj:mass-endomorphism-tower uses the bounded −Li₂^q form at z = |V̂_i| < 1.",
       see: "docs/audits/2026-06-18-zhabiro-physical-z-pin-and-wiring-verdict.md",
     },
   ],

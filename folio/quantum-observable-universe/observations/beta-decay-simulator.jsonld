@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/sim-beta-decay-halflife",
@@ -14,7 +13,8 @@
   "kind": "simulator",
   "title": "Beta-Decay Half-Life Simulator",
   "uses": [
-    "papers/quantum-observable-universe/blocks/cor-spectral-decomposition-qvalue"
+    "papers/quantum-observable-universe/blocks/cor-spectral-decomposition-qvalue",
+    "papers/quantum-observable-universe/blocks/def-transfer-matrix-operator"
   ],
   "tags": [
     "beta-decay",

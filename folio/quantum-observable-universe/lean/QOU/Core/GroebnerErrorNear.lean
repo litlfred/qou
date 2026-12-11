@@ -24,7 +24,7 @@ ideal (`ideal_le_ker`), and every element is congruent to its normal form
 (`sub_nfMap_mem`).
 
 **S-polynomial iterates.** Passing from level `n` to `n + 1` adds rules; by
-`UGB.GrobnerShirshov.jet_stratified_gs_criterion` only S-polynomials involving a new rule
+`QOU.GrobnerShirshov.jet_stratified_gs_criterion` only S-polynomials involving a new rule
 need checking. That completion is what supplies the hypothesis `gs` level by level.
 
 **Local versus global order.** Infinitesimal error lives in a local ring, where the

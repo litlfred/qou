@@ -3,18 +3,14 @@ import { chapter, section } from "../../schema/builders";
 /**
  * Chapter 12 — Gravity and Spacetime Emergence.
  *
- * Gravity emerges in the QOU framework as contact geometry on divisors
- * and geodesic flow in the Madelung representation of the brane fluid.
- * This chapter consolidates the gravity/spacetime content currently
- * scattered across braids-and-knots, fluid-dynamics, QOU, observations,
- * and information-theory.
+ * What the paper proves about gravity is kinematic: the Fefferman lift
+ * gives Lorentzian signature. The Einstein equation is postulated, no
+ * field equation carries a coupling, and Newton's constant is not
+ * derived (issue #10362). The chapter states that scope, poses the open
+ * problem as conj:gravitational-coupling-fefferman, and records the
+ * status of the candidate routes in rem:gravitational-coupling-routes.
  *
- * Sits at the end of Part II (Structural Mechanics): once mass is
- * realised via the non-abelian Stokes identity (Climax) and unpacked
- * via the Wedderburn / partition / crystal machinery (Mass — Theory and
- * Mass — Application), gravity emerges as the long-range tail of the
- * structural mechanism — a geometric consequence of the categorical
- * substrate rather than an additional postulate.
+ * Sits at the end of Part II (Structural Mechanics).
  *
  * Phase 6 scaffold (2026-05-25): chapter directory + manifest exist but
  * blocks not yet migrated.
@@ -24,14 +20,31 @@ export default chapter({
   label: "chap:gravity-spacetime-emergence",
   sections: [
     section({
-      title: "Introduction",
-      label: "sec:gravity-spacetime-intro",
-      blocks: ["gravity-spacetime-intro"],
+      title: "Kinematics and positioning against canonical quantum-gravity programmes",
+      label: "sec:gravity-spacetime-lqg-comparison",
+      renamedFrom: ["sec:gravity-spacetime-intro"],
+      blocks: [
+        "gravity-spacetime-intro",
+        "intro-gravity-spacetime-lqg-comparison",
+        "lqg-adm-ashtekar-comparison",
+        "lqg-quantum-group-hyperbolic-observables-prior-art",
+        "q-holography-two-regime-prior-art",
+        "lqg-entropy-qdim-partition-pole",
+        "sym2-adjoint-spin-two-gauge-not-lorentz",
+        "cr-structure-lorentzian-lift",
+      ],
     }),
     section({
-      title: "Positioning against canonical quantum-gravity programmes",
-      label: "sec:gravity-spacetime-lqg-comparison",
-      blocks: ["intro-gravity-spacetime-lqg-comparison", "lqg-adm-ashtekar-comparison", "lqg-quantum-group-hyperbolic-observables-prior-art", "q-holography-two-regime-prior-art", "lqg-entropy-qdim-partition-pole", "sym2-adjoint-spin-two-gauge-not-lorentz", "cr-structure-lorentzian-lift", "outro-gravity-spacetime"],
+      title: "Routes to a gravitational coupling",
+      label: "sec:gravitational-coupling-routes",
+      blocks: [
+        "gravitational-coupling-routes-intro",
+        "gravitational-coupling-conjecture",
+        "gravitational-coupling-routes",
+        "gravity-trace-equation-dim3",
+        "gravity-trace-equation-dim3-proof",
+        "outro-gravity-spacetime",
+      ],
     }),
   ],
 });

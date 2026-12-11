@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/tbl-q-beta-categorical-precision-ladder-table3-data",
@@ -13,9 +12,9 @@
   ],
   "label": "tbl:q-beta-categorical-precision-ladder-table3-data",
   "kind": "table",
-  "title": "Data table 3 from prop:q-beta-categorical-precision-ladder",
+  "title": "Implied neutron–proton mass-splitting residuals $\\varepsilon_{\\Delta S}$ across $\\mathfrak{Q}_\\beta$ ladder rungs",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-q-beta-categorical-precision-ladder"
+    "papers/quantum-observable-universe/blocks/rem-q-beta-categorical-precision-ladder"
   ],
   "tags": [
     "extracted-table"

@@ -25,7 +25,7 @@ import { proposition } from "../../schema/builders";
  * 0.8% Coleman-Glashow residual. That is a scope-(b) structural exclusion
  * with the invariant PROVED (non-injectivity), not asserted.
  *
- * Machine-checked sorry-free in QOU/Eightfold/OctetWeightDegeneracy.lean;
+ * Machine-checked sorry-free in QOU/EightfoldWay/OctetWeightDegeneracy.lean;
  * #print axioms shows propext/Quot.sound only, no sorryAx.
  *
  * GUARDRAIL encoded in both .md and .lean: dim S^(2,1) = 2 (Hecke multiplicity
@@ -46,7 +46,7 @@ export default proposition({
   title: "The baryon octet and the degeneracy of its weight diagram",
   // The ref names the OPERATIVE declaration -- the exclusion, not the table.
   lean: {
-    ref: "qou:QOU.EightfoldWay.OctetWeightDegeneracy.weight_function_cannot_separate_lambda_sigma0",
+    ref: "qou:QOU.Eightfold.OctetWeightDegeneracy.weight_function_cannot_separate_lambda_sigma0",
   },
   // IMMEDIATE NEIGHBOURS ONLY (AGENTS.md: uses[] is not the transitive cone).
   // The first draft listed all five of schur-weyl / borromean-decuplet /
@@ -72,11 +72,12 @@ export default proposition({
     status: "verified",
   },
   authorNotes: [
-    { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): and the difference is machine-checked\nin `QOU/Eightfold/OctetWeightDegeneracy.lean`:" },
+    { kind: "note", date: "2026-12-07", body: "Statement fix (review ew.json, verdict disagree): the ref `weight_function_cannot_separate_lambda_sigma0` is immediate once the two weights are equal, and `octetWeights` is a literal list, so a Scope note now says the decomposition is cited Schur--Weyl duality at $N = 3$, the weight table comes from the narrative subtraction count, the Lean starts from that table, and the diquark identities are checked in `HyperbolicMesonClaspAndDiquarkSplit.lean` (now named in the proof). Proof: corrected the $(2,2)$ entry of $\\sigma_2$ from $q/(q^2+1)$ to $-1/(q(q^2+1))$ (the old matrix had trace $q$ and satisfied neither relation); the corrected matrix satisfies the braid relation with $\\sigma_1 = \\mathrm{diag}(-q^{-1}, q)$ and $(\\sigma - q)(\\sigma + q^{-1}) = 0$, and the stated traces ($q^{\\pm 2}$, ratio $q^6$, the $V^3$ difference) were rechecked in exact rationals at $q = 2, 3/2, 7/5$." },
+    { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): and the difference is machine-checked\nin `QOU/EightfoldWay/OctetWeightDegeneracy.lean`:" },
     {
       kind: "note",
       date: "2026-11-23",
-      body: "Zero-parameter `H₃(q)` `S^{(2,1)}` diquark sub-projector split (`qou-8fw2`, `qou-pwz4`, `qou-8fl1`): `QOU/Eightfold/HyperbolicMesonClaspAndDiquarkSplit.lean` (`projDiquark_complete_orthogonal_idempotents`, `jm2_jm3_comm_and_diquark_split`, `trace_projDiquark_V_and_V3_split`) and `QOU/Eightfold/USpinColemanGlashowLambdaSigma.lean` (`eLambda_add_eSigma0`, `lambda_sigma0_trace_split_positive_of_gt_one`) prove that inside a single `S^{(2,1)}` module, the orthogonal rank-1 `ud`-diquark idempotents `P_Λ = [2]_q⁻¹ (q - σ₁)` (`I = 0`) and `P_{Σ⁰} = [2]_q⁻¹ (σ₁ + q⁻¹)` (`I = 1`) commute with `J₂ = σ₁²`, split `J₂` eigenvalues as `q⁻²` vs `q²`, satisfy `tr(P_{Σ⁰} V) = q⁶ tr(P_Λ V)`, and split the Borromean braid `V³` by `tr(P_Λ V³) - tr(P_{Σ⁰} V³) = (q - q⁻¹)³ (q² + q⁻²)[3]_q / [2]_q` (`+0.02826481` at `q₀`, implying `31.535 MeV` on `m_Λ`, `-59.0%` vs PDG-2024 `76.959 MeV`, while `q₀` gives `122.701 MeV`, `+59.4%`).",
+      body: "Zero-parameter `H₃(q)` `S^{(2,1)}` diquark sub-projector split (`qou-8fw2`, `qou-pwz4`, `qou-8fl1`): `QOU/EightfoldWay/HyperbolicMesonClaspAndDiquarkSplit.lean` (`projDiquark_complete_orthogonal_idempotents`, `jm2_jm3_comm_and_diquark_split`, `trace_projDiquark_V_and_V3_split`) and `QOU/EightfoldWay/USpinColemanGlashowLambdaSigma.lean` (`eLambda_add_eSigma0`, `lambda_sigma0_trace_split_positive_of_gt_one`) prove that inside a single `S^{(2,1)}` module, the orthogonal rank-1 `ud`-diquark idempotents `P_Λ = [2]_q⁻¹ (q - σ₁)` (`I = 0`) and `P_{Σ⁰} = [2]_q⁻¹ (σ₁ + q⁻¹)` (`I = 1`) commute with `J₂ = σ₁²`, split `J₂` eigenvalues as `q⁻²` vs `q²`, satisfy `tr(P_{Σ⁰} V) = q⁶ tr(P_Λ V)`, and split the Borromean braid `V³` by `tr(P_Λ V³) - tr(P_{Σ⁰} V³) = (q - q⁻¹)³ (q² + q⁻²)[3]_q / [2]_q` (`+0.02826481` at `q₀`, implying `31.535 MeV` on `m_Λ`, `-59.0%` vs PDG-2024 `76.959 MeV`, while `q₀` gives `122.701 MeV`, `+59.4%`).",
     },
   ],
 });

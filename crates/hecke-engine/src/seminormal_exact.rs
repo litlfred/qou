@@ -483,3 +483,55 @@ mod a3_bench {
         println!("=> one evaluation point costs {total:.3} s");
     }
 }
+
+/// `χ^λ(w)` exactly at rational `q`, for a signed braid word `w` read left to right.
+///
+/// Letter `+k` is `σ_k` and `-k` is `σ_k^{-1} = σ_k - (q - q^{-1})` (1-based generators).
+/// The word `l_1 l_2 … l_m` is the matrix product with `l_m` rightmost, so the factor list
+/// handed to [`chi_q_atomic_exact`] (factor 0 rightmost) is the reversed word.
+/// Domain-neutral: no physics names; exact `BigRational`, no square root, no float.
+pub fn chi_word_exact(shape: &[usize], word: &[i32], q: &BigRational) -> BigRational {
+    let h = q - q.recip();
+    let one = BigRational::one();
+    let zero = BigRational::zero();
+    let factors: Vec<(BigRational, BigRational, u32)> = word
+        .iter()
+        .rev()
+        .map(|&l| {
+            assert!(l != 0, "chi_word_exact: letter 0 is not a generator");
+            let d = if l > 0 { zero.clone() } else { -h.clone() };
+            (one.clone(), d, l.unsigned_abs())
+        })
+        .collect();
+    chi_q_atomic_exact(shape, &factors, q)
+}
+
+#[cfg(test)]
+mod word_tests {
+    use super::*;
+
+    /// One-row shape: every σ acts as q, so χ(w) = q^{writhe}; one-column: (-1/q)^{writhe}.
+    #[test]
+    fn one_dim_shapes_give_writhe_powers() {
+        let q = ratio(3, 2);
+        let w = [1, 1, -2, 1, -2]; // writhe 1
+        assert_eq!(chi_word_exact(&[3], &w, &q), q.clone());
+        assert_eq!(chi_word_exact(&[1, 1, 1], &w, &q), -q.recip());
+    }
+
+    /// Two-dim (2,1) block of H_3: χ(σ_1) = q - 1/q, χ(σ_1 σ_2) = -1, χ(σ_1σ_2σ_1) = 0.
+    #[test]
+    fn standard_rep_h3_values() {
+        let q = ratio(5, 3);
+        assert_eq!(chi_word_exact(&[2, 1], &[1], &q), &q - q.recip());
+        assert_eq!(chi_word_exact(&[2, 1], &[1, 2], &q), ratio(-1, 1));
+        assert_eq!(chi_word_exact(&[2, 1], &[1, 2, 1], &q), BigRational::zero());
+    }
+
+    /// σ σ^{-1} is the identity: χ = dimension.
+    #[test]
+    fn inverse_cancels() {
+        let q = ratio(7, 4);
+        assert_eq!(chi_word_exact(&[2, 2], &[2, -2, 3, -3], &q), ratio(2, 1));
+    }
+}

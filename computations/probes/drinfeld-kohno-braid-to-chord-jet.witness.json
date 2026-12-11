@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-28T20:59:28.488240+00:00",
-  "commitSha": "ba17978236a4bd34187314749b1e88145ea78716",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-11-28T21:43:07.598816+00:00",
+  "commitSha": "622d65b23de5cf9dd5d1beea3a079de0d144ee77",
   "assertions": [
     {
       "name": "symm_group_drinfeld_kohno_jm_and_casimir_n3_4_5",
@@ -38,10 +38,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 2,
   "computation": "drinfeld-kohno-braid-to-chord-jet",
   "scriptFile": "drinfeld_kohno_braid_to_chord_jet_probe.py",
-  "scriptHash": "6a0738eba626",
+  "scriptHash": "afc6fde75c67",
   "scriptCommitSha": "ba17978236a4bd34187314749b1e88145ea78716",
   "precisionMetadata": {
     "compute_dps": 70,
@@ -50,15 +50,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "19a366969fc47ce0"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -119,5 +116,7 @@
     "borromean_deg2_three_cycle_neg_coeff": -3,
     "holonomy_electron_deg1_residual_h1e_minus_30_85dps": "2.000000000000000000000000000000000000000000000000000000000001666666666666666666666667e-60",
     "pure_braid_4t_cubic_residual_h1e_minus_30_85dps": "1.000000000000000000000000000000000000318668655879817004959609998313302032689844817738e-90"
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact braid-to-chord jet algebra; no substrate q0 is read"
 }

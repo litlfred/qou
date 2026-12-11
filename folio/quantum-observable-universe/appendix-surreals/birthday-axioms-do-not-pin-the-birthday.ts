@@ -13,7 +13,7 @@ export default theorem({
     "mixin",
   ],
   lean: {
-    ref: "qou:QOU.Observations.AppendixSurreals.birthdayFaithful_independent_witnessed",
+    ref: "qou:QOU.AppendixSurreals.birthday_axioms_do_not_pin_the_birthday",
     validation: "leanok",
   },
   uses: ["thm:hyperreal-limit-transfer"],

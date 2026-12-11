@@ -82,7 +82,7 @@ namespace QOU.BraidsAndKnots
     `[0]_q = 0`, `[1]_q = 1`, `[2]_q = q + q⁻¹`, etc.
 
     Convention: `n : ℤ` so that `[-n]_q = -[n]_q`. -/
-noncomputable abbrev qInt {R : Type*} [Field R] (q : R) (n : ℤ) : R :=
+noncomputable abbrev qIntBal {R : Type*} [Field R] (q : R) (n : ℤ) : R :=
   QOU.QInteger.qIntBalZ q n
 
 /-- q-factorial `[n]_q! := [n]_q · [n−1]_q · … · [1]_q`.
@@ -91,7 +91,7 @@ noncomputable abbrev qInt {R : Type*} [Field R] (q : R) (n : ℤ) : R :=
     `[0]_q! = 1` (empty product), `[n+1]_q! = [n+1]_q · [n]_q!`. -/
 noncomputable def qFactorial {R : Type*} [Field R] (q : R) : ℕ → R
   | 0 => 1
-  | n + 1 => qInt q (n + 1) * qFactorial q n
+  | n + 1 => qIntBal q (n + 1) * qFactorial q n
 
 /-! ## y_λ in the q-Schur convention
 
@@ -180,8 +180,8 @@ of q-integers and q-factorials, then lifts to y_λ.
     "balanced" q-integer (vs the asymmetric `(q^n − 1)/(q − 1)`). -/
 theorem qInt_bar_inv {R : Type*} [Field R] (q : R) (_hq : q ≠ 0) (_h_neq : q - q⁻¹ ≠ 0)
     (n : ℤ) :
-    qInt q⁻¹ n = qInt q n := by
-  simp only [qInt, QOU.QInteger.qIntBalZ]
+    qIntBal q⁻¹ n = qIntBal q n := by
+  simp only [qIntBal, QOU.QInteger.qIntBalZ_def]
   have h1 : ((q⁻¹ : R))^n = q^(-n) := by
     rw [inv_zpow, ← zpow_neg]
   have h2 : ((q⁻¹ : R))^(-n) = q^n := by
@@ -225,20 +225,20 @@ theorem yLambdaQSchur_bar_mullineux {R : Type*} [Field R] (q : R) (_hq : q ≠ 0
 
 /-- `[0]_q = 0`. -/
 theorem qInt_zero {R : Type*} [Field R] (q : R) (_h_neq : q - q⁻¹ ≠ 0) :
-    qInt q 0 = 0 := by
-  simp only [qInt, QOU.QInteger.qIntBalZ]
+    qIntBal q 0 = 0 := by
+  simp only [qIntBal, QOU.QInteger.qIntBalZ_def]
   simp
 
 /-- `[1]_q = 1`. -/
 theorem qInt_one {R : Type*} [Field R] (q : R) (_hq : q ≠ 0) (_h_neq : q - q⁻¹ ≠ 0) :
-    qInt q 1 = 1 := by
-  change (q^1 - q^(-1:ℤ)) / (q - q⁻¹) = 1
+    qIntBal q 1 = 1 := by
+  rw [qIntBal, QOU.QInteger.qIntBalZ_def]
   rw [zpow_one, zpow_neg_one, div_self _h_neq]
 
 /-- **q-integer anti-symmetry**: `[-n]_q = -[n]_q`. -/
 theorem qInt_neg {R : Type*} [Field R] (q : R) (n : ℤ) :
-    qInt q (-n) = -qInt q n := by
-  simp only [qInt, QOU.QInteger.qIntBalZ]
+    qIntBal q (-n) = -qIntBal q n := by
+  simp only [qIntBal, QOU.QInteger.qIntBalZ_def]
   rw [neg_neg]
   ring
 
@@ -251,7 +251,7 @@ theorem qFactorial_zero {R : Type*} [Field R] (q : R) :
 /-- `[1]_q! = 1`. -/
 theorem qFactorial_one {R : Type*} [Field R] (q : R) (_hq : q ≠ 0) (_h_neq : q - q⁻¹ ≠ 0) :
     qFactorial q 1 = 1 := by
-  change qInt q 1 * 1 = 1
+  change qIntBal q 1 * 1 = 1
   rw [qInt_one q _hq _h_neq, mul_one]
 
 /-! ## Concrete value: [2]_q = q + q⁻¹
@@ -276,8 +276,8 @@ factorisation
     the substrate range `q > 1`). -/
 theorem qInt_two_eq_q_plus_q_inv {R : Type*} [Field R] (q : R) (_hq : q ≠ 0)
     (_h_neq : q - q⁻¹ ≠ 0) :
-    qInt q 2 = q + q⁻¹ := by
-  simp only [qInt, QOU.QInteger.qIntBalZ]
+    qIntBal q 2 = q + q⁻¹ := by
+  simp only [qIntBal, QOU.QInteger.qIntBalZ_def]
   field_simp [_hq, _h_neq, q_sq_sub_one_ne_zero q _hq _h_neq]
   ring
 
@@ -289,7 +289,7 @@ theorem qInt_two_eq_q_plus_q_inv {R : Type*} [Field R] (q : R) (_hq : q ≠ 0)
     `trM_borromean h = (4 + h² − 3h⁴ − h⁶)/(h² + 4)` closed form. -/
 theorem qInt_two_squared {R : Type*} [Field R] (q : R) (_hq : q ≠ 0)
     (_h_neq : q - q⁻¹ ≠ 0) :
-    (qInt q 2) ^ 2 = (q + q⁻¹) ^ 2 := by
+    (qIntBal q 2) ^ 2 = (q + q⁻¹) ^ 2 := by
   rw [qInt_two_eq_q_plus_q_inv q _hq _h_neq]
 
 
@@ -336,8 +336,8 @@ theorem yLambdaQSchur_selfconjugate_bar_sym {R : Type*} [Field R] (q : R) (_hq :
     Proof: `(q³ − q⁻³) = (q − q⁻¹)(q² + 1 + q⁻²)` by
     factoring as a difference of cubes. -/
 theorem qInt_three {R : Type*} [Field R] (q : R) (_hq : q ≠ 0) (_h_neq : q - q⁻¹ ≠ 0) :
-    qInt q 3 = q ^ 2 + 1 + q ^ (-2 : ℤ) := by
-  simp only [qInt, QOU.QInteger.qIntBalZ]
+    qIntBal q 3 = q ^ 2 + 1 + q ^ (-2 : ℤ) := by
+  simp only [qIntBal, QOU.QInteger.qIntBalZ_def]
   field_simp [_hq, _h_neq, q_sq_sub_one_ne_zero q _hq _h_neq]
   ring
 
@@ -346,7 +346,7 @@ theorem qInt_three {R : Type*} [Field R] (q : R) (_hq : q ≠ 0) (_h_neq : q - q
 /-- **`[2]_q! = q + q⁻¹`**. -/
 theorem qFactorial_two {R : Type*} [Field R] (q : R) (_hq : q ≠ 0) (_h_neq : q - q⁻¹ ≠ 0) :
     qFactorial q 2 = q + q⁻¹ := by
-  show qInt q (2 : ℕ) * qFactorial q 1 = q + q⁻¹
+  show qIntBal q (2 : ℕ) * qFactorial q 1 = q + q⁻¹
   rw [qFactorial_one q _hq _h_neq]
   rw [show ((2 : ℕ) : ℤ) = 2 from rfl]
   rw [qInt_two_eq_q_plus_q_inv q _hq _h_neq]
@@ -360,7 +360,7 @@ theorem qFactorial_two {R : Type*} [Field R] (q : R) (_hq : q ≠ 0) (_h_neq : q
     `[2]_q!`), and `qFactorial_one` (gives `[1]_q! = 1`). -/
 theorem qFactorial_three {R : Type*} [Field R] (q : R) (_hq : q ≠ 0) (_h_neq : q - q⁻¹ ≠ 0) :
     qFactorial q 3 = (q^2 + 1 + q^(-2 : ℤ)) * (q + q⁻¹) := by
-  show qInt q (3 : ℕ) * qFactorial q 2 = (q^2 + 1 + q^(-2 : ℤ)) * (q + q⁻¹)
+  show qIntBal q (3 : ℕ) * qFactorial q 2 = (q^2 + 1 + q^(-2 : ℤ)) * (q + q⁻¹)
   rw [show ((3 : ℕ) : ℤ) = 3 from rfl]
   rw [qInt_three q _hq _h_neq, qFactorial_two q _hq _h_neq]
 

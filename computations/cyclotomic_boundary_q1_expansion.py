@@ -205,6 +205,8 @@ def main() -> int:
     path.write_text(json.dumps({
         "producer": Path(__file__).name,
         "block": "conj:cyclotomic-boundary-at-keystone",
+        "q0Anchor": "independent",
+        "q0AnchorReason": "exact rational expansion of D(n) at q = 1; no substrate q0 is read",
         "range": [9, N],
         "cumulant_test_passes": passes,
         "odd_d2_divides_delta": odd_divides,

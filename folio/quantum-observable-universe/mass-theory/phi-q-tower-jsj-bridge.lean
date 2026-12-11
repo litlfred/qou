@@ -26,12 +26,14 @@ bridge theorem is fully verified by Lean.  This is Workplan B from
   phi-q-tower-jsj-bridge
 - [kashaev1997] https://doi.org/10.1023/A:1007364912784
 - [murakami-murakami2001] https://doi.org/10.1007/BF02392716
-- [thurston1978] https://doi.org/10.1007/978-1-4612-9903-6
+- [thurston1978] https://library.slmath.org/books/gt3m/
 -/
+
+set_option autoImplicit false
 
 namespace QOU.PhiQJSJ
 
-open QOU.PhiQPiece QOU.Kashaev
+open PhiQPiece QOU.Kashaev
 
 /-! ## Shared declarations live in `QOU.PhiQJSJ`
 
@@ -90,5 +92,27 @@ class PerPieceBridgeAxiom (q : ℝ) [VolumeConjecture q] [TowerSummandRealizatio
 instance skeletonBridge (q : ℝ) [VolumeConjecture q] [TowerSummandRealization q] [ctx : PerPieceBridgeAxiom q] :
     PerPieceBridge q where
   bridge_per_piece := ctx.bridge_per_piece
+
+/-- **Non-zero geometric Kashaev realisation (`def`, per `§3b-tax`):**
+given `[VolumeConjecture q]`, sets `realisation β S := rho q * pieceVolume q β S` with
+non-negativity proved from `sq_nonneg` and `pieceVolume_nonneg` (avoiding the `0`-collapse of
+`skeletonRealisation`). -/
+noncomputable def kashaevVolumeRealisation (q : ℝ) [VolumeConjecture q] :
+    TowerSummandRealization q where
+  realisation β S := rho q * pieceVolume q β S
+  realisation_nonneg β S := mul_nonneg (sq_nonneg _) (pieceVolume_nonneg q β S)
+
+/-- **Unconditional non-zero Markov strand-subset realisation (`def`, per `§3b-tax`):**
+sets `realisation β S := rho q * (S.card : ℝ)`, which is strictly positive whenever `1 < q`
+and `S.Nonempty`. -/
+noncomputable def positiveCardRealisation (q : ℝ) : TowerSummandRealization q where
+  realisation _ S := rho q * (S.card : ℝ)
+  realisation_nonneg _ S := mul_nonneg (sq_nonneg _) (Nat.cast_nonneg S.card)
+
+/-- Strict positivity of `positiveCardRealisation` on non-empty strand subsets for `1 < q`. -/
+theorem positiveCardRealisation_pos {q : ℝ} (hq : 1 < q) (β : Braid)
+    {S : Finset (Fin (β.n - 1))} (hS : S.Nonempty) :
+    0 < (positiveCardRealisation q).realisation β S := by
+  exact mul_pos (rho_pos hq) (Nat.cast_pos.mpr hS.card_pos)
 
 end QOU.PhiQJSJ

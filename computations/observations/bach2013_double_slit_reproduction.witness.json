@@ -1,0 +1,343 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-11-28T18:05:11.344992+00:00",
+  "commitSha": "d773a913cdfbe078e0e4e297c4b50cb042f3ec76",
+  "assertions": [
+    {
+      "name": "mask_edge_beyond_57th_order",
+      "computed": "57.3989480841",
+      "expected": "60",
+      "passed": true,
+      "tolerance": "4",
+      "source": "sec. 3, p. 4: mask edges 2500 nm from centre affect only orders > 60th"
+    },
+    {
+      "name": "buildup_time_hours",
+      "computed": "1.73194444444",
+      "expected": "2",
+      "passed": true,
+      "tolerance": "0.5",
+      "source": "sec. 3, p. 4: about 1 Hz, about 2 hours"
+    },
+    {
+      "name": "envelope_m2_ratio",
+      "computed": "0.655200000000",
+      "expected": "0.644816120754",
+      "passed": true,
+      "tolerance": "0.1",
+      "source": "table 4 peaks vs sinc^2(2 pi a/d)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 5,
+  "computation": "bach2013_double_slit_reproduction",
+  "scriptFile": "bach2013_double_slit_reproduction.py",
+  "scriptHash": "b5522286bc1c",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "mpmath": "1.4.1",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/observations/bach2013_double_slit_reproduction.py"
+    ],
+    "reproduce": "python3 -u computations/observations/bach2013_double_slit_reproduction.py"
+  },
+  "description": "Reproduction of Bach et al. (2013) Figs. 2, 3a-e and 3e from the printed apparatus numbers with q = 1 scalar diffraction; physics comparison, not proof input.",
+  "auditOnly": "library/arxiv-1210.6243v1/tables/",
+  "parameters": {
+    "work_dps": 30,
+    "seed": 20131210,
+    "mc_trials_per_panel": 40,
+    "library_entry": "library/arxiv-1210.6243v1"
+  },
+  "data": {
+    "kinematics": {
+      "lambda_m": "5.00539395609e-11",
+      "v_m_per_s": "14515069.9009",
+      "fringe_rad": "0.000178764069860",
+      "envelope_zero_rad": "0.00100107879122",
+      "d_over_a": "5.60000000000",
+      "fresnel_number_single_slit_at_mask": "0.217157037243",
+      "edge_order_from_centre": "60.8039704281",
+      "edge_order_from_near_slit": "57.3989480841",
+      "electron_spacing_at_1Hz_m": "14515069.9009",
+      "electron_spacing_paper_m": "2300000.00000",
+      "buildup_hours_at_1Hz": "1.73194444444"
+    },
+    "fig2_mask_scan": [
+      {
+        "panel": 1,
+        "mask_centre_nm": "2760.00000000",
+        "paper_label": "",
+        "slit_plus": "0.102635999867",
+        "slit_minus": "0.0244864773006",
+        "max_mixing_visibility": "0.788716020970",
+        "model_class": "mostly blocked",
+        "other_slit_cut_angle_mrad": null
+      },
+      {
+        "panel": 2,
+        "mask_centre_nm": "2640.00000000",
+        "paper_label": "",
+        "slit_plus": "0.497683742291",
+        "slit_minus": "0.0440988325156",
+        "max_mixing_visibility": "0.546884022998",
+        "model_class": "P1 (slit_plus)",
+        "other_slit_cut_angle_mrad": "1.21739130435"
+      },
+      {
+        "panel": 3,
+        "mask_centre_nm": "2540.00000000",
+        "paper_label": "",
+        "slit_plus": "0.854263765861",
+        "slit_minus": "0.0508587756099",
+        "max_mixing_visibility": "0.460576269753",
+        "model_class": "P1 (slit_plus)",
+        "other_slit_cut_angle_mrad": "0.782608695652"
+      },
+      {
+        "panel": 4,
+        "mask_centre_nm": "2500.00000000",
+        "paper_label": "P1",
+        "slit_plus": "0.919220174026",
+        "slit_minus": "0.0760846776088",
+        "max_mixing_visibility": "0.531413093231",
+        "model_class": "P1 (slit_plus)",
+        "other_slit_cut_angle_mrad": "0.608695652174"
+      },
+      {
+        "panel": 5,
+        "mask_centre_nm": "2240.00000000",
+        "paper_label": "",
+        "slit_plus": "0.970816252830",
+        "slit_minus": "0.892662510258",
+        "max_mixing_visibility": "0.999120143657",
+        "model_class": "transition",
+        "other_slit_cut_angle_mrad": null
+      },
+      {
+        "panel": 6,
+        "mask_centre_nm": "1620.00000000",
+        "paper_label": "",
+        "slit_plus": "0.985407109570",
+        "slit_minus": "0.980765836945",
+        "max_mixing_visibility": "0.999997213870",
+        "model_class": "P12",
+        "other_slit_cut_angle_mrad": null
+      },
+      {
+        "panel": 7,
+        "mask_centre_nm": "-140.000000000",
+        "paper_label": "P12",
+        "slit_plus": "0.990591935966",
+        "slit_minus": "0.990777326359",
+        "max_mixing_visibility": "0.999999995623",
+        "model_class": "P12",
+        "other_slit_cut_angle_mrad": null
+      },
+      {
+        "panel": 8,
+        "mask_centre_nm": "-1440.00000000",
+        "paper_label": "",
+        "slit_plus": "0.984540400974",
+        "slit_minus": "0.986927667650",
+        "max_mixing_visibility": "0.999999266851",
+        "model_class": "P12",
+        "other_slit_cut_angle_mrad": null
+      },
+      {
+        "panel": 9,
+        "mask_centre_nm": "-2320.00000000",
+        "paper_label": "",
+        "slit_plus": "0.665763399461",
+        "slit_minus": "0.957897030634",
+        "max_mixing_visibility": "0.983680722492",
+        "model_class": "transition",
+        "other_slit_cut_angle_mrad": null
+      },
+      {
+        "panel": 10,
+        "mask_centre_nm": "-2500.00000000",
+        "paper_label": "P2",
+        "slit_plus": "0.0760846776088",
+        "slit_minus": "0.919220174026",
+        "max_mixing_visibility": "0.531413093231",
+        "model_class": "P2 (slit_minus)",
+        "other_slit_cut_angle_mrad": "-0.608695652174"
+      },
+      {
+        "panel": 11,
+        "mask_centre_nm": "-2540.00000000",
+        "paper_label": "",
+        "slit_plus": "0.0508587756099",
+        "slit_minus": "0.854263765861",
+        "max_mixing_visibility": "0.460576269753",
+        "model_class": "P2 (slit_minus)",
+        "other_slit_cut_angle_mrad": "-0.782608695652"
+      },
+      {
+        "panel": 12,
+        "mask_centre_nm": "-2580.00000000",
+        "paper_label": "",
+        "slit_plus": "0.0463987882391",
+        "slit_minus": "0.739822368632",
+        "max_mixing_visibility": "0.471305293610",
+        "model_class": "P2 (slit_minus)",
+        "other_slit_cut_angle_mrad": "-0.956521739130"
+      },
+      {
+        "panel": 13,
+        "mask_centre_nm": "-2680.00000000",
+        "paper_label": "",
+        "slit_plus": "0.0373913765863",
+        "slit_minus": "0.329585737209",
+        "max_mixing_visibility": "0.605007762384",
+        "model_class": "transition",
+        "other_slit_cut_angle_mrad": null
+      }
+    ],
+    "fig3e_profile": {
+      "peak_bins": [
+        22,
+        49,
+        76,
+        103,
+        129
+      ],
+      "peak_theta_sim": [
+        "-1.83720000000",
+        "-0.910000000000",
+        "0.0172000000000",
+        "0.944400000000",
+        "1.83720000000"
+      ],
+      "fringe_spacing_theta_sim": "0.920320000000",
+      "fringe_gaps_theta_sim": [
+        "0.927200000000",
+        "0.927200000000",
+        "0.927200000000",
+        "0.892800000000"
+      ],
+      "peak_position_rms_residual_fringes": "0.0105721806645",
+      "window_half_width_fringes": "2.76868915160",
+      "window_low_fringes": "-2.79111613352",
+      "peak_heights_raw": [
+        "0.797100000000",
+        "0.995200000000",
+        "1.00000000000",
+        "0.894000000000",
+        "0.513300000000"
+      ],
+      "envelope_ratio_observed": [
+        "0.797100000000",
+        "0.995200000000",
+        "1.00000000000",
+        "0.894000000000",
+        "0.513300000000"
+      ],
+      "envelope_ratio_model": [
+        "0.644816120754",
+        "0.899398051826",
+        "1.00000000000",
+        "0.899398051826",
+        "0.644816120754"
+      ],
+      "left_right_ratio_m1": "0.898311897106",
+      "left_right_ratio_m2": "0.643959352653",
+      "troughs_smoothed": [
+        "0.443714285714",
+        "0.522900000000",
+        "0.439657142857",
+        "0.281271428571"
+      ],
+      "visibility_central_observed": "0.312263857252",
+      "visibility_central_model": "1.00000000000",
+      "blur_sigma_fringes_for_observed_visibility": "0.242825461790",
+      "pearson_r_ideal_model": "0.821797506440",
+      "pearson_r_envelope_only": "0.626576647624",
+      "fringe_scale_implied_theta_sim_per_mrad": "5.14823812592"
+    },
+    "fig3_buildup_ideal_visibility": {
+      "visibility": "1.00000000000",
+      "mean_resultant": "0.481976620664",
+      "N_for_expected_3sigma": "25.4604660383",
+      "panels": [
+        {
+          "N": 2,
+          "median_p": "0.368954290795",
+          "fraction_detected_3sigma": "0.0"
+        },
+        {
+          "N": 7,
+          "median_p": "0.0509343926410",
+          "fraction_detected_3sigma": "0.0"
+        },
+        {
+          "N": 209,
+          "median_p": "1.12960780698e-24",
+          "fraction_detected_3sigma": "1.00000000000"
+        },
+        {
+          "N": 1004,
+          "median_p": "1.57936983038e-108",
+          "fraction_detected_3sigma": "1.00000000000"
+        },
+        {
+          "N": 6235,
+          "median_p": "6.24823893065e-674",
+          "fraction_detected_3sigma": "1.00000000000"
+        }
+      ]
+    },
+    "fig3_buildup_observed_visibility": {
+      "visibility": "0.312263857252",
+      "mean_resultant": "0.126336144975",
+      "N_for_expected_3sigma": "370.563851985",
+      "panels": [
+        {
+          "N": 2,
+          "median_p": "0.453616057471",
+          "fraction_detected_3sigma": "0.0"
+        },
+        {
+          "N": 7,
+          "median_p": "0.477731381771",
+          "fraction_detected_3sigma": "0.0"
+        },
+        {
+          "N": 209,
+          "median_p": "0.0108498127710",
+          "fraction_detected_3sigma": "0.300000000000"
+        },
+        {
+          "N": 1004,
+          "median_p": "1.55513724370e-7",
+          "fraction_detected_3sigma": "0.975000000000"
+        },
+        {
+          "N": 6235,
+          "median_p": "1.45596454743e-43",
+          "fraction_detected_3sigma": "1.00000000000"
+        }
+      ]
+    }
+  },
+  "caveats": [
+    "The paper prints no angle scale for Fig. 3e (quadrupole zoom). All profile tests are in units of the fringe spacing measured on the digitisation; peak positions are therefore not an independent test of lambda/d.",
+    "The 2.3e6 m electron spacing printed in sec. 3 is not reproduced: v(600 eV) x 1 s is about 1.45e7 m. The source of the paper's figure is not stated.",
+    "The build-up run with the observed visibility takes that visibility from table 4; it is an input, not a prediction."
+  ],
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Textbook q = 1 scalar diffraction from the apparatus numbers Bach et al. print; no substrate q0 is read anywhere in the import cone (only qou_substrate.codata, precision and witness)."
+}

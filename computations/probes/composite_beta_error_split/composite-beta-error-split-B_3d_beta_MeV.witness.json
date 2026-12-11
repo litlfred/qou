@@ -1,0 +1,67 @@
+{
+ "description": "Composite beta-minus Q error split (diagnostic only; prereg PREREGISTRATION.md)",
+ "q0Anchor": "proton",
+ "checks": {
+  "n_transitions_is_1009": true,
+  "ame_frame_closes_below_1e-3_MeV": true,
+  "squared_error_shares_sum_to_one": true
+ },
+ "allPassed": true,
+ "data": {
+  "binding_column": "B_3d_beta_MeV",
+  "n_transitions": 1009,
+  "dQn_MeV": "-0.456896071265",
+  "M1_median_rel_total": "0.599281",
+  "M2_median_rel_binding_only": "0.594111",
+  "M3_median_rel_neutron_only": "0.108058",
+  "M4_share_qn": "0.00766281",
+  "M4_share_dB": "1.00207",
+  "M4_share_cross": "-0.00973305",
+  "rms_dDB_MeV": "5.2248331",
+  "frame_check_max_abs_MeV": "3.95e-5",
+  "scored": {
+   "exothermic": 1002,
+   "mean_abs_rel_err": "3.70732285465",
+   "median_abs_rel_err": "0.599280808045"
+  },
+  "by_band": {
+   "1-19": {
+    "n": 37,
+    "median_rel_total": "0.67081",
+    "median_rel_binding_only": "0.64046",
+    "rms_dDB": "11.1294",
+    "mean_dDB": "-9.37376"
+   },
+   "20-59": {
+    "n": 180,
+    "median_rel_total": "0.60627",
+    "median_rel_binding_only": "0.58393",
+    "rms_dDB": "7.01361",
+    "mean_dDB": "-3.23388"
+   },
+   "60-149": {
+    "n": 493,
+    "median_rel_total": "0.4569",
+    "median_rel_binding_only": "0.44454",
+    "rms_dDB": "3.48532",
+    "mean_dDB": "0.421501"
+   },
+   "150-399": {
+    "n": 299,
+    "median_rel_total": "1.525",
+    "median_rel_binding_only": "1.9008",
+    "rms_dDB": "5.2108",
+    "mean_dDB": "3.39099"
+   }
+  },
+  "M5_n_with_corpus_coulomb": 1009,
+  "M6_diag_coeffs": {
+   "asym": "14.1311",
+   "pairing": "-9.17772",
+   "coulomb": "0.463907",
+   "const": "3.27406"
+  },
+  "M6_rms_after_shapes_MeV": "2.93948",
+  "M6_median_rel_after_shapes_with_Qn_exp": "0.43211"
+ }
+}

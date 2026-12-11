@@ -5,10 +5,10 @@ export default conjecture({
   title:
     "Aether $q_0$ identification via Stokes region of the generating function (over $\\mathbb{Z}[q, q^{-1}]$)",
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.BraidKnot.QZeroStokesRegionIdentification.QZeroStokesIdentification",
+    ref: "qou:QOU.BraidKnot.QZeroStokesRegionIdentification.QZeroStokesIdentification",
     validation: "not_checked",
   },
-  uses: ["prop:phi-q-aj-machinery-identification", "rem:dilog-saddle-regime"],
+  uses: ["conj:phi-q-aj-machinery-identification", "rem:dilog-saddle-regime"],
   cites: [
     "mostow1968",
     "prasad1973",
@@ -28,5 +28,8 @@ export default conjecture({
     "minimal-archimedean",
     "100-percent-proved-track",
     "conditional-class-3b-cond",
+  ],
+  authorNotes: [
+    { kind: "status", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: VACUOUS-LEAN + selection risk. Fields `q_0` and `traceInvariant` are free, so `traceInvariant := fun _ => q_0` instantiates it. q₀ is fixed by the proton pin, so matching it to some invariant of ρ_DF afterwards would be selection against a target. \"Stokes region transition\" is not defined.", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
   ],
 });

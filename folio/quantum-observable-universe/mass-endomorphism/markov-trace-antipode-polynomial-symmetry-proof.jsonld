@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/prf-markov-trace-antipode-polynomial-symmetry",
@@ -13,7 +12,7 @@
   ],
   "label": "prf:markov-trace-antipode-polynomial-symmetry",
   "kind": "proof",
-  "title": "Proof of Antipode-induced polynomial symmetry $q^{20} p(1/q) = -p(q)$ of the proton Markov trace closed form",
+  "title": "Proof of anti-self-reciprocity $q^{20} p(1/q) = -p(q)$ of the proton closed-form numerator",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-markov-trace-antipode-polynomial-symmetry"
   ],

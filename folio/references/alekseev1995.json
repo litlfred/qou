@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "alekseev1995",
+  "type": "article-journal",
+  "title": "Combinatorial quantization of the Hamiltonian Chern-Simons theory I",
+  "author": [
+    {
+      "family": "Alekseev",
+      "given": "Anton Yu."
+    },
+    {
+      "family": "Grosse",
+      "given": "Harald"
+    },
+    {
+      "family": "Schomerus",
+      "given": "Volker"
+    }
+  ],
+  "container-title": "Communications in Mathematical Physics",
+  "volume": "172",
+  "issue": "2",
+  "page": "317-358",
+  "issued": {
+    "date-parts": [
+      [
+        1995
+      ]
+    ]
+  },
+  "DOI": "10.1007/BF02099431",
+  "URL": "https://doi.org/10.1007/BF02099431"
+}

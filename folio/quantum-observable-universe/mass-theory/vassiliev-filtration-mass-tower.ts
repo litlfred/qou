@@ -8,6 +8,7 @@ export default remark({
   uses: [
     "rem:archimedean-image-table",
     "rem:operator-valued-magnitude-budget",
+    "def:knot-operator-energy",
   ],
   cites: [
     "birmanlin1993",

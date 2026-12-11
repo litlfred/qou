@@ -4,6 +4,11 @@ export default proposition({
   authorNotes: [
     {
       kind: "caveat",
+      date: "2026-11-29",
+      body: "The Lean declaration QCasimir.not_unique_up_to_scalar_unconstrained proves that uniqueness up to a scalar fails for arbitrary central elements, with no constraint on their form or eigenvalue; the constrained uniqueness for central elements of the form $FE + \\phi(K, K^{-1})$ with eigenvalue $[j]_q[j+1]_q$ is not formalised.",
+    },
+    {
+      kind: "caveat",
       date: "2026-11-15",
       body:
         "The Lean link previously pointed at `QCasimir.unique_up_to_scalar`, a wrapper around an axiom that was false: " +

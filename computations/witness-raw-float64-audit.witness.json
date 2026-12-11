@@ -3,8 +3,8 @@
   "name": "witness-raw-float64-audit",
   "description": "Witnesses carrying raw float64 JSON numbers. Enforces the stated NO-FLOAT64 rule, which the padding audit does not: that gate catches only FAKE precision (float64 padded past ~17 digits), so honest float64 passes it. Ratchet only \u2014 draining is PR #4677.",
   "data": {
-    "dirty_witnesses": 904,
-    "total_fields": 21669,
+    "dirty_witnesses": 883,
+    "total_fields": 20615,
     "lp_dual_carved_out_fields": 298,
     "lp_dual_carved_out_by_file": {
       "computations/a-K-via-lp-dual-full.witness.json": 45,
@@ -36,7 +36,7 @@
       "y0_star",
       "y_star"
     ],
-    "ephemeral_duration_carved_out_fields": 143,
+    "ephemeral_duration_carved_out_fields": 145,
     "ephemeral_duration_carved_out_by_file": {
       "computations/probes/large-a-trace-network-extension.witness.json": 13,
       "computations/deltalambda/rev-excess-scaling-exponent.witness.json": 11,
@@ -68,10 +68,12 @@
       "computations/probes/gg_quark_letters_parity/gg-quark-letters-parity.witness.json": 1,
       "computations/probes/interface-knot-markov-z-convention-d.witness.json": 1,
       "computations/probes/markov-trace-two-row-tower-colwise.witness.json": 1,
+      "computations/probes/q_ilp/q_ilp_ehrhart_extend_k12_m4.witness.json": 1,
       "computations/probes/qbeta-habiro-phi8-squared-from-z-squared-probe.witness.json": 1,
       "computations/probes/qbeta-nz-even-series-fourone.witness.json": 1,
       "computations/probes/qbeta-sdeformed-leading-bound.witness.json": 1,
       "computations/probes/sdeformed-channel-signflip.witness.json": 1,
+      "computations/probes/strong_deficit_port_cap/strong-deficit-port-cap.witness.json": 1,
       "computations/qbeta/qbeta-asymmetry-sign-is-a-bar-branch.witness.json": 1,
       "computations/qbeta/qbeta-averaging-index-k.witness.json": 1,
       "computations/qbeta/qbeta-bar-branch-refuted.witness.json": 1,
@@ -113,7 +115,7 @@
       "elapsed_sec",
       "elapsed_seconds"
     ],
-    "f64_integrator_carved_out_fields": 65,
+    "f64_integrator_carved_out_fields": 36,
     "deprecated_f64_carved_out_fields": 91732,
     "deprecated_f64_carved_out_by_file": {
       "computations/a_operator/A-operator-extract-h9-pn.witness.json": 22738,
@@ -125,22 +127,21 @@
     },
     "f64_integrator_carved_out_by_file": {
       "computations/qns-backscatter-sustainment-probe.witness.json": 19,
-      "computations/qns-crow-efolds-probe.witness.json": 29,
       "computations/qns-tail-pileup-probe.witness.json": 17
     },
     "f64_integrator_declared_tier": "float64-integrator",
-    "baseline_files": 1003,
-    "baseline_fields": 30985,
-    "new_not_baselined": 0,
-    "regressed": 0,
-    "drained_files": 140
+    "baseline_files": 1002,
+    "baseline_fields": 30967,
+    "new_not_baselined": 1,
+    "regressed": 1,
+    "drained_files": 170
   },
   "scriptFile": "witness_raw_float64_audit.py",
   "scriptHash": "eac6299ee91d",
-  "scriptCommitSha": "c4888b0e524235b23cdb51520a0887669e8a7554",
-  "commitSha": "afd5b4e6b89a9993097f6d310b7e07a2163452ca",
+  "scriptCommitSha": "c0a50e538acfacd921f6f9cc297dd352b02e3f1c",
+  "commitSha": "cd5c338782a6471cda22c6915341cbbc469e31a9",
   "engine": "python",
-  "computedAt": "2026-11-28T02:23:20.088408+00:00",
+  "computedAt": "2026-12-06T14:59:20.673903+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

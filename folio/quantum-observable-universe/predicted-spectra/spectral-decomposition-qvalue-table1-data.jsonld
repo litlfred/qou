@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/tbl-spectral-decomposition-qvalue-table1-data",
@@ -13,7 +12,7 @@
   ],
   "label": "tbl:spectral-decomposition-qvalue-table1-data",
   "kind": "table",
-  "title": "Table 1 from cor:spectral-decomposition-qvalue",
+  "title": "Markov traces $\\mathrm{tr}_M(\\tau(r,s) \\cdot T_\\beta)$ and shell degrees of Bring torus-knot modes",
   "uses": [
     "papers/quantum-observable-universe/blocks/cor-spectral-decomposition-qvalue"
   ],

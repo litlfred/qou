@@ -24,7 +24,7 @@ export default definition({
   uses: ["prop:lr-coefficient-hecke"],
   cites: ["wenzl1988", "hoefsmit1974"],
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.BraidKnot.WenzlAOperator",
+    ref: "qou:QOU.BraidKnot.OperatorValuedCombiner.WenzlAOperator",
     validation: "stub",
   },
   computation: {

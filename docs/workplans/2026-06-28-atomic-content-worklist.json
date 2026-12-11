@@ -1023,7 +1023,7 @@
   "chapter": "information-theory"
  },
  {
-  "label": "prop:recursive-atom-knot-atlas",
+  "label": "def:recursive-atom-knot-atlas",
   "kind": "proposition",
   "criteria": [
    "clarity-stmt-tight"
@@ -1571,7 +1571,7 @@
   "chapter": "mass-theory"
  },
  {
-  "label": "prop:mass-side-kernel-formalize-first-gates",
+  "label": "def:mass-side-kernel-formalize-first-gates",
   "kind": "proposition",
   "criteria": [
    "clarity-stmt-tight"
@@ -2414,7 +2414,7 @@
   "chapter": "mass-theory"
  },
  {
-  "label": "prop:q-beta-bar-even-kernel-typeclass",
+  "label": "def:q-beta-bar-even-kernel-typeclass",
   "kind": "proposition",
   "criteria": [
    "clarity-stmt-tight"

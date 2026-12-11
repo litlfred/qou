@@ -213,7 +213,7 @@ noncomputable def sytEquiv (μ : YoungDiagram) :
 /-- **Bridge (count).** The two standard-tableau counts agree: `numSYT μ = numStandardYoungTableaux μ`. -/
 theorem numSYT_eq_numStandardYoungTableaux (μ : YoungDiagram) :
     numSYT μ = QOU.Mathlib.numStandardYoungTableaux μ := by
-  unfold numSYT QOU.Mathlib.numStandardYoungTableaux
+  simp only [numSYT_eq_natCard, QOU.Mathlib.numStandardYoungTableaux_eq_natCard]
   exact Nat.card_congr (sytEquiv μ)
 
 /-- **The encoding bridge (bean qou-v986).** `numSYT μ = numSYTenum μ.rowLens`. Composes the count

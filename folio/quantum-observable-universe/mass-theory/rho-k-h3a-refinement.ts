@@ -5,13 +5,14 @@ export default proposition({
   title:
     "$H_{3A}$ Wedderburn refinement of the categorical density $\\rho_K$ beyond leading-order",
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.BraidKnot.rho_k_h3a_refinement",
+    ref: "qou:QOU.BraidKnot.rho_k_h3a_refinement",
     validation: "not_checked",
   },
   uses: [
     // conj:hoefsmit-scattering-pipeline removed (qou-tm3c): the statement supposes the refinement balance and divides by |tr_M|; the Hoefsmit pipeline is not used.
     "prop:y-lambda-closed-form-wenzl-bridge",
   ],
+  proofs: ["prf:rho-k-h3a-refinement"],
   cites: ["wenzl1988", "hoefsmit1974", "kassel1995"],
   tags: [
     "rho-k",

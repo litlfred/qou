@@ -17,10 +17,10 @@ export default proposition({
     "descent-decomposition",
     "exceptional-divisor",
   ],
-  lean: { ref: "qou:QOU.MassTheory.Archimedean.isEmCoupling_iff",
+  lean: { ref: "qou:QOU.Archimedean.EmCouplingProjectionStatement.em_coupling_projection_statement",
     validation: "not_checked",
   },
-  uses: ["thm:em-spectral-completeness"],
+  uses: ["thm:em-spectral-completeness", "prop:force-carrier-bring-uniqueness"],
   computation: {
     engine: "python",
     script: "computations/probes/em_coupling_projection_probe.py",

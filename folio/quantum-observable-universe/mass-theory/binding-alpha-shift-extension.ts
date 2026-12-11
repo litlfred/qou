@@ -1,14 +1,15 @@
-import { proposition } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:binding-alpha-shift-extension",
+export default remark({
+  label: "rem:binding-alpha-shift-extension",
   title: "Binding A≥3 via per-rep Reeb phase at a force-carrier torus knot",
   cites: ["jones1987", "wenzl1988"],
   uses: [],
   defines: [],
   tags: ["normalization", "no-fitting", "uniqueness", "binding", "alpha-shift"],
-  lean: { ref: "qou:QOU.BraidsAndKnots.BraidKnot.binding_unique_via_alpha_shift" },
+  lean: { ref: "qou:QOU.BraidKnot.binding_unique_via_alpha_shift" },
   authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "Reclassified from a proposition to a remark: its only support is a fit or a comparison with measured data, so it is not proved (owner card 2026-12-07, thread \"Write mass-theory narrative proofs\")." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): *formula (`prop:alpha-shift-torus-knot`).*\n\nrationale, the Lean structure, and the remaining open math" },
     {
       kind: "deprecated",

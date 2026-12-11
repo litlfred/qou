@@ -37,9 +37,10 @@ a false injectivity). The conditional theorem states what *would* follow; it doe
 premise. Sorry-free.
 
 -- Ref: [leitner2026] docs/audits/2026-07-17-habiro-interpolation-wlambda.md
--- Ref: [hikami2005brieskorn] https://doi.org/10.1063/1.1834694
+-- Ref: [hikami2005brieskorn] https://doi.org/10.1142/S0129167X05003004 (arXiv:math-ph/0405028, eqs. 2.11–2.12, 3.1, 3.8)
 -- Ref: [fintushelstern1990] https://doi.org/10.1112/plms/s3-61.1.109
--- Ref: [murakami-murakami2001] https://doi.org/10.1007/BF02392716
+-- Ref: [murakami-murakami2001] https://doi.org/10.1007/BF02392716 (Theorem 4.9 root-of-unity specialization & Conjecture 5.1)
+-- Ref: [habiro2008] (Habiro cyclotomic ring)
 -/
 import QCalculus.BWVacuumRowHabiroRigidity
 

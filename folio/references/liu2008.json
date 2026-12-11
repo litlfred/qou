@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "liu2008",
+  "library": {
+    "docId": "arxiv-0810.1697v1",
+    "dir": "library/arxiv-0810.1697v1",
+    "pdf": "library/arxiv-0810.1697v1/0810.1697v1.pdf",
+    "stage": "candidates",
+    "pages": 14,
+    "sections": 9,
+    "arxiv": "0810.1697v1"
+  },
+  "type": "article",
+  "title": "On the cable expansion formula",
+  "author": [
+    {
+      "family": "Liu",
+      "given": "Qihou"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2008
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/0810.1697",
+  "note": "arXiv:0810.1697 [math.GT]. arXiv preprint (metadata verified via arXiv API). Held at library/arxiv-0810.1697v1/. Rated supporting in the bean qou-jl8h library relevance triage (generalised Morton cabling formula for colored Jones)."
+}

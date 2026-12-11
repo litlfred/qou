@@ -1,0 +1,49 @@
+integrable almost complex structure (see [16]). The latter may be completed
+into a nearly Kahler structure when the base is furthermore Einstein, with
+positive scalar curvature. The same construction holds for the twistor spaces of
+the positive quaternion-Kahler manifolds (see [I] [35]) or of certain symmetric
+spaces (as explained for instance in [40]). In this case Z is a 3-symmetric space
+again.
+
+Next, in the 70’s [22\[25] and more recently (we mention, as a very incomplete
+list of references on the topic: [38] [6] [35] and [36]), nearly Kahler manifolds have
+been studied for themselves. Some very interesting properties were discovered,
+especially in dimension 6, that give them a central role in the study of special
+geometries with torsion. These properties can all be interpreted in the setting
+of weak holonomy. Nearly Kahler 6-dimensional manifolds are otherwise called
+weak holonomy SU(3). Many definitions of this notion have been proposed.
+One is by spinors [4] ; others by differential forms [9] ; the original one by
+Gray was found incorrect (see [3]). Finally, Cleyton and Swann [1 have
+explored theirs based on the torsion of the canonical connection of a G-structure.
+They lead to a theorem which can be applied to our problem to show that
+nearly Kahler manifolds whose canonical connection has irreducible holonomy
+are either 3-symmetric or 6-dimensional. This constitutes an advance towards
+and gives a new reason to believe to Gray and Wolf’s conjecture. However,
+dimension 6 still resists. Moreover, when the holonomy is reducible, we do not
+have of a de Rham-like theorem, like in the torsion-free situation. It was Nagy’s
+main contribution to this issue, to show that we can always lead back, in this
+case, to the twistor situation. Using this, he was able to reduce conjecture [I] to
+dimension 6.
+
+This is where we resume his work. We classify 6-dimensional nearly Kahler
+homogeneous spaces and show that they are all 3-symmetric.
+
+Theorem 1. Nearly Kahler, 6-dimensional, Riemannian homogeneous mani-
+folds are isomorphic to a finite quotient of G/H where the groups G, H are
+given in the list:
+
+- G=SU(2) x SU(2) and H = {1}
+—- G=G) and H = SU(3). In this case G/H is the round 6-sphere.
+
+~ G = Sp(2) and H = SU(2)U(1). Then, G/H ~ CP®, the 3-dimensional
+complex projective space.
+
+— G=S$U(3), H =U(1) x U(1) and G/H is the space of flags of C°.
+
+Each of these spaces, S® x S°, 8°, CP? and F*, carry a unique invariant nearly
+Kahler structure, up to homothety.
+
+As a corollary,
+
+Theorem 2. Conjecture [1] is true in dimension 6 and thus, by the work of
+Nagy, in all (even) dimensions.

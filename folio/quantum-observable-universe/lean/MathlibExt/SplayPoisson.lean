@@ -9,8 +9,9 @@ import Mathlib.Algebra.RingQuot
 # Poisson structures on splays
 
 This file formalises §1 of F. Leitner, *Non-Commutative Formal Groups in Positive
-Characteristic*, arXiv:math/0602138 (`library/arxiv-math-0602138v1`). The paper is the
-owner's source for the skewed-Poisson material cited as `[leitner2005]`.
+Characteristic*, arXiv:math/0602138 (`[leitner2006]`, `library/arxiv-math-0602138v1`), the
+later write-up of the dissertation `[leitner2005]` (`library/leitner2005-thesis`), where the same
+material is Def. 3.2.4 and Def. 6.2.4. Paper references below are to the preprint.
 
 What is formalised, by paper reference:
 
@@ -37,13 +38,13 @@ What is formalised, by paper reference:
 Not formalised here: that `U` is the distribution algebra of a formal group (the content of
 Thm. 3.7) and strong multiplicativity (Def. 1.11, which needs the symmetrised product
 `· : T ⊗ T → T` through `S X`). Elsewhere: the PBW theorem in the form Thm. 3.7 uses is
-`UGB.GrobnerShirshov.BlockSplay.Model.normalFormBasis` (package `ugb`), the descent of the
+`QOU.GrobnerShirshov.BlockSplay.Model.normalFormBasis` (package `qou`), the descent of the
 coproduct is `CoproductDescent.lean`, and the formal group law given a PBW basis is
 `PBWAssembly.lean`. Identifying UGB's presented algebra with `IntegrationQuotient` is not
 yet done.
 -/
 
-namespace QOU.FormalGroups
+namespace FormalGroups
 
 open LinearAlgebra
 
@@ -236,4 +237,4 @@ noncomputable def commutatorIntegrationEquiv :
 
 end Integration
 
-end QOU.FormalGroups
+end FormalGroups

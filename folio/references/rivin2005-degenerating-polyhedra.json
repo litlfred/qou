@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "rivin2005-degenerating-polyhedra",
+  "type": "article",
+  "title": "Volumes of degenerating polyhedra - on a conjecture of J. W. Milnor",
+  "author": [
+    {
+      "family": "Rivin",
+      "given": "Igor"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2005,
+        12,
+        2
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/math/0512065",
+  "note": "arXiv:math/0512065v1 [math.GT], 2 Dec 2005, short note. ACCESS: arXiv preprint, not placed in library/. Journal publication not verified, UNVERIFIED. Addresses Milnor's Continuity and Vanishing Conjectures for volumes of hyperbolic and spherical simplices as functions of dihedral angles (continuity proved earlier by F. Luo using Kneser's formula)."
+}

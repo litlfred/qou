@@ -72,7 +72,7 @@ the archimedean evaluation and are not part of this proposition. What the
 proposition supplies is their algebraic skeleton: the recursion and the
 $q^{n+1}$ transient factor of which those limits are taken.
 
-## Status
+## Algebraic scope
 
 The identity is proved at every order $n$, over a
 generic field with no archimedean construct (the statement is pre-wall).

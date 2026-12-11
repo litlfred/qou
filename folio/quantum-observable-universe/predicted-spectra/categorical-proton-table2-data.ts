@@ -1,2 +1,2 @@
 import { table } from "../../schema/builders";
-export default table({ label: "tbl:categorical-proton-table2-data", title: "Table 2 from def:categorical-proton", uses: ["def:categorical-proton"], tags: ["extracted-table"] });
+export default table({ label: "tbl:categorical-proton-table2-data", title: "Typed quark-pair crossing elements in the three-strand proton braid", uses: ["def:categorical-proton"], tags: ["extracted-table"] });

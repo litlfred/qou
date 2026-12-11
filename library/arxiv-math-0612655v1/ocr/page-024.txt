@@ -1,0 +1,52 @@
+[14] R. Cleyton, G-structures and Einstein metrics, Ph.D. thesis, Odense
+(2001)
+
+[15] R. Cleyton, A. Swann, Einstein metrics via intrinsic or parallel torsion,
+math. Z. 247, 513-528 (2004)
+
+[16] J. Eels, S. Salamon, Constructions twistorielles des applications har-
+moniques, C. r. Acad. sc. Paris, sér I Math. 296, 685-687 (1983)
+
+[17] M. Falcitelli, A. Farinola, S. Salamon, Almost-Hermitian geometry, Diff.
+Geom. Appl. 4, 259-282 (1994)
+
+[18] M. Fernandez, A. Gray, Riemannian manifolds with structure group G2,
+Ann. Mat. Pura Appl. 132, 19-45 (1983)
+
+[19] Th. Friedrich, H. Kurke, Compact four-dimensional self-dual Einstein
+manifolds with positive scalar curvature, Math. Nachr. 106, 271-299
+(1982)
+
+[20] Th. Friedrich, Nearly Kahler and nearly parallel] Gj-structures on spheres,
+
+math.DG/0509146
+
+[21| T. Fukami, S. Ishihara, Almost Hermitian structure on S°, Tahoku Math.
+J. 7 151-156 (1955)
+
+[22] A. Gray, Nearly Kihler geometry, J. Diff. Geom. 4, 283-309 (1970)
+[23] A. Gray, Weak holonomy groups, Math. Z. 123, 290-300 (1971)
+
+[24] A. Gray, Riemannian manifolds with geodesic symmetries of order 3, J.
+Diff. Geom. 7, 343-369 (1972)
+
+[25] A. Gray, The structure of nearly Kahler manifolds, Math. Ann. 223,
+233-248 (1976)
+
+[26] A. Gray, L.M. Hervella, The sixteen classes of almost Hermitian manifolds
+and their linear invariants, Ann. Mat. Pura Appl. 123, 35-58 (1980)
+
+[27] R. Grunewald, Six-dimensional Riemannian manifold with real Killing
+spinors, Ann. Global Anal. Geom. 8, 43-59 (1990)
+
+[28] H. Herrera, R. Herrera, A-genus on non-spin manifolds with S! actions
+and the classification of positive quaternionic Kahler 12-manifolds, J.
+Diff. Geom. 61, 341-364 (2002)
+
+[29] N. Hitchin, Kahlerian twistor spaces, Proc. Lond. Math. Soc. (3) 43,
+133-150 (1981)
+
+[30] N. Hitchin, The geometry of three-forms in six dimensions, J. Diff. Geom.
+55, 547-576 (2000)
+
+24

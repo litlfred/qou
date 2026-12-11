@@ -51,7 +51,7 @@ audit-only, nothing wired.
   -- Ref: docs/audits/2026-07-18-deltalambda-attack-vector-map.md §4 (Vector 2)
   -- Ref: computations/deltalambda/b4_slater_antisymmetrizer_exchange_sign.py (#3924: det, ceiling)
   -- Ref: computations/lr_modulus_identification_sigma235.py (EXACT Σ(2,3,5) S-matrix vacuum row)
-  -- Ref: [hikami2005brieskorn] https://doi.org/10.1063/1.1834694
+  -- Ref: [hikami2005brieskorn] https://doi.org/10.1142/S0129167X05003004
   -- Ref: AME2020 (binding energies); b4_value_cumulant_target_probe.py (Ursell inversion)
 EXPLORATORY — audit + witness only; no production wiring, no fit.
 """

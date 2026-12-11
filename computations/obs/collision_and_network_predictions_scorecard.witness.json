@@ -1,0 +1,327 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-04T16:37:00.224398+00:00",
+  "commitSha": "bddc02d468bc504781d59b1d6302800c312b7a78",
+  "assertions": [
+    {
+      "name": "bbn_mass5_and_mass8_tait_excess_zero_matches_unbound",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ToricConicOpt.FusionResonance.{tait_five_gap, tait_eight_gap} vs AME2020"
+    },
+    {
+      "name": "preregistered_12_fuel_reactions_9_of_12_exothermic_zero_false_positives",
+      "computed": "9/12",
+      "expected": "9/12",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ToricConicOpt.FusionResonance.taitQ_table vs AME2020"
+    },
+    {
+      "name": "dd_mirror_split_positive_and_33_to_dd_ratio_exact_two",
+      "computed": "2.00000000000000000000000000000",
+      "expected": "2",
+      "passed": true,
+      "tolerance": "1e-25",
+      "source": "Isobaric Coulomb pp-pair mirror splitting (1 vs 2 internal pp pairs)"
+    },
+    {
+      "name": "proton_cushion_compliance_bounded_and_gyrator_inductance_positive",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Cushion.resolvent_convex & Suq2NetworkElectrodynamics.emergent_inductance_pos"
+    },
+    {
+      "name": "nucleon_deconfinement_edge_chi21_vanishes_and_electron_universal_zero",
+      "computed": "1.56619177632218e-80",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-70",
+      "source": "chi_(2,1)(V^3; q_N) = 0 at h^2 = sqrt(3)-1 and chi_(2,1)(Delta_3; q) = 0 for all q"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 3,
+  "computation": "collision_and_network_predictions_scorecard",
+  "scriptFile": "collision_and_network_predictions_scorecard.py",
+  "scriptHash": "c8db4468c3d9",
+  "scriptCommitSha": "bddc02d468bc504781d59b1d6302800c312b7a78",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/obs/collision_and_network_predictions_scorecard.py"
+    ],
+    "reproduce": "python3 -u computations/obs/collision_and_network_predictions_scorecard.py"
+  },
+  "description": "80-dps (60-dps serialized) upstream scorecard witness for Section 3.7 of ACCURACY.md: Row Group A (BBN mass-5 & mass-8 stability gaps, bound 6Li excess, 12-reaction light-ion fusion sign scorecard, and d+d mirror branch splitting), Row Group B (NN triplet/singlet scattering-length sign dichotomy, 1S0 attraction-to-rebound crossover, proton electric & magnetic polarizability compliance/gyrator positivity, and zero-parameter 8Be -> 2alpha Gamow WKB resonance width), and Row Group C (K_2/K_3/K_4 cycle-rank loop amplification vs passive Kirchhoff cushion ceiling, high-q nucleon deconfinement edge q_N vs universal electron stability, and electroweak Cartan projection).",
+  "parameters": {
+    "work_dps": 80,
+    "output_dps": 60,
+    "q0": "1.10997858275138080759166909561076887987449912187357873607281",
+    "ln_q0": "0.104340720319519512315906279973072397053744280828984303250862",
+    "h_q0": "0.209060298795639315430846213129674943859757495263024555381696",
+    "hbar_q0": "0.0990817160442585078391771175189060639852583733894458193088818",
+    "two_q0": "2.01089686670712229975249197809186281588924074848413291676393",
+    "markov_z_q0": "0.612688037146465251595829863945899248026308391545064759724287",
+    "alpha_EM_inv_FormB": "137.035999126950912420172700496420006739955675505718045793752",
+    "hbar_c_MeV_fm": "197.326980459302465890894408186721103727272703556316400596267",
+    "r_pi_fm": "1.41381693107902375203576065228965186474919718685543888359995",
+    "r0_FCC_fm": "1.17206015369218936197414546017664401371982772481067386604200"
+  },
+  "data": {
+    "group_a_fusion_and_bbn_gaps": {
+      "mass5_gap": {
+        "n_tait_5": 6,
+        "n_tait_4_plus_1": 6,
+        "excess_bonds_pred": 0,
+        "bound_predicted": false,
+        "Sn_5He_AME2020_MeV": "-0.735000070000000000000000000000000000000000000000000000000000",
+        "Sn_5He_unc_MeV": "0.0200000000054024999992703248439471035015154780208191110281870",
+        "Sp_5Li_AME2020_MeV": "-1.96500006600000000000000000000000000000000000000000000000000",
+        "Sp_5Li_unc_MeV": "0.0500000000002266899999994861164390023298452888485961842867818",
+        "lean_theorem": "QOU.Optimization.FusionResonance.tait_five_gap"
+      },
+      "mass8_gap": {
+        "n_tait_8": 12,
+        "n_tait_4_plus_4": 12,
+        "excess_bonds_pred": 0,
+        "bound_predicted": false,
+        "Q_alpha_8Be_AME2020_MeV": "0.0918402600000000000000000000000000000000000000000000000000000",
+        "Q_alpha_8Be_unc_MeV": "0.0000350012856906714213917144423804557140730098094658221071914227",
+        "B_minus_2Balpha_MeV": "-0.0918402600000000000000000000000000000000000000000000000000000",
+        "lean_theorem": "QOU.Optimization.FusionResonance.tait_eight_gap"
+      },
+      "li6_excess": {
+        "n_tait_6": 9,
+        "n_tait_4_plus_2": 7,
+        "excess_bonds_tait": 2,
+        "excess_bonds_chain": 1,
+        "bound_predicted": true,
+        "Sd_6Li_AME2020_MeV": "1.47375832500000000000000000000000000000000000000000000000000",
+        "Sd_6Li_unc_MeV": "0.00000144786912391970013996705407072369107754451967654649309250307",
+        "lean_theorem": "QOU.Optimization.FusionResonance.tait_six"
+      },
+      "twelve_fuel_reactions": {
+        "n_reactions": 12,
+        "tait_exothermic_matches": 9,
+        "tait_zero_ties_on_saturated": 3,
+        "tait_false_positives": 0,
+        "chain_exothermic_matches": 2,
+        "spearman_tait_vs_AME": "0.550587734286601363672048777868501503815106569183384845201820",
+        "spearman_chain_vs_AME": "0.165567470876943133268821853789421213458239942798984172306787",
+        "reactions": [
+          {
+            "reaction": "d + t -> 4He + n",
+            "Q_chain_bonds": 0,
+            "Q_tait_bonds": 2,
+            "Q_AME2020_MeV": "17.5892998650000000000000000000000000000000000000000000000000"
+          },
+          {
+            "reaction": "d + d -> t + p",
+            "Q_chain_bonds": 0,
+            "Q_tait_bonds": 1,
+            "Q_AME2020_MeV": "4.03266382600000000000000000000000000000000000000000000000000"
+          },
+          {
+            "reaction": "d + d -> 3He + n",
+            "Q_chain_bonds": 0,
+            "Q_tait_bonds": 1,
+            "Q_AME2020_MeV": "3.26890885000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "reaction": "d + 3He -> 4He + p",
+            "Q_chain_bonds": 0,
+            "Q_tait_bonds": 2,
+            "Q_AME2020_MeV": "18.3530548410000000000000000000000000000000000000000000000000"
+          },
+          {
+            "reaction": "t + t -> 4He + 2n",
+            "Q_chain_bonds": -1,
+            "Q_tait_bonds": 0,
+            "Q_AME2020_MeV": "11.3320698100000000000000000000000000000000000000000000000000"
+          },
+          {
+            "reaction": "3He + 3He -> 4He + 2p",
+            "Q_chain_bonds": -1,
+            "Q_tait_bonds": 0,
+            "Q_AME2020_MeV": "12.8595797620000000000000000000000000000000000000000000000000"
+          },
+          {
+            "reaction": "p + 6Li -> 3He + 4He",
+            "Q_chain_bonds": 0,
+            "Q_tait_bonds": 0,
+            "Q_AME2020_MeV": "4.01971675400000000000000000000000000000000000000000000000000"
+          },
+          {
+            "reaction": "d + 6Li -> 2 4He",
+            "Q_chain_bonds": 0,
+            "Q_tait_bonds": 2,
+            "Q_AME2020_MeV": "22.3727715950000000000000000000000000000000000000000000000000"
+          },
+          {
+            "reaction": "p + 7Li -> 2 4He",
+            "Q_chain_bonds": 0,
+            "Q_tait_bonds": 3,
+            "Q_AME2020_MeV": "17.3462439540000000000000000000000000000000000000000000000000"
+          },
+          {
+            "reaction": "p + 11B -> 3 4He",
+            "Q_chain_bonds": -1,
+            "Q_tait_bonds": 3,
+            "Q_AME2020_MeV": "8.68193145400000000000000000000000000000000000000000000000000"
+          },
+          {
+            "reaction": "p + d -> 3He + gamma",
+            "Q_chain_bonds": 1,
+            "Q_tait_bonds": 2,
+            "Q_AME2020_MeV": "5.49347507900000000000000000000000000000000000000000000000000"
+          },
+          {
+            "reaction": "d + d -> 4He + gamma",
+            "Q_chain_bonds": 1,
+            "Q_tait_bonds": 4,
+            "Q_AME2020_MeV": "23.8465299200000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "lean_theorem": "QOU.Optimization.FusionResonance.taitQ_table"
+      },
+      "dd_mirror_branch_splitting": {
+        "Q_dd_to_tp_AME2020_MeV": "4.03266382600000000000000000000000000000000000000000000000000",
+        "Q_dd_to_3He_n_AME2020_MeV": "3.26890885000000000000000000000000000000000000000000000000000",
+        "delta_Q_dd_AME2020_MeV": "0.763754976000000000000000000000000000000000000000000000000000",
+        "delta_Q_dd_AME2020_unc_MeV": "0.000000451407797894542357893514597327958030802818306901103033500473",
+        "R_3He_FCC_fm": "1.69040325303699513549595234682553274522871047600658467242372",
+        "delta_Q_dd_QOU_FCC_MeV": "1.02221612137008772231677756825631622781614695522876581871872",
+        "delta_Q_dd_FCC_rel_err": "0.338408460163129231536132824169405120597403420686539420620056",
+        "delta_Q_dd_FCC_pull_sigma": "572566.859889445847165079147828616235157010444960682704029650",
+        "delta_Q_dd_QOU_rpi_pair_MeV": "0.847421443316052839295412518528760717125043190591529956977272",
+        "delta_Q_dd_topological_tanh_MeV": "0.0451659296279203476328091416119259857318392333961811279478883",
+        "delta_Q_dd_mirror_sphere_MeV": "0.948167231719482305888236380197756488517204368310247167269790",
+        "mirror_ratio_3He3He_tt_over_dd_pred": "2",
+        "mirror_ratio_3He3He_tt_over_dd_AME": "2.00000000000000000000000000000000000000000000000000000000000",
+        "lean_theorem": "QOU.Optimization.FusionResonance.gap_branch_symm"
+      }
+    },
+    "group_b_rebound_scattering_polarizability_and_8be_width": {
+      "proton_3strand_cushion": {
+        "R_0": "1.55894956747388174223624653152103014862094769994845999929384",
+        "alpha_SM": "1.95498793106138251086178261198512585152215833475981059037955",
+        "beta_SM": "1.89549937516557260415250134581083319971112308726758213338817",
+        "D_inf_ceiling": "1.03138410736253266151789949430179344176700398912744341365284"
+      },
+      "nn_scattering_length_dichotomy": {
+        "triplet_3S1_sign_pred": "+1 (confined H_6 bridge-rewrite bound state)",
+        "singlet_1S0_sign_pred": "-1 (Pauli-blocked sub-saddle virtual state)",
+        "a_t_np_exp_fm": "5.41900000000000000000000000000000000000000000000000000000000",
+        "a_t_np_unc_fm": "0.00700000000000000000000000000000000000000000000000000000000000",
+        "a_s_np_exp_fm": "-23.7400000000000000000000000000000000000000000000000000000000",
+        "a_s_np_unc_fm": "0.0200000000000000000000000000000000000000000000000000000000000",
+        "exp_source": "Nijmegen PWA / PDG 2024 (Dumbrajs et al. Nucl. Phys. B 216, 277)",
+        "lean_theorem": "ToricConicOpt.ElectricalCollisionSaddle.rebound_force_scalar_mode"
+      },
+      "nn_1s0_rebound_crossover": {
+        "grazing_slope_U_prime_0": "-1.95498793106138251086178261198512585152215833475981059037955",
+        "grazing_sign_pred": "attractive (U'_eff(0) < 0, delta > 0)",
+        "core_sign_pred": "repulsive (F_rebound(y) > 0 for y > kappa*alpha/rho, delta < 0)",
+        "Elab_crossover_exp_MeV": "250.000000000000000000000000000000000000000000000000000000000",
+        "r_c_hardcore_exp_fm": "0.450000000000000000000000000000000000000000000000000000000000",
+        "exp_source": "Nijmegen PWA Stoks et al. Phys. Rev. C 48 (1993) 792",
+        "lean_theorem": "QOU.MassTheory.MTower.Cushion.resolvent_convex"
+      },
+      "proton_polarizabilities": {
+        "electric_compliance_minus_R_prime_0": "1.95498793106138251086178261198512585152215833475981059037955",
+        "gyrator_modulus_gamma_q0": "0.950459141977870746080411441240546968007370813305277090345559",
+        "inductance_factor_gamma_sq_q0": "0.903372580569310260613465146775984999237003947754403667233725",
+        "alpha_E_proton_exp_1e4_fm3": "11.2000000000000000000000000000000000000000000000000000000000",
+        "alpha_E_proton_unc_1e4_fm3": "0.400000000000000000000000000000000000000000000000000000000000",
+        "beta_M_proton_exp_1e4_fm3": "2.50000000000000000000000000000000000000000000000000000000000",
+        "beta_M_proton_unc_1e4_fm3": "0.400000000000000000000000000000000000000000000000000000000000",
+        "exp_source": "PDG 2024; Hagelstein-Miskimen-Pascalutsa PPNP 88 (2016) 29 (library/arxiv-1506.06747v3)",
+        "lean_theorem": "QOU.Core.Suq2NetworkElectrodynamics.emergent_inductance_pos"
+      },
+      "be8_quasibound_resonance_width": {
+        "Q_alpha_AME2020_MeV": "0.0918402600000000000000000000000000000000000000000000000000000",
+        "R_touch_FCC_fm": "3.72105904188198189774191812715966732870422267302135963634309",
+        "R_turn_fm": "62.7160483819353344824254186004862068552583814777063280796648",
+        "two_G_WKB": "12.8016799973125488437955631992788228013167666301347984240579",
+        "T_half_WKB_s": "0.000000000000000628862278926320643675707945566312394928152059281870187147235",
+        "T_half_exp_NUBASE2020_s": "0.0000000000000000819000000000000000000000000000000000000000000000000000000000",
+        "Gamma_WKB_eV": "0.725497103992811031427382179157519127660130774536228255194332",
+        "Gamma_exp_NUBASE2020_eV": "5.57000000000000000000000000000000000000000000000000000000000",
+        "Gamma_unc_NUBASE2020_eV": "0.250000000000000000000000000000000000000000000000000000000000",
+        "Gamma_rel_err": "-0.869749173430375039241044492072258684441628227192777692065650",
+        "log10_Gamma_WKB_over_exp_dex": "-0.885219511993981076889732406425197949234163038065329357511174",
+        "Gamma_pull_sigma": "-19.3780115840287558742904712833699234893594769018550869792227",
+        "empirical_2alpha_preformation_ratio": "7.67749446461635119969076297086109788130720854399174147246067",
+        "exp_source": "NUBASE2020 (Kondev et al. Chinese Phys. C 45, 030001 (2021))"
+      }
+    },
+    "group_c_network_loops_deconfinement_and_cartan": {
+      "cycle_rank_super_pairwise_ratios": {
+        "beta1_K2_K3_K4": [
+          0,
+          1,
+          3
+        ],
+        "cushion_oneport_ceiling_K3_K4": [
+          "2",
+          "3"
+        ],
+        "cushion_twoport_ceiling_K3_K4": [
+          "3/2",
+          "2"
+        ],
+        "tl_loop_weight_K2": "1.00000000000000000000000000000000000000000000000000000000000",
+        "tl_loop_weight_K3": "2.01089686670712229975249197809186281588924074848413291676393",
+        "tl_loop_weight_K4": "8.13147614462218576126555274528005587514280957555464885096276",
+        "tl_K4_additive_3loop_bound": "4.03269060012136689925747593427558844766772224545239875029180",
+        "B3H_over_B2_AME2020": "3.81278660082131968021450654064599201408346490205596039353650",
+        "B3He_over_B2_AME2020": "3.46945904329572210528057110640267751977891240098856127545227",
+        "B4He_over_B2_AME2020": "12.7196315398480836398575146920779431063908100374805658739218",
+        "lean_theorems": [
+          "QOU.MassTheory.MTower.Cushion.cushion_oneport_nogo",
+          "QOU.Core.Suq2NetworkElectrodynamics.skein_cycle_weight_super_additive"
+        ]
+      },
+      "deconfinement_regimes": {
+        "h_N_sq_exact": "0.732050807568877293527446341505872366942805253810380628055807",
+        "h_N_exact": "0.855599677167352192969235766211176375843178047690795873309807",
+        "q_N_nucleon_deconfinement_exact": "1.51546371216421353336831856558333163052309565988201747612102",
+        "h_D_sq_pair_exact": "0.679449471770336776118490991929807829568501962616222468445172",
+        "q_D_bonded_pair_dissociation_exact": "1.49374538570852832049103221352309140387954716029591504003268",
+        "chi21_V3_at_q0": "1.99418581297996408672819936801871670008913958251181483468283",
+        "chi21_V3_at_qN_residual": "1.46076979688987e-80",
+        "electron_Delta3_chi21_all_q": "0",
+        "q_gold_elliptic_QGP_threshold": "0.381966011250105151795413165634361882279690820194237137864551",
+        "qgp_stability_margin_q0": "0.655879836615135817528128845668213564445154680776860075069567"
+      },
+      "electroweak_cartan_projection": {
+        "sin2_theta_W_unification_pred": "0.375000000000000000000000000000000000000000000000000000000000",
+        "sin2_theta_W_MZ_PDG2024": "0.231220000000000000000000000000000000000000000000000000000000",
+        "sin2_theta_W_MZ_unc": "0.0000400000000000000000000000000000000000000000000000000000000000",
+        "rg_running_shift_to_MZ": "0.143780000000000000000000000000000000000000000000000000000000",
+        "lean_theorem": "QOU.Core.Suq2NetworkElectrodynamics.suq2_intertwiner_implies_kirchhoff"
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.10997858275138080759166909561076887987449912187357873607281"
+}

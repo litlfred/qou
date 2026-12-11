@@ -5,11 +5,16 @@ export default conjecture({
   title:
     "Terms 2 and 6: infinite Wedderburn / Habiro-cyclotomic sum and GB root-of-unity residue sum",
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.BraidKnot.Terms26HigherOperations",
+    ref: "qou:QOU.BraidKnot.Terms26HigherOperations",
     validation: "not_checked",
   },
   uses: ["prop:spectral-sequence-h3-explicit"],
   authorNotes: [
+    {
+      kind: "note",
+      date: "2026-11-28",
+      body: "Conjecture audit M2 (docs/audits/2026-11-28-conjecture-audit-M2.md): verdict NOT-A-CONJECTURE. Defines Terms 2 and 6; Term 6 residues at roots of unity are ill-posed since |q| = 1 is a natural boundary; the Lean is vacuous.",
+    },
     {
       kind: "caveat",
       date: "2026-11-24",

@@ -1,6 +1,17 @@
 {
   "$schema": "folio-reference/v1",
   "id": "can-qcdsf-2025",
+  "library": {
+    "docId": "physrevd111094513",
+    "dir": "library/physrevd111094513",
+    "pdf": "library/physrevd111094513/PhysRevD.111.094513.pdf",
+    "stage": "candidates",
+    "pages": 14,
+    "sections": 16,
+    "alternates": [
+      "arxiv-2501.08619v2"
+    ]
+  },
   "type": "article-journal",
   "title": "Lattice QCD calculation of the Compton amplitude subtraction function",
   "author": [

@@ -1,0 +1,29 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "arxiv-1106.3614v1",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "89ec13e4235ae02109c2e2d739c488159d1ad28ba01566b779bfe8bd4fd35ce7",
+  "file": "1106.3614v1.pdf"
+ },
+ "provenance": {
+  "title": "Laser cooling of a nanomechanical oscillator into its quantum ground state",
+  "authors": "Krause,1 Simon Gr\u00f6blacher,1, 2 Markus Aspelmeyer,2 and Oskar Painter1, \u2217",
+  "arxiv": {
+   "id": "1106.3614",
+   "version": "1",
+   "primary_class": "quant-ph",
+   "stamp_date": "18 Jun 2011"
+  },
+  "doi": null
+ },
+ "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
+ "summary": {
+  "candidates": 0,
+  "by_kind": {},
+  "formalization_candidates": 0
+ },
+ "candidates": []
+}

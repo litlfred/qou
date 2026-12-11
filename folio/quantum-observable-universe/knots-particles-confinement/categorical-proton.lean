@@ -54,8 +54,8 @@ theorem q₀_gt_one : (1 : ℝ) < q₀ := by unfold q₀; norm_num
     crossing energy at q. -/
 noncomputable def proton_mass (q : ℝ) : ℝ :=
   let vol_borromean := 7.32772475341775
-  let hbar_q := 1 - q⁻¹
-  vol_borromean / hbar_q ^ 2
+  let hbarQ := 1 - q⁻¹
+  vol_borromean / hbarQ ^ 2
 
 /-- **What `proton_mass` evaluates to at `q₀`.** A pure arithmetic fact
     about the formula above: `Vol(𝓑₃)/ℏ_q² ≈ 746.40` at the `q₀` of this

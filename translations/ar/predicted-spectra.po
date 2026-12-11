@@ -1,0 +1,117 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts
+msgctxt "title"
+msgid "Physical Realization"
+msgstr "التحقيق الفيزيائي"
+
+#: folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts
+msgctxt "title"
+msgid "Predicted Particle Spectra"
+msgstr "أطياف الجسيمات المتنبَّأ بها"
+
+#: folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts
+msgctxt "title"
+msgid "Fundamental fermions"
+msgstr "الفرميونات الأساسية"
+
+#: folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts
+msgctxt "title"
+msgid "Pair production and knot-operator selection"
+msgstr "إنتاج الأزواج وانتقاء مؤثرات العقد"
+
+#: folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts
+msgctxt "title"
+msgid "Mesons and nucleons"
+msgstr "الميزونات والنويات"
+
+#: folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts
+msgctxt "title"
+msgid "Categorical proton and neutron"
+msgstr "البروتون والنيوترون الفئويان"
+
+#: folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts
+msgctxt "title"
+msgid "Stable nucleus and torus knots"
+msgstr "النواة المستقرة والعقد الطوقية"
+
+#: folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts
+msgctxt "title"
+msgid "EM completeness and gauge coupling"
+msgstr "الاكتمال الكهرومغناطيسي والاقتران المعياري"
+
+#: folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts
+msgctxt "title"
+msgid "Categorical Hartree energy and Bohr radius"
+msgstr "طاقة هارتري الفئوية ونصف قطر بور"
+
+#: folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts
+msgctxt "title"
+msgid "Archimedean Hartree and crystal basis"
+msgstr "هارتري الأرخميدي وقاعدة البلّورة"
+
+#: folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts
+msgctxt "title"
+msgid "Bloch group and the Faddeev–Kashaev pentagon"
+msgstr "زمرة بلوخ وخماسي فادييف–كاشاييف"
+
+#: folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts
+msgctxt "title"
+msgid "Categorical fine-structure and color falsifiability"
+msgstr "البنية الدقيقة الفئوية وقابلية دحض اللون"
+
+#: folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts
+msgctxt "title"
+msgid "Integer stability and the Diophantine valley"
+msgstr "استقرار الأعداد الصحيحة والوادي الديوفانتي"
+
+#: folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts
+msgctxt "title"
+msgid "Nuclear stability and decay"
+msgstr "الاستقرار النووي والاضمحلال"
+
+#: folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts
+msgctxt "title"
+msgid "Hadron half-life and Gröbner–Shirshov normal form"
+msgstr "عمر النصف للهادرونات والصيغة الناظمية لغروبنر–شيرشوف"
+
+#: folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts
+msgctxt "title"
+msgid "Atomic shells: construction foundations"
+msgstr "القشرات الذرية: أسس البناء"
+
+#: folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts
+msgctxt "title"
+msgid "Skein finiteness and shell construction"
+msgstr "تناهي السكين وبناء القشرات"
+
+#: folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts
+msgctxt "title"
+msgid "Atomic shells: per-element instances"
+msgstr "القشرات الذرية: حالات لكل عنصر"
+
+#: folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts
+msgctxt "title"
+msgid "Topological mass and volume-tower transcendence"
+msgstr "الكتلة الطوبولوجية وتسامي برج الحجوم"
+
+#: folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts
+msgctxt "title"
+msgid "Topological mass: Galois orbit and baryon periods"
+msgstr "الكتلة الطوبولوجية: مدار غالوا ودورات الباريونات"
+
+#: folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts
+msgctxt "title"
+msgid "Topological mass: PL-SW algebraic-geometric duality"
+msgstr "الكتلة الطوبولوجية: الثنوية الجبرية-الهندسية PL-SW"
+
+#: folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts
+msgctxt "title"
+msgid "Spectrahedral Phase Collapse, Tilting Rigidity, and Conformal Invariance"
+msgstr "انهيار الطور الطيفي المجسَّم، وصلابة الإمالة، واللا تغيّر التطابقي"

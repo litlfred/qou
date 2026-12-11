@@ -12,11 +12,12 @@ export default proposition({
     "proof-reuse",
   ],
   lean: {
-    ref: "qou:QOU.MassTheory.Archimedean.BarApplyTransfer.bar_apply_transfer",
+    ref: "qou:QOU.Archimedean.BarApplyTransfer.bar_apply_transfer_statement",
     validation: "not_checked",
   },
   uses: ["prop:bar-t-duality-aether"],
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration bar_apply_transfer proves parts 1 and 3; the continuity remark of part 2 is not formalised." },
     {
       kind: "note",
       date: "2026-08-09",

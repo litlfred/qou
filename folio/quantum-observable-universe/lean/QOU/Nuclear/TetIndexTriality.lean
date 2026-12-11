@@ -30,7 +30,7 @@ and `(0,1)`. Hence `SF = F`, which is triality.
 
 No measured value enters. No fit.
 
--- Ref: [garoufalidis2016-3d-index] Garoufalidis 1208.1663 (eq ID, eq rec1, eq rec2, Thm 3.2, Prop prop.S3)
+-- Ref: [garoufalidis2012] Garoufalidis 1208.1663 (eq ID, eq rec1, eq rec2, Thm 3.2, Prop prop.S3)
 -/
 
 namespace QOU.QBeta.TetIndexTriality

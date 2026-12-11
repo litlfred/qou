@@ -69,6 +69,8 @@ checks = {
 }
 out = {"probe": "s5_strong_symmetric_genus_probe", "bean": "qou-qhcr",
        "arithmetic": "exact enumeration in S5", "generating_vector_counts": counts,
+       "q0Anchor": "independent",
+       "q0AnchorReason": "exact enumeration in S5; no substrate q0 is read",
        "checks": checks, "passed": sum(checks.values()), "total": len(checks)}
 path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "s5-strong-symmetric-genus.witness.json")
 with open(path, "w") as f: json.dump(out, f, indent=2); f.write("\n")

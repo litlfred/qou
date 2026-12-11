@@ -1,0 +1,59 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "voice-branch-jargon": [
+      {
+        "field_hash": {
+          "md": "42cf7bf6af36",
+          "ts": "21ee5488891c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vbjg-9iqh-ch1-4-2026-11-28",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-28T22:22:53.296Z",
+        "reviewed_sha": "b60c4dd21aaf636ffd5a8859af8ddc34b7316619",
+        "notes": "Remediated raw labels / formalisation / branch commentary into direct third-person Milnor mathematical prose (qou-9iqh, qou-vbjg Ch1-4)."
+      },
+      {
+        "field_hash": {
+          "md": "42cf7bf6af36",
+          "ts": "21ee5488891c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vbjg-9iqh-ch1-4-postlink-2026-11-28",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-28T22:28:15.192Z",
+        "reviewed_sha": "b60c4dd21aaf636ffd5a8859af8ddc34b7316619",
+        "notes": "Verified clean after defined-term link refresh (qou-vbjg)."
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "7be0f3f5cab8",
+          "ts": "6bc7805237b1",
+          "lean": "50cf1bf5494f",
+          "lean_statement": "21e83dbefbb8"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bring-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:36:11.409Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "disagree: lean.ref leftMul_star_flips (QuaternionConjugationOrientation.lean:101) proves item 4; items 2-3 in siblings; 'exchanges the two SU(2) factors of Spin(4)' (.md:3) formalised nowhere.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:36:11.409Z"
+}

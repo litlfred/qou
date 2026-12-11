@@ -60,7 +60,7 @@ universe u
 variable (R : Type u) [CommRing R] (n : ℕ)
 
 /-- The vector representation `X = R^n` as an object of `ModuleCat R`. -/
-noncomputable def X : ModuleCat.{u} R := ModuleCat.of R (Fin n → R)
+def X : ModuleCat.{u} R := ModuleCat.of R (Fin n → R)
 
 /-- The raw tensor square `X ⊗[R] X`. -/
 abbrev XX : Type u := TensorProduct R (X R n) (X R n)
@@ -71,12 +71,12 @@ abbrev XXX : Type u := TensorProduct R (X R n) (XX R n)
 variable {R n}
 
 /-- The standard basis vector `e_i`. -/
-noncomputable def e (i : Fin n) : X R n := (Pi.single i 1 : Fin n → R)
+def e (i : Fin n) : X R n := (Pi.single i 1 : Fin n → R)
 
 variable (q qi : R)
 
 /-- `Ř (e_i ⊗ e_j)`. -/
-noncomputable def rv (i j : Fin n) : XX R n :=
+def rv (i j : Fin n) : XX R n :=
   if i = j then q • (e i ⊗ₜ e i) else if i < j then e j ⊗ₜ e i + (q - qi) • (e i ⊗ₜ e j)
   else e j ⊗ₜ e i
 

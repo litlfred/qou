@@ -1,0 +1,58 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "arxiv-cond-mat-0703002v2",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "d46c9a6a9e5a1c09d2026c1a8f7e289223d71882ac7e5203702dde4846bc2b77",
+  "file": "0703002v2.pdf"
+ },
+ "provenance": {
+  "title": "Charge insensitive qubit design derived from the Cooper pair box",
+  "authors": "Majer,1 Alexandre Blais,2 M. H. Devoret,1 S. M. Girvin,1 and R. J. Schoelkopf1",
+  "arxiv": {
+   "id": "cond-mat/0703002",
+   "version": "2",
+   "primary_class": null,
+   "stamp_date": "26 Sep 2007"
+  },
+  "doi": null
+ },
+ "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
+ "summary": {
+  "candidates": 2,
+  "by_kind": {
+   "remark": 2
+  },
+  "formalization_candidates": 0
+ },
+ "candidates": [
+  {
+   "kind": "remark",
+   "source_kind": "remark",
+   "number": null,
+   "name": null,
+   "statement": "ably, as compared to the Cooper pair box the",
+   "section_file": "sections/page-016.md",
+   "section_title": "Page 16",
+   "pages": "16-16",
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null
+  },
+  {
+   "kind": "remark",
+   "source_kind": "remark",
+   "number": null,
+   "name": null,
+   "statement": "ably, the transmon achieves its exponential",
+   "section_file": "sections/page-017.md",
+   "section_title": "Page 17",
+   "pages": "17-17",
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null
+  }
+ ]
+}

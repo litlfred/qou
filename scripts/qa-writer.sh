@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # qa-writer — one of qou's QA writers, as qou.json `qa.writers` declares them.
 #
-#   bash "${INSTANCE:-.}/scripts/qa-writer.sh" <rendering|lean|compute|accuracy>
+#   bash "${INSTANCE:-.}/scripts/qa-writer.sh" <rendering|lean|lean-audits|lean-build|compute|block-qa|glossary|accuracy>
 #
 # The integrated QA page (cat-harness-tools scripts/qa-page.ts) draws one
 # section per QA axis from the records a layer publishes to its qa-reports
@@ -22,14 +22,16 @@
 # (layer-qa-publish.yml fails the job on a failing writer, so a partial record
 # is never published).
 set -euo pipefail
-WHO=${1:?usage: qa-writer.sh <rendering|lean|compute|accuracy>}
+WHO=${1:?usage: qa-writer.sh <rendering|lean|lean-audits|lean-build|compute|block-qa|glossary|accuracy>}
 CALLER=$(pwd)
 HERE=$(cd "$(dirname "$0")/.." && pwd)
 QA_HOME=${QA_HOME:-test/results}
 case "$QA_HOME" in /*) HOME_ABS=$QA_HOME ;; *) HOME_ABS=$CALLER/$QA_HOME ;; esac
-# The platform: qou's own ./folio-assistant when it has one (an agent's
-# checkout), else the index checkout the caller runs in (the workflow).
-if [ -d "$HERE/folio-assistant/cat-harness-tools" ]; then PLAT=$HERE/folio-assistant; else PLAT=$CALLER; fi
+# The platform: qou's root mounts (scripts/lib/platform-root.sh) when this
+# checkout has them, else the index checkout the caller runs in (the workflow).
+# shellcheck source=lib/platform-root.sh
+. "$HERE/scripts/lib/platform-root.sh"
+PLAT=$(qou_platform_root "$HERE") || PLAT=$CALLER
 mkdir -p "$HOME_ABS"
 cd "$HERE"
 
@@ -69,6 +71,31 @@ json.dump(d, open(p, "w", encoding="utf-8"), indent=2)
 print(f"qa-writer lean: {d['counts']} over {d['scanned_files']} file(s)")
 PY
     ;;
+  lean-build)
+    # Which Lean modules did not build, read off the mounted Lean store
+    # (qou.json storage `lean-docs`, path lean/): lean-kg-publish records each
+    # failure as index.notBuilt (folio-assistant-sci#241). fail = modules that
+    # did not build, pass = modules rendered. No store mounted here: no record,
+    # so the page reads the axis as unknown rather than clean.
+    IDX=${LEAN_STORE:-$HERE/lean}/data/index.json
+    if [ ! -f "$IDX" ]; then
+      echo "qa-writer lean-build: $IDX is absent (Lean store not mounted): no record, the axis reads unknown"; exit 0
+    fi
+    mkdir -p "$HOME_ABS/lean"
+    python3 - "$IDX" "$HOME_ABS/lean/lean-build.json" <<'PY2'
+import json, sys
+idx = json.load(open(sys.argv[1], encoding="utf-8"))
+nb = idx.get("notBuilt") or []
+rec = {
+    "schema": "qou-lean-build/v1",
+    "source": "lean/data/index.json",
+    "notBuilt": nb,
+    "counts": {"fail": len(nb), "warn": 0, "pass": len(idx.get("modules", []))},
+}
+json.dump(rec, open(sys.argv[2], "w", encoding="utf-8"), indent=2)
+print(f"qa-writer lean-build: {rec['counts']}" + "".join(f"\n  not built: {n['name']} ({n['reason']})" for n in nb))
+PY2
+    ;;
   compute)
     # Every compute-QA gate (processes/tools/compute-qa.bpmn). A gate whose
     # setup is missing here (the MPFR LP binary, say) is recorded `unknown`,
@@ -83,7 +110,11 @@ PY
     PYTHONPATH=computations:tools/pyhecke/python:tools/qou-substrate/python:computations/substrate \
       python3 scripts/compute-qa.py --every || true
     if git rev-parse --git-dir >/dev/null 2>&1; then
-      git diff --name-only | while IFS= read -r f; do
+      # Collect the list first: piping `git diff` into a loop that runs
+      # `git checkout` races on .git/index.lock (git diff refreshes the index).
+      changed=$(git diff --name-only)
+      printf '%s\n' "$changed" | while IFS= read -r f; do
+        [ -n "$f" ] || continue
         printf '%s\n' "$before" | grep -qxF "$f" || git checkout -q -- "$f"
       done
     fi
@@ -92,6 +123,41 @@ PY
     # The observational accuracy scorecard (ACCURACY.md against its witnesses).
     pydeps
     python3 scripts/generate-accuracy-scorecard.py --check --qa-report || true
+    ;;
+  lean-audits)
+    # Every Lean audit in one table (scripts/lean-qa.py, owner 2026-12-03:
+    # "three should be LOTS of lean audits... vacuity, axioms, etc."). One
+    # record per gate under lean-qa/; a gate that needs a built library this
+    # checkout lacks reads unknown, never pass. lean-qa.py puts back any
+    # tracked file an audit rewrote.
+    python3 scripts/lean-qa.py --all || true
+    if [ "$HOME_ABS" != "$HERE/test/results" ]; then
+      rm -rf "$HOME_ABS/lean-qa"; cp -r test/results/lean-qa "$HOME_ABS/lean-qa"
+    fi
+    ;;
+  block-qa)
+    # The per-block sidecars (<block>.qa.json): agent reviews (narrative proof
+    # <-> Lean, statement integrity, one voice, exposition, devil's advocate)
+    # and scripted checks. Format: docs/qa/block-qa-format.md.
+    # Glossary coverage first, so each block carries its glossary-term-coverage row.
+    rm -rf test/results/block-qa
+    python3 scripts/glossary-coverage-qa.py >/dev/null
+    python3 scripts/block-qa-export.py
+    if [ "$HOME_ABS" != "$HERE/test/results" ]; then
+      rm -rf "$HOME_ABS/block-qa"; cp -r test/results/block-qa "$HOME_ABS/block-qa"
+    fi
+    ;;
+  glossary)
+    # Every mathematical term a paper uses has a glossary entry, and every
+    # entry links a Lean declaration (qou, or Mathlib / litlfred/mathlib4 via
+    # folio/<paper>/glossary-lean-links.json). Advisory: gaps are warn, never
+    # fail (owner ruling 2026-11-27: only the KG JSON-LD check blocks publish).
+    # Skill: skills/local/glossary-coverage.md.
+    rm -rf test/results/glossary-coverage
+    python3 scripts/glossary-coverage-qa.py --report test/results/glossary-coverage/report.md
+    if [ "$HOME_ABS" != "$HERE/test/results" ]; then
+      rm -rf "$HOME_ABS/glossary-coverage"; cp -r test/results/glossary-coverage "$HOME_ABS/glossary-coverage"
+    fi
     ;;
   *) echo "qa-writer: unknown writer '$WHO'" >&2; exit 2 ;;
 esac

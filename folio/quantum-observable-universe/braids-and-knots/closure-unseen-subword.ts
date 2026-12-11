@@ -6,7 +6,7 @@ export default proposition({
     "No closure distinguishes two elements exactly when they differ by a commutator; " +
     "closure is a Bell pairing",
   lean: {
-    ref: "qou:BraidKnotOctonion.ClosureUnseen.unseen_iff",
+    ref: "qou:QOU.BraidsAndKnots.ClosureUnseen.closure_unseen_subword",
   },
   uses: ["def:hochschild-homology", "thm:jones-markov-trace"],
   cites: ["loday-1998", "kassel1995"],

@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/unital-groebner-bases/blocks/def-admissible-system",
@@ -13,17 +12,21 @@
   ],
   "label": "def:admissible-system",
   "kind": "definition",
-  "title": "Monomial ordering and admissible system",
+  "title": "Definition 3.5 (admissible system)",
   "uses": [
-    "papers/unital-groebner-bases/blocks/def-monomial-basis"
+    "papers/unital-groebner-bases/blocks/def-monomial-ordering"
   ],
   "tags": [
     "groebner-basis",
-    "ordering",
-    "admissible"
+    "admissible-system"
   ],
-  "leanRef": "ugb:UGB.GrobnerShirshov.AdmissibleOrder",
+  "leanRef": "ugb:UGB.UnitalGroebner.Defs.IsMonomialOrdering",
   "text": "admissible-system.md",
   "leanSource": "admissible-system.lean",
+  "meta": {
+    "paperNumber": "3.5",
+    "paperLocation": "§2, p. 4",
+    "formalStatus": "states-definition"
+  },
   "provenance": "authored"
 }

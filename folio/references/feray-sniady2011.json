@@ -1,0 +1,39 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "feray-sniady2011",
+  "library": {
+    "docId": "arxiv-math-0701051v4",
+    "dir": "library/arxiv-math-0701051v4",
+    "pdf": "library/arxiv-math-0701051v4/0701051v4.pdf",
+    "stage": "candidates",
+    "pages": 20,
+    "sections": 26,
+    "arxiv": "math/0701051v4"
+  },
+  "type": "article-journal",
+  "title": "Asymptotics of characters of symmetric groups related to Stanley character formula",
+  "author": [
+    {
+      "family": "Féray",
+      "given": "Valentin"
+    },
+    {
+      "family": "Sniady",
+      "given": "Piotr"
+    }
+  ],
+  "container-title": "Annals of Mathematics",
+  "volume": "173",
+  "issue": "2",
+  "page": "887-906",
+  "issued": {
+    "date-parts": [
+      [
+        2011
+      ]
+    ]
+  },
+  "DOI": "10.4007/annals.2011.173.2.6",
+  "URL": "https://doi.org/10.4007/annals.2011.173.2.6",
+  "note": "arXiv:math/0701051 [math.RT]. Crossref-verified DOI 10.4007/annals.2011.173.2.6. Held at library/arxiv-math-0701051v4/. Rated supporting in the bean qou-jl8h library relevance triage (related representation theory)."
+}

@@ -1,6 +1,8 @@
 {
  "producer": "cyclotomic_boundary_q1_expansion.py",
  "block": "conj:cyclotomic-boundary-at-keystone",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact rational expansion of D(n) at q = 1; no substrate q0 is read",
  "range": [
   9,
   3000

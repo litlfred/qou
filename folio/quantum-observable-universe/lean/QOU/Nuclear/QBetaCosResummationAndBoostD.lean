@@ -50,7 +50,7 @@ resolutions of `qou-zuva` and `qou-zuk4`:
 
 -- Ref: [jones1985] V. F. R. Jones, Bull. Amer. Math. Soc. 12 (1985) 103–111
 -- Ref: [wenzl1988] H. Wenzl, Invent. Math. 92 (1988) 349–383
--- Ref: [neumann1985] W. D. Neumann, D. Zagier, Topology 24 (1985) 307–332
+-- Ref: [neumann-zagier1985] W. D. Neumann, D. Zagier, Topology 24 (1985) 307–332
 -/
 
 set_option autoImplicit false

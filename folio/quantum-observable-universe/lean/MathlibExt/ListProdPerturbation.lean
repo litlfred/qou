@@ -2,7 +2,7 @@ import Mathlib.Analysis.Normed.Ring.Basic
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Tactic
 
-namespace QOU.MathlibExt.ListProdPerturbation
+namespace ListProdPerturbation
 
 variable {R : Type*} [NormedRing R] {ι : Type*}
 
@@ -92,4 +92,4 @@ theorem perturb_le_one (M δ : ℝ) (n : ℕ) (hM : 0 < M) (hδ : 0 ≤ δ)
     rw [mul_div_assoc', div_le_iff₀ (by linarith)] at h3; linarith
   nlinarith
 
-end QOU.MathlibExt.ListProdPerturbation
+end ListProdPerturbation

@@ -3,20 +3,19 @@ import { lemma } from "../../schema/builders";
 export default lemma({
   authorNotes: [
     {
-      kind: "caveat",
-      date: "2026-11-21",
-      body: "**Statement restated 2026-11-21 to what the Lean proves (owner ruling on the PR #8819 follow-up); the categorical premise is now a stated hypothesis.** The `lean.ref` theorem proves the linear-algebra tail only: a 2×2 complex matrix that preserves the standard inner product lies in U(2) (`su2_emergence_gauge_group_unitary` lifts this to a set). The categorical premise, that the gauge group G preserves a positive-definite Hermitian form on the two-dimensional image τ(V), is not formalised; neither are the sesquilinear structure, positive-definiteness, the action of S(f) on morphisms, or dim τ(V) = 2. Found by the blind round-trip audit (docs/audits/2026-11-20-roundtrip-blind-audit-pass1.md, block B03; bean qou-1iit).",
+      kind: "status",
+      date: "2026-12-01",
+      body: "Updated 2026-12-01 (Owner Rulings A–C): this block proves the archimedean linear-algebra step (`g · gᴴ = 1 ⟹ g ∈ U(2)`), while both upstream premises previously noted as external — `dim τ(V₀) = 2` (`classical_limit_forces_rank_two`) and the existence of a canonical strictly positive-definite inner product `H = (G Gᵀ)⁻¹` on the rank-2 fibre (`rank_two_emergent_unitarity`) — are now proved purely algebraically in `QOU/Core/FunctorialQOUModelsAndNaturality.lean` (`prop:transcription-fibre-rank-two` in `sec:aether-parameter`), retiring the unitarity assumption on `QOUModel R`.",
     },
   ],
   label: "lem:su2-emergence-dagger-unitarity",
-  lean: { ref: "qou:QOU.StandardModel.su2_emergence_dagger_unitarity",
+  lean: { ref: "qou:QOU.su2_emergence_dagger_unitarity",
     validation: "not_checked",
   },
   title: "Inner-product-preserving $2 \\times 2$ matrices lie in $\\mathrm{U}(2)$",
   tags: ["frobenius", "dagger", "unitarity", "u2"],
   uses: [
     "prop:fiber-adjoint-involution",
-    "prop:positive-definite-dagger",
   ],
   proofs: ["prf:su2-emergence-dagger-unitarity"],
 });

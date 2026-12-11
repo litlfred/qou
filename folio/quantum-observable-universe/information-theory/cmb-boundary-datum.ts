@@ -11,5 +11,5 @@ export default definition({
   lean: { ref: "qou:QOU.CMBBoundaryDatum",
     validation: "not_checked",
   },
-  uses: ["def:aeon"],
+  uses: ["def:aeon", "def:big-bang-state"],
 });

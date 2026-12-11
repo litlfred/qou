@@ -5,6 +5,6 @@ export default remark({
   label: "rem:axiom-independence",
   title: "Independence of the QU axioms",
   uses: ["def:quantum-universe"],
-  cites: ["deligne1990", "woronowicz1988", "woronowicz1989"],
+  cites: ["deligne1990", "deligne2002-categories-tensorielles", "woronowicz1988", "woronowicz1989"],
   tags: ["axiom-independence", "pedagogy"],
 });

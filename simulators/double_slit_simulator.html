@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script src="lib/figure-provenance.js"></script>
+<script src="lib/qou-sim.js"></script>
 <title>Double-Slit Experiment — QOU SI-Calibrated Analytical Simulator</title>
 <style>
 :root {
@@ -81,6 +83,7 @@ input[type=range] { width:100%; accent-color:var(--accent); cursor:pointer; }
 </style>
 </head>
 <body>
+<div style="background:#fff7e0;color:#3a2a00;border:1px solid #e0c060;padding:8px 12px;margin:8px;font:14px sans-serif">Legacy page: continuous floating-point model with measured constants. The current mesh and double slit run on the shared ring library in <a href="qou_ring_mesh.html">Ring Mesh Stepper</a>.</div>
 
 <div id="title">Double-Slit Experiment</div>
 <div id="subtitle">QOU SI-Calibrated Two-Mode Scattering · Proton Pin q₀⁽ᵖ⁾ = 1.10997858</div>
@@ -318,8 +321,11 @@ const buCanvas = document.getElementById('buildup');
 const buCtx = buCanvas.getContext('2d');
 
 function resize() {
-  const w = Math.max(200, window.innerWidth - 250 - 290);
-  const h = Math.max(180, window.innerHeight - 56 - 196);
+  // Embedded (?embed=1), the plot is the whole figure: no side panels to leave room for.
+  const embedded = document.documentElement.classList.contains('qou-embed');
+  const w = embedded ? window.innerWidth - 24 : Math.max(200, window.innerWidth - 250 - 290);
+  const h = embedded ? window.innerHeight - 24 : Math.max(180, window.innerHeight - 56 - 196);
+  if (embedded) { plotCanvas.style.left = '12px'; plotCanvas.style.top = '12px'; }
   plotCanvas.width = w * devicePixelRatio;
   plotCanvas.height = h * devicePixelRatio;
   plotCanvas.style.width = w + 'px';
@@ -423,12 +429,14 @@ function draw() {
   drawBuildup();
 }
 
+// Seeded under the QouSim contract (?seed=), so a buildup can be reproduced.
+const rand = window.QouSim ? QouSim.rng() : Math.random;
 function sampleDetection() {
   const thetaMax = currentThetaMaxRad();
   for (let tries = 0; tries < 200; tries++) {
-    const theta = (Math.random() * 2 - 1) * thetaMax;
-    if (Math.random() < evalIntensityAndEnvelope(theta).inten) {
-      return { theta, yFrac: 0.08 + 0.84 * Math.random() };
+    const theta = (rand() * 2 - 1) * thetaMax;
+    if (rand() < evalIntensityAndEnvelope(theta).inten) {
+      return { theta, yFrac: 0.08 + 0.84 * rand() };
     }
   }
   return { theta: 0, yFrac: 0.5 };
@@ -518,6 +526,10 @@ window.addEventListener('resize', draw);
   if (p.get('showStandard') !== null) document.getElementById('cb_fraunhofer').checked = p.get('showStandard') === 'true';
   if (p.get('showEnvelope') !== null) document.getElementById('cb_envelope').checked = p.get('showEnvelope') === 'true';
   if (p.get('showBachData') !== null) document.getElementById('cb_bach').checked = p.get('showBachData') === 'true';
+  if (p.get('mode') === '1' || p.get('mode') === '2') mode = Number(p.get('mode'));
+  document.getElementById('btn_m1').classList.toggle('active', mode === 1);
+  document.getElementById('btn_m2').classList.toggle('active', mode === 2);
+  if (window.QouSim) QouSim.chrome('.panel', '#theme-btn', '#title', '#subtitle');
 
   window.addEventListener('message', function(e) {
     if (e.data && e.data.type === 'folio-theme') {
@@ -526,6 +538,28 @@ window.addEventListener('resize', draw);
     }
   });
   draw();
+  if (window.QouSim) {
+    const ck = (id) => document.getElementById(id).checked;
+    QouSim.register({
+      ref: 'sim:double-slit-analytical', title: 'Double-Slit Experiment', figure: '#plot',
+      engine: 'JavaScript in the page (double precision)',
+      // SI-calibrated: the proton pin and de Broglie wavelengths are measured
+      // inputs, and the Bach 2013 overlay is measured data.
+      empiricalInputs: true,
+      getParams: () => ({ q: P.q, a: P.a, d: P.d, lambda: P.lam, reebRatio: P.rxi, mode,
+        showStandard: ck('cb_fraunhofer'), showEnvelope: ck('cb_envelope'), showBachData: ck('cb_bach') }),
+      getData: () => {
+        const thetaMax = currentThetaMaxRad(), n = 500, rows = [];
+        for (let i = 0; i < n; i++) {
+          const th = -thetaMax + (2 * thetaMax * i) / (n - 1);
+          const r = evalIntensityAndEnvelope(th);
+          rows.push([th, r.inten, r.fh, r.env]);
+        }
+        return { precision: 'double', mode, columns: ['thetaRad', 'intensity', 'fraunhofer', 'envelope'], rows };
+      },
+    });
+    QouSim.ready();
+  }
 })();
 </script>
 </body>

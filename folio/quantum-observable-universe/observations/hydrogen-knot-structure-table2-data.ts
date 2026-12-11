@@ -1,7 +1,7 @@
 import { table } from "../../schema/builders";
 export default table({
   label: "tbl:hydrogen-knot-structure-table2-data",
-  title: "Data table 2 from ex:hydrogen-knot-structure",
+  title: "Hyperbolic-volume and crossing contributions to the hydrogen mass budget",
   uses: ["ex:hydrogen-knot-structure"],
   tags: ["extracted-table"],
 });

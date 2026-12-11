@@ -81,8 +81,20 @@ def _load_err(key: str) -> mpf:
 # it is a genuine 9.5σ PREDICTION. The ~210 ppb gap vs the CODATA ratio
 # is the real μ-p tension (not a rounding artifact); see
 # observations/substrate-anchor-alternatives.md.
-_M_MU_MEV = M_E_MEV * M_MU_OVER_M_E
-_M_MU_MEV_ERR = mpf("0.0000023")
+#
+# 2026-12-04 (red-team E item 20): both read from the CODATA table as
+# strings rather than from a hand-typed literal / a product of re-exported
+# names. `_M_MU_MEV_ERR` was `mpf("0.0000023")` typed by hand; it is now the
+# table's own uncertainty on "muon mass energy equivalent in MeV" (same
+# digits). `_M_MU_MEV` is the exact decimal product of the two table strings
+# at COMPUTE_DPS (both have < 12 significant digits, so the product is exact).
+from qou_substrate.constants import (  # noqa: E402
+    M_E_MEV_STR as _M_E_MEV_STR,
+    MASS_RATIO_MU_E_STR as _MU_E_STR,
+)
+with mp.workdps(max(70, mp.dps)):
+    _M_MU_MEV = +(mpf(_M_E_MEV_STR) * mpf(_MU_E_STR))
+_M_MU_MEV_ERR = _codata.codata("muon mass energy equivalent in MeV").uncertainty
 _MU_QUOTED = (
     f"COMPARISON TARGET (codata_MeV), NOT the prediction: "
     f"m_e × (m_μ/m_e)_CODATA = {M_E_MEV} × {M_MU_OVER_M_E} "
@@ -119,7 +131,7 @@ def _m_mu_pred_at(q_str: str) -> mpf:
     from qou_substrate.constants import vol_4_1_at as _vol
     with mp.workdps(max(70, mp.dps)):
         q = mpf(q_str)
-        return mpf(str(M_E_MEV)) * _vol(70) / ((q - 1) / q) ** 2
+        return mpf(_M_E_MEV_STR) * _vol(70) / ((q - 1) / q) ** 2
 
 
 def _proton_pin_strings() -> tuple[str, str]:
@@ -140,8 +152,12 @@ _M_MU_PRED_SOURCE = (
 OBSERVABLES: dict[str, tuple[mpf, mpf, str, str]] = {
     "m_e":      (M_E_MEV,         M_E_MEV_ERR,            "CAL-1 anchor",
                  "codata_constants.M_E_MEV"),
-    "Q_beta":   (Q_BETA_MEV,      Q_BETA_MEV_ERR,         "derived (CAL-1+CAL-2)",
-                 "codata_constants.Q_BETA_MEV (← cal-3-q-beta.witness.json; CODATA validation value — Q_β is derived, not CAL-3)"),
+    # Role label corrected 2026-12-04 (red-team E item 21): the scored value
+    # is CONDITIONAL on conjectures C1-C3 (QOU.QBeta.DecayConjectures, no
+    # instances), not "derived". Label only; the number is unchanged.
+    "Q_beta":   (Q_BETA_MEV,      Q_BETA_MEV_ERR,
+                 "conditional on C2-C3; C1 = N33 sector-mass difference (theorem) (QOU.QBeta.DecayConjectures; CAL-2 proxy)",
+                 "codata_constants.Q_BETA_MEV (← cal-3-q-beta.witness.json; CODATA comparison value — Q_β is the CAL-2 proxy, not CAL-3)"),
     "m_p":      (M_P_MEV_VALIDATION, M_P_MEV_VALIDATION_ERR, "CAL-2 numerical anchor",
                  "codata_constants.M_P_MEV_VALIDATION"),
     "m_n":      (M_N_MEV_VALIDATION, M_N_MEV_VALIDATION_ERR, "validation",
@@ -993,9 +1009,13 @@ def _qbeta_conditional_t3_split() -> dict:
         "epsilon_flavour_V3": fmt(f_closed),
         "E0_MeV": fmt(E0),
         "E0_form": "tower_summed (canonical, qbeta_e0.canonical) -- posited, C3",
-        "status": "CONDITIONAL on conjectures C1-C3, NOT a derived prediction",
+        # Owner tap 2026-12-04 23:43:03Z "Add sector mass beside it" (card
+        # cmsg_01CLiYvjTLE97k3bqmy2GDQMVVqLJfTQDbT1k9gQL59oUk): the decay functional
+        # is the udd minus uud sector mass (N33, def:sector-labelled-mass), for which
+        # C1 is a theorem (sectorDecay_isWeightTrace). Label only; no number moves.
+        "status": "CONDITIONAL on C2-C3; C1 derived from N33 (sector-mass difference), NOT a derived prediction",
         "conjectures": [
-            "C1 QOU.QBeta.DecayConjectures.DecayFunctionalIsWeightTrace",
+            "C1 QOU.QBeta.DecayConjectures.DecayFunctionalIsWeightTrace -- theorem for the N33 functional (sectorDecay_isWeightTrace)",
             "C2 QOU.QBeta.DecayConjectures.NucleonElementsAreGammaGammaBase",
             "C3 QOU.QBeta.DecayConjectures.DecayEnergyScale",
         ],
@@ -1060,8 +1080,9 @@ def _inherited_qbeta_scope(conv: dict, adm: dict,
             f"INHERITS A CONDITIONAL Q_beta: this value is m_p(substrate) + "
             f"Q_beta + m_e, and the Q_beta term ({cond.get('Q_beta_MeV', '')[:12]} "
             f"MeV) is |eps_n - eps_p|*E0 on the gamma-gamma base V^3, which holds "
-            f"only IF conjectures C1-C3 of QOU.QBeta.DecayConjectures hold "
-            f"(PR #8617). None is proved; zero c_k rungs (qou-cds1). Not a "
+            f"only IF conjectures C2-C3 of QOU.QBeta.DecayConjectures hold "
+            f"(C1 is a theorem for the N33 sector-mass difference, "
+            f"sectorDecay_isWeightTrace). Zero c_k rungs (qou-cds1). Not a "
             f"derived prediction."
         )
     _on_ruled_base = bool(ruled is not None
@@ -1200,17 +1221,20 @@ def _mk_over_mpi_at(qq: mpf) -> mpf:
     Strong core [3]_q·[4]_q: Lean `qou:QOU.BraidKnot.meson_qCG_3x4`. EM factor is
     the FULL sinh-channel series (the (3q²−1)/(2q²) truncation was removed
     2026-08-22 as a data-selected stopping point). α_em is DERIVED at the same q
-    by `meson_em_sinh_closed_form.alpha_em_inv_derived` (CS tower, conditional on
-    the Witten-κ Gram class). Previously this was inline in main(); lifted out
-    unchanged (2026-11-21) so the two-term block evaluates the identical form at
-    the covariant two-term q₀ pin.
+    by `_alpha_em_inv_form_b_at` (the Form B cubic, the one-loop truncation of
+    the Form C conjecture, owner card 2026-12-04 16:53Z). The legacy Witten CS
+    tower is a retired labelled backup and does not reach this row. Previously
+    this was inline in main(); lifted out unchanged (2026-11-21) so the
+    two-term block evaluates the identical form at the covariant two-term q₀ pin.
+
+    Sensitivity (2026-12-04, docs/audits/2026-12-04-alpha-em-chain-and-meson-leg.md):
+    replacing Form B by Form C here moves m_K/m_π by −3.5e-5 ppb, so the row's
+    +51.43 ppb comes from the (3,4) pair and the EM addend, not from α_em.
     """
-    # CLASS-A acknowledged anchor: pending Witten-κ Gram-determinant sorry.
     # α_em is DERIVED, not copied. The consumer once held the literal
     # mpf("137.035944") -- the MUON-anchor evaluation from before the
     # 2026-05-28 proton re-pin, and a TRUNCATED CS tower besides (65.0 ppb off
     # at the proton pin; effect on m_K/m_pi 0.0066 ppb).
-    from meson_em_sinh_closed_form import alpha_em_inv_derived  # noqa: E402
     _hbar_q = 1 - 1 / qq
     _hbar_factor = 1 + mp.log(1 + _hbar_q)  # sinh-channel, FULL series
     _qcg_strong = (qq ** 2 + 1 + qq ** -2) * (
@@ -1234,9 +1258,11 @@ def _alpha_em_inv_form_b_at(qq: mpf) -> mpf:
     h2 = (qq - 1 / qq) ** 2
     T = qq * _qb(9) * _qb(10) + mpf(8) / (12 * mp.pi)
     H = _qb(2) / (8 * mp.pi)
-    roots = mp.polyroots([-H * h2, H, T, -1], maxsteps=200, extraprec=2 * mp.prec)
-    aB = min([mp.re(r) for r in roots if abs(mp.im(r)) == 0 and mp.re(r) > 0],
-             key=lambda r: abs(r - mpf("0.0073")))
+    import sys as _sx; from pathlib import Path as _Px  # noqa: E401
+    _sx.path.insert(0, str(_Px(__file__).resolve().parents[0]))
+    from exact_algebraic import schwinger_branch  # certified cut, perturbative branch (qou-sdx8)
+    # perturbative branch of 1/a = T + aH(1 - h^2 a), not the root nearest 1/137
+    aB = schwinger_branch(T, H, h2)
     return 1 / aB
 
 
@@ -1505,10 +1531,12 @@ def main() -> dict:
                     f"Markov trace (PR #8586): eps_flavour(V^3) = "
                     f"{_cond['epsilon_flavour_V3'][:16]}, E0 = "
                     f"{_cond['E0_MeV'][:12]} MeV (tower-summed, posited). The value "
-                    f"holds IF conjectures C1 (decay functional = weight-trace "
-                    f"difference), C2 (both elements V^3) and C3 (Q_beta = |eps|*E0) "
-                    f"hold; QOU.QBeta.DecayConjectures.qbeta_eq_of_conjectures "
-                    f"derives it from them (PR #8617). None of C1-C3 is proved. "
+                    f"holds IF conjectures C2 (both elements V^3) and C3 (Q_beta = "
+                    f"|eps|*E0) hold; C1 (decay functional = weight-trace difference) "
+                    f"is a theorem for the N33 sector-mass difference "
+                    f"(sectorDecay_isWeightTrace, owner tap 2026-12-04 23:43Z). "
+                    f"QOU.QBeta.DecayConjectures.qbeta_eq_of_conjectures derives the "
+                    f"value (PR #8617). "
                     f"Calibrated: closed form vs explicit weight-space traces, gap "
                     f"{_cond['calibration_gap']}. Zero c_k rungs (qou-cds1). "
                     f"Same value as the ruled-base cell "
@@ -1552,10 +1580,22 @@ def main() -> dict:
                 )
             rows.append(_row_for(
                 "Q_beta", Q_pred,
-                f"Q_N{k} from qbeta-ck-cache.witness.json (deepest DERIVED-tier "
-                f"rung). c_2 = -1 PROVED via "
-                f"qou:QOU.BraidKnot.q_beta_categorical_precision_ladder + "
-                f"Kashiwara N2_factor. Higher c_k are tier='cal-anchored' "
+                # Preamble corrected 2026-12-04 (red-team E item 21): it named
+                # the C-frame cache rung Q_N{k} as the scored value and called
+                # c_2 = -1 "PROVED". The scored value is chosen above (the
+                # conditional / ruled base, else the retired laddered cell);
+                # c_2 = -1 is STRUCTURAL (a one-line `ring` re-reading of the
+                # bare-def N2_factor), not proved — AGENTS.md c_k banner
+                # correction 2026-08-16 (qou-f09n). Text only.
+                (f"Scored value: the conditional zero-rung base (see note "
+                 f"below); the C-frame cache rung Q_N{k} from "
+                 f"qbeta-ck-cache.witness.json is NOT scored. "
+                 if _cond["calibrated"] or _ruled["calibrated_against_probe_witness"]
+                 else f"Scored value: the retired z = 1 laddered cell Q_N{k} "
+                      f"from qbeta-ck-cache.witness.json (C-frame). ")
+                + f"In that cache c_2 = -1 is STRUCTURAL (no fit, no CODATA, "
+                f"no q₀; the Lean N2_factor is a bare def re-read by `ring`), "
+                f"not proved. Higher c_k are tier='cal-anchored' "
                 f"(extracted from CODATA Q_β, circular, q₀-dependent) — cached "
                 f"for downstream reuse but NOT credited as a prediction. See "
                 f"deep audit docs/audits/2026-05-30-qbeta-ck-mp-dk-deep-audit.md "
@@ -1753,16 +1793,15 @@ def main() -> dict:
     #   ONLY order below the limit — a non-monotonic dip. Every further
     #   term walks away from the data. A stopping point that beats the
     #   series it approximates was chosen against the data.
-    # - α_em from prop:em-coupling-projection (q·[9]_q·[10]_q, CS-corrected
-    #   to 137.035944, 399 ppb off CODATA)
+    # - α_em from the Form B cubic `_alpha_em_inv_form_b_at` (one-loop
+    #   truncation of the Form C conjecture, owner card 2026-12-04 16:53Z;
+    #   the Witten CS tower and the Seifert arm are retired labelled backups).
+    #   Form C instead of Form B moves this row by −3.5e-5 ppb.
     #
-    # CLASS-A acknowledged anchor (AGENTS.md §3b-cond): the α_em literal
-    # `137.035944` is the CS-corrected ansatz from em-coupling-chern-simons.lean,
-    # which still carries an open `sorry` on the Witten κ Gram-determinant
-    # value (see prop:em-coupling-chern-simons). The m_K/m_π closure is
-    # therefore "derived conditional on `class WittenKappaGramDeterminant`".
-    # When that class is closed, this literal should be re-derived from the
-    # witness. Tracked by docs/audits/2026-05-28-meson-mass-ratio-derived-vs-fitted.md.
+    # Conditional on conj:alpha-em-two-loop-bloch-schwinger through α_em; the
+    # (3,4) pair and the EM addend are Selected (qou-mk34, qou-mkem). Both the
+    # α_em tree q[9][10] and the core [3][4] are P_N = [N]_q[N+1]_q
+    # (QOU.EightfoldWay.ParabolicPairFamily), at N = 9 and N = 3.
     #
     # Closes m_K²/m_π² to +0.047 ppm; sqrt → m_K/m_π to ≈0.024 ppm.
     # Both terms framework-derived; no fitted integers (the (q₀⁵−q₀⁻⁵)(9/5)²
@@ -1772,7 +1811,7 @@ def main() -> dict:
     q0 = mpf(Q_50_DIGIT_STR)
     # The closed form is evaluated by `_mk_over_mpi_at(q)` (module level) so the
     # two-term block below can evaluate it at the covariant two-term pin with the
-    # identical expression. The α_em input there is `alpha_em_inv_derived(q)`,
+    # identical expression. The α_em input there is `_alpha_em_inv_form_b_at(q)`,
     # DERIVED at the same q, never a literal (history in that function's docstring).
     mk_pred = _mk_over_mpi_at(q0)
     rows.append(_row_for(
@@ -1782,10 +1821,11 @@ def main() -> dict:
         "FULL series: the two-term truncation (3q²−1)/(2q²) was removed "
         "2026-08-22 as a data-selected stopping point (owner directive "
         "2026-08-09), costing 23.45 → 51.48 ppb — still inside the "
-        "263.6 ppb target at 5.1× margin. NOT parameter-free: α_em is a "
-        "CLASS-A acknowledged anchor (CS ansatz conditional on the open "
-        "Witten-κ sorry) and the (3,4) pair is scan-selected — see "
-        "docs/audits/2026-08-22-mK-mpi-l2-red-team.md",
+        "263.6 ppb target at 5.1× margin. NOT parameter-free: α_em is the "
+        "Form B cubic (one-loop truncation of the Form C conjecture; "
+        "Form C would move the row by −3.5e-5 ppb), and the (3,4) pair and "
+        "the EM addend are scan-selected — see "
+        "docs/audits/2026-12-04-alpha-em-chain-and-meson-leg.md",
     ))
 
     # ── Two-Term Borromean V³ QED Diagnostics (m_mu, Q_beta, m_n, Delta_pn) ──

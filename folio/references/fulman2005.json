@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "fulman2005",
+  "library": {
+    "docId": "arxiv-math-0508291v1",
+    "dir": "library/arxiv-math-0508291v1",
+    "pdf": "library/arxiv-math-0508291v1/0508291v1.pdf",
+    "stage": "candidates",
+    "pages": 52,
+    "sections": 22,
+    "arxiv": "math/0508291v1"
+  },
+  "type": "article",
+  "title": "Stein's Method and Random Character Ratios",
+  "author": [
+    {
+      "family": "Fulman",
+      "given": "Jason"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2005
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/math/0508291",
+  "note": "arXiv:math/0508291 [math.CO]. arXiv preprint (metadata verified via arXiv API). Held at library/arxiv-math-0508291v1/. Rated supporting in the bean qou-jl8h library relevance triage (character ratios)."
+}

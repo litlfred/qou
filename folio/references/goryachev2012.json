@@ -1,0 +1,55 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "goryachev2012",
+  "library": {
+    "docId": "arxiv-1202.4556v2",
+    "dir": "library/arxiv-1202.4556v2",
+    "pdf": "library/arxiv-1202.4556v2/1202.4556v2.pdf",
+    "stage": "candidates",
+    "pages": 4,
+    "sections": 2,
+    "arxiv": "1202.4556v2"
+  },
+  "type": "article-journal",
+  "title": "Extremely low-loss acoustic phonons in a quartz bulk acoustic wave resonator at millikelvin temperature",
+  "author": [
+    {
+      "family": "Goryachev",
+      "given": "Maxim"
+    },
+    {
+      "family": "Creedon",
+      "given": "Daniel L."
+    },
+    {
+      "family": "Ivanov",
+      "given": "Eugene N."
+    },
+    {
+      "family": "Galliou",
+      "given": "Serge"
+    },
+    {
+      "family": "Bourquin",
+      "given": "Roger"
+    },
+    {
+      "family": "Tobar",
+      "given": "Michael E."
+    }
+  ],
+  "container-title": "Applied Physics Letters",
+  "volume": "100",
+  "issue": "24",
+  "page": "243504",
+  "issued": {
+    "date-parts": [
+      [
+        2012
+      ]
+    ]
+  },
+  "DOI": "10.1063/1.4729292",
+  "URL": "https://arxiv.org/abs/1202.4556",
+  "note": "Held at library/arxiv-1202.4556v2/ — arXiv:1202.4556v2 [cond-mat.mes-hall]; millikelvin quartz BAW overtone quality factors exceeding 10^9 (bean qou-oamr)."
+}

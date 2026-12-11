@@ -9,4 +9,5 @@ export default example({
     validation: "leanok",
   },
   uses: ["ex:c-quantum-universe", "def:categorical-instanton"],
+  cites: ["tanaka1975", "webster1978", "dragomir-tomassini2006"],
 });

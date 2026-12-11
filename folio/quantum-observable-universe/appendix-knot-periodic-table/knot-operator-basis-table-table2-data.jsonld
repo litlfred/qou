@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/tbl-knot-operator-basis-table-table2-data",
@@ -13,7 +12,7 @@
   ],
   "label": "tbl:knot-operator-basis-table-table2-data",
   "kind": "table",
-  "title": "Data table 2 from rem:knot-operator-basis-table",
+  "title": "Bilinear action of the electron operator $e^- = \\sigma_0\\sigma_1\\sigma_0$ on basis pairs",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-knot-operator-basis-table"
   ],

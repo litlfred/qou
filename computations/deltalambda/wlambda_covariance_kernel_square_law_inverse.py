@@ -222,7 +222,9 @@ def main() -> int:
                         tolerance=0,
                         source="[σ]Q^{-1} = T3/n! and [e]Q^{-1} = Σf³/n! exactly for n=3..7; "
                                "max-dim ω₃ > 0 exactly at n∈{18,26} for n≤40.")
-        print(f"Witness: {w.save()}")
+        anchor = {"q0Anchor": "independent",
+                  "q0AnchorReason": "exact combinatorics of the covariance kernel; no substrate q0 is read"}
+        print(f"Witness: {w.save(anchor)}")
     except ImportError as e:
         print(f"(witness skipped — witness_base unavailable: {e})")
     return 0 if ok else 1

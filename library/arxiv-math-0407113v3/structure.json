@@ -1,0 +1,430 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-math-0407113v3",
+ "source": {
+  "file": "0407113v3.pdf",
+  "sha256": "2562f97dd14671cd55474f6ab8af4581fe9f3568deda1649994bba5c2bfa51f2",
+  "bytes": 241952,
+  "pages": 25,
+  "text_source": "embedded",
+  "extractor": "pymupdf",
+  "mtime": "2026-11-28T22:15:31Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "math/0407113",
+   "version": "3",
+   "primary_class": null,
+   "stamp_date": "9 Jan 2013"
+  },
+  "doi": null,
+  "title": "arXiv:math/0407113v3 [math.AG] 9 Jan 2013",
+  "authors_raw": "Paul Vojta",
+  "title_lines": [
+   "JETS VIA HASSE-SCHMIDT DERIVATIONS"
+  ],
+  "abstract": "This paper is intended to provide a general reference for jet spaces and jet di\ufb00erentials, valid in maximal generality (at the level of EGA). The approach is rather concrete, using Hasse-Schmidt (divided) higher di\ufb00erentials. Discussion of projectivized jet spaces (as in Green and Gri\ufb03ths [G-G]) is included. This paper contains a few brief notes on how to de\ufb01ne jets using Hasse-Schmidt higher derivations. I wrote them in order to better understand jets, and also to generalize the situation more fully to the situation of arbitrary schemes. This includes allowing singularities, working in arbitrary characteristic (including mixed characteristic), and working in the relative situation of one scheme over another. Throughout this note, all rings (and algebras) are assumed to be commutative. Most of this note consists of straightforward generalizations of the theory of deriva- tions of order 1 , as found in Grothendieck [EGA] or Matsumura [M]. Most of this is known already to the experts, but I am not aware of any general references, other than ([B-L-R], Sect. 9.6, proof of Lemma 2), [L], and ([Bu], Ch. 3, (3.14)). See also Green and Gri\ufb03ths [G-G], in the context of complex manifolds. Section 1 gives the basic de\ufb01nition of higher-order divided derivations and di\ufb00er- entials, leading up to the basic property of jets that they correspond to arcs in the scheme. The fundamental object is the algebra HSm B/A of divided di\ufb00erentials, re- placing L d\u22650 Sd\u2126B/A ; here m \u2208N \u222a{\u221e} . The algebra HSm B/A is a graded algebra in which the higher di\ufb00erentials have varying degrees; therefore there is no obvious candidate for a module to replace \u2126B/A . Section 2 extends the usual \ufb01rst and second fundamental exact sequences to the context of higher di\ufb00erentials (with some changes in the leftmost term in each case). Section 3 shows that higher di\ufb00erentials are preserved under passing to \u00b4etale covers; this then implies that the de\ufb01nitions are preserved under localization (which can also Suppo",
+  "docinfo": {
+   "Title": "arXiv:math/0407113v3  [math.AG]  9 Jan 2013",
+   "Producer": "GPL Ghostscript GIT PRERELEASE 9.05",
+   "Creator": "dvips(k) 5.991 Copyright 2011 Radical Eye Software",
+   "CreationDate": "D:20130110012149-05'00'"
+  },
+  "title_raw": "Jets via Hasse-Schmidt derivations",
+  "title_source": "metadata",
+  "title_verified": true,
+  "title_evidence": {
+   "metadata": "arXiv:math/0407113v3 [math.AG] 9 Jan 2013",
+   "heading": "JETS VIA HASSE-SCHMIDT DERIVATIONS Paul Vojta University of California, Berkeley 8 January 2013 This paper contains a few brief notes on how to de\ufb01ne jets using Hasse-Schmidt higher derivations. I wrote them in order to better understand jets, and also to generalize the situation more fully to the s",
+   "text": "Jets via Hasse-Schmidt derivations",
+   "corroborated_by": [
+    "page"
+   ],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "\u00a71. Basic de\ufb01nitions",
+   "page": 2,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.6,
+   "evidence": [
+    "style"
+   ],
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "\u00a72. Fundamental Exact Sequences",
+   "page": 6,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.6,
+   "evidence": [
+    "style"
+   ],
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "\u00a73. Formally \u00b4Etale Algebras",
+   "page": 7,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.6,
+   "evidence": [
+    "style"
+   ],
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "\u00a74. Jet Schemes",
+   "page": 9,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.6,
+   "evidence": [
+    "style"
+   ],
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "\u00a75. Functorial Properties of HSm",
+   "page": 14,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.6,
+   "evidence": [
+    "style"
+   ],
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "\u00a76. Green-Gri\ufb03ths Projective Jet Spaces",
+   "page": 19,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.6,
+   "evidence": [
+    "style"
+   ],
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "\u00a77. Logarithmic jets",
+   "page": 22,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.6,
+   "evidence": [
+    "style"
+   ],
+   "page_label": null
+  }
+ ],
+ "toc_source": "inferred",
+ "toc_undetermined_reason": null,
+ "figures": [],
+ "pages": [
+  {
+   "physical": 1,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 2,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 3,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 4,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 5,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 6,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 7,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 8,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 9,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 10,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 11,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 12,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 13,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 14,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 15,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 16,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 17,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 18,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 19,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 20,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 21,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 22,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 23,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 24,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 25,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 2,
+   "n_chars": 4435,
+   "n_words": 751,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-000-1-basic-de\ufb01nitions",
+   "number": null,
+   "title": "\u00a71. Basic de\ufb01nitions",
+   "level": 1,
+   "page_start": 2,
+   "page_end": 6,
+   "n_chars": 5733,
+   "n_words": 1260,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-001-2-fundamental-exact-sequences",
+   "number": null,
+   "title": "\u00a72. Fundamental Exact Sequences",
+   "level": 1,
+   "page_start": 6,
+   "page_end": 7,
+   "n_chars": 2782,
+   "n_words": 559,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-002-3-formally-etale-algebras",
+   "number": null,
+   "title": "\u00a73. Formally \u00b4Etale Algebras",
+   "level": 1,
+   "page_start": 7,
+   "page_end": 9,
+   "n_chars": 4048,
+   "n_words": 833,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-003-4-jet-schemes",
+   "number": null,
+   "title": "\u00a74. Jet Schemes",
+   "level": 1,
+   "page_start": 9,
+   "page_end": 14,
+   "n_chars": 8129,
+   "n_words": 1651,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-004-5-functorial-properties-of-hsm",
+   "number": null,
+   "title": "\u00a75. Functorial Properties of HSm",
+   "level": 1,
+   "page_start": 14,
+   "page_end": 19,
+   "n_chars": 7259,
+   "n_words": 1469,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-005-6-green-gri\ufb03ths-projective-jet-spaces",
+   "number": null,
+   "title": "\u00a76. Green-Gri\ufb03ths Projective Jet Spaces",
+   "level": 1,
+   "page_start": 19,
+   "page_end": 22,
+   "n_chars": 5174,
+   "n_words": 1038,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-006-7-logarithmic-jets",
+   "number": null,
+   "title": "\u00a77. Logarithmic jets",
+   "level": 1,
+   "page_start": 22,
+   "page_end": 25,
+   "n_chars": 8973,
+   "n_words": 1596,
+   "label_start": null,
+   "label_end": null
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 7,
+  "toc_inferred_entries": 7,
+  "toc_inferred_mean_confidence": 0.6,
+  "toc_inferred_empty_share": 0.0,
+  "toc_inferred_method": "font",
+  "figure_entries": 0,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 8,
+  "chars_total": 46533,
+  "furniture_lines_stripped": 0
+ }
+}

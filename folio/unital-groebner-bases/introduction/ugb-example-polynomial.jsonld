@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/unital-groebner-bases/blocks/ex-ugb-polynomial-quotient",
@@ -13,11 +12,15 @@
   ],
   "label": "ex:ugb-polynomial-quotient",
   "kind": "example",
-  "title": "Polynomial quotient",
+  "title": "Example 1.1",
   "tags": [
     "groebner-basis",
     "motivating-example"
   ],
   "text": "ugb-example-polynomial.md",
+  "meta": {
+    "paperNumber": "1.1",
+    "paperLocation": "§1, p. 1"
+  },
   "provenance": "authored"
 }

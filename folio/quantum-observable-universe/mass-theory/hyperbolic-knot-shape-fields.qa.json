@@ -1540,9 +1540,29 @@
         "reviewed_at": "2026-09-07T06:59:38.187Z",
         "reviewed_sha": "75c95dad502fc1d330b38d5a378c0a9838ac81a3"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "473e5d9b2bf0",
+          "ts": "e9c819c529e6",
+          "lean": "eecf25b36f99",
+          "lean_statement": "735b11f40be2"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:13:01.188Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "Lean (old ref K61.edge_0 is one edge identity; partial Backing file HyperbolicKnotShapeFields proves all edge equations of 4_1, 5_2, 6_1, 7_2 at every root and both 4_1 cusp equations in product form) does not prove that the tabulated polynomials are irreducible over Q (the minimal-polynomial / field-degree column) nor the discriminants."
+      }
     ]
   },
-  "updated_at": "2026-09-07T06:59:38.187Z",
+  "updated_at": "2026-12-07T19:13:01.188Z",
   "label": "prop:hyperbolic-knot-shape-fields",
   "kind": "proposition",
   "paths": {

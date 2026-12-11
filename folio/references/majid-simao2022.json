@@ -1,0 +1,34 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "majid-simao2022",
+  "library": {
+    "docId": "arxiv-2202.03067v4",
+    "dir": "library/arxiv-2202.03067v4",
+    "pdf": "library/arxiv-2202.03067v4/2202.03067v4.pdf",
+    "stage": "candidates",
+    "pages": 43,
+    "sections": 24,
+    "arxiv": "2202.03067v4"
+  },
+  "type": "article",
+  "title": "Quantum Jet Bundles",
+  "author": [
+    {
+      "family": "Majid",
+      "given": "Shahn"
+    },
+    {
+      "family": "Simão",
+      "given": "Francisco"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2022
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/2202.03067",
+  "note": "arXiv:2202.03067 [math.QA]. arXiv preprint (metadata verified via arXiv API). Held at library/arxiv-2202.03067v4/. Rated supporting in the bean qou-jl8h library relevance triage (noncommutative quantum jet bundles over torsion-free connections (CategoricalPolyJets background))."
+}

@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/rem-boltzmann-constant-motivation",
@@ -13,7 +12,7 @@
   ],
   "label": "rem:boltzmann-constant-motivation",
   "kind": "remark",
-  "title": "Why the Boltzmann constant is set to unity",
+  "title": "Units with the Boltzmann constant equal to one",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-boltzmann-constant",
     "papers/quantum-observable-universe/blocks/def-quantum-temperature"

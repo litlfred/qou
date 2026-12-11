@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "gross-koblitz1979",
+  "type": "article-journal",
+  "title": "Gauss sums and the $p$-adic $\\Gamma$-function",
+  "author": [
+    {
+      "family": "Gross",
+      "given": "Benedict H."
+    },
+    {
+      "family": "Koblitz",
+      "given": "Neal"
+    }
+  ],
+  "container-title": "Annals of Mathematics (2)",
+  "volume": "109",
+  "issue": "3",
+  "page": "569-581",
+  "issued": {
+    "date-parts": [
+      [
+        1979
+      ]
+    ]
+  },
+  "note": "The Gross–Koblitz formula g(ω^{−a}) = −π^a Γ_p(a/(p−1)). Stated as the cited class GrossKoblitz in MathlibExt/MoritaGamma.lean; the quadratic case up to sign is proved there. Record checked via MaRDI portal Publication:1257512 (2026-12-04)."
+}

@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/tbl-q-beta-spectral-bridge-table-data",
@@ -13,7 +12,7 @@
   ],
   "label": "tbl:q-beta-spectral-bridge-table-data",
   "kind": "table",
-  "title": "Data table from conj:q-beta-spectral-bridge",
+  "title": "Numerical comparison of Form A counit and Form B transfer-matrix $\\mathfrak{Q}_\\beta$ evaluations at $q_0$",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-q-beta-spectral-bridge"
   ],

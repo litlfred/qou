@@ -8,17 +8,32 @@ import HeckeTemperleyLieb.MarkovTraceUnique
 Content block
 [`prop:hecke-satisfies-blitvic-hypothesis`](../../../quantum-observable-universe/braids-and-knots/hecke-satisfies-blitvic-hypothesis.md).
 
-**The centred Hecke generators do NOT satisfy Blitvić's pair-partition
-hypothesis.** Blitvić's hypothesis needs every odd centred moment to vanish.
-This file computes the third centred moment of a single generator under any
+**The centred Hecke generators do NOT satisfy the hypotheses of Blitvić's
+two-parameter CLT** (Theorem 2 of arXiv:1205.4003). They violate Condition 2(1),
+which needs `φ(bᵢ bᵢ) = 0`: `centred_sq` gives `tr((σ − z)²) = h z + 1 − z²`,
+which is positive for `q > 0` under convention D. They also violate the scalar
+commutation relation (10): adjacent generators satisfy the braid relation, and
+distant ones commute, so `μ = 1`, which forces `q_B t⁻¹ = 1`, outside Blitvić's
+range `|q_B| < t` (`q_B`, `t` are Blitvić's parameters, not the Hecke `q`). These
+two failures are argued in the content block; this file proves the moment
+identities they rest on.
+
+This file computes the centred moments of a single generator under any
 `K`-linear trace with `tr 1 = 1` and `tr σ = z`:
 
   `tr((σ − z)³) = (h² + 1) z + h − 3 h z² − 3 z + 2 z³`,  `h = q − q⁻¹`,
 
-and shows it is `−357/250 ≠ 0` at `q = 2` under convention D
-(`z = q³/(q² + 1)`). Every Markov trace on the Hecke tower of this repo
-(`QOU.SchurWeyl.HeckeCoset.MarkovTraceFamily`) restricts to such a trace on
-`H₁(q)`, so the conclusion applies to the Jones–Markov trace itself.
+shows it is `−357/250 ≠ 0` at `q = 2` under convention D (`z = q³/(q² + 1)`),
+and, for every `q > 0` in an ordered field, that it equals
+`−(q⁴ + 1)(q⁴ + q² + 1) / (q (q² + 1)³) ≠ 0` (`centred_cube_conventionD`,
+`markovTrace_centred_cube_ne_zero_of_pos`). Every Markov trace on the Hecke
+tower of this repo (`QOU.SchurWeyl.HeckeCoset.MarkovTraceFamily`) restricts to
+such a trace on `H₁(q)`, so the computation applies to the Jones–Markov trace.
+
+**Remark.** The non-zero third moment is not itself an obstruction to a CLT.
+Vanishing odd moments, eq. (12) of Blitvić, is a *conclusion* of Theorem 2
+about the normalised sum, not a hypothesis on the `bᵢ`; it records that a
+single generator's distribution under `tr` is not symmetric.
 
 An earlier version of this file derived odd vanishing from a conditional class
 (a "Wick recursion") and from a Markov axiom `tr(x σₙ) = z tr(x)` stated for
@@ -33,8 +48,8 @@ Sorry-free, no axioms beyond Mathlib's.
 
 ## References
 
-- [blitvic2012] Blitvić, *The (q,t)-Gaussian process*, J. Funct. Anal.
-  DOI:10.1016/j.jfa.2012.08.006.
+-- Ref: [blitvic2012-clt] Blitvić (2014), Two-parameter non-commutative Central Limit Theorem, Ann. Inst. H. Poincaré Probab. Statist. 50(4), 1456-1473 (arXiv:1205.4003v1), Condition 2(1) and commutation relation (10) (hypotheses of Theorem 2); eqs. (12)-(13) are its conclusions
+-- Ref: [wenzl1988] Wenzl (1988), Hecke algebras of type A_n and subfactors, Invent. Math. 92(2), 349-383
 -/
 
 namespace QOU.Observations
@@ -43,7 +58,7 @@ open Polynomial
 
 /-- A Hecke generator `s` with `s² = h•s + 1` and a `K`-linear trace with
 `tr 1 = 1`, `tr s = z`. -/
-structure HeckeGenTrace (K A : Type*) [Field K] [Ring A] [Algebra K A] where
+structure HeckeGenTrace (K A : Type*) [CommRing K] [Ring A] [Algebra K A] where
   s : A
   h : K
   z : K
@@ -54,7 +69,7 @@ structure HeckeGenTrace (K A : Type*) [Field K] [Ring A] [Algebra K A] where
 
 namespace HeckeGenTrace
 
-variable {K A : Type*} [Field K] [Ring A] [Algebra K A] (H : HeckeGenTrace K A)
+variable {K A : Type*} [CommRing K] [Ring A] [Algebra K A] (H : HeckeGenTrace K A)
 
 /-- The centred generator `s − z•1`. -/
 def centred : A := H.s - algebraMap K A H.z
@@ -102,8 +117,7 @@ theorem centred_cube_at_two (A : Type*) [Ring A] [Algebra ℚ A] (H : HeckeGenTr
   rw [H.centred_cube, hh, hz]; norm_num
 
 
-/-- `−357/250 ≠ 0`: the third centred moment at `q = 2` does not vanish, so the
-odd-moment condition of Blitvić's hypothesis fails. -/
+/-- `−357/250 ≠ 0`: the third centred moment at `q = 2` does not vanish. -/
 theorem centred_cube_at_two_ne_zero (A : Type*) [Ring A] [Algebra ℚ A]
     (H : HeckeGenTrace ℚ A) (hh : H.h = 2 - 2⁻¹) (hz : H.z = 2 ^ 3 / (2 ^ 2 + 1)) :
     H.tr (H.centred * H.centred * H.centred) ≠ 0 := by
@@ -134,5 +148,67 @@ theorem markovTrace_centred_cube_ne_zero
       ((ofMarkovTrace (by norm_num) T).centred * (ofMarkovTrace (by norm_num) T).centred
         * (ofMarkovTrace (by norm_num) T).centred) ≠ 0 :=
   centred_cube_at_two_ne_zero _ _ rfl rfl
+
+/-- **Closed form at general `q`, convention D.** With `h = q − q⁻¹` and
+`z = q³/(q² + 1)`, the centred third moment factorises as
+`−(q⁴ + 1)(q⁴ + q² + 1) / (q (q² + 1)³)`. -/
+theorem centred_cube_conventionD {K A : Type*} [Field K] [Ring A] [Algebra K A]
+    (H : HeckeGenTrace K A) {q : K} (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
+    (hh : H.h = q - q⁻¹) (hz : H.z = q ^ 3 / (q ^ 2 + 1)) :
+    H.tr (H.centred * H.centred * H.centred)
+      = -((q ^ 4 + 1) * (q ^ 4 + q ^ 2 + 1)) / (q * (q ^ 2 + 1) ^ 3) := by
+  rw [H.centred_cube, hh, hz]
+  field_simp
+  ring
+
+/-- For every `q > 0` in an ordered field, the centred third moment under
+convention D is non-zero. -/
+theorem centred_cube_conventionD_ne_zero {K A : Type*} [Field K] [LinearOrder K]
+    [IsStrictOrderedRing K] [Ring A] [Algebra K A] (H : HeckeGenTrace K A) {q : K}
+    (hq : 0 < q) (hh : H.h = q - q⁻¹) (hz : H.z = q ^ 3 / (q ^ 2 + 1)) :
+    H.tr (H.centred * H.centred * H.centred) ≠ 0 := by
+  have hq2 : (0 : K) < q ^ 2 + 1 := by positivity
+  rw [centred_cube_conventionD H hq.ne' hq2.ne' hh hz]
+  have hnum : (0 : K) < (q ^ 4 + 1) * (q ^ 4 + q ^ 2 + 1) := by positivity
+  have hden : (0 : K) < q * (q ^ 2 + 1) ^ 3 := by positivity
+  exact div_ne_zero (neg_ne_zero.mpr hnum.ne') hden.ne'
+
+open QOU.SchurWeyl in
+/-- **The Jones–Markov trace has a nonzero third centred moment at every
+`q > 0`** (convention D, any ordered field). Generalises
+`markovTrace_centred_cube_ne_zero`, which is the case `q = 2` over `ℚ`. -/
+theorem markovTrace_centred_cube_ne_zero_of_pos {K : Type*} [Field K] [LinearOrder K]
+    [IsStrictOrderedRing K] {q : K} (hq : 0 < q)
+    (T : HeckeCoset.MarkovTraceFamily K q q⁻¹ (q ^ 3 / (q ^ 2 + 1))) :
+    (ofMarkovTrace hq.ne' T).tr
+      ((ofMarkovTrace hq.ne' T).centred * (ofMarkovTrace hq.ne' T).centred
+        * (ofMarkovTrace hq.ne' T).centred) ≠ 0 :=
+  centred_cube_conventionD_ne_zero _ hq rfl rfl
+
+/-- **Variance under convention D, over any commutative ring.** With the Markov
+parameter given by `z·(q² + 1) = q³` and the inverse parameter `qi` by `q·qi = 1`,
+`(q² + 1)² · tr(σ̃²) = q⁴ + q² + 1`. No division is used. -/
+theorem centred_sq_conventionD {K A : Type*} [CommRing K] [Ring A] [Algebra K A]
+    (H : HeckeGenTrace K A) {q qi : K} (hqi : q * qi = 1)
+    (hh : H.h = q - qi) (hz : H.z * (q ^ 2 + 1) = q ^ 3) :
+    (q ^ 2 + 1) ^ 2 * H.tr (H.centred * H.centred) = q ^ 4 + q ^ 2 + 1 := by
+  rw [H.centred_sq, hh]
+  linear_combination
+    (-(H.z * (q ^ 2 + 1) + q ^ 3) + (q ^ 2 + 1) * (q - qi)) * hz - (q ^ 2 + 1) * q ^ 2 * hqi
+
+/-- **Condition 2(1) of Blitvić's Theorem 2 fails**: in any ordered commutative ring,
+a Hecke generator trace with the Jones–Markov parameter of convention D gives the
+centred generator positive variance, `tr(σ̃ σ̃) > 0`, so `φ(b_i b_i) = 0` cannot hold.
+This applies in particular to `ofMarkovTrace` of any Markov trace family. -/
+theorem centred_sq_pos_conventionD {K A : Type*} [CommRing K] [LinearOrder K]
+    [IsStrictOrderedRing K] [Ring A] [Algebra K A]
+    (H : HeckeGenTrace K A) {q qi : K} (hqi : q * qi = 1)
+    (hh : H.h = q - qi) (hz : H.z * (q ^ 2 + 1) = q ^ 3) :
+    0 < H.tr (H.centred * H.centred) := by
+  have key := centred_sq_conventionD H hqi hh hz
+  have hrhs : (0 : K) < q ^ 4 + q ^ 2 + 1 := by positivity
+  have hd : (0 : K) < (q ^ 2 + 1) ^ 2 := by positivity
+  rw [← key] at hrhs
+  exact pos_of_mul_pos_right hrhs hd.le
 
 end QOU.Observations

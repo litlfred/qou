@@ -16,6 +16,9 @@ export default conjecture({
   lean: { ref: "qou:QOU.ParticleInteractions.CrossingGradedMassExpansion",
     validation: "not_checked",
   },
-  uses: [],
+  uses: [
+    "def:crossing-energy",
+    "prop:descartes-elliptic-curve",
+  ],
   cites: ["thurston1978"],
 });

@@ -11,7 +11,7 @@ cumulant, in **opposite directions**:
   (`QOU.MassTheory.MayerThreeBodySign.b3_neg_of_le`, and the same sign in
   `QOU.MassTheory.Mu3SlotExclusion.thirdDiff_multiplicative`);
 * the bond-functional additive assembly gives `b₃ = 0` **exactly**
-  (`QOU.Mass.PairwiseCumulantVanishing.b3_eq_zero_ofBondFunctional`, and the
+  (`PairwiseCumulantVanishing.b3_eq_zero_ofBondFunctional`, and the
   4-body analogue `QOU.MassTheory.BodyOrderCumulant.fourthDiff_pairwise`);
 * AME2020 requires `b₃ = +1.4262225 > 0`
   (`QOU.MassTheory.AmeBindingNotPairwise.ame_b3_eq`).
@@ -141,7 +141,7 @@ theorem not_concaveOn_of_b3Agg_pos {Φ : ℝ → ℝ} (h0 : Φ 0 = 0) {g : ℝ}
 
 /-- **The additive assembly is the boundary case.** An affine-through-the-origin
 aggregator — the bond-functional sum — saturates both bounds at `b₃ = 0`. This
-reaches the value of `QOU.Mass.PairwiseCumulantVanishing.b3_eq_zero_ofBondFunctional`
+reaches the value of `PairwiseCumulantVanishing.b3_eq_zero_ofBondFunctional`
 by a different route; it is a numerical agreement, not a reduction of it. -/
 theorem b3Agg_linear_eq_zero (a g : ℝ) : b3Agg (fun x => a * x) g = 0 := by
   unfold b3Agg; ring

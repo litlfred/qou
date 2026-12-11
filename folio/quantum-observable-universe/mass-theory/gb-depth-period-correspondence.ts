@@ -5,12 +5,13 @@ export default conjecture({
   title:
     "GS-depth $\\leftrightarrow$ Goncharov period-depth correspondence",
   lean: {
-    ref: "qou:QOU.Core.AlgebraicSubstrate.GBDepthPeriodCorrespondence",
+    ref: "qou:QOU.AlgebraicSubstrate.GBDepthPeriodCorrespondence.GBDepthPeriodCorrespondence",
     validation: "not_checked",
   },
   uses: [
     "prop:q-dilogarithm-exists",
-    "prop:categorical-laplace-unique",
+    "conj:categorical-laplace-unique",
+    "conj:categorical-laplace-monoidal",
     "def:q-resolvent",
     "lem:surreal-squeeze",
     "rem:figure-8-archimedean-illustration",
@@ -23,6 +24,9 @@ export default conjecture({
     "bloch2000",
     "suslin1991",
     "neumann-zagier1985",
+    "gangl2016-weight4",
+    "lewin1981",
+    "goncharov1995",
   ],
   tags: [
     "tier:keystone",

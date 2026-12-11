@@ -1,0 +1,43 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "tseng-lai-yu2023",
+  "library": {
+    "docId": "arxiv-2203.06568v4",
+    "dir": "library/arxiv-2203.06568v4",
+    "pdf": "library/arxiv-2203.06568v4/2203.06568v4.pdf",
+    "stage": "candidates",
+    "pages": 15,
+    "sections": 14,
+    "arxiv": "2203.06568v4"
+  },
+  "type": "article-journal",
+  "title": "Semidefinite programming bounds for binary codes from a split Terwilliger algebra",
+  "author": [
+    {
+      "family": "Tseng",
+      "given": "Pin-Chieh"
+    },
+    {
+      "family": "Lai",
+      "given": "Ching-Yi"
+    },
+    {
+      "family": "Yu",
+      "given": "Wei-Hsuan"
+    }
+  ],
+  "container-title": "Designs, Codes and Cryptography",
+  "volume": "91",
+  "issue": "10",
+  "page": "3241-3262",
+  "issued": {
+    "date-parts": [
+      [
+        2023
+      ]
+    ]
+  },
+  "DOI": "10.1007/s10623-023-01250-4",
+  "URL": "https://doi.org/10.1007/s10623-023-01250-4",
+  "note": "arXiv:2203.06568 [cs.IT]. Crossref-verified DOI 10.1007/s10623-023-01250-4. Held at library/arxiv-2203.06568v4/. Rated supporting in the bean qou-jl8h library relevance triage (SDP bounds from a split Terwilliger algebra (SDP-with-algebra technique))."
+}

@@ -1,6 +1,14 @@
 {
   "$schema": "folio-reference/v1",
   "id": "deloera-hemmecke-koeppe2013",
+  "library": {
+    "docId": "19781611972443fm",
+    "dir": "library/19781611972443fm",
+    "pdf": "library/19781611972443fm/1.9781611972443.fm.pdf",
+    "stage": "candidates",
+    "pages": 16,
+    "sections": 16
+  },
   "type": "book",
   "title": "Algebraic and Geometric Ideas in the Theory of Discrete Optimization",
   "author": [
@@ -27,5 +35,6 @@
     ]
   },
   "DOI": "10.1137/1.9781611972443",
-  "URL": "https://doi.org/10.1137/1.9781611972443"
+  "URL": "https://doi.org/10.1137/1.9781611972443",
+  "note": "Held at library/19781611972443fm/."
 }

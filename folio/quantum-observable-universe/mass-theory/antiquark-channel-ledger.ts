@@ -39,5 +39,14 @@ export default remark({
         "is the confinement SDP's optimal dual objective (the nu_SDP of the " +
         "mass invariant), not the net.",
     },
+    {
+      kind: "note",
+      date: "2026-12-01",
+      body:
+        "Meson word rewrite (owner ruling \"Rewrite all\", 2026-12-01): the meson is now the Hopf class " +
+        "sigma_0^{±2} (#10764). The earlier note's net(M_+) ≈ 1.515 was for the former word " +
+        "(sigma_0 sigma_1)^2 sigma_1 sigma_0; the Hopf pion has net(pi+) = 1 + h ≈ 1.209. " +
+        "The conclusion (the net is not the minimised functional) is unchanged.",
+    },
   ],
 });

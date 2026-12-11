@@ -1,0 +1,42 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "aniceto-basar-schiappa2019",
+  "library": {
+    "docId": "arxiv-1802.10441v2",
+    "dir": "library/arxiv-1802.10441v2",
+    "pdf": "library/arxiv-1802.10441v2/1802.10441v2.pdf",
+    "stage": "candidates",
+    "pages": 192,
+    "sections": 29,
+    "arxiv": "1802.10441v2"
+  },
+  "type": "article-journal",
+  "title": "A primer on resurgent transseries and their asymptotics",
+  "author": [
+    {
+      "family": "Aniceto",
+      "given": "Inês"
+    },
+    {
+      "family": "Başar",
+      "given": "Gökçe"
+    },
+    {
+      "family": "Schiappa",
+      "given": "Ricardo"
+    }
+  ],
+  "container-title": "Physics Reports",
+  "volume": "809",
+  "page": "1-135",
+  "issued": {
+    "date-parts": [
+      [
+        2019
+      ]
+    ]
+  },
+  "DOI": "10.1016/j.physrep.2019.02.003",
+  "URL": "https://arxiv.org/abs/1802.10441",
+  "note": "PDF library/arxiv-1802.10441v2/ — arXiv:1802.10441v2. Comprehensive survey of resurgent transseries, Borel-Padé resummation, alien calculus, and Stokes constants (bean qou-oatr)."
+}

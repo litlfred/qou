@@ -944,6 +944,36 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "[sidecar review 2026-11-15, issue #8030] The statement equates a class κ(T_{2,p}) ∈ H²(𝒮,ℬ) with the integer 1 (a type mismatch). The prf derives a d_q² coefficient q⁻¹(1−q⁻¹)·5 and then identifies κ with the coefficient 1 without a map: a non-sequitur. \"≠ 0 for q ≠ 1\" cannot depend on q when the coefficient is the constant 1. The claim is made for every T_{2,p}, including p ≤ 9, where genus-ideal-characterisation says the knot does fit at g = 4. Gerbe-lifting degree is again H² (lifting-and-descent question)."
+      },
+      {
+        "field_hash": {
+          "md": "e2e7d5401f61",
+          "ts": "204a9a9d9d6f"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:24:57.000Z",
+        "reviewed_sha": "109d43ab2e14c64dfb15baa2d3790f1daf22e66b",
+        "notes": "Rewritten: kappa is compared with a number through its genus coordinate (leading coefficient of its genus polynomial), resolving the type mismatch; q != 1 is shown to enter only through the raw d_q^2 value, not the coefficient 1; p >= 11 is explicit. The link kappa coordinate = kappa_raw rests on the assumed non-abelian Stokes expansion and the normalisation kappa_raw = 1, the two class fields in Lean, so the lemma is conditional: warn."
+      },
+      {
+        "field_hash": {
+          "md": "9044b7f64b3c",
+          "ts": "204a9a9d9d6f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:54:30.000Z",
+        "reviewed_sha": "0721922645420654ac2aaa4df21af3a5acccd205",
+        "notes": "The statement now defines the genus coordinate, assumes the non-abelian Stokes expansion and separates the non-vanishing for q != 1 (item 1) from the normalised value 1 (item 2); the proof derives each item from that hypothesis."
       }
     ],
     "da-lean-narrative-divergence": [

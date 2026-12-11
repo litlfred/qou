@@ -1,0 +1,35 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kuchment2016",
+  "library": {
+    "docId": "arxiv-1510.00971v4",
+    "dir": "library/arxiv-1510.00971v4",
+    "pdf": "library/arxiv-1510.00971v4/1510.00971v4.pdf",
+    "stage": "candidates",
+    "pages": 91,
+    "sections": 49,
+    "arxiv": "1510.00971v4"
+  },
+  "type": "article-journal",
+  "title": "An overview of periodic elliptic operators",
+  "author": [
+    {
+      "family": "Kuchment",
+      "given": "Peter"
+    }
+  ],
+  "container-title": "Bulletin of the American Mathematical Society",
+  "volume": "53",
+  "issue": "3",
+  "page": "343-414",
+  "issued": {
+    "date-parts": [
+      [
+        2016
+      ]
+    ]
+  },
+  "DOI": "10.1090/bull/1528",
+  "URL": "https://arxiv.org/abs/1510.00971",
+  "note": "Bull. Amer. Math. Soc. 53 (2016), no. 3, 343-414; arXiv:1510.00971v4 held at library/arxiv-1510.00971v4/1510.00971v4.pdf (Floquet-Bloch theory and crystal band structure; bean qou-oars). Verified via Crossref and arXiv API (2026-11-28)."
+}

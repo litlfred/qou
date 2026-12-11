@@ -1,30 +1,14 @@
-*(One-line ring identity.)*
+**Proof.** The three items turn on one contrast. The symmetric quantum integers and $h^2$ are bar-even (the bar involution sends $h$ to $-h$), so any expression built from them is bar-even. The aether variable uses $\hbar_q = 1 - q^{-1}$ instead, which is not symmetric: the bar involution multiplies it by $-q$, and that factor survives in every power.
 
-The N=2 instance is the prototype. With $u = b \cdot \hbar_q^2$:
+*Item 1.* The symmetric quantum integer $[2]_q = q + q^{-1}$ and $h^2 = (q - q^{-1})^2$ are invariant under $q \mapsto q^{-1}$, hence so is $H(q)$.
+
+*Item 2.* The symmetric quantum integers satisfy $[n]_{q^{-1}} = [n]_q$, so $b^2(q^{-1}) = b^2(q)$. For the other factor, $\hbar_{q^{-1}} = 1 - q = -q\,\hbar_q$, so $\hbar_{q^{-1}}^4 = q^4 \hbar_q^4$. Therefore
 
 $$
-1 \;-\; u^2
-\;=\; 1 - (b \cdot \hbar_q^2)^2
-\;=\; 1 - b^2 \cdot \hbar_q^4.
+  \bigl(1 - b^2\hbar^4\bigr)(q^{-1}) - \bigl(1 - b^2\hbar^4\bigr)(q)
+  \;=\; -\,b^2 \hbar_q^4\,(q^4 - 1),
 $$
 
-This is a polynomial identity in any commutative ring containing $b$ and
-$\hbar_q$. Both factors are bar-even at the Taylor level: $b^2(q)$ is a
-manifest q-rational that satisfies $b^2(q^{-1}) = b^2(q)$ exactly
-(verified in the canonical formalism
-chain), and $\hbar_q^4$ is even in $t$ to leading order
-($\hbar_q = t - t^2 + O(t^3)$, so $\hbar_q^2 = t^2 - 2t^3 + O(t^4)$ and
-$\hbar_q^4 = t^4 + O(t^5)$ — the odd-in-$t$ content sits at orders $t^5$
-and higher, which the bar-even ladder absorbs trivially).
+and $b^2 \neq 0$, $\hbar_q \neq 0$ for $q \neq 1$ with $[3]_q \neq 0$.
 
-## Contrast: α_EM template vs $\mathfrak{Q}_\beta$ trace-difference
-
-| programme | kernel | bar-even? | scalar $c_k$ extraction |
-|---|---|---|---|
-| $\alpha_{\text{EM}}$ | $H(q) = [2]_q \cdot (1 - h^2 \alpha)$ | **yes** — $[2]_q = q + q^{-1}$ and $h^2 = (q - q^{-1})^2$ are manifest q-symmetric | **clean** |
-| $\mathfrak{Q}_\beta$ | trace-difference $T_\beta$ on the operator level | **no** — archimedean trace mixes odd-in-$t$ content (closed operator-level framing) | **singular at $u = 0$** |
-
-The bar-even discriminant explains the asymmetry structurally: $\alpha_{\text{EM}}$
-admits a scalar Habiro element because its kernel is bar-even; $\mathfrak{Q}_\beta$ does
-not, so its $c_k \ge 3$ requires the **operator-level grading**, which
-remains open. $\blacksquare$
+*Item 3.* With $q = 1 + t$, $\hbar_q = t/(1+t) = t - t^2 + O(t^3)$, so $\hbar_q^4 = t^4 - 4t^5 + O(t^6)$; the coefficient $b^2$ also depends on $t$, requiring its first two Taylor coefficients. At $q = 1$, $b^2(1) = [3]_1/[2]_1^2 = 3/4$. Since $b^2$ is bar-even, $f(q) = b^2(q)$ satisfies $f(q^{-1}) = f(q)$, and differentiating at $q = 1$ gives $f'(1) = -f'(1)$, so $b^2 = 3/4 + O(t^2)$. The $t^5$ coefficient of $b^2\hbar_q^4$ is therefore $\tfrac34 \cdot (-4) = -3 \neq 0$, and the factor $1 - b^2\hbar_q^4$ has an odd-degree term. $\blacksquare$

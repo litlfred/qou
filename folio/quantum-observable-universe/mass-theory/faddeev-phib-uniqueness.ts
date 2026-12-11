@@ -5,9 +5,10 @@ export default proposition({
   title:
     "Uniqueness of the modular-double $\\Phi_b$: strip growth pins the quantum dilogarithm up to scale",
   lean: {
-    ref: "qou:QOU.Nuclear.PhiBProdUniquenessMeromorphic.phiBProd_uniqueUpToScalar_of_meromorphic",
+    ref: "qou:QOU.Transcendental.Nuclear.PhiBProdUniquenessMeromorphic.phiBProd_uniqueUpToScalar_of_meromorphic",
   },
   uses: [],
+  proofs: ["prf:faddeev-phib-uniqueness"],
   cites: [
     "faddeev1995",
     "faddeev1994",
@@ -28,7 +29,7 @@ export default proposition({
       body:
         "**§7c base-ring note (archimedean specialisation).** " +
         "The Lean module " +
-        "`lean/QOU/QBeta/PhiBProdUniquenessMeromorphic.lean` uses " +
+        "`lean/QOU/Transcendental/Nuclear/PhiBProdUniquenessMeromorphic.lean` uses " +
         "`Real.pi`, `Complex.*`. These are real-analytic constructs with " +
         "no generic-`CommRing` counterpart, so the `ℝ` specialisation is " +
         "forced by the statement itself rather than chosen. The block " +

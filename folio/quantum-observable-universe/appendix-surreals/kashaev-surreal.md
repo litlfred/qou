@@ -129,10 +129,10 @@ just relocate the difficulty rather than dissolve it.
 ## Discussion
 
 **Open in general; a theorem for the figure-eight knot** — the
-conjecture is a reformulation, not a proof. Its value is in
+conjecture is a reformulation \cite[Theorem~4.9, Conjecture~5.1]{murakami-murakami2001}, not a proof. Its value is in
 *separating* the algebraic content (which is computable) from the
 geometric content (which is the actual Kashaev). For $K = 4_1$ the
-classical limit statement is a theorem \cite{murakami-murakami2001}, so
+classical limit statement is a proved theorem \cite{andersen-hansen2006, murakami2008-acta-vietnam}, so
 the surreal form holds with $=$ in place of $\stackrel{?}{=}$ for
 $4_1$ — see the next section.
 
@@ -140,8 +140,8 @@ $4_1$ — see the next section.
 
 For the figure-eight knot the two question marks collapse:
 
-1. **Leading order ($=$, not $\stackrel{?}{=}$).** The classical
-   Kashaev limit for $4_1$ is proved \cite{murakami-murakami2001}.
+1. **Leading order ($=$, not $\stackrel{?}{=}$).** Under the colored-Jones identification $\langle 4_1\rangle_N = J_{4_1}(e^{2\pi i/N})$ \cite[Theorem~4.9]{murakami-murakami2001}, the classical
+   Kashaev limit for $4_1$ is proved \cite{andersen-hansen2006, murakami2008-acta-vietnam}.
    Combined with the formulation equivalence (proof-strategy items
    1--3 below, provable by transfer), the surreal statement is a
    theorem for $4_1$:
@@ -178,11 +178,13 @@ The upgrade is deliberately scoped: it discharges the $4_1$
 *instance* of the surreal Kashaev statement and equips it with an
 exact (rather than asymptotic) analytic backbone. The general-knot
 statement remains open, exactly as for the classical volume
-conjecture. The QOU relevance is concentrated at $4_1$ because the
-muon anchor is $\mathfrak{m}_\mu = \mathfrak{m}_e \cdot
-\mathrm{Vol}(4_1)/\hbar_q^2$: the volume entering the mass formula is
-backed, at $4_1$, by a proved equality rather than a conjectural
-limit.
+conjecture. The QOU relevance is concentrated at $4_1$ because it is
+the first hyperbolic closure, so any appearance of a hyperbolic volume
+in the paper's formulas is backed, at $4_1$, by a proved equality
+rather than a conjectural limit. The aether parameter $q_0$ is pinned
+by the proton anchor (CAL-2); the earlier muon anchor
+$\mathfrak{m}_\mu = \mathfrak{m}_e \cdot \mathrm{Vol}(4_1)/\hbar_q^2$
+is superseded and is not used here.
 
 ## What $\mathrm{st}$ discards: the $\omega$-grade of the remainder
 
@@ -335,9 +337,8 @@ geometry.
 
 **Verification on known cases (provable now)**:
 
-4. The figure-eight knot $4_1$ (Murakami–Murakami 2001
- \cite{murakami-murakami2001}) and the trefoil $3_1$ have the volume
- conjecture proved. Compute $J_K(\zeta_\omega, \omega)$
+4. The figure-eight knot $4_1$ \cite{andersen-hansen2006, murakami2008-acta-vietnam} and the trefoil $3_1$ \cite{murakami2004a, murakami2008-acta-vietnam} have the volume
+ conjecture \cite[Conjecture~5.1]{murakami-murakami2001} proved. Compute $J_K(\zeta_\omega, \omega)$
  directly, take $\mathrm{st}$, and verify equality with the
  known volume.
 

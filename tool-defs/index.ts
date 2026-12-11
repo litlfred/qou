@@ -26,9 +26,9 @@
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { defineTool, type ToolDefinition } from "../cat-harness-tools/schemas/tools/tool.js";
-import { toolsFromFolders } from "../cat-harness-tools/schemas/tools/tool-folders.js";
-import { toolTypeIri } from "../cat-harness-tools/schemas/tools/tool-types.js";
+import { defineTool, type ToolDefinition } from "@litlfred/cat-harness-tools/schemas/tools/tool.js";
+import { toolsFromFolders } from "@litlfred/cat-harness-tools/schemas/tools/tool-folders.js";
+import { toolTypeIri } from "@litlfred/cat-harness-tools/schemas/tools/tool-types.js";
 
 interface Producer {
   script: string;
@@ -83,7 +83,7 @@ export function leanRegenCheckTool(baseUrl?: string): ToolDefinition {
     description:
       "Regenerate the machine-written Lean in memory with `scripts/gen-gluing-lean.py` (every knot block of " +
       "`QOU/Knot/GeneratedGluing.lean`) and `scripts/gen-hecke-corner-column.py 3` (`BokutShiaoCornerDepth3` in " +
-      "`UGB/GrobnerShirshov/HeckeCompletion.lean`), and diff each against the committed text. Exit 0 identical, " +
+      "`QOU/GrobnerShirshov/HeckeCompletion.lean`), and diff each against the committed text. Exit 0 identical, " +
       "1 drift (with a unified diff), 2 unknown when a generator cannot run — never reported as a pass. Writes nothing.",
     install: { none: true },
     invoke: { shell: "python3 scripts/check-generated-lean.py" },

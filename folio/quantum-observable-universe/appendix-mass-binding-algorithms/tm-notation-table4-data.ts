@@ -1,7 +1,7 @@
 import { table } from "../../schema/builders";
 export default table({
   label: "tbl:tm-notation-table4-data",
-  title: "Data table 4 from tm-notation",
+  title: "Quark compositions of the proton and neutron and partner-crossing channels",
   uses: ["tm-notation"],
   tags: ["extracted-table"],
 });

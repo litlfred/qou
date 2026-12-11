@@ -5,10 +5,10 @@ import QOU.LiftingDescent.JetProlongation
 
 **Canonical declaration** for content block
 [`lem:topological-mass-eigenspace-decomp`](../../../mass-endomorphism/topological-mass-eigenspace-decomp.md):
-*Eigenspace decomposition of the mass integrand (descent involution)*.
+*Eigenspace decomposition of the mass integrand (descent projection)*.
 
 The manuscript lemma says: the mass-identity integrand
-`α = (∇_A q, L ∧ F⁺)` splits under the descent involution `τ̂ₙ` into a
+`α = (∇_A q, L ∧ F⁺)` splits under the descent projection `τ̂ₙ` into a
 descended and a transient part, those two parts are Killing-orthogonal,
 and the multiplicative-integral norm is additive over Killing-orthogonal
 sums — whence `‖MI(α)‖ = ‖MI(α_desc)‖ + ‖MI(α_trans)‖`.
@@ -74,7 +74,7 @@ open QOU.LiftingDescent.JetChain in
 /-- **Lemma** (manuscript `lem:topological-mass-eigenspace-decomp`).
 
 Let `α` be the integrand of the mass identity for a vortex `ϱ` and let
-`τ̂ₙ` be the descent involution. Killing-form orthogonality of
+`τ̂ₙ` be the descent projection. Killing-form orthogonality of
 `𝒜_{n+1}^desc ⊕ 𝒜_{n+1}^trans` together with multiplicative-integral
 additivity over orthogonal direct sums gives
 

@@ -1,4 +1,3 @@
-<!-- Index substitution; the alpha_EM identification itself is prop:em-coupling-projection. -->
 
 *The torus-knot shift exponents of [the shift proposition](#prop:alpha-shift-torus-knot) take the values*
 

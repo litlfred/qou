@@ -15,3 +15,10 @@ with $\omega$-adic orders $\ordw(\delta^2\varepsilon^{-1}) = 1 > -3 = \ordw(\var
 - The [Yang--Mills row](#rem:yang-mills-surreal-bound) relabels the rational inequality $\tfrac{1}{2}(q - q^{-1})(q - 1)^2 > 0$ as $\ordw(\Delta_q) = -3$, whose standard part vanishes and which does not construct a Wightman theory on $\mathbb{R}^4$ ([dictionary conjecture](#conj:yang-mills-mass-gap)).
 
 **Why the Navier--Stokes row is a different argument altogether.** Four rows above posit that a hypothetical standard-real drift $\delta > 0$ would cost $\delta^2\varepsilon^{-1} > \varepsilon^3$, concluding heuristically that $\delta = 0$. The Navier--Stokes row (whose $q$-deformed PDE model lives in the fluid-dynamics chapter of the main monograph) carries no drift variable $\delta$ at all: it compares a fixed enstrophy-ceiling scaling $\varepsilon^{-4/3}$ against $\varepsilon^3$ ($\ordw = 4/3 > -3$) to suggest an unabsorbed cascade in the $q \to 1$ limit rather than vanishing of a parameter. Nothing links the truth value of any one row of [Table 1](#tbl:millennium-unification-table1-data) to any other.
+
+**Physical reversion analogues (moved from the main monograph's observation block on Navier--Stokes blow-up evidence).** The aether-reversion mechanism underlies every physical manifestation of the millennium squeeze:
+- **RH reversion:** A hypothetical drifted zero requires a spectral jump similar to a localised aether reversion. No drifted zero is observed empirically.
+- **Collatz reversion:** The non-existence of rogue cycles is the arithmetic version of the energy-budget bound.
+- **P vs NP reversion:** The loss of $q$-aether efficiency under classical compression is the complexity-theoretic analogue.
+
+In each case, the physical impossibility of the classical pathology is the non-existence of an aether channel capable of carrying the transfinite surplus.

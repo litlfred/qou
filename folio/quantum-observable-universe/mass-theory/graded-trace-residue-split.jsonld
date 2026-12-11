@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/prop-graded-trace-residue-split",
@@ -17,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-schur-weyl-mass-decomposition"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-graded-trace-residue-split"
+  ],
   "tags": [
     "filtration",
     "graded-trace",
@@ -26,7 +28,7 @@
     "mass",
     "spectral-sequence"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.graded_trace_residue_split_of_section",
+  "leanRef": "qou:QOU.BraidKnot.graded_trace_residue_split_of_section",
   "text": "graded-trace-residue-split.md",
   "provenance": "authored"
 }

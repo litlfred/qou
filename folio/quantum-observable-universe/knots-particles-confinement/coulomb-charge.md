@@ -1,8 +1,10 @@
-Let $\mathfrak{H}$ be a knot composite with braid word $\beta$. Let $n_+(\beta)$ and $n_-(\beta)$ denote the number of positive and negative crossings in $\beta$. One defines the **:defterm[Coulomb charge]{#coulomb-charge}** of $\mathfrak{H}$ as the halved writhe:
+Let $\beta$ be a braid word, and let $n_+(\beta)$ and $n_-(\beta)$ denote the number of positive and negative crossings in $\beta$. One defines the **:defterm[Coulomb charge]{#coulomb-charge}** of $\beta$ as the half-writhe:
 
 $$
-  Q(\mathfrak{H}) =  \tfrac{1}{2}\bigl(n_+(\beta) - n_-(\beta)\bigr).
+  Q(\beta) =  \tfrac{1}{2}\bigl(n_+(\beta) - n_-(\beta)\bigr).
 $$
+
+For a knot composite $\mathfrak{H}$ with braid word $\beta$, write $Q(\mathfrak{H}) = Q(\beta)$.
 
 The crossing energy of [the crossing-energy definition](#def:crossing-energy), $\mathfrak{E}_{\mathrm{cross}} = n_+ q - n_- q^{-1}$, splits as
 
@@ -20,13 +22,9 @@ The multiplicities are not interchangeable. The symmetric $\cosh$ weight carries
 - No composite carries a negative antisymmetric coefficient, so this decomposition supplies no attractive Coulomb channel and no negative charge.
 - The vanishing locus $n_+ = n_-$ annihilates the *symmetric* term, not the antisymmetric one; the antisymmetric-to-symmetric ratio diverges there rather than vanishing.
 
-The identification of $Q$ with an electromagnetic charge is therefore not established by this decomposition. The name is retained for continuity with the blocks that cite this label. The rest of this block records what is known beyond the decomposition: the halved writhe is not the electric charge, no braid element or invariant pair coupling produces a Coulomb pair term, and what such a term requires.
+The identification of $Q$ with an electromagnetic charge is therefore not established by this decomposition. The name is retained for continuity of terminology. What follows establishes three structural facts beyond the decomposition: a hypercharge cannot be read off the writhe alongside $Q$, no braid element or invariant pair coupling produces a Coulomb pair term, and what such a term requires.
 
-**The halved writhe is not the electric charge.**
-
-- *Quarks.* The :refterm[up quark]{#up-quark} is a single positive crossing $\sigma_i$ and the :refterm[down quark]{#down-quark} a single negative crossing $\sigma_i^{-1}$, so their writhes are $+1$ and $-1$ while their charges are $+\tfrac{2}{3}$ and $-\tfrac{1}{3}$. No linear map $Q = c\,w$ fits both. Under charge conjugation, which negates the charge and mirrors the braid, the mirror of the up crossing is the down crossing; the anti-up and the down then share the writhe $-1$ but carry $-\tfrac{2}{3}$ and $-\tfrac{1}{3}$, so the charge is not a function of the writhe at all.
-- *Nucleons.* The :refterm[proton]{#categorical-proton} and the :refterm[neutron]{#categorical-neutron} carry the same nucleon word $V^3 = (\sigma_i\sigma_{i+1}^{-1})^3$, which has writhe $0$; they differ only in which strands are up and down. Their charges are $1$ and $0$, so the charge is not a function of the writhe of the nucleon word, and $Q = w/2$ gives the proton charge $0$.
-- *Hypercharge.* If the charge $Q$ and the isospin $I_3$ are both functions of the writhe, then so is $Y = 2(Q - I_3)$. Reading $Q = w/2$ while also reading $I_3$ as a writhe coordinate therefore leaves no hypercharge independent of the writhe: at least one of the two readings has to be given up.
+**No hypercharge from the writhe.** If the charge $Q$ and the isospin $I_3$ are both functions of the writhe, then so is $Y = 2(Q - I_3)$. Reading $Q = w/2$ while also reading $I_3$ as a writhe coordinate therefore leaves no hypercharge independent of the writhe: at least one of the two readings has to be given up.
 
 **No braid element or invariant pair coupling gives a Coulomb pair term.** Place two nucleon blocks on six strands, each carrying the core $V^3 = (\sigma_i\sigma_{i+1}^{-1})^3$ on its three strands, and let $\Pi_a$ project a block onto the sector with $a$ up strands. For an insertion $X$ set
 

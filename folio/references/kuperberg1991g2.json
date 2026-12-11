@@ -1,8 +1,17 @@
 {
   "$schema": "folio-reference/v1",
   "id": "kuperberg1991g2",
+  "library": {
+    "docId": "arxiv-math-9201302v1",
+    "dir": "library/arxiv-math-9201302v1",
+    "pdf": "library/arxiv-math-9201302v1/9201302v1.pdf",
+    "stage": "candidates",
+    "pages": 17,
+    "sections": 12,
+    "arxiv": "math/9201302v1"
+  },
   "type": "article-journal",
-  "title": "The Quantum G_2 Link Invariant",
+  "title": "The Quantum $G_2$ Link Invariant",
   "author": [
     {
       "family": "Kuperberg",
@@ -17,5 +26,5 @@
     ]
   },
   "URL": "https://arxiv.org/abs/math/9201302",
-  "note": "arXiv:math/9201302v1 [math.QA], dated October 7, 1991. Journal reference not on page 1 and not added. Ingested 2026-11-15 as library/arxiv-math-9201302v1/ from the owner upload (commit 890d9e21, epic qou-s4ws). Metadata read from page 1 of the PDF; nothing added from memory. HUMAN-REVIEW: unreviewed."
+  "note": "arXiv:math/9201302v1 [math.QA], dated October 7, 1991. Journal reference not on page 1 and not added. Ingested 2026-11-15 and held at library/arxiv-math-9201302v1/ from the owner upload (commit 890d9e21, epic qou-s4ws). Metadata read from page 1 of the PDF; nothing added from memory. HUMAN-REVIEW: unreviewed."
 }

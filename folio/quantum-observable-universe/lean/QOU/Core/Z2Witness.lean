@@ -90,10 +90,10 @@ lemma swapL_swapL : (swapL : (Fin 2 → R) →ₗ[R] _) ∘ₗ swapL = LinearMap
   ext f i; fin_cases i <;> simp [swapL_apply]
 
 /-- `A = Fun(ℤ/2, R)` with the regular (translation) action. -/
-noncomputable def A : Cat R := mkAct (Fin 2 → R) swapL swapL_swapL
+def A : Cat R := mkAct (Fin 2 → R) swapL swapL_swapL
 
 /-- The sign representation. -/
-noncomputable def Sgn : Cat R := mkAct R (-LinearMap.id) (by ext; simp)
+def Sgn : Cat R := mkAct R (-LinearMap.id) (by ext; simp)
 
 
 abbrev g0 : G := Multiplicative.ofAdd 1
@@ -115,19 +115,19 @@ def homMk {X Y : Cat R} (f : X.V ⟶ Y.V) (h : X.ρ g0 ≫ f = f ≫ Y.ρ g0) : 
 
 abbrev F2 (R : Type w) [CommRing R] := Fin 2 → R
 
-noncomputable def e (i : Fin 2) : F2 R := Pi.single i 1
+def e (i : Fin 2) : F2 R := Pi.single i 1
 
-noncomputable def mulL : F2 R ⊗[R] F2 R →ₗ[R] F2 R := LinearMap.mul' R (F2 R)
-noncomputable def unitL : R →ₗ[R] F2 R := Algebra.linearMap R (F2 R)
-noncomputable def comulL : F2 R →ₗ[R] F2 R ⊗[R] F2 R where
+def mulL : F2 R ⊗[R] F2 R →ₗ[R] F2 R := LinearMap.mul' R (F2 R)
+def unitL : R →ₗ[R] F2 R := Algebra.linearMap R (F2 R)
+def comulL : F2 R →ₗ[R] F2 R ⊗[R] F2 R where
   toFun x := x 0 • (e 0 ⊗ₜ[R] e 0) + x 1 • (e 1 ⊗ₜ[R] e 1)
   map_add' x y := by simp only [Pi.add_apply, add_smul]; abel
   map_smul' r x := by simp only [Pi.smul_apply, smul_eq_mul, mul_smul, RingHom.id_apply, smul_add]
-noncomputable def counitL : F2 R →ₗ[R] R where
+def counitL : F2 R →ₗ[R] R where
   toFun x := x 0 + x 1
   map_add' x y := by simp only [Pi.add_apply]; abel
   map_smul' r x := by simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply, mul_add]
-noncomputable def coevL : R →ₗ[R] F2 R ⊗[R] F2 R :=
+def coevL : R →ₗ[R] F2 R ⊗[R] F2 R :=
   LinearMap.toSpanSingleton R _ (e 0 ⊗ₜ[R] e 0 + e 1 ⊗ₜ[R] e 1)
 
 @[simp] lemma comulL_apply (x : F2 R) : comulL x = x 0 • (e 0 ⊗ₜ[R] e 0) + x 1 • (e 1 ⊗ₜ[R] e 1) := rfl
@@ -319,7 +319,7 @@ section extra
 variable {R}
 
 /-- off-diagonal coordinates of `A ⊗ A` -/
-noncomputable def offL : F2 R ⊗[R] F2 R →ₗ[R] F2 R :=
+def offL : F2 R ⊗[R] F2 R →ₗ[R] F2 R :=
   TensorProduct.lift
     { toFun := fun x =>
         { toFun := fun y => ![x 0 * y 1, x 1 * y 0]
@@ -330,7 +330,7 @@ noncomputable def offL : F2 R ⊗[R] F2 R →ₗ[R] F2 R :=
 
 @[simp] lemma offL_apply (x y : F2 R) : offL (x ⊗ₜ y) = ![x 0 * y 1, x 1 * y 0] := rfl
 
-noncomputable def incKL : F2 R →ₗ[R] F2 R ⊗[R] F2 R where
+def incKL : F2 R →ₗ[R] F2 R ⊗[R] F2 R where
   toFun f := f 0 • (e 0 ⊗ₜ[R] e 1) + f 1 • (e 1 ⊗ₜ[R] e 0)
   map_add' x y := by simp only [Pi.add_apply, add_smul]; abel
   map_smul' r x := by simp only [Pi.smul_apply, smul_eq_mul, mul_smul, RingHom.id_apply, smul_add]
@@ -369,7 +369,7 @@ lemma trace_sym_lin (φ : F2 R →ₗ[R] F2 R) :
     LinearMap.rTensor_tmul, LinearMap.lTensor_tmul, mulL_apply, mul_comm]
 
 /-- `Ad(A)`: the augmentation line `r ↦ r(e₀ − e₁)`. -/
-noncomputable def adL : R →ₗ[R] F2 R := LinearMap.toSpanSingleton R _ (e 0 - e 1)
+def adL : R →ₗ[R] F2 R := LinearMap.toSpanSingleton R _ (e 0 - e 1)
 
 @[simp] lemma adL_apply (r : R) : adL r = r • (e 0 - e 1) := rfl
 
@@ -385,7 +385,7 @@ lemma adL_injective : Function.Injective (adL : R →ₗ[R] F2 R) := by
   simpa using this
 
 /-- the determinant `V ⊗ V → 𝟙` -/
-noncomputable def detL : F2 R ⊗[R] F2 R →ₗ[R] R :=
+def detL : F2 R ⊗[R] F2 R →ₗ[R] R :=
   TensorProduct.lift
     { toFun := fun x =>
         { toFun := fun y => x 0 * y 1 - x 1 * y 0
@@ -405,7 +405,7 @@ end identities
 
 lemma A_ρ_g0 : (A (R := R)).ρ g0 = fh (X := A.V) (Y := A.V) swapL := mkAct_ρ_g0 _ _ _
 
-noncomputable def mulA : A (R := R) ⊗ A ⟶ A :=
+def mulA : A (R := R) ⊗ A ⟶ A :=
   homMk (fh mulL) (by
     change (A.ρ g0 ⊗ₘ A.ρ g0) ≫ _ = _
     rw [A_ρ_g0, fh_tensorHom, fh_comp, fh_comp]
@@ -416,23 +416,23 @@ noncomputable def mulA : A (R := R) ⊗ A ⟶ A :=
 
 lemma one_ρ_g0 : (𝟙_ (Cat R)).ρ g0 = 𝟙 _ := rfl
 
-noncomputable def unitA : 𝟙_ (Cat R) ⟶ A :=
+def unitA : 𝟙_ (Cat R) ⟶ A :=
   homMk (fh (X := (𝟙_ (Cat R)).V) (Y := A.V) unitL) (by
     rw [one_ρ_g0, A_ρ_g0, Category.id_comp, fh_comp]; exact fh_inj (unit_equiv_lin R))
 
-noncomputable def comulA : A (R := R) ⟶ A ⊗ A :=
+def comulA : A (R := R) ⟶ A ⊗ A :=
   homMk (fh (X := A.V) (Y := (A ⊗ A).V) comulL) (by
     change _ = _ ≫ (A.ρ g0 ⊗ₘ A.ρ g0)
     rw [A_ρ_g0, fh_tensorHom, fh_comp, fh_comp]; exact fh_inj (comul_equiv_lin R))
 
-noncomputable def counitA : A (R := R) ⟶ 𝟙_ (Cat R) :=
+def counitA : A (R := R) ⟶ 𝟙_ (Cat R) :=
   homMk (fh (X := A.V) (Y := (𝟙_ (Cat R)).V) counitL) (by
     rw [one_ρ_g0, A_ρ_g0, Category.comp_id, fh_comp]; exact fh_inj (anti_counit_lin R))
 
-noncomputable def antipodeA : A (R := R) ⟶ A :=
+def antipodeA : A (R := R) ⟶ A :=
   homMk (fh (X := A.V) (Y := A.V) swapL) (by rw [A_ρ_g0])
 
-noncomputable def coevA : 𝟙_ (Cat R) ⟶ A ⊗ A :=
+def coevA : 𝟙_ (Cat R) ⟶ A ⊗ A :=
   homMk (fh (X := (𝟙_ (Cat R)).V) (Y := (A ⊗ A).V) coevL) (by
     change _ = _ ≫ (A.ρ g0 ⊗ₘ A.ρ g0)
     rw [one_ρ_g0, A_ρ_g0, fh_tensorHom, fh_comp, Category.id_comp]
@@ -451,7 +451,7 @@ macro "lin_reduce" : tactic => `(tactic| (
     fh_whiskerLeft, fh_whiskerRight]
   apply fh_inj))
 
-noncomputable def frobHopfA : QOU.FrobeniusHopfData (Cat R) where
+def frobHopfA : QOU.FrobeniusHopfData (Cat R) where
   obj := A
   mul := mulA
   unit := unitA
@@ -473,8 +473,13 @@ noncomputable def frobHopfA : QOU.FrobeniusHopfData (Cat R) where
   antipode_anti_comul := by lin_reduce; exact anti_comul_lin R
   antipode_unit := by lin_reduce; exact anti_unit_lin R
   antipode_counit := by lin_reduce; exact anti_counit_lin R
-  antipode_involutive := by lin_reduce; exact swapL_swapL
   antipode_frobeniusForm := by lin_reduce; exact anti_counit_lin R
+
+/-- `S ∘ S = 𝟙` holds on this model: a theorem about it, no longer an aether axiom
+    (axiom 5 of `def:frobenius-hopf-aether` dropped, owner 2026-12-05). -/
+theorem frobHopfA_antipode_involutive :
+    (frobHopfA (R := R)).antipode ≫ (frobHopfA (R := R)).antipode = 𝟙 (frobHopfA (R := R)).obj := by
+  dsimp only [frobHopfA]; lin_reduce; exact swapL_swapL
 
 
 lemma fh_add {X Y : FreeFinModuleCat R} (f g : X.obj →ₗ[R] Y.obj) : fh f + fh g = fh (f + g) := rfl
@@ -482,12 +487,12 @@ lemma fh_zero {X Y : FreeFinModuleCat R} : (0 : X ⟶ Y) = fh 0 := rfl
 lemma fh_hom {X Y : FreeFinModuleCat R} (f : X ⟶ Y) : f = fh f.hom := rfl
 
 /-- the kernel object `Ω¹(A) ≅ A` (off-diagonal part of `A ⊗ A`) -/
-noncomputable def incK : A (R := R) ⟶ A ⊗ A :=
+def incK : A (R := R) ⟶ A ⊗ A :=
   homMk (fh (X := A.V) (Y := (A ⊗ A).V) incKL) (by
     change _ = _ ≫ (A.ρ g0 ⊗ₘ A.ρ g0)
     rw [A_ρ_g0, fh_tensorHom, fh_comp, fh_comp]; exact fh_inj inc_equiv_lin)
 
-noncomputable def offK : A (R := R) ⊗ A ⟶ A :=
+def offK : A (R := R) ⊗ A ⟶ A :=
   homMk (fh (X := (A ⊗ A).V) (Y := A.V) offL) (by
     change (A.ρ g0 ⊗ₘ A.ρ g0) ≫ _ = _
     rw [A_ρ_g0, fh_tensorHom, fh_comp, fh_comp]; exact fh_inj off_equiv_lin)
@@ -508,10 +513,10 @@ lemma split_cat : offK ≫ incK + mulA ≫ comulA = 𝟙 (A (R := R) ⊗ A) := b
     Action.id_hom, fh_comp, fh_add]
   show _ = fh LinearMap.id; exact fh_inj split_lin
 
-noncomputable def kernelForkA : Limits.KernelFork (mulA (R := R)) :=
+def kernelForkA : Limits.KernelFork (mulA (R := R)) :=
   Limits.KernelFork.ofι incK incK_mul
 
-noncomputable def kernelForkA_isLimit : Limits.IsLimit (kernelForkA (R := R)) :=
+def kernelForkA_isLimit : Limits.IsLimit (kernelForkA (R := R)) :=
   Limits.KernelFork.IsLimit.ofι _ incK_mul
     (fun g _ => g ≫ offK)
     (fun {W} g hg => by
@@ -528,7 +533,7 @@ lemma Sgn_ρ_g0 : (Sgn (R := R)).ρ g0 = fh (X := Sgn.V) (Y := Sgn.V) (-LinearMa
   mkAct_ρ_g0 _ _ _
 
 /-- `Ad(A) ↪ A`: the sign line `r ↦ r(e₀ − e₁)`, the augmentation ideal. -/
-noncomputable def adIncl : Sgn (R := R) ⟶ A :=
+def adIncl : Sgn (R := R) ⟶ A :=
   homMk (fh (X := Sgn.V) (Y := A.V) adL) (by
     rw [Sgn_ρ_g0, A_ρ_g0, fh_comp, fh_comp]; exact fh_inj ad_equiv_lin)
 
@@ -575,12 +580,12 @@ lemma unit_to_Sgn_subsingleton (h2 : IsUnit (2 : R)) : Subsingleton (𝟙_ (Cat 
   rw [key f, key g]
 
 /-- `V = 𝟙 ⊕ 𝟙`, the fundamental object of dimension 2. -/
-noncomputable def Vf : Cat R := mkAct (Fin 2 → R) LinearMap.id (by ext; simp)
+def Vf : Cat R := mkAct (Fin 2 → R) LinearMap.id (by ext; simp)
 
 lemma Vf_ρ_g0 : (Vf (R := R)).ρ g0 = fh (X := Vf.V) (Y := Vf.V) LinearMap.id := mkAct_ρ_g0 _ _ _
 
 /-- the determinant `Λ²V ≅ 𝟙`, presented as `V ⊗ V ↠ 𝟙` -/
-noncomputable def detA : Vf (R := R) ⊗ Vf ⟶ 𝟙_ (Cat R) :=
+def detA : Vf (R := R) ⊗ Vf ⟶ 𝟙_ (Cat R) :=
   homMk (fh (X := (Vf ⊗ Vf).V) (Y := (𝟙_ (Cat R)).V) detL) (by
     change (Vf.ρ g0 ⊗ₘ Vf.ρ g0) ≫ _ = _
     rw [Vf_ρ_g0, one_ρ_g0, fh_tensorHom, fh_comp, Category.comp_id]
@@ -622,7 +627,7 @@ lemma frobenius_symmetric_A (f : A (R := R) ⟶ A) :
 
 
 /-- `End(𝟙) ≅ R` in `Rep_R(ℤ/2)`. -/
-noncomputable def unitEndEquivZ2 : R ≃+* CategoryTheory.End (𝟙_ (Cat R)) where
+def unitEndEquivZ2 : R ≃+* CategoryTheory.End (𝟙_ (Cat R)) where
   toFun r := r • 𝟙 (𝟙_ (Cat R))
   invFun f := show R from f.hom.hom (1 : R)
   left_inv r := by
@@ -651,15 +656,6 @@ noncomputable def z2QOU [Nontrivial R] (h2 : IsUnit (2 : R)) :
   fibreFunctor := Action.forget (FreeFinModuleCat R) G ⋙ (isFreeFin R).ι
   frobenius_symmetric := frobenius_symmetric_A
   unitEndEquiv := unitEndEquivZ2
-  blocks := PUnit
-  centralIdem _ := 𝟙 _
-  centralIdem_idem _ := by simp
-  centralIdem_orthogonal := by rintro ⟨⟩ ⟨⟩ h; exact absurd rfl h
-  centralIdem_complete := by simp
-  frobWeight _ := 1
-  frobWeight_isUnit _ := isUnit_one
-  dimQ _ := 1
-  dimQ_isUnit _ := isUnit_one
   differentialForms := kernelForkA
   differentialForms_isLimit := kernelForkA_isLimit
   adjointObj := Sgn
@@ -680,6 +676,21 @@ noncomputable def z2QOU [Nontrivial R] (h2 : IsUnit (2 : R)) :
     show 𝟙 Vf = (1 : R) • 𝟙 Vf
     rw [one_smul]
   exteriorSquare_antisym := detA_antisym
+
+/-- Companion `SemisimpleBlockData` witness for `z2QOU` (`qou-ig2d`). -/
+noncomputable def z2SemisimpleBlockData [Nontrivial R] (h2 : IsUnit (2 : R)) :
+    QOU.SemisimpleBlockData (z2QOU (R := R) h2).toQuantumUniverse :=
+  letI := (z2QOU (R := R) h2).catInst
+  letI := (z2QOU (R := R) h2).preInst
+  { blocks := PUnit
+    centralIdem := fun _ => 𝟙 _
+    centralIdem_idem := fun _ => by simp
+    centralIdem_orthogonal := by rintro ⟨⟩ ⟨⟩ h; exact absurd rfl h
+    centralIdem_complete := by simp
+    frobWeight := fun _ => 1
+    frobWeight_isUnit := fun _ => isUnit_one
+    dimQ := fun _ => 1
+    dimQ_isUnit := fun _ => isUnit_one }
 
 theorem nonempty_qou_z2 [Nontrivial R] (h2 : IsUnit (2 : R)) :
     Nonempty (QOU.QuantumObservableUniverse.{w + 1, w, w} R) := ⟨z2QOU h2⟩

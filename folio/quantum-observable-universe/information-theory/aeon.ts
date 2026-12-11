@@ -14,5 +14,6 @@ export default definition({
   uses: [
     "def:observable-subcategory",
     "def:jet-horizon",
+    "def:big-bang-state",
   ],
 });

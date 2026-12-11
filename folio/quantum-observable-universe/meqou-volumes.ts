@@ -50,7 +50,7 @@ export const meqouVolumes: MeqouVolume[] = [
   {
     number: "0",
     title: "Prolegomena",
-    chapters: ["introduction"],
+    chapters: ["introduction", "authors-note"],
     // Owner, 2026-11-28 18:52Z. Dense mathematics is kept to one column with a
     // brief explanation of the notation, and every formula is cross-linked to
     // its home in a later volume.
@@ -59,7 +59,6 @@ export const meqouVolumes: MeqouVolume[] = [
       "0.0.1 Document outline, with the reading paths for physicists and for mathematicians",
       "0.0.2 Structure of the knowledge graph: document, Lean, compute, linearized paper",
       "0.0.3 Author's note",
-      "0.0.4 Simulators, and the compute stack they run on",
       "0.1 Introduction, philosophy and motivation",
       "0.2 For the physicist",
       "0.3 For the mathematician",
@@ -79,12 +78,12 @@ export const meqouVolumes: MeqouVolume[] = [
   {
     number: "II",
     title: "Braids, Hecke Algebras and the Mass Endomorphism",
-    chapters: ["braids-and-knots", "mass-endomorphism", "climax-volume-mass"],
+    chapters: ["braids-and-knots", "quantum-networks-and-entanglement", "mass-endomorphism", "climax-volume-mass"],
   },
   {
     number: "III",
-    title: "Bring's Surface and q-Geometric Langlands",
-    chapters: ["brings-surface", "q-geometric-langlands"],
+    title: "Bring's Surface",
+    chapters: ["brings-surface"],
   },
   {
     number: "IV",
@@ -129,6 +128,6 @@ export const annexes: Record<string, string> = {
   "appendix-standard-model": "IV",
   "appendix-surreals": "I",
   "appendix-formalisation-notes": "0",
-  "appendix-compute-libraries": "0",
   notation: "0",
+  "appendix-classical-results": "0",
 };

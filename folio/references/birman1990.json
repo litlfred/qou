@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "birman1990",
+  "type": "article-journal",
+  "title": "Studying links via closed braids IV: composite links and split links",
+  "author": [
+    {
+      "family": "Birman",
+      "given": "Joan S."
+    },
+    {
+      "family": "Menasco",
+      "given": "William W."
+    }
+  ],
+  "container-title": "Inventiones Mathematicae",
+  "volume": "102",
+  "issue": "1",
+  "page": "115-139",
+  "issued": {
+    "date-parts": [
+      [
+        1990
+      ]
+    ]
+  },
+  "DOI": "10.1007/BF01233423",
+  "URL": "https://doi.org/10.1007/BF01233423"
+}

@@ -22,7 +22,7 @@ LaTeX label: `conj:topological-mass-formula`
 
 - [leitner2026] §4/topological-mass-formula
 - [kock2004] https://doi.org/10.1017/CBO9780511615443
-- [thurston1978] https://doi.org/10.1007/978-1-4612-9903-6
+- [thurston1978] https://library.slmath.org/books/gt3m/
 
 **Ground ring**: this is the *archimedean* (post-fibre-functor)
 realisation, so every quantity is a real number. The substrate ground
@@ -49,7 +49,7 @@ noncomputable def archimedeanMass (q : ℝ) (vol : ℝ) : ℝ :=
 /-- **Archimedean Mass Formula, Step 3** (for `conj:topological-mass-formula`):
 
     Let (C, A, τ) be the C-quantum observable universe and let K be a
-    hyperbolic knot. The descent involution induces the idempotent
+    hyperbolic knot. The descent projection induces the idempotent
     splitting End_C(A_{n+1}) = A^desc ⊕ A^trans. Under the archimedean
     fibre functor:
     - The descended trace evaluates to Hol_{∇_A} (the holonomy)

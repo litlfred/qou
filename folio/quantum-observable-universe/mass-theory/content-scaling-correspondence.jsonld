@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/prop-content-scaling-correspondence",
@@ -18,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/prop-knot-eigenbasis-complete",
     "papers/quantum-observable-universe/blocks/rem-hecke-algebra-from-braiding"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-content-scaling-correspondence"
+  ],
   "cites": [
     "references/jimbo1986",
     "references/ram1997"
@@ -29,7 +31,7 @@
     "scaling",
     "braid-graph"
   ],
-  "leanRef": "qou:HeckeTemperleyLieb.SeminormalRep.seminormalRep_qJM",
+  "leanRef": "qou:QOU.SchurWeyl.SeminormalRep.seminormalRep_qJM",
   "text": "content-scaling-correspondence.md",
   "provenance": "authored"
 }

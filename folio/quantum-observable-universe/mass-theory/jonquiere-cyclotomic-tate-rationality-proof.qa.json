@@ -1171,7 +1171,7 @@
           "in_degree": 0,
           "cone_size": 3,
           "depth": 3,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -1475,6 +1475,23 @@
         "severity": "minor",
         "evidence": "Three spaced em-dashes in a short proof, one of them appending an aesthetic aside rather than a parenthetical: 'The Bernoulli polynomial evaluates at $1/K$ - a particularly clean specialisation.'; 'This is the special case $n = 3$ - recovers [prop:cyclotomic-trilog-imaginary-closed-form]'; 'Verified at n in {2,3,4,5} and K in {3,4,5,6,7} - 20 combinations.'",
         "notes": "proposed: drop the first dash-clause entirely (it is editorial, not proof); make the second 'This is the special case n = 3, recovering prop:cyclotomic-trilog-imaginary-closed-form.'; make the third a comma or parenthesis."
+      },
+      {
+        "field_hash": {
+          "md": "bf2a7644cd24",
+          "ts": "7bcdda6d5cfd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:30:45.000Z",
+        "reviewed_sha": "54f6e9af166a4e1b8b2b4849321a45dc399a39b8",
+        "evidence": "All spaced em-dashes removed, including the 'Tate-rational' afterthought, now a full clause giving the reason (B_n has rational coefficients)."
       }
     ],
     "trap-triples": [
@@ -1682,6 +1699,23 @@
         "severity": "minor",
         "evidence": "'a particularly clean specialisation' is an unearned aesthetic intensifier inside a proof step; and the n = 2 check ends with a bare '(yes)', which reads as a stripped check-mark rather than prose.",
         "notes": "proposed: delete 'a particularly clean specialisation'; replace '(yes)' with nothing (the equality already shows it) or with 'as required'."
+      },
+      {
+        "field_hash": {
+          "md": "bf2a7644cd24",
+          "ts": "7bcdda6d5cfd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:30:45.000Z",
+        "reviewed_sha": "54f6e9af166a4e1b8b2b4849321a45dc399a39b8",
+        "evidence": "'a particularly clean specialisation' and the bare '(yes)' are gone; no intensifiers remain."
       }
     ],
     "trap-nonspeakable": [
@@ -1718,6 +1752,23 @@
         "severity": "minor",
         "evidence": "The closing section is unreadable aloud as written: a heading 'canonical structural verification at 50 dps' (lowercase sentence-initial 'canonical'), followed by a standalone fragment line 'the canonical formalism,' and then a bare '[witness](...)' link.",
         "notes": "SWEEP DAMAGE, two named classes. (a) canonical <- numerical(ly): the heading was 'Numerical structural verification at 50 dps' - a heading opening on a bare lowercase 'canonical' is the exact named tell. (b) 'the canonical formalism,' stands in for a script name; the block's own proposition .ts gives computations/jonquiere_cyclotomic_general.py, and the witness link on the next line is intact, so the excised token was the producer. Not fixed inline: restoring a citation on inference risks fabricating it."
+      },
+      {
+        "field_hash": {
+          "md": "bf2a7644cd24",
+          "ts": "7bcdda6d5cfd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:30:45.000Z",
+        "reviewed_sha": "54f6e9af166a4e1b8b2b4849321a45dc399a39b8",
+        "evidence": "The 'canonical structural verification at 50 dps' section with its fragment line and bare witness link is gone; added an opening paragraph with the idea. Low-depth checks n = 2..5 recomputed by hand."
       }
     ],
     "wall-base-ring-minimal": [

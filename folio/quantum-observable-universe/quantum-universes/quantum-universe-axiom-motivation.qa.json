@@ -581,6 +581,21 @@
         "reviewed_sha": "fa7798ae33337fdb3c8b01966bea6443572964e5",
         "severity": "minor",
         "evidence": "folio/quantum-observable-universe/quantum-universes/quantum-universe-axiom-motivation.ts:6: title \"What each axiom buys\" — interrogative / rhetorical opener — use a declarative noun phrase"
+      },
+      {
+        "field_hash": {
+          "md": "616b4d20bd65",
+          "ts": "6ef7d6f91a8e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vbjg-9iqh-ch1-4-2026-11-28",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-28T22:22:59.766Z",
+        "reviewed_sha": "b60c4dd21aaf636ffd5a8859af8ddc34b7316619",
+        "notes": "Replaced raw label / rhetorical title with declarative mathematical noun phrase (qou-vbjg)."
       }
     ],
     "voice-ai-slop": [
@@ -1214,9 +1229,26 @@
         "reviewed_at": "2026-10-10T12:00:00.000Z",
         "reviewed_sha": "2a34fae18ddada8e2c9c253e21edde777dfb97fd"
       }
+    ],
+    "voice-branch-jargon": [
+      {
+        "field_hash": {
+          "md": "616b4d20bd65",
+          "ts": "6ef7d6f91a8e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vbjg-9iqh-ch1-4-2026-11-28",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-28T22:22:48.814Z",
+        "reviewed_sha": "b60c4dd21aaf636ffd5a8859af8ddc34b7316619",
+        "notes": "Remediated raw labels / formalisation / branch commentary into direct third-person Milnor mathematical prose (qou-9iqh, qou-vbjg Ch1-4)."
+      }
     ]
   },
-  "updated_at": "2026-10-10T12:00:00.000Z",
+  "updated_at": "2026-11-28T22:22:59.766Z",
   "paths": {
     "ts": "folio/quantum-observable-universe/quantum-universes/quantum-universe-axiom-motivation.ts",
     "md": "folio/quantum-observable-universe/quantum-universes/quantum-universe-axiom-motivation.md"

@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "jantzen2003",
+  "type": "book",
+  "title": "Representations of Algebraic Groups",
+  "author": [
+    {
+      "family": "Jantzen",
+      "given": "Jens Carsten"
+    }
+  ],
+  "publisher": "American Mathematical Society",
+  "edition": 2,
+  "publisher-place": "Providence, RI",
+  "collection-title": "Mathematical Surveys and Monographs",
+  "collection-number": 107,
+  "issued": {
+    "date-parts": [
+      [
+        2003
+      ]
+    ]
+  },
+  "note": "Cited as [14] in the bibliography of Leitner's 2005 dissertation (leitner2005, library/leitner2005-thesis/sections/sec-020-references.md). Metadata as printed there."
+}

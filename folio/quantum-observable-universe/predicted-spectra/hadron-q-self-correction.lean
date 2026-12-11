@@ -18,7 +18,7 @@ For beta decay, the differential shift Δq_eff = (A-1)/A² · ℏ_q²
 is always positive (daughter has more proton crossings), increasing
 the effective Q-value and shortening the half-life.
 
-LaTeX label: `prop:hadron-q-self-correction`
+LaTeX labels: `def:hadron-q-self-correction`, `prop:hadron-q-self-correction-sign` (`qEff_sign`)
 
 ## References
 - [leitner2026] §6/hadron-q-self-correction
@@ -142,5 +142,102 @@ theorem qEff_gt_one (q₀ : ℝ) (hq : 1 < q₀) (p n : ℕ)
 theorem hadron_q_self_correction (q₀ : ℝ) (p n : ℕ) :
     deltaQ q₀ p n
       = (netSignedCrossing p n : ℝ) / (p + n : ℝ) ^ 2 * (1 - q₀⁻¹) ^ 2 := rfl
+
+/-! ### What follows from the formula (`prf:hadron-q-self-correction`)
+
+The formula for `δq` is the block's modelling postulate (it is `rfl` above).
+The algebra the narrative proof derives from it is proved here: the
+factorisation `2·ℓ_net = (p − n)(A − 1)`, the sign of `δq` for `A ≥ 2`, and the
+step `A − 1` in `ℓ_net` under one `β⁻` conversion. -/
+
+/-- `2·ℓ_net(p, n) = (p − n)(p + n − 1)`: the triangular numbers `p(p−1)/2` are
+    exact, so the halving in `netSignedCrossing` loses nothing. -/
+theorem two_mul_netSignedCrossing (p n : ℕ) :
+    2 * netSignedCrossing p n = ((p : ℤ) - n) * ((p : ℤ) + n - 1) := by
+  unfold netSignedCrossing
+  have hp : (2 : ℤ) ∣ (p : ℤ) * ((p : ℤ) - 1) := (Int.even_mul_pred_self (p : ℤ)).two_dvd
+  have hn : (2 : ℤ) ∣ (n : ℤ) * ((n : ℤ) - 1) := (Int.even_mul_pred_self (n : ℤ)).two_dvd
+  obtain ⟨a, ha⟩ := hp
+  obtain ⟨b, hb⟩ := hn
+  rw [ha, hb, Int.mul_ediv_cancel_left _ two_ne_zero, Int.mul_ediv_cancel_left _ two_ne_zero]
+  linear_combination hb - ha
+
+/-- One `β⁻` conversion `(p, n) ↦ (p + 1, n − 1)` raises `ℓ_net` by `A − 1`. -/
+theorem netSignedCrossing_beta_step (p n : ℕ) (hn : 1 ≤ n) :
+    netSignedCrossing (p + 1) (n - 1) - netSignedCrossing p n = (p : ℤ) + n - 1 := by
+  have h1 := two_mul_netSignedCrossing (p + 1) (n - 1)
+  have h2 := two_mul_netSignedCrossing p n
+  have hc : ((n - 1 : ℕ) : ℤ) = (n : ℤ) - 1 := by omega
+  rw [hc] at h1
+  push_cast at h1
+  have : 2 * (netSignedCrossing (p + 1) (n - 1) - netSignedCrossing p n)
+      = 2 * ((p : ℤ) + n - 1) := by rw [mul_sub, h1, h2]; ring
+  omega
+
+/-- For `A = p + n ≥ 2`, `ℓ_net` has the sign of `p − n`: negative when
+    neutron-rich. -/
+theorem netSignedCrossing_neg (p n : ℕ) (hn : p < n) (hA : 2 ≤ p + n) :
+    netSignedCrossing p n < 0 := by
+  have h := two_mul_netSignedCrossing p n
+  have h1 : (p : ℤ) - n < 0 := by omega
+  have h2 : 0 < (p : ℤ) + n - 1 := by omega
+  nlinarith
+
+/-- For `A = p + n ≥ 2`, `ℓ_net` is positive when proton-rich. -/
+theorem netSignedCrossing_pos (p n : ℕ) (hp : n < p) (hA : 2 ≤ p + n) :
+    0 < netSignedCrossing p n := by
+  have h := two_mul_netSignedCrossing p n
+  have h1 : 0 < (p : ℤ) - n := by omega
+  have h2 : 0 < (p : ℤ) + n - 1 := by omega
+  nlinarith
+
+/-- **Sign of the self-deformation.** For `A ≥ 2` and `q₀ ≠ 1` (so `ℏ_q ≠ 0`),
+    `q_eff < q₀` for a neutron-rich nucleus and `q_eff > q₀` for a proton-rich
+    one. -/
+theorem qEff_sign (q₀ : ℝ) (hq : q₀ ≠ 1) (p n : ℕ) (hA : 2 ≤ p + n) :
+    (p < n → qEff q₀ p n < q₀) ∧ (n < p → q₀ < qEff q₀ p n) := by
+  have hh : (1 - q₀⁻¹) ≠ 0 := by
+    intro h
+    apply hq
+    have : q₀⁻¹ = 1 := by linarith
+    simpa using congrArg (·⁻¹) this
+  have hh2 : 0 < (1 - q₀⁻¹) ^ 2 := by positivity
+  have hApos : (0 : ℝ) < ((p : ℝ) + n) ^ 2 := by
+    have : (2 : ℝ) ≤ (p : ℝ) + n := by exact_mod_cast hA
+    positivity
+  unfold qEff deltaQ
+  simp only
+  constructor
+  · intro hlt
+    have hl : (netSignedCrossing p n : ℝ) < 0 := by exact_mod_cast netSignedCrossing_neg p n hlt hA
+    have : (netSignedCrossing p n : ℝ) / ((p : ℝ) + n) ^ 2 * (1 - q₀⁻¹) ^ 2 < 0 :=
+      mul_neg_of_neg_of_pos (div_neg_of_neg_of_pos hl hApos) hh2
+    linarith
+  · intro hlt
+    have hl : (0 : ℝ) < netSignedCrossing p n := by exact_mod_cast netSignedCrossing_pos p n hlt hA
+    have : 0 < (netSignedCrossing p n : ℝ) / ((p : ℝ) + n) ^ 2 * (1 - q₀⁻¹) ^ 2 :=
+      mul_pos (div_pos hl hApos) hh2
+    linarith
+
+/-- **Change under one `β⁻` step.** At fixed `A = p + n` with `n ≥ 1`,
+    `δq(p + 1, n − 1) − δq(p, n) = (A − 1)·ℏ_q²/A²`. -/
+theorem deltaDeltaQ_eq_differentialShift (q₀ : ℝ) (p n : ℕ) (hn : 1 ≤ n) :
+    deltaDeltaQ q₀ p n = differentialShift q₀ (p + n) := by
+  have hstep := netSignedCrossing_beta_step p n hn
+  have hstepR : (netSignedCrossing (p + 1) (n - 1) : ℝ)
+      = netSignedCrossing p n + ((p : ℝ) + n - 1) := by
+    have : netSignedCrossing (p + 1) (n - 1) = netSignedCrossing p n + ((p : ℤ) + n - 1) := by
+      linarith
+    rw [this]; push_cast; ring
+  have hA : (((p + 1 : ℕ) : ℝ) + ((n - 1 : ℕ) : ℝ)) = (p : ℝ) + n := by
+    have : (n - 1 : ℕ) + 1 = n := by omega
+    have h' : ((n - 1 : ℕ) : ℝ) = (n : ℝ) - 1 := by
+      rw [← this]; push_cast; ring
+    rw [h']; push_cast; ring
+  unfold deltaDeltaQ deltaQ differentialShift
+  simp only
+  rw [hA, hstepR]
+  push_cast
+  ring
 
 end QOU.Archimedean

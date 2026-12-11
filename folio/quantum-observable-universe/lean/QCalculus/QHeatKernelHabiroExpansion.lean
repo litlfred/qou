@@ -48,11 +48,12 @@ root-of-unity evaluation trichotomy:
      while for all $n \ge N_0$ (`2 ≤ q₀ ^ (n + 1)`), $|a_n \mathrm{qPoch}(q_0, n)| \ge |a_n| \cdot |\mathrm{qPoch}(q_0, N_0)|$
      with $|\mathrm{qPoch}(q_0, N_0)| > 0$.
 
--- Ref: [habiro-2002] Habiro, Invent. Math. 171 (2008), 1-81
--- Ref: [ramis-sauloy-zhang-2013] Ramis, Sauloy & Zhang, Astérisque 355 (2013) (q-Borel kernel)
+-- Ref: [habiro2008] Habiro, Invent. Math. 171 (2008), 1-81
+-- Ref: [ramis-sauloy-zhang2013] Ramis, Sauloy & Zhang, Astérisque 355 (2013) (q-Borel kernel)
 -- Ref: [manuscript] computations/qbeta/q_heat_kernel_habiro_cyclotomic_expansion_probe.py
 -/
 import QCalculus.HabiroEvaluationTrichotomy
+import MathlibExt.RingTheory.DividedPowers.ExpLog
 
 namespace QOU.QBeta.QHeatKernelHabiroExpansion
 
@@ -238,5 +239,55 @@ theorem habiro_heat_kernel_trichotomy {R : Type*} [CommRing R]
   exact ⟨habiroPartialSum_eq_of_pow_eq_one a hN hζ hNM,
     habiro_quadratic_jet_remainder q_rat α,
     qPoch_not_tendsto_zero_of_one_lt hq₀ N₀ hN₀⟩
+
+/-! ## 4. DP-5 (`qou-n730`): `[CommRing A]` Divided-Power Heat-Kernel ODE & Cleared Habiro Jets -/
+
+section DividedPowerHeatKernel
+
+/-- In any `[CommRing A]` with `hI : DividedPowers I` and `α ∈ I`, the divided-power heat-kernel
+series `hI.exp α = Σ_{m ≥ 0} γ_m(α) X^m` (replacing `c_m = α^m / m!`) solves `F' = α · F`. -/
+theorem dp_heatKernel_exp_ode {A : Type*} [CommRing A] {I : Ideal A}
+    (hI : DividedPowers I) {α : A} (hα : α ∈ I) :
+    PowerSeries.derivative A (hI.exp α) = PowerSeries.C α * hI.exp α :=
+  DividedPowers.derivative_exp hI hα
+
+/-- **`2`-Cleared `[CommRing A]` Quadratic Habiro Jet Remainder (`dp_heatKernel_quadratic_jet_remainder`):**
+Over **every** `[CommRing A]` (`0` `ℚ`, `0` factorial division), replacing `α² / 2` by `γ₂(α)` and
+clearing the `(q;q)₂ = 2 ε² − ε³` diagonal `2! = 2` matches the quadratic divided-power jet up to
+`−γ₂(α) (1 − q)³`. -/
+theorem dp_heatKernel_quadratic_jet_remainder {A : Type*} [CommRing A] {I : Ideal A}
+    (hI : DividedPowers I) (q α : A) :
+    (2 * qPoch q 0 + 2 * α * qPoch q 1 + hI.dpow 2 α * qPoch q 2) -
+        2 * (1 + α * (1 - q) + hI.dpow 2 α * (1 - q) ^ 2) =
+      -hI.dpow 2 α * (1 - q) ^ 3 := by
+  simp only [qPoch]
+  ring
+
+/-- **`12`-Cleared `[CommRing A]` Cubic Habiro Jet Remainder (`dp_heatKernel_cubic_jet_remainder`):**
+Over **every** `[CommRing A]` (`0` `ℚ`, `0` factorial division), the `12`-cleared divided-power
+Habiro coefficients `(12, 12 α, 6 γ₂(α), 2 γ₃(α) + γ₂(α))` match the cubic divided-power jet
+`12 · (1 + α(1−q) + γ₂(α)(1−q)² + γ₃(α)(1−q)³)` modulo `(1 − q)⁴`. -/
+theorem dp_heatKernel_cubic_jet_remainder {A : Type*} [CommRing A] {I : Ideal A}
+    (hI : DividedPowers I) (q α : A) :
+    (12 * qPoch q 0 + 12 * α * qPoch q 1 + 6 * hI.dpow 2 α * qPoch q 2 +
+          (2 * hI.dpow 3 α + hI.dpow 2 α) * qPoch q 3) -
+        12 * (1 + α * (1 - q) + hI.dpow 2 α * (1 - q) ^ 2 + hI.dpow 3 α * (1 - q) ^ 3) =
+      (1 - q) ^ 4 * ((2 * hI.dpow 3 α + hI.dpow 2 α) * (-9 + 5 * (1 - q) - (1 - q) ^ 2)) := by
+  simp only [qPoch]
+  ring
+
+/-- Over `ℚ` (where `γ_k(α) = α^k / k!`), the `[CommRing A]` divided-power Habiro numerators
+`1`, `α`, `γ₂(α) / 2`, `(2 γ₃(α) + γ₂(α)) / 12`, and `(4 γ₄(α) + 6 γ₃(α) + 3 γ₂(α)) / 96`
+coincide identically with `heatKernelHabiroCoeff α 0..4`. -/
+theorem dp_heatKernel_coeffs_specialize_rat (α : ℚ) :
+    (1 : ℚ) = heatKernelHabiroCoeff α 0 ∧
+      α = heatKernelHabiroCoeff α 1 ∧
+      (α ^ 2 / 2) / 2 = heatKernelHabiroCoeff α 2 ∧
+      (2 * (α ^ 3 / 6) + α ^ 2 / 2) / 12 = heatKernelHabiroCoeff α 3 ∧
+      (4 * (α ^ 4 / 24) + 6 * (α ^ 3 / 6) + 3 * (α ^ 2 / 2)) / 96 = heatKernelHabiroCoeff α 4 := by
+  unfold heatKernelHabiroCoeff
+  refine ⟨rfl, rfl, by ring, by ring, by ring⟩
+
+end DividedPowerHeatKernel
 
 end QOU.QBeta.QHeatKernelHabiroExpansion

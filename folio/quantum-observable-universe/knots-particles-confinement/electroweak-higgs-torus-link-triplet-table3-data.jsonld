@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/tbl-electroweak-higgs-torus-link-triplet-table3-data",
@@ -13,7 +12,7 @@
   ],
   "label": "tbl:electroweak-higgs-torus-link-triplet-table3-data",
   "kind": "table",
-  "title": "Data table 3 from conj:electroweak-higgs-torus-link-triplet",
+  "title": "Even-twist two-strand torus links $T(2,2k)$, Hecke eigenvalues, and electroweak boson roles",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-electroweak-higgs-torus-link-triplet"
   ],

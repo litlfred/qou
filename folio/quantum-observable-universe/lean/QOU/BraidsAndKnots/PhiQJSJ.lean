@@ -30,12 +30,12 @@ bridge theorem is fully verified by Lean.  This is Workplan B from
   phi-q-tower-jsj-bridge
 - [kashaev1997] https://doi.org/10.1023/A:1007364912784
 - [murakami-murakami2001] https://doi.org/10.1007/BF02392716
-- [thurston1978] https://doi.org/10.1007/978-1-4612-9903-6
+- [thurston1978] https://library.slmath.org/books/gt3m/
 -/
 
 namespace QOU.PhiQJSJ
 
-open QOU.PhiQPiece QOU.Kashaev
+open PhiQPiece QOU.Kashaev
 
 /-- The substrate density `ρ_q = 1/ℏ_q²`, with `ℏ_q = (q-1)/q`. -/
 noncomputable def rho (q : ℝ) : ℝ := (q / (q - 1)) ^ 2

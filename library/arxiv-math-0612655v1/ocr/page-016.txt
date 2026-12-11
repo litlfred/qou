@@ -1,0 +1,49 @@
+Thus, pt @q* @r~ is a subalgebra of mc, corresponding to an invariant. complex
+structure on F?: K,. In the same way, I,, J are represented by p> qt Ort,
+pt O@q- Get, respectively. On the contrary, mt = pt O@qt Gre is not a
+subalgebra. However, it satisfies (@) with m~ = mt =p" @q- @e-. Thus,
+F? is a 3-symmetric space with m+ as canonical almost complex structure. By
+proposition [1.7] each pair (g,+J_), where g is a generic invariant metric,
+
+J =T9p + $9q + tor,
+
+is a (2,1)-symplectic homogeneous structure on F?. Moreover, since I, J+, Ky
+are integrable, every invariant (strictly) nearly Kahler structure on F? has that.
+form, where g is naturally reductive (see proposition[L10). It is not hard to see
+that this corresponds to r= s =t.
+
+Proposition 3.3. The nearly Kahler structures associated to the three natural
+twistor fibrations over CP? on F® ~ U(3)/(S*)° coincide. Moreover, every
+invariant nearly Kahler structure on F? is proportional to this one (or to its
+opposite).
+
+Remark. The decomposition is still the irreducible decomposition for SU(3)
+Cc U(3), so the results remain valid for this smaller group of isometries. This
+observation will be useful in section 5.
+
+4 Weak holonomy and special holonomy: the case
+of the sphere S®
+
+While S® x S$ is considered the hardest case because the isotropy is reduced to
+{0}, the case of S° is apparently the easiest because the isotropy is maximal,
+H = SU(3). The isotropy representation is the standard representation of
+SU(3) in dimension 6, in particular it is irreducible so there exists only one
+metric up to homothety and also one almost complex structure up to a sign
+preserved by H. However, a difficulty occurs since on S® unlike on the other
+spaces considered in sections 2 or 3, the metric doesn’t determine the almost
+complex structure:
+
+Proposition 4.1. Let (M,g) be a complete Riemannian manifold of dimension
+6, not isomorphic to the round sphere. If there exists an almost complex struc-
+ture J on M such that (M,g,J) is nearly Kahler (non Kéhlerian) then it is
+unique. Moreover, in this case, J is invariant by the isometry group of g.
+
+This can be proved using the spinors (by [27], a 6-dimensional Riemannian
+manifold admits a nearly Kahler structure if and only if it carries a real Killing
+spinor): see [8] proposition 2.4 and the reference therein [5], proposition 1, p126,
+or by a "cone argument" (see below) as in [43], proposition 4.7.
+
+On the contrary, on the sphere $° equipped with its round metric go, there
+exist infinitely many compatible nearly Kahler structures:
+
+16

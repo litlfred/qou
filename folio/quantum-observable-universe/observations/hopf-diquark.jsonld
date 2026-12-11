@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/def-hopf-diquark",
@@ -14,6 +13,9 @@
   "label": "def:hopf-diquark",
   "kind": "definition",
   "title": "Hopf diquark",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-coulomb-charge"
+  ],
   "tags": [
     "diquark",
     "hopf",
@@ -24,7 +26,7 @@
   "defines": [
     "hopf-diquark"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.HopfDiquark",
+  "leanRef": "qou:QOU.Archimedean.HopfDiquark",
   "text": "hopf-diquark.md",
   "leanSource": "hopf-diquark.lean",
   "provenance": "authored"

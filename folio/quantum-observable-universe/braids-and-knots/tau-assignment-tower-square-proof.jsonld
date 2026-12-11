@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-tau-assignment-tower-square",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:tau-assignment-tower-square",
+  "kind": "proof",
+  "title": "Proof of the $\\tau$-assignment tower square",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-tau-assignment-tower-square",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
+    "papers/quantum-observable-universe/blocks/prop-coxeter-parabolic-transversal"
+  ],
+  "cites": [
+    "references/jones1987",
+    "references/kassel1995"
+  ],
+  "leanRef": "qou:QOU.Machinery.HeckeGeneral.tauAssignment_tower_square",
+  "text": "tau-assignment-tower-square-proof.md",
+  "provenance": "authored"
+}

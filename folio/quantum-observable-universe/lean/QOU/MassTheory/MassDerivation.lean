@@ -9,6 +9,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import QOU.Core.QStep
 
 /-!
 # QOU.MassDerivation — Topological Mass-Parameter Derivation
@@ -116,8 +117,7 @@ noncomputable def experimental_mu_e_ratio : ℝ := 206.7682827
 
 /-- The quantum Planck constant derived from substrate parameter q.
     `ℏ_q = 1 - 1/q` for `q > 1`. -/
-noncomputable def quantum_planck (q : ℝ) : ℝ := 1 - (1 / q)
-
+noncomputable def quantum_planck (q : ℝ) : ℝ := QStep.stepBwd (1 / q)
 /-- The substrate coupling constant (derived value). -/
 noncomputable def substrate_q : ℝ := 1.1097
 
@@ -197,7 +197,7 @@ theorem derive_substrate_q (q : ℝ) (hq : q > 1) :
   -- This is a quadratic in q whose unique root > 1 is q ≈ 1.1097.
   -- Full numerical verification requires interval arithmetic (Mathlib.Tactic.Polyrith)
   -- or a certified polynomial witness, which exceeds current tactic automation.
-  -- Ref: [kronheimer2004] https://doi.org/10.2140/gt.2004.8.295
+  -- Ref: [leitner2026] Conjecture 4.25 (CAL-2 muon-to-electron topological mass calibration; [kronheimer2004] Property P was miscited here)
   have hsq := planck_sq_from_mass_eq q hq h_eq
   -- From the mass equation: (1-1/q)² = vol/ratio, and since q > 1
   -- we get 1-1/q = v with v² = vol/ratio, hence q = 1/(1-v).

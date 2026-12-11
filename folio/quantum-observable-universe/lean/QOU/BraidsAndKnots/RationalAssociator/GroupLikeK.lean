@@ -107,7 +107,7 @@ end FF2
 section Layer
 
 /-- The scaling `scF r ⊗ scF r`. -/
-noncomputable def sc2 (r : ℚ) : F2 ⊗[ℚ] F2 →ₐ[ℚ] F2 ⊗[ℚ] F2 :=
+def sc2 (r : ℚ) : F2 ⊗[ℚ] F2 →ₐ[ℚ] F2 ⊗[ℚ] F2 :=
   Algebra.TensorProduct.map (scF r) (scF r)
 
 /-- **`Δ` commutes with the scaling:** `Δ ∘ scF r = (scF r ⊗ scF r) ∘ Δ`. -/
@@ -127,7 +127,7 @@ theorem decomp_FF2 (k : ℕ) {y : F2 ⊗[ℚ] F2} (hy : y ∈ FF2 k) :
     smul_tmul_smul, pow_add]
 
 /-- The primitivity defect `Δ p − p ⊗ 1 − 1 ⊗ p`. -/
-noncomputable def primDef : F2 →ₗ[ℚ] F2 ⊗[ℚ] F2 :=
+def primDef : F2 →ₗ[ℚ] F2 ⊗[ℚ] F2 :=
   cop.toLinearMap - (TensorProduct.mk ℚ F2 F2).flip 1 - TensorProduct.mk ℚ F2 F2 1
 
 theorem primDef_apply (p : F2) : primDef p = cop p - p ⊗ₜ 1 - 1 ⊗ₜ p := rfl
@@ -167,22 +167,22 @@ end Layer
 
 section OverK
 
-variable {K : Type*} [Field K] [Algebra ℚ K]
+variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K]
 
 variable (K) in
 /-- `Δ` with coefficients in `K`: `K ⊗ ℚ⟨X, Y⟩ → K ⊗ (ℚ⟨X, Y⟩ ⊗ ℚ⟨X, Y⟩)`. -/
-noncomputable def copK : K ⊗[ℚ] F2 →ₐ[K] K ⊗[ℚ] (F2 ⊗[ℚ] F2) :=
+def copK : K ⊗[ℚ] F2 →ₐ[K] K ⊗[ℚ] (F2 ⊗[ℚ] F2) :=
   Algebra.TensorProduct.map (AlgHom.id K K) cop
 
 variable (K) in
 /-- `p ↦ p ⊗ 1` with coefficients in `K`. -/
-noncomputable def i1K : K ⊗[ℚ] F2 →ₐ[K] K ⊗[ℚ] (F2 ⊗[ℚ] F2) :=
+def i1K : K ⊗[ℚ] F2 →ₐ[K] K ⊗[ℚ] (F2 ⊗[ℚ] F2) :=
   Algebra.TensorProduct.map (AlgHom.id K K)
     (Algebra.TensorProduct.includeLeft : F2 →ₐ[ℚ] F2 ⊗[ℚ] F2)
 
 variable (K) in
 /-- `p ↦ 1 ⊗ p` with coefficients in `K`. -/
-noncomputable def i2K : K ⊗[ℚ] F2 →ₐ[K] K ⊗[ℚ] (F2 ⊗[ℚ] F2) :=
+def i2K : K ⊗[ℚ] F2 →ₐ[K] K ⊗[ℚ] (F2 ⊗[ℚ] F2) :=
   Algebra.TensorProduct.map (AlgHom.id K K)
     (Algebra.TensorProduct.includeRight : F2 →ₐ[ℚ] F2 ⊗[ℚ] F2)
 
@@ -540,7 +540,7 @@ end ExpGroupLike
 
 section Subst
 
-variable {K : Type*} [Field K] [Algebra ℚ K]
+variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K]
 
 /-- Two `K`-algebra maps out of `K ⊗ ℚ⟨X, Y⟩` congruent modulo `FF2K m` on `X` and `Y` are
 congruent modulo `FF2K m` everywhere. -/
@@ -580,12 +580,12 @@ theorem sub_mem_FF2K_of_gen {m : ℕ} (f g : K ⊗[ℚ] F2 →ₐ[K] K ⊗[ℚ] 
 
 variable (K) in
 /-- Substitution `X ↦ a`, `Y ↦ b` with coefficients in `K`. -/
-noncomputable def substK (a b : F2) : K ⊗[ℚ] F2 →ₐ[K] K ⊗[ℚ] F2 :=
+def substK (a b : F2) : K ⊗[ℚ] F2 →ₐ[K] K ⊗[ℚ] F2 :=
   Algebra.TensorProduct.map (AlgHom.id K K) (eval a b)
 
 variable (K) in
 /-- The same substitution in both tensor factors of `K ⊗ (ℚ⟨X, Y⟩ ⊗ ℚ⟨X, Y⟩)`. -/
-noncomputable def substK2 (a b : F2) :
+def substK2 (a b : F2) :
     K ⊗[ℚ] (F2 ⊗[ℚ] F2) →ₐ[K] K ⊗[ℚ] (F2 ⊗[ℚ] F2) :=
   Algebra.TensorProduct.map (AlgHom.id K K) (Algebra.TensorProduct.map (eval a b) (eval a b))
 
@@ -760,7 +760,7 @@ end Subst
 
 section GroupLikeInduction
 
-variable {K : Type*} [Field K] [Algebra ℚ K] {N d : ℕ}
+variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K] {N d : ℕ}
 
 /-- **The induction step of gap B1, with `hprim` derived from group-likeness.** If the
 `K`-associator `1 ⊗ Φ + z` is group-like modulo `FF2K N` (`GLK`), then there is a rational

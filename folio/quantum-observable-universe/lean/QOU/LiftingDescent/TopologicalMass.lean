@@ -117,6 +117,10 @@ structure TopologicalMassDecomposition (M : Type*) where
   -- Ref: [leitner2026] §4-torsion
   transient_supported_on_boundary : ∀ (i : Fin numBlowups), ∃ p : M, p ∈ bb.boundary
 
+/-- Not derived here: this returns the structure field
+    `TopologicalMassDecomposition.decomposition` as it is, so the content
+    is carried by that structure argument. A derivation is pending (§3b
+    placeholder). -/
 theorem topological_mass_decomposition {M : Type*}
     (tmd : TopologicalMassDecomposition M) :
     tmd.totalMass = tmd.baselineHolonomy +
@@ -161,18 +165,18 @@ theorem mass_single_blowup {M : Type*}
 The categorical version of the topological mass decomposition:
 mass = descended trace + Σ transient traces, where the splitting
 comes from the idempotent decomposition of End_C(A_{n+1}) via the
-descent involution.
+descent projection.
 
 LaTeX: `\label{thm:topological-mass}` (categorical proof) -/
 
 /-- **Categorical Mass Decomposition** (data).
 
     The mass of a vortex `ϱ : 𝟙 → A` decomposes into descended
-    and transient contributions via the descent involution `τ̂ₙ`.
+    and transient contributions via the descent projection `τ̂ₙ`.
     This is the categorical formulation — it works in any QOU,
     not just the archimedean realisation. -/
 structure CategoricalMassDecomposition where
-  /-- The descent involution on the endomorphism algebra. -/
+  /-- The descent projection on the endomorphism algebra. -/
   di : DescentInvolution (ℕ → ℝ)
   /-- Number of blow-up centres (exceptional divisors). -/
   numBlowups : ℕ

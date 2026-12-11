@@ -1,9 +1,11 @@
-import { proof } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-export default proof({
-  label: "prf:crystal-isospin-degeneracy",
-  title: "Proof of Crystal-limit isospin degeneracy: $S_{\\mathrm{crystal}}$ is invariant under $\\sigma_i \\leftrightarrow \\sigma_i^{-1}$",
-  uses: ["prop:crystal-isospin-degeneracy"],
+export default remark({
+  label: "rem:crystal-isospin-degeneracy-sketch",
+  renamedFrom: ["prf:crystal-isospin-degeneracy"],
+  interprets: "conj:crystal-isospin-degeneracy",
+  title: "Argument sketch for Crystal-limit isospin degeneracy: $S_{\\mathrm{crystal}}$ is invariant under $\\sigma_i \\leftrightarrow \\sigma_i^{-1}$",
+  uses: ["conj:crystal-isospin-degeneracy"],
   computation: {
     engine: "sympy",
     // `status` supplied during the #5124 merge: the PR added this computation
@@ -31,6 +33,7 @@ export default proof({
     ],
   },
   authorNotes: [
+    { kind: "status", date: "2026-12-01", body: "Was a proof block; the block it argued for is now `conj:crystal-isospin-degeneracy` (owner: propagation runs both ways), so the argument is recorded as an interpretive sketch, not a proof." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): (the `abs(i)` reduction in `term7_alpha5_crystal_derivation.py`),\n\n*matching the witness\n[`term7-alpha5-crystal-derivation.witness.json`](\n\ndisjoint-product witness used by `term7_alpha5_crystal_derivation`\nartificially" },
   ],
 });

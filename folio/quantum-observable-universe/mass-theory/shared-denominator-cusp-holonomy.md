@@ -109,11 +109,9 @@ $O(\log\epsilon^{-1})$ steps needed when starting from a generic
 universal $z_q$. The Newton step also avoids local-minimum traps,
 because the algebraic poles are **isolated** in the cusp variety.
 
-The witness
-[q-pochhammer-seed.witness.json](../../../computations/q-pochhammer-seed.witness.json)
-drives Newton–Raphson on the color-tube discriminant $\Delta(z) = 0$
-from each algebraic seed (perturbed by $0.1i$ to enter $\mathbb{C}$).
-At depths $n = 1, 2, 3$, all seeds converge to a complex critical
+Newton–Raphson on the color-tube discriminant $\Delta(z) = 0$
+from each algebraic seed (perturbed by $0.1i$ to enter $\mathbb{C}$)
+converges at depths $n = 1, 2, 3$ to a complex critical
 point with residual $\lesssim 10^{-13}$ in 9–11 iterations,
 empirically supporting the $O(1)$ claim.
 
@@ -143,8 +141,8 @@ that is **not known to hold**: the conjecture is open.
 
 What keeps the hypothesis from being satisfiable by fiat is that the cusp shape
 assignment $k \mapsto z_k$ is one of its parameters. Requiring a geometric
-shape, $\mathrm{Im}\, z > 0$, excludes real constants such as the
-"skeleton" $z = 2$ of an earlier revision, but a clause asserting only
+shape, $\mathrm{Im}\, z > 0$, excludes real constants such as $z = 2$,
+but a clause asserting only
 that *some* geometric shape exists is discharged by $z = i$ for every $q$,
 $x$ and $n$, since that existential is unlinked to the root index. Binding
 the shape as a parameter is what makes the conjecture constrain the cusp
@@ -152,26 +150,24 @@ data supplied to it.
 
 The conjecture then yields one consequence directly: at a root index the
 matched shape has $\mathrm{Im}\, z_k > 0$, so $z_k$ is not real and in
-particular is not the bare algebraic seed $q_0^{-k}$. The SnapPy witness
-below reaches the same conclusion by measurement.
+particular is not the bare algebraic seed $q_0^{-k}$. The SnapPy evaluation
+below reaches the same conclusion numerically.
 
 ### Empirical scope of the seeding pipeline
 
-Two computational witnesses bracket the conjecture's strong form:
+Two numerical evaluations bracket the conjecture's strong form:
 
 - **Color-tube cubic** (succeeds):
-  [q-pochhammer-seed.witness.json](../../../computations/q-pochhammer-seed.witness.json)
-  drives Newton–Raphson on $\Delta(z) = 0$ from the algebraic seeds
-  $q_0^{-k} + 0.1i$. At depths $n \leq 3$, Newton converges to
+  Newton–Raphson on $\Delta(z) = 0$ from the algebraic seeds
+  $q_0^{-k} + 0.1i$ at depths $n \leq 3$ converges to
   machine-precision residual ($\lesssim 10^{-13}$) in 9–11 iterations,
   empirically supporting the $O(1)$-steps-per-cusp prediction.
 
 - **SnapPy Thurston gluing system** (bounds the strong form):
-  [snappy-cusp-seeding.witness.json](../../../computations/snappy-cusp-seeding.witness.json)
-  measures the distance between the bare algebraic seeds and SnapPy's
+  comparing the bare algebraic seeds against SnapPy's
   tetrahedral shape parameters for $\mathtt{m004}$, $\mathtt{m003}$,
-  and the Borromean rings $\mathtt{L6a4}$. The bare seeds sit at
-  distance $\approx 0.4$–$0.9$ from the recorded $z_k$, so the
+  and the Borromean rings $\mathtt{L6a4}$ places the bare seeds at
+  distance $\approx 0.4$–$0.9$ from the converged $z_k$, so the
   pole-to-shape correspondence is not the literal identity
   $q_0^{-k} = z_k$. Each seed is paired against
   the tetrahedral shape parameters, so what is measured is indexed by

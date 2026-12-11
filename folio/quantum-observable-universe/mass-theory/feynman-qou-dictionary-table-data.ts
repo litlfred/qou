@@ -1,7 +1,11 @@
 import { table } from "../../schema/builders";
 export default table({
   label: "tbl:feynman-qou-dictionary-table-data",
-  title: "Data table from rem:feynman-qou-dictionary",
-  uses: ["rem:feynman-qou-dictionary"],
+  title: "Dictionary between Feynman path-integral functionals and categorical Hecke–Markov traces",
+  uses: [
+    "lem:feynman-eigenbasis-decomposition",
+    "thm:feynman-history-vs-spectral-collapse",
+    "rem:feynman-qou-dictionary",
+  ],
   tags: ["extracted-table"],
 });

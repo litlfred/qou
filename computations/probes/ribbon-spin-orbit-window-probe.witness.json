@@ -1,0 +1,301 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-11-29T02:31:15.034815+00:00",
+  "commitSha": "6c0e79bc218a8783b8ce3c1ebd169bad5f8ea340",
+  "assertions": [
+    {
+      "name": "ribbon_twist_2ell_plus_1_shape_rational_and_85dps",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "source": "RibbonTwistSpinOrbitShapeAndWindow.lean §1: theta_{2ell+1} * theta_{2ell-1}^-1 == A^{4(2ell+1)}, max_err=6.50936e-95"
+    },
+    {
+      "name": "unsubtracted_gap126_eq_gap40_collision_zero_raw_7of7",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "source": "RibbonTwistSpinOrbitShapeAndWindow.lean §2: E(2g_{9/2})-E(3p_{1/2}) == E(1g_{9/2})-E(2p_{1/2}) == omega - 18D - 6C (0/3321 raw 7/7)"
+    },
+    {
+      "name": "exact_rational_intruder_cones_and_non_singleton_interior",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "source": "RibbonTwistSpinOrbitShapeAndWindow.lean §2-§3: Cone1 area=80921/29272320, Cone2A area=70177001/18335477160, Cone2B(<=168) area=163663092721/1354810287175800, interior (13/200,1/40)!=(27/400,1/40)"
+    },
+    {
+      "name": "a5_spin_doubled_multiplet_cap_lt_12_and_14",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "source": "RibbonTwistSpinOrbitShapeAndWindow.lean §4: sum d_i^2 = 60, max(2d) = 10 < 12 < 14"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 0,
+  "computation": "ribbon-spin-orbit-window-probe",
+  "scriptFile": "ribbon_spin_orbit_window_probe.py",
+  "scriptHash": "16f9fb26db57",
+  "scriptCommitSha": "6c0e79bc218a8783b8ce3c1ebd169bad5f8ea340",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "19a366969fc47ce0"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/ribbon_spin_orbit_window_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/ribbon_spin_orbit_window_probe.py"
+  },
+  "description": "85-dps proton-pinned verification of the parameter-free Jones-Wenzl ribbon-twist 2*ell + 1 spin-orbit shape identity, exact rational polyhedral intruder cones (unsubtracted, centroid-subtracted, and zero-false-positive 7/7 global gap dominance), A_5 icosahedral spin-doubled cap (2d <= 10 < 12 < 14), and honest S_leak window audit.",
+  "parameters": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "q0_anchor": "proton"
+  },
+  "data": {
+    "ribbon_twist_spin_orbit_85dps": {
+      "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "a0_fourth_root_q0_85dps": "1.026428376000906097402390928082748446442228193976304083311289369059512672616381216443",
+      "ln_q0_85dps": "0.1043407203195195123159062799730723970537442808289843032508622589520012975758353454061",
+      "q0_minus_1_85dps": "0.1099785827513808075916690956107688798744991218735787360728142401817989635744830211371",
+      "max_rel_err_ell_1_to_12": "6.50936164604e-95",
+      "sample_doublets_ell_1_to_6": [
+        {
+          "ell": 1,
+          "n_plus": 3,
+          "n_minus": 1,
+          "casimir_diff_4_2ell_plus_1": 12,
+          "theta_ratio_q0_pow_2ell_plus_1_85dps": "1.367551836951385187966724029909361000711097520772767876605907474103829544207030845487",
+          "log_theta_ratio_over_ln_q0": "3"
+        },
+        {
+          "ell": 2,
+          "n_plus": 5,
+          "n_minus": 3,
+          "casimir_diff_4_2ell_plus_1": 20,
+          "theta_ratio_q0_pow_2ell_plus_1_85dps": "1.684895596916220320078909319334536548761439043103402288316728685916253949086282714388",
+          "log_theta_ratio_over_ln_q0": "5"
+        },
+        {
+          "ell": 3,
+          "n_plus": 7,
+          "n_minus": 5,
+          "casimir_diff_4_2ell_plus_1": 28,
+          "theta_ratio_q0_pow_2ell_plus_1_85dps": "2.075879755195403891278818515652338724800808411240492829746493386192384145031618688863",
+          "log_theta_ratio_over_ln_q0": "7"
+        },
+        {
+          "ell": 4,
+          "n_plus": 9,
+          "n_minus": 7,
+          "casimir_diff_4_2ell_plus_1": 36,
+          "theta_ratio_q0_pow_2ell_plus_1_85dps": "2.557592746943598482591002503981425208440179055037323724026866210905703089763335013849",
+          "log_theta_ratio_over_ln_q0": "9"
+        },
+        {
+          "ell": 5,
+          "n_plus": 11,
+          "n_minus": 9,
+          "casimir_diff_4_2ell_plus_1": 44,
+          "theta_ratio_q0_pow_2ell_plus_1_85dps": "3.1510884206309757311343736985043593897060599433770733504251296939282411586540339158",
+          "log_theta_ratio_over_ln_q0": "11"
+        },
+        {
+          "ell": 6,
+          "n_plus": 13,
+          "n_minus": 11,
+          "casimir_diff_4_2ell_plus_1": 52,
+          "theta_ratio_q0_pow_2ell_plus_1_85dps": "3.882306221934865770761730210721035902575201923458380244674576630901874803914423114282",
+          "log_theta_ratio_over_ln_q0": "13"
+        }
+      ]
+    },
+    "exact_rational_polyhedral_windows": {
+      "cone1_unsubtracted_major_shell_separation": {
+        "vertex_count": 7,
+        "vertices_c_d": [
+          [
+            "0",
+            "1/40"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1/10",
+            "0"
+          ],
+          [
+            "9/80",
+            "1/80"
+          ],
+          [
+            "7/66",
+            "5/264"
+          ],
+          [
+            "10/99",
+            "2/99"
+          ],
+          [
+            "13/315",
+            "19/630"
+          ]
+        ],
+        "exact_area": "80921/29272320",
+        "area_85dps": "0.002764420449079539988630897721806812715903624994534085443176352267261358170449079539989",
+        "c_over_omega_open_interval": [
+          "0",
+          "9/80"
+        ],
+        "c_over_omega_width": "9/80",
+        "d_over_omega_half_open_interval": [
+          "0",
+          "19/630"
+        ]
+      },
+      "cone2a_centroid_subtracted_major_shell_separation": {
+        "vertex_count": 7,
+        "vertices_c_d": [
+          [
+            "1/10",
+            "0"
+          ],
+          [
+            "9/73",
+            "1/73"
+          ],
+          [
+            "27/221",
+            "5/221"
+          ],
+          [
+            "5/42",
+            "1/42"
+          ],
+          [
+            "9/164",
+            "19/492"
+          ],
+          [
+            "0",
+            "1/33"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "exact_area": "70177001/18335477160",
+        "area_85dps": "0.00382738885863824446006399977430421014470070109699833958398058946397225912172552372234",
+        "c_over_omega_open_interval": [
+          "0",
+          "9/73"
+        ],
+        "c_over_omega_width": "9/73",
+        "d_over_omega_half_open_interval": [
+          "0",
+          "19/492"
+        ]
+      },
+      "cone2b_zero_fp_7of7_global_gap_dominance_cum140": {
+        "chamber_count": 18,
+        "exact_total_area": "2100105295846559/11523692310280850700",
+        "area_85dps": "0.0001822423958658590820663274348306783707850144428309687439251675443762777754645413058036",
+        "c_over_omega_open_interval": [
+          "20/403",
+          "27/325"
+        ],
+        "c_over_omega_width": "337/10075",
+        "d_over_omega_open_interval": [
+          "1/65",
+          "1/33"
+        ]
+      },
+      "cone2b_zero_fp_7of7_global_gap_dominance_cum168": {
+        "chamber_count": 10,
+        "exact_total_area": "163663092721/1354810287175800",
+        "area_85dps": "0.0001208014836248162464526351089579723185591581401959785967830837430639717883758242821812",
+        "c_over_omega_open_interval": [
+          "15/299",
+          "27/325"
+        ],
+        "c_over_omega_width": "246/7475",
+        "d_over_omega_open_interval": [
+          "1/65",
+          "8/299"
+        ]
+      },
+      "principal_hexagonal_chamber_cum184": {
+        "vertex_count": 6,
+        "vertices_c_d": [
+          [
+            "10/149",
+            "3/149"
+          ],
+          [
+            "4/53",
+            "1/53"
+          ],
+          [
+            "13/176",
+            "1/44"
+          ],
+          [
+            "29/430",
+            "11/430"
+          ],
+          [
+            "41/676",
+            "17/676"
+          ],
+          [
+            "17/274",
+            "3/137"
+          ]
+        ],
+        "exact_area": "1619052849/27674547517760",
+        "interior_witness_1_c_d": [
+          "13/200",
+          "1/40"
+        ],
+        "interior_witness_2_c_d": [
+          "27/400",
+          "1/40"
+        ]
+      }
+    },
+    "honest_s_leak_proton_scale_audit": {
+      "ln_q0_85dps": "0.1043407203195195123159062799730723970537442808289843032508622589520012975758353454061",
+      "q0_minus_1_85dps": "0.1099785827513808075916690956107688798744991218735787360728142401817989635744830211371",
+      "four_ln_q0_85dps": "0.4173628812780780492636251198922895882149771233159372130034490358080051903033413816245",
+      "q0_minus_1_sq_85dps": "0.01209528866400231608646632231409842510068317916984232933765844580368610238182700605967",
+      "ln_q0_in_cone1_c_projection": true,
+      "ln_q0_in_cone2b_c_projection": false,
+      "q0_minus_1_in_cone1_c_projection": true,
+      "q0_minus_1_in_cone2b_c_projection": false,
+      "bare_4_ln_q0_exceeds_cone1_c_upper_bound": true,
+      "bare_q0_minus_1_sq_below_cone2b_d_lower_bound": true,
+      "s_leak_verdict": "2*ell + 1 spin-orbit shape is parameter-free from Jones-Wenzl ribbon twist; C/omega lies in positive-width open rational cones (width 9/80 for major-shell separation, 246/7475 for strict 7/7 zero-FP gap dominance), where bare ln(q_0) and q_0 - 1 lie inside Cone 1 (0, 9/80) but exceed Cone 2B's 27/325 upper bound without the 3D radial Woods-Saxon reduction; deriving C/hbar_omega & D/hbar_omega from the framework remains open (Refs: qou-frso, qou-mgq3)."
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

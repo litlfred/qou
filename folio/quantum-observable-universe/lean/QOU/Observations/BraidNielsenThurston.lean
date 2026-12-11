@@ -83,14 +83,16 @@ theorem trace_carrier : (A * Binv).trace = 3 := by
 /-- **Least pseudo-Anosov trace**: an integer `t` with `|t| > 2` has `|t| ≥ 3`. -/
 theorem least_pA_trace (t : ℤ) (ht : 2 < |t|) : 3 ≤ |t| := by omega
 
-/-- **Golden dilatation**: if `s² = 5` and `λ = (3 + s)/2`, then `λ + λ⁻¹ = 3`. -/
-theorem golden_dilatation {K : Type*} [Field K] [CharZero K] (s : K) (hs : s ^ 2 = 5) :
-    (3 + s) / 2 + ((3 + s) / 2)⁻¹ = 3 := by
-  have h : (3 + s) ≠ 0 := by
-    intro h0
-    have : s = -3 := by linear_combination h0
-    rw [this] at hs; norm_num at hs
-  field_simp
-  linear_combination hs
+/-- **Golden dilatation**: if `s² = 5` and `λ = (3 + s)/2`, then `λ + λ⁻¹ = 3`. Stated over any
+commutative ring in which `2` is invertible: `λ` is then a unit, with inverse `(3 − s)/2`. -/
+theorem golden_dilatation {K : Type*} [CommRing K] [Invertible (2 : K)] (s : K) (hs : s ^ 2 = 5) :
+    (3 + s) * ⅟2 + Ring.inverse ((3 + s) * ⅟2) = 3 := by
+  have h2 : (2 : K) * ⅟2 = 1 := mul_invOf_self _
+  have hu : (3 + s) * ⅟2 * ((3 - s) * ⅟2) = 1 := by
+    linear_combination (-(⅟2 : K) ^ 2) * hs + (2 * ⅟2 + 1 : K) * h2
+  have hinv : Ring.inverse ((3 + s) * ⅟2) = (3 - s) * ⅟2 :=
+    Ring.inverse_unit (⟨(3 + s) * ⅟2, (3 - s) * ⅟2, hu, by rw [mul_comm]; exact hu⟩ : Kˣ)
+  rw [hinv]
+  linear_combination 3 * h2
 
 end QOU.Observations.BraidNielsenThurston

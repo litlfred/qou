@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/prop-categorical-proton-unique",
@@ -26,7 +25,7 @@
     "uniqueness",
     "proton"
   ],
-  "leanRef": "qou:QOU.CategoricalProton.unique_up_to_isotopy",
+  "leanRef": "qou:QOU.CategoricalProton.unique_normal_form",
   "text": "categorical-proton-unique.md",
   "leanSource": "categorical-proton-unique.lean",
   "provenance": "authored"

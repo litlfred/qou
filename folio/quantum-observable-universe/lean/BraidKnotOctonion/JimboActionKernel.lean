@@ -624,7 +624,7 @@ end Kernel
 
 section Blocks
 
-open YoungDiagram QOU.Mathlib SeminormalRep
+open YoungDiagram QOU.Mathlib _root_.PermInversion SeminormalRep
 
 variable {L : Type*} [Field L] [LinearOrder L] [IsStrictOrderedRing L]
 
@@ -711,7 +711,7 @@ end Blocks
 
 section Dimension
 
-open YoungDiagram QOU.Mathlib SeminormalRep
+open YoungDiagram QOU.Mathlib _root_.PermInversion SeminormalRep
 open QOU.SchurWeyl.WtraceRadicalIdeal (TwoRowIdx)
 
 variable {L : Type*} [Field L] [LinearOrder L] [IsStrictOrderedRing L]

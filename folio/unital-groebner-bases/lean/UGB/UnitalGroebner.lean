@@ -1,7 +1,5 @@
-import UGB.UnitalGroebner.UnitalGroebnerBasis
-import UGB.UnitalGroebner.buchberger
-import UGB.UnitalGroebner.generator_choice
-import UGB.UnitalGroebner.lemma_generator_choice
-import UGB.UnitalGroebner.pbw_corollary
 import UGB.UnitalGroebner.s_polynomial_decomposition
-import UGB.UnitalGroebner.unital_groebner_decomposition
+import UGB.UnitalGroebner.Definitions
+import UGB.UnitalGroebner.Errata
+import UGB.UnitalGroebner.MainTheorem
+import UGB.UnitalGroebner.NormalFormsRing

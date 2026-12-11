@@ -1,0 +1,64 @@
+{
+  "schema": "witness/v1",
+  "probe": "qbeta_lepton_coupling_configurations_probe",
+  "issue": 10846,
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874",
+  "preregistered": "see module docstring (written before running)",
+  "fermi_channel": {
+    "R3_M_F_general_superposition": "1",
+    "R1_general": "2",
+    "R2_general": "2*q**2/(q**2 + 1)**3",
+    "per_doublet": [
+      {
+        "doublet": "doublet_1",
+        "lowest_vector": [
+          "0",
+          "0",
+          "0",
+          "-q",
+          "0",
+          "1",
+          "0",
+          "0"
+        ],
+        "R3_M_F": "1",
+        "R3_M_F_sq_at_q0": "1.0",
+        "R1_config_count": "2",
+        "R1_at_q0": "2.0",
+        "R2_stationary": "2*q**2/(q**2 + 1)**3",
+        "R2_at_q0": "0.22158788095358816808",
+        "norm_sq_of_E_n": "1"
+      },
+      {
+        "doublet": "doublet_2",
+        "lowest_vector": [
+          "0",
+          "0",
+          "0",
+          "-q**2",
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        "R3_M_F": "1",
+        "R3_M_F_sq_at_q0": "1.0",
+        "R1_config_count": "2",
+        "R1_at_q0": "2.0",
+        "R2_stationary": "2*q**2/(q**2 + 1)**3",
+        "R2_at_q0": "0.22158788095358816808",
+        "norm_sq_of_E_n": "1"
+      }
+    ]
+  },
+  "gamow_teller_channel": {
+    "spin_vector_completeness_sum": "3",
+    "q_analogue_[3]_q0": "3.0437062085325219894",
+    "g_A0_corpus": "1.2545035220866090027",
+    "1+3gA2": "5.7213372607831212452",
+    "1+[3]gA2": "5.7901211777405056622",
+    "tau_bare_classical_s": "959.711294342125",
+    "tau_bare_if_q_deformed_s": "948.310375441348"
+  }
+}

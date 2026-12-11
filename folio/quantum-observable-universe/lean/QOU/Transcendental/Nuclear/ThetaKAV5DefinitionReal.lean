@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import QOU.Nuclear.ThetaKHeatKernelDefinitionAndC3Bridge
 import QOU.Nuclear.ChannelMeridianIdentification
-import QOU.Nuclear.DeltaLambdaT5Assembly
+import QOU.Transcendental.Nuclear.DeltaLambdaT5Assembly
 import QOU.Nuclear.ThetaRealityBound
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -44,7 +44,7 @@ Rule 13a / anti-fit discipline (`0 sorry`, `0` custom axioms, `0` anchor inversi
    remaining open `k = 1` seed `c₁` is isolated in the §3b carrier `DepthTwoThetaKSeedSpec` (`0` instances).
 
 -- Ref: [neumann-zagier1985] W. D. Neumann, D. Zagier, Topology 24 (1985), 307–332, §1.
--- Ref: [garoufalidis-gu-marino2023peacock] S. Garoufalidis, J. Gu, M. Mariño, Commun. Math. Phys. 400 (2023).
+-- Ref: [garoufalidis-gu-marino2023peacock] S. Garoufalidis, J. Gu, M. Mariño, Res. Math. Sci. 10 (2023), Paper No. 29; arXiv:2012.00062, §3.1 eq. (60).
 -/
 
 set_option autoImplicit false

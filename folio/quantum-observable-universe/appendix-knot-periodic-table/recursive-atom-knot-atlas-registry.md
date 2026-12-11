@@ -1,4 +1,4 @@
-This registry records the full derivation of [Recursive atom-knot atlas at $q_0$ — particles to atoms via Markov-NF braids and hyperbolic-knot closures](#prop:recursive-atom-knot-atlas): the methodology classification, notation legend, braid-closure gallery, the per-level atlas, and the per-element AME 2020 cross-reference. It carries no logical content beyond the proposition it supports.
+This registry records the full derivation of [Recursive atom-knot atlas at $q_0$ — particles to atoms via Markov-NF braids and hyperbolic-knot closures](#def:recursive-atom-knot-atlas): the methodology classification, notation legend, braid-closure gallery, the per-level atlas, and the per-element AME 2020 \cite{ame2020} cross-reference. It carries no logical content beyond the proposition it supports.
 
 This atlas identifies the specific knot or link for each confined braid at the :refterm[aether]{#aether} value $q_0$, verifying whether its invariant reproduces the measured mass or binding energy. A single $q_0$-indexed registry enables recursive construction of composite entries from nucleon and $\alpha$-cluster constituents, ensuring uniform comparison against the AME 2020 reference. Where a free-nucleon entry lists an absolute mass in MeV, that figure is the dimensionless ratio $\mathfrak{m}/m_e$ rendered against the $m_e$ scale (the leptonic mass calibration unit $m_e$), not an independent absolute-mass prediction; the framework's predictive content is the ratio, the binding energy, and the mass splitting. The precise identification mechanics are detailed below; a layered extension then applies this machinery to every isotope.
 
@@ -10,7 +10,7 @@ Every entry carries a **methodology tag** recording its derivation method.
 |---|---|---|
 | `principled-derivation` | Knot is the closure of an explicit $\sigma$-braid word in $H_{n_0}(q_0)$ from [Confined particle](#def:confined-particle); $\mathrm{Vol}_{\mathrm{hyp}}$ computed at $\geq 50$ decimal digits via `hp_volume_of_link_closure(braid_word, digits=50)`. | electron $\sigma_0\sigma_1\sigma_0$ $\to$ Hopf link $L_H$, proton/neutron $(\sigma_1 \sigma_2^{-1})^3$ $\to$ $\mathcal{B}_3$. |
 | `principled-gb-nf` | Trivial-NF entries: a single strand (unknot $0_1$) or the pure identity $\mathbf{1}$. | neutrino ($0_1$), quark; the bare photon (identity $\mathbf{1}$, not the unknot). |
-| `manual-historical-volume-match` | Knot was identified in earlier work via volume-match against AME; the GB-NF derivation in $H_{n_0}(q_0)$ has not been computed. **⚠ This tier is AME-inverted**: the knot was chosen as the one whose volume is closest to $B_\mathrm{AME}/\rho$, which is a form of AME-driven fitting — so binding figures quoted from these volumes are **circular, not predictions**. | ${}^2$H = $6_2$, ${}^{3}$H = $8_{11}$, ${}^{3}$He = $L_{6a4}$. |
+| `manual-historical-volume-match` | Knot was identified in earlier work via volume-match against AME; the GB-NF derivation in $H_{n_0}(q_0)$ has not been computed. **Caveat — this tier is AME-inverted**: the knot was chosen as the one whose volume is closest to $B_\mathrm{AME}/\rho$, which is a form of AME-driven fitting — so binding figures quoted from these volumes are **circular, not predictions**. | ${}^2$H = $6_2$, ${}^{3}$H = $8_{11}$, ${}^{3}$He = $L_{6a4}$. |
 | `magic-A-formula` | Algebraic shell-closure formula $A \cdot 8G$ for double-magic light nuclei; no single hyperbolic knot. | ${}^{4}$He. |
 | `recursive-on-⁴He` | Built from $n \cdot {}^{4}\mathrm{He} + n_{\alpha\alpha} \cdot c_{\alpha\alpha}$ recursion; principled given ${}^{4}$He. | ${}^{8}$Be–${}^{40}$Ca. |
 
@@ -46,7 +46,7 @@ The following closures appear in the atlas, providing the braid word and its clo
 
 ### $\widehat{\sigma_1^3}$ in $B_2$ — the **trefoil $3_1 = T_{2, 3}$**
 
-Word: $\sigma_1^3$. Closure: the **trefoil knot** ($T_{2, 3}$, left-handed, or simplest nontrivial prime knot). Used for: the backup reading of the electron ($e^-$; the ruled electron is $\sigma_0\sigma_1\sigma_0$, below), and as the nucleon binding factor in $H_3$. Hyperbolic volume: $0$ (torus knot).
+Word: $\sigma_1^3$. Closure: the **trefoil knot** ($T_{2, 3}$, left-handed, or simplest nontrivial prime knot). Used for: the two-strand torus-knot reading of the electron ($e^-$; the three-strand electron braid is $\sigma_0\sigma_1\sigma_0$, below), and as the nucleon binding factor in $H_3$. Hyperbolic volume: $0$ (torus knot).
 
 ### $\widehat{(\sigma_1 \sigma_2^{-1})^3}$ in $B_3$ — **Borromean rings $\mathcal{B}_3$**
 
@@ -87,7 +87,7 @@ This inventory lists hyperbolic-knot identifications and their methodology tags.
 | Row | Content |
 |--:|---|
 | Braid (NF) | $T_w = \mathbf{1} \in H_1(q_0)$. Closure $\widehat{T_w} = 0_1$ (unknot). |
-| Prediction | $m_\nu \approx 0$ MeV (CODATA upper bound $\lesssim 1$ eV). Confinement at $q_0$: by definition Frobenius-PSD ($\Phi^* = \mathbf{1}$). |
+| Prediction | $m_\nu \approx 0$ MeV (CODATA \cite{codata2022} upper bound $\lesssim 1$ eV). Confinement at $q_0$: by definition Frobenius-PSD ($\Phi^* = \mathbf{1}$). |
 
 **Photon $\gamma$** (4 polarisation $\times$ chirality components)
 
@@ -134,7 +134,7 @@ This inventory lists hyperbolic-knot identifications and their methodology tags.
 |--:|---|
 | Braid (NF) | $T_w = (\mathfrak{p}\text{-braid}) \oplus (\mathfrak{n}\text{-braid}) \oplus L_H$ in $H_6(q_0)$. Closure recorded as $\widehat{T_w} = K_{6_2}$ (hyperbolic, $\mathrm{Vol} = 4.4008$) — **asserted, not computed**; see Provenance. |
 | Prediction | $B_\mathrm{pred} = 1 \cdot m_e \cdot \mathrm{Vol}(K_{6_2}) = 2.249$ MeV vs $B_\mathrm{AME} = 2.225$, **err = +1.09%** — **not a prediction**; the knot was selected by matching this quantity (see Provenance). |
-| **Provenance ⚠** | **$6_2$ is AME-inverted and the deuteron assignment is UNDETERMINED.** (i) The knot was chosen as the one whose volume is closest to $B_\mathrm{AME}/\rho$, which is a form of AME-driven fitting — so the $+1.09\%$ agreement is circular and inadmissible as a derivation. (ii) The closure claim is not a computation: the canonical mass word is **not a braid word** (five of its letters are averaged crossings, $\mathbb{C}$-linear combinations in $H_6(q)$), and every live construction of it closes to a **3-component link**, whereas $6_2$ is a knot — an arity mismatch fixed by the underlying permutation, so no crossing convention resolves it. Verdict: **UNDETERMINED** — all three candidates $6_2$ / trefoil / Hopf are inadmissible. **This row flags the entry; it does not retarget it** — no alternative assignment is established either. |
+| **Provenance caveat** | **$6_2$ is AME-inverted and the deuteron assignment is UNDETERMINED.** (i) The knot was chosen as the one whose volume is closest to $B_\mathrm{AME}/\rho$, which is a form of AME-driven fitting — so the $+1.09\%$ agreement is circular and inadmissible as a derivation. (ii) The closure claim is not a computation: the canonical mass word is **not a braid word** (five of its letters are averaged crossings, $\mathbb{C}$-linear combinations in $H_6(q)$), and every live construction of it closes to a **3-component link**, whereas $6_2$ is a knot — an arity mismatch fixed by the underlying permutation, so no crossing convention resolves it. Verdict: **UNDETERMINED** — all three candidates $6_2$ / trefoil / Hopf are inadmissible. **This row flags the entry; it does not retarget it** — no alternative assignment is established either. |
 
 **Tritium ${}^{3}$H = T = $[\mathfrak{p}, \mathfrak{n}, \mathfrak{n}]_{L_H \oplus T_{2, 3}}$**
 

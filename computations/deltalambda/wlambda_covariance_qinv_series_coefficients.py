@@ -105,7 +105,9 @@ def main():
         w.add_data("rows", rows)
         w.add_assertion("qinv_series_coefficients", computed=str(int(ok)), expected="1", tolerance=0,
                         source=f"exact sqrt-count identity and mpmath 50-dps scan, n=3..{nmax}")
-        print(f"Witness: {w.save()}")
+        anchor = {"q0Anchor": "independent",
+                  "q0AnchorReason": "coefficients of a formal series in q^-1; no substrate q0 is read"}
+        print(f"Witness: {w.save(anchor)}")
     except ImportError as e:
         print(f"(witness skipped: {e})")
     return 0 if ok else 1

@@ -78,7 +78,7 @@ theorem ocneanuWeight_conventionD_pos_of_two_rows (q : R) (hq : 0 < q) (hq1 : q 
     rcases mul_eq_zero.mp this with h3 | h3
     · exact hq1 (by linarith)
     · linarith
-  rw [ocneanuWeight, ← Finset.prod_div_distrib]
+  rw [ocneanuWeight_eq_div, ← Finset.prod_div_distrib]
   refine Finset.prod_pos fun c hc => ?_
   have hi : c.1 ≤ 1 := row_le_one_of_rowLen_two_eq_zero h hc
   rw [ocneanuNumFactor_conventionD q hq21.ne' c.1 c.2]

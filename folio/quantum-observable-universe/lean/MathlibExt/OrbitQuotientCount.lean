@@ -51,7 +51,8 @@ so the bridge is what makes `orbitCount` a genuine count of orbits rather than a
 -- classical, and the `d^{c(σ)}` form is standard in any treatment of Schur–Weyl.
 -/
 
-namespace QOU.MassTheory
+namespace OrbitQuotientCount
+open _root_.OrbitCount _root_.AtomWordShadow
 
 open Equiv Equiv.Perm Finset
 
@@ -203,4 +204,4 @@ example (β : Type*) [Fintype β] [DecidableEq β] {a b : α} (h : a ≠ b) :
       = Fintype.card β ^ (Fintype.card α - 1) := by
   rw [orbitCount_invariant_functions, orbitCount, orbitDefect_swap h]
 
-end QOU.MassTheory
+end OrbitQuotientCount

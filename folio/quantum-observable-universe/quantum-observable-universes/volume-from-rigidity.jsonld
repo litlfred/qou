@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/lem-volume-from-rigidity",
@@ -13,9 +12,11 @@
   ],
   "label": "lem:volume-from-rigidity",
   "kind": "lemma",
-  "title": "Volume form from rigidity and symplectic self-duality",
+  "title": "Skew pairings are alternating; antisymmetric rank one forces rank two",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe"
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/conj-fibre-rank-naturality",
+    "papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-volume-from-rigidity"
@@ -30,7 +31,7 @@
     "category-theory",
     "volume"
   ],
-  "leanRef": "qou:QOU.Core.volume_from_rigidity",
+  "leanRef": "qou:QOU.BraidsAndKnots.FibreRankGrowth.volume_from_rigidity_of_growth",
   "text": "volume-from-rigidity.md",
   "leanSource": "volume-from-rigidity.lean",
   "provenance": "authored"

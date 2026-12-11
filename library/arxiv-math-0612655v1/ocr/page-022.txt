@@ -1,0 +1,50 @@
+Lemma 5.1. Let (G/H,g,J) be a 6-dimensional almost Hermitian homoge-
+neous space, such that the almost Hermitian structure (g,J) is nearly Kdhler.
+Then, the Lie algebras of G, H are given at one entry of the following table.
+Moreover, if G/H is simply connected it is isomorphic to the space at the end
+of the line.
+
+dim b | 5 9
+0 {0} su(2) ® su(2) SF x 93
+1 aR iR @ su(2)  su(2) SF x S8
+2 iR @iR iR © iR @ su(2) @ su(2) Sx 93
+iR@®iR | su(3) F (28)
+3 su(2) su(2) @ su(2) @ su(2) S3 x 93
+4 iR @ su(2) | aR @ su(2) © su(2) @ su(2) | $3 x $3
+iR @ su(2) | sp(2) CP?
+8 su(3) 92 se
+
+Proof. By a result of Nagy [35], the Ricci tensor of a nearly Kahler manifold
+is positive (in dimension 6, this a consequence of Gray’s theorem in that
+M is Einstein, with positive scalar curvature). Then, by Myer’s theorem, Mf
+is compact with finite fundamental group and the universal cover M of M is
+a nearly Kahler manifold of the same dimension. Moreover, if M ~ G/H is
+homogeneous, M is isomorphic to G/H where the groups G, G and H, H have
+the same Lie algebras. Consequently, we shall work with M instead of M.
+
+For an homogeneous space, we have the following homotopy sequence:
+
+- > 19(G/H) > m(H) > m(G) > m(G/H) > H/H® +0 (29)
+
+If the manifold is simply connected, this provides us for a surjective automor-
+phism y, from the fundamental group of H to the fundamental group of G. We
+shall look only at the consequences at the Lie algebra level (i.e. at the St or iR
+factors and not at the finite quotients).
+
+The second feature we use is the natural reduction to SU (3) defined in section
+2. If g and J or w are invariant for the left action of G, then, so is y = dw.
+As a consequence, the isotropy group H is a subgroup of SU(3). This leaves
+the following possibilities for b: {0}, u(1), 2u(1), su(2), u(2) = su(2) @ u(1) and
+su(3). Next, to find g, we use the fact that the difference between the dimensions
+of the two algebras is 6, the dimension of the manifold, and the existence of ?
+above. The latter allows us to eliminate the following : g = su(2) ® 3u(1) o
+6u(1) for b = {0} and g = su(3) @ u(1) for 6 = su(2). Table (28) is a list of the
+remaining cases.
+
+Now, § acts as a subgroup of su(3) on the 6-dimensional space m. Using
+this, we determine the isotropy representation and the embedding of H into G.
+In particular we show, when g = 6 @ su(2) ® su(2), that G/H is isomorphic
+to S° x $3 and G contains SU(2) x SU(2) acting on the left. So the nearly
+Kahler structures arising from these cases will always induce a left-invariant
+
+22

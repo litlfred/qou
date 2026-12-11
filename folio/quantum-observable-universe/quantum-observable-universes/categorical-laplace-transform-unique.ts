@@ -1,15 +1,14 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:categorical-laplace-unique",
+export default conjecture({
+  label: "conj:categorical-laplace-unique",
   title: "Uniqueness of the categorical Laplace transform",
-  lean: { ref: "qou:QOU.CategoricalLaplace.unique",
-    validation: "not_checked",
-  },
   uses: [
     "prop:categorical-laplace-exists",
     "prop:q-exponential-unique",
+    "conj:categorical-laplace-monoidal",
+    "def:frobenius-pairing",
   ],
-  proofs: ["prf:categorical-laplace-unique"],
-  tags: ["uniqueness", "laplace"],
+  tracking: ["qou-gm4q"],
+  tags: ["uniqueness", "laplace", "conditional"],
 });

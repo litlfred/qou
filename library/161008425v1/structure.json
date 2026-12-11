@@ -1,0 +1,321 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "161008425v1",
+ "source": {
+  "file": "1610.08425v1.pdf",
+  "sha256": "852de8cbbb9af0dd6a828157e9420a18d772dfce1f5c7fb8527a1fb984a0c7bc",
+  "bytes": 4399726,
+  "pages": 18,
+  "text_source": "embedded",
+  "extractor": "pymupdf",
+  "mtime": "2026-11-28T21:39:51Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": null,
+  "doi": null,
+  "title": "Nature does not rely on long-lived electronic quantum coherence for photosynthetic energy transfer",
+  "authors_raw": null,
+  "title_lines": [
+   "Nature does not rely on long-lived electronic quantum",
+   "coherence for photosynthetic energy transfer",
+   "Hong-Guang Duan,1,2,3 Valentyn I. Prokhorenko,1 Richard Cogdell,4",
+   "Khuram Ashraf,4 Amy L. Stevens,1 Michael Thorwart,2,3,\u2217R. J. Dwayne Miller1,3,5,\u2217"
+  ],
+  "abstract": null,
+  "docinfo": {
+   "Producer": "cairo 1.10.2 (http://cairographics.org)",
+   "Creator": "cairo 1.10.2 (http://cairographics.org)"
+  },
+  "title_raw": "Nature does not rely on long-lived electronic quantum coherence for photosynthetic energy transfer",
+  "title_source": "heading",
+  "title_verified": true,
+  "title_evidence": {
+   "heading": "Nature does not rely on long-lived electronic quantum coherence for photosynthetic energy transfer",
+   "text": "Nature does not rely on long-lived electronic quantum coherence for photosynthetic energy transfer",
+   "corroborated_by": [
+    "text"
+   ],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "References and Notes",
+   "page": 9,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.6,
+   "evidence": [
+    "style"
+   ],
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Acknowledgments",
+   "page": 13,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.7,
+   "evidence": [
+    "style",
+    "stock-name"
+   ],
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Supplementary Materials",
+   "page": 15,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.6,
+   "evidence": [
+    "style"
+   ],
+   "page_label": null
+  }
+ ],
+ "toc_source": "inferred",
+ "toc_undetermined_reason": null,
+ "figures": [
+  {
+   "kind": "figure",
+   "number": "1",
+   "title": "Spectroscopy of the FMO complex: (a) 2D photon echo spectra for different wait-",
+   "page": 16,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "2",
+   "title": "Analysis of the FMO spectra: (a) 2D decay associated spectra (2DDAS). The left",
+   "page": 17,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "3",
+   "title": "Time dependence of off-diagonal signals: Time evolution of the real part of the cal-",
+   "page": 18,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  }
+ ],
+ "pages": [
+  {
+   "physical": 1,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 2,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 3,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 4,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 5,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 6,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 7,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 8,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 9,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 10,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 11,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 12,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 13,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 14,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 15,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 16,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 17,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 18,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 9,
+   "n_chars": 17216,
+   "n_words": 2667,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-000-references-and-notes",
+   "number": null,
+   "title": "References and Notes",
+   "level": 1,
+   "page_start": 9,
+   "page_end": 13,
+   "n_chars": 7353,
+   "n_words": 1106,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-001-acknowledgments",
+   "number": null,
+   "title": "Acknowledgments",
+   "level": 2,
+   "page_start": 13,
+   "page_end": 15,
+   "n_chars": 654,
+   "n_words": 93,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-002-supplementary-materials",
+   "number": null,
+   "title": "Supplementary Materials",
+   "level": 2,
+   "page_start": 15,
+   "page_end": 18,
+   "n_chars": 2886,
+   "n_words": 501,
+   "label_start": null,
+   "label_end": null
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 3,
+  "toc_inferred_entries": 3,
+  "toc_inferred_mean_confidence": 0.633,
+  "toc_inferred_empty_share": 0.0,
+  "toc_inferred_method": "font",
+  "figure_entries": 3,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 4,
+  "chars_total": 28109,
+  "furniture_lines_stripped": 0
+ }
+}

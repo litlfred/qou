@@ -1,6 +1,14 @@
 {
   "$schema": "folio-reference/v1",
   "id": "gellmannoakesrenner1968",
+  "library": {
+    "docId": "behavior-of-current-divergences-undersu3su3",
+    "dir": "library/behavior-of-current-divergences-undersu3su3",
+    "pdf": "library/behavior-of-current-divergences-undersu3su3/Behavior_of_Current_Divergences_underSU3SU3.pdf",
+    "stage": "candidates",
+    "pages": 5,
+    "sections": 5
+  },
   "type": "article-journal",
   "title": "Behavior of Current Divergences under SU(3) x SU(3)",
   "author": [
@@ -28,5 +36,6 @@
       ]
     ]
   },
-  "DOI": "10.1103/PhysRev.175.2195"
+  "DOI": "10.1103/PhysRev.175.2195",
+  "note": "Held at library/behavior-of-current-divergences-undersu3su3/."
 }

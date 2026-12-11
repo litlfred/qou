@@ -5,16 +5,16 @@ export default conjecture({
   title:
     "$\\mathfrak{Q}_\\beta$ precision-ladder $\\S 4(a)$ gate — the log-correction generating function $g(u) = \\sum_{k \\ge 2} c_k u^k$ has a unique dominant simple pole at $u_{\\text{aether}}$",
   lean: {
-    ref: "qou:QOU.Nuclear.QBeta.RadiusOfConvergenceGate.qbeta_g_simple_pole_at_u_substrate",
+    ref: "qou:QOU.QBeta.RadiusOfConvergenceGate.qbeta_g_simple_pole_at_u_substrate",
     validation: "not_checked",
   },
   uses: [
     "prop:q-beta-bar-even-kernel-invariant",
-    "prop:q-beta-c-k-recursion-from-habiro-q-difference",
+    "conj:q-beta-c-k-recursion-from-habiro-q-difference",
     "prop:q-beta-c-2-eq-neg-one-structural",
     "conj:qbeta-c-k-closed-forms",
   ],
-  cites: ["jones1987", "wenzl1988", "habiro2004"],
+  cites: ["jones1987", "wenzl1988", "habiro2004", "codata2022"],
   computation: {
     engine: "python+mpmath",
     script:
@@ -33,6 +33,11 @@ export default conjecture({
     "open-rd",
   ],
   authorNotes: [
+    {
+      kind: "deprecated",
+      date: "2026-11-28",
+      body: "Conjecture audit M2 (docs/audits/2026-11-28-conjecture-audit-M2.md): verdict EMPIRICAL-IN-STATEMENT. c_k for k >= 4 are calibrated to CODATA, u_substrate is a decimal at the stale pin, and the Lean has two axioms. Kept for the record; not to be reworked on its old basis.",
+    },
     {
       kind: "note",
       date: "2026-08-08",

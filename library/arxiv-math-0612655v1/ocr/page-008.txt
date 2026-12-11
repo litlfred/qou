@@ -1,0 +1,48 @@
+2 The case of S? x S*: the natural reduction to
+SU(3)
+
+In [83], Ledger and Obata gave a procedure to construct a nearly Kahler 3-
+symmetric space for each compact Lie group G. The Riemannian product G x
+Gx G has an obvious automorphism of order 3, given by the cyclic permutation,
+whose fixed point set is the diagonal subgroup AG = {(x,2,x) | x € G} ~G.
+The resulting homogeneous space is naturally isomorphic to G x G: to fix things,
+we shall identify (x,y) with [z,y,1]. In other words, we get a 3-symmetric
+structure on G x G, invariant for the action:
+
+(hi, ho, hs), (a, y)) + (Iaxhs', hoyhs*)
+
+Now, let g be an Ad(G)-invariant scalar product on g, representing a biinvariant
+metric on G. We choose, for the Ad(AG)-invariant complement of 6g (the
+Lie algebra of AG) in gg @g, m = {0} ®g Gg, the sum of the last two
+factors, so that the restriction of q®q@q to m defines a naturally reductive
+metric g which is not the biinvariant metric of G x G. Indeed, the vector
+(X,Y) €g9@g~T.(G x G) is identified with (0, Y — X,X) € m so we have the
+explicit formula ge((X,Y), (X’,Y’)) = q(¥ — X,Y’ — X') + q(X, X’).
+Following this procedure and setting G = SU(2) ~ S°, we obtain a 6-
+dimensional example: S$? x S*. In this section we will look for nearly Kahler
+
+structures on S® x S$? invariant for the smaller group
+
+SU(2) x SU(2) <= SU(2) x SU(2) x SU(2)
+(hi, ha) ad (hi, ha, 1)
+
+or for the left. action of SU(2) x SU(2) on itself. Such a structure is then simply
+given by constant tensors on the Lie algebra su(2) @ su(2). The latter is a 6-
+dimensional vector space so, for example, the candidates for the metric belong
+to a 21-dimensional space S?(2su(2)). Thus, the calculations involving the Levi-
+Civita connection as in definition [I.2]are too hard and we shall look for another
+strategy.
+
+Nearly Kahler manifolds in dimension 6 are special. In particular they’re
+always Einstein [25] and possess a Killing spinor [27]. But the most important
+feature, for us, is a natural reduction to SU(3). Indeed, an SU(3)-structure in
+dimension 6, unlike an almost Hermitian structure, may be defined, without the
+metric, only by means of differential forms. This should be compared to the
+fact that a G2-structure is determined by a differential 3-form on a 7-manifold.
+
+In first approach, an SU(3)-manifold is an almost Hermitian manifold with
+a complex volume form (a complex 3-form of type (3,0) and constant norm)
+W. This complex 3-form can be decomposed into real and imaginary parts:
+WwW =7y+i¢ where
+
+VX ETM, ixb=usrxd (7)

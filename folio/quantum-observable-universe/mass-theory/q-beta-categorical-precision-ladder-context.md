@@ -67,8 +67,8 @@ $q_0$-independent by definition. It is not **proved**: the $N{=}2$ factor is re-
 rather than derived. And it is Taylor-exact *for that series* — the
 normalised series (cosine factor inside) has $\tilde c_2 = c_2 - 1/8 = -9/8$; $c_k$ for $k \geq 3$ are at present **structural
 near-matches** — their empirical value swings with the $q_0$ anchor
-(e.g. $c_3$: $-2.0202$ at the on-hold muon-ratio $q_0$, $-2.0693$ at the proton-pinned
-$q_0$), so they are not yet Taylor-exact derivations. A near-match that
+(e.g. $c_3$, a unit-free coefficient in units of $u^3\approx6.2\times10^{-7}$ relative to the base $Q_\beta$: $-1.7110$ at the on-hold muon-ratio $q_0$, $-1.7605$ at the proton-pinned
+$q_0$, CODATA-2022 $Q_\beta$, $\sigma(c_3)\approx 0.79$), so they are not yet Taylor-exact derivations. A near-match that
 beats the experimental target is a genuine result *and* not a
 derivation. The permanent
 upgrade is to identify the $\mathfrak{Q}_\beta$ **Habiro element** whose Taylor
@@ -162,10 +162,9 @@ canonical basis or a Khovanov–Rozansky spectral sequence.
 
 Tables 2 and 3 above are computed
 at the muon-anchored $q_0$, using the half-argument phase parameter $z = \sqrt{q}/(q+1)$, with $c_4 = c_3 b^4$ and
-$c_5 = -(b^2 + 1/2)$. That producer is the first in the corpus to evaluate the
-boxed five-rung product itself: the block's previously declared producer
-stops at $N=3$, carries no $c_5$, and is
-not the generator of these tables at all — its own witness records
+$c_5 = -(b^2 + 1/2)$. This evaluation computes the
+boxed five-rung product directly, whereas an earlier three-rung calculation
+stopped at $N=3$, carried no $c_5$, and recorded
 $\varepsilon_{N=1} = 674.83$ ppm against the $+73.80$ ppm of the $N=1$ row,
 because its first rung is $\cos(\alpha_{N=1})$ rather than the boxed
 $\cos(\alpha - b\hbar_q^2/2)$.
@@ -176,7 +175,7 @@ $\sim 0$ ppb in table 2 and $+0.04$ ppb in table 3; the headline residual was
 quoted as $-0.0066$ ppm.
 
 *The sign.* The published headline was negative. It cannot be: $\mathfrak{Q}_\beta^A$
-sits 1677 ppm above CODATA and every live rung factor is below 1, so the ladder
+sits 1677 ppm above CODATA \cite{codata2018} and every live rung factor is below 1, so the ladder
 descends to CODATA from above and a negative residual requires overshooting
 zero. Over both documented pins and all four documented $(c_4, c_5)$
 assignments the most negative fifth-rung residual is $+6.50$ ppb. This is a

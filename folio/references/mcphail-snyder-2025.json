@@ -1,10 +1,19 @@
 {
   "$schema": "folio-reference/v1",
   "id": "mcphail-snyder-2025",
+  "library": {
+    "docId": "arxiv-2509.02365v3",
+    "dir": "library/arxiv-2509.02365v3",
+    "pdf": "library/arxiv-2509.02365v3/2509.02365v3.pdf",
+    "stage": "candidates",
+    "pages": 75,
+    "sections": 48,
+    "arxiv": "2509.02365v3"
+  },
   "type": "article",
   "_comment": [
-    "Cited from QOU/QBeta/McPhailSnyderBridgeExclusion.lean, which gave arXiv:2502.04286; that number is an unrelated cs.CL paper.",
-    "Identified as this work because the held paper arXiv:2601.05136 (library/arxiv-2601.05136v2) says the state sum Z_N(K, rho, mu) is defined in [McP25a], whose bibliography entry is arXiv:2509.02365. Metadata checked against arxiv.org/abs/2509.02365 on 2026-11-22. Not ingested into library/."
+    "Cited from QOU/Nuclear/McPhailSnyderBridgeExclusion.lean, which originally gave arXiv:2502.04286; that number is an unrelated cs.CL paper.",
+    "Identified as this work because the held paper arXiv:2601.05136 (library/arxiv-2601.05136v2) says the state sum Z_N(K, rho, mu) is defined in [McP25a], whose bibliography entry is arXiv:2509.02365. Full v3 preprint ingested at library/arxiv-2509.02365v3/ (75 pp., 48 sections, 59 candidates)."
   ],
   "title": "A quantization of the SL₂(ℂ) Chern-Simons invariant of tangle exteriors",
   "author": [
@@ -22,5 +31,6 @@
   },
   "publisher": "arXiv",
   "number": "2509.02365",
-  "URL": "https://arxiv.org/abs/2509.02365"
+  "URL": "https://arxiv.org/abs/2509.02365",
+  "note": "arXiv:2509.02365v3, ingested at library/arxiv-2509.02365v3/."
 }

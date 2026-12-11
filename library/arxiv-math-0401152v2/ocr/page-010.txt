@@ -1,0 +1,48 @@
+10
+
+Lemme 3.4. Dans un co-repère circulaire (e1, e2, €3, fi, fa, fs), la forme de Kälher d’une
+variéte NK s'écrit seulement comme combinaison linéaire de termes « mixtes » e; A
+fy i,j =1,2,3
+
+Démonstration. On écrit pour l'instant en toute généralité
+
+3 3 3
+w= y diti+1 À Ci42 + y bi fin À fia + y ager N fj
+i=1 i=1 ij=l
+Que les coefficients soient des constantes, non des fonctions sur la variété, traduit
+l’invariance de w. Puis, en exprimant seulement que la forme est non dégénerée, soit
+wAwAw #0, on obtient d’abord
+
+"ACB + det C £0
+
+où A est le vecteur colonne des a;, à = 1, 2,3, B le vecteur colonne des b; et C la matrice
+des ¢;,;. Mais pour une variété NK, dw est une 3-forme de type (3,0) + (0,3). Comme
+w est elle-méme de type (1,1), on ne peut qu’avoir que
+
+(14) w A dw = 0
+c’est à dire que w A w est fermée. En fait elle est même exacte par (LI). Cela conduit à
+ICA=O et CB=0
+puis a
+"ACB =0
+Finalement det C 4 0, c'est à dire C et {C sont inversibles et il faut A = B = 0. O
+
+Remarquons que l'énoncé est toujours valide si on remplace “NK” par “semi-kählerienne”.
+On peut méme mieux choisir sa base pour que C soit diagonale :
+
+Lemme 3.5. II existe un co-repère circulaire (e1, €2, €3, f1, fo, fa) tel que
+(15) w= AeA fitrAred fot 363 A fs
+où les À; i = 1,2,3 sont des constantes réelles non nulles.
+
+Démonstration. Soient M, N deux matrices de SO(3). Partant d’un co-repère circulaire
+(€1, €2, €3, fi, fa, fa) on lui associe le co-repére obtenu en appliquant sur chaque espace
+tangent aux 3 premières formes la matrice de changement de base M et aux 3 dernières
+la matrice N. Comme remarqué précédemment, c’est encore un co-repére circulaire (cela
+revient à appliquer sur chaque facteur du produit une isométrie directe de la métrique
+biinvariante de SU(2).) Alors si w s’écrivait dans l’ancien co-repère grâce à la matrice
+C, son expression dans le nouveau fait intervenir la matrice MC'N. En écrivant C
+comme produit d’une matrice symétrique (donc diagonalisable par un changement de
+base orthonormée) et d’une matrice orthogonale on voit qu'on peut choisir M et N
+telles qu’elle soit diagonale. O
+
+A partir seulement de la forme de Kahler d’une variété SNK, on peut retrouver la
+structure presque complexe, puis la métrique.

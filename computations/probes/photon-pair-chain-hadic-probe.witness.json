@@ -1,0 +1,340 @@
+{
+  "engine": "python",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-11-29T02:17:13.724989+00:00",
+  "commitSha": "ad365ab64f521b48d91ae5a6dfcce3199162bb05",
+  "assertions": [],
+  "allPassed": true,
+  "durationMs": 163636,
+  "computation": "photon-pair-chain-hadic-probe",
+  "scriptFile": "photon_pair_chain_hadic_probe.py",
+  "scriptHash": "17a5264f8063",
+  "scriptCommitSha": "ad365ab64f521b48d91ae5a6dfcce3199162bb05",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/photon_pair_chain_hadic_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/photon_pair_chain_hadic_probe.py"
+  },
+  "description": "Three-particle photon-pair chain: two-row H_9 characters as integer Laurent polynomials (Temperley-Lieb), cross-checked against a Bratteli path-sum transfer; the reading-3 ILP chamber of q0, its simplest rational point, the h-adic germ, the progressive (q-1)-adic certification ladder, and Markov-trace cut ranks. Convention D, proton pin as an exact rational. Model units. Lean: QOU.Confinement.ChainTransfer.",
+  "parameters": {
+    "q0": "1.1099785827513808075916690956107688798744991218736",
+    "arithmetic": "exact (fmpz_poly, fmpq); arb 300-bit root balls; mpmath 60 dps for cut ranks only"
+  },
+  "data": {
+    "pathsum_vs_tl_agree": "1215/1215",
+    "n_distinct_switch_polys": 7016,
+    "n_real_roots_1_to_1p7": 9283,
+    "chamber": {
+      "lo": "[1.10968645279202683615476104470 +/- 1.72e-30]",
+      "hi": "[1.11030792640479258939382218554 +/- 4.43e-30]",
+      "roots_below_q0": 283,
+      "q_star": "91/82"
+    },
+    "ilp": {
+      "q0": [
+        30,
+        [
+          [
+            3,
+            3,
+            3,
+            1,
+            2
+          ],
+          [
+            3,
+            3,
+            3,
+            2,
+            1
+          ]
+        ],
+        40
+      ],
+      "q_star": [
+        30,
+        [
+          [
+            3,
+            3,
+            3,
+            1,
+            2
+          ],
+          [
+            3,
+            3,
+            3,
+            2,
+            1
+          ]
+        ],
+        40
+      ],
+      "h_adic_germ": [
+        30,
+        [
+          [
+            3,
+            3,
+            3,
+            1,
+            2
+          ],
+          [
+            3,
+            3,
+            3,
+            2,
+            1
+          ]
+        ],
+        40
+      ]
+    },
+    "order_histogram": {
+      "0": 4998,
+      "1": 4669,
+      "2": 2146,
+      "3": 1977,
+      "4": 1101,
+      "5": 486,
+      "6": 97,
+      "7": 41,
+      "8": 23,
+      "9": 11,
+      "10": 3
+    },
+    "ladder": [
+      {
+        "K": 0,
+        "certified": false
+      },
+      {
+        "K": 1,
+        "ilp_cost": 30,
+        "optimum": [
+          [
+            3,
+            3,
+            3,
+            1,
+            2
+          ],
+          [
+            3,
+            3,
+            3,
+            2,
+            1
+          ]
+        ],
+        "open_at_or_below": 1
+      },
+      {
+        "K": 2,
+        "ilp_cost": 30,
+        "optimum": [
+          [
+            3,
+            3,
+            3,
+            1,
+            2
+          ],
+          [
+            3,
+            3,
+            3,
+            2,
+            1
+          ]
+        ],
+        "open_at_or_below": 1
+      },
+      {
+        "K": 3,
+        "ilp_cost": 30,
+        "optimum": [
+          [
+            3,
+            3,
+            3,
+            1,
+            2
+          ],
+          [
+            3,
+            3,
+            3,
+            2,
+            1
+          ]
+        ],
+        "open_at_or_below": 0
+      }
+    ],
+    "markov_cut_ranks": {
+      "(1, 1)0|12": {
+        "sv": [
+          "0.0880848",
+          "0.0281723",
+          "3.31426e-63"
+        ],
+        "rank_at_1e-50": 2
+      },
+      "(1, 1)01|2": {
+        "sv": [
+          "0.0889717",
+          "0.0252316",
+          "4.41636e-63"
+        ],
+        "rank_at_1e-50": 2
+      },
+      "(1, 2)0|12": {
+        "sv": [
+          "0.327856",
+          "0.088766",
+          "7.34288e-64"
+        ],
+        "rank_at_1e-50": 2
+      },
+      "(1, 2)01|2": {
+        "sv": [
+          "0.339658",
+          "0.00120652",
+          "9.22521e-63"
+        ],
+        "rank_at_1e-50": 2
+      },
+      "(1, 3)0|12": {
+        "sv": [
+          "0.0697805",
+          "0.0245108",
+          "1.55616e-63"
+        ],
+        "rank_at_1e-50": 2
+      },
+      "(1, 3)01|2": {
+        "sv": [
+          "0.0693622",
+          "0.0256707",
+          "5.51694e-63"
+        ],
+        "rank_at_1e-50": 2
+      },
+      "(2, 1)0|12": {
+        "sv": [
+          "0.339693",
+          "0.00133357",
+          "3.69578e-64"
+        ],
+        "rank_at_1e-50": 2
+      },
+      "(2, 1)01|2": {
+        "sv": [
+          "0.327866",
+          "0.0888664",
+          "1.0479e-62"
+        ],
+        "rank_at_1e-50": 2
+      },
+      "(2, 2)0|12": {
+        "sv": [
+          "1.29695",
+          "0.00409625",
+          "2.15345e-63"
+        ],
+        "rank_at_1e-50": 2
+      },
+      "(2, 2)01|2": {
+        "sv": [
+          "1.29695",
+          "0.004101",
+          "2.66442e-62"
+        ],
+        "rank_at_1e-50": 2
+      },
+      "(2, 3)0|12": {
+        "sv": [
+          "0.265657",
+          "0.0011753",
+          "4.85013e-64"
+        ],
+        "rank_at_1e-50": 2
+      },
+      "(2, 3)01|2": {
+        "sv": [
+          "0.248908",
+          "0.0928452",
+          "6.26462e-63"
+        ],
+        "rank_at_1e-50": 2
+      },
+      "(3, 1)0|12": {
+        "sv": [
+          "0.0685313",
+          "0.028721",
+          "2.47926e-63"
+        ],
+        "rank_at_1e-50": 2
+      },
+      "(3, 1)01|2": {
+        "sv": [
+          "0.0712686",
+          "0.021029",
+          "3.64868e-63"
+        ],
+        "rank_at_1e-50": 2
+      },
+      "(3, 2)0|12": {
+        "sv": [
+          "0.248888",
+          "0.092745",
+          "1.0333e-62"
+        ],
+        "rank_at_1e-50": 2
+      },
+      "(3, 2)01|2": {
+        "sv": [
+          "0.265604",
+          "0.00103006",
+          "6.59428e-63"
+        ],
+        "rank_at_1e-50": 2
+      },
+      "(3, 3)0|12": {
+        "sv": [
+          "0.0551125",
+          "0.0246154",
+          "5.94692e-63"
+        ],
+        "rank_at_1e-50": 2
+      },
+      "(3, 3)01|2": {
+        "sv": [
+          "0.0565862",
+          "0.0210073",
+          "4.56713e-63"
+        ],
+        "rank_at_1e-50": 2
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

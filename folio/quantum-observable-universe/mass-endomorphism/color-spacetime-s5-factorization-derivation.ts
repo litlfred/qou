@@ -4,7 +4,7 @@ export default remark({
   interprets: "prop:color-spacetime-s5-factorization",
   label: "rem:color-spacetime-s5-factorization-derivation",
   title:
-    "Single trace object, discreteness of the winding phase, and the Lean formalisation",
+    "Single-trace $S_5$ factorization and discreteness of the winding phase",
   tags: [
     "bring-fivefold",
     "color-grading",

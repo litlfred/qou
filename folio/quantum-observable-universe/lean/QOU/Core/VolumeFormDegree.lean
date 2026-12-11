@@ -79,8 +79,11 @@ Base ring: none — this is integer combinatorics (§7c: no `ℝ`, no ring at al
 Companion results already in the corpus, which this generalises rather than
 duplicates: `QOU.BraidsAndKnots.VolumeConstraintForcesFibreTwo`
 (`exteriorSquareDim_eq_one_iff`, the `N = 2` row) and
-`QOU.Eightfold.RowCapObstruction` (`weyl_dim_alt_eq_zero_iff`, the vanishing of
+`RowCapObstruction` (`weyl_dim_alt_eq_zero_iff`, the vanishing of
 the alternating cube below rank 3).
+
+-- Ref: [kassel1995] Kassel (1995), Quantum Groups, Springer GTM 155, Ch. XIV (§XIV.2) — duality and non-degenerate pairings in autonomous (rigid) monoidal categories
+-- Ref: [egno2015] Etingof, Gelaki, Nikshych, Ostrik (2015), Tensor Categories, AMS Math. Surveys Monogr. 205, §2.10 — dual objects and isomorphism W^∨ ≅ Λ^{N−1}W induced by a non-degenerate pairing Λ^{N−1}W ⊗ W → Λ^N W ≅ 𝟙
 -/
 
 namespace QOU.QuantumObservableUniverse.VolumeFormDegree

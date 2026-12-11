@@ -1,9 +1,9 @@
-**Remark (Numerical Probe: SU(4) Alpha-Cluster Capacity and AME Residuals).**
+**Remark (Numerical Probe: SU(4) Alpha-Cluster Capacity and AME \cite{ame2020} Residuals).**
 *We numerically investigate the capacity of the SU(4) alpha-cluster. We link the Plancherel weight to the magic $A\cdot 8G$ closure and AME residuals.*
 
 ## Connection to nuclear-shell binding
 
-The framework's nuclear-shell-binding gap relies on the hard-coded `magic A·8G` rule for $^{4}\!\mathrm{He}$ and the α-cluster recursion for $A \geq 8$. This conjecture identifies the magic A$\cdot$8G closure as the SU(4) supermultiplet structure:
+The framework's nuclear-shell-binding gap relies on the prescribed `magic A·8G` rule for $^{4}\!\mathrm{He}$ and the α-cluster recursion for $A \geq 8$. This conjecture identifies the magic A$\cdot$8G closure as the SU(4) supermultiplet structure:
 
 | A | SU(4) supermultiplet | Framework rule |
 |---|----------------------|----------------|

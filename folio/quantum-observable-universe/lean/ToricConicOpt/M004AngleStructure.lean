@@ -1,82 +1,100 @@
 /-
-  The m004 (figure-eight) angle-structure polytope: symmetry, the fixed locus,
-  and the Casson–Rivin optimum.  Bean `qou-krvm`, partial discharge.
+Copyright (c) 2026 litlfred. All rights reserved.
+Released under Apache 2.0 license.
+-/
+import Mathlib.Data.Real.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
-  CONTEXT (PR #4513).  `SymmetricOptimum.optima_coincide` proves, in general,
-  that two concave symmetry-invariant objectives on a symmetric convex set share
-  a maximiser — the structural explanation for the measured
-  `‖x_geom − x_LP‖ = 2.4e-16`.  Its hypotheses had never been discharged for the
-  actual anchors.  Bean `qou-krvm` lists four:
+/-!
+# The `m004` (`4₁` Figure-Eight) Angle-Structure Polytope: Symmetry, Fixed Locus, and Casson–Rivin Optimum
 
-    (i)   the polytope is stable under a symmetry group acting linearly;
-    (ii)  the symmetric point is UNIQUE;
-    (iii) the Casson–Rivin min-angle objective is concave and invariant;
-    (iv)  the volume functional is concave and invariant (Rivin; not in Mathlib).
+Bean `qou-krvm`, partial discharge; docstring updated for `qou-mlgp` (Gaps 1–3).
 
-  This file settles (i) for m004, **refutes (ii) as stated**, repairs it, and
-  proves the repaired conclusion.  (iv)'s CONCAVITY is discharged separately —
-  not here but in the `qou-7425` volume cluster
-  (`MultiTetVolumeConcave.m004Vol_concaveOn` / `m004Vol_maximizer_unique`); this
-  file's min-angle route stays independent of it.  See the honesty boundary below
-  for what (iv) still lacks (the geometric identification, not concavity).
+CONTEXT (PR #4513).  `SymmetricOptimum.optima_coincide` proves, in general,
+that two concave symmetry-invariant objectives on a symmetric convex set share
+a maximiser — the structural explanation for the measured
+`‖x_geom − x_LP‖ = 2.4e-16`.  Bean `qou-krvm` lists four hypotheses:
 
-  ═══ (ii) IS FALSE FOR m004 ═══
+  (i)   the polytope is stable under a symmetry group acting linearly;
+  (ii)  the symmetric point is UNIQUE;
+  (iii) the Casson–Rivin min-angle objective is concave and invariant;
+  (iv)  the volume functional is concave and invariant (Rivin; Mathlib itself
+        carries no Clausen/Lobachevsky or ideal-tetrahedron volume theory,
+        whereas QOU supplies a sorry-free volume and strict-concavity stack —
+        see Honesty Boundary below).
 
-  The bean expected the symmetric point to be unique.  It is not.  The subgroup
-  of coordinate permutations preserving the m004 generalised-angle affine set
-  has order 4, and its fixed locus inside that set is a **LINE**, not a point:
+This file settles (i) for `m004`, **refutes (ii) as stated**, repairs it, and
+proves the repaired conclusion.  (iv)'s strict concavity and unique global
+maximiser on the `m004` Casson–Rivin affine gluing slice are proved in QOU's
+ideal-tetrahedron volume stack (`BlochWignerLobachevsky`, `RivinConcavity`,
+`RivinConcavitySimplex`, `RivinAffineSliceStrictConcavity`, and
+`MultiTetVolumeConcave`); this file's min-angle route stays independent of
+that analytic subgraph so `ToricConicOpt` remains pure linear/order algebra.
 
-      (α₁, β₁, γ₁, α₂, β₂, γ₂) = (t, 1 − 2t, t, 1 − 2t, t, t),   t ∈ ℝ
+## `(ii)` Is False for `m004`
 
-  (`fixed_iff_line`, an iff — so this is the exact fixed locus, not a
-  containment).  Symmetry alone therefore does NOT pin the optimum, and
-  `symmetric_point_optimal` cannot be applied to m004 as the bean envisaged.
+The bean expected the symmetric point to be unique.  It is not.  The subgroup
+of coordinate permutations preserving the `m004` generalised-angle affine set
+has order 4, and its fixed locus inside that set is a **LINE**, not a point:
 
-  ═══ THE REPAIR, AND WHY IT STILL WORKS ═══
+    (α₁, β₁, γ₁, α₂, β₂, γ₂) = (t, 1 − 2t, t, 1 − 2t, t, t),   t ∈ ℝ
 
-  Symmetry does most of the work anyway: it cuts the 3-dimensional feasible set
-  down to ONE dimension, and on that line the Casson–Rivin objective finishes
-  the job by itself.  Every coordinate of a fixed point is `t` or `1 − 2t`, so
-  the minimum angle is `min t (1 − 2t)`, which is **uniquely** maximised at
-  `t = 1/3` (`minAngle_lt_of_ne`) — the regular ideal tetrahedron, every angle
-  `1/3` in π-units.  Hence `regular_maximises_on_fixed_locus`.
+(`fixed_iff_line`, an `iff` — so this is the exact fixed locus, not a
+containment).  Symmetry alone therefore does NOT pin the optimum, and
+`symmetric_point_optimal` cannot be applied to `m004` as the bean envisaged.
 
-  Composed with the already-proved `exists_symmetric_maximiser` (some global
-  maximiser is symmetric), this gives the substance the bean asked for: the
-  regular point is a Casson–Rivin max-min-angle optimum for m004.
+## The Repair, and Why It Still Works
 
-  ═══ HONESTY BOUNDARY ═══
+Symmetry does most of the work anyway: it cuts the 3-dimensional feasible set
+down to ONE dimension, and on that line the Casson–Rivin objective finishes
+the job by itself.  Every coordinate of a fixed point is `t` or `1 − 2t`, so
+the minimum angle is `min t (1 − 2t)`, which is **uniquely** maximised at
+`t = 1/3` (`minAngleOnLine_lt_of_ne`) — the regular ideal tetrahedron, every
+angle `1/3` in `π`-units.  Hence `regular_maximises_on_fixed_locus`.
 
-  * What is proved is that the regular point is **AN** optimum, not **THE**
-    optimum.  The min-angle objective is a min of linear forms — concave but
-    NOT strictly concave — so global uniqueness does not follow and is not
-    claimed here.
-  * (iv)'s CONCAVITY is discharged, though not in this file: the `qou-7425`
-    cluster proves the m004 volume functional concave with a unique maximiser
-    (`MultiTetVolumeConcave.m004Vol_concaveOn` / `m004Vol_maximizer_unique`),
-    built on the corpus's OWN ideal-tetrahedron volume theory
-    `QOU.Archimedean.tetVol` — Mathlib lacks it, the corpus has it (two
-    independent single-tet proofs: `QOU.Archimedean.tetVol_strictConcaveOn` and
-    `QOU.Knot.Rivin.strictConcaveOn_tetVolLine`).  This file's min-angle route
-    stays independent of all that.  What (iv) still lacks is the GEOMETRIC
-    IDENTIFICATION that the analytic `totalVol` IS the hyperbolic volume
-    (Mostow/Thurston; beans qou-7y3g, qou-idvt T2), not the concavity.  Nothing
-    here evaluates a volume; that the complete structure also sits at the regular
-    point is used only as context, not as a hypothesis.
-  * The constraint data is not invented.  `tet₁/tet₂/edge₁/edge₂` are SnapPy's
-    m004 gluing equations in π-units, via the corpus's own `gluing` /
-    `ga_equalities` helpers (`borromean_angle_structure_lp_probe.py`) — the same
-    system the LP was solved against.  The symmetry group was found by exhaustive
-    search over all 720 coordinate permutations, so the order-4 group is the
-    complete coordinate-permutation symmetry, not a lucky subgroup.
+Composed with the already-proved `exists_symmetric_maximiser` (some global
+maximiser is symmetric), this gives the substance the bean asked for: the
+regular point is a Casson–Rivin max-min-angle optimum for `m004`.
 
-  Archimedean (ℝ): genuinely archimedean — ordering and `min` over `ℝ` (§7c).
+## Honesty Boundary (`qou-mlgp` Gaps 1–3)
 
-  -- Ref: [leitner2026] computations/probes/qbeta_sdp_angle_offset_theta_probe.py
-  -- Ref: [garoufalidis2012] arXiv:1208.1663 §2.2–2.3 (generalised angle structures)
+* What is proved *in this file* is that the regular point is **AN** optimum of
+  the min-angle objective, not **THE** optimum: a `min` of linear forms is
+  concave but NOT strictly concave.
+* While **Mathlib** has no Clausen/Lobachevsky or ideal-tetrahedron volume
+  theory (`qou-mlgp` Gap 1), **QOU** supplies the full sorry-free analytic
+  volume and Rivin strict-concavity stack inside `QOU/Transcendental/`:
+  - `QOU/Transcendental/MathlibExt/BlochWignerLobachevsky.lean` (`Cl_2`, `Lob`,
+    `BlochWigner_lob`, ideal-tetrahedron dihedral angles summing to `π`);
+  - `QOU/Transcendental/BraidKnotOctonion/RivinConcavity.lean` (`hasDerivAt_Lob`,
+    `hasDerivAt_deriv_Lob : Λ″ = −cot`, sum-of-squares tangent Hessian
+    `cot_quadratic_pos`, `strictConcaveOn_tetVolLine`);
+  - `QOU/Transcendental/BraidKnotOctonion/RivinConcavitySimplex.lean` &
+    `MultiTetVolumeConcave.lean` (simplex & block-coupled polytope concavity);
+  - `QOU/Transcendental/BraidKnotOctonion/RivinAffineSliceStrictConcavity.lean`
+    (`strictConcaveOn_of_line_deriv2_neg`, `strictConcaveOn_idealSimplexVolume`,
+    `strictConcaveOn_triangulationAngleSlice`, and
+    `m004_regular_strict_global_maximizer`, proving `θ_{i,j} = π/3` is the
+    unique strict global maximiser of `∑ Λ(θ)` on SnapPy's `m004` affine gluing
+    slice).
+  What (iv) still lacks is only the topological/geometric identification that
+  `IdealTriangulation.volume` is a topological 3-manifold invariant (Thurston
+  hyperbolisation + Mostow rigidity; beans `qou-7y3g`, `qou-idvt` T2).
+* The constraint data is not invented.  `tet₁/tet₂/edge₁/edge₂` are SnapPy's
+  `m004` gluing equations in `π`-units (`borromean_angle_structure_lp_probe.py`).
+  The order-4 symmetry group was verified by exhaustive search over all 720
+  coordinate permutations.
+
+Archimedean (`ℝ`): ordering and `min` over `ℝ` (§7c).
+
+-- Ref: [leitner2026] computations/probes/qbeta_sdp_angle_offset_theta_probe.py
+-- Ref: [garoufalidis2012] arXiv:1208.1663 §2.2–2.3 (generalised angle structures)
+-- Ref: [rivin1994] Ann. of Math. 139 (1994) 553–580
 -/
 
-import Mathlib.Tactic
+set_option autoImplicit false
 
 namespace QOU.Knot.M004AngleStructure
 

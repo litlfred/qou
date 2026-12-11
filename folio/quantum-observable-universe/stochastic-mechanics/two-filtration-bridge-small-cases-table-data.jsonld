@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/tbl-two-filtration-bridge-small-cases-table-data",
@@ -13,9 +12,9 @@
   ],
   "label": "tbl:two-filtration-bridge-small-cases-table-data",
   "kind": "table",
-  "title": "Data table from prop:two-filtration-bridge-small-cases",
+  "title": "Max-hook filtration and period-depth verification for $n \\leq 3$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-two-filtration-bridge-small-cases"
+    "papers/quantum-observable-universe/blocks/rem-two-filtration-bridge-small-cases"
   ],
   "tags": [
     "extracted-table"

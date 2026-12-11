@@ -1,7 +1,7 @@
 import { table } from "../../schema/builders";
 export default table({
   label: "tbl:bar-involution-table6-data",
-  title: "Data table 6 from def:bar-involution",
+  title: "Silver versus golden prime-splitting behaviour across levels $k$",
   uses: ["def:bar-involution"],
   tags: ["extracted-table"],
 });

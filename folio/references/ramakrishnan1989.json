@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ramakrishnan1989",
+  "type": "chapter",
+  "title": "Regulators, algebraic cycles, and values of L-functions",
+  "author": [
+    {
+      "family": "Ramakrishnan",
+      "given": "Dinakar"
+    }
+  ],
+  "container-title": "Algebraic K-theory and algebraic number theory, Contemporary Mathematics 83",
+  "publisher": "American Mathematical Society",
+  "page": "183-310",
+  "issued": {
+    "date-parts": [
+      [
+        1989
+      ]
+    ]
+  },
+  "note": "Rigidity conjecture: the volume (regulator) map on the Bloch group of Qbar is injective after tensoring with Q."
+}

@@ -1063,7 +1063,24 @@
         "severity": "minor",
         "evidence": "Full read (6-row polynomial table). Every coefficient recomputed from the closed form a_p(u) = sum_j C(2g-j, j) u^{g-j} with g = (p-1)/2, and all six rows match exactly, including the two 'overflow' rows (p=11: 1,9,28,35,15,1 and p=13: 1,11,45,84,70,21,1). Degrees and genus column consistent throughout. No prose trap constructions."
       }
+    ],
+    "voice-branch-jargon": [
+      {
+        "field_hash": {
+          "md": "8062fb86f61d",
+          "ts": "97c91c4dbcae"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vbjg-9iqh-ch1-4-2026-11-28",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-28T22:22:58.095Z",
+        "reviewed_sha": "b60c4dd21aaf636ffd5a8859af8ddc34b7316619",
+        "notes": "Remediated raw labels / formalisation / branch commentary into direct third-person Milnor mathematical prose (qou-9iqh, qou-vbjg Ch1-4)."
+      }
     ]
   },
-  "updated_at": "2026-08-22T06:36:01.539Z"
+  "updated_at": "2026-11-28T22:22:58.095Z"
 }

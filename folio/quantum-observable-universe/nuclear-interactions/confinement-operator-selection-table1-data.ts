@@ -1,7 +1,7 @@
 import { table } from "../../schema/builders";
 export default table({
   label: "tbl:confinement-operator-selection-table1-data",
-  title: "Table 1 from prop:confinement-operator-selection",
+  title: "Proton normal-form net coefficients, Markov traces, and demand counts across candidate confinement operators",
   uses: ["prop:confinement-operator-selection"],
   tags: ["extracted-table"],
   computation: {

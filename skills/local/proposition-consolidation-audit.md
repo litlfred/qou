@@ -12,6 +12,8 @@ description: >
   statements. Run after large-scale chapter work or when the user
   notices the exposition has accreted special cases.
 allowed-tools: Read Edit Write Bash Grep Glob Agent
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # /proposition-consolidation-audit
@@ -212,10 +214,16 @@ FINDING 2 (H2): prop:baz and prop:qux share boxed identity ...
 5. **Chapter manifest**: if the slot name (file basename) is unchanged,
    no manifest update needed.
 
-### Pattern B — delete
+### Pattern B — retire to the Recycle Bin (never a bare delete)
 
-1. **`.ts`/`.md`/`.qa.json`**: `git rm`.
-2. **`.lean`** (if no other content cites it): `git rm`.
+Owner, 2026-12-03: fsh-guts is the Recycle Bin; never delete; no agent deletes
+KG content without the owner's explicit consent
+([`fsh-guts-recycle-bin`](fsh-guts-recycle-bin.md)). Pattern B is a content
+change and is put to the owner first
+([`ask-owner-before-changing`](ask-owner-before-changing.md)).
+
+1. **`.ts`/`.md`/`.qa.json`/`.jsonld`**: `scripts/retire-to-fsh-guts.sh --dest retired-blocks/<chapter> --strip <chapter-dir>/ --reason "consolidated into <parent>" <files>`.
+2. **`.lean`** (if no other content cites it): retire it the same way.
 3. **Consumers**: rewire `uses[]` to the parent prop.
 4. **Chapter manifest**: remove the slot.
 5. **Narrative**: absorb any unique paragraphs (compute pointers,

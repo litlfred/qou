@@ -1,6 +1,14 @@
 {
   "$schema": "folio-reference/v1",
   "id": "lee-yang-1956",
+  "library": {
+    "docId": "lee-yang-1956-physrev-104-254",
+    "dir": "library/lee-yang-1956-physrev-104-254",
+    "pdf": "library/lee-yang-1956-physrev-104-254/lee-yang-1956-physrev-104-254.pdf",
+    "stage": "candidates",
+    "pages": 5,
+    "sections": 5
+  },
   "type": "article-journal",
   "title": "Question of Parity Conservation in Weak Interactions",
   "author": [
@@ -24,5 +32,5 @@
   "volume": "104",
   "page": "254",
   "DOI": "10.1103/PhysRev.104.254",
-  "note": "Upload PhysRev.104.254.pdf; DOI matches the upload file name. Ingested 2026-11-15 as library/lee-yang-1956-physrev-104-254/ from the owner upload (commit 947381c, epic qou-s4ws). Metadata read from page 1 of the PDF; nothing added from memory. HUMAN-REVIEW: unreviewed."
+  "note": "Upload PhysRev.104.254.pdf; DOI matches the upload file name. Ingested 2026-11-15 and held at library/lee-yang-1956-physrev-104-254/ from the owner upload (commit 947381c, epic qou-s4ws). Metadata read from page 1 of the PDF; nothing added from memory. HUMAN-REVIEW: unreviewed."
 }

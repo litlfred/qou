@@ -49,8 +49,8 @@ surgery-and-modular corroboration witness
      `10`-th root of unity) certifying non-vacuity of every hypothesis.
 
 -- Ref: [beasleywitten2005] https://doi.org/10.4310/jdg/1143593746
--- Ref: [kirbymelvin1991] https://doi.org/10.1007/BF01239527
--- Ref: [lawrencezagier1999] Asian J. Math. 3 (1999), 93–108
+-- Ref: [kirbymelvin1991] Kirby & Melvin, Invent. Math. 105 (1991) 473-545, https://doi.org/10.1007/BF01232277
+-- Ref: [lawrence-zagier-1999] Asian J. Math. 3 (1999), 93–108
 -- Ref: [turaev1994] Quantum invariants of knots and 3-manifolds, ch. II
 -/
 
@@ -80,7 +80,7 @@ At every level `k` and over every commutative ring `R`, the gauge-side Weyl-nume
 is identically the Hecke quantum dimension `qInt ζ (j + 1)`. -/
 theorem bw_weyl_kernel_eq_qDelta_mul_hecke_sMatrix (ζ : Rˣ) (k : ℕ) :
     bwWeylKernel ζ k = qDelta ζ • sMatrix ζ k ∧
-    ∀ j : Fin (k + 1), sMatrix ζ k 0 j = qInt ζ (j.val + 1) := by
+    ∀ j : Fin (k + 1), sMatrix ζ k 0 j = qIntBal ζ (j.val + 1) := by
   refine ⟨?_, fun j => by simp [sMatrix]⟩
   ext i j
   simp only [bwWeylKernel, Matrix.smul_apply, smul_eq_mul, sMatrix, tildeS_eq_qDelta_mul_qInt]
@@ -108,17 +108,17 @@ section ChebyshevMarkBridge
 /-- Two-term Chebyshev recurrence `qInt ζ (n + 2) = qInt ζ 2 * qInt ζ (n + 1) - qInt ζ n`
 over any `[CommRing R]` (`0` division). -/
 theorem qInt_add_two {R : Type*} [CommRing R] (ζ : Rˣ) (n : ℕ) :
-    qInt ζ (n + 2) = qInt ζ 2 * qInt ζ (n + 1) - qInt ζ n := by
-  have hq2 : qInt ζ 2 = (ζ : R) + ((ζ⁻¹ : Rˣ) : R) := by simp [qInt]
+    qIntBal ζ (n + 2) = qIntBal ζ 2 * qIntBal ζ (n + 1) - qIntBal ζ n := by
+  have hq2 : qIntBal ζ 2 = (ζ : R) + ((ζ⁻¹ : Rˣ) : R) := by simp [qIntBal]
   have hstep_pow : ((ζ ^ ((n + 1 : ℕ) : ℤ) : Rˣ) : R) =
       (ζ : R) * ((ζ ^ (n : ℤ) : Rˣ) : R) := by
     rw [zpow_natCast, zpow_natCast, Units.val_pow_eq_pow_val, Units.val_pow_eq_pow_val, pow_succ']
-  have hlhs : qInt ζ (n + 2) =
-      ((ζ ^ ((n + 1 : ℕ) : ℤ) : Rˣ) : R) + ((ζ⁻¹ : Rˣ) : R) * qInt ζ (n + 1) := rfl
-  have hn1 : qInt ζ (n + 1) =
-      ((ζ ^ (n : ℤ) : Rˣ) : R) + ((ζ⁻¹ : Rˣ) : R) * qInt ζ n := rfl
+  have hlhs : qIntBal ζ (n + 2) =
+      ((ζ ^ ((n + 1 : ℕ) : ℤ) : Rˣ) : R) + ((ζ⁻¹ : Rˣ) : R) * qIntBal ζ (n + 1) := rfl
+  have hn1 : qIntBal ζ (n + 1) =
+      ((ζ ^ (n : ℤ) : Rˣ) : R) + ((ζ⁻¹ : Rˣ) : R) * qIntBal ζ n := rfl
   have hcancel : (ζ : R) * ((ζ⁻¹ : Rˣ) : R) = 1 := Units.mul_inv ζ
-  linear_combination hlhs + hstep_pow - (ζ : R) * hn1 - qInt ζ (n + 1) * hq2 - qInt ζ n * hcancel
+  linear_combination hlhs + hstep_pow - (ζ : R) * hn1 - qIntBal ζ (n + 1) * hq2 - qIntBal ζ n * hcancel
 
 /-- **Exact Chebyshev / McKay Mark Polynomial Expansions (`0 sorry`, `[CommRing R]`):**
 For **every** unit `ζ : Rˣ` in **every** commutative ring `R`, putting `t := qInt ζ 2` (`= ζ + ζ⁻¹`),
@@ -126,25 +126,25 @@ the division-free quantum integers `qInt ζ m` (`1 ≤ m ≤ 5`) coincide identi
 polynomials evaluated in `keystone_lr_amplitude_level7.py` on the `n = 5` block labels
 `((5), (4,1), (3,2), (3,1,1))`. -/
 theorem qInt_chebyshev_mark_expansions {R : Type*} [CommRing R] (ζ : Rˣ) :
-    let t : R := qInt ζ 2
+    let t : R := qIntBal ζ 2
     t = (ζ : R) + ((ζ⁻¹ : Rˣ) : R) ∧
-    qInt ζ 1 = 1 ∧
-    qInt ζ 2 = t ∧
-    qInt ζ 3 = t ^ 2 - 1 ∧
-    qInt ζ 4 = t ^ 3 - 2 * t ∧
-    qInt ζ 5 = t ^ 4 - 3 * t ^ 2 + 1 ∧
-    qInt ζ 5 + 1 = t ^ 4 - 3 * t ^ 2 + 2 := by
+    qIntBal ζ 1 = 1 ∧
+    qIntBal ζ 2 = t ∧
+    qIntBal ζ 3 = t ^ 2 - 1 ∧
+    qIntBal ζ 4 = t ^ 3 - 2 * t ∧
+    qIntBal ζ 5 = t ^ 4 - 3 * t ^ 2 + 1 ∧
+    qIntBal ζ 5 + 1 = t ^ 4 - 3 * t ^ 2 + 2 := by
   intro t
-  have ht : t = (ζ : R) + ((ζ⁻¹ : Rˣ) : R) := by simp [t, qInt]
-  have hq1 : qInt ζ 1 = 1 := by simp [qInt]
-  have hq2 : qInt ζ 2 = t := rfl
-  have hq3 : qInt ζ 3 = t ^ 2 - 1 := by
+  have ht : t = (ζ : R) + ((ζ⁻¹ : Rˣ) : R) := by simp [t, qIntBal]
+  have hq1 : qIntBal ζ 1 = 1 := by simp [qIntBal]
+  have hq2 : qIntBal ζ 2 = t := rfl
+  have hq3 : qIntBal ζ 3 = t ^ 2 - 1 := by
     rw [qInt_add_two ζ 1, hq2, hq1]; ring
-  have hq4 : qInt ζ 4 = t ^ 3 - 2 * t := by
+  have hq4 : qIntBal ζ 4 = t ^ 3 - 2 * t := by
     rw [qInt_add_two ζ 2, hq3, hq2]; ring
-  have hq5 : qInt ζ 5 = t ^ 4 - 3 * t ^ 2 + 1 := by
+  have hq5 : qIntBal ζ 5 = t ^ 4 - 3 * t ^ 2 + 1 := by
     rw [qInt_add_two ζ 3, hq4, hq3]; ring
-  have hq5_plus : qInt ζ 5 + 1 = t ^ 4 - 3 * t ^ 2 + 2 := by
+  have hq5_plus : qIntBal ζ 5 + 1 = t ^ 4 - 3 * t ^ 2 + 2 := by
     rw [hq5]; ring
   exact ⟨ht, hq1, hq2, hq3, hq4, hq5, hq5_plus⟩
 
@@ -164,12 +164,12 @@ For any primitive `10`-th root of unity `ζ : Rˣ` (`ℓ = 5`, `k = 3`):
 theorem sigma235_icosahedral_modular_identities
     {R : Type*} [CommRing R] [IsDomain R] {ζ : Rˣ}
     (hζ : IsPrimitiveRoot ζ 10) :
-    qInt ζ 5 = 0 ∧
-    qInt ζ 4 = 1 ∧
-    qInt ζ 3 = qInt ζ 2 ∧
-    (qInt ζ 2) ^ 2 = qInt ζ 2 + 1 ∧
-    (∑ j : Fin 4, (sMatrix ζ 3 0 j) ^ 2 = 4 + 2 * qInt ζ 2) ∧
-    (qDelta ζ) ^ 2 * (4 + 2 * qInt ζ 2) = -10 := by
+    qIntBal ζ 5 = 0 ∧
+    qIntBal ζ 4 = 1 ∧
+    qIntBal ζ 3 = qIntBal ζ 2 ∧
+    (qIntBal ζ 2) ^ 2 = qIntBal ζ 2 + 1 ∧
+    (∑ j : Fin 4, (sMatrix ζ 3 0 j) ^ 2 = 4 + 2 * qIntBal ζ 2) ∧
+    (qDelta ζ) ^ 2 * (4 + 2 * qIntBal ζ 2) = -10 := by
   have hζ10 : IsPrimitiveRoot ζ (2 * (3 + 2)) := hζ
   have hδ_ne : qDelta ζ ≠ 0 := qDelta_ne_zero 3 hζ10
   have hζ5_u : ζ ^ 5 = -1 := pow_half_eq_neg_one (ℓ := 5) (by norm_num) hζ
@@ -177,12 +177,12 @@ theorem sigma235_icosahedral_modular_identities
     have hval := congrArg Units.val hζ5_u
     simpa [Units.val_pow_eq_pow_val] using hval
   have hmul : (ζ : R) * ((ζ⁻¹ : Rˣ) : R) = 1 := Units.mul_inv ζ
-  have hq5 : qInt ζ 5 = 0 := by
+  have hq5 : qIntBal ζ 5 = 0 := by
     have h0 : tildeS ζ 5 1 = 0 := tildeS_half_left (ℓ := 5) (by norm_num) hζ 1
     rw [tildeS_eq_qDelta_mul_qInt, mul_one] at h0
     exact (mul_eq_zero.mp h0).resolve_left hδ_ne
   -- Palindrome helper: tildeS ζ (5 - a) 1 = tildeS ζ a 1 for a ≤ 5!
-  have hpal : ∀ a : ℕ, a ≤ 5 → qInt ζ (5 - a) = qInt ζ a := by
+  have hpal : ∀ a : ℕ, a ≤ 5 → qIntBal ζ (5 - a) = qIntBal ζ a := by
     intro a ha
     apply mul_left_cancel₀ hδ_ne
     rw [qDelta_mul_qInt, qDelta_mul_qInt, Nat.cast_sub ha]
@@ -196,23 +196,23 @@ theorem sigma235_icosahedral_modular_identities
     have e2 : -(5 + -(a : ℤ)) = -5 + (a : ℤ) := by ring
     rw [e1, e2, ← val_zpow_mul_val_zpow, ← val_zpow_mul_val_zpow, hm5, hm5_neg]
     ring
-  have hq4 : qInt ζ 4 = 1 := by
+  have hq4 : qIntBal ζ 4 = 1 := by
     have h41 := hpal 1 (by norm_num)
     simpa [ (qInt_chebyshev_mark_expansions ζ).2.1 ] using h41
-  have hq3 : qInt ζ 3 = qInt ζ 2 := hpal 2 (by norm_num)
-  have hgolden : (qInt ζ 2) ^ 2 = qInt ζ 2 + 1 := by
+  have hq3 : qIntBal ζ 3 = qIntBal ζ 2 := hpal 2 (by norm_num)
+  have hgolden : (qIntBal ζ 2) ^ 2 = qIntBal ζ 2 + 1 := by
     have hcheb3 := (qInt_chebyshev_mark_expansions ζ).2.2.2.1
     linear_combination -hcheb3 + hq3
-  have hsum4 : ∑ j : Fin 4, (sMatrix ζ 3 0 j) ^ 2 = 4 + 2 * qInt ζ 2 := by
+  have hsum4 : ∑ j : Fin 4, (sMatrix ζ 3 0 j) ^ 2 = 4 + 2 * qIntBal ζ 2 := by
     rw [Fin.sum_univ_four]
     simp only [sMatrix, Fin.val_zero, Fin.val_one, Fin.val_two]
-    change (qInt ζ 1) ^ 2 + (qInt ζ 2) ^ 2 + (qInt ζ 3) ^ 2 + (qInt ζ 4) ^ 2 = 4 + 2 * qInt ζ 2
+    change (qIntBal ζ 1) ^ 2 + (qIntBal ζ 2) ^ 2 + (qIntBal ζ 3) ^ 2 + (qIntBal ζ 4) ^ 2 = 4 + 2 * qIntBal ζ 2
     rw [(qInt_chebyshev_mark_expansions ζ).2.1, hq3, hq4]
     linear_combination 2 * hgolden
-  have hglob : (qDelta ζ) ^ 2 * (4 + 2 * qInt ζ 2) = -10 := by
+  have hglob : (qDelta ζ) ^ 2 * (4 + 2 * qIntBal ζ 2) = -10 := by
     have hg := globalDimSq_eq 3 hζ10
-    have hrng : ∑ j ∈ range 4, qInt ζ (j + 1) ^ 2 = ∑ j : Fin 4, (sMatrix ζ 3 0 j) ^ 2 := by
-      rw [← Fin.sum_univ_eq_sum_range (fun j => qInt ζ (j + 1) ^ 2) 4]
+    have hrng : ∑ j ∈ range 4, qIntBal ζ (j + 1) ^ 2 = ∑ j : Fin 4, (sMatrix ζ 3 0 j) ^ 2 := by
+      rw [← Fin.sum_univ_eq_sum_range (fun j => qIntBal ζ (j + 1) ^ 2) 4]
       refine Finset.sum_congr rfl fun j _ => by simp [sMatrix]
     rw [hrng, hsum4] at hg
     norm_num at hg ⊢
@@ -233,8 +233,8 @@ theorem two11_isPrimitiveRoot_ten : IsPrimitiveRoot two11 10 := by
   interval_cases l <;> decide
 
 theorem sigma235_zmod11_witness :
-    qInt two11 5 = 0 ∧
-    (qInt two11 2) ^ 2 = qInt two11 2 + 1 ∧
+    qIntBal two11 5 = 0 ∧
+    (qIntBal two11 2) ^ 2 = qIntBal two11 2 + 1 ∧
     (sMatrix two11 3).det ≠ 0 := by
   have h := sigma235_icosahedral_modular_identities two11_isPrimitiveRoot_ten
   exact ⟨h.1, h.2.2.2.1, sMatrix_det_ne_zero 3 two11_isPrimitiveRoot_ten⟩

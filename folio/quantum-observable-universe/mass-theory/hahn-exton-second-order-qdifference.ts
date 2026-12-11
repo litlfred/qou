@@ -1,0 +1,12 @@
+import { lemma } from "../../schema/builders";
+
+export default lemma({
+  label: "lem:hahn-exton-second-order-qdifference",
+  title: "Second-order $q$-difference equation for the Hahn--Exton $q$-Bessel generating function",
+  lean: {
+    ref: "qou:QOU.Mass.HahnExton.hahn_exton_second_order",
+  },
+  uses: ["rem:q-bessel-c-k-recurrence-cfinite"],
+  proofs: ["prf:q-bessel-second-order-qdifference"],
+  tags: ["q-bessel", "hahn-exton", "q-difference", "fibre-level"],
+});

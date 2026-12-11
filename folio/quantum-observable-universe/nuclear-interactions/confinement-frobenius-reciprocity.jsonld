@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/conj-confinement-frobenius-reciprocity",
@@ -14,6 +13,10 @@
   "label": "conj:confinement-frobenius-reciprocity",
   "kind": "conjecture",
   "title": "Confinement Frobenius reciprocity: bound-state observables as $G^{-1}$-weighted dual pairings",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-confinement-operator-selection",
+    "papers/quantum-observable-universe/blocks/conj-mass-coefficient-shadow-price"
+  ],
   "cites": [
     "references/yekutieli2015",
     "references/kassel1995"

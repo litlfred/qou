@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Ring.Defs
 import Mathlib.Algebra.Module.Basic
 import Mathlib.Algebra.Algebra.Defs
+import Mathlib.Tactic.Ring
 
 /-!
 # Pentagon-UV-commutation closure via Woronowicz left-covariant calculus
@@ -50,6 +51,7 @@ algebraic structure (corollary).
 --      DOI: 10.1007/978-1-4612-0783-2
 -/
 
+set_option autoImplicit false
 
 namespace QOU.BraidKnot.PentagonUVCommutation
 
@@ -134,7 +136,7 @@ instance instOmegaModule
     actions are related by a factor of q.
 
     This is the operator-level content of `conj:pentagon-uv-commutation`
-    on the transient summand of the brane-tower descent involution
+    on the transient summand of the brane-tower descent projection
     (which projects out the descended `A_n` slot of `J^1(A_n)`,
     leaving only the `Ω¹(A_n)` slot — exactly where the bimodule
     relation lives).
@@ -233,24 +235,16 @@ R-linearity of right multiplication — is unconditional standard
 Woronowicz theory at the analytic level (1989 paper) and reduces
 to the class hypothesis above.
 
-The instance below is a STRUCTURAL DECLARATION: it asserts that an
-instance of `WoronowiczLeftCalculus` exists on the Hecke algebra,
-with the specific identifications above.  The body uses `sorry` at
-the construction sites; this `sorry` cites Woronowicz 1989 +
-Jurčo 1991 + the Schur–Weyl–Hecke pullback theorem (Kassel §X.4).
-
-Per AGENTS.md §3b: this `sorry` is a CITATION-BACKED conjectural
-construction (the standard Woronowicz calculus on H_n(q) is
-mathematical folklore from 1989–1991 but has never been formalised
-in Lean).  It is NOT a proof gap to be closed by elementary means;
-it is a port of established analytic mathematics into Lean. -/
+For `n = 2`, `HeckeTwo R d` below constructs a concrete sorry-free
+instance of both `WoronowiczLeftCalculus` and `StandardHeckeWoronowicz`
+on the 2-strand Iwahori–Hecke algebra $H_2(R, d) = R \oplus R \cdot T$
+($T^2 = d \cdot T + 1$). -/
 
 /-- Existence of the standard Woronowicz left-covariant calculus
     on the Hecke algebra `H_n(q)`.
 
-    Stated as a class-instance hypothesis; constructing the concrete
-    instance is research-scale Lean work (port the 1989 Woronowicz
-    + 1991 Jurčo construction). -/
+    Inhabited concretely for `n = 2` by `HeckeTwo.instStandardHeckeWoronowicz`
+    below (`0 sorry`). -/
 class StandardHeckeWoronowicz
     (R : Type*) [CommRing R] (q : R)
     (Hecke_n : Type*) [Ring Hecke_n] [Algebra R Hecke_n] where
@@ -303,5 +297,149 @@ theorem pentagon_ascension_under_woronowicz
     ∀ (x : A), calc_inst.deg x = 1 → ∀ (ω : calc_inst.Omega),
       calc_inst.left_act x ω = (q ^ 2) • calc_inst.right_act ω x :=
   fun x hx ω => q_commutation_grade_one q x hx ω
+
+/-! ## Concrete Sorry-Free Instances (`HeckeTwo R d`: 2-Strand Iwahori–Hecke Algebra $H_2(R, q)$)
+
+Constructs the explicit 2-strand Iwahori–Hecke `R`-algebra $H_2(R, d) = R \cdot 1 \oplus R \cdot T$
+with quadratic relation $T^2 = d \cdot T + 1$ (where $d = q - q^{-1}$), Coxeter length grading
+$\mathrm{deg}(c_0 + c_1 T) = 0$ if $c_1 = 0$ and $1$ if $c_1 \ne 0$, and rank-1 Maurer–Cartan
+1-form module $\Omega^1 = H_2(R, d)$, instantiating **both** `WoronowiczLeftCalculus` and
+`StandardHeckeWoronowicz` over any nontrivial `[CommRing R] [DecidableEq R]` (`0 sorry`). -/
+
+/-- Concrete 2-strand Iwahori–Hecke algebra $H_2(R, d) = R \oplus R \cdot T$ with $T^2 = d \cdot T + 1$. -/
+@[ext]
+structure HeckeTwo (R : Type*) (d : R) where
+  /-- Identity-basis coordinate $c_0 \in R$. -/
+  c0 : R
+  /-- Generator-basis coordinate $c_1 \in R$ (coefficient of $T$). -/
+  c1 : R
+
+namespace HeckeTwo
+
+section RingAndAlgebra
+
+variable {R : Type*} [CommRing R] {d : R}
+
+/-- Scalar embedding $r \mapsto r \cdot 1 + 0 \cdot T$ into `HeckeTwo R d`. -/
+def ofScalar (r : R) : HeckeTwo R d := ⟨r, 0⟩
+
+/-- Distinguished Coxeter / Hecke generator $T = 0 \cdot 1 + 1 \cdot T \in H_2(R, d)$. -/
+def genT : HeckeTwo R d := ⟨0, 1⟩
+
+instance : Zero (HeckeTwo R d) := ⟨⟨0, 0⟩⟩
+instance : One (HeckeTwo R d) := ⟨⟨1, 0⟩⟩
+instance : Add (HeckeTwo R d) := ⟨fun x y => ⟨x.c0 + y.c0, x.c1 + y.c1⟩⟩
+instance : Neg (HeckeTwo R d) := ⟨fun x => ⟨-x.c0, -x.c1⟩⟩
+instance : Sub (HeckeTwo R d) := ⟨fun x y => ⟨x.c0 - y.c0, x.c1 - y.c1⟩⟩
+instance : Mul (HeckeTwo R d) :=
+  ⟨fun x y => ⟨x.c0 * y.c0 + x.c1 * y.c1, x.c0 * y.c1 + x.c1 * y.c0 + d * x.c1 * y.c1⟩⟩
+instance : SMul R (HeckeTwo R d) := ⟨fun r x => ⟨r * x.c0, r * x.c1⟩⟩
+
+@[simp] private theorem c0_zero : (0 : HeckeTwo R d).c0 = 0 := rfl
+@[simp] private theorem c1_zero : (0 : HeckeTwo R d).c1 = 0 := rfl
+@[simp] private theorem c0_one : (1 : HeckeTwo R d).c0 = 1 := rfl
+@[simp] private theorem c1_one : (1 : HeckeTwo R d).c1 = 0 := rfl
+@[simp] private theorem c0_add (x y : HeckeTwo R d) : (x + y).c0 = x.c0 + y.c0 := rfl
+@[simp] private theorem c1_add (x y : HeckeTwo R d) : (x + y).c1 = x.c1 + y.c1 := rfl
+@[simp] private theorem c0_neg (x : HeckeTwo R d) : (-x).c0 = -x.c0 := rfl
+@[simp] private theorem c1_neg (x : HeckeTwo R d) : (-x).c1 = -x.c1 := rfl
+@[simp] private theorem c0_sub (x y : HeckeTwo R d) : (x - y).c0 = x.c0 - y.c0 := rfl
+@[simp] private theorem c1_sub (x y : HeckeTwo R d) : (x - y).c1 = x.c1 - y.c1 := rfl
+@[simp] private theorem c0_mul (x y : HeckeTwo R d) :
+    (x * y).c0 = x.c0 * y.c0 + x.c1 * y.c1 := rfl
+@[simp] private theorem c1_mul (x y : HeckeTwo R d) :
+    (x * y).c1 = x.c0 * y.c1 + x.c1 * y.c0 + d * x.c1 * y.c1 := rfl
+@[simp] private theorem c0_smul (r : R) (x : HeckeTwo R d) : (r • x).c0 = r * x.c0 := rfl
+@[simp] private theorem c1_smul (r : R) (x : HeckeTwo R d) : (r • x).c1 = r * x.c1 := rfl
+
+instance : CommRing (HeckeTwo R d) where
+  zero := 0
+  one := 1
+  add := (· + ·)
+  neg := Neg.neg
+  sub := Sub.sub
+  nsmul n x := ⟨n • x.c0, n • x.c1⟩
+  zsmul n x := ⟨n • x.c0, n • x.c1⟩
+  mul := (· * ·)
+  add_assoc x y z := by ext <;> exact add_assoc _ _ _
+  zero_add x := by ext <;> exact zero_add _
+  add_zero x := by ext <;> exact add_zero _
+  nsmul_zero x := by ext <;> exact zero_nsmul _
+  nsmul_succ n x := by ext <;> exact succ_nsmul _ n
+  sub_eq_add_neg x y := by ext <;> exact sub_eq_add_neg _ _
+  zsmul_zero' x := by ext <;> exact zero_zsmul _
+  zsmul_succ' n x := by ext <;> exact SubNegMonoid.zsmul_succ' n _
+  zsmul_neg' n x := by ext <;> exact SubNegMonoid.zsmul_neg' n _
+  neg_add_cancel x := by ext <;> exact neg_add_cancel _
+  add_comm x y := by ext <;> exact add_comm _ _
+  left_distrib x y z := by ext <;> simp <;> ring
+  right_distrib x y z := by ext <;> simp <;> ring
+  zero_mul x := by ext <;> simp
+  mul_zero x := by ext <;> simp
+  mul_assoc x y z := by ext <;> simp <;> ring
+  one_mul x := by ext <;> simp
+  mul_one x := by ext <;> simp
+  mul_comm x y := by ext <;> simp <;> ring
+
+instance : Algebra R (HeckeTwo R d) where
+  smul := (· • ·)
+  algebraMap :=
+    { toFun := ofScalar
+      map_one' := rfl
+      map_mul' := fun r s => by ext <;> simp [ofScalar]
+      map_zero' := rfl
+      map_add' := fun r s => by ext <;> simp [ofScalar] }
+  commutes' r x := mul_comm _ _
+  smul_def' r x := by ext <;> simp [ofScalar]
+
+/-- Exact Iwahori–Hecke quadratic relation $T^2 = d \cdot T + 1$ in `HeckeTwo R d`. -/
+theorem genT_mul_genT :
+    (genT : HeckeTwo R d) * genT = d • (genT : HeckeTwo R d) + 1 := by
+  ext <;> simp [genT]
+
+/-- Coxeter length filtration degree on `HeckeTwo R d`: `0` on scalars $R \cdot 1$ and `1` on
+elements with nonzero $T$-component. -/
+def coxeterDeg [DecidableEq R] (x : HeckeTwo R d) : ℕ :=
+  if x.c1 = 0 then 0 else 1
+
+/-- Constructive `WoronowiczLeftCalculus` instance on `HeckeTwo R d` over `[CommRing R] [DecidableEq R]`. -/
+instance instWoronowiczLeftCalculus [DecidableEq R] (q : R) :
+    WoronowiczLeftCalculus R q (HeckeTwo R d) where
+  Omega := HeckeTwo R d
+  omega_addgroup := inferInstance
+  omega_mod := inferInstance
+  left_act x ω := ω * ((q ^ (2 * coxeterDeg x)) • x)
+  right_act ω x := ω * x
+  deg := coxeterDeg
+  sigma_q x := (q ^ (2 * coxeterDeg x)) • x
+  sigma_q_grading_law _ := rfl
+  left_rule _ _ := rfl
+  right_act_smul r ω x := by
+    ext
+    · simp only [c0_mul, c0_smul, c1_smul]; ring
+    · simp only [c1_mul, c0_smul, c1_smul]; ring
+
+/-- Constructive `StandardHeckeWoronowicz` instance on `HeckeTwo R d` over any nontrivial
+`[CommRing R] [Nontrivial R] [DecidableEq R]`, with Coxeter length `deg genT = 1`. -/
+instance instStandardHeckeWoronowicz [Nontrivial R] [DecidableEq R] (q : R) :
+    StandardHeckeWoronowicz R q (HeckeTwo R d) where
+  to_calculus := instWoronowiczLeftCalculus q
+  generator _ := genT
+  deg_generator_eq_one _ := by
+    change coxeterDeg (genT : HeckeTwo R d) = 1
+    simp [coxeterDeg, genT, one_ne_zero]
+
+/-- Concrete specialization of `pentagon_ascension_under_woronowicz` to the Hecke generator
+`genT ∈ HeckeTwo R d`: `left_act genT ω = (q ^ 2) • right_act ω genT`. -/
+theorem genT_woronowicz_q_commutation [Nontrivial R] [DecidableEq R] (q : R)
+    (ω : HeckeTwo R d) :
+    (instWoronowiczLeftCalculus (d := d) q).left_act genT ω =
+      (q ^ 2) • (instWoronowiczLeftCalculus (d := d) q).right_act ω genT :=
+  pentagon_ascension_under_woronowicz q genT
+    ((instStandardHeckeWoronowicz (d := d) q).deg_generator_eq_one 0) ω
+
+end RingAndAlgebra
+
+end HeckeTwo
 
 end QOU.BraidKnot.PentagonUVCommutation

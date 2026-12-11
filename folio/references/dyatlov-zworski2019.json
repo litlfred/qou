@@ -1,0 +1,38 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "dyatlov-zworski2019",
+  "library": {
+    "docId": "dyatlov-zworski2019",
+    "dir": "library/dyatlov-zworski2019",
+    "pdf": "library/dyatlov-zworski2019/dyatlov-zworski2019.pdf",
+    "stage": "candidates",
+    "pages": 640,
+    "sections": 107
+  },
+  "type": "book",
+  "title": "Mathematical Theory of Scattering Resonances",
+  "author": [
+    {
+      "family": "Dyatlov",
+      "given": "Semyon"
+    },
+    {
+      "family": "Zworski",
+      "given": "Maciej"
+    }
+  ],
+  "collection-title": "Graduate Studies in Mathematics",
+  "collection-number": "200",
+  "publisher": "American Mathematical Society",
+  "publisher-place": "Providence, RI",
+  "issued": {
+    "date-parts": [
+      [
+        2019
+      ]
+    ]
+  },
+  "DOI": "10.1090/gsm/200",
+  "URL": "https://math.mit.edu/~dyatlov/res/",
+  "note": "AMS Graduate Studies in Mathematics 200 (2019); author-hosted open-access final draft Version 1.0 (2022) held at library/dyatlov-zworski2019/dyatlov-zworski2019.pdf (text-extracted; PDF binary omitted per 2026-11-24 public-repo policy; bean qou-oars). Verified via Crossref (DOI 10.1090/gsm/200) and author page (2026-11-28)."
+}

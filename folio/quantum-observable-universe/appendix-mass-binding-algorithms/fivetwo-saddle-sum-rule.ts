@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:fivetwo-saddle-sum-rule",
   lean: {
-    ref: "qou:QCalculus.FiveTwoComplexPentagon.fiveTwo_saddle_sum_rule",
+    ref: "qou:QOU.QBeta.FiveTwoComplexPentagon.fiveTwo_saddle_sum_rule",
     validation: "not_checked",
   },
   title:
@@ -16,7 +16,7 @@ export default proposition({
     "trace-field",
     "bar-even",
   ],
-  uses: ["prop:fivetwo-trace-field", "prop:hyperbolic-knot-shape-fields"],
+  uses: ["prop:fivetwo-trace-field", "prop:hyperbolic-knot-shape-fields", "prop:thurston-volume-additivity"],
   cites: ["zagier1986", "ohtsuki2016"],
   authorNotes: [
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): Original wording: \"Every step uses only the standard axioms, and `SaddleRoots` is inhabited via the intermediate value theorem\"; \"a statement about a hyperbolic manifold, which is not formalised here\"." },

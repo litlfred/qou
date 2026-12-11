@@ -1,0 +1,170 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "ecalle-85-05",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "fa187e530b048ceb85155cbaac5965418c0ee2675ff54e34f93578585f24addc",
+  "file": "ecalle-85-05.pdf"
+ },
+ "provenance": {
+  "title": "Les fonctions r\u00e9surgentes, Tome III: L'\u00e9quation du pont et la classification analytique des objets locaux",
+  "authors": "Tome III : L'\u00e9quation",
+  "arxiv": null,
+  "doi": null
+ },
+ "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
+ "summary": {
+  "candidates": 11,
+  "by_kind": {
+   "proposition": 11
+  },
+  "formalization_candidates": 11
+ },
+ "candidates": [
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "1",
+   "name": null,
+   "statement": "3. 3. (El\u00e9ments exponentiables",
+   "section_file": "sections/sec-003-13-calcul-diff\u00e9rentiel-\u00e9tranger-rappel-sur-les-f.md",
+   "section_title": "\u00a7 1.3 : Calcul diff\u00e9rentiel \u00e9tranger : rappel sur les fonctions r\u00e9surgentes",
+   "pages": "40-80",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "1.3.11",
+   "name": null,
+   "statement": "(Mod\u00e8le formel et d\u00e9rivatio\u0153\u00e9trang\u00e8res",
+   "section_file": "sections/sec-003-13-calcul-diff\u00e9rentiel-\u00e9tranger-rappel-sur-les-f.md",
+   "section_title": "\u00a7 1.3 : Calcul diff\u00e9rentiel \u00e9tranger : rappel sur les fonctions r\u00e9surgentes",
+   "pages": "40-80",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "2.2.8",
+   "name": "Equation \ndu pont",
+   "statement": "et\"'/'J(t'il)/rt1;,),,..->\u00b7l'l",
+   "section_file": "sections/sec-008-22-equations-diff\u00e9rentielles-\u00e0-niveau-unique.md",
+   "section_title": "\u00a7 2.2 : Equations diff\u00e9rentielles \u00e0 niveau unique",
+   "pages": "109-119",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "2.7.1",
+   "name": "Existence \net unicit\u00e9 \nde l'int\u00e9grale \nformelle \nde niveau \np",
+   "statement": "A tout niveau f- effectivement",
+   "section_file": "sections/sec-013-27-syst\u00e8mes-diff\u00e9rentiels-\u00e0-plusieurs-niveaux-in.md",
+   "section_title": "\u00a7 2.7 : Syst\u00e8mes diff\u00e9rentiels \u00e0 plusieurs niveaux : int\u00e9grale formelle de niveau p et invariants holomorphes",
+   "pages": "136-151",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "2.12.2",
+   "name": "Changements d'inconnues \nnormalisant",
+   "statement": "Les changementsd'inconnues",
+   "section_file": "sections/sec-018-212-calcul-explicite-des-invariants-holomorphes.md",
+   "section_title": "\u00a7 2.12 : Calcul explicite des invariants holomorphes. Notion de repr\u00e9sentant canonique",
+   "pages": "176-184",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "4.2.1",
+   "name": "forme \n\u00e9l\u00e9mentaire \net r\u00e9sidu \nit\u00e9ratif",
+   "statement": "Moyennant un \"\u00e9clatement\":",
+   "section_file": "sections/sec-032-42-invariants-formels.md",
+   "section_title": "\u00a7 4.2 : Invariants formels",
+   "pages": "297-300",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "5.3.4",
+   "name": "Invariants \nholomorphes",
+   "statement": "Les op\u00e9rateurs Jiw, consid\u00e9r\u00e9s",
+   "section_file": "sections/sec-037-53-le-cas-g\u00e9n\u00e9ral-invariants-holomorphes.md",
+   "section_title": "\u00a7 5.3 : Le cas g\u00e9n\u00e9ral. Invariants holomorphes",
+   "pages": "309-317",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "5.3.5",
+   "name": "Syst\u00e8me complet et libre \nd'invariants \nholomorphes",
+   "statement": "Si on est dans le cas g\u00e9n\u00e9rique,",
+   "section_file": "sections/sec-037-53-le-cas-g\u00e9n\u00e9ral-invariants-holomorphes.md",
+   "section_title": "\u00a7 5.3 : Le cas g\u00e9n\u00e9ral. Invariants holomorphes",
+   "pages": "309-317",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "6.5.1",
+   "name": "Forme pr\u00e9normale \nA.D. Brjuno",
+   "statement": "Par un changement de variables",
+   "section_file": "sections/sec-046-65-le-cas-\u00e0-plusieurs-degr\u00e9s-de-r\u00e9sonance-formes.md",
+   "section_title": "\u00a7 6.5 : Le cas \u00e0 plusieurs degr\u00e9s de r\u00e9sonance. Formes pr\u00e9normales. Graduations et rayons propres. Invariants formels",
+   "pages": "355-366",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "8",
+   "name": null,
+   "statement": "1. 1. (A.D. BRJUNO; champs totalement",
+   "section_file": "sections/sec-059-81-nihilence-petits-diviseurs-invariants-m\u00e9tahol.md",
+   "section_title": "\u00a7 8.1 : Nihilence, petits diviseurs, invariants m\u00e9taholomorphes",
+   "pages": "433-447",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "9.2.1",
+   "name": null,
+   "statement": "(BRJUNO~ RUSSMANN. Quasir\u00e9sonance",
+   "section_file": "sections/sec-064-92-quasir\u00e9sonance-tout-petits-diviseurs-et-invar.md",
+   "section_title": "\u00a7 9.2 : Quasir\u00e9sonance, tout petits diviseurs et invariants m\u00e9taholomorphes",
+   "pages": "496-504",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  }
+ ]
+}

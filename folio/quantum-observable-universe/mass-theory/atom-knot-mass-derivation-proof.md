@@ -7,7 +7,7 @@ the functor.
 
 ### Categorical (pre-Archimedean) leg
 
-By [prop:confinement-sdp](#prop:confinement-sdp), at aether $q_0$
+By [the confinement semidefinite program](#prop:confinement-sdp), at aether $q_0$
 the joint mass-tower SDP admits a solution whose certificate
 includes, per atom $\mathfrak{H}$ of strand count $n_0$, the canonical
 Hecke element $T_w \in H_{n_0}(q_0)$ in Gröbner–Shirshov normal form.
@@ -31,13 +31,13 @@ field $\mathbb{Q}(q^{1/2})$ gives
 $H_n(q) \cong \bigoplus_\lambda M_{d_\lambda}(\mathbb{Q}(q^{1/2}))$
 where $\lambda$ ranges over partitions of $n$ and $d_\lambda$ is the
 dimension of the $S_n$-irreducible $\lambda$
-([prop:wedderburn-trace-identity](#prop:wedderburn-trace-identity)).
+([Markov-trace normalization on $H_n(q)$](#prop:wedderburn-trace-identity)).
 Under this decomposition the Markov trace on $H_n(q)$ takes the
 finite-sum form
 $\mathrm{tr}_M = \sum_\lambda y_\lambda(q) \chi_\lambda$
 where $y_\lambda(q) = s_{\lambda, r}(Q) / Z$ is the Wenzl-bridge
-coefficient ([thm:jones-markov-trace](#thm:jones-markov-trace),
-[conj:alpha-k-derivation-procedure](#conj:alpha-k-derivation-procedure))
+coefficient ([the Jones–Markov trace theorem](#thm:jones-markov-trace),
+[the linear-system procedure for $y_\lambda$ and $\alpha_k$](#conj:alpha-k-derivation-procedure))
 and $\chi_\lambda$ is the $q$-Murnaghan–Nakayama character.
 
 **The categorical mass invariant.** Setting
@@ -55,7 +55,7 @@ irrep $\rho_\lambda$).
 ### Archimedean realization
 
 The Archimedean realization functor
-([def:archimedean-realization-functor](#def:archimedean-realization-functor))
+([archimedean realization functor $\mathcal{R}_{\mathrm{top}}$](#def:archimedean-realization-functor))
 sends $\mathbb{Q}(q) \to \mathbb{R}$ by evaluating at $q_0$ and fixes
 the dimensional bridge so that $m_e \cdot M(\mathfrak{H})|_{q = q_0}$
 has units of MeV:
@@ -113,12 +113,12 @@ place (step 1 of the algorithm). Within the present implementation:
  the ${}^{4}$He magic-A formula and inherits its methodology.
 - A volume-match search that runs *backwards* from step 6 to a
  candidate knot, bypassing step 1 entirely, is excluded: it
- reverse-engineers the knot from the AME target rather than deriving
+ reverse-engineers the knot from the AME \cite{ame2020} target rather than deriving
  it from the categorical pipeline.
 
 The collapsing-spectral-sequence framing
-([prop:gb-spectral-sequence](#prop:gb-spectral-sequence),
-[prop:spectral-sequence-collapse](#prop:spectral-sequence-collapse))
+([the Hochschild length-filtration spectral sequence](#prop:gb-spectral-sequence),
+[collapse of the Gröbner–Shirshov spectral sequence](#prop:spectral-sequence-collapse))
 is what allows step 2 (Markov trace) to be a *finite* sum: $E_\infty$-page
 identifications recover Wedderburn after one nontrivial differential,
 so no infinite-page resolution is needed and no asymptotic content

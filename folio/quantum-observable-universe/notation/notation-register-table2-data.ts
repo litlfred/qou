@@ -1,6 +1,6 @@
 import { table } from "../../schema/builders";
 export default table({
   label: "tbl:notation-register-table2-data",
-  title: "Data table 2 from ",
+  title: "Notation register: state bundles, sheaves, and geometric fibres",
   tags: ["extracted-table"],
 });

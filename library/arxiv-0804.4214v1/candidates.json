@@ -1,0 +1,140 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "arxiv-0804.4214v1",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "7cb1fc06c21ca290993db1f930ad8548b99935e11518b6ac211f0548f64277ab",
+  "file": "0804.4214v1.pdf"
+ },
+ "provenance": {
+  "title": "On the idempotents of Hecke algebras",
+  "authors": "A.P. Isaeva, A.I. Molevb and A.F. Os\u2019kina",
+  "arxiv": {
+   "id": "0804.4214",
+   "version": "1",
+   "primary_class": "math.QA",
+   "stamp_date": "26 Apr 2008"
+  },
+  "doi": null
+ },
+ "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
+ "summary": {
+  "candidates": 8,
+  "by_kind": {
+   "lemma": 3,
+   "theorem": 1,
+   "example": 2,
+   "proposition": 1,
+   "corollary": 1
+  },
+  "formalization_candidates": 6
+ },
+ "candidates": [
+  {
+   "kind": "lemma",
+   "source_kind": "lemma",
+   "number": "3.1",
+   "name": null,
+   "statement": "Let U be a standard tableau with k cells and the q-contents \u03c31, \u03c32, . . . , \u03c3k.",
+   "section_file": "sections/sec-002-fusion-formulas-for-primitive-idempotents.md",
+   "section_title": "Fusion formulas for primitive idempotents",
+   "pages": "4-8",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "lemma",
+   "source_kind": "lemma",
+   "number": "3.2",
+   "name": null,
+   "statement": "The rational function Fn(u) is regular at u = \u03c3n and",
+   "section_file": "sections/sec-002-fusion-formulas-for-primitive-idempotents.md",
+   "section_title": "Fusion formulas for primitive idempotents",
+   "pages": "4-8",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "3.3",
+   "name": null,
+   "statement": "The idempotent ET can be obtained by the consecutive evaluations",
+   "section_file": "sections/sec-002-fusion-formulas-for-primitive-idempotents.md",
+   "section_title": "Fusion formulas for primitive idempotents",
+   "pages": "4-8",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "lemma",
+   "source_kind": "lemma",
+   "number": "3.2",
+   "name": null,
+   "statement": "and the induction hypothesis, we can write the right hand side of (21) in the",
+   "section_file": "sections/sec-002-fusion-formulas-for-primitive-idempotents.md",
+   "section_title": "Fusion formulas for primitive idempotents",
+   "pages": "4-8",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "example",
+   "source_kind": "example",
+   "number": "3.4",
+   "name": null,
+   "statement": "Using (21), for n = 3 and \u03bb = (2, 1) we get",
+   "section_file": "sections/sec-002-fusion-formulas-for-primitive-idempotents.md",
+   "section_title": "Fusion formulas for primitive idempotents",
+   "pages": "4-8",
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null
+  },
+  {
+   "kind": "example",
+   "source_kind": "example",
+   "number": "3.5",
+   "name": null,
+   "statement": "For n = 4 and \u03bb = (22) the idempotent ET is obtained by evaluating the",
+   "section_file": "sections/sec-002-fusion-formulas-for-primitive-idempotents.md",
+   "section_title": "Fusion formulas for primitive idempotents",
+   "pages": "4-8",
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "4.2",
+   "name": null,
+   "statement": "Consider the rational function in u with values in the Hecke algebra",
+   "section_file": "sections/sec-003-the-ocneanumarkov-trace-of-the-idempotents.md",
+   "section_title": "The Ocneanu\u2013Markov trace of the idempotents",
+   "pages": "8-11",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "corollary",
+   "source_kind": "corollary",
+   "number": "4.4",
+   "name": null,
+   "statement": "The Ocneanu\u2013Markov trace Trn(ET ) of the idempotent ET depends only",
+   "section_file": "sections/sec-003-the-ocneanumarkov-trace-of-the-idempotents.md",
+   "section_title": "The Ocneanu\u2013Markov trace of the idempotents",
+   "pages": "8-11",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "jensen-nenciu2006a",
+  "library": {
+    "docId": "jensen-nenciu2006a",
+    "dir": "library/jensen-nenciu2006a",
+    "pdf": "library/jensen-nenciu2006a/jensen-nenciu2006a.pdf",
+    "stage": "candidates",
+    "pages": 37,
+    "sections": 15
+  },
+  "type": "article-journal",
+  "title": "The Fermi Golden Rule and its Form at Thresholds in Odd Dimensions",
+  "author": [
+    {
+      "family": "Jensen",
+      "given": "Arne"
+    },
+    {
+      "family": "Nenciu",
+      "given": "Gheorghe"
+    }
+  ],
+  "container-title": "Communications in Mathematical Physics",
+  "volume": "261",
+  "issue": "3",
+  "page": "693-727",
+  "issued": {
+    "date-parts": [
+      [
+        2006,
+        2
+      ]
+    ]
+  },
+  "DOI": "10.1007/s00220-005-1428-0",
+  "URL": "https://web.ma.utexas.edu/mp_arc-bin/mpa?yn=05-148",
+  "note": "Commun. Math. Phys. 261 (2006), no. 3, 693-727 (published online 2005-09-20); open-access preprint mp_arc 05-148 held at library/jensen-nenciu2006a/jensen-nenciu2006a.pdf (bean qou-oars). Verified via Crossref (DOI 10.1007/s00220-005-1428-0) and mp_arc (2026-11-28)."
+}

@@ -1,0 +1,46 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "colaco-et-al2026",
+  "library": {
+    "docId": "arxiv-2602.15276v1",
+    "dir": "library/arxiv-2602.15276v1",
+    "pdf": "library/arxiv-2602.15276v1/2602.15276v1.pdf",
+    "stage": "candidates",
+    "pages": 44,
+    "sections": 21,
+    "arxiv": "2602.15276v1"
+  },
+  "type": "article",
+  "title": "Compact Q-balls and Q-shells within a $CP^N$ Skyrme-Faddeev type model",
+  "author": [
+    {
+      "family": "Colaço",
+      "given": "E. L."
+    },
+    {
+      "family": "Klimas",
+      "given": "P."
+    },
+    {
+      "family": "Livramento",
+      "given": "L. R."
+    },
+    {
+      "family": "Sawado",
+      "given": "N."
+    },
+    {
+      "family": "Yanai",
+      "given": "S."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2026
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/2602.15276",
+  "note": "arXiv:2602.15276 [hep-th]. arXiv preprint (metadata verified via arXiv API). Held at library/arxiv-2602.15276v1/. Rated supporting in the bean qou-jl8h library relevance triage (compact Q-balls in a CP^N Skyrme-Faddeev model)."
+}

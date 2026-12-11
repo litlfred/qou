@@ -14,7 +14,7 @@ sum, never a `Nat` subtraction — the cleanest shape for downstream rewriting.
 
 ## Normalization caveat — balanced `H_n` does NOT instantiate `FollowsRogersSzego`
 
-`QOU.Mass.BindingQHermiteOscillator.FollowsRogersSzego` (#2800) encodes the **standard**
+`BindingQHermiteOscillator.FollowsRogersSzego` (#2800) encodes the **standard**
 three-term recurrence `H_{m+2} = (1+t)H_{m+1} − (1−q^{m+1})·t·H_m`. That holds for the
 **standard** `(q;q)`-normalized Rogers–Szegő (`QOU.Machinery.QPochhammer.qBinomial`). The
 `qBinom` here is the **balanced** `(qⁿ−q⁻ⁿ)/(q−q⁻¹)` binomial, whose q-Pascal carries `q^{±}`

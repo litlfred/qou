@@ -1,0 +1,43 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "de-loera-hemmecke-lee2015",
+  "library": {
+    "docId": "arxiv-1408.3518v3",
+    "dir": "library/arxiv-1408.3518v3",
+    "pdf": "library/arxiv-1408.3518v3/1408.3518v3.pdf",
+    "stage": "candidates",
+    "pages": 15,
+    "sections": 13,
+    "arxiv": "1408.3518v3"
+  },
+  "type": "article-journal",
+  "title": "On Augmentation Algorithms for Linear and Integer-Linear Programming: From Edmonds-Karp to Bland and Beyond",
+  "author": [
+    {
+      "family": "De Loera",
+      "given": "Jesus A."
+    },
+    {
+      "family": "Hemmecke",
+      "given": "Raymond"
+    },
+    {
+      "family": "Lee",
+      "given": "Jon"
+    }
+  ],
+  "container-title": "SIAM Journal on Optimization",
+  "volume": "25",
+  "issue": "4",
+  "page": "2494-2511",
+  "issued": {
+    "date-parts": [
+      [
+        2015
+      ]
+    ]
+  },
+  "DOI": "10.1137/151002915",
+  "URL": "https://doi.org/10.1137/151002915",
+  "note": "arXiv:1408.3518 [math.OC]. Crossref-verified DOI 10.1137/151002915. Held at library/arxiv-1408.3518v3/. Rated supporting in the bean qou-jl8h library relevance triage (augmentation algorithms for LP/ILP)."
+}

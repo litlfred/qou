@@ -11,7 +11,7 @@ Method. The generators act on the irreducibles `(4)`, `(3,1)`, `(2,2)` of `H₄(
 Hoefsmit's seminormal matrices (Gelfand–Tsetlin basis). On `(4)` each vertex is `q·q⁻¹ = 1`.
 At `q = 1` the matrices factor through `S₄`; the 24 images are tabulated (`F`, `T31`, `T22`),
 so a pure word has unperturbed product `1`. A product perturbation estimate in the
-`ℓ∞` operator norm (`QOU.MathlibExt.ListProdPerturbation`) bounds
+`ℓ∞` operator norm (`ListProdPerturbation`) bounds
 `‖W − 1‖ ≤ M((1 + Mδ)^{2m} − 1) ≤ 1` with `M = 11/6` (sup of the table norms) and
 `δ = (11/10)(q − 1)` (per-letter entry bounds, certified by polynomial inequalities on
 `q ∈ [1, 11/10]`). Hence every diagonal entry is `≥ 0`, and every level character is a
@@ -32,7 +32,7 @@ import MathlibExt.ListProdPerturbation
 
 namespace QOU.QuarkState.GammaGammaFourStrandPureBound
 
-open Matrix QOU.MathlibExt.ListProdPerturbation
+open Matrix ListProdPerturbation
 
 attribute [local instance] Matrix.linftyOpNormedRing Matrix.linftyOpNormedAlgebra
 

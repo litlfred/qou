@@ -3,8 +3,9 @@ import { lemma } from "../../schema/builders";
 export default lemma({
   label: "lem:crossing-application-chains",
   title: "Closed chains of crossing applications on words and on states",
+  proofs: ["prf:crossing-application-chains"],
   lean: {
-    ref: "qou:QOU.Core.NoClosedCausalChains.not_closedChainAt_tick",
+    ref: "qou:QOU.Chronology.not_closedChainAt_tick",
     sorryFree: true,
     validation: "not_checked",
   },

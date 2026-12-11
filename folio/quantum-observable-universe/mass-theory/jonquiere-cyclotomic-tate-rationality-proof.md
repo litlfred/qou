@@ -1,4 +1,6 @@
-**Step 1 (Jonquière inversion formula, Lewin 1991 §7).** For
+The inversion formula relates $\mathrm{Li}_n(z)$ and $\mathrm{Li}_n(1/z)$ through a Bernoulli polynomial in $\log(-z)$. On the unit circle $1/z$ is the complex conjugate of $z$, so the left side becomes twice the real or the imaginary part, depending on the parity of $n$; at a root of unity the Bernoulli argument is the rational number $1/K$, which makes the right side a rational multiple of $\pi^n$.
+
+**Step 1 (Jonquière inversion formula \cite{lewin1981}).** For
 $z \notin (0, 1)$ and $n \geq 1$:
 
 $$
@@ -25,8 +27,7 @@ $$
   \;=\; \frac{1}{K}.
 $$
 
-The Bernoulli polynomial evaluates at $1/K$ — a particularly
-clean specialisation. Substituting into Step 1:
+The Bernoulli polynomial is therefore evaluated at $1/K$. Substituting into Step 1:
 
 $$
   \mathrm{Li}_n(\zeta_K) - (-1)^{n - 1}\,\mathrm{Li}_n(\zeta_K^{-1})
@@ -52,7 +53,7 @@ $$
   \mathrm{Re}\,\mathrm{Li}_n(\zeta_K) \;=\; -\frac{(2\pi i)^n}{2 \cdot n!}\,B_n(1/K), \qquad n \text{ even}.
 $$
 
-Both expressions are rational multiples of $\pi^n$ — **Tate-rational**.
+Since $B_n$ has rational coefficients, $B_n(1/K)$ is rational, and both expressions are rational multiples of $\pi^n$, that is, Tate-rational.
 
 ### Verification at low depths
 
@@ -64,17 +65,20 @@ $$
   \;=\; \pi^2 \left(\tfrac{1}{K^2} - \tfrac{1}{K} + \tfrac{1}{6}\right).
 $$
 
-At $K = 2$: $\pi^2(1/4 - 1/2 + 1/6) = -\pi^2/12$ (= $\mathrm{Re}\,\mathrm{Li}_2(-1)$). (yes)
+At $K = 2$: $\pi^2(1/4 - 1/2 + 1/6) = -\pi^2/12$ $= \mathrm{Re}\,\mathrm{Li}_2(-1)$.
 
 **$n = 3$ (odd, Im part):** $B_3(x) = x^3 - 3x^2/2 + x/2$.
 
+Then $B_3(1/K) = (K-1)(K-2)/(2K^3)$, so
+
 $$
   \mathrm{Im}\,\mathrm{Li}_3(\zeta_K)
-  \;=\; \frac{(n-1)(n-2)\pi^3}{3 n^3}
-  \quad \text{(see Theorem A)}.
+  \;=\; -\frac{(2\pi i)^3}{2 i \cdot 3!}\,B_3(1/K)
+  \;=\; \frac{2\pi^3}{3}\,B_3(1/K)
+  \;=\; \frac{(K-1)(K-2)\pi^3}{3 K^3}.
 $$
 
-This is the special case $n = 3$ — recovers
+This special case recovers
 [Trilogarithm imaginary part at $\zeta_n$: closed form $(n - 1)(n - 2)\pi^3 / (3 n^3)$ for every root of unity](#prop:cyclotomic-trilog-imaginary-closed-form).
 
 **$n = 4$ (even, Re part):** $B_4(x) = x^4 - 2x^3 + x^2 - 1/30$.
@@ -93,10 +97,4 @@ $$
   \;=\; -\frac{2 \pi^5}{15}\,B_5(1/K).
 $$
 
-### canonical structural verification at 50 dps
-
-the canonical formalism,
-[witness](https://github.com/litlfred/qou/blob/main/computations/jonquiere-cyclotomic-general.witness.json):
-
-Verified at $n \in \{2, 3, 4, 5\}$ and $K \in \{3, 4, 5, 6, 7\}$ —
-20 combinations.  Max residual $4.0 \times 10^{-51}$. $\square$
+$\square$

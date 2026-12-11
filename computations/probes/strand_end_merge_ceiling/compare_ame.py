@@ -69,6 +69,8 @@ def main() -> int:
         sd = mp.sqrt(sum((r - m) ** 2 for r in rs) / len(rs))
         stats[name] = {"n": len(rs), "mean_ratio_A_ge_16": mp.nstr(m, 6), "sd": mp.nstr(sd, 4)}
     out = {"producer": "computations/probes/strand_end_merge_ceiling/compare_ame.py", "scope": "a",
+           # q0 is read from the upstream witness, so its pin is inherited from there.
+           "q0Anchor": w["q0Anchor"], "q0Value": w["q0Value"],
            "comparisonOnly": True,
            "per_nucleon_bulk_MeV": {"Ra": mp.nstr(E0 * (3 * mp.log(1 + u) + lt), 12),
                                     "Rb": mp.nstr(E0 * mp.log(1 + u + u ** 2 + u ** 3), 12),

@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/rem-markov-closure-map-axiomatic",
@@ -13,11 +12,11 @@
   ],
   "label": "rem:markov-closure-map-axiomatic",
   "kind": "remark",
-  "title": "Factorising the Markov-closure → Hopf-link content into two atomic Lean axioms (closure type at k=2 + classical Jones value), reducing the open content to a smaller surface",
+  "title": "Two-axiom factorisation of the three-strand Markov closure to the Hopf link",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-F3-eps6-leading-eq-neg-2b-cubed"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-q-beta-c3-hopf-three-fold-markov",
+  "interprets": "papers/quantum-observable-universe/blocks/rem-q-beta-c3-hopf-three-fold-markov",
   "cites": [
     "references/jones1985"
   ],

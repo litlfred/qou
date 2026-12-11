@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "manin1963",
+  "type": "article-journal",
+  "title": "Theory of Commutative Formal Groups over Fields of Finite Characteristic",
+  "author": [
+    {
+      "family": "Manin",
+      "given": "Yuri I."
+    }
+  ],
+  "container-title": "Uspekhi Matematicheskikh Nauk",
+  "volume": 18,
+  "issue": "6 (114)",
+  "page": "3-90",
+  "issued": {
+    "date-parts": [
+      [
+        1963
+      ]
+    ]
+  },
+  "note": "Cited as [20] in the bibliography of Leitner's 2005 dissertation (leitner2005, library/leitner2005-thesis/sections/sec-020-references.md). Metadata as printed there."
+}

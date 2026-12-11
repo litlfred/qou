@@ -1,0 +1,34 @@
+alpha(q) = (q - 1)*(q + 1)*(q**3 - q**2 - 1)/(2*q*(q**2 + 1))
+E2.2 J2 eigenvalues on V(2,1): [q**2, q**(-2)]  J3: [q**2, q**(-2)]
+     s1*s2 char poly: lambda**2 + lambda + 1
+     L2 eig: [q, -1/q]  L3 eig: [q, -1/q]
+check E3(sigma3) on V(2,1): [q**3/(q**2 + 1), 0, 0, q**3/(q**2 + 1)]  expect z = q**3/(q**2 + 1)
+E2.3 E3(J4) on V(2,1): Matrix([[q**2*(q**4 + 1)/(q**2 + 1), 0], [0, q**2*(q**4 + 1)/(q**2 + 1)]])
+  E3(s3 1 s3)                eig=+-alpha:False  traceless=+-alpha:False  det==1:False  tr=2.25617748823 det=1.2725842146 disc=0.0 phase=None
+  E3(s3 1 s3^-1)             eig=+-alpha:False  traceless=+-alpha:False  det==1:True  tr=2.0 det=1.0 disc=0.0 phase=None
+  E3(s3^-1 1 s3)             eig=+-alpha:False  traceless=+-alpha:False  det==1:True  tr=2.0 det=1.0 disc=0.0 phase=None
+  E3(s3 s1 s3)               eig=+-alpha:False  traceless=+-alpha:False  det==1:False  tr=0.235838569913 det=-1.2725842146 disc=1.28648917236 phase=None
+  E3(s3 s1 s3^-1)            eig=+-alpha:False  traceless=+-alpha:False  det==1:False  tr=0.209060298796 det=-1.0 disc=1.01092655213 phase=None
+  E3(s3^-1 s1 s3)            eig=+-alpha:False  traceless=+-alpha:False  det==1:False  tr=0.209060298796 det=-1.0 disc=1.01092655213 phase=None
+  E3(s3 s2 s3)               eig=+-alpha:False  traceless=+-alpha:False  det==1:False  tr=1.25215434541 det=0.375386630862 disc=0.0165859953198 phase=None
+  E3(s3 s2 s3^-1)            eig=+-alpha:False  traceless=+-alpha:False  det==1:False  tr=1.22537607429 det=0.375386630862 disc=0.0 phase=None
+  E3(s3^-1 s2 s3)            eig=+-alpha:False  traceless=+-alpha:False  det==1:False  tr=1.22537607429 det=0.375386630862 disc=0.0 phase=None
+  E3(s3 s1s2 s3)             eig=+-alpha:False  traceless=+-alpha:False  det==1:False  tr=0.0 det=-0.375386630862 disc=0.375386630862 phase=None
+  E3(s3 s1s2 s3^-1)          eig=+-alpha:False  traceless=+-alpha:False  det==1:False  tr=0.128088744114 det=-0.375386630862 disc=0.379488312455 phase=None
+  E3(s3^-1 s1s2 s3)          eig=+-alpha:False  traceless=+-alpha:False  det==1:False  tr=0.128088744114 det=-0.375386630862 disc=0.379488312455 phase=None
+  E3(s3 s2s1 s3)             eig=+-alpha:False  traceless=+-alpha:False  det==1:False  tr=0.0 det=-0.375386630862 disc=0.375386630862 phase=None
+  E3(s3 s2s1 s3^-1)          eig=+-alpha:False  traceless=+-alpha:False  det==1:False  tr=0.128088744114 det=-0.375386630862 disc=0.379488312455 phase=None
+  E3(s3^-1 s2s1 s3)          eig=+-alpha:False  traceless=+-alpha:False  det==1:False  tr=0.128088744114 det=-0.375386630862 disc=0.379488312455 phase=None
+  E3(s3 s1s2s1 s3)           eig=+-alpha:False  traceless=+-alpha:False  det==1:False  tr=1.25215434541 det=0.375386630862 disc=0.0165859953198 phase=None
+  E3(s3 s1s2s1 s3^-1)        eig=+-alpha:False  traceless=+-alpha:False  det==1:False  tr=1.25215434541 det=0.375386630862 disc=0.0165859953198 phase=None
+  E3(s3^-1 s1s2s1 s3)        eig=+-alpha:False  traceless=+-alpha:False  det==1:False  tr=1.25215434541 det=0.375386630862 disc=0.0165859953198 phase=None
+  E3(s3 J3 s3)               eig=+-alpha:False  traceless=+-alpha:False  det==1:False  tr=2.77972901141 det=1.93172334422 disc=0.0 phase=None
+  E3(s3 J3 s3^-1)            eig=+-alpha:False  traceless=+-alpha:False  det==1:False  tr=2.51795324982 det=1.5842972311 disc=0.000724910970166 phase=None
+  E3(s3^-1 J3 s3)            eig=+-alpha:False  traceless=+-alpha:False  det==1:False  tr=2.51795324982 det=1.5842972311 disc=0.000724910970166 phase=None
+  J2                         eig=+-alpha:False  traceless=+-alpha:False  det==1:True  tr=2.04370620853 det=1.0 disc=0.0441837666986 phase=None
+  J3                         eig=+-alpha:False  traceless=+-alpha:False  det==1:True  tr=2.04370620853 det=1.0 disc=0.0441837666986 phase=None
+  L2                         eig=+-alpha:False  traceless=+-alpha:False  det==1:False  tr=0.209060298796 det=-1.0 disc=1.01092655213 phase=None
+  L3                         eig=+-alpha:False  traceless=+-alpha:False  det==1:False  tr=0.209060298796 det=-1.0 disc=1.01092655213 phase=None
+  s1s2                       eig=+-alpha:False  traceless=+-alpha:False  det==1:True  tr=-1.0 det=1.0 disc=-0.75 phase=2.0943951023931954923
+alpha(q0) = -0.0404857773406428  alpha^2 = 0.0016390981668761
+EXACT HITS: []

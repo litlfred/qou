@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/tbl-four-term-pair-nucleon-table2-data",
@@ -13,7 +12,7 @@
   ],
   "label": "tbl:four-term-pair-nucleon-table2-data",
   "kind": "table",
-  "title": "Data table 2 from conj:four-term-pair-nucleon",
+  "title": "Normal-form basis expansion of the proton state from four-term photon pair production",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-four-term-pair-nucleon"
   ],

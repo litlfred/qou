@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/thm-gluing-certification-mechanical-reach",
@@ -13,9 +12,12 @@
   ],
   "label": "thm:gluing-certification-mechanical-reach",
   "kind": "theorem",
-  "title": "The exact gluing verification is mechanical to degree 14 and 14 tetrahedra: neither predicted ceiling exists",
+  "title": "Edge equations of twenty-seven census triangulations, to shape-field degree 14 and 14 tetrahedra, hold at every root of the shape-field polynomial",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-gluing-equations-do-not-detect-hyperbolicity"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-gluing-certification-mechanical-reach"
   ],
   "cites": [
     "references/thurston1978",
@@ -30,7 +32,7 @@
     "codegen",
     "certificates"
   ],
-  "leanRef": "qou:BraidKnotOctonion.GeneratedCertifiedHigh.Cert10100.satisfiesEdgeEquations",
+  "leanRef": "qou:QOU.MassTheory.Backing.GluingCertificationMechanicalReach.gluing_certification_mechanical_reach",
   "text": "gluing-certification-mechanical-reach.md",
   "provenance": "authored"
 }

@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/tbl-calculus-up-to-epsilon-table-data",
@@ -13,7 +12,7 @@
   ],
   "label": "tbl:calculus-up-to-epsilon-table-data",
   "kind": "table",
-  "title": "Data table from rem:calculus-up-to-epsilon",
+  "title": "Classical analytic operations and surreal $(1+\\varepsilon)$ analogues",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-calculus-up-to-epsilon"
   ],

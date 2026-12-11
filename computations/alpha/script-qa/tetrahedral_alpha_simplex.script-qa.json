@@ -1,0 +1,753 @@
+{
+  "$schema": "script-qa/v1",
+  "script_path": "computations/alpha/tetrahedral_alpha_simplex.py",
+  "language": "python",
+  "source_hash": "35162c0e9a95",
+  "criteria": {
+    "does_not_default_to_float": [
+      {
+        "field_hash": {
+          "ts": "35162c0e9a95"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "944b9de909a61a3ea35c852e104abf67ac9936e3"
+      },
+      {
+        "field_hash": {
+          "ts": "35162c0e9a95"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "944b9de909a61a3ea35c852e104abf67ac9936e3"
+      },
+      {
+        "field_hash": {
+          "ts": "35162c0e9a95"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "944b9de909a61a3ea35c852e104abf67ac9936e3"
+      },
+      {
+        "field_hash": {
+          "ts": "35162c0e9a95"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "d4a0b79e47ba865f125650d6cda5aea7237bc27a"
+      },
+      {
+        "field_hash": {
+          "ts": "35162c0e9a95"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "d4a0b79e47ba865f125650d6cda5aea7237bc27a"
+      }
+    ],
+    "compute_no_mpf_to_float_cast": [
+      {
+        "field_hash": {
+          "ts": "35162c0e9a95"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "944b9de909a61a3ea35c852e104abf67ac9936e3"
+      },
+      {
+        "field_hash": {
+          "ts": "35162c0e9a95"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "944b9de909a61a3ea35c852e104abf67ac9936e3"
+      },
+      {
+        "field_hash": {
+          "ts": "35162c0e9a95"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "944b9de909a61a3ea35c852e104abf67ac9936e3"
+      },
+      {
+        "field_hash": {
+          "ts": "35162c0e9a95"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "d4a0b79e47ba865f125650d6cda5aea7237bc27a"
+      },
+      {
+        "field_hash": {
+          "ts": "35162c0e9a95"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "d4a0b79e47ba865f125650d6cda5aea7237bc27a"
+      }
+    ],
+    "respects_archimedean_wall": [
+      {
+        "field_hash": {
+          "ts": "35162c0e9a95"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "944b9de909a61a3ea35c852e104abf67ac9936e3"
+      },
+      {
+        "field_hash": {
+          "ts": "35162c0e9a95"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "944b9de909a61a3ea35c852e104abf67ac9936e3"
+      },
+      {
+        "field_hash": {
+          "ts": "35162c0e9a95"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "944b9de909a61a3ea35c852e104abf67ac9936e3"
+      },
+      {
+        "field_hash": {
+          "ts": "35162c0e9a95"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "d4a0b79e47ba865f125650d6cda5aea7237bc27a"
+      },
+      {
+        "field_hash": {
+          "ts": "35162c0e9a95"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "d4a0b79e47ba865f125650d6cda5aea7237bc27a"
+      }
+    ],
+    "code_is_commented": [
+      {
+        "field_hash": {
+          "ts": "35162c0e9a95"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "944b9de909a61a3ea35c852e104abf67ac9936e3"
+      },
+      {
+        "field_hash": {
+          "ts": "35162c0e9a95"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "944b9de909a61a3ea35c852e104abf67ac9936e3"
+      },
+      {
+        "field_hash": {
+          "ts": "35162c0e9a95"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "944b9de909a61a3ea35c852e104abf67ac9936e3"
+      },
+      {
+        "field_hash": {
+          "ts": "35162c0e9a95"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "d4a0b79e47ba865f125650d6cda5aea7237bc27a"
+      },
+      {
+        "field_hash": {
+          "ts": "35162c0e9a95"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "d4a0b79e47ba865f125650d6cda5aea7237bc27a"
+      }
+    ],
+    "variables_typed": [
+      {
+        "field_hash": {
+          "ts": "35162c0e9a95"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "944b9de909a61a3ea35c852e104abf67ac9936e3",
+        "severity": "minor",
+        "evidence": "computations/alpha/tetrahedral_alpha_simplex.py:132: `def young_row_sq_half_sum(…)` has 1 parameter without type annotation: ...] — add `: type` (or `: Any` if the type genuinely is untyped) | computations/alpha/tetrahedral_alpha_simplex.py:177: `def w4_12(…)` has 3 parameters without type annotation: int, int, int] — add `: type` (or `: Any` if the type genuinely is untyped)"
+      },
+      {
+        "field_hash": {
+          "ts": "35162c0e9a95"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "944b9de909a61a3ea35c852e104abf67ac9936e3",
+        "severity": "minor",
+        "evidence": "computations/alpha/tetrahedral_alpha_simplex.py:132: `def young_row_sq_half_sum(…)` has 1 parameter without type annotation: ...] — add `: type` (or `: Any` if the type genuinely is untyped) | computations/alpha/tetrahedral_alpha_simplex.py:177: `def w4_12(…)` has 3 parameters without type annotation: int, int, int] — add `: type` (or `: Any` if the type genuinely is untyped)"
+      },
+      {
+        "field_hash": {
+          "ts": "35162c0e9a95"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "944b9de909a61a3ea35c852e104abf67ac9936e3",
+        "severity": "minor",
+        "evidence": "computations/alpha/tetrahedral_alpha_simplex.py:132: `def young_row_sq_half_sum(…)` has 1 parameter without type annotation: ...] — add `: type` (or `: Any` if the type genuinely is untyped) | computations/alpha/tetrahedral_alpha_simplex.py:177: `def w4_12(…)` has 3 parameters without type annotation: int, int, int] — add `: type` (or `: Any` if the type genuinely is untyped)"
+      },
+      {
+        "field_hash": {
+          "ts": "35162c0e9a95"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "d4a0b79e47ba865f125650d6cda5aea7237bc27a",
+        "severity": "minor",
+        "evidence": "computations/alpha/tetrahedral_alpha_simplex.py:132: `def young_row_sq_half_sum(…)` has 1 parameter without type annotation: ...] — add `: type` (or `: Any` if the type genuinely is untyped) | computations/alpha/tetrahedral_alpha_simplex.py:177: `def w4_12(…)` has 3 parameters without type annotation: int, int, int] — add `: type` (or `: Any` if the type genuinely is untyped)"
+      },
+      {
+        "field_hash": {
+          "ts": "35162c0e9a95"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "d4a0b79e47ba865f125650d6cda5aea7237bc27a",
+        "severity": "minor",
+        "evidence": "computations/alpha/tetrahedral_alpha_simplex.py:132: `def young_row_sq_half_sum(…)` has 1 parameter without type annotation: ...] — add `: type` (or `: Any` if the type genuinely is untyped) | computations/alpha/tetrahedral_alpha_simplex.py:177: `def w4_12(…)` has 3 parameters without type annotation: int, int, int] — add `: type` (or `: Any` if the type genuinely is untyped)"
+      }
+    ],
+    "has_references_to_paper": [
+      {
+        "field_hash": {
+          "ts": "35162c0e9a95"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "944b9de909a61a3ea35c852e104abf67ac9936e3",
+        "severity": "minor",
+        "evidence": "computations/alpha/tetrahedral_alpha_simplex.py:1: script's sidecar has no `references` field — the criterion reads metadata only and does not grep source for citations. Add an explicit `references: [...]` entry to the script's `.script-qa.json` (content-block labels like `prop:foo`, bibliography keys like `wenzl1988`), or set `references: []` if the script is pure infrastructure with no paper backing"
+      },
+      {
+        "field_hash": {
+          "ts": "35162c0e9a95"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "944b9de909a61a3ea35c852e104abf67ac9936e3"
+      },
+      {
+        "field_hash": {
+          "ts": "35162c0e9a95"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "944b9de909a61a3ea35c852e104abf67ac9936e3"
+      },
+      {
+        "field_hash": {
+          "ts": "35162c0e9a95"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "d4a0b79e47ba865f125650d6cda5aea7237bc27a"
+      },
+      {
+        "field_hash": {
+          "ts": "35162c0e9a95"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "d4a0b79e47ba865f125650d6cda5aea7237bc27a"
+      }
+    ],
+    "connected_to_ci_pipeline": [
+      {
+        "field_hash": {
+          "ts": "35162c0e9a95"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "944b9de909a61a3ea35c852e104abf67ac9936e3",
+        "severity": "minor",
+        "evidence": "computations/alpha/tetrahedral_alpha_simplex.py:1: script `tetrahedral_alpha_simplex.py` is not referenced from any `.github/workflows/*.yml` and is not imported by any sibling script — likely never exercised in CI. Either add a workflow invocation, mark as a library by adding `from <this-module> import` somewhere, or move to `_deprecated/`"
+      },
+      {
+        "field_hash": {
+          "ts": "35162c0e9a95"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "944b9de909a61a3ea35c852e104abf67ac9936e3",
+        "severity": "minor",
+        "evidence": "computations/alpha/tetrahedral_alpha_simplex.py:1: script `tetrahedral_alpha_simplex.py` is not referenced from any `.github/workflows/*.yml` and is not imported by any sibling script — likely never exercised in CI. Either add a workflow invocation, mark as a library by adding `from <this-module> import` somewhere, or move to `_deprecated/`"
+      },
+      {
+        "field_hash": {
+          "ts": "35162c0e9a95"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "944b9de909a61a3ea35c852e104abf67ac9936e3",
+        "severity": "minor",
+        "evidence": "computations/alpha/tetrahedral_alpha_simplex.py:1: script `tetrahedral_alpha_simplex.py` is not referenced from any `.github/workflows/*.yml` and is not imported by any sibling script — likely never exercised in CI. Either add a workflow invocation, mark as a library by adding `from <this-module> import` somewhere, or move to `_deprecated/`"
+      },
+      {
+        "field_hash": {
+          "ts": "35162c0e9a95"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "d4a0b79e47ba865f125650d6cda5aea7237bc27a",
+        "severity": "minor",
+        "evidence": "computations/alpha/tetrahedral_alpha_simplex.py:1: script `tetrahedral_alpha_simplex.py` is not referenced from any `.github/workflows/*.yml` and is not imported by any sibling script — likely never exercised in CI. Either add a workflow invocation, mark as a library by adding `from <this-module> import` somewhere, or move to `_deprecated/`"
+      },
+      {
+        "field_hash": {
+          "ts": "35162c0e9a95"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "d4a0b79e47ba865f125650d6cda5aea7237bc27a",
+        "severity": "minor",
+        "evidence": "computations/alpha/tetrahedral_alpha_simplex.py:1: script `tetrahedral_alpha_simplex.py` is not referenced from any `.github/workflows/*.yml` and is not imported by any sibling script — likely never exercised in CI. Either add a workflow invocation, mark as a library by adding `from <this-module> import` somewhere, or move to `_deprecated/`"
+      }
+    ],
+    "deprecated": [
+      {
+        "field_hash": {
+          "ts": "35162c0e9a95"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "944b9de909a61a3ea35c852e104abf67ac9936e3"
+      },
+      {
+        "field_hash": {
+          "ts": "35162c0e9a95"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "944b9de909a61a3ea35c852e104abf67ac9936e3"
+      },
+      {
+        "field_hash": {
+          "ts": "35162c0e9a95"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "944b9de909a61a3ea35c852e104abf67ac9936e3"
+      },
+      {
+        "field_hash": {
+          "ts": "35162c0e9a95"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "d4a0b79e47ba865f125650d6cda5aea7237bc27a"
+      },
+      {
+        "field_hash": {
+          "ts": "35162c0e9a95"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "d4a0b79e47ba865f125650d6cda5aea7237bc27a"
+      }
+    ],
+    "uses_library_framework_appropriately": [
+      {
+        "field_hash": {
+          "ts": "35162c0e9a95"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "944b9de909a61a3ea35c852e104abf67ac9936e3"
+      },
+      {
+        "field_hash": {
+          "ts": "35162c0e9a95"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "944b9de909a61a3ea35c852e104abf67ac9936e3"
+      },
+      {
+        "field_hash": {
+          "ts": "35162c0e9a95"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "944b9de909a61a3ea35c852e104abf67ac9936e3"
+      },
+      {
+        "field_hash": {
+          "ts": "35162c0e9a95"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "d4a0b79e47ba865f125650d6cda5aea7237bc27a"
+      },
+      {
+        "field_hash": {
+          "ts": "35162c0e9a95"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "d4a0b79e47ba865f125650d6cda5aea7237bc27a"
+      }
+    ],
+    "assertions_are_falsifiable": [
+      {
+        "field_hash": {
+          "ts": "35162c0e9a95"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "944b9de909a61a3ea35c852e104abf67ac9936e3"
+      },
+      {
+        "field_hash": {
+          "ts": "35162c0e9a95"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "944b9de909a61a3ea35c852e104abf67ac9936e3"
+      },
+      {
+        "field_hash": {
+          "ts": "35162c0e9a95"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "944b9de909a61a3ea35c852e104abf67ac9936e3"
+      },
+      {
+        "field_hash": {
+          "ts": "35162c0e9a95"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "d4a0b79e47ba865f125650d6cda5aea7237bc27a"
+      },
+      {
+        "field_hash": {
+          "ts": "35162c0e9a95"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "d4a0b79e47ba865f125650d6cda5aea7237bc27a"
+      }
+    ]
+  },
+  "references": [
+    "manuscript"
+  ]
+}

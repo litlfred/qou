@@ -65,13 +65,14 @@ Magnus-wall audit (the untested A≥3 half), qou-v7ro / #6077 (the sign conventi
 """
 from __future__ import annotations
 
+import argparse
 import datetime as _dt
 import hashlib
 import pathlib
 import json
 import os
 import sys
-from math import prod
+from typing import Iterable
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "hecke"))
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "substrate"))
@@ -113,6 +114,23 @@ def partitions(n, maxpart=None):
 
 
 PARTITIONS_9 = list(partitions(9))   # 30 partitions of 9 -> H_9
+
+DIAGNOSTIC_FRAME = (
+    "TWO-ROW (Temperley-Lieb) DIAGNOSTIC. Owner ruling 2026-10-12 (qou-uir6, "
+    "options ii+iii): the convention-D values in this witness (P_total_wenzl, "
+    "z = q^3/(q^2+1)) are evaluated OUTSIDE the faithful window 0 <= z <= h, "
+    "where every three-row weight vanishes, so they see only the two-row quotient. "
+    "They are kept unchanged as a two-row diagnostic. THE result is the "
+    "faithful-window scan, computations/deltalambda/magnus-omega2-markov-window-scan.witness.json. "
+    "Emitted directly by the producer per qou-uir6; no number changed."
+)
+
+
+def prod(vals: Iterable[mp.mpf]) -> mp.mpf:
+    acc = mp.mpf(1)
+    for v in vals:
+        acc *= v
+    return acc
 
 
 def comm(A, B):
@@ -209,7 +227,15 @@ def germ_matrices(shape):
     return sig, A, dim
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
+    ap = argparse.ArgumentParser(description="Triton H_9 Magnus Omega_2 sign probe")
+    ap.add_argument(
+        "--refresh-from-committed-rows",
+        action="store_true",
+        help="Re-aggregate P_total / P_total_wenzl and re-stamp diagnostic_frame + metadata from committed 140-dps per_partition rows",
+    )
+    args = ap.parse_args(argv)
+
     from mass_at_3A_proper import atom_braid_word_3A
     triples = atom_braid_word_3A(1, 2)                  # triton ³H = 1p2n, A=3
     gens = [int(t[2]) for t in triples]
@@ -321,49 +347,60 @@ def main() -> None:
         with open(_prog, "a") as _pf:
             _pf.write(json.dumps({"st": _stamp, "row": row}) + "\n")
 
-    for shape in PARTITIONS_9:
-        _cached = _done.get(tuple(shape))
-        if _cached is not None:
-            rows.append(_cached)
-            P_total += mp.mpf(_cached["y_lambda"]) * mp.mpf(_cached["tr_rho_Omega2"])
-            P_wenzl += (y_lambda_wenzl_bridge_numeric(shape, Q0, dps=mp.mp.dps)
-                        * mp.mpf(_cached["tr_rho_Omega2"]))
-            P_ctrl += mp.mpf(_cached["y_lambda"]) * mp.mpf(_cached["tr_Omega2_ctrl"])
-            continue
-        sig, A, dim = germ_matrices(shape)
-        y = wedderburn_weight(shape, Q0)
-        if dim == 1:                                    # singlet: germs abelian, Ω₂=0
+    out_witness_path = os.path.join(os.path.dirname(__file__), "triton-magnus-omega2-sign.witness.json")
+    if args.refresh_from_committed_rows and os.path.exists(out_witness_path):
+        with open(out_witness_path, encoding="utf-8") as _wfh:
+            _existing = json.load(_wfh)["results"]["per_partition"]
+        if len(_existing) != len(PARTITIONS_9):
+            raise RuntimeError(f"Expected {len(PARTITIONS_9)} rows in {out_witness_path}, got {len(_existing)}")
+        for _erow in _existing:
+            _shape = tuple(_erow["lambda"])
+            rows.append(_erow)
+            P_total += mp.mpf(_erow["y_lambda"]) * mp.mpf(_erow["tr_rho_Omega2"])
+            P_wenzl += y_lambda_wenzl_bridge_numeric(_shape, Q0, dps=mp.mp.dps) * mp.mpf(_erow["tr_rho_Omega2"])
+            P_ctrl += mp.mpf(_erow["y_lambda"]) * mp.mpf(_erow["tr_Omega2_ctrl"])
+    else:
+        for shape in PARTITIONS_9:
+            _cached = _done.get(tuple(shape))
+            if _cached is not None:
+                rows.append(_cached)
+                P_total += mp.mpf(_cached["y_lambda"]) * mp.mpf(_cached["tr_rho_Omega2"])
+                P_wenzl += (y_lambda_wenzl_bridge_numeric(shape, Q0, dps=mp.mp.dps)
+                            * mp.mpf(_cached["tr_rho_Omega2"]))
+                P_ctrl += mp.mpf(_cached["y_lambda"]) * mp.mpf(_cached["tr_Omega2_ctrl"])
+                continue
+            sig, A, dim = germ_matrices(shape)
+            y = wedderburn_weight(shape, Q0)
+            if dim == 1:                                    # singlet: germs abelian, Ω₂=0
+                _row = {"lambda": list(shape), "dim": dim, "y_lambda": fmt(y),
+                        "tr_rho_Omega2": fmt(mp.mpf(0)), "tr_Omega2_ctrl": fmt(mp.mpf(0))}
+                rows.append(_row)
+                _checkpoint(_row)
+                continue
+
+            Om2 = sig[0] * 0
+            for (a, b), n in _net.items():
+                Om2 += n * comm(A[a], A[b])
+            Om2 = Om2 / 2
+
+            rho = sig[gens[0]].copy()
+            for g in gens[1:]:
+                rho = rho * sig[g]
+
+            tr_rO = sum(rho[r, s] * Om2[s, r] for r in range(dim) for s in range(dim))
+            tr_O = sum(Om2[r, r] for r in range(dim))       # control ~0
+
+            P_total += y * tr_rO
+            P_wenzl += y_lambda_wenzl_bridge_numeric(shape, Q0, dps=mp.mp.dps) * tr_rO
+            P_ctrl += y * tr_O
             _row = {"lambda": list(shape), "dim": dim, "y_lambda": fmt(y),
-                    "tr_rho_Omega2": fmt(mp.mpf(0)), "tr_Omega2_ctrl": fmt(mp.mpf(0))}
+                    "tr_rho_Omega2": fmt(tr_rO), "tr_Omega2_ctrl": fmt(tr_O)}
             rows.append(_row)
             _checkpoint(_row)
-            continue
+            print(f"  {str(tuple(shape)):>22} dim={dim:>3}  tr(rho Om2)={mp.nstr(tr_rO,6):>14}  "
+                  f"[running P={mp.nstr(P_total,6)}]", flush=True)
 
-        Om2 = sig[0] * 0
-        for (a, b), n in _net.items():
-            Om2 += n * comm(A[a], A[b])
-        Om2 = Om2 / 2
-
-        rho = sig[gens[0]].copy()
-        for g in gens[1:]:
-            rho = rho * sig[g]
-
-        # tr(ρ·Ω₂) without forming ρ·Ω₂: Σ_r (ρΩ₂)[r,r] = Σ_{r,s} ρ[r,s]·Ω₂[s,r].
-        # O(d²) instead of an O(d³) matrix product for a diagonal.
-        tr_rO = sum(rho[r, s] * Om2[s, r] for r in range(dim) for s in range(dim))
-        tr_O = sum(Om2[r, r] for r in range(dim))       # control ~0
-
-        P_total += y * tr_rO
-        P_wenzl += y_lambda_wenzl_bridge_numeric(shape, Q0, dps=mp.mp.dps) * tr_rO
-        P_ctrl += y * tr_O
-        _row = {"lambda": list(shape), "dim": dim, "y_lambda": fmt(y),
-                "tr_rho_Omega2": fmt(tr_rO), "tr_Omega2_ctrl": fmt(tr_O)}
-        rows.append(_row)
-        _checkpoint(_row)
-        print(f"  {str(tuple(shape)):>22} dim={dim:>3}  tr(rho Om2)={mp.nstr(tr_rO,6):>14}  "
-              f"[running P={mp.nstr(P_total,6)}]", flush=True)
-
-    _prog.unlink(missing_ok=True)   # completed cleanly -> next run starts fresh
+        _prog.unlink(missing_ok=True)   # completed cleanly -> next run starts fresh
 
     _EXACT = mp.mpf(10) ** -30
     ctrl_ok = abs(P_ctrl) < _EXACT
@@ -443,6 +480,7 @@ def main() -> None:
                    f"witness was unreadable, so no flip comparison. scope-(a).")
 
     witness = {
+        "diagnostic_frame": DIAGNOSTIC_FRAME,
         "computation": "triton-magnus-omega2-sign",
         "scriptFile": "triton_magnus_omega2_sign_probe.py",
         "computedAt": _dt.datetime.now(_dt.timezone.utc).isoformat(),
@@ -524,9 +562,9 @@ def main() -> None:
                   "qou-v7ro/#6077 for the sign convention; does not re-derive it."),
     }
 
-    from qou_substrate.witness import WitnessBuilder as _WB
+    from witness_base import WitnessBuilder as _WB
     witness.setdefault("scriptFile", os.path.basename(__file__))
-    _WB.stamp_staleness_metadata(witness, script_path=__file__, engine=None, q0_anchor=None)
+    _WB.stamp_staleness_metadata(witness, script_path=__file__, engine=None, q0_anchor="proton")
 
     out = os.path.join(os.path.dirname(__file__), "triton-magnus-omega2-sign.witness.json")
     with open(out, "w", encoding="utf-8") as fh:

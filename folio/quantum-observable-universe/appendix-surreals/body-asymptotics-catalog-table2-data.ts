@@ -1,2 +1,2 @@
 import { table } from "../../schema/builders";
-export default table({ label: "tbl:body-asymptotics-catalog-table2-data", title: "Table 2 from rem:body-asymptotics-catalog", uses: ["rem:body-asymptotics-catalog"], tags: ["extracted-table"] });
+export default table({ label: "tbl:body-asymptotics-catalog-table2-data", title: "Pointwise Navier--Stokes jet-divergence scaling in $\\omega$-order form", uses: ["rem:body-asymptotics-catalog"], tags: ["extracted-table"] });

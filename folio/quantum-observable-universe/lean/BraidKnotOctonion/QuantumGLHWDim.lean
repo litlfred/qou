@@ -29,7 +29,7 @@ whose complete-reducibility step uses an anisotropic dot product. The any-field 
 
 namespace QOU.SchurWeyl.QuantumGL
 
-open QOU.SchurWeyl.JimboGL QOU.Mathlib YoungDiagram
+open QOU.SchurWeyl.JimboGL QOU.Mathlib _root_.LagrangeCoeffSum _root_.VandermondeUpdateRatio _root_.PermInversion YoungDiagram
 
 variable {L : Type*} [Field L] [LinearOrder L] [IsStrictOrderedRing L] {d : ℕ} [NeZero d]
 
@@ -106,8 +106,7 @@ theorem finrank_hwSpace_eq_numSYT (q : L) (hq : q ≠ 0)
         b μ.1 = Fintype.card (StandardYoungTableau (partitionShape (φ μ).1)) ^ 2 := by
       intro μ _
       simp only [b, φ, dif_pos (Finset.mem_filter.mp μ.2).2, partitionShape_toRowCap,
-        ← Nat.card_eq_fintype_card]
-      rfl
+        ← Nat.card_eq_fintype_card, QOU.Mathlib.numStandardYoungTableaux_eq_natCard]
     rw [Finset.sum_congr rfl hg,
       ← Finset.sum_image (f := fun lam : RowCapIdx d m =>
         Fintype.card (StandardYoungTableau (partitionShape lam.1)) ^ 2)

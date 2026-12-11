@@ -45,7 +45,7 @@ predicts, now located precisely.
 import json
 import pathlib
 
-from mpmath import fabs, im, log, mp, mpc, mpf, nint, nstr, pi, polylog, polyroots, re
+from mpmath import fabs, im, log, mp, mpc, mpf, nint, nstr, pi, polylog, re
 # Path bridge: keeps flat-namespace imports working from this cluster
 # subdirectory. The bridge module puts every other cluster subdir on
 # sys.path so cross-cluster bare-name imports resolve. Idempotent.
@@ -149,9 +149,9 @@ def main() -> int:
     })
 
     # ---- G4: where the 5_2 saddle orbit sits -------------------------------
-    roots = polyroots([1, -2, 3, -1], maxsteps=900, extraprec=3500)
-    y_real = [r for r in roots if fabs(im(r)) < mpf(10) ** -30][0]
-    y_up = [r for r in roots if im(r) > mpf(10) ** -30][0]
+    from exact_algebraic import all_roots_mp  # exact: Z-poly + CRootOf cut (qou-sdx8)
+    roots = all_roots_mp([1, -2, 3, -1])
+    y_real, y_up = roots[0], roots[1]
     dev_mixed = pentagon(re(y_real), y_up) - target
     dev_conj = pentagon(y_up, y_up.conjugate()) - target
     gates.append({

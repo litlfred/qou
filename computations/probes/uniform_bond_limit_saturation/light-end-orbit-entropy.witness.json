@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-28T14:31:54.408467+00:00",
-  "commitSha": "4a828cc1b8c26095b5da8a54d97e866c76e7b7b6",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-11-28T21:28:05.167117+00:00",
+  "commitSha": "0c84f11a29bad2d96eb540eca45ceaceebdd6298",
   "assertions": [
     {
       "name": "K1_all_orbits_eq_n_plus_1_A2",
@@ -111,11 +111,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 2,
   "computation": "light-end-orbit-entropy",
   "scriptFile": "light_end_orbit_entropy_probe.py",
-  "scriptHash": "58c3a5c0ea1d",
-  "scriptCommitSha": "b85d6ffcd404a219a9bb713139ba7ecd49f0dd38",
+  "scriptHash": "e61cb4d4701d",
+  "scriptCommitSha": "76620063e877ab93ac375a50e92fc876abc0a5dd",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -123,15 +123,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "a9f23cb94545f585"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -185,7 +182,9 @@
         "B_cl_junction_MeV": "26.93691526"
       }
     },
-    "classical_quantum_E0_ln2_MeV": "2.93026816879824",
+    "classical_quantum_E0_ln2_MeV": "2.93026816881836",
     "AME_2H_in_quanta_comparison_only": "0.7591681279"
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

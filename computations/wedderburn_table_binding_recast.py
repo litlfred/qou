@@ -68,6 +68,8 @@ MP_, MN_, ME_ = (mp.mpf(str(x)) for x in (M_P_MEV, M_N_MEV, M_E_MEV))
 
 # CODATA hydrogen ionization energy, MeV -- the H-1 binding the published
 # 3-decimal mass column cannot resolve.
+# witness-copy-intentional: an external NIST ASD reference datum (I_1(H), eV), not a
+# computed value; the confinement-layer probe quotes the same datum from NIST.
 H1_BINDING_MEV = mp.mpf("13.598434599702") * mp.mpf("1e-6")
 
 # (Z, element, A, m_pred, m_obs) verbatim from tbl:mass-table-z1-20-table-data

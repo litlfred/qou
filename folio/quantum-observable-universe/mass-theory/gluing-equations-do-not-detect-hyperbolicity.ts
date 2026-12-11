@@ -21,10 +21,11 @@ export default theorem({
     "negative-control",
   ],
   lean: {
-    ref: "qou:BraidKnotOctonion.FlatTetrahedra.edge_equations_do_not_detect_hyperbolicity",
+    ref: "qou:QOU.MassTheory.Backing.GluingEquationsDoNotDetectHyperbolicity.trefoil_flat_solution",
     validation: "leanok",
   },
   uses: ["thm:flat-tetrahedron-zero-volume"],
+  proofs: ["prf:gluing-equations-do-not-detect-hyperbolicity"],
   authorNotes: [
     {
       kind: "note",

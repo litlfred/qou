@@ -1,6 +1,8 @@
 import Mathlib.Tactic
 import QOU.MassTheory.BringSchwingerNormalizationDerivation
+import QOU.Transcendental.MassTheory.EmCouplingBringZeroModeReal
 import QOU.StandardModel.ElectroweakBringSchwingerBridge
+import QOU.Transcendental.StandardModel.ElectroweakBringSchwingerBridgeReal
 
 /-!
 # Bring 1-loop normalization over `ℝ` (archimedean companion)
@@ -17,7 +19,7 @@ namespace BringSchwingerNormalizationDerivation
 
 open QOU.QInteger (qIntBal)
 open QOU.StandardModel (ewBringZeroMode ewBringZeroMode_eq_one_div_pi
-  ewSeifertGenusSum ewSeifertGenusSum_eq_six ewHabiroNorm ewHbarQ
+  ewSeifertGenusSum ewSeifertGenusSum_eq_six ewHabiroNorm
   ewFixedPointConst ewDressedTreeComplexity IsElectroweakVevFixedPoint
   ewFixedPointCubic)
 
@@ -155,7 +157,7 @@ At `s = -1`, `T_tree = ewDressedTreeComplexity q`, `G = ewSeifertGenusSum = 6`, 
 `IsElectroweakVevFixedPoint q α_v` of `QOU.StandardModel.ElectroweakBringSchwingerBridge`. -/
 theorem unified_specializes_to_ew_fixed_point (q α_v : ℝ) (hqsub : q - q⁻¹ ≠ 0) :
     IsUnifiedBringFixedPoint (-1) (ewDressedTreeComplexity q) (ewSeifertGenusSum : ℝ)
-      q ((ewHbarQ q) ^ 2) α_v ↔
+      q ((QOU.StandardModel.hbarQ q) ^ 2) α_v ↔
     IsElectroweakVevFixedPoint q α_v := by
   unfold IsUnifiedBringFixedPoint IsElectroweakVevFixedPoint ewFixedPointConst
   have hzero : (2 * (ewSeifertGenusSum : ℝ)) / bringSurfaceArea = ewBringZeroMode := by

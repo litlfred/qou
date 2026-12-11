@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/tbl-spectral-decomposition-qvalue-table3-data",
@@ -13,7 +12,7 @@
   ],
   "label": "tbl:spectral-decomposition-qvalue-table3-data",
   "kind": "table",
-  "title": "Table 3 from cor:spectral-decomposition-qvalue",
+  "title": "Geometric interpretation of the factors in the spectral decay-$Q$ decomposition",
   "uses": [
     "papers/quantum-observable-universe/blocks/cor-spectral-decomposition-qvalue"
   ],

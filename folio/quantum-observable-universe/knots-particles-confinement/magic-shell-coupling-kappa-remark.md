@@ -1,4 +1,4 @@
-**No physical quantity is claimed for the [expression $\kappa_{\mathrm{closed}}$](#def:magic-shell-coupling-kappa).** At the :refterm[aether parameter]{#aether-parameter} it evaluates to $\kappa_{\mathrm{closed}} \approx -1.0704$. It was formerly proposed as the per-excess slope of a magic-shell coupling; that identification is withdrawn, for the reason recorded below. The name is retained because the corpus refers to it, not because the identification stands.
+**No physical quantity is claimed for the [expression $\kappa_{\mathrm{closed}}$](#def:magic-shell-coupling-kappa).** At the :refterm[aether parameter]{#aether-parameter} it evaluates to $\kappa_{\mathrm{closed}} \approx -1.0704$. It was formerly proposed as the per-excess slope of a magic-shell coupling; that identification is withdrawn, for the reason recorded below. The name is retained for cross-reference clarity, not because the identification stands.
 
 **Reason for the withdrawal.**
 
@@ -37,4 +37,4 @@ The sign is forced. For $q > 1$, $m_e > 0$, and $0 < h < 1$: $E_0 > 0$, $\log(1/
 
 **A separate question, deliberately not attached here.**
 
-After the electrostatic correction, an excess-independent offset of order $0.2\;\text{MeV}$ remains at $A = 3$ that the same form does not exhibit at $A = 4$, where its residual is $0.022\;\text{MeV}$. That is a real and unexplained baseline. It is not the quantity this block was about, and giving it this block's name would repeat the error the withdrawal corrects.
+After the electrostatic correction, an excess-independent offset of order $0.2\;\text{MeV}$ remains at $A = 3$ that the same form does not exhibit at $A = 4$, where its residual is $0.022\;\text{MeV}$. That is a real and unexplained baseline. It is distinct from $\kappa_{\mathrm{closed}}$, and conflating the two would repeat the error that motivated the withdrawal.

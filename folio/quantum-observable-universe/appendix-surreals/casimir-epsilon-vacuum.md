@@ -7,12 +7,12 @@ $$
   \frac{F_{\text{Cas}}(d)}{A} = -\mathrm{st}\!\left(\frac{1}{A}\frac{\partial}{\partial d}\bigl[N_{\bigcirc}^{\text{in}}(A, d) - N_{\bigcirc}^{\text{out}}(A, d)\bigr] \cdot \varepsilon\right).
 $$
 
-The functor $\mathrm{st}$ annihilates $X \cdot \varepsilon$ only when $X$ is finite. The unknot-component count between plates is surreal-infinite ($\omega \cdot \varepsilon = 1$). Concretely, the assertion is
+The standard part $\mathrm{st}$ annihilates $X \cdot \varepsilon$ when $X$ is finite; it need not when $X$ is infinite (for $\varepsilon = \omega^{-1}$, $\omega \cdot \varepsilon = 1$). The conjecture takes the unknot-component count between the plates to be surreal-infinite. Concretely, the assertion is
 $$
   N_{\bigcirc}^{\text{in}}(A, d) - N_{\bigcirc}^{\text{out}}(A, d) = -\frac{\pi^{2}}{720}\frac{A}{d^{3}}\hbar^{2}_{q}\hbar c \cdot \varepsilon^{-1} + \text{lower-birthday corrections}.
 $$
-The $\hbar^{2}_{q}$ factor ensures dimensional consistency with the Hoefsmit normalisation. It cancels the denominator in $\mathrm{Geom}_\varepsilon$, leaving a finite real energy. Taking the gradient recovers the textbook force.
+The $\hbar^{2}_{q}$ factor is chosen to match the Hoefsmit normalisation: it cancels the denominator in $\mathrm{Geom}_\varepsilon$, leaving a finite real energy, whose $d$-derivative is the force above.
 
-This mechanism resolves the cosmological-constant puzzle in surreal language: vacuum energy is $\infty \cdot 0$ archimedeanly, but a finite surreal in $\mathbf{No}$.
+The textbook force is a physics target, not an input to any proof. The mode-count formula is postulated so as to reproduce it; nothing in the corpus derives it. If the conjecture held, the vacuum energy would be an infinite count times an infinitesimal, a product with an archimedean form $\infty \cdot 0$ but a definite value in $\mathbf{No}$. This recasts the cosmological-constant problem; it does not solve it, since no value of the vacuum energy is derived.
 
-The conditional derivation is rigorous modulo the surreal-arithmetic infrastructure. The conjecture requires proving the existence of $N_{\bigcirc}^{\text{in}}(A, d)$ as a categorical object via a homotopy lift. It requires showing the $A/d^{3} \cdot \varepsilon^{-1}$ scaling and deriving the numerical prefactor $\pi^{2}/720$ from $\zeta(-3)$. Falsification occurs if the categorical mode-count does not match the predicted surreal coefficient.
+No derivation is given. The conjecture requires proving the existence of $N_{\bigcirc}^{\text{in}}(A, d)$ as a categorical object via a homotopy lift. It requires showing the $A/d^{3} \cdot \varepsilon^{-1}$ scaling and deriving the numerical prefactor $\pi^{2}/720$ from $\zeta(-3)$. Falsification occurs if the categorical mode-count does not match the predicted surreal coefficient.

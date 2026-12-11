@@ -1,0 +1,45 @@
+‘arXiv:math/0612655v1 [math.DG] 21 Dec 2006:
+
+Homogeneous nearly Kahler manifolds
+
+Jean-Baptiste Butruille
+
+Abstract
+
+We classify six-dimensional homogeneous nearly Kahler manifolds and
+give a positive answer to Gray and Wolf’s conjecture: every homogeneous
+nearly Kahler manifold is a Riemannian 3-symmetric space equipped with
+its canonical almost Hermitian structure. The only four examples in di-
+mension 6 are S* x $®, the complex projective space CP®, the flag manifold
+F? and the sphere S°. We develop, about each of these spaces, a distinct
+aspect of nearly Kahler geometry and make in the same time a sharp
+description of its specific homogeneous structure.
+
+Introduction
+
+Probably the first example known of a nearly Kahler manifold is the round
+sphere in dimension 6, equipped with its well-known non integrable almost com-
+plex structure, introduced in 21]. The resulting almost Hermitian structure is
+invariant for the action of G2 on S° coming from the octonions (we look at $®
+as the unit sphere in the imaginary set S C O). Thus S° ~ G2/SU(3) is an
+example of a 6-dimensional homogeneous nearly Kahler manifold as we consider
+in the present article. Notice also that the representation of SU(3) on the tan-
+gent spaces — the isotropy representation — is irreducible. Then, Joseph A. Wolf
+in his book Spaces of constant curvature [45], discovered a class of isotropy irre-
+ducible homogeneous spaces G/H that generalizes S°. Indeed, G is a compact
+Lie group and H, a maximal connected subgroup, centralizing an element of
+order 3. Further in this way, Wolf and Gray investigated the homogeneous
+spaces defined by Lie group automorphisms i.e. such that H is the fixed point
+set of some s : G > G. They asked the following question : which of these
+spaces admit an invariant almost Hermitian structure with good properties ?
+In particular, nearly Kahler manifolds are associated, through their work, to
+a type of homogeneous spaces — the 3-symmetric spaces — corresponding to s
+of order 3. Since their study was quite general, they felt legitimate to make a
+conjecture, which I reformulated using the terminology of the later article
+by Gray alone:
+
+Conjecture 1 (Gray and Wolf). Every nearly Kahler homogeneous manifold
+is a 3-symmetric space equipped with its canonical almost complex structure.
+
+Another way to construct examples is by twistor theory. The twistor space Z
+of a self-dual 4-manifold has a natural complex structure by [2] but also, a non

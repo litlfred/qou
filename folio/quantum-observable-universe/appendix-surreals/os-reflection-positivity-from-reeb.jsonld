@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/conj-os-reflection-positivity-from-reeb",
@@ -16,7 +15,10 @@
   "title": "Osterwalder--Schrader reflection positivity from the Reeb $\\mathbb{Z}_2$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-reeb-u1-chart-swap",
-    "papers/quantum-observable-universe/blocks/thm-categorical-reeb-exists",
+    "papers/quantum-observable-universe/blocks/def-reeb-thermal-circle",
+    "papers/quantum-observable-universe/blocks/def-reeb-charge-circle",
+    "papers/quantum-observable-universe/blocks/rem-reeb-u1-five-roles",
+    "papers/quantum-observable-universe/blocks/conj-categorical-reeb-exists",
     "papers/quantum-observable-universe/blocks/def-contact-affine-chart",
     "papers/quantum-observable-universe/blocks/def-frobenius-hopf-aether",
     "papers/quantum-observable-universe/blocks/def-archimedean-realization-functor",
@@ -41,7 +43,7 @@
     "reeb",
     "open-problem"
   ],
-  "leanRef": "qou:QOU.Observations.AppendixSurreals.OSReflectionPositivity",
+  "leanRef": "qou:QOU.AppendixSurreals.OSReflectionPositivity",
   "text": "os-reflection-positivity-from-reeb.md",
   "leanSource": "os-reflection-positivity-from-reeb.lean",
   "provenance": "authored"

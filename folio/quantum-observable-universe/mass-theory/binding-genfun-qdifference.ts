@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:binding-genfun-qdifference",
   lean: {
-    ref: "qou:QOU.Mass.binding_qdifference_recurrence",
+    ref: "qou:QOU.Mass.BindingGenfun.qdifference_iff_recurrence",
     validation: "validated",
   },
   title: "The binding generating function's q-difference equation gives a depth-d recurrence",
@@ -13,6 +13,7 @@ export default proposition({
   ],
   proofs: ["prf:binding-genfun-qdifference"],
   authorNotes: [
+    { kind: "status", date: "2026-12-08", body: "The Lean declaration `qdifference_iff_recurrence` proves, over any commutative ring and for power series G and R, that G(qx) = R(x) G(x) holds iff (q^n - r_0) B_n = sum_{j=1}^{n} r_j B_{n-j} for every n (a polynomial R of depth d has r_j = 0 for j > d). The R = 1 - x example and the confluent limit are stated after the statement, outside it." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): named by\n> [The q-difference kernel R is the jet-prolongation symbol, carried by the binding q-lift module](#conj:qdifference-kernel-prolongation-symbol)" },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): > ([`QOU.Mass.QDifferenceConfluentObstruction.no_bounded_depth_first_order_kernel`](../lean/QOU/Mass/QDifferenceConfluentObstruction.lean)).\n\n> Formalized in\n> [`QOU.Mass.BindingScalarKernelParityExclusion`](../lean/QOU/Mass/BindingScalarKernelParityExclusion.lean)." },
     {

@@ -1,17 +1,47 @@
-import Leitner2005.DistPresentation
-import Leitner2005.FormalGroups
-import Leitner2005.StrongMultiplicativity
+import Leitner2005.Algebra.Lie.SkewedPoisson
+import Leitner2005.RingTheory.FormalGroup.DistPowCoeff
+import Leitner2005.RingTheory.FormalGroup.DualNumberLaws
+import Leitner2005.RingTheory.FormalGroup.StrongMultiplicativity
+import Leitner2005.RingTheory.GroebnerShirshov.LiePBW
+import Leitner2005.Thesis.Basic
+import Leitner2005.Thesis.DistPresentation
+import Leitner2005.Thesis.Errata
+import Leitner2005.Thesis.ErrataFormalGroupLaw
+import Leitner2005.Thesis.FormalGroups
+import Leitner2005.Thesis.Items
+import Leitner2005.Thesis.Multiplicative
+import Leitner2005.Thesis.Pending
 
 /-!
-# `Leitner2005` — Non-Commutative Formal Groups in Positive Characteristic
+# `Leitner2005` — Deformation theory of non-commutative formal groups in positive characteristic
 
-Top-level umbrella module re-exporting:
-* `Leitner2005.DistPresentation` — Gröbner–Shirshov basis and `TX / I ≃ₐ[R] DistConvAlg G`
-  presentation of `Dist(G)` (Prop. 2.4 of arXiv:math/0602138) and `(i) ⟺ (iii)`
-  Composition–Diamond equivalence (`compositionDiamond_of_unit_lc`);
-* `Leitner2005.FormalGroups` — chapter-level definitions and Theorems 1.9 (`splay_pbw_basis`)
-  and 3.7 (`skew_poisson_integrates`);
-* `Leitner2005.StrongMultiplicativity` — Def. 1.11 and Remark 1.12 on primitive elements.
+Umbrella module for the `leitner2005-formal-groups` folio, which mirrors F. C. Leitner's 2005
+University of Arizona thesis [leitner2005]. The tree is laid out by mathematical topic, as Mathlib
+is (owner ruling 2026-11-28). The general files import only Mathlib, or `UGB` where noted, and
+carry Mathlib-style namespaces so that a later move into a Mathlib-contribution package renames
+nothing.
 
+General results:
+* `Leitner2005.RingTheory.FormalGroup.StrongMultiplicativity` (`FormalGroup.StrongMult`):
+  strong multiplicativity and its form on primitive elements (thesis Def. 3.2.4.4);
+* `Leitner2005.RingTheory.FormalGroup.DistPowCoeff` (`FormalGroup`, `Nat`): the leading
+  coefficient of `δ_{x^{p^r}}^p` and its `p`-adic valuation (erratum E5.1, Ch. 7);
+* `Leitner2005.RingTheory.FormalGroup.DualNumberLaws` (`FormalGroup.DualNumber`): the
+  one-dimensional laws over `𝔽_p[ε]/ε²` of Ch. 7;
+* `Leitner2005.Algebra.Lie.SkewedPoisson` (`PoissonAlgebra`): the skewed bracket `π_<` on `S𝔤`,
+  a bi-derivation cohomologous to `½{ , }` (Prop. 2.2.3, Lemma 2.2.4);
+* `Leitner2005.RingTheory.GroebnerShirshov.LiePBW` (`GroebnerShirshov`, imports `UGB`): Jacobi
+  implies Gröbner–Shirshov, and PBW for a finite basis (Prop. 3.2.1, Cor. 3.2.2).
+
+Thesis glue (`Leitner2005.Thesis.*`, namespace `Leitner2005.Thesis` and the preprint's
+`Leitner2005`, `Leitner2005.DistPresentation`):
+* `Thesis.Basic`: the thesis's definitions and erratum E3.9;
+* `Thesis.Items`: thesis-numbered aliases of the general results;
+* `Thesis.Multiplicative` (imports `QOU`): the multiplicative law `x + y + xy` (Ex. 4.1.9);
+* `Thesis.Pending`: Prop. 2.2.5, statement formalized, proof pending (`sorry`);
+* `Thesis.DistPresentation`, `Thesis.FormalGroups` (import `QOU`): the presentation of `Dist(G)`
+  (Prop. 5.2.2) and the integration theorem (Prop. 6.2.13).
+
+-- Ref: [leitner2005] F. C. Leitner, PhD thesis, U. Arizona 2005, hdl:10150/193802.
 -- Ref: [leitner2006] F. Leitner, arXiv:math/0602138.
 -/

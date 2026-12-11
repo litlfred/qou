@@ -1,7 +1,7 @@
 import { table } from "../../schema/builders";
 export default table({
   label: "tbl:building-block-knots-table2-data",
-  title: "Data table 2 from rem:building-block-knots",
+  title: "Low-crossing hyperbolic knots, volumes, and scalar-boson assignments",
   uses: ["rem:building-block-knots"],
   tags: ["extracted-table"],
 });

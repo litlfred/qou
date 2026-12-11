@@ -1,0 +1,792 @@
+{
+  "forces": {
+    "contact": {
+      "alpha": "0.2",
+      "beta": "0.4",
+      "gamma": "-0.2",
+      "rows": [
+        {
+          "n": 1,
+          "A": 5,
+          "dim": 1,
+          "op_err": "2.2959e-42",
+          "sumPr_eigs": [
+            0
+          ],
+          "allowed_contents": [
+            0
+          ],
+          "f_ground": [
+            1
+          ],
+          "E0": "0.0",
+          "E_formula_fmax": "0.0",
+          "dominance_violations": []
+        },
+        {
+          "n": 2,
+          "A": 6,
+          "dim": 6,
+          "op_err": "8.6096e-42",
+          "sumPr_eigs": [
+            -1,
+            1
+          ],
+          "allowed_contents": [
+            -1,
+            1
+          ],
+          "f_ground": [
+            2
+          ],
+          "E0": "-1.0",
+          "E_formula_fmax": "-1.0",
+          "dominance_violations": []
+        },
+        {
+          "n": 3,
+          "A": 7,
+          "dim": 10,
+          "op_err": "2.2959e-41",
+          "sumPr_eigs": [
+            -3,
+            0,
+            3
+          ],
+          "allowed_contents": [
+            -3,
+            0,
+            3
+          ],
+          "f_ground": [
+            3
+          ],
+          "E0": "-2.2",
+          "E_formula_fmax": "-2.2",
+          "dominance_violations": []
+        },
+        {
+          "n": 4,
+          "A": 8,
+          "dim": 25,
+          "op_err": "4.5918e-41",
+          "sumPr_eigs": [
+            -2,
+            0,
+            2,
+            6
+          ],
+          "allowed_contents": [
+            -2,
+            0,
+            2,
+            6
+          ],
+          "f_ground": [
+            4
+          ],
+          "E0": "-4.4",
+          "E_formula_fmax": "-4.4",
+          "dominance_violations": []
+        },
+        {
+          "n": 5,
+          "A": 9,
+          "dim": 27,
+          "op_err": "4.5918e-41",
+          "sumPr_eigs": [
+            -2,
+            0,
+            2,
+            5
+          ],
+          "allowed_contents": [
+            -2,
+            0,
+            2,
+            5
+          ],
+          "f_ground": [
+            4,
+            1
+          ],
+          "E0": "-4.8",
+          "E_formula_fmax": "-4.8",
+          "dominance_violations": []
+        },
+        {
+          "n": 6,
+          "A": 10,
+          "dim": 40,
+          "op_err": "1.8367e-40",
+          "sumPr_eigs": [
+            -3,
+            0,
+            3,
+            5
+          ],
+          "allowed_contents": [
+            -3,
+            0,
+            3,
+            5
+          ],
+          "f_ground": [
+            4,
+            2
+          ],
+          "E0": "-6.2",
+          "E_formula_fmax": "-6.2",
+          "dominance_violations": []
+        },
+        {
+          "n": 7,
+          "A": 11,
+          "dim": 27,
+          "op_err": "2.7551e-40",
+          "sumPr_eigs": [
+            -1,
+            1,
+            3,
+            6
+          ],
+          "allowed_contents": [
+            -1,
+            1,
+            3,
+            6
+          ],
+          "f_ground": [
+            4,
+            3
+          ],
+          "E0": "-7.8",
+          "E_formula_fmax": "-7.8",
+          "dominance_violations": []
+        },
+        {
+          "n": 8,
+          "A": 12,
+          "dim": 25,
+          "op_err": "3.6734e-40",
+          "sumPr_eigs": [
+            0,
+            2,
+            4,
+            8
+          ],
+          "allowed_contents": [
+            0,
+            2,
+            4,
+            8
+          ],
+          "f_ground": [
+            4,
+            4
+          ],
+          "E0": "-10.4",
+          "E_formula_fmax": "-10.4",
+          "dominance_violations": []
+        },
+        {
+          "n": 9,
+          "A": 13,
+          "dim": 10,
+          "op_err": "7.3468e-40",
+          "sumPr_eigs": [
+            0,
+            3,
+            6
+          ],
+          "allowed_contents": [
+            0,
+            3,
+            6
+          ],
+          "f_ground": [
+            4,
+            4,
+            1
+          ],
+          "E0": "-11.2",
+          "E_formula_fmax": "-11.2",
+          "dominance_violations": []
+        },
+        {
+          "n": 10,
+          "A": 14,
+          "dim": 6,
+          "op_err": "9.1835e-40",
+          "sumPr_eigs": [
+            3,
+            5
+          ],
+          "allowed_contents": [
+            3,
+            5
+          ],
+          "f_ground": [
+            4,
+            4,
+            2
+          ],
+          "E0": "-13.0",
+          "E_formula_fmax": "-13.0",
+          "dominance_violations": []
+        },
+        {
+          "n": 11,
+          "A": 15,
+          "dim": 1,
+          "op_err": "1.2857e-39",
+          "sumPr_eigs": [
+            5
+          ],
+          "allowed_contents": [
+            5
+          ],
+          "f_ground": [
+            4,
+            4,
+            3
+          ],
+          "E0": "-15.0",
+          "E_formula_fmax": "-15.0",
+          "dominance_violations": []
+        },
+        {
+          "n": 12,
+          "A": 16,
+          "dim": 1,
+          "op_err": "1.102e-39",
+          "sumPr_eigs": [
+            6
+          ],
+          "allowed_contents": [
+            6
+          ],
+          "f_ground": [
+            4,
+            4,
+            4
+          ],
+          "E0": "-18.0",
+          "E_formula_fmax": "-18.0",
+          "dominance_violations": []
+        }
+      ]
+    },
+    "exchange": {
+      "alpha": "0.5",
+      "beta": "0.5",
+      "gamma": "0.0",
+      "rows": [
+        {
+          "n": 1,
+          "A": 5,
+          "dim": 1,
+          "op_err": "0.0",
+          "sumPr_eigs": [
+            0
+          ],
+          "allowed_contents": [
+            0
+          ],
+          "f_ground": [
+            1
+          ],
+          "E0": "0.0",
+          "E_formula_fmax": "0.0",
+          "dominance_violations": []
+        },
+        {
+          "n": 2,
+          "A": 6,
+          "dim": 6,
+          "op_err": "1.1479e-41",
+          "sumPr_eigs": [
+            -1,
+            1
+          ],
+          "allowed_contents": [
+            -1,
+            1
+          ],
+          "f_ground": [
+            2
+          ],
+          "E0": "-1.0",
+          "E_formula_fmax": "-1.0",
+          "dominance_violations": []
+        },
+        {
+          "n": 3,
+          "A": 7,
+          "dim": 10,
+          "op_err": "1.1479e-41",
+          "sumPr_eigs": [
+            -3,
+            0,
+            3
+          ],
+          "allowed_contents": [
+            -3,
+            0,
+            3
+          ],
+          "f_ground": [
+            3
+          ],
+          "E0": "-3.0",
+          "E_formula_fmax": "-3.0",
+          "dominance_violations": []
+        },
+        {
+          "n": 4,
+          "A": 8,
+          "dim": 25,
+          "op_err": "1.1479e-41",
+          "sumPr_eigs": [
+            -2,
+            0,
+            2,
+            6
+          ],
+          "allowed_contents": [
+            -2,
+            0,
+            2,
+            6
+          ],
+          "f_ground": [
+            4
+          ],
+          "E0": "-6.0",
+          "E_formula_fmax": "-6.0",
+          "dominance_violations": []
+        },
+        {
+          "n": 5,
+          "A": 9,
+          "dim": 27,
+          "op_err": "1.1479e-41",
+          "sumPr_eigs": [
+            -2,
+            0,
+            2,
+            5
+          ],
+          "allowed_contents": [
+            -2,
+            0,
+            2,
+            5
+          ],
+          "f_ground": [
+            4,
+            1
+          ],
+          "E0": "-7.5",
+          "E_formula_fmax": "-7.5",
+          "dominance_violations": []
+        },
+        {
+          "n": 6,
+          "A": 10,
+          "dim": 40,
+          "op_err": "1.1479e-41",
+          "sumPr_eigs": [
+            -3,
+            0,
+            3,
+            5
+          ],
+          "allowed_contents": [
+            -3,
+            0,
+            3,
+            5
+          ],
+          "f_ground": [
+            4,
+            2
+          ],
+          "E0": "-10.0",
+          "E_formula_fmax": "-10.0",
+          "dominance_violations": []
+        },
+        {
+          "n": 7,
+          "A": 11,
+          "dim": 27,
+          "op_err": "1.1479e-41",
+          "sumPr_eigs": [
+            -1,
+            1,
+            3,
+            6
+          ],
+          "allowed_contents": [
+            -1,
+            1,
+            3,
+            6
+          ],
+          "f_ground": [
+            4,
+            3
+          ],
+          "E0": "-13.5",
+          "E_formula_fmax": "-13.5",
+          "dominance_violations": []
+        },
+        {
+          "n": 8,
+          "A": 12,
+          "dim": 25,
+          "op_err": "1.1479e-41",
+          "sumPr_eigs": [
+            0,
+            2,
+            4,
+            8
+          ],
+          "allowed_contents": [
+            0,
+            2,
+            4,
+            8
+          ],
+          "f_ground": [
+            4,
+            4
+          ],
+          "E0": "-18.0",
+          "E_formula_fmax": "-18.0",
+          "dominance_violations": []
+        },
+        {
+          "n": 9,
+          "A": 13,
+          "dim": 10,
+          "op_err": "1.1479e-41",
+          "sumPr_eigs": [
+            0,
+            3,
+            6
+          ],
+          "allowed_contents": [
+            0,
+            3,
+            6
+          ],
+          "f_ground": [
+            4,
+            4,
+            1
+          ],
+          "E0": "-21.0",
+          "E_formula_fmax": "-21.0",
+          "dominance_violations": []
+        },
+        {
+          "n": 10,
+          "A": 14,
+          "dim": 6,
+          "op_err": "1.1479e-41",
+          "sumPr_eigs": [
+            3,
+            5
+          ],
+          "allowed_contents": [
+            3,
+            5
+          ],
+          "f_ground": [
+            4,
+            4,
+            2
+          ],
+          "E0": "-25.0",
+          "E_formula_fmax": "-25.0",
+          "dominance_violations": []
+        },
+        {
+          "n": 11,
+          "A": 15,
+          "dim": 1,
+          "op_err": "0.0",
+          "sumPr_eigs": [
+            5
+          ],
+          "allowed_contents": [
+            5
+          ],
+          "f_ground": [
+            4,
+            4,
+            3
+          ],
+          "E0": "-30.0",
+          "E_formula_fmax": "-30.0",
+          "dominance_violations": []
+        },
+        {
+          "n": 12,
+          "A": 16,
+          "dim": 1,
+          "op_err": "0.0",
+          "sumPr_eigs": [
+            6
+          ],
+          "allowed_contents": [
+            6
+          ],
+          "f_ground": [
+            4,
+            4,
+            4
+          ],
+          "E0": "-36.0",
+          "E_formula_fmax": "-36.0",
+          "dominance_violations": []
+        }
+      ]
+    }
+  },
+  "sectors": {
+    "A5_Tz0.5": {
+      "dim": 1,
+      "content_max_in_sector": "0.0",
+      "su4_ground_content": "0.0",
+      "fmax_weight_model_ground": "1.0"
+    },
+    "A6_Tz0.0": {
+      "dim": 6,
+      "content_max_in_sector": "1.0",
+      "su4_ground_content": "1.0",
+      "fmax_weight_model_ground": "1.0"
+    },
+    "A6_Tz1.0": {
+      "dim": 3,
+      "content_max_in_sector": "1.0",
+      "su4_ground_content": "1.0",
+      "fmax_weight_model_ground": "1.0"
+    },
+    "A7_Tz0.5": {
+      "dim": 10,
+      "content_max_in_sector": "3.0",
+      "su4_ground_content": "3.0",
+      "fmax_weight_model_ground": "0.961925424655034"
+    },
+    "A7_Tz1.5": {
+      "dim": 3,
+      "content_max_in_sector": "6.887662212e-41",
+      "su4_ground_content": "1.623437552e-41",
+      "fmax_weight_model_ground": "1.0"
+    },
+    "A8_Tz0.0": {
+      "dim": 25,
+      "content_max_in_sector": "6.0",
+      "su4_ground_content": "6.0",
+      "fmax_weight_model_ground": "0.961925424655034"
+    },
+    "A8_Tz1.0": {
+      "dim": 14,
+      "content_max_in_sector": "2.0",
+      "su4_ground_content": "2.0",
+      "fmax_weight_model_ground": "0.993263144973308"
+    },
+    "A8_Tz2.0": {
+      "dim": 3,
+      "content_max_in_sector": "5.73971851e-41",
+      "su4_ground_content": "4.564301925e-41",
+      "fmax_weight_model_ground": "1.0"
+    },
+    "A9_Tz0.5": {
+      "dim": 27,
+      "content_max_in_sector": "5.0",
+      "su4_ground_content": "5.0",
+      "fmax_weight_model_ground": "0.956595709782228"
+    },
+    "A9_Tz1.5": {
+      "dim": 10,
+      "content_max_in_sector": "2.0",
+      "su4_ground_content": "2.0",
+      "fmax_weight_model_ground": "0.987313256719935"
+    },
+    "A9_Tz2.5": {
+      "dim": 1,
+      "content_max_in_sector": "-2.0",
+      "su4_ground_content": "-2.0",
+      "fmax_weight_model_ground": "1.0"
+    },
+    "A10_Tz0.0": {
+      "dim": 40,
+      "content_max_in_sector": "5.0",
+      "su4_ground_content": "5.0",
+      "fmax_weight_model_ground": "0.99046519674912"
+    },
+    "A10_Tz1.0": {
+      "dim": 25,
+      "content_max_in_sector": "5.0",
+      "su4_ground_content": "5.0",
+      "fmax_weight_model_ground": "0.987313256719935"
+    },
+    "A10_Tz2.0": {
+      "dim": 6,
+      "content_max_in_sector": "1.466295419e-40",
+      "su4_ground_content": "9.740625313e-41",
+      "fmax_weight_model_ground": "1.0"
+    },
+    "A10_Tz3.0": {
+      "dim": 1,
+      "content_max_in_sector": "-3.0",
+      "su4_ground_content": "-3.0",
+      "fmax_weight_model_ground": "1.0"
+    },
+    "A11_Tz0.5": {
+      "dim": 27,
+      "content_max_in_sector": "6.0",
+      "su4_ground_content": "6.0",
+      "fmax_weight_model_ground": "0.956595709782228"
+    },
+    "A11_Tz1.5": {
+      "dim": 10,
+      "content_max_in_sector": "3.0",
+      "su4_ground_content": "3.0",
+      "fmax_weight_model_ground": "0.987313256719935"
+    },
+    "A11_Tz2.5": {
+      "dim": 1,
+      "content_max_in_sector": "-1.0",
+      "su4_ground_content": "-1.0",
+      "fmax_weight_model_ground": "1.0"
+    },
+    "A12_Tz0.0": {
+      "dim": 25,
+      "content_max_in_sector": "8.0",
+      "su4_ground_content": "8.0",
+      "fmax_weight_model_ground": "0.961925424655034"
+    },
+    "A12_Tz1.0": {
+      "dim": 14,
+      "content_max_in_sector": "4.0",
+      "su4_ground_content": "4.0",
+      "fmax_weight_model_ground": "0.993263144973308"
+    },
+    "A12_Tz2.0": {
+      "dim": 3,
+      "content_max_in_sector": "2.0",
+      "su4_ground_content": "2.0",
+      "fmax_weight_model_ground": "1.0"
+    },
+    "A13_Tz0.5": {
+      "dim": 10,
+      "content_max_in_sector": "6.0",
+      "su4_ground_content": "6.0",
+      "fmax_weight_model_ground": "0.961925424655034"
+    },
+    "A13_Tz1.5": {
+      "dim": 3,
+      "content_max_in_sector": "3.0",
+      "su4_ground_content": "3.0",
+      "fmax_weight_model_ground": "1.0"
+    },
+    "A14_Tz0.0": {
+      "dim": 6,
+      "content_max_in_sector": "5.0",
+      "su4_ground_content": "5.0",
+      "fmax_weight_model_ground": "1.0"
+    },
+    "A14_Tz1.0": {
+      "dim": 3,
+      "content_max_in_sector": "5.0",
+      "su4_ground_content": "5.0",
+      "fmax_weight_model_ground": "1.0"
+    },
+    "A15_Tz0.5": {
+      "dim": 1,
+      "content_max_in_sector": "5.0",
+      "su4_ground_content": "5.0",
+      "fmax_weight_model_ground": "1.0"
+    },
+    "A16_Tz0.0": {
+      "dim": 1,
+      "content_max_in_sector": "6.0",
+      "su4_ground_content": "6.0",
+      "fmax_weight_model_ground": "1.0"
+    }
+  },
+  "L_term_threshold": {
+    "r_star": "5",
+    "attained_at": [
+      5,
+      [
+        4,
+        1
+      ],
+      [
+        3,
+        1,
+        1
+      ]
+    ],
+    "contact_ratio": "1/2",
+    "exchange_ratio": "0"
+  },
+  "checks": [
+    [
+      "W1 contact: H_SU4 = -[alpha n(n-1)/2 + beta sum P^r + gamma/2 (L^2-2n)] as matrices, n=1..12",
+      true,
+      ""
+    ],
+    [
+      "W1b contact: spectrum of sum P^r = set of contents of allowed f, n=1..12",
+      true,
+      ""
+    ],
+    [
+      "W2 contact: SU(4)-limit ground lies in the most symmetric allowed f, n=1..12",
+      true,
+      ""
+    ],
+    [
+      "W3 contact: full dominance ordering E_min(f) < E_min(g) for f > g",
+      true,
+      "0 reversed pairs"
+    ],
+    [
+      "W1 exchange: H_SU4 = -[alpha n(n-1)/2 + beta sum P^r + gamma/2 (L^2-2n)] as matrices, n=1..12",
+      true,
+      ""
+    ],
+    [
+      "W1b exchange: spectrum of sum P^r = set of contents of allowed f, n=1..12",
+      true,
+      ""
+    ],
+    [
+      "W2 exchange: SU(4)-limit ground lies in the most symmetric allowed f, n=1..12",
+      true,
+      ""
+    ],
+    [
+      "W3 exchange: full dominance ordering E_min(f) < E_min(g) for f > g",
+      true,
+      "0 reversed pairs"
+    ],
+    [
+      "W2' contact force sits inside the threshold: 1/2 < r*",
+      true,
+      "r* = 5"
+    ],
+    [
+      "W4 model weights: every sector's ground has f_max weight >= 0.9 and f_max = SU(4)-limit ground f",
+      true,
+      "min weight 0.9565957098"
+    ]
+  ],
+  "n_pass": 10
+}

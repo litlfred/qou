@@ -71,7 +71,7 @@ VERDICT: **corrected exact identity** — the conjectured shape holds with three
 No fit: every constant is forced (McKay marks, Hikami S-matrix, fold signs); unknowns extracted by
 exact linear inversion are cross-checked at fresh N (anti-fabrication anchor discipline).
 
-# Ref: [hikami2005brieskorn] https://doi.org/10.1063/1.1834694  (math-ph/0405028: eqs. 2.11, 2.12,
+# Ref: [hikami2005brieskorn] https://doi.org/10.1142/S0129167X05003004  (math-ph/0405028: eqs. 2.11, 2.12,
 #      3.1, 3.8, 5.5; in-repo transcription machine-validated by keystone_valuemap_genuine_smatrix_s013)
 # Ref: [lawrence-zagier-1999] https://doi.org/10.4310/AJM.1999.v3.n1.a5
 # Ref: [fintushelstern1990] https://doi.org/10.1112/plms/s3-61.1.109  (flat-connection count)

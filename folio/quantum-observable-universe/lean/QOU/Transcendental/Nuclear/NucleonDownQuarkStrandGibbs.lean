@@ -14,10 +14,10 @@ namespace QOU.Nuclear.NucleonDownQuarkStrand
 /-- Curl reading of the Gibbs split: `E·log(z_D/z̄_D) = 4E·log q`. -/
 theorem curl_split (q E : ℝ) (hq : 0 < q) :
     E * Real.log (zD q / zbarD q) = 4 * E * Real.log q := by
-  have hq0 : q ≠ 0 := hq.ne'
-  have hq2 : q ^ 2 + 1 ≠ 0 := by positivity
+  have hq0 : IsUnit q := isUnit_iff_ne_zero.mpr hq.ne'
+  have hq2 : IsUnit (q ^ 2 + 1) := isUnit_iff_ne_zero.mpr (by positivity)
   have hz : zbarD q ≠ 0 := by
-    rw [zbarD_eq q hq0 hq2]; positivity
+    rw [zbarD_eq q hq0 hq2, Ring.inverse_eq_inv']; positivity
   rw [curl_ratio q hq0 hq2, mul_div_assoc, div_self hz, mul_one, Real.log_pow]
   push_cast; ring
 

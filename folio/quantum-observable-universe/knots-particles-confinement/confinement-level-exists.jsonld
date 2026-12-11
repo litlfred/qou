@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/prop-confinement-level-exists",
@@ -13,13 +12,17 @@
   ],
   "label": "prop:confinement-level-exists",
   "kind": "proposition",
-  "title": "Existence of the confinement level",
+  "title": "Existence of the confinement level, and its bound by the top level $m$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-hecke-normal-form",
+    "papers/quantum-observable-universe/blocks/def-confinement-level"
+  ],
   "tags": [
     "existence",
     "confinement",
     "filtration"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.ConfinementLevel.nonempty",
+  "leanRef": "qou:QOU.BraidKnot.confinement_level_exists",
   "text": "confinement-level-exists.md",
   "leanSource": "confinement-level-exists.lean",
   "provenance": "authored"

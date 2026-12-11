@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "black2010thesis",
+  "library": {
+    "docId": "black-samson-phd2010sp",
+    "dir": "library/black-samson-phd2010sp",
+    "pdf": "library/black-samson-phd2010sp/Black_Samson_phd2010sp.pdf",
+    "stage": "candidates",
+    "pages": 58,
+    "sections": 16
+  },
+  "type": "thesis",
+  "title": "Representations of Hecke Algebras and the Alexander Polynomial",
+  "author": [
+    {
+      "family": "Black",
+      "given": "Samson"
+    }
+  ],
+  "publisher": "University of Oregon",
+  "issued": {
+    "date-parts": [
+      [
+        2010
+      ]
+    ]
+  },
+  "URL": "https://scholarsbank.uoregon.edu/xmlui/handle/1794/10644",
+  "note": "Metadata verified from page 1 of held source. Held at library/black-samson-phd2010sp/. Rated supporting in bean qou-xjfp non-arXiv library triage (Ph.D. dissertation companion to [black2010] on Hecke seminormal reps and Markov traces)."
+}

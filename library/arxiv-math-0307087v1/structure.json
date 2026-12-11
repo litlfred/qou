@@ -1,0 +1,1012 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-math-0307087v1",
+ "source": {
+  "file": "0307087v1.pdf",
+  "sha256": "ec47f9475d2d7d1872fb1ba8d470930032d898ccdf7297b7b7789bbe9027da9b",
+  "bytes": 337413,
+  "pages": 23,
+  "text_source": "embedded",
+  "extractor": "pymupdf",
+  "mtime": "2026-11-28T22:15:40Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "math/0307087",
+   "version": "1",
+   "primary_class": null,
+   "stamp_date": "8 Jul 2003"
+  },
+  "doi": null,
+  "title": "Chen Lie algebras",
+  "authors_raw": "STEFAN PAPADIMA AND ALEXANDER I. SUCIU",
+  "title_lines": [
+   "CHEN LIE ALGEBRAS"
+  ],
+  "abstract": "The Chen groups of a \ufb01nitely-presented group G are the lower central series quotients of its maximal metabelian quotient, G/G\u2032\u2032. The direct sum of the Chen groups is a graded Lie algebra, with bracket induced by the group commutator. If G is the fundamental group of a formal space, we give an analog of a basic result of D. Sullivan, by showing that the rational Chen Lie algebra of G is isomorphic to the rational holonomy Lie algebra of G modulo the second derived subalgebra. Following an idea of W.S. Massey, we point out a connection between the Alexander invariant of a group G de\ufb01ned by commutator-relators, and its integral holonomy Lie algebra. As an application, we determine the Chen Lie algebras of several classes of geomet- rically de\ufb01ned groups, including surface-like groups, fundamental groups of certain link complements in S3, and fundamental groups of complements of hyperplane arrange- ments in C\u2113. For link groups, we sharpen Massey and Traldi\u2019s solution of the Murasugi conjecture. For arrangement groups, we prove that the rational Chen Lie algebra is combinatorially determined.",
+  "docinfo": {
+   "Producer": "dvips + GPL Ghostscript GIT PRERELEASE 9.22",
+   "Creator": "LaTeX with hyperref package",
+   "CreationDate": "D:20181021223225-04'00'"
+  },
+  "title_raw": "Chen Lie algebras",
+  "title_source": "text",
+  "title_verified": false,
+  "title_evidence": {
+   "heading": "CHEN LIE ALGEBRAS 1. Introduction A classical construction of W. Magnus associates to a group G a graded Lie algebra over Z , gr( G ) = where { \u0393 k G } k \u2265 1 is the lower central series of the group, de\ufb01ned inductively by \u0393 1 G = G and \u0393 k +1 G = (\u0393 k G, G ), and the Lie bracket [ x, y ] is induced",
+   "outline": "1. Introduction",
+   "text": "Chen Lie algebras",
+   "corroborated_by": [],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Introduction",
+   "page": 1,
+   "source": "outline",
+   "number": "1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "1.1.",
+   "page": 1,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "1.2.",
+   "page": 1,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "1.3.",
+   "page": 2,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "2"
+  },
+  {
+   "level": 2,
+   "title": "1.4.",
+   "page": 2,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "2"
+  },
+  {
+   "level": 2,
+   "title": "1.5.",
+   "page": 2,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "2"
+  },
+  {
+   "level": 2,
+   "title": "1.6.",
+   "page": 2,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "2"
+  },
+  {
+   "level": 2,
+   "title": "1.7.",
+   "page": 3,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "3"
+  },
+  {
+   "level": 2,
+   "title": "1.8.",
+   "page": 3,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "3"
+  },
+  {
+   "level": 2,
+   "title": "1.9.",
+   "page": 3,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "3"
+  },
+  {
+   "level": 2,
+   "title": "1.10.",
+   "page": 4,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "4"
+  },
+  {
+   "level": 2,
+   "title": "1.11.",
+   "page": 4,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "4"
+  },
+  {
+   "level": 1,
+   "title": "Malcev Lie algebras and exponential groups",
+   "page": 4,
+   "source": "outline",
+   "number": "2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "4"
+  },
+  {
+   "level": 1,
+   "title": "Malcev completion and derived series",
+   "page": 6,
+   "source": "outline",
+   "number": "3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "6"
+  },
+  {
+   "level": 1,
+   "title": "Holonomy Lie algebras and formality",
+   "page": 8,
+   "source": "outline",
+   "number": "4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "8"
+  },
+  {
+   "level": 1,
+   "title": "Integral holonomy Lie algebras",
+   "page": 9,
+   "source": "outline",
+   "number": "5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "9"
+  },
+  {
+   "level": 1,
+   "title": "The infinitesimal Alexander invariant of a quadratic Lie algebra",
+   "page": 11,
+   "source": "outline",
+   "number": "6",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "11"
+  },
+  {
+   "level": 1,
+   "title": "Chen Lie algebras of one-relator groups",
+   "page": 12,
+   "source": "outline",
+   "number": "7",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "12"
+  },
+  {
+   "level": 1,
+   "title": "Alexander invariant",
+   "page": 14,
+   "source": "outline",
+   "number": "8",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "14"
+  },
+  {
+   "level": 2,
+   "title": "Alexander modules",
+   "page": 14,
+   "source": "outline",
+   "number": "8.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "14"
+  },
+  {
+   "level": 2,
+   "title": "Associated graded modules",
+   "page": 15,
+   "source": "outline",
+   "number": "8.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "15"
+  },
+  {
+   "level": 2,
+   "title": "Presentations for Alexander modules",
+   "page": 15,
+   "source": "outline",
+   "number": "8.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "15"
+  },
+  {
+   "level": 1,
+   "title": "Linearized Alexander invariant",
+   "page": 16,
+   "source": "outline",
+   "number": "9",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "16"
+  },
+  {
+   "level": 2,
+   "title": "Magnus embedding",
+   "page": 16,
+   "source": "outline",
+   "number": "9.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "16"
+  },
+  {
+   "level": 2,
+   "title": "Linearized Alexander module",
+   "page": 16,
+   "source": "outline",
+   "number": "9.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "16"
+  },
+  {
+   "level": 2,
+   "title": "Linearized Alexander invariant",
+   "page": 17,
+   "source": "outline",
+   "number": "9.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "17"
+  },
+  {
+   "level": 1,
+   "title": "Links in S3 and the Murasugi conjecture",
+   "page": 18,
+   "source": "outline",
+   "number": "10",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "18"
+  },
+  {
+   "level": 2,
+   "title": "The holonomy Lie algebra of a link",
+   "page": 18,
+   "source": "outline",
+   "number": "10.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "18"
+  },
+  {
+   "level": 2,
+   "title": "Chen groups of 2-component links",
+   "page": 18,
+   "source": "outline",
+   "number": "10.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "18"
+  },
+  {
+   "level": 2,
+   "title": "The rational Murasugi conjecture",
+   "page": 18,
+   "source": "outline",
+   "number": "10.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "18"
+  },
+  {
+   "level": 2,
+   "title": "The integral Murasugi conjecture",
+   "page": 19,
+   "source": "outline",
+   "number": "10.5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "19"
+  },
+  {
+   "level": 1,
+   "title": "Chen groups of complex hyperplane arrangements",
+   "page": 21,
+   "source": "outline",
+   "number": "11",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "21"
+  },
+  {
+   "level": 1,
+   "title": "References",
+   "page": 22,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "22"
+  }
+ ],
+ "toc_source": "outline",
+ "toc_undetermined_reason": null,
+ "figures": [],
+ "pages": [
+  {
+   "physical": 1,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 2,
+   "label": "2",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "3",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "4",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "5",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 6,
+   "label": "6",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 7,
+   "label": "7",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 8,
+   "label": "8",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 9,
+   "label": "9",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 10,
+   "label": "10",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 11,
+   "label": "11",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 12,
+   "label": "12",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 13,
+   "label": "13",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 14,
+   "label": "14",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 15,
+   "label": "15",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 16,
+   "label": "16",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 17,
+   "label": "17",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 18,
+   "label": "18",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 19,
+   "label": "19",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 20,
+   "label": "20",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 21,
+   "label": "21",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 22,
+   "label": "22",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 23,
+   "label": "23",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "n_chars": 1215,
+   "n_words": 194,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-000-1-introduction",
+   "number": "1",
+   "title": "Introduction",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "n_chars": 0,
+   "n_words": 0,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-001-11",
+   "number": null,
+   "title": "1.1.",
+   "level": 2,
+   "page_start": 1,
+   "page_end": 1,
+   "n_chars": 813,
+   "n_words": 147,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-002-12",
+   "number": null,
+   "title": "1.2.",
+   "level": 2,
+   "page_start": 1,
+   "page_end": 2,
+   "n_chars": 983,
+   "n_words": 157,
+   "label_start": null,
+   "label_end": "2"
+  },
+  {
+   "id": "sec-003-13",
+   "number": null,
+   "title": "1.3.",
+   "level": 2,
+   "page_start": 2,
+   "page_end": 2,
+   "n_chars": 565,
+   "n_words": 110,
+   "label_start": "2",
+   "label_end": "2"
+  },
+  {
+   "id": "sec-004-14",
+   "number": null,
+   "title": "1.4.",
+   "level": 2,
+   "page_start": 2,
+   "page_end": 2,
+   "n_chars": 1046,
+   "n_words": 170,
+   "label_start": "2",
+   "label_end": "2"
+  },
+  {
+   "id": "sec-005-15",
+   "number": null,
+   "title": "1.5.",
+   "level": 2,
+   "page_start": 2,
+   "page_end": 2,
+   "n_chars": 354,
+   "n_words": 63,
+   "label_start": "2",
+   "label_end": "2"
+  },
+  {
+   "id": "sec-006-16",
+   "number": null,
+   "title": "1.6.",
+   "level": 2,
+   "page_start": 2,
+   "page_end": 3,
+   "n_chars": 1082,
+   "n_words": 192,
+   "label_start": "2",
+   "label_end": "3"
+  },
+  {
+   "id": "sec-007-17",
+   "number": null,
+   "title": "1.7.",
+   "level": 2,
+   "page_start": 3,
+   "page_end": 3,
+   "n_chars": 563,
+   "n_words": 94,
+   "label_start": "3",
+   "label_end": "3"
+  },
+  {
+   "id": "sec-008-18",
+   "number": null,
+   "title": "1.8.",
+   "level": 2,
+   "page_start": 3,
+   "page_end": 3,
+   "n_chars": 697,
+   "n_words": 112,
+   "label_start": "3",
+   "label_end": "3"
+  },
+  {
+   "id": "sec-009-19",
+   "number": null,
+   "title": "1.9.",
+   "level": 2,
+   "page_start": 3,
+   "page_end": 4,
+   "n_chars": 840,
+   "n_words": 145,
+   "label_start": "3",
+   "label_end": "4"
+  },
+  {
+   "id": "sec-010-110",
+   "number": null,
+   "title": "1.10.",
+   "level": 2,
+   "page_start": 4,
+   "page_end": 4,
+   "n_chars": 1101,
+   "n_words": 196,
+   "label_start": "4",
+   "label_end": "4"
+  },
+  {
+   "id": "sec-011-111",
+   "number": null,
+   "title": "1.11.",
+   "level": 2,
+   "page_start": 4,
+   "page_end": 4,
+   "n_chars": 1456,
+   "n_words": 239,
+   "label_start": "4",
+   "label_end": "4"
+  },
+  {
+   "id": "sec-012-2-malcev-lie-algebras-and-exponential-groups",
+   "number": "2",
+   "title": "Malcev Lie algebras and exponential groups",
+   "level": 1,
+   "page_start": 4,
+   "page_end": 6,
+   "n_chars": 3473,
+   "n_words": 622,
+   "label_start": "4",
+   "label_end": "6"
+  },
+  {
+   "id": "sec-013-3-malcev-completion-and-derived-series",
+   "number": "3",
+   "title": "Malcev completion and derived series",
+   "level": 1,
+   "page_start": 6,
+   "page_end": 8,
+   "n_chars": 3978,
+   "n_words": 764,
+   "label_start": "6",
+   "label_end": "8"
+  },
+  {
+   "id": "sec-014-4-holonomy-lie-algebras-and-formality",
+   "number": "4",
+   "title": "Holonomy Lie algebras and formality",
+   "level": 1,
+   "page_start": 8,
+   "page_end": 9,
+   "n_chars": 3353,
+   "n_words": 625,
+   "label_start": "8",
+   "label_end": "9"
+  },
+  {
+   "id": "sec-015-5-integral-holonomy-lie-algebras",
+   "number": "5",
+   "title": "Integral holonomy Lie algebras",
+   "level": 1,
+   "page_start": 9,
+   "page_end": 11,
+   "n_chars": 3592,
+   "n_words": 624,
+   "label_start": "9",
+   "label_end": "11"
+  },
+  {
+   "id": "sec-016-6-the-infinitesimal-alexander-invariant-of-a-qua",
+   "number": "6",
+   "title": "The infinitesimal Alexander invariant of a quadratic Lie algebra",
+   "level": 1,
+   "page_start": 11,
+   "page_end": 12,
+   "n_chars": 3317,
+   "n_words": 686,
+   "label_start": "11",
+   "label_end": "12"
+  },
+  {
+   "id": "sec-017-7-chen-lie-algebras-of-one-relator-groups",
+   "number": "7",
+   "title": "Chen Lie algebras of one-relator groups",
+   "level": 1,
+   "page_start": 12,
+   "page_end": 14,
+   "n_chars": 4507,
+   "n_words": 902,
+   "label_start": "12",
+   "label_end": "14"
+  },
+  {
+   "id": "sec-018-8-alexander-invariant",
+   "number": "8",
+   "title": "Alexander invariant",
+   "level": 1,
+   "page_start": 14,
+   "page_end": 14,
+   "n_chars": 284,
+   "n_words": 47,
+   "label_start": "14",
+   "label_end": "14"
+  },
+  {
+   "id": "sec-019-81-alexander-modules",
+   "number": "8.1",
+   "title": "Alexander modules",
+   "level": 2,
+   "page_start": 14,
+   "page_end": 15,
+   "n_chars": 853,
+   "n_words": 162,
+   "label_start": "14",
+   "label_end": "15"
+  },
+  {
+   "id": "sec-020-82-associated-graded-modules",
+   "number": "8.2",
+   "title": "Associated graded modules",
+   "level": 2,
+   "page_start": 15,
+   "page_end": 15,
+   "n_chars": 757,
+   "n_words": 153,
+   "label_start": "15",
+   "label_end": "15"
+  },
+  {
+   "id": "sec-021-84-presentations-for-alexander-modules",
+   "number": "8.4",
+   "title": "Presentations for Alexander modules",
+   "level": 2,
+   "page_start": 15,
+   "page_end": 16,
+   "n_chars": 988,
+   "n_words": 201,
+   "label_start": "15",
+   "label_end": "16"
+  },
+  {
+   "id": "sec-022-9-linearized-alexander-invariant",
+   "number": "9",
+   "title": "Linearized Alexander invariant",
+   "level": 1,
+   "page_start": 16,
+   "page_end": 16,
+   "n_chars": 190,
+   "n_words": 29,
+   "label_start": "16",
+   "label_end": "16"
+  },
+  {
+   "id": "sec-023-91-magnus-embedding",
+   "number": "9.1",
+   "title": "Magnus embedding",
+   "level": 2,
+   "page_start": 16,
+   "page_end": 16,
+   "n_chars": 897,
+   "n_words": 178,
+   "label_start": "16",
+   "label_end": "16"
+  },
+  {
+   "id": "sec-024-92-linearized-alexander-module",
+   "number": "9.2",
+   "title": "Linearized Alexander module",
+   "level": 2,
+   "page_start": 16,
+   "page_end": 17,
+   "n_chars": 896,
+   "n_words": 165,
+   "label_start": "16",
+   "label_end": "17"
+  },
+  {
+   "id": "sec-025-94-linearized-alexander-invariant",
+   "number": "9.4",
+   "title": "Linearized Alexander invariant",
+   "level": 2,
+   "page_start": 17,
+   "page_end": 18,
+   "n_chars": 2718,
+   "n_words": 500,
+   "label_start": "17",
+   "label_end": "18"
+  },
+  {
+   "id": "sec-026-10-links-in-s3-and-the-murasugi-conjecture",
+   "number": "10",
+   "title": "Links in S3 and the Murasugi conjecture",
+   "level": 1,
+   "page_start": 18,
+   "page_end": 18,
+   "n_chars": 0,
+   "n_words": 0,
+   "label_start": "18",
+   "label_end": "18"
+  },
+  {
+   "id": "sec-027-101-the-holonomy-lie-algebra-of-a-link",
+   "number": "10.1",
+   "title": "The holonomy Lie algebra of a link",
+   "level": 2,
+   "page_start": 18,
+   "page_end": 18,
+   "n_chars": 767,
+   "n_words": 154,
+   "label_start": "18",
+   "label_end": "18"
+  },
+  {
+   "id": "sec-028-102-chen-groups-of-2-component-links",
+   "number": "10.2",
+   "title": "Chen groups of 2-component links",
+   "level": 2,
+   "page_start": 18,
+   "page_end": 18,
+   "n_chars": 671,
+   "n_words": 134,
+   "label_start": "18",
+   "label_end": "18"
+  },
+  {
+   "id": "sec-029-103-the-rational-murasugi-conjecture",
+   "number": "10.3",
+   "title": "The rational Murasugi conjecture",
+   "level": 2,
+   "page_start": 18,
+   "page_end": 19,
+   "n_chars": 2213,
+   "n_words": 433,
+   "label_start": "18",
+   "label_end": "19"
+  },
+  {
+   "id": "sec-030-105-the-integral-murasugi-conjecture",
+   "number": "10.5",
+   "title": "The integral Murasugi conjecture",
+   "level": 2,
+   "page_start": 19,
+   "page_end": 21,
+   "n_chars": 3300,
+   "n_words": 613,
+   "label_start": "19",
+   "label_end": "21"
+  },
+  {
+   "id": "sec-031-11-chen-groups-of-complex-hyperplane-arrangement",
+   "number": "11",
+   "title": "Chen groups of complex hyperplane arrangements",
+   "level": 1,
+   "page_start": 21,
+   "page_end": 22,
+   "n_chars": 2969,
+   "n_words": 548,
+   "label_start": "21",
+   "label_end": "22"
+  },
+  {
+   "id": "sec-032-references",
+   "number": null,
+   "title": "References",
+   "level": 1,
+   "page_start": 22,
+   "page_end": 23,
+   "n_chars": 5153,
+   "n_words": 787,
+   "label_start": "22",
+   "label_end": "23"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 33,
+  "toc_inferred_entries": 0,
+  "figure_entries": 0,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 34,
+  "chars_total": 55591,
+  "furniture_lines_stripped": 0
+ }
+}

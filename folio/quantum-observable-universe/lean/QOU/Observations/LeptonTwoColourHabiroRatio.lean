@@ -55,7 +55,7 @@ lepton link ladder (`e = σ₀σ₁σ₀` Hopf $2^2_1$, `μ = σ₀⁴σ₁⁻¹
    inside $(109/100, 11/10)$ (in contrast to the zero-writhe framed GNS norm, which has no
    crossover for $q > 1$).
 
--- Ref: [rosso1993] M. Rosso, V. Jones, J. Knot Theory Ramifications 2 (1993) 97–112
+-- Ref: [rosso-jones1993] M. Rosso, V. Jones, J. Knot Theory Ramifications 2 (1993) 97–112
 -- Ref: [habiro2008] K. Habiro, Geom. Topol. 12 (2008) 1–84
 -- Ref: [geck2000] M. Geck, G. Pfeiffer, Characters of Finite Coxeter Groups and Iwahori–Hecke Algebras, LMSM 21 (2000)
 -/

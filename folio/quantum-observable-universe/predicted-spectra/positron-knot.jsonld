@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/def-positron-knot",
@@ -15,7 +14,10 @@
   "kind": "definition",
   "title": "Positron",
   "uses": [
-    "papers/quantum-observable-universe/blocks/rem-chirality-trefoil-electron-positron"
+    "papers/quantum-observable-universe/blocks/rem-chirality-trefoil-electron-positron",
+    "papers/quantum-observable-universe/blocks/def-antiparticle",
+    "papers/quantum-observable-universe/blocks/def-up-quark",
+    "papers/quantum-observable-universe/blocks/def-antiparticle-mass-readout"
   ],
   "tags": [
     "positron",
@@ -27,7 +29,7 @@
   "defines": [
     "positron-knot"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.Positron",
+  "leanRef": "qou:QOU.Archimedean.Positron",
   "text": "positron-knot.md",
   "leanSource": "positron-knot.lean",
   "provenance": "authored"

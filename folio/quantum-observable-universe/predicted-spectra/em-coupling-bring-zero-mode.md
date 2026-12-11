@@ -17,7 +17,7 @@ $$
 
 1. **Hodge / Gauss-Bonnet ratio:**
    $$\frac{2g}{4\pi(g-1)} \;=\; \frac{\dim H^1(M_{\text{Bring}};\,\mathbb{R})}{\mathrm{Area}(M_{\text{Bring}})}.$$
-   *The area evaluates under constant negative curvature $-1$ as $\mathrm{Area} = -2\pi\chi = 4\pi(g-1) = 12\pi$.*
+   *The area evaluates under constant negative curvature $-1$ by the hyperbolic Gauss–Bonnet theorem (hyperbolic triangle area equal to angle defect $\pi - \alpha - \beta - \gamma$ summed over the $240$ triangles of the $(2,4,5)$ tiling \cite{riera-rodriguez-1992}, \cite[Theorems 7.13.1 and 10.4.3]{beardon1983}, \cite[Theorem 3.5.5]{ratcliffe}) as $\mathrm{Area} = -2\pi\chi = 4\pi(g-1) = 12\pi$.*
 2. **Sphere-volume ratio:**
    $$\frac{2}{3\pi} \;=\; \frac{\mathrm{Vol}(S^2)}{3\cdot\mathrm{Vol}(S^3)} \;=\; \frac{4\pi}{3\cdot 2\pi^2}.$$
 
@@ -30,7 +30,7 @@ Evaluation at $q_0 = {{ qou.computations.q-pinning-50-digit.derived_50_digit.q |
 | $q\cdot[9]_q\cdot[10]_q$ | ${{ qou.computations.alpha-em-form-ladder.data.ladder.muon.tree | precision: 12 }}\ldots$ |
 | $2/(3\pi) = 2g/(4\pi(g-1))$ | ${{ qou.computations.alpha-em-form-ladder.data.ladder.muon.zero_mode | precision: 9 }}\ldots$ |
 | Sum | ${{ qou.computations.alpha-em-form-ladder.data.ladder.muon.additive | precision: 12 }}\ldots$ |
-| CODATA-2022 $1/\alpha$ | ${{ folio-assistant-sci.library.codata-2022.inverse-fine-structure-constant }}(21)$ |
+| CODATA-2022 \cite{codata2022} $1/\alpha$ | ${{ folio-assistant-sci.library.codata-2022.inverse-fine-structure-constant }}(21)$ |
 | **Residual** (relative) | ${{ qou.computations.probes.retired_q0_refresh_to_live_muon_pin_probe.data.prop_em-coupling-bring-zero-mode.3.refreshed_at_muon_pin | precision: 2 | scientific }}$ |
 
 The second additive term $\alpha/(4\pi) \approx {{ qou.computations.alpha-em-no-pi-correction-probe.data.correction_alpha_over_4pi | precision: 3 | scientific }}$ brings the relative residual to $+{{ qou.computations.probes.retired_q0_refresh_to_live_muon_pin_probe.data.prop_em-coupling-bring-zero-mode.5.refreshed_at_muon_pin | precision: 2 | scientific }}$. This approaches the CODATA standard deviation $\sigma_\alpha \approx 1.5 \times 10^{-10}$.

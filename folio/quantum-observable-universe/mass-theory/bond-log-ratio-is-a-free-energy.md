@@ -57,7 +57,7 @@ rather than assuming.
 ## The separate claim, which is open
 
 **That $B = \alpha L$ is the nuclear binding energy is an interpretation, not a
-result.** It is recorded here as open, with the evidence that bears on it:
+result.** It remains open, with the following evidence bearing on it:
 
 - **At $A = 2$, where no ordering or arrangement convention is in play, the
   ordering is wrong.** $L_{pp} < L_{pn} < L_{nn}$ is forced for every $q$ and
@@ -76,8 +76,8 @@ result.** It is recorded here as open, with the evidence that bears on it:
   letter the algebra has.
 
 None of that shows $L$ is the wrong quantity. It shows that the step from this
-free energy to an energy in MeV is not established, and the corpus's own
-working binding route is a different one (the Layer-1 canonical
+free energy to an energy in MeV is not established, and the active
+binding formulation is a different one (the Layer-1 canonical
 $|\mathrm{tr}_M(q_0)|$ table, which reaches $-0.16\,\%$ to $+5.87\,\%$ on
 $\mathrm{D}$, $\mathrm{T}$, $^3$He and $^4$He).
 
@@ -127,7 +127,7 @@ have.** The three misses are downstream of that, not independent of it.
 
 The same algebra shows that $L$ itself stands. The total $z + d$ stays positive because the $(2)$ block outweighs the
 $(1,1)$ block, so $L$ is real, exact and canonical wherever it appears, and the
-free-energy *description* is correct as this block states it: a free energy of a
+free-energy *description* holds in the stated form: a free energy of a
 signed observable over a quasi-probability. What goes is the sentence after it.
 Whether $\alpha L$ is a binding energy for some *other* reason is untouched and
 still open; what is settled is that this reading is not the reason.

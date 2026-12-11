@@ -88,98 +88,33 @@ Each quark is an unknot strand of $\mathcal{B}_3$ ([up quark](#def:up-quark)); t
 
 | Interaction | $K_1$ | $K_2$ | Physical |
 |-------------|-------|-------|----------|
-| $e$-$\mathfrak{p}$ | $T_{2,3}$ | $\mathcal{B}_3$ | Electron-nucleus Coulomb |
-| $e$-$e$ | $T_{2,3}$ | $T_{2,3}$ | Electron-electron repulsion |
-| $\gamma$-$e$ | $\varnothing$ | $T_{2,3}$ | Photon absorption/emission |
+| $e$-$\mathfrak{p}$ | $\sigma_0\sigma_1\sigma_0$ (Hopf closure) | $\mathcal{B}_3$ | Electron-nucleus Coulomb |
+| $e$-$e$ | $\sigma_0\sigma_1\sigma_0$ | $\sigma_0\sigma_1\sigma_0$ | Electron-electron repulsion |
+The photon is not a knot, so it has no row in this table: it is an element of $H_3(q)$, treated in the next subsection.
 
-### Photon-electron transfer matrix
+### The photon acts by left multiplication on $H_3(q)$
 
-The photon ($\varnothing$, empty knot) crossing with the electron
-($T_{2,3}$, trefoil) gives:
-
-$$
-  T_{\gamma e}(q)
-  = 
-  T_{\varnothing, T_{2,3}}(q)
-$$
-
-Since the empty knot has $J_{\varnothing}(q) = 1$:
-$c_{\gamma e} = J_{T_{2,3}}(q) / J_{T_{2,3}}(q) = 1$ and
-$d_{\gamma e} = 0$.  Therefore:
+The [photon](#def:photon) is $\gamma(\varphi) = 1 + \varphi_0\sigma_0 + \varphi_1\sigma_1 + \varphi_{01}V$ with vertex $V = \sigma_0\sigma_1^{-1}$. It is a linear combination of four braid words on two generators, not a crossing of two knots. The $2 \times 2$ matrices $T_{K_1, K_2}$ above act on one generator at a time, so they cannot carry the vertex $V$, which interleaves $\sigma_0$ and $\sigma_1$ ([factorization caveat](#thm:markov-trace-factorization)). The photon's transfer matrix is left multiplication $L_\gamma$ on all of $H_3(q)$. Over a field with $[2]_q[3]_q \neq 0$, $H_3(q)$ splits into the trivial block, the sign block and the two-dimensional block $V_{(2,1)}$, and $L_\gamma$ acts on them by
 
 $$
-  T_{\gamma e}(q) =  T_{pp}(q)
-  = 
-  \begin{pmatrix}
-    q - q^{-1} & 1 \\
-    1 & 0
-  \end{pmatrix}
+  1 + q(\varphi_0 + \varphi_1) + \varphi_{01},
+  \qquad
+  1 - q^{-1}(\varphi_0 + \varphi_1) + \varphi_{01},
+  \qquad
+  1 + \varphi_0 S_0 + \varphi_1 S_1 + \varphi_{01}\,S_0 S_1^{-1},
 $$
 
-**The photon-electron transfer matrix is the same as the
-proton-proton matrix.**  This is because $J_{\varnothing}(q) = 1$
-(trivial Jones polynomial of the empty knot), so the photon
-contributes no deformation — the crossing is purely determined
-by the electron.
+where $S_0, S_1$ are the images of $\sigma_0, \sigma_1$ in $V_{(2,1)}$. Both one-dimensional characters send $V$ to $1$. On $V_{(2,1)}$, $\det V = 1$ and $\operatorname{tr} V = 2 - [3]_q$ ([vertex trace](#prop:photon-vertex-sl2)).
 
-### Shell transitions as R-I moves
+### Powers of a single generator
 
-Photon absorption promotes an electron from shell $n$ to
-shell $n+1$.  In the transfer matrix language, this is a
-**Reidemeister I move** on the electron-nucleus Hopf link:
-a curl is added to the electron trefoil, changing its writhe
-by $\pm 1$ but preserving its knot type.
-
-The R-I move at the electron-nucleus junction:
+The matrix $T_{pp}$ is left multiplication by $\sigma$ on the basis $(\sigma, 1)$ of $H_2(q)$. Its eigenvalues are the two Hecke eigenvalues,
 
 $$
-  \sigma_i \mapsto \sigma_i \cdot \sigma_n
+  \lambda_{\pm} = \tfrac{1}{2}\bigl[(q - q^{-1}) \pm \sqrt{(q - q^{-1})^2 + 4}\,\bigr] \in \{\,q,\ -q^{-1}\,\},
 $$
 
-adds one transfer matrix factor $T_{\gamma e}$ to the chain
-at generator $\sigma_i$.  The energy change is:
-
-$$
-  \Delta E_n
-  = 
-  \hat{V}_i^{(n+1)} - \hat{V}_i^{(n)}
-  = 
-  z \cdot (T_{\gamma e} \cdot M_i^{(n)})_{11}
-  + (T_{\gamma e} \cdot M_i^{(n)})_{21}
-  - \hat{V}_i^{(n)}
-$$
-
-For hydrogen ($A = 1$, single electron-proton junction):
-the transfer matrix at shell $n$ is $T_{\gamma e}^n$ (the
-$n$-th power).  The energy:
-
-$$
-  E_n  \propto  \hat{V}(T_{\gamma e}^n)
-  = 
-  z \cdot (T_{\gamma e}^n)_{11} + (T_{\gamma e}^n)_{21}
-$$
-
-Since $T_{\gamma e}$ has eigenvalues
-$\lambda_{\pm} = \frac{1}{2}\bigl[(q - q^{-1}) \pm \sqrt{(q - q^{-1})^2 + 4}\bigr]$, the $n$-th power grows as
-$\lambda_+^n$, and the energy scales as:
-
-$$
-  E_n  \propto  \lambda_+^n
-$$
-
-The **energy difference** between shells:
-
-$$
-  \Delta E_{n \to n+1}
-  = 
-  \hat{V}(T_{\gamma e}^{n+1}) - \hat{V}(T_{\gamma e}^n)
-  = 
-  \hat{V}(T_{\gamma e}^n) \cdot (\lambda_+ - 1)
-$$
-
-This gives the photon energy for shell transitions — a
-geometric series in the eigenvalue $\lambda_+$ of the
-photon-electron transfer matrix.
+because $(q - q^{-1})^2 + 4 = (q + q^{-1})^2$. Its powers satisfy the second-order recurrence of the [transfer-matrix difference equation](#prop:transfer-matrix-difference-equation): $\sigma^n = a_n\sigma + a_{n-1}$ with $a_n = \bigl(q^n - (-q^{-1})^n\bigr)/(q + q^{-1})$. For $q > 1$ the dominant growth is $q^n$.
 
 ## Interaction as Δ operator
 
@@ -199,16 +134,17 @@ This is a 2$\times$2 matrix with polynomial entries in $q$.
 |-------------|-------------------|------------------|
 | $\beta^-$ decay | $\Delta_\beta = T_{\mathrm{mix}} - T_{nn}$ | $\mathfrak{d} \to \mathfrak{u}$ crossing change |
 | $\beta^+$ decay | $-\Delta_\beta = T_{\mathrm{mix}} - T_{pp}$ | $\mathfrak{u} \to \mathfrak{d}$ crossing change |
-| Photon absorption | $\Delta_\gamma = T_{\gamma e}$ (appended) | R-I move adds crossing |
-| Pair creation | $\Delta_{\mathrm{pair}} = T_{ee} - T_{\gamma\gamma}$ | $\gamma \to e^+ e^-$ |
+| Photon absorption | $L_\gamma$, left multiplication on $H_3(q)$ | photon word appended |
+| Pair creation | $L_{\gamma(\varphi)} L_{\gamma(\psi)}$ on $H_3(q)$ | $\gamma\gamma \to e^- e^+$ ([Breit--Wheeler](#def:breit-wheeler-pair-production)) |
 
 For beta decay, $\Delta_\beta$ is **universal**
 ([beta decay matrix](#prop:beta-decay-transfer-matrix)):
 the same matrix for every nucleus.
 
 For photon absorption, the operator is not a difference but
-an **extension**: a new transfer matrix factor $T_{\gamma e}$
-is appended to the chain, increasing the color degree by $1$.
+an **extension**: the photon $\gamma(\varphi)$ multiplies the word
+on the left. It is not a single $2 \times 2$ factor, because its
+vertex $V = \sigma_0\sigma_1^{-1}$ involves two generators.
 
 ## Composition rules
 
@@ -216,8 +152,7 @@ is appended to the chain, increasing the color degree by $1$.
 the same generator):
 
 $$
-  \Delta_{\mathrm{total}} = \Delta_2 \cdot T_{\mathrm{between}} \cdot \Delta_1
-  + \Delta_1 + \Delta_2
+  \Delta_{\mathrm{total}} = \Delta_2 \cdot T_{\mathrm{between}} \cdot \Delta_1 + \Delta_1 + \Delta_2
 $$
 
 **Parallel interactions** (interactions at different generators):
@@ -229,4 +164,4 @@ $$
 $$
 
 The generators factorize — each affected generator contributes
-independently to the Skein polynomial ratio.
+independently to the Skein polynomial ratio. In the compositional network calculus of Baez and Fong \cite{baez-fong2018}, open passive linear two-ports form a dagger compact category of cospans whose black-box functor lands in Lagrangian Dirichlet--Neumann relations over a field, composing sequential stages by relational Schur elimination of internal boundary variables; here each stage acts over $\mathbb{Z}[q, q^{-1}]$ on the two-dimensional Gröbner--Shirshov normal-form module without division, preserving the noncommutative Hecke generator order across sequential compositions.

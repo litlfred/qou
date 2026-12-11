@@ -2,9 +2,14 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:level-sufficiency",
+  uses: [
+    "prop:confinement-topological",
+    "prop:confinement-sdp",
+    "def:confined-particle",
+  ],
   title:
     "Level sufficiency: Markov trace computable in the coarsest confinement algebra",
-  lean: { ref: "qou:QOU.BraidsAndKnots.LevelSufficiency",
+  lean: { ref: "qou:QOU.BraidsAndKnots.LevelSufficiencyTrace.markovTrace_unfold_eq_of_unique",
     validation: "not_checked",
   },
   tags: [
@@ -15,6 +20,7 @@ export default proposition({
     "computational-minimality",
   ],
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration LevelSufficiency obtains trace preservation from an instance of the class LevelSufficient that carries it, so it assumes the conclusion; the derivation from $k_{\\max}(P,q) \\le n_0$ is not formalised." },
     {
       kind: "caveat",
       date: "2026-11-24",

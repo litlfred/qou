@@ -36,7 +36,7 @@ the level-1 $\hat{V}$ model is.
 
 The level-1 $\hat V^{(1)}$ baseline entering this proposition is
 produced by the SDP-feasible confinement operator of
-[prop:confinement-sdp](#prop:confinement-sdp).  When the confinement
+[the confinement semidefinite program](#prop:confinement-sdp).  When the confinement
 SDP is at a rank-1 solution (scalar LP regime) the baseline $\hat V$
 is a real braid-word product and the boundedness hypothesis
 $|\Delta^{(n)}| \le \Delta_{\max}$ holds empirically (numerically,
@@ -45,7 +45,7 @@ every real Hecke word has $x^T G x
 bound above remains conditional on the multi-operator binding
 supporting a uniform $\Delta_{\max}$.  Closing that conditional is
 the main outstanding piece of open subconjecture 1 on
-[rem:mass-endomorphism-jet-tower](#rem:mass-endomorphism-jet-tower).
+[the jet-brane reformulation of the mass tower](#rem:mass-endomorphism-jet-tower).
 
 *Formal asymptotic content. The geometric tail is the native
 Jackson $d_q$-difference of the brane tower;

@@ -5,7 +5,7 @@ real-closed field containing every ordered-field extension of
 $\mathbb{R}$, including the hyperreals $^{*}\mathbb{R}$, the ordinals
 $\mathrm{Ord}$, and all Hahn series $\mathbb{R}((t^{G}))$ \cite{conway1976,ehrlich2012}.
 
-**How this appendix relates to the rest of the paper.** The paper is developed over a general commutative ring $R$, and its categorical results hold for every $R$ at once ([why a general ring](#prose:intro-why-not-the-reals)). Neither $\mathbb{R}$ nor $\mathbf{No}$ is the native ground field: both are realisations applied at the end. The surreal realisation is the one that keeps the algebraic structure of an error term, naming infinitesimal and infinite errors as genuine elements instead of collapsing them to a real bound, and the classical statements are recovered from it by taking standard parts. The structure each use needs is graded in Lean. Infinitesimals, standard part and limit transfer need only an ordered field containing $\mathbb{R}$ with an element above every natural number (`SurrealBase`, of which the hyperreals $^{*}\mathbb{R}$ are an instance). Birthday bounds add a birthday function (`BirthdayField`). Statements that use Conway simplicity need the full Conway structure (`SurrealField`), whose intended model is $\mathbf{No}$. The claims here are either **remarks** interpreting existing blocks, **conjectures** pending further development, or **definitions** of new auxiliary structures.
+**How this appendix relates to the rest of the paper.** The paper is developed over a general commutative ring $R$, and its categorical results hold for every $R$ at once ([why not the real numbers](#prose:intro-why-not-the-reals)). Neither $\mathbb{R}$ nor $\mathbf{No}$ is the native ground field: both are realisations applied at the end. The surreal realisation is the one that keeps the algebraic structure of an error term, naming infinitesimal and infinite errors as genuine elements instead of collapsing them to a real bound, and the classical statements are recovered from it by taking standard parts. The axiomatic hypotheses are stratified into three levels: infinitesimals, standard parts, and limit transfer require only a non-archimedean ordered field extending $\mathbb{R}$ (such as the hyperreals $^{*}\mathbb{R}$); birthday bounds adjoin an ordinal-valued :refterm[birthday grading]{#birthday-grading}; and statements invoking Conway simplicity use the full surreal field structure modelled by $\mathbf{No}$. The claims here are either **remarks** interpreting existing blocks, **conjectures** pending further development, or **definitions** of new auxiliary structures.
 
 ## Motivation for the surreal lift
 
@@ -25,6 +25,10 @@ Four distinct uses motivate the lift:
    $\alpha$. The Hecke generator $\sigma$ has two eigenvalues
    ($q$ and $-q^{-1}$), so a braid word decorated with eigenspace
    choices produces a sign sequence and therefore a surreal number.
+   The Hoefsmit seminormal form ([Hoefsmit seminormal
+   form](#prop:hoefsmit-seminormal-form)) turns out to *be* the
+   surreal $\{L \mid R\}$ construction in disguise
+   ([Hoefsmit is surreal construction](#prop:hoefsmit-is-surreal-construction)).
 
 3. **Named values for blow-ups and singularities.** The Möbius
    energy integral, renormalisation scales, and hyperbolic-volume
@@ -46,7 +50,8 @@ A first-pass survey suggests that replacing $\mathbb{R}$ with
 $\mathbf{No}$ must give up Lebesgue measure, Hilbert-space
 completions, and hyperbolic geometry. But
 an honest survey of the QOU development shows most of these
-are *never actually used* in a load-bearing way:
+are *never actually used* in a load-bearing way (see
+[analytic obstructions](#rem:analytic-obstructions)):
 
 - **Lebesgue measure** enters only the Möbius energy integral
   (one block). Everywhere else, "integrals" are categorical
@@ -73,7 +78,10 @@ This appendix does **not**:
 - claim a physical interpretation of non-archimedean values (the
   work is purely mathematical);
 - replace any main-text proof (this paper's results stand on their own over $\mathbb{R}$);
-- solve the Kashaev–Murakami–Murakami volume conjecture;
+- solve the Kashaev–Murakami–Murakami volume conjecture (though it offers a
+  reformulation that separates the algebraic from the
+  transcendental parts — see [Kashaev surreal
+  reformulation](#conj:kashaev-surreal));
 - construct a canonical Lebesgue-like measure on $\mathbf{No}$
   (it has none; the appendix sidesteps this rather than
   solving it).

@@ -11,7 +11,7 @@ export default definition({
     "fibre-functor",
     "schur-weyl",
   ],
-  lean: { ref: "qou:HeckeTemperleyLieb.HeckeMassElement.HeckeMassElement",
+  lean: { ref: "qou:QOU.Braiding.HeckeMassElement",
     validation: "not_checked",
   },
   uses: [
@@ -19,6 +19,6 @@ export default definition({
     "def:mass-identity",
     "rem:hecke-algebra-from-braiding",
     // Fixes tr_M : H_n(R, q) -> k in the setup sentence.
-    "thm:jones-markov-trace",
+    "thm:markov-trace-ring-level",
   ],
 });

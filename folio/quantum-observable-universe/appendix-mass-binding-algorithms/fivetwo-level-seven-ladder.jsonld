@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/prop-fivetwo-level-seven-ladder",
@@ -13,7 +12,7 @@
   ],
   "label": "prop:fivetwo-level-seven-ladder",
   "kind": "proposition",
-  "title": "The level-seven ladder: three five-term instances give the three $\\mathbb{Q}(\\zeta_7)^{+}$ numerators, with the $7$ supplied by the quadratic residues mod $7$",
+  "title": "The level-seven ladder: three five-term instances give the three $\\mathbb{Q}(\\zeta_7)^{+}$ numerators, with the $7$ the determinant of the reflected system",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-fivetwo-saddle-sum-rule"
   ],
@@ -25,7 +24,7 @@
     "quadratic-residues",
     "dilogarithm"
   ],
-  "leanRef": "qou:MathlibExt.FiveTwoLevelSevenLadder.sum_of_numerators",
+  "leanRef": "qou:FiveTwoLevelSevenLadder.level_seven_ladder",
   "text": "fivetwo-level-seven-ladder.md",
   "provenance": "authored"
 }

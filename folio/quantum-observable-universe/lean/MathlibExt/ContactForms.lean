@@ -37,7 +37,7 @@ condition in dimension 3, at the normed-space (not manifold) level.
 -/
 
 open ContinuousAlternatingMap
-namespace QOU.Mathlib.ContactForms
+namespace ContactForms
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-! ### Slot-wise linearity of 1- and 2-forms written with `![…]` -/
@@ -277,6 +277,6 @@ theorem finrank_contactPlane_alphaStd (p : R3) :
   finrank_contactPlane (by simp) alphaStd p
     (ne_zero_of_isContactFormOn alphaStd_isContact (Set.mem_univ p))
 
-end QOU.Mathlib.ContactForms
+end ContactForms
 
 -- Ref: [leitner2026] standard: Geiges, An Introduction to Contact Topology, Ch. 1–2 (contact forms, the standard contact structure on ℝ³)

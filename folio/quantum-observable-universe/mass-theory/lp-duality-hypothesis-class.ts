@@ -21,8 +21,7 @@ export default definition({
   label: "def:lp-duality-hypothesis-class",
   defines: ["lp-duality-hypothesis-class"],
   title:
-    "Finite LP strong-duality + complementary-slackness " +
-    "hypothesis class (§3b-cond)",
+    "Finite LP strong-duality and complementary-slackness hypothesis class",
   uses: [
     "prop:operator-selection-lp",
   ],
@@ -30,7 +29,7 @@ export default definition({
     "schrijver1986theory",
   ],
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.BraidKnot.HasFiniteLPDuality",
+    ref: "qou:QOU.BraidKnot.HasFiniteLPDuality",
     validation: "stub",
   },
   tags: [

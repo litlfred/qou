@@ -1,0 +1,55 @@
+{
+ "content_identity": {
+  "cases": 439,
+  "failures": []
+ },
+ "H3": {
+  "twist_on_21": "1 (=q^{2c}, c=0)",
+  "sigma_inv_is_Hecke_generator_at_1_over_q": true
+ },
+ "y111_at": {
+  "z_D=q^3/(q^2+1)": "0",
+  "1/[2]": "q**6*(q - 1)*(q + 1)/((q**2 + 1)**2*(q**2 - q + 1)*(q**2 + q + 1))",
+  "q": "0",
+  "1": "q**2*(q - 1)*(q**3 - q**2 - 1)/((q**2 + 1)*(q**2 - q + 1)*(q**2 + q + 1))"
+ },
+ "y_at_zD": {
+  "y3": "(q**4 + 1)/(q**2 + 1)**2",
+  "y21": "q**2/(q**2 + 1)**2"
+ },
+ "zD_decomposition": "z_D = q^{1/2}*theta_{1/2}/[2], theta_{1/2}=q^{3/2}; tr(sigma^-1)=z_D(1/q); z_D(q)/z_D(1/q)=q^4",
+ "ball_moment": {
+  "classical 3/5": "0.6",
+  "symmetric [3]/[5]": "0.583036193304",
+  "Jackson base q^2": "0.473223515226"
+ },
+ "ball_moment_rel_to_classical": {
+  "classical 3/5": "0.0",
+  "symmetric [3]/[5]": "-0.028273",
+  "Jackson base q^2": "-0.211294"
+ },
+ "spin_orbit_candidates": {
+  "1/2": "0.5",
+  "q-1": "0.1099785828",
+  "1/[2]": "0.4972905456",
+  "tanh(lam/2)": "0.05212308013",
+  "(q-1/q)/4": "0.0522650747"
+ },
+ "bar_parity": {
+  "1/2": "even",
+  "1/[2]": "even",
+  "tanh(lam/2)": "odd",
+  "(q-1/q)/4": "odd",
+  "q-1": "neither (odd only up to factor q)"
+ },
+ "edge_share": {
+  "1/2": "0.5",
+  "1/[2]": "0.4972905456",
+  "z_D": "0.6126880371",
+  "z_D/(1/2)-1": "0.225376",
+  "z_D*[2]=q^2": "1.232052454"
+ },
+ "twist_ratio_exponent_is_4_l_dot_s": true,
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

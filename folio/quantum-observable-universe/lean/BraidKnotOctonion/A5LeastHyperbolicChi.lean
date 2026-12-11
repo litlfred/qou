@@ -51,8 +51,8 @@ Ref: [farkas-kra1992] Farkas–Kra, *Riemann Surfaces*, 2nd ed., §V.1 (Riemann�
 namespace QOU.BringsSurface.A5LeastHyperbolicChi
 
 open MulAction Equiv
-open QOU.RiemannSurface.CombinatorialMapQuotient QOU.RiemannSurface.MapGenusNonneg
-  QOU.RiemannSurface.CombinatorialMapEuler QOU.RiemannSurface.GermStabiliserCyclic
+open CombinatorialMapQuotient MapGenusNonneg
+  CombinatorialMapEuler GermStabiliserCyclic
   QOU.BringsSurface.IrreducibleH1ForcesGenusFour QOU.BringsSurface.RiemannHurwitzCellular
   QOU.BringsSurface.GenusFourFromGermStabilisers QOU.BringsSurface.GenusFourFromEquivariantMap
 
@@ -146,7 +146,8 @@ theorem chi_le_neg_six_of_A5_map
   obtain ⟨g, hg⟩ := exists_genus_nonneg σ α hinv hfix hconn
   obtain ⟨hA, hYA⟩ := quotient_genus hσA hαA hinv hfix hEA hconn
   have hX : ((Nat.card (Cycles σ) : ℕ) : ℤ) - (Nat.card (Cycles α) : ℕ)
-      + (Nat.card (Cycles (σ * α)) : ℕ) = 2 - 2 * g := hg
+      + (Nat.card (Cycles (σ * α)) : ℕ) = 2 - 2 * g := by
+    simpa only [numCycles_eq_natCard] using hg
   have hg2 : 2 ≤ g := by omega
   have h4 : 4 ≤ g := by
     letI iVA := cycleAction (G := GA) hσA

@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "laurence-stredulinsky2000",
+  "type": "article-journal",
+  "title": "Asymptotic Massey products, induced currents and Borromean torus links",
+  "author": [
+    {
+      "family": "Laurence",
+      "given": "Peter"
+    },
+    {
+      "family": "Stredulinsky",
+      "given": "Edward"
+    }
+  ],
+  "container-title": "Journal of Mathematical Physics",
+  "volume": "41",
+  "issue": "5",
+  "page": "3170-3191",
+  "issued": {
+    "date-parts": [
+      [
+        2000
+      ]
+    ]
+  },
+  "DOI": "10.1063/1.533299",
+  "URL": "https://doi.org/10.1063/1.533299",
+  "note": "Registered 2026-11-28 (bean qou-hrz3); Crossref-verified J. Math. Phys. 41(5), 3170-3191 (2000), DOI 10.1063/1.533299. Closed-access AIP article (verified CLOSED in OpenAlex and Semantic Scholar). Establishes existence and induced-current line-integral / Arnold-type ergodic formulation of the third-order asymptotic Massey product (equivalently Berger's third-order helicity H_{123}) for divergence-free fields on Borromean solid tori; verified against held [khesin2003] Rem. 3.4 p. 995 (library/helicity03mmj/), [komendarczyk2008] §7 ref. [25] (library/arxiv-0808.1533v3/), and [komendarczyk2010] §1 & Rem. 2.4 (library/arxiv-0906.3494v2/). Companion energy-bound announcement: [laurence-stredulinsky2000cras]."
+}

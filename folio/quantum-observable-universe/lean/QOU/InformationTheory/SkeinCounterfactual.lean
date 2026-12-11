@@ -91,7 +91,7 @@ variable {S : Type u} {V : Type v} (sys : SkeinObservationSystem S V)
     `halts_of_len_descent`: the open content of q-Collatz is the *existence* of
     such a descent, so a single non-halting orbit destroys every candidate at
     once — not merely the one being tested. -/
-theorem not_descent_of_not_halts (C : S → Prop) (P : S) (hC : C P)
+theorem not_descent_of_not_halts [DecidableEq S] (C : S → Prop) (P : S) (hC : C P)
     (hfwd : ∀ x, C x → x ≠ sys.normalForm → C (sys.step x))
     (hnot : ¬ sys.Halts P) :
     ¬ (∀ x, C x → x ≠ sys.normalForm → sys.len (sys.step x) < sys.len x) := by
@@ -152,7 +152,7 @@ theorem exists_descent_of_halts (C : S → Prop)
 /-- **Descent ⟺ halting on the cone.** Combining with `halts_of_len_descent`:
     the existence of a strict descent measure is not a sufficient condition that
     might be easier to verify — it carries exactly the conjecture's content. -/
-theorem exists_descent_iff_halts (C : S → Prop)
+theorem exists_descent_iff_halts [DecidableEq S] (C : S → Prop)
     (hfwd : ∀ x, C x → x ≠ sys.normalForm → C (sys.step x)) :
     (∃ μ : S → ℕ, ∀ x, C x → x ≠ sys.normalForm → μ (sys.step x) < μ x) ↔
       (∀ x, C x → sys.Halts x) := by
@@ -188,7 +188,7 @@ shared ingredient, hence removes the common route to the **other**. -/
     the normal form) fails at `P`. A q-NS singularity and a q-Collatz divergent
     orbit cannot both be ruled out by one descent lemma — whichever appears first
     destroys the route to both. -/
-theorem not_orbit_descent_of_counterexample (P : S)
+theorem not_orbit_descent_of_counterexample [DecidableEq S] (P : S)
     (hcex : sys.BlowsUp P ∨ ¬ sys.Halts P) :
     ¬ ((∀ k : ℕ, sys.len (sys.step^[k + 1] P) ≤ sys.len (sys.step^[k] P)) ∧
        (∀ k : ℕ, sys.step^[k] P ≠ sys.normalForm →
@@ -302,17 +302,13 @@ theorem not_blowsUp_of_halts {p : ℕ} (hp : 0 < p)
 
 end SkeinObservationSystem
 
-/-- **The q-Collatz instance discharges the periodicity hypothesis.** Recorded as
-    a lemma rather than asserted in prose: `attractor_period_two` *is*
-    `IsPeriodicPt` at `p = 2`, definitionally. Both prior corrections on this
-    branch were "asserted about the instance, never checked against it", so the
-    discharge is machine-checked here. -/
-theorem qCollatzSystem_normalForm_periodic {Skein : Type u} [CommRing Skein]
-    [QOU.AppendixSurreals.QCollatz Skein] {V : Type v}
-    (obs : Skein → V) (len : Skein → ℕ) :
-    Function.IsPeriodicPt (qCollatzSystem obs len).step 2
-      (qCollatzSystem obs len).normalForm :=
-  QOU.AppendixSurreals.QCollatz.attractor_period_two
+/-! `qCollatzSystem_normalForm_periodic`, which discharged the periodicity
+hypothesis on the q-Collatz instance from the class field `attractor_period_two`,
+was retired with the conjecture class `QCollatz` on the owner's card of 2026-12-07
+("Do all of these"); it is kept at
+`fsh-guts/retired-decls/2026-12-07-owner-proposals/` on the branch
+`cat/cat-harness/fsh-guts`.  The paragraphs above that mention `qCollatzSystem`
+and `QCollatz` record the history of this section. -/
 
 namespace SkeinObservationSystem
 

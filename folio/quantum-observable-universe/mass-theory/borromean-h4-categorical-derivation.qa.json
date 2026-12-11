@@ -1322,6 +1322,24 @@
         "reviewed_at": "2026-11-21T08:18:24.822Z",
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: one sentence reworded to drop 'companion Lean states the'. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: borromean-h4-categorical-derivation.lean:81 `def chiTwoOneBorromean : ℝ[X] := 2 - 3 * X ^ 4 - X ^ 6` and :90 `def yTwoOne (q : ℝ) := 1 / (qInt2 q) ^ 2` take the claimed values as definitions; :106 'What is still NOT proved here is the composition — that this product IS h⁴(tr_M(β_Bor))'"
+      },
+      {
+        "field_hash": {
+          "md": "5ea0d19199d3",
+          "ts": "133a6f4d8e05",
+          "lean": "6704c58a135f",
+          "lean_statement": "0f66eb2f8a70"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:44:06.427Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "Backing.BorromeanH4CategoricalDerivation.borromean_h4_categorical_derivation proves over any CommRing (q q^-1=1, [2] invertible): R-matrix trace of (s1^-1 s2)^3 on V^(x)3 (Kronecker 8x8) = 4 + 2(2-3h^4-h^6); seminormal chi^(2,1)(beta_Bor) = 2-3h^4-h^6 with h^4-coeff -3; H3 Markov trace at z=q^2/[2] = 1 + [2]^-2 (chi^(2,1)-2) with (h^2+4)[2]^-2 = 1; the power series of the closed form has X^4 coeff (-3)*(1/4), and [2]^-2 = 1/4 at q=1. Sorry-free. Schur-Weyl is not formalised as a functor; both sides of its trace identity are computed."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2815,6 +2833,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-21T08:18:24.822Z",
+  "updated_at": "2026-12-07T18:44:06.427Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

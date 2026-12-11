@@ -12,9 +12,10 @@ export default theorem({
     "degenerate",
   ],
   lean: {
-    ref: "qou:BraidKnotOctonion.FlatTetrahedra.BlochWigner_lob_ofReal",
+    ref: "qou:QOU.Knot.FlatTet.BlochWigner_lob_ofReal",
     validation: "leanok",
   },
   uses: ["prop:thurston-volume-additivity"],
+  proofs: ["prf:flat-tetrahedron-zero-volume"],
   cites: ["thurston1978", "milnor1982", "zagier1986"],
 });

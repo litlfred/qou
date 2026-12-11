@@ -38,7 +38,7 @@ tokens) the division-free algebraic structure of the $u$-rung holomorphic tie te
    of all three cleared Route-A shifts (`72, 13, -240` for $+12, +13/6, -40$) and all four cleared
    connected-$\sigma_2$ screen values (`576, 496, -1728, 1897` for $9, 31/4, -27, 1897/64$).
 
--- Ref: [koekoek2010] R. Koekoek, P. A. Lesky, R. F. Swarttouw, Hypergeometric Orthogonal Polynomials and Their q-Analogues, Springer (2010)
+-- Ref: [koekoek-lesky-swarttouw2010] R. Koekoek, P. A. Lesky, R. F. Swarttouw, Hypergeometric Orthogonal Polynomials and Their q-Analogues, Springer (2010)
 -- Ref: [wenzl1988] H. Wenzl, Invent. Math. 92 (1988) 349–383
 -/
 

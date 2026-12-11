@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/def-atomic-braid",
@@ -20,7 +19,7 @@
   "defines": [
     "atomic-braid"
   ],
-  "leanRef": "qou:QOU.AtomicBraid.NeutralAtom",
+  "leanRef": "qou:NeutralAtom",
   "text": "atomic-braid.md",
   "leanSource": "atomic-braid.lean",
   "provenance": "authored"

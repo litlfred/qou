@@ -113,8 +113,7 @@ $$
 
 ### canonical PSLQ certification at $K = 5, 7$
 
-the canonical formalism,
-[witness](https://github.com/litlfred/qou/blob/main/computations/cyclotomic-depth3-dimension-pslq.witness.json):
+the canonical formalism:
 
 See [Table 1](#tbl:cyclotomic-depth3-dimension-synthesis-table1-data).
 

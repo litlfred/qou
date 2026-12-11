@@ -1,0 +1,32 @@
+q0 = 1.109978582751380807591669  unframing b = q^-2 = 0.811653754365758
+  check vs F7 engine (k = 1): R^(p) = 4.03908097872 (4.03908097872)  R^(n) = 5.44906329653 (5.44906329653)
+  R^(pn.R33^2) = 16.4077361765 (16.4077361765)
+  F10j(c) pair bonds: b(pn) = 1.172566728  b(pp) = 1.217795132  b(nn) = 1.125434459
+  amendment (1) 2H P_[4,2]: R^ = 508.3556474  B = 0.6563908826
+  amendment (1) 2H P_[3,3]: R^ = 208.5664815  B = 0.4701341601
+  2H [pn] T1: F10j(b) rho = 0.09355413466  amendment B_hlnR = -0.06140267505  F10j(c) K=1 B_whole = 1.172566728 (k>=1 0.3495154131), B_piece = 1.172566728
+  2H [pn] T2: F10j(b) rho = 0.09355413466  amendment B_hlnR = -0.06140267505  F10j(c) K=1 B_whole = 1.172566728 (k>=1 0.3495154131), B_piece = 1.172566728
+  amendment (1) 3H P_[5,4]: R^ = 30122.59107  B = 1.155293568
+  3H [pnn] T1: F10j(b) rho = 0.001015062437  amendment B_hlnR = -0.1495026047  F10j(c) K=1 B_whole = 2.214448801 (k>=1 0.568346172), B_piece = 3.470567915
+  3H [pnn] T2: F10j(b) rho = 0.00873868902  amendment B_hlnR = -0.1167682109  F10j(c) K=1 B_whole = 2.21690028 (k>=1 0.5707976506), B_piece = 2.298001187
+  amendment (1) 3He P_[5,4]: R^ = 15210.57588  B = 1.075044117
+  3He [ppn] T1: F10j(b) rho = 0.0009918910882  amendment B_hlnR = -0.1062857661  F10j(c) K=1 B_whole = 2.270852701 (k>=1 0.6247500719), B_piece = 3.562928587
+  3He [ppn] T2: F10j(b) rho = 0.008563541662  amendment B_hlnR = -0.08049760302  F10j(c) K=1 B_whole = 2.273004334 (k>=1 0.6269017052), B_piece = 2.39036186
+  amendment (1) 4He P_[6,6]: R^ = 49618.81494  B = 0.9677826794
+  4He [pnpn] T1: F10j(b) rho = 1.450930152e-6  amendment B_hlnR = -0.1381262227  F10j(c) K=1 B_whole = 3.28428627 (k>=1 0.8151323262), B_piece = 7.033496502
+  4He [pnpn] T2: F10j(b) rho = 0.0007999510018  amendment B_hlnR = -0.1349054413  F10j(c) K=1 B_whole = 3.284347255 (k>=1 0.8151933112), B_piece = 3.517700183
+
+== ratios vs 2H (AME 3H 3.8128, 3He 3.4695, 4He 12.720) ==
+  F10j(b) T1 (-ln rho): 3H 2.90932  3He 2.91907  4He 5.67416
+  F10j(b) T2 (-ln rho): 3H 2.00066  3He 2.00921  4He 3.00984
+  amendment proj lowest: B(2H) = 0.47013416  3H 2.45737  3He 2.28668  4He 2.05852
+  amendment proj [4,2]: B(2H) = 0.65639088  3H 1.76007  3He 1.63781  4He 1.4744
+  amendment cable T1: B(2H) = -0.061402675  3H 2.43479  3He 1.73096  4He 2.24951
+  amendment cable T2: B(2H) = -0.061402675  3H 1.90168  3He 1.31098  4He 2.19706
+  amendment 2H check: B[4,2] = 0.65639088  B[3,3] = 0.47013416
+  F10j(c) K=1 T1       whole: 2H B=1.1725667  3H B=2.2144488  3He B=2.2708527  4He B=3.2842863  ratios 3H/2H 1.8885 3He/2H 1.9367 4He/2H 2.8009
+  F10j(c) K=1 T1  whole k>=1: 2H B=0.34951541  3H B=0.56834617  3He B=0.62475007  4He B=0.81513233  ratios 3H/2H 1.6261 3He/2H 1.7875 4He/2H 2.3322
+  F10j(c) K=1 T1 piece-local: 2H B=1.1725667  3H B=3.4705679  3He B=3.5629286  4He B=7.0334965  ratios 3H/2H 2.9598 3He/2H 3.0386 4He/2H 5.9984
+  F10j(c) K=1 T2       whole: 2H B=1.1725667  3H B=2.2169003  3He B=2.2730043  4He B=3.2843473  ratios 3H/2H 1.8906 3He/2H 1.9385 4He/2H 2.801
+  F10j(c) K=1 T2  whole k>=1: 2H B=0.34951541  3H B=0.57079765  3He B=0.62690171  4He B=0.81519331  ratios 3H/2H 1.6331 3He/2H 1.7936 4He/2H 2.3324
+  F10j(c) K=1 T2 piece-local: 2H B=1.1725667  3H B=2.2980012  3He B=2.3903619  4He B=3.5177002  ratios 3H/2H 1.9598 3He/2H 2.0386 4He/2H 3.0

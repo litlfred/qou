@@ -82,7 +82,7 @@ theorem ew_transcendentals_from_gmPeriod_and_bringMap (q : ℝ) :
       bringMap_connected_and_euler.2.2.2.2, ewSeifertSum_eq_neg_bringMapEuler.1]
   refine ⟨?_, ?_, ?_, ?_⟩
   · unfold gaussBonnetArea; push_cast; ring
-  · rw [ewBringZeroMode_eq_one_div_pi]; push_cast; field_simp; ring
+  · rw [ewBringZeroMode_eq_one_div_pi]; push_cast; field_simp
   · rw [ewBringZeroMode_eq_one_div_pi]; field_simp
   · unfold ewHabiroNorm; push_cast; field_simp; ring
 
@@ -96,7 +96,7 @@ theorem bringZeroModeScale_iff_gmPeriod_equation (q Nv : ℝ) (hq : 1 < q) (hNv 
         ewBareCrossingComplexity q * (qIntBal q 2 / 2) +
         2 / gmCirclePeriod -
         (1 / Nv) * (qIntBal q 2 / (((bringMapBettiOne / 2 : ℤ) : ℝ) * gmCirclePeriod)) *
-          (1 - (ewHbarQ q) ^ 2 * (1 / Nv)) := by
+          (1 - (hbarQ q) ^ 2 * (1 / Nv)) := by
   have hg4 : ((bringMapBettiOne / 2 : ℤ) : ℝ) = 4 := by
     rw [bringMapBettiOne_eq_eight_and_genus_four.2]; norm_num
   obtain ⟨_, _, hz, hhab⟩ := ew_transcendentals_from_gmPeriod_and_bringMap q
@@ -105,17 +105,17 @@ theorem bringZeroModeScale_iff_gmPeriod_equation (q Nv : ℝ) (hq : 1 < q) (hNv 
     have hdress : ElectroweakDressingFactor q (qIntBal q 2 / 2) :=
       (electroweakDressingFactor_iff_half_qInt2 q hq (qIntBal q 2 / 2)).mpr rfl
     have heq := inst.scale_fixed_point (qIntBal q 2 / 2) hdress
-    rw [hg4, perCarrier_ew, signRule_su2, hz, hhab] at heq
+    rw [hg4, perCarrier_ew, signRule_su2, hz, hhab, hg4] at heq
     rw [hg4]
-    linarith
+    linear_combination heq
   · intro heq
     refine { one_lt_q := hq, Nv_pos := hNv, scale_fixed_point := ?_ }
     intro D hD
     have hDeq : D = qIntBal q 2 / 2 :=
       (electroweakDressingFactor_iff_half_qInt2 q hq D).mp hD
-    rw [hDeq, hg4, perCarrier_ew, signRule_su2, hz, hhab]
+    rw [hDeq, hg4, perCarrier_ew, signRule_su2, hz, hhab, hg4]
     rw [hg4] at heq
-    linarith
+    linear_combination heq
 
 end ElectroweakGmPeriodZeroModeScaleReal
 end QOU.Transcendental.StandardModel

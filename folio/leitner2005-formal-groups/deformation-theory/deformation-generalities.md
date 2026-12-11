@@ -1,0 +1,1 @@
+In this section we recall the language of deformation theory (c.f. \cite{cannasdasilvaweinstein1999}, \cite{gerstenhaber1964}). We will always assume that $k$ is a commutative ring with unity, and all tensor products are over $k$ unless otherwise indicated. All algebras are assumed to be associative with unity.

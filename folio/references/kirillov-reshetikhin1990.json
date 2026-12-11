@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kirillov-reshetikhin1990",
+  "type": "article-journal",
+  "title": "q-Weyl group and a multiplicative formula for universal R-matrices",
+  "author": [
+    {
+      "family": "Kirillov",
+      "given": "A. N."
+    },
+    {
+      "family": "Reshetikhin",
+      "given": "N."
+    }
+  ],
+  "container-title": "Communications in Mathematical Physics",
+  "volume": "134",
+  "issue": "2",
+  "page": "421-431",
+  "issued": {
+    "date-parts": [
+      [
+        1990
+      ]
+    ]
+  },
+  "DOI": "10.1007/BF02097710",
+  "URL": "https://doi.org/10.1007/BF02097710",
+  "note": "Quantum Weyl group braid action and multiplicative q-exponential factorization R = q^{H⊗H/2} ∏_β exp_q((q - q^{-1}) E_β ⊗ F_β) of the universal R-matrix over positive roots (Pillar 3, bean qou-oaex). Closed-access Springer / anti-bot HTML-gated on Project Euclid; CSL-only per anti-bot policy."
+}

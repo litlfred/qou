@@ -1,0 +1,43 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kang-kashiwara-kim2017",
+  "library": {
+    "docId": "arxiv-1304.0323v3",
+    "dir": "library/arxiv-1304.0323v3",
+    "pdf": "library/arxiv-1304.0323v3/1304.0323v3.pdf",
+    "stage": "candidates",
+    "pages": 83,
+    "sections": 33,
+    "arxiv": "1304.0323v3"
+  },
+  "type": "article-journal",
+  "title": "Symmetric quiver Hecke algebras and R-matrices of quantum affine algebras",
+  "author": [
+    {
+      "family": "Kang",
+      "given": "Seok-Jin"
+    },
+    {
+      "family": "Kashiwara",
+      "given": "Masaki"
+    },
+    {
+      "family": "Kim",
+      "given": "Myungho"
+    }
+  ],
+  "container-title": "Inventiones mathematicae",
+  "volume": "211",
+  "issue": "2",
+  "page": "591-685",
+  "issued": {
+    "date-parts": [
+      [
+        2017
+      ]
+    ]
+  },
+  "DOI": "10.1007/s00222-017-0754-0",
+  "URL": "https://doi.org/10.1007/s00222-017-0754-0",
+  "note": "arXiv:1304.0323 [math.RT]. Crossref-verified DOI 10.1007/s00222-017-0754-0. Held at library/arxiv-1304.0323v3/. Rated supporting in the bean qou-jl8h library relevance triage (symmetric quiver Hecke algebras and R-matrices)."
+}

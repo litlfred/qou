@@ -13,8 +13,8 @@ $H_3(q)$ evaluated at the :refterm[aether parameter]{#aether-parameter} $q = q_0
 The **basis** of $H_3(q)$ in normal form is
 $\{\ \mathbf{1},\ \sigma_0,\ \sigma_1,\ \sigma_0\sigma_1,\
 \sigma_1\sigma_0,\ \sigma_0\sigma_1\sigma_0\ \}$,
-which correspond to the particle content
-$\{\ \gamma,\ \sigma_0,\ \sigma_1,\ L_+,\ L_-,\ e^-\ \}$.
+which correspond to the channel content
+$\{\ \gamma,\ \sigma_0,\ \sigma_1,\ L_+,\ L_-,\ e^-\ \}$ ($L_\pm$ being the two :refterm[Coxeter steps]{#coxeter-step}).
 
 **Table K.1: Fundamental particle NF decomposition.**
 
@@ -46,12 +46,12 @@ own knot type.
    channel.  This leakage is the origin of the $\mathfrak{d}$--$\mathfrak{u}$
    mass splitting.
 
-3. **:refterm[Positron]{#positron-knot}** $e^+ = \sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$
+3. **:refterm[Positron]{#positron-knot}** $e^+$ is the mirror word $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$ with dual strand weights ([antiparticle](#def:antiparticle)), which closes to the negative Hopf link. Its normal form is the mirror of the electron's. It
    contains all six basis elements.  The net $\approx 0.451$ is
    the mirror-trefoil's Jones polynomial at $q_0$.
 
-4. **Gluon** $L_{\pm}$ is already a basis element of $H_3(q)$.
-   The Borromean braid $B_3 = (\sigma_0\sigma_1^{-1})^3$ contains
+4. **:refterm[Coxeter step]{#coxeter-step}** $L_{\pm}$ is already a basis element of $H_3(q)$, carrying clockwise and counter-clockwise intra-baryon colour circulation ($\chi_{(2,1)}(L_\pm) = -1 < 0$, unconfined alone; the :refterm[gluon octet]{#gluon-octet} resides at $n = 4$ in the $(3,1)$ block of $H_4(q)$).
+   The Borromean braid $B_3 = (\sigma_0\sigma_1^{-1})^3$, cubed from the :refterm[Borromean step]{#borromean-step} $V_0 = \sigma_0\sigma_1^{-1}$, contains
    both $L_+$ and $L_-$ in its NF.  This is the
    Hopf link $\mathcal{L}_H$ from [Definition](#def:borromean-baryon):
    $B = \mathcal{B}_3 \oplus \mathcal{L}_H$.
@@ -66,4 +66,4 @@ own knot type.
    $\sigma_0\sigma_1\sigma_0$: that assignment triples
    $|\Delta \times E_0|$ to $-2.51$ MeV, whereas the
    single-crossing assignment gives $\Delta \times E_0 = -0.782$ MeV,
-   in agreement with CODATA.
+   in agreement with CODATA \cite{codata2022}.

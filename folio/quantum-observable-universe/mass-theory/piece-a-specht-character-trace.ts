@@ -14,11 +14,16 @@ export default lemma({
   title:
     "Trace of the central element $C_2 = \\sum_i L_i^2$ on $S^\\mu$ and on the regular representation",
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.BraidKnot.PieceA.trace_centralC2_specht_module",
+    ref: "qou:QOU.BraidKnot.PieceA.trace_centralC2_specht_module",
     validation: "not_checked",
   },
   uses: ["prop:jucys-murphy-central-elements-qou"],
-  cites: ["macdonald1995", "jucys1974", "murphy1992"],
+  cites: ["macdonald1995", "jucys1974", "murphy1992", "sagan2001", "serre1977"],
+  provedIn: {
+    cite: "jucys1974",
+    locator:
+      "symmetric polynomials in Jucys–Murphy elements act on S^μ by content symmetric functions (giving Tr_{S^μ}(Σ L_i²) = dim S^μ · Σ_{□∈μ} c(□)²); regular-representation trace via Artin–Wedderburn in sagan2001, Ch. 1–2",
+  },
   tags: [
     "piece-a",
     "jucys-murphy",
@@ -29,6 +34,11 @@ export default lemma({
     "cell-content",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-09",
+      body: "The Jucys–Murphy content spectrum on Specht modules $S^\\mu$ and the Artin–Wedderburn regular-representation trace decomposition are cited (`provedIn`) to Jucys (1974) and Sagan Ch. 1–2; `PieceASpechtCharacter.lean` formalises the linear-algebraic trace aggregation from those representation-theoretic inputs.",
+    },
     {
       kind: "note",
       date: "2026-08-24",

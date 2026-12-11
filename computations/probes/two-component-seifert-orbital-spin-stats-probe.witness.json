@@ -1,0 +1,357 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-11-28T21:14:38.919351+00:00",
+  "commitSha": "258230e77baeb1b98f1043cad51d121a6577c8de",
+  "assertions": [
+    {
+      "name": "two_component_cycle_seifert_betti_and_n2_sum_n1_to_12",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "source": "TwoComponentSeifertOrbitalAndSpinStats.lean §1-§2: r=2 cycles, g=ell, b_1=2ell+1, sum=n^2, Delta ell=+-1"
+    },
+    {
+      "name": "chebyshev_transfer_matrix_hecke_eigenvalues_and_binet_90dps",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "source": "(q-q^-1)^2+4=(q+q^-1)^2 err=0.0, Hecke mat err=0.0, Binet err=2.71109e-96"
+    },
+    {
+      "name": "reshetikhin_turaev_2pi_ribbon_sign_matches_matter_strand_parity",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "source": "TwoComponentSeifertOrbitalAndSpinStats.lean §3: sgn(theta_{V_j}(q_0)) == (-1)^{m_matter} across 10 states"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 0,
+  "computation": "two-component-seifert-orbital-spin-stats-probe",
+  "scriptFile": "two_component_seifert_orbital_spin_stats_probe.py",
+  "scriptHash": "ed08cb17577c",
+  "scriptCommitSha": "258230e77baeb1b98f1043cad51d121a6577c8de",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "19a366969fc47ce0"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/two_component_seifert_orbital_spin_stats_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/two_component_seifert_orbital_spin_stats_probe.py"
+  },
+  "description": "85-dps proton-pinned verification of two-component Hopf-electron cycle invariance ({1} + (0,2,...,n+1)), Seifert genus g = ell and connected first Betti rank b_1 = 2*ell + 1 summing to n^2 orbitals (2n^2 Kramers capacity), Delta ell = +-1 skein selection rules, exact rational-in-q Chebyshev transfer-matrix eigenvalues (q_0 and -q_0^-1), and Reshetikhin-Turaev 2*pi-ribbon twist sign (-1)^{m_matter}.",
+  "parameters": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "q0_anchor": "proton"
+  },
+  "data": {
+    "proton_pinned_chebyshev_transfer": {
+      "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "h_skein_q0_minus_inv_85dps": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "dominant_eigenvalue_eq_q0_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "subdominant_eigenvalue_eq_neg_inv_q0_85dps": "-0.9009182839557414921608228824810939360147416266105541806911181857228230646562331187704",
+      "shell_amplitude_V_hat_1_85dps": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "shell_amplitude_V_hat_2_85dps": "1.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+      "shell_amplitude_V_hat_3_85dps": "0.427257830606312198494525035684579630087350216180261097159151453894701046297461164337",
+      "max_recurrence_err": "0.0",
+      "max_binet_rel_err": "2.71109489274e-96"
+    },
+    "two_component_shell_table_n1_to_6": [
+      {
+        "n": 1,
+        "strands_s": 3,
+        "base_writhe_c": 3,
+        "closure_components_r": 2,
+        "anchor_cycle": [
+          1
+        ],
+        "orbital_cycle": [
+          0,
+          2
+        ],
+        "perm_sign": -1,
+        "spatial_orbitals_sum_b1": 1,
+        "kramers_capacity_2n2": 2
+      },
+      {
+        "n": 2,
+        "strands_s": 4,
+        "base_writhe_c": 4,
+        "closure_components_r": 2,
+        "anchor_cycle": [
+          1
+        ],
+        "orbital_cycle": [
+          0,
+          2,
+          3
+        ],
+        "perm_sign": 1,
+        "spatial_orbitals_sum_b1": 4,
+        "kramers_capacity_2n2": 8
+      },
+      {
+        "n": 3,
+        "strands_s": 5,
+        "base_writhe_c": 5,
+        "closure_components_r": 2,
+        "anchor_cycle": [
+          1
+        ],
+        "orbital_cycle": [
+          0,
+          2,
+          3,
+          4
+        ],
+        "perm_sign": -1,
+        "spatial_orbitals_sum_b1": 9,
+        "kramers_capacity_2n2": 18
+      },
+      {
+        "n": 4,
+        "strands_s": 6,
+        "base_writhe_c": 6,
+        "closure_components_r": 2,
+        "anchor_cycle": [
+          1
+        ],
+        "orbital_cycle": [
+          0,
+          2,
+          3,
+          4,
+          5
+        ],
+        "perm_sign": 1,
+        "spatial_orbitals_sum_b1": 16,
+        "kramers_capacity_2n2": 32
+      },
+      {
+        "n": 5,
+        "strands_s": 7,
+        "base_writhe_c": 7,
+        "closure_components_r": 2,
+        "anchor_cycle": [
+          1
+        ],
+        "orbital_cycle": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "perm_sign": -1,
+        "spatial_orbitals_sum_b1": 25,
+        "kramers_capacity_2n2": 50
+      },
+      {
+        "n": 6,
+        "strands_s": 8,
+        "base_writhe_c": 8,
+        "closure_components_r": 2,
+        "anchor_cycle": [
+          1
+        ],
+        "orbital_cycle": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "perm_sign": 1,
+        "spatial_orbitals_sum_b1": 36,
+        "kramers_capacity_2n2": 72
+      }
+    ],
+    "reshetikhin_turaev_spin_statistics_catalog": [
+      {
+        "state": "photon_V1",
+        "m_matter": 0,
+        "boson_count": 1,
+        "two_j_channels": [
+          2
+        ],
+        "expected_2pi_sign": 1,
+        "sample_theta_Vj_q0_85dps": {
+          "2j=2": "1.232052454166763931269804513535636184849681422916999801483286926167284029530793048334"
+        }
+      },
+      {
+        "state": "electron_e1_B3",
+        "m_matter": 3,
+        "boson_count": 0,
+        "two_j_channels": [
+          1,
+          3
+        ],
+        "expected_2pi_sign": -1,
+        "sample_theta_Vj_q0_85dps": {
+          "2j=1": "-1.081398964315461359379989136368924084019680612800592561752440519375788955272464974515",
+          "2j=3": "-1.478869140126934622139445862209233749699542242437829484867106685208716123592723029168"
+        }
+      },
+      {
+        "state": "electron_e2_B4",
+        "m_matter": 3,
+        "boson_count": 1,
+        "two_j_channels": [
+          1,
+          3,
+          5
+        ],
+        "expected_2pi_sign": -1,
+        "sample_theta_Vj_q0_85dps": {
+          "2j=1": "-1.081398964315461359379989136368924084019680612800592561752440519375788955272464974515",
+          "2j=3": "-1.478869140126934622139445862209233749699542242437829484867106685208716123592723029168",
+          "2j=5": "-2.491740102615148982744597868464710710697752789873895214563954654833830100619380771618"
+        }
+      },
+      {
+        "state": "electron_e3_B5",
+        "m_matter": 3,
+        "boson_count": 2,
+        "two_j_channels": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "expected_2pi_sign": -1,
+        "sample_theta_Vj_q0_85dps": {
+          "2j=1": "-1.081398964315461359379989136368924084019680612800592561752440519375788955272464974515",
+          "2j=3": "-1.478869140126934622139445862209233749699542242437829484867106685208716123592723029168",
+          "2j=5": "-2.491740102615148982744597868464710710697752789873895214563954654833830100619380771618"
+        }
+      },
+      {
+        "state": "meson_qqbar",
+        "m_matter": 6,
+        "boson_count": 0,
+        "two_j_channels": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "expected_2pi_sign": 1,
+        "sample_theta_Vj_q0_85dps": {
+          "2j=0": "1.0",
+          "2j=2": "1.232052454166763931269804513535636184849681422916999801483286926167284029530793048334",
+          "2j=4": "1.870198026749108017999330883898209914098494807643958095132478281099248926721700509632"
+        }
+      },
+      {
+        "state": "nucleon_borromean_3quark",
+        "m_matter": 3,
+        "boson_count": 0,
+        "two_j_channels": [
+          1,
+          3
+        ],
+        "expected_2pi_sign": -1,
+        "sample_theta_Vj_q0_85dps": {
+          "2j=1": "-1.081398964315461359379989136368924084019680612800592561752440519375788955272464974515",
+          "2j=3": "-1.478869140126934622139445862209233749699542242437829484867106685208716123592723029168"
+        }
+      },
+      {
+        "state": "nucleon_borromean_9strand",
+        "m_matter": 9,
+        "boson_count": 0,
+        "two_j_channels": [
+          1,
+          3,
+          5,
+          7,
+          9
+        ],
+        "expected_2pi_sign": -1,
+        "sample_theta_Vj_q0_85dps": {
+          "2j=1": "-1.081398964315461359379989136368924084019680612800592561752440519375788955272464974515",
+          "2j=3": "-1.478869140126934622139445862209233749699542242437829484867106685208716123592723029168",
+          "2j=5": "-2.491740102615148982744597868464710710697752789873895214563954654833830100619380771618"
+        }
+      },
+      {
+        "state": "deuteron_2H_6quark",
+        "m_matter": 6,
+        "boson_count": 0,
+        "two_j_channels": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "expected_2pi_sign": 1,
+        "sample_theta_Vj_q0_85dps": {
+          "2j=0": "1.0",
+          "2j=2": "1.232052454166763931269804513535636184849681422916999801483286926167284029530793048334",
+          "2j=4": "1.870198026749108017999330883898209914098494807643958095132478281099248926721700509632"
+        }
+      },
+      {
+        "state": "helion_3He_9quark",
+        "m_matter": 9,
+        "boson_count": 0,
+        "two_j_channels": [
+          1,
+          3,
+          5,
+          7,
+          9
+        ],
+        "expected_2pi_sign": -1,
+        "sample_theta_Vj_q0_85dps": {
+          "2j=1": "-1.081398964315461359379989136368924084019680612800592561752440519375788955272464974515",
+          "2j=3": "-1.478869140126934622139445862209233749699542242437829484867106685208716123592723029168",
+          "2j=5": "-2.491740102615148982744597868464710710697752789873895214563954654833830100619380771618"
+        }
+      },
+      {
+        "state": "alpha_4He_12quark",
+        "m_matter": 12,
+        "boson_count": 0,
+        "two_j_channels": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12
+        ],
+        "expected_2pi_sign": 1,
+        "sample_theta_Vj_q0_85dps": {
+          "2j=0": "1.0",
+          "2j=2": "1.232052454166763931269804513535636184849681422916999801483286926167284029530793048334",
+          "2j=4": "1.870198026749108017999330883898209914098494807643958095132478281099248926721700509632"
+        }
+      }
+    ]
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

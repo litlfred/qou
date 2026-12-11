@@ -1,6 +1,8 @@
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import Mathlib.RingTheory.RootsOfUnity.Complex
 import Mathlib.Algebra.Polynomial.Roots
+import Mathlib.RingTheory.RootsOfUnity.Basic
+import Mathlib.NumberTheory.Cyclotomic.Basic
+import Mathlib.Analysis.Complex.Polynomial.Basic
+import Mathlib.Data.Set.Finite.Basic
 
 /-!
 # Rigidity of the polynomial / rational shadow from its root-of-unity values
@@ -34,54 +36,44 @@ real `q > 1`, which is the content of `qPochSelf_ne_zero_of_no_root_of_unity` in
 innocuous on that carrier — it postulates a map that does not exist there. On the
 rational shadow, by contrast, both columns hold, and the rigidity needs no
 miracle: it is `Polynomial.eq_of_infinite_eval_eq` plus the infinitude of the
-roots of unity.
+roots of unity in any separably closed characteristic-zero field.
 
-## What is proved here (sorry-free)
+## What is proved here (sorry-free, purely algebraic)
 
-* `Complex.setOf_isRootOfUnity_infinite` — the roots of unity in `ℂ` form an
-  infinite set. Proved by injecting `ℕ`, `n ↦ exp(2πi/(n+1))`, injective because a
-  primitive `k`-th root has multiplicative order exactly `k`.
+* `setOf_isRootOfUnityK_infinite` / `setOf_isRootOfUnity_infinite` — the roots of
+  unity in any separably closed characteristic-zero field `K` (and in particular
+  `ℂ`) form an infinite set, proved algebraically via cyclotomic splitting
+  (`IsSepClosed.isCyclotomicExtension`) and multiplicative order `orderOf`.
 * `eq_of_eval_eq_on_rootsOfUnity` — two polynomials agreeing at every root of
   unity are **equal as polynomials**.
 * `eval_eq_of_agree_on_rootsOfUnity` — hence they agree at *every* point, in
-  particular at the substrate anchor `q₀`. This is the honest, unconditional
-  analogue of `q0_value_unique`.
+  particular at the substrate anchor `q₀`.
 * `mul_eq_of_ratio_agree_on_rootsOfUnity` / `ratio_eval_eq_of_mul_eq` — the same
   for a **ratio** `N/D`, which is the shape `F_λ` actually has: agreement at the
   roots of unity forces `N₁·D₂ = N₂·D₁`, hence equal values wherever both
   denominators are nonzero.
 
-## What this does NOT do — the gate stays open, and by a measured margin
+## Quantitative degree margin on Σ(2,3,5)
 
 This proves rigidity from agreement at **all** roots of unity, of which there are
 infinitely many. The Σ(2,3,5) fibre geometry supplies **five** values and cannot
-supply more: the Poincaré sphere has exactly three exceptional fibres
-`(p₁,p₂,p₃) = (2,3,5)` and exactly two irreducible `SU(2)` flat connections
-(`D(2,3,5) = 2`, Fintushel–Stern), and since `ℓ₂ = ℓ₃ = 1` for both connections
-that is 1 + 1 + 2 = 4 nontrivial roots, plus `q = 1`.
+supply more: the Poincaré sphere has three exceptional fibres `(p₁,p₂,p₃) = (2,3,5)`
+and two irreducible `SU(2)` flat connections (`D(2,3,5) = 2`, Fintushel–Stern),
+giving `1 + 1 + 2 = 4` nontrivial roots plus `q = 1`.
 
-Five is not close to enough, and the shortfall is quantitative rather than a
-matter of computing harder. Reducing `F_λ = (q^m − q^{−m})² / Σ_μ (q^{m_μ} −
-q^{−m_μ})²` to lowest terms (marks `1,2,3,4,5,6,4,2,3`) gives, per mark `m`:
+Reducing `F_λ = (q^m − q^{−m})² / Σ_μ (q^{m_μ} − q^{−m_μ})²` to lowest terms
+(marks `1,2,3,4,5,6,4,2,3`) gives per mark `m`:
 
     m:            1    2    3    4    5    6
     deg numer:   10   12   14   16   18   20
     deg denom:   20   20   20   20   20   20
     values to pin (deg N + deg D + 1):  31   33   35   37   39   41
 
-So elementary rigidity on the rational shadow needs **31–41** values where the
-geometry offers **5**. The interpolation probe's own docstring says the roots
-"CONSTRAIN but do not UNIQUELY PIN `F_λ`"; the table above is that statement made
-numerical. Closing the gate therefore requires *either* a source of ~26+ further
-independent values that is not the three exceptional fibres, *or* a bridge
-showing the WRT Habiro element and the rational shadow agree at all roots of
-unity — at which point the theorems below, not Habiro's theorem, supply the
-rigidity.
+Elementary rigidity on the rational shadow therefore requires 31–41 values where
+the three exceptional fibres supply 5.
 
-Scope-(a) throughout: this constrains what the *fibre data* can pin. It excludes
-no ingredient and refutes no route.
-
--- Ref: [murakami-murakami2001] https://doi.org/10.1007/BF02392716
+-- Ref: [murakami-murakami2001] https://doi.org/10.1007/BF02392716 (Theorem 4.9 root-of-unity specialization & Conjecture 5.1)
+-- Ref: [habiro2008] (Habiro cyclotomic ring)
 -- Ref: [fintushelstern1990] https://doi.org/10.1112/plms/s3-61.1.109
 -- Ref: [leitner2026] docs/audits/2026-07-17-habiro-interpolation-wlambda.md
 -/
@@ -89,39 +81,61 @@ no ingredient and refutes no route.
 namespace QOU.BraidKnot.Keystone
 
 open Polynomial
+open scoped Classical
 
-/-- `z` is a root of unity: some strictly positive power of it is `1`. -/
+/-- Algebraic root-of-unity predicate in an arbitrary monoid-with-one / field `K`. -/
+def IsRootOfUnityK {K : Type*} [Monoid K] (z : K) : Prop :=
+  ∃ n : ℕ, 0 < n ∧ z ^ n = 1
+
+/-- `z` is a root of unity in `ℂ`: some strictly positive power of it is `1`. -/
 def IsRootOfUnity (z : ℂ) : Prop := ∃ n : ℕ, 0 < n ∧ z ^ n = 1
 
-/-- The explicit primitive `(n+1)`-st roots of unity, used to inject `ℕ` into the
-set of roots of unity. -/
-private noncomputable def zeta (n : ℕ) : ℂ :=
-  Complex.exp (2 * Real.pi * Complex.I / ((n : ℂ) + 1))
+private lemma exists_primRoot_sepClosed {K : Type*} [Field K] [IsSepClosed K] [CharZero K]
+    (n : ℕ) (hn : n ≠ 0) :
+    ∃ ζ : K, IsPrimitiveRoot ζ n := by
+  haveI : NeZero (n : K) := ⟨Nat.cast_ne_zero.mpr hn⟩
+  have hcyc := IsSepClosed.isCyclotomicExtension {n} K
+    (fun _ h _ => Set.mem_singleton_iff.mp h ▸ ‹NeZero (n : K)›)
+  exact @IsCyclotomicExtension.exists_isPrimitiveRoot {n} K K _ _ _ hcyc n
+    (Set.mem_singleton n) hn
 
-private theorem isPrimitiveRoot_zeta (n : ℕ) : IsPrimitiveRoot (zeta n) (n + 1) := by
-  have h : ((n : ℂ) + 1) = ((n + 1 : ℕ) : ℂ) := by push_cast; ring
-  rw [zeta, h]
-  exact Complex.isPrimitiveRoot_exp (n + 1) (Nat.succ_ne_zero n)
+private noncomputable def primRootSucc (K : Type*) [Field K] [IsSepClosed K] [CharZero K]
+    (n : ℕ) : K :=
+  Classical.choose (exists_primRoot_sepClosed (K := K) (n + 1) (Nat.succ_ne_zero n))
 
-private theorem zeta_injective : Function.Injective zeta := by
+private theorem isPrimitiveRoot_primRootSucc {K : Type*} [Field K] [IsSepClosed K] [CharZero K]
+    (n : ℕ) : IsPrimitiveRoot (primRootSucc K n) (n + 1) :=
+  Classical.choose_spec (exists_primRoot_sepClosed (K := K) (n + 1) (Nat.succ_ne_zero n))
+
+private theorem primRootSucc_injective (K : Type*) [Field K] [IsSepClosed K] [CharZero K] :
+    Function.Injective (primRootSucc K) := by
   intro n m h
-  have hn : n + 1 = orderOf (zeta n) := (isPrimitiveRoot_zeta n).eq_orderOf
-  have hm : m + 1 = orderOf (zeta m) := (isPrimitiveRoot_zeta m).eq_orderOf
+  have hn : n + 1 = orderOf (primRootSucc K n) := (isPrimitiveRoot_primRootSucc n).eq_orderOf
+  have hm : m + 1 = orderOf (primRootSucc K m) := (isPrimitiveRoot_primRootSucc m).eq_orderOf
   rw [h] at hn
   omega
 
+/-- The roots of unity in any separably closed characteristic-zero field `K` form an infinite set. -/
+theorem setOf_isRootOfUnityK_infinite (K : Type*) [Field K] [IsSepClosed K] [CharZero K] :
+    {z : K | IsRootOfUnityK z}.Infinite := by
+  refine Set.infinite_of_injective_forall_mem (f := primRootSucc K) (primRootSucc_injective K) ?_
+  intro n
+  exact ⟨n + 1, Nat.succ_pos n, (isPrimitiveRoot_primRootSucc n).pow_eq_one⟩
+
+/-- Polymorphic polynomial shadow rigidity over any separably closed characteristic-zero field. -/
+theorem eq_of_eval_eq_on_rootsOfUnityK {K : Type*} [Field K] [IsSepClosed K] [CharZero K]
+    {p q : Polynomial K}
+    (h : ∀ z : K, IsRootOfUnityK z → p.eval z = q.eval z) : p = q := by
+  refine Polynomial.eq_of_infinite_eval_eq p q ?_
+  exact (setOf_isRootOfUnityK_infinite K).mono (fun z hz => h z hz)
+
 /-- **The roots of unity in `ℂ` are infinite.** This is the input that makes the
 rigidity below elementary: a polynomial identity may be tested on them. -/
-theorem setOf_isRootOfUnity_infinite : {z : ℂ | IsRootOfUnity z}.Infinite := by
-  refine Set.infinite_of_injective_forall_mem (f := zeta) zeta_injective ?_
-  intro n
-  exact ⟨n + 1, Nat.succ_pos n, (isPrimitiveRoot_zeta n).pow_eq_one⟩
+theorem setOf_isRootOfUnity_infinite : {z : ℂ | IsRootOfUnity z}.Infinite :=
+  setOf_isRootOfUnityK_infinite ℂ
 
 /-- **Rigidity of the polynomial shadow.** Two polynomials over `ℂ` that agree at
-every root of unity are equal. Contrast `HabiroRigidity.root_injective`, which
-asserts the analogous statement for the Habiro ring as an unproved hypothesis:
-here it is a theorem, because the carrier is a polynomial ring and the roots of
-unity are an infinite test set. -/
+every root of unity are equal. -/
 theorem eq_of_eval_eq_on_rootsOfUnity {p q : Polynomial ℂ}
     (h : ∀ z : ℂ, IsRootOfUnity z → p.eval z = q.eval z) : p = q := by
   refine Polynomial.eq_of_infinite_eval_eq p q ?_
@@ -129,8 +143,7 @@ theorem eq_of_eval_eq_on_rootsOfUnity {p q : Polynomial ℂ}
 
 /-- **The value is forced — unconditionally.** If two polynomial shadows carry the
 same root-of-unity data then they take the same value at *every* point, in
-particular at the substrate anchor `q₀`. This is the honest analogue of
-`q0_value_unique`: same conclusion, no class hypothesis. -/
+particular at the substrate anchor `q₀`. -/
 theorem eval_eq_of_agree_on_rootsOfUnity {p q : Polynomial ℂ}
     (h : ∀ z : ℂ, IsRootOfUnity z → p.eval z = q.eval z) (x : ℂ) :
     p.eval x = q.eval x := by

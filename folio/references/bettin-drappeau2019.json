@@ -1,6 +1,15 @@
 {
   "$schema": "folio-reference/v1",
   "id": "bettin-drappeau2019",
+  "library": {
+    "docId": "arxiv-1905.02045v3",
+    "dir": "library/arxiv-1905.02045v3",
+    "pdf": "library/arxiv-1905.02045v3/1905.02045v3.pdf",
+    "stage": "candidates",
+    "pages": 39,
+    "sections": 14,
+    "arxiv": "1905.02045v3"
+  },
   "type": "article-journal",
   "title": "Modularity and value distribution of quantum invariants of hyperbolic knots",
   "author": [

@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/tbl-knot-particle-dictionary-table4-data",
@@ -13,7 +12,7 @@
   ],
   "label": "tbl:knot-particle-dictionary-table4-data",
   "kind": "table",
-  "title": "Data table 4 from rem:knot-particle-dictionary",
+  "title": "Knot–particle dictionary: quark crossing elements in $\\mathcal{B}_3$ and lepton-descent partners",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-knot-particle-dictionary"
   ],

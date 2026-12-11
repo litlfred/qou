@@ -1,0 +1,48 @@
+import { proposition } from "../../schema/builders";
+
+export default proposition({
+  label: "prop:weak-kms-passivity-and-neutron-lifetime",
+  lean: {
+    ref: "qou:QOU.PredictedSpectra.weak_kms_passivity_and_neutron_lifetime",
+    validation: "leanok",
+  },
+  title:
+    "Reflection-depleted axial coupling, unitary Cayley Cabibbo weight, KMS ground-state passivity, and conditional neutron lifetime",
+  uses: [
+    "def:aether-parameter",
+    "def:Q-value-transition",
+    "def:beta-decay-skein",
+    "def:hadron-half-life",
+  ],
+  cites: [
+    "pusz-woronowicz1978",
+    "behrens-buhring1982",
+    "feshbach1958",
+  ],
+  computation: {
+    engine: "python",
+    script:
+      "computations/probes/weak_kms_passivity_couplings_and_tau_n_probe.py",
+    witness:
+      "computations/probes/weak-kms-passivity-couplings-and-tau-n-probe.witness.json",
+    status: "verified",
+    requires: ["mpmath"],
+  },
+  proofs: ["prf:weak-kms-passivity-and-neutron-lifetime"],
+  tags: [
+    "beta-decay",
+    "axial-coupling",
+    "cabibbo-angle",
+    "kms-passivity",
+    "proton-stability",
+    "neutron-lifetime",
+  ],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-02",
+      body:
+        "Proved sorry-free over `[CommRing R]`, `[Field F]`, and `[IsStrictOrderedRing R]` (`0` `ℝ`, `0` custom axioms, `0` global instances) in `QOU/StandardModel/WeakDecayKMSPassivityAndCouplings.lean` (`qTwoUnit_sq_sub_one`, `axial_reflection_depletion_cleared`, `gAZero_eq_five_thirds_qThree_div_qTwo_sq`, `cabibbo_cayley_unitarity`, `isPassive_groundState`, `proton_groundState_exact_stability`, plus `§3b-cond` hypothesis classes `WeakAxialAndCabibboCayleyClass` and `NeutronLifetimeWeakBridgeClass` with constructive `ℚ` consistency witnesses). Certified 85-dps proton-pinned evaluation in `computations/probes/weak-kms-passivity-couplings-and-tau-n-probe.witness.json`.",
+    },
+  ],
+});

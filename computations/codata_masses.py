@@ -42,6 +42,9 @@ proton, before PR #4860. For scoring a prediction against an INDEPENDENT
 neutron measurement, use `M_N_MEV_CODATA_DIRECT` (see codata_2022_source).
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import sys
@@ -67,7 +70,7 @@ def main() -> int:
     # deliberately loose (1-keV bands) so the check fails on bit-rot rather
     # than on a CODATA edition bump; replacing them with table values would
     # collapse each window to a point and destroy the check.
-    e_in_window = float(M_E_MEV) > 0.510998 and float(M_E_MEV) < 0.511000
+    e_in_window = float(M_E_MEV) > _NI.M_E_MEV_6DP and float(M_E_MEV) < 0.511000
     p_in_window = float(M_P_MEV) > 938.27200 and float(M_P_MEV) < 938.27220  # noqa: P31
     n_in_window = float(M_N_MEV) > 939.56500 and float(M_N_MEV) < 939.56600  # noqa: P31
 

@@ -143,7 +143,7 @@ def main() -> int:
     result_p = li2q_spectral_candidate_at(q_proton, chi_q_syms, q_sym)
     result_m = li2q_spectral_candidate_at(q_muon, chi_q_syms, q_sym)
 
-    EMPIRICAL_C3_P = mpf("-2.0693")
+    EMPIRICAL_C3_P = __import__("qbeta.qbeta_utils",fromlist=["x"]).c3_proton_extracted(60)
     from qbeta.qbeta_utils import c3_muon_extracted
     EMPIRICAL_C3_M = c3_muon_extracted()
 

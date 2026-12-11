@@ -1,24 +1,30 @@
-**Input:** $R$ a commutative ring with unity, $A$ an $R$-algebra
-which is free as an $R$-module and without quasi-zeros, $(B, <)$ an
-[admissible system](#def:admissible-system) on $A$, a subset
-$I \subseteq A$, and $f \in A$.
+**Input:** $R$ a commutative ring with unity, $A$ an $R$-algebra which is free
+as an $R$-module and without quasi-zeros, $(\mathcal{B},<)$ an
+[admissible system](#def:admissible-system) on $A$, a subset $I \subseteq A$,
+and $f \in A$.
 
-**Output:** $\tilde{f} \in I$ and $r \in O(I)$ (the *remainder* of
-$f$ on **division** by $I$) so that $f = r + \tilde{f}$.
+**Output:** $\tilde{f} \in I$ and $r \in O(I)$ the *remainder of $f$ on
+division by $I$* so that $f = r + \tilde{f}$.
 
-1. Set $i := 0$, $f_0 := f$.
-2. **While** $f_i \neq 0$:
-   - Set $i := i + 1$.
-   - **If** there is no $h \in I$ with $\mathrm{LT}(h) \mid f$:
-     set $r_i := \mathrm{LT}(f)$ and $f_i := f_{i-1} - r_i$.
-   - **Else**: choose $h_i \in I$ with
-     $0 \neq \mathrm{LT}(h_i) \mid f_{i-1}$; choose
-     $\lambda_i \in R^*$, $u_i, v_i \in B$ so that
-     $\lambda_i \mathrm{LT}(u_i \cdot h_i \cdot v_i) = \mathrm{LT}(f_{i-1})$;
-     set $f_i := f_{i-1} - \lambda_i u_i \cdot h_i \cdot v_i$ and
-     $r_i := 0$.
-3. Return $r := \sum_i r_i$ and
-   $\tilde{f} := \sum_i \lambda_i u_i \cdot h_i \cdot v_i = f - r$.
+1. $i := 0$
+2. $f_0 := f$.
+3. **while** $f_i \ne 0$:
+   1. $i := i + 1$
+   2. **if** there is no $h \in I$ such that $\LT(h) \mid f_{i-1}$:
+      - $r_i := \LT(f_{i-1})$
+      - $f_i := f_{i-1} - r_i$
+   3. **else**:
+      - Choose some $h_i \in I$ such that $0 \ne \LT(h_i) \mid f_{i-1}$
+      - Choose some $\lambda_i \in R^{\ast}$, $u_i, v_i \in \mathcal{B}$ so
+        that $\lambda_i \LT(u_i \cdot h_i \cdot v_i) = \LT(f_{i-1})$
+      - $f_i := f_{i-1} - \lambda_i u_i \cdot h_i \cdot v_i$
+      - $r_i := 0$
+4. $r := \sum_i r_i$
+5. $\tilde{f} := \sum_i \lambda_i u_i \cdot h_i \cdot v_i = f - r$
 
-Because we do not specify how to choose $h_i$ (nor $u_i, v_i$),
-the output is not in general unique.
+We note that, because we do not specify how to choose the $h_i$ (nor the $u_i$
+and $v_i$) we do not in general have a unique output.
+
+*Editorial note.* In the test of the **if** and in the assignment to $r_i$ the
+source writes $\LT(h) \mid f$ and $r_i := \LT(f)$. Inside the loop the element
+being divided is $f_{i-1}$, as in the **else** branch, so $f_{i-1}$ is written.

@@ -1,9 +1,6 @@
 import Mathlib.Algebra.Polynomial.Eval.Defs
 import Mathlib.Algebra.Polynomial.Laurent
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Data.ZMod.Basic
-import Mathlib.Topology.Algebra.Polynomial
-import Mathlib.Topology.Order.Basic
 import MathlibExt.CategoricalPolyJets
 import QOU.Observations.Basic
 import QOU.Observations.StandardPart
@@ -137,75 +134,7 @@ noncomputable def SurrealEpsilonQOU.standardPartTuple {K : Type u} [SurrealField
    standardPart SQ.volNorm,
    standardPart SQ.vacEnergy)
 
-/-- Surreal exponential via standard-part projection (`ofReal (Real.exp (st x))`). -/
-noncomputable def surrealExp {K : Type u} [SurrealField K] (x : K) : K :=
-  SurrealField.ofReal (Real.exp (standardPart x))
-
-/-- Surreal logarithm via standard-part projection (`ofReal (Real.log (st x))`). -/
-noncomputable def surrealLog {K : Type u} [SurrealField K] (x : K) : K :=
-  SurrealField.ofReal (Real.log (standardPart x))
-
-/-- Punctured-neighbourhood real-analytic limit at `x : ℝ`. -/
-noncomputable def classicalLimit (f : ℝ → ℝ) (x : ℝ) : ℝ :=
-  if h : ∃ L, Filter.Tendsto f (nhdsWithin x {x}ᶜ) (nhds L)
-    then Classical.choose h else 0
-
-theorem classicalLimit_of_tendsto {f : ℝ → ℝ} {x L : ℝ}
-    (h : Filter.Tendsto f (nhdsWithin x {x}ᶜ) (nhds L)) :
-    classicalLimit f x = L := by
-  unfold classicalLimit
-  have h_exists : ∃ L, Filter.Tendsto f (nhdsWithin x {x}ᶜ) (nhds L) := ⟨L, h⟩
-  rw [dif_pos h_exists]
-  exact tendsto_nhds_unique (Classical.choose_spec h_exists) h
-
-theorem classicalLimit_const (c x : ℝ) :
-    classicalLimit (fun _ => c) x = c :=
-  classicalLimit_of_tendsto (tendsto_const_nhds (α := ℝ))
-
-theorem classicalLimit_id (x : ℝ) :
-    classicalLimit (fun y => y) x = x :=
-  classicalLimit_of_tendsto <|
-    (continuous_id.tendsto x).mono_left nhdsWithin_le_nhds
-
-/-! ## §2 — Proved `ClassicalLimitIsStandardPart` & Open Opaque-Functional Classes -/
-
-/-- **Classical limit = standard-part of evaluation at `1 + ε` (`qou-g4x1` §A — genuinely proved).** -/
--- Ref: [robinson1966] §3.2
--- Ref: [berarducci-mantova2018] Theorem 2.1
-class ClassicalLimitIsStandardPart where
-  limit_eq_standardPart :
-    ∀ (f : ℝ → ℝ) (F : K → K),
-      Filter.Tendsto f (nhdsWithin 1 {1}ᶜ) (nhds (f 1)) →
-      SurrealField.IsInfinitesimal
-        (F (1 + epsilonSurreal K) - SurrealField.ofReal (f 1)) →
-      standardPart (F (1 + epsilonSurreal K)) = classicalLimit f 1
-
-instance ClassicalLimitIsStandardPart.instProvable :
-    ClassicalLimitIsStandardPart K := by
-  refine ⟨fun f F htends hinf => ?_⟩
-  have hfin_ofReal : SurrealField.IsFinite (SurrealField.ofReal (K := K) (f 1)) :=
-    ofReal_isFinite (f 1)
-  have hfin_diff : SurrealField.IsFinite
-      (F (1 + epsilonSurreal K) - SurrealField.ofReal (f 1)) :=
-    hinf.isFinite
-  have hfin_F : SurrealField.IsFinite (F (1 + epsilonSurreal K)) := by
-    have hsum := hfin_ofReal.add hfin_diff
-    have heq : SurrealField.ofReal (K := K) (f 1)
-                + (F (1 + epsilonSurreal K) - SurrealField.ofReal (f 1))
-                = F (1 + epsilonSurreal K) := by ring
-    rwa [heq] at hsum
-  have hsp : standardPart (F (1 + epsilonSurreal K)) = f 1 := by
-    have hspec := standardPart_spec hfin_F
-    exact (isFinite_decomposition hfin_F).unique hspec hinf
-  rw [hsp, classicalLimit_of_tendsto htends]
-
-theorem polySurrealEval_standardPart_eq_classicalLimit (p : ℝ[X]) :
-    standardPart (polySurrealEval (K := K) p (1 + epsilonSurreal K))
-      = classicalLimit (fun r => p.eval r) 1 :=
-  ClassicalLimitIsStandardPart.limit_eq_standardPart
-    (fun r => p.eval r) (polySurrealEval p)
-    ((p.continuous.tendsto 1).mono_left nhdsWithin_le_nhds)
-    (polySurrealEval_witness p (epsilonSurreal_isInfinitesimal K))
+/-! ## §2 — Open Opaque-Functional Classes -/
 
 /-- **Conjecture: Infinitesimal Frobenius deviation (`conj:infinitesimal-frobenius`).** -/
 class InfinitesimalFrobenius where
@@ -370,7 +299,7 @@ noncomputable def surrealCausalSpeed {K : Type u} [SurrealBase K] (q : K) : K :=
   (q - 1)⁻¹
 
 /-- Rational action scale `ℏ_q(q) = 1 - q⁻¹` in `K`. -/
-noncomputable def surrealHbarScale {K : Type u} [SurrealBase K] (q : K) : K :=
+noncomputable def hbarQ {K : Type u} [SurrealBase K] (q : K) : K :=
   1 - q⁻¹
 
 /-- Unconditional identity `c_q(1 + ε) = ω`. -/
@@ -391,17 +320,17 @@ endpoints `q = 1 + ε` and `q = ω`:
 theorem rational_bigBang_heatDeath_endpoints :
     surrealCausalSpeed (1 + epsilonSurreal K) = omegaSurreal K ∧
     (∀ n : ℕ, (n : K) < surrealCausalSpeed (1 + epsilonSurreal K)) ∧
-    standardPart (surrealHbarScale (1 + epsilonSurreal K)) = 0 ∧
+    standardPart (hbarQ (1 + epsilonSurreal K)) = 0 ∧
     SurrealField.IsInfinitesimal (surrealCausalSpeed (omegaSurreal K)) ∧
     standardPart (surrealCausalSpeed (omegaSurreal K)) = 0 ∧
-    standardPart (surrealHbarScale (omegaSurreal K)) = 1 := by
+    standardPart (hbarQ (omegaSurreal K)) = 1 := by
   have hc_bb : surrealCausalSpeed (1 + epsilonSurreal K) = omegaSurreal K :=
     c_q_eq_omega_at_one_plus_epsilon K
   have h1eps_pos : (0 : K) < 1 + epsilonSurreal K := by
     linarith [epsilonSurreal_pos K]
   have h1eps_gt1 : (1 : K) < 1 + epsilonSurreal K := by
     linarith [epsilonSurreal_pos K]
-  have hhbar_bb_inf : SurrealField.IsInfinitesimal (surrealHbarScale (1 + epsilonSurreal K)) := by
+  have hhbar_bb_inf : SurrealField.IsInfinitesimal (hbarQ (1 + epsilonSurreal K)) := by
     intro r hr
     have hpos : (0 : K) < 1 - (1 + epsilonSurreal K)⁻¹ := by
       have hinv_lt1 : (1 + epsilonSurreal K)⁻¹ < 1 := inv_lt_one_of_one_lt₀ h1eps_gt1
@@ -414,7 +343,7 @@ theorem rational_bigBang_heatDeath_endpoints :
           (1 - (1 + epsilonSurreal K)⁻¹) * (1 + epsilonSurreal K) := by
         nlinarith [epsilonSurreal_pos K]
       linarith
-    unfold surrealHbarScale
+    unfold hbarQ
     rw [abs_of_pos hpos]
     exact lt_of_le_of_lt (le_trans hle_eps (le_abs_self _)) (epsilonSurreal_isInfinitesimal K r hr)
   have hc_hd_inf : SurrealField.IsInfinitesimal (surrealCausalSpeed (omegaSurreal K)) := by
@@ -436,8 +365,8 @@ theorem rational_bigBang_heatDeath_endpoints :
     unfold surrealCausalSpeed
     rw [abs_of_pos hc_pos]
     exact lt_of_le_of_lt (le_trans hle_2eps (le_abs_self _)) (add_epsilonSurreal_isInfinitesimal K r hr)
-  have hhbar_hd_st : standardPart (surrealHbarScale (omegaSurreal K)) = 1 := by
-    have heq : surrealHbarScale (omegaSurreal K) = 1 - epsilonSurreal K := rfl
+  have hhbar_hd_st : standardPart (hbarQ (omegaSurreal K)) = 1 := by
+    have heq : hbarQ (omegaSurreal K) = 1 - epsilonSurreal K := rfl
     rw [heq]
     have hfin : SurrealField.IsFinite (1 - epsilonSurreal K) :=
       (SurrealField.one_isFinite (K := K)).sub (epsilonSurreal_isInfinitesimal K).isFinite
@@ -765,12 +694,12 @@ satisfies BOTH:
    `standardPart (ofReal vol41 + δ) = vol41`;
 2. **(Divergent `ω`-multiple — `C2`)** `∀ n : ℕ, (n : K) < ω * δ`, hence `¬ IsFinite (ω * δ)`. -/
 theorem kashaev_subleading_remainder_divergence
-    (vol41 : ℝ) {logOmega : K}
+    (piSym logThreeSym vol41 : ℝ) (hpi : 0 < piSym) {logOmega : K}
     (hlog_inf_large : ∀ n : ℕ, (n : K) < logOmega)
     (hlog_over_omega_small : SurrealField.IsInfinitesimal (logOmega / omegaSurreal K)) :
     let δ : K :=
-      (3 * SurrealField.ofReal Real.pi * logOmega -
-        SurrealField.ofReal Real.pi * SurrealField.ofReal (Real.log 3) / 2) / omegaSurreal K
+      (3 * SurrealField.ofReal piSym * logOmega -
+        SurrealField.ofReal piSym * SurrealField.ofReal logThreeSym / 2) / omegaSurreal K
     SurrealField.IsInfinitesimal δ ∧
     standardPart (SurrealField.ofReal (K := K) vol41 + δ) = vol41 ∧
     (∀ n : ℕ, (n : K) < omegaSurreal K * δ) ∧
@@ -778,20 +707,20 @@ theorem kashaev_subleading_remainder_divergence
   intro δ
   have hω_ne : omegaSurreal K ≠ 0 := omegaSurreal_ne_zero K
   have hδ_split :
-      δ = (logOmega / omegaSurreal K) * (3 * SurrealField.ofReal Real.pi) -
-        epsilonSurreal K * (SurrealField.ofReal Real.pi * SurrealField.ofReal (Real.log 3) / 2) := by
+      δ = (logOmega / omegaSurreal K) * (3 * SurrealField.ofReal piSym) -
+        epsilonSurreal K * (SurrealField.ofReal piSym * SurrealField.ofReal logThreeSym / 2) := by
     dsimp [δ, epsilonSurreal]
     field_simp [hω_ne]
-  have h3pi_fin : SurrealField.IsFinite (3 * SurrealField.ofReal (K := K) Real.pi) := by
+  have h3pi_fin : SurrealField.IsFinite (3 * SurrealField.ofReal (K := K) piSym) := by
     have h3 : SurrealField.IsFinite (3 : K) := by
       have : (3 : K) = SurrealField.ofReal 3 := (map_ofNat SurrealField.ofReal 3).symm
       rw [this]; exact ofReal_isFinite 3
-    exact h3.mul (ofReal_isFinite Real.pi)
-  have hc_const : SurrealField.ofReal (K := K) Real.pi * SurrealField.ofReal (Real.log 3) / 2 =
-      SurrealField.ofReal (Real.pi * Real.log 3 / 2) := by
+    exact h3.mul (ofReal_isFinite piSym)
+  have hc_const : SurrealField.ofReal (K := K) piSym * SurrealField.ofReal logThreeSym / 2 =
+      SurrealField.ofReal (piSym * logThreeSym / 2) := by
     rw [map_div₀, map_mul, map_ofNat]
   have hc_fin : SurrealField.IsFinite
-      (SurrealField.ofReal (K := K) Real.pi * SurrealField.ofReal (Real.log 3) / 2) := by
+      (SurrealField.ofReal (K := K) piSym * SurrealField.ofReal logThreeSym / 2) := by
     rw [hc_const]; exact ofReal_isFinite _
   have hδ_inf : SurrealField.IsInfinitesimal δ := by
     rw [hδ_split]
@@ -801,33 +730,33 @@ theorem kashaev_subleading_remainder_divergence
     rw [standardPart_add (ofReal_isFinite vol41) hδ_inf.isFinite,
       standardPart_ofReal, standardPart_of_infinitesimal hδ_inf, add_zero]
   have hωδ_eq : omegaSurreal K * δ =
-      3 * SurrealField.ofReal Real.pi * logOmega -
-        SurrealField.ofReal (Real.pi * Real.log 3 / 2) := by
+      3 * SurrealField.ofReal piSym * logOmega -
+        SurrealField.ofReal (piSym * logThreeSym / 2) := by
     dsimp [δ]
     rw [hc_const]
     field_simp [hω_ne]
   have hωδ_gt : ∀ n : ℕ, (n : K) < omegaSurreal K * δ := by
     intro n
     rw [hωδ_eq]
-    have h3pi_real_pos : (0 : ℝ) < 3 * Real.pi := by positivity
-    have h3pi_pos : (0 : K) < 3 * SurrealField.ofReal Real.pi := by
+    have h3pi_real_pos : (0 : ℝ) < 3 * piSym := by positivity
+    have h3pi_pos : (0 : K) < 3 * SurrealField.ofReal piSym := by
       have h0 := SurrealField.ofReal_strictMono (K := K) h3pi_real_pos
       rw [map_zero, map_mul, map_ofNat] at h0
       exact h0
     obtain ⟨N, hN⟩ :=
-      exists_nat_gt (((n : ℝ) + (Real.pi * Real.log 3 / 2) + 1) / (3 * Real.pi))
-    have hN_real : (n : ℝ) + (Real.pi * Real.log 3 / 2) + 1 < (3 * Real.pi) * (N : ℝ) := by
+      exists_nat_gt (((n : ℝ) + (piSym * logThreeSym / 2) + 1) / (3 * piSym))
+    have hN_real : (n : ℝ) + (piSym * logThreeSym / 2) + 1 < (3 * piSym) * (N : ℝ) := by
       have h1 := (div_lt_iff₀ h3pi_real_pos).mp hN
       linarith
     have hN_K :
-        (n : K) + SurrealField.ofReal (Real.pi * Real.log 3 / 2) + 1 <
-          (3 * SurrealField.ofReal Real.pi) * (N : K) := by
+        (n : K) + SurrealField.ofReal (piSym * logThreeSym / 2) + 1 <
+          (3 * SurrealField.ofReal piSym) * (N : K) := by
       have hmono := SurrealField.ofReal_strictMono (K := K) hN_real
       simpa [map_add, map_mul, map_ofNat, map_one, map_natCast] using hmono
     have hlog_gt : (N : K) < logOmega := hlog_inf_large N
     have hprod_gt :
-        (3 * SurrealField.ofReal Real.pi) * (N : K) <
-          (3 * SurrealField.ofReal Real.pi) * logOmega :=
+        (3 * SurrealField.ofReal piSym) * (N : K) <
+          (3 * SurrealField.ofReal piSym) * logOmega :=
       (mul_lt_mul_iff_of_pos_left h3pi_pos).mpr hlog_gt
     linarith
   have hnot_fin : ¬ SurrealField.IsFinite (omegaSurreal K * δ) := by
@@ -838,61 +767,60 @@ theorem kashaev_subleading_remainder_divergence
   exact ⟨hδ_inf, hst, hωδ_gt, hnot_fin⟩
 
 /-- **Upgraded `KashaevSurreal` (`appendix-surreals/kashaev-surreal.md`, `0` fake zero operators):**
-For caller-supplied knot carrier `KnotType`, surreal Kashaev log-modulus `kashaevLogModulus : KnotType → K`
-(representing `log|J_K(ζ_ω, ω)|` in the Berarducci–Mantova transseries lift — NOT the standard-part-only
-`surrealLog`, which collapses transfinite arguments!), and hyperbolic volume `vol : KnotType → ℝ`:
-1. `(2π · kashaevLogModulus k) / ω` is finite in `K` for every `k : KnotType`;
+For caller-supplied period symbol `piSym : ℝ` (standing for `π`), knot carrier `KnotType`,
+surreal Kashaev log-modulus `kashaevLogModulus : KnotType → K` (representing `log|J_K(ζ_ω, ω)|`
+in the Berarducci–Mantova transseries lift), and hyperbolic volume `vol : KnotType → ℝ`:
+1. `(2 · piSym · kashaevLogModulus k) / ω` is finite in `K` for every `k : KnotType`;
 2. its standard part equals `vol k`. -/
 -- Ref: [kashaev1997], [murakami-murakami2001]
-class KashaevSurreal (KnotType : Type) (kashaevLogModulus : KnotType → K) (vol : KnotType → ℝ) : Prop where
+class KashaevSurreal (piSym : ℝ) (KnotType : Type) (kashaevLogModulus : KnotType → K)
+    (vol : KnotType → ℝ) : Prop where
   scaled_log_isFinite :
     ∀ k : KnotType,
       SurrealField.IsFinite
-        (2 * SurrealField.ofReal Real.pi * kashaevLogModulus k / omegaSurreal K)
+        (2 * SurrealField.ofReal piSym * kashaevLogModulus k / omegaSurreal K)
   st_volume_eq_asymptotic :
     ∀ k : KnotType,
       standardPart
-        (2 * SurrealField.ofReal Real.pi * kashaevLogModulus k / omegaSurreal K) = vol k
+        (2 * SurrealField.ofReal piSym * kashaevLogModulus k / omegaSurreal K) = vol k
 
 /-- **Derived Consequence 1 (Infinite Growth of `log|J_K(ζ_ω, ω)|` on Hyperbolic Knots):**
-Whenever `0 < vol k`, `kashaevLogModulus k` is **strictly infinite** (`∀ n : ℕ, (n : K) < kashaevLogModulus k`,
-so `¬ IsFinite (kashaevLogModulus k)`): if `kashaevLogModulus k` were bounded above by a natural `n`,
-dividing by `ω` would make `2π · kashaevLogModulus k / ω` non-positive or infinitesimal, contradicting
-`vol k > 0`. -/
+Whenever `0 < piSym` and `0 < vol k`, `kashaevLogModulus k` is **strictly infinite**
+(`∀ n : ℕ, (n : K) < kashaevLogModulus k`, so `¬ IsFinite (kashaevLogModulus k)`). -/
 theorem KashaevSurreal.logModulus_gt_nat_of_vol_pos
-    {KnotType : Type} {kashaevLogModulus : KnotType → K} {vol : KnotType → ℝ}
-    [h : KashaevSurreal K KnotType kashaevLogModulus vol]
-    {k : KnotType} (hvol : 0 < vol k) (n : ℕ) :
+    {piSym : ℝ} {KnotType : Type} {kashaevLogModulus : KnotType → K} {vol : KnotType → ℝ}
+    [h : KashaevSurreal K piSym KnotType kashaevLogModulus vol]
+    (hpi : 0 < piSym) {k : KnotType} (hvol : 0 < vol k) (n : ℕ) :
     (n : K) < kashaevLogModulus k := by
   by_contra hle
   push_neg at hle
-  set X : K := 2 * SurrealField.ofReal Real.pi * kashaevLogModulus k / omegaSurreal K
+  set X : K := 2 * SurrealField.ofReal piSym * kashaevLogModulus k / omegaSurreal K
   have hX_fin : SurrealField.IsFinite X := h.scaled_log_isFinite k
   have hX_st : standardPart X = vol k := h.st_volume_eq_asymptotic k
   have hω_pos : (0 : K) < omegaSurreal K := omegaSurreal_pos K
-  have h2pi_pos : (0 : K) < 2 * SurrealField.ofReal Real.pi := by
-    have h2pi : (0 : ℝ) < 2 * Real.pi := by positivity
+  have h2pi_pos : (0 : K) < 2 * SurrealField.ofReal piSym := by
+    have h2pi : (0 : ℝ) < 2 * piSym := by positivity
     have h0 := SurrealField.ofReal_strictMono (K := K) h2pi
     rw [map_zero, map_mul, map_ofNat] at h0
     exact h0
-  let B : K := 2 * SurrealField.ofReal Real.pi * (n : K) * epsilonSurreal K
+  let B : K := 2 * SurrealField.ofReal piSym * (n : K) * epsilonSurreal K
   have hX_le_B : X ≤ B := by
     dsimp [X, B, epsilonSurreal]
     rw [div_eq_mul_inv]
-    have h1 : 2 * SurrealField.ofReal Real.pi * kashaevLogModulus k ≤
-        2 * SurrealField.ofReal Real.pi * (n : K) :=
+    have h1 : 2 * SurrealField.ofReal piSym * kashaevLogModulus k ≤
+        2 * SurrealField.ofReal piSym * (n : K) :=
       mul_le_mul_of_nonneg_left hle (le_of_lt h2pi_pos)
     exact mul_le_mul_of_nonneg_right h1 (le_of_lt (inv_pos.mpr hω_pos))
   have hB_inf : SurrealField.IsInfinitesimal B := by
-    have hB_eq : B = epsilonSurreal K * (2 * SurrealField.ofReal Real.pi * (n : K)) := by
+    have hB_eq : B = epsilonSurreal K * (2 * SurrealField.ofReal piSym * (n : K)) := by
       dsimp [B]; ring
     rw [hB_eq]
-    have h2pi_n_fin : SurrealField.IsFinite (2 * SurrealField.ofReal (K := K) Real.pi * (n : K)) := by
+    have h2pi_n_fin : SurrealField.IsFinite (2 * SurrealField.ofReal (K := K) piSym * (n : K)) := by
       have h2_fin : SurrealField.IsFinite (2 : K) := by
         have : (2 : K) = SurrealField.ofReal 2 := (map_ofNat SurrealField.ofReal 2).symm
         rw [this]; exact ofReal_isFinite 2
       have hn_fin : SurrealField.IsFinite (n : K) := ⟨n, by simp⟩
-      exact (h2_fin.mul (ofReal_isFinite Real.pi)).mul hn_fin
+      exact (h2_fin.mul (ofReal_isFinite piSym)).mul hn_fin
     exact (epsilonSurreal_isInfinitesimal K).mul_finite h2pi_n_fin
   have hst_le : standardPart X ≤ standardPart B :=
     standardPart_le_of_le hX_fin hB_inf.isFinite hX_le_B
@@ -902,8 +830,8 @@ theorem KashaevSurreal.logModulus_gt_nat_of_vol_pos
 /-- **Refutation of Zero / Bounded Log-Modulus on Hyperbolic Knots:**
 Constant-zero `kashaevLogModulus := fun _ => 0` fails `KashaevSurreal` whenever any `k` has `vol k ≠ 0`. -/
 theorem KashaevSurreal.not_of_zero_logModulus
-    {KnotType : Type} {vol : KnotType → ℝ} (k : KnotType) (hvol : vol k ≠ 0) :
-    ¬ KashaevSurreal K KnotType (fun _ => 0) vol := by
+    {piSym : ℝ} {KnotType : Type} {vol : KnotType → ℝ} (k : KnotType) (hvol : vol k ≠ 0) :
+    ¬ KashaevSurreal K piSym KnotType (fun _ => 0) vol := by
   intro h
   have hst := h.st_volume_eq_asymptotic k
   simp [mul_zero, zero_div] at hst

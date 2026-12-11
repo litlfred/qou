@@ -1,0 +1,42 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kang-et-al2018",
+  "library": {
+    "docId": "arxiv-1801.05145v1",
+    "dir": "library/arxiv-1801.05145v1",
+    "pdf": "library/arxiv-1801.05145v1/1801.05145v1.pdf",
+    "stage": "candidates",
+    "pages": 91,
+    "sections": 34,
+    "arxiv": "1801.05145v1"
+  },
+  "type": "article",
+  "title": "Monoidal categorification of cluster algebras (merged version)",
+  "author": [
+    {
+      "family": "Kang",
+      "given": "Seok-Jin"
+    },
+    {
+      "family": "Kashiwara",
+      "given": "Masaki"
+    },
+    {
+      "family": "Kim",
+      "given": "Myungho"
+    },
+    {
+      "family": "Oh",
+      "given": "Se-jin"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2018
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1801.05145",
+  "note": "arXiv:1801.05145 [math.RT]. arXiv preprint (metadata verified via arXiv API). Held at library/arxiv-1801.05145v1/. Rated supporting in the bean qou-jl8h library relevance triage (monoidal categorification of quantum cluster algebras via KLR algebras)."
+}

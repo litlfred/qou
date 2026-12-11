@@ -1,0 +1,62 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
+msgctxt "title"
+msgid "Models of QOUs"
+msgstr "Модели QOU"
+
+#: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
+msgctxt "title"
+msgid "The five-step arc"
+msgstr "Пятишаговая дуга"
+
+#: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
+msgctxt "title"
+msgid "Physical interpretation and the main result"
+msgstr "Физическая интерпретация и основной результат"
+
+#: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
+msgctxt "title"
+msgid "Crossing-energy positivity and Levi back-reaction"
+msgstr "Положительность энергии пересечения и обратная реакция Леви"
+
+#: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
+msgctxt "title"
+msgid "The symmetric point $q = 1$"
+msgstr "Симметричная точка $q = 1$"
+
+#: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
+msgctxt "title"
+msgid "Archimedean witnesses"
+msgstr "Архимедовы свидетели"
+
+#: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
+msgctxt "title"
+msgid "Categorical-differential bridge"
+msgstr "Категорно-дифференциальный мост"
+
+#: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
+msgctxt "title"
+msgid "Non-Archimedean models"
+msgstr "Неархимедовы модели"
+
+#: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
+msgctxt "title"
+msgid "Lifting via Formal Groups and Witt Vectors"
+msgstr "Подъём через формальные группы и векторы Витта"
+
+#: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
+msgctxt "title"
+msgid "Finite fields and Jones polynomials"
+msgstr "Конечные поля и многочлены Джонса"
+
+#: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
+msgctxt "title"
+msgid "Mostow confinement and the Archimedean wall"
+msgstr "Конфайнмент Мостова и архимедова стена"

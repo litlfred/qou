@@ -6,7 +6,7 @@
   GOAL (bean qou-6s8k, T1 of docs/coordination/keystone-sdeformedvolume-channel-attack.md).
   The keystone §3b class carries `V : ℂ → ℂ` — the figure-eight deformed complex
   volume — as an ABSTRACT field. This file makes it CONCRETE, reducing the class's
-  open surface from {u, V, S_eq} to {u, S_eq}. `V₄₁` is assembled from the
+  open surface from {u, V, S_eq} to S_eq}. `V₄₁` is assembled the
   figure-eight geometry ALONE (Thurston gluing / the CCGLS A-polynomial), NOT
   fitted to any S target (anti-fit). No `SDeformedVolumeChannel` instance is
   fabricated — `u(q₀)` and `S_eq` stay OPEN (anti-laundering).
@@ -113,7 +113,7 @@ noncomputable def V₄₁ (u : ℂ) : ℂ := (VOL_4_1 : ℂ) + a₂ * u ^ 2
     — the figure-eight hyperbolic volume, with `Im 𝔙₄₁(0) = 0` (CS = 0,
     amphichiral). No residual: `a₂` purely imaginary makes the u=0 real part
     exactly the complete-structure volume. -/
-theorem V₄₁_zero_re : (V₄₁ 0).re = 2 * QOU.Archimedean.Cl_2 (Real.pi / 3) := by
+theorem V₄₁_zero_re : (V₄₁ 0).re = 2 * ClausenFunctionMathlibFiller.Cl_2 (Real.pi / 3) := by
   rw [V₄₁_zero]
   simp only [Complex.ofReal_re]
   rfl
@@ -155,6 +155,7 @@ theorem nzPoly₄₁_even : nzPoly₄₁.comp (-Polynomial.X) = nzPoly₄₁ := 
     the parity hypothesis is genuinely satisfied (not fabricated: `Φ₄₁` IS even).
     This is the §3b-cond parity class of `NeumannZagierParity`, NOT the keystone
     conjecture; no `SDeformedVolumeChannel` instance is produced. -/
+-- Ref: [neumann-zagier1985] §4, Lemma 4.1(b) (parity of the deformed cusp potential)
 noncomputable instance : QOU.Knot.NeumannZagierParity.NeumannZagierEvenPotential ℝ where
   potential := nzPoly₄₁
   even_potential := nzPoly₄₁_even

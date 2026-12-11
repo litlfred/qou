@@ -20,12 +20,15 @@ LaTeX source: `chapters/p-adic-quantum-groups.tex`
 1. **F-Isocrystal realisation** — QOU over `ℚ_p` via F-isocrystals
 2. **Finite-field realisation** — QOU over `𝔽_p` via fusion categories
 3. **Enveloping algebra** — Lusztig integral form of `U_q(su(2))`
-4. **Witt vector lifting** — from `𝔽_p` to `ℚ_p` via [leitner2005]
+4. **Witt vector lifting** — from `𝔽_p` to `ℚ_p` (a construction of this file; [leitner2005]
+   works over a field of characteristic p throughout and proves no such lift — its
+   Ch. 7 only remarks that a lift to `ℤ_p` might be possible; corrected 2026-11-28)
 
 ## References
 
 - [lusztig1993] G. Lusztig, *Introduction to Quantum Groups*, Birkhäuser 1993.
-- [leitner2005] F. Leitner, PhD thesis, University of Arizona, 2005.
+- [leitner2005] F. C. Leitner, *Deformation Theory of Non-Commutative Formal Groups in
+  Positive Characteristic*, PhD thesis, University of Arizona, 2005.
 -/
 
 
@@ -69,12 +72,14 @@ structure PAdicQOU extends FIsocrystalData where
   frobenius_irreducible : ∀ (x y : carrier), frobenius x = x → frobenius y = y → x = y
   /-- **Surjectivity of Frobenius** (unit-root condition):
       every element has a Frobenius pre-image.
-      This encodes [leitner2005, Corollary 5.3]. -/
+      (Until 2026-11-28 this cited "[leitner2005, Corollary 5.3]"; the thesis has no
+      Corollary 5.3 and states nothing about Frobenius surjectivity. Uncited assumption.) -/
   frobenius_surjective : ∀ (y : carrier), ∃ (x : carrier), frobenius x = y
   /-- **Frobenius–Verschiebung commutativity under Frobenius**:
       `F(V(F(x))) = F(F(V(x)))` on the carrier.
-      This is the F-crystal form of strong multiplicativity
-      from [leitner2005, Theorem 4.12]. -/
+      Motivated by strong multiplicativity ([leitner2005, Def. 3.2.4.4 and Rmk. 6.2.7]),
+      but not a statement of the thesis: until 2026-11-28 this cited
+      "[leitner2005, Theorem 4.12]", which does not exist. -/
   fv_comm : ∀ (x : carrier),
     frobenius (verschiebung (frobenius x)) =
     frobenius (frobenius (verschiebung x))
@@ -125,7 +130,7 @@ theorem qCommutator_classical (X P : ℝ) :
     qCommutator 1 X P = X * P - P * X := by
   unfold qCommutator; ring
 
-/-! ## §4  Witt Vector Lifting (from [leitner2005]) -/
+/-! ## §4  Witt Vector Lifting (not from [leitner2005]; see the module docstring) -/
 
 /-- **Witt vector lift of the p-adic QOU**: given the `𝔽_p` realisation,
     the formal-groups integration theorem produces a `ℚ_p` realisation
@@ -136,7 +141,9 @@ theorem qCommutator_classical (X P : ℝ) :
 
     LaTeX: `\label{sec:witt-vector-lifting}`,
            `\label{def:witt-vector-lift}`.
-    Reference: [leitner2005, Main Theorem]. -/
+    No reference: until 2026-11-28 this cited "[leitner2005, Main Theorem]". The
+    thesis's main theorem (Theorem 1.0.1) is an equivalence of categories over a field
+    of characteristic p and contains no Witt-vector lift. -/
 theorem padic_qou_lifts_from_finite_field
     (ff : FiniteFieldQOU)
     (_hq : ff.root_order ≠ 1) :

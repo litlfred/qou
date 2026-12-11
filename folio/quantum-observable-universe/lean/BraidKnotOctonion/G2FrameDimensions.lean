@@ -43,8 +43,9 @@ as the numeral it is).
   `n² − C(n,3) = 14` holds **iff `n = 7`**. The left side is the dimension a
   stabiliser must have if the orbit is open; the right side is `dim 𝔤₂`. So the
   one dimension at which a generic 3-form has a 14-dimensional stabiliser is 7.
-  (The identity is arithmetic. That the stabiliser there *is* `G₂` is classical
-  input, not proved here.)
+  (The identity is arithmetic. That the stabiliser there *is* `G₂` with open
+  35-dimensional orbit in `Λ³(ℝ⁷)*` is classical input — see `[bryant1987]` §2
+  Theorem 1 and `[hitchin2000]` §7.1 pp. 28–29 eqs. (30)–(31) — not proved here.)
 * **The two `G₂` quotients are supplied by disjoint classical series.**
   `g2_quotient_su_dim_six_iff` : `SU(3)` is the **only** unitary subgroup whose
   `G₂` quotient is 6-dimensional. `g2_quotient_so_dim_eight_iff` : `SO(4)` is the
@@ -71,15 +72,23 @@ as the numeral it is).
   Mathlib has neither an `Octonion` type nor a `G₂` Lie group, and this file does
   not supply either.
 * Nothing here says a generic 3-form on `ℝ⁷` **has** an open orbit, only that the
-  dimension count does not forbid it (and forbids it for `Λ⁴(ℝ⁸)`). Openness is
-  the classical Hitchin/Bryant fact, cited, not formalised.
+  dimension count does not forbid it (and forbids it for `Λ⁴(ℝ⁸)`). Openness and
+  the identification of the stabiliser with `G₂` are the classical Bryant/Hitchin
+  facts (`[bryant1987]` §2 Theorem 1; `[hitchin2000]` §7.1 pp. 28–29 eqs. (30)–(31)),
+  cited, not formalised.
 * Nothing here says the isotropy representation of `G₂/SU(3)` is complex type.
   That is the Günaydin–Gürsey `Im 𝕆 = 𝟏 ⊕ 𝟑 ⊕ 𝟑̄` input already cited by
   `prop:color-su3-from-g2`; what is proved is only that its **dimension** is
   `2 · 3` and that no orthogonal quotient shares it.
 
 -- Ref: [leitner2026] docs/audits/2026-09-04-the-g2-frame.md
--- Ref: [baez2002] https://doi.org/10.1090/S0273-0979-01-00934-X
+-- Ref: [hitchin2000] Hitchin (2000), The geometry of three-forms in six and seven dimensions, J. Differential Geom. 55(3), 547-576 (arXiv:math/0010054v1), §7.1 pp. 28-29 eqs. (30)-(31) — G₂ ⊂ GL(7,ℝ) as the 14-dimensional stabiliser of a positive 3-form on ℝ⁷ with open 35-dimensional orbit
+-- Ref: [bryant1987] Bryant (1987), Metrics with Exceptional Holonomy, Ann. of Math. 126(3), 525-576, §2 Theorem 1 — G₂ as the stabiliser in GL(7,ℝ) of a definite 3-form on ℝ⁷ and openness of the orbit
+-- Ref: [baez2002] Baez (2002), The Octonions, Bull. AMS 39, 145-205, §4.1 (https://doi.org/10.1090/S0273-0979-01-00934-X) — Der(𝕆) ≅ 𝔤₂ of dimension 14 (backing dimG2 = 14 via OctonionDerivations.octonion_derivation_dim, distinct from the generic 3-form orbit)
+-- Ref: [butruille2005] Ann. Global Anal. Geom. 27(3), 201–225 (2005), Thms. 1.1–1.2 & §7 (classification of 6-dimensional homogeneous strictly nearly-Kähler manifolds: S⁶ = G₂/SU(3), S³×S³, ℂP³, F(1,2); held copy, library/arxiv-math-0401152v2)
+-- Ref: [butruille2010] IRMA Lect. Math. Theor. Phys. 16, 399–423 (2010), Thm. 1 & §4 (S⁶ = G₂/SU(3) nearly-Kähler structure from the open orbit GL(7,ℝ)/G₂ ⊂ Λ³ℝ⁷ on the Riemannian cone; held copy, library/arxiv-math-0612655v1)
+-- Ref: [gray1970] J. Diff. Geom. 4(3), 283–309 (1970); [gray1976] Math. Ann. 223(3), 233–248 (1976) (nearly-Kähler definition and 6-dimensional structure theory)
+-- Ref: [fernandez-gray1982] Ann. Mat. Pura Appl. 132(1), 19–45 (1982) (16-class G₂-structure classification and parallel 3-form characterization on ℝ⁷)
 -/
 
 namespace QOU.Eightfold.G2Frame
@@ -177,7 +186,8 @@ theorem choose_four_le_sq_iff (n : ℕ) : n.choose 4 ≤ n ^ 2 ↔ n ≤ 7 := by
 /-- **Dimension 7 is the unique one whose generic-3-form stabiliser has dimension
 `dim 𝔤₂`.** If the `GL(n)` orbit of a 3-form is open then the stabiliser has
 dimension `n² − C(n,3)`, and that equals `14` for `n = 7` and for no other `n`.
-The classical fact that the stabiliser there is `G₂` is input, not proved here;
+The classical fact that the stabiliser there is `G₂` (`[bryant1987]` §2 Theorem 1;
+`[hitchin2000]` §7.1 pp. 28–29 eqs. (30)–(31)) is input, not proved here;
 what is proved is that the arithmetic leaves exactly one candidate dimension. -/
 theorem sq_sub_choose_three_eq_g2_iff (n : ℕ) : n ^ 2 - n.choose 3 = dimG2 ↔ n = 7 := by
   unfold dimG2

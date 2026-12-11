@@ -1,0 +1,19 @@
+{
+ "preregistration": "PREREGISTRATION_C_whole_tower.md",
+ "q_half": "21/20",
+ "results": {
+  "n4": {
+   "tested": 192,
+   "mismatches": 0,
+   "pass": true
+  },
+  "n5": {
+   "tested": 192,
+   "mismatches": 0,
+   "pass": true
+  }
+ },
+ "conclusion": "rank-one parts of the nucleon operators are level-independent; S', G', mu_p/mu_n and g_A equal probe A at n = 4, 5",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact over Q at the test point q^(1/2) = 21/20; never reads q0"
+}

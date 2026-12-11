@@ -51,6 +51,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
+import QOU.Core.QStep
 
 namespace QOU.QuarkState.TPlusChargedCurrentElement
 
@@ -59,7 +60,7 @@ open Matrix
 variable {K : Type*} [Field K]
 
 /-- `h = q − q⁻¹`. -/
-def hh (q : K) : K := q - q⁻¹
+def hh (q : K) : K := QStep.stepTwo q q⁻¹
 /-- `[2] = q + q⁻¹`. -/
 def b2 (q : K) : K := q + q⁻¹
 

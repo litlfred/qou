@@ -24,6 +24,21 @@
           "id": "local/branch-jargon-sweep",
           "agent_skill": "local/one-voice-audit"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d379c0c1cd4c",
+          "ts": "7e1da5bc6b46"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vbjg-bni2-tranche3-2026-11-28",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-28T22:55:41.698Z",
+        "reviewed_sha": "cce1e95fb1c82fd7b53a90bfc879ec6e6360818d",
+        "notes": "Remediated branch/formalisation commentary, raw labels, and mechanical titles into direct third-person Milnor prose (qou-bni2, qou-vbjg Tranche 3)."
       }
     ],
     "voice-status-leak": [
@@ -949,7 +964,7 @@
           "in_degree": 0,
           "cone_size": 1,
           "depth": 1,
-          "pagerank": 7.4e-05,
+          "pagerank": 0.000074,
           "edge_span_max": 0,
           "edge_span_mean": 0,
           "worst_target": "emits fwd-ref to quantum-observable-universe/appendix-surreals-archimedean: def:ecalle-borel-resummation"
@@ -1660,8 +1675,27 @@
         "reviewed_at": "2026-08-15T21:15:41.696Z",
         "reviewed_sha": "0dd491577c9b9461f7ef4574271d009a5b5126e5"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d379c0c1cd4c",
+          "ts": "ecdbf65ab590",
+          "lean": "ffe31d357dcb",
+          "lean_statement": "7627d7adfa12"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-drain-molecular-binding-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:43:08.751Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "Lean HabiroTailStar.star over a Field with a != 0 is the statement verbatim (masbaumC, qPoch, gaussBinom via Pascal). Exponent bookkeeping of Step 3 rechecked (F(n,k) = -2k(n+1)). Spot check of the masbaumC formula: C_1 = -(q^4+q^2) at q=a^2 agrees with the Habiro expansion of the 5_2 Jones polynomial. lean-verify exit 0 sorry-free (a 'ring failed, try ring_nf' info message only); axioms standard."
+      }
     ]
   },
-  "updated_at": "2026-08-15T21:15:41.696Z",
+  "updated_at": "2026-12-07T23:43:08.751Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

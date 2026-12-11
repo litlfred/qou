@@ -47,14 +47,3 @@ stripped**. Its own count was 28 before correction to 6: the first pass
 matched only `sys.path.insert(` and missed `sys.path[:0] = [...]` — 22 false
 positives from one unknown spelling. Bean `qou-0e1t`.
 
-
-## TRAP — `gg_hadron_datum_table.py` reuses a STALE `qou-gg-cli` binary (2026-11-28)
-
-`_find_or_build_cli()` returns `$CARGO_TARGET_DIR/release/qou-gg-cli` if it exists and
-only builds when it is missing, so after editing `crates/qou-gg-*` a re-run silently
-serves the old rows. Always `cargo build --release --manifest-path crates/qou-gg-cli/Cargo.toml`
-first. Second trap, same producer: Clarabel's `tol_exponent_used` comes from a runtime
-probe of MpfrFloat's usable dps (`crates/qou-clarabel/src/lib.rs`, `e_tight = floor(0.85*dps)`),
-and moved 76 -> 81 between the committed witness and a fresh build, so EVERY row's
-LP-residual fields move at <= 1.1e-76 abs on any re-run. That is solver noise below the
-stated tolerance, not a change to those rows; say so in the diff report.

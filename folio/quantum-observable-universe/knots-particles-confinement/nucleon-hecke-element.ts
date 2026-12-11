@@ -2,7 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:nucleon-hecke-element",
-  defines: ["nucleon-hecke-element"],
+  defines: ["nucleon-hecke-element", "nucleon"],
   title: "Nucleon Hecke element",
   tags: [
     "nucleon",
@@ -13,7 +13,7 @@ export default definition({
     "borromean",
     "typed-crossing",
   ],
-  lean: { ref: "qou:QOU.Braiding.NucleonHeckeElement",
+  lean: { ref: "qou:NucleonHeckeElement",
     validation: "not_checked",
   },
   uses: ["def:typed-crossing-operator"],

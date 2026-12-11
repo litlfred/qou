@@ -10,6 +10,8 @@ description: >
   trace was 117 s back-and-forth → 95 s all-Rust, 19% saved; the
   Tier 1.A landing on PR #886).
 allowed-tools: Read Bash Grep Glob Edit Write Agent
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # FFI roundtrip audit
@@ -167,7 +169,7 @@ column.
 | [`constit_factor_varying_q_phase5k2.py:76`](../../computations/constit_factor_varying_q_phase5k2.py) | P-F2 | `chi_lambda_braid(lam, word_m, q_str, dps)` | ~77 | **F-A** (use `chi_lambdas_braid_mpfr`) |
 | [`chirality_avg_content_atomic.py:192`](../../computations/chirality_avg_content_atomic.py) | P-F1 | `chi_lambda_braid(shape, word, q)` | ~77 | **F-A** |
 | [`closed_form_tau_M_verification_phase5q.py:72`](../../computations/closed_form_tau_M_verification_phase5q.py) | P-F2 | `chi_lambda_braid` (via wrapper) | ~3 (H_3) | **F-D**: N is small, leave as-is |
-| [`markov_peel_rust_bridge.py:tr_M_atomic_rust_recursive`](../../computations/markov_peel_rust_bridge.py) | P-F2/P-F3 | `tr_m_word_lq(word, n)` per reduced word | ~4000 | **F-C**: superseded on PR #886 by `tr_M_atomic_rust_full` → `tr_m_atomic_mpfr` — keep both during migration, deprecate `_recursive` after sweep |
+| [`markov_peel_rust_bridge.py:tr_M_atomic_rust_recursive`](../../computations/markov/markov_peel_rust_bridge.py) | P-F2/P-F3 | `tr_m_word_lq(word, n)` per reduced word | ~4000 | **F-C**: superseded on PR #886 by `tr_M_atomic_rust_full` → `tr_m_atomic_mpfr` — keep both during migration, deprecate `_recursive` after sweep |
 
 ### Status update (2026-05-29) — catalogue RESOLVED
 

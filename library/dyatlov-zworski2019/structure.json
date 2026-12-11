@@ -1,0 +1,7789 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "dyatlov-zworski2019",
+ "source": {
+  "file": "dyatlov-zworski2019.pdf",
+  "sha256": "694d0542c6e2ce66ff58fc57ee70e94b331a0bbf6e5e8fe89f541309be9516dc",
+  "bytes": 12229547,
+  "pages": 640,
+  "text_source": "embedded",
+  "extractor": "pymupdf",
+  "mtime": "2026-11-28T21:35:59Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": null,
+  "doi": null,
+  "title": "MATHEMATICAL THEORY OF SCATTERING RESONANCES Version 1.0 (August 19, 2022) Semyon Dyatlov, UC Berkeley and MIT Maciej Zworski, UC Berkeley",
+  "authors_raw": "SCATTERING RESONANCES",
+  "title_lines": [
+   "MATHEMATICAL THEORY OF"
+  ],
+  "abstract": null,
+  "docinfo": {
+   "Producer": "pdfTeX-1.40.22",
+   "Creator": "LaTeX with hyperref",
+   "CreationDate": "D:20220819232011-04'00'"
+  },
+  "title_raw": "MATHEMATICAL THEORY OF",
+  "title_source": "heading",
+  "title_verified": true,
+  "title_evidence": {
+   "heading": "MATHEMATICAL THEORY OF SCATTERING RESONANCES Version 1.0 (August 19, 2022) Semyon Dyatlov, UC Berkeley and MIT Maciej Zworski, UC Berkeley",
+   "outline": "PREFACE",
+   "text": "MATHEMATICAL THEORY OF",
+   "corroborated_by": [
+    "text"
+   ],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "PREFACE",
+   "page": 3,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "3"
+  },
+  {
+   "level": 1,
+   "title": "Chapter 1. Introduction",
+   "page": 11,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "11"
+  },
+  {
+   "level": 2,
+   "title": "Resonances in scattering theory",
+   "page": 11,
+   "source": "outline",
+   "number": "1.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "11"
+  },
+  {
+   "level": 2,
+   "title": "Semiclassical study of resonances",
+   "page": 17,
+   "source": "outline",
+   "number": "1.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "17"
+  },
+  {
+   "level": 2,
+   "title": "Some examples",
+   "page": 18,
+   "source": "outline",
+   "number": "1.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "18"
+  },
+  {
+   "level": 2,
+   "title": "Overview",
+   "page": 23,
+   "source": "outline",
+   "number": "1.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Part 1. POTENTIAL SCATTERING",
+   "page": 29,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Chapter 2. Scattering resonances in dimension one",
+   "page": 31,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 3,
+   "title": "Outgoing and incoming solutions",
+   "page": 32,
+   "source": "outline",
+   "number": "2.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "32"
+  },
+  {
+   "level": 3,
+   "title": "Meromorphic continuation",
+   "page": 36,
+   "source": "outline",
+   "number": "2.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "36"
+  },
+  {
+   "level": 3,
+   "title": "Expansions of scattered waves",
+   "page": 49,
+   "source": "outline",
+   "number": "2.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "49"
+  },
+  {
+   "level": 3,
+   "title": "Scattering matrix in dimension one",
+   "page": 55,
+   "source": "outline",
+   "number": "2.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "55"
+  },
+  {
+   "level": 3,
+   "title": "Asymptotics for the counting function",
+   "page": 62,
+   "source": "outline",
+   "number": "2.5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "62"
+  },
+  {
+   "level": 3,
+   "title": "Trace and Breit\u2013Wigner formulas",
+   "page": 69,
+   "source": "outline",
+   "number": "2.6",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "69"
+  },
+  {
+   "level": 3,
+   "title": "Complex scaling in one dimension",
+   "page": 81,
+   "source": "outline",
+   "number": "2.7",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "81"
+  },
+  {
+   "level": 3,
+   "title": "Semiclassical study of resonances",
+   "page": 92,
+   "source": "outline",
+   "number": "2.8",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "92"
+  },
+  {
+   "level": 3,
+   "title": "Notes",
+   "page": 102,
+   "source": "outline",
+   "number": "2.9",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 3,
+   "title": "Exercises",
+   "page": 103,
+   "source": "outline",
+   "number": "2.10",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Chapter 3. Scattering resonances in odd dimensions",
+   "page": 105,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 3,
+   "title": "Free resolvent in odd dimensions",
+   "page": 106,
+   "source": "outline",
+   "number": "3.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "106"
+  },
+  {
+   "level": 3,
+   "title": "Meromorphic continuation",
+   "page": 118,
+   "source": "outline",
+   "number": "3.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "118"
+  },
+  {
+   "level": 3,
+   "title": "Resolvent at zero energy",
+   "page": 126,
+   "source": "outline",
+   "number": "3.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "126"
+  },
+  {
+   "level": 3,
+   "title": "Upper bounds on the number of resonances",
+   "page": 135,
+   "source": "outline",
+   "number": "3.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "135"
+  },
+  {
+   "level": 3,
+   "title": "Complex valued potentials with no resonances",
+   "page": 139,
+   "source": "outline",
+   "number": "3.5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "139"
+  },
+  {
+   "level": 3,
+   "title": "Outgoing solutions and Rellich's theorem",
+   "page": 141,
+   "source": "outline",
+   "number": "3.6",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "141"
+  },
+  {
+   "level": 3,
+   "title": "The scattering matrix",
+   "page": 152,
+   "source": "outline",
+   "number": "3.7",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "152"
+  },
+  {
+   "level": 3,
+   "title": "More on distorted plane waves",
+   "page": 165,
+   "source": "outline",
+   "number": "3.8",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "165"
+  },
+  {
+   "level": 3,
+   "title": "The Birman\u2013Kre\u012dn trace formula",
+   "page": 169,
+   "source": "outline",
+   "number": "3.9",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "169"
+  },
+  {
+   "level": 3,
+   "title": "The Melrose trace formula",
+   "page": 187,
+   "source": "outline",
+   "number": "3.10",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "187"
+  },
+  {
+   "level": 3,
+   "title": "Scattering asymptotics",
+   "page": 197,
+   "source": "outline",
+   "number": "3.11",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "197"
+  },
+  {
+   "level": 3,
+   "title": "Existence of resonances for real potentials",
+   "page": 215,
+   "source": "outline",
+   "number": "3.12",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "215"
+  },
+  {
+   "level": 3,
+   "title": "Notes",
+   "page": 217,
+   "source": "outline",
+   "number": "3.13",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 3,
+   "title": "Exercises",
+   "page": 220,
+   "source": "outline",
+   "number": "3.14",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Part 2. GEOMETRIC SCATTERING",
+   "page": 223,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Chapter 4. Black box scattering in Rn",
+   "page": 225,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 3,
+   "title": "General assumptions",
+   "page": 226,
+   "source": "outline",
+   "number": "4.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "226"
+  },
+  {
+   "level": 3,
+   "title": "Meromorphic continuation",
+   "page": 231,
+   "source": "outline",
+   "number": "4.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "231"
+  },
+  {
+   "level": 3,
+   "title": "Upper bounds on the number of resonances",
+   "page": 243,
+   "source": "outline",
+   "number": "4.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "243"
+  },
+  {
+   "level": 3,
+   "title": "Plane waves and the scattering matrix",
+   "page": 258,
+   "source": "outline",
+   "number": "4.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "258"
+  },
+  {
+   "level": 3,
+   "title": "Complex scaling",
+   "page": 275,
+   "source": "outline",
+   "number": "4.5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "275"
+  },
+  {
+   "level": 3,
+   "title": "Singularities and resonance free regions",
+   "page": 296,
+   "source": "outline",
+   "number": "4.6",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "296"
+  },
+  {
+   "level": 3,
+   "title": "Notes",
+   "page": 308,
+   "source": "outline",
+   "number": "4.7",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 3,
+   "title": "Exercises",
+   "page": 310,
+   "source": "outline",
+   "number": "4.8",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Chapter 5. Scattering on hyperbolic manifolds",
+   "page": 313,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "313"
+  },
+  {
+   "level": 3,
+   "title": "Asymptotically hyperbolic manifolds",
+   "page": 315,
+   "source": "outline",
+   "number": "5.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "315"
+  },
+  {
+   "level": 3,
+   "title": "A motivating example",
+   "page": 322,
+   "source": "outline",
+   "number": "5.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "322"
+  },
+  {
+   "level": 3,
+   "title": "The modified Laplacian",
+   "page": 325,
+   "source": "outline",
+   "number": "5.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "325"
+  },
+  {
+   "level": 3,
+   "title": "Phase space dynamics",
+   "page": 331,
+   "source": "outline",
+   "number": "5.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "331"
+  },
+  {
+   "level": 3,
+   "title": "Propagation estimates",
+   "page": 340,
+   "source": "outline",
+   "number": "5.5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "340"
+  },
+  {
+   "level": 3,
+   "title": "Meromorphic continuation",
+   "page": 349,
+   "source": "outline",
+   "number": "5.6",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "349"
+  },
+  {
+   "level": 3,
+   "title": "Applications to general relativity",
+   "page": 359,
+   "source": "outline",
+   "number": "5.7",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "359"
+  },
+  {
+   "level": 3,
+   "title": "Notes",
+   "page": 370,
+   "source": "outline",
+   "number": "5.8",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 3,
+   "title": "Exercises",
+   "page": 372,
+   "source": "outline",
+   "number": "5.9",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Part 3. RESONANCES IN THE SEMICLASSICAL LIMIT",
+   "page": 377,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Chapter 6. Resonance free regions",
+   "page": 379,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "379"
+  },
+  {
+   "level": 3,
+   "title": "Geometry of trapping",
+   "page": 381,
+   "source": "outline",
+   "number": "6.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "381"
+  },
+  {
+   "level": 3,
+   "title": "Resonances in strips",
+   "page": 388,
+   "source": "outline",
+   "number": "6.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "388"
+  },
+  {
+   "level": 3,
+   "title": "Normally hyperbolic trapping",
+   "page": 400,
+   "source": "outline",
+   "number": "6.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "400"
+  },
+  {
+   "level": 3,
+   "title": "Logarithmic resonance free regions",
+   "page": 411,
+   "source": "outline",
+   "number": "6.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "411"
+  },
+  {
+   "level": 3,
+   "title": "Lower bounds on resonance widths",
+   "page": 416,
+   "source": "outline",
+   "number": "6.5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "416"
+  },
+  {
+   "level": 3,
+   "title": "Notes",
+   "page": 426,
+   "source": "outline",
+   "number": "6.6",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 3,
+   "title": "Exercises",
+   "page": 429,
+   "source": "outline",
+   "number": "6.7",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Chapter 7. Resonances and trapping",
+   "page": 433,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "433"
+  },
+  {
+   "level": 3,
+   "title": "Lower bounds on the resolvent",
+   "page": 434,
+   "source": "outline",
+   "number": "7.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "434"
+  },
+  {
+   "level": 3,
+   "title": "Semiclassical growth estimates",
+   "page": 440,
+   "source": "outline",
+   "number": "7.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "440"
+  },
+  {
+   "level": 3,
+   "title": "From quasimodes to resonances",
+   "page": 445,
+   "source": "outline",
+   "number": "7.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "445"
+  },
+  {
+   "level": 3,
+   "title": "The Sj\u00f6strand trace formula",
+   "page": 454,
+   "source": "outline",
+   "number": "7.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "454"
+  },
+  {
+   "level": 3,
+   "title": "Resonance expansions for strong trapping",
+   "page": 464,
+   "source": "outline",
+   "number": "7.5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "464"
+  },
+  {
+   "level": 3,
+   "title": "Notes",
+   "page": 475,
+   "source": "outline",
+   "number": "7.6",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 3,
+   "title": "Exercises",
+   "page": 476,
+   "source": "outline",
+   "number": "7.7",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Part 4. APPENDICES",
+   "page": 481,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Appendix A. Notation",
+   "page": 483,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "483"
+  },
+  {
+   "level": 3,
+   "title": "A.1. Basic notation",
+   "page": 483,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "483"
+  },
+  {
+   "level": 3,
+   "title": "A.2. Functions",
+   "page": 484,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 3,
+   "title": "A.3. Spaces of functions",
+   "page": 485,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "485"
+  },
+  {
+   "level": 3,
+   "title": "A.4. Operators",
+   "page": 485,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "485"
+  },
+  {
+   "level": 3,
+   "title": "A.5. Estimates",
+   "page": 486,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 3,
+   "title": "A.6. Tempered distributions",
+   "page": 487,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "487"
+  },
+  {
+   "level": 3,
+   "title": "A.7. Distributions on manifolds and Schwartz kernels",
+   "page": 488,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "488"
+  },
+  {
+   "level": 2,
+   "title": "Appendix B. Spectral theory",
+   "page": 491,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "491"
+  },
+  {
+   "level": 3,
+   "title": "B.1. Spectral theory of self-adjoint operators",
+   "page": 491,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "491"
+  },
+  {
+   "level": 3,
+   "title": "B.2. Functional calculus",
+   "page": 496,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "496"
+  },
+  {
+   "level": 3,
+   "title": "B.3. Singular values",
+   "page": 496,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "496"
+  },
+  {
+   "level": 3,
+   "title": "B.4. The trace class",
+   "page": 500,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "500"
+  },
+  {
+   "level": 3,
+   "title": "B.5. Weyl inequalities and Fredholm determinants",
+   "page": 505,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "505"
+  },
+  {
+   "level": 3,
+   "title": "B.6. Lidski\u012d's theorem",
+   "page": 512,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "512"
+  },
+  {
+   "level": 3,
+   "title": "B.7. Notes",
+   "page": 514,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 3,
+   "title": "B.8. Exercises",
+   "page": 514,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Appendix C. Fredholm theory",
+   "page": 515,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "515"
+  },
+  {
+   "level": 3,
+   "title": "C.1. Grushin problems",
+   "page": 515,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "515"
+  },
+  {
+   "level": 3,
+   "title": "C.2. Fredholm operators",
+   "page": 517,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "517"
+  },
+  {
+   "level": 3,
+   "title": "C.3. Meromorphic continuation of operators",
+   "page": 521,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "521"
+  },
+  {
+   "level": 3,
+   "title": "C.4. Gohberg\u2013Sigal theory",
+   "page": 524,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "524"
+  },
+  {
+   "level": 3,
+   "title": "C.5. Notes",
+   "page": 532,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 3,
+   "title": "C.6. Exercises",
+   "page": 532,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Appendix D. Complex analysis",
+   "page": 535,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "535"
+  },
+  {
+   "level": 3,
+   "title": "D.1. General facts",
+   "page": 535,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "535"
+  },
+  {
+   "level": 3,
+   "title": "D.2. Entire functions",
+   "page": 539,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "539"
+  },
+  {
+   "level": 2,
+   "title": "Appendix E. Semiclassical analysis",
+   "page": 543,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "543"
+  },
+  {
+   "level": 3,
+   "title": "E.1. Pseudodifferential operators",
+   "page": 544,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "544"
+  },
+  {
+   "level": 3,
+   "title": "E.2. Wavefront sets and ellipticity",
+   "page": 564,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "564"
+  },
+  {
+   "level": 3,
+   "title": "E.3. Semiclassical defect measures",
+   "page": 574,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "574"
+  },
+  {
+   "level": 3,
+   "title": "E.4. Propagation estimates",
+   "page": 577,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "577"
+  },
+  {
+   "level": 3,
+   "title": "E.5. Hyperbolic estimates",
+   "page": 594,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "594"
+  },
+  {
+   "level": 3,
+   "title": "E.6. Notes",
+   "page": 610,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 3,
+   "title": "E.7. Exercises",
+   "page": 611,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Bibliography",
+   "page": 621,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "621"
+  },
+  {
+   "level": 2,
+   "title": "Index",
+   "page": 637,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "637"
+  }
+ ],
+ "toc_source": "outline",
+ "toc_undetermined_reason": null,
+ "figures": [
+  {
+   "kind": "figure",
+   "number": "1.1",
+   "title": "The plot of u(t, 0) showing oscillations and decay of the solution in the interaction region. The full u(t, x) is shown in Figure 1.2",
+   "page": 11,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "11"
+  },
+  {
+   "kind": "figure",
+   "number": "1.2",
+   "title": "A solution of the wave equation \u22022",
+   "page": 12,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "1.3",
+   "title": "A simple one dimensional potential used to see trapping and tunneling of the wave in Figures 1.1 and 1.2",
+   "page": 13,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "1.4",
+   "title": "Scattering resonances of the potential shown in Figure 1.3",
+   "page": 13,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "1.5",
+   "title": "The power spectrum on the real line (Fourier transform) of correlations \u03c1f,g(t) = \u27e8U(t)f, g\u27e9: the blue and black plots show \u03bb 7\u2192 |",
+   "page": 14,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "1.6",
+   "title": "Experimental set-up and data in a scanning tunneling microscope experiment by Crommie et al [CLE93] from IBM\u2019s Almaden Research Center. The \ufb01gure on the left shows a quantum corral formed by 48 iron atoms on a copper Cu(111) surface. The plot on the right shows measurements of dI/dV (I being the cur",
+   "page": 16,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "1.7",
+   "title": "Resonances for the sphere (or radius one) in three dimensions. For each spherical momentum \u2113they are given by solutions",
+   "page": 17,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "17"
+  },
+  {
+   "kind": "figure",
+   "number": "1.8",
+   "title": "Resonances corresponding to di\ufb00erent dynamical phenomena",
+   "page": 19,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "1.9",
+   "title": "A scanning tunnelling microscope (STM) experiment from the Manoharan Lab at Stanford University [M\u221708]. The \ufb01gure shows design and realization of quantum isospectral resonators each assembled from 90 CO molecules on the Cu(111) surface",
+   "page": 20,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "1.11",
+   "title": "The experimental set-up used by the St\u00a8ockmann group in Marburg and the Kuhl group in Nice [B\u221713],[P\u221712]. A three disc symmetry reduced system is implemented in a microwave scattering experiment. The hard walls correspond to the Dirichlet boundary condition, that is to odd solutions (by re\ufb02ection) o",
+   "page": 22,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "1.12",
+   "title": "On top: a schematic representation of a MEMS (microelectromechanical systems) device: a disk attached by a stem to an absorbing plate. Below, a computed resonant mode for this device: the top is colored by the amount of displacement in the radial direction, and the bottom is colored by the amount of",
+   "page": 24,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "1.13",
+   "title": "Left: an aerial view of the LIGO laboratory in Livingston, Louisiana, US. Right: the gravitational wave signal observed on September 14, 2015 simultaneously by LIGO Livingston (blue) and LIGO Hanford (red); see [A\u221716],[V*14]",
+   "page": 25,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "2.1",
+   "title": "Schematic representation of the outgoing (left) and incoming (right) solutions to (2.1.3)",
+   "page": 33,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "2.2",
+   "title": "An illustration of the outgoing property for the wave equation. The values u(t, x), u(t\u2032, x\u2032) are obtained by integrating \u22121",
+   "page": 35,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "2.3",
+   "title": "Consider a potential V \u2208C1",
+   "page": 46,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "2.4",
+   "title": "The contour used to obtain the resonance expansion",
+   "page": 51,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "2.5",
+   "title": "The distributions X and Y appearing in (2.4.18) are de\ufb01ned as follows: suppose that the convex hull of supp V is given by [a, b] and solve (\u22022",
+   "page": 60,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "2.6",
+   "title": "A more accurate spectral interpretation is given in terms of the Kre\u02d8\u0131n spectral shift function \u2013 see Yafaev [Ya92, Chapter 8] and [Ya09, Chapter 9]",
+   "page": 70,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "2.7",
+   "title": "Curve \u0393 used in complex scaling. The curve is given by x 7\u2192x + ig(x) for a C\u221efunction g satisfying g(x) = 0 for \u2212R \u2264x \u2264R and g(x) = x tan \u03b8 for |x| su\ufb03ciently large, where \u03b8 is a given constant",
+   "page": 81,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "81"
+  },
+  {
+   "kind": "figure",
+   "number": "2.8",
+   "title": "Curve \u0393 used in some PML (perfectly matched layer) computations. A typical curve is given by a function R \u220bx 7\u2192x + ig(x)",
+   "page": 83,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "2.9",
+   "title": "Numerically computed values e1/h Im z(h) for z(h) in Theorem 2.27 compared to the semiclassical approximation given there",
+   "page": 94,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "2.10",
+   "title": "The potential V from Theorem 2.27",
+   "page": 95,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "3.1",
+   "title": "Contour deformation used to de\ufb01ne R0(\u03bb) for Im \u03bb \u22650",
+   "page": 114,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "3.2",
+   "title": "Contour deformations used to de\ufb01ne R0(\u03bb) for \u03bb > 0 for n odd. Because of the orientation R0(e\u2212\u03c0i\u03bb) = R0(\u03bb) for \u03bb > 0 and the",
+   "page": 115,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "3.3",
+   "title": "Contour deformations used to de\ufb01ne R0(\u03bb) for \u03bb > 0 for n even. Now R0(e\u2212\u03c0i\u03bb) = R0(\u03bb) can be expressed using an integral ovegral over the circular contour which doubles rather than gets absorbed",
+   "page": 116,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "3.4",
+   "title": "Schematic presentation of plane and spherical waves: a plane wave hits the perturbation and produces an additional spherical wave",
+   "page": 154,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "3.5",
+   "title": "The contour \u03b3\u03b5 in the proof of Lemma 3.52 and the domain \u2126(shaded)",
+   "page": 178,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "3.6",
+   "title": "Contours in the z-plane (z = \u03bb2) used to express e\u2212tPV \u2212",
+   "page": 209,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "4.1",
+   "title": "An example of trapped trajectories in obstacle scattering",
+   "page": 227,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "4.2",
+   "title": "The shaded region is the fundamental domain (4.4.33) of SL2(Z) used in Example 3. Every region determined by circles and lines is a fundamental domain",
+   "page": 270,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "4.3",
+   "title": "The resonances as eigenvalues the scaled operator P\u03b8, pictured on the z-plane. (On the \u03bb-plane the angle would be \u03b8 rather than 2\u03b8.)",
+   "page": 289,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "4.4",
+   "title": "Support properties of operators appearing in the proof",
+   "page": 299,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "4.5",
+   "title": "Supports of \u03c8a, 1 \u2212\u03c70 and Ga(t) showing the validity of (4.6.32). The cone represents the support of U(t \u2212s) in the Duhamel formula",
+   "page": 305,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "5.1",
+   "title": "(a) The hyperbolic cylinder Rv \u00d7 S1",
+   "page": 316,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "5.2",
+   "title": "(a) An example of a convex co-compact hyperbolic surface: three-funnel surface with geodesic neck lengths \u21131, \u21132, \u21133. (b) Resonances for the three-funnel surface with \u21131 = \u21132 = \u21133 = 7, computed numerically by Borthwick and Weich [Bo14, BW14]. See [Bo16, Chapter 16] for more numerical results",
+   "page": 317,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "5.3",
+   "title": "The even extension X = M \u222aY",
+   "page": 326,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "5.4",
+   "title": "We have (5.4.7)",
+   "page": 331,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "331"
+  },
+  {
+   "kind": "figure",
+   "number": "5.5",
+   "title": "The \ufb02ow of \u27e8\u03be\u27e9\u22121Hp, with p given by (5.3.13), projected to the x1, \u03be1 plane",
+   "page": 334,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "5.6",
+   "title": "The graph of the left-hand side of (5.4.27), as a function of \u03be1",
+   "page": 336,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "5.7",
+   "title": "A phase space picture of the proof of (5.5.27), on the left, and (5.5.28), on the right. The coordinates are same as in Figure 5.5, in particular the dashed line is {x1 = 0}. For (5.5.27), we use hyperbolic estimates to bound u via \u03c71u; \u03c71 is controlled by A0, A\u00b1; and A\u00b1 are controlled using high re",
+   "page": 345,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "5.8",
+   "title": "The light cones and a timelike curve on the spacetime associated to the hyperbolic cylinder. The event horizons are {r = \u00b11}",
+   "page": 361,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "6.1",
+   "title": "Example of Hamiltonian dynamics of the symbol p(x, \u03be) =",
+   "page": 383,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "6.2",
+   "title": "A barrier-top potential and the corresponding phase space dynamics, with the sets \u0393\u00b1",
+   "page": 402,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "6.3",
+   "title": "The function b\u03c1 used in the proof of Lemma 6.19",
+   "page": 408,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "6.4",
+   "title": "Plots of w = w\u03b4(r) and m = m\u03b4(r) de\ufb01ned in (6.5.3) and (6.5.7) respectively for \u03b4 = 0.4",
+   "page": 418,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "7.1",
+   "title": "An example of a potential for which the assumption of the example in \u00a77.3 are satis\ufb01ed. It is a classical example from molecular dynamics: a cross-section of the energy surface of formaldehyde, H2CO",
+   "page": 446,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "7.2",
+   "title": "A surface with a Euclidean end (the \u201cstand\u201d). The elliptic trajectory around the largest cross-section generates real quasimodes",
+   "page": 448,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "7.3",
+   "title": "The two discs D(E(h), 2\u2212j\u03b5(h)), j = 0, 1 used in the proof of Theorem 7.6: absence of resonances in D(E(h), \u03b5(h)) and Theorem 7.5 imply bounds on the resolvent in D((E(h), 1",
+   "page": 450,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "7.4",
+   "title": "Examples of one-dimensional potentials illustrating condition (7.3.2): the component of in\ufb01nity is non trapping (that is (7.3.2) holds) in cases (a),(b),(c) but not (d)",
+   "page": 451,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "7.5",
+   "title": "The regions \u2126and W in Theorem 7.9",
+   "page": 455,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "7.6",
+   "title": "An example of energy levels to which Theorems 7.15, 7.16 and 7.18 apply. In the case of a homoclinic orbit we can still use Theorem 7.18 but there is no leading term contribution \u2013 see Bony\u2013Fujiie\u2013 Ramond\u2013Zerzeri [B\u221716] for a detailed discussion of many interesting cases and for references",
+   "page": 467,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "7.7",
+   "title": "The almost analytic continuation and the contour deformation for the semiclassical expansion",
+   "page": 472,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "7.8",
+   "title": "An admissible contour for even dimensions",
+   "page": 478,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "7.9",
+   "title": "The almost analytic continuation and the contour deformation for part 2 of Exercise 7.4",
+   "page": 479,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  }
+ ],
+ "pages": [
+  {
+   "physical": 1,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 2,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 3,
+   "label": "3",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 5,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 6,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 7,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 8,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 9,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 10,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 11,
+   "label": "11",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 12,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 13,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 14,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 15,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 16,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 17,
+   "label": "17",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 18,
+   "label": "18",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 19,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 20,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 21,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 22,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 23,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 24,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 25,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 26,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 27,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 28,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 29,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 30,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 31,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 32,
+   "label": "32",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 33,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 34,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 35,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 36,
+   "label": "36",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 37,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 38,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 39,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 40,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 41,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 42,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 43,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 44,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 45,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 46,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 47,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 48,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 49,
+   "label": "49",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 50,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 51,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 52,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 53,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 54,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 55,
+   "label": "55",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 56,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 57,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 58,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 59,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 60,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 61,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 62,
+   "label": "62",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 63,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 64,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 65,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 66,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 67,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 68,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 69,
+   "label": "69",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 70,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 71,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 72,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 73,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 74,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 75,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 76,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 77,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 78,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 79,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 80,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 81,
+   "label": "81",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 82,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 83,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 84,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 85,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 86,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 87,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 88,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 89,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 90,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 91,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 92,
+   "label": "92",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 93,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 94,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 95,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 96,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 97,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 98,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 99,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 100,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 101,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 102,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 103,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 104,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 105,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 106,
+   "label": "106",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 107,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 108,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 109,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 110,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 111,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 112,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 113,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 114,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 115,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 116,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 117,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 118,
+   "label": "118",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 119,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 120,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 121,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 122,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 123,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 124,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 125,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 126,
+   "label": "126",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 127,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 128,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 129,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 130,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 131,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 132,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 133,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 134,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 135,
+   "label": "135",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 136,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 137,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 138,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 139,
+   "label": "139",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 140,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 141,
+   "label": "141",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 142,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 143,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 144,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 145,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 146,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 147,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 148,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 149,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 150,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 151,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 152,
+   "label": "152",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 153,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 154,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 155,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 156,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 157,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 158,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 159,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 160,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 161,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 162,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 163,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 164,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 165,
+   "label": "165",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 166,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 167,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 168,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 169,
+   "label": "169",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 170,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 171,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 172,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 173,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 174,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 175,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 176,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 177,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 178,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 179,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 180,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 181,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 182,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 183,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 184,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 185,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 186,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 187,
+   "label": "187",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 188,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 189,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 190,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 191,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 192,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 193,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 194,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 195,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 196,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 197,
+   "label": "197",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 198,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 199,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 200,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 201,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 202,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 203,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 204,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 205,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 206,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 207,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 208,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 209,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 210,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 211,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 212,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 213,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 214,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 215,
+   "label": "215",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 216,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 217,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 218,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 219,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 220,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 221,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 222,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 223,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 224,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 225,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 226,
+   "label": "226",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 227,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 228,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 229,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 230,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 231,
+   "label": "231",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 232,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 233,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 234,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 235,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 236,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 237,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 238,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 239,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 240,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 241,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 242,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 243,
+   "label": "243",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 244,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 245,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 246,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 247,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 248,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 249,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 250,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 251,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 252,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 253,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 254,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 255,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 256,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 257,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 258,
+   "label": "258",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 259,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 260,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 261,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 262,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 263,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 264,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 265,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 266,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 267,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 268,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 269,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 270,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 271,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 272,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 273,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 274,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 275,
+   "label": "275",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 276,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 277,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 278,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 279,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 280,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 281,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 282,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 283,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 284,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 285,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 286,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 287,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 288,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 289,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 290,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 291,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 292,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 293,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 294,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 295,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 296,
+   "label": "296",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 297,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 298,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 299,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 300,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 301,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 302,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 303,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 304,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 305,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 306,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 307,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 308,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 309,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 310,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 311,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 312,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 313,
+   "label": "313",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 314,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 315,
+   "label": "315",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 316,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 317,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 318,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 319,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 320,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 321,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 322,
+   "label": "322",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 323,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 324,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 325,
+   "label": "325",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 326,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 327,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 328,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 329,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 330,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 331,
+   "label": "331",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 332,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 333,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 334,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 335,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 336,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 337,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 338,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 339,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 340,
+   "label": "340",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 341,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 342,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 343,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 344,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 345,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 346,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 347,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 348,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 349,
+   "label": "349",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 350,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 351,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 352,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 353,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 354,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 355,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 356,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 357,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 358,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 359,
+   "label": "359",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 360,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 361,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 362,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 363,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 364,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 365,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 366,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 367,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 368,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 369,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 370,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 371,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 372,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 373,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 374,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 375,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 376,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 377,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 378,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 379,
+   "label": "379",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 380,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 381,
+   "label": "381",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 382,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 383,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 384,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 385,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 386,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 387,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 388,
+   "label": "388",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 389,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 390,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 391,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 392,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 393,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 394,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 395,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 396,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 397,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 398,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 399,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 400,
+   "label": "400",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 401,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 402,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 403,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 404,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 405,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 406,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 407,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 408,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 409,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 410,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 411,
+   "label": "411",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 412,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 413,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 414,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 415,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 416,
+   "label": "416",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 417,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 418,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 419,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 420,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 421,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 422,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 423,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 424,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 425,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 426,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 427,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 428,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 429,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 430,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 431,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 432,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 433,
+   "label": "433",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 434,
+   "label": "434",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 435,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 436,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 437,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 438,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 439,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 440,
+   "label": "440",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 441,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 442,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 443,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 444,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 445,
+   "label": "445",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 446,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 447,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 448,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 449,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 450,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 451,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 452,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 453,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 454,
+   "label": "454",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 455,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 456,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 457,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 458,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 459,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 460,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 461,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 462,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 463,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 464,
+   "label": "464",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 465,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 466,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 467,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 468,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 469,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 470,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 471,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 472,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 473,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 474,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 475,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 476,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 477,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 478,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 479,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 480,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 481,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 482,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 483,
+   "label": "483",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 484,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 485,
+   "label": "485",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 486,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 487,
+   "label": "487",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 488,
+   "label": "488",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 489,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 490,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 491,
+   "label": "491",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 492,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 493,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 494,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 495,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 496,
+   "label": "496",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 497,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 498,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 499,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 500,
+   "label": "500",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 501,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 502,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 503,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 504,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 505,
+   "label": "505",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 506,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 507,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 508,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 509,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 510,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 511,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 512,
+   "label": "512",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 513,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 514,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 515,
+   "label": "515",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 516,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 517,
+   "label": "517",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 518,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 519,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 520,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 521,
+   "label": "521",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 522,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 523,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 524,
+   "label": "524",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 525,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 526,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 527,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 528,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 529,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 530,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 531,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 532,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 533,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 534,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 535,
+   "label": "535",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 536,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 537,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 538,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 539,
+   "label": "539",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 540,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 541,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 542,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 543,
+   "label": "543",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 544,
+   "label": "544",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 545,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 546,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 547,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 548,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 549,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 550,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 551,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 552,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 553,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 554,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 555,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 556,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 557,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 558,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 559,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 560,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 561,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 562,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 563,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 564,
+   "label": "564",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 565,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 566,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 567,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 568,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 569,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 570,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 571,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 572,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 573,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 574,
+   "label": "574",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 575,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 576,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 577,
+   "label": "577",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 578,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 579,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 580,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 581,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 582,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 583,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 584,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 585,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 586,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 587,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 588,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 589,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 590,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 591,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 592,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 593,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 594,
+   "label": "594",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 595,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 596,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 597,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 598,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 599,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 600,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 601,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 602,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 603,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 604,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 605,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 606,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 607,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 608,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 609,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 610,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 611,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 612,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 613,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 614,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 615,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 616,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 617,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 618,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 619,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 620,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 621,
+   "label": "621",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 622,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 623,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 624,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 625,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 626,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 627,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 628,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 629,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 630,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 631,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 632,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 633,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 634,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 635,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 636,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 637,
+   "label": "637",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 638,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 639,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 640,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 3,
+   "n_chars": 138,
+   "n_words": 20,
+   "label_start": null,
+   "label_end": "3"
+  },
+  {
+   "id": "sec-000-preface",
+   "number": null,
+   "title": "PREFACE",
+   "level": 1,
+   "page_start": 3,
+   "page_end": 11,
+   "n_chars": 8891,
+   "n_words": 1371,
+   "label_start": "3",
+   "label_end": "11"
+  },
+  {
+   "id": "sec-001-chapter-1-introduction",
+   "number": null,
+   "title": "Chapter 1. Introduction",
+   "level": 1,
+   "page_start": 11,
+   "page_end": 11,
+   "n_chars": 0,
+   "n_words": 0,
+   "label_start": "11",
+   "label_end": "11"
+  },
+  {
+   "id": "sec-002-11-resonances-in-scattering-theory",
+   "number": "1.1",
+   "title": "Resonances in scattering theory",
+   "level": 2,
+   "page_start": 11,
+   "page_end": 17,
+   "n_chars": 8111,
+   "n_words": 1494,
+   "label_start": "11",
+   "label_end": "17"
+  },
+  {
+   "id": "sec-003-12-semiclassical-study-of-resonances",
+   "number": "1.2",
+   "title": "Semiclassical study of resonances",
+   "level": 2,
+   "page_start": 17,
+   "page_end": 18,
+   "n_chars": 2082,
+   "n_words": 492,
+   "label_start": "17",
+   "label_end": "18"
+  },
+  {
+   "id": "sec-004-13-some-examples",
+   "number": "1.3",
+   "title": "Some examples",
+   "level": 2,
+   "page_start": 18,
+   "page_end": 23,
+   "n_chars": 7739,
+   "n_words": 1246,
+   "label_start": "18",
+   "label_end": null
+  },
+  {
+   "id": "sec-005-14-overview",
+   "number": "1.4",
+   "title": "Overview",
+   "level": 2,
+   "page_start": 23,
+   "page_end": 29,
+   "n_chars": 8203,
+   "n_words": 1272,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-006-part-1-potential-scattering",
+   "number": null,
+   "title": "Part 1. POTENTIAL SCATTERING",
+   "level": 1,
+   "page_start": 29,
+   "page_end": 31,
+   "n_chars": 20,
+   "n_words": 3,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-007-chapter-2-scattering-resonances-in-dimension-one",
+   "number": null,
+   "title": "Chapter 2. Scattering resonances in dimension one",
+   "level": 2,
+   "page_start": 31,
+   "page_end": 32,
+   "n_chars": 760,
+   "n_words": 112,
+   "label_start": null,
+   "label_end": "32"
+  },
+  {
+   "id": "sec-008-21-outgoing-and-incoming-solutions",
+   "number": "2.1",
+   "title": "Outgoing and incoming solutions",
+   "level": 3,
+   "page_start": 32,
+   "page_end": 36,
+   "n_chars": 6221,
+   "n_words": 1211,
+   "label_start": "32",
+   "label_end": "36"
+  },
+  {
+   "id": "sec-009-22-meromorphic-continuation",
+   "number": "2.2",
+   "title": "Meromorphic continuation",
+   "level": 3,
+   "page_start": 36,
+   "page_end": 49,
+   "n_chars": 22996,
+   "n_words": 4669,
+   "label_start": "36",
+   "label_end": "49"
+  },
+  {
+   "id": "sec-010-23-expansions-of-scattered-waves",
+   "number": "2.3",
+   "title": "Expansions of scattered waves",
+   "level": 3,
+   "page_start": 49,
+   "page_end": 55,
+   "n_chars": 8638,
+   "n_words": 1819,
+   "label_start": "49",
+   "label_end": "55"
+  },
+  {
+   "id": "sec-011-24-scattering-matrix-in-dimension-one",
+   "number": "2.4",
+   "title": "Scattering matrix in dimension one",
+   "level": 3,
+   "page_start": 55,
+   "page_end": 62,
+   "n_chars": 10418,
+   "n_words": 2076,
+   "label_start": "55",
+   "label_end": "62"
+  },
+  {
+   "id": "sec-012-25-asymptotics-for-the-counting-function",
+   "number": "2.5",
+   "title": "Asymptotics for the counting function",
+   "level": 3,
+   "page_start": 62,
+   "page_end": 69,
+   "n_chars": 10394,
+   "n_words": 2071,
+   "label_start": "62",
+   "label_end": "69"
+  },
+  {
+   "id": "sec-013-26-trace-and-breitwigner-formulas",
+   "number": "2.6",
+   "title": "Trace and Breit\u2013Wigner formulas",
+   "level": 3,
+   "page_start": 69,
+   "page_end": 81,
+   "n_chars": 17802,
+   "n_words": 3562,
+   "label_start": "69",
+   "label_end": "81"
+  },
+  {
+   "id": "sec-014-27-complex-scaling-in-one-dimension",
+   "number": "2.7",
+   "title": "Complex scaling in one dimension",
+   "level": 3,
+   "page_start": 81,
+   "page_end": 92,
+   "n_chars": 18548,
+   "n_words": 3654,
+   "label_start": "81",
+   "label_end": "92"
+  },
+  {
+   "id": "sec-015-28-semiclassical-study-of-resonances",
+   "number": "2.8",
+   "title": "Semiclassical study of resonances",
+   "level": 3,
+   "page_start": 92,
+   "page_end": 102,
+   "n_chars": 14840,
+   "n_words": 2840,
+   "label_start": "92",
+   "label_end": null
+  },
+  {
+   "id": "sec-016-29-notes",
+   "number": "2.9",
+   "title": "Notes",
+   "level": 3,
+   "page_start": 102,
+   "page_end": 103,
+   "n_chars": 1081,
+   "n_words": 172,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-017-210-exercises",
+   "number": "2.10",
+   "title": "Exercises",
+   "level": 3,
+   "page_start": 103,
+   "page_end": 105,
+   "n_chars": 2222,
+   "n_words": 475,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-018-chapter-3-scattering-resonances-in-odd-dimension",
+   "number": null,
+   "title": "Chapter 3. Scattering resonances in odd dimensions",
+   "level": 2,
+   "page_start": 105,
+   "page_end": 106,
+   "n_chars": 864,
+   "n_words": 131,
+   "label_start": null,
+   "label_end": "106"
+  },
+  {
+   "id": "sec-019-31-free-resolvent-in-odd-dimensions",
+   "number": "3.1",
+   "title": "Free resolvent in odd dimensions",
+   "level": 3,
+   "page_start": 106,
+   "page_end": 118,
+   "n_chars": 17399,
+   "n_words": 3393,
+   "label_start": "106",
+   "label_end": "118"
+  },
+  {
+   "id": "sec-020-32-meromorphic-continuation",
+   "number": "3.2",
+   "title": "Meromorphic continuation",
+   "level": 3,
+   "page_start": 118,
+   "page_end": 126,
+   "n_chars": 12849,
+   "n_words": 2593,
+   "label_start": "118",
+   "label_end": "126"
+  },
+  {
+   "id": "sec-021-33-resolvent-at-zero-energy",
+   "number": "3.3",
+   "title": "Resolvent at zero energy",
+   "level": 3,
+   "page_start": 126,
+   "page_end": 135,
+   "n_chars": 12760,
+   "n_words": 2718,
+   "label_start": "126",
+   "label_end": "135"
+  },
+  {
+   "id": "sec-022-34-upper-bounds-on-the-number-of-resonances",
+   "number": "3.4",
+   "title": "Upper bounds on the number of resonances",
+   "level": 3,
+   "page_start": 135,
+   "page_end": 139,
+   "n_chars": 5742,
+   "n_words": 1065,
+   "label_start": "135",
+   "label_end": "139"
+  },
+  {
+   "id": "sec-023-35-complex-valued-potentials-with-no-resonances",
+   "number": "3.5",
+   "title": "Complex valued potentials with no resonances",
+   "level": 3,
+   "page_start": 139,
+   "page_end": 141,
+   "n_chars": 2740,
+   "n_words": 523,
+   "label_start": "139",
+   "label_end": "141"
+  },
+  {
+   "id": "sec-024-36-outgoing-solutions-and-rellichs-theorem",
+   "number": "3.6",
+   "title": "Outgoing solutions and Rellich's theorem",
+   "level": 3,
+   "page_start": 141,
+   "page_end": 152,
+   "n_chars": 16210,
+   "n_words": 3229,
+   "label_start": "141",
+   "label_end": "152"
+  },
+  {
+   "id": "sec-025-37-the-scattering-matrix",
+   "number": "3.7",
+   "title": "The scattering matrix",
+   "level": 3,
+   "page_start": 152,
+   "page_end": 165,
+   "n_chars": 19594,
+   "n_words": 3754,
+   "label_start": "152",
+   "label_end": "165"
+  },
+  {
+   "id": "sec-026-38-more-on-distorted-plane-waves",
+   "number": "3.8",
+   "title": "More on distorted plane waves",
+   "level": 3,
+   "page_start": 165,
+   "page_end": 169,
+   "n_chars": 6051,
+   "n_words": 1206,
+   "label_start": "165",
+   "label_end": "169"
+  },
+  {
+   "id": "sec-027-39-the-birmankre\u012dn-trace-formula",
+   "number": "3.9",
+   "title": "The Birman\u2013Kre\u012dn trace formula",
+   "level": 3,
+   "page_start": 169,
+   "page_end": 187,
+   "n_chars": 26678,
+   "n_words": 5175,
+   "label_start": "169",
+   "label_end": "187"
+  },
+  {
+   "id": "sec-028-310-the-melrose-trace-formula",
+   "number": "3.10",
+   "title": "The Melrose trace formula",
+   "level": 3,
+   "page_start": 187,
+   "page_end": 197,
+   "n_chars": 13376,
+   "n_words": 2729,
+   "label_start": "187",
+   "label_end": "197"
+  },
+  {
+   "id": "sec-029-311-scattering-asymptotics",
+   "number": "3.11",
+   "title": "Scattering asymptotics",
+   "level": 3,
+   "page_start": 197,
+   "page_end": 215,
+   "n_chars": 26963,
+   "n_words": 5262,
+   "label_start": "197",
+   "label_end": "215"
+  },
+  {
+   "id": "sec-030-312-existence-of-resonances-for-real-potentials",
+   "number": "3.12",
+   "title": "Existence of resonances for real potentials",
+   "level": 3,
+   "page_start": 215,
+   "page_end": 217,
+   "n_chars": 3036,
+   "n_words": 639,
+   "label_start": "215",
+   "label_end": null
+  },
+  {
+   "id": "sec-031-313-notes",
+   "number": "3.13",
+   "title": "Notes",
+   "level": 3,
+   "page_start": 217,
+   "page_end": 220,
+   "n_chars": 7167,
+   "n_words": 1168,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-032-314-exercises",
+   "number": "3.14",
+   "title": "Exercises",
+   "level": 3,
+   "page_start": 220,
+   "page_end": 223,
+   "n_chars": 4704,
+   "n_words": 909,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-033-part-2-geometric-scattering",
+   "number": null,
+   "title": "Part 2. GEOMETRIC SCATTERING",
+   "level": 1,
+   "page_start": 223,
+   "page_end": 225,
+   "n_chars": 20,
+   "n_words": 3,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-034-chapter-4-black-box-scattering-in-rn",
+   "number": null,
+   "title": "Chapter 4. Black box scattering in Rn",
+   "level": 2,
+   "page_start": 225,
+   "page_end": 226,
+   "n_chars": 2144,
+   "n_words": 350,
+   "label_start": null,
+   "label_end": "226"
+  },
+  {
+   "id": "sec-035-41-general-assumptions",
+   "number": "4.1",
+   "title": "General assumptions",
+   "level": 3,
+   "page_start": 226,
+   "page_end": 231,
+   "n_chars": 6281,
+   "n_words": 1206,
+   "label_start": "226",
+   "label_end": "231"
+  },
+  {
+   "id": "sec-036-42-meromorphic-continuation",
+   "number": "4.2",
+   "title": "Meromorphic continuation",
+   "level": 3,
+   "page_start": 231,
+   "page_end": 243,
+   "n_chars": 19195,
+   "n_words": 3703,
+   "label_start": "231",
+   "label_end": "243"
+  },
+  {
+   "id": "sec-037-43-upper-bounds-on-the-number-of-resonances",
+   "number": "4.3",
+   "title": "Upper bounds on the number of resonances",
+   "level": 3,
+   "page_start": 243,
+   "page_end": 258,
+   "n_chars": 22863,
+   "n_words": 4393,
+   "label_start": "243",
+   "label_end": "258"
+  },
+  {
+   "id": "sec-038-44-plane-waves-and-the-scattering-matrix",
+   "number": "4.4",
+   "title": "Plane waves and the scattering matrix",
+   "level": 3,
+   "page_start": 258,
+   "page_end": 275,
+   "n_chars": 27950,
+   "n_words": 5473,
+   "label_start": "258",
+   "label_end": "275"
+  },
+  {
+   "id": "sec-039-45-complex-scaling",
+   "number": "4.5",
+   "title": "Complex scaling",
+   "level": 3,
+   "page_start": 275,
+   "page_end": 296,
+   "n_chars": 35654,
+   "n_words": 7441,
+   "label_start": "275",
+   "label_end": "296"
+  },
+  {
+   "id": "sec-040-46-singularities-and-resonance-free-regions",
+   "number": "4.6",
+   "title": "Singularities and resonance free regions",
+   "level": 3,
+   "page_start": 296,
+   "page_end": 308,
+   "n_chars": 17934,
+   "n_words": 3465,
+   "label_start": "296",
+   "label_end": null
+  },
+  {
+   "id": "sec-041-47-notes",
+   "number": "4.7",
+   "title": "Notes",
+   "level": 3,
+   "page_start": 308,
+   "page_end": 310,
+   "n_chars": 6307,
+   "n_words": 955,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-042-48-exercises",
+   "number": "4.8",
+   "title": "Exercises",
+   "level": 3,
+   "page_start": 310,
+   "page_end": 313,
+   "n_chars": 2549,
+   "n_words": 485,
+   "label_start": null,
+   "label_end": "313"
+  },
+  {
+   "id": "sec-043-chapter-5-scattering-on-hyperbolic-manifolds",
+   "number": null,
+   "title": "Chapter 5. Scattering on hyperbolic manifolds",
+   "level": 2,
+   "page_start": 313,
+   "page_end": 315,
+   "n_chars": 3332,
+   "n_words": 555,
+   "label_start": "313",
+   "label_end": "315"
+  },
+  {
+   "id": "sec-044-51-asymptotically-hyperbolic-manifolds",
+   "number": "5.1",
+   "title": "Asymptotically hyperbolic manifolds",
+   "level": 3,
+   "page_start": 315,
+   "page_end": 322,
+   "n_chars": 13549,
+   "n_words": 2410,
+   "label_start": "315",
+   "label_end": "322"
+  },
+  {
+   "id": "sec-045-52-a-motivating-example",
+   "number": "5.2",
+   "title": "A motivating example",
+   "level": 3,
+   "page_start": 322,
+   "page_end": 325,
+   "n_chars": 5090,
+   "n_words": 1018,
+   "label_start": "322",
+   "label_end": "325"
+  },
+  {
+   "id": "sec-046-53-the-modified-laplacian",
+   "number": "5.3",
+   "title": "The modified Laplacian",
+   "level": 3,
+   "page_start": 325,
+   "page_end": 331,
+   "n_chars": 10321,
+   "n_words": 2113,
+   "label_start": "325",
+   "label_end": "331"
+  },
+  {
+   "id": "sec-047-54-phase-space-dynamics",
+   "number": "5.4",
+   "title": "Phase space dynamics",
+   "level": 3,
+   "page_start": 331,
+   "page_end": 340,
+   "n_chars": 14248,
+   "n_words": 2828,
+   "label_start": "331",
+   "label_end": "340"
+  },
+  {
+   "id": "sec-048-55-propagation-estimates",
+   "number": "5.5",
+   "title": "Propagation estimates",
+   "level": 3,
+   "page_start": 340,
+   "page_end": 349,
+   "n_chars": 16687,
+   "n_words": 3023,
+   "label_start": "340",
+   "label_end": "349"
+  },
+  {
+   "id": "sec-049-56-meromorphic-continuation",
+   "number": "5.6",
+   "title": "Meromorphic continuation",
+   "level": 3,
+   "page_start": 349,
+   "page_end": 359,
+   "n_chars": 19307,
+   "n_words": 3618,
+   "label_start": "349",
+   "label_end": "359"
+  },
+  {
+   "id": "sec-050-57-applications-to-general-relativity",
+   "number": "5.7",
+   "title": "Applications to general relativity",
+   "level": 3,
+   "page_start": 359,
+   "page_end": 370,
+   "n_chars": 21421,
+   "n_words": 4027,
+   "label_start": "359",
+   "label_end": null
+  },
+  {
+   "id": "sec-051-58-notes",
+   "number": "5.8",
+   "title": "Notes",
+   "level": 3,
+   "page_start": 370,
+   "page_end": 372,
+   "n_chars": 4922,
+   "n_words": 810,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-052-59-exercises",
+   "number": "5.9",
+   "title": "Exercises",
+   "level": 3,
+   "page_start": 372,
+   "page_end": 377,
+   "n_chars": 9562,
+   "n_words": 1832,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-053-part-3-resonances-in-the-semiclassical-limit",
+   "number": null,
+   "title": "Part 3. RESONANCES IN THE SEMICLASSICAL LIMIT",
+   "level": 1,
+   "page_start": 377,
+   "page_end": 379,
+   "n_chars": 33,
+   "n_words": 5,
+   "label_start": null,
+   "label_end": "379"
+  },
+  {
+   "id": "sec-054-chapter-6-resonance-free-regions",
+   "number": null,
+   "title": "Chapter 6. Resonance free regions",
+   "level": 2,
+   "page_start": 379,
+   "page_end": 381,
+   "n_chars": 3123,
+   "n_words": 568,
+   "label_start": "379",
+   "label_end": "381"
+  },
+  {
+   "id": "sec-055-61-geometry-of-trapping",
+   "number": "6.1",
+   "title": "Geometry of trapping",
+   "level": 3,
+   "page_start": 381,
+   "page_end": 388,
+   "n_chars": 11853,
+   "n_words": 2329,
+   "label_start": "381",
+   "label_end": "388"
+  },
+  {
+   "id": "sec-056-62-resonances-in-strips",
+   "number": "6.2",
+   "title": "Resonances in strips",
+   "level": 3,
+   "page_start": 388,
+   "page_end": 400,
+   "n_chars": 21254,
+   "n_words": 3973,
+   "label_start": "388",
+   "label_end": "400"
+  },
+  {
+   "id": "sec-057-63-normally-hyperbolic-trapping",
+   "number": "6.3",
+   "title": "Normally hyperbolic trapping",
+   "level": 3,
+   "page_start": 400,
+   "page_end": 411,
+   "n_chars": 18022,
+   "n_words": 3390,
+   "label_start": "400",
+   "label_end": "411"
+  },
+  {
+   "id": "sec-058-64-logarithmic-resonance-free-regions",
+   "number": "6.4",
+   "title": "Logarithmic resonance free regions",
+   "level": 3,
+   "page_start": 411,
+   "page_end": 416,
+   "n_chars": 8196,
+   "n_words": 1640,
+   "label_start": "411",
+   "label_end": "416"
+  },
+  {
+   "id": "sec-059-65-lower-bounds-on-resonance-widths",
+   "number": "6.5",
+   "title": "Lower bounds on resonance widths",
+   "level": 3,
+   "page_start": 416,
+   "page_end": 426,
+   "n_chars": 13697,
+   "n_words": 2779,
+   "label_start": "416",
+   "label_end": null
+  },
+  {
+   "id": "sec-060-66-notes",
+   "number": "6.6",
+   "title": "Notes",
+   "level": 3,
+   "page_start": 426,
+   "page_end": 429,
+   "n_chars": 6900,
+   "n_words": 1065,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-061-67-exercises",
+   "number": "6.7",
+   "title": "Exercises",
+   "level": 3,
+   "page_start": 429,
+   "page_end": 433,
+   "n_chars": 6001,
+   "n_words": 1203,
+   "label_start": null,
+   "label_end": "433"
+  },
+  {
+   "id": "sec-062-chapter-7-resonances-and-trapping",
+   "number": null,
+   "title": "Chapter 7. Resonances and trapping",
+   "level": 2,
+   "page_start": 433,
+   "page_end": 434,
+   "n_chars": 1243,
+   "n_words": 192,
+   "label_start": "433",
+   "label_end": "434"
+  },
+  {
+   "id": "sec-063-71-lower-bounds-on-the-resolvent",
+   "number": "7.1",
+   "title": "Lower bounds on the resolvent",
+   "level": 3,
+   "page_start": 434,
+   "page_end": 440,
+   "n_chars": 8129,
+   "n_words": 1591,
+   "label_start": "434",
+   "label_end": "440"
+  },
+  {
+   "id": "sec-064-72-semiclassical-growth-estimates",
+   "number": "7.2",
+   "title": "Semiclassical growth estimates",
+   "level": 3,
+   "page_start": 440,
+   "page_end": 445,
+   "n_chars": 8431,
+   "n_words": 1672,
+   "label_start": "440",
+   "label_end": "445"
+  },
+  {
+   "id": "sec-065-73-from-quasimodes-to-resonances",
+   "number": "7.3",
+   "title": "From quasimodes to resonances",
+   "level": 3,
+   "page_start": 445,
+   "page_end": 454,
+   "n_chars": 13044,
+   "n_words": 2365,
+   "label_start": "445",
+   "label_end": "454"
+  },
+  {
+   "id": "sec-066-74-the-sj\u00f6strand-trace-formula",
+   "number": "7.4",
+   "title": "The Sj\u00f6strand trace formula",
+   "level": 3,
+   "page_start": 454,
+   "page_end": 464,
+   "n_chars": 15264,
+   "n_words": 3047,
+   "label_start": "454",
+   "label_end": "464"
+  },
+  {
+   "id": "sec-067-75-resonance-expansions-for-strong-trapping",
+   "number": "7.5",
+   "title": "Resonance expansions for strong trapping",
+   "level": 3,
+   "page_start": 464,
+   "page_end": 475,
+   "n_chars": 17859,
+   "n_words": 3321,
+   "label_start": "464",
+   "label_end": null
+  },
+  {
+   "id": "sec-068-76-notes",
+   "number": "7.6",
+   "title": "Notes",
+   "level": 3,
+   "page_start": 475,
+   "page_end": 476,
+   "n_chars": 2241,
+   "n_words": 362,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-069-77-exercises",
+   "number": "7.7",
+   "title": "Exercises",
+   "level": 3,
+   "page_start": 476,
+   "page_end": 483,
+   "n_chars": 6780,
+   "n_words": 1192,
+   "label_start": null,
+   "label_end": "483"
+  },
+  {
+   "id": "sec-070-a1-basic-notation",
+   "number": null,
+   "title": "A.1. Basic notation",
+   "level": 3,
+   "page_start": 483,
+   "page_end": 484,
+   "n_chars": 902,
+   "n_words": 200,
+   "label_start": "483",
+   "label_end": null
+  },
+  {
+   "id": "sec-071-a2-functions",
+   "number": null,
+   "title": "A.2. Functions",
+   "level": 3,
+   "page_start": 484,
+   "page_end": 485,
+   "n_chars": 697,
+   "n_words": 173,
+   "label_start": null,
+   "label_end": "485"
+  },
+  {
+   "id": "sec-072-a4-operators",
+   "number": null,
+   "title": "A.4. Operators",
+   "level": 3,
+   "page_start": 485,
+   "page_end": 485,
+   "n_chars": 212,
+   "n_words": 38,
+   "label_start": "485",
+   "label_end": "485"
+  },
+  {
+   "id": "sec-073-a3-spaces-of-functions",
+   "number": null,
+   "title": "A.3. Spaces of functions",
+   "level": 3,
+   "page_start": 485,
+   "page_end": 486,
+   "n_chars": 1531,
+   "n_words": 288,
+   "label_start": "485",
+   "label_end": null
+  },
+  {
+   "id": "sec-074-a5-estimates",
+   "number": null,
+   "title": "A.5. Estimates",
+   "level": 3,
+   "page_start": 486,
+   "page_end": 487,
+   "n_chars": 695,
+   "n_words": 147,
+   "label_start": null,
+   "label_end": "487"
+  },
+  {
+   "id": "sec-075-a6-tempered-distributions",
+   "number": null,
+   "title": "A.6. Tempered distributions",
+   "level": 3,
+   "page_start": 487,
+   "page_end": 488,
+   "n_chars": 1420,
+   "n_words": 298,
+   "label_start": "487",
+   "label_end": "488"
+  },
+  {
+   "id": "sec-076-a7-distributions-on-manifolds-and-schwartz-kerne",
+   "number": null,
+   "title": "A.7. Distributions on manifolds and Schwartz kernels",
+   "level": 3,
+   "page_start": 488,
+   "page_end": 491,
+   "n_chars": 3463,
+   "n_words": 672,
+   "label_start": "488",
+   "label_end": "491"
+  },
+  {
+   "id": "sec-077-appendix-b-spectral-theory",
+   "number": null,
+   "title": "Appendix B. Spectral theory",
+   "level": 2,
+   "page_start": 491,
+   "page_end": 491,
+   "n_chars": 204,
+   "n_words": 29,
+   "label_start": "491",
+   "label_end": "491"
+  },
+  {
+   "id": "sec-078-b1-spectral-theory-of-self-adjoint-operators",
+   "number": null,
+   "title": "B.1. Spectral theory of self-adjoint operators",
+   "level": 3,
+   "page_start": 491,
+   "page_end": 496,
+   "n_chars": 6464,
+   "n_words": 1246,
+   "label_start": "491",
+   "label_end": "496"
+  },
+  {
+   "id": "sec-079-b2-functional-calculus",
+   "number": null,
+   "title": "B.2. Functional calculus",
+   "level": 3,
+   "page_start": 496,
+   "page_end": 496,
+   "n_chars": 1097,
+   "n_words": 207,
+   "label_start": "496",
+   "label_end": "496"
+  },
+  {
+   "id": "sec-080-b3-singular-values",
+   "number": null,
+   "title": "B.3. Singular values",
+   "level": 3,
+   "page_start": 496,
+   "page_end": 500,
+   "n_chars": 4520,
+   "n_words": 887,
+   "label_start": "496",
+   "label_end": "500"
+  },
+  {
+   "id": "sec-081-b4-the-trace-class",
+   "number": null,
+   "title": "B.4. The trace class",
+   "level": 3,
+   "page_start": 500,
+   "page_end": 505,
+   "n_chars": 6587,
+   "n_words": 1326,
+   "label_start": "500",
+   "label_end": "505"
+  },
+  {
+   "id": "sec-082-b5-weyl-inequalities-and-fredholm-determinants",
+   "number": null,
+   "title": "B.5. Weyl inequalities and Fredholm determinants",
+   "level": 3,
+   "page_start": 505,
+   "page_end": 512,
+   "n_chars": 10758,
+   "n_words": 2133,
+   "label_start": "505",
+   "label_end": "512"
+  },
+  {
+   "id": "sec-083-b6-lidski\u012ds-theorem",
+   "number": null,
+   "title": "B.6. Lidski\u012d's theorem",
+   "level": 3,
+   "page_start": 512,
+   "page_end": 514,
+   "n_chars": 3346,
+   "n_words": 647,
+   "label_start": "512",
+   "label_end": null
+  },
+  {
+   "id": "sec-084-b7-notes",
+   "number": null,
+   "title": "B.7. Notes",
+   "level": 3,
+   "page_start": 514,
+   "page_end": 514,
+   "n_chars": 264,
+   "n_words": 37,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-085-b8-exercises",
+   "number": null,
+   "title": "B.8. Exercises",
+   "level": 3,
+   "page_start": 514,
+   "page_end": 515,
+   "n_chars": 323,
+   "n_words": 76,
+   "label_start": null,
+   "label_end": "515"
+  },
+  {
+   "id": "sec-086-appendix-c-fredholm-theory",
+   "number": null,
+   "title": "Appendix C. Fredholm theory",
+   "level": 2,
+   "page_start": 515,
+   "page_end": 515,
+   "n_chars": 281,
+   "n_words": 42,
+   "label_start": "515",
+   "label_end": "515"
+  },
+  {
+   "id": "sec-087-c1-grushin-problems",
+   "number": null,
+   "title": "C.1. Grushin problems",
+   "level": 3,
+   "page_start": 515,
+   "page_end": 517,
+   "n_chars": 1684,
+   "n_words": 348,
+   "label_start": "515",
+   "label_end": "517"
+  },
+  {
+   "id": "sec-088-c2-fredholm-operators",
+   "number": null,
+   "title": "C.2. Fredholm operators",
+   "level": 3,
+   "page_start": 517,
+   "page_end": 521,
+   "n_chars": 6221,
+   "n_words": 1320,
+   "label_start": "517",
+   "label_end": "521"
+  },
+  {
+   "id": "sec-089-c3-meromorphic-continuation-of-operators",
+   "number": null,
+   "title": "C.3. Meromorphic continuation of operators",
+   "level": 3,
+   "page_start": 521,
+   "page_end": 524,
+   "n_chars": 5007,
+   "n_words": 988,
+   "label_start": "521",
+   "label_end": "524"
+  },
+  {
+   "id": "sec-090-c4-gohbergsigal-theory",
+   "number": null,
+   "title": "C.4. Gohberg\u2013Sigal theory",
+   "level": 3,
+   "page_start": 524,
+   "page_end": 532,
+   "n_chars": 11943,
+   "n_words": 2491,
+   "label_start": "524",
+   "label_end": null
+  },
+  {
+   "id": "sec-091-c5-notes",
+   "number": null,
+   "title": "C.5. Notes",
+   "level": 3,
+   "page_start": 532,
+   "page_end": 532,
+   "n_chars": 571,
+   "n_words": 83,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-092-c6-exercises",
+   "number": null,
+   "title": "C.6. Exercises",
+   "level": 3,
+   "page_start": 532,
+   "page_end": 535,
+   "n_chars": 1482,
+   "n_words": 310,
+   "label_start": null,
+   "label_end": "535"
+  },
+  {
+   "id": "sec-093-appendix-d-complex-analysis",
+   "number": null,
+   "title": "Appendix D. Complex analysis",
+   "level": 2,
+   "page_start": 535,
+   "page_end": 535,
+   "n_chars": 47,
+   "n_words": 7,
+   "label_start": "535",
+   "label_end": "535"
+  },
+  {
+   "id": "sec-094-d1-general-facts",
+   "number": null,
+   "title": "D.1. General facts",
+   "level": 3,
+   "page_start": 535,
+   "page_end": 539,
+   "n_chars": 5425,
+   "n_words": 1142,
+   "label_start": "535",
+   "label_end": "539"
+  },
+  {
+   "id": "sec-095-d2-entire-functions",
+   "number": null,
+   "title": "D.2. Entire functions",
+   "level": 3,
+   "page_start": 539,
+   "page_end": 543,
+   "n_chars": 3969,
+   "n_words": 819,
+   "label_start": "539",
+   "label_end": "543"
+  },
+  {
+   "id": "sec-096-appendix-e-semiclassical-analysis",
+   "number": null,
+   "title": "Appendix E. Semiclassical analysis",
+   "level": 2,
+   "page_start": 543,
+   "page_end": 544,
+   "n_chars": 1037,
+   "n_words": 167,
+   "label_start": "543",
+   "label_end": "544"
+  },
+  {
+   "id": "sec-097-e1-pseudodifferential-operators",
+   "number": null,
+   "title": "E.1. Pseudodifferential operators",
+   "level": 3,
+   "page_start": 544,
+   "page_end": 564,
+   "n_chars": 40259,
+   "n_words": 7567,
+   "label_start": "544",
+   "label_end": "564"
+  },
+  {
+   "id": "sec-098-e2-wavefront-sets-and-ellipticity",
+   "number": null,
+   "title": "E.2. Wavefront sets and ellipticity",
+   "level": 3,
+   "page_start": 564,
+   "page_end": 574,
+   "n_chars": 17403,
+   "n_words": 3265,
+   "label_start": "564",
+   "label_end": "574"
+  },
+  {
+   "id": "sec-099-e3-semiclassical-defect-measures",
+   "number": null,
+   "title": "E.3. Semiclassical defect measures",
+   "level": 3,
+   "page_start": 574,
+   "page_end": 577,
+   "n_chars": 5064,
+   "n_words": 971,
+   "label_start": "574",
+   "label_end": "577"
+  },
+  {
+   "id": "sec-100-e4-propagation-estimates",
+   "number": null,
+   "title": "E.4. Propagation estimates",
+   "level": 3,
+   "page_start": 577,
+   "page_end": 594,
+   "n_chars": 29485,
+   "n_words": 5671,
+   "label_start": "577",
+   "label_end": "594"
+  },
+  {
+   "id": "sec-101-e5-hyperbolic-estimates",
+   "number": null,
+   "title": "E.5. Hyperbolic estimates",
+   "level": 3,
+   "page_start": 594,
+   "page_end": 610,
+   "n_chars": 30477,
+   "n_words": 5863,
+   "label_start": "594",
+   "label_end": null
+  },
+  {
+   "id": "sec-102-e6-notes",
+   "number": null,
+   "title": "E.6. Notes",
+   "level": 3,
+   "page_start": 610,
+   "page_end": 611,
+   "n_chars": 411,
+   "n_words": 58,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-103-e7-exercises",
+   "number": null,
+   "title": "E.7. Exercises",
+   "level": 3,
+   "page_start": 611,
+   "page_end": 621,
+   "n_chars": 17990,
+   "n_words": 3451,
+   "label_start": null,
+   "label_end": "621"
+  },
+  {
+   "id": "sec-104-bibliography",
+   "number": null,
+   "title": "Bibliography",
+   "level": 2,
+   "page_start": 621,
+   "page_end": 637,
+   "n_chars": 47383,
+   "n_words": 6653,
+   "label_start": "621",
+   "label_end": "637"
+  },
+  {
+   "id": "sec-105-index",
+   "number": null,
+   "title": "Index",
+   "level": 2,
+   "page_start": 637,
+   "page_end": 640,
+   "n_chars": 6901,
+   "n_words": 1020,
+   "label_start": "637",
+   "label_end": null
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 11,
+  "likely_scanned": false,
+  "toc_entries": 108,
+  "toc_inferred_entries": 0,
+  "figure_entries": 54,
+  "figure_sequence_gaps": [
+   "figure 1.10"
+  ],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "toc_alignment": {
+   "listed_not_found": {
+    "count": 23,
+    "items": [
+     "\u00a71.4. Overview",
+     "\u00a72.9. Notes",
+     "\u00a72.10. Exercises",
+     "\u00a73.13. Notes",
+     "\u00a73.14. Exercises",
+     "\u00a74.7. Notes",
+     "\u00a74.8. Exercises",
+     "\u00a75.8. Notes",
+     "\u00a75.9. Exercises",
+     "Contents",
+     "\u00a76.6. Notes",
+     "\u00a76.7. Exercises",
+     "\u00a77.6. Notes",
+     "\u00a77.7. Exercises",
+     "\u00a7A.2. Functions",
+     "\u00a7A.4. Operators",
+     "\u00a7A.5. Estimates",
+     "\u00a7B.7. Notes",
+     "\u00a7B.8. Exercises",
+     "\u00a7C.5. Notes",
+     "\u00a7C.6. Exercises",
+     "\u00a7E.6. Notes",
+     "\u00a7E.7. Exercises"
+    ]
+   },
+   "found_not_listed": {
+    "count": 0,
+    "items": []
+   },
+   "page_mismatch": {
+    "count": 0,
+    "items": []
+   }
+  },
+  "sections": 107,
+  "chars_total": 1022166,
+  "furniture_lines_stripped": 0
+ }
+}

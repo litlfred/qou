@@ -1,0 +1,53 @@
+12
+
+avec .
+1 [N-MA-N 0 0
+D=- 0 R-N- 0
+c 0 0 X-X- x
+et
+ft eC 0
+E=- 0 —2\3A1 0
+€ 0 0 21h
+
+On progresse : il est maintenant possible de calculer À sans passer par la métrique,
+ce qui va nous permettre de résoudre l'équation différentielle (IT). Quels que soient les
+champs de vecteurs X, Y, Z sur M ona
+
+A(X, Y,Z) = —p(IX, JY, JZ) = p(IX.Y,Z)
+
+Lemme 3.7. Soit (S°x S°,w, J) une variété NK et soit (e1, 2, e3, f1, fo, fa) wn co-repère
+circulaire tel que w s'écrit (19). Alors (fi) est équivalente à
+
+1
+(18) k=— = Ai(A? — AZ — Xi) Wi =1,2,3
+avec
+
+GXdet C
+1 pa LT
+(19) =
+
+Démonstration. Soit (e1,e2,e3, f1, fa, fg) un co-repère circulaire dans lequel w s’écrit,
+comme démontré au lemmeBA Sc; e; A f; et tel que J est représenté dans le repère
+
+associé par la matrice
+D E
+FOG
+
+dus(ei41, Ci+2; fi) = (CD);
+
+du(e;, fist, fo) = (GC)
+
+Ona
+
+puis
+3
+3A dp = > (CD + GC)ig ein A ein A fia A fig
+ij=l
+Quant au calcul de w A w il fait apparaître les mineurs d’ordre 2 de C, c’est à dire son
+inverse. L’équation caractéristique (LI) s’écrit alors
+
+2k''C! = C'D +GC
+avec
+(20) k! = 6\7det C
+
+Ce n’est rien d’autre que (T8), en tenant compte de nos simplifications successives. O

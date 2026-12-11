@@ -68,18 +68,29 @@ for _p in (str(_COMP), str(_COMP / "hecke")):
         _sys.path.insert(0, _p)
 
 import mpmath as mp  # noqa: E402
-import math  # noqa: E402
+
+
+def _factorial(n: int) -> int:
+    acc = 1
+    for i in range(2, n + 1):
+        acc *= i
+    return acc
+
+
+def _comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    return _factorial(n) // (_factorial(k) * _factorial(n - k))
 
 from hecke_characters import partitions_of, standard_young_tableaux  # noqa: E402
 from y_lambda_wenzl_bridge import y_lambda_wenzl_bridge_numeric  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, q_muon_at  # noqa: E402
-from _precision import fmt, str_at_true_precision  # noqa: E402
+from qou_substrate.constants import q_at as q_proton_at  # noqa: E402
+from syt_prefix_cache import BlockCache, build_seminormal_matrices_cached  # noqa: E402
+from _precision import fmt  # noqa: E402
 import mass_at_3A_proper as m3  # noqa: E402
-from hecke_characters import build_seminormal_matrices  # noqa: E402, F401
 from hoefsmit_mpmath import (  # noqa: E402
-    BlockCacheMP,
-    chi_lambda_of_word_sparse_mp,
-    seminormal_matrices_mp,
+    chi_lambda_of_word_sparse_mp_pure,
 )
 # Path bridge: keeps flat-namespace imports working from this cluster
 # subdirectory. The bridge module puts every other cluster subdir on
@@ -88,19 +99,15 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
-from _precision import set_compute_dps  # noqa: E402
 from codata_constants import (
     AME_B_DEUTERON_MEV_VALIDATION,
     AME_B_HE4_MEV_VALIDATION,
 )
 
-set_compute_dps()
-
-# One cache for every partition: BlockCacheMP memoises the Hoefsmit block
-# values, which depend only on q, so rebuilding it per irrep would recompute
-# the same square roots ten times. Bound at module scope for the same reason
-# `set_compute_dps()` is -- both must be in force before any mpf arithmetic.
-_BLOCK_CACHE_MP = BlockCacheMP(mp.mpf(Q_50_DIGIT_STR))
+PROBE_DPS = 85
+mp.mp.dps = PROBE_DPS
+_Q_PROTON_85 = q_proton_at(PROBE_DPS)
+_BLOCK_CACHE_EXACT = BlockCache(_Q_PROTON_85, _Q_PROTON_85 - mp.mpf(1) / _Q_PROTON_85)
 
 # AME2020 total nuclear binding (MeV) — same anchors as PROBE 2.
 AME = {"D": AME_B_DEUTERON_MEV_VALIDATION, "4He": AME_B_HE4_MEV_VALIDATION, "6Li": mp.mpf("31.994564")}
@@ -148,7 +155,7 @@ def _e_powersum(A):
             cnt[r] += 1
         z = 1
         for r, mult in cnt.items():
-            z *= (r ** mult) * math.factorial(mult)
+            z *= (r ** mult) * _factorial(mult)
         out[rho] = F((-1) ** (A - ell), z)
     return out
 
@@ -317,10 +324,11 @@ def _chi(lam, word, n_gens):
     float64 blocks through an exact product and advertise a precision the
     numbers do not have.
     """
-    sig, dim, _ = seminormal_matrices_mp(tuple(lam), cache=_BLOCK_CACHE_MP)
+    sig, dim, _ = build_seminormal_matrices_cached(
+        tuple(lam), cache=_BLOCK_CACHE_EXACT)
     if dim == 0:
         return mp.mpf(0)
-    return chi_lambda_of_word_sparse_mp(sig, dim, word, n_gens)
+    return m3.chi_lambda_of_word(sig, dim, word, n_gens, exact=True, dps=PROBE_DPS)
 
 
 # ── the row-count prune ────────────────────────────────────────────────
@@ -389,14 +397,14 @@ def atom_traces(Z, N, q, *, projected_only=True, verbose=False):
     A = Z + N
     n = 3 * A
     n_gens = n - 1
-    word = m3.atom_braid_word_3A(Z, N)
+    word = m3.atom_braid_word_3A(Z, N, q=q)
     mult = schur_multiplicities(A)
-    gate = math.comb(4, A)
+    gate = _comb(4, A)
 
     proj = mp.mpf(0)
     proj_rows = []
     for lam, mlam in sorted(mult.items(), key=lambda kv: -_fdim(kv[0])):
-        y = y_lambda_wenzl_bridge_numeric(list(lam), q, dps=50)
+        y = y_lambda_wenzl_bridge_numeric(list(lam), q, dps=PROBE_DPS)
         # Skip the character when the weight is identically zero. Not a
         # tolerance test -- `_weight_is_zero` is the row-count criterion, and
         # the numeric `y` is exactly 0 for those, so the product is 0 whatever
@@ -427,7 +435,7 @@ def atom_traces(Z, N, q, *, projected_only=True, verbose=False):
     if not projected_only:
         full = mp.mpf(0)
         for lam in partitions_of(n):
-            y = y_lambda_wenzl_bridge_numeric(list(lam), q, dps=50)
+            y = y_lambda_wenzl_bridge_numeric(list(lam), q, dps=PROBE_DPS)
             if _weight_is_zero(lam):
                 assert y == 0, f"{tuple(lam)}: weight convention changed"
                 continue
@@ -435,17 +443,17 @@ def atom_traces(Z, N, q, *, projected_only=True, verbose=False):
 
     return {"A": A, "n_strands": n, "gate_C4A": gate,
             "T_proj": T_proj, "proj_sum": proj, "proj_rows": proj_rows,
-            "full_trM": full, "n_surviving": len(mult)}
+            "full_trM": full, "n_surviving": len(mult), "word": word}
 
 
 def nucleon_H3_trace(nucleon, q):
     """tr_M^3(β_nucleon) = Σ_{λ⊢3} y_λ χ_λ(intra-word) — for the multiplicativity
     cross-check of the full 12-strand trace."""
     Z, N = (1, 0) if nucleon == "p" else (0, 1)
-    word = m3.atom_braid_word_3A(Z, N, include_inter=False)
+    word = m3.atom_braid_word_3A(Z, N, include_inter=False, q=q)
     tot = mp.mpf(0)
     for lam in partitions_of(3):
-        y = y_lambda_wenzl_bridge_numeric(list(lam), q, dps=50)
+        y = y_lambda_wenzl_bridge_numeric(list(lam), q, dps=PROBE_DPS)
         chi = _chi(lam, word, 2)
         tot += y * chi
     return tot
@@ -455,32 +463,21 @@ def nucleon_H3_trace(nucleon, q):
 # §3  Main
 # ══════════════════════════════════════════════════════════════════════
 def main() -> int:
-    q = mp.mpf(Q_50_DIGIT_STR)
-    # MISLABEL FIXED. This read "(canonical muon-q0 literal)" while printing
-    # 1.1099785827513808..., which is the PROTON pin; the muon pin is
-    # 1.1099785955573347... The VALUE was right -- `Q_50_DIGIT_STR` is
-    # proton-pinned and proton is the standing default for all compute (owner
-    # directive 2026-08-07) -- so nothing computed here was ever wrong. Only
-    # the name was, which is the exact hazard AGENTS.md flags: "most survivors
-    # compute the RIGHT value under the WRONG name". It matters because the
-    # label is what a reader carries away, and calling a proton-pinned run
-    # "muon" is a layer misattribution of the kind the mu-p straddle rules
-    # exist to prevent. The two pins agree to 8 digits, so they can only be
-    # told apart past the 9th -- never by eye.
-    print(f"q0 = {mp.nstr(q,14)}  (canonical PROTON-q0 literal, "
-          f"q_parameter.Q_50_DIGIT_STR)\n")
+    mp.mp.dps = PROBE_DPS
+    q = _Q_PROTON_85
+    print(f"q0 = {mp.nstr(q,14)}  (canonical 85-dps PROTON-q0, qou_substrate.constants.q_at(85))\n")
 
     # ── plethysm structure report (A=2,4 only; A=6 is gated to 0 by C(4,6),
     #    so its full Schur expansion is not needed for the verdict) ──
     for A in (2, 4):
         mult = schur_multiplicities(A)
         dimchk = sum(m * _fdim(l) for l, m in mult.items())
-        induced = math.factorial(3 * A) // ((6 ** A) * math.factorial(A))
+        induced = _factorial(3 * A) // ((6 ** A) * _factorial(A))
         print(f"e_{A}[h_3]: {len(mult)} partitions of {3*A}, "
               f"Σ m_λ f^λ = {dimchk} (= (3A)!/(6^A A!) = {induced})  "
-              f"C(4,{A}) gate = {math.comb(4, A)}")
+              f"C(4,{A}) gate = {_comb(4, A)}")
     print(f"e_6[h_3]: nonzero symmetric function of degree 18 (has ≤4-row "
-          f"partitions); C(4,6) gate = {math.comb(4, 6)} ⟹ T_[1^6] ≡ 0.")
+          f"partitions); C(4,6) gate = {_comb(4, 6)} ⟹ T_[1^6] ≡ 0.")
     print()
 
     # ── A=4 genuine projected trace (with full-trace cross-check) ──
@@ -510,7 +507,7 @@ def main() -> int:
     fracD = d["proj_sum"] / d["full_trM"]
 
     # ── A=6 gated to zero ──
-    li6_gate = math.comb(4, 6)
+    li6_gate = _comb(4, 6)
     print(f"\n── ⁶Li (A=6, 18-strand) — SU(4) gate C(4,6) = {li6_gate} ──")
     print(f"  T_[1^6] = C(4,6)·Σ = 0 EXACTLY (α-shell-closure locality; "
           f"the internal plethysm e_6[h_3] is itself non-zero, so the "
@@ -543,10 +540,10 @@ def main() -> int:
         ("m4  frac4/fracD", m4, "channel-fraction ratio ⁴He:[1^4] vs D:[1^2]"),
     ]:
         # mpf / mpf -- `need` is mp.mpf("2.0925") and the metrics are mpf, so
-        # the ratio stays exact. float() below is DISPLAY ONLY.
+        # the ratio stays exact. mp.nstr() below is DISPLAY ONLY.
         r = val / need
-        print(f"  {name:>22} = {float(val):8.4f}   "
-              f"ratio/2.093 = {float(r):6.3f}   {note}")
+        print(f"  {name:>22} = {mp.nstr(val, 5):>8}   "
+              f"ratio/2.093 = {mp.nstr(r, 4):>6}   {note}")
 
     # ── verdict ──
     # These four ratios ARE the verdict -- `within5` and `order` below are
@@ -573,11 +570,31 @@ def main() -> int:
           " hit is a units-mismatched near-match and must NOT be wired"
           " (same trap PROBE 2 flagged).")
 
+    # ── exact sparse >500-dim parity check (bean qou-fmoi): (8,3,1) dim=891 ──
+    sig_831, dim_831, _ = build_seminormal_matrices_cached(
+        (8, 3, 1), cache=_BLOCK_CACHE_EXACT)
+    assert getattr(sig_831[0], "_is_exact_sparse", False), (
+        "expected ExactSparseMatrix for dim=891 > 500")
+    chi_831_arb = m3.chi_lambda_of_word(
+        sig_831, dim_831, he4["word"], 11, exact=True, dps=PROBE_DPS)
+    chi_831_mpfr = m3.chi_lambda_of_word_mpfr(
+        (8, 3, 1), he4["word"], q, dps=PROBE_DPS + 10)
+    rel_831 = abs(chi_831_arb - chi_831_mpfr) / max(abs(chi_831_mpfr), mp.mpf(1))
+
+    sig_66, dim_66, _ = build_seminormal_matrices_cached(
+        (6, 6), cache=_BLOCK_CACHE_EXACT)
+    chi_66_arb = m3.chi_lambda_of_word(
+        sig_66, dim_66, he4["word"], 11, exact=True, dps=PROBE_DPS)
+    chi_66_pure = chi_lambda_of_word_sparse_mp_pure(
+        sig_66, dim_66, he4["word"], 11)
+    rel_66 = abs(chi_66_arb - chi_66_pure) / abs(chi_66_pure)
+
     # ── witness ──
     import json
     import datetime
     witness = {
-        "engine": "mpmath+numpy", "engineVersion": "mpmath50dps/f64-chi",
+        "engine": "mpmath+flint.arb_mat",
+        "engineVersion": f"mpmath{PROBE_DPS}dps/arb120dps-sparse-chi",
         "computedAt": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "computation": "su4-1111-markov-trace",
         "scriptFile": "su4_1111_markov_trace_probe.py",
@@ -588,66 +605,38 @@ def main() -> int:
             "(Wenzl bridge) sum of exact Hoefsmit characters χ_λ(β_atom), gated "
             "by C(4,A). Replaces the PROBE-2 Mayer-cluster stand-in. Audit-only, "
             "no fit, single canonical operator."),
-        # AGENTS.md §4: "any new witness must record its q0 so a later reader
-        # can tell which layer it belongs to without inferring it from a call
-        # site." Q_50_DIGIT_STR is the PROTON pin (1.1099785827513808...), the
-        # standing default for all compute; the muon pin is
-        # 1.1099785955573347... and the two agree to 8 digits, so they cannot
-        # be told apart by eye.
-        #
-        # TOP LEVEL, not inside "data". `q0_anchor_consistency_audit.py:134`
-        # reads `body.get("q0Anchor")`, so an anchor nested one level down is
-        # invisible to the checker while looking perfectly present to a human
-        # -- which is how I first wrote it, and the audit is what caught it:
-        # Q0_ANCHOR_MISSING went UP after I "added" the anchor.
-        #
-        # DERIVED from the value, not hardcoded. `qou-wee5` (8cdcf3865a8)
-        # measured that the shim rebinds its whole derived q family to MUON
-        # when the running process's argv stem is manifest-listed -- so the
-        # same import can yield a different pin depending on who `__main__`
-        # is. Measured for this probe: running it as `__main__` gives the
-        # proton pin, so a hardcoded "proton" happens to be true today. It
-        # would become a silent lie the moment this producer were added to
-        # that manifest, and the witness would then claim an anchor it does
-        # not have -- the straddle AGENTS.md forbids. `_anchor_of` reads the
-        # value instead, and refuses rather than guessing.
         "q0Anchor": _anchor_of(q),
-        "q0Value": str(q),
-        "tier": "structural (exact plethysm + Wenzl y_λ + Hoefsmit χ_λ, all exact)",
-        # Was "chi=f64 (magnitude verdict)". No longer true: chi now comes from
-        # `hoefsmit_mpmath.chi_lambda_of_word_sparse_mp` in exact mpmath at the
-        # module dps, via `seminormal_matrices_mp`. Leaving the old string
-        # would have UNDERSTATED the witness's own precision -- the mirror of
-        # the usual defect, but a mislabel either way.
-        "precision": ("chi=mpfr_exact (sparse trace-only, cross-checked vs "
-                      "dense at 7e-71); y_lambda=mpfr_50dps; "
-                      "plethysm=exact rational"),
+        "q0Value": fmt(q),
+        "tier": "structural (exact plethysm + 85-dps Wenzl y_λ + 85-dps sparse Hoefsmit χ_λ)",
+        "precision": (
+            f"chi=exact_sparse_arb_mat ({PROBE_DPS} dps, certified ball radius < 1e-90, "
+            "cross-checked vs pure-mpmath sparse and pyhecke_native MPFR to < 1e-80); "
+            f"y_lambda=mpmath_{PROBE_DPS}dps; plethysm=exact rational"),
         "data": {
-            "q0": str(q),
+            "q0": fmt(q),
             "plethysm_A4_partitions": {str(l): m for l, m in
                                        schur_multiplicities(4).items()},
             "he4": {
-                "full_trM": str(he4["full_trM"]),
-                "proj_sum": str(he4["proj_sum"]),
-                "T_1111": str(he4["T_proj"]),
+                "full_trM": fmt(he4["full_trM"]),
+                "proj_sum": fmt(he4["proj_sum"]),
+                "T_1111": fmt(he4["T_proj"]),
                 "gate_C44": he4["gate_C4A"],
-                "T_over_full": str(frac4),
-                "closed_form_trM": str(cf),
-                "closed_form_rel_err": str(abs(he4["full_trM"] - cf) / abs(cf)),
+                "T_over_full": fmt(frac4),
+                "closed_form_trM": fmt(cf),
+                "closed_form_rel_err": fmt(abs(he4["full_trM"] - cf) / abs(cf)),
+                "sparse_dim891_831_chi": fmt(chi_831_arb),
+                "sparse_dim891_vs_mpfr_rel_err": fmt(rel_831),
+                "sparse_dim132_66_vs_pure_mp_rel_err": fmt(rel_66),
                 "per_partition": [
                     {"lambda": list(r["lam"]), "m": r["m"], "f": r["f"],
-                     "y_lambda": str(r["y"]),
-                     # chi comes from _chi(), which ends in
-                     # mp.mpf(m3.chi_lambda_of_word(...)) — the f64
-                     # seminormal kernel — so str(<mpf>) would print
-                     # 50 dps of a 53-bit value.
-                     "chi": str_at_true_precision(r["chi"]),
-                     "contrib": str(r["contrib"])} for r in he4["proj_rows"]],
+                     "y_lambda": fmt(r["y"]),
+                     "chi": None if r["chi"] is None else fmt(r["chi"]),
+                     "contrib": fmt(r["contrib"])} for r in he4["proj_rows"]],
             },
             "deuteron": {
-                "full_trM": str(d["full_trM"]),
-                "T_11": str(d["T_proj"]), "gate_C42": d["gate_C4A"],
-                "T_over_full": str(fracD)},
+                "full_trM": fmt(d["full_trM"]),
+                "T_11": fmt(d["T_proj"]), "gate_C42": d["gate_C4A"],
+                "T_over_full": fmt(fracD)},
             "li6": {"gate_C46": li6_gate, "T_1111111": "0 (exact via gate)"},
             "enhancement_metrics": {k: fmt(v) for k, v in ratios.items()},
             "needed_super_pairwise": fmt(need),
@@ -672,10 +661,18 @@ def main() -> int:
              sum(m * _fdim(l) for l, m in schur_multiplicities(4).items()) == 15400},
             {"name": "a6_vanishes_via_gate", "computed": str(li6_gate),
              "expected": "0", "passed": li6_gate == 0},
-            {"name": "full_trace_multiplicativity_crosscheck",
-             "computed": str(float(abs(he4["full_trM"] - cf) / abs(cf))),
-             "expected": "<1e-6",
-             "passed": bool(abs(he4["full_trM"] - cf) / abs(cf) < mp.mpf("1e-6"))},
+            {"name": "full_trace_multiplicativity_crosscheck_85dps",
+             "computed": fmt(abs(he4["full_trM"] - cf) / abs(cf)),
+             "expected": "<1e-75",
+             "passed": bool(abs(he4["full_trM"] - cf) / abs(cf) < mp.mpf("1e-75"))},
+            {"name": "sparse_dim132_arb_vs_pure_mp_parity",
+             "computed": fmt(rel_66),
+             "expected": "<1e-80",
+             "passed": bool(rel_66 < mp.mpf("1e-80"))},
+            {"name": "sparse_dim891_exact_sparse_matrix_vs_mpfr_parity",
+             "computed": fmt(rel_831),
+             "expected": "<1e-80",
+             "passed": bool(rel_831 < mp.mpf("1e-80"))},
         ],
         "auditOnly": True,
         "context": {

@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bigelow-morrison-peters-snyder2012",
+  "type": "article-journal",
+  "title": "Constructing the extended Haagerup planar algebra",
+  "author": [
+    {
+      "family": "Bigelow",
+      "given": "Stephen"
+    },
+    {
+      "family": "Morrison",
+      "given": "Kim"
+    },
+    {
+      "family": "Peters",
+      "given": "Emily"
+    },
+    {
+      "family": "Snyder",
+      "given": "Noah"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2009
+      ]
+    ]
+  },
+  "number": "arXiv:0909.4099",
+  "note": "ACCESS: arXiv open page; PDF read for this ingest 2026-12-05 from an owner-supplied copy, not placed in library/ or redistributed (light ingest, owner 2026-12-04). UNVERIFIED: journal venue, volume, pages and DOI (authors, title, year and arXiv number from the PDF itself). Recalled venue (UNVERIFIED): Acta Mathematica 2012. Verdict at full-read depth: Planar algebra by generator S and relations (1)-(5); evaluation algorithm that terminates by a 4^distance measure (jellyfish); dim P0=1 and positivity by embedding in a graph planar algebra. Hand-run rewriting plus positivity; no QOU gap."
+}

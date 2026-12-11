@@ -1,0 +1,4785 @@
+{
+ "$schema": "folio-document-footnotes/v1",
+ "entry": "leitner2005-thesis",
+ "status": "determined",
+ "body_size": 12.0,
+ "footnotes": [],
+ "uncalled_notes": [],
+ "unlinked_marks": [
+  {
+   "page": 6,
+   "mark": "n",
+   "context": "DeformationsandG"
+  },
+  {
+   "page": 8,
+   "mark": "n",
+   "context": "6.MultiplicativePoissonstructuresonG"
+  },
+  {
+   "page": 8,
+   "mark": "a",
+   "context": "awhereG"
+  },
+  {
+   "page": 10,
+   "mark": "i",
+   "context": "iH"
+  },
+  {
+   "page": 10,
+   "mark": "p",
+   "context": "(1 + x)"
+  },
+  {
+   "page": 10,
+   "mark": "p",
+   "context": "(1 + x)"
+  },
+  {
+   "page": 10,
+   "mark": "n",
+   "context": "useofmultiplicativePoissonstructuresonG"
+  },
+  {
+   "page": 11,
+   "mark": "n",
+   "context": "Dist"
+  },
+  {
+   "page": 11,
+   "mark": "n",
+   "context": "Homk(k[[G]]/m"
+  },
+  {
+   "page": 11,
+   "mark": "n",
+   "context": "Homk(k[[G]]/mn+1, k) = k ⊕Dist"
+  },
+  {
+   "page": 11,
+   "mark": "n",
+   "context": "Dist"
+  },
+  {
+   "page": 11,
+   "mark": "n",
+   "context": "Homk(m/m"
+  },
+  {
+   "page": 11,
+   "mark": "1",
+   "context": "Inparticular,wehaveacanonicalidentiﬁcationDist"
+  },
+  {
+   "page": 12,
+   "mark": "a",
+   "context": "structureobtainedviathediagonalmap.Asabove,wedenotebyk[[ bg"
+  },
+  {
+   "page": 12,
+   "mark": "a",
+   "context": "formalfunctionsofbg"
+  },
+  {
+   "page": 12,
+   "mark": "a",
+   "context": "formalfunctionsofbga,thecompletionat0ofg"
+  },
+  {
+   "page": 12,
+   "mark": "a",
+   "context": "ormalfunctionsofbga,thecompletionat0ofga.Wemayidentifyk[[ bg"
+  },
+  {
+   "page": 12,
+   "mark": "a",
+   "context": "Dist( bg"
+  },
+  {
+   "page": 12,
+   "mark": "c",
+   "context": "Dist( bga) = Hom"
+  },
+  {
+   "page": 12,
+   "mark": "a",
+   "context": "Dist( bga) = Homc(k[[ bg"
+  },
+  {
+   "page": 12,
+   "mark": "c",
+   "context": "Dist( bga) = Homc(k[[ bga]], k) = Hom"
+  },
+  {
+   "page": 12,
+   "mark": "1",
+   "context": "f⋆λ g≡f· g + λ"
+  },
+  {
+   "page": 12,
+   "mark": "2",
+   "context": "(modλ"
+  },
+  {
+   "page": 12,
+   "mark": "1",
+   "context": "map.OnesaysthatUgλ,withthischoiceofaPBW-basis,integrates"
+  },
+  {
+   "page": 12,
+   "mark": "1",
+   "context": "attempttogeneralizetheuseof"
+  },
+  {
+   "page": 12,
+   "mark": "2",
+   "context": "(modλ"
+  },
+  {
+   "page": 13,
+   "mark": "i",
+   "context": "IiJjxI−ϵ"
+  },
+  {
+   "page": 13,
+   "mark": "j",
+   "context": "IiJjxI−ϵi· xJ−ϵ"
+  },
+  {
+   "page": 13,
+   "mark": "1",
+   "context": "versionof"
+  },
+  {
+   "page": 13,
+   "mark": "x",
+   "context": "2{,}withrespecttotheorderedbasis"
+  },
+  {
+   "page": 13,
+   "mark": "x",
+   "context": "2{xI,"
+  },
+  {
+   "page": 13,
+   "mark": "i",
+   "context": "IiJjxI−ϵ"
+  },
+  {
+   "page": 13,
+   "mark": "j",
+   "context": "IiJjxI−ϵi· xJ−ϵ"
+  },
+  {
+   "page": 13,
+   "mark": "1",
+   "context": "zerocharacteristicsetting,onecancheckdirectly(Ch.2)thatπ<and"
+  },
+  {
+   "page": 13,
+   "mark": "1",
+   "context": "as equivalent.Here π<and"
+  },
+  {
+   "page": 13,
+   "mark": "g",
+   "context": "2{ ,} measure the non-commutativity of the generators"
+  },
+  {
+   "page": 13,
+   "mark": "n",
+   "context": "theco-multiplicationarisingfromthediagonalmapisisomorphictoG"
+  },
+  {
+   "page": 13,
+   "mark": "n",
+   "context": "ismultiplicativeandallsuchmultiplicativePoissonstructuresonG"
+  },
+  {
+   "page": 15,
+   "mark": "n",
+   "context": "{∞},anddenotek[λ]/λ∞:= k[[λ]].DenotealsoA[λ]/λ"
+  },
+  {
+   "page": 15,
+   "mark": "n",
+   "context": "∞},anddenotek[λ]/λ∞:= k[[λ]].DenotealsoA[λ]/λn+1:= A⊗kk[λ]/λ"
+  },
+  {
+   "page": 15,
+   "mark": "n",
+   "context": "2.1.1.1Supposethatfor1≤i<n + 1thereisaseries⋆iofk[λ]/λ"
+  },
+  {
+   "page": 15,
+   "mark": "n",
+   "context": "⋆i: A[λ]/λ"
+  },
+  {
+   "page": 15,
+   "mark": "n",
+   "context": "⋆i: A[λ]/λn+1⊗A[λ]/λ"
+  },
+  {
+   "page": 15,
+   "mark": "n",
+   "context": "⋆i: A[λ]/λn+1⊗A[λ]/λn+1→A[λ]/λ"
+  },
+  {
+   "page": 15,
+   "mark": "i",
+   "context": "1≤i<n+1λ"
+  },
+  {
+   "page": 15,
+   "mark": "n",
+   "context": "deﬁnesan(associative)unitalk[λ]/λ"
+  },
+  {
+   "page": 15,
+   "mark": "n",
+   "context": "deﬁnesan(associative)unitalk[λ]/λn+1algebrastructureonA[λ]/λ"
+  },
+  {
+   "page": 15,
+   "mark": "i",
+   "context": "i<n+1λ"
+  },
+  {
+   "page": 15,
+   "mark": "n",
+   "context": "ˆ⋆λareequivalentifthereisak[λ]/λ"
+  },
+  {
+   "page": 15,
+   "mark": "i",
+   "context": "λ"
+  },
+  {
+   "page": 16,
+   "mark": "n",
+   "context": "C"
+  },
+  {
+   "page": 16,
+   "mark": "n",
+   "context": "2.1.2.2Theco-boundarymapδ·:C"
+  },
+  {
+   "page": 16,
+   "mark": "n",
+   "context": "2.1.2.2Theco-boundarymapδ·:Cn(A, A)→C"
+  },
+  {
+   "page": 16,
+   "mark": "n",
+   "context": "+ · · · + (−1)"
+  },
+  {
+   "page": 16,
+   "mark": "n",
+   "context": "2.1.3.2.WedenotethecohomologygroupsofthiscomplexbyHH"
+  },
+  {
+   "page": 16,
+   "mark": "0",
+   "context": "•HH"
+  },
+  {
+   "page": 16,
+   "mark": "1",
+   "context": "•HH"
+  },
+  {
+   "page": 16,
+   "mark": "i",
+   "context": "0≤i≤nλ"
+  },
+  {
+   "page": 16,
+   "mark": "n",
+   "context": "ak[λ]/λ"
+  },
+  {
+   "page": 16,
+   "mark": "n",
+   "context": "fora⋆n+1suchthatassociativityholdsmoduloλ"
+  },
+  {
+   "page": 16,
+   "mark": "n",
+   "context": "λ:=⋆λ + λ"
+  },
+  {
+   "page": 16,
+   "mark": "i",
+   "context": "Collectingtheλ"
+  },
+  {
+   "page": 16,
+   "mark": "c",
+   "context": "λ"
+  },
+  {
+   "page": 16,
+   "mark": "b",
+   "context": "λ"
+  },
+  {
+   "page": 16,
+   "mark": "c",
+   "context": "λ"
+  },
+  {
+   "page": 17,
+   "mark": "n",
+   "context": "areonlylefttoconsidertheλ"
+  },
+  {
+   "page": 17,
+   "mark": "2",
+   "context": "HH"
+  },
+  {
+   "page": 18,
+   "mark": "1",
+   "context": "λ(ι(a"
+  },
+  {
+   "page": 18,
+   "mark": "2",
+   "context": "λ(ι(a1) ⋆ι(a"
+  },
+  {
+   "page": 18,
+   "mark": "2",
+   "context": "λ(ι(a1) ⋆ι(a2) −ι(a"
+  },
+  {
+   "page": 18,
+   "mark": "1",
+   "context": "λ(ι(a1) ⋆ι(a2) −ι(a2) ⋆(a"
+  },
+  {
+   "page": 19,
+   "mark": "2",
+   "context": "2.2.1.3.Now let us consider the λ"
+  },
+  {
+   "page": 19,
+   "mark": "2",
+   "context": "2.2.1.3.Now let us consider the λ2term in a lift ·+λ⋆1+λ"
+  },
+  {
+   "page": 19,
+   "mark": "1",
+   "context": "xI= xI"
+  },
+  {
+   "page": 19,
+   "mark": "n",
+   "context": "1· · · xI"
+  },
+  {
+   "page": 19,
+   "mark": "i",
+   "context": "(I+ J)iKjxI+J−ϵ"
+  },
+  {
+   "page": 19,
+   "mark": "j",
+   "context": "(I+ J)iKjxI+J−ϵi· xK−ϵ"
+  },
+  {
+   "page": 20,
+   "mark": "i",
+   "context": "JiKjxJ−ϵ"
+  },
+  {
+   "page": 20,
+   "mark": "j",
+   "context": "JiKjxJ−ϵi· xK−ϵ"
+  },
+  {
+   "page": 20,
+   "mark": "i",
+   "context": "IiKjxI−ϵ"
+  },
+  {
+   "page": 20,
+   "mark": "j",
+   "context": "IiKjxI−ϵi· xK−ϵ"
+  },
+  {
+   "page": 20,
+   "mark": "i",
+   "context": "(Ii + Ji)KjxI+J−ϵ"
+  },
+  {
+   "page": 20,
+   "mark": "j",
+   "context": "(Ii + Ji)KjxI+J−ϵi· xK−ϵ"
+  },
+  {
+   "page": 20,
+   "mark": "1",
+   "context": "π<and"
+  },
+  {
+   "page": 20,
+   "mark": "i",
+   "context": "Ii1Ii2xI−ϵ"
+  },
+  {
+   "page": 20,
+   "mark": "1",
+   "context": "Ii1Ii2xI−ϵi"
+  },
+  {
+   "page": 20,
+   "mark": "i",
+   "context": "Ii1Ii2xI−ϵi1−ϵ"
+  },
+  {
+   "page": 20,
+   "mark": "2",
+   "context": "Ii1Ii2xI−ϵi1−ϵi"
+  },
+  {
+   "page": 20,
+   "mark": "1",
+   "context": "ThentheKKS-bracket"
+  },
+  {
+   "page": 22,
+   "mark": "j",
+   "context": "λ"
+  },
+  {
+   "page": 22,
+   "mark": "j",
+   "context": "λju"
+  },
+  {
+   "page": 22,
+   "mark": "j",
+   "context": "λjuj· gγj· v"
+  },
+  {
+   "page": 22,
+   "mark": "j",
+   "context": "u"
+  },
+  {
+   "page": 22,
+   "mark": "j",
+   "context": "uj· gγj· v"
+  },
+  {
+   "page": 22,
+   "mark": "j",
+   "context": "LM (f)wheneveru"
+  },
+  {
+   "page": 22,
+   "mark": "j",
+   "context": "LM (f)wheneveruj· gγj· v"
+  },
+  {
+   "page": 26,
+   "mark": "x",
+   "context": "α1"
+  },
+  {
+   "page": 26,
+   "mark": "2",
+   "context": "(modλ"
+  },
+  {
+   "page": 26,
+   "mark": "2",
+   "context": "(modλ"
+  },
+  {
+   "page": 27,
+   "mark": "2",
+   "context": "(modλ"
+  },
+  {
+   "page": 30,
+   "mark": "k",
+   "context": "i=1in"
+  },
+  {
+   "page": 30,
+   "mark": "1",
+   "context": "i=1ink[[x"
+  },
+  {
+   "page": 30,
+   "mark": "n",
+   "context": "i=1ink[[x1, . . . , x"
+  },
+  {
+   "page": 30,
+   "mark": "1",
+   "context": "i=1ink[[x1, . . . , xn, y"
+  },
+  {
+   "page": 30,
+   "mark": "n",
+   "context": "i=1ink[[x1, . . . , xn, y1, . . . , y"
+  },
+  {
+   "page": 30,
+   "mark": "y",
+   "context": "i=1ink[[x1, . . . , xn, y1, . . . , yn]] = k[[x,"
+  },
+  {
+   "page": 30,
+   "mark": "i",
+   "context": "c"
+  },
+  {
+   "page": 30,
+   "mark": "x",
+   "context": "J,K"
+  },
+  {
+   "page": 30,
+   "mark": "y",
+   "context": "J,KxJ"
+  },
+  {
+   "page": 30,
+   "mark": "i",
+   "context": "(a)c"
+  },
+  {
+   "page": 30,
+   "mark": "i",
+   "context": "4.1.1.2WesaythataformalgrouplawFiscommutativeifc"
+  },
+  {
+   "page": 30,
+   "mark": "i",
+   "context": "J,K=c"
+  },
+  {
+   "page": 31,
+   "mark": "k",
+   "context": "i=1.ThatistosayXis"
+  },
+  {
+   "page": 31,
+   "mark": "n",
+   "context": "thecompletionofaﬃnen-space,A"
+  },
+  {
+   "page": 33,
+   "mark": "i",
+   "context": "k[[G]]/m"
+  },
+  {
+   "page": 33,
+   "mark": "i",
+   "context": "k[[x1, . . . , xn]]/(x1, . . . , xn)"
+  },
+  {
+   "page": 33,
+   "mark": "x",
+   "context": "J,K"
+  },
+  {
+   "page": 33,
+   "mark": "i",
+   "context": "J,KxJ⊗xK= x"
+  },
+  {
+   "page": 33,
+   "mark": "i",
+   "context": "J,KxJ⊗xK= xi+ y"
+  },
+  {
+   "page": 33,
+   "mark": "x",
+   "context": "J,K"
+  },
+  {
+   "page": 33,
+   "mark": "y",
+   "context": "J,KxJ"
+  },
+  {
+   "page": 33,
+   "mark": "i",
+   "context": "J,KxJyK= F"
+  },
+  {
+   "page": 33,
+   "mark": "i",
+   "context": "c"
+  },
+  {
+   "page": 33,
+   "mark": "i",
+   "context": "c"
+  },
+  {
+   "page": 34,
+   "mark": "2",
+   "context": "xinv/−x + x"
+  },
+  {
+   "page": 34,
+   "mark": "3",
+   "context": "xinv/−x + x2−x"
+  },
+  {
+   "page": 34,
+   "mark": "2",
+   "context": "2!x"
+  },
+  {
+   "page": 34,
+   "mark": "3",
+   "context": "3!x"
+  },
+  {
+   "page": 34,
+   "mark": "p",
+   "context": "coordinatechoiceabove,wenotethat[p]Ga= 0while[p]Gm= x"
+  },
+  {
+   "page": 34,
+   "mark": "p",
+   "context": "heighthofφtobethemaximalhsuchthatφ∈k[[x"
+  },
+  {
+   "page": 34,
+   "mark": "h",
+   "context": "heighthofφtobethemaximalhsuchthatφ∈k[[xp"
+  },
+  {
+   "page": 35,
+   "mark": "p",
+   "context": "x7→x⊗1 + 1⊗x +(x⊗1 + 1⊗x)"
+  },
+  {
+   "page": 35,
+   "mark": "h",
+   "context": "x7→x⊗1 + 1⊗x +(x⊗1 + 1⊗x)p"
+  },
+  {
+   "page": 35,
+   "mark": "p",
+   "context": "x7→x⊗1 + 1⊗x +(x⊗1 + 1⊗x)ph−x"
+  },
+  {
+   "page": 35,
+   "mark": "h",
+   "context": "x7→x⊗1 + 1⊗x +(x⊗1 + 1⊗x)ph−xp"
+  },
+  {
+   "page": 35,
+   "mark": "p",
+   "context": "x7→x⊗1 + 1⊗x +(x⊗1 + 1⊗x)ph−xph⊗1 −1⊗x"
+  },
+  {
+   "page": 35,
+   "mark": "h",
+   "context": "x7→x⊗1 + 1⊗x +(x⊗1 + 1⊗x)ph−xph⊗1 −1⊗xp"
+  },
+  {
+   "page": 35,
+   "mark": "h",
+   "context": "(moddeg.p"
+  },
+  {
+   "page": 35,
+   "mark": "c",
+   "context": "A∗c:= Hom"
+  },
+  {
+   "page": 36,
+   "mark": "2",
+   "context": "forAisthedata(A⊗A, µ"
+  },
+  {
+   "page": 36,
+   "mark": "2",
+   "context": "forAisthedata(A⊗A, µ2, e"
+  },
+  {
+   "page": 36,
+   "mark": "2",
+   "context": "•µ"
+  },
+  {
+   "page": 36,
+   "mark": "2",
+   "context": "•e"
+  },
+  {
+   "page": 37,
+   "mark": "n",
+   "context": "Dist"
+  },
+  {
+   "page": 37,
+   "mark": "n",
+   "context": "Homk(k[[G]]/m"
+  },
+  {
+   "page": 38,
+   "mark": "c",
+   "context": "Hom"
+  },
+  {
+   "page": 38,
+   "mark": "n",
+   "context": "k[[G]]/m"
+  },
+  {
+   "page": 38,
+   "mark": "n",
+   "context": "Homk(k[[G]]/m"
+  },
+  {
+   "page": 38,
+   "mark": "n",
+   "context": "Dist"
+  },
+  {
+   "page": 38,
+   "mark": "n",
+   "context": "Wenotethatthetheunitandco-unitmapsgiveasplittingDist"
+  },
+  {
+   "page": 38,
+   "mark": "n",
+   "context": "Dist"
+  },
+  {
+   "page": 38,
+   "mark": "n",
+   "context": "Dist"
+  },
+  {
+   "page": 38,
+   "mark": "k",
+   "context": "+(G) = Hom"
+  },
+  {
+   "page": 38,
+   "mark": "n",
+   "context": "+(G) = Homk(m/m"
+  },
+  {
+   "page": 38,
+   "mark": "1",
+   "context": "Dist"
+  },
+  {
+   "page": 39,
+   "mark": "1",
+   "context": "forallmulti-indicesJontheset{1, . . . , n}andforxJ:= xJ"
+  },
+  {
+   "page": 39,
+   "mark": "n",
+   "context": "1· · · xJ"
+  },
+  {
+   "page": 40,
+   "mark": "n",
+   "context": "Dist"
+  },
+  {
+   "page": 40,
+   "mark": "n",
+   "context": "Dist"
+  },
+  {
+   "page": 41,
+   "mark": "n",
+   "context": "DeformationsandG"
+  },
+  {
+   "page": 41,
+   "mark": "i",
+   "context": "c"
+  },
+  {
+   "page": 41,
+   "mark": "x",
+   "context": "J,K"
+  },
+  {
+   "page": 42,
+   "mark": "k",
+   "context": "\u0000I"
+  },
+  {
+   "page": 42,
+   "mark": "k",
+   "context": "\u0000Ik+J"
+  },
+  {
+   "page": 42,
+   "mark": "n",
+   "context": "5.1.1.2.IftheformalgroupisG"
+  },
+  {
+   "page": 42,
+   "mark": "a",
+   "context": "athenthatmeanswecanchoose"
+  },
+  {
+   "page": 42,
+   "mark": "m",
+   "context": "λ"
+  },
+  {
+   "page": 42,
+   "mark": "i",
+   "context": "λm(x"
+  },
+  {
+   "page": 42,
+   "mark": "i",
+   "context": "c"
+  },
+  {
+   "page": 42,
+   "mark": "x",
+   "context": "J,K"
+  },
+  {
+   "page": 42,
+   "mark": "x",
+   "context": "J,Kλ|J|+|K|−1"
+  },
+  {
+   "page": 42,
+   "mark": "i",
+   "context": "c"
+  },
+  {
+   "page": 42,
+   "mark": "p",
+   "context": "5.1.1.3.Let us consider the pth-power of δx"
+  },
+  {
+   "page": 42,
+   "mark": "r",
+   "context": "5.1.1.3.Let us consider the pth-power of δxp"
+  },
+  {
+   "page": 42,
+   "mark": "p",
+   "context": "δ"
+  },
+  {
+   "page": 42,
+   "mark": "p",
+   "context": "∈Dist"
+  },
+  {
+   "page": 42,
+   "mark": "r",
+   "context": "∈Distp"
+  },
+  {
+   "page": 42,
+   "mark": "p",
+   "context": "+ L.O.T. = 0 + L.O.T. =: Rx"
+  },
+  {
+   "page": 42,
+   "mark": "r",
+   "context": "+ L.O.T. = 0 + L.O.T. =: Rxp"
+  },
+  {
+   "page": 42,
+   "mark": "r",
+   "context": "whereeachmonomialofL.O.Thastotaldegreestrictlylessthanp"
+  },
+  {
+   "page": 42,
+   "mark": "r",
+   "context": "onecanboundthedegreetobe≤p"
+  },
+  {
+   "page": 42,
+   "mark": "p",
+   "context": "X:= {δx"
+  },
+  {
+   "page": 42,
+   "mark": "r",
+   "context": "X:= {δxp"
+  },
+  {
+   "page": 43,
+   "mark": "r",
+   "context": "a"
+  },
+  {
+   "page": 43,
+   "mark": "r",
+   "context": "whereagainthea"
+  },
+  {
+   "page": 43,
+   "mark": "p",
+   "context": "δx"
+  },
+  {
+   "page": 43,
+   "mark": "r",
+   "context": "δxp"
+  },
+  {
+   "page": 43,
+   "mark": "x",
+   "context": "i· · · δ"
+  },
+  {
+   "page": 43,
+   "mark": "r",
+   "context": "I"
+  },
+  {
+   "page": 43,
+   "mark": "r",
+   "context": "whereforthemulti-indexI=(I1, · · ·, In)weobtaintheI"
+  },
+  {
+   "page": 43,
+   "mark": "p",
+   "context": "i’sfromthe"
+  },
+  {
+   "page": 43,
+   "mark": "p",
+   "context": "i"
+  },
+  {
+   "page": 43,
+   "mark": "0",
+   "context": "ip"
+  },
+  {
+   "page": 43,
+   "mark": "1",
+   "context": "ip0 + I"
+  },
+  {
+   "page": 43,
+   "mark": "p",
+   "context": "i"
+  },
+  {
+   "page": 43,
+   "mark": "1",
+   "context": "ip"
+  },
+  {
+   "page": 43,
+   "mark": "2",
+   "context": "ip1 + I"
+  },
+  {
+   "page": 43,
+   "mark": "p",
+   "context": "i"
+  },
+  {
+   "page": 43,
+   "mark": "2",
+   "context": "ip"
+  },
+  {
+   "page": 43,
+   "mark": "k",
+   "context": "ip2 + · · · I"
+  },
+  {
+   "page": 43,
+   "mark": "0",
+   "context": "Ii= I"
+  },
+  {
+   "page": 43,
+   "mark": "p",
+   "context": "i"
+  },
+  {
+   "page": 43,
+   "mark": "k",
+   "context": "ip"
+  },
+  {
+   "page": 43,
+   "mark": "r",
+   "context": "0 ≤I"
+  },
+  {
+   "page": 43,
+   "mark": "x",
+   "context": "<formthemultiplicativebasisofDist(G)withrespectto"
+  },
+  {
+   "page": 43,
+   "mark": "1",
+   "context": "<formthemultiplicativebasisofDist(G)withrespecttox<={x"
+  },
+  {
+   "page": 43,
+   "mark": "a",
+   "context": "<}forms"
+  },
+  {
+   "page": 43,
+   "mark": "k",
+   "context": "<}formsa"
+  },
+  {
+   "page": 43,
+   "mark": "a",
+   "context": "<}formsak-basisforDist(G).Moreover,weobtain"
+  },
+  {
+   "page": 44,
+   "mark": "p",
+   "context": "δx"
+  },
+  {
+   "page": 44,
+   "mark": "r",
+   "context": "δxp"
+  },
+  {
+   "page": 44,
+   "mark": "p",
+   "context": "< δx"
+  },
+  {
+   "page": 44,
+   "mark": "s",
+   "context": "< δxp"
+  },
+  {
+   "page": 44,
+   "mark": "p",
+   "context": "δx"
+  },
+  {
+   "page": 44,
+   "mark": "r",
+   "context": "δxp"
+  },
+  {
+   "page": 44,
+   "mark": "p",
+   "context": "< δx"
+  },
+  {
+   "page": 44,
+   "mark": "s",
+   "context": "< δxp"
+  },
+  {
+   "page": 44,
+   "mark": "r",
+   "context": "i) := p"
+  },
+  {
+   "page": 44,
+   "mark": "p",
+   "context": "andwherewedeﬁnedeg(δx"
+  },
+  {
+   "page": 44,
+   "mark": "r",
+   "context": "andwherewedeﬁnedeg(δxp"
+  },
+  {
+   "page": 44,
+   "mark": "p",
+   "context": "= δ"
+  },
+  {
+   "page": 44,
+   "mark": "r",
+   "context": "= δp"
+  },
+  {
+   "page": 44,
+   "mark": "i",
+   "context": "= δprϵ"
+  },
+  {
+   "page": 44,
+   "mark": "p",
+   "context": "δx"
+  },
+  {
+   "page": 44,
+   "mark": "r",
+   "context": "δxp"
+  },
+  {
+   "page": 44,
+   "mark": "k",
+   "context": "<.Letusdenotetheabove"
+  },
+  {
+   "page": 44,
+   "mark": "p",
+   "context": "∈Dist"
+  },
+  {
+   "page": 44,
+   "mark": "r",
+   "context": "∈Distp"
+  },
+  {
+   "page": 44,
+   "mark": "p",
+   "context": "δ"
+  },
+  {
+   "page": 44,
+   "mark": "p",
+   "context": "Rx"
+  },
+  {
+   "page": 44,
+   "mark": "r",
+   "context": "Rxp"
+  },
+  {
+   "page": 44,
+   "mark": "p",
+   "context": "∈Dist"
+  },
+  {
+   "page": 44,
+   "mark": "r",
+   "context": "∈Distp"
+  },
+  {
+   "page": 44,
+   "mark": "s",
+   "context": "∈Distpr+p"
+  },
+  {
+   "page": 44,
+   "mark": "x",
+   "context": "j−δ"
+  },
+  {
+   "page": 44,
+   "mark": "p",
+   "context": "π(δx"
+  },
+  {
+   "page": 44,
+   "mark": "r",
+   "context": "π(δxp"
+  },
+  {
+   "page": 44,
+   "mark": "x",
+   "context": "i, δ"
+  },
+  {
+   "page": 44,
+   "mark": "p",
+   "context": "δx"
+  },
+  {
+   "page": 44,
+   "mark": "r",
+   "context": "δxp"
+  },
+  {
+   "page": 44,
+   "mark": "x",
+   "context": "iδ"
+  },
+  {
+   "page": 44,
+   "mark": "x",
+   "context": "jδ"
+  },
+  {
+   "page": 45,
+   "mark": "p",
+   "context": "X= {δx"
+  },
+  {
+   "page": 45,
+   "mark": "r",
+   "context": "X= {δxp"
+  },
+  {
+   "page": 45,
+   "mark": "p",
+   "context": "δx"
+  },
+  {
+   "page": 45,
+   "mark": "r",
+   "context": "δxp"
+  },
+  {
+   "page": 45,
+   "mark": "p",
+   "context": "δx"
+  },
+  {
+   "page": 45,
+   "mark": "r",
+   "context": "δxp"
+  },
+  {
+   "page": 45,
+   "mark": "p",
+   "context": "< δx"
+  },
+  {
+   "page": 45,
+   "mark": "s",
+   "context": "< δxp"
+  },
+  {
+   "page": 45,
+   "mark": "p",
+   "context": "I= (η"
+  },
+  {
+   "page": 45,
+   "mark": "p",
+   "context": "2.If Fη:= η"
+  },
+  {
+   "page": 45,
+   "mark": "p",
+   "context": " ηp−R<(η) and Gη,ζ:= ηζ −ζη−π<(η, ζ) and if we assign deg(δx"
+  },
+  {
+   "page": 45,
+   "mark": "r",
+   "context": "ηp−R<(η) and Gη,ζ:= ηζ −ζη−π<(η, ζ) and if we assign deg(δxp"
+  },
+  {
+   "page": 45,
+   "mark": "r",
+   "context": "p"
+  },
+  {
+   "page": 45,
+   "mark": "p",
+   "context": "δx"
+  },
+  {
+   "page": 45,
+   "mark": "r",
+   "context": "δxp"
+  },
+  {
+   "page": 45,
+   "mark": "p",
+   "context": "< δx"
+  },
+  {
+   "page": 45,
+   "mark": "s",
+   "context": "< δxp"
+  },
+  {
+   "page": 45,
+   "mark": "p",
+   "context": "ifr< sandδx"
+  },
+  {
+   "page": 45,
+   "mark": "r",
+   "context": "ifr< sandδxp"
+  },
+  {
+   "page": 45,
+   "mark": "p",
+   "context": "< δx"
+  },
+  {
+   "page": 45,
+   "mark": "s",
+   "context": "< δxp"
+  },
+  {
+   "page": 46,
+   "mark": "1",
+   "context": "S"
+  },
+  {
+   "page": 46,
+   "mark": "p",
+   "context": "(ηζ −ζη −π<(η, ζ))ζ"
+  },
+  {
+   "page": 46,
+   "mark": "p",
+   "context": "(ηζ −ζη −π<(η, ζ))ζp−1−(ζ"
+  },
+  {
+   "page": 46,
+   "mark": "2",
+   "context": "S"
+  },
+  {
+   "page": 46,
+   "mark": "p",
+   "context": "−ζηζ"
+  },
+  {
+   "page": 46,
+   "mark": "p",
+   "context": "−ζηζp−1−π<(η, ζ)ζ"
+  },
+  {
+   "page": 46,
+   "mark": "p",
+   "context": "−ζ(ζη + π<(η, ζ))ζ"
+  },
+  {
+   "page": 46,
+   "mark": "p",
+   "context": "−ζ(ζη + π<(η, ζ))ζp−2−π<(η, ζ)ζ"
+  },
+  {
+   "page": 46,
+   "mark": "2",
+   "context": "−ζ"
+  },
+  {
+   "page": 46,
+   "mark": "p",
+   "context": "−ζ2ηζ"
+  },
+  {
+   "page": 46,
+   "mark": "p",
+   "context": "−ζ2ηζp−2−ζπ<(η, ζ)ζ"
+  },
+  {
+   "page": 46,
+   "mark": "p",
+   "context": "−ζ2ηζp−2−ζπ<(η, ζ)ζp−2−π<(η, ζ)ζ"
+  },
+  {
+   "page": 46,
+   "mark": "2",
+   "context": "−ζ"
+  },
+  {
+   "page": 46,
+   "mark": "p",
+   "context": "−ζ2(ζη + π<(η, ζ))ζ"
+  },
+  {
+   "page": 46,
+   "mark": "p",
+   "context": "−ζ2(ζη + π<(η, ζ))ζp−3−ζπ<(η, ζ)ζ"
+  },
+  {
+   "page": 46,
+   "mark": "p",
+   "context": "−π<(η, ζ)ζ"
+  },
+  {
+   "page": 46,
+   "mark": "3",
+   "context": "−ζ"
+  },
+  {
+   "page": 46,
+   "mark": "p",
+   "context": "−ζ3ηζ"
+  },
+  {
+   "page": 46,
+   "mark": "2",
+   "context": "−ζ3ηζp−3−ζ"
+  },
+  {
+   "page": 46,
+   "mark": "p",
+   "context": "−ζ3ηζp−3−ζ2π<(η, ζ)ζ"
+  },
+  {
+   "page": 46,
+   "mark": "p",
+   "context": "−ζ3ηζp−3−ζ2π<(η, ζ)ζp−3−ζπ<(η, ζ)ζ"
+  },
+  {
+   "page": 46,
+   "mark": "p",
+   "context": "−π<(η, ζ)ζ"
+  },
+  {
+   "page": 46,
+   "mark": "p",
+   "context": "−ζ"
+  },
+  {
+   "page": 46,
+   "mark": "p",
+   "context": "−ζpη −ζ"
+  },
+  {
+   "page": 46,
+   "mark": "p",
+   "context": "−ζpη −ζp−1π<(η, ζ) −ζ"
+  },
+  {
+   "page": 46,
+   "mark": "p",
+   "context": "−ζπ<(η, ζ)ζ"
+  },
+  {
+   "page": 46,
+   "mark": "p",
+   "context": "−ζπ<(η, ζ)ζp−2−π<(η, ζ)ζ"
+  },
+  {
+   "page": 46,
+   "mark": "p",
+   "context": "−R<(ζ)η −ζ"
+  },
+  {
+   "page": 46,
+   "mark": "p",
+   "context": "−R<(ζ)η −ζp−1π<(η, ζ) −ζ"
+  },
+  {
+   "page": 46,
+   "mark": "p",
+   "context": "−π<(η, ζ)ζ"
+  },
+  {
+   "page": 46,
+   "mark": "p",
+   "context": "η"
+  },
+  {
+   "page": 46,
+   "mark": "p",
+   "context": "ηp−1(ηζ −ζη −π<(η, ζ)) −(η"
+  },
+  {
+   "page": 46,
+   "mark": "2",
+   "context": "S"
+  },
+  {
+   "page": 46,
+   "mark": "p",
+   "context": "η"
+  },
+  {
+   "page": 46,
+   "mark": "p",
+   "context": "ηp−1π<(η, ζ) + η"
+  },
+  {
+   "page": 46,
+   "mark": "p",
+   "context": "ηp−1π<(η, ζ) + ηp−2π<(η, ζ)η + · · · + π<(η, ζ)η"
+  },
+  {
+   "page": 47,
+   "mark": "p",
+   "context": "cancheckthatithastheeﬀectofhomogenizingtherelationsη"
+  },
+  {
+   "page": 47,
+   "mark": "n",
+   "context": "every G to ga≃G"
+  },
+  {
+   "page": 47,
+   "mark": "m",
+   "context": "Dist(G) which are not isomorphic to G"
+  },
+  {
+   "page": 47,
+   "mark": "2",
+   "context": "(modλ"
+  },
+  {
+   "page": 48,
+   "mark": "n",
+   "context": "toG"
+  },
+  {
+   "page": 48,
+   "mark": "n",
+   "context": "aforsome"
+  },
+  {
+   "page": 48,
+   "mark": "n",
+   "context": "everycommutativeformalgroupofdimensiondim(G)isisomorphictoG"
+  },
+  {
+   "page": 49,
+   "mark": "i",
+   "context": "iH"
+  },
+  {
+   "page": 50,
+   "mark": "i",
+   "context": "iH"
+  },
+  {
+   "page": 50,
+   "mark": "i",
+   "context": "iH"
+  },
+  {
+   "page": 50,
+   "mark": "a",
+   "context": "iHi) = Dist(G),"
+  },
+  {
+   "page": 50,
+   "mark": "i",
+   "context": "F"
+  },
+  {
+   "page": 50,
+   "mark": "1",
+   "context": "suchthatifi"
+  },
+  {
+   "page": 50,
+   "mark": "2",
+   "context": "suchthatifi1<i"
+  },
+  {
+   "page": 50,
+   "mark": "i",
+   "context": "suchthatifi1<i2thenj"
+  },
+  {
+   "page": 50,
+   "mark": "i",
+   "context": "suchthatifi1<i2thenji1<′j"
+  },
+  {
+   "page": 51,
+   "mark": "x",
+   "context": "j}j∈J,"
+  },
+  {
+   "page": 51,
+   "mark": "i",
+   "context": "iH"
+  },
+  {
+   "page": 51,
+   "mark": "1",
+   "context": "{x"
+  },
+  {
+   "page": 51,
+   "mark": "n",
+   "context": "{x1< · · · < x"
+  },
+  {
+   "page": 51,
+   "mark": "i",
+   "context": "{x1< · · · < xn}onQH"
+  },
+  {
+   "page": 51,
+   "mark": "x",
+   "context": "j}1≤j≤n′,"
+  },
+  {
+   "page": 51,
+   "mark": "j",
+   "context": "jiforsome"
+  },
+  {
+   "page": 51,
+   "mark": "i",
+   "context": "jiforsomej"
+  },
+  {
+   "page": 51,
+   "mark": "1",
+   "context": "1.Ifi"
+  },
+  {
+   "page": 51,
+   "mark": "2",
+   "context": "1.Ifi1< i"
+  },
+  {
+   "page": 51,
+   "mark": "i",
+   "context": "1.Ifi1< i2thenj"
+  },
+  {
+   "page": 51,
+   "mark": "i",
+   "context": "1.Ifi1< i2thenji1<′j"
+  },
+  {
+   "page": 52,
+   "mark": "p",
+   "context": "{δx"
+  },
+  {
+   "page": 52,
+   "mark": "r",
+   "context": "{δxp"
+  },
+  {
+   "page": 52,
+   "mark": "r",
+   "context": "{δx′p"
+  },
+  {
+   "page": 53,
+   "mark": "p",
+   "context": "π(η"
+  },
+  {
+   "page": 53,
+   "mark": "p",
+   "context": "p!η"
+  },
+  {
+   "page": 53,
+   "mark": "n",
+   "context": "Ofcourse,ifH = G"
+  },
+  {
+   "page": 53,
+   "mark": "p",
+   "context": "{δx"
+  },
+  {
+   "page": 53,
+   "mark": "r",
+   "context": "{δxp"
+  },
+  {
+   "page": 53,
+   "mark": "p",
+   "context": "i)"
+  },
+  {
+   "page": 53,
+   "mark": "i",
+   "context": "i) ∈Dist(H"
+  },
+  {
+   "page": 53,
+   "mark": "p",
+   "context": "(δx"
+  },
+  {
+   "page": 53,
+   "mark": "r",
+   "context": "(δxp"
+  },
+  {
+   "page": 53,
+   "mark": "j",
+   "context": "jδx"
+  },
+  {
+   "page": 53,
+   "mark": "x",
+   "context": "i=: R(δ"
+  },
+  {
+   "page": 53,
+   "mark": "p",
+   "context": "Asaresult,weobtainthatthe<-expansionR<(δx"
+  },
+  {
+   "page": 53,
+   "mark": "r",
+   "context": "Asaresult,weobtainthatthe<-expansionR<(δxp"
+  },
+  {
+   "page": 53,
+   "mark": "x",
+   "context": "i)ofR(δ"
+  },
+  {
+   "page": 53,
+   "mark": "p",
+   "context": "δx"
+  },
+  {
+   "page": 53,
+   "mark": "s",
+   "context": "δxp"
+  },
+  {
+   "page": 53,
+   "mark": "p",
+   "context": "F(η) := η"
+  },
+  {
+   "page": 53,
+   "mark": "r",
+   "context": "i):=p"
+  },
+  {
+   "page": 53,
+   "mark": "a",
+   "context": "i):=pranduse"
+  },
+  {
+   "page": 53,
+   "mark": "p",
+   "context": "Ifweassigndeg(δx"
+  },
+  {
+   "page": 53,
+   "mark": "r",
+   "context": "Ifweassigndeg(δxp"
+  },
+  {
+   "page": 53,
+   "mark": "p",
+   "context": "LM (Fη) = η"
+  },
+  {
+   "page": 54,
+   "mark": "x",
+   "context": "C"
+  },
+  {
+   "page": 54,
+   "mark": "i",
+   "context": "Cxi:= SX"
+  },
+  {
+   "page": 54,
+   "mark": "i",
+   "context": "Cxi:= SXi/(Fη|η∈X"
+  },
+  {
+   "page": 54,
+   "mark": "i",
+   "context": "iH"
+  },
+  {
+   "page": 54,
+   "mark": "i",
+   "context": "iH"
+  },
+  {
+   "page": 54,
+   "mark": "i",
+   "context": "iHi.whereH"
+  },
+  {
+   "page": 54,
+   "mark": "p",
+   "context": "X:= {δx"
+  },
+  {
+   "page": 54,
+   "mark": "r",
+   "context": "X:= {δxp"
+  },
+  {
+   "page": 55,
+   "mark": "s",
+   "context": "J−p"
+  },
+  {
+   "page": 55,
+   "mark": "r",
+   "context": "jδI−p"
+  },
+  {
+   "page": 55,
+   "mark": "i",
+   "context": "jδI−prϵ"
+  },
+  {
+   "page": 55,
+   "mark": "r",
+   "context": "I"
+  },
+  {
+   "page": 55,
+   "mark": "s",
+   "context": "iJ"
+  },
+  {
+   "page": 55,
+   "mark": "p",
+   "context": "· π<(δx"
+  },
+  {
+   "page": 55,
+   "mark": "r",
+   "context": "· π<(δxp"
+  },
+  {
+   "page": 55,
+   "mark": "x",
+   "context": "i, δ"
+  },
+  {
+   "page": 55,
+   "mark": "p",
+   "context": "q ◦π<(δx"
+  },
+  {
+   "page": 55,
+   "mark": "r",
+   "context": "q ◦π<(δxp"
+  },
+  {
+   "page": 55,
+   "mark": "x",
+   "context": "i, δ"
+  },
+  {
+   "page": 55,
+   "mark": "p",
+   "context": "π<(δx"
+  },
+  {
+   "page": 55,
+   "mark": "r",
+   "context": "π<(δxp"
+  },
+  {
+   "page": 55,
+   "mark": "x",
+   "context": "i, δ"
+  },
+  {
+   "page": 55,
+   "mark": "p",
+   "context": "1.π<(δx"
+  },
+  {
+   "page": 55,
+   "mark": "r",
+   "context": "1.π<(δxp"
+  },
+  {
+   "page": 55,
+   "mark": "x",
+   "context": "i, δ"
+  },
+  {
+   "page": 55,
+   "mark": "p",
+   "context": "TXi/(Fη:= η"
+  },
+  {
+   "page": 55,
+   "mark": "i",
+   "context": "X"
+  },
+  {
+   "page": 55,
+   "mark": "p",
+   "context": "Xi:= {δx"
+  },
+  {
+   "page": 55,
+   "mark": "r",
+   "context": "Xi:= {δxp"
+  },
+  {
+   "page": 56,
+   "mark": "t",
+   "context": "S= S′+ ϵkp"
+  },
+  {
+   "page": 56,
+   "mark": "s",
+   "context": "S−p"
+  },
+  {
+   "page": 56,
+   "mark": "r",
+   "context": "jδR−p"
+  },
+  {
+   "page": 56,
+   "mark": "i",
+   "context": "jδR−prϵ"
+  },
+  {
+   "page": 56,
+   "mark": "r",
+   "context": "R"
+  },
+  {
+   "page": 56,
+   "mark": "s",
+   "context": "iS"
+  },
+  {
+   "page": 56,
+   "mark": "p",
+   "context": "· π<(δx"
+  },
+  {
+   "page": 56,
+   "mark": "r",
+   "context": "· π<(δxp"
+  },
+  {
+   "page": 56,
+   "mark": "x",
+   "context": "i, δ"
+  },
+  {
+   "page": 56,
+   "mark": "s",
+   "context": "S−p"
+  },
+  {
+   "page": 56,
+   "mark": "r",
+   "context": "jδR−p"
+  },
+  {
+   "page": 56,
+   "mark": "i",
+   "context": "jδR−prϵ"
+  },
+  {
+   "page": 56,
+   "mark": "r",
+   "context": "R"
+  },
+  {
+   "page": 56,
+   "mark": "s",
+   "context": "iS"
+  },
+  {
+   "page": 56,
+   "mark": "p",
+   "context": "· π<(δx"
+  },
+  {
+   "page": 56,
+   "mark": "r",
+   "context": "· π<(δxp"
+  },
+  {
+   "page": 56,
+   "mark": "x",
+   "context": "i, δ"
+  },
+  {
+   "page": 56,
+   "mark": "r",
+   "context": "kδR−p"
+  },
+  {
+   "page": 56,
+   "mark": "i",
+   "context": "kδR−prϵ"
+  },
+  {
+   "page": 56,
+   "mark": "t",
+   "context": "· δS−p"
+  },
+  {
+   "page": 56,
+   "mark": "k",
+   "context": "· δS−ptϵ"
+  },
+  {
+   "page": 56,
+   "mark": "r",
+   "context": "R"
+  },
+  {
+   "page": 56,
+   "mark": "t",
+   "context": "iS"
+  },
+  {
+   "page": 56,
+   "mark": "p",
+   "context": "· π<(δx"
+  },
+  {
+   "page": 56,
+   "mark": "r",
+   "context": "· π<(δxp"
+  },
+  {
+   "page": 56,
+   "mark": "x",
+   "context": "i, δ"
+  },
+  {
+   "page": 56,
+   "mark": "s",
+   "context": "S−p"
+  },
+  {
+   "page": 56,
+   "mark": "t",
+   "context": "S−psϵj−p"
+  },
+  {
+   "page": 56,
+   "mark": "r",
+   "context": "jδR−p"
+  },
+  {
+   "page": 56,
+   "mark": "i",
+   "context": "jδR−prϵ"
+  },
+  {
+   "page": 56,
+   "mark": "r",
+   "context": "R"
+  },
+  {
+   "page": 56,
+   "mark": "s",
+   "context": "iS"
+  },
+  {
+   "page": 56,
+   "mark": "x",
+   "context": "k· π<(δ"
+  },
+  {
+   "page": 56,
+   "mark": "x",
+   "context": "i, δ"
+  },
+  {
+   "page": 56,
+   "mark": "r",
+   "context": "k−1)δR−p"
+  },
+  {
+   "page": 56,
+   "mark": "i",
+   "context": "k−1)δR−prϵ"
+  },
+  {
+   "page": 56,
+   "mark": "t",
+   "context": "· δS−p"
+  },
+  {
+   "page": 56,
+   "mark": "k",
+   "context": "· δS−ptϵ"
+  },
+  {
+   "page": 56,
+   "mark": "r",
+   "context": "R"
+  },
+  {
+   "page": 56,
+   "mark": "t",
+   "context": "i(S"
+  },
+  {
+   "page": 56,
+   "mark": "p",
+   "context": "· π<(δx"
+  },
+  {
+   "page": 56,
+   "mark": "r",
+   "context": "· π<(δxp"
+  },
+  {
+   "page": 56,
+   "mark": "x",
+   "context": "i, δ"
+  },
+  {
+   "page": 56,
+   "mark": "1",
+   "context": "i"
+  },
+  {
+   "page": 56,
+   "mark": "r",
+   "context": "i1δR−p"
+  },
+  {
+   "page": 56,
+   "mark": "i",
+   "context": "i1δR−prϵ"
+  },
+  {
+   "page": 56,
+   "mark": "t",
+   "context": "· δS−p"
+  },
+  {
+   "page": 56,
+   "mark": "k",
+   "context": "· δS−ptϵ"
+  },
+  {
+   "page": 56,
+   "mark": "r",
+   "context": "R"
+  },
+  {
+   "page": 56,
+   "mark": "p",
+   "context": "· π<(δx"
+  },
+  {
+   "page": 56,
+   "mark": "r",
+   "context": "· π<(δxp"
+  },
+  {
+   "page": 56,
+   "mark": "x",
+   "context": "i, δ"
+  },
+  {
+   "page": 57,
+   "mark": "x",
+   "context": "i),andthus˜∆(δ"
+  },
+  {
+   "page": 57,
+   "mark": "p",
+   "context": "bialgebraswenowthat∆(δx"
+  },
+  {
+   "page": 57,
+   "mark": "r",
+   "context": "bialgebraswenowthat∆(δxp"
+  },
+  {
+   "page": 57,
+   "mark": "a",
+   "context": "i),isexpressedas"
+  },
+  {
+   "page": 57,
+   "mark": "i",
+   "context": "where ωand ω′are words in X"
+  },
+  {
+   "page": 57,
+   "mark": "p",
+   "context": "where ωand ω′are words in Xi.Letting η= δx"
+  },
+  {
+   "page": 57,
+   "mark": "r",
+   "context": "where ωand ω′are words in Xi.Letting η= δxp"
+  },
+  {
+   "page": 57,
+   "mark": "p",
+   "context": "and ζ= δx"
+  },
+  {
+   "page": 57,
+   "mark": "s",
+   "context": "and ζ= δxp"
+  },
+  {
+   "page": 58,
+   "mark": "1",
+   "context": "6.2.8.2.Werecallfrom(Rmk.1)theS-polynomialsS"
+  },
+  {
+   "page": 58,
+   "mark": "2",
+   "context": "6.2.8.2.Werecallfrom(Rmk.1)theS-polynomialsS1,S"
+  },
+  {
+   "page": 58,
+   "mark": "2",
+   "context": "6.2.8.2.Werecallfrom(Rmk.1)theS-polynomialsS1,S2,andS"
+  },
+  {
+   "page": 58,
+   "mark": "1",
+   "context": "guaranteedtovanish.WerecallalsothatS"
+  },
+  {
+   "page": 58,
+   "mark": "p",
+   "context": "eachtermofR<(δx"
+  },
+  {
+   "page": 58,
+   "mark": "s",
+   "context": "eachtermofR<(δxp"
+  },
+  {
+   "page": 58,
+   "mark": "p",
+   "context": "> δx"
+  },
+  {
+   "page": 58,
+   "mark": "r",
+   "context": "> δxp"
+  },
+  {
+   "page": 58,
+   "mark": "p",
+   "context": "δx"
+  },
+  {
+   "page": 58,
+   "mark": "s",
+   "context": "δxp"
+  },
+  {
+   "page": 58,
+   "mark": "p",
+   "context": "eachtermofR<(δx"
+  },
+  {
+   "page": 58,
+   "mark": "r",
+   "context": "eachtermofR<(δxp"
+  },
+  {
+   "page": 58,
+   "mark": "p",
+   "context": "Applying(Lem.6.2.6)wemaythuswritetheS-polynomialsforζ=δx"
+  },
+  {
+   "page": 58,
+   "mark": "r",
+   "context": "Applying(Lem.6.2.6)wemaythuswritetheS-polynomialsforζ=δxp"
+  },
+  {
+   "page": 58,
+   "mark": "p",
+   "context": "η= δx"
+  },
+  {
+   "page": 58,
+   "mark": "s",
+   "context": "η= δxp"
+  },
+  {
+   "page": 58,
+   "mark": "2",
+   "context": "S"
+  },
+  {
+   "page": 58,
+   "mark": "p",
+   "context": "ζ"
+  },
+  {
+   "page": 58,
+   "mark": "p",
+   "context": "ζp−1π<(η, ζ) + ζ"
+  },
+  {
+   "page": 58,
+   "mark": "p",
+   "context": "ζp−1π<(η, ζ) + ζp−2π<(η, ζ)ζ + · · · + π<(η, ζ)ζ"
+  },
+  {
+   "page": 58,
+   "mark": "2",
+   "context": "S"
+  },
+  {
+   "page": 58,
+   "mark": "p",
+   "context": "η"
+  },
+  {
+   "page": 58,
+   "mark": "p",
+   "context": "ηp−1π<(η, ζ) + η"
+  },
+  {
+   "page": 58,
+   "mark": "p",
+   "context": "ηp−1π<(η, ζ) + ηp−2π<(η, ζ)η + · · · + π<(η, ζ)η"
+  },
+  {
+   "page": 58,
+   "mark": "2",
+   "context": "S"
+  },
+  {
+   "page": 58,
+   "mark": "2",
+   "context": "S2(ζ, η) = S"
+  },
+  {
+   "page": 58,
+   "mark": "p",
+   "context": "Bλ,<:= TλX/(Fη:= η"
+  },
+  {
+   "page": 59,
+   "mark": "p",
+   "context": "ηandζinawordandoftherelationFη,λwheneverη"
+  },
+  {
+   "page": 59,
+   "mark": "2",
+   "context": "(modλ"
+  },
+  {
+   "page": 59,
+   "mark": "p",
+   "context": "wemustverifythatq⊗q◦˜∆(η"
+  },
+  {
+   "page": 59,
+   "mark": "n",
+   "context": "∆(δx"
+  },
+  {
+   "page": 59,
+   "mark": "a",
+   "context": "δx"
+  },
+  {
+   "page": 59,
+   "mark": "x",
+   "context": "i⊗δ"
+  },
+  {
+   "page": 59,
+   "mark": "b",
+   "context": "i⊗δx"
+  },
+  {
+   "page": 60,
+   "mark": "1",
+   "context": "<= δI"
+  },
+  {
+   "page": 60,
+   "mark": "1",
+   "context": "<= δI1ϵ"
+  },
+  {
+   "page": 60,
+   "mark": "n",
+   "context": "⋆· · · ⋆δI"
+  },
+  {
+   "page": 60,
+   "mark": "n",
+   "context": "⋆· · · ⋆δInϵ"
+  },
+  {
+   "page": 60,
+   "mark": "1",
+   "context": "<) = ∆(δI"
+  },
+  {
+   "page": 60,
+   "mark": "1",
+   "context": "<) = ∆(δI1ϵ"
+  },
+  {
+   "page": 60,
+   "mark": "n",
+   "context": ") ⋆· · · ⋆∆(δI"
+  },
+  {
+   "page": 60,
+   "mark": "n",
+   "context": ") ⋆· · · ⋆∆(δInϵ"
+  },
+  {
+   "page": 60,
+   "mark": "i",
+   "context": "Aseachterm∆(δI"
+  },
+  {
+   "page": 60,
+   "mark": "i",
+   "context": "Aseachterm∆(δIiϵ"
+  },
+  {
+   "page": 60,
+   "mark": "x",
+   "context": "ToshowthatH"
+  },
+  {
+   "page": 60,
+   "mark": "c",
+   "context": "ToshowthatHx<maybeidentiﬁedwithg"
+  },
+  {
+   "page": 60,
+   "mark": "i",
+   "context": "iH"
+  },
+  {
+   "page": 60,
+   "mark": "a",
+   "context": "iHiis"
+  },
+  {
+   "page": 60,
+   "mark": "i",
+   "context": "c"
+  },
+  {
+   "page": 60,
+   "mark": "x",
+   "context": "a,b"
+  },
+  {
+   "page": 60,
+   "mark": "a",
+   "context": "a,bx"
+  },
+  {
+   "page": 60,
+   "mark": "b",
+   "context": "i⊗x"
+  },
+  {
+   "page": 60,
+   "mark": "1",
+   "context": "1)K"
+  },
+  {
+   "page": 60,
+   "mark": "c",
+   "context": "a,b"
+  },
+  {
+   "page": 60,
+   "mark": "1",
+   "context": "a,bc"
+  },
+  {
+   "page": 60,
+   "mark": "x",
+   "context": "a,b"
+  },
+  {
+   "page": 60,
+   "mark": "a",
+   "context": "a,bx"
+  },
+  {
+   "page": 60,
+   "mark": "b",
+   "context": "1⊗x"
+  },
+  {
+   "page": 60,
+   "mark": "1",
+   "context": "δI⊗δJ,(x"
+  },
+  {
+   "page": 60,
+   "mark": "1",
+   "context": "δI⊗δJ,(x1⊗1 + 1⊗x"
+  },
+  {
+   "page": 60,
+   "mark": "c",
+   "context": "a,b"
+  },
+  {
+   "page": 60,
+   "mark": "n",
+   "context": "a,bc"
+  },
+  {
+   "page": 60,
+   "mark": "n",
+   "context": "· · · (x"
+  },
+  {
+   "page": 60,
+   "mark": "n",
+   "context": "· · · (xn⊗1 + 1⊗x"
+  },
+  {
+   "page": 60,
+   "mark": "x",
+   "context": "a,b"
+  },
+  {
+   "page": 60,
+   "mark": "a",
+   "context": "a,bx"
+  },
+  {
+   "page": 60,
+   "mark": "b",
+   "context": "n⊗x"
+  },
+  {
+   "page": 60,
+   "mark": "n",
+   "context": "n)K"
+  },
+  {
+   "page": 61,
+   "mark": "i",
+   "context": "i)K"
+  },
+  {
+   "page": 61,
+   "mark": "c",
+   "context": "a,b"
+  },
+  {
+   "page": 61,
+   "mark": "i",
+   "context": "a,bc"
+  },
+  {
+   "page": 61,
+   "mark": "x",
+   "context": "a,b"
+  },
+  {
+   "page": 61,
+   "mark": "a",
+   "context": "a,bx"
+  },
+  {
+   "page": 61,
+   "mark": "b",
+   "context": "i⊗x"
+  },
+  {
+   "page": 61,
+   "mark": "i",
+   "context": "(x"
+  },
+  {
+   "page": 61,
+   "mark": "i",
+   "context": "(xi⊗1 + 1⊗x"
+  },
+  {
+   "page": 61,
+   "mark": "x",
+   "context": "di+ei=Ki"
+  },
+  {
+   "page": 61,
+   "mark": "d",
+   "context": "di+ei=Kix"
+  },
+  {
+   "page": 61,
+   "mark": "i",
+   "context": "di+ei=Kixd"
+  },
+  {
+   "page": 61,
+   "mark": "e",
+   "context": "i⊗x"
+  },
+  {
+   "page": 61,
+   "mark": "i",
+   "context": "i⊗xe"
+  },
+  {
+   "page": 61,
+   "mark": "i",
+   "context": "i+ PK"
+  },
+  {
+   "page": 61,
+   "mark": "i",
+   "context": "\u0000K"
+  },
+  {
+   "page": 61,
+   "mark": "c",
+   "context": "a,b"
+  },
+  {
+   "page": 61,
+   "mark": "i",
+   "context": "a,bc"
+  },
+  {
+   "page": 61,
+   "mark": "x",
+   "context": "a,b"
+  },
+  {
+   "page": 61,
+   "mark": "a",
+   "context": "a,bx"
+  },
+  {
+   "page": 61,
+   "mark": "b",
+   "context": "i⊗x"
+  },
+  {
+   "page": 61,
+   "mark": "f",
+   "context": "i)"
+  },
+  {
+   "page": 61,
+   "mark": "i",
+   "context": "i)f"
+  },
+  {
+   "page": 61,
+   "mark": "i",
+   "context": "i)fi(x"
+  },
+  {
+   "page": 61,
+   "mark": "i",
+   "context": "i)fi(xi⊗1 + 1⊗x"
+  },
+  {
+   "page": 61,
+   "mark": "i",
+   "context": "i)fi(xi⊗1 + 1⊗xi)K"
+  },
+  {
+   "page": 61,
+   "mark": "i",
+   "context": "i)fi(xi⊗1 + 1⊗xi)Ki−f"
+  },
+  {
+   "page": 61,
+   "mark": "i",
+   "context": "form′≥1.Recallingc"
+  },
+  {
+   "page": 61,
+   "mark": "m",
+   "context": "i⊗x"
+  },
+  {
+   "page": 61,
+   "mark": "m",
+   "context": "expressionoftheformx"
+  },
+  {
+   "page": 61,
+   "mark": "a",
+   "context": "a,b=0if"
+  },
+  {
+   "page": 61,
+   "mark": "b",
+   "context": "a,b=0ifa=0or"
+  },
+  {
+   "page": 61,
+   "mark": "f",
+   "context": "i)"
+  },
+  {
+   "page": 61,
+   "mark": "i",
+   "context": "i)f"
+  },
+  {
+   "page": 61,
+   "mark": "f",
+   "context": "i)fican contribute as"
+  },
+  {
+   "page": 61,
+   "mark": "i",
+   "context": "i)fican contribute as f"
+  },
+  {
+   "page": 61,
+   "mark": "c",
+   "context": "a,b"
+  },
+  {
+   "page": 61,
+   "mark": "i",
+   "context": "a,bc"
+  },
+  {
+   "page": 61,
+   "mark": "x",
+   "context": "a,b"
+  },
+  {
+   "page": 61,
+   "mark": "a",
+   "context": "a,bx"
+  },
+  {
+   "page": 61,
+   "mark": "b",
+   "context": "i⊗x"
+  },
+  {
+   "page": 61,
+   "mark": "x",
+   "context": "di+ei=Ki"
+  },
+  {
+   "page": 61,
+   "mark": "d",
+   "context": "di+ei=Kix"
+  },
+  {
+   "page": 61,
+   "mark": "i",
+   "context": "di+ei=Kixd"
+  },
+  {
+   "page": 61,
+   "mark": "e",
+   "context": "i⊗x"
+  },
+  {
+   "page": 61,
+   "mark": "i",
+   "context": "i⊗xe"
+  },
+  {
+   "page": 61,
+   "mark": "m",
+   "context": "termsoftheformx"
+  },
+  {
+   "page": 61,
+   "mark": "j",
+   "context": "i⊗1for"
+  },
+  {
+   "page": 61,
+   "mark": "i",
+   "context": "i⊗1forj̸= iweconcludethatK"
+  },
+  {
+   "page": 61,
+   "mark": "i",
+   "context": "i⊗1forj̸= iweconcludethatKi= I"
+  },
+  {
+   "page": 61,
+   "mark": "0",
+   "context": "i⊗1forj̸= iweconcludethatKi= Ii.Wheni > i"
+  },
+  {
+   "page": 61,
+   "mark": "m",
+   "context": "i⊗x"
+  },
+  {
+   "page": 61,
+   "mark": "m",
+   "context": "haveanytermsintheaboveexpressionoftheformx"
+  },
+  {
+   "page": 61,
+   "mark": "1",
+   "context": "δxI"
+  },
+  {
+   "page": 61,
+   "mark": "x",
+   "context": "1· · · δ"
+  },
+  {
+   "page": 61,
+   "mark": "i",
+   "context": "iH"
+  },
+  {
+   "page": 61,
+   "mark": "1",
+   "context": "{x"
+  },
+  {
+   "page": 61,
+   "mark": "n",
+   "context": "{x1, . . . , x"
+  },
+  {
+   "page": 61,
+   "mark": "c",
+   "context": "{x1, . . . , xn}ontheg"
+  },
+  {
+   "page": 61,
+   "mark": "i",
+   "context": "Proposition6.2.13.Let(H"
+  },
+  {
+   "page": 61,
+   "mark": "i",
+   "context": "Proposition6.2.13.Let(Hi, x"
+  },
+  {
+   "page": 61,
+   "mark": "1",
+   "context": "Proposition6.2.13.Let(Hi, xi, ⋆1)1≤i≤nbeanobjectofSPL"
+  },
+  {
+   "page": 61,
+   "mark": "i",
+   "context": "iH"
+  },
+  {
+   "page": 61,
+   "mark": "p",
+   "context": "\u001aFη:= η"
+  },
+  {
+   "page": 62,
+   "mark": "n",
+   "context": "Dist(Hi) = k⟨δx"
+  },
+  {
+   "page": 62,
+   "mark": "a",
+   "context": "i) and Dist(Hj) respectively we may consider the elements δx"
+  },
+  {
+   "page": 62,
+   "mark": "x",
+   "context": "iand δ"
+  },
+  {
+   "page": 62,
+   "mark": "b",
+   "context": "iand δx"
+  },
+  {
+   "page": 62,
+   "mark": "a",
+   "context": "˜⋆1(δx"
+  },
+  {
+   "page": 62,
+   "mark": "x",
+   "context": "i, δ"
+  },
+  {
+   "page": 62,
+   "mark": "b",
+   "context": "i, δx"
+  },
+  {
+   "page": 62,
+   "mark": "x",
+   "context": "j) ≡δ"
+  },
+  {
+   "page": 62,
+   "mark": "a",
+   "context": "j) ≡δx"
+  },
+  {
+   "page": 62,
+   "mark": "x",
+   "context": "iδ"
+  },
+  {
+   "page": 62,
+   "mark": "b",
+   "context": "iδx"
+  },
+  {
+   "page": 62,
+   "mark": "x",
+   "context": "j−δ"
+  },
+  {
+   "page": 62,
+   "mark": "b",
+   "context": "j−δx"
+  },
+  {
+   "page": 62,
+   "mark": "x",
+   "context": "jδ"
+  },
+  {
+   "page": 62,
+   "mark": "a",
+   "context": "jδx"
+  },
+  {
+   "page": 62,
+   "mark": "p",
+   "context": "∆(δx"
+  },
+  {
+   "page": 62,
+   "mark": "r",
+   "context": "∆(δxp"
+  },
+  {
+   "page": 62,
+   "mark": "x",
+   "context": "iδ"
+  },
+  {
+   "page": 62,
+   "mark": "x",
+   "context": "j−δ"
+  },
+  {
+   "page": 62,
+   "mark": "x",
+   "context": "jδ"
+  },
+  {
+   "page": 62,
+   "mark": "a",
+   "context": "δx"
+  },
+  {
+   "page": 62,
+   "mark": "x",
+   "context": "iδ"
+  },
+  {
+   "page": 62,
+   "mark": "c",
+   "context": "iδx"
+  },
+  {
+   "page": 62,
+   "mark": "x",
+   "context": "j⊗δ"
+  },
+  {
+   "page": 62,
+   "mark": "b",
+   "context": "j⊗δx"
+  },
+  {
+   "page": 62,
+   "mark": "x",
+   "context": "iδ"
+  },
+  {
+   "page": 62,
+   "mark": "d",
+   "context": "iδx"
+  },
+  {
+   "page": 62,
+   "mark": "x",
+   "context": "j−δ"
+  },
+  {
+   "page": 62,
+   "mark": "c",
+   "context": "j−δx"
+  },
+  {
+   "page": 62,
+   "mark": "x",
+   "context": "jδ"
+  },
+  {
+   "page": 62,
+   "mark": "a",
+   "context": "jδx"
+  },
+  {
+   "page": 62,
+   "mark": "x",
+   "context": "i⊗δ"
+  },
+  {
+   "page": 62,
+   "mark": "d",
+   "context": "i⊗δx"
+  },
+  {
+   "page": 62,
+   "mark": "x",
+   "context": "jδ"
+  },
+  {
+   "page": 62,
+   "mark": "b",
+   "context": "jδx"
+  },
+  {
+   "page": 62,
+   "mark": "r",
+   "context": "a+b=p"
+  },
+  {
+   "page": 62,
+   "mark": "s",
+   "context": "c+d=p"
+  },
+  {
+   "page": 62,
+   "mark": "c",
+   "context": "δx"
+  },
+  {
+   "page": 62,
+   "mark": "x",
+   "context": "jδ"
+  },
+  {
+   "page": 62,
+   "mark": "a",
+   "context": "jδx"
+  },
+  {
+   "page": 62,
+   "mark": "x",
+   "context": "i+ ˜⋆1(δ"
+  },
+  {
+   "page": 62,
+   "mark": "a",
+   "context": "i+ ˜⋆1(δx"
+  },
+  {
+   "page": 62,
+   "mark": "x",
+   "context": "i, δ"
+  },
+  {
+   "page": 62,
+   "mark": "c",
+   "context": "i, δx"
+  },
+  {
+   "page": 62,
+   "mark": "d",
+   "context": "δx"
+  },
+  {
+   "page": 62,
+   "mark": "x",
+   "context": "jδ"
+  },
+  {
+   "page": 62,
+   "mark": "b",
+   "context": "jδx"
+  },
+  {
+   "page": 62,
+   "mark": "x",
+   "context": "i+ ˜⋆1(δ"
+  },
+  {
+   "page": 62,
+   "mark": "b",
+   "context": "i+ ˜⋆1(δx"
+  },
+  {
+   "page": 62,
+   "mark": "x",
+   "context": "i, δ"
+  },
+  {
+   "page": 62,
+   "mark": "d",
+   "context": "i, δx"
+  },
+  {
+   "page": 62,
+   "mark": "r",
+   "context": "a+b=p"
+  },
+  {
+   "page": 62,
+   "mark": "s",
+   "context": "c+d=p"
+  },
+  {
+   "page": 62,
+   "mark": "c",
+   "context": "−δx"
+  },
+  {
+   "page": 62,
+   "mark": "x",
+   "context": "jδ"
+  },
+  {
+   "page": 62,
+   "mark": "a",
+   "context": "jδx"
+  },
+  {
+   "page": 62,
+   "mark": "x",
+   "context": "i⊗δ"
+  },
+  {
+   "page": 62,
+   "mark": "d",
+   "context": "i⊗δx"
+  },
+  {
+   "page": 62,
+   "mark": "x",
+   "context": "jδ"
+  },
+  {
+   "page": 62,
+   "mark": "b",
+   "context": "jδx"
+  },
+  {
+   "page": 62,
+   "mark": "x",
+   "context": "i⊗˜⋆1(δ"
+  },
+  {
+   "page": 62,
+   "mark": "b",
+   "context": "i⊗˜⋆1(δx"
+  },
+  {
+   "page": 62,
+   "mark": "x",
+   "context": "j) + ˜⋆1(δ"
+  },
+  {
+   "page": 62,
+   "mark": "a",
+   "context": "j) + ˜⋆1(δx"
+  },
+  {
+   "page": 62,
+   "mark": "x",
+   "context": "j)⊗δ"
+  },
+  {
+   "page": 62,
+   "mark": "d",
+   "context": "j)⊗δx"
+  },
+  {
+   "page": 62,
+   "mark": "c",
+   "context": "δx"
+  },
+  {
+   "page": 62,
+   "mark": "x",
+   "context": "jδ"
+  },
+  {
+   "page": 62,
+   "mark": "a",
+   "context": "jδx"
+  },
+  {
+   "page": 62,
+   "mark": "x",
+   "context": "i, δ"
+  },
+  {
+   "page": 62,
+   "mark": "d",
+   "context": "i, δx"
+  },
+  {
+   "page": 62,
+   "mark": "x",
+   "context": "i, δ"
+  },
+  {
+   "page": 62,
+   "mark": "c",
+   "context": "i, δx"
+  },
+  {
+   "page": 62,
+   "mark": "x",
+   "context": "jδ"
+  },
+  {
+   "page": 62,
+   "mark": "b",
+   "context": "jδx"
+  },
+  {
+   "page": 62,
+   "mark": "r",
+   "context": "a+b=p"
+  },
+  {
+   "page": 62,
+   "mark": "s",
+   "context": "c+d=p"
+  },
+  {
+   "page": 62,
+   "mark": "a",
+   "context": "+˜⋆1(δx"
+  },
+  {
+   "page": 62,
+   "mark": "x",
+   "context": "j)⊗˜⋆1(δ"
+  },
+  {
+   "page": 62,
+   "mark": "b",
+   "context": "j)⊗˜⋆1(δx"
+  },
+  {
+   "page": 62,
+   "mark": "x",
+   "context": "i, δ"
+  },
+  {
+   "page": 62,
+   "mark": "c",
+   "context": "i, δx"
+  },
+  {
+   "page": 62,
+   "mark": "x",
+   "context": "i, δ"
+  },
+  {
+   "page": 62,
+   "mark": "d",
+   "context": "i, δx"
+  },
+  {
+   "page": 62,
+   "mark": "p",
+   "context": "(˜⋆1⊗· + · ⊗˜⋆1 + ˜⋆1⊗˜⋆1) ◦(1⊗τ⊗1) ◦(∆⊗∆)(δx"
+  },
+  {
+   "page": 62,
+   "mark": "r",
+   "context": "(˜⋆1⊗· + · ⊗˜⋆1 + ˜⋆1⊗˜⋆1) ◦(1⊗τ⊗1) ◦(∆⊗∆)(δxp"
+  },
+  {
+   "page": 62,
+   "mark": "x",
+   "context": "i⊗δ"
+  },
+  {
+   "page": 62,
+   "mark": "p",
+   "context": "∆◦˜⋆1(δx"
+  },
+  {
+   "page": 62,
+   "mark": "r",
+   "context": "∆◦˜⋆1(δxp"
+  },
+  {
+   "page": 62,
+   "mark": "x",
+   "context": "i⊗δ"
+  },
+  {
+   "page": 62,
+   "mark": "c",
+   "context": "Thefourthlinefollowsareδx"
+  },
+  {
+   "page": 62,
+   "mark": "x",
+   "context": "jδ"
+  },
+  {
+   "page": 62,
+   "mark": "a",
+   "context": "jδx"
+  },
+  {
+   "page": 62,
+   "mark": "x",
+   "context": "i= δ"
+  },
+  {
+   "page": 62,
+   "mark": "a",
+   "context": "i= δx"
+  },
+  {
+   "page": 62,
+   "mark": "x",
+   "context": "i· δ"
+  },
+  {
+   "page": 62,
+   "mark": "c",
+   "context": "i· δx"
+  },
+  {
+   "page": 62,
+   "mark": "x",
+   "context": "jandasδ"
+  },
+  {
+   "page": 62,
+   "mark": "d",
+   "context": "jandasδx"
+  },
+  {
+   "page": 62,
+   "mark": "x",
+   "context": "jδ"
+  },
+  {
+   "page": 62,
+   "mark": "b",
+   "context": "jδx"
+  },
+  {
+   "page": 62,
+   "mark": "x",
+   "context": "i= δ"
+  },
+  {
+   "page": 62,
+   "mark": "b",
+   "context": "i= δx"
+  },
+  {
+   "page": 62,
+   "mark": "x",
+   "context": "i· δ"
+  },
+  {
+   "page": 62,
+   "mark": "d",
+   "context": "i· δx"
+  },
+  {
+   "page": 62,
+   "mark": "i",
+   "context": "iH"
+  },
+  {
+   "page": 62,
+   "mark": "1",
+   "context": "iHi), π<)wasanelementofthecategorySPL"
+  },
+  {
+   "page": 63,
+   "mark": "x",
+   "context": "theassociatedskew-Poissonstructureπ"
+  },
+  {
+   "page": 63,
+   "mark": "y",
+   "context": "theassociatedskew-Poissonstructureπx<andπ"
+  },
+  {
+   "page": 63,
+   "mark": "x",
+   "context": "theassociatedskew-Poissonstructureπx<andπy<onC"
+  },
+  {
+   "page": 63,
+   "mark": "y",
+   "context": "theassociatedskew-Poissonstructureπx<andπy<onCxandC"
+  },
+  {
+   "page": 63,
+   "mark": "x",
+   "context": "Proof.WehavealreadydiscussedtheisomorphismofDist(H"
+  },
+  {
+   "page": 63,
+   "mark": "y",
+   "context": "roof.WehavealreadydiscussedtheisomorphismofDist(Hx<andDist(H"
+  },
+  {
+   "page": 63,
+   "mark": "p",
+   "context": "choiceofgeneratorsδx"
+  },
+  {
+   "page": 63,
+   "mark": "r",
+   "context": "choiceofgeneratorsδxp"
+  },
+  {
+   "page": 63,
+   "mark": "p",
+   "context": "f(δx"
+  },
+  {
+   "page": 63,
+   "mark": "r",
+   "context": "f(δxp"
+  },
+  {
+   "page": 63,
+   "mark": "i",
+   "context": "f"
+  },
+  {
+   "page": 63,
+   "mark": "p",
+   "context": "fi(δx"
+  },
+  {
+   "page": 63,
+   "mark": "r",
+   "context": "fi(δxp"
+  },
+  {
+   "page": 63,
+   "mark": "i",
+   "context": "i, φ"
+  },
+  {
+   "page": 63,
+   "mark": "m",
+   "context": "i, φi(x"
+  },
+  {
+   "page": 63,
+   "mark": "i",
+   "context": "i)⟩δϵ"
+  },
+  {
+   "page": 63,
+   "mark": "m",
+   "context": "i)⟩δϵi"
+  },
+  {
+   "page": 63,
+   "mark": "p",
+   "context": "⟨δx"
+  },
+  {
+   "page": 63,
+   "mark": "r",
+   "context": "⟨δxp"
+  },
+  {
+   "page": 63,
+   "mark": "i",
+   "context": "mδϵ"
+  },
+  {
+   "page": 63,
+   "mark": "m",
+   "context": "mδϵi"
+  },
+  {
+   "page": 63,
+   "mark": "p",
+   "context": "Y:= {δy"
+  },
+  {
+   "page": 63,
+   "mark": "r",
+   "context": "Y:= {δyp"
+  },
+  {
+   "page": 64,
+   "mark": "i",
+   "context": "iH"
+  },
+  {
+   "page": 64,
+   "mark": "x",
+   "context": "iHi),"
+  },
+  {
+   "page": 64,
+   "mark": "x",
+   "context": "jH′j),"
+  },
+  {
+   "page": 64,
+   "mark": "a",
+   "context": "jH′j), x′, π<′)be"
+  },
+  {
+   "page": 64,
+   "mark": "i",
+   "context": "iH"
+  },
+  {
+   "page": 64,
+   "mark": "i",
+   "context": "iH"
+  },
+  {
+   "page": 64,
+   "mark": "p",
+   "context": "itfollowsthat˜F(δx"
+  },
+  {
+   "page": 64,
+   "mark": "r",
+   "context": "itfollowsthat˜F(δxp"
+  },
+  {
+   "page": 64,
+   "mark": "a",
+   "context": "i)maybeexpressedas"
+  },
+  {
+   "page": 64,
+   "mark": "j",
+   "context": "ji.Moreover,wehaveassumedtheabilitytochoosethe"
+  },
+  {
+   "page": 64,
+   "mark": "i",
+   "context": "ji.Moreover,wehaveassumedtheabilitytochoosethej"
+  },
+  {
+   "page": 64,
+   "mark": "s",
+   "context": "δx′p"
+  },
+  {
+   "page": 64,
+   "mark": "p",
+   "context": "Thevanishingof˜FonFηfollowsfromthefactthat˜F(δx"
+  },
+  {
+   "page": 64,
+   "mark": "r",
+   "context": "Thevanishingof˜FonFηfollowsfromthefactthat˜F(δxp"
+  },
+  {
+   "page": 64,
+   "mark": "s",
+   "context": "asumofproductsoftermsoftheformδx′p"
+  },
+  {
+   "page": 65,
+   "mark": "a",
+   "context": "n′be"
+  },
+  {
+   "page": 65,
+   "mark": "i",
+   "context": "F"
+  },
+  {
+   "page": 65,
+   "mark": "y",
+   "context": "j),"
+  },
+  {
+   "page": 65,
+   "mark": "p",
+   "context": "{δx"
+  },
+  {
+   "page": 65,
+   "mark": "r",
+   "context": "{δxp"
+  },
+  {
+   "page": 65,
+   "mark": "p",
+   "context": "{δx"
+  },
+  {
+   "page": 65,
+   "mark": "s",
+   "context": "{δxp"
+  },
+  {
+   "page": 65,
+   "mark": "p",
+   "context": "{δy"
+  },
+  {
+   "page": 65,
+   "mark": "s",
+   "context": "{δyp"
+  },
+  {
+   "page": 65,
+   "mark": "x",
+   "context": "amapF: Dist(H"
+  },
+  {
+   "page": 65,
+   "mark": "y",
+   "context": "amapF: Dist(Hx<)→Dist(H"
+  },
+  {
+   "page": 66,
+   "mark": "p",
+   "context": "X= {δx"
+  },
+  {
+   "page": 66,
+   "mark": "r",
+   "context": "X= {δxp"
+  },
+  {
+   "page": 66,
+   "mark": "p",
+   "context": "Thenforη= δx"
+  },
+  {
+   "page": 66,
+   "mark": "r",
+   "context": "Thenforη= δxp"
+  },
+  {
+   "page": 66,
+   "mark": "x",
+   "context": "i+1> ζ= δ"
+  },
+  {
+   "page": 66,
+   "mark": "j",
+   "context": "subgroups H"
+  },
+  {
+   "page": 66,
+   "mark": "x",
+   "context": "j) is entirely expressible as sums of products of δ"
+  },
+  {
+   "page": 66,
+   "mark": "i",
+   "context": "iH"
+  },
+  {
+   "page": 66,
+   "mark": "i",
+   "context": "iH"
+  },
+  {
+   "page": 66,
+   "mark": "x",
+   "context": "/inv(δ"
+  },
+  {
+   "page": 66,
+   "mark": "p",
+   "context": "δx"
+  },
+  {
+   "page": 66,
+   "mark": "r",
+   "context": "δxp"
+  },
+  {
+   "page": 66,
+   "mark": "p",
+   "context": "δx"
+  },
+  {
+   "page": 66,
+   "mark": "r",
+   "context": "δxp"
+  },
+  {
+   "page": 67,
+   "mark": "p",
+   "context": "tatorsofδx"
+  },
+  {
+   "page": 67,
+   "mark": "r",
+   "context": "tatorsofδxp"
+  },
+  {
+   "page": 67,
+   "mark": "p",
+   "context": "tatorsofδxpr,δy"
+  },
+  {
+   "page": 67,
+   "mark": "s",
+   "context": "tatorsofδxpr,δyp"
+  },
+  {
+   "page": 67,
+   "mark": "a",
+   "context": "m(x)"
+  },
+  {
+   "page": 67,
+   "mark": "b",
+   "context": "m(x)am(y)"
+  },
+  {
+   "page": 67,
+   "mark": "c",
+   "context": "m(x)am(y)bm(z)"
+  },
+  {
+   "page": 67,
+   "mark": "p",
+   "context": "m(x)am(y)bm(z)c, δx"
+  },
+  {
+   "page": 67,
+   "mark": "r",
+   "context": "m(x)am(y)bm(z)c, δxp"
+  },
+  {
+   "page": 67,
+   "mark": "p",
+   "context": "m(x)am(y)bm(z)c, δxpr⊗δy"
+  },
+  {
+   "page": 67,
+   "mark": "s",
+   "context": "m(x)am(y)bm(z)c, δxpr⊗δyp"
+  },
+  {
+   "page": 67,
+   "mark": "p",
+   "context": "δx"
+  },
+  {
+   "page": 67,
+   "mark": "r",
+   "context": "δxp"
+  },
+  {
+   "page": 67,
+   "mark": "p",
+   "context": "δxprδy"
+  },
+  {
+   "page": 67,
+   "mark": "s",
+   "context": "δxprδyp"
+  },
+  {
+   "page": 67,
+   "mark": "a",
+   "context": "δx"
+  },
+  {
+   "page": 67,
+   "mark": "b",
+   "context": "δxay"
+  },
+  {
+   "page": 67,
+   "mark": "c",
+   "context": "δxaybz"
+  },
+  {
+   "page": 67,
+   "mark": "p",
+   "context": "whichmaypossiblycontributenon-triviallytotheparingwithδx"
+  },
+  {
+   "page": 67,
+   "mark": "r",
+   "context": "whichmaypossiblycontributenon-triviallytotheparingwithδxp"
+  },
+  {
+   "page": 67,
+   "mark": "p",
+   "context": "hichmaypossiblycontributenon-triviallytotheparingwithδxpr⊗δy"
+  },
+  {
+   "page": 67,
+   "mark": "s",
+   "context": "ichmaypossiblycontributenon-triviallytotheparingwithδxpr⊗δyp"
+  },
+  {
+   "page": 67,
+   "mark": "a",
+   "context": "(1⊗x)"
+  },
+  {
+   "page": 67,
+   "mark": "b",
+   "context": "(1⊗x)a(1⊗y + x⊗y)"
+  },
+  {
+   "page": 67,
+   "mark": "p",
+   "context": "(1⊗x)a(1⊗y + x⊗y)b, δx"
+  },
+  {
+   "page": 67,
+   "mark": "r",
+   "context": "(1⊗x)a(1⊗y + x⊗y)b, δxp"
+  },
+  {
+   "page": 67,
+   "mark": "p",
+   "context": "(1⊗x)a(1⊗y + x⊗y)b, δxpr⊗δy"
+  },
+  {
+   "page": 67,
+   "mark": "s",
+   "context": "(1⊗x)a(1⊗y + x⊗y)b, δxpr⊗δyp"
+  },
+  {
+   "page": 67,
+   "mark": "p",
+   "context": "δx"
+  },
+  {
+   "page": 67,
+   "mark": "r",
+   "context": "δxp"
+  },
+  {
+   "page": 67,
+   "mark": "p",
+   "context": "δxprδy"
+  },
+  {
+   "page": 67,
+   "mark": "s",
+   "context": "δxprδyp"
+  },
+  {
+   "page": 67,
+   "mark": "a",
+   "context": "δx"
+  },
+  {
+   "page": 67,
+   "mark": "b",
+   "context": "δxay"
+  },
+  {
+   "page": 67,
+   "mark": "b",
+   "context": "x"
+  },
+  {
+   "page": 67,
+   "mark": "b",
+   "context": "xb′⊗y"
+  },
+  {
+   "page": 67,
+   "mark": "p",
+   "context": "xb′⊗yb), δx"
+  },
+  {
+   "page": 67,
+   "mark": "r",
+   "context": "xb′⊗yb), δxp"
+  },
+  {
+   "page": 67,
+   "mark": "p",
+   "context": "xb′⊗yb), δxpr⊗δy"
+  },
+  {
+   "page": 67,
+   "mark": "s",
+   "context": "xb′⊗yb), δxpr⊗δyp"
+  },
+  {
+   "page": 67,
+   "mark": "a",
+   "context": "(x"
+  },
+  {
+   "page": 67,
+   "mark": "a",
+   "context": "δx"
+  },
+  {
+   "page": 67,
+   "mark": "b",
+   "context": "δxay"
+  },
+  {
+   "page": 68,
+   "mark": "s",
+   "context": "sothatweonlyneedtoconsiderb = p"
+  },
+  {
+   "page": 68,
+   "mark": "s",
+   "context": "*p"
+  },
+  {
+   "page": 68,
+   "mark": "s",
+   "context": "\u0012p"
+  },
+  {
+   "page": 68,
+   "mark": "a",
+   "context": "x"
+  },
+  {
+   "page": 68,
+   "mark": "p",
+   "context": "xa+b′⊗y"
+  },
+  {
+   "page": 68,
+   "mark": "s",
+   "context": "xa+b′⊗yp"
+  },
+  {
+   "page": 68,
+   "mark": "p",
+   "context": "xa+b′⊗yps, δx"
+  },
+  {
+   "page": 68,
+   "mark": "r",
+   "context": "xa+b′⊗yps, δxp"
+  },
+  {
+   "page": 68,
+   "mark": "p",
+   "context": "xa+b′⊗yps, δxpr⊗δy"
+  },
+  {
+   "page": 68,
+   "mark": "s",
+   "context": "xa+b′⊗yps, δxpr⊗δyp"
+  },
+  {
+   "page": 68,
+   "mark": "p",
+   "context": "δx"
+  },
+  {
+   "page": 68,
+   "mark": "r",
+   "context": "δxp"
+  },
+  {
+   "page": 68,
+   "mark": "p",
+   "context": "δxprδy"
+  },
+  {
+   "page": 68,
+   "mark": "s",
+   "context": "δxprδyp"
+  },
+  {
+   "page": 68,
+   "mark": "a",
+   "context": "δx"
+  },
+  {
+   "page": 68,
+   "mark": "p",
+   "context": "δxay"
+  },
+  {
+   "page": 68,
+   "mark": "s",
+   "context": "δxayp"
+  },
+  {
+   "page": 68,
+   "mark": "s",
+   "context": "=0modpifandonlyifb′=0orb′=p"
+  },
+  {
+   "page": 68,
+   "mark": "r",
+   "context": "=0modpifandonlyifb′=0orb′=pswehaveeithera=p"
+  },
+  {
+   "page": 68,
+   "mark": "s",
+   "context": "\u0000p"
+  },
+  {
+   "page": 68,
+   "mark": "r",
+   "context": "a = p"
+  },
+  {
+   "page": 68,
+   "mark": "s",
+   "context": "a = pr−p"
+  },
+  {
+   "page": 68,
+   "mark": "p",
+   "context": "δx"
+  },
+  {
+   "page": 68,
+   "mark": "r",
+   "context": "δxp"
+  },
+  {
+   "page": 68,
+   "mark": "p",
+   "context": "δxprδy"
+  },
+  {
+   "page": 68,
+   "mark": "s",
+   "context": "δxprδyp"
+  },
+  {
+   "page": 68,
+   "mark": "p",
+   "context": "δx"
+  },
+  {
+   "page": 68,
+   "mark": "r",
+   "context": "δxp"
+  },
+  {
+   "page": 68,
+   "mark": "p",
+   "context": "δxpry"
+  },
+  {
+   "page": 68,
+   "mark": "s",
+   "context": "δxpryp"
+  },
+  {
+   "page": 68,
+   "mark": "p",
+   "context": "δxpryps+ δx"
+  },
+  {
+   "page": 68,
+   "mark": "r",
+   "context": "δxpryps+ δxp"
+  },
+  {
+   "page": 68,
+   "mark": "s",
+   "context": "δxpryps+ δxpr−p"
+  },
+  {
+   "page": 68,
+   "mark": "p",
+   "context": "δxpryps+ δxpr−psy"
+  },
+  {
+   "page": 68,
+   "mark": "s",
+   "context": "δxpryps+ δxpr−psyp"
+  },
+  {
+   "page": 68,
+   "mark": "p",
+   "context": "Wenowcomputeδy"
+  },
+  {
+   "page": 68,
+   "mark": "s",
+   "context": "Wenowcomputeδyp"
+  },
+  {
+   "page": 68,
+   "mark": "p",
+   "context": "Wenowcomputeδypsδx"
+  },
+  {
+   "page": 68,
+   "mark": "r",
+   "context": "Wenowcomputeδypsδxp"
+  },
+  {
+   "page": 68,
+   "mark": "2",
+   "context": "y⊗1, −y⊗x, y⊗x"
+  },
+  {
+   "page": 68,
+   "mark": "3",
+   "context": "y⊗1, −y⊗x, y⊗x2, −y⊗x"
+  },
+  {
+   "page": 68,
+   "mark": "a",
+   "context": "(1⊗x)"
+  },
+  {
+   "page": 68,
+   "mark": "2",
+   "context": "(1⊗x)a(y⊗1 −y⊗x + y⊗x"
+  },
+  {
+   "page": 68,
+   "mark": "b",
+   "context": "(1⊗x)a(y⊗1 −y⊗x + y⊗x2+ · · · )"
+  },
+  {
+   "page": 68,
+   "mark": "p",
+   "context": "(1⊗x)a(y⊗1 −y⊗x + y⊗x2+ · · · )b, δy"
+  },
+  {
+   "page": 68,
+   "mark": "s",
+   "context": "(1⊗x)a(y⊗1 −y⊗x + y⊗x2+ · · · )b, δyp"
+  },
+  {
+   "page": 68,
+   "mark": "p",
+   "context": "(1⊗x)a(y⊗1 −y⊗x + y⊗x2+ · · · )b, δyps⊗δx"
+  },
+  {
+   "page": 68,
+   "mark": "r",
+   "context": "(1⊗x)a(y⊗1 −y⊗x + y⊗x2+ · · · )b, δyps⊗δxp"
+  },
+  {
+   "page": 68,
+   "mark": "p",
+   "context": "δy"
+  },
+  {
+   "page": 68,
+   "mark": "s",
+   "context": "δyp"
+  },
+  {
+   "page": 68,
+   "mark": "p",
+   "context": "δypsδx"
+  },
+  {
+   "page": 68,
+   "mark": "r",
+   "context": "δypsδxp"
+  },
+  {
+   "page": 68,
+   "mark": "a",
+   "context": "δx"
+  },
+  {
+   "page": 68,
+   "mark": "b",
+   "context": "δxay"
+  },
+  {
+   "page": 68,
+   "mark": "b",
+   "context": "y"
+  },
+  {
+   "page": 68,
+   "mark": "a",
+   "context": "yb⊗x"
+  },
+  {
+   "page": 68,
+   "mark": "2",
+   "context": "yb⊗xa(1 −x + x"
+  },
+  {
+   "page": 68,
+   "mark": "b",
+   "context": "yb⊗xa(1 −x + x2−· · · )"
+  },
+  {
+   "page": 68,
+   "mark": "p",
+   "context": "yb⊗xa(1 −x + x2−· · · )b, δy"
+  },
+  {
+   "page": 68,
+   "mark": "s",
+   "context": "yb⊗xa(1 −x + x2−· · · )b, δyp"
+  },
+  {
+   "page": 68,
+   "mark": "p",
+   "context": "yb⊗xa(1 −x + x2−· · · )b, δyps⊗δx"
+  },
+  {
+   "page": 68,
+   "mark": "r",
+   "context": "yb⊗xa(1 −x + x2−· · · )b, δyps⊗δxp"
+  },
+  {
+   "page": 68,
+   "mark": "a",
+   "context": "δx"
+  },
+  {
+   "page": 68,
+   "mark": "b",
+   "context": "δxay"
+  },
+  {
+   "page": 68,
+   "mark": "s",
+   "context": "sothatagainwehaveb = p"
+  },
+  {
+   "page": 68,
+   "mark": "p",
+   "context": "y"
+  },
+  {
+   "page": 68,
+   "mark": "s",
+   "context": "yp"
+  },
+  {
+   "page": 68,
+   "mark": "a",
+   "context": "yps⊗x"
+  },
+  {
+   "page": 68,
+   "mark": "p",
+   "context": "yps⊗xa(1 −x"
+  },
+  {
+   "page": 68,
+   "mark": "s",
+   "context": "yps⊗xa(1 −xp"
+  },
+  {
+   "page": 68,
+   "mark": "2",
+   "context": "yps⊗xa(1 −xps+ (x"
+  },
+  {
+   "page": 68,
+   "mark": "p",
+   "context": "yps⊗xa(1 −xps+ (x2)"
+  },
+  {
+   "page": 68,
+   "mark": "s",
+   "context": "yps⊗xa(1 −xps+ (x2)p"
+  },
+  {
+   "page": 68,
+   "mark": "p",
+   "context": "yps⊗xa(1 −xps+ (x2)ps· · · ), δy"
+  },
+  {
+   "page": 68,
+   "mark": "s",
+   "context": "yps⊗xa(1 −xps+ (x2)ps· · · ), δyp"
+  },
+  {
+   "page": 68,
+   "mark": "p",
+   "context": "yps⊗xa(1 −xps+ (x2)ps· · · ), δyps⊗δx"
+  },
+  {
+   "page": 68,
+   "mark": "r",
+   "context": "yps⊗xa(1 −xps+ (x2)ps· · · ), δyps⊗δxp"
+  },
+  {
+   "page": 68,
+   "mark": "p",
+   "context": "δy"
+  },
+  {
+   "page": 68,
+   "mark": "s",
+   "context": "δyp"
+  },
+  {
+   "page": 68,
+   "mark": "p",
+   "context": "δypsδx"
+  },
+  {
+   "page": 68,
+   "mark": "r",
+   "context": "δypsδxp"
+  },
+  {
+   "page": 68,
+   "mark": "a",
+   "context": "δx"
+  },
+  {
+   "page": 68,
+   "mark": "p",
+   "context": "δxay"
+  },
+  {
+   "page": 68,
+   "mark": "s",
+   "context": "δxayp"
+  },
+  {
+   "page": 68,
+   "mark": "p",
+   "context": "y"
+  },
+  {
+   "page": 68,
+   "mark": "s",
+   "context": "yp"
+  },
+  {
+   "page": 68,
+   "mark": "k",
+   "context": "(−1)"
+  },
+  {
+   "page": 68,
+   "mark": "a",
+   "context": "(−1)kx"
+  },
+  {
+   "page": 68,
+   "mark": "s",
+   "context": "(−1)kxa+kp"
+  },
+  {
+   "page": 68,
+   "mark": "p",
+   "context": ", δy"
+  },
+  {
+   "page": 68,
+   "mark": "s",
+   "context": ", δyp"
+  },
+  {
+   "page": 68,
+   "mark": "p",
+   "context": ", δyps⊗δx"
+  },
+  {
+   "page": 68,
+   "mark": "r",
+   "context": ", δyps⊗δxp"
+  },
+  {
+   "page": 68,
+   "mark": "a",
+   "context": "δx"
+  },
+  {
+   "page": 68,
+   "mark": "p",
+   "context": "δxay"
+  },
+  {
+   "page": 68,
+   "mark": "s",
+   "context": "δxayp"
+  },
+  {
+   "page": 68,
+   "mark": "r",
+   "context": "Thusweneedthata ≥0,andk≥0satisfya = p"
+  },
+  {
+   "page": 68,
+   "mark": "s",
+   "context": "Thusweneedthata ≥0,andk≥0satisfya = pr−kp"
+  },
+  {
+   "page": 68,
+   "mark": "k",
+   "context": "(−1)"
+  },
+  {
+   "page": 68,
+   "mark": "p",
+   "context": "(−1)kδx"
+  },
+  {
+   "page": 68,
+   "mark": "r",
+   "context": "(−1)kδxp"
+  },
+  {
+   "page": 68,
+   "mark": "s",
+   "context": "(−1)kδxpr−kp"
+  },
+  {
+   "page": 68,
+   "mark": "p",
+   "context": "(−1)kδxpr−kpsy"
+  },
+  {
+   "page": 68,
+   "mark": "s",
+   "context": "(−1)kδxpr−kpsyp"
+  },
+  {
+   "page": 68,
+   "mark": "p",
+   "context": "δy"
+  },
+  {
+   "page": 68,
+   "mark": "s",
+   "context": "δyp"
+  },
+  {
+   "page": 68,
+   "mark": "p",
+   "context": "δypsδx"
+  },
+  {
+   "page": 68,
+   "mark": "r",
+   "context": "δypsδxp"
+  },
+  {
+   "page": 68,
+   "mark": "r",
+   "context": "0≤k≤p"
+  },
+  {
+   "page": 68,
+   "mark": "x",
+   "context": "\u001a2δ"
+  },
+  {
+   "page": 68,
+   "mark": "y",
+   "context": "\u001a2δxpr−ps"
+  },
+  {
+   "page": 68,
+   "mark": "r",
+   "context": "2≤k≤p"
+  },
+  {
+   "page": 68,
+   "mark": "k",
+   "context": "2≤k≤pr−s(−1)"
+  },
+  {
+   "page": 68,
+   "mark": "x",
+   "context": "2≤k≤pr−s(−1)k+1δ"
+  },
+  {
+   "page": 68,
+   "mark": "y",
+   "context": "2≤k≤pr−s(−1)k+1δxpr−kps"
+  },
+  {
+   "page": 68,
+   "mark": "p",
+   "context": "[δx"
+  },
+  {
+   "page": 68,
+   "mark": "r",
+   "context": "[δxp"
+  },
+  {
+   "page": 68,
+   "mark": "p",
+   "context": "[δxpr, δy"
+  },
+  {
+   "page": 68,
+   "mark": "s",
+   "context": "[δxpr, δyp"
+  },
+  {
+   "page": 68,
+   "mark": "x",
+   "context": "\u001a−2δ"
+  },
+  {
+   "page": 68,
+   "mark": "z",
+   "context": "\u001a−2δxpr−pt"
+  },
+  {
+   "page": 68,
+   "mark": "r",
+   "context": "2≤k≤p"
+  },
+  {
+   "page": 68,
+   "mark": "k",
+   "context": "2≤k≤pr−t(−1)"
+  },
+  {
+   "page": 68,
+   "mark": "p",
+   "context": "[δx"
+  },
+  {
+   "page": 68,
+   "mark": "r",
+   "context": "[δxp"
+  },
+  {
+   "page": 69,
+   "mark": "p",
+   "context": "Finally,wecomputethecommutatorofδy"
+  },
+  {
+   "page": 69,
+   "mark": "s",
+   "context": "Finally,wecomputethecommutatorofδyp"
+  },
+  {
+   "page": 69,
+   "mark": "p",
+   "context": "inally,wecomputethecommutatorofδypswithδzpt.Firstwecomputeδy"
+  },
+  {
+   "page": 69,
+   "mark": "s",
+   "context": "nally,wecomputethecommutatorofδypswithδzpt.Firstwecomputeδyp"
+  },
+  {
+   "page": 69,
+   "mark": "a",
+   "context": "y"
+  },
+  {
+   "page": 69,
+   "mark": "a",
+   "context": "ya+b⊗z"
+  },
+  {
+   "page": 69,
+   "mark": "p",
+   "context": "ya+b⊗za+c, δy"
+  },
+  {
+   "page": 69,
+   "mark": "s",
+   "context": "ya+b⊗za+c, δyp"
+  },
+  {
+   "page": 69,
+   "mark": "p",
+   "context": "δy"
+  },
+  {
+   "page": 69,
+   "mark": "s",
+   "context": "δyp"
+  },
+  {
+   "page": 69,
+   "mark": "a",
+   "context": "δx"
+  },
+  {
+   "page": 69,
+   "mark": "b",
+   "context": "δxay"
+  },
+  {
+   "page": 69,
+   "mark": "c",
+   "context": "δxaybz"
+  },
+  {
+   "page": 69,
+   "mark": "s",
+   "context": "Thuswemusthavea + b=p"
+  },
+  {
+   "page": 69,
+   "mark": "t",
+   "context": "Thuswemusthavea + b=psanda + c=p"
+  },
+  {
+   "page": 69,
+   "mark": "s",
+   "context": "Thuswemusthavea + b=psanda + c=pt.Thisisequivalenttob=p"
+  },
+  {
+   "page": 69,
+   "mark": "t",
+   "context": "andc = p"
+  },
+  {
+   "page": 69,
+   "mark": "p",
+   "context": "δy"
+  },
+  {
+   "page": 69,
+   "mark": "s",
+   "context": "δyp"
+  },
+  {
+   "page": 69,
+   "mark": "a",
+   "context": "δx"
+  },
+  {
+   "page": 69,
+   "mark": "s",
+   "context": "0≤a≤min{p"
+  },
+  {
+   "page": 69,
+   "mark": "t",
+   "context": "0≤a≤min{ps,p"
+  },
+  {
+   "page": 69,
+   "mark": "p",
+   "context": "Tocomputetheproductδzptδy"
+  },
+  {
+   "page": 69,
+   "mark": "s",
+   "context": "Tocomputetheproductδzptδyp"
+  },
+  {
+   "page": 69,
+   "mark": "p",
+   "context": "fromwhichiteasilyfollowsthatδzptδy"
+  },
+  {
+   "page": 69,
+   "mark": "s",
+   "context": "fromwhichiteasilyfollowsthatδzptδyp"
+  },
+  {
+   "page": 69,
+   "mark": "p",
+   "context": "[δy"
+  },
+  {
+   "page": 69,
+   "mark": "s",
+   "context": "[δyp"
+  },
+  {
+   "page": 69,
+   "mark": "a",
+   "context": "δx"
+  },
+  {
+   "page": 69,
+   "mark": "s",
+   "context": "1≤a≤min{p"
+  },
+  {
+   "page": 69,
+   "mark": "t",
+   "context": "1≤a≤min{ps,p"
+  },
+  {
+   "page": 70,
+   "mark": "i",
+   "context": "idim(H"
+  },
+  {
+   "page": 70,
+   "mark": "2",
+   "context": " group that would not be covered by this are when k= Fp[ϵ]/ϵ"
+  },
+  {
+   "page": 70,
+   "mark": "p",
+   "context": "x7→x⊗1 + 1⊗x + ϵx⊗x"
+  },
+  {
+   "page": 70,
+   "mark": "p",
+   "context": "y7→y⊗1 + 1⊗y + ϵy"
+  },
+  {
+   "page": 70,
+   "mark": "p",
+   "context": "y7→y⊗1 + 1⊗y + ϵy"
+  },
+  {
+   "page": 70,
+   "mark": "p",
+   "context": "y7→y⊗1 + 1⊗y + ϵyp⊗y"
+  },
+  {
+   "page": 70,
+   "mark": "p",
+   "context": "bothη"
+  },
+  {
+   "page": 70,
+   "mark": "p",
+   "context": "bothηpandπ<(η"
+  },
+  {
+   "page": 71,
+   "mark": "p",
+   "context": "η:= p!η"
+  },
+  {
+   "page": 71,
+   "mark": "p",
+   "context": "generated by one dimensional subgroups, then the Rx"
+  },
+  {
+   "page": 71,
+   "mark": "r",
+   "context": "generated by one dimensional subgroups, then the Rxp"
+  },
+  {
+   "page": 71,
+   "mark": "p",
+   "context": "δ"
+  },
+  {
+   "page": 71,
+   "mark": "p",
+   "context": "δ"
+  }
+ ]
+}

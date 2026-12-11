@@ -25,8 +25,17 @@ paper_dir = root / "folio" / paper.name
 chapters = out / "chapters"
 
 present: set[str] = set()
+rendered_titles: dict[str, str] = {}
+DEF_HEAD = re.compile(
+    r"\\begin\{definition\}(?:\[\{((?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*)\}\])?\s*\\label\{(def:[^}]+)\}"
+)
 for f in chapters.glob("*.tex"):
-    present |= set(re.findall(r"\\label\{(def:[^}]+)\}", f.read_text(encoding="utf-8")))
+    tex = f.read_text(encoding="utf-8")
+    present |= set(re.findall(r"\\label\{(def:[^}]+)\}", tex))
+    for m in DEF_HEAD.finditer(tex):
+        head_title, lab = m.groups()
+        if head_title:
+            rendered_titles[lab] = head_title
 
 STR = r'"((?:[^"\\]|\\.)*)"'
 
@@ -34,6 +43,14 @@ STR = r'"((?:[^"\\]|\\.)*)"'
 def field(src: str, name: str) -> str | None:
     m = re.search(rf"\b{name}:\s*{STR}", src)
     return json.loads(f'"{m.group(1)}"') if m else None
+
+
+def tex_escape_outside_math(text: str) -> str:
+    """Escape bare &, %, #, _ outside inline $...$ when falling back to raw .ts titles."""
+    parts = re.split(r"(\$[^$]*\$)", text)
+    for i in range(0, len(parts), 2):
+        parts[i] = re.sub(r"(?<!\\)([&%#_])", r"\\\1", parts[i])
+    return "".join(parts)
 
 
 entries = []
@@ -44,10 +61,11 @@ for ts in sorted(paper_dir.glob("*/*.ts")):
     label = field(src, "label")
     if not label or label not in present:
         continue
-    title = field(src, "title") or label.removeprefix("def:").replace("-", " ")
+    raw_title = field(src, "title") or label.removeprefix("def:").replace("-", " ")
+    display_title = rendered_titles.get(label) or tex_escape_outside_math(raw_title)
     m = re.search(rf"lean:\s*\{{\s*ref:\s*{STR}", src)
     decl = json.loads(f'"{m.group(1)}"').split(":", 1)[-1] if m else ""
-    entries.append((label, title, decl))
+    entries.append((label, raw_title, display_title, decl))
 
 
 def sort_key(title: str) -> str:
@@ -69,8 +87,8 @@ lines = [
     "\\begin{multicols}{2}\\small\\raggedright",
 ]
 letter = None
-for label, title, decl in entries:
-    first = (sort_key(title)[:1] or "#").upper()
+for label, raw_title, display_title, decl in entries:
+    first = (sort_key(raw_title)[:1] or "#").upper()
     if not first.isalpha():
         first = "#"
     if first != letter:
@@ -78,7 +96,7 @@ for label, title, decl in entries:
         lines.append(f"\\par\\medskip{{\\bfseries {letter}}}\\par\\nopagebreak")
     mark = f"\\,\\folioleanhref{{{decl}}}{{$\\forall$}}" if decl else ""
     lines.append(
-        f"\\hangindent=1em\\hyperref[{label}]{{{title}}}"
+        f"\\hangindent=1em\\hyperref[{label}]{{{display_title}}}"
         f"\\dotfill\\ref{{{label}}}, p.\\,\\pageref{{{label}}}{mark}\\par"
     )
 lines.append("\\end{multicols}")

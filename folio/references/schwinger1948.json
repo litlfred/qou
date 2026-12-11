@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "schwinger1948",
+  "type": "article-journal",
+  "title": "On Quantum-Electrodynamics and the Magnetic Moment of the Electron",
+  "author": [
+    {
+      "family": "Schwinger",
+      "given": "Julian"
+    }
+  ],
+  "container-title": "Physical Review",
+  "volume": "73",
+  "issue": "4",
+  "page": "416-417",
+  "issued": {
+    "date-parts": [
+      [
+        1948
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRev.73.416",
+  "URL": "https://doi.org/10.1103/PhysRev.73.416"
+}

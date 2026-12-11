@@ -33,7 +33,7 @@ Pre-registered kill criteria (spec §2 — success = evidence, not proof):
 Run: python3 -u computations/probes/keystone_valuemap_colored_marks_s013.py \\
        2>&1 | tee /tmp/keystone_colored_marks.log
 
-# Ref: [hikami2005brieskorn] https://doi.org/10.1063/1.1834694  (τ_N eq 2.11; χ 3.1; S 3.8)
+# Ref: [hikami2005brieskorn] https://doi.org/10.1142/S0129167X05003004  (τ_N eq 2.11; χ 3.1; S 3.8)
 # Ref: [lawrence-zagier-1999] https://doi.org/10.4310/AJM.1999.v3.n1.a5
 """
 from __future__ import annotations

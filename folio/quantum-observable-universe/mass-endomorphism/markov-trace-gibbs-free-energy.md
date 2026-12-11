@@ -16,8 +16,8 @@ Two limiting statements render the information reading exact. A trace concentrat
 
 ## The other prerequisite: the partition-function slot needs positive summands
 
-This block is careful about one prerequisite of the thermodynamic reading and
-silent about a second. It says that reading $E_0$ as a finite temperature
+One prerequisite of the thermodynamic reading is addressed explicitly above, while
+a second fails. It says that reading $E_0$ as a finite temperature
 "requires naming the dynamics whose equilibrium state this is, which the
 framework does not supply" — correct, and the reason the analogy is flagged as
 formal. The second prerequisite is positivity, and it fails outright.
@@ -33,10 +33,10 @@ required offset lies on the other side of zero from every letter the algebra has
 and no real $E_-$ satisfies $e^{-E_-} = -q^{-1} + d$.
 
 **The Markov trace therefore cannot occupy the partition-function slot**, and the
-Legendre duality this block reaches for is not available — independently of the
+Legendre duality invoked above is not available — independently of the
 missing dynamics. The trace remains a faithful tracial state and every number
 computed from it stands; what fails is the thermodynamic potential structure, not
-the functional. That is a sharper version of this block's own conclusion, reached
+the functional. That sharpens the conclusion above, reached
 without appeal to the $\log A$ entropy bound: the channel-entropy argument shows
 the information reading cannot *size* the binding, and this shows the free-energy
 reading cannot *derive* it.

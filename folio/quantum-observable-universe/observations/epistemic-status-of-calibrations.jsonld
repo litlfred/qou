@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/rem-epistemic-status-of-calibrations",
@@ -15,10 +14,12 @@
   "kind": "remark",
   "title": "Epistemic status of CAL-1, CAL-2, CAL-3 — what is genuinely derived vs what is pinned",
   "uses": [
+    "papers/quantum-observable-universe/blocks/rem-glossary-estimate-status",
     "papers/quantum-observable-universe/blocks/conj-three-calibration-inputs",
     "papers/quantum-observable-universe/blocks/def-three-calibration-discipline",
     "papers/quantum-observable-universe/blocks/prop-self-dual-higgs-real-volume",
-    "papers/quantum-observable-universe/blocks/rem-qstar-decay-sector-q0"
+    "papers/quantum-observable-universe/blocks/rem-qstar-decay-sector-q0",
+    "papers/quantum-observable-universe/blocks/prop-three-parameters-wedderburn"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-three-calibration-discipline",
   "tags": [

@@ -6,111 +6,64 @@ import Mathlib.Tactic
 /-!
 # QOU.ParticleInteractions.WeakIsospinT3Grading
 
-## A weak-isospin (up/down-type) grading `T₃` orthogonal to the generation winding
+## A weak-isospin (up/down-type) grading `T₃` orthogonal to the generation label
 
-**Reading of `κ` (owner rulings 2026-11-20 and 2026-11-21).** A quark is an
-**unknot strand** of the pure braid `B₃`, carrying one crossing letter (`σ` or
-`σ⁻¹`); it is **not** a torus knot `T(2,n)`. The torus knot `T(2,n)` is the
-quark's **lepton partner** (the electron — word σ₀σ₁σ₀, Hopf-link closure, owner ruling 2026-11-21; trefoil `T(2,3)` as backup — `T(2,5)` the muon, `T(2,7)`
-the tau). So the integer `κ` below is read as follows:
+**The quark data.** A quark is an unknot strand of `B₃` (owner rulings
+2026-11-20 and 2026-11-21). Positive crossings mark matter and reversing every
+crossing gives the antiparticle; up-type versus down-type is the **strand
+weight** `T₃ = ±½` (two-marker ruling 2026-12-03, issue #11023). The weight is
+a module datum and is **imported**, not derived.
 
-* `|κ| = n` is the **lepton partner's crossing count** — a generation label,
-  not a crossing count carried by the quark strand;
-* `sign κ` is the **quark strand's own crossing orientation** (`σ` positive,
-  `σ⁻¹` negative), which is a property of the quark.
+Each quark is recorded by one signed integer `κ`:
 
-Every definition and theorem in this file is unchanged; only this reading of
-the data is. Where older prose below says "winding" or "writhe", read "the
-generation label `|κ|`" for the magnitude and "the quark strand's crossing
-orientation" for the sign. The identifier `signedWrithe` is kept as a name.
+* `|κ| = n ∈ {2, 4, 6}` is the **generation label**: the crossing count of the
+  quark's lepton partner, the torus link `T(2,2g)` of linking number `g`
+  (electron `T(2,2)`, muon `T(2,4)`, tau `T(2,6)`). The quark strand does not
+  carry these crossings;
+* `sign κ = 2·T₃` is the strand weight, up-type positive.
 
-Serves bean `qou-tdrd` (root of the convergence epic `qou-20sx`) and the
-honest negative of
-`docs/audits/2026-08-02-meson-fluxtube-junction-reduction.md`
-(bean `qou-qpj9`, PR #4614).  That audit proved (`MesonFluxTubeReduction.lean`,
-`winding_content_not_injective`) that the framework's generation winding
-`n ∈ {3,5,7}` is a **symmetric** function of the quark content and therefore
-**cannot** separate up-type from down-type at a fixed generation: charm and
-strange both carry `n = 5`, so the `T(2,n)` dictionary collides the D-meson
-`{5,3}` with the kaon `{3,5}`.  The precise missing datum it named is a
-*weak-isospin `T₃` grading orthogonal to `n`*.
+The identifiers `signedWrithe` and `genWinding` are kept as names.
 
-### The derivation (what is proved below, sorry-free)
+### What the grading resolves
 
-The framework already carries **two** independent facts about a quark:
-
-* a **generation label** `n` — the crossing number of the quark's lepton
-  partner `T(2,n)` (`lepton-meson-torus-knot-dictionary.lean`,
-  `leptonTorusKnotIndex`); the quark strand itself does not carry `n`
-  crossings;
-* the **crossing SIGN** of the quark strand — already a *physical* grading in
-  the corpus: the
-  strong-isospin interface uses `σ_g` (positive) for the `pp` channel and
-  `σ_g⁻¹` (negative) for the `nn` channel
-  (`crystal-isospin-degeneracy.md`, `isotope_record_schema.py:176-178`;
-  audit `docs/audits/2026-05-24-isospin-categorical-source.md`), and the
-  weak generator `T(3,5)` maximises the `q≠1` Skein sign-asymmetry that
-  drives parity violation and up↔down transmutation
-  (`force-knot-identification.md`).
-
-The signed integer `κ = ±n` (historically called the *signed writhe*; it
-combines the partner's crossing count with the strand's orientation) therefore
-factors *canonically* as
+The generation label alone is a **symmetric** function of the quark content
+(`MesonFluxTubeReduction.lean`, `winding_content_not_injective`; bean
+`qou-qpj9`, PR #4614): charm and strange both carry `n = 4`, so the D̄⁰ meson
+`{4,2}` and the kaon `{2,4}` have the same label content. The missing datum is
+a grading orthogonal to `n`, and `T₃` is that grading. The signed integer
+factors as
 ```
       κ  =  sign(κ) · |κ|
            └──┬───┘  └┬┘
-            T₃ grading  generation label
+            2·T₃     generation label
 ```
-The magnitude `|κ| = n` is the generation label (the lepton partner's crossing
-count); the **sign** `sign(κ) ∈ {+1,−1}`
-is an intrinsic `ℤ/2` grading **orthogonal to the magnitude by construction**
-(the sign and magnitude of an integer are independent data).  Normalised as a
-fundamental SU(2)_weak weight, `T₃ = sign(κ)/2 ∈ {+½, −½}`.
+and the sign and magnitude of an integer are independent data, so `T₃` is
+orthogonal to the generation by construction: charm (`T₃ = +½`) and strange
+(`T₃ = −½`) share `n = 4` and are separated
+(`charm_strange_differ_T3`, `T3_orthogonal_to_generation`).
 
-With the sign convention **up-type = positive crossing** inherited from the
-strong-isospin `⋈_K` orientation (`pp = σ_g` positive; the proton is the
-more-up nucleon), charm (positive strand, partner `T(2,5)`) gets `T₃ = +½` and strange
-(negative strand, partner `T(2,5)`) gets `T₃ = −½`: **same generation `n = 5`, opposite `T₃`** — the degeneracy
-`winding_content_not_injective` is resolved by refining the *unsigned* winding
-to the *signed* writhe.
+**Gell-Mann–Nishijima consistency check.** With the SM electric charges `Q`
+and the left-doublet hypercharge `Y = 1/3`, the relation `Q = T₃ + Y/2` holds
+for all six quarks (`gellMannNishijima`). A wrong sign or a wrong `½` would
+break it. It is a consistency check of the imported weight, not a derivation
+of it.
 
-**Derive-then-check (not fit).** `T₃` is defined from the topology
-(`signedWrithe`), and the Gell-Mann–Nishijima relation `Q = T₃ + Y/2` is then
-**checked** against the independently-known electric charges `Q` and the
-left-doublet hypercharge `Y = 1/3`.  It is a theorem that could have failed
-(a wrong sign, or a wrong `½`, breaks it); it does not
-(`gellMannNishijima`).  No continuous parameter was tuned — the grading is a
-discrete `ℤ/2`.
-
-**But report its WIDTH honestly.**  The relation is quantified over six quarks
-and collapses to **two** distinct arithmetic rows: `Y` is constant and both `Q`
-and `T₃` are functions of the up/down-type bit alone
-(`gmn_data_factors_through_weakType`, `gmn_check_has_two_distinct_rows`).  So
-the check is one sign correlation plus one normalisation, verified twice — not
-six independent confirmations.  The generation index never enters it
+**Its width.** The relation is quantified over six quarks and collapses to
+**two** distinct arithmetic rows: `Y` is constant and both `Q` and `T₃` are
+functions of the up/down-type bit alone (`gmn_data_factors_through_weakType`,
+`gmn_check_has_two_distinct_rows`). The generation label never enters it
 (`genWinding_finer_than_gmn_data`).
 
-### What is NOT proved (the honest open remainder)
+### What is NOT proved
 
-`signedWrithe` is *entered as data* over a finite toy `Quark` type, so every
-statement below is decidable; the arithmetic being provable does **not** make
-the *physics* closed.  Two things remain genuinely open, packaged as the
-content-bearing conjecture class `CanonicalWeakIsospinFromBowtie` with **no
-instance** (§3b-tax honest open state):
-
-1. that the up-type ↔ positive-writhe identification is *forced* by the `⋈_K`
-   framework orientation rather than *chosen* consistently with it; and
-2. that this `ℤ/2` lifts to the full SU(2)_L gauge action on the `H_n(q)`
-   representations and, combined with the generation tower, reproduces the
-   quark masses / CKM mixing.
-
-Both reduce to the open SU(3)-flavour / CKM sector; this file derives the
-orthogonal grading and its GMN closure, not that sector.
+`signedWrithe` is entered as data over a finite `Quark` type, so every
+statement below is decidable. That this `ℤ/2` lifts to the full SU(2)_L gauge
+action on the `H_n(q)` representations, and with the generation tower
+reproduces the quark masses and CKM mixing, is open; it reduces to the
+SU(3)-flavour / CKM sector.
 
 Refs:
   - docs/audits/2026-08-02-meson-fluxtube-junction-reduction.md (the gate)
-  - docs/audits/2026-05-24-isospin-categorical-source.md (⋈_K sign law)
-  - content/.../predicted-spectra/force-knot-identification.md (T(3,5) weak)
   - content/.../particle-interactions/lepton-meson-torus-knot-dictionary.lean
   -- Ref: [jones1987] https://doi.org/10.2307/1971403
   -- Ref: [leitner2026] Ch. "Predicted Spectra" §force-knot-identification
@@ -118,7 +71,7 @@ Refs:
 
 namespace QOU.ParticleInteractions.WeakIsospinT3
 
-/-! ### The six Standard-Model quarks and their canonical signed writhe -/
+/-! ### The six Standard-Model quarks and their signed label -/
 
 /-- The six SM quark flavours. -/
 inductive Quark
@@ -131,32 +84,26 @@ inductive WeakType
   | upType | downType
 deriving DecidableEq
 
-/-- **The one derived datum.** The signed integer `κ = ±n` attached to a
-    quark.  Magnitude `|κ| = n` is the **crossing count of the quark's lepton
-    partner** `T(2,n)` — a generation label (`u,d = 3`, `s,c = 5`, `b,t = 7`,
-    matching `lepton-meson-torus-knot-dictionary`); the quark itself is an
-    unknot strand of `B₃` (owner rulings 2026-11-20 / 2026-11-21).  The sign
-    is the quark strand's crossing orientation, `⋈_K`-inherited,
-    **up-type positive, down-type negative**.  Everything
-    below is read off this single map — `genWinding`, `weakType`, and `T₃`
-    are all functions of it, so the grading is not a second postulate but
-    the sign-half of the object whose magnitude is already the generation. -/
+/-- **The quark datum.** The signed integer `κ` attached to a quark.  The
+    magnitude `|κ|` is the generation label `2, 4, 6`: the crossing count of
+    the quark's lepton partner `T(2,2)`, `T(2,4)`, `T(2,6)`.  The sign is the
+    strand weight `2·T₃`, up-type positive, down-type negative (two-marker
+    ruling 2026-12-03).  `genWinding`, `weakType` and `T₃` are all read off
+    this one map. -/
 def signedWrithe : Quark → ℤ
-  | .up      => 3   | .charm   => 5   | .top     => 7
-  | .down    => -3  | .strange => -5  | .bottom  => -7
+  | .up      => 2   | .charm   => 4   | .top     => 6
+  | .down    => -2  | .strange => -4  | .bottom  => -6
 
-/-- **Generation label = magnitude of `κ`.** Derived from `signedWrithe`,
-    not an independent datum. Reproduces the lepton-partner indices `{3,5,7}`
-    of the corpus `T(2,n)` dictionary (the partner's crossing count, not the
-    quark strand's). -/
+/-- **Generation label = magnitude of `κ`**, the lepton partner's crossing
+    count `{2,4,6}`. -/
 def genWinding (q : Quark) : ℕ := (signedWrithe q).natAbs
 
-/-- **Weak-isospin sector = sign of the writhe.** -/
+/-- **Weak-isospin sector = sign of `κ`.** -/
 def weakType (q : Quark) : WeakType :=
   if 0 < signedWrithe q then WeakType.upType else WeakType.downType
 
 /-- **Weak isospin `T₃ = sign(κ)/2 ∈ {+½,−½}`** — the fundamental
-    SU(2)_weak weight read off the quark strand's crossing orientation. -/
+    SU(2)_weak weight, read off the strand weight. -/
 def T3 (q : Quark) : ℚ := ((signedWrithe q).sign : ℚ) / 2
 
 /-! ### ℤ-level sign/type values (kernel-decidable helpers)
@@ -186,18 +133,17 @@ theorem writheType_bottom  : weakType .bottom = WeakType.downType  := by decide
 /-- The generation label reproduces the lepton-partner `T(2,n)` dictionary
     values. -/
 theorem genWinding_values :
-    genWinding .up = 3 ∧ genWinding .charm = 5 ∧ genWinding .top = 7 ∧
-    genWinding .down = 3 ∧ genWinding .strange = 5 ∧ genWinding .bottom = 7 := by
+    genWinding .up = 2 ∧ genWinding .charm = 4 ∧ genWinding .top = 6 ∧
+    genWinding .down = 2 ∧ genWinding .strange = 4 ∧ genWinding .bottom = 6 := by
   refine ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-/-- **Charm and strange share the generation winding** (both `n = 5`) — the
+/-- **Charm and strange share the generation winding** (both `n = 4`) — the
     exact collision `winding_content_not_injective` records. -/
 theorem charm_strange_same_generation :
     genWinding .charm = genWinding .strange := rfl
 
-/-- **…yet carry opposite `T₃`.** The signed-writhe refinement separates
-    them: charm `+½`, strange `−½`.  This is the datum the unsigned winding
-    lacked. -/
+/-- **…yet carry opposite `T₃`.** The sign of `κ` separates them: charm
+    `+½`, strange `−½`.  This is the datum the generation label lacks. -/
 theorem charm_strange_differ_T3 : T3 .charm ≠ T3 .strange := by
   simp only [T3, writheSign_charm, writheSign_strange]; norm_num
 
@@ -230,12 +176,12 @@ theorem T3_mem (q : Quark) : T3 q = 1/2 ∨ T3 q = -1/2 := by
     simp only [T3, writheSign_up, writheSign_charm, writheSign_top,
       writheSign_down, writheSign_strange, writheSign_bottom] <;> norm_num
 
-/-- The sign of the writhe is the up/down type (definitional bridge). -/
+/-- The sign of `κ` is the up/down type (definitional bridge). -/
 theorem writhe_pos_iff_upType (q : Quark) :
     0 < signedWrithe q ↔ weakType q = WeakType.upType := by
   cases q <;> decide
 
-/-! ### Gell-Mann–Nishijima closure (derive-then-CHECK) -/
+/-! ### Gell-Mann–Nishijima consistency check -/
 
 /-- The measured electric charges of the six quarks (SM data, in units of
     `e`). Up-type `+2/3`, down-type `−1/3`. -/
@@ -250,11 +196,10 @@ def emCharge : Quark → ℚ
     for every left quark. -/
 def hyperchargeLeft : Quark → ℚ := fun _ => 1/3
 
-/-- **Gell-Mann–Nishijima holds for the topologically-derived `T₃`.**
-    `Q = T₃ + Y/2` for every quark, with `T₃ = sign(κ)/2` (the quark strand's
-    crossing orientation) and the SM `Q`, `Y`.  This is the check, not a definition:
-    had the sign convention or the `½` normalisation been wrong, it would
-    fail.  It does not. -/
+/-- **Gell-Mann–Nishijima holds for the strand weight `T₃`.**
+    `Q = T₃ + Y/2` for every quark, with `T₃ = sign(κ)/2` and the SM `Q`, `Y`.
+    A consistency check: had the sign or the `½` normalisation been wrong, it
+    would fail.  It does not. -/
 theorem gellMannNishijima (q : Quark) :
     emCharge q = T3 q + hyperchargeLeft q / 2 := by
   cases q <;>
@@ -262,9 +207,8 @@ theorem gellMannNishijima (q : Quark) :
       writheSign_top, writheSign_down, writheSign_strange, writheSign_bottom] <;>
     norm_num
 
-/-- **GMN inverted: the derived `T₃` equals the SM value `Q − Y/2`.** Makes
-    the check explicit — the topological grading recovers exactly the weak
-    isospin the SM assigns, for all six quarks. -/
+/-- **GMN inverted: `T₃` equals the SM value `Q − Y/2`** for all six
+    quarks. -/
 theorem T3_eq_charge_minus_halfY (q : Quark) :
     T3 q = emCharge q - hyperchargeLeft q / 2 := by
   have := gellMannNishijima q; linarith
@@ -284,8 +228,8 @@ supply exactly **two** distinct arithmetic rows:
     down-type: −1/3 = −1/2 + 1/6
 
 That is one sign correlation plus one normalisation, checked twice — a genuine
-derive-then-check (a wrong sign or a wrong `½` still breaks it), but a
-*two-row* one.  The generation index `n ∈ {3,5,7}` never enters GMN at all;
+consistency check (a wrong sign or a wrong `½` still breaks it), but a
+*two-row* one.  The generation index `n ∈ {2,4,6}` never enters GMN at all;
 it is exactly the datum the relation is blind to. -/
 
 /-- The left-doublet hypercharge is constant across all six quarks — it carries
@@ -364,81 +308,23 @@ theorem partner_flips_T3_same_generation (q : Quark) :
     simp only [partner, T3, writheSign_up, writheSign_charm, writheSign_top,
       writheSign_down, writheSign_strange, writheSign_bottom] <;> norm_num
 
-/-! ### The lepton partner's crossing count (owner rulings 2026-11-20 / 2026-11-21) -/
+/-! ### The lepton partner's crossing count -/
 
-/-- **Crossing count of the quark's lepton partner** `T(2,n)`: for the first
-    generation the electron, whose word σ₀σ₁σ₀ (closure: the Hopf link, owner
-    ruling 2026-11-21) has 3 crossings, as does the backup trefoil `T(2,3)`; `T(2,5)` for the second,
-    `T(2,7)` for the third.  Stated by generation, not read off
+/-- **Crossing count of the quark's lepton partner** `T(2,2g)`: the link of
+    linking number `g` has `2g` crossings, so `2` for the electron
+    (`T(2,2)`, the Hopf link), `4` for the muon (`T(2,4)`) and `6` for the
+    tau (`T(2,6)`).  Stated by generation, not read off
     `signedWrithe`, so that `genWinding_eq_partnerCrossings` below is a check
     and not a tautology. -/
 def partnerCrossings : Quark → ℕ
-  | .up => 3 | .down => 3
-  | .charm => 5 | .strange => 5
-  | .top => 7 | .bottom => 7
+  | .up => 2 | .down => 2
+  | .charm => 4 | .strange => 4
+  | .top => 6 | .bottom => 6
 
 /-- The generation label `|κ|` equals the partner's crossing count, flavour by
     flavour. -/
 theorem genWinding_eq_partnerCrossings (q : Quark) :
     genWinding q = partnerCrossings q := by
   cases q <;> rfl
-
-/-! ### The honest open remainder — conjecture class, NO instance (§3b-tax) -/
-
-/-- **Primary conjecture (open — deliberately NO instance).**
-
-    The arithmetic above is proved unconditionally.  What is *conjectural* is
-    that the sign grading `T₃` is the **canonical** weak isospin — i.e. that
-    the framework supplies, from the *actual* canonical meson/`⋈_K` braids
-    (not entered as data), a strand orientation `ε : Quark → ℤ` and a signed
-    label `κ : Quark → ℤ` such that:
-
-    * `strand_single_crossing` — `ε q ∈ {+1, −1}`: the net signed crossing
-      of the quark strand itself.  Under the owner rulings of 2026-11-20 /
-      2026-11-21 a quark is an unknot strand carrying one crossing letter, so
-      its own net signed crossing has magnitude `1`, never `n`;
-    * `kappa_is_orientation_times_partner` — `κ q = ε q · n(q)` with `n(q)`
-      the crossing count of the quark's lepton partner `T(2,n)`
-      (`partnerCrossings`).  This is the **restated** form of the former
-      field `writhe_magnitude_is_generation : |κ q| = genWinding q`, which
-      was written expecting `|κ|` to be the quark's own crossing count; the
-      owner chose this restatement on 2026-11-21.  The old field is now the
-      derived lemma `CanonicalWeakIsospinFromBowtie.natAbs_eq_genWinding`;
-    * `sign_forced_by_bowtie` — the sign is *forced* by the strong-isospin
-      `⋈_K` orientation (`pp = σ_g` positive ⇒ up-type positive), not merely
-      consistent with it;
-    * `gmn_with_derived_hypercharge` — GMN closes with a *framework-derived*
-      hypercharge `Y` (the #4561 twist invariant), not the SM input used in
-      `gellMannNishijima`.
-
-    Content-bearing (each field is a `∀`-quantified constraint in the shape of
-    the claim), and **no instance is provided**: constructing the canonical
-    `ε`, the partner pairing and the derived `Y` from the braid category is the
-    open step, which reduces to the SU(3)-flavour / CKM sector.  A trivial
-    `ε := sign ∘ signedWrithe`, `κ := signedWrithe`, `Y := hyperchargeLeft`
-    would *fabricate* closure over this finite toy and is forbidden (§3b-tax:
-    do not fabricate an instance to close an open primary; the openness is
-    physical, not formal). -/
-class CanonicalWeakIsospinFromBowtie
-    (ε κ : Quark → ℤ) (Y : Quark → ℚ) : Prop where
-  /-- the quark strand's own net signed crossing is a single crossing. -/
-  strand_single_crossing : ∀ q, ε q = 1 ∨ ε q = -1
-  /-- κ = (strand orientation) × (lepton partner's crossing count). -/
-  kappa_is_orientation_times_partner :
-    ∀ q, κ q = ε q * (partnerCrossings q : ℤ)
-  /-- the sign is the `⋈_K`-forced up/down orientation. -/
-  sign_forced_by_bowtie : ∀ q, (0 < κ q ↔ weakType q = WeakType.upType)
-  /-- GMN closes with the framework-derived hypercharge `Y`. -/
-  gmn_with_derived_hypercharge :
-    ∀ q, emCharge q = ((κ q).sign : ℚ) / 2 + Y q / 2
-
-/-- **The former field, now derived.** Under the restated conjecture, `|κ|`
-    is the generation label: `|ε · n| = n` because `ε = ±1`. -/
-theorem CanonicalWeakIsospinFromBowtie.natAbs_eq_genWinding
-    {ε κ : Quark → ℤ} {Y : Quark → ℚ}
-    [h : CanonicalWeakIsospinFromBowtie ε κ Y] (q : Quark) :
-    (κ q).natAbs = genWinding q := by
-  rw [h.kappa_is_orientation_times_partner q, genWinding_eq_partnerCrossings]
-  rcases h.strand_single_crossing q with he | he <;> simp [he]
 
 end QOU.ParticleInteractions.WeakIsospinT3

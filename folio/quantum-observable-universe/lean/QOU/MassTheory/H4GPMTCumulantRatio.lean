@@ -42,17 +42,13 @@ theorem mu4GPMT_H4_div_mu3GPMT_H4 (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
     mu4GPMT_H4 q / mu3GPMT_H4 q =
       -(q ^ 8 + 2 * q ^ 6 - 2 * q ^ 4 + 2 * q ^ 2 + 1) / ((q ^ 2 + 1) ^ 2 * (q ^ 4 + 1)) := by
   rcases mu2_mu3_H4_eq_bridge q with ⟨_, hmu3, _⟩
-  rw [mu4GPMT_H4_closed_form q hq2 hq41 hq421, hmu3]
+  rw [mu4GPMT_H4_closed_form q (isUnit_iff_ne_zero.mpr hq2) (isUnit_iff_ne_zero.mpr hq41)
+    (isUnit_iff_ne_zero.mpr hq421), hmu3]
   unfold dMod111
-  have hden4 : (q ^ 2 + 1) ^ 3 * (q ^ 4 + 1) * (q ^ 4 + q ^ 2 + 1) ≠ 0 :=
-    mul_ne_zero (mul_ne_zero (pow_ne_zero 3 hq2) hq41) hq421
-  have hden3 : (q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1) ≠ 0 := mul_ne_zero hq2 hq421
-  have hq3 : q ^ 3 ≠ 0 := pow_ne_zero 3 hq
-  have hmu3_ne : -(-q ^ 3 / ((q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1))) ≠ 0 :=
-    neg_ne_zero.mpr (div_ne_zero (neg_ne_zero.mpr hq3) hden3)
-  have hsub : (q ^ 2 + 1) ^ 2 * (q ^ 4 + 1) ≠ 0 := mul_ne_zero (pow_ne_zero 2 hq2) hq41
-  rw [div_eq_div_iff hmu3_ne hsub]
-  field_simp [hden4, hden3]
+  simp only [Ring.inverse_eq_inv']
+  have h' : 1 + q ^ 2 + q ^ 4 ≠ 0 := fun h => hq421 (by linear_combination h)
+  field_simp
+  linear_combination (-(q ^ 8 + 2 * q ^ 6 - 2 * q ^ 4 + 2 * q ^ 2 + 1)) * mul_inv_cancel₀ h'
 
 /-- Alias matching the producer source reference
 `dMod211_eq_neg_qInt3_div_qInt2_sq_mul_qInt4` in `two_term_qed_isotope_and_nucleon_compute.py`. -/

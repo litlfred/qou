@@ -80,7 +80,7 @@ variable [ctx : QTurbulenceSpectrumContext]
 
 /-- The symmetric q-integer `[k]_q = (q^k − q^{−k})/(q − q^{−1})`
     (the `.md`'s convention; `[k]_q → k` as `q → 1`). -/
-noncomputable def qInt (k : ℕ) : ℝ :=
+noncomputable def qIntBal (k : ℕ) : ℝ :=
   (ctx.q ^ k - ctx.q⁻¹ ^ k) / (ctx.q - ctx.q⁻¹)
 
 /-- **Bridge to the canonical balanced bracket.**  The body is already the
@@ -88,25 +88,26 @@ canonical one — the equation holds by `rfl` — so what the local `def` adds i
 only the binding of `q` to the context.  It is kept for that reason; the
 identity records that no second convention is in play here. -/
 theorem qInt_eq_canonical (k : ℕ) :
-    qInt (ctx := ctx) k = QOU.QInteger.qIntBal ctx.q k := rfl
+    qIntBal (ctx := ctx) k = QOU.QInteger.qIntBal ctx.q k :=
+  (QOU.QInteger.qIntBal_def ctx.q k).symm
 
 /-- Claim (i) as a **definition**: the q-deformed Kolmogorov spectrum
     `E_q(k) = C_q · ε^{2/3} · [k]_q^{−5/3} / ([k]_q / k)`. -/
 noncomputable def E_q (k : ℕ) : ℝ :=
   ctx.C_q * ctx.ε ^ ((2 : ℝ) / 3) *
-    (qInt k) ^ ((-5 : ℝ) / 3) / ((qInt k) / (k : ℝ))
+    (qIntBal k) ^ ((-5 : ℝ) / 3) / ((qIntBal k) / (k : ℝ))
 
 /-- Claim (ii) as a **definition**: the mode-to-mode transfer rate
     `T_{k→k+1} = ε · ([k+1]_q^{2/3} − [k]_q^{2/3}) / ([k+1]_q − [k]_q)`. -/
 noncomputable def transferRate (k : ℕ) : ℝ :=
-  ctx.ε * ((qInt (k + 1)) ^ ((2 : ℝ) / 3) - (qInt k) ^ ((2 : ℝ) / 3)) /
-    (qInt (k + 1) - qInt k)
+  ctx.ε * ((qIntBal (k + 1)) ^ ((2 : ℝ) / 3) - (qIntBal k) ^ ((2 : ℝ) / 3)) /
+    (qIntBal (k + 1) - qIntBal k)
 
 /-- The spectral gap `ΔE_gap = C_q · ε^{2/3} · ([1]_q^{−5/3} − [2]_q^{−5/3})`
     below the fundamental mode. -/
 noncomputable def ΔE_gap : ℝ :=
   ctx.C_q * ctx.ε ^ ((2 : ℝ) / 3) *
-    ((qInt 1) ^ ((-5 : ℝ) / 3) - (qInt 2) ^ ((-5 : ℝ) / 3))
+    ((qIntBal 1) ^ ((-5 : ℝ) / 3) - (qIntBal 2) ^ ((-5 : ℝ) / 3))
 
 /-- `q − q⁻¹ > 0` for `q > 1` (the symmetric q-integer's denominator). -/
 theorem q_sub_inv_pos : 0 < ctx.q - ctx.q⁻¹ := by
@@ -116,14 +117,14 @@ theorem q_sub_inv_pos : 0 < ctx.q - ctx.q⁻¹ := by
   nlinarith [mul_pos (sub_pos.mpr hq) hinv, mul_inv_cancel₀ (ne_of_gt h0)]
 
 /-- `[1]_q = 1`. -/
-theorem qInt_one : qInt 1 = 1 := by
-  unfold qInt
+theorem qInt_one : qIntBal 1 = 1 := by
+  unfold qIntBal
   simp only [pow_one]
   exact div_self (ne_of_gt q_sub_inv_pos)
 
 /-- `[2]_q = q + q⁻¹`. -/
-theorem qInt_two : qInt 2 = ctx.q + ctx.q⁻¹ := by
-  unfold qInt
+theorem qInt_two : qIntBal 2 = ctx.q + ctx.q⁻¹ := by
+  unfold qIntBal
   rw [div_eq_iff (ne_of_gt q_sub_inv_pos)]
   ring
 
@@ -138,7 +139,7 @@ theorem ΔE_gap_pos : 0 < (ΔE_gap : ℝ) := by
   have hlt : (1 : ℝ) < ctx.q + ctx.q⁻¹ := by linarith
   have hpow : (ctx.q + ctx.q⁻¹) ^ ((-5 : ℝ) / 3) < (1 : ℝ) ^ ((-5 : ℝ) / 3) :=
     Real.rpow_lt_rpow_of_neg one_pos hlt (by norm_num)
-  have hdiff : 0 < (qInt 1) ^ ((-5 : ℝ) / 3) - (qInt 2) ^ ((-5 : ℝ) / 3) := by
+  have hdiff : 0 < (qIntBal 1) ^ ((-5 : ℝ) / 3) - (qIntBal 2) ^ ((-5 : ℝ) / 3) := by
     rw [qInt_one, qInt_two, Real.one_rpow]
     rw [Real.one_rpow] at hpow
     linarith
@@ -224,12 +225,12 @@ end QTurbulence
 theorem q_turbulence_spectrum [cm : QTurbulenceCascadeModel] :
     (∀ k : ℕ, 1 ≤ k →
       QTurbulence.E_q k = cm.C_q * cm.ε ^ ((2 : ℝ) / 3) *
-        (QTurbulence.qInt k) ^ ((-5 : ℝ) / 3) /
-        ((QTurbulence.qInt k) / (k : ℝ))) ∧
+        (QTurbulence.qIntBal k) ^ ((-5 : ℝ) / 3) /
+        ((QTurbulence.qIntBal k) / (k : ℝ))) ∧
     (∀ k : ℕ, QTurbulence.transferRate k = cm.ε *
-      ((QTurbulence.qInt (k + 1)) ^ ((2 : ℝ) / 3) -
-       (QTurbulence.qInt k) ^ ((2 : ℝ) / 3)) /
-      (QTurbulence.qInt (k + 1) - QTurbulence.qInt k)) ∧
+      ((QTurbulence.qIntBal (k + 1)) ^ ((2 : ℝ) / 3) -
+       (QTurbulence.qIntBal k) ^ ((2 : ℝ) / 3)) /
+      (QTurbulence.qIntBal (k + 1) - QTurbulence.qIntBal k)) ∧
     ((cm.N_modes : ℝ) ≤ (3 : ℝ) / 4 * Real.log cm.Re_q / Real.log cm.q) ∧
     0 < (QTurbulence.ΔE_gap : ℝ) :=
   ⟨fun _ _ => rfl, fun _ => rfl,

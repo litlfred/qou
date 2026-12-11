@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lawrence1990",
+  "type": "article-journal",
+  "title": "Homological representations of the Hecke algebra",
+  "author": [
+    {
+      "family": "Lawrence",
+      "given": "Ruth J."
+    }
+  ],
+  "container-title": "Communications in Mathematical Physics",
+  "volume": "135",
+  "issue": "1",
+  "page": "141-191",
+  "URL": "https://projecteuclid.org/journals/communications-in-mathematical-physics/volume-135/issue-1/Homological-representations-of-the-Hecke-algebra/cmp/1104201923",
+  "note": "Cited by docs/audits/2026-12-04-strand-tracking-and-braided-laws-literature.md (issue #11236). Homological braid representations on configurations of points; the two-point case is the Lawrence–Krammer representation (survey row A3). Metadata checked against Project Euclid.",
+  "issued": {
+    "date-parts": [
+      [
+        1990
+      ]
+    ]
+  }
+}

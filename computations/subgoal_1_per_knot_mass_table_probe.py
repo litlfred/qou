@@ -42,6 +42,8 @@ from _li_2_q_util import (  # noqa: E402
     linking_weight_family_a,
 )
 from q_parameter import Q_MP as Q_CANONICAL  # noqa: E402
+# Vol(Borromean) = 8·G, computed in the registry rather than typed to 15 digits.
+from knot_volumes import VOL_BORROMEAN_MPF  # noqa: E402
 from codata_constants import (  # noqa: E402
     M_E_MEV,
     M_P_MEV_VALIDATION, M_N_MEV_VALIDATION, M_D_MEV_VALIDATION,
@@ -80,11 +82,11 @@ def _canonical_tr_m(key: str) -> mp.mpf:
 # Atom data: A, Z, N, atlas Vol, CODATA (central registry), canonical |tr_M|
 ATOMS = [
     # (atom, A, Z, N, Vol(K_atom), CODATA_MeV, tr_M_abs)
-    ("p",   1, 1, 0, mp.mpf("7.32772475341775"),  M_P_MEV_VALIDATION,   _canonical_tr_m("proton")),
-    ("n",   1, 0, 1, mp.mpf("7.32772475341775"),  M_N_MEV_VALIDATION,   _canonical_tr_m("neutron")),
+    ("p",   1, 1, 0, VOL_BORROMEAN_MPF,            M_P_MEV_VALIDATION,   _canonical_tr_m("proton")),
+    ("n",   1, 0, 1, VOL_BORROMEAN_MPF,            M_N_MEV_VALIDATION,   _canonical_tr_m("neutron")),
     ("D",   2, 1, 1, mp.mpf("4.40083251608"),     M_D_MEV_VALIDATION,   _canonical_tr_m("deuteron")),
     ("T",   3, 1, 2, mp.mpf("8.28631681780"),     M_T_MEV_VALIDATION,   _canonical_tr_m("tritium")),
-    ("3He", 3, 2, 1, mp.mpf("7.32772475341775"),  M_HE3_MEV_VALIDATION, _canonical_tr_m("helium-3")),
+    ("3He", 3, 2, 1, VOL_BORROMEAN_MPF,            M_HE3_MEV_VALIDATION, _canonical_tr_m("helium-3")),
     ("4He", 4, 2, 2, mp.mpf("29.31089901367"),    M_HE4_MEV_VALIDATION, _canonical_tr_m("helium-4")),
 ]
 

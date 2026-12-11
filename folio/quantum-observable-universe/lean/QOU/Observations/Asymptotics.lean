@@ -192,6 +192,6 @@ end OmegaOrder
     bridge informally via the body-asymptotics catalog
     (`rem:body-asymptotics-catalog`).
 
-    Refs: [berarducci-mantova2018] §6, [ehrlich2012] §6. -/
+    Refs: [berarducci-mantova2018] §6 (surreal derivation `∂`, Def. 6.21) and §8 (`No` as a field of transseries, Thm. 8.10; held copy, library/arxiv-1503.00315v3), [berarducci-mantova2019] (transseries as surreal germs; held copy, library/arxiv-1703.01995v3), [ehrlich2012] §6. -/
 
 end QOU.AppendixSurreals

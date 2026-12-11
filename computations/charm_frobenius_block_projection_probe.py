@@ -47,6 +47,9 @@ y_lambda_wenzl_bridge (pure mpmath).
 Emits computations/charm-frobenius-block-projection.witness.json.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import datetime as _dt
 import json
@@ -218,7 +221,7 @@ def main():
     # observed quark-mass hierarchies (PDG, MS-bar current masses at 2 GeV
     # for u,d,s; m_c(m_c), m_b(m_b), m_t pole for the heavy):
     m_u, m_d, m_s = 2.16, 4.67, 93.4      # MeV
-    m_c, m_b, m_t = 1270.0, 4180.0, 172_570.0  # MeV
+    m_c, m_b, m_t = 1270.0, 4180.0, _NI.M_TOP_MEV_PDG2024  # MeV
     m_light = (m_u + m_d) / 2             # ~3.4 MeV
     obs_charm_light = m_c / m_light       # ~372
     obs_top_light = m_t / m_light

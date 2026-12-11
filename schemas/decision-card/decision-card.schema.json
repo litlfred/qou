@@ -1,0 +1,365 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/litlfred/qou/schemas/decision-card/decision-card.schema.json",
+  "title": "Author decision card (qou)",
+  "description": "One decision put to the paper's author or editor: the input of the request-for-input step of the authoring process. It is a superset of the cat-harness ask-the-person input (cat-harness/schemas/skills/ask-the-person/input.schema.json); scripts/check-decision-card.py derives that input from a card and validates it against the cat-harness schema when the platform is mounted. Skill: skills/local/author-decision-card.md. Every field is required unless marked optional, so a card with no default, no recommendation, no links or no claim labels does not validate.",
+  "type": "object",
+  "required": [
+    "$schema",
+    "title",
+    "decides",
+    "context",
+    "blastRadius",
+    "ifUnanswered",
+    "recommendation",
+    "selection",
+    "options",
+    "claims",
+    "glossary",
+    "question",
+    "reversible",
+    "othersPending"
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "letter": {
+      "type": "string",
+      "pattern": "^[A-D]$"
+    },
+    "asset": {
+      "type": "object",
+      "description": "A file, block, Lean declaration, PR, issue, bean, thread, audit or artifact. Always a link, never only a name.",
+      "required": [
+        "label",
+        "url"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What the reader sees: a plain name, e.g. 'Koide Lean file' or 'PR #11078'."
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://",
+          "description": "A live link. GitHub file links use a short commit sha, not a branch, and stay under 150 characters."
+        },
+        "what": {
+          "type": "string",
+          "description": "Optional: what the decision does to this asset, in plain words."
+        }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Derived",
+        "Conditional",
+        "Open",
+        "Reading",
+        "Negative",
+        "Measured comparison"
+      ],
+      "description": "Derived: follows from proved results with no named choice (needs evidence). Conditional: follows if a named, unproved statement or named choice holds (needs conditionalOn). Open: a statement not yet proved, e.g. one an option proposes to prove. Reading: an interpretation, not a claim. Negative: a result showing something does not work, with its scope (needs evidence). Measured comparison: a number set against experiment; never an input to a proof."
+    }
+  },
+  "properties": {
+    "$schema": {
+      "const": "decision-card/v1"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "Short plain title, e.g. 'What to do about Koide'."
+    },
+    "decides": {
+      "type": "string",
+      "minLength": 1,
+      "description": "What is being decided, stated as what will DIFFER depending on the answer, in plain words."
+    },
+    "context": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Why it is asked now and what happens next, written for someone who has read none of the thread."
+    },
+    "blastRadius": {
+      "type": "object",
+      "required": [
+        "summary",
+        "assets",
+        "numbersMove"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assets": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/asset"
+          }
+        },
+        "numbersMove": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Which published numbers move (accuracy table, dashboard), or 'none'."
+        }
+      }
+    },
+    "ifUnanswered": {
+      "type": "object",
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "option": {
+          "oneOf": [
+            {
+              "$ref": "#/definitions/letter"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The option taken on silence, or null when silence means 'nothing changes'."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What is done if no answer comes. When the step cannot be undone, this says the work waits."
+        }
+      }
+    },
+    "recommendation": {
+      "type": "object",
+      "required": [
+        "option",
+        "judgement"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "option": {
+          "$ref": "#/definitions/letter",
+          "description": "Exactly one letter. A combination of steps is written as its own option."
+        },
+        "judgement": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "One line, marked as judgement, not finding."
+        }
+      }
+    },
+    "options": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": [
+          "letter",
+          "label",
+          "means",
+          "gains",
+          "costs",
+          "risks",
+          "commitsTo",
+          "status",
+          "cardLine"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "letter": {
+            "$ref": "#/definitions/letter"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "description": "What the person taps; at most 40 bytes."
+          },
+          "means": {
+            "type": "string",
+            "minLength": 1,
+            "description": "What it means, in plain words."
+          },
+          "gains": {
+            "type": "string",
+            "minLength": 1,
+            "description": "What it buys: the pro, in plain words."
+          },
+          "costs": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Concrete: files, lines, time, compute."
+          },
+          "risks": {
+            "type": "string",
+            "minLength": 1,
+            "description": "What could go wrong, how reversible, what a referee could say."
+          },
+          "commitsTo": {
+            "type": "string",
+            "minLength": 1,
+            "description": "What it forecloses or obliges later."
+          },
+          "reversibility": {
+            "type": "string",
+            "description": "Optional: how it is undone. Defaults to the card-level 'reversible'."
+          },
+          "status": {
+            "$ref": "#/definitions/status",
+            "description": "The status of what the paper would claim after this option."
+          },
+          "conditionalOn": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/asset"
+            },
+            "description": "Required when status is Conditional: the unproved statements, as links."
+          },
+          "cardLine": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The one-sentence consequence shown on the tap card; at most 200 bytes."
+          },
+          "assets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/asset"
+            },
+            "description": "Optional: links specific to this option."
+          }
+        }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "description": "Every mathematical statement the card relies on, each labelled. [] only when the decision makes no mathematical claim.",
+      "items": {
+        "type": "object",
+        "required": [
+          "text",
+          "status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "$ref": "#/definitions/status"
+          },
+          "evidence": {
+            "$ref": "#/definitions/asset",
+            "description": "Required for Derived and Negative: the Lean declaration, proof or probe."
+          },
+          "conditionalOn": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/asset"
+            },
+            "description": "Required for Conditional."
+          }
+        }
+      }
+    },
+    "glossary": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Every symbol, label, id or coined name the card uses, glossed in plain words. {} means none."
+    },
+    "question": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The question, verb first, about twelve words, plain text (no Markdown)."
+    },
+    "reversible": {
+      "type": "boolean",
+      "description": "false when acting on the answer cannot be undone; then silence never takes the default."
+    },
+    "othersPending": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "branch": {
+      "type": "object",
+      "description": "Optional: the branch carrying the work, for the command the author runs from ~/space_cats.",
+      "required": [
+        "repo",
+        "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "repo": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "then": {
+          "type": "string",
+          "description": "Optional command run after the switch, e.g. a check script."
+        }
+      }
+    },
+    "askedFrom": {
+      "$ref": "#/definitions/asset",
+      "description": "Optional: the thread or PR the decision comes from."
+    },
+    "selection": {
+      "type": "object",
+      "description": "How the options combine. Owner, 2026-12-06: where options are not mutually exclusive the card is multi-select, and the others are tried as backups after the pick. The card must say which options exclude each other.",
+      "required": [
+        "mode",
+        "exclusive",
+        "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "single",
+            "multi"
+          ],
+          "description": "single: every option excludes every other, so exactly one can be taken and there are no backups. multi: at least one pair of options can both be taken; the card is posted multi-select."
+        },
+        "exclusive": {
+          "type": "array",
+          "description": "Groups of options that exclude one another pairwise (taking one rules out the rest of the group). Option letters. For single, one group holding every option. For multi, every pair that cannot be combined; [] when all combine.",
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/definitions/letter"
+            }
+          }
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "description": "In plain words, which options exclude which and why (e.g. 'D excludes every other option; B is the part of A already inside it')."
+        },
+        "backupOrder": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/definitions/letter"
+          },
+          "description": "Optional: the order the author's sibling tries the options NOT picked and not excluded by the pick, as backups. Default: the recommended option first, then letter order."
+        }
+      }
+    }
+  }
+}

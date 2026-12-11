@@ -5,13 +5,13 @@ export default proposition({
   title:
     "$\\mathfrak{Q}_\\beta$ precision-ladder $\\S 4(c)$ formalize-first gate — any candidate Habiro element $F(q)$ must reproduce the canonical integer shadows at $q = 1$: $c_2 \\to -1$ (the structural N=2 anchor) and $c_3 \\to J_{\\text{Hopf}}(1) = -2$ (registry anchor); a candidate failing either is structurally REFUTED",
   lean: {
-    ref: "qou:QOU.Nuclear.QBeta.QOneShadowGate.qbeta_q_eq_one_shadow_anchors",
+    ref: "qou:QOU.QBeta.QOneShadowGate.qbeta_q_eq_one_shadow_anchors",
     validation: "not_checked",
   },
   uses: [
     "prop:q-beta-bar-even-kernel-invariant",
     "prop:q-beta-c-2-eq-neg-one-structural",
-    "prop:q-beta-c-k-recursion-from-habiro-q-difference",
+    "conj:q-beta-c-k-recursion-from-habiro-q-difference",
   ],
   cites: ["jones1987", "wenzl1988", "habiro2004"],
   computation: {
@@ -32,13 +32,14 @@ export default proposition({
     "no-fit",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "Lean matches the statement: qbeta_q_eq_one_shadow_anchors takes (H2) (the $N=2$ factor $1 + c_2 u^2 = 1 - b^2\\hbar_q^4$ near $q=1$) and (H3) ($c_3 \\to J_{\\mathrm{Hopf}}(1)$) as hypotheses, with the ladder variable $u = b\\hbar_q^2$ nonzero near $q = 1$, and proves $c_2 \\to -1$ and $c_3 \\to -2$; $J_{\\mathrm{Hopf}}(1) = -2$ is computed from $V_{\\mathrm{Hopf}} = -t^{1/2} - t^{5/2}$, and qbeta_shadow_refutes_c2 gives the refutation of a candidate with $\\lim c_2 \\neq -1$." },
     {
       kind: "status",
       body:
         "**Theorem (this proposition).** Sorry-free Lean proof " +
-        "(`q-beta-q-eq-one-shadow-gate.lean`) — §3b-cond conditional class " +
-        "`QOneShadowGateClass` with two field hypotheses (the $c_2$ and $c_3$ " +
-        "classical-limit anchors) plus a rejection lemma. **Compute (sympy + " +
+        "(`q-beta-q-eq-one-shadow-gate.lean`) — the limits $c_2 \\to -1$, " +
+        "$c_3 \\to -2$ are derived from the hypotheses (H2), (H3), plus a " +
+        "refutation lemma. **Compute (sympy + " +
         "mpmath):** verified in `qbeta_q_eq_one_shadow_gate_probe.py` " +
         "(witness `qbeta-q-eq-one-shadow-gate-probe.witness.json`) — verifies " +
         "$c_2 \\to -1$, $c_3 \\to -2$ and the gate on passing / failing " +

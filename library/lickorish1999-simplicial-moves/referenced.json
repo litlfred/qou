@@ -1,0 +1,34 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "Simplicial moves on complexes and manifolds",
+    "version": "uploaded copy (see source.file)",
+    "document_number": "none on the uploaded copy",
+    "date": "1999",
+    "publisher": "Geometry & Topology Monographs 2 (Proceedings of the Kirbyfest)"
+  },
+  "source": {
+    "file": "litlfred/qou-private@80a37ade34bf:uploads/gtm-1999-02-016p.pdf",
+    "sha256": "7277dcfcb22cfc6e295c21a01db858ccc6b5fcdcdf21f57a0edaee6df6774770",
+    "bytes": 206849,
+    "mtime": "2026-12-04T18:20:00Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [],
+  "outline_source": "none",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://github.com/litlfred/qou-private/blob/80a37ade34bf/uploads/gtm-1999-02-016p.pdf"
+      }
+    },
+    "note": "Text withheld; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "Owner fair-use rule (2026-12-04): referenced sources keep identity, a link, and short statements of the results QOU formalises or cites, with attribution; no full text in the KG."
+  }
+}

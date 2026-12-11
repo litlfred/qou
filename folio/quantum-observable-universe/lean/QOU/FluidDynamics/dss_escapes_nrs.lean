@@ -1,4 +1,4 @@
-import Mathlib.Data.Real.Basic
+import Mathlib.Algebra.Group.Defs
 
 /-!
 # QOU.FluidDynamics.dss_escapes_nrs — why discretely self-similar escapes NRŠ
@@ -45,7 +45,8 @@ open content of `prop:leray-profile` / `conj:regularity-breakdown`). The NRŠ
 no-go itself is a cited literature theorem, not re-proved here.
 
 ## Base ring (§7c)
-Archimedean: `U : ℝ → ℝ` on the similarity time `s ∈ ℝ`. `ℝ` is correct.
+The statements use only `+` and `0` on the time axis, so `U : A → B` for any
+additive monoid `A` of similarity times (`ℝ` is one instance, behind the cut).
 
 ## References
 - [leitner2026] fluid-dynamics/leray-profile, leray-profile-construction,
@@ -55,22 +56,25 @@ Archimedean: `U : ℝ → ℝ` on the similarity time `s ∈ ℝ`. `ℝ` is corr
 
 namespace QOU.FluidDynamics
 
+
+variable {A B : Type*} [AddZeroClass A]
+
 /-- The similarity profile `U(s)` is **(continuously) self-similar** if it is
     independent of the similarity time `s` (steady). This is the class NRŠ
     excludes for finite energy. -/
-def SelfSimilar (U : ℝ → ℝ) : Prop := ∀ s, U s = U 0
+def SelfSimilar (U : A → B) : Prop := ∀ s, U s = U 0
 
 /-- The similarity profile `U(s)` is **discretely self-similar** with period `P`
     if it is `P`-periodic in `s` (`P = 2 log λ` for the scaling factor `λ`;
     no value of `P` is fixed). -/
-def DSSPeriodic (U : ℝ → ℝ) (P : ℝ) : Prop := ∀ s, U (s + P) = U s
+def DSSPeriodic (U : A → B) (P : A) : Prop := ∀ s, U (s + P) = U s
 
 /-- **Steady = periodic for every period.** A similarity profile is
     (continuously) self-similar iff it is discretely self-similar for *every*
     period `P`. Hence the NRŠ-excluded steady class is precisely the intersection
     of all the DSS classes. -/
 -- Ref: [leitner2026] fluid-dynamics/leray-profile
-theorem selfSimilar_iff_all_periods (U : ℝ → ℝ) :
+theorem selfSimilar_iff_all_periods (U : A → B) :
     SelfSimilar U ↔ ∀ P, DSSPeriodic U P := by
   constructor
   · intro h P s; rw [h (s + P), h s]
@@ -83,7 +87,7 @@ theorem selfSimilar_iff_all_periods (U : ℝ → ℝ) :
     complement of the NRŠ-excluded steady class and is not touched by the no-go.
     This is the class the discretely-self-similar re-scope lives in. -/
 -- Ref: [leitner2026] fluid-dynamics/leray-profile, regularity-breakdown
-theorem dss_not_selfSimilar_of_nonconstant {U : ℝ → ℝ}
+theorem dss_not_selfSimilar_of_nonconstant {U : A → B}
     (hwit : ∃ s, U s ≠ U 0) : ¬ SelfSimilar U := by
   rintro h
   obtain ⟨s, hs⟩ := hwit
@@ -94,7 +98,7 @@ theorem dss_not_selfSimilar_of_nonconstant {U : ℝ → ℝ}
     the content of the re-scope is that the converse fails — non-steady
     single-period profiles exist in principle and are what NRŠ leaves open. -/
 -- Ref: [leitner2026] fluid-dynamics/leray-profile
-theorem selfSimilar_isDSS {U : ℝ → ℝ} (h : SelfSimilar U) (P : ℝ) :
+theorem selfSimilar_isDSS {U : A → B} (h : SelfSimilar U) (P : A) :
     DSSPeriodic U P :=
   (selfSimilar_iff_all_periods U).mp h P
 

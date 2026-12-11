@@ -1,0 +1,66 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "wallraff2004",
+  "library": {
+    "docId": "arxiv-cond-mat-0407325v1",
+    "dir": "library/arxiv-cond-mat-0407325v1",
+    "pdf": "library/arxiv-cond-mat-0407325v1/0407325v1.pdf",
+    "stage": "candidates",
+    "pages": 8,
+    "sections": 8,
+    "arxiv": "cond-mat/0407325v1"
+  },
+  "type": "article-journal",
+  "title": "Strong coupling of a single photon to a superconducting qubit using circuit quantum electrodynamics",
+  "author": [
+    {
+      "family": "Wallraff",
+      "given": "A."
+    },
+    {
+      "family": "Schuster",
+      "given": "D. I."
+    },
+    {
+      "family": "Blais",
+      "given": "A."
+    },
+    {
+      "family": "Frunzio",
+      "given": "L."
+    },
+    {
+      "family": "Huang",
+      "given": "R. -S."
+    },
+    {
+      "family": "Majer",
+      "given": "J."
+    },
+    {
+      "family": "Kumar",
+      "given": "S."
+    },
+    {
+      "family": "Girvin",
+      "given": "S. M."
+    },
+    {
+      "family": "Schoelkopf",
+      "given": "R. J."
+    }
+  ],
+  "container-title": "Nature",
+  "volume": "431",
+  "page": "162-167",
+  "issued": {
+    "date-parts": [
+      [
+        2004
+      ]
+    ]
+  },
+  "DOI": "10.1038/nature02851",
+  "URL": "https://arxiv.org/abs/cond-mat/0407325",
+  "note": "Held at library/arxiv-cond-mat-0407325v1/ — arXiv:cond-mat/0407325v1; vacuum Rabi splitting and strong coupling of a Cooper-pair box to a single coplanar waveguide microwave photon (bean qou-oamr)."
+}

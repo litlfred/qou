@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "foot1994",
+  "type": "article",
+  "title": "A note on Koide's lepton mass relation",
+  "author": [
+    {
+      "family": "Foot",
+      "given": "Robert"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1994
+      ]
+    ]
+  },
+  "DOI": "10.48550/arXiv.hep-ph/9402242",
+  "URL": "https://arxiv.org/abs/hep-ph/9402242",
+  "note": "arXiv:hep-ph/9402242; geometric interpretation of Koide's charged-lepton mass relation."
+}

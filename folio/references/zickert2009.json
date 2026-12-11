@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "zickert2009",
+  "type": "article-journal",
+  "title": "The volume and Chern-Simons invariant of a representation",
+  "author": [
+    {
+      "family": "Zickert",
+      "given": "Christian K."
+    }
+  ],
+  "container-title": "Duke Mathematical Journal",
+  "volume": "150",
+  "issue": "3",
+  "page": "489-532",
+  "issued": {
+    "date-parts": [
+      [
+        2009
+      ]
+    ]
+  },
+  "DOI": "10.1215/00127094-2009-058",
+  "URL": "https://doi.org/10.1215/00127094-2009-058"
+}

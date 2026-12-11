@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "regev2013",
+  "library": {
+    "docId": "arxiv-1306.3655v1",
+    "dir": "library/arxiv-1306.3655v1",
+    "pdf": "library/arxiv-1306.3655v1/1306.3655v1.pdf",
+    "stage": "candidates",
+    "pages": 11,
+    "sections": 9,
+    "arxiv": "1306.3655v1"
+  },
+  "type": "article",
+  "title": "The Murnaghan-Nakayama rule and some virtual $S_n$ characters",
+  "author": [
+    {
+      "family": "Regev",
+      "given": "Amitai"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2013
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1306.3655",
+  "note": "arXiv:1306.3655 [math.RT]. arXiv preprint (metadata verified via arXiv API). Held at library/arxiv-1306.3655v1/. Rated supporting in the bean qou-jl8h library relevance triage (virtual S_n characters via Murnaghan-Nakayama)."
+}

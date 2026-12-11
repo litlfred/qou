@@ -1,6 +1,6 @@
 > **This is a structural/phenomenological model, not a parameter-free
 > derivation.** The cluster bindings $B(\text{cluster})$ enter at their
-> *measured* AME values (an input); the light-spectator coefficient
+> *measured* AME \cite{ame2020} values (an input); the light-spectator coefficient
 > $b = 0.78\ \mathrm{MeV}$ is calibrated empirically on three one-bond
 > composites; the gated pair coefficient $g = 2.4155\ \mathrm{MeV}$ is a guarded
 > near-match ($\approx 3b$, $-2.9\%$); the saturation count $\binom{k}{2}$ is
@@ -56,13 +56,6 @@ closure):
 | $g = 2.4155 \approx 3b$ ($-2.9\%$) | **guarded near-match** |
 | $^{11}\mathrm{B} / {}^{14}\mathrm{N} / {}^{19}\mathrm{F}$ mixed multi-bond | **open** ($-58/-33/-10\%$ deficit) |
 
-Numerical verification (checks only; no result elsewhere in this paper
-depends on them):
-[Brunnian activation check](../../../computations/deltalambda/alpha-activation-brunnian.witness.json)
-(9/9), building on
-[cluster volume-additivity check](../../../computations/deltalambda/alpha-cluster-volume-additivity.witness.json)
-(7/7) and
-[inter-cluster bond-term check](../../../computations/deltalambda/inter-cluster-bond-term.witness.json)
-(10/10). The ab-initio route for the cluster bases (replacing the AME input) is
+Independent numerical checks verify the Brunnian activation condition (9/9), cluster volume additivity (7/7), and the inter-cluster bond term (10/10); no result elsewhere in this paper depends on them. The ab-initio route for the cluster bases (replacing the AME input) is
 the separate bond-count tower — $^3\mathrm{H}$ to $\approx 0.16\%$ with no fit;
 $^4\mathrm{He}$ remains open (the $\mathrm{Vol}_4$ census gap).

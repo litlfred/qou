@@ -128,9 +128,9 @@ local monodromy, not fitted numerically.
 >
 > So $D_q$ must have an odd shift and a non-derivative component. Both
 > conditions are derived from the local geometry of $\Sigma$ and the two
-> measured target properties, never from the kernel's coefficients — the
-> anti-fit obligation is respected. $D_q$ is *not* constructed here; the class
-> is narrowed, which is what the scoping audit's walls W1–W2 asked for first.
+> measured target properties, never from the kernel's coefficients — no
+> parameter is fitted. $D_q$ is *not* constructed here; only the admissible class
+> of operators is narrowed.
 >
 > **The sum case does not behave as the single-shift case suggests.** For a
 > finite sum $\sum_k c_k\sigma^k$ the residue slot of the $n$-th jet is a sum
@@ -170,11 +170,11 @@ local monodromy, not fitted numerically.
 > power-series seed $r_{0} = 0$ for every operator, so the residue tower cannot
 > coincide with a carrier whose first term is nonzero (the involution-number
 > carrier has $b_{0} = b_{1} = 1$): the recurrence is demanded from a level on,
-> and a level-$n_{0}$ C1 sequence is fixed by its two values at $n_{0}$ and
+> and a level-$n_{0}$ recurrence sequence is fixed by its two values at $n_{0}$ and
 > $n_{0}+1$ — the two base cases of the scope note above. For the admissible
 > two-term operator $r_{1} = c_{2}(-2)\,a_{0}$, the branch value read through
 > the shift-$2$ weight at the residue slot; a derivative-like shift-$2$ term has
-> $c_{2}(-2) = 0$, so $r_{0} = r_{1} = 0$ and a C1 residue tower from level $0$
+> $c_{2}(-2) = 0$, so $r_{0} = r_{1} = 0$ and a recurrence residue tower from level $0$
 > is identically zero. For a derivative-only tower the recurrence from level
 > $2$ is *equivalent* to the index-shifted recurrence
 > $[m+4]_{q}\,s_{m+2} = s_{m+1} + s_{m}$ on the tower's $t^{1}$-coefficients
@@ -189,7 +189,7 @@ local monodromy, not fitted numerically.
 > precision artefact. And with the weights left free, each level introduces
 > at least four new weight values against one constraint, so the recurrence
 > constrains nothing until the weights are supplied by the geometry. Both
-> statements are scope-(a): they concern these two candidates on this seed,
+> statements concern these two candidates on this seed,
 > and the two-term derivative-only class, respectively. The weights cannot be
 > supplied by a $q$-connection on the base either: the colour cubic is
 > irreducible over $K(z)$ for every field $K$ of characteristic zero
@@ -199,7 +199,7 @@ local monodromy, not fitted numerically.
 > solutions would make a sheet $q$-holonomic, which together with D-finiteness
 > forces rationality (Bézivin, Ramis; Schäfke–Singer). So a rational
 > $q$-connection on the $z$-line with the sheets as flat sections does not
-> exist — scope (b), the cited theorem being the invariant. Localising at the
+> exist by the cited rationality theorem. Localising at the
 > ramification point does not evade this. In the local coordinate $t$, with
 > $z = z_{c} + t^{2}$, the sheets are power series algebraic over $K(t)$ and so
 > still D-finite; and they are still not rational, because $t^{2} = z - z_{c}$
@@ -224,7 +224,7 @@ local monodromy, not fitted numerically.
 > jet and its odd image, and those two recurrences differ by
 > $q^{e+1}(q-1)Y_{e+2}$. Read on the
 > correct axis those facts say nothing about $D_{q}$, and the
-> "$\sigma \leftrightarrow t$-shift dictionary" they posed as wall W2 is not a
+> "$\sigma \leftrightarrow t$-shift dictionary" is not a
 > question the conjecture asks.
 
 > **Branch-locus obstruction on the curve — an operator on $\Sigma$ does not evade the
@@ -241,9 +241,8 @@ local monodromy, not fitted numerically.
 > term gives $16 = 16c$, so $c = 1$, and the linear term gives $24\lambda = 24$,
 > so $\lambda = 1$ (over a generic
 > characteristic-zero field). **Only the identity dilation lifts to $\Sigma$**,
-> for every $\lambda$ and at every $q$ — scope (b), the invariant being the
-> sextic's own coefficients rather than a cited analytic theorem, so this
-> covers the root-of-unity case that the rationality theorem does not. The
+> for every $\lambda$ and at every $q$, directly from the
+> sextic's own coefficients rather than an analytic rationality theorem, covering the root-of-unity case that the rationality theorem does not. The
 > aether asks for $\lambda = q_{0}^{2} \approx 1.2321$, which is excluded
 > both by that identity and by the weaker bound $\lambda^{6} = 1$ that the
 > product of the roots alone would give. This does **not** touch a

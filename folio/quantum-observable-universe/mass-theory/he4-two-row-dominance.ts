@@ -85,7 +85,8 @@ export default proposition({
   label: "prop:he4-two-row-dominance",
   title:
     "Two-row stratum carries $\\ge 80\\%$ of $\\mathrm{tr}_M(\\beta_{^4\\mathrm{He}})$ at $q_0$ (exactly $1$ empirically)",
-  uses: ["def:two-row-stratum"],
+  uses: ["def:two-row-stratum", "def:atomic-braid"],
+  proofs: ["prf:he4-two-row-dominance"],
   computation: {
     engine: "scipy",
     script: "computations/probe_he4_canonical_tr_m_fingerprint.py",
@@ -93,7 +94,7 @@ export default proposition({
     status: "verified",
     requires: ["numpy", "scipy", "sympy", "mpmath"],
   },
-  lean: { ref: "qou:QOU.BraidsAndKnots.BraidKnot.He4TwoRowDominance.HasHe4TwoRowDominance" },
+  lean: { ref: "qou:QOU.BraidKnot.He4TwoRowDominance.he4_twoRow_share_eq_one_of_wenzl" },
   tags: [
     "he4",
     "doubly-magic",

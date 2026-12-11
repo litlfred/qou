@@ -39,6 +39,7 @@ def dTauE (q : R) : R :=
 theorem q_mul_dTauE (q : R) (h4 : q ^ 4 + 1 ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
     q * dTauE q = tauE q * wE q := by
   unfold dTauE tauE wE
+  simp only [Ring.inverse_eq_inv]
   field_simp
   ring
 

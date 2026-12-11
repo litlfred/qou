@@ -37,7 +37,7 @@ are analytic and are not formalised here. If they are, they belong in
 * `family_count`: `2 + 2·2 = 6`, the pretzel's rank.
 
 -- Ref: [leitner2026] computations/probes/aomega_m3_pretzel_index_factorisation_blocks_probe.py
--- Ref: [ggm-2021] library/arxiv-2012.00062v3 eq (19) (block form of the rotated index)
+-- Ref: [garoufalidis-gu-marino2023peacock] arXiv:2012.00062v3, §1.4 eq. (19) (block form of the rotated index)
 -- Ref: [garoufalidis-zagier-2024] library/arxiv-2111.06645 Obs 3.9 (printed total index)
 -/
 

@@ -3,11 +3,16 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:photon-response-determines-q",
   title: "The one-photon Markov-trace response determines $q$ under convention D",
-  lean: { ref: "qou:QOU.StandardModel.PhotonJet.audible_q" },
+  lean: { ref: "qou:QOU.PhotonResponseDeterminesQ.photon_response_determines_q" },
   uses: ["def:photon"],
   cites: ["kassel2008"],
   tags: ["photon", "markov-trace", "convention-d", "spectral-rigidity", "isospectral"],
   authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-09",
+      body: "Added co-located photon-response-determines-q.lean proving both the one-photon Markov-trace formula photon_markov_trace_eq (from QOU.Mass.PhotonTraceLemmas.photon_eq_straight) and the full response-function inversion photon_response_determines_q (via QOU.PhotonJet.audible_q).",
+    },
     {
       kind: "status",
       date: "2026-11-25",

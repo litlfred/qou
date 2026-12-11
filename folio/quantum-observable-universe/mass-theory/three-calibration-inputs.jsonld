@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/conj-three-calibration-inputs",
@@ -28,7 +27,7 @@
     "no-fitting",
     "predictive-content"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.ThreeCalibrationFactorisation",
+  "leanRef": "qou:QOU.BraidKnot.ThreeCalibrationFactorisation",
   "text": "three-calibration-inputs.md",
   "provenance": "authored"
 }

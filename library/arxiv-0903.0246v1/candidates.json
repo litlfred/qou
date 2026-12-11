@@ -1,0 +1,29 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "arxiv-0903.0246v1",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "f5ec688eba8d3c6f67b1156c5eddea0e88a2dac2787977fdd49fe096678d6b72",
+  "file": "0903.0246v1.pdf"
+ },
+ "provenance": {
+  "title": "Hasse\u2013Schmidt derivations, divided powers and di\ufb00erential smoothness",
+  "authors": "L. Narv\u00e1ez Macarro\u2217",
+  "arxiv": {
+   "id": "0903.0246",
+   "version": "1",
+   "primary_class": "math.AC",
+   "stamp_date": "2 Mar 2009"
+  },
+  "doi": null
+ },
+ "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
+ "summary": {
+  "candidates": 0,
+  "by_kind": {},
+  "formalization_candidates": 0
+ },
+ "candidates": []
+}

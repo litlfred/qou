@@ -14,13 +14,13 @@ export default conjecture({
   // the ref also resolves by module path to
   // `lean/QOU/BraidKnot/GBResidueSpectralSum.lean`. Nothing to fix.
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.GBResidueSpectralSum.spectral_decomposition",
+    ref: "qou:QOU.BraidKnot.GBResidueSpectralSum.spectral_decomposition",
     validation: "not_checked",
   },
   uses: [
     "prop:graded-trace-residue-split",
     "conj:gs-residue-at-root-existence",
-    "thm:knot-mass-formula-unified",
+    "conj:knot-mass-formula-unified",
   ],
   tags: [
     "gs-filtration",

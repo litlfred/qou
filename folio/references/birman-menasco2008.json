@@ -1,0 +1,34 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "birman-menasco2008",
+  "library": {
+    "docId": "arxiv-0802.1072v2",
+    "dir": "library/arxiv-0802.1072v2",
+    "pdf": "library/arxiv-0802.1072v2/0802.1072v2.pdf",
+    "stage": "candidates",
+    "pages": 14,
+    "sections": 8,
+    "arxiv": "0802.1072v2"
+  },
+  "type": "article",
+  "title": "A note on closed 3-braids",
+  "author": [
+    {
+      "family": "Birman",
+      "given": "Joan S."
+    },
+    {
+      "family": "Menasco",
+      "given": "William W."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2008
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/0802.1072",
+  "note": "arXiv:0802.1072 [math.GT]. arXiv preprint (metadata verified via arXiv API). Held at library/arxiv-0802.1072v2/. Rated supporting in the bean qou-jl8h library relevance triage (review of closed 3-braids; tools for B3 words (electron is sigma0 sigma1 sigma0 in B3))."
+}

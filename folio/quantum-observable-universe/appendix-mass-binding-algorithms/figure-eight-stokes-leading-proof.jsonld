@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-figure-eight-stokes-leading",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:figure-eight-stokes-leading",
+  "kind": "proof",
+  "title": "Proof of the leading $4_1$ Stokes matrices and $\\det W_{-1}(0) = 2$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-figure-eight-stokes-leading"
+  ],
+  "cites": [
+    "references/garoufalidis-gu-marino2023peacock"
+  ],
+  "tags": [
+    "figure-eight",
+    "stokes-matrix",
+    "q-series",
+    "constant-term"
+  ],
+  "text": "figure-eight-stokes-leading-proof.md",
+  "provenance": "authored"
+}

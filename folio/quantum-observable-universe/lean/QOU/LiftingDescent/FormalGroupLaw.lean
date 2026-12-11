@@ -7,7 +7,7 @@ Mathlib has power series and their substitution (`MvPowerSeries.subst`) but no f
 group laws. This file adds them, in any finite dimension and over any commutative ring,
 as the base for the skew-Poisson integration statement
 ([`thm:skew-poisson-integration`](../../../quantum-observable-universe/models-of-qous/skew-poisson-integration.md),
-after [leitner2005]).
+after [leitner2005, Def. 4.1.1]).
 
 * `FormalGroupLaw R ι`: a tuple `F = (F_j(X, Y))_{j ∈ ι}` of power series over `R` with zero
   constant terms, `F(X, 0) = X`, `F(0, Y) = Y` and `F(F(X, Y), Z) = F(X, F(Y, Z))`.
@@ -29,10 +29,10 @@ They build from source with `lean`-direct in about 30 s, but only with `--root=.
 Mathlib options `-DautoImplicit=false -DmaxSynthPendingDepth=3`; without `--root` the
 auto-generated instance names come out wrong and `PiTopology` fails.
 
--- Ref: [leitner2005]
+-- Ref: [leitner2005] Def. 4.1.1 (formal group law; commutative when F(x,y) = F(y,x))
 -/
 
-namespace QOU.FormalGroups
+namespace FormalGroups
 
 open MvPowerSeries
 
@@ -313,4 +313,4 @@ theorem IsLift.isComm {S : Type*} [CommRing S] {φ : R →+* S} {G : FormalGroup
 
 end FormalGroupLaw
 end
-end QOU.FormalGroups
+end FormalGroups

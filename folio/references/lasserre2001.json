@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lasserre2001",
+  "type": "article-journal",
+  "title": "Global Optimization with Polynomials and the Problem of Moments",
+  "author": [
+    {
+      "family": "Lasserre",
+      "given": "Jean B."
+    }
+  ],
+  "container-title": "SIAM Journal on Optimization",
+  "volume": 11,
+  "issue": 3,
+  "page": "796-817",
+  "issued": {
+    "date-parts": [
+      [
+        2001,
+        1
+      ]
+    ]
+  },
+  "DOI": "10.1137/S1052623400366802",
+  "note": "Bibliographic metadata verified against Crossref (api.crossref.org) on 2026-11-29. Full text not yet in library/."
+}

@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/unital-groebner-bases/blocks/thm-ugb-main",
@@ -13,18 +12,26 @@
   ],
   "label": "thm:ugb-main",
   "kind": "theorem",
-  "title": "Freeness of quotient by unital Gröbner--Shirshov basis",
+  "title": "Theorem 2",
   "uses": [
     "papers/unital-groebner-bases/blocks/def-admissible-system",
-    "papers/unital-groebner-bases/blocks/def-unital-groebner-basis"
+    "papers/unital-groebner-bases/blocks/def-groebner-basis",
+    "papers/unital-groebner-bases/blocks/def-unital"
+  ],
+  "proofs": [
+    "papers/unital-groebner-bases/blocks/prf-ugb-main"
   ],
   "tags": [
     "groebner-basis",
     "freeness",
     "main-result"
   ],
-  "leanRef": "ugb:UGB.Introduction.main_theorem_statement",
+  "leanRef": "ugb:UGB.UnitalGroebner.MainTheorem.theorem2_free",
   "text": "ugb-main-theorem-statement.md",
-  "leanSource": "ugb-main-theorem-statement.lean",
+  "meta": {
+    "paperNumber": "2",
+    "paperLocation": "§1, p. 2",
+    "formalStatus": "related-different-statement"
+  },
   "provenance": "authored"
 }

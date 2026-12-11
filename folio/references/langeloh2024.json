@@ -1,0 +1,32 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "langeloh2024",
+  "library": {
+    "docId": "exploring-the-geometric-buchberger-algorithm-in-integer-prog",
+    "dir": "library/exploring-the-geometric-buchberger-algorithm-in-integer-prog",
+    "pdf": "library/exploring-the-geometric-buchberger-algorithm-in-integer-prog/Exploring the Geometric Buchberger Algorithm in Integer Programming.pdf",
+    "stage": "candidates",
+    "pages": 8,
+    "sections": 8
+  },
+  "type": "paper-conference",
+  "title": "Exploring the Geometric Buchberger Algorithm in Integer Programming",
+  "author": [
+    {
+      "family": "Langeloh",
+      "given": "Gabriel Mattos"
+    }
+  ],
+  "container-title": "Proceedings of the 2024 International Symposium on Symbolic and Algebraic Computation",
+  "page": "334-341",
+  "issued": {
+    "date-parts": [
+      [
+        2024
+      ]
+    ]
+  },
+  "DOI": "10.1145/3666000.3669706",
+  "URL": "https://doi.org/10.1145/3666000.3669706",
+  "note": "Verified DOI 10.1145/3666000.3669706. Held at library/exploring-the-geometric-buchberger-algorithm-in-integer-prog/. Rated supporting in bean qou-xjfp non-arXiv library triage (toric Gröbner bases and geometric Buchberger integer programming)."
+}

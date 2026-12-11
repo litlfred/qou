@@ -34,7 +34,8 @@ hypothesis and derives its "no-fit" consequence.
 Sorry-free.
 
 -- Ref: [leitner2026] docs/audits/2026-07-12-fibre-observable-categorical-not-analytic.md
--- Ref: [murakami-murakami2001] https://doi.org/10.1007/BF02392716
+-- Ref: [murakami-murakami2001] https://doi.org/10.1007/BF02392716 (Theorem 4.9 root-of-unity specialization & Conjecture 5.1)
+-- Ref: [habiro2008] (Habiro cyclotomic ring)
 -/
 import Mathlib.Data.Complex.Basic
 import Mathlib.Tactic

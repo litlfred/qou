@@ -1,7 +1,7 @@
 import { table } from "../../schema/builders";
 export default table({
   label: "tbl:neutron-prediction-comparison-table-data",
-  title: "Data table from prop:neutron-prediction-comparison",
-  uses: ["prop:neutron-prediction-comparison"],
+  title: "Distribution of neutron-number discrepancies $|\\Delta n|$ along the valley of stability ($Z \\le 103$)",
+  uses: ["rem:neutron-prediction-comparison"],
   tags: ["extracted-table"],
 });

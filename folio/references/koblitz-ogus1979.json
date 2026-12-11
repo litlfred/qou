@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "koblitz-ogus1979",
+  "type": "chapter",
+  "title": "Algebraicity of some products of values of the Γ function (appendix to P. Deligne, Valeurs de fonctions L et périodes d'intégrales)",
+  "author": [
+    {
+      "family": "Koblitz",
+      "given": "Neal"
+    },
+    {
+      "family": "Ogus",
+      "given": "Arthur"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1979
+      ]
+    ]
+  },
+  "container-title": "Automorphic Forms, Representations and L-Functions, Proc. Sympos. Pure Math. 33, Part 2",
+  "page": "343-346",
+  "publisher": "American Mathematical Society"
+}

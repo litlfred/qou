@@ -1,0 +1,29 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "arxiv-1202.4556v2",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "2d8e7860e6847c4bc9fdc2a342981638bdeee61b55d6521aade802ae270dd633",
+  "file": "1202.4556v2.pdf"
+ },
+ "provenance": {
+  "title": "Extremely Low-Loss Acoustic Phonons in a Quartz Bulk Acoustic Wave Resonator at Millikelvin Temperature",
+  "authors": "Maxim Goryachev,1, 2 Daniel L. Creedon,1 Eugene N. Ivanov,1 Serge Galliou,2 Roger Bourquin,2 and Michael E",
+  "arxiv": {
+   "id": "1202.4556",
+   "version": "2",
+   "primary_class": "physics.ins-det",
+   "stamp_date": "2 Apr 2012"
+  },
+  "doi": null
+ },
+ "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
+ "summary": {
+  "candidates": 0,
+  "by_kind": {},
+  "formalization_candidates": 0
+ },
+ "candidates": []
+}

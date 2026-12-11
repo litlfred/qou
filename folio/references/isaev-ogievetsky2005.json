@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "isaev-ogievetsky2005",
+  "type": "article-journal",
+  "title": "On representations of Hecke algebras",
+  "author": [
+    {
+      "family": "Isaev",
+      "given": "A. P."
+    },
+    {
+      "family": "Ogievetsky",
+      "given": "O. V."
+    }
+  ],
+  "container-title": "Czechoslovak Journal of Physics",
+  "volume": "55",
+  "issue": "11",
+  "page": "1433-1441",
+  "issued": {
+    "date-parts": [
+      [
+        2005
+      ]
+    ]
+  },
+  "DOI": "10.1007/s10582-006-0022-9",
+  "URL": "https://doi.org/10.1007/s10582-006-0022-9",
+  "_comment": [
+    "Primary-source verification (qou-nq4h): Crossref confirms 'On representations of Hecke algebras' by A. P. Isaev & O. V. Ogievetsky appeared in Czech. J. Phys. 55(11) (2005), 1433-1441, DOI 10.1007/s10582-006-0022-9 (not vol. 51 (2001))."
+  ],
+  "note": "Constructs representations of type-A Hecke algebras from the commutative subalgebra of multiplicative Jucys–Murphy elements J_k = T_{k-1} ... T_1^2 ... T_{k-1} and Baxterized Yang–Baxter R-matrices (Pillar 6, bean qou-oaex). Closed-access Springer issue; expanded open-access exposition ingested as isaev-ogievetsky2009 (library/arxiv-0912.3701v1/)."
+}

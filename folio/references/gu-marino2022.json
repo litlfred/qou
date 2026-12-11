@@ -1,0 +1,39 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "gu-marino2022",
+  "library": {
+    "docId": "arxiv-2104.07437v4",
+    "dir": "library/arxiv-2104.07437v4",
+    "pdf": "library/arxiv-2104.07437v4/2104.07437v4.pdf",
+    "stage": "candidates",
+    "pages": 52,
+    "sections": 25,
+    "arxiv": "2104.07437v4"
+  },
+  "type": "article-journal",
+  "title": "Peacock patterns and new integer invariants in topological string theory",
+  "author": [
+    {
+      "family": "Gu",
+      "given": "Jie"
+    },
+    {
+      "family": "Marino",
+      "given": "Marcos"
+    }
+  ],
+  "container-title": "SciPost Physics",
+  "volume": "12",
+  "issue": "2",
+  "page": "058",
+  "issued": {
+    "date-parts": [
+      [
+        2022
+      ]
+    ]
+  },
+  "DOI": "10.21468/SciPostPhys.12.2.058",
+  "URL": "https://doi.org/10.21468/SciPostPhys.12.2.058",
+  "note": "arXiv:2104.07437 [hep-th]. Crossref-verified DOI 10.21468/SciPostPhys.12.2.058. Held at library/arxiv-2104.07437v4/. Rated supporting in the bean qou-jl8h library relevance triage (peacock patterns and integer Stokes constants (resurgence; Stokes-constant work))."
+}

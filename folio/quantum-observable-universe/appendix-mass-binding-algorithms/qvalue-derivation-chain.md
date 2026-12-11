@@ -1,5 +1,5 @@
 The $\beta^-$ decay $(Z, N) \to (Z+1, N-1)$ Q-value is predicted strictly from the :refterm[aether parameter]{#aether-parameter} $q$, using zero fitting parameters. The calculation operates within the $2 \times 2$ standard irreducible representation of $H_3(q)$. While the regular representation is $6 \times 6$, the traced-volume computation strictly isolates the $2 \times 2$ standard block. 
-**MAE $\approx 4.4\%$ across six NNDC benchmarks, zero fitting.**
+**MAE $\approx 4.4\%$ across six NNDC \cite{nndc2024} benchmarks, zero fitting.**
 
 The derivation chain is:
 
@@ -32,6 +32,8 @@ $$
 $$
 
 where $\kappa_q = \ln(q) \times m_e / 3$.
+
+The $q$-weighting of Step 2 makes this chain a separate model from the transfer-matrix Q-value $|\log_q(P_{\mathrm{dau}}/P_{\mathrm{par}})|\,\hbar_q\,m_e/3$ that the accuracy scorecard scores. Its channel weights $q$ and $q^{-1}$, and the split of a generator between them, are chosen rather than derived, and the model is not adopted. With unit weights it reduces to $|\ln(P_{\mathrm{dau}}/P_{\mathrm{par}})|\,m_e/3$, the deprecated normalisation. In every form the scale constant ($\kappa_q$ here) is chosen, not derived.
 
 **Step 3.** Apply shell and pairing corrections (all from $q$):
 

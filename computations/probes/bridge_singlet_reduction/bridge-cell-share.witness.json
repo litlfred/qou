@@ -1,0 +1,129 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-06T01:23:03.285757+00:00",
+  "commitSha": "983f3b07bbdd890a9d15bf29932186e35fb56838",
+  "assertions": [
+    {
+      "name": "S4_zD",
+      "computed": "0.6127",
+      "expected": "0.6127",
+      "passed": true,
+      "source": "z_D = q^3/(q^2+1) at proton pin"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 5,
+  "computation": "bridge-cell-share",
+  "scriptFile": "cell_probe.py",
+  "scriptHash": "6a40053d8425",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/bridge_singlet_reduction/cell_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/bridge_singlet_reduction/cell_probe.py"
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluator proton pin",
+  "weight_family": "markov_y_lambda_convention_D",
+  "description": "PROBE scope (a): bridge singlet-reduction variants, D(n alpha) and 2548-nucleus errors; corpus coulomb_energy_mev; nothing wired.",
+  "results": {
+    "AME": {
+      "8": "-0.09184",
+      "12": "7.2747",
+      "16": "14.437",
+      "20": "19.167"
+    },
+    "primary": {
+      "8": {
+        "S0": "4.3866",
+        "L": "6.0749",
+        "C": "9.5995",
+        "AME": "-0.09184"
+      },
+      "12": {
+        "S0": "12.882",
+        "L": "15.543",
+        "C": "24.689",
+        "AME": "7.2747"
+      },
+      "16": {
+        "S0": "37.03",
+        "L": "40.171",
+        "C": "59.803",
+        "AME": "14.437"
+      },
+      "20": {
+        "S0": "40.72",
+        "L": "42.676",
+        "C": "59.134",
+        "AME": "19.167"
+      }
+    },
+    "secondary": {
+      "S0": {
+        "N": 2548,
+        "mean_pct": "6.41175",
+        "median_pct": "5.44432",
+        "weighted_pct": "4.55602",
+        "4He_err_pct": "-28.727"
+      },
+      "L": {
+        "N": 2548,
+        "mean_pct": "5.85953",
+        "median_pct": "4.8122",
+        "weighted_pct": "4.08129",
+        "4He_err_pct": "-28.727"
+      },
+      "C": {
+        "N": 2548,
+        "mean_pct": "18.7425",
+        "median_pct": "17.4773",
+        "weighted_pct": "17.8702",
+        "4He_err_pct": "-6.2776"
+      }
+    },
+    "packing": {
+      "8": {
+        "n_tets": 2,
+        "max_disjoint": 1,
+        "perfect": false,
+        "n_max_packings": 2
+      },
+      "12": {
+        "n_tets": 4,
+        "max_disjoint": 1,
+        "perfect": false,
+        "n_max_packings": 4
+      },
+      "16": {
+        "n_tets": 7,
+        "max_disjoint": 2,
+        "perfect": false,
+        "n_max_packings": 3
+      },
+      "20": {
+        "n_tets": 12,
+        "max_disjoint": 3,
+        "perfect": false,
+        "n_max_packings": 3
+      }
+    }
+  },
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

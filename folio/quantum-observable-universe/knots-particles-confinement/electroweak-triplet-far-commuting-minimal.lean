@@ -119,9 +119,11 @@ theorem sub_saturating_enumeration (k : ℕ) :
 theorem electroweak_triplet_far_commuting_minimal :
     (∀ a b c : ℕ, 1 ≤ a → a + 2 ≤ b → b + 2 ≤ c → 6 ≤ strandsFor c) ∧
     (strandsFor 5 = 6 ∧ (1 ≤ 1 ∧ 1 + 2 ≤ 3 ∧ 3 + 2 ≤ 5)) ∧
+    (∀ a b c : ℕ, 1 ≤ a → a + 2 ≤ b → b + 2 ≤ c → strandsFor c = 6 →
+      a = 1 ∧ b = 3 ∧ c = 5) ∧
     (∀ k : ℕ,
       (1 ≤ torusLinkGenus k ∧ torusLinkGenus k ≤ 3) ↔ (k = 2 ∨ k = 3 ∨ k = 4)) := by
-  refine ⟨?_, ⟨?_, ?_, ?_, ?_⟩, ?_⟩
+  refine ⟨?_, ⟨?_, ?_, ?_, ?_⟩, far_commuting_min_witness.2.2, ?_⟩
   · intro a b c ha hab hbc; exact far_commuting_min_strands a b c ha hab hbc
   · rfl
   · omega

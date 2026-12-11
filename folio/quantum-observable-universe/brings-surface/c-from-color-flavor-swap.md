@@ -17,11 +17,11 @@ The framework historically collapses C, P, T into the single bar-involution [Bar
 
 | Symmetry | Categorical source | Acts on |
 |----------|--------------------|---------|
-| **C** (this conjecture) | flavor swap on color sheets | quark-flavor content of nucleon braid strands |
-| **P** | mirror reflection of braid diagram | writhe / signed-crossing classification ([`bar-involution-table3-data`](../stochastic-mechanics/bar-involution-table3-data.md)) |
+| **C** | flavor swap on color sheets | quark-flavor content of nucleon braid strands |
+| **P** | mirror reflection of braid diagram | writhe / signed-crossing classification ([signed-crossing bar-involution classification](../stochastic-mechanics/bar-involution-table3-data.md)) |
 | **T** | Markov-trace word reversal | trace-cyclicity dual |
 
-The bar-involution $q \mapsto q^{-1}$, $\sigma_i \mapsto \sigma_i^{-1}$ acts as the **composite CPT** in this categorisation, not as C alone. This conjecture locates the C-component on the color sheets, orthogonal to P (braid-diagram mirror) and T (trace reversal).
+The bar-involution $q \mapsto q^{-1}$, $\sigma_i \mapsto \sigma_i^{-1}$ acts as the **composite CPT** in this categorisation, not as C alone. The C-component acts on the color sheets, orthogonal to P (braid-diagram mirror) and T (trace reversal).
 
 ## The conjectural content
 
@@ -29,27 +29,27 @@ The proposition relies on the color-sheet flavor structure established in [Inter
 
 1. **C is well-defined.** The flavor-content map $(F_1, F_2) \mapsto (\bar F_1, \bar F_2)$ commutes with the color-tube weight tensor $W_{c_1 c_2}(F_1, F_2)$—i.e. $W_{c_1 c_2}(\bar F_1, \bar F_2) = W_{c_1 c_2}(F_1, F_2)$ (the weights are flavor-conjugation invariant).
 2. **C is an involution.** Each color sheet flips back to its original flavor under two applications.
-3. **C commutes with bar-involution on the algebraic side.** This forces $\mathrm{CP} \cdot \mathrm{T}$ and $\mathrm{C} \cdot \mathrm{PT}$ to reduce to the bar-involution identity classified in [Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections](../braids-and-knots/bar-involution.md) §Bar-symmetric.
+3. **C commutes with bar-involution on the algebraic side.** This forces $\mathrm{CP} \cdot \mathrm{T}$ and $\mathrm{C} \cdot \mathrm{PT}$ to reduce to the bar-involution identity classified in [Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections](../braids-and-knots/bar-involution.md).
 
 When all three hold, $C$ constitutes the well-defined Z/2 categorical symmetry on the color-sheet flavor data. The CPT composite factors as $\mathrm{CPT} = C \cdot P \cdot T$ in the natural order, as three commuting Z/2 actions on the color-tube structure.
 
-## Structural position
+## Algebraic invariants
 
-- **GB filtration level.** None: the claim addresses a Z/2 categorical symmetry on color-sheet metadata, not Hecke elements at a particular Coxeter length.
-- **Jet order.** $h^0$: the $C$-action is independent of $q$, and the flavor-conjugation map forms a structural Z/2 lifting through the color-tube tensor.
-- **Bar-symmetry.** $C$ is bar-symmetric. It preserves $q$ and commutes with $\sigma_i \leftrightarrow \sigma_i^{-1}$, since it acts on color-sheet labels and not on Hecke generators. It is $C$ composed with $PT$ that yields the bar-involution; $C$ itself is bar-trivial in [`bar-involution-table4-data`](../stochastic-mechanics/bar-involution-table4-data.md).
+- **Gröbner–Shirshov filtration degree.** Degree zero: $C$ is a $\mathbb{Z}/2$ symmetry on color-sheet labels rather than on Hecke words of positive Coxeter length.
+- **Jet order.** Order $h^0$: the $C$-action is independent of $q$ and lifts directly through the color-tube tensor.
+- **Bar-symmetry.** $C$ is bar-symmetric: it preserves $q$ and commutes with $\sigma_i \leftrightarrow \sigma_i^{-1}$, since it acts on color-sheet labels rather than on Hecke generators. Composing $C$ with $PT$ yields the bar-involution, while $C$ alone is bar-trivial ([discrete-symmetry bar-involution table](../stochastic-mechanics/bar-involution-table4-data.md)).
 
 ## The hypothesis in summary
 
 The conjecture asserts a map $C$ on color-sheet flavors with $C^2 = \mathrm{id}$, with $W_{c_1 c_2}(C F_1, C F_2) = W_{c_1 c_2}(F_1, F_2)$ for all nucleon flavor contents $F_1, F_2$ and color sheets $c_1, c_2$, and with the bar-involution factoring as $C \circ P \circ T$, where $P$ is the braid-diagram mirror and $T$ is the Markov-trace word reversal. These data are supplied by the color-tube weighting once [Inter-nucleon Hecke channel assignment from Bring color-tube weighting](#conj:inter-nucleon-channel-color-tube) is established.
 
-## Consumers / downstream
+## Downstream consequence
 
-- The matter/antimatter sheet structure on Bring's quintic surface ([Color tube fibers](color-tube-fibers.md)) acquires a natural C-action that descends to the SO(3) fiber.
+The matter/antimatter sheet structure on Bring's quintic surface ([Color tube fibers](color-tube-fibers.md)) acquires an induced $C$-action that descends to the $\mathrm{SO}(3)$ fiber.
 
-## Numerical cross-check and open content
+## Numerical evaluation and open inputs
 
-At the 50-digit aether $q_0$, the flavor-conjugation involution leaves the color-tube weighted inter-nucleon Hecke generator invariant for all sixteen nucleon pairs drawn from $\{p, n, \bar p, \bar n\}$, in two two-dimensional Hecke representations (the diagonal eigenvalue model and a non-diagonal conjugate of it), with the $\epsilon$ and $W$ tables invariant cell by cell. The check runs the uniform projection $W = 1/9$—the only realisation of $W$ available while its closed form remains open—so it corroborates the derivation rather than testing the conjectural Bring-derived $W$. No parameter is fitted.
+At the 50-digit aether parameter $q_0$, the flavor-conjugation involution leaves the color-tube weighted inter-nucleon Hecke generator invariant across all sixteen nucleon pairs in $\{p, n, \bar p, \bar n\}$, in both the diagonal two-dimensional Hecke representation and a non-diagonal conjugate of it, with the $\epsilon$ and $W$ tensors invariant entry by entry under the uniform specialization $W = 1/9$ while the closed form of $W$ remains open.
 
 The statement is conjectural only for as long as [Inter-nucleon Hecke channel assignment from Bring color-tube weighting](#conj:inter-nucleon-channel-color-tube) and the $S_5 \leftrightarrow \mathrm{SO}(3)$ fiber-action conjecture remain open; establishing both makes it unconditional.
 

@@ -47,7 +47,7 @@ against **reduced** words, is `TwMatsumoto.exists_Tw_of_matsumoto`.
 
 ## Relation to `QOU.IwahoriHecke.Tw`
 
-That file's `wordProduct` is built over `QOU.IwahoriHecke.Quotient.IwahoriHeckeQuot`,
+That file (retired to fsh-guts 2026-12-07) built `wordProduct` over `QOU.IwahoriHecke.Quotient.IwahoriHeckeQuot`,
 which by its own scope note **imposes the quadratic relation only** and no braid relations.
 Nothing of this file's content can hold there: with no braid relation, a braid move changes
 the product. The word product belongs over

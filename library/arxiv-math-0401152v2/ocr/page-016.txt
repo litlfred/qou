@@ -1,0 +1,48 @@
+16
+
+matrices anti-hermitiennes et l’ensemble € des matrices avec des zéros sur la diagonale
+est un supplémentaire évident de 6. Or il est Ad(H)-invariant. En fait si on note
+
+0 a b
+Va,b,ce C (a,b,c) 2 az 0 ¢
+—b -t 0
+| | | eT 0 0
+(22) Adita,b,c) = (eit-a ep ec) où h= | 0 e 0 |eH
+0 O0 et
+
+On le scinde en trois sous-espaces invariants :
+= {(a,0,0)|aeC}
+m = {(0,b,0)[beC}
+et n = {(0,0,c) | ce C}
+
+On voit par (22) que
+(23) (b.]=, [b,m]=m, [bn] =n
+
+La représentation Ad(H) restreinte à , m ou n est irréductible et l’espace des produits
+scalaires Ad(H)-invariants de € ou de façon équivalente l’espace des métriques invari-
+antes de F(1,2) est de dimension 3. O
+
+De plus on peut calculer
+[(a, 0,0), (0,b,0)] = (0,0, —ab)
+[(a,0,0),(0,0,c)] = (0, ac, 0)
+[(0, b, 0), (0,0,c)] = (—bc,0,0)
+
+et
+iz 0 0
+[(a, 0,0), (a’,0,0)]} = | 0 —iz 0 où z = 2/m(aa')
+0 0 0
+et de méme pour m et n si bien que
+(24) [|] Cb, [mm] ch, [n,n] Ch
+(25) [Lm =n, [mn] =, [nJ=m
+
+Ces relations sont compatibles avec celles calculées par les auteurs de [2] p141 où notre
+« ®m» est noté «m». On considère comme eux le produit scalaire sur u(3) donné par :
+
+(X|Y) = —5Re(tr(XY))
+
+Les trois sous-espaces invariants sont deux à deux orthogonaux, on peut donc appliquer
+une homotétie dans chacun et obtenir encore une métrique invariante. En fait on les
+obtient toutes de cette façon. On note g la métrique invariante associée aux coefficients
+d’homotétie r, s,t €]0; +00[ c’est à dire au produit scalaire
+
+G1) = rh de + SCT) mem + EC) cn

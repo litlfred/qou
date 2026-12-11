@@ -5,67 +5,65 @@ Released under Apache 2.0 license.
 import BraidKnotOctonion.PLTriangulation
 import Mathlib.Analysis.Convex.Join
 import Mathlib.Tactic.Module
+import Mathlib.Tactic.Linarith
 
 set_option autoImplicit false
 
 /-!
-# The cone on a complex (issue #8902, Moise build part A, for part B's Schoenflies)
+# The cone on a simplicial complex over an ordered field (issue #8902, `qou-dk7p`)
 
-The cone `p * K` on a simplicial complex `K` with apex `p`: the faces of `K`, the apex `{p}`, and
-`insert p σ` for every face `σ` of `K`. It is a simplicial complex as soon as `p ∉ K.space` and each
-ray from `p` meets `K.space` at most once.
+The cone `p * K` on a simplicial complex `K` with apex `p` over any strict ordered field
+`[Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]`: the faces of `K`, the apex `{p}`, and
+`insert p σ` for every face `σ` of `K`. It is a simplicial complex as soon as `p ∉ K.space` and
+each ray from `p` meets `K.space` at most once.
 
-## What is a DEFINITION here
+## Main definitions
 
-* `RaysMeetOnce p S` — each ray from `p` meets `S` at most once:
-  `x - p = t • (y - p)` with `t > 0` and `x, y ∈ S` forces `x = y`.
-* `coneComplex K p hp hray` — the cone.
+* `RaysMeetOnce 𝕜 p S` — each positive ray from `p` over `𝕜` meets `S` at most once.
+* `coneComplex K p hp hray` — the cone simplicial complex.
 
-## What is a THEOREM here
+## Main results
 
-* `notMem_affineSpan_of_rays` — if `p ∉ S`, rays from `p` meet `S` at most once and
-  `convexHull σ ⊆ S`, then `p ∉ affineSpan σ`. (Push the centroid of `σ` away from `p`: it stays in
-  `convexHull σ` and on the same ray.)
-* `affineIndependent_insert` — adding a point outside the affine span keeps independence.
-* `mem_convexHull_insert_iff` — `x ∈ convexHull (insert p σ)` iff `x = p` or
-  `x = p + b • (y - p)` with `y ∈ convexHull σ`, `b ∈ [0, 1]`.
-* `coneComplex_space` — `(p * K).space = insert p (convexJoin ℝ {p} K.space)`.
-* `coneComplex_faces_finite`, `isSubcomplex_coneComplex`, `mem_coneComplex_faces`.
+* `notMem_affineSpan_of_rays`, `affineIndependent_insert`, `mem_convexHull_insert_iff`.
+* `coneComplex_space`, `coneComplex_faces_finite`, `isSubcomplex_coneComplex`,
+  `mem_coneComplex_faces`.
 -/
 
 namespace QOU.MathlibExt.PL
 
 open Set Geometry
 
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+variable {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+variable {E : Type*} [AddCommGroup E] [Module 𝕜 E]
 
-/-- Each ray from `p` meets `S` at most once. -/
-def RaysMeetOnce (p : E) (S : Set E) : Prop :=
-  ∀ x ∈ S, ∀ y ∈ S, ∀ t : ℝ, 0 < t → x - p = t • (y - p) → x = y
+/-- Each positive ray from `p` over `𝕜` meets `S` at most once. -/
+def RaysMeetOnce (𝕜 : Type*) [CommRing 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+    {E : Type*} [AddCommGroup E] [Module 𝕜 E] (p : E) (S : Set E) : Prop :=
+  ∀ x ∈ S, ∀ y ∈ S, ∀ t : 𝕜, 0 < t → x - p = t • (y - p) → x = y
 
 /-- **A point seeing `S` along rays is outside the affine span of each simplex in `S`.** -/
-theorem notMem_affineSpan_of_rays {p : E} {S : Set E} (hray : RaysMeetOnce p S) (hp : p ∉ S)
-    {σ : Finset E} (hσ : convexHull ℝ (σ : Set E) ⊆ S) : p ∉ affineSpan ℝ (σ : Set E) := by
+theorem notMem_affineSpan_of_rays {p : E} {S : Set E} (hray : RaysMeetOnce 𝕜 p S) (hp : p ∉ S)
+    {σ : Finset E} (hσ : convexHull 𝕜 (σ : Set E) ⊆ S) : p ∉ affineSpan 𝕜 (σ : Set E) := by
   intro hpσ
   rcases σ.eq_empty_or_nonempty with rfl | hne
   · simp only [Finset.coe_empty, AffineSubspace.span_empty] at hpσ
-    exact AffineSubspace.notMem_bot ℝ E p hpσ
+    exact AffineSubspace.notMem_bot 𝕜 E p hpσ
   have hrange : (σ : Set E) = Set.range ((↑) : σ → E) := by ext x; simp
   rw [hrange] at hpσ
   obtain ⟨w, hw1, hpw⟩ := eq_affineCombination_of_mem_affineSpan_of_fintype hpσ
   rw [Finset.affineCombination_eq_linear_combination _ _ _ hw1] at hpw
   haveI : Nonempty σ := ⟨⟨_, hne.choose_spec⟩⟩
-  obtain ⟨n, hndef⟩ : ∃ n : ℝ, n = Fintype.card σ := ⟨_, rfl⟩
+  obtain ⟨n, hndef⟩ : ∃ n : 𝕜, n = Fintype.card σ := ⟨_, rfl⟩
   have hn : 0 < n := by rw [hndef]; exact_mod_cast Fintype.card_pos
-  obtain ⟨M, hMdef⟩ : ∃ M : ℝ, M = ∑ i, |w i| := ⟨_, rfl⟩
+  obtain ⟨M, hMdef⟩ : ∃ M : 𝕜, M = ∑ i, |w i| := ⟨_, rfl⟩
   have hM : 0 ≤ M := hMdef ▸ Finset.sum_nonneg fun i _ => abs_nonneg _
-  obtain ⟨ε, hεdef⟩ : ∃ ε : ℝ, ε = (n * (1 + M))⁻¹ := ⟨_, rfl⟩
+  obtain ⟨ε, hεdef⟩ : ∃ ε : 𝕜, ε = (n * (1 + M))⁻¹ := ⟨_, rfl⟩
   have hε : 0 < ε := hεdef ▸ inv_pos.mpr (mul_pos hn (by linarith))
   have hεn : ε * (1 + M) = n⁻¹ := by
     rw [hεdef, mul_inv, mul_assoc, inv_mul_cancel₀ (by linarith : (1 + M) ≠ 0), mul_one]
-  have hmem : ∀ v : σ → ℝ, (∀ i, 0 ≤ v i) → ∑ i, v i = 1 →
+  have hmem : ∀ v : σ → 𝕜, (∀ i, 0 ≤ v i) → ∑ i, v i = 1 →
       ∑ i : σ, v i • (i : E) ∈ S := fun v h0 h1 =>
-    hσ ((convex_convexHull ℝ _).sum_mem (fun i _ => h0 i) h1 fun i _ => subset_convexHull ℝ _ i.2)
+    hσ ((convex_convexHull 𝕜 _).sum_mem (fun i _ => h0 i) h1 fun i _ => subset_convexHull 𝕜 _ i.2)
   have hsumn : ∑ _i : σ, n⁻¹ = 1 := by
     rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, ← hndef]
     exact mul_inv_cancel₀ hn.ne'
@@ -97,10 +95,11 @@ theorem notMem_affineSpan_of_rays {p : E} {S : Set E} (hray : RaysMeetOnce p S) 
   · exact hε.ne' h
   · exact hp (sub_eq_zero.mp h ▸ hx0)
 
+omit [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] in
 /-- **Adding a point outside the affine span keeps affine independence.** -/
 theorem affineIndependent_insert [DecidableEq E] {p : E} {σ : Finset E}
-    (hσ : AffineIndependent ℝ ((↑) : σ → E)) (hp : p ∉ affineSpan ℝ (σ : Set E)) :
-    AffineIndependent ℝ ((↑) : ↥(insert p σ) → E) := by
+    (hσ : AffineIndependent 𝕜 ((↑) : σ → E)) (hp : p ∉ affineSpan 𝕜 (σ : Set E)) :
+    AffineIndependent 𝕜 ((↑) : ↥(insert p σ) → E) := by
   let i : ↥(insert p σ) := ⟨p, Finset.mem_insert_self p σ⟩
   have hmemσ : ∀ y : ↥(insert p σ), y ≠ i → (y : E) ∈ σ := fun y hy =>
     (Finset.mem_insert.mp y.2).resolve_left fun h => hy (Subtype.ext h)
@@ -110,14 +109,15 @@ theorem affineIndependent_insert [DecidableEq E] {p : E} {σ : Finset E}
         have h' := congrArg Subtype.val h
         exact Subtype.ext (Subtype.ext h')⟩
     exact hσ.comp_embedding e
-  · refine fun h => hp (affineSpan_mono ℝ ?_ h)
+  · refine fun h => hp (affineSpan_mono 𝕜 ?_ h)
     rintro _ ⟨y, hy, rfl⟩
     exact hmemσ y hy
 
 /-- Points of the hull of `insert p σ`. -/
-theorem mem_convexHull_insert_iff {p x : E} {σ : Set E} :
-    x ∈ convexHull ℝ (insert p σ) ↔
-      x = p ∨ ∃ y ∈ convexHull ℝ σ, ∃ b ∈ Icc (0 : ℝ) 1, x = p + b • (y - p) := by
+theorem mem_convexHull_insert_iff (𝕜 : Type*) [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+    {E : Type*} [AddCommGroup E] [Module 𝕜 E] {p x : E} {σ : Set E} :
+    x ∈ convexHull 𝕜 (insert p σ) ↔
+      x = p ∨ ∃ y ∈ convexHull 𝕜 σ, ∃ b ∈ Icc (0 : 𝕜) 1, x = p + b • (y - p) := by
   rcases σ.eq_empty_or_nonempty with rfl | hσ
   · simp [convexHull_singleton]
   rw [convexHull_insert hσ, mem_convexJoin]
@@ -130,12 +130,12 @@ theorem mem_convexHull_insert_iff {p x : E} {σ : Set E} :
     exact Or.inr ⟨y, hy, b, hb, rfl⟩
   · rintro (rfl | ⟨y, hy, b, hb, rfl⟩)
     · obtain ⟨y, hy⟩ := hσ
-      exact ⟨x, rfl, y, subset_convexHull ℝ _ hy, left_mem_segment ℝ _ _⟩
+      exact ⟨x, rfl, y, subset_convexHull 𝕜 _ hy, left_mem_segment 𝕜 _ _⟩
     · exact ⟨p, rfl, y, hy, by rw [segment_eq_image']; exact ⟨b, hb, rfl⟩⟩
 
 /-- Two cone coordinates of the same point other than the apex have the same base point. -/
-theorem eq_of_cone_coords {p : E} {S : Set E} (hray : RaysMeetOnce p S) {y y' : E} (hy : y ∈ S)
-    (hy' : y' ∈ S) {b b' : ℝ} (hb : 0 ≤ b) (hb' : 0 ≤ b')
+theorem eq_of_cone_coords {p : E} {S : Set E} (hray : RaysMeetOnce 𝕜 p S) {y y' : E} (hy : y ∈ S)
+    (hy' : y' ∈ S) {b b' : 𝕜} (hb : 0 ≤ b) (hb' : 0 ≤ b')
     (h : p + b • (y - p) = p + b' • (y' - p)) (hne : p + b • (y - p) ≠ p) : y = y' := by
   have hb0 : b ≠ 0 := by rintro rfl; simp at hne
   have hb0' : b' ≠ 0 := by rintro rfl; rw [h] at hne; simp at hne
@@ -149,8 +149,8 @@ section Cone
 variable [DecidableEq E]
 
 /-- **The cone `p * K`.** -/
-noncomputable def coneComplex (K : SimplicialComplex ℝ E) (p : E) (hp : p ∉ K.space)
-    (hray : RaysMeetOnce p K.space) : SimplicialComplex ℝ E where
+noncomputable def coneComplex (K : SimplicialComplex 𝕜 E) (p : E) (hp : p ∉ K.space)
+    (hray : RaysMeetOnce 𝕜 p K.space) : SimplicialComplex 𝕜 E where
   faces := K.faces ∪ {s | ∃ σ, (σ ∈ K.faces ∨ σ = ∅) ∧ s = insert p σ}
   empty_notMem := by
     rintro (h | ⟨σ, -, h⟩)
@@ -159,14 +159,14 @@ noncomputable def coneComplex (K : SimplicialComplex ℝ E) (p : E) (hp : p ∉ 
   indep := by
     rintro s (hs | ⟨σ, hσ, rfl⟩)
     · exact K.indep hs
-    · have hhull : convexHull ℝ (σ : Set E) ⊆ K.space := by
+    · have hhull : convexHull 𝕜 (σ : Set E) ⊆ K.space := by
         rcases hσ with hσ | rfl
         · exact K.convexHull_subset_space hσ
         · simp
-      have hσi : AffineIndependent ℝ ((↑) : σ → E) := by
+      have hσi : AffineIndependent 𝕜 ((↑) : σ → E) := by
         rcases hσ with hσ | rfl
         · exact K.indep hσ
-        · exact affineIndependent_of_subsingleton ℝ _
+        · exact affineIndependent_of_subsingleton 𝕜 _
       exact affineIndependent_insert hσi (notMem_affineSpan_of_rays hray hp hhull)
   down_closed := by
     rintro s t (hs | ⟨σ, hσ, rfl⟩) hts ht
@@ -190,13 +190,12 @@ noncomputable def coneComplex (K : SimplicialComplex ℝ E) (p : E) (hp : p ∉ 
       · exact Or.inl (K.down_closed hσ (fun y hy => hsub y hy fun (h : y = p) => hpt (h ▸ hy)) ht)
       · exact absurd (hsub x hx hxp) (Finset.notMem_empty x)
   inter_subset_convexHull := by
-    -- a point of a face of `K` and of an apex face lies in the base of the apex face
     have hKA : ∀ {s τ : Finset E}, s ∈ K.faces → (τ ∈ K.faces ∨ τ = ∅) →
-        convexHull ℝ ↑s ∩ convexHull ℝ ↑(insert p τ) ⊆
-          convexHull ℝ (↑s ∩ ↑(insert p τ) : Set E) := by
+        convexHull 𝕜 ↑s ∩ convexHull 𝕜 ↑(insert p τ) ⊆
+          convexHull 𝕜 (↑s ∩ ↑(insert p τ) : Set E) := by
       rintro s τ hs hτ x ⟨hxs, hxτ⟩
       have hxS : x ∈ K.space := K.convexHull_subset_space hs hxs
-      rw [Finset.coe_insert, mem_convexHull_insert_iff] at hxτ
+      rw [Finset.coe_insert, mem_convexHull_insert_iff 𝕜] at hxτ
       rcases hxτ with rfl | ⟨y, hy, b, hb, rfl⟩
       · exact absurd hxS hp
       rcases hτ with hτ | rfl
@@ -219,10 +218,10 @@ noncomputable def coneComplex (K : SimplicialComplex ℝ E) (p : E) (hp : p ∉ 
     · rw [inter_comm, inter_comm (↑(insert p σ) : Set E)]
       exact hKA ht hσ
     · rintro x ⟨hx1, hx2⟩
-      have hpmem : p ∈ convexHull ℝ (↑(insert p σ) ∩ ↑(insert p τ) : Set E) :=
-        subset_convexHull ℝ _ ⟨Finset.mem_coe.mpr (Finset.mem_insert_self _ _),
+      have hpmem : p ∈ convexHull 𝕜 (↑(insert p σ) ∩ ↑(insert p τ) : Set E) :=
+        subset_convexHull 𝕜 _ ⟨Finset.mem_coe.mpr (Finset.mem_insert_self _ _),
           Finset.mem_coe.mpr (Finset.mem_insert_self _ _)⟩
-      rw [Finset.coe_insert, mem_convexHull_insert_iff] at hx1 hx2
+      rw [Finset.coe_insert, mem_convexHull_insert_iff 𝕜] at hx1 hx2
       rcases hx1 with rfl | ⟨y, hy, b, hb, rfl⟩
       · exact hpmem
       by_cases hxp : p + b • (y - p) = p
@@ -243,11 +242,11 @@ noncomputable def coneComplex (K : SimplicialComplex ℝ E) (p : E) (hp : p ∉ 
       have hsub : (↑σ ∩ ↑τ : Set E) ⊆ ↑(insert p σ) ∩ ↑(insert p τ) := by
         rw [Finset.coe_insert, Finset.coe_insert]
         exact inter_subset_inter (subset_insert _ _) (subset_insert _ _)
-      refine (convex_convexHull ℝ _).segment_subset hpmem (convexHull_mono hsub hyst) ?_
+      refine (convex_convexHull 𝕜 _).segment_subset hpmem (convexHull_mono hsub hyst) ?_
       rw [segment_eq_image']
       exact ⟨b, hb, rfl⟩
 
-variable {K : SimplicialComplex ℝ E} {p : E} {hp : p ∉ K.space} {hray : RaysMeetOnce p K.space}
+variable {K : SimplicialComplex 𝕜 E} {p : E} {hp : p ∉ K.space} {hray : RaysMeetOnce 𝕜 p K.space}
 
 lemma mem_coneComplex_faces {s : Finset E} :
     s ∈ (coneComplex K p hp hray).faces ↔
@@ -266,13 +265,13 @@ lemma coneComplex_faces_finite (hK : K.faces.Finite) :
 
 /-- **The space of the cone** is the union of the segments from `p` to `K.space`, and `p`. -/
 theorem coneComplex_space :
-    (coneComplex K p hp hray).space = insert p (convexJoin ℝ {p} K.space) := by
+    (coneComplex K p hp hray).space = insert p (convexJoin 𝕜 {p} K.space) := by
   ext x
   rw [SimplicialComplex.mem_space_iff, mem_insert_iff, mem_convexJoin]
   constructor
   · rintro ⟨s, hs | ⟨σ, hσ, rfl⟩, hx⟩
-    · exact Or.inr ⟨p, rfl, x, K.convexHull_subset_space hs hx, right_mem_segment ℝ _ _⟩
-    · rw [Finset.coe_insert, mem_convexHull_insert_iff] at hx
+    · exact Or.inr ⟨p, rfl, x, K.convexHull_subset_space hs hx, right_mem_segment 𝕜 _ _⟩
+    · rw [Finset.coe_insert, mem_convexHull_insert_iff 𝕜] at hx
       rcases hx with rfl | ⟨y, hy, b, hb, rfl⟩
       · exact Or.inl rfl
       rcases hσ with hσ | rfl
@@ -282,12 +281,12 @@ theorem coneComplex_space :
         rw [segment_eq_image']
         exact ⟨b, hb, rfl⟩⟩
   · rintro (rfl | ⟨a, ha, y, hy, hx⟩)
-    · exact ⟨insert x ∅, Or.inr ⟨∅, Or.inr rfl, rfl⟩, subset_convexHull ℝ _ (by simp)⟩
+    · exact ⟨insert x ∅, Or.inr ⟨∅, Or.inr rfl, rfl⟩, subset_convexHull 𝕜 _ (by simp)⟩
     · rw [mem_singleton_iff] at ha
       subst ha
       obtain ⟨τ, hτ, hyτ⟩ := SimplicialComplex.mem_space_iff.mp hy
       refine ⟨insert a τ, Or.inr ⟨τ, Or.inl hτ, rfl⟩, ?_⟩
-      rw [Finset.coe_insert, mem_convexHull_insert_iff]
+      rw [Finset.coe_insert, mem_convexHull_insert_iff 𝕜]
       rw [segment_eq_image'] at hx
       obtain ⟨b, hb, rfl⟩ := hx
       exact Or.inr ⟨y, hyτ, b, hb, rfl⟩

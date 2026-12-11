@@ -1,0 +1,158 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-11-29T02:37:06.078445+00:00",
+  "commitSha": "0d15de6fef7ac02e6d1cc5fb47ab08317cad58ae",
+  "assertions": [
+    {
+      "name": "ghhr_ex41_anchors_q0_to_q10",
+      "computed": "1.0",
+      "expected": "1.0",
+      "passed": true,
+      "tolerance": "0.1",
+      "source": "Garoufalidis-Hodgson-Hoffman-Rubinstein arXiv:1604.02688 Example 4.1 (p. 8)"
+    },
+    {
+      "name": "ggm_wronskian_det2_and_qdiff_eq49_q14",
+      "computed": "1.0",
+      "expected": "1.0",
+      "passed": true,
+      "tolerance": "0.1",
+      "source": "Garoufalidis-Gu-Marino arXiv:2012.00062v3 Theorem 9 eqs. (49) & (52)"
+    },
+    {
+      "name": "sector_matrix_derivation_and_bivariate_s11v_q4",
+      "computed": "1.0",
+      "expected": "1.0",
+      "passed": true,
+      "tolerance": "0.1",
+      "source": "GGM eqs. (56a)-(60) & §5.4 eq. (141) (S11v) vs sum_e I_T(e*mu) x^e"
+    },
+    {
+      "name": "meridian_rotated_index_matches_ggm_stokes_q0_to_q14",
+      "computed": "1.0",
+      "expected": "1.0",
+      "passed": true,
+      "tolerance": "0.1",
+      "source": "GGM Conj. 4 / eq. (21) (theorem for 4_1) & eqs. (61)-(64)"
+    },
+    {
+      "name": "meridian_vs_stokes_85dps_substrate_residual",
+      "computed": "1.249812379525531707449162703203106392789052054644912583194462512146918172330853707323546576306e-88",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.0e-85",
+      "source": "sum_{e in Z} I_T(e*mu)(q_sub) - G^0_0(q_sub)*G^1_0(q_sub) at q_sub = 1/q_0^(p)"
+    },
+    {
+      "name": "meridian_truncation_tail_self_consistency",
+      "computed": "3.90030457109407042635353814668566345039620594354943412084048420861108530779710910798731569976e-93",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.0e-80",
+      "source": "2-tetrahedron (e,k) window [-230,230]x[-72,72] vs [-190,190]x[-60,60] at q_sub"
+    },
+    {
+      "name": "longitude_sum_refuted_o1_gap_at_substrate",
+      "computed": "1.0",
+      "expected": "1.0",
+      "passed": true,
+      "tolerance": "0.1",
+      "source": "sum_y I_T(y*lam) gives [1,-2,-3,4,12,28,22] and 0.8593459 != 0.4276442 at q_sub"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 15,
+  "computation": "figure-eight-rotated-3d-index-pin",
+  "scriptFile": "figure_eight_rotated_3d_index_pin_probe.py",
+  "scriptHash": "2f2951036c5c",
+  "scriptCommitSha": "0d15de6fef7ac02e6d1cc5fb47ab08317cad58ae",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "19a366969fc47ce0"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/figure_eight_rotated_3d_index_pin_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/figure_eight_rotated_3d_index_pin_probe.py"
+  },
+  "description": "Primary-source convention pin for the 4_1 (m004) rotated 3D-index and GGM resurgent Stokes tower (Bean qou-m1nz): proves residual Neumann-Zagier weight nu = 0 via triality cancellation in GHHR Ex. 4.1, pins (m_DGG, e_DGG) = (2*y_lam, x_mu) (meridian sum), derives A = [[0,+1],[1,1]] and S^+_{1,1}(1;q) = G^0_0(q)*G^1_0(q) from GGM eqs. (56a)-(60), and certifies exact agreement both through q^14 over Z and to >85 dps at q_sub = 1/q_0^(p).",
+  "auditOnly": "docs/audits/2026-11-28-m1nz-figure-eight-rotated-3d-index-pin.md",
+  "data": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "q_sub_inv_q0_proton_85dps": "0.9009182839557414921608228824810939360147416266105541806911181857228230646562331187704",
+    "meridian_rotated_index_q0_q14": [
+      1,
+      -8,
+      -9,
+      18,
+      46,
+      90,
+      62,
+      10,
+      -170,
+      -424,
+      -702,
+      -962,
+      -1045,
+      -774,
+      65
+    ],
+    "ggm_stokes_s11_g00_mul_g10_q0_q14": [
+      1,
+      -8,
+      -9,
+      18,
+      46,
+      90,
+      62,
+      10,
+      -170,
+      -424,
+      -702,
+      -962,
+      -1045,
+      -774,
+      65
+    ],
+    "longitude_sum_q0_q6": [
+      1,
+      -2,
+      -3,
+      4,
+      12,
+      28,
+      22
+    ],
+    "laurent_polys_x_q0_q4": {
+      "q^0": "1",
+      "q^1": "-x**2 - 2*x - 2 - 2/x - 1/x**2",
+      "q^2": "-x**2 - 2*x - 3 - 2/x - 1/x**2",
+      "q^3": "x**4 + 2*x**3 + 3*x**2 + 2*x + 2 + 2/x + 3/x**2 + 2/x**3 + x**(-4)",
+      "q^4": "x**4 + 4*x**3 + 6*x**2 + 8*x + 8 + 8/x + 6/x**2 + 4/x**3 + x**(-4)"
+    },
+    "stokes_s11_at_q_sub_85dps": "0.4276442013174580363342471942701257799196692526857462290469050630168828123959251942432",
+    "meridian_rotated_index_at_q_sub_85dps": "0.4276442013174580363342471942701257799196692526857462290469050630168828123959251942432",
+    "abs_diff_stokes_minus_meridian_at_q_sub": "1.24981237953e-88",
+    "longitude_sum_at_q_sub_85dps": "0.8593459076875703961284701465709287730416394137828136657151071323209905330566989452430"
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "Owner ruling 2026-11-28: strictly proton-pinned q0 (q_at(95)); muon pin on hold until rederivation."
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "barnatan1997-nat",
+  "library": {
+    "docId": "bar-natan-1997-non-associative-tangles",
+    "dir": "library/bar-natan-1997-non-associative-tangles",
+    "pdf": "library/bar-natan-1997-non-associative-tangles/bar-natan-1997-non-associative-tangles.pdf",
+    "stage": "candidates",
+    "pages": 39,
+    "sections": 39
+  },
+  "type": "chapter",
+  "title": "Non-associative tangles",
+  "author": [
+    {
+      "family": "Bar-Natan",
+      "given": "Dror"
+    }
+  ],
+  "editor": [
+    {
+      "family": "Kazez",
+      "given": "William H."
+    }
+  ],
+  "container-title": "Geometric Topology (Proceedings of the 1993 Georgia International Topology Conference)",
+  "collection-title": "AMS/IP Studies in Advanced Mathematics",
+  "volume": "2.1",
+  "publisher": "American Mathematical Society",
+  "publisher-place": "Providence, RI",
+  "page": "139-183",
+  "issued": {
+    "date-parts": [
+      [
+        1997
+      ]
+    ]
+  },
+  "URL": "https://www.math.toronto.edu/~drorbn/papers/nat/nat.pdf",
+  "note": "PDF library/bar-natan-1997-non-associative-tangles/ — Author open-access PDF (math.toronto.edu/~drorbn/papers/nat/nat.pdf). Combinatorial construction of the universal Vassiliev–Kontsevich invariant via parenthesized (non-associative) tangles, braiding R = s · exp(h t_{12}/2), and Drinfeld associators (Pillar 2, bean qou-oaex)."
+}

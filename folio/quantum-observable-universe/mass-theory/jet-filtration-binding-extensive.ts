@@ -11,12 +11,13 @@ export default proposition({
   label: "prop:jet-filtration-binding-extensive",
   title: "The jet-filtration binding is extensive (monotone in body order)",
   lean: {
-    ref: "qou:QOU.MassTheory.JetFiltrationExtensive.jetBinding_mono",
+    ref: "qou:QOU.Mass.jetBinding_mono",
     validation: "not_checked",
   },
   uses: [
     // conj:binding-manybody-eq-jet-filtration removed (qou-tm3c): the claim is monotonicity of a finite non-negative sum; the conjecture only names B.
   ],
+  proofs: ["prf:jet-filtration-binding-extensive"],
   tags: [
     "binding",
     "jet-filtration",

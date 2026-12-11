@@ -87,7 +87,7 @@ values, recorded only to prove the QOU Euler characteristic and the recursion
 order do **not** reproduce them. Nothing fitted, nothing wired. Core-Lean only
 (no Mathlib olean dependency); every fact is `decide`/`omega`-checkable.
 
--- Ref: [garoufalidis-gu-marino2023peacock] GGM 2012.00062 (peacock Conj 3(d); S⁺(0) 4₁; 5₂ blocks)
+-- Ref: [garoufalidis-gu-marino2023peacock] arXiv:2012.00062v3 (Conj. 3(d); §3.1 eq. (60) S⁺(0) for 4₁; §3.2 eqs. (96)–(98) for 5₂)
 -- Ref: [nguyen-tran-2021] strong AJ for 4₁ (recursion order 2 = A-polynomial L-degree 2)
 -- Ref: [leitner2026] docs/audits/2026-08-02-stokes-dt-bridge-moduli-gap-unification.md
 -/

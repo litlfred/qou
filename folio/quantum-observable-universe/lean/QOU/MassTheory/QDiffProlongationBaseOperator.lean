@@ -78,13 +78,13 @@ reusing the corpus `QOU.MathlibExt.qInt`): `(q·z)^n − z^n = [n]_q · (q−1) 
 `d/dz (z^n) = n·z^{n−1}` (`n` is q-free); here the coefficient is `[n]_q`, so the base
 operator is genuinely non-classical — the mechanism the C1 kernel needs. -/
 theorem jackson_monomial_numerator {K : Type*} [Field K] (q z : K) (n : ℕ) :
-    (q * z) ^ n - z ^ n = QOU.MathlibExt.qInt q n * (q - 1) * z ^ n := by
-  simpa [QOU.MathlibExt.qInt] using jackson_monomial_numerator_commRing q z n
+    (q * z) ^ n - z ^ n = QOU.MathlibExt.qIntGeo q n * (q - 1) * z ^ n := by
+  simpa [QOU.MathlibExt.qIntGeo] using jackson_monomial_numerator_commRing q z n
 
 /-- **q→1 degeneration:** `[n]_1 = n`. The candidate q-difference base operator recovers
 the classical integer coefficient in the classical limit, so `D_q → d/dz` as `q → 1`. -/
 @[simp] theorem qInt_one_eq_natCast {K : Type*} [Field K] (n : ℕ) :
-    QOU.MathlibExt.qInt (1 : K) n = (n : K) := by
-  simp [QOU.MathlibExt.qInt, Finset.sum_const, Finset.card_range]
+    QOU.MathlibExt.qIntGeo (1 : K) n = (n : K) := by
+  simp [QOU.MathlibExt.qIntGeo, Finset.sum_const, Finset.card_range]
 
 end QOU.Mass.QDiffProlongationBaseOperator

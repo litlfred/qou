@@ -1,21 +1,48 @@
 {
-  "generated": "2026-11-28T19:17:25.297Z",
+  "generated": "2026-12-11T02:01:11.878Z",
   "paper": "quantum-observable-universe",
   "entries": [
     {
+      "slug": "abelian-category",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: categories and homological algebra",
+      "block": "rem:glossary-abelian-category",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "abelian-group",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: groups, monoids and actions",
+      "block": "rem:glossary-abelian-group",
+      "kind": "remark",
+      "lean": null
+    },
+    {
       "slug": "adelic-base-ring",
-      "chapter": "mass-theory",
-      "chapterTitle": "Mass Analysis",
-      "section": "Bi-filtration and the adelic base ring",
+      "chapter": "lifting-and-descent",
+      "chapterTitle": "Lifting and Descent",
+      "section": "Kummer filtration and motivic Galois enrichment",
       "block": "def:adelic-base-ring",
       "kind": "definition",
-      "lean": "qou:QOU.BringsSurface.AdelicBaseRing"
+      "lean": "qou:QOU.AlgebraicSubstrate.AdelicBaseRing"
+    },
+    {
+      "slug": "adjunction",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: categories and homological algebra",
+      "block": "rem:glossary-adjunction",
+      "kind": "remark",
+      "lean": null
     },
     {
       "slug": "aeon",
       "chapter": "information-theory",
       "chapterTitle": "Information-Theoretic Perspectives",
-      "section": "Horizons and Aeons",
+      "section": "Jet horizons, degree-zero initial states, observable bundle subcategories, and aeon adjacency",
       "block": "def:aeon",
       "kind": "definition",
       "lean": "qou:QOU.Aeon"
@@ -24,7 +51,7 @@
       "slug": "aeon-adjacency",
       "chapter": "information-theory",
       "chapterTitle": "Information-Theoretic Perspectives",
-      "section": "Horizons and Aeons",
+      "section": "Jet horizons, degree-zero initial states, observable bundle subcategories, and aeon adjacency",
       "block": "def:aeon-adjacency",
       "kind": "definition",
       "lean": "qou:QOU.aeonAdjacent"
@@ -33,7 +60,7 @@
       "slug": "aeon-boundary",
       "chapter": "information-theory",
       "chapterTitle": "Information-Theoretic Perspectives",
-      "section": "Horizons and Aeons",
+      "section": "Jet horizons, degree-zero initial states, observable bundle subcategories, and aeon adjacency",
       "block": "def:aeon-boundary",
       "kind": "definition",
       "lean": "qou:QOU.aeonBoundary"
@@ -49,21 +76,21 @@
     },
     {
       "slug": "aether-line-bundle",
-      "chapter": "fluid-dynamics",
-      "chapterTitle": "Fluid Dynamics of the Brane",
-      "section": "NS obstruction: statement and observability",
+      "chapter": "quantum-observable-universes",
+      "chapterTitle": "Quantum Observable Universes",
+      "section": "Braiding eigenvalues and the aether parameter",
       "block": "def:aether-line-bundle",
       "kind": "definition",
-      "lean": "qou:QOU.FluidDynamics.SubstrateLineBundle"
+      "lean": "qou:SubstrateLineBundle"
     },
     {
       "slug": "aether-parameter",
       "chapter": "quantum-observable-universes",
       "chapterTitle": "Quantum Observable Universes",
-      "section": "Aether parameter and deformation",
+      "section": "Braiding eigenvalues and the aether parameter",
       "block": "def:aether-parameter",
       "kind": "definition",
-      "lean": "qou:QOU.AetherParameter"
+      "lean": "qou:QOU.AetherParameterRing.aether_parameter_ring"
     },
     {
       "slug": "aether-parameter-planck",
@@ -72,25 +99,43 @@
       "section": "The algebraic layer and the Reeb derivation",
       "block": "def:aether-parameter-planck",
       "kind": "definition",
-      "lean": "qou:QOU.Core.AlgebraicSubstrate.AetherParameterPlanck"
+      "lean": "qou:QOU.AlgebraicSubstrate.AetherParameterPlanck"
     },
     {
       "slug": "algebraic-primality",
       "chapter": "nuclear-interactions",
       "chapterTitle": "Nuclear Interactions and Binding",
-      "section": "Semidefinite selection and dual stability",
+      "section": "Algebraic primality and Convention-D bar parity",
       "block": "def:algebraic-primality",
       "kind": "definition",
-      "lean": "qou:QOU.Confinement.AlgebraicPrimality.IsAlgebraicallyPrime"
+      "lean": "qou:QOU.Interactions.AlgebraicPrimality.IsAlgebraicallyPrime"
     },
     {
       "slug": "algebraic-quantum-volume",
-      "chapter": "mass-theory",
-      "chapterTitle": "Mass Analysis",
-      "section": "Transfer Matrix and Topological Mass",
+      "chapter": "mass-endomorphism",
+      "chapterTitle": "The Mass Endomorphism",
+      "section": "Topological Mass Decomposition and Quantum Dilogarithm",
       "block": "def:algebraic-quantum-volume",
       "kind": "definition",
-      "lean": "qou:QOU.BraidsAndKnots.BraidKnot.AlgebraicQuantumVolume"
+      "lean": "qou:AlgebraicQuantumVolume"
+    },
+    {
+      "slug": "alpha-particle",
+      "chapter": "knots-particles-confinement",
+      "chapterTitle": "Knots, Particles, and Confinement",
+      "section": "Electroweak Carriers, Light Baryonic Composites, and the Lepton Braid Ladder",
+      "block": "def:alpha-particle",
+      "kind": "definition",
+      "lean": "qou:QOU.StandardModel.Particles.alphaParticle"
+    },
+    {
+      "slug": "annular-particle-label",
+      "chapter": "mass-endomorphism",
+      "chapterTitle": "The Mass Endomorphism",
+      "section": "The Mass Endomorphism and the Categorical Mass Identity",
+      "block": "def:annular-particle-label",
+      "kind": "definition",
+      "lean": "qou:QOU.MassTheory.InvariantsBeyondMassTrace.AnnularParticleLabel"
     },
     {
       "slug": "antineutrino-knot",
@@ -99,7 +144,34 @@
       "section": "Fundamental fermions",
       "block": "def:antineutrino-knot",
       "kind": "definition",
-      "lean": "qou:QOU.MassTheory.Archimedean.Antineutrino"
+      "lean": "qou:QOU.Archimedean.Antineutrino"
+    },
+    {
+      "slug": "antiparticle",
+      "chapter": "knots-particles-confinement",
+      "chapterTitle": "Knots, Particles, and Confinement",
+      "section": "Prime-Knot Particle Dictionary and Schur–Weyl Correspondence",
+      "block": "def:antiparticle",
+      "kind": "definition",
+      "lean": "qou:QOU.StandardModel.Particles.antiparticleCP"
+    },
+    {
+      "slug": "antiparticle-mass-readout",
+      "chapter": "mass-endomorphism",
+      "chapterTitle": "The Mass Endomorphism",
+      "section": "The Mass Endomorphism and the Categorical Mass Identity",
+      "block": "def:antiparticle-mass-readout",
+      "kind": "definition",
+      "lean": "qou:QOU.MassTheory.InvariantsBeyondMassTrace.AntiparticleReadout"
+    },
+    {
+      "slug": "antiquark",
+      "chapter": "knots-particles-confinement",
+      "chapterTitle": "Knots, Particles, and Confinement",
+      "section": "Prime-Knot Particle Dictionary and Schur–Weyl Correspondence",
+      "block": "def:quark",
+      "kind": "definition",
+      "lean": "qou:QOU.StandardModel.Particles.Quark"
     },
     {
       "slug": "arc-space",
@@ -108,7 +180,7 @@
       "section": "Jet Prolongation and the Recursive Brane Tower",
       "block": "def:arc-space",
       "kind": "definition",
-      "lean": "qou:QOU.LiftingDescent.LiftingDescentRoot.ArcSpace"
+      "lean": "qou:QOU.LiftingDescent.ArcSpace"
     },
     {
       "slug": "archimedean-condition",
@@ -123,10 +195,19 @@
       "slug": "archimedean-realization-functor",
       "chapter": "mass-theory",
       "chapterTitle": "Mass Analysis",
-      "section": "Bi-filtration and the adelic base ring",
+      "section": "Knot-Indexed Bi-Filtration and the Adelic Base Ring",
       "block": "def:archimedean-realization-functor",
       "kind": "definition",
       "lean": "qou:QOU.BraidsKnots.ArchimedeanRealizationFunctor"
+    },
+    {
+      "slug": "atom",
+      "chapter": "knots-particles-confinement",
+      "chapterTitle": "Knots, Particles, and Confinement",
+      "section": "Atom and isotope knots",
+      "block": "def:atom-knot",
+      "kind": "definition",
+      "lean": "qou:QOU.BraidKnot.AtomKnot"
     },
     {
       "slug": "atom-knot",
@@ -135,7 +216,7 @@
       "section": "Atom and isotope knots",
       "block": "def:atom-knot",
       "kind": "definition",
-      "lean": "qou:QOU.BraidsAndKnots.BraidKnot.AtomKnot"
+      "lean": "qou:QOU.BraidKnot.AtomKnot"
     },
     {
       "slug": "atomic-braid",
@@ -144,22 +225,31 @@
       "section": "Skein Generation and Particle Correspondence",
       "block": "def:atomic-braid",
       "kind": "definition",
-      "lean": "qou:QOU.AtomicBraid.NeutralAtom"
+      "lean": "qou:NeutralAtom"
     },
     {
       "slug": "atomic-valence-open-sites",
       "chapter": "molecular-construction",
       "chapterTitle": "Molecular Construction from Nucleon Braids",
-      "section": "Electron shells and bonding capacity",
+      "section": "Electron shells, self-square $2n^2$ capacity, and $\\Phi_1$ shell filling",
       "block": "def:atomic-valence-open-sites",
       "kind": "definition",
       "lean": "qou:QOU.Molecular.atomicValence"
     },
     {
+      "slug": "balanced-writhe-knot-energy",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:intro-sm-completeness-synopsis",
+      "kind": "prose",
+      "lean": null
+    },
+    {
       "slug": "bar-involution",
       "chapter": "braids-and-knots",
       "chapterTitle": "Braids and Knots",
-      "section": "The Hecke quotient",
+      "section": "Markov trace axioms and the bar involution",
       "block": "def:bar-involution",
       "kind": "definition",
       "lean": "qou:QOU.BraidsAndKnots.BraidKnot.BarInvolution"
@@ -168,10 +258,10 @@
       "slug": "bare-photon",
       "chapter": "brings-surface",
       "chapterTitle": "Bring's Surface",
-      "section": "Descartes condition: torus-knot generators and genus completeness",
+      "section": "Torus-knot generators and the Hecke photon vertex",
       "block": "def:photon",
       "kind": "definition",
-      "lean": "qou:QOU.StandardModel.Photon.photon"
+      "lean": "qou:QOU.Photon.photon"
     },
     {
       "slug": "benzene-molecular-braid",
@@ -183,27 +273,54 @@
       "lean": "qou:QOU.Molecular.BenzeneBraid"
     },
     {
+      "slug": "bernoulli-number",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: combinatorics and number theory",
+      "block": "rem:glossary-bernoulli-number",
+      "kind": "remark",
+      "lean": null
+    },
+    {
       "slug": "beta-decay-skein",
       "chapter": "predicted-spectra",
       "chapterTitle": "Predicted Particle Spectra",
-      "section": "Nuclear stability and decay",
+      "section": "Beta-decay skein surgery and the lepton continuant tower",
       "block": "def:beta-decay-skein",
       "kind": "definition",
-      "lean": "qou:QOU.MassTheory.Archimedean.BetaDecaySkein"
+      "lean": "qou:QOU.Archimedean.BetaDecaySkein"
+    },
+    {
+      "slug": "bialgebra",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: polynomials, series and algebras",
+      "block": "rem:glossary-bialgebra",
+      "kind": "remark",
+      "lean": null
     },
     {
       "slug": "big-bang-state",
       "chapter": "information-theory",
       "chapterTitle": "Information-Theoretic Perspectives",
-      "section": "Horizons and Aeons",
+      "section": "Jet horizons, degree-zero initial states, observable bundle subcategories, and aeon adjacency",
       "block": "def:big-bang-state",
       "kind": "definition",
       "lean": "qou:QOU.BigBangState"
     },
     {
+      "slug": "binomial-coefficient",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: combinatorics and number theory",
+      "block": "rem:glossary-binomial-coefficient",
+      "kind": "remark",
+      "lean": null
+    },
+    {
       "slug": "birthday-grading",
       "chapter": "appendix-surreals",
-      "chapterTitle": "Surreal and Non-Archimedean Aether Lift and Continuum Boundary",
+      "chapterTitle": "Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations",
       "section": "Surreal construction as a grading",
       "block": "def:birthday-grading",
       "kind": "definition",
@@ -213,7 +330,7 @@
       "slug": "boltzmann-constant",
       "chapter": "information-theory",
       "chapterTitle": "Information-Theoretic Perspectives",
-      "section": "Statistical Mechanics",
+      "section": "Braid-partition ideal gas law, natural Boltzmann units, and atomic partition sums",
       "block": "def:boltzmann-constant",
       "kind": "definition",
       "lean": "qou:QOU.Information.thermalEnergy"
@@ -225,22 +342,40 @@
       "section": "Borromean Baryons and Reidemeister Invariance",
       "block": "def:borromean-baryon",
       "kind": "definition",
-      "lean": "qou:QOU.Braiding.BorromeanBaryon"
+      "lean": "qou:QOU.Archimedean.BorromeanBaryon"
+    },
+    {
+      "slug": "borromean-step",
+      "chapter": "knots-particles-confinement",
+      "chapterTitle": "Knots, Particles, and Confinement",
+      "section": "Prime-Knot Particle Dictionary and Schur–Weyl Correspondence",
+      "block": "tbl:knot-particle-dictionary-table1-data",
+      "kind": "table",
+      "lean": null
+    },
+    {
+      "slug": "boson",
+      "chapter": "quantum-observable-universes",
+      "chapterTitle": "Quantum Observable Universes",
+      "section": "Harmonic particle states and categorical points",
+      "block": "def:fermion-boson-decomposition",
+      "kind": "definition",
+      "lean": "qou:QOU.Fermion"
     },
     {
       "slug": "braid-group",
-      "chapter": "braids-and-knots",
-      "chapterTitle": "Braids and Knots",
-      "section": "Braid group and symmetric group",
+      "chapter": "quantum-observable-universes",
+      "chapterTitle": "Quantum Observable Universes",
+      "section": "Braiding, the Jones--Markov trace and the vertex operator",
       "block": "def:braid-group",
       "kind": "definition",
       "lean": "qou:QOU.BraidGroupData"
     },
     {
       "slug": "braid-twist-flip",
-      "chapter": "braids-and-knots",
-      "chapterTitle": "Braids and Knots",
-      "section": "Braid involutions and holonomy",
+      "chapter": "quantum-observable-universes",
+      "chapterTitle": "Quantum Observable Universes",
+      "section": "Braiding, the Jones--Markov trace and the vertex operator",
       "block": "def:braid-twist-flip",
       "kind": "definition",
       "lean": "qou:QOU.BraidsAndKnots.BraidTwistFlip"
@@ -270,7 +405,7 @@
       "section": "Descent",
       "block": "def:brane-boundary",
       "kind": "definition",
-      "lean": "qou:QOU.LiftingDescent.Descent.BraneBoundary"
+      "lean": "qou:QOU.Torsion.BraneBoundary"
     },
     {
       "slug": "breit-wheeler-pair-production",
@@ -288,13 +423,13 @@
       "section": "Bundle structures and smoothness",
       "block": "def:briggs-klein-chart",
       "kind": "definition",
-      "lean": "qou:QOU.BriggsKleinChart"
+      "lean": "qou:QOU.BringsSurface.BriggsKleinChart"
     },
     {
       "slug": "bring-cone-tetraplectic-structure",
       "chapter": "brings-surface",
       "chapterTitle": "Bring's Surface",
-      "section": "Spectral resolvents and gauge structures",
+      "section": "Quaternionic spectral resolvents and tetraplectic abelianisation",
       "block": "def:bring-cone-tetraplectic-structure",
       "kind": "definition",
       "lean": "qou:QOU.Tetraplectic.BringCone"
@@ -306,7 +441,7 @@
       "section": "The algebraic layer and the Reeb derivation",
       "block": "def:brings-coordinate-ring",
       "kind": "definition",
-      "lean": "qou:QOU.Core.AlgebraicSubstrate.BringsCoordinateRing"
+      "lean": "qou:QOU.AlgebraicSubstrate.BringsCoordinateRing"
     },
     {
       "slug": "brings-surface",
@@ -321,7 +456,7 @@
       "slug": "bundle-initial-conditions",
       "chapter": "measurement-observation",
       "chapterTitle": "Measurement and Observation",
-      "section": "Bundle Structure and Observation",
+      "section": "State-bundle initial conditions and projective observation",
       "block": "def:bundle-initial-conditions",
       "kind": "definition",
       "lean": "qou:QOU.BundleInitialConditions"
@@ -354,6 +489,15 @@
       "lean": "qou:QOU.CategoricalAction"
     },
     {
+      "slug": "categorical-bra-ket",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of monoidal, rigid, and enriched categorical notions",
+      "block": "def:categorical-bra-ket",
+      "kind": "definition",
+      "lean": "qou:QOU.Core.CategoricalBraKet.categorical_bra_ket_master"
+    },
+    {
       "slug": "categorical-connection",
       "chapter": "quantum-universes",
       "chapterTitle": "Quantum Universes",
@@ -363,13 +507,22 @@
       "lean": "qou:QOU.CategoricalConnection"
     },
     {
+      "slug": "categorical-dimension",
+      "chapter": "quantum-universes",
+      "chapterTitle": "Quantum Universes",
+      "section": "Closed diagrams, traces and observers",
+      "block": "def:categorical-trace",
+      "kind": "definition",
+      "lean": "qou:MathlibExt.qTrRight"
+    },
+    {
       "slug": "categorical-dirac-operator",
       "chapter": "quantum-observable-universes",
       "chapterTitle": "Quantum Observable Universes",
       "section": "Categorical Dirac operator",
       "block": "def:categorical-dirac-operator",
       "kind": "definition",
-      "lean": "qou:QOU.CategoricalDiracOperator"
+      "lean": "qou:QOU.CategoricalDiracOperatorWithContraction"
     },
     {
       "slug": "categorical-fourier",
@@ -414,7 +567,7 @@
       "section": "Structures on a Quantum Universe",
       "block": "def:categorical-jet",
       "kind": "definition",
-      "lean": "qou:QOU.Core.Instanton.CategoricalJet"
+      "lean": "qou:QOU.CategoricalJet"
     },
     {
       "slug": "categorical-lagrangian",
@@ -441,16 +594,16 @@
       "section": "Categorical neutron and meson",
       "block": "def:categorical-meson",
       "kind": "definition",
-      "lean": "qou:QOU.LiftingDescent.Torsion.CategoricalMeson"
+      "lean": "qou:QOU.Torsion.CategoricalMeson"
     },
     {
       "slug": "categorical-mordell-weil",
       "chapter": "appendix-surreals",
-      "chapterTitle": "Surreal and Non-Archimedean Aether Lift and Continuum Boundary",
-      "section": "Categorical Hom groups and localisation kernel",
+      "chapterTitle": "Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations",
+      "section": "Categorical Hom invariants and affine $[2]_q$-division dynamics in $\\mathbb{Z}[q^{\\pm 1}]$",
       "block": "def:categorical-mordell-weil",
       "kind": "definition",
-      "lean": "qou:QOU.Observations.AppendixSurreals.CategoricalMordellWeil"
+      "lean": "qou:QOU.CategoricalMordellWeil"
     },
     {
       "slug": "categorical-neutron",
@@ -465,7 +618,7 @@
       "slug": "categorical-point",
       "chapter": "quantum-observable-universes",
       "chapterTitle": "Quantum Observable Universes",
-      "section": "Particle types and observation",
+      "section": "Harmonic particle states and categorical points",
       "block": "def:categorical-point",
       "kind": "definition",
       "lean": "qou:QOU.CategoricalPoint"
@@ -492,7 +645,7 @@
       "slug": "categorical-q-ext-deriv",
       "chapter": "quantum-observable-universes",
       "chapterTitle": "Quantum Observable Universes",
-      "section": "Particle types and observation",
+      "section": "Harmonic particle states and categorical points",
       "block": "def:categorical-q-ext-deriv",
       "kind": "definition",
       "lean": "qou:QOU.CategoricalQExtDeriv"
@@ -501,7 +654,7 @@
       "slug": "categorical-q-lie-bracket",
       "chapter": "quantum-observable-universes",
       "chapterTitle": "Quantum Observable Universes",
-      "section": "Non-vanishing of $d_q^2$ and jet prolongation",
+      "section": "Quantum gauge group, $q$-steps, and the exceptional divisor",
       "block": "def:categorical-q-lie-bracket",
       "kind": "definition",
       "lean": "qou:QOU.CategoricalQLieBracket"
@@ -537,10 +690,19 @@
       "slug": "categorical-reeb-derivation",
       "chapter": "quantum-observable-universes",
       "chapterTitle": "Quantum Observable Universes",
-      "section": "The algebraic layer and the Reeb derivation",
+      "section": "Quantum gauge group, $q$-steps, and the exceptional divisor",
       "block": "def:categorical-reeb-derivation",
       "kind": "definition",
-      "lean": "qou:QOU.Core.AlgebraicSubstrate.CategoricalReebDerivation"
+      "lean": "qou:QOU.AlgebraicSubstrate.CategoricalReebDerivation"
+    },
+    {
+      "slug": "categorical-trace",
+      "chapter": "quantum-universes",
+      "chapterTitle": "Quantum Universes",
+      "section": "Closed diagrams, traces and observers",
+      "block": "def:categorical-trace",
+      "kind": "definition",
+      "lean": "qou:MathlibExt.qTrRight"
     },
     {
       "slug": "categorical-transfer-matrix",
@@ -561,6 +723,15 @@
       "lean": "qou:QOU.CategoricalTransport"
     },
     {
+      "slug": "category",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: categories and homological algebra",
+      "block": "rem:glossary-category",
+      "kind": "remark",
+      "lean": null
+    },
+    {
       "slug": "ccg-cosimplicial-identities",
       "chapter": "lifting-and-descent",
       "chapterTitle": "Lifting and Descent",
@@ -576,7 +747,7 @@
       "section": "Confinement level and the cemetery group",
       "block": "def:cemetery-group",
       "kind": "definition",
-      "lean": "qou:QOU.BraidsAndKnots.BraidKnot.CemeteryGroup"
+      "lean": "qou:QOU.BraidKnot.CemeteryGroup"
     },
     {
       "slug": "ch4-molecular-braid",
@@ -588,13 +759,22 @@
       "lean": "qou:QOU.Molecular.CH4Braid"
     },
     {
+      "slug": "chebyshev-polynomial",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: polynomials, series and algebras",
+      "block": "rem:glossary-chebyshev-polynomial",
+      "kind": "remark",
+      "lean": null
+    },
+    {
       "slug": "chebyshev-torus-coefficients",
       "chapter": "predicted-spectra",
       "chapterTitle": "Predicted Particle Spectra",
-      "section": "Atomic shells: construction foundations",
+      "section": "Chebyshev crossing coefficients and inter-shell torus operators",
       "block": "def:chebyshev-torus-coefficients",
       "kind": "definition",
-      "lean": "qou:QOU.MassTheory.Archimedean.chebyshevTorusCoefficients"
+      "lean": "qou:QOU.Archimedean.chebyshevTorusCoefficients"
     },
     {
       "slug": "chern-character",
@@ -603,25 +783,52 @@
       "section": "Uniqueness and the $\\mathrm{SU}(2)$ realisation",
       "block": "def:chern-character",
       "kind": "definition",
-      "lean": "qou:QOU.Core.GrothendieckChern.chernCharacter"
+      "lean": "qou:QOU.GrothendieckChern.chernCharacter"
+    },
+    {
+      "slug": "chiral-quantum-pressure",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:intro-sm-completeness-synopsis",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "chiral-torsion-coupling",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:intro-sm-completeness-synopsis",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "chiral-torsion-energy",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:intro-sm-completeness-synopsis",
+      "kind": "prose",
+      "lean": null
     },
     {
       "slug": "classical-limit-functor",
-      "chapter": "stochastic-mechanics",
-      "chapterTitle": "Stochastic Mechanics",
-      "section": "Classical limit: construction",
+      "chapter": "lifting-and-descent",
+      "chapterTitle": "Lifting and Descent",
+      "section": "Kummer filtration and motivic Galois enrichment",
       "block": "def:classical-limit-functor",
       "kind": "definition",
-      "lean": "qou:QOU.Core.AlgebraicSubstrate.ClassicalLimitFunctor"
+      "lean": "qou:QOU.AlgebraicSubstrate.ClassicalLimitFunctor"
     },
     {
       "slug": "classical-limit-obstruction",
-      "chapter": "stochastic-mechanics",
-      "chapterTitle": "Stochastic Mechanics",
-      "section": "Classical limit: construction",
+      "chapter": "lifting-and-descent",
+      "chapterTitle": "Lifting and Descent",
+      "section": "Kummer filtration and motivic Galois enrichment",
       "block": "def:classical-limit-obstruction",
       "kind": "definition",
-      "lean": "qou:QOU.Core.AlgebraicSubstrate.ClassicalLimitObstruction"
+      "lean": "qou:QOU.ClassicalLimitObstruction"
     },
     {
       "slug": "classical-riemann-zeta",
@@ -630,13 +837,22 @@
       "section": "Classical limit: implications",
       "block": "def:classical-riemann-zeta",
       "kind": "definition",
-      "lean": "qou:QOU.Core.AlgebraicSubstrate.ClassicalRiemannZeta"
+      "lean": "qou:QOU.AlgebraicSubstrate.ClassicalRiemannZeta"
+    },
+    {
+      "slug": "clifford-algebra",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: polynomials, series and algebras",
+      "block": "rem:glossary-clifford-algebra",
+      "kind": "remark",
+      "lean": null
     },
     {
       "slug": "cmb-boundary-datum",
       "chapter": "information-theory",
       "chapterTitle": "Information-Theoretic Perspectives",
-      "section": "Horizons and Aeons",
+      "section": "Jet horizons, degree-zero initial states, observable bundle subcategories, and aeon adjacency",
       "block": "def:cmb-boundary-datum",
       "kind": "definition",
       "lean": "qou:QOU.CMBBoundaryDatum"
@@ -645,7 +861,7 @@
       "slug": "cmb-functor",
       "chapter": "information-theory",
       "chapterTitle": "Information-Theoretic Perspectives",
-      "section": "Horizons and Aeons",
+      "section": "Horizon functors, graded observational completeness, and conformal cyclic boundaries",
       "block": "def:cmb-functor",
       "kind": "definition",
       "lean": "qou:QOU.InformationTheory.CMBFunctor"
@@ -669,10 +885,46 @@
       "lean": "qou:QOU.Molecular.CO2Braid"
     },
     {
+      "slug": "coalgebra",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: polynomials, series and algebras",
+      "block": "rem:glossary-coalgebra",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "cochain-complex",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: categories and homological algebra",
+      "block": "rem:glossary-cochain-complex",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "collision-gap",
+      "chapter": "knots-particles-confinement",
+      "chapterTitle": "Knots, Particles, and Confinement",
+      "section": "Confined Particles, Collision Gaps, and Dirichlet Separation",
+      "block": "def:collision-transition",
+      "kind": "definition",
+      "lean": "qou:ToricConicOpt.CollisionBarrier.Allowed"
+    },
+    {
+      "slug": "collision-transition",
+      "chapter": "knots-particles-confinement",
+      "chapterTitle": "Knots, Particles, and Confinement",
+      "section": "Confined Particles, Collision Gaps, and Dirichlet Separation",
+      "block": "def:collision-transition",
+      "kind": "definition",
+      "lean": "qou:ToricConicOpt.CollisionBarrier.Allowed"
+    },
+    {
       "slug": "color-sector-coords",
       "chapter": "brings-surface",
       "chapterTitle": "Bring's Surface",
-      "section": "Spectral resolvents and gauge structures",
+      "section": "Seiberg--Witten residue periods and the Descartes elliptic curve",
       "block": "def:color-sector-coords",
       "kind": "definition",
       "lean": "qou:QOU.ColorSectorCoords"
@@ -681,37 +933,73 @@
       "slug": "color-tube-coordinates",
       "chapter": "brings-surface",
       "chapterTitle": "Bring's Surface",
-      "section": "Color tube coordinates",
+      "section": "Color tube coordinates and elliptic fibration",
       "block": "def:color-tube-coordinates",
       "kind": "definition",
-      "lean": "qou:QOU.ColorTubeCoordinates"
+      "lean": "qou:QOU.BringsSurface.ColorTubeCoordinates"
     },
     {
       "slug": "color-tube-fibers",
       "chapter": "brings-surface",
       "chapterTitle": "Bring's Surface",
-      "section": "Color fibration and elliptic curves",
+      "section": "Color tube coordinates and elliptic fibration",
       "block": "def:color-tube-fibers",
       "kind": "definition",
       "lean": "qou:QOU.Confinement.ColorTubeFibers"
     },
     {
+      "slug": "colour-fundamental",
+      "chapter": "eightfold-way",
+      "chapterTitle": "The Eightfold Way and Flavor Structure",
+      "section": "Quantum Schur–Weyl Duality, the Borromean Decuplet, and the Baryon Octet",
+      "block": "def:flavoured-quantum-observable-universe",
+      "kind": "definition",
+      "lean": "qou:QOU.FlavouredQuantumObservableUniverse"
+    },
+    {
+      "slug": "colour-tensor-representation",
+      "chapter": "knots-particles-confinement",
+      "chapterTitle": "Knots, Particles, and Confinement",
+      "section": "Borromean Baryons and Reidemeister Invariance",
+      "block": "prop:colour-factor-nucleon-blind",
+      "kind": "proposition",
+      "lean": "qou:QOU.Confinement.colour_factor_nucleon_blind"
+    },
+    {
+      "slug": "colour-weak-kron-schur-coupling",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:intro-sm-completeness-synopsis",
+      "kind": "prose",
+      "lean": null
+    },
+    {
       "slug": "colour-weights",
       "chapter": "brings-surface",
       "chapterTitle": "Bring's Surface",
-      "section": "Descartes condition: torus-knot generators and genus completeness",
+      "section": "Torus-knot generators and the Hecke photon vertex",
       "block": "def:photon",
       "kind": "definition",
-      "lean": "qou:QOU.StandardModel.Photon.photon"
+      "lean": "qou:QOU.Photon.photon"
     },
     {
       "slug": "commutative-qou",
       "chapter": "quantum-observable-universes",
       "chapterTitle": "Quantum Observable Universes",
-      "section": "Aether parameter and deformation",
+      "section": "Quantum gauge group, $q$-steps, and the exceptional divisor",
       "block": "def:commutative-qou",
       "kind": "definition",
       "lean": "qou:QOU.CommutativeQOU"
+    },
+    {
+      "slug": "commutative-ring",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: rings, ideals and valuations",
+      "block": "rem:glossary-commutative-ring",
+      "kind": "remark",
+      "lean": null
     },
     {
       "slug": "compact-closed-category",
@@ -744,7 +1032,7 @@
       "slug": "confined-particle",
       "chapter": "knots-particles-confinement",
       "chapterTitle": "Knots, Particles, and Confinement",
-      "section": "Confined particles and shells",
+      "section": "Confined Particles, Collision Gaps, and Dirichlet Separation",
       "block": "def:confined-particle",
       "kind": "definition",
       "lean": "qou:QOU.BraidsAndKnots.ConfinedParticle"
@@ -753,7 +1041,7 @@
       "slug": "confinement-category",
       "chapter": "knots-particles-confinement",
       "chapterTitle": "Knots, Particles, and Confinement",
-      "section": "Confined particles and shells",
+      "section": "The Confinement Category, Shell-Dressed Atoms, and Photon-Pair $q$-Normals",
       "block": "def:confinement-category",
       "kind": "definition",
       "lean": "qou:QOU.BraidsAndKnots.ConfinementCategory"
@@ -768,6 +1056,15 @@
       "lean": "qou:QOU.BraidsAndKnots.ConfinementLevel"
     },
     {
+      "slug": "constituent-magnetic-moment",
+      "chapter": "eightfold-way",
+      "chapterTitle": "The Eightfold Way and Flavor Structure",
+      "section": "Constituent Magnetic Moments, Axial Coupling, and Annular Nonet Mixing",
+      "block": "def:constituent-magnetic-moment",
+      "kind": "definition",
+      "lean": "qou:QOU.StandardModel.NucleonMagneticMoment.muP"
+    },
+    {
       "slug": "contact-affine-chart",
       "chapter": "quantum-observable-universes",
       "chapterTitle": "Quantum Observable Universes",
@@ -775,6 +1072,33 @@
       "block": "def:contact-affine-chart",
       "kind": "definition",
       "lean": "qou:QOU.ContactAffineChart"
+    },
+    {
+      "slug": "contact-projection",
+      "chapter": "quantum-observable-universes",
+      "chapterTitle": "Quantum Observable Universes",
+      "section": "Differential structures: categorical Reeb",
+      "block": "def:categorical-reeb",
+      "kind": "definition",
+      "lean": "qou:QOU.CategoricalReeb"
+    },
+    {
+      "slug": "continued-fraction",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: combinatorics and number theory",
+      "block": "rem:glossary-continued-fraction",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "convex-set",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: topology, geometry, probability and knots",
+      "block": "rem:glossary-convex-set",
+      "kind": "remark",
+      "lean": null
     },
     {
       "slug": "coulomb-charge",
@@ -804,6 +1128,24 @@
       "lean": "qou:QOU.Organic.CovalentBond"
     },
     {
+      "slug": "covering-map",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: topology, geometry, probability and knots",
+      "block": "rem:glossary-covering-map",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "coxeter-step",
+      "chapter": "knots-particles-confinement",
+      "chapterTitle": "Knots, Particles, and Confinement",
+      "section": "Prime-Knot Particle Dictionary and Schur–Weyl Correspondence",
+      "block": "tbl:knot-particle-dictionary-table1-data",
+      "kind": "table",
+      "lean": null
+    },
+    {
       "slug": "crossing-energy",
       "chapter": "knots-particles-confinement",
       "chapterTitle": "Knots, Particles, and Confinement",
@@ -816,19 +1158,55 @@
       "slug": "cs-gram-determinant-ratio",
       "chapter": "predicted-spectra",
       "chapterTitle": "Predicted Particle Spectra",
-      "section": "EM completeness and gauge coupling",
+      "section": "Gauge-coupling uniqueness and Chern--Simons Gram projection",
       "block": "def:cs-gram-determinant-ratio",
       "kind": "definition",
-      "lean": "qou:QOU.MassTheory.Archimedean.csGramDetRatio"
+      "lean": "qou:QOU.Archimedean.csGramDetRatio"
     },
     {
       "slug": "curvature-rank",
-      "chapter": "mass-theory",
-      "chapterTitle": "Mass Analysis",
-      "section": "Bi-filtration and the adelic base ring",
+      "chapter": "braids-and-knots",
+      "chapterTitle": "Braids and Knots",
+      "section": "Arithmetic of the braid towers",
       "block": "def:curvature-rank",
       "kind": "definition",
       "lean": "qou:QOU.WedderburnMass.curvatureRank"
+    },
+    {
+      "slug": "cyclic-group",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: groups, monoids and actions",
+      "block": "rem:glossary-cyclic-group",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "cyclotomic-polynomial",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: polynomials, series and algebras",
+      "block": "rem:glossary-cyclotomic-polynomial",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "cyclotomic-principal-part",
+      "chapter": "mass-theory",
+      "chapterTitle": "Mass Analysis",
+      "section": "Schur–Weyl Mass Positivity and Cyclotomic Residue Sums",
+      "block": "def:cyclotomic-principal-part",
+      "kind": "definition",
+      "lean": "qou:QOU.CyclotomicPrincipalPart"
+    },
+    {
+      "slug": "decay-functional",
+      "chapter": "observations",
+      "chapterTitle": "Physical Observations",
+      "section": "Conditional hypotheses: port budgets, weak $\\beta$-functionals, and lepton relations",
+      "block": "def:decay-functional-weight-trace",
+      "kind": "definition",
+      "lean": "qou:QOU.Nuclear.BetaDecayConjectureAudit.weightTraceFunctional"
     },
     {
       "slug": "delta-q-decoration",
@@ -837,7 +1215,7 @@
       "section": "Spectral Sequence, Chirality, and Confinement Normal-Form Structure",
       "block": "def:delta-q-decoration",
       "kind": "definition",
-      "lean": "qou:QOU.BraidsAndKnots.BraidKnot.delta_q"
+      "lean": "qou:QOU.QResolvent.delta_q"
     },
     {
       "slug": "demand-profile",
@@ -847,6 +1225,15 @@
       "block": "def:demand-profile",
       "kind": "definition",
       "lean": "qou:QOU.ParticleInteractions.demandProfile"
+    },
+    {
+      "slug": "depth-one-transseries",
+      "chapter": "appendix-surreals",
+      "chapterTitle": "Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations",
+      "section": "Archimedean specialisation: Écalle--Borel resummation and standard-part functor at $q_0$",
+      "block": "def:depth-one-transseries",
+      "kind": "definition",
+      "lean": "qou:QOU.Observations.TransseriesDepthOne.Trans"
     },
     {
       "slug": "derived-atom",
@@ -885,6 +1272,24 @@
       "lean": "qou:QOU.DescentInvolution"
     },
     {
+      "slug": "determinant",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: linear algebra and representations",
+      "block": "rem:glossary-determinant",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "deuteron",
+      "chapter": "knots-particles-confinement",
+      "chapterTitle": "Knots, Particles, and Confinement",
+      "section": "Electroweak Carriers, Light Baryonic Composites, and the Lepton Braid Ladder",
+      "block": "def:deuteron",
+      "kind": "definition",
+      "lean": "qou:QOU.StandardModel.Particles.deuteron"
+    },
+    {
       "slug": "dg-category",
       "chapter": "notation",
       "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
@@ -904,9 +1309,9 @@
     },
     {
       "slug": "discretely-self-similar",
-      "chapter": "fluid-dynamics",
-      "chapterTitle": "Fluid Dynamics of the Brane",
-      "section": "Approaches and open problems",
+      "chapter": "brings-surface",
+      "chapterTitle": "Bring's Surface",
+      "section": "The unit particle as a cohomological defect",
       "block": "def:leray-profile",
       "kind": "definition",
       "lean": "qou:QOU.FluidDynamics.LerayProfile.DSSLerayProfile"
@@ -936,13 +1341,13 @@
       "section": "Nucleon derivation from pair production",
       "block": "def:down-quark",
       "kind": "definition",
-      "lean": "qou:QOU.MassTheory.Archimedean.DownQuark"
+      "lean": "qou:QOU.Archimedean.DownQuark"
     },
     {
       "slug": "dressed-particle",
       "chapter": "knots-particles-confinement",
       "chapterTitle": "Knots, Particles, and Confinement",
-      "section": "Confined particles and shells",
+      "section": "The Confinement Category, Shell-Dressed Atoms, and Photon-Pair $q$-Normals",
       "block": "def:dressed-particle",
       "kind": "definition",
       "lean": "qou:QOU.BraidsAndKnots.DressedParticle"
@@ -950,11 +1355,38 @@
     {
       "slug": "ecalle-borel-resummation",
       "chapter": "appendix-surreals",
-      "chapterTitle": "Surreal and Non-Archimedean Aether Lift and Continuum Boundary",
+      "chapterTitle": "Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations",
       "section": "Archimedean specialisation: Écalle--Borel resummation and standard-part functor at $q_0$",
       "block": "def:ecalle-borel-resummation",
       "kind": "definition",
-      "lean": "qou:QOU.Observations.AppendixSurreals.EcalleBorelResummation.borelCoeff"
+      "lean": "qou:Borel.borelCoeff"
+    },
+    {
+      "slug": "effective-resistance",
+      "chapter": "quantum-networks-and-entanglement",
+      "chapterTitle": "Quantum Networks and Entanglement",
+      "section": "Electrical networks and Kron reduction",
+      "block": "def:electrical-network",
+      "kind": "definition",
+      "lean": "qou:MathlibExt.Electrical.Network.effRes"
+    },
+    {
+      "slug": "eigenvalue",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: linear algebra and representations",
+      "block": "rem:glossary-eigenvalue",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "electrical-network",
+      "chapter": "quantum-networks-and-entanglement",
+      "chapterTitle": "Quantum Networks and Entanglement",
+      "section": "Electrical networks and Kron reduction",
+      "block": "def:electrical-network",
+      "kind": "definition",
+      "lean": "qou:MathlibExt.Electrical.Network.effRes"
     },
     {
       "slug": "electron-knot",
@@ -963,61 +1395,214 @@
       "section": "Fundamental fermions",
       "block": "def:electron-knot",
       "kind": "definition",
-      "lean": "qou:QOU.MassTheory.Archimedean.Electron"
+      "lean": "qou:QOU.Archimedean.Electron"
     },
     {
       "slug": "electron-shell-braid-capacity",
       "chapter": "molecular-construction",
       "chapterTitle": "Molecular Construction from Nucleon Braids",
-      "section": "Electron shells and bonding capacity",
+      "section": "Electron shells, self-square $2n^2$ capacity, and $\\Phi_1$ shell filling",
       "block": "def:electron-shell-braid-capacity",
       "kind": "definition",
       "lean": "qou:QOU.Molecular.ElectronShell"
     },
     {
-      "slug": "embeddable-knot-operator",
-      "chapter": "molecular-construction",
-      "chapterTitle": "Molecular Construction from Nucleon Braids",
-      "section": "Carbon monoxide: heteronuclear bonding",
-      "block": "def:embeddable-knot-operator",
+      "slug": "elliptic-curve",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: combinatorics and number theory",
+      "block": "rem:glossary-elliptic-curve",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "equivariant-polarised-hodge-datum",
+      "chapter": "mass-theory",
+      "chapterTitle": "Mass Analysis",
+      "section": "Aether Cohomology and Three-Parameter Hodge Moduli",
+      "block": "def:equivariant-polarised-hodge-datum",
       "kind": "definition",
-      "lean": "qou:QOU.Molecular.embeddableBinding"
+      "lean": "qou:HodgeTheory.EquivariantPolarisedPlane.PolarisedHodgeDatum"
+    },
+    {
+      "slug": "estimate-status-by-construction",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of geometric, information-theoretic, and homological notions",
+      "block": "rem:glossary-estimate-status",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "estimate-status-calibration",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of geometric, information-theoretic, and homological notions",
+      "block": "rem:glossary-estimate-status",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "estimate-status-conditional",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of geometric, information-theoretic, and homological notions",
+      "block": "rem:glossary-estimate-status",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "estimate-status-derived",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of geometric, information-theoretic, and homological notions",
+      "block": "rem:glossary-estimate-status",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "estimate-status-discrepant",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of geometric, information-theoretic, and homological notions",
+      "block": "rem:glossary-estimate-status",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "estimate-status-not-compared",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of geometric, information-theoretic, and homological notions",
+      "block": "rem:glossary-estimate-status",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "estimate-status-open",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of geometric, information-theoretic, and homological notions",
+      "block": "rem:glossary-estimate-status",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "estimate-status-selected",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of geometric, information-theoretic, and homological notions",
+      "block": "rem:glossary-estimate-status",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "estimate-status-unclassified",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of geometric, information-theoretic, and homological notions",
+      "block": "rem:glossary-estimate-status",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "estimate-status-within-1-sigma",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of geometric, information-theoretic, and homological notions",
+      "block": "rem:glossary-estimate-status",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "estimate-status-within-3-sigma",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of geometric, information-theoretic, and homological notions",
+      "block": "rem:glossary-estimate-status",
+      "kind": "remark",
+      "lean": null
     },
     {
       "slug": "exact-pairing",
       "chapter": "quantum-universes",
       "chapterTitle": "Quantum Universes",
-      "section": "Preliminary: rigid monoidal categories",
+      "section": "Introduction and rigid monoidal categories",
       "block": "def:snake-identity",
       "kind": "definition",
       "lean": "qou:QOU.snake_identity_left"
     },
     {
+      "slug": "exact-sequence",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: categories and homological algebra",
+      "block": "rem:glossary-exact-sequence",
+      "kind": "remark",
+      "lean": null
+    },
+    {
       "slug": "exceptional-divisor",
       "chapter": "quantum-observable-universes",
       "chapterTitle": "Quantum Observable Universes",
-      "section": "Aether parameter and deformation",
+      "section": "Quantum gauge group, $q$-steps, and the exceptional divisor",
       "block": "def:exceptional-divisor",
       "kind": "definition",
       "lean": "qou:QOU.ExceptionalDivisor"
     },
     {
+      "slug": "exterior-algebra",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: polynomials, series and algebras",
+      "block": "rem:glossary-exterior-algebra",
+      "kind": "remark",
+      "lean": null
+    },
+    {
       "slug": "f-bor-borromean-observable",
       "chapter": "braids-and-knots",
       "chapterTitle": "Braids and Knots",
-      "section": "Markov trace and normal form",
+      "section": "Inductive Markov trace and Borromean character fibres",
       "block": "def:f-bor-borromean-observable",
       "kind": "definition",
       "lean": "qou:QOU.BraidsAndKnots.F_Bor"
     },
     {
-      "slug": "fermion-boson-decomposition",
+      "slug": "fermion",
       "chapter": "quantum-observable-universes",
       "chapterTitle": "Quantum Observable Universes",
-      "section": "Particle types and observation",
+      "section": "Harmonic particle states and categorical points",
       "block": "def:fermion-boson-decomposition",
       "kind": "definition",
       "lean": "qou:QOU.Fermion"
+    },
+    {
+      "slug": "fermion-boson-decomposition",
+      "chapter": "quantum-observable-universes",
+      "chapterTitle": "Quantum Observable Universes",
+      "section": "Harmonic particle states and categorical points",
+      "block": "def:fermion-boson-decomposition",
+      "kind": "definition",
+      "lean": "qou:QOU.Fermion"
+    },
+    {
+      "slug": "fiber-bundle",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: topology, geometry, probability and knots",
+      "block": "rem:glossary-fiber-bundle",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "filtered-dynamical-slice",
+      "chapter": "quantum-observable-universes",
+      "chapterTitle": "Quantum Observable Universes",
+      "section": "Observation curvature and the observer coend colimit",
+      "block": "def:filtered-dynamical-slice",
+      "kind": "definition",
+      "lean": "qou:QOU.Core.ObserverCoendColimit.FilteredDynamicalSlice"
     },
     {
       "slug": "flavor-dressing-functor",
@@ -1029,19 +1614,10 @@
       "lean": "qou:QOU.EightfoldWay.FlavorDressingFunctor"
     },
     {
-      "slug": "flavour-fundamental",
-      "chapter": "eightfold-way",
-      "chapterTitle": "The Eightfold Way and Flavor Structure",
-      "section": "Baryon multiplets and the Borromean decuplet",
-      "block": "def:flavoured-quantum-observable-universe",
-      "kind": "definition",
-      "lean": "qou:QOU.FlavouredQuantumObservableUniverse"
-    },
-    {
       "slug": "flavoured-quantum-observable-universe",
       "chapter": "eightfold-way",
       "chapterTitle": "The Eightfold Way and Flavor Structure",
-      "section": "Baryon multiplets and the Borromean decuplet",
+      "section": "Quantum Schur–Weyl Duality, the Borromean Decuplet, and the Baryon Octet",
       "block": "def:flavoured-quantum-observable-universe",
       "kind": "definition",
       "lean": "qou:QOU.FlavouredQuantumObservableUniverse"
@@ -1057,21 +1633,21 @@
     },
     {
       "slug": "frobenius-dual-h3",
-      "chapter": "mass-theory",
-      "chapterTitle": "Mass Analysis",
-      "section": "Markov corrections, the Temperley–Lieb radical, and the Gram matrix",
+      "chapter": "mass-endomorphism",
+      "chapterTitle": "The Mass Endomorphism",
+      "section": "Categorical mass foundations: Markov trace and endomorphism",
       "block": "def:frobenius-dual-h3",
       "kind": "definition",
-      "lean": "qou:QOU.MassTheory.Archimedean.frobeniusDual"
+      "lean": "qou:QOU.Archimedean.frobeniusDual"
     },
     {
       "slug": "frobenius-hopf-aether",
-      "chapter": "quantum-observable-universes",
-      "chapterTitle": "Quantum Observable Universes",
-      "section": "The algebraic layer and the Reeb derivation",
+      "chapter": "quantum-universes",
+      "chapterTitle": "Quantum Universes",
+      "section": "The Quantum Universe",
       "block": "def:frobenius-hopf-aether",
       "kind": "definition",
-      "lean": "qou:QOU.Core.AlgebraicSubstrate.FrobeniusHopfAether"
+      "lean": "qou:QOU.AlgebraicSubstrate.FrobeniusHopfAether"
     },
     {
       "slug": "frobenius-pairing",
@@ -1084,12 +1660,30 @@
     },
     {
       "slug": "frobenius-self-pairing-chirality",
-      "chapter": "mass-theory",
-      "chapterTitle": "Mass Analysis",
-      "section": "Spectral Sequence, Chirality, and Confinement Normal-Form Structure",
+      "chapter": "mass-endomorphism",
+      "chapterTitle": "The Mass Endomorphism",
+      "section": "Hecke-Baer-star foundation and chirality pairing",
       "block": "def:frobenius-self-pairing-chirality",
       "kind": "definition",
-      "lean": "qou:QOU.BraidsAndKnots.BraidKnot.chiralityFactor"
+      "lean": "qou:QOU.BraidKnot.ChiralityWritheRibbon.chiralityFactor"
+    },
+    {
+      "slug": "functor",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: categories and homological algebra",
+      "block": "rem:glossary-functor",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "fundamental-group",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: topology, geometry, probability and knots",
+      "block": "rem:glossary-fundamental-group",
+      "kind": "remark",
+      "lean": null
     },
     {
       "slug": "fundamental-object",
@@ -1104,28 +1698,136 @@
       "slug": "fusion-process",
       "chapter": "knots-particles-confinement",
       "chapterTitle": "Knots, Particles, and Confinement",
-      "section": "Skein Generation and Particle Correspondence",
+      "section": "Electroweak Carriers, Light Baryonic Composites, and the Lepton Braid Ladder",
       "block": "def:fusion-process",
       "kind": "definition",
       "lean": "qou:QOU.Confinement.Interactions.FusionProcessBlock.Process.isRearrangement"
     },
     {
       "slug": "gauge-action-groupoid",
-      "chapter": "appendix-standard-model",
-      "chapterTitle": "Standard Model Parameter and Categorical Gauge Ledger",
-      "section": "Scope and categorical gauge symmetry",
+      "chapter": "quantum-observable-universes",
+      "chapterTitle": "Quantum Observable Universes",
+      "section": "Categorical action",
       "block": "def:gauge-action-groupoid",
       "kind": "definition",
       "lean": "qou:QOU.StandardModel.GaugeActionGroupoid"
     },
     {
+      "slug": "gluon",
+      "chapter": "knots-particles-confinement",
+      "chapterTitle": "Knots, Particles, and Confinement",
+      "section": "Prime-Knot Particle Dictionary and Schur–Weyl Correspondence",
+      "block": "def:gluon",
+      "kind": "definition",
+      "lean": "qou:QOU.StandardModel.Particles.IsGluon"
+    },
+    {
+      "slug": "gluon-octet",
+      "chapter": "knots-particles-confinement",
+      "chapterTitle": "Knots, Particles, and Confinement",
+      "section": "Prime-Knot Particle Dictionary and Schur–Weyl Correspondence",
+      "block": "tbl:knot-particle-dictionary-table1-data",
+      "kind": "table",
+      "lean": null
+    },
+    {
+      "slug": "gqou-index-d",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:intro-sm-completeness-synopsis",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "gqou-index-h",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:intro-sm-completeness-synopsis",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "gqou-index-j",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:intro-sm-completeness-synopsis",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "gqou-index-k",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:intro-sm-completeness-synopsis",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "gqou-index-psi",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:intro-sm-completeness-synopsis",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "gqou-index-y",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:intro-sm-completeness-synopsis",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "gqou-index-ym",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:intro-sm-completeness-synopsis",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "gqou-index-z",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:intro-sm-completeness-synopsis",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "gqou-operator-multi-index",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:intro-sm-completeness-synopsis",
+      "kind": "prose",
+      "lean": null
+    },
+    {
       "slug": "gravitational-constant",
       "chapter": "information-theory",
       "chapterTitle": "Information-Theoretic Perspectives",
-      "section": "Speed of Light and Mass--Energy Equivalence",
+      "section": "Information-geometric gravitational coupling and Reeb Julia Hausdorff dimension",
       "block": "def:gravitational-constant",
       "kind": "definition",
       "lean": "qou:QOU.Information.gravitationalConstant"
+    },
+    {
+      "slug": "graviton",
+      "chapter": "knots-particles-confinement",
+      "chapterTitle": "Knots, Particles, and Confinement",
+      "section": "Electroweak Carriers, Light Baryonic Composites, and the Lepton Braid Ladder",
+      "block": "def:graviton",
+      "kind": "definition",
+      "lean": "qou:QOU.StandardModel.Particles.IsGraviton"
     },
     {
       "slug": "grothendieck-group",
@@ -1134,13 +1836,49 @@
       "section": "Uniqueness and the $\\mathrm{SU}(2)$ realisation",
       "block": "def:grothendieck-group-of-a-qou",
       "kind": "definition",
-      "lean": "qou:QOU.Core.GrothendieckChern.K0"
+      "lean": "qou:QOU.GrothendieckChern.K0"
+    },
+    {
+      "slug": "group",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: groups, monoids and actions",
+      "block": "rem:glossary-group",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "group-action",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: groups, monoids and actions",
+      "block": "rem:glossary-group-action",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "group-homomorphism",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: groups, monoids and actions",
+      "block": "rem:glossary-group-homomorphism",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "groupoid",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: groups, monoids and actions",
+      "block": "rem:glossary-groupoid",
+      "kind": "remark",
+      "lean": null
     },
     {
       "slug": "gs-quotient-ideals-i8-i9",
       "chapter": "predicted-spectra",
       "chapterTitle": "Predicted Particle Spectra",
-      "section": "Atomic shells: construction foundations",
+      "section": "Quotient ideals $I_8, I_9$ and palindromic valley histograms",
       "block": "def:gs-quotient-ideals-I8-I9",
       "kind": "definition",
       "lean": "qou:QOU.OptimalNF.GSQuotientIdealsI8I9"
@@ -1158,16 +1896,16 @@
       "slug": "h2o-molecular-braid",
       "chapter": "molecular-construction",
       "chapterTitle": "Molecular Construction from Nucleon Braids",
-      "section": "Water: $C_{2v}$ from the assembly projector",
+      "section": "Water: $C_{2v}$ bent geometry and tetrahedral hydrogen-bond directions",
       "block": "def:h2o-molecular-braid",
       "kind": "definition",
       "lean": "qou:QOU.Molecular.waterParts"
     },
     {
       "slug": "habiro-ring",
-      "chapter": "mass-theory",
-      "chapterTitle": "Mass Analysis",
-      "section": "Hoefsmit Convergence and the $z$-Habiro Completion",
+      "chapter": "mass-endomorphism",
+      "chapterTitle": "The Mass Endomorphism",
+      "section": "Topological Mass Decomposition and Quantum Dilogarithm",
       "block": "def:habiro-ring",
       "kind": "definition",
       "lean": "qou:QOU.HabiroRing.HabiroElement"
@@ -1191,10 +1929,37 @@
       "lean": "qou:QOU.HadronFibreEmbedding"
     },
     {
+      "slug": "hadron-half-life",
+      "chapter": "predicted-spectra",
+      "chapterTitle": "Predicted Particle Spectra",
+      "section": "Hadron half-life, KMS passivity, and linking-density self-deformation",
+      "block": "def:hadron-half-life",
+      "kind": "definition",
+      "lean": "qou:QOU.Archimedean.hadron_half_life"
+    },
+    {
+      "slug": "hadron-q-self-correction",
+      "chapter": "predicted-spectra",
+      "chapterTitle": "Predicted Particle Spectra",
+      "section": "Hadron half-life, KMS passivity, and linking-density self-deformation",
+      "block": "def:hadron-q-self-correction",
+      "kind": "definition",
+      "lean": "qou:QOU.Archimedean.hadron_q_self_correction"
+    },
+    {
+      "slug": "hecke-algebra",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: polynomials, series and algebras",
+      "block": "rem:glossary-hecke-algebra",
+      "kind": "remark",
+      "lean": "qou:QOU.GoldmanIwahori.Hecke"
+    },
+    {
       "slug": "hecke-curvature-2-cocycle",
-      "chapter": "mass-theory",
-      "chapterTitle": "Mass Analysis",
-      "section": "Bi-filtration and the adelic base ring",
+      "chapter": "braids-and-knots",
+      "chapterTitle": "Braids and Knots",
+      "section": "Arithmetic of the braid towers",
       "block": "def:hecke-curvature-2-cocycle",
       "kind": "definition",
       "lean": "qou:QOU.WedderburnMass.heckeResidue"
@@ -1206,16 +1971,34 @@
       "section": "Transfer Matrix and Topological Mass",
       "block": "def:hecke-mass-element",
       "kind": "definition",
-      "lean": "qou:HeckeTemperleyLieb.HeckeMassElement.HeckeMassElement"
+      "lean": "qou:QOU.Braiding.HeckeMassElement"
     },
     {
       "slug": "hecke-normal-form",
       "chapter": "braids-and-knots",
       "chapterTitle": "Braids and Knots",
-      "section": "Markov trace and normal form",
+      "section": "Hecke normal form, braid closure, and Temperley--Lieb anisotropy",
       "block": "def:hecke-normal-form",
       "kind": "definition",
       "lean": "qou:QOU.Braiding.HeckeNormalForm"
+    },
+    {
+      "slug": "helion",
+      "chapter": "knots-particles-confinement",
+      "chapterTitle": "Knots, Particles, and Confinement",
+      "section": "Electroweak Carriers, Light Baryonic Composites, and the Lepton Braid Ladder",
+      "block": "def:helion",
+      "kind": "definition",
+      "lean": "qou:QOU.StandardModel.Particles.helion"
+    },
+    {
+      "slug": "higgs-boson",
+      "chapter": "knots-particles-confinement",
+      "chapterTitle": "Knots, Particles, and Confinement",
+      "section": "Electroweak Carriers, Light Baryonic Composites, and the Lepton Braid Ladder",
+      "block": "def:higgs-boson",
+      "kind": "definition",
+      "lean": "qou:QOU.StandardModel.Particles.higgsBosonWord"
     },
     {
       "slug": "higher-forms",
@@ -1225,6 +2008,15 @@
       "block": "def:higher-forms",
       "kind": "definition",
       "lean": "qou:QOU.HigherForms"
+    },
+    {
+      "slug": "hilbert-space",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: linear algebra and representations",
+      "block": "rem:glossary-hilbert-space",
+      "kind": "remark",
+      "lean": null
     },
     {
       "slug": "hochschild-homology",
@@ -1245,19 +2037,37 @@
       "lean": null
     },
     {
+      "slug": "homotopy",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: topology, geometry, probability and knots",
+      "block": "rem:glossary-homotopy",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "hopf-algebra",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: polynomials, series and algebras",
+      "block": "rem:glossary-hopf-algebra",
+      "kind": "remark",
+      "lean": null
+    },
+    {
       "slug": "hopf-diquark",
       "chapter": "observations",
       "chapterTitle": "Physical Observations",
-      "section": "Strangelet Stability and Deconfinement",
+      "section": "Strangelet crossing energy and Hopf-diquark deconfinement",
       "block": "def:hopf-diquark",
       "kind": "definition",
-      "lean": "qou:QOU.MassTheory.Archimedean.HopfDiquark"
+      "lean": "qou:QOU.Archimedean.HopfDiquark"
     },
     {
       "slug": "horizon-functor",
       "chapter": "information-theory",
       "chapterTitle": "Information-Theoretic Perspectives",
-      "section": "Horizons and Aeons",
+      "section": "Horizon functors, graded observational completeness, and conformal cyclic boundaries",
       "block": "def:horizon-functor",
       "kind": "definition",
       "lean": "qou:QOU.InformationTheory.HorizonFunctor"
@@ -1266,34 +2076,52 @@
       "slug": "hq-bi-filtration",
       "chapter": "mass-theory",
       "chapterTitle": "Mass Analysis",
-      "section": "Bi-filtration and the adelic base ring",
+      "section": "Knot-Indexed Bi-Filtration and the Adelic Base Ring",
       "block": "def:hq-bi-filtration",
       "kind": "definition",
       "lean": "qou:QOU.BringsSurface.HqBiFiltration.BiFiltration"
     },
     {
+      "slug": "hyperbolic-coordinate",
+      "chapter": "quantum-observable-universes",
+      "chapterTitle": "Quantum Observable Universes",
+      "section": "Braiding eigenvalues and the aether parameter",
+      "block": "def:hyperbolic-coordinate-o",
+      "kind": "definition",
+      "lean": "qou:QOU.QuantumObservableUniverses.hyperbolicCoordinate"
+    },
+    {
       "slug": "hyperelliptic-quintic",
       "chapter": "brings-surface",
       "chapterTitle": "Bring's Surface",
-      "section": "Bring's surface algebraic substructure",
+      "section": "Bring's surface from symmetry constraints and algebraic substructure",
       "block": "def:hyperelliptic-quintic",
       "kind": "definition",
       "lean": "qou:QOU.BringsSurface.zeta5_residue_monodromy.HyperellipticQuintic"
     },
     {
+      "slug": "ideal",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: rings, ideals and valuations",
+      "block": "rem:glossary-ideal",
+      "kind": "remark",
+      "lean": null
+    },
+    {
       "slug": "information-bandwidth",
       "chapter": "information-theory",
       "chapterTitle": "Information-Theoretic Perspectives",
-      "section": "Speed of Light and Mass--Energy Equivalence",
+      "section": "Lieb--Robinson causal velocity, Legendre mass--energy equivalence, and photon threading",
       "block": "def:information-bandwidth",
       "kind": "definition",
       "lean": "qou:QOU.Information.informationBandwidth"
     },
     {
       "slug": "information-speed-of-light",
-      "chapter": "information-theory",
-      "chapterTitle": "Information-Theoretic Perspectives",
-      "section": "Speed of Light and Mass--Energy Equivalence",
+      "chapter": "lifting-and-descent",
+      "chapterTitle": "Lifting and Descent",
+      "section": "The causal cone and the energy--momentum relation",
       "block": "def:information-speed-of-light",
       "kind": "definition",
       "lean": "qou:QOU.Information.speedOfLight"
@@ -1308,22 +2136,40 @@
       "lean": "qou:QOU.informationTheoreticTime"
     },
     {
+      "slug": "inner-product-space",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: linear algebra and representations",
+      "block": "rem:glossary-inner-product-space",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "integral-domain",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: rings, ideals and valuations",
+      "block": "rem:glossary-integral-domain",
+      "kind": "remark",
+      "lean": null
+    },
+    {
       "slug": "inter-shell-operator",
       "chapter": "predicted-spectra",
       "chapterTitle": "Predicted Particle Spectra",
-      "section": "Atomic shells: construction foundations",
+      "section": "Chebyshev crossing coefficients and inter-shell torus operators",
       "block": "def:inter-shell-operator",
       "kind": "definition",
-      "lean": "qou:QOU.MassTheory.Archimedean.InterShellOperator"
+      "lean": "qou:QOU.Archimedean.InterShellOperator"
     },
     {
       "slug": "interaction-sector-taxonomy",
       "chapter": "knots-particles-confinement",
       "chapterTitle": "Knots, Particles, and Confinement",
-      "section": "Skein Generation and Particle Correspondence",
+      "section": "Electroweak Carriers, Light Baryonic Composites, and the Lepton Braid Ladder",
       "block": "def:interaction-sector-taxonomy",
       "kind": "definition",
-      "lean": "qou:QOU.Confinement.Interactions.SectorTaxonomy.Sector"
+      "lean": "qou:QOU.QBeta.PairReadoutTensorReduction.Sector"
     },
     {
       "slug": "involutive-structure",
@@ -1350,16 +2196,34 @@
       "section": "Iterated confinement layers and toric chemical stoichiometry",
       "block": "def:iterated-confinement-layer",
       "kind": "definition",
-      "lean": "qou:ToricConicOpt.ConfinementLayerTower.ConfinementLayer"
+      "lean": "qou:QOU.MathlibInfra.ConfinementLayerTower.ConfinementLayer"
     },
     {
       "slug": "jet-horizon",
       "chapter": "information-theory",
       "chapterTitle": "Information-Theoretic Perspectives",
-      "section": "Horizons and Aeons",
+      "section": "Jet horizons, degree-zero initial states, observable bundle subcategories, and aeon adjacency",
       "block": "def:jet-horizon",
       "kind": "definition",
       "lean": "qou:QOU.InformationTheory.JetHorizon"
+    },
+    {
+      "slug": "kaon",
+      "chapter": "knots-particles-confinement",
+      "chapterTitle": "Knots, Particles, and Confinement",
+      "section": "Prime-Knot Particle Dictionary and Schur–Weyl Correspondence",
+      "block": "def:kaon",
+      "kind": "definition",
+      "lean": "qou:QOU.StandardModel.Particles.kaonPlus"
+    },
+    {
+      "slug": "knot",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: topology, geometry, probability and knots",
+      "block": "rem:glossary-knot",
+      "kind": "remark",
+      "lean": null
     },
     {
       "slug": "knot-operator-energy",
@@ -1368,7 +2232,7 @@
       "section": "Knot-operator energy",
       "block": "def:knot-operator-energy",
       "kind": "definition",
-      "lean": "qou:QOU.BraidsAndKnots.BraidKnot.KnotOperatorEnergy"
+      "lean": "qou:QOU.BraidKnot.KnotOperatorEnergy"
     },
     {
       "slug": "kz-connection-sl2",
@@ -1380,6 +2244,24 @@
       "lean": "qou:QOU.Mass.KZConnectionSl2.kzResidue"
     },
     {
+      "slug": "labelled-mass-trace",
+      "chapter": "mass-endomorphism",
+      "chapterTitle": "The Mass Endomorphism",
+      "section": "The Mass Endomorphism and the Categorical Mass Identity",
+      "block": "def:labelled-mass-trace",
+      "kind": "definition",
+      "lean": "qou:QOU.MassTheory.LabelledMassTrace.labelledMass"
+    },
+    {
+      "slug": "laurent-polynomial",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: polynomials, series and algebras",
+      "block": "rem:glossary-laurent-polynomial",
+      "kind": "remark",
+      "lean": null
+    },
+    {
       "slug": "left-dual",
       "chapter": "notation",
       "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
@@ -1389,13 +2271,22 @@
       "lean": null
     },
     {
+      "slug": "lepton",
+      "chapter": "knots-particles-confinement",
+      "chapterTitle": "Knots, Particles, and Confinement",
+      "section": "Prime-Knot Particle Dictionary and Schur–Weyl Correspondence",
+      "block": "def:lepton",
+      "kind": "definition",
+      "lean": "qou:QOU.StandardModel.Particles.Lepton"
+    },
+    {
       "slug": "lepton-number-categorical",
       "chapter": "predicted-spectra",
       "chapterTitle": "Predicted Particle Spectra",
-      "section": "Nuclear stability and decay",
+      "section": "Beta-decay skein surgery and the lepton continuant tower",
       "block": "def:lepton-number-categorical",
       "kind": "definition",
-      "lean": "qou:QOU.MassTheory.Archimedean.LeptonNumber"
+      "lean": "qou:QOU.Archimedean.LeptonNumber"
     },
     {
       "slug": "levi-form-defect",
@@ -1404,16 +2295,43 @@
       "section": "The unit particle as a cohomological defect",
       "block": "def:levi-form-defect",
       "kind": "definition",
-      "lean": "qou:QOU.Core.AlgebraicSubstrate.LeviFormDefect"
+      "lean": "qou:QOU.AlgebraicSubstrate.LeviFormDefect"
+    },
+    {
+      "slug": "lie-algebra",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: polynomials, series and algebras",
+      "block": "rem:glossary-lie-algebra",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "lie-group",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: groups, monoids and actions",
+      "block": "rem:glossary-lie-group",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "linear-map",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: linear algebra and representations",
+      "block": "rem:glossary-linear-map",
+      "kind": "remark",
+      "lean": null
     },
     {
       "slug": "link-type",
       "chapter": "braids-and-knots",
       "chapterTitle": "Braids and Knots",
-      "section": "Markov trace and normal form",
+      "section": "Hecke normal form, braid closure, and Temperley--Lieb anisotropy",
       "block": "def:polygonal-link-type",
       "kind": "definition",
-      "lean": "qou:MathlibExt.Core.PL.PolygonalLinkType"
+      "lean": "qou:QOU.MathlibExt.PL.PolygonalLinkType"
     },
     {
       "slug": "linking-operations",
@@ -1422,7 +2340,7 @@
       "section": "Skein Generation and Particle Correspondence",
       "block": "def:linking-operations",
       "kind": "definition",
-      "lean": "qou:QOU.LiftingDescent.Torsion.LinkingOperation"
+      "lean": "qou:QOU.Torsion.LinkingOperation"
     },
     {
       "slug": "local-cohomology-group",
@@ -1431,16 +2349,16 @@
       "section": "The unit particle as a cohomological defect",
       "block": "def:local-cohomology-group",
       "kind": "definition",
-      "lean": "qou:QOU.Core.AlgebraicSubstrate.LocalCohomologyGroup"
+      "lean": "qou:QOU.AlgebraicSubstrate.LocalCohomologyGroup"
     },
     {
-      "slug": "local-q-zeta-function",
-      "chapter": "q-geometric-langlands",
-      "chapterTitle": "$q$-Geometric Langlands Correspondence",
-      "section": "Geometric stability via the Weil bound",
-      "block": "def:local-q-zeta-function",
-      "kind": "definition",
-      "lean": "qou:QOU.BringsSurface.LocalQZetaFunction"
+      "slug": "local-ring",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: rings, ideals and valuations",
+      "block": "rem:glossary-local-ring",
+      "kind": "remark",
+      "lean": null
     },
     {
       "slug": "local-shadow-ordering",
@@ -1449,7 +2367,7 @@
       "section": "Knot-operator energy",
       "block": "def:local-shadow-ordering",
       "kind": "definition",
-      "lean": "qou:QOU.BraidsAndKnots.BraidKnot.LocalShadowOrdering"
+      "lean": "qou:QOU.BraidKnot.LocalShadowOrdering"
     },
     {
       "slug": "localized-hadron",
@@ -1464,7 +2382,7 @@
       "slug": "localized-knot",
       "chapter": "lifting-and-descent",
       "chapterTitle": "Lifting and Descent",
-      "section": "Localized Knots",
+      "section": "Localized knots and Archimedean specialisations",
       "block": "def:localized-knot",
       "kind": "definition",
       "lean": "qou:QOU.LocalizedKnot"
@@ -1473,7 +2391,7 @@
       "slug": "lp-confined",
       "chapter": "nuclear-interactions",
       "chapterTitle": "Nuclear Interactions and Binding",
-      "section": "Semidefinite selection and dual stability",
+      "section": "Phase stratification, physical cluster chambers, and LP duality",
       "block": "def:lp-confined",
       "kind": "definition",
       "lean": "qou:QOU.ParticleInteractions.LPConfined"
@@ -1485,13 +2403,13 @@
       "section": "Confinement Normal-Form Forcing and the Per-Nucleon Shift",
       "block": "def:lp-duality-hypothesis-class",
       "kind": "definition",
-      "lean": "qou:QOU.BraidsAndKnots.BraidKnot.HasFiniteLPDuality"
+      "lean": "qou:QOU.BraidKnot.HasFiniteLPDuality"
     },
     {
       "slug": "lp-stable",
       "chapter": "nuclear-interactions",
       "chapterTitle": "Nuclear Interactions and Binding",
-      "section": "Semidefinite selection and dual stability",
+      "section": "Phase stratification, physical cluster chambers, and LP duality",
       "block": "def:lp-stable",
       "kind": "definition",
       "lean": "qou:QOU.ParticleInteractions.LPStable"
@@ -1506,22 +2424,49 @@
       "lean": "qou:QOU.BraidsAndKnots.MagicShellCouplingKappa"
     },
     {
+      "slug": "manifold",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: topology, geometry, probability and knots",
+      "block": "rem:glossary-manifold",
+      "kind": "remark",
+      "lean": null
+    },
+    {
       "slug": "markov-axiom-recursive-ascent",
       "chapter": "mass-theory",
       "chapterTitle": "Mass Analysis",
-      "section": "Markov trace resummation",
+      "section": "Markov-Trace Ratio Resummation and Recursive Ascent",
       "block": "def:markov-axiom-recursive-ascent",
       "kind": "definition",
-      "lean": "qou:QOU.Confinement.Interactions.markov_peel"
+      "lean": "qou:QOU.Interactions.markov_peel"
     },
     {
       "slug": "mass-identity",
       "chapter": "mass-endomorphism",
       "chapterTitle": "The Mass Endomorphism",
-      "section": "The mass identity",
+      "section": "The Mass Endomorphism and the Categorical Mass Identity",
       "block": "def:mass-identity",
       "kind": "definition",
-      "lean": "qou:QOU.LiftingDescent.MassTraceIdentity.massIntegrand"
+      "lean": "qou:QOU.Torsion.MassTraceIdentity.massIntegrand"
+    },
+    {
+      "slug": "mass-side-kernel-formalize-first-gates",
+      "chapter": "appendix-formalisation-notes",
+      "chapterTitle": "Formal Verification Architecture, MathlibExt, and Reservoir Libraries",
+      "section": "Four-tier knowledge-graph DAG, constructivist ring stratification, and kernel trust boundary",
+      "block": "def:mass-side-kernel-formalize-first-gates",
+      "kind": "definition",
+      "lean": "qou:QOU.Mass.MassSideKernelFormalize.MassSideKernel"
+    },
+    {
+      "slug": "matrix",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: linear algebra and representations",
+      "block": "rem:glossary-matrix",
+      "kind": "remark",
+      "lean": null
     },
     {
       "slug": "maximal-ideal-defect",
@@ -1530,7 +2475,7 @@
       "section": "The unit particle as a cohomological defect",
       "block": "def:maximal-ideal-defect",
       "kind": "definition",
-      "lean": "qou:QOU.Core.AlgebraicSubstrate.MaximalIdealDefect"
+      "lean": "qou:QOU.AlgebraicSubstrate.MaximalIdealDefect"
     },
     {
       "slug": "maximal-torus",
@@ -1540,6 +2485,33 @@
       "block": "def:maximal-torus",
       "kind": "definition",
       "lean": "qou:QOU.MaximalTorus"
+    },
+    {
+      "slug": "metastable-confined-state",
+      "chapter": "knots-particles-confinement",
+      "chapterTitle": "Knots, Particles, and Confinement",
+      "section": "Confined Particles, Collision Gaps, and Dirichlet Separation",
+      "block": "def:collision-transition",
+      "kind": "definition",
+      "lean": "qou:ToricConicOpt.CollisionBarrier.Allowed"
+    },
+    {
+      "slug": "metric-space",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: topology, geometry, probability and knots",
+      "block": "rem:glossary-metric-space",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "modular-form",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: combinatorics and number theory",
+      "block": "rem:glossary-modular-form",
+      "kind": "remark",
+      "lean": null
     },
     {
       "slug": "molecular-assembly-projector",
@@ -1587,6 +2559,24 @@
       "lean": "qou:QOU.Molecular.StrandPartition"
     },
     {
+      "slug": "monad",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: categories and homological algebra",
+      "block": "rem:glossary-monad",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "monoid",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: groups, monoids and actions",
+      "block": "rem:glossary-monoid",
+      "kind": "remark",
+      "lean": null
+    },
+    {
       "slug": "monoidal-category",
       "chapter": "notation",
       "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
@@ -1611,7 +2601,7 @@
       "section": "Kummer filtration and motivic Galois enrichment",
       "block": "def:motivic-base-ring",
       "kind": "definition",
-      "lean": "qou:QOU.BringsSurface.MotivicBaseRing"
+      "lean": "qou:QOU.AlgebraicSubstrate.MotivicBaseRing"
     },
     {
       "slug": "motivic-galois-character",
@@ -1626,10 +2616,487 @@
       "slug": "motivic-mass-measure",
       "chapter": "mass-theory",
       "chapterTitle": "Mass Analysis",
-      "section": "Wedderburn Trace Decomposition and the Three-Calibration Discipline",
+      "section": "Bar-Parity Energy Decomposition and the Three-Invariant Mass Formula",
       "block": "def:motivic-mass-measure",
       "kind": "definition",
       "lean": "qou:QOU.BraidsKnots.MotivicMassMeasure"
+    },
+    {
+      "slug": "muon",
+      "chapter": "knots-particles-confinement",
+      "chapterTitle": "Knots, Particles, and Confinement",
+      "section": "Prime-Knot Particle Dictionary and Schur–Weyl Correspondence",
+      "block": "def:muon",
+      "kind": "definition",
+      "lean": "qou:QOU.StandardModel.Particles.muonWord"
+    },
+    {
+      "slug": "named-choice-n1",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "Mathematics",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n10",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "Mathematics",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n11",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "Mathematics",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n12",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "Mathematics",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n13",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "Mathematics",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n14",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "Mathematics",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n15",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "Mathematics",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n16",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "Mathematics",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n17",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "Mathematics",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n18",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "Mathematics",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n19",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "Mathematics",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n2",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "Mathematics",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n20",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "Mathematics",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n21",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "Mathematics",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n22",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "Mathematics",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n23",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "Mathematics",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n24",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "Mathematics",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n25",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "Mathematics",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n26",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "Mathematics",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n27",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "Mathematics",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n28",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "Mathematics",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n29",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "Mathematics",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n3",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "Mathematics",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n30",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "Mathematics",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n31",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "Mathematics",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n32",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "Mathematics",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n33",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "Mathematics",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n34",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "Mathematics",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n35",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "Mathematics",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n36",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "Mathematics",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n37",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "Mathematics",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n38",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "Mathematics",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n39",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "Mathematics",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n4",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "Mathematics",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n40",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "Mathematics",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n41",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "Mathematics",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n42",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "Mathematics",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n43",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "Mathematics",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n44",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "Mathematics",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n45",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "Mathematics",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n46",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "Mathematics",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n47",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "Mathematics",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n48",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "Mathematics",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n49",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "Mathematics",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n5",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "Mathematics",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n6",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "Mathematics",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n7",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "Mathematics",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n8",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "Mathematics",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n9",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "Mathematics",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "natural-isomorphism",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: categories and homological algebra",
+      "block": "rem:glossary-natural-isomorphism",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "natural-transformation",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: categories and homological algebra",
+      "block": "rem:glossary-natural-transformation",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "neutral-kron-schur-coupling",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:intro-sm-completeness-synopsis",
+      "kind": "prose",
+      "lean": null
     },
     {
       "slug": "neutrino-knot",
@@ -1638,7 +3105,7 @@
       "section": "Fundamental fermions",
       "block": "def:neutrino-knot",
       "kind": "definition",
-      "lean": "qou:QOU.MassTheory.Archimedean.Neutrino"
+      "lean": "qou:QOU.Archimedean.Neutrino"
     },
     {
       "slug": "no-quasi-zeros",
@@ -1650,22 +3117,49 @@
       "lean": null
     },
     {
+      "slug": "normal-subgroup",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: groups, monoids and actions",
+      "block": "rem:glossary-normal-subgroup",
+      "kind": "remark",
+      "lean": null
+    },
+    {
       "slug": "ns-obstruction",
       "chapter": "fluid-dynamics",
       "chapterTitle": "Fluid Dynamics of the Brane",
-      "section": "NS obstruction: statement and observability",
+      "section": "The $\\mathbb{G}_m$ differential bundle, surface Euler obstruction, and local-cohomology lifting",
       "block": "def:ns-obstruction",
       "kind": "definition",
-      "lean": "qou:QOU.FluidDynamics.NSObstruction"
+      "lean": "qou:NSObstruction"
     },
     {
       "slug": "ns-regular-qou",
       "chapter": "fluid-dynamics",
       "chapterTitle": "Fluid Dynamics of the Brane",
-      "section": "NS obstruction: statement and observability",
+      "section": "Levi vorticity twist and NS-regular observability",
       "block": "def:ns-regular-qou",
       "kind": "definition",
-      "lean": "qou:QOU.FluidDynamics.GaugeFieldFluidDynamics.BoundaryObservability"
+      "lean": "qou:QOU.GaugeFieldFluidDynamics.BoundaryObservability"
+    },
+    {
+      "slug": "nucleon",
+      "chapter": "knots-particles-confinement",
+      "chapterTitle": "Knots, Particles, and Confinement",
+      "section": "Borromean Baryons and Reidemeister Invariance",
+      "block": "def:nucleon-hecke-element",
+      "kind": "definition",
+      "lean": "qou:NucleonHeckeElement"
+    },
+    {
+      "slug": "nucleon-decay-elements",
+      "chapter": "observations",
+      "chapterTitle": "Physical Observations",
+      "section": "Conditional hypotheses: port budgets, weak $\\beta$-functionals, and lepton relations",
+      "block": "def:nucleon-elements-gamma-gamma-base",
+      "kind": "definition",
+      "lean": "qou:QOU.Nuclear.BetaDecayConjectureAudit.nucleonElementsAreGammaGammaBase_of_def"
     },
     {
       "slug": "nucleon-hecke-element",
@@ -1674,22 +3168,31 @@
       "section": "Borromean Baryons and Reidemeister Invariance",
       "block": "def:nucleon-hecke-element",
       "kind": "definition",
-      "lean": "qou:QOU.Braiding.NucleonHeckeElement"
+      "lean": "qou:NucleonHeckeElement"
     },
     {
       "slug": "nucleon-pair-isospin-channel",
       "chapter": "nuclear-interactions",
       "chapterTitle": "Nuclear Interactions and Binding",
-      "section": "Isospin Selection, Wigner $SU(4)$ Supermultiplets, and the Interface Band",
+      "section": "The Interface Band, Wigner $\\mathrm{SU}(4)$ Supermultiplets, and $A_3 \\cong D_3$ Crystal Geometry",
       "block": "def:nucleon-pair-isospin-channel",
       "kind": "definition",
       "lean": "qou:QOU.BraidsAndKnots.ColorFlavorIsospinSelection.select"
     },
     {
+      "slug": "nucleon-spectral-coordinate",
+      "chapter": "knots-particles-confinement",
+      "chapterTitle": "Knots, Particles, and Confinement",
+      "section": "Borromean Baryons and Reidemeister Invariance",
+      "block": "prop:nucleon-block-spectral-coordinates",
+      "kind": "proposition",
+      "lean": "qou:QOU.Confinement.nucleon_block_spectral_coordinates"
+    },
+    {
       "slug": "observable-mtc",
       "chapter": "fluid-dynamics",
       "chapterTitle": "Fluid Dynamics of the Brane",
-      "section": "NS obstruction tower, specialisations, and observable MTC",
+      "section": "Observable modular tensor categories and non-symmetric braiding at roots of unity",
       "block": "def:observable-mtc",
       "kind": "definition",
       "lean": "qou:QOU.ObservableMTC"
@@ -1698,7 +3201,7 @@
       "slug": "observable-subcategory",
       "chapter": "information-theory",
       "chapterTitle": "Information-Theoretic Perspectives",
-      "section": "Horizons and Aeons",
+      "section": "Jet horizons, degree-zero initial states, observable bundle subcategories, and aeon adjacency",
       "block": "def:observable-subcategory",
       "kind": "definition",
       "lean": "qou:QOU.Core.ObservableSubcategory"
@@ -1707,7 +3210,7 @@
       "slug": "observation",
       "chapter": "quantum-observable-universes",
       "chapterTitle": "Quantum Observable Universes",
-      "section": "Particle types and observation",
+      "section": "Observation curvature and the observer coend colimit",
       "block": "def:observation",
       "kind": "definition",
       "lean": "qou:QOU.Core.Intent"
@@ -1728,7 +3231,25 @@
       "section": "Color algebra from octonionic stabilization",
       "block": "def:octonion-algebra",
       "kind": "definition",
-      "lean": "qou:BraidKnotOctonion.OctonionDerivations.octMul"
+      "lean": "qou:QOU.MathlibExt.OctonionDerivations.octMul"
+    },
+    {
+      "slug": "odd-dirac-operator",
+      "chapter": "quantum-observable-universes",
+      "chapterTitle": "Quantum Observable Universes",
+      "section": "Categorical Dirac operator",
+      "block": "def:odd-dirac-operator",
+      "kind": "definition",
+      "lean": "qou:MathlibExt.OddDirac.oddDirac"
+    },
+    {
+      "slug": "odd-pair",
+      "chapter": "quantum-observable-universes",
+      "chapterTitle": "Quantum Observable Universes",
+      "section": "Categorical Dirac operator",
+      "block": "def:odd-dirac-operator",
+      "kind": "definition",
+      "lean": "qou:MathlibExt.OddDirac.oddDirac"
     },
     {
       "slug": "one-dim-qou-channel",
@@ -1749,6 +3270,24 @@
       "lean": "qou:QOU.Information.operationalEntropy"
     },
     {
+      "slug": "orbit",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: groups, monoids and actions",
+      "block": "rem:glossary-orbit",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "ordinal",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: combinatorics and number theory",
+      "block": "rem:glossary-ordinal",
+      "kind": "remark",
+      "lean": null
+    },
+    {
       "slug": "parabolic-hecke-subalgebra",
       "chapter": "molecular-construction",
       "chapterTitle": "Molecular Construction from Nucleon Braids",
@@ -1758,31 +3297,67 @@
       "lean": "qou:QOU.Molecular.ParabolicHecke"
     },
     {
+      "slug": "partition",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: combinatorics and number theory",
+      "block": "rem:glossary-partition",
+      "kind": "remark",
+      "lean": null
+    },
+    {
       "slug": "per-nucleon-channel-decomposition",
       "chapter": "nuclear-interactions",
       "chapterTitle": "Nuclear Interactions and Binding",
-      "section": "Branching $Q$-Value Factorisation",
+      "section": "Per-Nucleon Channel Decomposition, Spectator Normalisation, and Parity Dispatch",
       "block": "def:per-nucleon-channel-decomposition",
       "kind": "definition",
       "lean": "qou:QOU.Confinement.PerNucleonChannelDecomposition"
     },
     {
       "slug": "phi-q-piece",
-      "chapter": "mass-theory",
-      "chapterTitle": "Mass Analysis",
-      "section": "Archimedean Realization ($\\tau_{\\mathrm{arch}}$) and Kashaev Hyperbolic Volume",
+      "chapter": "mass-endomorphism",
+      "chapterTitle": "The Mass Endomorphism",
+      "section": "Topological Mass Decomposition and Quantum Dilogarithm",
       "block": "def:phi-q-piece",
       "kind": "definition",
-      "lean": "qou:MathlibExt.PhiQPiece.subLink"
+      "lean": "qou:PhiQPiece.subLink"
     },
     {
       "slug": "photon",
       "chapter": "brings-surface",
       "chapterTitle": "Bring's Surface",
-      "section": "Descartes condition: torus-knot generators and genus completeness",
+      "section": "Torus-knot generators and the Hecke photon vertex",
       "block": "def:photon",
       "kind": "definition",
-      "lean": "qou:QOU.StandardModel.Photon.photon"
+      "lean": "qou:QOU.Photon.photon"
+    },
+    {
+      "slug": "photon-pair-coefficient-triple",
+      "chapter": "knots-particles-confinement",
+      "chapterTitle": "Knots, Particles, and Confinement",
+      "section": "The Confinement Category, Shell-Dressed Atoms, and Photon-Pair $q$-Normals",
+      "block": "def:photon-pair-transfer",
+      "kind": "definition",
+      "lean": "qou:QOU.Confinement.PhotonPairPolygon.photonTransfer"
+    },
+    {
+      "slug": "photon-pair-transfer-matrix",
+      "chapter": "knots-particles-confinement",
+      "chapterTitle": "Knots, Particles, and Confinement",
+      "section": "The Confinement Category, Shell-Dressed Atoms, and Photon-Pair $q$-Normals",
+      "block": "def:photon-pair-transfer",
+      "kind": "definition",
+      "lean": "qou:QOU.Confinement.PhotonPairPolygon.photonTransfer"
+    },
+    {
+      "slug": "pion",
+      "chapter": "knots-particles-confinement",
+      "chapterTitle": "Knots, Particles, and Confinement",
+      "section": "Prime-Knot Particle Dictionary and Schur–Weyl Correspondence",
+      "block": "def:pion",
+      "kind": "definition",
+      "lean": "qou:QOU.StandardModel.Particles.pionPlus"
     },
     {
       "slug": "pivotal-category",
@@ -1815,10 +3390,19 @@
       "slug": "polygonal-link",
       "chapter": "braids-and-knots",
       "chapterTitle": "Braids and Knots",
-      "section": "Markov trace and normal form",
+      "section": "Hecke normal form, braid closure, and Temperley--Lieb anisotropy",
       "block": "def:polygonal-link-type",
       "kind": "definition",
-      "lean": "qou:MathlibExt.Core.PL.PolygonalLinkType"
+      "lean": "qou:QOU.MathlibExt.PL.PolygonalLinkType"
+    },
+    {
+      "slug": "polynomial",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: polynomials, series and algebras",
+      "block": "rem:glossary-polynomial",
+      "kind": "remark",
+      "lean": null
     },
     {
       "slug": "polynomial-observable-subcategory",
@@ -1830,13 +3414,67 @@
       "lean": "qou:QOU.PvsNPBoundary.polynomialObservableSubcategory"
     },
     {
+      "slug": "positive-semidefinite",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: linear algebra and representations",
+      "block": "rem:glossary-positive-semidefinite",
+      "kind": "remark",
+      "lean": null
+    },
+    {
       "slug": "positron-knot",
       "chapter": "predicted-spectra",
       "chapterTitle": "Predicted Particle Spectra",
       "section": "Fundamental fermions",
       "block": "def:positron-knot",
       "kind": "definition",
-      "lean": "qou:QOU.MassTheory.Archimedean.Positron"
+      "lean": "qou:QOU.Archimedean.Positron"
+    },
+    {
+      "slug": "power-series",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: polynomials, series and algebras",
+      "block": "rem:glossary-power-series",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "preadditive-category",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: categories and homological algebra",
+      "block": "rem:glossary-preadditive-category",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "presheaf",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: categories and homological algebra",
+      "block": "rem:glossary-presheaf",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "prime-number",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: combinatorics and number theory",
+      "block": "rem:glossary-prime-number",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "probability-measure",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: topology, geometry, probability and knots",
+      "block": "rem:glossary-probability-measure",
+      "kind": "remark",
+      "lean": null
     },
     {
       "slug": "projective-line-object",
@@ -1854,7 +3492,16 @@
       "section": "Lagrange Resolvents and $q$-Deformed Kinematics",
       "block": "def:q-angular-momentum",
       "kind": "definition",
-      "lean": "qou:QOU.MassTheory.Archimedean.QAngularMomentum"
+      "lean": "qou:QOU.Archimedean.QAngularMomentum"
+    },
+    {
+      "slug": "q-beta-bar-even-kernel-typeclass",
+      "chapter": "appendix-formalisation-notes",
+      "chapterTitle": "Formal Verification Architecture, MathlibExt, and Reservoir Libraries",
+      "section": "Four-tier knowledge-graph DAG, constructivist ring stratification, and kernel trust boundary",
+      "block": "def:q-beta-bar-even-kernel-typeclass",
+      "kind": "definition",
+      "lean": "qou:QOU.QBeta.BarEvenKernelTypeclass.BarEvenKernel"
     },
     {
       "slug": "q-bit",
@@ -1878,19 +3525,10 @@
       "slug": "q-casimir",
       "chapter": "braids-and-knots",
       "chapterTitle": "Braids and Knots",
-      "section": "Universal enveloping algebras and quantum groups",
+      "section": "Quantised enveloping algebra, the $q$-Casimir, and the $R$-matrix",
       "block": "def:q-casimir",
       "kind": "definition",
       "lean": "qou:QOU.QCasimir"
-    },
-    {
-      "slug": "q-chebyshev-function",
-      "chapter": "q-geometric-langlands",
-      "chapterTitle": "$q$-Geometric Langlands Correspondence",
-      "section": "Spectral trace and Tannaka--Krein duality",
-      "block": "def:q-chebyshev-function",
-      "kind": "definition",
-      "lean": "qou:QOU.BringsSurface.QChebyshevFunction"
     },
     {
       "slug": "q-deformed-commutator",
@@ -1899,7 +3537,7 @@
       "section": "Heisenberg commutator",
       "block": "def:q-deformed-commutator",
       "kind": "definition",
-      "lean": "qou:QOU.MassTheory.ArchimedeanUniverse.qDeformedCommutator"
+      "lean": "qou:QOU.BraidsAndKnots.NsiQDeformedKernelContext.qDeformedCommutator"
     },
     {
       "slug": "q-dilogarithm",
@@ -1917,7 +3555,7 @@
       "section": "Spectral Sequence, Chirality, and Confinement Normal-Form Structure",
       "block": "def:q-dimension-layer",
       "kind": "definition",
-      "lean": "qou:QOU.BraidsAndKnots.BraidKnot.qDimensionLayer"
+      "lean": "qou:QOU.BraidKnot.qDimensionLayer"
     },
     {
       "slug": "q-energy",
@@ -1926,7 +3564,7 @@
       "section": "Lagrange Resolvents and $q$-Deformed Kinematics",
       "block": "def:q-energy",
       "kind": "definition",
-      "lean": "qou:QOU.MassTheory.Archimedean.QEnergy"
+      "lean": "qou:QOU.Archimedean.QEnergy"
     },
     {
       "slug": "q-exponential",
@@ -1938,19 +3576,10 @@
       "lean": "qou:QOU.QExponential"
     },
     {
-      "slug": "q-flat-connection",
-      "chapter": "q-geometric-langlands",
-      "chapterTitle": "$q$-Geometric Langlands Correspondence",
-      "section": "$\\mathbb{G}_m$-torsors and $q$-local systems",
-      "block": "def:q-flat-connection",
-      "kind": "definition",
-      "lean": "qou:QOU.QFlatConnection"
-    },
-    {
       "slug": "q-from-epsilon",
-      "chapter": "stochastic-mechanics",
-      "chapterTitle": "Stochastic Mechanics",
-      "section": "Classical limit: construction",
+      "chapter": "quantum-observable-universes",
+      "chapterTitle": "Quantum Observable Universes",
+      "section": "The algebraic layer and the Reeb derivation",
       "block": "def:q-from-epsilon",
       "kind": "definition",
       "lean": "qou:QOU.BringsSurface.QFromEpsilon"
@@ -1959,7 +3588,7 @@
       "slug": "q-harmonic-form",
       "chapter": "quantum-observable-universes",
       "chapterTitle": "Quantum Observable Universes",
-      "section": "Particle types and observation",
+      "section": "Harmonic particle states and categorical points",
       "block": "def:q-harmonic-form",
       "kind": "definition",
       "lean": "qou:QOU.QHarmonicForm"
@@ -1974,49 +3603,13 @@
       "lean": "qou:QOU.QHeatEquation"
     },
     {
-      "slug": "q-hecke-eigensheaf",
-      "chapter": "q-geometric-langlands",
-      "chapterTitle": "$q$-Geometric Langlands Correspondence",
-      "section": "$q$-Hecke correspondences",
-      "block": "def:q-hecke-eigensheaf",
-      "kind": "definition",
-      "lean": "qou:QOU.QHeckeEigensheaf"
-    },
-    {
-      "slug": "q-hecke-operator",
-      "chapter": "q-geometric-langlands",
-      "chapterTitle": "$q$-Geometric Langlands Correspondence",
-      "section": "$q$-Hecke correspondences",
-      "block": "def:q-hecke-operator",
-      "kind": "definition",
-      "lean": "qou:QOU.QHeckeOperator"
-    },
-    {
       "slug": "q-hodge-star",
       "chapter": "quantum-observable-universes",
       "chapterTitle": "Quantum Observable Universes",
-      "section": "Aether parameter and deformation",
+      "section": "Quantum gauge group, $q$-steps, and the exceptional divisor",
       "block": "def:q-hodge-star",
       "kind": "definition",
       "lean": "qou:QOU.QHodgeStar"
-    },
-    {
-      "slug": "q-langlands-dual",
-      "chapter": "q-geometric-langlands",
-      "chapterTitle": "$q$-Geometric Langlands Correspondence",
-      "section": "The $q$-Geometric Langlands conjecture",
-      "block": "def:q-langlands-dual",
-      "kind": "definition",
-      "lean": "qou:QOU.QLanglandsDual"
-    },
-    {
-      "slug": "q-local-system",
-      "chapter": "q-geometric-langlands",
-      "chapterTitle": "$q$-Geometric Langlands Correspondence",
-      "section": "$\\mathbb{G}_m$-torsors and $q$-local systems",
-      "block": "def:q-local-system",
-      "kind": "definition",
-      "lean": "qou:QOU.QLocalSystem"
     },
     {
       "slug": "q-logarithm",
@@ -2040,19 +3633,19 @@
       "slug": "q-navier-stokes",
       "chapter": "fluid-dynamics",
       "chapterTitle": "Fluid Dynamics of the Brane",
-      "section": "$q$-deformed hydrodynamics",
+      "section": "The $q$-Navier--Stokes system and two-vortex scattering channels",
       "block": "def:q-navier-stokes",
       "kind": "definition",
-      "lean": "qou:QOU.FluidDynamics.QNavierStokes"
+      "lean": "qou:QNavierStokes"
     },
     {
-      "slug": "q-oper",
-      "chapter": "q-geometric-langlands",
-      "chapterTitle": "$q$-Geometric Langlands Correspondence",
-      "section": "The $q$-Geometric Langlands conjecture",
-      "block": "def:q-oper",
+      "slug": "q-normal",
+      "chapter": "knots-particles-confinement",
+      "chapterTitle": "Knots, Particles, and Confinement",
+      "section": "The Confinement Category, Shell-Dressed Atoms, and Photon-Pair $q$-Normals",
+      "block": "def:q-normal",
       "kind": "definition",
-      "lean": "qou:QOU.QOper"
+      "lean": "qou:QOU.Confinement.PhotonPairPolygon.qNormal"
     },
     {
       "slug": "q-pochhammer-partial-product",
@@ -2061,13 +3654,13 @@
       "section": "Kashiwara–Jones Crystal Bridge and the Quantum Dilogarithm",
       "block": "def:q-pochhammer-partial-product",
       "kind": "definition",
-      "lean": "qou:QOU.QPochhammer.partialProduct"
+      "lean": "qou:QPochhammer.partialProduct"
     },
     {
       "slug": "q-reeb-flow-on-color-coords",
-      "chapter": "mass-theory",
-      "chapterTitle": "Mass Analysis",
-      "section": "Exceptional Divisor, Reeb Bundle, and Vertex Operators",
+      "chapter": "brings-surface",
+      "chapterTitle": "Bring's Surface",
+      "section": "Seiberg--Witten residue periods and the Descartes elliptic curve",
       "block": "def:q-reeb-flow-on-color-coords",
       "kind": "definition",
       "lean": "qou:QOU.Core.QReebFlowOnColorCoords"
@@ -2082,6 +3675,24 @@
       "lean": "qou:QOU.QResolvent"
     },
     {
+      "slug": "q-step",
+      "chapter": "quantum-observable-universes",
+      "chapterTitle": "Quantum Observable Universes",
+      "section": "Quantum gauge group, $q$-steps, and the exceptional divisor",
+      "block": "def:q-step",
+      "kind": "definition",
+      "lean": "qou:QStep.stepTwo"
+    },
+    {
+      "slug": "q-tetrahedral-packing-energy",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:intro-sm-completeness-synopsis",
+      "kind": "prose",
+      "lean": null
+    },
+    {
       "slug": "q-value",
       "chapter": "predicted-spectra",
       "chapterTitle": "Predicted Particle Spectra",
@@ -2089,15 +3700,6 @@
       "block": "def:Q-value-transition",
       "kind": "definition",
       "lean": "qou:QOU.MassTheory.Archimedean.QqValue.value"
-    },
-    {
-      "slug": "q-von-mangoldt-function",
-      "chapter": "q-geometric-langlands",
-      "chapterTitle": "$q$-Geometric Langlands Correspondence",
-      "section": "Spectral trace and Tannaka--Krein duality",
-      "block": "def:q-von-mangoldt-function",
-      "kind": "definition",
-      "lean": "qou:QOU.BringsSurface.QVonMangoldtFunction"
     },
     {
       "slug": "q-yang-mills-levi",
@@ -2112,16 +3714,16 @@
       "slug": "qns-unit-layers",
       "chapter": "fluid-dynamics",
       "chapterTitle": "Fluid Dynamics of the Brane",
-      "section": "Approaches and open problems",
+      "section": "Unit layers, shell-tail collapse, Leray profiles, and critical-exponent universality",
       "block": "def:qns-unit-layers",
       "kind": "definition",
       "lean": "qou:QOU.FluidDynamics.qns_unit_layers"
     },
     {
       "slug": "quantum-bloch-group",
-      "chapter": "mass-theory",
-      "chapterTitle": "Mass Analysis",
-      "section": "Kashiwara–Jones Crystal Bridge and the Quantum Dilogarithm",
+      "chapter": "mass-endomorphism",
+      "chapterTitle": "The Mass Endomorphism",
+      "section": "Topological Mass Decomposition and Quantum Dilogarithm",
       "block": "def:quantum-bloch-group",
       "kind": "definition",
       "lean": "qou:QOU.QuantumBlochGroup"
@@ -2145,10 +3747,19 @@
       "lean": "qou:QCalculus.BraidKnot.QuantumDilogarithm"
     },
     {
+      "slug": "quantum-dilogarithm-volume",
+      "chapter": "predicted-spectra",
+      "chapterTitle": "Predicted Particle Spectra",
+      "section": "Atomic shell eigenvalues, Rydberg scaling, and quantum dilogarithm volume",
+      "block": "def:quantum-dilogarithm-volume",
+      "kind": "definition",
+      "lean": "qou:QOU.Archimedean.quantumDilogarithmVolume"
+    },
+    {
       "slug": "quantum-entropy",
       "chapter": "information-theory",
       "chapterTitle": "Information-Theoretic Perspectives",
-      "section": "Statistical Mechanics",
+      "section": "Surface-integral entropy, temperature, pressure, and fibre knot volume",
       "block": "def:quantum-entropy",
       "kind": "definition",
       "lean": "qou:QOU.Information.quantumEntropy"
@@ -2160,13 +3771,13 @@
       "section": "Elaboration: categorical context",
       "block": "def:quantum-flatness",
       "kind": "definition",
-      "lean": "qou:QOU.Core.QuantumObservableUniverse.IsQuantumFlat"
+      "lean": "qou:QOU.QuantumObservableUniverse.IsQuantumFlat"
     },
     {
       "slug": "quantum-gauge-group",
       "chapter": "quantum-observable-universes",
       "chapterTitle": "Quantum Observable Universes",
-      "section": "Aether parameter and deformation",
+      "section": "Quantum gauge group, $q$-steps, and the exceptional divisor",
       "block": "def:quantum-gauge-group",
       "kind": "definition",
       "lean": "qou:QOU.QuantumGaugeGroup"
@@ -2184,7 +3795,7 @@
       "slug": "quantum-planck-constant",
       "chapter": "quantum-observable-universes",
       "chapterTitle": "Quantum Observable Universes",
-      "section": "Aether parameter and deformation",
+      "section": "Quantum gauge group, $q$-steps, and the exceptional divisor",
       "block": "def:quantum-planck-constant",
       "kind": "definition",
       "lean": "qou:QOU.quantumPlanckConstant"
@@ -2193,16 +3804,34 @@
       "slug": "quantum-pressure",
       "chapter": "information-theory",
       "chapterTitle": "Information-Theoretic Perspectives",
-      "section": "Statistical Mechanics",
+      "section": "Surface-integral entropy, temperature, pressure, and fibre knot volume",
       "block": "def:quantum-pressure",
       "kind": "definition",
       "lean": "qou:QOU.Information.boundaryPressure"
     },
     {
+      "slug": "quantum-pressure-gradient",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:intro-sm-completeness-synopsis",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "quantum-star-mesh-coupling",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:intro-sm-completeness-synopsis",
+      "kind": "prose",
+      "lean": null
+    },
+    {
       "slug": "quantum-su2",
-      "chapter": "braids-and-knots",
-      "chapterTitle": "Braids and Knots",
-      "section": "Universal enveloping algebras and quantum groups",
+      "chapter": "quantum-observable-universes",
+      "chapterTitle": "Quantum Observable Universes",
+      "section": "Braiding, the Jones--Markov trace and the vertex operator",
       "block": "def:quantum-su2",
       "kind": "definition",
       "lean": "qou:QOU.QuantumSu2"
@@ -2211,7 +3840,7 @@
       "slug": "quantum-temperature",
       "chapter": "information-theory",
       "chapterTitle": "Information-Theoretic Perspectives",
-      "section": "Statistical Mechanics",
+      "section": "Surface-integral entropy, temperature, pressure, and fibre knot volume",
       "block": "def:quantum-temperature",
       "kind": "definition",
       "lean": "qou:QOU.Information.quantumTemperature"
@@ -2229,10 +3858,19 @@
       "slug": "quantum-volume",
       "chapter": "information-theory",
       "chapterTitle": "Information-Theoretic Perspectives",
-      "section": "Statistical Mechanics",
+      "section": "Surface-integral entropy, temperature, pressure, and fibre knot volume",
       "block": "def:quantum-volume",
       "kind": "definition",
       "lean": "qou:QOU.Information.quantumVolume"
+    },
+    {
+      "slug": "quark",
+      "chapter": "knots-particles-confinement",
+      "chapterTitle": "Knots, Particles, and Confinement",
+      "section": "Prime-Knot Particle Dictionary and Schur–Weyl Correspondence",
+      "block": "def:quark",
+      "kind": "definition",
+      "lean": "qou:QOU.StandardModel.Particles.Quark"
     },
     {
       "slug": "quark-antiquark-production",
@@ -2244,13 +3882,31 @@
       "lean": "qou:QOU.MassTheory.QuarkAntiquarkProduction"
     },
     {
+      "slug": "quaternion",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: polynomials, series and algebras",
+      "block": "rem:glossary-quaternion",
+      "kind": "remark",
+      "lean": null
+    },
+    {
       "slug": "quaternionic-spectral-resolvents",
       "chapter": "brings-surface",
       "chapterTitle": "Bring's Surface",
-      "section": "Spectral resolvents and gauge structures",
+      "section": "Quaternionic spectral resolvents and tetraplectic abelianisation",
       "block": "def:quaternionic-spectral-resolvents",
       "kind": "definition",
       "lean": "qou:QOU.StandardModel.QuaternionicSpectralResolvents"
+    },
+    {
+      "slug": "quiver",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: categories and homological algebra",
+      "block": "rem:glossary-quiver",
+      "kind": "remark",
+      "lean": null
     },
     {
       "slug": "qz-bicompletion",
@@ -2271,6 +3927,15 @@
       "lean": null
     },
     {
+      "slug": "recursive-atom-knot-atlas",
+      "chapter": "appendix-knot-periodic-table",
+      "chapterTitle": "Master Braid-Operator, Particle, Nuclear, and Molecular Reference Atlas",
+      "section": "Nuclide registry ($Z = 0ldots 118$) and light-atom knot diagrams",
+      "block": "def:recursive-atom-knot-atlas",
+      "kind": "definition",
+      "lean": "qou:QOU.BraidsAndKnots.atomKnotAtlas"
+    },
+    {
       "slug": "recursive-brane-tower",
       "chapter": "lifting-and-descent",
       "chapterTitle": "Lifting and Descent",
@@ -2281,18 +3946,27 @@
     },
     {
       "slug": "reeb-bundle",
-      "chapter": "mass-theory",
-      "chapterTitle": "Mass Analysis",
-      "section": "Exceptional Divisor, Reeb Bundle, and Vertex Operators",
+      "chapter": "quantum-observable-universes",
+      "chapterTitle": "Quantum Observable Universes",
+      "section": "Quantum gauge group, $q$-steps, and the exceptional divisor",
       "block": "def:reeb-bundle",
       "kind": "definition",
       "lean": "qou:QOU.ReebBundle"
     },
     {
+      "slug": "reeb-charge-circle",
+      "chapter": "quantum-observable-universes",
+      "chapterTitle": "Quantum Observable Universes",
+      "section": "Quantum gauge group, $q$-steps, and the exceptional divisor",
+      "block": "def:reeb-charge-circle",
+      "kind": "definition",
+      "lean": "qou:QOU.Core.ReebStepReadings.chargeStep"
+    },
+    {
       "slug": "reeb-epsilon",
-      "chapter": "stochastic-mechanics",
-      "chapterTitle": "Stochastic Mechanics",
-      "section": "Classical limit: construction",
+      "chapter": "quantum-observable-universes",
+      "chapterTitle": "Quantum Observable Universes",
+      "section": "The algebraic layer and the Reeb derivation",
       "block": "def:reeb-epsilon",
       "kind": "definition",
       "lean": "qou:QOU.BringsSurface.ReebEpsilon"
@@ -2305,6 +3979,33 @@
       "block": "rem:glossary-reeb-gauge-group",
       "kind": "remark",
       "lean": "qou:QOU.ReebGaugeGroup"
+    },
+    {
+      "slug": "reeb-thermal-circle",
+      "chapter": "quantum-observable-universes",
+      "chapterTitle": "Quantum Observable Universes",
+      "section": "Quantum gauge group, $q$-steps, and the exceptional divisor",
+      "block": "def:reeb-thermal-circle",
+      "kind": "definition",
+      "lean": "qou:QOU.Core.ReebStepReadings.thermalStep"
+    },
+    {
+      "slug": "representation",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: linear algebra and representations",
+      "block": "rem:glossary-representation",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "riemann-zeta-function",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: combinatorics and number theory",
+      "block": "rem:glossary-riemann-zeta-function",
+      "kind": "remark",
+      "lean": null
     },
     {
       "slug": "right-dual",
@@ -2331,16 +4032,412 @@
       "section": "The algebraic layer and the Reeb derivation",
       "block": "def:rigid-dualizing-complex",
       "kind": "definition",
-      "lean": "qou:QOU.Core.AlgebraicSubstrate.RigidDualizingComplex"
+      "lean": "qou:QOU.AlgebraicSubstrate.RigidDualizingComplex"
     },
     {
       "slug": "rigid-monoidal-category",
       "chapter": "quantum-universes",
       "chapterTitle": "Quantum Universes",
-      "section": "Preliminary: rigid monoidal categories",
+      "section": "Introduction and rigid monoidal categories",
       "block": "def:rigid-monoidal-category",
       "kind": "definition",
       "lean": "qou:QOU.RigidMonoidalCategory"
+    },
+    {
+      "slug": "ring",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: rings, ideals and valuations",
+      "block": "rem:glossary-ring",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "ring-homomorphism",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: rings, ideals and valuations",
+      "block": "rem:glossary-ring-homomorphism",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "root-of-unity",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: polynomials, series and algebras",
+      "block": "rem:glossary-root-of-unity",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "row-alpha-form-b",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-alpha-form-c",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-be8-wkb-width",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-binding-edge-share-unknown-mechanism",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-binding-one-cell-edge-share",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-binding-pauli-ladder",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-binding-pauli-ladder-edge-share",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-coulomb-3h-3he-watson-fcc",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-delta-m-np",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-delta-m-np-borromean-quadrupole",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-delta-m-np-borromean-quadrupole",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-delta-m-np-strong-type-b",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-ft-00-superallowed",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-g-a-zero",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-m-e",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-m-k",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-m-mu",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-m-mu-type-b",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-m-n",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-m-n-borromean-quadrupole",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-m-p",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-m-pi",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-m-tau-over-m-e",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-mk-over-mpi",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-mu-p-mu-n",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-nuclear-rest-mass-3d",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-q-beta-borromean-quadrupole",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-q-beta-free-neutron",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-q-beta-pauli-ladder",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-q-beta-pauli-pairing",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-q-beta-tritium-15-strand",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-rydberg-form-b",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-rydberg-form-c",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-t-half-137cs-1u",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-t-half-3h-mirror",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-tau-n-bare",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-tau-n-coulomb",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-tau-n-outer",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-tetrahedral-3d-simplicial",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-v-ud-cayley",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-v-weak",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
     },
     {
       "slug": "s3-group",
@@ -2352,6 +4449,15 @@
       "lean": "qou:QOU.S3Group"
     },
     {
+      "slug": "scheme",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: categories and homological algebra",
+      "block": "rem:glossary-scheme",
+      "kind": "remark",
+      "lean": null
+    },
+    {
       "slug": "schwinger-measure-unit",
       "chapter": "predicted-spectra",
       "chapterTitle": "Predicted Particle Spectra",
@@ -2361,19 +4467,46 @@
       "lean": "qou:QOU.MassTheory.Archimedean.SchwingerMeasureUnit.density"
     },
     {
+      "slug": "sector-labelled-mass",
+      "chapter": "mass-endomorphism",
+      "chapterTitle": "The Mass Endomorphism",
+      "section": "The Mass Endomorphism and the Categorical Mass Identity",
+      "block": "def:sector-labelled-mass",
+      "kind": "definition",
+      "lean": "qou:QOU.QBeta.FlavourC1LabelledTrace.refinedLabelledMass"
+    },
+    {
+      "slug": "semiring",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: rings, ideals and valuations",
+      "block": "rem:glossary-semiring",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "sheaf",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: categories and homological algebra",
+      "block": "rem:glossary-sheaf",
+      "kind": "remark",
+      "lean": null
+    },
+    {
       "slug": "sign-sequence-of-braid",
       "chapter": "appendix-surreals",
-      "chapterTitle": "Surreal and Non-Archimedean Aether Lift and Continuum Boundary",
+      "chapterTitle": "Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations",
       "section": "Surreal construction as a grading",
       "block": "def:sign-sequence-of-braid",
       "kind": "definition",
-      "lean": "qou:QOU.Observations.AppendixSurreals.signSequenceOfBraid"
+      "lean": "qou:QOU.AppendixSurreals.signSequenceOfBraid"
     },
     {
       "slug": "skein-binding-lagrangian",
       "chapter": "nuclear-interactions",
       "chapterTitle": "Nuclear Interactions and Binding",
-      "section": "Beta-Stability Closure",
+      "section": "The Canonical Binding Lagrangian, Tetrahedral Mirror Framing, and Two-Row Isobaric Parabolas",
       "block": "def:skein-binding-lagrangian",
       "kind": "definition",
       "lean": "qou:QOU.Braiding.SkeinBindingLagrangian"
@@ -2382,7 +4515,7 @@
       "slug": "skein-resolution-obstruction",
       "chapter": "stochastic-mechanics",
       "chapterTitle": "Stochastic Mechanics",
-      "section": "Classical limit: construction",
+      "section": "Wigner obstruction reduction and twisted Hochschild tables",
       "block": "def:skein-resolution-obstruction",
       "kind": "definition",
       "lean": "qou:QOU.BraidsAndKnots.SkeinResolutionObstruction"
@@ -2394,7 +4527,16 @@
       "section": "$\\mathrm{SU}(2)$ and $\\mathrm{SO}(3)$ framework",
       "block": "def:so3-generators",
       "kind": "definition",
-      "lean": "qou:QOU.StandardModel.PathIntegrals.SO3Generators"
+      "lean": "qou:QOU.PathIntegrals.SO3Generators"
+    },
+    {
+      "slug": "sorting-energy",
+      "chapter": "measurement-observation",
+      "chapterTitle": "Measurement and Observation",
+      "section": "Intention and the Energetic Cost of Observation",
+      "block": "def:sorting-color-energy-gap",
+      "kind": "definition",
+      "lean": "qou:QOU.SortingColorEnergyGap"
     },
     {
       "slug": "spatial-realization-functor",
@@ -2409,7 +4551,7 @@
       "slug": "spectator-normalization",
       "chapter": "nuclear-interactions",
       "chapterTitle": "Nuclear Interactions and Binding",
-      "section": "Branching $Q$-Value Factorisation",
+      "section": "Per-Nucleon Channel Decomposition, Spectator Normalisation, and Parity Dispatch",
       "block": "def:spectator-normalization",
       "kind": "definition",
       "lean": "qou:QOU.Confinement.SpectatorNormalization"
@@ -2418,10 +4560,19 @@
       "slug": "spin-involution",
       "chapter": "knots-particles-confinement",
       "chapterTitle": "Knots, Particles, and Confinement",
-      "section": "Electroweak and Higgs sector as an even-twist torus-link triplet",
+      "section": "Spin Involution, Far-Commuting Torus Links, and Hoefsmit Electroweak Content",
       "block": "def:spin-involution",
       "kind": "definition",
-      "lean": "qou:QOU.BraidsAndKnots.BraidKnot.SpinInvolution"
+      "lean": "qou:QOU.BraidKnot.SpinInvolution"
+    },
+    {
+      "slug": "stabilizer",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: groups, monoids and actions",
+      "block": "rem:glossary-stabilizer",
+      "kind": "remark",
+      "lean": null
     },
     {
       "slug": "stable-atom",
@@ -2430,7 +4581,7 @@
       "section": "Atom and isotope knots",
       "block": "def:stable-atom",
       "kind": "definition",
-      "lean": "qou:QOU.BraidsAndKnots.BraidKnot.StableAtom"
+      "lean": "qou:QOU.BraidKnot.StableAtom"
     },
     {
       "slug": "stable-nucleus",
@@ -2439,61 +4590,115 @@
       "section": "Stable nucleus and torus knots",
       "block": "def:stable-nucleus",
       "kind": "definition",
-      "lean": "qou:QOU.LiftingDescent.Torsion.StableNucleus"
+      "lean": "qou:QOU.Torsion.StableNucleus"
     },
     {
       "slug": "staircase-partition",
       "chapter": "mass-theory",
       "chapterTitle": "Mass Analysis",
-      "section": "Wedderburn Trace Decomposition and the Three-Calibration Discipline",
+      "section": "Markov-Trace Normalization, Staircase Hooks, and Error Amplification",
       "block": "def:staircase-partition",
       "kind": "definition",
-      "lean": "qou:QOU.BraidsAndKnots.Hecke.staircasePartition"
+      "lean": "qou:QOU.Hecke.staircasePartition"
     },
     {
       "slug": "standard-part-functor",
       "chapter": "appendix-surreals",
-      "chapterTitle": "Surreal and Non-Archimedean Aether Lift and Continuum Boundary",
+      "chapterTitle": "Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations",
       "section": "Archimedean specialisation: Écalle--Borel resummation and standard-part functor at $q_0$",
       "block": "def:standard-part-functor",
       "kind": "definition",
-      "lean": "qou:QOU.Observations.AppendixSurreals.standardPart"
+      "lean": "qou:QOU.AppendixSurreals.standardPart"
+    },
+    {
+      "slug": "standard-representation-of-s5",
+      "chapter": "mass-theory",
+      "chapterTitle": "Mass Analysis",
+      "section": "Aether Cohomology and Three-Parameter Hodge Moduli",
+      "block": "def:equivariant-polarised-hodge-datum",
+      "kind": "definition",
+      "lean": "qou:HodgeTheory.EquivariantPolarisedPlane.PolarisedHodgeDatum"
     },
     {
       "slug": "strand-twist-datum",
       "chapter": "appendix-standard-model",
-      "chapterTitle": "Standard Model Parameter and Categorical Gauge Ledger",
-      "section": "Archimedean truncation and colour--orbital gates",
+      "chapterTitle": "Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger",
+      "section": "Archimedean truncation, Fermi sign channel, and five-strand Bring count",
       "block": "def:strand-twist-datum",
       "kind": "definition",
       "lean": "qou:QOU.StandardModel.TwistDatum"
     },
     {
+      "slug": "strange-quark",
+      "chapter": "knots-particles-confinement",
+      "chapterTitle": "Knots, Particles, and Confinement",
+      "section": "Prime-Knot Particle Dictionary and Schur–Weyl Correspondence",
+      "block": "def:strange-quark",
+      "kind": "definition",
+      "lean": "qou:QOU.StandardModel.Particles.strangeQuark"
+    },
+    {
       "slug": "su2-basis",
-      "chapter": "braids-and-knots",
-      "chapterTitle": "Braids and Knots",
-      "section": "$\\mathrm{SU}(2)$ and $\\mathrm{SO}(3)$ framework",
+      "chapter": "quantum-observable-universes",
+      "chapterTitle": "Quantum Observable Universes",
+      "section": "Braiding, the Jones--Markov trace and the vertex operator",
       "block": "def:su2-basis",
       "kind": "definition",
-      "lean": "qou:QOU.StandardModel.PathIntegrals.SU2Basis"
+      "lean": "qou:QOU.PathIntegrals.SU2Basis"
     },
     {
       "slug": "su2-generators",
-      "chapter": "braids-and-knots",
-      "chapterTitle": "Braids and Knots",
-      "section": "$\\mathrm{SU}(2)$ and $\\mathrm{SO}(3)$ framework",
+      "chapter": "quantum-observable-universes",
+      "chapterTitle": "Quantum Observable Universes",
+      "section": "Braiding, the Jones--Markov trace and the vertex operator",
       "block": "def:su2-generators",
       "kind": "definition",
       "lean": "qou:QOU.StandardModel.Su2Generators"
     },
     {
+      "slug": "subgroup",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: groups, monoids and actions",
+      "block": "rem:glossary-subgroup",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "subring",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: rings, ideals and valuations",
+      "block": "rem:glossary-subring",
+      "kind": "remark",
+      "lean": null
+    },
+    {
       "slug": "surreal-blowup-calculus",
       "chapter": "appendix-surreals",
-      "chapterTitle": "Surreal and Non-Archimedean Aether Lift and Continuum Boundary",
+      "chapterTitle": "Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations",
       "section": "Conway normal form and asymptotic notation",
       "block": "def:surreal-blowup-calculus",
       "kind": "definition",
       "lean": "qou:QOU.Observations.BlowupCalculus"
+    },
+    {
+      "slug": "surreal-number",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: combinatorics and number theory",
+      "block": "rem:glossary-surreal-number",
+      "kind": "remark",
+      "lean": "qou:QOU.AppendixSurreals.SurrealField"
+    },
+    {
+      "slug": "symmetric-group",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: groups, monoids and actions",
+      "block": "rem:glossary-symmetric-group",
+      "kind": "remark",
+      "lean": null
     },
     {
       "slug": "symmetric-monoidal-category",
@@ -2505,6 +4710,15 @@
       "lean": null
     },
     {
+      "slug": "symmetric-q-integer",
+      "chapter": "quantum-observable-universes",
+      "chapterTitle": "Quantum Observable Universes",
+      "section": "Quantum gauge group, $q$-steps, and the exceptional divisor",
+      "block": "def:q-step",
+      "kind": "definition",
+      "lean": "qou:QStep.stepTwo"
+    },
+    {
       "slug": "tannaka-dual",
       "chapter": "quantum-universes",
       "chapterTitle": "Quantum Universes",
@@ -2512,6 +4726,42 @@
       "block": "def:tannaka-dual",
       "kind": "definition",
       "lean": "qou:QOU.TannakaDual"
+    },
+    {
+      "slug": "tau-decay-q-value",
+      "chapter": "predicted-spectra",
+      "chapterTitle": "Predicted Particle Spectra",
+      "section": "Pair production and knot-operator selection",
+      "block": "def:tau-decay-q-value",
+      "kind": "definition",
+      "lean": "qou:QOU.TauDecay.qValue"
+    },
+    {
+      "slug": "tau-lepton",
+      "chapter": "knots-particles-confinement",
+      "chapterTitle": "Knots, Particles, and Confinement",
+      "section": "Prime-Knot Particle Dictionary and Schur–Weyl Correspondence",
+      "block": "def:tau-lepton",
+      "kind": "definition",
+      "lean": "qou:QOU.StandardModel.Particles.tauWord"
+    },
+    {
+      "slug": "temperley-lieb-algebra",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: polynomials, series and algebras",
+      "block": "rem:glossary-temperley-lieb-algebra",
+      "kind": "remark",
+      "lean": "qou:QOU.MathlibExt.TemperleyLieb.TemperleyLiebAlgebra"
+    },
+    {
+      "slug": "tensor-product",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: linear algebra and representations",
+      "block": "rem:glossary-tensor-product",
+      "kind": "remark",
+      "lean": null
     },
     {
       "slug": "threading-link",
@@ -2530,6 +4780,15 @@
       "block": "def:three-calibration-discipline",
       "kind": "definition",
       "lean": "qou:QOU.Observations.CalibrationTriple"
+    },
+    {
+      "slug": "topological-space",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: topology, geometry, probability and knots",
+      "block": "rem:glossary-topological-space",
+      "kind": "remark",
+      "lean": null
     },
     {
       "slug": "torsion-knot-flow",
@@ -2562,37 +4821,46 @@
       "slug": "transfer-matrix-operator",
       "chapter": "mass-theory",
       "chapterTitle": "Mass Analysis",
-      "section": "Wedderburn Trace Decomposition and the Three-Calibration Discipline",
+      "section": "Bar-Parity Energy Decomposition and the Three-Invariant Mass Formula",
       "block": "def:transfer-matrix-operator",
       "kind": "definition",
       "lean": "qou:QOU.MassTheory.TransferMatrixOperator"
     },
     {
+      "slug": "triton",
+      "chapter": "knots-particles-confinement",
+      "chapterTitle": "Knots, Particles, and Confinement",
+      "section": "Electroweak Carriers, Light Baryonic Composites, and the Lepton Braid Ladder",
+      "block": "def:triton",
+      "kind": "definition",
+      "lean": "qou:QOU.StandardModel.Particles.triton"
+    },
+    {
       "slug": "two-q-adic-valuation",
       "chapter": "appendix-surreals",
-      "chapterTitle": "Surreal and Non-Archimedean Aether Lift and Continuum Boundary",
-      "section": "Affine $[2]_q$-division dynamics in $\\mathbb{Z}[q^{\\pm 1}]$",
+      "chapterTitle": "Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations",
+      "section": "Categorical Hom invariants and affine $[2]_q$-division dynamics in $\\mathbb{Z}[q^{\\pm 1}]$",
       "block": "def:two-q-adic-valuation",
       "kind": "definition",
-      "lean": "qou:QOU.Core.AlgebraicSubstrate.TwoQAdicValuation"
+      "lean": "qou:QOU.AlgebraicSubstrate.TwoQAdicValuation"
     },
     {
       "slug": "two-row-projection",
       "chapter": "mass-theory",
       "chapterTitle": "Mass Analysis",
-      "section": "He-4 channel and magic-A binding",
+      "section": "Two-Row Wedderburn Dominance and Markov-Trace Frobenius Selection",
       "block": "def:two-row-projection",
       "kind": "definition",
-      "lean": "qou:BraidKnotOctonion.TwoRowStratum.HasTwoRowProjection"
+      "lean": "qou:QOU.BraidKnot.TwoRowStratum.HasTwoRowProjection"
     },
     {
       "slug": "two-row-stratum",
       "chapter": "mass-theory",
       "chapterTitle": "Mass Analysis",
-      "section": "He-4 channel and magic-A binding",
+      "section": "Two-Row Wedderburn Dominance and Markov-Trace Frobenius Selection",
       "block": "def:two-row-stratum",
       "kind": "definition",
-      "lean": "qou:BraidKnotOctonion.TwoRowStratum.TwoRowStratum"
+      "lean": "qou:QOU.BraidKnot.TwoRowStratum.TwoRowStratum"
     },
     {
       "slug": "typed-crossing-operator",
@@ -2601,7 +4869,7 @@
       "section": "Borromean Baryons and Reidemeister Invariance",
       "block": "def:typed-crossing-operator",
       "kind": "definition",
-      "lean": "qou:QOU.Braiding.TypedCrossingOperator"
+      "lean": "qou:TypedCrossingOperator"
     },
     {
       "slug": "typed-garside-element",
@@ -2619,7 +4887,7 @@
       "section": "The unit particle as a cohomological defect",
       "block": "def:unit-particle-state",
       "kind": "definition",
-      "lean": "qou:QOU.Core.AlgebraicSubstrate.UnitParticleState"
+      "lean": "qou:QOU.AlgebraicSubstrate.UnitParticleState"
     },
     {
       "slug": "unstable-atom",
@@ -2628,7 +4896,7 @@
       "section": "Atom and isotope knots",
       "block": "def:unstable-atom",
       "kind": "definition",
-      "lean": "qou:QOU.BraidsAndKnots.BraidKnot.UnstableAtom"
+      "lean": "qou:QOU.BraidKnot.UnstableAtom"
     },
     {
       "slug": "up-quark",
@@ -2637,7 +4905,34 @@
       "section": "Nucleon derivation from pair production",
       "block": "def:up-quark",
       "kind": "definition",
-      "lean": "qou:QOU.MassTheory.Archimedean.UpQuark"
+      "lean": "qou:QOU.Archimedean.UpQuark"
+    },
+    {
+      "slug": "vacuum-monoid",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of monoidal, rigid, and enriched categorical notions",
+      "block": "rem:glossary-vacuum-monoid",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "vacuum-ring",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of monoidal, rigid, and enriched categorical notions",
+      "block": "rem:glossary-vacuum-monoid",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "valuation",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: rings, ideals and valuations",
+      "block": "rem:glossary-valuation",
+      "kind": "remark",
+      "lean": null
     },
     {
       "slug": "van-der-waals-hopf-channel",
@@ -2649,22 +4944,49 @@
       "lean": "qou:QOU.VanDerWaals.vdwSymmetricBlock"
     },
     {
-      "slug": "vertex-operator",
-      "chapter": "mass-theory",
-      "chapterTitle": "Mass Analysis",
-      "section": "Exceptional Divisor, Reeb Bundle, and Vertex Operators",
-      "block": "def:vertex-operator",
-      "kind": "definition",
-      "lean": "qou:QOU.VertexOperator"
+      "slug": "vector-bundle",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: topology, geometry, probability and knots",
+      "block": "rem:glossary-vector-bundle",
+      "kind": "remark",
+      "lean": null
     },
     {
-      "slug": "virtual-subword",
-      "chapter": "observations",
-      "chapterTitle": "Physical Observations",
-      "section": "Complexity and Interpretation",
-      "block": "def:virtual-subword",
+      "slug": "vector-space",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: linear algebra and representations",
+      "block": "rem:glossary-vector-space",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "vertex-operator",
+      "chapter": "quantum-observable-universes",
+      "chapterTitle": "Quantum Observable Universes",
+      "section": "Braiding, the Jones--Markov trace and the vertex operator",
+      "block": "def:vertex-operator",
       "kind": "definition",
-      "lean": "qou:QOU.VirtualSubword.IsVirtual"
+      "lean": "qou:QOU.QuantumObservableUniverses.VertexOperatorModes.mode"
+    },
+    {
+      "slug": "w-boson",
+      "chapter": "knots-particles-confinement",
+      "chapterTitle": "Knots, Particles, and Confinement",
+      "section": "Electroweak Carriers, Light Baryonic Composites, and the Lepton Braid Ladder",
+      "block": "def:w-boson",
+      "kind": "definition",
+      "lean": "qou:QOU.StandardModel.Particles.wBosonWord"
+    },
+    {
+      "slug": "weak-symmetric-normalization",
+      "chapter": "mass-theory",
+      "chapterTitle": "Mass Analysis",
+      "section": "Hochschild $E_\\infty$ Strata, Ribbon Chirality, and Confinement LP Selection",
+      "block": "def:weak-symmetric-normalization",
+      "kind": "definition",
+      "lean": "qou:QOU.BraidsAndKnots.weak_symmetric_normalization"
     },
     {
       "slug": "weierstrass-projection",
@@ -2688,10 +5010,10 @@
       "slug": "wenzl-a-operator",
       "chapter": "mass-theory",
       "chapterTitle": "Mass Analysis",
-      "section": "Aether cohomology calibration",
+      "section": "Aether Cohomology and Three-Parameter Hodge Moduli",
       "block": "def:wenzl-A-operator",
       "kind": "definition",
-      "lean": "qou:QOU.BraidsAndKnots.BraidKnot.WenzlAOperator"
+      "lean": "qou:QOU.BraidKnot.OperatorValuedCombiner.WenzlAOperator"
     },
     {
       "slug": "witness-12c",
@@ -2724,7 +5046,7 @@
       "slug": "witt-vector-lift",
       "chapter": "models-of-qous",
       "chapterTitle": "Models of QOUs",
-      "section": "Lifting via Formal Groups and Witt Vectors",
+      "section": "Non-Archimedean models, formal groups, and Witt-vector lifting",
       "block": "def:witt-vector-lift",
       "kind": "definition",
       "lean": "qou:QOU.WittVectorLift"
@@ -2748,6 +5070,33 @@
       "lean": "qou:QOU.LiftingDescent.CosimplicialCrossedGroupoid.YekutieliTriple"
     },
     {
+      "slug": "young-diagram",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: combinatorics and number theory",
+      "block": "rem:glossary-young-diagram",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "young-tableau",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: combinatorics and number theory",
+      "block": "rem:glossary-young-tableau",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "z-boson",
+      "chapter": "knots-particles-confinement",
+      "chapterTitle": "Knots, Particles, and Confinement",
+      "section": "Electroweak Carriers, Light Baryonic Composites, and the Lepton Braid Ladder",
+      "block": "def:z-boson",
+      "kind": "definition",
+      "lean": "qou:QOU.StandardModel.Particles.zBosonWord"
+    },
+    {
       "slug": "z-habiro-ring",
       "chapter": "mass-theory",
       "chapterTitle": "Mass Analysis",
@@ -2757,5 +5106,10 @@
       "lean": "qou:QOU.HabiroRing.ZHabiroElement"
     }
   ],
-  "duplicates": {}
+  "duplicates": {
+    "row-delta-m-np-borromean-quadrupole": [
+      "prose:accuracy-dashboard",
+      "prose:accuracy-dashboard"
+    ]
+  }
 }

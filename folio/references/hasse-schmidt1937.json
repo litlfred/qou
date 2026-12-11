@@ -1,0 +1,37 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "hasse-schmidt1937",
+  "library": {
+    "docId": "hasse-schmidt-1937-differentialquotienten",
+    "dir": "library/hasse-schmidt-1937-differentialquotienten",
+    "pdf": "library/hasse-schmidt-1937-differentialquotienten/hasse-schmidt-1937-differentialquotienten.pdf",
+    "stage": "candidates",
+    "pages": 23,
+    "sections": 23
+  },
+  "type": "article-journal",
+  "title": "Noch eine Begründung der Theorie der höheren Differentialquotienten in einem algebraischen Funktionenkörper einer Unbestimmten",
+  "author": [
+    {
+      "family": "Hasse",
+      "given": "H."
+    },
+    {
+      "family": "Schmidt",
+      "given": "F. K."
+    }
+  ],
+  "container-title": "Journal für die reine und angewandte Mathematik",
+  "volume": "177",
+  "page": "215-237",
+  "issued": {
+    "date-parts": [
+      [
+        1937
+      ]
+    ]
+  },
+  "DOI": "10.1515/crll.1937.177.215",
+  "URL": "https://resolver.sub.uni-goettingen.de/purl?PPN243919689_0177",
+  "note": "PDF library/hasse-schmidt-1937-differentialquotienten/ — GDZ Göttingen open-access scan (LOG_0022 + LOG_0023, pp. 215–237, extracted with deu+eng OCR). Introduces iterative higher derivations (D^{(n)})_{n>=0} satisfying Leibniz and Vandermonde-binomial composition D^{(i)} ∘ D^{(j)} = C(i+j,i) D^{(i+j)} as the characteristic-free / char-p replacement for the formal exponential exp(tD) = ∑ t^n D^n / n! (Pillar 4, bean qou-oaex)."
+}

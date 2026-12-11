@@ -1,0 +1,38 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kim-kusner1993",
+  "library": {
+    "docId": "52036",
+    "dir": "library/52036",
+    "pdf": "library/52036/52036.pdf",
+    "stage": "candidates",
+    "pages": 9,
+    "sections": 9
+  },
+  "type": "article-journal",
+  "title": "Torus Knots Extremizing the Möbius Energy",
+  "author": [
+    {
+      "family": "Kim",
+      "given": "Denise"
+    },
+    {
+      "family": "Kusner",
+      "given": "Rob"
+    }
+  ],
+  "container-title": "Experimental Mathematics",
+  "volume": "2",
+  "issue": "1",
+  "page": "1-9",
+  "issued": {
+    "date-parts": [
+      [
+        1993
+      ]
+    ]
+  },
+  "DOI": "10.1080/10586458.1993.10504264",
+  "URL": "https://doi.org/10.1080/10586458.1993.10504264",
+  "note": "Verified DOI 10.1080/10586458.1993.10504264. Held at library/52036/. Rated supporting in bean qou-xjfp non-arXiv library triage (symmetric criticality and Möbius energy of torus knots and links)."
+}

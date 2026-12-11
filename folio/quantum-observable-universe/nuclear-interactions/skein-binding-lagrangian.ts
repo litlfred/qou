@@ -16,7 +16,14 @@ export default definition({
   lean: { ref: "qou:QOU.Braiding.SkeinBindingLagrangian",
     validation: "not_checked",
   },
-  uses: ["def:mass-identity", "def:categorical-hamiltonian", "prop:qou-canonical-action", "def:coulomb-charge", "conj:weinberg-angle-categorical"],
+  uses: [
+    "def:mass-identity",
+    "def:categorical-hamiltonian",
+    "prop:qou-canonical-action",
+    "def:coulomb-charge",
+    "conj:weinberg-angle-categorical",
+    "rem:skein-crossing-asymmetry",
+  ],
   authorNotes: [
     {
       kind: "note",

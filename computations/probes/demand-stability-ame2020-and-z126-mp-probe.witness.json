@@ -1,8 +1,8 @@
 {
   "engine": "mpmath+qou-clarabel-mpfr",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2026-11-28T17:29:27.731772+00:00",
-  "commitSha": "4d250c3bb4fa6f7b8f76100ede7ab63fe5ddf504",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-11-28T21:24:45.502263+00:00",
+  "commitSha": "0c84f11a29bad2d96eb540eca45ceaceebdd6298",
   "assertions": [
     {
       "name": "ame2020_all_3558_solved_mpfr",
@@ -57,7 +57,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 15,
+  "durationMs": 31,
   "computation": "demand-stability-ame2020-and-z126-mp-probe",
   "scriptFile": "demand_stability_ame2020_and_z126_mp_probe.py",
   "scriptHash": "eb842b821c0e",
@@ -69,15 +69,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "19a366969fc47ce0"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -141,5 +138,7 @@
     "dem_proton_85dps": "0.1621506633617270982961200325082415751148258591228122654737199124997506595079401261862",
     "dem_neutron_85dps": "0.2586499051652785604067899785308924771597439481481326031706701926242573411019751994859",
     "dem_he3_compound_shift_85dps": "0.1430123327697202137132770909829163307966612867927593098844995622017781709936262994725"
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

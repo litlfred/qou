@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/rem-embeddable-knot-operator-remark",
@@ -15,7 +14,8 @@
   "kind": "remark",
   "title": "Axial and transverse channels in an order-k bond",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-embeddable-knot-operator"
+    "papers/quantum-observable-universe/blocks/def-embeddable-knot-operator",
+    "papers/quantum-observable-universe/blocks/prop-bond-order-le-three"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-embeddable-knot-operator",
   "tags": [

@@ -7,6 +7,7 @@ export default remark({
   tags: ["exposition", "reeb-flow", "prime-orbits", "vortex-filaments", "classical-limit"],
   uses: [
     "def:categorical-reeb-derivation",
+    "def:reeb-charge-circle",
     "def:brings-coordinate-ring",
   ],
 });

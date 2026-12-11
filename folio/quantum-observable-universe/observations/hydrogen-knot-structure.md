@@ -45,7 +45,7 @@ $$
   \frac{q^{-1}}{[9]_q \cdot [10]_q}
 $$
 
-The antisymmetric eigenvalue of the $R$-matrix $q^{-1}$ provides the bare coupling at a single crossing. The terms $[9]_q$ and $[10]_q$ are the $q$-deformed crossing numbers of the strong ($T_{2,9}$) and weak ($T_{3,5}$) force-carrier generators. At $q = q_0$, this yields the bare value $\alpha^{-1} \approx 136.823$, which is $-0.155\%$ from CODATA. That bare value is the derived one, and it is where the parameter-free content stops. The Chern-Simons correction that would close the remaining gap is a **conjecture**, not a result: it lives in [the Chern-Simons block](#rem:em-coupling-chern-simons), not in the projection proposition cited above, and its Gram-determinant constant $\kappa$ rests on an unproved step. With the derived Witten value $\kappa \approx 1.722$ and the correction tower resummed, the proton-pinned result is $\alpha^{-1} \approx 137.035935$, still $-468$ ppb from CODATA-2022; exact closure would need $\kappa \approx 1.9153$, which differs from the Witten value by $11.2\%$. See [open problems](#rem:alpha-em-derivation-open-problems).
+The antisymmetric eigenvalue of the $R$-matrix $q^{-1}$ provides the bare coupling at a single crossing. The terms $[9]_q$ and $[10]_q$ are the $q$-deformed crossing numbers of the strong ($T_{2,9}$) and weak ($T_{3,5}$) force-carrier generators. At $q = q_0$, this yields the bare value $\alpha^{-1} \approx 136.823$, which is $-0.155\%$ from CODATA \cite{codata2022}. That bare value is the derived one, and it is where the parameter-free content stops. The Chern-Simons correction that would close the remaining gap is a **conjecture**, not a result: it lives in [the Chern-Simons block](#rem:em-coupling-chern-simons), not in the projection proposition cited above, and its Gram-determinant constant $\kappa$ rests on an unproved step. With the derived Witten value $\kappa \approx 1.722$ and the correction tower resummed, the proton-pinned result is $\alpha^{-1} \approx 137.035935$, still $-468$ ppb from CODATA-2022; exact closure would need $\kappa \approx 1.9153$, which differs from the Witten value by $11.2\%$. See [open problems](#rem:alpha-em-derivation-open-problems).
 
 The two formulations are consistent: $\tanh(\ln q) / C_{\mathrm{geom}} = q^{-1}/([9]_q \cdot [10]_q)$. This fixes $C_{\mathrm{geom}}$:
 
@@ -72,6 +72,6 @@ $$
   \text{ eV}
 $$
 
-The $1/n^2$ dependence emerges from the Skein resolution of the Hopf link at linking level $n$: the :refterm[crossing energy]{#crossing-energy} of a level-$n$ Hopf link scales as $1/n^2$ because the Seifert surface area grows as $n^2$.
+The $1/n^2$ dependence is a heuristic, not a derivation: the argument is that the :refterm[crossing energy]{#crossing-energy} of a level-$n$ Hopf link scales as $1/n^2$ because the Seifert surface area grows as $n^2$. The 13.6 eV scale is a measured input, used only at this comparison.
 
 See [Table 3](#tbl:hydrogen-knot-structure-table3-data).

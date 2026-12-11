@@ -1,5 +1,5 @@
 **$\mathfrak{Q}_\beta$ categorical-derivation precision ladder.**
-This derives the free-neutron $\beta$-decay Q-value $\mathfrak{Q}_\beta$ at the :refterm[aether]{#aether} $q_0$ via a four-rung categorical recursion. Residuals are quoted as $(\mathfrak{Q}_\beta^{\mathrm{cat}} - \mathfrak{Q}_\beta^{\mathrm{CODATA}}) / \mathfrak{Q}_\beta^{\mathrm{CODATA}}$, and the ladder approaches CODATA from above, so every rung is positive. At the muon-pin (CAL-2) $q_0$ this block is written in, the five-rung series reaches a $+0.0071$ ppm residual against CODATA; at the canonical :refterm[proton]{#categorical-proton} pin the same five rungs give $+0.0377$ ppm.
+This derives the free-neutron $\beta$-decay Q-value $\mathfrak{Q}_\beta$ at the :refterm[aether]{#aether} $q_0$ via a four-rung categorical recursion. Residuals are quoted as $(\mathfrak{Q}_\beta^{\mathrm{cat}} - \mathfrak{Q}_\beta^{\mathrm{CODATA}}) / \mathfrak{Q}_\beta^{\mathrm{CODATA}}$, and the ladder approaches CODATA \cite{codata2022} from above, so every rung is positive. At the muon-pinned (CAL-2) parameter $q_0$, the five-rung series reaches a $+0.0071$ ppm residual against CODATA; at the canonical :refterm[proton]{#categorical-proton} pin the same five rungs give $+0.0377$ ppm.
 
 $$
 \boxed{

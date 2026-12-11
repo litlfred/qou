@@ -1,8 +1,8 @@
 {
- "diagnostic_frame": "TWO-ROW (Temperley-Lieb) DIAGNOSTIC. Owner ruling 2026-10-12 (qou-uir6, options ii+iii): the convention-D values in this witness (P_total_wenzl, z = q^3/(q^2+1)) are evaluated OUTSIDE the faithful window 0 <= z <= h, where every three-row weight vanishes, so they see only the two-row quotient. They are kept unchanged as a two-row diagnostic. THE result is the faithful-window scan, computations/deltalambda/magnus-omega2-markov-window-scan.witness.json. Annotation added by hand, label only, no number changed; the producer does not emit this key yet.",
+ "diagnostic_frame": "TWO-ROW (Temperley-Lieb) DIAGNOSTIC. Owner ruling 2026-10-12 (qou-uir6, options ii+iii): the convention-D values in this witness (P_total_wenzl, z = q^3/(q^2+1)) are evaluated OUTSIDE the faithful window 0 <= z <= h, where every three-row weight vanishes, so they see only the two-row quotient. They are kept unchanged as a two-row diagnostic. THE result is the faithful-window scan, computations/deltalambda/magnus-omega2-markov-window-scan.witness.json. Emitted directly by the producer per qou-uir6; no number changed.",
  "computation": "he4-magnus-omega2-sign",
  "scriptFile": "he4_magnus_omega2_sign_sparse_probe.py",
- "computedAt": "2026-09-11T14:36:02.957293+00:00",
+ "computedAt": "2026-11-28T23:01:35.964775+00:00",
  "engine": "mpmath mpf at 140 dps; SPARSE block-diagonal seminormal (H\u2081\u2082, 77 partitions); matrix-free tr(\u03c1\u00b7\u03a9\u2082); finite-diff germ; 0 free params",
  "free_parameters": 0,
  "method": {
@@ -83,7 +83,7 @@
   "germ": "A_g = q\u00b7(\u2202_q \u03c3_g)\u00b7\u03c3_g\u207b\u00b9 (central finite diff, per 2\u00d72 block; validated vs differentiated Hecke)",
   "Omega2": "\u00bd \u03a3_{i<j} [A_{g_i},A_{g_j}] over ordered crossings, adjacent generators only (far-commutativity)",
   "density": "\u03c1(\u03b2_He4) = \u220f \u03c3_{g_i} (bare word; applied matrix-free, never materialized)",
-  "pairing": "P = \u03a3_\u03bb y_\u03bb tr(\u03c1_\u03bb \u03a9\u2082_\u03bb), y_\u03bb = d_q(\u03bb)\u00b2/[n]_q!, \u03bb \u22a2 12"
+  "pairing": "P = \u03a3_\u03bb w(\u03bb) tr(\u03c1_\u03bb \u03a9\u2082_\u03bb), \u03bb \u22a2 12, on both weight families: w = d_q(\u03bb)\u00b2/[n]_q! (quantum Plancherel) \u2192 P_total; w = y_\u03bb (Wenzl bridge, production Markov weight) \u2192 P_total_wenzl, the headline arm"
  },
  "results": {
   "per_partition": [
@@ -1181,7 +1181,7 @@
    }
   ],
   "weight_family": "quantum_plancherel_dq2_over_n_factorial",
-  "weight_family_note": "NOT the Wenzl y_lambda used by the production Markov trace. AGENTS.md forbids conflating y_lambda / w_lambda / w~_lambda, which are distinct at q != 1. Re-weighting this witness's own per-partition tr(rho.Omega2) with the Wenzl bridge weight leaves the sign of P_total unchanged \u2014 measured in magnus_omega2_weight_family_robustness_probe.py.",
+  "weight_family_note": "The `y_lambda` column of `per_partition` holds the quantum Plancherel measure d_q(lambda)^2/[n]_q!, NOT the Wenzl y_lambda used by the production Markov trace. AGENTS.md forbids conflating y_lambda / w_lambda / w~_lambda, which are distinct at q != 1, and these two are not a rescaling of one another: the Wenzl weight carries the level r = 2 row cap (bean qou-fq0f) that zeroes every shape with >= 3 rows, and is a normalised Markov trace with tr(1) = 1 at every n, whereas Plancherel's tr(1) drifts from 11.1 to 6751.5 over n = 6 to 12. Both arms are computed here from the SAME per-partition tr(rho.Omega2): P_total (Plancherel) and P_total_wenzl (headline). On this atom they DISAGREE in sign. Across A = 2, 3, 4 the Plancherel arm runs -, +, + (one sign change, between deuteron and triton) and the Wenzl arm runs -, -, - (no sign change anywhere). The A-dependent sign change the programme targets is therefore exhibited by the Plancherel arm and NOT by the production Wenzl/Markov weight. Choosing the measure BECAUSE it yields the wanted sign would be fitting (AGENTS.md: selection against the target), so the honest reading is that under the production weight the sign change is not exhibited in A = 2, 3, 4. Which measure is the correct pairing for a Magnus Omega2 question is bean qou-za3q decision 1, still OPEN. Measured in magnus_omega2_weight_family_robustness_probe.py; analysed in docs/audits/2026-09-07-magnus-omega2-weight-family-analysis.md.",
   "headline_pairing": "P_total_wenzl",
   "P_total_wenzl": "-20.4664814280760215926673194161937848619233542784979214549233",
   "P_total_wenzl_sign": -1,
@@ -1195,6 +1195,12 @@
   "A2_P_total_sign": -1,
   "A3_P_total_sign": 1,
   "sign_flip_vs_A3": false,
+  "A2_P_total_wenzl_sign": -1,
+  "A3_P_total_wenzl_sign": -1,
+  "sign_flip_vs_A3_wenzl": false,
+  "sign_vs_A_map_plancherel": "A2=-1 A3=+1 A4=+1",
+  "sign_vs_A_map_wenzl": "A2=-1 A3=-1 A4=-1",
+  "sign_vs_A_maps_agree": true,
   "sign_vs_A": {
    "A2": -1,
    "A3": 1,
@@ -1203,13 +1209,13 @@
   "germ_hecke_check_worst_residual": null,
   "germ_hecke_check_partitions_measured": 0
  },
- "verdict": "NO MOVE AT A=4 \u2014 P(A=4) is POSITIVE, the same sign as A=3 (A2=-1 A3=+1 A4=+1), while A=2 was negative, so the single sign change sits between A=2 and A=3 and NOT at the alpha particle. Control tr_M(\u03a9\u2082)=0 holds; per-partition sign-indefinite (33+/42-). scope-(a): dimensionless SIGN datum; NOT a MeV (open \u0394_\u03bb gate), NOT a physical binding-sign convention (qou-v7ro/#6077, cited not re-derived).",
+ "verdict": "NO MOVE AT A=4 ON THE PLANCHEREL ARM \u2014 P(A=4) is POSITIVE, the same sign as A=3 (A2=-1 A3=+1 A4=+1), while A=2 was negative, so the single sign change sits between A=2 and A=3 and NOT at the alpha particle. The headline Wenzl/Markov arm gives the SAME shape (A2=-1 A3=-1 A4=-1), so this verdict does not depend on the open choice of pairing measure (bean qou-za3q decision 1). Control tr_M(\u03a9\u2082)=0 holds (weight-independently); per-partition sign-indefinite (33+/42-). scope-(a): dimensionless SIGN datum; NOT a MeV (open \u0394_\u03bb gate), NOT a physical binding-sign convention (qou-v7ro/#6077, cited not re-derived).",
  "scope": "scope-(a): decides the A=4 SIGN of tr_M(\u03c1\u00b7\u03a9\u2082) and its place in the sign-vs-A map (A=2,3,4). Dimensionless structural datum. Does NOT reproduce any MeV (open \u0394_\u03bb gate \u2014 a number would be a fit). Does NOT assert a physical binding-sign convention (qou-v7ro / PR #6077, cited not re-derived). No fit; nothing inverted; nothing wired.",
  "wired": false,
  "notes": "Sparse/matrix-free route (owner directive 2026-08-30) extending the A=2 deuteron (qou-dp32) and A=3 triton (PR #6107) Magnus-sign probes to the alpha particle (H\u2081\u2082). Same construction; feasible only because block-diagonal generators + far-commutativity + matrix-free trace avoid the dense 7700\u00b2 OOM. \u2074He word atom_braid_word_3A(2,2) (qou-oppb). Cites qou-v7ro/#6077 for the sign convention.",
- "scriptHash": "2ec5101fe7ef",
- "scriptCommitSha": "87bf883793d02a378b6ce38b3627293995758317",
- "commitSha": "b4dbaacd9e13d76f0c6d3adead7db0b1d3625fcd",
+ "scriptHash": "d398de18f4bb",
+ "scriptCommitSha": "7ce040db4262798199db094de901e98a418f362c",
+ "commitSha": "7ce040db4262798199db094de901e98a418f362c",
  "durationMs": 0,
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736"

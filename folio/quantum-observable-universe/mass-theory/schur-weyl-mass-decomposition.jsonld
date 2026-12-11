@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/prop-schur-weyl-mass-decomposition",
@@ -18,6 +17,14 @@
     "papers/quantum-observable-universe/blocks/prop-markov-pair-z2",
     "papers/quantum-observable-universe/blocks/prop-shell-schur-weyl-self-duality"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-schur-weyl-mass-decomposition"
+  ],
+  "cites": [
+    "references/wenzl1988",
+    "references/jimbo1986",
+    "references/macdonald1995"
+  ],
   "tags": [
     "schur-weyl",
     "wedderburn",
@@ -26,7 +33,7 @@
     "partition",
     "hecke-algebra"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.SchurWeylMassDecomposition",
+  "leanRef": "qou:QOU.BraidKnot.SchurWeylMassDecomposition",
   "text": "schur-weyl-mass-decomposition.md",
   "leanSource": "schur-weyl-mass-decomposition.lean",
   "provenance": "authored"

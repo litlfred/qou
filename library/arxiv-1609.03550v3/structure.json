@@ -1,0 +1,1841 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-1609.03550v3",
+ "source": {
+  "file": "1609.03550v3.pdf",
+  "sha256": "d9b63faf88f4c84d1442057597b338651f09a468df12935b139b6f67b11f4b6c",
+  "bytes": 16726149,
+  "pages": 91,
+  "text_source": "embedded",
+  "extractor": "pymupdf",
+  "mtime": "2026-11-28T21:36:00Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "1609.03550",
+   "version": "3",
+   "primary_class": "math.AP",
+   "stamp_date": "11 Mar 2017"
+  },
+  "doi": null,
+  "title": "MATHEMATICAL STUDY OF SCATTERING RESONANCES",
+  "authors_raw": "MACIEJ ZWORSKI",
+  "title_lines": [
+   "MATHEMATICAL STUDY OF SCATTERING RESONANCES"
+  ],
+  "abstract": null,
+  "docinfo": {
+   "Producer": "pdfTeX-1.40.17",
+   "Creator": "LaTeX with hyperref package",
+   "CreationDate": "D:20181118174333Z"
+  },
+  "title_raw": "MATHEMATICAL STUDY OF SCATTERING RESONANCES",
+  "title_source": "text",
+  "title_verified": false,
+  "title_evidence": {
+   "heading": "MATHEMATICAL STUDY OF SCATTERING RESONANCES Contents Introduction Motivation from quantum mechanics Scattering of waves in one dimension Resonances in the semiclassical limit Other examples from physics and engineering Potential scattering in three dimensions The free resolvent Meromorphic continuat",
+   "outline": "1. Introduction",
+   "text": "MATHEMATICAL STUDY OF SCATTERING RESONANCES",
+   "corroborated_by": [],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Introduction",
+   "page": 2,
+   "source": "outline",
+   "number": "1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "2"
+  },
+  {
+   "level": 2,
+   "title": "Motivation from quantum mechanics",
+   "page": 4,
+   "source": "outline",
+   "number": "1.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "4"
+  },
+  {
+   "level": 2,
+   "title": "Scattering of waves in one dimension",
+   "page": 7,
+   "source": "outline",
+   "number": "1.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "7"
+  },
+  {
+   "level": 2,
+   "title": "Resonances in the semiclassical limit",
+   "page": 8,
+   "source": "outline",
+   "number": "1.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "8"
+  },
+  {
+   "level": 2,
+   "title": "Other examples from physics and engineering",
+   "page": 11,
+   "source": "outline",
+   "number": "1.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "11"
+  },
+  {
+   "level": 1,
+   "title": "Potential scattering in three dimensions",
+   "page": 13,
+   "source": "outline",
+   "number": "2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "13"
+  },
+  {
+   "level": 2,
+   "title": "The free resolvent",
+   "page": 14,
+   "source": "outline",
+   "number": "2.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "14"
+  },
+  {
+   "level": 2,
+   "title": "Meromorphic continuation and definition of resonances",
+   "page": 16,
+   "source": "outline",
+   "number": "2.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "16"
+  },
+  {
+   "level": 2,
+   "title": "Upper bound on the number of resonances",
+   "page": 19,
+   "source": "outline",
+   "number": "2.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "19"
+  },
+  {
+   "level": 2,
+   "title": "Resonance free regions",
+   "page": 23,
+   "source": "outline",
+   "number": "2.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "23"
+  },
+  {
+   "level": 2,
+   "title": "Resonance expansions of scattered waves",
+   "page": 27,
+   "source": "outline",
+   "number": "2.5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "27"
+  },
+  {
+   "level": 2,
+   "title": "Complex scaling in dimension one",
+   "page": 32,
+   "source": "outline",
+   "number": "2.6",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "32"
+  },
+  {
+   "level": 2,
+   "title": "Other results and open problems",
+   "page": 36,
+   "source": "outline",
+   "number": "2.7",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "36"
+  },
+  {
+   "level": 1,
+   "title": "Some recent developments",
+   "page": 37,
+   "source": "outline",
+   "number": "3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "37"
+  },
+  {
+   "level": 2,
+   "title": "Meromorphic continuation in geometric scattering",
+   "page": 38,
+   "source": "outline",
+   "number": "3.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "38"
+  },
+  {
+   "level": 2,
+   "title": "Resonance free regions",
+   "page": 45,
+   "source": "outline",
+   "number": "3.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "45"
+  },
+  {
+   "level": 2,
+   "title": "Resonance expansions in general relativity",
+   "page": 55,
+   "source": "outline",
+   "number": "3.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "55"
+  },
+  {
+   "level": 2,
+   "title": "Upper bounds on the number of resonances: fractal Weyl laws",
+   "page": 59,
+   "source": "outline",
+   "number": "3.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "59"
+  },
+  {
+   "level": 1,
+   "title": "Pollicott\u2013Ruelle resonances from a scattering theory viewpoint",
+   "page": 64,
+   "source": "outline",
+   "number": "4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "64"
+  },
+  {
+   "level": 2,
+   "title": "Anosov dynamical systems",
+   "page": 66,
+   "source": "outline",
+   "number": "4.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "66"
+  },
+  {
+   "level": 2,
+   "title": "Definition of Pollicott\u2013Ruelle resonances",
+   "page": 67,
+   "source": "outline",
+   "number": "4.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "67"
+  },
+  {
+   "level": 2,
+   "title": "Connections to dynamical zeta functions",
+   "page": 72,
+   "source": "outline",
+   "number": "4.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "72"
+  },
+  {
+   "level": 2,
+   "title": "Distribution of Pollicott\u2013Ruelle resonances",
+   "page": 77,
+   "source": "outline",
+   "number": "4.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "77"
+  },
+  {
+   "level": 1,
+   "title": "References",
+   "page": 79,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "79"
+  }
+ ],
+ "toc_source": "outline",
+ "toc_undetermined_reason": null,
+ "figures": [
+  {
+   "kind": "figure",
+   "number": "1",
+   "title": "A scanning tunneling microscope (STM) spectrum is a plot of dI/dV (I being the current) as a function of bias voltage V . According to the basic theory of STM, this re\ufb02ects the sample density of states as a function of energy with respect to the Fermi energy (at V = 0). This spectrum shows the serie",
+   "page": 2,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "2"
+  },
+  {
+   "kind": "figure",
+   "number": "2",
+   "title": "The experimental set-up for the study of the fractal Weyl law [P\u221712] and of the distribution of resonance widths [B\u221713]. On the left panel below the resonances for the aspect ration 5.5 in the complex k-plane are shown as well as the distribution of the imaginary parts of k in the right panel. The o",
+   "page": 4,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "4"
+  },
+  {
+   "kind": "figure",
+   "number": "3",
+   "title": "If U(t) is a propagator and f, g are states then the correlation (the evolution of f measured by g) is given by \u03c1f,g(t) = \u27e8U(t)f, g\u27e9. For instance the evolution could come from a \ufb02ow \u03d5t : M \u2192M on a compact manifold, U(t)f(x) = f(\u03d5\u2212t(x)). The power spectrum of correlations is given by b\u03c1f,g(\u03bb) :=",
+   "page": 5,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "5"
+  },
+  {
+   "kind": "figure",
+   "number": "4",
+   "title": "A simple one dimensional potential with resonances shown in",
+   "page": 7,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "7"
+  },
+  {
+   "kind": "figure",
+   "number": "5",
+   "title": "Same potential is used to see propagation, trapping and tunneling of a wave in Figure 6",
+   "page": 7,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "7"
+  },
+  {
+   "kind": "figure",
+   "number": "6",
+   "title": "A solution of the wave equation \u22022",
+   "page": 7,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "7"
+  },
+  {
+   "kind": "figure",
+   "number": "7",
+   "title": "The plot of u(0, t) showing oscillations and decay of the solution from Figure 6 in the interaction region. The principal decay rate of the wave is determined by the resonance(s) closest to the real axis. For that we need to justify the expansion (1.2) \u2013 see Theorem 5",
+   "page": 8,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "8"
+  },
+  {
+   "kind": "figure",
+   "number": "8",
+   "title": "Resonances for the sphere in three dimensions. For each spherical momentum \u2113they are given by solutions of H(2)",
+   "page": 9,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "9"
+  },
+  {
+   "kind": "figure",
+   "number": "9",
+   "title": "Resonances corresponding to di\ufb00erent dynamical phenomena as poles of continuation of the resolvent \u03bb \u2192(\u2212h2\u22022",
+   "page": 10,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "10"
+  },
+  {
+   "kind": "figure",
+   "number": "10",
+   "title": "Distribution of resonance width (decay rates) for a three disc scatterer [B\u221713] in a symmetry reduced microwave model shown in Figure 2: the plots show the density of values of resonance width, Im k, for a range of",
+   "page": 11,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "11"
+  },
+  {
+   "kind": "figure",
+   "number": "11",
+   "title": "A MEMS device on the left has resonances investigated using the complex scaling/perfectly matched layer methods [BG05] \u2013 see \u00a72.6. A numerically constructed resonant state for the elasticity operator used to model the system \u2013 see De\ufb01nition 2 for a simpler case \u2013 is shown on the right",
+   "page": 12,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "12"
+  },
+  {
+   "kind": "figure",
+   "number": "12",
+   "title": "Left:",
+   "page": 12,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "12"
+  },
+  {
+   "kind": "figure",
+   "number": "13",
+   "title": "Left: Parameter (denoted by \u03b4) dependence of power spectra of El Ni\u02dcno models considered in [C\u221714]. Right: the dependence of the spectral gap on the same parameter \u03b4; here the resonance of maps obtained by using Markov partitions are presented and they lie inside of the unit disk. The resonance for",
+   "page": 13,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "13"
+  },
+  {
+   "kind": "figure",
+   "number": "14",
+   "title": "An illustration of the results of [Ga14],[Ga16a]",
+   "page": 26,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "26"
+  },
+  {
+   "kind": "figure",
+   "number": "15",
+   "title": "Here a cavity is connected to the exterior through a neck of width \u03b5. A recent breakthrough by Duyckaerts\u2013Grigis\u2013Martinez [DGM15] provided precise asymptotics (as \u03b5 \u21920) of the resonance width associated to the lowest mode of the cavity",
+   "page": 27,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "27"
+  },
+  {
+   "kind": "figure",
+   "number": "16",
+   "title": "The contour used to obtain the resonance expansion",
+   "page": 30,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "30"
+  },
+  {
+   "kind": "figure",
+   "number": "17",
+   "title": "Curve \u0393 used in complex scaling. The curve is given by x 7\u2192 x + ig(x) for a C\u221efunction g satisfying g(x) = 0 for \u2212R \u2264x \u2264R and g(x) = x tan \u03b8 for |x| su\ufb03ciently large, where \u03b8 is a given constant",
+   "page": 33,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "33"
+  },
+  {
+   "kind": "figure",
+   "number": "18",
+   "title": "Curve \u0393 used in PML computations \u2013 see [BG05] and references given there. A typical curve is given by a function R \u220bx 7\u2192x + ig(x) where",
+   "page": 35,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "35"
+  },
+  {
+   "kind": "figure",
+   "number": "19",
+   "title": "Left: surfaces X(\u21131, \u21132, \u21133) with three funnels determined by lengths of the geodesic boundaries of the funnels (3.2) \u2013 see [Bo16, \u00a716.2.1]",
+   "page": 39,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "39"
+  },
+  {
+   "kind": "figure",
+   "number": "20",
+   "title": "The meromorphic continuation (3.21): The resonances of P are identi\ufb01ed with the eigenvalues the scaled operator P\u03b8 constructed by a higher dimensional version of the method presented in \u00a72.6. Resonances are studied near a \ufb01xed energy level in a neighbourhood of size depending on h",
+   "page": 45,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "45"
+  },
+  {
+   "kind": "figure",
+   "number": "21",
+   "title": "Left: resonances for X(6, 7, 7) and Y (7, 7, \u03c0/2) from [Dy16b, Appendix] (see Figure 19 for the de\ufb01nition and picture of these surfaces; here",
+   "page": 50,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "50"
+  },
+  {
+   "kind": "figure",
+   "number": "22",
+   "title": "A schematic presentation of the results of [Dy15a] for an operator \u2212\u2206g with an r-normally hyperbolic trapped set. Here R = 1/h and we use the",
+   "page": 51,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "51"
+  },
+  {
+   "kind": "figure",
+   "number": "23",
+   "title": "Left: a schematic representation of an open baker map (a piece-",
+   "page": 53,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "53"
+  },
+  {
+   "kind": "figure",
+   "number": "24",
+   "title": "Left: numerically computed admissible range of parameters for the subextremal Kerr\u2013de Sitter black hole (light shaded) and the range to which the resonance expansions of [Dy15b] apply",
+   "page": 56,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "56"
+  },
+  {
+   "kind": "figure",
+   "number": "25",
+   "title": "The top \ufb01gure shows the phase portrait for the Hamiltonian",
+   "page": 60,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "60"
+  },
+  {
+   "kind": "figure",
+   "number": "26",
+   "title": "Top: histogram of imaginary parts of resonances of a three discs",
+   "page": 62,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "62"
+  },
+  {
+   "kind": "figure",
+   "number": "27",
+   "title": "Scattering in Rn and Anosov \ufb02ows on a compact manifold M: the classical Hamiltonians in phase space (now a \u201cdouble phase space\u201d in",
+   "page": 65,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "65"
+  },
+  {
+   "kind": "figure",
+   "number": "28",
+   "title": "A schematic representation of the \ufb02ow on the compacti\ufb01cation of T \u2217M, T",
+   "page": 69,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "69"
+  },
+  {
+   "kind": "figure",
+   "number": "29",
+   "title": "A schematic presentation of the results in Theorems 16. Pollicott\u2013Ruelle resonances of the generator of the \ufb02ow X (denoted by red asterisks) are approximated by the eigenvalues of X/i + i\u03b5\u2206g (denoted by blue circles) uniformly on compact sets. The asymptotic resonance free strip is uniform with resp",
+   "page": 72,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "72"
+  }
+ ],
+ "pages": [
+  {
+   "physical": 1,
+   "label": "1",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 2,
+   "label": "2",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "3",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "4",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "5",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 6,
+   "label": "6",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 7,
+   "label": "7",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 8,
+   "label": "8",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 9,
+   "label": "9",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 10,
+   "label": "10",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 11,
+   "label": "11",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 12,
+   "label": "12",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 13,
+   "label": "13",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 14,
+   "label": "14",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 15,
+   "label": "15",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 16,
+   "label": "16",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 17,
+   "label": "17",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 18,
+   "label": "18",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 19,
+   "label": "19",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 20,
+   "label": "20",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 21,
+   "label": "21",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 22,
+   "label": "22",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 23,
+   "label": "23",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 24,
+   "label": "24",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 25,
+   "label": "25",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 26,
+   "label": "26",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 27,
+   "label": "27",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 28,
+   "label": "28",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 29,
+   "label": "29",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 30,
+   "label": "30",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 31,
+   "label": "31",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 32,
+   "label": "32",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 33,
+   "label": "33",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 34,
+   "label": "34",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 35,
+   "label": "35",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 36,
+   "label": "36",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 37,
+   "label": "37",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 38,
+   "label": "38",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 39,
+   "label": "39",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 40,
+   "label": "40",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 41,
+   "label": "41",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 42,
+   "label": "42",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 43,
+   "label": "43",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 44,
+   "label": "44",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 45,
+   "label": "45",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 46,
+   "label": "46",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 47,
+   "label": "47",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 48,
+   "label": "48",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 49,
+   "label": "49",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 50,
+   "label": "50",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 51,
+   "label": "51",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 52,
+   "label": "52",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 53,
+   "label": "53",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 54,
+   "label": "54",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 55,
+   "label": "55",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 56,
+   "label": "56",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 57,
+   "label": "57",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 58,
+   "label": "58",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 59,
+   "label": "59",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 60,
+   "label": "60",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 61,
+   "label": "61",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 62,
+   "label": "62",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 63,
+   "label": "63",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 64,
+   "label": "64",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 65,
+   "label": "65",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 66,
+   "label": "66",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 67,
+   "label": "67",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 68,
+   "label": "68",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 69,
+   "label": "69",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 70,
+   "label": "70",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 71,
+   "label": "71",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 72,
+   "label": "72",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 73,
+   "label": "73",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 74,
+   "label": "74",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 75,
+   "label": "75",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 76,
+   "label": "76",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 77,
+   "label": "77",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 78,
+   "label": "78",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 79,
+   "label": "79",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 80,
+   "label": "80",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 81,
+   "label": "81",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 82,
+   "label": "82",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 83,
+   "label": "83",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 84,
+   "label": "84",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 85,
+   "label": "85",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 86,
+   "label": "86",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 87,
+   "label": "87",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 88,
+   "label": "88",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 89,
+   "label": "89",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 90,
+   "label": "90",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 91,
+   "label": "91",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 2,
+   "n_chars": 2309,
+   "n_words": 390,
+   "label_start": "1",
+   "label_end": "2"
+  },
+  {
+   "id": "sec-000-1-introduction",
+   "number": "1",
+   "title": "Introduction",
+   "level": 1,
+   "page_start": 2,
+   "page_end": 4,
+   "n_chars": 4666,
+   "n_words": 724,
+   "label_start": "2",
+   "label_end": "4"
+  },
+  {
+   "id": "sec-001-11-motivation-from-quantum-mechanics",
+   "number": "1.1",
+   "title": "Motivation from quantum mechanics",
+   "level": 2,
+   "page_start": 4,
+   "page_end": 6,
+   "n_chars": 4112,
+   "n_words": 728,
+   "label_start": "4",
+   "label_end": "6"
+  },
+  {
+   "id": "sec-002-12-scattering-of-waves-in-one-dimension",
+   "number": "1.2",
+   "title": "Scattering of waves in one dimension",
+   "level": 2,
+   "page_start": 6,
+   "page_end": 8,
+   "n_chars": 2013,
+   "n_words": 364,
+   "label_start": "6",
+   "label_end": "8"
+  },
+  {
+   "id": "sec-003-13-resonances-in-the-semiclassical-limit",
+   "number": "1.3",
+   "title": "Resonances in the semiclassical limit",
+   "level": 2,
+   "page_start": 8,
+   "page_end": 11,
+   "n_chars": 6587,
+   "n_words": 1533,
+   "label_start": "8",
+   "label_end": "11"
+  },
+  {
+   "id": "sec-004-14-other-examples-from-physics-and-engineering",
+   "number": "1.4",
+   "title": "Other examples from physics and engineering",
+   "level": 2,
+   "page_start": 11,
+   "page_end": 13,
+   "n_chars": 4381,
+   "n_words": 716,
+   "label_start": "11",
+   "label_end": "13"
+  },
+  {
+   "id": "sec-005-2-potential-scattering-in-three-dimensions",
+   "number": "2",
+   "title": "Potential scattering in three dimensions",
+   "level": 1,
+   "page_start": 13,
+   "page_end": 14,
+   "n_chars": 852,
+   "n_words": 153,
+   "label_start": "13",
+   "label_end": "14"
+  },
+  {
+   "id": "sec-006-21-the-free-resolvent",
+   "number": "2.1",
+   "title": "The free resolvent",
+   "level": 2,
+   "page_start": 14,
+   "page_end": 16,
+   "n_chars": 4042,
+   "n_words": 804,
+   "label_start": "14",
+   "label_end": "16"
+  },
+  {
+   "id": "sec-007-22-meromorphic-continuation-and-definition-of-re",
+   "number": "2.2",
+   "title": "Meromorphic continuation and definition of resonances",
+   "level": 2,
+   "page_start": 16,
+   "page_end": 19,
+   "n_chars": 5357,
+   "n_words": 1067,
+   "label_start": "16",
+   "label_end": "19"
+  },
+  {
+   "id": "sec-008-23-upper-bound-on-the-number-of-resonances",
+   "number": "2.3",
+   "title": "Upper bound on the number of resonances",
+   "level": 2,
+   "page_start": 19,
+   "page_end": 23,
+   "n_chars": 7769,
+   "n_words": 1449,
+   "label_start": "19",
+   "label_end": "23"
+  },
+  {
+   "id": "sec-009-24-resonance-free-regions",
+   "number": "2.4",
+   "title": "Resonance free regions",
+   "level": 2,
+   "page_start": 23,
+   "page_end": 27,
+   "n_chars": 8064,
+   "n_words": 1398,
+   "label_start": "23",
+   "label_end": "27"
+  },
+  {
+   "id": "sec-010-25-resonance-expansions-of-scattered-waves",
+   "number": "2.5",
+   "title": "Resonance expansions of scattered waves",
+   "level": 2,
+   "page_start": 27,
+   "page_end": 32,
+   "n_chars": 7831,
+   "n_words": 1513,
+   "label_start": "27",
+   "label_end": "32"
+  },
+  {
+   "id": "sec-011-26-complex-scaling-in-dimension-one",
+   "number": "2.6",
+   "title": "Complex scaling in dimension one",
+   "level": 2,
+   "page_start": 32,
+   "page_end": 36,
+   "n_chars": 7040,
+   "n_words": 1293,
+   "label_start": "32",
+   "label_end": "36"
+  },
+  {
+   "id": "sec-012-27-other-results-and-open-problems",
+   "number": "2.7",
+   "title": "Other results and open problems",
+   "level": 2,
+   "page_start": 36,
+   "page_end": 37,
+   "n_chars": 3238,
+   "n_words": 546,
+   "label_start": "36",
+   "label_end": "37"
+  },
+  {
+   "id": "sec-013-3-some-recent-developments",
+   "number": "3",
+   "title": "Some recent developments",
+   "level": 1,
+   "page_start": 37,
+   "page_end": 38,
+   "n_chars": 2686,
+   "n_words": 413,
+   "label_start": "37",
+   "label_end": "38"
+  },
+  {
+   "id": "sec-014-31-meromorphic-continuation-in-geometric-scatter",
+   "number": "3.1",
+   "title": "Meromorphic continuation in geometric scattering",
+   "level": 2,
+   "page_start": 38,
+   "page_end": 45,
+   "n_chars": 15569,
+   "n_words": 2800,
+   "label_start": "38",
+   "label_end": "45"
+  },
+  {
+   "id": "sec-015-32-resonance-free-regions",
+   "number": "3.2",
+   "title": "Resonance free regions",
+   "level": 2,
+   "page_start": 45,
+   "page_end": 55,
+   "n_chars": 20859,
+   "n_words": 3837,
+   "label_start": "45",
+   "label_end": "55"
+  },
+  {
+   "id": "sec-016-33-resonance-expansions-in-general-relativity",
+   "number": "3.3",
+   "title": "Resonance expansions in general relativity",
+   "level": 2,
+   "page_start": 55,
+   "page_end": 59,
+   "n_chars": 8830,
+   "n_words": 1608,
+   "label_start": "55",
+   "label_end": "59"
+  },
+  {
+   "id": "sec-017-34-upper-bounds-on-the-number-of-resonances-frac",
+   "number": "3.4",
+   "title": "Upper bounds on the number of resonances: fractal Weyl laws",
+   "level": 2,
+   "page_start": 59,
+   "page_end": 64,
+   "n_chars": 11480,
+   "n_words": 2010,
+   "label_start": "59",
+   "label_end": "64"
+  },
+  {
+   "id": "sec-018-4-pollicottruelle-resonances-from-a-scattering-t",
+   "number": "4",
+   "title": "Pollicott\u2013Ruelle resonances from a scattering theory viewpoint",
+   "level": 1,
+   "page_start": 64,
+   "page_end": 66,
+   "n_chars": 4130,
+   "n_words": 736,
+   "label_start": "64",
+   "label_end": "66"
+  },
+  {
+   "id": "sec-019-41-anosov-dynamical-systems",
+   "number": "4.1",
+   "title": "Anosov dynamical systems",
+   "level": 2,
+   "page_start": 66,
+   "page_end": 67,
+   "n_chars": 2706,
+   "n_words": 486,
+   "label_start": "66",
+   "label_end": "67"
+  },
+  {
+   "id": "sec-020-42-definition-of-pollicottruelle-resonances",
+   "number": "4.2",
+   "title": "Definition of Pollicott\u2013Ruelle resonances",
+   "level": 2,
+   "page_start": 67,
+   "page_end": 72,
+   "n_chars": 10182,
+   "n_words": 1880,
+   "label_start": "67",
+   "label_end": "72"
+  },
+  {
+   "id": "sec-021-43-connections-to-dynamical-zeta-functions",
+   "number": "4.3",
+   "title": "Connections to dynamical zeta functions",
+   "level": 2,
+   "page_start": 72,
+   "page_end": 77,
+   "n_chars": 9902,
+   "n_words": 1773,
+   "label_start": "72",
+   "label_end": "77"
+  },
+  {
+   "id": "sec-022-44-distribution-of-pollicottruelle-resonances",
+   "number": "4.4",
+   "title": "Distribution of Pollicott\u2013Ruelle resonances",
+   "level": 2,
+   "page_start": 77,
+   "page_end": 79,
+   "n_chars": 5534,
+   "n_words": 981,
+   "label_start": "77",
+   "label_end": "79"
+  },
+  {
+   "id": "sec-023-references",
+   "number": null,
+   "title": "References",
+   "level": 1,
+   "page_start": 79,
+   "page_end": 91,
+   "n_chars": 39663,
+   "n_words": 5553,
+   "label_start": "79",
+   "label_end": "91"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 24,
+  "toc_inferred_entries": 0,
+  "figure_entries": 29,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "toc_alignment": {
+   "listed_not_found": {
+    "count": 0,
+    "items": []
+   },
+   "found_not_listed": {
+    "count": 0,
+    "items": []
+   },
+   "page_mismatch": {
+    "count": 0,
+    "items": []
+   }
+  },
+  "sections": 25,
+  "chars_total": 199802,
+  "furniture_lines_stripped": 0
+ }
+}

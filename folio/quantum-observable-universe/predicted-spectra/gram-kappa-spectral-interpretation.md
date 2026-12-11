@@ -6,7 +6,7 @@ $$
   \kappa \;\approx\; 1.722.
 $$
 
-No committed producer reproduces this evaluation, and the product it evaluates is not yet well defined ([open conjecture](#conj:gram-determinant-plancherel-ratio)), so its agreement with the value computed from the [Gram determinants](#def:cs-gram-determinant-ratio) is unverified.
+No independent symbolic evaluation reproduces this figure, and the product it evaluates is not yet well defined ([open conjecture](#conj:gram-determinant-plancherel-ratio)), so its agreement with the value computed from the [Gram determinants](#def:cs-gram-determinant-ratio) is unverified.
 
 **Structural comparison.**
 

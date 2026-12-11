@@ -27,7 +27,7 @@
   level down: there the danger was `Realises := fun _ _ => False`, here it is `Realises`
   holding only of the empty triangulation.
 
-  -- Ref: [thurston1978] Ch. 4
+  -- Ref: [thurston1978] Ch. 4, §§4.1–4.4 and Ch. 7, §§7.1–7.2 — held copy, library/thurston
   -- Ref: [futer-gueritaud-angled] Def 2.4, Prop 2.5 (gluing equations give the hyperbolic metric); Thm 1.2 (complete structure = critical point of volume on angle structures) — held copy
   -- Ref: [neumann-zagier1985] §2
 -/
@@ -36,7 +36,7 @@ import QOU.Transcendental.BraidKnotOctonion.ManifoldVolumeBridge
 
 namespace QOU.MathlibExt.ManifoldVolumePositive
 
-open QOU.MathlibExt QOU.Archimedean
+open QOU.MathlibExt QOU.Archimedean _root_.DilogReflection _root_.ClausenFunctionMathlibFiller _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint
 
 /-- **A nonempty ideal triangulation has strictly positive volume.**
 

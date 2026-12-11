@@ -1,0 +1,24 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "murasugi-1958-genus-alternating-knot-ii",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "80f82feebab34b2462b31fd9d8289e6eb6d65a9eb40a49eca47a829b83b661de",
+  "file": "murasugi-1958-genus-alternating-knot-ii.pdf"
+ },
+ "provenance": {
+  "title": "On the genus of the alternating knot, II",
+  "authors": "By Kunio MURASUGI",
+  "arxiv": null,
+  "doi": null
+ },
+ "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
+ "summary": {
+  "candidates": 0,
+  "by_kind": {},
+  "formalization_candidates": 0
+ },
+ "candidates": []
+}

@@ -45,8 +45,8 @@ annihilator $(\alpha_{4_1}, \alpha_{5_2}, \alpha_{\mathbb{B}_3}) \neq (0, 0, 0)$
    - Over $\mathbb{Q}$, $\mathbb{Q}$-linear independence of the algebraic prefactors $(1, \omega_{4_1}, \omega_{5_2})$
      forces $\alpha_{4_1} = \alpha_{5_2} = \alpha_{\mathbb{B}_3} = 0$ even at a single odd rung.
 
--- Ref: [ohtsuki-2016] Ohtsuki, Quantum Topol. 7 (2016), 669-735
--- Ref: [neumann-zagier-1985] Neumann & Zagier, Topology 24 (1985), 307-332
+-- Ref: [ohtsuki2016] Ohtsuki, Quantum Topol. 7 (2016), 669-735
+-- Ref: [neumann-zagier1985] Neumann & Zagier, Topology 24 (1985), 307-332, §4, Lemma 4.1(b)
 -- Ref: [manuscript] computations/qbeta/joint_ohtsuki_graded_tower_annihilator_probe.py
 -/
 import QOU.Nuclear.OhtsukiTowerBarParity

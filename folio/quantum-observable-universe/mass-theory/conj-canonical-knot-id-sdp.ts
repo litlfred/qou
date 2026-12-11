@@ -2,6 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   authorNotes: [
+    { kind: "caveat", date: "2026-11-28", body: "Conjecture audit M1: the identification selects a knot per isotope by agreement with the measured value, which is selection against the target (no fitting except CAL-1/2/3). The Lean instances use placeholder data. Candidate for retirement; that is an owner decision.", see: "docs/audits/2026-11-28-conjecture-audit-M1.md" },
     {
       kind: "caveat",
       date: "2026-08-31",
@@ -76,6 +77,6 @@ export default conjecture({
     // it now carries the interior hypothesis `dualSlack.PosDef` and
     // is axiom-free.  This manifest cites the proven concrete
     // instance either way.
-    ref: "qou:QOU.BraidsAndKnots.BraidKnot.CanonicalKnotIdSDP",
+    ref: "qou:QOU.BraidKnot.CanonicalKnotIdSDP",
   },
 });

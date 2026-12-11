@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:fivetwo-envelope-transport",
   lean: {
-    ref: "qou:QOU.Nuclear.FiveTwoDeformedSaddle.envelopeS_total",
+    ref: "qou:QOU.QBeta.FiveTwoDeformedSaddle.envelopeS_total",
     validation: "not_checked",
   },
   title:
@@ -31,15 +31,18 @@ export default proposition({
     },
     {
       kind: "caveat",
-      date: "2026-08-19",
+      date: "2026-12-07",
       body:
-        "**The derivative is a hypothesis, not a result.** What is formalised " +
-        "is the passage from $dS/d\\varphi = 2\\varphi$ to the total " +
-        "$\\pi^2$ — the integration step, tolerating one exceptional point. " +
-        "The identification of the integrand is **numerical** (Route 30: " +
-        "$S' = 2\\varphi$ per root to $4.6 \\times 10^{-41}$, summed to " +
-        "$9.2 \\times 10^{-41}$) and is not formalised. Likewise the three " +
-        "root-paths are parameters, not constructed.",
+        "**Updated 2026-12-07.** The 2026-08-19 caveat said the derivative " +
+        "$dS/d\\varphi = 2\\varphi$ was a hypothesis supported only " +
+        "numerically and the root-paths were parameters. Both are now " +
+        "discharged for the concrete labelling in " +
+        "`FiveTwoEnvelopeInstance.lean`: " +
+        "`hasDerivAt_envelopeS_concrete_of_ne` (derivative off the collision), " +
+        "`continuousOn_envelopeS_concrete` (continuity on $[0,\\pi]$), and " +
+        "`envelopeS_total_concrete_final` (the unconditional total). The block " +
+        "keeps the conditional statement; its Scope section points to the " +
+        "concrete result.",
     },
     {
       kind: "note",

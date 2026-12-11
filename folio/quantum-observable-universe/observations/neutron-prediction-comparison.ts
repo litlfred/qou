@@ -1,7 +1,8 @@
-import { proposition } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:neutron-prediction-comparison",
+export default remark({
+  label: "rem:neutron-prediction-comparison",
+  renamedFrom: ["prop:neutron-prediction-comparison"],
   title:
     "Comparison of predicted and observed stable neutron numbers for $p \\leq 103$",
   tags: [
@@ -11,7 +12,7 @@ export default proposition({
     "comparison",
     "beta-stability",
   ],
-  lean: { ref: "qou:QOU.MassTheory.Archimedean.stable_neutron_max_error",
+  lean: { ref: "qou:QOU.Archimedean.stable_neutron_max_error",
     validation: "not_checked",
   },
   uses: ["prop:integer-stability"],

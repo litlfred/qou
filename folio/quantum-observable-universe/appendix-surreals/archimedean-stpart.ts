@@ -4,7 +4,7 @@ export default conjecture({
   label: "conj:archimedean-stpart",
   title:
     "Archimedean QOU is the standard-part of surreal QOU",
-  lean: { ref: "qou:QOU.Observations.AppendixSurreals.ArchimedeanIsStandardPart", validation: "stub" },
+  lean: { ref: "qou:QOU.AppendixSurreals.ArchimedeanIsStandardPart", validation: "stub" },
   tags: [
     "tier:P",
     "surreal-numbers",
@@ -14,7 +14,7 @@ export default conjecture({
     "QOU-axioms",
     "open-problem",
   ],
-  uses: ["conj:classical-limit-stpart"],
+  uses: ["conj:classical-limit-stpart", "rem:fibre-functor-rigidity"],
   cites: ["robinson1966", "ehrlich2012"],
   authorNotes: [
     {

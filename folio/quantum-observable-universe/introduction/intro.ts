@@ -1,20 +1,33 @@
-import { prose } from "../../schema/builders";
+import { introduction } from "../../schema/builders";
 
-export default prose({
-  label: "sec:introduction-overview",
+// §0.1 Philosophical Ramblings (owner, 2026-11-30): the observations and the
+// motivation (Einstein, Heisenberg, Wigner, Leibniz, Noether) for the
+// axiomatic definitions and the choice of mathematical tools. This is the
+// whole opening of the former Overview (sec:introduction-overview), moved
+// unchanged (owner card 2026-12-01, "All in ramblings").
+export default introduction({
+  label: "prose:intro-philosophical-ramblings",
+  renamedFrom: ["sec:introduction-overview", "sec:introduction-philosophical-ramblings"],
   meta: { position: "opening" },
   cites: [
     "wigner1960",
     "heisenberg1958",
     "leibniz-clarke1717",
     "earman1989",
-    "gelfand-naimark1943",
-    "segal1947",
-    "rieffel1999",
-    "barbour-bertotti1982",
-    "rovelli1996",
+    "tannaka1939",
+    "takesaki1970",
   ],
   authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-03",
+      body:
+        "Rewritten in plain language (owner, 2026-12-03): physical intuition first, then " +
+        "transcription as the point where counting starts. Two technical passages left this " +
+        "block and still need a home: the trace-radical / Temperley-Lieb / Rieffel / " +
+        "Barbour-Bertotti / Rovelli / Fefferman paragraph, and the Dirac operator / " +
+        "Lagrangian / action paragraph. Their text is kept in the PR description.",
+    },
     {
       kind: "note",
       date: "2026-11-24",

@@ -1,0 +1,58 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "duan2017",
+  "library": {
+    "docId": "161008425v1",
+    "dir": "library/161008425v1",
+    "pdf": "library/161008425v1/1610.08425v1.pdf",
+    "stage": "candidates",
+    "pages": 18,
+    "sections": 4
+  },
+  "type": "article-journal",
+  "title": "Nature does not rely on long-lived electronic quantum coherence for photosynthetic energy transfer",
+  "author": [
+    {
+      "family": "Duan",
+      "given": "Hong-Guang"
+    },
+    {
+      "family": "Prokhorenko",
+      "given": "Valentyn I."
+    },
+    {
+      "family": "Cogdell",
+      "given": "Richard"
+    },
+    {
+      "family": "Ashraf",
+      "given": "Khuram"
+    },
+    {
+      "family": "Stevens",
+      "given": "Amy L."
+    },
+    {
+      "family": "Thorwart",
+      "given": "Michael"
+    },
+    {
+      "family": "Miller",
+      "given": "R. J. Dwayne"
+    }
+  ],
+  "container-title": "Proceedings of the National Academy of Sciences",
+  "volume": "114",
+  "issue": "32",
+  "page": "8493-8498",
+  "issued": {
+    "date-parts": [
+      [
+        2017
+      ]
+    ]
+  },
+  "DOI": "10.1073/pnas.1702261114",
+  "URL": "https://arxiv.org/abs/1610.08425",
+  "note": "Held at library/161008425v1/ — arXiv:1610.08425v1 [physics.bio-ph] (PMC5559008); 2D electronic spectroscopy of Fenna-Matthews-Olson bacteriochlorophyll complexes at ambient temperature demonstrating ~60 fs electronic dephasing (bean qou-oamr)."
+}

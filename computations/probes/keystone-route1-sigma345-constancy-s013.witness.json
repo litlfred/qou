@@ -17,7 +17,7 @@
   "durationMs": 5,
   "computation": "keystone-route1-sigma345-constancy-s013",
   "scriptFile": "keystone_route1_sigma345_constancy_s013.py",
-  "scriptHash": "89ce79e0247f",
+  "scriptHash": "a5c037ca5ab9",
   "scriptCommitSha": "b26da77f06685e153fd744629c5c4246c0d5aa4f",
   "precisionMetadata": {
     "compute_dps": 70,

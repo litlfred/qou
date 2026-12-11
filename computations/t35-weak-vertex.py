@@ -26,9 +26,11 @@ Output:
 
 No external dependencies beyond Python 3 standard library + hecke_division.py.
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
-import json
 import math
 from datetime import datetime, timezone
 from pathlib import Path
@@ -133,12 +135,12 @@ print(f"  This means the corrected half-lives are {halflife_correction:.4f}× th
 
 # ── Apply correction to all 6 nuclei ───────────────────────────
 nuclei = [
-    {"name": "³H",   "obs_yr": 12.32,  "pred_yr": 13,     "corr_yr": 12.4,  "unit": "yr"},
+    {"name": "³H",   "obs_yr": _NI.HALFLIFE_H3_YR_NNDC,  "pred_yr": 13,     "corr_yr": 12.4,  "unit": "yr"},
     {"name": "¹⁴C",  "obs_yr": 5730,   "pred_yr": 6800,   "corr_yr": 6690,  "unit": "yr"},
-    {"name": "⁶⁰Co", "obs_yr": 5.2714, "pred_yr": 6.2,    "corr_yr": 6.17,  "unit": "yr"},
-    {"name": "⁹⁰Sr", "obs_yr": 28.79,  "pred_yr": 32,     "corr_yr": 31.9,  "unit": "yr"},
-    {"name": "¹³⁷Cs","obs_yr": 30.17,  "pred_yr": 33,     "corr_yr": 32.9,  "unit": "yr"},
-    {"name": "²¹⁰Bi","obs_yr": 5.012,  "pred_yr": 5.8,    "corr_yr": 5.79,  "unit": "d"},
+    {"name": "⁶⁰Co", "obs_yr": _NI.HALFLIFE_CO60_YR, "pred_yr": 6.2,    "corr_yr": 6.17,  "unit": "yr"},
+    {"name": "⁹⁰Sr", "obs_yr": _NI.HALFLIFE_SR90_YR,  "pred_yr": 32,     "corr_yr": 31.9,  "unit": "yr"},
+    {"name": "¹³⁷Cs","obs_yr": _NI.HALFLIFE_CS137_YR,  "pred_yr": 33,     "corr_yr": 32.9,  "unit": "yr"},
+    {"name": "²¹⁰Bi","obs_yr": _NI.HALFLIFE_BI210_D,  "pred_yr": 5.8,    "corr_yr": 5.79,  "unit": "d"},
 ]
 
 print(f"\nCorrected half-life predictions (with T_{{3,5}} vertex):")
@@ -241,16 +243,21 @@ witness = {
 
 # ── Write witness ────────────────────────────────────────────────
 out_path = Path(__file__).parent / "t35-weak-vertex.witness.json"
-with open(out_path, "w") as f:
-    # Provenance stamp (bean qou-4un2): this producer writes its
-    # witness directly, so nothing else records which script made
-    # it -- and a re-run of an unstamped producer DELETES the
-    # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
-    from qou_substrate.witness import WitnessBuilder as _WB
-    import os as _os  # noqa: E402 -- provenance stamp
-    witness.setdefault("scriptFile", _os.path.basename(__file__))
-    _WB.stamp_staleness_metadata(
-        witness, script_path=__file__, engine=None, q0_anchor=None)
-    json.dump(witness, f, indent=2)
+# Provenance stamp (bean qou-4un2): this producer writes its
+# witness directly, so nothing else records which script made
+# it -- and a re-run of an unstamped producer DELETES the
+# scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
+from qou_substrate.witness import WitnessBuilder as _WB
+import os as _os  # noqa: E402 -- provenance stamp
+witness.setdefault("scriptFile", _os.path.basename(__file__))
+_WB.stamp_staleness_metadata(
+    witness, script_path=__file__, engine=None, q0_anchor=None)
+from qou_substrate.witness import atomic_write_json as _atomic_write_json
+_atomic_write_json(
+    out_path,
+    witness,
+    indent=2,
+    ensure_ascii=True,
+)
 
 print(f"\nWitness written to {out_path}")

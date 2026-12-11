@@ -1,0 +1,39 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "buffenoir-roche2000",
+  "library": {
+    "docId": "arxiv-math-9910147v1",
+    "dir": "library/arxiv-math-9910147v1",
+    "pdf": "library/arxiv-math-9910147v1/9910147v1.pdf",
+    "stage": "candidates",
+    "pages": 34,
+    "sections": 16,
+    "arxiv": "math/9910147v1"
+  },
+  "type": "article-journal",
+  "title": "Tensor Products of Principal Unitary Representations of Quantum Lorentz Group and Askey-Wilson Polynomials",
+  "author": [
+    {
+      "family": "Buffenoir",
+      "given": "E."
+    },
+    {
+      "family": "Roche",
+      "given": "Ph."
+    }
+  ],
+  "container-title": "Journal of Mathematical Physics",
+  "volume": "41",
+  "issue": "11",
+  "page": "7715-7751",
+  "issued": {
+    "date-parts": [
+      [
+        2000
+      ]
+    ]
+  },
+  "DOI": "10.1063/1.1289828",
+  "URL": "https://doi.org/10.1063/1.1289828",
+  "note": "arXiv:math/9910147 [math.QA]. Crossref-verified DOI 10.1063/1.1289828. Held at library/arxiv-math-9910147v1/. Rated supporting in the bean qou-jl8h library relevance triage (quantum Lorentz group, 6j symbols)."
+}

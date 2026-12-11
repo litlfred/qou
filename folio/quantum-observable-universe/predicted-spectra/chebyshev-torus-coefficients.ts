@@ -15,7 +15,7 @@ export default definition({
     "recurrence",
   ],
   lean: {
-    ref: "qou:QOU.MassTheory.Archimedean.chebyshevTorusCoefficients",
+    ref: "qou:QOU.Archimedean.chebyshevTorusCoefficients",
     validation: "not_checked",
   },
 });

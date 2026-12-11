@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/conj-bigbang-heatdeath",
@@ -15,7 +14,8 @@
   "kind": "conjecture",
   "title": "Big Bang and heat-death functors as evaluations at named surreal endpoints",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-classical-limit-stpart"
+    "papers/quantum-observable-universe/blocks/conj-classical-limit-stpart",
+    "papers/quantum-observable-universe/blocks/def-surreal-blowup-calculus"
   ],
   "cites": [
     "references/conway1976"
@@ -31,7 +31,7 @@
     "open-problem",
     "speculative"
   ],
-  "leanRef": "qou:QOU.Observations.AppendixSurreals.BigBangHeatDeath",
+  "leanRef": "qou:QOU.AppendixSurreals.BigBangHeatDeath",
   "text": "bigbang-heatdeath.md",
   "provenance": "authored"
 }

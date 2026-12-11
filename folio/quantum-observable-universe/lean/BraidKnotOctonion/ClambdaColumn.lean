@@ -28,7 +28,7 @@ theorem two_mul_card_rowClass_eq_dimHLF (l : List ℕ) (hl : l.Sorted (· ≥ ·
     (hn : 2 ≤ (ofRowLens l hl).cells.card) :
     2 * (rowClass (ofRowLens l hl)).card = QOU.BraidKnot.IdentityI.dimHLF l := by
   rw [two_mul_card_rowClass_eq_card hsc hn, ← Nat.card_eq_fintype_card]
-  show numStandardYoungTableaux (ofRowLens l hl) = QOU.BraidKnot.IdentityI.dimHLF l
+  rw [← QOU.Mathlib.numStandardYoungTableaux_eq_natCard]
   rw [← QOU.Mathlib.SYTEnum.numSYTenum_eq_numStandardYoungTableaux l hl,
     QOU.Mathlib.SYTEnum.numSYTenum_eq_dimHLF l hl hpos]
 

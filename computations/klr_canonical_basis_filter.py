@@ -22,7 +22,12 @@ braid candidates can drop in two extra lines and skip:
 
 Reference implementation: `r5_full_canonical_knot_solver.py`, where
 this filter compresses the B_3 search space at L_max=8 from 13088
-syntactic words down to 138 canonical-basis classes (99 % compression).
+syntactic words down to 2556 Hecke-image classes, after 512 cemetery
+kills (recounted 2026-12-04; an older figure of 138 here was stale).
+For B_3 the recommended fingerprint is the exact H_3(Z[q^±1]) image,
+`hecke_h3_exact_fingerprint.exact_fingerprint`: integer-only, a
+complete invariant of the generic Hecke image, and it gives the same
+partition as the q₀ `chi_fingerprint` for L_max = 6, 8, 10.
 
 API
 ───

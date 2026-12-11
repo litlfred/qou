@@ -1,0 +1,42 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "benkart-et-al2011",
+  "library": {
+    "docId": "arxiv-1108.1048v3",
+    "dir": "library/arxiv-1108.1048v3",
+    "pdf": "library/arxiv-1108.1048v3/1108.1048v3.pdf",
+    "stage": "candidates",
+    "pages": 45,
+    "sections": 10,
+    "arxiv": "1108.1048v3"
+  },
+  "type": "article",
+  "title": "Construction of Irreducible Representations over Khovanov-Lauda-Rouquier Algebras of Finite Classical Type",
+  "author": [
+    {
+      "family": "Benkart",
+      "given": "Georgia"
+    },
+    {
+      "family": "Kang",
+      "given": "Seok-Jin"
+    },
+    {
+      "family": "Oh",
+      "given": "Se-jin"
+    },
+    {
+      "family": "Park",
+      "given": "Euiyong"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2011
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1108.1048",
+  "note": "arXiv:1108.1048 [math.RT]. arXiv preprint (metadata verified via arXiv API). Held at library/arxiv-1108.1048v3/. Rated supporting in the bean qou-jl8h library relevance triage (irreducible KLR modules via crystals (AGENTS.md section 7b KLR guidance))."
+}

@@ -2348,6 +2348,36 @@
         },
         "reviewed_tree": "a75fca1b4d31bd672eb6e6338c0671e390581ed8",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "ce9730618f5c",
+          "ts": "598de976e8d5"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:24:24.000Z",
+        "reviewed_sha": "109d43ab2e14c64dfb15baa2d3790f1daf22e66b",
+        "notes": "The proof no longer concludes A^0 = X dz after saying it is unproved: items 1 (pi_1 SU(2) = 0, clutching) and 2 (basis split after complexification, A^0 imaginary for su(2)) are proved, and item 3 is stated as conditional on a connection-Higgs relation and a choice of one of the three sheets, matching the hypothesis-carrying Lean. Item 3 stays unproved, so warn."
+      },
+      {
+        "field_hash": {
+          "md": "beb10707a937",
+          "ts": "598de976e8d5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:54:30.000Z",
+        "reviewed_sha": "0721922645420654ac2aaa4df21af3a5acccd205",
+        "notes": "Item 3 of the lemma is now stated under its hypothesis (A^pm = 0 and the Cartan coefficient given by the Higgs eigenvalue on a chosen one of the three sheets, in the trivialising gauge), and the false single-sheet wording is gone; items 1 and 2 are proved and item 3 follows from the stated hypothesis."
       }
     ],
     "da-lean-narrative-divergence": [

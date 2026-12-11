@@ -1,0 +1,161 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-04T19:35:07.175652+00:00",
+  "commitSha": "83944e9604a8479469f15358485e89e70807788a",
+  "assertions": [
+    {
+      "name": "specht_30_plus_42_plancherel_and_classical_90_classification",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "AlphaEmSpechtHookExclusion90.{partitions_nine_ten_plancherel_and_divisibility, spechtDim_nine_ne_90_of_isPartition, spechtDim_ten_eq_90_iff_of_isPartition}"
+    },
+    {
+      "name": "specht_quantum_hook_excludes_all_72_and_parabolic_coset_matches",
+      "computed": "4.794036587204811087007590e-94",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "AlphaEmSpechtHookExclusion90.{no_specht_nine_or_ten_matches_tree_identically, specht_six_four_and_conj_strict_excess_ordered, parabolic_and_bigon_realize_tree}"
+    },
+    {
+      "name": "nine_chord_expansion_and_loop_chord_identities",
+      "computed": "4.794036587204811087007590e-94",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "AlphaEmFormBMonotonicityAndTwoLoop.{em_tree_nine_chord_expansion, formB_loop_chord_identity}"
+    },
+    {
+      "name": "form_b_deriv_positivity_and_strict_monotonicity_on_110_112",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "AlphaEmFormBMonotonicityAndTwoLoop.{emTreeLaurentDeriv_ge_90_and_pos, formB_band_110_112_uniqueness_and_monotonicity_rat}"
+    },
+    {
+      "name": "two_loop_algebraic_pinning_identity_and_cut_enclosures",
+      "computed": "2.517365816187459882590718e-90",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "AlphaEmFormBMonotonicityAndTwoLoop.{algebraicTwoLoop_iff_cleared_deltaReq, alpha_em_band_and_multi_arm_separation_cuts}"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 736,
+  "computation": "alpha-em-specht-and-form-b-c-monotone-probe",
+  "scriptFile": "alpha_em_specht_and_form_b_c_monotone_probe.py",
+  "scriptHash": "f24ba7af040a",
+  "scriptCommitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/alpha_em_specht_and_form_b_c_monotone_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/alpha_em_specht_and_form_b_c_monotone_probe.py"
+  },
+  "description": "85-dps proton-pinned zero-fit probe for complete 30+42 Specht hook-length exclusion of [9]_q[10]_q, Form-B derivative positivity & [110/100, 112/100] monotonicity, and two-loop Bloch-B_3 pinning & multi-arm separation (qou-l4t2, qou-aemx, qou-q0pl).",
+  "contentBlock": "prop:alpha-em-specht-exclusion-and-two-loop-monotone",
+  "parameters": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "q0": "1.1099785827513808075916690956107688798744991218736"
+  },
+  "data": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "q0_anchor": "proton",
+    "lean_modules": [
+      "folio/quantum-observable-universe/lean/QOU/StandardModel/AlphaEmSpechtHookExclusion90.lean",
+      "folio/quantum-observable-universe/lean/QOU/StandardModel/AlphaEmFormBMonotonicityAndTwoLoop.lean"
+    ],
+    "specht_hook_exclusion_9_and_10": {
+      "partitions_9_count": 30,
+      "partitions_10_count": 42,
+      "plancherel_sum_sq_9": "362880",
+      "plancherel_sum_sq_10": "3628800",
+      "partitions_9_with_dim_90": [],
+      "partitions_10_with_dim_90": [
+        [
+          6,
+          4
+        ],
+        [
+          2,
+          2,
+          2,
+          2,
+          1,
+          1
+        ]
+      ],
+      "tree_9_10_at_q0": "123.2665305256876380454625718757400930826289578483717529203639484505682080795247022728",
+      "dq_6_4_at_q0": "133.4322928240073902865124449434716911457373196704443412962489237949796198587842804943",
+      "dq_6_4_minus_tree_at_q0": "10.16576229831975224104987306773159806310836182207258837588497534441141177925957822156",
+      "min_abs_qdim_minus_tree_across_all_72_at_q0": "7.764977042050111419193654130425612099805598023401705308552233975937727662707628931874"
+    },
+    "form_b_monotonicity_and_derivatives": {
+      "tree_laurent_deriv_at_110_100": "748.9060282131622670990218772667783652849395267898717452981629000373283949115757090558",
+      "tree_laurent_deriv_at_q0": "843.6418602418600518074554284326013221126053461846825165900287859849139375874802490176",
+      "tree_laurent_deriv_at_111_100": "843.8543351495787465395493015682499186022258230840313298714022919167051375588923071638",
+      "dA_dq_at_q0": "843.63831948981198813864996862192721672794329208687",
+      "d_ln_alpha_inv_d_ln_q_at_q0": "6.8333902929736950597784977669464467694969954952832",
+      "min_derivA_across_110_112_grid": "16666.1854714444751673780566360",
+      "band_endpoints_and_pin_sensitivity_diagnostic": {
+        "A_FormB_q_110_100": "129.0972717658798611377293479741270772436562782912882920627070316469609908159342619846",
+        "A_FormB_q0_proton_active": "137.0359991269509124201727004964200067399556755057180457937517215464555527580229474112",
+        "A_FormB_q_muon_held_diagnostic": "137.0360100025955374577875499382579932210592120606353505513442933591785511053410438695",
+        "A_FormB_q_112_100": "146.0039425825647561763116729055630351555309204836990987321569015852720821096154848434",
+        "muon_minus_proton_shift_ppb": "79.3634131932755182"
+      }
+    },
+    "two_loop_bloch_b3_and_multi_arm_comparison": {
+      "codata_2022_alpha_inv": "137.035999177",
+      "codata_2022_sigma": "0.000000021",
+      "Delta_B3_q0": "0.2757368862363085828226535825372843297192565603453758647866327314566987127106271780410",
+      "c2_Bloch_q0": "0.0008778189359769490700997887611234390756786888459647882634035885538881188133040197709809",
+      "arms_at_proton_q0": {
+        "CS_tower_all_orders": {
+          "alpha_inv": "137.0359350939756046587956899942268495803868671511042750130021420940360540674660811734",
+          "err_codata2022_ppb": "-467.636422401456405",
+          "pull_codata2022_sigma": "-3051.572590254343"
+        },
+        "Form_B_cubic_baseline": {
+          "alpha_inv": "137.0359991269509124201727004964200067399556755057180457937517215464555527580229474112",
+          "err_codata2022_ppb": "-0.365225837593100819",
+          "pull_codata2022_sigma": "-2.383289884753681"
+        },
+        "Form_C_two_loop_Bloch_B3": {
+          "alpha_inv": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+          "err_codata2022_ppb": "-0.0241121992394225685",
+          "pull_codata2022_sigma": "-0.1573447292918653"
+        },
+        "Form_A_quadratic": {
+          "alpha_inv": "137.0359993131690075022036578649181983715074426855330580319759823680070821810585187441",
+          "err_codata2022_ppb": "0.993673256078670916",
+          "pull_codata2022_sigma": "6.484238452485888"
+        }
+      },
+      "Form_C_minus_Form_B_alpha_inv": "0.00000004674484826469812838523489419701177972437908473531200706823802084216329007790311393739",
+      "Form_C_minus_Form_B_ppb": "0.341113638353678251"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

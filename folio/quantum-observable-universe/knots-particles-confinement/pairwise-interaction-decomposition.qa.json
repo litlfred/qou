@@ -380,10 +380,27 @@
         },
         "reviewed_at": "2026-11-15T21:56:01.569Z",
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf"
+      },
+      {
+        "field_hash": {
+          "md": "4f7536c94e5b",
+          "ts": "02e3160da048",
+          "lean": "828f32062afe",
+          "lean_statement": "69a7ba32e99a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kpc-review-E",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:45:14.405Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "pairwise-interaction-decomposition.lean:260-274 conjoins (1) braiding_tensor_left_hom (β_(X⊗Y)Z = α ≫ X◁β_YZ ≫ α⁻¹ ≫ β_XZ▷Y ≫ α, same composition order as the narrative (c_XZ⊗id)∘(id⊗c_YZ)), (2) Mathlib yang_baxter (c1c2c1 = c2c1c2 with associators), (3) card_allPairs_le_length: a list of AdjSwap whose braidWordPerm reverses every pair has n.choose 2 ≤ length, proved from scratch via card_crossedPairs_step (one adjacent swap adds at most one crossed pair) and card_allPairs. Same objects, hypotheses, conclusions; general n and general braided C; no sorry. Narrative proof argues the same induction (locality of s_i) and is explanatory; part 1 is honestly flagged as a rearranged axiom."
       }
     ]
   },
-  "updated_at": "2026-11-15T21:56:01.569Z",
+  "updated_at": "2026-12-07T23:45:14.405Z",
   "paths": {
     "ts": "folio/quantum-observable-universe/knots-particles-confinement/pairwise-interaction-decomposition.ts",
     "md": "folio/quantum-observable-universe/knots-particles-confinement/pairwise-interaction-decomposition.md",

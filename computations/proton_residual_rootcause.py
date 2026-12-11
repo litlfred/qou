@@ -463,7 +463,7 @@ def main() -> int:
         "rel_C_B": rel_CB,
         "rel_D_A": rel_DA,
     })
-    w.set_content_block("prop:mass-endomorphism-tower")
+    w.set_content_block("conj:mass-endomorphism-tower")
     w.add_data("lean_uniqueness_ref", lean_uniqueness_ref("proton"))
     # The validity precondition for every branch-A number in this witness:
     # each Phi product expansion must actually terminate — inside the radius

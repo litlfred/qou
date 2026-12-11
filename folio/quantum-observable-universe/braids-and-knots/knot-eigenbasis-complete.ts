@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration knot_eigenbasis_complete takes the decomposition of $V^{\\otimes n}$, Alexander's theorem and the detection of each summand as fields of its input structure and concludes that every vector lies in a detected summand; semisimplicity, the Temperley--Lieb factorisation and summand detection are not derived." },
     {
       kind: "refined-framing",
       date: "2026-11-15",

@@ -1063,7 +1063,24 @@
         "severity": "minor",
         "evidence": "Full read (9-row embeddability table). Every Seifert genus recomputed: 0_1:0, 3_1:1, 4_1:1, 5_1:2, 5_2:1, 7_1:3, 8_19 = T_{3,4}:3, 9_1 = T_{2,9}:4, 10_124 = T_{3,5}:4. All correct, and the two 'saturates' marks fall exactly on the g = 4 rows. No prose trap constructions."
       }
+    ],
+    "voice-branch-jargon": [
+      {
+        "field_hash": {
+          "md": "0310a04461b2",
+          "ts": "35827d9ee1bc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vbjg-9iqh-ch1-4-2026-11-28",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-28T22:22:57.862Z",
+        "reviewed_sha": "b60c4dd21aaf636ffd5a8859af8ddc34b7316619",
+        "notes": "Remediated raw labels / formalisation / branch commentary into direct third-person Milnor mathematical prose (qou-9iqh, qou-vbjg Ch1-4)."
+      }
     ]
   },
-  "updated_at": "2026-08-22T06:35:59.974Z"
+  "updated_at": "2026-11-28T22:22:57.862Z"
 }

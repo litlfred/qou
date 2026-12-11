@@ -1,22 +1,17 @@
-Let $R$ be a commutative ring with unity, $A$ an $R$-algebra which
-is free as an $R$-module and without quasi-zeros, $(B, <)$ an
-[admissible system](#def:admissible-system) on $A$, and $I \subseteq A$
-a subset.
-
-Define the $R$-submodule $O(I)$ of $A$ — the **remainder module** — as the $R$-submodule spanned
-by the set
+Let $R$ be a commutative ring with unity, $A$ an $R$-algebra which is free as
+an $R$-module and without quasi-zeros, $(\mathcal{B},<)$ an admissible system
+on $A$, and a subset $I \subseteq A$. Then define a $R$-submodule $O(I)$ of $A$
+to be the $R$-submodule spanned by the set:
 
 $$
-  o(I) := \bigl\{\lambda\beta \;\big|\;
-    \lambda \in R^*,\; \beta \in B,\;
-    \forall\, h \in I\colon \mathrm{LT}(h) \neq \lambda\beta\bigr\}.
+o(I) := \{ \lambda\beta \mid \lambda \in R^{\ast},\ \beta \in \mathcal{B},\ \forall h \in I \text{ we have } \LT(h) \ne \lambda\beta \}
 $$
 
-Define also the $R$-module $\tilde{O}(I)$ as the $R$-submodule spanned
-by
+We also define the $R$-module $\tilde{O}(I)$ as the $R$-submodule spanned by the
+set:
 
 $$
-  \tilde{o}(I) := B \setminus \{\mathrm{LM}(h) \mid h \in I\}.
+\tilde{o}(I) := \mathcal{B} \setminus \{ \LM(h) \mid h \in I \}
 $$
 
-$\tilde{O}(I)$ is a free $R$-module.
+Clearly $\tilde{O}(I)$ is a free $R$-module.

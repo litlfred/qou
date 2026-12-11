@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/unital-groebner-bases/blocks/def-remainder-module",
@@ -13,18 +12,22 @@
   ],
   "label": "def:remainder-module",
   "kind": "definition",
-  "title": "Remainder modules $O(I)$ and $\\tilde{O}(I)$",
+  "title": "Definition 4",
   "uses": [
     "papers/unital-groebner-bases/blocks/def-admissible-system",
-    "papers/unital-groebner-bases/blocks/def-monomial-basis"
+    "papers/unital-groebner-bases/blocks/def-leading-term-data"
   ],
   "tags": [
     "groebner-basis",
-    "remainder",
-    "free-module"
+    "remainder"
   ],
-  "leanRef": "ugb:UGB.GrobnerShirshov.isNormalForm",
+  "leanRef": "ugb:UGB.UnitalGroebner.Defs.remainderModuleTilde",
   "text": "remainder-module.md",
   "leanSource": "remainder-module.lean",
+  "meta": {
+    "paperNumber": "4",
+    "paperLocation": "§2, p. 4",
+    "formalStatus": "states-definition"
+  },
   "provenance": "authored"
 }

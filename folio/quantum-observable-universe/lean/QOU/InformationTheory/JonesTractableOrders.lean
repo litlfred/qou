@@ -21,7 +21,7 @@ namespace QOU.Information.JonesTractable
 
 /-- The 12th cyclotomic field `ℚ(ζ₁₂)`, algebraic home of the 1st, 2nd, 3rd, 4th, and 6th
 roots of unity. -/
-noncomputable abbrev C12 : Type := CyclotomicField 12 ℚ
+abbrev C12 : Type := CyclotomicField 12 ℚ
 
 /-- Canonical primitive 12th root of unity `ζ₁₂ ∈ ℚ(ζ₁₂)`. -/
 noncomputable def zeta12 : C12 := IsCyclotomicExtension.zeta 12 ℚ C12
@@ -104,5 +104,17 @@ theorem jvw_no_order_six (t : C12)
   · exact absurd (omega_inv_prim.unique h6) (by norm_num)
 
 theorem four_not_dvd_six : ¬ (4 ∣ 6) := by decide
+
+/-- **Orders of the JVW tractable points** (`prop:jvw-tractable-orders`), collected: the six points
+`1, −1, i, −i, ω, ω⁻¹` are primitive roots of unity of orders `1, 2, 4, 4, 3, 3`; none is a primitive
+`6`th root; and `4 ∤ 6`. (The `#P`-hardness away from these points is cited from Jaeger–Vertigan–Welsh,
+not derived.) -/
+theorem jvw_tractable_orders :
+    (IsPrimitiveRoot (1 : C12) 1 ∧ IsPrimitiveRoot (-1 : C12) 2 ∧ IsPrimitiveRoot I 4 ∧
+      IsPrimitiveRoot (-I) 4 ∧ IsPrimitiveRoot omega 3 ∧ IsPrimitiveRoot omega⁻¹ 3) ∧
+    (∀ t : C12, (t = 1 ∨ t = -1 ∨ t = I ∨ t = -I ∨ t = omega ∨ t = omega⁻¹) →
+      ¬ IsPrimitiveRoot t 6) ∧
+    ¬ (4 ∣ 6) :=
+  ⟨jvw_orders, jvw_no_order_six, four_not_dvd_six⟩
 
 end QOU.Information.JonesTractable

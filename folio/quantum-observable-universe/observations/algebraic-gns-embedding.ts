@@ -5,7 +5,7 @@ export default proposition({
   title:
     "Markov-trace GNS embedding $H_\\infty(q)/\\mathcal{N} \\hookrightarrow L(\\mathcal{H})$ — operator-algebra route to the Archimedean side",
   lean: {
-    ref: "qou:CompactQuantumMetrics.AlgebraicGnsEmbedding.markov_gns_null_ideal",
+    ref: "qou:QOU.Observations.AlgebraicGnsEmbedding.algebraic_gns_construction",
     validation: "not_checked",
   },
   uses: ["prop:wedderburn-weight-canonical"],
@@ -21,6 +21,7 @@ export default proposition({
   ],
   proofs: ["prf:algebraic-gns-embedding"],
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration markov_gns_null_ideal proves that the null set $\\mathcal{N}$ of a positive cyclic trace is closed under addition and under left and right multiplication; the GNS Hilbert space, the representation and its faithfulness on $H_\\infty(q)/\\mathcal{N}$ are not formalised." },
     {
       kind: "status",
       body: "**Established, not conjectural.** This is the Jones–Wenzl subfactor construction (`jones1985`, `wenzl1988`): the Markov trace's positivity for every real $q > 0$ (under convention D it factors through Temperley–Lieb with loop value $[2]_q \\geq 2$, which is Jones's positivity range), consistency under the inductive system $H_n(q) \\subset H_{n+1}(q)$ (Markov property), and the GNS construction are all standard. The four-step derivation lives in the proof block `prf:algebraic-gns-embedding`.",

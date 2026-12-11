@@ -1,0 +1,38 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "blatt-reiter-schikorra2019",
+  "library": {
+    "docId": "arxiv-1905.06064v1",
+    "dir": "library/arxiv-1905.06064v1",
+    "pdf": "library/arxiv-1905.06064v1/1905.06064v1.pdf",
+    "stage": "candidates",
+    "pages": 28,
+    "sections": 8,
+    "arxiv": "1905.06064v1"
+  },
+  "type": "article",
+  "title": "On O'hara knot energies I: Regularity for critical knots",
+  "author": [
+    {
+      "family": "Blatt",
+      "given": "Simon"
+    },
+    {
+      "family": "Reiter",
+      "given": "Philipp"
+    },
+    {
+      "family": "Schikorra",
+      "given": "Armin"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2019
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1905.06064",
+  "note": "arXiv:1905.06064 [math.AP]. arXiv preprint (metadata verified via arXiv API). Held at library/arxiv-1905.06064v1/. Rated supporting in the bean qou-jl8h library relevance triage (regularity for critical knots of O'Hara energies)."
+}

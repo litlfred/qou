@@ -1,0 +1,74 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "veldhorst2014",
+  "library": {
+    "docId": "arxiv-1407.1950v1",
+    "dir": "library/arxiv-1407.1950v1",
+    "pdf": "library/arxiv-1407.1950v1/1407.1950v1.pdf",
+    "stage": "candidates",
+    "pages": 10,
+    "sections": 10,
+    "arxiv": "1407.1950v1"
+  },
+  "type": "article-journal",
+  "title": "An addressable quantum dot qubit with fault-tolerant control-fidelity",
+  "author": [
+    {
+      "family": "Veldhorst",
+      "given": "M."
+    },
+    {
+      "family": "Hwang",
+      "given": "J. C. C."
+    },
+    {
+      "family": "Yang",
+      "given": "C. H."
+    },
+    {
+      "family": "Leenstra",
+      "given": "A. W."
+    },
+    {
+      "family": "de Ronde",
+      "given": "B."
+    },
+    {
+      "family": "Dehollain",
+      "given": "J. P."
+    },
+    {
+      "family": "Muhonen",
+      "given": "J. T."
+    },
+    {
+      "family": "Hudson",
+      "given": "F. E."
+    },
+    {
+      "family": "Itoh",
+      "given": "K. M."
+    },
+    {
+      "family": "Morello",
+      "given": "A."
+    },
+    {
+      "family": "Dzurak",
+      "given": "A. S."
+    }
+  ],
+  "container-title": "Nature Nanotechnology",
+  "volume": "9",
+  "page": "981-985",
+  "issued": {
+    "date-parts": [
+      [
+        2014
+      ]
+    ]
+  },
+  "DOI": "10.1038/nnano.2014.216",
+  "URL": "https://arxiv.org/abs/1407.1950",
+  "note": "Held at library/arxiv-1407.1950v1/ — arXiv:1407.1950v1 [cond-mat.mes-hall]; isotopically enriched 28Si MOS electron spin qubit achieving >99.5% single-qubit gate fidelity and long Ramsey/Hahn coherence (bean qou-oamr)."
+}

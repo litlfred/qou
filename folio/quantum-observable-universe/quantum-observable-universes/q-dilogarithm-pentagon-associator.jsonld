@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/rem-q-dilogarithm-pentagon-associator",
@@ -16,9 +15,9 @@
   "title": "The $q$-dilogarithm pentagon as the monoidal associator axiom",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-q-dilogarithm",
-    "papers/quantum-observable-universe/blocks/prop-phi-q-aj-machinery-identification",
-    "papers/quantum-observable-universe/blocks/prop-dilog-pentagon-is-associator",
-    "papers/quantum-observable-universe/blocks/prop-q-dilogarithm-unique"
+    "papers/quantum-observable-universe/blocks/conj-phi-q-aj-machinery-identification",
+    "papers/quantum-observable-universe/blocks/conj-dilog-pentagon-is-associator",
+    "papers/quantum-observable-universe/blocks/conj-q-dilogarithm-unique"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-q-dilogarithm",
   "cites": [

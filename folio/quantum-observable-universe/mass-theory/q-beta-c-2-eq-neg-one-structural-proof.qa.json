@@ -253,6 +253,23 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "proof.md:3-5 premise 'The operator-valued N=2 correction … is the factor (1 − b²·ℏ_q⁴)' asserted, not derived; statement .md:11 'within 5.6 ppm of 𝔔_β^CODATA' empirical; .ts:23 computation status 'failed' vs .ts:40 'passing'",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: binding"
+      },
+      {
+        "field_hash": {
+          "md": "274d19d4c349",
+          "ts": "9ecd33b1b423"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:28:00.000Z",
+        "reviewed_sha": "51353758637f3db5ddfd3650d3f7a850ba5d0e35",
+        "evidence": "Rewritten. The premise (the N=2 correction is the factor 1 - b^2 hbar_q^4) is now stated as the condition of the proof, matching the statement's own sentence that the identity re-reads rather than derives that factor. Each step is justified: b^2 hbar^4 = (b hbar^2)^2 = u^2; in prod_{k>=2}(1 + c_k u^k) only the k = 2 factor reaches order u^2, so the u^2 coefficient is c_2, and matching gives c_2 = -1. No q_0, CODATA or ppm value enters the proof (those remain in the statement's prose as context)."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -1156,7 +1173,7 @@
           "in_degree": 0,
           "cone_size": 131,
           "depth": 45,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -1715,6 +1732,23 @@
         "severity": "minor",
         "evidence": "CORRECTION to my own earlier entry on this criterion (same batch, agent:v04): I wrote '26 further occurrences' of the token-substitution boilerplate across mass-theory/*.md. That figure was an estimate and it was low. Measured: 'the canonical formalism' or 'the formal derivation' occurs 86 times across 54 .md files in folio/quantum-observable-universe/mass-theory alone (grep -c over *.md). The finding and the proposed fix are unchanged; only the scale was understated.",
         "notes": "Command used: grep -c 'the canonical formalism\\|the formal derivation' *.md | grep -v ':0' | awk -F: '{s+=$2; n++} END {print n, s}'."
+      },
+      {
+        "field_hash": {
+          "md": "274d19d4c349",
+          "ts": "9ecd33b1b423"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:28:00.000Z",
+        "reviewed_sha": "51353758637f3db5ddfd3650d3f7a850ba5d0e35",
+        "evidence": "The parenthesis 'per the brane-tower truncation of the canonical formalism', which named nothing, is removed; the proof now says plainly which identification it is conditional on."
       }
     ],
     "wall-base-ring-minimal": [

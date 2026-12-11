@@ -59,7 +59,7 @@ filtration):
      unit-restriction collapse under `IsLeftRegular`, and explicit refutability on free data.
 
 -- Ref: [habiro2008] Habiro, Invent. Math. 171 (2008) 1-81
--- Ref: [ohtsuki1996] Ohtsuki, Math. Proc. Cambridge Philos. Soc. 119 (1996) 655-672
+-- Ref: [ohtsuki1996] Ohtsuki, J. Knot Theory Ramifications 5 (1996) 101-115
 -- Ref: [garoufalidis2004] Garoufalidis, Geom. Topol. Monogr. 7 (2004) 291-309
 -/
 
@@ -364,6 +364,16 @@ theorem not_isEisensteinJet_habiroBorelAltExp :
   · rw [← mul_pow]
     norm_num
   · simp [habiroBorelAltExp, PowerSeries.coeff_mk]
+
+/-- Denominator-free form of the Borel-divided alternating jet:
+`m! · [X^m] habiroBorelAltExp = (-1)^m`. In the divided-power basis
+`X^{[m]} = X^m/m!` the coefficients are the signs `(-1)^m`; the `ℚ` form is kept
+because the Eisenstein obstruction above is a statement about its denominators
+(bean qou-dk7p). -/
+theorem coeff_habiroBorelAltExp_mul_factorial (m : ℕ) :
+    PowerSeries.coeff m habiroBorelAltExp * (Nat.factorial m : ℚ) = (-1 : ℚ) ^ m := by
+  simp only [habiroBorelAltExp, PowerSeries.coeff_mk]
+  exact div_mul_cancel₀ _ (Nat.cast_ne_zero.mpr m.factorial_ne_zero)
 
 end FormalOhtsukiJetSeries
 

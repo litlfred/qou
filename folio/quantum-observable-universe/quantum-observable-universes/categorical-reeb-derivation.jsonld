@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/def-categorical-reeb-derivation",
@@ -30,7 +29,7 @@
   "defines": [
     "categorical-reeb-derivation"
   ],
-  "leanRef": "qou:QOU.Core.AlgebraicSubstrate.CategoricalReebDerivation",
+  "leanRef": "qou:QOU.AlgebraicSubstrate.CategoricalReebDerivation",
   "text": "categorical-reeb-derivation.md",
   "leanSource": "categorical-reeb-derivation.lean",
   "provenance": "authored"

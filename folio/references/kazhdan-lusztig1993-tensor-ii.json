@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kazhdan-lusztig1993-tensor-ii",
+  "type": "article-journal",
+  "title": "Tensor structures arising from affine Lie algebras. II",
+  "author": [
+    {
+      "family": "Kazhdan",
+      "given": "D."
+    },
+    {
+      "family": "Lusztig",
+      "given": "G."
+    }
+  ],
+  "container-title": "Journal of the American Mathematical Society",
+  "volume": "6",
+  "issue": "4",
+  "issued": {
+    "date-parts": [
+      [
+        1993
+      ]
+    ]
+  },
+  "DOI": "10.1090/S0894-0347-1993-1186962-0",
+  "note": "ACCESS: not open-licensed or not redistributable in public qou; PDF read for this ingest 2026-12-06 from an owner-supplied copy (qou-private uploads), not placed in library/ (light ingest, owner 2026-12-04). Vol. 6 no. 4, Oct 1993, 63 pp; DOI from the filename pattern. UNVERIFIED: page range. Commutativity isomorphism and the braid group action on the tensor product of the category of affine Lie algebra representations. Part I is held as kazhdan-lusztig1993-tensor-i."
+}

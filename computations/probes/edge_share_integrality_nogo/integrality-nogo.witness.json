@@ -1,0 +1,100 @@
+{
+ "criterion": "v = N/D reduced over Z[q]; in R iff content(D) = 1 and |LC(D)| = 1",
+ "candidates": {
+  "z_D": {
+   "in_R": true,
+   "N": "q**3",
+   "D": "q**2 + 1",
+   "predicted_in_R": true
+  },
+  "tau_e = 1/[2]": {
+   "in_R": true,
+   "N": "q",
+   "D": "q**2 + 1",
+   "predicted_in_R": true
+  },
+  "z_D^2": {
+   "in_R": true,
+   "N": "q**6",
+   "D": "q**4 + 2*q**2 + 1",
+   "predicted_in_R": true
+  },
+  "q^2/(1+q^2) (H_2 idempotent weight)": {
+   "in_R": true,
+   "N": "q**2",
+   "D": "q**2 + 1",
+   "predicted_in_R": true
+  },
+  "1/(1+q^2) (H_2 idempotent weight)": {
+   "in_R": true,
+   "N": "1",
+   "D": "q**2 + 1",
+   "predicted_in_R": true
+  },
+  "[2]/[3] * z_D": {
+   "in_R": true,
+   "N": "q**4",
+   "D": "q**4 + q**2 + 1",
+   "predicted_in_R": true
+  },
+  "ptr(sigma) = q*[2] - 1": {
+   "in_R": true,
+   "N": "q**2",
+   "D": "1",
+   "predicted_in_R": true
+  },
+  "z_D / tau_e": {
+   "in_R": true,
+   "N": "q**2",
+   "D": "1",
+   "predicted_in_R": true
+  },
+  "z_D(q) * z_D(1/q)": {
+   "in_R": true,
+   "N": "q**2",
+   "D": "q**4 + 2*q**2 + 1",
+   "predicted_in_R": true
+  },
+  "1/(q - 1/q)": {
+   "in_R": true,
+   "N": "q",
+   "D": "q**2 - 1",
+   "predicted_in_R": true
+  },
+  "(z_D + z_D^2)/2 (12539 G2 level average)": {
+   "in_R": false,
+   "N": "q**6 + q**5 + q**3",
+   "D": "2*q**4 + 4*q**2 + 2",
+   "predicted_in_R": false
+  },
+  "(1 + 2 z_D + 2 z_D^2)/5 (TL_3 Hilbert-weighted levels)": {
+   "in_R": false,
+   "N": "2*q**6 + 2*q**5 + q**4 + 2*q**3 + 2*q**2 + 1",
+   "D": "5*q**4 + 10*q**2 + 5",
+   "predicted_in_R": false
+  },
+  "min(1, 2/t) at t = 3 (Stokes walk)": {
+   "in_R": false,
+   "N": "2",
+   "D": "3",
+   "predicted_in_R": false
+  },
+  "1/2 (bulk share)": {
+   "in_R": false,
+   "N": "1",
+   "D": "2",
+   "predicted_in_R": false
+  },
+  "z_D - 1/2 (the jump)": {
+   "in_R": false,
+   "N": "2*q**3 - q**2 - 1",
+   "D": "2*q**2 + 2",
+   "predicted_in_R": false
+  }
+ },
+ "stop_rule_triggered": false,
+ "jump_factor": "(q - 1)*(2*q**2 + q + 1)/(2*(q**2 + 1))",
+ "all_predictions_hold": true,
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact sympy membership test in Z[q, q^-1][S^-1]; q stays a symbol and no pin is read"
+}

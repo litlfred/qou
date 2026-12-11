@@ -6,9 +6,9 @@
 //! the wheel small and the build simple.
 
 use hecke_engine::{
-    dense_la_mpfr, geck_pfeiffer, gram, littlewood_richardson, matrix_m_mpfr,
+    dense_la_mpfr, gb_nf_reducer, geck_pfeiffer, gram, littlewood_richardson, matrix_m_mpfr,
     reduce_laurent as rust_reduce_laurent, seminormal, seminormal_mn, seminormal_mpfr,
-    tr_m_atomic_mpfr as rust_tr_m_atomic_mpfr,
+    seminormal_path_sum_mpfr, tr_m_atomic_mpfr as rust_tr_m_atomic_mpfr,
     tr_m_word_lq as rust_tr_m_word_lq, wenzl_lr,
 };
 use pyo3::prelude::*;
@@ -16,6 +16,8 @@ use rug::Float;
 
 /// Markov parameter z = q^3 / (q^2 + 1) — trace convention D
 /// (SU(2)/Temperley-Lieb). Convention C excised 2026-08-09.
+///
+/// lean-ref: qou:QOU.MathlibExt.MarkovBondRule.markovZ computes
 #[pyfunction]
 fn markov_z(q: f64) -> f64 {
     gram::markov_z(q)
@@ -146,7 +148,7 @@ fn atom_per_generator_volumes(
     m_pn: Option<u32>,
     m_nn: Option<u32>,
     q: Option<f64>,
-) -> PyResult<PyObject> {
+) -> PyResult<Py<PyAny>> {
     let q_val = q.unwrap_or(gram::Q_0);
     let vols = gram::atom_per_generator_volumes(
         z, n, include_inter, crossings_per_pair,
@@ -161,7 +163,7 @@ fn atom_per_generator_volumes(
         d.set_item("full", v.full)?;
         list.append(d)?;
     }
-    Ok(list.into())
+    Ok(list.into_any().unbind())
 }
 
 /// Hoefsmit seminormal character `χ_λ(β)` of a braid `β` for partition
@@ -628,7 +630,7 @@ fn chi_q_via_gp(
     // The Geck-Pfeiffer compute is fully Rust-side (no Python objects touched);
     // releasing the GIL lets Python threads parallelise per-partition calls
     // for the derived-χ catalogue sweep (≈ N× speedup on N-core boxes).
-    py.allow_threads(|| {
+    py.detach(|| {
         let poly = geck_pfeiffer::chi_lambda_via_geck_pfeiffer(&lambda, n, &word);
         poly.terms
             .into_iter()
@@ -683,7 +685,7 @@ fn chi_lambdas_via_gp(
     n: usize,
     word: Vec<(i32, u32)>,
 ) -> Vec<Vec<(i32, String)>> {
-    py.allow_threads(|| {
+    py.detach(|| {
         let polys = geck_pfeiffer::chi_lambdas_via_geck_pfeiffer(&shapes, n, &word);
         polys
             .into_iter()
@@ -962,7 +964,7 @@ fn lp_accumulator_step_traces_mpfr(
         }
         parsed.push(pc);
     }
-    let res = py.allow_threads(|| lp_accumulator_core(&shape, &parsed, &q_str, dps));
+    let res = py.detach(|| lp_accumulator_core(&shape, &parsed, &q_str, dps));
     res.map_err(pyo3::exceptions::PyValueError::new_err)
 }
 
@@ -1988,7 +1990,7 @@ fn operator_selection_lp(
     m_bound: Option<String>,
     dual_tol: Option<String>,
     prec_bits: u32,
-) -> PyResult<PyObject> {
+) -> PyResult<Py<PyAny>> {
     let m_bound = m_bound.unwrap_or_else(|| "1e6".to_string());
     let dual_tol = dual_tol.unwrap_or_else(|| "1e-9".to_string());
     let r = hecke_engine::operator_selection_lp::solve_operator_selection_lp_from_strings(
@@ -2012,7 +2014,7 @@ fn operator_selection_lp(
     d.set_item("dual_obj_str", r.dual_obj_str)?;
     d.set_item("duality_gap_str", r.duality_gap_str)?;
     d.set_item("precision_bits", r.precision_bits)?;
-    Ok(d.into())
+    Ok(d.into_any().unbind())
 }
 
 #[pymodule]
@@ -2079,6 +2081,10 @@ fn pyhecke_native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(tr_m_word_lq_cache_stats, m)?)?;
     m.add_function(wrap_pyfunction!(atomic_reduce_cache_clear, m)?)?;
     m.add_function(wrap_pyfunction!(atomic_reduce_cache_size, m)?)?;
+    m.add_function(wrap_pyfunction!(chi_lambda_path_sum_mpfr, m)?)?;
+    m.add_function(wrap_pyfunction!(chi_lambdas_path_sum_mpfr, m)?)?;
+    m.add_function(wrap_pyfunction!(chi_all_partitions_path_sum_mpfr, m)?)?;
+    m.add_function(wrap_pyfunction!(gb_nf_reduce_braid_letters_hybrid, m)?)?;
     // Pull __version__ directly from Cargo.toml so the Python module,
     // the Rust crate, and pyproject.toml never drift. (Gemini review
     // r3103025537: hardcoded version is fragile.)
@@ -2160,13 +2166,14 @@ fn chi_lambda_all_partitions_f64(
 /// A string rather than an `f64`: the shift carries the substrate flavour
 /// split δ and must cross the boundary at the same precision as `q_str`.
 #[pyfunction]
-#[pyo3(signature = (n_strands, word, q_str, dps, avg_shifts=None))]
+#[pyo3(signature = (n_strands, word, q_str, dps, avg_shifts=None, max_rows=None))]
 fn chi_lambda_all_partitions_mpfr(
     n_strands: usize,
     word: Vec<(i32, u32)>,
     q_str: String,
     dps: u32,
     avg_shifts: Option<Vec<String>>,
+    max_rows: Option<usize>,
 ) -> Vec<(Vec<usize>, String)> {
     let word_with_averaged: Vec<wenzl_lr::CrossingPair> = word
         .iter()
@@ -2184,12 +2191,15 @@ fn chi_lambda_all_partitions_mpfr(
             (c, gen)
         })
         .collect();
-    wenzl_lr::chi_lambda_canonical_all_partitions_mpfr_shift(
+    // `max_rows=Some(2)` skips shapes the convention-D Markov trace gives
+    // zero weight (see `chi_lambda_canonical_partitions_max_rows_mpfr_shift`).
+    wenzl_lr::chi_lambda_canonical_partitions_max_rows_mpfr_shift(
         n_strands,
         &word_with_averaged,
         &q_str,
         dps,
         avg_shifts.as_deref(),
+        max_rows,
     )
 }
 
@@ -2360,7 +2370,7 @@ fn tr_m_atomic_mpfr_batch(
     dps: u32,
     parallel: bool,
 ) -> PyResult<Vec<String>> {
-    py.allow_threads(|| {
+    py.detach(|| {
         rust_tr_m_atomic_mpfr::tr_m_atomic_mpfr_batch(
             &signed_words, n_strands, &q_str, dps, parallel,
         )
@@ -2387,7 +2397,7 @@ fn tr_m_atomic_mpfr_suffixes(
     dps: u32,
     parallel: bool,
 ) -> PyResult<Vec<Vec<String>>> {
-    py.allow_threads(|| {
+    py.detach(|| {
         rust_tr_m_atomic_mpfr::tr_m_atomic_mpfr_suffixes(
             &signed_words, &suffixes, n_strands, &q_str, dps, parallel,
         )
@@ -2477,4 +2487,131 @@ fn kl_betti_sum_rust(n: usize, words: Vec<Vec<u8>>) -> PyResult<i64> {
         sum_betti += p.eval_at_1();
     }
     Ok(sum_betti)
+}
+
+/// **Dim-free 280+ bit MPFR seminormal path-sum character `χ^λ(T_β)`** for a single partition
+/// `shape ⊢ n` on a level-local braid word (`qou-s7ld`).
+///
+/// Raises `ValueError` if `word` is not level-local or has an invalid generator/shift.
+#[pyfunction]
+#[pyo3(signature = (shape, word, q_str, dps=85, avg_shifts=None))]
+fn chi_lambda_path_sum_mpfr(
+    shape: Vec<usize>,
+    word: Vec<(i32, u32)>,
+    q_str: String,
+    dps: u32,
+    avg_shifts: Option<Vec<String>>,
+) -> PyResult<String> {
+    seminormal_path_sum_mpfr::chi_lambda_path_sum_mpfr(
+        &shape,
+        &word,
+        &q_str,
+        dps,
+        avg_shifts.as_deref(),
+    )
+    .map_err(pyo3::exceptions::PyValueError::new_err)
+}
+
+/// **Rayon-parallel dim-free MPFR seminormal path-sum character batch** across `shapes` (`qou-s7ld`).
+#[pyfunction]
+#[pyo3(signature = (shapes, word, q_str, dps=85, avg_shifts=None))]
+fn chi_lambdas_path_sum_mpfr(
+    py: Python<'_>,
+    shapes: Vec<Vec<usize>>,
+    word: Vec<(i32, u32)>,
+    q_str: String,
+    dps: u32,
+    avg_shifts: Option<Vec<String>>,
+) -> PyResult<Vec<String>> {
+    py.detach(|| {
+        seminormal_path_sum_mpfr::chi_lambdas_path_sum_mpfr(
+            &shapes,
+            &word,
+            &q_str,
+            dps,
+            avg_shifts.as_deref(),
+        )
+    })
+    .map_err(pyo3::exceptions::PyValueError::new_err)
+}
+
+/// **Rayon-parallel dim-free MPFR seminormal path-sum across all `λ ⊢ n_strands`** (`qou-s7ld`).
+///
+/// Scales cleanly to `H_15` (`⁵Li`, 176 partitions) and `H_18` (`⁶Li`, 385 partitions) at `>= 85 dps`.
+#[pyfunction]
+#[pyo3(signature = (n_strands, word, q_str, dps=85, avg_shifts=None))]
+fn chi_all_partitions_path_sum_mpfr(
+    py: Python<'_>,
+    n_strands: usize,
+    word: Vec<(i32, u32)>,
+    q_str: String,
+    dps: u32,
+    avg_shifts: Option<Vec<String>>,
+) -> PyResult<Vec<(Vec<usize>, String)>> {
+    py.detach(|| {
+        seminormal_path_sum_mpfr::chi_all_partitions_path_sum_mpfr(
+            n_strands,
+            &word,
+            &q_str,
+            dps,
+            avg_shifts.as_deref(),
+        )
+    })
+    .map_err(pyo3::exceptions::PyValueError::new_err)
+}
+
+/// **Exact `BigRational` Laurent normal-form reducer** (`gb_nf_reducer`, `qou-86d0`).
+///
+/// `word`: list of `(sign, gen_1based)` pairs where `sign ∈ {+1, -1, 0}` (`Pos` / `Inv` / `Avg`).
+/// When `legacy=False` (default), runs [`gb_nf_reducer::HeckeElement::reduce_braid_letters_hybrid`]
+/// (packed sparse permutahedron edge step switching to [`gb_nf_reducer::DensePermutahedron`]
+/// at `n! / switch_divisor`). When `legacy=True`, runs the reference `BTreeMap` reducer
+/// [`gb_nf_reducer::HeckeElement::reduce_braid_letters`] for exact parity & speedup benchmarks.
+///
+/// Returns sorted `(perm_1based, sympy_laurent_str)` pairs.
+#[pyfunction]
+#[pyo3(signature = (n_strands, word, switch_divisor=16, legacy=false))]
+fn gb_nf_reduce_braid_letters_hybrid(
+    py: Python<'_>,
+    n_strands: usize,
+    word: Vec<(i32, usize)>,
+    switch_divisor: usize,
+    legacy: bool,
+) -> PyResult<Vec<(Vec<usize>, String)>> {
+    let mut letters = Vec::with_capacity(word.len());
+    for (idx, &(sign, gen)) in word.iter().enumerate() {
+        if gen == 0 || gen >= n_strands {
+            return Err(pyo3::exceptions::PyValueError::new_err(format!(
+                "gb_nf_reduce_braid_letters_hybrid: generator {gen} out of range 1..{n_strands}"
+            )));
+        }
+        let l = match sign {
+            1 => gb_nf_reducer::BraidLetter::Pos(gen),
+            -1 => gb_nf_reducer::BraidLetter::Inv(gen),
+            0 => gb_nf_reducer::BraidLetter::Avg(gen),
+            _ => {
+                return Err(pyo3::exceptions::PyValueError::new_err(format!(
+                    "gb_nf_reduce_braid_letters_hybrid: invalid sign {sign} at index {idx}"
+                )))
+            }
+        };
+        letters.push(l);
+    }
+
+    let out = py.detach(|| {
+        let elem = if legacy {
+            gb_nf_reducer::HeckeElement::reduce_braid_letters(n_strands, &letters)
+        } else {
+            gb_nf_reducer::HeckeElement::reduce_braid_letters_hybrid(
+                n_strands,
+                &letters,
+                switch_divisor,
+            )
+        };
+        elem.terms
+            .into_iter()
+            .map(|(perm, c)| (perm, c.to_sympy_str()))
+            .collect()
+    });
+    Ok(out)
 }

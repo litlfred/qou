@@ -150,7 +150,7 @@ theorem bondOfTz_even_iff (q : ℝ) :
 
 /-- `h(q) = q − q⁻¹` vanishes exactly at `q = 1`, among positive `q`. -/
 theorem hq_eq_zero_iff {q : ℝ} (hq0 : 0 < q) : hq q = 0 ↔ q = 1 := by
-  unfold hq
+  unfold hq QStep.stepTwo
   constructor
   · intro h
     have hne : q ≠ 0 := ne_of_gt hq0
@@ -171,7 +171,7 @@ theorem bondOfTz_even_iff_classical {q : ℝ} (hq0 : 0 < q) :
 /-- `1 < q` forces a strictly positive Hecke deformation. -/
 theorem hq_pos_of_one_lt {q : ℝ} (hq1 : 1 < q) : 0 < hq q := by
   have hq0 : 0 < q := lt_trans zero_lt_one hq1
-  unfold hq
+  unfold hq QStep.stepTwo
   have : q⁻¹ < 1 := by
     rw [inv_lt_one_iff₀]
     right; exact hq1
@@ -203,10 +203,11 @@ This is the energy-level form of §3 and is a one-line consequence of
 strictly increasing in the colour weight, and p–p sits at `t = 0` while n–n sits
 at `t = 1`.  Charge symmetry demands these be equal; strict monotonicity forbids
 it. -/
-theorem bondL_pp_ne_nn {q : ℝ} (hh0 : 0 < hq q) (hh1 : hq q < 1)
+theorem bondL_pp_ne_nn {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    {L : K → K} (hL : IsLogCut L) {q : K} (hh0 : 0 < hq q) (hh1 : hq q < 1)
     (hpos : 0 < interfaceFactor q 1) :
-    bondL q 0 ≠ bondL q 1 :=
-  ne_of_lt (bondL_strictMono hh0 hh1 zero_lt_one hpos)
+    bondL L q 0 ≠ bondL L q 1 :=
+  ne_of_lt (bondL_strictMono hL hh0 hh1 zero_lt_one hpos)
 
 /-! ## §5. The even channel, for contrast -/
 
@@ -214,9 +215,17 @@ theorem bondL_pp_ne_nn {q : ℝ} (hh0 : 0 < hq q) (hh1 : hq q < 1)
 
 Two-row partitions `λ = (a,b) ⊢ A` are the isospin multiplets, with
 `T = (a−b)/2` and `|N − Z| = a − b = 2T` (bean `qou-xwur`); the Wenzl weight of
-the multiplet is the quantum dimension `[2T+1]_q`.  Indexed by the integer
-projection here, since that is what a parity statement needs. -/
-noncomputable def multipletWeight (q : ℝ) (tz : ℤ) : ℝ := qInt q (2 * tz.natAbs + 1)
+the multiplet is the balanced quantum dimension `[2T+1]_q` (`QOU.QInteger.qIntBal`,
+reconciled under `qou-qint` `D2`/`D3`/`D4` — previously resolved bare `qInt` to
+geometric `QOU.MathlibExt.qIntGeo`).  Indexed by the integer projection here,
+since that is what a parity statement needs. -/
+noncomputable def multipletWeight (q : ℝ) (tz : ℤ) : ℝ :=
+  QOU.QInteger.qIntBal q (2 * tz.natAbs + 1)
+
+/-- **The multiplet weight is bar-even under `q ↦ q⁻¹` (`D2`, `qou-qint`).** -/
+theorem multipletWeight_bar_even (q : ℝ) (tz : ℤ) :
+    multipletWeight q⁻¹ tz = multipletWeight q tz :=
+  QOU.QInteger.qIntBal_bar_even_canonical q (2 * tz.natAbs + 1)
 
 /-- **The multiplet weight is even in `T_z`, for every `q`.**
 

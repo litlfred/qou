@@ -53,7 +53,7 @@ class hypothesis root_injective, #3681); 4 roots + q=1 CONSTRAIN but do not UNIQ
 μ–p tension is NOT resolved; archimedean F_λ(q₀) values are reported as candidates with cross-pin
 swing only.
 
-# Ref: [hikami2005brieskorn] https://doi.org/10.1063/1.1834694  (math-ph/0405028; colored Gauss sum,
+# Ref: [hikami2005brieskorn] https://doi.org/10.1142/S0129167X05003004  (math-ph/0405028; colored Gauss sum,
 #      eq. 2.11 fibre-character insertion)
 # Ref: [lawrence-rozansky1999] https://doi.org/10.1007/s002200050764  (flat-connection factorization
 #      of colored WRT of Seifert homology spheres)

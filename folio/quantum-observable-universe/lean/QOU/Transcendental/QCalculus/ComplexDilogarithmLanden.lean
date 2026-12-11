@@ -1,4 +1,5 @@
 import QOU.Transcendental.QCalculus.ComplexDilogarithmDeriv
+import QOU.Core.DilogArgumentMaps
 
 /-!
 # Landen's combination is locally constant — the analytic core the corpus lacks
@@ -59,18 +60,19 @@ legs that item rests on.
 
 **The 5₂ sum rule is PROVED**: `QOU.QBeta.FiveTwoComplexPentagon.fiveTwo_saddle_sum_rule`
 and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms.
+
+Archimedean step: T1 `landenCombo_ofReal_eq_zero` (T1: analyticity in a continuous variable; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
 namespace QOU.MathlibExt
 
 open Complex
 
-/-- `1 − z/(z−1) = 1/(1−z)` — the substitution Landen turns on. -/
-theorem one_sub_landen {z : ℂ} (hz1 : z - 1 ≠ 0) :
-    1 - z / (z - 1) = (1 - z)⁻¹ := by
-  have h : (1 : ℂ) - z ≠ 0 := fun h => hz1 (by linear_combination -h)
-  field_simp
-  ring
+/-! The algebra of Landen's substitution `z ↦ z/(z−1)` — `1 − z/(z−1) = 1/(1−z)`
+(`one_sub_landen`) and, for real `s ≤ 0`, `s/(s−1) < 1` (`landenArg_lt_one`) — is proved
+over a commutative ring in `QOU.Core.DilogArgumentMaps` (inverses by `Ring.inverse`) and
+re-exported here under their old names; `Ring.inverse_eq_inv` reads them over `ℂ`/`ℝ`. -/
+export QOU.Core.DilogArgumentMaps (one_sub_landen landenArg_lt_one)
 
 /-- The derivative of the Landen substitution. -/
 theorem hasDerivAt_landenArg {z : ℂ} (hz1 : z - 1 ≠ 0) :
@@ -115,7 +117,9 @@ theorem hasDerivAt_landenCombo {z : ℂ} (hz : z ∈ notCut) (hz0 : z ≠ 0)
     refine h.congr_deriv ?_
     ring
   have hlogu : Complex.log (1 - z / (z - 1)) = -Complex.log (1 - z) := by
-    rw [one_sub_landen hz1, Complex.log_inv _ (arg_ne_pi_of_slitPlane hslit)]
+    have hl : 1 - z / (z - 1) = (1 - z)⁻¹ := by
+      simpa only [Ring.inverse_eq_inv, div_eq_mul_inv] using one_sub_landen hz1.isUnit
+    rw [hl, Complex.log_inv _ (arg_ne_pi_of_slitPlane hslit)]
   have d2raw := (hasDerivAt_cLiTwoExt' hu hu0).comp z (hasDerivAt_landenArg hz1)
   have d2 : HasDerivAt (fun w : ℂ => cLiTwoExt (w / (w - 1)))
       (-(Complex.log (1 - z) / (z * (z - 1)))) z := by
@@ -146,13 +150,6 @@ all. The exceptional point costs nothing because `Ico t 0` already excludes it.
 noncomputable def landenCombo (z : ℂ) : ℂ :=
   cLiTwoExt z + cLiTwoExt (z / (z - 1)) + Complex.log (1 - z) ^ 2 / 2
 
-/-- For real `s ≤ 0` the Landen substitution lands in `[0,1)` — in particular
-off `Li₂`'s cut. This is the one inequality the whole argument turns on. -/
-theorem landenArg_lt_one {s : ℝ} (hs : s ≤ 0) : s / (s - 1) < 1 := by
-  have hden : s - 1 < 0 := by linarith
-  rw [div_lt_one_of_neg hden]
-  linarith
-
 /-- `(s : ℂ) − 1 ≠ 0` for real `s ≤ 0` — used on every branch below. -/
 theorem ofReal_sub_one_ne_zero {s : ℝ} (hs : s ≤ 0) : ((s : ℂ) - 1) ≠ 0 := by
   intro h
@@ -169,7 +166,7 @@ theorem landenArg_mem_notCut {s : ℝ} (hs : s ≤ 0) :
     ring
   refine Or.inr ?_
   rw [hcast, Complex.ofReal_re]
-  exact landenArg_lt_one hs
+  simpa only [Ring.inverse_eq_inv, div_eq_mul_inv] using landenArg_lt_one hs
 
 /-- `(s : ℂ) ∈ notCut` for real `s ≤ 0`. -/
 theorem ofReal_mem_notCut_of_nonpos {s : ℝ} (hs : s ≤ 0) : ((s : ℂ)) ∈ notCut :=

@@ -2,14 +2,16 @@ import { theorem } from "../../schema/builders";
 
 export default theorem({
   label: "thm:wedderburn-mass-formula",
-  authorNotes: [
-    { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): the quantum 3-integer   ([degree-2 weight](#prop:degree-two-baryon-weight)),*" },
-    { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): ([degree-2 weight](#prop:degree-two-baryon-weight))" },
-    { kind: "note", date: "2026-11-21", body: "Moved out of the prose by the voice-leak drain (qou-d4kh, W14b, 2026-11-21): Lean names for the facts stated in the prose: `extremal_exhausts_iff_n_le_three` (extremal blocks exhaust the partition lattice iff n ≤ 3), `non_extremal_irreps_at_n_eq_four`, `adjacentChain_twice_lt_allPairs_twice`, and `QOU.Mass.WedderburnMassFormulaCoefficients.beta3_of_beta2` (2β₃ + β₂ + 6 = 0)." },
-    { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): ([degree-2 weight](#prop:degree-two-baryon-weight))" },
+  uses: [
+    "prop:three-parameters-wedderburn",
+    "def:transfer-matrix-operator",
   ],
-  title: "Three-invariant atomic mass formula",
-  lean: { ref: "qou:QOU.WedderburnMass.atomicMass",
+  cites: ["geckpfeiffer2000"],
+  authorNotes: [
+    { kind: "status", date: "2026-12-10", body: "Neutral statement (owner cards 2026-12-10: \"Split the mass formulas\"; \"fix so it is correctlt stated/proved\"). Items 1-3 (multiplicative transfer matrix, eigenvalues = the two extremal characters, Markov readout), the log readouts of Phi_1, Phi_2, Phi_3, the weight relation 2 beta_3 + beta_2 + 6 = 0 and the n >= 4 partition facts are formalised ring-first in the sibling (headline three_invariant_readouts; phi1_eq, phi2_eq, phi2_add_phi3, weights_relation, extra_partitions_of_four_le). Cited, not formalised: the n = 3 block list (prop:three-parameters-wedderburn) and the block-partition correspondence at generic q (Geck-Pfeiffer Ch. 7-8). The weights are the choice (W). The atomic reading is rem:wedderburn-functional-atomic-reading." },
+  ],
+  title: "Three-invariant Wedderburn functional of a transfer chain",
+  lean: { ref: "qou:QOU.WedderburnMass.Crossing.three_invariant_readouts",
     validation: "not_checked",
   },
 });

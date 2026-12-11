@@ -2,17 +2,17 @@ import Mathlib.Tactic
 import Mathlib.Data.Real.Basic
 
 /-!
-# QOU.variational_equations
+# QOU.Core.variational_equations
 
 **Placeholder canonical** for content block at
 [`quantum-observable-universe/quantum-observable-universes/variational-equations.ts`](quantum-observable-universe/quantum-observable-universes/variational-equations.ts).
 
 The full Lean statement is pending; this stub exists so the
-`lean.ref` URI `qou:QOU.variational_equations` resolves to a real declaration in the `qou`
+`lean.ref` URI `qou:QOU.Core.variational_equations` resolves to a real declaration in the `qou`
 Lake package.
 -/
 
-namespace QOU
+namespace QOU.Core
 
 
 /-- Abstract context for the `variational_equations` claim — the
@@ -36,9 +36,9 @@ class VariationalEquationsContext where
   /-- Subtraction on `EndA` (categorical action provides this as the
       abstract additive structure). -/
   sub : EndA → EndA → EndA
-  /-- Yang–Mills LHS `∇⋆_q F + q·[F, ⋆_q F] : EndA`. -/
+  /-- Yang–Mills LHS `d_∇ ⋆_q F` (an `(n−1)`-form, represented abstractly in `EndA`). -/
   YM_LHS : EndA
-  /-- Matter current `J_ψ : EndA`. -/
+  /-- Matter current side `⋆_q J_ψ`, with `J_ψ ∈ Ω¹(A)` (represented abstractly in `EndA`). -/
   J_psi : EndA
   /-- Matter section `D_∇ ψ : EndA`. -/
   D_psi : EndA
@@ -68,12 +68,13 @@ equations are:
    *categorical Yang--Mills equation*:
 
    $$
-     \nabla \star_q F_\nabla + q \cdot [F_\nabla, \star_q F_\nabla]
-     =  J_\psi,
+     d_\nabla \star_q F_\nabla =  \star_q J_\psi,
    $$
 
-   where $J_\psi = \psi^* \otimes D_\nabla\psi - D_\nabla\psi^* \otimes \psi$
-   is the matter current.
+   an equation between $\mathrm{End}(A)$-valued $(n-1)$-forms, where the
+   matter current $J_\psi \in \Omega^1(A)$ is defined by
+   $\delta_\nabla \int_A(\psi^* \cdot D_\nabla\psi)
+   = \int_A \mathrm{tr}_A(\delta\nabla \wedge \star_q J_\psi)$.
 
 3. *Matter (vary $\psi$)*:
    $\delta\mathfrak{S}_q / \delta\psi = 0$ yields the
@@ -90,7 +91,7 @@ equations are:
     \ar[d, "\delta/\delta\nabla"']
     \ar[dr, "\delta/\delta\psi"]
   & R_{\int} - \tfrac{1}{2}\mathrm{tr}(R_{\int})\mathrm{id} = T_q \\
-  \nabla \star_q F + q[F, \star_q F] = J_\psi
+  d_\nabla \star_q F = \star_q J_\psi
   & D_\nabla \psi = 0 \ar[from=ul, crossing over]
 \end{tikzcd}
 \qquad\text{(variational equations)}
@@ -101,7 +102,7 @@ equations are:
     `def … : Prop` over the manuscript context — the conjunction of
     the three variational equations: (i) categorical Einstein
     `R_∫ − ½ tr(R_∫) id_A = T_q`, (ii) categorical Yang–Mills
-    `∇⋆_q F + q·[F, ⋆_q F] = J_ψ`, and (iii) categorical transport
+    `d_∇ ⋆_q F = ⋆_q J_ψ`, and (iii) categorical transport
     `D_∇ ψ = 0`.  Naming the conditional conjecture is honest per §3b;
     an instance discharging it (none here) would be the conjecture,
     the open state being the absence of one. -/
@@ -111,4 +112,4 @@ def variational_equations (ctx : VariationalEquationsContext) : Prop :=
     ctx.YM_LHS = ctx.J_psi ∧
     ctx.D_psi = ctx.zero_A
 
-end QOU
+end QOU.Core

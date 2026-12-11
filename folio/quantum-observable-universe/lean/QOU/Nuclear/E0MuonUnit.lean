@@ -19,13 +19,14 @@ and the `1/ℏ_q²` is the CAL-2 pin itself.
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
+import QOU.Core.QStep
 
 namespace QOU.QBeta.E0MuonUnit
 
 variable {R : Type*} [Field R]
 
 /-- `ℏ_q = 1 - q⁻¹`. -/
-def hbar (q : R) : R := 1 - q⁻¹
+def hbarQ (q : R) : R := QStep.stepBwd q⁻¹
 
 /-- `c_q = 1/(q - 1)`. -/
 def cq (q : R) : R := 1 / (q - 1)
@@ -33,8 +34,8 @@ def cq (q : R) : R := 1 / (q - 1)
 /-- `E₀ = m_e / (q (q - 1))`. -/
 def E0 (me q : R) : R := me / (q * (q - 1))
 
-theorem hbar_ne_zero {q : R} (_hq : q ≠ 0) (h1 : q ≠ 1) : hbar q ≠ 0 := by
-  unfold hbar
+theorem hbar_ne_zero {q : R} (_hq : q ≠ 0) (h1 : q ≠ 1) : hbarQ q ≠ 0 := by
+  unfold hbarQ
   intro h
   apply h1
   have : q⁻¹ = 1 := by linear_combination -h
@@ -42,33 +43,33 @@ theorem hbar_ne_zero {q : R} (_hq : q ≠ 0) (h1 : q ≠ 1) : hbar q ≠ 0 := by
   simpa using this
 
 theorem one_div_hbar_sq {q : R} (hq : q ≠ 0) (h1 : q ≠ 1) :
-    1 / hbar q ^ 2 = q ^ 2 * cq q ^ 2 := by
+    1 / hbarQ q ^ 2 = q ^ 2 * cq q ^ 2 := by
   have h1' : q - 1 ≠ 0 := sub_ne_zero.mpr h1
-  unfold hbar cq
+  unfold hbarQ cq
   field_simp
 
 theorem E0_eq_me_cq_sq_hbar (me : R) {q : R} (hq : q ≠ 0) (h1 : q ≠ 1) :
-    E0 me q = me * cq q ^ 2 * hbar q := by
+    E0 me q = me * cq q ^ 2 * hbarQ q := by
   have h1' : q - 1 ≠ 0 := sub_ne_zero.mpr h1
-  unfold E0 hbar cq
+  unfold E0 hbarQ cq
   field_simp
 
 theorem E0_eq_muon_fraction (me mmu V : R) {q : R} (hq : q ≠ 0) (h1 : q ≠ 1)
-    (hV : V ≠ 0) (hpin : mmu = me * V / hbar q ^ 2) :
-    E0 me q = mmu * hbar q / (q ^ 2 * V) := by
+    (hV : V ≠ 0) (hpin : mmu = me * V / hbarQ q ^ 2) :
+    E0 me q = mmu * hbarQ q / (q ^ 2 * V) := by
   have hh := hbar_ne_zero hq h1
   have h1' : q - 1 ≠ 0 := sub_ne_zero.mpr h1
   subst hpin
   unfold E0
-  unfold hbar at hh ⊢
+  unfold hbarQ at hh ⊢
   field_simp
 
 theorem E0_eq_model_mass (me : R) {q : R} (hq : q ≠ 0) (h1 : q ≠ 1) :
-    E0 me q = me * (hbar q / q ^ 2) / hbar q ^ 2 := by
+    E0 me q = me * (hbarQ q / q ^ 2) / hbarQ q ^ 2 := by
   have hh := hbar_ne_zero hq h1
   have h1' : q - 1 ≠ 0 := sub_ne_zero.mpr h1
   unfold E0
-  unfold hbar at hh ⊢
+  unfold hbarQ at hh ⊢
   field_simp
 
 end QOU.QBeta.E0MuonUnit

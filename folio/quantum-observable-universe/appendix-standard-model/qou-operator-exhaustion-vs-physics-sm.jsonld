@@ -1,0 +1,50 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-qou-operator-exhaustion-vs-physics-sm",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:qou-operator-exhaustion-vs-physics-sm",
+  "kind": "theorem",
+  "title": "Set-theoretic comparison between the exhausted $\\Lambda^{\\mathrm{even}} K^5$ operator catalog $\\mathcal{O}_{\\mathrm{QOU}}$ and the $25$-term minimal and $27$-term massive-neutrino Physics Standard Model operator algebras",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-qou-flat-d4-operator-exhaustion",
+    "papers/quantum-observable-universe/blocks/prop-qou-full-tower-uv-and-curved-incompleteness-of-sm27",
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/def-gauge-action-groupoid",
+    "papers/quantum-observable-universe/blocks/prop-even-strand-generation",
+    "papers/quantum-observable-universe/blocks/prop-hypercharge-fermat-cubic",
+    "papers/quantum-observable-universe/blocks/thm-two-stage-weinberg-chiral-threshold-rg",
+    "papers/quantum-observable-universe/blocks/thm-nearest-neighbor-complex-cayley-su3",
+    "papers/quantum-observable-universe/blocks/thm-weinberg-dim5-rg-and-chiral-ckm-alpha"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-qou-operator-exhaustion-vs-physics-sm"
+  ],
+  "cites": [
+    "references/lohitsiri-tong2020-hypercharge-flt",
+    "references/minkowski1977",
+    "references/babu-leung-pantaleone1993",
+    "references/amaldi-deboer-furstenau1991"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "operator-completeness",
+    "anomaly-cancellation",
+    "weinberg-operator",
+    "type-b-hecke",
+    "strong-cp"
+  ],
+  "leanRef": "qou:QOU.StandardModel.StandardModelCompletenessAndObstructions.qou_operator_exhaustion_vs_physics_sm_package",
+  "text": "qou-operator-exhaustion-vs-physics-sm.md",
+  "leanSource": "qou-operator-exhaustion-vs-physics-sm.lean",
+  "provenance": "authored"
+}

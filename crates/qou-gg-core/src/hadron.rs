@@ -39,19 +39,9 @@ pub fn borromean_baryon_word(strand_offset: usize) -> BraidWord {
     BraidWord::borromean_v3(strand_offset)
 }
 
-/// Charged pion 3-strand braid word of `def:categorical-meson`,
-/// $\pi^\pm = (\sigma_s\sigma_{s+1})^2\sigma_{s+1}\sigma_s \in B_3$, closing to the torus knot
-/// $T(2,5)$ (owner ruling 2026-11-28: the pion is this word everywhere; the former
-/// $\sigma_s^2 \in B_2$ Hopf word is retired).
+/// Charged pion 2-strand Hopf braid word $\pi^\pm = \sigma_s^2 \in B_2$.
 pub fn charged_pion_word(strand_offset: usize) -> BraidWord {
-    BraidWord::from_pairs(&[
-        (strand_offset, 1),
-        (strand_offset + 1, 1),
-        (strand_offset, 1),
-        (strand_offset + 1, 1),
-        (strand_offset + 1, 1),
-        (strand_offset, 1),
-    ])
+    BraidWord::from_pairs(&[(strand_offset, 1), (strand_offset, 1)])
 }
 
 /// Ruled electron 3-strand braid word $\sigma_s \sigma_{s+1} \sigma_s \in B_3$ (closing to the Hopf link;
@@ -167,7 +157,7 @@ pub fn mn_matrix<R: RingScalar>(q: &R, q_inv: &R, c: &R, a: &R, b: &R) -> Mat3<R
     mat3_mul(&ln2, &ln)
 }
 
-/// Exact cofactor polynomial $G(q, a, b, c) = G_{c0}(q,a,b) + c\,G_{c1}(q,a,b) + c^2\,G_{c2}(q,a,b)$
+/// Exact cofactor polynomial $G(q, a, b, c) = G_{c0}(q,a,b) + c\\,G_{c1}(q,a,b) + c^2\\,G_{c2}(q,a,b)$
 /// satisfying $q^6(\operatorname{tr}(M_n) - \operatorname{tr}(M_p)) = c(a - b)(1 + abc)^3 G(q, a, b, c)$
 /// (`NucleonChargeDressedWords.G`).
 pub fn g_cofactor_poly<R: RingScalar>(q: &R, a: &R, b: &R, c: &R) -> R {

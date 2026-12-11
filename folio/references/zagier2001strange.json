@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "zagier2001strange",
+  "type": "article-journal",
+  "title": "Vassiliev invariants and a strange identity related to the Dedekind eta-function",
+  "author": [
+    {
+      "family": "Zagier",
+      "given": "Don"
+    }
+  ],
+  "container-title": "Topology",
+  "volume": "40",
+  "issue": "5",
+  "page": "945-960",
+  "issued": {
+    "date-parts": [
+      [
+        2001
+      ]
+    ]
+  },
+  "DOI": "10.1016/S0040-9383(00)00005-7",
+  "URL": "https://doi.org/10.1016/S0040-9383(00)00005-7"
+}

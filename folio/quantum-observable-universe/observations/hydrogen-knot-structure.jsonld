@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/ex-hydrogen-knot-structure",
@@ -14,6 +13,9 @@
   "label": "ex:hydrogen-knot-structure",
   "kind": "example",
   "title": "Hydrogen: the simplest atom in knot form",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-electron-knot"
+  ],
   "interprets": "papers/quantum-observable-universe/blocks/def-up-quark",
   "tags": [
     "hydrogen",

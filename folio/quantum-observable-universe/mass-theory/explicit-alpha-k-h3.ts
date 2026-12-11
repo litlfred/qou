@@ -3,10 +3,11 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:explicit-alpha-k-h3",
   title: "Explicit $\\alpha_k$ at $H_3(R, q)$: closed-form structural prefactors",
-  lean: { ref: "qou:QOU.BraidsAndKnots.explicit_alpha_k_h3",
+  lean: { ref: "qou:QOU.MassTheory.Backing.ExplicitAlphaKH3.explicit_alpha_k_h3",
     validation: "leanok",
   },
   uses: ["prop:spectral-sequence-h3-explicit"],
+  proofs: ["prf:explicit-alpha-k-h3"],
   tags: [
     "spectral-sequence",
     "alpha-k",
@@ -18,6 +19,7 @@ export default proposition({
     "q-algebraic",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-01", body: "Status unchanged. Removed `conj:unified-curvature-rank-mass-formula` from uses: the values are Markov traces of explicit representatives, derived from the Markov axioms and the Hecke relation; the conjecture is the formula these prefactors feed, not an input." },
     {
       kind: "status",
       date: "2026-11-27",

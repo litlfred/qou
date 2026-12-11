@@ -8,26 +8,32 @@ export default definition({
   lean: { ref: "qou:QOU.QuantumUniverse",
     validation: "not_checked",
   },
-  // `def:frobenius-hopf-aether` dropped from uses[] 2026-08-09 (decision
-  // 5). It was a POINTER, not an editorial dependency: axiom 2 below spells
-  // out the whole Frobenius–Hopf datum inline (μ, Δ, η, ε, S and the
-  // categorical action ρ_V), so a reader can follow this definition without
-  // having read the substrate block. The prose anchor
-  // [Frobenius–Hopf algebra](#def:frobenius-hopf-aether) stays in the .md —
-  // that is legitimate storytelling.
-  //
-  // Relocating the substrate block instead would not have helped: the uses[]
-  // graph carries a genuine 3-cycle
-  //   def:quantum-universe → def:frobenius-hopf-aether
-  //     → def:frobenius-pairing → def:quantum-universe
-  // (frobenius-hopf-substrate.ts:9, frobenius-pairing.ts:10), and no
-  // placement orders a cycle — co-locating its members would only hide the
-  // cross-chapter edge from the classifier rather than fix it. The block also
-  // sits in the path of the decision-1/decision-2 errata (its axiom 4 IS the
-  // non-degeneracy that convention D violates), so it must not be relocated
-  // in the same round as its mathematical restatement.
-  uses: ["def:rigid-monoidal-category"],
+  // `def:frobenius-hopf-aether` now precedes `def:quantum-universe` in
+  // `sec:quantum-universe` (qou-ig2d, Owner Ruling 2026-11-19), breaking the
+  // former cross-chapter 3-cycle:
+  //   def:snake-identity → def:frobenius-hopf-aether → def:quantum-universe → def:frobenius-pairing.
+  uses: ["def:rigid-monoidal-category", "def:frobenius-hopf-aether"],
+  cites: [
+    "lawvere1963",
+    "toen-vaquie2009",
+    "vandaele1998",
+    "lyubashenko1995",
+    "bartlett-rudolph-spekkens2007",
+    "giacomini-castro-ruiz-brukner2019",
+    "vanrietvelde-hohn-giroud-castro-ruiz2020",
+    "pareigis1971",
+    "lack2004",
+    "cooper-long1997",
+    "bigelow1999",
+  ],
   examples: ["ex:quantum-universe-su2"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-01",
+      body: "Owner Rulings A–D (2026-12-01): separated the ring-free quantum universe `(C, A)` carrying pre-archimedean `HopfHaarData` (`haarIntegral` without global `coevaluation` or `Δ = Δ_Frob`, avoiding Pareigis finite-projectivity collapse `pareigis1971` on infinite coordinate Hopf algebras `vandaele1998`, with Frobenius coevaluation restricted to finite Peter–Weyl truncations `A_{≤ J}` `lyubashenko1995`) and natural frame coaction `δ_X : X → A ⊗ X` (`bartlett-rudolph-spekkens2007`, `giacomini-castro-ruiz-brukner2019`, `vanrietvelde-hohn-giroud-castro-ruiz2020`) from clean, light `R`-linear models `(C, A, τ)` (`QUModel R` in `QOU/Core/FunctorialQOUModelsAndNaturality.lean`, `lawvere1963`, `lack2004`, `toen-vaquie2009`) factoring through the faithful observable quotient `C_τ` (`cooper-long1997`, `bigelow1999`).",
+    },
+  ],
   rendered: [
     { mime: "image/svg+xml", url: "rendered/quantum-universe-0.svg", blockIndex: 0, hash: "7d5b5776ad75" },
   ],

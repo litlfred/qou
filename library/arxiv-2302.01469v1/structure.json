@@ -1,0 +1,896 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-2302.01469v1",
+ "source": {
+  "file": "2302.01469v1.pdf",
+  "sha256": "5be0952970fb1840d4788fc265c923a0e19465571eabb4d06fdf67248591130a",
+  "bytes": 5941026,
+  "pages": 45,
+  "text_source": "embedded",
+  "extractor": "pymupdf",
+  "mtime": "2026-11-28T21:38:17Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "2302.01469",
+   "version": "1",
+   "primary_class": "quant-ph",
+   "stamp_date": "3 Feb 2023"
+  },
+  "doi": null,
+  "title": "Ultraviolet superradiance from mega-networks of tryptophan in biological architectures",
+  "authors_raw": null,
+  "title_lines": [
+   "Ultraviolet superradiance from mega-networks of",
+   "tryptophan in biological architectures",
+   "N. S. Babcock,1 G. Montes-Cabrera,1,2 K. E. Oberhofer,3",
+   "M. Chergui,3 G. L. Celardo,4 P. Kurian1\u2217"
+  ],
+  "abstract": null,
+  "docinfo": {
+   "Producer": "pdfTeX-1.40.21",
+   "Creator": "LaTeX with hyperref",
+   "CreationDate": "D:20230206012356Z"
+  },
+  "title_raw": "Ultraviolet superradiance from mega-networks of tryptophan in biological architectures",
+  "title_source": "heading",
+  "title_verified": true,
+  "title_evidence": {
+   "heading": "Ultraviolet superradiance from mega-networks of tryptophan in biological architectures",
+   "outline": "1 Simulations and Quantum Yield Measurements",
+   "text": "Ultraviolet superradiance from mega-networks of tryptophan in biological architectures",
+   "corroborated_by": [
+    "text"
+   ],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Simulations and Quantum Yield Measurements",
+   "page": 4,
+   "source": "outline",
+   "number": "1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "4"
+  },
+  {
+   "level": 1,
+   "title": "Discussion",
+   "page": 9,
+   "source": "outline",
+   "number": "2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "9"
+  },
+  {
+   "level": 1,
+   "title": "Conclusions",
+   "page": 11,
+   "source": "outline",
+   "number": "3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "11"
+  },
+  {
+   "level": 1,
+   "title": "Materials and Methods",
+   "page": 13,
+   "source": "outline",
+   "number": "4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "13"
+  },
+  {
+   "level": 1,
+   "title": "S1 Non-Hermitian Open Quantum Systems",
+   "page": 4,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "4"
+  },
+  {
+   "level": 1,
+   "title": "S2 Superradiance phenomena and model of tryptophan quantum optical networks",
+   "page": 9,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "9"
+  },
+  {
+   "level": 1,
+   "title": "S3 Clarification between the 1-La and 1-Lb transition dipoles",
+   "page": 11,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "11"
+  },
+  {
+   "level": 1,
+   "title": "S4 Absorption and emission spectra",
+   "page": 13,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "13"
+  },
+  {
+   "level": 1,
+   "title": "S5 Simulations of axoneme superradiance",
+   "page": 36,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "36"
+  },
+  {
+   "level": 1,
+   "title": "S6 Simulations of centriole superradiance",
+   "page": 38,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "38"
+  },
+  {
+   "level": 1,
+   "title": "S7 Simulations of microtubule bundles in neuronal axons",
+   "page": 42,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "42"
+  },
+  {
+   "level": 1,
+   "title": "S8 Robustness of quantum yield to disorder",
+   "page": 42,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "42"
+  },
+  {
+   "level": 1,
+   "title": "S9 Hamiltonian matrix structure for microtubules",
+   "page": 44,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "44"
+  }
+ ],
+ "toc_source": "outline",
+ "toc_undetermined_reason": null,
+ "figures": [
+  {
+   "kind": "figure",
+   "number": "1",
+   "title": "Hierarchical mega-architectures of tryptophan form in protein aggregates of functional biological signi\ufb01cance. Panels depict a hierarchy of tubulin structures composed of \u03b1 and \u03b2 tubulin (shown in blue and red ), where panel a) shows an individual tubulin dimer, b) shows a microtubule segment of thr",
+   "page": 3,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "3"
+  },
+  {
+   "kind": "figure",
+   "number": "2",
+   "title": "Predictions of \ufb02uorescence quantum yields from tryptophan networks in protein architectures assuming thermal equilibrium. The quantum yields (QYs) are plotted as a function of the number of tryptophan (Trp) chromophores, where panel (a) shows the QY for a microtubule (MT) (shown in Fig. 1b) with a m",
+   "page": 5,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "5"
+  },
+  {
+   "kind": "table",
+   "number": "1",
+   "title": "Fluorescence quantum yields from tryptophan networks in protein architectures. Summary of experimental measurements obtained from steady-state spectroscopy of tryptophan, tubulin dimers, and microtubules in BRB80 aqueous buffer solution (see Fig. S1 for complete spectra). Fluorescence quantum yield",
+   "page": 9,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "9"
+  },
+  {
+   "kind": "table",
+   "number": "S1",
+   "title": "Evolution of Hermitian vs non-Hermitian systems",
+   "page": 26,
+   "confidence": 0.7,
+   "evidence": [
+    "referenced"
+   ],
+   "page_label": "26"
+  },
+  {
+   "kind": "figure",
+   "number": "S1",
+   "title": "Absorption and \ufb02uorescence spectra for tryptophan (Trp), tubulin dimers (TuD), and microtubules (MT) in aqueous solution. Comparison between experimental data (purple dots) and numerical estimates (solid curves). Two line shapes, Lorentzian (blue) and Gaussian (yellow), are considered for the numeri",
+   "page": 27,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "graphic"
+   ],
+   "page_label": "27"
+  },
+  {
+   "kind": "table",
+   "number": "S2",
+   "title": "Steady-state spectroscopy data from tryptophan networks in protein architectures. Summary of experimental measurements obtained from steady-state spectroscopy of tryptophan, tubulin dimers, and microtubules in BRB80 aqueous buffer solution (see Fig. S1 for complete spectra). Abbreviations: Absorptio",
+   "page": 28,
+   "confidence": 0.7,
+   "evidence": [
+    "referenced"
+   ],
+   "page_label": "28"
+  },
+  {
+   "kind": "figure",
+   "number": "S2",
+   "title": "Panel A shows protein backbone and Tyr amino acid residue, alongside panel B showing chemical structure formula of Tyr residue with directions of 1La and 1Lb transition dipole moments. Reproduced from (68)",
+   "page": 33,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "graphic"
+   ],
+   "page_label": "33"
+  },
+  {
+   "kind": "figure",
+   "number": "S3",
+   "title": "Steady-state absorption and \ufb02uorescence spectra of whole proteins and reconstruction from primary constituents in aqueous solution. a) Normalized \ufb02uorescence spectra (dash-dotted) of MTs (blue), TuD (green) and Trp (orange). Absorption spectra (solid) are normalized to the peak absorption maxima. Al",
+   "page": 35,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "graphic"
+   ],
+   "page_label": "35"
+  },
+  {
+   "kind": "table",
+   "number": "S3",
+   "title": "Synopsis of superradiant and subradiant features of tryptophan networks (of size N)",
+   "page": 36,
+   "confidence": 0.7,
+   "evidence": [
+    "referenced"
+   ],
+   "page_label": "36"
+  },
+  {
+   "kind": "figure",
+   "number": "S4",
+   "title": "Ciliary axoneme structures exhibit superradiance, but less so than centrioles and neuronal microtubule bundles of comparable length. Left panel shows superradiance data points max(\u0393/\u03b3) calculated from numerical diagonalization of the radiative Hamiltonian in Eq. 6 for a model axoneme (generated usin",
+   "page": 37,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "graphic"
+   ],
+   "page_label": "37"
+  },
+  {
+   "kind": "figure",
+   "number": "S5",
+   "title": "We found the maximum superradiant enhancement increased with growing length until saturating at max(\u0393j/\u03b3) \u22484000, in the realistic length scale of vertebrate centrioles. This large superradiant enhancement is identi\ufb01ed with a state in the lowest band of excitonic eigenstates of the Hamiltonian of Eq",
+   "page": 38,
+   "confidence": 0.7,
+   "evidence": [
+    "referenced"
+   ],
+   "page_label": "38"
+  },
+  {
+   "kind": "figure",
+   "number": "S6",
+   "title": "Neuronal microtubule bundles are predicted to exhibit exceptionally bright states that saturate in superradiant scaling as they approach micron lengths",
+   "page": 41,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "graphic"
+   ],
+   "page_label": "41"
+  },
+  {
+   "kind": "figure",
+   "number": "S7",
+   "title": "Quantum yield robustness to static disorder. The average of the quantum yield as a function of microtubule (top panel) and centriole (bottom panel) length, expressed as the number of tryptophans in each architecture, for ten realizations of each static disorder strength W (see legend) is shown. In t",
+   "page": 44,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "graphic"
+   ],
+   "page_label": "44"
+  },
+  {
+   "kind": "figure",
+   "number": "S8",
+   "title": "Panels show real and imaginary matrix elements of Hamiltonians for microtubule (MT) tryptophan networks of varying length: a) \u211c(Hij) for a 1-spiral MT, b) \u2111(Hij) for a 1spiral MT, c) \u211c(Hij) for a 10-spiral MT, d) \u2111(Hij) for a 10-spiral MT, e) \u211c(Hij) for a 100-spiral MT, and f) \u2111(Hij) for a 100-spira",
+   "page": 45,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "graphic"
+   ],
+   "page_label": "45"
+  }
+ ],
+ "pages": [
+  {
+   "physical": 1,
+   "label": "1",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 2,
+   "label": "2",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "3",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "4",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "5",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 6,
+   "label": "6",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 7,
+   "label": "7",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 8,
+   "label": "8",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 9,
+   "label": "9",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 10,
+   "label": "10",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 11,
+   "label": "11",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 12,
+   "label": "12",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 13,
+   "label": "13",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 14,
+   "label": "14",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 15,
+   "label": "15",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 16,
+   "label": "16",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 17,
+   "label": "17",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 18,
+   "label": "18",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 19,
+   "label": "19",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 20,
+   "label": "20",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 21,
+   "label": "21",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 22,
+   "label": "22",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 23,
+   "label": "23",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 24,
+   "label": "24",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 25,
+   "label": "25",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 26,
+   "label": "26",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 27,
+   "label": "27",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 28,
+   "label": "28",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 29,
+   "label": "29",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 30,
+   "label": "30",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 31,
+   "label": "31",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 32,
+   "label": "32",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 33,
+   "label": "33",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 34,
+   "label": "34",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 35,
+   "label": "35",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 36,
+   "label": "36",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 37,
+   "label": "37",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 38,
+   "label": "38",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 39,
+   "label": "39",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 40,
+   "label": "40",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 41,
+   "label": "41",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 42,
+   "label": "42",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 43,
+   "label": "43",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 44,
+   "label": "44",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 45,
+   "label": "45",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 4,
+   "n_chars": 6623,
+   "n_words": 906,
+   "label_start": "1",
+   "label_end": "4"
+  },
+  {
+   "id": "sec-000-1-simulations-and-quantum-yield-measurements",
+   "number": "1",
+   "title": "Simulations and Quantum Yield Measurements",
+   "level": 1,
+   "page_start": 4,
+   "page_end": 9,
+   "n_chars": 10297,
+   "n_words": 1671,
+   "label_start": "4",
+   "label_end": "9"
+  },
+  {
+   "id": "sec-001-2-discussion",
+   "number": "2",
+   "title": "Discussion",
+   "level": 1,
+   "page_start": 9,
+   "page_end": 11,
+   "n_chars": 3125,
+   "n_words": 440,
+   "label_start": "9",
+   "label_end": "11"
+  },
+  {
+   "id": "sec-002-3-conclusions",
+   "number": "3",
+   "title": "Conclusions",
+   "level": 1,
+   "page_start": 11,
+   "page_end": 13,
+   "n_chars": 4881,
+   "n_words": 690,
+   "label_start": "11",
+   "label_end": "13"
+  },
+  {
+   "id": "sec-003-4-materials-and-methods",
+   "number": "4",
+   "title": "Materials and Methods",
+   "level": 1,
+   "page_start": 13,
+   "page_end": 36,
+   "n_chars": 38210,
+   "n_words": 6334,
+   "label_start": "13",
+   "label_end": "36"
+  },
+  {
+   "id": "sec-004-s5-simulations-of-axoneme-superradiance",
+   "number": null,
+   "title": "S5 Simulations of axoneme superradiance",
+   "level": 1,
+   "page_start": 36,
+   "page_end": 38,
+   "n_chars": 2284,
+   "n_words": 377,
+   "label_start": "36",
+   "label_end": "38"
+  },
+  {
+   "id": "sec-005-s6-simulations-of-centriole-superradiance",
+   "number": null,
+   "title": "S6 Simulations of centriole superradiance",
+   "level": 1,
+   "page_start": 38,
+   "page_end": 42,
+   "n_chars": 7035,
+   "n_words": 1159,
+   "label_start": "38",
+   "label_end": "42"
+  },
+  {
+   "id": "sec-006-s7-simulations-of-microtubule-bundles-in-neurona",
+   "number": null,
+   "title": "S7 Simulations of microtubule bundles in neuronal axons",
+   "level": 1,
+   "page_start": 42,
+   "page_end": 42,
+   "n_chars": 1643,
+   "n_words": 269,
+   "label_start": "42",
+   "label_end": "42"
+  },
+  {
+   "id": "sec-007-s8-robustness-of-quantum-yield-to-disorder",
+   "number": null,
+   "title": "S8 Robustness of quantum yield to disorder",
+   "level": 1,
+   "page_start": 42,
+   "page_end": 44,
+   "n_chars": 3040,
+   "n_words": 498,
+   "label_start": "42",
+   "label_end": "44"
+  },
+  {
+   "id": "sec-008-s9-hamiltonian-matrix-structure-for-microtubules",
+   "number": null,
+   "title": "S9 Hamiltonian matrix structure for microtubules",
+   "level": 1,
+   "page_start": 44,
+   "page_end": 45,
+   "n_chars": 663,
+   "n_words": 115,
+   "label_start": "44",
+   "label_end": "45"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 13,
+  "toc_inferred_entries": 0,
+  "figure_entries": 14,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 10,
+  "chars_total": 77801,
+  "furniture_lines_stripped": 0
+ }
+}

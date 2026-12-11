@@ -17,7 +17,7 @@
   "durationMs": 4,
   "computation": "habiro-interpolation-wlambda",
   "scriptFile": "habiro_interpolation_wlambda.py",
-  "scriptHash": "4f890fc2f440",
+  "scriptHash": "8f178691834d",
   "scriptCommitSha": "5e6bb13d8c0c825a2f6f715ae217e0b5a8595c5f",
   "precisionMetadata": {
     "compute_dps": 70,

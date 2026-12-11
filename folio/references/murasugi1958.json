@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "murasugi1958",
+  "type": "article-journal",
+  "title": "On the Alexander polynomial of the alternating knot",
+  "author": [
+    {
+      "family": "Murasugi",
+      "given": "Kunio"
+    }
+  ],
+  "container-title": "Osaka Mathematical Journal",
+  "volume": "10",
+  "issue": "2",
+  "page": "181-189",
+  "issued": {
+    "date-parts": [
+      [
+        1958
+      ]
+    ]
+  },
+  "DOI": "10.18910/3567",
+  "URL": "https://doi.org/10.18910/3567"
+}

@@ -62,6 +62,9 @@ Run: python3 -u computations/probes/qbeta_5two_colored_tower_barodd_qstar_probe.
        2>&1 | tee /tmp/qbeta_5two_colored_tower.log
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import sys
 import time
@@ -220,7 +223,7 @@ def main() -> int:
         ctrl.append(float(v))
         print(f"    N={N:>3}: {float(v):.4f}")
     g4a_ok = all(ctrl[i + 1] > ctrl[i] for i in range(len(ctrl) - 1)) and \
-        abs(ctrl[-1] - 2.0299) < 0.05
+        abs(ctrl[-1] - _NI.VOL_4_1_4DP) < 0.05
     print(f"    increasing toward 2.0299: {'PASS' if g4a_ok else 'FAIL'}")
 
     # ---- G4b: THE DISCREPANCY — K₂ tower vs GZ (7.9) at Kashaev points ----

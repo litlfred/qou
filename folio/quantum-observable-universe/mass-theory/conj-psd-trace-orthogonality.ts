@@ -4,10 +4,16 @@ export default conjecture({
   label: "conj:psd-trace-orthogonality",
   title:
     "Orthogonality of trace-dominant and PSD-dominant Wedderburn blocks for canonical atom braids at $q_0$",
-  lean: { ref: "qou:QOU.BraidsAndKnots.BraidKnot.PSDTraceOrthogonality.psd_trace_orthogonality_holds_for_all_atoms" },
+  lean: { ref: "qou:QOU.BraidKnot.PSDTraceOrthogonality.psd_trace_orthogonality_holds_for_all_atoms" },
   uses: ["conj:atom-braid-exterior-algebra"],
   cites: [],
   authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "Tracking: bean qou-cj05 holds the open work on this conjecture (result-completeness case (b), issue #13032)." },
+    {
+      kind: "note",
+      date: "2026-11-28",
+      body: "Conjecture audit M2 (docs/audits/2026-11-28-conjecture-audit-M2.md): verdict VACUOUS-LEAN. The carrier is met by two empty families (theorem psdTraceOrthogonalityHolds_vacuous); the md disjointness is immediate from row counts, and the growth claim rests on two points at q0 (A = 4, 6).",
+    },
     {
       kind: "status",
       date: "2026-05-25",

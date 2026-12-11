@@ -2,7 +2,7 @@
 $$
   K_q(s,t) \;=\; \mathrm{tr}\bigl(\Delta(\varrho(s)) \otimes \Delta(\varrho(t))\bigr)
 $$
-*be the categorical Möbius two-point kernel of [prop:mobius-energy](#prop:mobius-energy), which collapses to the repulsive $1/\lvert\varrho(s)-\varrho(t)\rvert^2$ as $q \to 1$ ([Frobenius–Hopf kernel](#lem:mobius-energy-frobenius-kernel)). Write the Hadamard finite-part decomposition of the categorical Möbius energy obtained by excising the diagonal,*
+*be the categorical Möbius two-point kernel of [categorical Möbius energy](#prop:mobius-energy), which collapses to the repulsive $1/\lvert\varrho(s)-\varrho(t)\rvert^2$ as $q \to 1$ ([Frobenius–Hopf kernel](#lem:mobius-energy-frobenius-kernel)). Write the Hadamard finite-part decomposition of the categorical Möbius energy obtained by excising the diagonal,*
 $$
   E_{\mathrm{cat}}(\varrho)
   \;=\;
@@ -10,9 +10,13 @@ $$
   \;-\;
   \underbrace{C(\varrho)}_{\text{diagonal contact}} ,
 $$
-*Then the contact coefficient $C(\varrho)$ is the fundamental ($N=2$) Markov trace, whose braid closure is the Jones polynomial ([Jones–Markov trace](#thm:jones-markov-trace))*
+*Assume the contact hypothesis: the contact coefficient $C(\varrho)$ is the fundamental ($N=2$) Markov trace of a braid $\beta_K$ whose closure is the knot $K$ of $\varrho$,*
 $$
-  C(\varrho) \;=\; \mathrm{tr}_M(\rho(\beta_K)) \;=\; J_K(q).
+  C(\varrho) \;=\; \mathrm{tr}_M(\rho(\beta_K)).
+$$
+*Then $C(\varrho)$ is the Jones polynomial of $K$ ([Jones–Markov trace](#thm:jones-markov-trace)),*
+$$
+  C(\varrho) \;=\; J_K(q).
 $$
 *Consequently*
 $$

@@ -67,13 +67,14 @@ def skewSelfTableau (μ : YoungDiagram) : SkewStandardYoungTableau μ μ where
 /-- **`f^{μ/μ} = 1`.**  The skew region is empty, so `zeros` forces every entry and the filling
 above is the only one. -/
 theorem fDimSkew_self (μ : YoungDiagram) : fDimSkew μ μ = 1 := by
-  rw [fDimSkew_of_le le_rfl]
+  letI := Fintype.ofFinite (SkewStandardYoungTableau μ μ)
+  rw [fDimSkew_of_le_fintype le_rfl]
   have : Unique (SkewStandardYoungTableau μ μ) := by
     refine ⟨⟨skewSelfTableau μ⟩, fun T => ?_⟩
     refine skew_entry_ext (fun c hc => ?_)
     simp only [skewCellsOf, Finset.mem_sdiff] at hc
     exact absurd hc.1 hc.2
-  exact Nat.card_eq_one_iff_unique.mpr ⟨inferInstance, inferInstance⟩
+  exact Fintype.card_eq_one_iff_nonempty_unique.mpr ⟨inferInstance⟩
 
 /-- Deleting a corner shrinks the diagram. -/
 theorem eraseCorner_le (outer : YoungDiagram) (c : ℕ × ℕ) (hc : IsCornerCell outer c) :

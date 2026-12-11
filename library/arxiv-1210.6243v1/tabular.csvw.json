@@ -14,10 +14,20 @@
     "math_source": "latex",
     "note": "tables transcribed by hand from the paper's text, figure captions and figure labels; table 4 is a digitisation of figure 3e, not a table the paper prints. Moved here from the retired folio paper folio/bach2013-double-slit/ on 2026-11-28 (owner: 'this is not a leitner paper so just should be in library as extracted KG')."
   },
-  "narrative": {
-    "text": null,
-    "state": "not-authored"
-  },
+  "narrative": [
+    {
+      "text": "Simulators and reproductions that read these tables (physics comparison only; none of it is proof input).\n\n- simulators/bach2013-double-slit-sim/index.html, published at en/simulations/double-slit/ by the site step `simulations` (scripts/build-double-slit-sim.py): the interactive simulation. It reads only tables 1-4 of this entry, through a generated facts.json that names the row of each value. Below the simulation it shows the entry's extracted Figs. 2 and 3 beside the model's own versions, and a measured-against-predicted table whose model numbers come from the reproduction witness below; there is no page of the paper's text.\n- computations/observations/bach2013_double_slit_reproduction.py (witness beside it): reproduces tables 1-4 from the printed apparatus numbers with q = 1 scalar diffraction and no fitted parameter. Reproduced: lambda = 50.054 pm and lambda/d = 0.1788 mrad; the mask edge 2500 nm from centre at 230 um cuts at order 57-61 (paper: beyond the 60th); 6235 electrons at 1 Hz is 1.73 h (paper: about 2 h); the table 2 scan order blocked, P1, P12, P2, with the other slit leaking in only beyond 0.61 mrad, i.e. in one first order, on opposite sides for P1 and P2 (sec. 3); the five table 4 peaks are uniform to 0.011 fringe and the m = +-2 envelope 0.655 against sinc^2(2 pi a/d) = 0.645; the table 3 build-up, a to c not distinguishable from uniform and d onward clearly patterned, but only with the contrast measured on table 4 (V = 0.31), not with the ideal V = 1, which would show the pattern by N of about 25. Not reproduced: the fringe contrast (0.31 against 1, which needs a blur of about 0.24 fringe that the paper does not print), the left/right peak asymmetry (0.90 at m = 1, 0.64 at m = 2), and the electron spacing of 2.3e6 m at 1 Hz in sec. 3 (v x 1 s = 1.45e7 m). The mask height (10 or 20 um) enters none of these.\n- computations/observations/bach2013_double_slit_profile_crosscheck.py: the earlier table 4 cross-check against prop:double-slit-massive-pattern (q_local and uniform q0 regimes).\n- crates/qou-visualizer-core/src/double_slit.rs, with the qou-visualizer-cli double-slit subcommand and simulators/qou_double_slit_visualizer.html (KG block sim:viz-double-slit): the Rust/WASM profile, mask and single-electron build-up engine; it holds table 4 as BACH_FIG3E_150_BINS. Its SEM preset (a = 62 nm, d = 272 nm) and L = 0.24 m are not printed in this paper.\n- simulators/double_slit_simulator.html: the analytical simulator; table 4 was copied from its BACH_DATA.\n- simulators/q_double_slit.html (KG block sim:q-double-slit): the q-deformed overhead simulator; not Bach-specific.\n- computations/observations/double_slit_de_broglie_and_alpha_tunneling_probe.py and computations/probes/double_slit_wall_grazing_q_local/: probes on the same geometry.",
+      "lang": "en",
+      "state": "draft",
+      "drafted_by": {
+        "kind": "agent",
+        "id": "claude-code",
+        "session": "https://claude.ai/code/session_01Qmmkt7jfgGd79gRfowUYu3",
+        "date": "2026-11-28",
+        "model": "not-disclosed"
+      }
+    }
+  ],
   "tables": [
     {
       "url": "tables/table-1-apparatus-and-geometry.csv",
@@ -214,7 +224,7 @@
         "source": "measured"
       },
       "fac:label": "Figure 3e profile, digitised",
-      "fac:caption": "A 150-bin intensity profile digitised from figure 3e (6235 electrons, central five orders) by threshold-based bright-pixel extraction from the arXiv PDF, central peak normalised to 1. This is a digitisation made for this corpus, not data the paper tabulates. The angle column is the digitisation's own axis: the physical scattering angle is theta_sim / 5 (bean qou-4qxj; +-0.51168 mrad at the ends). The same 150 bins are held in simulators/double_slit_simulator.html (BACH_DATA) and crates/qou-visualizer-core/src/double_slit.rs (BACH_FIG3E_150_BINS).",
+      "fac:caption": "A 150-bin intensity profile digitised from figure 3e (6235 electrons, central five orders) by threshold-based bright-pixel extraction from the arXiv PDF, central peak normalised to 1. This is a digitisation made for this corpus, not data the paper tabulates. The angle column is the digitisation's own axis. The paper prints no scale for this zoomed image, so the factor to a physical angle is a property of the digitisation: about 5 (bean qou-4qxj), and 5.15 when the five peaks of the smoothed profile are matched to lambda/d (bach2013_double_slit_reproduction). The same 150 bins are held in simulators/double_slit_simulator.html (BACH_DATA) and crates/qou-visualizer-core/src/double_slit.rs (BACH_FIG3E_150_BINS).",
       "fac:pages": [
         8
       ],

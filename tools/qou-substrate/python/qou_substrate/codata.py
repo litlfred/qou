@@ -53,14 +53,35 @@ _COL_UNIT = 110
 
 @dataclass(frozen=True)
 class CodataEntry:
-    """One row of the NIST table."""
+    """One row of the NIST table.
+
+    ``value`` and ``uncertainty`` are built from the printed digit strings at
+    the CALLER's working precision, on every access. They used to be ``mpf``
+    fields built once, at whatever ``mp.dps`` was current when the table was
+    first parsed — and ``qou_substrate.constants`` parses it at import time,
+    at mpmath's default 15 dps. Every ``codata(...).value`` was therefore a
+    53-bit number, and a producer that wrote it at its output precision
+    emitted the binary64 expansion (``137.0359991770000078759...`` for the
+    table's ``137.035999177``), which is what
+    ``witness_float64_padding_audit.py`` flags.
+    """
 
     quantity: str
-    value: _mp.mpf
-    uncertainty: _mp.mpf | None  # None for rows the table marks "(exact)"
     unit: str
     value_str: str  # digits exactly as printed, whitespace removed
     uncertainty_str: str
+    has_uncertainty: bool  # False for "(exact)" rows and unparseable fields
+
+    @property
+    def value(self) -> _mp.mpf:
+        return _mp.mpf(self.value_str)
+
+    @property
+    def uncertainty(self) -> _mp.mpf | None:
+        """None for rows the table marks "(exact)"."""
+        if not self.has_uncertainty:
+            return None
+        return _mp.mpf(self.uncertainty_str)
 
     @property
     def is_exact(self) -> bool:
@@ -112,27 +133,29 @@ def _parse_table(path: Path = _TABLE_PATH) -> dict[str, CodataEntry]:
         value_str = _clean_number(value_field)
         uncert_str = _clean_number(uncert_field)
 
+        # Parse only to validate; the mpf values are rebuilt from the strings
+        # at the caller's precision (see CodataEntry).
         if uncert_str.startswith("(exact"):
-            uncertainty = None
+            has_uncertainty = False
         else:
             try:
-                uncertainty = _mp.mpf(uncert_str)
+                _mp.mpf(uncert_str)
+                has_uncertainty = True
             except (ValueError, TypeError):
-                uncertainty = None
+                has_uncertainty = False
 
         try:
-            value = _mp.mpf(value_str)
+            _mp.mpf(value_str)
         except (ValueError, TypeError):
             # A few rows carry non-numeric values; skip rather than guess.
             continue
 
         entries[quantity.lower()] = CodataEntry(
             quantity=quantity,
-            value=value,
-            uncertainty=uncertainty,
             unit=unit,
             value_str=value_str,
             uncertainty_str=uncert_str,
+            has_uncertainty=has_uncertainty,
         )
 
     return entries
@@ -175,3 +198,15 @@ def value_str(quantity: str) -> str:
 def uncertainty_str(quantity: str) -> str:
     """The standard uncertainty's digit string as printed."""
     return codata(quantity).uncertainty_str
+
+
+# The public API of this module: what `from qou_substrate.codata import *`
+# exports and what the API pages document. Names that start with an
+# underscore are private. tests/test_public_api.py checks this list.
+__all__ = [
+    "CodataEntry",
+    "table",
+    "codata",
+    "value_str",
+    "uncertainty_str",
+]

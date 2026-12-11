@@ -103,10 +103,10 @@ COMMUNITY_PACKAGE_ALIASES: dict[str, str] = {
 
 # Frozen set of existing QOU/* dirs (plus the 12 canonical target names) so BP009 blocks 84th+ synonym sprawl
 APPROVED_OR_LEGACY_QOU_DIRS: frozenset[str] = frozenset({
-    # Canonical 12 QOU.* subgraph target folder names
+    # Canonical 12 QOU.* subgraph target folder names + Transcendental analytic boundary (qou-dk7p)
     "Core", "LiftingDescent", "BraidsAndKnots", "BringsSurface", "Confinement",
     "EightfoldWay", "MassTheory", "Nuclear", "StandardModel", "FluidDynamics",
-    "InformationTheory", "Observations", "Contrib",
+    "InformationTheory", "Observations", "Contrib", "Transcendental",
     # Existing 83 legacy folders on origin/main (frozen against further sprawl)
     "AlgebraicSubstrate", "AlphaEM", "AppendixQValues", "AppendixSurreals",
     "Archimedean", "ArchimedeanUniverse", "AtomicMass", "BaryonWeight",

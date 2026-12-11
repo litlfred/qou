@@ -41,7 +41,8 @@ the absolute anchor, which no ratio sees) and wires nothing to production. It fo
 Sorry-free.
 
 -- Ref: [leitner2026] docs/audits/2026-07-17-mu-p-pin-sensitivity-map.md
--- Ref: [murakami-murakami2001] https://doi.org/10.1007/BF02392716
+-- Ref: [murakami-murakami2001] https://doi.org/10.1007/BF02392716 (Theorem 4.9 root-of-unity specialization & Conjecture 5.1)
+-- Ref: [habiro2008] (Habiro cyclotomic ring)
 -/
 import Mathlib.Analysis.Calculus.LogDeriv
 import Mathlib.Tactic

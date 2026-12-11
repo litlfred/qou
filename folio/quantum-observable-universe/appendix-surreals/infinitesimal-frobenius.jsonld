@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/conj-infinitesimal-frobenius",
@@ -15,10 +14,12 @@
   "kind": "conjecture",
   "title": "Infinitesimal Frobenius pairing: $\\int_A \\circ \\mu = \\mathrm{id} + O(\\varepsilon)$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-archimedean-stpart"
+    "papers/quantum-observable-universe/blocks/conj-archimedean-stpart",
+    "papers/quantum-observable-universe/blocks/def-standard-part-functor"
   ],
   "cites": [
-    "references/robinson1966"
+    "references/robinson1966",
+    "references/codata2022"
   ],
   "tags": [
     "archimedean-bridge",
@@ -29,7 +30,7 @@
     "axiom-relaxation",
     "open-problem"
   ],
-  "leanRef": "qou:QOU.Observations.AppendixSurreals.InfinitesimalFrobenius",
+  "leanRef": "qou:QOU.AppendixSurreals.InfinitesimalFrobenius",
   "text": "infinitesimal-frobenius.md",
   "provenance": "authored"
 }

@@ -1,0 +1,55 @@
+[31] N. Hitchin, Stable forms and special metrics, in Global differential geom-
+etry: the mathematical legacy of A. Gray, Contemp. Math. 288, 70-89,
+Amer. Math. Soc., Providence (2001)
+
+[32] V. Kirichenko, K-spaces of maximal rank, Mat. Zametki 22, 465-476
+(1977)
+
+[33] A.J. Ledger, M. Obata, Affine and Riemannian s-manifolds, J. Diff.
+Geom. 2, 451-459 (1968)
+
+[34] O. Muskarov, Structures presque hermitiennes sur les espaces twistoriels
+et leurs types, C. r. Sc. Paris, Sér I Math. 305, 365-398 (1987)
+
+[35] P.A. Nagy, On nearly Kahler geometry, Ann. Global Anal. Geom 22,
+167-178 (2002)
+
+[36] P.A. Nagy, Nearly Kahler geometry and Riemannian foliations, Asian J.
+Math. 6, 481-504 (2002)
+
+[37] Y.S. Poon, S. Salamon, Eight-dimensional quaternionic Kahler manifolds
+with positive scalar curvature, J. Diff. Geometry 33, 363-378 (1991)
+
+[38] R. Reyes Carrion, Some special geometries defined by Lie groups, Ph.D.
+thesis, Oxford (1993)
+
+[39] S. Salamon, Quaternionic Kahler manifolds, Invent. Math. 67, 143-171
+(1982)
+
+[40] S. Salamon, Harmonic and holomorphic maps, in Geometry Seminar Luigi
+Bianchi II, Lect. Not. Math. 1164, 161-224, Springer-Verlag (1985)
+
+[41] U. Semmelmann, Conformal Killing forms on Riemannian manifolds,
+Math. Z. 245, 503-527 (2003)
+
+[42] F. Tricerri, Locally homogeneous Riemannian manifolds, Rend. Sem.
+Mat. Univ. Politec. Torino 50 411-426 (1992)
+
+[43] M. Verbitsky, An intrinsic volume functional on almost complex 6-
+manifolds and nearly Kahler geometry, math.DG/0507179
+
+[44] J.A. Wolf, Spaces of constant scalar curvature, McGraw-Hill, New York
+(1967)
+
+[45] J.A. Wolf, A. Gray, Homogeneous spaces defined by Lie group automor-
+phisms I, II, J. Diff. Geom. 2, 77-114, 115-159 (1968)
+
+Université de Cergy-Pontoise
+Département de Mathématiques
+
+site de Saint-Martin
+
+2, avenue Adolphe Chauvin
+
+95302 Cergy-Pontoise cedex, France
+Jean-Baptiste.Butruille@u-cergy.fr

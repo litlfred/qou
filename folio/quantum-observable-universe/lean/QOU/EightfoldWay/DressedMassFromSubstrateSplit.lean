@@ -75,8 +75,8 @@ theorem pairSkeinNucleonSplit_of_nucleonMassD
     PairSkeinNucleonSplit F m_p m_n q := by
   unfold PairSkeinNucleonSplit
   rw [hp, hn]
-  exact QOU.MassTheory.PairSkeinD.neutron_sub_proton_cleared q _ _ hq.ne'
-    (by positivity)
+  exact QOU.MassTheory.PairSkeinD.neutron_sub_proton_cleared q _ _
+    (isUnit_iff_ne_zero.mpr hq.ne') (isUnit_iff_ne_zero.mpr (by positivity))
 
 /-- **Dressed-quark mass splitting, conditional on
     `conj:flavor-split-aether-mass`** (§3b-cond).

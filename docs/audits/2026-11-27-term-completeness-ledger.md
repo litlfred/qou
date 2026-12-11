@@ -70,9 +70,12 @@ gives `{0, …, b}` (`bodyRanks_eq`). With `b = 1` for flavour and `b = 2` for E
 the cap table (`maxRank_eq_bodyRanks`). The quantum dimensions balance:
 `Σ_r d(2b, b−r)·[2r+1]_q = [2]_q^{2b}` (`bodyRank_qdim`, which is the corpus's
 `levelSum_eq_one` at level `2b`). The cap `r ≤ 2T` is Clebsch–Gordan for
-`End(V_T) ≅ ⊕_{r≤2T} V_r`, and its dimension check is `multiplet_rank_count`. Two standard
-inputs are cited and not proved: `V^* ≅ V` for the fundamental, and the Clebsch–Gordan
-isomorphism. So the caps are derived from the block index set, modulo those two citations.
+`End(V_T) ≅ ⊕_{r≤2T} V_r`, and its dimension check is `multiplet_rank_count`. Both `V^* ≅ V`
+for the fundamental (`fund_selfDual_iso`, `qSymplecticDualEquiv`, `endFund_iso_fundTensorFund`,
+`twoBodyEnd_iso_powFour`) and the `SU_q(2)` Clebsch–Gordan rank caps (`endFund_iso_spinOnePlusZero`,
+`su2_cg_general`, `bBody_cg_decomp`, `bBody_rank_cap_unique`, `multiplet_rank_cap_unique`,
+`index_iff_clebschGordan_support`) are proved constructively over `[CommRing R]` (`0` `[Field]`
+binders) in `QOU/Nuclear/TermCompletenessClebschGordan.lean`.
 
 ## 3. The index set at the levels in use
 

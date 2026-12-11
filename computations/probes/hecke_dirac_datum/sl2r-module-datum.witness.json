@@ -1,0 +1,139 @@
+{
+  "description": "qou-2k68 R1/M2: Dirac datum on V_(2,1), sl_2(R) Cartan split of log rho(beta)",
+  "workdps": "80",
+  "predictions": {
+    "M2a": true,
+    "M2b": true,
+    "M2c": true,
+    "M2d": true
+  },
+  "photon_vertex_trace": "-q**2 + 1 - 1/q**2",
+  "rows": [
+    {
+      "word": [
+        1,
+        -1
+      ],
+      "trace": "2",
+      "w2_over_theta_factor": "0",
+      "u2_over_theta_factor": "0",
+      "B": "0",
+      "u2_over_w2": "None",
+      "covariant_identically": null,
+      "trace_at_q0": "2.0",
+      "trace_at_q1": "2"
+    },
+    {
+      "word": [
+        1,
+        -2
+      ],
+      "trace": "-q**2 + 1 - 1/q**2",
+      "w2_over_theta_factor": "(q**4 + q**2 + 1)/(4*q**2)",
+      "u2_over_theta_factor": "(q**8 - q**6 - q**2 + 1)/(4*q**4)",
+      "B": "0",
+      "u2_over_w2": "q**2 - 2 + q**(-2)",
+      "covariant_identically": false,
+      "trace_at_q0": "-1.04370620853252198940201933568",
+      "trace_at_q1": "-1",
+      "u2_over_w2_at_q0": "0.0437062085325219894020193356774",
+      "required_(q-1)^2_at_q0": "0.0120952886640023160864663223141"
+    },
+    {
+      "word": [
+        1,
+        2
+      ],
+      "trace": "-1",
+      "w2_over_theta_factor": "(q**4 + q**2 + 1)/(4*q**2)",
+      "u2_over_theta_factor": "(q**4 - 2*q**2 + 1)/(4*q**2)",
+      "B": "0",
+      "u2_over_w2": "(q**4 - 2*q**2 + 1)/(q**4 + q**2 + 1)",
+      "covariant_identically": false,
+      "trace_at_q0": "-1.0",
+      "trace_at_q1": "-1",
+      "u2_over_w2_at_q0": "0.0143595358875304501085086097145",
+      "required_(q-1)^2_at_q0": "0.0120952886640023160864663223141"
+    },
+    {
+      "word": [
+        1,
+        1
+      ],
+      "trace": "(q**4 + 1)/q**2",
+      "w2_over_theta_factor": "0",
+      "u2_over_theta_factor": "(q**4 - 1)**2/(4*q**4)",
+      "B": "0",
+      "u2_over_w2": "oo",
+      "covariant_identically": false,
+      "trace_at_q0": "2.04370620853252198940201933568",
+      "trace_at_q1": "2"
+    },
+    {
+      "word": [
+        1,
+        -2,
+        1,
+        -2
+      ],
+      "trace": "q**4 - 2*q**2 + 1 - 2/q**2 + q**(-4)",
+      "w2_over_theta_factor": "(q**4 - q**2 + 1)**2*(q**4 + q**2 + 1)/(4*q**6)",
+      "u2_over_theta_factor": "(q**16 - 3*q**14 + 5*q**12 - 6*q**10 + 6*q**8 - 6*q**6 + 5*q**4 - 3*q**2 + 1)/(4*q**8)",
+      "B": "0",
+      "u2_over_w2": "q**2 - 2 + q**(-2)",
+      "covariant_identically": false,
+      "trace_at_q0": "-0.910677350270667723245624754038",
+      "trace_at_q1": "-1",
+      "u2_over_w2_at_q0": "0.0437062085325219894020193356774",
+      "required_(q-1)^2_at_q0": "0.0120952886640023160864663223141"
+    },
+    {
+      "word": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "trace": "-1",
+      "w2_over_theta_factor": "(q**4 + q**2 + 1)/(4*q**2)",
+      "u2_over_theta_factor": "(q**4 - 2*q**2 + 1)/(4*q**2)",
+      "B": "0",
+      "u2_over_w2": "(q**4 - 2*q**2 + 1)/(q**4 + q**2 + 1)",
+      "covariant_identically": false,
+      "trace_at_q0": "-1.0",
+      "trace_at_q1": "-1",
+      "u2_over_w2_at_q0": "0.0143595358875304501085086097145",
+      "required_(q-1)^2_at_q0": "0.0120952886640023160864663223141"
+    },
+    {
+      "word": [
+        1,
+        -2,
+        1,
+        -2,
+        1,
+        -2
+      ],
+      "trace": "-q**6 + 3*q**4 - 3*q**2 + 4 - 3/q**2 + 3/q**4 - 1/q**6",
+      "w2_over_theta_factor": "(q**4 + q**2 + 1)*(q**8 - 2*q**6 + 2*q**4 - 2*q**2 + 1)**2/(4*q**10)",
+      "u2_over_theta_factor": "(q**24 - 5*q**22 + 12*q**20 - 21*q**18 + 31*q**16 - 38*q**14 + 40*q**12 - 38*q**10 + 31*q**8 - 21*q**6 + 12*q**4 - 5*q**2 + 1)/(4*q**12)",
+      "B": "0",
+      "u2_over_w2": "q**2 - 2 + q**(-2)",
+      "covariant_identically": false,
+      "trace_at_q0": "1.99418581297996408672819936802",
+      "trace_at_q1": "2",
+      "u2_over_w2_at_q0": "0.0437062085325219894020193356774",
+      "required_(q-1)^2_at_q0": "0.0120952886640023160864663223141"
+    }
+  ],
+  "scriptFile": "sl2r_module_datum_probe.py",
+  "scriptHash": "71f0678d08ea",
+  "scriptCommitSha": "unknown",
+  "commitSha": "2f0edc4a61f94434e9077e344b8959dcc95e465e",
+  "engine": "sympy",
+  "computedAt": "2026-11-30T17:45:44.382018+00:00",
+  "durationMs": 0,
+  "engineVersion": "sympy 1.14.0",
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

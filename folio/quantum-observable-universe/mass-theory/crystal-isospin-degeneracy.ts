@@ -1,11 +1,12 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:crystal-isospin-degeneracy",
+export default conjecture({
+  label: "conj:crystal-isospin-degeneracy",
+  renamedFrom: ["prop:crystal-isospin-degeneracy"],
   title:
     "Crystal-limit isospin degeneracy: $S_{\\mathrm{crystal}}$ is invariant under $\\sigma_i \\leftrightarrow \\sigma_i^{-1}$",
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.BraidKnot.crystal_isospin_degeneracy",
+    ref: "qou:QOU.BraidKnot.crystal_isospin_degeneracy",
     validation: "not_checked",
   },
   uses: [
@@ -25,6 +26,7 @@ export default proposition({
   ],
   cites: ["kashiwara1991", "lecouvey2007"],
   authorNotes: [
+    { kind: "status", date: "2026-12-01", body: "Demoted from proposition to conjecture: uses `conj:crystal-graph-realization` (owner: propagation runs both ways). Flip back when `conj:crystal-graph-realization` is proved." },
     {
       kind: "caveat",
       date: "2026-11-24",

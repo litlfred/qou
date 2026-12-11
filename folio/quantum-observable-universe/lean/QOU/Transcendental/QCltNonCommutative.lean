@@ -19,6 +19,14 @@ The conjecture states that the centred braid-generator sum
 under `tr_M`, to a non-commutative q-Gaussian process at parameter
 `q ∈ (0, ∞)` in the Wenzl positivity regime.
 
+**Refuted for `q ≠ 1` (2026-11-27).** Under `tr_M` the normalised fourth moment
+tends to the classical value `3 v²` (exact probe at `q = 11/10, 3/2, 2`,
+`docs/audits/2026-11-27-qclt-fourth-moment-classical.md`), and
+`QCltCut.not_qCltCut_of_classical_fourth` shows that a classical fourth moment
+admits no q-Gaussian instance at `q ≠ 1`. The fluctuation limit is classical;
+the classical CLT for `tr_M` (`ClassicalClt`) is open (bean `qou-e1uf`), and
+the second moment is proved (`QCltMarkovSecondMoment.tau_S_sq`).
+
 Resolves issue #649 §1 (q-CLT proof / derivation).
 
 **Transcendental subgraph (moved 2026-11-27, bean `qou-e1uf`).** This class
@@ -32,18 +40,12 @@ bridge exists and this class is superseded (delete once nothing cites it).
 
 ## References
 
-- [blitvic2012-clt] N. Blitvić, *Two-parameter non-commutative central
-  limit theorem*, Int. Math. Res. Not. (2014); https://arxiv.org/abs/1205.4003.
-  The CLT this file's conjecture is modelled on (Thm 2, eq. (12): pair-partition
-  moments weighted q^{cross} t^{nest}; locator from bean qou-9mrz, PDF not held).
-- [blitvic2012] N. Blitvić, *The (q,t)-Gaussian process*, J. Funct.
-  Anal. 263 (2012) 3270-3305, doi:10.1016/j.jfa.2012.08.006 (the limit process;
-  a different paper — arXiv 1205.4003 is the CLT paper above, not this one).
-- [marsh2006] J. A. Marsh, M. A. Fuentes, L. G. Moyano, C. Tsallis,
-  *Influence of global correlations on central limit theorems and
-  entropic extensivity*, Physica A 372 (2006) 183-202.
-- [biane1998] P. Biane, *Representations of symmetric groups and
-  free probability*, Adv. Math. 138 (1998) 126-181.
+-- Ref: [blitvic2012-clt] Blitvić (2014), Two-parameter non-commutative Central Limit Theorem, Ann. Inst. H. Poincaré Probab. Statist. 50(4), 1456-1473 (arXiv:1205.4003v1), Theorem 2 eqs. (12)-(13) at t = 1 — vanishing odd moments (eq. 12) and pair-partition moments weighted by q^{cross(V)} t^{nest(V)} (eq. 13)
+-- Ref: [blitvic2012] Blitvić (2012), The (q,t)-Gaussian process, J. Funct. Anal. 263(10), 3270-3305 (arXiv:1111.6565v4) — the limit (q,t)-Gaussian process
+-- Ref: [marsh2006] Marsh, Fuentes, Moyano, Tsallis (2006), Influence of global correlations on central limit theorems and entropic extensivity, Physica A 372, 183-202
+-- Ref: [biane1998] Biane (1998), Representations of symmetric groups and free probability, Adv. Math. 138, 126-181
+
+Archimedean step: T2 convergesTo_of_tendsto
 -/
 
 namespace QOU.Observations.QCltNonCommutative

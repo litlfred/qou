@@ -9,4 +9,5 @@ export default example({
     "ex:c-quantum-observable-universe",
     "ex:reeb-decomposition",
   ],
+  cites: ["boyer-galicki1999", "dragomir-tomassini2006", "mckay1980graphs"],
 });

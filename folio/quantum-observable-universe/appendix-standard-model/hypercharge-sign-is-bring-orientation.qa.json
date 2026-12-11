@@ -1,0 +1,42 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "voice-branch-jargon": [
+      {
+        "field_hash": {
+          "md": "4dbf43e43d52",
+          "ts": "2f6076fe56d4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vbjg-bni2-tranche3-2026-11-28",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-28T22:55:41.707Z",
+        "reviewed_sha": "cce1e95fb1c82fd7b53a90bfc879ec6e6360818d",
+        "notes": "Remediated branch/formalisation commentary, raw labels, and mechanical titles into direct third-person Milnor prose (qou-bni2, qou-vbjg Tranche 3)."
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4dbf43e43d52",
+          "ts": "2f6076fe56d4",
+          "lean": "6bae9b4f4d69",
+          "lean_statement": "8d39602ea20e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:36:05.422Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "notes": "Exposition: ok. act (l.48) = ε^k·sgn(g)·(y∘g⁻¹) via BringTwist.twist, as stipulated in md:1. Item 1 = plus_copy_odd_flips (l.55); item 2 = minus_copy_restores_colour_isospin (l.59-61: ((01),c),((34),c),((01)(34),1) fix Y); item 3 = minus_copy_c_flips (l.65). Consequence's 'all twelve elements... exactly the stabiliser' = stabiliser_of_Y (l.93), minus_copy_diagonal_fixes (l.108), plus_copy_odd_flips_all (l.114). The Bring-surface geometry (S5×C2, H¹ split) is cited context from bring-reflection-parity, and the statement takes the action as a stipulation, so no overreach. Proof is one sentence but names the mec"
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:36:05.422Z"
+}

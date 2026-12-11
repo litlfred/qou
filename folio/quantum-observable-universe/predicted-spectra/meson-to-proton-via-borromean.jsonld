@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/rem-meson-to-proton-via-borromean",
@@ -15,7 +14,8 @@
   "kind": "remark",
   "title": "Proton formation: three pair productions and the energy scale $\\mathbf{E}_0$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/rem-energy-scale-planck"
+    "papers/quantum-observable-universe/blocks/rem-energy-scale-planck",
+    "papers/quantum-observable-universe/blocks/def-borromean-quark"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-categorical-proton",
   "tags": [

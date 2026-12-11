@@ -11,13 +11,21 @@ export default proposition({
     "neumann-reid",
     "nguyen-tran-2021",
     "koelink-stokman-2003",
+    "neumann2004",
     "kashaev1997",
     "murakami-murakami2001",
+    "murakami-murakami-okamoto-takata-yokota2002",
   ],
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.FigureEightSelfDuality.higgs_complex_volume_real",
+    ref: "qou:QOU.Knot.SelfDuality.figure_eight_self_dual_real_volume",
   },
+  proofs: ["prf:self-dual-higgs-real-volume"],
   authorNotes: [
+    {
+      kind: "refined-framing",
+      date: "2026-12-07",
+      body: "Restated on the owner's card of 2026-12-07 (\"Fix the derivation, then prove\"). The old text derived CS(4₁) = 0 from J_N symmetry with \"Consequently\", a step that needs the volume conjecture. CS(4₁) = 0 now comes from amphichirality (orientation reversal negates CS mod π²) together with Neumann's computed value. The decay-face and saddle sentences moved to rem:self-dual-higgs-real-volume-reading.",
+    },
     {
       kind: "note",
       date: "2026-11-24",

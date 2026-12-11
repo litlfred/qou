@@ -1,0 +1,1 @@
+**:defterm[Riemann zeta function]{#riemann-zeta-function}.** The Riemann zeta function $\zeta(s)$ is the meromorphic function on $\mathbb{C}$, with a single pole at $s = 1$, that equals $\sum_{n \ge 1} n^{-s}$ for $\mathrm{Re}\, s > 1$.

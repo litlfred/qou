@@ -8,6 +8,8 @@ description: >
   enforces `:defterm` / `:refterm` + universe polymorphism (`BP005c`) before
   formalization proceeds.
 allowed-tools: Read Write Edit Bash Grep Glob
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # Semantic Ontologist (Ambiguity Detection, Glossary & Mathlib4 Type Alignment)

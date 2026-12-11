@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "franks1987",
+  "type": "article-journal",
+  "title": "Braids and the Jones Polynomial",
+  "author": [
+    {
+      "family": "Franks",
+      "given": "John"
+    },
+    {
+      "family": "Williams",
+      "given": "Robert F."
+    }
+  ],
+  "container-title": "Transactions of the American Mathematical Society",
+  "volume": "303",
+  "issue": "1",
+  "page": "97-108",
+  "issued": {
+    "date-parts": [
+      [
+        1987
+      ]
+    ]
+  },
+  "DOI": "10.1090/S0002-9947-1987-0896009-2",
+  "URL": "https://doi.org/10.1090/S0002-9947-1987-0896009-2"
+}

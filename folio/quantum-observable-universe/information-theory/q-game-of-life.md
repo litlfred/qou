@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, A, \tau)$ be a :refterm[quantum observable universe]{#quantum-observable-universe} with :refterm[aether parameter]{#aether-parameter} $q$ and :refterm[Planck time]{#planck-time} $t_P(q) = 1/\hbar_q$. Let $\mathcal{L} \subset M$ be a discrete sublattice of :refterm[brane]{#brane} points $\{p_i\}$. Each site carries a qubit $|\psi_i\rangle \in \mathcal{S}_{p_i}$. The **$q$-Game of Life** ($q$-GoL) is the discrete-time invertible cellular automaton
+Let $(\mathbf{C}, A, \tau)$ be a :refterm[quantum observable universe]{#quantum-observable-universe} with :refterm[aether parameter]{#aether-parameter} $q$ and :refterm[Planck time]{#planck-time} $t_P(q) = 1/\hbar_q$. Let $\mathcal{L} \subset M$ be a discrete sublattice of :refterm[brane]{#brane} points $\{p_i\}$. Each site carries a two-state fibre carrier $\mathcal{S}_{p_i}$ whose states are written in :refterm[categorical bra–ket notation]{#categorical-bra-ket} as kets $|\psi_i\rangle \in \operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, \mathcal{S}_{p_i})$ (identifying with fibre vectors in $\tau(\mathcal{S}_{p_i})$), with composite lattice register $\mathcal{H}_{\mathcal{L}} := \bigotimes_{p_i \in \mathcal{L}} \mathcal{S}_{p_i}$. The **$q$-Game of Life** ($q$-GoL) is the discrete-time invertible cellular automaton
 $$
   \mathcal{U}_{\mathrm{q\text{-}GoL}}
     \colon  \mathcal{H}_{\mathcal{L}}
@@ -22,9 +22,9 @@ The symbol $\wedge_q$ denotes the Hecke-algebra q-AND amplitude $P_{7,6}(q)$, gi
 
 No control-independent factor $\Phi(q)$ lies in the image of the three-strand Toffoli construction ([Toffoli transfer matrix](#prop:toffoli-transfer-matrix)); $\wedge_q$ is evaluated directly via $P_{7,6}(q)$.
 
-2. **Superposition.** Cell states admit superpositions $|\psi_i\rangle = \alpha_i|0\rangle + \beta_i|1\rangle$ via Hadamard rotations $H \in \mathrm{End}(\mathcal{S}_{p_i})$. The set $\{\mathrm{Toff}_q, H\}$ is universal for **reversible** computation, in the sense of Bennett, for every $q > 0$: reversible universality needs the gate to be invertible with a firing target-flip channel, both of which item 4 and the non-vanishing of $P_{7,6}$ on $q \neq 1$ supply.
+2. **Superposition.** Cell states admit superpositions $|\psi_i\rangle = \alpha_i|0\rangle + \beta_i|1\rangle$ via Hadamard rotations $H \in \mathrm{End}(\mathcal{S}_{p_i})$. At $q = 1$, where $\mathrm{Toff}_q$ is the ordinary Toffoli gate, the set $\{\mathrm{Toff}_q, H\}$ is universal for **reversible** computation in the sense of Bennett. For $q \neq 1$ the gate is invertible (item 4) and its target-flip amplitude $P_{7,6}(q)$ is non-zero, but reversible universality of $\{\mathrm{Toff}_q, H\}$ is not asserted there.
 
-**Scope of universality.** The standard Toffoli-plus-Hadamard quantum universality theorem applies to unitary gates, whereas $\mathrm{Toff}_q$ is provably **not** unitary for $q \neq 1$. Whether a non-unitary invertible gate set can be universal in a quantum sense is unsettled, so item 2 states reversible universality only.
+**Scope of universality.** The standard Toffoli-plus-Hadamard quantum universality theorem applies to unitary gates, whereas $\mathrm{Toff}_q$ is provably **not** unitary for $q \neq 1$. Whether a non-unitary invertible gate set can be universal, in the reversible or the quantum sense, is unsettled, so item 2 states universality only at $q = 1$.
 
 3. **Conway's rules as Toffoli circuits.** Survival ($k = 2, 3$) and birth ($k = 3$) at site $i$ with neighbourhood $N(i)$ are enacted by the composite operator
 $$
@@ -46,7 +46,7 @@ $$
 $$
 so $\mathcal{U}_{\mathrm{q\text{-}GoL}}$ is invertible and the automaton is reversible. It is **not** unitary away from the :refterm[classical limit]{#classical-limit-functor}: the eigenvalues of $\sigma_i$ are $q$ and $-q^{-1}$, of modulus $\neq 1$ for $q \neq 1$, so no inner product makes $\mathrm{Toff}_q$ unitary, and the Markov trace form has a nontrivial radical at $z = q^3/(q^2+1)$. Reversibility in the sense a reversible cellular automaton requires — invertibility of the tick — therefore holds for every $q > 0$, being a property of the quadratic relation alone and independent of the amplitude signs discussed below; unitarity holds only at $q = 1$.
 
-5. **:refterm[Information bandwidth]{#information-bandwidth} budget.** One generation advances in $3 |\mathcal{L}|$ Planck steps. The :refterm[aether]{#aether} bandwidth $\mathfrak{B}(q) = q \eta_q / (q - 1)^2$ bounds the generation rate:
+5. **:refterm[Information bandwidth]{#information-bandwidth} budget.** One generation takes at least $3 |\mathcal{L}|$ Planck steps. The :refterm[aether]{#aether} bandwidth $\mathfrak{B}(q) = q \eta_q / (q - 1)^2$ bounds the generation rate:
 $$
   \text{gens / sec}
    \leq 

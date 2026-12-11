@@ -1,0 +1,46 @@
+I, 5. Allgemeine Theoreme und Gesichtspunkte. 125
+
+Vertauschungen der x gebildet, welche die „Galois’sche Gruppe“ der
+Gleichung ausmachen, die Formen F coincidiren mit dem vollen Sy-
+steme denjenigen ganzen Functionen der x, welche im Sinne der Ga-
+lois’schen Theorie als „rational bekannt“ gelten. Mit diesen Bemer-
+kungen wird natürlich an dem Inhalte der Gleichungstheorie zuvör-
+derst nichts geändert. Aber die in ihr zu entwickelnden Sätze erhal-
+ten eine neue Anordnung. Als einfachste Probleme erscheinen jetzt
+diejenigen, die sich auf Gruppen binärer Substitutionen beziehen, d.h.
+eben dieselben Probleme, mit denen wir uns in den vergangenen Ka-
+piteln beschäftigten. Es folgen ferner die ternären Probleme etc. ete.*)
+
+$ 5. Vorausblick auf die Theorie der Gleichungen fünften Grades
+und Formulirung eines allgemeinen algebraischen Problems.
+
+Die kurzen Bemerkungen des vorigen Paragraphen genügen, um
+die Entwickelungen des zweiten hier folgenden Abschnitts unter dem-
+jenigen Gesichtspunkte erscheinen zu lassen, den ich in $ 1 des gegen-
+wärtigen Kapitels andeutete. Es soll sich in unserm zweiten Ab-
+schnitte darum handeln, die Auflösung der allgemeinen @leichung
+fünften Grades nach Adjunetion der Quadratwurzel aus der Diserimi-
+nante auf die Auflösung der Ikosaedergleichung zurückzuführen. Hier
+haben wir in der Gleichung fünften Grades zufolge der gerade dar-
+gelegten Auffassung ein Formenproblem mit 5 Variabelen und einer
+Gruppe von 60 linearen Substitutionen vor uns. Andererseits haben
+wir in der Ikosaedergleichung ein Gleichungssystem (wenn dieser Aus-
+druck bei nur einer Variabelen gestattet ist) ebenfalls mit einer Gruppe
+von 60 Substitutionen, und zwar einer Gruppe, die, wie wir wissen,
+mit der Gruppe der vorgelegten Gleichung fünften Grades holoedrisch
+isomorph ist. Indem wir unsere specielle Frage — und zwar mit
+geometrischen Ueberlegungen, die, in dieser Form, nur bei ihr Platz
+greifen — behandeln, gewinnen wir also einen Beitrag zu der allge-
+meinen Aufgabe, überhaupt zu untersuchen, inwieweit es gelingt Formen-
+probleme oder Gleichungssysteme mit resp. isomorphen Gruppen auf ein-
+ander zu reduciren. Unter Isomorphismus brauchen wir dabei natür-
+lich nicht nothwendig holoedrischen Isomorphismus zu verstehen.
+
+Die Formulirung dieser Aufgabe hat eine gewisse Tragweite,
+denn wir erhalten damit zugleich ein allgemeines Programm für
+die Weiterentwickelung der Gleichungstheorie.. Unter den Formen-
+
+*) Die hiermit formulirte Auffassung liegt im Wesentlichen bereits meinem
+Aufsatze in Bd.4 der mathematischen Annalen (1871) zu Grunde: Ueber eine geo-
+metrische Repräsentation der Resolventen algebraischer Gleichungen; man sehe ferner
+die sogleich zu nennende Abhandlung in Bd. 15 daselbst.

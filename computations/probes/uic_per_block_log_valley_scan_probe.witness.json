@@ -53,7 +53,7 @@
       "passed": true
     },
     {
-      "name": "S1.5 L_pp_add_L_nn (Lean): L_pp + L_nn = 2 log(q + 1/q)",
+      "name": "S1.5 bondPPNN_logCut (Lean, on cuts): L_pp + L_nn = 2 log(q + 1/q)",
       "computed": "1",
       "expected": "1",
       "passed": true
@@ -165,7 +165,7 @@
   "durationMs": 8,
   "computation": "uic_per_block_log_valley_scan_probe",
   "scriptFile": "uic_per_block_log_valley_scan_probe.py",
-  "scriptHash": "4e8a50021043",
+  "scriptHash": "594c2352ad03",
   "scriptCommitSha": "7d0e674f048ca0bef947651d51e3c7c4a5049eaf",
   "precisionMetadata": {
     "compute_dps": 70,

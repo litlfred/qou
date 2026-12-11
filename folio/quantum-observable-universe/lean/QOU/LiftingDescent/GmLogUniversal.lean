@@ -3,8 +3,8 @@ import QOU.LiftingDescent.GmDistPrimitive
 /-!
 # `log(1 + t)` is a homomorphism of formal group laws `Ĝ_m → Ĝ_a`
 
-Let `L(t) = log(1 + t) = Σ_{k ≥ 1} (−1)^{k+1} tᵏ / k` (`formalLog (1 + X)`), over a field `K` of
-characteristic `0`. This file proves the **universal** identity in two variables
+Let `L(t) = log(1 + t) = Σ_{k ≥ 1} (−1)^{k+1} tᵏ / k` (`formalLog (1 + X)`), over a `ℚ`-algebra `K` (§7c;
+a field of characteristic `0` is the special case). This file proves the **universal** identity in two variables
 
     L(X + Y + XY) = L(X) + L(Y)      in K⟦X, Y⟧,
 
@@ -22,10 +22,10 @@ rule. Write `δ_a` for the distribution `⟨δ_a, f⟩ = coeff_a f`.
 
 Pure algebra, proved without placeholders. No measured values.
 
--- Ref: [leitner2005]
+-- Ref: [leitner2005] background only: Ex. 4.1.9 (G_m); the logarithm identity is not stated in the thesis, which works in characteristic p
 -/
 
-namespace QOU.FormalGroups
+namespace FormalGroups
 
 open MvPowerSeries
 
@@ -93,16 +93,15 @@ theorem conv_delta_delta_zero (a b : ℕ) :
 
 end Ring
 
-section Field
+section RatAlgebra
 
-variable {K : Type*} [Field K] [CharZero K]
+variable {K : Type*} [CommRing K] [Algebra ℚ K]
 
 open GmLog
 
 /-- `L(t) = log(1 + t)`. -/
 abbrev logOnePlus : PowerSeries K := formalLog (1 + PowerSeries.X)
 
-omit [CharZero K] in
 theorem coeff_logOnePlus_zero : PowerSeries.coeff 0 (logOnePlus (K := K)) = 0 := by
   rw [PowerSeries.coeff_zero_eq_constantCoeff_apply, constantCoeff_formalLog]
 
@@ -110,14 +109,17 @@ theorem coeff_logOnePlus_zero : PowerSeries.coeff 0 (logOnePlus (K := K)) = 0 :=
 theorem coeff_logOnePlus_succ_succ (a : ℕ) :
     ((a + 2 : ℕ) : K) * PowerSeries.coeff (a + 1 + 1) (logOnePlus (K := K)) =
       -((a + 1 : ℕ) : K) * PowerSeries.coeff (a + 1) logOnePlus := by
-  rw [coeff_formalLog_one_add_X _ (by omega), coeff_formalLog_one_add_X _ (by omega)]
-  have h1 : ((a + 1 : ℕ) : K) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
-  have h2 : ((a + 2 : ℕ) : K) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
-  field_simp
-  rw [pow_succ]; ring
+  rw [coeff_formalLog_one_add_X _ (by omega), coeff_formalLog_one_add_X _ (by omega),
+    ← map_natCast (algebraMap ℚ K), ← map_natCast (algebraMap ℚ K), ← map_neg, ← map_mul,
+    ← map_mul]
+  congr 1
+  have h1 : ((a + 1 : ℕ) : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
+  have h2 : ((a + 2 : ℕ) : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
+  rw [mul_div_cancel₀ _ h2, neg_mul, mul_div_cancel₀ _ h1, pow_succ]
+  ring
 
 theorem coeff_logOnePlus_one : PowerSeries.coeff 1 (logOnePlus (K := K)) = 1 := by
-  rw [coeff_formalLog_one_add_X _ one_ne_zero]; norm_num
+  rw [coeff_formalLog_one_add_X _ one_ne_zero]; simp
 
 /-- **`L` is primitive on `Dist(Ĝ_m)`:** `⟨δ_a * δ_b, L⟩ = [b = 0] L_a + [a = 0] L_b`. -/
 theorem pair_conv_delta_log (a b : ℕ) :
@@ -134,9 +136,9 @@ theorem pair_conv_delta_log (a b : ℕ) :
     have hL := pair_conv_deltaOne_log (K := K) (conv multiplicative (delta a) (delta b))
     rw [← conv_assoc, deltaOne_conv_delta, pair_conv_add_left, pair_conv_smul_left,
       pair_conv_smul_left, ih, conv_delta_delta_zero] at hL
-    have hpos : ((a + 1 : ℕ) : K) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
+    have hpos : IsUnit ((a + 1 : ℕ) : K) := isUnit_natCast_succ a
     rw [if_neg (Nat.succ_ne_zero a), add_zero]
-    apply mul_left_cancel₀ hpos
+    apply hpos.mul_left_cancel
     rcases a with _ | a
     · -- a = 0
       by_cases hb : b = 0
@@ -153,13 +155,12 @@ theorem pair_conv_delta_log (a b : ℕ) :
 
 local notation "S" => MvPowerSeries (Fin 2 × Unit) K
 
-omit [CharZero K] in
+omit [Algebra ℚ K] in
 theorem eq_dOne_split (D : Fin 2 × Unit →₀ ℕ) :
     D = Finsupp.single (0, ()) (D (0, ())) + Finsupp.single (1, ()) (D (1, ())) := by
   ext ⟨i, u⟩
   fin_cases i <;> simp
 
-omit [CharZero K] in
 theorem coeff_subst_X_logOnePlus (k : Fin 2) (D : Fin 2 × Unit →₀ ℕ) :
     coeff D (PowerSeries.subst (X (k, ()) : S) (logOnePlus (K := K))) =
       if D = Finsupp.single (k, ()) (D (k, ())) then
@@ -207,8 +208,8 @@ theorem logOnePlus_subst_mulLaw :
       intro h; apply ha
       have := congrArg (fun d => d (0, ())) h; simpa using this
 
-end Field
+end RatAlgebra
 
 end
 
-end QOU.FormalGroups
+end FormalGroups

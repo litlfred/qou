@@ -17,5 +17,6 @@ export default definition({
     "def:categorical-hamiltonian",
     "prop:nuclear-groebner-reduction",
     "prop:pairwise-interaction-decomposition",
+    "rem:r-matrix-braiding",
   ],
 });

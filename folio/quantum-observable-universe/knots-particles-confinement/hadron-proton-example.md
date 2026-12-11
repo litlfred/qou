@@ -1,7 +1,7 @@
 The :refterm[proton]{#categorical-proton} is a :refterm[hadron]{#hadron}. Its three constituents link in a Borromean configuration.
 
 **Constituent quarks as unknots.**
-Quarks are unknots $K_{0_1}$ distinguished by their crossing orientation within the Borromean link. The :refterm[up quark]{#up-quark} $\mathfrak{u}$ carries positive crossing orientation. The :refterm[down quark]{#down-quark} $\mathfrak{d}$ carries negative crossing orientation. The proton $\mathfrak{p}$ comprises two up quarks and one down quark:
+Quarks are unknots $K_{0_1}$ distinguished by their strand weight within the Borromean link. The :refterm[up quark]{#up-quark} $\mathfrak{u}$ carries $T_3 = +\tfrac12$. The :refterm[down quark]{#down-quark} $\mathfrak{d}$ carries $T_3 = -\tfrac12$. The proton $\mathfrak{p}$ comprises two up quarks and one down quark:
 
 $$
   \mathfrak{p} = [\mathfrak{u}, \mathfrak{u}, \mathfrak{d}]_p \oplus \mathcal{L}_{\mathrm{Bor}},
@@ -27,11 +27,13 @@ $$
 
 The binding energy $\mathfrak{E}_{\mathrm{bind}}$ originates from the Borromean linking. Because the individual quark masses $\mathfrak{m}(\mathfrak{u})$ and $\mathfrak{m}(\mathfrak{d})$ are small, the binding energy dominates. The mass of the proton arises overwhelmingly from topological complexity.
 
-One computes the binding energy from the :refterm[crossing energy]{#crossing-energy} of the linking braid word $\beta_{\mathrm{Bor}} \in B_3$. The Borromean link admits the braid representation $\beta_{\mathrm{Bor}} = (\sigma_0^{-1}\sigma_1)^3$. This geometry yields mutual crossings that ensure $\mathfrak{E}_{\mathrm{cross}}(\mathfrak{p}) < 0$. At the :refterm[aether parameter]{#aether-parameter} $q \approx 1.110$, this evaluates to:
+The :refterm[crossing energy]{#crossing-energy} does not supply this binding. The Borromean link admits the braid representation $\beta_{\mathrm{Bor}} = (\sigma_0^{-1}\sigma_1)^3 \in B_3$, with three positive and three negative crossings, so
 
 $$
-  \mathfrak{m}_{\mathfrak{p}}(q) \approx {{ folio-assistant-sci.library.codata-2022.proton-mass-energy-equivalent-in-mev | precision: 6 }}\;\text{MeV} \text{MeV}.
+  \mathfrak{E}_{\mathrm{cross}}(\beta_{\mathrm{Bor}}) = 3q - 3q^{-1} = 3(q - q^{-1}),
 $$
+
+which is positive for $q > 1$. The binding is topological instead. The Brunnian property of $\mathcal{L}_{\mathrm{Bor}}$ ([topological confinement](#rem:borromean-topological-confinement)) holds the three constituents together, and the mass of the proton is read from the Jones–Markov trace of the braid class of $\beta_{\mathrm{Bor}}$ in the normalisation of the [Borromean observable](#def:f-bor-borromean-observable).
 
 **Stability of the proton.**
 The proton is the lightest baryon and cannot decay. Topologically, the Borromean link of three unknots is the simplest non-trivial three-component link carrying the correct charge and color quantum numbers. No sequence of Reidemeister moves or Markov stabilizations simplifies it further while preserving the baryon number.

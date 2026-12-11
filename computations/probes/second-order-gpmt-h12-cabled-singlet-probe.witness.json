@@ -1,0 +1,295 @@
+{
+  "engine": "python",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-11-28T22:07:08.754722+00:00",
+  "commitSha": "029f31e8baa44fa32041faae408c62c604833228",
+  "assertions": [
+    {
+      "name": "qou_ozdk_h12_77_partition_census_and_exact_zD_pow_divisibility",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0.1",
+      "source": "SecondOrderGPMTCabledAlphaAndCarbon12.convDFactor_pow_dvd_wClearedNumerator + h12_gpmt_vanishing_census"
+    },
+    {
+      "name": "qou_ozdk_dMod2_3333_closed_form_h4_bridge_and_lr_multiplicities",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0.1",
+      "source": "SecondOrderGPMTCabledAlphaAndCarbon12.dMod2_3333_eq_neg_inv_qInts + dMod2_3333_bridge_h4_cumulants"
+    },
+    {
+      "name": "qou_xsmr_general_k_mayer_ursell_recursions_and_two_body_screening",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0.1",
+      "source": "SecondOrderGPMTCabledAlphaAndCarbon12.ursellClusterSeq_twoBody_screened + IsOrdinaryExpClusterPair"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 20946,
+  "computation": "second-order-gpmt-h12-cabled-singlet-probe",
+  "scriptFile": "second_order_gpmt_h12_cabled_singlet_probe.py",
+  "scriptHash": "3079e1bb3034",
+  "scriptCommitSha": "029f31e8baa44fa32041faae408c62c604833228",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "19a366969fc47ce0"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/second_order_gpmt_h12_cabled_singlet_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/second_order_gpmt_h12_cabled_singlet_probe.py"
+  },
+  "description": "85-dps proton-pinned + exact symbolic probe for qou-ozdk & qou-xsmr (QOU.Nuclear.SecondOrderGPMTCabledAlphaAndCarbon12): (1) exhaustive 77-partition H_12(q) GPMT vanishing census (7 m=0, 53 m=1, 17 m=2, 0 m>=3) and Z[q, z] polynomial divisibility; (2) second-order cabled singlet d_D^{(2)}(S^{(3,3,3,3)}) closed form and exact bridge to H_4(q) dMod211 & dMod1111 + LR branching; (3) general-K GPMT s_GPMT(K) / mu_K table (K=3..10) and division-free Mayer-Ursell recursions.",
+  "parameters": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "q0_proton": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "mp_over_me_codata": "1836.1526734312363173"
+  },
+  "data": {
+    "h12_gpmt_filtration_and_census": {
+      "n12_total_partitions": 77,
+      "n12_multiplicity_histogram": {
+        "0": 7,
+        "1": 53,
+        "2": 17
+      },
+      "n12_m2_partitions_17": [
+        [
+          6,
+          2,
+          2,
+          2
+        ],
+        [
+          5,
+          3,
+          2,
+          2
+        ],
+        [
+          5,
+          2,
+          2,
+          2,
+          1
+        ],
+        [
+          4,
+          4,
+          2,
+          2
+        ],
+        [
+          4,
+          3,
+          3,
+          2
+        ],
+        [
+          4,
+          3,
+          2,
+          2,
+          1
+        ],
+        [
+          4,
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          4,
+          2,
+          2,
+          2,
+          1,
+          1
+        ],
+        [
+          3,
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3,
+          2,
+          1
+        ],
+        [
+          3,
+          3,
+          2,
+          2,
+          2
+        ],
+        [
+          3,
+          3,
+          2,
+          2,
+          1,
+          1
+        ],
+        [
+          3,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        [
+          3,
+          2,
+          2,
+          2,
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2,
+          2,
+          2,
+          1,
+          1
+        ],
+        [
+          2,
+          2,
+          2,
+          2,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "exact_multiplicity_divisibility_all_77_over_ZZ_q_z": true,
+      "n12_two_row_survival_sum": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "n12_two_row_sum_abs_err": "7.49068216751e-96",
+      "n8_unique_m2_partition": [
+        [
+          2,
+          2,
+          2,
+          2
+        ]
+      ],
+      "n15_total_partitions": 176,
+      "n15_unique_m3_partition": [
+        [
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      ]
+    },
+    "cabled_3333_second_order_and_h4_bridge": {
+      "specht_dim_3333": 462,
+      "content_sum_kappa_3333": -6,
+      "symbolic_second_deriv_matches_closed_form": true,
+      "dMod2_3333_at_q0_85dps": "-0.0000008403630344209300425128583677408886586025504384109266099945198213590450201608957142529",
+      "dMod211_at_q0_85dps": "-0.1831533529693665374078429615446641074725522656376586896640709719068664711526678444334",
+      "dMod1111_at_q0_85dps": "0.01977012491310914636716429920777248358879981866230366613309182662841704970643360641894",
+      "qint_reciprocal_abs_err": "0.0",
+      "bridge_dMod1111_abs_err": "8.92958899439e-103",
+      "bridge_dMod211_abs_err": "1.78591779888e-102",
+      "canonical_mass_dMod111_abs_err": "2.34083817735e-96",
+      "lr_multiplicities": {
+        "H3_pow4_3_in_3333": 1,
+        "H3_pow4_21_in_3333": 8,
+        "H3_pow4_111_in_3333": 1,
+        "H4_pow3_1111_in_3333": 1,
+        "H4_pow3_4_in_444": 1
+      }
+    },
+    "general_k_gpmt_and_mayer_recursions": {
+      "k_3_to_10_table": {
+        "K=3": {
+          "s_GPMT_85dps": "0.1633832280562573910406786623368916238837524469753550235309791452784494214462342380145",
+          "mu_K_85dps": "0.1633832280562573910406786623368916238837524469753550235309791452784494214462342380145",
+          "Z_K_ursell_85dps": "0.1633832280562573910406786623368916238837524469753550235309791452784494214462342380145"
+        },
+        "K=4": {
+          "s_GPMT_85dps": "0.5692301838212087585906931838417648060064566155752797351253047423490164631644371397193",
+          "mu_K_85dps": "-0.08430272840382080557202146550580168952855317232614035899861183876478122262049981233875",
+          "Z_K_ursell_85dps": "-0.08430272840382080557202146550580168952855317232614035899861183876478122262049981233875"
+        },
+        "K=5": {
+          "s_GPMT_85dps": "0.6687859365855501306877106041549490086709832432852206020300427211014197501482313317958",
+          "mu_K_85dps": "-0.5435327019579197518589686916849587825237753648376278382866895378591683512116119866554",
+          "Z_K_ursell_85dps": "-0.5435327019579197518589686916849587825237753648376278382866895378591683512116119866554"
+        },
+        "K=6": {
+          "s_GPMT_85dps": "0.06681905519658302793399447286651545481908453775088676219599043756559367725805573699574",
+          "mu_K_85dps": "1.324891631876265801854555358825461015214985372161658706275722340623333694910540081720",
+          "Z_K_ursell_85dps": "1.591832423977095924827891482558966873406190054840557960326780778274729097187949022776"
+        },
+        "K=7": {
+          "s_GPMT_85dps": "-0.6163797163079532952295782646244476087296037729778161066431496032023877712571965573900",
+          "mu_K_85dps": "-1.244251886160779610576125140106687984667193329241755705185581420501575219087830308314",
+          "Z_K_ursell_85dps": "-1.726329702680595991269574644447313109448467198519599590775247691787298904580662307615"
+        },
+        "K=8": {
+          "s_GPMT_85dps": "-0.4965764102139463360927214221552634528648328353375829970381468567739239890035478053196",
+          "mu_K_85dps": "-0.4499654867026033075455261195167888507068711588128783750511103321597200434998868393494",
+          "Z_K_ursell_85dps": "-5.174253370532486709479258082032168336628463953085113544553611114709644992337875184535"
+        },
+        "K=9": {
+          "s_GPMT_85dps": "0.2511068660351425775118293193714525977538109470398529561164732838157793313045496497192",
+          "mu_K_85dps": "3.186040139394000359267171467261517496434030104184603272442446050177832138842466118780",
+          "Z_K_ursell_85dps": "28.36377081870413301857546180696097870050876027296323505996716019518852890104767908565"
+        },
+        "K=10": {
+          "s_GPMT_85dps": "0.5662610489247240039655660052733547354090000547687036662226911160561060602113169080481",
+          "mu_K_85dps": "-4.894883306673136155775903249229603851268562994906358062296973261545312329309144005866",
+          "Z_K_ursell_85dps": "-20.24688897310680236999447578722049001315353295264700210021759201236122661070106160816"
+        }
+      },
+      "max_binomial_inversion_abs_err": "1.51686313892e-94",
+      "max_ordinary_exp_recursion_abs_err": "3.6575596521e-99",
+      "two_body_screened_identities_verified": true
+    }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "Owner ruling 2026-11-28: strictly proton-pinned q0 (q_at(95)); muon pin on hold until rederivation.",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

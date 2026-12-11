@@ -10,6 +10,8 @@
     "(1;-)": 0,
     "(0;2,4,5) Bring": 120
   },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact enumeration in S5; no substrate q0 is read",
   "checks": {
     "no_euclidean_generating_vector": true,
     "bring_signature_realised": true,

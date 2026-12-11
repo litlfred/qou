@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lazard1975",
+  "type": "book",
+  "title": "Commutative Formal Groups",
+  "author": [
+    {
+      "family": "Lazard",
+      "given": "Michel"
+    }
+  ],
+  "publisher": "Springer-Verlag",
+  "publisher-place": "Berlin",
+  "collection-title": "Lecture Notes in Mathematics",
+  "collection-number": 443,
+  "issued": {
+    "date-parts": [
+      [
+        1975
+      ]
+    ]
+  },
+  "note": "Cited as [16] in the bibliography of Leitner's 2005 dissertation (leitner2005, library/leitner2005-thesis/sections/sec-020-references.md). Metadata as printed there."
+}

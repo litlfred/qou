@@ -38,6 +38,7 @@ LaTeX source: `chapters/quantum-observable-universe.tex`, §1.
 open scoped CategoryTheory CategoryTheory.MonoidalCategory
 
 namespace QOU
+open _root_.MathlibExt
 
 /-! ## §1  Categorical Foundations -/
 
@@ -162,22 +163,13 @@ structure FrobeniusHopfData (C : Type u) [CategoryTheory.Category.{v} C]
   antipode_unit : unit ≫ antipode = unit
   /-- **Antipode axiom 4 — `S` preserves the counit.**  `S ≫ ε = ε`. -/
   antipode_counit : antipode ≫ counit = counit
-  /-- **Antipode axiom 5 — `S` is involutive (unimodular / `q = 1` specialization).**
-      `S ≫ S = 𝟙_A`.
+  /-- **Antipode axiom 5 — `S` preserves the Frobenius form (unimodular specialization).**
 
-      On its own this pins nothing: `S = 𝟙_A` satisfies it, measured on
-      `S₃` and `D₄` as well as on every abelian group tested
-      (`computations/probes/frobenius_hopf_intermediate_axioms_probe.py`).
-      It earns its place only alongside `antipode_anti_mul`, which `𝟙_A`
-      fails whenever `A` is non-commutative.
-
-      **Scope (`TN-1`):** `S² = id` holds at the classical unimodular point
-      (`k[G]`, `O(SU(2))` at `q = 1`), whereas on `O_q(SU(2))` at `q ≠ ±1`
-      one has `S²(β) = q⁻² β ≠ β` (`S² = Ad_K`), and on Taft `H_4` one has
-      `S²(X) = -X`. For general `q ≠ 1` pivotal / non-unimodular substrates,
-      use `TwistedPivotalFrobeniusHopfData` below. -/
-  antipode_involutive : antipode ≫ antipode = 𝟙 obj
-  /-- **Antipode axiom 6 — `S` preserves the Frobenius form (unimodular specialization).**
+      (Until 2026-12-05 this was axiom 6; the old axiom 5, `S ≫ S = 𝟙_A`, was dropped by the
+      owner on that date: it fails on Taft `H₄` and on `O_q(SU(2))`, `u_q(𝔰𝔩₂)` at `q ≠ ±1`, and no
+      result needed it beyond the two embeddings `toTwistedPivotal` and
+      `fiber_adjoint_involution_exists`, which now take it, or its weakening, as a hypothesis.
+      See `FrobeniusHopfData.AntipodeInvolutive`.)
       `S ≫ λ = λ`, so the pairing `⟨a, b⟩ = λ(ab)` is `S`-invariant.
 
       **Scope (`TN-1`):** holds when the Radford distinguished grouplike modulus
@@ -231,9 +223,9 @@ structure QuantumUniverse (R : Type w) [CommRing R] where
   [catInst : CategoryTheory.Category.{v} C]
   [monInst : CategoryTheory.MonoidalCategory C]
   /-- **Hom-sets are abelian groups.**  Carried because the paper's
-      `R`-linearity (below) presupposes it, and because two axiom-4 fields
-      need it: the zero morphism for block orthogonality, and a finite sum
-      for block completeness.
+      `R`-linearity (below) presupposes it, and because universal 1-forms
+      `Ω¹(A) = ker μ` and semisimple block data (`SemisimpleBlockData` below)
+      use zero morphisms and finite sums.
 
       Note this REPLACES a bare `HasZeroMorphisms` field.  `Preadditive`
       supplies zero morphisms already, so carrying both would put two
@@ -318,85 +310,16 @@ structure QuantumUniverse (R : Type w) [CommRing R] where
       which is captured by `TwistedQuantumUniverse` below. -/
   frobenius_symmetric : ∀ f : frobHopf.obj ⟶ frobHopf.obj,
     frobHopf.leftTrace f = frobHopf.rightTrace f
-  /-- **The ground ring is `End(𝟙_C)`.**  The block data below lands in `R`
-      rather than in `End(𝟙_C)`, which presumes the two agree.  That is a
-      genuine extra assumption, NOT a consequence of `R`-linearity:
+  /-- **The ground ring is `End(𝟙_C)`.**  Scalar invariants of morphisms and
+      objects (categorical traces, ribbon twist scalars, and `SemisimpleBlockData`
+      weights) land in `R` rather than in `End(𝟙_C)` via this isomorphism.
+      That is a genuine extra assumption, NOT a consequence of `R`-linearity:
       `Linear R C` supplies only a ring map `R → End(𝟙_C)`, `r ↦ r • 𝟙`,
       and its being bijective needs `𝟙` simple.  Carried explicitly so the
       assumption is visible instead of hiding in a docstring.
 
       Surfaced on the paper side in `def:quantum-universe`. -/
   unitEndEquiv : R ≃+* CategoryTheory.End (𝟙_ C)
-  /-- **Wedderburn semisimplicity** (axiom 4).  The substrate has *channels*:
-      `A` decomposes into finitely many blocks that do not mix, and no block
-      is degenerate.
-
-      Encoded here: a `Fintype` of blocks, an idempotent endomorphism of `A`
-      per block, their mutual orthogonality, their completeness, and
-      invertibility of each block's Frobenius weight and quantum dimension.
-
-      **`blocks` indexes the NON-NEGLIGIBLE blocks, and vanishing elsewhere is
-      permitted.**  `dimQ_isUnit` below is therefore a specification of what
-      `blocks` ranges over, NOT a prohibition on the ambient category.  This
-      matters at a root of unity (and in char p), where some `dim_q(λ)` really
-      does vanish: those λ are *negligible* — they form a tensor ideal, the
-      categorical trace kills anything factoring through them, and the standard
-      construction quotients by that ideal (semisimplification) before reading
-      off blocks.  Read as a prohibition, the field would exclude the
-      root-of-unity categories outright; read as an index specification, it
-      says the decomposition is that of the semisimplified quotient.
-
-      The corpus already relies on this shape elsewhere: `y_(1^3) ≡ 0` in
-      `h3-markov-wenzl-weights` (the Temperley-Lieb quotient kills the 3-row
-      partition), and `tr_M = Σ_λ y_λ χ^λ` sums over all λ with zero weights on
-      some.  That vanishing is a DIFFERENT mechanism from negligibility — a row
-      cap at generic q, not a root-of-unity phenomenon — but it is the same
-      pattern, and it is why no sum over blocks needs re-indexing here.
-
-      Orthogonality needs a zero morphism and completeness needs a finite
-      sum; both come from the `Preadditive` instance field above.
-
-      `frobWeight` and `dimQ` land in `R` via `unitEndEquiv`, which is
-      carried as a field rather than left to a docstring — see its comment
-      for why `R`-linearity alone does not supply it (bean `qou-w1g8`).
-
-      Given this axiom, the co-Casimir trace identity
-      `tr_M(C_dimQ) = Σ_λ 1/dim_q(λ)` is a *consequence*, proved as
-      `QOU.BraidKnot.frobenius_codim_universal` by linearity of the trace
-      over the central idempotents.  It is deliberately NOT an axiom here:
-      asserting it would assert something already proved, and would collide
-      with the unrelated `def:mass-identity` (the vortex integral). -/
-  blocks : Type v
-  [blocksFintype : Fintype blocks]
-  /-- The central idempotent `p_λ` of each block. -/
-  centralIdem : blocks → (frobHopf.obj ⟶ frobHopf.obj)
-  /-- Each `p_λ` is idempotent. -/
-  centralIdem_idem : ∀ b, centralIdem b ≫ centralIdem b = centralIdem b
-  /-- **Blocks do not mix.**  Distinct central idempotents are orthogonal, so a
-      state resolving into one channel has no component in another.  This is the
-      half of semisimplicity that costs only a zero morphism. -/
-  centralIdem_orthogonal : ∀ b b', b ≠ b' → centralIdem b ≫ centralIdem b' = 0
-  /-- **The blocks span.**  `Σ_λ p_λ = 𝟙_A`: every state resolves into the
-      channels, with nothing left over.  Together with orthogonality this is
-      what "Wedderburn decomposition" means; without it the blocks could sit
-      inside `A` without exhausting it.
-
-      This is the field the axiom's NAME promised and its TYPE did not
-      deliver.  It needs the finite sum that `Preadditive` supplies. -/
-  centralIdem_complete : ∑ b, centralIdem b = 𝟙 frobHopf.obj
-  /-- The Frobenius weight `∫_A p_λ` of each block. -/
-  frobWeight : blocks → R
-  /-- Every block's Frobenius weight is a **unit**: none is invisible to the
-      trace.  `IsUnit`, not `≠ 0` — the paper says "invertible in `R`", and
-      over a ring those differ (`2 ≠ 0` in `ℤ`, and `2` is not a unit).  The
-      two coincide only over a field, which is why `≠ 0` survived while the
-      base ring was one. -/
-  frobWeight_isUnit : ∀ b, IsUnit (frobWeight b)
-  /-- The quantum dimension `dim_q(λ)` of each block. -/
-  dimQ : blocks → R
-  /-- Every block's quantum dimension is a **unit**: each can be normalised
-      against.  `IsUnit` for the same reason as `frobWeight_isUnit`. -/
-  dimQ_isUnit : ∀ b, IsUnit (dimQ b)
   /-- **`A` admits a universal first-order calculus.**  `Ω¹(A)` is a
       kernel of the multiplication `μ : A ⊗ A ⟶ A` in `C`: an object with a
       morphism `ι : Ω¹(A) ⟶ A ⊗ A` such that `ι ≫ μ = 0`.
@@ -414,6 +337,44 @@ structure QuantumUniverse (R : Type w) [CommRing R] where
   /-- The fork `differentialForms` is a limit: `Ω¹(A)` *is* the kernel of
       `μ`, not merely some object mapping into `A ⊗ A` and killed by `μ`. -/
   differentialForms_isLimit : CategoryTheory.Limits.IsLimit differentialForms
+
+section SemisimpleBlocks
+
+attribute [local instance] QuantumUniverse.catInst QuantumUniverse.monInst
+  QuantumUniverse.preInst QuantumUniverse.linInst
+  QuantumUniverse.braidedInst QuantumUniverse.balancedInst
+
+/-- **Finite Wedderburn Semisimple Block Data** (`qou-ig2d`, Owner Ruling `2026-11-19`).
+
+    Factored out of `QuantumUniverse` and `QuantumObservableUniverse` so that infinite
+    Peter–Weyl coordinate algebras (such as `O(SU(2))` and `O_q(SU(2))`) and nilpotent jet
+    thickenings satisfy the 3-axiom `QuantumUniverse` / `QuantumObservableUniverse` definitions
+    directly, while finite semisimple substrates and `n`-strand Iwahori–Hecke quotients `H_n(q)`
+    (away from roots of unity, `[n]_q! ∈ Rˣ`) carry their orthogonal central idempotents and
+    invertible Frobenius weights / quantum dimensions explicitly via `SemisimpleBlockData U`. -/
+structure SemisimpleBlockData {R : Type w} [CommRing R]
+    (U : QuantumUniverse.{u, v, w} R) where
+  /-- Finite index type of non-negligible Wedderburn blocks. -/
+  blocks : Type v
+  [blocksFintype : Fintype blocks]
+  /-- The central idempotent `p_λ` of each block. -/
+  centralIdem : blocks → (U.frobHopf.obj ⟶ U.frobHopf.obj)
+  /-- Each `p_λ` is idempotent. -/
+  centralIdem_idem : ∀ b, centralIdem b ≫ centralIdem b = centralIdem b
+  /-- **Blocks do not mix:** distinct central idempotents are orthogonal. -/
+  centralIdem_orthogonal : ∀ b b', b ≠ b' → centralIdem b ≫ centralIdem b' = 0
+  /-- **The blocks span:** `∑_λ p_λ = 𝟙_A`. -/
+  centralIdem_complete : ∑ b, centralIdem b = 𝟙 U.frobHopf.obj
+  /-- The Frobenius weight `∫_A p_λ` of each block in `R`. -/
+  frobWeight : blocks → R
+  /-- Every block's Frobenius weight is invertible in `R`. -/
+  frobWeight_isUnit : ∀ b, IsUnit (frobWeight b)
+  /-- The quantum dimension `dim_q(λ)` of each block in `R`. -/
+  dimQ : blocks → R
+  /-- Every block's quantum dimension is invertible in `R`. -/
+  dimQ_isUnit : ∀ b, IsUnit (dimQ b)
+
+end SemisimpleBlocks
 
 /-- **Quantum Observable Universe** over a commutative ring `R`.
 
@@ -543,7 +504,7 @@ structure QuantumObservableUniverse (R : Type w) [CommRing R]
   twistScalar_mul_inv : twistScalar * twistScalarInv = 1
   /-- `θ_V = s • 𝟙_V`. -/
   twist_fundamental :
-    _root_.QOU.MathlibExt.BalancedCategory.twist fundamentalObj = twistScalar • 𝟙 fundamentalObj
+    _root_.MathlibExt.BalancedCategory.twist fundamentalObj = twistScalar • 𝟙 fundamentalObj
   /-- **`Λ²V` is the antisymmetric quotient** (adopted 2026-11-27, proposal
       `docs/audits/2026-11-27-pin-exterior-quotients-proposal.md`): the braiding acts on it by
       `-s⁻¹`.  Without this field `exteriorSquare` could be any quotient of `V ⊗ V`, and
@@ -727,38 +688,65 @@ def rightTrace (f : F.obj ⟶ F.obj) : (𝟙_ C) ⟶ (𝟙_ C) :=
 
 end TwistedPivotalFrobeniusHopfData
 
-/-- Every classical involutive unimodular `FrobeniusHopfData` embeds into
-    `TwistedPivotalFrobeniusHopfData` with trivial pivotal, modular, and
-    Nakayama twists (`pivotalAut = Iso.refl`, `modulusShift = 𝟙`, `nakayama = Iso.refl`). -/
-def FrobeniusHopfData.toTwistedPivotal {C : Type u} [CategoryTheory.Category.{v} C]
+/-- `S ∘ S = 𝟙_A`: the old antipode axiom 5 of `def:frobenius-hopf-aether`, dropped from
+    the structure on 2026-12-05 (owner).  It is now a property a model may have: it holds on
+    `k[G]`, on commutative or cocommutative models and on every witness in `QOU.Core`
+    (each proves it as a theorem), and fails on Taft `H₄` (`S²(X) = -X`) and on `O_q(SU(2))`
+    at `q ≠ ±1` (`S² = Ad_K`). -/
+def FrobeniusHopfData.AntipodeInvolutive {C : Type u} [CategoryTheory.Category.{v} C]
     [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
-    (F : FrobeniusHopfData C) : TwistedPivotalFrobeniusHopfData C where
-  obj := F.obj
-  mul := F.mul
-  unit := F.unit
-  comul := F.comul
-  counit := F.counit
-  antipode := F.antipode
-  frobeniusForm := F.frobeniusForm
-  coevaluation := F.coevaluation
-  pivotalAut := CategoryTheory.Iso.refl F.obj
-  modulusShift := 𝟙 F.obj
-  nakayama := CategoryTheory.Iso.refl F.obj
-  pairing_snake_left := F.pairing_snake_left
-  pairing_snake_right := F.pairing_snake_right
-  frobenius_relation := F.frobenius_relation
-  one_mul := F.one_mul
-  mul_one := F.mul_one
-  mul_assoc := F.mul_assoc
-  counit_comul := F.counit_comul
-  comul_counit := F.comul_counit
-  comul_assoc := F.comul_assoc
-  antipode_anti_mul := F.antipode_anti_mul
-  antipode_anti_comul := F.antipode_anti_comul
-  antipode_unit := F.antipode_unit
-  antipode_counit := F.antipode_counit
-  antipode_sq_eq_pivotal := F.antipode_involutive
-  antipode_frobeniusForm_twisted := by simp [F.antipode_frobeniusForm]
+    (F : FrobeniusHopfData C) : Prop :=
+  F.antipode ≫ F.antipode = 𝟙 F.obj
+
+/-- `S ∘ S` is invertible.  The weakening of `AntipodeInvolutive` that the pivotal
+    embedding `toTwistedPivotal` needs: there the pivotal automorphism is `S²` itself. -/
+def FrobeniusHopfData.AntipodeSqIso {C : Type u} [CategoryTheory.Category.{v} C]
+    [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
+    (F : FrobeniusHopfData C) : Prop :=
+  CategoryTheory.IsIso (F.antipode ≫ F.antipode)
+
+theorem FrobeniusHopfData.AntipodeInvolutive.sqIso {C : Type u}
+    [CategoryTheory.Category.{v} C] [CategoryTheory.MonoidalCategory C]
+    [CategoryTheory.BraidedCategory C] {F : FrobeniusHopfData C}
+    (h : F.AntipodeInvolutive) : F.AntipodeSqIso := by
+  unfold FrobeniusHopfData.AntipodeSqIso
+  rw [h]
+  infer_instance
+
+/-- Every unimodular `FrobeniusHopfData` whose `S²` is invertible embeds into
+    `TwistedPivotalFrobeniusHopfData` with pivotal automorphism `S²` and trivial modular and
+    Nakayama twists (`pivotalAut = S²`, `modulusShift = 𝟙`, `nakayama = Iso.refl`).  For an
+    involutive antipode the pivotal automorphism is `𝟙` (`AntipodeInvolutive.sqIso`). -/
+noncomputable def FrobeniusHopfData.toTwistedPivotal {C : Type u} [CategoryTheory.Category.{v} C]
+    [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
+    (F : FrobeniusHopfData C) (hS : F.AntipodeSqIso) : TwistedPivotalFrobeniusHopfData C :=
+  haveI : CategoryTheory.IsIso (F.antipode ≫ F.antipode) := hS
+  { obj := F.obj
+    mul := F.mul
+    unit := F.unit
+    comul := F.comul
+    counit := F.counit
+    antipode := F.antipode
+    frobeniusForm := F.frobeniusForm
+    coevaluation := F.coevaluation
+    pivotalAut := CategoryTheory.asIso (F.antipode ≫ F.antipode)
+    modulusShift := 𝟙 F.obj
+    nakayama := CategoryTheory.Iso.refl F.obj
+    pairing_snake_left := F.pairing_snake_left
+    pairing_snake_right := F.pairing_snake_right
+    frobenius_relation := F.frobenius_relation
+    one_mul := F.one_mul
+    mul_one := F.mul_one
+    mul_assoc := F.mul_assoc
+    counit_comul := F.counit_comul
+    comul_counit := F.comul_counit
+    comul_assoc := F.comul_assoc
+    antipode_anti_mul := F.antipode_anti_mul
+    antipode_anti_comul := F.antipode_anti_comul
+    antipode_unit := F.antipode_unit
+    antipode_counit := F.antipode_counit
+    antipode_sq_eq_pivotal := rfl
+    antipode_frobeniusForm_twisted := by simp [F.antipode_frobeniusForm] }
 
 /-- **Nakayama-twisted Quantum Universe** (`TN-2`), replacing untwisted
     `leftTrace f = rightTrace f` with the KMS / Nakayama law
@@ -785,23 +773,37 @@ structure TwistedQuantumUniverse (R : Type w) [CommRing R] where
   frobenius_nakayama_twisted : ∀ f : frobHopf.obj ⟶ frobHopf.obj,
     frobHopf.leftTrace f = frobHopf.rightTrace (frobHopf.nakayama.hom ≫ f)
   unitEndEquiv : R ≃+* CategoryTheory.End (𝟙_ C)
+  differentialForms : CategoryTheory.Limits.KernelFork frobHopf.mul
+  differentialForms_isLimit : CategoryTheory.Limits.IsLimit differentialForms
+
+section TwistedSemisimpleBlocks
+
+attribute [local instance] TwistedQuantumUniverse.catInst TwistedQuantumUniverse.monInst
+  TwistedQuantumUniverse.preInst TwistedQuantumUniverse.linInst
+  TwistedQuantumUniverse.braidedInst TwistedQuantumUniverse.balancedInst
+
+/-- Finite Wedderburn semisimple block data on a `TwistedQuantumUniverse` (`qou-ig2d`). -/
+structure TwistedSemisimpleBlockData {R : Type w} [CommRing R]
+    (U : TwistedQuantumUniverse.{u, v, w} R) where
   blocks : Type v
   [blocksFintype : Fintype blocks]
-  centralIdem : blocks → (frobHopf.obj ⟶ frobHopf.obj)
+  centralIdem : blocks → (U.frobHopf.obj ⟶ U.frobHopf.obj)
   centralIdem_idem : ∀ b, centralIdem b ≫ centralIdem b = centralIdem b
   centralIdem_orthogonal : ∀ b b', b ≠ b' → centralIdem b ≫ centralIdem b' = 0
-  centralIdem_complete : ∑ b, centralIdem b = 𝟙 frobHopf.obj
+  centralIdem_complete : ∑ b, centralIdem b = 𝟙 U.frobHopf.obj
   frobWeight : blocks → R
   frobWeight_isUnit : ∀ b, IsUnit (frobWeight b)
   dimQ : blocks → R
   dimQ_isUnit : ∀ b, IsUnit (dimQ b)
-  differentialForms : CategoryTheory.Limits.KernelFork frobHopf.mul
-  differentialForms_isLimit : CategoryTheory.Limits.IsLimit differentialForms
 
-/-- Every symmetric `QuantumUniverse` (`ν = id`) canonically embeds into
-    `TwistedQuantumUniverse`. -/
-def QuantumUniverse.toTwisted {R : Type*} [CommRing R]
-    (QU : QuantumUniverse.{u, v} R) : TwistedQuantumUniverse.{u, v} R :=
+end TwistedSemisimpleBlocks
+
+/-- Every symmetric `QuantumUniverse` (`ν = id`) whose antipode has invertible square
+    canonically embeds into `TwistedQuantumUniverse`. -/
+noncomputable def QuantumUniverse.toTwisted {R : Type*} [CommRing R]
+    (QU : QuantumUniverse.{u, v} R)
+    (hS : @FrobeniusHopfData.AntipodeSqIso _ QU.catInst QU.monInst QU.braidedInst QU.frobHopf) :
+    TwistedQuantumUniverse.{u, v} R :=
   letI := QU.catInst
   letI := QU.monInst
   letI := QU.preInst
@@ -809,7 +811,7 @@ def QuantumUniverse.toTwisted {R : Type*} [CommRing R]
   letI := QU.braidedInst
   letI := QU.balancedInst
   { C := QU.C
-    frobHopf := QU.frobHopf.toTwistedPivotal
+    frobHopf := QU.frobHopf.toTwistedPivotal hS
     fibreFunctor := QU.fibreFunctor
     fibreMonoidal := QU.fibreMonoidal
     fibreFaithful := QU.fibreFaithful
@@ -820,17 +822,26 @@ def QuantumUniverse.toTwisted {R : Type*} [CommRing R]
       rw [CategoryTheory.Category.id_comp]
       exact QU.frobenius_symmetric f
     unitEndEquiv := QU.unitEndEquiv
-    blocks := QU.blocks
-    blocksFintype := QU.blocksFintype
-    centralIdem := QU.centralIdem
-    centralIdem_idem := QU.centralIdem_idem
-    centralIdem_orthogonal := QU.centralIdem_orthogonal
-    centralIdem_complete := QU.centralIdem_complete
-    frobWeight := QU.frobWeight
-    frobWeight_isUnit := QU.frobWeight_isUnit
-    dimQ := QU.dimQ
-    dimQ_isUnit := QU.dimQ_isUnit
     differentialForms := QU.differentialForms
     differentialForms_isLimit := QU.differentialForms_isLimit }
+
+/-- Canonical pushforward of `SemisimpleBlockData` along `QuantumUniverse.toTwisted`. -/
+noncomputable def SemisimpleBlockData.toTwisted {R : Type*} [CommRing R]
+    {QU : QuantumUniverse.{u, v} R}
+    (W : SemisimpleBlockData QU)
+    (hS : @FrobeniusHopfData.AntipodeSqIso _ QU.catInst QU.monInst QU.braidedInst QU.frobHopf) :
+    TwistedSemisimpleBlockData (QU.toTwisted hS) :=
+  letI := QU.catInst
+  letI := QU.preInst
+  { blocks := W.blocks
+    blocksFintype := W.blocksFintype
+    centralIdem := W.centralIdem
+    centralIdem_idem := W.centralIdem_idem
+    centralIdem_orthogonal := W.centralIdem_orthogonal
+    centralIdem_complete := W.centralIdem_complete
+    frobWeight := W.frobWeight
+    frobWeight_isUnit := W.frobWeight_isUnit
+    dimQ := W.dimQ
+    dimQ_isUnit := W.dimQ_isUnit }
 
 end QOU

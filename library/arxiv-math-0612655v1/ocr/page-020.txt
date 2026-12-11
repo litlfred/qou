@@ -1,0 +1,50 @@
+space is inner, and is furthermore maximal (for an explicit description,
+using the extended Dynkin diagram of h, see [44], or [10]).
+
+€. Finally, the 3-symmetric spaces of the third type have rank H < rankG.
+Equivalently M is an outer 3-symmetric space. This includes two excep-
+tional spaces — Spin(8)/G2 and Spin(8)/SU(3) — and the infinite family
+Gx Gx G/G of section 2.
+
+This division, which was obtained in by algebraic means (or group the-
+ory) has a profound geometrical interpretation. Indeed, the three classes can be
+characterized by the type of the isotropy representation :
+
+A. In the first case, the vertical distribution V and the horizontal distribution
+H of G/H — G/K are invariant by the left action of G. Moreover, by
+definition of the natural almost complex structures, they are stable by
+J. Thus, the isotropy representation is complex reducible (we identify
+J_— with the multiplication by i on the tangent spaces).
+
+B. The exceptionnal spaces that constitute the second class of 3-symmetric
+spaces are known to be isotropy irreducible. Moreover, by [44] corollary
+8.13.5, these are the only non-symmetric isotropy irreducible homogeneous
+spaces G'/H such that H has maximal rank.
+
+C. Finally, for the spaces of type €, the isotropy representation is reducible
+but not complex reducible. Let J be the canonical almost complex struc-
+ture of G/H, viewed as a constant tensor on m. There exists an invariant
+subset n such that m decomposes into n@ Jn. This situation is called real
+reducible by Nagy [36].
+
+Remark. The dimension 6 is already representative of Gray and Wolf’s clas-
+sification. Indeed, we have already seen that CP® and F® are the twistor spaces
+of S* and CP?, respectively. Secondly, the sphere S° ~ G2/SU(3) is isotropy
+irreducible (see section 4). And thirdly, S° x S° belongs to the infinite family of
+class €.
+
+Now, for a general nearly Kahler manifold, we can’t look at the isotropy
+representation anymore. However we must remember proposition [L7] that the
+normal connection coincides with the intrinsic connection, for a 3-symmetric
+space and so the isotropy representation is equivalent to the holonomy represen-
+tation of V. The question becomes, then, what can we say about the geometry
+of a nearly Kahler manifold whose holonomy is respectively: complex reducible,
+irreducible or real reducible ?
+
+a. Belgun and Moroianu, carrying out a program of Reyes Carrién [38], p57
+(especially proposition 4.24), have shown, in [6], that the holonomy of a
+6-dimensional nearly Kahler manifold M is complex reducible (or equiv-
+alently the holonomy group of V is contained in U(2) C SU(3)) if and
+only if M is the twistor space of a positive self-dual Einstein 4-manifold.
+
+20

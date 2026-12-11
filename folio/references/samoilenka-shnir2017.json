@@ -1,0 +1,39 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "samoilenka-shnir2017",
+  "library": {
+    "docId": "arxiv-1707.06608v1",
+    "dir": "library/arxiv-1707.06608v1",
+    "pdf": "library/arxiv-1707.06608v1/1707.06608v1.pdf",
+    "stage": "candidates",
+    "pages": 22,
+    "sections": 12,
+    "arxiv": "1707.06608v1"
+  },
+  "type": "article-journal",
+  "title": "Fractional Hopfions in the Faddeev-Skyrme model with a symmetry breaking potential",
+  "author": [
+    {
+      "family": "Samoilenka",
+      "given": "A."
+    },
+    {
+      "family": "Shnir",
+      "given": "Ya."
+    }
+  ],
+  "container-title": "Journal of High Energy Physics",
+  "volume": "2017",
+  "issue": "9",
+  "page": "29",
+  "issued": {
+    "date-parts": [
+      [
+        2017
+      ]
+    ]
+  },
+  "DOI": "10.1007/JHEP09(2017)029",
+  "URL": "https://doi.org/10.1007/JHEP09(2017)029",
+  "note": "arXiv:1707.06608 [hep-th]. Crossref-verified DOI 10.1007/JHEP09(2017)029. Held at library/arxiv-1707.06608v1/. Rated supporting in the bean qou-jl8h library relevance triage (fractional Hopfions in Faddeev-Skyrme with symmetry-breaking potential)."
+}

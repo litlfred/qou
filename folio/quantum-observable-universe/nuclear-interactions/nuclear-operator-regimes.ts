@@ -1,7 +1,8 @@
-import { proposition } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:nuclear-operator-regimes",
+export default remark({
+  label: "rem:nuclear-operator-regimes",
+  renamedFrom: ["prop:nuclear-operator-regimes"],
   title:
     "Three operator regimes for nuclear binding",
   tags: [
@@ -13,7 +14,7 @@ export default proposition({
     "shell-closure",
     "regime-transition",
   ],
-  lean: { ref: "qou:QOU.Confinement.Interactions.nuclearOperatorRegimes",
+  lean: { ref: "qou:QOU.Interactions.nuclearOperatorRegimes",
     validation: "not_checked",
   },
   uses: [

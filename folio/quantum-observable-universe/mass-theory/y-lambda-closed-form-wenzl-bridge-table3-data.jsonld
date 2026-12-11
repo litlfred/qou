@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/tbl-y-lambda-closed-form-wenzl-bridge-table3-data",
@@ -13,7 +12,7 @@
   ],
   "label": "tbl:y-lambda-closed-form-wenzl-bridge-table3-data",
   "kind": "table",
-  "title": "Data table 3 from prop:y-lambda-closed-form-wenzl-bridge",
+  "title": "Partition counts $p(n)$ and symbolic evaluation times for Wenzl hook-content weights",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-y-lambda-closed-form-wenzl-bridge"
   ],

@@ -24,5 +24,6 @@ export default remark({
     "prop:hecke-markov-transition",
     "def:information-theoretic-time",
     "rem:markov-trace-product-interpretation",
+    "prop:hoefsmit-seminormal-form",
   ],
 });

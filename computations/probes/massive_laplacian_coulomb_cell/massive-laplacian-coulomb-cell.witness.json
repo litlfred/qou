@@ -1,0 +1,96 @@
+{
+  "description": "Massive graph Laplacian L+m^2 on the FCC nucleus lattice as the nucleon charge cloud; Coulomb cell c it fixes vs ruled c = q0^2. Conditional reading, scope (a).",
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "data": {
+    "rho_fcc": "0.55266945714000569840678572284",
+    "h": "0.20906029879563931543084621313",
+    "c_ruled": "1.23205245416676393126980451354",
+    "rows": {
+      "A m^2 = h^2, s=1": {
+        "kappa_by_dir": {
+          "100": "0.1477607354738697153",
+          "110": "0.14774394263437408823",
+          "111": "0.14773836561000443985"
+        },
+        "kappa_min": "0.14773836561000443985",
+        "c": "0.081650482320432840595",
+        "ruled_over_c": "15.089346923"
+      },
+      "A m^2 = h^2, s=2": {
+        "kappa_by_dir": {
+          "100": "0.1477607354738697153",
+          "110": "0.14774394263437408823",
+          "111": "0.14773836561000443985"
+        },
+        "kappa_min": "0.14773836561000443985",
+        "c": "0.040825241160216420298",
+        "ruled_over_c": "30.1786938461"
+      },
+      "B m^2 = 6 h^2, s=1": {
+        "kappa_by_dir": {
+          "100": "0.36112114976831136294",
+          "110": "0.36087671851659238544",
+          "111": "0.36079701653582179398"
+        },
+        "kappa_min": "0.36079701653582179398",
+        "c": "0.19940149126658629021",
+        "ruled_over_c": "6.17875245737"
+      },
+      "B m^2 = 6 h^2, s=2": {
+        "kappa_by_dir": {
+          "100": "0.36112114976831136294",
+          "110": "0.36087671851659238544",
+          "111": "0.36079701653582179398"
+        },
+        "kappa_min": "0.36079701653582179398",
+        "c": "0.099700745633293145105",
+        "ruled_over_c": "12.3575049147"
+      }
+    },
+    "kappa_needed_for_ruled_c": "2.2292754525326567207",
+    "m2_needed_over_h2": "297.55916396102806447"
+  },
+  "checks": [
+    {
+      "name": "P1 sigma^2 is the 1-D massive Laplacian, lam+1/lam = 2+h^2 (q=11/10)",
+      "pass": true
+    },
+    {
+      "name": "P1 sigma^2 is the 1-D massive Laplacian, lam+1/lam = 2+h^2 (q=3/2)",
+      "pass": true
+    },
+    {
+      "name": "P1 chain kappa = 2 ln q0",
+      "pass": true
+    },
+    {
+      "name": "P4 A m^2 = h^2 s=1: c below ruled q0^2 by >= 6x",
+      "pass": true
+    },
+    {
+      "name": "P4 A m^2 = h^2 s=2: c below ruled q0^2 by >= 6x",
+      "pass": true
+    },
+    {
+      "name": "P4 B m^2 = 6 h^2 s=1: c below ruled q0^2 by >= 6x",
+      "pass": true
+    },
+    {
+      "name": "P4 B m^2 = 6 h^2 s=2: c below ruled q0^2 by >= 6x",
+      "pass": true
+    },
+    {
+      "name": "P2 arm A kappa within 5% of 0.148",
+      "pass": true
+    },
+    {
+      "name": "P3 arm B kappa within 5% of 0.362",
+      "pass": true
+    },
+    {
+      "name": "P5 needed m^2 > 200 h^2",
+      "pass": true
+    }
+  ]
+}

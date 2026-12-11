@@ -9,7 +9,7 @@ export default conjecture({
     // The two secondary formalisation artifacts —
     // `QOU.Mass.ComplexVolumeZeta4Partner.SingleFrakVAssembly` and
     // `QOU.QBeta.StageC.StageCSigma3Lift` — are named in the authorNotes below.
-    ref: "qou:QOU.MassTheory.MassEndomorphism.ComplexVolumeMatch",
+    ref: "qou:QOU.MassEndomorphism.ComplexVolumeMatch",
     validation: "not_checked",
   },
   uses: [
@@ -74,6 +74,11 @@ export default conjecture({
     "fibre-level",
   ],
   authorNotes: [
+    {
+      kind: "caveat",
+      date: "2026-11-28",
+      body: "Conjecture audit 2026-11-28 (chunk C): **VACUOUS-LEAN; EMPIRICAL-IN-STATEMENT.** `ComplexVolumeMatch` has free fields E0, trDefect and `measured_volume`, satisfied by measured := fibreDefect. Π_free and 𝓜 on a general confined knot are class-axiomatised, so the single-𝔙 claim cannot be stated with existing definitions. Its computation witness is (correctly) `failed`. Audit table: docs/audits/2026-11-28-conjecture-audit-C.md.",
+    },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3):  [Lean classes: `ComplexVolumeMatch` / `SingleFrakVAssembly` / `StageCSigma3Lift`]\n\n hypotheses ([Lean](#conj:binding-qbeta-complex-volume),\n  `QOU.MassEndomorphism.ComplexVolumeUnification`, 0 sorries).\n\nare carried by\nthe class `QOU.QBeta.PhiBSArgumentIdentification.SDeformedVolumeChannel`.\n\nthree statements are derived unconditionally from the two classes\n(`phase_eq_im_deformed_volume`, `phiB_eq_cs_phase`,\n`exists_cs_vanishing`): the\n\nThe measured values live in the probe witness, never in the\nLean, and the individual\n\n\n(witness `qbeta-ck-sseries-operator-match`). Two\n\nFormalised\nin [`QOU.MassEndomorphism`](binding-qbeta-complex-volume.lean):\n`invol_descent` (one ring identity $\\Rightarrow$ both parity identities)\nand `recurrence_invol_descent` (a three-term $\\mathfrak{V}$-recurrence with\na bar-even multiplier $c$, $\\sigma c = c$, yields the binding and\n$\\mathfrak{Q}_\\beta$ recurrences at once — the `c_k`-ladder mechanism). The\n\n`eigencolumn_eq_overlap` proves generically that any\n\nis carried as the conjecture\nclass `ChannelLeonardDuality`.\n\nis carried as the\nconjecture class `AWDeformationPath`, whose two-channel descent\n`channel_ladders` is derived from `recurrence_invol_descent`.\n\nwith `chM_eigencolumn_iff` identifying the eigencolumns of $L + R$ with the\n\nmeasured exactly (witness `qbeta-c3even-exact-sseries`), the decisive" },
     {
       kind: "refined-framing",

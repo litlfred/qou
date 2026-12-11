@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/tbl-tm-knot-pairs-table3-data",
@@ -13,7 +12,7 @@
   ],
   "label": "tbl:tm-knot-pairs-table3-data",
   "kind": "table",
-  "title": "Data table 3 from tm-knot-pairs",
+  "title": "Entries of the mixed proton--neutron transfer matrix $T_{\\mathrm{mix}}(q)$",
   "uses": [
     "papers/quantum-observable-universe/blocks/tm-knot-pairs"
   ],

@@ -2,8 +2,9 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:coxeter-strong-exchange",
+  proofs: ["prf:coxeter-strong-exchange"],
   lean: {
-    ref: "qou:HeckeTemperleyLieb.CoxeterReflectionCocycle.strong_exchange",
+    ref: "qou:QOU.Machinery.CoxeterParabolic.strong_exchange",
     validation: "not_checked",
   },
   title:

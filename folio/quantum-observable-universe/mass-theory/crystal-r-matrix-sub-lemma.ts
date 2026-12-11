@@ -23,6 +23,7 @@ export default proposition({
     // conj:crystal-graph-realization removed (qou-tm3c, 2026-11-21): the pole order is proved from Hoefsmit's diagonal entry; no crystal input is used.
     "prop:alpha-shift-torus-knot",
   ],
+  proofs: ["prf:crystal-r-matrix-sub-lemma"],
   cites: [
     "mathas1999",
     "hoefsmit1974",
@@ -31,7 +32,7 @@ export default proposition({
     "kashiwara1991",
   ],
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.BraidKnot.CrystalRMatrix.seminormalDiag_of_le_neg_one",
+    ref: "qou:QOU.BraidKnot.CrystalRMatrix.seminormalDiag_of_le_neg_one",
   },
   computation: {
     engine: "python",

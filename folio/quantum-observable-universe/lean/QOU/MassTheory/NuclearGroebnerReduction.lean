@@ -9,7 +9,7 @@ The Hecke algebra H_A(q) = R[B_A] / Skein has an admissible system
 (positive braid monomials, length-lex ordering). Its Gröbner–Shirshov basis
 is the Hecke relation, far commutativity and the Bokut–Shiao family (which
 contains Yang–Baxter); the three defining families alone are NOT a GS basis
-for A ≥ 4 (`UGB.GrobnerShirshov.Hecke.NotAGSBasis.hecke_not_gs_basis_four`;
+for A ≥ 4 (`QOU.GrobnerShirshov.Hecke.NotAGSBasis.hecke_not_gs_basis_four`;
 completed system: `heckeCompleted_isGrobnerShirshovBasis`). The division
 algorithm gives the normal form N̄(p,n).
 
@@ -79,7 +79,7 @@ structure HeckeRelation where
 
 /-- The three defining relation families of the Hecke algebra. They are
     NOT a Gröbner–Shirshov basis for `A ≥ 4`; the basis adds the Bokut–Shiao
-    family (see `UGB.GrobnerShirshov.Hecke.heckeCompleted_isGrobnerShirshovBasis`). -/
+    family (see `QOU.GrobnerShirshov.Hecke.heckeCompleted_isGrobnerShirshovBasis`). -/
 -- Ref: [leitner2026] §6/nuclear-groebner-reduction
 inductive GroebnerRelation
   | hecke (i : ℕ)         -- σ_i² = (q-q⁻¹)σ_i + 1

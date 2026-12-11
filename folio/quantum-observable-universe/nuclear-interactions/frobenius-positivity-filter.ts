@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:frobenius-positivity-filter",
+  proofs: ["prf:frobenius-positivity-filter"],
   title:
     "Frobenius positivity filter for even-$A$ decays",
   tags: [
