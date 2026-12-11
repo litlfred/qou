@@ -1,0 +1,22 @@
+---
+# qou-tmdb
+$schema: bean/1.0.0
+title: 'Prove or refute that the descended mass integrand is the base-level integrand (conj:topological-mass-cat-descended-base)'
+status: todo
+type: task
+priority: normal
+tags:
+    - result-completeness
+    - tracking
+    - mass-endomorphism
+created_at: 2026-12-11T01:30:57Z
+updated_at: 2026-12-11T01:30:57Z
+---
+
+Owner standing rule 2026-12-11 (verbatim: "Yes, standing rule (Recommended)"): partly broken → narrow + conjecture the rest.
+
+conj:topological-mass-cat-descended-base (folio/quantum-observable-universe/mass-endomorphism/topological-mass-cat-descended-base.ts): 𝔡_{n+1}(α) = r_n ∘ α ∘ ℓ_n equals the mass integrand α₀ of the base-level descent ϱ₀. Needs a definition of ϱ₀ for which compression by r_n, ℓ_n commutes with (∫_A ⊗ id) ∘ Δ. Note: even then tr_n(α₀) = ∫_A(u·ϱ₀·c) is not the mass 𝔪(ϱ₀) = ∫_A(u·ϱ₀) (def:mass-identity); the old lemma's ‖tr‖ = 𝔪 clause was ill-typed.
+
+## Done when
+
+The base-level descent is defined and the identification proved in Lean (QOU/MassTheory/cat_descended_is_base_mass.lean), or refuted and the conjecture retired to fsh-guts with the owner's consent.
