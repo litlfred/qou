@@ -1,0 +1,9 @@
+For [the LP-dual stability of the $q$-Toffoli braid](#prop:toffoli-lp-stability) the following spectral and numerical facts are recorded without a formal proof; only the radical vector itself is proved for every $q$.
+
+Factoring the characteristic polynomial of the six-channel Gram matrix $G(q)$ at $z = q^3/(q^2+1)$ gives the eigenvalues $0$, $-(q^4+q^2+1)/(q^2+1)^2$ (multiplicity $1$), $+(q^4+q^2+1)/(q^2+1)^2$ (multiplicity $3$) and $(q^8+q^6+2q^4+q^2+1)/(q^2+1)$ (multiplicity $1$). So the radical $\ker G(q)$ is one-dimensional, spanned by $v_{\mathrm{rad}}(q)$; the full-space condition number is infinite; and on the five-dimensional Temperley--Lieb quotient $H_3(q)/\ker G(q)$, the radical quotient entering Term 4 of the six-term :refterm[mass identity]{#mass-identity}, the quotient condition number is
+$$
+  \kappa_{\mathrm{quot}}(G(q)) \;=\; \frac{\lambda_{\max}(G(q))}{\min_{\lambda \neq 0} |\lambda(G(q))|} \;=\; \frac{(q^2+1)(q^8+q^6+2q^4+q^2+1)}{q^4+q^2+1}.
+$$
+At $q_0$ these give $\lambda_{\min}(G(q_0)) \approx -0.752702$ and $\kappa_{\mathrm{quot}} \approx 5.620204$. On the Hecke $*$-pairing $S_{ij} = \mathrm{tr}_M(b_i b_j^*)$, with $T_w^* = T_{w^{-1}}$, the five nonzero eigenvalues are positive, of signature $(5,0,1)$.
+
+For the cone condition, at $q_0 \approx 1.1100$ the minima are $\min_i (G\vec{t}_{(1,1,1)}(q_0))_i \approx +0.519882$ and $\min_{k,i} (G\vec{t}_k(q_0))_i \approx +0.162915$, with $S\vec{t}(q_0)$ likewise positive ([Table 2](#tbl:toffoli-lp-stability-table2-data)). Substituting $u = q^2$ in row $5$ of the all-proton channel gives the strictly increasing quintic $u^5 + u^3 - u^2 + u - 1$ on $[0, \infty)$, negative at $q = 1/2$ and positive at $q = 9/10$, so it has a unique positive root, at $q_c \approx 0.8944802929 < 1$. The $(z, \hbar_\times)$ form of that row has minimal total degree $6$ and is unique modulo the curve relation, which is irreducible.

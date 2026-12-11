@@ -120,6 +120,7 @@ export default chapter({
         "toffoli-q-and",
         "toffoli-lp-stability",
         "toffoli-lp-stability-proof",
+        "toffoli-lp-stability-spectrum",
         "toffoli-lp-stability-comparison",
         "toffoli-lp-stability-table2-data",
         "toffoli-lp-stability-table1-data",
