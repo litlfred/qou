@@ -25,11 +25,6 @@
     "classical-choice"
    ]
   },
-  "BraidKnotOctonion/FiveTwoVolumeConstant.lean": {
-   "realRoot": [
-    "classical-choice"
-   ]
-  },
   "BraidKnotOctonion/LinkingWellDefinedReal.lean": {
    "Near": [
     "classical-choice"
@@ -85,18 +80,7 @@
    ]
   },
   "MassTheory/McSpiritRolenModularResurgence.lean": {
-   "HalfIntegralCuspForm.eichler": [
-    "limit-existence"
-   ],
    "MaassWaveformHalf.periodic": [
-    "limit-existence"
-   ],
-   "type6": [
-    "limit-existence"
-   ]
-  },
-  "MassTheory/MobiusRegulator.lean": {
-   "regEnergy": [
     "limit-existence"
    ]
   },

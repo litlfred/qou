@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-nuclear-chamber-graver-enumeration",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:nuclear-chamber-graver-enumeration",
+  "kind": "conjecture",
+  "title": "Graver and Gröbner-fan enumeration of the cluster chamber, its reduced Gröbner basis, and shell confluence",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-nuclear-chamber-groebner-basis"
+  ],
+  "cites": [
+    "references/graver1975",
+    "references/conti-traverso1991",
+    "references/sturmfels-thomas1997"
+  ],
+  "tags": [
+    "toric-ideal",
+    "groebner-fan",
+    "graver-basis",
+    "nuclear-binding"
+  ],
+  "text": "nuclear-chamber-graver-enumeration.md",
+  "provenance": "authored"
+}

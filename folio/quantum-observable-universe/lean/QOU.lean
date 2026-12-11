@@ -1169,6 +1169,7 @@ import QOU.Core.QGammaAtlas
 import QOU.Core.QGammaStep
 import QOU.Core.QGammaTower
 import QOU.Core.QHankelEulerCut
+import QOU.Core.QHankelPhiCut
 import QOU.Core.QHankelPochhammer
 import QOU.Core.QHankelSeriesCut
 import QOU.Core.QIntegerConventionBridge
@@ -3086,6 +3087,7 @@ import QOU.Transcendental.MassTheory.MobiusRegulator.BfhwSubMsTendsto
 import QOU.Transcendental.MassTheory.MobiusRegulator.IntegralInvSqOfPos
 import QOU.Transcendental.MassTheory.MobiusRegulator.RegulatorDifference
 import QOU.Transcendental.MassTheory.MuonCarrierHeckeObstruction
+import QOU.Transcendental.MassTheory.MuonEnergyReadout
 import QOU.Transcendental.MassTheory.NZBarEvenVolumeFace
 import QOU.Transcendental.MassTheory.NZBarEvenVolumeFace.NzReVolumePhaseOdd
 import QOU.Transcendental.MassTheory.NZBarEvenVolumeFace.NzReVolumeRealRay
@@ -3491,6 +3493,10 @@ import TwistedFrobeniusHopf.PairingGaugeFluctuation
 import TwistedFrobeniusHopf.TwistedAmbidextrousAdjunction
 import TwistedFrobeniusHopf.frobenius_dagger_positive_definite
 import TwistedFrobeniusHopf.frobenius_relation
+import QOU.MassTheory.MuonQuantumVolume
+import QOU.MassTheory.BraidedChargeInsertion
+import QOU.MassTheory.AssociatorChargeReflection
+import QOU.MassTheory.BridgeAClusterFactorization
 import QOU.StandardModel.Particles.DictionaryChecks
 import QOU.Nuclear.OneDensityOneLength
 import QOU.Nuclear.BulkEdgeShare
