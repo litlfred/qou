@@ -79,7 +79,7 @@ In every case the product of the cell factors reproduces f(L) exactly. For lepto
 
 ## 5. Owner "go" (16:10Z): the exact cup–cap trace, cell by cell
 
-For A ≤ 4 every FCC cluster is a clique (K2, K3, K4: one shape each), so the corpus can already route all of them under port rule P1. The routes are the P1 routes of PR 13472 (`computations/probes/cupcap_cycle_term/`, branch `claude/cupcap-cycle-term-2026-12-11`): one bond for ²H, the Amendment 1 route for ³H and ³He, the Tait route for ⁴He. Each uses the relabelling average with primary weight q^{2ℓ}/[A]_{q²}!. Over and under are the χ mirror bit, and both are reported. Inverting those numbers in the uniform convention (one pair cell for every pair) gives:
+For A ≤ 4 every FCC cluster is a clique (K2, K3, K4: one shape each), so the corpus can already route all of them under port rule P1. The routes are the P1 routes of PR 13472 (`computations/probes/cupcap_cycle_term/`, branch `claude/cupcap-cycle-term-2026-12-11`): one bond for ²H, the Amendment 1 route for ³H and ³He, the Tait route for ⁴He. Each uses the relabelling average with primary weight q^{2ℓ}/[A]_{q²}!. Over and under are the χ mirror bit, and both are reported. Inverting those numbers in the uniform convention (one pair cell for every pair) gives (scripted in `trace_cells_a4.py`, which reads the merged PR 13472 outputs):
 
 | Cell (MeV) | cup–cap trace, over | cup–cap trace, under | production model | AME2020 |
 |---|---|---|---|---|
@@ -132,7 +132,19 @@ Premise (stated, not derived): the ground state takes a P1 routing with the most
 - Octahedron: ν3 = 9 of its 12 edges; its cell term is +3 bonds (+8.86 MeV). Each of its six square pyramids has cell −1, so the port-saturation cells on its six sites net −3 bonds against the bare edge count.
 - The trace has **no face or tetrahedron cells**. Its only cells beyond edges are port-saturation cells (−1 on five-site shapes with a degree-4 site; +1/+3 on six-site shapes). Production's face and tetrahedron weights, and the ~9.7 MeV tetrahedron cell the data ask for (§5), stay outside the trace.
 
-## 9. What this does not do
+## 9. QA review (owner "make sure all compute is updated and complete … set up QA")
+
+`computations/cell_expansion/cell_expansion_qa.py` is the standing check, registered as compute-qa gates `cell-expansion` (warn, with self-test; step in `witness-staleness.yml`) and `cell-expansion-rerun` (advisory). It checks:
+
+- the Möbius identities on random integer and rational observables (exhaustive, unique, residual = missing cells, rank truncation, connected-only cells), with a non-separable known positive;
+- the catalogue invariants read back from the committed outputs (shape counts, production exhaustive on ²H–¹²C, Coulomb two-body, ¹²C/¹⁶O hidden rank-5/6 cells, bulk-cap truncation, sublink exhaustiveness and Borromean pair cells, trace cells at A ≤ 4 and on all shapes ≤ 6, octahedron arms);
+- `CellExpansion.lean`: no sorry/admit/axiom, Mathlib-only imports, all 12 cited theorems defined;
+- the five paper blocks with their labels and JSON-LD;
+- that every script is registered with its outputs, and (`--rerun`) that every producer reproduces its committed outputs byte for byte.
+
+State on this branch (merged with main 0e1c6965d): 44/44 pass, including the rerun (≈2 min); the Lean file recompiles clean. The rerun found one stale output: `nuclear_cell_terms.out.*` had been committed from a run without ¹⁶O (the ¹⁶O numbers in §4 came from a separate run); it is now regenerated at default arguments. ¹⁶O's own exhaustive check is skipped by the producer (too many subsets) and is not claimed.
+
+## 10. What this does not do
 
 - Nothing is wired and no route is selected by residual.
 - The exact trace cell terms are computed only for A ≤ 4 (§5). Shapes of 5 and 6 sites use the leading-order max-bond premise (§8), not an exact route rule.
