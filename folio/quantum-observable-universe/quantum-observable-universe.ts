@@ -134,9 +134,15 @@ export default paper({
     chapterRef({ dir: "brings-surface" }),                     // Bring's surface: χ = −6, S_5/A_5 action, cohomological defect
 
     // ── Volume III: The Gauge Category and its Standard-Model
-    //    Representations. No chapters in the paper yet, so no banner: a Part
-    //    needs a chapter to carry it, and until one lands the Parts below
-    //    print one number lower than their volume. ──
+    //    Representations ──────────────────────────────────────────────
+    chapterRef({
+      dir: "sm-crossings-gauge",
+      partTitle: "The Gauge Category and its Standard-Model Representations",
+    }),                                                       // Crossing data and Hecke realisation of the gauge groupoid
+    chapterRef({ dir: "sm-strands-chirality" }),               // Exchange channels, generations from strand counts
+    chapterRef({ dir: "sm-hypercharge-orientation" }),         // Hypercharge sign as the orientation of Bring's surface
+    chapterRef({ dir: "sm-flavour-generations" }),             // Flavour multiplets and generations
+    chapterRef({ dir: "sm-couplings-mixing" }),                // Couplings and mixing as algebraic structure
 
     // ── Volume IV: Particles, Matter and Dynamics ────────────────────
     chapterRef({
