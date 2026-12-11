@@ -74,13 +74,6 @@ export default remark({
   uses: [
     "prop:operator-selection-lp",
   ],
-  computation: {
-    engine: "scipy",
-    script: "computations/probes/he4_sdp_compositional_probe.py",
-    witness: "computations/he4-sdp-compositional-probe.witness.json",
-    status: "verified",
-    requires: ["numpy", "scipy"],
-  },
   lean: { ref: "qou:QOU.BraidKnot.He4ChannelActiveSet.HasHe4ChannelActiveSet" },
   tags: [
     "he4",
@@ -94,6 +87,7 @@ export default remark({
     "verified-empirically",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-10", body: "Producer `computations/probes/he4_sdp_compositional_probe.py` and its witness `computations/he4-sdp-compositional-probe.witness.json` retired to the Recycle Bin (fsh-guts `retired-probes/2026-12-10-he4-sdp/`, commit 7e06f9e6d4c) on the owner card \"Retire to fsh-guts (Recommended)\": the producer could not run (its input `magic-shell-empirical-instantiation.witness.json` is on neither main nor fsh-guts) and its channel anchors were empirical Δ_cat values. The block keeps its remark status; a zero-fit re-derivation of the anchors is a separate task." },
     { kind: "note", date: "2026-12-07", body: "Reclassified from a proposition to a remark: its only support is a fit or a comparison with measured data, so it is not proved (owner card 2026-12-07, thread \"Write mass-theory narrative proofs\")." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): We load the empirical anchors from [`magic-shell-empirical-instantiation.witness.json`](computations/magic-shell-empirical-instantiation.witness.json).\n\n**(Conditional on [`he4-sdp-compositional-canonical evaluation.witness.json`](computations/he4-sdp-compositional-canonical evaluation.witness.json).)**\n\n We make this connection explicit in `rem:he4-magic-shell-fingerprint`." },
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
