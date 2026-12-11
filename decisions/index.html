@@ -67,6 +67,7 @@ li.ms{padding:8px 0;font-size:20px;font-weight:800}
 <header>
 <h1>Decision log</h1>
 <p class="sub">Every decision in one list, by a person, an agent or a gate. Open items are still to be decided; closed items were decided, enacted, withdrawn or superseded. Wording is a cleaned paraphrase; each entry links to its source.</p>
+<p class="sub" id="logs"></p>
 <div class="line"></div>
 </header>
 <main>
@@ -181,7 +182,12 @@ for(const s of["q","kind","topic","auth","stat","mile"])$(s).addEventListener("i
 $("more").addEventListener("click",()=>{shown+=100;render()});
 $("showq").addEventListener("change",e=>document.body.classList.toggle("showq",e.target.checked));
 if(window.DECISIONS)init(window.DECISIONS);
-else fetch("index.json").then(r=>r.json()).then(init).catch(()=>{$("count").textContent="Could not load index.json."});
+else{
+  // Which log: ?src=<url> (another folio's decision-log.json, e.g. SMART-RA's change-sets), else this one.
+  const SRC=new URLSearchParams(location.search).get("src")||"index.json";
+  fetch("sources.json").then(r=>r.ok?r.json():[]).then(L=>{if(L.length)$("logs").innerHTML="Logs: "+L.map(s=>s.src===SRC?`<strong>${esc(s.name)}</strong>`:`<a href="?src=${encodeURIComponent(s.src)}">${esc(s.name)}</a>`).join(" · ")}).catch(()=>{});
+  fetch(SRC).then(r=>r.json()).then(init).catch(()=>{$("count").textContent=`Could not load ${SRC}.`});
+}
 }
 </script>
 </body>
