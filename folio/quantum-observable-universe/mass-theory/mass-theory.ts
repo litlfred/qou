@@ -986,6 +986,8 @@ export default chapter({
         "mass-coefficient-shadow-price",
         "unstable-atom-decay-channel",
         "unstable-atom-decay-channel-proof",
+        "markov-quotient-frobenius-self-duality",
+        "markov-quotient-frobenius-self-duality-proof",
         "frobenius-self-duality-forces-lp-dual-extraction",
         "frobenius-self-duality-forces-lp-dual-extraction-proof",
       ],
