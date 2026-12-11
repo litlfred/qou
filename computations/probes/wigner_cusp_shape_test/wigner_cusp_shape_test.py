@@ -139,7 +139,7 @@ def main() -> int:
         "r": mp.nstr(row["r"], OUT),
         "pred": {s: f"{row['pred'][s].numerator}/{row['pred'][s].denominator}" for s in SHAPES},
     } for row in rows])
-    wb.add_assertion("pairs_available", computed=str(len(rows)), expected="1", tolerance=None,
+    wb.add_assertion("pairs_available", computed=("1" if rows else "0"), expected="1", tolerance="0",
                      source="at least one N = Z / N = Z+2 pair with all eight nuclei measured")
     wb.add_parameter("selected", "none")
     wb.add_parameter("work_dps", mp.dps)
