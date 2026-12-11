@@ -1,5 +1,5 @@
 {
- "$comment": "Ratchet baseline for scripts/half-power-audit.py --check (owner ruling 2026-12-11, milestone qou-ifwe, epic qou-dk7p). Per-file counts of square roots of q. Drains only: lower with --shrink, never raise by hand.",
+ "$comment": "Ratchet baseline for scripts/half-power-audit.py --check (owner ruling 2026-12-11, milestone qou-ifwe, epic qou-dk7p). Per-file counts of square roots of q. Drains only: lower with --shrink, never raise by hand; the one sanctioned raise is --admit-moved (uses that came in from main, recorded under \"admitted\").",
  "schema": "half-power-audit/v1",
  "files": {
   "folio/quantum-observable-universe/appendix-knot-periodic-table/knot-periodic-table.md": {
@@ -70,6 +70,7 @@
    "md-sqrt": 2
   },
   "folio/quantum-observable-universe/brings-surface/descartes-elliptic-curve-proof.md": {
+   "md-power": 2,
    "md-sqrt": 1
   },
   "folio/quantum-observable-universe/brings-surface/descartes-elliptic-curve.md": {
@@ -170,7 +171,7 @@
    "lean-sq-eq": 1
   },
   "folio/quantum-observable-universe/lean/QOU/BringsSurface/ComplexifiedCartanModularDoubleHitchinBridge.lean": {
-   "lean-name": 194
+   "lean-name": 206
   },
   "folio/quantum-observable-universe/lean/QOU/Core/C1ConnectionAlgebraicIdentities.lean": {
    "lean-sq-eq": 2
@@ -262,6 +263,9 @@
   },
   "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/GroundStateOrderingRefutationReal/ZCSqEq.lean": {
    "lean-sqrt": 1
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/HadronicMassData/SkeinPndIdentityFalse.lean": {
+   "lean-rpow": 10
   },
   "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/NuclearNormalForms.lean": {
    "lean-rpow": 5
@@ -406,6 +410,9 @@
   "folio/quantum-observable-universe/mass-theory/habiro-residue-sum-equivalence.md": {
    "md-power": 3
   },
+  "folio/quantum-observable-universe/mass-theory/hoefsmit-V21-cos-ansatz.md": {
+   "md-sqrt": 2
+  },
   "folio/quantum-observable-universe/mass-theory/hoefsmit-scattering-pipeline.md": {
    "md-power": 1
   },
@@ -464,6 +471,9 @@
   },
   "folio/quantum-observable-universe/mass-theory/quantum-dilogarithm-stratified-partial-argument.md": {
    "md-power": 2
+  },
+  "folio/quantum-observable-universe/mass-theory/rem-em-spectral-singlet-unit-object.md": {
+   "md-power": 1
   },
   "folio/quantum-observable-universe/mass-theory/rem-qstar-decay-sector-q0.md": {
    "md-sqrt": 8
@@ -655,6 +665,43 @@
   },
   "folio/quantum-observable-universe/stochastic-mechanics/bar-involution-table3-data.md": {
    "md-power": 2
+  }
+ },
+ "admitted": {
+  "folio/quantum-observable-universe/brings-surface/descartes-elliptic-curve-proof.md": {
+   "bean": "qou-ewqp",
+   "base": "c5a9d584b93",
+   "units": {
+    "md-power": 2
+   }
+  },
+  "folio/quantum-observable-universe/lean/QOU/BringsSurface/ComplexifiedCartanModularDoubleHitchinBridge.lean": {
+   "bean": "qou-ewqp",
+   "base": "c5a9d584b93",
+   "units": {
+    "lean-name": 12
+   }
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/HadronicMassData/SkeinPndIdentityFalse.lean": {
+   "bean": "qou-ewqp",
+   "base": "c5a9d584b93",
+   "units": {
+    "lean-rpow": 10
+   }
+  },
+  "folio/quantum-observable-universe/mass-theory/hoefsmit-V21-cos-ansatz.md": {
+   "bean": "qou-ewqp",
+   "base": "c5a9d584b93",
+   "units": {
+    "md-sqrt": 2
+   }
+  },
+  "folio/quantum-observable-universe/mass-theory/rem-em-spectral-singlet-unit-object.md": {
+   "bean": "qou-ewqp",
+   "base": "c5a9d584b93",
+   "units": {
+    "md-power": 1
+   }
   }
  }
 }

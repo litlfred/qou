@@ -1,7 +1,7 @@
 import Mathlib.LinearAlgebra.Matrix.Kronecker
 import Mathlib.Data.Matrix.Mul
 import Mathlib.Data.Fin.VecNotation
-import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Ring.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FinCases
@@ -20,9 +20,9 @@ corollary itself has to check is formalised here, over any commutative ring wher
   eigenvalues are `q` and `−q⁻¹`.
 * `braiding_inv`: `Ř` is invertible, with inverse `Ř − (q − q⁻¹)`.
 * `braid_relation`: `Ř₁ Ř₂ Ř₁ = Ř₂ Ř₁ Ř₂` on `V ⊗ V ⊗ V`, so `B₃` acts through `H₃(q)`.
-* `not_root_of_unity`: a positive `q ≠ 1` in an ordered field (the archimedean realisation
-  takes `q` real) is not a root of unity.
-* `qInt_pos`: for such `q` every quantum integer `[n]_q = Σ_{k<n} q^k q^{-(n-1-k)}`, `n ≥ 1`, is
+* `not_root_of_unity`: a positive `q ≠ 1` in an ordered commutative ring (the archimedean
+  realisation takes `q` real) is not a root of unity.
+* `qInt_pos`: for such `q`, with inverse `qi` (`q·qi = 1`), every quantum integer `[n]_q = Σ_{k<n} q^k q^{-(n-1-k)}`, `n ≥ 1`, is
   positive, so no `[n]_q!` vanishes, which is the semisimplicity criterion for `H_n(q)`
   (Wenzl; cited).
 
@@ -78,8 +78,9 @@ theorem braid_relation (q qi : R) (h : q * qi = 1) :
     simp [R1, R2, Rmat, Matrix.mul_apply, Fintype.sum_prod_type, Fin.sum_univ_two] <;>
     first | ring1 | linear_combination (qi - q) * h | linear_combination (q - qi) * h
 
-/-- **A positive `q ≠ 1` is not a root of unity**, in any ordered field. -/
-theorem not_root_of_unity {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {q : K} (hq : 0 < q) (h1 : q ≠ 1) {n : ℕ} (hn : n ≠ 0) : q ^ n ≠ 1 := by
+/-- **A positive `q ≠ 1` is not a root of unity**, in any ordered commutative ring. -/
+theorem not_root_of_unity {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {q : K} (hq : 0 < q) (h1 : q ≠ 1) {n : ℕ} (hn : n ≠ 0) : q ^ n ≠ 1 := by
   intro h
   exact h1 ((pow_eq_one_iff_of_nonneg hq.le hn).1 h)
 
@@ -103,8 +104,16 @@ theorem qInt_mul (q qi : R) (n : ℕ) :
     rw [e, mul_add, ← mul_assoc, mul_comm (q - qi) qi, mul_assoc, ih]
     ring
 
-/-- **No quantum integer vanishes at a positive `q`**: `[n]_q > 0` for `n ≥ 1`. -/
-theorem qInt_pos {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {q : K} (hq : 0 < q) {n : ℕ} (hn : n ≠ 0) : 0 < qInt q q⁻¹ n := by
+/-- In an ordered commutative ring, the inverse `qi` of a positive `q` is positive. -/
+theorem inv_pos_of_mul_eq_one {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {q qi : K} (hq : 0 < q) (h : q * qi = 1) : 0 < qi :=
+  pos_of_mul_pos_right (h ▸ one_pos) hq.le
+
+/-- **No quantum integer vanishes at a positive `q`**: `[n]_q > 0` for `n ≥ 1`, in any ordered
+commutative ring, with `qi` the inverse of `q`. -/
+theorem qInt_pos {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] {q qi : K}
+    (hq : 0 < q) (h : q * qi = 1) {n : ℕ} (hn : n ≠ 0) : 0 < qInt q qi n := by
+  have hqi : 0 < qi := inv_pos_of_mul_eq_one hq h
   unfold qInt
   apply Finset.sum_pos
   · intro k _; positivity
@@ -112,17 +121,17 @@ theorem qInt_pos {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {
 
 /-- **`cor:descartes-knot-eigenbasis`, the Descartes-specific inputs.** The braiding satisfies
 the Hecke relation with eigenvalues `q`, `−q⁻¹`, is invertible, and satisfies the braid relation,
-so `B_n` acts on `V^{⊗n}` through `H_n(q)`; at a positive `q ≠ 1` in an ordered field (for
-example a real `q`), `q` is not a root of
-unity and every quantum integer is positive. -/
-theorem descartes_knot_eigenbasis_inputs {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {q : K} (hq : 0 < q) (h1 : q ≠ 1) :
-    (Rmat q q⁻¹ - q • 1) * (Rmat q q⁻¹ + q⁻¹ • 1) = 0 ∧
-    Rmat q q⁻¹ * (Rmat q q⁻¹ - (q - q⁻¹) • 1) = 1 ∧
-    R1 q q⁻¹ * R2 q q⁻¹ * R1 q q⁻¹ = R2 q q⁻¹ * R1 q q⁻¹ * R2 q q⁻¹ ∧
+so `B_n` acts on `V^{⊗n}` through `H_n(q)`; at a positive unit `q ≠ 1` of an ordered commutative
+ring (for example a real `q`, or any positive `q ≠ 1` in an ordered field, with `qi = q⁻¹`), `q`
+is not a root of unity and every quantum integer is positive. -/
+theorem descartes_knot_eigenbasis_inputs {K : Type*} [CommRing K] [LinearOrder K]
+    [IsStrictOrderedRing K] {q qi : K} (h : q * qi = 1) (hq : 0 < q) (h1 : q ≠ 1) :
+    (Rmat q qi - q • 1) * (Rmat q qi + qi • 1) = 0 ∧
+    Rmat q qi * (Rmat q qi - (q - qi) • 1) = 1 ∧
+    R1 q qi * R2 q qi * R1 q qi = R2 q qi * R1 q qi * R2 q qi ∧
     (∀ n : ℕ, n ≠ 0 → q ^ n ≠ 1) ∧
-    (∀ n : ℕ, n ≠ 0 → 0 < qInt q q⁻¹ n) := by
-  have h : q * q⁻¹ = 1 := mul_inv_cancel₀ hq.ne'
-  exact ⟨braiding_hecke q q⁻¹ h, braiding_inv q q⁻¹ h, braid_relation q q⁻¹ h,
-    fun n hn => not_root_of_unity hq h1 hn, fun n hn => qInt_pos hq hn⟩
+    (∀ n : ℕ, n ≠ 0 → 0 < qInt q qi n) :=
+  ⟨braiding_hecke q qi h, braiding_inv q qi h, braid_relation q qi h,
+    fun _ hn => not_root_of_unity hq h1 hn, fun _ hn => qInt_pos hq h hn⟩
 
 end QOU.BringsSurface.DescartesKnotEigenbasis

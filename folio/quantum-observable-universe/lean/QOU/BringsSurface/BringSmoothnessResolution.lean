@@ -13,7 +13,7 @@ module states and proves both items on the actual equations.
 * Item 1 (`bring_transverse_in_P4`): as in the block-local file (Vandermonde factorisation of the
   Jacobian minors and the two-value lemma), reproduced in this namespace so that the block has
   one library reference.
-* Item 2 (`intrinsic_resolution`): over a field of characteristic zero, let `r₁, r₂, r₃` be the
+* Item 2 (`intrinsic_resolution`): over an integral domain of characteristic zero, let `r₁, r₂, r₃` be the
   three colour values over `z` (the roots of the colour cubic `F(·, z)`), let `z_c` be a branch
   point (`D(z_c, 1) = 0`) and `δ = r₁ − r₂`. Then
   `δ² · W = −(z − z_c) · Q(z, z_c)` exactly, with `W = ((r₁ − r₃)(r₂ − r₃))²`, where
@@ -213,7 +213,8 @@ theorem divDiff_diag {R : Type*} [CommRing R] (c : R) :
   simp only [divDiff]; ring
 
 /-- A branch point is a simple zero of the discriminant: `D'(c) ≠ 0` when `D(c, 1) = 0`. -/
-theorem branch_point_simple {K : Type*} [Field K] [CharZero K] (c : K) (hD : sextic c 1 = 0) :
+theorem branch_point_simple {R : Type*} [CommRing R] [CharZero R] (c : R)
+    (hD : sextic c 1 = 0) :
     divDiff c c ≠ 0 := by
   intro h0
   rw [divDiff_diag] at h0
@@ -224,29 +225,34 @@ theorem branch_point_simple {K : Type*} [Field K] [CharZero K] (c : K) (hD : sex
   rw [hD, h0, mul_zero, mul_zero, add_zero] at bez
   norm_num at bez
 
-/-- **The colour cubic has no triple root** (characteristic zero): only two sheets ever meet. -/
-theorem no_triple_root {K : Type*} [Field K] [CharZero K] (z r : K)
+/-- **The colour cubic has no triple root** (characteristic zero): only two sheets ever meet.
+Over any commutative ring of characteristic zero: the three Vieta conditions for a triple root
+`r` generate an ideal containing the integer `90` (explicit certificate below, with integer
+coefficients, so nothing is divided). -/
+theorem no_triple_root {R : Type*} [CommRing R] [CharZero R] (z r : R)
     (v1 : 3 * r = -(z + 1)) (v2 : 3 * r ^ 2 = z ^ 2 + z + 1)
     (v3 : r ^ 3 = -(z ^ 3 + z ^ 2 + z + 1)) : False := by
-  have hr : r = -(z + 1) / 3 := by field_simp; linear_combination v1
-  rw [hr] at v2 v3
-  have : (1 : K) = 0 := by
-    linear_combination (13 / 15 * z ^ 2 + 38 / 15 * z + 2 / 3) * v2 +
-      (3 / 5 * z + 3 / 2) * v3
-  exact one_ne_zero this
+  have h90 : (90 : R) = 0 := by
+    linear_combination
+      (-18 * r ^ 2 * z - 45 * r ^ 2 - 72 * r * z ^ 2 - 207 * r * z - 45 * r + 24 * z ^ 3
+        + 93 * z ^ 2 + 84 * z + 15) * v1 +
+      (78 * z ^ 2 + 228 * z + 60) * v2 + (54 * z + 135) * v3
+  norm_num at h90
 
-/-- **Item 2: intrinsic resolution.** Over a field of characteristic zero, let `r₁, r₂, r₃` be
+/-- **Item 2: intrinsic resolution.** Over an integral domain of characteristic zero (for example
+`ℂ`), let `r₁, r₂, r₃` be
 the colour values over `z` (Vieta for `F(·, z)`), and `z_c` a branch point. Then
 `(r₁ − r₂)² · W = −(z − z_c) · Q(z, z_c)` with `W = ((r₁ − r₃)(r₂ − r₃))²`, `Q(z_c, z_c) ≠ 0`, and,
 if `r₁ = r₂` at `z = z_c`, `W ≠ 0`. -/
-theorem intrinsic_resolution {K : Type*} [Field K] [CharZero K] (z zc r1 r2 r3 : K)
+theorem intrinsic_resolution {R : Type*} [CommRing R] [IsDomain R] [CharZero R]
+    (z zc r1 r2 r3 : R)
     (v1 : r1 + r2 + r3 = -(z + 1)) (v2 : r1 * r2 + r1 * r3 + r2 * r3 = z ^ 2 + z + 1)
     (v3 : r1 * r2 * r3 = -(z ^ 3 + z ^ 2 + z + 1)) (hc : sextic zc 1 = 0) :
     (r1 - r2) ^ 2 * ((r1 - r3) * (r2 - r3)) ^ 2 = -((z - zc) * divDiff z zc) ∧
       divDiff zc zc ≠ 0 ∧
       (z = zc → r1 = r2 → ((r1 - r3) * (r2 - r3)) ^ 2 ≠ 0) := by
   have key : ((r1 - r2) * (r1 - r3) * (r2 - r3)) ^ 2 = -sextic z 1 := by
-    have := disc_eq_neg_sextic z (1 : K)
+    have := disc_eq_neg_sextic z (1 : R)
     rw [← disc_eq_prod_sq r1 r2 r3]
     convert this using 2
     · rw [v1]; ring

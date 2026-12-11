@@ -72,7 +72,10 @@ compares against an origin/main that is ahead of HEAD.
   classical Jones / Kauffman values, framing factors, modular-double
   b-parameters. Such a new use is a designed admit (`Strangler-admit:
   half-power <n> — <reason>`). After a drop, lower the baseline
-  (`docs/audits/half-power-baseline.json`) with `--shrink`. Survey:
+  (`docs/audits/half-power-baseline.json`) with `--shrink`. Uses that came in
+  from main after the baseline was seeded are admitted with `--admit-moved --base
+  origin/main --bean qou-ewqp` (raises a file only to its count at the merge base,
+  never for growth on the branch; recorded under `admitted`). Survey:
   `docs/audits/2026-12-11-half-power-survey.md`; drain bean `qou-ewqp`.
 - **mathlibext-namespace:** use the namespace Mathlib would use, or move the
   file out of `MathlibExt/` if it is QOU-specific.

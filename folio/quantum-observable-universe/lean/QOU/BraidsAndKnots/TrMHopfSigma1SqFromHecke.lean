@@ -1,6 +1,6 @@
 import HeckeTemperleyLieb.MarkovTraceUnique
 import HeckeTemperleyLieb.HeckeRankTwoMarkov
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # `tr_M(σ₁²)` computed from the Hecke relation and the Markov property
@@ -17,8 +17,9 @@ far-commutation relations), for **every** Markov trace family on that tower.
   The proof uses the quadratic relation (`σ_quadratic`), linearity, `tr 1 = 1`, the Markov
   axiom at the bottom level (`param_eq`: `tr(σ₁) = z`), and the consistency axiom `tr_incl`
   to move up the tower. Nothing about the value is assumed.
-* `trM_sigma0_sq_conventionD` — over a field, with `qi = q⁻¹` and the convention-D parameter
-  `z = q³/(q²+1)`, the value is `(q⁴ + 1)/(q² + 1)` on every level.
+* `trM_sigma0_sq_conventionD` — with `q·qi = 1`, `w` the inverse of `q² + 1` and the
+  convention-D parameter `z = q³·w = q³/(q²+1)`, the value is `(q⁴ + 1)·w = (q⁴ + 1)/(q² + 1)`
+  on every level.
 * `trM_sigma0_sq_level_independent` — the value does not depend on the level.
 * `hecke2_trace_sigma_sq_conventionD` — non-vacuity at the first level: the concrete Ocneanu
   trace on the rank-two Hecke algebra `R[σ]/(σ² = hσ + 1)` takes this value.
@@ -31,8 +32,8 @@ proves uniqueness but builds no instance at `z ≠ 0`. The theorems below are th
 for every Markov trace family, which is the honest form: they hold for the Ocneanu trace as
 soon as it is constructed. Bean: see the block's author note.
 
-Base ring: generic `CommRing` for the main computation (§7c); a field only for the
-convention-D division.
+Base ring: a generic `CommRing` throughout (§7c). The convention-D division by `q² + 1` is a
+product by a unit inverse `w` with `(q² + 1)·w = 1`; no field is needed.
 
 -- Ref: [jones1987] https://doi.org/10.2307/1971403
 -/
@@ -78,31 +79,30 @@ theorem trM_sigma0_sq_level_independent (T : MarkovTraceFamily K q qi z) (m n : 
       T.tr (n + 1) (sig1 K q qi n * sig1 K q qi n) := by
   rw [trM_sigma0_sq T m, trM_sigma0_sq T n]
 
-/-- **Convention D.** Over a field, with `qi = q⁻¹` and `z = q³/(q² + 1)`, every Markov trace
-family gives `tr(σ₁²) = (q⁴ + 1)/(q² + 1)` on every level `H_{m+2}(q)`. -/
-theorem trM_sigma0_sq_conventionD {F : Type*} [Field F] {q : F} (hq : q ≠ 0)
-    (hq2 : q ^ 2 + 1 ≠ 0)
-    (T : MarkovTraceFamily F q q⁻¹ (q ^ 3 / (q ^ 2 + 1))) (m : ℕ) :
-    T.tr (m + 1) (sig1 F q q⁻¹ m * sig1 F q q⁻¹ m) = (q ^ 4 + 1) / (q ^ 2 + 1) := by
-  rw [trM_sigma0_sq_of_unit T (mul_inv_cancel₀ hq) m]
-  field_simp
-  ring
+/-- **Convention D.** Over any commutative ring, with `qi` the inverse of `q` (`q·qi = 1`) and
+`w` the inverse of `q² + 1` (`(q² + 1)·w = 1`), take the convention-D parameter
+`z = q³·w = q³/(q² + 1)`. Every Markov trace family then gives
+`tr(σ₁²) = (q⁴ + 1)·w = (q⁴ + 1)/(q² + 1)` on every level `H_{m+2}(q)`. -/
+theorem trM_sigma0_sq_conventionD {q qi w : K} (hq : q * qi = 1) (hw : (q ^ 2 + 1) * w = 1)
+    (T : MarkovTraceFamily K q qi (q ^ 3 * w)) (m : ℕ) :
+    T.tr (m + 1) (sig1 K q qi m * sig1 K q qi m) = (q ^ 4 + 1) * w := by
+  rw [trM_sigma0_sq_of_unit T hq m]
+  linear_combination (-(q ^ 2 * w)) * hq - hw
 
-/-- The other two closed forms of the block, `q·[2]_{q²}/[2]_q` and `1 + q²(q²−1)/(q²+1)`, as
-identities of rational functions. Here `[2]_t = t + t⁻¹`. -/
-theorem conventionD_alt_forms {F : Type*} [Field F] {q : F} (hq : q ≠ 0)
-    (hq2 : q ^ 2 + 1 ≠ 0) :
-    (q ^ 4 + 1) / (q ^ 2 + 1) = q * (q ^ 2 + (q ^ 2)⁻¹) / (q + q⁻¹) ∧
-      (q ^ 4 + 1) / (q ^ 2 + 1) = 1 + q ^ 2 * (q ^ 2 - 1) / (q ^ 2 + 1) := by
-  have h2 : q + q⁻¹ ≠ 0 := by
-    intro h
-    apply hq2
-    have : q * (q + q⁻¹) = q ^ 2 + 1 := by field_simp
-    rw [← this, h, mul_zero]
+/-- The other two closed forms of the block, `q·[2]_{q²}/[2]_q` and `1 + q²(q²−1)/(q²+1)`, with
+every quotient written as a product by a unit inverse. Here `[2]_t = t + t⁻¹`, `qi = q⁻¹`,
+`w = (q² + 1)⁻¹` and `v = [2]_q⁻¹ = (q + qi)⁻¹`. -/
+theorem conventionD_alt_forms {q qi w v : K} (hq : q * qi = 1) (hw : (q ^ 2 + 1) * w = 1)
+    (hv : (q + qi) * v = 1) :
+    (q ^ 4 + 1) * w = q * (q ^ 2 + qi ^ 2) * v ∧
+      (q ^ 4 + 1) * w = 1 + q ^ 2 * (q ^ 2 - 1) * w := by
+  -- `[2]_q·q = q² + 1`, so the inverse of `[2]_q` is `q·w`.
+  have hvw : v = q * w := by
+    linear_combination (-v) * hw + (q * w) * hv - (v * w) * hq
+  subst hvw
   constructor
-  · field_simp
-  · field_simp
-    ring
+  · linear_combination (-(w * (q * qi + 1))) * hq
+  · linear_combination hw
 
 /-! ## The `ε`-expansion at `q = 1 + ε`
 
@@ -124,16 +124,16 @@ theorem eps_expansion (ε : K) :
 /-! ## Non-vacuity at the first level -/
 
 open QOU.MathlibExt.HeckeRankTwoMarkov in
-/-- On the concrete rank-two Hecke algebra `R[σ]/(σ² = hσ + 1)` with `h = q - q⁻¹`, the
-Ocneanu trace with the convention-D parameter gives `tr(σ²) = (q⁴ + 1)/(q² + 1)`. -/
-theorem hecke2_trace_sigma_sq_conventionD {F : Type*} [Field F] {q : F} (hq : q ≠ 0)
-    (hq2 : q ^ 2 + 1 ≠ 0) :
-    Hecke2.ocneanuTrace (h := q - q⁻¹) (q ^ 3 / (q ^ 2 + 1)) (Hecke2.sigma * Hecke2.sigma) =
-      (q ^ 4 + 1) / (q ^ 2 + 1) := by
+/-- On the concrete rank-two Hecke algebra `R[σ]/(σ² = hσ + 1)` with `h = q - qi`, the
+Ocneanu trace with the convention-D parameter `z = q³·w` gives `tr(σ²) = (q⁴ + 1)·w`, over any
+commutative ring with `q·qi = 1` and `(q² + 1)·w = 1`. -/
+theorem hecke2_trace_sigma_sq_conventionD {q qi w : K} (hq : q * qi = 1)
+    (hw : (q ^ 2 + 1) * w = 1) :
+    Hecke2.ocneanuTrace (h := q - qi) (q ^ 3 * w) (Hecke2.sigma * Hecke2.sigma) =
+      (q ^ 4 + 1) * w := by
   rw [Hecke2.sigma_sq]
   simp only [Hecke2.ocneanuTrace_apply, Hecke2.add_const, Hecke2.add_gen, Hecke2.smul_const,
     Hecke2.smul_gen, Hecke2.sigma_const, Hecke2.sigma_gen, Hecke2.one_const, Hecke2.one_gen]
-  field_simp
-  ring
+  linear_combination (-(q ^ 2 * w)) * hq - hw
 
 end QOU.BraidsAndKnots.TrMHopfSigma1SqFromHecke

@@ -43,6 +43,15 @@ Modes
   --shrink    lower baseline counts to the current ones; never raises a count
   --check     exit 1 if a (file, class) count is above the baseline (NEW / GREW);
               drained counts are reported, not failed (lock them in with --shrink)
+  --admit-moved --base REV --bean ID
+              admit square roots of q that came in from REV (normally origin/main) after
+              the baseline was seeded, tracked by drain bean ID (modelled on
+              transcendental-per-theorem-audit.py --admit-moved). A (file, class) count
+              over the baseline is raised to its current value only when that value is
+              <= its count in the merge-base tree of HEAD and REV: main's own uses are
+              admitted, growth on this branch never is. Each admission is recorded under
+              "admitted" with the bean, the merge base and the units per class. Refused
+              entries are listed, stay NEW / GREW, and the mode exits 1.
   --selftest  run the matcher on built-in fixtures; exit 1 on any miscount
 
 Baseline: docs/audits/half-power-baseline.json. Never raise a count by hand;
@@ -240,19 +249,119 @@ def scan() -> dict:
     return hits
 
 
+def scan_tree(rev: str) -> dict:
+    """The same scan on the tree committed at git revision `rev` (read-only: `git ls-tree`
+    and `git cat-file --batch`; the working tree is not touched)."""
+    ls = subprocess.run(["git", "ls-tree", "-r", "-z", "--name-only", rev, "--", PAPER],
+                        cwd=ROOT, capture_output=True, text=True, check=True)
+    jobs = []
+    for rel in (p for p in ls.stdout.split("\0") if p):
+        if rel.startswith(LEAN_DIR) and rel.endswith(".lean") and "/.lake/" not in rel:
+            jobs.append((rel, count_lean))
+        elif is_content_md(rel):
+            jobs.append((rel, count_md))
+    req = "".join(f"{rev}:{rel}\n" for rel, _ in jobs).encode()
+    out = subprocess.run(["git", "cat-file", "--batch"], cwd=ROOT, input=req,
+                         capture_output=True, check=True).stdout
+    hits, pos = {}, 0
+    for rel, fn in jobs:
+        nl = out.index(b"\n", pos)
+        header = out[pos:nl].split()
+        pos = nl + 1
+        if len(header) < 3 or header[1] != b"blob":
+            continue
+        size = int(header[2])
+        c = fn(out[pos:pos + size].decode("utf-8", errors="replace"))
+        pos += size + 1
+        if c:
+            hits[rel] = c
+    return hits
+
+
 # ── baseline ─────────────────────────────────────────────────────────────────
+def load_data() -> dict:
+    return json.loads(BASELINE.read_text()) if BASELINE.exists() else {"files": {}}
+
+
 def load() -> dict:
-    return json.loads(BASELINE.read_text())["files"] if BASELINE.exists() else {}
+    return load_data()["files"]
 
 
-def save(files: dict) -> None:
-    BASELINE.write_text(json.dumps({
+def save(files: dict, admitted: dict | None = None) -> None:
+    files = {k: dict(sorted(v.items())) for k, v in sorted(files.items())}
+    data = {
         "$comment": "Ratchet baseline for scripts/half-power-audit.py --check (owner ruling "
                     "2026-12-11, milestone qou-ifwe, epic qou-dk7p). Per-file counts of square "
-                    "roots of q. Drains only: lower with --shrink, never raise by hand.",
+                    "roots of q. Drains only: lower with --shrink, never raise by hand; the one "
+                    "sanctioned raise is --admit-moved (uses that came in from main, recorded "
+                    "under \"admitted\").",
         "schema": SCHEMA,
-        "files": {k: dict(sorted(v.items())) for k, v in sorted(files.items())},
-    }, indent=1, ensure_ascii=False) + "\n")
+        "files": files,
+    }
+    # an admission lives only while its file still holds admitted units
+    adm = {}
+    for f, a in sorted((admitted or {}).items()):
+        units = {k: n for k, n in sorted(a.get("units", {}).items())
+                 if n > 0 and files.get(f, {}).get(k, 0) > 0}
+        if units:
+            adm[f] = {**a, "units": units}
+    if adm:
+        data["admitted"] = adm
+    BASELINE.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n")
+
+
+def plan_admission(hits: dict, base: dict, at_base: dict):
+    """For each (file, class) over the baseline: admit it at its current count when that is
+    <= its count at the merge base (the uses came from main); refuse it otherwise (this
+    branch grew it). Returns ({file: {class: count}}, [(file, class, base, cur, at_base)])."""
+    admit, refused = {}, []
+    for f in sorted(hits):
+        for k in CLASSES:
+            v, b = hits[f].get(k, 0), base.get(f, {}).get(k, 0)
+            if v <= b:
+                continue
+            m = at_base.get(f, {}).get(k, 0)
+            if v <= m:
+                admit.setdefault(f, {})[k] = v
+            else:
+                refused.append((f, k, b, v, m))
+    return admit, refused
+
+
+def admit_moved(hits: dict) -> int:
+    def arg(flag):
+        if flag not in sys.argv or sys.argv.index(flag) + 1 >= len(sys.argv):
+            print(f"refused: --admit-moved needs {flag}"); sys.exit(2)
+        return sys.argv[sys.argv.index(flag) + 1]
+    base_rev, bean = arg("--base"), arg("--bean")
+    if not re.fullmatch(r"qou-[0-9a-z]{4}", bean) or not list((ROOT / "beans/defs").glob(f"{bean}--*.md")):
+        print(f"refused: no drain bean beans/defs/{bean}--*.md"); return 2
+    mb = subprocess.run(["git", "merge-base", "HEAD", base_rev], cwd=ROOT, capture_output=True, text=True)
+    if mb.returncode:
+        print(f"refused: no merge base of HEAD and {base_rev} (UNKNOWN; deepen the fetch)"); return 3
+    mb = mb.stdout.strip()
+    at_base = scan_tree(mb)
+    data = load_data()
+    files, adm = data["files"], data.get("admitted", {})
+    admit, refused = plan_admission(hits, files, at_base)
+    units = 0
+    for f, cls in admit.items():
+        entry = adm.setdefault(f, {"bean": bean, "base": mb[:11], "units": {}})
+        entry["bean"], entry["base"] = bean, mb[:11]
+        for k, v in cls.items():
+            added = v - files.get(f, {}).get(k, 0)
+            units += added
+            entry["units"][k] = entry["units"].get(k, 0) + added
+            files.setdefault(f, {})[k] = v
+            print(f"admitted {f}  {k}: {v - added} -> {v}  (merge base has "
+                  f"{at_base.get(f, {}).get(k, 0)})")
+    save(files, adm)
+    for f, k, b, v, m in refused:
+        print(f"REFUSED {f}  {k}: {b} -> {v}  (merge base {mb[:11]} has {m}: grown on this "
+              f"branch; restate over ℤ[q^{{±1}}])")
+    print(f"admitted {len(admit)} files / {units} uses from merge base {mb[:11]} of HEAD and "
+          f"{base_rev}, tracked by {bean}; refused {len(refused)}")
+    return 1 if refused else 0
 
 
 def compare(hits: dict, base: dict):
@@ -310,7 +419,23 @@ def selftest() -> int:
     g, d = compare({"a": {"md-power": 2}, "b": {"lean-sqrt": 1}}, {"a": {"md-power": 3}})
     if g != [("b", "lean-sqrt", 0, 1)] or d != [("a", "md-power", 3, 2)]:
         bad += 1; print(f"FAIL compare: {g} {d}")
-    n = len(LEAN_CASES) + len(MD_CASES) + 1
+    adm_cases = [
+        # (current, baseline, at merge base) -> (admitted, refused (file, class))
+        ({"a": {"md-power": 3}}, {}, {"a": {"md-power": 3}}, {"a": {"md-power": 3}}, []),
+        ({"a": {"md-power": 2}}, {}, {"a": {"md-power": 3}}, {"a": {"md-power": 2}}, []),
+        ({"a": {"md-power": 4}}, {}, {"a": {"md-power": 3}}, {}, [("a", "md-power")]),
+        ({"a": {"lean-name": 9}}, {"a": {"lean-name": 7}}, {"a": {"lean-name": 7}}, {},
+         [("a", "lean-name")]),
+        ({"a": {"md-sqrt": 5}}, {"a": {"md-sqrt": 5}}, {"a": {"md-sqrt": 8}}, {}, []),
+        ({"a": {"md-sqrt": 1}}, {}, {}, {}, [("a", "md-sqrt")]),
+        ({"a": {"md-sqrt": 1, "md-power": 2}}, {}, {"a": {"md-power": 2}},
+         {"a": {"md-power": 2}}, [("a", "md-sqrt")]),
+    ]
+    for cur, base, mb, want_a, want_r in adm_cases:
+        a, r = plan_admission(cur, base, mb)
+        if a != want_a or [(x[0], x[1]) for x in r] != want_r:
+            bad += 1; print(f"FAIL admission {cur} {base} {mb}: got {a} {r}")
+    n = len(LEAN_CASES) + len(MD_CASES) + 1 + len(adm_cases)
     print(f"selftest: {n - bad}/{n} passed")
     return 1 if bad else 0
 
@@ -328,15 +453,23 @@ def main() -> int:
         save(hits)
         print(f"wrote {len(hits)} files to {BASELINE.relative_to(ROOT)}; totals {totals(hits)}")
         return 0
+    if "--admit-moved" in argv:
+        return admit_moved(hits)
     if "--shrink" in argv:
-        base = load()
+        data = load_data()
+        base, adm = data["files"], data.get("admitted", {})
         new = {}
         for f, b in base.items():
             m = {k: min(b.get(k, 0), hits.get(f, {}).get(k, 0)) for k in CLASSES}
             m = {k: v for k, v in m.items() if v}
             if m:
                 new[f] = m
-        save(new)
+        for f, a in adm.items():
+            # a drop drains the admitted units first; the admitted list only shrinks
+            for k in list(a.get("units", {})):
+                drop = base.get(f, {}).get(k, 0) - new.get(f, {}).get(k, 0)
+                a["units"][k] = max(0, a["units"][k] - drop)
+        save(new, adm)
         print(f"shrunk baseline: {len(base)} -> {len(new)} files; "
               f"{sum(totals(base).values())} -> {sum(totals(new).values())} uses")
         grew, _ = compare(hits, new)
