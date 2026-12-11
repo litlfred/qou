@@ -8,7 +8,13 @@ entries in Z[q^±½].  Beta decay is the difference:
   Δ_β^{mix→pp} = T_pp - T_mix    (partner is proton)
 
 This script computes all matrices symbolically (in q) and numerically
-(at q = 1.110), then works the tritium example.
+(at the proton pin q₀), then works the tritium example.
+
+Readout (owner ruling 2026-12-11, prop:skein-polynomial-transfer-matrix,
+Lean QOU.Interactions.CorrectedReadout.readout): the traced volume of a
+chain M is its SECOND ROW, V̂ = z·M₂₁ + M₂₂, the Markov trace of
+M₂₁·σ + M₂₂.  z = q³/(q²+1) is convention D (closed_form_tau_M.markov_z).
+Single crossing: V̂(pp) = z, V̂(nn) = z − h = 1/(q(q²+1)), V̂(mix) = z − h/2.
 
 Output: computations/beta-decay-matrix.witness.json
 """
@@ -22,19 +28,21 @@ from mpmath import mp
 
 sys.path.insert(0, str(Path(__file__).parent))
 from q_parameter import Q, Q_INV, HA, S_SKEIN as S
+from q_parameter import Q_MP  # noqa: E402 — mpf pin
+from closed_form_tau_M import markov_z  # noqa: E402 — canonical convention-D z
 
 # ── Parameters ───────────────────────────────────────────────────
 
 Q_HALF = Q**0.5
 Q_INV_HALF = 1.0 / Q_HALF
-Z = 1.0 / (Q_HALF + Q_INV_HALF)  # Markov parameter z = 1/(q^½ + q^{-½})
+Z = float(markov_z(Q_MP))  # Markov parameter z = q³/(q²+1), convention D
 
 print(f"q = {Q}")
 print(f"q⁻¹ = {Q_INV:.10f}")
 print(f"q½ = {Q_HALF:.10f}")
 print(f"q - q⁻¹ = {HA:.10f}  (Hecke coefficient)")
 print(f"q½ - q⁻½ = {S:.10f}  (Skein amplitude)")
-print(f"z = 1/(q½ + q⁻½) = {Z:.10f}  (Markov parameter)")
+print(f"z = q³/(q²+1) = {Z:.10f}  (Markov parameter, convention D)")
 print()
 
 
@@ -84,8 +92,8 @@ def mat_det(M):
 
 
 def traced_volume(M):
-    """V̂ = z · M₁₁ + M₂₁"""
-    return Z * M[0][0] + M[1][0]
+    """V̂ = z · M₂₁ + M₂₂  (second-row readout, CorrectedReadout.readout)."""
+    return Z * M[1][0] + M[1][1]
 
 
 # ── Crossing coefficients ────────────────────────────────────────
@@ -107,7 +115,7 @@ T_pp = transfer_matrix(c_pp, d_pp)
 T_nn = transfer_matrix(c_nn, d_nn)
 T_mix = transfer_matrix(c_mix, d_mix)
 
-print("═══ Transfer matrices at q = 1.110 ═══")
+print("═══ Transfer matrices at q₀ ═══")
 print(mat_str(T_pp, "T_pp"))
 print()
 print(mat_str(T_nn, "T_nn"))
@@ -192,7 +200,7 @@ M0_par = mat_mul(T_mix, T_mix)
 V0_par = traced_volume(M0_par)
 print(f"  M₀^par = T_mix · T_mix")
 print(mat_str(M0_par, "  M₀^par"))
-print(f"  V̂₀^par = z·M₁₁ + M₂₁ = {V0_par:+.10f}")
+print(f"  V̂₀^par = z·M₂₁ + M₂₂ = {V0_par:+.10f}")
 print()
 
 # Daughter σ_0: T_pp × T_mix (crossing (0,1) changes to pp)
@@ -200,7 +208,7 @@ M0_dau = mat_mul(T_pp, T_mix)
 V0_dau = traced_volume(M0_dau)
 print(f"  M₀^dau = T_pp · T_mix")
 print(mat_str(M0_dau, "  M₀^dau"))
-print(f"  V̂₀^dau = z·M₁₁ + M₂₁ = {V0_dau:+.10f}")
+print(f"  V̂₀^dau = z·M₂₁ + M₂₂ = {V0_dau:+.10f}")
 print()
 
 # The difference at σ_0
@@ -235,6 +243,27 @@ print()
 
 DV1 = V1_dau - V1_par
 print(f"  ΔV̂₁ = {DV1:+.10f}")
+print()
+
+# Readout is independent of the order of the two σ₀ crossings:
+# the second rows of T_pp·T_mix and T_mix·T_pp are both (h/2, 1).
+V0_dau_rev = traced_volume(mat_mul(T_mix, T_pp))
+order_free = abs(V0_dau_rev - V0_dau) < 1e-14
+print(f"  V̂₀^dau order-free (T_mix·T_pp gives the same) : {order_free}")
+
+# Closed forms (second row, convention D):
+#   V̂₀^par = 1 + h²/4,  V̂₀^dau = 1 + z·h/2,  V̂₁^par = z − h,  V̂₁^dau = z − h/2
+#   P_par = (q²+1)/(4q³) = P_n,  P_dau = (q⁴+1)(q⁴+q²+2)/(4q(q²+1)²) = P_p
+closed = {
+    "V0_par": 1 + HA**2 / 4, "V0_dau": 1 + Z * HA / 2,
+    "V1_par": Z - HA, "V1_dau": Z - HA / 2,
+    "P_par": (Q**2 + 1) / (4 * Q**3),
+    "P_dau": (Q**4 + 1) * (Q**4 + Q**2 + 2) / (4 * Q * (Q**2 + 1)**2),
+}
+closed_ok = all(abs(closed[k] - v) < 1e-12 for k, v in (
+    ("V0_par", V0_par), ("V0_dau", V0_dau), ("V1_par", V1_par),
+    ("V1_dau", V1_dau), ("P_par", V0_par * V1_par), ("P_dau", V0_dau * V1_dau)))
+print(f"  closed forms match (P_par = P_n, P_dau = P_p)   : {closed_ok}")
 print()
 
 # The Skein polynomial ratio
@@ -278,6 +307,8 @@ witness = {
         "hecke_coeff": HA,
         "skein_amplitude": S,
         "markov_z": Z,
+        "markov_z_convention": "D: z = q^3/(q^2+1)",
+        "readout": "second row: Vhat = z*M21 + M22 (CorrectedReadout.readout)",
         "hbar_q2": HBAR_Q2,
     },
     "crossing_coefficients": {
@@ -319,6 +350,14 @@ witness = {
         "ratio": ratio,
         "ln_ratio": float(mp.log(abs(ratio))),
         "Q_q_hecke_units": float(Q_q),
+        "sigma_0_readout_order_free": order_free,
+        "closed_forms_match": closed_ok,
+        "closed_forms": {
+            "V0_par": "1 + h^2/4", "V0_dau": "1 + z h/2",
+            "V1_par": "z - h = 1/(q(q^2+1))", "V1_dau": "z - h/2",
+            "P_par": "(q^2+1)/(4q^3)  (= P_n)",
+            "P_dau": "(q^4+1)(q^4+q^2+2)/(4q(q^2+1)^2)  (= P_p)",
+        },
     },
 }
 
