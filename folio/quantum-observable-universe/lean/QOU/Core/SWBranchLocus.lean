@@ -16,6 +16,11 @@ The branch points are the zeros of `Δ(z) = 16z⁶ + 24z⁵ + 35z⁴ + 50z³ + 3
   `S Δ + T Δ' = 8000` and `S' C + T' C' = 25`, so `Δ` and `C` are separable over every
   commutative ring in which `8000` (resp. `25`) is a unit; over `ℂ` this says that the six
   branch points are distinct.
+* `cubic_sub_cubic`, `cubic_root_unique`: over an ordered commutative ring, `C` has at most one
+  root `w₀` with `125 w₀ < -243`: the cofactor of `w - w₀` in `C(w) - C(w₀)` is a positive
+  quadratic there. Over `ℝ` this is the uniqueness of the real root of `C` (its existence, by the
+  intermediate value theorem, is the one archimedean step, in
+  `QOU/Transcendental/BringsSurface/SWBranchPosition.lean`).
 * `residue_lderiv_eq_zero`: the residue (the `t⁻¹` coefficient) of the termwise derivative of a
   Laurent series is `0`, so every residue of an exact form vanishes.
 -/
@@ -109,6 +114,27 @@ theorem cubicPoly_separable (hu : IsUnit (25 : R)) : (cubicPoly : R[X]).Separabl
   calc _ = C (u⁻¹ : Rˣ).1 * ((36*X + 45) * cubicPoly + (-12*X^2 - 21*X + 5) *
       (48*X^2 + 48*X - 13)) := by ring
     _ = 1 := by rw [key, hC]
+
+/-- `C(w) - C(w₀) = (w - w₀) (16w² + (16w₀ + 24)w + 16w₀² + 24w₀ - 13)`. -/
+theorem cubic_sub_cubic (w w₀ : R) :
+    cubic w - cubic w₀ = (w - w₀) * (16*w^2 + (16*w₀ + 24)*w + (16*w₀^2 + 24*w₀ - 13)) := by
+  unfold cubic; ring
+
+/-- **At most one root below `-243/125`.** In an ordered commutative ring, if `C(w₀) = 0` with
+`125 w₀ < -243`, then `w₀` is the only root of `C`: writing `64` times the cofactor as
+`(32w + 16w₀ + 24)² + 768 w₀(w₀ + 1) - 1408`, the bound gives `w₀(w₀ + 1) > 11/6`, so the
+cofactor is positive. -/
+theorem cubic_root_unique {S : Type*} [CommRing S] [LinearOrder S] [IsStrictOrderedRing S]
+    (w w₀ : S) (h₀ : 125 * w₀ < -243) (hw₀ : cubic w₀ = 0) (hw : cubic w = 0) : w = w₀ := by
+  have hfac := cubic_sub_cubic w w₀
+  rw [hw, hw₀, sub_zero] at hfac
+  have ha : 0 < -125 * w₀ - 243 := by linarith
+  have hb : 0 < -125 * w₀ - 118 := by linarith
+  have hQ : 0 < 16*w^2 + (16*w₀ + 24)*w + (16*w₀^2 + 24*w₀ - 13) := by
+    nlinarith [sq_nonneg (32*w + 16*w₀ + 24), mul_pos ha hb]
+  rcases mul_eq_zero.mp hfac.symm with h | h
+  · exact sub_eq_zero.mp h
+  · exact absurd h hQ.ne'
 
 /-- The termwise derivative of a Laurent series `Σ f(e) tᵉ`: the coefficient of `tᵉ` in the
 derivative is `(e + 1) f(e + 1)`. -/
