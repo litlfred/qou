@@ -34,6 +34,11 @@ export default chapter({
         "kron-tower-resistance-proof",
         "kenyon-angle-divided-powers",
         "kenyon-angle-divided-powers-proof",
+        "vertex-operator-path-action",
+        "vertex-operator-path-action-proof",
+        "vertex-operator-kron-tower",
+        "vertex-operator-kron-tower-proof",
+        "vertex-operator-tower-graph",
       ],
     }),
     section({
