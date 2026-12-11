@@ -70,11 +70,15 @@ end QOU.Torsion
 /-! ## The pre-`τ` object lies in `ℤ[q^{±1}][(q²+1)^{-1}]`
 
 Over any commutative ring `R` in which `q` and `q² + 1` are units, write
-`L := ℤ[q, q⁻¹, (q²+1)⁻¹] ⊆ R` (the image of `ℤ[q^{±1}][(q²+1)^{-1}]`). The Markov
-parameter `z = q³ (q²+1)⁻¹` and the Hecke parameter `h = q − q⁻¹` lie in `L`, hence so
-does every polynomial in `z` with coefficients in `ℤ[h]` — in particular the Markov trace
-`tr_M(β)`, which the cleared mass trace (`prop:full-pole-structure-mass-trace`, item 1)
-writes in that form. -/
+`L := ℤ[q, q⁻¹, (q²+1)⁻¹] ⊆ R` (the image of `ℤ[q^{±1}][(q²+1)^{-1}]`). The unit `u`
+is tied to `q` by the hypothesis `u = q² + 1`, so `u⁻¹` is the inverse of `q² + 1`. The
+Markov parameter `z = q³ (q²+1)⁻¹` and the Hecke parameter `h = q − q⁻¹` lie in `L`, hence
+so does every polynomial in `z` with coefficients in `ℤ[h]`.
+
+Item 1 of the proposition is conditional: the Markov trace `tr_M(β)` enters as an element
+`trM : R` with the hypothesis `trM ∈ ℤ[z, h]`, which is item 1 of the cleared mass trace
+conjecture (`conj:full-pole-structure-mass-trace`, bean qou-3dh8). The theorem does not
+prove that hypothesis. -/
 
 namespace QOU.Torsion
 
@@ -82,9 +86,10 @@ namespace QOU.Torsion
 def preTauRing {R : Type*} [CommRing R] (q u : Rˣ) : Subalgebra ℤ R :=
   Algebra.adjoin ℤ {(q : R), (↑q⁻¹ : R), (↑u⁻¹ : R)}
 
-/-- **Pre-`τ` membership.** If `u = q² + 1`, then `z = q³ u⁻¹` and `h = q − q⁻¹` lie in
-`L`, and so does every element of `ℤ[z, h]`. -/
-theorem preTau_mem {R : Type*} [CommRing R] (q u : Rˣ) :
+/-- **Pre-`τ` membership.** If `u = q² + 1`, then `u⁻¹` inverts `q² + 1`, `z = q³ u⁻¹`
+and `h = q − q⁻¹` lie in `L`, and so does every element of `ℤ[z, h]`. -/
+theorem preTau_mem {R : Type*} [CommRing R] (q u : Rˣ) (hu : (u : R) = (q : R) ^ 2 + 1) :
+    ((q : R) ^ 2 + 1) * ↑u⁻¹ = 1 ∧
     (q : R) ^ 3 * ↑u⁻¹ ∈ preTauRing q u ∧
     (q : R) - ↑q⁻¹ ∈ preTauRing q u ∧
     Algebra.adjoin ℤ {(q : R) ^ 3 * ↑u⁻¹, (q : R) - ↑q⁻¹} ≤ preTauRing q u := by
@@ -94,7 +99,7 @@ theorem preTau_mem {R : Type*} [CommRing R] (q u : Rˣ) :
   have hz : (q : R) ^ 3 * ↑u⁻¹ ∈ preTauRing q u :=
     Subalgebra.mul_mem _ (Subalgebra.pow_mem _ hq 3) hui
   have hh : (q : R) - ↑q⁻¹ ∈ preTauRing q u := Subalgebra.sub_mem _ hq hqi
-  refine ⟨hz, hh, ?_⟩
+  refine ⟨by rw [← hu, u.mul_inv], hz, hh, ?_⟩
   rw [Algebra.adjoin_le_iff]
   intro x hx
   rcases hx with rfl | rfl
@@ -109,12 +114,16 @@ theorem algebraicMass_unique {R : Type*} [CommRing R] (w : Rˣ) (Φ₁ m : R) :
   · rintro rfl; rw [mul_assoc, w.mul_inv, mul_one]
   · rintro rfl; rw [mul_assoc, w.inv_mul, mul_one]
 
-/-- **prop:topological-mass-formula-algebraic**, bundled: the pre-`τ` membership of
-`ℤ[z, h]` in `ℤ[q^{±1}][(q²+1)^{-1}]`, and the well-definedness of
-`𝔪_alg = Φ₁ / ℏ_q²` as the unique solution of `𝔪 · ℏ_q² = Φ₁`. -/
-theorem topological_mass_formula_algebraic {R : Type*} [CommRing R] (q u w : Rˣ) (Φ₁ : R) :
-    Algebra.adjoin ℤ {(q : R) ^ 3 * ↑u⁻¹, (q : R) - ↑q⁻¹} ≤ preTauRing q u ∧
+/-- **prop:topological-mass-formula-algebraic**, bundled.
+Item 1 (conditional): if `u = q² + 1` and the Markov trace `trM` lies in `ℤ[z, h]`
+(item 1 of `conj:full-pole-structure-mass-trace`, taken as the hypothesis `htr`), then
+`trM ∈ ℤ[q^{±1}][(q²+1)^{-1}]`. Item 2: `𝔪_alg = Φ₁ / ℏ_q²` is the unique solution of
+`𝔪 · ℏ_q² = Φ₁`. -/
+theorem topological_mass_formula_algebraic {R : Type*} [CommRing R] (q u w : Rˣ) (Φ₁ : R)
+    (hu : (u : R) = (q : R) ^ 2 + 1) (trM : R)
+    (htr : trM ∈ Algebra.adjoin ℤ {(q : R) ^ 3 * ↑u⁻¹, (q : R) - ↑q⁻¹}) :
+    trM ∈ preTauRing q u ∧
     ∀ m : R, m * (w : R) = Φ₁ ↔ m = Φ₁ * ↑w⁻¹ :=
-  ⟨(preTau_mem q u).2.2, fun m => algebraicMass_unique w Φ₁ m⟩
+  ⟨(preTau_mem q u hu).2.2.2 htr, fun m => algebraicMass_unique w Φ₁ m⟩
 
 end QOU.Torsion

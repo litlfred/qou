@@ -11,6 +11,7 @@ export default remark({
     "rem:hodge-laplacian-relation",
     "prop:cohomological-embedding",
     "rem:instanton-on-shell",
+    "conj:cosimplicial-crossed-groupoid",
   ],
   cites: ["kassel1995", "jones1987", "yekutieli2010"],
   authorNotes: [

@@ -20,7 +20,8 @@
     "papers/quantum-observable-universe/blocks/prop-categorical-dq-squared",
     "papers/quantum-observable-universe/blocks/rem-hodge-laplacian-relation",
     "papers/quantum-observable-universe/blocks/prop-cohomological-embedding",
-    "papers/quantum-observable-universe/blocks/rem-instanton-on-shell"
+    "papers/quantum-observable-universe/blocks/rem-instanton-on-shell",
+    "papers/quantum-observable-universe/blocks/conj-cosimplicial-crossed-groupoid"
   ],
   "cites": [
     "references/kassel1995",
