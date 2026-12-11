@@ -1,4 +1,4 @@
-Let $R$ be a commutative ring with $30 \in R^{\times}$, and let $q \in R$ be a parameter with $[2]_q = q + q^{-1} \in R^{\times}$ ($q = 1$ qualifies). Bring's surface $\Sigma_4$ ([Bring's surface](#def:brings-surface)), with $\mathcal{O}_q(\mathrm{SU}(2))$ and its representation category, supplies the following data for [the passage to a quantum observable universe](#thm:qu-to-qou).
+Let $R$ be a commutative ring with $30 \in R^{\times}$, and let $q \in R^{\times}$ be an invertible parameter with $[2]_q = q + q^{-1} \in R^{\times}$ ($q = 1$ qualifies). Bring's surface $\Sigma_4$ ([Bring's surface](#def:brings-surface)), with $\mathcal{O}_q(\mathrm{SU}(2))$ and its representation category, supplies the following data for [the passage to a quantum observable universe](#thm:qu-to-qou).
 
 1. *Arithmetic.* $2$, $3$, $5$, $6$ and $120 = |S_5|$ are units of $R$.
 2. *Observability.* Every $R$-linear map from the spin-$0$ representation to the adjoint spin-$1$ representation that intertwines the quantum Casimir is zero, so $\mathrm{Hom}(\mathbf{1}, V_1) = 0$.
