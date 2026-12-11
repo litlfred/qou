@@ -9,6 +9,11 @@ export default introduction({
   label: "prose:intro-philosophical-ramblings",
   renamedFrom: ["sec:introduction-overview", "sec:introduction-philosophical-ramblings"],
   meta: { position: "opening" },
+  uses: [
+    "prop:transcription-fibre-rank-two",
+    "prop:colour-strand-count",
+    "sec:introduction-named-choices",
+  ],
   cites: [
     "wigner1960",
     "heisenberg1958",

@@ -1,6 +1,6 @@
 import { introduction } from "../../schema/builders";
 
-// The single register of named choices, at the end of Mathematics (moved from For physicists 2026-12-03) (owner card
+// The single register of named choices, at the end of For physicists (moved back from Mathematics, owner 2026-12-11; had moved there 2026-12-03) (owner card
 // 2026-12-01, A1; originally "Add register (Rec.)"). Each choice has one ID
 // here and its statement in the linked block; cited premises are listed separately.
 export default introduction({

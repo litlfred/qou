@@ -12,6 +12,11 @@
   ],
   "label": "prose:intro-philosophical-ramblings",
   "kind": "prose",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-transcription-fibre-rank-two",
+    "papers/quantum-observable-universe/blocks/prop-colour-strand-count",
+    "papers/quantum-observable-universe/blocks/sec-introduction-named-choices"
+  ],
   "cites": [
     "references/wigner1960",
     "references/heisenberg1958",
