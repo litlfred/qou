@@ -1,0 +1,68 @@
+{
+  "_schema": "ingest-candidates/v1",
+  "doc_id": "arxiv-2203.12080v1",
+  "document_class": "science",
+  "validated": true,
+  "aspects": [],
+  "source": {
+    "structure_sha256": "02d395ec40137c96f4a7783015a3cbb13751c9a5d38cd3c3e9c688059e9f6797",
+    "file": "arxiv-2203.12080v1.pdf"
+  },
+  "provenance": {
+    "title": "Born-Oppenheimer potentials for Pi, Delta, and Phi states of the hydrogen molecule",
+    "authors": "Michał Siłkowski, Krzysztof Pachucki",
+    "document_number": "arXiv:2203.12080v1",
+    "url": "https://arxiv.org/abs/2203.12080"
+  },
+  "disposition": "fair-use profile (owner, 2026-12-04): result index with short paraphrased statements and locators; no full text, no proofs. Read the source via the reference's URL.",
+  "relevance": {
+    "verdict": "supporting",
+    "group": "excited",
+    "rationale": "BO potentials of H2 states of Pi, Delta and Phi symmetry to relative 1e-9 over 0.01-20 a0, most for the first time. With 2104.03174 these give the upper curves of the Werner band (C 1Pi_u - X) and the D, I, J states, the colours epic's H2 lines. Data tables are in the supplementary material."
+  },
+  "summary": {
+    "candidates": 2,
+    "by_kind": {
+      "result": 2
+    },
+    "formalization_candidates": 0
+  },
+  "candidates": [
+    {
+      "kind": "result",
+      "source_kind": "result",
+      "number": null,
+      "name": null,
+      "statement": "BO energies of n Pi, Delta, Phi states of H2 at relative 1e-9 over 0.01-20 a0.",
+      "section_file": null,
+      "section_title": "Abstract; Sec. 4",
+      "pages": null,
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "evidence_kind": "computational-simulation",
+      "claim_domain": "science",
+      "formalization_candidate": false,
+      "formalization_note": "Benchmark data; comparison only.",
+      "route_to": "compute-check",
+      "fair_use": "paraphrase in this folio's words with locator; no text of the source kept"
+    },
+    {
+      "kind": "result",
+      "source_kind": "result",
+      "number": null,
+      "name": null,
+      "statement": "Angular factors for Kolos-Wolniewicz basis functions with Lambda = 1, 2, 3.",
+      "section_file": null,
+      "section_title": "Sec. 3",
+      "pages": null,
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "evidence_kind": "analytic-derivation",
+      "claim_domain": "science",
+      "formalization_candidate": false,
+      "formalization_note": "Method.",
+      "route_to": "compute-check",
+      "fair_use": "paraphrase in this folio's words with locator; no text of the source kept"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-nucl-th-9406008v1",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "Mean-field description of ground-state properties of drip-line nuclei. (I) Shell-correction method",
+  "contains": [],
+  "provenance": "ingested",
+  "inSubgraph": "https://litlfred.github.io/qou/directory/library",
+  "licenceRecord": {
+    "status": "unknown",
+    "searched": [
+      {
+        "where": "arXiv abs page via export.arxiv.org (fetch tool)",
+        "result": "no licence shown to the agent; most arXiv pages were refused (robots_disallowed) on 2026-12-11",
+        "on": "2026-12-11"
+      }
+    ],
+    "note": "PDF not committed to public qou: held in litlfred/qou-private at library/arxiv-nucl-th-9406008v1/arxiv-nucl-th-9406008v1.pdf (owner upload 2026-12-11 20:05Z). Fair-use referenced entry only.",
+    "written_by": "thread 'Ingest the eight H2 binding papers' (2026-12-11)"
+  },
+  "meta": {
+    "doc_id": "arxiv-nucl-th-9406008v1",
+    "title_source": "referenced",
+    "title_from": "referenced.json identity.title",
+    "source_file": "arxiv-nucl-th-9406008v1.pdf",
+    "source_sha256": "69af5b89df269859c1903ee812d2453af399399547487df26a933b9e5fbea7d8",
+    "disposition": "referenced source — recorded, text withheld by licence"
+  }
+}

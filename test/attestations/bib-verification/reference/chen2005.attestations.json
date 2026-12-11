@@ -1,0 +1,53 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "chen2005",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 555,
+      "verifier": "unknown",
+      "entry": {
+        "source": {
+          "kind": "upload",
+          "file": "library/arxiv-physics-0508177v1/arxiv-physics-0508177v1.pdf"
+        },
+        "id": "chen2005",
+        "status": "unreviewed",
+        "note": "Examined: library/arxiv-physics-0508177v1. Source: https://arxiv.org/abs/physics/0508177. Owner upload 2026-12-11; PDF held in litlfred/qou-private library/arxiv-physics-0508177v1/.",
+        "relevance": {
+          "verdict": "supporting",
+          "rationale": "Review of analytic models of the H2 bond: Bohr's 1913 two-electron orbit model with its corrected dissociation limit, the D-scaling (D to infinity) reading of that model, and correlated two-centre orbitals. Gives the classical-extremum potential curves the anharmonic-ladder thread can compare its braid-derived Morse shape against, with no fitted parameter.",
+          "keyResults": [
+            {
+              "locator": "Sec. I.B, eqs. (I.1)-(I.4), pp. 3-5",
+              "statement": "Bohr model of H2: electrons on circles about the axis with T = n^2/(2 rho^2); the energy extrema in (rho, z) give four configurations; configuration 2 (asymmetric, phi = pi) exists for R > 1.20 a0 and dissociates to two H atoms."
+            },
+            {
+              "locator": "Sec. III.B, pp. 15-17",
+              "statement": "Virial theorem and Hellmann-Feynman theorem for the clamped-nuclei Hamiltonian (classical results restated)."
+            },
+            {
+              "locator": "Sec. V.A and App. F, pp. 37-38, 77-80",
+              "statement": "Kato cusp conditions for electron-nucleus and electron-electron coalescence (restated and derived)."
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "no-action",
+              "rationale": "Background for the ladder thread: Bohr-model extremum curves are a parameter-free comparison shape; hold until a route uses them."
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-5-5"
+          },
+          "assessed_at": "2026-12-11T20:30:00.000Z"
+        }
+      }
+    }
+  ]
+}

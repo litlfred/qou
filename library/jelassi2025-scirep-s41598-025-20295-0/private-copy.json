@@ -1,0 +1,15 @@
+{
+  "$schema": "folio-private-copy/v1",
+  "store": "litlfred/qou-private",
+  "path": "library/jelassi2025-scirep-s41598-025-20295-0/jelassi2025-scirep-s41598-025-20295-0.pdf",
+  "sha256": "baa252c526b2ca9b1b975b3eb97278062a88bd600193b35e40ff3ea13369142f",
+  "bytes": 2973505,
+  "from": "https://doi.org/10.1038/s41598-025-20295-0",
+  "retrieved": "2026-12-11T20:16:45Z",
+  "licence": {
+    "status": "stated",
+    "id": "CC-BY-NC-ND-4.0"
+  },
+  "by": "owner upload; filed by Claude",
+  "ingested": []
+}

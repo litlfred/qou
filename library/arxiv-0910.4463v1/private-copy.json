@@ -1,0 +1,14 @@
+{
+  "$schema": "folio-private-copy/v1",
+  "store": "litlfred/qou-private",
+  "path": "library/arxiv-0910.4463v1/arxiv-0910.4463v1.pdf",
+  "sha256": "7e6680be44b3fdba06995b4c56b4b5291c29d8caaa14ad4584d213fdcac28ceb",
+  "bytes": 211172,
+  "from": "https://arxiv.org/abs/0910.4463",
+  "retrieved": "2026-12-11T20:23:09Z",
+  "licence": {
+    "status": "unknown"
+  },
+  "by": "owner upload; filed by Claude",
+  "ingested": []
+}

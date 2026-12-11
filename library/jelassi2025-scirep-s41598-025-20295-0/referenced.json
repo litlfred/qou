@@ -1,0 +1,70 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "Accurate evaluation of molecular potential energy functions through vibrational quantum defect analysis",
+    "version": "Version of record",
+    "document_number": "doi:10.1038/s41598-025-20295-0",
+    "date": "2025",
+    "publisher": "Springer Nature (Scientific Reports 15:36305)"
+  },
+  "source": {
+    "file": "jelassi2025-scirep-s41598-025-20295-0.pdf",
+    "sha256": "baa252c526b2ca9b1b975b3eb97278062a88bd600193b35e40ff3ea13369142f",
+    "bytes": 2973505,
+    "mtime": "2026-12-11T20:17:17Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [
+    {
+      "level": 1,
+      "title": "﻿Accurate evaluation of molecular potential energy functions through vibrational quantum defect analysis",
+      "page": 1
+    },
+    {
+      "level": 2,
+      "title": "﻿Vibrational quantum defect (VQD) method",
+      "page": 2
+    },
+    {
+      "level": 3,
+      "title": "﻿Potential energy functions for dimers",
+      "page": 3
+    },
+    {
+      "level": 3,
+      "title": "﻿Vibrational quantum numbers",
+      "page": 3
+    },
+    {
+      "level": 3,
+      "title": "﻿VQD-graphs",
+      "page": 4
+    },
+    {
+      "level": 2,
+      "title": "﻿Conclusion",
+      "page": 7
+    },
+    {
+      "level": 2,
+      "title": "﻿References",
+      "page": 7
+    }
+  ],
+  "outline_source": "embedded",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://doi.org/10.1038/s41598-025-20295-0"
+      }
+    },
+    "note": "Text withheld by licence; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "CC BY-NC-ND 4.0 (stated on the article): no adapted material may be shared, so qou keeps a fair-use referenced entry only; copy held in litlfred/qou-private."
+  }
+}

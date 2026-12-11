@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "levine2020",
+  "library": {
+    "docId": "levine-headgordon2020-natcommun",
+    "dir": "library/levine-headgordon2020-natcommun",
+    "stage": "sections"
+  },
+  "type": "article-journal",
+  "title": "Clarifying the quantum mechanical origin of the covalent chemical bond",
+  "author": [
+    {"family": "Levine", "given": "Daniel S."},
+    {"family": "Head-Gordon", "given": "Martin"}
+  ],
+  "issued": {"date-parts": [[2020]]},
+  "container-title": "Nature Communications",
+  "volume": "11",
+  "page": "4893",
+  "DOI": "10.1038/s41467-020-18670-8",
+  "URL": "https://doi.org/10.1038/s41467-020-18670-8",
+  "note": "CC BY 4.0. Fully ingested at library/levine-headgordon2020-natcommun/ (owner upload 2026-12-11). Intake table: docs/external/2026-12-11-h2-binding-intake.md."
+}

@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-physics-0508177v1",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "The two electron molecular bond revisited: from Bohr orbits to two-center orbitals",
+  "contains": [],
+  "provenance": "ingested",
+  "inSubgraph": "https://litlfred.github.io/qou/directory/library",
+  "licenceRecord": {
+    "status": "unknown",
+    "searched": [
+      {
+        "where": "arXiv abs page via export.arxiv.org (fetch tool)",
+        "result": "no licence shown to the agent; most arXiv pages were refused (robots_disallowed) on 2026-12-11",
+        "on": "2026-12-11"
+      }
+    ],
+    "note": "PDF not committed to public qou: held in litlfred/qou-private at library/arxiv-physics-0508177v1/arxiv-physics-0508177v1.pdf (owner upload 2026-12-11 20:05Z). Fair-use referenced entry only.",
+    "written_by": "thread 'Ingest the eight H2 binding papers' (2026-12-11)"
+  },
+  "meta": {
+    "doc_id": "arxiv-physics-0508177v1",
+    "title_source": "referenced",
+    "title_from": "referenced.json identity.title",
+    "source_file": "arxiv-physics-0508177v1.pdf",
+    "source_sha256": "ed8bf19ce23e32c788cfa0fb4720df69146d50ac945287a0a018fc25d051d799",
+    "disposition": "referenced source — recorded, text withheld by licence"
+  }
+}

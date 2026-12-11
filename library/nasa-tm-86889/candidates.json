@@ -1,0 +1,68 @@
+{
+  "_schema": "ingest-candidates/v1",
+  "doc_id": "nasa-tm-86889",
+  "document_class": "science",
+  "validated": true,
+  "aspects": [],
+  "source": {
+    "structure_sha256": "8529e1cfd63fdf01370265a67eb295e5be92218f14bb3c74476ba8f793bb969a",
+    "file": "nasa-tm-86889.pdf"
+  },
+  "provenance": {
+    "title": "Universal Binding Energy Relations in Metallic Adhesion",
+    "authors": "J. Ferrante, J. R. Smith, J. H. Rose",
+    "document_number": "NASA-TM-86889, E-2354 (NTRS 19850003824)",
+    "url": "https://ntrs.nasa.gov/citations/19850003824"
+  },
+  "disposition": "fair-use profile (owner, 2026-12-04): result index with short paraphrased statements and locators; no full text, no proofs. Read the source via the reference's URL.",
+  "relevance": {
+    "verdict": "supporting",
+    "group": "ground",
+    "rationale": "The 1984 follow-up: the same UBER covers adhesion, chemisorption, cohesion and the H2+ molecular ion (Fig. 4, four systems on one scaled curve), and gives relations between surface and cohesive energy and predicted melting temperatures. Supports using one scaled curve for H2; no parameter is derived."
+  },
+  "summary": {
+    "candidates": 2,
+    "by_kind": {
+      "result": 2
+    },
+    "formalization_candidates": 0
+  },
+  "candidates": [
+    {
+      "kind": "result",
+      "source_kind": "result",
+      "number": null,
+      "name": null,
+      "statement": "Scaled binding curves of H2+, Al-Zn adhesion, O chemisorption and Mo cohesion fall on one universal curve.",
+      "section_file": null,
+      "section_title": "Fig. 4 and text",
+      "pages": null,
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "evidence_kind": "empirical-measurement",
+      "claim_domain": "science",
+      "formalization_candidate": false,
+      "formalization_note": "Empirical collapse; comparison only.",
+      "route_to": "compute-check",
+      "fair_use": "paraphrase in this folio's words with locator; no text of the source kept"
+    },
+    {
+      "kind": "result",
+      "source_kind": "result",
+      "number": null,
+      "name": null,
+      "statement": "Surface energy is proportional to cohesive energy, compared with experiment.",
+      "section_file": null,
+      "section_title": "Eq. (5), Fig. 5",
+      "pages": null,
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "evidence_kind": "empirical-measurement",
+      "claim_domain": "science",
+      "formalization_candidate": false,
+      "formalization_note": "Comparison only.",
+      "route_to": "compute-check",
+      "fair_use": "paraphrase in this folio's words with locator; no text of the source kept"
+    }
+  ]
+}

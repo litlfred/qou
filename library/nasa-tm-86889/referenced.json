@@ -1,0 +1,105 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "Universal Binding Energy Relations in Metallic Adhesion",
+    "version": "NASA TM-86889",
+    "document_number": "NASA-TM-86889, E-2354 (NTRS 19850003824)",
+    "date": "1984",
+    "publisher": "NASA Lewis Research Center"
+  },
+  "source": {
+    "file": "nasa-tm-86889.pdf",
+    "sha256": "8529e1cfd63fdf01370265a67eb295e5be92218f14bb3c74476ba8f793bb969a",
+    "bytes": 572728,
+    "mtime": "2026-12-11T20:14:18Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [
+    {
+      "level": 1,
+      "title": "GeneralDisclaimer.pdf",
+      "page": 1
+    },
+    {
+      "level": 1,
+      "title": "0039A02.pdf",
+      "page": 2
+    },
+    {
+      "level": 1,
+      "title": "0039A03.pdf",
+      "page": 3
+    },
+    {
+      "level": 1,
+      "title": "0039A04.pdf",
+      "page": 4
+    },
+    {
+      "level": 1,
+      "title": "0039A05.pdf",
+      "page": 5
+    },
+    {
+      "level": 1,
+      "title": "0039A06.pdf",
+      "page": 6
+    },
+    {
+      "level": 1,
+      "title": "0039A07.pdf",
+      "page": 7
+    },
+    {
+      "level": 1,
+      "title": "0039A08.pdf",
+      "page": 8
+    },
+    {
+      "level": 1,
+      "title": "0039A09.pdf",
+      "page": 9
+    },
+    {
+      "level": 1,
+      "title": "0039A10.pdf",
+      "page": 10
+    },
+    {
+      "level": 1,
+      "title": "0039A11.pdf",
+      "page": 11
+    },
+    {
+      "level": 1,
+      "title": "0039A12.pdf",
+      "page": 12
+    },
+    {
+      "level": 1,
+      "title": "0039A13.pdf",
+      "page": 13
+    },
+    {
+      "level": 1,
+      "title": "0039A14.pdf",
+      "page": 14
+    }
+  ],
+  "outline_source": "embedded",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://ntrs.nasa.gov/citations/19850003824"
+      }
+    },
+    "note": "Text withheld by licence; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "Fair-use profile requested for this intake (owner, 2026-12-11). NTRS states 'Work of the US Gov. Public Use Permitted', so a full public ingest is allowed if the owner wants one; the scan is microfiche-quality and its text layer is poor OCR. Copy held in litlfred/qou-private."
+  }
+}

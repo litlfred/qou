@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/nasa-tm-82706",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "Universal Binding Energy Relations in Metallic Adhesion",
+  "contains": [],
+  "provenance": "ingested",
+  "inSubgraph": "https://litlfred.github.io/qou/directory/library",
+  "license": "US Government work; NTRS: Public Use Permitted",
+  "licenceRecord": {
+    "status": "stated",
+    "id": "US Government work; NTRS: Public Use Permitted",
+    "basis": "NTRS record (ntrs.nasa.gov citation page, read through a fetch tool 2026-12-11): 'Work of the US Gov. Public Use Permitted.'",
+    "note": "PDF not committed to public qou: held in litlfred/qou-private at library/nasa-tm-82706/nasa-tm-82706.pdf (owner upload 2026-12-11 20:05Z). Fair-use referenced entry only.",
+    "written_by": "thread 'Ingest the eight H2 binding papers' (2026-12-11)"
+  },
+  "meta": {
+    "doc_id": "nasa-tm-82706",
+    "title_source": "referenced",
+    "title_from": "referenced.json identity.title",
+    "source_file": "nasa-tm-82706.pdf",
+    "source_sha256": "4c72e215311c4c1d60cf79cfbcb244c08412539635243a701433954ab17f017e",
+    "disposition": "referenced source — recorded, text withheld by licence"
+  }
+}

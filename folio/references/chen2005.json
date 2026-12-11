@@ -1,0 +1,59 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "chen2005",
+  "library": {
+    "docId": "arxiv-physics-0508177v1",
+    "dir": "library/arxiv-physics-0508177v1",
+    "stage": "candidates"
+  },
+  "type": "article",
+  "title": "The two electron molecular bond revisited: from Bohr orbits to two-center orbitals",
+  "author": [
+    {
+      "family": "Chen",
+      "given": "Goong"
+    },
+    {
+      "family": "Chin",
+      "given": "Siu A."
+    },
+    {
+      "family": "Dou",
+      "given": "Yusheng"
+    },
+    {
+      "family": "Kapale",
+      "given": "Kishore T."
+    },
+    {
+      "family": "Kim",
+      "given": "Moochan"
+    },
+    {
+      "family": "Svidzinsky",
+      "given": "Anatoly A."
+    },
+    {
+      "family": "Urtekin",
+      "given": "Kerim"
+    },
+    {
+      "family": "Xiong",
+      "given": "Han"
+    },
+    {
+      "family": "Scully",
+      "given": "Marlan O."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2005
+      ]
+    ]
+  },
+  "number": "arXiv:physics/0508177",
+  "URL": "https://arxiv.org/abs/physics/0508177",
+  "note": "Ingested at library/arxiv-physics-0508177v1/ as a referenced (fair-use) entry; PDF held in litlfred/qou-private library/arxiv-physics-0508177v1/ (owner upload 2026-12-11). Intake table: docs/external/2026-12-11-h2-binding-intake.md."
+}
