@@ -54,10 +54,11 @@ Algebraic independence of the ordinates is not a standard conjecture and is not 
 
 Archimedean step: T2 `log_prime_linearIndependent` (exponential of a real logarithm).
 Sorry-free. The named Props and the class `InghamLI` carry no instance.
+
+The other archimedean statements of this file are one per module in the `SpectralLinearIndependence/` chain; import `QOU.Transcendental.Zeta.SpectralLinearIndependence.FrobeniusAngleEqPiDivTwo` for all of them.
 -/
 
 namespace QOU.Transcendental.Zeta.SpectralLinearIndependence
-
 open MertensConvolution MertensFunction QOU.Transcendental.Zeta.MertensForm
 
 /-! ## Geometric side: primes -/
@@ -121,14 +122,6 @@ noncomputable def zetaOrdinateEmbed (γ : zetaOrdinates) : PrimitiveOrdinate whe
       DirichletCharacter.LFunction_modOne_eq
     rw [this]; exact hz
 
-/-- Grand simplicity contains the linear part of LI for `ζ`. -/
-theorem GrandSimplicity.zetaZerosLI_ordinates (h : GrandSimplicity) :
-    LinearIndependent ℚ (fun γ : zetaOrdinates => (γ : ℝ)) := by
-  have := h.comp zetaOrdinateEmbed (fun a b hab => by
-    have := congrArg PrimitiveOrdinate.γ hab
-    exact Subtype.ext this)
-  exact this
-
 /-! ## Mertens: the `ε = 0` and `ε`-forms under LI -/
 
 /-- **Ingham's theorem (cited, not formalised).** If the ordinates are `ℚ`-linearly independent
@@ -139,16 +132,6 @@ Ref: A. E. Ingham, *On two conjectures in the theory of numbers*, Amer. J. Math.
 class InghamLI : Prop where
   /-- LI refutes `|M(n)| = O(√n)`. -/
   not_epsZero : ZetaZerosLI → ¬ MertensEpsZeroBound
-
-theorem not_mertensEpsZeroBound [InghamLI] (h : ZetaZerosLI) : ¬ MertensEpsZeroBound :=
-  InghamLI.not_epsZero h
-
-/-- **Consistency of the two Mertens forms with LI.** Under Littlewood's and Ingham's cited
-theorems, RH and LI together give the `ε`-form of the Mertens bound and the failure of the
-`ε = 0` form. Neither hypothesis is claimed. -/
-theorem rh_li_mertens [LittlewoodMertens] [InghamLI] (hRH : RiemannHypothesis)
-    (hLI : ZetaZerosLI) : MertensSqrtBound ∧ ¬ MertensEpsZeroBound :=
-  ⟨LittlewoodMertens.equiv.mp hRH, InghamLI.not_epsZero hLI⟩
 
 /-- The `ε = 0` bound would imply RH under Littlewood: it implies the `ε`-form. -/
 theorem riemannHypothesis_of_epsZero [LittlewoodMertens] (h : MertensEpsZeroBound) :
@@ -175,15 +158,5 @@ the trace) and `trace_le_of_hyp_norm_le` (norm `≤ X` forces `t ≤ √X + 1`),
 linearly independent over `ℚ`. -/
 def FrobeniusAnglesLI {g : ℕ} (θ : Fin g → ℝ) : Prop :=
   LinearIndependent ℚ (Fin.cons Real.pi θ : Fin (g + 1) → ℝ)
-
-/-- A Frobenius angle `θ ∈ [0, π]` with `cos θ = a / (2√q)` and trace `a = 0` is `π/2`. -/
-theorem frobeniusAngle_eq_pi_div_two {θ : ℝ} (hθ : θ ∈ Set.Icc 0 Real.pi)
-    (hcos : Real.cos θ = 0) : θ = Real.pi / 2 :=
-  Real.injOn_cos hθ ⟨by positivity, by linarith [Real.pi_pos]⟩
-    (hcos.trans Real.cos_pi_div_two.symm)
-
-/- The supersingular angle `π/2` carries a forced relation: `FrobeniusAnglesLI ![π/2]` fails by
-`QOU.Core.SpectralLIGeneric.not_linearIndependent_pair_half` at `p = π`
-(`1·π - 2·(π/2) = 0`), since `π/2 = (1/2 : ℚ) • π`. -/
 
 end QOU.Transcendental.Zeta.SpectralLinearIndependence

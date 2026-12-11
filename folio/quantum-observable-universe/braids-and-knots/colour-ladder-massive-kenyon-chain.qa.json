@@ -19,8 +19,59 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "QOU.MassTheory.MTower.MassiveKenyonChain.coupling_sq_eq_tan_sq (QOU/MassTheory/MTower/MassiveKenyonChain.lean:168) proves one identity over a field: 'qIntBal q k / qIntBal q (k + 2) = (1 - cosBeta (q ^ 2) k) / (1 + cosBeta (q ^ 2) k)' — the squared coupling of item 2. The narrative statement has eight items (massive splitting + Green functions; rhombus angles incl. the diagonal [2]/r_k and the hyperbolic-triangle cos beta_k; rates; fan exclusion; square-strip realisation T = tan(theta)·L; ground necessity; rhombic-strip turning; triangular-strip one-parameter family). lean.ref covers one equation of item 2; the rest live in other declarations/modules (MassiveKenyonChain*, KenyonChainKron*, TriangularStrip*, all sorry-free per grep) that the ref does not name. Lean proves strictly less than the narrative statement. Narrative proof (prf block) is explanatory, not a Lean list.",
         "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      },
+      {
+        "field_hash": {
+          "md": "4f811d30635f",
+          "ts": "b1ee3f07147d",
+          "lean": "a0b4f36bc434",
+          "lean_statement": "391128689ce4"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-11-b8",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:10:08.785Z",
+        "reviewed_sha": "e48d33dc1507d1c1ab010c17d8e77f413c134b75",
+        "evidence": "Lean colour_ladder_massive_kenyon_chain (lean/QOU/MassTheory/MTower/TriangularStrip.lean:172-232) states items 1-8 explicitly for q>1 in an ordered field (Field+LinearOrder+IsStrictOrderedRing), qIntBal=(q^n-q^-n)/(q-q^-1) (MathlibExt/Electrical/LadderContinuedFraction.lean:74), cosBeta matches c_k (MassiveKenyonChain.lean:151), ladder/keep/strip/tri match items 5 and 8 (KenyonChainKron.lean:73,192,211); not vacuous. sympy (/tmp/revA/k.py) confirms item 2 and item 7 identities for k=0..4. Gap: md item 4 last sentence 'With three or more rim vertices the result is not a path, so it is not the ladder' is not in the bundle (conjunct (4), TriangularStrip.lean:202-203, only gives starMesh c u dinv a b != 0) and the proof's Item 4 never argues it. Other non-Lean steps (G_N formula from the row identities, D^-1/2 T D^-1/2 entries, 'Kron reduction is again a network' via prop:kron-reduction) are argued or cited. Fix: add to proof Item 4: 'Every rim vertex is joined to the hub, so after elimination any two rim vertices are joined; with rim vertices a, b, c consecutive, a and c become adjacent and a, b, c form a triangle, so the reduced graph is not a path, while T couples only consecutive sites.'"
+      },
+      {
+        "field_hash": {
+          "md": "0fd84aa9cf49",
+          "ts": "b3b18ddf12af",
+          "lean": "eff41d644070",
+          "lean_statement": "d63b57a3b9e9"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-11-b8",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:22:18.370Z",
+        "reviewed_sha": "e48d33dc1507d1c1ab010c17d8e77f413c134b75",
+        "evidence": "Lean QOU/MassTheory/MTower/TriangularStrip.lean:174-354 colour_ladder_massive_kenyon_chain (q>1, ordered field, sorry-free) matches items 1-4, 6-8 conjunct by conjunct (G1/G2/rates/fan/ground/rhombic/triangular, uniqueness of positive root via (x-x')(2(x+x')+4y+m2 y)=0 at :347-354). Two gaps between italic statement and Lean: (1) item 1 asserts 'so on N sites with Dirichlet ends the Green function is G_N(i,j)=[min][N+1-max]/[N+1]' but the Lean has only the row identities (green_row_off, green_row_diag, :180-183); the matrix identity T_N G_N = I, including the boundary rows, is assembled only in the narrative proof. (2) items 5 and 6 are stated for a box with N interior vertices, unrestricted, but the Lean quantifies over Fin (n+2) kept sites (:258-265, keep in KenyonChainKron.lean:211), i.e. N >= 2 only. Fix: add 'N >= 2' to items 5-6 (or a Fin 1 conjunct), and either add a Lean conjunct proving sum_j T(i,j) G_N(j,k) = delta_ik on Fin N or reword item 1 to 'these are the off-diagonal and diagonal rows of T G_N = 1 for G_N(i,j) = ...'. Minor: item 4's final 'not the ladder' is the (unformalised) one-line combination of the two Lean conjuncts at :215-220; dinv in Lean is a free positive scalar, more general than 1/d_u. Narrative proof otherwise explains the Lean argument faithfully."
+      },
+      {
+        "field_hash": {
+          "md": "afa13c3a9aa0",
+          "ts": "b3b18ddf12af",
+          "lean": "eff41d644070",
+          "lean_statement": "d63b57a3b9e9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-11-b8",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:25:41.403Z",
+        "reviewed_sha": "e48d33dc1507d1c1ab010c17d8e77f413c134b75",
+        "evidence": "Re-review after statement rewording. Conjunct-by-conjunct match with lean/QOU/MassTheory/MTower/TriangularStrip.lean:174-232 (K ordered field, 1<q). Item 1 now states only the two Green-row identities for all k,a,b in N (L177-181) and the two Z identities (L182-183), and presents G_N as the matrix those identities are rows of, not as an asserted fact; proof Item 1 derives the diagonal identity by induction, matching green_row_diag. Items 5-6 now say N>=2, matching Fin (n+2) (L238-245). Item 2 (L185-192), item 3 incl. bounds and shunt (L194-205), item 4 starMesh!=0 / >0 / no ladder triangle (L207-212; starMesh = c a b + c a u*c u b*dinv, MathlibExt/Electrical/StarMesh.lean:124), item 7 incl. [n]>0 and 1+t_k for k>=1 (L247-254), item 8 tri/matches/uniqueness/square/mirror (L256-266) all agree with hypotheses. Item 7 identities checked in sympy for k=1..4. Minor, non-blocking: the T=Delta+m^2 conjunct is the scalar tautology ladder_eq_laplacian_add_mass (MassiveKenyonChain.lean:69), and 1/(r_k r_{k+1})=[k]/[k+2], [2]/r_k=[2][k]/[k+1] and item 4's final 'not the ladder' are definitional or two-line deductions that the proof states explicitly, not Lean conjuncts. Proof explains each item (mechanism paragraph, connecting steps)."
       }
     ]
   },
-  "updated_at": "2026-12-07T23:52:53.579Z"
+  "updated_at": "2026-12-11T15:25:41.403Z"
 }

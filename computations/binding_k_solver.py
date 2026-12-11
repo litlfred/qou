@@ -113,8 +113,11 @@ Raw float64 fields: 773 → 524.  The remaining 524 are two layers that cannot b
 made exact at this problem size, and they are left as honest float64 rather than
 rendered at 60 digits (which is the laundering the gate forbids):
 
-  * **The matrix layer** — `chi`, `det`, `min_eig_sym`, `eigenvalues_sym` come
-    from `numpy` on the seminormal blocks.  `build_seminormal_matrices`
+  * **The matrix layer** — `chi`, `min_eig_sym`, `eigenvalues_sym` come
+    from `numpy` on the seminormal blocks. (`det` no longer does: it is
+    ±q^k exactly, from the content formula in `exact_block_det`, and is
+    emitted as an mpf at the exact pin with `det_exact` = "±q^k"; bean
+    qou-vhbw.)  `build_seminormal_matrices`
     dispatches on the operand and *would* give exact arithmetic for an `mpf`
     `q` (bean `qou-8xb1`), but the largest block at `n_0 = 9` has **dim 216**;
     an mpmath `eigsy`/`det` there is O(10⁷) mpf operations per block, over 30
@@ -313,6 +316,47 @@ def block_rep_braid_word(shape, braid_word, q=Q0):
     return M
 
 
+def _hook_free_dim(shape) -> int:
+    """f_λ, the number of standard tableaux (hook length formula), exact."""
+    from math import factorial
+    n = sum(shape)
+    conj = [sum(1 for r in shape if r > j) for j in range(shape[0])] if shape else []
+    hooks = 1
+    for i, r in enumerate(shape):
+        for j in range(r):
+            hooks *= (r - j - 1) + (conj[j] - i - 1) + 1
+    return factorial(n) // hooks
+
+
+def exact_block_det(shape, braid_word):
+    """det ρ_λ(β) exactly, as (sign, k) with det = sign · q^k (bean qou-vhbw).
+
+    Each σ_i satisfies (σ_i − q)(σ_i + q⁻¹) = 0, so det ρ_λ(σ_i) =
+    q^{m₊}(−q⁻¹)^{m₋} with m₊ + m₋ = f_λ. The multiplicities are rigid in q,
+    so they are the classical ones: m₊ − m₋ = χ_λ(τ) for a transposition τ,
+    and χ_λ(τ) = f_λ · c(λ)/C(n,2) with c(λ) = Σ contents (Frobenius). σ_i⁻¹
+    (built here as σ_i − h) has the inverse determinant, and every σ_i is
+    conjugate to σ_1 in the braid group, so det ρ_λ(β) = det ρ_λ(σ_1)^{e(β)},
+    e the exponent sum: sign = (−1)^{e·m₋}, k = e·χ_λ(τ). Integers only.
+    """
+    n = sum(shape)
+    f = _hook_free_dim(shape)
+    contents = sum(j - i for i, r in enumerate(shape) for j in range(r))
+    pairs = n * (n - 1) // 2
+    if (f * contents) % pairs:
+        raise AssertionError(f"χ_λ(τ) not an integer for {shape}")
+    chi_tau = f * contents // pairs
+    m_minus = (f - chi_tau) // 2
+    e = sum(1 if g > 0 else -1 for g in braid_word)
+    return (-1) ** ((e * m_minus) % 2), e * chi_tau
+
+
+def _det_at(sign, k, q):
+    """sign · q^k as an mpf at the exact pin when q is the float pin."""
+    qq = Q0_PROTON_EXACT if q == Q0 else mpf(q)
+    return sign * qq ** k
+
+
 def per_block_evaluation(braid_word, n_0, q=Q0):
     """Per-Wedderburn-block evaluation at H_{n_0}(q) for braid word β.
 
@@ -326,7 +370,9 @@ def per_block_evaluation(braid_word, n_0, q=Q0):
         if M.size == 0:
             continue
         chi = float(np.trace(M))
-        det = float(np.linalg.det(M))
+        # det exactly (qou-vhbw): ±q^k from the content formula, no LU.
+        det_sign, det_k = exact_block_det(lam, braid_word)
+        det = _det_at(det_sign, det_k, q)
         Msym = (M + M.T) / 2.0
         eigs = sorted(np.linalg.eigvalsh(Msym).tolist())
         min_eig = eigs[0]
@@ -334,6 +380,7 @@ def per_block_evaluation(braid_word, n_0, q=Q0):
         out[lam] = {
             "chi": chi,
             "det": det,
+            "det_exact": f"{'-' if det_sign < 0 else ''}q^{det_k}",
             "eigenvalues_sym": eigs,
             "min_eig_sym": min_eig,
             "psd_within_tol": min_eig >= -1e-9,
@@ -649,7 +696,7 @@ def analyze_atom(atom: dict) -> dict:
     )
     dom = rho_analysis["dominant_lambda_K"]
     print(f"    dominant λ*(K) = {tuple(dom)}, dim_q = "
-          f"{rho_analysis['dominant_dim_q_K_at_q0']:.6f}, "
+          f"{mp.nstr(mpf(rho_analysis['dominant_dim_q_K_at_q0']), 7)}, "
           f"is_hook = {rho_analysis['dominant_is_hook']}")
     for rk, rv in rho_analysis["candidate_rules"].items():
         tick = "✓" if rv["matches_obs"] else "✗"
@@ -663,7 +710,7 @@ def analyze_atom(atom: dict) -> dict:
         print(f"  ─ explicit-K heuristic ({explicit['K_word_explicit']}): "
               f"α_gap = {explicit['K_alpha_gap_explicit']:.4f}, "
               f"dominant λ* = {tuple(ex_dom)}, dim_q = "
-              f"{explicit['dominant_dim_q_explicit']:.4f}")
+              f"{mp.nstr(mpf(explicit['dominant_dim_q_explicit']), 5)}")
 
     return {
         "atom": atom["name"],
@@ -682,6 +729,7 @@ def analyze_atom(atom: dict) -> dict:
             str(lam): {
                 "chi": v["chi"],
                 "det": v["det"],
+                "det_exact": v["det_exact"],
                 "min_eig_sym": v["min_eig_sym"],
                 "psd_within_tol": v["psd_within_tol"],
             }

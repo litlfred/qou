@@ -19,7 +19,8 @@
     "papers/quantum-observable-universe/blocks/prop-schur-weyl-eightfold",
     "papers/quantum-observable-universe/blocks/rem-flavor-charge-assignments",
     "papers/quantum-observable-universe/blocks/prop-quantum-weight-multiplicities",
-    "papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality"
+    "papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality",
+    "papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-schur-weyl-eightfold",
   "cites": [

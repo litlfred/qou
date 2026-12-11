@@ -16,10 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-coxeter-geometric-representation"
   ],
-  "cites": [
-    "references/humphreys1990"
-  ],
-  "leanRef": "qou:QOU.Machinery.CoxeterParabolic.simple_injective",
+  "leanRef": "qou:QOU.Machinery.CoxeterParabolic.coxeter_geometric_representation",
   "text": "coxeter-geometric-representation-proof.md",
   "provenance": "authored"
 }

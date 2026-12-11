@@ -12,7 +12,7 @@
   ],
   "label": "tbl:skein-finiteness-bound-table2-data",
   "kind": "table",
-  "title": "Sign patterns of normal-form blocks $\\hat{V}$ and total Skein polynomials $P$ across mass number $A$",
+  "title": "Signs of the traced volumes $\\hat{V}_i$ and of $P$ (alternating filling, proton first: $\\mathfrak{p}, \\mathfrak{n}, \\mathfrak{p}, \\dots$; every $q > 1$), with the sign of the full normal-form trace from the shell-closure build",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-skein-finiteness-bound"
   ],
