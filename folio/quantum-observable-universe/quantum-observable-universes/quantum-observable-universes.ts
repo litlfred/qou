@@ -322,6 +322,11 @@ export default chapter({
       label: "sec:categorical-dirac-operator",
       blocks: [
         "categorical-dirac-operator-intro",
+        "odd-dirac-operator",
+        "odd-dirac-square-laplacian",
+        "odd-dirac-square-laplacian-proof",
+        "braiding-dirac-twist-defect",
+        "braiding-dirac-twist-defect-proof",
         "categorical-dirac-operator",
         "categorical-dirac-operator-exists",
         "categorical-dirac-operator-exists-proof",
@@ -401,6 +406,7 @@ export default chapter({
       blocks: [
         "observation-observer-colimit-intro",
         "observation",
+        "observation-photon-probe",
         "observation-energy",
         "observation-energy-proof",
         "two-observer-parallelogram",
@@ -696,6 +702,8 @@ export default chapter({
         "substrate-self-duality-physical",
         "archimedean-realisations",
         "categorical-dirac-operator-remark",
+        "braiding-dirac-transcription-remark",
+        "dirac-operator-origin-remark",
         "categorical-lagrangian-remark",
         "categorical-action-remark",
         "dirac-power-expansion-action-terms",
