@@ -38,7 +38,7 @@ import Mathlib.Tactic.Ring
 
 Second-order Taylor formula with explicit integral remainder.
 -/
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open Real MeasureTheory intervalIntegral
 
@@ -185,4 +185,4 @@ theorem abs_taylor_two_le {f f₁ f₂ f₃ : ℝ → ℝ} {a b M : ℝ}
   rw [hsub]
   exact abs_integral_sq_weight_mul_le hM hc
 
-end QOU.MathlibExt
+end MathlibExt

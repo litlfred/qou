@@ -126,22 +126,23 @@ theorem slot_window {m m₂ : ℕ} (hm : m ≤ m₂) {Y Y' W W' X X' P : A}
     cut T ((T.H m).mul_mem hY' hY) ((shifted T m).mul_mem ((shifted T m).mul_mem hPs hWs) hWs'),
     T.tr_mul_comm (P * W), ← mul_assoc]
 
-/-- **The slot expectation is the window ratio**: spectators cancel. -/
-theorem slot_window_ratio {K : Type*} [Field K] [Algebra K A] (T : MarkovTrace K A)
-    [BraidedTower T] {m m₂ : ℕ} (hm : m ≤ m₂) {Y Y' W W' X X' P : A}
+/-- **The slot expectation is the window ratio**: spectators cancel. Stated without division,
+`tr(X′W′Y′ · P · YWX) · tr(W′W) = tr(W′PW) · tr(X′W′Y′ · YWX)`; over a field with
+`tr(Y′Y), tr(XX′), tr(W′W) ≠ 0` this is the ratio identity
+`tr(X′W′Y′ · P · YWX) / tr(X′W′Y′ · YWX) = tr(W′PW) / tr(W′W)`. -/
+theorem slot_window_ratio {m m₂ : ℕ} (hm : m ≤ m₂) {Y Y' W W' X X' P : A}
     (hY : Y ∈ T.H m) (hY' : Y' ∈ T.H m)
     (hW : W ∈ T.H m₂) (hW' : W' ∈ T.H m₂) (hWs : W ∈ shifted T m) (hWs' : W' ∈ shifted T m)
     (hX : X ∈ shifted T m₂) (hX' : X' ∈ shifted T m₂)
-    (hP : P ∈ T.H m₂) (hPs : P ∈ shifted T m) (hPY : P * Y = Y * P)
-    (hYY : T.tr (Y' * Y) ≠ 0) (hXX : T.tr (X * X') ≠ 0) :
-    T.tr ((X' * W' * Y') * P * (Y * W * X)) / T.tr ((X' * W' * Y') * (Y * W * X)) =
-      T.tr (W' * P * W) / T.tr (W' * W) := by
+    (hP : P ∈ T.H m₂) (hPs : P ∈ shifted T m) (hPY : P * Y = Y * P) :
+    T.tr ((X' * W' * Y') * P * (Y * W * X)) * T.tr (W' * W) =
+      T.tr (W' * P * W) * T.tr ((X' * W' * Y') * (Y * W * X)) := by
   have h1 := slot_window T hm hY hY' hW hW' hWs hWs' hX hX' hP hPs hPY
   have h0 := slot_window T hm hY hY' hW hW' hWs hWs' hX hX' (T.H m₂).one_mem
     (shifted T m).one_mem (by rw [one_mul, mul_one])
   simp only [mul_one] at h0
   rw [h1, h0]
-  field_simp
+  ring
 
 /-! ## Bond letters -/
 

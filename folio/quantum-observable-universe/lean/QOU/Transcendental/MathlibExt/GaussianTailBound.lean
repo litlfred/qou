@@ -34,7 +34,7 @@ import QOU.Transcendental.MathlibExt.GaussianThetaBound
 Exponential tail bound for shifted discrete Gaussian sums outside a symmetric window.
 -/
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open Real
 
@@ -139,4 +139,4 @@ theorem tsum_gaussian_sub_sum_Icc_le {a c : ℝ} (ha : 0 < a) (W : ℕ) :
       ≤ Real.exp (a * c ^ 2) * Real.exp (-a * ((W : ℝ) + 1) ^ 2 / 4)
         * (1 + 2 * Real.exp (-a / 4) / (1 - Real.exp (-a / 4))) := hle
 
-end QOU.MathlibExt
+end MathlibExt

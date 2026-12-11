@@ -3,7 +3,7 @@ import Mathlib.Data.Nat.GCD.Basic
 /-!
 # B1 keystone is theorem-level at torus-knot rows
 
-Compiled formalisation of `prop:b1-torus-knot-rows-theorem`.
+Compiled formalisation of `conj:b1-torus-knot-rows-theorem`.
 Sibling docstub at `appendix-surreals/b1-torus-knot-rows-theorem.lean`.
 
 The B1 keystone holds unconditionally for every torus-knot row
@@ -14,7 +14,7 @@ of torus knots).
 
 namespace QOU.AppendixSurreals.B1TorusKnotRowsTheorem
 
-/-- Abstract context for `prop:b1-torus-knot-rows-theorem`. -/
+/-- Abstract context for `conj:b1-torus-knot-rows-theorem`. -/
 class B1TorusKnotRowsContext where
   /-- Predicate "`B1 holds unconditionally at the torus-knot row T(r, s)`". -/
   b1_holds : ℕ → ℕ → Prop
@@ -30,7 +30,7 @@ class B1TorusKnotRowsContext where
   b1_from_tate_rationality : bloch_suslin → garoufalidis_le → ∀ r s : ℕ,
     Nat.Coprime r s → 2 ≤ r → 2 ≤ s → b1_holds r s
 
-/-- **Proposition (`prop:b1-torus-knot-rows-theorem`).** -/
+/-- **Formal shadow of the conjecture (`conj:b1-torus-knot-rows-theorem`).** -/
 -- Ref: [leitner2026] quantum-observable-universe/appendix-surreals/b1-torus-knot-rows-theorem.md
 theorem b1_torus_knot_rows [ctx : B1TorusKnotRowsContext] :
     ∀ r s : ℕ, Nat.Coprime r s → 2 ≤ r → 2 ≤ s → ctx.b1_holds r s :=

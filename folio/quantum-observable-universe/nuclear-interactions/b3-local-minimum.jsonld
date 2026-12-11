@@ -12,7 +12,7 @@
   ],
   "label": "rem:b3-local-minimum",
   "kind": "remark",
-  "title": "$\\mathcal{B}_3$ is a local minimum of the categorical action",
+  "title": "$\\mathcal{B}_3$ is feasible but not selected by the confinement LP",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-confinement-lp"
   ],

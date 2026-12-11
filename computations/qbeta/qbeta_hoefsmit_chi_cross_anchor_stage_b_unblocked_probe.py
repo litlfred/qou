@@ -45,6 +45,9 @@ block; there is no anchor-specific component at the Wedderburn-block
 resolution. Stage C (N=k level extraction → c_4..c_8) is unblocked.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 
 import sys as _sys  # noqa: E402
@@ -108,7 +111,7 @@ def main() -> int:
 
     # Reference values from PR #1851 (must reproduce exactly)
     PR1851_VALUES = {
-        (3,):       +1.10997858,
+        (3,):       +_NI.Q0_PROTON_PIN_8DP,
         (2, 1):     +0.20906030,
         (1, 1, 1):  -0.90091828,
     }

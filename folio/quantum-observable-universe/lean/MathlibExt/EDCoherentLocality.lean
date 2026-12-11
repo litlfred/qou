@@ -21,7 +21,7 @@ TODO upstream: `Mathlib.Algebra.Order.Ring.Pow` — Bernoulli rational-decay hel
 
 set_option autoImplicit false
 
-namespace QOU.Archimedean.EDCoherentLocality
+namespace EDCoherentLocality
 
 section OrderedField
 
@@ -73,4 +73,4 @@ theorem overlapFromCos_le_inv (n : ℕ) {c γ : K} (hc : c ^ 2 ≤ 1 / (1 + γ ^
 
 end OrderedField
 
-end QOU.Archimedean.EDCoherentLocality
+end EDCoherentLocality

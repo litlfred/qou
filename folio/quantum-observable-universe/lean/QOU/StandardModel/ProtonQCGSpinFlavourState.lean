@@ -1,4 +1,5 @@
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Algebra.GroupWithZero.Commute
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
@@ -24,16 +25,21 @@ operator half of this conjecture therefore fails as stated, and it is not wired 
 
 namespace QOU.StandardModel.ProtonQCG
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
+
+/-! Over a commutative ring, `x⁻¹` is `Ring.inverse x` and `a / b` is `a * Ring.inverse b`; over a
+field these are the usual inverse and quotient. -/
 
 /-- `[2]_q = q + q⁻¹`. -/
-def qTwo (q : R) : R := q + q⁻¹
+noncomputable def qTwo (q : R) : R := q + Ring.inverse q
 
 /-- `[3]_q = q² + 1 + q⁻²`. -/
-def qThree (q : R) : R := q ^ 2 + 1 + q⁻¹ ^ 2
+noncomputable def qThree (q : R) : R := q ^ 2 + 1 + Ring.inverse q ^ 2
 
-theorem qTwo_sq_sub_one (q : R) (hq : q ≠ 0) : qTwo q ^ 2 - 1 = qThree q := by
-  unfold qTwo qThree; field_simp; ring
+theorem qTwo_sq_sub_one (q : R) (hq : IsUnit q) : qTwo q ^ 2 - 1 = qThree q := by
+  have h1 : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hq
+  unfold qTwo qThree
+  linear_combination (2) * h1
 
 /-- **Conjecture `ProtonQCGSpinFlavourState`.** The axial spin–flavour expectation `G` of the
 proton, computed in the `U_q(su₂) × U_q(su₂)` Clebsch–Gordan state, satisfies
@@ -46,15 +52,16 @@ class ProtonQCGSpinFlavourState (q : R) where
 
 /-- Under the conjecture, the depleted axial coupling `G · (1 − [2]_q⁻²)` equals
 `(3[3]_q − 4)/[2]_q²`. -/
-theorem gA_eq (q : R) (hq : q ≠ 0) (h2 : qTwo q ≠ 0) [c : ProtonQCGSpinFlavourState q] :
-    c.G * (1 - (qTwo q ^ 2)⁻¹) = (3 * qThree q - 4) / qTwo q ^ 2 := by
+theorem gA_eq (q : R) (hq : IsUnit q) (h2 : IsUnit (qTwo q)) [c : ProtonQCGSpinFlavourState q] :
+    c.G * (1 - Ring.inverse (qTwo q ^ 2)) = (3 * qThree q - 4) * Ring.inverse (qTwo q ^ 2) := by
   have h3 : qThree q = qTwo q ^ 2 - 1 := (qTwo_sq_sub_one q hq).symm
   have hG := c.G_mul_qThree
+  have hX : qTwo q ^ 2 * Ring.inverse (qTwo q ^ 2) = 1 := Ring.mul_inverse_cancel _ (h2.pow 2)
   rw [← hG, h3]
-  field_simp
+  linear_combination (-c.G) * hX
 
 /-- The closed form reduces to the classical `5/3` value at `q = 1`: `3 − 4/[3]_1 = 5/3`. -/
 theorem classical_limit : (3 : ℚ) - 4 / qThree (1 : ℚ) = 5 / 3 := by
-  unfold qThree; norm_num
+  unfold qThree; rw [Ring.inverse_one]; norm_num
 
 end QOU.StandardModel.ProtonQCG

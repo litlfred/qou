@@ -1,0 +1,61 @@
+import FothLeitner2003.QuaternionicMatrices
+
+/-!
+# Results [fothleitner2003] cites rather than proves
+
+Each statement here is used in [fothleitner2003, §2, §7] and is proved in the cited
+source, not in the paper. Each carries `sorry` with its `-- Ref:`. The only other
+`sorry`s in the `FothLeitner2003` library are the errata's statements as printed
+(`lemma_3_6_as_printed`, `comm_S_E_as_printed`, `comm_S_H_as_printed`, `g_as_printed`),
+each kept beside its proved correction (process `paper-erratum-formalisation`).
+
+| declaration | source |
+|---|---|
+| `bruhat_normal_form_exists` | [draxl1983], strict Bruhat normal form |
+| `bruhat_normal_form_unique` | [draxl1983], strict Bruhat normal form |
+| `iwasawa_exists` | none: stated in [fothleitner2003, §7] without proof or citation |
+
+Not stated here, recorded as gaps on issue #11246: the Dieudonné determinant
+[dieudonne1943] (Mathlib has none), the claim that `Sp(n)` has Dieudonné
+determinant 1 (uncited in the paper), and the identification of the inversion count
+of `w` with its Coxeter length [bjornerbrenti2005, §1.5].
+-/
+
+namespace FothLeitner2003
+
+open Matrix Quaternion
+
+variable {n : Type*} [DecidableEq n] [Fintype n] [LinearOrder n]
+variable {K : Type*} [DivisionRing K]
+
+/-- **Strict Bruhat normal form, existence** [fothleitner2003, §2]: every invertible
+matrix over a division ring is `U D P_w V` with `U ∈ 𝒰`, `D ∈ 𝒟`, `V ∈ 𝒱_w`. -/
+theorem bruhat_normal_form_exists (G : Matrix n n K) (hG : IsUnit G) :
+    ∃ (U D : Matrix n n K) (w : Equiv.Perm n) (V : Matrix n n K),
+      U ∈ (UU : Set (Matrix n n K)) ∧ D ∈ (DD : Set (Matrix n n K)) ∧
+      V ∈ (VV w : Set (Matrix n n K)) ∧ G = U * D * paperPerm w * V := by
+  -- Ref: [draxl1983] P. K. Draxl, Skew Fields, LMS Lecture Note Ser. 81 (1983), strict Bruhat normal form; section not checked here
+  sorry
+
+/-- **Strict Bruhat normal form, uniqueness** [fothleitner2003, §2]: "all the matrices are
+uniquely determined". -/
+theorem bruhat_normal_form_unique {U D V U' D' V' : Matrix n n K} {w w' : Equiv.Perm n}
+    (hU : U ∈ (UU : Set (Matrix n n K))) (hD : D ∈ (DD : Set (Matrix n n K)))
+    (hV : V ∈ (VV w : Set (Matrix n n K)))
+    (hU' : U' ∈ (UU : Set (Matrix n n K))) (hD' : D' ∈ (DD : Set (Matrix n n K)))
+    (hV' : V' ∈ (VV w' : Set (Matrix n n K)))
+    (h : U * D * paperPerm w * V = U' * D' * paperPerm w' * V') :
+    U = U' ∧ D = D' ∧ w = w' ∧ V = V' := by
+  -- Ref: [draxl1983] P. K. Draxl, Skew Fields, LMS Lecture Note Ser. 81 (1983), strict Bruhat normal form; section not checked here
+  sorry
+
+/-- **Iwasawa decomposition** `GL_n(ℍ) = ℛ 𝒰 Sp(n)` [fothleitner2003, §7], with `ℛ` the
+positive real diagonal matrices. The paper states this without proof or citation. -/
+theorem iwasawa_exists (G : Matrix n n ℍ[ℝ]) (hG : IsUnit G) :
+    ∃ (r : n → ℝ) (U : Matrix n n ℍ[ℝ]) (k : Matrix n n ℍ[ℝ]),
+      (∀ i, 0 < r i) ∧ U ∈ (UU : Set (Matrix n n ℍ[ℝ])) ∧ k ∈ Sp n ∧
+      G = diagonal (fun i => (r i : ℍ[ℝ])) * U * k := by
+  -- Ref: [fothleitner2003] §7, stated without proof or citation (Gram–Schmidt over ℍ); flagged for adjudication on #11246
+  sorry
+
+end FothLeitner2003

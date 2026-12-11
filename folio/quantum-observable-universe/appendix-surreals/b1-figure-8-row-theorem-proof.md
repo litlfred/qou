@@ -1,46 +1,11 @@
-**Proof sketch.** The argument is incomplete at Step 3: the value $2D(\zeta_6)$ of the Markov-trace pairing of $e_{(2,2)}$ with $\mathrm{Li}_2^q(\zeta_6)$ is stated rather than computed, and the conclusion rests on that evaluation.
+**Argument.** The claim has two halves. That the depth-2 quotient over $F = \mathbb{Q}(\zeta_6)$ is a single line, spanned by the class of $\mathrm{Vol}(4_1)$, follows from classical theorems. That the particular element $\tau_{\mathrm{arch}}(e_{(2,2)} \cdot \mathrm{Li}_2^q(\zeta_6))$ is a non-zero point of that line is where the hypothesis of the statement, the trace evaluation, enters.
 
-**Step 1.** [Depth-2 identification of $G^{(2)}(\mathcal{H}_q)$ with $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$](#prop:depth-2-identification-bloch-suslin)
-establishes that, *over any number field $F$*, the depth-2
-grouplike image $\tau_{\mathrm{arch}}(G^{(2)}|_F) / \mathcal{P}_1$ is
-isomorphic to $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$ via the
-Bloch–Suslin regulator.
+**The depth-2 quotient over $F$ is a line.** Granting [the depth-2 identification of $G^{(2)}(\mathcal{H}_q)$ with $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$](#conj:depth-2-identification-bloch-suslin), the archimedean image of depth-2 grouplikes over a number field $F$, taken modulo $\mathcal{P}_1$, is identified with $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$, and the identification is compatible with the Bloch--Suslin regulator built from the Bloch--Wigner dilogarithm $D$ \cite{suslin1991, bloch2000}. The field $\mathbb{Q}(\sqrt{-3})$ has one complex place, so Borel's theorem gives $\dim_\mathbb{Q} K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q} = 1$ ([explicit Borel dimensions](#prop:borel-partial-resolution)). The regulator of the Bloch-group element $[\zeta_6]$ is $D(\zeta_6) = \mathrm{Cl}_2(\pi/3) \ne 0$, so this line is $\mathbb{Q} \cdot D(\zeta_6)$. Every element of the depth-2 image over $F$ is therefore a rational multiple of $D(\zeta_6)$, and any non-zero one generates the quotient.
 
-**Step 2.** For $F = \mathbb{Q}(\zeta_6) = \mathbb{Q}(\sqrt{-3})$:
-$\dim_\mathbb{Q} K_3^{\mathrm{ind}}(\mathbb{Q}(\zeta_6)) \otimes \mathbb{Q} = 1$
-([Borel's theorem partially discharges the depth correspondence's sharpness target — explicit dimensions](#prop:borel-partial-resolution)).
-The Bloch–Suslin regulator's image is the $\mathbb{Q}$-line spanned
-by $D(\zeta_6) = \mathrm{Cl}_2(\pi/3)$.
+**The line is the volume line.** The figure-eight complement is glued from two regular ideal tetrahedra with shape $\zeta_6$ \cite{thurston1978}, each of volume $D(\zeta_6)$ \cite{milnor1982}, so $\mathrm{Vol}(S^3 \setminus 4_1) = 2\,D(\zeta_6) = 2\,\mathrm{Cl}_2(\pi/3)$. Hence $[\mathrm{Vol}(4_1)] = 2[D(\zeta_6)]$ spans the same line in $\mathcal{P}_2/\mathcal{P}_1$. The same number appears on the quantum side: Murakami--Murakami identify Kashaev's invariant with $J^{(N)}_{4_1}(e^{2\pi i/N})$ \cite[Theorem~4.9]{murakami-murakami2001}, and the volume limit $\tfrac{2\pi}{N}\log|J^{(N)}_{4_1}(e^{2\pi i/N})| \to \mathrm{Vol}(4_1)$ is proved for $4_1$ by a saddle-point analysis of the Faddeev--Kashaev quantum dilogarithm \cite{andersen-hansen2006, murakami2008-acta-vietnam}. This asymptotic is what ties the depth-2 class to the coloured Jones data of $4_1$ rather than to an arbitrary element of the line.
 
-**Step 3.** The pairing of $e_{(2,2)} \in Z(H_4(q))$ with
-$\mathrm{Li}_2^q(\zeta_6) \in G^{(2)}(\mathcal{H}_q)$ via the
-Markov trace yields, after Hoefsmit + Schur–Weyl combinatorics, the
-specific number $2 D(\zeta_6) = 2\,\mathrm{Cl}_2(\pi/3)$.
+**The element on the line.** It remains to place $\tau_{\mathrm{arch}}(e_{(2,2)} \cdot \mathrm{Li}_2^q(\zeta_6))$ on this line away from $0$. It is an element of depth 2 over $F$: $\mathrm{Li}_2^q(\zeta_6)$ is a depth-2 grouplike and $e_{(2,2)} \in Z(H_4(q))$ is the central idempotent of the dominant cell of $4_1$. Being in the depth-2 image, it is a rational multiple of $D(\zeta_6)$ by the first step. The hypothesis says which multiple: the Markov-trace pairing of $e_{(2,2)}$ with $\mathrm{Li}_2^q(\zeta_6)$ is $2\,D(\zeta_6)$. So the image is non-zero and equals $\mathrm{Vol}(4_1)$, and it generates $[\mathrm{Vol}(4_1)]$ in $\mathcal{P}_2/\mathcal{P}_1$. Only non-vanishing is needed for generation; the exact factor $2$ is what makes the generator coincide with the volume itself. The trace evaluation is not derived here.
 
-**Step 4.** By the colored-Jones specialization identity $\langle 4_1\rangle_N = J_{4_1}^{(N)}(e^{2\pi i/N})$ of Murakami--Murakami \cite[Theorem~4.9]{murakami-murakami2001} together with the proved figure-eight asymptotic limit \cite{andersen-hansen2006, murakami2008-acta-vietnam}:
+The argument uses no part of Goncharov's or Beilinson's conjectures: depth 2 needs only the Bloch--Suslin and Borel theorems, which is why the figure-8 row is reachable while rows that need a depth-3 Chern--Simons partner are not.
 
-$$
-  \lim_{N \to \infty} \frac{2\pi}{N} \log\!\bigl|J_{4_1}^{(N)}(e^{2\pi i/N})\bigr|
-  \;=\;
-  \mathrm{Vol}(S^3 \setminus 4_1)
-  \;=\;
-  2\,\mathrm{Cl}_2(\pi/3).
-$$
-
-The asymptotic is proved via Faddeev--Kashaev quantum-dilogarithm
-expansion and saddle-point analysis \cite{andersen-hansen2006, murakami2008-acta-vietnam}.
-
-**Step 5 (combination).** Steps 1–3 give: $\tau_{\mathrm{arch}}(e_{(2,2)} \cdot
-\mathrm{Li}_2^q(\zeta_6)) = 2\,\mathrm{Cl}_2(\pi/3)$ matches the
-Bloch–Suslin regulator image. Step 4 confirms this is precisely
-$\mathrm{Vol}(4_1)$, the geometric invariant the Volume
-Conjecture predicts. Granted Step 3, the depth correspondence at this row follows:
-
-- Depth match (yes, by construction): $\mathrm{Li}_2^q$ at depth 2,
-  $\mathrm{Vol}(4_1)$ at Goncharov depth 2.
-- Value match (yes, Steps 3 and 4).
-- Inclusion (yes, Step 1).
-- Strong sharpness at this row (yes, Step 2 — Borel-rank is 1, exactly
-  matching the line spanned by $\mathrm{Vol}(4_1)$).
-
-$\square$
+Apart from the depth-2 identification, which is itself a conjecture, and the trace evaluation, which is assumed, every input is a cited theorem.

@@ -1,4 +1,4 @@
-The [motivic perpetual obstruction theorem](#thm:motivic-perpetual-obstruction)
+The [motivic perpetual obstruction conjecture, Euler form](#conj:motivic-perpetual-obstruction-euler)
 asserts that the :refterm[aether]{#aether}'s :refterm[motivic Galois character]{#motivic-galois-character} is non-trivial at
 every finite place $p \nmid \chi(A)$, so the obstruction $\kappa_n$ is
 non-trivial at every Kummer level $n \nmid \chi(A)$, an infinite
@@ -45,7 +45,7 @@ value group.
 **Scope.** The equivalence is a re-grading, not a new theorem. By
 Mostow rigidity the volume series $\mathrm{Vol} = \sum_n \Phi_n$
 converges in $\mathbb{R}$ ([Chern–Simons evaluation
-faithfulness](#prop:cs-evaluation-faithfulness)), so the archimedean
+faithfulness](#conj:cs-evaluation-faithfulness)), so the archimedean
 value is recovered by the standard part and no surreal arithmetic is
 needed to evaluate it. The depth-$\omega$ statement is a single graded
 witness for perpetuity — the narrowing — not an archimedean

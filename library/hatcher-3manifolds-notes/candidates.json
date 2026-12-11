@@ -1,0 +1,20 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "hatcher-3manifolds-notes",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/3M.pdf",
+  "sha256": "f3781c43b4ed981f98fab36761d5eefe92bb53cc1a7100a0146954f9af5a029b"
+ },
+ "provenance": {
+  "title": "Notes on basic 3-manifold topology",
+  "year": null
+ },
+ "disposition": "result index only: no result formalised or cited yet",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

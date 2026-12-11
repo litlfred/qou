@@ -1,0 +1,20 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "qi-et-al2014-geiger-nuttall",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/1405.5633v1.pdf",
+  "sha256": "9d767cf4fbe6ba4c852de9e2e27b96c3235189f864918e10baa62330e32dc2a6"
+ },
+ "provenance": {
+  "title": "On the validity of the Geiger-Nuttall alpha-decay law and its microscopic basis",
+  "year": 2014
+ },
+ "disposition": "result index only: no result formalised or cited yet",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

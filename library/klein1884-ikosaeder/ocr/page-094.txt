@@ -1,0 +1,50 @@
+unserer Fundamentalaufgaben. 85
+
+lernen*). Es seien R und R, zwei rationale Functionen der x, und
+es bleibe R bei allen Vertauschungen ungeändert, welche die zu R,
+gehörige Gruppe ausmachen (womit natürlich noch nicht gesagt ist,
+dass R zu derselben Gruppe gehören muss). Es seien ferner s,, 5, 5
+die elementaren Potenzsummen:
+
+(di) = Die, = De, Eee = De.
+
+Dann behauptet der genannte Satz, dass R als rationale Function
+von R, und s,, Sg, * * $„ dargestellt werden kann. Wir können diesen
+Satz leicht noch verallgemeinern, indem wir uns statt R, eine Anzahl
+rationaler Functionen: R,, R, - - - gegeben denken und annehmen,
+dass R bei allen denjenigen Vertauschungen ungeändert bleibt, die
+gleichzeitig R,, Rz - * - - ungeändert lassen. Dann wird R eine
+rationale Function von R,, Rz - - - und den 5, Sg, * '* 5» sein. In der
+That können wir aus den R,, R,, - - - eine rationale Function R’
+der x rational zusammensetzen, welche nur bei solchen Vertauschungen
+der x ungeändert bleibt, die R,, R,, - - - simultan ungeändert lassen.
+Nach der ersten Fassung, die wir dem Satze des Lagrange ertheilten,
+wird dann R durch dieses R’ und übrigens die s,, $, -- $„ rational
+dargestellt werden können, womit unsere neue Behauptung eo ipso
+erwiesen ist.
+
+Jetzt sei die Gleichung n‘® Grades gegeben:
+
+f (@) =0,
+
+deren Wurzeln die bisher betrachteten x,, &, ' ' * %-ı sein sollen.
+So kennen wir jedenfalls die Werthe der s; (1) und hieraus durch ratio-
+nale Rechnungsoperationen überhaupt die rationalen, symmetrischen
+Funetionen der x. Aber es kann sein, dass uns irgendwelche unsym-
+metrische Functionen der x: R,, R,, : - : gegeben sind. Dann können
+wir auf Grund des erweiterten Lagrange’schen Satzes überhaupt jede
+Function R der & in rationaler Weise berechnen, welche bei allen Ver-
+tauschungen invariant bleibt, die gleichzeitig R,, R,, - - - - ungeändert
+‚lassen. Es werden also allemal diejenigen rationalen Functionen der x und
+nur diejenigen, wie wir sagen wollen, rational bekannt sein, welche
+bei einer bestimmten Gruppe von Vertauschungen der & ungeändert bleiben.
+
+Die hiermit skizzirte Theorie gilt zunächst, wie wir sagten, für
+durchaus variable x. Die Sache ist nun aber die, dass auch in jedem
+speciellen Falle eine analoge Theorie existir. Wenn wir in einem
+solchen Falle von einer Function sagen, dass sie bei gewissen Ver-
+tauschungen ungeändert bleibt, so verstehen wir darunter, dass sie
+
+*) Reflexions sur la resolution algebrique des quations, M&moires de l’Aca-
+demie de Berlin, t. III (1770—71), oder Oeuvres, t. III (g 100 der Abhandlung).
+

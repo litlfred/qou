@@ -13,7 +13,7 @@
     `Λ''(t) = -cot t` on `(0, π)`.
   * This file (T3-plumbing) runs the multivariable second-derivative test: the
     Lobachevsky volume `V(α, β) = Λ(α) + Λ(β) + Λ(π-α-β)` is `StrictConcaveOn` the
-    open angle simplex `{α > 0, β > 0, α + β < π}`.
+    open angle simplex `{α > 0, β α + < π}`.
 
   THE ARGUMENT.  There is no multivariable Hessian-test lemma in Mathlib, so the
   concavity is reduced to lines.  Fix a base point `x` and direction `v = y - x`,
@@ -66,9 +66,10 @@ import QOU.Transcendental.BraidKnotOctonion.LobachevskyDerivative
 import QOU.Transcendental.MathlibExt.IdealTetrahedronConcavity
 
 namespace QOU.Archimedean
+open _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller
 
 open Real Set
-open QOU.Archimedean.IdealTetrahedronConcavity
+open _root_.IdealTetrahedronConcavity
 
 /-- The Lobachevsky volume of the ideal tetrahedron with angle coordinates
 `(p.1, p.2)` (third angle `π - p.1 - p.2`): `V(α,β) = Λ(α) + Λ(β) + Λ(π-α-β)`. -/

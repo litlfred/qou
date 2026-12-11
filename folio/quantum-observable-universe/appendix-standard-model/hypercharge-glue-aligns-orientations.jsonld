@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-hypercharge-glue-aligns-orientations",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:hypercharge-glue-aligns-orientations",
+  "kind": "proposition",
+  "title": "The hypercharge glue aligns the orientations of its three factors",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-hypercharge-glue-witt-class",
+    "papers/quantum-observable-universe/blocks/prop-hypercharge-sign-is-bring-orientation"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "braided-fusion",
+    "witt-group"
+  ],
+  "leanRef": "qou:QOU.StandardModel.HyperchargeWitt.glue_orientations_iff",
+  "text": "hypercharge-glue-aligns-orientations.md",
+  "provenance": "authored"
+}

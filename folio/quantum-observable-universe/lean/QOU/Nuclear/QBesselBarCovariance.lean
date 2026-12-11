@@ -52,7 +52,7 @@ variable {K : Type*} [Field K]
 
 /-- The coefficient ratio `ρ_k = c_{k+1}/c_k` of the Hahn–Exton q-Bessel argument
 recurrence (★), with `a = q^{ν+1}` the order parameter. -/
-noncomputable def heckeCoeffRatio (k : ℕ) (q a : K) : K :=
+def heckeCoeffRatio (k : ℕ) (q a : K) : K :=
   -q ^ k / ((1 - q ^ (k + 1)) * (1 - a * q ^ k))
 
 /-- **Bar-covariance of the q-Bessel coefficient ratio.**

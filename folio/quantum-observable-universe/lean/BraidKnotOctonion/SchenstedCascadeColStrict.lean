@@ -35,7 +35,8 @@ general `n` are the remainder of epic `qou-nrex`. Nothing here claims them.
 Pure combinatorics on `ℕ`; nothing archimedean.
 -/
 
-namespace QOU.Mathlib.Schensted
+namespace Schensted
+open _root_.QOU.Mathlib
 
 /-- **Row `i` is a corner**: the row below is strictly shorter. Out-of-range rows read as `[]`, so
 the last row of a tableau is a corner and an out-of-range index is not. -/
@@ -344,4 +345,4 @@ theorem isCorner_last {T : List (List ℕ)} (hne : NoEmptyRows T) (h : T ≠ [])
   rw [getD_row_eq (by omega : T.length - 1 < T.length)]
   exact hne _ (List.getElem_mem _)
 
-end QOU.Mathlib.Schensted
+end Schensted

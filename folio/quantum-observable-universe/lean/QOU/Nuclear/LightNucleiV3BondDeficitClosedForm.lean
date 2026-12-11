@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import BraidKnotOctonion.BorromeanMarkovTrace
 import QOU.Nuclear.DeuteronBondDrop
-import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.Order.Ring.Abs
+import Mathlib.Algebra.GroupWithZero.Units.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
@@ -16,8 +16,9 @@ import Mathlib.Tactic.Ring
 # Light-Nuclei `V³` Bond Deficit Closed Form & Proton-`q₀` `0.0021 · E` Cap (`qou-7g4i`)
 
 Derives from first principles on the Iwahori–Hecke permutation-basis Ocneanu/Markov trace
-over arbitrary `[CommRing R]`, `[Field F]`, and strict ordered fields
-`[Field K] [LinearOrder K] [IsStrictOrderedRing K]` (`0 sorry`, `0` custom axioms,
+over arbitrary `[CommRing R]` and strict ordered commutative rings
+`[CommRing K] [LinearOrder K] [IsStrictOrderedRing K]` (§7c: `⁻¹` and `/` are `Ring.inverse` of
+units, rational bounds carry cleared integer denominators; `0 sorry`, `0` custom axioms,
 `0` `ℝ`/`ℂ` imports, `0` unproved trace hypotheses; Ref: bean `qou-7g4i`, parent `qou-myts`):
 
 1. **§1 — Exact Generic-`(z, h)` Markov Traces of `V₀³` and `V₁³ · V₀³` over `[CommRing R]`:**
@@ -42,14 +43,16 @@ over arbitrary `[CommRing R]`, `[Field F]`, and strict ordered fields
      `QOU.BraidsAndKnots.IsBorromeanMarkovTrace h (trV3Core z h)`) and
      `(h² + 4) * trV3TwoBond z h = 4 + h² - 6h⁴ - 5h⁶ - h⁸`, whence
      `(h² + 4) * (trV3Core z h - trV3TwoBond z h) = h⁴ (1 + h²) (3 + h²)`.
-   - Over `[Field F]`, discharges the trace hypotheses of `QOU.Nuclear.DeuteronBondDrop.one_sub_ratio`
+   - Over `[CommRing F]` with `q`, `q² + 1` and the denominator units, discharges the trace hypotheses of `QOU.Nuclear.DeuteronBondDrop.one_sub_ratio`
      unconditionally (`v3_bond_deficit_closed_form_field`):
      `1 - trV3TwoBond z h / trV3Core z h = h⁴ (1 + h²) (3 + h²) / (4 + h² - 3h⁴ - h⁶)`,
      and proves the `ℝ`-free `h⁴, h⁶` remainder identity (`v3_bond_deficit_h4_h6_jet`).
 
-3. **§3 — Strict Ordered-Field Proton-`q₀` Enclosure & Algebraic `B₂ < 0.0021 · E` No-Go:**
-   - On the rational substrate bracket `110997 / 100000 ≤ q ≤ 110998 / 100000`, proves over any
-     strict ordered field `[Field K] [LinearOrder K] [IsStrictOrderedRing K]` (`0` `Real.log`):
+3. **§3 — Strict Ordered-Ring Proton-`q₀` Enclosure & Algebraic `B₂ < 0.0021 · E` No-Go:**
+   - On the rational substrate bracket `110997 ≤ 100000 q ≤ 110998`, proves over any strict
+     ordered commutative ring `[CommRing K] [LinearOrder K] [IsStrictOrderedRing K]` in which `q`,
+     `q² + 1` and the two trace denominators are units (automatic over a field; `0` `Real.log`),
+     with each rational bound below stated with its denominator cleared:
      - `1501 / 1000000 < 1 - r₂ < 1504 / 1000000 < 21 / 10000`,
      - `1503 / 1000000 < (1 - r₂) / r₂ < 1507 / 1000000 < 21 / 10000`,
      - for every energy unit `0 < E` and every readout `L : K → K` bounded above by the
@@ -423,298 +426,236 @@ theorem v3BondDeficit_convD_commRing {R : Type*} [CommRing R]
     QOU.BraidsAndKnots.trM_borromean_den QOU.BraidsAndKnots.trM_borromean_num
   exact hc1
 
-/-- **Unconditional `[Field F]` Closed Form of `1 - r₂` (`qou-7g4i`):**
+/-- `Ring.inverse a = b` from `a * b = 1` in a commutative ring. -/
+private theorem inverse_eq_of_mul_eq_one {F : Type*} [CommRing F] {a b : F} (h : a * b = 1) :
+    Ring.inverse a = b := by
+  have := Ring.inverse_unit (⟨a, b, h, by rw [mul_comm]; exact h⟩ : Fˣ)
+  simpa using this
+
+/-- **Unconditional Closed Form of `1 - r₂` (`qou-7g4i`, `[CommRing F]`, §7c):**
 At `z_D = q³ / (q² + 1)` and `h = q - q⁻¹`, the normalized Markov ratio
 `r₂ := tr₄(V₁³ · V₀³) / tr₃(V₀³)` satisfies
 `1 - r₂ = h⁴ (1 + h²) (3 + h²) / (4 + h² - 3h⁴ - h⁶)`
-with both trace hypotheses of `QOU.Nuclear.DeuteronBondDrop.one_sub_ratio` proved directly from
-`trV3Core` and `trV3TwoBond`. -/
-theorem v3_bond_deficit_closed_form_field {F : Type*} [Field F] (q : F)
-    (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
-    (hden : 4 + (q - q⁻¹) ^ 2 - 3 * (q - q⁻¹) ^ 4 - (q - q⁻¹) ^ 6 ≠ 0) :
-    let h := q - q⁻¹
-    let z := q ^ 3 / (q ^ 2 + 1)
-    1 - trV3TwoBond z h / trV3Core z h =
-      h ^ 4 * (1 + h ^ 2) * (3 + h ^ 2) / (4 + h ^ 2 - 3 * h ^ 4 - h ^ 6) := by
+(`⁻¹` and `/` are `Ring.inverse` of units) with both trace hypotheses of
+`QOU.Nuclear.DeuteronBondDrop.one_sub_ratio` proved directly from `trV3Core` and `trV3TwoBond`. -/
+theorem v3_bond_deficit_closed_form_field {F : Type*} [CommRing F] (q : F)
+    (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1))
+    (hden : IsUnit (4 + (q - Ring.inverse q) ^ 2 - 3 * (q - Ring.inverse q) ^ 4 -
+      (q - Ring.inverse q) ^ 6)) :
+    let h := q - Ring.inverse q
+    let z := q ^ 3 * Ring.inverse (q ^ 2 + 1)
+    1 - trV3TwoBond z h * Ring.inverse (trV3Core z h) =
+      h ^ 4 * (1 + h ^ 2) * (3 + h ^ 2) * Ring.inverse (4 + h ^ 2 - 3 * h ^ 4 - h ^ 6) := by
   intro h z
-  have hqi : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
-  have hz : z * (q ^ 2 + 1) = q ^ 3 := div_mul_cancel₀ (q ^ 3) hq2
-  have hh2_4 : h ^ 2 + 4 ≠ 0 := by
-    have heq : h ^ 2 + 4 = (q ^ 2 + 1) ^ 2 / q ^ 2 := by
-      unfold h
-      field_simp [hq]
-      ring
-    rw [heq]
-    exact div_ne_zero (pow_ne_zero 2 hq2) (pow_ne_zero 2 hq)
-  obtain ⟨hc1, _, hc2, _, hc4⟩ := v3BondDeficit_convD_commRing q q⁻¹ z h hqi hz rfl
-  generalize ht1_gen : trV3Core z h = t₁ at hc1 hc4 ⊢
-  generalize ht4_gen : trV3TwoBond z h = t₄ at hc2 hc4 ⊢
-  have h4h : 4 + h ^ 2 ≠ 0 := by
-    intro h0; apply hh2_4; linear_combination h0
-  have ht1 : t₁ = 1 - (h ^ 2) ^ 2 * (3 + h ^ 2) / (4 + h ^ 2) := by
-    rw [one_sub_div h4h, eq_div_iff h4h]
-    linear_combination hc1
-  have ht4 : t₄ = 1 - (h ^ 2) ^ 2 * (3 + h ^ 2) * (2 + h ^ 2) / (4 + h ^ 2) := by
-    rw [one_sub_div h4h, eq_div_iff h4h]
-    linear_combination hc2
-  have hd1 : 4 + h ^ 2 - 3 * (h ^ 2) ^ 2 - (h ^ 2) ^ 3 ≠ 0 := by
-    intro h0; apply hden; linear_combination h0
-  have hmain := QOU.Nuclear.DeuteronBondDrop.one_sub_ratio (h ^ 2) t₁ t₄ h4h hd1 ht1 ht4
-  have hnum_pow : (h ^ 2) ^ 2 * (1 + h ^ 2) * (3 + h ^ 2) = h ^ 4 * (1 + h ^ 2) * (3 + h ^ 2) := by
-    ring
-  have hden_pow : 4 + h ^ 2 - 3 * (h ^ 2) ^ 2 - (h ^ 2) ^ 3 = 4 + h ^ 2 - 3 * h ^ 4 - h ^ 6 := by
-    ring
-  rw [hmain, hnum_pow, hden_pow]
+  have hqi : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hq
+  have hz : z * (q ^ 2 + 1) = q ^ 3 := by
+    simp only [z]; rw [mul_assoc, Ring.inverse_mul_cancel _ hq2, mul_one]
+  obtain ⟨hc1, _, hc2, _, _⟩ := v3BondDeficit_convD_commRing q (Ring.inverse q) z h hqi hz rfl
+  have ht1u : IsUnit (trV3Core z h) := isUnit_of_mul_isUnit_right (by rw [hc1]; exact hden)
+  have e1 := Ring.mul_inverse_cancel _ ht1u
+  have eD : (4 + h ^ 2 - 3 * h ^ 4 - h ^ 6) * Ring.inverse (4 + h ^ 2 - 3 * h ^ 4 - h ^ 6) = 1 :=
+    Ring.mul_inverse_cancel _ hden
+  generalize Ring.inverse (trV3Core z h) = i₁ at e1 ⊢
+  generalize Ring.inverse (4 + h ^ 2 - 3 * h ^ 4 - h ^ 6) = iD at eD ⊢
+  generalize trV3Core z h = t₁ at hc1 e1 ⊢
+  generalize trV3TwoBond z h = t₄ at hc2 ⊢
+  clear_value h z
+  linear_combination (-1 + t₄ * i₁) * eD - iD * hc2 - t₄ * (h ^ 2 + 4) * iD * e1 +
+    t₄ * i₁ * iD * hc1
 
-/-- **`ℝ`-Free `[Field F]` `h⁴, h⁶` Jet Identity for `1 - r₂`:**
-Generalizes `QOU.Nuclear.BondH4Additivity.one_sub_r₂_expansion` to any field `[Field F]` with
-`(4 : F) ≠ 0`, isolating the leading `(3 / 4) h⁴` and `(13 / 16) h⁶` coefficients. -/
-theorem v3_bond_deficit_h4_h6_jet {F : Type*} [Field F] (h : F)
-    (h4 : (4 : F) ≠ 0) (hd : 4 + h ^ 2 - 3 * h ^ 4 - h ^ 6 ≠ 0) :
-    h ^ 4 * (1 + h ^ 2) * (3 + h ^ 2) / (4 + h ^ 2 - 3 * h ^ 4 - h ^ 6) - (3 / 4) * h ^ 4 =
-      h ^ 6 * (13 + 13 * h ^ 2 + 3 * h ^ 4) / (4 * (4 + h ^ 2 - 3 * h ^ 4 - h ^ 6)) := by
-  set D : F := 4 + h ^ 2 - 3 * h ^ 4 - h ^ 6
-  have h4d : 4 * D ≠ 0 := mul_ne_zero h4 hd
-  apply mul_left_cancel₀ h4d
-  have hL1 : (4 * D) * (h ^ 4 * (1 + h ^ 2) * (3 + h ^ 2) / D) =
-      4 * (h ^ 4 * (1 + h ^ 2) * (3 + h ^ 2)) := by
-    rw [mul_assoc, mul_div_cancel₀ _ hd]
-  have hL2 : (4 * D) * ((3 / 4 : F) * h ^ 4) = D * (3 * h ^ 4) := by
-    calc
-      (4 * D) * ((3 / 4 : F) * h ^ 4) = D * ((4 * (3 / 4 : F)) * h ^ 4) := by ring
-      _ = D * (3 * h ^ 4) := by rw [mul_div_cancel₀ (3 : F) h4]
-  rw [mul_sub, hL1, hL2, mul_div_cancel₀ _ h4d]
-  unfold D
-  ring
+/-- **`ℝ`-Free `h⁴, h⁶` Jet Identity for `1 - r₂` (`[CommRing F]`, §7c):**
+Generalizes `QOU.Nuclear.BondH4Additivity.one_sub_r₂_expansion` to any commutative ring in which
+`4` and the denominator are units, isolating the leading `(3 / 4) h⁴` and `(13 / 16) h⁶`
+coefficients. -/
+theorem v3_bond_deficit_h4_h6_jet {F : Type*} [CommRing F] (h : F)
+    (h4 : IsUnit (4 : F)) (hd : IsUnit (4 + h ^ 2 - 3 * h ^ 4 - h ^ 6)) :
+    h ^ 4 * (1 + h ^ 2) * (3 + h ^ 2) * Ring.inverse (4 + h ^ 2 - 3 * h ^ 4 - h ^ 6) -
+        (3 * Ring.inverse 4) * h ^ 4 =
+      h ^ 6 * (13 + 13 * h ^ 2 + 3 * h ^ 4) *
+        Ring.inverse (4 * (4 + h ^ 2 - 3 * h ^ 4 - h ^ 6)) := by
+  have e4 := Ring.mul_inverse_cancel _ h4
+  have eD := Ring.mul_inverse_cancel _ hd
+  rw [Ring.mul_inverse_rev]
+  · linear_combination (h^4*(3*h^6*Ring.inverse 4*Ring.inverse (4 + h ^ 2 - 3 * h ^ 4 - h ^ 6)
+      + 9*h^4*Ring.inverse 4*Ring.inverse (4 + h ^ 2 - 3 * h ^ 4 - h ^ 6) - h^4*Ring.inverse (4
+      + h ^ 2 - 3 * h ^ 4 - h ^ 6) - 3*h^2*Ring.inverse 4*Ring.inverse (4
+      + h ^ 2 - 3 * h ^ 4 - h ^ 6) - 4*h^2*Ring.inverse (4
+      + h ^ 2 - 3 * h ^ 4 - h ^ 6) - 12*Ring.inverse 4*Ring.inverse (4
+      + h ^ 2 - 3 * h ^ 4 - h ^ 6) + 3*Ring.inverse 4 - 3*Ring.inverse (4
+      + h ^ 2 - 3 * h ^ 4 - h ^ 6))) * e4 + (12*h^4*Ring.inverse 4^2) * eD
 
 end ConventionDSpecialization
 
-/-! ## §3. Strict Ordered-Field Proton-`q₀` Enclosure & Algebraic `B₂ < 0.0021 · E` No-Go -/
+/-! ## §3. Strict Ordered-Ring Proton-`q₀` Enclosure & Algebraic `B₂ < 0.0021 · E` No-Go -/
 
 section ProtonEnclosureAndCap
 
-/-- Exact rational closed-form expression for `1 - r₂(h)` over a field `K`. -/
-def v3BondDeficit {K : Type*} [Field K] (h : K) : K :=
-  h ^ 4 * (1 + h ^ 2) * (3 + h ^ 2) / (4 + h ^ 2 - 3 * h ^ 4 - h ^ 6)
+/-- Exact closed-form expression for `1 - r₂(h)` over a commutative ring (`/` is `Ring.inverse`). -/
+noncomputable def v3BondDeficit {K : Type*} [CommRing K] (h : K) : K :=
+  h ^ 4 * (1 + h ^ 2) * (3 + h ^ 2) * Ring.inverse (4 + h ^ 2 - 3 * h ^ 4 - h ^ 6)
 
-/-- Exact rational closed-form expression for `r₂(h)` over a field `K`. -/
-def v3BondRatio {K : Type*} [Field K] (h : K) : K :=
-  (4 + h ^ 2 - 6 * h ^ 4 - 5 * h ^ 6 - h ^ 8) / (4 + h ^ 2 - 3 * h ^ 4 - h ^ 6)
+/-- Exact closed-form expression for `r₂(h)` over a commutative ring (`/` is `Ring.inverse`). -/
+noncomputable def v3BondRatio {K : Type*} [CommRing K] (h : K) : K :=
+  (4 + h ^ 2 - 6 * h ^ 4 - 5 * h ^ 6 - h ^ 8) * Ring.inverse (4 + h ^ 2 - 3 * h ^ 4 - h ^ 6)
 
+set_option maxHeartbeats 1600000 in
 /-- **Proton-`q₀` Rational Enclosure & `B₂ < 0.0021 · E` Single-Bond No-Go (`qou-7g4i`, `0` `Real.log`):**
-Over any strict ordered field `[Field K] [LinearOrder K] [IsStrictOrderedRing K]`, for every
-`q : K` in the rational proton-pin enclosure `110997 / 100000 ≤ q ≤ 110998 / 100000`, writing
+Over any strict ordered commutative ring `[CommRing K] [LinearOrder K] [IsStrictOrderedRing K]`
+(§7c: rational bounds are stated with cleared integer denominators, and `q`, `q² + 1` and the two
+trace denominators are units; over an ordered field all four unit hypotheses hold automatically),
+for every `q` in the proton-pin enclosure `110997 ≤ 100000 q ≤ 110998`, writing
 `h := q - q⁻¹`, `z := q³ / (q² + 1)`, and `r₂ := trV3TwoBond z h / trV3Core z h`:
 1. `0 < trV3Core z h`, `0 < r₂`, `r₂ < 1`, and `1 - r₂ = v3BondDeficit h`;
-2. `(1501 / 1000000 : K) < 1 - r₂` and `1 - r₂ < (1504 / 1000000 : K) < (21 / 10000 : K)`;
-3. `(1503 / 1000000 : K) < (1 - r₂) / r₂` and `(1 - r₂) / r₂ < (1507 / 1000000 : K) < (21 / 10000 : K)`;
+2. `1501 < 10⁶ (1 - r₂) < 1504` and `10⁴ (1 - r₂) < 21`;
+3. `1503 < 10⁶ (1 - r₂) / r₂ < 1507` and `10⁴ (1 - r₂) / r₂ < 21`;
 4. For every energy scale `0 < E` and every readout `L : K → K` satisfying the convex upper-Padé
-   bound `L (1 / r₂) ≤ (1 - r₂) / r₂` (satisfied in particular by both `L u = 1 - 1 / u` and any
-   logarithm `ln(1 / r₂) ≤ (1 - r₂) / r₂`), `E * L (1 / r₂) < (21 / 10000 : K) * E`. -/
-theorem v3_bond_deficit_proton_enclosure {K : Type*} [Field K] [LinearOrder K]
+   bound `L (r₂⁻¹) ≤ (1 - r₂) / r₂`, `10⁴ · E · L (r₂⁻¹) < 21 E`. -/
+theorem v3_bond_deficit_proton_enclosure {K : Type*} [CommRing K] [LinearOrder K]
     [IsStrictOrderedRing K] {q : K}
-    (hq_lo : (110997 / 100000 : K) ≤ q) (hq_hi : q ≤ (110998 / 100000 : K)) :
-    let h := q - q⁻¹
-    let z := q ^ 3 / (q ^ 2 + 1)
-    let r₂ := trV3TwoBond z h / trV3Core z h
+    (hq_lo : (110997 : K) ≤ 100000 * q) (hq_hi : 100000 * q ≤ 110998)
+    (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1))
+    (hD : IsUnit (4 + (q - Ring.inverse q) ^ 2 - 3 * (q - Ring.inverse q) ^ 4 -
+      (q - Ring.inverse q) ^ 6))
+    (hD' : IsUnit (4 + (q - Ring.inverse q) ^ 2 - 6 * (q - Ring.inverse q) ^ 4 -
+      5 * (q - Ring.inverse q) ^ 6 - (q - Ring.inverse q) ^ 8)) :
+    let h := q - Ring.inverse q
+    let z := q ^ 3 * Ring.inverse (q ^ 2 + 1)
+    let r₂ := trV3TwoBond z h * Ring.inverse (trV3Core z h)
     0 < trV3Core z h ∧
     0 < r₂ ∧ r₂ < 1 ∧
     1 - r₂ = v3BondDeficit h ∧
-    (1501 / 1000000 : K) < 1 - r₂ ∧ 1 - r₂ < (1504 / 1000000 : K) ∧
-    (1503 / 1000000 : K) < (1 - r₂) / r₂ ∧ (1 - r₂) / r₂ < (1507 / 1000000 : K) ∧
-    1 - r₂ < (21 / 10000 : K) ∧ (1 - r₂) / r₂ < (21 / 10000 : K) ∧
-    (∀ (E : K) (L : K → K), 0 < E → L (1 / r₂) ≤ (1 - r₂) / r₂ →
-      E * L (1 / r₂) < (21 / 10000 : K) * E) := by
+    (1501 : K) < 1000000 * (1 - r₂) ∧ 1000000 * (1 - r₂) < 1504 ∧
+    (1503 : K) < 1000000 * ((1 - r₂) * Ring.inverse r₂) ∧
+      1000000 * ((1 - r₂) * Ring.inverse r₂) < 1507 ∧
+    10000 * (1 - r₂) < 21 ∧ 10000 * ((1 - r₂) * Ring.inverse r₂) < 21 ∧
+    (∀ (E : K) (L : K → K), 0 < E → L (Ring.inverse r₂) ≤ (1 - r₂) * Ring.inverse r₂ →
+      10000 * (E * L (Ring.inverse r₂)) < 21 * E) := by
   intro h z r₂
-  set qL : K := 110997 / 100000
-  set qU : K := 110998 / 100000
-  have hqL_pos : 0 < qL := by norm_num [qL]
-  have hq_pos : 0 < q := lt_of_lt_of_le hqL_pos hq_lo
-  have hq_ne : q ≠ 0 := hq_pos.ne'
-  have hq2_pos : 0 < q ^ 2 + 1 := by positivity
-  have hqi_le : q⁻¹ ≤ qL⁻¹ := inv_anti₀ hqL_pos hq_lo
-  have hqi_ge : qU⁻¹ ≤ q⁻¹ := inv_anti₀ hq_pos hq_hi
-  have hh_ge : qL - qL⁻¹ ≤ h := sub_le_sub hq_lo hqi_le
-  have hh_le : h ≤ qU - qU⁻¹ := sub_le_sub hq_hi hqi_ge
-  have hh_gt : (20904 / 100000 : K) < h := lt_of_lt_of_le (by norm_num [qL]) hh_ge
-  have hh_lt : h < (20907 / 100000 : K) := lt_of_le_of_lt hh_le (by norm_num [qU])
-  have hh_pos : 0 < h := lt_trans (by norm_num) hh_gt
-  set x : K := h ^ 2
-  set xL : K := (20904 / 100000) ^ 2
-  set xU : K := (20907 / 100000) ^ 2
-  have hxL_pos : 0 < xL := by norm_num [xL]
-  have hx_gt : xL < x := pow_lt_pow_left₀ hh_gt (by norm_num) (by decide)
-  have hx_lt : x < xU := pow_lt_pow_left₀ hh_lt hh_pos.le (by decide)
-  have hx_pos : 0 < x := lt_trans hxL_pos hx_gt
-  have hx_le : x ≤ xU := hx_lt.le
-  have hx_ge : xL ≤ x := hx_gt.le
-  have hx2_le : x ^ 2 ≤ xU ^ 2 := pow_le_pow_left₀ hx_pos.le hx_le 2
-  have hx2_ge : xL ^ 2 ≤ x ^ 2 := pow_le_pow_left₀ hxL_pos.le hx_ge 2
-  have hx3_le : x ^ 3 ≤ xU ^ 3 := pow_le_pow_left₀ hx_pos.le hx_le 3
-  have hx3_ge : xL ^ 3 ≤ x ^ 3 := pow_le_pow_left₀ hxL_pos.le hx_ge 3
-  have hx4_le : x ^ 4 ≤ xU ^ 4 := pow_le_pow_left₀ hx_pos.le hx_le 4
-  have hx4_ge : xL ^ 4 ≤ x ^ 4 := pow_le_pow_left₀ hxL_pos.le hx_ge 4
-  -- Bounds on `num = x^2 * (1 + x) * (3 + x)`
-  have h13_ge : (1 + xL) * (3 + xL) ≤ (1 + x) * (3 + x) :=
-    mul_le_mul (by linarith) (by linarith) (by norm_num [xL]) (by linarith)
-  have h13_le : (1 + x) * (3 + x) ≤ (1 + xU) * (3 + xU) :=
-    mul_le_mul (by linarith) (by linarith) (by linarith) (by norm_num [xU])
-  have hnum_ge : xL ^ 2 * ((1 + xL) * (3 + xL)) ≤ x ^ 2 * ((1 + x) * (3 + x)) :=
-    mul_le_mul hx2_ge h13_ge (by norm_num [xL]) (sq_nonneg x)
-  have hnum_le : x ^ 2 * ((1 + x) * (3 + x)) ≤ xU ^ 2 * ((1 + xU) * (3 + xU)) :=
-    mul_le_mul hx2_le h13_le (by positivity) (by norm_num [xU])
-  -- Bounds on `denFree = 4 + x - 3*x^2 - x^3` and `denBond = 4 + x - 6*x^2 - 5*x^3 - x^4`
-  have hdf_ge : 4 + xL - 3 * xU ^ 2 - xU ^ 3 ≤ 4 + x - 3 * x ^ 2 - x ^ 3 := by linarith
-  have hdf_le : 4 + x - 3 * x ^ 2 - x ^ 3 ≤ 4 + xU - 3 * xL ^ 2 - xL ^ 3 := by linarith
-  have hdb_ge : 4 + xL - 6 * xU ^ 2 - 5 * xU ^ 3 - xU ^ 4 ≤
-      4 + x - 6 * x ^ 2 - 5 * x ^ 3 - x ^ 4 := by linarith
-  have hdb_le : 4 + x - 6 * x ^ 2 - 5 * x ^ 3 - x ^ 4 ≤
-      4 + xU - 6 * xL ^ 2 - 5 * xL ^ 3 - xL ^ 4 := by linarith
-  have hdf_pos : 0 < 4 + x - 3 * x ^ 2 - x ^ 3 :=
-    lt_of_lt_of_le (by norm_num [xL, xU]) hdf_ge
-  have hdb_pos : 0 < 4 + x - 6 * x ^ 2 - 5 * x ^ 3 - x ^ 4 :=
-    lt_of_lt_of_le (by norm_num [xL, xU]) hdb_ge
-  -- Rewrite powers of `h` in terms of `x = h^2`
-  have hdf_eq : 4 + h ^ 2 - 3 * h ^ 4 - h ^ 6 = 4 + x - 3 * x ^ 2 - x ^ 3 := by
-    unfold x; ring
-  have hdb_eq : 4 + h ^ 2 - 6 * h ^ 4 - 5 * h ^ 6 - h ^ 8 =
-      4 + x - 6 * x ^ 2 - 5 * x ^ 3 - x ^ 4 := by
-    unfold x; ring
-  have hnum_eq : h ^ 4 * (1 + h ^ 2) * (3 + h ^ 2) = x ^ 2 * ((1 + x) * (3 + x)) := by
-    unfold x; ring
-  have hden_ne : 4 + h ^ 2 - 3 * h ^ 4 - h ^ 6 ≠ 0 := by
-    rw [hdf_eq]; exact hdf_pos.ne'
-  -- Closed form of `1 - r₂` and positivity of `trV3Core z h` and `r₂`
-  have hclosed : 1 - r₂ = v3BondDeficit h :=
-    v3_bond_deficit_closed_form_field q hq_ne hq2_pos.ne' hden_ne
-  obtain ⟨hc1, _, hc2, _, _⟩ :=
-    v3BondDeficit_convD_commRing q q⁻¹ z h (mul_inv_cancel₀ hq_ne)
-      (div_mul_cancel₀ (q ^ 3) hq2_pos.ne') rfl
-  have hh24_pos : 0 < h ^ 2 + 4 := by positivity
-  have hcore_pos : 0 < trV3Core z h := by
-    have hmul_pos : 0 < (h ^ 2 + 4) * trV3Core z h := by rw [hc1, hdf_eq]; exact hdf_pos
-    exact (pos_iff_pos_of_mul_pos hmul_pos).mp hh24_pos
-  have hbond_pos : 0 < trV3TwoBond z h := by
-    have hmul_pos : 0 < (h ^ 2 + 4) * trV3TwoBond z h := by rw [hc2, hdb_eq]; exact hdb_pos
-    exact (pos_iff_pos_of_mul_pos hmul_pos).mp hh24_pos
-  have hr2_pos : 0 < r₂ := div_pos hbond_pos hcore_pos
-  generalize hr2_gen : r₂ = r at hclosed hr2_pos ⊢
-  generalize ht3_gen : trV3Core z h = t₃ at hcore_pos ⊢
-  clear hc1 hc2 hbond_pos hr2_gen ht3_gen
-  -- Rational interval bounds on `v3BondDeficit h`
-  have hdef_x : v3BondDeficit h =
-      (x ^ 2 * ((1 + x) * (3 + x))) / (4 + x - 3 * x ^ 2 - x ^ 3) := by
-    unfold v3BondDeficit
-    rw [hnum_eq, hdf_eq]
-  have hdef_lb :
-      (xL ^ 2 * ((1 + xL) * (3 + xL))) / (4 + xU - 3 * xL ^ 2 - xL ^ 3) ≤ v3BondDeficit h := by
-    rw [hdef_x]
-    calc
-      (xL ^ 2 * ((1 + xL) * (3 + xL))) / (4 + xU - 3 * xL ^ 2 - xL ^ 3)
-          ≤ (x ^ 2 * ((1 + x) * (3 + x))) / (4 + xU - 3 * xL ^ 2 - xL ^ 3) :=
-            div_le_div_of_nonneg_right hnum_ge (by norm_num [xL, xU])
-      _ ≤ (x ^ 2 * ((1 + x) * (3 + x))) / (4 + x - 3 * x ^ 2 - x ^ 3) :=
-            div_le_div_of_nonneg_left (by positivity) hdf_pos hdf_le
-  have hdef_ub :
-      v3BondDeficit h ≤ (xU ^ 2 * ((1 + xU) * (3 + xU))) / (4 + xL - 3 * xU ^ 2 - xU ^ 3) := by
-    rw [hdef_x]
-    calc
-      (x ^ 2 * ((1 + x) * (3 + x))) / (4 + x - 3 * x ^ 2 - x ^ 3)
-          ≤ (xU ^ 2 * ((1 + xU) * (3 + xU))) / (4 + x - 3 * x ^ 2 - x ^ 3) :=
-            div_le_div_of_nonneg_right hnum_le hdf_pos.le
-      _ ≤ (xU ^ 2 * ((1 + xU) * (3 + xU))) / (4 + xL - 3 * xU ^ 2 - xU ^ 3) :=
-            div_le_div_of_nonneg_left (by norm_num [xU]) (by norm_num [xL, xU]) hdf_ge
-  have h1_gt : (1501 / 1000000 : K) < 1 - r := by
-    rw [hclosed]
-    exact lt_of_lt_of_le (by norm_num [xL, xU]) hdef_lb
-  have h1_lt : 1 - r < (1504 / 1000000 : K) := by
-    rw [hclosed]
-    exact lt_of_le_of_lt hdef_ub (by norm_num [xL, xU])
-  have hr2_lt1 : r < 1 := sub_pos.mp (lt_trans (by norm_num) h1_gt)
-  -- Rational interval bounds on `(1 - r) / r`
-  have hexc_eq : (1 - r) / r =
-      (x ^ 2 * ((1 + x) * (3 + x))) / (4 + x - 6 * x ^ 2 - 5 * x ^ 3 - x ^ 4) := by
-    have hr2_val : r = (4 + x - 6 * x ^ 2 - 5 * x ^ 3 - x ^ 4) / (4 + x - 3 * x ^ 2 - x ^ 3) := by
-      have hsub : r = 1 - v3BondDeficit h := by rw [← hclosed, sub_sub_cancel]
-      rw [hsub, hdef_x, one_sub_div hdf_pos.ne']
-      congr 1
-      ring
-    rw [hclosed, hdef_x, hr2_val, div_div_div_cancel_right₀ hdf_pos.ne']
-  have hexc_lb :
-      (xL ^ 2 * ((1 + xL) * (3 + xL))) / (4 + xU - 6 * xL ^ 2 - 5 * xL ^ 3 - xL ^ 4) ≤
-        (1 - r) / r := by
-    rw [hexc_eq]
-    calc
-      (xL ^ 2 * ((1 + xL) * (3 + xL))) / (4 + xU - 6 * xL ^ 2 - 5 * xL ^ 3 - xL ^ 4)
-          ≤ (x ^ 2 * ((1 + x) * (3 + x))) / (4 + xU - 6 * xL ^ 2 - 5 * xL ^ 3 - xL ^ 4) :=
-            div_le_div_of_nonneg_right hnum_ge (by norm_num [xL, xU])
-      _ ≤ (x ^ 2 * ((1 + x) * (3 + x))) / (4 + x - 6 * x ^ 2 - 5 * x ^ 3 - x ^ 4) :=
-            div_le_div_of_nonneg_left (by positivity) hdb_pos hdb_le
-  have hexc_ub :
-      (1 - r) / r ≤
-        (xU ^ 2 * ((1 + xU) * (3 + xU))) / (4 + xL - 6 * xU ^ 2 - 5 * xU ^ 3 - xU ^ 4) := by
-    rw [hexc_eq]
-    calc
-      (x ^ 2 * ((1 + x) * (3 + x))) / (4 + x - 6 * x ^ 2 - 5 * x ^ 3 - x ^ 4)
-          ≤ (xU ^ 2 * ((1 + xU) * (3 + xU))) / (4 + x - 6 * x ^ 2 - 5 * x ^ 3 - x ^ 4) :=
-            div_le_div_of_nonneg_right hnum_le hdb_pos.le
-      _ ≤ (xU ^ 2 * ((1 + xU) * (3 + xU))) / (4 + xL - 6 * xU ^ 2 - 5 * xU ^ 3 - xU ^ 4) :=
-            div_le_div_of_nonneg_left (by norm_num [xU]) (by norm_num [xL, xU]) hdb_ge
-  have hexc_gt : (1503 / 1000000 : K) < (1 - r) / r :=
-    lt_of_lt_of_le (by norm_num [xL, xU]) hexc_lb
-  have hexc_lt : (1 - r) / r < (1507 / 1000000 : K) :=
-    lt_of_le_of_lt hexc_ub (by norm_num [xL, xU])
-  have h1_cap : 1 - r < (21 / 10000 : K) := lt_trans h1_lt (by norm_num)
-  have hexc_cap : (1 - r) / r < (21 / 10000 : K) := lt_trans hexc_lt (by norm_num)
-  refine ⟨hcore_pos, hr2_pos, hr2_lt1, hclosed, h1_gt, h1_lt, hexc_gt, hexc_lt, h1_cap, hexc_cap, ?_⟩
+  have hclosed : 1 - r₂ = v3BondDeficit h := v3_bond_deficit_closed_form_field q hq hq2 hD
+  have hqi : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hq
+  have hz : z * (q ^ 2 + 1) = q ^ 3 := by
+    simp only [z]; rw [mul_assoc, Ring.inverse_mul_cancel _ hq2, mul_one]
+  obtain ⟨hc1, _, _, _, _⟩ := v3BondDeficit_convD_commRing q (Ring.inverse q) z h hqi hz rfl
+  have hq_pos : 0 < q := by linarith
+  have hqi_pos : 0 < Ring.inverse q :=
+    pos_of_mul_pos_right (by rw [hqi]; exact one_pos) hq_pos.le
+  -- `h = q - q⁻¹` in `(20904, 20907) / 10⁵`
+  have hqi_hi : (110997 : K) * Ring.inverse q ≤ 100000 := by
+    nlinarith [mul_le_mul_of_nonneg_right hq_lo hqi_pos.le]
+  have hqi_lo : (100000 : K) ≤ 110998 * Ring.inverse q := by
+    nlinarith [mul_le_mul_of_nonneg_right hq_hi hqi_pos.le]
+  have hs_gt : (20904 : K) < 100000 * h := by simp only [h]; linarith
+  have hs_lt : 100000 * h < (20907 : K) := by simp only [h]; linarith
+  have hh_pos : 0 < h := by linarith
+  have hD : IsUnit (4 + h ^ 2 - 3 * h ^ 4 - h ^ 6) := hD
+  have hD' : IsUnit (4 + h ^ 2 - 6 * h ^ 4 - 5 * h ^ 6 - h ^ 8) := hD'
+  clear_value h z r₂
+  -- Monomial bounds on `h²ᵏ`
+  have p2l := pow_lt_pow_left₀ hs_gt (by norm_num) (two_ne_zero)
+  have p2u := pow_lt_pow_left₀ hs_lt (by positivity) (two_ne_zero)
+  have p4l := pow_lt_pow_left₀ hs_gt (by norm_num) (by norm_num : (4 : ℕ) ≠ 0)
+  have p4u := pow_lt_pow_left₀ hs_lt (by positivity) (by norm_num : (4 : ℕ) ≠ 0)
+  have p6l := pow_lt_pow_left₀ hs_gt (by norm_num) (by norm_num : (6 : ℕ) ≠ 0)
+  have p6u := pow_lt_pow_left₀ hs_lt (by positivity) (by norm_num : (6 : ℕ) ≠ 0)
+  have p8l := pow_lt_pow_left₀ hs_gt (by norm_num) (by norm_num : (8 : ℕ) ≠ 0)
+  have p8u := pow_lt_pow_left₀ hs_lt (by positivity) (by norm_num : (8 : ℕ) ≠ 0)
+  simp only [mul_pow] at p2l p2u p4l p4u p6l p6u p8l p8u
+  norm_num at p2l p2u p4l p4u p6l p6u p8l p8u
+  -- Polynomial enclosures
+  set N : K := h ^ 4 * (1 + h ^ 2) * (3 + h ^ 2) with hN
+  set D : K := 4 + h ^ 2 - 3 * h ^ 4 - h ^ 6 with hDdef
+  set D' : K := 4 + h ^ 2 - 6 * h ^ 4 - 5 * h ^ 6 - h ^ 8 with hD'def
+  have hD_pos : 0 < D := by simp only [D]; linarith
+  have hD'_pos : 0 < D' := by simp only [D']; linarith
+  have b1 : 0 < 1000000 * N - 1501 * D := by simp only [N, D]; ring_nf; linarith
+  have b2 : 0 < 1504 * D - 1000000 * N := by simp only [N, D]; ring_nf; linarith
+  have b3 : 0 < 1000000 * N - 1503 * D' := by simp only [N, D']; ring_nf; linarith
+  have b4 : 0 < 1507 * D' - 1000000 * N := by simp only [N, D']; ring_nf; linarith
+  have hDN : D - N = D' := by simp only [N, D, D']; ring
+  -- Inverses
+  have eD : D * Ring.inverse D = 1 := Ring.mul_inverse_cancel _ hD
+  have eD' : D' * Ring.inverse D' = 1 := Ring.mul_inverse_cancel _ hD'
+  have iD_pos : 0 < Ring.inverse D := pos_of_mul_pos_right (by rw [eD]; exact one_pos) hD_pos.le
+  have iD'_pos : 0 < Ring.inverse D' :=
+    pos_of_mul_pos_right (by rw [eD']; exact one_pos) hD'_pos.le
+  have hdef : 1 - r₂ = N * Ring.inverse D := hclosed
+  have hr : r₂ = D' * Ring.inverse D := by
+    rw [← hDN]; linear_combination -hdef - eD
+  have hir : Ring.inverse r₂ = D * Ring.inverse D' := by
+    apply inverse_eq_of_mul_eq_one
+    rw [hr]; linear_combination (D' * Ring.inverse D') * eD + eD'
+  have hexc : (1 - r₂) * Ring.inverse r₂ = N * Ring.inverse D' := by
+    rw [hdef, hir]; linear_combination (N * Ring.inverse D') * eD
+  have hcore_pos : 0 < trV3Core z h :=
+    pos_of_mul_pos_right (by rw [hc1]; exact hD_pos) (by positivity)
+  have hr_pos : 0 < r₂ := by rw [hr]; exact mul_pos hD'_pos iD_pos
+  have h1_gt : (1501 : K) < 1000000 * (1 - r₂) := by
+    rw [← sub_pos, show 1000000 * (1 - r₂) - 1501 = (1000000 * N - 1501 * D) * Ring.inverse D by
+      rw [hdef]; linear_combination 1501 * eD]
+    exact mul_pos b1 iD_pos
+  have h1_lt : 1000000 * (1 - r₂) < (1504 : K) := by
+    rw [← sub_pos, show (1504 : K) - 1000000 * (1 - r₂) = (1504 * D - 1000000 * N) * Ring.inverse D by
+      rw [hdef]; linear_combination (-1504) * eD]
+    exact mul_pos b2 iD_pos
+  have hexc_gt : (1503 : K) < 1000000 * ((1 - r₂) * Ring.inverse r₂) := by
+    rw [← sub_pos, hexc, show 1000000 * (N * Ring.inverse D') - 1503 =
+      (1000000 * N - 1503 * D') * Ring.inverse D' by linear_combination 1503 * eD']
+    exact mul_pos b3 iD'_pos
+  have hexc_lt : 1000000 * ((1 - r₂) * Ring.inverse r₂) < (1507 : K) := by
+    rw [← sub_pos, hexc, show (1507 : K) - 1000000 * (N * Ring.inverse D') =
+      (1507 * D' - 1000000 * N) * Ring.inverse D' by linear_combination (-1507) * eD']
+    exact mul_pos b4 iD'_pos
+  have hr_lt1 : r₂ < 1 := by linarith
+  have h1_cap : 10000 * (1 - r₂) < (21 : K) := by linarith
+  have hexc_cap : 10000 * ((1 - r₂) * Ring.inverse r₂) < (21 : K) := by linarith
+  refine ⟨hcore_pos, hr_pos, hr_lt1, hclosed, h1_gt, h1_lt, hexc_gt, hexc_lt, h1_cap, hexc_cap, ?_⟩
   intro E L hE hL
-  have hle : E * L (1 / r) ≤ E * ((1 - r) / r) := mul_le_mul_of_nonneg_left hL hE.le
-  have hlt : E * ((1 - r) / r) < (21 / 10000 : K) * E := by
-    have hmul := mul_lt_mul_of_pos_left hexc_cap hE
-    rwa [mul_comm E (21 / 10000 : K)] at hmul
-  exact lt_of_le_of_lt hle hlt
+  nlinarith [mul_le_mul_of_nonneg_left hL hE.le, mul_lt_mul_of_pos_left hexc_cap hE]
 
 /-- **Master Package (`lightNuclei_v3_bond_deficit_package`, `qou-7g4i`):**
-Collects the `[CommRing R]` generic-`(z, h)` `V³` trace evaluations, the convention-D cleared
-identities, the unconditional `[Field F]` closed form of `1 - r₂`, and the strict ordered-field
-proton-`q₀` `0.0021 · E` single-bond cap. -/
+Collects the `[CommRing R]` generic-`(z, h)` `V³` trace evaluations and their value `1` on the
+one-row locus, the convention-D quadratic defect and cleared identities, the unconditional closed
+form of `1 - r₂`, and its `h⁴, h⁶` jet (`v3_bond_deficit_h4_h6_jet`). The `0.0021 · E` single-bond cap at
+the input `q₀` is an evaluation, not part of the package (owner card 2026-12-07: theorems stay
+symbolic in `q`; see `v3_bond_deficit_proton_enclosure`, kept only as that evaluation). -/
 theorem lightNuclei_v3_bond_deficit_package.{u} :
     (∀ {R : Type u} [CommRing R] (z h : R),
       trV3Core z h = 1 + h ^ 4 * (z ^ 2 - h * z - 1) ∧
       trV3TwoBond z h = 1 + h ^ 4 * (2 + h ^ 2) * (z ^ 2 - h * z - 1) ∧
       trV3Core z h - trV3TwoBond z h = -h ^ 4 * (1 + h ^ 2) * (z ^ 2 - h * z - 1)) ∧
+    (∀ {R : Type u} [CommRing R] (z h : R),
+      z ^ 2 - h * z - 1 = 0 → trV3Core z h = 1 ∧ trV3TwoBond z h = 1) ∧
     (∀ {R : Type u} [CommRing R] (q qi z h : R),
       q * qi = 1 → z * (q ^ 2 + 1) = q ^ 3 → h = q - qi →
+      (h ^ 2 + 4) * (z ^ 2 - h * z - 1) = -(3 + h ^ 2) ∧
       (h ^ 2 + 4) * trV3Core z h = 4 + h ^ 2 - 3 * h ^ 4 - h ^ 6 ∧
       (h ^ 2 + 4) * trV3TwoBond z h = 4 + h ^ 2 - 6 * h ^ 4 - 5 * h ^ 6 - h ^ 8 ∧
       (h ^ 2 + 4) * (trV3Core z h - trV3TwoBond z h) = h ^ 4 * (1 + h ^ 2) * (3 + h ^ 2)) ∧
-    (∀ {F : Type u} [Field F] (q : F),
-      q ≠ 0 → q ^ 2 + 1 ≠ 0 →
-      4 + (q - q⁻¹) ^ 2 - 3 * (q - q⁻¹) ^ 4 - (q - q⁻¹) ^ 6 ≠ 0 →
-      1 - trV3TwoBond (q ^ 3 / (q ^ 2 + 1)) (q - q⁻¹) /
-            trV3Core (q ^ 3 / (q ^ 2 + 1)) (q - q⁻¹) =
-        v3BondDeficit (q - q⁻¹)) ∧
-    (∀ {K : Type u} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {q : K},
-      (110997 / 100000 : K) ≤ q → q ≤ (110998 / 100000 : K) →
-      let h := q - q⁻¹
-      let z := q ^ 3 / (q ^ 2 + 1)
-      let r₂ := trV3TwoBond z h / trV3Core z h
-      (1501 / 1000000 : K) < 1 - r₂ ∧ 1 - r₂ < (1504 / 1000000 : K) ∧
-      (1 - r₂) / r₂ < (21 / 10000 : K) ∧
-      (∀ (E : K) (L : K → K), 0 < E → L (1 / r₂) ≤ (1 - r₂) / r₂ →
-        E * L (1 / r₂) < (21 / 10000 : K) * E)) := by
-  refine ⟨?_, ?_, ?_, ?_⟩
+    (∀ {F : Type u} [CommRing F] (q : F),
+      IsUnit q → IsUnit (q ^ 2 + 1) →
+      IsUnit (4 + (q - Ring.inverse q) ^ 2 - 3 * (q - Ring.inverse q) ^ 4 -
+        (q - Ring.inverse q) ^ 6) →
+      1 - trV3TwoBond (q ^ 3 * Ring.inverse (q ^ 2 + 1)) (q - Ring.inverse q) *
+            Ring.inverse (trV3Core (q ^ 3 * Ring.inverse (q ^ 2 + 1)) (q - Ring.inverse q)) =
+        v3BondDeficit (q - Ring.inverse q)) ∧
+    (∀ {F : Type u} [CommRing F] (h : F),
+      IsUnit (4 : F) → IsUnit (4 + h ^ 2 - 3 * h ^ 4 - h ^ 6) →
+      h ^ 4 * (1 + h ^ 2) * (3 + h ^ 2) * Ring.inverse (4 + h ^ 2 - 3 * h ^ 4 - h ^ 6) -
+          (3 * Ring.inverse 4) * h ^ 4 =
+        h ^ 6 * (13 + 13 * h ^ 2 + 3 * h ^ 4) *
+          Ring.inverse (4 * (4 + h ^ 2 - 3 * h ^ 4 - h ^ 6))) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · intro R _ z h
     exact ⟨trV3Core_closed_form z h, trV3TwoBond_closed_form z h, trV3Core_sub_trV3TwoBond z h⟩
+  · intro R _ z h hz
+    exact trV3_vanishes_on_hecke_quadratic z h hz
   · intro R _ q qi z h hq hz hh
     obtain ⟨hc1, _, hc2, hc3, _⟩ := v3BondDeficit_convD_commRing q qi z h hq hz hh
-    exact ⟨hc1, hc2, hc3⟩
+    exact ⟨convD_hecke_quadratic_defect q qi z h hq hz hh, hc1, hc2, hc3⟩
   · intro F _ q hq hq2 hden
     exact v3_bond_deficit_closed_form_field q hq hq2 hden
-  · intro K _ _ _ q hlo hhi
-    obtain ⟨_, _, _, _, h1_gt, h1_lt, _, _, _, hexc_cap, hcap⟩ :=
-      v3_bond_deficit_proton_enclosure hlo hhi
-    exact ⟨h1_gt, h1_lt, hexc_cap, hcap⟩
+  · intro F _ h h4 hd
+    exact v3_bond_deficit_h4_h6_jet h h4 hd
 
 end ProtonEnclosureAndCap
 

@@ -59,6 +59,8 @@
   -- Ref: [leitner2026] QOU/Knot/KashaevReflectionTrapezoid.lean
   -- Ref: [leitner2026] computations/probes/kashaev_endpoint_split_probe.py
   -- Ref: [leitner2026] computations/probes/kashaev_reflection_probe.py
+
+Archimedean step: T2 sum_log_two_sin_split (the horn split log(2 sin x) = log(2x) + logSinc x).
 -/
 import QOU.Transcendental.BraidKnotOctonion.KashaevReflectionTrapezoid
 

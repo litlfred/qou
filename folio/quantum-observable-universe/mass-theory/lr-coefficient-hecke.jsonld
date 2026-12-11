@@ -13,10 +13,16 @@
   "label": "prop:lr-coefficient-hecke",
   "kind": "proposition",
   "title": "Littlewood-Richardson coefficient $c^\\lambda_{\\mu\\nu}$ for Iwahori-Hecke branching",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-lr-coefficient-hecke"
+  ],
   "cites": [
     "references/wenzl1988",
     "references/ariki1996",
-    "references/ram1991"
+    "references/ram1991",
+    "references/macdonald1995",
+    "references/geckpfeiffer2000",
+    "references/stanley1999"
   ],
   "tags": [
     "littlewood-richardson",

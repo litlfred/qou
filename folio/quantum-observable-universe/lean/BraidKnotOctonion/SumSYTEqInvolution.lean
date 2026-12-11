@@ -12,7 +12,7 @@ The Robinson–Schensted corollary, proved **without RSK**.
 
     s(n+2) = s(n+1) + (n+1)·s(n),        s(k) := ∑_{|μ| = k} #SYT(μ),
 
-which is verbatim the recurrence defining `QOU.Mass.involutionNumber`
+which is verbatim the recurrence defining `InvolutionNumbers.involutionNumber`
 (`involutionNumber_succ_succ`).  All that is left is the two base cases, and this file
 supplies them:
 
@@ -129,6 +129,7 @@ theorem sum_numSYT_size_one :
 end QOU.Mathlib
 
 namespace QOU.Mass
+open _root_.InvolutionNumbers
 
 open QOU.Mathlib
 

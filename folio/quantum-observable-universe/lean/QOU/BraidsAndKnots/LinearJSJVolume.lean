@@ -1,4 +1,4 @@
-import Mathlib.Data.Real.Basic
+import Mathlib.Algebra.Ring.Defs
 import Mathlib.Tactic.Ring
 
 namespace QOU.BraidsKnots
@@ -18,15 +18,21 @@ Axiomatization of the hyperbolic volume of a knot complement
 -/
 -- Ref: [thurston1978] https://www.msri.org/publications/books/gt3m/
 -- — hyperbolic volume (Gromov norm) of a 3-manifold / knot complement.
-opaque Vol (K : Type) : ℝ
+noncomputable opaque Vol (R : Type) [CommRing R] (K : Type) : R
 
 /--
 The foundational topological volume quanta for the QOU nucleon blocks.
 -/
 -- Ref: [leitner2026] §mass-theory — Vol_p, Vol_n are the QOU proton/neutron
 -- block volume quanta (substrate-fixed constants), not external values.
-opaque Vol_p : ℝ
-opaque Vol_n : ℝ
+noncomputable opaque Vol_p (R : Type) [CommRing R] : R
+noncomputable opaque Vol_n (R : Type) [CommRing R] : R
+
+/-! Base ring (§7c): volumes are valued in an arbitrary commutative ring `R`
+(the hyperbolic volume in `ℝ` is one realisation, taken behind the cut). Every
+statement below is ring arithmetic. No `ℝ`. -/
+
+variable {R : Type} [CommRing R]
 
 /-! ### The theorem and the conjecture, kept apart
 
@@ -68,22 +74,22 @@ rather than on a mislabelled axiom. -/
     This is the *open* part. It is a primary conjecture carrier: it takes no
     other conjecture class as a hypothesis, and **no instance is provided**. -/
 -- Ref: [leitner2026] quantum-observable-universe/braids-and-knots/jsj-decomposition-linearity.md
-class AtomicJSJDecomposition where
+class AtomicJSJDecomposition (R : Type) [CommRing R] where
   /-- Total hyperbolic volume of the `Z` proton JSJ pieces. -/
-  protonPieceVol : ℕ → ℝ
+  protonPieceVol : ℕ → R
   /-- Total hyperbolic volume of the `N` neutron JSJ pieces. -/
-  neutronPieceVol : ℕ → ℝ
+  neutronPieceVol : ℕ → R
   /-- Isotope-independent proton piece quantum: `Z` proton pieces have volume `Z · Vol_p`. -/
-  proton_piece_sum : ∀ Z : ℕ, protonPieceVol Z = (Z : ℝ) * Vol_p
+  proton_piece_sum : ∀ Z : ℕ, protonPieceVol Z = (Z : R) * Vol_p R
   /-- Isotope-independent neutron piece quantum: `N` neutron pieces have volume `N · Vol_n`. -/
-  neutron_piece_sum : ∀ N : ℕ, neutronPieceVol N = (N : ℝ) * Vol_n
+  neutron_piece_sum : ∀ N : ℕ, neutronPieceVol N = (N : R) * Vol_n R
   /-- Thurston JSJ volume additivity across the proton and neutron piece clusters. -/
   thurston_jsj_split : ∀ Z N : ℕ,
-    Vol (AtomicKnot Z N) = protonPieceVol Z + neutronPieceVol N
+    Vol R (AtomicKnot Z N) = protonPieceVol Z + neutronPieceVol N
 
 /-- The linear law, derived from the JSJ piece split and per-nucleon piece quanta. -/
-theorem JSJ_volume_additivity [ctx : AtomicJSJDecomposition] (Z N : ℕ) :
-    Vol (AtomicKnot Z N) = (Z : ℝ) * Vol_p + (N : ℝ) * Vol_n := by
+theorem JSJ_volume_additivity [ctx : AtomicJSJDecomposition R] (Z N : ℕ) :
+    Vol R (AtomicKnot Z N) = (Z : R) * Vol_p R + (N : R) * Vol_n R := by
   rw [ctx.thurston_jsj_split Z N, ctx.proton_piece_sum Z, ctx.neutron_piece_sum N]
 
 /--
@@ -93,9 +99,9 @@ A genuine consequence of the decomposition hypothesis — this is the
 structural content the `m_qCLT_approx` channel relies on, not a restatement
 of the hypothesis.
 -/
-theorem atomic_volume_additive [AtomicJSJDecomposition] (Z N Z' N' : ℕ) :
-    Vol (AtomicKnot (Z + Z') (N + N'))
-      = Vol (AtomicKnot Z N) + Vol (AtomicKnot Z' N') := by
+theorem atomic_volume_additive [AtomicJSJDecomposition R] (Z N Z' N' : ℕ) :
+    Vol R (AtomicKnot (Z + Z') (N + N'))
+      = Vol R (AtomicKnot Z N) + Vol R (AtomicKnot Z' N') := by
   rw [JSJ_volume_additivity, JSJ_volume_additivity, JSJ_volume_additivity]
   simp only [Nat.cast_add]
   ring
@@ -104,8 +110,8 @@ theorem atomic_volume_additive [AtomicJSJDecomposition] (Z N Z' N' : ℕ) :
 **Proton increment.** Each added proton contributes exactly `Vol_p`: the
 discrete `Z`-derivative of the atomic volume is the constant `Vol_p`.
 -/
-theorem vol_proton_increment [AtomicJSJDecomposition] (Z N : ℕ) :
-    Vol (AtomicKnot (Z + 1) N) - Vol (AtomicKnot Z N) = Vol_p := by
+theorem vol_proton_increment [AtomicJSJDecomposition R] (Z N : ℕ) :
+    Vol R (AtomicKnot (Z + 1) N) - Vol R (AtomicKnot Z N) = Vol_p R := by
   rw [JSJ_volume_additivity, JSJ_volume_additivity]
   simp only [Nat.cast_add, Nat.cast_one]
   ring
@@ -113,23 +119,23 @@ theorem vol_proton_increment [AtomicJSJDecomposition] (Z N : ℕ) :
 /--
 **Neutron increment.** Each added neutron contributes exactly `Vol_n`.
 -/
-theorem vol_neutron_increment [AtomicJSJDecomposition] (Z N : ℕ) :
-    Vol (AtomicKnot Z (N + 1)) - Vol (AtomicKnot Z N) = Vol_n := by
+theorem vol_neutron_increment [AtomicJSJDecomposition R] (Z N : ℕ) :
+    Vol R (AtomicKnot Z (N + 1)) - Vol R (AtomicKnot Z N) = Vol_n R := by
   rw [JSJ_volume_additivity, JSJ_volume_additivity]
   simp only [Nat.cast_add, Nat.cast_one]
   ring
 
 /-- **Vacuum normalisation.** At `Z = 0, N = 0`, the atomic knot volume vanishes. -/
-theorem vol_vacuum_zero [AtomicJSJDecomposition] :
-    Vol (AtomicKnot 0 0) = 0 := by
+theorem vol_vacuum_zero [AtomicJSJDecomposition R] :
+    Vol R (AtomicKnot 0 0) = 0 := by
   rw [JSJ_volume_additivity]
   simp only [Nat.cast_zero]
   ring
 
 /-- **Isobar volume difference.** Exchanging a neutron for a proton at fixed
     mass number `A = Z + N + 1` shifts the hyperbolic volume by `Vol_p - Vol_n`. -/
-theorem vol_isobar_diff [AtomicJSJDecomposition] (Z N : ℕ) :
-    Vol (AtomicKnot (Z + 1) N) - Vol (AtomicKnot Z (N + 1)) = Vol_p - Vol_n := by
+theorem vol_isobar_diff [AtomicJSJDecomposition R] (Z N : ℕ) :
+    Vol R (AtomicKnot (Z + 1) N) - Vol R (AtomicKnot Z (N + 1)) = Vol_p R - Vol_n R := by
   rw [JSJ_volume_additivity, JSJ_volume_additivity]
   simp only [Nat.cast_add, Nat.cast_one]
   ring

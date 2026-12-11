@@ -25,7 +25,7 @@
       Λ″  = −cot               hasDerivAt_log_two_sin    (MathlibExt/Trapezoid…)
       Λ‴  = 1/sin²             hasDerivAt_cos_div_sin    (same)
 
-  and the Taylor step itself is `QOU.MathlibExt.abs_taylor_two_le`.
+  and the Taylor step itself is `MathlibExt.abs_taylor_two_le`.
 
   -- Ref: [leitner2026] QOU/MathlibExt/TaylorRemainder.lean
   -- Ref: [leitner2026] QOU/Knot/KashaevArgmax.lean
@@ -37,7 +37,7 @@ import QOU.Transcendental.MathlibExt.TrapezoidRule
 
 namespace QOU.Knot.FigureEightVolume
 
-open Real QOU.Archimedean
+open Real QOU.Archimedean _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller
 
 /-! ## Part 1 — the derivative chain for `Λ` -/
 
@@ -45,13 +45,13 @@ open Real QOU.Archimedean
 theorem hasDerivAt_Lob_deriv {t : ℝ} (h0 : 0 < t) (hπ : t < π) :
     HasDerivAt (fun s => -Real.log (2 * Real.sin s))
       (-(Real.cos t / Real.sin t)) t :=
-  (QOU.MathlibExt.hasDerivAt_log_two_sin
+  (MathlibExt.hasDerivAt_log_two_sin
     (ne_of_gt (Real.sin_pos_of_pos_of_lt_pi h0 hπ))).neg
 
 /-- `Λ‴(t) = 1/sin²t` on `(0, π)`. -/
 theorem hasDerivAt_Lob_deriv2 {t : ℝ} (h0 : 0 < t) (hπ : t < π) :
     HasDerivAt (fun s => -(Real.cos s / Real.sin s)) (1 / Real.sin t ^ 2) t := by
-  have h := (QOU.MathlibExt.hasDerivAt_cos_div_sin
+  have h := (MathlibExt.hasDerivAt_cos_div_sin
     (ne_of_gt (Real.sin_pos_of_pos_of_lt_pi h0 hπ))).neg
   convert h using 1
   ring
@@ -77,7 +77,7 @@ theorem abs_Lob_taylor_two {θ θ₀ M : ℝ}
     have hs : 0 < Real.sin x := Real.sin_pos_of_pos_of_lt_pi h0 hpi
     rw [abs_of_pos (by positivity)]
     exact hM x hx
-  have h := QOU.MathlibExt.abs_taylor_two_le
+  have h := MathlibExt.abs_taylor_two_le
     (f := Lob) (f₁ := fun s => -Real.log (2 * Real.sin s))
     (f₂ := fun s => -(Real.cos s / Real.sin s))
     (f₃ := fun s => 1 / Real.sin s ^ 2) (a := θ₀) (b := θ)

@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f8ddd4f54e3b",
+          "ts": "b1b65433db20",
+          "lean": "d314fcfb8abd",
+          "lean_statement": "67652f4aae62"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:braids-knots-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:52:05.563Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "lean.ref QOU.Braiding.HopfColourTensorBraid.singlet_rescale (lean/BraidKnotOctonion/HopfColourTensorBraid.lean:59) states only the scalar identity: 'theorem singlet_rescale (q qi b : K) (hqi : q * qi = 1) : -q * (-qi * b) = b'. The .md claims four items about Jimbo's braiding on (K^3)^{\\otimes n}: (1) Hecke + braid relation + commutation with coproducts, (2) singlet line spanned by eps_q with eigenvalue -q^-1, (3) X = -q^-1 b on singlets, (4) 'any linear trace tau ... is (-q^{-1})^{e(w)} times its value in the generators b'. Items 1-2 exist only for n=3 in JimboGl3Singlet (hecke, braid, comm_E/F/L, R12_eps, singlet_unique), not referenced; item 3 is only the scalar identity, not the restriction of X to K eps_q (x) W; item 4 is not formalised. Lean proves far less than the narrative (Class B).",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:52:05.563Z"
+}

@@ -47,6 +47,12 @@ export const LEAN_PACKAGES: readonly LeanPackage[] = [
     lakeRoot: "folio/leitner2005-formal-groups/lean",
     lib: "Leitner2005",
   },
+  {
+    name: "fothleitner2003",
+    paperDir: "fothleitner2003-quaternionic-flags",
+    lakeRoot: "folio/fothleitner2003-quaternionic-flags/lean",
+    lib: "FothLeitner2003",
+  },
 ] as const;
 
 const BY_NAME = new Map(LEAN_PACKAGES.map(p => [p.name, p] as const));

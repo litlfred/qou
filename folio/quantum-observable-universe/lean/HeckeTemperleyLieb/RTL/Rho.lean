@@ -26,10 +26,11 @@ import Mathlib.Algebra.BigOperators.Fin
 
 namespace RTL
 
-variable {𝕜 : Type*} [Field 𝕜]
+variable {𝕜 : Type*} [CommRing 𝕜]
 
-/-- The cap form E = antidiag(1, −q⁻¹). -/
-def capE (q : 𝕜) : Matrix (Fin 2) (Fin 2) 𝕜 := !![0, 1; -q⁻¹, 0]
+/-- The cap form E = antidiag(1, −q⁻¹), with `q⁻¹` the ring inverse (`Ring.inverse`; the
+representation is meant at a unit `q`). -/
+noncomputable def capE (q : 𝕜) : Matrix (Fin 2) (Fin 2) 𝕜 := !![0, 1; -Ring.inverse q, 0]
 /-- The cup tensor X = E⁻¹ = antidiag(−q, 1). -/
 def cupX (q : 𝕜) : Matrix (Fin 2) (Fin 2) 𝕜 := !![0, -q; 1, 0]
 
@@ -37,14 +38,14 @@ def cupX (q : 𝕜) : Matrix (Fin 2) (Fin 2) 𝕜 := !![0, -q; 1, 0]
 def wordAt {m : ℕ} (x : Fin m → Fin 2) (k : ℕ) : Fin 2 := if h : k < m then x ⟨k, h⟩ else 0
 
 /-- The weight of one arc, given the top word `x` and the bottom word `y`. -/
-def arcVal {n m : ℕ} (q : 𝕜) (x : Fin m → Fin 2) (y : Fin n → Fin 2) :
+noncomputable def arcVal {n m : ℕ} (q : 𝕜) (x : Fin m → Fin 2) (y : Fin n → Fin 2) :
     ArcType × ℕ × ℕ → 𝕜
   | (.cup, j, j') => cupX q (wordAt x j) (wordAt x j')
   | (.cap, i, i') => capE q (wordAt y i) (wordAt y i')
   | (.through, i, j) => if wordAt y i = wordAt x j then 1 else 0
 
 /-- **ρ on a diagram**: the product of the arc weights. -/
-def rho {n m : ℕ} (q : 𝕜) (d : TLDiagram n m) : Matrix (Fin m → Fin 2) (Fin n → Fin 2) 𝕜 :=
+noncomputable def rho {n m : ℕ} (q : 𝕜) (d : TLDiagram n m) : Matrix (Fin m → Fin 2) (Fin n → Fin 2) 𝕜 :=
   fun x y => (d.arcs.map (arcVal q x y)).prod
 
 theorem rho_apply {n m : ℕ} (q : 𝕜) (d : TLDiagram n m) (x : Fin m → Fin 2)

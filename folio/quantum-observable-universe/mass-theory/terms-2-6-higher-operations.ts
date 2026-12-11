@@ -11,6 +11,11 @@ export default conjecture({
   uses: ["prop:spectral-sequence-h3-explicit"],
   authorNotes: [
     {
+      kind: "note",
+      date: "2026-11-28",
+      body: "Conjecture audit M2 (docs/audits/2026-11-28-conjecture-audit-M2.md): verdict NOT-A-CONJECTURE. Defines Terms 2 and 6; Term 6 residues at roots of unity are ill-posed since |q| = 1 is a natural boundary; the Lean is vacuous.",
+    },
+    {
       kind: "caveat",
       date: "2026-11-24",
       body: "Formalisation audit (`qou-x60n`, `qou-z9ws`): `2026-08-30-context-classes-hand-adjudicated.lean` inhabits `Terms26HigherOperationsContext` on `Unit` with literal page/arity indices.",

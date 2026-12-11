@@ -7,7 +7,7 @@ import Mathlib.Data.Matrix.Block
 Bean `qou-mx0b`, front F15c. Pre-registration
 `computations/probes/mtower/mx0b/f15c_preregistration.md`.
 
-`A` copies of a nucleon network `M` (any square matrix over a field), pairwise glued on the
+`A` copies of a nucleon network `M` (any square matrix over a commutative ring), pairwise glued on the
 complete contact graph `K_A` by the same coupler `C` at the same sites. The glued operator is
 `I ⊗ M + Lap(K_A) ⊗ C = I ⊗ (M + A C) − J ⊗ C`. At one slot level `ε` the matrix
 `1 + ε L_A` is `blockDiag X − J ⊗ Y` with `X = 1 + ε(M + A C)` and `Y = ε C`.
@@ -29,7 +29,7 @@ namespace QOU.MassTheory.MTower.GluedModes
 
 open Matrix
 
-variable {ι K : Type*} [Fintype ι] [DecidableEq ι] [Field K]
+variable {ι K : Type*} [Fintype ι] [DecidableEq ι] [CommRing K]
 
 /-- The column block `𝟙 ⊗ I`: `U (i, a) j = δᵢⱼ`. -/
 def colOnes (n : ℕ) : Matrix (ι × Fin n) ι K := fun p j => if p.1 = j then 1 else 0

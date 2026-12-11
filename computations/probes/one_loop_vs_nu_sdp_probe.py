@@ -67,6 +67,9 @@ margin it rests on by 50-odd digits.
 Requires: snappy, sympy (numpy no longer needed).
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import sys
 from pathlib import Path
@@ -87,7 +90,7 @@ def one_loop(name: str):
 
     M = snappy.Manifold(name)
     tau = _one_loop_shared(M)
-    bits = int(mp.mp.dps * 3.3219) + 16
+    bits = int(mp.mp.dps * _NI.LOG2_10) + 16
     vol = mp.mpf(str(M.volume(bits_prec=bits)).replace(" ", ""))
     return vol, 2 * tau, tau        # `det` kept for the printed column: det = 2*tau*denom-free
 

@@ -10,3 +10,5 @@ Computations up to $h^8$ resolve the structure. The algebraic series truncates p
 Furthermore, per-row linear fitting solves any target sequence underdeterminedly because higher-order algebraic terms vanish. To be meaningful, an order-mixing relation must follow a single, rigidly banded convolution kernel. The absence of a constant kernel (failing at $h^4$) isolates the open question: does a wider, fixed-band finite convolution successfully bridge the complete series?
 
 **Archimedean specialisation.** What follows sits on the archimedean side of the algebraic→archimedean wall. It applies $q$-deformation identities over an abstract coefficient ring and specializes them to real-valued observables at $q_0$.
+
+**Finite-support reduction.** If $\alpha_j = 0$ for all $j$ beyond some $M$, and $\kappa_k \ne 0$ for arbitrarily large $k$, then every finitely supported kernel $f$ fails the convolution bridge $\kappa_k = \sum_{j\le k} f(k-j)\,\alpha_j$ at some order $k$, establishing the dichotomy through hypothesis (2). The open question therefore reduces to the support of the Borromean sequences $\alpha$ and $\kappa$.

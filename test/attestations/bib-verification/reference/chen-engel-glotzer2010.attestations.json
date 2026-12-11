@@ -1,0 +1,50 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "chen-engel-glotzer2010",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 542,
+      "verifier": "unknown",
+      "entry": {
+        "source": {
+          "kind": "upload",
+          "file": "library/arxiv-1001.0586v3/arxiv-1001.0586v3.pdf"
+        },
+        "id": "chen-engel-glotzer2010",
+        "status": "unreviewed",
+        "note": "Examined: library/arxiv-1001.0586v3. Note for later readers: the intake brief guessed this was a crystal-base paper; it is the tetrahedron-packing paper. Source arXiv page: https://arxiv.org/abs/1001.0586. The PDF itself is not committed (owner ruling 2026-11-25); it is uploads/ in litlfred/qou-private commit d98adc5f6db9.",
+        "relevance": {
+          "verdict": "supporting",
+          "rationale": "Relevant to the q-tetrahedra packing question raised for the Coulomb radius c(A). It gives an exact rational density 4000/4671 for a double-dimer crystal of regular tetrahedra, optimal within an explicit three-parameter family (an analytic optimisation). Global optimality is NOT proved: the small-cell Monte Carlo is numerical evidence and must not enter a proof.",
+          "keyResults": [
+            {
+              "locator": "Abstract, Sec. Analytical construction",
+              "statement": "Double-dimer packing with phi = 4000/4671 = 0.856347..., maximal within a three-parameter family of dimer packings.",
+              "useForFolio": "Exact rational benchmark for any tetrahedral-cell packing argument in the radius thread.",
+              "targets": [
+                "docs/audits/2026-12-04-coulomb-alpha-one-radius-and-quasispin-preformation.md (PR #11341)"
+              ]
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "cite-in-block",
+              "rationale": "Cite as the Euclidean tetrahedron-packing benchmark if the radius thread uses tetrahedral cells; label the optimality as within-family only.",
+              "target": "PR #11341"
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-5-5"
+          },
+          "assessed_at": "2026-12-04T16:49:39.380Z"
+        }
+      }
+    }
+  ]
+}

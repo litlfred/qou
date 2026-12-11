@@ -12,8 +12,9 @@
   ],
   "label": "conj:descended-level-zero",
   "kind": "conjecture",
-  "title": "Descended mass contribution lives at level 0 only",
+  "title": "The transient parts of the jet integrand are traceless",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-descended-counted-once",
     "papers/quantum-observable-universe/blocks/prf-topological-mass",
     "papers/quantum-observable-universe/blocks/conj-mass-endomorphism-tower",
     "papers/quantum-observable-universe/blocks/thm-markov-trace-factorization"

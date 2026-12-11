@@ -27,7 +27,7 @@ brick `qou-lrz1`) is the only remaining step to discharge
 direction are proven here, sorry-free.
 -/
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open Algebra LinearMap
 
@@ -83,4 +83,4 @@ theorem isSemisimpleRing_of_regTraceGram_det_ne_zero
     BilinForm.toMatrix b (regTraceBilin K A) i j = regTraceForm K A (b i) (b j) := by
   rw [BilinForm.toMatrix_apply, regTraceBilin_apply]
 
-end QOU.MathlibExt
+end MathlibExt

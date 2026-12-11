@@ -2,6 +2,8 @@
 name: ask-owner-before-changing
 description: "Owner directive 2026-09-07 that overrides every standing excise, sweep, drain or migrate authorisation: ask before changing content, except for the two narrow exemptions (precision increases and corpus-derived fixes)."
 roles: [collaborator]
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Ask the owner before changing things
@@ -73,8 +75,10 @@ repository now means "move to the bin". Skill:
 
 ### Interaction with the rest of this document
 
-- The **ALWAYS-PR** authorisation (branch, commit, push, open the PR) is
-  unaffected — that is about visibility, not about changing content.
+- The **ALWAYS-PR** authorisation covers branch, commit and push, and opening
+  a process, tooling or docs PR. A **math PR** (paper content, Lean, computed
+  or scored results) is offered on a decision card first (owner card
+  2026-12-07, *"Ask before any math PR"*; `qou-merge-workflow` §Branch + PR).
 - **Run commands proactively** is unaffected. Measuring is not changing.
 - The **anti-fit**, **anti-laundering** and **NO-FLOAT64** disciplines are
   unaffected and still bind; this rule adds a gate, it removes none.

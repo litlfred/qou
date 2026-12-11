@@ -60,6 +60,7 @@ import QCalculus.QDifferenceConfluentObstruction
 import QOU.MassTheory.BindingGevreyHalf
 
 namespace QOU.Mass.KeystoneBridgeC1Binding
+open _root_.InvolutionNumbers
 
 open QOU.Mass.QDifferenceConfluentObstruction
 open QOU.BraidKnot.KeystoneC8SuperExpBound
@@ -169,7 +170,7 @@ theorem keystone_bridge_involution (me : ℚ) (n : ℕ) :
 /-! ## DP-4 (`qou-xd62`): `[CommRing A]` Divided-Power Keystone Bridge & `involution_ode` -/
 
 /-- **Exact sequence identification (`qou-xd62`):** `DividedPowers.involution` equals
-`QOU.Mass.involutionNumber` at every `m : ℕ`. -/
+`InvolutionNumbers.involutionNumber` at every `m : ℕ`. -/
 theorem involution_eq_involutionNumber :
     ∀ m : ℕ, DividedPowers.involution m = involutionNumber m := by
   intro m

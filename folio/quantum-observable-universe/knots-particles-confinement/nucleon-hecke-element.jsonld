@@ -29,7 +29,8 @@
     "typed-crossing"
   ],
   "defines": [
-    "nucleon-hecke-element"
+    "nucleon-hecke-element",
+    "nucleon"
   ],
   "leanRef": "qou:NucleonHeckeElement",
   "text": "nucleon-hecke-element.md",

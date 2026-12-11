@@ -1,3 +1,5 @@
+import QOU.Transcendental.MathlibExt.FiveTwoSaddleSumRule.VTwoOfSumRule
+
 /-
 # The 5₂ saddle sum rule — algebraic skeleton and the reflection reduction
 
@@ -40,8 +42,8 @@ Mathlib carries **no polylogarithm** (no `Polylog`, no `dilog` — checked
 revision of this header mentioned only the Mathlib gap, which read as "no
 dilogarithm exists" and is misleading):
 
-* `QOU.QPochhammer.LiTwo : ℝ → ℝ`, the series `∑' k, x^(k+1)/(k+1)²`;
-* `QOU.Archimedean.LiTwo_reflection'` — **sorry-free** — the Euler reflection
+* `QPochhammer.LiTwo : ℝ → ℝ`, the series `∑' k, x^(k+1)/(k+1)²`;
+* `DilogReflection.LiTwo_reflection'` — **sorry-free** — the Euler reflection
   `LiTwo x + LiTwo (1−x) = π²/6 − log x · log(1−x)` for `0 < x < 1`, together
   with the derivative infra Mathlib lacks.
 
@@ -75,133 +77,23 @@ file:
 — is still unproved, but is **no longer needed**: it was the anticipated route
 to (SUM), and (SUM) was proved without it.
 
+Per-theorem strangler (shard S1-nuclear): the ring-level skeleton (saddle cubic, cube-root
+parameter, factorizations, summed distribution relations) is in `QOU.Core.FiveTwoSaddleSumRule`.
+
 -- Ref: [leitner2026] docs/coordination/1ppq-qbeta.md, 2026-08-02 row
 -- Ref: [garoufalidis-gu-marino2023peacock] https://arxiv.org/abs/2012.00062 eq (233)–(234)
 -/
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import Mathlib.Algebra.BigOperators.Fin
 
-namespace QOU.QBeta.FiveTwo
+/-!
 
+The earlier steps of this file are a chain of modules under `FiveTwoSaddleSumRule/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T3 pentagon_deriv_x_eq_zero
+-/
+
+namespace FiveTwo
 open Complex
-
-/-! ### Algebraic skeleton (generic commutative ring, §7c) -/
-
-/-- The 5₂ saddle cubic **is** the branch equation `y² = (1−y)³`.
-
-Both forms appear in the sources — GGM eq (233) at `x = 1` writes
-`y² = (1−y)³`, GGMW eq (184) writes `(1−ξ)³ = ξ²`, and the corpus carries
-`y³ − 2y² + 3y − 1`. They are the same equation, over any commutative ring:
-no positivity, ordering, or archimedean structure is used. -/
-theorem cubic_iff_sq_eq_cube {R : Type*} [CommRing R] (y : R) :
-    y ^ 3 - 2 * y ^ 2 + 3 * y - 1 = 0 ↔ y ^ 2 = (1 - y) ^ 3 := by
-  constructor <;> intro h <;> linear_combination h
-
-/-! ### The branch data is a THEOREM, not an assumption
-
-`sum_reflection_of_branch` below takes the branch relation
-`2·log yⱼ − 3·log(1−yⱼ) = 2πi·εⱼ` as a hypothesis. It need not be assumed:
-it follows from the cubic alone, with no dilogarithm involved. -/
-
-/-- `exp (2·log y − 3·log(1−y)) = 1` whenever `y² = (1−y)³`.
-
-The exponential collapses the logarithms back to `y²/(1−y)³`, which the cubic
-makes `1`. No branch choice is made here — that is the point. -/
-theorem exp_branch_eq_one {y : ℂ} (hy : y ≠ 0) (hy1 : (1 : ℂ) - y ≠ 0)
-    (h : y ^ 2 = (1 - y) ^ 3) :
-    Complex.exp (2 * Complex.log y - 3 * Complex.log (1 - y)) = 1 := by
-  have e1 : Complex.exp (2 * Complex.log y) = y ^ 2 := by
-    rw [show (2 : ℂ) * Complex.log y = Complex.log y + Complex.log y by ring,
-      Complex.exp_add, Complex.exp_log hy]
-    ring
-  have e2 : Complex.exp (3 * Complex.log (1 - y)) = (1 - y) ^ 3 := by
-    rw [show (3 : ℂ) * Complex.log (1 - y)
-        = Complex.log (1 - y) + Complex.log (1 - y) + Complex.log (1 - y) by ring,
-      Complex.exp_add, Complex.exp_add, Complex.exp_log hy1]
-    ring
-  rw [Complex.exp_sub, e1, e2, h]
-  exact div_self (pow_ne_zero 3 hy1)
-
-/-- **The branch data of the 5₂ cubic, derived.**
-
-Every root of `y² = (1−y)³` satisfies `2·log y − 3·log(1−y) = k·(2πi)` for some
-integer `k`. Numerically `k = (+1, −1, 0)` at the three 5₂ roots, and this is
-the sole source of the `π²` in the sum rule.
-
-This discharges the `hbranch` hypothesis of `sum_reflection_of_branch` from the
-cubic alone — no dilogarithm, no analytic input. -/
-theorem branch_data_of_cubic {y : ℂ} (hy : y ≠ 0) (hy1 : (1 : ℂ) - y ≠ 0)
-    (h : y ^ 2 = (1 - y) ^ 3) :
-    ∃ k : ℤ, 2 * Complex.log y - 3 * Complex.log (1 - y)
-      = k * (2 * (Real.pi : ℂ) * I) := by
-  have hexp := exp_branch_eq_one hy hy1 h
-  rwa [Complex.exp_eq_one_iff] at hexp
-
-/-! ### The reflection reduction
-
-The analytic content of the partial derivation. `Li` is abstract: the only
-thing assumed about it is the reflection identity, so this theorem is exactly
-as strong as that identity and no stronger. -/
-
-/-- **Summing the dilogarithm reflection identity over the three roots.**
-
-Given the reflection identity `Li z + Li (1−z) = π²/6 − log z · log(1−z)` and
-the branch data of the cubic — `2·log yⱼ − 3·log(1−yⱼ) = 2πi·εⱼ`, which is
-what `y² = (1−y)³` gives after taking logarithms — the `Li` values at `1−yⱼ`
-are eliminated in favour of log-squares:
-
-    Σ Li(yⱼ) + Σ Li(1−yⱼ)
-      = π²/2 − (2/3)·Σ(log yⱼ)² + (2πi/3)·Σ εⱼ·log yⱼ
-
-This is **one equation in the two unknowns** `Σ Li(yⱼ)` and `Σ Li(1−yⱼ)`. It
-does not close the sum rule; see `FiveTwoDilogLadder`. -/
-theorem sum_reflection_of_branch
-    (Li : ℂ → ℂ) (y ε : Fin 3 → ℂ)
-    (hrefl : ∀ z : ℂ, Li z + Li (1 - z)
-      = (Real.pi : ℂ) ^ 2 / 6 - Complex.log z * Complex.log (1 - z))
-    (hbranch : ∀ j, 2 * Complex.log (y j) - 3 * Complex.log (1 - y j)
-      = 2 * (Real.pi : ℂ) * I * ε j) :
-    (∑ j, Li (y j)) + (∑ j, Li (1 - y j))
-      = (Real.pi : ℂ) ^ 2 / 2 - (2 / 3) * ∑ j, Complex.log (y j) ^ 2
-        + (2 * (Real.pi : ℂ) * I / 3) * ∑ j, ε j * Complex.log (y j) := by
-  have per : ∀ j, Li (y j) + Li (1 - y j)
-      = (Real.pi : ℂ) ^ 2 / 6 - (2 / 3) * Complex.log (y j) ^ 2
-        + (2 * (Real.pi : ℂ) * I / 3) * (ε j * Complex.log (y j)) := by
-    intro j
-    have hk : Complex.log (1 - y j)
-        = (2 * Complex.log (y j) - 2 * (Real.pi : ℂ) * I * ε j) / 3 := by
-      linear_combination (-1 / 3 : ℂ) * hbranch j
-    rw [hrefl (y j), hk]; ring
-  simp only [Fin.sum_univ_three]
-  linear_combination per 0 + per 1 + per 2
-
-/-! ### Bookkeeping consequences of the sum rule
-
-Easy algebra — recorded because they are the two claims the prose makes, and
-a claim worth asserting is worth checking. -/
-
-/-- **`π²/2` is the *unique* shift that centers the saddle values.**
-
-Given the sum rule, `Σⱼ (Vⱼ + c) = 0` holds for exactly one `c`, namely
-`π²/2`. So the corpus's "extraction convention" — long treated as an
-unexplained fudge absorbed by a fit — is forced, not chosen. -/
-theorem centering_constant_unique (V : Fin 3 → ℝ) (c : ℝ)
-    (hsum : ∑ j, V j = -3 * (Real.pi ^ 2 / 2)) :
-    (∑ j, (V j + c)) = 0 ↔ c = Real.pi ^ 2 / 2 := by
-  simp only [Fin.sum_univ_three] at hsum ⊢
-  constructor <;> intro h <;> linarith
-
-/-- **`V₃` is determined by `V₁`.**
-
-With `V₂ = conj V₁` (hence equal real parts), the sum rule forces
-`V₃ = −2·V₁ − 3π²/2`. Consequently `V₃` never needs to be carried as an
-independent numerical literal — which is what let the corpus keep a wrong
-one (`−2.7580990292`) unnoticed for months. -/
-theorem V_two_of_sum_rule (V : Fin 3 → ℝ)
-    (hsum : ∑ j, V j = -3 * (Real.pi ^ 2 / 2)) (hconj : V 1 = V 0) :
-    V 2 = -2 * V 0 - 3 * (Real.pi ^ 2 / 2) := by
-  simp only [Fin.sum_univ_three] at hsum
-  linarith
 
 /-! ### The carriers
 
@@ -521,59 +413,6 @@ Bean `qou-0yqu`.
 
 **The 5₂ sum rule is PROVED**: `QOU.QBeta.FiveTwoComplexPentagon.fiveTwo_saddle_sum_rule` and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms. -/
 
-/-- `u³ + u² = 1` gives `1 − u³ = u²`: the cube-root parameter presents the
-saddle root `y = u³` and its reflection `1 − y` at once. -/
-theorem one_sub_cube_of_cubeRoot {R : Type*} [CommRing R] {u : R}
-    (hu : u ^ 3 + u ^ 2 - 1 = 0) : 1 - u ^ 3 = u ^ 2 := by
-  linear_combination -hu
-
-/-- **`y = u³` solves the saddle cubic.** The cofactor is the sextic factor of
-`saddle_comp_cube_factor`, which is not a coincidence: it is the same
-factorization seen from the other side. -/
-theorem saddle_cubic_of_cubeRoot {R : Type*} [CommRing R] {u : R}
-    (hu : u ^ 3 + u ^ 2 - 1 = 0) :
-    (u ^ 3) ^ 3 - 2 * (u ^ 3) ^ 2 + 3 * u ^ 3 - 1 = 0 := by
-  linear_combination (u ^ 6 - u ^ 5 + u ^ 4 - 2 * u ^ 3 + u ^ 2 + 1) * hu
-
-/-- **`w = u²` solves `w³ − w² + 2w − 1`**, the minimal polynomial of `1 − y`. -/
-theorem reflected_cubic_of_cubeRoot {R : Type*} [CommRing R] {u : R}
-    (hu : u ^ 3 + u ^ 2 - 1 = 0) :
-    (u ^ 2) ^ 3 - (u ^ 2) ^ 2 + 2 * u ^ 2 - 1 = 0 := by
-  linear_combination (u ^ 3 - u ^ 2 + 1) * hu
-
-/-- **`u⁵ = 1 − u`.** The reflection of the cube-root parameter is again a
-power of it — the plastic-number identity `ρ⁻¹ + ρ⁻⁵ = 1`, where `u = ρ⁻¹`. -/
-theorem pow_five_of_cubeRoot {R : Type*} [CommRing R] {u : R}
-    (hu : u ^ 3 + u ^ 2 - 1 = 0) : u ^ 5 = 1 - u := by
-  linear_combination (u ^ 2 - u + 1) * hu
-
-/-- **The branch equation is trivial in the cube-root parameter.**
-
-`y² = (1−y)³` — the content of `cubic_iff_sq_eq_cube`, and the source of every
-branch subtlety in this file — collapses to `u⁶ = u⁶` once `y = u³`. -/
-theorem branch_trivial_in_cubeRoot {R : Type*} [CommRing R] {u : R}
-    (hu : u ^ 3 + u ^ 2 - 1 = 0) : (u ^ 3) ^ 2 = (1 - u ^ 3) ^ 3 := by
-  rw [one_sub_cube_of_cubeRoot hu]; ring
-
-/-- **`X⁹ − 2X⁶ + 3X³ − 1` is reducible.** The nine cube roots of the saddle
-orbit are not a single new Galois orbit: they split as a cubic and a sextic.
-This is what makes the distribution relation informative rather than vacuous. -/
-theorem saddle_comp_cube_factor {R : Type*} [CommRing R] (X : R) :
-    X ^ 9 - 2 * X ^ 6 + 3 * X ^ 3 - 1
-      = (X ^ 3 + X ^ 2 - 1) * (X ^ 6 - X ^ 5 + X ^ 4 - 2 * X ^ 3 + X ^ 2 + 1) := by
-  ring
-
-/-- **`X⁶ − X⁴ + 2X² − 1` is reducible**, into *two* cubics — both of
-discriminant `−23`, i.e. both generating the same field as `y`. -/
-theorem reflected_comp_sq_factor {R : Type*} [CommRing R] (X : R) :
-    X ^ 6 - X ^ 4 + 2 * X ^ 2 - 1 = (X ^ 3 - X ^ 2 + 1) * (X ^ 3 + X ^ 2 - 1) := by
-  ring
-
-/-- The two cubic factors of `reflected_comp_sq_factor` are exchanged by
-`X ↦ −X`, so the second orbit is the negation of the first. -/
-theorem cubeRoot_factor_neg {R : Type*} [CommRing R] (X : R) :
-    X ^ 3 - X ^ 2 + 1 = -((-X) ^ 3 + (-X) ^ 2 - 1) := by ring
-
 /-! The two factorizations again in **generating-polynomial** form. For a monic
 `R` of degree `d` with roots `Xᵢ`, `∏ᵢ (1 − Xᵢ z) = z^d · R(1/z)`, which is the
 coefficient list of `R` read low-to-high; this is the form in which the
@@ -581,45 +420,6 @@ identity `Σᵢ Li₂(Xᵢ) = −∫₀¹ log ∏ᵢ(1 − Xᵢ z) / z dz` trans
 factorization into a relation between `Li₂` sums. (Note the direction: the
 highest-first coefficient list *is already* the generating polynomial
 low-to-high — reversing it is the natural-looking error, and it is wrong.) -/
-
-/-- Generating-polynomial form of `saddle_comp_cube_factor`. -/
-theorem genPoly_saddle_comp_cube {R : Type*} [CommRing R] (z : R) :
-    1 - 2 * z ^ 3 + 3 * z ^ 6 - z ^ 9
-      = (1 + z - z ^ 3) * (1 - z + z ^ 2 - 2 * z ^ 3 + z ^ 4 + z ^ 6) := by
-  ring
-
-/-- Generating-polynomial form of `reflected_comp_sq_factor`. -/
-theorem genPoly_reflected_comp_sq {R : Type*} [CommRing R] (z : R) :
-    1 - z ^ 2 + 2 * z ^ 4 - z ^ 6 = (1 - z + z ^ 3) * (1 + z - z ^ 3) := by
-  ring
-
-/-- **The distribution relation, summed over the orbit.**
-
-With `Li` abstract and carrying only the triplication identity
-`Li (z³) = 3·(Li z + Li (ωz) + Li (ω²z))`, summing over the three cube-root
-parameters gives `Σⱼ Li(yⱼ) = 3·S₉`, with `S₉` the `Li`-sum over the nine
-numbers `ω^k uⱼ`.
-
-On its own this is one equation in one new unknown, and that is all this
-theorem says — it is deliberately as weak as its hypothesis. Its value is that
-`saddle_comp_cube_factor` then splits `S₉` along a cubic and a sextic, so the
-new unknown is not irreducibly new. Turning that split into a relation between
-`Li₂` sums needs the analytic input this file does not have. -/
-theorem sum_distribution_of_triplication
-    (Li : ℂ → ℂ) (ω : ℂ) (u : Fin 3 → ℂ)
-    (htrip : ∀ z : ℂ, Li (z ^ 3) = 3 * (Li z + Li (ω * z) + Li (ω ^ 2 * z))) :
-    (∑ j, Li ((u j) ^ 3))
-      = 3 * ∑ j, (Li (u j) + Li (ω * u j) + Li (ω ^ 2 * u j)) := by
-  rw [Finset.mul_sum]
-  exact Finset.sum_congr rfl fun j _ => htrip (u j)
-
-/-- The same for duplication on `w = u²`, giving `Σⱼ Li(1 − yⱼ) = 2·S₆`. -/
-theorem sum_distribution_of_duplication
-    (Li : ℂ → ℂ) (u : Fin 3 → ℂ)
-    (hdup : ∀ z : ℂ, Li (z ^ 2) = 2 * (Li z + Li (-z))) :
-    (∑ j, Li ((u j) ^ 2)) = 2 * ∑ j, (Li (u j) + Li (-(u j))) := by
-  rw [Finset.mul_sum]
-  exact Finset.sum_congr rfl fun j _ => hdup (u j)
 
 /-! ### §7e — the sum rule **is** a flattened-Rogers statement
 
@@ -884,4 +684,4 @@ theorem pentagon_deriv_x_eq_zero (x y lx l1x ly l1y lxy : ℂ)
   field_simp
   ring
 
-end QOU.QBeta.FiveTwo
+end FiveTwo

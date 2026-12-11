@@ -8,7 +8,7 @@ $$
   \;\;}
 $$
 
-### Derivation
+**Proof.**
 
 By [Top-channel decoration $\delta^{\mathrm{top}}_q(T_{m,p}) = q^{w} - q^{-w}$ of a torus knot](#def:torus-knot-top-channel-decoration), $\delta^{\mathrm{top}}_q(T_{m,p}) = q^{w} - q^{-w}$ with $w = (m-1)p$, the bar-odd part of the eigenvalue $q^{w}$ by which the braid $(\sigma_1\cdots\sigma_{m-1})^{p}$ acts in the trivial representation of $H_m(q)$. Both knots here are presented on their braid index ($2 \le 9$ and $3 \le 5$).
 

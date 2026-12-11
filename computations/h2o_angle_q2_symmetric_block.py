@@ -38,6 +38,9 @@ Refs: rem:h2o-c2v-from-projector (S₂ stabiliser = C₂ᵥ); def:h2o-molecular-
 angle-shift (the b/(2a) model this feeds).
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import sys
 from pathlib import Path
@@ -58,8 +61,8 @@ from witness_base import WitnessBuilder
 from q_parameter import Q as q0
 from mass_at_3A_proper import _cached_seminormal, Q0_PROTON
 
-THETA0 = 109.4712
-THETA_OBS = 104.5
+THETA0 = _NI.TETRAHEDRAL_ANGLE_DEG_4DP
+THETA_OBS = _NI.ANGLE_H2O_HOH_DEG_TEXTBOOK
 
 
 def vsepr_angle(wH, wL, theta0: float, n: float = 1.0) -> float:

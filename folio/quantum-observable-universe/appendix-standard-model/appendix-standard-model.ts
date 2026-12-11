@@ -1,15 +1,16 @@
 import { chapter, section } from "../../schema/builders";
 
 /**
- * Annex C: Standard Model Parameter and Categorical Gauge Ledger.
+ * Annex C: Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger.
  *
- * Assembles the route from categorical gauge action groupoids to the Standard
- * Model gauge sector and the 26-parameter epistemic status ledger, cross-linked
- * with Annex A Master Reference Tables A.1–A.2.
+ * Consolidates the categorical gauge action groupoid, Hecke gauge-truncation
+ * conjectures, Fermat-cubic hypercharge anomaly cancellation, Bring-curve
+ * five-strand charge/chirality propositions, and the complete 26-parameter
+ * Standard Model ledger and three gating objects.
  */
 export default chapter({
   tabLabel: "C",
-  title: "Standard Model Parameter and Categorical Gauge Ledger",
+  title: "Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger",
   label: "app:standard-model",
   sections: [
     section({
@@ -17,7 +18,6 @@ export default chapter({
       label: "sec:sm-gauge-symmetry",
       blocks: [
         "sm-intro",
-        "gauge-action-groupoid",
         "sm-lagrangian-selection-rules",
       ],
     }),
@@ -25,13 +25,18 @@ export default chapter({
       title: "Hecke realization and hypercharge invariant",
       label: "sec:sm-hecke-realization",
       blocks: [
+        "intro-sm-hecke-realization",
         "gauge-hecke-realization",
-        "sm-gauge-truncation",
         "sm-hypercharge-invariant",
+        "sm-gauge-truncation",
+        "hypercharge-fermat-cubic",
+        "hypercharge-fermat-cubic-proof",
+        "exact-two-loop-qcd-upward-compression",
+        "exact-two-loop-qcd-upward-compression-proof",
       ],
     }),
     section({
-      title: "Archimedean truncation and colour--orbital gates",
+      title: "Archimedean truncation, Fermi sign channel, and five-strand Bring count",
       label: "sec:sm-truncation",
       blocks: [
         "sm-truncation-intro",
@@ -49,15 +54,42 @@ export default chapter({
         "strand-charges-are-holomorphic-differentials",
         "bring-twist-flips-hypercharge",
         "hypercharge-sign-is-bring-orientation",
+      ],
+    }),
+    section({
+      title: "Hypercharge Witt glue, Bring elliptic quotients, and Pendleton--Ross heavy-quark focusing",
+      label: "sec:sm-bring-hypercharge-orientation",
+      blocks: [
+        "intro-sm-bring-hypercharge-orientation",
         "braid-chirality-blind-to-hypercharge-sign",
+        "hypercharge-glue-witt-class",
+        "weyl-fermion-count-mod-sixteen",
+        "hypercharge-glue-aligns-orientations",
         "strands-are-bring-elliptic-quotients",
         "bring-conjugation-on-gm",
         "colour-strand-count",
         "index-five-subgroups-are-point-stabilisers",
         "complex-volume-sign-placement",
+        "quark-word-mass-determinant",
+        "quark-top-row-from-weight-symmetry",
+        "heavy-quark-pendleton-ross-georgi-jarlskog",
+        "heavy-quark-pendleton-ross-georgi-jarlskog-proof",
+        "heavy-quark-pendleton-ross-georgi-jarlskog-comparison",
+      ],
+    }),
+    section({
+      title: "Chirality--hypercharge alignment, Bring-$A_4$ Type-I seesaw PMNS mixing, and $A_5$ orbital gates",
+      label: "sec:sm-seesaw-pmns-orbital-gates",
+      blocks: [
+        "intro-sm-seesaw-pmns-orbital-gates",
         "chirality-sign-is-hypercharge-sign",
         "linking-does-not-fix-charge",
+        "linking-words-particle-reading",
         "lepton-word-gauge-ledger",
+        "bring-a4-seesaw-pmns-weinberg-lock",
+        "bring-a4-seesaw-pmns-weinberg-lock-proof",
+        "bring-a4-seesaw-pmns-comparison",
+        "bring-a4-seesaw-pmns-conjecture",
         "strand-slot-separates-gen1",
         "slot-from-even-shape",
         "cal2-higgs-knot-coupling",
@@ -65,17 +97,51 @@ export default chapter({
       ],
     }),
     section({
-      title: "The 26 parameters of the Standard Model",
+      title: "The 26 parameters of the Standard Model: fermion masses and skew-Cayley CKM mixing",
       label: "sec:sm-parameters",
       blocks: [
         "sm-params-intro",
         "sm-params-lepton-masses",
         "sm-params-quark-masses",
         "sm-params-ckm",
+        "complex-skew-cayley-full-ckm-jarlskog",
+        "complex-skew-cayley-full-ckm-jarlskog-proof",
+        "common-scale-skew-cayley-ckm-texture",
+        "complex-skew-cayley-full-ckm-jarlskog-comparison",
+      ],
+    }),
+    section({
+      title: "Electroweak gauge couplings, Left--Right chiral thresholds, and one-loop running",
+      label: "sec:sm-parameters-electroweak-rg",
+      blocks: [
         "sm-params-gauge-couplings",
+        "two-stage-weinberg-chiral-threshold-rg",
+        "two-stage-weinberg-chiral-threshold-rg-proof",
+        "two-stage-weinberg-chiral-threshold-comparison",
+        "two-stage-weinberg-chiral-threshold-conjecture",
+        "sm-params-strong-coupling",
         "sm-params-higgs",
+        "weinberg-rg-and-strange-meson-channel",
+        "weinberg-rg-and-strange-meson-channel-proof",
+        "weinberg-rg-and-strange-meson-channel-comparison",
+      ],
+    }),
+    section({
+      title: "Strong-CP skew-Cayley factorization, Weinberg-operator neutrinos, and Plancherel Higgs lock",
+      label: "sec:sm-parameters-strong-cp-neutrino-higgs",
+      blocks: [
         "sm-params-theta-qcd",
+        "nearest-neighbor-complex-cayley-su3",
+        "nearest-neighbor-complex-cayley-su3-proof",
+        "strong-cp-nearest-neighbor-su3-coupling",
+        "nearest-neighbor-complex-cayley-su3-comparison",
         "sm-params-neutrino",
+        "higgs-plancherel-and-spectral-quartic",
+        "higgs-plancherel-and-spectral-quartic-proof",
+        "sm-params-higgs-mass",
+        "weinberg-dim5-rg-and-chiral-ckm-alpha",
+        "weinberg-dim5-rg-and-chiral-ckm-alpha-proof",
+        "weinberg-dim5-rg-and-chiral-ckm-alpha-comparison",
       ],
     }),
     section({
@@ -83,8 +149,26 @@ export default chapter({
       label: "sec:sm-open-problems",
       blocks: [
         "sm-results-index",
+        "post-landing-sm-class-discharges",
+        "post-landing-sm-class-discharges-proof",
         "sm-gating-objects",
         "sm-open-problems",
+        "qou-flat-d4-operator-exhaustion",
+        "qou-flat-d4-operator-exhaustion-proof",
+        "two-port-transfer-channel-calculus",
+        "two-port-transfer-channel-calculus-proof",
+        "tetrahedral-drift-sweedler-mean-and-euler-operator",
+        "tetrahedral-drift-sweedler-mean-and-euler-operator-proof",
+        "qou-full-tower-uv-and-curved-incompleteness-of-sm27",
+        "qou-full-tower-uv-and-curved-incompleteness-of-sm27-proof",
+        "qou-operator-exhaustion-vs-physics-sm",
+        "qou-operator-exhaustion-vs-physics-sm-proof",
+        "gqou-multiindex-transfer-and-quantum-pressure-unification",
+        "gqou-multiindex-transfer-and-quantum-pressure-unification-proof",
+        "gqou-row-channel-dictionary",
+        "physics-sm-completeness-against-qou-question",
+        "physics-sm-infrared-completeness-branch",
+        "physics-sm-infrared-incompleteness-branch",
       ],
     }),
   ],

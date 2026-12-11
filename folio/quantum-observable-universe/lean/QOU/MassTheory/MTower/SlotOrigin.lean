@@ -24,33 +24,55 @@ namespace QOU.MTower.SlotOrigin
 
 section OrderedField
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
-theorem zpow_inj_of_one_lt {q : K} (hq : 1 < q) {x y : ℤ} (h : q ^ x = q ^ y) : x = y :=
-  (zpow_right_strictMono₀ hq).injective h
+theorem zpow_inj_of_one_lt {q : Kˣ} (hq : 1 < (q : K)) {x y : ℤ} (h : q ^ x = q ^ y) :
+    x = y := by
+  have hpow : ∀ n : ℕ, q ^ ((n : ℤ) + 1) ≠ 1 := fun n hn => by
+    have h1 : ((q ^ ((n : ℤ) + 1) : Kˣ) : K) = (q : K) ^ (n + 1) := by
+      rw [show ((n : ℤ) + 1) = ((n + 1 : ℕ) : ℤ) by push_cast; ring, zpow_natCast,
+        Units.val_pow_eq_pow_val]
+    have h2 : (1 : K) < (q : K) ^ (n + 1) := one_lt_pow₀ hq (Nat.succ_ne_zero n)
+    rw [← h1, hn, Units.val_one] at h2
+    exact lt_irrefl _ h2
+  have hd : q ^ (x - y) = 1 := by rw [zpow_sub, h, mul_inv_cancel]
+  rcases Int.eq_nat_or_neg (x - y) with ⟨n, hn | hn⟩
+  · rcases n with _ | n
+    · omega
+    · exact absurd (by rw [← hd, hn]; push_cast; rfl) (hpow n)
+  · rcases n with _ | n
+    · omega
+    · refine absurd ?_ (hpow n)
+      rw [hn] at hd
+      have := congrArg (·⁻¹) hd
+      simp only [zpow_neg, inv_inv, inv_one] at this
+      rw [← this]; push_cast; rfl
 
-/-- **S1 (`zpow`, `[Field K]`).** Stabilisation at `z_D` forces `a = −1`, `b = −2` and the levels
-`q^{−(2m+1)}` over any strict ordered field (`0` `Real.rpow`). -/
-theorem levels_forced_by_stabilisation_zpow {q : K} (hq : 1 < q) {a b : ℤ}
-    (hpos : (1 + q ^ 2) * q ^ (a + b) * (q ^ 3 / (q ^ 2 + 1)) = 1)
-    (hneg : (1 + q ^ 2) * q ^ (a - b) * (q ^ 3 / (q ^ 2 + 1) - (q - q⁻¹)) = 1) :
+/-- **S1 (`zpow`, ordered commutative ring).** Stabilisation at `z_D` forces `a = −1`, `b = −2`
+and the levels `q^{−(2m+1)}` for an invertible `q > 1` with `q² + 1` a unit, over any strict
+ordered commutative ring (`0` `Real.rpow`). Here `z_D = q³ · (q² + 1)⁻¹`. -/
+theorem levels_forced_by_stabilisation_zpow {q : Kˣ} (hq : 1 < (q : K)) {a b : ℤ}
+    (hu : IsUnit ((q : K) ^ 2 + 1))
+    (hpos : (1 + (q : K) ^ 2) * ((q ^ (a + b) : Kˣ) : K) *
+      ((q : K) ^ 3 * Ring.inverse ((q : K) ^ 2 + 1)) = 1)
+    (hneg : (1 + (q : K) ^ 2) * ((q ^ (a - b) : Kˣ) : K) *
+      ((q : K) ^ 3 * Ring.inverse ((q : K) ^ 2 + 1) - ((q : K) - ↑q⁻¹)) = 1) :
     a = -1 ∧ b = -2 ∧ ∀ m : ℕ, q ^ (a + b * (m : ℤ)) = q ^ (-(2 * (m : ℤ) + 1)) := by
-  have hq0 : 0 < q := by linarith
-  have h1 : q ^ 2 + 1 ≠ 0 := by positivity
-  have hd1 : (1 + q ^ 2) * (q ^ 3 / (q ^ 2 + 1)) = q ^ 3 := by field_simp; ring
-  have hd2 : (1 + q ^ 2) * (q ^ 3 / (q ^ 2 + 1) - (q - q⁻¹)) = q⁻¹ := by field_simp; ring
-  have e1 : q ^ (a + b) * q ^ (3 : ℤ) = 1 := by
-    rw [show q ^ (3 : ℤ) = q ^ (3 : ℕ) from zpow_natCast q 3, ← hd1]
-    linear_combination hpos
-  have e2 : q ^ (a - b) * q ^ (-1 : ℤ) = 1 := by
-    rw [zpow_neg_one, ← hd2]
-    linear_combination hneg
-  have f1 : q ^ (a + b + 3) = q ^ (0 : ℤ) := by
-    rw [zpow_add₀ hq0.ne', e1, zpow_zero]
-  have f2 : q ^ (a - b + (-1)) = q ^ (0 : ℤ) := by
-    rw [zpow_add₀ hq0.ne', e2, zpow_zero]
-  have g1 := zpow_inj_of_one_lt hq f1
-  have g2 := zpow_inj_of_one_lt hq f2
+  have e := Ring.mul_inverse_cancel _ hu
+  have hqi : (q : K) * ↑q⁻¹ = 1 := q.mul_inv
+  have e1 : q ^ (a + b + 3) = 1 := by
+    rw [zpow_add, show ((3 : ℤ)) = ((3 : ℕ) : ℤ) by rfl, zpow_natCast]
+    ext
+    rw [Units.val_mul, Units.val_pow_eq_pow_val, Units.val_one]
+    linear_combination hpos - ((q ^ (a + b) : Kˣ) : K) * (q : K) ^ 3 * e
+  have e2 : q ^ (a - b + (-1)) = 1 := by
+    rw [zpow_add, zpow_neg_one]
+    ext
+    rw [Units.val_mul, Units.val_one]
+    generalize ((q ^ (a - b) : Kˣ) : K) = Q at hneg ⊢
+    linear_combination hneg - Q * (q : K) ^ 3 * e - Q * (q : K) * hqi
+  have g1 := zpow_inj_of_one_lt hq (e1.trans (zpow_zero q).symm)
+  have g2 := zpow_inj_of_one_lt hq (e2.trans (zpow_zero q).symm)
   have ha : a = -1 := by omega
   have hb : b = -2 := by omega
   refine ⟨ha, hb, fun m => ?_⟩

@@ -89,7 +89,7 @@ open HadronicMass CODATAChain ArchimedeanUniverse Torsion
        instanton with `⋆_q F = F` (Proposition `categorical_self_duality`).
 
     3. **Topological mass**: a stable vortex's mass decomposes categorically
-       as `m = baseline + Σᵢ exceptional` via the descent involution
+       as `m = baseline + Σᵢ exceptional` via the descent projection
        (Theorem `topological_mass_decomposition`).  This categorical
        decomposition is **not** the canonical absolute-mass form: per the
        owner ruling (2026-06-24) the absolute nucleon mass is the

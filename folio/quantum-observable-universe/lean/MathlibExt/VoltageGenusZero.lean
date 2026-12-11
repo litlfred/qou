@@ -1,7 +1,7 @@
 import MathlibExt.VoltageGenus
 
 /-!
-# `QOU.RiemannSurface.VoltageMonodromy` — the genus-0 product-one theorem
+# `VoltageGraph` — the genus-0 product-one theorem
 
 Thread "Close the Bring surface gaps", bean `qou-gu23`, step (iii) stage 2e.
 
@@ -18,10 +18,10 @@ No `sorry`, no axiom, no `native_decide`.
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
-namespace QOU.RiemannSurface.VoltageMonodromy
+namespace VoltageGraph
 
-open Equiv QOU.RiemannSurface.VoltageLift QOU.RiemannSurface.CombinatorialMapQuotient
-open QOU.MathlibExt.HypermapEuler (compRel compRel_of_mem rs rt rr numCycles numComp)
+open Equiv VoltageLift CombinatorialMapQuotient
+open Hypermap (compRel compRel_of_mem rs rt rr numCycles numComp)
 
 theorem countP_eq_one_of_unique {β : Type*} {p : β → Bool} {l : List β} (hl : l.Nodup) {i : β}
     (hi : i ∈ l) (hpi : p i = true) (hu : ∀ j ∈ l, p j = true → j = i) : l.countP p = 1 := by
@@ -109,10 +109,10 @@ theorem good_base (hτ : s.τ = 1) (e₀ : E) : ∃ L, s.Good e₀ L := by
     intro j e he
     have he' : s.σ.SameCycle e₀ e := by
       have h1 : compRel s.σ 1 e₀ e := by rw [← hτ]; exact he
-      have hs : s.σ ∈ QOU.MathlibExt.HypermapEuler.stab
+      have hs : s.σ ∈ Hypermap.stab
           (Quotient.mk (Perm.SameCycle.setoid s.σ)) := fun u =>
         (Quotient.sound ((Perm.sameCycle_apply_right).mpr (Perm.SameCycle.refl _ u))).symm
-      exact Quotient.exact (QOU.MathlibExt.HypermapEuler.compRel_of_stab hs (one_mem _) h1)
+      exact Quotient.exact (Hypermap.compRel_of_stab hs (one_mem _) h1)
     rw [List.countP_append]
     cases j with
     | P =>
@@ -252,4 +252,4 @@ theorem genus0_product_one (s : Sys G E) (hs : s.G0) (e₀ : E) :
 
 end Sys
 
-end QOU.RiemannSurface.VoltageMonodromy
+end VoltageGraph

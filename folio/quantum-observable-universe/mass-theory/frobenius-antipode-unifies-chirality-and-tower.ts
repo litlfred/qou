@@ -10,7 +10,7 @@ export default conjecture({
   },
   uses: [
     "prop:chirality-dual-space-derivation",
-    "conj:six-term-mass-formula-complete",
+    "def:six-term-mass-expression",
   ],
   cites: ["kassel1995"],
   tags: [

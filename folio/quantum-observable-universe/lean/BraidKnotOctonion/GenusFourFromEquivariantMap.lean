@@ -40,8 +40,8 @@ Ref: [farkas-kra1992] Farkas–Kra, *Riemann Surfaces*, §I.2 and §V.1.
 namespace QOU.BringsSurface.GenusFourFromEquivariantMap
 
 open MulAction Equiv
-open QOU.RiemannSurface.CombinatorialMapQuotient QOU.RiemannSurface.MapGenusNonneg
-  QOU.RiemannSurface.CombinatorialMapEuler QOU.BringsSurface.GenusFourFromGermStabilisers
+open CombinatorialMapQuotient MapGenusNonneg
+  CombinatorialMapEuler QOU.BringsSurface.GenusFourFromGermStabilisers
 
 set_option linter.unusedSectionVars false
 

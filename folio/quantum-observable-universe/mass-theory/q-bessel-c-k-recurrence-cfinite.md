@@ -1,4 +1,4 @@
-**Proof sketch.** Steps 1–3 prove that the Hahn–Exton $q$-Bessel coefficients satisfy the first-order $q$-recurrence $(\star)$, are determined by it, and are $q$-holonomic but not C-finite. What is missing, mathematically, is the identification of the precision-ladder coefficients $c_k$ with such a sequence and the extraction of the depth-$d$ kernel $\{a_j\}$ from $R(q,\xi)$; Step 4 asserts the identification.
+**Remark (what is proved toward the [$c_k$ recursion](#conj:q-beta-c-k-recursion-from-habiro-q-difference)).** Steps 1–3 prove that the Hahn–Exton $q$-Bessel coefficients satisfy the first-order $q$-recurrence $(\star)$, are determined by it, and are $q$-holonomic but not C-finite. What is missing, mathematically, is the identification of the precision-ladder coefficients $c_k$ with such a sequence and the extraction of the depth-$d$ kernel $\{a_j\}$ from $R(q,\xi)$; Step 4 asserts the identification.
 
 Throughout, $q$ and the order $\nu$ are formal parameters in a field; no archimedean structure is used. Write $(x;q)_k = \prod_{j=0}^{k-1}\bigl(1 - x q^{j}\bigr)$ for the $q$-Pochhammer symbol, with $(x;q)_0 = 1$.
 

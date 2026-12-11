@@ -13,6 +13,6 @@ export default remark({
   ],
   uses: [
     "conj:composite-crossing-parity",
-    "prop:phase-transition-boundary",
+    "def:phase-transition-boundary",
   ],
 });

@@ -57,7 +57,7 @@ from q_parameter import Q_50_DIGIT_STR
 from experimental_constants import M_E_MEV
 
 Q0_STALE_MUON_PIN = "1.10997859555418057528159407960950937799328227995870"
-Q_BETA_CODATA_MEV = mp.mpf("0.78233341")
+Q_BETA_CODATA_MEV = mp.mpf(str(__import__("codata_constants").Q_BETA_MEV))
 
 
 def per_block_chi_full(eps):

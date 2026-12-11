@@ -4,6 +4,8 @@ description: Full autonomous prepare-merge → resolve → merge pipeline. Coord
 roles:
   - collaborator
   - owner
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # /prepare-merge-auto — Autonomous merge pipeline
@@ -402,7 +404,7 @@ do not skip it silently.
 ## Anti-patterns
 
 - Do NOT merge without resolving review comments (even if CI is green).
-- Do NOT squash unless the user explicitly says "squash" on this PR.
+- Do NOT squash, ever. Rebase-merge; a merge commit when GitHub refuses the rebase.
 - Do NOT wait on a Gemini review — Gemini Code Assist is sunset.
 - Do NOT **block** on a Copilot review — but do NOT skip reading it either.
   The "n=5, never enqueues" line that stood here is **refuted**; see the

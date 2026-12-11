@@ -22,7 +22,9 @@ which the corpus does not have. m_nu stays OPEN; the mechanism CLASS is narrowed
 
 Requires SnapPy. Emits a witness.
 """
-import json
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import snappy
 
@@ -33,7 +35,7 @@ _HERE_W = _PathW(__file__).resolve().parent
 def main():
     v41 = float(snappy.Manifold("4_1").volume())          # min hyperbolic knot vol
     vbor = float(snappy.Link(braid_closure=[1, -2] * 3).exterior().volume())
-    mp = 938.272                                           # proton (MeV), Borromean
+    mp = _NI.M_P_MEV_3DP                                           # proton (MeV), Borromean
     mev_per_vol = mp / vbor                                # scale, density ~ O(1)
     m_nu_MeV = 0.05e-6                                     # heaviest nu ~0.05 eV
     min_mass_hyp = v41 * mev_per_vol
@@ -70,17 +72,22 @@ def main():
         ),
         "scope": "(b) structural: proved minimum-volume invariant, density O(1).",
     }
-    with open(_HERE_W / "neutrino-mass-volume-exclusion.witness.json", "w") as f:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
-        import os as _os  # noqa: E402 -- provenance stamp
-        from qou_substrate.witness import WitnessBuilder as _WB
-        witness.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine=None, q0_anchor=False)
-        json.dump(witness, f, indent=2)
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
+    import os as _os  # noqa: E402 -- provenance stamp
+    from qou_substrate.witness import WitnessBuilder as _WB
+    witness.setdefault("scriptFile", _os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine=None, q0_anchor=False)
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        _HERE_W / "neutrino-mass-volume-exclusion.witness.json",
+        witness,
+        indent=2,
+        ensure_ascii=True,
+    )
     print("wrote computations/neutrino-mass-volume-exclusion.witness.json")
 
 

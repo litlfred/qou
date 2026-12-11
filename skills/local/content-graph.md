@@ -9,6 +9,8 @@ description: >
   `scripts/lean-kg-detangler.py` and `scripts/lean-best-practices-lint.py`).
   Produces actionable reorganisation suggestions and implements approved moves.
 allowed-tools: Read Edit Write Bash Grep Glob Agent
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Content & Lean Subgraph Graph — Editorial & KG Organisation Skill

@@ -40,7 +40,7 @@ namespace QOU.Gravity.StressEnergyConservation
 
 section Noether
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 variable {𝔤 Mi Mc Mp : Type*} [AddCommGroup 𝔤] [Module K 𝔤]
   [AddCommGroup Mi] [Module K Mi] [AddCommGroup Mc] [Module K Mc] [AddCommGroup Mp] [Module K Mp]
 
@@ -80,34 +80,34 @@ end Noether
 
 section Forcing
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K] [Invertible (2 : K)]
 
 /-- **Forcing lemma (Bianchi route).** On a set `G` of symmetry generators, with
 * Einstein: `pair R X − c·τR·pair 1 X = pair T X` (the equation `R − c τ(R) 1 = T` paired with `X`),
 * conservation: `pair T X = 0`,
 * Bianchi-type identity (premise, F14): `pair R X = ½·τR·pair 1 X`,
 we have `(½ − c)·τR·pair 1 X = 0` for every generator; hence `c = ½` iff some generator has
-`τR · pair 1 X ≠ 0`. -/
-theorem trace_reversal_constraint (h2 : (2 : K) ≠ 0) (τR c pRX pTX p1X : K)
-    (hE : pRX - c * τR * p1X = pTX) (hcons : pTX = 0) (hB : pRX = τR * p1X / 2) :
-    (1 / 2 - c) * (τR * p1X) = 0 := by
+`τR · pair 1 X ≠ 0`. Over any commutative ring where `2` is invertible (`½ = ⅟2`); over a field
+this is `2 ≠ 0`. -/
+theorem trace_reversal_constraint (τR c pRX pTX p1X : K)
+    (hE : pRX - c * τR * p1X = pTX) (hcons : pTX = 0) (hB : pRX = τR * p1X * ⅟2) :
+    (⅟2 - c) * (τR * p1X) = 0 := by
   rw [hcons, hB] at hE
-  field_simp at hE ⊢
   linear_combination hE
 
-theorem trace_reversal_forced {ι : Type*} (h2 : (2 : K) ≠ 0) (τR c : K) (pR pT p1 : ι → K)
+theorem trace_reversal_forced {ι : Type*} [NoZeroDivisors K] (τR c : K) (pR pT p1 : ι → K)
     (hE : ∀ i, pR i - c * τR * p1 i = pT i) (hcons : ∀ i, pT i = 0)
-    (hB : ∀ i, pR i = τR * p1 i / 2) :
-    (∃ i, τR * p1 i ≠ 0) → c = 1 / 2 := by
+    (hB : ∀ i, pR i = τR * p1 i * ⅟2) :
+    (∃ i, τR * p1 i ≠ 0) → c = ⅟2 := by
   rintro ⟨i, hi⟩
-  have h := trace_reversal_constraint h2 τR c (pR i) (pT i) (p1 i) (hE i) (hcons i) (hB i)
+  have h := trace_reversal_constraint τR c (pR i) (pT i) (p1 i) (hE i) (hcons i) (hB i)
   have := (mul_eq_zero.mp h).resolve_right hi
   linear_combination -this
 
 /-- Conversely, if every generator has `τR · pair 1 X = 0`, every `c` is consistent: the hypotheses
 hold for any `c` once `R` satisfies the Bianchi identity and `T := R − c τR 1`. -/
 theorem trace_reversal_free_of_zero {ι : Type*} (τR c : K) (pR p1 : ι → K)
-    (hB : ∀ i, pR i = τR * p1 i / 2) (h0 : ∀ i, τR * p1 i = 0) :
+    (hB : ∀ i, pR i = τR * p1 i * ⅟2) (h0 : ∀ i, τR * p1 i = 0) :
     ∀ i, pR i - c * τR * p1 i = 0 := by
   intro i
   have e : c * τR * p1 i = c * (τR * p1 i) := by ring
@@ -117,7 +117,7 @@ end Forcing
 
 section Obstruction
 
-variable {K : Type*} [Field K] {n : Type*} [Fintype n] [DecidableEq n]
+variable {K : Type*} [CommRing K] {n : Type*} [Fintype n] [DecidableEq n]
 
 /-- **Obstruction.** With the trace pairing `⟨S, X⟩ = tr(S X)` on `Mₙ(K)`, a commutator generator pairs
 trivially with the identity: `⟨1, YZ − ZY⟩ = 0`. -/

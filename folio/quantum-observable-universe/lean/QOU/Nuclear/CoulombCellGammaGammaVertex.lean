@@ -40,12 +40,14 @@ theorem two_le_length {w : Word} (h : GammaGammaWord w) (hne : w ≠ []) : 2 ≤
   | nil => exact absurd rfl hne
   | cons i _ => simp [vertex]
 
-section Field
+section CommRing
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
-/-- Signed holonomy: `q` per positive crossing, `q⁻¹` per negative crossing. -/
-def signedHolonomy (q : R) (w : Word) : R := (w.map fun c => if c.pos then q else q⁻¹).prod
+/-- Signed holonomy: `q` per positive crossing, `q⁻¹` per negative crossing. Over a commutative
+ring the inverse is `Ring.inverse q`, which is `q⁻¹` when `q` is a unit. -/
+noncomputable def signedHolonomy (q : R) (w : Word) : R :=
+  (w.map fun c => if c.pos then q else Ring.inverse q).prod
 
 /-- Unsigned holonomy: `q` per crossing. -/
 def absHolonomy (q : R) (w : Word) : R := q ^ w.length
@@ -54,11 +56,11 @@ theorem signedHolonomy_append (q : R) (u v : Word) :
     signedHolonomy q (u ++ v) = signedHolonomy q u * signedHolonomy q v := by
   simp [signedHolonomy, List.map_append, List.prod_append]
 
-theorem signedHolonomy_vertex {q : R} (hq : q ≠ 0) (i : ℕ) : signedHolonomy q (vertex i) = 1 := by
-  simp [signedHolonomy, vertex, hq]
+theorem signedHolonomy_vertex {q : R} (hq : IsUnit q) (i : ℕ) : signedHolonomy q (vertex i) = 1 := by
+  simp [signedHolonomy, vertex, Ring.mul_inverse_cancel q hq]
 
 /-- **Signed holonomy of every γγ-produced word is `1`.** -/
-theorem signedHolonomy_eq_one {q : R} (hq : q ≠ 0) {w : Word} (h : GammaGammaWord w) :
+theorem signedHolonomy_eq_one {q : R} (hq : IsUnit q) {w : Word} (h : GammaGammaWord w) :
     signedHolonomy q w = 1 := by
   induction h with
   | nil => simp [signedHolonomy]
@@ -72,12 +74,12 @@ theorem absHolonomy_append (q : R) (u v : Word) :
     absHolonomy q (u ++ v) = absHolonomy q u * absHolonomy q v := by
   simp [absHolonomy, pow_add]
 
-end Field
+end CommRing
 
 /-- For `q > 1` the two readings differ on a vertex: `1 < q²`. -/
 theorem signed_lt_abs {q : ℝ} (hq : 1 < q) (i : ℕ) :
     signedHolonomy q (vertex i) < absHolonomy q (vertex i) := by
-  rw [signedHolonomy_vertex (by positivity) i, absHolonomy_vertex]
+  rw [signedHolonomy_vertex (ne_of_gt (by positivity : (0 : ℝ) < q)).isUnit i, absHolonomy_vertex]
   nlinarith
 
 /-- Among nonempty γγ-produced words, unsigned holonomy is at least `q²` for `q ≥ 1`, with the

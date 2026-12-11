@@ -14,7 +14,7 @@
   "kind": "remark",
   "title": "$H_2$ bond length from covalent channel eigenvalue ratio",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-h2-lp-dual-binding"
+    "papers/quantum-observable-universe/blocks/conj-h2-lp-dual-binding"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-h2-molecular-braid",
   "tags": [

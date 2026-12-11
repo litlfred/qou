@@ -27,7 +27,7 @@ supplies it and transports the braided Markov trace across.
 * `skeinBalancedEquiv_heckeIncl` — **the inclusions agree**:
   `e_{n+1} ∘ heckeIncl = coxIncl ∘ e_n` (and `skeinBalancedEquiv_inclLE` for the
   iterates).
-* `CoxLim q` — the colimit of the Coxeter tower (via `MathlibExt.AlgebraTowerColimit`),
+* `CoxLim q` — the colimit of the Coxeter tower (via `AlgebraTowerColimit`),
   and `colimEquiv hq : HeckeLim K q q⁻¹ ≃ₐ[K] CoxLim q`, the induced equivalence of
   colimits, with `colimEquiv_ofLim` (it is `e_n` on level `n`).
 * Generic: `transportMarkovTrace T e` moves an `OcneanuTrace.MarkovTrace` along an algebra
@@ -55,7 +55,7 @@ namespace QOU.IwahoriHecke.CoxeterTower
 open QOU.MathlibExt.IwahoriHecke QOU.IwahoriHecke.CoxeterCarrier
 open QOU.MathlibExt.OcneanuTrace QOU.MathlibExt.HeckeSandwichReduces
 open QOU.MathlibExt.TowerSpanReduction QOU.MathlibExt.DisjointBlockTrace
-open QOU.MathlibExt.AlgebraTowerColimit
+open AlgebraTowerColimit
 
 /-! ## Transporting a Markov trace along an algebra equivalence -/
 

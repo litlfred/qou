@@ -1,0 +1,41 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-braid-mechanics-reading",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:braid-mechanics-reading",
+  "kind": "remark",
+  "title": "Springs, damping, resonance and friction in the braid operations",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-braid-stiffness-damping",
+    "papers/quantum-observable-universe/blocks/prop-colour-ladder-massive-kenyon-chain",
+    "papers/quantum-observable-universe/blocks/rem-tl-is-the-xxz-chain",
+    "papers/quantum-observable-universe/blocks/rem-kashiwara-crystal-a3-d3-and-watson-fcc-coulomb-benchmark"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-braid-stiffness-damping",
+  "cites": [
+    "references/koekoek-lesky-swarttouw2010",
+    "references/koelink-swarttouw-1994",
+    "references/koelink1994"
+  ],
+  "tags": [
+    "spring",
+    "stiffness",
+    "damping",
+    "resonance",
+    "dissipation",
+    "q-hermite",
+    "q-jacobi",
+    "q-bessel",
+    "classical-formula"
+  ],
+  "text": "braid-mechanics-reading.md",
+  "provenance": "authored"
+}

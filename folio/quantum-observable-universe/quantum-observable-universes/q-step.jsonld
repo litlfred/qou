@@ -25,7 +25,7 @@
     "q-step",
     "symmetric-q-integer"
   ],
-  "leanRef": "qou:QOU.Core.QStep.stepTwo",
+  "leanRef": "qou:QStep.stepTwo",
   "text": "q-step.md",
   "provenance": "authored"
 }

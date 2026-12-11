@@ -18,7 +18,7 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: [
-    "thm:wedderburn-mass-formula",
+    "rem:wedderburn-functional-atomic-reading",
     "prop:operator-selection-lp",
     "conj:palindromicity-orbital-type",
   ],
@@ -32,6 +32,11 @@ export default conjecture({
     "exceptional-divisor",
   ],
   authorNotes: [
+    {
+      kind: "deprecated",
+      date: "2026-11-28",
+      body: "Conjecture audit M2 (docs/audits/2026-11-28-conjecture-audit-M2.md): verdict NOT-A-CONJECTURE. Coefficients fitted to the semi-empirical mass formula (the Lean docstring says they are not derived); the class is proved uninhabitable. Kept for the record; not to be reworked on its old basis.",
+    },
     {
       kind: "caveat",
       date: "2026-11-24",

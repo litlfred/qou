@@ -29,7 +29,7 @@ universe w' w v u
 
 open CategoryTheory Opposite TopologicalSpace
 
-namespace QOU.CentralExtension
+namespace CentralExtension
 
 /-- Commutative-group rearrangement `(xx')(yy')(zz')⁻¹ = (xyz⁻¹)(x'y'z'⁻¹)`. -/
 theorem core_mul_defect {E : Type*} [CommGroup E] (x x' y y' z z' : E) :
@@ -146,4 +146,4 @@ theorem contPresheaf_comm {G : Type w} [TopologicalSpace G] [CommGroup G]
 
 end Cech
 
-end QOU.CentralExtension
+end CentralExtension

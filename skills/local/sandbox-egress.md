@@ -5,6 +5,8 @@ roles:
   - reader
   - collaborator
   - owner
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Sandbox egress — what's open, what's blocked, and the mirror route

@@ -134,7 +134,7 @@ theorem envelope_integrate {S : ℝ → ℝ} {b c : ℝ}
     (hcont : ContinuousOn S (Icc 0 b))
     (hderiv : ∀ φ ∈ Ico 0 b, φ ≠ c → HasDerivWithinAt S (2 * φ) (Ici φ) φ) :
     ∀ φ ∈ Icc 0 b, S φ = S 0 + φ ^ 2 := by
-  have key := QOU.Archimedean.constant_of_hasDerivWithinAt_zero_off_point
+  have key := ConstantOffOnePoint.constant_of_hasDerivWithinAt_zero_off_point
     (f := fun φ => S φ - φ ^ 2) (a := 0) (b := b) (c := c)
     (by
       exact hcont.sub ((continuous_pow 2).continuousOn))

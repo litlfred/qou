@@ -29,7 +29,7 @@ published Lemma 2a/2b content (signed form), not a new conjecture.
 * `whiteheadLinkPhase_mul_profile` — `profile·χ^{-1} = e^{iNπ/8} · G(n)` with
   `G(n) = exp(−π a (n−N/2)² + 2πiξn)`, `a = (1+i)/(2N)`, `ξ = −1/(4N)`;
 * `half_sqrt_le_norm_tsum_whiteheadGauss` — `‖Σ_{n∈ℤ} G(n)‖ ≥ √N/2` (Poisson,
-  `QOU.MathlibExt.norm_tsum_cgaussTerm_ge`): the chirp cannot cancel;
+  `MathlibExt.norm_tsum_cgaussTerm_ge`): the chirp cannot cancel;
 * `norm_tsum_sub_window_whiteheadGauss_le` — the lattice outside `[0, N)` costs
   `≤ C e^{−πN/16}`;
 * `vdVWhiteheadLemma4_of_gaussianModel` — the class `VdVWhiteheadLemma4`, with
@@ -52,7 +52,7 @@ Reduction of the Whitehead link saddle non-cancellation bound to chirped Gaussia
 
 namespace QOU.Knot.FigureEightVolume
 
-open Real QOU.MathlibExt
+open Real _root_.MathlibExt
 
 /-- The positive outer weight `w_N(n) = (2n+1)·Σ_k S_{n,k}`. -/
 noncomputable def whiteheadOuterWeight (N n : ℕ) : ℝ :=
@@ -230,7 +230,7 @@ theorem norm_tsum_sub_window_whiteheadGauss_le {N : ℕ} (hN : 0 < N) :
     rw [hr]
     calc Real.exp (-(π / 16)) < Real.exp 0 := Real.exp_lt_exp.mpr (by linarith)
       _ = 1 := Real.exp_zero
-  have hg := (QOU.MathlibExt.hasSum_int_geometric hr0 hr1).mul_left
+  have hg := (MathlibExt.hasSum_int_geometric hr0 hr1).mul_left
     (Real.exp (-(π * N / 16)))
   refine norm_tsum_sub_finset_sum_le (summable_cgaussTerm hre _ _) _ hg
     (fun n => by positivity) (fun n hn => ?_)

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-02T21:05:54.230828+00:00",
-  "commitSha": "31ecae17d6fc0d6594558da5fb8816241973a492",
+  "computedAt": "2026-12-07T21:37:48.364631+00:00",
+  "commitSha": "1dd44b8c47f980c6df04f51e3c06ad5053c60dd2",
   "assertions": [
     {
       "name": "qTwoUnit_sq_sub_one_eq_qThreeUnit",
@@ -86,11 +86,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 789,
+  "durationMs": 735,
   "computation": "weak-kms-passivity-couplings-and-tau-n-probe",
   "scriptFile": "weak_kms_passivity_couplings_and_tau_n_probe.py",
-  "scriptHash": "5ff87438ad80",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "c1f3a659b2c2",
+  "scriptCommitSha": "23789e92db428dacf2968aed88e2dd190c3b919c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -98,15 +98,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "19a366969fc47ce0"
+    "pyhecke_native_build": "40f22203f532b1f1"
   },
   "invocation": {
     "argv": [
@@ -145,6 +145,11 @@
       "g_A_rel_err": "-0.016384254283668650889",
       "g_A_rel_pct": "-1.63842542837",
       "g_A_z_pull": "-16.0742137795",
+      "g_A_flag2024": "1.263",
+      "g_A_flag2024_unc": "0.01",
+      "g_A_flag2024_rel_err": "-0.0067272192505075196704",
+      "g_A_flag2024_z_pull": "-0.849647791339",
+      "g_A_comparison_scheme": "QCD-only (FLAG 2024 Nf=2+1+1); PDG lambda includes delta_RC^lambda; scheme assignment is a Reading",
       "P_q_coll": "0.010808453007861606375117406480944551320702395499619",
       "V_ud_sq_pred": "0.95855788843034238308754870253083395496073479316127",
       "V_us_sq_pred": "0.041442111569657616912451297469166045039265206838726",
@@ -155,12 +160,16 @@
       "V_ud_rel_err": "0.0054734844879184277421",
       "V_ud_rel_pct": "0.547348448792",
       "V_ud_z_pull": "17.1925679046",
+      "V_us_pdg2024": "0.22431",
+      "V_us_pdg2024_unc": "0.00085",
+      "V_us_rel_err": "-0.092446361159228248121",
+      "V_us_z_pull": "-24.3960509078",
       "unitarity_sum_V_ud_sq_plus_V_us_sq": "1.0"
     },
     "kms_passivity_and_proton_stability": {
       "baryon_B1_ground_state_MeV": "938.27208942732424736394",
-      "baryon_B1_first_excited_MeV": "939.108522306748939071231",
-      "sample_doubly_stochastic_work_MeV": "0.00894387600795206268654455",
+      "baryon_B1_first_excited_MeV": "939.5481788631634971547335",
+      "sample_doubly_stochastic_work_MeV": "0.01364507059676309175965385",
       "Gamma_p_pred_MeV": "0",
       "Gamma_p_exp_upper_bound_MeV": "5.79374397002893624e-59",
       "tau_p_exp_lower_bound_yr": "3.6e29"
@@ -185,6 +194,9 @@
       "tau_n_behrens_buhring_rel_pct": "5.85354399508",
       "tau_n_behrens_buhring_z_pull": "102.835060906",
       "tau_n_point_dirac_s": "927.6988193684756848342524062763153077154260613238",
+      "rad_corr_input": "1.03993963234",
+      "tau_n_bare_with_rad_corr_s": "922.85288924189671344623187694641328514660640360669",
+      "tau_n_behrens_buhring_with_rad_corr_s": "894.10721693584413353136113203906081444486745346587",
       "tau_n_point_dirac_rel_pct": "5.61234282428",
       "tau_n_9strand_bare_s": "964.25690456260831925753630574431306124976785833395",
       "tau_n_9strand_behrens_buhring_s": "934.22155080197236789728733750289354999969989784244",

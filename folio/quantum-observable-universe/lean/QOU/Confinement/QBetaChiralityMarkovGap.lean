@@ -77,7 +77,7 @@ end Ring
 
 section Ordered
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- **Positive Markov traces on `H₃` miss the open interval `(y_D, 1)`.**
 

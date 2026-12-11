@@ -14,7 +14,7 @@ Asked by the M_tower lead (2026-12-01 02:53Z). Pre-registration
 | Question | Verdict | Lean |
 |---|---|---|
 | Cluster-additive over unlinked pieces (`L_A ⊕ L_B`) and extensive | **Yes (DERIVED).** `det(1 + ε(A ⊕ D)) = det(1 + εA) det(1 + εD)` at every slot level. | `det_level_blockDiag` |
-| Non-pairwise through the couplings | **Yes, with the wrong sign.** Per level `B(K_N) = (N−1) ln(1 + Nz)`, `z = εc/(1 + εs)`. The connected three-body part is `< 0` and the four-body part is `> 0`, at every scale. | `det_complete`, `det_level_complete`, `triangle_sub_pairwise`, `four_body_pos` |
+| Non-pairwise through the couplings | **Yes, with the wrong sign.** Per level `B(K_N) = (N−1) ln(1 + Nz)`, `z = εc/(1 + εs)`. The connected three-body part is `< 0` and the four-body part is `> 0`, at every scale. | `det_complete`, `det_level_complete`, `triangle_sub_pairwise_cutArg`, `four_body_pos_cutArg` (on cuts, `QOU.Core.ContactSpectralLogCuts`) |
 | Can it give the light-nucleus ratios? | **REFUTED-(a), for every shunt `s` and bond `c`.** `B(K₃) < 3 B(K₂)` and `B(K₄) < 6 B(K₂)`, whereas AME gives `³H/²H = 3.813` and `⁴He/²H = 12.72`. No bond scale needs deriving: none can work. | `sum_triangle_sub_pairwise`, `sum_tetra_sub_pairwise` |
 
 ## Numbers at `q₀` (comparison only)

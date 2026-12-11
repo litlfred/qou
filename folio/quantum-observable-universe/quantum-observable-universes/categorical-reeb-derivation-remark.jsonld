@@ -14,7 +14,8 @@
   "kind": "remark",
   "title": "The Reeb derivation, observer drift and the discrete spectrum",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-categorical-reeb-derivation"
+    "papers/quantum-observable-universe/blocks/def-categorical-reeb-derivation",
+    "papers/quantum-observable-universe/blocks/def-reeb-charge-circle"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-categorical-reeb-derivation",
   "tags": [

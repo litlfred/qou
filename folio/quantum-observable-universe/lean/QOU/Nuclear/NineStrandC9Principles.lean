@@ -118,7 +118,7 @@ end Traces
 
 section TracesOrdered
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- **For `u > 1` the 1-up trace exceeds `u²` times the 2-up trace.** -/
 theorem cleared_oneUp_gt_sq_mul_twoUp (u : R) (hu : 1 < u) :
@@ -172,7 +172,7 @@ end F1
 
 section F1Ordered
 
-variable {R K : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R] [CommRing K]
+variable {R K : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] [CommRing K]
 
 /-- **F1 does not give the C9-F release.** For an injective log, `Λ` a unit and `q > 1`, the
 release under one conserved K-grading, with both lepton sectors the cost-minimal word `V₀²V₁`,

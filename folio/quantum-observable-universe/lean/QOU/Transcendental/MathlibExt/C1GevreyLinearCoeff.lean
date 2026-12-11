@@ -49,7 +49,7 @@ that is not proved). Nothing here concerns Stokes data: `B` fixes the q-Borel ra
 No empirical input, no fitted constant: `q` is a free parameter `> 1` throughout.
 -/
 
-namespace QOU.Mathlib.C1GevreyLinearCoeff
+namespace C1GevreyLinearCoeff
 
 open Filter Topology Real
 
@@ -523,4 +523,4 @@ theorem c1_linear_coeff_of_nonneg_init (hq : 1 < q) (hrec : IsC1Solution q 2 b)
 
 end C1
 
-end QOU.Mathlib.C1GevreyLinearCoeff
+end C1GevreyLinearCoeff

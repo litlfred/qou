@@ -25,6 +25,14 @@ export default conjecture({
     "turaev-viro1992",
     "neumann-zagier1985",
   ],
+  tracking: ["qou-16nc", "qou-l71h", "qou-g5ue"],
+  authorNotes: [
+    {
+      kind: "deprecated",
+      date: "2026-11-28",
+      body: "Conjecture audit M2 (docs/audits/2026-11-28-conjecture-audit-M2.md): verdict INTENT-MISMATCH. Pachner invariance makes the difference between decompositions 0, which contradicts the claimed -3/4; the Lean is vacuous. Kept for the record; not to be reworked on its old basis.",
+    },
+  ],
   tags: [
     "tier:S",
     "pachner",

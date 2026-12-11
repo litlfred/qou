@@ -29,7 +29,7 @@ coproduct has that property. In the Sweedler case the bialgebra structure alread
 Everything here is over a generic commutative ring, with no analysis and no axiom.
 -/
 
-namespace QOU.Coproduct
+namespace Coproduct
 
 open TensorProduct
 
@@ -160,4 +160,4 @@ end Additive
 
 end
 
-end QOU.Coproduct
+end Coproduct

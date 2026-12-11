@@ -280,6 +280,21 @@ def main(convention: str = "D") -> int:
     wb.add_data("q_0", mp.nstr(q, 50))
     wb.add_data("u_substrate", mp.nstr(u, 50))
     wb.add_data("Q_codata", str(Q_BETA_MEV))
+    # The extraction is only as good as sigma(Q): c_3 = (Q/Q_N2 - 1)/u^3 amplifies
+    # a Q uncertainty by 1/(Q_N2 u^3) ~ 2e6 MeV^-1. State it next to the value
+    # (trace PR 12428, 2026-12-06): the 30 digits below are arithmetic, not knowledge.
+    from codata_constants import Q_BETA_MEV_ERR
+    from qbeta_utils import c3_sigma_at_q
+    wb.add_data("Q_codata_dataset",
+                "CODATA 2022 derived (m_n - m_p) - m_e, 0.78233355931(38) MeV "
+                "(owner ruling 2026-11-20); read from codata_constants.Q_BETA_MEV. "
+                "This witness read the AME-2020 direct 0.78233341(61) until 2026-12-06.")
+    wb.add_data("Q_codata_err_MeV", str(Q_BETA_MEV_ERR))
+    wb.add_data("c3_sigma_from_Q_1sigma", mp.nstr(c3_sigma_at_q(q), 6))
+    wb.add_data("c3_sigma_note",
+                "1-sigma on c_3 from sigma(Q) alone (m_e and q_0 add far less). "
+                "c_3 is not determined to better than this; any statement that c_3 "
+                "'matches' a candidate to a percent is a statement inside this band.")
     wb.add_data("rows", rows)
     # Two-tier Q_β: the derived headline (Q_N2) and the reusable
     # cal-anchored full-ladder value. The latter is CIRCULAR (it is

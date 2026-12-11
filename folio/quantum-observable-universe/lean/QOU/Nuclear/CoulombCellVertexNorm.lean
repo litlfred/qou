@@ -33,105 +33,204 @@ namespace QOU.Nuclear.CoulombCellVertexNorm
 
 open Matrix
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
-/-- `σ₁` in the (2,1) seminormal orthogonal form. -/
-def s1 (q : R) : Matrix (Fin 2) (Fin 2) R := !![q, 0; 0, -q⁻¹]
+local notation "inv" => Ring.inverse
 
-/-- `σ₂` in the (2,1) seminormal orthogonal form; `b² (q²+1)² = q⁴ + q² + 1`. -/
-def s2 (q b : R) : Matrix (Fin 2) (Fin 2) R :=
-  !![-1 / (q ^ 3 + q), b; b, q ^ 3 / (q ^ 2 + 1)]
+/-- `σ₁` on the two-dimensional block, for a unit `q`. -/
+def s1 (q : Rˣ) : Matrix (Fin 2) (Fin 2) R := !![(q : R), 0; 0, -(↑q⁻¹ : R)]
 
-/-- `σ₂⁻¹ = σ₂ − (q − q⁻¹)` (Hecke relation). -/
-def s2inv (q b : R) : Matrix (Fin 2) (Fin 2) R := s2 q b - (q - q⁻¹) • (1 : Matrix (Fin 2) (Fin 2) R)
+/-- `σ₂`; the denominators `q³ + q = q (q² + 1)` and `q² + 1` are units (`inv = Ring.inverse`). -/
+noncomputable def s2 (q : Rˣ) (b : R) : Matrix (Fin 2) (Fin 2) R :=
+  !![-((↑q⁻¹ : R) * inv ((q : R) ^ 2 + 1)), b; b, (q : R) ^ 3 * inv ((q : R) ^ 2 + 1)]
 
-/-- The γγ vertex `σ₁ σ₂⁻¹`. -/
-def vertex (q b : R) : Matrix (Fin 2) (Fin 2) R := s1 q * s2inv q b
+/-- `σ₂⁻¹ = σ₂ − (q − q⁻¹)`. -/
+noncomputable def s2inv (q : Rˣ) (b : R) : Matrix (Fin 2) (Fin 2) R :=
+  s2 q b - ((q : R) - ↑q⁻¹) • (1 : Matrix (Fin 2) (Fin 2) R)
 
-/-- `σ₂` is symmetric. -/
-theorem s2_symm (q b : R) : (s2 q b)ᵀ = s2 q b := by
+/-- The vertex `σ₁ σ₂⁻¹`. -/
+noncomputable def vertex (q : Rˣ) (b : R) : Matrix (Fin 2) (Fin 2) R := s1 q * s2inv q b
+
+theorem s2_symm (q : Rˣ) (b : R) : (s2 q b)ᵀ = s2 q b := by
   ext i j; fin_cases i <;> fin_cases j <;> rfl
 
-/-- Hecke relation for `σ₂`: `σ₂ σ₂⁻¹ = 1`. -/
-theorem s2_mul_inv {q b : R} (hq : q ≠ 0) (hq1 : q ^ 2 + 1 ≠ 0)
-    (hb : b ^ 2 * (q ^ 2 + 1) ^ 2 = q ^ 4 + q ^ 2 + 1) : s2 q b * s2inv q b = 1 := by
-  have h3 : q ^ 3 + q ≠ 0 := by
-    have : q ^ 3 + q = q * (q ^ 2 + 1) := by ring
-    rw [this]; exact mul_ne_zero hq hq1
-  have e : b ^ 2 = (q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2 := by
-    rw [eq_div_iff (pow_ne_zero 2 hq1)]; exact hb
-  have hq1' : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
-  have h3' : q + q ^ 3 ≠ 0 := by rwa [add_comm]
+theorem s2_mul_inv {q : Rˣ} {b : R} (hq1 : IsUnit ((q : R) ^ 2 + 1))
+    (hb : b ^ 2 * ((q : R) ^ 2 + 1) ^ 2 = (q : R) ^ 4 + (q : R) ^ 2 + 1) :
+    s2 q b * s2inv q b = 1 := by
+  have hqi : (q : R) * ↑q⁻¹ = 1 := q.mul_inv
+  have hd := Ring.mul_inverse_cancel _ hq1
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [s2, s2inv, Matrix.mul_apply, Fin.sum_univ_two] <;> ring_nf <;> (try simp only [e]) <;>
-    field_simp <;> ring
+    simp [s2, s2inv, Matrix.mul_apply, Fin.sum_univ_two]
+  · linear_combination ((q : R)^2*(↑q⁻¹ : R)^2*Ring.inverse ((q : R) ^ 2 + 1)^2) * hb
+      + (-b^2*(q : R)*(↑q⁻¹ : R) - b^2 + (q : R)^4*(↑q⁻¹ : R)^2*Ring.inverse ((q : R) ^ 2
+      + 1)^2 - (q : R)^3*(↑q⁻¹ : R)^3*Ring.inverse ((q : R) ^ 2
+      + 1)^2 - (q : R)^2*(↑q⁻¹ : R)^2*Ring.inverse ((q : R) ^ 2
+      + 1) - (q : R)*(↑q⁻¹ : R)^3*Ring.inverse ((q : R) ^ 2 + 1)^2
+      + (q : R)*(↑q⁻¹ : R)^3*Ring.inverse ((q : R) ^ 2
+      + 1) - (q : R)*(↑q⁻¹ : R)*Ring.inverse ((q : R) ^ 2 + 1)
+      + (q : R)*(↑q⁻¹ : R) - (↑q⁻¹ : R)^2*Ring.inverse ((q : R) ^ 2 + 1)^2
+      + (↑q⁻¹ : R)^2*Ring.inverse ((q : R) ^ 2 + 1) + 1) * hqi
+      + (-(q : R)^2*(↑q⁻¹ : R)^2*(b^2*(q : R)^2*Ring.inverse ((q : R) ^ 2 + 1)
+      + b^2*Ring.inverse ((q : R) ^ 2 + 1) + b^2 - (q : R)^2*Ring.inverse ((q : R) ^ 2 + 1)
+      + (q : R)*(↑q⁻¹ : R)*Ring.inverse ((q : R) ^ 2
+      + 1) - (↑q⁻¹ : R)^2*Ring.inverse ((q : R) ^ 2 + 1) - Ring.inverse ((q : R) ^ 2 + 1) - 1)) * hd
+  · linear_combination (-b*((q : R)^3*Ring.inverse ((q : R) ^ 2
+      + 1) - (q : R)^2*(↑q⁻¹ : R)*Ring.inverse ((q : R) ^ 2
+      + 1) - (q : R) - (↑q⁻¹ : R)*Ring.inverse ((q : R) ^ 2 + 1) + (↑q⁻¹ : R))) * hqi
+      + (b*(q : R)*(↑q⁻¹ : R)*((q : R) - (↑q⁻¹ : R))) * hd
+  · linear_combination (-b*((q : R)^3*Ring.inverse ((q : R) ^ 2
+      + 1) - (q : R)^2*(↑q⁻¹ : R)*Ring.inverse ((q : R) ^ 2
+      + 1) - (q : R) - (↑q⁻¹ : R)*Ring.inverse ((q : R) ^ 2 + 1) + (↑q⁻¹ : R))) * hqi
+      + (b*(q : R)*(↑q⁻¹ : R)*((q : R) - (↑q⁻¹ : R))) * hd
+  · linear_combination ((q : R)*(↑q⁻¹ : R)*Ring.inverse ((q : R) ^ 2 + 1)^2) * hb
+      + (-b^2 - (q : R)^6*Ring.inverse ((q : R) ^ 2 + 1)^2
+      + (q : R)^5*(↑q⁻¹ : R)*Ring.inverse ((q : R) ^ 2 + 1)^2
+      + (q : R)^4*Ring.inverse ((q : R) ^ 2 + 1) + (q : R)^3*(↑q⁻¹ : R)*Ring.inverse ((q : R) ^ 2
+      + 1)^2 - (q : R)^3*(↑q⁻¹ : R)*Ring.inverse ((q : R) ^ 2 + 1) + 1) * hqi
+      + (-(q : R)*(↑q⁻¹ : R)*(b^2*(q : R)^2*Ring.inverse ((q : R) ^ 2 + 1)
+      + b^2*Ring.inverse ((q : R) ^ 2 + 1) + b^2 - (q : R)^4*Ring.inverse ((q : R) ^ 2 + 1)
+      + (q : R)^3*(↑q⁻¹ : R)*Ring.inverse ((q : R) ^ 2 + 1) - (q : R)^2*Ring.inverse ((q : R) ^ 2
+      + 1) - Ring.inverse ((q : R) ^ 2 + 1) - 1)) * hd
 
-/-- Braid relation `σ₁ σ₂ σ₁ = σ₂ σ₁ σ₂`. -/
-theorem braid {q b : R} (hq : q ≠ 0) (hq1 : q ^ 2 + 1 ≠ 0)
-    (hb : b ^ 2 * (q ^ 2 + 1) ^ 2 = q ^ 4 + q ^ 2 + 1) : s1 q * s2 q b * s1 q = s2 q b * s1 q * s2 q b := by
-  have h3 : q ^ 3 + q ≠ 0 := by
-    have : q ^ 3 + q = q * (q ^ 2 + 1) := by ring
-    rw [this]; exact mul_ne_zero hq hq1
-  have e : b ^ 2 = (q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2 := by
-    rw [eq_div_iff (pow_ne_zero 2 hq1)]; exact hb
-  have hq1' : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
-  have h3' : q + q ^ 3 ≠ 0 := by rwa [add_comm]
+theorem braid {q : Rˣ} {b : R} (hq1 : IsUnit ((q : R) ^ 2 + 1))
+    (hb : b ^ 2 * ((q : R) ^ 2 + 1) ^ 2 = (q : R) ^ 4 + (q : R) ^ 2 + 1) :
+    s1 q * s2 q b * s1 q = s2 q b * s1 q * s2 q b := by
+  have hqi : (q : R) * ↑q⁻¹ = 1 := q.mul_inv
+  have hd := Ring.mul_inverse_cancel _ hq1
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [s1, s2, Matrix.mul_apply, Fin.sum_univ_two] <;> ring_nf <;> (try simp only [e]) <;>
-    field_simp <;> ring
+    simp [s1, s2, Matrix.mul_apply, Fin.sum_univ_two]
+  · linear_combination ((q : R)*(↑q⁻¹ : R)^2*Ring.inverse ((q : R) ^ 2 + 1)^2) * hb
+      + (b^2*(q : R)^5*(↑q⁻¹ : R)^2*Ring.inverse ((q : R) ^ 2 + 1)^2
+      + 2*b^2*(q : R)^3*(↑q⁻¹ : R)^2*Ring.inverse ((q : R) ^ 2 + 1)^2
+      + b^2*(q : R)*(↑q⁻¹ : R)^2*Ring.inverse ((q : R) ^ 2
+      + 1)^2 - b^2*(q : R)*(↑q⁻¹ : R)^2 - b^2*(↑q⁻¹ : R)
+      + (q : R)^2*(↑q⁻¹ : R)*Ring.inverse ((q : R) ^ 2 + 1) + (q : R)*Ring.inverse ((q : R) ^ 2
+      + 1)) * hqi + (-(q : R)^2*(↑q⁻¹ : R)^2*(b^2*(q : R)^2*(↑q⁻¹ : R)*Ring.inverse ((q : R) ^ 2
+      + 1) + b^2*(↑q⁻¹ : R)*Ring.inverse ((q : R) ^ 2 + 1)
+      + b^2*(↑q⁻¹ : R) - (q : R)*Ring.inverse ((q : R) ^ 2 + 1))) * hd
+  · linear_combination (-b*(q : R)*(↑q⁻¹ : R)*((q : R)^2*Ring.inverse ((q : R) ^ 2 + 1)
+      + Ring.inverse ((q : R) ^ 2 + 1) - 1)) * hqi + (b*(q : R)^2*(↑q⁻¹ : R)^2) * hd
+  · linear_combination (-b*(q : R)*(↑q⁻¹ : R)*((q : R)^2*Ring.inverse ((q : R) ^ 2 + 1)
+      + Ring.inverse ((q : R) ^ 2 + 1) - 1)) * hqi + (b*(q : R)^2*(↑q⁻¹ : R)^2) * hd
+  · linear_combination (-(q : R)^3*(↑q⁻¹ : R)^2*Ring.inverse ((q : R) ^ 2 + 1)^2) * hb
+      + ((q : R)*(b^2*(q : R)*(↑q⁻¹ : R) + b^2 + (q : R)^5*(↑q⁻¹ : R)^3*Ring.inverse ((q : R) ^ 2
+      + 1)^2 - (q : R)^5*(↑q⁻¹ : R)*Ring.inverse ((q : R) ^ 2 + 1)^2
+      + (q : R)^4*(↑q⁻¹ : R)^2*Ring.inverse ((q : R) ^ 2 + 1)^2
+      + (q : R)^3*(↑q⁻¹ : R)^3*Ring.inverse ((q : R) ^ 2
+      + 1)^2 - (q : R)^3*(↑q⁻¹ : R)^3*Ring.inverse ((q : R) ^ 2 + 1)
+      + (q : R)^2*(↑q⁻¹ : R)^2*Ring.inverse ((q : R) ^ 2
+      + 1)^2 - (q : R)^2*(↑q⁻¹ : R)^2*Ring.inverse ((q : R) ^ 2 + 1))) * hqi
+      + ((q : R)^3*(↑q⁻¹ : R)^2*(b^2*(q : R)^2*Ring.inverse ((q : R) ^ 2 + 1)
+      + b^2*Ring.inverse ((q : R) ^ 2 + 1)
+      + b^2 - (q : R)^2*(↑q⁻¹ : R)^2*Ring.inverse ((q : R) ^ 2 + 1))) * hd
 
-/-- The vertex has trace `−(1 + h²)`, `h = q − q⁻¹`. -/
-theorem vertex_trace {q b : R} (hq : q ≠ 0) (hq1 : q ^ 2 + 1 ≠ 0)
-    (hb : b ^ 2 * (q ^ 2 + 1) ^ 2 = q ^ 4 + q ^ 2 + 1) : (vertex q b).trace = -(1 + (q - q⁻¹) ^ 2) := by
-  have h3 : q ^ 3 + q ≠ 0 := by
-    have : q ^ 3 + q = q * (q ^ 2 + 1) := by ring
-    rw [this]; exact mul_ne_zero hq hq1
-  have e : b ^ 2 = (q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2 := by
-    rw [eq_div_iff (pow_ne_zero 2 hq1)]; exact hb
-  have hq1' : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
-  have h3' : q + q ^ 3 ≠ 0 := by rwa [add_comm]
+theorem vertex_trace {q : Rˣ} {b : R} (hq1 : IsUnit ((q : R) ^ 2 + 1))
+    (hb : b ^ 2 * ((q : R) ^ 2 + 1) ^ 2 = (q : R) ^ 4 + (q : R) ^ 2 + 1) :
+    (vertex q b).trace = -(1 + ((q : R) - ↑q⁻¹) ^ 2) := by
+  have hqi : (q : R) * ↑q⁻¹ = 1 := q.mul_inv
+  have hd := Ring.mul_inverse_cancel _ hq1
   simp [vertex, s1, s2inv, s2, Matrix.trace_fin_two, Fin.sum_univ_two, Matrix.vecMul, dotProduct]
-  field_simp; ring
+  · linear_combination (-1) * hqi + (-(q : R)*(↑q⁻¹ : R)) * hd
 
-/-- The vertex has determinant `1`. -/
-theorem vertex_det {q b : R} (hq : q ≠ 0) (hq1 : q ^ 2 + 1 ≠ 0)
-    (hb : b ^ 2 * (q ^ 2 + 1) ^ 2 = q ^ 4 + q ^ 2 + 1) : (vertex q b).det = 1 := by
-  have h3 : q ^ 3 + q ≠ 0 := by
-    have : q ^ 3 + q = q * (q ^ 2 + 1) := by ring
-    rw [this]; exact mul_ne_zero hq hq1
-  have e : b ^ 2 = (q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2 := by
-    rw [eq_div_iff (pow_ne_zero 2 hq1)]; exact hb
-  have hq1' : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
-  have h3' : q + q ^ 3 ≠ 0 := by rwa [add_comm]
+theorem vertex_det {q : Rˣ} {b : R} (hq1 : IsUnit ((q : R) ^ 2 + 1))
+    (hb : b ^ 2 * ((q : R) ^ 2 + 1) ^ 2 = (q : R) ^ 4 + (q : R) ^ 2 + 1) :
+    (vertex q b).det = 1 := by
+  have hqi : (q : R) * ↑q⁻¹ = 1 := q.mul_inv
+  have hd := Ring.mul_inverse_cancel _ hq1
   simp [vertex, s1, s2inv, s2, Matrix.det_fin_two, Fin.sum_univ_two, Matrix.vecMul, dotProduct]
-  ring_nf; (try simp only [e]); field_simp; ring
+  · linear_combination ((q : R)^3*(↑q⁻¹ : R)^3*Ring.inverse ((q : R) ^ 2 + 1)^2) * hb
+      + (b^2*(q : R)^7*(↑q⁻¹ : R)^3*Ring.inverse ((q : R) ^ 2 + 1)^2
+      + 2*b^2*(q : R)^5*(↑q⁻¹ : R)^3*Ring.inverse ((q : R) ^ 2 + 1)^2
+      + b^2*(q : R)^3*(↑q⁻¹ : R)^3*Ring.inverse ((q : R) ^ 2
+      + 1)^2 - b^2*(q : R)^3*(↑q⁻¹ : R)^3 - b^2*(q : R)^2*(↑q⁻¹ : R)^2 - b^2*(q : R)*(↑q⁻¹ : R)
+      + (q : R)^8*(↑q⁻¹ : R)^4*Ring.inverse ((q : R) ^ 2
+      + 1)^2 - (q : R)^7*(↑q⁻¹ : R)^5*Ring.inverse ((q : R) ^ 2
+      + 1)^2 - (q : R)^7*(↑q⁻¹ : R)^3*Ring.inverse ((q : R) ^ 2 + 1)
+      + (q : R)^6*(↑q⁻¹ : R)^4*Ring.inverse ((q : R) ^ 2 + 1)^2
+      + (q : R)^6*(↑q⁻¹ : R)^4*Ring.inverse ((q : R) ^ 2
+      + 1) - (q : R)^6*(↑q⁻¹ : R)^2*Ring.inverse ((q : R) ^ 2
+      + 1) - (q : R)^5*(↑q⁻¹ : R)^5*Ring.inverse ((q : R) ^ 2 + 1)^2
+      + (q : R)^5*(↑q⁻¹ : R)^3*Ring.inverse ((q : R) ^ 2 + 1)
+      + (q : R)^5*(↑q⁻¹ : R)^3 - (q : R)^5*(↑q⁻¹ : R)*Ring.inverse ((q : R) ^ 2 + 1)
+      + (q : R)^4*(↑q⁻¹ : R)^4*Ring.inverse ((q : R) ^ 2
+      + 1) - 2*(q : R)^4*(↑q⁻¹ : R)^4 - (q : R)^4*(↑q⁻¹ : R)^2*Ring.inverse ((q : R) ^ 2 + 1)^2
+      + (q : R)^4*(↑q⁻¹ : R)^2*Ring.inverse ((q : R) ^ 2 + 1)
+      + (q : R)^4*(↑q⁻¹ : R)^2 - (q : R)^3*(↑q⁻¹ : R)^5*Ring.inverse ((q : R) ^ 2 + 1)
+      + (q : R)^3*(↑q⁻¹ : R)^5 + (q : R)^3*(↑q⁻¹ : R)^3*Ring.inverse ((q : R) ^ 2
+      + 1) - 2*(q : R)^3*(↑q⁻¹ : R)^3
+      + (q : R)^3*(↑q⁻¹ : R) - (q : R)^2*(↑q⁻¹ : R)^4*Ring.inverse ((q : R) ^ 2 + 1)
+      + (q : R)^2*(↑q⁻¹ : R)^4 + (q : R)^2*(↑q⁻¹ : R)^2*Ring.inverse ((q : R) ^ 2
+      + 1) - (q : R)^2*(↑q⁻¹ : R)^2 - (q : R)*(↑q⁻¹ : R)^3*Ring.inverse ((q : R) ^ 2 + 1)
+      + (q : R)*(↑q⁻¹ : R)^3 + (q : R)*(↑q⁻¹ : R) + 1) * hqi
+      + (-(q : R)^3*(↑q⁻¹ : R)^3*(b^2*(q : R)^3*(↑q⁻¹ : R)*Ring.inverse ((q : R) ^ 2 + 1)
+      + b^2*(q : R)*(↑q⁻¹ : R)*Ring.inverse ((q : R) ^ 2 + 1) + b^2*(q : R)*(↑q⁻¹ : R)
+      + (q : R)^4*(↑q⁻¹ : R)^2*Ring.inverse ((q : R) ^ 2
+      + 1) - (q : R)^3*(↑q⁻¹ : R)^3*Ring.inverse ((q : R) ^ 2
+      + 1) - (q : R)^3*(↑q⁻¹ : R)*Ring.inverse ((q : R) ^ 2 + 1) - (q : R)^3*(↑q⁻¹ : R)
+      + (q : R)^2*(↑q⁻¹ : R)^2*Ring.inverse ((q : R) ^ 2 + 1)
+      + 2*(q : R)^2*(↑q⁻¹ : R)^2 - (q : R)^2*Ring.inverse ((q : R) ^ 2
+      + 1) - (q : R)*(↑q⁻¹ : R)^3 - Ring.inverse ((q : R) ^ 2 + 1) - 1)) * hd
 
-/-- **`tr(Vᵀ V) = q⁴ + q⁻⁴ − h²`.** -/
-theorem vertex_gram_trace {q b : R} (hq : q ≠ 0) (hq1 : q ^ 2 + 1 ≠ 0)
-    (hb : b ^ 2 * (q ^ 2 + 1) ^ 2 = q ^ 4 + q ^ 2 + 1) :
-    ((vertex q b)ᵀ * vertex q b).trace = q ^ 4 + (q ^ 4)⁻¹ - (q - q⁻¹) ^ 2 := by
-  have h3 : q ^ 3 + q ≠ 0 := by
-    have : q ^ 3 + q = q * (q ^ 2 + 1) := by ring
-    rw [this]; exact mul_ne_zero hq hq1
-  have e : b ^ 2 = (q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2 := by
-    rw [eq_div_iff (pow_ne_zero 2 hq1)]; exact hb
-  have hq1' : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
-  have h3' : q + q ^ 3 ≠ 0 := by rwa [add_comm]
+theorem vertex_gram_trace {q : Rˣ} {b : R} (hq1 : IsUnit ((q : R) ^ 2 + 1))
+    (hb : b ^ 2 * ((q : R) ^ 2 + 1) ^ 2 = (q : R) ^ 4 + (q : R) ^ 2 + 1) :
+    ((vertex q b)ᵀ * vertex q b).trace =
+      (q : R) ^ 4 + (↑q⁻¹ : R) ^ 4 - ((q : R) - ↑q⁻¹) ^ 2 := by
+  have hqi : (q : R) * ↑q⁻¹ = 1 := q.mul_inv
+  have hd := Ring.mul_inverse_cancel _ hq1
   simp [vertex, s1, s2inv, s2, Matrix.trace_fin_two, Matrix.mul_apply, Fin.sum_univ_two,
     Matrix.transpose_apply, Matrix.vecMul, dotProduct]
-  ring_nf; (try simp only [e]); field_simp; ring
+  · linear_combination ((q : R)*(↑q⁻¹ : R)^3*Ring.inverse ((q : R) ^ 2 + 1)^2*((q : R)^4
+      + 1)) * hb + (b^2*(q : R)^6*(↑q⁻¹ : R)^4*Ring.inverse ((q : R) ^ 2 + 1)^2
+      + b^2*(q : R)^5*(↑q⁻¹ : R)^3*Ring.inverse ((q : R) ^ 2 + 1)^2
+      + 2*b^2*(q : R)^4*(↑q⁻¹ : R)^4*Ring.inverse ((q : R) ^ 2
+      + 1)^2 - b^2*(q : R)^4*(↑q⁻¹ : R)^2
+      + 2*b^2*(q : R)^3*(↑q⁻¹ : R)^3*Ring.inverse ((q : R) ^ 2 + 1)^2 - b^2*(q : R)^3*(↑q⁻¹ : R)
+      + b^2*(q : R)^2*(↑q⁻¹ : R)^4*Ring.inverse ((q : R) ^ 2
+      + 1)^2 - b^2*(q : R)^2*(↑q⁻¹ : R)^4 - b^2*(q : R)^2
+      + b^2*(q : R)*(↑q⁻¹ : R)^3*Ring.inverse ((q : R) ^ 2
+      + 1)^2 - b^2*(q : R)*(↑q⁻¹ : R)^3 - b^2*(↑q⁻¹ : R)^2
+      - 2*(q : R)^9*(↑q⁻¹ : R)^3*Ring.inverse ((q : R) ^ 2
+      + 1)^2 - 4*(q : R)^7*(↑q⁻¹ : R)^3*Ring.inverse ((q : R) ^ 2 + 1)^2
+      + (q : R)^6*(↑q⁻¹ : R)^4*Ring.inverse ((q : R) ^ 2 + 1)^2
+      + 2*(q : R)^6*(↑q⁻¹ : R)^4*Ring.inverse ((q : R) ^ 2
+      + 1) - (q : R)^6*(↑q⁻¹ : R)^2*Ring.inverse ((q : R) ^ 2
+      + 1)^2 - 2*(q : R)^5*(↑q⁻¹ : R)^5*Ring.inverse ((q : R) ^ 2
+      + 1)^2 - 2*(q : R)^5*(↑q⁻¹ : R)^5*Ring.inverse ((q : R) ^ 2
+      + 1) - 3*(q : R)^5*(↑q⁻¹ : R)^3*Ring.inverse ((q : R) ^ 2 + 1)^2
+      + 2*(q : R)^5*(↑q⁻¹ : R)^3 - 2*(q : R)^4*(↑q⁻¹ : R)^4
+      + (q : R)^4*(↑q⁻¹ : R)^2 - 2*(q : R)^3*(↑q⁻¹ : R)^5*Ring.inverse ((q : R) ^ 2 + 1)^2
+      + 2*(q : R)^3*(↑q⁻¹ : R)^5 - 2*(q : R)^3*(↑q⁻¹ : R)^3*Ring.inverse ((q : R) ^ 2
+      + 1)^2 - 2*(q : R)^3*(↑q⁻¹ : R)*Ring.inverse ((q : R) ^ 2 + 1)
+      + (q : R)^3*(↑q⁻¹ : R) - (q : R)^2*(↑q⁻¹ : R)^4*Ring.inverse ((q : R) ^ 2 + 1)^2
+      + (q : R)^2*(↑q⁻¹ : R)^4 - (q : R)^2*(↑q⁻¹ : R)^2*Ring.inverse ((q : R) ^ 2 + 1)^2
+      + 2*(q : R)^2*(↑q⁻¹ : R)^2*Ring.inverse ((q : R) ^ 2
+      + 1) - (q : R)^2 - (q : R)*(↑q⁻¹ : R)^3*Ring.inverse ((q : R) ^ 2 + 1)^2
+      + (q : R)*(↑q⁻¹ : R)^3 + 2*(q : R)*(↑q⁻¹ : R) - (↑q⁻¹ : R)^2) * hqi
+      + (-(q : R)^3*(↑q⁻¹ : R)^3*(b^2*(q : R)^4*Ring.inverse ((q : R) ^ 2 + 1)
+      + b^2*(q : R)^2*(↑q⁻¹ : R)^2*Ring.inverse ((q : R) ^ 2 + 1)
+      + b^2*(q : R)^2*Ring.inverse ((q : R) ^ 2 + 1) + b^2*(q : R)^2
+      + b^2*(↑q⁻¹ : R)^2*Ring.inverse ((q : R) ^ 2 + 1)
+      + b^2*(↑q⁻¹ : R)^2 - 2*(q : R)^5*(↑q⁻¹ : R)*Ring.inverse ((q : R) ^ 2 + 1)
+      + (q : R)^4*Ring.inverse ((q : R) ^ 2
+      + 1) - 2*(q : R)^3*(↑q⁻¹ : R)*Ring.inverse ((q : R) ^ 2 + 1) - 2*(q : R)^3*(↑q⁻¹ : R)
+      + (q : R)^2*(↑q⁻¹ : R)^2*Ring.inverse ((q : R) ^ 2 + 1) + 2*(q : R)^2*(↑q⁻¹ : R)^2
+      + (q : R)^2*Ring.inverse ((q : R) ^ 2 + 1)
+      + (q : R)^2 - 2*(q : R)*(↑q⁻¹ : R)^3*Ring.inverse ((q : R) ^ 2
+      + 1) - 2*(q : R)*(↑q⁻¹ : R)^3 - 2*(q : R)*(↑q⁻¹ : R)*Ring.inverse ((q : R) ^ 2
+      + 1) - 2*(q : R)*(↑q⁻¹ : R) + (↑q⁻¹ : R)^2*Ring.inverse ((q : R) ^ 2 + 1)
+      + (↑q⁻¹ : R)^2)) * hd
 
-/-- The product of letter norms (`q · q`) would need `tr(VᵀV) = q⁴ + q⁻⁴`; it misses by `h²`,
-which is nonzero unless `q² = 1`. -/
-theorem vertex_gram_trace_ne {q b : R} (hq : q ≠ 0) (hq1 : q ^ 2 + 1 ≠ 0)
-    (hb : b ^ 2 * (q ^ 2 + 1) ^ 2 = q ^ 4 + q ^ 2 + 1) (hq2 : q ^ 2 ≠ 1) :
-    ((vertex q b)ᵀ * vertex q b).trace ≠ q ^ 4 + (q ^ 4)⁻¹ := by
-  rw [vertex_gram_trace hq hq1 hb]
+/-- The Gram trace differs from `q⁴ + q⁻⁴` unless `q² = 1` (over a domain). -/
+theorem vertex_gram_trace_ne [IsDomain R] {q : Rˣ} {b : R} (hq1 : IsUnit ((q : R) ^ 2 + 1))
+    (hb : b ^ 2 * ((q : R) ^ 2 + 1) ^ 2 = (q : R) ^ 4 + (q : R) ^ 2 + 1)
+    (hq2 : (q : R) ^ 2 ≠ 1) :
+    ((vertex q b)ᵀ * vertex q b).trace ≠ (q : R) ^ 4 + (↑q⁻¹ : R) ^ 4 := by
+  rw [vertex_gram_trace hq1 hb]
   intro h
-  have hh : (q - q⁻¹) ^ 2 = 0 := by linear_combination -h
-  have : q - q⁻¹ = 0 := pow_eq_zero_iff (n := 2) (by norm_num) |>.mp hh
+  have hh : ((q : R) - ↑q⁻¹) ^ 2 = 0 := by linear_combination -h
+  have : (q : R) - ↑q⁻¹ = 0 := pow_eq_zero_iff (n := 2) (by norm_num) |>.mp hh
   apply hq2
-  field_simp at this
-  linear_combination this
+  have hqi : (q : R) * ↑q⁻¹ = 1 := q.mul_inv
+  linear_combination (q : R) * this + hqi
 
 end QOU.Nuclear.CoulombCellVertexNorm

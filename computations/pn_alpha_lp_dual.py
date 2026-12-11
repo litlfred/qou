@@ -39,6 +39,9 @@ Usage:
     python3 pn_alpha_lp_dual.py
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import sys
@@ -69,7 +72,7 @@ from pyhecke.gram import atom_per_generator_volumes
 from codata_constants import M_P_MEV_VALIDATION  # noqa: E402 — full-precision m_p for E_0 anchor
 
 E_0_CAL_MEV = float(M_P_MEV_VALIDATION) / 1178995.5254  # proton tower → m_p MeV
-B_AME_D_MEV = 2.22452  # deuteron AME2020
+B_AME_D_MEV = _NI.AME2020_B_H2_MEV  # deuteron AME2020
 
 
 # ── Parameterize pn crossing in atom_per_generator_volumes ──────

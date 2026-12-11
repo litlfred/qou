@@ -54,7 +54,7 @@ The bridge to prove: for equal-size `I, J`, the threshold condition gives
 a hypothesis, so it is usable the moment the bridge lands, and is not blocked on
 it.
 
--- Ref: [jones1985] https://doi.org/10.2307/1971403
+-- Ref: [jones1987] https://doi.org/10.2307/1971403
 -/
 
 namespace QOU.MathlibExt.TemperleyLiebWordBlocks

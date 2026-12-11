@@ -1,3 +1,4 @@
+import Mathlib.Tactic.LinearCombination
 import MathlibExt.DividedPowerHurwitzRing
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
@@ -27,11 +28,11 @@ namespace QOU.MTowerF3c
 open MathlibExt.DividedPowerHurwitzRing MathlibExt.DividedPowerHurwitzRing.HurwitzSeries
 
 /-- The arctan power series over `ℚ`. -/
-noncomputable def arctanPS : PowerSeries ℚ :=
+def arctanPS : PowerSeries ℚ :=
   PowerSeries.mk fun n => if n % 2 = 1 then (-1 : ℚ) ^ (n / 2) / n else 0
 
 /-- `Ti₂(X) = Σ (-1)^k X^{2k+1}/(2k+1)²` over `ℚ`. -/
-noncomputable def ti2PS : PowerSeries ℚ :=
+def ti2PS : PowerSeries ℚ :=
   PowerSeries.mk fun n => if n % 2 = 1 then (-1 : ℚ) ^ (n / 2) / ((n : ℚ) ^ 2) else 0
 
 /-- Kenyon's arctan as an integral divided-power series. -/
@@ -48,7 +49,8 @@ theorem arctanDP_coeff (n : ℕ) :
     have hf : (n.factorial : ℚ) = n * ((n - 1).factorial : ℚ) := by
       rw [← Nat.mul_factorial_pred (by omega : n ≠ 0)]; push_cast; ring
     have hn0 : (n : ℚ) ≠ 0 := by exact_mod_cast (by omega : n ≠ 0)
-    rw [hf]; push_cast; field_simp
+    rw [hf]; push_cast; rw [div_eq_mul_inv]
+    linear_combination ((n - 1).factorial : ℚ) * (-1 : ℚ) ^ (n / 2) * mul_inv_cancel₀ hn0
   · simp
 
 /-- **Divided-power integrality of Kenyon's arctan**: the coefficients of `toHurwitz ℚ arctanPS`

@@ -1,5 +1,4 @@
-The argument has three steps: a pairing identity, a counting
-argument, and an algebraic simplification.
+In the seminormal form the trace of $\sigma_g$ is a sum of diagonal entries, one per standard tableau, and each entry depends only on an axial distance $\rho$. Two entries with opposite axial distances always add up to $h$. For a self-conjugate shape, transposing tableaux pairs every tableau with one of opposite axial distance, so the trace is $h$ times the number of pairs.
 
 **Step 1 (Paired sum identity).**
 In the [seminormal form](#prop:hoefsmit-seminormal-form), the
@@ -33,8 +32,10 @@ of shape $\lambda$.  Under this involution:
 - Therefore $\rho(T^\vee, g) = -\rho(T, g)$ for every generator $g$.
 - Since $\lambda$ is self-conjugate, $T^\vee$ is again a valid SYT
   of shape $\lambda$.
-- The involution is fixed-point-free on axes: $\rho(T,g) \neq 0$
-  implies $T^\vee \neq T$ in the relevant entry positions.
+- The involution has no fixed points: the cells $(1,2)$ and $(2,1)$ of
+  $\lambda$ hold different entries of $T$, and transposition swaps them, so
+  $T^\vee \neq T$. (Also $\rho(T, g) \neq 0$ always, since consecutive entries
+  never lie on the same diagonal.)
 
 The $\dim(\lambda)$ tableaux pair into $\dim(\lambda)/2$ conjugate
 pairs $\{T, T^\vee\}$.
@@ -58,11 +59,11 @@ $$
   = \frac{h}{2}
 $$
 
-This is independent of $g$ (since all generators are conjugate in
-$S_k$, and the trace is conjugation-invariant).
+This is independent of $g$, as it must be: all generators $\sigma_g$ are
+conjugate in the braid group, and the trace is conjugation-invariant.
 
 **Corollary (BW coefficient).**
-By the [shadow price proposition](#prop:mass-coefficient-shadow-price),
+Conditionally on the [shadow-price conjecture](#conj:mass-coefficient-shadow-price),
 $C_\lambda = w_\lambda \cdot \mathrm{tr}(\sigma_g)/\dim$.
 Substituting $\mathrm{tr}/\dim = h/2$:
 

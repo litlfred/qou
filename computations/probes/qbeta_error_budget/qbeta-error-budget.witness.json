@@ -28,7 +28,7 @@
     {
       "name": "B3 reproduces the scored cell 0.325433929 MeV",
       "ok": true,
-      "note": "Q_beta = 0.325433928734692 MeV; via E0 route 0.325433928734692"
+      "note": "Q_beta = 0.325433928734692 MeV; via E0 route 0.349878974933204"
     },
     {
       "name": "B4 pin lever is ppb-scale",
@@ -86,8 +86,8 @@
       "isospin-1/2 isotypic part, global [2]^3": "1/2"
     },
     "Q_beta": "0.32543392873469170729",
-    "F_required": "2.40397002563",
-    "classical_coefficient_needed": "1.80297751922"
+    "F_required": "2.40397048443",
+    "classical_coefficient_needed": "1.80297786332"
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

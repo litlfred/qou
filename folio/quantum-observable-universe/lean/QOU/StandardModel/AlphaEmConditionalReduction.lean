@@ -83,7 +83,7 @@ namespace AlphaEmConditionalReduction
 
 open QOU.Core.LawvereCut (Cut CutEvaluation)
 open QOU.QInteger (qIntBal)
-open QOU.QPochhammer (ArchimedeanLimit archimedeanLimit_zero LiTwo LiTwo_duplication)
+open _root_.QPochhammer (ArchimedeanLimit archimedeanLimit_zero LiTwo LiTwo_duplication)
 open QOU.Archimedean (bringTilingEuler bringTilingEuler_eq bringSurfaceArea
   bringZeroModeValue bringZeroMode_fully_tiling_derived firstBetti)
 open QOU.Archimedean.BringSchwingerNormalizationDerivation
@@ -498,8 +498,10 @@ noncomputable def trivialModelFormB :
   let a₀ : ℝ := habiroNorm 1
   let μ₁ : ℝ := a₀ / 2
   have ha0 : HeatKernelLeadingCoeff a₀ := ⟨by dsimp only [a₀]; unfold habiroNorm; ring⟩
-  have hps : GermPeriodShare μ₁ a₀ :=
-    QOU.MassTheory.EmPerLoopMeasureConditional.perLoop_share_satisfiable a₀
+  have hps : GermPeriodShare μ₁ a₀ := by
+    have h := QOU.MassTheory.EmPerLoopMeasureConditional.perLoop_share_satisfiable a₀
+      (isUnit_iff_ne_zero.mpr (two_ne_zero : (2 : ℝ) ≠ 0))
+    rwa [Ring.inverse_eq_inv', ← div_eq_inv_mul] at h
   have hH_pos : 0 < habiroNorm q := habiroNorm_pos (by dsimp only [q]; norm_num)
   have hHz : habiroNorm q = (3 * (q + q⁻¹) / 16) * bringZeroModeValue :=
     (habiroNorm_eq_rational_mul_zeroModes q).1

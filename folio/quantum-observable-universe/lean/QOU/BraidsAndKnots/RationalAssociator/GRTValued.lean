@@ -39,7 +39,7 @@ def PentagonV (γ : R → R → R) (t12 t13 t23 t24 t34 : R) : Prop :=
   γ t12 (t23 + t24) * γ (t13 + t23) t34 = γ t23 t34 * γ (t12 + t13) (t24 + t34) * γ t12 t23
 
 /-- The pentagon defect of `φ` at a four-strand family. -/
-noncomputable def pentDefect (φ : FreeAlgebra ℚ (Fin 2)) (t12 t13 t23 t24 t34 : R) : R :=
+def pentDefect (φ : FreeAlgebra ℚ (Fin 2)) (t12 t13 t23 t24 t34 : R) : R :=
   eval t12 (t23 + t24) φ * eval (t13 + t23) t34 φ -
     eval t23 t34 φ * eval (t12 + t13) (t24 + t34) φ * eval t12 t23 φ
 
@@ -307,7 +307,7 @@ theorem far_of_tcompatV (γ : R → R → R) (hγ : CommProp γ) {t12 t13 t14 t2
 /-! ### The hexagon -/
 
 /-- The hexagon defect of `φ` (with exponential `E`) at a three-strand family. -/
-noncomputable def hexDefect (φ E : FreeAlgebra ℚ (Fin 2)) (t12 t13 t23 : R) : R :=
+def hexDefect (φ E : FreeAlgebra ℚ (Fin 2)) (t12 t13 t23 : R) : R :=
   eval (t13 + t23) 0 E -
     eval t13 t12 φ * eval t13 0 E * eval t23 t13 φ * eval t23 0 E * eval t12 t23 φ
 
@@ -391,7 +391,7 @@ theorem transported3_dk3V (γ : R → R → R) (hγ : CommProp γ) {t12 t13 t23 
 /-! ### (5.12) and (5.14) -/
 
 /-- The (5.14) defect of `φ` at `(u, v, w)`, polynomial form. -/
-noncomputable def tcDefect (φ : FreeAlgebra ℚ (Fin 2)) (u v w : R) : R :=
+def tcDefect (φ : FreeAlgebra ℚ (Fin 2)) (u v w : R) : R :=
   eval v w φ * v * eval w v φ - (eval u w φ * (v + w) * eval w u φ - w)
 
 /-- **(5.12) under the action, with defect.** With `U = γ(a,b)` and `U⁻¹ = γ(b,a)`, the (5.12)

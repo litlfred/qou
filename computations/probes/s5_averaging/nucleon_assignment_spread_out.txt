@@ -1,0 +1,22 @@
+gens=(0, 0, 0),hopf=L-       net(Delta)= -0.21376383061666  net(n)=  0.79756643888827
+gens=(0, 0, 0),hopf=L+       net(Delta)= -0.20899213980087  net(n)=   1.0220947285221
+gens=(0, 0, 1),hopf=L-       net(Delta)= -0.25012931606921  net(n)=  0.98108751437167
+gens=(0, 0, 1),hopf=L+       net(Delta)= -0.20896179827773  net(n)=  0.80235330046564
+gens=(0, 1, 0),hopf=L-       net(Delta)= -0.20468350191557  net(n)=    1.003665288569
+gens=(0, 1, 0),hopf=L+       net(Delta)= -0.25067428511879  net(n)=  0.95544440937377
+gens=(0, 1, 1),hopf=L-       net(Delta)= -0.21376383061666  net(n)=  0.79756643888827
+gens=(0, 1, 1),hopf=L+       net(Delta)= -0.20899213980087  net(n)=   1.0220947285221
+gens=(1, 0, 0),hopf=L-       net(Delta)= -0.21376383061666  net(n)=  0.99927025709794
+gens=(1, 0, 0),hopf=L+       net(Delta)= -0.20899213980087  net(n)=  0.80233812970407
+gens=(1, 0, 1),hopf=L-       net(Delta)= -0.25012931606921  net(n)=   0.9787622752516
+gens=(1, 0, 1),hopf=L+       net(Delta)= -0.20896179827773  net(n)=   0.9786758816658
+gens=(1, 1, 0),hopf=L-       net(Delta)= -0.20468350191557  net(n)=  0.80210660323882
+gens=(1, 1, 0),hopf=L+       net(Delta)= -0.25067428511879  net(n)=   1.0012536558632
+gens=(1, 1, 1),hopf=L-       net(Delta)= -0.21376383061666  net(n)=  0.99927025709794
+gens=(1, 1, 1),hopf=L+       net(Delta)= -0.20899213980087  net(n)=  0.80233812970407
+needed |eps| = 0.17212936
+net(Delta): min -0.250674285119 max -0.204683501916 distinct(30dps) 6
+net(n)    : min 0.797566438888 max 1.02209472852 distinct(30dps) 12
+P2 assignment-independent net(Delta): False  net(n): False
+P3 readings within 1e-3 of needed: none
+P4 production readings -0.1872 .. -0.2332; spread within/exceeds: 0.0459908

@@ -53,7 +53,7 @@ of the envelope step, not the envelope step.
 
 namespace QOU.QBeta.FiveTwoDeformedSaddle
 
-open QOU.MathlibExt
+open _root_.MathlibExt
 
 /-- `∂(curve)/∂x` at `(x, y)`. -/
 noncomputable def curveDx (x y : ℂ) : ℂ := y ^ 3 - 2 * x * y ^ 2 + (2 * x + 1) * y - 1
@@ -104,10 +104,11 @@ theorem exists_hasDerivAt_root {x₀ y₀ : ℂ} (hc : curve x₀ y₀ = 0)
 whose hypotheses nothing satisfies proves nothing. They are satisfiable:
 `(x, y) = (0, 0)` lies on the curve, and `curveDy 0 0 = 1 ≠ 0`.
 
-The check with real content is numerical and lives in Route 26: along the
-transport arc `|curveDy|` is bounded away from zero except at the branch point
-`φ₀`, where it vanishes — so the IFT applies on `[0,π] ∖ {φ₀}` and nowhere
-fails except exactly where `exists_unit_circle_disc_zero` says it must. -/
+The concrete deformed-saddle instantiation is proved in `FiveTwoRootLabelling`
+and `FiveTwoCollisionExact`: along the transport arc `[0, π]`, `curveDy` vanishes
+solely at the unique closed-form collision point
+`φ₀ = arccos ((3 − (5 + 4√2)√(8√2 − 11)) / 4)` (`16c⁴ − 48c³ + 28c² + 12c − 31 = 0`),
+so the implicit function theorem applies everywhere on `[0, π] ∖ {φ₀}`. -/
 theorem exists_hasDerivAt_root_nonvacuous :
     ∃ g : ℂ → ℂ, g 0 = 0 ∧ (∀ᶠ x in nhds (0 : ℂ), curve x (g x) = 0) ∧
       HasDerivAt g (-(curveDx 0 0) / curveDy 0 0) 0 :=

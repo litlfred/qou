@@ -7,15 +7,18 @@ import BraidKnotOctonion.JimboGL
 # Upper bound for the q-Schur algebra (G3.4-DJ, milestones DJ1–DJ2)
 
 Let `T_a` be Jimbo's braiding of strands `a, a+1` on `V^{⊗(m+1)}`, `V = K^d`
-(`strandBraid q q⁻¹ a`). A matrix `X` commuting with every `T_a` lies in the q-Schur algebra
+(`strandBraid q qi a`). A matrix `X` commuting with every `T_a` lies in the q-Schur algebra
 `S_q(d, m+1) = End_{H}(V^{⊗(m+1)})`. We prove that such an `X` is **determined by its entries
 `X c u` with `u` weakly increasing and `c` weakly decreasing on every block where `u` is
 constant**. Hence
 
-  `dim S ≤ #{(u, c) : u sorted, c block-decreasing for u}`,
+  `rank S ≤ #{(u, c) : u sorted, c block-decreasing for u}`,
 
 which is the number of `d × d` matrices of naturals with entry sum `m+1` (the Dipper–James
-double-coset count). This holds over **any field** with `q ≠ 0`.
+double-coset count). This holds over **any commutative ring** `K`, for the braiding
+`strandBraid q qi` with any `q, qi : K`: the elimination below uses only the unit
+coefficients `1` and `q` of the braiding, never an inverse (strangler milestone `qou-ifwe`,
+2026-12-07; over a field take `qi = q⁻¹`).
 
 ## The two relations
 
@@ -24,7 +27,7 @@ From `X T_a = T_a X` and the explicit `Ř`:
 * **rows** (`entry_swap_of_col_eq`): if `u a = u (a+1)` and `c a > c (a+1)`, then
   `X (c ∘ swap) u = q · X c u`. (Column `u` is a `q`-eigenvector of `T_a`.)
 * **columns** (`col_swap_eq_zero`): if column `b` of `X` vanishes and `b a < b (a+1)`, then
-  column `b ∘ swap` vanishes. (`T_a e_b = e_{b∘swap} + (q − q⁻¹) e_b`.)
+  column `b ∘ swap` vanishes. (`T_a e_b = e_{b∘swap} + (q − qi) e_b`.)
 
 Rows reduce every entry of a sorted column to a block-decreasing one (induction on
 `Σ p · c p`); columns reduce every column to a sorted one (induction on `Σ (m − p) · b p`).
@@ -38,7 +41,7 @@ namespace QOU.SchurWeyl.QSchurUpperBound
 
 open QOU.IwahoriHecke.TensorEmbedGL Matrix
 
-variable {K : Type*} [Field K] {d m : ℕ}
+variable {K : Type*} [CommRing K] {d m : ℕ}
 
 /-- Swap the letters at strands `a` and `a+1`. -/
 def swapAt (a : Fin m) (c : Fin (m + 1) → Fin d) : Fin (m + 1) → Fin d :=
@@ -92,17 +95,17 @@ theorem eq_iff_of_agree (a : Fin m) (b c : Fin (m + 1) → Fin d) :
     exact h k k1 k2
   · rintro rfl; exact ⟨fun _ _ _ => rfl, rfl, rfl⟩
 
-variable (q : K)
+variable (q qi : K)
 
 theorem strandBraid_apply (a : Fin m) (c b : Fin (m + 1) → Fin d) :
-    strandBraid (d := d) q q⁻¹ a c b
+    strandBraid (d := d) q qi a c b
       = if (∀ k, k ≠ a.castSucc → k ≠ a.succ → c k = b k) then
-          rCheckN (d := d) q q⁻¹ (c a.castSucc, c a.succ) (b a.castSucc, b a.succ) else 0 := rfl
+          rCheckN (d := d) q qi (c a.castSucc, c a.succ) (b a.castSucc, b a.succ) else 0 := rfl
 
 /-- Row `c` of `T_a` when `c` has a descent at `a`: a single `1`, at `swapAt a c`. -/
 theorem strandBraid_row_desc (a : Fin m) {c : Fin (m + 1) → Fin d}
     (hc : c a.succ < c a.castSucc) (b : Fin (m + 1) → Fin d) :
-    strandBraid (d := d) q q⁻¹ a c b = if b = swapAt a c then 1 else 0 := by
+    strandBraid (d := d) q qi a c b = if b = swapAt a c then 1 else 0 := by
   have hne : c a.castSucc ≠ c a.succ := ne_of_gt hc
   rw [strandBraid_apply, rCheckN_apply]
   by_cases hb : b = swapAt a c
@@ -129,7 +132,7 @@ theorem strandBraid_row_desc (a : Fin m) {c : Fin (m + 1) → Fin d}
 /-- Column `u` of `T_a` when `u` is constant on strands `a, a+1`: `q` on the diagonal. -/
 theorem strandBraid_col_eq (a : Fin m) {u : Fin (m + 1) → Fin d}
     (hu : u a.castSucc = u a.succ) (c : Fin (m + 1) → Fin d) :
-    strandBraid (d := d) q q⁻¹ a c u = if c = u then q else 0 := by
+    strandBraid (d := d) q qi a c u = if c = u then q else 0 := by
   rw [strandBraid_apply, rCheckN_apply]
   by_cases hc : c = u
   · subst hc; simp [hu]
@@ -147,11 +150,11 @@ theorem strandBraid_col_eq (a : Fin m) {u : Fin (m + 1) → Fin d}
   · rw [if_neg hag]
 
 /-- Column `b` of `T_a` when `b` has an ascent at `a`:
-`T_a e_b = e_{swapAt a b} + (q − q⁻¹) e_b`. -/
+`T_a e_b = e_{swapAt a b} + (q − qi) e_b`. -/
 theorem strandBraid_col_asc (a : Fin m) {b : Fin (m + 1) → Fin d}
     (hb : b a.castSucc < b a.succ) (c : Fin (m + 1) → Fin d) :
-    strandBraid (d := d) q q⁻¹ a c b
-      = (if c = swapAt a b then 1 else 0) + (if c = b then q - q⁻¹ else 0) := by
+    strandBraid (d := d) q qi a c b
+      = (if c = swapAt a b then 1 else 0) + (if c = b then q - qi else 0) := by
   have hne : b a.castSucc ≠ b a.succ := ne_of_lt hb
   have hsw : swapAt a b ≠ b := by
     intro h; apply hne
@@ -184,35 +187,35 @@ theorem strandBraid_col_asc (a : Fin m) {b : Fin (m + 1) → Fin d}
 
 /-- `X` commutes with every Jimbo braiding: `X` lies in the q-Schur algebra. -/
 def CommutesAll (X : Matrix (Fin (m + 1) → Fin d) (Fin (m + 1) → Fin d) K) : Prop :=
-  ∀ a : Fin m, X * strandBraid q q⁻¹ a = strandBraid q q⁻¹ a * X
+  ∀ a : Fin m, X * strandBraid q qi a = strandBraid q qi a * X
 
-variable {q}
+variable {q qi}
 
 /-- **Row relation.** -/
 theorem entry_swap_of_col_eq {X : Matrix (Fin (m + 1) → Fin d) (Fin (m + 1) → Fin d) K}
-    (hX : CommutesAll q X) (a : Fin m) {u c : Fin (m + 1) → Fin d}
+    (hX : CommutesAll q qi X) (a : Fin m) {u c : Fin (m + 1) → Fin d}
     (hu : u a.castSucc = u a.succ) (hc : c a.succ < c a.castSucc) :
     X (swapAt a c) u = q * X c u := by
   have h := congrFun (congrFun (hX a) c) u
   rw [mul_apply, mul_apply] at h
-  rw [Finset.sum_eq_single u (fun b _ hb => by rw [strandBraid_col_eq q a hu, if_neg hb, mul_zero])
-    (by simp), strandBraid_col_eq q a hu, if_pos rfl] at h
+  rw [Finset.sum_eq_single u (fun b _ hb => by rw [strandBraid_col_eq q qi a hu, if_neg hb, mul_zero])
+    (by simp), strandBraid_col_eq q qi a hu, if_pos rfl] at h
   rw [Finset.sum_eq_single (swapAt a c)
-    (fun b _ hb => by rw [strandBraid_row_desc q a hc, if_neg hb, zero_mul]) (by simp),
-    strandBraid_row_desc q a hc, if_pos rfl, one_mul] at h
+    (fun b _ hb => by rw [strandBraid_row_desc q qi a hc, if_neg hb, zero_mul]) (by simp),
+    strandBraid_row_desc q qi a hc, if_pos rfl, one_mul] at h
   rw [← h, mul_comm]
 
 /-- **Column relation.** -/
 theorem col_swap_eq_zero {X : Matrix (Fin (m + 1) → Fin d) (Fin (m + 1) → Fin d) K}
-    (hX : CommutesAll q X) (a : Fin m) {b : Fin (m + 1) → Fin d}
+    (hX : CommutesAll q qi X) (a : Fin m) {b : Fin (m + 1) → Fin d}
     (hb : b a.castSucc < b a.succ) (h0 : ∀ c, X c b = 0) (c : Fin (m + 1) → Fin d) :
     X c (swapAt a b) = 0 := by
   have h := congrFun (congrFun (hX a) c) b
   rw [mul_apply, mul_apply] at h
-  have hr : ∑ j, strandBraid q q⁻¹ a c j * X j b = 0 :=
+  have hr : ∑ j, strandBraid q qi a c j * X j b = 0 :=
     Finset.sum_eq_zero fun j _ => by rw [h0 j, mul_zero]
   rw [hr] at h
-  simp_rw [strandBraid_col_asc q a hb, mul_add, mul_ite, mul_one, mul_zero,
+  simp_rw [strandBraid_col_asc q qi a hb, mul_add, mul_ite, mul_one, mul_zero,
     Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true, h0 c, zero_mul,
     add_zero] at h
   exact h
@@ -271,7 +274,7 @@ def BlockDec (u c : Fin (m + 1) → Fin d) : Prop :=
 /-- **Sorted columns.** In a sorted column, every entry is a multiple of a block-decreasing
 one. -/
 theorem entry_eq_zero_of_sorted {X : Matrix (Fin (m + 1) → Fin d) (Fin (m + 1) → Fin d) K}
-    (hX : CommutesAll q X) {u : Fin (m + 1) → Fin d}
+    (hX : CommutesAll q qi X) {u : Fin (m + 1) → Fin d}
     (h0 : ∀ c, BlockDec u c → X c u = 0) (c : Fin (m + 1) → Fin d) : X c u = 0 := by
   induction hP : pot (fun p => (p : ℕ)) c using Nat.strong_induction_on generalizing c with
   | _ n ih =>
@@ -288,7 +291,7 @@ theorem entry_eq_zero_of_sorted {X : Matrix (Fin (m + 1) → Fin d) (Fin (m + 1)
 /-- **The coefficient map is injective.** An element of the q-Schur algebra whose entries
 vanish at every (block-decreasing, sorted) pair is zero. -/
 theorem eq_zero_of_coeffs {X : Matrix (Fin (m + 1) → Fin d) (Fin (m + 1) → Fin d) K}
-    (hX : CommutesAll q X) (h0 : ∀ u c, Monotone u → BlockDec u c → X c u = 0) : X = 0 := by
+    (hX : CommutesAll q qi X) (h0 : ∀ u c, Monotone u → BlockDec u c → X c u = 0) : X = 0 := by
   have hcol : ∀ b c, X c b = 0 := by
     intro b
     induction hP : pot (fun p => m - (p : ℕ)) b using Nat.strong_induction_on generalizing b
@@ -308,12 +311,12 @@ theorem eq_zero_of_coeffs {X : Matrix (Fin (m + 1) → Fin d) (Fin (m + 1) → F
 
 /-! ### The dimension bound -/
 
-variable (q) (d m)
+variable (q qi) (d m)
 
 /-- The q-Schur algebra `S_q(d, m+1)`, as the subspace of matrices commuting with every
 Jimbo braiding. -/
 def qSchur : Submodule K (Matrix (Fin (m + 1) → Fin d) (Fin (m + 1) → Fin d) K) where
-  carrier := {X | CommutesAll q X}
+  carrier := {X | CommutesAll q qi X}
   add_mem' := by
     intro X Y hX hY a
     simp only [Set.mem_setOf_eq] at hX hY
@@ -333,23 +336,23 @@ noncomputable instance : Fintype (Idx d m) := by
   unfold Idx; infer_instance
 
 /-- The coefficient map `X ↦ (X c u)_{(u,c)}`. -/
-def coeffMap : qSchur d m q →ₗ[K] (Idx d m → K) where
+def coeffMap : qSchur d m q qi →ₗ[K] (Idx d m → K) where
   toFun X p := (X : Matrix _ _ K) p.1.2 p.1.1
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-theorem coeffMap_injective : Function.Injective (coeffMap d m q) := by
+theorem coeffMap_injective : Function.Injective (coeffMap d m q qi) := by
   rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
   intro X hX
-  have h := eq_zero_of_coeffs (q := q) X.2 (fun u c hu hc => congrFun hX ⟨(u, c), hu, hc⟩)
+  have h := eq_zero_of_coeffs (q := q) (qi := qi) X.2 (fun u c hu hc => congrFun hX ⟨(u, c), hu, hc⟩)
   exact Subtype.ext h
 
-/-- **DJ1–DJ2 upper bound.** `dim S_q(d, m+1) ≤ #{(u, c) : u sorted, c block-decreasing}`,
-over any field, for any `q` (the inverse `q⁻¹` enters only through the definition of the
-braiding; no genericity is used). -/
-theorem finrank_qSchur_le :
-    Module.finrank K (qSchur d m q) ≤ Fintype.card (Idx d m) := by
-  have := LinearMap.finrank_le_finrank_of_injective (coeffMap_injective d m q)
+/-- **DJ1–DJ2 upper bound.** `rank S_q(d, m+1) ≤ #{(u, c) : u sorted, c block-decreasing}`,
+over any nontrivial commutative ring and for any `q`, `qi` (no `q · qi = 1`, no genericity).
+Over a field with `qi = q⁻¹` this is the dimension bound. -/
+theorem finrank_qSchur_le [Nontrivial K] :
+    Module.finrank K (qSchur d m q qi) ≤ Fintype.card (Idx d m) := by
+  have := LinearMap.finrank_le_finrank_of_injective (coeffMap_injective d m q qi)
   rwa [Module.finrank_fintype_fun_eq_card] at this
 
 end QOU.SchurWeyl.QSchurUpperBound

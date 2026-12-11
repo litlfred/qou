@@ -65,7 +65,7 @@ Binding:
   CHANGED 2026-08-29 (bean qou-0gqn). This module used to default to its
   own proton-tower anchor, `E_0 = m_p_CODATA / m_proton_tower` via
   `calibrate_E0_tower`, and this docstring said "NOT the β-decay Q-value
-  0.78233341 MeV". Both are now reversed, for two reasons:
+  0.78233356 MeV". Both are now reversed, for two reasons:
 
     1. That anchor was never the canonical one, and the module already
        knew: its own inline note called it an "alt-calibration
@@ -139,6 +139,9 @@ multi-level extension requires per-level V̂ propagation via the
 Kähler differential action on H_n(q) — still open.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import sys
@@ -167,6 +170,9 @@ from codata_constants import AME_B_HE3_MEV_VALIDATION, AME_B_HE4_MEV_VALIDATION
 # ── Jucys–Murphy eigenvalue averages ─────────────────────────
 
 
+# OWNER CARD 2026-12-07 (option A, "Report D beside, switch nothing"): the paper's tower
+# (-Li_2^q(-x)) has no pole on convention-D volumes; only Phi_q does. The convention-D column
+# is reported beside this mixture by computations/vhat_convention_d_beside.py. No number moves.
 VHAT_WEIGHTS_LABEL = (
     "pre-convention-D JM-weighted sym/alt blend (not z*a+b), kept by owner "
     "ruling 2026-11-20 until the Phi_q pole (qou-2tuv) is resolved; "
@@ -667,8 +673,8 @@ def binding_canonical_tower(Z: int, N: int, *, m_pp=1, m_pn=1, m_nn=1,
 
 if __name__ == "__main__":
     ATOMS = [
-        ("D",    1, 1,  2.22452),
-        ("T",    1, 2,  8.481821),
+        ("D",    1, 1,  _NI.AME2020_B_H2_MEV),
+        ("T",    1, 2,  _NI.AME2020_B_H3_MEV),
         ("3He",  2, 1,  AME_B_HE3_MEV_VALIDATION),
         ("4He",  2, 2, AME_B_HE4_MEV_VALIDATION),
     ]
@@ -723,7 +729,7 @@ if __name__ == "__main__":
             "E_0_calibration": "proton-tower (m_p_CODATA / m_proton_tower)",
             "note": (
                 "per-result E_0_MeV_per_cat values are in `results[]`; "
-                "this module does NOT use the β-decay Q-value 0.78233341 "
+                "this module does NOT use the β-decay Q-value 0.78233356 "
                 "MeV as E_0."
             ),
         },

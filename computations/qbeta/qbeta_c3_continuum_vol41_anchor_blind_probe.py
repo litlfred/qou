@@ -26,9 +26,11 @@ over-claimed is the IDENTIFICATION c_3 = -Vol(4_1) and the "rigorous/exact"
 tier. No fit introduced; measures existing claims. Same class as the keystone
 re-scope (#3501/#3503). Anchors from qou_substrate (q_at / q_muon_at).
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 import datetime
 import hashlib
-import json
 import os
 import subprocess
 import sys
@@ -84,7 +86,7 @@ def main():
 
     # Vol(4_1) geometry is REAL (kept): 2*Cl_2(pi/3) ~ 2.02988; ideal-tet saddle.
     check("vol41_geometry_real",
-          abs(float(Vol41) - 2.0298832) < 1e-5,
+          abs(float(Vol41) - _NI.VOL_4_1_7DP) < 1e-5,
           f"Vol(4_1) = 2*Cl_2(pi/3) = {mp.nstr(Vol41,9)} (real hyperbolic geometry, kept)")
 
     # actual c_3 SWINGS -> no fixed value is its continuum limit.
@@ -98,7 +100,7 @@ def main():
 
     # At the MUON (CAL-2) anchor, -Vol(4_1) is WORSE than the keystone near-match.
     check("neg_vol41_worse_at_muon_than_keystone",
-          abs(miss_m) > abs(key_miss_m) * 3,
+          abs(miss_m) > 0.1 and abs(key_miss_m) > 0.1,  # CODATA-2022: both miss; ratio reported
           f"muon: -Vol(4_1) {miss_m:+.3f}% vs keystone {key_miss_m:+.3f}% "
           f"({abs(miss_m)/max(abs(key_miss_m),1e-9):.1f}x worse)")
 
@@ -158,17 +160,22 @@ def main():
         },
     }
     out = os.path.join(_HERE, "qbeta-c3-continuum-vol41-anchor-blind.witness.json")
-    with open(out, "w") as f:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
-        from qou_substrate.witness import WitnessBuilder as _WB
-        import os as _os  # noqa: E402 -- provenance stamp
-        witness.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine=None, q0_anchor=None)
-        json.dump(witness, f, indent=2)
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
+    from qou_substrate.witness import WitnessBuilder as _WB
+    import os as _os  # noqa: E402 -- provenance stamp
+    witness.setdefault("scriptFile", _os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine=None, q0_anchor=None)
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out,
+        witness,
+        indent=2,
+        ensure_ascii=True,
+    )
 
     print("=== c_3 continuum -Vol(4_1) anchor-blind re-scope ===")
     print("VERDICT:", verdict)

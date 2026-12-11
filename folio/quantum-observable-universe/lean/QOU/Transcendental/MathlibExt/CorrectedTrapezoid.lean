@@ -51,7 +51,7 @@
 -/
 import QOU.Transcendental.MathlibExt.TrapezoidRule
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open Real MeasureTheory intervalIntegral
 
@@ -500,4 +500,4 @@ theorem abs_corrected_trapezoid_sub_integral_le_osc
   rw [show -(1 / 24 : ℝ) = -(1 : ℝ) / 24 by norm_num, h24]
   linarith
 
-end QOU.MathlibExt
+end MathlibExt

@@ -19,7 +19,7 @@ The connecting braid is `g = μ e⁻¹`.
 2. `g = σ₀² V σ₀⁻²` in `B₃` (`g_conj_V`); `ρ g = [[4,-5],[1,-1]]`, trace `3`, and
    `ρ g = R² (RL) R⁻²` (`rho_g_conj_RL`), `RL = [[2,1],[1,1]]` the cat map; likewise for
    `g⁻¹ = e μ⁻¹` and `e⁻¹ μ = e⁻¹ g e`, and non-Anosov trace values for `τ e⁻¹` and `τ μ⁻¹`.
-3. Over any `[Field K]`, the regular shape `z` (`z² − z + 1 = 0`) solves Thurston's integer
+3. Over any commutative ring `K`, the regular shape `z` (`z² − z + 1 = 0`) solves Thurston's integer
    `m004` edge equations (`m004_edge_equations_regular`), `RL` coincides with the Stallings
    monodromy (`RL_eq_stallings_monodromy`), and edge 0 of `m004Exp` is the inverse of the
    monodromy-derived edge equation (`m004_edge0_eq_monodromy_edge_inv`).
@@ -249,7 +249,9 @@ theorem trace_conj (A P : SpecialLinearGroup (Fin 2) ℤ) :
   rw [SpecialLinearGroup.coe_mul, SpecialLinearGroup.coe_mul, Matrix.trace_mul_cycle,
     ← SpecialLinearGroup.coe_mul, inv_mul_cancel, SpecialLinearGroup.coe_one, Matrix.one_mul]
 
-/-! ### Algebraic `m004` Thurston edge equations & monodromy cross-check (`[Field K]`) -/
+/-! ### Algebraic `m004` Thurston edge equations & monodromy cross-check (`[CommRing K]`)
+
+Over a commutative ring, `x⁻¹` is `Ring.inverse x` (the inverse over a field). -/
 
 /-- SnapPy `m004` (`4₁` figure-eight knot complement) 2-tetrahedron, 2-edge integer gluing
 multiplicities (`edge₀ : 2α₁ + β₁ + α₂ + 2γ₂`, `edge₁ : β₁ + 2γ₁ + α₂ + 2β₂`). -/
@@ -257,11 +259,11 @@ def m004Exp : Fin 2 → Fin 2 → Fin 3 → ℕ :=
   ![![![2, 1, 0], ![1, 0, 2]], ![![0, 1, 2], ![1, 2, 0]]]
 
 /-- The regular shape `z` (`z² − z + 1 = 0`, all three shape parameters equal to `z`)
-solves Thurston's edge equations `∏ᵢⱼ zᵢⱼ^{m004Exp k i j} = 1` over any `[Field K]`. -/
-theorem m004_edge_equations_regular {K : Type*} [Field K] (z : K) (hz : z ^ 2 - z + 1 = 0)
+solves Thurston's edge equations `∏ᵢⱼ zᵢⱼ^{m004Exp k i j} = 1` over any commutative ring. -/
+theorem m004_edge_equations_regular {K : Type*} [CommRing K] (z : K) (hz : z ^ 2 - z + 1 = 0)
     (k : Fin 2) :
     ∏ i : Fin 2, ∏ j : Fin 3,
-      (![z, (1 - z)⁻¹, 1 - z⁻¹] j) ^ (m004Exp k i j) = 1 := by
+      (![z, Ring.inverse (1 - z), 1 - Ring.inverse z] j) ^ (m004Exp k i j) = 1 := by
   obtain ⟨_, h3, h2, h1⟩ := QOU.Observations.ConnectingBraidCatMap.fig8_shape z hz
   have h6 : z ^ 6 = 1 := by
     have : z ^ 6 = (z ^ 3) ^ 2 := by ring
@@ -278,23 +280,35 @@ theorem RL_eq_stallings_monodromy :
 
 /-- Rect form of edge 0 of `m004Exp` at shapes `a`, `b`, with the shape-parameter
 convention `(z, 1/(1−z), 1 − 1/z)` of `m004_edge_equations_regular`. -/
-theorem m004_edge0_rect {K : Type*} [Field K] (a b : K) :
+theorem m004_edge0_rect {K : Type*} [CommRing K] (a b : K) :
     ∏ i : Fin 2, ∏ j : Fin 3,
-      (![![a, (1 - a)⁻¹, 1 - a⁻¹], ![b, (1 - b)⁻¹, 1 - b⁻¹]] i j) ^ (m004Exp 0 i j)
-      = a ^ 2 * (1 - a)⁻¹ * (b * (1 - b⁻¹) ^ 2) := by
+      (![![a, Ring.inverse (1 - a), 1 - Ring.inverse a],
+        ![b, Ring.inverse (1 - b), 1 - Ring.inverse b]] i j) ^ (m004Exp 0 i j)
+      = a ^ 2 * Ring.inverse (1 - a) * (b * (1 - Ring.inverse b) ^ 2) := by
   simp [Fin.prod_univ_two, Fin.prod_univ_three, m004Exp]
 
 /-- **Edge 0 of `m004` is the inverse of the monodromy-derived edge equation**
 `z₀ z₁ (1 − z₀)(1 − z₁)` at `z₀ = 1 − 1/a`, `z₁ = 1/(1 − b)`, for all shapes
-`a ∉ {0, 1}`, `b ∉ {0, 1}`. So the two edge-0 equations have the same solution set. -/
-theorem m004_edge0_eq_monodromy_edge_inv {K : Type*} [Field K] {a b : K}
-    (ha0 : a ≠ 0) (ha1 : a ≠ 1) (hb0 : b ≠ 0) (hb1 : b ≠ 1) :
-    (a ^ 2 * (1 - a)⁻¹ * (b * (1 - b⁻¹) ^ 2)) *
-      ((1 - a⁻¹) * (1 - b)⁻¹ * (1 - (1 - a⁻¹)) * (1 - (1 - b)⁻¹)) = 1 := by
-  have h1a : (1 : K) - a ≠ 0 := sub_ne_zero.mpr (Ne.symm ha1)
-  have h1b : (1 : K) - b ≠ 0 := sub_ne_zero.mpr (Ne.symm hb1)
-  field_simp
-  ring
+`a`, `b`, `1 − a`, `1 − b` units (over a field: `a ∉ {0, 1}`, `b ∉ {0, 1}`). So the two edge-0
+equations have the same solution set. -/
+theorem m004_edge0_eq_monodromy_edge_inv {K : Type*} [CommRing K] {a b : K}
+    (ha0 : IsUnit a) (ha1 : IsUnit (1 - a)) (hb0 : IsUnit b) (hb1 : IsUnit (1 - b)) :
+    (a ^ 2 * Ring.inverse (1 - a) * (b * (1 - Ring.inverse b) ^ 2)) *
+      ((1 - Ring.inverse a) * Ring.inverse (1 - b) * (1 - (1 - Ring.inverse a)) *
+        (1 - Ring.inverse (1 - b))) = 1 := by
+  have e1 : a * Ring.inverse a = 1 := Ring.mul_inverse_cancel _ ha0
+  have e2 : (1 - a) * Ring.inverse (1 - a) = 1 := Ring.mul_inverse_cancel _ ha1
+  have e3 : b * Ring.inverse b = 1 := Ring.mul_inverse_cancel _ hb0
+  have e4 : (1 - b) * Ring.inverse (1 - b) = 1 := Ring.mul_inverse_cancel _ hb1
+  set u := Ring.inverse a; set v := Ring.inverse (1 - a)
+  set w := Ring.inverse b; set x := Ring.inverse (1 - b)
+  have hu : 1 - u = -((1 - a) * u) := by linear_combination -e1
+  have hw : 1 - w = -((1 - b) * w) := by linear_combination -e3
+  have hx : 1 - x = -(b * x) := by linear_combination -e4
+  rw [show (1 : K) - (1 - u) = u by ring, hu, hw, hx]
+  linear_combination (a * u + 1) * ((1 - a) * v) * (b * w) ^ 2 * ((1 - b) * x) ^ 2 * e1 +
+    (b * w) ^ 2 * ((1 - b) * x) ^ 2 * e2 + (b * w + 1) * ((1 - b) * x) ^ 2 * e3 +
+    ((1 - b) * x + 1) * e4
 
 /-! ### Closure of `g⁻¹` -/
 

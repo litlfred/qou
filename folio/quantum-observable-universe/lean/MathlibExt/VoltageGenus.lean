@@ -1,7 +1,7 @@
 import MathlibExt.VoltageSplit
 
 /-!
-# `QOU.RiemannSurface.VoltageMonodromy` — genus zero survives the peel
+# `VoltageGraph` — genus zero survives the peel
 
 Thread "Close the Bring surface gaps", bean `qou-gu23`, step (iii) stage 2e.
 
@@ -16,10 +16,10 @@ No `sorry`, no axiom, no `native_decide`.
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
-namespace QOU.RiemannSurface.VoltageMonodromy
+namespace VoltageGraph
 
-open Equiv QOU.RiemannSurface.VoltageLift QOU.RiemannSurface.CombinatorialMapQuotient
-open QOU.MathlibExt.HypermapEuler (compRel compRel_of_mem rs rt rr numCycles numComp)
+open Equiv VoltageLift CombinatorialMapQuotient
+open Hypermap (compRel compRel_of_mem rs rt rr numCycles numComp)
 
 section Cyc
 
@@ -31,7 +31,7 @@ theorem sameCycle_mul_swap_of_not {p : Perm α} {a b : α} (h : ¬ p.SameCycle a
   rw [mul_swap_eq_swap_mul]
   have hpc : ¬ p.SameCycle (p a) (p b) := by
     rw [Perm.sameCycle_apply_left, Perm.sameCycle_apply_right]; exact h
-  have h1 := QOU.MathlibExt.HypermapEuler.sameCycle_swap_mul_of_not hpc
+  have h1 := Hypermap.sameCycle_swap_mul_of_not hpc
   have ha' : (swap (p a) (p b) * p) a = p b := by simp
   have hb' : (swap (p a) (p b) * p) b = p a := by simp
   have : (swap (p a) (p b) * p).SameCycle ((swap (p a) (p b) * p) b)
@@ -41,14 +41,14 @@ theorem sameCycle_mul_swap_of_not {p : Perm α} {a b : α} (h : ¬ p.SameCycle a
 theorem numCycles_mul_swap_split {p : Perm α} {a b : α} (hne : a ≠ b) (h : p.SameCycle a b) :
     numCycles (p * swap a b) = numCycles p + 1 := by
   rw [mul_swap_eq_swap_mul]
-  refine QOU.MathlibExt.HypermapEuler.numCycles_swap_mul_of_sameCycle
+  refine Hypermap.numCycles_swap_mul_of_sameCycle
     (fun h' => hne (p.injective h')) ?_
   rw [Perm.sameCycle_apply_left, Perm.sameCycle_apply_right]; exact h
 
 theorem numCycles_mul_swap_merge {p : Perm α} {a b : α} (h : ¬ p.SameCycle a b) :
     numCycles (p * swap a b) + 1 = numCycles p := by
   rw [mul_swap_eq_swap_mul]
-  refine QOU.MathlibExt.HypermapEuler.numCycles_swap_mul_of_not_sameCycle ?_
+  refine Hypermap.numCycles_swap_mul_of_not_sameCycle ?_
   rw [Perm.sameCycle_apply_left, Perm.sameCycle_apply_right]; exact h
 
 end Cyc
@@ -73,7 +73,7 @@ theorem numComp_peel_eq :
   classical
   have hτ₁ : (s.peel a).τ = swap a (s.τ a) * s.τ := by
     rw [peel_τ, mul_swap_eq_swap_mul, tau_pb, swap_comm]
-  have h := QOU.MathlibExt.HypermapEuler.numComp_peel s.σ s.τ a
+  have h := Hypermap.numComp_peel s.σ s.τ a
   rw [← hτ₁] at h
   rw [peel_σ, h]
   have hb : (s.peel a).comp (s.pb a) (s.τ a) := by
@@ -93,7 +93,7 @@ theorem peel_M_eq : (s.peel a).σ * (s.peel a).τ = (s.σ * s.τ) * swap a (s.pb
 theorem peel_G0 (ha : s.τ a ≠ a) (h : s.G0) :
     (s.peel a).G0 ∧ ((s.peel a).comp a (s.pb a) → ((s.peel a).base .M).SameCycle a (s.pb a)) := by
   classical
-  obtain ⟨g₁, hg₁⟩ := QOU.MathlibExt.HypermapEuler.euler (s.peel a).σ (s.peel a).τ
+  obtain ⟨g₁, hg₁⟩ := Hypermap.euler (s.peel a).σ (s.peel a).τ
   have hE := numCycles_peel_τ (s := s) ha
   have hκ := numComp_peel_eq (s := s) (a := a)
   have hσ : numCycles (s.peel a).σ = numCycles s.σ := by rw [peel_σ]
@@ -126,9 +126,9 @@ theorem peel_G0 (ha : s.τ a ≠ a) (h : s.G0) :
 theorem measure_peel (ha : s.τ a ≠ a) :
     Nat.card E - numCycles (s.peel a).τ < Nat.card E - numCycles s.τ := by
   have h1 := numCycles_peel_τ (s := s) ha
-  have h2 := QOU.MathlibExt.HypermapEuler.numCycles_le (s.peel a).τ
+  have h2 := Hypermap.numCycles_le (s.peel a).τ
   omega
 
 end Sys
 
-end QOU.RiemannSurface.VoltageMonodromy
+end VoltageGraph

@@ -7,6 +7,8 @@ import Mathlib.Analysis.SpecialFunctions.Exp
 
 Instantiates the ordered-field growth-class and rate-pinning theorems of
 `HeckeTemperleyLieb.ChannelRangeGrowthClass` at `Real.exp` and `Real.log`.
+
+Archimedean step: T2 tree_threshold_iff_real (`Real.exp`/`Real.log` instantiate the ordered-field threshold).
 -/
 
 namespace QOU.Transcendental.HeckeTemperleyLieb.ChannelRangeGrowthClassReal

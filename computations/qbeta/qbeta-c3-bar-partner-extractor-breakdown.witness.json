@@ -5,22 +5,22 @@
   "tier": "exact arithmetic on the committed extractor (no fit)",
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669",
-  "computedAt": "2026-08-15T10:37:31.895806+00:00",
-  "commitSha": "0d3adfaa5fa732c5e42ef6168e80bebbf6c063a9",
+  "computedAt": "2026-12-06T04:48:15.001940+00:00",
+  "commitSha": "40f0467827a2c7ce9242364d02a1a871829d7f3c",
   "engine": "mpmath",
-  "engineVersion": "1.3.0",
+  "engineVersion": "mpmath 1.3.0",
   "scriptFile": "qbeta_c3_bar_partner_extractor_breakdown.py",
-  "scriptHash": "dffe3de86dae",
+  "scriptHash": "67ba96bf10f1",
   "assertions": [
     {
       "name": "u_shift_is_tame_q_squared",
       "passed": true,
-      "detail": "u(1/q) = q^2 u(q) exactly; rel.err 1.263e-61"
+      "detail": "u(1/q) = q^2 u(q) exactly; rel.err 8.839e-61"
     },
     {
       "name": "extractor_at_bar_partner_blows_up",
       "passed": true,
-      "detail": "|c_3^extr(1/q0)| = 352599.717"
+      "detail": "|c_3^extr(1/q0)| = 352599.6191"
     },
     {
       "name": "extractor_at_anchor_is_O1",
@@ -29,7 +29,7 @@
     {
       "name": "H1_demand_at_bar_partner_is_O1",
       "passed": true,
-      "detail": "c_3(1/q0) required = -1.99042384852"
+      "detail": "c_3(1/q0) required = -2.29931156731"
     },
     {
       "name": "cal3_band_cannot_bridge_the_gap",
@@ -52,29 +52,29 @@
         "q": "1.109978582751380807592",
         "u": "0.008517234550156142",
         "inv_u_cubed": "1618468.22929",
-        "numerator_Qcod_over_QN2_minus_1": "-1.27858090734e-6",
-        "c3_extractor": "-2.069342577115168"
+        "numerator_Qcod_over_QN2_minus_1": "-1.08772901838e-6",
+        "c3_extractor": "-1.760454858332441"
       },
       "inv_q0": {
         "q": "0.9009182839557414921608",
         "u": "0.01049367973023383",
         "inv_u_cubed": "865399.388806",
-        "numerator_Qcod_over_QN2_minus_1": "-0.407441606166",
-        "c3_extractor": "-352599.7169500625"
+        "numerator_Qcod_over_QN2_minus_1": "-0.407441493075",
+        "c3_extractor": "-352599.6190811513"
       }
     },
     "u_ratio_measured": "1.232052454166764",
     "u_ratio_predicted_q0_squared": "1.232052454166764",
-    "numerator_blowup_factor": "318667.050185",
-    "extractor_bar_even": "-176300.8931463198",
-    "extractor_bar_odd": "176298.8238037427",
-    "extractor_bar_even_over_vol41": "86852.7273061",
-    "c3_at_inv_q0_required_by_H1": "-1.990423848523447",
-    "c3_at_inv_q0_from_extractor": "-352599.7169500625",
-    "discrepancy_factor": "177148.056788",
+    "numerator_blowup_factor": "374579.960808",
+    "extractor_bar_even": "-176300.6897680048",
+    "extractor_bar_odd": "176298.9293131465",
+    "extractor_bar_even_over_vol41": "86852.627114",
+    "c3_at_inv_q0_required_by_H1": "-2.299311567306173",
+    "c3_at_inv_q0_from_extractor": "-352599.6190811513",
+    "discrepancy_factor": "153350.082736",
     "c3_cal3_band_at_anchor": "1.262",
-    "implied_bar_odd_at_q0": "-0.03945936429586059",
-    "s_leak_at_q0": "-0.03945936429586059",
+    "implied_bar_odd_at_q0": "0.2694283544868661",
+    "s_leak_at_q0": "0.2694283544868661",
     "tautology_residual": "0.0"
   },
   "context": {
@@ -86,5 +86,7 @@
     ],
     "companion": "PR #5084 QOU.QBeta.HabiroEvaluationTrichotomy \u2014 a fibre carrier written as a q-series converges at 1/q0 < 1 and NOT at q0 > 1, so the bar-even combination cannot be formed from a single series. Domain obstruction, complementary to the numerical one here.",
     "scope": "Scope-(a) throughout. This does NOT refute (H1) \u2014 it shows the EXTRACTOR cannot test it at the bar-partner, and states what a fibre carrier must return there instead. No invariant is named forbidding a 4_1-volume ingredient in c_3's bar-even part."
-  }
+  },
+  "scriptCommitSha": "e62c172822c66c520e3cbb0f9cf4256175121346",
+  "durationMs": 0
 }

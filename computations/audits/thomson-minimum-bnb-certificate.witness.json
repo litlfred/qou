@@ -35,7 +35,7 @@
       "status": "proved global minimum",
       "bnb_nodes": 6087,
       "energy_tolerance_MeV": "1.1e-12",
-      "wall_s": 0.0
+      "wall_ms": 35
     },
     {
       "A_sites": 23,
@@ -59,7 +59,7 @@
       "status": "proved global minimum",
       "bnb_nodes": 5149,
       "energy_tolerance_MeV": "1.32e-12",
-      "wall_s": 0.0
+      "wall_ms": 31
     },
     {
       "A_sites": 23,
@@ -82,7 +82,7 @@
       "status": "proved global minimum",
       "bnb_nodes": 4901,
       "energy_tolerance_MeV": "1.1e-12",
-      "wall_s": 0.0
+      "wall_ms": 30
     },
     {
       "A_sites": 23,
@@ -106,7 +106,7 @@
       "status": "proved global minimum",
       "bnb_nodes": 4665,
       "energy_tolerance_MeV": "1.32e-12",
-      "wall_s": 0.0
+      "wall_ms": 28
     },
     {
       "A_sites": 27,
@@ -131,7 +131,7 @@
       "status": "proved global minimum",
       "bnb_nodes": 14907,
       "energy_tolerance_MeV": "1.56e-12",
-      "wall_s": 0.1
+      "wall_ms": 90
     },
     {
       "A_sites": 27,
@@ -157,7 +157,7 @@
       "status": "proved global minimum",
       "bnb_nodes": 18105,
       "energy_tolerance_MeV": "1.82e-12",
-      "wall_s": 0.1
+      "wall_ms": 109
     },
     {
       "A_sites": 27,
@@ -182,7 +182,7 @@
       "status": "proved global minimum",
       "bnb_nodes": 11527,
       "energy_tolerance_MeV": "1.56e-12",
-      "wall_s": 0.1
+      "wall_ms": 70
     },
     {
       "A_sites": 27,
@@ -208,7 +208,7 @@
       "status": "proved global minimum",
       "bnb_nodes": 15957,
       "energy_tolerance_MeV": "1.82e-12",
-      "wall_s": 0.1
+      "wall_ms": 98
     },
     {
       "A_sites": 39,
@@ -239,7 +239,7 @@
       "status": "proved global minimum",
       "bnb_nodes": 441863,
       "energy_tolerance_MeV": "3.42e-12",
-      "wall_s": 3.6
+      "wall_ms": 3838
     },
     {
       "A_sites": 39,
@@ -271,7 +271,7 @@
       "status": "proved global minimum",
       "bnb_nodes": 555953,
       "energy_tolerance_MeV": "3.8e-12",
-      "wall_s": 4.3
+      "wall_ms": 5650
     },
     {
       "A_sites": 39,
@@ -302,7 +302,7 @@
       "status": "proved global minimum",
       "bnb_nodes": 371153,
       "energy_tolerance_MeV": "3.42e-12",
-      "wall_s": 2.8
+      "wall_ms": 3505
     },
     {
       "A_sites": 39,
@@ -334,7 +334,7 @@
       "status": "proved global minimum",
       "bnb_nodes": 469463,
       "energy_tolerance_MeV": "3.8e-12",
-      "wall_s": 4.4
+      "wall_ms": 4449
     },
     {
       "A_sites": 40,
@@ -366,7 +366,7 @@
       "status": "proved global minimum",
       "bnb_nodes": 772691,
       "energy_tolerance_MeV": "3.8e-12",
-      "wall_s": 6.5
+      "wall_ms": 7512
     },
     {
       "A_sites": 40,
@@ -398,7 +398,7 @@
       "status": "proved global minimum",
       "bnb_nodes": 669271,
       "energy_tolerance_MeV": "3.8e-12",
-      "wall_s": 5.5
+      "wall_ms": 7001
     },
     {
       "A_sites": 40,
@@ -430,7 +430,7 @@
       "status": "proved global minimum",
       "bnb_nodes": 279889,
       "energy_tolerance_MeV": "3.8e-12",
-      "wall_s": 2.5
+      "wall_ms": 2764
     },
     {
       "A_sites": 40,
@@ -462,7 +462,7 @@
       "status": "proved global minimum",
       "bnb_nodes": 300189,
       "energy_tolerance_MeV": "3.8e-12",
-      "wall_s": 2.4
+      "wall_ms": 3734
     },
     {
       "A_sites": 208,
@@ -829,5 +829,5 @@
       "status": "not attempted (search space too large for this bound)"
     }
   ],
-  "wall_s_total": 32.6
+  "wall_ms_total": 39037
 }

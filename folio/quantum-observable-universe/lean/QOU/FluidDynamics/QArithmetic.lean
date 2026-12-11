@@ -48,19 +48,19 @@ noncomputable abbrev qInteger {R : Type*} [Field R] (q : R) (k : ℕ) : R :=
 
 /-- [0]_q = 0 for all q. -/
 theorem qInteger_zero {R : Type*} [Field R] (q : R) : qInteger q 0 = 0 := by
-  simp only [qInteger, QOU.Mass.QHookDimensionBalanced.qIntBal]; simp
+  simp only [qInteger, QOU.Mass.QHookDimensionBalanced.qIntBal_eq_div]; simp
 
 /-- [1]_q = 1 for q ≠ q⁻¹. -/
 theorem qInteger_one {R : Type*} [Field R] (q : R) (hq : q - q⁻¹ ≠ 0) :
     qInteger q 1 = 1 := by
-  simp only [qInteger, QOU.Mass.QHookDimensionBalanced.qIntBal]; simp [pow_one]; exact div_self hq
+  simp only [qInteger, QOU.Mass.QHookDimensionBalanced.qIntBal_eq_div]; simp [pow_one]; exact div_self hq
 
 /-- `[2]_q = q + q⁻¹` for `q ≠ q⁻¹` — closed form of the second
     q-integer.  Used by the Markov-parameter substitution
     `z = 1/[2]_{q^{1/2}}`. -/
 theorem qInteger_two {R : Type*} [Field R] (q : R) (hq : q - q⁻¹ ≠ 0) :
     qInteger q 2 = q + q⁻¹ := by
-  simp only [qInteger, QOU.Mass.QHookDimensionBalanced.qIntBal]
+  simp only [qInteger, QOU.Mass.QHookDimensionBalanced.qIntBal_eq_div]
   rw [pow_two, pow_two, div_eq_iff hq]
   ring
 
@@ -71,7 +71,7 @@ theorem qInteger_three {R : Type*} [Field R] (q : R) (hq : q - q⁻¹ ≠ 0) :
     qInteger q 3 = q ^ 2 + 1 + (q⁻¹) ^ 2 := by
   have hq0 : q ≠ 0 := by rintro rfl; simp at hq
   have hqq : q * q⁻¹ = 1 := mul_inv_cancel₀ hq0
-  simp only [qInteger, QOU.Mass.QHookDimensionBalanced.qIntBal]
+  simp only [qInteger, QOU.Mass.QHookDimensionBalanced.qIntBal_eq_div]
   rw [div_eq_iff hq]
   linear_combination (q - q⁻¹) * hqq
 
@@ -85,7 +85,7 @@ theorem qInteger_three {R : Type*} [Field R] (q : R) (hq : q - q⁻¹ ≠ 0) :
     which yields the recursion after dividing by `q − q⁻¹`. -/
 theorem qInteger_succ {R : Type*} [Field R] (q : R) (n : ℕ) (hq : q - q⁻¹ ≠ 0) (_hq0 : q ≠ 0) :
     qInteger q (n + 1) = q * qInteger q n + q⁻¹ ^ n := by
-  simp only [qInteger, QOU.Mass.QHookDimensionBalanced.qIntBal]
+  simp only [qInteger, QOU.Mass.QHookDimensionBalanced.qIntBal_eq_div]
   rw [div_eq_iff hq, add_mul, mul_assoc, div_mul_cancel₀ _ hq]
   ring
 

@@ -1,7 +1,7 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "prop:mass-energy",
+  interprets: "cor:braid-rest-energy",
   label: "rem:mass-energy-pair-creation",
   title: "Pair-creation threshold in terms of energy",
   tags: [
@@ -12,7 +12,7 @@ export default remark({
     "information-theory",
   ],
   uses: [
-    "prop:mass-energy",
+    "cor:braid-rest-energy",
     "rem:pair-creation-energy",
   ],
 });

@@ -1,0 +1,19 @@
+{
+  "K1_adjoint_weights": {
+    "F(x)1": "q**(-2)",
+    "1(x)F*": "q**(-2)",
+    "F(x)F*": "q**(-4)",
+    "1(x)1": "1",
+    "E(x)1": "q**2",
+    "F(x)Fdagger=E on dual leg": "1"
+  },
+  "K2": {
+    "one_leg_cell_over_share": "(q**2 + 1)**6/(24*q**8)",
+    "equals_q^-2*[2]^6/24": true,
+    "dual_transpose_both_legs_weight": "q**(-4)",
+    "hermitian_both_legs_weight": "1"
+  },
+  "K3": {
+    "betaplus_is_bar_image": true
+  }
+}

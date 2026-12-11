@@ -298,7 +298,7 @@ section WorldlineLegendreMassEnergy
 def diracSpaceWeight {K : Type*} [Field K] (q : K) : K := q⁻¹
 
 /-- Temporal (Reeb) weight `α_time(q) = 1 - q⁻¹ = ħ_q` in `𝒟_∇ = q⁻¹ ∇ + (1 - q⁻¹) ι_ξ∇`. -/
-def diracTimeWeight {K : Type*} [Field K] (q : K) : K := QOU.Core.QStep.stepBwd q⁻¹
+def diracTimeWeight {K : Type*} [Field K] (q : K) : K := QStep.stepBwd q⁻¹
 
 /-- Causal-cone / Lieb–Robinson lightcone speed `c_q = 1 / (q - 1)`. -/
 def lightconeSpeed {K : Type*} [Field K] (q : K) : K := 1 / (q - 1)
@@ -453,7 +453,7 @@ theorem kantorovich_lp_attained_on_min_sector {K : Type*} [Field K] {ι : Type*}
 def planckTickChart {K : Type*} [Field K] (q : K) : K := q / (q - 1)
 
 /-- Per-step Reeb share / quantum Planck constant `ħ_q = 1 - q⁻¹`. -/
-def hbarQ {K : Type*} [Field K] (q : K) : K := QOU.Core.QStep.stepBwd q⁻¹
+def hbarQ {K : Type*} [Field K] (q : K) : K := QStep.stepBwd q⁻¹
 /-- Electronic / hadronic per-tick energy scale `E₀(q) = m_e / (q * (q - 1))`. -/
 def hadronicScaleChart {K : Type*} [Field K] (m_e q : K) : K := m_e / (q * (q - 1))
 

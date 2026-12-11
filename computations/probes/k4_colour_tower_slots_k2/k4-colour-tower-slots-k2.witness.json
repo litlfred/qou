@@ -1,8 +1,8 @@
 {
   "engine": "mpmath (85-dps boundary-factored q-6j recoupling + 105-digit exact fixed-point core)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-03T13:51:28.022836+00:00",
-  "commitSha": "b33e9a3f5916583ff849ae371561c2f4da683d36",
+  "computedAt": "2026-12-04T19:13:31.586867+00:00",
+  "commitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
   "assertions": [
     {
       "name": "fusion_matches_f6b_k_1_to_3",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 2228324,
+  "durationMs": 1638490,
   "computation": "k4-colour-tower-slots-k2",
   "scriptFile": "k4_colour_tower_slots_k2_probe.py",
   "scriptHash": "b72dc3cf322c",
-  "scriptCommitSha": "b33e9a3f5916583ff849ae371561c2f4da683d36",
+  "scriptCommitSha": "7c4d12169a2858dc90d6d673cd5ff85f914566b7",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -59,8 +59,8 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "clarabel": "0.11.1",

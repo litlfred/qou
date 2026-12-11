@@ -23,7 +23,8 @@ at most (A-1) f(1) T(K).
 Coloured traces: computations/mtower_fusion_engine.py (fusion-basis q-6j engine, arb balls), cross-checked here
 against the F6b engine at k = 1, 2, 3 on every piece.
 
-MeV multiplier: Q_beta(n) = m_n - m_p - m_e (codata_2022_source), the same unit F10h/F11b used. The ruled trace-pipeline
+MeV multiplier (owner card 2026-12-04): the ruled energy unit U-1 = m_e/f, f = q^2 (q^2 - 1)/(q^4 + 1). Q_beta(n) =
+m_n - m_p - m_e (codata_2022_source), the unit F10h/F11b used, is kept as an unscored comparison. The ruled trace-pipeline
 row of ACCURACY.md Table 3.2a uses the tower-summed E_0 (qbeta_e0.tower_summed) instead; the witness carries both,
 and the chart-free ratios B_3/B_2, B_4/B_2 do not depend on the choice. Neither unit is derived (lead, F12 O7).
 
@@ -70,7 +71,22 @@ from witness_base import WitnessBuilder  # noqa: E402
 
 X = F2C.X
 K_DEFAULT = 20
-MEV_UNIT = "Q_beta(n)"          # the one place the scorecard's MeV unit is chosen (owner call, F12 O7)
+# Chart (owner 2026-12-04 ~18:08Z, msg cmsg_01CLiYvjTLE97k3bqmy2GDQMPBNzsyU2Q5qwcjxycrJeoC, "update this way,
+# especially if fixes compute"): the observable is the conjugation average of the word, E_Z(W) = (+)_J (t_J/d_J) 1,
+# the trace-preserving conditional expectation onto the centre (Lean QOU/MassTheory/CentreAveraging.lean), so
+# R^_k = [k+1]^n Sum_J [J+1] t_J^2/d_J / J_k(W)^2 is a braid-class invariant (closes N23) and needs only the channel
+# traces of W, not the doubled word W^+ W. The former chart (herm, fixed presentations) is the backup:
+# QOU_MTOWER_CHART=herm.
+CHART = os.environ.get("QOU_MTOWER_CHART", "centre")
+# Bond reference (owner 2026-12-04 23:26Z, card cmsg_01CLiYvjTLE97k3bqmy2GDQM5b14PGe7UurfMxYtS4ShsZ, "Yes, common strand
+# space (b = L)"): each bond term compares the bond word with the nucleon read on the SAME strand space,
+# b(Y) = M_{n+1}(1 (x) Y) - M_{n+1}(bond.Y). The Markov trace ignores idle strands, so in the herm chart this equals the
+# former M_n(Y) - M_{n+1}(bond.Y); the centre chart does not (1/x^Z = 1 + chi^2 from Plancherel, and an idle strand
+# lowers chi^2 by data processing: Lean QOU/MassTheory/CentreFusionDataProcessing.lean), so the former per-piece
+# reading carried a strand-count dilution D >= 0 (audit docs/audits/2026-12-04-m1-centre-chart-fusion-loss.md).
+# Backup: QOU_MTOWER_BOND_REF=per_piece reproduces the former reading.
+BOND_REF = os.environ.get("QOU_MTOWER_BOND_REF", "common_strands")
+MEV_UNIT = "U1_me_over_f"       # the one place the scorecard's MeV unit is chosen (owner card 2026-12-04: N21 -> U-1)
 NUCLEI = (("2H", 1, 1), ("3H", 1, 2), ("3He", 2, 1), ("4He", 2, 2), ("12C", 6, 6))
 AME_PATH = REPO / "computations" / "data" / "ame2020.json"
 
@@ -102,7 +118,10 @@ def _j_task(task):
     """Worker: one coloured trace J_k of one word; returns (cache key, mid, relative radius)."""
     key, k = task
     cw, n = _WORKER_WORDS[key]
-    a = E.J_hecke(cw, k, n, _WORKER_WORDS["__H__"])
+    if key.endswith(":Z"):   # centre chart: J_k(E_Z W^+ E_Z W) from the channel traces of W alone
+        _, a = E.centre_fidelity(cw, k, n, _WORKER_WORDS["__H__"])
+    else:
+        a = E.J_hecke(cw, k, n, _WORKER_WORDS["__H__"])
     return f"{key}|{k}", to_mp(a), rel_rad(a)
 
 
@@ -123,7 +142,7 @@ def main() -> int:
 
     def f(x):
         # Lean-backed Fock-Goncharov `[CommRing R]` slot evaluator (`ColourFidelity.formalSlotFSeries`):
-        # uses cached `[n]_q` ladder for |x| < 1/q (zero log1p calls) and slot product for |x| >= 1/q.
+        # f = h ln E(x), E the Euler divided-power series (one series for all x, one log1p; owner 2026-12-04).
         return slot_f_commring_mpf(x, q, q_inv, eps=mp.mpf(10) ** -(WORK_DPS + 5))
 
     f_li2 = F2C.M.tower_term_li2q  # -Li_2^q(-x), production definition, for the identity check
@@ -140,6 +159,14 @@ def main() -> int:
               "bond.p": F2C.bond(0) + F2C.shifted(F2C.WP, 1),
               "bond.n": F2C.bond(0) + F2C.shifted(F2C.WN, 1),
               "bond.G": F2C.bond(0) + F2C.shifted(F2C.WG, 1)}
+    # The nucleon with one idle strand (strand 0), on the bond's strand space. Only needed in the centre chart:
+    # in herm it equals the bare nucleon exactly (Markov property; checked to 1e-60 in
+    # probes/mtower/m1_centre_chart_fusion_loss_probe.py).
+    spect = {}
+    if BOND_REF == "common_strands" and CHART != "herm":
+        for Y in ("p", "n", "G"):
+            sw = F2C.shifted(X.shift(pieces[Y])[0], 1)
+            spect["spect." + Y] = ([(1, arb(mp.nstr(d, WORK_DPS)), g) for c, d, g in sw], X.strands(sw))
 
     # cross-check the fusion engine against F6b (k = 1..3; W^dag W at n = 4 only to k = 2, F6b is slow there)
     xmax = mp.mpf(0)
@@ -165,7 +192,13 @@ def main() -> int:
     for nm, w in pieces.items():
         n = X.strands(X.shift(w)[0])
         words[nm + ":W"] = (conv(w), n)
-        words[nm + ":WdW"] = (conv(X.dag(w) + w), n)
+        if CHART == "herm":
+            words[nm + ":WdW"] = (conv(X.dag(w) + w), n)
+        else:
+            words[nm + ":Z"] = (conv(w), n)
+    for nm, (cw, n) in spect.items():
+        words[nm + ":W"] = (cw, n)
+        words[nm + ":Z"] = (cw, n)
     todo = [(key, k) for key in words for k in range(1, K + 1) if f"{key}|{k}" not in cache]
     todo.sort(key=lambda t: (-t[1], -words[t[0]][1], -len(words[t[0]][0])))   # largest first
     _WORKER_WORDS.clear()
@@ -197,13 +230,14 @@ def main() -> int:
         v = cache[ck]
         return mp.mpf(v["mid"]), mp.mpf(v["relrad"])
     R, M, radmax = {}, {}, mp.mpf(0)
-    for nm, w in pieces.items():
-        n = X.strands(X.shift(w)[0])
-        cw, cdw = words[nm + ":W"][0], words[nm + ":WdW"][0]
+    for nm, w in list(pieces.items()) + [(s_, None) for s_ in spect]:
+        n = X.strands(X.shift(w)[0]) if w is not None else spect[nm][1]
+        nk = ":WdW" if CHART == "herm" else ":Z"
+        cw, cdw = words[nm + ":W"][0], words[nm + nk][0]
         rs, mk, tot = [], [], mp.mpf(0)
         for k in range(1, K + 1):
             a, ra = J_cached(nm + ":W", cw, k, n)
-            b, rb = J_cached(nm + ":WdW", cdw, k, n)
+            b, rb = J_cached(nm + nk, cdw, k, n)
             radmax = max(radmax, ra, rb)
             r = br(k + 1) ** n * b / a ** 2
             rs.append(r)
@@ -218,11 +252,15 @@ def main() -> int:
     # Exact closed-form tail (`MassStatesDownstreamReal.colour_weight_tail_hasSum`), replacing mp.nsum:
     T_exact = colour_weight_tail_closed_mpf(q, K)
     qbeta = mp.mpf(str(CODATA.Q_BETA_MEV_DERIVED_FROM_AME))
-    e0 = qbeta_e0.tower_summed(q=q)
+    e0 = qbeta_e0.canonical(q=q)  # U-1 class unit, tower-summed (owner ruling 2026-12-04)
     m_e = mp.mpf(str(CODATA.M_E_MEV))
     # Owner 2026-11-30: Q_beta(n) is the scored unit (a calibration choice); E0_tower (posited, the ruled
     # row's unit) and m_e are shown as labelled, unscored alternatives. The scored unit is MEV_UNIT above.
-    units = {"Q_beta(n)": qbeta, "E0_tower": e0, "m_e": m_e}
+    # Owner card 2026-12-04 ("Apply all three", PR #11328): the binding unit is the ruled energy unit
+    # U-1 = m_e/f, f = q^2 (q^2 - 1)/(q^4 + 1), tower-summed; Q_beta(n) (a measured value) is kept as a comparison only.
+    # Same tower factor 1/(1 - hbar_q^2), hbar_q = 1 - 1/q, as qbeta_e0.canonical (PR #11327).
+    u1 = m_e * (q ** 4 + 1) / (q ** 2 * (q ** 2 - 1)) / (1 - (1 - 1 / q) ** 2)
+    units = {"U1_me_over_f": u1, "Q_beta(n)": qbeta, "E0_tower": e0, "m_e": m_e}
 
     cs = ("P", "G")
     rows, Bdim = [], {}
@@ -233,7 +271,8 @@ def main() -> int:
             b = mp.mpf(0)
             for Y in order[1:]:
                 YY = "G" if cell == "G" else Y
-                b += M[YY][-1] - M["bond." + YY][-1]
+                ref = M.get("spect." + YY, M[YY])   # common strand space (owner 2026-12-04); = M[YY] in herm
+                b += ref[-1] - M["bond." + YY][-1]
             Bdim[(nm, cell)] = b
             err = (A - 1) * f1 * T_lean
             ame = ame_binding_mev(Z, A)
@@ -266,21 +305,22 @@ def main() -> int:
                   "B4_over_B2": fmt(ame_binding_mev(2, 4) / ame_binding_mev(1, 2), 12)}
 
     for r in rows:
-        print(f"  {r['nucleus']:>4} {r['cell']}: B = {mp.nstr(mp.mpf(r['B_MeV_Q_beta(n)']), 10)} MeV (Q_beta)"
-              f" +/- {mp.nstr(mp.mpf(r['err_MeV_Q_beta(n)']), 3)}   AME {r['AME_B_MeV']}")
+        print(f"  {r['nucleus']:>4} {r['cell']}: B = {mp.nstr(mp.mpf(r['B_MeV_' + MEV_UNIT]), 10)} MeV ({MEV_UNIT})"
+              f" +/- {mp.nstr(mp.mpf(r['err_MeV_' + MEV_UNIT]), 3)}   AME {r['AME_B_MeV']}")
     print("  ratios:", json.dumps(ratios), " AME:", json.dumps(ame_ratios))
 
     wb = (WitnessBuilder("mtower-colour-fidelity", engine="mpmath+python-flint-arb")
           .set_audit_only("docs/audits/2026-11-30-mtower-colour-fidelity-production.md")
           .set_description(
               "PROVISIONAL derived colour-fidelity mass tower (owner 2026-11-30): M_S(W) = Sum_k tau(P_k) (f(1/R^_k) - "
-              "f(1)), R^_k = [k+1]^n J_k(W^dag W)/J_k(W)^2, f = -Li_2^q(-.), vacuum form S (owner 2026-12-01); B = M(free) - M(bound) over the "
+              "f(1)), R^_k = [k+1]^n J_k(E_Z(W)^dag E_Z(W))/J_k(W)^2 with E_Z the conjugation average onto the centre (owner 2026-12-04; CHART=" + CHART + "), f = -Li_2^q(-.), vacuum form S (owner 2026-12-01); B = M(free) - M(bound) over the "
               "gamma-gamma V^3 bond pieces, cells P and G; truncated at K with the Lean tail bound f(1) T(K) (F8). "
               "No fitting.")
           .add_parameter("K", K)
           .add_parameter("work_dps", WORK_DPS)
           .add_parameter("arb_prec_bits", 360)
           .add_parameter("scorecard_mev_unit", MEV_UNIT)
+          .add_parameter("bond_reference", BOND_REF)
           .add_parameter("q0", fmt(q, 50))
           .add_data("units_MeV", {u: fmt(v, 30) for u, v in units.items()})
           .add_data("truncation", {
@@ -299,19 +339,25 @@ def main() -> int:
                                     "backup_M_D_K": fmt(-M[nm][-1]),
                                     "M_by_K": [fmt(v, 20) for v in M[nm]],
                                     "R_hat_by_k": [fmt(v, 20) for v in R[nm]]} for nm, w in pieces.items()})
+          .add_data("pieces_common_strand_reference", {
+              nm: {"n": spect[nm][1], "M_K": fmt(M[nm][-1]), "M_by_K": [fmt(v, 20) for v in M[nm]],
+                   "R_hat_by_k": [fmt(v, 20) for v in R[nm]],
+                   "dilution_D_K": fmt(M[nm][-1] - M[nm.split(".", 1)[1]][-1])} for nm in spect})
           .add_data("rows", rows)
           .add_data("chart_free_ratios", ratios)
           .add_data("piece_locality", {
-              "statement": "B is piece-local: B = Sum_{i>=2} [M(Y_i) - M(bond.Y_i)]. In cell G every bond is the same "
+              "statement": "B is piece-local: B = Sum_{i>=2} [M(1 (x) Y_i) - M(bond.Y_i)] (common strand space, owner 2026-12-04). In cell G every bond is the same "
                            "piece, so B = (A-1) b(G) and B_3/B_2 = 2, B_4/B_2 = 3 by construction, at every K. The "
                            "chart-free test fails by construction, not by truncation: a sum of pairwise bond terms "
                            "cannot reproduce light-nuclear binding (Lean QOU.MassTheory.AmeBindingNotPairwise).",
               "lean": "QOU.MassTheory.AmeBindingNotPairwise (ame_b3_ne_zero, ame_not_isPairwise)"})
           .add_data("rulings_2026_11_30", {
-              "presentation_dependence": "The fidelity chart R^_k is presentation-dependent, not a braid-class "
-                                         "invariant: it is not conjugation-invariant at real q (F10l, PR #10551). "
-                                         "Every number here is for the fixed presentations listed in "
-                                         "fixed_presentations.",
+              "presentation_dependence": ("Centre chart (owner 2026-12-04, N23 retired as derived): E_Z(W) = (+)_J (t_J/d_J) 1_{M_J} "
+                                          "is the trace-preserving conditional expectation onto the centre, so R^_k is a "
+                                          "braid-class invariant (Lean QOU/MassTheory/CentreAveraging.lean, avg_conj)."
+                                          if CHART == "centre" else
+                                          "Backup herm chart: presentation-dependent, not conjugation-invariant at real q "
+                                          "(F10l, PR #10551); numbers are for the fixed presentations listed."),
               "stabilisation": "No Markov stabilisation (w sigma_n^(+-1)) occurs in the production pieces; the bond "
                                "pieces add one strand through the V(0)^3 word, which is not a stabilisation move, so "
                                "the universal stabilisation factor c(+-) of F10l does not apply.",
@@ -329,7 +375,8 @@ def main() -> int:
                    "letters": [[mp.nstr(c, 30), mp.nstr(d, 30), g] for c, d, g in X.shift(w)[0]],
                    "letter_meaning": "(c, d, g) = c s_g + d in H_n(q); s_g - h = sigma_g^-1"}
               for nm, w in pieces.items()})
-          .add_data("unit_roles", {"Q_beta(n)": "scored (calibration choice, owner 2026-11-30)",
+          .add_data("unit_roles", {"U1_me_over_f": "scored (ruled energy unit U-1 = m_e/f, owner card 2026-12-04)",
+                                   "Q_beta(n)": "unscored comparison (measured value; was the scored unit 2026-11-30 to 2026-12-04)",
                                    "E0_tower": "unscored alternative (posited; the ruled trace row's unit)",
                                    "m_e": "unscored alternative (calibration input m_e)"})
           .add_data("ame_ratios", ame_ratios)

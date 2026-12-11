@@ -1,0 +1,36 @@
+Kapitel I.
+
+Ueber die historische Entwickelung der Lehre von den Gleichungen
+fünften Grades.
+
+$ 1. Umgrenzung unserer nächsten Aufgabe.
+
+Die Betrachtungen des vorigen Abschnitts haben uns betreffs der
+Auflösung der Gleichungen fünften Grades ein bestimmtes Problem
+ergeben: wir wollten versuchen, diese Auflösung mit Hülfe des Iko-
+saeders zu bewerkstelligen. Nun würde es nicht schwierig sein, die
+Resultate, welche ich in dieser Hinsicht zu entwickeln habe, als solche
+an die Spitze zu stellen und in deductiver Form abzuleiten. Inzwi-
+schen ziehe ich vor, mich auch hier der induetiven Methode zu be-
+dienen und zwar in der Weise, dass ich einerseits auf die historisch
+gegebene Entwickelung der Lehre von den Gleichungen fünften Grades
+Bezug nehme, andererseits in ausgiebiger Weise von geometrischen
+Constructionen Gebrauch mache. Ich. hoffe auf solche Weise dem
+Leser nicht nur die Richtigkeit bestimmter Resultate, sondern auch
+den inneren Gedankengang darzulegen, der zu ihnen geführt hat.
+
+Dem Gesagten zufolge muss unsere nächste Aufgabe jedenfalls
+die sein, uns über die bisherigen Arbeiten, welche die Auflösung der
+Gleichungen fünften Grades betreffen, soweit diese Arbeiten im Fol-
+genden benutzt werden, Kenntniss und Uebersicht zu verschaffen. Ich
+werde dabei alle solchen Entwickelungen, auf die wir nicht unmittel-
+bar Bezug nehmen werden, der Kürze halber bei Seite lassen, mögen
+dieselben unter allgemeineren Gesichtspunkten noch so wichtig und
+wesentlich erscheinen. Es gehören dahin vor Allem die Beweise von
+Ruffini und Abel, vermöge deren dargethan wird, dass eine Lösung
+der allgemeinen Gleichungen fünften Grades durch eine endliche Zahl
+von Wurzelzeichen unmöglich ist, und die parallellaufenden, ebenfalls
+von Abel initiirten Arbeiten, in denen alle speciellen Gleichungen
+fünften Grades bestimmt werden, die in dieser Hinsicht von den all-
+gemeinen Gleichungen abweichen. Es gehören ferner dahin Hermite's
+und Brioschi’s Bemühungen, die Invariantentheorie der binären Formen

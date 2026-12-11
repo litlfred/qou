@@ -12,7 +12,7 @@ were on `main` and had not been joined:
   continuous coefficient `X` on `[0,1]` in a complete normed algebra, the `N`-step time-ordered
   product `∏_{k=1}^{N} (1 + ∫_{(k-1)/N}^{k/N} X)` converges to the fundamental solution `U(1)` of
   `U' = X U`, `U(0) = 1` (Grönwall bound `O(1/N)`).
-* `QOU.Mass.KZHolonomy.kzBraidRep`: the KZ holonomy representation, whose generator `σ_j` is
+* `KZHolonomy.kzBraidRep`: the KZ holonomy representation, whose generator `σ_j` is
   `ρ(s_j) · T_j` with `T_j` the fundamental solution of the KZ transport equation along the
   half-turn `γ_j`; and `QOU.Mass.KohnoWeighted.siteWeight_trace_kz_eq_jimbo`, the site-weighted
   trace of the Hecke-factored KZ holonomy equals that of Jimbo's R-matrix action
@@ -67,7 +67,7 @@ noncomputable section
 namespace QOU.Mass.BridgeAMultiplicativeIntegral
 
 open Filter Topology Set
-open QOU.Mass.KZHolonomy QOU.MathlibExt.Braid
+open _root_.KZHolonomy QOU.MathlibExt.Braid
 open QOU.Torsion.ChenMultiplicativeIntegralBridge
 open QOU.Transcendental.LiftingDescent.AnalyticChenKZODE
 

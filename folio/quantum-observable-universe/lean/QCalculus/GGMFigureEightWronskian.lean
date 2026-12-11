@@ -69,7 +69,7 @@ theorem coeff_mul_X_pow_eq (g : PowerSeries R) (m k : ℕ) :
     rw [if_neg (by omega : b ≠ m)]
 
 /-- Explicit geometric inverse `(1 - q^{j+1})⁻¹ ∈ R⟦q⟧` without `Ring.inverse`. -/
-noncomputable def invOneSubPow (R : Type*) [CommRing R] (j : ℕ) : PowerSeries R :=
+def invOneSubPow (R : Type*) [CommRing R] (j : ℕ) : PowerSeries R :=
   PowerSeries.mk fun k => if (j + 1) ∣ k then 1 else 0
 
 theorem invOneSubPow_mul (j : ℕ) :
@@ -429,7 +429,7 @@ noncomputable def T (m : ℕ) : Matrix (Fin 2) (Fin 2) (Polynomial ℤ) :=
   !![0, 1; -1, 2 - Polynomial.X ^ (m + 1)]
 
 /-- The coercion `ℤ[q] → ℤ⟦q⟧`. -/
-noncomputable abbrev φ : Polynomial ℤ →+* S := Polynomial.coeToPowerSeries.ringHom
+abbrev φ : Polynomial ℤ →+* S := Polynomial.coeToPowerSeries.ringHom
 
 theorem det_T (m : ℕ) : (T m).det = 1 := by
   rw [T, Matrix.det_fin_two_of]; ring

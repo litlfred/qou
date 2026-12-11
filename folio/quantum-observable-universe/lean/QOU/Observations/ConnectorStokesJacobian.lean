@@ -19,9 +19,13 @@ Pure `[Field K]` / `[Field K] [LinearOrder K] [IsStrictOrderedRing K]` algebra (
    whose degree-4 Taylor remainder `t = E − 1 − taylor4 x` satisfies `0 ≤ t`,
    `1 / 12 ≤ E / x² − 1 / (1 − E⁻¹)²`, and if `x ≤ 1 / 2` and `t ≤ x⁵ / 100`, also
    `≤ 1 / 12 + x / 4`.
-4. `mass_ratio_eq_volume_ratio`: common-prefactor cancellation over `[Field K]`.
+4. `mass_ratio_eq_volume_ratio`: common-prefactor cancellation over a commutative ring.
 5. `inv_one_sub_sq_eq_ahat_sq_alg`: algebraic `Â²` identity
-   `1 / (1 − (u⁻¹)²)² = (u² / t²) · ((t / 2) / ((u − u⁻¹) / 2))²` over `[Field K]`.
+   `1 / (1 − (u⁻¹)²)² = (u² / t²) · ((t / 2) / ((u − u⁻¹) / 2))²` over a commutative ring,
+   with `Ring.inverse` and unit hypotheses. `hbarQAlg` is also over a commutative ring.
+
+Items 1–3 stay over an ordered field: the squeeze is rational analysis with numerals
+such as `1/12` and `1/1152`, and it is instantiated only at `ℝ`.
 
 The analytic `Real.exp` / `Real.log` / `HasDerivAt` / `Tendsto` / `HasSum` instantiation lives in
 `QOU.Transcendental.Observations.ConnectorStokesJacobianReal`.
@@ -29,8 +33,17 @@ The analytic `Real.exp` / `Real.log` / `HasDerivAt` / `Tendsto` / `HasSum` insta
 
 namespace QOU.Observations.ConnectorStokesJacobian
 
-/-- Algebraic backward `q`-step `ℏ_q = 1 − 1/q` over `[Field K]`. -/
-def hbarQAlg {K : Type*} [Field K] (q : K) : K := QOU.Core.QStep.stepBwd (1 / q)
+/-- Algebraic backward `q`-step `ℏ_q = 1 − q⁻¹` over a commutative ring (`q⁻¹ = Ring.inverse q`). -/
+noncomputable def hbarQAlg {K : Type*} [CommRing K] (q : K) : K :=
+  QStep.stepBwd (Ring.inverse q)
+
+/-- Over a field, `ℏ_q = 1 − 1/q`. -/
+theorem hbarQAlg_eq_one_sub_div {K : Type*} [Field K] (q : K) : hbarQAlg q = 1 - 1 / q := by
+  simp [hbarQAlg, QStep.stepBwd, Ring.inverse_eq_inv']
+
+/-- `Ring.inverse a = b` once `a * b = 1`. -/
+private lemma inv_eq {R : Type*} [CommRing R] {a b : R} (h : a * b = 1) : Ring.inverse a = b :=
+  Ring.inverse_unit (⟨a, b, h, by rw [mul_comm]; exact h⟩ : Rˣ)
 
 /-- Degree-4 Taylor polynomial of `eˣ − 1` over `[Field K]`. -/
 def taylor4 {K : Type*} [Field K] (x : K) : K :=
@@ -196,38 +209,40 @@ theorem stokesJacobian_sub_hbar_bounds_alg {K : Type*} [Field K] [LinearOrder K]
     rw [← sub_le_iff_le_add', hkey]
     exact hq
 
-/-- **Cancellation.** If `m K = S K · F` for every hyperbolic `K`, with a common `F ≠ 0`,
+/-- **Cancellation.** If `m K = S K · F` for every hyperbolic `K`, with a common unit `F`,
 then for hyperbolic `a, b` the mass ratio is the `S`-ratio; `F` drops out. -/
-theorem mass_ratio_eq_volume_ratio {K ι : Type*} [Field K]
-    (hyperbolic : ι → Prop) (m S : ι → K) (F : K) (hF : F ≠ 0)
+theorem mass_ratio_eq_volume_ratio {K ι : Type*} [CommRing K]
+    (hyperbolic : ι → Prop) (m S : ι → K) (F : K) (hF : IsUnit F)
     (hm : ∀ k, hyperbolic k → m k = S k * F) {a b : ι}
     (ha : hyperbolic a) (hb : hyperbolic b) :
-    m a / m b = S a / S b := by
-  rw [hm a ha, hm b hb, mul_div_mul_right _ _ hF]
+    m a * Ring.inverse (m b) = S a * Ring.inverse (S b) := by
+  rw [hm a ha, hm b hb, Ring.mul_inverse_rev]
+  linear_combination S a * Ring.inverse (S b) * Ring.mul_inverse_cancel F hF
 
-/-- **Algebraic `Â²` identity (`4 sinh²(t/2) = eᵗ (1 − e⁻ᵗ)²` over `[Field K] [CharZero K]`):**
-with `u` standing for `e^{t/2}`, `1 / (1 − (u⁻¹)²)² = (u² / t²) · ((t / 2) / ((u − u⁻¹) / 2))²`. -/
-theorem inv_one_sub_sq_eq_ahat_sq_alg {K : Type*} [Field K] [CharZero K] {u t : K}
-    (hu : u ≠ 0) (ht : t ≠ 0) (hdiff : u - u⁻¹ ≠ 0) (_h1 : 1 - (u⁻¹) ^ 2 ≠ 0) :
-    1 / (1 - (u⁻¹) ^ 2) ^ 2 = (u ^ 2 / t ^ 2) * ((t / 2) / ((u - u⁻¹) / 2)) ^ 2 := by
-  have h2 : (2 : K) ≠ 0 := by exact_mod_cast (by decide : (2 : ℕ) ≠ 0)
-  have hcancel2 : (t / 2) / ((u - u⁻¹) / 2) = t / (u - u⁻¹) := by
-    calc (t / 2) / ((u - u⁻¹) / 2)
-        = (t / 2 * 2) / ((u - u⁻¹) / 2 * 2) := (mul_div_mul_right _ _ h2).symm
-      _ = t / (u - u⁻¹) := by rw [div_mul_cancel₀ _ h2, div_mul_cancel₀ _ h2]
-  have hu_mul : u * (1 - (u⁻¹) ^ 2) = u - u⁻¹ := by
-    calc u * (1 - (u⁻¹) ^ 2) = u - (u * u⁻¹) * u⁻¹ := by ring
-      _ = u - 1 * u⁻¹ := by rw [mul_inv_cancel₀ hu]
-      _ = u - u⁻¹ := by ring
-  have _ := hdiff
-  calc 1 / (1 - (u⁻¹) ^ 2) ^ 2
-      = (u ^ 2 * 1) / (u ^ 2 * (1 - (u⁻¹) ^ 2) ^ 2) :=
-        (mul_div_mul_left 1 _ (pow_ne_zero 2 hu)).symm
-    _ = u ^ 2 / (u - u⁻¹) ^ 2 := by rw [mul_one, ← mul_pow, hu_mul]
-    _ = (u ^ 2 * t ^ 2) / ((u - u⁻¹) ^ 2 * t ^ 2) :=
-        (mul_div_mul_right _ _ (pow_ne_zero 2 ht)).symm
-    _ = (u ^ 2 * t ^ 2) / (t ^ 2 * (u - u⁻¹) ^ 2) := by rw [mul_comm ((u - u⁻¹) ^ 2) (t ^ 2)]
-    _ = (u ^ 2 / t ^ 2) * (t / (u - u⁻¹)) ^ 2 := by rw [div_pow, mul_div_mul_comm]
-    _ = (u ^ 2 / t ^ 2) * ((t / 2) / ((u - u⁻¹) / 2)) ^ 2 := by rw [hcancel2]
+/-- **Algebraic `Â²` identity (`4 sinh²(t/2) = eᵗ (1 − e⁻ᵗ)²` over a commutative ring):**
+with `u` standing for `e^{t/2}`, `1 / (1 − (u⁻¹)²)² = (u² / t²) · ((t / 2) / ((u − u⁻¹) / 2))²`,
+every inverse being `Ring.inverse`. -/
+theorem inv_one_sub_sq_eq_ahat_sq_alg {K : Type*} [CommRing K] {u t : K}
+    (hu : IsUnit u) (ht : IsUnit t) (h2 : IsUnit (2 : K))
+    (hdiff : IsUnit (u - Ring.inverse u)) :
+    Ring.inverse ((1 - Ring.inverse u ^ 2) ^ 2)
+      = (u ^ 2 * Ring.inverse (t ^ 2))
+        * ((t * Ring.inverse 2) * Ring.inverse ((u - Ring.inverse u) * Ring.inverse 2)) ^ 2 := by
+  have hu' := Ring.mul_inverse_cancel u hu
+  have ht' := Ring.mul_inverse_cancel t ht
+  have h2' := Ring.mul_inverse_cancel _ h2
+  have hd' := Ring.mul_inverse_cancel _ hdiff
+  rw [← Ring.inverse_pow t 2]
+  set ui := Ring.inverse u
+  set ti := Ring.inverse t
+  set i2 := Ring.inverse (2 : K)
+  set di := Ring.inverse (u - ui)
+  clear_value ui ti i2 di
+  rw [inv_eq (b := (u * di) ^ 2) (by
+        linear_combination (u * (1 - ui ^ 2) * di + 1) * hd'
+          - (u * (1 - ui ^ 2) * di + 1) * ui * di * hu'),
+      inv_eq (b := di * 2) (by linear_combination di * (u - ui) * h2' + hd')]
+  linear_combination (-4 * di ^ 2 * i2 ^ 2 * u ^ 2 * (t * ti + 1)) * ht'
+    + (-di ^ 2 * u ^ 2 * (2 * i2 + 1)) * h2'
 
 end QOU.Observations.ConnectorStokesJacobian

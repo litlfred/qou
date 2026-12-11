@@ -40,27 +40,6 @@ attribute [local instance] Matrix.linftyOpNormedRing Matrix.linftyOpNormedAlgebr
 
 /-! ### Relabelling the legs of `(V ⊗ V) ⊗ V` -/
 
-/-- The legs of `(V ⊗ V) ⊗ V` are `0, 1, 2`. -/
-def e3L : Leaves (tensor (tensor V V) V) ≃ Fin 3 where
-  toFun
-    | Sum.inl (Sum.inl _) => 0
-    | Sum.inl (Sum.inr _) => 1
-    | Sum.inr _ => 2
-  invFun i := if i = 0 then Sum.inl (Sum.inl ()) else if i = 1 then Sum.inl (Sum.inr ())
-    else Sum.inr ()
-  left_inv k := by rcases k with (k | k) | k <;> rfl
-  right_inv i := by fin_cases i <;> rfl
-
-theorem tB_single (i j : Fin 3) : tB ℂ 2 {i} {j} = P 2 i j := by
-  simp [tB]; rfl
-
-theorem e3_blkX : (blkX V V V).map e3L.toEmbedding = {0} := by
-  ext i; fin_cases i <;> simp [blkX, e3L]
-theorem e3_blkY : (blkY V V V).map e3L.toEmbedding = {1} := by
-  ext i; fin_cases i <;> simp [blkY, e3L]
-theorem e3_blkZ : (blkZ V V V).map e3L.toEmbedding = {2} := by
-  ext i; fin_cases i <;> simp [blkZ, e3L]
-
 /-! ### The associator on `(V ⊗ V) ⊗ V` -/
 
 variable (Ψ : Associator.{0}) {c : ℂ} (hc : Transcendental ℚ c)
@@ -141,101 +120,6 @@ def νΨ : ℂ := zig (assocΨ Ψ hc) 0 0
 
 /-! ### The pairing matrices -/
 
-/-- `r · ε : V ⊗ V → 𝟙`. -/
-def epsL (r : ℂ) : Matrix (Idx unit) (Idx (tensor V V)) ℂ :=
-  Matrix.of fun _ x => r * eps (x (Sum.inl ())) (x (Sum.inr ()))
-
-/-- `η : 𝟙 → V ⊗ V`. -/
-def etaL : Matrix (Idx (tensor V V)) (Idx unit) ℂ :=
-  Matrix.of fun y _ => eps (y (Sum.inl ())) (y (Sum.inr ()))
-
-/-- `V ⊗ 𝟙 ≅ ℂ²`. -/
-def Uout : Matrix (Idx (tensor V unit)) (Fin 2) ℂ :=
-  Matrix.of fun y a => if y (Sum.inl ()) = a then 1 else 0
-
-/-- `ℂ² ≅ 𝟙 ⊗ V`. -/
-def Uin : Matrix (Fin 2) (Idx (tensor unit V)) ℂ :=
-  Matrix.of fun b x => if x (Sum.inr ()) = b then 1 else 0
-
-theorem zig_left (r : ℂ) :
-    kron (1 : EndL (Leaves V)) (epsL r) * reidx (assocLegs V V V) * reidx e3L.symm =
-      r • (Uout * E1) := by
-  rw [Matrix.mul_assoc, reidx_mul]
-  ext y x
-  rw [mul_reidx_apply, kron_apply]
-  simp [Matrix.mul_apply, Uout, E1, epsL, Matrix.one_apply, e3L, assocLegs, funext_iff,
-    Unique.forall_iff]
-
-theorem zig_right :
-    reidx e3L * kron etaL (1 : EndL (Leaves V)) = E2 * Uin := by
-  ext x w
-  rw [reidx_mul_apply, kron_apply]
-  simp [Matrix.mul_apply, Uin, E2, etaL, Matrix.one_apply, e3L, funext_iff, Unique.forall_iff]
-
-theorem Uout_mul_Uin :
-    Uout * Uin = reidx (rightLegs V).symm * reidx (leftLegs V) := by
-  rw [reidx_mul]
-  ext y x
-  simp [Matrix.mul_apply, Uout, Uin, reidx, funext_iff, Unique.forall_iff, leftLegs, rightLegs]
-  exact if_congr eq_comm rfl rfl
-
-/-- `ℂ² ≅ 𝟙 ⊗ V` read on the right. -/
-def Uin' : Matrix (Idx (tensor unit V)) (Fin 2) ℂ :=
-  Matrix.of fun y a => if y (Sum.inr ()) = a then 1 else 0
-
-/-- `V ⊗ 𝟙 ≅ ℂ²` read on the left. -/
-def Uout' : Matrix (Fin 2) (Idx (tensor V unit)) ℂ :=
-  Matrix.of fun b x => if x (Sum.inl ()) = b then 1 else 0
-
-theorem zag_left (r : ℂ) :
-    kron (epsL r) (1 : EndL (Leaves V)) * reidx e3L.symm = r • (Uin' * E1') := by
-  ext y x
-  rw [mul_reidx_apply, kron_apply]
-  simp [Matrix.mul_apply, Uin', E1', epsL, Matrix.one_apply, e3L, funext_iff, Unique.forall_iff]
-
-theorem zag_right :
-    reidx e3L * reidx (assocLegs V V V).symm * kron (1 : EndL (Leaves V)) etaL = E2' * Uout' := by
-  rw [reidx_mul]
-  ext x w
-  rw [reidx_mul_apply, kron_apply]
-  simp [Matrix.mul_apply, Uout', E2', etaL, Matrix.one_apply, e3L, assocLegs, funext_iff,
-    Unique.forall_iff]
-
-theorem Uin'_mul_Uout' :
-    Uin' * Uout' = reidx (leftLegs V).symm * reidx (rightLegs V) := by
-  rw [reidx_mul]
-  ext y x
-  simp [Matrix.mul_apply, Uout', Uin', reidx, funext_iff, Unique.forall_iff, leftLegs, rightLegs]
-  exact if_congr eq_comm rfl rfl
-
-theorem sum_idxV {M : Type*} [AddCommMonoid M] (F : (Unit → Fin 2) → M) :
-    ∑ u, F u = F (fun _ => 0) + F (fun _ => 1) := by
-  rw [← (Equiv.funUnique Unit (Fin 2)).symm.sum_comp, Fin.sum_univ_two]
-  rfl
-
-theorem equivariant_etaL : Equivariant (X := unit) (Y := tensor V V) etaL := by
-  intro a ha
-  rw [Matrix.trace_fin_two] at ha
-  ext y w
-  simp [Matrix.mul_apply, kron_apply, ρ, etaL, sum_sumArrow, sum_idxV, Matrix.one_apply,
-    funext_iff, Unique.forall_iff]
-  generalize y (Sum.inl ()) = i
-  generalize y (Sum.inr ()) = j
-  fin_cases i <;> fin_cases j <;> simp [eps]
-  all_goals first | exact ha | (rw [← neg_add, ha, neg_zero])
-
-theorem equivariant_epsL (r : ℂ) : Equivariant (X := tensor V V) (Y := unit) (epsL r) := by
-  intro a ha
-  rw [Matrix.trace_fin_two] at ha
-  ext w x
-  simp [Matrix.mul_apply, kron_apply, ρ, epsL, sum_sumArrow, sum_idxV, Matrix.one_apply,
-    funext_iff, Unique.forall_iff]
-  generalize x (Sum.inl ()) = i
-  generalize x (Sum.inr ()) = j
-  fin_cases i <;> fin_cases j <;> simp [eps]
-  all_goals first | exact Or.inr ha | exact Or.inr (by rw [add_comm]; exact ha)
-
-
 /-! ### The zigzag composites in matrix form -/
 
 theorem zig_eps_eta (r : ℂ) :
@@ -282,59 +166,12 @@ theorem zag_mat (hν : νΨ Ψ hc ≠ 0) :
 
 /-! ### `η` and the flip on `V ⊗ V` -/
 
-theorem PV_mul_etaL : PV * etaL = -etaL := by
-  ext y u
-  rw [← reidx_swapLegs_VV, reidx_mul_apply]
-  simp only [etaL, Matrix.of_apply, Matrix.neg_apply, swapLegs, Function.comp_apply,
-    Equiv.sumComm_apply, Sum.swap_inl, Sum.swap_inr]
-  generalize y (Sum.inl ()) = i
-  generalize y (Sum.inr ()) = j
-  fin_cases i <;> fin_cases j <;> simp [eps]
-
-theorem Pm_mul_etaL : Pm * etaL = etaL := by
-  rw [Pm, Matrix.smul_mul, Matrix.sub_mul, PV_mul_etaL, Matrix.one_mul, sub_neg_eq_add]
-  module
-
-/-- `P₋ = ½ η ε`. -/
-theorem Pm_eq_etaL_epsL : Pm = (1 / 2 : ℂ) • (etaL * epsL 1) := by
-  rw [Pm, ← reidx_swapLegs_VV]
-  ext y x
-  simp only [Matrix.smul_apply, Matrix.sub_apply, Matrix.mul_apply, etaL, epsL, reidx,
-    Matrix.of_apply, Matrix.one_apply, smul_eq_mul, Finset.univ_unique, Finset.sum_singleton,
-    one_mul]
-  have e1 : (y = x) ↔ (y (Sum.inl ()) = x (Sum.inl ()) ∧ y (Sum.inr ()) = x (Sum.inr ())) := by
-    constructor
-    · rintro rfl; exact ⟨rfl, rfl⟩
-    · rintro ⟨h1, h2⟩; funext k; rcases k with ⟨⟩ | ⟨⟩ <;> assumption
-  have e2 : (x = y ∘ swapLegs V V) ↔
-      (x (Sum.inl ()) = y (Sum.inr ()) ∧ x (Sum.inr ()) = y (Sum.inl ())) := by
-    constructor
-    · rintro rfl; exact ⟨rfl, rfl⟩
-    · rintro ⟨h1, h2⟩; funext k; rcases k with ⟨⟩ | ⟨⟩ <;> assumption
-  simp only [e1, e2]
-  generalize y (Sum.inl ()) = i
-  generalize y (Sum.inr ()) = j
-  generalize x (Sum.inl ()) = k
-  generalize x (Sum.inr ()) = l
-  fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;> simp [eps]
-
 theorem βmat_VV_mul_etaL (c : ℂ) : βmat c V V * etaL = (-tV c) • etaL := by
   have hp : Pp * etaL = 0 := by
     rw [show Pp = 1 - Pm by rw [← Pp_add_Pm, add_sub_cancel_right], Matrix.sub_mul,
       Pm_mul_etaL, Matrix.one_mul, sub_self]
   rw [βmat_VV, Matrix.sub_mul, Matrix.smul_mul, Matrix.smul_mul, hp, Pm_mul_etaL, smul_zero,
     zero_sub, neg_smul]
-
-theorem kron_sub_right {α β α' β' : Type*} (f : Matrix (α → Fin 2) (β → Fin 2) ℂ)
-    (g g' : Matrix (α' → Fin 2) (β' → Fin 2) ℂ) : kron f (g - g') = kron f g - kron f g' := by
-  ext y x; simp [kron_apply, mul_sub]
-
-theorem etaL_ne_zero_kron : kron etaL (1 : EndL (Leaves V)) ≠ 0 := by
-  intro h
-  have := congrFun (congrFun h (Sum.elim (Sum.elim (fun _ => 0) (fun _ => 1)) (fun _ => 0)))
-    (fun _ => 0)
-  simp [kron_apply, Matrix.one_apply, etaL, eps] at this
-  exact this rfl
 
 /-! ### `ν ≠ 0` for every associator, from the braid relation -/
 
@@ -427,7 +264,7 @@ def pairing : (X : Obj) → ExactPairing (C := DH Ψ c) X (dualObj X)
   | .unit => (exactPairingUnit : ExactPairing (C := DH Ψ c) (𝟙_ (DH Ψ c)) (𝟙_ (DH Ψ c)))
   | .V => exactPairingV Ψ c
   | .tensor X Y =>
-      @QOU.MathlibExt.tensorExactPairing (DH Ψ c) _ _ X (dualObj X) Y (dualObj Y)
+      @MathlibExt.tensorExactPairing (DH Ψ c) _ _ X (dualObj X) Y (dualObj Y)
         (pairing X) (pairing Y)
 
 /-- **`D_ℏ` is right rigid** for every associator `Ψ` and transcendental `ℏ`. -/

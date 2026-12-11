@@ -4,6 +4,7 @@ Released under Apache 2.0 license.
 -/
 import QOU.Core.CategoricalFoundations
 import QOU.Core.OntologicalTranscriptionAndCountingTower
+import QOU.PreTranscription.T2BraidedPreFibre
 import Mathlib.Tactic.CategoryTheory.Coherence
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
@@ -12,7 +13,6 @@ import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.LinearAlgebra.TensorProduct.Basic
 import Mathlib.Algebra.Category.ModuleCat.Monoidal.Symmetric
 import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 
@@ -148,8 +148,6 @@ structure HopfHaarData (C : Type u) [Category.{v} C] [MonoidalCategory C] [Braid
   antipode_unit : unit ≫ antipode = unit
   /-- `S` fixes `ε`. -/
   antipode_counit : antipode ≫ counit = counit
-  /-- Involutivity `S ∘ S = id_A` on the untwisted / Cartan-centralizer sector. -/
-  antipode_involutive : antipode ≫ antipode = 𝟙 obj
   /-- `S`-invariance of the Haar integral `S ≫ ∫_A = ∫_A`. -/
   antipode_haarIntegral : antipode ≫ haarIntegral = haarIntegral
   /-- Left Haar invariance: `(A ◁ ∫_A) ∘ Δ = η ∘ ∫_A` (modulo `ρ_A`). -/
@@ -211,7 +209,6 @@ def unitHopfHaarDataOfUnitBraidingId (C : Type u) [Category.{v} C] [MonoidalCate
     coherence
   antipode_unit := Category.id_comp _
   antipode_counit := Category.id_comp _
-  antipode_involutive := Category.id_comp _
   antipode_haarIntegral := Category.id_comp _
   haar_left_invariant := by coherence
   haar_right_invariant := by coherence
@@ -323,7 +320,7 @@ theorem moduleCat_braiding_tensorUnit_self_eq_id (R : Type w) [CommRing R] :
 noncomputable def moduleCatUnitRingFreeQU (R : Type w) [CommRing R] :
     RingFreeQuantumUniverse.{w + 1, w} :=
   letI : QOU.BraidKnot.Balanced.BalancedCategory (ModuleCat.{w} R) :=
-    QOU.MathlibExt.BalancedCategory.ofSymmetric (ModuleCat.{w} R)
+    MathlibExt.BalancedCategory.ofSymmetric (ModuleCat.{w} R)
   { C := ModuleCat.{w} R
     hopfHaar := unitHopfHaarDataOfUnitBraidingId (ModuleCat.{w} R)
       (moduleCat_braiding_tensorUnit_self_eq_id R)
@@ -551,7 +548,80 @@ def toQuantumUniverseOfTruncation
   differentialForms := diffForms
   differentialForms_isLimit := diffForms_isLimit
 
+/-- Converts `M.base` (`QOU.Core.FunctorialModels.RingFreeQuantumUniverse`) to the pure Stage `T0`
+`QOU.PreTranscription.T0RingFree.RingFreeQuantumUniverse`. -/
+abbrev toStageT0Base : QOU.PreTranscription.T0RingFree.RingFreeQuantumUniverse.{u, v} where
+  C := M.base.C
+  hopfHaar :=
+    { obj := M.base.hopfHaar.obj
+      mul := M.base.hopfHaar.mul
+      unit := M.base.hopfHaar.unit
+      comul := M.base.hopfHaar.comul
+      counit := M.base.hopfHaar.counit
+      antipode := M.base.hopfHaar.antipode
+      haarIntegral := M.base.hopfHaar.haarIntegral
+      one_mul := M.base.hopfHaar.one_mul
+      mul_one := M.base.hopfHaar.mul_one
+      mul_assoc := M.base.hopfHaar.mul_assoc
+      counit_comul := M.base.hopfHaar.counit_comul
+      comul_counit := M.base.hopfHaar.comul_counit
+      comul_assoc := M.base.hopfHaar.comul_assoc
+      antipode_anti_mul := M.base.hopfHaar.antipode_anti_mul
+      antipode_anti_comul := M.base.hopfHaar.antipode_anti_comul
+      antipode_unit := M.base.hopfHaar.antipode_unit
+      antipode_counit := M.base.hopfHaar.antipode_counit
+      antipode_haarIntegral := M.base.hopfHaar.antipode_haarIntegral
+      haar_left_invariant := M.base.hopfHaar.haar_left_invariant
+      haar_right_invariant := M.base.hopfHaar.haar_right_invariant }
+  aetherCoaction := M.base.aetherCoaction
+
+/-- Extracts the Stage `T2` pre-fibre `R`-linear braided target category `D_R` of `M : QUModel R`. -/
+abbrev toBraidedPreFibreCategory :
+    QOU.PreTranscription.T2BraidedPreFibre.BraidedPreFibreCategory.{u', v', w} R where
+  D := M.D
+  hopfHaar :=
+    { obj := M.transcribedHopfHaar.obj
+      mul := M.transcribedHopfHaar.mul
+      unit := M.transcribedHopfHaar.unit
+      comul := M.transcribedHopfHaar.comul
+      counit := M.transcribedHopfHaar.counit
+      antipode := M.transcribedHopfHaar.antipode
+      haarIntegral := M.transcribedHopfHaar.haarIntegral
+      one_mul := M.transcribedHopfHaar.one_mul
+      mul_one := M.transcribedHopfHaar.mul_one
+      mul_assoc := M.transcribedHopfHaar.mul_assoc
+      counit_comul := M.transcribedHopfHaar.counit_comul
+      comul_counit := M.transcribedHopfHaar.comul_counit
+      comul_assoc := M.transcribedHopfHaar.comul_assoc
+      antipode_anti_mul := M.transcribedHopfHaar.antipode_anti_mul
+      antipode_anti_comul := M.transcribedHopfHaar.antipode_anti_comul
+      antipode_unit := M.transcribedHopfHaar.antipode_unit
+      antipode_counit := M.transcribedHopfHaar.antipode_counit
+      antipode_haarIntegral := M.transcribedHopfHaar.antipode_haarIntegral
+      haar_left_invariant := M.transcribedHopfHaar.haar_left_invariant
+      haar_right_invariant := M.transcribedHopfHaar.haar_right_invariant }
+  unitEndEquiv := M.unitEndEquiv
+  differentialForms := M.differentialForms
+  differentialForms_isLimit := M.differentialForms_isLimit
+
+/-- Canonical `T0 → T1 → T2 → T3` factorized transcription spine `C ↠ C_τ → D_R → ModuleCat R`
+induced by `M : QUModel R`. -/
+noncomputable def toFactorizedTranscription :
+    QOU.PreTranscription.T2BraidedPreFibre.FactorizedTargetTranscription.{u, v, u', v', w + 1, w, w}
+      R (ModuleCat.{w} R) where
+  base := M.toStageT0Base
+  target := M.toBraidedPreFibreCategory
+  transcribe := M.transcribe
+  transcribedObjIso := M.transcribedObjIso
+  fibre := M.fibre
+
 end QUModel
+
+/-- Stage `T3` `ModuleCat R` specialization of `FactorizedTargetTranscription`:
+`C ↠ C_τ → D_R → ModuleCat R`. -/
+abbrev FactorizedTranscription (R : Type w) [CommRing R] :=
+  QOU.PreTranscription.T2BraidedPreFibre.FactorizedTargetTranscription.{u, v, u', v', w + 1, w, w}
+    R (ModuleCat.{w} R)
 
 /-- **Specialization Morphism of Quantum Universe Models (`QUModelSpecialization`):**
 Along a ring homomorphism `φ : R →+* S` between commutative counting rings and a base functor
@@ -623,7 +693,6 @@ def toQUModelFromLegacy {R : Type w} [CommRing R]
       antipode_anti_comul := QU.frobHopf.antipode_anti_comul
       antipode_unit := QU.frobHopf.antipode_unit
       antipode_counit := QU.frobHopf.antipode_counit
-      antipode_involutive := QU.frobHopf.antipode_involutive
       antipode_haarIntegral := QU.frobHopf.antipode_frobeniusForm
       haar_left_invariant := hHaarLeft
       haar_right_invariant := hHaarRight }
@@ -671,7 +740,7 @@ structure QOUModel (R : Type w) [CommRing R]
   twistScalarInv : R
   twistScalar_mul_inv : twistScalar * twistScalarInv = 1
   twist_fundamental :
-    _root_.QOU.MathlibExt.BalancedCategory.twist (transcribe.obj fundamentalSource) =
+    _root_.MathlibExt.BalancedCategory.twist (transcribe.obj fundamentalSource) =
       twistScalar • 𝟙 (transcribe.obj fundamentalSource)
   exteriorSquare_antisym :
     (β_ (transcribe.obj fundamentalSource) (transcribe.obj fundamentalSource)).hom ≫
@@ -1248,20 +1317,27 @@ theorem bichon_rank_two_discriminant_identities
   set b := E 0 1
   set c := E 1 0
   set d := E 1 1
+  have hqinv : q * q⁻¹ = 1 := mul_inv_cancel₀ hq0
   have hdet_eq : E.det = a * d - b * c := by simp [Matrix.det_fin_two, a, b, c, d]
   have hloop_q : (2 * a * d - b ^ 2 - c ^ 2) * q = -(q ^ 2 + 1) * (a * d - b * c) := by
     have hl := hloop
     rw [hdet_eq] at hl
-    field_simp [hq0] at hl
-    linear_combination hl
-  have hbc_sq : (b - c) ^ 2 = (q + 1) ^ 2 / q * E.det := by
+    linear_combination q * hl - (a * d - b * c) * hqinv
+  have hbc_q : (b - c) ^ 2 * q = (q + 1) ^ 2 * E.det := by
     rw [hdet_eq]
-    field_simp [hq0]
     linear_combination -hloop_q
+  have hbc_sq : (b - c) ^ 2 = (q + 1) ^ 2 / q * E.det := by
+    rw [div_eq_mul_inv]
+    linear_combination (b - c) ^ 2 * hqinv.symm + q⁻¹ * hbc_q
   have hdet_sq : E.det = q * ((b - c) / (q + 1)) ^ 2 := by
-    have hbc' := hbc_sq
-    field_simp [hq0, hqp1_ne] at hbc' ⊢
-    linear_combination -hbc'
+    have hu : ((b - c) / (q + 1)) * (q + 1) = b - c := div_mul_cancel₀ (b - c) hqp1_ne
+    have hmul : (q + 1) ^ 2 * (E.det - q * ((b - c) / (q + 1)) ^ 2) = 0 := by
+      have hsq : ((b - c) / (q + 1)) ^ 2 * (q + 1) ^ 2 = (b - c) ^ 2 := by
+        calc ((b - c) / (q + 1)) ^ 2 * (q + 1) ^ 2
+            = (((b - c) / (q + 1)) * (q + 1)) ^ 2 := by ring
+          _ = (b - c) ^ 2 := by rw [hu]
+      linear_combination -hbc_q + q * hsq.symm
+    exact sub_eq_zero.mp ((mul_eq_zero.mp hmul).resolve_left (pow_ne_zero 2 hqp1_ne))
   have hbc_ne : b - c ≠ 0 := by
     intro h0
     apply hdet_ne
@@ -1276,14 +1352,14 @@ theorem bichon_rank_two_discriminant_identities
     change (a + a) * (d + d) - (b + c) * (c + b) = 4 * (a * d - b * c) - (b - c) ^ 2
     ring
   have hsym_det2 : (E + E.transpose).det = -((q - 1) ^ 2 / q * E.det) := by
-    rw [hsym_det1, hbc_sq]
-    field_simp [hq0]
-    ring
+    rw [hsym_det1, hbc_sq, div_eq_mul_inv, div_eq_mul_inv]
+    linear_combination 4 * E.det * hqinv.symm
   let Δ := (q - 1) / (q + 1) * (b - c)
   have hsym_det3 : (E + E.transpose).det = -(Δ ^ 2) := by
     rw [hsym_det2, hdet_sq]
     dsimp [Δ]
-    field_simp [hq0, hqp1_ne]
+    simp only [div_eq_mul_inv]
+    linear_combination -((q - 1) ^ 2 * ((b - c) * (q + 1)⁻¹) ^ 2) * hqinv
   have hΔ_ne : Δ ≠ 0 := mul_ne_zero (div_ne_zero hqm1_ne hqp1_ne) hbc_ne
   have hsym_neg : (E + E.transpose).det < 0 := by
     rw [hsym_det3]
@@ -1400,16 +1476,14 @@ theorem rank_two_emergent_unitarity
     have hdet_eq' : G0.det ^ 2 * E.det = -(α * β) := hdetM.symm.trans hαβ_det
     rw [← hlhs, hpoly, hloop]
     linear_combination -(q + q⁻¹) * hdet_eq'
+  have hqinv : q * q⁻¹ = 1 := mul_inv_cancel₀ hq0
   have hfactor : (q * β + α) * (β + q * α) = 0 := by
-    have hm := hM_loop
-    field_simp [hq0] at hm
-    linear_combination -hm
+    linear_combination -q * hM_loop - α * β * hqinv
   -- Step 3: Normalize `G0` by scaling / swapping columns (purely rational!) to obtain `Gᵀ E G = E_std q`!
   have hG : ∃ G : Matrix (Fin 2) (Fin 2) K, G.det ≠ 0 ∧ G.transpose * E * G = E_std q := by
     rcases mul_eq_zero.mp hfactor with h1 | h2
     · have hβ_eq : β = -q⁻¹ * α := by
-        field_simp [hq0]
-        linear_combination h1
+        linear_combination q⁻¹ * h1 + β * hqinv.symm
       let D : Matrix (Fin 2) (Fin 2) K := !![1, 0; 0, α⁻¹]
       refine ⟨G0 * D, ?_, ?_⟩
       · rw [Matrix.det_mul]
@@ -1425,10 +1499,9 @@ theorem rank_two_emergent_unitarity
                 fin_cases i <;> fin_cases j <;>
                   simp [D, E_std, Matrix.mul_apply, Fin.sum_univ_two]
                 · exact mul_inv_cancel₀ hα_ne
-                · field_simp [hq0, hα_ne]
+                · linear_combination q⁻¹ * (mul_inv_cancel₀ hα_ne)
     · have hα_eq : α = -q⁻¹ * β := by
-        field_simp [hq0]
-        linear_combination h2
+        linear_combination q⁻¹ * h2 + α * hqinv.symm
       let D : Matrix (Fin 2) (Fin 2) K := !![0, β⁻¹; 1, 0]
       refine ⟨G0 * D, ?_, ?_⟩
       · rw [Matrix.det_mul]
@@ -1444,7 +1517,7 @@ theorem rank_two_emergent_unitarity
                 fin_cases i <;> fin_cases j <;>
                   simp [D, E_std, Matrix.mul_apply, Fin.sum_univ_two]
                 · exact mul_inv_cancel₀ hβ_ne
-                · field_simp [hq0, hβ_ne]
+                · linear_combination q⁻¹ * (mul_inv_cancel₀ hβ_ne)
   rcases hG with ⟨G, hdetG, hGEG⟩
   let G_inv := inv2x2 G
   obtain ⟨hGGinv, hGinvG⟩ := mul_inv2x2 hdetG
@@ -1483,8 +1556,7 @@ theorem rank_two_emergent_unitarity
       simp [E_std, Matrix.mul_apply, Fin.sum_univ_two]
   · simp only [E_std, Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Matrix.transpose_apply,
       Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one]
-    field_simp [hq0]
-    ring
+    linear_combination q⁻¹ * hqinv
 
 /-- **Combined Fibre Rank-Two & Rational Emergent Unitarity Theorem (`rank_two_and_emergent_unitarity`):**
 Witnesses `prop:transcription-fibre-rank-two` end-to-end (`0 sorry`, `0` square roots, `0` external

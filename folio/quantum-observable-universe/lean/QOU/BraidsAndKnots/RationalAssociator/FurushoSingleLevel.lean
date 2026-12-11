@@ -45,7 +45,7 @@ open TensorProduct
 
 local notation "F2" => FreeAlgebra ℚ (Fin 2)
 
-variable {K : Type*} [Field K] [Algebra ℚ K]
+variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K]
 
 variable (K) in
 /-- **The level invariant at a single level `N`.** `ε(Φ) = 1` and some group-like

@@ -19,7 +19,7 @@ set_option autoImplicit false
 
 open Filter Bornology
 
-namespace QOU.QBeta.MeromorphicPuncturedBounded
+namespace MeromorphicPuncturedBounded
 
 /-- On a `NeBot` filter `l`, `f` cannot be eventually bounded by `C` while pulling back the
 complement of every bounded set into `l`. -/
@@ -38,4 +38,4 @@ theorem not_cobounded_of_eventually_norm_le {α E : Type*} [SeminormedAddCommGro
     filter_upwards [hbdd, h1] with w hle hlt using absurd hle (not_le.mpr hlt)
   exact (NeBot.ne inferInstance) (Filter.eventually_false_iff_eq_bot.mp hfalse)
 
-end QOU.QBeta.MeromorphicPuncturedBounded
+end MeromorphicPuncturedBounded

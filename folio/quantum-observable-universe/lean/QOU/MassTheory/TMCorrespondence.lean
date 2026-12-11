@@ -44,7 +44,7 @@ open Matrix
 abbrev StateVec := Fin 2 → R_t
 
 /-- Construct a state vector from crossing and identity coefficients. -/
-noncomputable def mkState (a b : R_t) : StateVec :=
+def mkState (a b : R_t) : StateVec :=
   ![a, b]
 
 /-- The initial state vector `(1, 0)ᵀ`: a bare generator σ_i with
@@ -54,10 +54,10 @@ noncomputable def initialState : StateVec :=
   mkState 1 0
 
 /-- Extract the σ-coefficient (crossing coefficient) from a state. -/
-noncomputable def sigmaCoeff (v : StateVec) : R_t := v 0
+def sigmaCoeff (v : StateVec) : R_t := v 0
 
 /-- Extract the 𝟏-coefficient (identity coefficient) from a state. -/
-noncomputable def identCoeff (v : StateVec) : R_t := v 1
+def identCoeff (v : StateVec) : R_t := v 1
 
 -- ════════════════════════════════════════════════════════════════
 -- §2  The Hecke multiplication rule
@@ -318,7 +318,7 @@ theorem matrixChain_eq_reverse_prod (seq : CrossingSeq) :
 
     Proved, sorry-free, depending on no class instance: `transferMatrix_comm`
     (a theorem since 2026-06-07) makes any two transfer matrices commute, so
-    `QOU.MathlibExt.prod_reverse_eq_of_pairwise_commute` removes the reversal
+    `MathlibExt.prod_reverse_eq_of_pairwise_commute` removes the reversal
     introduced by the recursion.
 
     This is the whole of the "different association order" half of
@@ -328,9 +328,9 @@ theorem matrixChain_eq_reverse_prod (seq : CrossingSeq) :
 theorem matrixChain_eq_prod (seq : CrossingSeq) :
     matrixChain seq = (seq.map (fun cd => transferMatrix cd.1 cd.2)).prod := by
   rw [matrixChain_eq_reverse_prod]
-  exact QOU.MathlibExt.prod_reverse_eq_of_pairwise_commute _
+  exact MathlibExt.prod_reverse_eq_of_pairwise_commute _
     (List.pairwise_map.mpr
-      (QOU.MathlibExt.pairwise_of_forall seq
+      (MathlibExt.pairwise_of_forall seq
         (fun a b => transferMatrix_comm a.1 a.2 b.1 b.2)))
 
 -- `simp` closes three of the four entries outright, so the

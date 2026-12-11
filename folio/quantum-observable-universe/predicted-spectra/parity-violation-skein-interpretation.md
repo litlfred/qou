@@ -1,3 +1,5 @@
+The physical reading of the proposition is that parity is violated by the weak interaction if and only if $q \neq 1$. Beta decay is a crossing change ([beta decay](#def:beta-decay-skein)), and its amplitudes are computed with the Skein relation. For $q \neq 1$ the relation distinguishes a crossing from its mirror image, so the amplitudes it assigns to a chiral nuclear link and to its mirror image need not agree.
+
 The Hecke relation $\sigma^2 = (q - q^{-1})\sigma + 1$ breaks the symmetry between positive and negative crossings. At $q = 1$, $\sigma^2 = 1$. Parity is conserved. At the :refterm[aether parameter]{#aether-parameter} $q_0$, the relation becomes $\sigma^2 = 0.209\,\sigma + 1$. The $0.209\,\sigma$ term distinguishes positive from negative crossings. This violates parity.
 
 The Hecke deformation parameter controls the degree of parity violation:
@@ -16,8 +18,8 @@ The Wu experiment found a strong forward-backward asymmetry in ${}^{60}\mathrm{C
 
 **Connection to the $\mathbb{Z}/2$ of beta decay.**
 
-The involution $q \leftrightarrow q^{-1}$ exchanges $\beta^- \leftrightarrow \beta^+$. It acts as the combined $\widehat{CP}$ operation. It applies parity $\mathcal{P}$ by mirroring all crossings. It applies charge conjugation $\hat{C}$ by exchanging the :refterm[electron]{#electron-knot} $e^- = \sigma_0\sigma_1\sigma_0$ with the :refterm[positron]{#positron-knot} $e^+ = \sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$.
+The involution $q \leftrightarrow q^{-1}$ exchanges $\beta^- \leftrightarrow \beta^+$. It acts as the combined $\widehat{CP}$ operation. It applies parity $\mathcal{P}$ by mirroring all crossings. On the electron word $e^- = \sigma_0\sigma_1\sigma_0$ it returns the mirror $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$, the word of the :refterm[positron]{#positron-knot}. The involution does not act on strand weights; the dual weights are the $\hat{C}$ part of the [antiparticle](#def:antiparticle), which is the CP image by definition.
 
 - $\mathcal{P}$ alone is violated because $q \neq q^{-1}$.
-- $\hat{C}$ alone is violated because the electron and positron differ in mass ordering.
+- $\hat{C}$ alone cannot be read off here: the dual weights leave every weighted Markov trace, and the mass, unchanged.
 - $\widehat{CP}$ is conserved to leading order because $q \leftrightarrow q^{-1}$ is a symmetry of the Iwahori–Hecke algebra.

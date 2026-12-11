@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "09c8082073c8",
+          "ts": "ca76e9161acb",
+          "lean": "8b6bff6f54e3",
+          "lean_statement": "c09173777be4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:surreals-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:01:38.646Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "notes": "homogeneous_lawvere_eudoxus_surreal_cuts (QOU/Core/HomogeneousLawvereEudoxusSurreal.lean) states every clause of items 1-3 over any strict ordered comm ring: HomogeneousCut carries the closure and Lawvere soundness fields, ratio-cut rescaling and ad=cb criterion, Farey mediant, Stern-Brocot pushforward; EudoxusSlope carries the defect bound, Fekete (q+s-2)D, 2D stage gap, add/neg/smul/comp closure, divSlope containment, the 1/3+1/3 probes, Beatty dichotomy and located rational cut; ConwayLaurent strict ordered ring, ord additivity, 0<eps<r<omega, jet lex order, and x vs x+eps separation with O(1) collapse. Narrative proof follows the same lemmas; sorry-free, standard axioms."
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T00:01:38.646Z"
+}

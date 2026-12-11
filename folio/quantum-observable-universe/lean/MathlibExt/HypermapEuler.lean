@@ -4,7 +4,7 @@ import Mathlib.Data.Finite.Card
 import Mathlib.Tactic.Linarith
 
 /-!
-# `MathlibExt.HypermapEuler` — the Euler relation for a pair of permutations (genus ≥ 0)
+# `Hypermap` (`MathlibExt.HypermapEuler`) — the Euler relation for a pair of permutations (genus ≥ 0)
 
 Thread "Close the Bring surface gaps" (2026-12-03), bean `qou-gu23`, step (iii), stage 1.
 Owner card (~23:09Z): *"A. Port hypermap genus to Lean"*.
@@ -42,7 +42,7 @@ factored into two n-cycles?*, Discrete Math. 28 (1979), the Euler inequality.
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
-namespace QOU.MathlibExt.HypermapEuler
+namespace Hypermap
 
 open Equiv Equiv.Perm
 
@@ -448,4 +448,4 @@ theorem euler (σ τ : Perm α) :
     rw [← hστ] at this
     exact ⟨g₁, by omega⟩
 
-end QOU.MathlibExt.HypermapEuler
+end Hypermap

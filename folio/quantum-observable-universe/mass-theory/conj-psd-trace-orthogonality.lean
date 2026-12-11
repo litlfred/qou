@@ -117,4 +117,30 @@ theorem psd_trace_orthogonality_holds_for_all_atoms
   intro A hA
   refine ⟨PSDTraceOrthogonalityHolds.instances A hA, trivial⟩
 
+/-! ### Audit witness (conjecture audit M2, 2026-11-28)
+
+The class does not tie `traceDominantFamily`, `psdDominantFamily` or
+`etaLowerBound` to the Hecke algebra, the Markov trace or any PSD
+obstruction: they are free fields. Taking both families empty and
+`etaLowerBound := 10^(2A−3)` meets every field, so the carrier is
+inhabited for every `A` and the conjecture statement above holds with
+no mathematics behind it. Stated as a `def`/`theorem`, not an
+`instance`, so nothing downstream picks it up silently. -/
+
+/-- The empty-family decomposition: meets every field of the class. -/
+def emptyDecomp (A : ℕ) : PSDTraceOrthogonalDecomp A where
+  traceDominantFamily := ∅
+  psdDominantFamily := ∅
+  disjoint := Set.empty_inter ∅
+  traceFamilyAreLongString := fun _ h => absurd h (Set.notMem_empty _)
+  psdFamilyAreTallNarrow := fun _ h => absurd h (Set.notMem_empty _)
+  etaLowerBound := 10 ^ (2 * A - 3)
+  etaSeparation := le_refl _
+
+/-- The carrier is vacuous: `PSDTraceOrthogonalityHolds` is inhabited
+without any Hecke-algebra input. -/
+theorem psdTraceOrthogonalityHolds_vacuous :
+    Nonempty PSDTraceOrthogonalityHolds :=
+  ⟨⟨fun A _ => emptyDecomp A⟩⟩
+
 end QOU.BraidKnot.PSDTraceOrthogonality

@@ -29,7 +29,7 @@
     "q-rational",
     "principal-specialization"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.y_lambda_cyclotomic_factorization",
+  "leanRef": "qou:QOU.MassTheory.Backing.YLambdaCyclotomicFactorization.y_lambda_cyclotomic_factorization",
   "text": "y-lambda-cyclotomic-factorization.md",
   "leanSource": "y-lambda-cyclotomic-factorization.lean",
   "provenance": "authored"

@@ -89,7 +89,7 @@ theorem den_pos {q : ℝ} (hq : 1 < q) (mu : YoungDiagram) :
 /-- For `q > 1`, the weight is positive iff its numerator is. -/
 theorem weight_pos_iff {q : ℝ} (hq : 1 < q) (z : ℝ) (mu : YoungDiagram) :
     0 < ocneanuWeight q z mu ↔ 0 < ∏ c ∈ mu.cells, cellFactor q z c := by
-  unfold ocneanuWeight
+  rw [ocneanuWeight_eq_div]
   exact div_pos_iff_of_pos_right (den_pos hq mu)
 
 /-- **Inside the window every cell factor is positive.** -/

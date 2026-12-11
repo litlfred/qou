@@ -16,7 +16,7 @@ import QOU.Nuclear.IotaOddSaddleOffsetAmphichiral
 # High-Energy Impact $q$-Tetrahedron Folding, Non-Abelian Yekutieli Stokes Cost, and Stiffened Rebound
 
 Closes the topological folding-energy gap in `prop:high-energy-impact-folding-rebound` by deriving
-`ΔE_fold` directly from **discrete Non-Abelian Yekutieli Stokes** (`MathlibExt.YekutieliIntegration`)
+`ΔE_fold` directly from **discrete Non-Abelian Yekutieli Stokes** (`YekutieliIntegration`)
 coupled to **covariant parallel / Kron star–mesh elimination** (`MathlibExt.Electrical.StarMesh`
 and `MathlibExt.Electrical.TopologicalFoldingRebound`), strictly over `[Group G]`, `[CommRing R]`,
 and `[Field K] [LinearOrder K] [IsStrictOrderedRing K]` (`0 sorry`, `0` `ℝ`/`ℂ` imports):
@@ -66,8 +66,8 @@ namespace QOU.Core.ElectricalFoldingRebound
 open Finset
 open scoped Matrix
 open MathlibExt.Electrical
-open QOU.Core.QStep
-open QOU.MathlibExt.YekutieliIntegration
+open _root_.QStep
+open YekutieliIntegration
 
 /-! ## §1. Primary Geometry: $q$-Tetrahedron Hinge-Fold Over an Edge (`Δ_q³ --e₁₂--> Δ_q²`) -/
 
@@ -351,7 +351,7 @@ theorem unitK4_hinge_anisotropy_tensor {K : Type*}
     hC_par, hwing.2.2.2.2.2.2.2.1⟩
 
 private lemma qinv_pos_of_mul_eq_one {K : Type*}
-    [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     {q qinv : K} (hq : q * qinv = 1) (hq_pos : 0 < q) : 0 < qinv := by
   by_contra hle
   push_neg at hle
@@ -970,7 +970,7 @@ def turnaroundDepthSq {K : Type*} [Field K] (ρ E_res : K) : K :=
   2 * E_res / ρ
 
 /-- Squared restoring force at turnaround `F_turn² = 2 ρ E_res` (`0` square roots). -/
-def turnaroundForceSq {K : Type*} [Field K] (ρ E_res : K) : K :=
+def turnaroundForceSq {K : Type*} [CommRing K] (ρ E_res : K) : K :=
   2 * ρ * E_res
 
 /-- **Stiffened rebound wall comparison (`0 < ρ ≤ ρ_fold`, `0 < E_res`).** -/
@@ -1189,7 +1189,7 @@ On the triangular bipyramid `Σ(Δ_amphi²) = Δ₊³ ∪_{Δ_amphi²} Δ₋³` 
 1. Both `v₁`-rooted 3-kite products equal the shared equatorial holonomy `H_eq = holonomy [b₁₂, b₂₃, b₃₁]`;
 2. Their oriented closed 6-face bipyramid boundary cancels (`K₊ * K₋⁻¹ = 1`);
 3. Each axial 2-edge lens holonomy `L₁₂ = K_{+,12} * K_{-,12}⁻¹` vanishes when `g_{+i} = g_{-i}`
-   and measures the chiral/anti-chiral spoke mismatch across `Δ_amphi²`! -/
+   and isolates the chiral/anti-chiral spoke mismatch `b₁₂ (g_{+,2}⁻¹ g_{+,1}) (g_{-,1}⁻¹ g_{-,2}) b₁₂⁻¹` across `Δ_amphi²`! -/
 theorem bipyramid_yekutieli_holonomy_split {G : Type*} [Group G]
     (g_pos_1 g_pos_2 g_pos_3 g_neg_1 g_neg_2 g_neg_3 b₁₂ b₂₃ b₃₁ : G) :
     let K_pos_12 := g_pos_1⁻¹ * holonomy [g_pos_1, b₁₂, g_pos_2⁻¹] * g_pos_1

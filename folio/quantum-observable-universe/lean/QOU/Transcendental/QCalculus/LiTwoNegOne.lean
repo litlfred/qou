@@ -1,6 +1,4 @@
-import QOU.Transcendental.QCalculus.ComplexDilogBridge
-import QOU.Transcendental.MathlibExt.AlternatingZetaTwoReal
-import QCalculus.ComplexDilogarithmBoundary
+import QOU.Transcendental.QCalculus.LiTwoNegOne.CLiTwoNegOne
 
 /-!
 # `Li₂(−1) = −π²/12`, real and complex
@@ -22,26 +20,18 @@ applies — and needs boundary values from off the cut.
 
 **The 5₂ sum rule is PROVED**: `QOU.QBeta.FiveTwoComplexPentagon.fiveTwo_saddle_sum_rule`
 and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms.
+
+The earlier steps of this file are a chain of modules under `LiTwoNegOne/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T1 cLiTwoExt_neg_one
 -/
 
 namespace QOU.Archimedean
+open _root_.DilogReflection
 
-open Real Complex QOU.MathlibExt QOU.QPochhammer
-
-/-- **`LiTwo(−1) = −π²/12`.** The corpus's series at `x = −1` is exactly the
-alternating `ζ(2)`, termwise. -/
-theorem LiTwo_neg_one : LiTwo (-1) = -(π ^ 2 / 12) := by
-  unfold LiTwo
-  exact hasSum_alternating_zeta_two.tsum_eq
-
-/-- The same for the complex series, through `cLiTwo_ofReal`. -/
-theorem cLiTwo_neg_one : cLiTwo (-1) = -((π : ℂ) ^ 2 / 12) := by
-  have h : ((-1 : ℝ) : ℂ) = (-1 : ℂ) := by norm_num
-  have := cLiTwo_ofReal (-1)
-  rw [h, LiTwo_neg_one] at this
-  rw [this]
-  push_cast
-  ring
+open Real Complex QOU.MathlibExt _root_.QPochhammer
+open _root_.MathlibExt
 
 /-- **The continuation's value at `−1`**, which is what the Landen argument
 consumes. `−1` is on the boundary of the disc, so this needs

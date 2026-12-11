@@ -12,12 +12,12 @@
   ],
   "label": "rem:mtower-derivation-gap",
   "kind": "remark",
-  "title": "What the mass tower does not yet derive",
+  "title": "Inputs the mass tower does not yet derive",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-mass-endomorphism-tower",
     "papers/quantum-observable-universe/blocks/def-mass-identity",
     "papers/quantum-observable-universe/blocks/prop-mtower-radial-trace-log",
-    "papers/quantum-observable-universe/blocks/conj-mtower-verma-origin",
+    "papers/quantum-observable-universe/blocks/prop-mtower-verma-origin",
     "papers/quantum-observable-universe/blocks/def-mass-tower-su-q2-valued",
     "papers/quantum-observable-universe/blocks/prop-mass-states-classification"
   ],

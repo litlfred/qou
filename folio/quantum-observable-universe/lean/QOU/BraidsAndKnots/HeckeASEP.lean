@@ -3,7 +3,6 @@ import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Data.Fintype.Prod
 import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
 
@@ -20,7 +19,7 @@ acting on columns. It is `q` on `00` and `11`, and on the one-particle block it 
 
   `σ e₀₁ = (q − q⁻¹) e₀₁ + q⁻¹ e₁₀`,   `σ e₁₀ = q e₀₁`.
 
-Results, all over a generic field `K` (§7c), with `q ≠ 0`:
+Results, all over any commutative ring `K` (§7c), with `q : Kˣ` and `/` read as `Ring.inverse`:
 
 1. `asepSigma_hecke`: `σ² = (q − q⁻¹)σ + 1`, the corpus Hecke quadratic.
 2. `asepSigma_colSum`: each column sums to `q`, so `σ/q` conserves probability.
@@ -52,38 +51,40 @@ namespace QOU.BraidsAndKnots.HeckeASEP
 
 open Matrix BigOperators
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- The corpus Hecke crossing on two exclusion sites, basis `00, 01, 10, 11`. -/
-def asepSigma (q : K) : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) K :=
+def asepSigma (q : Kˣ) : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) K :=
   Matrix.of fun i j =>
-    if i = j ∧ i.1 = i.2 then q
-    else if i = (0, 1) ∧ j = (0, 1) then q - q⁻¹
-    else if i = (1, 0) ∧ j = (0, 1) then q⁻¹
-    else if i = (0, 1) ∧ j = (1, 0) then q
+    if i = j ∧ i.1 = i.2 then (q : K)
+    else if i = (0, 1) ∧ j = (0, 1) then (q : K) - ((q⁻¹ : Kˣ) : K)
+    else if i = (1, 0) ∧ j = (0, 1) then ((q⁻¹ : Kˣ) : K)
+    else if i = (0, 1) ∧ j = (1, 0) then (q : K)
     else 0
 
 /-- **Hecke quadratic.** `σ² = (q − q⁻¹)σ + 1` for the two-site ASEP crossing. -/
-theorem asepSigma_hecke (q : K) (hq : q ≠ 0) :
-    asepSigma q * asepSigma q = (q - q⁻¹) • asepSigma q + 1 := by
+theorem asepSigma_hecke (q : Kˣ) :
+    asepSigma q * asepSigma q = ((q : K) - ((q⁻¹ : Kˣ) : K)) • asepSigma q + 1 := by
   ext ⟨a, b⟩ ⟨c, d⟩
   fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases d <;>
     simp [asepSigma, Matrix.mul_apply, Fintype.sum_prod_type, Fin.sum_univ_two] <;>
-    field_simp <;> ring
+    first
+    | ring1
+    | linear_combination Units.mul_inv q
 
 /-- **Stochastic normalisation.** Every column of `σ` sums to `q`, so `σ / q` is a
 probability-conserving one-step update. -/
-theorem asepSigma_colSum (q : K) (j : Fin 2 × Fin 2) :
-    ∑ i, asepSigma q i j = q := by
+theorem asepSigma_colSum (q : Kˣ) (j : Fin 2 × Fin 2) :
+    ∑ i, asepSigma q i j = (q : K) := by
   obtain ⟨c, d⟩ := j
   fin_cases c <;> fin_cases d <;>
     simp [asepSigma, Fintype.sum_prod_type, Fin.sum_univ_two]
 
-/-- **Hop ratio `q²`.** The amplitude of `10 → 01` over that of `01 → 10`. -/
-theorem asepSigma_hop_ratio (q : K) (hq : q ≠ 0) :
-    asepSigma q (0, 1) (1, 0) / asepSigma q (1, 0) (0, 1) = q ^ 2 := by
+/-- **Hop ratio `q²`.** The amplitude of `10 → 01` is `q²` times that of `01 → 10`. -/
+theorem asepSigma_hop_ratio (q : Kˣ) :
+    asepSigma q (0, 1) (1, 0) = (q : K) ^ 2 * asepSigma q (1, 0) (0, 1) := by
   simp [asepSigma]
-  field_simp
+  linear_combination (-(q : K)) * Units.mul_inv q
 
 /-- Per-site weight `diag(1, t)`: a particle carries weight `t`. -/
 def siteWeight (t : K) (c : Fin 2) : K := if c = 0 then 1 else t
@@ -93,63 +94,67 @@ def markovPartialTrace (t : K) (M : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) K) 
     Matrix (Fin 2) (Fin 2) K :=
   Matrix.of fun a b => ∑ c, M (a, c) (b, c) * siteWeight t c
 
-lemma markovPartialTrace_asepSigma (q t : K) :
+lemma markovPartialTrace_asepSigma (q : Kˣ) (t : K) :
     markovPartialTrace t (asepSigma q) =
-      !![q + (q - q⁻¹) * t, 0; 0, q * t] := by
+      !![(q : K) + ((q : K) - ((q⁻¹ : Kˣ) : K)) * t, 0; 0, (q : K) * t] := by
   ext a b
   fin_cases a <;> fin_cases b <;>
     simp [markovPartialTrace, asepSigma, siteWeight, Fin.sum_univ_two]
 
 /-- **The Markov property forces the particle weight to equal the hop ratio.**
 The partial trace of the crossing is a scalar matrix iff `t = q²`. -/
-theorem markovPartialTrace_scalar_iff (q t : K) (hq : q ≠ 0) :
+theorem markovPartialTrace_scalar_iff (q : Kˣ) (t : K) :
     (∃ s : K, markovPartialTrace t (asepSigma q) = s • (1 : Matrix (Fin 2) (Fin 2) K)) ↔
-      t = q ^ 2 := by
+      t = (q : K) ^ 2 := by
   rw [markovPartialTrace_asepSigma]
+  have hqq : (q : K) * ((q⁻¹ : Kˣ) : K) = 1 := Units.mul_inv q
   constructor
   · rintro ⟨s, hs⟩
     have h00 := congrFun (congrFun hs 0) 0
     have h11 := congrFun (congrFun hs 1) 1
     simp at h00 h11
-    have : q + (q - q⁻¹) * t = q * t := by rw [h00, h11]
-    field_simp at this
-    linear_combination -this
+    have : (q : K) + ((q : K) - ((q⁻¹ : Kˣ) : K)) * t = (q : K) * t := by rw [h00, h11]
+    linear_combination (-(q : K)) * this - t * hqq
   · rintro rfl
-    refine ⟨q * q ^ 2, ?_⟩
+    refine ⟨(q : K) * (q : K) ^ 2, ?_⟩
     ext a b
-    fin_cases a <;> fin_cases b <;> simp <;> field_simp <;> ring
+    fin_cases a <;> fin_cases b <;> simp <;>
+      first | ring1 | linear_combination (-(q : K)) * hqq
 
 /-- **Convention D.** At the forced weight `t = q²`, the normalised partial trace
-`(q·t)/(1 + t)` equals `z_D = q³/(q²+1)`. -/
-theorem markovPartialTrace_zD (q : K) (h2 : q ^ 2 + 1 ≠ 0) :
-    markovPartialTrace (q ^ 2) (asepSigma q) 1 1 / (1 + q ^ 2) = q ^ 3 / (q ^ 2 + 1) := by
+`(q·t)/(1 + t)` equals `z_D = q³/(q²+1)` (`/` is `Ring.inverse`). -/
+theorem markovPartialTrace_zD (q : Kˣ) :
+    markovPartialTrace ((q : K) ^ 2) (asepSigma q) 1 1 * Ring.inverse (1 + (q : K) ^ 2) =
+      (q : K) ^ 3 * Ring.inverse ((q : K) ^ 2 + 1) := by
   rw [markovPartialTrace_asepSigma]
   simp
   rw [add_comm (1 : K)]
-  field_simp
+  ring
 
 /-- **Bernoulli density.** The forced weight, normalised, is `ρ_D = q²/(1+q²) = z_D/q`. -/
-theorem bernoulli_density_eq (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
-    q ^ 2 / (1 + q ^ 2) = (q ^ 3 / (q ^ 2 + 1)) / q := by
+theorem bernoulli_density_eq (q : Kˣ) :
+    (q : K) ^ 2 * Ring.inverse (1 + (q : K) ^ 2) =
+      ((q : K) ^ 3 * Ring.inverse ((q : K) ^ 2 + 1)) * ((q⁻¹ : Kˣ) : K) := by
   rw [add_comm (1 : K)]
-  field_simp
+  linear_combination (-((q : K) ^ 2 * Ring.inverse ((q : K) ^ 2 + 1))) * Units.mul_inv q
 
 /-- **XXZ anisotropy.** Rates `p = 1`, `r = q⁻²` give `Δ = (p + r)/(2√(pr)) = [2]_q / 2`,
-written with `√(pr) = q⁻¹`. -/
-theorem xxz_anisotropy_eq (q : K) (hq : q ≠ 0) (h2 : (2 : K) ≠ 0) :
-    (1 + (q⁻¹) ^ 2) / (2 * q⁻¹) = (q + q⁻¹) / 2 := by
-  field_simp
+written with `√(pr) = q⁻¹` and `/` as `Ring.inverse`. -/
+theorem xxz_anisotropy_eq (q : Kˣ) :
+    (1 + ((q⁻¹ : Kˣ) : K) ^ 2) * Ring.inverse (2 * ((q⁻¹ : Kˣ) : K)) =
+      ((q : K) + ((q⁻¹ : Kˣ) : K)) * Ring.inverse 2 := by
+  rw [Ring.mul_inverse_rev' (Commute.all _ _), Ring.inverse_unit, inv_inv]
+  linear_combination (Ring.inverse (2 : K) * ((q⁻¹ : Kˣ) : K)) * Units.mul_inv q
 
 /-- **Infinite-volume one-particle gap.** `(1 + q⁻²) − 2q⁻¹ = (1 − q⁻¹)²`. -/
-theorem gap_limit_eq (q : K) :
-    (1 + (q⁻¹) ^ 2) - 2 * q⁻¹ = (1 - q⁻¹) ^ 2 := by
+theorem gap_limit_eq (q : Kˣ) :
+    (1 + ((q⁻¹ : Kˣ) : K) ^ 2) - 2 * ((q⁻¹ : Kˣ) : K) = (1 - ((q⁻¹ : Kˣ) : K)) ^ 2 := by
   ring
 
 /-- **The gap is `ℏ_q²`.** With the corpus `ℏ_q = (q − 1)/q`, the infinite-volume
 one-particle gap `(√p − √r)² = (1 − q⁻¹)²` of the stochastic crossing is `ℏ_q²`. -/
-theorem gap_limit_eq_hbar_sq (q : K) (hq : q ≠ 0) :
-    (1 + (q⁻¹) ^ 2) - 2 * q⁻¹ = ((q - 1) / q) ^ 2 := by
-  field_simp
-  ring
+theorem gap_limit_eq_hbar_sq (q : Kˣ) :
+    (1 + ((q⁻¹ : Kˣ) : K) ^ 2) - 2 * ((q⁻¹ : Kˣ) : K) = (((q : K) - 1) * ((q⁻¹ : Kˣ) : K)) ^ 2 := by
+  linear_combination (2 * ((q⁻¹ : Kˣ) : K) - (q : K) * ((q⁻¹ : Kˣ) : K) - 1) * Units.mul_inv q
 
 end QOU.BraidsAndKnots.HeckeASEP

@@ -54,7 +54,7 @@ namespace QOU.Electromagnetism.DiscreteAmpere
 
 open Matrix
 
-variable {K : Type*} [Field K] {V E F : Type*} [Fintype E] [Fintype F]
+variable {K : Type*} [CommRing K] {V E F : Type*} [Fintype E] [Fintype F]
 
 /-- **Total current on a closed surface vanishes.** If each column of `d₁` sums to zero (each
 edge bounds two faces with opposite orientation), then Ampère's law `d₁ B = I` forces
@@ -116,7 +116,7 @@ theorem ampere_energy_split (d1 : Matrix F E K) (u : F → K) (h : E → K)
 /-- **Thomson's principle for Ampère.** Over an ordered field, the Biot–Savart field has the
 least energy among all fields `d₁ᵀ u + h` with `d₁ h = 0` (all of which satisfy the same
 Ampère law, since `d₁ (d₁ᵀ u + h) = d₁ d₁ᵀ u`). -/
-theorem ampere_energy_min {L : Type*} [Field L] [LinearOrder L] [IsStrictOrderedRing L]
+theorem ampere_energy_min {L : Type*} [CommRing L] [LinearOrder L] [IsStrictOrderedRing L]
     (d1 : Matrix F E L) (u : F → L) (h : E → L) (hh : d1 *ᵥ h = 0) :
     (d1ᵀ *ᵥ u) ⬝ᵥ (d1ᵀ *ᵥ u) ≤ (d1ᵀ *ᵥ u + h) ⬝ᵥ (d1ᵀ *ᵥ u + h) := by
   rw [ampere_energy_split d1 u h hh]

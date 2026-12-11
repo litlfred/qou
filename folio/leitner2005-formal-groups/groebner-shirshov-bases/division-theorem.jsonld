@@ -25,6 +25,7 @@
     "normal-forms",
     "freeness"
   ],
+  "leanRef": "ugb:UGB.UnitalGroebner.MainTheorem.theorem2_free",
   "text": "division-theorem.md",
   "provenance": "authored"
 }

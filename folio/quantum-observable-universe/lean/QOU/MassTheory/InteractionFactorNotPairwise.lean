@@ -34,7 +34,7 @@ set_option autoImplicit false
 
 namespace QOU.Mass.InteractionFactorNotPairwise
 
-open QOU.Mass.PairwiseCumulantVanishing
+open PairwiseCumulantVanishing
 open QOU.Mass.InteractionFactorAlgebraicCore
 
 /-- An interaction factor assigned **per pair** in a strictly ordered commutative

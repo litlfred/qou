@@ -34,7 +34,7 @@ selected; that is the conjecture class.
 
 namespace QOU.Nuclear.JunctionIsospinSign
 
-open Equiv Equiv.Perm QOU.MassTheory QOU.Nuclear.BondWordOptions
+open Equiv Equiv.Perm _root_.OrbitCount QOU.Nuclear.BondWordOptions
 
 set_option maxRecDepth 100000
 

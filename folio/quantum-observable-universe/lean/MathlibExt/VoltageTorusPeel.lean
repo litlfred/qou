@@ -1,7 +1,7 @@
 import MathlibExt.VoltageRestrict
 
 /-!
-# `QOU.RiemannSurface.VoltageMonodromy` — unbranched systems under one peel
+# `VoltageGraph` — unbranched systems under one peel
 
 Thread "Close the Bring surface gaps", bean `qou-gu23`, torus input (owner card 2026-12-04
 00:57Z, "A. Prove it in Lean").
@@ -32,10 +32,10 @@ No `sorry`, no axiom, no `native_decide`.
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
-namespace QOU.RiemannSurface.VoltageMonodromy
+namespace VoltageGraph
 
-open Equiv Function QOU.RiemannSurface.VoltageLift QOU.RiemannSurface.CombinatorialMapQuotient
-open QOU.MathlibExt.HypermapEuler (numCycles numComp compRel compRel_of_mem rs rt rr)
+open Equiv Function VoltageLift CombinatorialMapQuotient
+open Hypermap (numCycles numComp compRel compRel_of_mem rs rt rr)
 
 /-! ## 1. Lists and commuting generators -/
 
@@ -397,4 +397,4 @@ theorem hol_le_join (ha : s.τ a ≠ a) (hsep : ¬ (s.peel a).comp a (s.pb a)) (
 
 end Sys
 
-end QOU.RiemannSurface.VoltageMonodromy
+end VoltageGraph

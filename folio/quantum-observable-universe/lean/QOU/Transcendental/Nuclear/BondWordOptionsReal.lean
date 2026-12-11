@@ -7,7 +7,7 @@ import QOU.Transcendental.MassTheory.ClassicalLogBindingCycleCount
 
 namespace QOU.Nuclear.BondWordOptions
 
-open Equiv Equiv.Perm QOU.MassTheory QOU.MassTheory.ClassicalLogBindingCycleCount
+open Equiv Equiv.Perm _root_.OrbitCount QOU.MassTheory.ClassicalLogBindingCycleCount
 
 /-- Classical (Schur–Weyl) trace of a transposition on two strands over `ℝ`. -/
 theorem classicalTrace_transposition :
@@ -25,7 +25,8 @@ theorem interface_letter_classical_drop :
 /-- **Option D exactly: `L₂(e) = log [2]_q`** for real `q > 0`. -/
 theorem logDrop_cupcap {q : ℝ} (hq : 0 < q) :
     -Real.log (tr2 q q (-1)) = Real.log (q + q⁻¹) := by
-  rw [tr2_cupcap hq.ne' (by positivity), one_div, Real.log_inv, neg_neg]
+  rw [tr2_cupcap (isUnit_iff_ne_zero.mpr hq.ne') (isUnit_iff_ne_zero.mpr (by positivity)),
+    Ring.inverse_eq_inv', Real.log_inv, neg_neg]
 
 /-- **Option C exactly: `L₂(T) = log [2]_q − log (1 + h²/2)`** for real `q > 0`. -/
 theorem logDrop_Tz {q : ℝ} (hq : 0 < q) :
@@ -35,7 +36,10 @@ theorem logDrop_Tz {q : ℝ} (hq : 0 < q) :
   have hqq : 0 < q + q⁻¹ := by positivity
   have hx : 0 < 1 + (q - q⁻¹) ^ 2 / 2 := by positivity
   have key : tr2 q (-(q - q⁻¹) / 2) 1 = (1 + (q - q⁻¹) ^ 2 / 2) / (q + q⁻¹) := by
-    rw [(tr2_Tz hq.ne' h2.ne' two_ne_zero).1]; field_simp; ring
+    have h := (tr2_Tz (isUnit_iff_ne_zero.mpr hq.ne') (isUnit_iff_ne_zero.mpr h2.ne')
+      (isUnit_iff_ne_zero.mpr two_ne_zero)).1
+    simp only [Ring.inverse_eq_inv'] at h
+    rw [show -(q - q⁻¹) / 2 = -(q - q⁻¹) * 2⁻¹ by ring, h]; field_simp; ring
   rw [key, Real.log_div hx.ne' hqq.ne']; ring
 
 section ClassicalLogOptionA

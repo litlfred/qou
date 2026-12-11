@@ -7,5 +7,3 @@ $$
 $$
 
 where the isomorphism is the splitting of the jet sequence $0 \to T^*M \otimes \mathcal{S} \to J^1\mathcal{S} \to \mathcal{S} \to 0$ given by $j^1_x s \mapsto (s(x), \nabla^A s(x))$. The connection $\nabla'$ preserves the metric $g \oplus (g_M^{-1} \otimes g)$ and so reduces to $\mathcal{S}'$. That $(\mathbf{C}, \tilde\varTheta, G, \mathcal{S}')$ satisfies the analytic conditions of an archimedean quantum observable universe is not asserted.
-
-Dimension preservation is one of the **defining conditions** of a jet prolongation, not a consequence of the others: `prolonged` and `base` are independent data, so nothing forces their CR dimensions to agree except the condition itself. The statement returns that condition under a readable name and derives nothing. Read the statement as fixing what a prolongation *is*, not as a corollary of the construction.

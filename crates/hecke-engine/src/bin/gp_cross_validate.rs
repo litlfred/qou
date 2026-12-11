@@ -251,7 +251,16 @@ fn main() {
     // (fixed in PR #725 per Copilot review: prior `1.10977…` literal
     // was a typo, making cross-validation tautologically agree at
     // the wrong q.)
-    let q_str_50dps = "1.10997859555418057528159407960950937799328227995870";
+    // Now SOLVED (issue #11247): the CODATA-2018 muon derivation. The typed
+    // literal it replaces ended "...995870"; the true 51st digit is 9
+    // (value ...9958686...), so this is a last-digit precision fix, nothing more.
+    // Still the 2018 muon pin, not the 2022 one or the proton production default;
+    // moving it is a separate decision.
+    let q_str_owned = qou_constants::q0::decimal(
+        &qou_constants::q0::muon_with(320, qou_constants::codata2018::MMU_OVER_ME.value),
+        51,
+    );
+    let q_str_50dps = q_str_owned.as_str();
     let mut worst: f64 = 0.0;
     let mut worst_mpfr: f64 = 0.0;
     let mut failures = 0_usize;

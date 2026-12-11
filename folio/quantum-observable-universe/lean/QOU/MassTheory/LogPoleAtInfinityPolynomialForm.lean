@@ -30,7 +30,8 @@ vanishes, and at `s = 0`, `θ(a)(v) = 0` (`form_eq_zero_of_logPole_on_lines`).
 What this does **not** do: it does not prove regularity at infinity for the Lagrangian connection;
 that stays a modelling input (the same one `BridgeAP2Regular` names). It replaces Reeb invariance
 and the uncontrolled pole order of `B` by that input. No empirical number enters. Base ring: any
-infinite field (§7c).
+integral domain with infinitely many units (§7c, bean qou-8318); over a field that is any
+infinite field.
 
 -- Ref: [deligne1970] Deligne, Équations différentielles à points singuliers réguliers, LNM 163,
 --   Ch. II §4 (regular singularity along the divisor at infinity).
@@ -40,31 +41,32 @@ namespace QOU.Mass.LogPoleInfinity
 
 open Polynomial
 
-variable {K : Type*} [Field K] [Infinite K]
+variable {K : Type*} [CommRing K] [IsDomain K] [Infinite Kˣ]
 
 /-- **A polynomial `p(s) ds` with a log pole at `s = ∞` is zero.** The log pole is
-`p(1/w) = w · r(w)` for `w ≠ 0`, with `r` a polynomial (regular at `w = 0`). -/
+`p(1/w) = w · r(w)` for every unit `w`, with `r` a polynomial (regular at `w = 0`). Over a field,
+the units are the nonzero elements and `Kˣ` is infinite iff `K` is. -/
 theorem eq_zero_of_logPole_at_infinity (p r : K[X])
-    (h : ∀ w : K, w ≠ 0 → p.eval w⁻¹ = w * r.eval w) : p = 0 := by
+    (h : ∀ w : Kˣ, p.eval (↑w⁻¹ : K) = (w : K) * r.eval (w : K)) : p = 0 := by
   by_contra hp
   set d := p.natDegree
-  -- the reversed polynomial agrees with `X^(d+1) * r` off zero
-  have hagree : ∀ w : K, w ≠ 0 → p.reverse.eval w = (X ^ (d + 1) * r).eval w := by
-    intro w hw
-    letI : Invertible w⁻¹ := invertibleOfNonzero (inv_ne_zero hw)
-    have key := eval₂_reverse_mul_pow (RingHom.id K) w⁻¹ p
-    have hinv : (⅟(w⁻¹) : K) = w := by
-      rw [invOf_eq_inv, inv_inv]
-    rw [hinv, ← eval, ← eval, h w hw] at key
+  -- the reversed polynomial agrees with `X^(d+1) * r` on the units
+  have hagree : ∀ w : Kˣ, p.reverse.eval (w : K) = (X ^ (d + 1) * r).eval (w : K) := by
+    intro w
+    letI : Invertible (↑w⁻¹ : K) := ⟨(w : K), w.mul_inv, w.inv_mul⟩
+    have key := eval₂_reverse_mul_pow (RingHom.id K) (↑w⁻¹ : K) p
+    have hinv : (⅟(↑w⁻¹ : K) : K) = w := rfl
+    rw [hinv, ← eval, ← eval, h w] at key
     rw [eval_mul, eval_pow, eval_X]
-    have : p.reverse.eval w = w * r.eval w * w ^ d := by
-      calc p.reverse.eval w = p.reverse.eval w * ((w⁻¹) ^ d * w ^ d) := by
-            rw [← mul_pow, inv_mul_cancel₀ hw, one_pow, mul_one]
-        _ = w * r.eval w * w ^ d := by rw [← mul_assoc, key]
+    have : p.reverse.eval (w : K) = (w : K) * r.eval (w : K) * (w : K) ^ d := by
+      calc p.reverse.eval (w : K) = p.reverse.eval (w : K) * ((↑w⁻¹ : K) ^ d * (w : K) ^ d) := by
+            rw [← mul_pow, w.inv_mul, one_pow, mul_one]
+        _ = (w : K) * r.eval (w : K) * (w : K) ^ d := by rw [← mul_assoc, key]
     rw [this]; ring
-  have hinf : {w : K | p.reverse.eval w = (X ^ (d + 1) * r).eval w}.Infinite := by
-    refine Set.Infinite.mono (fun w (hw : w ∈ ({0}ᶜ : Set K)) => hagree w hw) ?_
-    exact (Set.finite_singleton (0 : K)).infinite_compl
+  have hinf : {x : K | p.reverse.eval x = (X ^ (d + 1) * r).eval x}.Infinite := by
+    refine Set.Infinite.mono (fun x (hx : x ∈ Set.range ((↑) : Kˣ → K)) => ?_) ?_
+    · obtain ⟨w, rfl⟩ := hx; exact hagree w
+    · exact Set.infinite_range_of_injective Units.val_injective
   have heq := eq_of_infinite_eval_eq _ _ hinf
   have hc := congrArg (fun f : K[X] => f.coeff 0) heq
   have hX : (X ^ (d + 1) * r).coeff 0 = 0 := by
@@ -80,7 +82,7 @@ form at `z` on the tangent vector `u`. Along each line `z = a + s v` its coeffic
 theorem form_eq_zero_of_logPole_on_lines {n : ℕ} (θ : (Fin n → K) → (Fin n → K) → K)
     (P R : (Fin n → K) → (Fin n → K) → K[X])
     (hline : ∀ a v (s : K), (P a v).eval s = θ (a + s • v) v)
-    (hlog : ∀ a v (w : K), w ≠ 0 → (P a v).eval w⁻¹ = w * (R a v).eval w) :
+    (hlog : ∀ a v (w : Kˣ), (P a v).eval (↑w⁻¹ : K) = (w : K) * (R a v).eval (w : K)) :
     ∀ a v, θ a v = 0 := by
   intro a v
   have h0 := eq_zero_of_logPole_at_infinity (P a v) (R a v) (hlog a v)

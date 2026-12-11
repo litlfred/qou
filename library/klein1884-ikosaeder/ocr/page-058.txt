@@ -1,0 +1,57 @@
+I, 2. Einführung von = + iy. 49
+
+eine invariante Form, und zwar, wie ihr Grad zeigt, eine Grundform.
+Aber die allgemeine Grundform enthält, wie gesagt, nur einen wesent-
+lichen Parameter, während wir hier in A,:A,:A, deren zwei vor uns
+haben. Wir schliessen daraus, dass es zur Darstellung aller Grund-
+formen bereits genügt, die linearen Combinationen
+
+A,Fn+A,F%
+in Betracht zu ziehen, dass also zwischen F,, Fy, F, eine Identität
+bestehen muss:
+(36) ‚OFn + AOFr +1OFn —
+Indem wir uns immer F% vermöge dieser lenkt eliminirt denken,
+haben wir schliesslich als Ausdruck der allgemeinsten invarianten Form:
+
+Eu) Frl rr. |] a0rı + 10F%),
+
+wo die positiven ganzen Zahlen «, ß, y und die Parameter A®, AQ
+durchaus willkürlich sind.
+
+Beim Dieder gestaltet sich die ganze hiermit besprochene Theorie
+auf Grund der in $ 4 festgestellten Lage des Coordinatensystems noch
+so einfach, dass wir unmittelbar das Resultat hinschreiben können.
+
+Wir haben
+N=-n va,-2, u —n
+
+und finden dementsprechend:
+(38) F= + ‚ R= a ‚ B=4%
+
+F,=0 die Ecken des Dieders, F, =0 die Kantenhalbirungspunkte,
+= 0) das Paar der Pole vorstellt. Zwischen F,, F,, F, besteht dann
+
+in Uebereinstimmung mit (36) die Identität:
+
+(39) F?—PF2—- F=
+
+Was Tetraeder, Oktaeder und Ikosaeder RN so erfordert bei ihnen
+
+die Aufstellung der ausgezeichneten Grundformen besondere Ueber-
+
+legungen, zu denen wir uns nunmehr hinwenden*).
+
+*) Die bei den einzelnen Fällen in Betracht kommenden Formen F\,F,,F,
+zusammen mit den zwischen ihnen stattfindenden Relationen finden sich zum ersten
+Male bei Hm. Schwarz in dessen Abhandlung: Ueber diejenigen Fälle, in denen
+die Gaussische Reihe F(«@, ß, y, x) eine algebraische Function ihres vierten Ele-
+mentes ist (Borchardt’s Journal Bd. 75 (1872), siehe auch vorläufige Mittheilung in
+der Züricher Vierteljahrschrift von 1871) berechnet. Wenn ich hier diese grund-
+legende Arbeit nur erst beiläufig citire, so geschieht es, weil die Gesichtspunkte
+derselben bei Behandlung der Formen F' zunächst ganz andere sind, als die unseren.
+Ihren Ausgangspunkt bilden gewisse Fragen aus der Theorie der conformen Ab-
+bildung, auf welche wir erst im folgenden Kapitel des Näheren eingehen können.
+Dagegen hat Hr. Schwarz weder die Gruppen linearer Substitationen, noch die
+sogleich bei uns hervortretende Beziehung zur Invariantentheorie.
+
+Klein, Gleichungen 5. Grades.

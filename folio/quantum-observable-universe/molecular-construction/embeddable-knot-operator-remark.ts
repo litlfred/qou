@@ -7,5 +7,6 @@ export default remark({
   tags: ["definition-commentary"],
   uses: [
     "def:embeddable-knot-operator",
+    "prop:bond-order-le-three",
   ],
 });

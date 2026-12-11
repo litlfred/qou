@@ -13,7 +13,7 @@ arbitrary.
 **Theorem** (`s5_free_hypermap_least_genus_four`). If such a hypermap is connected, its genus
 `g` satisfies `4 ≤ g`.
 
-Proof: the voltage converse (`VoltageRecover.toLiftEquiv`) identifies `(D, σ, τ)` with the voltage
+Proof: the voltage converse (`VoltageGraph.Recover.toLiftEquiv`) identifies `(D, σ, τ)` with the voltage
 lift of the quotient hypermap on `D/S₅`; cycle counts, component counts and the number of darts
 are carried across the identification; then `s5_voltage_least_genus_four_unconditional` applies.
 
@@ -24,9 +24,9 @@ set_option autoImplicit false
 
 namespace QOU.BringsSurface.S5MapLeastGenus
 
-open Equiv MulAction QOU.RiemannSurface.VoltageMonodromy QOU.RiemannSurface.VoltageLift
-  QOU.RiemannSurface.CombinatorialMapQuotient QOU.RiemannSurface.VoltageRecover
-open QOU.MathlibExt.HypermapEuler (numCycles numComp compRel compRel_of_stab compRel_of_mem stab
+open Equiv MulAction VoltageGraph VoltageLift
+  CombinatorialMapQuotient VoltageGraph.Recover
+open Hypermap (numCycles numComp compRel compRel_of_stab compRel_of_mem stab
   euler)
 
 /-! ## 1. Transport along an equivalence -/

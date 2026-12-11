@@ -1,0 +1,54 @@
+in functionentheoretischem Sinne behandelt. 79
+
+(86) "tr ytaoy-=d,
+welche zwei Particularlösungen Yı, Y. hat, deren Quotient gleich un-
+serem Z ist, wir haben nur noch Formel 1), (34)
+EEE,
+v” Y »
+
+1
+21-5 zen: + ErRE e- +* 2EZ9Z
+
+zu setzen. Ich sage nun, dass unter diesen .Differentialgleichungen jedes-
+mal eine ist, welcher die Wurzeln z,, 2, unseres Formenproblems genügen.
+In der That können wir wieder von vornherein erkennen, dass die 2,, 2)
+Partieularlösungen einer linearen Differentialgleichung zweiter Ordnung
+mit rationalen Coefficienten sein müssen. Seien nämlich z,°, 2, zwei zu-
+sammengehörige Zweige unserer Functionen, so drücken sich beliebige
+andere Zweige als lineare homogene Functionen dieser 2,°, z,° aus. Sie
+genügen daher alle der folgenden Differentialgleichung:
+
+y y Y |
+Bde’ | z
+Tr FE
+
+|
+rn da,’ PR) !
+da dZ 2 |
+
+Hier schliessen wir nun sofort, dass sich die Coeffieienten, welche y”, y’, y
+bei Ausrechnung dieser Determinante erhalten, wie rationale Functionen
+von Z verhalten. Sie sind sogar ohne Weiteres selber rationale Functionen.
+Denn ersetzen wir 2,°, 2° durch irgend ein anderes Paar zusammen-
+gehöriger Zweige von 2, 22:
+aa + Ba", ya + 68),
+
+so bleiben diese Coeffieienten, weil @&ö — ßy vermöge der Definition der
+Formenprobleme immer gleich 1 ist, nach dem Determinantenmulti-
+plicationssatze überhaupt ungeändert.
+
+Es kommt jetzt darauf an, aus der Gesammtheit der Differential-
+gleichungen (36) die eine auszusuchen, welcher z, und 2, genügen. Es
+
+seien %,, 4, solche zwei Lösungen von (36), dass Dr =... 5o wollen
+
+wir vorab allgemein Ft rl )
+Ya) Yır Y
+SE rer
+
+berechnen. Wir gehen zu dem Zwecke von der Gleichung aus:
+. Fe) _z
+Fra)
+Indem wir dieselbe differentiiren und, wie oben, beachten, dass allemal
+F, von einem Zahlenfactor abgesehen die Functionaldeterminante von
+F, und F, ist, erhalten wir, unter c’ eine geeignete Constante verstanden:

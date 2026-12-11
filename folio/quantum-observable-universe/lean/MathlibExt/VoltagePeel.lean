@@ -2,12 +2,12 @@ import MathlibExt.VoltageMerge
 import MathlibExt.HypermapEuler
 
 /-!
-# `QOU.RiemannSurface.VoltageMonodromy` — one peel step of a voltage lift
+# `VoltageGraph` — one peel step of a voltage lift
 
 Thread "Close the Bring surface gaps", bean `qou-gu23`, step (iii) stage 2d.
 
 The reduction behind the genus-0 product-one relation follows the induction that proves the
-Euler relation (`HypermapEuler.euler`): it removes one transposition from `τ` at a time,
+Euler relation (`Hypermap.euler`): it removes one transposition from `τ` at a time,
 `τ = τ₁ · swap a b` with `b = τ⁻¹ a`. On the lifted darts this is `T = T₁ · t` with `t` the lift of
 `swap a b` carrying the voltage `c` from `a` to `b`. This file collects what one such step does.
 
@@ -27,10 +27,10 @@ No `sorry`, no axiom, no `native_decide`.
 
 set_option autoImplicit false
 
-namespace QOU.RiemannSurface.VoltageMonodromy
+namespace VoltageGraph
 
-open Equiv QOU.RiemannSurface.VoltageLift QOU.RiemannSurface.CombinatorialMapQuotient
-open QOU.MathlibExt.HypermapEuler (key key_of_rel key_of_not_rel key_eq_mk_of_rel key_swap_mul
+open Equiv VoltageLift CombinatorialMapQuotient
+open Hypermap (key key_of_rel key_of_not_rel key_eq_mk_of_rel key_swap_mul
   stab eq_of_sameCycle compRel compRel_of_stab compRel_of_mem rs rt rr
   sameCycle_swap_mul_of_not)
 
@@ -367,4 +367,4 @@ theorem fibre_of_hol (hH₁ : H₁ ≤ eqv G E) {g₀ : G} {e₀ : E}
 
 end Invariant
 
-end QOU.RiemannSurface.VoltageMonodromy
+end VoltageGraph

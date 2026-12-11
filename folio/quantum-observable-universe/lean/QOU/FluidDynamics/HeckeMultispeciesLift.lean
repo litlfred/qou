@@ -1,4 +1,4 @@
-import Mathlib.Data.Real.Basic
+import Mathlib.Algebra.Field.Basic
 import Mathlib.Data.Matrix.Basic
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Algebra.BigOperators.Fin
@@ -30,21 +30,25 @@ and `(lo, hi) → (hi, lo)` with probability `q⁻²` (the stochastic normalisat
   the cumulative densities `R₁ = ρ₁ + ρ₂`, `R₂ = ρ₂` (uncoupled Burgers equations).
 
 Nothing here selects a value of `ν_q`; no number is fitted.
+
+Base ring (§7c): every statement holds over any field `K`. No `ℝ`.
 -/
 
 namespace QOU.FluidDynamics.HeckeMultispeciesLift
 
 open Matrix
 
+variable {K : Type*} [Field K]
+
 /-- One-species stochastic bond tick (basis `00, 01, 10, 11`). -/
-noncomputable def tick2 (q : ℝ) : Matrix (Fin 4) (Fin 4) ℝ :=
+noncomputable def tick2 (q : K) : Matrix (Fin 4) (Fin 4) K :=
   !![1, 0, 0, 0;
      0, 1 - q⁻¹ ^ 2, 1, 0;
      0, q⁻¹ ^ 2, 0, 0;
      0, 0, 0, 1]
 
 /-- Two-species (three local states) stochastic bond tick. -/
-noncomputable def tick3 (q : ℝ) : Matrix (Fin 9) (Fin 9) ℝ :=
+noncomputable def tick3 (q : K) : Matrix (Fin 9) (Fin 9) K :=
   !![1, 0, 0, 0, 0, 0, 0, 0, 0;
      0, 1 - q⁻¹ ^ 2, 0, 1, 0, 0, 0, 0, 0;
      0, 0, 1 - q⁻¹ ^ 2, 0, 0, 0, 1, 0, 0;
@@ -56,7 +60,7 @@ noncomputable def tick3 (q : ℝ) : Matrix (Fin 9) (Fin 9) ℝ :=
      0, 0, 0, 0, 0, 0, 0, 0, 1]
 
 /-- The site swap `ab ↦ ba` on three local states. -/
-def swap3 : Matrix (Fin 9) (Fin 9) ℝ :=
+def swap3 : Matrix (Fin 9) (Fin 9) K :=
   !![1, 0, 0, 0, 0, 0, 0, 0, 0;
      0, 0, 0, 1, 0, 0, 0, 0, 0;
      0, 0, 0, 0, 0, 0, 1, 0, 0;
@@ -68,21 +72,21 @@ def swap3 : Matrix (Fin 9) (Fin 9) ℝ :=
      0, 0, 0, 0, 0, 0, 0, 0, 1]
 
 /-- Lumping by `a ↦ [a ≥ 1]` on both sites. -/
-def lump1 : Matrix (Fin 4) (Fin 9) ℝ :=
+def lump1 : Matrix (Fin 4) (Fin 9) K :=
   !![1, 0, 0, 0, 0, 0, 0, 0, 0;
      0, 1, 1, 0, 0, 0, 0, 0, 0;
      0, 0, 0, 1, 0, 0, 1, 0, 0;
      0, 0, 0, 0, 1, 1, 0, 1, 1]
 
 /-- Lumping by `a ↦ [a ≥ 2]` on both sites. -/
-def lump2 : Matrix (Fin 4) (Fin 9) ℝ :=
+def lump2 : Matrix (Fin 4) (Fin 9) K :=
   !![1, 1, 0, 1, 1, 0, 0, 0, 0;
      0, 0, 1, 0, 0, 1, 0, 0, 0;
      0, 0, 0, 0, 0, 0, 1, 1, 0;
      0, 0, 0, 0, 0, 0, 0, 0, 1]
 
 set_option maxHeartbeats 4000000 in
-theorem tick3_quadratic {q : ℝ} (hq : q ≠ 0) :
+theorem tick3_quadratic {q : K} (hq : q ≠ 0) :
     (q • tick3 q) * (q • tick3 q) = (q - q⁻¹) • (q • tick3 q) + 1 := by
   ext i j
   fin_cases i <;> fin_cases j <;>
@@ -90,35 +94,35 @@ theorem tick3_quadratic {q : ℝ} (hq : q ≠ 0) :
     first | (field_simp; done) | (field_simp; simp; done) | (field_simp; ring)
 
 set_option maxHeartbeats 4000000 in
-theorem tick3_symmetrised (q : ℝ) :
-    tick3 q + swap3 * tick3 q * swap3 = (1 - q⁻¹ ^ 2) • (1 : Matrix (Fin 9) (Fin 9) ℝ)
+theorem tick3_symmetrised (q : K) :
+    tick3 q + swap3 * tick3 q * swap3 = (1 - q⁻¹ ^ 2) • (1 : Matrix (Fin 9) (Fin 9) K)
       + (1 + q⁻¹ ^ 2) • swap3 := by
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [tick3, swap3] <;> ring
 
 set_option maxHeartbeats 4000000 in
-theorem tick3_lump1 (q : ℝ) : lump1 * tick3 q = tick2 q * lump1 := by
+theorem tick3_lump1 (q : K) : lump1 * tick3 q = tick2 q * lump1 := by
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [tick3, tick2, lump1]
 
 set_option maxHeartbeats 4000000 in
-theorem tick3_lump2 (q : ℝ) : lump2 * tick3 q = tick2 q * lump2 := by
+theorem tick3_lump2 (q : K) : lump2 * tick3 q = tick2 q * lump2 := by
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [tick3, tick2, lump2]
 
 /-- Euler Jacobian of the species currents `j₁ = c(R₁(1−R₁) − R₂(1−R₂))`,
 `j₂ = c R₂(1−R₂)` with `R₁ = ρ₁ + ρ₂`, `R₂ = ρ₂`, in `ρ` coordinates. -/
-def eulerJac (c ρ₁ ρ₂ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
+def eulerJac (c ρ₁ ρ₂ : K) : Matrix (Fin 2) (Fin 2) K :=
   !![c * (1 - 2 * (ρ₁ + ρ₂)), c * (1 - 2 * (ρ₁ + ρ₂)) - c * (1 - 2 * ρ₂);
      0, c * (1 - 2 * ρ₂)]
 
 /-- The change of variables `R = M ρ`. -/
-def cumul : Matrix (Fin 2) (Fin 2) ℝ := !![1, 1; 0, 1]
+def cumul : Matrix (Fin 2) (Fin 2) K := !![1, 1; 0, 1]
 
-theorem euler_jacobian_diag (c ρ₁ ρ₂ : ℝ) :
+theorem euler_jacobian_diag (c ρ₁ ρ₂ : K) :
     cumul * eulerJac c ρ₁ ρ₂
       = !![c * (1 - 2 * (ρ₁ + ρ₂)), 0; 0, c * (1 - 2 * ρ₂)] * cumul := by
   ext i j

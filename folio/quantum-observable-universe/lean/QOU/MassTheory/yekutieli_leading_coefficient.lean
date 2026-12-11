@@ -45,7 +45,7 @@ sorry-free** and progressively fewer inputs are axiomatised:
 This is a *rigorous conditional result*: verified by Lean modulo the named
 class instance standing in for the non-abelian Stokes machinery (which a
 full formalisation would build in
-[`QOU.MathlibExt.YekutieliIntegration`](../../MathlibExt/YekutieliIntegration.lean),
+[`YekutieliIntegration`](../../MathlibExt/YekutieliIntegration.lean),
 whose discrete holonomy / Stokes layer is already sorry-free).  It is **not**
 a claim that the categorical `H²`-class identity is derived (AGENTS.md
 "Axiomatization is NOT a Proof"); the raw `d_q²` non-vanishing (1), the
@@ -204,7 +204,7 @@ theorem leadingCoeff_C_mul_monicCheb [IsDomain R] (c : R) (n : ℕ) :
       generating polynomial is the raw `d_q²` curvature times the monic
       genus-filtration Chebyshev basis, `genusPoly = C κ_raw · monicCheb`.
       A future formalisation of the `d_q²` curvature could *discharge* this
-      by computing `genusPoly` (`QOU.MathlibExt.YekutieliIntegration`);
+      by computing `genusPoly` (`YekutieliIntegration`);
     * `raw_normalised` — the geometric data is unit-normalised so the top
       genus coordinate is `1` (`κ_raw = 1`), the irreducible normalisation.
 
@@ -281,5 +281,43 @@ theorem yekutieli_obstruction_ne_zero [IsDomain R]
     obstructionCoord d p ≠ 0 := by
   rw [obstructionCoord_eq_kappaRaw]
   exact yekutieliObstructionData_kappaRaw_ne_zero d hq_ne
+
+/-! ### The statement as written: Stokes expansion assumed, no normalisation -/
+
+/-- The statement's one assumption: the non-abelian Stokes expansion
+    `genusPoly = C κ_raw · p_{(p−1)/2}`, without the normalisation `κ_raw = 1`
+    that `YekutieliStokesNormalisation` also carries. -/
+-- Ref: [leitner2026] brings-surface/yekutieli-leading-coefficient.md
+class YekutieliStokesExpansion (R : Type*) [CommRing R]
+    (d : YekutieliObstructionData R) (p : ℕ) where
+  /-- The genus generating polynomial of the obstruction class. -/
+  genusPoly : R[X]
+  /-- Non-abelian Stokes expansion (assumed in the statement). -/
+  stokes_expansion :
+    genusPoly = Polynomial.C d.kappaRaw * monicCheb R ((p - 1) / 2)
+
+/-- The genus coordinate: the leading coefficient of the genus generating polynomial. -/
+-- Ref: [leitner2026] brings-surface/yekutieli-leading-coefficient.md
+noncomputable def genusCoord (d : YekutieliObstructionData R) (p : ℕ)
+    [e : YekutieliStokesExpansion R d p] : R :=
+  e.genusPoly.leadingCoeff
+
+/-- **Yekutieli leading coefficient** ([`lem:yekutieli-leading-coefficient`]),
+    as stated: under the Stokes expansion alone, (1) the genus coordinate is
+    `κ_raw` and is nonzero for `q ≠ 1`; (2) if moreover `κ_raw = 1`, it equals
+    the leading Chebyshev coefficient `1`. Unlike `yekutieli_leading_coefficient`,
+    item (1) does not assume the normalisation. -/
+-- Ref: [leitner2026] brings-surface/yekutieli-leading-coefficient.md
+theorem yekutieli_leading_coefficient_of_stokes [IsDomain R]
+    (d : YekutieliObstructionData R) (p : ℕ) (hq : d.q ≠ 1)
+    [e : YekutieliStokesExpansion R d p] :
+    (genusCoord d p = d.kappaRaw ∧ genusCoord d p ≠ 0) ∧
+    (d.kappaRaw = 1 → genusCoord d p = leadingChebyshev R p ∧ genusCoord d p = 1) := by
+  have hκ : genusCoord d p = d.kappaRaw := by
+    unfold genusCoord
+    rw [e.stokes_expansion, leadingCoeff_C_mul_monicCheb]
+  refine ⟨⟨hκ, hκ ▸ yekutieliObstructionData_kappaRaw_ne_zero d hq⟩, fun h1 => ?_⟩
+  have : genusCoord d p = 1 := hκ.trans h1
+  exact ⟨this.trans (leadingChebyshev_eq_one R p).symm, this⟩
 
 end QOU.MassTheory

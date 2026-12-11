@@ -5,7 +5,7 @@ export default proposition({
   title:
     "Neutral lepton-pair modular cancellation, torus-cut boundary partial trace, Gaussian regulator commensurability, and fifteen-strand mirror-doublet reduction",
   lean: {
-    ref: "qou:QOU.Nuclear.NineStrandConditionalDischarge.nine_strand_conditional_discharge_package",
+    ref: "qou:QOU.Nuclear.NineStrandConditionalDischarge.nine_strand_conditional_discharge_full_package",
     validation: "validated",
   },
   uses: [
@@ -23,7 +23,7 @@ export default proposition({
     "wenzl1988",
     "jimbo1986",
     "schwinger1948",
-    "thurston",
+    "thurston1978",
     "faddeev1995",
   ],
   computation: {
@@ -57,7 +57,7 @@ export default proposition({
         "Issue #10846 (working nine-strand conjectures C9-F, C9-H, and C9-Lambda Gaussian commensurability + 15-strand tritium mirror-doublet reduction). All seven statements are proved (`0 sorry`, `[CommRing R]`, `[IsStrictOrderedRing S]`, `0` transcendental tokens outside `QOU/Transcendental/`) in `QOU/Nuclear/NineStrandConditionalDischarge.lean`. " +
         "1. C9-F & C9-H reduced (not discharged; see the 2026-12-03 caveat) without non-unitary Markov-trace contradiction: `partial_tau_boundary_weight_drop` (`PartialTauBoundaryWeightDrop`) proves `chi_{(2,1)}(Delta_3) = 0` on `(2,1)` and applies `OpenStrandTraceUniqueness.tracial_eq_smul_trace` to force the unweighted post-tau module trace (`K_lep = I`, `f_lep X = X.trace`) on colour-singlet leptons while confined quarks retain the non-tracial pre-tau ribbon weight `K_q = diag(q, q^-1)`, eliminating the 2-bit post-hoc closure choice in `C9-F`; `neutral_lepton_pair_kms_weight_eq_one` proves `kmsChargeWeight q (1 + (-1)) = 1` and `kWeight q 3 6 = 1`, while `bflp_torus_cut_partial_trace_commRing` (Balasubramanian-Fliss-Leigh-Parrikar 2017 torus-cut bipartition) proves `tr_B(K_A (x) U_B rho_0 U_B^T) = K_A` for every orthogonal/isometric boundary operator `U_B^T U_B = 1`, instantiating `LeptonClosure 1 1` and `NineStrandHopfQuantum` (`E_Omega = 0`) simultaneously. " +
         "2. C9-Lambda Gaussian commensurability & Weyl-balanced G_q^sinh parity (`0` circular I_9): `gaussian_torus_and_octahedral_commensurability_commRing` and `gaussian_eisenstein_quadratic_disjoint_rat` prove over `Q` that `S^3 \\ B_3` (`8 D_2(i) = 8G`) and the square Hopf torus `C / Z[i]` (`det = 1`) live over `Q(i)` (`Delta = -4`), quadratically disjoint from Eisenstein `Q(sqrt(-3))` (`Delta = -3`, `V_tet = 1.01494`). `weyl_balanced_gq_sinh_bar_even_commRing` proves `u <-> u^-1` bar-evenness of `G_q^sinh`. At `85 dps` on the proton pin (`qbeta-nine-strand-stinespring-volume.witness.json`), `2 sinh(tau/2)`-normalized `G_q^sinh = 0.91615417` gives `Q_{beta^-}(n) = 0.78156011 MeV` (`-0.0989%`, conditional on `WeylBalancedFiniteQDilogScale`), `m_n = 939.564648 MeV` (`-0.823 ppm`), and `Delta m_{np} = 1.292559 MeV` (`-598.0 ppm`), whereas unshifted `PExp` is refuted (`+4.45%` to `+10.04%`, modulus `+7.27%`/`+7.42%`). " +
-        "3. Fifteen-strand `3H -> 3He + e^- + bar{nu}_e` mirror-doublet theorem (`fifteen_strand_tritium_qbeta_reduction`): under charge symmetry `chi_pp = chi_nn` on `K_3`, `Delta B_{strong+Tellegen} = 0` cancels identically, reducing `Q_{beta^-}(3H)` to `Q_{beta^-}(n) - Delta E_Coul(3He - 3H)` (`0.017805 MeV`, `-4.23%` vs `0.018592 MeV` at mirror Coulomb `0.763755 MeV`, `0.023730 MeV` [`+27.64%`] at `d_Bor` blob `0.75783 MeV`, and `0.046353 MeV` at `FccDiscretePoissonCoulomb` `0.735207 MeV` for `a_grid = lambda_bar_pi`; conditional on `TritiumMirrorCoulombClosure`).",
+        "3. Fifteen-strand `3H -> 3He + e^- + bar{nu}_e` mirror-doublet theorem (`fifteen_strand_tritium_qbeta_reduction`): under charge symmetry `chi_pp = chi_nn` on `K_3`, `Delta B_{strong+Tellegen} = 0` cancels identically, reducing `Q_{beta^-}(3H)` to `Q_{beta^-}(n) - Delta E_Coul(3He - 3H)` (`Q_{beta^-}(3H) = Q_{beta^-}(n) - (B(3H) - B(3He))` is kinematic, so the AME mirror split `0.763755 MeV`, giving `0.017805 MeV`, only restates the neutron row; scored on the production derived Coulomb at cell c = 1 `0.948167 MeV`: `-0.166607 MeV`, i.e. tritium predicted stable; with the owner-tapped cell c = q_0^2 (PR #11344) `0.769583 MeV`: `+0.011977 MeV`; `0.023730 MeV` [`+27.64%`] at `d_Bor` blob `0.75783 MeV`, and `0.046353 MeV` at `FccDiscretePoissonCoulomb` `0.735207 MeV` for `a_grid = lambda_bar_pi`; conditional on `StrongChargeSymmetryK3` (`chi_pp = chi_nn`), owner card 2026-12-04).",
     },
   ],
 });

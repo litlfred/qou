@@ -9,7 +9,8 @@ instead of real integrals).
 An ideal triangulation of a cusped hyperbolic 3-manifold with tetrahedron shapes
 `z : ι → F` defines the class `∑ᵢ [zᵢ]` in the pre-Bloch group `P(F)`. Its volume is
 the image of that class under a regulator. This file states the algebraic half of that
-recipe over an arbitrary field and an arbitrary additive target, with no analysis:
+recipe over an arbitrary commutative ring (shapes with `z` and `1 − z` units, Suslin's ring
+form; division is `Ring.inverse`) and an arbitrary additive target, with no analysis:
 
 * `shapeClass z = ∑ᵢ [zᵢ] ∈ P(F)`.
 * `shapeClass_pachner23`: replacing the three tetrahedra of shapes
@@ -56,7 +57,7 @@ set_option linter.unusedSectionVars false
 
 noncomputable section
 
-variable {F : Type*} [Field F] [DecidableEq F]
+variable {F : Type*} [CommRing F] [Nontrivial F] [DecidableEq F]
 
 /-- The class `[z] ∈ P(F)` of one tetrahedron of shape `z`. -/
 abbrev cls (z : F) : PreBloch F := (QuotientAddGroup.mk (gen z) : PreBloch F)
@@ -76,8 +77,8 @@ theorem fiveRel_mk_eq_zero {x y : F} (h : Admissible x y) :
 
 /-- **The five-term relation as a 3 ↔ 2 exchange of tetrahedra.** -/
 theorem three_eq_two {x y : F} (h : Admissible x y) :
-    cls x + cls (y / x) + cls ((1 - x) / (1 - y))
-      = cls y + cls ((1 - x⁻¹) / (1 - y⁻¹)) := by
+    cls x + cls (y * Ring.inverse x) + cls ((1 - x) * Ring.inverse (1 - y))
+      = cls y + cls ((1 - Ring.inverse x) * Ring.inverse (1 - Ring.inverse y)) := by
   have h5 := fiveRel_mk_eq_zero (F := F) h
   simp only [fiveRel, QuotientAddGroup.mk_add, QuotientAddGroup.mk_sub] at h5
   rw [← sub_eq_zero, ← h5]
@@ -88,8 +89,8 @@ untouched tetrahedra, the three-tetrahedron side and the two-tetrahedron side of
 have the same class in `P(F)`. -/
 theorem shapeClass_pachner23 {ι : Type*} [Fintype ι] (z : ι → F) {x y : F}
     (h : Admissible x y) :
-    shapeClass (Sum.elim z ![x, y / x, (1 - x) / (1 - y)])
-      = shapeClass (Sum.elim z ![y, (1 - x⁻¹) / (1 - y⁻¹)]) := by
+    shapeClass (Sum.elim z ![x, y * Ring.inverse x, (1 - x) * Ring.inverse (1 - y)])
+      = shapeClass (Sum.elim z ![y, (1 - Ring.inverse x) * Ring.inverse (1 - Ring.inverse y)]) := by
   rw [shapeClass_sum, shapeClass_sum]
   congr 1
   simp only [shapeClass, Fin.sum_univ_three, Fin.sum_univ_two, Matrix.cons_val_zero,
@@ -105,8 +106,8 @@ def regVolume {M : Type*} [AddCommGroup M] (reg : PreBloch F →+ M)
 used. -/
 theorem regVolume_pachner23 {M : Type*} [AddCommGroup M] (reg : PreBloch F →+ M)
     {ι : Type*} [Fintype ι] (z : ι → F) {x y : F} (h : Admissible x y) :
-    regVolume reg (Sum.elim z ![x, y / x, (1 - x) / (1 - y)])
-      = regVolume reg (Sum.elim z ![y, (1 - x⁻¹) / (1 - y⁻¹)]) := by
+    regVolume reg (Sum.elim z ![x, y * Ring.inverse x, (1 - x) * Ring.inverse (1 - y)])
+      = regVolume reg (Sum.elim z ![y, (1 - Ring.inverse x) * Ring.inverse (1 - Ring.inverse y)]) := by
   rw [regVolume, regVolume, shapeClass_pachner23 z h]
 
 /-- **Regulator volume is additive** over disjoint unions of tetrahedra. -/
@@ -132,7 +133,7 @@ theorem shapeClass_whitehead (i : F) : shapeClass ![i, i, i, i] = whiteheadClass
     Matrix.tail_cons]
   rw [show (4 : ℕ) = 1 + 1 + 1 + 1 from rfl, add_nsmul, add_nsmul, add_nsmul, one_nsmul]
 
-theorem shapeClass_whitehead_mem_blochGroup {i : F} (h : i ^ 2 = -1) (h2 : (2 : F) ≠ 0) :
+theorem shapeClass_whitehead_mem_blochGroup {i : F} (h : i ^ 2 = -1) (h2 : IsUnit (2 : F)) :
     shapeClass ![i, i, i, i] ∈ BlochGroup F := by
   rw [shapeClass_whitehead]; exact whiteheadClass_mem_blochGroup h h2
 

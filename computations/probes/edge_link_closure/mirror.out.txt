@@ -1,0 +1,14 @@
+progress 0 2548
+progress 400 2548
+progress 800 2548
+progress 1200 2548
+progress 1600 2548
+progress 2000 2548
+progress 2400 2548
+TF {"mean_pct": "3.60039", "weighted_pct": "2.12191", "mean_signed_MeV": "-9.94661", "mean_pct_A<=20": "21.7814", "mean_pct_21-59": "7.71024", "mean_pct_A>=60": "2.10559", "err_4He_pct": "-24.741", "residual_projection_MeV": {"vol": "1.7097", "surf": "-1.9684", "asym": "-9.8018", "coul": "-0.19064"}}
+TF-G {"mean_pct": "3.69326", "weighted_pct": "2.18141", "mean_signed_MeV": "-12.4748", "mean_pct_A<=20": "21.7916", "mean_pct_21-59": "7.83317", "mean_pct_A>=60": "2.19779", "err_4He_pct": "-24.769", "residual_projection_MeV": {"vol": "1.7385", "surf": "-2.0255", "asym": "-9.7963", "coul": "-0.19045"}}
+TF-M {"mean_pct": "3.44462", "weighted_pct": "2.10822", "mean_signed_MeV": "-2.34876", "mean_pct_A<=20": "21.7665", "mean_pct_21-59": "7.34548", "mean_pct_A>=60": "1.97512", "err_4He_pct": "-24.657", "residual_projection_MeV": {"vol": "1.6232", "surf": "-1.7964", "asym": "-9.8186", "coul": "-0.1912"}}
+TB-G {"mean_pct": "3.63621", "weighted_pct": "3.00407", "mean_signed_MeV": "26.0159", "mean_pct_A<=20": "22.0502", "mean_pct_21-59": "5.33497", "mean_pct_A>=60": "2.49959", "err_4He_pct": "-23.667", "residual_projection_MeV": {"vol": "1.3595", "surf": "-2.0296", "asym": "-9.1029", "coul": "-0.17696"}}
+TB-M {"mean_pct": "4.00533", "weighted_pct": "3.51628", "mean_signed_MeV": "32.352", "mean_pct_A<=20": "22.0586", "mean_pct_21-59": "5.1677", "mean_pct_A>=60": "2.96802", "err_4He_pct": "-23.667", "residual_projection_MeV": {"vol": "1.2812", "surf": "-1.7986", "asym": "-9.1929", "coul": "-0.17902"}}
+✓ Witness: edge-link-closure-mirror.witness.json  (1 assertions, all passed)
+/home/claude/qou/computations/probes/edge_link_closure/edge-link-closure-mirror.witness.json

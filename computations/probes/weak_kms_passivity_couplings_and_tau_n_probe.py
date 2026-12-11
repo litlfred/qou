@@ -134,6 +134,16 @@ def main() -> int:
     g_a_pdg_unc = mp.mpf("0.0013")
     v_ud_pdg = mp.mpf("0.97373")
     v_ud_pdg_unc = mp.mpf("0.00031")
+    # Scheme-consistent g_A target (owner card 2026-12-04, bean qou-j0m5): g_A^(0) carries no
+    # electroweak radiative correction, while PDG lambda = g_A^QCD (1 + delta_RC^lambda),
+    # delta_RC^lambda in [1.4, 2.6] % (Cirigliano et al. PRL 129 (2022) 121801, eqs. 12-15).
+    # The QCD-only target is the FLAG 2024 Nf = 2+1+1 lattice average (arXiv:2411.04268, Table 3).
+    # Comparison readout only; the scheme assignment is a Reading, not derived.
+    g_a_flag = mp.mpf("1.263")
+    g_a_flag_unc = mp.mpf("0.010")
+    # PDG 2024 |V_us| used in the first-row test (review 67, eq. 67.18, S = 2.5):
+    v_us_pdg = mp.mpf("0.22431")
+    v_us_pdg_unc = mp.mpf("0.00085")
     tau_n_pdg_s = mp.mpf("878.4")
     tau_n_pdg_unc_s = mp.mpf("0.5")
     g_f_codata_entry = codata("fermi coupling constant")
@@ -165,6 +175,8 @@ def main() -> int:
     g_a_zero_alt = (five / three) * (q3 / (q2 ** 2))
     g_a_rel_err = (g_a_zero - g_a_pdg) / g_a_pdg
     g_a_z_pull = (g_a_zero - g_a_pdg) / g_a_pdg_unc
+    g_a_flag_rel_err = (g_a_zero - g_a_flag) / g_a_flag
+    g_a_flag_z_pull = (g_a_zero - g_a_flag) / g_a_flag_unc
 
     wb.add_assertion(
         name="qTwoUnit_sq_sub_one_eq_qThreeUnit",
@@ -198,6 +210,8 @@ def main() -> int:
     v_us = mp.sqrt(v_us_sq)
     v_ud_rel_err = (v_ud - v_ud_pdg) / v_ud_pdg
     v_ud_z_pull = (v_ud - v_ud_pdg) / v_ud_pdg_unc
+    v_us_rel_err = (v_us - v_us_pdg) / v_us_pdg
+    v_us_z_pull = (v_us - v_us_pdg) / v_us_pdg_unc
 
     wb.add_assertion(
         name="cabibboCayleyDen_eq_five_h_sq_add_four",
@@ -340,6 +354,14 @@ def main() -> int:
     tau_n_bb_z = (tau_n_bb_s - tau_n_pdg_s) / tau_n_pdg_unc_s
 
     tau_n_dirac_s = one / (rate_pref_s_m1 * f_c_dirac_point)
+
+    # Radiative factor of the standard rate law (owner card 2026-12-04 "Add RC input"): a QED
+    # input of the rate law like f, not a model output and not fitted. Outer delta_R' = 0.014902
+    # (Sirlin 1967 / Wilkinson), inner Delta_R^V = 0.02467 (Czarnecki-Marciano-Sirlin 2018,
+    # arXiv:1802.01804). Lean: NeutronLifetimeWeakBridgeClass.radCorr. Labelled, unscored.
+    rad_corr = (one + mp.mpf("0.014902")) * (one + mp.mpf("0.02467"))
+    tau_n_bare_rc_s = tau_n_bare_s / rad_corr
+    tau_n_bb_rc_s = tau_n_bb_s / rad_corr
     tau_n_dirac_rel = (tau_n_dirac_s - tau_n_pdg_s) / tau_n_pdg_s
 
     # Self-consistent 9-strand Q_beta = 2 * (8 G m_e) * ln q_0 cross-check:
@@ -385,6 +407,11 @@ def main() -> int:
             "g_A_rel_err": fmt_mp(g_a_rel_err, 20),
             "g_A_rel_pct": fmt_mp(g_a_rel_err * hundred, 12),
             "g_A_z_pull": fmt_mp(g_a_z_pull, 12),
+            "g_A_flag2024": fmt_mp(g_a_flag, 10),
+            "g_A_flag2024_unc": fmt_mp(g_a_flag_unc, 10),
+            "g_A_flag2024_rel_err": fmt_mp(g_a_flag_rel_err, 20),
+            "g_A_flag2024_z_pull": fmt_mp(g_a_flag_z_pull, 12),
+            "g_A_comparison_scheme": "QCD-only (FLAG 2024 Nf=2+1+1); PDG lambda includes delta_RC^lambda; scheme assignment is a Reading",
             "P_q_coll": fmt_mp(p_coll),
             "V_ud_sq_pred": fmt_mp(v_ud_sq),
             "V_us_sq_pred": fmt_mp(v_us_sq),
@@ -395,6 +422,10 @@ def main() -> int:
             "V_ud_rel_err": fmt_mp(v_ud_rel_err, 20),
             "V_ud_rel_pct": fmt_mp(v_ud_rel_err * hundred, 12),
             "V_ud_z_pull": fmt_mp(v_ud_z_pull, 12),
+            "V_us_pdg2024": fmt_mp(v_us_pdg, 10),
+            "V_us_pdg2024_unc": fmt_mp(v_us_pdg_unc, 10),
+            "V_us_rel_err": fmt_mp(v_us_rel_err, 20),
+            "V_us_z_pull": fmt_mp(v_us_z_pull, 12),
             "unitarity_sum_V_ud_sq_plus_V_us_sq": fmt_mp(v_ud_sq + v_us_sq),
         },
     )
@@ -431,6 +462,9 @@ def main() -> int:
             "tau_n_behrens_buhring_rel_pct": fmt_mp(tau_n_bb_rel * hundred, 12),
             "tau_n_behrens_buhring_z_pull": fmt_mp(tau_n_bb_z, 12),
             "tau_n_point_dirac_s": fmt_mp(tau_n_dirac_s),
+            "rad_corr_input": fmt_mp(rad_corr, 12),
+            "tau_n_bare_with_rad_corr_s": fmt_mp(tau_n_bare_rc_s),
+            "tau_n_behrens_buhring_with_rad_corr_s": fmt_mp(tau_n_bb_rc_s),
             "tau_n_point_dirac_rel_pct": fmt_mp(tau_n_dirac_rel * hundred, 12),
             "tau_n_9strand_bare_s": fmt_mp(tau_n_9strand_bare_s),
             "tau_n_9strand_behrens_buhring_s": fmt_mp(tau_n_9strand_bb_s),

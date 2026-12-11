@@ -3,7 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic
 
 /-!
-# QOU.MathlibExt.SelectionBound — a menu minimum is not evidence
+# SelectionBound — a menu minimum is not evidence
 
 This repository has a documented fitting problem
 (`docs/audits/2026-06-04-hidden-fitting-verification-gap-mass-binding-walkthrough.md`,
@@ -36,7 +36,7 @@ A result reproducible by chance seven times in eight is not evidence for the
 structure that produced it.
 -/
 
-namespace QOU.MathlibExt.SelectionBound
+namespace SelectionBound
 
 /-- `(1 - p)^N ≤ exp(-(N·p))` for `p ≤ 1`. The elementary step behind the
 selection bound. No lower bound on `p` is needed — only `1 - p ≥ 0`, so that
@@ -73,4 +73,4 @@ theorem selection_needs_small_Np {N : ℕ} {p α : ℝ} (hp1 : p ≤ 1)
   have hlt : (1 - p) ^ N > 1 - α := by linarith
   linarith
 
-end QOU.MathlibExt.SelectionBound
+end SelectionBound

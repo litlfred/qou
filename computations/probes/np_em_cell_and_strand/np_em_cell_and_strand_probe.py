@@ -63,7 +63,7 @@ lam = ce.LAMBDA_BAR_PI_FM
 
 
 def mirror(c):                                      # ³He − ³H on the nucleus volume law
-    return ce.mirror_displacement_mev(2, 1, 3) / c
+    return ce.mirror_displacement_mev(2, 1, 3, cell="one") / c
 
 
 def em(cell, strand, c):

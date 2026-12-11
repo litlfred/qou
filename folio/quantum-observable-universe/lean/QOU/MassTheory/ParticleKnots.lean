@@ -79,11 +79,35 @@ structure Electron where
   /-- Orientation: +1 for particle (forward time). -/
   orientation : ℤ := 1
 
-/-- The positron: the conjugate word `σ₀⁻¹σ₁⁻¹σ₀⁻¹ ∈ B₃` with reversed crossings,
-whose closure is the negative Hopf link. Until 2026-11-21 this structure recorded the
-mirror trefoil. -/
+/-- The positron: the antiparticle of the electron, its CP image (owner cards 2026-12-07,
+"CP image: dual weights plus mirror" and "Flip to −1"). The word is the mirror of the electron's,
+`σ₀⁻¹σ₁⁻¹σ₀⁻¹ ∈ B₃`: the same letter indices with every crossing reversed, recorded by
+`orientation = −1`. Every strand weight is dualised, so the charge is `+1`. Its closure is the
+negative Hopf link, the mirror of the electron's, with the same torus parameters up to mirror.
+The Route A form (the electron's word with dual weights, 2026-12-05 to 2026-12-07) is kept as
+`PositronRouteA`. -/
 structure Positron where
-  /-- Letters of the braid word `σ₀⁻¹σ₁⁻¹σ₀⁻¹` (every letter inverted). -/
+  /-- Letter indices of the mirror word `σ₀⁻¹σ₁⁻¹σ₀⁻¹`; the crossing signs are `orientation`. -/
+  braidLetters : List (Fin 2) := [0, 1, 0]
+  /-- Torus link parameter p (the negative Hopf link, mirror of `T_{2,2}`). -/
+  torusP : ℕ := 2
+  /-- Torus link parameter n (the negative Hopf link, mirror of `T_{2,2}`). -/
+  torusN : ℕ := 2
+  /-- Crossing number (the Hopf link's). -/
+  crossing_number : ℕ := 2
+  /-- Seifert genus (the Hopf link's). -/
+  genus : ℕ := 0
+  /-- Hyperbolic volume (torus link → non-hyperbolic). -/
+  volume : R_q := 0
+  /-- Coulomb charge: +1 (the dual strand weights). -/
+  charge : ℤ := 1
+  /-- Orientation: −1, every crossing of the electron's word reversed (the mirror, parity). -/
+  orientation : ℤ := -1
+
+/-- Superseded 2026-12-07 (owner card, CP image). The Route A positron of 2026-12-05: the
+electron's word `σ₀σ₁σ₀ ∈ B₃` with dual weights and the electron's crossings. Kept, not deleted. -/
+structure PositronRouteA where
+  /-- Letters of the braid word `σ₀σ₁σ₀`, the electron's word. -/
   braidLetters : List (Fin 2) := [0, 1, 0]
   /-- Torus link parameter p (same as the electron's Hopf link). -/
   torusP : ℕ := 2
@@ -95,10 +119,10 @@ structure Positron where
   genus : ℕ := 0
   /-- Hyperbolic volume (torus link → non-hyperbolic). -/
   volume : R_q := 0
-  /-- Coulomb charge: +1 (reversed crossing chirality). -/
+  /-- Coulomb charge: +1 (the dual strand weights). -/
   charge : ℤ := 1
-  /-- Orientation: −1 for antiparticle (reversed time direction). -/
-  orientation : ℤ := -1
+  /-- Orientation: +1; Route A kept the crossings. -/
+  orientation : ℤ := 1
 
 /-- The neutrino: unknot `K_{0₁}` with trivial knot invariants. -/
 structure Neutrino where

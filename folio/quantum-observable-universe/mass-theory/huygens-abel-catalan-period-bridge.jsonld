@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/thm-ideal-tetrahedron-law-of-sines",
     "papers/quantum-observable-universe/blocks/thm-state-integral-residue-holomorphic-blocks"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-huygens-abel-catalan-period-bridge"
+  ],
   "cites": [
     "references/huygens1673",
     "references/abel1823",
@@ -33,7 +36,7 @@
     "figure-eight-knot",
     "periods"
   ],
-  "leanRef": "qou:QOU.Core.HuygensTautochroneAndAbelCatalanBridge.centralBinomSeries_mul_one_sub_two_X_catalanSeries_eq_one",
+  "leanRef": "qou:QOU.MassTheory.Backing.HuygensAbelCatalanPeriodBridge.huygens_abel_catalan_period_bridge",
   "text": "huygens-abel-catalan-period-bridge.md",
   "provenance": "authored"
 }

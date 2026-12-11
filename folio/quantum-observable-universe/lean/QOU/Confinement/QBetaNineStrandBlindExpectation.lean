@@ -40,10 +40,10 @@ open Matrix QOU.QuarkState.RightLineTraceObstruction QOU.QuarkState.QBetaChirali
 variable {K : Type*} [Field K] {q : K}
 
 /-- The chiral vertex `V = σ₁σ₂⁻¹`, with `σ₂⁻¹ = σ₂ − h`. -/
-noncomputable def V (q : K) : Blk K := S1 q * (S2 q - sc (hh q))
+def V (q : K) : Blk K := S1 q * (S2 q - sc (hh q))
 
 /-- The `(2,1)` block of `V`. -/
-noncomputable def Vm (q : K) : Matrix (Fin 2) (Fin 2) K := !![-q ^ 2, q; -q, 1 - q⁻¹ ^ 2]
+def Vm (q : K) : Matrix (Fin 2) (Fin 2) K := !![-q ^ 2, q; -q, 1 - q⁻¹ ^ 2]
 
 theorem V_eq (hq : q ≠ 0) : V q = (1, Vm q, 1) := by
   unfold V S1 S2 sc hh Vm
@@ -61,7 +61,7 @@ theorem V3_eq (hq : q ≠ 0) : V q * V q * V q = (1, Vm q * Vm q * Vm q, 1) := b
   refine Prod.ext ?_ (Prod.ext ?_ ?_) <;> simp
 
 /-- `χ₍₂,₁₎(V³)`. -/
-noncomputable def c21 (q : K) : K := trace (Vm q * Vm q * Vm q)
+def c21 (q : K) : K := trace (Vm q * Vm q * Vm q)
 
 theorem c21_eq (hq : q ≠ 0) :
     c21 q = -(q ^ 4 - q ^ 2 + 1) * (q ^ 8 - 2 * q ^ 6 - 2 * q ^ 2 + 1) / q ^ 6 := by

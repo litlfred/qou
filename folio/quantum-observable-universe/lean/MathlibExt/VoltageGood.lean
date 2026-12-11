@@ -1,7 +1,7 @@
 import MathlibExt.VoltagePeel
 
 /-!
-# `QOU.RiemannSurface.VoltageMonodromy` — the invariant of the genus-0 reduction
+# `VoltageGraph` — the invariant of the genus-0 reduction
 
 Thread "Close the Bring surface gaps", bean `qou-gu23`, step (iii) stage 2e.
 
@@ -26,10 +26,10 @@ No `sorry`, no axiom, no `native_decide`.
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
-namespace QOU.RiemannSurface.VoltageMonodromy
+namespace VoltageGraph
 
-open Equiv QOU.RiemannSurface.VoltageLift QOU.RiemannSurface.CombinatorialMapQuotient
-open QOU.MathlibExt.HypermapEuler (compRel compRel_of_mem rs rt rr)
+open Equiv VoltageLift CombinatorialMapQuotient
+open Hypermap (compRel compRel_of_mem rs rt rr)
 
 /-! ## 1. Systems -/
 
@@ -121,7 +121,7 @@ theorem base_mem_closure (j : Tag) :
   · exact Subgroup.mul_mem _ (Subgroup.subset_closure (by simp)) (Subgroup.subset_closure (by simp))
 
 theorem comp_of_sameCycle (j : Tag) {z w : E} (h : (s.base j).SameCycle z w) : s.comp z w :=
-  QOU.MathlibExt.HypermapEuler.compRel_of_sameCycle (s.base_mem_closure j) h
+  Hypermap.compRel_of_sameCycle (s.base_mem_closure j) h
 
 /-- Reachable lifted darts lie over the component. -/
 theorem comp_of_reach {x y : Lift G E} (h : Reach s.H x y) : s.comp x.2 y.2 := by
@@ -241,4 +241,4 @@ theorem hol_eq_closure {e₀ : E} {L : List (Tag × Lift G E)} (hL : s.Good e₀
 
 end Sys
 
-end QOU.RiemannSurface.VoltageMonodromy
+end VoltageGraph

@@ -39,6 +39,8 @@ hypothesis. For this reason the block is a conjecture (2026-11-21).
 `ℝ` throughout: the statement is about an archimedean norm and a real
 interval integral (`∫ … dt` over the volume measure), which are
 archimedean constructs.
+
+Archimedean step: T3 `tm_dilogarithm_evaluation` (T3: an integral or measure step; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
 namespace QOU.LiftingDescent
@@ -88,10 +90,14 @@ class TmDivisorChartInputs : Prop where
     multiplicative-integral norm evaluates to the q-dilogarithm
     integral at `z_i`.  Needs Yekutieli multiplicative integration
     evaluated for a connection on `E_i`. The corpus has the discrete layer
-    (`QOU.MathlibExt.YekutieliIntegration`), the continuum Stokes theorem
+    (`YekutieliIntegration`), the continuum Stokes theorem
     only as the class `NonAbelianStokes`, and the abstract `∇_q`
     (`CategoricalQConnection.nabla_q`), but no explicit connection on `E_i`
-    whose integral is computed. -/
+    whose integral is computed.
+
+    Not derived here: this returns the class field
+    `TmDivisorChartInputs.chart_eval` as it is, so the content is carried
+    by that hypothesis. A derivation is pending (§3b placeholder). -/
 -- Ref: [yekutieli2015] https://doi.org/10.1142/9537
 theorem tm_divisor_chart_evaluation [ctx : TmDivisorChartInputs] :
     ∀ i : ℕ, MI i = ∫ t in (0 : ℝ)..(z i), lnq (1 + t) / t :=

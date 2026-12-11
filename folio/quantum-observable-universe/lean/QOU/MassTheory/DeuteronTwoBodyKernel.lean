@@ -27,7 +27,7 @@ Coulomb term — as
 
 where `z_D(q) = q³/(q²+1)` is the **convention-D** Markov parameter (owner
 ruling R1, 2026-08-15), `h(q) = q − q⁻¹` is the Hecke skein parameter
-(`QOU.Core.QStep.stepTwo q q⁻¹`), the second term is the Lean-proved writhe
+(`QStep.stepTwo q q⁻¹`), the second term is the Lean-proved writhe
 normalisation (`QOU.QBeta.WritheNormalisation`, `(1−h)^(Δe/2)`), and `t` is the
 weight of the `σ⁻¹` branch in the p–n colour superposition `(1−t)·σ + t·σ⁻¹`.
 The `bring_color_weighted` convention (owner ruling R3) fixes
@@ -95,7 +95,7 @@ variable {K : Type*} [Field K]
 def zD (q : K) : K := q ^ 3 / (q ^ 2 + 1)
 
 /-- Hecke skein parameter `h(q) = q − q⁻¹`. -/
-def hq (q : K) : K := QOU.Core.QStep.stepTwo q q⁻¹
+def hq (q : K) : K := QStep.stepTwo q q⁻¹
 
 /-- Leading flavour split `δ(q) = (q−1)²·(1 − q⁻⁴)/3`
 (`conj:flavor-split-aether-mass`, `_li_2_q_util.flavor_split_leading`). -/
@@ -122,7 +122,7 @@ variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 `f = z_D(q) − h(q)/2 = (q⁴+1) / (2q(q²+1))` over every ordered field `K`. -/
 theorem interfaceFactor_half {q : K} (hq0 : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
     interfaceFactor q (1 / 2) = (q ^ 4 + 1) / (2 * q * (q ^ 2 + 1)) := by
-  unfold interfaceFactor zD hq QOU.Core.QStep.stepTwo
+  unfold interfaceFactor zD hq QStep.stepTwo
   field_simp
   ring
 

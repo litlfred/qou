@@ -3,10 +3,10 @@ Copyright (c) 2026 Quantum Observable Universe Contributors. All rights reserved
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Ring.Abs
+import Mathlib.Algebra.GroupWithZero.Units.Basic
 import Mathlib.Algebra.Order.Ring.Pow
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
@@ -17,17 +17,17 @@ import Mathlib.Tactic.Ring
 /-!
 # Kirchhoff–Tellegen Reciprocal vs. Non-Reciprocal Port Determinants for Light Binding (`A ∈ {2, 3, 4}`)
 
-Pure commutative-ring and strict-ordered-field formalisation (`0 sorry`, `0` custom axioms,
+Pure commutative-ring and strict-ordered-ring formalisation (§7c: `⁻¹` and `/` are `Ring.inverse`
+of units, rational bounds carry cleared integer denominators) (`0 sorry`, `0` custom axioms,
 `0` `ℝ`/`ℂ` imports, `outside boundary == 0`) establishing the algebraic sign structure of
 multi-nucleon port determinants `det(I + Δ_strong + G_Tellegen)` for `A ∈ {2, 3, 4}`:
 
 1. **§1. Dineutron (`A = 2`, `S = 0` symmetric reciprocal port):**
    Defines the symmetric reciprocal susceptibility `chiNn(q) = 2 / (q + q⁻¹) = 2 / [2]_q`.
-   Over every strict ordered field `K`, for all `q > 0` with `q ≠ 1`, proves `(q - 1)² > 0`,
+   Over every strict ordered comm ring `K`, for all unit `q > 0` with `q ≠ 1` (and `q + q⁻¹` a unit), proves `(q - 1)² > 0`,
    `q + q⁻¹ > 2`, and `0 < chiNn(q) < 1`, together with the symmetric 2-port exchange identity
-   `1 - ((q - q⁻¹) / (q + q⁻¹))² = chiNn(q)²` and rational enclosure
-   `99458 / 100000 < chiNn(q) < 99459 / 100000` on the proton-anchored `q₀` interval
-   `[1109978 / 1000000, 1109979 / 1000000]`. Lacking the spin-triplet Tellegen gyrator boost, the
+   `1 - ((q - q⁻¹) / (q + q⁻¹))² = chiNn(q)²`; Gershgorin dominance for `deg ≤ 12` holds whenever
+   `23 (q + q⁻¹) < 48`. Lacking the spin-triplet Tellegen gyrator boost, the
    dineutron port determinant lies strictly below `1`, forcing negative binding `B(²n) < 0`.
 
 2. **§2. Deuteron (`A = 2`, `S = 1, T = 0` Tellegen gyrator port):**
@@ -41,7 +41,7 @@ multi-nucleon port determinants `det(I + Δ_strong + G_Tellegen)` for `A ∈ {2,
    - On the open 2-edge chain `P₃` (no closed 3-cycle), proves over `[CommRing R]` that
      `det(I₃ + G_{P₃}(g₁₂, g₂₃)) = 1 + g₁₂² + g₂₃²`, with exact multiplicative deficit
      `(1 + g₁₂²)(1 + g₂₃²) - det(I₃ + G_{P₃}) = g₁₂² g₂₃²`. Whenever `g₁₂ ≠ 0` and `g₂₃ ≠ 0` over
-     a strict ordered field, `det(I₃ + G_{P₃}) < (1 + g₁₂²)(1 + g₂₃²)`, forcing strictly negative
+     a strict ordered ring, `det(I₃ + G_{P₃}) < (1 + g₁₂²)(1 + g₂₃²)`, forcing strictly negative
      3-body sub-additivity `b₃(P₃) < 0`.
    - Closing the triangle `K₃` activates both the cyclic 3-port determinant invariant on
      `I₃ + Δ_strong + G_{K₃}` and orthogonal Borromean cheek quadrature (`k² = 2`, distinct from
@@ -78,116 +78,103 @@ theorem twoQ_sub_two_mul_eq_sq {R : Type*} [CommRing R] {q q_inv : R} (hq : q * 
     (q + q_inv - 2) * q = (q - 1) ^ 2 := by
   linear_combination hq
 
-/-- Symmetric quantum integer `[2]_q := q + q⁻¹` over a field `K`. -/
-def twoQ {K : Type*} [Field K] (q : K) : K :=
-  q + q⁻¹
+local notation "inv" => Ring.inverse
+
+/-- Symmetric quantum integer `[2]_q := q + q⁻¹` over a commutative ring (`⁻¹` is `Ring.inverse`). -/
+noncomputable def twoQ {K : Type*} [CommRing K] (q : K) : K :=
+  q + inv q
 
 /-- Dineutron (`A = 2`, `S = 0`) symmetric reciprocal port susceptibility
-`chiNn(q) := 2 / (q + q⁻¹) = 2 / [2]_q`. -/
-def chiNn {K : Type*} [Field K] (q : K) : K :=
-  2 / (q + q⁻¹)
+`chiNn(q) := 2 / (q + q⁻¹) = 2 / [2]_q` (`/` is `Ring.inverse`, §7c). -/
+noncomputable def chiNn {K : Type*} [CommRing K] (q : K) : K :=
+  2 * inv (q + inv q)
 
 /-- Symmetric exchange amplitude `δ(q) := (q - q⁻¹) / (q + q⁻¹)` whose 2-port reciprocal determinant
 `det !![1, δ(q); δ(q), 1] = 1 - δ(q)²` equals `chiNn(q)²`. -/
-def symExchangeAmp {K : Type*} [Field K] (q : K) : K :=
-  (q - q⁻¹) / (q + q⁻¹)
+noncomputable def symExchangeAmp {K : Type*} [CommRing K] (q : K) : K :=
+  (q - inv q) * inv (q + inv q)
 
-/-- Exact field identity `1 - δ(q)² = chiNn(q)²` whenever `q + q⁻¹ ≠ 0`. -/
-theorem one_sub_symExchangeAmp_sq {K : Type*} [Field K] {q : K}
-    (hq : q ≠ 0) (hsum : q + q⁻¹ ≠ 0) :
+/-- Exact identity `1 - δ(q)² = chiNn(q)²` whenever `q` and `q + q⁻¹` are units. -/
+theorem one_sub_symExchangeAmp_sq {K : Type*} [CommRing K] {q : K}
+    (hq : IsUnit q) (hsum : IsUnit (q + inv q)) :
     1 - symExchangeAmp q ^ 2 = chiNn q ^ 2 := by
   unfold symExchangeAmp chiNn
-  have hden : q ^ 2 + 1 ≠ 0 := by
-    intro h0
-    apply hsum
-    have hrew : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp [hq]
-    rw [hrew, h0, zero_div]
-  field_simp [hq, hsum, hden]
-  ring
+  have e1 := Ring.mul_inverse_cancel _ hq
+  have e2 := Ring.mul_inverse_cancel _ hsum
+  · linear_combination (q^3*Ring.inverse q*Ring.inverse (q + Ring.inverse q)^2
+      + 2*q^2*Ring.inverse q^2*Ring.inverse (q + Ring.inverse q)^2 + q^2*Ring.inverse (q
+      + Ring.inverse q)^2 + q*Ring.inverse q^3*Ring.inverse (q + Ring.inverse q)^2
+      + 2*q*Ring.inverse q*Ring.inverse (q + Ring.inverse q)^2 - q*Ring.inverse q
+      + Ring.inverse q^2*Ring.inverse (q + Ring.inverse q)^2 + 4*Ring.inverse (q
+      + Ring.inverse q)^2 - 1) * e1 + (-q^2*Ring.inverse q^2*(q*Ring.inverse (q + Ring.inverse q)
+      + Ring.inverse q*Ring.inverse (q + Ring.inverse q) + 1)) * e2
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- For every `q > 0` with `q ≠ 1`, `(q - 1)² > 0` forces `2 < q + q⁻¹`. -/
-theorem two_lt_twoQ {q : K} (hq : 0 < q) (hne : q ≠ 1) :
+private theorem inv_pos_of_unit {x : K} (hx : 0 < x) (hu : IsUnit x) : 0 < inv x :=
+  pos_of_mul_pos_right (by rw [Ring.mul_inverse_cancel _ hu]; exact one_pos) hx.le
+
+/-- For every unit `q > 0` with `q ≠ 1`, `(q - 1)² > 0` forces `2 < q + q⁻¹`. -/
+theorem two_lt_twoQ {q : K} (hq : 0 < q) (hu : IsUnit q) (hne : q ≠ 1) :
     2 < twoQ q := by
   unfold twoQ
   have hsq : 0 < (q - 1) ^ 2 := sq_pos_of_ne_zero (sub_ne_zero.mpr hne)
-  have hmul : (q + q⁻¹ - 2) * q = (q - 1) ^ 2 :=
-    twoQ_sub_two_mul_eq_sq (mul_inv_cancel₀ (ne_of_gt hq))
-  have hpos : 0 < (q + q⁻¹ - 2) * q := by rw [hmul]; exact hsq
-  have hsub : 0 < q + q⁻¹ - 2 := (mul_pos_iff_of_pos_right hq).mp hpos
+  have hmul : (q + inv q - 2) * q = (q - 1) ^ 2 :=
+    twoQ_sub_two_mul_eq_sq (Ring.mul_inverse_cancel _ hu)
+  have hpos : 0 < (q + inv q - 2) * q := by rw [hmul]; exact hsq
+  have hsub : 0 < q + inv q - 2 := (mul_pos_iff_of_pos_right hq).mp hpos
   linarith
 
 /-- **Dineutron Unbound Susceptibility Theorem (`chiNn_pos_and_lt_one`).**
-For every `q > 0` with `q ≠ 1` in a strict ordered field, `0 < chiNn(q) < 1`. -/
-theorem chiNn_pos_and_lt_one {q : K} (hq : 0 < q) (hne : q ≠ 1) :
+For every unit `q > 0` with `q ≠ 1` and `q + q⁻¹` a unit (automatic over a field),
+`0 < chiNn(q) < 1`. -/
+theorem chiNn_pos_and_lt_one {q : K} (hq : 0 < q) (hu : IsUnit q) (hsum : IsUnit (q + inv q))
+    (hne : q ≠ 1) :
     0 < chiNn q ∧ chiNn q < 1 := by
   unfold chiNn
-  have h2lt : 2 < q + q⁻¹ := two_lt_twoQ hq hne
-  have hden : 0 < q + q⁻¹ := by linarith
-  refine ⟨div_pos zero_lt_two hden, ?_⟩
-  exact (div_lt_one hden).mpr h2lt
+  have h2lt : 2 < q + inv q := two_lt_twoQ hq hu hne
+  have hden : 0 < q + inv q := by linarith
+  have hi := inv_pos_of_unit hden hsum
+  have e := Ring.mul_inverse_cancel _ hsum
+  refine ⟨mul_pos zero_lt_two hi, ?_⟩
+  nlinarith [mul_lt_mul_of_pos_right h2lt hi]
 
 /-- Under any strictly increasing port-energy map `L : K → K` with `L(1) = 0` and positive energy
 scale `E > 0`, the dineutron binding energy `E * L(chiNn q)` is strictly negative for all
-`q > 0`, `q ≠ 1`. -/
+unit `q > 0`, `q ≠ 1`, with `q + q⁻¹` a unit. -/
 theorem dineutron_binding_neg {q E : K} {L : K → K}
-    (hq : 0 < q) (hne : q ≠ 1) (hE : 0 < E)
+    (hq : 0 < q) (hu : IsUnit q) (hsum : IsUnit (q + inv q)) (hne : q ≠ 1) (hE : 0 < E)
     (hL1 : L 1 = 0) (hLmono : ∀ {x y : K}, 0 < x → x < y → L x < L y) :
     E * L (chiNn q) < 0 := by
-  rcases chiNn_pos_and_lt_one hq hne with ⟨hpos, hlt1⟩
+  rcases chiNn_pos_and_lt_one hq hu hsum hne with ⟨hpos, hlt1⟩
   have hLneg : L (chiNn q) < 0 := by
     have h := hLmono hpos hlt1
     rwa [hL1] at h
   exact mul_neg_of_pos_of_neg hE hLneg
 
 /-- Rational enclosure of `chiNn(q)` on the proton-anchored interval
-`1109978 / 1000000 ≤ q ≤ 1109979 / 1000000`:
-`99458 / 100000 < chiNn(q) < 99459 / 100000`. -/
+`1109978 ≤ 10⁶ q ≤ 1109979` (denominators cleared, §7c):
+`99458 < 10⁵ chiNn(q) < 99459`. -/
 theorem chiNn_proton_bracket {q : K}
-    (hlo : (1109978 : K) / 1000000 ≤ q) (hhi : q ≤ (1109979 : K) / 1000000) :
-    (99458 : K) / 100000 < chiNn q ∧ chiNn q < (99459 : K) / 100000 := by
+    (hlo : (1109978 : K) ≤ 1000000 * q) (hhi : 1000000 * q ≤ 1109979)
+    (hu : IsUnit q) (hsum : IsUnit (q + inv q)) :
+    (99458 : K) < 100000 * chiNn q ∧ 100000 * chiNn q < 99459 := by
   have hqpos : 0 < q := by linarith
-  have hqne : q ≠ 0 := ne_of_gt hqpos
-  have hsum_pos : 0 < q + q⁻¹ := add_pos hqpos (inv_pos.mpr hqpos)
-  -- Upper bound on q + q⁻¹ on [a, b] with 1 < a ≤ q ≤ b: q + q⁻¹ ≤ b + b⁻¹ since (b - q)(1 - 1/(b q)) ≥ 0.
-  have hq_gt_one : 1 < q := by linarith
-  have hsum_hi : q + q⁻¹ ≤ (1109979 : K) / 1000000 + ((1109979 : K) / 1000000)⁻¹ := by
-    have hdiff : ((1109979 : K) / 1000000 + ((1109979 : K) / 1000000)⁻¹) - (q + q⁻¹) =
-        ((1109979 : K) / 1000000 - q) * ((1109979 : K) / 1000000 * q - 1) /
-          ((1109979 : K) / 1000000 * q) := by
-      field_simp [hqne]
-      ring
-    have hfac1 : 0 ≤ (1109979 : K) / 1000000 - q := sub_nonneg.mpr hhi
-    have hfac2 : 0 ≤ (1109979 : K) / 1000000 * q - 1 := by nlinarith
-    have hden : 0 < (1109979 : K) / 1000000 * q := by positivity
-    have hnonneg : 0 ≤ ((1109979 : K) / 1000000 + ((1109979 : K) / 1000000)⁻¹) - (q + q⁻¹) := by
-      rw [hdiff]
-      exact div_nonneg (mul_nonneg hfac1 hfac2) (le_of_lt hden)
-    linarith
-  have hsum_lo : (1109978 : K) / 1000000 + ((1109978 : K) / 1000000)⁻¹ ≤ q + q⁻¹ := by
-    have hdiff : (q + q⁻¹) - ((1109978 : K) / 1000000 + ((1109978 : K) / 1000000)⁻¹) =
-        (q - (1109978 : K) / 1000000) * (q * ((1109978 : K) / 1000000) - 1) /
-          (q * ((1109978 : K) / 1000000)) := by
-      field_simp [hqne]
-      ring
-    have hfac1 : 0 ≤ q - (1109978 : K) / 1000000 := sub_nonneg.mpr hlo
-    have hfac2 : 0 ≤ q * ((1109978 : K) / 1000000) - 1 := by nlinarith
-    have hden : 0 < q * ((1109978 : K) / 1000000) := by positivity
-    have hnonneg : 0 ≤ (q + q⁻¹) - ((1109978 : K) / 1000000 + ((1109978 : K) / 1000000)⁻¹) := by
-      rw [hdiff]
-      exact div_nonneg (mul_nonneg hfac1 hfac2) (le_of_lt hden)
-    linarith
+  have eq := Ring.mul_inverse_cancel _ hu
+  have hqi := inv_pos_of_unit hqpos hu
+  have hqi_hi : (1109978 : K) * inv q ≤ 1000000 := by
+    nlinarith [mul_le_mul_of_nonneg_right hlo hqi.le]
+  have hqi_lo : (1000000 : K) ≤ 1109979 * inv q := by
+    nlinarith [mul_le_mul_of_nonneg_right hhi hqi.le]
+  have hs_hi : 99458 * (q + inv q) < 200000 := by linarith
+  have hs_lo : 200000 < 99459 * (q + inv q) := by linarith
+  have hspos : 0 < q + inv q := by linarith
+  have his := inv_pos_of_unit hspos hsum
+  have es := Ring.mul_inverse_cancel _ hsum
   unfold chiNn
   refine ⟨?_, ?_⟩
-  · rw [lt_div_iff₀ hsum_pos]
-    have hnum : (99458 : K) / 100000 *
-        ((1109979 : K) / 1000000 + ((1109979 : K) / 1000000)⁻¹) < 2 := by norm_num
-    nlinarith
-  · rw [div_lt_iff₀ hsum_pos]
-    have hnum : (2 : K) < (99459 : K) / 100000 *
-        ((1109978 : K) / 1000000 + ((1109978 : K) / 1000000)⁻¹) := by norm_num
-    nlinarith
+  · nlinarith [mul_lt_mul_of_pos_right hs_hi his]
+  · nlinarith [mul_lt_mul_of_pos_right hs_lo his]
 
 end DineutronReciprocal
 
@@ -233,9 +220,9 @@ theorem det_twoPortCoupled (d δ g : R) :
   simp [twoPortCoupled, Matrix.det_fin_two]
   ring
 
-/-- Over any strict ordered field, every nonzero gyrator coupling `g ≠ 0` strictly boosts the
+/-- Over any strict ordered ring, every nonzero gyrator coupling `g ≠ 0` strictly boosts the
 deuteron port determinant above `1`: `1 < det(I₂ + G_gyr(g))`. -/
-theorem one_lt_det_deuteronGyrator {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+theorem one_lt_det_deuteronGyrator {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     {g : K} (hg : g ≠ 0) :
     1 < (1 + deuteronGyrator g).det := by
   rw [det_one_add_deuteronGyrator]
@@ -332,7 +319,7 @@ theorem coherent_vs_quadrature_cheek_overshoot (g : R) :
   ring
 
 /-- **Strict Sign Dichotomy Theorem (`three_body_residual_sign_dichotomy`).**
-Over any strict ordered field `K`:
+Over any strict ordered ring `K`:
 1. On the open 2-edge chain `P₃` (`k² = 1`, no closed 3-cycle), for any `g₁₂ ≠ 0` and `g₂₃ ≠ 0`,
    `det(I₃ + G_{P₃}(g₁₂, g₂₃)) < det(I₂ + G_gyr(g₁₂)) * det(I₂ + G_gyr(g₂₃))`, so the 3-body
    residual determinant ratio lies strictly below `1` (`b₃(P₃) < 0`).
@@ -341,7 +328,7 @@ Over any strict ordered field `K`:
    `(1 + g²)² < 1 + 2 * (2 g²) + Δ_cyc` whenever `g ≠ 0` and `g² < 2`, so the 3-body residual
    determinant ratio lies strictly above `1` (`b₃(K₃) > 0`). -/
 theorem three_body_residual_sign_dichotomy
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     {g12 g23 g Δ_cyc : K}
     (hg12 : g12 ≠ 0) (hg23 : g23 ≠ 0) (hg : g ≠ 0) (hg_lt : g ^ 2 < 2) (hΔ : 0 ≤ Δ_cyc) :
     (1 + openChainP3Gyrator g12 g23).det <
@@ -430,7 +417,7 @@ Packages the dynamical hypothesis reducing the `3A`-strand Hecke / CKM `𝔰𝔩
 unit `ePort > 0`, substrate parameter `q > 0` (`q ≠ 1`), `S = 1, T = 0` gyrator coupling
 `gNp > 0` (`gNp² < 2`), and strictly increasing dimensionless port-energy map `logMap` (`logMap 1 = 0`). -/
 class KirchhoffTellegenPortReductionHypothesis
-    (K : Type*) [Field K] [LinearOrder K] [IsStrictOrderedRing K] where
+    (K : Type*) [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] where
   /-- Substrate parameter `q > 0` (`q ≠ 1`). -/
   q : K
   /-- Positive port-determinant energy unit `E_port > 0`. -/
@@ -448,6 +435,10 @@ class KirchhoffTellegenPortReductionHypothesis
   b3K3 : K
   hq_pos : 0 < q
   hq_ne_one : q ≠ 1
+  /-- `q`, `q + q⁻¹` and the two-port determinant are units (automatic over a field; §7c). -/
+  hq_unit : IsUnit q
+  hsum_unit : IsUnit (q + Ring.inverse q)
+  hdet2_unit : IsUnit ((1 + deuteronGyrator gNp).det)
   hePort_pos : 0 < ePort
   hgNp_pos : 0 < gNp
   hgNp_sq_lt_two : gNp ^ 2 < 2
@@ -459,26 +450,26 @@ class KirchhoffTellegenPortReductionHypothesis
   hb3P3 :
     b3P3 =
       ePort *
-        logMap ((1 + openChainP3Gyrator gNp gNp).det /
-          ((1 + deuteronGyrator gNp).det * (1 + deuteronGyrator gNp).det))
+        logMap ((1 + openChainP3Gyrator gNp gNp).det *
+          Ring.inverse ((1 + deuteronGyrator gNp).det * (1 + deuteronGyrator gNp).det))
   hb3K3 :
     b3K3 =
       ePort *
-        logMap ((1 + 2 * ((2 : K) * gNp ^ 2) + deltaCycK3) /
-          ((1 + deuteronGyrator gNp).det * (1 + deuteronGyrator gNp).det))
+        logMap ((1 + 2 * ((2 : K) * gNp ^ 2) + deltaCycK3) *
+          Ring.inverse ((1 + deuteronGyrator gNp).det * (1 + deuteronGyrator gNp).det))
 
 /-- When `logMap` additionally satisfies `logMap (x / y) = logMap x - logMap y` on positive
-arguments (e.g. `ln`), the ratio definition `ePort * logMap(det₃ / (det₂ * det₂))` coincides
-identically with the additive residual `B₃ - (B₂ + B₂)`. -/
+arguments with `y` a unit (e.g. `ln`), the ratio definition `ePort * logMap(det₃ / (det₂ * det₂))`
+coincides identically with the additive residual `B₃ - (B₂ + B₂)` (`/` is `Ring.inverse`). -/
 theorem b3_ratio_eq_additive_residual
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     (E det3 det2 : K) (L : K → K)
-    (hdet3 : 0 < det3) (hdet2 : 0 < det2)
-    (hLdiv : ∀ {x y : K}, 0 < x → 0 < y → L (x / y) = L x - L y)
+    (hdet3 : 0 < det3) (hdet2 : 0 < det2) (hdet2u : IsUnit det2)
+    (hLdiv : ∀ {x y : K}, 0 < x → 0 < y → IsUnit y → L (x * Ring.inverse y) = L x - L y)
     (hLmul : ∀ {x y : K}, 0 < x → 0 < y → L (x * y) = L x + L y) :
-    E * L (det3 / (det2 * det2)) = E * L det3 - (E * L det2 + E * L det2) := by
+    E * L (det3 * Ring.inverse (det2 * det2)) = E * L det3 - (E * L det2 + E * L det2) := by
   have hprod : 0 < det2 * det2 := mul_pos hdet2 hdet2
-  rw [hLdiv hdet3 hprod, hLmul hdet2 hdet2]
+  rw [hLdiv hdet3 hprod (hdet2u.mul hdet2u), hLmul hdet2 hdet2]
   ring
 
 /-- **Conditional Light-Binding Sign Theorem (`kirchhoff_tellegen_conditional_light_signs`).**
@@ -487,7 +478,7 @@ follow algebraically with zero fitted parameters:
 `b2n < 0` (dineutron unbound), `0 < b2H` (deuteron bound), `b3P3 < 0` (open-chain `P₃` sub-additive),
 and `0 < b3K3` (closed-triangle `K₃` with quadrature Borromean cheeks super-additive). -/
 theorem kirchhoff_tellegen_conditional_light_signs
-    (K : Type*) [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    (K : Type*) [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     [H : KirchhoffTellegenPortReductionHypothesis K] :
     H.b2n < 0 ∧ 0 < H.b2H ∧ H.b3P3 < 0 ∧ 0 < H.b3K3 := by
   have hg_ne : H.gNp ≠ 0 := ne_of_gt H.hgNp_pos
@@ -495,11 +486,16 @@ theorem kirchhoff_tellegen_conditional_light_signs
   have hdet2_pos : 0 < (1 + deuteronGyrator H.gNp).det := lt_trans zero_lt_one hdet2_gt1
   have hprod_pos : 0 < (1 + deuteronGyrator H.gNp).det * (1 + deuteronGyrator H.gNp).det :=
     mul_pos hdet2_pos hdet2_pos
+  have hprod_u := H.hdet2_unit.mul H.hdet2_unit
+  have eP := Ring.mul_inverse_cancel _ hprod_u
+  have hiP : 0 < Ring.inverse ((1 + deuteronGyrator H.gNp).det * (1 + deuteronGyrator H.gNp).det) :=
+    pos_of_mul_pos_right (by rw [eP]; exact one_pos) hprod_pos.le
   rcases three_body_residual_sign_dichotomy hg_ne hg_ne hg_ne H.hgNp_sq_lt_two H.hDeltaCyc_nonneg
     with ⟨hp3_lt, hk3_gt⟩
   refine ⟨?_, ?_, ?_, ?_⟩
   · rw [H.hb2n]
-    exact dineutron_binding_neg H.hq_pos H.hq_ne_one H.hePort_pos H.hLog_one H.hLog_mono
+    exact dineutron_binding_neg H.hq_pos H.hq_unit H.hsum_unit H.hq_ne_one H.hePort_pos H.hLog_one
+      H.hLog_mono
   · rw [H.hb2H]
     have hLpos : 0 < H.logMap ((1 + deuteronGyrator H.gNp).det) := by
       have h := H.hLog_mono zero_lt_one hdet2_gt1
@@ -509,14 +505,14 @@ theorem kirchhoff_tellegen_conditional_light_signs
     have hp3_pos : 0 < (1 + openChainP3Gyrator H.gNp H.gNp).det := by
       rw [det_one_add_openChainP3Gyrator]
       positivity
-    have hrat_pos : 0 < (1 + openChainP3Gyrator H.gNp H.gNp).det /
-        ((1 + deuteronGyrator H.gNp).det * (1 + deuteronGyrator H.gNp).det) :=
-      div_pos hp3_pos hprod_pos
-    have hrat_lt1 : (1 + openChainP3Gyrator H.gNp H.gNp).det /
-        ((1 + deuteronGyrator H.gNp).det * (1 + deuteronGyrator H.gNp).det) < 1 :=
-      (div_lt_one hprod_pos).mpr hp3_lt
-    have hLneg : H.logMap ((1 + openChainP3Gyrator H.gNp H.gNp).det /
-        ((1 + deuteronGyrator H.gNp).det * (1 + deuteronGyrator H.gNp).det)) < 0 := by
+    have hrat_pos : 0 < (1 + openChainP3Gyrator H.gNp H.gNp).det *
+        Ring.inverse ((1 + deuteronGyrator H.gNp).det * (1 + deuteronGyrator H.gNp).det) :=
+      mul_pos hp3_pos hiP
+    have hrat_lt1 : (1 + openChainP3Gyrator H.gNp H.gNp).det *
+        Ring.inverse ((1 + deuteronGyrator H.gNp).det * (1 + deuteronGyrator H.gNp).det) < 1 := by
+      nlinarith [mul_lt_mul_of_pos_right hp3_lt hiP]
+    have hLneg : H.logMap ((1 + openChainP3Gyrator H.gNp H.gNp).det *
+        Ring.inverse ((1 + deuteronGyrator H.gNp).det * (1 + deuteronGyrator H.gNp).det)) < 0 := by
       have h := H.hLog_mono hrat_pos hrat_lt1
       rwa [H.hLog_one] at h
     exact mul_neg_of_pos_of_neg H.hePort_pos hLneg
@@ -524,35 +520,40 @@ theorem kirchhoff_tellegen_conditional_light_signs
     have hk3_gt' : (1 + deuteronGyrator H.gNp).det * (1 + deuteronGyrator H.gNp).det <
         1 + 2 * ((2 : K) * H.gNp ^ 2) + H.deltaCycK3 := by
       simpa [sq] using hk3_gt
-    have hrat_gt1 : 1 < (1 + 2 * ((2 : K) * H.gNp ^ 2) + H.deltaCycK3) /
-        ((1 + deuteronGyrator H.gNp).det * (1 + deuteronGyrator H.gNp).det) :=
-      (one_lt_div hprod_pos).mpr hk3_gt'
-    have hLpos : 0 < H.logMap ((1 + 2 * ((2 : K) * H.gNp ^ 2) + H.deltaCycK3) /
-        ((1 + deuteronGyrator H.gNp).det * (1 + deuteronGyrator H.gNp).det)) := by
+    have hrat_gt1 : 1 < (1 + 2 * ((2 : K) * H.gNp ^ 2) + H.deltaCycK3) *
+        Ring.inverse ((1 + deuteronGyrator H.gNp).det * (1 + deuteronGyrator H.gNp).det) := by
+      nlinarith [mul_lt_mul_of_pos_right hk3_gt' hiP]
+    have hLpos : 0 < H.logMap ((1 + 2 * ((2 : K) * H.gNp ^ 2) + H.deltaCycK3) *
+        Ring.inverse ((1 + deuteronGyrator H.gNp).det * (1 + deuteronGyrator H.gNp).det)) := by
       have h := H.hLog_mono zero_lt_one hrat_gt1
       rwa [H.hLog_one] at h
     exact mul_pos H.hePort_pos hLpos
 
 /-- Explicit constructive `ℚ` model instance certifying that
-`KirchhoffTellegenPortReductionHypothesis` is non-vacuous (`outside boundary == 0`). -/
-def ratPortReductionModel : KirchhoffTellegenPortReductionHypothesis ℚ where
-  q := 1109978 / 1000000
+`KirchhoffTellegenPortReductionHypothesis` is non-vacuous (`outside boundary == 0`). Any
+`q > 0`, `q ≠ 1` serves; `q = 11/10` is used, not the input `q₀`. -/
+noncomputable def ratPortReductionModel : KirchhoffTellegenPortReductionHypothesis ℚ where
+  q := 11 / 10
   ePort := 72
   gNp := 23 / 100
   deltaCycK3 := 0
   logMap := fun x => x - 1
-  b2n := 72 * (chiNn ((1109978 : ℚ) / 1000000) - 1)
+  b2n := 72 * (chiNn ((11 : ℚ) / 10) - 1)
   b2H := 72 * ((1 + deuteronGyrator ((23 : ℚ) / 100)).det - 1)
   b3P3 :=
-    72 * ((1 + openChainP3Gyrator ((23 : ℚ) / 100) ((23 : ℚ) / 100)).det /
-      ((1 + deuteronGyrator ((23 : ℚ) / 100)).det *
+    72 * ((1 + openChainP3Gyrator ((23 : ℚ) / 100) ((23 : ℚ) / 100)).det *
+      Ring.inverse ((1 + deuteronGyrator ((23 : ℚ) / 100)).det *
         (1 + deuteronGyrator ((23 : ℚ) / 100)).det) - 1)
   b3K3 :=
-    72 * ((1 + 2 * ((2 : ℚ) * ((23 : ℚ) / 100) ^ 2) + 0) /
-      ((1 + deuteronGyrator ((23 : ℚ) / 100)).det *
+    72 * ((1 + 2 * ((2 : ℚ) * ((23 : ℚ) / 100) ^ 2) + 0) *
+      Ring.inverse ((1 + deuteronGyrator ((23 : ℚ) / 100)).det *
         (1 + deuteronGyrator ((23 : ℚ) / 100)).det) - 1)
   hq_pos := by norm_num
   hq_ne_one := by norm_num
+  hq_unit := isUnit_iff_ne_zero.mpr (by norm_num)
+  hsum_unit := isUnit_iff_ne_zero.mpr (by rw [Ring.inverse_eq_inv']; norm_num)
+  hdet2_unit := isUnit_iff_ne_zero.mpr (by
+    rw [det_one_add_deuteronGyrator]; norm_num)
   hePort_pos := by norm_num
   hgNp_pos := by norm_num
   hgNp_sq_lt_two := by norm_num
@@ -571,29 +572,33 @@ end ConditionalBridge
 section LaplacianTellegenMatrices
 
 /-- Reciprocal susceptibility shift `δχ_{nn}(q) := chiNn(q) - 1 = -(q - 1)² / (q² + 1)`. -/
-def deltaChiNn {K : Type*} [Field K] (q : K) : K :=
+noncomputable def deltaChiNn {K : Type*} [CommRing K] (q : K) : K :=
   chiNn q - 1
 
-/-- Triplet-to-singlet Casimir susceptibility shift `δχ_{np}(q) := -(5 / 3) * δχ_{nn}(q)`. -/
-def deltaChiNp {K : Type*} [Field K] (q : K) : K :=
-  -(5 / 3 : K) * deltaChiNn q
+/-- Triplet-to-singlet Casimir susceptibility shift `δχ_{np}(q) := -(5 / 3) * δχ_{nn}(q)`
+(`/` is `Ring.inverse`). -/
+noncomputable def deltaChiNp {K : Type*} [CommRing K] (q : K) : K :=
+  -(5 * Ring.inverse 3 : K) * deltaChiNn q
 
 /-- Hecke quantum step `g_{np}(q) := q - q⁻¹` driving the `S = 1, T = 0` Tellegen gyrator. -/
-def tellegenCouplingGnp {K : Type*} [Field K] (q : K) : K :=
-  q - q⁻¹
+noncomputable def tellegenCouplingGnp {K : Type*} [CommRing K] (q : K) : K :=
+  q - Ring.inverse q
 
-/-- Exact rational identity `δχ_{nn}(q) = -(q - 1)² / (q² + 1)` over any field `K` (`q ≠ 0`, `q + q⁻¹ ≠ 0`). -/
-theorem deltaChiNn_eq_neg_sq_div {K : Type*} [Field K] {q : K}
-    (hq : q ≠ 0) (hsum : q + q⁻¹ ≠ 0) :
-    deltaChiNn q = -(q - 1) ^ 2 / (q ^ 2 + 1) := by
+/-- Exact identity `δχ_{nn}(q) = -(q - 1)² / (q² + 1)` over any commutative ring in which `q`,
+`q + q⁻¹` and `q² + 1` are units (`/` and `⁻¹` are `Ring.inverse`). -/
+theorem deltaChiNn_eq_neg_sq_div {K : Type*} [CommRing K] {q : K}
+    (hq : IsUnit q) (hsum : IsUnit (q + Ring.inverse q)) (hq2 : IsUnit (q ^ 2 + 1)) :
+    deltaChiNn q = -(q - 1) ^ 2 * Ring.inverse (q ^ 2 + 1) := by
   unfold deltaChiNn chiNn
-  have hden : q ^ 2 + 1 ≠ 0 := by
-    intro h0
-    apply hsum
-    have hrew : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp [hq]
-    rw [hrew, h0, zero_div]
-  field_simp [hq, hsum, hden]
-  ring
+  have e1 := Ring.mul_inverse_cancel _ hq
+  have e2 := Ring.mul_inverse_cancel _ hsum
+  have e3 := Ring.mul_inverse_cancel _ hq2
+  · linear_combination (-2*Ring.inverse (q + Ring.inverse q)*Ring.inverse (q ^ 2 + 1)) * e1
+      + (2*q^2*Ring.inverse (q + Ring.inverse q)*Ring.inverse (q ^ 2
+      + 1) - q^2*Ring.inverse (q ^ 2 + 1) + 2*q*Ring.inverse (q ^ 2 + 1) + 2*Ring.inverse (q
+      + Ring.inverse q)*Ring.inverse (q ^ 2 + 1) - 2*Ring.inverse (q
+      + Ring.inverse q) - Ring.inverse (q ^ 2 + 1) + 1) * e2 + (-Ring.inverse (q
+      + Ring.inverse q)*(q + Ring.inverse q)*(2*Ring.inverse (q + Ring.inverse q) - 1)) * e3
 
 /-- `2 × 2` dineutron Kirchhoff port matrix `L_{2n} = I₂ + δχ_{nn} L_{K₂}`. -/
 def dineutronLaplacianMat {R : Type*} [CommRing R] (dchiNn : R) : Matrix (Fin 2) (Fin 2) R :=
@@ -657,25 +662,63 @@ theorem det_closedTriangleK3LaplacianGyratorMat {R : Type*} [CommRing R]
 
 /-- **Gershgorin Strict Diagonal Dominance for FCC Coordination `deg(v) ≤ 12`
 (`gershgorin_fcc_deg12_pos_def`).**
-Over any strict ordered field `K`, on the proton-anchored interval
-`1109978 / 1000000 ≤ q ≤ 1109979 / 1000000`:
-1. `-1 / 24 < δχ_{nn}(q) < 0` (`|δχ_{nn}(q)| < 1 / 24`), and
+Over any strict ordered commutative ring `K`, on the proton-anchored interval
+`1109978 ≤ 10⁶ q ≤ 1109979` (denominators cleared; `q`, `q + q⁻¹` units, §7c):
+1. `-1 < 24 δχ_{nn}(q)` and `δχ_{nn}(q) < 0` (`|δχ_{nn}(q)| < 1 / 24`), and
 2. For every vertex degree `d ≤ 12` in a 3D close-packed lattice (`deg(v) ≤ 12`), the symmetric
    Kirchhoff diagonal entry `1 + d · δχ_{nn}(q)` strictly dominates the off-diagonal `ℓ¹` radius
    `d · (-δχ_{nn}(q))`:
    `0 < (1 + d · δχ_{nn}(q)) - d · (-δχ_{nn}(q)) = 1 + 2 d · δχ_{nn}(q)`, guaranteeing Gershgorin
    strict positive-definiteness of the symmetric part `(L + Lᵀ) / 2` (and hence `det L > 0`). -/
 theorem gershgorin_fcc_deg12_pos_def
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {q : K} (hlo : (1109978 : K) / 1000000 ≤ q) (hhi : q ≤ (1109979 : K) / 1000000)
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {q : K} (hlo : (1109978 : K) ≤ 1000000 * q) (hhi : 1000000 * q ≤ 1109979)
+    (hu : IsUnit q) (hsum : IsUnit (q + Ring.inverse q))
     {d : ℕ} (hd : d ≤ 12) :
-    -(1 / 24 : K) < deltaChiNn q ∧
+    -1 < 24 * deltaChiNn q ∧
       deltaChiNn q < 0 ∧
       0 < (1 + (d : K) * deltaChiNn q) - (d : K) * (-deltaChiNn q) := by
-  rcases chiNn_proton_bracket hlo hhi with ⟨hchi_lo, hchi_hi⟩
+  rcases chiNn_proton_bracket hlo hhi hu hsum with ⟨hchi_lo, hchi_hi⟩
   unfold deltaChiNn
   have hneg : chiNn q - 1 < 0 := by linarith
-  have hgt : -(1 / 24 : K) < chiNn q - 1 := by linarith
+  have hgt : -1 < 24 * (chiNn q - 1) := by linarith
+  refine ⟨hgt, hneg, ?_⟩
+  have hd_le : (d : K) ≤ 12 := by exact_mod_cast hd
+  have hd_nonneg : (0 : K) ≤ (d : K) := Nat.cast_nonneg d
+  have hprod : 2 * (d : K) * (1 - chiNn q) ≤ 24 * (1 - chiNn q) := by
+    have h1pos : 0 < 1 - chiNn q := by linarith
+    nlinarith
+  have h24 : 24 * (1 - chiNn q) < 1 := by linarith
+  linarith
+
+/-- **Gershgorin Strict Diagonal Dominance for FCC Coordination, symbolic in `q`
+(`gershgorin_fcc_deg12_pos_def_of_twoQ_lt`).**
+Over any strict ordered commutative ring `K`, for every unit `q > 0` with `q ≠ 1`, `q + q⁻¹` a unit
+and `23 (q + q⁻¹) < 48` (that is `[2]_q < 48 / 23`, a neighbourhood of `q = 1`):
+`-1 < 24 δχ_{nn}(q) < 0`, and for every vertex degree `d ≤ 12` the symmetric Kirchhoff diagonal
+entry `1 + d · δχ_{nn}(q)` strictly dominates the off-diagonal `ℓ¹` radius `d · (-δχ_{nn}(q))`.
+No value of `q` is assumed (owner card 2026-12-07: theorems stay symbolic in `q`); the placement of
+the input `q₀` inside this region is an evaluation recorded in the narrative. -/
+theorem gershgorin_fcc_deg12_pos_def_of_twoQ_lt
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {q : K} (hq : 0 < q) (hne : q ≠ 1) (hu : IsUnit q) (hsum : IsUnit (q + Ring.inverse q))
+    (hlt : 23 * (q + Ring.inverse q) < 48)
+    {d : ℕ} (hd : d ≤ 12) :
+    -1 < 24 * deltaChiNn q ∧
+      deltaChiNn q < 0 ∧
+      0 < (1 + (d : K) * deltaChiNn q) - (d : K) * (-deltaChiNn q) := by
+  rcases chiNn_pos_and_lt_one hq hu hsum hne with ⟨_, hchi_lt1⟩
+  have h2lt : 2 < q + Ring.inverse q := two_lt_twoQ hq hu hne
+  have hden : 0 < q + Ring.inverse q := by linarith
+  have hi : 0 < Ring.inverse (q + Ring.inverse q) :=
+    pos_of_mul_pos_right (by rw [Ring.mul_inverse_cancel _ hsum]; exact one_pos) hden.le
+  have e := Ring.mul_inverse_cancel _ hsum
+  have hchi_gt : 23 < 24 * chiNn q := by
+    unfold chiNn
+    nlinarith [mul_lt_mul_of_pos_right hlt hi]
+  unfold deltaChiNn
+  have hneg : chiNn q - 1 < 0 := by linarith
+  have hgt : -1 < 24 * (chiNn q - 1) := by linarith
   refine ⟨hgt, hneg, ?_⟩
   have hd_le : (d : K) ≤ 12 := by exact_mod_cast hd
   have hd_nonneg : (0 : K) ≤ (d : K) := Nat.cast_nonneg d

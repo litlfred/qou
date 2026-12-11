@@ -13,6 +13,9 @@
   "label": "def:antineutrino-knot",
   "kind": "definition",
   "title": "Antineutrino as mirror unknot $T_{1,0}^{\\sigma}$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-helicity-conservation"
+  ],
   "tags": [
     "antineutrino",
     "unknot",

@@ -26,10 +26,12 @@ Fluid dynamics connection:
 Usage:
     cd computations && python3 garside-irrep-qvalues.py
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import math
-import json
 import sys
 import time
 import numpy as np
@@ -332,7 +334,7 @@ if __name__ == '__main__':
         # (Z_par, N_par, Z_dau, N_dau, Q_exp, name)
         (0, 1, 1, 0, Q_NEUTRON_MEV,  'n→p'),
         (1, 2, 2, 1, Q_TRITIUM_MEV,  '³H→³He'),
-        (2, 4, 3, 3, 3.508,          '⁶He→⁶Li'),
+        (2, 4, 3, 3, _NI.AME2020_QBETA_He6_MEV,          '⁶He→⁶Li'),
     ]
 
     all_results = []
@@ -484,15 +486,21 @@ if __name__ == '__main__':
     }
 
     witness_path = Path(__file__).parent / 'garside-irrep-qvalues.witness.json'
-    with open(witness_path, 'w') as f:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
-        from qou_substrate.witness import WitnessBuilder as _WB
-        import os as _os  # noqa: E402 -- provenance stamp
-        witness.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine=None, q0_anchor=None)
-        json.dump(witness, f, indent=2, default=str)
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
+    from qou_substrate.witness import WitnessBuilder as _WB
+    import os as _os  # noqa: E402 -- provenance stamp
+    witness.setdefault("scriptFile", _os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine=None, q0_anchor=None)
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        witness_path,
+        witness,
+        indent=2,
+        ensure_ascii=True,
+        default=str,
+    )
     print(f"\nWitness: {witness_path.name}")

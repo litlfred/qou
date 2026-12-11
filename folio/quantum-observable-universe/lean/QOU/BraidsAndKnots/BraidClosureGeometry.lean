@@ -17,8 +17,8 @@ is combinatorics or algebra; no topology is formalised.
 * `rotor_pair_dist`: a crossing pair turned about its midpoint by an angle with cosine `c` and sine
   `s`, `c² + s² = 1`, stays at squared distance `a₀²`, over any commutative ring.
 * `spectator_clear`: a spectator at signed offset `d` from the midpoint of the turning pair, with
-  `|d| ≥ 3/2` (in units of `a₀`), stays at squared distance at least `a₀²` from both rotor points,
-  over any ordered field.
+  `|d| ≥ 3a₀/2`, stays at squared distance at least `a₀²` from both rotor points, over any
+  strictly ordered commutative ring (written with `h = a₀/2`, as `rotor_pair_dist` is).
 * `seifert_genus`: for the surface of `n` disks and `L` bands (Seifert's surface of the closed
   braid, `χ = n − L`) with `C` boundary components, `2 − 2g − C = n − L` gives
   `2g = L − n − C + 2`. That Seifert's algorithm produces this surface is cited, not formalised.
@@ -89,19 +89,20 @@ end Rotor
 
 section Spectator
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- **Spectators clear the crossing.** A spectator on the strand line at signed offset `d` from
-the pair's midpoint (unit `a₀ = 1`), with `|d| ≥ 3/2`, is at squared distance at least `1` from
-either rotor point `(± c/2, ± s/2)`, for every `c, s` with `c² + s² = 1`. -/
-theorem spectator_clear (d c s : K) (hcs : c ^ 2 + s ^ 2 = 1) (hd : 3 / 2 ≤ |d|) (ε : K)
-    (hε : ε = 1 ∨ ε = -1) :
-    1 ≤ (d - ε * c / 2) ^ 2 + (ε * s / 2) ^ 2 := by
+/-- **Spectators clear the crossing.** Written with `h = a₀/2` as in `rotor_pair_dist`: a
+spectator on the strand line at signed offset `d` from the pair's midpoint, with `|d| ≥ 3h`
+(that is, `3a₀/2`), is at squared distance at least `(2h)² = a₀²` from either rotor point
+`(± h c, ± h s)`, for every `c, s` with `c² + s² = 1`. -/
+theorem spectator_clear (d c s h : K) (hh : 0 ≤ h) (hcs : c ^ 2 + s ^ 2 = 1)
+    (hd : 3 * h ≤ |d|) (ε : K) (hε : ε = 1 ∨ ε = -1) :
+    (2 * h) ^ 2 ≤ (d - ε * h * c) ^ 2 + (ε * h * s) ^ 2 := by
   have hε2 : ε ^ 2 = 1 := by rcases hε with h | h <;> simp [h]
   have hec : (ε * c) ^ 2 + (ε * s) ^ 2 = 1 := by
     rw [mul_pow, mul_pow, hε2, one_mul, one_mul]; exact hcs
-  have key : (d - ε * c / 2) ^ 2 + (ε * s / 2) ^ 2 = d ^ 2 - d * (ε * c) + 1 / 4 := by
-    linear_combination (1 / 4 : K) * hec
+  have key : (d - ε * h * c) ^ 2 + (ε * h * s) ^ 2 = d ^ 2 - 2 * h * (d * (ε * c)) + h ^ 2 := by
+    linear_combination h ^ 2 * hec
   rw [key]
   have h2 : d ^ 2 = |d| ^ 2 := (sq_abs d).symm
   have hsq : (d * (ε * c)) ^ 2 ≤ |d| ^ 2 := by
@@ -109,7 +110,8 @@ theorem spectator_clear (d c s : K) (hcs : c ^ 2 + s ^ 2 = 1) (hd : 3 / 2 ≤ |d
     have : (ε * c) ^ 2 ≤ 1 := by nlinarith [sq_nonneg (ε * s)]
     nlinarith [sq_nonneg d]
   have h1 : d * (ε * c) ≤ |d| := (abs_le_of_sq_le_sq' hsq (abs_nonneg d)).2
-  nlinarith [h1, h2, hd]
+  have h3 : 2 * h * (d * (ε * c)) ≤ 2 * h * |d| := by nlinarith
+  nlinarith [h1, h2, hd, h3, abs_nonneg d]
 
 end Spectator
 

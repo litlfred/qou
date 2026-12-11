@@ -5,5 +5,5 @@ export default proof({
   of: "prop:q-step-identities",
   title: "Proof of the step identities",
   uses: ["prop:q-step-identities"],
-  lean: { ref: "qou:QOU.Core.QStepIdentities.step_identities" },
+  lean: { ref: "qou:QOU.Core.QStepIdentities.q_step_identities" },
 });

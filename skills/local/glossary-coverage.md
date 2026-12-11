@@ -2,6 +2,8 @@
 name: glossary-coverage
 description: "Every mathematical term a paper uses (commutative ring, category, Hopf algebra, braid group, and the paper's own terms) has a glossary entry, and every glossary entry links a Lean declaration: a qou `lean.ref`, or a Mathlib or litlfred/mathlib4 declaration. Use when authoring or editing a block that introduces or uses a mathematical term, when adding a glossary entry, before publishing, and to read the glossary-coverage QA report."
 roles: [reader, collaborator, owner]
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # Glossary coverage: every term in the glossary, every entry linked to Lean

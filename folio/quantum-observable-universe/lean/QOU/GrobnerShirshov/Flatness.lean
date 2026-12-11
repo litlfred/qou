@@ -83,14 +83,14 @@ namespace GsImpliesFlatRefutation
 open AlgElement
 
 /-- The relation `K` over `ℚ`. -/
-noncomputable def rel : AlgElement SU2Gen ℚ := single [SU2Gen.K] 1
+def rel : AlgElement SU2Gen ℚ := single [SU2Gen.K] 1
 
 theorem rel_support : rel.support = {[SU2Gen.K]} := by
   show (if (1 : ℚ) = 0 then ∅ else {[SU2Gen.K]}) = {[SU2Gen.K]}
   norm_num
 
 /-- The rule `K ↦ 0`. -/
-noncomputable def rule : ReductionRule SU2Gen ℚ :=
+def rule : ReductionRule SU2Gen ℚ :=
   ⟨rel, by rw [rel_support]; exact ⟨_, Finset.mem_singleton_self _⟩⟩
 
 theorem rule_lm : rule.lm degLexOrder = [SU2Gen.K] := by

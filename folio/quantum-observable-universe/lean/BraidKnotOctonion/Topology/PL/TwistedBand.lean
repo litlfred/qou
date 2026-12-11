@@ -628,7 +628,7 @@ section cobound
 /-- **Two polygons cobound an embedded annulus**: they have the same number of vertices and are
 the two boundary rows, traversed in parallel, of an embedded realization of the standard
 annulus. -/
-def CoboundAnnulus (P Q : Polygon (Fin 3 → ℝ)) : Prop :=
+def CoboundAnnulus (P Q : Polygon ℝ (Fin 3 → ℝ)) : Prop :=
   ∃ (N : ℕ) (hN : 2 ≤ N) (eP : P.n + 1 = N) (eQ : Q.n + 1 = N)
     (f : Fin 3 × Fin N → Fin 3 → ℝ), (annulus N hN).Embedded f ∧
       (∀ k : Fin N, f (0, k) = P.v (Fin.cast eP.symm k)) ∧

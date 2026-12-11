@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-08-24T13:34:19.172615+00:00",
-  "commitSha": "095fe21a9554d7dcc0235070203b9450ce983da0",
+  "computedAt": "2026-12-06T12:40:34.412976+00:00",
+  "commitSha": "2ba9ae737585c6f25ff0c94c6fc9a097b7d3759a",
   "assertions": [
     {
       "name": "ladder_departure_prefactor_identity",
@@ -14,27 +14,35 @@
     },
     {
       "name": "anchors_reproduced_vs_saddle_witness",
-      "computed": 0.0,
-      "expected": 1.0,
-      "passed": false,
-      "tolerance": "0.5",
-      "source": "S(anchor) from c3_target_at matches the committed saddle witness S_target to 1e-6"
-    },
-    {
-      "name": "handles_anchor_blind_S_sign_flips",
       "computed": 1.0,
       "expected": 1.0,
       "passed": true,
       "tolerance": "0.5",
-      "source": "vol_deficit rel spread < 1e-5 across anchors while S(p)*S(mu) < 0: even anchor-blind handles cannot source the swing through the anchor-rigid affine bridge"
+      "source": "S(anchor) from c3_target_at matches the committed saddle witness S_target to 1e-6"
+    },
+    {
+      "name": "handles_anchor_blind",
+      "computed": 1.0,
+      "expected": 1.0,
+      "passed": true,
+      "tolerance": "0.5",
+      "source": "vol_deficit rel spread < 1e-5 across anchors: the geometric handles are anchor-blind"
+    },
+    {
+      "name": "S_sign_flip_between_anchors_measured",
+      "computed": 0.0,
+      "expected": 0.0,
+      "passed": true,
+      "tolerance": "0.5",
+      "source": "S(p)*S(mu) < 0 measured at live pins; the old flip was a CODATA-2018 c_3 artifact (PR 12428 withdrew the claim)"
     }
   ],
-  "allPassed": false,
-  "durationMs": 5,
+  "allPassed": true,
+  "durationMs": 3,
   "computation": "qbeta-kc19-phib-departure-bridge",
   "scriptFile": "qbeta_kc19_phib_departure_bridge_probe.py",
-  "scriptHash": "e6222b5d651a",
-  "scriptCommitSha": "453b2a86882884eb3f33f863e8a454dbdec2b220",
+  "scriptHash": "bc1254dbb192",
+  "scriptCommitSha": "997594c1a63f1d18d3c7457a257358a906f09d81",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,14 +50,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "30fd920c241a54fa"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -57,52 +63,52 @@
     ],
     "reproduce": "python3 -u computations/qbeta/qbeta_kc19_phib_departure_bridge_probe.py"
   },
-  "description": "Bridge probe KC19 x Phi_b: push the two anchor-blind geometric handles of the saddle witness (vol_deficit ~0.0094, finite_b t*kappa1 ~0.0578) through the exact affine crossing-weight departure w(u)-1 = -(h-2)/2 * sum c_k u^k (Lean ladder_departure; prefactor identity (h-2)/2=(q^2-2q-1)/(2q) verified to 1e-55). RESULT: |S|/handle is O(1) at both anchors (scale match, quantified per anchor) but the handles are anchor-blind (~2e-7 rel) while S sign-flips — under KC19 anchor-rigidity a bar-even anchor-blind handle cannot source the swing (scope-(a): these two handles alone, at real meridian, do not close S). Named fit-free pipeline for any future bar-odd geometric S_geo: c3_geo = -Vol(4_1)+S_geo, dw3_geo = -(h-2)/2*c3_geo*u^3, compare per anchor. Candidates: Q(sqrt-3) odd channel, kappa1(u) at meridian, deformed rungs (#3691). No c_k wired; no fit.",
+  "description": "Bridge probe KC19 x Phi_b: push the two anchor-blind geometric handles of the saddle witness (vol_deficit, finite_b t*kappa1; values in the data block) through the exact affine crossing-weight departure w(u)-1 = -(h-2)/2 * sum c_k u^k (Lean ladder_departure; prefactor identity (h-2)/2=(q^2-2q-1)/(2q) verified to 1e-55). RESULT: |S|/handle is O(1) at both anchors (scale match, quantified per anchor) and the handles are anchor-blind (spread in the data block). At the live CODATA 2022 pins S has the same sign at both anchors (measured; the old flip was a CODATA-2018 artifact), so there is no sign flip to source (scope-(a): these two handles alone, at real meridian, do not close S). Named fit-free pipeline for any future bar-odd geometric S_geo: c3_geo = -Vol(4_1)+S_geo, dw3_geo = -(h-2)/2*c3_geo*u^3, compare per anchor. Candidates: Q(sqrt-3) odd channel, kappa1(u) at meridian, deformed rungs (#3691). No c_k wired; no fit.",
   "contentBlock": "conj:im-q-physical-role",
   "data": {
     "required_departure_proton": {
-      "c3": "-2.06934257712",
-      "S": "-0.0394593643",
+      "c3": "-1.76045485833",
+      "S": "0.2694283545",
       "prefactor_neg_h_minus_2_over_2": "0.895469850602",
       "u": "0.00851723455016",
-      "dw3": "-1.144930654e-6",
-      "dw3_S_part": "-2.183216847e-8"
+      "dw3": "-9.740285416e-7",
+      "dw3_S_part": "1.49069944e-7"
     },
     "required_departure_muon": {
-      "c3": "-2.01986031187",
-      "S": "0.01002290095",
+      "c3": "-1.71097277973",
+      "S": "0.3189104331",
       "prefactor_neg_h_minus_2_over_2": "0.895469838925",
       "u": "0.00851723635242",
-      "dw3": "-1.117553687e-6",
-      "dw3_S_part": "5.545497298e-9"
+      "dw3": "-9.466515711e-7",
+      "dw3_S_part": "1.764476128e-7"
     },
     "handle_vol_deficit": {
       "proton": "0.00940251967967",
       "muon": "0.00940252176703",
       "rel_spread": "2.22e-7",
-      "S_over_handle_proton": "-4.1966798",
-      "S_over_handle_muon": "1.0659801"
+      "S_over_handle_proton": "28.65491",
+      "S_over_handle_muon": "33.917543"
     },
     "handle_finite_b_im": {
       "proton": "0.0578273459437",
       "muon": "0.0578273523804",
       "rel_spread": "1.11309e-7",
-      "S_over_handle_proton": "-0.68236513",
-      "S_over_handle_muon": "0.17332457"
+      "S_over_handle_proton": "4.6591859",
+      "S_over_handle_muon": "5.5148718"
     },
     "verdict": {
       "scale": "both handles O(1) vs |S| at both anchors (capstone scale-match, quantified)",
-      "swing": "handles anchor-blind + KC19 kernel anchor-rigid => cannot source the S sign-flip; scope-(a) — a bar-odd geometric source at the meridian is required",
+      "swing": "handles anchor-blind + KC19 kernel anchor-rigid => cannot source an anchor-dependent S; at the live pins S shows no sign flip (measured); scope-(a)",
       "pipeline": "any bar-odd S_geo(q0) maps to c3_geo=-Vol(4_1)+S_geo and dw3_geo=-(h-2)/2*c3_geo*u^3 with zero free parameters"
     },
     "upstream_witness_hashes": [
       {
         "path": "qbeta-c3-phib-saddle-state-integral.witness.json",
-        "sha256": "ac9af6efd21cab82582b177f4b29d932a308edd92c01ceae4957ef2c2fe2e80e",
-        "size_bytes": 3480,
-        "commitSha": "aa25078f38b2dfcb42a871fd0ca409896790dbfe",
-        "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
-        "computedAt": "2026-08-23T09:46:13.279962+00:00"
+        "sha256": "bf757fac526ce6839be8090e7722e3305623d255da88103a6b888a3b6eebff10",
+        "size_bytes": 3208,
+        "commitSha": "2ba9ae737585c6f25ff0c94c6fc9a097b7d3759a",
+        "scriptCommitSha": "997594c1a63f1d18d3c7457a257358a906f09d81",
+        "computedAt": "2026-12-06T12:40:34.166610+00:00"
       }
     ]
   }

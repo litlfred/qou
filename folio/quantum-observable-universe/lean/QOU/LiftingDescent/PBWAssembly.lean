@@ -28,7 +28,7 @@ The coordinates are ordered by a list `l` that lists each coordinate once (`l.No
 -- Ref: [leitner2006] F. Leitner, arXiv:math/0602138, Thm. 3.7 (proof) and Thm. 1.9.
 -/
 
-namespace QOU.FormalGroups
+namespace FormalGroups
 
 open TensorProduct
 
@@ -189,4 +189,4 @@ theorem formalGroupLaw_of_pbw [Finite ι] (e : ι → ℕ → U) (he0 : ∀ j, e
 
 end
 
-end QOU.FormalGroups
+end FormalGroups

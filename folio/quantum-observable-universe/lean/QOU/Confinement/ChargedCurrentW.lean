@@ -84,7 +84,7 @@ open Matrix
 variable {K : Type*} [Field K]
 
 /-- `h = q − q⁻¹`. -/
-def hh (q : K) : K := QOU.Core.QStep.stepTwo q q⁻¹
+def hh (q : K) : K := QStep.stepTwo q q⁻¹
 /-! ## Part A: `V ⊗ V`, basis `uu, ud, du, dd` (columns are images) -/
 
 /-- Jimbo `Ř`. -/

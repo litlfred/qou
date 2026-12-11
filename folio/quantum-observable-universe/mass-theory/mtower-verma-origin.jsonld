@@ -5,23 +5,25 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/conj-mtower-verma-origin",
+  "@id": "papers/quantum-observable-universe/blocks/prop-mtower-verma-origin",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Proposition",
     "doco:Section"
   ],
-  "label": "conj:mtower-verma-origin",
-  "kind": "conjecture",
-  "title": "Premise $P_f$: the slot functional is bar covariant and the radial factor has Verma log-determinant form",
+  "label": "prop:mtower-verma-origin",
+  "kind": "proposition",
+  "title": "Premise $P_f$ from slot additivity, for either statistic",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-mtower-radial-trace-log",
-    "papers/quantum-observable-universe/blocks/def-mass-identity"
+    "papers/quantum-observable-universe/blocks/def-mass-identity",
+    "papers/quantum-observable-universe/blocks/rem-mtower-assumed-principles"
   ],
   "tags": [
     "mass-tower",
     "verma-module",
-    "open-problem"
+    "conditional"
   ],
+  "leanRef": "qou:QOU.MassTheory.Backing.MtowerVermaOrigin.mtower_verma_origin",
   "text": "mtower-verma-origin.md",
   "provenance": "authored"
 }

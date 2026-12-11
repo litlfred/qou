@@ -1,6 +1,7 @@
 import Mathlib.Data.Matrix.Mul
 import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Algebra.GroupWithZero.Units.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FinCases
 
@@ -30,58 +31,235 @@ namespace QOU.Nuclear.H3TwoOneBlock
 
 open Matrix
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-- `σ₀` on `[2,1]`. -/
-def sig0 (q : K) : Matrix (Fin 2) (Fin 2) K := !![q, 0; 0, -q⁻¹]
+local notation "inv" => Ring.inverse
 
-/-- `σ₁` on `[2,1]`. -/
-def sig1 (q : K) : Matrix (Fin 2) (Fin 2) K :=
-  !![-1 / (q * (q ^ 2 + 1)), (q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2; 1, q ^ 3 / (q ^ 2 + 1)]
+/-- `σ₀` on `[2,1]`, for an invertible `q`. -/
+def sig0 (q : Kˣ) : Matrix (Fin 2) (Fin 2) K := !![(q : K), 0; 0, -(↑q⁻¹ : K)]
 
-theorem sig0_hecke (q : K) (hq : q ≠ 0) :
-    sig0 q * sig0 q = (q - q⁻¹) • sig0 q + 1 := by
+/-- `σ₁` on `[2,1]`; the denominators are `q` and `q² + 1`, both units (`inv = Ring.inverse`). -/
+noncomputable def sig1 (q : Kˣ) : Matrix (Fin 2) (Fin 2) K :=
+  !![-((↑q⁻¹ : K) * inv ((q : K) ^ 2 + 1)), ((q : K) ^ 4 + (q : K) ^ 2 + 1) * inv ((q : K) ^ 2 + 1) ^ 2;
+    1, (q : K) ^ 3 * inv ((q : K) ^ 2 + 1)]
+
+theorem sig0_hecke (q : Kˣ) :
+    sig0 q * sig0 q = ((q : K) - ↑q⁻¹) • sig0 q + 1 := by
+  have hq : (q : K) * ↑q⁻¹ = 1 := q.mul_inv
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [sig0, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+    simp [sig0, Matrix.mul_apply, Fin.sum_univ_two]
+  · linear_combination (1) * hq
+  · linear_combination (1) * hq
 
-theorem sig1_hecke (q : K) (hq : q ≠ 0) (h1 : q ^ 2 + 1 ≠ 0) :
-    sig1 q * sig1 q = (q - q⁻¹) • sig1 q + 1 := by
+theorem sig1_hecke (q : Kˣ) (h1 : IsUnit ((q : K) ^ 2 + 1)) :
+    sig1 q * sig1 q = ((q : K) - ↑q⁻¹) • sig1 q + 1 := by
+  have hq : (q : K) * ↑q⁻¹ = 1 := q.mul_inv
+  have hd := Ring.mul_inverse_cancel _ h1
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [sig1, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+    simp [sig1, Matrix.mul_apply, Fin.sum_univ_two]
+  · linear_combination (-(q : K)^5*(↑q⁻¹ : K)*Ring.inverse ((q : K) ^ 2 + 1)^2
+      + (q : K)^4*(↑q⁻¹ : K)^2*Ring.inverse ((q : K) ^ 2
+      + 1)^2 - (q : K)^4*Ring.inverse ((q : K) ^ 2
+      + 1)^2 - (q : K)^3*(↑q⁻¹ : K)^3*Ring.inverse ((q : K) ^ 2
+      + 1)^2 - (q : K)^3*(↑q⁻¹ : K)*Ring.inverse ((q : K) ^ 2
+      + 1)^2 - (q : K)^2*(↑q⁻¹ : K)^2*Ring.inverse ((q : K) ^ 2
+      + 1) - (q : K)^2*Ring.inverse ((q : K) ^ 2
+      + 1)^2 - (q : K)*(↑q⁻¹ : K)^3*Ring.inverse ((q : K) ^ 2 + 1)^2
+      + (q : K)*(↑q⁻¹ : K)^3*Ring.inverse ((q : K) ^ 2
+      + 1) - (q : K)*(↑q⁻¹ : K)*Ring.inverse ((q : K) ^ 2
+      + 1)^2 - (q : K)*(↑q⁻¹ : K)*Ring.inverse ((q : K) ^ 2 + 1)
+      + (q : K)*(↑q⁻¹ : K) - (↑q⁻¹ : K)^2*Ring.inverse ((q : K) ^ 2 + 1)^2
+      + (↑q⁻¹ : K)^2*Ring.inverse ((q : K) ^ 2 + 1) - Ring.inverse ((q : K) ^ 2 + 1)^2 + 1) * hq
+      + ((q : K)^2*(↑q⁻¹ : K)^2*((q : K)^2*Ring.inverse ((q : K) ^ 2
+      + 1) - (q : K)*(↑q⁻¹ : K)*Ring.inverse ((q : K) ^ 2 + 1)
+      + (↑q⁻¹ : K)^2*Ring.inverse ((q : K) ^ 2 + 1) + Ring.inverse ((q : K) ^ 2 + 1) + 1)) * hd
+  · linear_combination (-Ring.inverse ((q : K) ^ 2 + 1)^2*((q : K)^2 - (q : K) + 1)*((q : K)^2
+      + (q : K) + 1)*((q : K)^3*Ring.inverse ((q : K) ^ 2
+      + 1) - (q : K)^2*(↑q⁻¹ : K)*Ring.inverse ((q : K) ^ 2
+      + 1) - (q : K) - (↑q⁻¹ : K)*Ring.inverse ((q : K) ^ 2 + 1) + (↑q⁻¹ : K))) * hq
+      + ((q : K)*(↑q⁻¹ : K)*Ring.inverse ((q : K) ^ 2
+      + 1)^2*((q : K) - (↑q⁻¹ : K))*((q : K)^2 - (q : K) + 1)*((q : K)^2 + (q : K) + 1)) * hd
+  · linear_combination (-(q : K)^3*Ring.inverse ((q : K) ^ 2 + 1)
+      + (q : K)^2*(↑q⁻¹ : K)*Ring.inverse ((q : K) ^ 2 + 1) + (q : K)
+      + (↑q⁻¹ : K)*Ring.inverse ((q : K) ^ 2 + 1) - (↑q⁻¹ : K)) * hq
+      + ((q : K)*(↑q⁻¹ : K)*((q : K) - (↑q⁻¹ : K))) * hd
+  · linear_combination (-(q : K)^6*Ring.inverse ((q : K) ^ 2 + 1)^2
+      + (q : K)^5*(↑q⁻¹ : K)*Ring.inverse ((q : K) ^ 2
+      + 1)^2 - (q : K)^4*Ring.inverse ((q : K) ^ 2 + 1)^2 + (q : K)^4*Ring.inverse ((q : K) ^ 2
+      + 1) + (q : K)^3*(↑q⁻¹ : K)*Ring.inverse ((q : K) ^ 2
+      + 1)^2 - (q : K)^3*(↑q⁻¹ : K)*Ring.inverse ((q : K) ^ 2
+      + 1) - (q : K)^2*Ring.inverse ((q : K) ^ 2 + 1)^2 - Ring.inverse ((q : K) ^ 2 + 1)^2
+      + 1) * hq + ((q : K)*(↑q⁻¹ : K)*((q : K)^4*Ring.inverse ((q : K) ^ 2
+      + 1) - (q : K)^3*(↑q⁻¹ : K)*Ring.inverse ((q : K) ^ 2 + 1)
+      + (q : K)^2*Ring.inverse ((q : K) ^ 2 + 1) + Ring.inverse ((q : K) ^ 2 + 1) + 1)) * hd
 
-theorem braid (q : K) (hq : q ≠ 0) (h1 : q ^ 2 + 1 ≠ 0) :
+theorem braid (q : Kˣ) (h1 : IsUnit ((q : K) ^ 2 + 1)) :
     sig0 q * sig1 q * sig0 q = sig1 q * sig0 q * sig1 q := by
+  have hq : (q : K) * ↑q⁻¹ = 1 := q.mul_inv
+  have hd := Ring.mul_inverse_cancel _ h1
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [sig0, sig1, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+    simp [sig0, sig1, Matrix.mul_apply, Fin.sum_univ_two]
+  · linear_combination (-Ring.inverse ((q : K) ^ 2
+      + 1)*((q : K)^4*(↑q⁻¹ : K)*Ring.inverse ((q : K) ^ 2 + 1)
+      + (q : K)^2*(↑q⁻¹ : K)*Ring.inverse ((q : K) ^ 2 + 1) - (q : K)^2*(↑q⁻¹ : K) - (q : K)
+      + (↑q⁻¹ : K)*Ring.inverse ((q : K) ^ 2 + 1))) * hq
+      + ((q : K)^3*(↑q⁻¹ : K)^2*Ring.inverse ((q : K) ^ 2 + 1)) * hd
+  · linear_combination (-(q : K)*(↑q⁻¹ : K)*Ring.inverse ((q : K) ^ 2 + 1)^2*((q : K)^2 - (q : K)
+      + 1)*((q : K)^2 + (q : K) + 1)*((q : K)^2*Ring.inverse ((q : K) ^ 2 + 1)
+      + Ring.inverse ((q : K) ^ 2 + 1) - 1)) * hq
+      + ((q : K)^2*(↑q⁻¹ : K)^2*Ring.inverse ((q : K) ^ 2 + 1)^2*((q : K)^2 - (q : K)
+      + 1)*((q : K)^2 + (q : K) + 1)) * hd
+  · linear_combination (1 - Ring.inverse ((q : K) ^ 2 + 1)) * hq + ((q : K)*(↑q⁻¹ : K)) * hd
+  · linear_combination ((q : K)*Ring.inverse ((q : K) ^ 2
+      + 1)*((q : K)^5*(↑q⁻¹ : K)^3*Ring.inverse ((q : K) ^ 2 + 1)
+      + (q : K)^4*(↑q⁻¹ : K)^2*Ring.inverse ((q : K) ^ 2 + 1)
+      + (q : K)^4*Ring.inverse ((q : K) ^ 2 + 1)
+      + (q : K)^3*(↑q⁻¹ : K)^3*Ring.inverse ((q : K) ^ 2 + 1) - (q : K)^3*(↑q⁻¹ : K)^3
+      + (q : K)^3*(↑q⁻¹ : K)*Ring.inverse ((q : K) ^ 2 + 1)
+      + (q : K)^2*(↑q⁻¹ : K)^2*Ring.inverse ((q : K) ^ 2 + 1) - (q : K)^2*(↑q⁻¹ : K)^2
+      + (q : K)^2*Ring.inverse ((q : K) ^ 2 + 1) + (q : K)*(↑q⁻¹ : K)*Ring.inverse ((q : K) ^ 2
+      + 1) + Ring.inverse ((q : K) ^ 2 + 1))) * hq
+      + (-(q : K)^5*(↑q⁻¹ : K)^4*Ring.inverse ((q : K) ^ 2 + 1)) * hd
 
-theorem coxeter_cube (q : K) (hq : q ≠ 0) (h1 : q ^ 2 + 1 ≠ 0) :
+theorem coxeter_cube (q : Kˣ) (h1 : IsUnit ((q : K) ^ 2 + 1)) :
     (sig0 q * sig1 q) * (sig0 q * sig1 q) * (sig0 q * sig1 q) = 1 := by
+  have hq : (q : K) * ↑q⁻¹ = 1 := q.mul_inv
+  have hd := Ring.mul_inverse_cancel _ h1
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [sig0, sig1, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+    simp [sig0, sig1, Matrix.mul_apply, Fin.sum_univ_two]
+  · linear_combination (-2*(q : K)^5*(↑q⁻¹ : K)*Ring.inverse ((q : K) ^ 2
+      + 1)^3 - 2*(q : K)^3*(↑q⁻¹ : K)*Ring.inverse ((q : K) ^ 2
+      + 1)^3 - (q : K)*(↑q⁻¹ : K)*Ring.inverse ((q : K) ^ 2 + 1)^3 + (q : K)*(↑q⁻¹ : K)
+      + Ring.inverse ((q : K) ^ 2 + 1)^3 + 1) * hq
+      + ((q : K)^2*(↑q⁻¹ : K)^2*((q : K)^4*Ring.inverse ((q : K) ^ 2 + 1)^2
+      + 2*(q : K)^2*Ring.inverse ((q : K) ^ 2 + 1)^2 + (q : K)^2*Ring.inverse ((q : K) ^ 2 + 1)
+      + Ring.inverse ((q : K) ^ 2 + 1)^2 + Ring.inverse ((q : K) ^ 2 + 1) + 1)) * hd
+  · linear_combination ((q : K)*Ring.inverse ((q : K) ^ 2
+      + 1)^4*((q : K)^5*(↑q⁻¹ : K) - 1)*((q : K)^2 - (q : K) + 1)*((q : K)^2 + (q : K) + 1)) * hq
+  · linear_combination (-(q : K)^2*(↑q⁻¹ : K)*Ring.inverse ((q : K) ^ 2
+      + 1)^2*((q : K)^3*(↑q⁻¹ : K) + (q : K)^2 + 1)) * hq
+  · linear_combination (-2*(q : K)^8*(↑q⁻¹ : K)^2*Ring.inverse ((q : K) ^ 2
+      + 1)^3 - (q : K)^7*(↑q⁻¹ : K)*Ring.inverse ((q : K) ^ 2
+      + 1)^3 - 3*(q : K)^6*(↑q⁻¹ : K)^2*Ring.inverse ((q : K) ^ 2
+      + 1)^3 - 2*(q : K)^5*(↑q⁻¹ : K)*Ring.inverse ((q : K) ^ 2
+      + 1)^3 - 3*(q : K)^4*(↑q⁻¹ : K)^2*Ring.inverse ((q : K) ^ 2
+      + 1)^3 - 2*(q : K)^3*(↑q⁻¹ : K)*Ring.inverse ((q : K) ^ 2
+      + 1)^3 - (q : K)^2*(↑q⁻¹ : K)^2*Ring.inverse ((q : K) ^ 2 + 1)^3
+      + (q : K)^2*(↑q⁻¹ : K)^2 - (q : K)*(↑q⁻¹ : K)*Ring.inverse ((q : K) ^ 2 + 1)^3
+      + (q : K)*(↑q⁻¹ : K) + 1) * hq
+      + ((q : K)^3*(↑q⁻¹ : K)^3*((q : K)^4*Ring.inverse ((q : K) ^ 2 + 1)^2
+      + 2*(q : K)^2*Ring.inverse ((q : K) ^ 2 + 1)^2 + (q : K)^2*Ring.inverse ((q : K) ^ 2 + 1)
+      + Ring.inverse ((q : K) ^ 2 + 1)^2 + Ring.inverse ((q : K) ^ 2 + 1) + 1)) * hd
 
-theorem w0_sq (q : K) (hq : q ≠ 0) (h1 : q ^ 2 + 1 ≠ 0) :
+theorem w0_sq (q : Kˣ) (h1 : IsUnit ((q : K) ^ 2 + 1)) :
     (sig0 q * sig1 q * sig0 q) * (sig0 q * sig1 q * sig0 q) = 1 := by
+  have hq : (q : K) * ↑q⁻¹ = 1 := q.mul_inv
+  have hd := Ring.mul_inverse_cancel _ h1
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [sig0, sig1, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+    simp [sig0, sig1, Matrix.mul_apply, Fin.sum_univ_two]
+  · linear_combination (-((q : K)*Ring.inverse ((q : K) ^ 2
+      + 1) - 1)*((q : K)*Ring.inverse ((q : K) ^ 2 + 1) + 1)) * hq
+      + ((q : K)*(↑q⁻¹ : K)*((q : K)^2*Ring.inverse ((q : K) ^ 2 + 1) + Ring.inverse ((q : K) ^ 2
+      + 1) + 1)) * hd
+  · linear_combination (-(q : K)^2*(↑q⁻¹ : K)*Ring.inverse ((q : K) ^ 2
+      + 1)^3*((q : K)*(↑q⁻¹ : K) + 1)*((q : K)^2 - (q : K) + 1)*((q : K)^2 + (q : K) + 1)) * hq
+  · linear_combination (-(q : K)*Ring.inverse ((q : K) ^ 2 + 1)*((q : K)*(↑q⁻¹ : K) + 1)) * hq
+  · linear_combination (-(q : K)^7*(↑q⁻¹ : K)^3*Ring.inverse ((q : K) ^ 2
+      + 1)^2 - (q : K)^6*(↑q⁻¹ : K)^2*Ring.inverse ((q : K) ^ 2
+      + 1)^2 - (q : K)^5*(↑q⁻¹ : K)^3*Ring.inverse ((q : K) ^ 2
+      + 1)^2 - (q : K)^5*(↑q⁻¹ : K)*Ring.inverse ((q : K) ^ 2
+      + 1)^2 - (q : K)^4*(↑q⁻¹ : K)^2*Ring.inverse ((q : K) ^ 2
+      + 1)^2 - (q : K)^3*(↑q⁻¹ : K)^3*Ring.inverse ((q : K) ^ 2 + 1)^2
+      + (q : K)^3*(↑q⁻¹ : K)^3 - (q : K)^3*(↑q⁻¹ : K)*Ring.inverse ((q : K) ^ 2
+      + 1)^2 - (q : K)^2*(↑q⁻¹ : K)^2*Ring.inverse ((q : K) ^ 2 + 1)^2
+      + (q : K)^2*(↑q⁻¹ : K)^2 - (q : K)*(↑q⁻¹ : K)*Ring.inverse ((q : K) ^ 2 + 1)^2
+      + (q : K)*(↑q⁻¹ : K) + 1) * hq
+      + ((q : K)^4*(↑q⁻¹ : K)^4*((q : K)^2*Ring.inverse ((q : K) ^ 2 + 1)
+      + Ring.inverse ((q : K) ^ 2 + 1) + 1)) * hd
 
 /-- `[n]_q` in the symmetric convention, written without division by `q − q⁻¹`. -/
-theorem y21_eq (q : K) (hq : q ≠ 0) (h1 : q ^ 2 + 1 ≠ 0) :
-    q ^ 2 / (q ^ 2 + 1) ^ 2 = (q + q⁻¹) / (q + q⁻¹) ^ 3 := by
-  have e : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
-  rw [e]
-  field_simp
+theorem y21_eq (q : Kˣ) (h1 : IsUnit ((q : K) ^ 2 + 1)) :
+    (q : K) ^ 2 * inv ((q : K) ^ 2 + 1) ^ 2 = ((q : K) + ↑q⁻¹) * inv (((q : K) + ↑q⁻¹) ^ 3) := by
+  have hq : (q : K) * ↑q⁻¹ = 1 := q.mul_inv
+  have hd := Ring.mul_inverse_cancel _ h1
+  have hs : IsUnit ((q : K) + ↑q⁻¹) := by
+    have : (q : K) + ↑q⁻¹ = ↑q⁻¹ * ((q : K) ^ 2 + 1) := by linear_combination (-(q : K)) * hq
+    rw [this]; exact q⁻¹.isUnit.mul h1
+  have h3 := Ring.mul_inverse_cancel _ (hs.pow 3)
+  · linear_combination (2*(q : K)^4*(↑q⁻¹ : K)*Ring.inverse ((q : K) ^ 2
+      + 1)^2*Ring.inverse (((q : K) + ↑q⁻¹) ^ 3)
+      + 3*(q : K)^3*(↑q⁻¹ : K)^2*Ring.inverse ((q : K) ^ 2 + 1)^2*Ring.inverse (((q : K)
+      + ↑q⁻¹) ^ 3) + (q : K)^2*(↑q⁻¹ : K)^3*Ring.inverse ((q : K) ^ 2
+      + 1)^2*Ring.inverse (((q : K) + ↑q⁻¹) ^ 3) + (q : K)^2*(↑q⁻¹ : K)*Ring.inverse ((q : K) ^ 2
+      + 1)^2*Ring.inverse (((q : K) + ↑q⁻¹) ^ 3) - (q : K)^2*Ring.inverse ((q : K) ^ 2 + 1)^2
+      + (q : K)*(↑q⁻¹ : K)^2*Ring.inverse ((q : K) ^ 2 + 1)^2*Ring.inverse (((q : K) + ↑q⁻¹) ^ 3)
+      + (q : K)*Ring.inverse (((q : K) + ↑q⁻¹) ^ 3) + (↑q⁻¹ : K)*Ring.inverse (((q : K)
+      + ↑q⁻¹) ^ 3)) * hq + ((q : K)*(↑q⁻¹ : K)*((q : K)^2*Ring.inverse ((q : K) ^ 2 + 1)
+      + Ring.inverse ((q : K) ^ 2 + 1) + 1)*((q : K)^5*Ring.inverse ((q : K) ^ 2
+      + 1)^2*Ring.inverse (((q : K) + ↑q⁻¹) ^ 3)
+      + 3*(q : K)^4*(↑q⁻¹ : K)*Ring.inverse ((q : K) ^ 2 + 1)^2*Ring.inverse (((q : K)
+      + ↑q⁻¹) ^ 3) + 3*(q : K)^3*(↑q⁻¹ : K)^2*Ring.inverse ((q : K) ^ 2
+      + 1)^2*Ring.inverse (((q : K) + ↑q⁻¹) ^ 3)
+      + (q : K)^2*(↑q⁻¹ : K)^3*Ring.inverse ((q : K) ^ 2 + 1)^2*Ring.inverse (((q : K)
+      + ↑q⁻¹) ^ 3) - (q : K)^2*Ring.inverse ((q : K) ^ 2 + 1)^2 + (q : K)*Ring.inverse (((q : K)
+      + ↑q⁻¹) ^ 3) + (↑q⁻¹ : K)*Ring.inverse (((q : K) + ↑q⁻¹) ^ 3))) * hd
+      + (-(q : K)^3*(↑q⁻¹ : K)*Ring.inverse ((q : K) ^ 2 + 1)^4*((q : K)^2 + 1)^2) * h3
 
-theorem y3_eq (q : K) (hq : q ≠ 0) (h1 : q ^ 2 + 1 ≠ 0) :
-    (q ^ 4 + 1) / (q ^ 2 + 1) ^ 2 = (q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3) / (q + q⁻¹) ^ 3 := by
-  have e : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
-  have e3 : q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3 = (q ^ 2 + 1) * (q ^ 4 + 1) / q ^ 3 := by
-    field_simp; ring
-  rw [e, e3]
-  field_simp
+theorem y3_eq (q : Kˣ) (h1 : IsUnit ((q : K) ^ 2 + 1)) :
+    ((q : K) ^ 4 + 1) * inv ((q : K) ^ 2 + 1) ^ 2 =
+      ((q : K) ^ 3 + q + ↑q⁻¹ + (↑q⁻¹ : K) ^ 3) * inv (((q : K) + ↑q⁻¹) ^ 3) := by
+  have hq : (q : K) * ↑q⁻¹ = 1 := q.mul_inv
+  have hd := Ring.mul_inverse_cancel _ h1
+  have hs : IsUnit ((q : K) + ↑q⁻¹) := by
+    have : (q : K) + ↑q⁻¹ = ↑q⁻¹ * ((q : K) ^ 2 + 1) := by linear_combination (-(q : K)) * hq
+    rw [this]; exact q⁻¹.isUnit.mul h1
+  have h3 := Ring.mul_inverse_cancel _ (hs.pow 3)
+  · linear_combination (3*(q : K)^8*(↑q⁻¹ : K)^3*Ring.inverse ((q : K) ^ 2
+      + 1)^2*Ring.inverse (((q : K) + ↑q⁻¹) ^ 3)
+      + 3*(q : K)^7*(↑q⁻¹ : K)^4*Ring.inverse ((q : K) ^ 2 + 1)^2*Ring.inverse (((q : K)
+      + ↑q⁻¹) ^ 3) + 2*(q : K)^6*(↑q⁻¹ : K)^3*Ring.inverse ((q : K) ^ 2
+      + 1)^2*Ring.inverse (((q : K)
+      + ↑q⁻¹) ^ 3) - (q : K)^6*(↑q⁻¹ : K)^2*Ring.inverse ((q : K) ^ 2 + 1)^2
+      + (q : K)^5*(↑q⁻¹ : K)^2*Ring.inverse (((q : K)
+      + ↑q⁻¹) ^ 3) - (q : K)^5*(↑q⁻¹ : K)*Ring.inverse ((q : K) ^ 2
+      + 1)^2 - 2*(q : K)^4*(↑q⁻¹ : K)^5*Ring.inverse ((q : K) ^ 2 + 1)^2*Ring.inverse (((q : K)
+      + ↑q⁻¹) ^ 3) + (q : K)^4*(↑q⁻¹ : K)^3*Ring.inverse ((q : K) ^ 2
+      + 1)^2*Ring.inverse (((q : K) + ↑q⁻¹) ^ 3) + (q : K)^4*(↑q⁻¹ : K)*Ring.inverse (((q : K)
+      + ↑q⁻¹) ^ 3) - (q : K)^4*Ring.inverse ((q : K) ^ 2 + 1)^2
+      + (q : K)^3*(↑q⁻¹ : K)^4*Ring.inverse ((q : K) ^ 2 + 1)^2*Ring.inverse (((q : K)
+      + ↑q⁻¹) ^ 3) + (q : K)^3*(↑q⁻¹ : K)^2*Ring.inverse (((q : K) + ↑q⁻¹) ^ 3)
+      + (q : K)^3*Ring.inverse (((q : K) + ↑q⁻¹) ^ 3)
+      + (q : K)^2*(↑q⁻¹ : K)^5*Ring.inverse (((q : K) + ↑q⁻¹) ^ 3)
+      + (q : K)^2*(↑q⁻¹ : K)^3*Ring.inverse (((q : K)
+      + ↑q⁻¹) ^ 3) - (q : K)^2*(↑q⁻¹ : K)^2*Ring.inverse ((q : K) ^ 2 + 1)^2
+      + (q : K)^2*(↑q⁻¹ : K)*Ring.inverse (((q : K) + ↑q⁻¹) ^ 3)
+      + (q : K)*(↑q⁻¹ : K)^4*Ring.inverse (((q : K) + ↑q⁻¹) ^ 3)
+      + (q : K)*(↑q⁻¹ : K)^2*Ring.inverse (((q : K)
+      + ↑q⁻¹) ^ 3) - (q : K)*(↑q⁻¹ : K)*Ring.inverse ((q : K) ^ 2 + 1)^2
+      + (q : K)*Ring.inverse (((q : K) + ↑q⁻¹) ^ 3) + (↑q⁻¹ : K)^3*Ring.inverse (((q : K)
+      + ↑q⁻¹) ^ 3) + (↑q⁻¹ : K)*Ring.inverse (((q : K) + ↑q⁻¹) ^ 3) - Ring.inverse ((q : K) ^ 2
+      + 1)^2) * hq + ((q : K)^3*(↑q⁻¹ : K)^3*((q : K)^2*Ring.inverse ((q : K) ^ 2 + 1)
+      + Ring.inverse ((q : K) ^ 2 + 1) + 1)*((q : K)^7*Ring.inverse ((q : K) ^ 2
+      + 1)^2*Ring.inverse (((q : K) + ↑q⁻¹) ^ 3)
+      + 3*(q : K)^6*(↑q⁻¹ : K)*Ring.inverse ((q : K) ^ 2 + 1)^2*Ring.inverse (((q : K)
+      + ↑q⁻¹) ^ 3) + 3*(q : K)^5*(↑q⁻¹ : K)^2*Ring.inverse ((q : K) ^ 2
+      + 1)^2*Ring.inverse (((q : K) + ↑q⁻¹) ^ 3)
+      + (q : K)^4*(↑q⁻¹ : K)^3*Ring.inverse ((q : K) ^ 2 + 1)^2*Ring.inverse (((q : K)
+      + ↑q⁻¹) ^ 3) - (q : K)^4*Ring.inverse ((q : K) ^ 2 + 1)^2
+      + (q : K)^3*Ring.inverse ((q : K) ^ 2 + 1)^2*Ring.inverse (((q : K) + ↑q⁻¹) ^ 3)
+      + (q : K)^3*Ring.inverse (((q : K) + ↑q⁻¹) ^ 3)
+      + 3*(q : K)^2*(↑q⁻¹ : K)*Ring.inverse ((q : K) ^ 2 + 1)^2*Ring.inverse (((q : K)
+      + ↑q⁻¹) ^ 3) + 3*(q : K)*(↑q⁻¹ : K)^2*Ring.inverse ((q : K) ^ 2
+      + 1)^2*Ring.inverse (((q : K) + ↑q⁻¹) ^ 3) + (q : K)*Ring.inverse (((q : K) + ↑q⁻¹) ^ 3)
+      + (↑q⁻¹ : K)^3*Ring.inverse ((q : K) ^ 2 + 1)^2*Ring.inverse (((q : K) + ↑q⁻¹) ^ 3)
+      + (↑q⁻¹ : K)^3*Ring.inverse (((q : K) + ↑q⁻¹) ^ 3) + (↑q⁻¹ : K)*Ring.inverse (((q : K)
+      + ↑q⁻¹) ^ 3) - Ring.inverse ((q : K) ^ 2 + 1)^2)) * hd
+      + (-(q : K)^3*(↑q⁻¹ : K)^3*Ring.inverse ((q : K) ^ 2 + 1)^4*((q : K)^2 + 1)^2*((q : K)^4
+      + 1)) * h3
 
 end QOU.Nuclear.H3TwoOneBlock

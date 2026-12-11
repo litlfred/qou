@@ -12,7 +12,7 @@
   ],
   "label": "prop:mtower-framed-colour-tower",
   "kind": "proposition",
-  "title": "The framed colour tower: the ribbon bond lemma at colour one",
+  "title": "The framed colour tower: the ribbon bond lemma at every colour",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-mtower-slot-ratio",
     "papers/quantum-observable-universe/blocks/rem-colour-tower-ladder"
@@ -25,7 +25,7 @@
     "coloured-jones",
     "framing"
   ],
-  "leanRef": "qou:QOU.SchurWeyl.MTowerF6b.ribbon_bond_colour_one",
+  "leanRef": "qou:QOU.MTower.RibbonBondColour.ribbon_bond_colour_hecke",
   "text": "mtower-framed-colour-tower.md",
   "provenance": "authored"
 }

@@ -108,7 +108,7 @@ theorem hbar_sq_mul_ne_weight (g : ℝ → ℝ) (hg : ContinuousAt g 1) :
     have e := h q hq
     have hq0 : q ≠ 0 := by positivity
     have hq1 : q - 1 ≠ 0 := sub_ne_zero.2 (ne_of_gt hq)
-    unfold hbarQ QOU.Core.QStep.stepBwd weight at e
+    unfold hbarQ QStep.stepBwd weight at e
     field_simp at e ⊢
     linear_combination e
   exact one_ne_zero (tendsto_nhds_unique (h2.congr' heq) h1).symm

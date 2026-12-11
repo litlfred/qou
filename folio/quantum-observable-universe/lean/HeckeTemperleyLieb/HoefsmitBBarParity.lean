@@ -64,7 +64,7 @@ theorem hoefsmitBSq_bar_even (q : ℝ) (hq : q ≠ 0) :
   ring
 
 /-- `ℏ_q = 1 − q⁻¹`. -/
-noncomputable def hbarQ (q : ℝ) : ℝ := QOU.Core.QStep.stepBwd q⁻¹
+noncomputable def hbarQ (q : ℝ) : ℝ := QStep.stepBwd q⁻¹
 
 /-- `ℏ_q` is **bar-odd-covariant**: `ℏ_q(q⁻¹) = −q·ℏ_q(q)`. -/
 theorem hbarQ_bar_odd_covariant (q : ℝ) (hq : q ≠ 0) :

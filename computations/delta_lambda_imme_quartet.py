@@ -38,6 +38,9 @@ FRAMEWORK deviation (structure in B_pred's T₃ dependence), not nuclear.
 Not wired; near-match tier; no fit.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402
 import math
@@ -49,10 +52,10 @@ from q_parameter import q_at  # noqa: E402
 # (name, Z, N, B_AME[MeV]) ordered T₃ = -3/2, -1/2, +1/2, +3/2.
 # B_AME: AME2020 total binding energies.
 QUARTET_A9 = [
-    ("9Li", 3, 6, 45.3414),
-    ("9Be", 4, 5, 58.1645),
-    ("9B",  5, 4, 56.3145),
-    ("9C",  6, 3, 39.0366),
+    ("9Li", 3, 6, _NI.AME2020_B_Li9_MEV),
+    ("9Be", 4, 5, _NI.AME2020_B_Be9_MEV),
+    ("9B",  5, 4, _NI.AME2020_B_B9_MEV),
+    ("9C",  6, 3, _NI.AME2020_B_C9_MEV),
 ]
 
 # T=3/2 IAS excitation energies for the inner (T=1/2 ground-state)

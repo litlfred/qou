@@ -14,7 +14,7 @@ inequalities `ratio_sub_one_eq` and `ratio_lt_sq` in `MathlibExt.H4VertexEnergy`
 
 set_option autoImplicit false
 
-namespace QOU.QBeta.H4VertexEnergy
+namespace H4VertexEnergy
 
 /-- Bound `ln(wInit q / wFinal q) ≤ wInit q / wFinal q - 1` for `0 < q`. -/
 theorem log_ratio_le (q : ℝ) (hq : 0 < q) :
@@ -35,4 +35,4 @@ theorem log_ratio_lt_cell (q : ℝ) (hq : 1 < q) (hq2 : q ^ 2 ≤ 2) :
   rw [show 2 * Real.log q = Real.log (q ^ 2) by rw [Real.log_pow]; norm_num]
   exact Real.log_lt_log (div_pos hi hf) (ratio_lt_sq q hq hq2)
 
-end QOU.QBeta.H4VertexEnergy
+end H4VertexEnergy

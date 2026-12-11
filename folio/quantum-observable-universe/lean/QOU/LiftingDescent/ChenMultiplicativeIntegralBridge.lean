@@ -12,7 +12,7 @@ set_option autoImplicit false
 Workstream W7 (`Q-Gap-5`; beans `qou-9sj3`, `qou-ywyq`, `qou-wp3h`, `qou-ni4b`, `qou-5ufw`).
 
 This module bridges the discrete ordered-product layer of `QOU.Torsion.MassTraceIdentity` and
-`QOU.MathlibExt.YekutieliIntegration` purely algebraically over `[CommRing R]` and `[Field K]`
+`YekutieliIntegration` purely algebraically over `[CommRing R]` and `[Field K]`
 (the continuous Picard–Dyson / Grönwall ODE convergence and `ℝ`/`ℂ` KZ half-turn ODE monodromy
 live behind the transcendental boundary in `QOU.Transcendental.LiftingDescent.AnalyticChenKZODE`):
 1. **Discrete Ordered Multiplicative Integral & Chen Shuffle–Deconcatenation Hopf Bialgebra (§1–§2):**
@@ -89,11 +89,11 @@ theorem orderedProd_append {A : Type*} [Monoid A] (us₁ us₂ : List A) :
 
 /-- Comparison with `YekutieliIntegration.holonomy`: `orderedProd` is `holonomy` on the reversed list. -/
 theorem orderedProd_eq_yekutieli_holonomy_reverse {A : Type*} [Monoid A] (us : List A) :
-    orderedProd us = QOU.MathlibExt.YekutieliIntegration.holonomy us.reverse := by
+    orderedProd us = YekutieliIntegration.holonomy us.reverse := by
   induction us with
   | nil => rfl
   | cons u us ih =>
-    simp [orderedProd, ih, QOU.MathlibExt.YekutieliIntegration.holonomy_append]
+    simp [orderedProd, ih, YekutieliIntegration.holonomy_append]
 
 /-- Discrete Euler/Riemann multiplicative integral `∏_{j} (1 + dA_j)` of infinitesimal increments. -/
 def eulerStepProd {A : Type*} [Semiring A] (dA : List A) : A :=
@@ -1246,17 +1246,21 @@ def matFrobHopf (d : ℕ) : QOU.FrobeniusHopfData (FinMatObj R) where
   antipode_counit := by
     refine hom_eq_of_act_stdVec fun ⟨i, j⟩ => ?_
     by_cases hij : i = j <;> simp [hij, eq_comm]
-  antipode_involutive := by
-    show matAntipode d ≫ matAntipode d = 𝟙 (matObj R d)
-    unfold matAntipode
-    rw [permHom_comp]
-    have htr : (Equiv.prodComm (Fin d) (Fin d)).trans (Equiv.prodComm (Fin d) (Fin d)) =
-        Equiv.refl ((matObj R d).carrier) := by ext ⟨i, j⟩ <;> rfl
-    rw [htr]
-    exact permHom_refl (matObj R d)
   antipode_frobeniusForm := by
     refine hom_eq_of_act_stdVec fun ⟨i, j⟩ => ?_
     by_cases hij : i = j <;> simp [hij, eq_comm]
+
+/-- `S ∘ S = 𝟙` holds on this model: a theorem about it, no longer an aether axiom
+    (axiom 5 of `def:frobenius-hopf-aether` dropped, owner 2026-12-05). -/
+theorem matFrobHopf_antipode_involutive (d : ℕ) :
+    (matFrobHopf (R := R) d).antipode ≫ (matFrobHopf (R := R) d).antipode = 𝟙 (matFrobHopf (R := R) d).obj := by
+  show matAntipode d ≫ matAntipode d = 𝟙 (matObj R d)
+  unfold matAntipode
+  rw [permHom_comp]
+  have htr : (Equiv.prodComm (Fin d) (Fin d)).trans (Equiv.prodComm (Fin d) (Fin d)) =
+      Equiv.refl ((matObj R d).carrier) := by ext ⟨i, j⟩ <;> rfl
+  rw [htr]
+  exact permHom_refl (matObj R d)
 
 /-- `frobeniusForm = counit` holds definitionally on `matFrobHopf d`. -/
 @[simp] theorem matFrobHopf_frobeniusForm_eq_counit (d : ℕ) :
@@ -1802,12 +1806,12 @@ theorem substrateLagrangian_trace_hyps {d : ℕ} (q qinv : R) (hq : q * qinv = 1
 end CategoryStructure
 
 /-- **Concrete Unconditional Substrate Instantiation of `CategoricalLagrangianTwoTermBridge`:**
-    for any `[Field F]`, `q ≠ 0`, `3 ≠ 0`, and any spatial KZ connection matrix `Ω : Mat_3(F)`,
+    for any `[Field F]`, `q ≠ 0`, and any spatial KZ connection matrix `Ω : Mat_3(F)`,
     the concrete substrate configurations `L_n` and `L_p` on `matFrobHopf 3` satisfy every
     hypothesis of `trace_lagrangian_diff_concrete_borromean_weight_space` without uninstantiated
     oracles. -/
 theorem substrate_borromean_two_term_instantiation {F : Type*} [Field F]
-    (q : F) (hq : q ≠ 0) (h3 : (3 : F) ≠ 0) (Ω : Matrix (Fin 3) (Fin 3) F) :
+    (q : F) (hq : q ≠ 0) (Ω : Matrix (Fin 3) (Fin 3) F) :
     let L_n := substrateLagrangian (d := 1) q q⁻¹ (mul_inv_cancel₀ hq) Ω
       (q⁻¹ • QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm.borromeanV3B q)
       ((QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm.Q12n +
@@ -1822,8 +1826,8 @@ theorem substrate_borromean_two_term_instantiation {F : Type*} [Field F]
       (1 - q⁻¹) ^ 2 * (q⁻¹ - q) *
         (-(q ^ 12 - 3 * q ^ 10 + 3 * q ^ 8 - 5 * q ^ 6 + 3 * q ^ 4 - 3 * q ^ 2 + 1) / q ^ 6) +
       (1 - q⁻¹) *
-        ((2 * q ^ 12 - 7 * q ^ 10 + 10 * q ^ 8 - 12 * q ^ 6 + 10 * q ^ 4 - 7 * q ^ 2 + 2) /
-          (3 * q ^ 6)) := by
+        (3 * (2 * q ^ 12 - 7 * q ^ 10 + 10 * q ^ 8 - 12 * q ^ 6 + 10 * q ^ 4 - 7 * q ^ 2 + 2) /
+          q ^ 6) := by
   intro L_n L_p
   have H := substrateLagrangian_trace_hyps (d := 1) q q⁻¹ (mul_inv_cancel₀ hq) Ω
     (q⁻¹ • QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm.borromeanV3B q)
@@ -1835,7 +1839,7 @@ theorem substrate_borromean_two_term_instantiation {F : Type*} [Field F]
       QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm.Q23p) *
         QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm.borromeanV3A q)
   exact QOU.CategoricalLagrangianTwoTermBridge.trace_lagrangian_diff_concrete_borromean_weight_space
-    (evalTraceLin 3) L_n L_p q hq h3 H.1 H.2.1 H.2.2.1 H.2.2.2.1
+    (evalTraceLin 3) L_n L_p q hq H.1 H.2.1 H.2.2.1 H.2.2.2.1
     (H.2.2.2.2.1.trans (by rw [Matrix.trace_smul, smul_eq_mul]))
     (H.2.2.2.2.2.1.trans (by rw [Matrix.trace_smul, smul_eq_mul]))
     H.2.2.2.2.2.2.1 H.2.2.2.2.2.2.2.1 H.2.2.2.2.2.2.2.2

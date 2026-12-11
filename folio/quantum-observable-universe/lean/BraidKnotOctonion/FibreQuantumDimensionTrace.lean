@@ -31,76 +31,116 @@ ribbon category is this quantum trace (Reshetikhin–Turaev; Turaev, *Quantum in
 of knots and 3-manifolds*, I.1–I.2). The identification of the mass readout with the
 closure is the canonical closed-diagram readout of `def:quantum-observable-universe`.
 
-Base ring: a field with `q ≠ 0` and `q² + 1 ≠ 0` (the inverse of `[2]_q` is needed for
-the normalisation). Ref: [leitner2026] `prop:markov-trace-frobenius-selection`.
+Base ring: a commutative ring with `q : Rˣ` and `q² + 1` a unit (so `[2]_q` is a unit and
+its inverse normalises the weights); a domain for the forcing step. Ref: [leitner2026] `prop:markov-trace-frobenius-selection`.
 -/
 
 set_option autoImplicit false
 
 namespace QOU.BraidsAndKnots.FibreQuantumDimension
 
-open QOU.Eightfold.RowCapObstruction
+open RowCapObstruction
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
-/-- The quantum integer `[d]_q = ∑_{i<d} q^{d-1-2i}`, so `[0]_q = 0`, `[2]_q = q + q⁻¹`. -/
-def qInt (q : R) (d : ℕ) : R := ∑ i ∈ Finset.range d, q ^ (d - 1 - i) * q⁻¹ ^ i
+/-- The quantum integer `[d]_q = ∑_{i<d} q^{d-1-2i}` for a unit `q : Rˣ`, so `[0]_q = 0`,
+`[2]_q = q + q⁻¹`. -/
+def qInt (q : Rˣ) (d : ℕ) : R :=
+  ∑ i ∈ Finset.range d, (q : R) ^ (d - 1 - i) * ((q⁻¹ : Rˣ) : R) ^ i
 
-theorem qInt_zero (q : R) : qInt q 0 = 0 := by simp [qInt]
+theorem qInt_zero (q : Rˣ) : qInt q 0 = (0 : R) := by simp [qInt]
 
-theorem qInt_two (q : R) : qInt q 2 = q + q⁻¹ := by
+theorem qInt_two (q : Rˣ) : qInt q 2 = (q : R) + ((q⁻¹ : Rˣ) : R) := by
   simp [qInt, Finset.sum_range_succ]
 
-theorem qInt_four (q : R) : qInt q 4 = q ^ 3 + q ^ 2 * q⁻¹ + q * q⁻¹ ^ 2 + q⁻¹ ^ 3 := by
+theorem qInt_four (q : Rˣ) :
+    qInt q 4 = (q : R) ^ 3 + (q : R) ^ 2 * ((q⁻¹ : Rˣ) : R) + (q : R) * ((q⁻¹ : Rˣ) : R) ^ 2
+      + ((q⁻¹ : Rˣ) : R) ^ 3 := by
   simp [qInt, Finset.sum_range_succ]
 
-/-- `[2]_q ≠ 0` when `q ≠ 0` and `q² + 1 ≠ 0`. -/
-theorem qInt_two_ne_zero {q : R} (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) : qInt q 2 ≠ 0 := by
-  rw [qInt_two]
-  intro h
-  apply h2
-  have : q * (q + q⁻¹) = q ^ 2 + 1 := by field_simp
-  rw [← this, h, mul_zero]
+/-- `[2]_q = (q² + 1) q⁻¹` is a unit when `q² + 1 = e` is. -/
+theorem qInt_two_eq_unit (q e : Rˣ) (he : (e : R) = (q : R) ^ 2 + 1) :
+    qInt q 2 = ((e * q⁻¹ : Rˣ) : R) := by
+  have hq : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := q.mul_inv
+  rw [qInt_two, Units.val_mul, he]
+  linear_combination (-(q : R)) * hq
+
+/-- `[2]_q⁻¹ = q (q² + 1)⁻¹`. -/
+theorem inverse_qInt_two (q e : Rˣ) (he : (e : R) = (q : R) ^ 2 + 1) :
+    Ring.inverse (qInt q 2) = (q : R) * ((e⁻¹ : Rˣ) : R) := by
+  rw [qInt_two_eq_unit q e he, Ring.inverse_unit, mul_inv_rev, inv_inv, Units.val_mul]
 
 /-- **The categorical trace of the two-dimensional fibre, as an instance of the
 mass-trace premise.** Weight of a channel = quantum dimension of its module over
-`qdim(V)³`. -/
-noncomputable def fibreQuantumDimensionTrace {q : R} (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
-    MassTraceIsFibreCategorical R 2 where
-  weightSym := qInt q (weylDimSym 2) / qInt q 2 ^ 3
-  weightMixed := qInt q (weylDimMixed 2) / qInt q 2 ^ 3
-  weightAlt := qInt q (weylDimAlt 2) / qInt q 2 ^ 3
-  weightSym_eq_zero_of_dim_eq_zero h := by rw [h, qInt_zero, zero_div]
-  weightMixed_eq_zero_of_dim_eq_zero h := by rw [h, qInt_zero, zero_div]
-  weightAlt_eq_zero_of_dim_eq_zero h := by rw [h, qInt_zero, zero_div]
+`qdim(V)³`. Here `q : Rˣ` and `e = q² + 1 : Rˣ`, so `[2]_q` is a unit. -/
+noncomputable def fibreQuantumDimensionTrace [Nontrivial R] (q e : Rˣ)
+    (he : (e : R) = (q : R) ^ 2 + 1) : MassTraceIsFibreCategorical R 2 where
+  weightSym := qInt q (weylDimSym 2) * Ring.inverse (qInt q 2) ^ 3
+  weightMixed := qInt q (weylDimMixed 2) * Ring.inverse (qInt q 2) ^ 3
+  weightAlt := qInt q (weylDimAlt 2) * Ring.inverse (qInt q 2) ^ 3
+  weightSym_eq_zero_of_dim_eq_zero h := by rw [h, qInt_zero, zero_mul]
+  weightMixed_eq_zero_of_dim_eq_zero h := by rw [h, qInt_zero, zero_mul]
+  weightAlt_eq_zero_of_dim_eq_zero h := by rw [h, qInt_zero, zero_mul]
   weightMixed_ne_zero_of_dim_ne_zero _ := by
     have hm : weylDimMixed 2 = 2 := by decide
-    rw [hm]
-    exact div_ne_zero (qInt_two_ne_zero hq h2) (pow_ne_zero 3 (qInt_two_ne_zero hq h2))
+    rw [hm, qInt_two_eq_unit q e he, Ring.inverse_unit, ← Units.val_pow_eq_pow_val,
+      ← Units.val_mul]
+    exact Units.ne_zero _
 
 /-- **Its weights satisfy the Markov equations** against the `H₃(q)` character table,
 with `z = q³/(q²+1)`: `tr 1 = 1`, `tr σ₀ = z`, `tr σ₀σ₁ = z²`. -/
-theorem fibreQuantumDimensionTrace_markov {q : R} (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
-    let ctx := fibreQuantumDimensionTrace hq h2
-    let z : R := q ^ 3 / (q ^ 2 + 1)
+theorem fibreQuantumDimensionTrace_markov [Nontrivial R] (q e : Rˣ)
+    (he : (e : R) = (q : R) ^ 2 + 1) :
+    let ctx := fibreQuantumDimensionTrace q e he
+    let z : R := (q : R) ^ 3 * ((e⁻¹ : Rˣ) : R)
+    let qi : R := ((q⁻¹ : Rˣ) : R)
     ctx.weightSym + 2 * ctx.weightMixed + ctx.weightAlt = 1
-      ∧ q * ctx.weightSym + (q - q⁻¹) * ctx.weightMixed + (-q⁻¹) * ctx.weightAlt = z
-      ∧ q ^ 2 * ctx.weightSym + (-1) * ctx.weightMixed + q⁻¹ ^ 2 * ctx.weightAlt = z ^ 2 := by
-  intro ctx z
+      ∧ (q : R) * ctx.weightSym + ((q : R) - qi) * ctx.weightMixed + (-qi) * ctx.weightAlt = z
+      ∧ (q : R) ^ 2 * ctx.weightSym + (-1) * ctx.weightMixed + qi ^ 2 * ctx.weightAlt
+        = z ^ 2 := by
+  intro ctx z qi
   have hs : weylDimSym 2 = 4 := by decide
   have hm : weylDimMixed 2 = 2 := by decide
   have ha : weylDimAlt 2 = 0 := by decide
-  simp only [ctx, z, fibreQuantumDimensionTrace, hs, hm, ha, qInt_zero, qInt_two, qInt_four]
-  have hq2 : q + q⁻¹ ≠ 0 := by rw [← qInt_two]; exact qInt_two_ne_zero hq h2
-  refine ⟨?_, ?_, ?_⟩ <;> field_simp <;> ring
+  have hinv : Ring.inverse ((q : R) + ((q⁻¹ : Rˣ) : R)) = (q : R) * ((e⁻¹ : Rˣ) : R) := by
+    rw [← qInt_two]; exact inverse_qInt_two q e he
+  simp only [ctx, z, qi, fibreQuantumDimensionTrace, hs, hm, ha, qInt_zero, qInt_two,
+    qInt_four, hinv]
+  have hq : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := q.mul_inv
+  have hei : (e : R) * ((e⁻¹ : Rˣ) : R) = 1 := e.mul_inv
+  refine ⟨?_, ?_, ?_⟩
+  · linear_combination (-(q : R)^3*(↑e⁻¹ : R)^3*(↑q⁻¹ : R)^3*((e : R)^2 + (e : R)*(q : R)^2
+      + (e : R) + (q : R)^4 + 2*(q : R)^2 + 1)) * he
+      + (-(q : R)^8*(↑e⁻¹ : R)^3*(↑q⁻¹ : R)^2 - (q : R)^7*(↑e⁻¹ : R)^3*(↑q⁻¹ : R)
+      - 3*(q : R)^6*(↑e⁻¹ : R)^3*(↑q⁻¹ : R)^2 - (q : R)^6*(↑e⁻¹ : R)^3
+      - 3*(q : R)^5*(↑e⁻¹ : R)^3*(↑q⁻¹ : R) - 3*(q : R)^4*(↑e⁻¹ : R)^3*(↑q⁻¹ : R)^2
+      - 2*(q : R)^4*(↑e⁻¹ : R)^3 - 2*(q : R)^3*(↑e⁻¹ : R)^3*(↑q⁻¹ : R) + (q : R)^2*(↑q⁻¹ : R)^2
+      + (q : R)*(↑q⁻¹ : R) + 1) * hq + ((q : R)^3*(↑q⁻¹ : R)^3*((e : R)^2*(↑e⁻¹ : R)^2
+      + (e : R)*(↑e⁻¹ : R) + 1)) * hei
+  · linear_combination (-(q : R)^6*(↑e⁻¹ : R)^3*(↑q⁻¹ : R)^3*((e : R) + (q : R)^2 + 1)) * he
+      + (-(q : R)^3*(↑e⁻¹ : R)*((q : R)^6*(↑e⁻¹ : R)^2*(↑q⁻¹ : R)^2
+      + (q : R)^5*(↑e⁻¹ : R)^2*(↑q⁻¹ : R) + 2*(q : R)^4*(↑e⁻¹ : R)^2*(↑q⁻¹ : R)^2
+      + (q : R)^4*(↑e⁻¹ : R)^2 + 2*(q : R)^3*(↑e⁻¹ : R)^2*(↑q⁻¹ : R)
+      + (q : R)^2*(↑e⁻¹ : R)^2*(↑q⁻¹ : R)^2
+      + (q : R)^2*(↑e⁻¹ : R)^2 - (q : R)^2*(↑q⁻¹ : R)^2 - (q : R)*(↑q⁻¹ : R)
+      - (↑e⁻¹ : R)^2*(↑q⁻¹ : R)^2 - 1)) * hq
+      + ((q : R)^6*(↑e⁻¹ : R)*(↑q⁻¹ : R)^3*((e : R)*(↑e⁻¹ : R) + 1)) * hei
+  · linear_combination (-(q : R)^9*(↑e⁻¹ : R)^3*(↑q⁻¹ : R)^3) * he
+      + (-(q : R)^3*(↑e⁻¹ : R)^2*((q : R)^7*(↑e⁻¹ : R)*(↑q⁻¹ : R)^2
+      + (q : R)^6*(↑e⁻¹ : R)*(↑q⁻¹ : R) + (q : R)^5*(↑e⁻¹ : R)*(↑q⁻¹ : R)^2
+      + (q : R)^5*(↑e⁻¹ : R) - (q : R)^5*(↑q⁻¹ : R)^2
+      + (q : R)^4*(↑e⁻¹ : R)*(↑q⁻¹ : R) - (q : R)^4*(↑q⁻¹ : R) - (q : R)^3
+      - (q : R)^2*(↑e⁻¹ : R)*(↑q⁻¹ : R) - (q : R)*(↑e⁻¹ : R)*(↑q⁻¹ : R)^2 - (q : R)*(↑e⁻¹ : R)
+      - (↑e⁻¹ : R)*(↑q⁻¹ : R))) * hq + ((q : R)^9*(↑e⁻¹ : R)^2*(↑q⁻¹ : R)^3) * hei
 
 /-- **Convention D from the categorical trace.** Composing the instance with the
 forcing theorem: the Ocneanu parameter of the fibre's categorical trace satisfies
 `z · [2]_q = q²`. -/
-theorem fibreQuantumDimensionTrace_forces_D {q : R} (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
-    (q ^ 3 / (q ^ 2 + 1)) * (q + q⁻¹) = q ^ 2 := by
-  obtain ⟨hn, hs, hss⟩ := fibreQuantumDimensionTrace_markov hq h2
-  exact (markovWeights_eq_jones_of_fibre_categorical (fibreQuantumDimensionTrace hq h2) rfl
-    q q⁻¹ _ (mul_inv_cancel₀ hq) hn hs hss).2.2
+theorem fibreQuantumDimensionTrace_forces_D [IsDomain R] (q e : Rˣ)
+    (he : (e : R) = (q : R) ^ 2 + 1) :
+    ((q : R) ^ 3 * ((e⁻¹ : Rˣ) : R)) * ((q : R) + ((q⁻¹ : Rˣ) : R)) = (q : R) ^ 2 := by
+  obtain ⟨hn, hs, hss⟩ := fibreQuantumDimensionTrace_markov q e he
+  exact (markovWeights_eq_jones_of_fibre_categorical (fibreQuantumDimensionTrace q e he) rfl
+    (q : R) ((q⁻¹ : Rˣ) : R) _ q.mul_inv hn hs hss).2.2
 
 end QOU.BraidsAndKnots.FibreQuantumDimension

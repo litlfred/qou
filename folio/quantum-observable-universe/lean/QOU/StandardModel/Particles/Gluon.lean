@@ -36,7 +36,7 @@ variable {μ : YoungDiagram} {K : Type*} [Field K]
 def gluonShape : YoungDiagram := YoungDiagram.ofRowLens [3, 1] (by decide)
 
 /-- The gluon field on a block: traceless endomorphisms of the seminormal block. -/
-def gluonField (μ : YoungDiagram) (K : Type*) [Field K] :
+def gluonField (μ : YoungDiagram) (K : Type*) [CommRing K] :
     Submodule K (Matrix (StandardYoungTableau μ) (StandardYoungTableau μ) K) :=
   LinearMap.ker (Matrix.traceLinearMap (StandardYoungTableau μ) K K)
 

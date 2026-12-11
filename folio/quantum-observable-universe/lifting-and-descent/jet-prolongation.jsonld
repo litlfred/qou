@@ -30,7 +30,7 @@
     "frobenius-hopf",
     "prolongation"
   ],
-  "leanRef": "qou:QOU.JetProlongation",
+  "leanRef": "qou:QOU.LiftingDescent.tangentRetract_comp_tangentSection",
   "text": "jet-prolongation.md",
   "leanSource": "jet-prolongation.lean",
   "provenance": "authored"

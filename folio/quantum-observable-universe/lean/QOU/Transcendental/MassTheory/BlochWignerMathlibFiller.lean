@@ -51,6 +51,7 @@ Mathlib gaps still open after this filler:
 -/
 
 namespace QOU.Archimedean
+open _root_.ClausenFunctionMathlibFiller
 
 /-- The **Bloch-Wigner dilogarithm restricted to the unit circle**:
     for `z = e^{iθ}` with `|z| = 1`, the boundary correction

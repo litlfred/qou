@@ -31,7 +31,7 @@ import MathlibExt.EDCoherentLocality
 
 set_option autoImplicit false
 
-namespace QOU.Archimedean.EDCoherentLocality
+namespace EDCoherentLocality
 
 open Real
 
@@ -82,4 +82,4 @@ theorem overlap_le_inv (n : ℕ) {γ : ℝ} (hγ : |γ| ≤ π) :
     _ = 1 / (1 + γ ^ 2 / 4) ^ n := by rw [div_pow, one_pow]
     _ ≤ 1 / (1 + n * (γ ^ 2 / 4)) := one_div_le_one_div_of_le hpos hb
 
-end QOU.Archimedean.EDCoherentLocality
+end EDCoherentLocality

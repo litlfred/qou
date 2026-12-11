@@ -37,7 +37,7 @@ lemma.
 Bean `qou-skn4`.
 -/
 
-namespace QOU.CentralExtension.Cech
+namespace CentralExtension.Cech
 open CategoryTheory TopologicalSpace CechGerbe
 
 variable {X : Type} [TopologicalSpace X]
@@ -163,4 +163,4 @@ noncomputable def kummerSurfaceData_sphere (n : ℕ) [NeZero n]
     simpa [toAdd_mul, toAdd_inv, sub_eq_add_neg] using h1
 
 
-end QOU.CentralExtension.Cech
+end CentralExtension.Cech

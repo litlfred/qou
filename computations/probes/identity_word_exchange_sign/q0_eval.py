@@ -17,7 +17,8 @@ def setup(q):
     for T in (0,1):
         Pi=edge.projector(Ct,mp.mpf(T),[mp.mpf(t) for t in range(4) if t!=T],q,N); G[T]=Pi*PA*PB*Fw
     return G,{T:ktrace(G[T],n,q) for T in (0,1)}
-q0=mp.mpf('1.1099785827513808'); G,nm=setup(q0)
+q0=mp.mpf(edge.q_at())  # proton pin from q_parameter (source of truth), at 40 dps
+G,nm=setup(q0)
 for w in sys.argv[1:]:
     X=wm(sum((V(int(c)) for c in w),[]),6,q0)
     r={T:ktrace(G[T]*X,6,q0)/nm[T] for T in (0,1)}

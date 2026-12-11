@@ -34,9 +34,9 @@ braid representations and trace observables (owner ruling 2026-11-27, bean `qou-
 
 set_option autoImplicit false
 
-namespace QOU.Mass.KZHolonomy.Constructive
+namespace KZHolonomy.Constructive
 
-open Finset QOU.Mass.KZHolonomy QOU.MathlibExt.Braid QOU.Core.LawvereCut
+open Finset _root_.KZHolonomy QOU.MathlibExt.Braid QOU.Core.LawvereCut
 
 /-! ## 1. Constructive `Ψ`-cocycle representation of `BraidGroup m` in any monoid -/
 
@@ -181,4 +181,4 @@ theorem braidObservable_abs_sub_le {m : ℕ} {R K : Type*}
 
 end CoevComparisonBridge
 
-end QOU.Mass.KZHolonomy.Constructive
+end KZHolonomy.Constructive

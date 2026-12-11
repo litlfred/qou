@@ -25,6 +25,7 @@ sorry-free.  This is the crispest possible statement of what
 -/
 
 namespace QOU.MathlibExt
+open _root_.MathlibExt
 
 open Algebra
 

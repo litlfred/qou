@@ -41,8 +41,8 @@ routes = {
 }
 
 # Model pieces at c = 1 (derived shape, PR #11007). E_C ∝ 1/c.
-dEC_3H = ce.mirror_displacement_mev(2, 1, 3)
-dEC_14C = ce.mirror_displacement_mev(7, 6, 14)
+dEC_3H = ce.mirror_displacement_mev(2, 1, 3, cell="one")
+dEC_14C = ce.mirror_displacement_mev(7, 6, 14, cell="one")
 twist_14C = mp.mpf("1.5627985")   # from nuclear-qbeta-binding-pieces witness (κ·Δ[T(T+1)])
 wit = json.loads((COMP / "probes" / "nuclear_qbeta_binding" / "nuclear-qbeta-binding-pieces.witness.json").read_text())
 
@@ -68,7 +68,7 @@ for name, c in routes.items():
 print("\nDIAGNOSTIC (comparison only): c each mirror pair would need, derived shape")
 need = {}
 for name, A, zl, d in PAIRS:
-    c_n = ce.mirror_displacement_mev(zl + 1, zl, A) / mp.mpf(d)
+    c_n = ce.mirror_displacement_mev(zl + 1, zl, A, cell="one") / mp.mpf(d)
     need[name] = mp.nstr(c_n, 12)
     print(f"  {name:9s} A={A:2d}  c_needed = {mp.nstr(c_n, 6)}")
 c14 = dEC_14C / (KAPPA - AME_Q14C + twist_14C)
@@ -82,7 +82,7 @@ C5 = q0 ** 2
 r5_rows, r5_ratios = [], []
 for pr in mir:
     A = int(pr["A"]); zl = {3: 1, 7: 3, 11: 5, 13: 6, 15: 7, 23: 11, 27: 13, 39: 19}[A]
-    model = ce.mirror_displacement_mev(zl + 1, zl, A) / C5
+    model = ce.mirror_displacement_mev(zl + 1, zl, A, cell="one") / C5
     ratio = mp.mpf(pr["split_AME"]) / model
     r5_ratios.append(ratio)
     r5_rows.append({"pair": pr["pair"], "A": A, "dEC_model_MeV": mp.nstr(model, 20),
@@ -98,7 +98,8 @@ mirror_r5 = {"c": mp.nstr(C5, 30), "pairs": r5_rows, "ratio_mean": mp.nstr(r5_me
              "ratio_rms_scatter": mp.nstr(r5_rms, 30), "mean_abs_rel_err": mp.nstr(r5_mad, 30),
              "status": "Conditional on CellFibreSteps (two meridian steps in the divisor; no instance)"}
 checks.append(("R5 3H ratio equals c=1 ratio times q0^2", abs(mp.mpf(r5_rows[0]["ratio_split_over_model"]) - mp.mpf(mir[0]["ratio"]) * C5) < mp.mpf("1e-12")))
-checks.append(("kappa reproduces the witness value", abs(KAPPA - mp.mpf("0.781399236251")) < mp.mpf("1e-11")))
+KAPPA_WIT = mp.mpf(json.loads((COMP / "probes" / "ring-mass-alpha-beta.witness.json").read_text(), parse_float=str)["data"]["kappa_MeV"])
+checks.append(("kappa reproduces ring-mass-alpha-beta witness kappa_MeV", abs(KAPPA - KAPPA_WIT) < mp.mpf("1e-11")))
 checks.append(("R1 c matches pre-registered 1.780 to 3 digits", abs(routes["R1 lattice unit = lambda_bar_pi"] - mp.mpf("1.780")) < mp.mpf("0.002")))
 checks.append(("c = 1 row reproduces 14C Q = -0.981", abs(mp.mpf(rows["main c = 1 (placeholder)"]["Q_14C_MeV"]) + mp.mpf("0.9808")) < mp.mpf("0.001")))
 ok = all(v for _, v in checks)

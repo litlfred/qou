@@ -61,7 +61,7 @@ The involution $q \mapsto q^{-1}$ on the Iwahori–Hecke algebra relates $\beta^
 |:---:|:---:|
 | $\mathfrak{d} \to \mathfrak{u}$ via $T_{3,5}$ | $\mathfrak{u} \to \mathfrak{d}$ via $T_{3,5}^{\sigma}$ |
 | $q  [L_+]$ | $q^{-1} [L_+]$ |
-| electron $e^- = \sigma_0\sigma_1\sigma_0$ | positron $e^+ = \sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$ |
+| electron $e^- = \sigma_0\sigma_1\sigma_0$ | positron $e^+ = \sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$ with dual weights ([antiparticle](#def:antiparticle)); the involution sends the electron's word to the positron's, and the dual weights complete $C$ |
 | antineutrino $K_{0_1}^{\sigma}$ | neutrino $K_{0_1}$ |
 | $\mathcal{S}_{ab}(q)$ | $\mathcal{S}_{ba}(q) = \mathcal{S}_{ab}(q^{-1})$ |
 

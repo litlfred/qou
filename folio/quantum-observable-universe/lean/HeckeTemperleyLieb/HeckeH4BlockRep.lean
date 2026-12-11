@@ -57,17 +57,17 @@ variable {R : Type*} [Field R]
 Tableaux order `[12|34], [13|24]`. -/
 
 /-- $(2,2)$ block, $S_0 = \mathrm{diag}(q, -q^{-1})$. -/
-noncomputable def S0_22 (q : R) : Matrix (Fin 2) (Fin 2) R :=
+def S0_22 (q : R) : Matrix (Fin 2) (Fin 2) R :=
   Matrix.of ![![q, 0], ![0, -q⁻¹]]
 
 /-- $(2,2)$ block, $S_1$ — the axial-distance $-2$ mixing block,
     *identical* to `QOU.Machinery.H3.S1` (`HeckeH3BlockRep`). -/
-noncomputable def S1_22 (q : R) : Matrix (Fin 2) (Fin 2) R :=
+def S1_22 (q : R) : Matrix (Fin 2) (Fin 2) R :=
   Matrix.of ![![-(1 / (q * (q ^ 2 + 1))), 1],
               ![(q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2, q ^ 3 / (q ^ 2 + 1)]]
 
 /-- $(2,2)$ block, $S_2 = \mathrm{diag}(q, -q^{-1}) = S_0$. -/
-noncomputable def S2_22 (q : R) : Matrix (Fin 2) (Fin 2) R :=
+def S2_22 (q : R) : Matrix (Fin 2) (Fin 2) R :=
   Matrix.of ![![q, 0], ![0, -q⁻¹]]
 
 /-- $(2,2)$: $S_0$ satisfies the Hecke quadratic (sorry-free). -/
@@ -128,12 +128,12 @@ theorem S0_S2_comm_22 (q : R) :
 Tableaux order `[123|4], [124|3], [134|2]`. -/
 
 /-- $(3,1)$ block, $S_0 = \mathrm{diag}(q, q, -q^{-1})$. -/
-noncomputable def S0_31 (q : R) : Matrix (Fin 3) (Fin 3) R :=
+def S0_31 (q : R) : Matrix (Fin 3) (Fin 3) R :=
   Matrix.of ![![q, 0, 0], ![0, q, 0], ![0, 0, -q⁻¹]]
 
 /-- $(3,1)$ block, $S_1 = (q) \oplus$ [axial-distance $-2$ mixing block
     on rows 2–3] — the mixing block is `HeckeH3BlockRep.S1`. -/
-noncomputable def S1_31 (q : R) : Matrix (Fin 3) (Fin 3) R :=
+def S1_31 (q : R) : Matrix (Fin 3) (Fin 3) R :=
   Matrix.of ![![q, 0, 0],
               ![0, -(1 / (q * (q ^ 2 + 1))), 1],
               ![0, (q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2, q ^ 3 / (q ^ 2 + 1)]]
@@ -141,7 +141,7 @@ noncomputable def S1_31 (q : R) : Matrix (Fin 3) (Fin 3) R :=
 /-- $(3,1)$ block, $S_2 =$ [axial-distance $-3$ mixing block on rows
     1–2] $\oplus (q)$ — the $c$-entry carries the $[4]$-type factor
     $q^4 + 1$. -/
-noncomputable def S2_31 (q : R) : Matrix (Fin 3) (Fin 3) R :=
+def S2_31 (q : R) : Matrix (Fin 3) (Fin 3) R :=
   Matrix.of ![![-(1 / (q * (q ^ 4 + q ^ 2 + 1))), 1, 0],
               ![(q ^ 2 + 1) ^ 2 * (q ^ 4 + 1) / (q ^ 4 + q ^ 2 + 1) ^ 2,
                 q ^ 5 / (q ^ 4 + q ^ 2 + 1), 0],
@@ -213,12 +213,12 @@ theorem S0_S2_comm_31 (q : R) :
 Tableaux order `[12|3|4], [13|2|4], [14|2|3]`. -/
 
 /-- $(2,1,1)$ block, $S_0 = \mathrm{diag}(q, -q^{-1}, -q^{-1})$. -/
-noncomputable def S0_211 (q : R) : Matrix (Fin 3) (Fin 3) R :=
+def S0_211 (q : R) : Matrix (Fin 3) (Fin 3) R :=
   Matrix.of ![![q, 0, 0], ![0, -q⁻¹, 0], ![0, 0, -q⁻¹]]
 
 /-- $(2,1,1)$ block, $S_1 =$ [axial-distance $-2$ mixing block on rows
     1–2] $\oplus (-q^{-1})$ — the mixing block is `HeckeH3BlockRep.S1`. -/
-noncomputable def S1_211 (q : R) : Matrix (Fin 3) (Fin 3) R :=
+def S1_211 (q : R) : Matrix (Fin 3) (Fin 3) R :=
   Matrix.of ![![-(1 / (q * (q ^ 2 + 1))), 1, 0],
               ![(q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2, q ^ 3 / (q ^ 2 + 1), 0],
               ![0, 0, -q⁻¹]]
@@ -226,7 +226,7 @@ noncomputable def S1_211 (q : R) : Matrix (Fin 3) (Fin 3) R :=
 /-- $(2,1,1)$ block, $S_2 = (-q^{-1}) \oplus$ [axial-distance $-3$
     mixing block on rows 2–3] — the $c$-entry carries the $[4]$-type
     factor $q^4 + 1$. -/
-noncomputable def S2_211 (q : R) : Matrix (Fin 3) (Fin 3) R :=
+def S2_211 (q : R) : Matrix (Fin 3) (Fin 3) R :=
   Matrix.of ![![-q⁻¹, 0, 0],
               ![0, -(1 / (q * (q ^ 4 + q ^ 2 + 1))), 1],
               ![0, (q ^ 2 + 1) ^ 2 * (q ^ 4 + 1) / (q ^ 4 + q ^ 2 + 1) ^ 2,

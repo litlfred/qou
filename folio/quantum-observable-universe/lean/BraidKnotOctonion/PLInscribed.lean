@@ -50,9 +50,9 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 namespace Polygon
 
 /-- **The inscribed polygon** with vertices `g ∘ P.v`. -/
-def image (g : E → F) (P : Polygon E) : Polygon F := ⟨P.n, P.two_le, g ∘ P.v⟩
+def image (g : E → F) (P : Polygon ℝ E) : Polygon ℝ F := ⟨P.n, P.two_le, g ∘ P.v⟩
 
-variable (g : E → F) (P : Polygon E)
+variable (g : E → F) (P : Polygon ℝ E)
 
 @[simp] lemma image_n : (P.image g).n = P.n := rfl
 lemma image_v (i : Fin (P.n + 1)) : (P.image g).v i = g (P.v i) := rfl
@@ -73,7 +73,7 @@ theorem exists_near_of_mem_image_edge {φ : E →L[ℝ] F} {ε : ℝ} {i : Fin (
   exact norm_chord_sub_le (f := g) hd hε hs0 hs1
 
 /-- **Inscribed polygons of sources at distance `d` are disjoint.** -/
-theorem disjoint_image_carrier (Q : Polygon E) {ε δ d M : ℝ} (hM : 0 ≤ M)
+theorem disjoint_image_carrier (Q : Polygon ℝ E) {ε δ d M : ℝ} (hM : 0 ≤ M)
     (φP : Fin (P.n + 1) → E →L[ℝ] F) (φQ : Fin (Q.n + 1) → E →L[ℝ] F)
     (hdP : ∀ i, ∀ z ∈ P.edge i, DifferentiableAt ℝ g z)
     (hdQ : ∀ i, ∀ z ∈ Q.edge i, DifferentiableAt ℝ g z)

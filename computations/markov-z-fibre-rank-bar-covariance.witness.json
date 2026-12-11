@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.18",
-  "computedAt": "2026-11-20T15:37:31.930105+00:00",
-  "commitSha": "3351b995222117d4c8a43e2adfc8f52893a0b094",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-04T19:39:35.895204+00:00",
+  "commitSha": "c6dc6f1bb60c53fed84c4a0fc0d0fcdd8e013a96",
   "assertions": [
     {
       "name": "checks_failed",
@@ -16,7 +16,7 @@
       "expected": "2.0",
       "passed": true,
       "tolerance": "1e-40",
-      "source": "mp.findroot on z_N(q_0)"
+      "source": "closed form N = log(z/(z - (q0 - 1/q0))) / (2 log q0)"
     },
     {
       "name": "implied_rank_of_z_C",
@@ -24,7 +24,7 @@
       "expected": "2.5995155364001770",
       "passed": true,
       "tolerance": "1e-15",
-      "source": "mp.findroot on z_N(q_0); independent of #4766's N_eff"
+      "source": "closed form N = log(z/(z - (q0 - 1/q0))) / (2 log q0); independent of #4766's N_eff"
     },
     {
       "name": "n_integer_ranks_that_are_bar_invariant",
@@ -35,11 +35,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1679,
+  "durationMs": 850,
   "computation": "markov-z-fibre-rank-bar-covariance",
   "scriptFile": "markov_z_fibre_rank_bar_covariance_probe.py",
-  "scriptHash": "1112dfac61a2",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptHash": "546e1e593802",
+  "scriptCommitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -47,14 +47,14 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.18",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "cvxpy": "absent",
-    "pyhecke_native_build": "930c010e26215e56"
+    "pyhecke_native_build": "ec613d8db16cfd3d"
   },
   "invocation": {
     "argv": [
@@ -185,6 +185,6 @@
     "N is treated as a real variable when inverting z -> N. The non-integrality of N_from_C is therefore a statement about that continuation, matching #4766's N_eff = 2.5995155364."
   ],
   "q0Anchor": "proton",
-  "q0Value": "1.10997858275138080759167",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "q0AnchorReason": "recovered by transcription from this witness's own payload (key(s): data.rank_table_at_q0[].z_at_q0). No producer was re-run and no number changed; the pin was always recorded, under a non-canonical key."
 }

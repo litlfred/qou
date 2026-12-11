@@ -26,7 +26,7 @@ bound instead of Liouville. Verified `lean`-direct against the pinned Mathlib. S
 -- Ref: [leitner2026] docs/audits/2026-07-25-faddeev-uniqueness-keystone-state.md
 -/
 
-open QOU.MathlibExt.DoublyPeriodicLiouville
+open DoublyPeriodicLiouville
 open Complex Module
 
 namespace QOU.QBeta.DoublyPeriodicBoundedLocalization

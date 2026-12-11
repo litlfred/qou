@@ -17,6 +17,9 @@ For 4₁: τ = -i√3, κ = √3/4, A_ω = 3 (GGM)
 For 3₁: torus knot — cusp shape τ = 6i, κ = 6/4 = 3/2... but non-hyperbolic
 For 𝔹₃: τ_cusp ≈ -0.5 + i√3/2 (per-component), Vol = 7.32772
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import math
 import cmath
@@ -79,7 +82,7 @@ print("─" * 70)
 # cusp modulus κ₄₁ = √3/4
 tau_41 = complex(0, -math.sqrt(3))
 kappa_41 = mp.sqrt(3) / 4
-Vol_41 = 2.0298832128
+Vol_41 = _NI.VOL_4_1_10DP
 
 # GGM Stokes constant for 4₁
 A_omega_41 = 3  # Integer, from Garoufalidis-Gu-Mariño
@@ -199,7 +202,7 @@ print("─" * 70)
 # τ = e^{iπ/3} = -1/2 + i√3/2 (hexagonal lattice)
 # κ_per_cusp = Im(τ)/4 = (√3/2)/4 = √3/8
 
-Vol_borr = 7.327724753
+Vol_borr = _NI.VOL_BORROMEAN_9DP
 tau_borr = cmath.exp(1j * math.pi / 3)  # e^{iπ/3}
 kappa_borr_per_cusp = tau_borr.imag / 4
 

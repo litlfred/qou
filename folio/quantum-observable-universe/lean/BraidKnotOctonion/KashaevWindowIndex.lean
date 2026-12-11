@@ -27,7 +27,7 @@ theorem sum_Icc_shift_int {M : Type*} [AddCommMonoid M] {W k : ℕ}
     (hW : W ≤ k) (F : ℕ → M) :
     ∑ j ∈ Finset.Icc (k - W) (k + W), F j
       = ∑ n ∈ Finset.Icc (-(W : ℤ)) (W : ℤ), F ((k : ℤ) + n).toNat :=
-  QOU.MathlibExt.sum_Icc_shift_nat_to_int hW F
+  MathlibExt.sum_Icc_shift_nat_to_int hW F
 
 /-- Cardinality of `[k - W, k + W]` (`W ≤ k`) is `2 * W + 1`. -/
 theorem card_Icc_shift {W k : ℕ} (hW : W ≤ k) :

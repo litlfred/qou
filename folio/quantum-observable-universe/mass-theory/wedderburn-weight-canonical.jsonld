@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/prop-wedderburn-as-noncomm-fourier",
     "papers/quantum-observable-universe/blocks/prop-plancherel-weight-boundedness"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-wedderburn-weight-canonical"
+  ],
   "cites": [
     "references/jones1985",
     "references/wenzl1988",
@@ -33,7 +36,7 @@
     "self-conjugate",
     "consolidation"
   ],
-  "leanRef": "qou:QOU.BraidKnot.WedderburnWeightCanonical",
+  "leanRef": "qou:QOU.MassTheory.Backing.WedderburnWeightCanonical.wedderburn_weight_canonical",
   "text": "wedderburn-weight-canonical.md",
   "leanSource": "wedderburn-weight-canonical.lean",
   "provenance": "authored"

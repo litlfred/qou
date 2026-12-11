@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c4f4fb89382f",
+          "ts": "db7f08fa498e",
+          "lean": "ec519da48411",
+          "lean_statement": "5422c8f643c7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-b2-indep-review-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T01:16:42.759Z",
+        "reviewed_sha": "9806a6c5c4a13af76b6c01acbf53655c8cf989b3",
+        "evidence": "QOU.Mass.HahnExton.hahn_exton_second_order: with b = q^nu and c_k fixed fraction-free by c_k (q;q)_k (bq;q)_k = (-1)^k q^(k(k-1)/2) (Pochhammers units), the power series b g(q^2 w) - (1+b-w) g(qw) + g(w) = 0, and this is equivalent to c_(k+1)(1-q^(k+1))(1-b q^(k+1)) = -q^k c_k; compiles, standard axioms only",
+        "notes": "Statement, coefficient-comparison narrative and Lean agree; classical limit now marked as a remark."
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T01:16:42.759Z"
+}

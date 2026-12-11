@@ -20,14 +20,14 @@ References:
 
 namespace QOU.BraidKnot.CyclotomicLValueDecomposition
 
-open QOU.Infra.Polylogarithm
+open Polylogarithm
 
 /-- **Theorem (`prop:cyclotomic-l-value-decomposition`, arithmetic core).**
-Forwards to `QOU.Infra.Polylogarithm.beta3_from_jonquiere` over any
+Forwards to `Polylogarithm.beta3_from_jonquiere` over any
 characteristic-zero field `K` and period symbol `pi3 : K`. -/
 theorem beta_3_from_jonquiere {K : Type*} [Field K] [CharZero K] (pi3 : K) :
     imLi3ZetaPredicted (4 : K) pi3 = beta3 pi3 :=
-  QOU.Infra.Polylogarithm.beta3_from_jonquiere pi3
+  Polylogarithm.beta3_from_jonquiere pi3
 
 /-- **Conditional-class wrapper for the full L-value decomposition over `[Field K]`.**
 Records the full chain `L(χ₄, 3) = Im Li₃(i) = β(3) = pi3 / 32` with period symbol `pi3 : K`

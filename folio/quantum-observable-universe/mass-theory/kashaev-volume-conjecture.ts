@@ -12,7 +12,7 @@ export default conjecture({
     "rem:kashaev-as-archimedean-realization",
     "def:quantum-bloch-group",
   ],
-  cites: ["kashaev1997", "murakami-murakami2001", "zagier1986", "neumann-zagier1985", "arxiv-hep-th-0306165v1", "baseilhac2026"],
+  cites: ["kashaev1997", "murakami-murakami2001", "zagier1986", "neumann-zagier1985", "arxiv-hep-th-0306165v1", "baseilhac2026", "andersen-hansen2006", "garoufalidis-le-2011", "vanderveen2008", "ohtsuki2016", "ohtsuki-yokota2018", "ohtsuki2017-seven-crossings", "chen-zhu-twist-knots-ii-2023", "kashaev-tirkkonen2014"],
   tags: [
     "tier:famous",
     "kashaev",
@@ -23,6 +23,11 @@ export default conjecture({
     "open-problem",
   ],
   authorNotes: [
+    {
+      kind: "note",
+      date: "2026-11-28",
+      body: "Conjecture audit M2 (docs/audits/2026-11-28-conjecture-audit-M2.md): verdict KNOWN-CONJECTURE. Kashaev 1997 / Murakami-Murakami 2001; the Lean is vacuous beyond the proved 4_1 and Borromean anchors; the general form uses the simplicial volume v_3||K||, not 'RHS vanishes when not hyperbolic', and the docstring cites the stale CAL-2 relation.",
+    },
     {
       kind: "note",
       date: "2026-11-27",

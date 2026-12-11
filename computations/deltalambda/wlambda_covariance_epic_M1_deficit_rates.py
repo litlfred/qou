@@ -23,6 +23,10 @@ from fractions import Fraction as F
 from functools import lru_cache
 import sys
 import mpmath as mp
+import sys as _sys_cfc
+from pathlib import Path as _Path_cfc
+_sys_cfc.path.insert(0, str(_Path_cfc(__file__).resolve().parent.parent))
+from closed_form_cuts import u_hat_named  # noqa: E402
 
 mp.mp.dps = 40
 
@@ -92,12 +96,10 @@ def PN_exact(n):
 
 def main():
     nmax = int(sys.argv[1]) if len(sys.argv) > 1 else 34
-    # limits via theta-quadrature
-    Om = lambda t: (4 / mp.pi) * (mp.cos(t) * (mp.pi / 2 - t) + mp.sin(t))
-    absx = lambda t: abs(2 * mp.cos(t))
-    hat = lambda f, k: (2 / mp.pi) * mp.quad(lambda t: f(t) * mp.sin(k * t) * mp.sin(t), [0, mp.pi / 2, mp.pi])
-    P_lead = hat(absx, 3) / 3
-    twoD3 = hat(Om, 3) - hat(absx, 3)
+    # limits as EXACT Chebyshev-U coefficients (sympy antiderivatives, split at the
+    # |.| kink), not theta-quadrature. Milestone qou-sdx0, bean sdx9.
+    P_lead = u_hat_named("absx", 3) / 3
+    twoD3 = u_hat_named("Omega", 3) - u_hat_named("absx", 3)
     N_lead = -twoD3 / 3
     kappa = P_lead - N_lead
     print(f"# P_lead = {mp.nstr(P_lead,12)}  N_lead = {mp.nstr(N_lead,12)}  kappa = {mp.nstr(kappa,12)}")

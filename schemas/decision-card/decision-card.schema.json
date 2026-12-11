@@ -12,6 +12,7 @@
     "blastRadius",
     "ifUnanswered",
     "recommendation",
+    "selection",
     "options",
     "claims",
     "glossary",
@@ -315,6 +316,50 @@
     "askedFrom": {
       "$ref": "#/definitions/asset",
       "description": "Optional: the thread or PR the decision comes from."
+    },
+    "selection": {
+      "type": "object",
+      "description": "How the options combine. Owner, 2026-12-06: where options are not mutually exclusive the card is multi-select, and the others are tried as backups after the pick. The card must say which options exclude each other.",
+      "required": [
+        "mode",
+        "exclusive",
+        "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "single",
+            "multi"
+          ],
+          "description": "single: every option excludes every other, so exactly one can be taken and there are no backups. multi: at least one pair of options can both be taken; the card is posted multi-select."
+        },
+        "exclusive": {
+          "type": "array",
+          "description": "Groups of options that exclude one another pairwise (taking one rules out the rest of the group). Option letters. For single, one group holding every option. For multi, every pair that cannot be combined; [] when all combine.",
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/definitions/letter"
+            }
+          }
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "description": "In plain words, which options exclude which and why (e.g. 'D excludes every other option; B is the part of A already inside it')."
+        },
+        "backupOrder": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/definitions/letter"
+          },
+          "description": "Optional: the order the author's sibling tries the options NOT picked and not excluded by the pick, as backups. Default: the recommended option first, then letter order."
+        }
+      }
     }
   }
 }

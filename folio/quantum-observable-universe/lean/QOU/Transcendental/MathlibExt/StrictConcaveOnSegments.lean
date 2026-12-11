@@ -58,7 +58,7 @@ Archimedean (ℝ), but `strictConcaveOn_of_segments` is stated over an arbitrary
 module.
 -/
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open Set
 
@@ -203,4 +203,4 @@ theorem StrictConcaveOn.restrict_segment {S : Set E} {f : E → ℝ}
 
 end Restrict
 
-end QOU.MathlibExt
+end MathlibExt

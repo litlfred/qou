@@ -17,10 +17,10 @@ namespace RTL.Bridge
 
 open HeckeTemperleyLieb.FramedTangleRT
 
-variable {𝕜 : Type*} [Field 𝕜]
+variable {𝕜 : Type*} [CommRing 𝕜]
 
 /-- The closed form of ρ(Uᵢ) on n = m + 2 strands, i : Fin (m + 1). -/
-def Uform (q : 𝕜) {m : ℕ} (i : Fin (m + 1)) :
+noncomputable def Uform (q : 𝕜) {m : ℕ} (i : Fin (m + 1)) :
     Matrix (Fin (m + 2) → Fin 2) (Fin (m + 2) → Fin 2) 𝕜 := fun x y =>
   cupX q (x ⟨i.val, by omega⟩) (x ⟨i.val + 1, by omega⟩) *
     capE q (y ⟨i.val, by omega⟩) (y ⟨i.val + 1, by omega⟩) *
@@ -70,7 +70,7 @@ theorem temperleyLiebOp_eq_Uform (A : 𝕜ˣ) (q : 𝕜) (hq : ((A : 𝕜)) ^ 2 
   set u10 := insertPair i 1 0 (deletePair i v)
   have hne : u01 ≠ u10 := by
     intro h; have := congrFun h ⟨i.val, by omega⟩
-    simp [u01, u10, ins_first] at this
+    simp [u01, u10] at this
   have hzero : ∀ u, u ≠ u01 ∧ u ≠ u10 → Uform q i v u * φ u = 0 := by
     rintro u ⟨h01, h10⟩
     unfold Uform
@@ -95,12 +95,18 @@ theorem temperleyLiebOp_eq_Uform (A : 𝕜ˣ) (q : 𝕜) (hq : ((A : 𝕜)) ^ 2 
   simp only [u01, u10, ins_first, ins_second]
   rw [if_pos (fun k h1 h2 => (hag01 k h1 h2)), if_pos (fun k h1 h2 => (hag10 k h1 h2))]
   show cupFactor 𝕜 A _ _ * (-aVal 𝕜 A * φ _ + aInv 𝕜 A * φ _) = _
-  have hA : (A : 𝕜) ≠ 0 := A.ne_zero
-  have hinv : aInv 𝕜 A = (A : 𝕜)⁻¹ := by simp [aInv]
-  simp only [aVal, hinv, capE, cupX, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+  have hAA : (A : 𝕜) * aInv 𝕜 A = 1 := by simp [aInv]
+  have hRinv : Ring.inverse q = aInv 𝕜 A ^ 2 := by
+    rw [← hq, ← Units.val_pow_eq_pow_val, Ring.inverse_unit, aInv, ← inv_pow,
+      Units.val_pow_eq_pow_val]
+  simp only [aVal, hRinv, capE, cupX, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.head_cons, Matrix.empty_val', Matrix.cons_val_fin_one]
   rcases Fin.exists_fin_two.1 ⟨v ⟨i.val, by omega⟩, rfl⟩ with ha | ha <;>
   rcases Fin.exists_fin_two.1 ⟨v ⟨i.val + 1, by omega⟩, rfl⟩ with hb | hb <;>
-  simp [cupFactor, ha, hb, ← hq, aVal, hinv] <;> field_simp <;> ring
+  simp [cupFactor, ha, hb, ← hq, aVal] <;>
+    (first
+      | ring1
+      | linear_combination (-(↑A * aInv 𝕜 A) * φ (insertPair i 1 0 (deletePair i v))) * hAA
+      | linear_combination (φ (insertPair i 0 1 (deletePair i v))) * hAA)
 
 end RTL.Bridge

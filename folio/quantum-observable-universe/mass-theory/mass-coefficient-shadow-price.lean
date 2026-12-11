@@ -53,7 +53,7 @@ Note `h = q − q⁻¹` is itself an abstract class field, so no `q⁻¹` is for
 
 Ref: [wedderburn1908] Wedderburn, "On hypercomplex numbers," Proc. London Math. Soc. s2-6 (1908)
 Ref: [hoefsmit1974] Hoefsmit, representations of Hecke algebras of type A
-Ref: [jones1985] https://doi.org/10.2307/1971403
+Ref: [jones1987] https://doi.org/10.2307/1971403
 -/
 
 namespace QOU.BraidKnot

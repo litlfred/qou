@@ -24,7 +24,7 @@
     "equivariant-polarised-hodge-datum",
     "standard-representation-of-s5"
   ],
-  "leanRef": "qou:MathlibExt.HodgeTheory.EquivariantPolarisedPlane.PolarisedHodgeDatum",
+  "leanRef": "qou:HodgeTheory.EquivariantPolarisedPlane.PolarisedHodgeDatum",
   "text": "equivariant-polarised-hodge-datum.md",
   "provenance": "authored"
 }

@@ -445,10 +445,11 @@ pub mod convergence {
         pub ratio_50dps: &'static str,
     }
 
-    /// The substrate anchor as a 50-digit decimal string — `q_parameter.Q_50_DIGIT_STR`,
-    /// the **proton/experimental** pin. Kept as a string so no f64 rounding
-    /// enters the reference; [`super::super::gram::Q_0`] is its f64 shadow.
-    pub const Q0_50DPS: &str = "1.1099785827513808075916690956107688798744991218736";
+    // The substrate anchor (proton pin) is no longer typed here: the MPFR check
+    // below solves it from the KG's CODATA `m_p/m_e` with `qou_constants::q0`
+    // (issue #11247). At CODATA 2022 that is the same 50 digits the literal had,
+    // `1.1099785827513808075916690956107688798744991218736`, so the reference
+    // ratios below still apply. [`super::super::gram::Q_0`] is its f64 shadow.
 
     /// `delta(q0)` — pinned for the self-check of the flavour split alone.
     pub const DELTA_Q0_50DPS: &str =
@@ -615,10 +616,7 @@ pub mod convergence {
     pub fn verify_mpfr_convergence(dps: u32) -> Result<f64, Vec<Divergence>> {
         use rug::Float;
         let bits = super::mpfr::bits_for_dps(dps);
-        let q = Float::with_val(
-            bits,
-            Float::parse(Q0_50DPS).expect("pinned q0 parses"),
-        );
+        let q = Float::with_val(bits, qou_constants::q0::proton(bits + 64));
         let mut worst = 0.0f64;
         let mut bad = Vec::new();
         for row in CANONICAL {

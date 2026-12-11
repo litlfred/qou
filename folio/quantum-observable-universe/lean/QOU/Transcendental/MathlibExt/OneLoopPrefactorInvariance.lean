@@ -55,7 +55,7 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Data.Complex.Basic
 
-namespace QOU.OneLoopPrefactorInvariance
+namespace OneLoopPrefactorInvariance
 
 open Real
 
@@ -217,9 +217,8 @@ Separate arc, same file because it is the same question asked on the other side
 of the hyperbolic/Seifert divide. At `r = 5` the quantum dimensions are
 `[1] = [4] = 1`, `[2] = [3] = φ`, `[5] = 0`, `[6] = −1`, and the corpus's
 `Σ(2,3,5)` keystone (`lr_modulus_identification_sigma235.py`) builds a tower of
-global dimensions on them. The ratios in that tower are **not** numerical
-coincidences — they are forced by the affine `Ê₈` McKay marks, and that is what
-is proved here.
+global dimensions on them. The ratios in that tower are exact identities in
+`ℚ(√5)` forced by the affine `Ê₈` McKay marks (`2 cos(π/5) = φ`), proved below.
 
 `golden_quantum_dimension` grounds it: `[2] = 2cos(π/5) = φ`, from Mathlib's
 `Real.cos_pi_div_five`, so the tower's input is a theorem rather than a table.
@@ -356,7 +355,7 @@ usable form" — which this header carried until 2026-08-09 — is out of date:
     it says exactly the display above with the `O(1/N)` made explicit:
     `log g_k = −(2N/π)Λ(θ) + log(2N sin θ) + (π/6N)cot θ + O(1/N²)`;
   * Laplace's method for the sum,
-    `QOU.MathlibExt.hasSum_gaussian_theta` and `…_tilt` — an EXACT Jacobi-theta
+    `MathlibExt.hasSum_gaussian_theta` and `…_tilt` — an EXACT Jacobi-theta
     identity for the Gaussian sum, so sum/integral `= 1 + O(e^{−π²/a})`.
 
 WHAT IS STILL ASSUMED, as of 2026-08-09, is `hτ` ONLY.  `hc` is now DERIVED,
@@ -449,4 +448,4 @@ theorem k_sq_eq_half_of_saddle {θ c k : ℝ} (hsad : 2 * Real.sin θ = 1)
   rw [hsplit, hc, hsad]
   norm_num
 
-end QOU.OneLoopPrefactorInvariance
+end OneLoopPrefactorInvariance

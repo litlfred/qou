@@ -59,6 +59,7 @@ open CategoryTheory MonoidalCategory TensorProduct Module
 universe w
 
 namespace QOU.QFaithfulWitness
+open _root_.MathlibExt
 
 open QOU.FreeFin
 
@@ -1142,7 +1143,7 @@ lemma twistInvRaw_mul_hom (u : Rˣ) (X : CartanCat R u) :
     smul_smul, ← Units.val_mul, ← zpow_add, neg_add_cancel, zpow_zero, Units.val_one,
     one_smul, Category.comp_id]
 
-noncomputable instance : QOU.MathlibExt.BalancedCategory (CartanCat R u) where
+noncomputable instance : MathlibExt.BalancedCategory (CartanCat R u) where
   twist X := ⟨twistRaw u X, twistRaw_comm u X⟩
   twist_isIso X :=
     let rawIso : X.V ≅ X.V :=
@@ -1406,10 +1407,9 @@ abbrev mkBasisObj (u : Rˣ) {ι : Type} [Fintype ι] [DecidableEq ι] (wt : ι �
     have hlin : (∑ g ∈ Finset.univ.image wt,
         fh (X := ff (ι → R)) (Y := ff (ι → R)) (basisProjL wt g)) =
         fh (∑ g ∈ Finset.univ.image wt, basisProjL (R := R) wt g) := by
-      classical
-      induction (Finset.univ.image wt) using Finset.induction_on with
+      induction (Finset.univ.image wt) using Finset.cons_induction with
       | empty => rfl
-      | insert a s ha ih => rw [Finset.sum_insert ha, ih, fh_add, Finset.sum_insert ha]
+      | cons a s ha ih => rw [Finset.sum_cons, ih, fh_add, Finset.sum_cons]
     rw [hlin, FreeFin.id_eq]
     apply fh_inj; apply LinearMap.ext; intro (f : ι → R); ext i
     simp only [LinearMap.sum_apply, basisProjL_apply, Finset.sum_apply, LinearMap.id_apply]
@@ -1471,7 +1471,7 @@ lemma braidRaw_eb_tmul (u : Rˣ) {ι κ : Type} [Fintype ι] [DecidableEq ι]
           rfl
 
 lemma twist_eb (u : Rˣ) {ι : Type} [Fintype ι] [DecidableEq ι] (wt : ι → Wt) (i : ι) :
-    (QOU.MathlibExt.BalancedCategory.twist (mkBasisObj (R := R) u wt)).hom.hom (eb i) =
+    (MathlibExt.BalancedCategory.twist (mkBasisObj (R := R) u wt)).hom.hom (eb i) =
       (((u ^ quadForm (wt i) : Rˣ) : R)) • eb i := by
   have hproj : ((mkBasisObj (R := R) u wt).wtProj (wt i)).hom (eb i) = eb i := by
     change basisProjL wt (wt i) (eb i) = eb i
@@ -1938,15 +1938,19 @@ noncomputable def frobHopfM2 (u : Rˣ) : QOU.FrobeniusHopfData (CartanCat R u) w
     apply CartanCat.Hom.ext
     simp only [CartanCat.comp_hom, counitAC, antipodeAC, mkHomBasisTo, fh_comp]
     exact fh_inj anti_counit_M2
-  antipode_involutive := by
-    apply CartanCat.Hom.ext
-    simp only [CartanCat.comp_hom, CartanCat.id_hom, antipodeAC, mkHomBasisTo, FreeFin.id_eq,
-      fh_comp]
-    exact fh_inj anti_involutive_M2
   antipode_frobeniusForm := by
     apply CartanCat.Hom.ext
     simp only [CartanCat.comp_hom, counitAC, antipodeAC, mkHomBasisTo, fh_comp]
     exact fh_inj anti_counit_M2
+
+/-- `S ∘ S = 𝟙` holds on this model: a theorem about it, no longer an aether axiom
+    (axiom 5 of `def:frobenius-hopf-aether` dropped, owner 2026-12-05). -/
+theorem frobHopfM2_antipode_involutive (u : Rˣ) :
+    (frobHopfM2 (R := R) u).antipode ≫ (frobHopfM2 (R := R) u).antipode = 𝟙 (frobHopfM2 (R := R) u).obj := by
+  apply CartanCat.Hom.ext
+  simp only [CartanCat.comp_hom, CartanCat.id_hom, antipodeAC, mkHomBasisTo, FreeFin.id_eq,
+    fh_comp]
+  exact fh_inj anti_involutive_M2
 
 lemma frobenius_symmetric_M2 (u : Rˣ) (f : objA (R := R) u ⟶ objA u) :
     (frobHopfM2 u).leftTrace f = (frobHopfM2 u).rightTrace f := by
@@ -2304,10 +2308,10 @@ lemma detVC_epi (u : Rˣ) : Epi (detVC (R := R) u) where
 
 /-- **`q`-Faithful Balancing Twist on `Vf`:** `θ_{Vf} = q • 𝟙_{Vf}` (`quadForm (±1, 0) = 1`). -/
 lemma twist_objVf (u : Rˣ) :
-    QOU.MathlibExt.BalancedCategory.twist (objVf (R := R) u) =
+    MathlibExt.BalancedCategory.twist (objVf (R := R) u) =
       (u : R) • 𝟙 (objVf u) := by
   have hi : ∀ i : Fin 2,
-      (QOU.MathlibExt.BalancedCategory.twist (mkBasisObj (R := R) u wtV)).hom.hom (eb i) =
+      (MathlibExt.BalancedCategory.twist (mkBasisObj (R := R) u wtV)).hom.hom (eb i) =
         (u : R) • eb i := by
     refine forall_fin2 ?_ ?_
     · rw [twist_eb]

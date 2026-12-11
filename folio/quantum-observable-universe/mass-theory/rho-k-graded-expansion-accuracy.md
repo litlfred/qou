@@ -1,8 +1,8 @@
-This remark records how the truncated [graded expansion](#prop:rho-k-graded-expansion) compares with measured atomic masses. Truncated at the single-generator level, the expansion reaches the empirical $0.18\%$ accuracy reported in [atomic braid mass](#thm:wedderburn-mass-formula).
+This remark records how the truncated [graded expansion](#rem:rho-k-graded-expansion) compares with measured atomic masses. Truncated at the single-generator level, the expansion reaches the empirical $0.18\%$ accuracy reported in [atomic braid mass](#rem:wedderburn-functional-atomic-reading).
 
 ### Significance
 
-The graded expansion replaces the empirical leading-order ansatz of [atomic mass via GB-NF](#prop:atomic-mass-gb-nf) with a categorical derivation:
+The graded expansion replaces the empirical leading-order ansatz of [atomic mass via GB-NF](#def:atomic-mass-gb-nf) with a categorical derivation:
 
 - The leading-order piece acts as a theorem derived from Markov multiplicativity and free-constituent additivity.
 - The single-generator piece is a binding correction whose form is chosen to match the data ($0.18\%$ mean error); it is not derived.

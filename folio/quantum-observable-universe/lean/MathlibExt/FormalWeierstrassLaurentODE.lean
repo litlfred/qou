@@ -30,7 +30,7 @@ Zero `ℝ`, zero `ℂ`, zero `sorry`, zero custom axioms.
 -- Ref: [lang2002algebra] https://doi.org/10.1007/978-0-387-09494-6
 -/
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open scoped BigOperators
 
@@ -615,4 +615,4 @@ theorem formal_weierstrass_laurent_ode (g₂ g₃ : R) :
 
 end HurwitzWeierstrass
 
-end QOU.MathlibExt
+end MathlibExt

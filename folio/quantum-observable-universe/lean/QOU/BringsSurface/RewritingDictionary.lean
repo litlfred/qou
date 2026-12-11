@@ -47,7 +47,7 @@ theorem far_slide {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R]
 
 section Quadratic
 
-variable {K A : Type*} [Field K] [Ring A] [Algebra K A]
+variable {K A : Type*} [CommRing K] [Ring A] [Algebra K A]
 
 /-- **Every power reduces to the slot normal form** `a s + b` under `s² → h s + 1`. -/
 theorem pow_normal_form (h : K) (s : A) (hrel : s * s = h • s + 1) (n : ℕ) :
@@ -63,7 +63,8 @@ theorem pow_normal_form (h : K) (s : A) (hrel : s * s = h • s + 1) (n : ℕ) :
     module
 
 /-- `P₋ P₊ = 0`. -/
-theorem proj_orth' (q : K) (s : A) (hd : q + q⁻¹ ≠ 0) (hrel : s * s = (q - q⁻¹) • s + 1) :
+theorem proj_orth' (q : Kˣ) (s : A) (hd : IsUnit ((q : K) + ↑q⁻¹))
+    (hrel : s * s = ((q : K) - ↑q⁻¹) • s + 1) :
     LocalSlot.Pm q s * LocalSlot.Pp q s = 0 := by
   have h1 := LocalSlot.proj_sum q s hd
   have e : LocalSlot.Pm q s = 1 - LocalSlot.Pp q s := by rw [← h1]; abel
@@ -71,20 +72,20 @@ theorem proj_orth' (q : K) (s : A) (hd : q + q⁻¹ ≠ 0) (hrel : s * s = (q - 
 
 /-- **The reduced power in the projector basis:** `sⁿ = qⁿ P₊ + (−q⁻¹)ⁿ P₋`. The two
 coefficients are the two eigenvalues raised to `n`, so the normal form is diagonal. -/
-theorem pow_proj (q : K) (s : A) (hd : q + q⁻¹ ≠ 0) (hrel : s * s = (q - q⁻¹) • s + 1)
-    (n : ℕ) :
-    s ^ n = q ^ n • LocalSlot.Pp q s + (-q⁻¹) ^ n • LocalSlot.Pm q s := by
+theorem pow_proj (q : Kˣ) (s : A) (hd : IsUnit ((q : K) + ↑q⁻¹))
+    (hrel : s * s = ((q : K) - ↑q⁻¹) • s + 1) (n : ℕ) :
+    s ^ n = (q : K) ^ n • LocalSlot.Pp q s + (-((q⁻¹ : Kˣ) : K)) ^ n • LocalSlot.Pm q s := by
   set P := LocalSlot.Pp q s
   set M := LocalSlot.Pm q s
   have hPP : P * P = P := LocalSlot.proj_plus_idem q s hd hrel
   have hMM : M * M = M := LocalSlot.proj_minus_idem q s hd hrel
-  have hPM : P * M = 0 := LocalSlot.proj_orth q s hd hrel
+  have hPM : P * M = 0 := LocalSlot.proj_orth q s hrel
   have hMP : M * P = 0 := proj_orth' q s hd hrel
   induction n with
   | zero => simp [P, M, LocalSlot.proj_sum q s hd]
   | succ n ih =>
     rw [pow_succ, ih]
-    conv_lhs => rw [show s = q • P + (-q⁻¹) • M from LocalSlot.s_decomp q s hd]
+    conv_lhs => rw [show s = (q : K) • P + (-((q⁻¹ : Kˣ) : K)) • M from LocalSlot.s_decomp q s hd]
     simp only [add_mul, mul_add, smul_mul_smul_comm, hPP, hMM, hPM, hMP, smul_zero, add_zero,
       zero_add, pow_succ]
 
@@ -94,7 +95,7 @@ end Quadratic
 
 section Chain
 
-variable {K A : Type*} [Field K] [Ring A] [Algebra K A]
+variable {K A : Type*} [CommRing K] [Ring A] [Algebra K A]
 
 /-- The increasing chain `g 0 * g 1 * ⋯ * g (n−1)`. -/
 def chain (g : ℕ → A) : ℕ → A

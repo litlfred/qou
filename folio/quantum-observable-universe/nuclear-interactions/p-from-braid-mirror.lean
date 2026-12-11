@@ -3,10 +3,17 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
 /-!
-# QOU.BraidsAndKnots.PFromBraidMirror — the parity (P) conjecture carrier
+# QOU.BraidsAndKnots.PFromBraidMirror — the braid-mirror conjecture carrier
 
 **Sibling-resolution carrier** for content block
-[`conj:p-from-braid-mirror`](p-from-braid-mirror.md): *parity as braid-diagram mirror*.
+[`conj:p-from-braid-mirror`](p-from-braid-mirror.md): *the braid-diagram mirror*.
+
+**2026-12-07 (CP image).** Crossing reversal is read as parity again: the antiparticle is the
+mirror word (`P`) with the dual weights (`C`) (owner rulings 2026-12-07). From 2026-12-05 to
+2026-12-07 it was read as time reversal, not parity (Route A; owner tap "Reword the block only",
+issue #11821). The declarations keep their names (`PFromBraidMirror`, the map argument `P`) and
+their statements; only the reading of the map changes. The former `bar = P·C·T` factorisation
+stays withdrawn.
 
 **No instance is provided** — the honest open state for a conjecture (AGENTS.md §3b).
 
@@ -90,15 +97,17 @@ Deliberately generic. The writhe is `ℤ`-valued and the `q`-datum is an arbitra
 
 namespace QOU.BraidsAndKnots
 
-/-- **CONJECTURE (parity closure).** Parity `P` acts as the mirror reflection of the braid
-diagram — `σᵢ^ε ↦ σᵢ^(−ε)` with `q` held fixed — negating the signed writhe.
+/-- **CONJECTURE (braid mirror).** The map `P` acts as the mirror reflection of the braid
+diagram — `σᵢ^ε ↦ σᵢ^(−ε)` with `q` held fixed — negating the signed writhe. Under the
+2026-12-07 rulings this mirror is parity, the word part of the antiparticle (from 2026-12-05 to
+2026-12-07 it was read as time reversal).
 
-`B` is a braid-word type, `P` the parity map, `w` the signed writhe, and `qOf` the
+`B` is a braid-word type, `P` the mirror map, `w` the signed writhe, and `qOf` the
 `q`-datum that `P` must leave alone. All are supplied by the **caller**, so the class is
 false for maps that do not behave this way (see `pFromBraidMirror_refutable`).
 
 The `fixes_q` field is what separates this from the bar-involution: bar sends
-`σᵢ ↦ σᵢ⁻¹` *and* `q ↦ q⁻¹` and is `P·C·T` composed, while `P` alone fixes `q`.
+`σᵢ ↦ σᵢ⁻¹` *and* `q ↦ q⁻¹`, while `P` alone fixes `q`.
 
 **No instance is provided.** Downstream results consume this as
 `[PFromBraidMirror P w qOf]` and are genuinely conditional on it.

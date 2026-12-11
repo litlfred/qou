@@ -1,26 +1,4 @@
 {
  "$comment": "Ratchet baseline for scripts/divided-power-survey.py --check. Files that still divide by a factorial pre-archimedean, with hit counts. Drains only; never add a file here to make the gate pass.",
- "files": {
-  "folio/quantum-observable-universe/appendix-surreals/ecalle-borel-resummation.lean": 1,
-  "folio/quantum-observable-universe/lean/BraidKnotOctonion/JonquiereCyclotomicTateRationality.lean": 5,
-  "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/QBorelResummation.lean": 2,
-  "folio/quantum-observable-universe/lean/MathlibExt/AlienDerivation.lean": 3,
-  "folio/quantum-observable-universe/lean/MathlibExt/BesselAiry.lean": 4,
-  "folio/quantum-observable-universe/lean/MathlibExt/CategoricalPolyJets.lean": 2,
-  "folio/quantum-observable-universe/lean/MathlibExt/FormalBorelDividedPower.lean": 1,
-  "folio/quantum-observable-universe/lean/QCalculus/QDifferenceConfluentObstruction.lean": 5,
-  "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/HAdicDrinfeld/Sl2HeckeAndMassTrace.lean": 19,
-  "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/HabiroJetGsFiltrationBridge.lean": 1,
-  "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/RationalAssociator/GRTFlow.lean": 1,
-  "folio/quantum-observable-universe/lean/QOU/Core/ColorAntisymmetric.lean": 1,
-  "folio/quantum-observable-universe/lean/QOU/Core/GaroufalidisZagierTorsionDenominators.lean": 1,
-  "folio/quantum-observable-universe/lean/QOU/Core/ProtonMassEMSignBlock.lean": 2,
-  "folio/quantum-observable-universe/lean/QOU/Core/QBesselAndQJacobiPerturbationJets.lean": 7,
-  "folio/quantum-observable-universe/lean/QOU/LiftingDescent/ChenMultiplicativeIntegralBridge.lean": 1,
-  "folio/quantum-observable-universe/lean/QOU/MassTheory/GeneralKGPMTGeneratingFunctionAndPadeResummation.lean": 11,
-  "folio/quantum-observable-universe/lean/QOU/MassTheory/KeystoneBridgeC1Binding.lean": 7,
-  "folio/quantum-observable-universe/lean/QOU/MassTheory/ProtonMuonCarrierAndFactorTwoBridge.lean": 2,
-  "folio/quantum-observable-universe/lean/QOU/Nuclear/ToddDilogExpansion.lean": 10,
-  "folio/quantum-observable-universe/lean/QOU/Observations/FigureEightKashaevOscillation.lean": 1
- }
+ "files": {}
 }

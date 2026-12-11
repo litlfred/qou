@@ -1,0 +1,71 @@
+{
+ "schema": "witness/v1",
+ "producer": "computations/probes/deuteron_descent_split/deuteron_descent_split_probe.py",
+ "computation": "deuteron-descent-split",
+ "audit_only": true,
+ "free_parameters": 0,
+ "reads_measured_values": false,
+ "q0Anchor": "proton",
+ "convention": "D",
+ "result": {
+  "wenzl_QR_minus_Q2": "4.08852688302618e-32",
+  "nucleons": {
+   "tr_p": "0.629328402202922",
+   "tr_n": "0.475133517155682",
+   "Phi_p": "0.837498830344857",
+   "Phi_n": "0.751085556368981"
+  },
+  "identity": {
+   "Phi_1_3": "-0.483787320488208",
+   "Phi_1_6": "1.49203212060697",
+   "Phi_1_6_over_Phi_1_3_sq": "6.37483882736259"
+  },
+  "per_isotope": {
+   "D": {
+    "Phi_atom": "0.531580408745869",
+    "Phi_free": "0.111044587271995",
+    "tr_atom": "0.151968339204232",
+    "tr_free": "0.29901501718464",
+    "markov_split_ratio": "1.0",
+    "phi_split_ratio": "0.176532135412369",
+    "markov_interface_ratio": "0.508229789376739",
+    "phi_interface_ratio": "4.78708977902546",
+    "phi_connected_cumulant": "-0.0974528662020683"
+   },
+   "T": {
+    "Phi_atom": "-0.627911826066786",
+    "Phi_free": "-0.998208119908756",
+    "tr_atom": "0.0291440423609721",
+    "tr_free": "0.142072056797305",
+    "markov_split_ratio": "1.0",
+    "phi_split_ratio": "-2.11279844360456",
+    "markov_interface_ratio": "0.20513564044865",
+    "phi_interface_ratio": "0.629038988506908",
+    "phi_connected_cumulant": "-1.10036963335566"
+   },
+   "3He": {
+    "Phi_atom": "-0.787079585255976",
+    "Phi_free": "-1.16863183418108",
+    "tr_atom": "0.0585962536544364",
+    "tr_free": "0.188178642999489",
+    "markov_split_ratio": "1.0",
+    "phi_split_ratio": "-2.21829798027251",
+    "markov_interface_ratio": "0.311386312072596",
+    "phi_interface_ratio": "0.673505172659894",
+    "phi_connected_cumulant": "-1.31389421727287"
+   },
+   "4He": {
+    "Phi_atom": "-1.92279514281391",
+    "Phi_free": "-0.826578795820786",
+    "tr_atom": "0.0112374176597674",
+    "tr_free": "0.0894099805019306",
+    "markov_split_ratio": "1.0",
+    "phi_split_ratio": "-2.08899317435452",
+    "markov_interface_ratio": "0.125684152895266",
+    "phi_interface_ratio": "2.32620913158629",
+    "phi_connected_cumulant": "-2.31847800380564"
+   }
+  },
+  "z_D_plus_d_pn": "0.508229789376739"
+ }
+}

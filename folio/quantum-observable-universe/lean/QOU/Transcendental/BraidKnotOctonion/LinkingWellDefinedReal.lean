@@ -4,7 +4,7 @@ Released under Apache 2.0 license.
 -/
 import BraidKnotOctonion.Topology.PL.LinkingWellDefined
 import BraidKnotOctonion.Topology.PL.VertexMove
-import BraidKnotOctonion.Topology.PL.ThinTriangle
+import QOU.Transcendental.BraidKnotOctonion.Topology.PL.ThinTriangle
 import QOU.Transcendental.BraidKnotOctonion.GeneralPositionReal
 
 set_option autoImplicit false
@@ -24,19 +24,19 @@ open Finset Polygon Metric Set Filter Topology
 local notation "E3" => Fin 3 → ℝ
 
 /-- The polygon with the same vertex count as `P` and vertices `w`. -/
-def Polygon.withV (P : Polygon E3) (w : Fin (P.n + 1) → E3) : Polygon E3 :=
+def Polygon.withV (P : Polygon ℝ E3) (w : Fin (P.n + 1) → E3) : Polygon ℝ E3 :=
   ⟨P.n, P.two_le, w⟩
 
-@[simp] lemma Polygon.withV_next (P : Polygon E3) (w : Fin (P.n + 1) → E3) :
+@[simp] lemma Polygon.withV_next (P : Polygon ℝ E3) (w : Fin (P.n + 1) → E3) :
     (P.withV w).next = P.next := rfl
 
-@[simp] lemma Polygon.withV_prev (P : Polygon E3) (w : Fin (P.n + 1) → E3) :
+@[simp] lemma Polygon.withV_prev (P : Polygon ℝ E3) (w : Fin (P.n + 1) → E3) :
     (P.withV w).prev = P.prev := rfl
 
-@[simp] lemma Polygon.withV_v (P : Polygon E3) (w : Fin (P.n + 1) → E3) :
+@[simp] lemma Polygon.withV_v (P : Polygon ℝ E3) (w : Fin (P.n + 1) → E3) :
     (P.withV w).v = w := rfl
 
-variable (P Q : Polygon E3)
+variable (P Q : Polygon ℝ E3)
 
 /-- The cone count of a configuration. -/
 noncomputable def lkConeV (c : Idx P.n Q.n → E3) : ℤ :=
@@ -111,7 +111,7 @@ lemma lkConeV_update_inl (c : Idx P.n Q.n → E3) (a : Fin (P.n + 1)) (z : E3) :
         (Q.withV fun j => c (some (.inr j))) := by
   have h1 : (P.withV fun i => Function.update c (some (.inl a)) z (some (.inl i))) =
       (P.withV fun i => c (some (.inl i))).setV a z := by
-    show (⟨P.n, P.two_le, _⟩ : Polygon E3) = ⟨P.n, P.two_le, _⟩
+    show (⟨P.n, P.two_le, _⟩ : Polygon ℝ E3) = ⟨P.n, P.two_le, _⟩
     congr 1; funext k
     by_cases hk : k = a
     · subst hk; simp
@@ -129,7 +129,7 @@ lemma lkConeV_update_inr (c : Idx P.n Q.n → E3) (a : Fin (Q.n + 1)) (z : E3) :
         ((Q.withV fun j => c (some (.inr j))).setV a z) := by
   have h1 : (Q.withV fun j => Function.update c (some (.inr a)) z (some (.inr j))) =
       (Q.withV fun j => c (some (.inr j))).setV a z := by
-    show (⟨Q.n, Q.two_le, _⟩ : Polygon E3) = ⟨Q.n, Q.two_le, _⟩
+    show (⟨Q.n, Q.two_le, _⟩ : Polygon ℝ E3) = ⟨Q.n, Q.two_le, _⟩
     congr 1; funext k
     by_cases hk : k = a
     · subst hk; simp

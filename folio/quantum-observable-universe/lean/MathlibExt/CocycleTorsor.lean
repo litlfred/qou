@@ -47,7 +47,7 @@ non abélienne*, III.2.4.
 
 universe w
 
-namespace QOU.MathlibExt.StackGerbe
+namespace StackGerbe
 
 open CategoryTheory Opposite
 
@@ -338,4 +338,4 @@ theorem cocycleSection_transition (hA : IsPresheafOfGroups A) (i j : I) {V : C}
 
 end Sheaf
 
-end QOU.MathlibExt.StackGerbe
+end StackGerbe

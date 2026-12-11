@@ -8,6 +8,8 @@ description: >
   generality, Two-Tier Reservoir subgraph placement, and single-threaded
   `lean-overlay-env.sh` / `lean-best-practices-lint.py --diff` verification.
 allowed-tools: Read Write Edit Bash Grep Glob
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # Lean 4 Module & Content-Sibling Generation (`lean-generation`)

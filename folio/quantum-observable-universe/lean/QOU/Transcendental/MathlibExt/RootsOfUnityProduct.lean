@@ -39,7 +39,7 @@ import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open Polynomial Complex
 
@@ -154,4 +154,4 @@ theorem prod_two_sin_pi_div (n : ℕ) (hn : n ≠ 0) :
     _ = ‖(n : ℂ)‖ := by rw [prod_one_sub_zeta_pow hn hζ]
     _ = (n : ℝ) := by simp
 
-end QOU.MathlibExt
+end MathlibExt

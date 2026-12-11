@@ -107,7 +107,7 @@ def triSegR {R : Type*} [CommRing R] (A B C : Fin 3 → R) (i : Fin 3) (u : R) :
   A + (![u, 1 - u, 0] : Fin 3 → R) i • (B - A) + (![0, u, 1 - u] : Fin 3 → R) i • (C - A)
 
 /-- Half-open piece injectivity of a non-collinear triangle over any strict ordered field `K`. -/
-theorem triSegR_pieceInjective {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+theorem triSegR_pieceInjective {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     {A B C : Fin 3 → K} (hd : det01R (B - A) (C - A) ≠ 0)
     {i j : Fin 3} {u u' : K} (hu : u ∈ Ico (0 : K) 1) (hu' : u' ∈ Ico (0 : K) 1)
     (h : triSegR A B C i u = triSegR A B C j u') : i = j ∧ u = u' := by

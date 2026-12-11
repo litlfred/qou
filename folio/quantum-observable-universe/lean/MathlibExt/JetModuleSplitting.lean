@@ -30,7 +30,7 @@ No `sorry`, no axiom beyond Lean's three.
 - Grothendieck, EGA IV 16.7 (first-order jets as `(S ⊗ S)/I²`)
 -/
 
-namespace QOU.LiftingDescent
+namespace JetModuleSplitting
 
 open TensorProduct
 
@@ -129,4 +129,4 @@ noncomputable def kaehlerEquivKerJetRetract :
 
 end Standard
 
-end QOU.LiftingDescent
+end JetModuleSplitting

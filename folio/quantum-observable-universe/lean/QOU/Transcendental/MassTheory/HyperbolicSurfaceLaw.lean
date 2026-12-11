@@ -1,4 +1,4 @@
-import QOU.MassTheory.CoordinationBulkCriterion
+import QOU.Transcendental.MassTheory.CoordinationBulkCriterion
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Tactic

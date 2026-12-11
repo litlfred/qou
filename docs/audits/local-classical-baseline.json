@@ -1,0 +1,1622 @@
+{
+ "schema": "local-classical/v1",
+ "epic": "qou-4ljd",
+ "note": "drain-only; never raise. Lower with --shrink.",
+ "totals": {
+  "tactic": 1090,
+  "open": 194,
+  "constant": 84
+ },
+ "files": {
+  "appendix-standard-model/sm-hypercharge-invariant.lean": {
+   "tactic": 2
+  },
+  "brings-surface/brings-is-qou.lean": {
+   "tactic": 1
+  },
+  "information-theory/q-exponential-taylor.lean": {
+   "open": 1
+  },
+  "information-theory/q-heat-kernel-peter-weyl.lean": {
+   "open": 1
+  },
+  "knots-particles-confinement/electroweak-triplet-charge-spin-from-involution.lean": {
+   "open": 1
+  },
+  "lean/BraidKnotOctonion/A5LeastHyperbolicChi.lean": {
+   "tactic": 1
+  },
+  "lean/BraidKnotOctonion/AddableCellIndexing.lean": {
+   "tactic": 3
+  },
+  "lean/BraidKnotOctonion/BarrettWestburySpherical.lean": {
+   "tactic": 1
+  },
+  "lean/BraidKnotOctonion/BindingConcentration.lean": {
+   "tactic": 1
+  },
+  "lean/BraidKnotOctonion/BraidClosure.lean": {
+   "tactic": 9,
+   "open": 17
+  },
+  "lean/BraidKnotOctonion/BraidingTrace.lean": {
+   "tactic": 2
+  },
+  "lean/BraidKnotOctonion/BranchingGenericity.lean": {
+   "tactic": 1
+  },
+  "lean/BraidKnotOctonion/BringThetaCharacteristicsSymplectic.lean": {
+   "tactic": 2
+  },
+  "lean/BraidKnotOctonion/CentralC2Transport.lean": {
+   "tactic": 1
+  },
+  "lean/BraidKnotOctonion/CentralIdempotentInvolution.lean": {
+   "tactic": 1
+  },
+  "lean/BraidKnotOctonion/CentralIdempotentSignTwist.lean": {
+   "tactic": 1
+  },
+  "lean/BraidKnotOctonion/CharacterBound.lean": {
+   "tactic": 1
+  },
+  "lean/BraidKnotOctonion/CoCasimirDimQTraces.lean": {
+   "open": 1
+  },
+  "lean/BraidKnotOctonion/CoCasimirMarkovDescentForcesZD.lean": {
+   "open": 1
+  },
+  "lean/BraidKnotOctonion/CoCasimirTau0NotDescend.lean": {
+   "open": 1
+  },
+  "lean/BraidKnotOctonion/ColSuperstandardEigen.lean": {
+   "tactic": 2
+  },
+  "lean/BraidKnotOctonion/CompositionIntertwine.lean": {
+   "tactic": 1
+  },
+  "lean/BraidKnotOctonion/ExplicitCentralIdempotentGeneral.lean": {
+   "tactic": 8
+  },
+  "lean/BraidKnotOctonion/GenusFourFromEquivariantMap.lean": {
+   "tactic": 2,
+   "constant": 1
+  },
+  "lean/BraidKnotOctonion/HeckeMurphyYoung.lean": {
+   "tactic": 5
+  },
+  "lean/BraidKnotOctonion/HeckeProductInjective.lean": {
+   "tactic": 1
+  },
+  "lean/BraidKnotOctonion/HeckeProductSurjective.lean": {
+   "tactic": 1
+  },
+  "lean/BraidKnotOctonion/HeckeSchurOrthogonality.lean": {
+   "tactic": 3
+  },
+  "lean/BraidKnotOctonion/HeckeSimpleModules.lean": {
+   "tactic": 4,
+   "open": 4
+  },
+  "lean/BraidKnotOctonion/HeckeWedderburnAnyChar.lean": {
+   "tactic": 5
+  },
+  "lean/BraidKnotOctonion/HeckeWedderburnGeneral.lean": {
+   "tactic": 4
+  },
+  "lean/BraidKnotOctonion/IdentityBWedderburn.lean": {
+   "open": 1
+  },
+  "lean/BraidKnotOctonion/IntegralSeminormalJucysMurphy.lean": {
+   "tactic": 2
+  },
+  "lean/BraidKnotOctonion/JMProjector.lean": {
+   "tactic": 3
+  },
+  "lean/BraidKnotOctonion/JimboActionKernel.lean": {
+   "tactic": 3
+  },
+  "lean/BraidKnotOctonion/JimboGL.lean": {
+   "tactic": 3
+  },
+  "lean/BraidKnotOctonion/JucysMurphyOV.lean": {
+   "tactic": 3
+  },
+  "lean/BraidKnotOctonion/M1EdgeCalculus.lean": {
+   "tactic": 14
+  },
+  "lean/BraidKnotOctonion/MajFormula.lean": {
+   "tactic": 4
+  },
+  "lean/BraidKnotOctonion/MarkovAssembly.lean": {
+   "tactic": 1
+  },
+  "lean/BraidKnotOctonion/MarkovConventionD.lean": {
+   "tactic": 1
+  },
+  "lean/BraidKnotOctonion/MarkovNormalisation.lean": {
+   "tactic": 2
+  },
+  "lean/BraidKnotOctonion/MarkovPeel.lean": {
+   "tactic": 3
+  },
+  "lean/BraidKnotOctonion/MarkovQuotientCounit.lean": {
+   "tactic": 1
+  },
+  "lean/BraidKnotOctonion/MarkovTraceInstance.lean": {
+   "tactic": 2
+  },
+  "lean/BraidKnotOctonion/MassTraceMarkov.lean": {
+   "tactic": 1
+  },
+  "lean/BraidKnotOctonion/MurphyLagrangeCentralIdempotents.lean": {
+   "tactic": 8
+  },
+  "lean/BraidKnotOctonion/NegativePeel.lean": {
+   "tactic": 1
+  },
+  "lean/BraidKnotOctonion/NumSYTBridge.lean": {
+   "open": 1
+  },
+  "lean/BraidKnotOctonion/OS/Interpret.lean": {
+   "open": 1
+  },
+  "lean/BraidKnotOctonion/OS/Syntax.lean": {
+   "tactic": 1
+  },
+  "lean/BraidKnotOctonion/OcneanuTraceFaithful.lean": {
+   "tactic": 3
+  },
+  "lean/BraidKnotOctonion/OcneanuTraceNotFaithful.lean": {
+   "tactic": 1
+  },
+  "lean/BraidKnotOctonion/PLConeMap.lean": {
+   "open": 1
+  },
+  "lean/BraidKnotOctonion/PLMaps.lean": {
+   "tactic": 2
+  },
+  "lean/BraidKnotOctonion/PLRegularNbhd.lean": {
+   "tactic": 2
+  },
+  "lean/BraidKnotOctonion/PLSlice.lean": {
+   "tactic": 2
+  },
+  "lean/BraidKnotOctonion/PLStar.lean": {
+   "tactic": 1
+  },
+  "lean/BraidKnotOctonion/PhiQTowerAlgebraicStratification.lean": {
+   "tactic": 4
+  },
+  "lean/BraidKnotOctonion/PlancherelSnDataGeneral.lean": {
+   "tactic": 3
+  },
+  "lean/BraidKnotOctonion/PolynomialShadowRigidity.lean": {
+   "open": 1,
+   "constant": 2
+  },
+  "lean/BraidKnotOctonion/QSchurDividedPower.lean": {
+   "tactic": 2
+  },
+  "lean/BraidKnotOctonion/QSchurFreeBasis.lean": {
+   "constant": 1
+  },
+  "lean/BraidKnotOctonion/QSchurMoves.lean": {
+   "tactic": 5
+  },
+  "lean/BraidKnotOctonion/QSchurUpperBound.lean": {
+   "tactic": 2
+  },
+  "lean/BraidKnotOctonion/QuantumGLAction.lean": {
+   "tactic": 6
+  },
+  "lean/BraidKnotOctonion/QuantumGLCartanProj.lean": {
+   "tactic": 1
+  },
+  "lean/BraidKnotOctonion/QuantumGLCommutant.lean": {
+   "tactic": 3
+  },
+  "lean/BraidKnotOctonion/QuantumGLDominance.lean": {
+   "tactic": 1
+  },
+  "lean/BraidKnotOctonion/QuantumGLGenericField.lean": {
+   "tactic": 1
+  },
+  "lean/BraidKnotOctonion/QuantumGLHWBound.lean": {
+   "tactic": 4
+  },
+  "lean/BraidKnotOctonion/QuantumGLHWBranching.lean": {
+   "tactic": 1
+  },
+  "lean/BraidKnotOctonion/QuantumGLHWDensity.lean": {
+   "tactic": 1
+  },
+  "lean/BraidKnotOctonion/QuantumGLHWDim.lean": {
+   "tactic": 1
+  },
+  "lean/BraidKnotOctonion/QuantumGLHWRestrict.lean": {
+   "tactic": 2
+  },
+  "lean/BraidKnotOctonion/QuantumGLHWSpecht.lean": {
+   "tactic": 1
+  },
+  "lean/BraidKnotOctonion/QuantumGLHWSpechtId.lean": {
+   "tactic": 11
+  },
+  "lean/BraidKnotOctonion/QuantumGLIsotypic.lean": {
+   "tactic": 3,
+   "constant": 1
+  },
+  "lean/BraidKnotOctonion/QuantumGLJantzen.lean": {
+   "tactic": 1
+  },
+  "lean/BraidKnotOctonion/QuantumGLSl2Pair.lean": {
+   "tactic": 2
+  },
+  "lean/BraidKnotOctonion/QuantumGLWeights.lean": {
+   "tactic": 2
+  },
+  "lean/BraidKnotOctonion/QuantumSl2BraidAction.lean": {
+   "tactic": 8
+  },
+  "lean/BraidKnotOctonion/QuantumSl2Decomposition.lean": {
+   "tactic": 1
+  },
+  "lean/BraidKnotOctonion/QuantumTrace.lean": {
+   "tactic": 4
+  },
+  "lean/BraidKnotOctonion/RossoJonesGeneral.lean": {
+   "tactic": 6
+  },
+  "lean/BraidKnotOctonion/RossoJonesMiddle.lean": {
+   "tactic": 14
+  },
+  "lean/BraidKnotOctonion/RossoJonesTorusLink.lean": {
+   "tactic": 8
+  },
+  "lean/BraidKnotOctonion/SchenstedStandardCount.lean": {
+   "tactic": 1
+  },
+  "lean/BraidKnotOctonion/SchurWeylTrace.lean": {
+   "tactic": 16
+  },
+  "lean/BraidKnotOctonion/SeminormalBaseExists.lean": {
+   "tactic": 1
+  },
+  "lean/BraidKnotOctonion/SeminormalContentCasimir.lean": {
+   "tactic": 1
+  },
+  "lean/BraidKnotOctonion/SkewBranchingSum.lean": {
+   "tactic": 3
+  },
+  "lean/BraidKnotOctonion/SnWedderburnPartitionBridge.lean": {
+   "tactic": 2
+  },
+  "lean/BraidKnotOctonion/SpechtWedderburnLe12.lean": {
+   "tactic": 1
+  },
+  "lean/BraidKnotOctonion/StructuralRank.lean": {
+   "tactic": 1
+  },
+  "lean/BraidKnotOctonion/SumSYTEqInvolution.lean": {
+   "tactic": 3
+  },
+  "lean/BraidKnotOctonion/TensorEmbedding.lean": {
+   "tactic": 8
+  },
+  "lean/BraidKnotOctonion/TensorEmbeddingGL.lean": {
+   "tactic": 8
+  },
+  "lean/BraidKnotOctonion/TensorMarkovModel.lean": {
+   "tactic": 1
+  },
+  "lean/BraidKnotOctonion/TensorSchurWeyl.lean": {
+   "tactic": 1
+  },
+  "lean/BraidKnotOctonion/Topology/PL/BraidClosure.lean": {
+   "open": 1
+  },
+  "lean/BraidKnotOctonion/TraceQuotFrobeniusGram.lean": {
+   "tactic": 1
+  },
+  "lean/BraidKnotOctonion/TraceQuotGeneric.lean": {
+   "tactic": 4
+  },
+  "lean/BraidKnotOctonion/Vassiliev/DrinfeldKohnoBraidToChordJet.lean": {
+   "constant": 1
+  },
+  "lean/BraidKnotOctonion/Vassiliev/FiniteTypeInvariant.lean": {
+   "open": 1
+  },
+  "lean/BraidKnotOctonion/Vassiliev/FourTermDegreeTwo.lean": {
+   "open": 1
+  },
+  "lean/BraidKnotOctonion/Vassiliev/FourTermRelation.lean": {
+   "open": 1
+  },
+  "lean/BraidKnotOctonion/Vassiliev/WeightSystem.lean": {
+   "open": 1
+  },
+  "lean/BraidKnotOctonion/Wedderburn.lean": {
+   "open": 2
+  },
+  "lean/BraidKnotOctonion/WedderburnRankDegeneracy.lean": {
+   "open": 1
+  },
+  "lean/BraidKnotOctonion/WenzlMarkovCorner.lean": {
+   "tactic": 2
+  },
+  "lean/BraidKnotOctonion/WenzlMarkovTraceInstance.lean": {
+   "tactic": 1
+  },
+  "lean/BraidKnotOctonion/WenzlNormalisation.lean": {
+   "tactic": 1
+  },
+  "lean/BraidKnotOctonion/WtraceRadicalIdeal.lean": {
+   "tactic": 1
+  },
+  "lean/BraidKnotOctonion/WtraceRadicalTwoRowSubset.lean": {
+   "tactic": 2
+  },
+  "lean/BraidKnotOctonion/WtraceTwistedPositivity.lean": {
+   "tactic": 2
+  },
+  "lean/BraidKnotOctonion/YoungLatticeCornerCount.lean": {
+   "tactic": 7
+  },
+  "lean/BraidKnotOctonion/YoungTableauStandard.lean": {
+   "tactic": 1
+  },
+  "lean/CompactQuantumMetrics/Bicommutant.lean": {
+   "tactic": 1
+  },
+  "lean/CompactQuantumMetrics/OqSU2CartanPairingNondegenerate.lean": {
+   "tactic": 1
+  },
+  "lean/CompactQuantumMetrics/OqSU2HaarPositivity.lean": {
+   "tactic": 3
+  },
+  "lean/CompactQuantumMetrics/OqSU2LittleQJacobiBasis.lean": {
+   "tactic": 2
+  },
+  "lean/CompactQuantumMetrics/PickKernelSOS.lean": {
+   "tactic": 2
+  },
+  "lean/CompactQuantumMetrics/PosSemidefTraceZero.lean": {
+   "tactic": 1
+  },
+  "lean/HeckeTemperleyLieb/BraidWordInvariance.lean": {
+   "tactic": 1
+  },
+  "lean/HeckeTemperleyLieb/BruhatReflection.lean": {
+   "tactic": 1
+  },
+  "lean/HeckeTemperleyLieb/BruhatSubword.lean": {
+   "tactic": 1
+  },
+  "lean/HeckeTemperleyLieb/CasimirBasisIndependence.lean": {
+   "tactic": 1
+  },
+  "lean/HeckeTemperleyLieb/CasimirBlockScalar.lean": {
+   "tactic": 3
+  },
+  "lean/HeckeTemperleyLieb/CasimirBlockValue.lean": {
+   "tactic": 2
+  },
+  "lean/HeckeTemperleyLieb/CasimirTransport.lean": {
+   "tactic": 1
+  },
+  "lean/HeckeTemperleyLieb/CoCasimirSurvivingBlocks.lean": {
+   "open": 1
+  },
+  "lean/HeckeTemperleyLieb/ColSuperstandardTableau.lean": {
+   "tactic": 1
+  },
+  "lean/HeckeTemperleyLieb/Common.lean": {
+   "tactic": 1
+  },
+  "lean/HeckeTemperleyLieb/CoxeterDihedralDescent.lean": {
+   "tactic": 2
+  },
+  "lean/HeckeTemperleyLieb/CoxeterGeometricRepresentation.lean": {
+   "open": 1,
+   "constant": 2
+  },
+  "lean/HeckeTemperleyLieb/CoxeterGeometricRepresentationFull.lean": {
+   "open": 1
+  },
+  "lean/HeckeTemperleyLieb/CoxeterParabolicCoset.lean": {
+   "tactic": 1
+  },
+  "lean/HeckeTemperleyLieb/CoxeterParabolicInclusion.lean": {
+   "open": 1
+  },
+  "lean/HeckeTemperleyLieb/CoxeterRankTwo.lean": {
+   "tactic": 1
+  },
+  "lean/HeckeTemperleyLieb/CoxeterReflectionCocycle.lean": {
+   "open": 1
+  },
+  "lean/HeckeTemperleyLieb/CoxeterTitsResidueCollapse.lean": {
+   "open": 1
+  },
+  "lean/HeckeTemperleyLieb/DiagonalSeparation.lean": {
+   "tactic": 1,
+   "constant": 1
+  },
+  "lean/HeckeTemperleyLieb/ExplicitCentralIdempotentHecke.lean": {
+   "open": 1
+  },
+  "lean/HeckeTemperleyLieb/GCTSchurMultiplicity.lean": {
+   "open": 1
+  },
+  "lean/HeckeTemperleyLieb/GeneralNOcneanuMarkovTraceTower.lean": {
+   "tactic": 21
+  },
+  "lean/HeckeTemperleyLieb/HeckeBraidedPresentationRank.lean": {
+   "tactic": 1
+  },
+  "lean/HeckeTemperleyLieb/HeckeCarrierInstancesAndFormalDischarge.lean": {
+   "tactic": 1
+  },
+  "lean/HeckeTemperleyLieb/HeckeCoset.lean": {
+   "tactic": 1
+  },
+  "lean/HeckeTemperleyLieb/HeckeDimension.lean": {
+   "tactic": 1
+  },
+  "lean/HeckeTemperleyLieb/HeckeEigenSplit.lean": {
+   "tactic": 1
+  },
+  "lean/HeckeTemperleyLieb/HeckeTauAssignmentCanonicity.lean": {
+   "open": 1
+  },
+  "lean/HeckeTemperleyLieb/HeckeTauAssignmentCoherence.lean": {
+   "open": 1
+  },
+  "lean/HeckeTemperleyLieb/HeckeTauAssignmentGaugeGate.lean": {
+   "open": 1
+  },
+  "lean/HeckeTemperleyLieb/HeckeTauAssignmentGeneralRank.lean": {
+   "open": 1
+  },
+  "lean/HeckeTemperleyLieb/HeckeTauAssignmentGroupoidFunctor.lean": {
+   "open": 1
+  },
+  "lean/HeckeTemperleyLieb/HeckeTauAssignmentMonodromyEquivariance.lean": {
+   "open": 1
+  },
+  "lean/HeckeTemperleyLieb/HeckeTauAssignmentOrbitInvariants.lean": {
+   "open": 1
+  },
+  "lean/HeckeTemperleyLieb/HeckeTauAssignmentSwapConjugation.lean": {
+   "open": 1
+  },
+  "lean/HeckeTemperleyLieb/HeckeTraceReversal.lean": {
+   "tactic": 1
+  },
+  "lean/HeckeTemperleyLieb/HoefsmitRepGeneral.lean": {
+   "tactic": 1
+  },
+  "lean/HeckeTemperleyLieb/HookLengthAddCell.lean": {
+   "tactic": 2
+  },
+  "lean/HeckeTemperleyLieb/HookSquareContentAndMayaPolynomial.lean": {
+   "tactic": 4
+  },
+  "lean/HeckeTemperleyLieb/IwahoriHecke/Hoefsmit.lean": {
+   "open": 1
+  },
+  "lean/HeckeTemperleyLieb/JonesNormalForm.lean": {
+   "tactic": 5,
+   "open": 1
+  },
+  "lean/HeckeTemperleyLieb/JonesWordsIndependent.lean": {
+   "tactic": 2
+  },
+  "lean/HeckeTemperleyLieb/JucysMurphy.lean": {
+   "tactic": 2
+  },
+  "lean/HeckeTemperleyLieb/KazhdanLusztigBasis.lean": {
+   "constant": 1
+  },
+  "lean/HeckeTemperleyLieb/LengthAdditive.lean": {
+   "tactic": 3
+  },
+  "lean/HeckeTemperleyLieb/LinkDiagramBraidMarkov.lean": {
+   "constant": 2
+  },
+  "lean/HeckeTemperleyLieb/MarkovCosetLift.lean": {
+   "tactic": 2
+  },
+  "lean/HeckeTemperleyLieb/MarkovTowerBridge.lean": {
+   "tactic": 1
+  },
+  "lean/HeckeTemperleyLieb/MatRepEquiv.lean": {
+   "constant": 2
+  },
+  "lean/HeckeTemperleyLieb/Mathas37TranspositionSelectionRule.lean": {
+   "tactic": 3
+  },
+  "lean/HeckeTemperleyLieb/OVBaseSeminormalVector.lean": {
+   "tactic": 7,
+   "open": 2
+  },
+  "lean/HeckeTemperleyLieb/OcneanuWeight.lean": {
+   "tactic": 2
+  },
+  "lean/HeckeTemperleyLieb/OcneanuWeightAddCell.lean": {
+   "tactic": 2
+  },
+  "lean/HeckeTemperleyLieb/OcneanuWeightPositiveWindow.lean": {
+   "tactic": 1
+  },
+  "lean/HeckeTemperleyLieb/OcneanuWeightTwoRowNonzero.lean": {
+   "tactic": 1
+  },
+  "lean/HeckeTemperleyLieb/PairProductSplit.lean": {
+   "tactic": 2
+  },
+  "lean/HeckeTemperleyLieb/PartitionLex.lean": {
+   "tactic": 1
+  },
+  "lean/HeckeTemperleyLieb/PiBlockSeparation.lean": {
+   "tactic": 2,
+   "constant": 1
+  },
+  "lean/HeckeTemperleyLieb/QHookDimensionDiagram.lean": {
+   "tactic": 1
+  },
+  "lean/HeckeTemperleyLieb/QIntegerCanonical.lean": {
+   "open": 3
+  },
+  "lean/HeckeTemperleyLieb/QJucysMurphy.lean": {
+   "tactic": 2
+  },
+  "lean/HeckeTemperleyLieb/QJucysMurphyEigen.lean": {
+   "tactic": 3
+  },
+  "lean/HeckeTemperleyLieb/RSSYTSchur.lean": {
+   "tactic": 5,
+   "open": 6
+  },
+  "lean/HeckeTemperleyLieb/RTL/Assoc.lean": {
+   "tactic": 2
+  },
+  "lean/HeckeTemperleyLieb/RTL/Injective.lean": {
+   "tactic": 1
+  },
+  "lean/HeckeTemperleyLieb/RTL/Loops.lean": {
+   "open": 1
+  },
+  "lean/HeckeTemperleyLieb/RTL/LoopsAssoc.lean": {
+   "open": 1,
+   "constant": 4
+  },
+  "lean/HeckeTemperleyLieb/RTL/Triangular.lean": {
+   "tactic": 2
+  },
+  "lean/HeckeTemperleyLieb/RingZpow.lean": {
+   "tactic": 1
+  },
+  "lean/HeckeTemperleyLieb/RowStandardTableau.lean": {
+   "tactic": 1
+  },
+  "lean/HeckeTemperleyLieb/SchurElementQFactorialProduct.lean": {
+   "tactic": 1
+  },
+  "lean/HeckeTemperleyLieb/SeminormalBlockEquality.lean": {
+   "tactic": 2
+  },
+  "lean/HeckeTemperleyLieb/SeminormalBlockTrace.lean": {
+   "tactic": 3
+  },
+  "lean/HeckeTemperleyLieb/SeminormalCharBranching.lean": {
+   "tactic": 1
+  },
+  "lean/HeckeTemperleyLieb/SeminormalCharacterConnector.lean": {
+   "open": 1
+  },
+  "lean/HeckeTemperleyLieb/SeminormalCornerTrace.lean": {
+   "tactic": 1
+  },
+  "lean/HeckeTemperleyLieb/SeminormalInequivalence.lean": {
+   "tactic": 12
+  },
+  "lean/HeckeTemperleyLieb/SeminormalRep.lean": {
+   "tactic": 21,
+   "open": 3,
+   "constant": 1
+  },
+  "lean/HeckeTemperleyLieb/SkewSYT.lean": {
+   "constant": 1
+  },
+  "lean/HeckeTemperleyLieb/SpechtAbsolutelyIrreducible.lean": {
+   "tactic": 4
+  },
+  "lean/HeckeTemperleyLieb/SpechtActionInjective.lean": {
+   "tactic": 1
+  },
+  "lean/HeckeTemperleyLieb/SpechtBlockDimension.lean": {
+   "tactic": 2
+  },
+  "lean/HeckeTemperleyLieb/SpechtCharFreeStandardBasis.lean": {
+   "tactic": 4
+  },
+  "lean/HeckeTemperleyLieb/SpechtClassification.lean": {
+   "tactic": 4
+  },
+  "lean/HeckeTemperleyLieb/SpechtCrossDominance.lean": {
+   "tactic": 4
+  },
+  "lean/HeckeTemperleyLieb/SpechtCrossKappa.lean": {
+   "tactic": 2
+  },
+  "lean/HeckeTemperleyLieb/SpechtDominanceCore.lean": {
+   "tactic": 12
+  },
+  "lean/HeckeTemperleyLieb/SpechtIrreducible.lean": {
+   "tactic": 10
+  },
+  "lean/HeckeTemperleyLieb/SpechtSchurDiagonal.lean": {
+   "tactic": 1
+  },
+  "lean/HeckeTemperleyLieb/SpechtStandardBasisCore.lean": {
+   "tactic": 48
+  },
+  "lean/HeckeTemperleyLieb/SpechtTriangularCore.lean": {
+   "tactic": 1
+  },
+  "lean/HeckeTemperleyLieb/SymmetricGroupTowerWitness.lean": {
+   "tactic": 5
+  },
+  "lean/HeckeTemperleyLieb/SytAdjacentSwap.lean": {
+   "open": 1
+  },
+  "lean/HeckeTemperleyLieb/SytMathlibBridge.lean": {
+   "tactic": 1,
+   "open": 1
+  },
+  "lean/HeckeTemperleyLieb/SytSmallShapeCounts.lean": {
+   "open": 1
+  },
+  "lean/HeckeTemperleyLieb/TLGlued.lean": {
+   "constant": 3
+  },
+  "lean/HeckeTemperleyLieb/TauDualBasis.lean": {
+   "tactic": 3
+  },
+  "lean/HeckeTemperleyLieb/TauSchurElement.lean": {
+   "tactic": 1
+  },
+  "lean/HeckeTemperleyLieb/TemperleyLiebMarkovNondegenerate.lean": {
+   "tactic": 1
+  },
+  "lean/HeckeTemperleyLieb/TemperleyLiebThresholdBridge.lean": {
+   "tactic": 2
+  },
+  "lean/HeckeTemperleyLieb/TwBasis.lean": {
+   "open": 1
+  },
+  "lean/HeckeTemperleyLieb/TwBasisBraid.lean": {
+   "open": 1
+  },
+  "lean/HeckeTemperleyLieb/TwBasisPerm.lean": {
+   "open": 1
+  },
+  "lean/HeckeTemperleyLieb/TwGramRankOne.lean": {
+   "tactic": 1
+  },
+  "lean/HeckeTemperleyLieb/TwIndependent.lean": {
+   "open": 1
+  },
+  "lean/HeckeTemperleyLieb/TwSpanning.lean": {
+   "open": 1
+  },
+  "lean/HeckeTemperleyLieb/TwTrace.lean": {
+   "tactic": 4
+  },
+  "lean/HeckeTemperleyLieb/WedderburnConstruction.lean": {
+   "tactic": 4
+  },
+  "lean/MathlibExt/BalancedQuantumTwist.lean": {
+   "tactic": 1
+  },
+  "lean/MathlibExt/BoundedOrderWronskian.lean": {
+   "tactic": 7
+  },
+  "lean/MathlibExt/BraidPeriodConjecture.lean": {
+   "open": 1
+  },
+  "lean/MathlibExt/CategoricalPolyJets.lean": {
+   "tactic": 2
+  },
+  "lean/MathlibExt/CechGenus4Degree.lean": {
+   "tactic": 1
+  },
+  "lean/MathlibExt/CechH2ColimitAndBundleClassification.lean": {
+   "tactic": 4,
+   "constant": 7
+  },
+  "lean/MathlibExt/CitedLatticeBonds.lean": {
+   "open": 4
+  },
+  "lean/MathlibExt/CombinatorialMapEuler.lean": {
+   "tactic": 1
+  },
+  "lean/MathlibExt/CyclotomicDilogCollapse.lean": {
+   "tactic": 1
+  },
+  "lean/MathlibExt/DividedPowerSL2Tower.lean": {
+   "tactic": 2,
+   "open": 2
+  },
+  "lean/MathlibExt/Electrical/BraidMoveSpectrum.lean": {
+   "tactic": 1
+  },
+  "lean/MathlibExt/Electrical/Kirchhoff.lean": {
+   "open": 1
+  },
+  "lean/MathlibExt/Electrical/Kron.lean": {
+   "open": 1
+  },
+  "lean/MathlibExt/Electrical/KronTrans.lean": {
+   "tactic": 1
+  },
+  "lean/MathlibExt/Electrical/Pushforward.lean": {
+   "constant": 1
+  },
+  "lean/MathlibExt/Electrical/RingKirchhoff.lean": {
+   "tactic": 1
+  },
+  "lean/MathlibExt/Electrical/SeriesSubdivision.lean": {
+   "constant": 1
+  },
+  "lean/MathlibExt/Electrical/StellarAll.lean": {
+   "constant": 1
+  },
+  "lean/MathlibExt/EndBaseChange.lean": {
+   "tactic": 1
+  },
+  "lean/MathlibExt/EndSemisimple.lean": {
+   "tactic": 1
+  },
+  "lean/MathlibExt/EndSemisimpleGeneral.lean": {
+   "tactic": 1
+  },
+  "lean/MathlibExt/EulerCharacteristic.lean": {
+   "tactic": 1
+  },
+  "lean/MathlibExt/FinitelyGeneratedConeClosed.lean": {
+   "tactic": 5
+  },
+  "lean/MathlibExt/GenWronskian.lean": {
+   "tactic": 5
+  },
+  "lean/MathlibExt/GramNondegenerate.lean": {
+   "tactic": 1
+  },
+  "lean/MathlibExt/GroupAlgebraCenter.lean": {
+   "tactic": 3
+  },
+  "lean/MathlibExt/HasseDavenportTwo.lean": {
+   "tactic": 1
+  },
+  "lean/MathlibExt/HasseDividedPower.lean": {
+   "open": 6
+  },
+  "lean/MathlibExt/HochschildCochainCupAndGerstenhaber.lean": {
+   "constant": 2
+  },
+  "lean/MathlibExt/HomotopyGroupFunctor.lean": {
+   "constant": 1
+  },
+  "lean/MathlibExt/HypermapEuler.lean": {
+   "tactic": 3,
+   "open": 3
+  },
+  "lean/MathlibExt/KhesinHelicityInvariance.lean": {
+   "open": 1
+  },
+  "lean/MathlibExt/LagrangeCoeffSum.lean": {
+   "tactic": 1
+  },
+  "lean/MathlibExt/LagrangeCornerNodeSum.lean": {
+   "tactic": 1
+  },
+  "lean/MathlibExt/LinkDiagramClosure.lean": {
+   "tactic": 1
+  },
+  "lean/MathlibExt/LinkDiagramCode.lean": {
+   "open": 1
+  },
+  "lean/MathlibExt/LinkDiagramSl2.lean": {
+   "tactic": 1
+  },
+  "lean/MathlibExt/LinkDiagramStateSum.lean": {
+   "tactic": 12,
+   "open": 1
+  },
+  "lean/MathlibExt/LittlewoodRichardson.lean": {
+   "open": 1
+  },
+  "lean/MathlibExt/MapGenusNonneg.lean": {
+   "tactic": 1
+  },
+  "lean/MathlibExt/MatrixSemisimple.lean": {
+   "constant": 1
+  },
+  "lean/MathlibExt/MatrixSemisimpleGeneral.lean": {
+   "tactic": 1
+  },
+  "lean/MathlibExt/MatrixSpecialization.lean": {
+   "tactic": 1
+  },
+  "lean/MathlibExt/MulOppositeSemisimple.lean": {
+   "tactic": 1
+  },
+  "lean/MathlibExt/MvGenWronskian.lean": {
+   "tactic": 9
+  },
+  "lean/MathlibExt/MvPolynomialHeight.lean": {
+   "tactic": 5
+  },
+  "lean/MathlibExt/OrbitCount.lean": {
+   "tactic": 3
+  },
+  "lean/MathlibExt/OrbitQuotientCount.lean": {
+   "tactic": 3
+  },
+  "lean/MathlibExt/PermInversion.lean": {
+   "tactic": 1
+  },
+  "lean/MathlibExt/PermRestrict.lean": {
+   "tactic": 4,
+   "open": 2
+  },
+  "lean/MathlibExt/PiTensorMonomialBasis.lean": {
+   "tactic": 4
+  },
+  "lean/MathlibExt/QuantumModularTower.lean": {
+   "constant": 3
+  },
+  "lean/MathlibExt/RankMinor.lean": {
+   "tactic": 1
+  },
+  "lean/MathlibExt/RegularHom.lean": {
+   "tactic": 3
+  },
+  "lean/MathlibExt/RepresentationCharacter.lean": {
+   "tactic": 1
+  },
+  "lean/MathlibExt/RothAlgebraicInteger.lean": {
+   "tactic": 4
+  },
+  "lean/MathlibExt/RothAssembly.lean": {
+   "tactic": 1
+  },
+  "lean/MathlibExt/RothAuxiliaryConstruction.lean": {
+   "tactic": 7
+  },
+  "lean/MathlibExt/RothAuxiliaryPolynomial.lean": {
+   "tactic": 11
+  },
+  "lean/MathlibExt/RothBaseCase.lean": {
+   "tactic": 3
+  },
+  "lean/MathlibExt/RothIndex.lean": {
+   "tactic": 15
+  },
+  "lean/MathlibExt/RothInductionHypothesis.lean": {
+   "tactic": 8
+  },
+  "lean/MathlibExt/RothInductionStep.lean": {
+   "tactic": 2
+  },
+  "lean/MathlibExt/RothLemmaStatement.lean": {
+   "tactic": 6
+  },
+  "lean/MathlibExt/RothOperatorFamily.lean": {
+   "tactic": 6
+  },
+  "lean/MathlibExt/RothRationalIndex.lean": {
+   "tactic": 3
+  },
+  "lean/MathlibExt/RothRealLadder.lean": {
+   "tactic": 1
+  },
+  "lean/MathlibExt/RothSelection.lean": {
+   "tactic": 2
+  },
+  "lean/MathlibExt/RothTaylorBound.lean": {
+   "tactic": 4
+  },
+  "lean/MathlibExt/RothVariableSplit.lean": {
+   "tactic": 4
+  },
+  "lean/MathlibExt/SL2ZPositiveWords.lean": {
+   "tactic": 1
+  },
+  "lean/MathlibExt/SeparatedGauss.lean": {
+   "tactic": 8
+  },
+  "lean/MathlibExt/SeparatedHeight.lean": {
+   "tactic": 4
+  },
+  "lean/MathlibExt/SeparatedIndex.lean": {
+   "tactic": 4
+  },
+  "lean/MathlibExt/SeparatedRepresentation.lean": {
+   "tactic": 10
+  },
+  "lean/MathlibExt/SeparatedWronskian.lean": {
+   "tactic": 3
+  },
+  "lean/MathlibExt/TateLocalFiniteFourier.lean": {
+   "tactic": 1,
+   "open": 6
+  },
+  "lean/MathlibExt/TensorTraceCharacter.lean": {
+   "tactic": 3
+  },
+  "lean/MathlibExt/TowerMittagLeffler.lean": {
+   "constant": 3
+  },
+  "lean/MathlibExt/TracePi.lean": {
+   "tactic": 1
+  },
+  "lean/MathlibExt/TriangularBasis.lean": {
+   "tactic": 1
+  },
+  "lean/MathlibExt/VandermondeUpdateRatio.lean": {
+   "tactic": 1
+  },
+  "lean/MathlibExt/VoltageCells.lean": {
+   "open": 1
+  },
+  "lean/MathlibExt/VoltageCount.lean": {
+   "tactic": 2,
+   "open": 3
+  },
+  "lean/MathlibExt/VoltageGenus.lean": {
+   "tactic": 2,
+   "open": 1
+  },
+  "lean/MathlibExt/VoltageGenusZero.lean": {
+   "tactic": 2
+  },
+  "lean/MathlibExt/VoltageGood.lean": {
+   "open": 1
+  },
+  "lean/MathlibExt/VoltageJoin.lean": {
+   "tactic": 1
+  },
+  "lean/MathlibExt/VoltageRH.lean": {
+   "tactic": 1,
+   "open": 1
+  },
+  "lean/MathlibExt/VoltageRebase.lean": {
+   "tactic": 2
+  },
+  "lean/MathlibExt/VoltageRecover.lean": {
+   "constant": 2
+  },
+  "lean/MathlibExt/VoltageRestrict.lean": {
+   "tactic": 2,
+   "open": 1
+  },
+  "lean/MathlibExt/VoltageSplit.lean": {
+   "tactic": 1
+  },
+  "lean/MathlibExt/VoltageTorus.lean": {
+   "tactic": 5
+  },
+  "lean/MathlibExt/VoltageTorusPeel.lean": {
+   "tactic": 1
+  },
+  "lean/MathlibExt/VonStaudtClausen.lean": {
+   "tactic": 2
+  },
+  "lean/MathlibExt/WeightedTraceGram.lean": {
+   "tactic": 1
+  },
+  "lean/MathlibExt/WronskianHeight.lean": {
+   "tactic": 11
+  },
+  "lean/MathlibExt/WronskianIndex.lean": {
+   "tactic": 3
+  },
+  "lean/QCalculus/FaddeevSolutionSet.lean": {
+   "open": 5
+  },
+  "lean/QOU/BraidsAndKnots/ConfinementPhaseStratification.lean": {
+   "tactic": 2
+  },
+  "lean/QOU/BraidsAndKnots/Formal.lean": {
+   "tactic": 5
+  },
+  "lean/QOU/BraidsAndKnots/GLnResidues.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/BraidsAndKnots/HAdicDrinfeld/DrinfeldKohnoThree.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/BraidsAndKnots/HAdicDrinfeld/ExpLogTrunc.lean": {
+   "tactic": 1,
+   "open": 1
+  },
+  "lean/QOU/BraidsAndKnots/HAdicDrinfeld/ExpTrunc.lean": {
+   "tactic": 2,
+   "open": 1
+  },
+  "lean/QOU/BraidsAndKnots/HAdicDrinfeld/Sl2HeckeAndMassTrace.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/BraidsAndKnots/HeckePresentationBridge.lean": {
+   "open": 1
+  },
+  "lean/QOU/BraidsAndKnots/JimboGLWeyl.lean": {
+   "tactic": 4
+  },
+  "lean/QOU/BraidsAndKnots/RationalAssociator/AssociatorTower.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/BraidsAndKnots/RationalAssociator/BaseChangeK.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/BraidsAndKnots/SeminormalDimSmall.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/BraidsAndKnots/TFromTraceCyclicityH3.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/BraidsAndKnots/WeakDoubletRankPolynomial.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/BraidsAndKnots/WedderburnTrace.lean": {
+   "tactic": 14
+  },
+  "lean/QOU/BraidsAndKnots/hoefsmit_seminormal_form.lean": {
+   "open": 1
+  },
+  "lean/QOU/BringsSurface/BringJacobianSmooth.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/BringsSurface/BringSchurNoGo.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/BringsSurface/DominationSqueeze.lean": {
+   "open": 1
+  },
+  "lean/QOU/BringsSurface/GlobalSymmetrizer.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/BringsSurface/HurwitzBoundAndTriangleGroups.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/BringsSurface/S5MapLeastGenus.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/BringsSurface/TwoFiltrationBridgeGeneral.lean": {
+   "open": 1
+  },
+  "lean/QOU/BringsSurface/TwoFiltrationBridgeSmallCases.lean": {
+   "open": 1
+  },
+  "lean/QOU/Confinement/mass_categorical_descent.lean": {
+   "open": 1,
+   "constant": 1
+  },
+  "lean/QOU/Core/BracketCut.lean": {
+   "open": 1
+  },
+  "lean/QOU/Core/CatalanConstantTermPeriodResidues.lean": {
+   "tactic": 4
+  },
+  "lean/QOU/Core/Cech/SplitCore.lean": {
+   "tactic": 2
+  },
+  "lean/QOU/Core/ErrorFiltration.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/Core/ExpStep.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/Core/FiltrationDepth.lean": {
+   "tactic": 1,
+   "open": 1
+  },
+  "lean/QOU/Core/FreeFinRigid.lean": {
+   "tactic": 2
+  },
+  "lean/QOU/Core/GrothendieckPeriodConjecture.lean": {
+   "constant": 1
+  },
+  "lean/QOU/Core/GrothendieckPeriodDownstreamConjectures.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/Core/HasseDavenportProduct.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/Core/HomogeneousLawvereEudoxusSurreal.lean": {
+   "constant": 1
+  },
+  "lean/QOU/Core/HyperrealLimitTransferAlgebra.lean": {
+   "open": 1
+  },
+  "lean/QOU/Core/KashaevHermitianCertificate.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/Core/LieDerivativeComplex.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/Core/LiouvilleFunctionField.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/Core/NoClosedCausalChains.lean": {
+   "constant": 1
+  },
+  "lean/QOU/Core/OpenProblemChecks.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/Core/QGammaEulerBound.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/Core/QLiouville.lean": {
+   "tactic": 3,
+   "open": 2
+  },
+  "lean/QOU/Core/RothArithmetic.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/Core/StagedSurrealLawvereCut.lean": {
+   "tactic": 3
+  },
+  "lean/QOU/EightfoldWay/HeckeMarkovWenzlConjectureBridges.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/FluidDynamics/q_ns_block_self_adjoint.lean": {
+   "tactic": 2
+  },
+  "lean/QOU/FluidDynamics/q_ns_component_lap.lean": {
+   "tactic": 2
+  },
+  "lean/QOU/FluidDynamics/q_ns_triad_raising_coupling.lean": {
+   "tactic": 2
+  },
+  "lean/QOU/GrobnerShirshov/BlockSplayPBW.lean": {
+   "tactic": 1,
+   "open": 1
+  },
+  "lean/QOU/GrobnerShirshov/FilteredSplayPBW.lean": {
+   "tactic": 3
+  },
+  "lean/QOU/GrobnerShirshov/HeckeChainEveryPath.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/GrobnerShirshov/HeckeChainNormalForm.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/GrobnerShirshov/HeckeGS.lean": {
+   "tactic": 2
+  },
+  "lean/QOU/GrobnerShirshov/LiePBW.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/InformationTheory/CMBFunctor.lean": {
+   "open": 1
+  },
+  "lean/QOU/InformationTheory/GradedGodelCompletenessAndInnerOuterCA.lean": {
+   "tactic": 4,
+   "open": 1
+  },
+  "lean/QOU/InformationTheory/InformationTheoryRoot.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/InformationTheory/ObstructionVerdictCap.lean": {
+   "constant": 1
+  },
+  "lean/QOU/InformationTheory/SkeinCounterfactual.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/LiftingDescent/Cartier.lean": {
+   "tactic": 2
+  },
+  "lean/QOU/LiftingDescent/Distributions.lean": {
+   "tactic": 14
+  },
+  "lean/QOU/LiftingDescent/FormalGroupLaw.lean": {
+   "tactic": 2
+  },
+  "lean/QOU/LiftingDescent/PBWFilteredData.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/LiftingDescent/TopologicalMassEquality.lean": {
+   "tactic": 3
+  },
+  "lean/QOU/MassTheory/BondWeightIsospinSplit.lean": {
+   "open": 1
+  },
+  "lean/QOU/MassTheory/CategoricalMassAtOne.lean": {
+   "open": 1
+  },
+  "lean/QOU/MassTheory/ColouredJonesResidue.lean": {
+   "constant": 3
+  },
+  "lean/QOU/MassTheory/CompositionFeasibilityProgram.lean": {
+   "open": 1
+  },
+  "lean/QOU/MassTheory/InfinitesimalPureBraid.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/MassTheory/LagrangianKZIdentification.lean": {
+   "tactic": 3
+  },
+  "lean/QOU/MassTheory/LagrangianKZInputs.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/MassTheory/MTower/TwoRowDepth.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/MassTheory/MaxContactSimplex.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/MassTheory/MobiusEnergy.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/MassTheory/OcneanuCoherentTower.lean": {
+   "tactic": 1,
+   "open": 1
+  },
+  "lean/QOU/MassTheory/PreArchimedeanBloch.lean": {
+   "open": 2
+  },
+  "lean/QOU/MassTheory/QHookDvd.lean": {
+   "tactic": 2
+  },
+  "lean/QOU/MassTheory/QWeberInterpolation.lean": {
+   "open": 2
+  },
+  "lean/QOU/MassTheory/QuantumSl2LaurentResidue.lean": {
+   "tactic": 2
+  },
+  "lean/QOU/MassTheory/StaircaseNearMin.lean": {
+   "tactic": 9
+  },
+  "lean/QOU/MassTheory/StaircaseNearMin2.lean": {
+   "tactic": 9
+  },
+  "lean/QOU/MassTheory/StaircaseTopCoeff.lean": {
+   "tactic": 4
+  },
+  "lean/QOU/MassTheory/TensorPowerTrace.lean": {
+   "tactic": 2
+  },
+  "lean/QOU/MassTheory/WeightedPermutationCharacter.lean": {
+   "tactic": 5
+  },
+  "lean/QOU/MassTheory/YLambdaSignThreshold.lean": {
+   "tactic": 3
+  },
+  "lean/QOU/Nuclear/BringLatticeRanks.lean": {
+   "constant": 1
+  },
+  "lean/QOU/Nuclear/IsospinCasimirTwist.lean": {
+   "tactic": 2
+  },
+  "lean/QOU/Nuclear/JimboEveryNMinPoly.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/Nuclear/NucleusFlavourTerm.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/Nuclear/SU4FourRowHankelNormalization.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/Nuclear/StateIntegralRecursionLattice.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/Nuclear/StrandRoutingVertexBound.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/Observations/B1HyperbolicRowsTheorem.lean": {
+   "open": 1
+  },
+  "lean/QOU/Observations/Conjectures.lean": {
+   "open": 1
+  },
+  "lean/QOU/Observations/DiophantineBirthdayTrajectory.lean": {
+   "open": 1
+  },
+  "lean/QOU/Observations/DyadicBirthdayHyperreal.lean": {
+   "open": 1
+  },
+  "lean/QOU/Observations/GenuineDyadicBirthday.lean": {
+   "open": 2
+  },
+  "lean/QOU/Observations/GonshorConvergence.lean": {
+   "open": 13
+  },
+  "lean/QOU/Observations/PalindromicityOrbitalType.lean": {
+   "open": 1
+  },
+  "lean/QOU/Observations/QCltMarkovTreeBound.lean": {
+   "tactic": 1,
+   "open": 1
+  },
+  "lean/QOU/Observations/QCltMarkovTreeGraph.lean": {
+   "open": 3,
+   "constant": 4
+  },
+  "lean/QOU/Observations/StandardPart.lean": {
+   "open": 1,
+   "constant": 2
+  },
+  "lean/QOU/QuantumGroup/CayleyArgWrap.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/StandardModel/OrderTwentyFourSubgroupsArePointStabilisers.lean": {
+   "tactic": 2
+  },
+  "lean/QOU/StandardModel/SecondCrossingInvariant.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechNerveValues.lean": {
+   "open": 2
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechSimplicialComparison.lean": {
+   "tactic": 2
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechSphereFine.lean": {
+   "tactic": 2,
+   "open": 2
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/FiveTwoVolumeConstant.lean": {
+   "constant": 2
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/KashaevProdEndpoint.lean": {
+   "tactic": 3
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/L6a4VolumeMaximum.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/LinkingWellDefinedReal.lean": {
+   "open": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/ManifoldVolumeBridge.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/PLAlexander.lean": {
+   "tactic": 2
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/PLC1Bridge.lean": {
+   "tactic": 2
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/PLDeltaPoly.lean": {
+   "tactic": 4
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/PLGenericSlide.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/PLLipschitzPiecewise.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/PLMapsTopology.lean": {
+   "tactic": 2
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/PLParamBiLip.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/PLParamSample.lean": {
+   "tactic": 3
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/PLPush.lean": {
+   "tactic": 1,
+   "constant": 2
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/PLReachAll.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/PLRegularProjection.lean": {
+   "tactic": 3
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/PLSampleBuild.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/PLScaling.lean": {
+   "tactic": 2
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/PLTies.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/RivinConcavitySimplex.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/TwistFillingNZ.lean": {
+   "constant": 2
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/WhiteheadBraidVolumeConjecture.lean": {
+   "open": 1
+  },
+  "lean/QOU/Transcendental/BringsSurface/LogUniquenessNeedsRegularity.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/Transcendental/HeckeTemperleyLieb/KZHolonomy/BraidRep.lean": {
+   "constant": 2
+  },
+  "lean/QOU/Transcendental/HyperrealLimitTransfer.lean": {
+   "open": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/BlochRigidity/Regularity.lean": {
+   "tactic": 2
+  },
+  "lean/QOU/Transcendental/MassTheory/BridgeAP2Regular.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/GrothendieckPeriodDischarge.lean": {
+   "tactic": 2
+  },
+  "lean/QOU/Transcendental/MassTheory/HyperbolicGeodesicZAxisUniqueness.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/KZHolonomy/ArtinGeneration.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/KZHolonomy/BraidGauge.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/KZHolonomy/FlatCocycle.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/KZHolonomy/FlatGauge.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/KZHolonomy/ODETransport.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/KohnoAssembly.lean": {
+   "constant": 3
+  },
+  "lean/QOU/Transcendental/MassTheory/KohnoAssemblyGL.lean": {
+   "constant": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/KohnoWeighted.lean": {
+   "constant": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/OrthoschemePolarReduction/LintegralOrthoBase.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/ArgumentPrinciple.lean": {
+   "tactic": 3
+  },
+  "lean/QOU/Transcendental/MathlibExt/ArgumentPrincipleAnnulus.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/CechChernGoodCoverLift.lean": {
+   "constant": 3
+  },
+  "lean/QOU/Transcendental/MathlibExt/CechPrincipalCircleClassification.lean": {
+   "constant": 3
+  },
+  "lean/QOU/Transcendental/MathlibExt/CircleIntegralFinsetSum.lean": {
+   "tactic": 3
+  },
+  "lean/QOU/Transcendental/MathlibExt/ConstructiveRRAndHodgeRealisations.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/ExponentOfConvergence.lean": {
+   "tactic": 2
+  },
+  "lean/QOU/Transcendental/MathlibExt/JensenZeroCounting.lean": {
+   "open": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/KZHolonomy/FlatTransport.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/KZHolonomy/LinearODE.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/LiouvilleThird.lean": {
+   "tactic": 2
+  },
+  "lean/QOU/Transcendental/MathlibExt/MahlerJensen.lean": {
+   "tactic": 3
+  },
+  "lean/QOU/Transcendental/MathlibExt/MultiplicativeEllipticLiouville.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RootsOfUnityProduct.lean": {
+   "tactic": 3
+  },
+  "lean/QOU/Transcendental/MathlibExt/RothAuxiliary.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RothAuxiliaryInt.lean": {
+   "tactic": 3
+  },
+  "lean/QOU/Transcendental/MathlibExt/RothFinalAssembly.lean": {
+   "tactic": 6,
+   "constant": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RothIndexGap.lean": {
+   "tactic": 2
+  },
+  "lean/QOU/Transcendental/MathlibExt/RothIntegerChain.lean": {
+   "tactic": 3
+  },
+  "lean/QOU/Transcendental/MathlibExt/RothSiegelBound.lean": {
+   "tactic": 4
+  },
+  "lean/QOU/Transcendental/Nuclear/BraidImageEigenphaseAlgebraic.lean": {
+   "tactic": 2
+  },
+  "lean/QOU/Transcendental/Nuclear/C1ConnectionAnalyticDischarge.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/Transcendental/Nuclear/C1ConnectionPoles.lean": {
+   "tactic": 2
+  },
+  "lean/QOU/Transcendental/Nuclear/C1ThetaZeroLocus.lean": {
+   "tactic": 5
+  },
+  "lean/QOU/Transcendental/Nuclear/MeromorphicSameOrder.lean": {
+   "open": 1
+  },
+  "lean/QOU/Transcendental/Observations/BianeConcentration.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/Transcendental/Observations/ConjecturesReal.lean": {
+   "open": 1,
+   "constant": 2
+  },
+  "lean/QOU/Transcendental/QCalculus/HadamardAssembly.lean": {
+   "tactic": 1
+  },
+  "lean/QOU/Transcendental/QCalculus/HadamardQuotient.lean": {
+   "tactic": 3
+  },
+  "lean/QOU/Transcendental/QCalculus/ModularDoubleShiftCocycle.lean": {
+   "tactic": 1
+  },
+  "lean/ToricConicOpt/CollisionBarrier.lean": {
+   "tactic": 1,
+   "open": 1
+  },
+  "lean/ToricConicOpt/SDPDuality.lean": {
+   "tactic": 1
+  },
+  "lean/TwistedFrobeniusHopf/BlockMeasureFromFrobeniusPairing.lean": {
+   "tactic": 1
+  },
+  "mass-endomorphism/hecke-baer-star-generic.lean": {
+   "tactic": 2
+  },
+  "mass-endomorphism/quantum-dilogarithm.lean": {
+   "open": 1
+  },
+  "mass-theory/hoefsmit-scattering-pipeline.lean": {
+   "tactic": 1
+  },
+  "mass-theory/tower-pair-equality-fixed-level.lean": {
+   "open": 1
+  },
+  "mass-theory/unified-iterative-correction.lean": {
+   "open": 1
+  },
+  "mass-theory/zeta8-witness-level2-su2.lean": {
+   "open": 1
+  },
+  "measurement-observation/bundle-initial-conditions.lean": {
+   "open": 1
+  },
+  "molecular-construction/palindromicity-orbital-type.lean": {
+   "open": 1
+  },
+  "observations/diagrammatic-double-magic-lr-fusion.lean": {
+   "open": 2
+  },
+  "quantum-observable-universes/q-logarithm-exists.lean": {
+   "constant": 1
+  }
+ }
+}

@@ -129,7 +129,7 @@ theorem refines_sampleList (ps : List (E × List E))
 
 namespace PolygonalLink
 
-variable (L : PolygonalLink E) (m : Fin L.k)
+variable (L : PolygonalLink ℝ E) (m : Fin L.k)
 
 /-- Closing-edge insertion for an arbitrary vertex list. -/
 theorem reaches_insert' (l : List E) (h : 3 ≤ l.length) (hm : L.comp m = Polygon.ofList l h)

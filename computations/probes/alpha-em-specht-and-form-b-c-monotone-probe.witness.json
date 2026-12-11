@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-02T21:50:59.616552+00:00",
-  "commitSha": "89bd0842e515ca7b3231c9804bf018ce6f7f30aa",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-04T19:35:07.175652+00:00",
+  "commitSha": "83944e9604a8479469f15358485e89e70807788a",
   "assertions": [
     {
       "name": "specht_30_plus_42_plancherel_and_classical_90_classification",
@@ -38,7 +38,7 @@
     },
     {
       "name": "two_loop_algebraic_pinning_identity_and_cut_enclosures",
-      "computed": "1.409908956050721359885900e-90",
+      "computed": "2.517365816187459882590718e-90",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-80",
@@ -49,8 +49,8 @@
   "durationMs": 736,
   "computation": "alpha-em-specht-and-form-b-c-monotone-probe",
   "scriptFile": "alpha_em_specht_and_form_b_c_monotone_probe.py",
-  "scriptHash": "59748de6c561",
-  "scriptCommitSha": "89bd0842e515ca7b3231c9804bf018ce6f7f30aa",
+  "scriptHash": "f24ba7af040a",
+  "scriptCommitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -58,15 +58,11 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

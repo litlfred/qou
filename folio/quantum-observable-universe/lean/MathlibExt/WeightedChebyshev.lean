@@ -3,7 +3,7 @@ import Mathlib.Algebra.Order.Monovary
 import Mathlib.Tactic
 
 /-!
-# QOU.MathlibExt.WeightedChebyshev — Chebyshev's association inequality, WEIGHTED
+# WeightedChebyshev — Chebyshev's association inequality, WEIGHTED
 
 Mathlib has Chebyshev's sum inequality only in its **unweighted** form
 (`MonovaryOn.sum_mul_sum_le_card_mul_sum`):
@@ -44,7 +44,7 @@ with every summand on the left non-negative. No analysis, no ordering of `s`,
 and no `LinearOrder` on the index — only the pointwise product condition.
 -/
 
-namespace QOU.MathlibExt.WeightedChebyshev
+namespace WeightedChebyshev
 
 variable {ι : Type*} {s : Finset ι} {w f g : ι → ℚ}
 
@@ -116,4 +116,4 @@ theorem weighted_cov_nonneg (hw : ∀ i ∈ s, 0 ≤ w i) (hsum : ∑ i ∈ s, w
   have h := weighted_chebyshev hw hpair
   rwa [hsum, one_mul] at h
 
-end QOU.MathlibExt.WeightedChebyshev
+end WeightedChebyshev

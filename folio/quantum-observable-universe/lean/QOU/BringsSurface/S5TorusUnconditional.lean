@@ -10,7 +10,7 @@ Thread "Close the Bring surface gaps", bean `qou-gu23` (owner card 2026-12-04 00
 `QOU.BringsSurface.S5TorusConditional` stated the classical step "an unbranched cover of a torus
 has abelian holonomy" as the class `TorusHolonomyAbelian`, with no instance. This file gives the
 instance, from the combinatorial theorem
-`QOU.RiemannSurface.VoltageMonodromy.Sys.isComm_hol_of_genusLe_one` (peel induction on the base
+`VoltageGraph.Sys.isComm_hol_of_genusLe_one` (peel induction on the base
 hypermap, no fundamental group needed), and so makes the least-genus bound unconditional:
 
 **Theorem** (`s5_voltage_least_genus_four_unconditional`). A voltage hypermap with voltages in
@@ -22,8 +22,8 @@ No `sorry`, no axiom, no `native_decide`.
 
 namespace QOU.BringsSurface.S5TorusUnconditional
 
-open Equiv QOU.RiemannSurface.VoltageMonodromy QOU.RiemannSurface.VoltageLift
-open QOU.MathlibExt.HypermapEuler (numCycles numComp)
+open Equiv VoltageGraph VoltageLift
+open Hypermap (numCycles numComp)
 open QOU.BringsSurface.S5TorusConditional
 
 universe u

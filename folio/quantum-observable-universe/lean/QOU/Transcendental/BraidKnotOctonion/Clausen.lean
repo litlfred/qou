@@ -35,6 +35,8 @@
   Archimedean (ℝ).
 
   -- Ref: [murakami-murakami2001] https://doi.org/10.1007/BF02392716
+
+Archimedean step: T2 `clausen_eq_series` (T2: a divided-power tower summed at a point, with a rate; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
 import Mathlib.Analysis.SpecialFunctions.Integrability.LogMeromorphic
@@ -47,8 +49,13 @@ import Mathlib.Analysis.Complex.AbelLimit
 import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
 import Mathlib.Analysis.SumIntegralComparisons
 import QOU.Transcendental.MathlibExt.ClausenFunctionMathlibFiller
+import QOU.Core.PolylogArgumentAlgebra
 
 namespace QOU.Knot
+
+/-! The algebraic lemmas of this file live in `QOU.Core.PolylogArgumentAlgebra` (over any
+additive commutative group); they are re-exported here under their old names. -/
+export QOU.Core.PolylogArgumentAlgebra (sum_Icc_succ_eq_sum_Ico sum_Ico_eq_add_sum_Icc_sub)
 
 open Real intervalIntegral MeasureTheory Filter Topology
 
@@ -109,7 +116,7 @@ theorem hasDerivAt_clausen {θ : ℝ} (h0 : 0 < θ) (h2 : θ < 2 * π) :
     summable `1/(k+1)²`. The filler file *asserts* "the tsum is well-defined and
     continuous" without proof; this discharges it. Needed to pin the constant in
     the series↔integral bridge (both `clausen` and `Cl_2` → 0 at `θ = 0`). -/
-theorem continuous_Cl_2 : Continuous QOU.Archimedean.Cl_2 := by
+theorem continuous_Cl_2 : Continuous ClausenFunctionMathlibFiller.Cl_2 := by
   have hsum : Summable (fun k : ℕ => 1 / ((k : ℝ) + 1) ^ 2) := by
     have h : Summable (fun n : ℕ => 1 / (n : ℝ) ^ 2) :=
       summable_one_div_nat_pow.mpr (by norm_num)
@@ -120,7 +127,7 @@ theorem continuous_Cl_2 : Continuous QOU.Archimedean.Cl_2 := by
       rw [Real.norm_eq_abs, abs_div, abs_of_pos (by positivity : (0 : ℝ) < ((k : ℝ) + 1) ^ 2)]
       gcongr
       exact abs_le.mpr ⟨Real.neg_one_le_sin _, Real.sin_le_one _⟩)
-  simpa only [QOU.Archimedean.Cl_2] using hcont
+  simpa only [ClausenFunctionMathlibFiller.Cl_2] using hcont
 
 /-- **Abel-regularisation of `Cl_2` (assembly brick, sorry-free).** As `x → 1⁻`,
     `∑ₙ (sin(nθ)/n²) xⁿ → Cl_2 θ` — Abel's limit theorem
@@ -129,7 +136,7 @@ theorem continuous_Cl_2 : Continuous QOU.Archimedean.Cl_2 := by
     route discharging the atom `hasDerivAt_Cl_2_series`. -/
 theorem tendsto_Cl_2_reg (θ : ℝ) :
     Filter.Tendsto (fun x : ℝ => ∑' n : ℕ, Real.sin (n * θ) / (n : ℝ) ^ 2 * x ^ n)
-      (nhdsWithin 1 (Set.Iio 1)) (nhds (QOU.Archimedean.Cl_2 θ)) := by
+      (nhdsWithin 1 (Set.Iio 1)) (nhds (ClausenFunctionMathlibFiller.Cl_2 θ)) := by
   have hsum : Summable (fun n : ℕ => Real.sin (n * θ) / (n : ℝ) ^ 2) := by
     have hg : Summable (fun n : ℕ => 1 / (n : ℝ) ^ 2) :=
       summable_one_div_nat_pow.mpr (by norm_num)
@@ -139,8 +146,8 @@ theorem tendsto_Cl_2_reg (θ : ℝ) :
     · simp [hn]
     · gcongr
       exact abs_le.mpr ⟨Real.neg_one_le_sin _, Real.sin_le_one _⟩
-  have hCl : ∑' n : ℕ, Real.sin (n * θ) / (n : ℝ) ^ 2 = QOU.Archimedean.Cl_2 θ := by
-    rw [tsum_eq_zero_add hsum, QOU.Archimedean.Cl_2]
+  have hCl : ∑' n : ℕ, Real.sin (n * θ) / (n : ℝ) ^ 2 = ClausenFunctionMathlibFiller.Cl_2 θ := by
+    rw [tsum_eq_zero_add hsum, ClausenFunctionMathlibFiller.Cl_2]
     simp
   rw [← hCl]
   exact Real.tendsto_tsum_powerSeries_nhdsWithin_lt hsum.hasSum.tendsto_sum_nat
@@ -396,7 +403,7 @@ theorem tendstoLocallyUniformlyOn_tsum_rpow_cos :
     With this the whole file is sorry-free: the Zagier series↔integral bridge
     (`clausen_eq_series`) and the `Cl_2` derivative are machine-proved. -/
 theorem hasDerivAt_Cl_2_series {θ : ℝ} (h0 : 0 < θ) (h2 : θ < 2 * π) :
-    HasDerivAt QOU.Archimedean.Cl_2 (-Real.log (2 * Real.sin (θ / 2))) θ := by
+    HasDerivAt ClausenFunctionMathlibFiller.Cl_2 (-Real.log (2 * Real.sin (θ / 2))) θ := by
   have hf' := tendstoLocallyUniformlyOn_tsum_rpow_cos
   have hf : ∀ᶠ r in nhdsWithin (1 : ℝ) (Set.Iio 1),
       ∀ x ∈ Set.Ioo (0 : ℝ) (2 * π),
@@ -414,7 +421,7 @@ theorem hasDerivAt_Cl_2_series {θ : ℝ} (h0 : 0 < θ) (h2 : θ < 2 * π) :
     exact hasDerivAt_g_r hr x
   have hfg : ∀ x ∈ Set.Ioo (0 : ℝ) (2 * π),
       Filter.Tendsto (fun r : ℝ => ∑' n : ℕ, Real.sin ((n : ℝ) * x) / (n : ℝ) ^ 2 * r ^ n)
-        (nhdsWithin 1 (Set.Iio 1)) (nhds (QOU.Archimedean.Cl_2 x)) :=
+        (nhdsWithin 1 (Set.Iio 1)) (nhds (ClausenFunctionMathlibFiller.Cl_2 x)) :=
     fun x _ => tendsto_Cl_2_reg x
   exact hasDerivAt_of_tendstoLocallyUniformlyOn isOpen_Ioo hf' hf hfg ⟨h0, h2⟩
 
@@ -425,7 +432,7 @@ theorem hasDerivAt_Cl_2_series {θ : ℝ} (h0 : 0 < θ) (h2 : θ < 2 * π) :
     open interval by `eqOn_of_deriv_eq`. This is the constant-pinning machinery
     that turns the single derivative atom into the full series↔integral bridge. -/
 theorem clausen_eqOn_Cl_2 :
-    Set.EqOn clausen QOU.Archimedean.Cl_2 (Set.Ioo (0:ℝ) (2 * π)) := by
+    Set.EqOn clausen ClausenFunctionMathlibFiller.Cl_2 (Set.Ioo (0:ℝ) (2 * π)) := by
   have hpi := Real.pi_pos
   have hπ : π ∈ Set.Ioo (0:ℝ) (2 * π) := ⟨hpi, by linarith⟩
   refine isOpen_Ioo.eqOn_of_deriv_eq isPreconnected_Ioo
@@ -433,13 +440,13 @@ theorem clausen_eqOn_Cl_2 :
     (fun θ hθ => (hasDerivAt_Cl_2_series hθ.1 hθ.2).differentiableAt.differentiableWithinAt)
     (fun θ hθ => ?_) hπ ?_
   · rw [(hasDerivAt_clausen hθ.1 hθ.2).deriv, (hasDerivAt_Cl_2_series hθ.1 hθ.2).deriv]
-  · rw [clausen_pi, QOU.Archimedean.Cl_2_pi]
+  · rw [clausen_pi, ClausenFunctionMathlibFiller.Cl_2_pi]
 
 /-- **Series↔integral bridge (sorry-free).** On `(0, 2π)`,
     `∫₀^θ -log(2 sin(t/2)) = ∑ sin(kθ)/k²` — the classical Zagier identity,
     fully machine-proved via `clausen_eqOn_Cl_2`. -/
 theorem clausen_eq_series {θ : ℝ} (hθ : θ ∈ Set.Ioo (0:ℝ) (2 * π)) :
-    clausen θ = QOU.Archimedean.Cl_2 θ :=
+    clausen θ = ClausenFunctionMathlibFiller.Cl_2 θ :=
   clausen_eqOn_Cl_2 hθ
 
 /-- **Antisymmetry of `Cl_2` about `π` (saddle brick E2, sorry-free).**
@@ -449,8 +456,8 @@ theorem clausen_eq_series {θ : ℝ} (hθ : θ ∈ Set.Ioo (0:ℝ) (2 * π)) :
     Kashaev saddle max `−2Cl_2(2πx)` attains at `x = 5/6`, feeding the
     existence/value program for `VolumeConjecture41` (bean qou-yrog). -/
 theorem Cl_2_two_pi_sub (θ : ℝ) :
-    QOU.Archimedean.Cl_2 (2 * π - θ) = -QOU.Archimedean.Cl_2 θ := by
-  unfold QOU.Archimedean.Cl_2
+    ClausenFunctionMathlibFiller.Cl_2 (2 * π - θ) = -ClausenFunctionMathlibFiller.Cl_2 θ := by
+  unfold ClausenFunctionMathlibFiller.Cl_2
   rw [← tsum_neg]
   congr 1
   funext k
@@ -487,7 +494,7 @@ theorem clausen_pi_div_three_pos : 0 < clausen (π / 3) := by
     the strict positivity that makes the Kashaev saddle value
     `2 Cl₂(π/3) = Vol(4₁)` a genuine maximum (the `θ = 5π/3` minimum of `Cl₂`
     equals `−Cl₂(π/3) < 0 <` the endpoint values `0`; bean qou-yzs2). -/
-theorem Cl_2_pi_div_three_pos : 0 < QOU.Archimedean.Cl_2 (π / 3) := by
+theorem Cl_2_pi_div_three_pos : 0 < ClausenFunctionMathlibFiller.Cl_2 (π / 3) := by
   have hpi := Real.pi_pos
   have h := clausen_eq_series (θ := π / 3) ⟨by linarith, by linarith⟩
   rw [← h]
@@ -754,7 +761,7 @@ theorem continuous_clausen : Continuous clausen := by
 /-- The series↔integral bridge extends to the CLOSED interval `[0, 2π]` by
     continuity of both sides (`Set.EqOn.closure`). -/
 theorem clausen_eqOn_Icc :
-    Set.EqOn clausen QOU.Archimedean.Cl_2 (Set.Icc (0:ℝ) (2 * π)) := by
+    Set.EqOn clausen ClausenFunctionMathlibFiller.Cl_2 (Set.Icc (0:ℝ) (2 * π)) := by
   have hpi := Real.pi_pos
   have h := clausen_eqOn_Cl_2.closure continuous_clausen continuous_Cl_2
   rwa [closure_Ioo (by linarith : (0:ℝ) ≠ 2 * π)] at h
@@ -763,7 +770,7 @@ theorem clausen_eqOn_Icc :
     `Cl₂(2π) = 0`. Equivalently `∫₀^π log(2 sin u) du = 0`. -/
 @[simp] theorem clausen_two_pi : clausen (2 * π) = 0 := by
   have hpi := Real.pi_pos
-  rw [clausen_eqOn_Icc ⟨by linarith, le_refl _⟩, QOU.Archimedean.Cl_2_two_pi]
+  rw [clausen_eqOn_Icc ⟨by linarith, le_refl _⟩, ClausenFunctionMathlibFiller.Cl_2_two_pi]
 
 /-- **Saddle brick E4d-1 (sorry-free).** The cell integral `∫₀^{C·π/N}` of the
     log-sine vanishes as `N → ∞` — the singular first cell contributes nothing
@@ -908,41 +915,6 @@ theorem integral_le_sum_log_sin_Icc {N k : ℕ} (hN : 1 ≤ N) (hk : 1 ≤ k)
           omega
   rw [hsplit, mul_add]
   linarith
-
-/-- **E4e reindex helper (sorry-free).** Shifting a sum from the Kashaev index
-    set `Icc (m+1) k` to right-endpoint form over `Ico m k`. -/
-theorem sum_Icc_succ_eq_sum_Ico (g : ℕ → ℝ) (m k : ℕ) :
-    ∑ j ∈ Finset.Icc (m + 1) k, g j = ∑ i ∈ Finset.Ico m k, g (i + 1) := by
-  rw [← Nat.Ico_succ_right,
-    show Finset.Ico (m + 1) (k + 1)
-      = Finset.map ⟨fun i => i + 1, fun a b h => by simpa using h⟩ (Finset.Ico m k)
-      from ?_,
-    Finset.sum_map]
-  · rfl
-  · ext x
-    simp only [Finset.mem_Ico, Finset.mem_map, Function.Embedding.coeFn_mk]
-    constructor
-    · intro hx
-      exact ⟨x - 1, by omega, by omega⟩
-    · rintro ⟨y, hy, rfl⟩
-      omega
-
-/-- **E4e decomposition helper (sorry-free).** The left-endpoint sum over
-    `Ico m k` in terms of the Kashaev index set: for `m ≤ k`,
-    `Σ_{Ico m k} g = g(m) + Σ_{Icc (m+1) k} g − g(k)`. -/
-theorem sum_Ico_eq_add_sum_Icc_sub (g : ℕ → ℝ) {m k : ℕ} (hmk : m ≤ k) :
-    ∑ i ∈ Finset.Ico m k, g i
-      = g m + (∑ j ∈ Finset.Icc (m + 1) k, g j) - g k := by
-  rcases eq_or_lt_of_le hmk with rfl | hlt
-  · simp
-  · have h1 : Finset.Ico m k = insert m (Finset.Ico (m + 1) k) := by
-      ext x
-      simp only [Finset.mem_Ico, Finset.mem_insert]
-      omega
-    have h2 : Finset.Icc (m + 1) k = insert k (Finset.Ico (m + 1) k) := by
-      rw [← Nat.Ico_succ_right, Nat.Ico_succ_right_eq_insert_Ico (by omega)]
-    rw [h1, Finset.sum_insert (by simp), h2, Finset.sum_insert (by simp)]
-    ring
 
 /-- **Saddle brick E4e-ii, upper (sorry-free).** Falling-half Kashaev-indexed
     upper bound: on `[mπ/N, kπ/N] ⊆ [π/2, π)`,
@@ -1476,8 +1448,8 @@ theorem clausen_duplication {θ : ℝ} (h0 : 0 < θ) (hπ : θ < π) :
 /-- **B1, series side (sorry-free).** `Cl₂(2θ) = 2·Cl₂(θ) − 2·Cl₂(π − θ)` on
     `(0, π)`, via the series↔integral bridge. -/
 theorem Cl_2_duplication {θ : ℝ} (h0 : 0 < θ) (hπ : θ < π) :
-    QOU.Archimedean.Cl_2 (2 * θ)
-      = 2 * QOU.Archimedean.Cl_2 θ - 2 * QOU.Archimedean.Cl_2 (π - θ) := by
+    ClausenFunctionMathlibFiller.Cl_2 (2 * θ)
+      = 2 * ClausenFunctionMathlibFiller.Cl_2 θ - 2 * ClausenFunctionMathlibFiller.Cl_2 (π - θ) := by
   have hpi := Real.pi_pos
   have h1 := clausen_duplication h0 hπ
   rw [clausen_eq_series (θ := 2 * θ) ⟨by linarith, by linarith⟩,
@@ -1490,7 +1462,7 @@ theorem Cl_2_duplication {θ : ℝ} (h0 : 0 < θ) (hπ : θ < π) :
     infrastructure, now machine-proved (`hasDerivAt_Cl_2_series`). Dual-purpose: `V'(θ)` of
     `rem:dilog-saddle-regime`, zero at the `θ = π/3` saddle. -/
 theorem hasDerivAt_cl_2 {θ : ℝ} (h0 : 0 < θ) (h2 : θ < 2 * π) :
-    HasDerivAt QOU.Archimedean.Cl_2 (-Real.log (2 * Real.sin (θ / 2))) θ :=
+    HasDerivAt ClausenFunctionMathlibFiller.Cl_2 (-Real.log (2 * Real.sin (θ / 2))) θ :=
   hasDerivAt_Cl_2_series h0 h2
 
 end QOU.Knot

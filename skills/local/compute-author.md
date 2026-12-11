@@ -11,6 +11,8 @@ description: >
   the canonical references for every load-bearing convention. Sibling
   to `compute-audit` (which is post-hoc); this skill is pre-work.
 allowed-tools: Read Bash Grep Glob Edit Write Skill
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # Compute-author skill — read before writing compute code
@@ -696,7 +698,7 @@ progress and should be committed. When in doubt, re-run unscoped.
 
 ## §6. CI / merge etiquette
 
-- **CI is billing.** Don't churn commits. Squash where possible.
+- **CI is billing.** Don't churn commits: group a change into a few coherent commits before you push. Never squash-merge.
 - **Combine related PRs** per AGENTS.md "minimize PR creation".
 - **Branch naming:** `claude/<theme>-<utc-ymd>`. Pattern is load-bearing
   for `coordinate.md` + upload-branch idempotency.

@@ -57,7 +57,7 @@ abbrev w : Monomial SU2Gen := [SU2Gen.K]
 
 /-- The relation `2·K`. Its leading coefficient is `2`, which is not a unit in
 `ℤ` — the whole point. -/
-noncomputable def rel : AlgElement SU2Gen ℤ := single w 2
+def rel : AlgElement SU2Gen ℤ := single w 2
 
 theorem rel_support : rel.support = {w} := by
   show (if (2 : ℤ) = 0 then ∅ else {w}) = {w}
@@ -67,10 +67,10 @@ theorem rel_support_nonempty : rel.support.Nonempty := by
   rw [rel_support]; exact ⟨w, Finset.mem_singleton_self w⟩
 
 /-- The rule `2·K ↦ …`. -/
-noncomputable def rule : ReductionRule SU2Gen ℤ := ⟨rel, rel_support_nonempty⟩
+def rule : ReductionRule SU2Gen ℤ := ⟨rel, rel_support_nonempty⟩
 
 /-- The one-rule system. -/
-noncomputable def sys : RewritingSystem SU2Gen ℤ := .ofList [rule] (by simp)
+def sys : RewritingSystem SU2Gen ℤ := .ofList [rule] (by simp)
 
 /-- Its leading monomial is the single letter `K`: the support is a singleton, so
 maximality is vacuous. -/
@@ -94,7 +94,7 @@ theorem sys_isGS : IsGrobnerShirshovBasis SU2Gen ℤ degLexOrder sys :=
   isGrobnerShirshovBasis_of_single_letter_rule degLexOrder rule SU2Gen.K rule_lm
 
 /-- The stuck element: the monomial `K` with coefficient `1`. -/
-noncomputable def f : AlgElement SU2Gen ℤ := singleton w
+def f : AlgElement SU2Gen ℤ := singleton w
 
 theorem f_coeff_self : f.coeff w = 1 := singleton_coeff_self w
 

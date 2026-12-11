@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "morrison-peters-snyder2011-knot-identities",
+  "type": "article-journal",
+  "title": "Knot polynomial identities and quantum group coincidences",
+  "author": [
+    {
+      "family": "Morrison",
+      "given": "Scott"
+    },
+    {
+      "family": "Peters",
+      "given": "Emily"
+    },
+    {
+      "family": "Snyder",
+      "given": "Noah"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2010
+      ]
+    ]
+  },
+  "number": "arXiv:1003.0022",
+  "note": "ACCESS: arXiv open page; PDF read for this ingest 2026-12-05 from an owner-supplied copy, not placed in library/ or redistributed (light ingest, owner 2026-12-04). UNVERIFIED: journal venue, volume, pages and DOI (authors, title, year and arXiv number from the PDF itself). Recalled venue (UNVERIFIED): Quantum Topology 2011. Not the same work as morrison-peters-snyder2017 (trivalent categories). Verdict at full-read depth: Skein-theoretic D2n link invariant; coincidences 1/2 D8 = Rep(sl4) at s=exp(2 pi i 5/14) and others; twist factor q^<lambda,lambda+2rho> from the ribbon element; level-rank duality. Relevant to the U_q(su4) Casimir and twist questions as a source of exact identities, scope (a) only."
+}

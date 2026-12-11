@@ -478,5 +478,29 @@
   "cells_within_10pct": 0,
   "chance_at_least_one_within_10pct": "0.285319",
   "note": "Readings only."
+ },
+ "round12": {
+  "preregistration": "docs/audits/2026-12-05-c9-lambda-round12-same-functional-anchor-preregistration.md",
+  "R1_same_functional": {
+   "Lambda_over_me": "4.7919929867156824091626164338",
+   "Q_beta_MeV": "0.51099895069",
+   "rel_err_pct": "-34.682726"
+  },
+  "R2_electron_unit_steps_ln": {
+   "0": "0.0",
+   "1": "0.0",
+   "2": "0.0"
+  },
+  "R2_electron_unit_steps_dim_normalised_ln": {
+   "0": "1.09861228866810969139524523692",
+   "1": "0.0",
+   "2": "-1.09861228866810969139524523692"
+  },
+  "R2_electron_unit_steps_qdim_normalised_ln": {
+   "0": "1.11307592040481957285810180032",
+   "1": "0.0",
+   "2": "-1.11307592040481957285810180032"
+  },
+  "note": "R2 central step u=1->2 is the one-unit charge step of the electron; all-sector trace constancy makes it 0."
  }
 }

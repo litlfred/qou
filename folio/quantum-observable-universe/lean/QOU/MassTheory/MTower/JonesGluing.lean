@@ -1,6 +1,6 @@
 import HeckeTemperleyLieb.TemperleyLiebAlgebra
 import Mathlib.Tactic.Module
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
 /-!
@@ -13,7 +13,7 @@ content block. The form `e = q − σ` comes from an external proposal (owner-pa
 
 Three finite facts, all proved, no `sorry`, no axiom:
 
-* `glue_sq` (Hecke side): in any `R`-algebra, if `σ² = h σ + 1` with `h = q − q⁻¹`, then
+* `glue_sq` (Hecke side): in any `R`-algebra (`R` a commutative ring, `q` a unit), if `σ² = h σ + 1` with `h = q − q⁻¹`, then
   `e = q − σ` satisfies `e² = [2] e`, `[2] = q + q⁻¹`.
 * `convD_tl_value`, `convD_spectral_mean` (the averaging inside `R_k`): at convention D,
   `z = q³/(q² + 1)`, the trace of `P₋ = (q − σ)/[2]` is `(q − z)/[2] = 1/[2]²` — the
@@ -34,52 +34,114 @@ open QOU.MathlibExt.TemperleyLieb
 
 /-! ## Hecke side: `e = q − σ` -/
 
-/-- **`e = q − σ` is `[2]` times an idempotent.** Any `R`-algebra, any `σ` with the
-symmetric Hecke quadratic `σ² = (q − q⁻¹)σ + 1`. -/
-theorem glue_sq {R A : Type*} [Field R] [Ring A] [Algebra R A] (q : R) (hq : q ≠ 0)
-    (σ : A) (hσ : σ * σ = (q - q⁻¹) • σ + 1) :
-    ((q • (1 : A)) - σ) * ((q • (1 : A)) - σ) = (q + q⁻¹) • ((q • (1 : A)) - σ) := by
-  have h1 : (q • (1 : A)) * (q • (1 : A)) = (q * q) • (1 : A) := by
+/-- **`e = q − σ` is `[2]` times an idempotent.** Any `R`-algebra over a commutative ring, any
+unit `q` and any `σ` with the symmetric Hecke quadratic `σ² = (q − q⁻¹)σ + 1`. -/
+theorem glue_sq {R A : Type*} [CommRing R] [Ring A] [Algebra R A] (q : Rˣ)
+    (σ : A) (hσ : σ * σ = ((q : R) - ↑q⁻¹) • σ + 1) :
+    (((q : R) • (1 : A)) - σ) * (((q : R) • (1 : A)) - σ) =
+      ((q : R) + ↑q⁻¹) • (((q : R) • (1 : A)) - σ) := by
+  have h1 : ((q : R) • (1 : A)) * ((q : R) • (1 : A)) = ((q : R) * q) • (1 : A) := by
     rw [smul_mul_smul_comm, one_mul]
-  have h2 : (q • (1 : A)) * σ = q • σ := by rw [smul_mul_assoc, one_mul]
-  have h3 : σ * (q • (1 : A)) = q • σ := by rw [mul_smul_comm, mul_one]
+  have h2 : ((q : R) • (1 : A)) * σ = (q : R) • σ := by rw [smul_mul_assoc, one_mul]
+  have h3 : σ * ((q : R) • (1 : A)) = (q : R) • σ := by rw [mul_smul_comm, mul_one]
   rw [sub_mul, mul_sub, mul_sub, h1, h2, h3, hσ]
-  have : (q * q) • (1 : A) - q • σ - (q • σ - ((q - q⁻¹) • σ + 1))
-      = (q * q + 1) • (1 : A) - (q + q⁻¹) • σ := by module
+  have : ((q : R) * q) • (1 : A) - (q : R) • σ - ((q : R) • σ - (((q : R) - ↑q⁻¹) • σ + 1))
+      = ((q : R) * q + 1) • (1 : A) - ((q : R) + ↑q⁻¹) • σ := by module
   rw [this, smul_sub, smul_smul]
   congr 1
-  rw [add_mul, inv_mul_cancel₀ hq]
+  rw [add_mul, q.inv_mul]
 
-/-! ## The averaging inside `R_k`: convention D is the Temperley–Lieb value -/
+/-! ## The averaging inside `R_k`: convention D is the Temperley–Lieb value
+
+Over a commutative ring with `q` and `q² + 1` units; then `[2] = q + q⁻¹ = (q² + 1) q⁻¹` is a unit
+too. Inverses are `Ring.inverse` (over a field: `q ≠ 0`, `q² + 1 ≠ 0`). -/
+
+theorem two_isUnit {R : Type*} [CommRing R] (q : Rˣ) (h2 : IsUnit ((q : R) ^ 2 + 1)) :
+    IsUnit ((q : R) + ↑q⁻¹) := by
+  have : (q : R) + ↑q⁻¹ = ((q : R) ^ 2 + 1) * ↑q⁻¹ := by
+    have hq : (q : R) * ↑q⁻¹ = 1 := q.mul_inv
+    linear_combination (-(q : R)) * hq
+  rw [this]; exact h2.mul q⁻¹.isUnit
 
 /-- `τ(P₋) = (q − z)/[2] = 1/[2]²` at convention D `z = q³/(q² + 1)`. -/
-theorem convD_tl_value {R : Type*} [Field R] (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
-    (q - q ^ 3 / (q ^ 2 + 1)) / (q + q⁻¹) = 1 / (q + q⁻¹) ^ 2 := by
-  have hb : q + q⁻¹ ≠ 0 := by
-    rw [show q + q⁻¹ = (q ^ 2 + 1) / q by field_simp]
-    exact div_ne_zero h2 hq
-  field_simp
-  ring
+theorem convD_tl_value {R : Type*} [CommRing R] (q : Rˣ) (h2 : IsUnit ((q : R) ^ 2 + 1)) :
+    ((q : R) - (q : R) ^ 3 * Ring.inverse ((q : R) ^ 2 + 1)) * Ring.inverse ((q : R) + ↑q⁻¹) =
+      Ring.inverse ((q : R) + ↑q⁻¹) ^ 2 := by
+  have e := Ring.mul_inverse_cancel _ h2
+  have eb := Ring.mul_inverse_cancel _ (two_isUnit q h2)
+  have hq : (q : R) * ↑q⁻¹ = 1 := q.mul_inv
+  · linear_combination (-Ring.inverse ((q : R) + ↑q⁻¹)*((q : R)^4*Ring.inverse ((q : R) ^ 2
+      + 1)*Ring.inverse ((q : R) + ↑q⁻¹) + (q : R)^3*Ring.inverse ((q : R) ^ 2
+      + 1)*Ring.inverse ((q : R) + ↑q⁻¹)*(↑q⁻¹ : R) - (q : R)^3*Ring.inverse ((q : R) ^ 2 + 1)
+      + (q : R) - Ring.inverse ((q : R) + ↑q⁻¹))) * e + ((q : R)*Ring.inverse ((q : R) ^ 2
+      + 1)*Ring.inverse ((q : R) + ↑q⁻¹)*((q : R)^2 + 1)*((q : R)^2*Ring.inverse ((q : R) ^ 2
+      + 1) - 1)) * eb + (Ring.inverse ((q : R) ^ 2 + 1)*Ring.inverse ((q : R) + ↑q⁻¹)^2) * hq
 
 /-- `z = q·τ(P₊) − q⁻¹·τ(P₋)` with `τ(P₊) = [3]/[2]²`, `τ(P₋) = 1/[2]²`,
 `[3] = q² + 1 + q⁻²`: the Markov parameter is the spectral mean of `σ`. -/
-theorem convD_spectral_mean {R : Type*} [Field R] (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
-    q ^ 3 / (q ^ 2 + 1)
-      = q * ((q ^ 2 + 1 + q⁻¹ ^ 2) / (q + q⁻¹) ^ 2) - q⁻¹ * (1 / (q + q⁻¹) ^ 2) := by
-  have hb : q + q⁻¹ ≠ 0 := by
-    rw [show q + q⁻¹ = (q ^ 2 + 1) / q by field_simp]
-    exact div_ne_zero h2 hq
-  field_simp
-  ring
+theorem convD_spectral_mean {R : Type*} [CommRing R] (q : Rˣ) (h2 : IsUnit ((q : R) ^ 2 + 1)) :
+    (q : R) ^ 3 * Ring.inverse ((q : R) ^ 2 + 1)
+      = (q : R) * (((q : R) ^ 2 + 1 + (↑q⁻¹ : R) ^ 2) * Ring.inverse ((q : R) + ↑q⁻¹) ^ 2) -
+        ↑q⁻¹ * Ring.inverse ((q : R) + ↑q⁻¹) ^ 2 := by
+  have e := Ring.mul_inverse_cancel _ h2
+  have eb := Ring.mul_inverse_cancel _ (two_isUnit q h2)
+  have hq : (q : R) * ↑q⁻¹ = 1 := q.mul_inv
+  · linear_combination ((q : R)^7*Ring.inverse ((q : R) ^ 2 + 1)*Ring.inverse ((q : R)
+      + ↑q⁻¹)^2*(↑q⁻¹ : R)^2 + 2*(q : R)^6*Ring.inverse ((q : R) ^ 2 + 1)*Ring.inverse ((q : R)
+      + ↑q⁻¹)^2*(↑q⁻¹ : R)^3 + (q : R)^5*Ring.inverse ((q : R) ^ 2 + 1)*Ring.inverse ((q : R)
+      + ↑q⁻¹)^2*(↑q⁻¹ : R)^4 - (q : R)^3*Ring.inverse ((q : R) ^ 2 + 1)
+      + (q : R)^3*Ring.inverse ((q : R) + ↑q⁻¹)^2 + (q : R)*Ring.inverse ((q : R)
+      + ↑q⁻¹)^2*(↑q⁻¹ : R)^2 + (q : R)*Ring.inverse ((q : R) + ↑q⁻¹)^2 - Ring.inverse ((q : R)
+      + ↑q⁻¹)^2*(↑q⁻¹ : R)) * e + (-Ring.inverse ((q : R) ^ 2 + 1)*((q : R)^2
+      + 1)*((q : R)*Ring.inverse ((q : R) + ↑q⁻¹) + Ring.inverse ((q : R) + ↑q⁻¹)*(↑q⁻¹ : R)
+      + 1)*((q : R)^5*Ring.inverse ((q : R) + ↑q⁻¹)^2*(↑q⁻¹ : R)^2
+      + (q : R)^3*Ring.inverse ((q : R) ^ 2 + 1) + (q : R)^3*Ring.inverse ((q : R)
+      + ↑q⁻¹)^2*(↑q⁻¹ : R)^2 - (q : R)^3*Ring.inverse ((q : R)
+      + ↑q⁻¹)^2 - (q : R)*Ring.inverse ((q : R)
+      + ↑q⁻¹)^2*(↑q⁻¹ : R)^2 - (q : R)*Ring.inverse ((q : R) + ↑q⁻¹)^2 + Ring.inverse ((q : R)
+      + ↑q⁻¹)^2*(↑q⁻¹ : R))) * eb + (-Ring.inverse ((q : R) ^ 2 + 1)*Ring.inverse ((q : R)
+      + ↑q⁻¹)^2*((q : R)^8*Ring.inverse ((q : R) ^ 2
+      + 1)*(↑q⁻¹ : R) - (q : R)^8*Ring.inverse ((q : R) + ↑q⁻¹)^2*(↑q⁻¹ : R)
+      + 2*(q : R)^7*Ring.inverse ((q : R) ^ 2 + 1)*(↑q⁻¹ : R)^2
+      + (q : R)^7*Ring.inverse ((q : R) ^ 2 + 1) - 2*(q : R)^7*Ring.inverse ((q : R)
+      + ↑q⁻¹)^2*(↑q⁻¹ : R)^2 - (q : R)^7*Ring.inverse ((q : R) + ↑q⁻¹)^2
+      + (q : R)^6*Ring.inverse ((q : R) ^ 2 + 1)*(↑q⁻¹ : R)^3
+      + 3*(q : R)^6*Ring.inverse ((q : R) ^ 2 + 1)*(↑q⁻¹ : R) - (q : R)^6*Ring.inverse ((q : R)
+      + ↑q⁻¹)^2*(↑q⁻¹ : R)^3 - 4*(q : R)^6*Ring.inverse ((q : R) + ↑q⁻¹)^2*(↑q⁻¹ : R)
+      + 3*(q : R)^5*Ring.inverse ((q : R) ^ 2 + 1)*(↑q⁻¹ : R)^2
+      + (q : R)^5*Ring.inverse ((q : R) ^ 2 + 1) - 5*(q : R)^5*Ring.inverse ((q : R)
+      + ↑q⁻¹)^2*(↑q⁻¹ : R)^2 - 2*(q : R)^5*Ring.inverse ((q : R)
+      + ↑q⁻¹)^2 - 2*(q : R)^5*(↑q⁻¹ : R)^2 + (q : R)^4*Ring.inverse ((q : R) ^ 2
+      + 1)*(↑q⁻¹ : R)^3 + 2*(q : R)^4*Ring.inverse ((q : R) ^ 2
+      + 1)*(↑q⁻¹ : R) - 2*(q : R)^4*Ring.inverse ((q : R)
+      + ↑q⁻¹)^2*(↑q⁻¹ : R)^3 - 4*(q : R)^4*Ring.inverse ((q : R)
+      + ↑q⁻¹)^2*(↑q⁻¹ : R) - (q : R)^4*(↑q⁻¹ : R)^3 + (q : R)^3*Ring.inverse ((q : R) ^ 2
+      + 1)*(↑q⁻¹ : R)^2 - 2*(q : R)^3*Ring.inverse ((q : R)
+      + ↑q⁻¹)^2*(↑q⁻¹ : R)^2 - (q : R)^3*Ring.inverse ((q : R)
+      + ↑q⁻¹)^2 - (q : R)^3*(↑q⁻¹ : R)^2 - (q : R)^2*Ring.inverse ((q : R) + ↑q⁻¹)^2*(↑q⁻¹ : R)
+      + (q : R)*Ring.inverse ((q : R) + ↑q⁻¹)^2*(↑q⁻¹ : R)^2 + Ring.inverse ((q : R)
+      + ↑q⁻¹)^2*(↑q⁻¹ : R)^3)) * hq
 
 /-- `τ(P₊) + τ(P₋) = 1`: `[3] + 1 = [2]²`. -/
-theorem convD_weights_sum {R : Type*} [Field R] (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
-    (q ^ 2 + 1 + q⁻¹ ^ 2) / (q + q⁻¹) ^ 2 + 1 / (q + q⁻¹) ^ 2 = 1 := by
-  have hb : q + q⁻¹ ≠ 0 := by
-    rw [show q + q⁻¹ = (q ^ 2 + 1) / q by field_simp]
-    exact div_ne_zero h2 hq
-  field_simp
-  ring
+theorem convD_weights_sum {R : Type*} [CommRing R] (q : Rˣ) (h2 : IsUnit ((q : R) ^ 2 + 1)) :
+    ((q : R) ^ 2 + 1 + (↑q⁻¹ : R) ^ 2) * Ring.inverse ((q : R) + ↑q⁻¹) ^ 2 +
+      Ring.inverse ((q : R) + ↑q⁻¹) ^ 2 = 1 := by
+  have eb := Ring.mul_inverse_cancel _ (two_isUnit q h2)
+  have hq : (q : R) * ↑q⁻¹ = 1 := q.mul_inv
+  · linear_combination (((q : R)*Ring.inverse ((q : R) + ↑q⁻¹) + Ring.inverse ((q : R)
+      + ↑q⁻¹)*(↑q⁻¹ : R) + 1)*((q : R)^4*Ring.inverse ((q : R) + ↑q⁻¹)^2*(↑q⁻¹ : R)^2
+      + 2*(q : R)^2*Ring.inverse ((q : R)
+      + ↑q⁻¹)^2*(↑q⁻¹ : R)^2 - (q : R)^2*Ring.inverse ((q : R)
+      + ↑q⁻¹)^2 - 2*Ring.inverse ((q : R) + ↑q⁻¹)^2 + 1)) * eb + (-Ring.inverse ((q : R)
+      + ↑q⁻¹)^2*((q : R)^5*Ring.inverse ((q : R) + ↑q⁻¹)^2*(↑q⁻¹ : R)
+      + 2*(q : R)^4*Ring.inverse ((q : R) + ↑q⁻¹)^2*(↑q⁻¹ : R)^2
+      + (q : R)^4*Ring.inverse ((q : R) + ↑q⁻¹)^2 + (q : R)^3*Ring.inverse ((q : R)
+      + ↑q⁻¹)^2*(↑q⁻¹ : R)^3 + 4*(q : R)^3*Ring.inverse ((q : R)
+      + ↑q⁻¹)^2*(↑q⁻¹ : R) - (q : R)^3*(↑q⁻¹ : R) + 5*(q : R)^2*Ring.inverse ((q : R)
+      + ↑q⁻¹)^2*(↑q⁻¹ : R)^2 + 2*(q : R)^2*Ring.inverse ((q : R) + ↑q⁻¹)^2 - (q : R)^2
+      + 2*(q : R)*Ring.inverse ((q : R) + ↑q⁻¹)^2*(↑q⁻¹ : R)^3 + 4*(q : R)*Ring.inverse ((q : R)
+      + ↑q⁻¹)^2*(↑q⁻¹ : R) - 2*(q : R)*(↑q⁻¹ : R) + 2*Ring.inverse ((q : R)
+      + ↑q⁻¹)^2*(↑q⁻¹ : R)^2)) * hq
 
 /-! ## TL side: the Jones basic-construction identity `e_k x e_k = δ E(x) e_k` -/
 

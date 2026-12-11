@@ -12,6 +12,9 @@ The gap (if any) is reported honestly.
 """
 
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import sys as _sys
 from pathlib import Path as _Path
@@ -33,11 +36,11 @@ h2 = h * h
 dim_q = Q0 + 1 / Q0  # [2]_q
 
 # Constants
-R_gas = 8.314462618  # J / (mol K)
+R_gas = _NI.R_GAS_J_PER_MOL_K_9DP  # J / (mol K)
 
 # Molecule Data: (E_cov kJ/mol, n_HB, n_K, T_boil_obs K, T_melt_obs K)
 MOLECULES = {
-    "H2O": (460.0, 2, 6, 373.15, 273.15),  # n_K=6 is a guess for the knot crossing number, if applicable
+    "H2O": (460.0, 2, 6, 373.15, _NI.ZERO_CELSIUS_K),  # n_K=6 is a guess for the knot crossing number, if applicable
     "HF":  (565.0, 1, 3, 293.15, 189.6),
     "NH3": (391.0, 1, 3, 239.81, 195.4)
 }

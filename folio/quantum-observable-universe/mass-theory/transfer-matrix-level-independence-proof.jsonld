@@ -15,8 +15,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-transfer-matrix-level-independence",
     "papers/quantum-observable-universe/blocks/lem-tmli-constituent-composite-agreement",
-    "papers/quantum-observable-universe/blocks/prop-vertex-is-exceptional-divisor",
-    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
+    "papers/quantum-observable-universe/blocks/conj-vertex-is-exceptional-divisor",
+    "papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level",
     "papers/quantum-observable-universe/blocks/thm-markov-trace-product"
   ],
   "text": "transfer-matrix-level-independence-proof.md",

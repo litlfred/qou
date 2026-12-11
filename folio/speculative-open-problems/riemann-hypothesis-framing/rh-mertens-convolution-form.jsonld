@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/speculative-open-problems/blocks/rem-rh-mertens-convolution-form",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:rh-mertens-convolution-form",
+  "kind": "remark",
+  "title": "The Riemann hypothesis as a growth bound in the Dirichlet convolution ring",
+  "uses": [
+    "papers/speculative-open-problems/blocks/conj-classical-riemann-hypothesis",
+    "papers/speculative-open-problems/blocks/conj-macroscopic-stability-equivalence"
+  ],
+  "interprets": "papers/speculative-open-problems/blocks/conj-classical-riemann-hypothesis",
+  "cites": [
+    "references/littlewood1912",
+    "references/titchmarsh1986",
+    "references/vonkoch1901"
+  ],
+  "tags": [
+    "riemann-hypothesis",
+    "mertens",
+    "dirichlet-convolution",
+    "non-analytic"
+  ],
+  "leanRef": "qou:QOU.Transcendental.Zeta.MertensForm.riemannHypothesis_iff_tail",
+  "text": "rh-mertens-convolution-form.md",
+  "provenance": "authored"
+}

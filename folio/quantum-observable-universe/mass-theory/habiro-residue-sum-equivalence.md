@@ -1,26 +1,35 @@
-*Let $T_w \in H_n(q)$ be a closed braid word and let
-$\mathrm{tr}_M(T_w, q)$ denote its Markov trace, viewed in the
-:refterm[Habiro ring]{#habiro-ring} $\widehat{\mathbb{Z}[q]}$.  The two
-formulations of $\mathrm{tr}_M$ arising in this chapter agree on the
-archimedean realization*
+*Let $T_w \in H_n(q)$ be a closed braid word, let $u = q^{1/2}$, and let
+$f_w(u) = \mathrm{tr}_M(T_w)\big|_{q = u^2} \in \mathbb{Q}(u)$ be its Markov
+trace at $z = q^3/(q^2+1)$, written as $f_w = \widetilde N / D$ with
+$\widetilde N \in \mathbb{Z}[u]$ and $D(u) = c\,u^{e}(u^4+1)^{n-1}$, $c$ a
+nonzero integer. The cleared numerator $\widetilde N$ lies in the
+:refterm[Habiro ring]{#habiro-ring} $\widehat{\mathbb{Z}[q]}$. For every
+$q_0 > 0$, with $u_0 = q_0^{1/2}$, the two formulations of $\mathrm{tr}_M$
+arising in this chapter agree on the archimedean realization*
 
 $$
-  \widehat{\mathbb{Z}[q]} \;\xrightarrow{\;\rho_\infty\;}\; \mathbb{R}
+  \widehat{\mathbb{Z}[q]} \;\xrightarrow{\;\rho_\infty\;}\; \mathbb{R},
 $$
 
-*whenever both correspond to the same braid word $T_w$, namely:*
+*namely:*
 
-1. *the **polynomial-ring** value, computed from any
-   [Habiro completion](#prop:full-pole-structure-mass-trace) instance
-   $\mathcal{H}$ as $\mathrm{eval}_{u_0}(\mathcal{H}.\mathrm{trace})$
-   with $u_0 = q_0^{1/2}$, and*
+1. *the **polynomial-ring** value
+   $\sum_m a_m(u_0)\,(u_0;u_0)_m / D(u_0)$, computed from the cyclotomic
+   expansion $\widetilde N = \sum_m a_m(u)\,(u;u)_m$ of the
+   [Habiro completion](#prop:full-pole-structure-mass-trace), and*
 
-2. *the **residue spectral sum**, computed from any
-   [Gröbner--Shirshov residue spectral sum](#prop:gb-residue-spectral-sum)
-   instance $\mathcal{R}$ as $\mathcal{R}.\mathrm{mass}$,*
+2. *the **residue spectral sum** in its Mittag-Leffler form: the value at
+   $u_0$ of the partial-fraction decomposition of $f_w$ into its entire part,
+   its principal part at $u = 0$, and its principal parts at the roots of
+   $u^4 + 1$, the cyclotomic-root residues of the
+   [Gröbner--Shirshov residue spectral sum](#prop:gb-residue-spectral-sum).*
 
-*coincide as two representations of the same element
-$\mathrm{tr}_M(T_w) \in \widehat{\mathbb{Z}[q]}$.*
+*Both values equal $f_w(u_0)$.*
+
+The identification of these Mittag-Leffler principal parts with the stratum
+residues of the Gröbner--Shirshov residue spectral sum in its formal reading,
+where they carry the quantum dilogarithm $\Phi_q$ and a formal Cauchy kernel,
+is not part of this proposition. At $q_0 = 0$ neither side is defined.
 
 Through the
 [archimedean realization functor](#def:archimedean-realization-functor),

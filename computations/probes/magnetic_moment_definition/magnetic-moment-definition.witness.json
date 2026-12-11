@@ -1,15 +1,15 @@
 {
   "engine": "mpmath 50 dps",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-03T14:53:36.942817+00:00",
-  "commitSha": "7452bd58c4c92914380042c09723a1756a632198",
+  "computedAt": "2026-12-04T19:13:31.935075+00:00",
+  "commitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
   "assertions": [],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 2,
   "computation": "magnetic-moment-definition",
   "scriptFile": "magnetic_moment_definition_probe.py",
   "scriptHash": "e9d8afd70c21",
-  "scriptCommitSha": "8e9c0e143a9eb665698303c71435e66b7eba67e3",
+  "scriptCommitSha": "7c4d12169a2858dc90d6d673cd5ff85f914566b7",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -21,7 +21,8 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
     "cvxpy": "absent"
   },
   "invocation": {

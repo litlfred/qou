@@ -27,6 +27,8 @@
 
   -- Ref: [leitner2026] QOU/OneLoopPrefactorInvariance.lean
   -- Ref: [leitner2026] QOU/Knot/KashaevAsymptoticBounds.lean
+
+Archimedean step: T2 cSigma_saddle (the one-loop constant 3^{-1/4} at the saddle).
 -/
 import QOU.Transcendental.BraidKnotOctonion.KashaevAsymptoticBounds
 import QOU.Transcendental.MathlibExt.OneLoopPrefactorInvariance
@@ -91,7 +93,7 @@ discharged by `cSigma_sq_mul_abs_cot` — so the chain from the Kashaev sum to
 `c_σ = 3^{−1/4}` no longer passes through an assumption. -/
 theorem cSigma_saddle_pow_four : cSigma (5 * π / 6) ^ 4 = 1 / 3 := by
   have hpi := Real.pi_pos
-  refine QOU.OneLoopPrefactorInvariance.c_pow_four_eq_third
+  refine OneLoopPrefactorInvariance.c_pow_four_eq_third
     (θ := 5 * π / 6) (c := cSigma (5 * π / 6)) ⟨by linarith, by linarith⟩ ?_ ?_
   · rw [sin_five_pi_div_six]; norm_num
   · exact cSigma_sq_mul_abs_cot cot_saddle_ne_zero
@@ -103,7 +105,7 @@ theorem k_sq_eq_half {k : ℝ}
     (hk : k = cSigma (5 * π / 6)
         * Real.sqrt (|Real.cos (5 * π / 6) / Real.sin (5 * π / 6)| / 2)) :
     k ^ 2 = 1 / 2 :=
-  QOU.OneLoopPrefactorInvariance.k_sq_eq_half_of_saddle
+  OneLoopPrefactorInvariance.k_sq_eq_half_of_saddle
     (θ := 5 * π / 6) (c := cSigma (5 * π / 6)) (k := k)
     (by rw [sin_five_pi_div_six]; norm_num)
     (cSigma_sq_mul_abs_cot cot_saddle_ne_zero) hk
@@ -129,9 +131,10 @@ first.  What CAN be pinned here is the target: -/
 
 /-- **The number `hτ` has to produce.**  `|cot θ*|/2 = √3/2`.
 
-Stated so the remaining gap is a definite claim in Lean rather than prose:
-`hτ` asserts `|τ_DG(4₁)| = √3/2`, which is Dimofte–Garoufalidis' own worked
-figure-eight example and is, in this corpus, a numerical result only. -/
+Stated so the target value is explicit in Lean: `hτ` asserts
+`|τ_DG(4₁)| = √3/2`, matching Dimofte–Garoufalidis' worked figure-eight example
+and proved over `[CommRing R]` in `QOU.BraidsAndKnots.AdjointTorsionSaddlePrefactors`
+(`(twoTauDgMu41 ω)² = -3` at the exact saddle root `ω² - ω + 1 = 0`, `θ* = 5π/6`). -/
 theorem abs_cot_saddle_div_two :
     |Real.cos (5 * π / 6) / Real.sin (5 * π / 6)| / 2 = Real.sqrt 3 / 2 := by
   rw [cot_five_pi_div_six, abs_neg, abs_of_nonneg (Real.sqrt_nonneg 3)]

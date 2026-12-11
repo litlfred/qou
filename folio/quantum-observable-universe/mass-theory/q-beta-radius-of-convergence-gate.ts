@@ -10,7 +10,7 @@ export default conjecture({
   },
   uses: [
     "prop:q-beta-bar-even-kernel-invariant",
-    "prop:q-beta-c-k-recursion-from-habiro-q-difference",
+    "conj:q-beta-c-k-recursion-from-habiro-q-difference",
     "prop:q-beta-c-2-eq-neg-one-structural",
     "conj:qbeta-c-k-closed-forms",
   ],
@@ -33,6 +33,11 @@ export default conjecture({
     "open-rd",
   ],
   authorNotes: [
+    {
+      kind: "deprecated",
+      date: "2026-11-28",
+      body: "Conjecture audit M2 (docs/audits/2026-11-28-conjecture-audit-M2.md): verdict EMPIRICAL-IN-STATEMENT. c_k for k >= 4 are calibrated to CODATA, u_substrate is a decimal at the stale pin, and the Lean has two axioms. Kept for the record; not to be reworked on its old basis.",
+    },
     {
       kind: "note",
       date: "2026-08-08",

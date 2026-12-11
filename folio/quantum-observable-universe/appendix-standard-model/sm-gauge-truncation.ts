@@ -24,6 +24,8 @@ export default conjecture({
     "open-problem",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-07", body: "Tracked by bean qou-ny41 (open work on this conjecture)." },
+    { kind: "status", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: UNDERDEFINED. Class is over a free group G; satisfied by G = SU3×SU2×U1. G_arch is not defined anywhere, so no statement about the framework is made.", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
     {
       kind: "status",
       date: "2026-07-31",

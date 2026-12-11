@@ -9,7 +9,7 @@ import QOU.MassTheory.BondRecurrence
 
 1. **Exact `[CommRing R]` mode & 2-step difference recurrences:**
    - `BondRec`, `bondRec_of_cubic`, `muMode_eq`, `nuMode_eq`, `oneMode_eq` over any `[CommRing R]`,
-     and `closed_form` over any `[Field K]`.
+     and `closed_form` over any `[CommRing K]` (denominators units, `Ring.inverse`).
    - `evenStep t n := t(2n + 2) - t(2n)` satisfies the **radical-free** `[CommRing R]` identity
      `evenStep t (n + 2) - evenStep t (n + 1) = (x² + 4x) * evenStep t (n + 1) + (evenStep t (n + 1) - evenStep t n)`
      (`evenStep_rec`), derived directly from `(T² - 1)(T⁴ - (x² + 4x + 2)T² + 1) = 0`.
@@ -17,9 +17,10 @@ import QOU.MassTheory.BondRecurrence
    - For the `(4,2)` character initial polynomials `χ₁, χ₂, χ₃`, both `evenStep t 0 = χ₃(x) - χ₁(x) < 0`
      and `evenStep t 1 < evenStep t 0` hold for **every `x > 0`**, forcing `evenStep t n ≤ evenStep t 0 < 0`
      and `t(2n) ≤ t(0) + n • evenStep t 0` for all `n : ℕ` without square roots or division!
-3. **Archimedean ordered-field failure (`odd_pairs_fail`):**
-   - Over any `[Field K] [LinearOrder K] [IsStrictOrderedRing K] [Archimedean K]`, `odd_pairs_fail`
-     follows immediately from `exists_nat_gt (t 0 / (-evenStep t 0))` with zero `Real.sqrt`.
+3. **Archimedean ordered-ring failure (`odd_pairs_fail`):**
+   - Over any `[CommRing K] [LinearOrder K] [IsStrictOrderedRing K] [Archimedean K]` (§7c, owner
+     ruling 2026-11-27), `odd_pairs_fail` follows from `exists_lt_nsmul` (some `M` with
+     `t 0 < M · (−evenStep t 0)`) with zero `Real.sqrt` and zero division.
 -/
 
 namespace QOU.Mass.PairOddFails
@@ -88,33 +89,132 @@ theorem oneMode_eq {R : Type*} [CommRing R] {x μ ν : R} {t : ℕ → R}
   | zero => rfl
   | succ k ih => rw [oneMode_succ hs hp ht, ih]
 
-/-- **Closed form** over any field `K`: `t k = a + b μᵏ + c νᵏ`. -/
-theorem closed_form {K : Type*} [Field K] {x μ ν : K} {t : ℕ → K}
+/-- **Closed form** over any commutative ring `K`: `t k = a + b μᵏ + c νᵏ`, with `1 − μ`,
+`1 − ν`, `μ − ν` units (over a field: `μ ≠ 1`, `ν ≠ 1`, `μ ≠ ν`). -/
+theorem closed_form {K : Type*} [CommRing K] {x μ ν : K} {t : ℕ → K}
     (hs : μ + ν = -(2 + x)) (hp : μ * ν = 1) (ht : BondRec x t)
-    (h1μ : μ ≠ 1) (h1ν : ν ≠ 1) (hμν : μ ≠ ν) (k : ℕ) :
-    t k = oneMode μ ν t 0 / ((1 - μ) * (1 - ν)) +
-      muMode ν t 0 / ((μ - 1) * (μ - ν)) * μ ^ k +
-      nuMode μ t 0 / ((ν - 1) * (ν - μ)) * ν ^ k := by
-  have a : (1 - μ) ≠ 0 := sub_ne_zero.mpr (Ne.symm h1μ)
-  have b : (1 - ν) ≠ 0 := sub_ne_zero.mpr (Ne.symm h1ν)
-  have c : (μ - 1) ≠ 0 := sub_ne_zero.mpr h1μ
-  have d : (ν - 1) ≠ 0 := sub_ne_zero.mpr h1ν
-  have e : (μ - ν) ≠ 0 := sub_ne_zero.mpr hμν
-  have f : (ν - μ) ≠ 0 := sub_ne_zero.mpr (Ne.symm hμν)
-  have pf : t k = oneMode μ ν t k / ((1 - μ) * (1 - ν)) + muMode ν t k / ((μ - 1) * (μ - ν)) +
-      nuMode μ t k / ((ν - 1) * (ν - μ)) := by
+    (h1μ : IsUnit (1 - μ)) (h1ν : IsUnit (1 - ν)) (hμν : IsUnit (μ - ν)) (k : ℕ) :
+    t k = oneMode μ ν t 0 * Ring.inverse ((1 - μ) * (1 - ν)) +
+      muMode ν t 0 * Ring.inverse ((μ - 1) * (μ - ν)) * μ ^ k +
+      nuMode μ t 0 * Ring.inverse ((ν - 1) * (ν - μ)) * ν ^ k := by
+  have neg1 : ∀ a : K, IsUnit a → IsUnit (-a) := fun a h => h.neg
+  have c : IsUnit (μ - 1) := by simpa using neg1 _ h1μ
+  have d : IsUnit (ν - 1) := by simpa using neg1 _ h1ν
+  have f : IsUnit (ν - μ) := by simpa using neg1 _ hμν
+  have e1 : (1 - μ) * (1 - ν) * Ring.inverse ((1 - μ) * (1 - ν)) = 1 :=
+    Ring.mul_inverse_cancel _ (h1μ.mul h1ν)
+  have e2 : (μ - 1) * (μ - ν) * Ring.inverse ((μ - 1) * (μ - ν)) = 1 :=
+    Ring.mul_inverse_cancel _ (c.mul hμν)
+  have e3 : (ν - 1) * (ν - μ) * Ring.inverse ((ν - 1) * (ν - μ)) = 1 :=
+    Ring.mul_inverse_cancel _ (d.mul f)
+  have pf : t k = oneMode μ ν t k * Ring.inverse ((1 - μ) * (1 - ν)) +
+      muMode ν t k * Ring.inverse ((μ - 1) * (μ - ν)) +
+      nuMode μ t k * Ring.inverse ((ν - 1) * (ν - μ)) := by
     simp only [oneMode, muMode, nuMode]
-    field_simp
-    ring
+    generalize t k = t0 at *
+    generalize t (k + 1) = t1 at *
+    generalize t (k + 2) = t2 at *
+    · linear_combination (μ^4*ν^2*t0*Ring.inverse ((1 - μ) * (1 - ν))*Ring.inverse ((μ - 1) * (μ
+        - ν))*Ring.inverse ((ν - 1) * (ν - μ)) - μ^4*ν*t0*Ring.inverse ((1 - μ) * (1
+        - ν))*Ring.inverse ((μ - 1) * (μ - ν))*Ring.inverse ((ν - 1) * (ν - μ))
+        - μ^4*ν*t1*Ring.inverse ((1 - μ) * (1 - ν))*Ring.inverse ((μ - 1) * (μ
+        - ν))*Ring.inverse ((ν - 1) * (ν - μ))
+        + μ^4*t1*Ring.inverse ((1 - μ) * (1 - ν))*Ring.inverse ((μ - 1) * (μ
+        - ν))*Ring.inverse ((ν - 1) * (ν - μ)) - 2*μ^3*ν^3*t0*Ring.inverse ((1 - μ) * (1
+        - ν))*Ring.inverse ((μ - 1) * (μ - ν))*Ring.inverse ((ν - 1) * (ν - μ))
+        + μ^3*ν^2*t0*Ring.inverse ((1 - μ) * (1 - ν))*Ring.inverse ((μ - 1) * (μ
+        - ν))*Ring.inverse ((ν - 1) * (ν - μ))
+        + μ^3*ν^2*t1*Ring.inverse ((1 - μ) * (1 - ν))*Ring.inverse ((μ - 1) * (μ
+        - ν))*Ring.inverse ((ν - 1) * (ν - μ))
+        + μ^3*ν*t0*Ring.inverse ((1 - μ) * (1 - ν))*Ring.inverse ((μ - 1) * (μ
+        - ν))*Ring.inverse ((ν - 1) * (ν - μ))
+        + μ^3*ν*t2*Ring.inverse ((1 - μ) * (1 - ν))*Ring.inverse ((μ - 1) * (μ
+        - ν))*Ring.inverse ((ν - 1) * (ν - μ)) - μ^3*t2*Ring.inverse ((1 - μ) * (1
+        - ν))*Ring.inverse ((μ - 1) * (μ - ν))*Ring.inverse ((ν - 1) * (ν - μ))
+        - μ^3*t1*Ring.inverse ((1 - μ) * (1 - ν))*Ring.inverse ((μ - 1) * (μ
+        - ν))*Ring.inverse ((ν - 1) * (ν - μ))
+        + μ^2*ν^4*t0*Ring.inverse ((1 - μ) * (1 - ν))*Ring.inverse ((μ - 1) * (μ
+        - ν))*Ring.inverse ((ν - 1) * (ν - μ))
+        + μ^2*ν^3*t0*Ring.inverse ((1 - μ) * (1 - ν))*Ring.inverse ((μ - 1) * (μ
+        - ν))*Ring.inverse ((ν - 1) * (ν - μ))
+        + μ^2*ν^3*t1*Ring.inverse ((1 - μ) * (1 - ν))*Ring.inverse ((μ - 1) * (μ
+        - ν))*Ring.inverse ((ν - 1) * (ν - μ)) - 2*μ^2*ν^2*t0*Ring.inverse ((1 - μ) * (1
+        - ν))*Ring.inverse ((μ - 1) * (μ - ν))*Ring.inverse ((ν - 1) * (ν - μ))
+        - 2*μ^2*ν^2*t2*Ring.inverse ((1 - μ) * (1 - ν))*Ring.inverse ((μ - 1) * (μ
+        - ν))*Ring.inverse ((ν - 1) * (ν - μ)) - 2*μ^2*ν^2*t1*Ring.inverse ((1 - μ) * (1
+        - ν))*Ring.inverse ((μ - 1) * (μ - ν))*Ring.inverse ((ν - 1) * (ν - μ))
+        + μ^2*ν*t2*Ring.inverse ((1 - μ) * (1 - ν))*Ring.inverse ((μ - 1) * (μ
+        - ν))*Ring.inverse ((ν - 1) * (ν - μ))
+        + μ^2*ν*t1*Ring.inverse ((1 - μ) * (1 - ν))*Ring.inverse ((μ - 1) * (μ
+        - ν))*Ring.inverse ((ν - 1) * (ν - μ))
+        + μ^2*t2*Ring.inverse ((1 - μ) * (1 - ν))*Ring.inverse ((μ - 1) * (μ
+        - ν))*Ring.inverse ((ν - 1) * (ν - μ)) - μ*ν^4*t0*Ring.inverse ((1 - μ) * (1
+        - ν))*Ring.inverse ((μ - 1) * (μ - ν))*Ring.inverse ((ν - 1) * (ν - μ))
+        - μ*ν^4*t1*Ring.inverse ((1 - μ) * (1 - ν))*Ring.inverse ((μ - 1) * (μ
+        - ν))*Ring.inverse ((ν - 1) * (ν - μ))
+        + μ*ν^3*t0*Ring.inverse ((1 - μ) * (1 - ν))*Ring.inverse ((μ - 1) * (μ
+        - ν))*Ring.inverse ((ν - 1) * (ν - μ))
+        + μ*ν^3*t2*Ring.inverse ((1 - μ) * (1 - ν))*Ring.inverse ((μ - 1) * (μ
+        - ν))*Ring.inverse ((ν - 1) * (ν - μ))
+        + μ*ν^2*t2*Ring.inverse ((1 - μ) * (1 - ν))*Ring.inverse ((μ - 1) * (μ
+        - ν))*Ring.inverse ((ν - 1) * (ν - μ))
+        + μ*ν^2*t1*Ring.inverse ((1 - μ) * (1 - ν))*Ring.inverse ((μ - 1) * (μ
+        - ν))*Ring.inverse ((ν - 1) * (ν - μ))
+        + μ*ν*t0*Ring.inverse ((1 - μ) * (1 - ν)) - 2*μ*ν*t2*Ring.inverse ((1 - μ) * (1
+        - ν))*Ring.inverse ((μ - 1) * (μ - ν))*Ring.inverse ((ν - 1) * (ν - μ))
+        + μ*t0*Ring.inverse ((ν - 1) * (ν - μ)) - μ*t1*Ring.inverse ((1 - μ) * (1 - ν))
+        - μ*t1*Ring.inverse ((ν - 1) * (ν - μ))
+        + ν^4*t1*Ring.inverse ((1 - μ) * (1 - ν))*Ring.inverse ((μ - 1) * (μ
+        - ν))*Ring.inverse ((ν - 1) * (ν - μ)) - ν^3*t2*Ring.inverse ((1 - μ) * (1
+        - ν))*Ring.inverse ((μ - 1) * (μ - ν))*Ring.inverse ((ν - 1) * (ν - μ))
+        - ν^3*t1*Ring.inverse ((1 - μ) * (1 - ν))*Ring.inverse ((μ - 1) * (μ
+        - ν))*Ring.inverse ((ν - 1) * (ν - μ))
+        + ν^2*t2*Ring.inverse ((1 - μ) * (1 - ν))*Ring.inverse ((μ - 1) * (μ
+        - ν))*Ring.inverse ((ν - 1) * (ν - μ))
+        + ν*t0*Ring.inverse ((μ - 1) * (μ - ν)) - ν*t1*Ring.inverse ((1 - μ) * (1 - ν))
+        - ν*t1*Ring.inverse ((μ - 1) * (μ - ν)) - t0 + t2*Ring.inverse ((1 - μ) * (1 - ν))
+        + t2*Ring.inverse ((μ - 1) * (μ - ν))
+        + t2*Ring.inverse ((ν - 1) * (ν - μ)) - t1*Ring.inverse ((μ - 1) * (μ - ν))
+        - t1*Ring.inverse ((ν - 1) * (ν - μ))) * e1
+        + (Ring.inverse ((1 - μ) * (1 - ν))*(μ - 1)*(ν - 1)*(μ*ν^2*t0*Ring.inverse ((μ - 1) * (μ
+        - ν))*Ring.inverse ((ν - 1) * (ν - μ)) - μ*ν^2*t1*Ring.inverse ((μ - 1) * (μ
+        - ν))*Ring.inverse ((ν - 1) * (ν - μ))
+        + μ*ν*t0*Ring.inverse ((1 - μ) * (1 - ν)) - μ*ν*t0*Ring.inverse ((μ - 1) * (μ
+        - ν))*Ring.inverse ((ν - 1) * (ν - μ))
+        + μ*ν*t2*Ring.inverse ((μ - 1) * (μ - ν))*Ring.inverse ((ν - 1) * (ν - μ))
+        + μ*t0*Ring.inverse ((ν - 1) * (ν - μ)) - μ*t2*Ring.inverse ((μ - 1) * (μ
+        - ν))*Ring.inverse ((ν - 1) * (ν - μ)) - μ*t1*Ring.inverse ((1 - μ) * (1 - ν))
+        + μ*t1*Ring.inverse ((μ - 1) * (μ - ν))*Ring.inverse ((ν - 1) * (ν - μ))
+        - μ*t1*Ring.inverse ((ν - 1) * (ν - μ)) - ν^3*t0*Ring.inverse ((μ - 1) * (μ
+        - ν))*Ring.inverse ((ν - 1) * (ν - μ))
+        + ν^3*t1*Ring.inverse ((μ - 1) * (μ - ν))*Ring.inverse ((ν - 1) * (ν - μ))
+        + ν^2*t0*Ring.inverse ((μ - 1) * (μ - ν))*Ring.inverse ((ν - 1) * (ν - μ))
+        - ν^2*t2*Ring.inverse ((μ - 1) * (μ - ν))*Ring.inverse ((ν - 1) * (ν - μ))
+        + ν*t0*Ring.inverse ((μ - 1) * (μ - ν))
+        + ν*t2*Ring.inverse ((μ - 1) * (μ - ν))*Ring.inverse ((ν - 1) * (ν - μ))
+        - ν*t1*Ring.inverse ((1 - μ) * (1 - ν)) - ν*t1*Ring.inverse ((μ - 1) * (μ
+        - ν))*Ring.inverse ((ν - 1) * (ν - μ)) - ν*t1*Ring.inverse ((μ - 1) * (μ - ν)) - t0
+        + t2*Ring.inverse ((1 - μ) * (1 - ν)) + t2*Ring.inverse ((μ - 1) * (μ - ν))
+        + t2*Ring.inverse ((ν - 1) * (ν - μ)) - t1*Ring.inverse ((μ - 1) * (μ - ν))
+        - t1*Ring.inverse ((ν - 1) * (ν - μ)))) * e2
+        + (Ring.inverse ((1 - μ) * (1 - ν))*Ring.inverse ((μ - 1) * (μ - ν))*(μ - 1)^2*(μ - ν)*(ν
+        - 1)*(μ*ν*t0*Ring.inverse ((1 - μ) * (1 - ν)) - μ*t1*Ring.inverse ((1 - μ) * (1 - ν))
+        + ν*t0*Ring.inverse ((μ - 1) * (μ - ν)) - ν*t1*Ring.inverse ((1 - μ) * (1 - ν))
+        - ν*t1*Ring.inverse ((μ - 1) * (μ - ν)) - t0 + t2*Ring.inverse ((1 - μ) * (1 - ν))
+        + t2*Ring.inverse ((μ - 1) * (μ - ν)) - t1*Ring.inverse ((μ - 1) * (μ - ν)))) * e3
   rw [pf, oneMode_eq hs hp ht k, muMode_eq hs hp ht k, nuMode_eq hs hp ht k]
   ring
 
-/-- Eventual negativity over any Archimedean strict ordered field `K`. -/
-theorem eventually_neg_even {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+/-- Eventual negativity over any Archimedean strict ordered commutative ring `K`. -/
+theorem eventually_neg_even {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     [Archimedean K] {μ ν : K} (a b c : K) (hμ : μ < -1) (hν : |ν| ≤ 1) (hb : b < 0) :
     ∃ N : ℕ, ∀ k ≥ N, Even k → a + b * μ ^ k + c * ν ^ k < 0 := by
   have hμ1 : 1 < |μ| := by rw [abs_of_neg (by linarith)]; linarith
-  obtain ⟨N, hN⟩ := pow_unbounded_of_one_lt ((|a| + |c|) / (-b)) hμ1
+  obtain ⟨M, hM⟩ := exists_lt_nsmul (neg_pos.mpr hb) (|a| + |c|)
+  obtain ⟨N, hN'⟩ := pow_unbounded_of_one_lt (M : K) hμ1
+  have hN : |a| + |c| < |μ| ^ N * (-b) := by
+    rw [nsmul_eq_mul] at hM
+    nlinarith
   refine ⟨N, fun k hk he => ?_⟩
   have hpow : |μ| ^ N ≤ |μ| ^ k := pow_le_pow_right₀ hμ1.le hk
   have hev : μ ^ k = |μ| ^ k := (he.pow_abs μ).symm
@@ -122,7 +222,6 @@ theorem eventually_neg_even {K : Type*} [Field K] [LinearOrder K] [IsStrictOrder
     rw [abs_mul, abs_pow]
     exact mul_le_of_le_one_right (abs_nonneg c) (pow_le_one₀ (abs_nonneg ν) hν)
   have hbig : |a| + |c| < -b * |μ| ^ k := by
-    have := (div_lt_iff₀ (by linarith : (0 : K) < -b)).mp hN
     nlinarith
   rw [hev]
   have := le_abs_self a
@@ -263,10 +362,11 @@ theorem pair42_evenStep_one_lt_zero {R : Type*} [CommRing R] [LinearOrder R]
     ring
   linarith
 
-/-- Over any strict ordered field `K`, for any `r ≥ 0` and `ν = (-(2 + x) + r) / 2` (`0 < x`),
-the `μ`-mode `χ₃(x) - (1 + ν) χ₂(x) + ν χ₁(x)` is strictly negative. -/
-theorem pair42_muMode_neg_of_nonneg {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {x r ν : K} (hx : 0 < x) (hr : 0 ≤ r) (hν : ν = (-(2 + x) + r) / 2) :
+/-- Over any strict ordered commutative ring `K`, for any `r ≥ 0` and `2ν = -(2 + x) + r`
+(`0 < x`; over a field `ν = (-(2 + x) + r) / 2`), the `μ`-mode `χ₃(x) - (1 + ν) χ₂(x) + ν χ₁(x)`
+is strictly negative. -/
+theorem pair42_muMode_neg_of_nonneg {K : Type*} [CommRing K] [LinearOrder K]
+    [IsStrictOrderedRing K] {x r ν : K} (hx : 0 < x) (hr : 0 ≤ r) (hν : 2 * ν = -(2 + x) + r) :
     chi42_3 x - (1 + ν) * chi42_2 x + ν * chi42_1 x < 0 := by
   have h2 := pow_pos hx 2
   have h3 := pow_pos hx 3
@@ -276,23 +376,23 @@ theorem pair42_muMode_neg_of_nonneg {K : Type*} [Field K] [LinearOrder K] [IsStr
   have h7 := pow_pos hx 7
   have hP : 0 < x ^ 7 + 10 * x ^ 6 + 34 * x ^ 5 + 44 * x ^ 4 + 8 * x ^ 3 - 12 * x ^ 2 +
       22 * x + 24 := by
-    nlinarith [mul_pos hx (sq_pos_of_pos hx), sq_nonneg (x - 3 / 4)]
+    nlinarith [mul_pos hx (sq_pos_of_pos hx), sq_nonneg (4 * x - 3)]
   have hQ : 0 < x ^ 7 + 8 * x ^ 6 + 20 * x ^ 5 + 16 * x ^ 4 - 4 * x ^ 3 - 4 * x ^ 2 +
       10 * x + 8 := by
-    nlinarith [sq_nonneg (x ^ 2 - 1 / 2), sq_nonneg (x - 1 / 2), sq_nonneg (4 * x ^ 2 - x)]
-  have key : chi42_3 x - (1 + ν) * chi42_2 x + ν * chi42_1 x =
+    nlinarith [sq_nonneg (2 * x ^ 2 - 1), sq_nonneg (2 * x - 1), sq_nonneg (4 * x ^ 2 - x)]
+  have key : 2 * (chi42_3 x - (1 + ν) * chi42_2 x + ν * chi42_1 x) =
       -x * (x ^ 7 + 10 * x ^ 6 + 34 * x ^ 5 + 44 * x ^ 4 + 8 * x ^ 3 - 12 * x ^ 2 +
-        22 * x + 24) / 2 -
-      (x ^ 7 + 8 * x ^ 6 + 20 * x ^ 5 + 16 * x ^ 4 - 4 * x ^ 3 - 4 * x ^ 2 + 10 * x + 8) / 2 *
-        r := by
-    rw [hν]; simp only [chi42_1, chi42_2, chi42_3]; ring
-  rw [key]
+        22 * x + 24) -
+      (x ^ 7 + 8 * x ^ 6 + 20 * x ^ 5 + 16 * x ^ 4 - 4 * x ^ 3 - 4 * x ^ 2 + 10 * x + 8) * r := by
+    simp only [chi42_1, chi42_2, chi42_3]
+    linear_combination -(x ^ 7 + 8 * x ^ 6 + 20 * x ^ 5 + 16 * x ^ 4 - 4 * x ^ 3 - 4 * x ^ 2 + 10 * x + 8) * hν
   nlinarith [mul_nonneg hQ.le hr, mul_pos hx hP]
 
-/-- **Odd pairs eventually fail (`0` `Real.sqrt`, over any Archimedean strict ordered field `K`).**
+/-- **Odd pairs eventually fail (`0` `Real.sqrt`, over any Archimedean strict ordered commutative
+ring `K`).**
 At every `x > 0`, any sequence with `BondRec x t` and initial values `χ₁, χ₂, χ₃` is negative at
 every large even `k`. -/
-theorem odd_pairs_fail {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+theorem odd_pairs_fail {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     [Archimedean K] {x : K} (hx : 0 < x) {t : ℕ → K} (ht : BondRec x t)
     (h1 : t 0 = chi42_1 x) (h2 : t 1 = chi42_2 x) (h3 : t 2 = chi42_3 x) :
     ∃ N : ℕ, ∀ k ≥ N, Even k → t k < 0 := by
@@ -301,13 +401,13 @@ theorem odd_pairs_fail {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRin
   have he1 : evenStep t 1 ≤ evenStep t 0 :=
     (pair42_evenStep_one_lt_zero hx ht h1 h2 h3).le
   have hpos : 0 < -evenStep t 0 := neg_pos.mpr he0
-  obtain ⟨M, hM⟩ := exists_nat_gt (t 0 / (-evenStep t 0))
+  obtain ⟨M, hM⟩ := exists_lt_nsmul hpos (t 0)
   refine ⟨2 * M, fun k hk he => ?_⟩
   obtain ⟨n, rfl⟩ := he
   have h2n : 2 * n = n + n := two_mul n
   rw [← h2n] at hk ⊢
   have hnM : M ≤ n := by omega
-  have hMlt : t 0 < (M : K) * (-evenStep t 0) := (div_lt_iff₀ hpos).mp hM
+  have hMlt : t 0 < (M : K) * (-evenStep t 0) := by rwa [nsmul_eq_mul] at hM
   have hnlt : t 0 < (n : K) * (-evenStep t 0) := by
     have hle : (M : K) ≤ (n : K) := Nat.cast_le.mpr hnM
     nlinarith

@@ -43,9 +43,9 @@ import Mathlib.LinearAlgebra.Matrix.SesquilinearForm
 namespace QOU.Archimedean.MarkovGramRealSymm
 
 open Matrix LinearMap
-open QOU.Archimedean.HodgeGramLift
-open QOU.Archimedean.LoopWeightRealSymmReduction
-open QOU.Archimedean.TauRhoHodgeLiftInterface
+open HodgeGramLift
+open LoopWeightRealSymmReduction
+open TauRhoHodgeLiftInterface
 
 variable {g : ℕ} {V : Type*} [AddCommGroup V] [Module ℝ V]
 

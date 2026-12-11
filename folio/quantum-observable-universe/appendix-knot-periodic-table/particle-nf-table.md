@@ -46,7 +46,7 @@ own knot type.
    channel.  This leakage is the origin of the $\mathfrak{d}$--$\mathfrak{u}$
    mass splitting.
 
-3. **:refterm[Positron]{#positron-knot}** $e^+ = \sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$
+3. **:refterm[Positron]{#positron-knot}** $e^+$ is the mirror word $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$ with dual strand weights ([antiparticle](#def:antiparticle)), which closes to the negative Hopf link. Its normal form is the mirror of the electron's. It
    contains all six basis elements.  The net $\approx 0.451$ is
    the mirror-trefoil's Jones polynomial at $q_0$.
 

@@ -268,6 +268,23 @@
         "reviewed_at": "2026-11-21T08:18:00.054Z",
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: cross-ref label replaced by title; the proof still rests on the numerical bias agreement found earlier. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: q-beta-c-k-leading-bias-correction-identity.md:3 'The +1.71% relative bias on the extracted ĉ₂ matches ... This agreement validates the generating-function hypothesis'"
+      },
+      {
+        "field_hash": {
+          "md": "bdf73bcae234",
+          "ts": "c1229c782879"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:19:54.000Z",
+        "reviewed_sha": "5ab4fcd0240a4ec5e9e236bb0eb2a5f73cd5c654",
+        "evidence": "The '+1.71% bias ... validates the hypothesis' sentence the verdict cited is no longer in the statement (moved to rem:q-beta-c-k-leading-bias-correction-identity-extraction-check). Proof is the ring identity: bias hypothesis applied at k and k+1, cancellation of c_{k+1}u0, remainder −c_{k+2}u0²; it explains why subtracting ĉ_{k+1}u0 works and states no data enter. Matches Lean bias_correction_recovers_alg."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -1171,7 +1188,7 @@
           "in_degree": 0,
           "cone_size": 132,
           "depth": 46,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -1679,6 +1696,23 @@
         "severity": "major",
         "evidence": "Two defects in the confirmation section, both verified against the block's own witness (computations/qbeta/qbeta-ck-truncation-bias-correction-probe.witness.json). (1) STALE VALUE UNDER A WRONG PIN LABEL. The table gives c_3-hat = -2.0097 'at the proton-pinned q_0'. AGENTS.md records -2.0097 as the SUPERSEDED MUON value ('a superseded muon c_3 = -2.0097 (pre-#1422; today's is -2.02020024)'), and the witness carries no q0Anchor and no q0Value at all, so nothing in the chain supports the proton attribution. (2) TWO NORMALISATIONS IN ONE SENTENCE. 'recovers the canonical c_2 = -1 to 7 ppm and the empirical near-match c_3 = -2 to 3 ppm': the witness reports c_2_residual_ppm = -6.796 (relative, and equal to the absolute deviation only because |c_2| = 1) and c_3_residual_pct = -0.00015862, i.e. 1.586 ppm relative. The quoted '3 ppm' is the ABSOLUTE deviation 3.17e-06 scaled by 1e6, not a relative ppm. So one number in the pair is relative and the other is not.",
         "notes": "PROPOSED (not applied - both are numeric): (1) either re-run under the proton pin and quote today's c_3-hat, or label the row 'muon pin (superseded)'; and record q0Anchor/q0Value in the witness per AGENTS.md rule 4. (2) quote both residuals in the same normalisation - relative: 6.80 ppm and 1.59 ppm; or absolute: 6.8e-06 and 3.2e-06. Both are still comfortably inside the predicted O(u_0^2) = 7.3e-05 either way, so the verdict is unaffected; only the reported numbers are."
+      },
+      {
+        "field_hash": {
+          "md": "bdf73bcae234",
+          "ts": "c1229c782879"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:19:54.000Z",
+        "reviewed_sha": "5ab4fcd0240a4ec5e9e236bb0eb2a5f73cd5c654",
+        "evidence": "The confirmation section with the stale c3 value and mixed ppm normalisations is gone from the proof; no superlatives remain."
       }
     ],
     "trap-nonspeakable": [
@@ -1715,6 +1749,23 @@
         "severity": "major",
         "evidence": "The confirmation section's heading and first sentence are both sweep-damaged, and the sentence does not parse: '## canonical confirmation at $q_0$' followed by 'The canonical evaluation the canonical formalism applies this identity to the SDP-extracted c_k-hat ...'. Two substitutions have collided in one clause ('the canonical evaluation' + 'the canonical formalism' where a script name belongs), leaving a sentence with two subjects and no object. This is the clearest instance of the chapter's 'canonical'-for-'numerical' plus 'the canonical formalism'-for-a-script-name damage that I found in this batch.",
         "notes": "PROPOSED (not applied - the repair is to restore an erased script name, which I will not guess): restore the producer. The section is otherwise coherent, so the intended reading is almost certainly 'Numerical confirmation at q_0' / 'The numerical evaluation <producer> applies this identity to the SDP-extracted c_k-hat at ...'. The block's own .ts names computations/qbeta/qbeta_ck_truncation_bias_correction_probe.py, which is the natural candidate but is a guess and should be confirmed against the pre-sweep text."
+      },
+      {
+        "field_hash": {
+          "md": "bdf73bcae234",
+          "ts": "c1229c782879"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:19:54.000Z",
+        "reviewed_sha": "5ab4fcd0240a4ec5e9e236bb0eb2a5f73cd5c654",
+        "evidence": "The garbled 'canonical confirmation' heading and sentence are gone; every sentence of the rewritten proof parses."
       }
     ],
     "wall-base-ring-minimal": [

@@ -1,0 +1,45 @@
+1,2. Einführung von x + iy. 57
+
+wo «a, ß, y, ö ganze Zahlen sind, und ß, 7, ö die Multiplieitäten an-
+geben, mit der die Eckpunkte des Ikosaeders, des Pentagondodekaeders
+und die Kantenhalbirungspunkte an dem Punktaggregate partieipiren. —
+Soll diese Anzahl nun, wie im Falle von H=0, gleich 20, oder,
+wie im Falle von 7T=0, gleich 30 sein, so ergibt sich beidemal nur
+eine Möglichkeit der Bestimmung von «, ß, y, d, nänlich im ersten
+Faleo=ß=d—=(0, y=1, und im zweiten Falee=- = y—0,
+d=1. Dies ist aber, was wir betrefis der Bedeutung von H=0,
+T= 0 behauptet hatten. — .
+
+Wir untersuchen jetzt, wie sich f, H, 7 den homogenen Ikosaeder-
+substitutionen gegenüber mit Rücksicht auf etwa vortretende Factoren
+verhalten. Indem wir nur die erzeugenden Substitutionen (24), (26) in
+Betracht ziehen, constatiren wir nach kurzer Rechnung, dass f über-
+haupt ungeändert bleibt. Also. gilt dasselbe von H und 7. Denn wir
+haben H und 7 als Covarianten von f definirt, und die Determinante
+jeder einzelnen Substitution (27) ist gleich Eins. Das Verhalten von
+f, H, T in dieser Beziehung ist also so einfach wie möglich. Es be-
+steht hiernach gewiss, wie oben in Aussicht genommen wurde, eine
+lineare Identität zwischen f?, H° und 7°. Indem wir wieder nur auf
+die Anfangsterme der explieiten Formeln (55), (56), 57) recurriren,
+finden wir für dieselbe:
+
+(58) T:= — H> + 1728 f.
+
+Wir haben so Resultate gefunden, die den beim Tetraeder und
+Oktaeder entwickelten genau analog sind. Sollen wir nun auch hier
+wieder Beziehungen zur allgemeinen Invariantentheorie binärer Formen
+darlegen, so können wir uns allerdings nicht auf ältere Arbeiten be-
+rufen. Denn die Kenntniss der Formen f, H, T wurde in der That
+zuerst durch Betrachtung der regulären Körper und der umgeschriebenen
+(x + iy)-Kugel gewonnen. Erst hieran anknüpfend habe ich in Bd. 9
+der Annalen (l. c.) die hauptsächlichen invariantentheoretischen Eigen-
+schaften der Form f untersucht. Aber es ist eine Reihe neuerer in-
+variantentheoretischer Publicationen, deren ich hier zu gedenken habe.
+Dieselben beziehen sich auf die invariantentheoretische Definition der
+Form f, bez. der anderen von uns in Betracht gezogenen Formen. In
+diesem Betracht hatte ich selbst schon. im 9. Annalenbande den Satz
+ausgesprochen, dass f, gleich unseren früheren Formen ® und {, dureh
+das identische Verschwinden der vierten Ueberschiebung (f, f)‘ charak-
+terisirt ist. Diesen Satz hat dann Hr. Wedekind in seiner Habili-
+tationsschrift dahin vervollständigt, dass es, von trivialen Fällen
+abgesehen, überhaupt keine anderen binären Formen gibt, deren vierte

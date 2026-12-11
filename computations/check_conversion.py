@@ -1,3 +1,6 @@
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 import sys as _sys
 from pathlib import Path as _Path
 _sys.path.insert(0, str(_Path(__file__).resolve().parent))
@@ -22,17 +25,17 @@ L_pred = 40.20932898181625 # kJ/mol
 print(f"L_pred: {L_pred} kJ/mol")
 
 # Try to find 369 K
-T_boil_1 = L_pred * 1000 / (dim_q * 8.31446)
+T_boil_1 = L_pred * 1000 / (dim_q * _NI.R_GAS_J_PER_MOL_K_5DP)
 print(f"L_pred * 1000 / (dim_q * R) = {T_boil_1} K")
 
 T_boil_2 = L_pred / hbar_q
 print(f"L_pred / hbar_q = {T_boil_2}")
 
-T_boil_3 = (L_pred * 1000 / 8.31446) / (dim_q / hbar_q)
+T_boil_3 = (L_pred * 1000 / _NI.R_GAS_J_PER_MOL_K_5DP) / (dim_q / hbar_q)
 print(f"(L_pred * 1000 / R) / (dim_q / hbar_q) = {T_boil_3} K")
 
 # Let's brute force the factor connecting 40.209 to 369
 factor = (40.20932898181625 * 1000) / 369
 print(f"Required Delta S_vap for 369 K: {factor} J/(mol K)")
 
-print(f"Is it R * dim_q / hbar_q? {8.31446 * dim_q / hbar_q}")
+print(f"Is it R * dim_q / hbar_q? {_NI.R_GAS_J_PER_MOL_K_5DP * dim_q / hbar_q}")

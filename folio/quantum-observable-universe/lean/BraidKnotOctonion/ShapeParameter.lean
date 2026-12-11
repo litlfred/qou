@@ -4,6 +4,7 @@ import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.FinCases
 
 /-!
 # Shape parameters and the edge gluing equations, flat shapes allowed
@@ -105,5 +106,33 @@ noncomputable def trefoilShape₁ : Shape :=
 /-- The trefoil's two-tetrahedron shape data. -/
 noncomputable def trefoilTriangulation : ShapedTriangulation 2 :=
   ⟨![trefoilShape₀, trefoilShape₁]⟩
+
+/-! ### The trefoil's edge equations and flatness
+
+Moved from `QOU.Transcendental.BraidKnotOctonion.FlatTetrahedra` (per-theorem transcendental
+strangler, bean `qou-tnz6`): these are rational arithmetic on the two shapes `−1` and `2`. The
+volume statement (`trefoil_volume_zero`, through the Bloch–Wigner function) stays there. -/
+
+/-- **Trefoil edge equation 0**, exponents `[1,2,2, 2,1,2]`:
+`z₀ · (z₀′)² · (z₀″)² · (z₁)² · z₁′ · (z₁″)² = 1`. -/
+theorem trefoil_edge_zero :
+    trefoilShape₀.param 0 * trefoilShape₀.param 1 ^ 2 * trefoilShape₀.param 2 ^ 2
+      * (trefoilShape₁.param 0 ^ 2 * trefoilShape₁.param 1 * trefoilShape₁.param 2 ^ 2)
+      = 1 := by
+  simp only [Shape.param_zero, Shape.param_one, Shape.param_two,
+    trefoilShape₀, trefoilShape₁]
+  norm_num
+
+/-- **Trefoil edge equation 1**, exponents `[1,0,0, 0,1,0]`: `z₀ · z₁′ = (−1)(−1) = 1`. -/
+theorem trefoil_edge_one :
+    trefoilShape₀.param 0 * trefoilShape₁.param 1 = 1 := by
+  simp only [Shape.param_zero, Shape.param_one, trefoilShape₀, trefoilShape₁]
+  norm_num
+
+/-- Both trefoil shapes are flat. -/
+theorem trefoil_flat : ∀ i, (trefoilTriangulation.tet i).IsFlat := by
+  intro i
+  fin_cases i <;>
+    simp [trefoilTriangulation, Shape.IsFlat, trefoilShape₀, trefoilShape₁]
 
 end QOU.Knot.FlatTet

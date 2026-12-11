@@ -3,10 +3,11 @@ Copyright (c) 2026 Quantum Observable Universe Contributors. All rights reserved
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Ring.Abs
+import Mathlib.Algebra.GroupWithZero.Units.Basic
 import Mathlib.Algebra.Order.Ring.Pow
 import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
@@ -28,7 +29,8 @@ axioms, `0` `ℝ`/`ℂ` imports, `0 [Coev]`; Refs: `qou-clkh`, `qou-ijm3`) provi
    - Vanishing `p-n` interface fraction `n_pn / A = 1 / A → 0` and strict isobaric `Z`-flatness
      `chain1DBinding b_like B₂ Z₁ (A - Z₁) = chain1DBinding b_like B₂ Z₂ (A - Z₂)` across all
      `1 ≤ Z₁, Z₂ ≤ A - 1` (explaining why composite `Q_β` is constant in 1D).
-   - Over any strict ordered field `[Field K] [LinearOrder K] [IsStrictOrderedRing K]`, any
+   - Over any strict ordered commutative ring `[CommRing K] [LinearOrder K] [IsStrictOrderedRing K]`
+     (§7c: `/` is `Ring.inverse` of the unit `A`, and `19/5`, `68/100` are cleared), any
      edge-bounded / Kirchhoff-concave tree functional `B_tree ≤ (A - 1) B₂` (`B₂ > 0`) satisfies
      `B_tree / A < B₂`, so for any nuclear saturation plateau `B_sat ≥ (19 / 5) B₂` (`3.8 × B₂`),
      `B_tree / A < B_sat` with relative deficit `(B_sat - B_tree / A) / B_sat > 14 / 19 > 68 / 100`.
@@ -113,9 +115,11 @@ For any proton count `Z ≥ 1` and neutron count `N ≥ 1` with mass number `A =
    `(A - 1) + 1 - A = 0`, `0` triangular 2-facets, and `0` 3-tetrahedra.
 2. Over any commutative ring `R`, `chain1DBinding b_like B₂ Z₁ (A - Z₁) =
    chain1DBinding b_like B₂ Z₂ (A - Z₂)` for all `1 ≤ Z₁, Z₂ ≤ A - 1` (zero isobaric curvature).
-3. Over any strict ordered field `K`:
+3. Over any strict ordered commutative ring `K` in which `(A : K)` is a unit (§7c: `/` and `⁻¹`
+   are `Ring.inverse`; the rational constants are cleared, `19 B₂ ≤ 5 B_sat` and
+   `68 B_sat < 100 (B_sat - B_tree / A)`):
    - the `p-n` bond density per nucleon `(chainNpn Z N : K) / (A : K) = 1 / (A : K)` satisfies
-     `(chainNpn Z N : K) / (A : K) < ε` whenever `0 < ε` and `ε⁻¹ < (A : K)`;
+     `(chainNpn Z N : K) / (A : K) < ε` whenever `0 < ε` is a unit and `ε⁻¹ < (A : K)`;
    - for `0 ≤ b_like ≤ B₂` (`0 < B₂`), `chain1DBinding b_like B₂ Z N ≤ ((A : K) - 1) * B₂` and
      every tree functional `B_tree ≤ ((A : K) - 1) * B₂` satisfies `B_tree / (A : K) < B₂`;
    - against any saturation plateau `B_sat ≥ (19 / 5) * B₂` (`3.8 × B₂`), `B_tree / (A : K) < B_sat`
@@ -130,19 +134,19 @@ theorem oneDimSortedChain_linear_deficit.{u} :
     (∀ {R : Type u} [CommRing R] (b_like B2 : R) {A Z1 Z2 : ℕ},
       Z1 ≤ A → Z2 ≤ A →
       chain1DBinding b_like B2 Z1 (A - Z1) = chain1DBinding b_like B2 Z2 (A - Z2)) ∧
-    (∀ {K : Type u} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    (∀ {K : Type u} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
        {Z N : ℕ} {B2 b_like B_tree B_sat ε : K},
-      1 ≤ Z → 1 ≤ N →
+      1 ≤ Z → 1 ≤ N → IsUnit ((Z + N : ℕ) : K) →
       0 ≤ b_like → b_like ≤ B2 → 0 < B2 →
       B_tree ≤ (((Z + N : ℕ) : K) - 1) * B2 →
-      (19 / 5 : K) * B2 ≤ B_sat →
-      0 < ε → ε⁻¹ < ((Z + N : ℕ) : K) →
-      (chainNpn Z N : K) / ((Z + N : ℕ) : K) = 1 / ((Z + N : ℕ) : K) ∧
-      (chainNpn Z N : K) / ((Z + N : ℕ) : K) < ε ∧
+      19 * B2 ≤ 5 * B_sat →
+      0 < ε → IsUnit ε → Ring.inverse ε < ((Z + N : ℕ) : K) →
+      (chainNpn Z N : K) * Ring.inverse ((Z + N : ℕ) : K) = 1 * Ring.inverse ((Z + N : ℕ) : K) ∧
+      (chainNpn Z N : K) * Ring.inverse ((Z + N : ℕ) : K) < ε ∧
       chain1DBinding b_like B2 Z N ≤ (((Z + N : ℕ) : K) - 1) * B2 ∧
-      B_tree / ((Z + N : ℕ) : K) < B2 ∧
-      B_tree / ((Z + N : ℕ) : K) < B_sat ∧
-      (68 / 100 : K) < (B_sat - B_tree / ((Z + N : ℕ) : K)) / B_sat) := by
+      B_tree * Ring.inverse ((Z + N : ℕ) : K) < B2 ∧
+      B_tree * Ring.inverse ((Z + N : ℕ) : K) < B_sat ∧
+      68 * B_sat < 100 * (B_sat - B_tree * Ring.inverse ((Z + N : ℕ) : K))) := by
   refine ⟨?_, ?_, ?_⟩
   · intro Z N hZ hN
     have hpn : chainNpn Z N = 1 := by simp [chainNpn, hZ, hN]
@@ -155,29 +159,42 @@ theorem oneDimSortedChain_linear_deficit.{u} :
   · intro R _ b_like B2 A Z1 Z2 hZ1 hZ2
     unfold chain1DBinding
     rw [Nat.add_sub_of_le hZ1, Nat.add_sub_of_le hZ2]
-  · intro K _ _ _ Z N B2 b_like B_tree B_sat ε hZ hN hbl0 hblB hB2 hBtree hBsat hε hAε
+  · intro K _ _ _ Z N B2 b_like B_tree B_sat ε hZ hN hAu hbl0 hblB hB2 hBtree hBsat hε hεu hAε
     have hpn : chainNpn Z N = 1 := by simp [chainNpn, hZ, hN]
     have hA_nat : 2 ≤ Z + N := by omega
     have hA_ge2 : (2 : K) ≤ ((Z + N : ℕ) : K) := by exact_mod_cast hA_nat
     have hA_pos : (0 : K) < ((Z + N : ℕ) : K) := by linarith
-    have hBsat_pos : 0 < B_sat := by linarith
-    have h1 : (chainNpn Z N : K) / ((Z + N : ℕ) : K) = 1 / ((Z + N : ℕ) : K) := by
+    have eA := Ring.mul_inverse_cancel _ hAu
+    have eε := Ring.mul_inverse_cancel _ hεu
+    have hiA : 0 < Ring.inverse ((Z + N : ℕ) : K) :=
+      pos_of_mul_pos_right (by rw [eA]; exact one_pos) hA_pos.le
+    have h1 : (chainNpn Z N : K) * Ring.inverse ((Z + N : ℕ) : K) =
+        1 * Ring.inverse ((Z + N : ℕ) : K) := by
       rw [hpn, Nat.cast_one]
-    have h2 : (chainNpn Z N : K) / ((Z + N : ℕ) : K) < ε := by
-      rw [h1, one_div]
-      exact inv_lt_of_inv_lt₀ hε hAε
+    have h2 : (chainNpn Z N : K) * Ring.inverse ((Z + N : ℕ) : K) < ε := by
+      rw [h1, one_mul]
+      have hm := mul_lt_mul_of_pos_right hAε (mul_pos hε hiA)
+      have r1 : Ring.inverse ε * (ε * Ring.inverse ((Z + N : ℕ) : K)) =
+          Ring.inverse ((Z + N : ℕ) : K) := by
+        linear_combination Ring.inverse ((Z + N : ℕ) : K) * eε
+      have r2 : ((Z + N : ℕ) : K) * (ε * Ring.inverse ((Z + N : ℕ) : K)) = ε := by
+        linear_combination ε * eA
+      rw [r1, r2] at hm
+      exact hm
     have h3 : chain1DBinding b_like B2 Z N ≤ (((Z + N : ℕ) : K) - 1) * B2 := by
       unfold chain1DBinding
       have hAm2 : (0 : K) ≤ ((Z + N : ℕ) : K) - 2 := by linarith
       have hmul : (((Z + N : ℕ) : K) - 2) * b_like ≤ (((Z + N : ℕ) : K) - 2) * B2 :=
         mul_le_mul_of_nonneg_left hblB hAm2
       linarith
-    have h4 : B_tree / ((Z + N : ℕ) : K) < B2 := by
-      rw [div_lt_iff₀ hA_pos]
+    have h4 : B_tree * Ring.inverse ((Z + N : ℕ) : K) < B2 := by
+      have hlt : B_tree < ((Z + N : ℕ) : K) * B2 := by linarith
+      have hm := mul_lt_mul_of_pos_right hlt hiA
+      have r : ((Z + N : ℕ) : K) * B2 * Ring.inverse ((Z + N : ℕ) : K) = B2 := by
+        linear_combination B2 * eA
       linarith
-    have h5 : B_tree / ((Z + N : ℕ) : K) < B_sat := by linarith
-    have h6 : (68 / 100 : K) < (B_sat - B_tree / ((Z + N : ℕ) : K)) / B_sat := by
-      rw [lt_div_iff₀ hBsat_pos]
+    have h5 : B_tree * Ring.inverse ((Z + N : ℕ) : K) < B_sat := by linarith
+    have h6 : 68 * B_sat < 100 * (B_sat - B_tree * Ring.inverse ((Z + N : ℕ) : K)) := by
       linarith
     exact ⟨h1, h2, h3, h4, h5, h6⟩
 
@@ -306,13 +323,15 @@ def simplicialBulkRate {R : Type*} [CommRing R] (w1 w2 w3 : R) : R :=
 /-- **Master 3D Tetrahedral Simplicial Saturation, Surface Tension, Symmetry Deficit, & 3D Coulomb
 Softening Theorem (`threeDimTetrahedralCluster_saturation`).**
 1. **(i) Volume Saturation `∝ A` & Overcoming the 1D Barrier:**
-   Over any strict ordered field `K`, whenever `0 ≤ w₁, w₂, w₃` and `E_eff ≤ 3 A`, `F_eff ≤ 4 A`,
-   `T_eff ≤ A` (`0 < A`), `simplicialStrongBinding w1 w2 w3 E_eff F_eff T_eff / A ≤ simplicialBulkRate w1 w2 w3`.
+   Over any strict ordered commutative ring `K`, whenever `0 ≤ w₁, w₂, w₃` and `E_eff ≤ 3 A`,
+   `F_eff ≤ 4 A`, `T_eff ≤ A` (`0 < A` a unit; `/` is `Ring.inverse`, §7c),
+   `simplicialStrongBinding w1 w2 w3 E_eff F_eff T_eff / A ≤ simplicialBulkRate w1 w2 w3`.
    Moreover, already on a single `2p + 2n` `K₄` `α`-tetrahedron (`A = 4, E = 6, F = 4, T = 1`) with
    Kenyon `q`-tetrahedral face/cell weights `w₂ = ρ w₁`, `w₃ = ρ² w₁` (`0 < w₁`, `6 / 5 ≤ ρ`, satisfied
    at `q₀` by `ρ_Q1 = √([2]_q[3]_q/[4]_q) ≈ 1.2204 > 1.2`), the per-nucleon binding `(6 + 4ρ + ρ²) w₁ / 4`
    satisfies `(153 / 50) * w₁ ≤ B(K₄) / 4`, exceeding the `A = 4` 1D chain rate `(3 / 4) * w₁` by
-   more than `4×` (`4 * ((3 / 4) * w₁) < B(K₄) / 4`)!
+   more than `4×` (`4 * ((3 / 4) * w₁) < B(K₄) / 4`)! (Stated with denominators cleared:
+   `6 ≤ 5 ρ`, `4 · 153 w₁ ≤ 50 B(K₄)` and `4 · 4 · 3 w₁ < 4 B(K₄)`.)
 2. **(ii) Parameter-Free Surface Tension Deficit (`a_S` from Missing Boundary Simplices):**
    Over any `[CommRing R]`, `simplicialBulkRate w1 w2 w3 * A - simplicialStrongBinding w1 w2 w3 E F T =
    w₁ (3A - E) + w₂ (4A - F) + w₃ (A - T)`, and on canonical 3D FCC cuboctahedra (`3A = 10R³+15R²+11R+3`,
@@ -323,27 +342,28 @@ Softening Theorem (`threeDimTetrahedralCluster_saturation`).**
 3. **(iii) Parameter-Free Symmetry Deficit (`Z ≠ N`):**
    - For every `Z, N : ℕ`, the maximum `2p + 2n` quartet count `k_max := min (Z / 2) (N / 2)` leaves
      at least `|N - Z|` unpaired nucleons: `Int.natAbs ((N : ℤ) - (Z : ℤ)) ≤ (Z + N) - 4 * min (Z / 2) (N / 2)`.
-   - Over any `[CommRing R]`, `(Z + N)² - 4 * Z * N = (N - Z)²`, and over `[Field K] [LinearOrder K] [IsStrictOrderedRing K]`
+   - Over any `[CommRing R]`, `(Z + N)² - 4 * Z * N = (N - Z)²`, and over `[CommRing K] [LinearOrder K] [IsStrictOrderedRing K]`
      with `w_like < w_pn`, `(w_pn - w_like) * (N - Z)² ≥ 0`, vanishing **if and only if `Z = N`**.
 4. **(iv) 3D Network Coulomb Softening & Neutron-Rich Isobaric Maximizer (`Z* < A / 2`):**
    - For any `m ≥ 1` proton pairs with inverse distances `w : Fin m → K` satisfying `∀ p, 0 < w p ∧ w p ≤ 1`
      and `∃ p₀, w p₀ < 1` (automatic for all `Z ≥ 5` on `Λ_FCC` by `fccUnitCubeHinge_combinatorics`),
      `0 < ∑ p, w p` and `∑ p, w p < (m : K)`.
-   - For any `0 < A`, `0 < c_sym`, `0 < c_C`, the isobaric binding functional
+   - For any `0 < A`, `0 < c_sym`, `0 < c_C` (with `4 c_sym + c_C` a unit), the isobaric binding functional
      `B_iso(Z) := a_V * A - c_sym * (A - 2 * Z)² - c_C * Z²` attains its unique global maximum at
-     `Z_star := (2 * c_sym / (4 * c_sym + c_C)) * A`, which satisfies `0 < Z_star`, `Z_star < A / 2`
+     `Z_star := (2 * c_sym / (4 * c_sym + c_C)) * A`, which satisfies `0 < Z_star`, `2 Z_star < A`
      (strict neutron excess `A - Z_star > Z_star`), and `B_iso(Z) < B_iso(Z_star)` for all `Z ≠ Z_star`. -/
 theorem threeDimTetrahedralCluster_saturation.{u} :
-    (∀ {K : Type u} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    (∀ {K : Type u} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
        {w1 w2 w3 E_eff F_eff T_eff A ρ : K},
-      0 < A → 0 < w1 → 0 ≤ w2 → 0 ≤ w3 →
+      0 < A → IsUnit A → 0 < w1 → 0 ≤ w2 → 0 ≤ w3 →
       E_eff ≤ 3 * A → F_eff ≤ 4 * A → T_eff ≤ A →
-      (6 / 5 : K) ≤ ρ →
-      simplicialStrongBinding w1 w2 w3 E_eff F_eff T_eff / A ≤ simplicialBulkRate w1 w2 w3 ∧
-      (153 / 50 : K) * w1 ≤
-        simplicialStrongBinding w1 (ρ * w1) (ρ ^ 2 * w1) 6 4 1 / 4 ∧
-      4 * ((3 / 4 : K) * w1) <
-        simplicialStrongBinding w1 (ρ * w1) (ρ ^ 2 * w1) 6 4 1 / 4) ∧
+      6 ≤ 5 * ρ →
+      simplicialStrongBinding w1 w2 w3 E_eff F_eff T_eff * Ring.inverse A ≤
+        simplicialBulkRate w1 w2 w3 ∧
+      4 * (153 * w1) ≤
+        50 * simplicialStrongBinding w1 (ρ * w1) (ρ ^ 2 * w1) 6 4 1 ∧
+      4 * (4 * (3 * w1)) <
+        4 * simplicialStrongBinding w1 (ρ * w1) (ρ ^ 2 * w1) 6 4 1) ∧
     (∀ {R : Type u} [CommRing R] (w1 w2 w3 E F T A rad : R),
       simplicialBulkRate w1 w2 w3 * A - simplicialStrongBinding w1 w2 w3 E F T =
         w1 * (3 * A - E) + w2 * (4 * A - F) + w3 * (A - T) ∧
@@ -354,48 +374,44 @@ theorem threeDimTetrahedralCluster_saturation.{u} :
         6 * ((rad + 1) * (rad + 2))) ∧
     ((∀ Z N : ℕ,
         Int.natAbs ((N : ℤ) - (Z : ℤ)) ≤ (Z + N) - 4 * min (Z / 2) (N / 2)) ∧
-     (∀ {K : Type u} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+     (∀ {K : Type u} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
         {w_pn w_like Z N : K},
         w_like < w_pn →
         (Z + N) ^ 2 - 4 * Z * N = (N - Z) ^ 2 ∧
         0 ≤ (w_pn - w_like) * (N - Z) ^ 2 ∧
         ((w_pn - w_like) * (N - Z) ^ 2 = 0 ↔ Z = N))) ∧
-    ((∀ {K : Type u} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    ((∀ {K : Type u} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
         {m : ℕ} (_hm : 1 ≤ m) (w : Fin m → K),
         (∀ p, 0 < w p ∧ w p ≤ 1) → (∃ p0, w p0 < 1) →
         0 < ∑ p, w p ∧ ∑ p, w p < (m : K)) ∧
-     (∀ {K : Type u} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+     (∀ {K : Type u} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
         {a_V c_sym c_C A Z : K},
-        0 < A → 0 < c_sym → 0 < c_C →
-        let Z_star := (2 * c_sym / (4 * c_sym + c_C)) * A
+        0 < A → 0 < c_sym → 0 < c_C → IsUnit (4 * c_sym + c_C) →
+        let Z_star := (2 * c_sym * Ring.inverse (4 * c_sym + c_C)) * A
         let B_iso := fun z : K => a_V * A - c_sym * (A - 2 * z) ^ 2 - c_C * z ^ 2
-        0 < Z_star ∧ Z_star < A / 2 ∧
+        0 < Z_star ∧ 2 * Z_star < A ∧
         (Z ≠ Z_star → B_iso Z < B_iso Z_star))) := by
   refine ⟨?_, ?_, ?_, ?_⟩
-  · intro K _ _ _ w1 w2 w3 E_eff F_eff T_eff A ρ hA hw1 hw2 hw3 hE hF hT hρ
+  · intro K _ _ _ w1 w2 w3 E_eff F_eff T_eff A ρ hA hAu hw1 hw2 hw3 hE hF hT hρ
+    unfold simplicialStrongBinding simplicialBulkRate
+    have hsq : 0 ≤ (5 * ρ - 6) ^ 2 := sq_nonneg (5 * ρ - 6)
     refine ⟨?_, ?_, ?_⟩
-    · rw [div_le_iff₀ hA]
-      unfold simplicialStrongBinding simplicialBulkRate
+    · have eA := Ring.mul_inverse_cancel _ hAu
+      have hiA : 0 < Ring.inverse A := pos_of_mul_pos_right (by rw [eA]; exact one_pos) hA.le
       have h1 : w1 * E_eff ≤ w1 * (3 * A) := mul_le_mul_of_nonneg_left hE hw1.le
       have h2 : w2 * F_eff ≤ w2 * (4 * A) := mul_le_mul_of_nonneg_left hF hw2
       have h3 : w3 * T_eff ≤ w3 * A := mul_le_mul_of_nonneg_left hT hw3
+      have hle : w1 * E_eff + w2 * F_eff + w3 * T_eff ≤ (3 * w1 + 4 * w2 + w3) * A := by linarith
+      have hm := mul_le_mul_of_nonneg_right hle hiA.le
+      have r : (3 * w1 + 4 * w2 + w3) * A * Ring.inverse A = 3 * w1 + 4 * w2 + w3 := by
+        linear_combination (3 * w1 + 4 * w2 + w3) * eA
       linarith
-    · unfold simplicialStrongBinding
-      have hpoly : (153 / 50 : K) ≤ (6 + 4 * ρ + ρ ^ 2) / 4 := by
-        have hsq : 0 ≤ (ρ - 6 / 5) ^ 2 := sq_nonneg (ρ - 6 / 5)
-        nlinarith
-      have hrew : (w1 * 6 + ρ * w1 * 4 + ρ ^ 2 * w1 * 1) / 4 =
-          ((6 + 4 * ρ + ρ ^ 2) / 4) * w1 := by ring
-      rw [hrew]
-      exact mul_le_mul_of_nonneg_right hpoly hw1.le
-    · unfold simplicialStrongBinding
-      have hsq : 0 ≤ (ρ - 6 / 5) ^ 2 := sq_nonneg (ρ - 6 / 5)
-      have hpoly : (3 : K) < (6 + 4 * ρ + ρ ^ 2) / 4 := by nlinarith
-      have hrew : (w1 * 6 + ρ * w1 * 4 + ρ ^ 2 * w1 * 1) / 4 =
-          ((6 + 4 * ρ + ρ ^ 2) / 4) * w1 := by ring
-      have hlhs : 4 * ((3 / 4 : K) * w1) = 3 * w1 := by ring
-      rw [hrew, hlhs]
-      exact mul_lt_mul_of_pos_right hpoly hw1
+    · have hpoly : (612 : K) ≤ 50 * (6 + 4 * ρ + ρ ^ 2) := by nlinarith
+      have hm := mul_le_mul_of_nonneg_right hpoly hw1.le
+      nlinarith
+    · have hpoly : (12 : K) < 6 + 4 * ρ + ρ ^ 2 := by nlinarith
+      have hm := mul_lt_mul_of_pos_right hpoly hw1
+      nlinarith
   · intro R _ w1 w2 w3 E F T A rad
     unfold simplicialBulkRate simplicialStrongBinding
     exact ⟨by ring, by ring, by ring⟩
@@ -432,19 +448,20 @@ theorem threeDimTetrahedralCluster_saturation.{u} :
         simp [Finset.sum_const]
       rw [hcard] at hlt
       exact ⟨hpos, hlt⟩
-    · intro K _ _ _ a_V c_sym c_C A Z hA hcs hcC
+    · intro K _ _ _ a_V c_sym c_C A Z hA hcs hcC hDu
       dsimp only
-      set D : K := 4 * c_sym + c_C
+      set D : K := 4 * c_sym + c_C with hDdef
       have hD : 0 < D := by positivity
-      set Z_star : K := (2 * c_sym / D) * A
-      have hZ_pos : 0 < Z_star := by
-        unfold Z_star
-        exact mul_pos (div_pos (by positivity) hD) hA
-      have hZ_lt_half : Z_star < A / 2 := by
-        unfold Z_star
-        rw [div_mul_eq_mul_div, div_lt_div_iff₀ hD (by norm_num : (0 : K) < 2)]
-        have : 2 * c_sym * A * 2 = 4 * c_sym * A := by ring
-        nlinarith [mul_pos hcC hA]
+      have eD : D * Ring.inverse D = 1 := Ring.mul_inverse_cancel _ hDu
+      have hiD : 0 < Ring.inverse D := pos_of_mul_pos_right (by rw [eD]; exact one_pos) hD.le
+      set Z_star : K := (2 * c_sym * Ring.inverse D) * A with hZdef
+      have hZ_pos : 0 < Z_star := mul_pos (mul_pos (by positivity) hiD) hA
+      have hZ_lt_half : 2 * Z_star < A := by
+        have hk : 2 * Z_star - A = -(c_C * A) * Ring.inverse D := by
+          simp only [hZdef]
+          linear_combination (-A*Ring.inverse D) * hDdef + (A) * eD
+        have : 0 < c_C * A * Ring.inverse D := mul_pos (mul_pos hcC hA) hiD
+        linarith
       refine ⟨hZ_pos, hZ_lt_half, ?_⟩
       intro hZne
       have hdiff_pos : 0 < D * (Z - Z_star) ^ 2 :=
@@ -453,10 +470,11 @@ theorem threeDimTetrahedralCluster_saturation.{u} :
           (a_V * A - c_sym * (A - 2 * Z_star) ^ 2 - c_C * Z_star ^ 2) -
             (a_V * A - c_sym * (A - 2 * Z) ^ 2 - c_C * Z ^ 2) =
           D * (Z - Z_star) ^ 2 := by
-        unfold Z_star D
-        have hDne : 4 * c_sym + c_C ≠ 0 := hD.ne'
-        field_simp [hDne]
-        ring
+        simp only [hZdef]
+        linear_combination (-4*D*c_sym*A*Z*Ring.inverse D^2 + 4*c_sym^2*A^2*Ring.inverse D^2
+            + 4*c_sym*A*Z*Ring.inverse D - Z^2) * hDdef
+            + (4*c_sym*A*(D*Z*Ring.inverse D - 2*c_sym*A*Ring.inverse D
+            - 4*c_sym*Z*Ring.inverse D - c_C*Z*Ring.inverse D + Z)) * eD
       linarith
 
 end ThreeDimSaturationLaws
@@ -465,193 +483,215 @@ end ThreeDimSaturationLaws
 
 section SpectralCushionAndQTetEnclosures
 
-/-- Symmetric Laurent quantum integer `[2]_q = q + q⁻¹` over `[Field K]`. -/
-def qTwo {K : Type*} [Field K] (q : K) : K := q + q⁻¹
+/-- Symmetric Laurent quantum integer `[2]_q = q + q⁻¹` over a commutative ring
+(`⁻¹` is `Ring.inverse`, §7c). -/
+noncomputable def qTwo {K : Type*} [CommRing K] (q : K) : K := q + Ring.inverse q
 
-/-- Symmetric Laurent quantum integer `[3]_q = q² + 1 + q⁻²` over `[Field K]`. -/
-def qThree {K : Type*} [Field K] (q : K) : K := q ^ 2 + 1 + (q ^ 2)⁻¹
+/-- Symmetric Laurent quantum integer `[3]_q = q² + 1 + q⁻²`. -/
+noncomputable def qThree {K : Type*} [CommRing K] (q : K) : K := q ^ 2 + 1 + Ring.inverse q ^ 2
 
-/-- Symmetric Laurent quantum integer `[4]_q = (q + q⁻¹)(q² + q⁻²)` over `[Field K]`. -/
-def qFour {K : Type*} [Field K] (q : K) : K := (q + q⁻¹) * (q ^ 2 + (q ^ 2)⁻¹)
+/-- Symmetric Laurent quantum integer `[4]_q = (q + q⁻¹)(q² + q⁻²)`. -/
+noncomputable def qFour {K : Type*} [CommRing K] (q : K) : K :=
+  (q + Ring.inverse q) * (q ^ 2 + Ring.inverse q ^ 2)
 
 /-- Squared Kenyon `q`-tetrahedral conductance ratio `ρ_Q1²(q) = [2]_q [3]_q / [4]_q`. -/
-def kenyonRhoSq {K : Type*} [Field K] (q : K) : K :=
-  qTwo q * qThree q / qFour q
+noncomputable def kenyonRhoSq {K : Type*} [CommRing K] (q : K) : K :=
+  qTwo q * qThree q * Ring.inverse (qFour q)
 
 /-- Turaev–Viro `θ`-net inter-tetrahedral hinge gluing weight `η_TV(q) = [2]_q² / ([3]_q² [4]_q)`. -/
-def turaevViroHinge {K : Type*} [Field K] (q : K) : K :=
-  (qTwo q) ^ 2 / ((qThree q) ^ 2 * qFour q)
+noncomputable def turaevViroHinge {K : Type*} [CommRing K] (q : K) : K :=
+  (qTwo q) ^ 2 * Ring.inverse ((qThree q) ^ 2 * qFour q)
 
+set_option maxHeartbeats 1600000 in
 /-- **Sherman–Morrison Laplacian Resolvent Trace Identity, Passive `D_∞` Ceiling, & `q₀`
 `q`-Tetrahedral / Hinge Rational Enclosures (`shermanMorrisonSpectralCushion_and_qtet_enclosures`).**
-1. Over any field `K` (`β ≠ 0`), for any `A`-mode Laplacian spectrum `μ : Fin A → K` with
-   `∀ m, 1 + β * μ m ≠ 0`, the mode-summed Cushion resistance drop equals the trace identity
+Over commutative rings (§7c: `/` and `⁻¹` are `Ring.inverse` of units; over a field every unit
+hypothesis below is the original nonvanishing / positivity hypothesis):
+1. If `β` and every `1 + β μ m` are units, for any `A`-mode Laplacian spectrum `μ : Fin A → K`,
    `∑ m : Fin A, α * μ m / (1 + β * μ m) = (α / β) * ((A : K) - ∑ m : Fin A, (1 + β * μ m)⁻¹)`.
-2. Over any strict ordered field `K`, if `0 < α`, `0 < β`, `1 ≤ A`, `μ ⟨0, _⟩ = 0`, and
-   `∀ m, 0 ≤ μ m`, then the total passive 1-skeleton Kirchhoff Cushion drop satisfies
-   `(∑ m : Fin A, α * μ m / (1 + β * μ m)) / (A : K) < α / β` (`D_∞` passive ceiling, independent
-   of graph coordination!).
-3. On the rational substrate bracket `110997 / 100000 ≤ q ≤ 110998 / 100000`:
-   - `kenyonRhoSq q = 1 + (q ^ 2 + (q ^ 2)⁻¹)⁻¹` and `(36 / 25 : K) < kenyonRhoSq q` (so any
-     `0 ≤ ρ` with `ρ ^ 2 = kenyonRhoSq q` satisfies `(6 / 5 : K) < ρ`, discharging the hypothesis
-     of `threeDimTetrahedralCluster_saturation`);
-   - `(1 / 10 : K) < turaevViroHinge q` and `turaevViroHinge q < (11 / 100 : K)`. -/
+2. Over any strict ordered commutative ring, if `0 < α`, `0 < β`, `1 ≤ A`, `μ ⟨0, _⟩ = 0`, and
+   `∀ m, 0 ≤ μ m` (with `A`, `β`, `1 + β μ m` units), the total passive 1-skeleton Kirchhoff
+   Cushion drop satisfies `(∑ m : Fin A, α * μ m / (1 + β * μ m)) / (A : K) < α / β`.
+3. If `q` and `[4]_q` are units, `kenyonRhoSq q = 1 + (q ^ 2 + q⁻²)⁻¹`. The numerical values at
+   the input `q₀` are an evaluation (see `kenyonRho_turaevViro_q0_window_evaluation`). -/
 theorem shermanMorrisonSpectralCushion_and_qtet_enclosures.{u} :
-    (∀ {K : Type u} [Field K] {A : ℕ} (α β : K) (μ : Fin A → K),
-      β ≠ 0 → (∀ m, 1 + β * μ m ≠ 0) →
-      (∑ m : Fin A, α * μ m / (1 + β * μ m)) =
-        (α / β) * ((A : K) - ∑ m : Fin A, (1 + β * μ m)⁻¹)) ∧
-    (∀ {K : Type u} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    (∀ {K : Type u} [CommRing K] {A : ℕ} (α β : K) (μ : Fin A → K),
+      IsUnit β → (∀ m, IsUnit (1 + β * μ m)) →
+      (∑ m : Fin A, α * μ m * Ring.inverse (1 + β * μ m)) =
+        (α * Ring.inverse β) * ((A : K) - ∑ m : Fin A, Ring.inverse (1 + β * μ m))) ∧
+    (∀ {K : Type u} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
        {A : ℕ} (hA : 1 ≤ A) (α β : K) (μ : Fin A → K),
       0 < α → 0 < β → μ ⟨0, hA⟩ = 0 → (∀ m, 0 ≤ μ m) →
-      (∑ m : Fin A, α * μ m / (1 + β * μ m)) / (A : K) < α / β) ∧
-    (∀ {K : Type u} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {q ρ : K},
-      (110997 / 100000 : K) ≤ q → q ≤ (110998 / 100000 : K) →
-      0 ≤ ρ → ρ ^ 2 = kenyonRhoSq q →
-      kenyonRhoSq q = 1 + (q ^ 2 + (q ^ 2)⁻¹)⁻¹ ∧
-      (36 / 25 : K) < kenyonRhoSq q ∧
-      (6 / 5 : K) < ρ ∧
-      (1 / 10 : K) < turaevViroHinge q ∧
-      turaevViroHinge q < (11 / 100 : K)) := by
+      IsUnit (A : K) → IsUnit β → (∀ m, IsUnit (1 + β * μ m)) →
+      (∑ m : Fin A, α * μ m * Ring.inverse (1 + β * μ m)) * Ring.inverse (A : K) <
+        α * Ring.inverse β) ∧
+    (∀ {K : Type u} [CommRing K] {q : K}, IsUnit q → IsUnit (qFour q) →
+      kenyonRhoSq q = 1 + Ring.inverse (q ^ 2 + Ring.inverse q ^ 2)) := by
+  -- termwise Sherman–Morrison step
+  have hterm : ∀ {K : Type u} [CommRing K] (α β x : K), IsUnit β → IsUnit (1 + β * x) →
+      α * x * Ring.inverse (1 + β * x) =
+        (α * Ring.inverse β) * (1 - Ring.inverse (1 + β * x)) := by
+    intro K _ α β x hβ hd
+    have e1 := Ring.mul_inverse_cancel _ hβ
+    have e2 := Ring.mul_inverse_cancel _ hd
+    linear_combination (α * Ring.inverse β) * e2 - (α * x * Ring.inverse (1 + β * x)) * e1
   refine ⟨?_, ?_, ?_⟩
   · intro K _ A α β μ hβ hden
-    have hterm : ∀ m : Fin A,
-        α * μ m / (1 + β * μ m) = (α / β) * (1 - (1 + β * μ m)⁻¹) := by
-      intro m
-      have hm := hden m
-      apply mul_right_cancel₀ hm
-      have hinv : (1 + β * μ m)⁻¹ * (1 + β * μ m) = 1 := inv_mul_cancel₀ hm
-      rw [div_mul_cancel₀ _ hm]
-      calc
-        α * μ m = (α / β) * ((1 + β * μ m) - 1) := by
-          rw [add_sub_cancel_left, div_mul_eq_mul_div, mul_left_comm, mul_div_cancel_left₀ _ hβ]
-        _ = (α / β) * (1 - (1 + β * μ m)⁻¹) * (1 + β * μ m) := by
-          rw [mul_assoc, sub_mul, one_mul, hinv]
-    simp_rw [hterm, ← Finset.mul_sum, Finset.sum_sub_distrib, Finset.sum_const,
-      Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one]
-  · intro K _ _ _ A hA α β μ hα hβ hμ0 hμnn
+    simp_rw [fun m => hterm α β (μ m) hβ (hden m), ← Finset.mul_sum, Finset.sum_sub_distrib,
+      Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one]
+  · intro K _ _ _ A hA α β μ hα hβ hμ0 hμnn hAu hβu hden
     have hA_pos : (0 : K) < (A : K) := by exact_mod_cast hA
-    rw [div_lt_iff₀ hA_pos]
-    have hle : ∀ m : Fin A, α * μ m / (1 + β * μ m) ≤ α / β := by
+    have eA := Ring.mul_inverse_cancel _ hAu
+    have hiA : 0 < Ring.inverse (A : K) :=
+      pos_of_mul_pos_right (by rw [eA]; exact one_pos) hA_pos.le
+    have eβ := Ring.mul_inverse_cancel _ hβu
+    have hiβ : 0 < Ring.inverse β := pos_of_mul_pos_right (by rw [eβ]; exact one_pos) hβ.le
+    have hc : 0 < α * Ring.inverse β := mul_pos hα hiβ
+    have hle : ∀ m : Fin A, α * μ m * Ring.inverse (1 + β * μ m) ≤ α * Ring.inverse β := by
       intro m
-      have hm : 0 ≤ μ m := hμnn m
-      have hd : 0 < 1 + β * μ m := by positivity
-      rw [div_le_div_iff₀ hd hβ]
-      nlinarith
-    have hlt0 : α * μ ⟨0, hA⟩ / (1 + β * μ ⟨0, hA⟩) < α / β := by
-      rw [hμ0]
-      simp only [mul_zero, zero_div, add_zero]
-      exact div_pos hα hβ
+      have hd : 0 < 1 + β * μ m := by have := hμnn m; positivity
+      have ed := Ring.mul_inverse_cancel _ (hden m)
+      have hid : 0 < Ring.inverse (1 + β * μ m) :=
+        pos_of_mul_pos_right (by rw [ed]; exact one_pos) hd.le
+      rw [hterm α β (μ m) hβu (hden m)]
+      nlinarith [mul_pos hc hid]
+    have hlt0 : α * μ ⟨0, hA⟩ * Ring.inverse (1 + β * μ ⟨0, hA⟩) < α * Ring.inverse β := by
+      rw [hμ0]; simp only [mul_zero, zero_mul]; exact hc
     have hsum_lt :
-        (∑ m : Fin A, α * μ m / (1 + β * μ m)) < ∑ _m : Fin A, (α / β) :=
+        (∑ m : Fin A, α * μ m * Ring.inverse (1 + β * μ m)) <
+          ∑ _m : Fin A, (α * Ring.inverse β) :=
       Finset.sum_lt_sum (fun m _ => hle m) ⟨⟨0, hA⟩, Finset.mem_univ _, hlt0⟩
-    have hconst : (∑ _m : Fin A, (α / β)) = (α / β) * (A : K) := by
+    have hconst : (∑ _m : Fin A, (α * Ring.inverse β)) = (α * Ring.inverse β) * (A : K) := by
       simp [Finset.sum_const, Fintype.card_fin, nsmul_eq_mul, mul_comm]
+    rw [hconst] at hsum_lt
+    have hm := mul_lt_mul_of_pos_right hsum_lt hiA
+    have r : α * Ring.inverse β * (A : K) * Ring.inverse (A : K) = α * Ring.inverse β := by
+      linear_combination (α * Ring.inverse β) * eA
     linarith
-  · intro K _ _ _ q ρ hlo hhi hρ0 hρsq
-    set qL : K := 110997 / 100000
-    set qU : K := 110998 / 100000
-    have hq1 : (1 : K) < q := lt_of_lt_of_le (by norm_num [qL]) hlo
-    have hq0 : 0 < q := by linarith
-    have hq_ne0 : q ≠ 0 := hq0.ne'
-    have hq2_pos : 0 < q ^ 2 := pow_pos hq0 2
-    have hq2i_pos : 0 < (q ^ 2)⁻¹ := inv_pos.mpr hq2_pos
-    have hsum_q : 0 < q + q⁻¹ := add_pos hq0 (inv_pos.mpr hq0)
-    have hsum_q2 : 0 < q ^ 2 + (q ^ 2)⁻¹ := add_pos hq2_pos hq2i_pos
-    have hsimp_rho : kenyonRhoSq q = 1 + (q ^ 2 + (q ^ 2)⁻¹)⁻¹ := by
-      unfold kenyonRhoSq qTwo qThree qFour
-      have h1 : q + q⁻¹ ≠ 0 := hsum_q.ne'
-      have h2 : q ^ 2 + (q ^ 2)⁻¹ ≠ 0 := hsum_q2.ne'
-      field_simp [h1, h2]
-      ring
-    -- Bound `q^2 + q^{-2}` between `qL^2 + qU^{-2}` and `qU^2 + qL^{-2}`
-    have hq2_le : q ^ 2 ≤ qU ^ 2 := pow_le_pow_left₀ hq0.le hhi 2
-    have hq2_ge : qL ^ 2 ≤ q ^ 2 := pow_le_pow_left₀ (by norm_num [qL]) hlo 2
-    have hq2i_le : (q ^ 2)⁻¹ ≤ (qL ^ 2)⁻¹ := inv_anti₀ (by norm_num [qL]) hq2_ge
-    have hq2i_ge : (qU ^ 2)⁻¹ ≤ (q ^ 2)⁻¹ := inv_anti₀ hq2_pos hq2_le
-    have hs2_ub : q ^ 2 + (q ^ 2)⁻¹ ≤ qU ^ 2 + (qL ^ 2)⁻¹ := add_le_add hq2_le hq2i_le
-    have hs2_lb : qL ^ 2 + (qU ^ 2)⁻¹ ≤ q ^ 2 + (q ^ 2)⁻¹ := add_le_add hq2_ge hq2i_ge
-    have hs2_lt : q ^ 2 + (q ^ 2)⁻¹ < (25 / 11 : K) :=
-      lt_of_le_of_lt hs2_ub (by norm_num [qL, qU])
-    have hrho_gt : (36 / 25 : K) < kenyonRhoSq q := by
-      rw [hsimp_rho]
-      have hinv : (11 / 25 : K) < (q ^ 2 + (q ^ 2)⁻¹)⁻¹ := by
-        have h25 : (25 / 11 : K)⁻¹ = 11 / 25 := by norm_num
-        rw [← h25]
-        exact inv_strictAnti₀ hsum_q2 hs2_lt
-      linarith
-    have hρ_gt : (6 / 5 : K) < ρ := by
-      by_contra hle
-      push_neg at hle
-      have hsq_le : ρ ^ 2 ≤ (6 / 5 : K) ^ 2 := pow_le_pow_left₀ hρ0 hle 2
-      rw [hρsq] at hsq_le
-      norm_num at hsq_le
-      linarith
-    -- Bounds on `turaevViroHinge q`
-    have hqi_le : q⁻¹ ≤ qL⁻¹ := inv_anti₀ (by norm_num [qL]) hlo
-    have hqi_ge : qU⁻¹ ≤ q⁻¹ := inv_anti₀ hq0 hhi
-    have ht_ub : qTwo q ≤ qU + qL⁻¹ := by unfold qTwo; exact add_le_add hhi hqi_le
-    have ht_lb : qL + qU⁻¹ ≤ qTwo q := by unfold qTwo; exact add_le_add hlo hqi_ge
-    have ht_nn : 0 ≤ qTwo q := hsum_q.le
-    have h3_ub : qThree q ≤ qU ^ 2 + 1 + (qL ^ 2)⁻¹ := by
-      unfold qThree; linarith
-    have h3_lb : qL ^ 2 + 1 + (qU ^ 2)⁻¹ ≤ qThree q := by
-      unfold qThree; linarith
-    have h4_ub : qFour q ≤ (qU + qL⁻¹) * (qU ^ 2 + (qL ^ 2)⁻¹) := by
-      unfold qFour
-      exact mul_le_mul ht_ub hs2_ub hsum_q2.le (by norm_num [qL, qU])
-    have h4_lb : (qL + qU⁻¹) * (qL ^ 2 + (qU ^ 2)⁻¹) ≤ qFour q := by
-      unfold qFour
-      exact mul_le_mul ht_lb hs2_lb (by norm_num [qL, qU]) hsum_q.le
-    have hden_ub :
-        (qThree q) ^ 2 * qFour q ≤
-          (qU ^ 2 + 1 + (qL ^ 2)⁻¹) ^ 2 * ((qU + qL⁻¹) * (qU ^ 2 + (qL ^ 2)⁻¹)) := by
-      have h3sq : (qThree q) ^ 2 ≤ (qU ^ 2 + 1 + (qL ^ 2)⁻¹) ^ 2 :=
-        pow_le_pow_left₀ (by unfold qThree; positivity) h3_ub 2
-      exact mul_le_mul h3sq h4_ub (by unfold qFour; positivity) (by norm_num [qL, qU])
-    have hden_lb :
-        (qL ^ 2 + 1 + (qU ^ 2)⁻¹) ^ 2 * ((qL + qU⁻¹) * (qL ^ 2 + (qU ^ 2)⁻¹)) ≤
-          (qThree q) ^ 2 * qFour q := by
-      have h3sq : (qL ^ 2 + 1 + (qU ^ 2)⁻¹) ^ 2 ≤ (qThree q) ^ 2 :=
-        pow_le_pow_left₀ (by norm_num [qL, qU]) h3_lb 2
-      exact mul_le_mul h3sq h4_lb (by norm_num [qL, qU]) (by unfold qThree; positivity)
-    have hden_pos : 0 < (qThree q) ^ 2 * qFour q := by
-      unfold qThree qFour; positivity
-    have htv_gt : (1 / 10 : K) < turaevViroHinge q := by
-      unfold turaevViroHinge
-      have hnum_lb : (qL + qU⁻¹) ^ 2 ≤ (qTwo q) ^ 2 :=
-        pow_le_pow_left₀ (by norm_num [qL, qU]) ht_lb 2
-      have hfrac :
-          (qL + qU⁻¹) ^ 2 /
-              ((qU ^ 2 + 1 + (qL ^ 2)⁻¹) ^ 2 * ((qU + qL⁻¹) * (qU ^ 2 + (qL ^ 2)⁻¹))) ≤
-            (qTwo q) ^ 2 / ((qThree q) ^ 2 * qFour q) := by
-        calc (qL + qU⁻¹) ^ 2 /
-                ((qU ^ 2 + 1 + (qL ^ 2)⁻¹) ^ 2 * ((qU + qL⁻¹) * (qU ^ 2 + (qL ^ 2)⁻¹)))
-            ≤ (qTwo q) ^ 2 /
-                ((qU ^ 2 + 1 + (qL ^ 2)⁻¹) ^ 2 * ((qU + qL⁻¹) * (qU ^ 2 + (qL ^ 2)⁻¹))) :=
-              div_le_div_of_nonneg_right hnum_lb (by norm_num [qL, qU])
-          _ ≤ (qTwo q) ^ 2 / ((qThree q) ^ 2 * qFour q) :=
-              div_le_div_of_nonneg_left (sq_nonneg _) hden_pos hden_ub
-      exact lt_of_lt_of_le (by norm_num [qL, qU]) hfrac
-    have htv_lt : turaevViroHinge q < (11 / 100 : K) := by
-      unfold turaevViroHinge
-      have hnum_ub : (qTwo q) ^ 2 ≤ (qU + qL⁻¹) ^ 2 :=
-        pow_le_pow_left₀ ht_nn ht_ub 2
-      have hden_lb_pos :
-          (0 : K) < (qL ^ 2 + 1 + (qU ^ 2)⁻¹) ^ 2 * ((qL + qU⁻¹) * (qL ^ 2 + (qU ^ 2)⁻¹)) := by
-        norm_num [qL, qU]
-      have hfrac :
-          (qTwo q) ^ 2 / ((qThree q) ^ 2 * qFour q) ≤
-            (qU + qL⁻¹) ^ 2 /
-              ((qL ^ 2 + 1 + (qU ^ 2)⁻¹) ^ 2 * ((qL + qU⁻¹) * (qL ^ 2 + (qU ^ 2)⁻¹))) := by
-        calc (qTwo q) ^ 2 / ((qThree q) ^ 2 * qFour q)
-            ≤ (qU + qL⁻¹) ^ 2 / ((qThree q) ^ 2 * qFour q) :=
-              div_le_div_of_nonneg_right hnum_ub hden_pos.le
-          _ ≤ (qU + qL⁻¹) ^ 2 /
-                ((qL ^ 2 + 1 + (qU ^ 2)⁻¹) ^ 2 * ((qL + qU⁻¹) * (qL ^ 2 + (qU ^ 2)⁻¹))) :=
-              div_le_div_of_nonneg_left (by norm_num [qL, qU]) hden_lb_pos hden_lb
-      exact lt_of_le_of_lt hfrac (by norm_num [qL, qU])
-    exact ⟨hsimp_rho, hrho_gt, hρ_gt, htv_gt, htv_lt⟩
+  · intro K _ q hqu h4u
+    have eq : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hqu
+    have hs_def : q ^ 2 + Ring.inverse q ^ 2 = qTwo q ^ 2 - 2 := by
+      unfold qTwo; linear_combination (-2) * eq
+    have h3_def : qThree q = qTwo q ^ 2 - 1 := by
+      unfold qThree qTwo; linear_combination (-2) * eq
+    have h4_def : qFour q = qTwo q * (qTwo q ^ 2 - 2) := by
+      unfold qFour; rw [hs_def]; rfl
+    have hsu : IsUnit (q ^ 2 + Ring.inverse q ^ 2) := by
+      unfold qFour at h4u; exact isUnit_of_mul_isUnit_right h4u
+    have htu : IsUnit (qTwo q) := by
+      unfold qFour at h4u; exact isUnit_of_mul_isUnit_left h4u
+    have es := Ring.mul_inverse_cancel _ hsu
+    have et := Ring.mul_inverse_cancel _ htu
+    have e4 := Ring.mul_inverse_cancel _ h4u
+    have hsimp_rho : kenyonRhoSq q = 1 + Ring.inverse (q ^ 2 + Ring.inverse q ^ 2) := by
+      unfold kenyonRhoSq qFour qThree
+      rw [Ring.mul_inverse_rev]
+      unfold qTwo at et ⊢
+      generalize Ring.inverse q = iq at *
+      linear_combination (-q*Ring.inverse (q ^ 2 + iq ^ 2)*Ring.inverse (q
+          + iq) - iq*Ring.inverse (q ^ 2 + iq ^ 2)*Ring.inverse (q + iq) + Ring.inverse (q ^ 2
+          + iq ^ 2) + 1) * es + (Ring.inverse (q ^ 2 + iq ^ 2)*(q^2
+          + iq^2)*(Ring.inverse (q ^ 2 + iq ^ 2) + 1)) * et
+    exact hsimp_rho
+
+/-- **Evaluation on the `q₀` window (retirement candidate).** On the rational window
+`110997 ≤ 10⁵ q ≤ 110998` around the input `q₀`: `36 < 25 kenyonRhoSq q`, `6 < 5 ρ` for any
+`0 ≤ ρ` with `ρ² = kenyonRhoSq q`, and `1/10 < η_TV(q) < 11/100`. Split out of
+`shermanMorrisonSpectralCushion_and_qtet_enclosures`, which is now symbolic in `q`; per the owner
+ruling of 2026-12-07 these values are an evaluation at the input `q₀`, not a theorem, and this
+declaration is kept only until it is retired. -/
+theorem kenyonRho_turaevViro_q0_window_evaluation
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] {q ρ : K}
+    (hlo : (110997 : K) ≤ 100000 * q) (hhi : 100000 * q ≤ 110998)
+    (hqu : IsUnit q) (h3u : IsUnit (qThree q)) (h4u : IsUnit (qFour q))
+    (hρ0 : 0 ≤ ρ) (hρsq : ρ ^ 2 = kenyonRhoSq q) :
+    kenyonRhoSq q = 1 + Ring.inverse (q ^ 2 + Ring.inverse q ^ 2) ∧
+      (36 : K) < 25 * kenyonRhoSq q ∧
+      (6 : K) < 5 * ρ ∧
+      (1 : K) < 10 * turaevViroHinge q ∧
+      100 * turaevViroHinge q < (11 : K) := by
+  have hq0 : 0 < q := by linarith
+  have eq : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hqu
+  have hiq : 0 < Ring.inverse q := pos_of_mul_pos_right (by rw [eq]; exact one_pos) hq0.le
+  have hiq_hi : (110997 : K) * Ring.inverse q ≤ 100000 := by
+    nlinarith [mul_le_mul_of_nonneg_right hlo hiq.le]
+  have hiq_lo : (100000 : K) ≤ 110998 * Ring.inverse q := by
+    nlinarith [mul_le_mul_of_nonneg_right hhi hiq.le]
+  -- `t = [2]_q`, `s = q² + q⁻²`
+  have ht_gt : (20108 : K) < 10000 * qTwo q := by unfold qTwo; linarith
+  have ht_lt : 10000 * qTwo q < (20110 : K) := by unfold qTwo; linarith
+  have hs_def : q ^ 2 + Ring.inverse q ^ 2 = qTwo q ^ 2 - 2 := by
+    unfold qTwo; linear_combination (-2) * eq
+  have h3_def : qThree q = qTwo q ^ 2 - 1 := by
+    unfold qThree qTwo; linear_combination (-2) * eq
+  have h4_def : qFour q = qTwo q * (qTwo q ^ 2 - 2) := by
+    unfold qFour; rw [hs_def]; rfl
+  have hsu : IsUnit (q ^ 2 + Ring.inverse q ^ 2) := by
+    unfold qFour at h4u; exact isUnit_of_mul_isUnit_right h4u
+  have htu : IsUnit (qTwo q) := by
+    unfold qFour at h4u; exact isUnit_of_mul_isUnit_left h4u
+  have es := Ring.mul_inverse_cancel _ hsu
+  have et := Ring.mul_inverse_cancel _ htu
+  have e4 := Ring.mul_inverse_cancel _ h4u
+  have hsimp_rho : kenyonRhoSq q = 1 + Ring.inverse (q ^ 2 + Ring.inverse q ^ 2) := by
+    unfold kenyonRhoSq qFour qThree
+    rw [Ring.mul_inverse_rev]
+    unfold qTwo at et ⊢
+    generalize Ring.inverse q = iq at *
+    linear_combination (-q*Ring.inverse (q ^ 2 + iq ^ 2)*Ring.inverse (q
+        + iq) - iq*Ring.inverse (q ^ 2 + iq ^ 2)*Ring.inverse (q + iq) + Ring.inverse (q ^ 2
+        + iq ^ 2) + 1) * es + (Ring.inverse (q ^ 2 + iq ^ 2)*(q^2
+        + iq^2)*(Ring.inverse (q ^ 2 + iq ^ 2) + 1)) * et
+  set t := qTwo q with ht
+  have ht_pos : 0 < t := by linarith
+  have p2l := pow_lt_pow_left₀ ht_gt (by norm_num) (by norm_num : (2 : ℕ) ≠ 0)
+  have p2u := pow_lt_pow_left₀ ht_lt (by positivity) (by norm_num : (2 : ℕ) ≠ 0)
+  have p3l := pow_lt_pow_left₀ ht_gt (by norm_num) (by norm_num : (3 : ℕ) ≠ 0)
+  have p3u := pow_lt_pow_left₀ ht_lt (by positivity) (by norm_num : (3 : ℕ) ≠ 0)
+  have p5l := pow_lt_pow_left₀ ht_gt (by norm_num) (by norm_num : (5 : ℕ) ≠ 0)
+  have p5u := pow_lt_pow_left₀ ht_lt (by positivity) (by norm_num : (5 : ℕ) ≠ 0)
+  have p7l := pow_lt_pow_left₀ ht_gt (by norm_num) (by norm_num : (7 : ℕ) ≠ 0)
+  have p7u := pow_lt_pow_left₀ ht_lt (by positivity) (by norm_num : (7 : ℕ) ≠ 0)
+  simp only [mul_pow] at p2l p2u p3l p3u p5l p5u p7l p7u
+  norm_num at p2l p2u p3l p3u p5l p5u p7l p7u
+  have hs_pos : 0 < q ^ 2 + Ring.inverse q ^ 2 := by rw [hs_def]; linarith
+  have his : 0 < Ring.inverse (q ^ 2 + Ring.inverse q ^ 2) :=
+    pos_of_mul_pos_right (by rw [es]; exact one_pos) hs_pos.le
+  have hrho_gt : (36 : K) < 25 * kenyonRhoSq q := by
+    rw [hsimp_rho]
+    have hlt : 11 * (q ^ 2 + Ring.inverse q ^ 2) < 25 := by rw [hs_def]; linarith
+    have hm := mul_lt_mul_of_pos_right hlt his
+    have r : 11 * (q ^ 2 + Ring.inverse q ^ 2) * Ring.inverse (q ^ 2 + Ring.inverse q ^ 2) =
+        11 := by linear_combination 11 * es
+    linarith
+  have hρ_gt : (6 : K) < 5 * ρ := by
+    by_contra hle
+    push_neg at hle
+    have hsq_le : (5 * ρ) ^ 2 ≤ 6 ^ 2 := pow_le_pow_left₀ (by positivity) hle 2
+    linarith
+  -- Turaev–Viro hinge: `D = [3]² [4] = (t² - 1)² t (t² - 2)`
+  have hDu : IsUnit ((qThree q) ^ 2 * qFour q) := (h3u.pow 2).mul h4u
+  have eD := Ring.mul_inverse_cancel _ hDu
+  have hD_t : (qThree q) ^ 2 * qFour q = t ^ 7 - 4 * t ^ 5 + 5 * t ^ 3 - 2 * t := by
+    rw [h3_def, h4_def]; ring
+  have hD_pos : 0 < (qThree q) ^ 2 * qFour q := by rw [hD_t]; linarith
+  have hiD : 0 < Ring.inverse ((qThree q) ^ 2 * qFour q) :=
+    pos_of_mul_pos_right (by rw [eD]; exact one_pos) hD_pos.le
+  have b1 : 0 < 10 * t ^ 2 - (qThree q) ^ 2 * qFour q := by rw [hD_t]; linarith
+  have b2 : 0 < 11 * ((qThree q) ^ 2 * qFour q) - 100 * t ^ 2 := by rw [hD_t]; linarith
+  have htv_gt : (1 : K) < 10 * turaevViroHinge q := by
+    unfold turaevViroHinge
+    rw [← ht, ← sub_pos, show 10 * (t ^ 2 * Ring.inverse ((qThree q) ^ 2 * qFour q)) - 1 =
+      (10 * t ^ 2 - (qThree q) ^ 2 * qFour q) * Ring.inverse ((qThree q) ^ 2 * qFour q) by
+        linear_combination eD]
+    exact mul_pos b1 hiD
+  have htv_lt : 100 * turaevViroHinge q < (11 : K) := by
+    unfold turaevViroHinge
+    rw [← ht, ← sub_pos, show (11 : K) - 100 * (t ^ 2 * Ring.inverse ((qThree q) ^ 2 * qFour q)) =
+      (11 * ((qThree q) ^ 2 * qFour q) - 100 * t ^ 2) *
+        Ring.inverse ((qThree q) ^ 2 * qFour q) by linear_combination (-11) * eD]
+    exact mul_pos b2 hiD
+  exact ⟨hsimp_rho, hrho_gt, hρ_gt, htv_gt, htv_lt⟩
 
 end SpectralCushionAndQTetEnclosures
 

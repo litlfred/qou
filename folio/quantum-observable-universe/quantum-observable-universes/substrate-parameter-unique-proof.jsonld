@@ -14,7 +14,10 @@
   "kind": "proof",
   "title": "Proof of uniqueness of the aether parameter",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-aether-parameter-unique"
+    "papers/quantum-observable-universe/blocks/thm-aether-parameter-unique",
+    "papers/quantum-observable-universe/blocks/thm-aether-parameter-exists",
+    "papers/quantum-observable-universe/blocks/prop-braiding-eigenvalue-extraction",
+    "papers/quantum-observable-universe/blocks/prop-positive-definite-dagger"
   ],
   "text": "substrate-parameter-unique-proof.md",
   "provenance": "authored"

@@ -1,0 +1,111 @@
+{
+ "chains": 120,
+ "a_kin_MeV": "11.673213",
+ "inputs": {
+  "Y0_total": {
+   "L_rob_const": "0.28473",
+   "decoy_L_rob_min_med_max": [
+    "0.2719",
+    "0.29281",
+    "0.44452"
+   ],
+   "cands": {
+    "constant (radius law, A*d const)": {
+     "L_rob": "0.28473",
+     "decoy_percentile": 29.0,
+     "abs_spearman_A": "0.2447",
+     "beats_constant": false,
+     "gate_pass": false
+    },
+    "F_harm (coordination, Conditional)": {
+     "L_rob": "0.27859",
+     "decoy_percentile": 11.75,
+     "abs_spearman_A": "0.08821",
+     "beats_constant": true,
+     "gate_pass": false
+    },
+    "F_arith (coordination)": {
+     "L_rob": "0.28274",
+     "decoy_percentile": 25.25,
+     "abs_spearman_A": "0.0924",
+     "beats_constant": true,
+     "gate_pass": false
+    },
+    "A^-1/3 Pade eta=2": {
+     "L_rob": "0.28368",
+     "decoy_percentile": 26.75,
+     "abs_spearman_A": "0.1342",
+     "beats_constant": true,
+     "gate_pass": false
+    },
+    "fixed-omega ladder A*d ~ (n+2)": {
+     "L_rob": "0.28142",
+     "decoy_percentile": 20.25,
+     "abs_spearman_A": "0.04575",
+     "beats_constant": true,
+     "gate_pass": false
+    },
+    "extensive A": {
+     "L_rob": "0.31268",
+     "decoy_percentile": 70.25,
+     "abs_spearman_A": "0.6201",
+     "beats_constant": false,
+     "gate_pass": false
+    }
+   }
+  },
+  "Y1_minus_4akin": {
+   "note": "negative entries: 17 chains <= 0; median-based statistic still defined",
+   "L_rob_const": "0.92732",
+   "decoy_L_rob_min_med_max": [
+    "0.79745",
+    "0.89887",
+    "0.92884"
+   ],
+   "cands": {
+    "constant (radius law, A*d const)": {
+     "L_rob": "0.92732",
+     "decoy_percentile": 88.0,
+     "abs_spearman_A": "0.2447",
+     "beats_constant": false,
+     "gate_pass": false
+    },
+    "F_harm (coordination, Conditional)": {
+     "L_rob": "0.89919",
+     "decoy_percentile": 50.25,
+     "abs_spearman_A": "0.2046",
+     "beats_constant": true,
+     "gate_pass": false
+    },
+    "F_arith (coordination)": {
+     "L_rob": "0.90887",
+     "decoy_percentile": 60.75,
+     "abs_spearman_A": "0.2073",
+     "beats_constant": true,
+     "gate_pass": false
+    },
+    "A^-1/3 Pade eta=2": {
+     "L_rob": "0.9117",
+     "decoy_percentile": 63.25,
+     "abs_spearman_A": "0.2153",
+     "beats_constant": true,
+     "gate_pass": false
+    },
+    "fixed-omega ladder A*d ~ (n+2)": {
+     "L_rob": "0.92655",
+     "decoy_percentile": 78.0,
+     "abs_spearman_A": "0.1613",
+     "beats_constant": true,
+     "gate_pass": false
+    },
+    "extensive A": {
+     "L_rob": "0.7569",
+     "decoy_percentile": 0.0,
+     "abs_spearman_A": "0.1101",
+     "beats_constant": true,
+     "gate_pass": true
+    }
+   }
+  }
+ }
+}

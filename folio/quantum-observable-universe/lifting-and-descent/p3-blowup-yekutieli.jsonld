@@ -5,15 +5,17 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-blowup-yekutieli",
+  "@id": "papers/quantum-observable-universe/blocks/def-blowup-yekutieli",
   "@type": [
-    "folio-assistant-sci:Proposition",
+    "folio-assistant-sci:Definition",
     "doco:Section"
   ],
-  "label": "prop:blowup-yekutieli",
-  "kind": "proposition",
-  "title": "Blowup mechanism as Yekutieli lifting obstruction in the brane tower",
+  "label": "def:blowup-yekutieli",
+  "kind": "definition",
+  "title": "Smoothness through the brane tower and obstruction level",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-yekutieli-lifting",
+    "papers/quantum-observable-universe/blocks/def-quantum-characteristic-classes",
     "papers/quantum-observable-universe/blocks/prop-descent-condition",
     "papers/quantum-observable-universe/blocks/def-local-cohomology-group",
     "papers/quantum-observable-universe/blocks/rem-vortex-reconnection"

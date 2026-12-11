@@ -40,40 +40,46 @@ namespace QOU.Nuclear.NucleonCurlFramingCancels
 
 open QOU.Nuclear.NucleonDownQuarkStrand
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
+
+local notation "inv" => Ring.inverse
 
 /-- Strand factor of one stabilisation in the framing-corrected trace. -/
-def strandF (q : R) : R := (1 + q ^ 2) * q⁻¹
+noncomputable def strandF (q : R) : R := (1 + q ^ 2) * inv q
 
 /-- A positive curl: one strand, writhe `+1`, raw factor `z_D`. Net factor `1`. -/
-theorem curl_pos_cancels (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    strandF q * (q⁻¹) ^ 2 * zD q = 1 := by
+theorem curl_pos_cancels (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    strandF q * (inv q) ^ 2 * zD q = 1 := by
   unfold strandF zD
-  have : (1 : R) + q ^ 2 = q ^ 2 + 1 := by ring
-  rw [this]
-  field_simp
+  have e1 := Ring.mul_inverse_cancel _ hq
+  have e2 := Ring.mul_inverse_cancel _ hq2
+  · linear_combination (q^2*Ring.inverse q^2 + q*Ring.inverse q + 1) * e1
+      + (q^3*Ring.inverse q^3) * e2
 
 /-- A negative curl: one strand, writhe `−1`, raw factor `z̄_D`. Net factor `1`. -/
-theorem curl_neg_cancels (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
+theorem curl_neg_cancels (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
     strandF q * q ^ 2 * zbarD q = 1 := by
-  rw [zbarD_eq q hq hq2]
+  rw [zbarD_eq q hq hq2, Ring.mul_inverse_rev]
   unfold strandF
-  have : (1 : R) + q ^ 2 = q ^ 2 + 1 := by ring
-  rw [this]
-  field_simp
+  have e1 := Ring.mul_inverse_cancel _ hq
+  have e2 := Ring.mul_inverse_cancel _ hq2
+  · linear_combination (q*Ring.inverse q + 1) * e1 + (q^2*Ring.inverse q^2) * e2
 
 /-- Up curl and down curl have the same framing-corrected weight. -/
-theorem curl_corrected_ratio_one (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    strandF q * (q⁻¹) ^ 2 * zD q = strandF q * q ^ 2 * zbarD q := by
+theorem curl_corrected_ratio_one (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    strandF q * (inv q) ^ 2 * zD q = strandF q * q ^ 2 * zbarD q := by
   rw [curl_pos_cancels q hq hq2, curl_neg_cancels q hq hq2]
 
 /-- The raw curl ratio `q⁴` is exactly the writhe-factor ratio `q² / q⁻²`. -/
-theorem writhe_ratio_eq_curl_ratio (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    zD q / zbarD q = q ^ 2 / (q⁻¹) ^ 2 := by
-  have hz : zbarD q ≠ 0 := by
-    rw [zbarD_eq q hq hq2]
-    exact one_div_ne_zero (mul_ne_zero hq hq2)
-  rw [curl_ratio q hq hq2, mul_div_assoc, div_self hz, mul_one]
-  field_simp
+theorem writhe_ratio_eq_curl_ratio (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    zD q * inv (zbarD q) = q ^ 2 * inv ((inv q) ^ 2) := by
+  have hz : IsUnit (zbarD q) := by
+    rw [zbarD_eq q hq hq2]; exact (hq.mul hq2).ringInverse
+  have hii2 : inv ((inv q) ^ 2) = q ^ 2 := by
+    obtain ⟨v, rfl⟩ := hq
+    rw [Ring.inverse_unit, ← Units.val_pow_eq_pow_val, Ring.inverse_unit, ← inv_pow, inv_inv,
+      Units.val_pow_eq_pow_val]
+  rw [curl_ratio q hq hq2, mul_assoc, Ring.mul_inverse_cancel _ hz, mul_one, hii2]
+  ring
 
 end QOU.Nuclear.NucleonCurlFramingCancels

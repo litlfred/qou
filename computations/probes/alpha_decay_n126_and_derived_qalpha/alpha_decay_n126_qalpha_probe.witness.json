@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-01T00:01:07.118247+00:00",
-  "commitSha": "58256810215bf2291b3a7a3577dc071506cbbfcb",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-04T18:44:59.966987+00:00",
+  "commitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
   "assertions": [
     {
       "name": "open_shell_heavy_gamow_accuracy_under_0p41_dex",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 2,
   "computation": "alpha_decay_n126_qalpha_probe",
   "scriptFile": "alpha_decay_n126_qalpha_probe.py",
   "scriptHash": "683772c004eb",
-  "scriptCommitSha": "441491395b8a6418cd858d46cd72b9155fe78a82",
+  "scriptCommitSha": "7c4d12169a2858dc90d6d673cd5ff85f914566b7",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -46,10 +46,9 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "f78d45e8bc0b9ef6"
+    "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

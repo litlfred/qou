@@ -2,6 +2,8 @@
 name: qou-site-and-workflows
 description: "The deprecated gh-pages site, what each GitHub workflow on qou actually does (all dispatch-only), what is on the gh-pages branch, and where the retired workflows went."
 roles: [collaborator]
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # QOU site and GitHub workflows

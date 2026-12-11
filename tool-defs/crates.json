@@ -425,6 +425,24 @@
       "features": []
     },
     {
+      "id": "crate-qou-constants",
+      "name": "qou-constants",
+      "version": "0.1.0",
+      "edition": "2021",
+      "license": "MIT",
+      "path": "crates/qou-constants",
+      "manifestPath": "crates/qou-constants/Cargo.toml",
+      "description": "CODATA and AME reference values for the QOU crates, generated from the KG library entries (library/codata-*, library/ame-2020) as exact decimal strings with uncertainty, edition and role. No floats.",
+      "workspaceMember": true,
+      "libCrateTypes": [],
+      "bins": [],
+      "defaultFeatures": [],
+      "features": [
+        "codata-2018",
+        "codata-2022"
+      ]
+    },
+    {
       "id": "crate-qou-gg-cli",
       "name": "qou-gg-cli",
       "version": "0.1.0",

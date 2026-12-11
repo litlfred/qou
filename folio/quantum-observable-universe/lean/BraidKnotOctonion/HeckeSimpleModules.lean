@@ -206,7 +206,7 @@ end QOU.SchurWeyl.MatrixBlockModules
 
 namespace QOU.SchurWeyl.HeckeSimpleModules
 
-open QOU.Mathlib YoungDiagram MatrixBlockModules Matrix
+open QOU.Mathlib _root_.PermInversion YoungDiagram MatrixBlockModules Matrix
 open TableauCells SeminormalRep
 
 /-- Every cell of a Young diagram lies below a removable corner. -/

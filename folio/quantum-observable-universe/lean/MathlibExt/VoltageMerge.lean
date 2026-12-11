@@ -1,7 +1,7 @@
 import MathlibExt.VoltageReach
 
 /-!
-# `QOU.RiemannSurface.VoltageMonodromy` (merge) — local monodromy when two cycles merge
+# `VoltageGraph` (merge) — local monodromy when two cycles merge
 
 Thread "Close the Bring surface gaps", bean `qou-gu23`, step (iii) stage 2c (owner card
 2026-12-03 23:09Z, "A. Port hypermap genus to Lean").
@@ -32,9 +32,9 @@ in the library.
 
 set_option autoImplicit false
 
-namespace QOU.RiemannSurface.VoltageMonodromy
+namespace VoltageGraph
 
-open Equiv Function QOU.RiemannSurface.VoltageLift QOU.RiemannSurface.CombinatorialMapQuotient
+open Equiv Function VoltageLift CombinatorialMapQuotient
 
 /-! ## 1. Periods -/
 
@@ -307,4 +307,4 @@ theorem ymon_merge [DecidableEq E] (w : E → G) {a b : E} (hab : ¬ p.SameCycle
 
 end Based
 
-end QOU.RiemannSurface.VoltageMonodromy
+end VoltageGraph

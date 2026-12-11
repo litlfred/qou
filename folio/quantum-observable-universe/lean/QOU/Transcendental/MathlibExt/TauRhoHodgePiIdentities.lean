@@ -16,7 +16,7 @@ here.
 Nothing wires `1/(8π)` to production; see the interface file's honesty note.
 -/
 
-namespace QOU.Archimedean.TauRhoHodgeLiftInterface
+namespace TauRhoHodgeLiftInterface
 
 /-- The measure identity with a genuine π: `½ · a₀ = 1/(8π)`. -/
 theorem half_a0_eq_inv_8pi :
@@ -35,4 +35,4 @@ theorem gauss_bonnet_bring_eq_inv_8pi :
   field_simp
   ring
 
-end QOU.Archimedean.TauRhoHodgeLiftInterface
+end TauRhoHodgeLiftInterface

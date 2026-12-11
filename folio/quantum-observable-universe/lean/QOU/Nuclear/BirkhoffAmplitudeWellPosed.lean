@@ -27,7 +27,7 @@ BEFORE a value is extracted, so the sibling's explicit construction (they own
 `BirkhoffAmplitudeE.lean`) targets the right invariant.
 
 **The residual gauge freedom (a CITED structural fact, not a fit).**  By
-`QOU.MathlibExt.QCharacter`, the canonical local solutions `X^{(0)} = M^{(0)} e_{q,A(0)}`,
+`QCharacter`, the canonical local solutions `X^{(0)} = M^{(0)} e_{q,A(0)}`,
 `X^{(∞)} = M^{(∞)} e_{q,A(∞)}` are built from q-characters `e_{q,c}` — and a q-character is
 unique only **up to multiplication by a `q`-invariant (elliptic / theta) unit**
 (`IsQChar.ratio_qInvariant`: two solutions with the same multiplier differ by a q-invariant
@@ -87,7 +87,7 @@ sibling's `P` must satisfy, noted here, not proved (no concrete `σ` on `P`'s en
 
 ## References
 
-- [leitner2026] `QOU.MathlibExt.QCharacter` (`IsQChar.ratio_qInvariant` — the elliptic
+- [leitner2026] `QCharacter` (`IsQChar.ratio_qInvariant` — the elliptic
   normalisation freedom that IS the residual gauge; `c1_det_character`);
   `QOU.QBeta.A3AntiSelfAdjointLift` (`amplitude_surjective`/`amplitude_injective`/`amplitude_nonzero`
   — `E` is the single free/unique/forced DOF);

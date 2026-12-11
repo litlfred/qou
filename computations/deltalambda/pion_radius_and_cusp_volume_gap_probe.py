@@ -87,6 +87,9 @@ Run:  python3 -u pion_radius_and_cusp_volume_gap_probe.py [--live]
       (--live re-verifies the baked SnapPy 3.3.2 cusp data)
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import sys
 from pathlib import Path
@@ -133,11 +136,11 @@ set_compute_dps()
 # volume = area/2 (horoball neighborhood). Exact forms noted where recognised.
 CUSP = {
     # name: (n_cusps, complement vol, per-cusp area, corpus role, A-assignment)
-    "4_1":   (1, 2.029883212819307, 3.464101615137751,   # 2√3 ⇒ cusp vol √3
+    "4_1":   (1, _NI.VOL_4_1_15DP, 3.464101615137751,   # 2√3 ⇒ cusp vol √3
               "muon anchor (figure-8)", 1),
-    "L6a4":  (3, 7.327724753417752, 4.000000000000000,   # EXACT 4 ⇒ cusp vol 2
+    "L6a4":  (3, _NI.VOL_BORROMEAN_15DP, 4.000000000000000,   # EXACT 4 ⇒ cusp vol 2
               "3He binding link / B3 nucleon (Borromean)", 3),
-    "8_11":  (1, 8.286316817806592, 10.013094699147005,  # single cusp
+    "8_11":  (1, _NI.VOL_8_11_15DP, 10.013094699147005,  # single cusp
               "3H binding link (knot!)", 3),
     "L8a21": (4, 10.149416064096537, 3.464101615137757,  # 2√3 per cusp
               "linear 4-chain (vol4 probe family)", 4),

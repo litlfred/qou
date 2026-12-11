@@ -355,21 +355,25 @@ def trivialModelWeakAxialAndCabibbo :
 /-- **`§3b-cond` Dependent Hypothesis Class for Free-Neutron Beta-Decay Lifetime (`0` instances):**
 Conditioned on `ElectroweakVevFixedPointClassP p (q : K) α_v` (`G_F = α_v^2 / (√2 m_p^2)`),
 encodes the Behrens–Bühring / Feshbach Fermi golden-rule rate relation
-`gamma_n * (4 p^3 hbar m_p^4) = α_v^4 m_e^5 vUdSq(q) (1 + 3 gAZero(q)^2) phaseSpace` and
+`gamma_n * (4 p^3 hbar m_p^4) = α_v^4 m_e^5 vUdSq(q) (1 + 3 gAZero(q)^2) phaseSpace radCorr`,
+with `radCorr = (1 + δ_R′)(1 + Δ_R^V)` the radiative factor of the standard law, and the
 reciprocal lifetime relation `tau_n * gamma_n = 1`.
 -- Ref: [behrens-buhring1982] Behrens & Buhring, Electron Radial Wave Functions and Nuclear Beta-decay, Clarendon Press (1982) -/
 class NeutronLifetimeWeakBridgeClass (K : Type*) [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    (p : K) (q : Kˣ) (α_v m_e m_p phaseSpace hbar tau_n gamma_n : K)
+    (p : K) (q : Kˣ) (α_v m_e m_p phaseSpace radCorr hbar tau_n gamma_n : K)
     [ElectroweakVevFixedPointClassP p (q : K) α_v] : Prop where
   period_pos : 0 < p
   q_pos : 0 < (q : K)
   me_pos : 0 < m_e
   mp_pos : 0 < m_p
   phaseSpace_pos : 0 < phaseSpace
+  /-- The radiative factor `(1 + δ_R′)(1 + Δ_R^V)` of the standard rate law: a QED input of the
+  rate law, like the phase space `f`, not of the model (owner card 2026-12-04, "Add RC input"). -/
+  radCorr_pos : 0 < radCorr
   hbar_pos : 0 < hbar
   fermi_rate_law :
     gamma_n * (4 * p ^ 3 * hbar * m_p ^ 4) =
-      α_v ^ 4 * m_e ^ 5 * vUdSq q * (1 + 3 * (gAZero q) ^ 2) * phaseSpace
+      α_v ^ 4 * m_e ^ 5 * vUdSq q * (1 + 3 * (gAZero q) ^ 2) * phaseSpace * radCorr
   lifetime_inv_rate : tau_n * gamma_n = 1
 
 /-- Conditional consequences derived from `NeutronLifetimeWeakBridgeClass`:
@@ -379,13 +383,13 @@ class NeutronLifetimeWeakBridgeClass (K : Type*) [Field K] [LinearOrder K] [IsSt
    `tau_n * (α_v^4 m_e^5 vUdSq(q) (1 + 3 gAZero(q)^2) phaseSpace) = 4 p^3 hbar m_p^4`. -/
 theorem neutron_lifetime_weak_bridge_derived
     {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    (p : K) (q : Kˣ) (α_v m_e m_p phaseSpace hbar tau_n gamma_n : K)
+    (p : K) (q : Kˣ) (α_v m_e m_p phaseSpace radCorr hbar tau_n gamma_n : K)
     [ew : ElectroweakVevFixedPointClassP p (q : K) α_v]
-    [inst : NeutronLifetimeWeakBridgeClass K p q α_v m_e m_p phaseSpace hbar tau_n gamma_n] :
+    [inst : NeutronLifetimeWeakBridgeClass K p q α_v m_e m_p phaseSpace radCorr hbar tau_n gamma_n] :
     ewFixedPointCubicP p (q : K) α_v = 0 ∧
       0 < gamma_n ∧
       0 < tau_n ∧
-      tau_n * (α_v ^ 4 * m_e ^ 5 * vUdSq q * (1 + 3 * (gAZero q) ^ 2) * phaseSpace) =
+      tau_n * (α_v ^ 4 * m_e ^ 5 * vUdSq q * (1 + 3 * (gAZero q) ^ 2) * phaseSpace * radCorr) =
         4 * p ^ 3 * hbar * m_p ^ 4 := by
   have hcub : ewFixedPointCubicP p (q : K) α_v = 0 :=
     (ew_vev_is_fixed_point_rootP p (q : K) α_v inst.period_pos.ne').1
@@ -394,10 +398,11 @@ theorem neutron_lifetime_weak_bridge_derived
     have hsq : 0 ≤ (gAZero q) ^ 2 := sq_nonneg _
     linarith
   have hrhs_pos :
-      0 < α_v ^ 4 * m_e ^ 5 * vUdSq q * (1 + 3 * (gAZero q) ^ 2) * phaseSpace := by
+      0 < α_v ^ 4 * m_e ^ 5 * vUdSq q * (1 + 3 * (gAZero q) ^ 2) * phaseSpace * radCorr := by
     have ha4 : 0 < α_v ^ 4 := pow_pos ew.alpha_v_pos 4
     have hm5 : 0 < m_e ^ 5 := pow_pos inst.me_pos 5
-    exact mul_pos (mul_pos (mul_pos (mul_pos ha4 hm5) hvud) hgA_pos) inst.phaseSpace_pos
+    exact mul_pos (mul_pos (mul_pos (mul_pos (mul_pos ha4 hm5) hvud) hgA_pos) inst.phaseSpace_pos)
+      inst.radCorr_pos
   have hden_pos : 0 < 4 * p ^ 3 * hbar * m_p ^ 4 := by
     have hp3 : 0 < p ^ 3 := pow_pos inst.period_pos 3
     have hmp4 : 0 < m_p ^ 4 := pow_pos inst.mp_pos 4
@@ -416,7 +421,7 @@ theorem neutron_lifetime_weak_bridge_derived
       mul_nonpos_of_nonpos_of_nonneg hle hgam_pos.le
     linarith [inst.lifetime_inv_rate]
   have hinv_law :
-      tau_n * (α_v ^ 4 * m_e ^ 5 * vUdSq q * (1 + 3 * (gAZero q) ^ 2) * phaseSpace) =
+      tau_n * (α_v ^ 4 * m_e ^ 5 * vUdSq q * (1 + 3 * (gAZero q) ^ 2) * phaseSpace * radCorr) =
         4 * p ^ 3 * hbar * m_p ^ 4 := by
     rw [← inst.fermi_rate_law]
     calc
@@ -430,9 +435,9 @@ theorem neutron_lifetime_weak_bridge_derived
 Exhibits an explicit positive rational tuple `(p, q = 2, α_v = 1/1000000, ...)` over `ℚ` (`0 ℝ`)
 simultaneously satisfying `ElectroweakVevFixedPointClassP` and `NeutronLifetimeWeakBridgeClass`. -/
 noncomputable def trivialModelNeutronLifetimeWeakBridge :
-    ∃ (p : ℚ) (q : ℚˣ) (α_v m_e m_p phaseSpace hbar tau_n gamma_n : ℚ)
+    ∃ (p : ℚ) (q : ℚˣ) (α_v m_e m_p phaseSpace radCorr hbar tau_n gamma_n : ℚ)
       (_ : ElectroweakVevFixedPointClassP p (q : ℚ) α_v),
-      NeutronLifetimeWeakBridgeClass ℚ p q α_v m_e m_p phaseSpace hbar tau_n gamma_n := by
+      NeutronLifetimeWeakBridgeClass ℚ p q α_v m_e m_p phaseSpace radCorr hbar tau_n gamma_n := by
   let q : ℚˣ := Units.mk0 2 (by norm_num)
   let α_v : ℚ := 1 / 1000000
   let numP : ℚ := 1 - α_v * (QOU.QInteger.qIntBal (q : ℚ) 2 / 8) * (1 - (hbarQ (q : ℚ)) ^ 2 * α_v)
@@ -440,7 +445,7 @@ noncomputable def trivialModelNeutronLifetimeWeakBridge :
   let p : ℚ := numP / denP
   have hnumP_pos : 0 < numP := by
     dsimp only [numP, α_v, q]
-    unfold hbarQ QOU.Core.QStep.stepBwd
+    unfold hbarQ QStep.stepBwd
     rw [QOU.QInteger.qIntBal_def]
     norm_num
   have hdenP_pos : 0 < denP := by
@@ -477,7 +482,7 @@ noncomputable def trivialModelNeutronLifetimeWeakBridge :
   let ewInst : ElectroweakVevFixedPointClassP p (q : ℚ) α_v :=
     { alpha_v_pos := by dsimp only [α_v]; norm_num
       fixed_point := hfp }
-  let rhs : ℚ := α_v ^ 4 * 1 ^ 5 * vUdSq q * (1 + 3 * (gAZero q) ^ 2) * 1
+  let rhs : ℚ := α_v ^ 4 * 1 ^ 5 * vUdSq q * (1 + 3 * (gAZero q) ^ 2) * 1 * 1
   let lhsDen : ℚ := 4 * p ^ 3 * 1 * 1 ^ 4
   let gamma_n : ℚ := rhs / lhsDen
   let tau_n : ℚ := lhsDen / rhs
@@ -491,13 +496,14 @@ noncomputable def trivialModelNeutronLifetimeWeakBridge :
   have hlhsDen_pos : 0 < lhsDen := by
     dsimp only [lhsDen]
     positivity
-  refine ⟨p, q, α_v, 1, 1, 1, 1, tau_n, gamma_n, ewInst, ?_⟩
+  refine ⟨p, q, α_v, 1, 1, 1, 1, 1, tau_n, gamma_n, ewInst, ?_⟩
   refine
     { period_pos := hp_pos
       q_pos := hq_pos
       me_pos := one_pos
       mp_pos := one_pos
       phaseSpace_pos := one_pos
+      radCorr_pos := one_pos
       hbar_pos := one_pos
       fermi_rate_law := by
         dsimp only [gamma_n, lhsDen, rhs]

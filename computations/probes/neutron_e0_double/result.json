@@ -1,0 +1,18 @@
+{
+  "D1": {
+    "f_in_lift": "h*z/(h*z + 1)",
+    "df_da": "0",
+    "specialised_matches": true
+  },
+  "D2": {
+    "T": "q**2/(2*q - 1)",
+    "bar_ratio_T": "-q**3*(q - 2)/(2*q - 1)",
+    "is_monomial": false
+  },
+  "D3": {
+    "bar_ratio_class_unit": "-1/q**2"
+  },
+  "D4": {
+    "note": "([2]/2)^3 alone (f=0 row of pass 10): +23.2 %; q^-2([2]/2)^3: +0.0056 %"
+  }
+}

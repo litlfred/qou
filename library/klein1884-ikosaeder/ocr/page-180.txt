@@ -1,0 +1,45 @@
+II, 2. Geometrische Interpretation. 171
+
+bei denen der in Rede stehende Bestandtheil in sich selbst transfor-
+wirt wird, so werden die Coefficienten derjenigen Gleichungen, die
+wir zur Darstellung dieses Bestandtheils in unserm neuen Coordina-
+tensysteme verwenden, in der Weise von den MD, a etc, abhängen,
+dass sie bei den in Rede stehenden m Vertauschungen der x, und
+nur bei ihnen ungeändert bleiben. Die Coeffieienten werden also
+nur dann symmetrische Funetionen der &, sein, wenn man es mit
+regulären Gebilden zu thun hat, zweiwerthige Functionen (die nach
+Adjunetion der Quadratwurzel aus der Diseriminante rational werden),
+wenn halbreguläre Gebilde in Betracht kommen etc.
+
+Es geht hieraus hervor, dass bei Auflösung der Gleichungen
+fünften Grades die Tschirnhaustransformation nur dann von Nutzen sein
+kann, wenn reguläre oder halbreguläre Gebilde vorgegeben werden. Denn
+wollten wir irreguläre Gebilde heranziehen, so müssten wir von vorne-
+herein, nur um deren typische Gleichungen zu bilden, solche Functionen
+der x, adjungiren, dass ein eigentliches, über ganz elementare Anfor-
+derungen hinausgehendes Auflösungsproblem nicht mehr übrig bliebe.
+Hier kommt also der gewissermassen zufällige Umstand zur Geltung,
+dass die Gruppe der 60 geraden Vertauschungen von fünf Dingen
+einfach ist und daher bei jeder weitergehenden Adjunction ihre wesent-
+lichsten Eigenschaften verliert.
+
+$ 6. Specielle Anwendungen der Tschirnhaustransformation.
+Sollen wir auf einer vorgegebenen Fläche oder Curve n'" Ord-
+nung einen Punkt bestimmen, so ist jedenfalls das nächstliegende
+Verfahren, bei dem dann eine Hülfsgleichung n‘" Grades benöthigt
+wird, dass wir die Fläche mit einer uns bekannten Geraden, die Curve
+mit einer Ebene schneiden. Für die Tschirnhaustransformation, wie
+sie durch (14) gegeben ist, liefert dies den folgenden allgemeinen An-
+satz. Wir nehmen zwei oder auch drei Reihen bekannter Grössen:
+P,, Qu Bis Si; Pa, Oo, Bar 85 Pa, Qu, Bu, Ss
+und setzen nun entweder:
+(5) Pp=-aP+aB, a=al + al, r= al + el,
+s= 95 +8
+
+oder entsprechend:
+(16) p=aPı taP+9P, ete. .
+Tragen wir dann diese Werthe in die Gleichung der Fläche bez. die
+Gleichungen der Curve ein, so erhalten wir für 9, :g, eine Gleichung
+oder auch für g,:0,:_, ein Gleichungssystem der n®® Ordnung; jede
+Wurzel dieser Gleichung, beziehungsweise dieses Gleichungssystems
+gibt uns eine Tschirnhaustransformation der gewünschten Beschaffen-

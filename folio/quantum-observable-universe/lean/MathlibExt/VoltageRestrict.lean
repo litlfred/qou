@@ -2,7 +2,7 @@ import MathlibExt.VoltageCells
 import MathlibExt.PermRestrict
 
 /-!
-# `QOU.RiemannSurface.VoltageMonodromy` — restricting a system to a union of components
+# `VoltageGraph` — restricting a system to a union of components
 
 Thread "Close the Bring surface gaps", bean `qou-gu23`, torus input (owner card 2026-12-04
 00:57Z, "A. Prove it in Lean").
@@ -18,10 +18,10 @@ No `sorry`, no axiom, no `native_decide`.
 
 set_option linter.unusedSectionVars false
 
-namespace QOU.RiemannSurface.VoltageMonodromy
+namespace VoltageGraph
 
-open Equiv Function QOU.RiemannSurface.VoltageLift
-open QOU.MathlibExt.HypermapEuler (numCycles numComp restr_apply_of restr_apply_of_not
+open Equiv Function VoltageLift
+open Hypermap (numCycles numComp restr_apply_of restr_apply_of_not
   restr_mul numCycles_restr_add genus_restr_add euler numCycles_le compRel_restr_iff compRel_of_mem
   rs rt rr)
 
@@ -37,8 +37,8 @@ structure Inv (s : Sys G E) (C : E → Prop) : Prop where
 open Classical in
 /-- The restriction of a system to an invariant set `C`. -/
 noncomputable def restr (s : Sys G E) (C : E → Prop) (hC : s.Inv C) : Sys G E where
-  σ := MathlibExt.HypermapEuler.restr s.σ C hC.σ
-  τ := MathlibExt.HypermapEuler.restr s.τ C hC.τ
+  σ := Hypermap.restr s.σ C hC.σ
+  τ := Hypermap.restr s.τ C hC.τ
   ν₀ e := if C e then s.ν₀ e else 1
   ν₁ e := if C e then s.ν₁ e else 1
 
@@ -57,10 +57,10 @@ theorem base_restr_of (j : Tag) {e : E} (h : C e) :
   · exact ⟨restr_apply_of (hC := hC.τ) h, if_pos h⟩
   · have h' : C (s.τ e) := (hC.τ e).2 h
     refine ⟨?_, ?_⟩
-    · change (MathlibExt.HypermapEuler.restr s.σ C hC.σ) (MathlibExt.HypermapEuler.restr s.τ C hC.τ e) = s.σ (s.τ e)
+    · change (Hypermap.restr s.σ C hC.σ) (Hypermap.restr s.τ C hC.τ e) = s.σ (s.τ e)
       rw [restr_apply_of h, restr_apply_of h']
     · change (if C e then s.ν₁ e else 1) *
-          (if C (MathlibExt.HypermapEuler.restr s.τ C hC.τ e) then s.ν₀ (MathlibExt.HypermapEuler.restr s.τ C hC.τ e)
+          (if C (Hypermap.restr s.τ C hC.τ e) then s.ν₀ (Hypermap.restr s.τ C hC.τ e)
             else 1) = s.ν₁ e * s.ν₀ (s.τ e)
       rw [restr_apply_of h, if_pos h, if_pos h']
 
@@ -71,10 +71,10 @@ theorem base_restr_of_not (j : Tag) {e : E} (h : ¬ C e) :
   · exact ⟨restr_apply_of_not (hC := hC.σ) h, if_neg h⟩
   · exact ⟨restr_apply_of_not (hC := hC.τ) h, if_neg h⟩
   · refine ⟨?_, ?_⟩
-    · change (MathlibExt.HypermapEuler.restr s.σ C hC.σ) (MathlibExt.HypermapEuler.restr s.τ C hC.τ e) = e
+    · change (Hypermap.restr s.σ C hC.σ) (Hypermap.restr s.τ C hC.τ e) = e
       rw [restr_apply_of_not h, restr_apply_of_not h]
     · change (if C e then s.ν₁ e else 1) *
-          (if C (MathlibExt.HypermapEuler.restr s.τ C hC.τ e) then s.ν₀ (MathlibExt.HypermapEuler.restr s.τ C hC.τ e)
+          (if C (Hypermap.restr s.τ C hC.τ e) then s.ν₀ (Hypermap.restr s.τ C hC.τ e)
             else 1) = 1
       rw [restr_apply_of_not h]; simp [h]
 
@@ -177,10 +177,10 @@ theorem comp_restr_iff {e₀ : E} (h₀ : C e₀) (e : E) :
 /-- The restriction has at least as many `τ`-cycles. -/
 theorem numCycles_τ_le_restr : numCycles s.τ ≤ numCycles (s.restr C hC).τ := by
   have h1 := numCycles_restr_add (p := s.τ) hC.τ
-  have h2 := numCycles_le (MathlibExt.HypermapEuler.restr s.τ (fun x => ¬ C x)
+  have h2 := numCycles_le (Hypermap.restr s.τ (fun x => ¬ C x)
     (fun x => not_congr (hC.τ x)))
-  change numCycles (MathlibExt.HypermapEuler.restr s.τ C hC.τ) + _ = _ at h1
-  change numCycles s.τ ≤ numCycles (MathlibExt.HypermapEuler.restr s.τ C hC.τ)
+  change numCycles (Hypermap.restr s.τ C hC.τ) + _ = _ at h1
+  change numCycles s.τ ≤ numCycles (Hypermap.restr s.τ C hC.τ)
   omega
 
 omit hC in
@@ -193,8 +193,8 @@ def GenusLe (s : Sys G E) (n : ℕ) : Prop :=
 theorem genusLe_restr {n : ℕ} (h : s.GenusLe n) : (s.restr C hC).GenusLe n := by
   obtain ⟨g, hg, hgeq⟩ := h
   obtain ⟨g₁, h₁⟩ := euler (s.restr C hC).σ (s.restr C hC).τ
-  obtain ⟨g₂, h₂⟩ := euler (MathlibExt.HypermapEuler.restr s.σ (fun x => ¬ C x)
-    (fun x => not_congr (hC.σ x))) (MathlibExt.HypermapEuler.restr s.τ (fun x => ¬ C x)
+  obtain ⟨g₂, h₂⟩ := euler (Hypermap.restr s.σ (fun x => ¬ C x)
+    (fun x => not_congr (hC.σ x))) (Hypermap.restr s.τ (fun x => ¬ C x)
     (fun x => not_congr (hC.τ x)))
   have := genus_restr_add hC.σ hC.τ hgeq h₁ h₂
   exact ⟨g₁, by omega, h₁⟩
@@ -211,4 +211,4 @@ theorem unbr_restr (h : s.Unbr) : (s.restr C hC).Unbr := by
 
 end Sys
 
-end QOU.RiemannSurface.VoltageMonodromy
+end VoltageGraph

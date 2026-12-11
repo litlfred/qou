@@ -44,7 +44,7 @@ of the circle and as the period of `exp(i·)`.
 
 open CategoryTheory Opposite TopologicalSpace Complex
 
-namespace QOU.CentralExtension
+namespace CentralExtension
 
 namespace Circle
 
@@ -176,4 +176,4 @@ noncomputable def chernClassOfAvoids : TwoCochain U (contPresheaf X (Multiplicat
 
 end Cech
 
-end QOU.CentralExtension
+end CentralExtension

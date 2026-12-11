@@ -15,7 +15,7 @@ No measured value enters. The target ratio `c` is a variable.
 
 namespace QOU.StandardModel.NucleonExchangeCurrent
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- Isovector magnetic element with an exchange term of strength `κ`. -/
 def magneticElement (G κ e : R) : R := G + κ * e
@@ -23,18 +23,18 @@ def magneticElement (G κ e : R) : R := G + κ * e
 /-- Axial element: the exchange term is in the magnetic channel only. -/
 def axialElement (G d : R) : R := G * d
 
-/-- The exchange strength that gives channel ratio `c` (magnetic over shared `G`). -/
-theorem magneticElement_eq_iff (G κ e c : R) (he : e ≠ 0) :
-    magneticElement G κ e = c * G ↔ κ = (c - 1) * G / e := by
+/-- The exchange strength that gives channel ratio `c` (magnetic over shared `G`). The
+exchange expectation `e` is a unit, and `(c − 1) G / e` is `(c − 1) G · e⁻¹`. -/
+theorem magneticElement_eq_iff (G κ e c : R) (he : IsUnit e) :
+    magneticElement G κ e = c * G ↔ κ = (c - 1) * G * Ring.inverse e := by
   unfold magneticElement
+  have h1 : e * Ring.inverse e = 1 := Ring.mul_inverse_cancel e he
   constructor
   · intro h
-    field_simp
-    linear_combination h
+    linear_combination Ring.inverse e * h - κ * h1
   · intro h
     rw [h]
-    field_simp
-    ring
+    linear_combination (c - 1) * G * h1
 
 /-- With `κ = 0` the two channels read the same `G` (the shared-element case). -/
 theorem magneticElement_zero (G e : R) : magneticElement G 0 e = G := by

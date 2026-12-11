@@ -28,6 +28,13 @@ export default conjecture({
     "lusztig1990",
     "wigner1937",
   ],
+  authorNotes: [
+    {
+      kind: "deprecated",
+      date: "2026-11-28",
+      body: "Conjecture audit M2 (docs/audits/2026-11-28-conjecture-audit-M2.md): verdict NOT-A-CONJECTURE. A 305 ppm fit; the class holds whenever ratio := formula, so it asserts nothing. Kept for the record; not to be reworked on its old basis.",
+    },
+  ],
   tags: [
     "isospin",
     "duality-d9",

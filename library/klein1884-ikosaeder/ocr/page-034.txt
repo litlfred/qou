@@ -1,0 +1,48 @@
+und die Gruppentheorie. 25
+
+unter ihnen, den wir als Anfangsbereich mit 1 bezeichnen, hervor-
+gehen. Indem wir diese Benennung durchführen, gewinuen wir damit
+von selbst eine Aufzählung aller Operationen der Gruppe*).
+
+Wir wollen uns, der bequemeren Ausdrucksweise halber, das
+Ikosaeder so gestellt denken, dass eine seiner Diagonalen vertical ver-
+läuft. Als ersten Fundamentalbereich wählen wir dann eines der 5
+gleichschenkeligen Dreiecke, die, mit den Winkeln =, - “ aus-
+gestattet, auf der Kugel um den obersten Eckpunkt des Ikosaeders
+herumgruppirt sind: ein solches Dreieck ist ein Fundamentalbereich
+der Ikosaedergruppe, weil es aus zwei nebeneinander liegenden Drei-
+ecken der in $ 9 gegebenen Kugeltheilung zusammengesetzt ist. Die
+5 in Rede stehenden gleichschenkeligen Dreiecke bilden, wollen wir
+sagen, ein erstes Fünfeck des zum Ikosaeder gehörigen Pentagondo-
+dekaeders. Diejenige Dreiecksseite, welche zugleich Fünfecksseite ist,
+bezeichnen wir als die betr. Grundlinie.
+
+Jetzt benennen wir die in bestimmter Richtung durch einen Winkel
+= 2. erfolgende Drehung um die vertical gestellte Ikosaederdiagonale
+
+mit S8. So werden die genannten 5 Fundamentalbereiche in ihrer natür-
+lichen Reihenfolge aus dem ersten derselben durch die Rotationen:
+1,8, 82, 8°, S!
+hervorgehen, wir werden die Bereiche also mit den Symbolen:
+St, u=0,1,2,3,4,
+bezeichnen.
+
+Wir nehmen nunmehr eine zweite Ikosaederdrehung, 7, von der
+Periode 2 hinzu. Es soll dies die Umklappung um diejenige Quer-
+linie des Ikosaeders ‚sein, deren einer Endpunkt der Halbirungspunkt
+der Grundlinie von 1 ist. Durch dieses 7 verwandeln sich unsere
+5 Bereiche 8“ in die Bereiche ST, welche zusammengenommen wieder
+ein Fünfeck unseres Pentagondodekaeders ausmachen, und zwar das-
+jenige, welches mit dem ersten soeben betrachteten Fünfecke die Grund-
+linie des ersten Fundamentalbereichs gemein hat. Indem wir nun wieder
+die Operationen S, 8°, S?, S* in Anwendung bringen, erhalten wir
+aus dem neuen Fünfecke die übrigen 4 an das erste Fünfeck heran-
+reichenden. Daher sind die Fundamentalbereiche derjenigen 5 Fünfecke,
+welche das erste umgeben, durch
+
+S«TS, (v0, 1, 2,8, 4),
+vorgestellt.
+zu *) Man vergleiche hier die bereits genannten „Gruppentheoretischen Studien“
+
+von Hrn. Dyck im 20. Bande der Mathem. Annalen. Es wird dort das im Texte
+ausgesprochene Princip für allgemeine Zwecke der Gruppentheorie verwendet.

@@ -1,0 +1,39 @@
+# Staging preview for a PR labelled `preview` (owner, 2026-12-04: the review
+# page "needs to show dynamically all the staging"; previews only on the label,
+# to keep Actions minutes low — auto CI stays off per the 2026-06-30 directive).
+#
+# It builds nothing itself: it dispatches site-publish.yml on the PR's head
+# branch, and the canonical publisher there (folio-site-publish.yml) publishes
+# any non-default branch as a preview at gh-pages branches/<slug>/, queued
+# behind main's publishes in the same concurrency group. The main site's
+# review page (/en/review/) then lists it.
+#
+# Runs when the label is added, and on each push to a PR that carries it.
+# A PR from a fork is skipped: its branch is not in this repository.
+name: Preview on label
+
+on:
+  pull_request:
+    types: [labeled, synchronize, reopened]
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  dispatch:
+    if: >-
+      contains(github.event.pull_request.labels.*.name, 'preview') &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      (github.event.action != 'labeled' || github.event.label.name == 'preview')
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Dispatch site-publish on the PR's branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.event.pull_request.head.ref }}
+        run: |
+          set -euo pipefail
+          gh api -X POST "repos/$REPO/actions/workflows/site-publish.yml/dispatches" -f ref="$BRANCH"
+          echo "site-publish dispatched on $BRANCH: its preview lands at branches/<slug>/ on gh-pages"

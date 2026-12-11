@@ -1,0 +1,20 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "xu-zhao2026-tetrahedral-mass",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/2606.17728v1.pdf",
+  "sha256": "7466810a143a469506e647176c81e2235bd2cc737cf48aeb2a715717d7f97ee0"
+ },
+ "provenance": {
+  "title": "Mass probe of tetrahedral symmetry in atomic nuclei",
+  "year": 2026
+ },
+ "disposition": "result index only: no result formalised or cited yet",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

@@ -79,7 +79,7 @@ theorem sSq_eq_twoQ_sub_two (q : K) (hq : q ≠ 0) : sSq q = twoQ q - 2 := by
 /-! ### The order-matched candidate family, and its exclusion -/
 
 /-- `ℏ_q = 1 − q⁻¹`, the corpus's order-`(q−1)` bridge factor. -/
-noncomputable def hbarQ (q : K) : K := QOU.Core.QStep.stepBwd q⁻¹
+noncomputable def hbarQ (q : K) : K := QStep.stepBwd q⁻¹
 /-- The order-matched candidate coupling `(W − W(1)) · ℏ_q`, which vanishes to
 second order at `q = 1` exactly as `s²` does. -/
 noncomputable def candidateCoupling (q : K) : K :=

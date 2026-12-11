@@ -1,4 +1,4 @@
-import MathlibExt.QPochhammerTheta
+import QOU.Transcendental.MathlibExt.QPochhammerTheta
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerSlashReal
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic

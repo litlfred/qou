@@ -181,7 +181,7 @@ end Slopes
 
 section BarSignLine
 
-open LaurentPolynomial QOU.MathlibExt.LaurentUnits
+open LaurentPolynomial LaurentUnits
 
 /-- On the sign line, `bar(f·x₋) = bar(f)·q⁶·x₋`. A unit multiple `ε q^m x₋`
 is bar-invariant iff `m = 3`. -/

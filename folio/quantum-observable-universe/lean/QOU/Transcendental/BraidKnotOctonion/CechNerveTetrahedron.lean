@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidKnotOctonion.CechCofinalCover
+import QOU.Core.Cech.TetrahedronNerve
 
 /-!
 # The degree of Čech `H²` on a four-set cover (nerve of the tetrahedron boundary)
@@ -35,9 +36,17 @@ The instance is **cover-level only**. Its colimit is over the single cover
 the concrete cover of the 2-sphere (step C1b). Bean `qou-skn4`.
 
 -- Ref: [manuscript] lifting-and-descent, route R3, surface step C1
+
+The index combinatorics (`AllDistinct`, `tet_coboundary`, `tri`, `tri_cocycle`,
+`cover_of_allDistinct`) now lives in `QOU.Core.Cech.TetrahedronNerve` (same names;
+strangler bean `qou-tnz4`).
+
+Archimedean step: T3 sec_const_of_preconnected (a continuous map from a
+preconnected set to a discrete group is constant: what turns cochains of the
+continuous-function presheaf into values on the nerve).
 -/
 open CategoryTheory Opposite TopologicalSpace
-namespace QOU.CentralExtension.Cech
+namespace CentralExtension.Cech
 open CechGerbe
 
 variable {X : Type} [TopologicalSpace X] {G : Type} [TopologicalSpace G] [CommGroup G]
@@ -79,7 +88,6 @@ theorem ev_apply (c : TwoCochain U (contPresheaf X G)) (i j k : Fin 4) {T : Open
   rw [← e]
   exact sec_const_of_preconnected (hU.pre3 i j k) _ _ _
 
-
 /-- Value of a 1-cochain on the pair `(i,j)`. -/
 noncomputable def val1 (α : PresheafOfGroups.OneCochain (contPresheaf X G) U) (i j : Fin 4) : G :=
   sec (α.ev i j (homOfLE inf_le_left : (U i ⊓ U j : Opens X) ⟶ U i) (homOfLE inf_le_right))
@@ -94,10 +102,6 @@ theorem ev1_apply (α : PresheafOfGroups.OneCochain (contPresheaf X G) U) (i j :
   rw [Subsingleton.elim (homOfLE hT ≫ _) a, Subsingleton.elim (homOfLE hT ≫ _) b] at e
   rw [← e]
   exact sec_const_of_preconnected (hU.pre2 i j) _ _ _
-
-/-- The four indices are pairwise distinct. -/
-def AllDistinct (i j k l : Fin 4) : Prop := i ≠ j ∧ i ≠ k ∧ i ≠ l ∧ j ≠ k ∧ j ≠ l ∧ k ≠ l
-instance (i j k l : Fin 4) : Decidable (AllDistinct i j k l) := by unfold AllDistinct; infer_instance
 
 include hU in
 theorem quad_nonempty (i j k l : Fin 4) (h : ¬ AllDistinct i j k l) :
@@ -128,30 +132,6 @@ theorem val_cocycle (c : TwoCocycle U (contPresheaf X G)) (i j k l : Fin 4)
   have m : ∀ f g : (contPresheaf X G).obj (op Q), sec (f * g) ⟨x, hx⟩ =
       sec f ⟨x, hx⟩ * sec g ⟨x, hx⟩ := fun _ _ => rfl
   rwa [m, m, ev_apply hU, ev_apply hU, ev_apply hU, ev_apply hU] at e
-
-theorem tet_coboundary {A : Type*} [AddCommGroup A] (V : Fin 4 → Fin 4 → Fin 4 → A)
-    (hc : ∀ i j k l, ¬ AllDistinct i j k l → V i j k + V i k l = V j k l + V i j l)
-    (hd : V 1 2 3 - V 0 2 3 + V 0 1 3 - V 0 1 2 = 0) (i j k : Fin 4) :
-    V i j k = V 0 i j + V 0 j k - V 0 i k := by
-  have hA : ∀ i j k, ¬ AllDistinct 0 i j k → V i j k = V 0 i j + V 0 j k - V 0 i k :=
-    fun i j k h => eq_sub_iff_add_eq.2 (hc 0 i j k h).symm
-  have cyc : ∀ a b c, ¬ AllDistinct a b c a → ¬ AllDistinct 0 a c a → ¬ AllDistinct 0 a b a →
-      V a b c = V 0 a b + V 0 b c - V 0 a c → V b c a = V 0 b c + V 0 c a - V 0 b a :=
-    fun a b c h1 h2 h3 hp => by
-      linear_combination (norm := abel) hp + hA a c a h2 - hA a b a h3 - hc a b c a h1
-  have swp : ∀ a b c, ¬ AllDistinct a b c b → ¬ AllDistinct 0 b c b → ¬ AllDistinct 0 a b b →
-      V a b c = V 0 a b + V 0 b c - V 0 a c → V a c b = V 0 a c + V 0 c b - V 0 a b :=
-    fun a b c h1 h2 h3 hp => by
-      linear_combination (norm := abel) hc a b c b h1 + hA b c b h2 + hA a b b h3 - hp
-  have h123 : V 1 2 3 = V 0 1 2 + V 0 2 3 - V 0 1 3 := by linear_combination (norm := abel) hd
-  have h231 := cyc 1 2 3 (by decide) (by decide) (by decide) h123
-  have h312 := cyc 2 3 1 (by decide) (by decide) (by decide) h231
-  have h132 := swp 1 2 3 (by decide) (by decide) (by decide) h123
-  have h321 := cyc 1 3 2 (by decide) (by decide) (by decide) h132
-  have h213 := cyc 3 2 1 (by decide) (by decide) (by decide) h321
-  by_cases h : AllDistinct 0 i j k
-  · fin_cases i <;> fin_cases j <;> fin_cases k <;> simp [AllDistinct] at h ⊢ <;> assumption
-  · exact hA i j k h
 
 /-- **The degree** of a 2-cochain: the alternating product of its values on the
 four faces of the tetrahedron, `c(1,2,3) c(0,2,3)⁻¹ c(0,1,3) c(0,1,2)⁻¹`. -/
@@ -184,7 +164,6 @@ theorem deg_rel {c₁ c₂ : TwoCocycle U (contPresheaf X G)} (h : TwoCocycle.Re
   apply Additive.ofMul.injective
   simp only [deg, hv, ofMul_mul, ofMul_inv]
   abel
-
 
 /-- The constant 1-cochain with values `w i j`. -/
 def constOneCochain (w : Fin 4 → Fin 4 → G) : PresheafOfGroups.OneCochain (contPresheaf X G) U where
@@ -219,7 +198,6 @@ theorem exists_coboundary_of_deg_eq_one (c : TwoCocycle U (contPresheaf X G))
   change V i j k = _
   rw [e]; simp only [V, ofMul_mul, ofMul_inv, sub_eq_add_neg]
 
-
 /-- The degree on `H²` of the cover. -/
 noncomputable def degH2 : H2 U (contPresheaf X G) → G :=
   Quot.lift (fun c => deg hU c.toTwoCochain) (fun _ _ h => (deg_rel hU h).symm)
@@ -244,7 +222,6 @@ variable {H : Type} [TopologicalSpace H] [CommGroup H] [IsTopologicalGroup H] [D
 theorem deg_map (φ : G →* H) (hφ : Continuous φ) (c : TwoCocycle U (contPresheaf X G)) :
     deg hU (c.map (postcomp X φ hφ)).toTwoCochain = φ (deg hU c.toTwoCochain) := by
   simp only [deg, map_mul, map_inv]; rfl
-
 
 /-- The tetrahedral family as a cover of `X` (indices `Fin 4`). -/
 def tetCover (U : Fin 4 → Opens X) : Cover.{0} (⊤ : Opens X) :=
@@ -281,7 +258,6 @@ theorem degCech_eq_one_iff (x : CechH2 (contPresheaf X G) (· = tetCover U)) :
   · rintro rfl
     exact toCofinal_toCech (Cov := (· = tetCover U)) (contPresheaf_comm (X := X)) (tetCover U) rfl tetCover_cof 1
 
-
 omit [CommGroup G] [IsTopologicalGroup G] [DiscreteTopology G] in
 /-- **`KummerSurfaceData` at the level of one cover.** On any space carrying a
 `TetCover`, with the tetrahedral cover as the only admissible cover, the degree
@@ -304,25 +280,12 @@ noncomputable def kummerSurfaceData_tet (n : ℕ) [NeZero n] :
     rw [kappa_eq_one_iff] at h1
     simpa [toAdd_mul, toAdd_inv, sub_eq_add_neg] using h1
 
-
 /-! ### Surjectivity when no point lies in all four sets -/
-
-/-- The oriented incidence of the triple `(i,j,k)` with the face `{1,2,3}`. -/
-def tri (i j k : Fin 4) : ℤ :=
-  if (i, j, k) = (1, 2, 3) ∨ (i, j, k) = (2, 3, 1) ∨ (i, j, k) = (3, 1, 2) then 1
-  else if (i, j, k) = (1, 3, 2) ∨ (i, j, k) = (3, 2, 1) ∨ (i, j, k) = (2, 1, 3) then -1
-  else 0
-
-theorem tri_cocycle : ∀ i j k l : Fin 4, ¬ AllDistinct i j k l →
-    tri i j k + tri i k l = tri j k l + tri i j l := by decide
-
-theorem cover_of_allDistinct : ∀ i j k l : Fin 4, AllDistinct i j k l →
-    ∀ m : Fin 4, m = i ∨ m = j ∨ m = k ∨ m = l := by decide
 
 omit [IsTopologicalGroup G] [DiscreteTopology G] in
 /-- The 2-cocycle with value `g` on the oriented face `(1,2,3)` and `1` elsewhere,
 when no point of `X` lies in all four sets. -/
-noncomputable def faceCocycle (hE : ∀ x : X, ∃ m : Fin 4, x ∉ U m) (g : G) :
+def faceCocycle (hE : ∀ x : X, ∃ m : Fin 4, x ∉ U m) (g : G) :
     TwoCocycle U (contPresheaf X G) where
   ev i j k T _ _ _ := (ContinuousMap.const T (g ^ tri i j k) : C(T, G))
   ev_precomp _ _ _ _ _ _ _ _ _ := rfl
@@ -399,4 +362,4 @@ noncomputable def cechH2EquivOfEmptyQuad (hE : ∀ x : X, ∃ m : Fin 4, x ∉ U
   (cechH2EquivCofinal (Cov := (· = tetCover U)) (contPresheaf_comm (X := X)) (tetCover U) rfl
     tetCover_cof).trans (h2EquivOfEmptyQuad hU hE)
 
-end QOU.CentralExtension.Cech
+end CentralExtension.Cech

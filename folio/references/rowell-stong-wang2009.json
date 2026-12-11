@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "rowell-stong-wang2009",
+  "type": "article-journal",
+  "title": "On classification of modular tensor categories",
+  "author": [
+    {
+      "literal": "Rowell, Stong, Wang"
+    }
+  ],
+  "container-title": "Communications in Mathematical Physics",
+  "issued": {
+    "date-parts": [
+      [
+        2009
+      ]
+    ]
+  },
+  "volume": "292",
+  "page": "343",
+  "note": "ACCESS: not ingested (light-ingest rule, owner 2026-12-04); no full text in public qou. arXiv:0712.1377. Title confirmed from a search result; journal fields from memory, unverified. Galois conjugates of Fibonacci/Yang-Lee."
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "francis-graham2006",
+  "type": "article-journal",
+  "title": "Centres of Hecke algebras: the Dipper–James conjecture",
+  "author": [
+    {
+      "family": "Francis",
+      "given": "Andrew"
+    },
+    {
+      "family": "Graham",
+      "given": "John"
+    }
+  ],
+  "container-title": "Journal of Algebra",
+  "volume": "306",
+  "URL": "https://arxiv.org/abs/math/0603314",
+  "note": "Cited by docs/audits/2026-12-04-strand-tracking-and-braided-laws-literature.md (issue #11236). Centre of the type-A Hecke algebra = symmetric polynomials in the Jucys–Murphy elements (survey row E6). arXiv:math/0603314; journal pages not verified.",
+  "issued": {
+    "date-parts": [
+      [
+        2006
+      ]
+    ]
+  }
+}

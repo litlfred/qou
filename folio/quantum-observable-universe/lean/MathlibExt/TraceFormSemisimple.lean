@@ -33,7 +33,7 @@ nondegeneracy with `[n]_q! ≠ 0` (bricks `qou-t2ot`/`qou-8irr`), turns
 the cited `WenzlCriterion` class into a theorem.
 -/
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open Algebra
 
@@ -76,4 +76,4 @@ theorem isSemisimpleRing_of_regTraceForm_nondegenerate
     exact Ideal.mem_bot.mp hmem
   exact regTraceForm_eq_zero_of_mul_isNilpotent hnil
 
-end QOU.MathlibExt
+end MathlibExt

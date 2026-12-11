@@ -45,12 +45,14 @@ pub mod cross_level_embedding;
 pub mod dense_la_mpfr;
 #[cfg(feature = "mpfr")]
 pub mod gap1b_hoefsmit_mpfr;
+pub mod kg;
 #[cfg(feature = "mpfr")]
 pub mod tl_cable;
 pub mod gb_nf_reducer;
 #[cfg(feature = "mpfr")]
 pub mod geck_pfeiffer;
 pub mod gram;
+pub mod gram_exact;
 pub mod joint_tower_sdp_certificate;
 pub mod kazhdan_lusztig;
 #[cfg(feature = "mpfr")]

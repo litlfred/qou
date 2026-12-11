@@ -245,8 +245,18 @@ theorem protonPin_spinOrbit_couplings_placement
     (12203 / 10000 : K) < ρ ∧ ρ < (12205 / 10000 : K) ∧
     InMayerJensenIntruderCone (1 : K) (ρ * ((q - 1) / 2)) (11 / 500) ∧
     InZeroFPSevenMagicGapChamber (1 : K) (ρ * ((q - 1) / 2)) (11 / 500) := by
-  have ⟨hsimp_rho, _, _, htv_gt, htv_lt⟩ :=
-    shermanMorrisonSpectralCushion_and_qtet_enclosures.2.2 hq_lo hq_hi hρ0 hρsq
+  have hqpos : 0 < q := lt_of_lt_of_le (by norm_num) hq_lo
+  have h3u : IsUnit (qThree q) :=
+    isUnit_iff_ne_zero.mpr (by unfold qThree; rw [Ring.inverse_eq_inv']; positivity)
+  have h4u : IsUnit (qFour q) :=
+    isUnit_iff_ne_zero.mpr (by unfold qFour; rw [Ring.inverse_eq_inv']; positivity)
+  have ⟨hsimp_rho, _, _, htv_gt', htv_lt'⟩ :=
+    kenyonRho_turaevViro_q0_window_evaluation (by linarith only [hq_lo])
+      (by linarith only [hq_hi])
+      (isUnit_iff_ne_zero.mpr hqpos.ne') h3u h4u hρ0 hρsq
+  have htv_gt : (1 / 10 : K) < turaevViroHinge q := by linarith only [htv_gt']
+  have htv_lt : turaevViroHinge q < (11 / 100 : K) := by linarith only [htv_lt']
+  simp only [Ring.inverse_eq_inv', inv_pow] at hsimp_rho
   let qL : K := 110997 / 100000
   let qU : K := 110998 / 100000
   have hq43 : (43 / 39 : K) < q := lt_of_lt_of_le (by norm_num) hq_lo
@@ -347,10 +357,17 @@ theorem protonPin_spinOrbit_couplings_placement
 /-- **Master Package (`framing_spinOrbit_belt_scale_package`, `qou-frso`):**
 Bundles (i) parameter-free strand-twist cancellation in the Jones–Wenzl `2ℓ + 1` ribbon ratio,
 (ii) exact equivalence between intruder occupancy `subshellDegeneracy ⟨N, ℓ, true⟩` and `#10835`'s
-equatorial belt perimeter `equatorialBeltLen ℓ = 2(ℓ + 1)` across `[2, 8, 20, 28, 50, 82, 126]`,
-(iii) positive-scale invariance (`S_leak` radial energy-unit indeterminacy) and exact hexagonal
-projection bounds `41 / 676 < C / ω < 4 / 53`, and (iv) exact proton-`q₀` placement of the bare
-Dirac, Turaev–Viro hinge, and Kenyon-weighted couplings. -/
+equatorial belt perimeter `equatorialBeltLen ℓ = 2(ℓ + 1)`, the anti-aligned partner
+`equatorialBeltLen (ℓ - 1)`, their difference `2`, the Casimir difference, the values
+`[8, 10, 12, 14]` at `ℓ ∈ [3, 4, 5, 6]`, and the termwise agreement of the cumulative closures
+with `[2, 8, 20, 28, 50, 82, 126]` (`mayerJensen_and_equatorialBelt_closures_agree`),
+(iii) positive-scale homogeneity of the centroid-subtracted splittings
+(`twiceNilssonCentroidEnergy_scale`) and invariance of both cones under `0 < V₀`
+(`spinOrbit_cones_scale_invariant`, `S_leak` radial energy-unit indeterminacy), and exact hexagonal
+projection bounds `41 / 676 < C / ω < 4 / 53`. The placement of the bare Dirac, Turaev–Viro
+hinge and Kenyon-weighted couplings at the input `q₀` is an evaluation, not part of the package
+(owner card 2026-12-07: theorems stay symbolic in `q`; see
+`protonPin_spinOrbit_couplings_placement`, kept only as that evaluation). -/
 theorem framing_spinOrbit_belt_scale_package.{u} :
     (∀ {R : Type u} [CommRing R] (u_strand A : Rˣ) {ℓ : ℕ},
       1 ≤ ℓ →
@@ -359,32 +376,38 @@ theorem framing_spinOrbit_belt_scale_package.{u} :
         (A ^ 4) ^ (2 * ℓ + 1)) ∧
     ((∀ N : ℕ, ∀ {ℓ : ℕ}, 1 ≤ ℓ →
         subshellDegeneracy ⟨N, ℓ, true⟩ = equatorialBeltLen ℓ ∧
+        subshellDegeneracy ⟨N, ℓ, false⟩ = equatorialBeltLen (ℓ - 1) ∧
+        subshellDegeneracy ⟨N, ℓ, true⟩ - subshellDegeneracy ⟨N, ℓ, false⟩ = 2 ∧
         (2 * ℓ + 1) * (2 * ℓ + 3) - (2 * ℓ - 1) * (2 * ℓ + 1) =
           2 * (equatorialBeltLen ℓ + equatorialBeltLen (ℓ - 1))) ∧
-      (List.range 7).map mayerJensenCumulative = (List.range 7).map beltMagicClosure) ∧
+      ([3, 4, 5, 6].map fun ℓ => subshellDegeneracy ⟨ℓ, ℓ, true⟩) = [8, 10, 12, 14] ∧
+      ([3, 4, 5, 6].map equatorialBeltLen) = [8, 10, 12, 14] ∧
+      (List.range 7).map mayerJensenCumulative = (List.range 7).map beltMagicClosure ∧
+      (List.range 7).map beltMagicClosure = [2, 8, 20, 28, 50, 82, 126]) ∧
+    (∀ {R : Type u} [CommRing R] (V₀ ω C D : R) (s : NuclearSubshell),
+      twiceNilssonCentroidEnergy (V₀ * ω) (V₀ * C) (V₀ * D) s =
+        V₀ * twiceNilssonCentroidEnergy ω C D s) ∧
+    (∀ {R : Type u} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {V₀ ω C D : R},
+      0 < V₀ →
+      (InMayerJensenIntruderCone ω C D ↔
+        InMayerJensenIntruderCone (V₀ * ω) (V₀ * C) (V₀ * D)) ∧
+      (InZeroFPSevenMagicGapChamber ω C D ↔
+        InZeroFPSevenMagicGapChamber (V₀ * ω) (V₀ * C) (V₀ * D))) ∧
     (∀ {K : Type u} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {ω C D : K},
       InZeroFPSevenMagicGapChamber ω C D →
       (41 / 676 : K) < C / ω ∧ C / ω < (4 / 53 : K) ∧
-      (1 / 53 : K) < D / ω ∧ D / ω < (11 / 430 : K)) ∧
-    (∀ {K : Type u} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {q ρ : K},
-      (110997 / 100000 : K) ≤ q → q ≤ (110998 / 100000 : K) →
-      0 ≤ ρ → ρ ^ 2 = kenyonRhoSq q →
-      InMayerJensenIntruderCone (1 : K) ((q - 1) / 2) ((q - 1) / 4) ∧
-      InMayerJensenIntruderCone (1 : K) (turaevViroHinge q / 2) (turaevViroHinge q / 4) ∧
-      (∀ D : K, ¬ InZeroFPSevenMagicGapChamber (1 : K) ((q - 1) / 2) D) ∧
-      InZeroFPSevenMagicGapChamber (1 : K) (ρ * ((q - 1) / 2)) (11 / 500)) := by
-  refine ⟨?_, ⟨?_, mayerJensen_and_equatorialBelt_closures_agree.2.2.1⟩, ?_, ?_⟩
+      (1 / 53 : K) < D / ω ∧ D / ω < (11 / 430 : K)) := by
+  refine ⟨?_, ⟨?_, mayerJensen_and_equatorialBelt_closures_agree⟩, ?_, ?_, ?_⟩
   · intro R _ u_strand A ℓ hℓ
     exact dressedRibbonTwist_spinOrbit_ratio_eq u_strand A hℓ
   · intro N ℓ hℓ
-    obtain ⟨h1, _, _, h4⟩ := intruderSubshell_eq_equatorialBelt N hℓ
-    exact ⟨h1, h4⟩
+    exact intruderSubshell_eq_equatorialBelt N hℓ
+  · intro R _ V₀ ω C D s
+    exact twiceNilssonCentroidEnergy_scale V₀ ω C D s
+  · intro R _ _ _ V₀ ω C D hV
+    exact spinOrbit_cones_scale_invariant hV
   · intro K _ _ _ ω C D hc
     exact inZeroFPSevenMagicGapChamber_projection_bounds hc
-  · intro K _ _ _ q ρ hlo hhi hρ0 hρsq
-    obtain ⟨_, _, hmj_d, hmj_tv, _, _, hno_d, _, _, _, _, hch_K⟩ :=
-      protonPin_spinOrbit_couplings_placement hlo hhi hρ0 hρsq
-    exact ⟨hmj_d, hmj_tv, hno_d, hch_K⟩
 
 end ScaleWindowAndPlacement
 

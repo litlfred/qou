@@ -9,6 +9,8 @@ description: >
   prior art, or authoring/updating content blocks grounded in external papers
   or reference datasets.
 allowed-tools: Read Write Edit Bash Grep Glob Agent WebFetch
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # Evidence Gathering, Multi-Database KG Ingestion & Authoring Provenance
@@ -25,8 +27,15 @@ Owner, verbatim: *"look lit first (always - update skills)"*.
 Before you write a preregistration, fix candidate principles, write a probe, or start a Lean
 scaffold for a new research route, do a literature pass and record it:
 
-1. **Held library first**: `library/INDEX.md`, then `library/*/sections/` and `library/*/ocr/`
-   (corpus-grep path 5), for the route's key terms.
+1. **Held library first, re-read for THIS question** (owner, 2026-12-04): run
+   `scripts/library-question-scan.py "<the question's key terms>"`. It ranks every held
+   document (titles, `library/INDEX.md` briefs, manifest narratives, candidate statements,
+   reference notes) against the new question, whatever the document was first ingested for.
+   Open the top hits, and record one verdict per hit (on point / background / not relevant)
+   in the audit doc's literature section; "nothing held on point" is a verdict too. A
+   `[referenced]` hit holds only identity and a result index: read its uploaded copy in
+   qou-private before judging. Then grep `library/*/sections/` and `library/*/ocr/`
+   (corpus-grep path 5) for the route's key terms.
 2. **External next**: arXiv (`export.arxiv.org`), INSPIRE, Semantic Scholar / OpenAlex, web
    search, for how the literature handles the same structural question.
 3. **Write down what the literature says the answer usually is** (for example "dimensional

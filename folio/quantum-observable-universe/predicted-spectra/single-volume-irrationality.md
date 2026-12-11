@@ -10,7 +10,7 @@ $$
 
 *Remark.* This conjecture remains open. No hyperbolic 3-manifold volume has ever been proven irrational. The figure-eight volume $2\,\mathrm{Cl}_2(\pi/3)$ evaluates the Clausen function at a rational multiple of $\pi$. Its irrationality reduces to the irrationality of $\mathrm{Cl}_2(\pi/3) = \sum_{k=1}^{\infty} \sin(k\pi/3)/k^2$. This represents a Dirichlet $L$-value at $s = 2$ for the character $\chi_{-3}$. This evaluation remains unknown.
 
-Ap\'ery (1978) proved $\zeta(3) \notin \mathbb{Q}$. The constant $\zeta(3)$ equals one-quarter the hyperbolic volume of the regular ideal tetrahedron. Knot complement volumes sum Bloch--Wigner dilogarithm values $D(z_i)$ at algebraic arguments. The arithmetic of these sums lies beyond current methods.
+Ap\'ery (1978) proved $\zeta(3) \notin \mathbb{Q}$, but $\zeta(3)$ is not a hyperbolic volume of this kind: the regular ideal tetrahedron has volume $\mathrm{Cl}_2(\pi/3) = 1.01494\ldots$ (half the figure-eight volume), while $4\zeta(3) = 4.808\ldots$. The Borromean volume is $\mathrm{Vol}(\mathcal{B}_3) = 8G$ with $G$ Catalan's constant, so its irrationality is the open irrationality of $G$. Knot complement volumes sum Bloch--Wigner dilogarithm values $D(z_i)$ at algebraic arguments. The arithmetic of these sums lies beyond current methods.
 
 Irrationality forms the weakest link in the transcendence chain:
 

@@ -10,8 +10,8 @@ $$
  B(\mathfrak{H}) \;=\; m_e \cdot M(\mathfrak{H}) \big|_{q = q_0}.
 $$
 
-*The derivation evaluates Yekutieli's multiplicative integral at finite slices. Since the GB spectral sequence collapses at $E_2$, no higher slices contribute. The computation relies entirely on the pre-Archimedean data encoded in the GB-filtration jet-order certificate.*
+*The derivation evaluates Yekutieli's multiplicative integral at finite slices. No result shows that the GB spectral sequence collapses at $E_2$: at $H_3$ the length-filtered sequence has $d_4 \neq 0$ and stabilises at $E_5$, so whether higher slices contribute is open (corrected 2026-12-04). The computation relies entirely on the pre-Archimedean data encoded in the GB-filtration jet-order certificate.*
 
 The statement carries one condition the display above leaves implicit: that the certificate under discussion is one the pipeline actually emitted. A mass-derivation certificate is a tuple of numbers that records no provenance — a tuple with a negative $B_{\mathrm{pred}}$ is still a well-formed tuple. Stated for *every* certificate, the :refterm[mass identity]{#mass-identity} is false, so the identity is asserted only for pipeline-derived certificates, and that condition is taken as a hypothesis. The ten AME-validated \cite{ame2020} atoms below are proved to satisfy the identity directly, without the conditional hypotheses.
 
-Two hypotheses that appear in the formal statement are free rather than load-bearing: the $E_2$-collapse condition reduces to $2 = 2$, and the Yekutieli condition is the mere existence of a braid element, which the mass identity does not mention.
+One hypothesis in the formal statement is free rather than load-bearing: the Yekutieli condition is the mere existence of a braid element, which the mass identity does not mention. A former $E_2$-collapse hypothesis, which reduced to $2 = 2$, was removed on 2026-12-04.

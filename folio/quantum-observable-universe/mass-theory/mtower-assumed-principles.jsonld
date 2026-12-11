@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-mass-tower-colour-fidelity",
     "papers/quantum-observable-universe/blocks/prop-mtower-radial-trace-log",
-    "papers/quantum-observable-universe/blocks/conj-mtower-verma-origin"
+    "papers/quantum-observable-universe/blocks/prop-mtower-verma-origin"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-mass-tower-colour-fidelity",
   "tags": [

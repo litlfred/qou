@@ -31,7 +31,7 @@ is the logarithmic derivative of that shape, and `qSensitivity_near_48`
 checks the quoted `≈ 48`. Before this the ref named an alias for
 `halfLife` and the rate formula had no Lean at all.
 
-LaTeX label: `prop:hadron-half-life`
+LaTeX label: `def:hadron-half-life`
 
 ## References
 - [leitner2026] §6/hadron-half-life
@@ -164,11 +164,11 @@ theorem mass_splitting (q mu_u mu_d : ℝ) :
   unfold neutronMass protonMass
   ring
 
-/-! ## The rate formula of `prop:hadron-half-life` (bean `qou-jk6k`) -/
+/-! ## The rate formula of `def:hadron-half-life` (bean `qou-jk6k`) -/
 
 /-- The four factors of `Γ_β` beyond the `q`-integer, as data, each with the
     positivity the manuscript asserts of it (items 1, 3, 4, 5 of
-    `prf:hadron-half-life`). They are data because none of them has a closed
+    `rem:hadron-half-life-derivation`). They are data because none of them has a closed
     form in the corpus yet: `|𝒲(q)|²` is `|tr_M((σ₁σ₂)⁵)|²` in `H₃(q)`
     (`def:beta-decay-skein` carries only its 10-crossing budget), `|ℳ_q|²` is
     `s² · ∏ |V̂ᵢ^par / V̂ᵢ^dau|²` (`prop:trace-ratio-observable`), `f(Q)` is the
@@ -201,7 +201,7 @@ theorem betaRate_pos (d : BetaDecayData) (r : BetaRateData) : 0 < betaRate d r :
   have hpi : 0 < 2 * Real.pi ^ 3 := by positivity
   exact mul_pos (mul_pos (mul_pos (div_pos (mul_pos r.W2_pos r.mu0_pos) hpi) h2) r.M2_pos) r.fQ_pos
 
-/-- **`prop:hadron-half-life`**: `t_{1/2} = ln 2 / Γ_β`. (Until 2026-09-04 this
+/-- **`def:hadron-half-life`**: `t_{1/2} = ln 2 / Γ_β`. (Until 2026-09-04 this
     name was an alias for `BetaDecayData.halfLife`, the `q`-shape alone.) -/
 -- Ref: [leitner2026] §6/hadron-half-life
 noncomputable def hadron_half_life (d : BetaDecayData) (r : BetaRateData) : ℝ :=

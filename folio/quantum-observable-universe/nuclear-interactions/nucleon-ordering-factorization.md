@@ -8,9 +8,11 @@ $$
   \mathrm{tr}_M(\mathcal{N})
   =
   W_{\mathrm{sym}} \cdot S(\pi)
-  + W_{\mathrm{std}} \cdot (z \cdot a_\pi + b_\pi)
+  + W_{\mathrm{std}} \cdot \mathrm{tr}\bigl(\rho_{\mathrm{std}}(\mathcal{N}(\pi))\bigr)
   + W_{\mathrm{alt}} \cdot A(\pi)
 $$
+
+*where $\rho_{\mathrm{std}}(\mathcal{N}(\pi))$ is the ordered product of the $2 \times 2$ standard-channel matrices of the nucleon and crossing factors of $\mathcal{N}(\pi)$.*
 
 *(i) Ordering independence of scalar channels.*
 *The symmetric product $S(\pi)$ and alternating product $A(\pi)$ remain independent of the ordering $\pi$ for a fixed composition.*

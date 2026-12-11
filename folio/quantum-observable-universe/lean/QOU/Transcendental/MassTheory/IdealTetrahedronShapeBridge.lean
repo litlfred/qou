@@ -1,3 +1,5 @@
+import QOU.Transcendental.MassTheory.IdealTetrahedronShapeBridge.HessianNegDefiniteOfShape
+
 /-
   The shape-parameter bridge: every `z` with `Im z > 0` IS an ideal-tetrahedron
   angle triple, so the concavity theorems apply at `z_q`.
@@ -54,51 +56,18 @@
   -- Ref: [thurston1978] Ch. 7 (shape parameters and ideal simplices)
 -/
 
-import Mathlib.Tactic
-import QOU.Transcendental.MathlibExt.BlochWignerLobachevsky
-import QOU.Transcendental.MathlibExt.IdealTetrahedronConcavity
+/-!
 
-namespace QOU.Archimedean.IdealTetrahedronConcavity
+The earlier steps of this file are a chain of modules under `IdealTetrahedronShapeBridge/`, one
+archimedean step each (issue #12834).
 
-open QOU.Archimedean
+Archimedean step: T3 hessian_det_eq_one_ofShape
+-/
 
-/-- **The shape parameter of an ideal tetrahedron is an `AngleTriple`.**
-
-For `Im z > 0`, the dihedral angles `(arg z, arg(1/(1−z)), arg(1−1/z))` are
-positive and sum to `π` — exactly the `AngleTriple` data.  Every hypothesis is
-discharged by a theorem that already existed; what was missing was the
-observation that the two files describe the same object. -/
-noncomputable def AngleTriple.ofShape (z : ℂ) (hz : 0 < z.im) : AngleTriple where
-  α := tetAngle₁ z
-  β := tetAngle₂ z
-  γ := tetAngle₃ z
-  hα := (arg_mem_Ioo_of_im_pos z hz).1
-  hβ := (arg_mem_Ioo_of_im_pos _ (tet_im_pos z hz).1).1
-  hγ := (arg_mem_Ioo_of_im_pos _ (tet_im_pos z hz).2).1
-  sum := tetAngles_sum_eq_pi z hz
-
-@[simp] theorem AngleTriple.ofShape_α (z : ℂ) (hz : 0 < z.im) :
-    (AngleTriple.ofShape z hz).α = tetAngle₁ z := rfl
-
-@[simp] theorem AngleTriple.ofShape_β (z : ℂ) (hz : 0 < z.im) :
-    (AngleTriple.ofShape z hz).β = tetAngle₂ z := rfl
-
-@[simp] theorem AngleTriple.ofShape_γ (z : ℂ) (hz : 0 < z.im) :
-    (AngleTriple.ofShape z hz).γ = tetAngle₃ z := rfl
-
-/-- **The concavity result, transported to shape coordinates.**
-
-The cotangent Hessian is negative definite at the tetrahedron of *every* shape
-`z` in the upper half plane — in particular at a substrate shape parameter `z_q`,
-once `Im z_q > 0` is supplied.  No new mathematics: `ofShape` plus
-`hessian_neg_definite`. -/
-theorem hessian_neg_definite_ofShape (z : ℂ) (hz : 0 < z.im)
-    {x y : ℝ} (hxy : x ≠ 0 ∨ y ≠ 0) :
-    letI t := AngleTriple.ofShape z hz
-    (-(Real.cos t.α / Real.sin t.α + Real.cos t.γ / Real.sin t.γ)) * x ^ 2
-        + 2 * (-(Real.cos t.γ / Real.sin t.γ)) * x * y
-        + (-(Real.cos t.β / Real.sin t.β + Real.cos t.γ / Real.sin t.γ)) * y ^ 2 < 0 :=
-  hessian_neg_definite (AngleTriple.ofShape z hz) hxy
+namespace IdealTetrahedronConcavity
+open _root_.BlochWignerLobachevsky
+open _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller
+open _root_.BlochWignerLobachevsky
 
 /-- **The determinant is exactly `1` at every shape.**  The `det H = 1`
 rigidity, transported the same way — it does not degenerate anywhere in the
@@ -110,4 +79,4 @@ theorem hessian_det_eq_one_ofShape (z : ℂ) (hz : 0 < z.im) :
       - (-(Real.cos t.γ / Real.sin t.γ)) ^ 2 = 1 :=
   hessian_det_eq_one (AngleTriple.ofShape z hz)
 
-end QOU.Archimedean.IdealTetrahedronConcavity
+end IdealTetrahedronConcavity

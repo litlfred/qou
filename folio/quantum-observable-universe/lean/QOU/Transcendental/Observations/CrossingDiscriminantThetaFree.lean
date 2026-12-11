@@ -25,43 +25,28 @@ the substrate anchor lives in
 `computations/cp/delta_cp_theta_order_and_mass_asymmetry_probe.py`, per §7c —
 nothing below needs an anchor, so nothing below mentions one.
 
+Archimedean step: T3 crossingDisc_norm_theta_free (a unit complex phase has modulus one)
+
 -- Ref: [leitner2026] `conj:complex-chirality-rotation`,
 --      `prop:antiparticle-crossing-reversal`, `def:crossing-energy`
 -/
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+import QOU.Core.CrossingDiscriminant
 
 namespace QOU.Observations.CrossingDiscriminantThetaFree
 
 open scoped Real
 
-/-- The discriminant the block forms, as a function of the two **moduli**.
-This is the whole point: it is a function of `‖·‖` alone, so it is blind to
-every phase by construction. -/
-noncomputable def crossingDisc (a b : ℝ) : ℝ := (a - b) / (a + b)
+/-! The discriminant `crossingDisc a b = (a − b)(a + b)⁻¹` of two moduli and its algebra
+(`crossingDisc_self`, `crossingDisc_scale_inv`, `crossingDisc_pos_of_one_lt`) hold over any
+(ordered) commutative ring, with `Ring.inverse` for the inverse (the field inverse over `ℝ`),
+and live in `QOU.Core.CrossingDiscriminant`, re-exported here. It is a function
+of the moduli alone, so it is blind to every phase by construction. -/
 
-/-- **Item 1's reading, carried to its conclusion.**  `conj:complex-chirality-
-rotation` item 1 says the mirror multiplies `S_c` by `e^{-i n_c θ}` where the
-particle carries `e^{+i n_c θ}`.  A phase has modulus one, so the two moduli
-coincide and the discriminant is **identically zero** — to all orders, not to
-first.  The block's own item 1 therefore contradicts its own `O(θ²)`. -/
-theorem crossingDisc_self (a : ℝ) : crossingDisc a a = 0 := by
-  simp [crossingDisc]
-
-/-- **The corpus's reading.**  Under `prop:antiparticle-crossing-reversal` the
-mirror sends the modulus `c·r` to `c/r`.  The discriminant is then
-`(r² − 1)/(r² + 1)` — and note the overall factor `c` **cancels**, so it is
-independent of the crossing count as well as of the phase. -/
-theorem crossingDisc_scale_inv {c r : ℝ} (hc : c ≠ 0) (hr : 0 < r) :
-    crossingDisc (c * r) (c / r) = (r ^ 2 - 1) / (r ^ 2 + 1) := by
-  have hr' : r ≠ 0 := ne_of_gt hr
-  have hden : r ^ 2 + 1 ≠ 0 := by positivity
-  unfold crossingDisc
-  rw [div_eq_div_iff (by
-        field_simp
-        positivity) hden]
-  field_simp
+export QOU.Core.CrossingDiscriminant (crossingDisc crossingDisc_self crossingDisc_scale_inv
+  crossingDisc_pos_of_one_lt)
 
 /-- `(r² − 1)/(r² + 1) = tanh (log r)` — the closed form the probe reports. -/
 theorem disc_eq_tanh_log {r : ℝ} (hr : 0 < r) :
@@ -91,17 +76,8 @@ theorem crossingDisc_norm_theta_free {n r : ℝ} (hn : 0 < n) (hr : 0 < r) (θ :
   have hnorm₂ : ‖-(n : ℂ) / ((r : ℂ) * Complex.exp ((θ : ℂ) * Complex.I))‖ = n / r := by
     rw [norm_div, norm_neg, norm_mul, hexp, Complex.norm_real, Complex.norm_real,
       Real.norm_of_nonneg hn.le, Real.norm_of_nonneg hr.le, mul_one]
-  rw [hnorm₁, hnorm₂]
-  exact crossingDisc_scale_inv (ne_of_gt hn) hr
-
-/-- For a substrate with `|q| > 1` the discriminant is **strictly positive** —
-so the `q ↔ q⁻¹` asymmetry the mirror introduces is not merely nonzero at some
-orders, it never vanishes.  This is the direction that does work: no choice of
-phase can make the two crossing energies agree in magnitude. -/
-theorem crossingDisc_pos_of_one_lt {r : ℝ} (hr : 1 < r) :
-    0 < (r ^ 2 - 1) / (r ^ 2 + 1) := by
-  have h1 : (0 : ℝ) < r ^ 2 - 1 := by nlinarith
-  have h2 : (0 : ℝ) < r ^ 2 + 1 := by positivity
-  exact div_pos h1 h2
+  rw [hnorm₁, hnorm₂, div_eq_mul_inv n r, ← Ring.inverse_eq_inv',
+    crossingDisc_scale_inv hn.ne'.isUnit hr.ne'.isUnit (by positivity : (r ^ 2 + 1 : ℝ) ≠ 0).isUnit,
+    Ring.inverse_eq_inv', div_eq_mul_inv]
 
 end QOU.Observations.CrossingDiscriminantThetaFree

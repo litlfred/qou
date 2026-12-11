@@ -20,6 +20,11 @@ export default conjecture({
   defines: [],
   authorNotes: [
     {
+      kind: "caveat",
+      date: "2026-11-28",
+      body: "Conjecture audit 2026-11-28 (chunk C): **EMPIRICAL-IN-STATEMENT; NOT-A-CONJECTURE (fit).** The Lean theorem is a decimal check with v, m_e and q₀ = 1.10998 as literals. Choosing 120 and 90 because they minimise the residual is fitting (the block says so). It may also use a stale q₀ after the proton-pin migration. Audit table: docs/audits/2026-11-28-conjecture-audit-C.md.",
+    },
+    {
       kind: "status",
       date: "2026-09-03",
       body:

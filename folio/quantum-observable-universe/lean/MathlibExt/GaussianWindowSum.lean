@@ -25,7 +25,7 @@ shift reindexing.
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 /-- Membership in the symmetric integer window `[-W, W]` is boundedness of `Int.natAbs`. -/
 theorem mem_Icc_neg_iff_natAbs_le (W : ℕ) (n : ℤ) :
@@ -74,4 +74,4 @@ theorem tilted_quadratic_complete_sq {K : Type*} [Field K] {a L x : K} (ha : a �
   field_simp [ha]
   ring
 
-end QOU.MathlibExt
+end MathlibExt

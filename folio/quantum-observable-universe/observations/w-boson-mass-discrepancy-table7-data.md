@@ -1,6 +1,6 @@
 | Quantity | QOU value | Experiment | Status |
 |---|:-:|:-:|:-:|
-| $q_0$ (CODATA \cite{codata2022}) | $1.10998$ | $m_\mu/m_e \approx 206.768$ | Input |
+| $q_0$ (CODATA \cite{codata2022}) | $1.10998$ | $m_{\mathfrak{p}}/m_e \approx 1836.15$ (proton pin) | Input |
 | $\lvert\chi(\Sigma_4)\rvert$ | $6$ | Bring surface | Derived |
 | $\kappa_{\mathrm{geom}}$ | $1/6$ | Gauss--Bonnet | **Derived** |
 | $\delta q$ CDF $W$ (forward) | $9.9 \times 10^{-5}$ | — | **Predicted** |

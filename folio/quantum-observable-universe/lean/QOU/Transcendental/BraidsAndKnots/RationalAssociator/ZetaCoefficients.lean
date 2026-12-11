@@ -26,7 +26,7 @@ cited hypothesis `KZAssociatorExists`, proved here only through level `5`.
 
 namespace QOU.BraidsAndKnots.RationalAssociator.ZetaCoefficients
 
-open Real QOU.MathlibExt.MZV
+open Real MZV
 
 /-- `1/24 = ζ(2)/(2π)²`. -/
 theorem coeff_two : ((1 / 24 : ℚ) : ℝ) = mzv [2] / (2 * π) ^ 2 := by

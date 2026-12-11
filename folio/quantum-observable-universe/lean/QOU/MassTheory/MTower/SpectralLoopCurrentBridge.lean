@@ -18,9 +18,9 @@ import Mathlib.Tactic.Ring
 /-!
 # Spectral-Transform & `q`-Averaged Activated-Eigenvalue Bridge for Persistent Loop Current `I²`
 
-Pure algebraic and ordered-field formalisation (`0 sorry`, `0` `ℝ`/`ℂ` imports, `0 [Coev]`,
-generic `[CommRing R]`, `[Field K]`, and `[Field K] [LinearOrder K] [IsStrictOrderedRing K]`
-throughout) deriving the persistent internal loop-current amplitude `I²` and its spectral
+Pure algebraic and ordered-ring formalisation (`0 sorry`, `0` `ℝ`/`ℂ` imports, `0 [Coev]`,
+generic `[CommRing R]` and `[CommRing K] [LinearOrder K] [IsStrictOrderedRing K]` throughout;
+division is `Ring.inverse`, and every unit hypothesis is the old nonvanishing one over a field) deriving the persistent internal loop-current amplitude `I²` and its spectral
 enhancement factor from holonomy-twisted operator resolvents:
 
 ## §1. Discrete Byers–Yang Holonomy-Derivative & Resolvent-Current Identities
@@ -58,9 +58,9 @@ enhancement factor from holonomy-twisted operator resolvents:
   - `q · ℳ₁(q⁻¹) = (1 + q) / ħ_q³`,
   - `ℳ₁(q⁻²) = (1 + q⁻²) / (1 - q⁻²)³` with exact ratio
     `ℳ₁(q⁻¹) / ℳ₁(q⁻²) = (1 + q⁻¹)⁴ / (1 + q⁻²)` (`→ 8` at `q = 1`),
-  and proves over any ordered field `K` that on the rational substrate bracket
-  `110997 / 100000 ≤ q ≤ 110998 / 100000`,
-  `1954 < ℳ₁(q⁻¹) < 1955`, `2169 < q · ℳ₁(q⁻¹) < 2170`, and `271 < ℳ₁(q⁻²) < 272`.
+  and proves over any strict ordered ring `K`, for every `q > 1`, that comparing a constant with
+  `ℳ₁(q⁻¹)`, `q · ℳ₁(q⁻¹)` or `ℳ₁(q⁻²)` reduces to comparing cleared polynomials in `q`.
+  Numerical values at the input `q₀` are an evaluation, kept in the narrative.
 
 ## §4. Rayleigh Current-Rerouting Scale Bridge (`spectral_current_rerouting_binding`)
 * Proves that substituting `I² = I₀² · ℳ_spec` into Rayleigh current-rerouting energy release
@@ -179,14 +179,16 @@ end ByersYang
 
 section ActivatedResolvent
 
-/-- Full truncated spectral current-squared sum `∑_{k=0}^N w_k (λ_k - λ_0)² (z - λ_k)⁻¹`. -/
-def fullSpectralSum {K : Type*} [Field K] (w lam : ℕ → K) (z : K) (N : ℕ) : K :=
-  ∑ k ∈ Finset.range (N + 1), w k * (lam k - lam 0) ^ 2 * (z - lam k)⁻¹
+/-- Full truncated spectral current-squared sum `∑_{k=0}^N w_k (λ_k - λ_0)² (z - λ_k)⁻¹`
+(`Ring.inverse`). -/
+noncomputable def fullSpectralSum {K : Type*} [CommRing K] (w lam : ℕ → K) (z : K) (N : ℕ) : K :=
+  ∑ k ∈ Finset.range (N + 1), w k * (lam k - lam 0) ^ 2 * Ring.inverse (z - lam k)
 
 /-- Vacuum-subtracted activated (`1 ≤ k ≤ N`) spectral resolvent
-`𝒮_x(z) := ∑_{k=1}^N w_k (λ_k - λ_0)² (z - λ_k)⁻¹`. -/
-def activatedSpectralResolvent {K : Type*} [Field K] (w lam : ℕ → K) (z : K) (N : ℕ) : K :=
-  ∑ k ∈ Finset.Icc 1 N, w k * (lam k - lam 0) ^ 2 * (z - lam k)⁻¹
+`𝒮_x(z) := ∑_{k=1}^N w_k (λ_k - λ_0)² (z - λ_k)⁻¹` (`Ring.inverse`). -/
+noncomputable def activatedSpectralResolvent {K : Type*} [CommRing K] (w lam : ℕ → K) (z : K)
+    (N : ℕ) : K :=
+  ∑ k ∈ Finset.Icc 1 N, w k * (lam k - lam 0) ^ 2 * Ring.inverse (z - lam k)
 
 /-- Truncated quadratic Casimir generating series `S₂(x, N) := ∑_{k=1}^N k² x^{k-1}`. -/
 def casimirGeneratingTrunc {R : Type*} [CommRing R] (x : R) (N : ℕ) : R :=
@@ -197,12 +199,12 @@ def casimirGeneratingTrunc {R : Type*} [CommRing R] (x : R) (N : ℕ) : R :=
 2. On a linear eigenvalue ladder `λ_k = λ_0 + k Δ` evaluated against a uniform reference resolvent
    denominator `Γ_0 ≠ 0` with geometric weights `w_k = x^{k-1}`, the activated sum equals
    `(Δ² / Γ_0) · casimirGeneratingTrunc x N`. -/
-theorem activated_spectral_q_average {K : Type*} [Field K]
+theorem activated_spectral_q_average {K : Type*} [CommRing K]
     (w lam : ℕ → K) (z x lam0 Δ Γ0 : K) (N : ℕ) :
     fullSpectralSum w lam z N = activatedSpectralResolvent w lam z N ∧
     (∑ k ∈ Finset.Icc 1 N,
-        x ^ (k - 1) * ((lam0 + (k : K) * Δ) - lam0) ^ 2 * Γ0⁻¹) =
-      (Δ ^ 2 / Γ0) * casimirGeneratingTrunc x N := by
+        x ^ (k - 1) * ((lam0 + (k : K) * Δ) - lam0) ^ 2 * Ring.inverse Γ0) =
+      (Δ ^ 2 * Ring.inverse Γ0) * casimirGeneratingTrunc x N := by
   refine ⟨?_, ?_⟩
   · unfold fullSpectralSum activatedSpectralResolvent
     rw [Finset.range_eq_Ico, Finset.sum_eq_sum_Ico_succ_bot (Nat.succ_pos N)]
@@ -212,7 +214,6 @@ theorem activated_spectral_q_average {K : Type*} [Field K]
   · unfold casimirGeneratingTrunc
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun k _ => ?_
-    rw [div_eq_mul_inv]
     ring
 
 end ActivatedResolvent
@@ -238,145 +239,210 @@ theorem cubic_casimir_generating_series {R : Type*} [CommRing R] (x : R) (N : �
     simp only [Nat.add_sub_cancel, pow_succ, Nat.cast_add, Nat.cast_one]
     ring
 
-/-- Closed-form rational spectral-pole multiplier `ℳ₁(x) := (1 + x) / (1 - x)³`. -/
-def spectralMultiplierM1 {K : Type*} [Field K] (x : K) : K :=
-  (1 + x) / (1 - x) ^ 3
+/-- Closed-form rational spectral-pole multiplier `ℳ₁(x) := (1 + x) / (1 - x)³`
+(`Ring.inverse`). -/
+noncomputable def spectralMultiplierM1 {K : Type*} [CommRing K] (x : K) : K :=
+  (1 + x) * Ring.inverse ((1 - x) ^ 3)
 
-/-- Algebraic Planck step `ħ_q := 1 - q⁻¹`. -/
-def hbarQ {K : Type*} [Field K] (q : K) : K :=
-  1 - q⁻¹
+/-- Algebraic Planck step `ħ_q := 1 - q⁻¹` (`Ring.inverse`). -/
+noncomputable def hbarQ {K : Type*} [CommRing K] (q : K) : K :=
+  1 - Ring.inverse q
 
-/-- Monotonicity of `ℳ₁(x) = (1 + x) / (1 - x)³` on `[0, 1)` over any strict ordered field. -/
-theorem spectralMultiplierM1_mono {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {x1 x2 : K} (hx1 : 0 ≤ x1) (h12 : x1 ≤ x2) (hx2 : x2 < 1) :
-    spectralMultiplierM1 x1 ≤ spectralMultiplierM1 x2 := by
+/-- `0 < y` from `0 < x` and `x * y = 1`. -/
+private theorem pos_of_mul_eq_one {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {x y : K} (hx : 0 < x) (h : x * y = 1) : 0 < y := by
+  by_contra hy
+  push_neg at hy
+  nlinarith
+
+/-- `x⁻¹ = y` from `x * y = 1`. -/
+private theorem inverse_eq_of_mul_eq_one' {K : Type*} [CommRing K] {x y : K} (h : x * y = 1) :
+    Ring.inverse x = y := by
+  have hx : IsUnit x := isUnit_of_mul_eq_one _ _ h
+  calc Ring.inverse x = Ring.inverse x * (x * y) := by rw [h, mul_one]
+    _ = y := by rw [← mul_assoc, Ring.inverse_mul_cancel _ hx, one_mul]
+
+/-- The cleared comparison `ℳ₁(x₂) - ℳ₁(x₁) = J₁ J₂ ((1+x₂)(1-x₁)³ - (1+x₁)(1-x₂)³)`. -/
+private theorem spectralMultiplierM1_sub {K : Type*} [CommRing K] {x1 x2 : K}
+    (h1 : IsUnit (1 - x1)) (h2 : IsUnit (1 - x2)) :
+    spectralMultiplierM1 x2 - spectralMultiplierM1 x1 =
+      Ring.inverse ((1 - x1) ^ 3) * Ring.inverse ((1 - x2) ^ 3) *
+        ((1 + x2) * (1 - x1) ^ 3 - (1 + x1) * (1 - x2) ^ 3) := by
+  have e1 := Ring.mul_inverse_cancel _ (h1.pow 3)
+  have e2 := Ring.mul_inverse_cancel _ (h2.pow 3)
   unfold spectralMultiplierM1
-  have hd2 : 0 < 1 - x2 := by linarith
-  have hd12 : 1 - x2 ≤ 1 - x1 := by linarith
-  have hp2 : 0 < (1 - x2) ^ 3 := pow_pos hd2 3
-  have hp1 : 0 < (1 - x1) ^ 3 := pow_pos (by linarith) 3
-  have hpow : (1 - x2) ^ 3 ≤ (1 - x1) ^ 3 := pow_le_pow_left₀ hd2.le hd12 3
-  have hnum1 : 0 ≤ 1 + x1 := by linarith
-  have hnum2 : 0 ≤ 1 + x2 := by linarith
-  calc (1 + x1) / (1 - x1) ^ 3
-      ≤ (1 + x2) / (1 - x1) ^ 3 := div_le_div_of_nonneg_right (by linarith) hp1.le
-    _ ≤ (1 + x2) / (1 - x2) ^ 3 := div_le_div_of_nonneg_left hnum2 hp2 hpow
+  linear_combination (-(1 + x2) * Ring.inverse ((1 - x2) ^ 3)) * e1 +
+    (1 + x1) * Ring.inverse ((1 - x1) ^ 3) * e2
+
+/-- `0 < ℳ₁(x)` for `0 ≤ x < 1` (`1 - x` a unit). -/
+theorem spectralMultiplierM1_pos {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {x : K} (hx : 0 ≤ x) (hx1 : x < 1) (h : IsUnit (1 - x)) : 0 < spectralMultiplierM1 x := by
+  unfold spectralMultiplierM1
+  have hd : (0 : K) < (1 - x) ^ 3 := pow_pos (by linarith) 3
+  exact mul_pos (by linarith) (pos_of_mul_eq_one hd (Ring.mul_inverse_cancel _ (h.pow 3)))
+
+/-- Monotonicity of `ℳ₁(x) = (1 + x) / (1 - x)³` on `[0, 1)` over any strict ordered comm ring
+(`1 - x₁`, `1 - x₂` units). -/
+theorem spectralMultiplierM1_mono {K : Type*} [CommRing K] [LinearOrder K]
+    [IsStrictOrderedRing K] {x1 x2 : K} (hx1 : 0 ≤ x1) (h12 : x1 ≤ x2) (hx2 : x2 < 1)
+    (hu1 : IsUnit (1 - x1)) (hu2 : IsUnit (1 - x2)) :
+    spectralMultiplierM1 x1 ≤ spectralMultiplierM1 x2 := by
+  have hd := spectralMultiplierM1_sub hu1 hu2
+  have hp1 : (0 : K) < (1 - x1) ^ 3 := pow_pos (by linarith) 3
+  have hp2 : (0 : K) < (1 - x2) ^ 3 := pow_pos (by linarith) 3
+  have hJ1 := pos_of_mul_eq_one hp1 (Ring.mul_inverse_cancel _ (hu1.pow 3))
+  have hJ2 := pos_of_mul_eq_one hp2 (Ring.mul_inverse_cancel _ (hu2.pow 3))
+  have hpow : (1 - x2) ^ 3 ≤ (1 - x1) ^ 3 := pow_le_pow_left₀ (by linarith) (by linarith) 3
+  have hb : 0 ≤ (1 + x2) * (1 - x1) ^ 3 - (1 + x1) * (1 - x2) ^ 3 := by
+    nlinarith [mul_le_mul_of_nonneg_left hpow (show (0 : K) ≤ 1 + x1 by linarith)]
+  nlinarith [mul_nonneg (mul_pos hJ1 hJ2).le hb]
+
+/-- Strict monotonicity of `ℳ₁` on `[0, 1)` (`1 - x₁`, `1 - x₂` units). -/
+theorem spectralMultiplierM1_strictMono {K : Type*} [CommRing K] [LinearOrder K]
+    [IsStrictOrderedRing K] {x1 x2 : K} (hx1 : 0 ≤ x1) (h12 : x1 < x2) (hx2 : x2 < 1)
+    (hu1 : IsUnit (1 - x1)) (hu2 : IsUnit (1 - x2)) :
+    spectralMultiplierM1 x1 < spectralMultiplierM1 x2 := by
+  have hd := spectralMultiplierM1_sub hu1 hu2
+  have hp1 : (0 : K) < (1 - x1) ^ 3 := pow_pos (by linarith) 3
+  have hp2 : (0 : K) < (1 - x2) ^ 3 := pow_pos (by linarith) 3
+  have hJ1 := pos_of_mul_eq_one hp1 (Ring.mul_inverse_cancel _ (hu1.pow 3))
+  have hJ2 := pos_of_mul_eq_one hp2 (Ring.mul_inverse_cancel _ (hu2.pow 3))
+  have hpow : (1 - x2) ^ 3 < (1 - x1) ^ 3 :=
+    pow_lt_pow_left₀ (by linarith) (by linarith) (by norm_num)
+  have hb : 0 < (1 + x2) * (1 - x1) ^ 3 - (1 + x1) * (1 - x2) ^ 3 := by
+    nlinarith [mul_le_mul_of_nonneg_left hpow.le (show (0 : K) ≤ 1 + x1 by linarith)]
+  nlinarith [mul_pos (mul_pos hJ1 hJ2) hb]
 
 /-- **Spectral-Pole `ħ_q⁻³` Enhancement & Candidate Scale Evaluations
 (`spectral_pole_enhances_k1_by_inv_hbar_cubed`).**
-1. Over any field `K` (`x ≠ 1`), `(1 - x)³ ℳ₁(x) = 1 + x`, with exact finite-`N` remainder
-   `ℳ₁(x) - S₂(x, N) = x^N ((N + 1)² - (2N² + 2N - 1) x + N² x²) / (1 - x)³`.
-2. At `x = q⁻¹` (`q ≠ 0, ±1`), `ℳ₁(q⁻¹) = (1 + q⁻¹) / ħ_q³`, `q · ℳ₁(q⁻¹) = (1 + q) / ħ_q³`,
-   and the ratio to the quadratic candidate `ℳ₁(q⁻²)` is identically
-   `ℳ₁(q⁻¹) / ℳ₁(q⁻²) = (1 + q⁻¹)⁴ / (1 + q⁻²)` (`= 8` at `q → 1`).
-3. Over any strict ordered field `K`, for every `q` in the rational substrate bracket
-   `110997 / 100000 ≤ q ≤ 110998 / 100000`,
-   `1954 < ℳ₁(q⁻¹) < 1955`, `2169 < q · ℳ₁(q⁻¹) < 2170`, and `271 < ℳ₁(q⁻²) < 272`. -/
+1. Over any comm ring `K` (`1 - x` a unit), `(1 - x)³ ℳ₁(x) = 1 + x`, with exact finite-`N`
+   remainder `ℳ₁(x) - S₂(x, N) = x^N ((N + 1)² - (2N² + 2N - 1) x + N² x²) / (1 - x)³`.
+2. At `x = q⁻¹` (`q`, `1 - q`, `1 + q`, `1 + q²` units), `ℳ₁(q⁻¹) = (1 + q⁻¹) / ħ_q³`,
+   `q · ℳ₁(q⁻¹) = (1 + q) / ħ_q³`, and the ratio to the quadratic candidate `ℳ₁(q⁻²)` is
+   identically `ℳ₁(q⁻¹) / ℳ₁(q⁻²) = (1 + q⁻¹)⁴ / (1 + q⁻²)` (`= 8` at `q → 1`).
+3. Over any strict ordered comm ring `K`, for every `q > 1` (`q`, `q - 1`, `q + 1` units) and
+   every constant `c`, comparing `c` with `ℳ₁(q⁻¹)`, `q · ℳ₁(q⁻¹)` or `ℳ₁(q⁻²)` is the same as
+   comparing the cleared polynomials `c (q - 1)³` with `(q + 1) q²`, `c (q - 1)³` with
+   `(q + 1) q³`, and `c (q² - 1)³` with `(q² + 1) q⁴`. The values at the input `q₀` are an
+   evaluation of these polynomials, recorded in the narrative, not a theorem here.
+Over a field every unit hypothesis is the corresponding nonvanishing condition. -/
 theorem spectral_pole_enhances_k1_by_inv_hbar_cubed.{u} :
-    (∀ {K : Type u} [Field K] {x : K}, x ≠ 1 → (N : ℕ) →
+    (∀ {K : Type u} [CommRing K] {x : K}, IsUnit (1 - x) → (N : ℕ) →
       (1 - x) ^ 3 * spectralMultiplierM1 x = 1 + x ∧
       spectralMultiplierM1 x - casimirGeneratingTrunc x N =
         x ^ N * (((N : K) + 1) ^ 2 - (2 * (N : K) ^ 2 + 2 * (N : K) - 1) * x +
-          (N : K) ^ 2 * x ^ 2) / (1 - x) ^ 3) ∧
-    (∀ {K : Type u} [Field K] {q : K},
-      q ≠ 0 → q ≠ 1 → q ≠ -1 → 1 + q ^ 2 ≠ 0 →
-      spectralMultiplierM1 q⁻¹ = (1 + q⁻¹) / (hbarQ q) ^ 3 ∧
-      q * spectralMultiplierM1 q⁻¹ = (1 + q) / (hbarQ q) ^ 3 ∧
-      spectralMultiplierM1 q⁻¹ / spectralMultiplierM1 ((q ^ 2)⁻¹) =
-        (1 + q⁻¹) ^ 4 / (1 + (q ^ 2)⁻¹)) ∧
-    (∀ {K : Type u} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {q : K},
-      (110997 / 100000 : K) ≤ q → q ≤ (110998 / 100000 : K) →
-      (1954 : K) < spectralMultiplierM1 q⁻¹ ∧
-      spectralMultiplierM1 q⁻¹ < (1955 : K) ∧
-      (2169 : K) < q * spectralMultiplierM1 q⁻¹ ∧
-      q * spectralMultiplierM1 q⁻¹ < (2170 : K) ∧
-      (271 : K) < spectralMultiplierM1 ((q ^ 2)⁻¹) ∧
-      spectralMultiplierM1 ((q ^ 2)⁻¹) < (272 : K)) := by
+          (N : K) ^ 2 * x ^ 2) * Ring.inverse ((1 - x) ^ 3)) ∧
+    (∀ {K : Type u} [CommRing K] {q : K},
+      IsUnit q → IsUnit (1 - q) → IsUnit (1 + q) → IsUnit (1 + q ^ 2) →
+      spectralMultiplierM1 (Ring.inverse q) =
+          (1 + Ring.inverse q) * Ring.inverse ((hbarQ q) ^ 3) ∧
+      q * spectralMultiplierM1 (Ring.inverse q) = (1 + q) * Ring.inverse ((hbarQ q) ^ 3) ∧
+      spectralMultiplierM1 (Ring.inverse q) *
+          Ring.inverse (spectralMultiplierM1 (Ring.inverse (q ^ 2))) =
+        (1 + Ring.inverse q) ^ 4 * Ring.inverse (1 + Ring.inverse (q ^ 2))) ∧
+    (∀ {K : Type u} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] {q : K},
+      1 < q → IsUnit q → IsUnit (q - 1) → IsUnit (q + 1) → ∀ c : K,
+      (c < spectralMultiplierM1 (Ring.inverse q) ↔ c * (q - 1) ^ 3 < (q + 1) * q ^ 2) ∧
+      (spectralMultiplierM1 (Ring.inverse q) < c ↔ (q + 1) * q ^ 2 < c * (q - 1) ^ 3) ∧
+      (c < q * spectralMultiplierM1 (Ring.inverse q) ↔ c * (q - 1) ^ 3 < (q + 1) * q ^ 3) ∧
+      (q * spectralMultiplierM1 (Ring.inverse q) < c ↔ (q + 1) * q ^ 3 < c * (q - 1) ^ 3) ∧
+      (c < spectralMultiplierM1 (Ring.inverse (q ^ 2)) ↔
+        c * (q ^ 2 - 1) ^ 3 < (q ^ 2 + 1) * (q ^ 2) ^ 2) ∧
+      (spectralMultiplierM1 (Ring.inverse (q ^ 2)) < c ↔
+        (q ^ 2 + 1) * (q ^ 2) ^ 2 < c * (q ^ 2 - 1) ^ 3)) := by
   refine ⟨?_, ?_, ?_⟩
   · intro K _ x hx N
-    have h1x : 1 - x ≠ 0 := sub_ne_zero.mpr hx.symm
-    have hp3 : (1 - x) ^ 3 ≠ 0 := pow_ne_zero 3 h1x
+    have eJ := Ring.mul_inverse_cancel _ (hx.pow 3)
+    have hcub := cubic_casimir_generating_series x N
     refine ⟨?_, ?_⟩
     · unfold spectralMultiplierM1
-      field_simp [hp3]
-    · have hcub := cubic_casimir_generating_series x N
-      unfold spectralMultiplierM1
-      rw [div_sub' hp3, hcub]
-      congr 1
-      ring
-  · intro K _ q hq0 hq1 hqm1 hq2i
-    have hhb : hbarQ q ≠ 0 := by
-      unfold hbarQ; intro h
-      have : q⁻¹ = 1 := (sub_eq_zero.mp h).symm
-      exact hq1 (inv_eq_one.mp this)
-    have hq2_ne1 : 1 - (q ^ 2)⁻¹ ≠ 0 := by
-      intro h
-      have hsq : q ^ 2 = 1 := by
-        have : (q ^ 2)⁻¹ = 1 := (sub_eq_zero.mp h).symm
-        exact inv_eq_one.mp this
-      rcases sq_eq_one_iff.mp hsq with rfl | rfl
-      · exact hq1 rfl
-      · exact hqm1 rfl
-    have h1pq2 : 1 + (q ^ 2)⁻¹ ≠ 0 := by
-      intro h; apply hq2i
-      have hmul := congrArg (· * q ^ 2) h
-      simp only [add_mul, one_mul, zero_mul, inv_mul_cancel₀ (pow_ne_zero 2 hq0)] at hmul
-      linear_combination hmul
+      linear_combination (1 + x) * eJ
+    · unfold spectralMultiplierM1
+      linear_combination (-Ring.inverse ((1 - x) ^ 3)) * hcub + casimirGeneratingTrunc x N * eJ
+  · intro K _ q hq h1 hm h2
+    have hu : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hq
+    have huU : IsUnit (Ring.inverse q) := isUnit_of_mul_eq_one _ q (by rw [mul_comm]; exact hu)
+    set u := Ring.inverse q with hu_def
+    have hA : IsUnit (1 - u) := by
+      have e : 1 - u = -u * (1 - q) := by linear_combination (-1 : K) * hu
+      rw [e]; exact huU.neg.mul h1
+    have hB : IsUnit (1 + u) := by
+      have e : 1 + u = u * (1 + q) := by linear_combination -hu
+      rw [e]; exact huU.mul hm
+    have hC : IsUnit (1 + u ^ 2) := by
+      have e : 1 + u ^ 2 = u ^ 2 * (1 + q ^ 2) := by linear_combination -(1 + q * u) * hu
+      rw [e]; exact (huU.pow 2).mul h2
     refine ⟨rfl, ?_, ?_⟩
     · unfold spectralMultiplierM1 hbarQ
-      field_simp [hq0, hhb]
-      ring
-    · unfold spectralMultiplierM1
-      have hinv2 : (q ^ 2)⁻¹ = (q⁻¹) ^ 2 := (inv_pow q 2).symm
-      rw [hinv2]
-      set x : K := q⁻¹
-      have hx1 : 1 - x ≠ 0 := hhb
-      have hx2m1 : 1 - x ^ 2 ≠ 0 := by rwa [← hinv2]
-      have hx2p1 : 1 + x ^ 2 ≠ 0 := by rwa [← hinv2]
-      have hd2 : (1 + x ^ 2) / (1 - x ^ 2) ^ 3 ≠ 0 :=
-        div_ne_zero hx2p1 (pow_ne_zero 3 hx2m1)
-      rw [div_eq_iff hd2, ← mul_div_mul_comm,
-          div_eq_div_iff (pow_ne_zero 3 hx1) (mul_ne_zero hx2p1 (pow_ne_zero 3 hx2m1))]
-      ring
-  · intro K _ _ _ q hlo hhi
-    set qL : K := 110997 / 100000
-    set qU : K := 110998 / 100000
-    have hqL1 : (1 : K) < qL := by norm_num [qL]
-    have hq0 : 0 < q := lt_of_lt_of_le (by positivity) hlo
-    have hqU0 : 0 < qU := by norm_num [qU]
-    have hinv_lo : qU⁻¹ ≤ q⁻¹ := inv_anti₀ hq0 hhi
-    have hinv_hi : q⁻¹ ≤ qL⁻¹ := inv_anti₀ (by linarith) hlo
-    have hqLi_lt1 : qL⁻¹ < 1 := inv_lt_one_of_one_lt₀ hqL1
-    have hq2_lo : (qU ^ 2)⁻¹ ≤ (q ^ 2)⁻¹ :=
-      inv_anti₀ (pow_pos hq0 2) (pow_le_pow_left₀ hq0.le hhi 2)
-    have hq2_hi : (q ^ 2)⁻¹ ≤ (qL ^ 2)⁻¹ :=
-      inv_anti₀ (by positivity) (pow_le_pow_left₀ (by linarith) hlo 2)
-    have hqL2i_lt1 : (qL ^ 2)⁻¹ < 1 :=
-      inv_lt_one_of_one_lt₀ (one_lt_pow₀ hqL1 (Nat.succ_ne_zero 1))
-    have hM1_lo : spectralMultiplierM1 qU⁻¹ ≤ spectralMultiplierM1 q⁻¹ :=
-      spectralMultiplierM1_mono (by positivity) hinv_lo (lt_of_le_of_lt hinv_hi hqLi_lt1)
-    have hM1_hi : spectralMultiplierM1 q⁻¹ ≤ spectralMultiplierM1 qL⁻¹ :=
-      spectralMultiplierM1_mono (by positivity) hinv_hi hqLi_lt1
-    have hMU_gt : (1954 : K) < spectralMultiplierM1 qU⁻¹ := by
-      norm_num [spectralMultiplierM1, qU]
-    have hMU_nn : 0 ≤ spectralMultiplierM1 qU⁻¹ := by linarith
+      rw [← hu_def]
+      linear_combination Ring.inverse ((1 - u) ^ 3) * hu
+    · rw [← Ring.inverse_pow, ← hu_def]
+      have hD : IsUnit ((1 - u ^ 2) ^ 3) := by
+        have e : 1 - u ^ 2 = (1 - u) * (1 + u) := by ring
+        rw [e]; exact (hA.mul hB).pow 3
+      have eC := Ring.mul_inverse_cancel _ hC
+      have eD := Ring.mul_inverse_cancel _ hD
+      have eA := Ring.mul_inverse_cancel _ (hA.pow 3)
+      have hinvM : Ring.inverse (spectralMultiplierM1 (u ^ 2)) =
+          (1 - u ^ 2) ^ 3 * Ring.inverse (1 + u ^ 2) := by
+        unfold spectralMultiplierM1
+        exact inverse_eq_of_mul_eq_one' (by
+          linear_combination ((1 - u ^ 2) ^ 3 * Ring.inverse ((1 - u ^ 2) ^ 3)) * eC + eD)
+      rw [hinvM]
+      unfold spectralMultiplierM1
+      linear_combination (1 + u) ^ 4 * Ring.inverse (1 + u ^ 2) * eA
+  · intro K _ _ _ q hq1 hq h1 hm c
+    have hq0 : (0 : K) < q := by linarith
+    have hu : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hq
+    have hu0 : 0 < Ring.inverse q := pos_of_mul_eq_one hq0 hu
+    have hu1 : Ring.inverse q < 1 := by nlinarith
+    set u := Ring.inverse q with hu_def
+    have huU : IsUnit u := isUnit_of_mul_eq_one _ q (by rw [mul_comm]; exact hu)
+    have hA : IsUnit (1 - u) := by
+      have e : 1 - u = u * (q - 1) := by linear_combination -hu
+      rw [e]; exact huU.mul h1
+    have hA2 : IsUnit (1 - u ^ 2) := by
+      have e : 1 - u ^ 2 = u ^ 2 * ((q - 1) * (q + 1)) := by linear_combination -(1 + q * u) * hu
+      rw [e]; exact (huU.pow 2).mul (h1.mul hm)
+    have eA := Ring.mul_inverse_cancel _ (hA.pow 3)
+    have eA2 := Ring.mul_inverse_cancel _ (hA2.pow 3)
+    have hJ := pos_of_mul_eq_one (pow_pos (by linarith : (0 : K) < 1 - u) 3) eA
+    have hJ2 := pos_of_mul_eq_one
+      (pow_pos (by nlinarith : (0 : K) < 1 - u ^ 2) 3) eA2
+    rw [← Ring.inverse_pow, ← hu_def]
+    unfold spectralMultiplierM1
+    generalize Ring.inverse ((1 - u) ^ 3) = J at *
+    generalize Ring.inverse ((1 - u ^ 2) ^ 3) = J2 at *
+    have kA : (1 + u) * J - c = J * u ^ 3 * ((q + 1) * q ^ 2 - c * (q - 1) ^ 3) := by
+      linear_combination c * eA + J * ((c - 1)*q^2*u^2 - (3*c + 1)*q*u^2 + (c - 1)*q*u +
+        3*c*u^2 - (3*c + 1)*u + (c - 1)) * hu
+    have kC : q * ((1 + u) * J) - c = J * u ^ 3 * ((q + 1) * q ^ 3 - c * (q - 1) ^ 3) := by
+      linear_combination c * eA + J * (-q^3*u^2 + (c - 1)*q^2*u^2 - q^2*u - 3*c*q*u^2 +
+        (c - 1)*q*u - q + 3*c*u^2 - 3*c*u + c) * hu
+    have kE : (1 + u ^ 2) * J2 - c =
+        J2 * u ^ 6 * ((q ^ 2 + 1) * (q ^ 2) ^ 2 - c * (q ^ 2 - 1) ^ 3) := by
+      linear_combination c * eA2 + J2 * ((q*u + 1)*((c - 1)*q^4*u^4 - (3*c + 1)*q^2*u^4 +
+        (c - 1)*q^2*u^2 + 3*c*u^4 - (3*c + 1)*u^2 + (c - 1))) * hu
+    have w3 : 0 < J * u ^ 3 := mul_pos hJ (pow_pos hu0 3)
+    have w6 : 0 < J2 * u ^ 6 := mul_pos hJ2 (pow_pos hu0 6)
+    have sgn : ∀ {w X Y : K}, 0 < w → X = w * Y → ((0 < X ↔ 0 < Y) ∧ (X < 0 ↔ Y < 0)) := by
+      intro w X Y hw h
+      subst h
+      exact ⟨⟨fun h => pos_of_mul_pos_right h hw.le, fun h => mul_pos hw h⟩,
+        ⟨fun h => by
+          by_contra h'
+          exact absurd h (not_lt.2 (mul_nonneg hw.le (not_lt.1 h'))),
+         fun h => mul_neg_of_pos_of_neg hw h⟩⟩
+    obtain ⟨a1, a2⟩ := sgn w3 kA
+    obtain ⟨c1, c2⟩ := sgn w3 kC
+    obtain ⟨e1, e2⟩ := sgn w6 kE
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
-    · exact lt_of_lt_of_le hMU_gt hM1_lo
-    · exact lt_of_le_of_lt hM1_hi (by norm_num [spectralMultiplierM1, qL])
-    · exact lt_of_lt_of_le
-        (by norm_num [spectralMultiplierM1, qL, qU] :
-          (2169 : K) < qL * spectralMultiplierM1 qU⁻¹)
-        (mul_le_mul hlo hM1_lo hMU_nn hq0.le)
-    · exact lt_of_le_of_lt
-        (mul_le_mul hhi hM1_hi (le_trans hMU_nn hM1_lo) hqU0.le)
-        (by norm_num [spectralMultiplierM1, qL, qU] :
-          qU * spectralMultiplierM1 qL⁻¹ < (2170 : K))
-    · exact lt_of_lt_of_le (by norm_num [spectralMultiplierM1, qU])
-        (spectralMultiplierM1_mono (by positivity) hq2_lo (lt_of_le_of_lt hq2_hi hqL2i_lt1))
-    · exact lt_of_le_of_lt
-        (spectralMultiplierM1_mono (by positivity) hq2_hi hqL2i_lt1)
-        (by norm_num [spectralMultiplierM1, qL])
-
+    · rw [← sub_pos, a1, sub_pos]
+    · rw [← sub_neg, a2, sub_neg]
+    · rw [← sub_pos, c1, sub_pos]
+    · rw [← sub_neg, c2, sub_neg]
+    · rw [← sub_pos, e1, sub_pos]
+    · rw [← sub_neg, e2, sub_neg]
 end CubicSpectralPole
 
 /-! ## §4. Coupling to Rayleigh Current-Rerouting & Multi-Nucleon Binding Ratios -/
@@ -395,31 +461,32 @@ def spectralScaledBinding {R : Type*} [CommRing R] (I0 M_spec R_sep R_joined : R
 (`spectral_current_rerouting_binding`).**
 1. Substituting `I² = I₀² · ℳ_spec` scales the Rayleigh binding energy by `ℳ_spec`:
    `I² (R_sep - R_joined) = ℳ_spec · rayleighCurrentBinding I₀ R_sep R_joined`.
-2. Over any field `K`, for `I₀ ≠ 0`, `ℳ_spec ≠ 0`, and `R_sep2 ≠ R_join2`, the dimensionless
+2. Over any comm ring `K`, for `I₀`, `ℳ_spec` and `R_sep2 - R_join2` units, the dimensionless
    multi-nucleon ratio `B(K_A) / B(K_2)` is strictly independent of both `I₀` and `ℳ_spec`:
    `spectralScaledBinding I₀ ℳ_spec R_sepA R_joinA / spectralScaledBinding I₀ ℳ_spec R_sep2 R_join2 =
-    (R_sepA - R_joinA) / (R_sep2 - R_join2)`.
-3. Over any strict ordered field `K`, for `I₀ ≠ 0`, `1 < q`, and `R_joined < R_sep`, both
-   candidate spectral scales `x = q⁻¹` and `x = q⁻²` produce strictly positive binding energy
-   with strict hierarchy `0 < ΔB(q⁻²) < ΔB(q⁻¹) < q · ΔB(q⁻¹)`. -/
+    (R_sepA - R_joinA) / (R_sep2 - R_join2)` (`Ring.inverse`).
+3. Over any strict ordered comm ring `K`, for `I₀ ≠ 0`, `1 < q` (`q`, `q - 1`, `q + 1` units), and
+   `R_joined < R_sep`, both candidate spectral scales `x = q⁻¹` and `x = q⁻²` produce strictly
+   positive binding energy with strict hierarchy `0 < ΔB(q⁻²) < ΔB(q⁻¹) < q · ΔB(q⁻¹)`.
+Over a field every unit hypothesis is the corresponding nonvanishing condition. -/
 theorem spectral_current_rerouting_binding.{u} :
     (∀ {R : Type u} [CommRing R] (I I0 M_spec R_sep R_joined : R),
       I ^ 2 = I0 ^ 2 * M_spec →
       rayleighCurrentBinding I R_sep R_joined =
         M_spec * rayleighCurrentBinding I0 R_sep R_joined) ∧
-    (∀ {K : Type u} [Field K] {I0 M_spec R_sepA R_joinA R_sep2 R_join2 : K},
-      I0 ≠ 0 → M_spec ≠ 0 → R_sep2 - R_join2 ≠ 0 →
-      spectralScaledBinding I0 M_spec R_sepA R_joinA /
-          spectralScaledBinding I0 M_spec R_sep2 R_join2 =
-        (R_sepA - R_joinA) / (R_sep2 - R_join2)) ∧
-    (∀ {K : Type u} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    (∀ {K : Type u} [CommRing K] {I0 M_spec R_sepA R_joinA R_sep2 R_join2 : K},
+      IsUnit I0 → IsUnit M_spec → IsUnit (R_sep2 - R_join2) →
+      spectralScaledBinding I0 M_spec R_sepA R_joinA *
+          Ring.inverse (spectralScaledBinding I0 M_spec R_sep2 R_join2) =
+        (R_sepA - R_joinA) * Ring.inverse (R_sep2 - R_join2)) ∧
+    (∀ {K : Type u} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
        {I0 q R_sep R_joined : K},
-      I0 ≠ 0 → 1 < q → R_joined < R_sep →
-      0 < spectralScaledBinding I0 (spectralMultiplierM1 ((q ^ 2)⁻¹)) R_sep R_joined ∧
-      spectralScaledBinding I0 (spectralMultiplierM1 ((q ^ 2)⁻¹)) R_sep R_joined <
-        spectralScaledBinding I0 (spectralMultiplierM1 q⁻¹) R_sep R_joined ∧
-      spectralScaledBinding I0 (spectralMultiplierM1 q⁻¹) R_sep R_joined <
-        q * spectralScaledBinding I0 (spectralMultiplierM1 q⁻¹) R_sep R_joined) := by
+      I0 ≠ 0 → 1 < q → IsUnit q → IsUnit (q - 1) → IsUnit (q + 1) → R_joined < R_sep →
+      0 < spectralScaledBinding I0 (spectralMultiplierM1 (Ring.inverse (q ^ 2))) R_sep R_joined ∧
+      spectralScaledBinding I0 (spectralMultiplierM1 (Ring.inverse (q ^ 2))) R_sep R_joined <
+        spectralScaledBinding I0 (spectralMultiplierM1 (Ring.inverse q)) R_sep R_joined ∧
+      spectralScaledBinding I0 (spectralMultiplierM1 (Ring.inverse q)) R_sep R_joined <
+        q * spectralScaledBinding I0 (spectralMultiplierM1 (Ring.inverse q)) R_sep R_joined) := by
   refine ⟨?_, ?_, ?_⟩
   · intro R _ I I0 M_spec R_sep R_joined hI
     unfold rayleighCurrentBinding
@@ -427,46 +494,45 @@ theorem spectral_current_rerouting_binding.{u} :
     ring
   · intro K _ I0 M_spec R_sepA R_joinA R_sep2 R_join2 hI0 hM hR2
     unfold spectralScaledBinding
-    have hI2 : I0 ^ 2 ≠ 0 := pow_ne_zero 2 hI0
-    field_simp [hI2, hM, hR2]
-  · intro K _ _ _ I0 q R_sep R_joined hI0 hq1 hR
+    have hc : IsUnit (I0 ^ 2 * M_spec) := (hI0.pow 2).mul hM
+    rw [Ring.mul_inverse_rev]
+    have e1 := Ring.mul_inverse_cancel _ hc
+    linear_combination (R_sepA - R_joinA) * Ring.inverse (R_sep2 - R_join2) * e1
+  · intro K _ _ _ I0 q R_sep R_joined hI0 hq1 hq h1 hm hR
     have hq0 : 0 < q := by linarith
-    have hI2 : 0 < I0 ^ 2 := sq_pos_of_ne_zero hI0
+    have hI2 : 0 < I0 ^ 2 := by positivity
     have hdR : 0 < R_sep - R_joined := sub_pos.mpr hR
     have hpos_prod : 0 < I0 ^ 2 * (R_sep - R_joined) := mul_pos hI2 hdR
-    have hq2i_pos : 0 < (q ^ 2)⁻¹ := inv_pos.mpr (pow_pos hq0 2)
-    have hqi_lt1 : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq1
-    have hq2i_lt_qi : (q ^ 2)⁻¹ < q⁻¹ := by
-      have hqq2 : q < q ^ 2 := by nlinarith
-      exact inv_strictAnti₀ hq0 hqq2
-    have hM2_pos : 0 < spectralMultiplierM1 ((q ^ 2)⁻¹) := by
-      unfold spectralMultiplierM1
-      have hd : 0 < 1 - (q ^ 2)⁻¹ := sub_pos.mpr (lt_trans hq2i_lt_qi hqi_lt1)
-      exact div_pos (by linarith) (pow_pos hd 3)
-    have hM_lt : spectralMultiplierM1 ((q ^ 2)⁻¹) < spectralMultiplierM1 q⁻¹ := by
-      unfold spectralMultiplierM1
-      have hd1 : 0 < 1 - q⁻¹ := sub_pos.mpr hqi_lt1
-      have hd2 : 0 < 1 - (q ^ 2)⁻¹ := sub_pos.mpr (lt_trans hq2i_lt_qi hqi_lt1)
-      have hpow : (1 - q⁻¹) ^ 3 < (1 - (q ^ 2)⁻¹) ^ 3 :=
-        pow_lt_pow_left₀ (by linarith) hd1.le (Nat.succ_ne_zero 2)
-      calc (1 + (q ^ 2)⁻¹) / (1 - (q ^ 2)⁻¹) ^ 3
-          < (1 + q⁻¹) / (1 - (q ^ 2)⁻¹) ^ 3 :=
-            div_lt_div_of_pos_right (by linarith) (pow_pos hd2 3)
-        _ < (1 + q⁻¹) / (1 - q⁻¹) ^ 3 :=
-            div_lt_div_of_pos_left (by linarith) (pow_pos hd1 3) hpow
-    have hB2_pos : 0 < spectralScaledBinding I0 (spectralMultiplierM1 ((q ^ 2)⁻¹)) R_sep R_joined := by
+    have hu : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hq
+    have hu0 : 0 < Ring.inverse q := pos_of_mul_eq_one hq0 hu
+    have hu1 : Ring.inverse q < 1 := by nlinarith
+    rw [← Ring.inverse_pow]
+    set u := Ring.inverse q with hu_def
+    have huU : IsUnit u := isUnit_of_mul_eq_one _ q (by rw [mul_comm]; exact hu)
+    have hA : IsUnit (1 - u) := by
+      have e : 1 - u = u * (q - 1) := by linear_combination -hu
+      rw [e]; exact huU.mul h1
+    have hA2 : IsUnit (1 - u ^ 2) := by
+      have e : 1 - u ^ 2 = u ^ 2 * ((q - 1) * (q + 1)) := by linear_combination -(1 + q * u) * hu
+      rw [e]; exact (huU.pow 2).mul (h1.mul hm)
+    have hu2lt : u ^ 2 < u := by nlinarith
+    have hM2_pos : 0 < spectralMultiplierM1 (u ^ 2) :=
+      spectralMultiplierM1_pos (by positivity) (by nlinarith) hA2
+    have hM_lt : spectralMultiplierM1 (u ^ 2) < spectralMultiplierM1 u :=
+      spectralMultiplierM1_strictMono (by positivity) hu2lt hu1 hA2 hA
+    have hB2_pos : 0 < spectralScaledBinding I0 (spectralMultiplierM1 (u ^ 2)) R_sep R_joined := by
       unfold spectralScaledBinding
       exact mul_pos (mul_pos hI2 hM2_pos) hdR
-    have hB1_pos : 0 < spectralScaledBinding I0 (spectralMultiplierM1 q⁻¹) R_sep R_joined := by
+    have hB1_pos : 0 < spectralScaledBinding I0 (spectralMultiplierM1 u) R_sep R_joined := by
       unfold spectralScaledBinding
       exact mul_pos (mul_pos hI2 (lt_trans hM2_pos hM_lt)) hdR
     refine ⟨hB2_pos, ?_, ?_⟩
     · unfold spectralScaledBinding
-      have h1 : I0 ^ 2 * spectralMultiplierM1 ((q ^ 2)⁻¹) * (R_sep - R_joined) =
-          spectralMultiplierM1 ((q ^ 2)⁻¹) * (I0 ^ 2 * (R_sep - R_joined)) := by ring
-      have h2 : I0 ^ 2 * spectralMultiplierM1 q⁻¹ * (R_sep - R_joined) =
-          spectralMultiplierM1 q⁻¹ * (I0 ^ 2 * (R_sep - R_joined)) := by ring
-      rw [h1, h2]
+      have h1' : I0 ^ 2 * spectralMultiplierM1 (u ^ 2) * (R_sep - R_joined) =
+          spectralMultiplierM1 (u ^ 2) * (I0 ^ 2 * (R_sep - R_joined)) := by ring
+      have h2' : I0 ^ 2 * spectralMultiplierM1 u * (R_sep - R_joined) =
+          spectralMultiplierM1 u * (I0 ^ 2 * (R_sep - R_joined)) := by ring
+      rw [h1', h2']
       exact mul_lt_mul_of_pos_right hM_lt hpos_prod
     · nlinarith
 

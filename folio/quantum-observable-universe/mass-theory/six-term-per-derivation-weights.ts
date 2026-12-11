@@ -8,7 +8,7 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: [
-    "conj:six-term-mass-formula-complete",
+    "def:six-term-mass-expression",
     "prop:chirality-dual-space-derivation",
     "prop:full-pole-structure-mass-trace",
   ],
@@ -23,6 +23,11 @@ export default conjecture({
     status: "verified",
   },
   authorNotes: [
+    {
+      kind: "deprecated",
+      date: "2026-11-28",
+      body: "Conjecture audit M2 (docs/audits/2026-11-28-conjecture-audit-M2.md): verdict EMPIRICAL-IN-STATEMENT. A definition whose E_{0,beta} is the CODATA Q_beta; the Lean file is import-only; binding errors are large (4He -69%). Kept for the record; not to be reworked on its old basis.",
+    },
     {
       kind: "caveat",
       date: "2026-11-16",

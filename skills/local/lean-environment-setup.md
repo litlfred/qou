@@ -7,6 +7,8 @@ description: >
   tools are operational. Handles sandboxed/cloud environments where downloads
   may be restricted.
 allowed-tools: Read Edit Bash Grep Glob
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Lean Environment Setup
@@ -38,6 +40,11 @@ allowed-tools: Read Edit Bash Grep Glob
 > **If the install is long/uncertain, DELEGATE it to a sub-agent** (see
 > §"Delegate the install to a sub-agent" near the foot of this file) so the
 > main task is not blocked on a multi-minute toolchain fetch + mathlib build.
+
+> **Warm cache first** (owner, 2026-12-07): before compiling paper modules, check
+> the newest `lake-cache/qou-v4-24-0*` branch is warm for your files; if not, claim
+> the refresh on a bean with an ETA and a failure deadline, build, and publish it.
+> Recipe: [`qou-environment`](qou-environment.md) §"Step −1".
 
 ## Architecture
 

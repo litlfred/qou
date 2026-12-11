@@ -91,8 +91,8 @@ namespace ElectroweakConditionalDischarge
 
 open QOU.BringsSurface.BringMapChain (σ α numCycles_σ numCycles_α numCycles_σα
   bring_chi bring_genus bring_connected)
-open QOU.RiemannSurface.CombinatorialMapEuler (numCycles)
-open QOU.RiemannSurface.MapGenusNonneg (orbits)
+open CombinatorialMapEuler (numCycles)
+open MapGenusNonneg (orbits)
 open QOU.Core.LawvereCut (Cut Coev CutEvaluation)
 open QOU.MassTheory.EmVertexPairScalarChain (HeckeGen)
 open QOU.MassTheory.EmPhotonJoinRules (barOdd_eq)

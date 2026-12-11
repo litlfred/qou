@@ -11,6 +11,8 @@ import Mathlib.Data.Fin.Tuple.Basic
 
 Relocated behind `QOU/Transcendental/` (`qou-dk7p`) because `dilog`, `rogers`, `logVec`, and
 `ModIPiSq` use `Complex.log`, `Real.pi`, and `intervalIntegral` over `ℂ`.
+
+Archimedean step: T2 `alpha_determined` (T2: a divided-power tower summed at a point, with a rate; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
 namespace MathlibExt.NeumannChernSimonsRogers

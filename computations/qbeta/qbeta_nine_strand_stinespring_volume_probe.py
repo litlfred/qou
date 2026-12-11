@@ -38,6 +38,7 @@ for _p in (
         sys.path.insert(0, str(_p))
 
 from mpmath import mp  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.codata import codata  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.precision import fmt, set_compute_dps  # noqa: E402
@@ -156,7 +157,7 @@ def _mat_frobenius_sq(m: list[list[mp.mpf]]) -> mp.mpf:
 
 def run_probe() -> dict[str, object]:
     set_compute_dps(WORK_DPS + 10)
-    mp.dps = WORK_DPS + 10
+    set_compute_dps(WORK_DPS + 10)
 
     q0 = q_at(WORK_DPS + 10)
     qinv = mp.mpf(1) / q0
@@ -430,6 +431,26 @@ def run_probe() -> dict[str, object]:
     delta_e_coul_watson_fcc_mev = mp.mpf("0.75783")
     qb_3h_weyl_watson_mev = qb_weyl_2sinh - delta_e_coul_watson_fcc_mev
     qb_3h_weyl_watson_rel_pct = (qb_3h_weyl_watson_mev / qb_3h_ame_mev - mp.mpf(1)) * mp.mpf(100)
+
+    # Owner card 2026-12-04 (16:41Z) "Restate as chi_pp = chi_nn, re-score": Q_beta(3H) =
+    # Q_beta(n) - (B(3H) - B(3He)) is kinematic (BetaDecayConjectureAudit.qValueTritium_eq_kinematic),
+    # so feeding AME's mirror split in as Delta E_C only restates the neutron row. The scored value
+    # uses the production derived Coulomb (coulomb_energy.mirror_displacement_mev, shape "derived")
+    # under strong charge symmetry chi_pp = chi_nn.
+    _dps_keep = mp.dps  # coulomb_energy sets the global precision on import; restore it
+    from coulomb_energy import mirror_displacement_mev
+    delta_e_coul_production_mev = mp.mpf(str(mirror_displacement_mev(2, 1, 3)))  # cell c = 1 (main)
+    set_compute_dps(_dps_keep)
+    # Cell coefficient c = q0^2 (owner tap 2026-12-04 16:06Z, PR #11344, not yet merged):
+    # R = c * lambdabar_pi * A^(1/3), so E_C scales as 1/c. Computed here from the c = 1 value until
+    # #11344 lands and mirror_displacement_mev takes cell="q0sq".
+    delta_e_coul_q0sq_mev = delta_e_coul_production_mev / (q0 ** 2)
+    qb_3h_weyl_q0sq_mev = qb_weyl_2sinh - delta_e_coul_q0sq_mev
+    qb_3h_weyl_q0sq_rel_pct = (qb_3h_weyl_q0sq_mev / qb_3h_ame_mev - mp.mpf(1)) * mp.mpf(100)
+    qb_3h_weyl_q0sq_pull = (qb_3h_weyl_q0sq_mev - qb_3h_ame_mev) / qb_3h_ame_unc_mev
+    qb_3h_weyl_production_mev = qb_weyl_2sinh - delta_e_coul_production_mev
+    qb_3h_weyl_production_rel_pct = (qb_3h_weyl_production_mev / qb_3h_ame_mev - mp.mpf(1)) * mp.mpf(100)
+    qb_3h_weyl_production_pull = (qb_3h_weyl_production_mev - qb_3h_ame_mev) / qb_3h_ame_unc_mev
 
     # Exact 85-dps FccDiscretePoissonCoulomb at a_grid = lambda_bar_pi (m_pi+- = 139.57039 MeV):
     # W_FCC(0,0,0) = 9 * Gamma(1/3)^6 / (2^(14/3) * pi^4), E_C^FCC = alpha_FormB * m_pi * (2*pi/3)*(W_FCC - 1)
@@ -713,6 +734,14 @@ def run_probe() -> dict[str, object]:
                 "Q_beta_3H_weyl_2sinh_at_AME2020_rel_err_pct": fmt(qb_3h_weyl_ame_rel_pct, 12),
                 "Q_beta_3H_weyl_2sinh_at_AME2020_pull_sigma": fmt(qb_3h_weyl_ame_pull, 12),
                 "Q_beta_3H_weyl_2sinh_at_0p75783_Coul_MeV": fmt(qb_3h_weyl_watson_mev, 15),
+                "Delta_E_Coul_production_derived_MeV": fmt(delta_e_coul_production_mev, 15),
+                "Q_beta_3H_weyl_2sinh_at_production_Coul_MeV": fmt(qb_3h_weyl_production_mev, 15),
+                "Q_beta_3H_weyl_2sinh_at_production_rel_err_pct": fmt(qb_3h_weyl_production_rel_pct, 12),
+                "Q_beta_3H_weyl_2sinh_at_production_pull_sigma": fmt(qb_3h_weyl_production_pull, 12),
+                "Delta_E_Coul_cell_q0sq_MeV": fmt(delta_e_coul_q0sq_mev, 15),
+                "Q_beta_3H_weyl_2sinh_at_cell_q0sq_Coul_MeV": fmt(qb_3h_weyl_q0sq_mev, 15),
+                "Q_beta_3H_weyl_2sinh_at_cell_q0sq_rel_err_pct": fmt(qb_3h_weyl_q0sq_rel_pct, 12),
+                "Q_beta_3H_weyl_2sinh_at_cell_q0sq_pull_sigma": fmt(qb_3h_weyl_q0sq_pull, 12),
                 "Q_beta_3H_weyl_2sinh_at_0p75783_rel_err_pct": fmt(qb_3h_weyl_watson_rel_pct, 12),
                 "Delta_E_Coul_FccDiscretePoisson_lambda_pi_MeV": fmt(
                     delta_e_coul_fcc_poisson_mev, 15

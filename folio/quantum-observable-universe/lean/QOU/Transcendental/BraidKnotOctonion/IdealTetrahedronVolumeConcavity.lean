@@ -60,9 +60,9 @@ import Mathlib.Analysis.Convex.Deriv
 import QOU.Transcendental.BraidKnotOctonion.LobachevskyDerivative
 import QOU.Transcendental.MathlibExt.IdealTetrahedronConcavity
 
-namespace QOU.Archimedean.IdealTetrahedronConcavity
+namespace IdealTetrahedronConcavity
 
-open QOU.Archimedean Set
+open QOU.Archimedean _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller Set
 
 /-- **The open angle simplex, in the `(alpha, beta)` chart.**
 `gamma = pi - alpha - beta` is then automatically positive. -/
@@ -363,4 +363,4 @@ theorem volChart_maximiser_unique {x y : ℝ × ℝ}
     (hxs : x ∈ angleSimplex) (hys : y ∈ angleSimplex) : x = y :=
   strictConcaveOn_volChart.eq_of_isMaxOn hx hy hxs hys
 
-end QOU.Archimedean.IdealTetrahedronConcavity
+end IdealTetrahedronConcavity

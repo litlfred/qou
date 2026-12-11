@@ -74,7 +74,7 @@ locus `q² = 1`. -/
 -- q - q⁻¹ — a different quantity, 2.11x larger at the substrate anchor
 -- (0.2090602988 against 0.0990817160 at q₀ = 1.1099785827513808). The
 -- docstring always said `h`; only the identifier read as ℏ.
-def barOddGen (q : R) : R := QOU.Core.QStep.stepTwo q q⁻¹
+def barOddGen (q : R) : R := QStep.stepTwo q q⁻¹
 /-- The bar-even quantum integer `[2]_q = q + q⁻¹`. -/
 def qInt2 (q : R) : R := q + q⁻¹
 

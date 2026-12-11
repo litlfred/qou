@@ -265,6 +265,36 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "[sidecar review 2026-11-15, issue #8030] sibling `invariant_functional_unique` is a genuine induction, but it replaces G_q-invariance by a *tower-compatibility* hypothesis ψ_n∘𝔡_n = ψ_{n+1}, takes uniqueness at level 0 from the field `schur_at_zero` (every functional on level 0 is a multiple of the trace), and concludes \"unique up to a scalar\", while the md says \"unique\". G_q never appears. S↔P: A_∞ = lim End_𝐂(A_n), and morphisms of 𝐂 commute with every monoidal automorphism of τ, so G_q = Aut^⊗(τ) acts **trivially** by conjugation on End_𝐂(A_n): every functional is invariant. Uniqueness would then need dim End_𝐂(A_n) = 1, which the corpus itself contradicts: prop:descent-eigenspaces splits End_𝐂(A_{n+1}) = im τ̂ ⊕ ker τ̂ with τ̂ a non-scalar idempotent, so tr and tr∘τ̂ are two invariant functionals that differ (on 1 − τ̂). The step \"an invariant functional factors through the fixed subalgebra\" is also wrong in general (it …"
+      },
+      {
+        "field_hash": {
+          "md": "4537e51318b2",
+          "ts": "d79ce4a376c8"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:23:26.000Z",
+        "reviewed_sha": "edfa3c3f9c740d93d971324419d86e01b09bc55e",
+        "notes": "Existence now derived: phi_n = eps_n.alpha.eta_n is descent-compatible because l, r preserve unit and counit (Hopf maps for A = O(G)), hence defines a normalised functional on the limit; invariance from naturality. Uniqueness proved only among descent-compatible families given End_C(A_0) = R (Lean schur_at_zero hypothesis). The objection stands for the statement: G_q acts trivially on End_C(A_n), so uniqueness among all invariant functionals fails at n >= 1 (e_n non-scalar); the proof says so. Owner item raised."
+      },
+      {
+        "field_hash": {
+          "md": "9d5901ef162f",
+          "ts": "d79ce4a376c8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:53:26.000Z",
+        "reviewed_sha": "a9d2b5e64b248b908059f976041559128081a879",
+        "notes": "Statement corrected to uniqueness among descent-compatible normalised functionals given End_C(A_0) = R.id; existence (unit/counit family), descent compatibility, uniqueness from level-zero Schur hypothesis and invariance (naturality) each follow; the proof explains why invariance alone cannot give uniqueness."
       }
     ],
     "da-lean-narrative-divergence": [

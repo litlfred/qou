@@ -11,12 +11,13 @@ import Mathlib.Tactic.Ring
 /-!
 # The mass tower in the colour–fidelity chart — `[CommRing R]` & Formal Polylog / `pexp` Core
 
-Algebraic, formal-power-series, and ordered-field core (§7c / `qou-dk7p`) of
+Algebraic, formal-power-series, and ordered-ring core (§7c / `qou-dk7p`) of
 `QOU/MassTheory/MTower/ColourFidelity.lean` (`def:mass-tower-colour-fidelity`), with
 **zero** `Real.log`, **zero** `HasSum`, **zero** `tsum`, and **zero** `[Coev]`:
 
-1. **Ordered-field colour weights (`colourWeight`, `colourWeight_pos`, `inv_ratio_mem`):**
-   `w_k = τ(P_k) = [k+1]/[2]^k` over any `[Field K]` (`ℝ` specialises automatically).
+1. **Colour weights (`colourWeight`, `colourWeight_pos`, `inv_ratio_mem`):**
+   `w_k = τ(P_k) = [k+1]/[2]^k` over any commutative ring (`Ring.inverse`; ordered results over
+   strict ordered commutative rings with the denominators units; `ℝ` specialises automatically).
 2. **Formal Polylog & Fermionic Plethystic Exponential (`pexp`) Bridge (`[CommRing R]` & `[Algebra ℚ R]`):**
    * `formalLogOneAdd`, `formalSlotLogTrunc`: stage-$M$ slot logarithm $\sum_{m < M} \log(1 + X p^{2m+1})$.
    * `one_sub_pow_mul_coeff_formalSlotLogTrunc`: cleared finite identity
@@ -50,28 +51,45 @@ open QOU.Core.CharPDenominatorCountermodels
 open QOU.Core.QStepIdentities
 open QOU.BraidKnot.QDilogCoeffHasSum
 
-/-! ## 1. Colour weights & Cauchy–Schwarz orientation over `[Field K]` -/
+/-! ## 1. Colour weights & Cauchy–Schwarz orientation over a commutative ring -/
 
-/-- The colour weight `w_k = τ(P_k) = [k+1]/[2]^k` over any `[Field K]`. -/
-def colourWeight {K : Type*} [Field K] (q : K) (k : ℕ) : K :=
-  ((q ^ (k + 1) - (q⁻¹) ^ (k + 1)) / (q - q⁻¹)) / (q + q⁻¹) ^ k
+/-- The colour weight `w_k = τ(P_k) = [k+1]/[2]^k` over any commutative ring `K`, with
+`qi = q⁻¹` and the denominators as `Ring.inverse` (over a field, with `qi = q⁻¹`:
+`((q^{k+1} − q^{−(k+1)})/(q − q⁻¹))/(q + q⁻¹)^k`). -/
+noncomputable def colourWeight {K : Type*} [CommRing K] (q qi : K) (k : ℕ) : K :=
+  (q ^ (k + 1) - qi ^ (k + 1)) * Ring.inverse (q - qi) * Ring.inverse ((q + qi) ^ k)
 
-theorem colourWeight_pos {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {q : K} (hq : 1 < q) (k : ℕ) : 0 < colourWeight q k := by
+/-- In a strict ordered commutative ring, the inverse of a positive unit is positive. -/
+private theorem inverse_pos_of_isUnit {K : Type*} [CommRing K] [LinearOrder K]
+    [IsStrictOrderedRing K] {x : K} (hx : 0 < x) (hu : IsUnit x) : 0 < Ring.inverse x := by
+  have e : x * Ring.inverse x = 1 := Ring.mul_inverse_cancel _ hu
+  by_contra h
+  push_neg at h
+  nlinarith
+
+theorem colourWeight_pos {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {q qi : K} (hqq : q * qi = 1) (hq : 1 < q) (hh : IsUnit (q - qi)) (hb : IsUnit (q + qi))
+    (k : ℕ) : 0 < colourWeight q qi k := by
   have hq0 : 0 < q := by linarith
-  have hqi : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
-  have hh : 0 < q - q⁻¹ := by linarith
-  have hlt : (q⁻¹) ^ (k + 1) < q ^ (k + 1) :=
-    lt_trans (pow_lt_one₀ (by positivity) hqi (by omega)) (one_lt_pow₀ hq (by omega))
+  have hqi0 : 0 < qi := by by_contra h; push_neg at h; nlinarith
+  have hqi : qi < 1 := by nlinarith
+  have hlt : qi ^ (k + 1) < q ^ (k + 1) :=
+    lt_trans (pow_lt_one₀ hqi0.le hqi (by omega)) (one_lt_pow₀ hq (by omega))
+  have h1 : 0 < Ring.inverse (q - qi) := inverse_pos_of_isUnit (by linarith) hh
+  have h2 : 0 < Ring.inverse ((q + qi) ^ k) :=
+    inverse_pos_of_isUnit (pow_pos (by linarith) k) (hb.pow k)
   unfold colourWeight
-  have : 0 < q ^ (k + 1) - (q⁻¹) ^ (k + 1) := by linarith
+  have : 0 < q ^ (k + 1) - qi ^ (k + 1) := by linarith
   positivity
 
-/-- The orientation forced by Cauchy–Schwarz: a fidelity ratio `R ≥ 1` gives `1/R ∈ (0, 1]`. -/
-theorem inv_ratio_mem {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {R : K} (hR : 1 ≤ R) : 0 < 1 / R ∧ 1 / R ≤ 1 := by
+/-- The orientation forced by Cauchy–Schwarz: a fidelity ratio `R ≥ 1` (a unit) gives
+`R⁻¹ ∈ (0, 1]` (over a field: `1/R ∈ (0, 1]`). -/
+theorem inv_ratio_mem {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {R : K} (hR : 1 ≤ R) (hu : IsUnit R) : 0 < Ring.inverse R ∧ Ring.inverse R ≤ 1 := by
   have hR0 : 0 < R := by linarith
-  exact ⟨by positivity, by rw [div_le_one hR0]; exact hR⟩
+  have hp := inverse_pos_of_isUnit hR0 hu
+  have e : R * Ring.inverse R = 1 := Ring.mul_inverse_cancel _ hu
+  exact ⟨hp, by nlinarith⟩
 
 /-! ## 2. Formal Polylog & Fermionic Plethystic Exponential (`pexp`) Bridge -/
 

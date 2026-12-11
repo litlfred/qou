@@ -1,7 +1,7 @@
 import MathlibExt.VoltageStep
 
 /-!
-# `QOU.RiemannSurface.VoltageMonodromy` — moving an entry along its own cycle
+# `VoltageGraph` — moving an entry along its own cycle
 
 Thread "Close the Bring surface gaps", bean `qou-gu23`, step (iii) stage 2e.
 
@@ -15,10 +15,10 @@ No `sorry`, no axiom, no `native_decide`.
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
-namespace QOU.RiemannSurface.VoltageMonodromy
+namespace VoltageGraph
 
-open Equiv QOU.RiemannSurface.VoltageLift QOU.RiemannSurface.CombinatorialMapQuotient
-open QOU.MathlibExt.HypermapEuler (compRel compRel_of_mem rs rt rr)
+open Equiv VoltageLift CombinatorialMapQuotient
+open Hypermap (compRel compRel_of_mem rs rt rr)
 
 namespace Sys
 
@@ -123,4 +123,4 @@ theorem exists_hit {e₀ : E} {L : List (Tag × Lift G E)} (hL : s.Good e₀ L) 
 
 end Sys
 
-end QOU.RiemannSurface.VoltageMonodromy
+end VoltageGraph

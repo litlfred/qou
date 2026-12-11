@@ -42,7 +42,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 namespace Polygon
 
-variable (Q : Polygon E)
+variable (Q : Polygon ℝ E)
 
 lemma param_eq_pathRaw {x : ℝ} (h0 : 0 ≤ x) (h1 : x ≤ 1) : Q.param x = Q.pathRaw x := by
   rcases h1.lt_or_eq with h | rfl
@@ -436,7 +436,7 @@ end Polygon
 
 namespace PolygonalLink
 
-variable (L : PolygonalLink E) (m : Fin L.k)
+variable (L : PolygonalLink ℝ E) (m : Fin L.k)
 
 /-- **A component is Δ-equivalent to its sample** at any finite set of times in `[0, 1)`
 containing the vertex times. -/

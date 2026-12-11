@@ -18,5 +18,6 @@ export default remark({
     "ex:photon-wavefront",
     "rem:force-knot-identification",
     "rem:electron-immortality",
+    "rem:unmapped-torus-knots",
   ],
 });

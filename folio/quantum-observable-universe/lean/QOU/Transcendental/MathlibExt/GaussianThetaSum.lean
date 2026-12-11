@@ -93,7 +93,7 @@ import Mathlib.NumberTheory.ModularForms.JacobiTheta.TwoVariable
 Jacobi theta transformation identity for shifted discrete Gaussian sums.
 -/
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open Complex Real
 
@@ -243,4 +243,4 @@ theorem hasSum_gaussian_theta_real (a c : ℝ) (ha : 0 < a) :
     zero_mul, sub_zero] at h
   exact h
 
-end QOU.MathlibExt
+end MathlibExt

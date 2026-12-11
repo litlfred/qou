@@ -676,96 +676,96 @@ theorem psi_N31 (hqi : q * qi = 1) : psiNF (q - qi) (N31_4 q qi) = q ^ 6 • N21
 
 end Data
 
-section Field
+section Units
 
-variable {K : Type*} [Field K] (q : K)
+variable {K : Type*} [CommRing K] (q : Kˣ)
 
-/-- `D_λ = Π_{μ ≠ λ} (c_λ − c_μ)`, in the order used by `N_λ`. -/
-def D31 : K := (c31 q q⁻¹ - c4 q q⁻¹) * (c31 q q⁻¹ - c22 q q⁻¹) * (c31 q q⁻¹ - c211 q q⁻¹) *
-  (c31 q q⁻¹ - c1111 q q⁻¹)
-def D211 : K := (c211 q q⁻¹ - c4 q q⁻¹) * (c211 q q⁻¹ - c31 q q⁻¹) * (c211 q q⁻¹ - c22 q q⁻¹) *
-  (c211 q q⁻¹ - c1111 q q⁻¹)
+/-- `D_λ = Π_{μ ≠ λ} (c_λ − c_μ)`, in the order used by `N_λ` (`q` a unit, `qi = q⁻¹`). -/
+def D31 : K := (c31 (q : K) ↑q⁻¹ - c4 (q : K) ↑q⁻¹) * (c31 (q : K) ↑q⁻¹ - c22 (q : K) ↑q⁻¹) *
+  (c31 (q : K) ↑q⁻¹ - c211 (q : K) ↑q⁻¹) * (c31 (q : K) ↑q⁻¹ - c1111 (q : K) ↑q⁻¹)
+def D211 : K := (c211 (q : K) ↑q⁻¹ - c4 (q : K) ↑q⁻¹) * (c211 (q : K) ↑q⁻¹ - c31 (q : K) ↑q⁻¹) *
+  (c211 (q : K) ↑q⁻¹ - c22 (q : K) ↑q⁻¹) * (c211 (q : K) ↑q⁻¹ - c1111 (q : K) ↑q⁻¹)
 
-/-- The block idempotents `E_λ = N_λ / D_λ`. -/
-noncomputable def E31 : Fin 24 → K := (D31 q)⁻¹ • N31_4 q q⁻¹
-noncomputable def E211 : Fin 24 → K := (D211 q)⁻¹ • N211_4 q q⁻¹
+/-- The block idempotents `E_λ = D_λ⁻¹ N_λ` (`Ring.inverse`). -/
+noncomputable def E31 : Fin 24 → K := Ring.inverse (D31 q) • N31_4 (q : K) ↑q⁻¹
+noncomputable def E211 : Fin 24 → K := Ring.inverse (D211 q) • N211_4 (q : K) ↑q⁻¹
 
-variable (hq : q ≠ 0)
-include hq
+theorem E31_eigen : zR ((q : K) - ↑q⁻¹) (E31 q) = c31 (q : K) ↑q⁻¹ • E31 q := by
+  rw [E31, zR_smul, N31_eigen (q : K) ↑q⁻¹ q.mul_inv, smul_comm]
 
-theorem E31_eigen : zR (q - q⁻¹) (E31 q) = c31 q q⁻¹ • E31 q := by
-  rw [E31, zR_smul, N31_eigen q q⁻¹ (mul_inv_cancel₀ hq), smul_comm]
-
-theorem E211_eigen : zR (q - q⁻¹) (E211 q) = c211 q q⁻¹ • E211 q := by
-  rw [E211, zR_smul, N211_eigen q q⁻¹ (mul_inv_cancel₀ hq), smul_comm]
+theorem E211_eigen : zR ((q : K) - ↑q⁻¹) (E211 q) = c211 (q : K) ↑q⁻¹ • E211 q := by
+  rw [E211, zR_smul, N211_eigen (q : K) ↑q⁻¹ q.mul_inv, smul_comm]
 
 /-- `u · N₃₁ = Π_{μ ≠ (3,1)} (T − c_μ)(u)`. -/
 theorem mul_N31 (u : Fin 24 → K) :
-    mulNF (q - q⁻¹) u (N31_4 q q⁻¹) =
-      stepZ (q - q⁻¹) (c1111 q q⁻¹) (stepZ (q - q⁻¹) (c211 q q⁻¹)
-        (stepZ (q - q⁻¹) (c22 q q⁻¹) (stepZ (q - q⁻¹) (c4 q q⁻¹) u))) := by
-  rw [← N31_eq q q⁻¹ (mul_inv_cancel₀ hq), mulNF_stepZ, mulNF_stepZ, mulNF_stepZ, mulNF_stepZ, mulNF_e0_right]
+    mulNF ((q : K) - ↑q⁻¹) u (N31_4 (q : K) ↑q⁻¹) =
+      stepZ ((q : K) - ↑q⁻¹) (c1111 (q : K) ↑q⁻¹) (stepZ ((q : K) - ↑q⁻¹) (c211 (q : K) ↑q⁻¹)
+        (stepZ ((q : K) - ↑q⁻¹) (c22 (q : K) ↑q⁻¹)
+          (stepZ ((q : K) - ↑q⁻¹) (c4 (q : K) ↑q⁻¹) u))) := by
+  rw [← N31_eq (q : K) ↑q⁻¹ q.mul_inv, mulNF_stepZ, mulNF_stepZ, mulNF_stepZ, mulNF_stepZ,
+    mulNF_e0_right]
 
 theorem mul_N211 (u : Fin 24 → K) :
-    mulNF (q - q⁻¹) u (N211_4 q q⁻¹) =
-      stepZ (q - q⁻¹) (c1111 q q⁻¹) (stepZ (q - q⁻¹) (c22 q q⁻¹)
-        (stepZ (q - q⁻¹) (c31 q q⁻¹) (stepZ (q - q⁻¹) (c4 q q⁻¹) u))) := by
-  rw [← N211_eq q q⁻¹ (mul_inv_cancel₀ hq), mulNF_stepZ, mulNF_stepZ, mulNF_stepZ, mulNF_stepZ, mulNF_e0_right]
+    mulNF ((q : K) - ↑q⁻¹) u (N211_4 (q : K) ↑q⁻¹) =
+      stepZ ((q : K) - ↑q⁻¹) (c1111 (q : K) ↑q⁻¹) (stepZ ((q : K) - ↑q⁻¹) (c22 (q : K) ↑q⁻¹)
+        (stepZ ((q : K) - ↑q⁻¹) (c31 (q : K) ↑q⁻¹)
+          (stepZ ((q : K) - ↑q⁻¹) (c4 (q : K) ↑q⁻¹) u))) := by
+  rw [← N211_eq (q : K) ↑q⁻¹ q.mul_inv, mulNF_stepZ, mulNF_stepZ, mulNF_stepZ, mulNF_stepZ,
+    mulNF_e0_right]
 
-variable (h31 : D31 q ≠ 0) (h211 : D211 q ≠ 0)
-
-include h31 in
-/-- **`E₃₁² = E₃₁`.** -/
-theorem E31_idem : mulNF (q - q⁻¹) (E31 q) (E31 q) = E31 q := by
-  show mulNF (q - q⁻¹) (E31 q) ((D31 q)⁻¹ • N31_4 q q⁻¹) = E31 q
-  rw [mulNF_smul_right, mul_N31 q hq, chain4 _ _ _ _ _ _ _ (E31_eigen q hq), smul_smul]
+/-- **`E₃₁² = E₃₁`** (`D₃₁` a unit). -/
+theorem E31_idem (h31 : IsUnit (D31 q)) : mulNF ((q : K) - ↑q⁻¹) (E31 q) (E31 q) = E31 q := by
+  show mulNF ((q : K) - ↑q⁻¹) (E31 q) (Ring.inverse (D31 q) • N31_4 (q : K) ↑q⁻¹) = E31 q
+  rw [mulNF_smul_right, mul_N31 q, chain4 _ _ _ _ _ _ _ (E31_eigen q), smul_smul]
   conv_rhs => rw [← one_smul K (E31 q)]
   congr 1
-  have e : (c31 q q⁻¹ - c1111 q q⁻¹) * (c31 q q⁻¹ - c211 q q⁻¹) * (c31 q q⁻¹ - c22 q q⁻¹) *
-      (c31 q q⁻¹ - c4 q q⁻¹) = D31 q := by unfold D31; ring
-  rw [e, inv_mul_cancel₀ h31]
+  have e : (c31 (q : K) ↑q⁻¹ - c1111 (q : K) ↑q⁻¹) * (c31 (q : K) ↑q⁻¹ - c211 (q : K) ↑q⁻¹) *
+      (c31 (q : K) ↑q⁻¹ - c22 (q : K) ↑q⁻¹) * (c31 (q : K) ↑q⁻¹ - c4 (q : K) ↑q⁻¹) = D31 q := by
+    unfold D31; ring
+  rw [e, Ring.inverse_mul_cancel _ h31]
 
-include h211 in
-/-- **`E₂₁₁² = E₂₁₁`.** -/
-theorem E211_idem : mulNF (q - q⁻¹) (E211 q) (E211 q) = E211 q := by
-  show mulNF (q - q⁻¹) (E211 q) ((D211 q)⁻¹ • N211_4 q q⁻¹) = E211 q
-  rw [mulNF_smul_right, mul_N211 q hq, chain4 _ _ _ _ _ _ _ (E211_eigen q hq), smul_smul]
+/-- **`E₂₁₁² = E₂₁₁`** (`D₂₁₁` a unit). -/
+theorem E211_idem (h211 : IsUnit (D211 q)) :
+    mulNF ((q : K) - ↑q⁻¹) (E211 q) (E211 q) = E211 q := by
+  show mulNF ((q : K) - ↑q⁻¹) (E211 q) (Ring.inverse (D211 q) • N211_4 (q : K) ↑q⁻¹) = E211 q
+  rw [mulNF_smul_right, mul_N211 q, chain4 _ _ _ _ _ _ _ (E211_eigen q), smul_smul]
   conv_rhs => rw [← one_smul K (E211 q)]
   congr 1
-  have e : (c211 q q⁻¹ - c1111 q q⁻¹) * (c211 q q⁻¹ - c22 q q⁻¹) * (c211 q q⁻¹ - c31 q q⁻¹) *
-      (c211 q q⁻¹ - c4 q q⁻¹) = D211 q := by unfold D211; ring
-  rw [e, inv_mul_cancel₀ h211]
+  have e : (c211 (q : K) ↑q⁻¹ - c1111 (q : K) ↑q⁻¹) * (c211 (q : K) ↑q⁻¹ - c22 (q : K) ↑q⁻¹) *
+      (c211 (q : K) ↑q⁻¹ - c31 (q : K) ↑q⁻¹) * (c211 (q : K) ↑q⁻¹ - c4 (q : K) ↑q⁻¹) =
+        D211 q := by
+    unfold D211; ring
+  rw [e, Ring.inverse_mul_cancel _ h211]
 
 /-- **`E₃₁ E₂₁₁ = 0`.** -/
-theorem E31_E211 : mulNF (q - q⁻¹) (E31 q) (E211 q) = 0 := by
-  rw [E211, mulNF_smul_right, mul_N211 q hq, chain4 _ _ _ _ _ _ _ (E31_eigen q hq)]
+theorem E31_E211 : mulNF ((q : K) - ↑q⁻¹) (E31 q) (E211 q) = 0 := by
+  rw [E211, mulNF_smul_right, mul_N211 q, chain4 _ _ _ _ _ _ _ (E31_eigen q)]
   simp
 
 /-- **`E₂₁₁ E₃₁ = 0`.** -/
-theorem E211_E31 : mulNF (q - q⁻¹) (E211 q) (E31 q) = 0 := by
-  rw [E31, mulNF_smul_right, mul_N31 q hq, chain4 _ _ _ _ _ _ _ (E211_eigen q hq)]
+theorem E211_E31 : mulNF ((q : K) - ↑q⁻¹) (E211 q) (E31 q) = 0 := by
+  rw [E31, mulNF_smul_right, mul_N31 q, chain4 _ _ _ _ _ _ _ (E211_eigen q)]
   simp
 
-omit h31 h211 in
 /-- `D₃₁ = q⁶ D₂₁₁`. -/
-theorem D31_eq : D31 q = q ^ 6 * D211 q := by
+theorem D31_eq : D31 q = (q : K) ^ 6 * D211 q := by
+  have hqi : (q : K) * ↑q⁻¹ = 1 := q.mul_inv
   unfold D31 D211 c31 c211 c4 c22 c1111
-  field_simp
-  ring
+  generalize (↑q⁻¹ : K) = qi at *
+  linear_combination (-((q : K) - qi) * ((q : K) + qi) * ((q : K) ^ 2 + qi ^ 2) * ((q : K) * qi + 1) * ((q : K) ^ 12 * qi ^ 2 - (q : K) ^ 10 * qi ^ 8 + (q : K) ^ 10 * qi ^ 4 + (q : K) ^ 10 * qi ^ 2 + (q : K) ^ 10 - (q : K) ^ 8 * qi ^ 8 - (q : K) ^ 8 * qi ^ 6 + (q : K) ^ 8 - 2 * (q : K) ^ 6 * qi ^ 6 - 2 * (q : K) ^ 6 * qi ^ 4 + (q : K) ^ 6 * qi ^ 2 + (q : K) ^ 4 * qi ^ 12 + (q : K) ^ 4 * qi ^ 10 - (q : K) ^ 4 * qi ^ 8 - (q : K) ^ 4 * qi ^ 6 - (q : K) ^ 4 * qi ^ 4 - (q : K) ^ 4 * qi ^ 2 + (q : K) ^ 2 * qi ^ 10 + (q : K) ^ 2 * qi ^ 8 - (q : K) ^ 2 * qi ^ 2 + qi ^ 8 + qi ^ 6)) * hqi
 
-include h211 in
 /-- **`ψ(E₃₁) = E₂₁₁`**: the involution `σ ↦ h − σ` swaps the two `M₃` block idempotents. -/
-theorem psi_E31 : psiNF (q - q⁻¹) (E31 q) = E211 q := by
-  have hpsi := psi_N31 q q⁻¹ (mul_inv_cancel₀ hq)
-  have hlin : psiNF (q - q⁻¹) ((D31 q)⁻¹ • N31_4 q q⁻¹) =
-      (D31 q)⁻¹ • psiNF (q - q⁻¹) (N31_4 q q⁻¹) := by
+theorem psi_E31 : psiNF ((q : K) - ↑q⁻¹) (E31 q) = E211 q := by
+  have hpsi := psi_N31 (q : K) ↑q⁻¹ q.mul_inv
+  have hlin : psiNF ((q : K) - ↑q⁻¹) (Ring.inverse (D31 q) • N31_4 (q : K) ↑q⁻¹) =
+      Ring.inverse (D31 q) • psiNF ((q : K) - ↑q⁻¹) (N31_4 (q : K) ↑q⁻¹) := by
     unfold psiNF
     simp only [Pi.smul_apply, smul_eq_mul, mul_smul, Finset.smul_sum]
   rw [E31, hlin, hpsi, smul_smul, E211]
   congr 1
-  rw [D31_eq q hq]
-  field_simp
+  rw [D31_eq q, Ring.mul_inverse_rev, mul_assoc, Ring.inverse_mul_cancel _ (q.isUnit.pow 6),
+    mul_one]
 
-end Field
+end Units
 
 end QOU.MTower.H4Blocks

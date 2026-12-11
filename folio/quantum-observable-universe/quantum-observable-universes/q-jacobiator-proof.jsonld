@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-q-jacobiator"
   ],
+  "cites": [
+    "references/geiges2008"
+  ],
   "text": "q-jacobiator-proof.md",
   "provenance": "authored"
 }

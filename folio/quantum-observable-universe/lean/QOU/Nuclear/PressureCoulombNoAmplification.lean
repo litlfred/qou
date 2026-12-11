@@ -23,7 +23,7 @@ No numerals from measurement. The ordered-field typeclass is needed for the ineq
 
 namespace QOU.Nuclear.PressureCoulombNoAmplification
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 variable {M : Type*} [AddCommGroup M] [Module R M]
 
 /-- Rayleigh value of `a` for `H₀ + λ U`. -/

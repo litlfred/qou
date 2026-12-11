@@ -62,7 +62,7 @@ namespace QOU.MassTheory.PnBalancePointSpectralGap
 variable {q : ℝ}
 
 /-- The Hecke `h = q - q⁻¹`. -/
-noncomputable def heckeH (q : ℝ) : ℝ := QOU.Core.QStep.stepTwo q q⁻¹
+noncomputable def heckeH (q : ℝ) : ℝ := QStep.stepTwo q q⁻¹
 /-- The spectral balance offset `d = -h/2`. -/
 noncomputable def balanceOffset (q : ℝ) : ℝ := -(heckeH q) / 2
 

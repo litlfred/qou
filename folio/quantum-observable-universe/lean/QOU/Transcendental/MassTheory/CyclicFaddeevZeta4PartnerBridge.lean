@@ -45,7 +45,7 @@ set_option autoImplicit false
 namespace QOU.Transcendental.MassTheory.CyclicFaddeevZeta4PartnerBridge
 
 open Complex
-open QOU.QBeta.CyclicQuantumDilog (cyclicDenom cyclicDilog cyclicDilog_shift)
+open CyclicQuantumDilog (cyclicDenom cyclicDilog cyclicDilog_shift)
 open QOU.QBeta.FaddeevPhiFibreBranch (CyclicFaddeevPhi cyclicFaddeevPhi_cyclic
   cyclicFaddeevPhi_cyclic_carrier_eq)
 open QOU.QBeta.CyclicFaddeevZeta4RingBridge (CyclicFaddeevPhiRing IsZeta4FaithfulMap

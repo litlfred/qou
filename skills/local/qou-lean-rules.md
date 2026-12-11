@@ -2,6 +2,8 @@
 name: qou-lean-rules
 description: "QOU's Lean specifics: the root Lake workspace, package-qualified lean.ref URIs, sorry citations with qou's keys, audit-dodging cases, conjecture propagation with qou's audits and exemplars, remarks, tactics, base ring, universes and file hygiene."
 roles: [collaborator]
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # QOU Lean rules
@@ -570,11 +572,47 @@ the parameter). What is *not* cheap is the downstream code that
 inherits the wrong specialisation and accretes archimedean assumptions
 silently. Prefer the more general signature at the point of authoring.
 
-**Lean integer / rational literals** — `(2 : R)`, `((3 : ℕ) : R)`,
-`((p / q : ℚ) : R)` — are uniformly available over any `CommRing R`
-(via `Nat.cast`, `Int.cast`, `Rat.cast`), so concrete combinatorial
-identities like `[2]_q = q + q⁻¹` state cleanly over generic `R` with
-`q : R`.
+**Ring first; a field only where the argument needs one (STRICT, owner 2026-12-07).**
+Owner, on the generic-q Schur–Weyl PR: "change over all... this is part of strangulation
+milestone" / "should have been done this way in first place, why not? update skills/processes"
+/ "QOU preference". The table row "Inverse ⇒ `[Field R]`" is **not** a licence to state a
+whole file over a field. Before writing a `[Field K]` binder:
+
+1. State the structural result over `{R : Type*} [CommRing R]`. Write an inverse as a unit
+   (`q : Rˣ`, `IsUnit q`, or a pair `q qi` with `q * qi = 1`, as `QuantumGLJantzen` does),
+   never `q⁻¹` in a field.
+2. Where the proof needs something a ring lacks, turn that thing into a **named hypothesis
+   of the ring theorem**: semisimplicity, a Wedderburn split `A ≃ₐ[R] Π λ, Matrix _ _ R`, a
+   unit determinant, or a nonzero quantum integer as `IsUnit`. Then discharge that
+   hypothesis over a field in a separate, small instantiation lemma.
+3. Dimension counting (`finrank`, ranks, "dim A ≤ dim B so equal") is the usual reason a
+   proof is a field proof. Keep it in the instantiation layer. Don't let it decide the
+   signature of the main theorem.
+4. Each `docs/audits/base-ring-exceptions.json` entry must say **why the ring statement
+   fails**, with an example over a ring (ℤ[q,q⁻¹], a root of unity, a non-domain). "The
+   proof uses dimensions" is not a reason. Strangler crossings with no such reason are
+   refactored before merge.
+
+Why this rule exists: the 2026-12-07 double-centraliser work was first written over
+fields, following the field-based APIs it built on, and its base-ring crossings went into
+exceptions instead of being designed away. Field-first signatures spread downstream and
+cost the strangulation milestone a refactor later.
+
+**No fractions in a ring statement; use divided powers (STRICT, owner 2026-12-07).**
+Owner, 02:09:57Z: *"Yes ... No fractions.  Lots doing divided powers.   Follow corpus"*.
+Integer literals `(2 : R)`, `((3 : ℕ) : R)` are available over any `CommRing R` and
+state identities like `[2]_q = q + q⁻¹` (with `q` a unit) cleanly. A rational constant
+such as 1/2, 3/8 or 2/3 is **not**: do not bring it in as `⅟2`, `[Invertible 2]`,
+`Ring.inverse 2` or `((p / q : ℚ) : R)` (which needs a division ring anyway). Clear the
+denominator, or state the quantity as a divided power (`x^[n] = xⁿ/n!` as the corpus's
+`MathlibExt/DividedPowerHurwitzRing.lean` and the q-divided-power files do), and follow
+the divided-power conventions already in the corpus. The `divided-power` strangler
+ratchet ([`strangler-guard`](strangler-guard.md)) holds the line.
+
+**Measured values never enter a formal proof** (`req:content-lifecycle#no-measured-values-in-proofs`;
+the owner is a mathematician). The CODATA row of the table above is for a labelled
+input definition behind the archimedean wall, read only by compute and witnesses;
+no theorem's hypotheses or proof may use it.
 
 **Archimedean specialisation** — when a generic-`R` block needs to
 specialise to `ℝ` for a numerical evaluation (e.g. computing the
@@ -586,6 +624,48 @@ without ever mentioning `ℝ`.
 
 See `notation/notation-collisions.md §Base ring convention` for the
 notation-table entry and the §7c row in this rule's table.
+
+### 7e. One archimedean step per transcendental file (STRICT, owner 2026-12-04)
+
+Owner (Carl, 2026-12-04): "i want transcendal results leaned up and their lean proofs
+strangled individually"; "each thing in transcendal should reduce to one single
+transcendal statement ... restated in surreal/qou/q-tower algebraically/formally until
+archimedan functor"; card "Build the tiny-Transcendental layout: one ℝ realisation, named
+bridges, everything else on cuts" (chosen 2026-12-04 20:34Z). Keep this in mind **while
+drafting**, not as a cleanup:
+
+1. **State on cuts first.** A transcendental quantity is a q-tower (an `AdicCut` over a
+   commutative ring: the finite places, located for free) realised in an ordered field with
+   one explicit tail rate: `QOU.Core.ArchimedeanStep.AdelicStep`. Its cut is located by a
+   theorem (`AdelicStep.located`), not by `[Coev]`. Write the result as "for every located
+   cut satisfying the tower relations, P", in Core.
+2. **The real place is used once.** `QOU/Transcendental/Realisation/CutRealisation.lean`
+   gives every located cut over `ℚ` its unique real point (`realise`, `value`,
+   `tendsto_realise`). Do not re-prove completeness elsewhere.
+3. **Naming bridges are isolated.** Identifying a Mathlib function with a cut
+   (`Real.exp x = value (expStep x)`, likewise log, π, Γ, ζ, Li_s, θ, Φ_b) goes in
+   `QOU/Transcendental/Bridges/<Family>/<Function>.lean`, one file per function. The family
+   folders are `Periods/` (π, log, ζ(n), MZVs, Li_s, Catalan, volumes, KZ coefficients),
+   `Exponential/` (exp at algebraic points, e^π, θ, Bessel, γ), `Gamma/` (Γ at rationals)
+   and `Liouville/` (encoding numbers). Factorial (divided-power) denominators in a T2 tower
+   give exponential periods; harmonic denominators Σ zⁿ/nᵏ give periods. Bridges are their
+   own sub-KG: only another bridge or the root imports them.
+4. **Everything else in `QOU/Transcendental/` names its one archimedean statement** in the
+   module docstring, `Archimedean step: T1|T2|T3 <decl>`, and keeps nothing algebraic:
+   - T1: continuing a divided-power index from ℕ to ℂ (Bohr–Mollerup). At a rational index
+     it is a T2 tower (Gauss product), so T1 is only holomorphy in a complex variable;
+   - T2: an integer-index divided-power tower summed at a point, with a rate;
+   - T3: a cited geometric or measure identification (volume as an integral, Čech ≅
+     singular, moment determinacy).
+5. **Algebraic lemmas go to Core over a commutative ring** (ordered ring for signs), and the
+   old name is kept with `export` (example: `QOU/Core/MatrixPolynomialConj.lean`).
+   Do not prove an algebraic statement through ℝ for convenience (`positivity` on a
+   polynomial, `Real.sqrt` for a square root of an algebraic number, exp/log inverse
+   identities): that is "algebraic statement, analytic proof" debt.
+
+Gate: `scripts/transcendental-per-theorem-audit.py --check` (lean-qa `transcendental-per-theorem`,
+strict ratchet, merge-time warning like every strangler; diff-scoped by
+`strangler-ratchet-diff.py`). `--triage` lists convenience vs genuine analytic proofs.
 
 ### 7d. Universe conventions (STRICT) — pinning universe-carrying structures
 

@@ -21,12 +21,17 @@ table is at the bottom.)
    build, merges, caches and validation are non-standard. Find the skill with
    `skill_list` / `skill_fetch`, or `ls skills/local/`, and follow it.
    Routing table: [`qou-skill-routing`](skills/local/qou-skill-routing.md).
-3. **Read the owner rulings:**
+3. **No project memory — read [`MEMORY.md`](MEMORY.md) first.** Durable
+   project knowledge goes to the KG, beans and the repo, never to chat-app /
+   project memory, which hides it from sibling agents (owner, 2026-12-06,
+   re-affirming 2026-11-21 and 2026-11-27). Coordinators and swarm managers
+   included.
+4. **Read the owner rulings:**
    [`docs/coordination/owner-rulings.md`](docs/coordination/owner-rulings.md).
    No project memory: when the owner rules, add a dated row there (verbatim
    words) in the same session and pass it to every running subagent
    (owner, 2026-11-21).
-4. **Agent process rules live in the KG** (owner, 2026-11-27). The canonical
+5. **Agent process rules live in the KG** (owner, 2026-11-27). The canonical
    statements are cat-harness
    [`req:agent-workflow`](https://github.com/litlfred/cat-harness/blob/main/skills/requirements/agent-workflow.json):
    questions on a card, never close with an open question, never self-merge,
@@ -39,8 +44,16 @@ table is at the bottom.)
 | **The photon is `1 + φ₀σ₀ + φ₁σ₁ + φ₀₁·σ₀σ₁⁻¹`.** The `σ₀σ₁` form is old and wrong; repeat this to every subagent when photons are in scope. Electron σ₀σ₁σ₀ ∈ B₃ (Hopf-link closure). *Aether*, not substrate. | [`qou-model-rulings`](skills/local/qou-model-rulings.md) |
 | **A mathematical model by default; no fitting except CAL-1/2/3.** A less accurate derived route outranks a more accurate fitted one. | [`calibration-and-fitting`](skills/local/calibration-and-fitting.md) |
 | **Precision:** ≤ 1 ppQ compute; σ_pred ≤ σ_exp/100 per observable; the muon pin is CODATA 2022. | [`precision-goals`](skills/local/precision-goals.md) |
-| **Ask the owner before changing content,** except precision increases and corpus-derived fixes. Overrides every older excise/sweep authorisation. | [`ask-owner-before-changing`](skills/local/ask-owner-before-changing.md) |
-| **Fast merges:** only `merge:guard` and the JSON-LD KG check block a merge; all other QA runs after, on main. The merging agent rebuilds the site. | [`qou-merge-workflow`](skills/local/qou-merge-workflow.md), [`post-merge-rebuild`](skills/local/post-merge-rebuild.md) |
+| **Ask the owner before changing content,** except precision increases and corpus-derived fixes. Overrides every older excise/sweep authorisation. **Ask before any math PR** (owner card 2026-12-07): offer it on a decision card; process, tooling and docs PRs open without asking. | [`ask-owner-before-changing`](skills/local/ask-owner-before-changing.md), [`qou-merge-workflow`](skills/local/qou-merge-workflow.md) |
+| **Every agent updates the KG on every PR** (2026-12-04): regenerate and commit the block `.jsonld` nodes, prove it with `scripts/kg-update-check.sh --check` (the KG JSON-LD check, the one red gate), and decide the `preview` label. | [`kg-update`](skills/local/kg-update.md) |
+| **Fast merges:** only `merge:guard`, the JSON-LD KG check and a NEW strangler crossing (`scripts/strangler-ratchet-diff.py`, owner card 2026-12-04) block a merge; all other QA runs after, on main. The merging agent rebuilds the site. | [`qou-merge-workflow`](skills/local/qou-merge-workflow.md), [`post-merge-rebuild`](skills/local/post-merge-rebuild.md) |
+| **Merges go through the merge steward:** hand the ready head to it, never self-merge. Rebase-merge, a merge commit when GitHub refuses the rebase, **never squash**. Generated files (`definition-index.md` via `bun scripts/gen-volume-indices.ts`, `.jsonld` nodes, ACCURACY.md) are regenerated after a conflict, never merged by hand. | [`qou-merge-workflow`](skills/local/qou-merge-workflow.md) rules 8, 8b |
+| **Every result block is exactly one of three things** (2026-12-07): proved (narrative statement, explanatory narrative proof, consistent non-vacuous Lean), a conjecture with tracking beans, or a citation to an external paper. Checked at authoring, review and post-publication QA; the backlog is never gated, but a new violation blocks in the merge queue (owner card 2026-12-07). | [`qou-content-architecture`](skills/local/qou-content-architecture.md) §3 |
+| **Narrative proofs explain** (2026-12-07): the human version of the Lean, with why the result holds and how the steps connect; never a list copied from Lean. | [`proof-narrative-lean-equivalence`](skills/local/proof-narrative-lean-equivalence.md); KG `req-narrative-proof-exposition` |
+| **Quantities carry quantum dimensions; vertex operators and 6j symbols are never assumed to commute** (2026-12-07). | [`qou-model-rulings`](skills/local/qou-model-rulings.md) |
+| **The paper keeps no history of its own construction** (2026-12-07): old wording and superseded readings go to fsh-guts; a historical remark stays only for external prior art. | [`qou-content-architecture`](skills/local/qou-content-architecture.md) §4d |
+| **Measured values stay out of formal proofs; probes are preregistered** before they first run. | [`qou-qa-gates`](skills/local/qou-qa-gates.md), [`production-vs-exploratory-discipline`](skills/local/production-vs-exploratory-discipline.md) |
+| **Lean is ring-first, with divided powers, no fractions** (2026-12-07), under the strangler ratchets (transcendental, base ring, divided powers, Coev, local classical use, …), which only drain. | [`qou-lean-rules`](skills/local/qou-lean-rules.md) §7c, [`strangler-guard`](skills/local/strangler-guard.md) |
 | **fsh-guts is the Recycle Bin. Never delete; never delete anything from a KG without the owner's explicit consent** (2026-12-03). Retire with `scripts/retire-to-fsh-guts.sh`; `scripts/fsh-guts-deletion-guard.py` warns on any deletion with no bin copy or recorded consent (warn only, never a merge block; owner card 2026-12-03). "Excise", "drain", "remove" in older rules now mean move to the bin. | [`fsh-guts-recycle-bin`](skills/local/fsh-guts-recycle-bin.md) |
 | **Literature first, always,** before deriving or exploring a gap (2026-12-03). New audit docs carry a literature section. | [`corpus-grep-checklist`](skills/local/corpus-grep-checklist.md) §Literature first |
 | **Key results are highlighted in the chapter intro;** a classical-formula recovery gets a remark (2026-12-03). | [`qou-content-architecture`](skills/local/qou-content-architecture.md) §Highlighting key results |
@@ -55,9 +68,11 @@ table is at the bottom.)
 | Branch, PR, merge | [`qou-merge-workflow`](skills/local/qou-merge-workflow.md), [`prepare-merge`](skills/local/prepare-merge.md) | cat-harness `continual-progress`, `coordinate` |
 | QA before commit | [`qou-qa-gates`](skills/local/qou-qa-gates.md) | `req:agent-workflow#qa-agent-owned`; sci `exact-arithmetic`, `lp-sdp-duals` |
 | Declare something open / refuted / derived | [`corpus-grep-checklist`](skills/local/corpus-grep-checklist.md) | sci [`claim-status-discipline`](https://github.com/litlfred/folio-assistant-sci/blob/main/skills/content/authoring-math/claim-status-discipline.md), `formalize-first`, `critical-distance` |
+| Write or change a result (theorem, proposition, lemma, corollary, conjecture) | [`result-completeness`](skills/local/result-completeness.md) | `req-result-completeness`; sci `claim-status-discipline` |
 | Write Lean | [`qou-lean-rules`](skills/local/qou-lean-rules.md), [`formalizer`](skills/local/formalizer.md) | sci [`lean-discipline`](https://github.com/litlfred/folio-assistant-sci/blob/main/skills/content/authoring-math/lean-discipline.md), `conjecture-propagation` |
 | Notation, naming, glossary | [`qou-notation`](skills/local/qou-notation.md) | — |
 | Content blocks, pipeline, bibliography | [`qou-content-architecture`](skills/local/qou-content-architecture.md) | core `content-block-conventions` |
+| Figures, illustrations, visualizers | core [`visual-development`](https://github.com/litlfred/folio-assistant-core/blob/main/skills/content/content-lifecycle-ext/visual-development.md) + sci `mathematical-illustration`: the same author, blind-review, adjudicate cycle as any content, with the requirements (`need`, `spec.mustShow`) written and accepted before drawing | core `content-lifecycle`; `Process_CriterionAdjudication` |
 | Research and ingestion | [`evidence-gathering-and-provenance`](skills/local/evidence-gathering-and-provenance.md) + [process](processes/content/evidence-gathering-and-provenance.bpmn), [`document-intake`](skills/local/document-intake.md) | sci `cited-result-escalation` |
 | MCP, Lean setup, caches | [`qou-environment`](skills/local/qou-environment.md), [`lean-environment-setup`](skills/local/lean-environment-setup.md) | sci `lean-cache-restore` |
 | Subagents and handoffs | [`qou-subagents`](skills/local/qou-subagents.md), [`dispatch-agent`](skills/local/dispatch-agent.md) | cat-harness `agent-handoff` |

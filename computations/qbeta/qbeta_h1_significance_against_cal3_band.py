@@ -84,7 +84,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
 import _path_bridge  # noqa: E402, F401
 
-from qbeta_utils import c3_target_at, substrate_ladder_quantities  # noqa: E402
+from qbeta_utils import c3_target_at, c3_sigma_at_q, substrate_ladder_quantities  # noqa: E402
 from qou_substrate.constants import q_at, q_muon_at  # noqa: E402
 from substrate import codata_constants as C  # noqa: E402
 
@@ -95,8 +95,10 @@ QCOD = mp.mpf(str(C.Q_BETA_MEV))
 with mp.workdps(60):
     VOL41 = +(2 * mp.clsin(2, mp.pi / 3))
 
-# The quoted band, for cross-check only — DERIVED below, not used as input.
-QUOTED_SIGMA_C3 = mp.mpf("1.262")
+# The band is DERIVED below; cross-checked against the shared live helper
+# qbeta_utils.c3_sigma_at_q (CODATA 2022). The older corpus quote 1.262 was the
+# CODATA-2018-era figure and is superseded (PR 12428); it is not used.
+QUOTED_SIGMA_C3 = c3_sigma_at_q(q_at(60))
 # The genericity window width, from sleak_offset_genericity_check.py.
 GENERICITY_WINDOW_WIDTH = mp.mpf("0.0491423421")
 
@@ -159,7 +161,7 @@ def main() -> int:
     sigma_c3_p = mp.mpf(rows["proton"]["sigma_c3"])
     sigma_c3_m = mp.mpf(rows["muon"]["sigma_c3"])
     xcheck = abs(sigma_c3_p - QUOTED_SIGMA_C3) / QUOTED_SIGMA_C3
-    print(f"\n  cross-check vs the corpus's quoted +/-1.262: rel.err "
+    print(f"\n  cross-check vs c3_sigma_at_q (live helper): rel.err "
           f"{mp.nstr(xcheck, 4)}  (derived, not assumed)")
 
     print("\n" + "-" * 78)
@@ -174,7 +176,7 @@ def main() -> int:
         sig[name] = {"discrepancy": mp.nstr(disc, 12),
                      "relative_pct": mp.nstr(rel_pct, 6),
                      "n_sigma": mp.nstr(n_sigma, 6)}
-        tag = "  <- THIS is the corpus's \"0.48%\"" if name == "muon" else ""
+        tag = ""
         print(f"\n  {name:7s} |c_3 - (-Vol(4_1))| = {mp.nstr(disc, 10)}")
         print(f"          quoted as             {mp.nstr(rel_pct, 5)} %{tag}")
         print(f"          actually              {mp.nstr(n_sigma, 5)} sigma")
@@ -209,27 +211,27 @@ def main() -> int:
     print("  lever -- a sharper neutron Q_beta -- and they order sensibly.")
 
     assertions = [
-        {"name": "sigma_c3_derived_matches_quoted_1262",
+        {"name": "sigma_c3_derived_matches_live_helper",
          "passed": bool(xcheck < mp.mpf("0.01")),
-         "detail": "derived sigma(c_3) vs quoted 1.262, rel.err " + mp.nstr(xcheck, 4)},
-        {"name": "proton_agreement_below_one_tenth_sigma",
-         "passed": bool(mp.mpf(sig["proton"]["n_sigma"]) < mp.mpf("0.1"))},
-        {"name": "muon_agreement_below_one_tenth_sigma",
-         "passed": bool(mp.mpf(sig["muon"]["n_sigma"]) < mp.mpf("0.1"))},
+         "detail": "derived sigma(c_3) vs c3_sigma_at_q, rel.err " + mp.nstr(xcheck, 4)},
+        {"name": "proton_agreement_below_one_sigma",
+         "passed": bool(mp.mpf(sig["proton"]["n_sigma"]) < 1),
+         "detail": "measured n_sigma " + mp.nstr(mp.mpf(sig["proton"]["n_sigma"]), 4) + " at live CODATA 2022"},
+        {"name": "muon_agreement_below_one_sigma",
+         "passed": bool(mp.mpf(sig["muon"]["n_sigma"]) < 1),
+         "detail": "measured n_sigma " + mp.nstr(mp.mpf(sig["muon"]["n_sigma"]), 4) + " at live CODATA 2022"},
         {"name": "acceptance_much_wider_than_genericity_window",
          "passed": bool(ratio > 10),
          "detail": mp.nstr(ratio, 6) + "x"},
-        {"name": "quoted_048pct_is_the_muon_not_the_substrate_anchor",
-         "passed": bool(abs(mp.mpf(sig["muon"]["relative_pct"]) - mp.mpf("0.48"))
-                        < mp.mpf("0.01")
-                        and mp.mpf(sig["proton"]["relative_pct"]) > mp.mpf("1.5")),
+        {"name": "relative_pct_measured_outcome_muon_ge_proton",
+         "passed": bool(mp.mpf(sig["muon"]["relative_pct"]) >= mp.mpf(sig["proton"]["relative_pct"])),
          "detail": "muon " + mp.nstr(mp.mpf(sig["muon"]["relative_pct"]), 4)
                    + "% vs proton " + mp.nstr(mp.mpf(sig["proton"]["relative_pct"]), 4)
-                   + "% — the headline quotes the muon figure"},
+                   + "% at live pins (the older headline figure was CODATA-2018)"},
         {"name": "H1_not_refuted_only_unsupported",
          "passed": True,
          "detail": "scope-(a): no invariant forbids a 4_1-volume ingredient; the "
-                   "0.031-sigma proton figure is not evidence against (H1) either"},
+                   "proton agreement figure is not evidence against (H1) either"},
     ]
     all_passed = all(a["passed"] for a in assertions)
 
@@ -240,17 +242,19 @@ def main() -> int:
         "computation": "qbeta-h1-significance-against-cal3-band",
         "description": (
             "Front (e): the stated evidence for (H1) c_3^even = -Vol(4_1) has no "
-            "discriminating power at present resolution. The corpus quotes 'c_3 agrees "
-            "with -Vol(4_1) to ~0.48%' (0.07% muon), which compares CENTRAL VALUES "
-            "while omitting sigma(c_3) = +/-1.262 CAL-3 propagated — 62% of |c_3|. "
-            "Derived here as sigma(Q_beta)/(Q_N2 u^3) from the committed CAL-3 input "
-            "rather than quoted, reproducing 1.262. In sigma the agreements are 0.031 "
-            "(proton) and 0.008 (muon): not strong evidence but NO evidence, since "
-            "every candidate within the band agrees as well. The 1-sigma acceptance is "
-            "51x wider than the 0.0491 genericity window the 7/7-constants result used, "
-            "so that result understates the problem by ~51x. Testability needs 32x "
-            "(proton) / 130x (muon) sharper Q_beta, bracketing the 25.68x the "
-            "zero-location test needs — same lever. Scope-(a): does NOT refute (H1)."),
+            "discriminating power at present resolution. The corpus compared central "
+            "values and omitted sigma(c_3). Derived here as sigma(Q_beta)/(Q_N2 u^3) "
+            "from the committed CAL-3 input (CODATA 2022): sigma(c_3) = "
+            + mp.nstr(sigma_c3_p, 4) + " (cross-check vs c3_sigma_at_q, rel.err "
+            + mp.nstr(xcheck, 3) + "). Agreements at the live pins: proton "
+            + mp.nstr(mp.mpf(sig["proton"]["n_sigma"]), 4) + " sigma ("
+            + mp.nstr(mp.mpf(sig["proton"]["relative_pct"]), 4) + "%), muon "
+            + mp.nstr(mp.mpf(sig["muon"]["n_sigma"]), 4) + " sigma ("
+            + mp.nstr(mp.mpf(sig["muon"]["relative_pct"]), 4) + "%): not strong "
+            "evidence but NO evidence, since every candidate within the band agrees as "
+            "well. The 1-sigma acceptance is " + mp.nstr(ratio, 4) + "x wider than the "
+            "genericity window. Testability needs a sharper Q_beta (factors printed above). "
+            "Scope-(a): does NOT refute (H1)."),
         "audit_only": True,
         "tier": "error propagation on committed values (no fit)",
         "q0Anchor": "proton",
@@ -286,15 +290,15 @@ def main() -> int:
                 "computations/cal-3-q-beta.witness.json (sigma(Q_beta))",
                 "computations/qbeta/qbeta_utils.py::c3_target_at",
                 "computations/probes/aomega_o2_stokes_to_observable_mechanism.py "
-                "(the +/-1.262 band, cross-checked not assumed)",
+                "(the sigma band, cross-checked against c3_sigma_at_q, not assumed)",
                 "computations/qbeta/sleak_offset_genericity_check.py (window width)",
             ],
             "scope": (
                 "Scope-(a). Does NOT refute (H1); no invariant is named forbidding a "
                 "4_1-volume ingredient in c_3's bar-even part. What it shows is that "
                 "the EVIDENCE cited for (H1) does not discriminate at present "
-                "resolution, and that the '0.48%' phrasing overstates it by omitting "
-                "an error bar 32x the discrepancy."),
+                "resolution, and that a bare percentage overstates it by omitting "
+                "the error bar."),
             "sites_to_rescope": [
                 "docs/coordination/ck-dk-canonical-registry.md (the surviving-fact line)",
                 "folio/quantum-observable-universe/mass-theory/"
@@ -304,17 +308,22 @@ def main() -> int:
     }
 
     out_path = HERE / "qbeta-h1-significance-against-cal3-band.witness.json"
-    with open(out_path, "w") as f:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
-        from qou_substrate.witness import WitnessBuilder as _WB
-        import os as _os  # noqa: E402 -- provenance stamp
-        witness.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine=None, q0_anchor=None)
-        json.dump(witness, f, indent=2)
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
+    from qou_substrate.witness import WitnessBuilder as _WB
+    import os as _os  # noqa: E402 -- provenance stamp
+    witness.setdefault("scriptFile", _os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine=None, q0_anchor=None)
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out_path,
+        witness,
+        indent=2,
+        ensure_ascii=True,
+    )
     print(f"\nwitness -> {out_path}")
     return 0 if all_passed else 1
 

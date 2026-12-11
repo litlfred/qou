@@ -47,6 +47,7 @@ Key design decisions:
 from __future__ import annotations
 
 from codata_constants import (
+    ame_binding_mev,
     AME_B_HE3_MEV_VALIDATION,
     AME_B_HE4_MEV_VALIDATION,
     M_P_MEV_VALIDATION  # noqa: E402 — full-precision m_p per-nucleon scale,
@@ -464,22 +465,31 @@ def _cached_seminormal(shape: tuple[int, ...], q):
     _SEMINORMAL_CACHE[key] = data
     try:
         sigmas, dim, syts = data
-        dense = []
-        for M in sigmas:
-            if hasattr(M, "toarray"):
-                dense.append(np.asarray(M.toarray()))
-            else:
-                dense.append(np.asarray(M))
-        # np.savez (uncompressed) so the read side can mmap; disk size
-        # trade-off (~3-5× larger) is amortised against ~70% faster
-        # cold-cache load via mmap_mode="r" above.
-        np.savez(npz_path,
-                 **{f"sig{i}": M for i, M in enumerate(dense)})
-        json_path.write_text(json.dumps({
-            "dim": int(dim),
-            "n_sigmas": len(dense),
-            "syts": [{str(k): int(v) for k, v in d.items()} for d in syts],
-        }))
+        # Skip .npz disk serialization for exact object-dtype / ExactSparseMatrix
+        # builds: `np.load(..., mmap_mode="r")` without `allow_pickle=True` refuses
+        # object arrays anyway, and densifying dim > 500 mpf matrices wastes RAM.
+        has_exact_obj = any(
+            getattr(M, "_is_exact_sparse", False)
+            or getattr(M, "dtype", None) == object
+            for M in sigmas
+        )
+        if not has_exact_obj:
+            dense = []
+            for M in sigmas:
+                if hasattr(M, "toarray"):
+                    dense.append(np.asarray(M.toarray()))
+                else:
+                    dense.append(np.asarray(M))
+            # np.savez (uncompressed) so the read side can mmap; disk size
+            # trade-off (~3-5× larger) is amortised against ~70% faster
+            # cold-cache load via mmap_mode="r" above.
+            np.savez(npz_path,
+                     **{f"sig{i}": M for i, M in enumerate(dense)})
+            json_path.write_text(json.dumps({
+                "dim": int(dim),
+                "n_sigmas": len(dense),
+                "syts": [{str(k): int(v) for k, v in d.items()} for d in syts],
+            }))
     except Exception:
         pass
     return data
@@ -820,67 +830,96 @@ def atom_braid_word_3A(Z: int, N: int, *, m_pp: int = 1, m_pn: int = 1,
     return word
 
 
-def chi_lambda_of_word(sigmas, dim, word, n_gens_required: int) -> float:
+def _sigmas_are_exact(sigmas) -> bool:
+    """True when ``sigmas`` carries exact non-float64 scalars (``mpmath.mpf``
+    inside ``mp.matrix``, ``ExactSparseMatrix``, ``_ExactCOO``, ``dtype=object``
+    ``ndarray``, or nested Python tuples of ``mpf``).
+    """
+    if not sigmas:
+        return False
+    S0 = sigmas[0]
+    if getattr(S0, "_is_exact_sparse", False):
+        return True
+    if type(S0).__module__.startswith("mpmath"):
+        return True
+    if hasattr(S0, "row") and hasattr(S0, "col") and hasattr(S0, "data"):
+        try:
+            from scipy import sparse as _sp
+            if _sp.issparse(S0):
+                return S0.dtype == object
+        except ImportError:
+            pass
+        return True
+    dtype = getattr(S0, "dtype", None)
+    if dtype is not None:
+        return dtype == object
+    if isinstance(S0, (tuple, list)) and S0 and isinstance(S0[0], (tuple, list)) and S0[0]:
+        return not isinstance(S0[0][0], float)
+    return False
+
+
+def chi_lambda_of_word_sparse_exact(
+    sigmas,
+    dim: int,
+    word,
+    n_gens_required: int,
+    *,
+    dps: int | None = None,
+    use_flint: bool = True,
+) -> mpf:
+    """Exact high-precision character ``χ_λ(W) = tr(Π_k (c_k·σ_{g_k} + d_k·I))``
+    in ``O(|word| · dim²)`` over Hoefsmit 1x1/2x2 sparse blocks (bean ``qou-fmoi``).
+
+    Zero ``float64`` coercion enters: evaluates in ``flint.arb_mat`` ball
+    arithmetic at ``dps + 35`` guard digits (or pure ``mpmath`` sparse fallback)
+    and returns ``mpmath.mpf``.
+    """
+    from hoefsmit_mpmath import chi_lambda_of_word_sparse_mp
+    return chi_lambda_of_word_sparse_mp(
+        sigmas, dim, word, n_gens_required, dps=dps, use_flint=use_flint)
+
+
+def chi_lambda_of_word(
+    sigmas,
+    dim,
+    word,
+    n_gens_required: int,
+    *,
+    exact: bool | None = None,
+    dps: int | None = None,
+):
     """Character χ_λ(W) = tr(Π_k (c_k · σ_{g_k} + d_k · I)) in the λ-irrep.
 
-    ``sigmas`` is the list from build_seminormal_matrices.
-    ``word`` is the list of (c, d, gen_idx) triples from
-    atom_braid_word_3A.
+    ``sigmas`` is the list from ``build_seminormal_matrices_cached`` or
+    ``seminormal_matrices_mp``; ``word`` is the list of ``(c, d, gen_idx)``
+    triples from ``atom_braid_word_3A``.
 
-    **This is a float64 kernel, and the return annotation is the contract.**
-    ``build_seminormal_matrices`` fills a numpy array or a scipy sparse
-    matrix, and both branches below end in ``float(...)``, so no caller has
-    ever received more than 53 bits from here. The word coefficients are
-    therefore coerced to ``float`` on the way in, which loses nothing the
-    return type was not already discarding — and without it an ``mpf``
-    coefficient CRASHES the sparse branch outright:
-
-        c * <csr_matrix>  ->  _mul_scalar  ->  dtype object
-        ValueError: scipy.sparse does not support dtype object
-
-    The dense branch did not crash; it silently built an object-dtype array
-    and ran the whole product in Python-level mpf arithmetic, at 53-bit
-    inputs, for no gain.  So the two branches disagreed on the same input,
-    one loudly and one expensively.
-
-    If you need χ_λ at true precision, this is not the function — see
-    ``hecke_characters.chi_lambda_braid_mpf``.  Note that at A = 4 the
-    largest irrep is f^λ = 4158, i.e. ~7.2e10 mpf operations per matrix
-    multiply, so that route is not a drop-in for the A ≥ 4 producers.
+    **Precision dispatch (bean ``qou-fmoi``, 2026-12-02):**
+    * When ``sigmas`` carries exact ``mpmath.mpf`` entries (``ExactSparseMatrix``,
+      ``mp.matrix``, ``_ExactCOO``, or ``dtype=object`` ``ndarray``) — or when
+      ``exact=True`` — this function routes directly to
+      ``chi_lambda_of_word_sparse_exact`` (column-wise ``flint.arb_mat`` /
+      ``mpmath`` 1x1+2x2 sparse block sweep) with **zero ``float`` coercion**,
+      returning an ``mpmath.mpf`` at the ambient working precision without
+      touching ``scipy.sparse``.
+    * When ``sigmas`` is a legacy ``float64`` ``ndarray`` / ``scipy.sparse``
+      container and ``exact`` is not ``True``, it preserves the structured
+      ``float64`` path ``_chi_of_word_structured`` for legacy float64 callers
+      and float64-ceiling diagnostic probes.
     """
+    use_exact = _sigmas_are_exact(sigmas) if exact is None else bool(exact)
     if dim == 0:
-        return 0.0
-    word = [(float(c), float(d), g) for (c, d, g) in word]
-    try:
-        from scipy import sparse as sp_sparse
-        is_sparse = sp_sparse.issparse(sigmas[0]) if sigmas else False
-    except ImportError:
-        is_sparse = False
-    if is_sparse:
-        from scipy import sparse as sp_sparse
-        product = sp_sparse.eye(dim, format='csr')
-        I = sp_sparse.eye(dim, format='csr')
-    else:
-        product = np.eye(dim)
-        I = np.eye(dim)
-    for (c, d, g) in word:
+        return mpf(0) if use_exact else 0.0
+    for (_c, _d, g) in word:
         if g >= len(sigmas):
             raise IndexError(
                 f"word uses generator σ_{g} but only {len(sigmas)} "
                 f"seminormal matrices were provided (partition too small)")
-
-    # Both storage formats go through the structured path; it reads the
-    # generators' nonzeros, not their container.
-    #
-    # The sparse branch was additionally BROKEN, not merely slow: for large n
-    # `build_seminormal_matrices` returns scipy sparse matrices, and 11 of the
-    # 23 letters in the A=2 word carry an `mpmath.mpf` coefficient, so
-    # `d * I` raised "scipy.sparse does not support dtype object". That is why
-    # ⁴He (n = 12) produced nothing from `alpha_5_lp_dual_crystal.py` — the
-    # caller wraps `per_atom_lp` in `except Exception: continue`, so the
-    # heaviest atom was dropped in silence rather than reported. Bean
-    # `qou/ftuv`.
-    return _chi_of_word_structured(sigmas, dim, word)
+    if use_exact:
+        return chi_lambda_of_word_sparse_exact(
+            sigmas, dim, word, n_gens_required, dps=dps)
+    word_f64 = [(float(c), float(d), g) for (c, d, g) in word]
+    return _chi_of_word_structured(sigmas, dim, word_f64)
 
 
 def chi_lambda_of_word_mpfr(shape, word, q, dps: int | None = None) -> mpf:
@@ -1050,43 +1089,247 @@ def markov_trace_3A(Z: int, N: int, *, m_pp=1, m_pn=1, m_nn=1, q=None,
     }
 
 
+def _V_hat_3A_jones_wenzl_exact(Z: int, N: int, *, m_pp=1, m_pn=1, m_nn=1,
+                                 q=None,
+                                 include_inter: bool = True,
+                                 pn_convention: str = "bring_color_weighted",
+                                 verbose: bool = False):
+    """Closed-form jones_wenzl V̂_i for the PER-GENERATOR GROUPED bucket W_i,
+    mpf at max(mp.dps, COMPUTE_DPS) (owner 2026-11-30: "fix precision").
+
+    ⚠ SCOPE (bean `qou-m45w`): `word_by_gen[i]` collects all letters at
+    generator `i` across the nucleon block, so `V̂_{3k} · V̂_{3k+1}` is the
+    Markov trace of the RE-BUCKETED ascending word `W_{3k} W_{3k+1}`, NOT of
+    the interleaved 11-letter nucleon word (`qou-hu1f`, where `(σ₀ σ₁⁻¹)³`
+    differs in trace from `σ₀³ σ₁⁻³` by `-(2h² + 1)(z² - hz - 1)` — proved in
+    `QOU.BraidKnot.tr_borromean_core_interleaved_sub_grouped`). Use
+    `interleaved_block_V_hat_3A` (or `per_generator_V_hat_3A(..., mode="interleaved_blocks")`)
+    for the order-preserving nucleon block and interface Markov factors.
+    """
+    from _precision import COMPUTE_DPS
+    from pyhecke.atom import reject_float64_q
+    from qou_substrate.constants import Q_MP as _q_mp
+    reject_float64_q(q, allow_float64=False, where="_V_hat_3A_jones_wenzl_exact")
+    A = Z + N
+    n_gens = 3 * A - 1
+    with _mpm.workdps(max(_mpm.mp.dps, COMPUTE_DPS)):
+        qx = +_q_mp if q is None else (q if hasattr(q, "_mpf_") else mpf(str(q)))
+        zx = qx ** 3 / (qx ** 2 + 1)
+        delta = qx - mpf(1) / qx
+        word = atom_braid_word_3A(
+            Z, N, m_pp=m_pp, m_pn=m_pn, m_nn=m_nn,
+            include_inter=include_inter, pn_convention=pn_convention, q=qx)
+        word_by_gen: list[list[tuple]] = [[] for _ in range(n_gens)]
+        for (c, d, g) in word:
+            if 0 <= g < n_gens:
+                word_by_gen[g].append((c, d))
+        out = []
+        for i in range(n_gens):
+            a, b = mpf(0), mpf(1)
+            for (c, d) in word_by_gen[i]:
+                a, b = a * c * delta + a * d + b * c, a * c + b * d
+            out.append({
+                "full": a * zx + b,
+                "gen_word": list(word_by_gen[i]),
+                "ordering_scope": "per_generator_grouped",
+            })
+    if verbose:
+        print(f"  per-gen V̂ (H_{{{3 * A}}} Markov trace, grouped closed form):")
+        for i, d in enumerate(out):
+            print(f"    gen {i}: V̂ = {_mpm.nstr(d['full'], 7)}  "
+                  f"word = {d['gen_word']}")
+    return out
+
+
+def nucleon_block_trace_closed_form(q=None) -> tuple[mpf, mpf]:
+    """Exact Convention-D Markov traces ``(tr(w_p), tr(w_n))`` of the live
+    interleaved 11-letter proton and neutron block words in ``H_3(q)``
+    (matching ``QOU.MassTheory.GammaGammaDeuteron.trP`` / ``trN`` and the
+    exact ``hecke_tl`` Temperley–Lieb sweep to working precision; bean ``qou-m45w``).
+    """
+    from _precision import COMPUTE_DPS
+    from pyhecke.atom import reject_float64_q
+    from qou_substrate.constants import Q_MP as _q_mp
+    reject_float64_q(q, allow_float64=False, where="nucleon_block_trace_closed_form")
+    with _mpm.workdps(max(_mpm.mp.dps, COMPUTE_DPS)):
+        qx = +_q_mp if q is None else (q if hasattr(q, "_mpf_") else mpf(str(q)))
+        x = qx * qx
+        m_p = (x**9 - 3*x**8 + 7*x**7 - 8*x**6 + 10*x**5 - 9*x**4
+               + 10*x**3 - 6*x**2 + 3*x - 1)
+        n_n = (x**7 - 3*x**6 + 4*x**5 - 4*x**4 + 5*x**3 - 4*x**2 + 3*x - 1)
+        tr_p = (qx**4 + 1) * m_p / (4 * qx**9 * (qx**2 + 1)**2)
+        tr_n = (qx**4 + 1) * n_n / (4 * qx**9)
+    return (+tr_p, +tr_n)
+
+
+def interleaved_block_V_hat_3A(
+    Z: int,
+    N: int,
+    *,
+    m_pp: int = 1,
+    m_pn: int = 1,
+    m_nn: int = 1,
+    q=None,
+    include_inter: bool = True,
+    pn_convention: str = "bring_color_weighted",
+    ordering: list | None = None,
+    verbose: bool = False,
+) -> dict:
+    """Order-preserving Convention-D block & interface Markov factors for atom
+    ``(Z, N)`` without re-bucketing ``σ_{3k}`` and ``σ_{3k+1}`` (bean ``qou-m45w``).
+
+    By ``QOU.BraidKnot.block_multiplicativity_interleaved_pn`` (and the single-use
+    bridge ``tr(L · (c σ_{3k+2} + d·1) · R) = (c z + d) tr(L) tr(R)``), the
+    exact ``H_{3A}(q)`` Markov trace of ``atom_braid_word_3A`` factorises into:
+      * ``A`` nucleon-block traces ``tr(w_p)`` / ``tr(w_n)`` on three-strand
+        windows ``{3k, 3k+1}``, evaluated in the exact interleaved letter order
+        of ``qou-hu1f`` (where ``0 < tr(w_n) < tr(w_p) < 1 < q_0``, globally
+        below the ``Φ_q`` pole at ``q_0``);
+      * ``A - 1`` single-generator interface factors ``V_inter = α_e z + β_e``
+        at ``g = 3k + 2`` (``1`` when ``include_inter=False``).
+
+    Returns a dict with ``blocks`` (length ``A``), ``interfaces`` (length ``A-1``),
+    ``effective_slots`` (length ``3A-1`` with ``sqrt(tr(w_B))`` on each intra
+    pair ``(3k, 3k+1)`` so ``∏_i effective_slots[i] == tr_M(W)`` identically and
+    every slot stays strictly below ``q_0``), and ``total_trace``.
+    """
+    from _precision import COMPUTE_DPS
+    from _li_2_q_util import flavor_split_leading
+    from pyhecke.atom import reject_float64_q
+    from qou_substrate.constants import Q_MP as _q_mp
+    reject_float64_q(q, allow_float64=False, where="interleaved_block_V_hat_3A")
+    A = Z + N
+    if A < 1:
+        return {
+            "blocks": [], "interfaces": [], "effective_slots": [],
+            "total_trace": mpf(1), "ordering_scope": "interleaved_blocks",
+        }
+    with _mpm.workdps(max(_mpm.mp.dps, COMPUTE_DPS)):
+        qx = +_q_mp if q is None else (q if hasattr(q, "_mpf_") else mpf(str(q)))
+        zx = qx ** 3 / (qx ** 2 + 1)
+        hx = qx - mpf(1) / qx
+        delta_fl = flavor_split_leading(qx)
+        tr_p, tr_n = nucleon_block_trace_closed_form(qx)
+        seq = list(['p'] * Z + ['n'] * N) if ordering is None else list(ordering)
+        if sorted(seq) != sorted(['p'] * Z + ['n'] * N):
+            raise ValueError(f"ordering {ordering!r} does not match (Z={Z}, N={N})")
+
+        blocks = []
+        interfaces = []
+        effective_slots = []
+        total_tr = mpf(1)
+
+        for k, nuc in enumerate(seq):
+            v_blk = tr_p if nuc == 'p' else tr_n
+            v_half = _mpm.sqrt(v_blk)
+            blocks.append({
+                "block_index": k,
+                "flavor": nuc,
+                "generators": (3 * k, 3 * k + 1),
+                "trace": +v_blk,
+            })
+            effective_slots.append({
+                "full": +v_half,
+                "slot_kind": f"intra_{nuc}_sqrt_block",
+                "ordering_scope": "interleaved_blocks",
+            })
+            effective_slots.append({
+                "full": +v_half,
+                "slot_kind": f"intra_{nuc}_sqrt_block",
+                "ordering_scope": "interleaved_blocks",
+            })
+            total_tr *= v_blk
+
+            if k < A - 1:
+                nxt = seq[k + 1]
+                if not include_inter:
+                    v_if = mpf(1)
+                    kind = "free"
+                else:
+                    if nuc == 'p' and nxt == 'p':
+                        c_e, d_e, m_e, kind = mpf(1), mpf(0), m_pp, "pp"
+                    elif nuc == 'n' and nxt == 'n':
+                        c_e, d_e, m_e, kind = mpf(1), -hx, m_nn, "nn"
+                    else:
+                        if pn_convention == "bring_color_weighted":
+                            d_pn = -hx * (mpf(1) / 2 - delta_fl / 4)
+                        elif pn_convention == "strict_averaged":
+                            d_pn = -hx / 2
+                        else:
+                            raise ValueError(f"unknown pn_convention: {pn_convention!r}")
+                        c_e, d_e, m_e, kind = mpf(1), d_pn, m_pn, "pn"
+                    a_e, b_e = mpf(0), mpf(1)
+                    for _ in range(m_e):
+                        a_e, b_e = a_e * c_e * hx + a_e * d_e + b_e * c_e, a_e * c_e + b_e * d_e
+                    v_if = a_e * zx + b_e
+                interfaces.append({
+                    "interface_index": k,
+                    "generator": 3 * k + 2,
+                    "pair": f"{nuc}-{nxt}",
+                    "kind": kind,
+                    "trace": +v_if,
+                })
+                effective_slots.append({
+                    "full": +v_if,
+                    "slot_kind": f"inter_{kind}",
+                    "ordering_scope": "interleaved_blocks",
+                })
+                total_tr *= v_if
+
+    if verbose:
+        print(f"  interleaved block/interface V̂ (Z={Z}, N={N}, tr_M={_mpm.nstr(total_tr, 10)}):")
+        for b in blocks:
+            print(f"    block {b['block_index']} ({b['flavor']}): tr = {_mpm.nstr(b['trace'], 10)}")
+        for iface in interfaces:
+            print(f"    inter {iface['generator']} ({iface['pair']}): V = {_mpm.nstr(iface['trace'], 10)}")
+    return {
+        "blocks": blocks,
+        "interfaces": interfaces,
+        "effective_slots": effective_slots,
+        "total_trace": +total_tr,
+        "ordering_scope": "interleaved_blocks",
+    }
+
+
 def per_generator_V_hat_3A(Z: int, N: int, *, m_pp=1, m_pn=1, m_nn=1, q=None,
                              include_inter: bool = True,
+                             pn_convention: str = "bring_color_weighted",
                              weight_scheme: str = "jones_wenzl",  # convention D, owner 2026-11-18
-                             # Switched to "jones_wenzl" (convention D) on owner
-                             # instruction 2026-11-18. The earlier finding that this
-                             # scheme's weights "do not sum to 1" was right for the old
-                             # weight formula (replaced 2026-08-23, qou-bsec) and for
-                             # the w*chi/d collapse below, which this change also fixes.
-                             # With both fixed, V_hat_i = z*a_i + b_i, the Markov trace
-                             # of the generator's word, which can exceed the Phi_q pole
-                             # cap (1.087779). That is the qou-2tuv pole problem and it
-                             # is still open.
-                             verbose: bool = False):
-    """Per-generator V̂_i at H_{3A}(q) via the full H_{3A} character sum.
+                             mode: str = "per_generator_grouped",
+                             verbose: bool = False,
+                             jw_closed_form: bool = True):
+    """Per-generator V̂_i at H_{3A}(q) via the H_{3A} character sum or closed form.
 
-    For each generator position i ∈ {0, …, 3A − 2}, the chain-walk
-    applies a sequence of (c_k, d_k) factors at position i.  The
-    accumulated H_{3A} element at i is
-
-        W_i = Π_k (c_k · σ_i + d_k · 𝟏).
-
-    We compute
-
-        V̂_i = Σ_{λ ⊢ 3A}  w_λ · χ_λ(W_i) / d_λ,
-        w_λ = d_q(λ)² / [3A]_q!.
-
-    This is the H_{3A}-Wedderburn-weighted analog of the per-generator
-    V̂ used in atom_per_generator_volumes (which weights via H_3).
-    For include_inter=False, inter-nucleon generators 3k+2 have empty
-    W_i and contribute V̂_i = Σ w_λ (identity trace).
-
-    Returns list of length 3A − 1 of dicts {"full": V̂_i, "gen_word":
-    list of (c, d)}.
+    ⚠ ORDERING SCOPE (bean `qou-m45w`):
+    * ``mode="per_generator_grouped"`` (legacy default): buckets letters of
+      ``atom_braid_word_3A`` by generator index ``i`` before multiplying, so
+      ``V̂_{3k} · V̂_{3k+1}`` evaluates ``tr(W_{3k} W_{3k+1})`` — the ASCENDING
+      re-bucketed word of ``QOU.BraidKnot.tr_block_word``, NOT the interleaved
+      nucleon word ``w_B`` (which differs by ``tr_borromean_core_interleaved_sub_grouped``).
+    * ``mode="interleaved_blocks"``: delegates to ``interleaved_block_V_hat_3A``
+      and returns its ``3A - 1`` ``effective_slots`` (preserving ``tr(w_p)``,
+      ``tr(w_n)``, and ``∏_i slot_i = tr_M(W)`` without generator re-bucketing).
     """
     A = Z + N
     if A < 1:
         return []
+    if mode == "interleaved_blocks":
+        if weight_scheme != "jones_wenzl":
+            raise ValueError(
+                "mode='interleaved_blocks' requires weight_scheme='jones_wenzl' "
+                "(Markov trace disjoint-block factorisation)")
+        return interleaved_block_V_hat_3A(
+            Z, N, m_pp=m_pp, m_pn=m_pn, m_nn=m_nn, q=q,
+            include_inter=include_inter, pn_convention=pn_convention,
+            verbose=verbose)["effective_slots"]
+    if mode != "per_generator_grouped":
+        raise ValueError(
+            f"unknown mode: {mode!r} (expected 'per_generator_grouped' or 'interleaved_blocks')")
+    if weight_scheme == "jones_wenzl" and jw_closed_form:
+        return _V_hat_3A_jones_wenzl_exact(
+            Z, N, m_pp=m_pp, m_pn=m_pn, m_nn=m_nn, q=q,
+            include_inter=include_inter, pn_convention=pn_convention,
+            verbose=verbose)
     n_strands = 3 * A
     n_gens = n_strands - 1
 
@@ -1145,16 +1388,17 @@ def per_generator_V_hat_3A(Z: int, N: int, *, m_pp=1, m_pn=1, m_nn=1, q=None,
     # actually in hand or the collapse is inconsistent with them. That the
     # weight table above already honours `q` while `_cached_seminormal` does
     # not is pre-existing and is left alone here.
-    _delta = Q0_PROTON - 1.0 / Q0_PROTON
+    _q_build = _q_pair()[0]
+    _delta = _q_build - (mpf(1) if _H3A_MPF else 1.0) / _q_build
     _alpha_beta = []
     for i in range(n_gens):
-        _a, _b = 0, 1                      # identity: 0·σ + 1·1
+        _a, _b = (mpf(0), mpf(1)) if _H3A_MPF else (0, 1)
         for (c, d) in word_by_gen[i]:
             _a, _b = _a * c * _delta + _a * d + _b * c, _a * c + _b * d
         _alpha_beta.append((_a, _b))
 
     for (shape, w_lam) in weight_table:
-        sigmas, dim, _syts = _cached_seminormal(shape, Q0_PROTON)
+        sigmas, dim, _syts = _cached_seminormal(shape, _q_build)
         if dim == 0:
             continue
         try:
@@ -1162,6 +1406,7 @@ def per_generator_V_hat_3A(Z: int, N: int, *, m_pp=1, m_pn=1, m_nn=1, q=None,
             is_sparse = sp_sparse.issparse(sigmas[0]) if sigmas else False
         except ImportError:
             is_sparse = False
+        is_exact_sparse = bool(sigmas and getattr(sigmas[0], "_is_exact_sparse", False))
         for i in range(n_gens):
             w_i_steps = word_by_gen[i]
             if not w_i_steps:
@@ -1173,7 +1418,9 @@ def per_generator_V_hat_3A(Z: int, N: int, *, m_pp=1, m_pn=1, m_nn=1, q=None,
                 # Shouldn't happen (len(sigmas) = n_strands - 1)
                 continue
             _a, _b = _alpha_beta[i]
-            if is_sparse:
+            if is_exact_sparse:
+                _s = sigmas[i].trace()
+            elif is_sparse:
                 _s = sigmas[i].diagonal().sum()
             else:
                 _s = np.trace(sigmas[i])
@@ -1321,7 +1568,7 @@ def mass_from_tower_safe(vols, *, cap_frac: float = 0.98,
 
     ``cross_mode`` selects the quadratic cross-term:
       "adjacent" — z² · Σ_{|i−j|=1} Φ_q(|V̂_i V̂_j|)  (standard
-                   prop:mass-endomorphism-tower form)
+                   conj:mass-endomorphism-tower form)
       "full"     — z² · Σ_{i<j}     Φ_q(|V̂_i V̂_j|)  (full
                    quadratic channel over all generator pairs;
                    each pair weighted by z² as in adjacent case)
@@ -1331,15 +1578,32 @@ def mass_from_tower_safe(vols, *, cap_frac: float = 0.98,
 
     Returns (desc, single, cross, total).
     """
-    from mass_endomorphism import z_mark as _zm
+    # z and every accumulator in mpf at >= COMPUTE_DPS (owner 2026-11-30: "fix
+    # precision"). This used to read the float64 `mass_endomorphism.z_mark` and
+    # seed `desc` / `cross` with Python floats. z is taken from `load_q_50dps`,
+    # the same loader -- and so the same proton q -- `tower_term_li2q` uses
+    # (it equals `mass_endomorphism.z_mark_mp`). Float V̂ inputs from the
+    # non-jones_wenzl schemes still pass through: `mpf(float)` is exact.
+    import mpmath as _mp
+    from _precision import COMPUTE_DPS
+    from _li_2_q_util import load_q_50dps
     _spec = _tower_spec(term, cap_frac)
     n = len(vols)
-    desc = 1.0
+    with _mp.workdps(max(_mp.mp.dps, COMPUTE_DPS)):
+        return _mass_from_tower_safe_body(vols, n, _spec, load_q_50dps()[2],
+                                          cross_mode)
+
+
+def _mass_from_tower_safe_body(vols, n, _spec, _zm, cross_mode):
+    """Body of `mass_from_tower_safe`; runs inside the caller's workdps."""
+    desc = mpf(1)
     for v in vols:
         desc *= v["full"]
     desc = abs(desc)
-    single = sum(_spec(abs(v["full"])) for v in vols)
-    cross = 0.0
+    single = mpf(0)
+    for v in vols:
+        single += _spec(abs(v["full"]))
+    cross = mpf(0)
     if cross_mode == "adjacent":
         for i in range(n - 1):
             cross += _zm * _zm * _spec(
@@ -1369,7 +1633,7 @@ def binding_3A_tower(Z: int, N: int, *, m_pp=1, m_pn=1, m_nn=1, q=None,
                        term: str = "tower_term") -> dict:
     """FULL-TOWER + H_{3A} binding.
 
-    Combines the Φ_q tower formula (prop:mass-endomorphism-tower)
+    Combines the Φ_q tower formula (conj:mass-endomorphism-tower)
     with H_{3A} Wedderburn character weighting on the per-generator
     V̂_i:
 
@@ -1403,6 +1667,12 @@ def binding_3A_tower(Z: int, N: int, *, m_pp=1, m_pn=1, m_nn=1, q=None,
     else:
         desc_a, sgl_a, cross_a, total_a = mass_from_tower(vols_atom)
         desc_f, sgl_f, cross_f, total_f = mass_from_tower(vols_free)
+    # B in mpf at >= COMPUTE_DPS: E_0 is an mpf CAL pin and the totals are mpf
+    # on the safe path, so form the difference in a context that keeps them.
+    import mpmath as _mp
+    from _precision import COMPUTE_DPS
+    with _mp.workdps(max(_mp.mp.dps, COMPUTE_DPS)):
+        B_MeV = E_0 * (total_f - total_a)
     return {
         "Z": Z, "N": N, "A": Z + N,
         "m_pp": m_pp, "m_pn": m_pn, "m_nn": m_nn,
@@ -1416,7 +1686,7 @@ def binding_3A_tower(Z: int, N: int, *, m_pp=1, m_pn=1, m_nn=1, q=None,
         "weight_scheme": weight_scheme,
         "cap_frac": cap_frac if use_safe_phi_q else None,
         "cross_mode": cross_mode,
-        "B_MeV": E_0 * (total_f - total_a),
+        "B_MeV": B_MeV,
     }
 
 
@@ -1470,22 +1740,27 @@ if __name__ == "__main__":
     ap.add_argument("--verbose", "-v", action="store_true")
     args = ap.parse_args()
 
+    # B_AME is read from the vendored AME2020 table by (Z, A), never typed in
+    # (owner 2026-12-04: AME2020 single source; bean qou-sdx6). Comparison only.
     ATOMS = [
-        ("D",    1, 1,  2.22452),
-        ("T",    1, 2,  8.481821),
-        ("3He",  2, 1,  AME_B_HE3_MEV_VALIDATION),
-        ("4He",  2, 2, AME_B_HE4_MEV_VALIDATION),
-        ("6Li",  3, 3, 32.0),
-        ("7Li",  3, 4, 39.244529),
-        ("9Be",  4, 5, 58.1650),
-        ("10B",  5, 5, 64.750),
-        ("12C",  6, 6, 92.161728),
+        (name, Z, N, ame_binding_mev(Z, Z + N))
+        for name, Z, N in [
+            ("D",    1, 1),
+            ("T",    1, 2),
+            ("3He",  2, 1),
+            ("4He",  2, 2),
+            ("6Li",  3, 3),
+            ("7Li",  3, 4),
+            ("9Be",  4, 5),
+            ("10B",  5, 5),
+            ("12C",  6, 6),
+        ]
     ]
 
     print("=" * 116)
     print("H_{3A} WEDDERBURN-CHARACTER BINDING — task-1 fix")
     print(f"q₀ = {Q0_PROTON}")
-    print(f"E_0 = {args.E0:.4f} MeV  (free-neutron β-decay Q, "
+    print(f"E_0 = {float(args.E0):.4f} MeV  (free-neutron β-decay Q, "
           f"hecke_core.E_0_CALIBRATION_MEV)")
     print(f"No ALPHA · Catalan anywhere.")
     print("=" * 116)
@@ -1511,10 +1786,10 @@ if __name__ == "__main__":
         M_total = A * float(M_P_MEV_VALIDATION)
         dm = abs(r["B_MeV"] - B_AME) / M_total * 100
         print(f"  {name:>6} {A:>3} {3*A:>3} {r['n_partitions']:>6} "
-              f"{abs(r['tr_M_atom']):>14.6e} "
-              f"{abs(r['tr_M_free']):>14.6e} "
-              f"{r['B_MeV']:>+10.4f} {B_AME:>9.3f} "
-              f"{dm:>8.4f}% {dt:>7.2f}s")
+              f"{float(abs(r['tr_M_atom'])):>14.6e} "
+              f"{float(abs(r['tr_M_free'])):>14.6e} "
+              f"{float(r['B_MeV']):>+10.4f} {float(B_AME):>9.3f} "
+              f"{float(dm):>8.4f}% {dt:>7.2f}s")
         results_mk.append({**r, "atom": name, "B_AME_MeV": B_AME,
                             "delta_m_over_m_pct": dm, "time_sec": dt})
 
@@ -1538,21 +1813,21 @@ if __name__ == "__main__":
         M_total = A * float(M_P_MEV_VALIDATION)
         dm = abs(r["B_MeV"] - B_AME) / M_total * 100
         print(f"  {name:>6} {A:>3} {3*A:>3} "
-              f"{r['m_atom_tower_H3A']:>12.3e} "
-              f"{r['m_free_tower_H3A']:>12.3e} "
-              f"{r['B_MeV']:>+10.4f} {B_AME:>9.3f} "
-              f"{dm:>8.4f}% {dt:>7.2f}s")
+              f"{float(r['m_atom_tower_H3A']):>12.3e} "
+              f"{float(r['m_free_tower_H3A']):>12.3e} "
+              f"{float(r['B_MeV']):>+10.4f} {float(B_AME):>9.3f} "
+              f"{float(dm):>8.4f}% {dt:>7.2f}s")
         results_tw.append({**r, "atom": name, "B_AME_MeV": B_AME,
                             "delta_m_over_m_pct": dm, "time_sec": dt})
 
     if results_mk:
         dms = [r["delta_m_over_m_pct"] for r in results_mk]
-        print(f"\nMarkov   |Δm/m|% summary:  min={min(dms):.4f}%, "
-              f"max={max(dms):.4f}%, mean={sum(dms)/len(dms):.4f}%")
+        print(f"\nMarkov   |Δm/m|% summary:  min={float(min(dms)):.4f}%, "
+              f"max={float(max(dms)):.4f}%, mean={float(sum(dms)/len(dms)):.4f}%")
     if results_tw:
         dms_t = [r["delta_m_over_m_pct"] for r in results_tw]
-        print(f"Tower    |Δm/m|% summary:  min={min(dms_t):.4f}%, "
-              f"max={max(dms_t):.4f}%, mean={sum(dms_t)/len(dms_t):.4f}%")
+        print(f"Tower    |Δm/m|% summary:  min={float(min(dms_t)):.4f}%, "
+              f"max={float(max(dms_t)):.4f}%, mean={float(sum(dms_t)/len(dms_t)):.4f}%")
 
     witness = {
         "computation": "mass-at-3A-proper",
@@ -1562,7 +1837,7 @@ if __name__ == "__main__":
             "(a) single-brane Markov trace: B = E_0 · (|tr_M_free| − "
             "|tr_M_atom|), tr_M(W) = Σ_λ w_λ · χ_λ(W) / d_λ;\n"
             "(b) FULL TOWER combining H_{3A} per-generator V̂_i with "
-            "prop:mass-endomorphism-tower Φ_q formula: per-gen "
+            "conj:mass-endomorphism-tower Φ_q formula: per-gen "
             "V̂_i = Σ_λ w_λ · χ_λ(W_i)/d_λ, then "
             "𝔪 = |Π V̂_i| + Σ Φ_q(|V̂_i|) + z² Σ_{adj} Φ_q(|V̂_i V̂_j|), "
             "and B = E_0 · (𝔪_free − 𝔪_atom).\n"

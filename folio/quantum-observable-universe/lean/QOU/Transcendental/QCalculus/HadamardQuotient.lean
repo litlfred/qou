@@ -9,7 +9,7 @@ import Mathlib.Analysis.Meromorphic.NormalForm
 # The Hadamard quotient: enumeration, zeros of the canonical product, `f / P`
 
 Beans `qou-n4pv` / `qou-kp89`. The bookkeeping half of Hadamard's factorization theorem
-(`QOU.Mathlib.HadamardFactorization.HasHadamardFactorization`).
+(`HadamardFactorization.HasHadamardFactorization`).
 
 ## Proved here (sorry-free)
 
@@ -58,7 +58,7 @@ open Filter Topology Set Function
 
 namespace QOU.Mathlib.HadamardQuotient
 
-open QOU.Mathlib.HadamardFactorization
+open HadamardFactorization
 
 /-! ## Canonical products over an arbitrary index type -/
 
@@ -254,7 +254,7 @@ end Product
 
 section Enumeration
 
-open QOU.Mathlib.ExponentOfConvergence (zeroDivisor zeroDivisor_nonneg divisor_ball_eq)
+open ExponentOfConvergence (zeroDivisor zeroDivisor_nonneg divisor_ball_eq)
 
 /-- The index type of the zeros of `f`, with multiplicity: a pair `(u, k)` with
 `k < ord_u(f)`. -/
@@ -380,7 +380,7 @@ end Enumeration
 
 section Quotient
 
-open QOU.Mathlib.ExponentOfConvergence (zeroDivisor)
+open ExponentOfConvergence (zeroDivisor)
 
 variable {f : ℂ → ℂ}
 
@@ -478,7 +478,7 @@ end Quotient
 
 section Order
 
-open QOU.Mathlib.ExponentOfConvergence (summable_divisor_mul_rpow_neg)
+open ExponentOfConvergence (summable_divisor_mul_rpow_neg)
 
 variable {f : ℂ → ℂ} {ρ : ℝ}
 
@@ -521,7 +521,7 @@ theorem hadamard_of_quotient_order (hf : IsEntireOfOrderLE f ρ) (hf0 : f 0 ≠ 
             f z = Complex.exp (g.eval z) * ∏' i, weierstrassFactor p (z / a i)) := by
   obtain ⟨hc, ha, hz, -, hq0, hfac⟩ := hadamardQuotient_spec_of_order hf hf0 hρ
   obtain ⟨g, hg, hqg⟩ :=
-    QOU.Mathlib.HadamardZeroFree.exists_polynomial_of_zeroFree hq hρ hq0
+    HadamardZeroFree.exists_polynomial_of_zeroFree hq hρ hq0
   refine ⟨⌊ρ⌋₊, g, zeroIndex f, hc, zeroSeq f, Nat.floor_le hρ, hg, ha, hz, fun z => ?_⟩
   refine ⟨(hfac z).1, ?_⟩
   rw [(hfac z).2, hqg z]

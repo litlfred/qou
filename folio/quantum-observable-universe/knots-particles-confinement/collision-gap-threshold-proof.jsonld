@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-collision-gap-threshold"
   ],
+  "leanRef": "qou:QOU.Confinement.collision_gap_threshold",
   "text": "collision-gap-threshold-proof.md",
   "provenance": "authored"
 }

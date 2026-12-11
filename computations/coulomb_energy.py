@@ -221,8 +221,21 @@ def _qhankel_shape_factor_str() -> str:
 
 
 def qhankel_shape_factor() -> "mp.mpf":
-    """f = 0.520011… evaluated at the active mp.mp.dps from the pre-registered witness."""
-    return mp.mpf(_qhankel_shape_factor_str())
+    """f = 0.520011…, the 0s q-Hankel shape factor (ν = ½, lattice step 1/q₀), at the
+    active mp.mp.dps.
+
+    EXACT (2026-12-04, milestone qou-sdx0): a certified cut over the whole lattice
+    (computations/qhankel_shape_exact.py), no longer the probe witness's 60-digit
+    string, which was right to 49 digits only (its lattice tail was cut at a
+    heuristic 1e-30).  The pre-registered definition is unchanged; the witness
+    stays the record of the pre-registration (`_qhankel_shape_factor_str`)."""
+    from q_parameter import q_at
+    from qhankel_shape_exact import qhankel_shape_factor_cached
+    from qou_substrate.exact import to_fraction
+    from fractions import Fraction
+    dps = mp.mp.dps
+    q0 = to_fraction(q_at(dps + 20))
+    return qhankel_shape_factor_cached(Fraction(1, 2), q0, dps)
 
 
 @functools.lru_cache(maxsize=None)
@@ -236,7 +249,18 @@ def pshell_shape_factor(Z: int) -> "mp.mpf":
     """Derived 0s²0p^(Z−2) shape factor f(Z), 3 ≤ Z ≤ 8, at the active mp.mp.dps."""
     if not 3 <= Z <= P_SHELL_MAX_Z:
         raise ValueError(f"p-shell filling covers 3 <= Z <= {P_SHELL_MAX_Z}, got Z={Z}")
-    return mp.mpf(_pshell_shape_factor_strs()[str(Z)])
+    # EXACT (2026-12-04, milestone qou-sdx0): the pre-registered density, 2 electrons
+    # in 0s (ν = ½) and Z − 2 in 0p (ν = 3/2), n = 0, step 1/q₀, as a certified cut
+    # over the whole lattice (computations/qhankel_shape_exact.py).  The witness
+    # strings (`_pshell_shape_factor_strs`, lattice tail cut at 1e-25) agree to
+    # ≥ 40 digits and remain the record of the pre-registration.
+    from q_parameter import q_at
+    from qhankel_shape_exact import mixed_shape_factor_cached
+    from qou_substrate.exact import to_fraction
+    from fractions import Fraction
+    dps = mp.mp.dps
+    comps = ((Fraction(2, Z), Fraction(1, 2)), (Fraction(Z - 2, Z), Fraction(3, 2)))
+    return mixed_shape_factor_cached(comps, to_fraction(q_at(dps + 20)), dps)
 
 
 def uniform_ball_shape_factor() -> "mp.mpf":
@@ -278,18 +302,39 @@ def alpha_em_hbar_c_mev_fm() -> "mp.mpf":
     return HBAR_C_MEV_FM / _alpha_em_inv_derived(Q_MP)
 
 
-def nuclear_radius_fm(A: int) -> "mp.mpf":
-    """R = λ̄_π · A^{1/3} fm — the uniform-charged-sphere radius.
+# ── the cell coefficient c (owner ruling 2026-12-04) ─────────────────────────
+# R = c·λ̄_π·A^{1/3}. Production c = q₀²: the unknot cell as two meridian steps of
+# unsigned holonomy q (owner-confirmed 2026-12-04 15:10:55Z; wired on the owner's
+# card 16:06:34Z). Conditional on `CellFibreSteps` (Lean, no instance). c = 1 was a
+# selected placeholder and is kept as cell="one" for comparison. Known cost: c(A)
+# runs from q₀² at A = 3 toward the FCC packing 0.829 at heavy A (audit
+# 2026-12-04-coulomb-alpha-one-radius-and-quasispin-preformation.md), so q₀² fixes
+# A ≤ 7 and undershoots ΔE_C at A ≥ 11. The A-law is the open part (qou-usft).
+CELL_CHOICES = ("q0sq", "one")
 
-    The length is CAL-3 derived (ℏc/m_π), not the empirical r₀ = 1.2 fm; see the
-    block above. A^{1/3} is still saturation scaling and is still wrong for
-    A ≤ 4 — at A = 3 this lands −19.7 % against the measured equivalent radius,
-    which is better than the empirical constant's −31.8 % but not right."""
-    return R0_FM * mp.mpf(A) ** (mp.mpf(1) / 3)
+
+def cell_coefficient(cell: str = "q0sq") -> "mp.mpf":
+    """Nuclear cell coefficient c in R = c·λ̄_π·A^{1/3}: q₀² (production) or 1."""
+    if cell == "q0sq":
+        from q_parameter import Q_MP
+        return mp.mpf(Q_MP) ** 2
+    if cell == "one":
+        return mp.mpf(1)
+    raise ValueError(f"unknown cell {cell!r}")
 
 
-def coulomb_energy_mev(Z: int, A: int, shape: str = "derived") -> "mp.mpf":
-    """Electrostatic energy E_C = f·Z(Z−1)·α_EM·ℏc/r_rms in MeV, r_rms = √(3/5)·r₀·A^{1/3}.
+def nuclear_radius_fm(A: int, cell: str = "q0sq") -> "mp.mpf":
+    """R = c·λ̄_π·A^{1/3} fm, c = q₀² by default (cell="one" gives the old c = 1).
+
+    The length is CAL-3 (ℏc/m_π), not the empirical r₀ = 1.2 fm; see the block
+    above. A^{1/3} is still saturation scaling and is the open part."""
+    return cell_coefficient(cell) * R0_FM * mp.mpf(A) ** (mp.mpf(1) / 3)
+
+
+def coulomb_energy_mev(Z: int, A: int, shape: str = "derived", cell: str = "q0sq") -> "mp.mpf":
+    """Electrostatic energy E_C = f·Z(Z−1)·α_EM·ℏc/r_rms in MeV, r_rms = √(3/5)·c·λ̄_π·A^{1/3}.
+
+    cell="q0sq" (production, c = q₀²) or "one" (the pre-2026-12-04 value).
 
     f is the derived q-Hankel shape factor for A ≤ 4, the derived p-shell f(Z) for
     5 ≤ A ≤ 16 with Z ≤ 8, and the uniform ball (3/5, i.e. E_C = (3/5)·Z(Z−1)·α_EM·ℏc/R)
@@ -303,17 +348,19 @@ def coulomb_energy_mev(Z: int, A: int, shape: str = "derived") -> "mp.mpf":
     float64 return, so callers that wrap it in `mp.mpf(str(...))` are unaffected."""
     if Z < 2 or A < 1:
         return _as_formattable_mpf(mp.mpf(0))
-    r_rms = mp.sqrt(UNIFORM_SPHERE_FACTOR) * nuclear_radius_fm(A)
+    r_rms = mp.sqrt(UNIFORM_SPHERE_FACTOR) * nuclear_radius_fm(A, cell)
     return _as_formattable_mpf(
         shape_factor(A, shape, Z) * Z * (Z - 1) * alpha_em_hbar_c_mev_fm() / r_rms
     )
 
 
-def mirror_displacement_mev(Z_hi: int, Z_lo: int, A: int, shape: str = "derived") -> "mp.mpf":
+def mirror_displacement_mev(Z_hi: int, Z_lo: int, A: int, shape: str = "derived",
+                            cell: str = "q0sq") -> "mp.mpf":
     """Coulomb displacement energy ΔE_C = E_C(Z_hi, A) − E_C(Z_lo, A) for a mirror
     pair at fixed A (Z_hi > Z_lo). Positive: the higher-Z member is less bound by ΔE_C.
     On a charge-symmetric strong core this equals the mirror binding split B(lo) − B(hi)."""
-    return _as_formattable_mpf(coulomb_energy_mev(Z_hi, A, shape) - coulomb_energy_mev(Z_lo, A, shape))
+    return _as_formattable_mpf(coulomb_energy_mev(Z_hi, A, shape, cell)
+                               - coulomb_energy_mev(Z_lo, A, shape, cell))
 
 
 if __name__ == "__main__":

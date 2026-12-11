@@ -37,15 +37,20 @@
   base and target is genuine (`Real.log`).
 
   -- Ref: [ramis-sauloy-zhang2013] q-difference Newton-polygon slopes / q-Gevrey
+
+  RING-LEVEL PART. `cauchyMul`, its positivity lemmas, the C1 `∞`-side coefficients
+  `c1InfMult`/`c1InfCoeff` with their two-sided bounds, and `slopeKCoeff` are stated over a
+  (strictly ordered) commutative ring in `QOU.Core.QGevreyOrder`, under the same names.
 -/
 
 import Mathlib.Tactic
+import QOU.Core.QGevreyOrder
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Analysis.Normed.Field.Lemmas
 
-namespace QOU.Mathlib.QGevreyOrder
+namespace QGevreyOrder
 
 open Filter Topology
 
@@ -145,8 +150,8 @@ theorem prod_adds {q s t : ℝ} {a b : ℕ → K}
 /-! ### MI-2 — the analytic convolution (Cauchy-product) law
 
     The q-Gevrey order under the CAUCHY product of power series
-    `(a ⋆ b)_n = ∑_{k≤n} a_k · b_{n-k}` is governed by the Newton polygon
-    (dominant-balance of the Gaussian exponents), NOT by the elementary
+    `(a ⋆ b)_n = ∑_{k≤n} a_k · b_{n-k}` is governed by the Legendre–Fenchel
+    quadratic envelope `E(s, t) = sup_{θ∈[0,1]}(sθ² + t(1−θ)²)`, NOT by the elementary
     log-additivity used for the pointwise product above.
 
     **CORRECTED LAW (MI-2).**  MI-1's stub asserted the additive law
@@ -166,10 +171,10 @@ theorem prod_adds {q s t : ℝ} {a b : ℕ → K}
       `θ* = t/(s+t)`, giving `E(s,t) = s·t/(s+t)` (the HARMONIC combination, not
       `s+t`).  This is the genuine convergent-q-Gevrey regime of RSZ.
 
-    Numerically verified (mpmath, base `q = 2`, `n = 400`, positive/no-cancel
-    coefficients): `(-1,-1)↦-0.5=st/(s+t)`; `(-2,-1)↦-0.667=st/(s+t)`;
-    `(2,1)↦+2.0=max`; `(1,3)↦+3.0=max`; `(-3,1)↦+1.0=max` (note `s+t=-2<0` yet
-    `max`, since `t>0`); `(-0.5,-2)↦-0.4=st/(s+t)`.  So the split is
+    Exact evaluation at the closed-form critical point `θ* = t/(s+t)`:
+    `(-1,-1) ↦ -1/2 = st/(s+t)`; `(-2,-1) ↦ -2/3 = st/(s+t)`;
+    `(2,1) ↦ +2 = max`; `(1,3) ↦ +3 = max`; `(-3,1) ↦ +1 = max` (note `s+t = -2 < 0` yet
+    `max`, since `t > 0`); `(-1/2,-2) ↦ -2/5 = st/(s+t)`.  So the split is
     **both ≤ 0 → `st/(s+t)`, otherwise → `max s t`**, NOT the sign of `s+t`, and
     never the additive `s+t`.
 
@@ -186,10 +191,6 @@ theorem prod_adds {q s t : ℝ} {a b : ℕ → K}
     factor-`(n+1)` squeeze under a non-cancellation hypothesis plus everywhere-
     nonzero factors.  `NoCancellation` alone is insufficient — see
     `cauchyMul_order_noCancellation_insufficient`. -/
-
-/-- The Cauchy (convolution) product of two coefficient sequences. -/
-def cauchyMul (a b : ℕ → K) : ℕ → K :=
-  fun n => ∑ k ∈ Finset.range (n + 1), a k * b (n - k)
 
 /-- **The Cauchy-product q-Gevrey envelope** `E(s,t) = sup_{θ∈[0,1]}(sθ²+t(1−θ)²)`
     in closed form: the harmonic combination `s·t/(s+t)` when both slopes are
@@ -807,105 +808,12 @@ section C1InfOrder
 
 variable {q : ℝ}
 
-/-- The C1 `∞`-side per-step multiplier. -/
-noncomputable def c1InfMult (q : ℝ) (m : ℕ) : ℝ :=
-  1 + (q - 1) * q ^ m + (q - 1) * q ^ (2 * m)
-
-/-- The C1 `∞`-side coefficients themselves. -/
-noncomputable def c1InfCoeff (q : ℝ) : ℕ → ℝ
-  | 0 => 1
-  | (m + 1) => c1InfCoeff q m * c1InfMult q m
-
-variable {q : ℝ}
-
-private lemma c1q_pos (hq : 1 < q) : 0 < q := lt_trans zero_lt_one hq
-
-private lemma c1_one_le_qpow (hq : 1 < q) (m : ℕ) : (1:ℝ) ≤ q ^ m := one_le_pow₀ hq.le
-
-lemma c1InfMult_lower (hq : 1 < q) (m : ℕ) : (q - 1) * q ^ (2 * m) ≤ c1InfMult q m := by
-  have h1 : (0:ℝ) ≤ (q - 1) * q ^ m := by
-    have := (c1_one_le_qpow hq m); nlinarith [c1q_pos hq]
-  rw [c1InfMult]; linarith
-
-lemma c1InfMult_upper (hq : 1 < q) (m : ℕ) : c1InfMult q m ≤ (2 * q - 1) * q ^ (2 * m) := by
-  have hm : q ^ m ≤ q ^ (2 * m) := pow_le_pow_right₀ hq.le (by omega)
-  have h1 : (1:ℝ) ≤ q ^ (2 * m) := c1_one_le_qpow hq _
-  have hq1 : (0:ℝ) ≤ q - 1 := by linarith
-  rw [c1InfMult]
-  nlinarith [mul_le_mul_of_nonneg_left hm hq1]
-
-lemma c1InfCoeff_pos (hq : 1 < q) (n : ℕ) : 0 < c1InfCoeff q n := by
-  induction n with
-  | zero => rw [c1InfCoeff]; norm_num
-  | succ k ih =>
-    have h := c1InfMult_lower hq k
-    have h2 : (0:ℝ) < (q - 1) * q ^ (2 * k) := by
-      have := c1_one_le_qpow hq (2 * k); nlinarith
-    rw [c1InfCoeff]
-    exact mul_pos ih (lt_of_lt_of_le h2 h)
-
-private lemma pow_sq_succ (hq : 1 < q) (k : ℕ) :
-    q ^ ((k + 1) * (k + 1)) = q ^ (k * k) * q ^ (2 * k) * q := by
-  rw [← pow_add, ← pow_succ]
-  congr 1
-  ring
-
-/-- `(q−1)ⁿ q^{n²} ≤ cₙ qⁿ`. -/
-lemma c1InfCoeff_lower (hq : 1 < q) (n : ℕ) :
-    (q - 1) ^ n * q ^ (n * n) ≤ c1InfCoeff q n * q ^ n := by
-  have hqp : (0:ℝ) < q := c1q_pos hq
-  have hA : (0:ℝ) < q - 1 := by linarith
-  induction n with
-  | zero => rw [c1InfCoeff]; norm_num
-  | succ k ih =>
-    have hmul : (q - 1) * q ^ (2 * k) ≤ c1InfMult q k := c1InfMult_lower hq k
-    have hnn1 : (0:ℝ) ≤ (q - 1) * q ^ (2 * k) * q :=
-      mul_nonneg (mul_nonneg hA.le (pow_nonneg hqp.le _)) hqp.le
-    have hnn2 : (0:ℝ) ≤ c1InfCoeff q k * q ^ k :=
-      mul_nonneg (c1InfCoeff_pos hq k).le (pow_nonneg hqp.le _)
-    calc (q - 1) ^ (k + 1) * q ^ ((k + 1) * (k + 1))
-        = ((q - 1) ^ k * q ^ (k * k)) * ((q - 1) * q ^ (2 * k) * q) := by
-          rw [pow_sq_succ hq k]; ring
-      _ ≤ (c1InfCoeff q k * q ^ k) * ((q - 1) * q ^ (2 * k) * q) :=
-          mul_le_mul_of_nonneg_right ih hnn1
-      _ ≤ (c1InfCoeff q k * q ^ k) * (c1InfMult q k * q) :=
-          mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hmul hqp.le) hnn2
-      _ = c1InfCoeff q (k + 1) * q ^ (k + 1) := by
-          rw [show c1InfCoeff q (k + 1) = c1InfCoeff q k * c1InfMult q k from rfl,
-              pow_succ]
-          ring
-
-/-- `cₙ qⁿ ≤ (2q−1)ⁿ q^{n²}`. -/
-lemma c1InfCoeff_upper (hq : 1 < q) (n : ℕ) :
-    c1InfCoeff q n * q ^ n ≤ (2 * q - 1) ^ n * q ^ (n * n) := by
-  have hqp : (0:ℝ) < q := c1q_pos hq
-  have hB : (0:ℝ) < 2 * q - 1 := by linarith
-  induction n with
-  | zero => rw [c1InfCoeff]; norm_num
-  | succ k ih =>
-    have hmul : c1InfMult q k ≤ (2 * q - 1) * q ^ (2 * k) := c1InfMult_upper hq k
-    have hnn1 : (0:ℝ) ≤ (2 * q - 1) * q ^ (2 * k) * q :=
-      mul_nonneg (mul_nonneg hB.le (pow_nonneg hqp.le _)) hqp.le
-    have hnn2 : (0:ℝ) ≤ c1InfCoeff q k * q ^ k :=
-      mul_nonneg (c1InfCoeff_pos hq k).le (pow_nonneg hqp.le _)
-    calc c1InfCoeff q (k + 1) * q ^ (k + 1)
-        = (c1InfCoeff q k * q ^ k) * (c1InfMult q k * q) := by
-          rw [show c1InfCoeff q (k + 1) = c1InfCoeff q k * c1InfMult q k from rfl,
-              pow_succ]
-          ring
-      _ ≤ (c1InfCoeff q k * q ^ k) * ((2 * q - 1) * q ^ (2 * k) * q) :=
-          mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hmul hqp.le) hnn2
-      _ ≤ ((2 * q - 1) ^ k * q ^ (k * k)) * ((2 * q - 1) * q ^ (2 * k) * q) :=
-          mul_le_mul_of_nonneg_right ih hnn1
-      _ = (2 * q - 1) ^ (k + 1) * q ^ ((k + 1) * (k + 1)) := by
-          rw [pow_sq_succ hq k]; ring
-
 private lemma log_bounds (hq : 1 < q) (n : ℕ) :
     (n:ℝ) * Real.log (q - 1) + ((n:ℝ) * (n:ℝ) - (n:ℝ)) * Real.log q
       ≤ Real.log (c1InfCoeff q n)
     ∧ Real.log (c1InfCoeff q n)
       ≤ (n:ℝ) * Real.log (2 * q - 1) + ((n:ℝ) * (n:ℝ) - (n:ℝ)) * Real.log q := by
-  have hqp : (0:ℝ) < q := c1q_pos hq
+  have hqp : (0:ℝ) < q := lt_trans zero_lt_one hq
   have hA : (0:ℝ) < q - 1 := by linarith
   have hB : (0:ℝ) < 2 * q - 1 := by linarith
   have hc : 0 < c1InfCoeff q n := c1InfCoeff_pos hq n
@@ -939,7 +847,7 @@ recursion. Squeeze on `2 log_q cₙ / n²` between the two bounds
 `(q−1)ⁿ q^{n²} ≤ cₙ qⁿ ≤ (2q−1)ⁿ q^{n²}`; both sides are
 `2 log_q(const)/n + 2 − 2/n → 2`. -/
 theorem c1InfCoeff_order_two (hq : 1 < q) : IsQGevreyOrder q 2 (c1InfCoeff q) := by
-  have hqp : (0:ℝ) < q := c1q_pos hq
+  have hqp : (0:ℝ) < q := lt_trans zero_lt_one hq
   have hlogq : 0 < Real.log q := Real.log_pos hq
   set a : ℝ := Real.log (q - 1) / Real.log q with ha
   set b : ℝ := Real.log (2 * q - 1) / Real.log q with hb
@@ -1025,34 +933,6 @@ it grounds `c1Slope = ½` in the Route-B *order*, where the correct grounding is
 the `∞`-side *level*. The number, and every downstream conclusion, is unchanged
 — Door-i needs only that the two slope multisets differ, which is
 `ThetaSlopeArithmetic.newtonSlopes_c1_ne_ggm`. -/
-
-/-- Solution coefficients of the slope-`k` model `z^k σ f = f`, on the indices
-`m = jk` where they are nonzero: `d_j := c_{jk}`, from `c_m = q^{m-k}c_{m-k}`. -/
-noncomputable def slopeKCoeff (q : ℝ) (k : ℕ) : ℕ → ℝ
-  | 0 => 1
-  | (j + 1) => q ^ (k * j) * slopeKCoeff q k j
-
-theorem slopeKCoeff_sq_mul (q : ℝ) (k j : ℕ) :
-    slopeKCoeff q k j * slopeKCoeff q k j * q ^ (k * j) = q ^ (k * (j * j)) := by
-  induction j with
-  | zero => simp [slopeKCoeff]
-  | succ i ih =>
-    have hexp : q ^ (k * ((i + 1) * (i + 1))) = q ^ (2 * (k * i)) * q ^ (k * (i * i)) * q ^ k := by
-      rw [← pow_add, ← pow_add]; congr 1; ring
-    calc slopeKCoeff q k (i + 1) * slopeKCoeff q k (i + 1) * q ^ (k * (i + 1))
-        = q ^ (2 * (k * i)) * (slopeKCoeff q k i * slopeKCoeff q k i * q ^ (k * i)) * q ^ k := by
-          rw [show slopeKCoeff q k (i + 1) = q ^ (k * i) * slopeKCoeff q k i from rfl,
-              show k * (i + 1) = k * i + k by ring, pow_add, two_mul, pow_add]
-          ring
-      _ = q ^ (2 * (k * i)) * q ^ (k * (i * i)) * q ^ k := by rw [ih]
-      _ = q ^ (k * ((i + 1) * (i + 1))) := hexp.symm
-
-theorem slopeKCoeff_pos (q : ℝ) (hq : 0 < q) (k j : ℕ) : 0 < slopeKCoeff q k j := by
-  induction j with
-  | zero => rw [slopeKCoeff]; norm_num
-  | succ i ih =>
-    rw [show slopeKCoeff q k (i + 1) = q ^ (k * i) * slopeKCoeff q k i from rfl]
-    exact mul_pos (pow_pos hq _) ih
 
 theorem logb_slopeKCoeff (q : ℝ) (hq : 1 < q) (k j : ℕ) :
     logb q (slopeKCoeff q k j) = (k : ℝ) * ((j : ℝ) * j - j) / 2 := by
@@ -1244,19 +1124,6 @@ theorem coeff_le_of_qGevreyBound {q u : ℝ} (hq : 1 < q) {c : ℕ → ℝ}
   nlinarith [hdiv, hn, hn', hn'', hnn2, hn2, hnR]
 
 /-! ### Positivity: `NoCancellation` holds, and the law is provable -/
-
-/-- The Cauchy product of positive sequences is positive. -/
-theorem cauchyMul_pos {a b : ℕ → ℝ} (ha0 : ∀ n, 0 < a n) (hb0 : ∀ n, 0 < b n) (n : ℕ) :
-    0 < cauchyMul a b n :=
-  Finset.sum_pos (fun i _ => mul_pos (ha0 i) (hb0 _))
-    ⟨0, Finset.mem_range.mpr n.succ_pos⟩
-
-/-- **The sum dominates each of its terms** — the one place positivity is used,
-and the whole content of `noCancellation_of_pos`. -/
-theorem term_le_cauchyMul {a b : ℕ → ℝ} (ha0 : ∀ n, 0 < a n) (hb0 : ∀ n, 0 < b n)
-    {k n : ℕ} (hk : k ≤ n) : a k * b (n - k) ≤ cauchyMul a b n :=
-  Finset.single_le_sum (f := fun i => a i * b (n - i))
-    (fun i _ => (mul_pos (ha0 i) (hb0 _)).le) (Finset.mem_range.mpr (Nat.lt_succ_of_le hk))
 
 /-- **`NoCancellation` is satisfiable** — it holds with `c = 1` for positive real
 coefficients.  Together with `not_noCancellation_of_cauchyMul_eventually_zero`
@@ -1689,4 +1556,4 @@ theorem cauchyMul_order_noCancellation_insufficient :
   have : (2 : ℝ) = 0 := order_unique hc (isQGevreyOrder_zero (K := ℝ) 2)
   norm_num at this
 
-end QOU.Mathlib.QGevreyOrder
+end QGevreyOrder

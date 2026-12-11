@@ -91,7 +91,7 @@ namespace QOU.Hecke.FlavourSplitBarParity
 variable {R : Type*} [Field R]
 
 /-- `ℏ_q = 1 - q⁻¹`. -/
-noncomputable def hbarQ (q : R) : R := QOU.Core.QStep.stepBwd q⁻¹
+noncomputable def hbarQ (q : R) : R := QStep.stepBwd q⁻¹
 /-- The `k = 2` crossing-reversal value `q² - q⁻²`. -/
 noncomputable def symValue (q : R) : R := q ^ 2 - (q ^ 2)⁻¹
 

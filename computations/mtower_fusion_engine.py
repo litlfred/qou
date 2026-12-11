@@ -241,3 +241,46 @@ def J_hecke(word, k: int, n: int, h):
         alpha = 1 - beta
         letters.append((g, alpha * B, beta / B))
     return A ** n * qtrace(k, n, letters)
+
+
+def channel_traces_hecke(word, k: int, n: int, h):
+    """Per-channel traces of a Hecke word: {J: (d_J, A^n tr_{M_J} rho(W))}, same normalisation as J_hecke,
+    so J_hecke = Sum_J [J+1] t_J. Used by the centre-averaged chart (owner 2026-12-04 ~18:08Z):
+    E_Z(W) = (+)_J (t_J/d_J) 1_{M_J}, the trace-preserving conditional expectation onto the centre
+    (Lean: QOU/MassTheory/CentreAveraging.lean)."""
+    A, B = framing(k)
+    letters = []
+    for c, d, g in word:
+        beta = -d / h
+        alpha = 1 - beta
+        letters.append((g, alpha * B, beta / B))
+    out = {}
+    for J, plist in _paths(k, n).items():
+        dJ = len(plist)
+        cols = None
+        for g, cp, cm in letters:
+            Lsp = _sparse_pair(k, n, g)[J]
+            new = []
+            for j in range(dJ):
+                if cols is None:
+                    v = arb_mat(dJ, 1)
+                    for r, a, b in Lsp[j]:
+                        v[r, 0] = a * cp + b * cm
+                else:
+                    v = None
+                    for r, a, b in Lsp[j]:
+                        t = cols[r] * (a * cp + b * cm)
+                        v = t if v is None else v + t
+                new.append(v)
+            cols = new
+        tr = arb(dJ) if cols is None else sum((cols[i][i, 0] for i in range(dJ)), arb(0))
+        out[J] = (dJ, A ** n * tr)
+    return out
+
+
+def centre_fidelity(word, k: int, n: int, h):
+    """(J_k(W), J_k(E_Z(W)^+ E_Z(W))) = (Sum_J [J+1] t_J, Sum_J [J+1] t_J^2/d_J)."""
+    ch = channel_traces_hecke(word, k, n, h)
+    j = sum((qint(J + 1) * t for J, (d, t) in ch.items()), arb(0))
+    num = sum((qint(J + 1) * t * t / d for J, (d, t) in ch.items()), arb(0))
+    return j, num

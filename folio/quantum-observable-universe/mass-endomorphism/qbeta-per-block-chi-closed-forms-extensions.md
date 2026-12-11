@@ -1,4 +1,4 @@
-[The per-block closed forms](#prop:qbeta-per-block-chi-closed-forms) extend in five directions.
+[The per-block closed forms](#conj:qbeta-per-block-chi-closed-forms) extend in five directions.
 
 **Extension 1: Surrogate closed form.** One defines the non-canonical rational surrogate weights $y_\lambda^{\text{surr}}(q)$ matching the per-block dimension structure $\{q^2, q, 1\}/((1+q)(1+q+q^2))$. The resulting trace difference closed form is:
 

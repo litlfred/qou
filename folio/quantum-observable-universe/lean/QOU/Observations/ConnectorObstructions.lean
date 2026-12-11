@@ -258,19 +258,22 @@ theorem triangle_rule_factors {A : Type*} [AddCommGroup A] [NoZeroSMulDivisors �
   have h := congrArg Multiplicative.toAdd (hom_eq_expSum (homOfTriangle f htri) x)
   simpa [homOfTriangle] using h
 
-/-- **Corollary (Item 5, generic field & exponential-like map).** Over any field `K` and
-2-torsion-free abelian group `A`, any mass rule `m a / m b = E (f (a b⁻¹))` with `E 0 = 1`
-and `f : B₃ → A` triangle-consistent forces `m μ = m e`. Conjugation invariance of `f` is
-not even needed. -/
-theorem ratio_rule_mass_eq {K A : Type*} [Field K] [AddCommGroup A] [NoZeroSMulDivisors ℕ A]
+/-- **Corollary (Item 5, generic ring & exponential-like map).** Over any commutative ring `K`
+and 2-torsion-free abelian group `A`, any mass rule `m a / m b = E (f (a b⁻¹))` (with `/` read
+as `* Ring.inverse`, the quotient over a field) with `E 0 = 1` and `f : B₃ → A`
+triangle-consistent forces `m μ = m e`, once `m e` is a unit (over a field: `m e ≠ 0`).
+Conjugation invariance of `f` is not even needed. -/
+theorem ratio_rule_mass_eq {K A : Type*} [CommRing K] [AddCommGroup A] [NoZeroSMulDivisors ℕ A]
     (m : B3 → K) (f : B3 → A) (E : A → K) (hE0 : E 0 = 1)
     (htri : ∀ a b c : B3, f (a * b⁻¹) + f (b * c⁻¹) = f (a * c⁻¹))
-    (hm : ∀ a b : B3, m a / m b = E (f (a * b⁻¹))) (he : m e ≠ 0) : m μ = m e := by
+    (hm : ∀ a b : B3, m a * Ring.inverse (m b) = E (f (a * b⁻¹))) (he : IsUnit (m e)) :
+    m μ = m e := by
   have hg : f (μ * e⁻¹) = 0 := by
     rw [triangle_rule_factors f htri, ← g, expSum_g, zero_smul]
   have := hm μ e
-  rw [hg, hE0, div_eq_one_iff_eq he] at this
-  exact this
+  rw [hg, hE0] at this
+  have h1 : m e * Ring.inverse (m e) = 1 := Ring.mul_inverse_cancel _ he
+  linear_combination m e * this - m μ * h1
 
 /-! ### `SL(2, ℤ)` invariants -/
 
@@ -391,18 +394,18 @@ theorem orderOf_ρ_τ_μ_inv : orderOf (ρ (τ * μ⁻¹)) = 6 := by
 
 section Hecke
 open QOU.Observations.ConnectingBraidCatMap
-variable {F : Type*} [Field F]
+variable {F : Type*} [CommRing F]
 
-/-- `Δ_{4₁}(t) = −t + 3 − t⁻¹`. -/
-def alexFig8 (t : F) : F := -t + 3 - t⁻¹
+/-- `Δ_{4₁}(t) = −t + 3 − t⁻¹` (`t⁻¹` is `Ring.inverse t`, the inverse over a field). -/
+noncomputable def alexFig8 (t : F) : F := -t + 3 - Ring.inverse t
 
 /-- **Item 6.** On the standard 2-dimensional Hecke block (`T0`, `T1inv` of
 `ConnectingBraidCatMap`, eigenvalues `q`, `−q⁻¹`), `tr(σ₀σ₁⁻¹) + 2 = Δ_{4₁}(q²)`. -/
-theorem hecke_trace_V_add_two {q : F} (hq : q ≠ 0) :
+theorem hecke_trace_V_add_two {q : F} (hq : IsUnit q) :
     Matrix.trace (T0 q * T1inv q) + 2 = alexFig8 (q ^ 2) := by
-  rw [hecke_trace_L hq, alexFig8]
-  field_simp
-  ring
+  have h1 : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hq
+  rw [hecke_trace_L hq, alexFig8, ← Ring.inverse_pow]
+  linear_combination (-(Ring.inverse q)*q^3 + (Ring.inverse q)*q - q^2 + 1) * h1
 
 end Hecke
 

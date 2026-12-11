@@ -540,39 +540,220 @@ theorem W_central (qs : QuantumSu2) (d : QCasimirData qs) (a : qs.Algebra) :
     those cancellations absorb.
 
     Full expansion proof (one long calc chain). -/
-/-- **External axiom (Kassel 1995 §VI.4):** QCasimir commutes with E.
-    Substantive Hecke-algebra calc chain via K_cancel / K_inv_cancel
-    identities, pending the full ring-arithmetic Lean port. -/
--- Ref: [kassel1995] https://doi.org/10.1007/978-1-4612-0783-2 §VI.4
-axiom QCasimir_comm_E_axiom :
-    ∀ (qs : QuantumSu2) (d : QCasimirData qs) [QuantumSu2Relations qs d],
-      QCasimir qs d * qs.E = qs.E * QCasimir qs d
+/-- `QCasimir` commutes with `E` (Kassel 1995 §VI.4).
 
--- Ref: [kassel1995] §VI.4
+    Formerly a cited `axiom`; now proved from `QuantumSu2Relations`
+    (strangler bean `qou-i6cn`).  Write `a, b, c, s, t` for the central
+    scalars `ι q, ι q⁻¹, ι (q + q⁻¹), ι q², ι q⁻²`, `i := invQm`.
+    Expanding both sides with `K·E = s·E·K`, `K⁻¹·E = t·E·K⁻¹` and
+    `E·F = F·E + (K − K⁻¹)·i`, the difference reduces to the two
+    identities `(s·a − a)·(E·K)·i² = K·i·E` (`K_cancel`) and
+    `(t·b − b)·(E·K⁻¹)·i² = −K⁻¹·i·E` (`K_inv_cancel`). -/
+-- Ref: [kassel1995] https://doi.org/10.1007/978-1-4612-0783-2 §VI.4
 theorem QCasimir_comm_E (qs : QuantumSu2) (d : QCasimirData qs)
     [R : QuantumSu2Relations qs d] :
-    QCasimir qs d * qs.E = qs.E * QCasimir qs d :=
-  QCasimir_comm_E_axiom qs d
-/- The full expansion proof (calc chain of LHS/RHS/hKey haves +
-   ring-normalisation) is documented in the manuscript and Kassel
-   §VI.4; we record the theorem above via the cited axiom rather
-   than carrying the ~80-line proof skeleton with intermediate
-   `sorry` placeholders. -/
+    QCasimir qs d * qs.E = qs.E * QCasimir qs d := by
+  have hKE := R.K_mul_E
+  have hKiE := K_inv_mul_E qs d
+  have hEF : qs.E * qs.F = qs.F * qs.E + (qs.K - qs.K_inv) * d.invQm := by
+    rw [← R.E_F_comm]; noncomm_ring
+  have hc1 := K_cancel qs d
+  have hc2 := K_inv_cancel qs d
+  have key1 :
+      d.ι qs.q * (d.ι (qs.q * qs.q) * (qs.E * qs.K)) * (d.invQm * d.invQm)
+        - d.ι qs.q * (qs.E * qs.K) * (d.invQm * d.invQm)
+        = qs.K * d.invQm * qs.E := by
+    have hs : d.ι (qs.q * qs.q * qs.q - qs.q)
+        = d.ι (qs.q * qs.q) * d.ι qs.q - d.ι qs.q := by
+      rw [d.ι.map_sub, d.ι.map_mul]
+    calc d.ι qs.q * (d.ι (qs.q * qs.q) * (qs.E * qs.K)) * (d.invQm * d.invQm)
+          - d.ι qs.q * (qs.E * qs.K) * (d.invQm * d.invQm)
+        = ((d.ι qs.q * d.ι (qs.q * qs.q)) - d.ι qs.q) * (qs.E * qs.K)
+            * (d.invQm * d.invQm) := by noncomm_ring
+      _ = d.ι (qs.q * qs.q * qs.q - qs.q) * (qs.E * qs.K) * (d.invQm * d.invQm) := by
+            rw [hs, d.ι_central qs.q (d.ι (qs.q * qs.q))]
+      _ = (qs.E * qs.K) * (d.ι (qs.q * qs.q * qs.q - qs.q) * (d.invQm * d.invQm)) := by
+            rw [d.ι_central, mul_assoc]
+      _ = (qs.E * qs.K) * (d.ι (qs.q * qs.q) * d.invQm) := by rw [hc1]
+      _ = (d.ι (qs.q * qs.q) * (qs.E * qs.K)) * d.invQm := by
+            rw [← mul_assoc, ← d.ι_central]
+      _ = (qs.K * qs.E) * d.invQm := by rw [← hKE]
+      _ = qs.K * (d.invQm * qs.E) := by rw [mul_assoc, d.invQm_central]
+      _ = qs.K * d.invQm * qs.E := by rw [mul_assoc]
+  have key2 :
+      d.ι d.qInv * (d.ι (d.qInv * d.qInv) * (qs.E * qs.K_inv)) * (d.invQm * d.invQm)
+        - d.ι d.qInv * (qs.E * qs.K_inv) * (d.invQm * d.invQm)
+        = -(qs.K_inv * d.invQm * qs.E) := by
+    have hs : d.ι (d.qInv * d.qInv * d.qInv - d.qInv)
+        = d.ι (d.qInv * d.qInv) * d.ι d.qInv - d.ι d.qInv := by
+      rw [d.ι.map_sub, d.ι.map_mul]
+    calc d.ι d.qInv * (d.ι (d.qInv * d.qInv) * (qs.E * qs.K_inv)) * (d.invQm * d.invQm)
+          - d.ι d.qInv * (qs.E * qs.K_inv) * (d.invQm * d.invQm)
+        = ((d.ι d.qInv * d.ι (d.qInv * d.qInv)) - d.ι d.qInv) * (qs.E * qs.K_inv)
+            * (d.invQm * d.invQm) := by noncomm_ring
+      _ = d.ι (d.qInv * d.qInv * d.qInv - d.qInv) * (qs.E * qs.K_inv)
+            * (d.invQm * d.invQm) := by
+            rw [hs, d.ι_central d.qInv (d.ι (d.qInv * d.qInv))]
+      _ = (qs.E * qs.K_inv)
+            * (d.ι (d.qInv * d.qInv * d.qInv - d.qInv) * (d.invQm * d.invQm)) := by
+            rw [d.ι_central, mul_assoc]
+      _ = (qs.E * qs.K_inv) * (-(d.ι (d.qInv * d.qInv) * d.invQm)) := by rw [hc2]
+      _ = -((d.ι (d.qInv * d.qInv) * (qs.E * qs.K_inv)) * d.invQm) := by
+            rw [mul_neg, ← mul_assoc, ← d.ι_central]
+      _ = -((qs.K_inv * qs.E) * d.invQm) := by rw [← hKiE]
+      _ = -(qs.K_inv * (d.invQm * qs.E)) := by rw [mul_assoc, d.invQm_central]
+      _ = -(qs.K_inv * d.invQm * qs.E) := by rw [mul_assoc]
+  have hL : QCasimir qs d * qs.E
+      = qs.F * qs.E * qs.E
+        + d.ι qs.q * (d.ι (qs.q * qs.q) * (qs.E * qs.K)) * (d.invQm * d.invQm)
+        + d.ι d.qInv * (d.ι (d.qInv * d.qInv) * (qs.E * qs.K_inv)) * (d.invQm * d.invQm)
+        - d.ι (qs.q + d.qInv) * qs.E * (d.invQm * d.invQm) := by
+    unfold QCasimir
+    calc (qs.F * qs.E + (d.ι qs.q * qs.K + d.ι d.qInv * qs.K_inv
+            - d.ι (qs.q + d.qInv)) * d.invQm * d.invQm) * qs.E
+        = qs.F * qs.E * qs.E + (d.ι qs.q * qs.K + d.ι d.qInv * qs.K_inv
+            - d.ι (qs.q + d.qInv)) * (d.invQm * d.invQm * qs.E) := by noncomm_ring
+      _ = qs.F * qs.E * qs.E + (d.ι qs.q * qs.K + d.ι d.qInv * qs.K_inv
+            - d.ι (qs.q + d.qInv)) * (qs.E * (d.invQm * d.invQm)) := by
+            rw [W_central]
+      _ = qs.F * qs.E * qs.E
+            + d.ι qs.q * (qs.K * qs.E) * (d.invQm * d.invQm)
+            + d.ι d.qInv * (qs.K_inv * qs.E) * (d.invQm * d.invQm)
+            - d.ι (qs.q + d.qInv) * qs.E * (d.invQm * d.invQm) := by noncomm_ring
+      _ = _ := by rw [hKE, hKiE]
+  have hR : qs.E * QCasimir qs d
+      = qs.F * qs.E * qs.E + (qs.K * d.invQm * qs.E - qs.K_inv * d.invQm * qs.E)
+        + d.ι qs.q * (qs.E * qs.K) * (d.invQm * d.invQm)
+        + d.ι d.qInv * (qs.E * qs.K_inv) * (d.invQm * d.invQm)
+        - d.ι (qs.q + d.qInv) * qs.E * (d.invQm * d.invQm) := by
+    unfold QCasimir
+    calc qs.E * (qs.F * qs.E + (d.ι qs.q * qs.K + d.ι d.qInv * qs.K_inv
+            - d.ι (qs.q + d.qInv)) * d.invQm * d.invQm)
+        = (qs.E * qs.F) * qs.E + (qs.E * d.ι qs.q) * qs.K * (d.invQm * d.invQm)
+            + (qs.E * d.ι d.qInv) * qs.K_inv * (d.invQm * d.invQm)
+            - (qs.E * d.ι (qs.q + d.qInv)) * (d.invQm * d.invQm) := by noncomm_ring
+      _ = (qs.E * qs.F) * qs.E + (d.ι qs.q * qs.E) * qs.K * (d.invQm * d.invQm)
+            + (d.ι d.qInv * qs.E) * qs.K_inv * (d.invQm * d.invQm)
+            - (d.ι (qs.q + d.qInv) * qs.E) * (d.invQm * d.invQm) := by
+            rw [← d.ι_central qs.q qs.E, ← d.ι_central d.qInv qs.E,
+              ← d.ι_central (qs.q + d.qInv) qs.E]
+      _ = (qs.F * qs.E + (qs.K - qs.K_inv) * d.invQm) * qs.E
+            + (d.ι qs.q * qs.E) * qs.K * (d.invQm * d.invQm)
+            + (d.ι d.qInv * qs.E) * qs.K_inv * (d.invQm * d.invQm)
+            - (d.ι (qs.q + d.qInv) * qs.E) * (d.invQm * d.invQm) := by rw [hEF]
+      _ = _ := by noncomm_ring
+  rw [hL, hR, sub_eq_iff_eq_add.mp key1, sub_eq_iff_eq_add.mp key2]
+  noncomm_ring
 
-/-- **External axiom (Kassel 1995 §VI.4):** QCasimir commutes with F
-    (symmetric to QCasimir_comm_E under E↔F). -/
+/-- `QCasimir` commutes with `F` (Kassel 1995 §VI.4).
+
+    Formerly a cited `axiom`; now proved (strangler bean `qou-i6cn`).
+    Mirror of `QCasimir_comm_E`, run on the dual form `QCasimir_EF`:
+    with `K·F = t·F·K`, `K⁻¹·F = s·F·K⁻¹` and
+    `F·E = E·F − (K − K⁻¹)·i`, the difference reduces to
+    `(t·b − b)·(F·K)·i² = −K·i·F` (`K_inv_cancel`) and
+    `(s·a − a)·(F·K⁻¹)·i² = K⁻¹·i·F` (`K_cancel`). -/
 -- Ref: [kassel1995] https://doi.org/10.1007/978-1-4612-0783-2 §VI.4
-axiom QCasimir_comm_F_axiom :
-    ∀ (qs : QuantumSu2) (d : QCasimirData qs) [QuantumSu2Relations qs d],
-      QCasimir qs d * qs.F = qs.F * QCasimir qs d
-
-/-- `QCasimir` commutes with `F`.  Symmetric to `QCasimir_comm_E`
-    under the involution `E ↔ F`, `q ↔ q⁻¹`, `K ↔ K⁻¹`. -/
--- Ref: [kassel1995] §VI.4
 theorem QCasimir_comm_F (qs : QuantumSu2) (d : QCasimirData qs)
     [R : QuantumSu2Relations qs d] :
-    QCasimir qs d * qs.F = qs.F * QCasimir qs d :=
-  QCasimir_comm_F_axiom qs d
+    QCasimir qs d * qs.F = qs.F * QCasimir qs d := by
+  have hKF := R.K_mul_F
+  have hKiF := K_inv_mul_F qs d
+  have hFE : qs.F * qs.E = qs.E * qs.F - (qs.K - qs.K_inv) * d.invQm := by
+    rw [← R.E_F_comm]; noncomm_ring
+  have hc1 := K_cancel qs d
+  have hc2 := K_inv_cancel qs d
+  have key1 :
+      d.ι d.qInv * (d.ι (d.qInv * d.qInv) * (qs.F * qs.K)) * (d.invQm * d.invQm)
+        - d.ι d.qInv * (qs.F * qs.K) * (d.invQm * d.invQm)
+        = -(qs.K * d.invQm * qs.F) := by
+    have hs : d.ι (d.qInv * d.qInv * d.qInv - d.qInv)
+        = d.ι (d.qInv * d.qInv) * d.ι d.qInv - d.ι d.qInv := by
+      rw [d.ι.map_sub, d.ι.map_mul]
+    calc d.ι d.qInv * (d.ι (d.qInv * d.qInv) * (qs.F * qs.K)) * (d.invQm * d.invQm)
+          - d.ι d.qInv * (qs.F * qs.K) * (d.invQm * d.invQm)
+        = ((d.ι d.qInv * d.ι (d.qInv * d.qInv)) - d.ι d.qInv) * (qs.F * qs.K)
+            * (d.invQm * d.invQm) := by noncomm_ring
+      _ = d.ι (d.qInv * d.qInv * d.qInv - d.qInv) * (qs.F * qs.K)
+            * (d.invQm * d.invQm) := by
+            rw [hs, d.ι_central d.qInv (d.ι (d.qInv * d.qInv))]
+      _ = (qs.F * qs.K)
+            * (d.ι (d.qInv * d.qInv * d.qInv - d.qInv) * (d.invQm * d.invQm)) := by
+            rw [d.ι_central, mul_assoc]
+      _ = (qs.F * qs.K) * (-(d.ι (d.qInv * d.qInv) * d.invQm)) := by rw [hc2]
+      _ = -((d.ι (d.qInv * d.qInv) * (qs.F * qs.K)) * d.invQm) := by
+            rw [mul_neg, ← mul_assoc, ← d.ι_central]
+      _ = -((qs.K * qs.F) * d.invQm) := by rw [← hKF]
+      _ = -(qs.K * (d.invQm * qs.F)) := by rw [mul_assoc, d.invQm_central]
+      _ = -(qs.K * d.invQm * qs.F) := by rw [mul_assoc]
+  have key2 :
+      d.ι qs.q * (d.ι (qs.q * qs.q) * (qs.F * qs.K_inv)) * (d.invQm * d.invQm)
+        - d.ι qs.q * (qs.F * qs.K_inv) * (d.invQm * d.invQm)
+        = qs.K_inv * d.invQm * qs.F := by
+    have hs : d.ι (qs.q * qs.q * qs.q - qs.q)
+        = d.ι (qs.q * qs.q) * d.ι qs.q - d.ι qs.q := by
+      rw [d.ι.map_sub, d.ι.map_mul]
+    calc d.ι qs.q * (d.ι (qs.q * qs.q) * (qs.F * qs.K_inv)) * (d.invQm * d.invQm)
+          - d.ι qs.q * (qs.F * qs.K_inv) * (d.invQm * d.invQm)
+        = ((d.ι qs.q * d.ι (qs.q * qs.q)) - d.ι qs.q) * (qs.F * qs.K_inv)
+            * (d.invQm * d.invQm) := by noncomm_ring
+      _ = d.ι (qs.q * qs.q * qs.q - qs.q) * (qs.F * qs.K_inv)
+            * (d.invQm * d.invQm) := by
+            rw [hs, d.ι_central qs.q (d.ι (qs.q * qs.q))]
+      _ = (qs.F * qs.K_inv)
+            * (d.ι (qs.q * qs.q * qs.q - qs.q) * (d.invQm * d.invQm)) := by
+            rw [d.ι_central, mul_assoc]
+      _ = (qs.F * qs.K_inv) * (d.ι (qs.q * qs.q) * d.invQm) := by rw [hc1]
+      _ = (d.ι (qs.q * qs.q) * (qs.F * qs.K_inv)) * d.invQm := by
+            rw [← mul_assoc, ← d.ι_central]
+      _ = (qs.K_inv * qs.F) * d.invQm := by rw [← hKiF]
+      _ = qs.K_inv * (d.invQm * qs.F) := by rw [mul_assoc, d.invQm_central]
+      _ = qs.K_inv * d.invQm * qs.F := by rw [mul_assoc]
+  have hL : QCasimir qs d * qs.F
+      = qs.E * qs.F * qs.F
+        + d.ι d.qInv * (d.ι (d.qInv * d.qInv) * (qs.F * qs.K)) * (d.invQm * d.invQm)
+        + d.ι qs.q * (d.ι (qs.q * qs.q) * (qs.F * qs.K_inv)) * (d.invQm * d.invQm)
+        - d.ι (qs.q + d.qInv) * qs.F * (d.invQm * d.invQm) := by
+    rw [QCasimir_eq_EF]
+    unfold QCasimir_EF
+    dsimp only
+    calc (qs.E * qs.F + (d.ι d.qInv * qs.K + d.ι qs.q * qs.K_inv
+            - d.ι (qs.q + d.qInv)) * d.invQm * d.invQm) * qs.F
+        = qs.E * qs.F * qs.F + (d.ι d.qInv * qs.K + d.ι qs.q * qs.K_inv
+            - d.ι (qs.q + d.qInv)) * (d.invQm * d.invQm * qs.F) := by noncomm_ring
+      _ = qs.E * qs.F * qs.F + (d.ι d.qInv * qs.K + d.ι qs.q * qs.K_inv
+            - d.ι (qs.q + d.qInv)) * (qs.F * (d.invQm * d.invQm)) := by
+            rw [W_central]
+      _ = qs.E * qs.F * qs.F
+            + d.ι d.qInv * (qs.K * qs.F) * (d.invQm * d.invQm)
+            + d.ι qs.q * (qs.K_inv * qs.F) * (d.invQm * d.invQm)
+            - d.ι (qs.q + d.qInv) * qs.F * (d.invQm * d.invQm) := by noncomm_ring
+      _ = _ := by rw [hKF, hKiF]
+  have hR : qs.F * QCasimir qs d
+      = qs.E * qs.F * qs.F - (qs.K * d.invQm * qs.F - qs.K_inv * d.invQm * qs.F)
+        + d.ι d.qInv * (qs.F * qs.K) * (d.invQm * d.invQm)
+        + d.ι qs.q * (qs.F * qs.K_inv) * (d.invQm * d.invQm)
+        - d.ι (qs.q + d.qInv) * qs.F * (d.invQm * d.invQm) := by
+    rw [QCasimir_eq_EF]
+    unfold QCasimir_EF
+    dsimp only
+    calc qs.F * (qs.E * qs.F + (d.ι d.qInv * qs.K + d.ι qs.q * qs.K_inv
+            - d.ι (qs.q + d.qInv)) * d.invQm * d.invQm)
+        = (qs.F * qs.E) * qs.F + (qs.F * d.ι d.qInv) * qs.K * (d.invQm * d.invQm)
+            + (qs.F * d.ι qs.q) * qs.K_inv * (d.invQm * d.invQm)
+            - (qs.F * d.ι (qs.q + d.qInv)) * (d.invQm * d.invQm) := by noncomm_ring
+      _ = (qs.F * qs.E) * qs.F + (d.ι d.qInv * qs.F) * qs.K * (d.invQm * d.invQm)
+            + (d.ι qs.q * qs.F) * qs.K_inv * (d.invQm * d.invQm)
+            - (d.ι (qs.q + d.qInv) * qs.F) * (d.invQm * d.invQm) := by
+            rw [← d.ι_central d.qInv qs.F, ← d.ι_central qs.q qs.F,
+              ← d.ι_central (qs.q + d.qInv) qs.F]
+      _ = (qs.E * qs.F - (qs.K - qs.K_inv) * d.invQm) * qs.F
+            + (d.ι d.qInv * qs.F) * qs.K * (d.invQm * d.invQm)
+            + (d.ι qs.q * qs.F) * qs.K_inv * (d.invQm * d.invQm)
+            - (d.ι (qs.q + d.qInv) * qs.F) * (d.invQm * d.invQm) := by rw [hFE]
+      _ = _ := by noncomm_ring
+  rw [hL, hR, sub_eq_iff_eq_add.mp key1, sub_eq_iff_eq_add.mp key2]
+  noncomm_ring
 
 /-- **Full centrality of the q-Casimir** — packaged as a theorem.
     Combines `QCasimir_comm_E`, `QCasimir_comm_F`, `QCasimir_comm_K`
@@ -640,9 +821,7 @@ theorem QCasimirEigenvalue_zero {K : Type*} [Field K] (q : K) :
 -- Ref: [kassel1995] §VI.4
 theorem qNumberSym_neg {K : Type*} [Field K] (q : K) (n : ℤ) :
     qNumberSym q (-n) = -qNumberSym q n := by
-  simp only [qNumberSym, QOU.QInteger.qIntBalZ]
-  have : q ^ (-(-n)) = q ^ n := by rw [neg_neg]
-  rw [this]
+  simp only [qNumberSym, QOU.QInteger.qIntBalZ, neg_neg]
   ring
 
 /-- The q-Casimir eigenvalue is symmetric under `j ↦ -(j+1)`:

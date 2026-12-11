@@ -1,0 +1,54 @@
+{
+  "engine": "python",
+  "computation": "beta-log-coordinates",
+  "scriptFile": "beta_log_coordinates_probe.py",
+  "scriptHash": "73c6d3183f6e",
+  "computedAt": "2026-12-07T01:09:29.890863+00:00",
+  "q0Anchor": "proton",
+  "description": "Beta-minus Q as binding-ratio quotient in log coordinates: coordinate invariance, common-mode vs differential model error, calibration floor. Measured values are scoring inputs only.",
+  "assertions": [
+    {
+      "name": "T1_coordinate_invariant",
+      "passed": true
+    },
+    {
+      "name": "T2_expect_corr_gt_0p9",
+      "passed": false
+    },
+    {
+      "name": "T2_diff_part_dominates",
+      "passed": true
+    },
+    {
+      "name": "T3_F2_below_F1_even_naive",
+      "passed": true
+    }
+  ],
+  "allPassed": false,
+  "data": {
+    "n": 1009,
+    "T1_max_rel_diff_cond_rho_vs_ln": "0",
+    "T1_max_rel_diff_cond_rho_vs_o": "0",
+    "T2": {
+      "med_abs_ep": "0.0539868",
+      "med_abs_ed": "0.0599338",
+      "med_abs_ep_minus_ed": "0.00563361",
+      "corr_ep_ed": "0.732919",
+      "med_total_relQ_err": "1.2141",
+      "med_common_part": "0.0401558",
+      "med_diff_part": "1.18333",
+      "share_sq_common": "5.04504e-5",
+      "share_sq_diff": "1.00365",
+      "cross_term_over_tot2": "-0.00370051"
+    },
+    "T3": {
+      "med_B_over_Q": "221.217",
+      "med_dB_over_Q": "0.845609",
+      "med_best_case_reduction_B_over_dB": "271.862",
+      "med_F2_naive": "1.8361e-9",
+      "med_F2_best": "7.01855e-12",
+      "med_F1_AME": "0.00206103",
+      "med_F2_best_over_F1": "2.92752e-9"
+    }
+  }
+}

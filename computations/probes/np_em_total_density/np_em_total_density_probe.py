@@ -78,7 +78,7 @@ def em(c, S):
 arms = {"A_c=1": mp.mpf(1), "B_c^3=3/2": mp.cbrt(mp.mpf(3) / 2)}
 rows = {}
 for name, c in arms.items():
-    eP, eT, m = em(c, S_P), em(c, S_T), ce.mirror_displacement_mev(2, 1, 3) / c
+    eP, eT, m = em(c, S_P), em(c, S_T), ce.mirror_displacement_mev(2, 1, 3, cell="one") / c
     rows[name] = {"EM_np_pair_MeV": mp.nstr(eP, 20), "EM_np_total_MeV": mp.nstr(eT, 20),
                   "dE_C_3He_3H_MeV": mp.nstr(m, 20), "ratio_total": mp.nstr(eT / m, 20)}
     check(f"P2 holds numerically on arm {name}", abs(eT / m - ratio_T) < mp.mpf(10) ** -40)

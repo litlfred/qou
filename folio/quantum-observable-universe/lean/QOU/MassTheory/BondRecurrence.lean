@@ -1,3 +1,4 @@
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Tactic.Linarith
@@ -44,30 +45,39 @@ theorem bond_trace_recurrence {R : Type*} [CommRing R] {A : Type*} [Ring A] [Alg
   rw [bond_pow_recurrence hB m, mul_add, mul_add, mul_smul_comm, mul_smul_comm, map_add,
     map_add, map_smul, map_smul, smul_eq_mul, smul_eq_mul]
 
-/-- Over any strict ordered field `K`, given `r ≥ 0` with `r² = x(x + 4)` (`0 < x`), the non-unit
-roots `μ = (-(2+x) - r)/2` and `ν = (-(2+x) + r)/2` satisfy `μ < -1 < ν < 0` and `μ ν = 1`. -/
-theorem bond_roots_of_sq {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {x r : K} (hx : 0 < x) (hr : 0 ≤ r) (hr2 : r ^ 2 = x * (x + 4)) :
-    let μ := (-(2 + x) - r) / 2
-    let ν := (-(2 + x) + r) / 2
+/-- Over any strict ordered commutative ring `K`, given `r ≥ 0` with `r² = x(x + 4)` (`0 < x`), the
+non-unit roots `μ`, `ν` with `2μ = -(2+x) - r` and `2ν = -(2+x) + r` satisfy `μ < -1 < ν < 0` and
+`μ ν = 1`. (Over a field, `μ = (-(2+x) - r)/2`, `ν = (-(2+x) + r)/2`.) -/
+theorem bond_roots_of_sq {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {x r μ ν : K} (hx : 0 < x) (hr : 0 ≤ r) (hr2 : r ^ 2 = x * (x + 4))
+    (hμ : 2 * μ = -(2 + x) - r) (hν : 2 * ν = -(2 + x) + r) :
     μ ^ 2 + (2 + x) * μ + 1 = 0 ∧ ν ^ 2 + (2 + x) * ν + 1 = 0 ∧ μ * ν = 1 ∧
       μ < -1 ∧ -1 < ν ∧ ν < 0 := by
-  intro μ ν
   have hrx : x < r := by nlinarith
   have hr2x : r < 2 + x := by nlinarith
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp only [μ, ν] <;> nlinarith
+  have h4 : (4 : K) ≠ 0 := by norm_num
+  have cancel4 : ∀ a b : K, 4 * a = 4 * b → a = b := fun a b h => mul_left_cancel₀ h4 h
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · exact cancel4 _ _ (by linear_combination (2 * μ + 2 + x - r) * hμ + hr2)
+  · exact cancel4 _ _ (by linear_combination (2 * ν + 2 + x + r) * hν + hr2)
+  · exact cancel4 _ _ (by linear_combination (2 * ν) * hμ + (-(2 + x) - r) * hν - hr2)
+  · nlinarith
+  · nlinarith
+  · nlinarith
 
-/-- The large-`m` even edge `6x³ + 8x² − x − 4` changes sign on `(627/1000, 628/1000)` over any
-strict ordered field `K`. -/
-theorem even_limit_root {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] :
-    6 * (627 / 1000 : K) ^ 3 + 8 * (627 / 1000 : K) ^ 2 - (627 / 1000 : K) - 4 < 0 ∧
-      0 < 6 * (628 / 1000 : K) ^ 3 + 8 * (628 / 1000 : K) ^ 2 - (628 / 1000 : K) - 4 := by
+/-- The large-`m` even edge `6x³ + 8x² − x − 4` changes sign on `(627/1000, 628/1000)`, in the
+homogenised form `6a³ + 8a²b − ab² − 4b³` at `(a, b) = (627, 1000)` and `(628, 1000)`, over any
+strict ordered commutative ring `K` (over a field, divide by `b³ > 0`). -/
+theorem even_limit_root {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] :
+    6 * (627 : K) ^ 3 + 8 * (627 : K) ^ 2 * 1000 - (627 : K) * 1000 ^ 2 - 4 * 1000 ^ 3 < 0 ∧
+      0 < 6 * (628 : K) ^ 3 + 8 * (628 : K) ^ 2 * 1000 - (628 : K) * 1000 ^ 2 - 4 * 1000 ^ 3 := by
   norm_num
 
-/-- For any `s ≥ 0` with `s² = 19` in a strict ordered field `K`, `628/1000 < (s - 3) / 2`. -/
-theorem even_limit_below_pair_edge_of_sq {K : Type*} [Field K] [LinearOrder K]
+/-- For any `s ≥ 0` with `s² = 19` in a strict ordered commutative ring `K`,
+`2 · 628 < 1000 · (s − 3)` (over a field: `628/1000 < (s − 3)/2`). -/
+theorem even_limit_below_pair_edge_of_sq {K : Type*} [CommRing K] [LinearOrder K]
     [IsStrictOrderedRing K] {s : K} (hs : 0 ≤ s) (hs2 : s ^ 2 = 19) :
-    (628 / 1000 : K) < (s - 3) / 2 := by
-  nlinarith [sq_nonneg (s - 4256 / 1000)]
+    2 * 628 < 1000 * (s - 3) := by
+  nlinarith [sq_nonneg (1000 * s - 4256)]
 
 end QOU.Mass.BondRecurrence

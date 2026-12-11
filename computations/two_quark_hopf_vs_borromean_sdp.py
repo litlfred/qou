@@ -53,6 +53,9 @@ Limitations:
 """
 
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import json
 import math
@@ -253,7 +256,7 @@ def main() -> None:
         1: 0.0,                  # σ_1 closes to unknot (Markov R1)
         2: 0.0,                  # Hopf link L_2a1 (torus)
         3: 0.0,                  # trefoil 3_1 (torus, V_hyp=0)
-        4: 2.0298832128193072,   # figure-8 4_1 (hyperbolic!)
+        4: _NI.VOL_4_1_16DP,   # figure-8 4_1 (hyperbolic!)
         5: 0.0,                  # 5_1 = T(2,5) torus
         6: 5.16292098624,        # 6_1 hyperbolic (approx)
     }

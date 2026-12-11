@@ -20,6 +20,9 @@
     "papers/quantum-observable-universe/blocks/rem-yekutieli-stokes",
     "papers/quantum-observable-universe/blocks/prop-dirac-power-expansion"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-qou-canonical-action"
+  ],
   "tags": [
     "action",
     "canonical",
@@ -27,7 +30,7 @@
     "lagrangian",
     "decomposition"
   ],
-  "leanRef": "qou:QOU.Core.qou_canonical_action",
+  "leanRef": "qou:QOU.CanonicalAction.qou_canonical_action",
   "text": "qou-canonical-action.md",
   "leanSource": "qou-canonical-action.lean",
   "provenance": "authored"

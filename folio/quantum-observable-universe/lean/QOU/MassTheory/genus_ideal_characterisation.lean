@@ -192,7 +192,7 @@ end TruncPoly
 
 /-- **Genus-`g` truncation ring homomorphism**
     `π_g : R[u] →+* TruncPoly R (g + 1)` retaining the coefficients of degree `0 ≤ k ≤ g`. -/
-noncomputable def truncHom (R : Type*) [CommRing R] (g : ℕ) :
+def truncHom (R : Type*) [CommRing R] (g : ℕ) :
     Polynomial R →+* TruncPoly R (g + 1) where
   toFun := TruncPoly.ofPoly (g + 1)
   map_one' := rfl

@@ -15,7 +15,7 @@
   "title": "The mass tower in the colour--fidelity chart",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-mtower-radial-trace-log",
-    "papers/quantum-observable-universe/blocks/conj-mtower-verma-origin",
+    "papers/quantum-observable-universe/blocks/prop-mtower-verma-origin",
     "papers/quantum-observable-universe/blocks/def-mtower-slot-ratio"
   ],
   "tags": [

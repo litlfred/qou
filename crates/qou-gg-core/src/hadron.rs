@@ -157,7 +157,7 @@ pub fn mn_matrix<R: RingScalar>(q: &R, q_inv: &R, c: &R, a: &R, b: &R) -> Mat3<R
     mat3_mul(&ln2, &ln)
 }
 
-/// Exact cofactor polynomial $G(q, a, b, c) = G_{c0}(q,a,b) + c\,G_{c1}(q,a,b) + c^2\,G_{c2}(q,a,b)$
+/// Exact cofactor polynomial $G(q, a, b, c) = G_{c0}(q,a,b) + c\\,G_{c1}(q,a,b) + c^2\\,G_{c2}(q,a,b)$
 /// satisfying $q^6(\operatorname{tr}(M_n) - \operatorname{tr}(M_p)) = c(a - b)(1 + abc)^3 G(q, a, b, c)$
 /// (`NucleonChargeDressedWords.G`).
 pub fn g_cofactor_poly<R: RingScalar>(q: &R, a: &R, b: &R, c: &R) -> R {

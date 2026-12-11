@@ -1,7 +1,7 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "prop:reidemeister-action-table",
+  interprets: "rem:reidemeister-action-table",
   label: "rem:topology-geometry-boundary",
   title:
     "The boundary between $q$-computable quantities and geometric input",
@@ -16,5 +16,5 @@ export default remark({
     "killing-form",
     "boundary",
   ],
-  uses: ["prop:reidemeister-action-table"],
+  uses: ["rem:reidemeister-action-table"],
 });

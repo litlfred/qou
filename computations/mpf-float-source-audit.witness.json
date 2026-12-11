@@ -4,9 +4,9 @@
   "description": "Source-level mpf(<float>) detection. DEFECT = the literal is not exactly a binary64, so precision is lost before mpmath sees it. Complements the witness-level float64-padding audit by catching the defect at authoring time.",
   "data": {
     "counts": {
-      "advisory-cast": 19,
+      "advisory-cast": 20,
       "marked-cast": 1,
-      "benign": 15
+      "benign": 18
     },
     "defects": [],
     "rows": [
@@ -76,7 +76,7 @@
       },
       {
         "file": "computations/deltalambda/he4_binding_k_stage2_probe.py",
-        "line": 194,
+        "line": 200,
         "class": "advisory-cast",
         "arg": "float(...)",
         "source": "delta = mp.mpf(float(_avg_color_delta()))",
@@ -113,14 +113,6 @@
         "arg": "100000.0",
         "source": "elif abs(best[2]) < mp.mpf(1e5):",
         "fix": "mpf(\"100000.0\")"
-      },
-      {
-        "file": "computations/habiro/habiro_h9_spectral_decomposition.py",
-        "line": 303,
-        "class": "benign",
-        "arg": "10000000000.0",
-        "source": "best_miss = mp.mpf(1e10)",
-        "fix": "mpf(\"10000000000.0\")"
       },
       {
         "file": "computations/hoefsmit_numpy.py",
@@ -171,6 +163,38 @@
         "fix": null
       },
       {
+        "file": "computations/probes/cluster_point_group_coulomb/cluster_point_group_coulomb_probe.py",
+        "line": 207,
+        "class": "benign",
+        "arg": "1.5",
+        "source": "BALL = (mp.mpf(3) / 5) ** mp.mpf(1.5)",
+        "fix": "mpf(\"1.5\")"
+      },
+      {
+        "file": "computations/probes/five_two_kappa/fitk.py",
+        "line": 7,
+        "class": "benign",
+        "arg": "1.5",
+        "source": "rs={N:kashaev(N)/(mp.exp(N*zeta)*N**mp.mpf(1.5)*om) for N in Ns}",
+        "fix": "mpf(\"1.5\")"
+      },
+      {
+        "file": "computations/probes/five_two_kappa/numhp.py",
+        "line": 26,
+        "class": "benign",
+        "arg": "1.5",
+        "source": "r=kashaev(N)/(mp.exp(N*zeta)*N**mp.mpf(1.5)*om)",
+        "fix": "mpf(\"1.5\")"
+      },
+      {
+        "file": "computations/probes/kashaev_level_cut/level_cut_table.py",
+        "line": 21,
+        "class": "benign",
+        "arg": "1.5",
+        "source": "model=3**mpf(-0.25)*N**mpf(1.5)*exp(N*VOL/(2*pi))",
+        "fix": "mpf(\"1.5\")"
+      },
+      {
         "file": "computations/probes/pairing_delta_overdetermination_probe.py",
         "line": 90,
         "class": "benign",
@@ -195,8 +219,16 @@
         "fix": "mpf(\"1.5\")"
       },
       {
+        "file": "computations/probes/qbeta_d_frame_ck_ladder_exact_probe.py",
+        "line": 444,
+        "class": "advisory-cast",
+        "arg": "float(...)",
+        "source": "rho_is_unique_max = abs(mods[0] - 1 / mp.mpf(float(x_star))) < 1e-12 and second < mods[0] - 0.5",
+        "fix": null
+      },
+      {
         "file": "computations/probes/the_binding_arc_was_measured_in_float64_probe.py",
-        "line": 424,
+        "line": 427,
         "class": "advisory-cast",
         "arg": "float(...)",
         "source": "wf64 = max(wf64, float(abs(mp.mpf(str(v)) - mp.mpf(float(f64[g][i, j])))))",
@@ -268,7 +300,7 @@
       },
       {
         "file": "tools/qou-substrate/python/qou_substrate/precision.py",
-        "line": 165,
+        "line": 183,
         "class": "advisory-cast",
         "arg": "float(...)",
         "source": "if isinstance(value, mpf) and value == mpf(float(value)):",
@@ -294,10 +326,10 @@
   },
   "scriptFile": "mpf_float_source_audit.py",
   "scriptHash": "b2ced3d887e7",
-  "scriptCommitSha": "24a2a1b2c9e0791f60dd36575164330b9c0a626e",
-  "commitSha": "d9f40a348befd690a160d6c4d1808023f4a0e521",
+  "scriptCommitSha": "45526a636d6f6b5fdc3bddbad49ab3ced5b1e6b7",
+  "commitSha": "e0b6e10900975f82f71ab6ecf47026563448bca1",
   "engine": "python",
-  "computedAt": "2026-12-03T19:21:34.521048+00:00",
+  "computedAt": "2026-12-06T20:06:05.091162+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

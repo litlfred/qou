@@ -1,0 +1,577 @@
+{
+ "schema": "qou-probe-witness",
+ "producer": "coulomb_error_attack_probe.py",
+ "issue": 10973,
+ "q0": "1.1099785827513808075916690956107688798744991218736",
+ "dps": 50,
+ "data": {
+  "comparison_only": {
+   "CDE_3H_3He_MeV": "0.763754976",
+   "CDE_14C_14N_T1_MeV": "2.938668546",
+   "rho_cmp": "3.84765878894",
+   "Ex_14N_T1_MeV_ENSDF": "2.312798"
+  },
+  "E1": {
+   "dEC_main_MeV": "0.769583493392",
+   "C_Q": 2,
+   "alpha_m_pi_MeV": "1.01849481966",
+   "f_qhankel": "0.520010562995",
+   "f_ball": "0.464758001545",
+   "geometry_sqrt35_3cuberoot": "1.11716171338",
+   "dEC_ball_MeV": "0.847421839292",
+   "model_over_cmp": "1.00763139695",
+   "pp_effective_distance_fm_c1": "1.87109681053",
+   "pp_effective_distance_needed_fm_cmp": "1.88537589302",
+   "single_factor_needed": {
+    "c": "1.00763139695",
+    "f_at_c1": "0.516072211099",
+    "f_needed_over_ball": "1.11041059946",
+    "unit_alpha_m_pi_scale": "0.9924264002"
+   },
+   "exchange_A_le_4_MeV": "0 (two 0s protons, opposite spins: no Fock term)",
+   "status": {
+    "C_Q": "exact",
+    "alpha": "derived, conditional (Witten-kappa Gram sorry)",
+    "m_pi": "CAL-3",
+    "f": "derived for A<=4 (q-Hankel); ball imported A>=5",
+    "A^(1/3)": "conditional (volume extensivity)",
+    "c": "selected (=1)",
+    "correlation_and_cm": "not in model"
+   }
+  },
+  "E2": {
+   "identity_check_abs": "5.35e-51",
+   "candidates_factor": {
+    "C1_classical": "1.0",
+    "C2_qnumber_pair_count_[Z][Z-1]/(Z(Z-1))": "1.00544843335",
+    "C3a_linear_weight_[2mu]_q_at_mu_half": "1.0",
+    "C3b_linear_weight_[2mu]_{q^2}_from_q^{4mu}": "1.0",
+    "C4_R_matrix_phase_q^{2mu mu}_mirror_split_pp_minus_nn": "0.0"
+   },
+   "needed_factor": "0.9924264002",
+   "q0_inv_sq_known_in_advance_post_hoc": "0.811653754366"
+  },
+  "E3": {
+   "K3": {
+    "3He[1, 1, 0]": {
+     "total_Lplus_split": "3.34095588762e-52",
+     "pair_Lplus_split": "-0.111111111111",
+     "grounded_pair_split": {
+      "0.1": "3.22580645161",
+      "1.0": "0.25",
+      "10.0": "0.00769230769231"
+     }
+    },
+    "3He[1, 0, 1]": {
+     "total_Lplus_split": "3.34095588762e-52",
+     "pair_Lplus_split": "-0.111111111111",
+     "grounded_pair_split": {
+      "0.1": "3.22580645161",
+      "1.0": "0.25",
+      "10.0": "0.00769230769231"
+     }
+    }
+   },
+   "P3": {
+    "3He[1, 1, 0]": {
+     "total_Lplus_split": "6.68191177523e-52",
+     "pair_Lplus_split": "-0.111111111111",
+     "grounded_pair_split": {
+      "0.1": "3.22580645161",
+      "1.0": "0.25",
+      "10.0": "0.00769230769231"
+     }
+    },
+    "3He[1, 0, 1]": {
+     "total_Lplus_split": "1.67047794381e-51",
+     "pair_Lplus_split": "-0.444444444444",
+     "grounded_pair_split": {
+      "0.1": "2.93255131965",
+      "1.0": "0.125",
+      "10.0": "0.000699300699301"
+     }
+    }
+   },
+   "K14_total_Lplus": {
+    "14C": "0.122448979592",
+    "14N": "0.125",
+    "14O": "0.122448979592",
+    "14N_minus_14C": "0.00255102040816"
+   },
+   "K_n_grounded_pair_offdiag_formula": "1/(eps (n+eps)) : depends on eps (capacitance to ground)"
+  },
+  "E4": {
+   "I000": "0.448220394388",
+   "I110": "0.114887061055",
+   "nn_lattice_over_1_over_r": "1.02085952675",
+   "needs": "lattice spacing d (selected: d_Bor = 8 G_q hbar c / m_p in #10871) + q0^-2 factor (postulated)"
+  },
+  "E5": {
+   "rho": {
+    "fcc_thomson_continuum_1_over_r": "4.02456386469",
+    "fcc_thomson_watson_lattice": "3.99304620254",
+    "main_qhankel3_ball14": "3.50677962662",
+    "all_ball": "3.59045088353",
+    "pshell_wired_test_only": "3.50677962662"
+   },
+   "rho_cmp": "3.84765878894",
+   "rho_over_cmp": {
+    "fcc_thomson_continuum_1_over_r": "1.04597732945",
+    "fcc_thomson_watson_lattice": "1.03778594246",
+    "main_qhankel3_ball14": "0.911406083279",
+    "all_ball": "0.933152101183",
+    "pshell_wired_test_only": "0.911406083279"
+   },
+   "dEC_14C_14N_main_c1_MeV": "2.69875971561",
+   "dEC_14C_14N_pshell_c1_MeV": "3.32501353082",
+   "f6_pshell": "0.509708707055",
+   "f7_pshell": "0.509189740826",
+   "prereg_none_within_5pct_held": false,
+   "placement_note": "FCC rows use #10871 shell ordering and Thomson (energy-minimising) proton placement"
+  },
+  "E7": {
+   "rows_rho_over_cmp": [
+    {
+     "pair": "7Li/7Be",
+     "rho_cmp": "2.15283704636",
+     "main": "1.02910861933",
+     "ball": "1.05063331533",
+     "pshell": "1.26791580005",
+     "lattice_cont": "1.19718781017",
+     "lattice_watson": "1.19243912845"
+    },
+    {
+     "pair": "11B/11C",
+     "rho_cmp": "3.61900928214",
+     "main": "0.875547672689",
+     "ball": "0.895962495107",
+     "pshell": "1.07872065888",
+     "lattice_cont": "1.06708964208",
+     "lattice_watson": "1.05039541574"
+    },
+    {
+     "pair": "13C/13N",
+     "rho_cmp": "3.93165317647",
+     "main": "0.914242701894",
+     "ball": "0.936056401109",
+     "pshell": "1.12639496457",
+     "lattice_cont": "1.1311306964",
+     "lattice_watson": "1.12571452074"
+    },
+    {
+     "pair": "15N/15O",
+     "rho_cmp": "4.63045421065",
+     "main": "0.863145464309",
+     "ball": "0.884065503571",
+     "pshell": "1.06344048761",
+     "lattice_cont": "0.999141291135",
+     "lattice_watson": "0.986932578386"
+    },
+    {
+     "pair": "23Na/23Mg",
+     "rho_cmp": "6.33518191072",
+     "main": "0.787008539709",
+     "ball": "0.880571722177",
+     "pshell": null,
+     "lattice_cont": "1.06668684454",
+     "lattice_watson": "1.04399056336"
+    },
+    {
+     "pair": "27Al/27Si",
+     "rho_cmp": "7.32526265495",
+     "main": "0.762524890265",
+     "ball": "0.853177344266",
+     "pshell": null,
+     "lattice_cont": "1.06127497212",
+     "lattice_watson": "1.03846242111"
+    },
+    {
+     "pair": "39K/39Ca",
+     "rho_cmp": "9.56698738213",
+     "main": "0.75488128593",
+     "ball": "0.844625033213",
+     "pshell": null,
+     "lattice_cont": "1.05510508431",
+     "lattice_watson": "1.04298848202"
+    }
+   ],
+   "median_abs_dev": {
+    "main": "0.136854535691",
+    "ball": "0.115934496429",
+    "pshell": "0.102557811725",
+    "lattice_cont": "0.0666868445387",
+    "lattice_watson": "0.0439905633574"
+   },
+   "P1_lattice_beats_main": true,
+   "P2_main_all_below": false,
+   "P3_pshell_between": false
+  },
+  "E8": {
+   "lambda0_bond_units": {
+    "3": "10.0",
+    "7": "7.79852766178",
+    "11": "6.58693163477",
+    "13": "6.11038249074",
+    "14": "5.9740179328",
+    "15": "5.78926371669",
+    "23": "4.73860380605",
+    "27": "4.4143824503",
+    "39": "3.70496517628"
+   },
+   "R_Q_bond_units": {
+    "3": "0.316227766017",
+    "7": "0.3580912355",
+    "11": "0.389635413061",
+    "13": "0.404544034844",
+    "14": "0.409135099523",
+    "15": "0.415612243894",
+    "23": "0.459382874076",
+    "27": "0.475954044558",
+    "39": "0.519526775017"
+   },
+   "rows_rho_over_cmp": [
+    {
+     "pair": "14C/14N",
+     "rho_cmp": "3.84765878894",
+     "RQ_A_over_RQ_3": "1.29379878521",
+     "A13_over_313": "1.67109931165",
+     "V1_main_f": "1.07721568795",
+     "V1_ball": "1.20528002637",
+     "V2_grounded": "0.821630678918"
+    },
+    {
+     "pair": "7Li/7Be",
+     "rho_cmp": "2.15283704636",
+     "RQ_A_over_RQ_3": "1.13238391432",
+     "A13_over_313": "1.32635240263",
+     "V1_main_f": "1.09984406342",
+     "V1_ball": "1.23059856684",
+     "V2_grounded": "1.13072736203"
+    },
+    {
+     "pair": "11B/11C",
+     "rho_cmp": "3.61900928214",
+     "RQ_A_over_RQ_3": "1.23213536233",
+     "A13_over_313": "1.54202166973",
+     "V1_main_f": "1.00215891755",
+     "V1_ball": "1.12130016308",
+     "V2_grounded": "0.887634364411"
+    },
+    {
+     "pair": "13C/13N",
+     "rho_cmp": "3.93165317647",
+     "RQ_A_over_RQ_3": "1.27928056394",
+     "A13_over_313": "1.6303244155",
+     "V1_main_f": "1.06616631801",
+     "V1_ball": "1.19291705669",
+     "V2_grounded": "1.05623856914"
+    },
+    {
+     "pair": "15N/15O",
+     "rho_cmp": "4.63045421065",
+     "RQ_A_over_RQ_3": "1.31428131416",
+     "A13_over_313": "1.70997594668",
+     "V1_main_f": "1.02801824565",
+     "V1_ball": "1.15023376663",
+     "V2_grounded": "0.763507986376"
+    },
+    {
+     "pair": "23Na/23Mg",
+     "rho_cmp": "6.33518191072",
+     "RQ_A_over_RQ_3": "1.45269620015",
+     "A13_over_313": "1.97182723323",
+     "V1_main_f": "1.06825148384",
+     "V1_ball": "1.19525011659",
+     "V2_grounded": "0.782514376792"
+    },
+    {
+     "pair": "27Al/27Si",
+     "rho_cmp": "7.32526265495",
+     "RQ_A_over_RQ_3": "1.50509884237",
+     "A13_over_313": "2.08008382305",
+     "V1_main_f": "1.0538282565",
+     "V1_ball": "1.17911218987",
+     "V2_grounded": "0.732236933856"
+    },
+    {
+     "pair": "39K/39Ca",
+     "rho_cmp": "9.56698738213",
+     "RQ_A_over_RQ_3": "1.6428879145",
+     "A13_over_313": "2.35133468772",
+     "V1_main_f": "1.08040149121",
+     "V1_ball": "1.20884457253",
+     "V2_grounded": "0.752608601796"
+    }
+   ],
+   "median_abs_dev_mirror7": {
+    "V1_main_f": "0.0661663180101",
+    "V1_ball": "0.192917056687",
+    "V2_grounded": "0.217485623208"
+   },
+   "Q1_no_c_only_ratios": true,
+   "Q1_reason": "lambda0 has units 1/(bond length)^2; MeV needs alpha hbar c / bond length, a length the graph does not fix",
+   "Q2_V1_overshoots_held": true,
+   "Q3_V2_undershoots_held": false
+  },
+  "E6": {
+   "c_needed_cmp": "1.00763139695",
+   "candidates_c": {
+    "c=1 (main)": "1.0",
+    "c^3=3/2 (#10962 arm)": "1.14471424255",
+    "d_Bor as pp distance (#10871, no blob)": "0.824303943871",
+    "d_Bor * q0^2 (#10871 with postulated blob)": "1.01558569703"
+   },
+   "candidates_c_over_needed": {
+    "c=1 (main)": "0.9924264002",
+    "c^3=3/2 (#10962 arm)": "1.13604463499",
+    "d_Bor as pp distance (#10871, no blob)": "0.818060995686",
+    "d_Bor * q0^2 (#10871 with postulated blob)": "1.00789405739"
+   },
+   "d_Bor_fm": "1.54235248029",
+   "forced": "none"
+  },
+  "E9": {
+   "rows": [
+    {
+     "pair": "14C/14N",
+     "uniform_watson_rho_over_cmp": "1.16281602636"
+    },
+    {
+     "pair": "7Li/7Be",
+     "uniform_watson_rho_over_cmp": "1.21234827894"
+    },
+    {
+     "pair": "11B/11C",
+     "uniform_watson_rho_over_cmp": "1.09020387725"
+    },
+    {
+     "pair": "13C/13N",
+     "uniform_watson_rho_over_cmp": "1.16401421707"
+    },
+    {
+     "pair": "15N/15O",
+     "uniform_watson_rho_over_cmp": "1.1117764576"
+    },
+    {
+     "pair": "23Na/23Mg",
+     "uniform_watson_rho_over_cmp": "1.15028188905"
+    },
+    {
+     "pair": "27Al/27Si",
+     "uniform_watson_rho_over_cmp": "1.12451354858"
+    },
+    {
+     "pair": "39K/39Ca",
+     "uniform_watson_rho_over_cmp": "1.13096348621"
+    }
+   ],
+   "median_abs_dev_uniform_watson": "0.130963486212",
+   "T1b_uniform_closer_to_ball_held": true,
+   "T1a": "Thomson forced only for a classical (definite) placement; an isospin eigenstate gives the uniform average",
+   "d_needed_fm_cmp_only": {
+    "thomson_1_over_r": "1.88537589302",
+    "thomson_watson": "1.9247039419",
+    "uniform_watson": "1.9247039419"
+   },
+   "d_candidates_fm": {
+    "lambda_bar_pi": "1.41381693076",
+    "d_Bor = 8 G_q hbar c/m_p": "1.54235248029",
+    "sqrt2 d_Bor": "2.18121579558",
+    "d_Bor q0^2 (post hoc)": "1.90025915853"
+   },
+   "d_candidates_over_needed_thomson_watson": {
+    "lambda_bar_pi": "0.734563326849",
+    "d_Bor = 8 G_q hbar c/m_p": "0.801345311718",
+    "sqrt2 d_Bor": "1.13327340798",
+    "d_Bor q0^2 (post hoc)": "0.987299457937"
+   },
+   "d_volume_matched_to_main_c1_fm": "2.55816005842",
+   "d_Bor_provenance": "8 G_q and m_p are chosen in #10871; WatsonFccThomsonBlobCoulombClass carries scale_mev as a field",
+   "T2_forced": "none"
+  },
+  "E10": {
+   "rows": [
+    {
+     "pair": "3H/3He",
+     "cmp_MeV": "0.76375488",
+     "A13_MeV": "0.769583493392",
+     "A13_err_pct": "0.763152",
+     "N3_MeV": "0.769583493392",
+     "N3_err_pct": "0.763152",
+     "N1_MeV": "1.01322416564",
+     "N1_err_pct": "32.6635",
+     "NL_MeV": "3.50991146869",
+     "NL_err_pct": "359.56"
+    },
+    {
+     "pair": "14C/14N(T=1)",
+     "cmp_MeV": "2.938668546",
+     "A13_MeV": "2.69875971561",
+     "A13_err_pct": "-8.16386",
+     "N3_MeV": "3.48577812456",
+     "N3_err_pct": "18.6176",
+     "N1_MeV": "4.58933262237",
+     "N1_err_pct": "56.1705",
+     "NL_MeV": "15.8979145495",
+     "NL_err_pct": "440.99"
+    },
+    {
+     "pair": "7Li/7Be",
+     "cmp_MeV": "1.6442398",
+     "A13_MeV": "1.70501466182",
+     "A13_err_pct": "3.69623",
+     "N3_MeV": "1.99707030859",
+     "N3_err_pct": "21.4586",
+     "N1_MeV": "2.62931821501",
+     "N1_err_pct": "59.9109",
+     "NL_MeV": "9.10822547533",
+     "NL_err_pct": "453.948"
+    },
+    {
+     "pair": "11B/11C",
+     "cmp_MeV": "2.764036",
+     "A13_MeV": "2.43851391975",
+     "A13_err_pct": "-11.7771",
+     "N3_MeV": "3.05180860897",
+     "N3_err_pct": "10.4113",
+     "N1_MeV": "4.01797369365",
+     "N1_err_pct": "45.3662",
+     "NL_MeV": "13.9186691618",
+     "NL_err_pct": "403.563"
+    },
+    {
+     "pair": "13C/13N",
+     "cmp_MeV": "3.0028193",
+     "A13_MeV": "2.76625649484",
+     "A13_err_pct": "-7.87802",
+     "N3_MeV": "3.52533731082",
+     "N3_err_pct": "17.4009",
+     "N1_MeV": "4.64141576064",
+     "N1_err_pct": "54.5686",
+     "NL_MeV": "16.0783358329",
+     "NL_err_pct": "435.441"
+    },
+    {
+     "pair": "15N/15O",
+     "cmp_MeV": "3.536532",
+     "A13_MeV": "3.0758370981",
+     "A13_err_pct": "-13.0267",
+     "N3_MeV": "4.00188863449",
+     "N3_err_pct": "13.1586",
+     "N1_MeV": "5.26883737435",
+     "N1_err_pct": "48.9832",
+     "NL_MeV": "18.2517880584",
+     "NL_err_pct": "416.093"
+    },
+    {
+     "pair": "23Na/23Mg",
+     "cmp_MeV": "4.8385261",
+     "A13_MeV": "3.8370219073",
+     "A13_err_pct": "-20.6985",
+     "N3_MeV": "5.20820822035",
+     "N3_err_pct": "7.64039",
+     "N1_MeV": "6.85706290981",
+     "N1_err_pct": "41.718",
+     "NL_MeV": "23.753562701",
+     "NL_err_pct": "390.926"
+    },
+    {
+     "pair": "27Al/27Si",
+     "cmp_MeV": "5.5947051",
+     "A13_MeV": "4.29865874972",
+     "A13_err_pct": "-23.1656",
+     "N3_MeV": "5.94085270308",
+     "N3_err_pct": "6.18706",
+     "N1_MeV": "7.82165362816",
+     "N1_err_pct": "39.8046",
+     "NL_MeV": "27.0950029664",
+     "NL_err_pct": "384.297"
+    },
+    {
+     "pair": "39K/39Ca",
+     "cmp_MeV": "7.3068333",
+     "A13_MeV": "5.55788561225",
+     "A13_err_pct": "-23.9358",
+     "N3_MeV": "7.95455923386",
+     "N3_err_pct": "8.86466",
+     "N1_MeV": "10.4728748888",
+     "N1_err_pct": "43.3299",
+     "NL_MeV": "36.2791028173",
+     "NL_err_pct": "396.509"
+    }
+   ],
+   "c": "q0^2 (Conditional row of #11007; post hoc per #10932)",
+   "R1_N3_within_12pct_held": false,
+   "R2_N1_overshoots_held": true,
+   "R3": "no anchor derived; c stays a selection"
+  },
+  "checks": [
+   {
+    "name": "E1 rebuilt C_Q*alpha*m_pi*f/(sqrt(3/5)*3^(1/3)) equals main",
+    "pass": false
+   },
+   {
+    "name": "E2 identity E(s1+mu)-E(s1-mu) = 4 s 1^T W mu (random symmetric W)",
+    "pass": true
+   },
+   {
+    "name": "E2 kernel with W1=0 (graph Laplacian K3) gives zero mirror split",
+    "pass": true
+   },
+   {
+    "name": "E2q C4 quadratic Cartan phase is mirror-even (pp = nn)",
+    "pass": true
+   },
+   {
+    "name": "E2q no candidate C1-C3 within 5% of the needed factor",
+    "pass": false
+   },
+   {
+    "name": "E3 K3 3He[1, 1, 0]: total L+ energy mirror split is 0",
+    "pass": true
+   },
+   {
+    "name": "E3 K3 3He[1, 0, 1]: total L+ energy mirror split is 0",
+    "pass": true
+   },
+   {
+    "name": "E3 P3 3He[1, 1, 0]: total L+ energy mirror split is 0",
+    "pass": true
+   },
+   {
+    "name": "E3 P3 3He[1, 0, 1]: total L+ energy mirror split is 0",
+    "pass": true
+   },
+   {
+    "name": "E3 K3 pair-only L+ split negative (wrong sign)",
+    "pass": true
+   },
+   {
+    "name": "E3 K14 total L+ energy: 14C equals 14O (mirror pair, charge complement)",
+    "pass": true
+   },
+   {
+    "name": "E3 K3 grounded pair split = 1/(eps(3+eps)) at eps=0.1",
+    "pass": true
+   },
+   {
+    "name": "E3 K3 grounded pair split = 1/(eps(3+eps)) at eps=1.0",
+    "pass": true
+   },
+   {
+    "name": "E3 K3 grounded pair split = 1/(eps(3+eps)) at eps=10.0",
+    "pass": true
+   },
+   {
+    "name": "E4 Watson I_FCC(0)-I_FCC(1,1,0) = 1/3",
+    "pass": true
+   },
+   {
+    "name": "E5 main rho reproduces 3.209",
+    "pass": false
+   }
+  ]
+ },
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

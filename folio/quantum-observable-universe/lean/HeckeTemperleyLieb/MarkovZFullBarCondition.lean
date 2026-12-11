@@ -18,7 +18,7 @@
   The sympy probe (witness `markov-z-full-bar-condition.witness.json`) verified:
   convention D (`z_D = q³/(q²+1)`) satisfies it — indeed the whole integer-rank
   fibre family `z_N = q^N/[N]_q` does, symbolically in `N` — while convention C
-  (`z_C = 1/(q^{1/2}+q^{-1/2})`, bar-EVEN by `QOU.QBeta.z_bar_invariant`) fails
+  (`z_C = 1/(q^{1/2}+q^{-1/2})`, bar-EVEN by `ZBarParity.z_bar_invariant`) fails
   it whenever `q² ≠ 1`.  `QOU.Hecke.MarkovTraceOnH3A` records the condition in
   prose ("a condition this class has no field for") but nothing in Lean carried
   it.  This file formalises the z-level algebra, sorry-free:
@@ -66,6 +66,7 @@ import MathlibExt.ZBarParity
 import HeckeTemperleyLieb.MarkovTraceTLUniqueness
 
 namespace QOU.QBeta
+open _root_.ZBarParity
 
 variable {R : Type*} [CommRing R]
 

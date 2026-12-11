@@ -1,11 +1,15 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:mtower-verma-origin",
-  title: "Premise $P_f$: the slot functional is bar covariant and the radial factor has Verma log-determinant form",
-  uses: ["prop:mtower-radial-trace-log","def:mass-identity"],
-  tags: ["mass-tower","verma-module","open-problem"],
+export default proposition({
+  label: "prop:mtower-verma-origin",
+  lean: { ref: "qou:QOU.MassTheory.Backing.MtowerVermaOrigin.mtower_verma_origin" },
+  title: "Premise $P_f$ from slot additivity, for either statistic",
+  uses: ["prop:mtower-radial-trace-log","def:mass-identity","rem:mtower-assumed-principles"],
+  tags: ["mass-tower","verma-module","conditional"],
   authorNotes: [
+    { kind: "status", date: "2026-12-08", body: "Narrowed to premise $P_f$ under item 2, proved by Lean `QOU.MassTheory.Backing.MtowerVermaOrigin.mtower_verma_origin`, which proves the level-sum closed form as an identity of power series in $t = q^{-1}$ (no limit) and composes it with `slot_coeff_eq` and `slot_coeff_bar_invariant_any_statistic`; the Verma log-determinant reading (items 2 and 5) moved to a remark after the proof. Owner card answer \"Apply all 9\" (2026-12-08)." },
+    { kind: "status", date: "2026-12-04", body: "Restated from conjecture to proposition conditional on assumed principles 2 and 5 by Carl's card answer \"Restate as conditional prop\" (2026-12-04 23:31Z, thread \"Derive premise P and the Verma radial form\"). Label prop:mtower-verma-origin renamed prop:mtower-verma-origin; every reference updated. Lean QOU/MassTheory/MTower/SlotBarCovariance.lean (levels_partial_sum, slot_coeff_eq, slot_coeff_bar_invariant_any_statistic), lean-direct exit 0, no sorry, axioms propext/Classical.choice/Quot.sound." },
+    { kind: "status", date: "2026-12-04", body: "M2 (PR pending, audit docs/audits/2026-12-04-mtower-m2-premise-p-descent.md; Lean QOU/MassTheory/MTower/SlotBarCovariance.lean): P_f is a consequence of the derived framing levels plus slot additivity (assumed principle 2) for EITHER statistic: the slot coefficients are s^(n+1)/(n[n]_q), bar invariant for s = ±1 (slot_coeff_eq, slot_coeff_bar_invariant_any_statistic). P+ (item 5) is needed only for the exclusion sign. The Verma log-det form is items 2 + 5 on the derived levels. Production fugacities all lie in (0,1) (current witness), so P+ never bites on production data. Proposed restatement as a proposition conditional on items 2 and 5 awaits Carl's card. Statement unchanged." },
     { kind: "status", date: "2026-11-30", body: "OPEN. Narrowed after F10c to premise P plus the log-det form (F3f R2); sharpened after O1 to P_f (slot functional only), owner 2026-11-30 \"Apply sharpening (Recommended)\". Owner 2026-11-30: \"Conditional on P (Recommended)\". It is kept as a named conjecture rather than a silent premise, so the open input stays visible. Evidence for the exponent match: R1, `computations/probes/mtower/f3f_radial_tensor_probe.out.txt`. Refutation of the strand-tower route: `QOU/MassTheory/MTower/SlotTransport.lean` (`functional_affine`; front F3d). Lean re-verified 2026-11-30: lean-direct exit 0, no sorry, axioms propext/Classical.choice/Quot.sound." },
     { kind: "note", date: "2026-11-30", body: "Open flags as work items (owner directive 2026-11-30: \"acknowledge inconsistencies or open questions where appropriate in the text. And make sure they are also work items.\"): the remaining inputs after the gap-1 analysis (PR #10543) are (a) radial levels = one-strand framings and (S2) the exclusion statistic, bean qou-uptl. The statement is unchanged (owner: \"Merge as is\")." },
     { kind: "note", date: "2026-12-01", body: "Choice (a) narrowed (#10558, merged; Lean `QOU/MassTheory/MTower/FramingLevels.lean`): the level weights K_m = q^{−(2m+1)} are derived as the de-framing by the def's ribbon twist θ = [2]z_D = q² (`theta_plus`, `kinked_unknot_normalised`, `level_weight_eq_deframing`), and the chirality m ≥ 0 is derived from finiteness (`negative_framings_not_summable`). S2 = exclusion is derived from P+ (#10554). The remaining choice is (a-0), the slot is the framed one-strand gas: bean qou-uptl. Statement unchanged." },

@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "sondow2005-faster-product-pi",
+  "type": "article-journal",
+  "title": "A faster product for pi and a new integral for ln(pi/2)",
+  "author": [
+    {
+      "family": "Sondow",
+      "given": "Jonathan"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2005
+      ]
+    ]
+  },
+  "number": "arXiv:math/0401406",
+  "note": "ACCESS: arXiv open page (v2); owner-supplied copy 2026-12-06, not placed in library/. UNVERIFIED: recalled Amer. Math. Monthly 112 (2005) 729-734. Companion of the Sondow 1994 Euler-transformation work; gives the product for e^gamma used by Guillera-Sondow."
+}

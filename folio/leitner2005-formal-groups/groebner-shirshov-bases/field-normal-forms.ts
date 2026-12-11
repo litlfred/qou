@@ -9,5 +9,6 @@ export default proposition({
   ],
   tags: ["groebner-shirshov", "normal-forms"],
   uses: ["def:admissible-system"],
+  provedIn: { cite: "li2002", locator: "Ch. 2, §2.3, Thm. 3.1" },
   cites: ["leitner2005", "li2002"],
 });

@@ -1016,6 +1016,36 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: one label reference replaced by its title; the false Step 2 (D(2) = 0) is unchanged. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: [sidecar review 2026-11-15, issue #8030] False Step 2 (D(2) = 0, see above). Step 1 only treats ℚ(ζ₅), ℚ(ζ₆), ℚ(i). Step 3 composes \"τ(Li_n^q) = Li_n mod 𝒫_{n−1} ∼ D_n\" with no argument that non-vanishing of a real number gives non-vanishing in the formal quotient 𝒫_n/𝒫_{n−1}."
+      },
+      {
+        "field_hash": {
+          "md": "7a583e84f395",
+          "ts": "08fac917cdc4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:17:27.000Z",
+        "reviewed_sha": "bfcf998ce4300033e02e6426ae684969bcf0d2f3",
+        "notes": "Objections no longer apply to the current statement, which is restricted to non-real z_K and to n = 2 for the regulator: the proof now derives r_2 >= 1 for any non-real z_K and applies Borel's rank formula to every F (not only three fields), argues D(z_K) != 0 from positivity of ideal-tetrahedron volume with D(real) = 0 stated as the boundary case, and explicitly does not infer non-vanishing in P_n/P_{n-1}. Proof also says the Lean context assumes the non-vanishing."
+      },
+      {
+        "field_hash": {
+          "md": "565b3a7ae758",
+          "ts": "08fac917cdc4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:19:15.000Z",
+        "reviewed_sha": "f916bc0eca6053d6b73ef9bec66ee00cf35db823",
+        "notes": "Objections no longer apply to the current statement, which is restricted to non-real z_K and to n = 2 for the regulator: the proof derives r_2 >= 1 for any non-real z_K and applies Borel's rank formula (n even: r_2; n odd: r_1 + r_2) to every F, argues D(z_K) != 0 from positivity of ideal-tetrahedron volume with D(real) = 0 as the boundary case, and does not infer non-vanishing in P_n/P_{n-1}. Proof says the Lean context assumes the non-vanishing."
       }
     ],
     "da-lean-narrative-divergence": [

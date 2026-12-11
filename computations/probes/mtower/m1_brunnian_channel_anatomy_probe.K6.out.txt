@@ -1,0 +1,6 @@
+3H k=1: split x=0.25667 | real coupler x=0.15179 cancel=1.0 S2 ratio=0.876 | polar coupler x=0.2513 cancel=1.0 S2 ratio=0.9922
+3H k=2: split x=0.20686 | real coupler x=2.5441e-5 cancel=0.01553 S2 ratio=47.33 | polar coupler x=0.15354 cancel=0.9959 S2 ratio=0.8238
+3H k=3: split x=0.40077 | real coupler x=0.0009772 cancel=0.06585 S2 ratio=1.287e+10 | polar coupler x=0.11595 cancel=1.0 S2 ratio=0.3056
+3H k=4: split x=0.69435 | real coupler x=0.00087511 cancel=0.05623 S2 ratio=1.236e+21 | polar coupler x=0.017034 cancel=0.1959 S2 ratio=0.1482
+3H k=5: split x=0.84956 | real coupler x=0.00059874 cancel=0.04638 S2 ratio=6.515e+32 | polar coupler x=0.18147 cancel=0.4943 S2 ratio=0.1489
+3H k=6: split x=0.85591 | real coupler x=0.00042818 cancel=0.04061 S2 ratio=4.028e+45 | polar coupler x=0.091921 cancel=0.3998 S2 ratio=0.09463

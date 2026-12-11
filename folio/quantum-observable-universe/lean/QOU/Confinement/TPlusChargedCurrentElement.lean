@@ -60,7 +60,7 @@ open Matrix
 variable {K : Type*} [Field K]
 
 /-- `h = q − q⁻¹`. -/
-def hh (q : K) : K := QOU.Core.QStep.stepTwo q q⁻¹
+def hh (q : K) : K := QStep.stepTwo q q⁻¹
 /-- `[2] = q + q⁻¹`. -/
 def b2 (q : K) : K := q + q⁻¹
 

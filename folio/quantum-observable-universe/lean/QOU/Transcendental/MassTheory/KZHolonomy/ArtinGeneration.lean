@@ -1,5 +1,6 @@
 import QOU.Transcendental.MassTheory.KZHolonomy.ConfRegions
 import QOU.Transcendental.MassTheory.KZHolonomy.ConfGeneric
+import QOU.Core.KZConfRegionsOrder
 
 /-!
 # The permuted half-turns generate the fundamental groupoid of `Conf_{m+1}(ℂ)`
@@ -28,14 +29,17 @@ discharges the hypothesis `hgen` of `kz_gauge_of_braid_conj` (`kz_gauge_of_braid
    lemma over the cover by small balls finishes the proof.
 
 No fibration of configuration spaces is used.
+
+The permutation lemma `mul_swap_swap` lives in `QOU.Core.KZConfRegionsOrder`; the configuration
+geometry over `ℂ` (segments, balls, real-part orders) stays here.
 -/
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
-namespace QOU.Mass.KZHolonomy
+namespace KZHolonomy
 
-open Set CategoryTheory QOU.MathlibExt QOU.MathlibExt.Braid Metric
+open Set CategoryTheory QOU.MathlibExt _root_.MathlibExt QOU.MathlibExt.Braid Metric
 
 variable {m : ℕ}
 
@@ -141,10 +145,6 @@ lemma basePt_mem_conf (π : Equiv.Perm (Fin (m + 1))) : basePt π ∈ confSet (m
 
 /-- The base configuration `p_π` as a point of `Conf`. -/
 def bp (π : Equiv.Perm (Fin (m + 1))) : confSet (m + 1) := ⟨basePt π, basePt_mem_conf π⟩
-
-lemma mul_swap_swap (τ : Equiv.Perm (Fin (m + 1))) (j : Fin m) :
-    τ * Equiv.swap j.castSucc j.succ * Equiv.swap j.castSucc j.succ = τ := by
-  rw [mul_assoc, Equiv.swap_mul_self, mul_one]
 
 lemma basePt_inv_mem_region (τ : Equiv.Perm (Fin (m + 1))) (j : Fin m) :
     basePt τ⁻¹ ∈ region τ j := (mem_region_of_reSorted (reSorted_basePt τ) j).1
@@ -289,7 +289,7 @@ theorem generic_path_mem (hm : 0 < m) {a b : confSet (m + 1)} (P : Path a b)
       (halfTurnGen m).arrows (FundamentalGroupoid.mk (baseOf a))
         (FundamentalGroupoid.mk (baseOf b)) := by
   have key := Subgroupoid.mem_of_locally
-    (QOU.MathlibExt.Subgroupoid.conjAnchor (halfTurnGen m) (fun x => FundamentalGroupoid.mk (baseOf x.as))
+    (MathlibExt.Subgroupoid.conjAnchor (halfTurnGen m) (fun x => FundamentalGroupoid.mk (baseOf x.as))
       (fun x => pathHom (anchorPath x.as)))
     (fun i : Equiv.Perm (Fin (m + 1)) × Fin m =>
       (Subtype.val ⁻¹' region i.1 i.2 : Set (confSet (m + 1))))
@@ -415,7 +415,7 @@ theorem artin_generation (hm : 0 < m)
     q ∈ (Subgroupoid.generated (halfTurnArrows m)).arrows _ _ := by
   refine Quotient.inductionOn q fun γ => ?_
   have key := Subgroupoid.mem_of_locally
-    (QOU.MathlibExt.Subgroupoid.conjAnchor (halfTurnGen m) (fun x => FundamentalGroupoid.mk (baseOf (hatC hm x.as)))
+    (MathlibExt.Subgroupoid.conjAnchor (halfTurnGen m) (fun x => FundamentalGroupoid.mk (baseOf (hatC hm x.as)))
       (fun x => anchor2 hm x.as))
     (fun c : confSet (m + 1) => (Subtype.val ⁻¹' ball (c : Fin (m + 1) → ℂ)
       (dC (c : Fin (m + 1) → ℂ) / 4) : Set (confSet (m + 1))))
@@ -500,4 +500,4 @@ theorem kz_gauge_of_braid_conj' {A : Type*} [NormedRing A] [NormedAlgebra ℂ A]
           (ContinuousLinearMap.mul ℝ A (g y)) ∘L kzForm ρ κ c y) y :=
   kz_gauge_of_braid_conj ρ κ c ρ₂ h₂ hω₂ U₂ hU₂ (artin_generation hm) c₀ hc
 
-end QOU.Mass.KZHolonomy
+end KZHolonomy

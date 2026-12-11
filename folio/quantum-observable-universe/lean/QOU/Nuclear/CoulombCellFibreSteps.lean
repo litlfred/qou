@@ -23,7 +23,9 @@ Generic field. No numerals from measurement.
 
 namespace QOU.Nuclear.CoulombCellFibreSteps
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
+
+local notation "inv" => Ring.inverse
 
 /-- Holonomy of `n` meridian turns: each turn multiplies by `q`. -/
 def stepHolonomy (q : R) : ℕ → R
@@ -43,25 +45,30 @@ theorem stepHolonomy_add (q : R) (m n : ℕ) :
 /-- Coulomb energy scales as `1/c`, so moving the cell from `m` steps to `m + k` steps divides
 the Coulomb energy by `q^k`. Unconditional: this is what the step count controls. -/
 theorem coulomb_step_ratio (q K r : R) (m k : ℕ) :
-    K / (stepHolonomy q (m + k) * r) = (K / (stepHolonomy q m * r)) / q ^ k := by
-  rw [stepHolonomy_add, stepHolonomy_eq_pow q k, div_div, mul_right_comm]
+    K * inv (stepHolonomy q (m + k) * r) = (K * inv (stepHolonomy q m * r)) * inv (q ^ k) := by
+  rw [stepHolonomy_add, stepHolonomy_eq_pow q k, Ring.mul_inverse_rev, Ring.mul_inverse_rev,
+    Ring.mul_inverse_rev]
+  ring
 
 /-- The light-cone reading `q²` against the bar-even reading `(q² + q⁻²)/2` (`cosh 2η`):
 for `q > 1` the light-cone value is strictly larger, so the two readings are different
 numbers and the fork is real. Ordered field (archimedean side of the wall). -/
-theorem lightcone_gt_barEven {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
-    (q : F) (hq : 1 < q) : (q ^ 2 + (q ^ 2)⁻¹) / 2 < q ^ 2 := by
+theorem lightcone_gt_barEven {F : Type*} [CommRing F] [LinearOrder F] [IsStrictOrderedRing F]
+    (q : F) (hq : 1 < q) (hqu : IsUnit q) : q ^ 2 + Ring.inverse (q ^ 2) < 2 * q ^ 2 := by
   have h0 : 0 < q := lt_trans zero_lt_one hq
   have hq2 : 1 < q ^ 2 := one_lt_pow₀ hq (by norm_num)
-  have hinv : (q ^ 2)⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq2
+  have e := Ring.mul_inverse_cancel _ (hqu.pow 2)
+  have hpos : 0 < Ring.inverse (q ^ 2) :=
+    pos_of_mul_pos_right (by rw [e]; exact one_pos) (by positivity)
+  have hinv : Ring.inverse (q ^ 2) < 1 := by nlinarith
   linarith
 
 /-- **Conjecture (no instance).** The cell coefficient `c` is the holonomy of the unknot's
 meridian steps in the exceptional divisor, and that step count is two. -/
-class CellFibreSteps (R : Type*) [Field R] where
+class CellFibreSteps (R : Type*) [CommRing R] where
   /-- the aether parameter -/
   q : R
-  q_ne : q ≠ 0
+  q_ne : IsUnit q
   /-- number of meridian steps the nucleon's unknot takes inside the divisor -/
   steps : ℕ
   /-- the cell coefficient in `R_A = c · λ̄_π · A^{1/3}` -/
@@ -78,23 +85,21 @@ theorem c_eq_sq [h : CellFibreSteps R] : h.c = h.q ^ 2 := by
 /-- The two-step cell lies on the boost hyperbola at doubled rapidity:
 `c + c⁻¹ = (q + q⁻¹)² − 2`. -/
 theorem c_add_inv [h : CellFibreSteps R] :
-    h.c + h.c⁻¹ = (h.q + h.q⁻¹) ^ 2 - 2 := by
-  rw [c_eq_sq]
-  have := h.q_ne
-  field_simp
-  ring
+    h.c + inv h.c = (h.q + inv h.q) ^ 2 - 2 := by
+  rw [c_eq_sq, ← Ring.inverse_pow]
+  have e := Ring.mul_inverse_cancel _ h.q_ne
+  linear_combination (-2 : R) * e
 
 /-- Its bar-odd part factors through one step: `c − c⁻¹ = (q + q⁻¹)(q − q⁻¹)`. -/
 theorem c_sub_inv [h : CellFibreSteps R] :
-    h.c - h.c⁻¹ = (h.q + h.q⁻¹) * (h.q - h.q⁻¹) := by
-  rw [c_eq_sq]
-  have := h.q_ne
-  field_simp
+    h.c - inv h.c = (h.q + inv h.q) * (h.q - inv h.q) := by
+  rw [c_eq_sq, ← Ring.inverse_pow]
   ring
 
 /-- Any Coulomb energy `K / (c · r)` on the cell is the `c = 1` energy divided by `q²`. -/
 theorem coulomb_scale [h : CellFibreSteps R] (K r : R) :
-    K / (h.c * r) = (K / r) / h.q ^ 2 := by
-  rw [c_eq_sq, div_div, mul_comm]
+    K * inv (h.c * r) = (K * inv r) * inv (h.q ^ 2) := by
+  rw [c_eq_sq, Ring.mul_inverse_rev]
+  ring
 
 end QOU.Nuclear.CoulombCellFibreSteps

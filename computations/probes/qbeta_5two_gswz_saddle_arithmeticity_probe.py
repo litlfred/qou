@@ -137,13 +137,9 @@ def main() -> int:
     cubic = xs**3 - 2 * xs**2 + 3 * xs - 1
     disc = sp.discriminant(cubic, xs)
     g1_disc = disc == -23
-    roots = mp.polyroots([1, -2, 3, -1], maxsteps=200, extraprec=200)
+    from exact_algebraic import all_roots_mp  # exact: Z-poly + CRootOf cut (qou-sdx8)
     # order: real root first, then the geometric (Im > 0), then its conjugate
-    r_real = [r for r in roots if abs(mp.im(r)) < mp.mpf(10) ** (-DPS + 20)]
-    r_cplx = [r for r in roots if r not in r_real]
-    xi0 = mp.mpf(mp.re(r_real[0]))
-    xi1 = [r for r in r_cplx if mp.im(r) > 0][0]
-    xi2 = [r for r in r_cplx if mp.im(r) < 0][0]
+    xi0, xi1, xi2 = all_roots_mp([1, -2, 3, -1])
     emb = [mp.mpc(xi0), xi1, xi2]
     vieta = max(abs(sum(emb) - 2),
                 abs(emb[0] * emb[1] + emb[0] * emb[2] + emb[1] * emb[2] - 3),

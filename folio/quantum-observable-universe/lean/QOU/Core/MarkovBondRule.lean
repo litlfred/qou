@@ -128,7 +128,7 @@ theorem eq_markovZ_iff {q z : R} (h : IsUnit (q ^ 2 + 1)) :
 
 /-- `h = q - q⁻¹`, the coefficient carried by a neutron-neutron bond letter
     (`σ_g - h·I`, whose eigenvalues are those of `σ_g⁻¹`). -/
-noncomputable def hq (q : R) : R := QOU.Core.QStep.stepTwo q (Ring.inverse q)
+noncomputable def hq (q : R) : R := QStep.stepTwo q (Ring.inverse q)
 
 /-- The leading flavour split `f = (q-1)²(1 - q⁻⁴)/3` — `Δm/M_N`, the
     proton-neutron mass split (`conj:flavor-split-aether-mass`). -/
@@ -180,7 +180,7 @@ theorem markovZ_sub_h {q : R} (hq0 : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
   have hw : (q ^ 2 + 1) * w = 1 := Ring.mul_inverse_cancel _ h2
   have hbar : Ring.inverse (qi ^ 2 + 1) = q ^ 2 * w :=
     inverse_eq_of_mul_eq_one (by linear_combination w * (q * qi + 1) * h1 + hw)
-  rw [markovZ, markovZ, hbar, hq, QOU.Core.QStep.stepTwo]
+  rw [markovZ, markovZ, hbar, hq, QStep.stepTwo]
   linear_combination (q - qi) * hw + (q * w - qi * w * (qi * q + 1)) * h1
 
 /-- **`P` is the interface's Markov weight, scaled by `12`, denominators cleared.**
@@ -193,7 +193,7 @@ theorem mirrorP_eq_twelve {q : R} (hq0 : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
   set w := Ring.inverse (q ^ 2 + 1)
   have h1 : q * qi = 1 := Ring.mul_inverse_cancel q hq0
   have hw : (q ^ 2 + 1) * w = 1 := Ring.mul_inverse_cancel _ h2
-  rw [mirrorP, markovZ, dIfaceTwelve, hq, QOU.Core.QStep.stepTwo]
+  rw [mirrorP, markovZ, dIfaceTwelve, hq, QStep.stepTwo]
   linear_combination
     (q ^ 2 + 1) * (q ^ 7 * qi ^ 3 - q ^ 6 * qi ^ 4 - 2 * q ^ 6 * qi ^ 3 + q ^ 6 * qi ^ 2
       + q ^ 6 + 2 * q ^ 5 * qi ^ 4 - 2 * q ^ 5 * qi ^ 2 + q ^ 5 * qi - 2 * q ^ 5
@@ -270,7 +270,7 @@ theorem markovZ_eq_div (q : K) : markovZ q = q ^ 3 / (q ^ 2 + 1) := by
   rw [markovZ, Ring.inverse_eq_inv, div_eq_mul_inv]
 
 theorem hq_eq (q : K) : hq q = q - q⁻¹ := by
-  rw [hq, Ring.inverse_eq_inv, QOU.Core.QStep.stepTwo]
+  rw [hq, Ring.inverse_eq_inv, QStep.stepTwo]
 
 theorem flavorSplit_eq_div (q : K) :
     flavorSplit q = (q - 1) ^ 2 * (1 - q⁻¹ ^ 4) / 3 := by

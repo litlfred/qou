@@ -11,19 +11,16 @@
   ],
   "label": "sim:viz-particle-network",
   "kind": "simulator",
-  "title": "QOU Evolving Particle & Vortex Network Visualizer (Rust/WASM)",
+  "title": "Networks and braid-word reconnection on a finite ring (Rust/WASM)",
   "uses": [
-    "papers/visualizer/blocks/def-viz-particle-network"
-  ],
-  "cites": [
-    "references/enciso2017",
-    "references/scheeler2014"
+    "papers/quantum-observable-universe/blocks/def-electrical-network",
+    "papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure"
   ],
   "tags": [
     "visualizer",
     "particle-network",
     "vortex-reconnection",
-    "huygens",
+    "braid",
     "simulation"
   ],
   "text": "viz-particle-network-sim.md",

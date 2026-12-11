@@ -167,20 +167,41 @@ section Conjectures
 
 variable {R K : Type*} [CommRing R] [CommRing K]
 
-/-- **Conjecture C9-F (saddle factorisation).** The connected 9-strand saddle weights before and
-after the transition are quark · lepton · `κ` with a common coupling `κ`, the quark weights are
-the core weights (`Z_p = q²·Z_n`, proved in `epsPc_eq_sq_mul_epsNc` whenever they are units), and
-the lepton weights are equal (proved in `lepton_minimal_words_equal_trace` when both lepton words
-are cost-minimal). The conjectural content is that the connected saddle factorises at all, and
-that its release is the 9-strand pole energy minus the split threshold. -/
-class NineStrandSaddleFactorises (L : UnitLog R K) (Λ : K) (q : Rˣ) (ΔF : K) : Prop where
-  factorises : ∃ κ Zn ZΩ Zp ZL : Rˣ, Zp = q ^ 2 * Zn ∧ ZL = ZΩ ∧
-    ΔF = kmsEnergy L Λ (Zn * ZΩ * κ) - kmsEnergy L Λ (Zp * ZL * κ)
+/-- The K-weight `q^(2u)·q^(−n)` of a sector with `u` up strands out of `n`. -/
+def kWeight (q : Rˣ) (u n : ℕ) : Rˣ := q ^ (2 * u) * q⁻¹ ^ n
 
-/-- **Conjecture C9-H (the Hopf quantum is carried through).** The electron's Hopf-link quantum
-is present before the transition (in the down strand) and after it (as the asymptotic electron),
-so the model mass difference of the nucleons is the electron rest energy plus the core release:
-`m_n − m_p = m_e + ΔF`. Without it, the log law reads the nucleon-only release as `m_n − m_p`
+theorem kWeight_p_eq_sq_mul_n (q : Rˣ) : kWeight q 2 3 = q ^ 2 * kWeight q 1 3 := by
+  unfold kWeight
+  rw [show 2 * 2 = 2 + 2 * 1 by rfl, pow_add, mul_assoc]
+
+/-- **The pinned release.** The KMS free-energy drop from the neutron core sector (1 up strand of
+3) to the proton core sector (2 up of 3) is `2Λ·L(q)`. -/
+theorem pinned_release (L : UnitLog R K) (Λ : K) (q : Rˣ) :
+    kmsEnergy L Λ (kWeight q 1 3) - kmsEnergy L Λ (kWeight q 2 3) = 2 * Λ * L q := by
+  unfold kmsEnergy
+  rw [kWeight_p_eq_sq_mul_n]
+  simp only [L.map_mul, L.map_pow]
+  push_cast
+  ring
+
+/-- **Conjecture C9-F (saddle factorisation, weights pinned).** Owner card 2026-12-04 (16:40Z),
+*"Pin saddle weights in C9-F"*. The nine-strand release `ΔF` is the KMS free-energy drop of the
+saddle whose weights are pinned: the quark weights are the fixed core sectors, `kWeight q 1 3`
+(neutron, 1 up of 3) before and `kWeight q 2 3` (proton, 2 up of 3) after; the common core trace
+`t_c` and coupling `κ` are normalised to `1` (they cancel, `nine_strand_release`); and the lepton
+sector is graded by charge, so the neutral six-strand vacuum before and the neutral `e⁻ν̄` pair
+after both have weight `1` (`neutral_lepton_pair_kms_weight_eq_one`). The previous form
+quantified over all weights, and `BetaDecayConjectureAudit.saddleFactorises_iff` showed it said
+nothing beyond `ΔF = 2Λ·L(q)`. Pinned, the content is visible: it is the choice of grading. Under
+uniform K-weighting of every sector the same saddle releases the lepton trace ratio instead
+(`uniform_release_eq_lepton_ratio`). -/
+class NineStrandSaddleFactorises (L : UnitLog R K) (Λ : K) (q : Rˣ) (ΔF : K) : Prop where
+  factorises : ΔF = kmsEnergy L Λ (kWeight q 1 3) - kmsEnergy L Λ (kWeight q 2 3)
+
+/-- **Conjecture C9-H (the release is the Q-value).** Restated 2026-12-04 (owner card, with the
+C9-F pin): `Q_β = ΔF`, i.e. `m_n − m_p = m_e + ΔF` (`BetaDecayConjectureAudit.hopfQuantum_iff`).
+Reading: the electron's Hopf-link quantum is present before the transition (in the down strand)
+and after it (as the asymptotic electron). Without it, the log law reads the nucleon-only release as `m_n − m_p`
 (owner ruling 2026-11-28). -/
 class NineStrandHopfQuantum (mn mp me ΔF : K) : Prop where
   carried : mn - mp = me + ΔF
@@ -194,8 +215,8 @@ def qValue (mn mp me : K) : K := mn - (mp + me + 0)
 theorem qbeta_eq_release (L : UnitLog R K) (Λ : K) (q : Rˣ) (mn mp me ΔF : K)
     [hF : NineStrandSaddleFactorises L Λ q ΔF] [hH : NineStrandHopfQuantum mn mp me ΔF] :
     qValue mn mp me = 2 * Λ * L q := by
-  obtain ⟨κ, Zn, ZΩ, Zp, ZL, hp, hl, hΔ⟩ := hF.factorises
-  have hrel := nine_strand_release L Λ q κ Zn ZΩ Zp ZL hp hl
+  have hΔ := hF.factorises
+  have hrel := pinned_release L Λ q
   have hc := hH.carried
   unfold qValue
   linear_combination hc + hΔ + hrel
@@ -214,8 +235,8 @@ The two readings differ by exactly `m_e`; C9-H is what decides between them. -/
 theorem qbeta_without_hopf (L : UnitLog R K) (Λ : K) (q : Rˣ) (mn mp me ΔF : K)
     [hF : NineStrandSaddleFactorises L Λ q ΔF] (hlog : mn - mp = ΔF) :
     qValue mn mp me = 2 * Λ * L q - me := by
-  obtain ⟨κ, Zn, ZΩ, Zp, ZL, hp, hl, hΔ⟩ := hF.factorises
-  have hrel := nine_strand_release L Λ q κ Zn ZΩ Zp ZL hp hl
+  have hΔ := hF.factorises
+  have hrel := pinned_release L Λ q
   unfold qValue
   linear_combination hlog + hΔ + hrel
 
@@ -233,9 +254,6 @@ trace ratio alone; in particular the quark `q²` of `epsPc_eq_sq_mul_epsNc` drop
 section UniformKWeight
 
 variable {R K : Type*} [CommRing R] [CommRing K]
-
-/-- The K-weight `q^(2u)·q^(−n)` of a sector with `u` up strands out of `n`. -/
-def kWeight (q : Rˣ) (u n : ℕ) : Rˣ := q ^ (2 * u) * q⁻¹ ^ n
 
 theorem kWeight_mul (q : Rˣ) (u₁ n₁ u₂ n₂ : ℕ) :
     kWeight q u₁ n₁ * kWeight q u₂ n₂ = kWeight q (u₁ + u₂) (n₁ + n₂) := by
@@ -288,10 +306,6 @@ factors have equal log-weight, and a lepton weight that carries the conserved K-
 section ExtraRule
 
 variable {R K : Type*} [CommRing R] [CommRing K]
-
-theorem kWeight_p_eq_sq_mul_n (q : Rˣ) : kWeight q 2 3 = q ^ 2 * kWeight q 1 3 := by
-  unfold kWeight
-  rw [show 2 * 2 = 2 + 2 * 1 by rfl, pow_add, mul_assoc]
 
 /-- **Release decomposition.** Fixed-sector core, arbitrary lepton factors. -/
 theorem release_decomposition (L : UnitLog R K) (Λ : K) (q κ tc ZΩ ZL : Rˣ) :

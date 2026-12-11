@@ -17,8 +17,12 @@ even `k`. -/
 theorem pair42_all_odd_fail_window (q : ℝ) (hq : 1 < q)
     (hlo : (Real.sqrt 19 - 3) / 2 ≤ (q - q⁻¹) ^ 2) (_hhi : (q - q⁻¹) ^ 2 ≤ Real.sqrt 3 - 1)
     {k : ℕ} (he : Even k) :
-    Matrix.trace (pairPrefix q q⁻¹ * bondS6D2 q q⁻¹ ^ (k + 1)) < 0 :=
-  pair42_all_odd_fail_algebraic_window q (Real.sqrt 19) hq (Real.sqrt_nonneg 19)
-    (Real.sq_sqrt (by norm_num)) hlo he
+    Matrix.trace (pairPrefix q q⁻¹ * bondS6D2 q q⁻¹ ^ (k + 1)) < 0 := by
+  have hq0 : q ≠ 0 := by positivity
+  have h := pair42_all_odd_fail_algebraic_window (isUnit_iff_ne_zero.mpr two_ne_zero)
+    (Units.mk0 q hq0) (Real.sqrt 19) (Real.sqrt_nonneg 19) (Real.sq_sqrt (by norm_num))
+    (by simp only [Units.val_inv_eq_inv_val, Units.val_mk0, Ring.inverse_eq_inv',
+          ← div_eq_mul_inv]; exact hlo) he
+  simpa only [Units.val_inv_eq_inv_val, Units.val_mk0] using h
 
 end QOU.Mass.PairOddWindow

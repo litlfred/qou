@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-delta-lambda-dt-index-unification"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-mirror-baseline-cancellation"
+  ],
   "tags": [
     "delta-lambda",
     "mirror-pair",
@@ -23,7 +26,8 @@
     "z-correction",
     "writhe"
   ],
-  "leanRef": "qou:QOU.BraidKnot.mirror_baseline_cancels",
+  "leanRef": "qou:QOU.BraidKnot.mirror_baseline_cancellation_complete",
   "text": "mirror-baseline-cancellation.md",
+  "leanSource": "mirror-baseline-cancellation.lean",
   "provenance": "authored"
 }

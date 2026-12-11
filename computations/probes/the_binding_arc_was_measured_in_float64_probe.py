@@ -144,6 +144,9 @@ as exact. The float64 12-ordering sweep at A=5 is not re-run either: its sign
 claim is covered by the two exact orderings, its ratio range is not.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import sys
 import time
@@ -381,7 +384,7 @@ def main() -> int:
         print(f"  [{'ok ' if ok else 'FAIL'}] {name}")
 
     print(__doc__.split("\n")[0])
-    print(f"\nbackend {BACKEND} at {BITS} bits (~{BITS * 0.30103:.0f} digits)")
+    print(f"\nbackend {BACKEND} at {BITS} bits (~{BITS * _NI.LOG10_2:.0f} digits)")
 
     # ── §3.1 the q input, which is where the arc actually lost its digits ──
     print("\n" + "=" * 68)

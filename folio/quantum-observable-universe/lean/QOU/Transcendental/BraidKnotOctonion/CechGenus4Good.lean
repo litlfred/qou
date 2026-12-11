@@ -47,7 +47,7 @@ refinements that `toCech_bijective_of_good` needs.
 
 open CategoryTheory TopologicalSpace
 
-namespace QOU.CentralExtension.Cech
+namespace CentralExtension.Cech
 
 open CechGerbe
 
@@ -255,4 +255,4 @@ theorem genus4_kummer_trivial_iff (n : ℕ) [NeZero n] (𝒰 : Cover.{0} (⊤ : 
 
 end Genus4
 
-end QOU.CentralExtension.Cech
+end CentralExtension.Cech

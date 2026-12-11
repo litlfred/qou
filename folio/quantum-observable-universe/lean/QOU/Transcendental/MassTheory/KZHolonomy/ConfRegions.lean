@@ -2,6 +2,7 @@ import QOU.Transcendental.MassTheory.KZHolonomy.BraidGauge
 import QOU.Transcendental.MathlibExt.PathLebesgue
 import Mathlib.Data.Fin.Tuple.Sort
 import Mathlib.Data.Prod.Lex
+import QOU.Core.KZConfRegionsOrder
 
 /-!
 # Star-shaped regions of `Conf_{m+1}(ℂ)` around the half-turns
@@ -21,11 +22,14 @@ Every configuration `z` has a unique *lexicographic order* `σ_z`: the permutati
 (`lexSorted`).  A configuration in `region τ j` is lexicographically sorted by `τ` or by `τ s_j`
 (`lexSorted_of_mem_region`), and a configuration whose real parts are strictly sorted by `σ` lies in
 `region σ j` and `region (σ s_j) j` for every `j` (`mem_region_of_reSorted`).
+
+The permutation lemma `swap_lt_swap` lives in `QOU.Core.KZConfRegionsOrder`; the configuration
+geometry over `ℂ` (real-part order, slits, star-convexity) stays here.
 -/
 
 set_option autoImplicit false
 
-namespace QOU.Mass.KZHolonomy
+namespace KZHolonomy
 
 open Set Complex
 
@@ -264,19 +268,6 @@ lemma ReSorted.lexSorted {z : Fin (m + 1) → ℂ} {σ : Equiv.Perm (Fin (m + 1)
     (h : ReSorted z σ) : LexSorted z σ := fun _ _ hab =>
   (lexKey_lt_iff _ _ _).2 (Or.inl (h hab))
 
-/-- The adjacent transposition preserves every strict inequality except its own. -/
-lemma swap_lt_swap (j : Fin m) {k l : Fin (m + 1)} (hkl : k < l)
-    (hns : ¬ (k = j.castSucc ∧ l = j.succ)) :
-    Equiv.swap j.castSucc j.succ k < Equiv.swap j.castSucc j.succ l := by
-  have hcs : ((j.castSucc : Fin (m + 1)) : ℕ) = j := rfl
-  have hsu : ((j.succ : Fin (m + 1)) : ℕ) = j + 1 := rfl
-  rw [Equiv.swap_apply_def, Equiv.swap_apply_def]
-  have hkl' : (k : ℕ) < l := hkl
-  have hns' : ¬ ((k : ℕ) = j ∧ (l : ℕ) = j + 1) := fun ⟨h1, h2⟩ =>
-    hns ⟨Fin.ext (h1.trans hcs.symm), Fin.ext (h2.trans hsu.symm)⟩
-  split_ifs with h1 h2 h3 h4 h5 h6 h7 h8 <;>
-    simp only [Fin.lt_iff_val_lt_val, Fin.ext_iff, hcs, hsu] at * <;> omega
-
 lemma mem_region_of_reSorted {z : Fin (m + 1) → ℂ} {σ : Equiv.Perm (Fin (m + 1))}
     (h : ReSorted z σ) (j : Fin m) :
     z ∈ region σ j ∧ z ∈ region (σ * Equiv.swap j.castSucc j.succ) j := by
@@ -333,4 +324,4 @@ theorem lexSorted_of_mem_region {τ : Equiv.Perm (Fin (m + 1))} {j : Fin m}
         rw [e1, e2] at hkl
         exact absurd hkl (not_lt.2 (Fin.castSucc_lt_succ j).le)))
 
-end QOU.Mass.KZHolonomy
+end KZHolonomy

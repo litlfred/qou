@@ -200,6 +200,43 @@ theorem V_sq_neg_one_iff {q qi : R} (h : q * qi = 1) :
     rw [hp, mul_zero, neg_zero, zero_smul] at hC
     exact eq_neg_of_add_eq_zero_left hC
 
+/-! ### The letter in the rational model
+
+`σ₁ ↦ [[q, 1], [0, −q⁻¹]]`, `σ₂ ↦ [[−q⁻¹, 0], [1, q]]`; then `V = σ₁σ₂⁻¹` is `Vmat`, with
+`tr V = −q⁻² Φ₁₂(q)` and `det V = 1`. -/
+
+/-- `σ₁` in the rational model of the `(2,1)` block. -/
+def sig1 (q qi : R) : Matrix (Fin 2) (Fin 2) R := !![q, 1; 0, -qi]
+
+/-- `σ₂` in the rational model of the `(2,1)` block. -/
+def sig2 (q qi : R) : Matrix (Fin 2) (Fin 2) R := !![-qi, 0; 1, q]
+
+/-- The inverse of `σ₂`. -/
+def sig2inv (q qi : R) : Matrix (Fin 2) (Fin 2) R := !![-q, 0; 1, qi]
+
+theorem sig2_mul_sig2inv {q qi : R} (h : q * qi = 1) : sig2 q qi * sig2inv q qi = 1 := by
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [sig2, sig2inv, Matrix.mul_apply, Fin.sum_univ_two] <;> linear_combination h
+
+theorem sig2inv_mul_sig2 {q qi : R} (h : q * qi = 1) : sig2inv q qi * sig2 q qi = 1 := by
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [sig2, sig2inv, Matrix.mul_apply, Fin.sum_univ_two] <;> linear_combination h
+
+/-- **`V = σ₁σ₂⁻¹`** in the rational model. -/
+theorem sig1_mul_sig2inv (q qi : R) : sig1 q qi * sig2inv q qi = Vmat q qi := by
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [sig1, sig2inv, Vmat, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+
+/-- **`tr V = −q⁻² Φ₁₂(q)`.** -/
+theorem Vmat_trace {q qi : R} (h : q * qi = 1) : (Vmat q qi).trace = -(qi ^ 2 * phi12 q) := by
+  simp [Vmat, Matrix.trace_fin_two, phi12]
+  linear_combination (q ^ 3 * qi + q ^ 2 - q * qi + 1 - 2) * h
+
+/-- **`det V = 1`.** -/
+theorem Vmat_det {q qi : R} (h : q * qi = 1) : (Vmat q qi).det = 1 := by
+  simp [Vmat, Matrix.det_fin_two]
+  linear_combination (q * qi + 1) * h
+
 end Phi12
 
 /-- `(ℤ/13, q = 2)`: `q`, `q − 1`, `q² + 1` are units (inverses `7`, `1`, `8`) and `Φ₁₂(2) = 0`. -/
@@ -218,10 +255,10 @@ theorem phi12_char_two {R : Type*} [CommRing R] (h2 : (2 : R) = 0) (q : R) :
     phi12 q = (q ^ 2 + q + 1) ^ 2 := by
   unfold phi12; linear_combination (-(q ^ 3) - 2 * q ^ 2 - q) * h2
 
-/-- At every ordered-field evaluation, `Φ₁₂(q) > 0`. -/
-theorem phi12_pos {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] (q : K) :
+/-- At every ordered-ring evaluation, `Φ₁₂(q) > 0` (`4 Φ₁₂ = (2q² − 1)² + 3`). -/
+theorem phi12_pos {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] (q : K) :
     0 < phi12 q := by
-  have : phi12 q = (q ^ 2 - 1 / 2) ^ 2 + 3 / 4 := by unfold phi12; ring
-  rw [this]; positivity
+  have : 4 * phi12 q = (2 * q ^ 2 - 1) ^ 2 + 3 := by unfold phi12; ring
+  nlinarith [sq_nonneg (2 * q ^ 2 - 1)]
 
 end QOU.MTower.KenyonLambdaDividedPower

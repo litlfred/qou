@@ -70,6 +70,7 @@ from qou_substrate.precision import fmt, set_compute_dps  # noqa: E402
 from qou_substrate.witness import WitnessBuilder, q0_comparison  # noqa: E402
 from meson_em_sinh_closed_form import alpha_em_inv_derived  # noqa: E402
 import qbeta_e0  # noqa: E402
+import molecular_angle_master_table as _mamt  # noqa: E402  (shared exact VSEPR routine)
 
 WORK_DPS: int = 95
 SERIALIZE_DPS: int = 80
@@ -176,15 +177,32 @@ def _mk_over_mpi_at(q: mpf) -> mpf:
 
 
 def _qbeta_base_mev_at(m_e: mpf, q: mpf) -> mpf:
-    """Conditional pivotal T^3 weight-trace base Q_beta(m_e, q) on Borromean V^3."""
+    """Conditional pivotal T^3 weight-trace base Q_beta(m_e, q) on Borromean V^3.
+
+    Per-state normalisation (owner rulings 2026-12-05: card
+    ``cmsg_01CLiYvjTLE97k3bqmy2GDQME7M5jDmrTtdWQQQr6e6fNF`` "Per-state expectation (/ dim W)",
+    and card ``cmsg_011bkBLBMGfXd4kzKFRJBWKuPTKzXm6bvwE7USSsfJUztR`` "Per-state, divide by 3"
+    for this row): each nucleon sector's K-weighted trace is divided by dim W = 3, not by the
+    Markov normalisation [2]^3 = (q^2+1)^3/q^3, so eps = ([2]^3/3) * eps_flavour(V^3). Same as
+    ``derived_masses.q_beta_scored_mev`` (default "per-state"); Lean
+    ``QOU.Nuclear.SectorStateNormalisation.perState_eq_share``. Still conditional on C1-C3
+    (``QOU.Nuclear.DecayConjectures``, classes with no instance).
+    """
     q2: mpf = q ** 2
     poly: mpf = (
         q ** 12 - mpf(3) * q ** 10 + mpf(3) * q ** 8 - mpf(5) * q ** 6
         + mpf(3) * q ** 4 - mpf(3) * q2 + mpf(1)
     )
     eps_flavour: mpf = abs((q2 - mpf(1)) * poly / (q ** 4 * (q2 + mpf(1)) ** 3))
-    e0_tower: mpf = qbeta_e0.canonical(q=q, m_e=m_e)
-    return eps_flavour * e0_tower
+    per_state: mpf = (q2 + mpf(1)) ** 3 / (mpf(3) * q ** 3)
+    # Unit: covariant n–p unit (owner 2026-12-07: premise H 20:15Z; "Wire K2, quantum [2]^2" 21:02Z),
+    # m_e*[2]^2/m_rw*tower. Same as derived_masses.q_beta_scored_mev (default unit "covariant").
+    e0_tower: mpf = qbeta_e0.covariant_np_unit(q=q, m_e=m_e)
+    # Reading R2 (owner card 2026-12-07 17:10Z, "R2: it is m_n - m_p"): the N33 functional
+    # is a sector-mass difference, so |eps|*Lambda is m_n - m_p and Q_beta = |eps|*Lambda - m_e.
+    # Audit docs/audits/2026-12-07-weak-amplitude-e0-narrowing.md. Same as
+    # derived_masses.q_beta_scored_mev (default reading "R2").
+    return per_state * eps_flavour * e0_tower - m_e
 
 
 def _tm_log_abs_skein(z_p: int, n_n: int, q: mpf) -> mpf:
@@ -233,56 +251,27 @@ def _tm_qbare_mev_at(z_p: int, n_n: int, m_e: mpf, q: mpf) -> mpf:
 
 
 def _vsepr_nh3_deg_at(q: mpf) -> mpf:
-    """Exact 80-dps C_{3v}-symmetric AX_3E_1 bond angle (3 bonds weight q, 1 lone weight q^3)."""
-    eps: mpf = mpf("1e-32")
+    """C_{3v} AX_3E_1 bond angle, closed form: c is the real root of 3Q(1+c)^3 - 8c^2 (Q = q^4),
+    by the real Cardano formula; cos(HNH) = (3c^2 - 1)/2. No root-finding.
 
-    def _energy(alpha: mpf) -> mpf:
-        return (
-            mpf(3) * (q ** 2) / (mp.sqrt(mpf(3)) * mp.sin(alpha))
-            + mpf(3) * (q ** 4) / mp.sqrt(mpf(2) * (mpf(1) + mp.cos(alpha)))
-        )
-
-    def _grad(alpha: mpf) -> mpf:
-        return (_energy(alpha + eps) - _energy(alpha - eps)) / (mpf(2) * eps)
-
-    alpha_star: mpf = mp.findroot(_grad, mpf("1.20"))
-    cos_theta: mpf = mpf(1) - mpf(3) * (mp.sin(alpha_star) ** 2) / mpf(2)
-    return mp.acos(cos_theta) * mpf(180) / mp.pi
+    Shared with molecular_angle_master_table (one exact routine).
+    """
+    c, _disc = _mamt.nh3_c(q)
+    return _mamt._deg(mp.acos((mpf(3) * c ** 2 - mpf(1)) / mpf(2)))
 
 
 def _vsepr_h2o_deg_at(q: mpf) -> mpf:
-    """Exact 80-dps C_{2v}-symmetric AX_2E_2 bond angle (2 bonds weight q, 2 lones weight q^3)."""
-    eps: mpf = mpf("1e-32")
-
-    def _energy(beta: mpf, gamma: mpf) -> mpf:
-        return (
-            (q ** 2) / (mpf(2) * mp.sin(beta))
-            + (q ** 6) / (mpf(2) * mp.sin(gamma))
-            + mpf(4) * (q ** 4) / mp.sqrt(mpf(2) * (mpf(1) + mp.cos(beta) * mp.cos(gamma)))
-        )
-
-    def _grad_b(beta: mpf, gamma: mpf) -> mpf:
-        return (_energy(beta + eps, gamma) - _energy(beta - eps, gamma)) / (mpf(2) * eps)
-
-    def _grad_g(beta: mpf, gamma: mpf) -> mpf:
-        return (_energy(beta, gamma + eps) - _energy(beta, gamma - eps)) / (mpf(2) * eps)
-
-    beta_star, _ = mp.findroot([_grad_b, _grad_g], (mpf("0.91"), mpf("1.02")))
-    return mpf(2) * beta_star * mpf(180) / mp.pi
+    """C_{2v} AX_2E_2 bond angle, closed form: X = cos^2(HOH/2) is the real root of
+    48Q^2 X^3 + (-136Q^2+40Q-1) X^2 + (123Q^2+12Q) X - 36Q^2 (Q = q^4); cos(HOH) = 2X - 1."""
+    X, _disc = _mamt.h2o_X(q)
+    return _mamt._deg(mp.acos(mpf(2) * X - mpf(1)))
 
 
 def _vsepr_c2h4_deg_at(q: mpf) -> mpf:
-    """Exact 80-dps C_{2v} planar AX_3 H-C-H angle (1 double weight q^2, 2 single weight q)."""
-    eps: mpf = mpf("1e-32")
-
-    def _energy(phi: mpf) -> mpf:
-        return (q ** 2) / (mpf(2) * mp.sin(phi)) + (q ** 3) / mp.cos(phi / mpf(2))
-
-    def _grad(phi: mpf) -> mpf:
-        return (_energy(phi + eps) - _energy(phi - eps)) / (mpf(2) * eps)
-
-    phi_star: mpf = mp.findroot(_grad, mpf("1.02"))
-    return mpf(2) * phi_star * mpf(180) / mp.pi
+    """Planar C_{2v} AX_3 H-C-H angle, closed form: s = sin(HCH/4) is the real root of
+    4q s^3 + 2s^2 - 1; HCH = 4 arcsin(s)."""
+    s, _disc = _mamt.c2h4_s(q)
+    return _mamt._deg(mpf(4) * mp.asin(s))
 
 
 def _load_ame_index() -> dict[tuple[int, int], dict[str, Any]]:
@@ -739,7 +728,7 @@ def compute_master_atlas() -> dict[str, Any]:
                 },
             })
 
-        # Cross-check VSEPR 80-dps symmetry-reduced angles against legacy Nelder-Mead witness
+        # Cross-check VSEPR angles against the molecular-angle-master-table witness (same exact routine)
         mol_witness_path = HERE / "molecular-angle-master-table.witness.json"
         mol_legacy = json.loads(mol_witness_path.read_text(encoding="utf-8"))["data"]["table"]
         nh3_diff = abs(obs["theta_nh3_deg"]["_mpf"]["pred"] - mpf(str(mol_legacy["NH3"]["predicted_deg"])))
@@ -837,9 +826,9 @@ def save_witness(res: dict[str, Any]) -> Path:
         nh3_d, h2o_d, c2h4_d = res["vsepr_legacy_diffs"]
         w.add_assertion(
             "vsepr_80dps_matches_legacy_within_nelder_mead_tol",
-            computed=bool(max(nh3_d, h2o_d, c2h4_d) < mpf("1e-3")),
+            computed=bool(max(nh3_d, h2o_d, c2h4_d) < mpf("1e-70")),
             expected=True,
-            source="Exact C_3v/C_2v 80-dps mpmath findroot angles agree with Nelder-Mead table within 1e-3 deg",
+            source="Atlas VSEPR angles agree with the molecular-angle-master-table witness (same closed-form routine, 100 dps) within 1e-70 deg",
         )
         mk_obs = res["_raw_obs"]["mk_over_mpi"]["_mpf"]
         w.add_assertion(
@@ -1019,7 +1008,7 @@ def render_annex_a_tables(res: dict[str, Any]) -> None:
             (
                 "$\\mathfrak{p}$ (proton, $\\mathcal{L}_1$)",
                 "Borromean $(\\sigma_0\\sigma_1^{-1})^3 \\in B_3$ ($\\mathrm{uud}$)",
-                "$m_e\\bigl[2(\\mathrm{Vol}(4_1)/\\hbar_{q_0}^2)F_{\\mathrm{Bor}}(q_0) - 12\\bigr]$; *Calibration Pin (Arm P)*",
+                "$m_e\\bigl[2(\\mathrm{Vol}(4_1)/\\hbar_{q_0}^2)F_{\\mathrm{Bor}}(q_0) - 12\\bigr]$; *Calibration Pin (Arm P); offset $12$ fitted*",
                 _pred_cell("atlas_m_p_MeV", "m_p_MeV", "MeV"),
                 "$938.27208943 \\pm 2.9 \\times 10^{-7}\\;\\mathrm{MeV}$ ([codata2022](#cite:codata2022))",
                 _pull_cell("m_p_MeV"),

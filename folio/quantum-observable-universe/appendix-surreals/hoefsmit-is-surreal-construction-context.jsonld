@@ -18,6 +18,9 @@
     "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-hoefsmit-is-surreal-construction",
+  "cites": [
+    "references/gonshor1986"
+  ],
   "tags": [
     "surreal",
     "hoefsmit",
