@@ -26,6 +26,7 @@ export default chapter({
         "discrete-quantum-pressure-madelung-factor",
         "tower-quantum-pressure",
         "field-sum-quantum-pressure",
+        "interacting-quantum-pressure",
         "group-like-quantum-stress",
         "group-like-quantum-stress-proof",
         "tower-quantum-pressure-pointer",

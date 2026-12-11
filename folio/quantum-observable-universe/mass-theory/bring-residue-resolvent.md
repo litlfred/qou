@@ -1,5 +1,5 @@
 *The :refterm[aether]{#aether} evaluation of the residue / Schwarz integral on
-:refterm[Bring's surface]{#brings-surface} around the simple pole of order $n$ of $\sigma$
+:refterm[Bring's surface]{#brings-surface} around the pole of order $n$ of $\sigma$
 on the torus knot $T(p, k)$ with $\alpha_{\text{shift}}(p, k) = n$
 yields the canonical resolvent form*
 

@@ -26,7 +26,10 @@ import _path_bridge  # noqa: F401, E402 — flat-namespace bridge
 from _precision import set_compute_dps  # noqa: E402
 
 # Module-level cache keyed by:
-# (q, dps, ab0, ab1, ab2, shape_in, c_in) -> {(shape_out, c_out): amplitude}
+# (q, dps, ab0, ab1, ab2, shape_in, c_in, max_rows) -> {(shape_out, c_out): amplitude}
+#
+# `max_rows` is in the key because a capped block drops the ≥(max_rows+1)-row
+# outputs an uncapped block keeps (2026-12-08, two-row preregistration).
 #
 # `q` AND the working precision are both part of the key (bean `qou-h3qk`).
 # They were both absent until 2026-09-04 while the body computes with `q`
@@ -60,7 +63,8 @@ def _q_key(q):
     return (mp.nstr(q, 50), mp.mp.dps)
 
 
-def get_h3_transitions(ab0, ab1, ab2, q, qi, shape_in, c_in, Dc):
+def get_h3_transitions(ab0, ab1, ab2, q, qi, shape_in, c_in, Dc,
+                       max_rows: int | None = None):
     """
     Compute and cache the 3-step fine-Bratteli transitions for a single nucleon (3 generators).
     The nucleon type is effectively defined by the alpha/beta tuples (ab0, ab1, ab2)
@@ -69,7 +73,7 @@ def get_h3_transitions(ab0, ab1, ab2, q, qi, shape_in, c_in, Dc):
     """
     # An Arb ball is not hashable (its alpha/beta are balls too), so a ball q
     # computes the block fresh; every other q keeps the cache.
-    key = None if type(q).__name__ == "arb" else (_q_key(q), ab0, ab1, ab2, shape_in, c_in)
+    key = None if type(q).__name__ == "arb" else (_q_key(q), ab0, ab1, ab2, shape_in, c_in, max_rows)
     if key is not None and key in _H3_TRANSITION_CACHE:
         return _H3_TRANSITION_CACHE[key]
 
@@ -84,7 +88,7 @@ def get_h3_transitions(ab0, ab1, ab2, q, qi, shape_in, c_in, Dc):
     # Step 1: ab0 (Junction generator)
     amp1 = defaultdict(int)
     alpha, beta = ab0
-    for (r, c) in _addable(shape_in):
+    for (r, c) in _addable(shape_in, max_rows):
         c_other = c - r
         f = alpha * D(c_other - c_in) + beta
         amp1[(_add(shape_in, (r, c)), c_other)] += f
@@ -93,7 +97,7 @@ def get_h3_transitions(ab0, ab1, ab2, q, qi, shape_in, c_in, Dc):
     amp2 = defaultdict(int)
     alpha, beta = ab1
     for (s1, c1), a1 in amp1.items():
-        for (r, c) in _addable(s1):
+        for (r, c) in _addable(s1, max_rows):
             c_other = c - r
             f = alpha * D(c_other - c1) + beta
             amp2[(_add(s1, (r, c)), c_other)] += a1 * f
@@ -102,7 +106,7 @@ def get_h3_transitions(ab0, ab1, ab2, q, qi, shape_in, c_in, Dc):
     amp3 = defaultdict(int)
     alpha, beta = ab2
     for (s2, c2), a2 in amp2.items():
-        for (r, c) in _addable(s2):
+        for (r, c) in _addable(s2, max_rows):
             c_other = c - r
             f = alpha * D(c_other - c2) + beta
             amp3[(_add(s2, (r, c)), c_other)] += a2 * f
@@ -113,7 +117,8 @@ def get_h3_transitions(ab0, ab1, ab2, q, qi, shape_in, c_in, Dc):
         _H3_TRANSITION_CACHE[key] = result
     return result
 
-def chi_all_lambda_reduced_block(word, n: int, *, dps: int = 50, q=None):
+def chi_all_lambda_reduced_block(word, n: int, *, dps: int = 50, q=None,
+                                 max_rows: int | None = None):
     """
     O(A) composition of cached H_3 blocks.
     Replaces the 1-generator-at-a-time loop in chi_monotone_transfer.
@@ -138,12 +143,15 @@ def chi_all_lambda_reduced_block(word, n: int, *, dps: int = 50, q=None):
     at `n = 3(Z+N)` — but the silence was a trap: it turned a correct Markov-step
     check at `H_4` into an apparent `0/0` degeneracy, which came within one step
     of retracting a correct result.
+
+    `max_rows` (default `None` = every λ ⊢ n) restricts the sweep to shapes
+    with at most that many rows; see `chi_monotone_transfer._addable`.
     """
     if mp.mp.dps < dps:
         mp.mp.dps = dps
     if n % 3 != 0:
         # Not the shape this kernel composes. Delegate rather than return zeros.
-        return chi_all_lambda(word, n, dps=dps, q=q)
+        return chi_all_lambda(word, n, dps=dps, q=q, max_rows=max_rows)
     if q is None:
         q = Q_MP
     qi = 1 / q
@@ -177,7 +185,7 @@ def chi_all_lambda_reduced_block(word, n: int, *, dps: int = 50, q=None):
             new_amp = defaultdict(int)
             alpha, beta = ab.get(g, _ident)
             for (shape, c_this), a in amp.items():
-                for (r, c) in _addable(shape):
+                for (r, c) in _addable(shape, max_rows):
                     c_other = c - r
                     f = alpha * D(c_other - c_this) + beta
                     new_amp[(_add(shape, (r, c)), c_other)] += a * f
@@ -196,7 +204,8 @@ def chi_all_lambda_reduced_block(word, n: int, *, dps: int = 50, q=None):
         
         new_amp = defaultdict(int)
         for (shape_in, c_in), a_in in amp.items():
-            trans = get_h3_transitions(ab0, ab1, ab2, q, qi, shape_in, c_in, Dc)
+            trans = get_h3_transitions(ab0, ab1, ab2, q, qi, shape_in, c_in, Dc,
+                                       max_rows)
             for (shape_out, c_out), f in trans.items():
                 new_amp[(shape_out, c_out)] += a_in * f
         amp = dict(new_amp)

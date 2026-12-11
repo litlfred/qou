@@ -103,17 +103,6 @@
       "scriptExists": true
     },
     {
-      "script": "computations/atom_level_wedderburn_tower.py",
-      "witnesses": [
-        "computations/atom-level-wedderburn-tower.witness.json"
-      ],
-      "blocks": [
-        "folio/quantum-observable-universe/mass-theory/e-infinity-page-identifications.ts",
-        "folio/quantum-observable-universe/mass-theory/schur-weyl-mass-decomposition.ts"
-      ],
-      "scriptExists": true
-    },
-    {
       "script": "computations/atomic_chirality_residue.py",
       "witnesses": [
         "computations/atomic-chirality-residue.witness.json"
@@ -2589,7 +2578,9 @@
         "computations/tr-m-atom-via-transfer.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-mass-binding-algorithms/hecke-gs-monotone-transfer.ts"
+        "folio/quantum-observable-universe/appendix-mass-binding-algorithms/hecke-gs-monotone-transfer.ts",
+        "folio/quantum-observable-universe/mass-theory/e-infinity-page-identifications.ts",
+        "folio/quantum-observable-universe/mass-theory/schur-weyl-mass-decomposition.ts"
       ],
       "scriptExists": true
     },
