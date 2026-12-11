@@ -2917,8 +2917,7 @@
    "field-tactic": 2
   },
   "QOU/MassTheory/FramingSpinOrbitDiracScale.lean": {
-   "field-class": 1,
-   "field-tactic": 8
+   "field-class": 1
   },
   "QOU/MassTheory/GGMAlternationOnset.lean": {
    "field-class": 1
@@ -3121,8 +3120,7 @@
    "field-tactic": 2
   },
   "QOU/MassTheory/NucleonSectorBurnsideCount.lean": {
-   "field-class": 3,
-   "field-tactic": 6
+   "field-class": 1
   },
   "QOU/MassTheory/NucleonSplittingLegendreCoulomb.lean": {
    "field-class": 1
@@ -3166,8 +3164,7 @@
    "field-tactic": 3
   },
   "QOU/MassTheory/PhotonPairIdleFactor.lean": {
-   "field-class": 1,
-   "field-tactic": 7
+   "field-class": 1
   },
   "QOU/MassTheory/PhotonPairNoFactor.lean": {
    "field-class": 1
