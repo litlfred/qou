@@ -516,7 +516,14 @@ def main() -> None:
             computed=all(r["passed"] for r in search.values()), expected=True,
             source="96 Halton starts per molecule, 30-dps mpmath descent",
         )
-    w.save()
+    # The builder's default block records the library's 70/60 settings; this
+    # producer computes at WORK_DPS and writes SERIAL_DIGITS, so say so.
+    w.save(extra={"precisionMetadata": {
+        "compute_dps": WORK_DPS,
+        "output_dps": SERIAL_DIGITS,
+        "guard_digits": WORK_DPS - SERIAL_DIGITS,
+        "truncation_bound": f"1e-{SERIAL_DIGITS}",
+    }})
     print("\nDone. Witness saved (molecular-angle-master-table).")
 
 
