@@ -16,7 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-categorical-connection-unique",
     "papers/quantum-observable-universe/blocks/def-categorical-connection",
-    "papers/quantum-observable-universe/blocks/prop-categorical-connection-exists"
+    "papers/quantum-observable-universe/blocks/prop-categorical-connection-exists",
+    "papers/quantum-observable-universe/blocks/prop-categorical-connection-exists-braided"
   ],
   "text": "categorical-connection-unique-proof.md",
   "provenance": "authored"

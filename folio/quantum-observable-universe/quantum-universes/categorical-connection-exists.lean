@@ -12,8 +12,10 @@ import Mathlib.LinearAlgebra.Dual.Defs
 `d : A → Ω[A⁄R]` satisfies the Leibniz rule, is universal among `R`-linear derivations,
 and its image spans `Ω[A⁄R]`.
 
-NOT proved: the braided, non-commutative case (`conj:categorical-connection-exists-braided`,
-bean qou-wsqv). `CategoricalConnection.exists` below is no longer a lean.ref and is not
+The non-commutative case (a monoid object of a preadditive monoidal category whose
+multiplication has a kernel) is `prop:categorical-connection-exists-braided`, proved by
+`QOU.CategoricalConnection.UniversalCalculus.universal_calculus` in
+`categorical-connection-exists-braided.lean`. `CategoricalConnection.exists` below is no longer a lean.ref and is not
 evidence for it: `QOU.CategoricalConnection` takes the right side of the Leibniz rule as a
 free field, so its witness (`Ω¹ := 𝟙`, `leibniz := rfl`) holds by construction.
 
