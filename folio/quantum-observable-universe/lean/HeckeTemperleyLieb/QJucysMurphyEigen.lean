@@ -50,7 +50,7 @@ theorem seminormalParam_weighted_cancel {K : Type*} [Field K] (q : K) (hq : q �
     rw [show (-2 * d : ℤ) = -(2 * d) by ring, zpow_neg]
   have hcd : q ^ (2 * (c + d)) = q ^ (2 * c) * q ^ (2 * d) := by
     rw [show (2 * (c + d) : ℤ) = 2 * c + 2 * d by ring, zpow_add₀ hq]
-  rw [seminormalParam, seminormalParam, hneg, hcd,
+  rw [seminormalParam_eq_div, seminormalParam_eq_div, hneg, hcd,
     show (-2 * -d : ℤ) = 2 * d by ring]
   -- make the two powers opaque; what is left is an identity in `x`, `y`, `q`
   set x := q ^ (2 * d) with hxdef

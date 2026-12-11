@@ -4,7 +4,7 @@ export default conjecture({
   label: "conj:q-logarithm-exists",
   renamedFrom: ["prop:q-logarithm-exists"],
   tracking: ["qou-6o9r"],
-  title: "Existence and uniqueness of the $q$-logarithm as the inverse series of $\exp_q$",
+  title: "Existence and uniqueness of the $q$-logarithm as the inverse series of $\\exp_q$",
   lean: { ref: "qou:QOU.QLogarithm.exists_in_shuffle_hopf",
     validation: "not_checked",
   },

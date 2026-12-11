@@ -19,8 +19,25 @@
         "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
         "severity": "minor",
         "evidence": "The quadratic and the recurrence agree: transfer_sq (expand, substitute sigma^2 = h sigma + 1) and transfer_pow_recurrence (multiply by T^n) over any CommRing, as the proof says. The statement's third sentence (for h = q - q^-1 with q a unit, the characteristic roots are cq + d and d - cq^-1, the two character values) is proved in prose by sum and product but has no Lean; the .ts status (2026-11-28) also says the closed form for c = 1, d = 0 after the statement is only checked symbolically. Fix: add a ring lemma with q : R units: (cq + d) + (d - c q^-1) = c(q - q^-1) + 2d and (cq + d)(d - c q^-1) = d^2 + c d (q - q^-1) - c^2, and either prove or move the sigma^n closed form out of the block."
+      },
+      {
+        "field_hash": {
+          "md": "28e6e372925b",
+          "ts": "6c9c9ccdb30d",
+          "lean": "d10824952380",
+          "lean_statement": "12e7bbf1621f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rv-vol4b-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:36:28.771Z",
+        "reviewed_sha": "41cc9b43670112ba20fd98288a4c64cacb690640",
+        "evidence": "transfer-matrix-difference-equation.lean:70 bundles transfer_sq (TransferMatrixLie.lean:211), transfer_pow_recurrence (:222) and transfer_char_roots (sum ch+2d, product d^2+cdh-c^2 for h=q-q^-1, q a unit). Statement quadratic, recurrence and root identities match the Lean over any CommRing/R-algebra; the inline proof expands T^2 and the root sum/product exactly as the Lean does; closed form cites pow_eq_heckeCoeff/heckeCoeff_closed (WeakSpectralCompleteness.lean:220,235) which say the cleared form stated. lean-direct compiled 2026-12-11, #print axioms = propext, Classical.choice, Quot.sound (no sorryAx)"
       }
     ]
   },
-  "updated_at": "2026-12-07T23:37:10.625Z"
+  "updated_at": "2026-12-11T15:36:28.771Z"
 }

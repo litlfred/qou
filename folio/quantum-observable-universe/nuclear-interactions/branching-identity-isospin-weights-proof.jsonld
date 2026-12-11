@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-branching-identity-isospin-weights",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:branching-identity-isospin-weights",
+  "kind": "proof",
+  "title": "Proof of the branching identities for the isospin weights",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-branching-identity-isospin-weights",
+    "papers/quantum-observable-universe/blocks/prop-markov-branching-three-term"
+  ],
+  "leanRef": "qou:QOU.QBeta.GramSignature.branching_identity_isospin_weights_package",
+  "text": "branching-identity-isospin-weights-proof.md",
+  "provenance": "authored"
+}
