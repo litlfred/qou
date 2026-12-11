@@ -175,6 +175,11 @@ def hingeFoldMap : Fin 4 → Fin 3
   | 2 => 1
   | 3 => 2
 
+@[simp] theorem hingeFoldMap_zero : hingeFoldMap 0 = 2 := rfl
+@[simp] theorem hingeFoldMap_one : hingeFoldMap 1 = 0 := rfl
+@[simp] theorem hingeFoldMap_two : hingeFoldMap 2 = 1 := rfl
+@[simp] theorem hingeFoldMap_three : hingeFoldMap 3 = 2 := rfl
+
 /-- **Unit-conductance `K₄` hinge-fold single-facet `(1, 2, 2)` merge & `4/3x` rebound stiffening.**
 Folding `[v₀, v₁, v₂]` over hinge `(v₁, v₂)` onto `[v₃, v₁, v₂]`:
 1. Produces exact single-facet conductances `c(v₁, v₂) = 1` (hinge) and `c(v₁, v_*) = c(v₂, v_*) = 2`
@@ -199,12 +204,12 @@ theorem unitK4_hinge_pleat_conductance_jump {K : Type*}
     K4.effCond 1 3 < F_fold.effCond 0 2 := by
   dsimp only
   have hc01 : ((unitK4Net (K := K)).pleat hingeFoldMap).c 0 1 = 1 := by
-    simp [Network.pleat, unitK4Net, hingeFoldMap, Fin.sum_univ_four, Finset.sum_filter]
+    simp [Network.pleat, unitK4Net, Fin.sum_univ_four, Finset.sum_filter]
   have hc02 : ((unitK4Net (K := K)).pleat hingeFoldMap).c 0 2 = 2 := by
-    simp [Network.pleat, unitK4Net, hingeFoldMap, Fin.sum_univ_four, Finset.sum_filter]
+    simp [Network.pleat, unitK4Net, Fin.sum_univ_four, Finset.sum_filter]
     ring
   have hc12 : ((unitK4Net (K := K)).pleat hingeFoldMap).c 1 2 = 2 := by
-    simp [Network.pleat, unitK4Net, hingeFoldMap, Fin.sum_univ_four, Finset.sum_filter]
+    simp [Network.pleat, unitK4Net, Fin.sum_univ_four, Finset.sum_filter]
     ring
   have hconn4 : (unitK4Net (K := K)).Connected := by
     intro x y
@@ -235,7 +240,7 @@ theorem unitK4_hinge_pleat_conductance_jump {K : Type*}
       unitSrc 0 2 := by
     funext u
     fin_cases u <;>
-      simp [Network.lap, Network.pleat, unitK4Net, hingeFoldMap, unitSrc,
+      simp [Network.lap, Network.pleat, unitK4Net, unitSrc,
         Fin.sum_univ_three, Fin.sum_univ_four, Finset.sum_filter, φ_wing] <;>
       ring
   have hR_wing : ((unitK4Net (K := K)).pleat hingeFoldMap).effRes 0 2 = 3 / 8 := by
@@ -246,7 +251,7 @@ theorem unitK4_hinge_pleat_conductance_jump {K : Type*}
       unitSrc 0 1 := by
     funext u
     fin_cases u <;>
-      simp [Network.lap, Network.pleat, unitK4Net, hingeFoldMap, unitSrc,
+      simp [Network.lap, Network.pleat, unitK4Net, unitSrc,
         Fin.sum_univ_three, Fin.sum_univ_four, Finset.sum_filter, φ_hinge] <;>
       ring
   have hR_hinge : ((unitK4Net (K := K)).pleat hingeFoldMap).effRes 0 1 = 1 / 2 := by
@@ -270,11 +275,20 @@ def shortHingeCrease : Fin 4 → Fin 3
   | 2 => 0
   | 3 => 2
 
+@[simp] theorem shortHingeCrease_zero : shortHingeCrease 0 = 1 := rfl
+@[simp] theorem shortHingeCrease_one : shortHingeCrease 1 = 0 := rfl
+@[simp] theorem shortHingeCrease_two : shortHingeCrease 2 = 0 := rfl
+@[simp] theorem shortHingeCrease_three : shortHingeCrease 3 = 2 := rfl
+
 /-- Spine-folding map `Fin 3 → Fin 2` identifying `v₀` (`1`) with `v₃` (`2`) after shorting the hinge. -/
 def foldSpinePerp : Fin 3 → Fin 2
   | 0 => 0
   | 1 => 1
   | 2 => 1
+
+@[simp] theorem foldSpinePerp_zero : foldSpinePerp 0 = 0 := rfl
+@[simp] theorem foldSpinePerp_one : foldSpinePerp 1 = 1 := rfl
+@[simp] theorem foldSpinePerp_two : foldSpinePerp 2 = 1 := rfl
 
 /-- **Full 3-Axis Directional Stiffening Anisotropy Tensor on Unit `K₄ → [1, 2, 2]`.**
 1. **Normal to hinge (`{v₁, v₂} ↔ v_*`, head-on clamshell):** `C_unfold_perp = 8/3`, `C_fold_perp = 4`,
@@ -316,7 +330,7 @@ theorem unitK4_hinge_anisotropy_tensor {K : Type*}
   set φ_pu : Fin 3 → K := ![3 / 8, 1 / 4, 0]
   have hlap_pu : ((unitK4Net (K := K)).pleat shortHingeCrease).lap φ_pu = unitSrc 0 2 := by
     funext u; fin_cases u <;>
-      simp [Network.lap, Network.pleat, unitK4Net, shortHingeCrease, unitSrc,
+      simp [Network.lap, Network.pleat, unitK4Net, unitSrc,
         Fin.sum_univ_three, Fin.sum_univ_four, Finset.sum_filter, φ_pu] <;> ring
   have hR_pu : ((unitK4Net (K := K)).pleat shortHingeCrease).effRes 0 2 = 3 / 8 := by
     rw [((unitK4Net (K := K)).pleat shortHingeCrease).effRes_eq hL_perp hlap_pu]; simp [φ_pu]
@@ -326,7 +340,7 @@ theorem unitK4_hinge_anisotropy_tensor {K : Type*}
   have hlap_pf : (((unitK4Net (K := K)).pleat shortHingeCrease).pleat foldSpinePerp).lap φ_pf =
       unitSrc 0 1 := by
     funext u; fin_cases u <;>
-      simp [Network.lap, Network.pleat, unitK4Net, shortHingeCrease, foldSpinePerp,
+      simp [Network.lap, Network.pleat, unitK4Net,
         unitSrc, Fin.sum_univ_two, Fin.sum_univ_three, Fin.sum_univ_four,
         Finset.sum_filter, φ_pf] <;> ring
   have hR_pf : (((unitK4Net (K := K)).pleat shortHingeCrease).pleat foldSpinePerp).effRes 0 1 =
@@ -423,30 +437,30 @@ theorem chiral_qTetrahedron_stiffening_closed_forms {K : Type*}
   set Q4_perp := Q4.pleat shortHingeCrease
   set F_perp := Q4_perp.pleat foldSpinePerp
   have hc01 : F_wing.c 0 1 = 1 := by
-    simp [F_wing, Network.pleat, Q4, chiralQTetNet, hingeFoldMap, Fin.sum_univ_four, Finset.sum_filter]
+    simp [F_wing, Network.pleat, Q4, chiralQTetNet, Fin.sum_univ_four, Finset.sum_filter]
   have hc02 : F_wing.c 0 2 = two_q := by
-    simp [F_wing, Network.pleat, Q4, chiralQTetNet, hingeFoldMap, Fin.sum_univ_four, Finset.sum_filter,
+    simp [F_wing, Network.pleat, Q4, chiralQTetNet, Fin.sum_univ_four, Finset.sum_filter,
       htwo_eq]; ring
   have hc12 : F_wing.c 1 2 = two_q := by
-    simp [F_wing, Network.pleat, Q4, chiralQTetNet, hingeFoldMap, Fin.sum_univ_four, Finset.sum_filter,
+    simp [F_wing, Network.pleat, Q4, chiralQTetNet, Fin.sum_univ_four, Finset.sum_filter,
       htwo_eq]
   have hc10 : F_wing.c 1 0 = 1 := by rw [F_wing.symm, hc01]
   have hc20 : F_wing.c 2 0 = two_q := by rw [F_wing.symm, hc02]
   have hc21 : F_wing.c 2 1 = two_q := by rw [F_wing.symm, hc12]
   have hqp01 : Q4_perp.c 0 1 = two_q := by
-    simp [Q4_perp, Network.pleat, Q4, chiralQTetNet, shortHingeCrease, Fin.sum_univ_four,
+    simp [Q4_perp, Network.pleat, Q4, chiralQTetNet, Fin.sum_univ_four,
       Finset.sum_filter, htwo_eq]; ring
   have hqp02 : Q4_perp.c 0 2 = two_q := by
-    simp [Q4_perp, Network.pleat, Q4, chiralQTetNet, shortHingeCrease, Fin.sum_univ_four,
+    simp [Q4_perp, Network.pleat, Q4, chiralQTetNet, Fin.sum_univ_four,
       Finset.sum_filter, htwo_eq]
   have hqp12 : Q4_perp.c 1 2 = 1 := by
-    simp [Q4_perp, Network.pleat, Q4, chiralQTetNet, shortHingeCrease, Fin.sum_univ_four,
+    simp [Q4_perp, Network.pleat, Q4, chiralQTetNet, Fin.sum_univ_four,
       Finset.sum_filter]
   have hqp10 : Q4_perp.c 1 0 = two_q := by rw [Q4_perp.symm, hqp01]
   have hqp20 : Q4_perp.c 2 0 = two_q := by rw [Q4_perp.symm, hqp02]
   have hqp21 : Q4_perp.c 2 1 = 1 := by rw [Q4_perp.symm, hqp12]
   have hfp01 : F_perp.c 0 1 = 2 * two_q := by
-    simp [F_perp, Network.pleat, foldSpinePerp, Fin.sum_univ_three, Finset.sum_filter,
+    simp [F_perp, Network.pleat, Fin.sum_univ_three, Finset.sum_filter,
       hqp01, hqp02]; ring
   have hfp10 : F_perp.c 1 0 = 2 * two_q := by rw [F_perp.symm, hfp01]
   have hconnQ : Q4.Connected := by
@@ -1040,14 +1054,16 @@ theorem cayleySO2_isOrthMatrix {K : Type*} [Field K] [LinearOrder K] [IsStrictOr
   refine ⟨?_, ?_⟩
   · ext i j
     fin_cases i <;> fin_cases j <;>
-      simp only [cayleySO2, Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_two,
-        Matrix.one_apply, Fin.isValue, ↓reduceIte, Fin.zero_eta, Fin.mk_one, one_ne_zero,
+      simp only [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_two,
+        Matrix.one_apply] <;>
+      simp only [cayleySO2, Fin.isValue, ↓reduceIte, Fin.zero_eta, Fin.mk_one, one_ne_zero,
         zero_ne_one] <;>
       (try field_simp [hd_ne]; try ring)
   · ext i j
     fin_cases i <;> fin_cases j <;>
-      simp only [cayleySO2, Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_two,
-        Matrix.one_apply, Fin.isValue, ↓reduceIte, Fin.zero_eta, Fin.mk_one, one_ne_zero,
+      simp only [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_two,
+        Matrix.one_apply] <;>
+      simp only [cayleySO2, Fin.isValue, ↓reduceIte, Fin.zero_eta, Fin.mk_one, one_ne_zero,
         zero_ne_one] <;>
       (try field_simp [hd_ne]; try ring)
 
@@ -1071,8 +1087,9 @@ theorem cayley_qTetrahedron_hinge_energy_closed_form {K : Type*}
   dsimp only
   have hzero : hingeFoldEnergy ((cayleySO2 (0 : K))ᵀ * 1 * cayleySO2 (-0))
       (cayleySO2 (0 : K) * 1 * (cayleySO2 (-0))ᵀ) = 0 := by
-    simp [hingeFoldEnergy, frobNormSq, Fin.sum_univ_two, cayleySO2, Matrix.mul_apply,
+    simp only [hingeFoldEnergy, frobNormSq, Fin.sum_univ_two, Matrix.mul_apply,
       Matrix.sub_apply, Matrix.one_apply, Matrix.transpose_apply]
+    simp [cayleySO2]
   have hstep := hecke_fold_amplitude_pos_of_one_lt hq hq1
   have h_pos : 0 < stepTwo q qinv := hstep.2.2.2
   have hq_pos : 0 < q := lt_trans zero_lt_one hq1
@@ -1091,8 +1108,8 @@ theorem cayley_qTetrahedron_hinge_energy_closed_form {K : Type*}
       (cayleySO2 (stepTwo q qinv) * 1 * (cayleySO2 (-stepTwo q qinv))ᵀ) =
       8 * (stepTwo q qinv) ^ 2 / (1 + (stepTwo q qinv / 2) ^ 2) ^ 2 := by
     simp only [Matrix.mul_one, hingeFoldEnergy, frobNormSq, Fin.sum_univ_two,
-      cayleySO2, Matrix.sub_apply, Matrix.one_apply, Matrix.mul_apply, Matrix.transpose_apply,
-      Fin.isValue, ↓reduceIte, one_ne_zero, zero_ne_one]
+      Matrix.sub_apply, Matrix.one_apply, Matrix.mul_apply, Matrix.transpose_apply]
+    simp only [cayleySO2, Fin.isValue, ↓reduceIte, one_ne_zero, zero_ne_one]
     field_simp [hd_ne, hd_neg_ne]
     ring
   have hdenom : 1 + (stepTwo q qinv / 2) ^ 2 = (qIntSym q qinv 2) ^ 2 / 4 := by
