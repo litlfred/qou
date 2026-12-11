@@ -1445,8 +1445,7 @@
    "field-tactic": 2
   },
   "HeckeTemperleyLieb/SeminormalRep.lean": {
-   "field-class": 1,
-   "field-tactic": 2
+   "field-class": 1
   },
   "HeckeTemperleyLieb/SeminormalV21Trace.lean": {
    "field-class": 1,
