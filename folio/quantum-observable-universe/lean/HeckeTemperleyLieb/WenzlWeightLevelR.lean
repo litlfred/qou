@@ -63,9 +63,11 @@ namespace QOU.SchurWeyl
 
 open YoungDiagram Finset QOU.QBeta.WenzlWeight
 
-variable {R : Type*} [Field R] {r : ℕ}
+/-! ## The level bracket (over any commutative ring) -/
 
-/-! ## The level bracket -/
+section LevelBracket
+
+variable {R : Type*} [CommRing R]
 
 /-- `[r]_Q = 1 + Q + ⋯ + Q^{r−1}`.
 
@@ -86,6 +88,10 @@ theorem one_sub_pow_eq_mul_levelBracket (r : ℕ) (Q : R) :
       simp [levelBracket, Finset.sum_range_succ]
     rw [hstep, mul_add, ← ih]
     ring
+
+end LevelBracket
+
+variable {R : Type*} [Field R] {r : ℕ}
 
 /-- A `Q` that is not a root of unity is not `1`. -/
 theorem ne_one_of_gen {Q : R} (hgen : ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1) : Q ≠ 1 :=

@@ -50,11 +50,6 @@
     "classical-choice"
    ]
   },
-  "BraidKnotOctonion/JonquiereCyclotomicTateRationalityReal.lean": {
-   "polylogSeries": [
-    "limit-existence"
-   ]
-  },
   "BraidKnotOctonion/LinkingWellDefinedReal.lean": {
    "Near": [
     "classical-choice"
@@ -129,11 +124,6 @@
   },
   "MassTheory/HyperbolicMetric.lean": {
    "dH": [
-    "limit-existence"
-   ]
-  },
-  "MassTheory/HyperbolicVolumeTranscendence.lean": {
-   "catalan_G": [
     "limit-existence"
    ]
   },
@@ -236,13 +226,7 @@
    ]
   },
   "Nuclear/QHankelOrthogonalityAndInversionReal.lean": {
-   "hahnExtonPhi": [
-    "limit-existence"
-   ],
    "hahnExtonSeries": [
-    "limit-existence"
-   ],
-   "qExpEuler": [
     "limit-existence"
    ]
   },

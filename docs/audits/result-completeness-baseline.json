@@ -2,7 +2,7 @@
  "$comment": "Drain-only baseline of scripts/result-completeness-ratchet.py (issue #13032). Keys are <tier>|<paper>|<block label>, so a moved block keeps its entry; values the reason when recorded. Shrink with --update; never hand-add an entry.",
  "counts": {
   "structural": 22,
-  "agreement": 160
+  "agreement": 157
  },
  "baseline": {
   "agreement|fothleitner2003-quaternionic-flags|lem:rank-divisible-by-four": "unreviewed",
@@ -59,7 +59,6 @@
   "agreement|quantum-observable-universe|prop:descartes-elliptic-curve": "stale",
   "agreement|quantum-observable-universe|prop:em-coupling-bring-zero-mode": "unreviewed",
   "agreement|quantum-observable-universe|prop:figure-eight-reeb-rotation": "stale",
-  "agreement|quantum-observable-universe|prop:frobenius-gram-matrix": "unreviewed",
   "agreement|quantum-observable-universe|prop:frobenius-lepton-meson-bridge": "disagree",
   "agreement|quantum-observable-universe|prop:frobenius-pairing-exists": "disagree",
   "agreement|quantum-observable-universe|prop:frobenius-pairing-unique": "stale",
@@ -84,7 +83,6 @@
   "agreement|quantum-observable-universe|prop:knot-operator-transition": "unreviewed",
   "agreement|quantum-observable-universe|prop:lagrange-resolvent-transform": "disagree",
   "agreement|quantum-observable-universe|prop:main-commutative-diagram": "stale",
-  "agreement|quantum-observable-universe|prop:markov-gram-star-positive": "unreviewed",
   "agreement|quantum-observable-universe|prop:mi-sw-abelianisation": "unreviewed",
   "agreement|quantum-observable-universe|prop:mobius-energy": "unreviewed",
   "agreement|quantum-observable-universe|prop:mtower-nucleon-colour-recurrence-and-jtp": "unreviewed",
@@ -125,7 +123,6 @@
   "agreement|quantum-observable-universe|prop:sw-classical-jet-exactness": "disagree",
   "agreement|quantum-observable-universe|prop:sw-period-residue-sum": "stale",
   "agreement|quantum-observable-universe|prop:symbolic-character-table": "unreviewed",
-  "agreement|quantum-observable-universe|prop:t-beta-markov-frobenius-collapse": "stale",
   "agreement|quantum-observable-universe|prop:tl-bratteli-walk": "unreviewed",
   "agreement|quantum-observable-universe|prop:toffoli-lp-stability": "stale",
   "agreement|quantum-observable-universe|prop:topological-mass-formula-algebraic": "stale",
