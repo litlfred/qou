@@ -251,3 +251,23 @@ Bold marks values inside the chamber (0.020137, 0.025560).
 - **Why neutrons fail.** The corpus well uses the symmetric E_F, so a neutron-rich nucleus gets no extra neutron Fermi energy. A species-resolved `E_F,n = E_F·(2N/A)^{2/3}` would deepen the neutron well by about 4.8 MeV at ²⁰⁸Pb. It would also make the proton well shallower, and the corpus well has no Coulomb term to compensate. That would be a new preregistered step, not done here.
 
 Nothing is scored or adopted.
+
+## Stage 6′: species-resolved Fermi energies
+
+**Preregistration:** `PREREGISTRATION_dn2m_stage6prime_species_fermi.md`. **Probe:** `dn2m_stage6prime_species_fermi_probe.py`. **Result:** `dn2m-stage6prime-species-fermi.result.json`. Carl's tap: card cmsg_01CLiYvjTLE97k3bqmy2GDQMJxDzSd5QgoAdU69qwXDWAL.
+
+Each line gives D_F, then the top level of the Fermi shell in MeV, with stage 6's symmetric value in brackets.
+
+| nuclide | protons | neutrons |
+|---|---|---|
+| ⁴⁸Ca | 0.0274, −3.70 (0.0258, −7.88) | 0.0040, −0.03 (−0.0053, +1.50) |
+| ⁶⁰Ni | 0.0200, +2.75 (0.0126, −1.06) | 0.0153, −1.74 (0.0126, −1.06) |
+| ¹²⁰Sn | 0.0308, +4.22 (0.0239, −1.86) | 0.0279, −3.88 (0.0239, −1.86) |
+| ¹⁷⁰Yb | 0.0392, −1.24 (0.0327, −7.00) | 0.0258, −1.52 (0.0204, +0.18) |
+| ²⁰⁸Pb | 0.0357, +5.13 (0.0277, −2.23) | 0.0180, +1.28 (0.0078, +3.25) |
+| ²³⁸U | 0.0379, +2.90 (0.0306, −4.37) | 0.0251, −0.37 (0.0172, +1.39) |
+
+- **Neutrons.** Five of six neutron Fermi shells are now bound. ²⁰⁸Pb's is not, at +1.28 MeV. Neutron D_F is 0.015–0.028 away from ⁴⁸Ca, which brackets the chamber (0.0201, 0.0256); only ²³⁸U is inside.
+- **Protons.** Proton D_F runs higher, 0.020–0.039. Several proton Fermi shells sit at positive energy, but below the Coulomb barrier: at ²⁰⁸Pb, V_C ≈ 14 MeV at the well edge, so the +5 MeV level is quasi-bound. The preregistered W1 test (top < 0) does not separate quasi-bound from free for charged particles. It is reported as failed, as written, and is not redefined after the fact.
+- **W1 and W2 fail as preregistered.**
+- **Finding.** The corpus well gives a shell- and species-dependent l² strength whose Fermi-shell values bracket 11/500, but no single clean A-law. Nothing is scored or adopted.
