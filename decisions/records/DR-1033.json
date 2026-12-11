@@ -1,0 +1,36 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1033",
+  "status": "recommended",
+  "kind": "change-set",
+  "title": "qou-pm7s: relative signs per open ± row; Witt glue bits are forced, common orientation reads χ·C",
+  "decides": "Should PR #13440 land: qou-pm7s: relative signs per open ± row; Witt glue bits are forced, common orientation reads χ·C?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "litlfred",
+      "kind": "person",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#13440",
+      "url": "https://github.com/litlfred/qou/pull/13440"
+    }
+  ],
+  "raisedAt": "2026-12-11T14:27:44Z",
+  "history": [
+    {
+      "at": "2026-12-11T14:27:44Z",
+      "transition": "raise",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "PR opened"
+    }
+  ]
+}

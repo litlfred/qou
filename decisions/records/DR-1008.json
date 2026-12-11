@@ -1,0 +1,36 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1008",
+  "status": "recommended",
+  "kind": "change-set",
+  "title": "Result-completeness drain batch 1: six braids-and-knots results get Lean that matches the statement",
+  "decides": "Should PR #13403 land: Result-completeness drain batch 1: six braids-and-knots results get Lean that matches the statement?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "litlfred",
+      "kind": "person",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#13403",
+      "url": "https://github.com/litlfred/qou/pull/13403"
+    }
+  ],
+  "raisedAt": "2026-12-11T00:18:07Z",
+  "history": [
+    {
+      "at": "2026-12-11T00:18:07Z",
+      "transition": "raise",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "PR opened"
+    }
+  ]
+}

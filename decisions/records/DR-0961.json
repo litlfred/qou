@@ -1,0 +1,36 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0961",
+  "status": "raised",
+  "kind": "change-set",
+  "title": "Lean: candidate definitions of E₀⁽ⁿ⁾ and which give the tower factor 1/(1−ħ_q²)",
+  "decides": "Should PR #10309 land: Lean: candidate definitions of E₀⁽ⁿ⁾ and which give the tower factor 1/(1−ħ_q²)?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "litlfred",
+      "kind": "person",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#10309",
+      "url": "https://github.com/litlfred/qou/pull/10309"
+    }
+  ],
+  "raisedAt": "2026-11-29T10:27:10Z",
+  "history": [
+    {
+      "at": "2026-11-29T10:27:10Z",
+      "transition": "raise",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "draft PR"
+    }
+  ]
+}

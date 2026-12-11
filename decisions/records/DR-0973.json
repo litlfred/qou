@@ -1,0 +1,36 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0973",
+  "status": "raised",
+  "kind": "change-set",
+  "title": "Production Coulomb: FCC site sum for A ≥ 5 (owner card 2026-12-07)",
+  "decides": "Should PR #12890 land: Production Coulomb: FCC site sum for A ≥ 5 (owner card 2026-12-07)?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "litlfred",
+      "kind": "person",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#12890",
+      "url": "https://github.com/litlfred/qou/pull/12890"
+    }
+  ],
+  "raisedAt": "2026-12-07T13:57:50Z",
+  "history": [
+    {
+      "at": "2026-12-07T13:57:50Z",
+      "transition": "raise",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "draft PR"
+    }
+  ]
+}

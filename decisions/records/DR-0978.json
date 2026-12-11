@@ -1,0 +1,36 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0978",
+  "status": "raised",
+  "kind": "change-set",
+  "title": "Hecke cellular: Mathas Corollary 3.8 (Thm 1.11 support, Young bridge, Cor 3.8)",
+  "decides": "Should PR #13015 land: Hecke cellular: Mathas Corollary 3.8 (Thm 1.11 support, Young bridge, Cor 3.8)?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "litlfred",
+      "kind": "person",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#13015",
+      "url": "https://github.com/litlfred/qou/pull/13015"
+    }
+  ],
+  "raisedAt": "2026-12-07T17:39:54Z",
+  "history": [
+    {
+      "at": "2026-12-07T17:39:54Z",
+      "transition": "raise",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "draft PR"
+    }
+  ]
+}

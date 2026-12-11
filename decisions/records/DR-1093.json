@@ -1,0 +1,36 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1093",
+  "status": "recommended",
+  "kind": "change-set",
+  "title": "N-table: merge N8 into N5 as the g = 0 lepton rung",
+  "decides": "Should PR #13519 land: N-table: merge N8 into N5 as the g = 0 lepton rung?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "litlfred",
+      "kind": "person",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#13519",
+      "url": "https://github.com/litlfred/qou/pull/13519"
+    }
+  ],
+  "raisedAt": "2026-12-11T16:08:17Z",
+  "history": [
+    {
+      "at": "2026-12-11T16:08:17Z",
+      "transition": "raise",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "PR opened"
+    }
+  ]
+}

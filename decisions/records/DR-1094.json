@@ -1,0 +1,36 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1094",
+  "status": "recommended",
+  "kind": "change-set",
+  "title": "Cell expansion: Lean exhaustiveness, paper section, nuclear + sublink cell catalogue",
+  "decides": "Should PR #13520 land: Cell expansion: Lean exhaustiveness, paper section, nuclear + sublink cell catalogue?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "litlfred",
+      "kind": "person",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#13520",
+      "url": "https://github.com/litlfred/qou/pull/13520"
+    }
+  ],
+  "raisedAt": "2026-12-11T16:09:12Z",
+  "history": [
+    {
+      "at": "2026-12-11T16:09:12Z",
+      "transition": "raise",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "PR opened"
+    }
+  ]
+}

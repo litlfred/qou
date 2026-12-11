@@ -1,0 +1,36 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1050",
+  "status": "recommended",
+  "kind": "change-set",
+  "title": "M1: closing-cell q² residue is the skein change of basis σ = q − e (Lean)",
+  "decides": "Should PR #13469 land: M1: closing-cell q² residue is the skein change of basis σ = q − e (Lean)?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "litlfred",
+      "kind": "person",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#13469",
+      "url": "https://github.com/litlfred/qou/pull/13469"
+    }
+  ],
+  "raisedAt": "2026-12-11T15:09:07Z",
+  "history": [
+    {
+      "at": "2026-12-11T15:09:07Z",
+      "transition": "raise",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "PR opened"
+    }
+  ]
+}

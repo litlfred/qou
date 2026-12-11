@@ -1,0 +1,36 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1045",
+  "status": "recommended",
+  "kind": "change-set",
+  "title": "Intro refresh: punchier key results with the Standard Model, new abstract and chapter overview",
+  "decides": "Should PR #13462 land: Intro refresh: punchier key results with the Standard Model, new abstract and chapter overview?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "litlfred",
+      "kind": "person",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#13462",
+      "url": "https://github.com/litlfred/qou/pull/13462"
+    }
+  ],
+  "raisedAt": "2026-12-11T14:51:39Z",
+  "history": [
+    {
+      "at": "2026-12-11T14:51:39Z",
+      "transition": "raise",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "PR opened"
+    }
+  ]
+}

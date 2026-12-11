@@ -1,0 +1,36 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1051",
+  "status": "recommended",
+  "kind": "change-set",
+  "title": "Cup-cap cycle term, exactly (qou-brng)",
+  "decides": "Should PR #13472 land: Cup-cap cycle term, exactly (qou-brng)?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "litlfred",
+      "kind": "person",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#13472",
+      "url": "https://github.com/litlfred/qou/pull/13472"
+    }
+  ],
+  "raisedAt": "2026-12-11T15:11:41Z",
+  "history": [
+    {
+      "at": "2026-12-11T15:11:41Z",
+      "transition": "raise",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "PR opened"
+    }
+  ]
+}

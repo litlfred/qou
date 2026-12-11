@@ -1,0 +1,36 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1090",
+  "status": "recommended",
+  "kind": "change-set",
+  "title": "Certify every atlas Jacobian entry to all 80 serialized digits (qou-zl0p)",
+  "decides": "Should PR #13516 land: Certify every atlas Jacobian entry to all 80 serialized digits (qou-zl0p)?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "litlfred",
+      "kind": "person",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#13516",
+      "url": "https://github.com/litlfred/qou/pull/13516"
+    }
+  ],
+  "raisedAt": "2026-12-11T16:02:00Z",
+  "history": [
+    {
+      "at": "2026-12-11T16:02:00Z",
+      "transition": "raise",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "PR opened"
+    }
+  ]
+}

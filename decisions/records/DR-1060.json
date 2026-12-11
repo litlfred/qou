@@ -1,0 +1,36 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1060",
+  "status": "recommended",
+  "kind": "change-set",
+  "title": "Beans for Vol I–II drain batch 8",
+  "decides": "Should PR #13486 land: Beans for Vol I–II drain batch 8?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "litlfred",
+      "kind": "person",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#13486",
+      "url": "https://github.com/litlfred/qou/pull/13486"
+    }
+  ],
+  "raisedAt": "2026-12-11T15:28:58Z",
+  "history": [
+    {
+      "at": "2026-12-11T15:28:58Z",
+      "transition": "raise",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "PR opened"
+    }
+  ]
+}
