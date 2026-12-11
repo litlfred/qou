@@ -31,12 +31,13 @@ Forms
    Optimum: Δ supported on λ* = argmin t_λ/|a_λ| (a_λ ≠ 0), Δ_λ* = T/a_λ*.
    Dual: max T·y  s.t. |a_λ y| ≤ t_λ; y = sign(T)·t_λ*/|a_λ*|.
 
-4. simplex_lp_min(t, n):
-       min Σ t_i x_i   s.t. Σ x_i = n, x_i ≥ 0   (n ≥ 0).
-   This is the operator-selection LP of `lp_dual_solver` with G = identity
-   (Frobenius positivity G x ≥ 0 is x ≥ 0). Optimum: x = n·e_{i*},
-   i* = argmin t. Dual: max n·y0  s.t. y0 + y_i = t_i, y ≥ 0;
-   y0 = min t, y_i = t_i − y0 (the reduced costs; scipy's sign convention).
+4. simplex_lp_min(t, n, g=None):
+       min Σ t_i x_i   s.t. Σ x_i = n, g_i x_i ≥ 0   (n ≥ 0, g_i > 0).
+   This is the operator-selection LP of `lp_dual_solver` with a positive
+   DIAGONAL Gram G = diag(g) (default identity): Frobenius positivity G x ≥ 0
+   is x ≥ 0. Optimum: x = n·e_{i*}, i* = argmin t. Dual: max n·y0 s.t.
+   y0 + g_i y_i = t_i, y ≥ 0; y0 = min t, y_i = (t_i − y0)/g_i
+   (lp_dual_solver's sign convention).
 """
 from __future__ import annotations
 
@@ -158,24 +159,29 @@ def l1_single_equality_min(a, T, t, tol=0):
     }
 
 
-def simplex_lp_min(t, n, tol=0):
+def simplex_lp_min(t, n, tol=0, g=None):
     d = len(t)
     zero = _zero(n)
     if n < 0:
         raise ValueError("simplex_lp_min: n must be >= 0")
+    if g is None:
+        g = [zero + 1] * d
+    if any(gi <= 0 for gi in g):
+        raise ValueError("simplex_lp_min: diagonal Gram must be > 0")
     star = min(range(d), key=lambda i: t[i])
     y0 = t[star]
     ties = [i for i in range(d) if i != star and abs(t[i] - y0) <= tol]
     x = [n if i == star else zero for i in range(d)]
-    y = [t[i] - y0 for i in range(d)]
+    y = [(t[i] - y0) / g[i] for i in range(d)]
     primal = sum((t[i] * x[i] for i in range(d)), zero)
     dual = n * y0
     gap = abs(primal - dual)
     residual = abs(sum(x, zero) - n)
     checks = {}
     _check("primal_feasible", residual <= tol and all(v >= 0 for v in x), checks)
-    _check("dual_feasible", all(v >= -tol for v in y), checks)
-    _check("complementary_slackness", all(abs(x[i] * y[i]) <= tol for i in range(d)), checks)
+    _check("dual_feasible", all(v >= -tol for v in y)
+           and all(abs(y0 + g[i] * y[i] - t[i]) <= tol for i in range(d)), checks)
+    _check("complementary_slackness", all(abs(g[i] * x[i] * y[i]) <= tol for i in range(d)), checks)
     _check("zero_duality_gap", gap <= tol, checks)
     return {
         "x_star": x, "y0_star": y0, "y_star": y,
@@ -185,8 +191,54 @@ def simplex_lp_min(t, n, tol=0):
         "constraint_residual": residual,
         "certificate": checks, "certified": all(checks.values()),
         "method": ("closed form: all mass on argmin t; dual y0 = min t, "
-                   "y_i = t_i - y0"),
+                   "y_i = (t_i - y0)/g_i"),
     }
+
+
+
+def as_lp_dual_result(r, backend="closed-form (exact_lp)", digits=80):
+    """View a certified closed-form result with the attribute names of
+    `lp_dual_solver.LpDualResult`, so producers keep their witness schema:
+    float fields for existing readers, `*_str` decimals at `digits`
+    significant digits (computed from the exact / mpf values, not from the
+    floats), and `*_exact` rationals when the inputs were Fractions."""
+    from types import SimpleNamespace
+    import mpmath as _mp
+
+    def _dec(v):
+        with _mp.workdps(digits + 20):
+            if isinstance(v, Fraction):
+                v = _mp.mpf(v.numerator) / v.denominator
+            return _mp.nstr(_mp.mpf(v), digits, strip_zeros=False)
+
+    def _f(v):
+        return float(v)
+
+    out = SimpleNamespace(
+        x_star=[_f(v) for v in r["x_star"]],
+        y0_star=_f(r["y0_star"]),
+        y_star=[_f(v) for v in r["y_star"]],
+        active_set=list(r["active_set"]),
+        primal_obj=_f(r["primal_obj"]),
+        dual_obj=_f(r["dual_obj"]),
+        duality_gap=_f(r["duality_gap"]),
+        feasible=True,
+        backend=backend,
+        x_star_str=[_dec(v) for v in r["x_star"]],
+        y0_star_str=_dec(r["y0_star"]),
+        y_star_str=[_dec(v) for v in r["y_star"]],
+        primal_obj_str=_dec(r["primal_obj"]),
+        dual_obj_str=_dec(r["dual_obj"]),
+        duality_gap_str=_dec(r["duality_gap"]),
+        certificate=dict(r["certificate"]),
+        certified=r["certified"],
+    )
+    if isinstance(r["y0_star"], Fraction):
+        out.x_star_exact = [str(v) for v in r["x_star"]]
+        out.y0_star_exact = str(r["y0_star"])
+        out.y_star_exact = [str(v) for v in r["y_star"]]
+        out.primal_obj_exact = str(r["primal_obj"])
+    return out
 
 
 def _selftest():
@@ -201,6 +253,8 @@ def _selftest():
     assert r["certified"] and r["selected"] == 1 and r["x_star"][1] == 2 and r["primal_obj"] == 2
     r = simplex_lp_min([F(3), F(1, 2), F(7)], F(4))
     assert r["certified"] and r["selected"] == 1 and r["primal_obj"] == 2 and r["y_star"] == [F(5, 2), 0, F(13, 2)]
+    r = simplex_lp_min([F(-1), F(-3)], F(5, 2), g=[F(2), F(1)])
+    assert r["certified"] and r["selected"] == 1 and r["y_star"] == [F(1), 0] and r["dual_obj"] == F(-15, 2)
     return True
 
 
