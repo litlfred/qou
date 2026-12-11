@@ -1356,6 +1356,23 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "[sidecar review 2026-11-15, issue #8030] Lean builds the record from a caller-supplied `dualValue`, so existence is ⟨rfl⟩. `energy : Option R := none` is never tied to \\ | u_λ\\ | ; no absolute value, no generic locus, no [k]_q! appears. The md says E = \\ | u_λ\\ | ∈ \\ | R\\ | ; Lean says nothing about E. Inline proof: calls u_λ \"the shadow price\" and leans on LP duality, but `def:knot-operator-energy`'s 2026-09-05 note says the subtrahend is the weight minimum, not an LP dual (the net-constraint dual is identically 0). Symbols drift: u_λ in md, y_λ in Lean."
+      },
+      {
+        "field_hash": {
+          "md": "7c215f3cde97",
+          "ts": "6e529c487410",
+          "lean": "6feb75f91d39",
+          "lean_statement": "35d77b05a625"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-r2-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T19:52:19.886Z",
+        "reviewed_sha": "3d9f1eaab854df1b48891d401098580cc790b504",
+        "evidence": "r2 at 3d9f1eaab854: statement .md:1 (R comm ring, q unit, [k]_q! unit, abs value) matches knotOperatorEnergy_exists + knotShadowPrice_exists (knot-operator-energy-exists.lean:96-131): d unit from hook relation d*P=t*F, unique u with F*u=d-1, cleared form F*d*u=F*w-d, E in range abv. Proof .md:3 explains each step in that order. Compiles; axioms [propext, Quot.sound]. Note: the quantum hook-length formula enters as hypothesis hhook (stated in the proof, uncited)."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2893,6 +2910,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-24T07:47:25.830Z",
+  "updated_at": "2026-12-11T19:52:19.886Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }
