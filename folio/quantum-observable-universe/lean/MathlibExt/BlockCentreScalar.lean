@@ -124,9 +124,15 @@ as `k`-algebras (the Wedderburn split, given as an algebra isomorphism `ψ` onto
 algebras), then the central idempotent `e_λ = ψ⁻¹(single λ 1)` of each block satisfies
 `BlockCentreScalar`. -/
 theorem blockCentreScalar_of_wedderburn {Λ : Type*} [DecidableEq Λ] (N : Λ → Type*) [∀ l, Fintype (N l)] [∀ l, DecidableEq (N l)]
-    (i0 : ∀ l, N l)
     (ψ : B ≃ₐ[k] ((l : Λ) → Matrix (N l) (N l) k)) (l : Λ) :
     BlockCentreScalar (k := k) B (ψ.symm (Pi.single l 1)) := by
+  rcases isEmpty_or_nonempty (N l) with hN | hN
+  · -- an empty block: its identity is `0`, and the condition holds with the scalar `0`
+    have h1 : (1 : Matrix (N l) (N l) k) = 0 := Subsingleton.elim _ _
+    intro z _
+    refine ⟨0, ?_⟩
+    rw [h1, Pi.single_zero, map_zero, zero_smul, zero_mul]
+  obtain ⟨i0⟩ := hN
   set P : (l : Λ) → Matrix (N l) (N l) k := Pi.single l 1 with hP
   have hPc : ∀ x : (l : Λ) → Matrix (N l) (N l) k, x * P = P * x := by
     intro x; funext j
@@ -138,7 +144,7 @@ theorem blockCentreScalar_of_wedderburn {Λ : Type*} [DecidableEq Λ] (N : Λ �
     by_cases hj : j = l
     · subst hj; simp [hP]
     · simp [hP, Pi.single_eq_of_ne hj]
-  refine blockCentreScalar_of_endBlock (i0 l)
+  refine blockCentreScalar_of_endBlock i0
     (ψ.symm.toLinearMap ∘ₗ LinearMap.single k (fun l => Matrix (N l) (N l) k) l)
     ?_ _ ?_ ?_ ?_ ?_
   · intro M N
