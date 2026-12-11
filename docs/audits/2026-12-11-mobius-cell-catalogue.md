@@ -96,6 +96,21 @@ Reading, by the theorems:
 - Relative to the trace, the data need a **tetrahedron cell of about 9.7 MeV** (9.24 + 0.44) and triangle cells of about 1.0 to 1.8 MeV, from something outside the bond network. Meanwhile the trace's pair cell is 0.73 MeV too large. This is the "~12 MeV", now located exactly: one rank-4 cell on the tetrahedron, together with the pair-scale excess.
 - Past four sites, a P1 route has to drop bonds wherever a nucleon has more than three neighbours. That makes the port cap a choice of routing, and the corpus has no permutation-invariant rule for it (the open item of PR 13472). Until there is one, the trace cell terms of the 131 five-site and 1,211 six-site shapes are not defined, so no shape-by-shape comparison past A = 4 can be made.
 
+## 7. Stokes collapse, the port cap and the bond rule (owner taps 16:14Z, 16:16Z, 16:17Z)
+
+- **Lean.** `cellTerm_vanish_off_iff`: an observable is a sum of local weights on a cell family exactly when its cell terms vanish off that family. `cellTerm_rank_truncation_iff` is the case of cells with at most k sites, so a local simplicial observable on the q-tetrahedral complex has no cell term above rank 4 (the Stokes collapse). `cellTerm_star_local` (with `cellTerm_restrict_eq_zero` and `cellTerm_finset_sum`): if each term sees only the part of the cluster inside a fixed star, every nonzero cell term lies inside one star.
+- **Cap split** (`stokes_cap_split.py`). With every cap frozen at its bulk value 1/4, which is local, production's rank-5 cell terms are 0, and the only rank-6 terms are the hinge cells (two tetrahedra sharing an edge). Dropping the hinges as well leaves nothing above rank 4, so the collapse is confirmed numerically. The non-local (surface) part of the cap is 20.4 MeV of ⁴He's 27.2, 44.7 MeV in ¹²C and 55.1 MeV in ¹⁶O.
+- **The bond rule.** The cap 3/d is the dual-cell (vertex-star) average (`occupancy_eq_cap3Strand`), so it is local on the dual complex. A cell's joint occupancy has to stay inside the Fréchet bounds of its ends (`joint_le_left/right`). The corpus already proves production's geometric mean breaks those bounds (`geomean_not_joint`), and the arithmetic mean breaks them too, so the first star-cap reading was withdrawn before any run (preregistration Amendment 1). There is no q-version: a q-deformed placement needs an ordering of a site's bonds, and averaging over orderings gives back 3/d, because occupancy is linear.
+- **The two admissible rules on all 3,556 AME2020 entries with A ≥ 2** (`bond_rule_readings.py`; this entry set is wider than the 2,542 measured nuclides of the dashboard, so the light-band means include exotic light entries):
+
+| Rule | mean abs. error | median abs. error | A 17–56 | A 57–150 | A 151+ |
+|---|---|---|---|---|---|
+| production, geometric (inadmissible) | 10.87 % | 5.32 % | −9.24 % | −7.10 % | −1.00 % |
+| R-min, correlated ends (Fréchet maximum) | 23.68 % | 19.41 % | −27.87 % | −22.23 % | −14.19 % |
+| R-prod, independent ends | 92.07 % | 89.91 % | −79.18 % | −87.71 % | −92.63 % |
+
+  Up to A = 4 all three agree, because every degree is at most 3 and every cap is 1. From there on, the most binding an admissible joint rule allows (R-min) falls 14–28 % short. Production's heavy-band accuracy therefore rests on a joint occupancy that the corpus's own Lean rules out, and the shortfall it hides is the same heavy deficit the M4 thread found (×1.53 needed per nucleon). Nothing is chosen or wired.
+
 ## 6. What this does not do
 
 - Nothing is wired and no route is selected by residual.

@@ -215,6 +215,67 @@ theorem cellTerm_rank_truncation_iff (O : Finset ι → M) (k : ℕ) :
   rw [← cellTerm_vanish_off_iff]
   simp only [not_le]
 
+/-! ### Star locality -/
+
+/-- An observable that only sees the part of a cluster inside a fixed set `K` has no cell term
+on any cluster that leaves `K`. -/
+theorem cellTerm_restrict_eq_zero (F : Finset ι → M) (K : Finset ι) {S : Finset ι}
+    (hS : ¬ S ⊆ K) : cellTerm (fun X => F (X ∩ K)) S = 0 := by
+  obtain ⟨x, hxS, hxK⟩ := not_subset.mp hS
+  obtain ⟨S', hxS', rfl⟩ : ∃ S', x ∉ S' ∧ S = insert x S' :=
+    ⟨S.erase x, notMem_erase x S, (insert_erase hxS).symm⟩
+  unfold cellTerm
+  rw [sum_powerset_insert hxS', ← sum_add_distrib]
+  refine sum_eq_zero (fun T hT => ?_)
+  have hTS : T ⊆ S' := mem_powerset.mp hT
+  have hxT : x ∉ T := fun h => hxS' (hTS h)
+  have h1 : insert x S' \ T = insert x (S' \ T) := by
+    ext y; simp only [mem_sdiff, mem_insert]
+    constructor
+    · rintro ⟨h | h, hy⟩
+      · exact Or.inl h
+      · exact Or.inr ⟨h, hy⟩
+    · rintro (h | ⟨h, hy⟩)
+      · subst h; exact ⟨Or.inl rfl, hxT⟩
+      · exact ⟨Or.inr h, hy⟩
+  have h2 : insert x S' \ insert x T = S' \ T := by
+    ext y; simp only [mem_sdiff, mem_insert]
+    constructor
+    · rintro ⟨h | h, hy⟩
+      · exact absurd (Or.inl h) hy
+      · exact ⟨h, fun h' => hy (Or.inr h')⟩
+    · rintro ⟨h, hy⟩
+      refine ⟨Or.inr h, ?_⟩
+      rintro (h' | h')
+      · subst h'; exact hxS' h
+      · exact hy h'
+  have h3 : insert x T ∩ K = T ∩ K := by
+    ext y; simp only [mem_inter, mem_insert]
+    constructor
+    · rintro ⟨h | h, hy⟩
+      · subst h; exact absurd hy hxK
+      · exact ⟨h, hy⟩
+    · rintro ⟨h, hy⟩; exact ⟨Or.inr h, hy⟩
+  have hnot : x ∉ S' \ T := fun h => hxS' (mem_sdiff.mp h).1
+  simp only
+  rw [h1, h2, h3, card_insert_of_notMem hnot, pow_succ, mul_neg_one, neg_smul, neg_add_cancel]
+
+/-- Cell terms are additive over a finite sum of observables. -/
+theorem cellTerm_finset_sum {κ : Type*} (V : Finset κ) (O : κ → Finset ι → M) (S : Finset ι) :
+    cellTerm (fun X => ∑ v ∈ V, O v X) S = ∑ v ∈ V, cellTerm (O v) S := by
+  unfold cellTerm
+  simp_rw [smul_sum]
+  exact sum_comm
+
+/-- **Star locality.** If an observable is a sum, over sites `v`, of terms that each see only
+the part of the cluster inside `v`'s star `K v`, then every nonzero cell term lies inside a
+single star. (The star-cap reading of the port cap is of this form.) -/
+theorem cellTerm_star_local {κ : Type*} (V : Finset κ) (K : κ → Finset ι)
+    (F : κ → Finset ι → M) {S : Finset ι} (hS : ∀ v ∈ V, ¬ S ⊆ K v) :
+    cellTerm (fun X => ∑ v ∈ V, F v (X ∩ K v)) S = 0 := by
+  rw [cellTerm_finset_sum V (fun v X => F v (X ∩ K v))]
+  exact sum_eq_zero (fun v hv => cellTerm_restrict_eq_zero (F v) (K v) (hS v hv))
+
 /-! ### Connected clusters -/
 
 section Connected
