@@ -1276,7 +1276,25 @@ def main() -> int:
             "per_term_14N": {k: fmt(v) for k, v in _td.items()},
             "per_term_delta": {k: fmt(_td[k] - _tp[k]) for k in _tp},
         }
+        # Isospin curvature by source, light phase (bean qou-sq2r, addendum 5). Diagnostic only.
+        iso_curv: dict[str, dict[str, str]] = {}
+        for a_c in range(4, 40, 2):
+            zs, zm = a_c // 2, a_c // 2 - 1
+            if classify_nuclear_phase(zs, a_c - zs) == "bulkFccHoneycomb" or \
+               classify_nuclear_phase(zm, a_c - zm) == "bulkFccHoneycomb":
+                continue
+            t_s: dict = {}
+            t_m: dict = {}
+            eval_light_simplicial_mev(zs, a_c - zs, _bk4, t_s)
+            eval_light_simplicial_mev(zm, a_c - zm, _bk4, t_m)
+            if not t_s or not t_m:
+                continue
+            a_pot = mp.mpf(a_c) * (t_s["st_v_poly_min_ZN"] - t_m["st_v_poly_min_ZN"]) / four
+            a_kn = mp.mpf(a_c) * (t_s["symmetry"] - t_m["symmetry"]) / four
+            iso_curv[str(a_c)] = {"a_pot_bond_polynomial_MeV": fmt(a_pot),
+                                  "a_kin_explicit_MeV": fmt(a_kn), "a_total_MeV": fmt(a_pot + a_kn)}
         arms_out[arm_name] = {
+            "isospin_curvature_by_source_light": iso_curv,
             "c14_light_split": c14_split,
             "benchmarks_6_beta_ground_to_ground": bench6_beta,
             "binding_2548_median_pct": fmt(_median(rels_2548)),
