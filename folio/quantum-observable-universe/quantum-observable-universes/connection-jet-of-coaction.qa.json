@@ -1,0 +1,42 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3250203372db",
+          "ts": "af7ba2810cbe",
+          "lean": "d1cdbb0890c7",
+          "lean_statement": "47bd9b857b5e"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-dirac-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T14:42:15.907Z",
+        "reviewed_sha": "6a404c6e68e85f07da0f1456eba516ac8a8595ae",
+        "evidence": "Items 1-4 match the four conjuncts of connection_jet_of_coaction (jetConnection_eq_sub_unit [MonoidalPreadditive], connection_defect_eq_jet, defect_counit with hX/hY, defect_comp on the jet family); hypothesis attribution (only item 1 uses additive whiskering, only item 2 the counit) is correct; Lean compiles; narrative explains via interchange/naturality. Overclaims: item 2 'so the coaction defect lies in A+ ⊗ Y' is not proved, Lean only gives (eps ▷ Y) ∘ Def = 0; identifying ker(eps ⊗ 1_Y) with A+ ⊗ Y needs kernels and eps∘eta = 1 (split A = 1 ⊕ A+), neither assumed. Model case j(a)=[a - eta eps(a)] kills eta and lands in A+ only if eps∘eta = 1, unstated. Item 1 writes eta ⊗ 1_X where Lean has (eta ▷ X)∘λ_X^{-1} (unitor suppressed, minor)."
+      },
+      {
+        "field_hash": {
+          "md": "5fd8a2460e16",
+          "ts": "af7ba2810cbe",
+          "lean": "d1cdbb0890c7",
+          "lean_statement": "47bd9b857b5e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-dirac-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T14:42:50.702Z",
+        "reviewed_sha": "6a404c6e68e85f07da0f1456eba516ac8a8595ae",
+        "evidence": "All four items match connection_jet_of_coaction conjuncts under f≫g = g∘f. (1) Item 1 now states (j⊗1)∘(δ_X − (η⊗1)∘λ_X⁻¹), unitor explicit, matching jetConnection_eq_sub_unit. (2) Item 2 states (ε⊗1_Y)∘Def(f)=0 as in defect_counit; the A⁺⊗Y reading is hedged under ε∘η=1 and kernels, and holds there since ε splits and whiskering is additive. (3) Model case states ε∘η=1. Item 3 = connection_defect_eq_jet; item 4 = defect_comp. The claim that only item 1 uses additive whiskering matches the MonoidalPreadditive hypotheses. Proof steps match the Lean rewrites (whisker_exchange, leftUnitor_inv_naturality). Nit, not blocking: the Lean docstring of defect_counit still says 'lies in A⁺ ⊗ Y'."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T14:42:50.702Z"
+}

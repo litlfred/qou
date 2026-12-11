@@ -284,6 +284,7 @@ import HeckeTemperleyLieb.MarkovTraceClassicalLimit
 import HeckeTemperleyLieb.MarkovTraceOnHecke
 import HeckeTemperleyLieb.MarkovTraceOnHeckeInstances
 import HeckeTemperleyLieb.MarkovTraceQuotient
+import HeckeTemperleyLieb.MarkovTraceUniqueness
 import HeckeTemperleyLieb.MatRepEquiv
 import HeckeTemperleyLieb.Mathas37TranspositionSelectionRule
 import HeckeTemperleyLieb.Mathlib.StandardYoungTableau
@@ -2315,6 +2316,8 @@ import QOU.PreTranscription.MolecularHybridizationAndBlochB3Jet
 import QOU.PreTranscription.T0RingFree
 import QOU.PreTranscription.T1ObservableQuotient
 import QOU.PreTranscription.T2BraidedPreFibre
+import QOU.PreTranscription.T2CoactionDefect
+import QOU.PreTranscription.T2DqVaryingParameter
 import QOU.QBeta.ClaspTrace
 import QOU.QGeometricLanglands.QOperHeckeCommRingAndSkyscraper
 import QOU.QuantumGroup.CayleyArgWrap
