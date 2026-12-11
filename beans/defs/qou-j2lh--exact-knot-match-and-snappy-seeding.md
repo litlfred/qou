@@ -1,0 +1,23 @@
+---
+# qou-j2lh
+$schema: bean/1.0.0
+title: 'Exact knot matching in intermediate_knot_detection; exact or verified shapes in snappy_cusp_seeding'
+status: todo
+type: task
+priority: normal
+tags:
+    - exact-solutions
+    - compute-accuracy
+created_at: 2026-12-11T18:00:00Z
+updated_at: 2026-12-11T18:00:00Z
+parent: qou-n72n
+---
+
+- `computations/intermediate_knot_detection.py` lines 69-137: nearest reference knot by float cosine similarity (`np.linalg.norm` x1080, `argmin`). The output is a label, but a float near-tie could flip it. Exact route: compare squared cosines as Fractions (or in Q(q) at the pinned q) and record the margin.
+- `computations/snappy_cusp_seeding.py`: not run in the triage (`snappy` not installed). Exact route: SnapPy verified shapes (interval Newton) or exact shape fields; to be confirmed by a runtime count once snappy is available.
+
+## Done when
+
+The knot match is decided exactly with a recorded margin, and snappy_cusp_seeding is counted and moved to verified or exact shapes.
+
+Found by the qou-zxm2 runtime call count (2026-12-11, main 143504f39); see qou-zxm2 for the method.
