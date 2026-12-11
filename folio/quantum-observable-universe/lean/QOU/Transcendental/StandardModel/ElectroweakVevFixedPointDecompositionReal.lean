@@ -41,8 +41,9 @@ theorem carrierRule_em_ne :
       bringZeroModeValue :=
   carrierRuleP_em_ne Real.pi_ne_zero
 
-theorem surfaceRule_ew_ne : surfaceRuleZeroMode 4 ≠ ewBringZeroMode :=
-  surfaceRuleP_ew_ne Real.pi_ne_zero
+theorem surfaceRule_ew_ne : surfaceRuleZeroMode 4 ≠ ewBringZeroMode := by
+  rw [← ewBringZeroModeP_pi]
+  exact surfaceRuleP_ew_ne Real.pi_ne_zero
 
 theorem no_single_zero_mode_rule :
     carrierRuleZeroMode ((torusKnotSeifertGenus 2 9 : ℝ) + torusKnotSeifertGenus 3 5) ≠
@@ -63,8 +64,9 @@ theorem loop_sign_both_imp (T G q c α : ℝ) (hα : α ≠ 0) (hH : habiroNorm 
 
 theorem ewFixedPointCubic_eq_shape (q α : ℝ) :
     ewFixedPointCubic q α =
-      ewShapeCubic (ewFixedPointConst q) (ewHabiroNorm q) ((hbarQ q) ^ 2) α :=
-  ewFixedPointCubicP_eq_shape Real.pi q α
+      ewShapeCubic (ewFixedPointConst q) (ewHabiroNorm q) ((hbarQ q) ^ 2) α := by
+  rw [ewFixedPointCubic_eq_P, ewFixedPointConst_eq_P, ewHabiroNorm_eq_P]
+  exact ewFixedPointCubicP_eq_shape Real.pi q α
 
 /-- **Existence and uniqueness (IVT on `ℝ`).** Under `T > 0`, `H ≥ 0`, `c ≥ 0`, `4H < T²`, the cubic
 `ewShapeCubic T H c` has a unique root in `(0, 2/T)`. -/
@@ -128,8 +130,9 @@ theorem ewVevHypotheses_imp_class (q Nv treeTerm zeroMode s c αloop : ℝ)
     [hyp : EwVevHypotheses q Nv treeTerm zeroMode s c αloop] :
     ElectroweakVevFixedPointClass q αloop := by
   letI : EwVevHypothesesP Real.pi q Nv treeTerm zeroMode s c αloop :=
-    ⟨hyp.Nv_pos, hyp.assembly, hyp.tree, hyp.zero_mode, hyp.sign, hyp.c_loop, hyp.self_consistency⟩
+    ⟨hyp.Nv_pos, by rw [← ewHabiroNorm_eq_P]; exact hyp.assembly, hyp.tree, hyp.zero_mode,
+      hyp.sign, hyp.c_loop, hyp.self_consistency⟩
   have hP := ewVevHypothesesP_imp_class Real.pi q Nv treeTerm zeroMode s c αloop
-  exact ⟨hP.alpha_v_pos, hP.fixed_point⟩
+  exact ⟨hP.alpha_v_pos, (isElectroweakVevFixedPoint_iff_P q αloop).mpr hP.fixed_point⟩
 
 end QOU.StandardModel.EwVevDecomposition

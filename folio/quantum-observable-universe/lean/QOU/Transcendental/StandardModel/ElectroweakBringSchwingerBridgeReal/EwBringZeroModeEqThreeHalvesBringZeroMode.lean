@@ -18,7 +18,8 @@ open QOU.QInteger (qIntBal)
 
 theorem ewBringZeroMode_eq_three_halves_bringZeroMode :
     (2 * (ewSeifertGenusSum : ℝ)) / bringSurfaceArea = ewBringZeroMode ∧
-    ewBringZeroMode = (3 / 2 : ℝ) * bringZeroModeValue :=
-  ewBringZeroModeP_eq_three_halves_bringZeroModeP Real.pi_ne_zero
+    ewBringZeroMode = (3 / 2 : ℝ) * bringZeroModeValue := by
+  rw [← ewBringZeroModeP_pi]
+  exact ewBringZeroModeP_eq_three_halves_bringZeroModeP Real.pi_ne_zero
 
 end QOU.StandardModel

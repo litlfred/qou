@@ -91,8 +91,11 @@ def carrierRuleZeroModeP (p G : K) : K := 2 * G / gaussBonnetAreaP p 4
 /-- Surface-genus rule `b₁(Σ_g) / Area(Σ_g)` with period symbol `p`. -/
 def surfaceRuleZeroModeP (p g : K) : K := firstBettiP g / gaussBonnetAreaP p g
 
+omit [CharZero K] in
 theorem carrierRuleP_ew (p : K) :
-    carrierRuleZeroModeP p (ewSeifertGenusSum : K) = ewBringZeroModeP p := rfl
+    carrierRuleZeroModeP p (ewSeifertGenusSum : K) = ewBringZeroModeP p := by
+  unfold carrierRuleZeroModeP ewBringZeroModeP
+  rw [Ring.inverse_eq_inv', div_eq_mul_inv]
 
 theorem surfaceRuleP_em {p : K} (hp : p ≠ 0) :
     surfaceRuleZeroModeP p 4 = bringZeroModeValueP p := by
@@ -218,7 +221,7 @@ theorem ewVevHypothesesP_imp_class {K : Type*} [Field K] [LinearOrder K] [IsStri
     linarith
   refine ⟨hαpos, ?_⟩
   unfold IsElectroweakVevFixedPointP ewFixedPointConstP
-  rw [hinv, hyp.assembly, hyp.tree, hyp.zero_mode, carrierRuleP_ew, hyp.sign, hyp.c_loop]
+  rw [Ring.inverse_eq_inv', ← one_div, hinv, hyp.assembly, hyp.tree, hyp.zero_mode, carrierRuleP_ew, hyp.sign, hyp.c_loop]
   ring
 
 end QOU.StandardModel.EwVevDecomposition
