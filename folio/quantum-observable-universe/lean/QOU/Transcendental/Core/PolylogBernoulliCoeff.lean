@@ -60,7 +60,7 @@ zero (the trivial zeros of `ζ`). -/
 theorem zetaNeg_even_eq_zero {m : ℕ} (hm : Even m) (h2 : 2 ≤ m) : zetaNeg m = 0 := by
   obtain ⟨j, rfl⟩ := hm
   rw [zetaNeg, bernoulli_eq_bernoulli'_of_ne_one (by omega),
-    bernoulli'_odd_eq_zero ⟨j, by ring⟩ (by omega)]
+    bernoulli'_eq_zero_of_odd ⟨j, by ring⟩ (by omega)]
   simp
 
 end BernoulliJet

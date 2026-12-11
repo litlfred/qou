@@ -39,10 +39,11 @@ lemma isCompact_psd_sublevel {S : Matrix (Fin n) (Fin n) ℝ} (hS : S.PosDef) (R
     have h1 : IsClosed {X : Matrix (Fin n) (Fin n) ℝ | X.IsHermitian} :=
       isClosed_eq continuous_id.matrix_conjTranspose continuous_id
     have h2 : IsClosed {X : Matrix (Fin n) (Fin n) ℝ |
-        ∀ x : Fin n → ℝ, 0 ≤ star x ⬝ᵥ (X *ᵥ x)} := by
+        ∀ x : Fin n →₀ ℝ, 0 ≤ x.sum fun i xi => x.sum fun j xj => star xi * X i j * xj} := by
       simp only [Set.setOf_forall]
-      exact isClosed_iInter fun x => isClosed_le continuous_const
-        (continuous_const.dotProduct (continuous_id.matrix_mulVec continuous_const))
+      refine isClosed_iInter fun x => isClosed_le continuous_const ?_
+      unfold Finsupp.sum
+      exact continuous_finset_sum _ fun i _ => continuous_finset_sum _ fun j _ => by fun_prop
     exact h1.inter h2
   obtain ⟨ε, hε, hSε⟩ := exists_sub_smul_one_posSemidef hS
   have hbox : IsCompact (Set.pi Set.univ fun _ : Fin n =>

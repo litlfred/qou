@@ -209,25 +209,25 @@ theorem hasFPowerSeriesOnBall_polylog (s : ℕ) :
   refine (((FormalMultilinearSeries.ofScalars ℂ (coeff s)).hasFPowerSeriesOnBall
     hrad).mono (by norm_num) (radius_coeff_ge_one s)).congr ?_
   intro z hz
-  rw [mem_emetric_ball_zero_iff] at hz
+  rw [mem_eball_zero_iff] at hz
   have hz' : ‖z‖ < 1 := by
     rw [show (1 : ENNReal) = ((1 : NNReal) : ENNReal) by simp, enorm_lt_coe] at hz
     exact_mod_cast hz
   have hsum : (FormalMultilinearSeries.ofScalars ℂ (coeff s)).sum z
       = ∑' n : ℕ, coeff s n * z ^ n := by
-    simpa [smul_eq_mul] using
+    simpa [smul_eq_mul, FormalMultilinearSeries.ofScalarsSum] using
       congrFun (FormalMultilinearSeries.ofScalarsSum_eq_tsum (coeff s)) z
   rw [hsum, ← polylog_eq_tsum_coeff (summable_term_of_norm_lt hz' s)]
 
 /-- `Li_s` is analytic on the open unit disc. -/
 theorem analyticOnNhd_polylog (s : ℕ) :
-    AnalyticOnNhd ℂ (polylog s) (EMetric.ball (0 : ℂ) 1) :=
+    AnalyticOnNhd ℂ (polylog s) (Metric.eball (0 : ℂ) 1) :=
   (hasFPowerSeriesOnBall_polylog s).analyticOnNhd
 
 /-- `Li_s` is analytic at every point of the open unit disc. -/
 theorem analyticAt_polylog (s : ℕ) {z : ℂ} (hz : ‖z‖ < 1) : AnalyticAt ℂ (polylog s) z :=
   analyticOnNhd_polylog s z (by
-    rw [mem_emetric_ball_zero_iff, ← ofReal_norm_eq_enorm]
+    rw [mem_eball_zero_iff, ← ofReal_norm_eq_enorm]
     exact_mod_cast (ENNReal.ofReal_lt_one).mpr hz)
 
 /-! ### The derivative law `z · Li_s' = Li_{s-1}` -/

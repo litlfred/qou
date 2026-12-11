@@ -35,9 +35,9 @@ theorem hasSum_cc_cgf (hexp : ∀ t : ℝ, Integrable (fun x => Real.exp (t * x)
   have hz : (t : ℂ) ∈ Metric.ball (0 : ℂ) (rad D A) := by
     rwa [Metric.mem_ball, dist_zero_right, Complex.norm_real, Real.norm_eq_abs]
   have hrad := le_radius_ser (μ := μ) hD hA hcum
-  have hsub : (t : ℂ) ∈ EMetric.ball (0 : ℂ) (ser μ).radius := by
-    rw [← Metric.emetric_ball] at *
-    exact EMetric.ball_subset_ball hrad hz
+  have hsub : (t : ℂ) ∈ Metric.eball (0 : ℂ) (ser μ).radius := by
+    rw [← Metric.eball_ofReal] at hz
+    exact Metric.eball_subset_eball hrad hz
   have hs := (ser μ).hasSum hsub
   have hre := Complex.reCLM.hasSum hs
   -- the real part of the series sum is `cgf t`

@@ -81,7 +81,9 @@ theorem tendsto_hbarQ_atTop :
     Filter.Tendsto hbarQ Filter.atTop (nhds (1 : ℝ)) := by
   have h : Filter.Tendsto (fun q : ℝ => 1 - q⁻¹) Filter.atTop (nhds (1 - 0)) :=
     Filter.Tendsto.sub tendsto_const_nhds tendsto_inv_atTop_zero
-  simpa [hbarQ, QStep.stepBwd] using h
+  have e : hbarQ = fun q : ℝ => 1 - q⁻¹ := by funext q; simp [hbarQ, QStep.stepBwd]
+  rw [e]
+  simpa using h
 
 /-- **The large-`q` limit returns the bare hyperbolic volume:** `Vol / ℏ_q² → Vol` as `q → ∞`. -/
 theorem tendsto_volTerm_atTop (V : ℝ) :
@@ -91,6 +93,8 @@ theorem tendsto_volTerm_atTop (V : ℝ) :
   have h2 : Filter.Tendsto (fun q : ℝ => V / (hbarQ q) ^ 2) Filter.atTop
       (nhds (V / (1 : ℝ) ^ 2)) :=
     Filter.Tendsto.div tendsto_const_nhds h1 (by norm_num)
-  simpa [volTerm] using h2
+  have e : volTerm V = fun q : ℝ => V / (hbarQ q) ^ 2 := rfl
+  rw [e]
+  simpa using h2
 
 end QOU.ParticleInteractions.SilverRatioBetaDecayNull
