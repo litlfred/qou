@@ -148,7 +148,11 @@ process, and computes the strong parts once. Wall time 33.8 → 6.7 min. The
 witness is byte-identical apart from provenance, and stdout is identical
 apart from wall/eta.
 
-Left for the owner, because it changes the float tail:
-`scipy.linalg.eigh_tridiagonal(select='i', 0..39)` is 10–80× faster per well
-and moves `delta_b` by about 1e-11 MeV. The module's own discretisation error
-is about 1e-2 MeV.
+Tridiagonal solver: tested and not adopted. Under contention,
+`scipy.linalg.eigh_tridiagonal(select='i', 0..39)` looked 10–80× faster per
+well, but that was the dense solve's BLAS threads spinning. With one BLAS
+thread (as #13535 sets), the full mass table takes 407 s with the tridiagonal
+solver against 400 s dense, and 30 random wells take 2.23 s against 1.93 s
+CPU. The switch moves `delta_b` by up to 6.6e-11 MeV. All 14,972 rendered rows
+are unchanged; five 80-digit AME summary statistics move by 2e-17 to 3e-14
+(relative). No speed gain, so the bit-identical dense solve stays.
