@@ -1,5 +1,6 @@
 ---
 # qou-stqr
+$schema: bean/1.0.0
 title: Migrate the four witness-emitting G.h consumers to gram.h_mp() -- needs witness regeneration
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-hprp
+$schema: bean/1.0.0
 title: '23 conjecture carriers assert nothing — the `holds : Prop` shape'
 status: todo
 type: task

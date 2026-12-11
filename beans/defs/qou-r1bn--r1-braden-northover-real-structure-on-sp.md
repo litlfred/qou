@@ -1,5 +1,6 @@
 ---
 # qou-r1bn
+$schema: bean/1.0.0
 title: 'R1: does the Braden-Northover real structure on Jac(Bring) induce a real structure on S_p that fixes lambda without a choice?'
 status: todo
 type: task

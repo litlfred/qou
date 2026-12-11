@@ -1,5 +1,6 @@
 ---
 # qou-udeg
+$schema: bean/1.0.0
 title: 'GAP: float64 upstream of a discrete decision is invisible to all four float64 detectors'
 status: completed
 type: task

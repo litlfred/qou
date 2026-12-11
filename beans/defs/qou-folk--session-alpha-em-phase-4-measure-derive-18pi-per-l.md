@@ -1,5 +1,6 @@
 ---
 # qou-folk
+$schema: bean/1.0.0
 title: 'Session: alpha_EM phase-4 measure — derive 1/(8pi) per-loop = 1/(pi dim H1(M_Bring))'
 status: scrapped
 type: epic

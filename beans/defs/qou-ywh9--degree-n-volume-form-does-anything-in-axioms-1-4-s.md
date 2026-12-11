@@ -1,5 +1,6 @@
 ---
 # qou-ywh9
+$schema: bean/1.0.0
 title: 'Degree-N volume form: does anything in axioms 1-4 supply degree 3?'
 status: completed
 type: task

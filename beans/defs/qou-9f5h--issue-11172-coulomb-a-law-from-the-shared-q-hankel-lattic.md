@@ -1,5 +1,6 @@
 ---
 # qou-9f5h
+$schema: bean/1.0.0
 title: 'Issue #11172: Coulomb A-law from the shared q-Hankel lattice; n–p strong unit vs literature'
 status: completed
 type: task

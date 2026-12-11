@@ -1,5 +1,6 @@
 ---
 # qou-gl58
+$schema: bean/1.0.0
 title: 30 files use the CLASSICAL q-integer (q^n-1)/(q-1) under names q_int/qint — check each consumer expects it, not the symmetric one; several are in deltalambda/ (Track A)
 status: todo
 type: task

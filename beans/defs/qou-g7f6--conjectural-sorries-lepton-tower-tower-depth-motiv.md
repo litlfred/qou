@@ -1,5 +1,6 @@
 ---
 # qou-g7f6
+$schema: bean/1.0.0
 title: 'Conjectural sorries: lepton tower + tower depth + motivic perpetual'
 status: todo
 type: task

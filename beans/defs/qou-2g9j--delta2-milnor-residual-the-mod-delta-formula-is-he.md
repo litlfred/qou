@@ -1,5 +1,6 @@
 ---
 # qou-2g9j
+$schema: bean/1.0.0
 title: 'Delta=2 Milnor residual: the mod-delta formula is HELD (Mellor-Melvin), so the residual is not blocked'
 status: completed
 type: task

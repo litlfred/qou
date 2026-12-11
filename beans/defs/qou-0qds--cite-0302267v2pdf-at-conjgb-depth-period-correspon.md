@@ -1,5 +1,6 @@
 ---
 # qou-0qds
+$schema: bean/1.0.0
 title: Cite 0302267v2.pdf at conj:gb-depth-period-correspondence
 status: completed
 type: task

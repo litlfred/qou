@@ -1,5 +1,6 @@
 ---
 # qou-q2yu
+$schema: bean/1.0.0
 title: 'GAP: graded-trace residue split over the whole finite filtration'
 status: completed
 type: task

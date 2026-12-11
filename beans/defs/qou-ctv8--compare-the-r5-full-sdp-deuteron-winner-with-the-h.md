@@ -1,5 +1,6 @@
 ---
 # qou-ctv8
+$schema: bean/1.0.0
 title: Compare the R5-full SDP deuteron winner with the H_6 mass word beyond arity (both close to 3 components)
 status: todo
 type: task

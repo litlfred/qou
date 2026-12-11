@@ -1,5 +1,6 @@
 ---
 # qou-4tee
+$schema: bean/1.0.0
 title: 'EPIC: Higgs carrier: 4_1 vs T(2,8)'
 status: in-progress
 type: epic

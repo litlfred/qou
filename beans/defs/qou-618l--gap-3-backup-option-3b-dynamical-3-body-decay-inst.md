@@ -1,5 +1,6 @@
 ---
 # qou-618l
+$schema: bean/1.0.0
 title: 'Gap 3 Backup (Option 3B): Dynamical 3-body decay instability of composite 4th harmonic T(2,9) -> 3 x T(2,3) in H_3(q_0)'
 status: completed
 type: task

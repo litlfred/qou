@@ -1,5 +1,6 @@
 ---
 # qou-hihk
+$schema: bean/1.0.0
 title: '6th truncated-muon q0: clarabel_certify.rs:149 q_str=1.10998 feeds Stern-Brocot rationalisation (BLOCKED: no gfortran here)'
 status: completed
 type: task

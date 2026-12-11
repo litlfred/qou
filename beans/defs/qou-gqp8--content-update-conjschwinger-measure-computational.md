@@ -1,5 +1,6 @@
 ---
 # qou-gqp8
+$schema: bean/1.0.0
 title: 'Content: update conj:schwinger-measure-computational-time with the extension-circle formulation (KSel campaign results)'
 status: completed
 type: task

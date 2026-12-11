@@ -1,5 +1,6 @@
 ---
 # qou-mj1o
+$schema: bean/1.0.0
 title: 'dashboard-fix: onepb-status-dashboard.witness allPassed:false is a DEAD-INVENTORY artifact (2 producerless structural witnesses: brundan-kleshchev-audit, alpha-k-macdonald-closed-form) — L1 actually MET; fix the producer to not count dead inventory as failure (touches existing producer, not a new-file task)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-5lkt
+$schema: bean/1.0.0
 title: 'Tits residue collapse: IsReduced [i,j,i] iff simple_ne via eta counting'
 status: completed
 type: task

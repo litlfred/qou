@@ -1,5 +1,6 @@
 ---
 # qou-7y3g
+$schema: bean/1.0.0
 title: 'NOT-LEAN-PROVED (Mathlib gap): Vol(4_1)=2xV_tet, Vol(B_3)=2xV_oct are numerical only'
 status: todo
 type: task

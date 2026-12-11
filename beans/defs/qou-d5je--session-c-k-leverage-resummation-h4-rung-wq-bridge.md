@@ -1,5 +1,6 @@
 ---
 # qou-d5je
+$schema: bean/1.0.0
 title: 'Session: c_k leverage — resummation + H4 rung + w(q) bridge + q* + registry pass'
 status: completed
 type: epic

@@ -1,5 +1,6 @@
 ---
 # qou-0fmb
+$schema: bean/1.0.0
 title: 'PLAN: wire IwahoriHecke algebra to the BraidedTower theorem (#7153) -- discharge qou-301d instance (growing filtration + h!=0)'
 status: todo
 type: task
@@ -7,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-12T11:54:27Z
-updated_at: 2026-11-29T10:23:55Z
+updated_at: 2026-12-05T09:27:47Z
 parent: qou-59vq
 ---
 
@@ -428,3 +429,24 @@ Hypotheses `[Field K]`, `q ≠ 0`, `q²+1 ≠ 0`. lean-direct `-DautoImplicit=fa
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+## 2026-12-05 — S1 is the live blocker for a landed Lean result too (cross-reference, not a claim)
+
+`SingleCrossingChainFactorizes.lean` (on main since 2026-11-20, ported from the
+closed PR #7418) derives the production chain's trace factorization and the
+vanishing three-body cumulant from `DisjointBlockMultiplicative`, which
+`TowerSpanReduction` reduces to `SandwichReduces` — unproved for any tower with a
+**growing** filtration, the only witness being a constant one.
+
+**So this plan's S1 — a single `R`-algebra with `g : ℕ → A` and a growing
+`H : ℕ → Subalgebra` from the IwahoriHecke type-A tower — is what would let
+`SandwichReduces` be proved non-degenerately**, and it discharges more than this
+plan's own scope: `tr_chainWord` has 5 consumers on main and
+`DisjointBlockMultiplicative` has 16. The concrete half you already hold sorry-free
+(`HeckeCoset.lean`'s `H_{n+1} = H_n ⊕ H_n g_n H_n`, bean `qou-uoal`) is exactly the
+structure theorem an earlier write-up of that arc wrongly called "absent from
+Mathlib rather than mathematically unknown".
+
+Record and the full open list: bean `qou-u5qs`, 2026-12-05 entry (handover from
+session `3a18ea13`, archiving). No claim taken on this bean.

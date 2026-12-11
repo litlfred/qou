@@ -1,5 +1,6 @@
 ---
 # qou-1u56
+$schema: bean/1.0.0
 title: 'main is RED on the raw-float64 ratchet: 4 witnesses regenerated without a baseline update'
 status: completed
 type: task

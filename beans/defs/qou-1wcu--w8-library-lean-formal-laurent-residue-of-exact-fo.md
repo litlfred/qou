@@ -1,5 +1,6 @@
 ---
 # qou-1wcu
+$schema: bean/1.0.0
 title: 'W8: library Lean — formal Laurent residue-of-exact-form (QOU/Mathlib)'
 status: completed
 type: task

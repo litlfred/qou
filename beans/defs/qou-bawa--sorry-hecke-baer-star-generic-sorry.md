@@ -1,5 +1,6 @@
 ---
 # qou-bawa
+$schema: bean/1.0.0
 title: 'Sorry: hecke_baer_star_generic sorry'
 status: scrapped
 type: task

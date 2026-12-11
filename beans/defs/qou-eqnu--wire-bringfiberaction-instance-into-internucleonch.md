@@ -1,5 +1,6 @@
 ---
 # qou-eqnu
+$schema: bean/1.0.0
 title: Wire BringFiberAction instance into InterNucleonChannelColorTube (color-tube weight tensor consumes the icosahedral fiber action)
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-tkp0
+$schema: bean/1.0.0
 title: 'BUG(q0 triage harness): nonzero exit conflated with CRASH — a failing-assertion producer still writes its artifact'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-jr5r
+$schema: bean/1.0.0
 title: 'check-ledger does not gate probe-seeded verdicts: a stale genuine verdict passes'
 status: scrapped
 type: task

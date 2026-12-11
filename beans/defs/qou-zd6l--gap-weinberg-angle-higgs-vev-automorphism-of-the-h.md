@@ -1,5 +1,6 @@
 ---
 # qou-zd6l
+$schema: bean/1.0.0
 title: 'GAP: Weinberg angle — Higgs-vev automorphism of the Hoefsmit decomposition and the corrected trace ratio are not formalised (WeinbergAngleCategorical has no instance)'
 status: todo
 type: task

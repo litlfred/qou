@@ -1,5 +1,6 @@
 ---
 # qou-7fe3
+$schema: bean/1.0.0
 title: 'Session: fix R1 regression + merge-review + Toda barrier (2026-08-09)'
 status: completed
 type: task

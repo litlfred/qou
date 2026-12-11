@@ -1,5 +1,6 @@
 ---
 # qou-f9th
+$schema: bean/1.0.0
 title: 'RETRACTED: certificates ARE reproducible (f64 = eval/2^pn_count); repair script ready'
 status: completed
 type: task

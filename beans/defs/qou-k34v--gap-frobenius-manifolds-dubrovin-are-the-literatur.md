@@ -1,5 +1,6 @@
 ---
 # qou-k34v
+$schema: bean/1.0.0
 title: 'GAP: Frobenius manifolds (Dubrovin) are the literature for the metric-from-pairing step and are uncited'
 status: todo
 type: task

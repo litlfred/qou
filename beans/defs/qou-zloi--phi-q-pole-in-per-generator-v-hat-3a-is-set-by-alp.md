@@ -1,5 +1,6 @@
 ---
 # qou-zloi
+$schema: bean/1.0.0
 title: Phi_q pole in per_generator_V_hat_3A is set by alpha_i, not by the Markov convention
 status: completed
 type: task

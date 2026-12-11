@@ -1,5 +1,6 @@
 ---
 # qou-ug27
+$schema: bean/1.0.0
 title: 'Photon Cartan split: a flag-independent formulation (the k+p split depends on the GT flag)'
 status: todo
 type: task

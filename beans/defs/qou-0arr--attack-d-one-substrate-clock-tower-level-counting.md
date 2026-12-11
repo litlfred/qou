@@ -1,5 +1,6 @@
 ---
 # qou-0arr
+$schema: bean/1.0.0
 title: 'Attack D: one-substrate-clock — tower level counting = loop step counting via P2; reduce to clock-uniqueness statement'
 status: completed
 type: task

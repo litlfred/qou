@@ -1,5 +1,6 @@
 ---
 # qou-r44k
+$schema: bean/1.0.0
 title: 'Five QOU-vs-QCD name collisions: saturation, shadowing, diffraction, S-matrix, Fourier transform'
 status: completed
 type: task

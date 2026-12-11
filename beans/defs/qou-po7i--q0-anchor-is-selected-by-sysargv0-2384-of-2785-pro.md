@@ -1,5 +1,6 @@
 ---
 # qou-po7i
+$schema: bean/1.0.0
 title: q0 anchor is selected by sys.argv[0] — 2384 of 2785 producers undeclared, 1887 witnesses carry no anchor
 status: todo
 type: task

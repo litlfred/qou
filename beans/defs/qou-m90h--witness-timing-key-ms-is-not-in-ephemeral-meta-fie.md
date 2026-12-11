@@ -1,5 +1,6 @@
 ---
 # qou-m90h
+$schema: bean/1.0.0
 title: Witness timing key "ms" is not in _EPHEMERAL_META_FIELDS — 28 witnesses report a false real-change on every re-run
 status: scrapped
 type: bug

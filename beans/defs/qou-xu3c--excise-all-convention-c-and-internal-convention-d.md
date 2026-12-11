@@ -1,5 +1,6 @@
 ---
 # qou-xu3c
+$schema: bean/1.0.0
 title: Excise all Convention C (and internal Convention D label) references from external-reader monograph prose + add voice-leak ratchet
 status: completed
 type: task

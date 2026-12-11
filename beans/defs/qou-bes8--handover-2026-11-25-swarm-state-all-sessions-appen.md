@@ -1,5 +1,6 @@
 ---
 # qou-bes8
+$schema: bean/1.0.0
 title: 'Handover 2026-11-25: swarm state (all sessions append here)'
 status: todo
 type: task

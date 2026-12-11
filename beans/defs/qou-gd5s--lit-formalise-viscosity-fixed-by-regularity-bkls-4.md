@@ -1,5 +1,6 @@
 ---
 # qou-gd5s
+$schema: bean/1.0.0
 title: 'Lit-formalise: viscosity fixed by regularity (BKLS §4 / BHMR §4.5) — paper stmt + QOU nu_q conjecture carrier'
 status: todo
 type: task

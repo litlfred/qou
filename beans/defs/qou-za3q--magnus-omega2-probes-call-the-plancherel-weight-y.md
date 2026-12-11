@@ -1,11 +1,12 @@
 ---
 # qou-za3q
+$schema: bean/1.0.0
 title: magnus-Omega2 probes call the Plancherel weight y_lambda; 91% of their work is on shapes tr_M annihilates
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-09-06T10:49:41Z
-updated_at: 2026-12-04T17:53:28Z
+updated_at: 2026-12-07T02:45:00Z
 parent: qou-x631
 ---
 
@@ -613,3 +614,9 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 - **`qou-gba1`** now records the proof that the `ρ = I` control is **weight-blind** (`trace_commSum_indep_of_cyclic`, on main at `MagnusCurvatureCommutator.lean:138`, sorry-free). It is **word-independent**, so it survives the 2026-11-22 γγ rescope recorded above: when `P_total` is redone on γγ-selected words, the `ρ = I` control will pass again and will again say nothing about the weight family.
 - **`qou-fxdg`** (new) records a live defect on main that bites exactly at that redo: `he4_magnus_mpfr_probe.py` hardcodes `A3_P_total_sign = -1` against the committed triton witness's `+1`, and cannot emit the Wenzl column it would overwrite — a re-run deletes 14 `results` keys from `he4-magnus-omega2-sign.witness.json`, so a γγ redo through that producer would land single-arm.
+
+## 2026-12-07 — claimed (thread "Batch the chi computations")
+Claimed by branch `claude/project-thread-v9j24d`, session https://claude.ai/code/session_01Qmmkt7QwJrEfnNh2Tyq6iX. Task (owner card "Do all of these" on the bean scan): move per-shape `chi_q_via_gp` callers to the batched `chi_lambdas_via_gp`, with `support_split` and the row cap only where exact. Pass criterion, preregistered before code: byte-identical committed outputs.
+
+## 2026-12-07 — batched conversion done, PR #12734 (issue #12720)
+Five producers now make one `chi_lambdas_via_gp` call per word (⁴He lossless cache, general lossless gp backend, matrix-M cross-check, catalogue consumer, catalogue sweep default). Preregistered P1–P3 pass: exact Laurent equality per shape on D/T/³He/⁴He; 11 witnesses identical on main vs branch with timing fields dropped; ⁴He 466 s → 6.6 s (71×), 4-thread sweep 116 s → 6.6 s. Row cap already applied where exact; `support_split` does not apply to per-λ characters (atomic words also have full support). Evidence: `computations/probes/chi_batched_gp/RESULTS.md`. Left alone: per-shape benchmark harnesses and the n ≤ 6 bridge-factor harness. za3q's Plancherel-weight decision 1 is untouched (still open).

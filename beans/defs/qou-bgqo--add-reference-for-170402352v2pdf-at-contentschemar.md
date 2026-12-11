@@ -1,5 +1,6 @@
 ---
 # qou-bgqo
+$schema: bean/1.0.0
 title: Add reference for 1704.02352v2.pdf at content/schema/references.ts (new id, e.g. dolega-sniady2018)
 status: completed
 type: task

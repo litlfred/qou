@@ -1,5 +1,6 @@
 ---
 # qou-yzl8
+$schema: bean/1.0.0
 title: 'main is RED: QJucysMurphy.lean uses ring on a NONCOMMUTATIVE algebra — 6 sites, none compile'
 status: completed
 type: task

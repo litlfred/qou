@@ -1,5 +1,6 @@
 ---
 # qou-znxr
+$schema: bean/1.0.0
 title: 'INCONSISTENCY: two disagreeing definitions of ephemeral witness field — _EPHEMERAL_META_FIELDS omits invocation, precision-gates masks it'
 status: completed
 type: task

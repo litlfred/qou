@@ -1,5 +1,6 @@
 ---
 # qou-xs2c
+$schema: bean/1.0.0
 title: 'M1 machinery: explicit de-poissonization O(1/n) constant (reuse GaussianTailBound/GaussianSumBound)'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-fg1j
+$schema: bean/1.0.0
 title: 'GAP: u1_hypercharge_assignment.py consumes def:coulomb-charge Q as the ELECTRIC charge and cites the removed coulombCorrection term'
 status: completed
 type: task

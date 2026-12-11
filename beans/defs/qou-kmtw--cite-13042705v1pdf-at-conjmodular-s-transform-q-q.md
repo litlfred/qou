@@ -1,5 +1,6 @@
 ---
 # qou-kmtw
+$schema: bean/1.0.0
 title: Cite 1304.2705v1.pdf at conj:modular-s-transform-q-q-tilde
 status: completed
 type: task

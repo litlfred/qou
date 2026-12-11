@@ -1,5 +1,6 @@
 ---
 # qou-qi0t
+$schema: bean/1.0.0
 title: 'Roth''s theorem step 1: build the auxiliary polynomial, and thereby audit Gamma_m'
 status: completed
 type: task

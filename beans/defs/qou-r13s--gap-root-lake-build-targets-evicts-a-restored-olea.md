@@ -1,5 +1,6 @@
 ---
 # qou-r13s
+$schema: bean/1.0.0
 title: 'GAP: root `lake build <targets>` EVICTS a restored olean cache — 6990 to 334 measured'
 status: completed
 type: bug

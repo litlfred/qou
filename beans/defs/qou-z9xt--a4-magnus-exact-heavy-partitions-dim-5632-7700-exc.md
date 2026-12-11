@@ -1,5 +1,6 @@
 ---
 # qou-z9xt
+$schema: bean/1.0.0
 title: 'A=4 Magnus EXACT: heavy partitions (dim 5632-7700) exceed container window'
 status: todo
 pr: 8344

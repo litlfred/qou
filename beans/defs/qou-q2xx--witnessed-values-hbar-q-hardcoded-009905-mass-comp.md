@@ -1,5 +1,6 @@
 ---
 # qou-q2xx
+$schema: bean/1.0.0
 title: 'witnessed-values: hbar_q hardcoded 0.09905 (mass-comparison-table) vs 0.09908 (local-substrate-q-proof); q|_U central value 1.1097 vs 1.10998 across observation blocks — pin to witness (trap-drain obs-b4)'
 status: todo
 type: task

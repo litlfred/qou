@@ -1,5 +1,6 @@
 ---
 # qou-m9xp
+$schema: bean/1.0.0
 title: 'q-pinning-50-digit witness self-contradicts: q0Anchor=muon but calibration_inputs.anchor=m_p/m_e'
 status: completed
 type: task

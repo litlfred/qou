@@ -1,5 +1,6 @@
 ---
 # qou-51qt
+$schema: bean/1.0.0
 title: 'Lean: graded_hecke_energy_truncation_bound is a self-assuming projection'
 status: todo
 type: task

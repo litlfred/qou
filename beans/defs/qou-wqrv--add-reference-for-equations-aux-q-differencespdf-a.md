@@ -1,5 +1,6 @@
 ---
 # qou-wqrv
+$schema: bean/1.0.0
 title: Add reference for Equations_aux_q-differences.pdf at content/quantum-observable-universe/lean/QOU…
 status: completed
 type: task

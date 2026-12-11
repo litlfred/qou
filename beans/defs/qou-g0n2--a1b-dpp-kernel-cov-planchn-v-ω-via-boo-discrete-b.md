@@ -1,5 +1,6 @@
 ---
 # qou-g0n2
+$schema: bean/1.0.0
 title: 'A1b (DPP kernel): Cov_Planch(N_v, ω₃) via BOO discrete-Bessel determinantal kernel'
 status: todo
 type: task

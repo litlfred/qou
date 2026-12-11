@@ -1,5 +1,6 @@
 ---
 # qou-tvsp
+$schema: bean/1.0.0
 title: 'Remark at cor:pbw: freeness is necessary — PBW fails for Lie algebras over a general commutative ring'
 status: todo
 type: task

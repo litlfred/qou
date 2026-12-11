@@ -1,5 +1,6 @@
 ---
 # qou-b3ix
+$schema: bean/1.0.0
 title: 'Deep-dive 2: residue ↔ Habiro cyclotomic-tail identity — what would close habiro-residue-sum-equivalence'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-qqia
+$schema: bean/1.0.0
 title: qaAxes is absent from the config the pinned platform actually reads
 status: completed
 type: bug

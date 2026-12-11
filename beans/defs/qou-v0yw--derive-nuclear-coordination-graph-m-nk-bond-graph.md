@@ -1,5 +1,6 @@
 ---
 # qou-v0yw
+$schema: bean/1.0.0
 title: Derive nuclear coordination graph M_n(K) (bond graph) — the open geometric keystone for jet-filtration binding
 status: todo
 type: task

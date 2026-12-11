@@ -1,5 +1,6 @@
 ---
 # qou-0gbx
+$schema: bean/1.0.0
 title: The flavour split's (1+ℏ_q³) is posited, not derived — and summing its whole tail buys 1/323 of the gap
 status: todo
 type: task

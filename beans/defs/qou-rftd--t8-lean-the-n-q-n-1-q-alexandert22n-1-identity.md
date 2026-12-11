@@ -1,5 +1,6 @@
 ---
 # qou-rftd
+$schema: bean/1.0.0
 title: 'T8: Lean the [n]_q-[n-1]_q = Alexander(T(2,2n-1)) identity'
 status: completed
 type: task

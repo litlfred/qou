@@ -1,5 +1,6 @@
 ---
 # qou-brg3
+$schema: bean/1.0.0
 title: size the isospin-T interface replacement from the deuteron's 27.34 percent one-bond miss
 status: completed
 type: task

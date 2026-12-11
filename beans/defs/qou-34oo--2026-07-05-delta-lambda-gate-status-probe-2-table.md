@@ -1,5 +1,6 @@
 ---
 # qou-34oo
+$schema: bean/1.0.0
 title: 2026-07-05 delta-lambda gate-status PROBE 2 table is convention-C-frame and is being quoted as current
 status: completed
 type: task

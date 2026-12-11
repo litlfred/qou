@@ -1,5 +1,6 @@
 ---
 # qou-9iqh
+$schema: bean/1.0.0
 title: 'Paper voice: remove audit/agent commentary from Ch1-2 + detector'
 status: completed
 type: task

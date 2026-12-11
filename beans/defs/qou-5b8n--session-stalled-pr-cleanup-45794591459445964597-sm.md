@@ -1,5 +1,6 @@
 ---
 # qou-5b8n
+$schema: bean/1.0.0
 title: 'Session: stalled-PR cleanup (4579/4591/4594/4596/4597) + SM flavour-gap continuation'
 status: completed
 type: task

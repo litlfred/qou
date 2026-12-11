@@ -1,5 +1,6 @@
 ---
 # qou-vjqq
+$schema: bean/1.0.0
 title: 'PROVE(lean): grobner_shirshov_basis_exists — theorem grobner_shirshov_basis_exists (G : NoncommutativeFormalGroup) : ∃ (gsb : GrobnerSh [cited fred2005]'
 status: completed
 type: task

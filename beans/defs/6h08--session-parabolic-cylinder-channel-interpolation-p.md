@@ -1,5 +1,6 @@
 ---
 # 6h08
+$schema: bean/1.0.0
 title: 'Session: parabolic-cylinder channel interpolation (PR #3258)'
 status: completed
 type: epic

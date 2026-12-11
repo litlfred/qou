@@ -1,5 +1,6 @@
 ---
 # qou-o00s
+$schema: bean/1.0.0
 title: 'Session: ch1+ch2 audit, ribbon fix, merge, downstream mass/binding analysis'
 status: completed
 type: task

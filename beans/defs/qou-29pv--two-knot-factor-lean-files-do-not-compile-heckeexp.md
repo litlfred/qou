@@ -1,5 +1,6 @@
 ---
 # qou-29pv
+$schema: bean/1.0.0
 title: 'Two knot-factor Lean files do not compile: HeckeExpansion genericisation dropped Mathlib.Data.Real.Basic'
 status: completed
 type: task

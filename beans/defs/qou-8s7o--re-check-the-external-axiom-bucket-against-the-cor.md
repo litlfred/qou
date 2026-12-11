@@ -1,5 +1,6 @@
 ---
 # qou-8s7o
+$schema: bean/1.0.0
 title: Re-check the External axiom bucket against the corpus, not against docstrings (57 entries)
 status: todo
 type: task

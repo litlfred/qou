@@ -1,5 +1,6 @@
 ---
 # lxlg
+$schema: bean/1.0.0
 title: 'Structural remark: binding = linear-trace phase collapse, invisible to quadratic Gram norm (gram_norm_binding_probe finding)'
 status: completed
 type: task

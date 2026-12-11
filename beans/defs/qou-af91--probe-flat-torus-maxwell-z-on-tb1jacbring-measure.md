@@ -1,5 +1,6 @@
 ---
 # qou-af91
+$schema: bean/1.0.0
 title: 'Probe: flat-torus Maxwell Z on T^b1=Jac(Bring) — measure pi-power + b1-dependence vs 1/(pi b1)'
 status: todo
 type: task

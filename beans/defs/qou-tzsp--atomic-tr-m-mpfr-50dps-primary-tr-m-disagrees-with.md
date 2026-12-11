@@ -1,5 +1,6 @@
 ---
 # qou-tzsp
+$schema: bean/1.0.0
 title: 'atomic-tr-m-mpfr-50dps: primary tr_M disagrees with its own peel_cross_check by 1.85e-9'
 status: completed
 type: task

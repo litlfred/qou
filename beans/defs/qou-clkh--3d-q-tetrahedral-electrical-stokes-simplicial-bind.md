@@ -1,5 +1,6 @@
 ---
 # qou-clkh
+$schema: bean/1.0.0
 title: 3D q-tetrahedral electrical-Stokes simplicial binding network across A = 2..238 vs. legacy 1D p..p n..n chain proxy
 status: completed
 type: task

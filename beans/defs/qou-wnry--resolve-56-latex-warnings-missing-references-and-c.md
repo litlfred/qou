@@ -1,5 +1,6 @@
 ---
 # qou-wnry
+$schema: bean/1.0.0
 title: Resolve 56 LaTeX warnings (missing references and citations from main.log)
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-aq9i
+$schema: bean/1.0.0
 title: '[TOOLS T11] Reconcile and retire 8 forked scripts, 3 forked pipeline modules and lake-cache-refresh.yml'
 status: todo
 type: feature

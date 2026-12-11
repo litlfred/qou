@@ -1,5 +1,6 @@
 ---
 # qou-lyq2
+$schema: bean/1.0.0
 title: 'Sorry: rigid_monoidal_structural_gap_invariance'
 status: completed
 type: task

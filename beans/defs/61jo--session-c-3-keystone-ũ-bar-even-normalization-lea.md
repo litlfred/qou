@@ -1,5 +1,6 @@
 ---
 # 61jo
+$schema: bean/1.0.0
 title: 'Session: c_3 keystone — ũ bar-even normalization Lean handle (dirs 1+2)'
 status: scrapped
 type: epic

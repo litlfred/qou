@@ -1,5 +1,6 @@
 ---
 # qou-hvis
+$schema: bean/1.0.0
 title: 'Simulator backlog: QOU hydrogen (1H) visualisation paradigms (bean only)'
 status: todo
 type: task

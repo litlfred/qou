@@ -1,5 +1,6 @@
 ---
 # qou-sfao
+$schema: bean/1.0.0
 title: 'Simplicial volume as the one invariant defined on both Bring''s H^2 (||Bring|| = 2|chi| = 12 = 12pi/pi) and the knot complements'' H^3 (||S^3 \ K|| = Vol/v_3): write the surface case down beside the 3-manifold one in the open Bring-leg item; framing and citation only, any numerical reading is fit-risk'
 status: completed
 type: task

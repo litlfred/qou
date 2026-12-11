@@ -1,5 +1,6 @@
 ---
 # qou-v6oz
+$schema: bean/1.0.0
 title: 'Task5: close m_K/m_π EM-factor truncation-honesty gap — derive (3q²−1)/2q² or re-scope 47 ppb as truncation-dependent'
 status: completed
 type: task

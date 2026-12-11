@@ -1,5 +1,6 @@
 ---
 # qou-xo43
+$schema: bean/1.0.0
 title: W2 All-q H_7/H_8 Pair Identities, Quark Hypercharge Slope 1/2 & Z-Removal
 status: completed
 type: task

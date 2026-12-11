@@ -1,5 +1,6 @@
 ---
 # qou-694w
+$schema: bean/1.0.0
 title: 'GAP: q0 proton pin carries factor 2, F_Bor normalisation and fitted -12'
 status: todo
 type: task
@@ -7,7 +8,7 @@ priority: high
 tags:
     - fitted-input
 created_at: 2026-12-04T07:53:55Z
-updated_at: 2026-12-04T22:20:00Z
+updated_at: 2026-12-07T23:15:00Z
 parent: qou-myts
 ---
 
@@ -20,3 +21,13 @@ Source: docs/audits/2026-12-04-gg-derivation-chain-red-team.md (red team 2026-12
 2026-12-04 owner card: option 1 chosen (label pin as asserted identity). Done in 56ab9edf2 (ACCURACY generator + owner-rulings row). Derivation of a, k, c stays open.
 
 2026-12-04 21:54Z owner card "Label as fitted; derive later" (msg cmsg_01CLiYvjTLE97k3bqmy2GDQMWvVKrsigjEyH3E1bZvipCn): the proton-pin offset 12 labelled as a fitted input in code, paper prose, KG (tag fitted-input) and owner-rulings; no number moved. PR litlfred/qou#11576. This bean now tracks the DERIVATION of 12 (and of the asserted 2 and q^-3), linked under epic qou-myts. q0 is a master parameter: any derived replacement that moves q0 needs Carl's own tap. Do not close on the label PR.
+
+2026-12-05 (thread "Derive one radius law and q0 pin factor"): no new route; nothing run. The dressing directions on 6 and F_Bor are covered by PR #11735 (μ–p no-go); left to that thread. Stays open.
+
+2026-12-07 (thread "Make the muon relation fully quantum", PR litlfred/qou#13044; owner card 23:10Z "Record as open, review the PR"): exact target recorded, stays open. With one carrier in both relations, m_mu/m_e = (m_p/m_e + 12)/(2 F_Bor(q0)) (Lean two_pin_elimination_div, QOU/MassTheory/MuonQuantumVolume.lean), so the muon gap is volume-free. At the muon root q_mu: 2 F_Bor is short of (m_p + 12 m_e)/m_mu by 2.4228e-7 relative; equivalently the offset should be 11.99955224, or an added term w = +4.4776e-4 m_e (two_pin_offset_target), or a common volume Vol(4_1)(1 - 1.6469e-6). Preregistered misses: quantum volumes Q_J, Q_S, energy readouts E_n, Dirac chart, energy-pin offset (-544), connected Borromean traces (0.16-0.56 of w, adjacent insertion), quantum dimensions for 2 and 6. Audit docs/audits/2026-12-07-muon-relation-quantum-volume.md.
+
+2026-12-08 (same thread, owner 'Address gaps'): braided all-pairs charge insertion (Q13 carried by a crossing) tested, preregistered; bar-symmetric average gives 0.392 of w, single forms 1.36-2.54; no hit. Lean QOU/MassTheory/BraidedChargeInsertion.lean. PR #13044.
+
+2026-12-08 (same thread, owner "Check vertex operators and associator"): KZ associator in the charge insertion, preregistered. Phi_KZ exact (matched Frobenius series, 45 digits). With the associator the adjacent insertion cancels exactly (tr(Phi^-1 Q23 Phi V^3) = -tr(Q12 V^3) in the KZ picture); no hit. Charge insertions are picture-dependent (Jimbo vs KZ). Lean QOU/MassTheory/AssociatorChargeReflection.lean (reversal identity). PR #13044 commit 35c1134db.
+
+2026-12-08 00:50Z (owner "Go"): K1 = 0 proved in Lean (trace_adjacent_associator_insertion_eq_zero): in the KZ picture V^3 + V^-3 = 2E + (tau^3 - 3 tau)(1 - E), so traceless charges orthogonal to the spin-3/2 line cancel. Jimbo picture breaks VE = E. Commit ab01317e0.

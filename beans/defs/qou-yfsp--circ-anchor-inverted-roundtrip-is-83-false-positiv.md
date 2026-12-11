@@ -1,5 +1,6 @@
 ---
 # qou-yfsp
+$schema: bean/1.0.0
 title: circ-anchor-inverted-roundtrip is ~83% false positives — docstring matching + no direction check
 status: completed
 type: bug

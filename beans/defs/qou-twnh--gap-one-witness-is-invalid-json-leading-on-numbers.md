@@ -1,5 +1,6 @@
 ---
 # qou-twnh
+$schema: bean/1.0.0
 title: 'GAP: one witness is invalid JSON — leading + on numbers breaks every corpus-wide json.load scan'
 status: completed
 type: task

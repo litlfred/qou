@@ -1,12 +1,13 @@
 ---
 # qou-s12u
+$schema: bean/1.0.0
 title: S2 Retire the folio-assistant symlink and monorepo paths
-status: todo
+status: in-progress
 type: feature
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:10:15Z
-updated_at: 2026-11-21T13:00:00Z
+updated_at: 2026-12-07T20:45:00Z
 parent: qou-n4r9
 ---
 
@@ -20,3 +21,16 @@ Owner hard rule: no math or physics content is changed. Every story ends with a 
 Session: https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W. Checked against `origin/main` `2ae54ab4010`. Status unchanged.
 
 - Measured: `git grep -l 'folio-assistant/'` (excluding AGENTS.md) matches **51,730** tracked files on main, mostly witnesses and sidecars carrying the path as provenance, so the '87 files' figure here counted only code imports and needs re-measuring before any plan. Not started. This story is owner-gated (AGENTS.md 'ask the owner before changing things') and needs work in a platform repo as well as qou, so it was not started in the wave-1 drain.
+
+## 2026-12-07 — re-measured: no longer platform-blocked (session https://claude.ai/code/session_01Qmmkt4s47BGsjsqQdA34Se, thread "Finish the cat-harness migration")
+Real code count: 34 import lines in 19 .ts files plus ~20 runtime path sites in 14 files (configs, tsconfig, 3 workflows, 6 shell scripts). The 51,730 figure counted provenance strings. Both blockers are now true: adapters resolve by contentType from layer declarations; sci is seeded and mounted. 0 blocks bypass the builders shim. Next PR: repoint the 34 imports to the root mounts as folio/schema/builders.ts does; drop adapterModule from qou.config.json. Awaiting owner go-ahead (card in the thread). Details: /mnt/project-files/cat-harness-migration-2026-12-07/stories-remeasure.md (project files).
+
+## 2026-12-07 — part 1: imports moved (session https://claude.ai/code/session_01Qmmkt4s47BGsjsqQdA34Se, owner card 2026-12-07 "Yes, all of them")
+qou#13039 repoints the 34 imports (19 .ts files) and qou.config.json adapterModule from folio-assistant/<layer>/ to the root mounts; output of run-validate, run-validate-references, check-references-bib and check-wall-side is byte-identical before/after. Remaining: ~20 runtime path sites (lean-mcp.config.json, folio/tsconfig.json, qa-agent-entry.ts joins, 3 workflows, 6 shell scripts); then retire the symlink.
+
+## 2026-12-07 progress
+- Part 1 merged: #13039 (34 imports `../folio-assistant/<layer>/` → `../<layer>/`).
+- Part 2 open, ready for review: #13090 (runtime paths, configs, workflows, Dockerfile through the root mounts).
+- Remaining after #13090: retire the `folio-assistant/` compatibility shim (platform-root.sh, setup-folio-assistant.sh, mount-*.sh, qa-writer.sh).
+- Part 2 merged (#13090) and part 3 merged (#13131: scripts and slash commands resolve the platform through the root mounts).
+- Remaining: stop creating the `folio-assistant/` shim (platform-root.sh `qou_platform_shim`, setup-folio-assistant.sh, mount-platform-lite.sh link). The light platform still installs behind that link, so it must first install to a root-mount layout.

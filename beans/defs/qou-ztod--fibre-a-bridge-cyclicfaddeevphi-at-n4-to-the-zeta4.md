@@ -1,5 +1,6 @@
 ---
 # qou-ztod
+$schema: bean/1.0.0
 title: 'FIBRE-A: bridge CyclicFaddeevPhi at N=4 to the zeta4 analytic model -- the two sorry-free zeta4 artifacts do not touch'
 status: completed
 type: task

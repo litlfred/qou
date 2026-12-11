@@ -1,5 +1,6 @@
 ---
 # qou-m1nz
+$schema: bean/1.0.0
 title: Route C M1 BLOCKER — pin the Neumann-Zagier weight / charge-basis convention so the certified 3d-index reproduces the GGM eq-(61) Stokes tower
 status: completed
 type: task

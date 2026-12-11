@@ -1,5 +1,6 @@
 ---
 # qou-dh8d
+$schema: bean/1.0.0
 title: Remark interpreting 1811.05376v4.pdf at rem:ohtsuki-tower-bar-parity
 status: completed
 type: task

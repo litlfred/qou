@@ -1,5 +1,6 @@
 ---
 # qou-6hzr
+$schema: bean/1.0.0
 title: 'Deep-dive 3: does the co-equational bridge caveat sink the c_k ↔ alien-derivative reframing (G4)?'
 status: todo
 type: task

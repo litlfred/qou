@@ -1,5 +1,6 @@
 ---
 # qou-3kkz
+$schema: bean/1.0.0
 title: 'Gap 1 Backup (Option 1B): 4-body tetrahedral K_4 colour-flux ring exchange in ConfinementLayerTower'
 status: completed
 type: task

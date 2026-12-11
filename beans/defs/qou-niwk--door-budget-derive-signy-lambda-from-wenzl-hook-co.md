@@ -1,5 +1,6 @@
 ---
 # qou-niwk
+$schema: bean/1.0.0
 title: 'Door-budget: derive sign(y_lambda) from Wenzl hook-content + Lean bound on negative-weight mass'
 status: completed
 type: task

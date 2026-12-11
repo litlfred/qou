@@ -1,5 +1,6 @@
 ---
 # qou-h8wz
+$schema: bean/1.0.0
 title: SU_q(2) spin-network electrodynamics from QOU axioms (Kirchhoff current law, 3D q-cross product & Right-Hand Rule, Tellegen gyrator / Faraday-Lenz & Hopf-Ampere law)
 status: completed
 type: task

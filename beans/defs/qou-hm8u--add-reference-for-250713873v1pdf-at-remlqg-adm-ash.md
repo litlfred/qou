@@ -1,5 +1,6 @@
 ---
 # qou-hm8u
+$schema: bean/1.0.0
 title: Add reference for 2507.13873v1.pdf at rem:lqg-adm-ashtekar-comparison
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-icja
+$schema: bean/1.0.0
 title: 'Prior art & dual-certificate gap closure: MPFR LP/SDP bootstrap (Kantorovich, Gatermann-Parrilo, Viazovska, van Aggelen, Boldo-Mahboubi, Goulart-Chen, Dvorak-Kolmogorov) + extremal-functional uniqueness in Lean'
 status: completed
 type: task

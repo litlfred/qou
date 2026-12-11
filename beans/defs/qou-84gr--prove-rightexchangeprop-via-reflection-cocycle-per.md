@@ -1,5 +1,6 @@
 ---
 # qou-84gr
+$schema: bean/1.0.0
 title: Prove RightExchangeProp via reflection cocycle (Perm(W x ZMod 2) lift)
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-rq9n
+$schema: bean/1.0.0
 title: Five q-NS conjecture carriers carry a FABRICATED trivial-zero instance
 status: completed
 type: epic

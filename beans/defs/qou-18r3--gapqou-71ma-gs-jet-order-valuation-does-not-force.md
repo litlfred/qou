@@ -1,5 +1,6 @@
 ---
 # qou-18r3
+$schema: bean/1.0.0
 title: 'GAP/qou-71ma: GS jet-order valuation does NOT force single-degree selection (crux answered NEGATIVE)'
 status: completed
 type: task

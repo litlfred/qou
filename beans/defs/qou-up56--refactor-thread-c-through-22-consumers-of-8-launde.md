@@ -1,5 +1,6 @@
 ---
 # qou-up56
+$schema: bean/1.0.0
 title: 'REFACTOR: thread [C] through 22 consumers of 8 laundered conjecture classes'
 status: completed
 type: task

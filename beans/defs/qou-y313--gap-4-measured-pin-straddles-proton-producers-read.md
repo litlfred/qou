@@ -1,5 +1,6 @@
 ---
 # qou-y313
+$schema: bean/1.0.0
 title: 'GAP: 4 measured pin straddles — proton producers reading muon artifacts'
 status: completed
 type: task

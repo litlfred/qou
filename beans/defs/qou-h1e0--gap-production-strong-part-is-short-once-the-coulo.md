@@ -1,10 +1,11 @@
 ---
 # qou-h1e0
 title: 'GAP: production strong part is short once the Coulomb is right (Pb208 needs ~2504 MeV, has 1769)'
-status: in-progress
+status: completed
 type: task
+priority: normal
 created_at: 2026-12-04T06:50:21Z
-updated_at: 2026-12-04T09:53:00Z
+updated_at: 2026-12-09T14:24:20Z
 ---
 
 Opened from docs/audits/2026-12-04-binding-error-anatomy.md (owner card 2026-12-04, option B: open derivation work). Production B_pred now uses the corpus Coulomb (coulomb_energy_mev), so the residual is visible. Derive from the corpus; textbook coefficients are comparison only and must not be wired. Probe: computations/probes/binding_error_anatomy/. Related: qou-nvoq (A4 pairing = Delta_lambda chirality sign), qou-mgq3 (magic numbers).
@@ -19,3 +20,5 @@ Above A=40 the residual is 0.567–0.573 MeV per uncapped FCC contact (2484 rows
 
 ## 2026-12-04 13:50Z — W6 reading, Conditional row (PR #11260)
 Bonds on one fundamental port of the 6-port density web (cap min(1,6/deg) on edges; cells keep the strand-pair cap): mean 30.1% → 8.1%, median 6.0%, 2218/2548 within 10%. Light +49% (|N−Z|≥2 +66%, N≈Z +12%), heavy +5.3%. Lean: QOU/Nuclear/BondFundamentalPortConjecture.lean (class BondUsesOneFundamentalPort, no instance) + StrandPairCapHalfBudget.lean (strand-pair rule ≤ 3A/2 = half the density-web budget), both sorry-free. Open: derive which port count a bond uses (do not close on the reading).
+
+Closed post-merge: landed on origin/main in PR #13281 (5e04a8b474d).

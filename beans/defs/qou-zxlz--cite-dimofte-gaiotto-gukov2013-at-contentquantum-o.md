@@ -1,5 +1,6 @@
 ---
 # qou-zxlz
+$schema: bean/1.0.0
 title: Cite [dimofte-gaiotto-gukov2013] at folio/quantum-observable-universe/lean/QOU/QBeta/WindingGFT…
 status: completed
 type: task

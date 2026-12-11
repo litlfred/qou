@@ -1,5 +1,6 @@
 ---
 # qou-rj44
+$schema: bean/1.0.0
 title: 'Retype BlochWignerD to UpperHalfPlane: the alg-geom class shape parameter was real, forcing volume=0'
 status: completed
 type: task

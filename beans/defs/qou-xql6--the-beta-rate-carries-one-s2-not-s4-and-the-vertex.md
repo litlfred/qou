@@ -1,5 +1,6 @@
 ---
 # qou-xql6
+$schema: bean/1.0.0
 title: The beta rate carries ONE s^2 not s^4, and the vertex factor is double-counted
 status: completed
 type: task

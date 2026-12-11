@@ -1,5 +1,6 @@
 ---
 # qou-mnqf
+$schema: bean/1.0.0
 title: 'awpk-1: close deferred e-sum — per-winding I(0,e) reproduces rotated index exactly'
 status: completed
 type: task

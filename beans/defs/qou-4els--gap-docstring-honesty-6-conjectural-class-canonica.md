@@ -1,5 +1,6 @@
 ---
 # qou-4els
+$schema: bean/1.0.0
 title: 'GAP: docstring-honesty — 6 conjectural-class canonical instances discharged by degenerate data'
 status: completed
 type: task

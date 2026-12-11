@@ -1,5 +1,6 @@
 ---
 # qou-x6au
+$schema: bean/1.0.0
 title: 'F2 [scope]: Lawrence-Rozansky modulus |S_0lambda(zeta)|=d_zeta/D — decidable next step + non-dup check'
 status: completed
 type: task

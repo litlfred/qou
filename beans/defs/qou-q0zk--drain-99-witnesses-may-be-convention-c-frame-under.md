@@ -1,5 +1,6 @@
 ---
 # qou-q0zk
+$schema: bean/1.0.0
 title: 'DRAIN: 99 witnesses may be convention-C-frame under D producers (#4899 sweep tail)'
 status: scrapped
 type: task

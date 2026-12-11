@@ -1,5 +1,6 @@
 ---
 # qou-7loj
+$schema: bean/1.0.0
 title: Canonical mass table's nucleon rows come from the DEPRECATED Vol·ρ witness (+2.89%)
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-82w7
+$schema: bean/1.0.0
 title: 'GAP: c3 carrier S=c3+Vol(4_1) — z(q0) argument map is transcendental, not combinatorial'
 status: scrapped
 type: task

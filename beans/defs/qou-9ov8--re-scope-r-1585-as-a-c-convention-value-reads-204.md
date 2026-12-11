@@ -1,5 +1,6 @@
 ---
 # qou-9ov8
+$schema: bean/1.0.0
 title: re-scope r* ~ 1.585 as a C-convention value (reads 2.04-2.16 under D)
 status: todo
 type: task

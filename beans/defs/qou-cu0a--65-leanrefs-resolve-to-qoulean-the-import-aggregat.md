@@ -1,5 +1,6 @@
 ---
 # qou-cu0a
+$schema: bean/1.0.0
 title: 65 lean.refs resolve to QOU.lean (the import aggregator) — checkers audit an import list and pass vacuously
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-o9ge
+$schema: bean/1.0.0
 title: Braided / ribbon / pivotal categories and the RT functor
 status: todo
 type: epic

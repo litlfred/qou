@@ -1,5 +1,6 @@
 ---
 # qou-be7o
+$schema: bean/1.0.0
 title: '[REST S-REST-2] Library archival bytes decision'
 status: todo
 type: feature

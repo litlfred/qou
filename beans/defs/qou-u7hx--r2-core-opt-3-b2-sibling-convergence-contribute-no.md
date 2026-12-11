@@ -1,5 +1,6 @@
 ---
 # qou-u7hx
+$schema: bean/1.0.0
 title: 'R2-core opt 3: B2 sibling convergence — contribute normalization lemma if needed'
 status: todo
 type: task

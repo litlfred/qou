@@ -1,5 +1,6 @@
 ---
 # 3j9m
+$schema: bean/1.0.0
 title: Prove u1EquivariantReduction
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-qadl
+$schema: bean/1.0.0
 title: 'q-RH keystone: the adelic-assembly step is asserted in prose and carried nowhere'
 status: completed
 type: task

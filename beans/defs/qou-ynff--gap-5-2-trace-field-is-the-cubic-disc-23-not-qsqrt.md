@@ -1,5 +1,6 @@
 ---
 # qou-ynff
+$schema: bean/1.0.0
 title: 'GAP: 5_2 trace field is the cubic disc -23, NOT Q(sqrt-7) — retract the 2026-07-18 audit premise'
 status: completed
 type: task

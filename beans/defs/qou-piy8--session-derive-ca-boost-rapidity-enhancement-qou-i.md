@@ -1,5 +1,6 @@
 ---
 # qou-piy8
+$schema: bean/1.0.0
 title: 'Session: derive c=√A boost-rapidity enhancement (qou-iyj5 parallel)'
 status: scrapped
 type: epic

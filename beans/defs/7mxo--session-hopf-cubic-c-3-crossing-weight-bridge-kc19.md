@@ -1,5 +1,6 @@
 ---
 # 7mxo
+$schema: bean/1.0.0
 title: 'Session: Hopf-cubic ↔ c_3 crossing-weight bridge (KC19×KC20 reconcile)'
 status: scrapped
 type: epic

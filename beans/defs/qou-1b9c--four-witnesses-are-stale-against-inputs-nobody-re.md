@@ -1,5 +1,6 @@
 ---
 # qou-1b9c
+$schema: bean/1.0.0
 title: four witnesses are stale against inputs nobody re-ran — found only because agents happened to execute them
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-9br4
+$schema: bean/1.0.0
 title: 'GAP: rho-k-co-casimir-extended witness is stale on main — needs a ~45min re-run'
 status: completed
 type: task

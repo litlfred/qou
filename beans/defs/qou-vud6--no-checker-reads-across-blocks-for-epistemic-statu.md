@@ -1,5 +1,6 @@
 ---
 # qou-vud6
+$schema: bean/1.0.0
 title: No checker reads ACROSS blocks for epistemic-status agreement — intro said 'not assumed', proof said 'is the axiom'
 status: completed
 type: task

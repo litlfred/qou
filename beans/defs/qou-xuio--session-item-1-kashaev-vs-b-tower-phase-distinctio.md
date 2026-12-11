@@ -1,5 +1,6 @@
 ---
 # qou-xuio
+$schema: bean/1.0.0
 title: 'Session: item-1 Kashaev vs b-tower phase distinction (verify #3923 null)'
 status: completed
 type: task

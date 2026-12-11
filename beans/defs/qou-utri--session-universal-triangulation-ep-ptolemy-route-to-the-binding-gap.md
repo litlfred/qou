@@ -1,5 +1,6 @@
 ---
 # qou-utri
+$schema: bean/1.0.0
 title: 'Session: universal triangulation — EP/Ptolemy route to the binding gap'
 status: completed
 type: task

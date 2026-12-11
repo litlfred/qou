@@ -1,5 +1,6 @@
 ---
 # qou-2ss0
+$schema: bean/1.0.0
 title: 'b3Agg''s sign IS the origin-secant gap: an exact iff replacing two one-way convexity implications, and the fit trap that follows'
 status: todo
 type: task

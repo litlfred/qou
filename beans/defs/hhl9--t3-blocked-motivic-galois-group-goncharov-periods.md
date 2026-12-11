@@ -1,5 +1,6 @@
 ---
 # hhl9
+$schema: bean/1.0.0
 title: 'T3 [BLOCKED]: motivic Galois group + Goncharov periods → JointGaloisBraidAction Galois side'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-fxdg
+$schema: bean/1.0.0
 title: he4_magnus_mpfr_probe hardcodes A3 sign = -1 against its own witness, and would erase the 14-field Wenzl column it cannot compute
 status: completed
 type: task

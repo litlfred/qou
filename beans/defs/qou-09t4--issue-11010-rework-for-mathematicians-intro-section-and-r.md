@@ -1,5 +1,6 @@
 ---
 # qou-09t4
+$schema: bean/1.0.0
 title: 'Issue #11010: Rework "For mathematicians" intro section and review q-Langlands chapter'
 status: completed
 type: task

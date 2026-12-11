@@ -1,5 +1,6 @@
 ---
 # qou-rbdi
+$schema: bean/1.0.0
 title: alpha_em has no CODATA registry entry, so the reference-literal gate is blind to it
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-dyij
+$schema: bean/1.0.0
 title: 'GAP/INFRA: Mathlib knot theory — Jones polynomial, connected sum, Markov-trace multiplicativity'
 status: todo
 type: task

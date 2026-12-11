@@ -1,5 +1,6 @@
 ---
 # qou-sptw
+$schema: bean/1.0.0
 title: 'Figure: knot in the exceptional divisor on Bring''s surface'
 status: todo
 type: task

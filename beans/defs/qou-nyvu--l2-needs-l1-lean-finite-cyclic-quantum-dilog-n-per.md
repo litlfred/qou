@@ -1,5 +1,6 @@
 ---
 # qou-nyvu
+$schema: bean/1.0.0
 title: 'L2 [needs L1]: Lean finite cyclic quantum dilog + N-periodic shift recursion (contour→finite)'
 status: completed
 type: task

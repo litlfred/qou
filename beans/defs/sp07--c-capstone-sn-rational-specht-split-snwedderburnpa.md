@@ -1,5 +1,6 @@
 ---
 # sp07
+$schema: bean/1.0.0
 title: 'C [capstone]: sn_rational_specht_split (SnWedderburnPartitionBridge.lean:232,427)'
 status: completed
 type: task

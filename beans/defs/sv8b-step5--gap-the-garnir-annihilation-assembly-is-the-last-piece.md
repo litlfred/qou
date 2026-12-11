@@ -1,5 +1,6 @@
 ---
 # sv8b-step5
+$schema: bean/1.0.0
 title: 'GAP: sv8b — base vector CLOSED; the residual is sn_isotypic_specht_split'
 status: completed
 type: task

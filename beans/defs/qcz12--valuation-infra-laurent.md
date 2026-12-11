@@ -1,5 +1,6 @@
 ---
 # qcz12
+$schema: bean/1.0.0
 title: 'qcz12 (INFRA): [2]_q-adic valuation on Z[q^pm1] + basic properties'
 status: completed
 type: task

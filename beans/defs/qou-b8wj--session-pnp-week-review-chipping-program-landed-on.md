@@ -1,5 +1,6 @@
 ---
 # qou-b8wj
+$schema: bean/1.0.0
 title: 'Session: P≠NP week-review — chipping program landed on main; only faithfulness leg open'
 status: scrapped
 type: epic

@@ -1,5 +1,6 @@
 ---
 # qou-t3bx
+$schema: bean/1.0.0
 title: 'Follow-up: seed +66 Gamma/ExpDecay oleans to lake-cache/qou-v4-24-0 (optional; standard Mathlib cache covers CI)'
 status: completed
 type: task

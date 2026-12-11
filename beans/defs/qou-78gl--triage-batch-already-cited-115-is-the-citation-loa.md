@@ -1,5 +1,6 @@
 ---
 # qou-78gl
+$schema: bean/1.0.0
 title: 'Triage batch: already-cited (115) — is the citation load-bearing?'
 status: todo
 type: task

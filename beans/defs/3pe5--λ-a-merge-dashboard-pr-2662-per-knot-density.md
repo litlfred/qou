@@ -1,5 +1,6 @@
 ---
 # 3pe5
+$schema: bean/1.0.0
 title: 'λ_A: merge dashboard PR #2662 (per-knot density)'
 status: completed
 type: task

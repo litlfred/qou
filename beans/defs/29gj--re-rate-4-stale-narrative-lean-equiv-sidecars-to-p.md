@@ -1,5 +1,6 @@
 ---
 # 29gj
+$schema: bean/1.0.0
 title: Re-rate 4 stale narrative-lean-equiv sidecars to PASS + write em-coupling-fixed-point sidecar
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-15gb
+$schema: bean/1.0.0
 title: 'q-NS T2: reconcile critical-exponent inconsistency — α=1 (Gronwall) vs α=4/3 (cascade); state each conditional on named closure'
 status: completed
 type: task

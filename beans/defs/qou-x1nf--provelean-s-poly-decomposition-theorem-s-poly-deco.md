@@ -1,5 +1,6 @@
 ---
 # qou-x1nf
+$schema: bean/1.0.0
 title: 'PROVE(lean): s_poly_decomposition — theorem s_poly_decomposition (a₁ a₂ c₁ c₂ : k) (f₁ f₂ : AlgElement G k) (ha₁ : a₁ ≠ 0) (ha [cited manuscript]'
 status: completed
 type: task

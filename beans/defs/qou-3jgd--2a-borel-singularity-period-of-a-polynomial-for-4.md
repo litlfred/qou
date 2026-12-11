@@ -1,5 +1,6 @@
 ---
 # qou-3jgd
+$schema: bean/1.0.0
 title: '2A: Borel singularity = period of A-polynomial for 4_1'
 status: todo
 type: task

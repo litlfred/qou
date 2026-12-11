@@ -1,5 +1,6 @@
 ---
 # wsa1
+$schema: bean/1.0.0
 title: 'Session: Fix QA flags in atom-knot-unique-proof'
 status: completed
 type: epic

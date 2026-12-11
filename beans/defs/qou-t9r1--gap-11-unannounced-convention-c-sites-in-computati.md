@@ -1,5 +1,6 @@
 ---
 # qou-t9r1
+$schema: bean/1.0.0
 title: 'GAP: 8 unannounced convention-C sites left in computations/ (detector-blind spelling)'
 status: completed
 type: task

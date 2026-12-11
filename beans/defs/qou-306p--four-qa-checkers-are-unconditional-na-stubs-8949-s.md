@@ -1,13 +1,14 @@
 ---
 # qou-306p
+$schema: bean/1.0.0
 title: Four QA checkers are unconditional n/a stubs — 8949 sidecar entries with zero information, two of them named proof-build-green / proof-no-axiom-growth; and they dilute the published M5 by 30-47 pp
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-27T10:33:43Z
-updated_at: 2026-11-29T10:23:39Z
+updated_at: 2026-12-07T19:10:00Z
 parent: qou-5vkl
 ---
 
@@ -316,3 +317,16 @@ and leaves the TS surface explicitly unmeasured rather than implicitly clean.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-07 — status re-measured (thread "Restore repository stability")
+- The two proof stubs are gone: `proof-build-green` and `proof-no-axiom-growth` were retired from the platform on 2026-11-21 (qou #8914, bean 3t8p); `folio-assistant-sci/scripts/tests/qa-checkers-stub-sentinels.test.ts` guards that they stay retired.
+- The two detangler stubs remain at cat-harness-tools main 3641e0f: `checkDetanglerNoXChapterFwd` (`pipeline/qa-checkers-extended.ts:728`) and `checkDetanglerArchimedeanWall` (`:737`) still return n/a, now with the sentinel note "not implemented: stub checker" (folio-assistant-89wq), so a reader can tell them from a real n/a.
+- Left open: implement or retire the two detangler checkers (platform), and re-check whether `STUB_CRITERIA` in `computations/ab_methodology_metrics.py` should still name the retired proof criteria.
+
+## 2026-12-07 — detangler-no-xchapter-fwd implemented (session https://claude.ai/code/session_01Qmmkt4s47BGsjsqQdA34Se, thread "Finish the cat-harness migration")
+litlfred/cat-harness-tools#2648 replaces the stub with a real check (cross-chapter uses[] into a LATER chapter of the SAME paper; foreshadows[] exempt; unlisted → n/a). Measured on qou main 9c4af644b: 4491 pass / 287 fail / 70 n/a.
+detangler-archimedean-wall: still a stub, and its hard-coded chapter list (archimedean-universe/, quantum-universes/ ...) no longer matches qou's chapters. Implement (with folio-supplied wall data) or retire is put to the owner.
+STUB_CRITERIA (computations/ab_methodology_metrics.py): left as is. The two proof criteria are retired, but their historical n/a entries remain in the sidecars, so removing them would let M5 publish a diluted number again. Only the reason strings (old line numbers) are stale.
+
+## 2026-12-07 — detangler-archimedean-wall retired (session https://claude.ai/code/session_01Qmmkt4s47BGsjsqQdA34Se, owner card 2026-12-07 "Yes, all of them")
+Second commit on cat-harness-tools#2648 removes the checker, its dispatch entry and DETANGLER_ARCHIMEDEAN_WALL; tests pin it stays retired with the axis opened. Both 89wq stubs are resolved once #2648 merges and qou re-pins. Close then.

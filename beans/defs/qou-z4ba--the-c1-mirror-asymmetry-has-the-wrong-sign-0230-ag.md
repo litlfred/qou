@@ -1,5 +1,6 @@
 ---
 # qou-z4ba
+$schema: bean/1.0.0
 title: The c1 mirror asymmetry has the WRONG SIGN, 0/230 against AME -- and it is scale-free
 status: completed
 type: task

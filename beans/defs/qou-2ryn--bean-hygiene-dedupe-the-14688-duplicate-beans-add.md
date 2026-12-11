@@ -1,5 +1,6 @@
 ---
 # qou-2ryn
+$schema: bean/1.0.0
 title: 'Bean hygiene: dedupe the 14,688 duplicate beans, add a create-guard, gitignore agent scratch dirs (qou+fa)'
 status: completed
 type: task

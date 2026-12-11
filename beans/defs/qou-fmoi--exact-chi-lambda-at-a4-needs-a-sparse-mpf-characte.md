@@ -1,7 +1,8 @@
 ---
 # qou-fmoi
+$schema: bean/1.0.0
 title: Exact chi_lambda at A=4 needs a sparse-mpf character product (dense mpmath is ~571 h)
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -453,3 +454,43 @@ the result nobody re-checks.
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8345, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+## 2026-12-07 — new machinery that may unlock this (bean scan)
+
+Thread "Scan beans for newly tractable compute wins", 2026-12-07. A match, not a result: nothing below was run.
+
+Two exact routes now exist that were not here when the 571 h estimate was made: the exact Hecke engines `computations/probes/light_nuclei_a2_a3/hecke_flint.py` and `hecke_tl.py` (2026-11-27), and certified Arb balls with no global precision (`computations/certified_cut.py`, PR #12661). Either replaces dense mpmath; the second keeps the 15-digit conditioning question answerable with a proved radius.
+
+## 2026-12-07 — claimed (thread "Compute chi exactly at A equals 4")
+
+Claimed by the session https://claude.ai/code/session_01Qmmkt7hjrWhFkUHxpaUBwt, branch `claude/chi-a4-certified-arb`.
+
+Measured on arrival, before any new code: the sparse Arb engine already on main
+(`chi_lambda_of_word_sparse_exact`, 2026-12-02) computes all ten A = 4 irreps of
+e_4[h_3], including (5,3,3,1) at dim 4158, in **75 s in total** (33 s for dim 4158)
+at 85 dps. The 571 h figure is retired by that measurement.
+
+What it does NOT give is a proved radius for χ_λ(q₀): its Arb balls start from
+mpf-rounded seminormal entries and mpf-rounded word letters with radius zero, so
+the reported radius covers the product only, not the rounding of its inputs.
+Plan: rebuild the computation with q as an Arb ball, every Hoefsmit entry and every
+word letter evaluated in Arb from q (all are rational in q), and the non-symmetric
+seminormal form b_ij = 1, b_ji = a a' + 1 (same trace, no square root). The
+preregistration is `computations/probes/chi_a4_certified/PREREGISTRATION.md`.
+
+## 2026-12-07 — RESULT: χ_λ at A = 4, exact and certified, all ten irreps (PR #12708)
+
+All three preregistered checks pass (`computations/probes/chi_a4_certified/RESULTS.md`).
+
+- **Exact:** each χ_λ(W) is a Laurent polynomial in q^{1/2} over ℚ (≤ 101 terms,
+  denominators 2^k·3), from 512 signed braid words through `pyhecke_native.chi_lambdas_via_gp`
+  with exact weights. 26 min on 4 cores.
+- **Certified:** Arb at 400 bits from `q0_ball(400)`, every entry and letter in Arb; relative
+  radius ≤ 7.3e-113. 78 s for all ten, 36 s at dim 4158.
+- The two routes overlap for all ten λ; the old 85-dps engine is within 1.1e-83.
+- **Float64 at dim 4158, the open question above:** 13–14 digits (rel. err 1.4e-14),
+  no growth with dim from 132 to 4158; worst on the small characters (8,3,1), (6,4,2).
+
+Close this bean when PR #12708 merges.
+
+## 2026-12-07 — closed: PR #12708 merged (04:04Z).

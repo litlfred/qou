@@ -1,5 +1,6 @@
 ---
 # qou-jmgu
+$schema: bean/1.0.0
 title: 'GAP: single crossing of rho_n (last-box signed measure) for all n>=79, which implies M1>0'
 status: todo
 type: task

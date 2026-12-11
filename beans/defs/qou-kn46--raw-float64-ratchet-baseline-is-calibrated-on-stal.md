@@ -1,5 +1,6 @@
 ---
 # qou-kn46
+$schema: bean/1.0.0
 title: raw-float64 ratchet baseline is calibrated on STALE witnesses, so a refresh reads as a regression
 status: todo
 type: task

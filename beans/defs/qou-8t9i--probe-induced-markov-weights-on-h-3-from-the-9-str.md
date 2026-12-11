@@ -1,5 +1,6 @@
 ---
 # qou-8t9i
+$schema: bean/1.0.0
 title: 'Probe: induced Markov weights on H_3 from the 9-strand Q_beta coupler via conditional expectation (pre-registered, no target)'
 status: draft
 type: task

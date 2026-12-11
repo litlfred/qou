@@ -1,5 +1,6 @@
 ---
 # xbz1
+$schema: bean/1.0.0
 title: 'q-Casimir classical limit: qNumberSym_classical_limit'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-7tr2
+$schema: bean/1.0.0
 title: 'Import-cone staleness backlog: 1799 flags triaged to 7 module questions — one real class'
 status: todo
 type: task

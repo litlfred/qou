@@ -1,5 +1,6 @@
 ---
 # qou-h59j
+$schema: bean/1.0.0
 title: 'VS-1 (Pipeline): Subdirectory Witness Resolution in liquid-values.ts, :val[...] Markdown Site Rendering, and ValueRegistry Repair'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-pz3d
+$schema: bean/1.0.0
 title: 'Session: Borromean-discharge downstream — wiring, Whitehead 4G probe, s5-so3 positivity probe'
 status: completed
 type: epic

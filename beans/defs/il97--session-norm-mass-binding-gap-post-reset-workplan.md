@@ -1,5 +1,6 @@
 ---
 # il97
+$schema: bean/1.0.0
 title: 'Session: norm-mass-binding-gap — post-reset workplan 2026-07-06 (branch restarted from main)'
 status: scrapped
 type: epic

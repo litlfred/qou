@@ -1,5 +1,6 @@
 ---
 # qou-mfst
+$schema: bean/1.0.0
 title: 'INFRA: lake-manifest.json still lists doc-gen4 after qou-dg4x commented the require out — FIXED ON MAIN'
 status: completed
 type: task

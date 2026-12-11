@@ -1,5 +1,6 @@
 ---
 # qou-4wvz
+$schema: bean/1.0.0
 title: Remark interpreting 0610105v2.pdf at alg:delta-lambda-closure
 status: completed
 type: task

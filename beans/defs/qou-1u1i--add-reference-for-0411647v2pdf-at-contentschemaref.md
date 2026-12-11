@@ -1,5 +1,6 @@
 ---
 # qou-1u1i
+$schema: bean/1.0.0
 title: Add reference for 0411647v2.pdf at content/schema/references.ts, id sniady2006asymptotics (id alr…
 status: completed
 type: task

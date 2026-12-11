@@ -1,5 +1,6 @@
 ---
 # qou-lksc
+$schema: bean/1.0.0
 title: 'GAP: QOU.Mass.qInt (balanced) SHADOWS the opened MathlibExt.qInt (geometric) — two red modules on main'
 status: completed
 type: task

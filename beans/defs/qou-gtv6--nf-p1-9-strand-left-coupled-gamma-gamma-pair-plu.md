@@ -1,5 +1,6 @@
 ---
 # qou-gtv6
+$schema: bean/1.0.0
 title: 'NF-P1: 9-strand left-coupled gamma-gamma pair plus nucleon Hecke GS reduction and Sweedler toJet embedding'
 status: completed
 type: task

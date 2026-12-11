@@ -1,5 +1,6 @@
 ---
 # qou-wjhe
+$schema: bean/1.0.0
 title: 'Arc audit doc: mu3 door status across #4404/#4651/#4657'
 status: todo
 type: task

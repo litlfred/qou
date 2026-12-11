@@ -1,5 +1,6 @@
 ---
 # qou-1o0d
+$schema: bean/1.0.0
 title: '[DEFERRED per owner] Public release 1b: Cover page WIP notice, contributor welcome, open-gaps pointer, & accuracy summary table'
 status: draft
 type: task

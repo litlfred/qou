@@ -1,5 +1,6 @@
 ---
 # qou-rj0m
+$schema: bean/1.0.0
 title: detectSelfAssuming has no pattern for a bare applied field projection (+27 CRITICAL)
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-wbtz
+$schema: bean/1.0.0
 title: 'FINDING: lean-self-assuming-audit is blind to CONJUNCTIVE projections (row 46)'
 status: completed
 type: task

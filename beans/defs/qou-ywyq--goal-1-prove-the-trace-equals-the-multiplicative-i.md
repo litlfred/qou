@@ -1,5 +1,6 @@
 ---
 # qou-ywyq
+$schema: bean/1.0.0
 title: 'GOAL #1: prove the trace equals the multiplicative integral (def:mass-identity)'
 status: in-progress
 type: epic

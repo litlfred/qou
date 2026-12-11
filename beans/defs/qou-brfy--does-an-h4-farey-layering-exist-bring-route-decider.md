@@ -1,5 +1,6 @@
 ---
 # qou-brfy
+$schema: bean/1.0.0
 title: Does an H_4 Farey layering exist? — the one search that decides the Bring route
 status: todo
 type: task

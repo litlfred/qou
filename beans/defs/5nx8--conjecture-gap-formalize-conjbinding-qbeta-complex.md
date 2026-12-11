@@ -1,5 +1,6 @@
 ---
 # 5nx8
+$schema: bean/1.0.0
 title: 'Conjecture gap: formalize conj:binding-qbeta-complex-volume as §3b class — ζ4-coupling proved field, fibre-descent conjectural field'
 status: completed
 type: task

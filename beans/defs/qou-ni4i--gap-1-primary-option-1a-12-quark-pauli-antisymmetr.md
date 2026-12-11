@@ -1,5 +1,6 @@
 ---
 # qou-ni4i
+$schema: bean/1.0.0
 title: 'Gap 1 Primary (Option 1A): 12-quark Pauli antisymmetrizer [4,4,4] x Wigner SU(4) [3,3,3,3] chromomagnetic binding across A=2,3,4'
 status: completed
 type: task

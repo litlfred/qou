@@ -1,5 +1,6 @@
 ---
 # qou-xevq
+$schema: bean/1.0.0
 title: 'CORE: prove hookProduct(YoungDiagram μ) = prodHooks(μ.rowLens) — reconcile ∏_{c∈cells} hookLength (Finset) with the nested-list prodHooks; the one genuine formalization brick, no existing lemma'
 status: completed
 type: task

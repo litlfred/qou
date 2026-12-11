@@ -1,5 +1,6 @@
 ---
 # qou-cmii
+$schema: bean/1.0.0
 title: 'run_pipeline false staleness: q0 digit-length compare and _path_bridge drift'
 status: completed
 type: task

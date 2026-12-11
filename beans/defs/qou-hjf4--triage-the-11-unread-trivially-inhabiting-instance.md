@@ -1,5 +1,6 @@
 ---
 # qou-hjf4
+$schema: bean/1.0.0
 title: Triage the 11 unread trivially-inhabiting-instance candidates
 status: todo
 type: task

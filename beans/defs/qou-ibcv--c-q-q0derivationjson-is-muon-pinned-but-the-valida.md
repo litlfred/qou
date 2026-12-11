@@ -1,5 +1,6 @@
 ---
 # qou-ibcv
+$schema: bean/1.0.0
 title: c-q-q0.derivation.json is muon-pinned but the validator re-evaluates it at the proton pin — a live layer straddle the crash was hiding
 status: completed
 type: task

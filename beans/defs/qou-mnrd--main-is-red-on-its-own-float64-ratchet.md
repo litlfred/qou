@@ -1,5 +1,6 @@
 ---
 # qou-mnrd
+$schema: bean/1.0.0
 title: 'raw-float64 ratchet: main was RED, now GREEN (5 -> 0, drained 2026-08-25) — the revolving door is the finding'
 status: completed
 type: task

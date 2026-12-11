@@ -1,13 +1,14 @@
 ---
 # qou-cins
+$schema: bean/1.0.0
 title: 'GAP S1: N-indexed Hecke tower as a MarkovTrace -- one R-algebra with g:N->A + growing H, from the IwahoriHecke type-A tower'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-12T11:54:27Z
-updated_at: 2026-12-04T18:33:43Z
+updated_at: 2026-12-07T13:41:55Z
 parent: qou-rtxm
 ---
 
@@ -152,3 +153,6 @@ The good news: the separator that was missing has landed, so it is now a
 Tracked as its own bean together with three stale claims in the
 `HeckeTowerWitness.lean` module docstring. The `qou-8iru` TL-radical framing in
 the note above is unaffected and stands.
+
+## 2026-12-07 — triage (thread "Build the Lean and Mathlib foundations", milestone qou-rtxm)
+Measured on main e38f29984 (2026-12-07). Done (the bean's own 2026-09-12 note): PR #7228 merged; HeckeTemperleyLieb/HeckeTowerWitness.lean on main; the colimit Markov trace is `ocneanuMarkovTraceAt : MarkovTrace K (HeckeLim K q qi)` (HeckeColimitFamilyTrace.lean).

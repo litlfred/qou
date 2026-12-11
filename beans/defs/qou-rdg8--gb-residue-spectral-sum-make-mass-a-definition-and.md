@@ -1,5 +1,6 @@
 ---
 # qou-rdg8
+$schema: bean/1.0.0
 title: 'gb-residue-spectral-sum: make mass a definition and the spectral decomposition a lemma (3-block change)'
 status: todo
 type: task

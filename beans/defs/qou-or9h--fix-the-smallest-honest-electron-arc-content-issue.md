@@ -1,5 +1,6 @@
 ---
 # qou-or9h
+$schema: bean/1.0.0
 title: Fix the smallest honest electron-arc content issues found
 status: completed
 type: task

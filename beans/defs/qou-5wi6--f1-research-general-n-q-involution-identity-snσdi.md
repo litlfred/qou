@@ -1,5 +1,6 @@
 ---
 # qou-5wi6
+$schema: bean/1.0.0
 title: 'F1 research: general-n q-involution identity S(n)=Σdim_q via Stanley q-hook-maj + RSK'
 status: scrapped
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-1qsw
+$schema: bean/1.0.0
 title: pyhecke.atom carries THREE inconsistent nucleon constructions (nets differ by 24%) and different consumers read different ones
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-y5pi
+$schema: bean/1.0.0
 title: 'Session: claude/w4-colour-reconn-stokes-aomega-20261123 (W4 colour-reconnection & A_omega=3)'
 status: completed
 type: epic

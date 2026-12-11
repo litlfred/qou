@@ -1,5 +1,6 @@
 ---
 # mgy9
+$schema: bean/1.0.0
 title: Wenzl A>=3 per-nucleon branching scope — tractable first step (opt 3, multi-day)
 status: completed
 type: task

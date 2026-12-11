@@ -1,5 +1,6 @@
 ---
 # qou-mtwr
+$schema: bean/1.0.0
 title: 'EPIC: M_tower from the categorical Markov tower (Wedderburn blocks, Frobenius pairing, characters, q-exponentials, polylogs)'
 status: in-progress
 type: epic

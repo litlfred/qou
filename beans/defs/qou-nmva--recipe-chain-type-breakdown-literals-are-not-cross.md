@@ -1,5 +1,6 @@
 ---
 # qou-nmva
+$schema: bean/1.0.0
 title: Recipe-chain type_breakdown literals are not cross-checked against atom_canonical_crossings
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-lgex
+$schema: bean/1.0.0
 title: 'A=3 magnitude ROUTE 3: multi-sub-link channel sum — WALL(scope-b) Brunnian triviality'
 status: completed
 type: task

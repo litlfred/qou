@@ -1,5 +1,6 @@
 ---
 # qou-143e
+$schema: bean/1.0.0
 title: 'EPIC [Q-Drain-4]: Nuclear Binding, H_4(q) GPMT Cumulants & 3D alpha-Simplex Compute/Lean'
 status: completed
 type: epic

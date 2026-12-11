@@ -1,5 +1,6 @@
 ---
 # 3srw
+$schema: bean/1.0.0
 title: Lean QWeberInterpolation class + proofs (maximize proved content)
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-2i16
+$schema: bean/1.0.0
 title: Cite 1906.12122v2.pdf at rem:feynman-qou-comparison
 status: completed
 type: task

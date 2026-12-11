@@ -1,5 +1,6 @@
 ---
 # qou-nurw
+$schema: bean/1.0.0
 title: 'Triage the 7 stalled singleton PRs (#4514 #4608 #4589 #4617 #4656 #4682 #4684)'
 status: completed
 type: task

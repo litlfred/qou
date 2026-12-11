@@ -1,5 +1,6 @@
 ---
 # qou-i9xj
+$schema: bean/1.0.0
 title: 'GAP: FW eq-14 recursion for I_{m,ℓ} (5₂, A,B=2,3) needs steepest-descent contours'
 status: todo
 type: task

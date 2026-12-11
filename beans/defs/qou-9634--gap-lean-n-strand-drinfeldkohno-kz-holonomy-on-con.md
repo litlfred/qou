@@ -1,5 +1,6 @@
 ---
 # qou-9634
+$schema: bean/1.0.0
 title: 'GAP: Lean n-strand Drinfeld–Kohno (KZ holonomy on Conf_n = Jimbo R-matrix)'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-dhck
+$schema: bean/1.0.0
 title: 'RED-TEAM m_K/m_π L2 win: fitted EM correction on scan-selected term, NOT parameter-free'
 status: completed
 type: task

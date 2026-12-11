@@ -1,5 +1,6 @@
 ---
 # qou-2c0w
+$schema: bean/1.0.0
 title: q ns wellposedness missing hypotheses
 status: todo
 type: task

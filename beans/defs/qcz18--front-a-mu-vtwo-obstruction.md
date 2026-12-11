@@ -1,5 +1,6 @@
 ---
 # qcz18
+$schema: bean/1.0.0
 title: 'Front A (mu descent): v_[2] obstruction witness + conditional descent'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-qbq6
+$schema: bean/1.0.0
 title: 'S2 remainder: identify A1,A2 for C1 - needs the slope decomposition, which a single-edge polygon does not supply'
 status: scrapped
 type: task

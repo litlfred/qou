@@ -1,5 +1,6 @@
 ---
 # qou-hp9s
+$schema: bean/1.0.0
 title: Remark interpreting CuspShapes.pdf at prop:cusp-shape-bar-parity
 status: completed
 type: task

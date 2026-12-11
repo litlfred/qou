@@ -1,5 +1,6 @@
 ---
 # qou-wuxx
+$schema: bean/1.0.0
 title: 'cat_eigenspace_decomposition: orthogonal split refuted at free data; norm-additivity still open'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-cv7z
+$schema: bean/1.0.0
 title: 'Conjectures: periods, Bloch group, irrationality'
 status: completed
 type: epic

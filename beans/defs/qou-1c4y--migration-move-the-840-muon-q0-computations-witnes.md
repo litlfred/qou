@@ -1,5 +1,6 @@
 ---
 # qou-1c4y
+$schema: bean/1.0.0
 title: 'MIGRATION: move the ~840 muon-q0 computations/ witnesses to the experimental (proton) anchor'
 status: todo
 type: task

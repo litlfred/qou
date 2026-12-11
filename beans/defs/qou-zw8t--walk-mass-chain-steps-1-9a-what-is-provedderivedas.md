@@ -1,5 +1,6 @@
 ---
 # qou-zw8t
+$schema: bean/1.0.0
 title: 'Walk mass chain steps 1-9a: what is proved/derived/asserted, incl. the canonical braid WORD selection'
 status: completed
 type: task

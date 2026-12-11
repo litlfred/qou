@@ -1,5 +1,6 @@
 ---
 # 9un2
+$schema: bean/1.0.0
 title: alpha_EM O(alpha^2) closed form — Goncharov weight-3 regulator / RT 2-loop
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-1t4i
+$schema: bean/1.0.0
 title: 'Library intake: Murakami arXiv:2501.00225, Detcherry-Kalfagianni-Yang arXiv:1701.07818'
 status: todo
 type: task

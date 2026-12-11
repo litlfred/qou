@@ -1,5 +1,6 @@
 ---
 # qou-o0pa
+$schema: bean/1.0.0
 title: 'nucleon_h3_marshalling_divergence_probe fails on main: the grouped pin is inverted AND its two arms now confound d-dropping with ordering'
 status: todo
 type: bug

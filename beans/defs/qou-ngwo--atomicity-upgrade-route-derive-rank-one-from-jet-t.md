@@ -1,5 +1,6 @@
 ---
 # qou-ngwo
+$schema: bean/1.0.0
 title: 'Atomicity upgrade route: derive rank-one from jet-tower ordering axioms (premise -> theorem)'
 status: completed
 type: task

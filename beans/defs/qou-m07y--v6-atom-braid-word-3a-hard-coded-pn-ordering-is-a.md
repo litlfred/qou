@@ -1,5 +1,6 @@
 ---
 # qou-m07y
+$schema: bean/1.0.0
 title: 'V6: atom_braid_word_3A hard-coded p/n ordering is a non-physical DOF; re-measure the spread under convention D'
 status: completed
 type: task

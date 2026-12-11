@@ -1,5 +1,6 @@
 ---
 # qou-k5jb
+$schema: bean/1.0.0
 title: DEC q-NS probe on the Bring {5,4} map (Mohamed-Hirani-Samtaney scheme)
 status: todo
 type: task

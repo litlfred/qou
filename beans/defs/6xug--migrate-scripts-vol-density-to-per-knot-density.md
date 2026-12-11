@@ -1,5 +1,6 @@
 ---
 # 6xug
+$schema: bean/1.0.0
 title: Migrate scripts vol_density to per_knot_density
 status: completed
 type: task

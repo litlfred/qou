@@ -1,5 +1,6 @@
 ---
 # qou-loqn
+$schema: bean/1.0.0
 title: 'Impact analysis: catalogue all bare_mass / intrinsic_mass occurrences needing change'
 status: todo
 type: task

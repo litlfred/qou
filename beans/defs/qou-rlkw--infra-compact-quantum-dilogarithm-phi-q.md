@@ -1,5 +1,6 @@
 ---
 # qou-rlkw
+$schema: bean/1.0.0
 title: 'Infra: compact quantum dilogarithm phi_q'
 status: todo
 type: task

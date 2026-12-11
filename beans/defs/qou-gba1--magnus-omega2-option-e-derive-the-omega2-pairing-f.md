@@ -1,5 +1,6 @@
 ---
 # qou-gba1
+$schema: bean/1.0.0
 title: 'Magnus Omega2 option E: derive the Omega2 pairing from what Omega2 is'
 status: todo
 type: task

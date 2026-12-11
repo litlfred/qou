@@ -1,5 +1,6 @@
 ---
 # f273
+$schema: bean/1.0.0
 title: 'Compute infra: audit substrate probes for BlockCache/LaurentQ wiring + slow sympy simplify/cancel hotspots (compute-audit)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-nq4h
+$schema: bean/1.0.0
 title: 'Citation hygiene rules: all authors for ≤5-author papers; verify before adding'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # 8z8k
+$schema: bean/1.0.0
 title: 'Session: exotic-signed Lusztig (owner-authorized Subgoal-2) — formalize-first preflight'
 status: completed
 type: epic

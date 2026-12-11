@@ -1,5 +1,6 @@
 ---
 # qou-hpzb
+$schema: bean/1.0.0
 title: 'Establish the legitimately-muon producer list and publish it on PR #5500'
 status: completed
 type: task

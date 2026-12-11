@@ -1,5 +1,6 @@
 ---
 # qou-5jqv
+$schema: bean/1.0.0
 title: lem:bond-order-eq-jet-degree cites prop:gb-spectral-sequence for a filtration that block does not name
 status: todo
 type: task

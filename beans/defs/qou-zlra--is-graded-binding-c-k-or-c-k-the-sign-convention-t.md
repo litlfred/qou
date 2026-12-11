@@ -1,5 +1,6 @@
 ---
 # qou-zlra
+$schema: bean/1.0.0
 title: Is graded binding +c_k or -c_k? The sign convention the type-two result hangs on
 status: completed
 pr: 8278

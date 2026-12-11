@@ -1,5 +1,6 @@
 ---
 # qou-8ffl
+$schema: bean/1.0.0
 title: 'EPIC: Multi-Crossing H_4(q) Full-Twist + Groebner-Shirshov Nuclear Compute & Paper/Lean Derivations (^4He, ^12C, ^56Fe..^238U) & Retirement of alpha_cluster_recursion.py'
 status: in-progress
 type: epic

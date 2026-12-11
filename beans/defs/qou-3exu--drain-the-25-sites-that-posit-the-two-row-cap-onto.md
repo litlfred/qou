@@ -1,5 +1,6 @@
 ---
 # qou-3exu
+$schema: bean/1.0.0
 title: Drain the 25 sites that posit the two-row cap onto the proved lemma
 status: completed
 type: task

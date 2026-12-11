@@ -1,5 +1,6 @@
 ---
 # njzd
+$schema: bean/1.0.0
 title: Prove brings_euler_characteristic
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-ojla
+$schema: bean/1.0.0
 title: 'Issue #11121: Explore four binding questions with physics readings (c, G5, n−p unit, exchange sign)'
 status: completed
 type: task

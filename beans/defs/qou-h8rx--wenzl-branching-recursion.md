@@ -1,5 +1,6 @@
 ---
 # qou-h8rx
+$schema: bean/1.0.0
 title: Wenzl branching recursion
 status: scrapped
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-n0so
+$schema: bean/1.0.0
 title: Closed-Form 3D Tetrahedral alpha-Simplex Nuclear Coordination & Isospin-Asymmetry Operator (56Fe, 208Pb, 238U Saturation)
 status: completed
 type: task

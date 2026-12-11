@@ -1,5 +1,6 @@
 ---
 # qou-0y6l
+$schema: bean/1.0.0
 title: Sweep L6a4 obstruction classes 2-13 with the saturated msolve pipeline
 status: todo
 type: task

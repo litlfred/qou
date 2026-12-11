@@ -1,5 +1,6 @@
 ---
 # qou-js2u
+$schema: bean/1.0.0
 title: 'PC1: authorNote on conj:levi-degeneracy — per-channel reading + lock β≈1 tension (probe witness) + convergence picture'
 status: completed
 type: task

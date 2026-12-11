@@ -1,5 +1,6 @@
 ---
 # qou-sw8n
+$schema: bean/1.0.0
 title: def:confinement-level is a FOURTH reading of J^bullet that no audit has, and it evades both exclusion routes
 status: todo
 type: task
@@ -7,7 +8,7 @@ priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-14T17:53:42Z
-updated_at: 2026-11-29T10:26:18Z
+updated_at: 2026-12-05T09:30:00Z
 parent: qou-v2om
 ---
 
@@ -102,3 +103,105 @@ Tracked under related carrier M12 (wpdb) of epic `qou-d8c7` "Mass endomorphism" 
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+## 2026-12-05 — the two siblings of one block disagree about which `J^•`; and defect #4 of `qou-u96j` is ABSORBED here, not stranded
+
+Handover note from the session that filed this bean (archiving; claim not taken).
+Three facts, all measured on `origin/main` today, none of them a new defect
+report — two are additive detail on what this bean already says, and the third
+is a correction to a sibling bean.
+
+**1. The contradicting prose is still live, 82 days on.**
+`folio/quantum-observable-universe/mass-theory/jet-prefix-gb-filtration.md:20`
+still reads *"The GB filtration aligns exactly with the Hecke-algebraic
+structure … this **strictly graded** construction."* Unchanged since before the
+exclusion landed. So the "ASSERTED (four readings, none canonical)" verdict of
+report F row 2 (`docs/audits/2026-12-04-gg-red-team/F-gb-jet-truncation.md`)
+is not merely a gap in the formalisation — the reader-facing block still asserts
+the opposite in prose.
+
+**2. NEW, and unrecorded anywhere: the block's own two siblings name DIFFERENT
+readings of `J^•`.**
+
+- `jet-prefix-gb-filtration.md:20` asserts the **GB / Coxeter-length** reading
+  ("the GB filtration aligns exactly … strictly graded").
+- `jet-prefix-gb-filtration-evidence.md:1` asserts the **confinement-level**
+  reading — verbatim: *"the jet-level prefix formula must process the true
+  confinement-level filtration $J^\bullet$, not combinatorial proxies."*
+  That is THIS bean's fourth reading, named explicitly.
+
+So the disagreement is not only across the corpus, it is **inside one block's
+file triple**, and the evidence sibling has already picked the fourth reading
+while the conjecture sibling still claims the first. Corpus-grepped before
+claiming it is new: `confinement-level filtration` occurs on `main` only in the
+evidence block itself and in two `.qa.json` sidecars, and the sidecar hit is a
+one-voice **style** criterion on noun stacking (*"two-modifier phrases that read
+aloud"*), not the semantic point. Neither the four `J^•` audits nor report F
+states it.
+
+Why it matters rather than merely being tidy: it means the owner choice report F
+asks for is **partly already made, by the evidence block, in prose, with no
+decision recorded** — and it is the choice that makes the conjecture block's own
+headline sentence false.
+
+**3. CORRECTION to `qou-u96j`: the block is `conj:`, not `prop:`.**
+That bean's 2026-09-14 step-7 entry says the labels *"should name
+`prop:jet-prefix-gb-filtration`"*. Measured: `jet-prefix-gb-filtration.ts:3-4`
+is `export default conjecture({ label: "conj:jet-prefix-gb-filtration" … })`.
+The step-7 probe has it right (`conj:`); the bean prose does not. Not cosmetic —
+`prop:` vs `conj:` is the §3b conjectural-propagation discipline, so the wrong
+kind in a durable note invites a downstream reader to treat a conjecture's
+antecedent as established.
+
+### The decision, framed — and it is report F's, not a separate one
+
+`qou-u96j` carries defect #4 as the one-line gesture *"still a judgement (is the
+arrow a dependency claim?)"*, which supplies nothing to decide with. Report F
+row 2 (2026-12-04) reframes the same thing better and larger — *"needs: owner
+choice of `J^•`, then a statement over that one; owner call: yes"*. **Do not
+re-file defect #4 as a separate open item**; it is this bean plus report F row 2.
+What is new above is only fact 2, which narrows the choice.
+
+For whoever picks it up, the options on the **prose** specifically (the `J^•`
+choice itself is upstream of all of them and is the owner's):
+
+- **(A) Leave it.** *Means:* the block keeps asserting "aligns exactly /
+  strictly graded". *Costs:* nothing. *Risks:* a reader takes the headline
+  sentence as established; it contradicts the block's own evidence sibling.
+  *Commits to:* nothing. **This is the default if nobody acts.**
+- **(B) Scope the prose to the GB reading explicitly** ("under the
+  Coxeter-length filtration of …, the prefix is strictly graded"). *Costs:* one
+  `.md`, plus a `qa-sweep` on the touched criteria. *Risks:* low, reversible;
+  but it entrenches reading 1 against the evidence sibling's reading 4, i.e. it
+  decides the `J^•` question by edit. *Commits to:* reading 1.
+- **(C) Retire the two claims** — delete "aligns exactly" and "strictly graded",
+  leaving the conjecture's statement without them. *Costs:* one `.md` + sweep.
+  *Risks:* the block gets weaker but stops being wrong; reversible.
+  *Commits to:* nothing about `J^•`.
+- **(D) Restate over the confinement-level reading**, following the evidence
+  sibling. *Costs:* one `.md`, and it is no longer a prose edit — the
+  conjecture's displayed object `J^{k-3}/J^{k-2}` is monomial-graded and the
+  confinement filtration is block-indexed, so the statement must be rebuilt.
+  *Risks:* highest; it asserts an identification the corpus does not have.
+  *Commits to:* reading 4 and to a new statement.
+
+**My recommendation, as judgement rather than finding: (C), and only after the
+owner has answered report F's `J^•` question.** (C) is the only option that
+removes a live false claim without deciding the upstream question by edit, and
+§🟥 ASK THE OWNER puts (B) and (D) behind the owner anyway. (A) is safe to sit
+on — say so plainly to anyone who asks.
+
+**Blast radius, in real terms.** The prose is reader-facing paper content in
+`mass-theory`, so (B)/(C)/(D) touch what a referee reads, not a call graph. No
+compute consumes the sentence; no witness, probe or Lean declaration reads it.
+The `J^•` choice upstream of it does have consumers — that is report F's scope,
+not this note's.
+
+**Not re-filed, deliberately:** the carrier's vacuous inhabitation
+(`JetPrefixGbFiltrationContext` at `Unit` with `0 = 0`) is **prior art** from
+2026-08-30 — `docs/audits/2026-08-30-the-remainder-is-vacuous-not-open.md` and
+`docs/audits/2026-08-30-context-classes-are-inhabited-by-zero.lean`. Report F
+cites it; cite the 2026-08-30 audit as the source, not report F. Note also that
+the identifier now occurs **only under `docs/audits/`** on `main`, nowhere under
+`folio/`, so whether that carrier is still live was NOT established here.

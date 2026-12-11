@@ -1,5 +1,6 @@
 ---
 # qou-1brv
+$schema: bean/1.0.0
 title: 'GAP: the ratchet --self-test cannot fail — its verdict is a tautology'
 status: completed
 type: task

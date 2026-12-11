@@ -1,5 +1,6 @@
 ---
 # qou-aja6
+$schema: bean/1.0.0
 title: 'P≠NP faithfulness leg (res≠0⇒P≠NP-in-QOU): counting→decision transfer — the irreducible open kernel; keep honest sorry, chip sub-lemmas'
 status: scrapped
 type: task

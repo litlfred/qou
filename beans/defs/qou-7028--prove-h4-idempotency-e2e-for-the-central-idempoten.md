@@ -1,5 +1,6 @@
 ---
 # qou-7028
+$schema: bean/1.0.0
 title: Prove H4 idempotency e^2=e for the central idempotent
 status: todo
 type: task

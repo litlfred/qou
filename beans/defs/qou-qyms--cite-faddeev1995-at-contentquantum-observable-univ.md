@@ -1,5 +1,6 @@
 ---
 # qou-qyms
+$schema: bean/1.0.0
 title: Cite [faddeev1995] at folio/quantum-observable-universe/lean/QOU/QBeta/FaddeevPhiFullUniqueness…
 status: completed
 type: task

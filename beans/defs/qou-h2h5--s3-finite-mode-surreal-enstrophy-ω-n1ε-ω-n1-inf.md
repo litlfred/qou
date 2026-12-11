@@ -1,5 +1,6 @@
 ---
 # qou-h2h5
+$schema: bean/1.0.0
 title: 'S3: finite-mode surreal enstrophy — Ω_N(1−ε) − Ω_N(1) infinitesimal ⇒ st(Ω_N) = classical enstrophy at every finite truncation N'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-cj01
+$schema: bean/1.0.0
 title: 'Wave C1: Algebraic, Hecke, Discrete CPT, & Horizon-Pole Conjecture Discharges (18 blocks)'
 status: open
 type: task

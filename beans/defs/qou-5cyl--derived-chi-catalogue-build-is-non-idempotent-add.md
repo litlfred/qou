@@ -1,5 +1,6 @@
 ---
 # qou-5cyl
+$schema: bean/1.0.0
 title: 'derived_chi_catalogue_build is non-idempotent: add() refuses duplicates, no update path exists'
 status: completed
 type: task

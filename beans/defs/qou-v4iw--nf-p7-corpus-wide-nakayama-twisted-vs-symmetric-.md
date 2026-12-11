@@ -1,5 +1,6 @@
 ---
 # qou-v4iw
+$schema: bean/1.0.0
 title: 'NF-P7: Corpus-wide Nakayama-twisted vs symmetric Frobenius downstream remediation (Lean and compute)'
 status: completed
 type: task

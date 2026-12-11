@@ -1,13 +1,14 @@
 ---
 # qou-4rhu
+$schema: bean/1.0.0
 title: S3 Conform to the folio_init layout; QA results to the cat-harness qa-reports branch
-status: todo
+status: in-progress
 type: feature
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:10:15Z
-updated_at: 2026-11-21T13:00:00Z
+updated_at: 2026-12-07T16:40:00Z
 parent: qou-n4r9
 ---
 
@@ -48,3 +49,6 @@ Was in-progress with no bean update since October 2026. Reset to todo by the own
 Session: https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W. Checked against `origin/main` `2ae54ab4010`. Status unchanged.
 
 - Not started. This story is owner-gated (AGENTS.md 'ask the owner before changing things') and needs work in a platform repo as well as qou, so it was not started in the wave-1 drain.
+
+## 2026-12-07 — re-measured; README part re-done (session https://claude.ai/code/session_01Qmmkt4s47BGsjsqQdA34Se, thread "Finish the cat-harness migration")
+Part 1 (QA to qa-reports) landed in #7518. Part 2 had slipped (5 README sections stale); qou#12959 re-syncs them. The PDF column needs litlfred/cat-harness-tools#2649 (gh-pages listing 72 MB > 64 MiB git buffer). Part 4 open: check:layout-norms flags 5 dirs declared inside folio/ (4 lean/ dirs, folio/references) — owner call. Details: /mnt/project-files/cat-harness-migration-2026-12-07/stories-remeasure.md (project files).

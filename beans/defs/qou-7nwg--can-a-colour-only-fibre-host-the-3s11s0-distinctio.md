@@ -1,5 +1,6 @@
 ---
 # qou-7nwg
+$schema: bean/1.0.0
 title: can a colour-only fibre host the 3S1/1S0 distinction at all? the two-nucleon bound/unbound split is spin-tensor, and Schur-Weyl kills spinor C^2
 status: todo
 pr: 8215

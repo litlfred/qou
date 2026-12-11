@@ -1,5 +1,6 @@
 ---
 # qou-4a7a
+$schema: bean/1.0.0
 title: 'RED on main: ParticleInteractions/silver_ratio_beta_decay_null.lean — 3 proof errors, real, not a port'
 status: completed
 type: task

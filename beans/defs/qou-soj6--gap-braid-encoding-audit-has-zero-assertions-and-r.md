@@ -1,5 +1,6 @@
 ---
 # qou-soj6
+$schema: bean/1.0.0
 title: 'GAP: braid_encoding_audit has ZERO assertions and reports allPassed=true'
 status: completed
 type: task

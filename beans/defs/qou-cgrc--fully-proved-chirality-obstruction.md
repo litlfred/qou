@@ -1,5 +1,6 @@
 ---
 # qou-cgrc
+$schema: bean/1.0.0
 title: 'DONE — fully proved, input-independent chirality obstruction (no transcription dependency): ChiralityGradedCount.lean'
 status: completed
 type: task

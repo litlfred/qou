@@ -1,5 +1,6 @@
 ---
 # qou-shrp
+$schema: bean/1.0.0
 title: 'L4-1 sharp constant: Riemann-defect refinement for phi (the 1/2 the antitone squeeze cannot pin)'
 status: completed
 type: task

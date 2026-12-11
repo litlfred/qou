@@ -1,5 +1,6 @@
 ---
 # qou-cqk6
+$schema: bean/1.0.0
 title: mass_binding_dashboard._row re-casts q0 to float64 one line in — 2 of 12 rows publish 'not representable' for a number that is 2.5e74
 status: completed
 type: task

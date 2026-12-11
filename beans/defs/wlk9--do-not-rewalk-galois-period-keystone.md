@@ -1,5 +1,6 @@
 ---
 # wlk9
+$schema: bean/1.0.0
 title: 'DO-NOT-RE-WALK: cyclotomic-Galois / Li₃(ζ₅) period is period-axis, NOT an s5-so3 keystone falsifier'
 status: completed
 type: task

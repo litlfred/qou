@@ -1,5 +1,6 @@
 ---
 # qou-9lew
+$schema: bean/1.0.0
 title: Derive the site-vs-bond factor 2 in the Borromean volume term (measured 1.966)
 status: todo
 pr: 8219

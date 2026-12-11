@@ -1,5 +1,6 @@
 ---
 # qou-r173
+$schema: bean/1.0.0
 title: 'Issue #11087: Recursive 1→3 facet subdivision with energy shared by area'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-ftas
+$schema: bean/1.0.0
 title: 'PPQ-2 (L2): Two-Loop (alpha/pi)^2 Radiative Mass Dressing Between 3-Strand Proton & 4_1 Muon (8.058 ppb -> < 0.22 ppb)'
 status: scrapped
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-qzvs
+$schema: bean/1.0.0
 title: 'Epic: CFT and Nakayama-Twisted Frobenius L2 Closure Wave (Charge, Binding, Beta, Mass, Downstream Audit)'
 status: in-progress
 type: epic

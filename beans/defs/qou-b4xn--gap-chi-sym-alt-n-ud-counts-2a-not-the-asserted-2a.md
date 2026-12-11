@@ -1,5 +1,6 @@
 ---
 # qou-b4xn
+$schema: bean/1.0.0
 title: 'GAP: chi_sym_alt n_ud counts 2A, not the asserted 2A+1, on all four atoms'
 status: completed
 type: task

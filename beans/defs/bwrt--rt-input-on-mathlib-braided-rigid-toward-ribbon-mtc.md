@@ -1,5 +1,6 @@
 ---
 # bwrt
+$schema: bean/1.0.0
 title: 'bwse-RT: ground input (RT) in Mathlib braided/rigid categorical dimension (toward ribbon-MTC)'
 status: todo
 type: task

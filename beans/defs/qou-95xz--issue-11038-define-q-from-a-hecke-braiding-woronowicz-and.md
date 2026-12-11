@@ -1,5 +1,6 @@
 ---
 # qou-95xz
+$schema: bean/1.0.0
 title: 'Issue #11038: Define ∧_q from a Hecke braiding (Woronowicz) and check the D² split'
 status: completed
 type: task

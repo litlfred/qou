@@ -1,5 +1,6 @@
 ---
 # qou-p8yg
+$schema: bean/1.0.0
 title: 'GAP S1b: strict growth of the Hecke tower filtration -- H 1 < H 2 is a WIRE (H3 exists sorry-free); general n needs the (n+1)! lower bound'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-hlxp
+$schema: bean/1.0.0
 title: 'Research: can parity be the map σ ↦ −σ (covering q ↦ q⁻¹), and can P exist at the observable level?'
 status: todo
 type: task

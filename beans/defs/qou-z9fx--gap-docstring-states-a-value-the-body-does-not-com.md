@@ -1,5 +1,6 @@
 ---
 # qou-z9fx
+$schema: bean/1.0.0
 title: 'GAP: docstring-states-a-VALUE the body does not compute — the schurElement/hookDim class'
 status: completed
 type: task

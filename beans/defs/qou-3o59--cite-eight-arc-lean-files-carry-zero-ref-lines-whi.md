@@ -1,5 +1,6 @@
 ---
 # qou-3o59
+$schema: bean/1.0.0
 title: 'CITE: eight arc Lean files carry zero -- Ref: lines while deferring premises to literature — C — the sorry-free cited-not-proved surface falls through the AGENTS.md §1 gate'
 status: completed
 type: task

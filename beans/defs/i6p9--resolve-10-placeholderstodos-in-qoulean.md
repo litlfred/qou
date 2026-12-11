@@ -1,5 +1,6 @@
 ---
 # i6p9
+$schema: bean/1.0.0
 title: 'CLOSED (misclassified, duplicate-of-subbeans): qou/lean whole-tree — 0 distinct actionable'
 status: completed
 type: task

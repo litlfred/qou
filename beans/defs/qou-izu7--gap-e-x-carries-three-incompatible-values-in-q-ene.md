@@ -1,5 +1,6 @@
 ---
 # qou-izu7
+$schema: bean/1.0.0
 title: 'GAP: E_x carries three incompatible values in q-energy-terms-and-limits.md; author call needed on canonical per-crossing normalisation'
 status: todo
 type: task

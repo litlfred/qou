@@ -1,5 +1,6 @@
 ---
 # qou-smw9
+$schema: bean/1.0.0
 title: 'Hygiene: yekutieli2010 cited with nonexistent theorem numbers (1.7 / 3.4 / 4.5) across the corpus — remap to the paper''s real numbering'
 status: completed
 type: task

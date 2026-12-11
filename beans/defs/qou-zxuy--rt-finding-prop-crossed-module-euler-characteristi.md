@@ -1,5 +1,6 @@
 ---
 # qou-zxuy
+$schema: bean/1.0.0
 title: 'RT finding: prop:crossed-module-euler-characteristic — ''−12 = dim V·χ(Σ₄)'' is a decide-checked coincidence presented as an identity; Φ₀ direction reversed in statement'
 status: completed
 type: bug

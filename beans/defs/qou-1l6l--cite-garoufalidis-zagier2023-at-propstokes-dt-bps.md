@@ -1,5 +1,6 @@
 ---
 # qou-1l6l
+$schema: bean/1.0.0
 title: Cite [garoufalidis-zagier2023] at prop:stokes-dt-bps-bridge
 status: completed
 type: task

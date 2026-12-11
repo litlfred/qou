@@ -1,5 +1,6 @@
 ---
 # qou-kx04
+$schema: bean/1.0.0
 title: 4 more witnesses landed with no q0Anchor (Q0_ANCHOR_MISSING 1885 -> 1889)
 status: scrapped
 type: task

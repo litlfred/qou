@@ -1,5 +1,6 @@
 ---
 # qou-wv0p
+$schema: bean/1.0.0
 title: P6a exponentiated per-block decomposition probe (U1)
 status: completed
 type: task

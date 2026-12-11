@@ -1,5 +1,6 @@
 ---
 # qou-2hc7
+$schema: bean/1.0.0
 title: 'CITE: Thurston GT3M is held as a 33-page Ch.1-2 excerpt — M — 113 citers, several at Ch.4 / §4.5 gluing equations'
 status: completed
 type: task

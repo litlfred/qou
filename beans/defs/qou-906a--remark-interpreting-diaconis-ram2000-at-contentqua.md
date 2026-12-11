@@ -1,5 +1,6 @@
 ---
 # qou-906a
+$schema: bean/1.0.0
 title: Remark interpreting [diaconis-ram2000] at folio/quantum-observable-universe/mass-theory/hecke-m…
 status: todo
 type: task

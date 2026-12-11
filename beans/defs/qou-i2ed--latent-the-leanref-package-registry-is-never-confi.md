@@ -1,5 +1,6 @@
 ---
 # qou-i2ed
+$schema: bean/1.0.0
 title: 'LATENT: the lean.ref package registry is never configured in production, so 8 lookup sites can never resolve — masked today because every block also has a sibling .lean'
 status: completed
 type: bug

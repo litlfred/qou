@@ -1,5 +1,6 @@
 ---
 # qou-15sj
+$schema: bean/1.0.0
 title: 'GAP: alpha_em [10]_q linchpin — delta_q(T_3,5)=q^10-q^-10 asserted not derived'
 status: completed
 type: task

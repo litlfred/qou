@@ -1,5 +1,6 @@
 ---
 # qou-zavw
+$schema: bean/1.0.0
 title: Settle star^2 on Omega^k(A) for the categorical Hodge star
 status: todo
 type: task

@@ -1,0 +1,23 @@
+---
+$schema: bean/1.0.0
+id: qou-qs3c
+title: 'Fefferman light-cone q-Minkowski diagonalization, pp-wave Ricci form and non-abelian 1->4 Schur holonomy'
+status: todo
+type: task
+priority: high
+parent: qou-spz0
+created_at: 2026-12-08T19:02:38Z
+updated_at: 2026-12-08T23:08:55Z
+---
+
+Scrubbed `qspacetime` Block C: formalize `QOU/Core/FeffermanQMinkowskiContraction.lean` (`2 dz_par odot dsigma = -c_q^2 dtau^2 + q^-2 dz'^2`, `Ric = (hbar_q^2/2) dsigma^2`, reconciled with `FeffermanFibreSourceObstruction.lean` at `hbar_q = 1` and vanishing at `O(hbar_q^2)` as `q -> 1+`) and `QOU/BraidsAndKnots/NonAbelianStellarKronRemainder.lean` (unequal-leg division-free `1->4` `G_0 L_eff` + `[Ring A]` plaquette holonomy remainder `U_ab (1 - H_tri)`, dropping duplicate equal-leg lemma & vacuous stub); record open `3+1D` braided `SO_q(3,1)` and `2<->3` Pachner holonomy interfaces.
+
+Owner-approved scope & prior-art additions (2026-12-08):
+- (a) Running $R[z, z^{-1}]$ $1+1\mathrm{D}$ light-cone worked `ex:*` block;
+- (b) Fudan Theorem C (`[Ring A]` Gu–Yang non-abelian tetrahedral lasso Bianchi product $\prod_{m=1}^4 W_m H_{f_m} W_m^{-1} = 1$, `yang1974`, `gu-yang1975`);
+- (c) Prior art: `turaev-viro1992`, `novikov-dynnikov1997`, `faddeev-reshetikhin-takhtajan1988`, `kulish1993`, `avramidi1995`, `chechin-sakhnenko1998`, `stasheff1963`/`stasheff1992`, `lada-stasheff1993`, `tanaka1975`, `webster1978`, `alpay2001`.
+
+Additional verified outside literature & Stage-`T2`/`T5` anchors (2026-12-08):
+- `kashaev-luo-vartanov2016` (`arXiv:1210.8393`, *AHP* 17:1109–1143 — Stage-`T2` `[CommRing R]` Neumann–Zagier dihedral-balance cocycle vs Stage-`T5` hyperbolic-gamma integral for `open:pachner-2-3-holonomy`);
+- `baez-fong2018` (*TAC* 33:38, 1158–1222 — division-free `[CommRing R]` Dirichlet–Neumann Lagrangian relations for Kron/Schur black-boxing);
+- `ponzano-regge1968`, `barletta-dragomir-duggal2007`, and `doplicher-fredenhagen-roberts1995`.

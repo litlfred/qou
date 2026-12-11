@@ -1,5 +1,6 @@
 ---
 # qou-udad
+$schema: bean/1.0.0
 title: 'Compute closure (Binding E_cat / Delta_lambda): pre-register & evaluate ECatLPDualRadical two-number ratio y_0 = <t_geom, v> / <1, v> on (1^3) radical with backward Thomae-Jackson pair kernel'
 status: completed
 type: task

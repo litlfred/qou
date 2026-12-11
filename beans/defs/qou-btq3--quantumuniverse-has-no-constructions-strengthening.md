@@ -1,5 +1,6 @@
 ---
 # qou-btq3
+$schema: bean/1.0.0
 title: 'QuantumUniverse has no constructions: strengthening it is typecheck-free and checker-invisible'
 status: todo
 type: task

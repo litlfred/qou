@@ -1,5 +1,6 @@
 ---
 # qou-9nnz
+$schema: bean/1.0.0
 title: 'Precision hygiene: float64, dps, gates, witness currency'
 status: todo
 type: epic

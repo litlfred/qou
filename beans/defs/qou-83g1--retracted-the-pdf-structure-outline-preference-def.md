@@ -1,5 +1,6 @@
 ---
 # qou-83g1
+$schema: bean/1.0.0
 title: 'RETRACTED: the pdf-structure outline-preference defect is environment-dependent, not a file defect'
 status: completed
 type: task

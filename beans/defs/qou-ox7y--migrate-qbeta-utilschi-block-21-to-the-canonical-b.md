@@ -1,5 +1,6 @@
 ---
 # qou-ox7y
+$schema: bean/1.0.0
 title: Migrate qbeta_utils.chi_block_21 to the canonical borromean form
 status: completed
 type: task

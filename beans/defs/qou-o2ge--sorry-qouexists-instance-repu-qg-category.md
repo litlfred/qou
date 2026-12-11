@@ -1,5 +1,6 @@
 ---
 # qou-o2ge
+$schema: bean/1.0.0
 title: 'Sorry: QOU.exists_instance (Rep(U_q(g)) category)'
 status: scrapped
 type: task

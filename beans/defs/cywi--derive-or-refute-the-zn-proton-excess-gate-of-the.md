@@ -1,5 +1,6 @@
 ---
 # cywi
+$schema: bean/1.0.0
 title: Derive-or-refute the [Z>N] proton-excess gate of the h-power asymmetry model from the interface algebra; 4He -0.272 residual
 status: completed
 type: task

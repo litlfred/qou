@@ -1,5 +1,6 @@
 ---
 # qou-fgte
+$schema: bean/1.0.0
 title: 'T4: Stokes-3 identification probe — test GGM integer A_ω=3 against corpus κ-tower amplitude 2πC_n→3'
 status: todo
 type: task

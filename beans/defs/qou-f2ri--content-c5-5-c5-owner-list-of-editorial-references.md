@@ -1,5 +1,6 @@
 ---
 # qou-f2ri
+$schema: bean/1.0.0
 title: '[CONTENT C5] Owner list of editorial references'
 status: todo
 type: feature

@@ -1,5 +1,6 @@
 ---
 # qou-a613
+$schema: bean/1.0.0
 title: 'qbeta c_k ladder doc contract: mba sidecar names a canonical c_k compute that records no c_k (F1/F2 superseded by the red-team audit; F3a RETRACTED)'
 status: completed
 type: task

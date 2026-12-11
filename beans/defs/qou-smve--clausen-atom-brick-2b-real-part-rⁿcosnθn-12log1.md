@@ -1,5 +1,6 @@
 ---
 # qou-smve
+$schema: bean/1.0.0
 title: 'Clausen atom brick 2b: real part → Σrⁿcos(nθ)/n = -(1/2)log(1-2r cosθ+r²)'
 status: completed
 type: task

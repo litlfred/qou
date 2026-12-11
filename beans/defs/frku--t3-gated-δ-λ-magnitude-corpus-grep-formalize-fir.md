@@ -1,5 +1,6 @@
 ---
 # frku
+$schema: bean/1.0.0
 title: 'T3 (GATED): Δ_λ magnitude — corpus-grep + formalize-first first; no 7th ansatz'
 status: completed
 type: task

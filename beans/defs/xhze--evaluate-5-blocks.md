@@ -1,5 +1,6 @@
 ---
 # xhze
+$schema: bean/1.0.0
 title: Evaluate 5 blocks
 status: completed
 type: task

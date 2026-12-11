@@ -1,5 +1,6 @@
 ---
 # a6vp
+$schema: bean/1.0.0
 title: 'Verify volume conjecture: root-of-unity (Phi_q) saddle of J_N(4_1) -> Vol(4_1)=2.0299'
 status: completed
 type: task

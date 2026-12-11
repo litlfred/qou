@@ -1,5 +1,6 @@
 ---
 # rv6a
+$schema: bean/1.0.0
 title: Create toroidal-harmonics-basis branch
 status: completed
 type: task

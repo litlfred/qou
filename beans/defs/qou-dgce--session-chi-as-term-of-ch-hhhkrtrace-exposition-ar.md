@@ -1,5 +1,6 @@
 ---
 # qou-dgce
+$schema: bean/1.0.0
 title: 'Session: chi-as-term-of-ch + HH/HKR/trace exposition arc (claude/tender-pasteur-cpgkor)'
 status: completed
 type: task

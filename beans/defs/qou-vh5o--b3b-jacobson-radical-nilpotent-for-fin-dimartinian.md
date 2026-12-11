@@ -1,5 +1,6 @@
 ---
 # qou-vh5o
+$schema: bean/1.0.0
 title: 'B3b: Jacobson radical nilpotent for fin-dim/Artinian — locate/prove in Mathlib (Ring.jacobson, IsArtinianRing, IsSemiprimaryRing). [track3]'
 status: completed
 type: task

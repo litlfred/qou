@@ -1,5 +1,6 @@
 ---
 # qou-35zi
+$schema: bean/1.0.0
 title: beta3IsLChi4_3 is Prop := True asserting beta(3) = L(chi_4, 3)
 status: completed
 type: bug

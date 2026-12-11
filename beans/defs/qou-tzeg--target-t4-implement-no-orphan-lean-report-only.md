@@ -1,5 +1,6 @@
 ---
 # qou-tzeg
+$schema: bean/1.0.0
 title: '[TARGET T4] Implement no-orphan-lean, report-only'
 status: todo
 type: feature

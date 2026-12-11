@@ -1,5 +1,6 @@
 ---
 # qou-kfff
+$schema: bean/1.0.0
 title: 'Growing-width cut: is w derivable, or is the one-parameter family excluded?'
 status: completed
 type: task

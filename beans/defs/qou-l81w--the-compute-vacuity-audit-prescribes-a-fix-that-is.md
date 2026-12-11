@@ -1,5 +1,6 @@
 ---
 # qou-l81w
+$schema: bean/1.0.0
 title: the compute-vacuity audit prescribes a fix that is itself a tautology
 status: completed
 type: task

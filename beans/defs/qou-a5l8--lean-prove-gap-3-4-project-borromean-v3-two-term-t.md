@@ -1,5 +1,6 @@
 ---
 # qou-a5l8
+$schema: bean/1.0.0
 title: 'Lean-prove Gap 3 & 4: Project Borromean V^3 Two-Term Trace onto Central Idempotents e_(3) and e_(2,1)'
 status: completed
 type: task

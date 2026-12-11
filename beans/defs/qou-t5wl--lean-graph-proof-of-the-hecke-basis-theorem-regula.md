@@ -1,5 +1,6 @@
 ---
 # qou-t5wl
+$schema: bean/1.0.0
 title: 'Lean: graph proof of the Hecke basis theorem (regular representation + triangularity)'
 status: todo
 type: task

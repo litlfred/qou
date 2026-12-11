@@ -1,5 +1,6 @@
 ---
 # qou-4bef
+$schema: bean/1.0.0
 title: 'GAP: alpha_EM ladder producers hardcode q0 (muon literal = retired pin A), emit float64 ppb fields, and honest_status.not_at_target is stale muon-framed'
 status: completed
 type: task

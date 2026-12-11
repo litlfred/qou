@@ -1,5 +1,6 @@
 ---
 # qou-k6ks
+$schema: bean/1.0.0
 title: S-polynomial reduction needs R to have no quasi-zeros (Lei-Pawlowski); check the QOU assumption is stated and used
 status: completed
 type: task

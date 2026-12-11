@@ -1,5 +1,6 @@
 ---
 # qou-ch8w
+$schema: bean/1.0.0
 title: Μ₀ −9% closure via higher-order NA-Stokes (co)unit expansion (A/B/C/D)
 status: todo
 type: feature

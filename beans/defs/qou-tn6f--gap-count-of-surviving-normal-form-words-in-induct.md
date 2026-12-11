@@ -1,5 +1,6 @@
 ---
 # qou-tn6f
+$schema: bean/1.0.0
 title: 'GAP: count of surviving normal-form words in inductive GB reduction'
 status: todo
 type: task

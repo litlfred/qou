@@ -1,5 +1,6 @@
 ---
 # qou-vnuf
+$schema: bean/1.0.0
 title: Sharpen the level-map valuation bound to 2n+3m and measure the actual valuations
 status: completed
 type: task

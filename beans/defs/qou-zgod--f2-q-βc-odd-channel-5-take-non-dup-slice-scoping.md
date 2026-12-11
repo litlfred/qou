@@ -1,5 +1,6 @@
 ---
 # qou-zgod
+$schema: bean/1.0.0
 title: 'F2: Q_β/c₃ odd-channel 5₂ — take non-dup slice (scoping agent running). Swarm-owned: beans kehn/8we6, PRs #4037/#3934/#3773. My D(n)/Habiro adjacency.'
 status: completed
 type: task

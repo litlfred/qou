@@ -1,5 +1,6 @@
 ---
 # qou-ggls
+$schema: bean/1.0.0
 title: 'Gluon segment by the gamma-gamma rule: the unit is V = s0 s1^-1, the count is not fixed; whole-word reading 3 admits only V^1'
 status: todo
 type: task

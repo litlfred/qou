@@ -1,5 +1,6 @@
 ---
 # qou-ahu3
+$schema: bean/1.0.0
 title: 'Reduction candidate: does the LP cone condition track -P_76, and via what orderings-to-NF map?'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-r4js
+$schema: bean/1.0.0
 title: "Bring refinement tower from q-tetrahedra: each level a finer triangulation, coarsening = Kron"
 status: todo
 type: task

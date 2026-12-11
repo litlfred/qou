@@ -1,5 +1,6 @@
 ---
 # fdtg
+$schema: bean/1.0.0
 title: Split physical overclaims from wigner-su4-from-spin-isospin.md
 status: completed
 type: task

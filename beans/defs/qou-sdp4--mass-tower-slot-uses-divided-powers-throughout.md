@@ -1,5 +1,6 @@
 ---
 # qou-sdp4
+$schema: bean/1.0.0
 title: Mass-tower slot uses divided powers throughout (f = h ln E)
 status: in-progress
 type: task

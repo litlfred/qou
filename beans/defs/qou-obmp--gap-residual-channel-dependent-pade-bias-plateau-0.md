@@ -1,5 +1,6 @@
 ---
 # qou-obmp
+$schema: bean/1.0.0
 title: 'GAP: residual channel-dependent Pade bias plateau (~0.27%) in V3 extraction'
 status: todo
 type: task

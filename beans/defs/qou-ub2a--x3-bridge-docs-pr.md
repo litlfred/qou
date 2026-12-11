@@ -1,5 +1,6 @@
 ---
 # qou-ub2a
+$schema: bean/1.0.0
 title: 'X3: bridge docs + PR'
 status: completed
 type: task

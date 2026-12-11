@@ -1,5 +1,6 @@
 ---
 # qou-bzj5
+$schema: bean/1.0.0
 title: 'CHECK THEN REMARK at thm:buchberger: does LC in R^x buy back the field case over a commutative ground ring?'
 status: todo
 type: task

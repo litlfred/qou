@@ -1,5 +1,6 @@
 ---
 # qou-2pp7
+$schema: bean/1.0.0
 title: Cross-check 9811173v1.pdf at computations/binding_link_volumes.py
 status: completed
 pr: 8347

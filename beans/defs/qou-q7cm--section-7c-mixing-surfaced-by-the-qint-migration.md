@@ -1,5 +1,6 @@
 ---
 # qou-q7cm
+$schema: bean/1.0.0
 title: '§7c: two files mix generic + archimedean — surfaced (not caused) by the qou-qint migration'
 status: completed
 type: task

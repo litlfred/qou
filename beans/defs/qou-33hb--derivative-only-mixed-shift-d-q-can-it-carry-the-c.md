@@ -1,5 +1,6 @@
 ---
 # qou-33hb
+$schema: bean/1.0.0
 title: 'Derivative-only mixed-shift D_q: can it carry the C1 kernel L_K as its symbol? (W2 dictionary test)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-x4zl
+$schema: bean/1.0.0
 title: 'GAP(3quc): prove normalizedSum n q = 1 (fake-degree/[n]_q! identity) general n'
 status: completed
 type: task

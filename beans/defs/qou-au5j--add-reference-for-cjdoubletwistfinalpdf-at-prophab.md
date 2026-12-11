@@ -1,5 +1,6 @@
 ---
 # qou-au5j
+$schema: bean/1.0.0
 title: Add reference for cJdoubletwistfinal.pdf at prop:habiro-tail-archimedean-action
 status: completed
 type: task

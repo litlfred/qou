@@ -1,5 +1,6 @@
 ---
 # qou-m2ay
+$schema: bean/1.0.0
 title: 'Session: canonical-derivation magnitude — cheat-sheet currency + five attack fronts'
 status: completed
 type: task

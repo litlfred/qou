@@ -1,5 +1,6 @@
 ---
 # qou-0pzi
+$schema: bean/1.0.0
 title: 'writhe-parity test: are the physically-unbound two-nucleon channels at even-negative stacked powers while the deuteron is not?'
 status: todo
 type: task

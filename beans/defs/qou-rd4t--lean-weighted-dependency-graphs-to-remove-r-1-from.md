@@ -1,5 +1,6 @@
 ---
 # qou-rd4t
+$schema: bean/1.0.0
 title: 'Lean: weighted dependency graphs to remove (r-1)! from QClt cumulant bound (Markov lens R4)'
 status: completed
 type: task

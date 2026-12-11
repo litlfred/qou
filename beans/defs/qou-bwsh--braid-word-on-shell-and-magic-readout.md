@@ -1,5 +1,6 @@
 ---
 # qou-bwsh
+$schema: bean/1.0.0
 title: "Direct Braid-Word Readout of Electron On-Shell, (n, l, m_l, s) & Derived 2..118 / 2..126 Magic Shells"
 status: completed
 type: task

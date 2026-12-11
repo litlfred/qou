@@ -1,5 +1,6 @@
 ---
 # qou-bxeb
+$schema: bean/1.0.0
 title: 'Issue #8902: Knot theory from PL topology in Lean: Reidemeister, Alexander, Markov without citation'
 status: todo
 type: task
@@ -8,7 +9,7 @@ tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-04T15:51:31Z
+updated_at: 2026-12-05T09:00:00Z
 parent: qou-5vkl
 ---
 
@@ -35,3 +36,5 @@ Mathlib has no braid groups (the repo supplies `MathlibExt/BraidGroup.lean`), an
 7. *
 
 [... truncated; see the issue]
+
+2026-12-05 triage (thread "Triage the 41 untracked qou issues"): Kept open. Done: stage 1 (#8906), Delta => PL isotopy (#8920), stage 3 regular projections (#9052), PL general-position groundwork (#10061, #10314), C1 isotopy => Delta and Moise-Bing as a named gap (#9071), converse groundwork (#9067, #9084). Open: PL isotopy => Delta converse, Moise-Bing, finiteness/transversality of double points, stage 4-5 diagrams and Reidemeister, stage 6 Alexander and Markov.

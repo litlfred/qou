@@ -1,5 +1,6 @@
 ---
 # qou-x3iv
+$schema: bean/1.0.0
 title: 'M3 Part 8: the (-2,3,7) holomorphic blocks from its 2-dim state integral (GK q-series route) — the tranche that answers item 1'
 status: todo
 type: task
@@ -9,7 +10,7 @@ tags:
     - route-c
     - reorg-2026-10-04
 created_at: 2026-09-07T19:24:33Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-05T09:17:55Z
 parent: b9cj
 ---
 
@@ -122,3 +123,7 @@ Producer `aomega_m3_pretzel_index_factorisation_blocks_probe.py` (6/6), audit
 - **The level-2 pairing rule (open since Part 12b): same sign, same parity** on the q and q^{-1} sides, branch (q^{-1})^{1/2} = q^{-1/2}. Part 12b's eight branch twists were the eight ways to break it.
 - **Engine bug fixed.** borromean_3d_index's shell stop truncated large peripheral classes (m004 I(4,1) = 0 vs I(-4,-1) = q). The m != 0 rows of aomega-m3-rotated-index-three-knots.witness.json (qou-m3ad Part 7) were incomplete; m = 0 rows and verdict unaffected.
 - **Still open:** the integer matrix S^+(x;0) needs the four region matrices M_R(x;q). That is now the only missing input.
+
+## Part 19 (2026-12-05): block orthogonality, the GZ quadratic relation lifted to x ≠ 1
+
+Branch claude/pretzel-237-orthogonality-2026-12-05. With pole-value descendants (q side s^a, q⁻¹ side s̃^b), the descendant fusion equals the exact descendant index (residual ∝ q⁸). At equal arguments O_ab(x) = Σ_α θ_α c_α B^α_a(x;q)B^α_b(x;q⁻¹), θ = (x², x⁻², 1,1,1,1), c = (1,1,½,½,½,½), is q-independent and Hankel: h(−6..4) = χ⁴−2χ²+2, χ³−χ, χ², χ, 1, 0, 0, 0, 1, χ, χ²+1 (χ = x+1/x). 6×6 window a,b ∈ {−3..2} has det −1 (Lean orthogonalityWindow_det, any comm ring). Level-2 analogue of GGM (Wortho); the pairing is the index pairing, no sign twist. Entries in ℤ[χ_V] not ℤ[s] (third derivation of the Part 18 ring verdict). Numerical certification (two q, integer Fourier fit to 1e-30). Still open: region matrices M_R(x;q) → S⁺(x;0). Audit docs/audits/2026-12-05-pretzel-level2-block-orthogonality.md.

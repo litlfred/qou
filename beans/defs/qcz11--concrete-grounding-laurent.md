@@ -1,5 +1,6 @@
 ---
 # qcz11
+$schema: bean/1.0.0
 title: 'qcz11 (ACHIEVABLE): ground the abstract QCollatz theorems in LaurentPolynomial Z'
 status: completed
 type: task

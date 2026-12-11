@@ -1,5 +1,6 @@
 ---
 # qou-p3pl
+$schema: bean/1.0.0
 title: 'PROVE(lean): liouville_green_weber_limit — theorem liouville_green_weber_limit (n m : ℝ) (A B C : ℝ) (hA : A = 2) (hC : C = -22) : ∃  [cited manuscript]'
 status: completed
 type: task

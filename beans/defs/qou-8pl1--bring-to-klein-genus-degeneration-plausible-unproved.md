@@ -1,5 +1,6 @@
 ---
 # qou-8pl1
+$schema: bean/1.0.0
 title: 'PLAUSIBLE-NOT-PROVED: Bring → Klein quartic genus degeneration'
 status: todo
 type: task

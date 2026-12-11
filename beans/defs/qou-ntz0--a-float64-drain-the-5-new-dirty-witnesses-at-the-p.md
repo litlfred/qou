@@ -1,5 +1,6 @@
 ---
 # qou-ntz0
+$schema: bean/1.0.0
 title: 'A (float64): drain the 5 NEW dirty witnesses at the producer (96 fields)'
 status: completed
 type: task

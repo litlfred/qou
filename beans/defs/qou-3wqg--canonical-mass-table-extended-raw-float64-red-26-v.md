@@ -1,5 +1,6 @@
 ---
 # qou-3wqg
+$schema: bean/1.0.0
 title: 'canonical-mass-table-extended: raw-float64 red (26 vs baseline 24) AND the committed witness is truncated to 5 of 7 rows'
 status: completed
 type: bug

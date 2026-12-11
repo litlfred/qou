@@ -1,5 +1,6 @@
 ---
 # qou-i2jl
+$schema: bean/1.0.0
 title: 'Compute closure (Alpha decay & N=126 preformation): 80-dps zero-fit Gamow-Gurney-Condon tunneling, Mayer-Jensen N=126 S_alpha overlap, and derived Q_alpha benchmark'
 status: completed
 type: task

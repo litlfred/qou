@@ -1,5 +1,6 @@
 ---
 # qou-denm
+$schema: bean/1.0.0
 title: Ingest Kohno 1987 (Ann. Inst. Fourier 37, monodromy representations of braid groups and Yang–Baxter) and Drinfeld 1985 (Soviet Math. Dokl.) into library/ — both cited by conj:hecke-monodromy-step-two and KZPullbackHypothesis.lean, neither held
 status: completed
 type: task

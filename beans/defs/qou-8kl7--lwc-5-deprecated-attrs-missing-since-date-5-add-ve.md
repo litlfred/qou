@@ -1,5 +1,6 @@
 ---
 # qou-8kl7
+$schema: bean/1.0.0
 title: 'LWC-5: @[deprecated] attrs missing (since := "...") date (5) — add version/date to deprecation attributes (HoefsmitVNCosSymmetrization, …)'
 status: completed
 type: task

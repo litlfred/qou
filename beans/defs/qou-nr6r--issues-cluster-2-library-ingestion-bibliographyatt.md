@@ -1,5 +1,6 @@
 ---
 # qou-nr6r
+$schema: bean/1.0.0
 title: 'Issues-Cluster-2: Library Ingestion, Bibliography/Attestations & Exposition/Citation Drains (16 Open GitHub Issues)'
 status: todo
 type: task

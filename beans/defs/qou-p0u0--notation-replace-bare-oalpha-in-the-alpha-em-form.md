@@ -1,5 +1,6 @@
 ---
 # qou-p0u0
+$schema: bean/1.0.0
 title: 'NOTATION: replace bare O(alpha) in the alpha_EM form with the derived closed form alpha*H(1-h^2 alpha) + named remainder'
 status: completed
 type: task

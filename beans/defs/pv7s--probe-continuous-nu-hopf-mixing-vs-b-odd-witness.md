@@ -1,5 +1,6 @@
 ---
 # pv7s
+$schema: bean/1.0.0
 title: 'probe: continuous-nu Hopf mixing vs B_odd (witness)'
 status: completed
 type: task

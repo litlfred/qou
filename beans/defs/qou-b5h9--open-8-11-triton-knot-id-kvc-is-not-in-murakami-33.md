@@ -1,5 +1,6 @@
 ---
 # qou-b5h9
+$schema: bean/1.0.0
 title: '8_11 Kashaev volume conjecture: pure KVC question (the triton role was ruled out 2026-09-05)'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-lkrd
+$schema: bean/1.0.0
 title: '`lake build` (default target) scope gap — targeted builds are not library builds (the 22 errors are FIXED on main)'
 status: completed
 type: bug

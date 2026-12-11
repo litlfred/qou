@@ -1,5 +1,6 @@
 ---
 # qou-o0z5
+$schema: bean/1.0.0
 title: '[SKILLS2 S12] Write the 21 qou overlays'
 status: todo
 type: feature

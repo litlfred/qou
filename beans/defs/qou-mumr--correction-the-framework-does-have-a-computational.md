@@ -1,5 +1,6 @@
 ---
 # qou-mumr
+$schema: bean/1.0.0
 title: 'CORRECTION: the framework DOES have a computational length -- distance is a Reeb step count, ell_P == 1'
 status: todo
 type: task

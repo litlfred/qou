@@ -1,5 +1,6 @@
 ---
 # qou-ltzf
+$schema: bean/1.0.0
 title: 'GAP: transfer IsSimpleModule across Representation.ofModule / asModule (blocks W1+W3 brick 4c injectivity)'
 status: completed
 type: task

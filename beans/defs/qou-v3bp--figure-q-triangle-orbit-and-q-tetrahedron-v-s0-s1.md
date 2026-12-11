@@ -1,5 +1,6 @@
 ---
 # qou-v3bp
+$schema: bean/1.0.0
 title: 'Figure: q-triangle orbit and q-tetrahedron (V = s0 s1^-1)'
 status: todo
 type: task

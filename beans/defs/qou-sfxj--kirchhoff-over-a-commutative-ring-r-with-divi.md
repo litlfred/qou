@@ -1,5 +1,6 @@
 ---
 # qou-sfxj
+$schema: bean/1.0.0
 title: 'Kirchhoff over a commutative ring R with divided powers (algebraic half)'
 status: todo
 type: task

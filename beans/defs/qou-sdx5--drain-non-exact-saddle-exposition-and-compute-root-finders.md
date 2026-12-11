@@ -1,5 +1,6 @@
 ---
 # qou-sdx5
+$schema: bean/1.0.0
 title: 'Drain non-exact saddle exposition (Lean docs, paper) and compute root finders'
 status: in-progress
 type: task

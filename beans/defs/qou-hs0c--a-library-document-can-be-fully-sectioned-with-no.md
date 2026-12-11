@@ -1,5 +1,6 @@
 ---
 # qou-hs0c
+$schema: bean/1.0.0
 title: 'A library document can be fully sectioned with no ocr/ dir and still be unsearchable: O''Hara 1991 is OCR-destroyed, and ''greppable: yes'' in PR #7315 was wrong'
 status: todo
 type: task

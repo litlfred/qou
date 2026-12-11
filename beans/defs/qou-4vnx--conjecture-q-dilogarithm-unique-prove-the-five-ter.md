@@ -1,0 +1,15 @@
+---
+# qou-4vnx
+$schema: bean/1.0.0
+title: 'Conjecture q-dilogarithm-unique: prove the five-term solution space is one-dimensional and fix Li2^q-eval by a normalisation'
+status: todo
+type: task
+tags:
+    - conjecture
+    - tracking
+created_at: 2026-12-08T00:01:17Z
+updated_at: 2026-12-08T00:01:17Z
+parent: qou-qx5g
+---
+
+Tracks conj:q-dilogarithm-unique (folio/quantum-observable-universe/quantum-observable-universes/q-dilogarithm-unique.ts, restated from prop: on 2026-12-08). Verdict agent:rc-drain-nz-2026-12-07: pentagon_rigid (only f = 0 solves the five-term relation) is self-assuming, since Li2_eval itself solves it, so the Lean conclusion is degenerate (both maps zero). Done when: Lean proves that the solutions of the five-term relation on the pentagon data form a rank-one module (every solution is c·f0) and that two evaluation maps sharing pentagon data and a normalisation at one point coincide; or a second independent solution is exhibited.

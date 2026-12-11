@@ -1,5 +1,6 @@
 ---
 # qou-9ckr
+$schema: bean/1.0.0
 title: Backfill KG nodes for Lean topic MathlibExt (294 modules)
 status: todo
 type: task

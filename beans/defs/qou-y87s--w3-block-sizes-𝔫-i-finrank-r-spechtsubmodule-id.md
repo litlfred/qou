@@ -1,5 +1,6 @@
 ---
 # qou-y87s
+$schema: bean/1.0.0
 title: "W3: block sizes — \U0001D52B i = finrank R (SpechtSubmodule i.diagram)"
 status: completed
 type: task

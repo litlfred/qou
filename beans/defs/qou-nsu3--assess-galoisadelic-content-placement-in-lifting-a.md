@@ -1,5 +1,6 @@
 ---
 # qou-nsu3
+$schema: bean/1.0.0
 title: Assess galois/adelic content placement in lifting-and-descent vs detangler backlog
 status: completed
 type: task

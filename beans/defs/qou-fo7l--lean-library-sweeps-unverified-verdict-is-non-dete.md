@@ -1,5 +1,6 @@
 ---
 # qou-fo7l
+$schema: bean/1.0.0
 title: 'lean-library-sweep''s UNVERIFIED verdict is non-deterministic: it names a different present-on-disk package each run'
 status: completed
 type: task

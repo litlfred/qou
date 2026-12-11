@@ -1,5 +1,6 @@
 ---
 # qou-4g4a
+$schema: bean/1.0.0
 title: 'DERIVED: interface band lies strictly BETWEEN the two isospin weights -- the two NN mechanisms compute on disjoint sets'
 status: todo
 pr: 8215

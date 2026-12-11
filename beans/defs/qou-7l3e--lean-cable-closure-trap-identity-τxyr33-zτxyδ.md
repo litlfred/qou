@@ -1,5 +1,6 @@
 ---
 # qou-7l3e
+$schema: bean/1.0.0
 title: 'Lean: cable-closure trap identity τ₆((x⊗y)R33) = z³τ₃(x·y·Δ₃²)'
 status: completed
 type: task

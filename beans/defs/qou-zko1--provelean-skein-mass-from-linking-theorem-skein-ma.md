@@ -1,5 +1,6 @@
 ---
 # qou-zko1
+$schema: bean/1.0.0
 title: 'PROVE(lean): skein_mass_from_linking — theorem skein_mass_from_linking [ctx : SkeinMassFromLinkingContext] : ctx.mass = ctx.Q * c [cited manuscript]'
 status: completed
 type: task

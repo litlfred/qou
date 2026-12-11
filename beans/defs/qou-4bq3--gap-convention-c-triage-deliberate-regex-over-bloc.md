@@ -1,5 +1,6 @@
 ---
 # qou-4bq3
+$schema: bean/1.0.0
 title: 'GAP: convention-c-triage DELIBERATE regex over-blocks 8 of 24 B3 verdicts'
 status: completed
 type: task

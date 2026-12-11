@@ -1,5 +1,6 @@
 ---
 # qou-pq2p
+$schema: bean/1.0.0
 title: 'Triage PR #8519: Paper PDF: LaTeX build, publish on merge, branch diff PDFs; fix bib + READMEs'
 status: completed
 type: task

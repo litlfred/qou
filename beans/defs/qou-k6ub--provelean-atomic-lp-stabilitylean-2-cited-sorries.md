@@ -1,5 +1,6 @@
 ---
 # qou-k6ub
+$schema: bean/1.0.0
 title: 'PROVE(lean): atomic_lp_stability.lean — 2 cited sorries [cited bertsimas1997,manuscript,wenzl1990]'
 status: completed
 type: task

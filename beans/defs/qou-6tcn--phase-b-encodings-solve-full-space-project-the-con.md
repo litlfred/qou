@@ -1,5 +1,6 @@
 ---
 # qou-6tcn
+$schema: bean/1.0.0
 title: 'Phase-B encodings solve full-space: project the constraint rows onto the convention-D support'
 status: completed
 type: task

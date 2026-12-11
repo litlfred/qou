@@ -1,5 +1,6 @@
 ---
 # qou-9w95
+$schema: bean/1.0.0
 title: 5₂ σ3-pair anchor-dependence decisive test
 status: completed
 type: task

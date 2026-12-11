@@ -1,5 +1,6 @@
 ---
 # qou-z9ws
+$schema: bean/1.0.0
 title: 'SIZED: the 112 self-assuming projections are ~102 independent defects, not one systemic pattern'
 status: completed
 type: task

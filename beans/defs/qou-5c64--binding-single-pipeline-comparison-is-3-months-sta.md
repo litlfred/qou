@@ -1,5 +1,6 @@
 ---
 # qou-5c64
+$schema: bean/1.0.0
 title: 'binding-single-pipeline-comparison: redo & drain 299 raw-f64 fields once gamma-gamma nuclear bond word lands (qou-k54t)'
 status: completed
 type: bug

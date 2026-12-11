@@ -1,5 +1,6 @@
 ---
 # qou-nxjw
+$schema: bean/1.0.0
 title: 'M6: redo toroidal-harmonics-delta-lambda in convention D'
 status: todo
 type: task

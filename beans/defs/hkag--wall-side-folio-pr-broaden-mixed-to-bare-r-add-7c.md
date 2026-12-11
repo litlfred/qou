@@ -1,5 +1,6 @@
 ---
 # hkag
+$schema: bean/1.0.0
 title: 'wall-side: folio PR — broaden MIXED to bare-R + add §7c acknowledgement-escape; land after all qou splits'
 status: completed
 type: task

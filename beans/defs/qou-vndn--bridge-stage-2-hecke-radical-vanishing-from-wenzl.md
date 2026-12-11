@@ -1,5 +1,6 @@
 ---
 # qou-vndn
+$schema: bean/1.0.0
 title: 'Bridge stage 2: Hecke radical vanishing from Wenzl criterion (repo Hecke infra; multi-session)'
 status: scrapped
 type: task

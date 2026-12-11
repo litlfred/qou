@@ -1,5 +1,6 @@
 ---
 # qou-qbr3
+$schema: bean/1.0.0
 title: 'S2: ramification — Newton slope blocks A1,A2 at infinity and their square roots B1,B2 (gated on S1)'
 status: scrapped
 type: task

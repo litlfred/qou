@@ -1,5 +1,6 @@
 ---
 # 2g2v
+$schema: bean/1.0.0
 title: 'B3-U1/U2/U3: u-side parity descent gates (basis image, parity descent, D(q) placement)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-8km0
+$schema: bean/1.0.0
 title: 'T2: Čech-level central-extension lifting obstruction (torsor over a cover)'
 status: completed
 type: task

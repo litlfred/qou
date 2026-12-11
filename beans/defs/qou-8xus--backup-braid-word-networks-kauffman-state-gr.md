@@ -1,5 +1,6 @@
 ---
 # qou-8xus
+$schema: bean/1.0.0
 title: "Backup braid-word networks: Kauffman state graph and TL diagram-basis graph"
 status: todo
 type: task

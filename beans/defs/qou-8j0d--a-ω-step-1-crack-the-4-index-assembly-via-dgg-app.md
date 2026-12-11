@@ -1,5 +1,6 @@
 ---
 # qou-8j0d
+$schema: bean/1.0.0
 title: 'A_ω step 1: crack the 4₁ index assembly via DGG appendix B anchors'
 status: completed
 type: task

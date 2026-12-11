@@ -1,5 +1,6 @@
 ---
 # qou-ote6
+$schema: bean/1.0.0
 title: 'q* decay-sector q0 determination: consistency probe + content block promotion'
 status: completed
 type: task

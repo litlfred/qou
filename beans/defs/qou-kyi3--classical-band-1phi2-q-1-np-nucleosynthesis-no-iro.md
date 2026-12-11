@@ -1,5 +1,6 @@
 ---
 # qou-kyi3
+$schema: bean/1.0.0
 title: 'Classical band 1/phi^2 < q < 1: n=p nucleosynthesis, no iron peak, no r-process'
 status: completed
 type: task

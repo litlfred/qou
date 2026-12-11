@@ -1,5 +1,6 @@
 ---
 # qou-ghy5
+$schema: bean/1.0.0
 title: '68 dangling citation keys in .lean -- Ref: and .ts cites[] — neither path is checked'
 status: completed
 type: task

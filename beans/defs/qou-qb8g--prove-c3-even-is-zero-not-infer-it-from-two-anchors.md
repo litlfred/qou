@@ -1,5 +1,6 @@
 ---
 # qou-qb8g
+$schema: bean/1.0.0
 title: c_3's bar-parity is UNDETERMINED — neither named split is derived
 status: todo
 pr: 8245

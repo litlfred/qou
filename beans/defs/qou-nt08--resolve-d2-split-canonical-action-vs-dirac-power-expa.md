@@ -1,5 +1,6 @@
 ---
 # qou-nt08
+$schema: bean/1.0.0
 title: 'Resolve: prop:qou-canonical-action D² = q·R_∫ + … vs dirac-power-expansion (R_∫ cannot arise from D^k)'
 status: todo
 type: task

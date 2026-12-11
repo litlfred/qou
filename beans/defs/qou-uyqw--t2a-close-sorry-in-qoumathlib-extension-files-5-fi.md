@@ -1,5 +1,6 @@
 ---
 # qou-uyqw
+$schema: bean/1.0.0
 title: 'T2A: Close sorry in QOU/Mathlib/ extension files (5 files, 9 sorries)'
 status: completed
 type: task

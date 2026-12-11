@@ -1,11 +1,12 @@
 ---
 # qou-zoyv
+$schema: bean/1.0.0
 title: 'GAP: the Drinfeld category D_ℏ (Rep gl2 with KZ associator) is a ribbon category'
-status: todo
+status: completed
 type: task
 priority: normal
 created_at: 2026-10-12T18:13:09Z
-updated_at: 2026-11-29T10:26:13Z
+updated_at: 2026-12-07T16:34:06Z
 parent: qou-59vq
 ---
 
@@ -141,3 +142,6 @@ The title is delivered on main: `QOU.KZ.Drinfeld.ribbon` (a RibbonCategory insta
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-07 — triage (thread "Build the Lean and Mathlib foundations", milestone qou-rtxm)
+Applied the recorded recommendation (coordinator relay, 2026-12-07 16:33Z; reversible bookkeeping, no content change). Closed: D_ℏ is a ribbon category on main (PR #7743; S2, S4 done; `qDim_V_eq_qint_two`). The stream goal (KZ braid rep vs Jimbo R-matrix) is split out to its own bean, alongside qou-gzsp/qou-dgsw.

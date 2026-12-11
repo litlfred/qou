@@ -1,5 +1,6 @@
 ---
 # qou-5h3e
+$schema: bean/1.0.0
 title: q turbulence spectrum missing hypotheses
 status: todo
 type: task

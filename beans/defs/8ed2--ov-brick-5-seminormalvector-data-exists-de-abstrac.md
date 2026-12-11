@@ -1,5 +1,6 @@
 ---
 # 8ed2
+$schema: bean/1.0.0
 title: 'OV brick-5: seminormalVector_data_exists de-abstraction (piece 3)'
 status: completed
 type: task

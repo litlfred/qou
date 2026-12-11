@@ -1,5 +1,6 @@
 ---
 # qou-jlto
+$schema: bean/1.0.0
 title: 'C (SUPPORT): explicit numerical pin — Hodge Gram from Braden-Northover τ₀·C vs Markov Gram on std block at q₀ (Hoefsmit); extract/falsify scale c'
 status: todo
 type: task

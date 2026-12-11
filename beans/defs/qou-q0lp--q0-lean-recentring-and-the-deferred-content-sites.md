@@ -1,5 +1,6 @@
 ---
 # qou-q0lp
+$schema: bean/1.0.0
 title: 'q₀: re-centre the 79 Lean statements, plus 8 content sites deferred from the legibility pass'
 status: todo
 type: task

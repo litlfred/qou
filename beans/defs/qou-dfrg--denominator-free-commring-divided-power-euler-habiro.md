@@ -1,5 +1,6 @@
 ---
 # qou-dfrg
+$schema: bean/1.0.0
 title: 'Denominator-free [CommRing R] reformulations: Hurwitz divided-power ring, Euler/Picard-Fuchs operators, Habiro Z[[u]], Cayley-Kummer & A_QOU'
 status: completed
 type: task

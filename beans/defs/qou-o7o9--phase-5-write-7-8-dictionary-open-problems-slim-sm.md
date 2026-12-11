@@ -1,5 +1,6 @@
 ---
 # qou-o7o9
+$schema: bean/1.0.0
 title: 'Phase 5: Write §7-§8 (dictionary, open problems), slim SM appendix'
 status: completed
 type: task

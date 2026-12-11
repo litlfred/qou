@@ -1,5 +1,6 @@
 ---
 # qou-4u60
+$schema: bean/1.0.0
 title: 'Settle the 4He coincidence: E0*ln(1/W_lambda) vs 2*m_e*A*8G (0.11% apart)'
 status: completed
 type: task

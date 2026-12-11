@@ -1,5 +1,6 @@
 ---
 # qou-pxbv
+$schema: bean/1.0.0
 title: Cite descendants_colored_jones.pdf at cor:habiro-expansion-atomic
 status: completed
 type: task

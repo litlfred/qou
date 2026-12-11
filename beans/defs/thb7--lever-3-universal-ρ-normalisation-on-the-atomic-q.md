@@ -1,5 +1,6 @@
 ---
 # thb7
+$schema: bean/1.0.0
 title: 'Lever 3: universal-ρ normalisation on the atomic q-Reeb object (A=3 ratio 1.7%, CAL-4 gate)'
 status: todo
 type: task

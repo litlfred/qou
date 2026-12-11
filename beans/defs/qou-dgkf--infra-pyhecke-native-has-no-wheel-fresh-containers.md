@@ -1,5 +1,6 @@
 ---
 # qou-dgkf
+$schema: bean/1.0.0
 title: 'INFRA: pyhecke_native has no wheel — fresh containers cannot run any deltalambda probe without a 3.5-min maturin build'
 status: completed
 type: task

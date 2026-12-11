@@ -1,5 +1,6 @@
 ---
 # qou-zlvr
+$schema: bean/1.0.0
 title: 'Three q-NS conjecture carriers asserted nothing about their subject (PR #6099)'
 status: completed
 type: task

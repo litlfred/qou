@@ -1,5 +1,6 @@
 ---
 # 2ly0
+$schema: bean/1.0.0
 title: 'T5: promote winding-lattice to content block (prop + Lean cube identity)'
 status: completed
 type: task

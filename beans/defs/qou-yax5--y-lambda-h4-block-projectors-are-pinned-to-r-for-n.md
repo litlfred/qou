@@ -1,5 +1,6 @@
 ---
 # qou-yax5
+$schema: bean/1.0.0
 title: y_lambda / H4 block projectors are pinned to R for no reason — lift to LinearOrderedField, then generic Field + poincare-nonzero
 status: todo
 type: task

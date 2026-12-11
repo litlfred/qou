@@ -1,5 +1,6 @@
 ---
 # qou-rdzk
+$schema: bean/1.0.0
 title: 'Audit: exposition+consolidation opportunities'
 status: completed
 type: task

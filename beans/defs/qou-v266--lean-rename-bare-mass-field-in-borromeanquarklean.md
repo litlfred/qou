@@ -1,5 +1,6 @@
 ---
 # qou-v266
+$schema: bean/1.0.0
 title: 'Lean: rename bare_mass field in BorromeanQuark.lean and GapA4MuonBranching.lean to topological_mass'
 status: scrapped
 type: task

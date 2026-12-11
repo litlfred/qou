@@ -1,5 +1,6 @@
 ---
 # qou-a1hh
+$schema: bean/1.0.0
 title: Explore the computational tower of sub-collisions (multi-strand convolution, C+O to CO)
 status: todo
 type: task

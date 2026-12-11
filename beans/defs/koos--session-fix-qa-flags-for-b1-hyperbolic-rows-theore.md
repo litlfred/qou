@@ -1,5 +1,6 @@
 ---
 # koos
+$schema: bean/1.0.0
 title: 'Session: Fix QA flags for b1-hyperbolic-rows-theorem'
 status: completed
 type: epic

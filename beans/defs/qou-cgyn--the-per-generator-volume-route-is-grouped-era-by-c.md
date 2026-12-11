@@ -1,5 +1,6 @@
 ---
 # qou-cgyn
+$schema: bean/1.0.0
 title: The per-generator volume route is grouped-era by construction and cannot express the borromean ordering
 status: todo
 pr: 8321

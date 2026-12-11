@@ -1,5 +1,6 @@
 ---
 # rtqd
+$schema: bean/1.0.0
 title: 'GAP: qDimObj(Xᘁ)=qDimObj X general-object conjugation symmetry needs a pivotal structure Mathlib lacks'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-h44u
+$schema: bean/1.0.0
 title: 'A6 (qou-j6i3): GSWZ Habiro-ring attack'
 status: completed
 type: task

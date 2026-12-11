@@ -1,5 +1,6 @@
 ---
 # qou-iagg
+$schema: bean/1.0.0
 title: Re-score the Q_β / m_n / Δ_pn dashboard rows a SECOND time once a c_k ladder exists on the z_D base
 status: todo
 type: task
@@ -8,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-09-12T17:55:54Z
-updated_at: 2026-11-27T14:18:34Z
+updated_at: 2026-12-05T10:42:00Z
 parent: qou-avtq
 blocked_by:
     - qou-cds1
@@ -61,3 +62,10 @@ Evidence: Waits for a c_k ladder on the z_D base (qou-cds1). Its stated chain "p
 
 Status: `todo` → `todo` (unchanged: edited today by another session, or held in-progress).
 Checked against qou `main` at `77695711d2`. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.
+
+## 2026-12-05 — housekeeping check (thread "Tidy binding and beta beans")
+Still blocked on qou-cds1. Since the 2026-10-10 check: PR #11616 derived the exact convention-D ladder and it does not move Q_β; PR #11731 records a "factor above 1" lead; neither gives rungs to apply, so `ck_rungs_applied: 0` stands. Owner tapped "derive first two, then decide" on cds1. Nothing to do here until cds1 lands; stays todo.
+
+## 2026-12-05 — #11616 ladder is the factorisation of the scored base
+
+#11616 gives the exact convention-D c_k ladder, and it is the factorisation of the scored base: applying its rungs reproduces 0.349879 MeV, so the second re-score cannot move Q_β / m_n / Δ_pn. Do not close yet: the user is being asked.

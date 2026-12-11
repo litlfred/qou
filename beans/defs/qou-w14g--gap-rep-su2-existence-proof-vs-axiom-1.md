@@ -1,5 +1,6 @@
 ---
 # qou-w14g
+$schema: bean/1.0.0
 title: 'GAP: prf:quantum-universe-exists says Rep(SU(2)) establishes existence; ex:quantum-universe-su2 says it satisfies only axioms 2-4'
 status: todo
 type: bug

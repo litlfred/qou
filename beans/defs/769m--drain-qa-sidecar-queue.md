@@ -1,5 +1,6 @@
 ---
 # 769m
+$schema: bean/1.0.0
 title: Drain QA sidecar queue
 status: completed
 type: task

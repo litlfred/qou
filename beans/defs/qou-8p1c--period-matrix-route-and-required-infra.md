@@ -1,5 +1,6 @@
 ---
 # qou-8p1c
+$schema: bean/1.0.0
 title: 'qou-8pl1/c: period-matrix route (Bring vs Klein) — parked until qou-8p1e drops a premise; infra requirements recorded'
 status: todo
 type: task

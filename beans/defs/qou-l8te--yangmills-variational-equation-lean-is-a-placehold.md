@@ -1,5 +1,6 @@
 ---
 # qou-l8te
+$schema: bean/1.0.0
 title: 'Yang–Mills variational equation: Lean is a placeholder; abelian limit d⋆F = J (Ampère–Maxwell) not derived'
 status: todo
 type: task

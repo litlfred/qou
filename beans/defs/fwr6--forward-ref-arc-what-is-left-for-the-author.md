@@ -1,5 +1,6 @@
 ---
 # fwr6
+$schema: bean/1.0.0
 title: 'forward-ref arc: what is left, and why an agent should not decide it'
 status: todo
 type: task

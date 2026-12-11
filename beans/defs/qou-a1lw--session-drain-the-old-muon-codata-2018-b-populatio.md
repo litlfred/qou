@@ -1,5 +1,6 @@
 ---
 # qou-a1lw
+$schema: bean/1.0.0
 title: 'Session: drain the OLD-MUON (CODATA 2018) B-population witnesses'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # j1hg
+$schema: bean/1.0.0
 title: 'Integration: canonical watcher - over-count 3-input rollup'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qkhc
+$schema: bean/1.0.0
 title: Q_β kernel hunt — Stage C (fibre-level Habiro/recurrence kernel for c_k)
 status: completed
 type: task

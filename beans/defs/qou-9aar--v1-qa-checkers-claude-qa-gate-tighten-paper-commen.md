@@ -1,5 +1,6 @@
 ---
 # qou-9aar
+$schema: bean/1.0.0
 title: 'V1 [QA Checkers & Claude QA Gate]: Tighten paper-commentary-audit.ts, qa-checkers-voice.ts & claude-redteam-and-qa.ts for L1-L4 Leaks'
 status: todo
 type: task

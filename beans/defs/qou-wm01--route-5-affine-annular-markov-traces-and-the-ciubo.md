@@ -1,5 +1,6 @@
 ---
 # qou-wm01
+$schema: bean/1.0.0
 title: 'Route 5: affine / annular Markov traces and the Ciubotaru-He density theorem'
 status: todo
 type: task

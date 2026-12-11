@@ -1,5 +1,6 @@
 ---
 # qou-x1rm
+$schema: bean/1.0.0
 title: 'Optional Mathlib-gap infra: compact-support => StieltjesDeterminate via Stone-Weierstrass (Jackson determinacy leg)'
 status: completed
 type: task

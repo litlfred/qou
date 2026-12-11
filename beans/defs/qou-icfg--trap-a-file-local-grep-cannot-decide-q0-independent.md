@@ -1,5 +1,6 @@
 ---
 # qou-icfg
+$schema: bean/1.0.0
 title: 'TRAP: a file-local grep cannot decide `q0Anchor: independent` — 52 of 81 candidates read q0 through the import cone'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-se9w
+$schema: bean/1.0.0
 title: 'm_tau structural route: tau mass through the muon-anchored Hecke-energy chain (canonical_mass facade shape, F-factor dressing) instead of raw volume — the guardrail-preferred form for absolute masses'
 status: todo
 type: task

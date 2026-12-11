@@ -1,5 +1,6 @@
 ---
 # qou-efg6
+$schema: bean/1.0.0
 title: 'Enforcement: warn-only commit hook runs the raw-float64 ratchet (the gate nothing invoked)'
 status: completed
 type: task

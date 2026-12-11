@@ -1,5 +1,6 @@
 ---
 # qou-ym48
+$schema: bean/1.0.0
 title: 'DEFECT: chi_all_lambda_reduced_block is silently WRONG for n not divisible by 3 (chi != dim, tr_M(1)=0)'
 status: completed
 type: task

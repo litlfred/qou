@@ -1,5 +1,6 @@
 ---
 # qou-ce54
+$schema: bean/1.0.0
 title: 'T1: prove ⟨I·b, I/b⟩ is an ℝ-basis of ℂ when b²∉ℝ (hspan input of the rigidity reduction)'
 status: completed
 type: task

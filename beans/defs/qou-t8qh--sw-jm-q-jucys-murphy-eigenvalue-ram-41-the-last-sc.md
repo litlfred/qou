@@ -1,5 +1,6 @@
 ---
 # qou-t8qh
+$schema: bean/1.0.0
 title: 'SW-JM: q-Jucys-Murphy eigenvalue (Ram 4.1) — the last SchurWeyl sorry'
 status: completed
 type: task

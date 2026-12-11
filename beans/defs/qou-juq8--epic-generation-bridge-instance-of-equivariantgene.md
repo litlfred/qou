@@ -1,5 +1,6 @@
 ---
 # qou-juq8
+$schema: bean/1.0.0
 title: 'EPIC: Generation bridge: instance of EquivariantGenerationBridge'
 status: in-progress
 type: epic

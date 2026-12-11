@@ -1,5 +1,6 @@
 ---
 # qou-3zzv
+$schema: bean/1.0.0
 title: 'Y2: run + interpret (which trichotomy regime per model; closure-tension verdict) + PR'
 status: completed
 type: task

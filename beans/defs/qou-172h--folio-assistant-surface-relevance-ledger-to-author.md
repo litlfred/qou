@@ -1,5 +1,6 @@
 ---
 # qou-172h
+$schema: bean/1.0.0
 title: 'folio-assistant: surface relevance ledger to author (route + UI card + options-to-pursue)'
 status: completed
 type: task

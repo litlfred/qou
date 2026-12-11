@@ -1,5 +1,6 @@
 ---
 # qou-ales
+$schema: bean/1.0.0
 title: 'OWNER RULING 2026-09-08: braid-word selection via gamma-gamma production + confinement SDP at q0 — no census'
 status: todo
 type: task

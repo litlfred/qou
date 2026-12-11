@@ -1,5 +1,6 @@
 ---
 # qou-pm7s
+$schema: bean/1.0.0
 title: 'EPIC: One ordering choice (deg-lex / time orientation) fixes every open ± sign'
 status: in-progress
 type: epic
@@ -20,3 +21,7 @@ Task: (1) inventory every unfixed ± in the corpus (sign of ε in the GMO defect
 
 Choosing the ordering as a convention is a core-definition / axiom choice: Carl's own tap. Coordinates with epics qou-4065 (ε), qou-n24q (hypercharge bit).
 Rules: no empirical values in formal proofs; no fitting; literature first.
+
+
+## 2026-12-05 — row: n–p sign (M6, PR #11677; recorded, not adopted)
+`sign(m_n − m_p) = −(isospin-order label)` on the γγ base for `1 < q ≤ 23/20`. The label (which flavour sits on the `K = q` line) is the same bit as the β⁻ vertex crossing sign, so `m_n > m_p` ⟺ `d`/`e⁻` on `K = q` ⟺ β⁻ is a positive crossing. Convention D cannot fix it (K and K⁻¹ give the same z_D). Recorded under the Dec 4 "record both, adopt none" ruling; no label changed. Ledger row is in docs/audits/2026-12-05-np-splitting-sign-is-one-label-bit.md, to move into the pm7s ledger when #11357 merges.

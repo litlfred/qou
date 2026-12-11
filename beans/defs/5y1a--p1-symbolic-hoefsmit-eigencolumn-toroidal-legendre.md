@@ -1,5 +1,6 @@
 ---
 # 5y1a
+$schema: bean/1.0.0
 title: 'P1: symbolic Hoefsmit eigencolumn -> toroidal-Legendre degeneration probe'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-c46w
+$schema: bean/1.0.0
 title: prop:brings-smoothness-resolution is a PROPOSITION whose cited Lean proof was True AND True AND True -- owner decision needed on the block kind
 status: completed
 type: task

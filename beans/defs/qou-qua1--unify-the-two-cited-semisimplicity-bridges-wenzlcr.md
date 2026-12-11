@@ -1,5 +1,6 @@
 ---
 # qou-qua1
+$schema: bean/1.0.0
 title: 'Unify the two cited semisimplicity bridges: WenzlCriterion (genericity) vs SchurElementCriterion (Schur non-vanish) — one implies/consistent-with other via concrete schurElement'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-7dal
+$schema: bean/1.0.0
 title: 'Measure: LR-multiplicativity of convention-D weights at H_6; block measure + entangled support for D/T/3He/4He from committed witnesses'
 status: completed
 type: task

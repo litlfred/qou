@@ -1,5 +1,6 @@
 ---
 # qou-lkdf
+$schema: bean/1.0.0
 title: 'ANSWERED: the default target BUILDS (4390 jobs, 0 errors) — and its closure still contains 11 sorries'
 status: completed
 type: task

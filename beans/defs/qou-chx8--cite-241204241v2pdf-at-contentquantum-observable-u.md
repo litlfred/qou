@@ -1,5 +1,6 @@
 ---
 # qou-chx8
+$schema: bean/1.0.0
 title: Cite 2412.04241v2.pdf at folio/quantum-observable-universe/lean/QOU/Machinery/HabiroZetaFamily.…
 status: completed
 type: task

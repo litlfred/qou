@@ -1,5 +1,6 @@
 ---
 # qou-gjwa
+$schema: bean/1.0.0
 title: Add reference for On_the_geometry_of_two_state_models_for_the_colore.pdf at fundamental-knots-ope…
 status: completed
 type: task

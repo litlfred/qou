@@ -1,5 +1,6 @@
 ---
 # iveo
+$schema: bean/1.0.0
 title: Push branch + open PR (bekenstein-vsl-review)
 status: completed
 type: task

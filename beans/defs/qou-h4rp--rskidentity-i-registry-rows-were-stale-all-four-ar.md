@@ -1,5 +1,6 @@
 ---
 # qou-h4rp
+$schema: bean/1.0.0
 title: 'RSK/Identity-I registry rows were stale: all four are sorry-free unconditionally'
 status: completed
 type: task

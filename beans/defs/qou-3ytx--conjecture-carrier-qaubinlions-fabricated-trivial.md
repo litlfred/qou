@@ -1,5 +1,6 @@
 ---
 # qou-3ytx
+$schema: bean/1.0.0
 title: 'Conjecture carrier: QAubinLions — fabricated trivial-zero instance, asserts nothing'
 status: completed
 type: task

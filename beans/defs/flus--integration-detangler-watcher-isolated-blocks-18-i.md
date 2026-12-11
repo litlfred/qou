@@ -1,5 +1,6 @@
 ---
 # flus
+$schema: bean/1.0.0
 title: 'Integration: detangler watcher - isolated blocks (18 items)'
 status: completed
 type: task

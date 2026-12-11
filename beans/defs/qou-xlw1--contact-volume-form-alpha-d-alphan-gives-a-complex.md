@@ -1,5 +1,6 @@
 ---
 # qou-xlw1
+$schema: bean/1.0.0
 title: 'Contact volume form: alpha ^ (d alpha)^n gives a COMPLEX rank-n object; rank 3 forces dim M = 7'
 status: completed
 type: task

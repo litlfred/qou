@@ -1,5 +1,6 @@
 ---
 # qou-pwgw
+$schema: bean/1.0.0
 title: 'physics lead: |u|=HA scale-match, exact 4₁ A-poly branch tracking + phase'
 status: todo
 type: task

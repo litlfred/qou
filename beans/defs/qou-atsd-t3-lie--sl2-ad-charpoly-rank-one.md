@@ -1,5 +1,6 @@
 ---
 # qou-atsd-t3-lie
+$schema: bean/1.0.0
 title: 'T3-lie (THE closeable route): rank(sl2)<=1 via Mathlib LieAlgebra.rank — compute natTrailingDegree(charpoly(ad h))=1 for the regular diagonal h in sl 2'
 status: completed
 type: task

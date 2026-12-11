@@ -1,5 +1,6 @@
 ---
 # b9pi
+$schema: bean/1.0.0
 title: 'Prove pieri_skew_syt + companion (mass-theory/universal-braid-branching.lean:57,88)'
 status: completed
 type: task

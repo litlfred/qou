@@ -1,5 +1,6 @@
 ---
 # qou-ey25
+$schema: bean/1.0.0
 title: nsi q deformed kernel missing hypotheses
 status: todo
 type: task

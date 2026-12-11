@@ -1,5 +1,6 @@
 ---
 # qou-d51g
+$schema: bean/1.0.0
 title: 'INFRA: the CODATA gate is 87s and the cost is per-literal mpmath, not I/O'
 status: completed
 type: task

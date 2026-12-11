@@ -1,5 +1,6 @@
 ---
 # qou-jhym
+$schema: bean/1.0.0
 title: 'PI: Weierstrass factors -> canonical product -> Hadamard factorization'
 status: scrapped
 type: task

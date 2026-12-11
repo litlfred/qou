@@ -1,5 +1,6 @@
 ---
 # qou-5lib
+$schema: bean/1.0.0
 title: 'GAP: the 40 = |S_5|/3 Bring prefactor and the depth-90 tower are not derived — only their arithmetic consequence is'
 status: todo
 type: task
@@ -88,3 +89,8 @@ PR #9141 merged to main (3a1a9e87e).
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+## 2026-12-07 — checked against Bring's exact length spectrum; nothing derived (https://claude.ai/code/session_01Qmmkt8v14tHunwjYgFuv7Y)
+
+The S5 orbit sizes of the shortest closed geodesics on Bring are 20, 30, 10, 60 (exact count, PR #12823), i.e. stabilisers of order 6, 4, 12, 2. No geodesic family of the first four lengths has a C3 stabiliser, so the length spectrum does not supply 40 = |S5|/3. Recorded to save the next search; no derivation of (iii) or (iv).

@@ -1,5 +1,6 @@
 ---
 # qou-5bkr
+$schema: bean/1.0.0
 title: 'Session: prepare qou for public release (PR #9194)'
 status: in-progress
 type: epic

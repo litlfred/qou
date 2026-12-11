@@ -1,5 +1,6 @@
 ---
 # qou-hrwd
+$schema: bean/1.0.0
 title: Hand-rolled witness dumps are a real class (280 producers) but NOT where the q0Anchor gap lives — the canonical serializer misses 1,158
 status: scrapped
 type: task

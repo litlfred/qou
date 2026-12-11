@@ -1,5 +1,6 @@
 ---
 # qou-y1w0
+$schema: bean/1.0.0
 title: 'The difference-route binding agreement is frame-conditional: multibond B(2H) goes -6.3% to -75.2% under the canonical ordering, exactly the 3.785x factor'
 status: todo
 pr: 8197

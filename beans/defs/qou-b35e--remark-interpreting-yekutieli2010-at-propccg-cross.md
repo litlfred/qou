@@ -1,5 +1,6 @@
 ---
 # qou-b35e
+$schema: bean/1.0.0
 title: Remark interpreting [yekutieli2010] at prop:ccg-crossed-module-structure
 status: todo
 type: task

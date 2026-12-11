@@ -1,5 +1,6 @@
 ---
 # qou-djld
+$schema: bean/1.0.0
 title: Add reference for 2304.12545v1 (1).pdf at def:quantum-bloch-group
 status: completed
 type: task

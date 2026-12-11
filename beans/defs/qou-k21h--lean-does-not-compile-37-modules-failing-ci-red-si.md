@@ -1,5 +1,6 @@
 ---
 # qou-k21h
+$schema: bean/1.0.0
 title: 'Lean does not compile: 37 modules failing, CI red since 2026-04-25'
 status: completed
 type: bug

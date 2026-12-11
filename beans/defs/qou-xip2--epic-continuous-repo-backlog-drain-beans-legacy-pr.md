@@ -1,5 +1,6 @@
 ---
 # qou-xip2
+$schema: bean/1.0.0
 title: 'EPIC: Continuous Repo Backlog Drain (Beans, Legacy PRs #5402..#9159, & Open Issues #2472..#9158)'
 status: in-progress
 type: epic

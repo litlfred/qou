@@ -1,5 +1,6 @@
 ---
 # qou-dup1
+$schema: bean/1.0.0
 title: 'YoungLatticeDifferential DUPLICATES YoungDiagramAddable (my error, root cause: head -20 on a corpus-grep) + a pre-existing IsAddableCell collision on main'
 status: completed
 type: task

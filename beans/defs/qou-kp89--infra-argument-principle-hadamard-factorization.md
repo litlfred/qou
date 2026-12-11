@@ -1,5 +1,6 @@
 ---
 # qou-kp89
+$schema: bean/1.0.0
 title: 'Infra: argument principle + Hadamard factorization'
 status: completed
 type: task

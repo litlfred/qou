@@ -1,5 +1,6 @@
 ---
 # qou-avt4
+$schema: bean/1.0.0
 title: 'CHORE: the z->c_k f-map keystone ledger is stale since 2026-07-11 and still states z_C as its upstream datum'
 status: completed
 type: task

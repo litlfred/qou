@@ -1,5 +1,6 @@
 ---
 # qou-jb7k
+$schema: bean/1.0.0
 title: The Wedderburn input HeckeToTemperleyLieb calls missing now EXISTS — but in a different Hecke carrier (qou-img9), so the TL ideal equality is engineering, not mathematics
 status: completed
 type: task

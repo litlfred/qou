@@ -1,5 +1,6 @@
 ---
 # qou-ewc4
+$schema: bean/1.0.0
 title: 'GAP: LieValuedStokes + NonAbelianStokes are self-certifying carriers (Prop field + its own witness)'
 status: todo
 type: task

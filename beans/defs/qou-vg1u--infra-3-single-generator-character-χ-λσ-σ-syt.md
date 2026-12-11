@@ -1,5 +1,6 @@
 ---
 # qou-vg1u
+$schema: bean/1.0.0
 title: 'Infra 3: single-generator character χ_λ(σ) = Σ_SYT diagonal weight; verify concrete self-conjugate cases [2,1] and [3,1,1] sorry-free'
 status: completed
 type: task

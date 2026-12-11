@@ -1,5 +1,6 @@
 ---
 # qou-qb8f
+$schema: bean/1.0.0
 title: Is c_3^even DERIVED to be -Vol(4_1)? Two inequivalent splits live in the corpus
 status: completed
 type: task

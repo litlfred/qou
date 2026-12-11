@@ -1,5 +1,6 @@
 ---
 # qou-u181
+$schema: bean/1.0.0
 title: 'B3d: assemble — J ⊆ rad(B)=0 ⟹ Ring.jacobson=⊥ ⟹ IsSemisimpleRing (isSemisimpleRing_iff_jacobson). Discharges abstract criterion. [track3]'
 status: completed
 type: task

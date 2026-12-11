@@ -1,5 +1,6 @@
 ---
 # qou-x4qm
+$schema: bean/1.0.0
 title: 'GAP: three-generation structure — why three copies of each fermion; prior to CKM/PMNS'
 status: todo
 type: task

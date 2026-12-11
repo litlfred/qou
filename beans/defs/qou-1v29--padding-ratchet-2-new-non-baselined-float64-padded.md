@@ -1,5 +1,6 @@
 ---
 # qou-1v29
+$schema: bean/1.0.0
 title: 'Padding ratchet: 2 NEW non-baselined float64-padded witnesses (casimir-q-zeta-probe, rho-k-h3a-lp-dual)'
 status: completed
 type: bug

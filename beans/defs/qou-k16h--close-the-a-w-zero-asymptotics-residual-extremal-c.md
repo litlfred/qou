@@ -1,5 +1,6 @@
 ---
 # qou-k16h
+$schema: bean/1.0.0
 title: Close the A_w zero-asymptotics residual (extremal class = tropical class)
 status: completed
 type: task

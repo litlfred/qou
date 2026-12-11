@@ -1,5 +1,6 @@
 ---
 # qou-q04o
+$schema: bean/1.0.0
 title: Prove conj Borel-variable = loop proper-time (R2-core primary)
 status: todo
 type: feature

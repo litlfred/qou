@@ -1,5 +1,6 @@
 ---
 # qou-4sdp
+$schema: bean/1.0.0
 title: Agent QA verdicts go stale in the FIXED direction and no sweep can clear them
 status: completed
 type: task

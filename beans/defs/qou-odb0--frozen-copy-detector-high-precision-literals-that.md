@@ -1,5 +1,6 @@
 ---
 # qou-odb0
+$schema: bean/1.0.0
 title: 'Frozen-copy detector: high-precision literals that drifted from the witness they were copied from'
 status: completed
 type: task

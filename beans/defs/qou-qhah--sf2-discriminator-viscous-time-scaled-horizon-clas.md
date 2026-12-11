@@ -1,5 +1,6 @@
 ---
 # qou-qhah
+$schema: bean/1.0.0
 title: 'SF2: discriminator — viscous-time-scaled horizon + classical same-ν control (decides true self-sustainment)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qcz1
+$schema: bean/1.0.0
 title: 'Session: q-Collatz status — content-bearing class, no-cycles re-scope, cycle census'
 status: scrapped
 type: epic

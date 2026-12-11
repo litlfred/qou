@@ -1,5 +1,6 @@
 ---
 # qou-klgu
+$schema: bean/1.0.0
 title: 'GAP-2: He4 Borromean M3 count vs 14.95 MeV magic surplus'
 status: completed
 type: task

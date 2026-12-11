@@ -1,5 +1,6 @@
 ---
 # qou-7vgs
+$schema: bean/1.0.0
 title: Add reference for 9612303v1.pdf at rem:q-deformed-nuclear-models-comparison
 status: completed
 type: task

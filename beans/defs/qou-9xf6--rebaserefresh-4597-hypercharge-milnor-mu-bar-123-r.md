@@ -1,5 +1,6 @@
 ---
 # qou-9xf6
+$schema: bean/1.0.0
 title: 'Rebase+refresh #4597 hypercharge Milnor mu-bar-123 + reconcile with LANDED eightfold-way ch.'
 status: completed
 type: task

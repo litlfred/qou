@@ -1,5 +1,6 @@
 ---
 # qou-xj4p
+$schema: bean/1.0.0
 title: 'GAP: probe_d_dressing_is_proton_net fails its own assertion after refresh'
 status: completed
 type: task

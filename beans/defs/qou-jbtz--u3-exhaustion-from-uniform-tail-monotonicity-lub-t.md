@@ -1,5 +1,6 @@
 ---
 # qou-jbtz
+$schema: bean/1.0.0
 title: 'U3: exhaustion from uniform tail — monotonicity + lub + tail bound ⇒ H1''s exhaustion input; combined corollary'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-5wpk
+$schema: bean/1.0.0
 title: 'Document class A: pyhecke gram.py C/D split is live (native wheel is D, gram.z is C)'
 status: completed
 type: task

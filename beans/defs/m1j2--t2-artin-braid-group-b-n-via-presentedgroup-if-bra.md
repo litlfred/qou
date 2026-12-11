@@ -1,5 +1,6 @@
 ---
 # m1j2
+$schema: bean/1.0.0
 title: 'T2: Artin braid group B_n via PresentedGroup (if BraidLinkTypes incomplete)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-vexf
+$schema: bean/1.0.0
 title: 'NF-P6: Bring Sigma_4 zero-mode q->1 limit and non-volume Frobenius trace-norm m_W scale probe'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-inqp
+$schema: bean/1.0.0
 title: 'B1.4'': cyclotomic level correspondence by exact cross-multiplication (module map arm 2)'
 status: completed
 type: task

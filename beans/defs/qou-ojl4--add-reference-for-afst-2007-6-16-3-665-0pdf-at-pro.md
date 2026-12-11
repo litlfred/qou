@@ -1,5 +1,6 @@
 ---
 # qou-ojl4
+$schema: bean/1.0.0
 title: Add reference for AFST_2007_6_16_3_665_0.pdf at prop:q-beta-c-k-recursion-from-habiro-q-difference
 status: completed
 type: task

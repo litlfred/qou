@@ -1,5 +1,6 @@
 ---
 # qou-gwe9
+$schema: bean/1.0.0
 title: 'MEASURED: Copilot review does not arrive — AGENTS.md rule 10''s last surviving Phase-4 gate'
 status: scrapped
 type: bug

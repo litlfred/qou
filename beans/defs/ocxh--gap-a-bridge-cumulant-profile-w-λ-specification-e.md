@@ -1,5 +1,6 @@
 ---
 # ocxh
+$schema: bean/1.0.0
 title: 'GAP-A bridge: cumulant-profile W_λ specification (extensive series) + falsifiable W_λ sub-step scope'
 status: completed
 type: task

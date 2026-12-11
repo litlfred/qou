@@ -1,5 +1,6 @@
 ---
 # qou-uz0j
+$schema: bean/1.0.0
 title: 'CLOSABLE: LP weak duality + duality_gap>=0 Lean lemma (proved backing for every LP/SDP-dual witness)'
 status: completed
 type: task

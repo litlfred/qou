@@ -1,5 +1,6 @@
 ---
 # qou-nt09
+$schema: bean/1.0.0
 title: 'Research: a Clifford-type structure on D so that R_∫ and F∧⋆F appear at order two'
 status: todo
 type: task

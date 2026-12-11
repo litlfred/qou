@@ -1,5 +1,6 @@
 ---
 # qou-w8rv
+$schema: bean/1.0.0
 title: bar_pairing_binding_observable silently CLOBBERS three canonical chi caches on every run — its cache-key guard reads a field name that does not exist
 status: completed
 type: task

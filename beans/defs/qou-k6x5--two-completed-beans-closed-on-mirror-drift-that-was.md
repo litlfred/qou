@@ -1,5 +1,6 @@
 ---
 # qou-k6x5
+$schema: bean/1.0.0
 title: 'qou-mass mirror --check is RED on main: 125 .witness.json + 9 .py + 1 missing — and the 9 is the exact population qou-hp3g was COMPLETED on'
 status: completed
 type: task

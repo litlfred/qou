@@ -1,5 +1,6 @@
 ---
 # qou-lg06
+$schema: bean/1.0.0
 title: 'LG-6: Nuclear Interactions (19) & Predicted Spectra (20) Semantic Lean Upgrades (39 blocks)'
 status: open
 type: task

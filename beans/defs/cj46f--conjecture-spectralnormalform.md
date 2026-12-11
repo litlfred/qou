@@ -1,5 +1,6 @@
 ---
 # cj46f
+$schema: bean/1.0.0
 title: 'Conjecture carrier: SpectralNormalForm (SpectralNormalForm.lean) — §3b, framework/substrate §3b carrier'
 status: todo
 type: task

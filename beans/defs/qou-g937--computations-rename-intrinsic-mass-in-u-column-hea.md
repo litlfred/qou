@@ -1,5 +1,6 @@
 ---
 # qou-g937
+$schema: bean/1.0.0
 title: 'Computations: rename ''intrinsic mass-in-u'' column header in m_sym_error_budget.py'
 status: todo
 type: task

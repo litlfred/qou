@@ -1,5 +1,6 @@
 ---
 # qou-re90
+$schema: bean/1.0.0
 title: Two blocks map q to temperature in OPPOSITE directions, and nothing adjudicates them
 status: completed
 type: task

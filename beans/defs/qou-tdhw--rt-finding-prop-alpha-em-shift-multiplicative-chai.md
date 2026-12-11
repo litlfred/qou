@@ -1,5 +1,6 @@
 ---
 # qou-tdhw
+$schema: bean/1.0.0
 title: 'RT finding: prop:alpha-em-shift-multiplicative-chain — Lean drops alpha_EM entirely and restates instance data; .md writes ''='' for a quantity 0.213 from CODATA'
 status: completed
 type: bug

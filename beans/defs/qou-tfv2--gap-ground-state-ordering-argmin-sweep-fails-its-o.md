@@ -1,5 +1,6 @@
 ---
 # qou-tfv2
+$schema: bean/1.0.0
 title: 'GAP: ground_state_ordering_argmin_sweep fails its own cross-check at 28% on main'
 status: todo
 type: task

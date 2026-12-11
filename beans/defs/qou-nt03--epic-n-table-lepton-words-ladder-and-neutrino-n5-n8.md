@@ -1,5 +1,6 @@
 ---
 # qou-nt03
+$schema: bean/1.0.0
 title: 'N-table C: Lepton words — the T(2,2g) ladder and the neutrino (N5, N8)'
 status: todo
 type: epic

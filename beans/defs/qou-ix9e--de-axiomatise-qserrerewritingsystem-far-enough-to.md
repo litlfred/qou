@@ -1,13 +1,14 @@
 ---
 # qou-ix9e
+$schema: bean/1.0.0
 title: De-axiomatise qSerreRewritingSystem far enough to prove its rules monic, discharging the hlc left hanging on ugb_pbw_corollary
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-10T10:15:22Z
-updated_at: 2026-11-29T10:24:41Z
+updated_at: 2026-12-07T13:42:39Z
 parent: qou-1o8n
 ---
 
@@ -86,3 +87,6 @@ each `[propext, Classical.choice, Quot.sound]` — no framework axiom.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-07 — triage (thread "Build the Lean and Mathlib foundations", milestone qou-rtxm)
+Measured on main e38f29984 (2026-12-07). Done per this bean's 2026-08-10 section: `qSerre_rules_monic` on main (folio/unital-groebner-bases/lean/UGB/GrobnerShirshov/NormalForms.lean).

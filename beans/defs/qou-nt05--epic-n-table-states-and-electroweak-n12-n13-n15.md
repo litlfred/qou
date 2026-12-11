@@ -1,5 +1,6 @@
 ---
 # qou-nt05
+$schema: bean/1.0.0
 title: 'N-table E: States and electroweak (N12, N13, N15)'
 status: todo
 type: epic

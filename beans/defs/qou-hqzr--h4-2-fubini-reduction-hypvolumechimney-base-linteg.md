@@ -1,5 +1,6 @@
 ---
 # qou-hqzr
+$schema: bean/1.0.0
 title: 'H4-2: Fubini reduction — hypVolume(chimney) = base lintegral of the fibre mass'
 status: completed
 type: task

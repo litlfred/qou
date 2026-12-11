@@ -1,5 +1,6 @@
 ---
 # zkst
+$schema: bean/1.0.0
 title: de-axiom BlowupCalculus — construct a BlowupField model (Levi-Civita/hyperreal)
 status: completed
 type: task

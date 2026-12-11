@@ -1,5 +1,6 @@
 ---
 # qou-eixt
+$schema: bean/1.0.0
 title: 'vacuity audit: the docstring-sorry detector fires on its own corrections'
 status: completed
 type: task

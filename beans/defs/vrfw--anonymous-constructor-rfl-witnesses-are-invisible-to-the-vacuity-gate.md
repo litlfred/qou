@@ -1,5 +1,6 @@
 ---
 # vrfw
+$schema: bean/1.0.0
 title: 'GAP (fixed): ⟨…, rfl⟩ witnesses were invisible to proof-no-unused-hypothesis-rfl — the gate could not see what the standalone audit flags'
 status: completed
 type: bug

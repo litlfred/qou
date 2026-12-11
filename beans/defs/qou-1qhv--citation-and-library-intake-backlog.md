@@ -1,5 +1,6 @@
 ---
 # qou-1qhv
+$schema: bean/1.0.0
 title: Citation and library-intake backlog
 status: todo
 type: epic

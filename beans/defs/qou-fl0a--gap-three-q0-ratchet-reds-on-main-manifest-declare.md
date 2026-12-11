@@ -1,5 +1,6 @@
 ---
 # qou-fl0a
+$schema: bean/1.0.0
 title: 'GAP: three q0-ratchet REDs on main — manifest declared, WitnessBuilder has no script path, declaration inert'
 status: completed
 type: task

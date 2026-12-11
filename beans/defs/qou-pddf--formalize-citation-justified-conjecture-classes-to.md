@@ -1,5 +1,6 @@
 ---
 # qou-pddf
+$schema: bean/1.0.0
 title: Formalize citation-justified conjecture classes to Lean (published papers ≠ infallible)
 status: todo
 type: epic

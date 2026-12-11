@@ -1,5 +1,6 @@
 ---
 # qou-0226
+$schema: bean/1.0.0
 title: 'Rivin cutset feasibility: angle-polytope defining (in)equalities; necessity proved, Hall-sufficiency honest sorry'
 status: completed
 type: task

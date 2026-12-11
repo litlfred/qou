@@ -1,5 +1,6 @@
 ---
 # qou-se8k
+$schema: bean/1.0.0
 title: 'A5: IMME rank<=2 as a body-order meter (prune before searching)'
 status: todo
 pr: 8327

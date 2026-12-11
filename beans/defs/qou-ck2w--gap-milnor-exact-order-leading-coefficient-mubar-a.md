@@ -1,5 +1,6 @@
 ---
 # qou-ck2w
+$schema: bean/1.0.0
 title: 'GAP: Milnor exact-order leading coefficient mubar_A != 0 (exact law order(D_A)=2(A-1)) is OPEN'
 status: scrapped
 type: task

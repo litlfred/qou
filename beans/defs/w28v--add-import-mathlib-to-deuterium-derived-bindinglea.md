@@ -1,5 +1,6 @@
 ---
 # w28v
+$schema: bean/1.0.0
 title: Add import Mathlib to deuterium_derived_binding.lean
 status: completed
 type: task

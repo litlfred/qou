@@ -1,5 +1,6 @@
 ---
 # qou-m6sp
+$schema: bean/1.0.0
 title: 'Session: ingest eight owner-uploaded PDFs (4afe434526) into library/'
 status: completed
 type: task

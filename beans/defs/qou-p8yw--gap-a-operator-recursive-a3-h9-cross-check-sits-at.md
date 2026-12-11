@@ -1,5 +1,6 @@
 ---
 # qou-p8yw
+$schema: bean/1.0.0
 title: 'GAP: a-operator-recursive-a3-h9 cross-check sits at the float64 floor in the committed witness but at 50 dps on a fresh run'
 status: completed
 type: task

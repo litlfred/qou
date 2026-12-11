@@ -1,5 +1,6 @@
 ---
 # qou-jgin
+$schema: bean/1.0.0
 title: '2B: BPS saddle trajectory struct on Bring curve turning points'
 status: completed
 type: task

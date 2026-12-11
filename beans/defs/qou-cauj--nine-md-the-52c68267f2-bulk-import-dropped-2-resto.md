@@ -1,5 +1,6 @@
 ---
 # qou-cauj
+$schema: bean/1.0.0
 title: 'Nine .md the 52c68267f2 bulk import dropped: 2 restored, 2 need an authoring call, 5 are probably not blocks'
 status: completed
 type: task

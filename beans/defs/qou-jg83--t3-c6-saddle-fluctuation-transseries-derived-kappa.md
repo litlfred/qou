@@ -1,5 +1,6 @@
 ---
 # qou-jg83
+$schema: bean/1.0.0
 title: 'T3: C6 saddle-fluctuation transseries — DERIVED kappa_1..kappa_7 exactly'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-9rbo
+$schema: bean/1.0.0
 title: 'Epic synthesis audit qou-x631: consolidate ~14 eliminated routes + A2 reduction into durable handoff'
 status: completed
 type: task

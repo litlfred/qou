@@ -1,5 +1,6 @@
 ---
 # qou-uoal
+$schema: bean/1.0.0
 title: 'SW-7-gen: general dim H_n(q) ≤ n! (spanning, T_w basis) — Coxeter/Matsumoto infra'
 status: completed
 type: task

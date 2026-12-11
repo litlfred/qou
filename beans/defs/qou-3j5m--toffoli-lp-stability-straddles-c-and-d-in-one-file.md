@@ -1,5 +1,6 @@
 ---
 # qou-3j5m
+$schema: bean/1.0.0
 title: 'toffoli-lp-stability straddles C and D in one file: D Gram, C-frame Phi and P_77 feeding the witness'
 status: completed
 type: task

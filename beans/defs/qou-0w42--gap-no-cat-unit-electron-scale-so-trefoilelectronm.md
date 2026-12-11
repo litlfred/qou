@@ -1,5 +1,6 @@
 ---
 # qou-0w42
+$schema: bean/1.0.0
 title: 'GAP: no cat-unit electron scale, so TrefoilElectronMassConj stays dischargeable'
 status: todo
 type: task

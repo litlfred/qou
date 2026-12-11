@@ -1,5 +1,6 @@
 ---
 # b9cw
+$schema: bean/1.0.0
 title: 'Prove chi_lambda_w0_sign_weighting (mass-theory/chi-lambda-w0-sign-weighting.lean:146)'
 status: completed
 type: task

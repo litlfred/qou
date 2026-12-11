@@ -1,5 +1,6 @@
 ---
 # bwsb
+$schema: bean/1.0.0
 title: 'bwS0-closure: root realization (Sigma(2,3,5)) + value-map continuation (DONE)'
 status: completed
 type: task

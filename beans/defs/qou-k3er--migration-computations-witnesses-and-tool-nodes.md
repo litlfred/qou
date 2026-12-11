@@ -1,5 +1,6 @@
 ---
 # qou-k3er
+$schema: bean/1.0.0
 title: 'Migration: computations, witnesses and Tool nodes'
 status: todo
 type: epic

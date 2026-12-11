@@ -1,5 +1,6 @@
 ---
 # qou-dlet
+$schema: bean/1.0.0
 title: 'Phase 5: Detangler validation on all 3 new chapters'
 status: todo
 type: task

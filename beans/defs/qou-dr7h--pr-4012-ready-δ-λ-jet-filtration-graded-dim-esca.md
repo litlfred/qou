@@ -1,5 +1,6 @@
 ---
 # qou-dr7h
+$schema: bean/1.0.0
 title: 'PR #4012 READY: Δ_λ jet-filtration graded-dim escape — /prepare-merge'
 status: completed
 type: task

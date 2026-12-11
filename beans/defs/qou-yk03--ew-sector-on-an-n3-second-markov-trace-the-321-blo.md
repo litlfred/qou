@@ -1,13 +1,14 @@
 ---
 # qou-yk03
+$schema: bean/1.0.0
 title: 'RESCOPED: does H_n(q) admit a SECOND Markov trace at N=3 — the Ocneanu-parameter question, NOT the fibre-dimension one (that is qou-8p1x)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-05T12:51:20Z
-updated_at: 2026-11-29T10:23:48Z
+updated_at: 2026-12-07T16:32:30Z
 parent: qou-rtxm
 ---
 
@@ -283,3 +284,6 @@ sites carrying the misidentification itself). Both sites corrected.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-07 — triage (thread "Build the Lean and Mathlib foundations", milestone qou-rtxm)
+Measured on main (2026-12-07). Answered per this bean's 2026-09-05 section: the Markov trace at every N exists, with z_N = q^N/[N]_q (BraidKnotOctonion/FibreDimensionForcesTL.lean). It is now also proved as the level-d Wenzl trace: `JimboGL.jimboTrace_eq_wenzl`, unique at each z by `SeminormalRep.eq_ocneanuWtrace_of_markov`. Registering it for flavour is a modelling question for the SM milestone, not Lean foundations.

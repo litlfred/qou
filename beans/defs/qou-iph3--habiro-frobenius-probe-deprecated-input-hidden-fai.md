@@ -1,5 +1,6 @@
 ---
 # qou-iph3
+$schema: bean/1.0.0
 title: 'habiro-frobenius probe: deprecated input, hidden failing test, half-integer full trace'
 status: completed
 type: task

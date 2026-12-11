@@ -1,5 +1,6 @@
 ---
 # qou-z2pd
+$schema: bean/1.0.0
 title: Regenerate .jsonld for edited blocks of the narrative-proof owner batch 1
 status: todo
 type: task

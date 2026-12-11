@@ -1,5 +1,6 @@
 ---
 # qou-rutm
+$schema: bean/1.0.0
 title: 'Source a charge lattice for the 5_2 sigma: T[5_2] flavour lattice from 3d-3d (D1-b arrow test)'
 status: completed
 type: task

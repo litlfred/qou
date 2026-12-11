@@ -1,5 +1,6 @@
 ---
 # qou-a7xe
+$schema: bean/1.0.0
 title: 'Three-body gap: h-adic certificate of the reading-2 matrix test (land #10303)'
 status: todo
 type: task

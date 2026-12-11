@@ -1,5 +1,6 @@
 ---
 # qou-kb80
+$schema: bean/1.0.0
 title: 'Lean: gauge-conformal-invariance should state the α^{±(n-m)} transformation'
 status: todo
 type: task

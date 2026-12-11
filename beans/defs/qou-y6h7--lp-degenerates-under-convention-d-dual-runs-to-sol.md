@@ -1,5 +1,6 @@
 ---
 # qou-y6h7
+$schema: bean/1.0.0
 title: 'LP degenerates under convention D: dual runs to solver bound because det G = 0 -- re-pose on H_n/rad = TL_n'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-pw8l
+$schema: bean/1.0.0
 title: 'Lean: C1 ramified edge polynomial + leading blocks B = ±sqrt(q-1)/q'
 status: completed
 type: task

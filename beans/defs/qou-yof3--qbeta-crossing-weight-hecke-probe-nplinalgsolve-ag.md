@@ -1,5 +1,6 @@
 ---
 # qou-yof3
+$schema: bean/1.0.0
 title: 'qbeta_crossing_weight_hecke_probe: np.linalg.solve against the identically-singular Gram'
 status: completed
 type: bug

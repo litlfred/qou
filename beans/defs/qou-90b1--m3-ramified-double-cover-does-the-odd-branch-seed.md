@@ -1,5 +1,6 @@
 ---
 # qou-90b1
+$schema: bean/1.0.0
 title: 'M3: ramified double cover — does the odd branch seed w_3 structurally'
 status: completed
 type: task

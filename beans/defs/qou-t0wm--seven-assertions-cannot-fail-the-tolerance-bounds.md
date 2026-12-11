@@ -1,5 +1,6 @@
 ---
 # qou-t0wm
+$schema: bean/1.0.0
 title: 'Seven assertions cannot fail: the tolerance bounds its own residual, in six producers'
 status: completed
 type: task

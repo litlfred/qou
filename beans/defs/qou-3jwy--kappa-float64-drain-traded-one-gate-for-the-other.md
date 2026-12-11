@@ -1,5 +1,6 @@
 ---
 # qou-3jwy
+$schema: bean/1.0.0
 title: kappa float64 drain traded one gate for the other - padding 13 to 48 on main
 status: completed
 type: bug

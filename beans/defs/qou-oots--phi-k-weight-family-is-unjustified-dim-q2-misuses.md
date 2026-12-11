@@ -1,5 +1,6 @@
 ---
 # qou-oots
+$schema: bean/1.0.0
 title: 'Phi_k weight family is unjustified: dim_q^2 misuses a quantum dimension where f^lambda*dim_q (Molien, Lean-proved exactly normalized) or y_lambda (Markov, canonical Frobenius pairing) may belong'
 status: todo
 type: task
@@ -7,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-05T05:55:40Z
-updated_at: 2026-11-29T10:23:40Z
+updated_at: 2026-12-05T09:30:00Z
 parent: qou-3l2l
 ---
 
@@ -901,3 +902,46 @@ Recorded 2026-11-17 from the stale-sibling-session sweep (table: /mnt/project-fi
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+## 2026-12-05 — reach negative RE-VERIFIED on today's main; the open scope is unchanged (session archiving)
+
+Handover from the session that measured the reach negative. Claim not taken;
+status left `todo`.
+
+**Re-verified, not re-asserted.** `computations/audits/mk_mpi_alpha_em_weight_family_reach_probe.py`
+still passes **14/14** against `origin/main` as of today — run on main's own copies
+of the four files it reads (`per_observable_100x_status.py`,
+`meson_em_sinh_closed_form.py`, `alpha_em_b2_scalar_c_probe.py`,
+`probes/alpha_em_b2_weight_family_triage_probe.py`). That is **~49,800 commits**
+after it merged (`24156dd479`, 2026-11-17), through the `beans/`-off-main cutover.
+So the finding — *the Molien ruling does not reach `m_K/m_pi`; the α_EM axis is
+two constructions sharing a name and no call graph* — holds on current main and
+is not a snapshot claim.
+
+The probe's §0 path gate is what makes that re-run meaningful: all four paths it
+gates on were checked against main's tree and resolve. The gate exists because
+the predecessor probe (`qou-5jqv`) died of `ROOT / "content"` after the
+`content/` → `folio/` rename and, unrepathed, reported *"21 check(s) FAILED"* —
+all 21 the absent directory, i.e. a repath manufacturing findings. Keep the gate.
+
+**Open scope, unchanged and still the live next step.** Two of the three α_EM
+producers this bean names remain untriaged under Molien:
+
+- `alpha_5_jucys_murphy_central` — `Σ dim_q² c_5 / Σ dim_q²`, a **same-`n`
+  weighted average**. The `[n]_q!` cancels, so it is invariant under the
+  `d_q²/D²` comparison arm — but `f^λ q^{-κ} dim_q` vs `dim_q²` differ **per λ**,
+  so it is **not** invariant under Molien. This is the one worth doing first:
+  the arms provably disagree on it, so the triage has a determinate answer.
+- `alpha_em_b2_canonical_scale_ratio_probe` — an explicit two-arm
+  `y_(4,1)` vs `w_(4,1)` comparison with **Molien absent as a third arm**.
+  Adding the third arm is the whole task.
+
+The third, `alpha_em_b2_scalar_c_probe`, is already measured (−42.2331 %, a
+single-partition absolute normalisation, so it moves directly).
+
+**What this bean is NOT blocked on.** Not on the weight-family choice — the owner
+ruled that 2026-09-05 (*'molien. do the two arm reporting'*, re-affirmed
+2026-09-08): Molien canonical, `d_q²/D²` a labelled comparison arm. The residue
+here is the α_EM-axis triage only. Per rule 13a the bean stays open while that
+triage is open.

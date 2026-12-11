@@ -1,5 +1,6 @@
 ---
 # qou-334t
+$schema: bean/1.0.0
 title: 'KSel-1: singularity-matching kernel selection — u-translate poles vs corpus-known Borel singularity (exact decisive test)'
 status: completed
 type: task

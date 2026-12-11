@@ -1,5 +1,6 @@
 ---
 # qou-a2ea
+$schema: bean/1.0.0
 title: 'DP-2 GmFormalExp: state exp(at) as hI.exp a over R, ℚ version second'
 status: completed
 type: task

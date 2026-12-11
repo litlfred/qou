@@ -1,5 +1,6 @@
 ---
 # qou-ahj2
+$schema: bean/1.0.0
 title: 'Categorical: H2 instances + AlgHom inclusion — concrete tower bottom complete'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-pniz
+$schema: bean/1.0.0
 title: 'Probe: arg(u)<->Im(q0) falsifiable test (global vs per-anchor)'
 status: completed
 type: task

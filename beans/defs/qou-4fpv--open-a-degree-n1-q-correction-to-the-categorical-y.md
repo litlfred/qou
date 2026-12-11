@@ -1,5 +1,6 @@
 ---
 # qou-4fpv
+$schema: bean/1.0.0
 title: 'Open: a degree-(n−1) q-correction to the categorical Yang–Mills equation d_∇⋆_qF = ⋆_qJ_ψ'
 status: todo
 type: task

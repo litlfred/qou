@@ -1,5 +1,6 @@
 ---
 # qou-d9wf
+$schema: bean/1.0.0
 title: chi_via_rust_lossless documents ~4 s for 5Li and is still running at 10 min — the cost model is off by >150x, with no progress output
 status: completed
 type: task

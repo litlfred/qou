@@ -1,5 +1,6 @@
 ---
 # qou-vtau
+$schema: bean/1.0.0
 title: 'The post-merge check `git diff origin/main <merged-head>` is TAUTOLOGICAL — it cannot detect a dropped commit'
 status: completed
 type: task

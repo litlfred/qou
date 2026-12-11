@@ -1,5 +1,6 @@
 ---
 # qou-h8qj
+$schema: bean/1.0.0
 title: 'Write narrative proofs: mass-theory (112)'
 status: todo
 type: task

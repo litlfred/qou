@@ -1,5 +1,6 @@
 ---
 # qou-7vhp
+$schema: bean/1.0.0
 title: 'RT-0 (Harness): Deterministic Comment/Spoiler Packet Scrubber (`folio/pipeline/roundtrip-blind-packets.ts`) & 9 Isolated Blind Agent Specs'
 status: completed
 type: task

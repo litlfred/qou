@@ -1,5 +1,6 @@
 ---
 # qou-cj07
+$schema: bean/1.0.0
 title: 'Wave C7: Atomic / Molecular Spectra, Chemistry, Fluid, & Information Conjectures (14 blocks)'
 status: open
 type: task

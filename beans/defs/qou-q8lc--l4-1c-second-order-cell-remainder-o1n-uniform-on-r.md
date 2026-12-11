@@ -1,5 +1,6 @@
 ---
 # qou-q8lc
+$schema: bean/1.0.0
 title: 'L4-1c: second-order cell remainder O(1/N) uniform on r-compacts away from 5pi/6'
 status: completed
 type: task

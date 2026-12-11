@@ -1,5 +1,6 @@
 ---
 # qou-nq5m
+$schema: bean/1.0.0
 title: 'Session: dilog reflection followup (items 1,2,4)'
 status: completed
 type: epic

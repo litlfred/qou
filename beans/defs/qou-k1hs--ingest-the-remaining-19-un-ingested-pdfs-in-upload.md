@@ -1,5 +1,6 @@
 ---
 # qou-k1hs
+$schema: bean/1.0.0
 title: Ingest the remaining 19 un-ingested PDFs in uploads/
 status: completed
 type: task

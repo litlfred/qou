@@ -1,5 +1,6 @@
 ---
 # qou-slvl
+$schema: bean/1.0.0
 title: slope = q-Gevrey level in general; and the two recursions still defined-to-match
 status: completed
 type: task

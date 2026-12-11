@@ -1,5 +1,6 @@
 ---
 # qou-9pew
+$schema: bean/1.0.0
 title: 'Scout PROBE-2 interface operator + s5-so3 + damping wall #4307'
 status: completed
 type: task

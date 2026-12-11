@@ -1,5 +1,6 @@
 ---
 # qou-zut2
+$schema: bean/1.0.0
 title: Ext^1 = Z for the mixed-channel extension contradicts H_n(q0) semisimplicity
 status: completed
 type: task

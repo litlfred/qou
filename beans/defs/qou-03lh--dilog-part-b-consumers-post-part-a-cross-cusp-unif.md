@@ -1,5 +1,6 @@
 ---
 # qou-03lh
+$schema: bean/1.0.0
 title: 'Dilog Part B + consumers (post-Part-A): cross-cusp uniformity, Kashaev pairing, consumer wiring'
 status: todo
 type: feature

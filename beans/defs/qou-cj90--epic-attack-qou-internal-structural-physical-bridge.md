@@ -1,5 +1,6 @@
 ---
 # qou-cj90
+$schema: bean/1.0.0
 title: 'Epic: Attack QOU-Internal Structural & Physical Bridge Conjectures (~110 blocks across Waves C1-C7)'
 status: open
 type: epic

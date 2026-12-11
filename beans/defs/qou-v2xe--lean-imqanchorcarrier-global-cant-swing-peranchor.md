@@ -1,5 +1,6 @@
 ---
 # qou-v2xe
+$schema: bean/1.0.0
 title: 'Lean ImQAnchorCarrier: global-cant-swing + peranchor-fits-anything (sorry-free)'
 status: completed
 type: task

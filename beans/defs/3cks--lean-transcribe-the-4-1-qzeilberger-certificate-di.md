@@ -1,5 +1,6 @@
 ---
 # 3cks
+$schema: bean/1.0.0
 title: 'Lean: transcribe the 4_1 qZeilberger certificate — discharge the AJFigureEight general-N sorry (shift lemmas + rational identity + Finset.sum telescope; input: aj-figure-eight-certificate.witness.json)'
 status: completed
 type: task

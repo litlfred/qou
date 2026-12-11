@@ -1,5 +1,6 @@
 ---
 # qou-82ac
+$schema: bean/1.0.0
 title: 'R2-core: content blocks — structured conjecture (Haar-forced unit + half) + downstream definition block, honestly tiered (owner: 1y2y3y4y)'
 status: completed
 type: task

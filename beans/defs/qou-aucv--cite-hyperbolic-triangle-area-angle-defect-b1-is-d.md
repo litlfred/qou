@@ -1,5 +1,6 @@
 ---
 # qou-aucv
+$schema: bean/1.0.0
 title: 'CITE: hyperbolic-triangle area = angle defect (B1) is docstring-asserted with no source — M — EmCouplingBringZeroMode.lean:88-89, em-coupling-bring-zero-mode.md:20'
 status: completed
 type: task

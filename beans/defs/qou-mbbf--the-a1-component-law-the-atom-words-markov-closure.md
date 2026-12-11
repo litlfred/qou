@@ -1,5 +1,6 @@
 ---
 # qou-mbbf
+$schema: bean/1.0.0
 title: 'The A+1 component law: the atom word''s Markov closure misses every census carrier, and 7db032fb48 did NOT invalidate that'
 status: todo
 type: task

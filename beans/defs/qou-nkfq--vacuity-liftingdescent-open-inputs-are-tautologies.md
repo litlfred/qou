@@ -1,5 +1,6 @@
 ---
 # qou-nkfq
+$schema: bean/1.0.0
 title: 'VACUITY: LiftingDescent ''open inputs'' are tautologies (zero-count / unit definitions)'
 status: scrapped
 type: task

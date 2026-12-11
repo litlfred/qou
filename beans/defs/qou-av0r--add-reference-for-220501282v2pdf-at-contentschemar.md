@@ -1,5 +1,6 @@
 ---
 # qou-av0r
+$schema: bean/1.0.0
 title: Add reference for 2205.01282v2.pdf at content/schema/references.ts
 status: completed
 type: task

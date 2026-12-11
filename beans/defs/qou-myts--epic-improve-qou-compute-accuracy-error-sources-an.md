@@ -1,5 +1,6 @@
 ---
 # qou-myts
+$schema: bean/1.0.0
 title: 'EPIC: Improve QOU compute accuracy — error sources and plan of attack (2026-11-27)'
 status: in-progress
 type: epic

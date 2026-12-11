@@ -1,5 +1,6 @@
 ---
 # qou-3s88
+$schema: bean/1.0.0
 title: Show each result's Lean formalisation status as a small icon (✕ doesn't compile, ◐ sorry, ✓ proved; nothing if not formalised)
 status: todo
 type: task

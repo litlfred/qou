@@ -1,5 +1,6 @@
 ---
 # qou-g8i1
+$schema: bean/1.0.0
 title: 'Prove the (z+d) bond rule: tr(x*(sigma+d*I)) = (z+d)*tr(x) at a non-last-strand generator'
 status: completed
 type: task

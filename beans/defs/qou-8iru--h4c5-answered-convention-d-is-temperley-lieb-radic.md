@@ -1,13 +1,14 @@
 ---
 # qou-8iru
+$schema: bean/1.0.0
 title: 'H4/C5 answered: convention D IS Temperley-Lieb. Radical = TL ideal, dim H_n/rad = Catalan(n). Interface gain 2->5 params.'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-09T14:54:13Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-07T13:33:48Z
 parent: qou-rtxm
 ---
 
@@ -629,3 +630,6 @@ involution; do not cite the bare equality.
 
 Status left `todo` — the dimension leg (`finrank_traceQuot = catalan (n+1)`) still wants the
 `TwoRowIdx` reindexing, bean `qou-7vht`.
+
+## 2026-12-07 — triage (thread "Build the Lean and Mathlib foundations", milestone qou-rtxm)
+Measured on main e38f29984 (2026-12-07). Done: radical = TL ideal and dim H_n/rad = Catalan are proved over a generic char-0 field: JimboKernelGeneric.lean (`tlTraceQuotEquiv`, `ker_jimbo_eq_traceRadicalIdeal_generic`, `finrank_tl_eq_catalan_generic`).

@@ -1,5 +1,6 @@
 ---
 # qou-8y7s
+$schema: bean/1.0.0
 title: 'SM status: chip-away ledger — strike 69 % mirror claim, 2/7 → 1/5 scoreable, append 2026-08-26→30 entries'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-3gog
+$schema: bean/1.0.0
 title: 'G2: record the honest remainder — surreal-infinite ⇒ classical-unbounded (infinitesimal-scale contributions) stays open; wire docs'
 status: completed
 type: task

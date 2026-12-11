@@ -1,11 +1,12 @@
 ---
 # qou-3fjn
+$schema: bean/1.0.0
 title: 'EPIC: math-only cores of the perturbative-QFT dictionary (no virtual quanta, no empirical pins)'
-status: in-progress
+status: completed
 type: epic
 priority: critical
 created_at: 2026-11-19T16:48:44Z
-updated_at: 2026-11-28T17:23:42Z
+updated_at: 2026-12-07T13:33:55Z
 parent: qou-0uga
 ---
 
@@ -30,3 +31,6 @@ Owner chose re-scope. Scope now: pure-mathematics statements that a Feynman/QFT 
 **Verdict: APPLIES.** Epic re-scoped to math only on 2026-11-21; consistent with the no-virtual-quanta ruling.
 
 Wave-2 drain: five of seven children have Lean on `claude/qft-math-cores-2026-11-22` (df504460b); txc1 not started (charge boundary), qou-bgq9 partial.
+
+## 2026-12-07 — closed as drained (thread "Derive the Standard Model scope", qou-0uga triage)
+All seven children are completed (bgq9, 7ypv, txc1, iw1d, qssg, t3zb) or scrapped (n1ks, owner card 2026-11-21). No open child remains, so the epic is 100% drained.

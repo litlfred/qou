@@ -1,5 +1,6 @@
 ---
 # qou-mp3m
+$schema: bean/1.0.0
 title: 'R3: prove (1)↔(3) Jones = Potts/Temperley-Lieb partition function (state-sum = vertex-model Z)'
 status: todo
 type: task

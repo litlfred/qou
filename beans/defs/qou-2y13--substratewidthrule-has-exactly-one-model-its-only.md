@@ -1,5 +1,6 @@
 ---
 # qou-2y13
+$schema: bean/1.0.0
 title: SubstrateWidthRule has exactly one model — its only Prop field pins its data to a constant
 status: completed
 type: bug

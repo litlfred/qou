@@ -1,5 +1,6 @@
 ---
 # qou-3k66
+$schema: bean/1.0.0
 title: 'Lean: BruhatLe (subword) -> ReflLe (reflection) — the converse bridge'
 status: completed
 type: task

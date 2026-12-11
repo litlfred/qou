@@ -1,5 +1,6 @@
 ---
 # qou-g1j4
+$schema: bean/1.0.0
 title: 'C-involution: §3b-cond conditional class in c-from-color-flavor-swap.lean — prove derivable parts (C²=id, bar-triviality) sorry-free; commutation W(F̄)=W(F) as class field'
 status: completed
 type: task

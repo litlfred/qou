@@ -1,5 +1,6 @@
 ---
 # qou-ygwv
+$schema: bean/1.0.0
 title: 'Three-body gap: polytope recast — one particle is a q-deformed triangle, three particles a product of heptagons'
 status: todo
 type: task

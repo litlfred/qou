@@ -1,5 +1,6 @@
 ---
 # qou-apcl
+$schema: bean/1.0.0
 title: 'PROVE(lean): ConfinementSDP — theorem ConfinementSDP (n : ℕ) [HasConfinementSDPData n] (h : slaterStrict n) [HasConfinem [cited boyd-vandenberghe-2004,manuscript]'
 status: todo
 type: task

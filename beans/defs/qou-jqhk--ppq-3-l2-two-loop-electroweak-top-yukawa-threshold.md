@@ -1,5 +1,6 @@
 ---
 # qou-jqhk
+$schema: bean/1.0.0
 title: 'PPQ-3 (L2): Two-Loop Electroweak / Top-Yukawa Threshold Correction to Bring-Schwinger v_EW (29.37 ppb -> < 2.57 ppb)'
 status: scrapped
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-oooq
+$schema: bean/1.0.0
 title: Is the convexity obstruction an order-zero artifact? Test the bond ordering in the phi_q tower
 status: todo
 pr: 8284

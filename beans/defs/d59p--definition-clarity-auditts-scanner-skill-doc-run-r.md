@@ -1,5 +1,6 @@
 ---
 # d59p
+$schema: bean/1.0.0
 title: definition-clarity-audit.ts scanner + skill doc + run + report
 status: completed
 type: task

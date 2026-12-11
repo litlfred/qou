@@ -1,5 +1,6 @@
 ---
 # qou-mbsd
+$schema: bean/1.0.0
 title: 'Session: 1ppQ gap — alpha_EM 2-loop c2 derivation attack (RT phase-4)'
 status: completed
 type: epic

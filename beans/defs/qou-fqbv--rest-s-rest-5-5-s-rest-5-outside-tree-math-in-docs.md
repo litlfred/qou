@@ -1,5 +1,6 @@
 ---
 # qou-fqbv
+$schema: bean/1.0.0
 title: '[REST S-REST-5] Outside-tree math in docs/ (122 files)'
 status: todo
 type: feature

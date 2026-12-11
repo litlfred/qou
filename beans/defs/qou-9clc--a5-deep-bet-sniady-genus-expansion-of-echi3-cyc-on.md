@@ -1,5 +1,6 @@
 ---
 # qou-9clc
+$schema: bean/1.0.0
 title: 'A5 (deep bet): Sniady genus expansion of E[chi(3-cyc)] on the (dim)^3-biased measure'
 status: completed
 type: task

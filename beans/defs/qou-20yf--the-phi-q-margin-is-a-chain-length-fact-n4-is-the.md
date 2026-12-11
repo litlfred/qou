@@ -1,5 +1,6 @@
 ---
 # qou-20yf
+$schema: bean/1.0.0
 title: 'The Phi_q margin is a chain-length fact: n=4 is the last even sigma-inverse chain inside the pole'
 status: completed
 type: task

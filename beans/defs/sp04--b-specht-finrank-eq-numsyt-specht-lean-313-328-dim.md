@@ -1,5 +1,6 @@
 ---
 # sp04
+$schema: bean/1.0.0
 title: 'B: specht_finrank_eq_numSYT (Specht.lean:313,328) — dim S^mu = #SYT'
 status: completed
 type: task

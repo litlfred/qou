@@ -1,5 +1,6 @@
 ---
 # qou-w4gn
+$schema: bean/1.0.0
 title: 'GAP: eps_m per-ELEMENT representative at m>=3 — residue-level lattice model shown insufficient (Addendum 25)'
 status: completed
 type: task

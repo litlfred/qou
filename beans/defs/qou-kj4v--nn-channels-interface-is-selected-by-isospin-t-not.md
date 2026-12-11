@@ -1,5 +1,6 @@
 ---
 # qou-kj4v
+$schema: bean/1.0.0
 title: 'NN channels: interface is selected by isospin T, not by nucleon content -- crossing-multiplicity route is REFUTED, not merely unfitted'
 status: todo
 pr: 8278

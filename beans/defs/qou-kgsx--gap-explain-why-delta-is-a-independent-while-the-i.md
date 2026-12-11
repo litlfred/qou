@@ -1,5 +1,6 @@
 ---
 # qou-kgsx
+$schema: bean/1.0.0
 title: 'GAP: explain why delta is A-independent while the interface-letter count grows (bar-involution mirror law)'
 status: todo
 type: task

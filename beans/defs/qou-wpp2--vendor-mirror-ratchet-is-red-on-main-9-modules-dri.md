@@ -1,5 +1,6 @@
 ---
 # qou-wpp2
+$schema: bean/1.0.0
 title: 'Vendor mirror ratchet is RED on main: 9 modules drifted, 1 witness missing from the cone'
 status: completed
 type: bug

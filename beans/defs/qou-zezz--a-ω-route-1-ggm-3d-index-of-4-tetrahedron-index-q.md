@@ -1,5 +1,6 @@
 ---
 # qou-zezz
+$schema: bean/1.0.0
 title: 'A_ω route 1: GGM 3d-index of 4₁ — tetrahedron-index q-series, integer Stokes candidates (dup of #3805 authorized)'
 status: completed
 type: task

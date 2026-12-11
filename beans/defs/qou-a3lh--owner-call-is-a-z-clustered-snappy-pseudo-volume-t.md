@@ -1,5 +1,6 @@
 ---
 # qou-a3lh
+$schema: bean/1.0.0
 title: 'OWNER CALL: is a Z-clustered SnapPy pseudo-volume the right geometric input to A(K) at all?'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-o3so
+$schema: bean/1.0.0
 title: 'PROVE(lean): pair_skein_mass_formula — theorem pair_skein_mass_formula : ∀ a b : ℕ, S_ab a b = (q * μ a + q⁻¹ * μ b) / (Real.sqrt [cited jones1987,manuscript]'
 status: todo
 type: task

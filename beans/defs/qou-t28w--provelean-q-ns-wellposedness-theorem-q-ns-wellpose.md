@@ -1,5 +1,6 @@
 ---
 # qou-t28w
+$schema: bean/1.0.0
 title: 'PROVE(lean): q_ns_wellposedness — theorem q_ns_wellposedness [ctx : QNsWellposednessContext] : (∃! sol : ℝ → ctx.Velocity ×  [cited manuscript]'
 status: todo
 type: task

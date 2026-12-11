@@ -1,5 +1,6 @@
 ---
 # qou-qint
+$schema: bean/1.0.0
 title: Reconcile the 8 q-integer definitions — `qInt` names two conventions
 status: completed
 type: task

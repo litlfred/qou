@@ -1,14 +1,15 @@
 ---
 # qou-atsd-t3
+$schema: bean/1.0.0
 title: 'T3: rank Sp(2m)=m — m=1 torus fully pinned (lower + torus-upper + self-centralizing over a field); remaining gap = MAXIMALITY via connected-reductive structure theory (root count)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - 8f-atomicity
 created_at: 2026-07-26T00:55:56Z
-updated_at: 2026-12-04T16:40:00Z
+updated_at: 2026-12-11T14:06:00Z
 parent: qou-8lxd
 ---
 
@@ -47,3 +48,10 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 - `rank_le_one_of_le_sl`: every Lie subalgebra of sl(Fin1⊕Fin1) has rank ≤ 1 (transport to sl(Fin 2) + `sl2_subalgebra_rank_le_one`).
 - `jetTowerChain_of_selfDual`: jet-tower chain conditional only on `SelfDualToSymplectic` (T6) and `RankGroupEqRankLie` (T4). No `rank Sp(2m)=m` hypothesis.
 General-m `rank Sp(2m)=m` is no longer on the atomicity critical path. Close on merge.
+
+## 2026-12-07 — closed on merge (thread "Derive the Standard Model scope", qou-0uga triage)
+
+PR #11307 merged 2026-12-05; `QOU/Confinement/AtomicityLieChain.lean` on main, 0 sorry. The entry above says "Close on merge": T3 is bypassed on the Lie route, general-m rank Sp(2m)=m is off the critical path. Remaining inputs are T4 (`qou-atsd-t4`) and T6 (`qou-atsd-t6-premise-triage`).
+
+## 2026-12-11 — completed
+Landed with PR #11307 (merged 2026-12-05).

@@ -1,5 +1,6 @@
 ---
 # qou-y8d0
+$schema: bean/1.0.0
 title: The warn-only pre-commit hook WRITES the raw-float64 ratchet witness on every computations commit
 status: completed
 type: task

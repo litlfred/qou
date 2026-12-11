@@ -1,5 +1,6 @@
 ---
 # qou-7srp
+$schema: bean/1.0.0
 title: Remark interpreting MonodromyHitchinY.pdf at qou:QOU.MassDerivation.quantum_planck_approx
 status: completed
 type: task

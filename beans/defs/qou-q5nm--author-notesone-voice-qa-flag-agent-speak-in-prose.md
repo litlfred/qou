@@ -1,5 +1,6 @@
 ---
 # qou-q5nm
+$schema: bean/1.0.0
 title: 'author-notes/one-voice QA: flag agent-speak in prose (e.g. ''keystone'')'
 status: scrapped
 type: task

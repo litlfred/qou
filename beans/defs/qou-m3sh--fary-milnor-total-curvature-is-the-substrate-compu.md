@@ -1,5 +1,6 @@
 ---
 # qou-m3sh
+$schema: bean/1.0.0
 title: 'Fary-Milnor: total curvature is the substrate-computable half of the serpenoid tower; the twist is the other half'
 status: completed
 type: task

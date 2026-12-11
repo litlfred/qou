@@ -1,5 +1,6 @@
 ---
 # qou-658f
+$schema: bean/1.0.0
 title: Backfill KG nodes for Lean topic QOU.LiftingDescent (56 modules)
 status: todo
 type: task

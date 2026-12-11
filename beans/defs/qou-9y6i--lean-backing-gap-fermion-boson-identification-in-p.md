@@ -1,0 +1,16 @@
+---
+# qou-9y6i
+$schema: bean/1.0.0
+title: 'Lean backing gap: fermion/boson identification in prop:fermion-boson-knot-link'
+status: todo
+type: task
+priority: normal
+tags:
+    - lean-backing
+created_at: 2026-12-07T21:00:00Z
+updated_at: 2026-12-07T21:00:00Z
+---
+
+Block `knots-particles-confinement/fermion-boson-knot-link`. On branch `claude/lean-backing-knots-1207` the topological half is now derived (`QOU.BraidsAndKnots.FermionBosonKnotLink.t2_knot_iff_odd_link_iff_even`: closure of sigma_0^n in B_2 has gcd(2,n) components, from the strand permutation).
+
+Missing: the identification one component <-> alpha_{!=0} != 0 (fermion) and two components with antiparallel orientation <-> alpha_{!=0} = 0 (boson). The proof block itself says this link is asserted, not derived. Owner decision: split into a proved topological proposition plus a conjecture for the weight identification (about 20 dependents cite prop:fermion-boson-knot-link, so a re-kind propagates).

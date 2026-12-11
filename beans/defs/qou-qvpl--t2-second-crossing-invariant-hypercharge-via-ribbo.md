@@ -1,5 +1,6 @@
 ---
 # qou-qvpl
+$schema: bean/1.0.0
 title: 'T2: second crossing invariant (hypercharge) via ribbon twist'
 status: completed
 type: task
@@ -9,7 +10,7 @@ tags:
     - 8f-tseries
     - 8f-open
 created_at: 2026-08-03T23:27:16Z
-updated_at: 2026-11-28T21:10:00Z
+updated_at: 2026-12-07T14:00:26Z
 parent: qou-8lxd
 ---
 
@@ -123,3 +124,6 @@ Matter = EVEN exterior part Λ⁰⊕Λ²⊕Λ⁴ = 1⊕10⊕5̄ (Spin(10) 16); o
 
 ## Merge Resolution (2026-11-28)
 - Closed on `origin/main` via PR #10147 (`374a4f197e893e4280bce1989a9abce74f8a4e77`).
+
+## 2026-12-07 — inherits residual from closed beans
+qou-kl39 and qou-wqto were closed today (owner, thread "Derive the Standard Model scope"); their open remainder (word → slot bridge / Fock-space input) is tracked here.

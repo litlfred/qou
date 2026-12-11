@@ -1,5 +1,6 @@
 ---
 # qou-qjkc
+$schema: bean/1.0.0
 title: 'Escalate cited results: claim node, Lean named hypothesis, proof'
 status: completed
 type: task

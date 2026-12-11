@@ -1,5 +1,6 @@
 ---
 # v3po
+$schema: bean/1.0.0
 title: 'Hunt longer Δ_λ tower (mass-table / per-partition witnesses) — make recurrence test decisive (indep of #2078)'
 status: completed
 type: task

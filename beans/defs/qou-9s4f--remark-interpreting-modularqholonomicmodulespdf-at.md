@@ -1,5 +1,6 @@
 ---
 # qou-9s4f
+$schema: bean/1.0.0
 title: Remark interpreting modular.qholonomic.modules.pdf at rem:phi-q-aj-machinery-identification-details
 status: completed
 type: task

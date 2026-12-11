@@ -1,5 +1,6 @@
 ---
 # qou-eggf
+$schema: bean/1.0.0
 title: 17 witnesses put free text in q0Anchor instead of the token; the vocabulary cannot parse it
 status: completed
 type: task

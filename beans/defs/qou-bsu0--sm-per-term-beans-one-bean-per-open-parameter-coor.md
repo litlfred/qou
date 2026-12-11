@@ -1,5 +1,6 @@
 ---
 # qou-bsu0
+$schema: bean/1.0.0
 title: 'SM per-term beans: one bean per open parameter, coordinated to gating-object beans, each roasted'
 status: completed
 type: task

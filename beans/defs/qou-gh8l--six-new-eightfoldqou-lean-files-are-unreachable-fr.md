@@ -1,5 +1,6 @@
 ---
 # qou-gh8l
+$schema: bean/1.0.0
 title: Six new Eightfold/QOU Lean files are unreachable from QOU.lean, so lake build never compiles them
 status: completed
 type: task

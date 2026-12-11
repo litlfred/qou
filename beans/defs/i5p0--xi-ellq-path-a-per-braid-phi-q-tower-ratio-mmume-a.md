@@ -1,5 +1,6 @@
 ---
 # i5p0
+$schema: bean/1.0.0
 title: 'xi_ell(q) Path A: per-braid Phi_q tower ratio m(mu)/m(e) at q0 — does full tower reproduce 206.77 w/o scalar?'
 status: todo
 type: task

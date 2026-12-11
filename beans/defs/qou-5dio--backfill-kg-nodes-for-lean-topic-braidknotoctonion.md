@@ -1,5 +1,6 @@
 ---
 # qou-5dio
+$schema: bean/1.0.0
 title: Backfill KG nodes for Lean topic BraidKnotOctonion (739 modules)
 status: todo
 type: task

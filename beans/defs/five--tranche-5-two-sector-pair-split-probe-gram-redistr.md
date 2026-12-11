@@ -1,5 +1,6 @@
 ---
 # five
+$schema: bean/1.0.0
 title: 'Tranche 5: two-sector pair split probe (Gram redistribution vs genuine loss for pn pair) + counit-sector E_unit exploration'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # 6dak
+$schema: bean/1.0.0
 title: Assess L-1/L-2/L-3 Lean debt for cheap wins (pi_lambda orthogonality)
 status: completed
 type: task

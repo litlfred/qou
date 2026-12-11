@@ -1,5 +1,6 @@
 ---
 # qou-m5sd
+$schema: bean/1.0.0
 title: 'T3: SU(3) colour -- run the dimension battery FIRST'
 status: completed
 type: task

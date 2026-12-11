@@ -1,5 +1,6 @@
 ---
 # qou-mokg
+$schema: bean/1.0.0
 title: BringHyperbolicDecomposition is a renaming sold as a decomposition — identical field to BringZeroModeBlochClass, and its docstring promises three things the field does not encode
 status: todo
 type: task

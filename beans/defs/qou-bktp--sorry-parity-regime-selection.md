@@ -1,5 +1,6 @@
 ---
 # qou-bktp
+$schema: bean/1.0.0
 title: 'Sorry: parity_regime_selection'
 status: scrapped
 type: task

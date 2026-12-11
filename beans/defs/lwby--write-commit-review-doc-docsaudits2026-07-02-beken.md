@@ -1,5 +1,6 @@
 ---
 # lwby
+$schema: bean/1.0.0
 title: Write + commit review doc docs/audits/2026-07-02-bekenstein-vsl-review.md
 status: completed
 type: task

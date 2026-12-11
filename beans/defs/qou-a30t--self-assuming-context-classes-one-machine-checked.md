@@ -1,5 +1,6 @@
 ---
 # qou-a30t
+$schema: bean/1.0.0
 title: 'Self-assuming context classes: one machine-checked criterion for four ledger patterns (46 live genuine entries)'
 status: todo
 type: task

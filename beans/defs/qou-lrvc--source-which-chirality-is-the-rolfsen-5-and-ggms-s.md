@@ -1,5 +1,6 @@
 ---
 # qou-lrvc
+$schema: bean/1.0.0
 title: 'SOURCE: which chirality is the Rolfsen 5₂ (and GGM''s S⁺/S⁻) in the derived (μ, λ, Im τ > 0) frame — needs a held table with its orientation convention'
 status: todo
 type: task

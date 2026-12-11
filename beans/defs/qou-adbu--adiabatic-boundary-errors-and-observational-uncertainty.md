@@ -1,5 +1,6 @@
 ---
 # qou-adbu
+$schema: bean/1.0.0
 title: "Adiabatic Switching Boundary Errors, [CommRing R] Discrete Abel-Kato Super-Adiabatic Telescoping, Window Saturation N >= 2(k+1), & Dynamical-vs-Berry Observational Uncertainty"
 status: completed
 type: task

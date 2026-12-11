@@ -1,14 +1,15 @@
 ---
 # qou-2tcm
+$schema: bean/1.0.0
 title: 'Issue #9104: Precision gates red on main: six blocking reds (q0 flip/drift, q0 refill, dps, reference-literal, value-copy)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-04T18:45:00Z
+updated_at: 2026-12-07T17:14:53Z
 parent: qou-5vkl
 ---
 
@@ -39,3 +40,9 @@ Work: project thread "Fix red precision gates on main", session https://claude.a
 
 2026-12-04 (thread "Fix repo hygiene beans from watch batch 1"): Same as qou-rlqb: PR #11439.
 2026-12-04 21:30Z: PR #11439 merged (all 4 reds fixed at the producer, plus q_ilp ehrhart 'seconds' -> durationSeconds for the raw-float64 ratchet). Still red on main: 'mixed mpf/f64 -> serializer', with 3 candidates in computations/probes/shell_coulomb_attribution/ (folded_yukawa, kruppa_radius, two_strand_range) from PR #11336. Routed to that thread for a verdict (carry mpmath through, or mark float64-intentional). Close once that lands and precision-gates.sh exits 0.
+
+## 2026-12-07 13:55Z — claimed (thread "Restore repository stability", milestone sibling for qou-5vkl)
+scripts/precision-gates.sh on main e38f29984 exits 1 with 8 reds, all from probes landed since 12-04: q0-anchor refill (32 new), import-time dps (3), never-raises-dps (1), module-const precision (1 lossy), raw-float64 (8 witnesses), reference-literal (16), mpf json encoder (39 bare json.dump files), mixed mpf/f64 (2 candidates). Fixing at the producer on branch claude/precision-gates-drain-2026-12-07.
+Session: https://claude.ai/code/session_01Qmmkt4oEAWmqF4GsWrzvEe
+
+2026-12-07 17:30: PR #12897 head f2954ac. 7/8 precision gates green; last red = q0 refill on bcs.witness.json (producer restored in #12962, non-reproducing-witnesses thread). Awaiting steward merge.

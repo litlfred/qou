@@ -1,5 +1,6 @@
 ---
 # qou-cncc
+$schema: bean/1.0.0
 title: 'B3 conformal inheritance: J => conformal class => Laplacian => a0=1/(4pi) — conditional theorem: IF B2 THEN tower geometry carries the heat-kernel unit'
 status: completed
 type: task

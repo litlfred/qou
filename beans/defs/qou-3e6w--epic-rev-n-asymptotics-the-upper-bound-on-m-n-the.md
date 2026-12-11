@@ -1,5 +1,6 @@
 ---
 # qou-3e6w
+$schema: bean/1.0.0
 title: 'EPIC: REV_n asymptotics — the upper bound on M_n (the deuteron-wall q-Borel gate)'
 status: in-progress
 type: epic
@@ -8,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-10-10T07:01:20Z
-updated_at: 2026-11-28T17:00:00Z
+updated_at: 2026-12-07T15:55:00Z
 parent: qou-10v9
 ---
 
@@ -118,3 +119,10 @@ For each family, `Ψ(λ) − L(H − H_min) − A(k+1/2)` (with `Ψ = Σ_c ε(h)
 **Mechanism (reading, not proof).** At triangular n the e_∞ optimum carries an interior run (Xrun(16) = −1.49) to balance the two edge blocks' cell counts. Off the triangular numbers the extra r cells let the edge blocks sit with no run, and larger blocks become available as r grows. Local search at k = 20 and 30 shows the same hump inside each period (mid-period about 0.6 above the triangular value at those k), with the run visible in the r = 0 optimum and absent at r = 14.
 
 **Next.** Find sup over r of the fixed-offset limits L(r) (local search at k = 40, 50 running), then decide whether to state the correct conjecture as a limit-point set. Bean stays open (13a).
+
+## 2026-12-07 — applicability review after the q-Borel no-gos (thread "Close the resurgence and answered beans")
+
+Note: the gate this epic serves (the deuteron-wall q-Borel resummation) is answered in the negative at both divisors (#12706, #12727; see `qou-hok7`). The REV_n asymptotics stay open as combinatorics, but they no longer gate a resummation. Status unchanged.
+
+## 2026-12-07 — staffing census (thread "Staff every remaining open gap")
+Census: the q-Borel gate is answered in the negative, so this is now pure combinatorics with no downstream row. Left unstaffed on purpose (low priority); revisit only if the owner asks.

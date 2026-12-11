@@ -1,5 +1,6 @@
 ---
 # qou-vk6f
+$schema: bean/1.0.0
 title: 'Triage the 305 gaps: write, cite, or reclassify'
 status: todo
 type: task

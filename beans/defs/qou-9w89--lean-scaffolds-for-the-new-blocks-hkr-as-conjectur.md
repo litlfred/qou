@@ -1,5 +1,6 @@
 ---
 # qou-9w89
+$schema: bean/1.0.0
 title: 'Lean scaffolds for the new blocks: HKR as conjecture class, trace-level separation, no vacuous stubs'
 status: todo
 type: task

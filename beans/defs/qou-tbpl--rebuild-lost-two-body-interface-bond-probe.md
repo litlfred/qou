@@ -1,5 +1,6 @@
 ---
 # qou-tbpl
+$schema: bean/1.0.0
 title: Rebuild the lost two_body_interface_bond_probe (committed 0-byte in 079fd5e51b)
 status: todo
 type: task

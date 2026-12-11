@@ -1,5 +1,6 @@
 ---
 # qou-b6ti
+$schema: bean/1.0.0
 title: 'Library: DeTurck-Gluck (0406276v1) sectionised to 4510 chars of 40 pages — the paper defining the EM-linking kernel is ungreppable'
 status: completed
 type: task

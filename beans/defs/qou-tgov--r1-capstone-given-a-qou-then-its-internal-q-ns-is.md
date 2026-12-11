@@ -1,5 +1,6 @@
 ---
 # qou-tgov
+$schema: bean/1.0.0
 title: 'R1: capstone — ''Given a QOU, then its internal q-NS is singular'' (QOUFluidUniverse, self-contained)'
 status: completed
 type: task

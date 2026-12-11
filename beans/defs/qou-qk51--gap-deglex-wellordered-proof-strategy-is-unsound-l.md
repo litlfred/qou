@@ -1,5 +1,6 @@
 ---
 # qou-qk51
+$schema: bean/1.0.0
 title: 'GAP: degLex_wellOrdered proof strategy is unsound -- List.Lex is not well-founded (axiom 1)'
 status: completed
 type: task

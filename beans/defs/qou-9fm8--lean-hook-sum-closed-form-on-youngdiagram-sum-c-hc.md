@@ -1,5 +1,6 @@
 ---
 # qou-9fm8
+$schema: bean/1.0.0
 title: 'Lean: hook-sum closed form on YoungDiagram — Sum_c h(c) = Sum_i C(lambda_i,2) + Sum_j C(lambda-conj_j,2) + n'
 status: completed
 type: task

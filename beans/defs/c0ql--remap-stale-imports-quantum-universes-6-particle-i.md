@@ -1,5 +1,6 @@
 ---
 # c0ql
+$schema: bean/1.0.0
 title: 'Remap stale imports: quantum-universes (6) + particle-interactions (6) siblings'
 status: completed
 type: task

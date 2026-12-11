@@ -1,5 +1,6 @@
 ---
 # qou-aze5
+$schema: bean/1.0.0
 title: 'GAP: test_empty_active_set_fails contradicts verify_dual_present''s own documented policy'
 status: completed
 type: task

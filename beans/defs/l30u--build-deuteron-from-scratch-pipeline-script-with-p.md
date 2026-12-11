@@ -1,5 +1,6 @@
 ---
 # l30u
+$schema: bean/1.0.0
 title: Build deuteron from-scratch pipeline script with per-stage witnesses + error attribution
 status: completed
 type: task

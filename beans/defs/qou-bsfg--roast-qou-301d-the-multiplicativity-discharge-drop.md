@@ -1,5 +1,6 @@
 ---
 # qou-bsfg
+$schema: bean/1.0.0
 title: 'ROAST qou-301d: the multiplicativity discharge drops one loop factor, and its ''falsifiable content'' is x-x=0'
 status: completed
 type: task

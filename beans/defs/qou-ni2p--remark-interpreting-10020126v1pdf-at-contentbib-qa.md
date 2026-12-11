@@ -1,5 +1,6 @@
 ---
 # qou-ni2p
+$schema: bean/1.0.0
 title: Remark interpreting 1002.0126v1.pdf at content/bib-qa-verifications.json
 status: completed
 type: task

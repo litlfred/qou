@@ -1,5 +1,6 @@
 ---
 # qou-adr0
+$schema: bean/1.0.0
 title: 'Option (a): sum the derived letters at their own range instead of truncating at first contact'
 status: completed
 type: task

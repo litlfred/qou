@@ -1,5 +1,6 @@
 ---
 # qou-cyon
+$schema: bean/1.0.0
 title: Fix UDeformFamilyPruning.lean — re-derive family kill-tests over the correct harmonic Im form (√3/4)(x²−y²); F1/F2/F3 all refuted, diagonal-crossing necessary
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-06h7
+$schema: bean/1.0.0
 title: 'Lean: exchange/Matsumoto general-rank braid relation'
 status: completed
 type: task

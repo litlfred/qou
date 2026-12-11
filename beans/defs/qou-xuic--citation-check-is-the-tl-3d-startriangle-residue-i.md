@@ -1,5 +1,6 @@
 ---
 # qou-xuic
+$schema: bean/1.0.0
 title: 'Citation check: is the TL_3(d) star–triangle residue in Gorbounov–Talalaev 2020?'
 status: todo
 type: task

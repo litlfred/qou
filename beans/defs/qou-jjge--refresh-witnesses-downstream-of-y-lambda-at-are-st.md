@@ -1,5 +1,6 @@
 ---
 # qou-jjge
+$schema: bean/1.0.0
 title: 'REFRESH: witnesses downstream of y_lambda_at are stale in their last ~20 digits after the 30->50 cap raise'
 status: todo
 type: task

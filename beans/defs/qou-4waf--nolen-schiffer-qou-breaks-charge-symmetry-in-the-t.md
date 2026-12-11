@@ -1,5 +1,6 @@
 ---
 # qou-4waf
+$schema: bean/1.0.0
 title: 'Nolen-Schiffer: QOU breaks charge symmetry in the TOPOLOGICAL channel, not the flavour channel'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-nkd8
+$schema: bean/1.0.0
 title: HeckeAlgebra class is too weak — rank-1 model satisfies it at every n; add the Iwahori-basis axiom
 status: completed
 type: task

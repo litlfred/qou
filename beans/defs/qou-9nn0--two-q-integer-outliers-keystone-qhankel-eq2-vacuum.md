@@ -1,5 +1,6 @@
 ---
 # qou-9nn0
+$schema: bean/1.0.0
 title: 'two q-integer outliers: keystone_qhankel_eq2_vacuum_row.py uses (q^n-1)/(sqrt q - 1/sqrt q); qbeta_5two_colored_tower_barodd_qstar_probe.py is symmetric in q^2 — deliberate or defect?'
 status: completed
 type: task

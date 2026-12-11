@@ -1,5 +1,6 @@
 ---
 # qou-det1
+$schema: bean/1.0.0
 title: Add reference for 4GEO-DEDI-REV.pdf at rem:q-dilogarithm-pentagon-associator
 status: completed
 type: task

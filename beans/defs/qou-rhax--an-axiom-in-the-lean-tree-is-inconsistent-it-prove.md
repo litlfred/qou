@@ -1,5 +1,6 @@
 ---
 # qou-rhax
+$schema: bean/1.0.0
 title: 'An axiom in the Lean tree is inconsistent — rh_iff_persistence_axiom proves False'
 status: completed
 type: task

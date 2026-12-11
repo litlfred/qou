@@ -1,5 +1,6 @@
 ---
 # qou-zol3
+$schema: bean/1.0.0
 title: 'z(q₀) eval map (OPEN gap): Newton on gluing eqns / phase φ(q₀) sign-flip'
 status: scrapped
 type: task

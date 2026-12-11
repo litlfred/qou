@@ -1,7 +1,8 @@
 ---
 # qou-pjfi
+$schema: bean/1.0.0
 title: '[REST S-REST-1] Declare qou''s undeclared directories'
-status: todo
+status: in-progress
 type: feature
 priority: normal
 tags:
@@ -9,7 +10,7 @@ tags:
     - rest
     - upstream-fa
 created_at: 2026-10-04T16:35:58Z
-updated_at: 2026-11-21T13:00:00Z
+updated_at: 2026-12-07T19:00:00Z
 parent: qou-n4r9
 ---
 
@@ -39,3 +40,9 @@ Checked against the platform graph-kind registry at 26c5d37: `docs` is renderabl
 Session: https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W. Checked against `origin/main` `2ae54ab4010`. Status unchanged.
 
 - Not started. This story is owner-gated (AGENTS.md 'ask the owner before changing things') and needs work in a platform repo as well as qou, so it was not started in the wave-1 drain.
+
+## 2026-12-07 — uploads/ declared (session https://claude.ai/code/session_01Qmmkt4s47BGsjsqQdA34Se, thread "Finish the cat-harness migration")
+The `notes` kind now exists (cat-harness-tools 3641e0f, graph-typology-registry.ts:1348). qou#12958 declares uploads/ (check:declared-dirs 165→166, same 5 findings). figures/ was already declared. schemas/ needs a schemas/schemas.json; docs/ must be split first (owner 2026-10-04) — qou-2dsk's classification is the first step. Note: harness:dirs:check lists only cat-harness's own dirs, so it cannot serve as this bean's done-when.
+
+## 2026-12-07 progress
+- `uploads/` declared in qou.json (#12958, merged). `schemas/` and `docs/` declarations remain.

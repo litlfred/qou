@@ -1,5 +1,6 @@
 ---
 # qou-obkt
+$schema: bean/1.0.0
 title: unified-iterative-correction-proof states the Wigner clause over k=4,5 but the k=5 shadow price is identically zero
 status: completed
 type: task

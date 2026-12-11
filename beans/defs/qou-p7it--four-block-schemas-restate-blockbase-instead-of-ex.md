@@ -1,5 +1,6 @@
 ---
 # qou-p7it
+$schema: bean/1.0.0
 title: 'Four block schemas restate BlockBase instead of extending it; five qou manifest fields silently dropped (PR #6501 / folio-assistant#164)'
 status: completed
 type: bug

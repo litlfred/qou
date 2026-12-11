@@ -1,5 +1,6 @@
 ---
 # qou-kbqy
+$schema: bean/1.0.0
 title: '[TOOLS T3] Rename qou tools/ → packages/ (container only)'
 status: scrapped
 type: feature

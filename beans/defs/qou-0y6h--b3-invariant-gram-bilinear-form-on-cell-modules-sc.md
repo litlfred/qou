@@ -1,5 +1,6 @@
 ---
 # qou-0y6h
+$schema: bean/1.0.0
 title: 'B3: invariant Gram bilinear form on cell modules; Schur element = hook/content product (reuse WenzlSchurElement.schurElement); det(Gram)=∏ Schur (Geck-Pfeiffer)'
 status: completed
 type: task

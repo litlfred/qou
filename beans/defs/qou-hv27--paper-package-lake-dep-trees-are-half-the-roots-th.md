@@ -1,5 +1,6 @@
 ---
 # qou-hv27
+$schema: bean/1.0.0
 title: Paper-package Lake dep trees are HALF the root's — the sweep gate reads it as 855 corpus REDs
 status: completed
 type: bug

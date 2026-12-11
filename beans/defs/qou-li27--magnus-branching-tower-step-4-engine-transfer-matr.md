@@ -1,5 +1,6 @@
 ---
 # qou-li27
+$schema: bean/1.0.0
 title: Magnus branching-tower step-4 engine (transfer-matrix contraction on mpfr)
 status: todo
 type: task

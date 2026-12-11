@@ -1,5 +1,6 @@
 ---
 # qou-d8as
+$schema: bean/1.0.0
 title: 'Keystone: narrow conj:qdifference-kernel-prolongation-symbol (R(1,x) growth-prune + hyperkähler/twistor route)'
 status: todo
 type: task

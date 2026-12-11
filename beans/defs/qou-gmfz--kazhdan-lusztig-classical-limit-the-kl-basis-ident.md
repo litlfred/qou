@@ -1,5 +1,6 @@
 ---
 # qou-gmfz
+$schema: bean/1.0.0
 title: 'Kazhdan-Lusztig classical limit: the KL-basis identification and monoidality are still unstated'
 status: todo
 type: task

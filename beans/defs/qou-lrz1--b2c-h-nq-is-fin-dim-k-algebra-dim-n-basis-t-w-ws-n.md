@@ -1,5 +1,6 @@
 ---
 # qou-lrz1
+$schema: bean/1.0.0
 title: 'B2c: H_n(q) is fin-dim K-algebra, dim = n! (basis {T_w : w∈S_n}). [track2]'
 status: completed
 type: task

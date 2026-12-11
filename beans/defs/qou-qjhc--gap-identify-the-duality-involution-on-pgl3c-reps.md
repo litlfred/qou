@@ -1,5 +1,6 @@
 ---
 # qou-qjhc
+$schema: bean/1.0.0
 title: 'GAP: identify the duality involution on PGL(3,C) reps with the sigma-transport on Ptolemy coordinates'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-x20w
+$schema: bean/1.0.0
 title: Generalise OmegaOrder to a separate exponent group, and populate it from Mathlib HahnSeries
 status: completed
 type: task

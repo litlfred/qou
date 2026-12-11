@@ -1,5 +1,6 @@
 ---
 # qou-kyst
+$schema: bean/1.0.0
 title: Discharging the keystone conjecture and its one vacuous premise
 status: todo
 type: task

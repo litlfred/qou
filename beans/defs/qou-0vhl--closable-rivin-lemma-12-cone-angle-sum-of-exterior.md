@@ -1,5 +1,6 @@
 ---
 # qou-0vhl
+$schema: bean/1.0.0
 title: 'CLOSABLE: Rivin Lemma 1.2 — cone angle = sum of exterior dihedral angles (Finset identity)'
 status: completed
 type: task

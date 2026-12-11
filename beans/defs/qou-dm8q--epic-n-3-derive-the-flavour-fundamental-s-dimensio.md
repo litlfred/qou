@@ -1,5 +1,6 @@
 ---
 # qou-dm8q
+$schema: bean/1.0.0
 title: 'EPIC: N = 3: derive the flavour fundamental''s dimension'
 status: in-progress
 type: epic

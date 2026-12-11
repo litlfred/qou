@@ -1,5 +1,6 @@
 ---
 # qou-j8hp
+$schema: bean/1.0.0
 title: 'Hyperbolic surface law: in H^3 the surface fraction tends to a CONSTANT, so the framework''s own geometry predicts no A^(-1/3) term — formalize, test against AME, connect to the Stokes/kite surface'
 status: completed
 type: task

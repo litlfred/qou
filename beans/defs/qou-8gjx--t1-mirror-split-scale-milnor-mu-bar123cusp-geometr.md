@@ -1,5 +1,6 @@
 ---
 # qou-8gjx
+$schema: bean/1.0.0
 title: 'T1: mirror-split scale — Milnor mu-bar(123)/cusp-geometry object; test 1/3 derivability'
 status: completed
 type: task

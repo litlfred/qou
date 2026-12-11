@@ -1,5 +1,6 @@
 ---
 # qou-p68e
+$schema: bean/1.0.0
 title: 'RETAINED: zero_not_in_cemetery — genuine boundary spec for CemeteryGroup data'
 status: todo
 type: task

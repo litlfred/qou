@@ -1,5 +1,6 @@
 ---
 # qou-orvl
+$schema: bean/1.0.0
 title: Re-scope the log_2 3 dismissal in option-e.md (scope-limited)
 status: todo
 pr: 8359

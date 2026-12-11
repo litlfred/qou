@@ -1,5 +1,6 @@
 ---
 # qou-intr
+$schema: bean/1.0.0
 title: "Introduction redo & Paper PDF TeX fix: 3 summary tables (gamma-gamma hadrons, Eightfold status, 26 SM parameters) + proton-pin / E=mc_q^2 currency + fix Paper PDF TeX errors"
 status: completed
 type: task

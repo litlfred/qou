@@ -1,5 +1,6 @@
 ---
 # qou-ga7i
+$schema: bean/1.0.0
 title: 'TRANCHE: monoidality of the pivotor — and the tensor-dual pairing Mathlib lacks'
 status: todo
 type: feature

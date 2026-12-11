@@ -1,15 +1,15 @@
 ---
 # qou-kl39
+$schema: bean/1.0.0
 title: 'GAP: lepton number has no state->L map, so Y = B - L cannot be assembled'
-status: todo
-pr: 8211
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - 8f-ew
 created_at: 2026-08-09T11:07:51Z
-updated_at: 2026-12-04T16:00:00Z
+updated_at: 2026-12-07T14:00:25Z
 parent: qou-20sx
 ---
 
@@ -117,3 +117,11 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8211, closed o
 
 ## 2026-12-04 — linking number cannot be the whole of L (S4 electroweak sibling)
 `QOU/StandardModel/LeptonNumberBraidLevel.lean`: σ₀(σ₀σ₁σ₀)σ₀⁻¹ = σ₀²σ₁ in any group, so the ruled electron is conjugate to the Markov stabilisation of the ruled Hopf meson σ₀². Every closure invariant takes one value on both, so no Markov-invariant L has L(e) = 1, L(M₊) = 0 (scope b). The linking sum is mirror-odd on all 3-strand words and gives 2, 4, 6 on e, μ, τ, but also 2 on σ₀²σ₁. L must read the strand count (tower level) or a normal form; which one is an owner choice. Side effect: the Markov-invariant mass identity gives the meson σ₀² the electron's mass. Gap map: `docs/audits/2026-12-04-electroweak-gap-map.md` §3.
+
+## 2026-12-07 — claimed (thread "Derive the Standard Model scope", owner: "Work all including the three generations")
+
+## 2026-12-07 — state → L map now on main (triage, thread "Derive the Standard Model scope")
+`QOU/StandardModel/AnomalyInvertibleClassLeptonNumber.lean` (landed in #12860): on Λ^even(V ⊕ W*), quark blindness forces B − L = (X + 4Y)/5; L = 0,0,0,1,−1,−1 on Q, u^c, d^c, L, e^c, ν^c. This is reading (i) of the 2026-12-04 gap map (L on the slot, not the word), and it gives the neutrino L = ±1. What stays open is the bridge from ruled braid words (e = σ₀σ₁σ₀) to slots, shared with qou-h0zz (V6). Close candidate; owner card.
+
+## 2026-12-07 — closed (owner, 13:59Z, thread "Derive the Standard Model scope": "Can't you do all of those?" in answer to the card offering to close this bean)
+The state → L map is on main (AnomalyInvertibleClassLeptonNumber). Residual word → slot bridge tracked in qou-h0zz.

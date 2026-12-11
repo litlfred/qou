@@ -1,5 +1,6 @@
 ---
 # qou-z7df
+$schema: bean/1.0.0
 title: 'Session: SM appendix — 26-parameter sections + conjecture lemmas (PR #4419)'
 status: completed
 type: epic

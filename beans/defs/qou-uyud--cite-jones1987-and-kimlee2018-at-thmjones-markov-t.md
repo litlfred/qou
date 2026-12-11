@@ -1,5 +1,6 @@
 ---
 # qou-uyud
+$schema: bean/1.0.0
 title: Cite [jones1987] and [kimlee2018] at thm:jones-markov-trace — the block titled '(Jones, 1987)' cites nothing
 status: completed
 type: task

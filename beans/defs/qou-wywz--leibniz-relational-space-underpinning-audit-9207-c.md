@@ -1,5 +1,6 @@
 ---
 # qou-wywz
+$schema: bean/1.0.0
 title: 'Leibniz Relational Space Underpinning: Audit #9207 Ch.0 Framing & Present Architectural Options to Owner'
 status: completed
 type: task

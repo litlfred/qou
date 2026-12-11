@@ -1,5 +1,6 @@
 ---
 # qou-r16m
+$schema: bean/1.0.0
 title: 'PROVE(lean): instance:VacuumEpsilon — noncomputable instance : VacuumEpsilon  [cited manuscript]'
 status: todo
 type: task

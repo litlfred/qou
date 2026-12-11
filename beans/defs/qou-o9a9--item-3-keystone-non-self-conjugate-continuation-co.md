@@ -1,5 +1,6 @@
 ---
 # qou-o9a9
+$schema: bean/1.0.0
 title: 'Item 3: keystone non-self-conjugate continuation — coordinate w/ #4058 V1–V4 (defer DG build; contribute distinct sub-lemma only)'
 status: completed
 type: task

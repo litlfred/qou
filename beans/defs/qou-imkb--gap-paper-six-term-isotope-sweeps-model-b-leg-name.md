@@ -1,5 +1,6 @@
 ---
 # qou-imkb
+$schema: bean/1.0.0
 title: 'GAP: paper_six_term_isotope_sweep''s Model B leg names a producer that does not exist'
 status: completed
 type: task

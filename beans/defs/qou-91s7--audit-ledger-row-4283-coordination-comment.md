@@ -1,5 +1,6 @@
 ---
 # qou-91s7
+$schema: bean/1.0.0
 title: 'Audit + ledger row + #4283 coordination comment'
 status: completed
 type: task

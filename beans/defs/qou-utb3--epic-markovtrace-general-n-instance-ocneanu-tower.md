@@ -1,5 +1,6 @@
 ---
 # qou-utb3
+$schema: bean/1.0.0
 title: MarkovTrace general-n instance — Ocneanu tower route (unblocks TauFunctorReduction F-laws)
 status: completed
 type: feature

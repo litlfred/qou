@@ -1,5 +1,6 @@
 ---
 # o8ex
+$schema: bean/1.0.0
 title: Install beans and create branch
 status: completed
 type: task

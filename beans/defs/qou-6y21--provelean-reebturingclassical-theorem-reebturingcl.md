@@ -1,5 +1,6 @@
 ---
 # qou-6y21
+$schema: bean/1.0.0
 title: 'PROVE(lean): ReebTuringClassical — theorem ReebTuringClassical : ∃ halts : ℕ → Prop, ¬ ∃ dec : ℕ → Bool, ∀ n, halts n ↔ dec n [cited cardona2021]'
 status: completed
 type: task

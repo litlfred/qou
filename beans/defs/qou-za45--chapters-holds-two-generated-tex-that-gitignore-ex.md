@@ -1,5 +1,6 @@
 ---
 # qou-za45
+$schema: bean/1.0.0
 title: chapters/ holds two generated .tex that .gitignore excludes and git tracks — the 2026-03-21 decision to untrack them was silently undone
 status: completed
 type: bug

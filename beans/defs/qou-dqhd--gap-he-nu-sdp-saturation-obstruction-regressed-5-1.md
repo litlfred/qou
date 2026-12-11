@@ -1,5 +1,6 @@
 ---
 # qou-dqhd
+$schema: bean/1.0.0
 title: 'GAP: he-nu-sdp-saturation-obstruction regressed 5 -> 11 raw float64 on main'
 status: scrapped
 type: task

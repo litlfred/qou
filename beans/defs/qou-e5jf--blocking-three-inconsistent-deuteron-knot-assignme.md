@@ -1,14 +1,15 @@
 ---
 # qou-e5jf
+$schema: bean/1.0.0
 title: 'BLOCKING: three inconsistent deuteron knot assignments block any Bloch-group magnitude'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-16T13:41:44Z
-updated_at: 2026-11-29T10:25:55Z
+updated_at: 2026-12-05T02:40:00Z
 parent: qou-10v9
 ---
 
@@ -57,3 +58,6 @@ The UNDETERMINED verdict is unchanged. What changed is that one of its two struc
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-05 — completed (PR litlfred/qou#11669, merged)
+Resolved by the 2026-08-29 ruling (Option A), refined: under σ³ = h + (1+h²)σ (`H2.sigma_cube`), trefoil = deuteron, Hopf (σ²) = skein intermediate, unlink = unbound pair. 6₂ has no role.

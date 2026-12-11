@@ -1,5 +1,6 @@
 ---
 # qou-y1zu
+$schema: bean/1.0.0
 title: 'Wire third instance downstream: kashaev-conjecture note + transfer-scan currency'
 status: completed
 type: task

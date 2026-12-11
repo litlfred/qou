@@ -1,5 +1,6 @@
 ---
 # qou-27ys
+$schema: bean/1.0.0
 title: 'RT finding: thm:topological-mass is a `theorem` whose Lean is a self-assuming projection and whose own proof says equality is open'
 status: todo
 type: bug

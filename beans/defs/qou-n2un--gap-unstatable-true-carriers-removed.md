@@ -1,5 +1,6 @@
 ---
 # qou-n2un
+$schema: bean/1.0.0
 title: 'GAP: statements behind removed True markers and false axioms (epic N2)'
 status: todo
 type: task

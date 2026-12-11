@@ -1,5 +1,6 @@
 ---
 # qou-xksw
+$schema: bean/1.0.0
 title: SchurWeylMassDecomposition is inhabited by an empty instance
 status: completed
 type: task

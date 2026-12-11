@@ -1,0 +1,26 @@
+---
+# qou-hd05
+$schema: bean/1.0.0
+title: 'Handoff: QOU swarm state (2026-12-05; one note per thread)'
+status: in-progress
+type: task
+priority: high
+tags:
+    - handoff
+    - stability
+created_at: 2026-12-05T09:20:00Z
+updated_at: 2026-12-05T09:20:00Z
+parent: qou-s028
+---
+
+User (Carl), 2026-12-05 09:03Z, verbatim: "prepare handover among you and sibligns." 09:10Z: "ASAP on handover. push remtoe", "get sibling input".
+
+**Purpose.** A fresh coordinator or thread session reads THIS bean first, then the index, then the note for the thread it resumes. Supersedes the per-section layout of qou-cohd (2026-12-04), which stays as the earlier ledger.
+
+**Where.** Index: `docs/coordination/handover-2026-12-05/README.md` (PR #11748, branch `claude/swarm-handover-2026-12-05`). One note per thread: `docs/coordination/handover-2026-12-05/<slug>.md`, format `_TEMPLATE.md` (goal and state; open PRs and branches with the switch command; next derivation step; cards/taps waiting on Carl with tap message ids; beans). Working copy also in the project folder `handover-2026-12-05/`.
+
+**Resume command.** reset; cd ~/space_cats/qou && git fetch && git switch claude/swarm-handover-2026-12-05 && git pull
+
+**Standing rules.** No empirical values in formal proofs; no fitting; never choose between alternatives by their miss. Axiom, core-definition and master-parameter changes (q₀, core axioms, Coulomb c) need Carl's own tap; never claim a tap without its message id. Only the merge thread merges qou. Dec 5 09:02Z: merge all ready even if CI red, fix forward.
+
+**Status.** 43 threads have notes; the rest are listed in the index as "not yet written" and are added in follow-up commits as siblings answer.

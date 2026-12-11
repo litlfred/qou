@@ -1,5 +1,6 @@
 ---
 # xteb
+$schema: bean/1.0.0
 title: 'T1: jet/AlphaK Wedderburn weights → wire to QPlancherel / WenzlSchurElement / q-analog'
 status: completed
 type: task

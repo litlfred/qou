@@ -1,5 +1,6 @@
 ---
 # qou-6pk1
+$schema: bean/1.0.0
 title: '[TARGET T2] Inject Lean packages'
 status: completed
 type: feature

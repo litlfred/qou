@@ -1,5 +1,6 @@
 ---
 # qou-5gwq
+$schema: bean/1.0.0
 title: Associator coefficients 1/24, 1/1440, 1/5760, 1/1152 as zeta(2), zeta(4) values
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-2150
+$schema: bean/1.0.0
 title: 'explicit-central-idempotent: Massive gap for explicit_central_idempotent_via_murphy'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-shdv
+$schema: bean/1.0.0
 title: 'MEASURED: the 3-branch stack shares 24 files; 2 have diverged, both benign, both invisible to per-PR CI'
 status: scrapped
 type: task

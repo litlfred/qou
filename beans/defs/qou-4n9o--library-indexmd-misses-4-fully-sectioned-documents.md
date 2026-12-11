@@ -1,5 +1,6 @@
 ---
 # qou-4n9o
+$schema: bean/1.0.0
 title: 'library: INDEX.md misses 4 fully-sectioned documents and 23 directories were never sectioned'
 status: completed
 type: task

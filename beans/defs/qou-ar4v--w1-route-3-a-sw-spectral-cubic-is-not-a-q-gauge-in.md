@@ -1,5 +1,6 @@
 ---
 # qou-ar4v
+$schema: bean/1.0.0
 title: 'W1 route 3: a SW spectral cubic is not a q-gauge invariant, so Sigma cannot be a q-difference module''s spectral curve'
 status: todo
 type: task

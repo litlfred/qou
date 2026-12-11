@@ -1,5 +1,6 @@
 ---
 # qou-8r18
+$schema: bean/1.0.0
 title: 'BRIDGE: hook-sum identity proved twice — QOU.Common.HookSum* (list register) vs QOU.BraidKnot.HookSum (YoungDiagram register)'
 status: completed
 type: task

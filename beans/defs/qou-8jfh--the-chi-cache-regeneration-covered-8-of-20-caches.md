@@ -1,5 +1,6 @@
 ---
 # qou-8jfh
+$schema: bean/1.0.0
 title: The chi-cache regeneration covered 8 of 20 caches — every bar-image (at-qinv) and every free cache is still on the superseded grouped word
 status: todo
 type: task

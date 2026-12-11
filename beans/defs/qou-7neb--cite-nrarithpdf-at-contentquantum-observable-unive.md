@@ -1,5 +1,6 @@
 ---
 # qou-7neb
+$schema: bean/1.0.0
 title: Cite nrarith.pdf at folio/quantum-observable-universe/braids-and-knots/cusp-shape-bar-parity.md
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qei4
+$schema: bean/1.0.0
 title: 'Counit at He4: is the 13% magnitude gap systematic (fixed factor) or anchor-specific?'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-cm7l
+$schema: bean/1.0.0
 title: 'Vacuous-pass assertions: 8 producers compare two zero-initialised counters with no guard'
 status: completed
 type: task

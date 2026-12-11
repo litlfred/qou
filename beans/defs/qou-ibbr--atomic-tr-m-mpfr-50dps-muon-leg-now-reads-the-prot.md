@@ -1,5 +1,6 @@
 ---
 # qou-ibbr
+$schema: bean/1.0.0
 title: 'atomic_tr_m_mpfr_50dps muon leg now reads the PROTON y_lambda table: a straddle created by cbc8237daa'
 status: completed
 type: task

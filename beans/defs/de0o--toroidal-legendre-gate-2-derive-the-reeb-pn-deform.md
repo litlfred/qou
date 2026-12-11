@@ -1,5 +1,6 @@
 ---
 # de0o
+$schema: bean/1.0.0
 title: 'toroidal-Legendre gate 2: derive the Reeb pn deformation term (q0-1)^2/q0 via toroidal-harmonic expansion of the tube-linking integral (coord #3436 gwy3)'
 status: completed
 type: task

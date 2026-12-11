@@ -1,5 +1,6 @@
 ---
 # qou-v8t7
+$schema: bean/1.0.0
 title: 'ATTACK PLAN: prove Delta_lambda covariance kernel Cov(f,Sc2)<=0'
 status: todo
 type: feature

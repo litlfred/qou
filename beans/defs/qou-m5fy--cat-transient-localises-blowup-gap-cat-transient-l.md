@@ -1,5 +1,6 @@
 ---
 # qou-m5fy
+$schema: bean/1.0.0
 title: Cat Transient Localises Blowup gap (cat_transient_localises_blowup.lean)
 status: scrapped
 type: task

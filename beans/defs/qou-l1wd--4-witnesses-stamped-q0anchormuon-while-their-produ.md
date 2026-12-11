@@ -1,5 +1,6 @@
 ---
 # qou-l1wd
+$schema: bean/1.0.0
 title: 4 witnesses stamped q0Anchor=muon while their producer computes at proton
 status: completed
 type: task

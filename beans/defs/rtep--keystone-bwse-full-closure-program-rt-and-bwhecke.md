@@ -1,5 +1,6 @@
 ---
 # rtep
+$schema: bean/1.0.0
 title: Bwse full closure — RT ribbon-functor+Kirby calculus AND BW=Hecke MTC identification
 status: completed
 type: feature

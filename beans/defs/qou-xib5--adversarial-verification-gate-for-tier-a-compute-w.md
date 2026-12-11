@@ -1,5 +1,6 @@
 ---
 # qou-xib5
+$schema: bean/1.0.0
 title: Adversarial Verification Gate for Tier A Compute & Witness Updates (Zero Regression & Zero Fitting Check)
 status: completed
 type: task

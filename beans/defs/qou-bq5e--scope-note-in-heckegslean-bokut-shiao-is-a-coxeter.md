@@ -1,5 +1,6 @@
 ---
 # qou-bq5e
+$schema: bean/1.0.0
 title: 'Scope note in HeckeGS.lean: Bokut-Shiao is a Coxeter-GROUP theorem and there is no general-Coxeter GS theorem'
 status: todo
 type: task

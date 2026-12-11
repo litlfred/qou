@@ -1,5 +1,6 @@
 ---
 # qou-e1me
+$schema: bean/1.0.0
 title: Cross-check 0401068v1.pdf at computations/probes/qbeta_nz_even_series_fourone_probe.py
 status: completed
 pr: 8347

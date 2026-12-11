@@ -1,5 +1,6 @@
 ---
 # qou-my0j
+$schema: bean/1.0.0
 title: 'UPGRADE: half of my flagged FH genus inference is now proved. em_linking_fh_link_bound_correction flagged the WHOLE step ''mu-bar_123 != 0 obstructs a genus-0 disk => genus >= 1 => ac >= 1'' as my inference. Main''s MilnorMagnusCoefficient.lean now DERIVES mu-bar(12..A) = +/-1 != 0 sorry-free via faithful nilpotent Magnus realization. So the non-vanishing is proved; the remaining gap is the single implication ''mu-bar != 0 => genus >= 1 in the complement''. Update the witness to cite the Lean fact and narrow the flag.'
 status: completed
 pr: 8248

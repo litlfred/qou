@@ -1,5 +1,6 @@
 ---
 # qou-6xt9
+$schema: bean/1.0.0
 title: Ingest the knot-energy literature (O'Hara, Freedman-He-Wang, survey)
 status: completed
 type: task

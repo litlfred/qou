@@ -1,5 +1,6 @@
 ---
 # qou-kzka
+$schema: bean/1.0.0
 title: 'PRUNED(scope-a): KR polynomial route to c4..c7 — polynomial level redundant with H3 Hecke-Markov traces (graded Euler char = sl_N specialization); real-q closed-form extraction falls in the refuted smooth-real-q class (dc3/dq~4.6e6 + cross-anchor rigidity, registry C-rows). REOPENS ONLY IF a structural derivation connects the KR t-grading to anchor/archimedean evaluation (fibre-level Habiro shape) — derivation first, no engine build.'
 status: todo
 type: task

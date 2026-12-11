@@ -1,5 +1,6 @@
 ---
 # qou-8dzi
+$schema: bean/1.0.0
 title: AGENTS.md's detector-blindness row count was stale for the SEVENTH time (46 -> 47)
 status: scrapped
 type: task

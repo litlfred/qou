@@ -1,5 +1,6 @@
 ---
 # qou-2xhl
+$schema: bean/1.0.0
 title: trace-convention registry JSON does not exist — 6 corpus sites reference it narratively
 status: completed
 type: task

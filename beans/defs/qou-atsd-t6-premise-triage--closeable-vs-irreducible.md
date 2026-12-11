@@ -1,5 +1,6 @@
 ---
 # qou-atsd-t6-premise-triage
+$schema: bean/1.0.0
 title: 'T6: atomicity premise triage — sp₂=sl₂ (closeable) + de-axiomatize su2 torus + wire-in; rank G=rank Lie G and Tannakian G↪Sp(V) are IRREDUCIBLE premises (do not launder)'
 status: todo
 type: task

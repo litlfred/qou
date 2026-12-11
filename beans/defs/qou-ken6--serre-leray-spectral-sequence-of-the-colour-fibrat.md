@@ -1,5 +1,6 @@
 ---
 # qou-ken6
+$schema: bean/1.0.0
 title: Serre-Leray spectral sequence of the colour fibration — unexplored, aimed at N=3
 status: completed
 type: task

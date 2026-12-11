@@ -1,5 +1,6 @@
 ---
 # qou-iphk
+$schema: bean/1.0.0
 title: 'Issue #9129: Colour–flavour mirror: quantum skew Howe duality on colour ⊗ flavour'
 status: todo
 type: task
@@ -8,7 +9,7 @@ tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-04T15:51:31Z
+updated_at: 2026-12-05T09:00:00Z
 parent: qou-5vkl
 ---
 
@@ -29,3 +30,7 @@ Follow-up to #9106 / #9107. On 2026-11-22 the owner chose "Prove it, plus fetch 
 - Jimbo 1986, *A q-analogue of U(gl(N+1)), Hecke algebra and the Yang–Baxter equation*
 - Letzter, *Coideal subalgebras and quantum symmetric pairs* (arXiv:math/0103228), or Kolb, *Quantum symmetric Kac–Moody pairs* (arXiv:1207.6036)
 - Greenberg 1964 (parastatistics) and Han–Nambu 1965
+
+2026-12-05 triage (thread "Triage the 41 untracked qou issues"): Kept open. #9130 proved the colour-singlet slice at n = 3. Open: the general skew Howe pairing and its citations; Cautis-Kamnitzer-Morrison, Jimbo 1986, Letzter/Kolb, Greenberg, Han-Nambu are not in library/ (owner upload needed).
+
+2026-12-05: row slice and eigen-tensor criterion in PR #11738; general pairing cited by Ref. Open: mixed shape (2,1), library PDFs.

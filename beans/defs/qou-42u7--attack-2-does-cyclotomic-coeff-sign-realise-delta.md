@@ -1,5 +1,6 @@
 ---
 # qou-42u7
+$schema: bean/1.0.0
 title: 'ATTACK #2: does cyclotomic-coeff sign realise Delta_lambda row-grading (-1)^{n(lambda)}? (KL-prune evasion test)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-w478
+$schema: bean/1.0.0
 title: Survey article (10-15 pp) + narrated slide deck per section, PBS Space Time style
 status: completed
 type: feature

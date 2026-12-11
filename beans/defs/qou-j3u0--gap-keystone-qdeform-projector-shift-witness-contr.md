@@ -1,5 +1,6 @@
 ---
 # qou-j3u0
+$schema: bean/1.0.0
 title: 'GAP: keystone-qdeform-projector-shift witness contradicts its own producer at the SAME pin'
 status: todo
 type: task

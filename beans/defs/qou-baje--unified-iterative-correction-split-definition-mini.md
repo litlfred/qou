@@ -1,5 +1,6 @@
 ---
 # qou-baje
+$schema: bean/1.0.0
 title: 'unified-iterative-correction: split definition / minimality / comparisons; fix u* vs u_lambda'
 status: todo
 type: task

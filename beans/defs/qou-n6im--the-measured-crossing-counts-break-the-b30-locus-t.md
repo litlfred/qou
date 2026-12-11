@@ -1,5 +1,6 @@
 ---
 # qou-n6im
+$schema: bean/1.0.0
 title: The measured crossing counts break the b3=0 locus, then miss on sign by 8.11x
 status: scrapped
 type: task

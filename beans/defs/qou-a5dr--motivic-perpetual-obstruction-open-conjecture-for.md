@@ -1,5 +1,6 @@
 ---
 # qou-a5dr
+$schema: bean/1.0.0
 title: 'motivic-perpetual-obstruction: Open conjecture for motivic_perpetual_obstruction'
 status: completed
 type: task

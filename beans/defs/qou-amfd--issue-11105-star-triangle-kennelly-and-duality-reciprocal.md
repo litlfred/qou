@@ -1,5 +1,6 @@
 ---
 # qou-amfd
+$schema: bean/1.0.0
 title: 'Issue #11105: Star–triangle (Kennelly) and duality: reciprocal conductances, self-dual tetrahedron, quarter-turned crossing'
 status: completed
 type: task

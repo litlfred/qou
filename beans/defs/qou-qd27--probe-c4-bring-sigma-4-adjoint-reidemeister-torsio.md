@@ -1,5 +1,6 @@
 ---
 # qou-qd27
+$schema: bean/1.0.0
 title: 'PROBE C4: Bring Sigma_4 adjoint Reidemeister torsion as a non-algebraic HH^1 pairing'
 status: todo
 type: task

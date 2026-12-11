@@ -1,5 +1,6 @@
 ---
 # qou-ref10
+$schema: bean/1.0.0
 title: 'TASK: ten lean.refs with no formalisation — and two of them DO exist elsewhere'
 status: todo
 type: task

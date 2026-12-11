@@ -1,5 +1,6 @@
 ---
 # qou-bmuv
+$schema: bean/1.0.0
 title: 'R2-d: A>=3 theta_lambda per-rep magnitude gate — derive-or-refute the scale'
 status: completed
 type: task

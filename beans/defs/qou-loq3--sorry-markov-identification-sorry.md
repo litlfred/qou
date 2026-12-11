@@ -1,5 +1,6 @@
 ---
 # qou-loq3
+$schema: bean/1.0.0
 title: 'Sorry: markov_identification sorry'
 status: completed
 type: task

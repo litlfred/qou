@@ -1,5 +1,6 @@
 ---
 # qou-bdcv
+$schema: bean/1.0.0
 title: 'GAP: identify pivotorTensor with drinfeldIso ≫ tensorDoubleDualIso'
 status: completed
 type: task

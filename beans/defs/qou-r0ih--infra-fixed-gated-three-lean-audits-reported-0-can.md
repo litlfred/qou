@@ -1,5 +1,6 @@
 ---
 # qou-r0ih
+$schema: bean/1.0.0
 title: 'INFRA (fixed + gated): three Lean audits reported 0 candidates when handed a single file'
 status: completed
 type: task

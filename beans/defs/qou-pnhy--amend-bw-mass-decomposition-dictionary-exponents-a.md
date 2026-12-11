@@ -1,5 +1,6 @@
 ---
 # qou-pnhy
+$schema: bean/1.0.0
 title: 'Amend bw-mass-decomposition-dictionary: exponents are not numerology'
 status: todo
 pr: 8359

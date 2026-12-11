@@ -1,5 +1,6 @@
 ---
 # qou-15oa
+$schema: bean/1.0.0
 title: 'PROVE(lean): mobius_frobenius_kernel — theorem mobius_frobenius_kernel {E : Type*} [NormedAddCommGroup E] [ctx : MobiusFrobeniusK [cited manuscript]'
 status: completed
 type: task

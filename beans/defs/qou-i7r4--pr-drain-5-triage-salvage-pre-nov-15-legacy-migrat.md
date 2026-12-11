@@ -1,5 +1,6 @@
 ---
 # qou-i7r4
+$schema: bean/1.0.0
 title: 'PR-Drain-5: Triage & Salvage Pre-Nov-15 Legacy Migration, Molecular, TL/Hecke & Precision PRs (15 PRs, #5402..#7773)'
 status: completed
 type: task

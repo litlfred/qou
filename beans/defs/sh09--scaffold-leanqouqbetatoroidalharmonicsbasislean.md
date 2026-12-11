@@ -1,5 +1,6 @@
 ---
 # sh09
+$schema: bean/1.0.0
 title: Scaffold lean/QOU/QBeta/ToroidalHarmonicsBasis.lean
 status: completed
 type: task

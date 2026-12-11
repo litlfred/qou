@@ -1,5 +1,6 @@
 ---
 # qou-q8vl
+$schema: bean/1.0.0
 title: 'b_3''s three-way wrong sign has ONE root: every derived bond scalar is confined to (0,1), and uniform attraction does not escape it'
 status: todo
 pr: 8278

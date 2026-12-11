@@ -1,5 +1,6 @@
 ---
 # qou-sdx3
+$schema: bean/1.0.0
 title: 'Nine-strand β connected saddle: location from the critical equations'
 status: scrapped
 type: task

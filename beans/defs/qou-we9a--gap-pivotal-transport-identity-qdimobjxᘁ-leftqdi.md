@@ -1,5 +1,6 @@
 ---
 # qou-we9a
+$schema: bean/1.0.0
 title: 'GAP: pivotal transport identity qDimObj(Xᘁ) = leftQDim X — rtqd''s last residual'
 status: completed
 type: task

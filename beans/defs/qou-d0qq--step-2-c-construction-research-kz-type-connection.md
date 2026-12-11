@@ -1,5 +1,6 @@
 ---
 # qou-d0qq
+$schema: bean/1.0.0
 title: 'Step-2 option C (research): the sl2 KZ connection on Conf3(C) pulled back along the colour cubic''s root map, at the level FIXED BY q0 (q0 is input; forever-gate) — does its monodromy reproduce the Hecke quadratic and z_D = q^3/(q^2+1)?'
 status: todo
 type: task

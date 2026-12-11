@@ -1,5 +1,6 @@
 ---
 # qou-hhwe
+$schema: bean/1.0.0
 title: 'Session: claude/sorry-resolve-refutable-leaf-2026-08-21'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-301d
+$schema: bean/1.0.0
 title: 'GAP: formalize Jones/Markov-trace multiplicativity under connected sum (discharge the ArchimedeanTraceBridge multiplicativity hypothesis)'
 status: todo
 type: task
@@ -7,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T12:29:38Z
-updated_at: 2026-11-29T10:23:30Z
+updated_at: 2026-12-05T09:27:46Z
 parent: qou-v2om
 ---
 
@@ -529,3 +530,24 @@ Was in-progress with no bean update since October 2026. Reset to todo by the own
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+## 2026-12-05 — a new consumer of this reduction (cross-reference, not a claim)
+
+`SingleCrossingChainFactorizes.lean` landed on main 2026-11-20 (ported from the
+closed PR #7418; relocated into `HeckeTemperleyLieb/` by `559a7210bf5`). It proves
+the production chain's Markov trace factorizes exactly and the three-body cumulant
+vanishes identically — `three_body_cumulant_vanishes`, stated division-free over a
+bare `CommRing` — from `DisjointBlockMultiplicative` alone, via a three-tactic
+`singleCrossingJoin_of_disjointBlock`.
+
+**Why that is yours:** `disjointBlock_of_sandwichReduces` in
+`TowerSpanReduction.lean` means that whole result now hangs off `SandwichReduces`.
+`tr_chainWord` has **5 consumers** on main and `DisjointBlockMultiplicative` has
+**16**, so proving `SandwichReduces` against a growing filtration discharges all of
+them at once. Conversely, while this bean's *"not proved for any tower with a
+growing filtration"* stands, that result is a reduction and not a closure, and is
+labelled as such in its own audit.
+
+Record and the full open list: bean `qou-u5qs`, 2026-12-05 entry (handover from
+session `3a18ea13`, archiving). No claim taken on this bean.

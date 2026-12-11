@@ -1,5 +1,6 @@
 ---
 # qou-t7de
+$schema: bean/1.0.0
 title: 'Prior-art positioning: q-Langlands (Aganagic-Frenkel-Okounkov) not cited in text'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-vgtx
+$schema: bean/1.0.0
 title: 'SnWedderburnPartitionBridge: isotypic split'
 status: completed
 type: task

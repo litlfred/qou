@@ -1,5 +1,6 @@
 ---
 # qou-02q4
+$schema: bean/1.0.0
 title: 'GAP: 5 blocks lost their Lean statement when self-assuming projections were deleted'
 status: completed
 type: task

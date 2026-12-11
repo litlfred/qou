@@ -1,5 +1,6 @@
 ---
 # qou-atsd
+$schema: bean/1.0.0
 title: Atomicity from self-duality — derive TensorGenerationFree (rank-one) from the volume-form axiom + dim V=2
 status: todo
 type: feature

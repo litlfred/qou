@@ -1,5 +1,6 @@
 ---
 # qou-rug0
+$schema: bean/1.0.0
 title: Fixed-.parent-count path resolution is wrong in the vendored layout — audit the remaining shims
 status: completed
 type: task

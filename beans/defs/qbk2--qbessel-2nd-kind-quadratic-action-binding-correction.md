@@ -1,5 +1,6 @@
 ---
 # qbk2
+$schema: bean/1.0.0
 title: 'EXPLORE: q-Bessel 2nd-kind "quadratic action" as a mass/binding correction term'
 status: completed
 type: task

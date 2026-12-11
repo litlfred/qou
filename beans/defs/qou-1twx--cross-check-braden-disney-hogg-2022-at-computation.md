@@ -1,5 +1,6 @@
 ---
 # qou-1twx
+$schema: bean/1.0.0
 title: Cross-check [braden-disney-hogg-2022] at computations/alpha_em_b2_bring_period_matrix_probe.py
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-wu80
+$schema: bean/1.0.0
 title: 'BUG: 22 producers reference nonexistent folio-assistant/computations path (miga residue)'
 status: completed
 type: bug

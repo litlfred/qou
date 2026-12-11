@@ -1,5 +1,6 @@
 ---
 # cmiy
+$schema: bean/1.0.0
 title: 'Integration: canonical watcher - P30 WitnessBuilder rollup'
 status: scrapped
 type: task

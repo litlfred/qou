@@ -1,5 +1,6 @@
 ---
 # qou-qkbp
+$schema: bean/1.0.0
 title: 'CORRECTION + CONVERGENCE: E_0 is NOT CAL-1 — it is derived as m_e.c_q^2.hbar_q = the energy of one Hecke reduction step, which is exactly what log_z tr_M counts. Remaining freedom is the ~1% brane-tower truncation, and the two derived forms BRACKET the measured peak.'
 status: completed
 type: task

@@ -1,7 +1,8 @@
 ---
 # qou-dx7g
+$schema: bean/1.0.0
 title: 'GAP: axiom-field scanner cited by qou-dxbw is missing from the repo'
-status: todo
+status: completed
 type: task
 priority: high
 tags:
@@ -9,7 +10,7 @@ tags:
     - axiom-field-audit
     - reproducibility
 created_at: 2026-11-20T08:12:14Z
-updated_at: 2026-11-29T10:25:02Z
+updated_at: 2026-12-07T13:33:48Z
 parent: qou-dxbw
 ---
 
@@ -40,3 +41,6 @@ qou-k7rb. Bean stays in-progress (per-carrier verdicts for the rest of the 1007 
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-07 — triage (thread "Build the Lean and Mathlib foundations", milestone qou-rtxm)
+Measured on main e38f29984 (2026-12-07). Done: the scanner exists at computations/audits/lean_axiom_field_and_mathlib_gap_audit.py (PR #8571, merged).

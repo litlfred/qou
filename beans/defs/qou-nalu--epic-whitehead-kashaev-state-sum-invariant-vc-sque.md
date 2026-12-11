@@ -1,5 +1,6 @@
 ---
 # qou-nalu
+$schema: bean/1.0.0
 title: Whitehead Kashaev — state sum → invariant → VC squeeze proof → c_σ
 status: todo
 type: feature

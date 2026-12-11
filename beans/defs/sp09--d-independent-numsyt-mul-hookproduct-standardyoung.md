@@ -1,5 +1,6 @@
 ---
 # sp09
+$schema: bean/1.0.0
 title: 'D [independent]: numSYT_mul_hookProduct (StandardYoungTableau.lean:113) — FRT hook-length'
 status: completed
 type: task

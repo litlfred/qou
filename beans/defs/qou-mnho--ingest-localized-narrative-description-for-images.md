@@ -1,5 +1,6 @@
 ---
 # qou-mnho
+$schema: bean/1.0.0
 title: 'INGEST: localized narrative description for images, including images extracted from PDFs'
 status: scrapped
 type: task

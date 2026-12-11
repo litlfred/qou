@@ -1,5 +1,6 @@
 ---
 # qou-00ot
+$schema: bean/1.0.0
 title: 'GATED: three c_k content-block claims the witness layer already scopes and the paper does not'
 status: completed
 type: task

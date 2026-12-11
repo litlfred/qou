@@ -1,5 +1,6 @@
 ---
 # qou-psv1
+$schema: bean/1.0.0
 title: 'G1: prove classical_unbounded_implies_surreal_infinite (tower domination + S3; sorry-free)'
 status: completed
 type: task

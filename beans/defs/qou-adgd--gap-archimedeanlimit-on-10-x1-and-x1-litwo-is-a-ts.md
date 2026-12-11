@@ -1,11 +1,12 @@
 ---
 # qou-adgd
+$schema: bean/1.0.0
 title: 'GAP: ArchimedeanLimit on [-1,0), x=1 and x>1 (LiTwo is a tsum, so the class needs Re Li2 there)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-15T18:12:20Z
-updated_at: 2026-11-29T10:26:49Z
+updated_at: 2026-12-07T15:10:00Z
 parent: qou-r9ih
 ---
 
@@ -52,3 +53,9 @@ PR #9189 (`bdb0f07969a`) merged `ArchimedeanLimitNegative.lean` & `ArchimedeanLi
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-07 — x > 1 settled negative (b9cj sibling, session https://claude.ai/code/session_01Qmmkt5578rmTPRfWrgoQPV)
+
+`no_uniformFaddeevLimit_of_one_lt` (new `QOU/Transcendental/MassTheory/ArchimedeanLimitAboveOne.lean`, sorry-free, standard axioms): for x > 1 no real target, LiTwo x or Re Li2(x) included, makes the uniform limit hold; the zeros x^{-1/k} of D_n accumulate at q = 1. PR https://github.com/litlfred/qou/pull/12892, issue #12891. Every case of ArchimedeanLimit is now settled. Open owner choices: a replacement statement for x > 1 (pointwise off resonances / principal value / in measure) and a sentence in conj:dilogarithm-archimedean-limit. Close this bean when #12892 merges.
+
+2026-12-07 15:10Z: owner card 14:16Z "Do all of these". PR #12892 now also states the off-resonance conjecture `OffResonanceArchimedeanLimit` (block + Lean class), and proves brick B1 `archimedeanLimit_band`. Remaining bricks: qou-ikc9, qou-rgmv, qou-lpl9.

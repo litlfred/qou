@@ -1,5 +1,6 @@
 ---
 # qou-49ug
+$schema: bean/1.0.0
 title: diproton/dineutron chi have no real producer — they are absent from the shared ATOMS registry
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-1oxx
+$schema: bean/1.0.0
 title: 'Bar-parity pairs are frame-mismatched: chi at-q0 colour-weighted, at-qinv colour-blind'
 status: completed
 type: task

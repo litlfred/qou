@@ -1,5 +1,6 @@
 ---
 # z0z2
+$schema: bean/1.0.0
 title: 'Mature keystone: spectral_sum_finite (GS spectral sum finite)'
 status: completed
 type: task

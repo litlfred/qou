@@ -1,5 +1,6 @@
 ---
 # qou-lqh3
+$schema: bean/1.0.0
 title: 'Migrate misfiled QA reasons: notes -> evidence for the 1302 empty-evidence fail/warn entries'
 status: completed
 type: task

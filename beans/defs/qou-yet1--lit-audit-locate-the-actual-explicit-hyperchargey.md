@@ -1,5 +1,6 @@
 ---
 # qou-yet1
+$schema: bean/1.0.0
 title: 'Lit-audit: locate the actual explicit hypercharge/Y-operator source promised by qou-ahbp; 1806.09450 only gives the U(1) slot and Z6 quotient'
 status: completed
 type: task

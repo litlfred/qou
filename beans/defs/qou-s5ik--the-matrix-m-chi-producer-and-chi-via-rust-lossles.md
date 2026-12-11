@@ -1,5 +1,6 @@
 ---
 # qou-s5ik
+$schema: bean/1.0.0
 title: the matrix-m chi producer and chi_via_rust_lossless write the SAME witness filename
 status: todo
 type: task

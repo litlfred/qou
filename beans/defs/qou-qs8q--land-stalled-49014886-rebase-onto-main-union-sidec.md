@@ -1,5 +1,6 @@
 ---
 # qou-qs8q
+$schema: bean/1.0.0
 title: 'Land stalled #4901/#4886: rebase onto main, union sidecars, fix silent merge breakages (PR #4917)'
 status: completed
 type: task

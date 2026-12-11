@@ -1,5 +1,6 @@
 ---
 # sbcb
+$schema: bean/1.0.0
 title: 'OPEN-3: pn sign for non-determinant observables — closed for grading-commuting class (§3g Lean); value readable only via p<->n mixing (weak/beta sector)'
 status: completed
 type: task

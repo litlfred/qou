@@ -1,5 +1,6 @@
 ---
 # qou-x8ek
+$schema: bean/1.0.0
 title: Remark interpreting Birkhoff-GeneralizedRiemannProblem-1913.pdf at content/quantum-observable-uni…
 status: completed
 type: task

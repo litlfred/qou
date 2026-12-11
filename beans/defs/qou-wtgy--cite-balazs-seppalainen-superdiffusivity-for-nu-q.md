@@ -1,5 +1,6 @@
 ---
 # qou-wtgy
+$schema: bean/1.0.0
 title: Cite Balazs-Seppalainen superdiffusivity for nu_q bare-only (Markov lens R2)
 status: todo
 type: task

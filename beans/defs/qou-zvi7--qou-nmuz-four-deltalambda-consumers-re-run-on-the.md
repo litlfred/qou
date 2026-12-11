@@ -1,5 +1,6 @@
 ---
 # qou-zvi7
+$schema: bean/1.0.0
 title: 'qou-nmuz: four deltalambda consumers re-run on the borromean 5Li/6Li chi caches (#7160 follow-up)'
 status: completed
 type: task

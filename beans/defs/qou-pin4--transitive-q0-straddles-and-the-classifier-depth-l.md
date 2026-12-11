@@ -1,5 +1,6 @@
 ---
 # qou-pin4
+$schema: bean/1.0.0
 title: 'Transitive q0 straddles: 3 producers pull BOTH layers via different helpers, invisible to a file-local scan (+ 27 cross-layer fallbacks)'
 status: completed
 type: task

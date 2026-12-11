@@ -1,5 +1,6 @@
 ---
 # qou-ekga
+$schema: bean/1.0.0
 title: 'GAP: 8 vacuous existentials, hidden by an ASCII-only detector — one claims to discharge an axiomatic class'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-2y6k
+$schema: bean/1.0.0
 title: Derive the colour-level combination of the mass tower (w_k = tau(P_k) is a named choice, not forced)
 status: completed
 type: task

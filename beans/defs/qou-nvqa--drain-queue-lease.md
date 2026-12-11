@@ -1,5 +1,6 @@
 ---
 # qou-nvqa
+$schema: bean/1.0.0
 title: Negative-voice & audience audit across monograph prose (qou-nvqa)
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-kt03
+$schema: bean/1.0.0
 title: '[REST S-REST-7] Evidence to qa-reports'
 status: todo
 type: feature

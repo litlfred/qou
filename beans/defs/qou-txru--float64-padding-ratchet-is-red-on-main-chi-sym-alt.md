@@ -1,5 +1,6 @@
 ---
 # qou-txru
+$schema: bean/1.0.0
 title: 'float64-padding ratchet is RED ON MAIN: chi_sym_alt_closed_form substitutes a float64 q then evaluates at 60 dps'
 status: completed
 type: task

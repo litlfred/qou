@@ -1,5 +1,6 @@
 ---
 # qou-he82
+$schema: bean/1.0.0
 title: Evaluate the Faddeev state integral at the substrate anchor
 status: completed
 type: task

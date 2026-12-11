@@ -1,5 +1,6 @@
 ---
 # qou-b7cy
+$schema: bean/1.0.0
 title: 'Route 9: Bloch torsion at ℚ(ζ₇)⁺ makes the 5₂ sum rule a RATIONALITY statement'
 status: completed
 type: task

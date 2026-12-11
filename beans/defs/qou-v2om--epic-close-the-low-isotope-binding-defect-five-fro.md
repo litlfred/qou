@@ -1,5 +1,6 @@
 ---
 # qou-v2om
+$schema: bean/1.0.0
 title: 'EPIC: close the low-isotope binding defect — five fronts, formalize-first'
 status: in-progress
 type: epic

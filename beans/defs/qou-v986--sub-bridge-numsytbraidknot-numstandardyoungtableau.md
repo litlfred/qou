@@ -1,5 +1,6 @@
 ---
 # qou-v986
+$schema: bean/1.0.0
 title: 'SUB-BRIDGE: numSYT(BraidKnot) = numStandardYoungTableaux(Mathlib) — the two StandardYoungTableau structures differ (BraidKnot 0-indexed entry+zero_off+inj_on; Mathlib SSYT-wrapper BijOn Icc 1 card). Needs an SYT-type equiv (index shift + SSYT wrap), ~50-100 lines. Blocks numSYT=numSYTenum∘rowLens (qou-ftmf)'
 status: completed
 type: task

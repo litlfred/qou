@@ -1,5 +1,6 @@
 ---
 # qou-im0j
+$schema: bean/1.0.0
 title: 'Issue #10237: Prove the cited results in Lean (cited-result escalation)'
 status: todo
 type: task
@@ -8,7 +9,7 @@ tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-04T15:51:31Z
+updated_at: 2026-12-05T09:00:00Z
 parent: qou-5vkl
 ---
 
@@ -33,3 +34,5 @@ No empirical values are used in any proof.
 
 Work branch: `claude/cited-results-lean-2026-11-28`.
 Session: https://claude.ai/code/session_01Qmmkt4iE3CahLg8FmbeuUL
+
+2026-12-05 triage (thread "Triage the 41 untracked qou issues"): Kept open. #10238 proved Bring, Masbaum, Mathas, Garoufalidis-Wheeler, Kirillov. Open: Halverson-Ram Thm 2.4 (r=1), Garoufalidis-Gu-Marino Thm 9, Nguyen-Tran Lemma 2.1, repoint 10 wrong-node citations, foundations for 20 blocked results; the audit misses theorem:I ids.

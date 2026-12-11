@@ -1,5 +1,6 @@
 ---
 # xohn
+$schema: bean/1.0.0
 title: Rewrite tableau eigenvector kets |T>,|t> to v_T (mass-tower-syt-cells, jucys-murphy proof, sign-sequence-of-braid, hoefsmit-surreal proof)
 status: completed
 type: task

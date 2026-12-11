@@ -1,5 +1,6 @@
 ---
 # qou-okl8
+$schema: bean/1.0.0
 title: Two producers write per-irrep-pole-deuteron-h6.witness.json (schema-lossy collision)
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # 3w7n
+$schema: bean/1.0.0
 title: Resolve 9 placeholders/TODOs in qou/lean/HadronicMass
 status: completed
 type: task

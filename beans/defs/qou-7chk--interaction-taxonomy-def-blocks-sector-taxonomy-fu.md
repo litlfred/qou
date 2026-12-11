@@ -1,5 +1,6 @@
 ---
 # qou-7chk
+$schema: bean/1.0.0
 title: 'Interaction taxonomy: def blocks (sector taxonomy + fusion process) .ts/.md/.lean in knots-particles-confinement, registered in chapter manifest'
 status: completed
 type: task

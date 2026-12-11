@@ -1,5 +1,6 @@
 ---
 # qou-sgv5
+$schema: bean/1.0.0
 title: 'chi-matrix-m family does not distinguish proton from neutron: tr_M identical, so Delta(n-p)=0'
 status: completed
 type: task

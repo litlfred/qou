@@ -1,5 +1,6 @@
 ---
 # qou-tatx
+$schema: bean/1.0.0
 title: 'Walk binding chain 9b-10: Delta_lambda value vs magnitude, extensive term, deuteron, current per-isotope numbers'
 status: completed
 type: task

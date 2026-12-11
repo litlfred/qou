@@ -1,5 +1,6 @@
 ---
 # qou-64jx
+$schema: bean/1.0.0
 title: 'GAP: identify the 3.7e-4 branch splitting in the C1 q-Borel singularity'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-xs4g
+$schema: bean/1.0.0
 title: 'Koide''s relation in QOU: state the CV and power-mean forms in Lean; record the Z3-orbit vs reflection result'
 status: todo
 type: task

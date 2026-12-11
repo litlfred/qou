@@ -1,5 +1,6 @@
 ---
 # qou-avv6
+$schema: bean/1.0.0
 title: 'A=3 magnitude ROUTE 5: mu3 target robustness audit — well-posed at ~10pct, NOT an artifact, NOT to 3 sig figs'
 status: completed
 type: task

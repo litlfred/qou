@@ -1,5 +1,6 @@
 ---
 # rttg
+$schema: bean/1.0.0
 title: 'RT-2: framed-tangle category + Reshetikhin-Turaev ribbon functor'
 status: completed
 type: task

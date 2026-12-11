@@ -1,5 +1,6 @@
 ---
 # qou-icj2
+$schema: bean/1.0.0
 title: 'Session: 8-fold way derivation status + four fronts (claude/8-fold-way-qou-derivation-qj9uzv)'
 status: completed
 type: epic

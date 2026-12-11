@@ -1,5 +1,6 @@
 ---
 # qou-78xv
+$schema: bean/1.0.0
 title: 'PROVE(lean): instance:q_gl_classical_limit — noncomputable instance : q_gl_classical_limit  [cited manuscript]'
 status: scrapped
 type: task

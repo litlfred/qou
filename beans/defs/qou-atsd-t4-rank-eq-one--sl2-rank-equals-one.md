@@ -1,5 +1,6 @@
 ---
 # qou-atsd-t4-rank-eq-one
+$schema: bean/1.0.0
 title: 'T4 (reusable infra): LieAlgebra.rank K (sl 2 K) = 1 — upgrade the ≤1 upper bound to equality via finrank(engel h)=1'
 status: completed
 type: task

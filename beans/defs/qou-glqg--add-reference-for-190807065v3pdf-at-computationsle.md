@@ -1,5 +1,6 @@
 ---
 # qou-glqg
+$schema: bean/1.0.0
 title: Add reference for 1908.07065v3.pdf at computations/lever1_borel_half_singularity_probe.py
 status: completed
 type: task

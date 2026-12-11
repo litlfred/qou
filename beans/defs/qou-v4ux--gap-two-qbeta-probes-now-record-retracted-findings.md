@@ -1,5 +1,6 @@
 ---
 # qou-v4ux
+$schema: bean/1.0.0
 title: 'GAP: two qbeta probes now record retracted findings — nucleon-crossing-count-contradiction and nl84-provenance are stale on their own terms'
 status: todo
 type: task

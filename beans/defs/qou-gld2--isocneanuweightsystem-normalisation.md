@@ -1,5 +1,6 @@
 ---
 # qou-gld2
+$schema: bean/1.0.0
 title: 'OWNER DECISION (G2): IsOcneanuWeightSystem single-Z field cannot carry normalised weights'
 status: todo
 type: task

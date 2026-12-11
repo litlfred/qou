@@ -1,5 +1,6 @@
 ---
 # qou-q82o
+$schema: bean/1.0.0
 title: 'ROAST-2: adversarial review of the cross-leg transfer + all defect fixes on PR 5116'
 status: completed
 type: task

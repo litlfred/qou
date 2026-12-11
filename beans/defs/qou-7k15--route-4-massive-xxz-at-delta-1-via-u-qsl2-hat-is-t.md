@@ -1,5 +1,6 @@
 ---
 # qou-7k15
+$schema: bean/1.0.0
 title: 'Route 4: massive XXZ at Delta > 1 via U_q(sl2-hat): is the convention-D TL quotient at q0 the massive chain? (generalise Grans-Samuelsson-Jacobsen-Saleur)'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-h5sh
+$schema: bean/1.0.0
 title: Map Specht cone + pick tractable entry brick
 status: completed
 type: task

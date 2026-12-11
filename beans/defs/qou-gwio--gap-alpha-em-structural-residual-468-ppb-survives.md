@@ -1,5 +1,6 @@
 ---
 # qou-gwio
+$schema: bean/1.0.0
 title: 'GAP: alpha_em structural residual -468 ppb survives exact resummation — what is missing from the CS tower''s STRUCTURE (not its order)?'
 status: todo
 type: task

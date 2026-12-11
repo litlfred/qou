@@ -1,5 +1,6 @@
 ---
 # 1jrh
+$schema: bean/1.0.0
 title: 'Complex-volume holomorphic tie: test (binding,Q_beta) satisfy one Askey-Wilson 3-term recurrence (recurrence_invol_descent)'
 status: completed
 type: task

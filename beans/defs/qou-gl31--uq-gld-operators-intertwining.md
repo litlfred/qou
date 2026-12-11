@@ -1,5 +1,6 @@
 ---
 # qou-gl31
+$schema: bean/1.0.0
 title: 'G3.1: U_q(gl_d) Cartan and E_i/F_i on (R^d)^{⊗n}; [Ř_t, Δ(X)] = 0 (image ⊆ commutant)'
 status: completed
 type: task

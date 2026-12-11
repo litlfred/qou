@@ -1,5 +1,6 @@
 ---
 # qou-s63a
+$schema: bean/1.0.0
 title: 'GAP: a Lean rename has no transitive-consumer guard — two regressions reached main from the same one-level check'
 status: completed
 type: task

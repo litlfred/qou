@@ -1,5 +1,6 @@
 ---
 # qou-1c2a
+$schema: bean/1.0.0
 title: 'Issues-Cluster-3: Vacuity/Triviality Audits, Sidecar Re-Triage & Platform/Tooling Hygiene (16 Open GitHub Issues)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-chib
+$schema: bean/1.0.0
 title: 'Two averaged-chi backends disagreed at 1e-7 — RESOLVED: stale witnesses'
 status: completed
 type: task

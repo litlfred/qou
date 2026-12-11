@@ -1,5 +1,6 @@
 ---
 # qou-47sx
+$schema: bean/1.0.0
 title: 'Convention-D atom.py caller sweep: measure the true blast radius, regenerate only what is cheap and verifiable'
 status: todo
 type: task

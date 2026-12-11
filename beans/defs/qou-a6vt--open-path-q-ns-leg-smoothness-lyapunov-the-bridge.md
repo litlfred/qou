@@ -1,5 +1,6 @@
 ---
 # qou-a6vt
+$schema: bean/1.0.0
 title: 'OPEN PATH (q-NS leg): smoothness Lyapunov. The bridge Regular/BlowsUp (bounded len in time) + regular_of_len_nonincreasing + q_bkm_criterion. Next: a monotone/decaying enstrophy filtration bound => no finite-time blow-up. Magnitude axis (analysis), distinct from the P-vs-NP quantifier wall -- do NOT conflate.'
 status: todo
 type: task

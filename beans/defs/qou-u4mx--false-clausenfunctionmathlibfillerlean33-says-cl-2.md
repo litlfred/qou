@@ -1,5 +1,6 @@
 ---
 # qou-u4mx
+$schema: bean/1.0.0
 title: 'FALSE: ClausenFunctionMathlibFiller.lean:33 says Cl_2 periodicity awaits Fourier infra — Mathlib has Analysis/Fourier/AddCircle, and the lemmas need no Fourier'
 status: completed
 type: task

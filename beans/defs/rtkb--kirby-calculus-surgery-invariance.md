@@ -1,13 +1,14 @@
 ---
 # rtkb
+$schema: bean/1.0.0
 title: 'RT-3: Kirby calculus (surgery presentation + Kirby-move invariance of the RT sum)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-02T09:20:00Z
-updated_at: 2026-11-29T10:24:06Z
+updated_at: 2026-12-07T19:30:00Z
 parent: qou-o9ge
 ---
 
@@ -32,3 +33,23 @@ The 'Round N (lane-e667)' notes above cite batch PRs that are not merged (#8283,
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-07 — kirby lane (milestone qou-rtxm): scoped Kirby calculus landed in PR #13010 (issue #13007)
+
+Branch `claude/rtxm-kirby-20261207`. Scope = what the corpus uses (RT surgery sum on framed-unknot chains / lens spaces; `KeystoneRTSurgeryConstruction`, `BWHeckeCorroboration` Σ(2,3,5)). Ring-first, no `sorry`, no axiom; all 64 declarations print only `propext, Classical.choice, Quot.sound`.
+
+- `BraidKnotOctonion/KirbyLinkingMatrix.lean`: `blowUp` (K1, `A ⊕ (ε)`), `handleSlide` (K2, transvection congruence); `det_handleSlide`, `det_blowUp`, `natAbs_det_*` (|det| = |H₁| invariant); `H1` = coker A with explicit ℤ-linear isos `H1_congrEquiv`, `H1_handleSlideEquiv`, `H1_blowUpEquiv`; `chainBlowUp_congr`, `slamDunk_congr`, `det_hopfZero`.
+- `BraidKnotOctonion/KirbyModularChainSurgery.lean`: `ModularSurgeryDatum` (S, twists θ, κ₊(ST)³ = p₊S², κ₋(ST⁻¹)³ = p₋S², κ₀S² = c·1, S left-cancellable — named fields); `chainWord`/`chainEval` = (S T^{a₁} S ⋯ T^{aₙ} S)_{vac,vac}; proved: `twist_sandwich_pos/neg`, `chainWord_blowUp_interior(_pos/_neg)`, `chainEval_blowUp_end/start/isolated(_pos/_neg)`, `chainWord_slamDunk_interior`, `chainEval_slamDunk_end`, `chainEval_zero`, `killing_property`. Instance `tlDatum` (SU(2)_k/TL data of hkmt, every level k, any domain with primitive 4(k+2)-th root) and `tlDatum_zmod17`: hypotheses non-vacuous.
+- Still a named hypothesis: `RTKirbyInvariance` (handle-slide invariance of the normalised RT sum for ARBITRARY framed links; needs RT functor on framed tangles, bean rttg, plus categorical encircling lemma). Proved downstream: `tau_step`, `tau_eq_of_eqvGen`. Kirby's theorem (moves ⇔ homeomorphism) remains cited (Kirby 1978; Fenn–Rourke 1979), not used.
+- Not done: signature b± tracking on the linking-matrix side (needs Sylvester inertia, not in Mathlib); plumbing trees (Seifert/Σ(2,3,5)) beyond linear chains.
+
+
+## 2026-12-07 — kirby2 lane (round 2): plumbing trees landed in PR #13069 (issue #13068)
+
+Branch `claude/rtxm-kirby2-20261207`, file `BraidKnotOctonion/KirbyPlumbingTree.lean`. Ring-first, no `sorry`, no axiom; all 62 declarations print only `propext, Classical.choice, Quot.sound`.
+
+- `PlumbingDatum` (= ModularSurgeryDatum + S symmetric + vacuum row S_{0λ} as units, named fields); `planted`/`eval` = tree contraction of Σ_λ Π θ^{a_v} S_{0λ}^{2−deg v} Π S_{λuλv}; `eval_chainTree` (= chainEval); `planted_perm`.
+- Neumann moves at any vertex (`PCtx`, `eval_fill`): `eval_leafBlowUp(_pos/_neg)`, `eval_edgeBlowUp(_pos/_neg)`, `eval_zeroAbsorb`, `eval_zeroLeaf`, `eval_zeroLeaf_root`.
+- Σ(2,3,5): `PTree.linkMat`, `e8Tree`, `e8_linkMat_mul_inv`, `isUnit_det_linkMat_e8`, `H1_e8_subsingleton`; star (−1;−2,−3,−5): `isUnit_det_linkMat_star235` (opposite orientation in Neumann normal form; only homology proved).
+- Instance `tlPlumbing` (SU(2)_k over any field with primitive 4(k+2)-th root); `qIntBal_succ_ne_zero`.
+- Still open: signature b± (Sylvester inertia not in Mathlib); `RTKirbyInvariance` for arbitrary links (bean rttg).

@@ -1,5 +1,6 @@
 ---
 # qou-zo8u
+$schema: bean/1.0.0
 title: '[DEFERRED per owner] Public release 1c: Repo README & site index links + bean further public-prep options'
 status: completed
 type: task

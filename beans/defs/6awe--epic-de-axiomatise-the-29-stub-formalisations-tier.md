@@ -1,5 +1,6 @@
 ---
 # 6awe
+$schema: bean/1.0.0
 title: De-axiomatise the 29 stub formalisations (Tier-2 carriers)
 status: completed
 type: feature

@@ -1,5 +1,6 @@
 ---
 # qou-ntck
+$schema: bean/1.0.0
 title: 'q-Plancherel measure (generic degrees) as the candidate principle fixing m: first check whether it differs from the corpus y_lambda Wenzl weights'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-voa6
+$schema: bean/1.0.0
 title: 'qou-swiso: the bare Schur-Weyl iso is a surjection at N=2 -- three sites, one in the notation register'
 status: todo
 type: task

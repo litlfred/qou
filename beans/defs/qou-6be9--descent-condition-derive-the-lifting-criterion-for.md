@@ -1,5 +1,6 @@
 ---
 # qou-6be9
+$schema: bean/1.0.0
 title: 'descent-condition: derive the lifting criterion for the brane tower'
 status: todo
 type: task

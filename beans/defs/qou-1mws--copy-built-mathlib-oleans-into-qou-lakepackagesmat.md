@@ -1,5 +1,6 @@
 ---
 # qou-1mws
+$schema: bean/1.0.0
 title: Copy built mathlib oleans into qou .lake/packages/mathlib + verify Chebyshev/full Mathlib.Tactic files check
 status: completed
 type: task

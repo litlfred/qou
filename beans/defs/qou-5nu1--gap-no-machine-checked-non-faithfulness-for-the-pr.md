@@ -1,11 +1,12 @@
 ---
 # qou-5nu1
+$schema: bean/1.0.0
 title: 'GAP: no machine-checked non-faithfulness for the PRESENTED tower trace (~10-line wire via towerToColimit) + 3 stale claims in HeckeTowerWitness docstring'
-status: todo
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-04T18:33:42Z
-updated_at: 2026-12-04T18:55:19Z
+updated_at: 2026-12-07T07:50:00Z
 parent: qou-rtxm
 ---
 
@@ -107,3 +108,7 @@ tokenizer, validated on a positive control): **exactly one** real `sorry` in the
 whole repo (`QOU/Transcendental/BraidKnotOctonion/JonquiereCyclotomicTateRationalityReal.lean:34`),
 **zero** `axiom` declarations, 41 `opaque`, one `native_decide` — and none of
 those hits lands in any cone relevant to this bean.
+
+## 2026-12-07 — applicability review after the q-Borel no-gos (thread "Close the resurgence and answered beans")
+
+Verdict: **ALREADY-DONE, closed.** Both tasks landed on main in bff2b8dcd (2026-12-04): `BraidKnotOctonion/HeckeTowerNotFaithful.lean` proves `not_isFaithful_heckeTowerMarkovTrace` (every admissible z) and `not_isFaithful_heckeTowerMarkovTrace_q`, with `twGen_sub_mem_rad` and `twGen_zero_ne_one` (no sorry; axioms propext, Classical.choice, Quot.sound; built by the `BraidKnotOctonion` glob). The same commit fixes the three stale docstring claims in `HeckeTowerWitness.lean` and the colimit line in `InteriorMarkovOfBraidedTower.lean`. Status todo → completed.

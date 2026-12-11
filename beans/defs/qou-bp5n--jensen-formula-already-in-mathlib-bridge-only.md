@@ -1,5 +1,6 @@
 ---
 # qou-bp5n
+$schema: bean/1.0.0
 title: 'BRIDGE(lean): Jensen formula + Nevanlinna counting are ALREADY in Mathlib — wire, do not rebuild'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-8quz
+$schema: bean/1.0.0
 title: 'M1 machinery: rigorous transpose-symmetry proof that c_{1/2}=0 (half-power vanishes)'
 status: scrapped
 type: task

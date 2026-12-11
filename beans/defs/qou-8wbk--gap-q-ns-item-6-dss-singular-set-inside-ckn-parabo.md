@@ -1,5 +1,6 @@
 ---
 # qou-8wbk
+$schema: bean/1.0.0
 title: 'GAP: q-NS item 6, DSS singular set inside CKN parabolic dimension <= 1'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-sibdup
+$schema: bean/1.0.0
 title: 'Detector: a content-block theorem assuming what a sibling block proves'
 status: completed
 type: task

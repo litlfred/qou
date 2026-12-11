@@ -1,5 +1,6 @@
 ---
 # qou-rstq
+$schema: bean/1.0.0
 title: 'ROAST QUEUE: every open 5₂ claim needing adversarial review, with what specifically to attack'
 status: completed
 type: task

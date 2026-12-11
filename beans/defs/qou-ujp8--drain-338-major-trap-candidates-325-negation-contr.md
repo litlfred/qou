@@ -1,5 +1,6 @@
 ---
 # qou-ujp8
+$schema: bean/1.0.0
 title: 'DRAIN: 338 major trap-* candidates (325 negation-contrast, 12 thesis-restatement, 1 meta-commentary) — agent adjudication + prose surgery in batches'
 status: todo
 type: task

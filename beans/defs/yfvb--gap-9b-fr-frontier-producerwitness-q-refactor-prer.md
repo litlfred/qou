@@ -1,5 +1,6 @@
 ---
 # yfvb
+$schema: bean/1.0.0
 title: 'gap-9b FR frontier: producer→witness q₀ refactor (prereq) + H_{3A} Borromean FR driver'
 status: completed
 type: task

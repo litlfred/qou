@@ -1,5 +1,6 @@
 ---
 # qou-epy2
+$schema: bean/1.0.0
 title: 'L4-5: Gaussian sum -> integral cell comparison'
 status: todo
 type: task

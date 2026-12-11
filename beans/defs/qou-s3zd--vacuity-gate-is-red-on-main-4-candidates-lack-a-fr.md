@@ -1,5 +1,6 @@
 ---
 # qou-s3zd
+$schema: bean/1.0.0
 title: 'Vacuity gate is RED on main: 4 candidates lack a fresh agent verdict'
 status: completed
 type: task

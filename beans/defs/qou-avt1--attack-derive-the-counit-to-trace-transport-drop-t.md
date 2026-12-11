@@ -1,5 +1,6 @@
 ---
 # qou-avt1
+$schema: bean/1.0.0
 title: 'ATTACK 1 (best): derive the counit->trace transport; the cosine is the unjustified step'
 status: completed
 type: task

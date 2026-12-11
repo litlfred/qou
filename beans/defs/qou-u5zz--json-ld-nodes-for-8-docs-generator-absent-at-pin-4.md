@@ -1,5 +1,6 @@
 ---
 # qou-u5zz
+$schema: bean/1.0.0
 title: JSON-LD nodes for 8 docs (generator absent at pin 428ca5c)
 status: completed
 type: task

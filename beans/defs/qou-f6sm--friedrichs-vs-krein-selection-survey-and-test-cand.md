@@ -1,5 +1,6 @@
 ---
 # qou-f6sm
+$schema: bean/1.0.0
 title: 'Friedrichs-vs-Krein selection: survey and test candidate principles'
 status: completed
 type: task

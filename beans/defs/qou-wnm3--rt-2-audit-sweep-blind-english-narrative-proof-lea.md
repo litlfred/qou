@@ -1,5 +1,6 @@
 ---
 # qou-wnm3
+$schema: bean/1.0.0
 title: 'RT-2 (Audit Sweep): Blind `English Narrative Proof -> Lean Stmt/Skeleton` & `Lean Proof -> English Narrative` Semantic Equivalence'
 status: todo
 type: task

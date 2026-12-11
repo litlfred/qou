@@ -1,5 +1,6 @@
 ---
 # qou-smvw
+$schema: bean/1.0.0
 title: 'Magnus Omega2 option C: report both weight families permanently'
 status: completed
 type: task

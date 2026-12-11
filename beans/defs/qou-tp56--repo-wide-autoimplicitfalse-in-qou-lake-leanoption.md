@@ -1,5 +1,6 @@
 ---
 # qou-tp56
+$schema: bean/1.0.0
 title: Repo-wide autoImplicit=false in qou Lake leanOptions (Mathlib-standard hygiene; prevents the zeta-notation auto-bound trap) — needs a FULL lake build to validate, CI or non-sandbox
 status: completed
 type: task

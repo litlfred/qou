@@ -1,5 +1,6 @@
 ---
 # qou-cp1w
+$schema: bean/1.0.0
 title: atom_dual_q0_mpfr_demo calls wb.write(); WitnessBuilder only has save() — never emitted a witness
 status: completed
 type: task

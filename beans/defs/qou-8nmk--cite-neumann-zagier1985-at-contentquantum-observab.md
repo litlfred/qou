@@ -1,5 +1,6 @@
 ---
 # qou-8nmk
+$schema: bean/1.0.0
 title: Cite [neumann-zagier1985] at folio/quantum-observable-universe/lean/QOU/Knot/NeumannZagierParit…
 status: completed
 type: task

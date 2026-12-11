@@ -1,5 +1,6 @@
 ---
 # qou-tn4n
+$schema: bean/1.0.0
 title: 'B2 item 1: Lean-discharge scalar-commutant (std abs-irred ⟹ commutant scalar)'
 status: completed
 type: task

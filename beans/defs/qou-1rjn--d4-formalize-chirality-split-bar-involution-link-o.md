@@ -1,5 +1,6 @@
 ---
 # qou-1rjn
+$schema: bean/1.0.0
 title: 'D4: formalize chirality-split = bar-involution link on the DT set (parent qou-rtec)'
 status: completed
 type: task

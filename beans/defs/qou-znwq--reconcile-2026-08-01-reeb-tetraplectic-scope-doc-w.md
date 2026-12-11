@@ -1,5 +1,6 @@
 ---
 # qou-znwq
+$schema: bean/1.0.0
 title: Reconcile 2026-08-01 reeb-tetraplectic scope doc with qou-8p1g (tetraplectic vacuous at m=1, SU(2) double-booked) + H1 downgrade (-Vol(4_1) is a defined residual, solved -> motivated)
 status: completed
 type: task

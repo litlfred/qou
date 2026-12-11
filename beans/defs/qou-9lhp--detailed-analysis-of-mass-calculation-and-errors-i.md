@@ -1,5 +1,6 @@
 ---
 # qou-9lhp
+$schema: bean/1.0.0
 title: Detailed analysis of mass calculation and errors in specific isotopes
 status: completed
 type: task

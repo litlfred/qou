@@ -1,5 +1,6 @@
 ---
 # qou-9x5u
+$schema: bean/1.0.0
 title: 'SESSION GAP AUDIT: witnesses stale vs my own code changes, no PR, Lean-first directive violated, cheat sheet untouched'
 status: completed
 type: task

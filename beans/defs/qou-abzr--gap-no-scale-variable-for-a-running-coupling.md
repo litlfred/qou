@@ -1,5 +1,6 @@
 ---
 # qou-abzr
+$schema: bean/1.0.0
 title: 'GAP: no scale variable for a running coupling'
 status: todo
 type: task

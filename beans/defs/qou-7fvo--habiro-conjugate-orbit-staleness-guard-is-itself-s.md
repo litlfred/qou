@@ -1,5 +1,6 @@
 ---
 # qou-7fvo
+$schema: bean/1.0.0
 title: 'habiro conjugate-orbit staleness guard is itself stale: expects 3 atoms, run produces 5'
 status: completed
 type: task

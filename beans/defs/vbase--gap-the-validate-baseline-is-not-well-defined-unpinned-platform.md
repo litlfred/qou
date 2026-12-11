@@ -1,5 +1,6 @@
 ---
 # vbase
+$schema: bean/1.0.0
 title: 'GAP: the validate baseline is not well-defined — folio-assistant is unpinned'
 status: completed
 type: task

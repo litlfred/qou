@@ -1,5 +1,6 @@
 ---
 # qou-f3mc
+$schema: bean/1.0.0
 title: 'GAP: Mathas 3.7 forward half -- the source''s selection rule for the inductive step is wrong; find a correct one'
 status: completed
 type: task

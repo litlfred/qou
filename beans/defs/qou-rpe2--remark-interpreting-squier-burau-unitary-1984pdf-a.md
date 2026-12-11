@@ -1,5 +1,6 @@
 ---
 # qou-rpe2
+$schema: bean/1.0.0
 title: Remark interpreting squier-burau-unitary-1984.pdf at QOU.Machinery.HeckeMonodromyJordan
 status: completed
 type: task

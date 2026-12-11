@@ -1,5 +1,6 @@
 ---
 # qou-vkm6
+$schema: bean/1.0.0
 title: 'prop:sl2-prolongation-recurrence: tau is circular, and its geometric growth is refuted past n=5'
 status: completed
 type: task

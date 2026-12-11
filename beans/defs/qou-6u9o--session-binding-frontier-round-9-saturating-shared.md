@@ -1,5 +1,6 @@
 ---
 # qou-6u9o
+$schema: bean/1.0.0
 title: 'Session: binding frontier round 9 — saturating shared-channel closure (t-ladder)'
 status: completed
 type: epic

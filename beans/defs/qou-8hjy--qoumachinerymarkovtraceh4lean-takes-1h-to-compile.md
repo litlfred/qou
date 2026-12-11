@@ -1,5 +1,6 @@
 ---
 # qou-8hjy
+$schema: bean/1.0.0
 title: QOU/Machinery/MarkovTraceH4.lean takes >1h to compile — now the critical path of every full build
 status: completed
 type: task

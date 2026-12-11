@@ -1,5 +1,6 @@
 ---
 # laeg
+$schema: bean/1.0.0
 title: 's013-research: pursue larger-D Seifert data / colored Z-hat GPPV blocks'
 status: todo
 type: task

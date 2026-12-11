@@ -1,5 +1,6 @@
 ---
 # qou-78pt
+$schema: bean/1.0.0
 title: 'A1: volume term = unnormalized Ocneanu/Markov trace'
 status: completed
 type: task

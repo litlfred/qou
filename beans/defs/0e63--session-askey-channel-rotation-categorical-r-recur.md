@@ -1,5 +1,6 @@
 ---
 # 0e63
+$schema: bean/1.0.0
 title: 'Session: askey channel-rotation — categorical-R recurrences, Leonard pair, 1jrh probe, lit-tie'
 status: scrapped
 type: epic

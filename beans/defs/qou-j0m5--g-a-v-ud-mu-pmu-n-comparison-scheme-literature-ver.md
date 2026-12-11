@@ -1,11 +1,12 @@
 ---
 # qou-j0m5
+$schema: bean/1.0.0
 title: 'g_A / V_ud / mu_p/mu_n comparison scheme: literature verdict'
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-04T09:49:27Z
-updated_at: 2026-12-04T14:00:51Z
+updated_at: 2026-12-05T01:04:11Z
 parent: qou-2tzh
 ---
 
@@ -51,3 +52,6 @@ tau_n consequence (Reading, comparison side only): the probe's tau_n = G_F^2 m_e
 
 
 2026-12-04 13:58Z owner card: wire outer correction Conditional. Done in PR #11279 (8aab8ad75): row tau_n^{f_C,out} 916.04 s, +4.29 %.
+
+
+2026-12-05: PR #11279 merged 2026-12-04 16:22Z. Follow-up research is qou-serz.

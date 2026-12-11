@@ -1,5 +1,6 @@
 ---
 # qou-l1zd
+$schema: bean/1.0.0
 title: Regenerate level1-qvalues witness on the convention-D Hecke engine
 status: completed
 type: task

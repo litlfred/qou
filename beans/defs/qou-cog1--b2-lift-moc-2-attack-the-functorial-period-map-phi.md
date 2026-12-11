@@ -1,5 +1,6 @@
 ---
 # qou-cog1
+$schema: bean/1.0.0
 title: 'B2-lift MOC (2): attack the functorial period map Phi via the genus-1 E(q) Gauss-Manin family (keystone reduction) — derive or scope the minimal open core'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-looi
+$schema: bean/1.0.0
 title: compound_shift_nf carried the 2026-05-19 TR_M[5] bug for 3 months after gram.py was fixed
 status: completed
 type: task

@@ -1,14 +1,15 @@
 ---
 # qou-n4r9
+$schema: bean/1.0.0
 title: 'EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)'
-status: todo
+status: in-progress
 type: epic
 priority: high
 tags:
     - platform
     - migration
 created_at: 2026-09-26T11:18:14Z
-updated_at: 2026-12-03T14:30:00Z
+updated_at: 2026-12-07T16:10:00Z
 parent: qou-5vkl
 ---
 
@@ -79,3 +80,6 @@ Now the epic for MIG under Platform, tooling and hygiene.
 ## 2026-12-03 — tracker drain (thread "Drain the bean tracker", session https://claude.ai/code/session_0151ZZJypLeTKo9DvKHHZBmx)
 
 Epic status in-progress -> todo. Epic itself not updated since before 2026-11-25, and after this drain it has no in-progress child (qou-n4r9's only one, qou-kb8t, was closed in the same drain). Its open children are unchanged and still open. Set back to in-progress when someone picks the epic up.
+
+## 2026-12-07 — picked up (session https://claude.ai/code/session_01Qmmkt4s47BGsjsqQdA34Se, thread "Finish the cat-harness migration")
+Owner (project chat, 2026-12-07): "keep draining stability ... what open gaps still? launch agents dedicated". Open children re-triaged: 15 todo → p7z5 closed today; bnq7 moving (qou-private#9, qou#12948); mechanical stories next (s12u re-measure, pjfi, 4rhu, feso, 2dsk classify-only); owner-scope items put to the owner on one card (j34j/6r66, mp5u, dma0, 9iks, 1yul, 7ko6, bje0). Also carries the qou-306p detangler stubs (cat-harness-tools#2648).

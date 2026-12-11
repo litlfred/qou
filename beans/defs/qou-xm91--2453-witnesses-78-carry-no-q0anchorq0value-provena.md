@@ -1,5 +1,6 @@
 ---
 # qou-xm91
+$schema: bean/1.0.0
 title: 2453 witnesses (78%) carry no q0Anchor/q0Value provenance pair
 status: scrapped
 type: task

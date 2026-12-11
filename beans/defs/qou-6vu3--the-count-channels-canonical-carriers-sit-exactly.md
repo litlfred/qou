@@ -1,5 +1,6 @@
 ---
 # qou-6vu3
+$schema: bean/1.0.0
 title: The count channel's canonical carriers sit exactly on the b3 = 0 locus
 status: completed
 type: task

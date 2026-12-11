@@ -1,5 +1,6 @@
 ---
 # qou-mlgp
+$schema: bean/1.0.0
 title: The Mathlib gap that blocks formalising the analytic half of the c_sigma derivation
 status: completed
 type: task

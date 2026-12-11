@@ -1,5 +1,6 @@
 ---
 # qou-gsi0
+$schema: bean/1.0.0
 title: General-rank tau assignment + parabolic naturality square
 status: completed
 type: task

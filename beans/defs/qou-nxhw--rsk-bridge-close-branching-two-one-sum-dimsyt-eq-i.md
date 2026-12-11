@@ -1,5 +1,6 @@
 ---
 # qou-nxhw
+$schema: bean/1.0.0
 title: 'RSK bridge: close branching_two_one + sum_dimSYT_eq_involution'
 status: completed
 type: task

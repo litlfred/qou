@@ -1,13 +1,14 @@
 ---
 # qou-ss88
+$schema: bean/1.0.0
 title: 'S4: instantiate BraidedTower from IwahoriHecke + fire disjointBlock_of_braided (payoff; gated on S1-S3)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-12T11:54:27Z
-updated_at: 2026-12-04T18:26:48Z
+updated_at: 2026-12-07T13:42:39Z
 parent: qou-59vq
 ---
 
@@ -70,3 +71,6 @@ confirm closed, stated precisely so the next reader does not mis-scope them:
   how far; do not assume it is still untouched.
 
 An owner / merge-steward call on closing this bean is appropriate.
+
+## 2026-12-07 — triage (thread "Build the Lean and Mathlib foundations", milestone qou-rtxm)
+Measured on main e38f29984 (2026-12-07). Done per this bean's 2026-12-04 reconciliation: `disjointBlock_coxeter` (BraidKnotOctonion/CoxeterTower.lean) plus the colimit and tensor carriers are on main, sorry-free. Residual items (trT = trLim over ℝ) are owned by qou-0fmb.

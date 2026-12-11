@@ -1,5 +1,6 @@
 ---
 # qou-of4i
+$schema: bean/1.0.0
 title: 'GAP: why the derived log binding law overshoots the deuteron by +27.4% under convention D (E_0 scale vs p-n letter weight)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-k4p0
+$schema: bean/1.0.0
 title: 'T1B-cont: Close remaining 9 provable-from-Mathlib axioms'
 status: completed
 type: task

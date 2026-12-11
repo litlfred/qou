@@ -1,5 +1,6 @@
 ---
 # qou-ge9f
+$schema: bean/1.0.0
 title: 'Binding channel taxonomy: 7 live channels, 3 extensive+additive, the shipped one is neither'
 status: completed
 type: task

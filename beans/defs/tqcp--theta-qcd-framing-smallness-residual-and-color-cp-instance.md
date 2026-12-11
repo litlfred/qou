@@ -1,5 +1,6 @@
 ---
 # tqcp
+$schema: bean/1.0.0
 title: 'GAP: θ_QCD framing route — <10⁻¹⁰ smallness residual + ColorSectorCPEven instance (needs SU(3) 3×3 writhe cancellation)'
 status: todo
 type: task

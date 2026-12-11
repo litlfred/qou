@@ -1,5 +1,6 @@
 ---
 # qou-yvel
+$schema: bean/1.0.0
 title: 'Monodromy equivariance: conj-edge case — decide or refute (length-rule obstruction)'
 status: completed
 type: task

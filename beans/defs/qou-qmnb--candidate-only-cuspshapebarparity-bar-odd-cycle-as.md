@@ -1,5 +1,6 @@
 ---
 # qou-qmnb
+$schema: bean/1.0.0
 title: 'CANDIDATE ONLY: CuspShapeBarParity bar-odd cycle as the theta_K identification'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-50a7
+$schema: bean/1.0.0
 title: Formalize SDP feasibility topology for confinement-phase-stratification
 status: scrapped
 type: feature

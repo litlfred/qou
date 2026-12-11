@@ -1,5 +1,6 @@
 ---
 # qou-19w0
+$schema: bean/1.0.0
 title: 'Session: Gevrey grade-0 theorem (promote probe model B) + campaign audit doc'
 status: completed
 type: epic

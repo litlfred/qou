@@ -1,5 +1,6 @@
 ---
 # qou-x581
+$schema: bean/1.0.0
 title: "Identify the geometric spin part of u(q₀): candidate = fibre meridian holonomy log q_b = i·ln q₀/2 (|q_b|=1 fibre branch, fibreQParam_fibreB); check u=boost+spin under Im \U0001D519₄₁=(√3/4)(Re²−Im²)"
 status: todo
 type: task

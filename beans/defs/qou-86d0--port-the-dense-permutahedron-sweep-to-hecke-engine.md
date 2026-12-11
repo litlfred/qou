@@ -1,5 +1,6 @@
 ---
 # qou-86d0
+$schema: bean/1.0.0
 title: Port the dense permutahedron sweep to hecke-engine gb_nf_reducer
 status: todo
 type: task

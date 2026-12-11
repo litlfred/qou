@@ -1,5 +1,6 @@
 ---
 # qou-kdmr
+$schema: bean/1.0.0
 title: 'Outreach Survey: 10–15 Page PBS Space Time Accessible Article + Per-Section Narrated Slide Decks & Visual Storyboards'
 status: completed
 type: feature

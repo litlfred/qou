@@ -1,5 +1,6 @@
 ---
 # qou-l2vh
+$schema: bean/1.0.0
 title: PROVE(lean) queue (P1)
 status: todo
 type: feature

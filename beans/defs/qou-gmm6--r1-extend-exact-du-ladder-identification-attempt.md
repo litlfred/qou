@@ -1,5 +1,6 @@
 ---
 # qou-gmm6
+$schema: bean/1.0.0
 title: 'R1: extend exact D(u) ladder + identification attempt'
 status: completed
 type: task

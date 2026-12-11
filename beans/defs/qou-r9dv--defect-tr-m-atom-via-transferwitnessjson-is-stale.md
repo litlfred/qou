@@ -1,5 +1,6 @@
 ---
 # qou-r9dv
+$schema: bean/1.0.0
 title: 'DEFECT: tr-m-atom-via-transfer.witness.json is stale -- records passed:true against 0.388357, a value NEITHER live path produces'
 status: completed
 type: task

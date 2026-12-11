@@ -1,5 +1,6 @@
 ---
 # qou-afvf
+$schema: bean/1.0.0
 title: Illustrate the braid and closure of every identified particle
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # fwr8
+$schema: bean/1.0.0
 title: 're-baseline every ordering metric after the manifest parser fix'
 status: completed
 type: task

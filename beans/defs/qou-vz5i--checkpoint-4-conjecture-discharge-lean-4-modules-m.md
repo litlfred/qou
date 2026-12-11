@@ -1,5 +1,6 @@
 ---
 # qou-vz5i
+$schema: bean/1.0.0
 title: 'Checkpoint 4: Conjecture-Discharge Lean 4 Modules (MurphyLagrange, BorromeanBrunnian, BraneTower/CPT)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # f6o6
+$schema: bean/1.0.0
 title: 'Mature keystone: GBResidueSpectralSum.residue (GS residue at root existence)'
 status: completed
 type: task

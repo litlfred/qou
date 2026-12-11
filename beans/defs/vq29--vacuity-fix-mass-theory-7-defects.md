@@ -1,5 +1,6 @@
 ---
 # vq29
+$schema: bean/1.0.0
 title: 'Vacuity fix: mass-theory (7 defects)'
 status: completed
 type: task

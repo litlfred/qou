@@ -1,5 +1,6 @@
 ---
 # qou-oiv6
+$schema: bean/1.0.0
 title: 'W6 (follow-up): 2D majorant rate for b=1 W-link (2D functional max f(x,y) <= 4*Lambda(pi/4))'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-arc1
+$schema: bean/1.0.0
 title: 'ARC STATUS: A_omega / G3 / Route C — what is settled, what is open, and the four options at the decision point'
 status: completed
 type: epic

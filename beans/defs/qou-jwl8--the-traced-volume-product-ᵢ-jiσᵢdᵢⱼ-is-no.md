@@ -1,5 +1,6 @@
 ---
 # qou-jwl8
+$schema: bean/1.0.0
 title: The traced_volume product ∏ᵢ∏_{j>i}(σᵢ+dᵢⱼ) is not the half-twist trace
 status: completed
 type: task

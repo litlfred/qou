@@ -1,5 +1,6 @@
 ---
 # 5htq
+$schema: bean/1.0.0
 title: Add arxiv refs (AJ/figure-eight/Askey-Wilson/volume-conj/Knots-on-Torus) to references.ts + library/ per document-intake skill
 status: completed
 type: task

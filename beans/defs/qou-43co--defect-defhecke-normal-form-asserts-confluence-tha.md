@@ -1,5 +1,6 @@
 ---
 # qou-43co
+$schema: bean/1.0.0
 title: 'DEFECT: def:hecke-normal-form asserts confluence that QOU''s own Lean refutes at n=4'
 status: completed
 type: bug

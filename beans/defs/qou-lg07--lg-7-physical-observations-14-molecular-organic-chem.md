@@ -1,5 +1,6 @@
 ---
 # qou-lg07
+$schema: bean/1.0.0
 title: 'LG-7: Physical Observations (14) & Molecular / Organic Chemistry (12) Semantic Lean Upgrades (26 blocks)'
 status: open
 type: task

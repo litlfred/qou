@@ -1,5 +1,6 @@
 ---
 # qou-spr1
+$schema: bean/1.0.0
 title: "Sprint cycles: swarm manager, merge train, handover and a near-final build per sprint"
 status: todo
 type: feature

@@ -1,5 +1,6 @@
 ---
 # qou-4f8t
+$schema: bean/1.0.0
 title: Pre-register the gamma-gamma pair-creation / two-nucleon tower vertex (owner ask 2026-10-11, undelivered)
 status: todo
 type: task

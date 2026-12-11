@@ -1,5 +1,6 @@
 ---
 # qou-xh9j
+$schema: bean/1.0.0
 title: 'Issue #11031: Probe: bulk and surface energy of the Temperley-Lieb (XXZ) chain at q0 as a binding term'
 status: completed
 type: task

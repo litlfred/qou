@@ -1,5 +1,6 @@
 ---
 # qou-z1c2
+$schema: bean/1.0.0
 title: 'Argument scan: Φ_b readouts at substrate-canonical z vs S(muon)=+0.00968298 / S(proton)=-0.03945936, cross-anchor gate'
 status: completed
 type: task

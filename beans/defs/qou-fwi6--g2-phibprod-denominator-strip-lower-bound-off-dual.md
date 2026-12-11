@@ -1,5 +1,6 @@
 ---
 # qou-fwi6
+$schema: bean/1.0.0
 title: 'G2: phiBProd denominator strip lower bound off dual lattice'
 status: completed
 type: task

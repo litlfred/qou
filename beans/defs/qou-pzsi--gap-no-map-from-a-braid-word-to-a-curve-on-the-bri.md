@@ -1,5 +1,6 @@
 ---
 # qou-pzsi
+$schema: bean/1.0.0
 title: 'GAP: no map from a braid word to a curve on the Bring surface — the embedding-energy selection rule cannot be built without it'
 status: todo
 type: task
@@ -7,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-14T16:50:05Z
-updated_at: 2026-12-02T22:40:00Z
+updated_at: 2026-12-05T09:30:00Z
 parent: qou-v2om
 ---
 
@@ -425,3 +426,31 @@ The 2026-10-11 and 2026-11-18 entries withdrew route 1's candidate results. One 
 PR #10886 adds a WITHDRAWN banner to `computations/probes/ohara_link_energy/README.md` and a pointer atop both results files. The calibration and the discretisation-bias finding still stand.
 
 **Next (owner choice, 2026-12-02):** re-run route 1 on each of the four signed braid terms for the proton and the neutron, reported **per term with no combining**, consistent with owner default B4: no energy is defined for the sum.
+
+## 2026-12-05 — handover (session 014L5sFjSE2QEsrDNLiajn29 archiving)
+
+- **Route 1 correction: done.** PR #10886 is merged. It added a WITHDRAWN banner to `ohara_link_energy/README.md` and pointers at the top of both results files.
+- **Route 1 redo on the signed terms:** moved to its own bean, **`qou-60re`**. Its exact topology is done; its energies are unfinished. The WIP is on branch `claude/ohara-route1-signed-terms-wip-2026-12-05`.
+- **Lean `χ_(2,1)(Δ_S) = 0`:** on main via #7893. PR #7603 was closed as superseded.
+- **Open owner questions** (recorded on `qou-60re`): whether "no gluon" covers the γγ letters ("don't think so", tentative), and whether B4 is ever lifted for sums.
+
+
+## 2026-12-07 — the homomorphism route is excluded; the lifting route is identified (https://claude.ai/code/session_01Qmmkt8v14tHunwjYgFuv7Y)
+
+(1) Any homomorphism B3 -> Δ(2,4,5) ⊂ PSL(2,R) has cyclic image. B3 = <x, y | x^2 = y^3>. Torsion in a triangle group is conjugate to powers of the generators (orders 2, 4, 5), so there is no element of order 3; if x^2 = y^3 = 1 then y = 1. Otherwise z = x^2 = y^3 ≠ 1 commutes with x and y, and centralisers in a Fuchsian group are cyclic, so x, y lie in one cyclic group. So a braid word maps to g^{writhe}: the same scope-(b) exclusion as the letter-sum class (σ1σ0 and σ0σ1 have equal writhe). Lean support: `QOU.BringLengthSpectrum.trace_ne_one_mod_two` shows directly that the norm-one group O^1 (the even part of Δ) has no trace ±1, i.e. no element of order 3. Cited for the rest: torsion in triangle groups; cyclic centralisers in Fuchsian groups.
+(2) The live route is lifting: the stabiliser K ⊂ B3 of Bring's monodromy triple under the Hurwitz action has index 720 (qou-dmkk) and lifts (Birman–Hilden for the branched cover Bring -> sphere) to Bring's mapping class group, which moves closed geodesics. Their lengths are now exact (2 arccosh(t/2), t in Z[φ], `computations/probes/bring_length_spectrum/`). A braid in K then acts on the explicit length spectrum. None of e, mu, the tau candidate is in K; their powers e^2, mu^120, tau^10 are. Not built yet.
+
+
+## 2026-12-07 (later) — correction: the lifting route is degenerate too
+
+The earlier note called the lift through the Hurwitz stabiliser "the live route". It is not. Bring's Belyi map has three branch points, and B3 = Mod(D, 3 points) acts on it only through the forgetful map to Mod(S², 3 marked points) ≅ S3, which is finite (Farb–Margalit, *A Primer on Mapping Class Groups*, Prop. 2.3). A homeomorphism of the sphere preserving the branch data lifts, up to isotopy, to an element of a finite group of mapping classes, which are realised by conformal automorphisms of Bring (extensions of S5 by deck data). Isometries preserve every geodesic length. So any braid in the stabiliser K acts on Bring's length spectrum by permuting geodesics of equal length: no length-based energy can discriminate braids this way. The computation agrees: the full twist acts trivially, and the action on Nielsen classes factors through S3 (qou-dmkk).
+
+Status of routes: (1) homomorphisms B3 → Δ(2,4,5): cyclic image (writhe only). (2) Lifting through the Belyi cover: finite image, length-preserving. Routes that are not excluded: (3) the surface braid group B_n(Bring) / point-pushing (Birman exact sequence), where braids move points on Bring itself and do change curves; (4) a non-group encoding: a word in σ0, σ1 read in the free group F2 → Γ via two chosen hyperbolic elements, giving an exact trace 2 arccosh(|tr|/2) per word, at the cost of dropping the braid relation. Neither is built; the choice is the owner's.
+
+
+## 2026-12-07 (owner tap "Surface braids on Bring") — a braid-respecting map to Bring's geodesics is built
+
+Route chosen: Dehn twists on a one-holed torus immersed in Bring, spanned by two systoles A, B ∈ Γ (tr = 2 + 5φ, tr[A, B] = −648 − 1050φ; one pair type at C = 3000). σ0 ↦ T_a, σ1 ↦ T_b through B3 ≅ Mod(S_1^1), so the braid relation holds, and every braid word gives exact ℤ[φ] traces for the images of α, β, αβ. Separates braids of equal writhe (σ0σ1 vs σ0³σ1⁻¹). The full twist maps to (T_aT_b)³, a square root of the boundary twist; it preserves lengths. Not shown: embeddedness of the torus, canonicity of the pair. Branch `claude/bring-surface-braids`, `computations/probes/bring_surface_braids/RESULTS.md`.
+Owner follow-up (09:19Z, q-geodesics respecting q-triangles): scoped in `computations/probes/bring_q_geodesics/RESULTS.md` — the (2,4,5) tiling is rigid, so q-lengths are Bonahon–Wong quantum traces on an ideal triangulation of this torus; exact q-Fricke product-to-sum checked; the torus shears solved exactly over ℚ(√5) (boundary multiplier m² − (648 + 1050φ)m + 1 = 0). Not yet: closed-surface quantum trace; braid action as quantum mutation.
+- 2026-12-07 (owner, Podleś follow-up): the systole torus's Farey quantum traces satisfy cyclic U′_q(so₃) (Bullock–Przytycki); Casimir = [2]_q − (M̂ + M̂⁻¹). As Koornwinder AW(3) it has B = D₀ = D₁ = 0; within the (σ, τ)-spherical family this forces σ = τ = 0, the equatorial Podleś sphere (identification σ = 0 ↔ equator cited). Bring enters only through the Casimir value. `computations/probes/bring_podles_parameter/RESULTS.md`, branch `claude/bring-podles-skein`.
+- 2026-12-07 (owner "Go"): Lean `QOU/BringsSurface/BringSystoleTorusSkein.lean` proves the three U′_q(so₃) relations, the Casimir = (h² + h⁻²) − e(2,2,2) − e(−2,−2,−2), boundary centrality, and Bring's classical Fricke value. `computations/probes/bring_skein_rep/`: irreducible N-dim representations (N = 3, 5) at roots of unity with Bring's central values; Chebyshev gives T_N(ρ(T)) = 2 + 5φ, 2 + 5φ, 12 + 20φ. Branch `claude/bring-skein-lean`.

@@ -1,5 +1,6 @@
 ---
 # qou-c8yz
+$schema: bean/1.0.0
 title: Update universal-binding-architecture.md with Prolongation Kernel closure narrative
 status: completed
 type: task

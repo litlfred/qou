@@ -1,5 +1,6 @@
 ---
 # qou-hlxt
+$schema: bean/1.0.0
 title: 'Tension: σ ↦ σ⁻¹ is the positron (BW) and the d flavour (quark_template / 6a) — which reading is derivable?'
 status: todo
 type: task

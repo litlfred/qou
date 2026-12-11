@@ -1,5 +1,6 @@
 ---
 # qou-rc4t
+$schema: bean/1.0.0
 title: 'Constructive: real-closed (Tarski) route for finite-N comparisons'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-qmh2
+$schema: bean/1.0.0
 title: 'PR-Drain-4: Salvage/Port Round 46-88 Net-New Lean+Probe Batches — QBeta, Dilog/Stokes, MassTheory & Foundations (91 PRs: 29 in 4A + 62 in 4B, #8139..#8512)'
 status: completed
 type: task

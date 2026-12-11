@@ -1,5 +1,6 @@
 ---
 # qou-rwhv
+$schema: bean/1.0.0
 title: Is the corpus b3 an Ursell function? The alternating-sign theorem says the sign obstruction is the positivity hypothesis
 status: todo
 type: task

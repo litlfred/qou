@@ -1,5 +1,6 @@
 ---
 # qou-sihb
+$schema: bean/1.0.0
 title: Faddeev Phi_b state-integral holomorphic blocks, qou-values MPFR binary splitting & Huygens-Abel-Catalan bridge
 status: completed
 type: task

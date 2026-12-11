@@ -1,5 +1,6 @@
 ---
 # qou-l5kl
+$schema: bean/1.0.0
 title: Remark interpreting 0906.1500v4.pdf at folio/quantum-observable-universe/lean/QOU/OneLoopEdgeLa…
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-sboi
+$schema: bean/1.0.0
 title: Write docs/sm-eightfold-derivation-cheat-sheet.md (standing reference, all 26 + all eightfold parts)
 status: completed
 type: task

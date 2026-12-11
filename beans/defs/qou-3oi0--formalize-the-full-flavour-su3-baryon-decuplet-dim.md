@@ -1,7 +1,8 @@
 ---
 # qou-3oi0
+$schema: bean/1.0.0
 title: Formalize the FULL flavour-SU(3) baryon decuplet (dim Sym^3 = 10, needs N = 3) -- blocked by qou-j3w6 (split from nmib)
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -9,9 +10,8 @@ tags:
     - reorg-2026-10-04
     - split-from-nmib
 created_at: 2026-10-10T08:27:45Z
-updated_at: 2026-12-04T15:30:00Z
+updated_at: 2026-12-11T14:06:00Z
 parent: qou-8lxd
-
 ---
 
 Split out of `qou-nmib` on 2026-10-10. **Blocked by `qou-j3w6`, and the block is
@@ -98,3 +98,10 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-04 — unblocked and formalised on [#11307](https://github.com/litlfred/qou/pull/11307), branch `claude/eightfold-flavour-su3-gmo-2026-12-04` (S1)
 `qou-j3w6` was answered on 2026-11-27 (option A: `W` is an axiom datum), so the block is lifted. `QOU/EightfoldWay/FlavourFundamentalMultiplets.lean`: `symCube_card_of_flavour_volume` (`Λ³W ≅ 𝟙` at a fibre ⟹ `|Sym (Fin n) 3| = 10`), `symCube_weights_perm_decuplet`, `omega_minus_is_sss`, `tensorCube_weights_perm` (10 + 8 + 8 + 1), `isospin_symCube_weights_perm_delta` (N = 2 gives only Δ). Tier standard, a consequence of the extended axioms, not of the substrate. Completes when the PR merges. `prop:borromean-decuplet` still points at `RowCapObstruction`; repointing it is a content change left for the owner.
+
+## 2026-12-07 — closed on merge (thread "Derive the Standard Model scope", qou-0uga triage)
+
+PR #11307 merged 2026-12-05 (its body: "Beans: qou-3oi0, qou-atsd-t2 (they complete when this merges)"). `QOU/EightfoldWay/FlavourFundamentalMultiplets.lean`: dim Sym³W = 10, decuplet weights, Ω⁻ = sss unique, on the owner-ruled datum W (qou-j3w6 option A). The unblock condition (j3w6 decided) was met 2026-11-27.
+
+## 2026-12-11 — completed
+Landed with PR #11307 (merged 2026-12-05).

@@ -1,5 +1,6 @@
 ---
 # qou-oacr
+$schema: bean/1.0.0
 title: 'DOCS STALE: Specht module status tables claim STUB for cores that are proved'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-asp7
+$schema: bean/1.0.0
 title: 'Lean: m-state Markov forcing z_m = q^m/[m]_q, 3-site braid relation, blocking-measure stationarity'
 status: todo
 type: task

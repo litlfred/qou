@@ -1,5 +1,6 @@
 ---
 # qou-d4hq
+$schema: bean/1.0.0
 title: 'Eponym fixes: full names for truncated theorem/structure names (verified sites)'
 status: completed
 type: task

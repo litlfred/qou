@@ -1,5 +1,6 @@
 ---
 # qou-v1a8
+$schema: bean/1.0.0
 title: Backfill KG nodes for Lean topic QOU.Nuclear (361 modules)
 status: todo
 type: task

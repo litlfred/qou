@@ -1,5 +1,6 @@
 ---
 # qou-erp1
+$schema: bean/1.0.0
 title: 'CONJ (A_ω→S bridge): integer Stokes/DT constant maps to decay residual S — O2 verdict: NO foreseeable progress'
 status: scrapped
 type: task

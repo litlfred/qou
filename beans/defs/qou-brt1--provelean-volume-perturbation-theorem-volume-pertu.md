@@ -1,5 +1,6 @@
 ---
 # qou-brt1
+$schema: bean/1.0.0
 title: 'PROVE(lean): volume_perturbation — theorem volume_perturbation [ctx : VolumePerturbationContext] : ∀ k : ℕ, 4 ≤ k → ctx.δΦ k  [cited manuscript]'
 status: todo
 type: task

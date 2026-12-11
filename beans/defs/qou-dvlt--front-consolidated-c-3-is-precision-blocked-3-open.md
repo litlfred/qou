@@ -1,5 +1,6 @@
 ---
 # qou-dvlt
+$schema: bean/1.0.0
 title: 'FRONT (consolidated): c_3 is precision-blocked — 3 open beans, 0 decidable tests'
 status: todo
 type: feature

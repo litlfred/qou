@@ -1,5 +1,6 @@
 ---
 # ae44
+$schema: bean/1.0.0
 title: 'Create branch and PR for Option E A=4 progress'
 status: completed
 type: task

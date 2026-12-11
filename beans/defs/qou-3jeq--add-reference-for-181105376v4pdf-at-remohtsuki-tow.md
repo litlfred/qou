@@ -1,5 +1,6 @@
 ---
 # qou-3jeq
+$schema: bean/1.0.0
 title: Add reference for 1811.05376v4.pdf at rem:ohtsuki-tower-bar-parity
 status: completed
 type: task

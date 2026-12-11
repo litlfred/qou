@@ -1,5 +1,6 @@
 ---
 # 6q0o
+$schema: bean/1.0.0
 title: 'Session: C(y) knot-invariant + n=15 isospin per-lambda mechanism + Δ_λ magnitude'
 status: completed
 type: epic

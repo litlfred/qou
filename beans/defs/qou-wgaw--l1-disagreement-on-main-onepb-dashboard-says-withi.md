@@ -1,5 +1,6 @@
 ---
 # qou-wgaw
+$schema: bean/1.0.0
 title: 'L1 disagreement on main: onepb dashboard says within_1ppb True, cross-check says False 6/6'
 status: completed
 type: task

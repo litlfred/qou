@@ -1,5 +1,6 @@
 ---
 # z3a2
+$schema: bean/1.0.0
 title: 'Compute infra: factor shared Young-diagram/dim_q/S(m) machinery into reusable cached module'
 status: completed
 type: task

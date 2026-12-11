@@ -1,5 +1,6 @@
 ---
 # qou-igaj
+$schema: bean/1.0.0
 title: 'Render defect: raw LaTeX in .md prose is escaped, not passed through (575 occurrences, 64 files)'
 status: completed
 type: task

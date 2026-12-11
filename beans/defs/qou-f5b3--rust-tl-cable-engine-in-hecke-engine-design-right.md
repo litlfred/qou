@@ -1,5 +1,6 @@
 ---
 # qou-f5b3
+$schema: bean/1.0.0
 title: Rust TL cable engine in hecke-engine (design right, optimize; MPFR precision)
 status: completed
 type: task

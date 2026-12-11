@@ -1,5 +1,6 @@
 ---
 # qou-amvt
+$schema: bean/1.0.0
 title: Missing AngleStructureFeasibility file in Optimization
 status: completed
 pr: 8240

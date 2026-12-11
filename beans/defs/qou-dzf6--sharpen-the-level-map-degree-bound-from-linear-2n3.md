@@ -1,5 +1,6 @@
 ---
 # qou-dzf6
+$schema: bean/1.0.0
 title: Sharpen the level-map degree bound from linear 2n+3m to QUADRATIC (full Pochhammer product divides)
 status: completed
 type: task

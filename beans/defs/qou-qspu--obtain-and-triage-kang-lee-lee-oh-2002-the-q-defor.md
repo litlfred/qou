@@ -1,5 +1,6 @@
 ---
 # qou-qspu
+$schema: bean/1.0.0
 title: Obtain and triage Kang-Lee-Lee-Oh 2002 — the q-deformed type-A GS basis qou-auq3 needs
 status: completed
 type: task

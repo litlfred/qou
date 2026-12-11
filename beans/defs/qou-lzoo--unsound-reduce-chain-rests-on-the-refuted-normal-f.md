@@ -1,5 +1,6 @@
 ---
 # qou-lzoo
+$schema: bean/1.0.0
 title: 'UNSOUND: reduce chain rests on the refuted normal_form_exists — thread IsUnit(lc) through reduce and its 6 consumers'
 status: completed
 type: task

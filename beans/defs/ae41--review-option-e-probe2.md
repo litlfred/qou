@@ -1,5 +1,6 @@
 ---
 # ae41
+$schema: bean/1.0.0
 title: 'Review Option E PROBE 2 and S5-SO3 fiber action'
 status: completed
 type: task

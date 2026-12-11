@@ -1,5 +1,6 @@
 ---
 # tom3
+$schema: bean/1.0.0
 title: 'Q_β: synthesize frontier (refuted classes + open fibre-kernel axis) before probing'
 status: completed
 type: task

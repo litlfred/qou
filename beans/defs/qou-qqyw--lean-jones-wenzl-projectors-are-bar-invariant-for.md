@@ -1,5 +1,6 @@
 ---
 # qou-qqyw
+$schema: bean/1.0.0
 title: 'Lean: Jones-Wenzl projectors are bar-invariant for every colour k (general-k step of the P_f reduction)'
 status: completed
 type: task

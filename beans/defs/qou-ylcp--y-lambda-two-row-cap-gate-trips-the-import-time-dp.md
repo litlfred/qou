@@ -1,5 +1,6 @@
 ---
 # qou-ylcp
+$schema: bean/1.0.0
 title: 'y_lambda_two_row_cap_gate.py trips the import-time-dps ratchet on main (new_not_baselined 0 -> 1)'
 status: completed
 type: task

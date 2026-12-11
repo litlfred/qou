@@ -1,5 +1,6 @@
 ---
 # qou-cw8i
+$schema: bean/1.0.0
 title: 'Accuracy conditional->proved (Lepton/Koide): discharge provable S3/Z3 generation-circulant invariants in KoideTopologicalProtectionHypothesis & evaluate 2026-11-28 least-crossing lepton axis/colour readings'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-2a2o
+$schema: bean/1.0.0
 title: 'Route Z/2: Bring lifting obstruction as w_2-type class (centre of SU(2))'
 status: completed
 type: task

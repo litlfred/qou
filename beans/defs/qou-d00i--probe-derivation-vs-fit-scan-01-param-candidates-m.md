@@ -1,5 +1,6 @@
 ---
 # qou-d00i
+$schema: bean/1.0.0
 title: 'Probe: derivation-vs-fit scan, 0/1-param candidates miss ratio −0.1738'
 status: completed
 type: task

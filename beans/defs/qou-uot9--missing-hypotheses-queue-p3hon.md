@@ -1,5 +1,6 @@
 ---
 # qou-uot9
+$schema: bean/1.0.0
 title: Missing-hypotheses queue (P3.HON)
 status: todo
 type: feature

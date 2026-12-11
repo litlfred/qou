@@ -1,5 +1,6 @@
 ---
 # hdjw
+$schema: bean/1.0.0
 title: Resolve 10 placeholders/TODOs in qou/braids-and-knots
 status: completed
 type: task

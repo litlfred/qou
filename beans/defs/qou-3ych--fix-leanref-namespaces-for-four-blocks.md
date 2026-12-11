@@ -1,5 +1,6 @@
 ---
 # qou-3ych
+$schema: bean/1.0.0
 title: Fix lean.ref namespaces for four blocks
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-mw8b
+$schema: bean/1.0.0
 title: 'Cleanup: verify no LIVE content block still asserts binding period is Gevrey-1 / ''standard Borel carries Δ_ω'''
 status: completed
 type: bug

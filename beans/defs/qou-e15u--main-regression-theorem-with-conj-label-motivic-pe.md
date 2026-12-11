@@ -1,5 +1,6 @@
 ---
 # qou-e15u
+$schema: bean/1.0.0
 title: 'main regression: theorem() with conj: label — motivic-perpetual-obstruction has not loaded since 1d3988bc31'
 status: completed
 type: task

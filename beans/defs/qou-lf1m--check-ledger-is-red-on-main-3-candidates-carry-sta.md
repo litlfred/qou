@@ -1,5 +1,6 @@
 ---
 # qou-lf1m
+$schema: bean/1.0.0
 title: 'check-ledger is red on main: 3 candidates carry stale verdicts (HadronicMass x2, Torsion/TopologicalMass)'
 status: completed
 type: task

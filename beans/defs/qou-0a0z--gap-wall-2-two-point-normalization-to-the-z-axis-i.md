@@ -1,5 +1,6 @@
 ---
 # qou-0a0z
+$schema: bean/1.0.0
 title: 'GAP WALL-2: two-point normalization to the z-axis (isometry composition)'
 status: completed
 type: task

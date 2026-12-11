@@ -1,5 +1,6 @@
 ---
 # qou-qpj9
+$schema: bean/1.0.0
 title: 'GAP: define canonical meson flux-tube threading braid (J/ψ underived)'
 status: todo
 type: task

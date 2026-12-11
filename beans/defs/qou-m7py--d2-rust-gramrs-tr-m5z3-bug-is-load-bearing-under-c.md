@@ -1,5 +1,6 @@
 ---
 # qou-m7py
+$schema: bean/1.0.0
 title: 'D2: Rust gram.rs TR_M[5]=z^3 bug is load-bearing under convention D'
 status: todo
 type: task

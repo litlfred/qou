@@ -1,5 +1,6 @@
 ---
 # qou-yn6b
+$schema: bean/1.0.0
 title: DP-6 Formal Borel transform as divided-power change of basis over R
 status: completed
 type: task

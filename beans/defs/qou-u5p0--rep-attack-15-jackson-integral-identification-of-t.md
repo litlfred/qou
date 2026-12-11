@@ -1,5 +1,6 @@
 ---
 # qou-u5p0
+$schema: bean/1.0.0
 title: 'REP attack 1+5: Jackson-integral identification of the corpus resummation + built-in falsifier'
 status: completed
 type: task

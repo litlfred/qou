@@ -1,5 +1,6 @@
 ---
 # qou-jtge
+$schema: bean/1.0.0
 title: 'ordering-cache.json: 9 of 11 checkable entries are stale, and a plain re-run TRUNCATES it 270 to 11'
 status: todo
 type: task

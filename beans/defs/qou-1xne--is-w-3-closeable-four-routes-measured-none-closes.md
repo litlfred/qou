@@ -1,5 +1,6 @@
 ---
 # qou-1xne
+$schema: bean/1.0.0
 title: Is w_3 closeable? four routes measured — none closes; it is a rank-2 boundary condition
 status: completed
 type: task

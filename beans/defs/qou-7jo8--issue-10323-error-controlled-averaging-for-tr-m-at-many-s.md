@@ -1,14 +1,15 @@
 ---
 # qou-7jo8
+$schema: bean/1.0.0
 title: 'Issue #10323: Error-controlled averaging for tr_M at many strands: cumulant linearity, cited Berry–Esseen, transfer matrix'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-04T15:51:31Z
+updated_at: 2026-12-05T09:00:00Z
 parent: qou-5vkl
 ---
 
@@ -29,3 +30,5 @@ Plan doc: https://claude.ai/artifact/Y5Z2wCnQQbmiJ8wzQcshro
 - **D.** Probe whether the nuclear braid words are bounded-depth and translation-invariant, so a transfer matrix gives tr_M in time linear in strand count.
 
 No empirical input enters any proof. Tracked as a bean (mirror of this issue).
+
+2026-12-05 triage (thread "Triage the 41 untracked qou issues"): Settled as an issue; duplicate of bean qou-qc3e (in progress), which carries the rest. A (cumulant affinity, sharp threshold n >= floor(r/2)-1) and B (cited FMN Cor 30, then a proved Esseen bound with constant 120e^3, no citation needed) landed in #10324..#10441. Open in qou-qc3e: D (bounded-depth transfer-matrix probe for nuclear words), FMN's constant 76.36, and the discrete bijection for N_k = k T_{2k-1}/2^{k-1} (checked k <= 11). Issue closed.

@@ -1,5 +1,6 @@
 ---
 # qou-28qh
+$schema: bean/1.0.0
 title: 5.1 Habiro re-derivation of Kashaev invariants
 status: todo
 type: task

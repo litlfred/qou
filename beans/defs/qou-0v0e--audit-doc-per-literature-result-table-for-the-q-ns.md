@@ -1,5 +1,6 @@
 ---
 # qou-0v0e
+$schema: bean/1.0.0
 title: 'Audit doc: per-literature-result table for the q-NS formalisation'
 status: completed
 type: task

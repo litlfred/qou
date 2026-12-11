@@ -1,5 +1,6 @@
 ---
 # qou-rfhj
+$schema: bean/1.0.0
 title: 'STALE PREMISE: he4 Omega2 probe docstring says A=3 P<0 ''NO flip vs A=2''; both committed and fresh triton witnesses say sign=+1, sign_flip_vs_A2=True'
 status: completed
 type: bug

@@ -1,5 +1,6 @@
 ---
 # qou-qbf0
+$schema: bean/1.0.0
 title: 'LEAD (unsupported so far): is C1 a q-deformation of the polylog connection on P1 minus {0,1,inf}? The map is MISSING'
 status: todo
 type: task

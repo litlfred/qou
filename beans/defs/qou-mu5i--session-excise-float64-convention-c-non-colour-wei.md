@@ -1,5 +1,6 @@
 ---
 # qou-mu5i
+$schema: bean/1.0.0
 title: 'Session: excise float64 + convention C + non-colour-weighted (owner: three-axis excision)'
 status: completed
 type: task

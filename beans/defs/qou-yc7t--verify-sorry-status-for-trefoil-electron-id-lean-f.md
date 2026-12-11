@@ -1,5 +1,6 @@
 ---
 # qou-yc7t
+$schema: bean/1.0.0
 title: verify sorry status for trefoil-electron ID lean files (qou-utfm)
 status: completed
 type: task

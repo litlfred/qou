@@ -1,5 +1,6 @@
 ---
 # qou-kfcl
+$schema: bean/1.0.0
 title: 38 def/abbrev FQNs are declared in two library modules each — those module pairs can never be imported together, and QOU.R_q means two different rings
 status: todo
 type: task

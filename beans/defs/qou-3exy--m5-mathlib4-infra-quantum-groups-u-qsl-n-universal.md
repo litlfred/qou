@@ -1,5 +1,6 @@
 ---
 # qou-3exy
+$schema: bean/1.0.0
 title: 'M5 [Mathlib4 Infra]: Quantum Groups U_q(sl_N), Universal R-Matrix, Ribbon/Modular Categories & GPMT Modified Traces'
 status: todo
 type: feature

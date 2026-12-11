@@ -1,5 +1,6 @@
 ---
 # qou-5r17
+$schema: bean/1.0.0
 title: 'Corpus audit: where does the paper say ''derived'' about something axiomatised?'
 status: completed
 type: task

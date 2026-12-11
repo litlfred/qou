@@ -1,5 +1,6 @@
 ---
 # qou-sdx0
+$schema: bean/1.0.0
 title: 'Milestone: exact forms everywhere — strangle non-exact saddle locations and all non-exact compute'
 status: todo
 type: milestone

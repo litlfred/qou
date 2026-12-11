@@ -1,5 +1,6 @@
 ---
 # qou-0vbv
+$schema: bean/1.0.0
 title: 'Follow-up: orphan .md without .ts sibling (ns-kummer-specialisation-divisibility) + math typo \inftydt in ns-singularity-descartes-proof — surfaced by trap-drain wave 1'
 status: completed
 type: task

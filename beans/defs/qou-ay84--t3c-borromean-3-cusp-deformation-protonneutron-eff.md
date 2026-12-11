@@ -1,5 +1,6 @@
 ---
 # qou-ay84
+$schema: bean/1.0.0
 title: 'T3c: Borromean 3-cusp deformation — proton/neutron effective κ and ϑ'
 status: completed
 type: task

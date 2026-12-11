@@ -1,5 +1,6 @@
 ---
 # qou-8zjc
+$schema: bean/1.0.0
 title: 'Wenzl level-2 collapses the two-nucleon H6 trace to 4 blocks: 3 unbind, (3,3) sign-flips, and NO conjugate pair survives at n=6'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-o16k
+$schema: bean/1.0.0
 title: 'Test κ at the 8-shell (¹⁶O) — the falsification the anchor-identified form has never faced'
 status: completed
 type: task

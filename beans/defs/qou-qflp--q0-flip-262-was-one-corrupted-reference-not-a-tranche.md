@@ -1,5 +1,6 @@
 ---
 # qou-qflp
+$schema: bean/1.0.0
 title: Q0_FLIP 262 was ONE corrupted reference file, not a drainable tranche — restored + guarded
 status: completed
 type: task

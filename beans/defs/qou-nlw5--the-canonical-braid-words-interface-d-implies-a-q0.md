@@ -1,5 +1,6 @@
 ---
 # qou-nlw5
+$schema: bean/1.0.0
 title: The canonical braid word's interface d implies a q0 matching NEITHER pin — 7.2e-5 off both
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-e9le
+$schema: bean/1.0.0
 title: three producers compute 70 provably-zero characters — the two-row cap is proved in Lean and unused in compute
 status: completed
 type: task

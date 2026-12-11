@@ -1,5 +1,6 @@
 ---
 # qou-hgm6
+$schema: bean/1.0.0
 title: 'GAP: three q0-stale probes compute in float64 end-to-end — the literal cannot be drained without fixing that first'
 status: todo
 type: task

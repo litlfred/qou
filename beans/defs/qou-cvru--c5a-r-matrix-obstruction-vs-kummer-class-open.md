@@ -1,5 +1,6 @@
 ---
 # qou-cvru
+$schema: bean/1.0.0
 title: 'C-5a: does the R-matrix obstruction share the Kummer zero set? (open)'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-u0az
+$schema: bean/1.0.0
 title: 'GAP: threerow-crossing-a-dependence witness verdict contradicted its own data three ways'
 status: completed
 type: task

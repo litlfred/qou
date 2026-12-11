@@ -1,5 +1,6 @@
 ---
 # qou-vls6
+$schema: bean/1.0.0
 title: Flavor-split Step 2 picks its per-quark ansatz partly by agreement with experiment (-0.67%)
 status: todo
 type: task

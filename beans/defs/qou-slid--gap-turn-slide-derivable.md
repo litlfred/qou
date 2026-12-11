@@ -1,5 +1,6 @@
 ---
 # qou-slid
+$schema: bean/1.0.0
 title: 'GAP: is the turn slide derivable from R1/R2/R3 and the join moves on diagram codes'
 status: todo
 type: task

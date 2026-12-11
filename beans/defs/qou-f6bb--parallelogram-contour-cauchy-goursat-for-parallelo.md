@@ -1,5 +1,6 @@
 ---
 # qou-f6bb
+$schema: bean/1.0.0
 title: 'Parallelogram contour: Cauchy-Goursat for parallelograms'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-hjnx
+$schema: bean/1.0.0
 title: Cross-check 50067518.pdf at computations/low_isotope_mass_table.py
 status: todo
 pr: 8380

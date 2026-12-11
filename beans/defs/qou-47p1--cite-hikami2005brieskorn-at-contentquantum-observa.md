@@ -1,5 +1,6 @@
 ---
 # qou-47p1
+$schema: bean/1.0.0
 title: Cite [hikami2005brieskorn] at folio/quantum-observable-universe/lean/QOU/BraidKnot/BWVacuumRowH…
 status: completed
 type: task

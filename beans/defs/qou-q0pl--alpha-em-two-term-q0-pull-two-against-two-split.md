@@ -1,5 +1,6 @@
 ---
 # qou-q0pl
+$schema: bean/1.0.0
 title: 'alpha_em vs the two-term q0 re-pin: q0 determinations split two-against-two ({m_p 1-term, alpha_B} vs {m_p 2-term, m_mu})'
 status: todo
 type: task

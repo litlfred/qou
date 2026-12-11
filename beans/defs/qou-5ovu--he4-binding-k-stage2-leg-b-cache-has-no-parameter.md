@@ -1,5 +1,6 @@
 ---
 # qou-5ovu
+$schema: bean/1.0.0
 title: he4_binding_k_stage2 Leg B cache has no parameter guard; Leg A does
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-4qno
+$schema: bean/1.0.0
 title: 'Staircase EW-residual: every testable case is in the TL kernel — rho_k has k rows, so only k=2 is physical at N=2, and the block calls that case untestable'
 status: completed
 type: task

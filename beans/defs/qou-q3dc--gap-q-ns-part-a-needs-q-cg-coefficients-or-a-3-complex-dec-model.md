@@ -1,11 +1,12 @@
 ---
 # qou-q3dc
+$schema: bean/1.0.0
 title: 'GAP: q-NS Part A needs the q-Clebsch-Gordan triad coefficients or a 3-complex DEC model'
 status: todo
 type: task
 priority: normal
 created_at: 2026-11-27T18:40:00Z
-updated_at: 2026-12-04T16:59:27Z
+updated_at: 2026-12-05T08:46:07Z
 parent: qou-a3n3
 ---
 
@@ -144,3 +145,5 @@ Parent `qou-pa7n` -> `qou-a3n3`. The old parent `qou-pa7n` is a task; walking up
 2026-12-04: PR #11367 eigenvalue cut (q_ns_eigenvalue_cut.lean, sorry-free). Role coeff lambda_k-lambda_m-lambda_n (#11364): at most one gainer per triad, top by eigenvalue and by index; deep never feeds shallow gains across any eigenvalue cut; gain forces m^2+n^2<576k^2 (kdelta<=1/2). Assumes triple products >=0 (numerical only). Gamma is dissipative budget, not advection. Part A OPEN.
 
 2026-12-04: PR #11378 audit. Blocking lemma for the eigenvalue-cut gain rule: h(p_k p_m p_n) >= 0 (nonnegative linearisation of zeta-monic little q-Legendre). Exact-rational check: 0/146 negative zeta-monic (55/146 negative x-monic); corpus jacobiPoly is positive multiple of zeta-monic for q^2>1. Askey criterion fails (negative diagonal coeffs). Proof route = q-CG tensor decomposition (Koornwinder), not in corpus. Part A OPEN.
+
+2026-12-05: Carl's tap (card cmsg_01CLiYvjTLE97k3bqmy2GDQMXjBQcQJrJoT1VgmehzErSi): Part A uses Temam skew form B̃ beside corpus B (def unchanged). PR #11727 q_ns_skew_advection.lean sorry-free: B̃ conserves energy at every q, = B when B skew, modal couplings pairwise skew (feeds ofTransportSkew). Next: C̃ on Peter–Weyl modes. Part A OPEN.

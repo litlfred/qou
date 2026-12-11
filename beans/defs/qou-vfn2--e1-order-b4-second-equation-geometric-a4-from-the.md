@@ -1,5 +1,6 @@
 ---
 # qou-vfn2
+$schema: bean/1.0.0
 title: 'E1: order-b4 second equation — geometric a4 from the validated gluing solver vs -kappa2*kappaA^2/kappa1^2; decides the linear bridge (refutable, parameter-free) and pins the scale (parent qou-yh67)'
 status: completed
 type: task

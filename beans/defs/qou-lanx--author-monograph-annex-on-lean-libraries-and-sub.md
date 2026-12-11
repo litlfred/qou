@@ -1,5 +1,6 @@
 ---
 # qou-lanx
+$schema: bean/1.0.0
 title: 'Lean KG Stage 4: Author Monograph Annex Describing Reusable Mathlib-Ready Lean Libraries & QOU Formalization Subgraphs'
 status: completed
 type: feature

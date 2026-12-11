@@ -1,5 +1,6 @@
 ---
 # qou-7fnr
+$schema: bean/1.0.0
 title: 'W1 local q-dilation: does the SAME rationality theorem exclude t -> mu t at the branch point, or is the local chart genuinely outside it? (tests my own ''not excluded'' claim from #6695)'
 status: completed
 type: task

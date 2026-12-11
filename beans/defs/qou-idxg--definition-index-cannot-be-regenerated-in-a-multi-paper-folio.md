@@ -1,5 +1,6 @@
 ---
 # qou-idxg
+$schema: bean/1.0.0
 title: 'The generated definition index cannot be regenerated in this folio — requirePaper() takes no argument'
 status: completed
 type: task

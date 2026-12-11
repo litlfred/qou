@@ -1,5 +1,6 @@
 ---
 # qou-4x7c
+$schema: bean/1.0.0
 title: correct the published W(q₀) ≈ 0.7036 in ex:hadron-half-life-verification to the derived closed form (qou-egvf); withdraw the 11 % amplitude-reduction claim
 status: completed
 type: task

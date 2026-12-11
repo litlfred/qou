@@ -1,5 +1,6 @@
 ---
 # qou-ii3w
+$schema: bean/1.0.0
 title: Audit n>=6 consumers treating G as a form on H_n rather than TL_n (Catalan vs n!)
 status: scrapped
 type: task

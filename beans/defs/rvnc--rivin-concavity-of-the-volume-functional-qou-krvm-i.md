@@ -1,5 +1,6 @@
 ---
 # rvnc
+$schema: bean/1.0.0
 title: Rivin concavity of the volume functional — qou-krvm (iv), the last untouched hypothesis
 status: completed
 type: task

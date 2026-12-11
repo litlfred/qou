@@ -1,5 +1,6 @@
 ---
 # qou-1jny
+$schema: bean/1.0.0
 title: convention-C detector counts a deliberate C-vs-D switch as actionable (he4_body_order probe)
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # l8oe
+$schema: bean/1.0.0
 title: Author input needed on Lean structural defect in b1-hyperbolic-rows-theorem
 status: completed
 type: task

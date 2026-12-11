@@ -1,5 +1,6 @@
 ---
 # qou-ugbb
+$schema: bean/1.0.0
 title: preload-registry.ts imports resolve outside the repo (worktree-fragile)
 status: completed
 type: task

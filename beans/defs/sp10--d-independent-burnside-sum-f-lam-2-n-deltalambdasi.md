@@ -1,5 +1,6 @@
 ---
 # sp10
+$schema: bean/1.0.0
 title: 'D [independent]: burnside Sum(f^lam)^2=n! (DeltaLambdaSignRule.lean:292)'
 status: completed
 type: task

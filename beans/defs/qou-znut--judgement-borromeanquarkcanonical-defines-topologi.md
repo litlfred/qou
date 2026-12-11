@@ -1,5 +1,6 @@
 ---
 # qou-znut
+$schema: bean/1.0.0
 title: 'JUDGEMENT: BorromeanQuark.canonical defines topological_mass to be the formula it then asserts'
 status: completed
 type: task

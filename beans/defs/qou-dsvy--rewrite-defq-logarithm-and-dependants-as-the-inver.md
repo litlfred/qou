@@ -1,5 +1,6 @@
 ---
 # qou-dsvy
+$schema: bean/1.0.0
 title: Rewrite def:q-logarithm and dependants as the inverse series of exp_q
 status: todo
 type: task

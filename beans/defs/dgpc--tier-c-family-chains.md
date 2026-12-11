@@ -1,5 +1,6 @@
 ---
 # dgpc
+$schema: bean/1.0.0
 title: 'Tier C: family chains — one chain drains many witnesses'
 status: todo
 type: task

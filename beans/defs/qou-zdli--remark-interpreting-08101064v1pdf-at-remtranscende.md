@@ -1,5 +1,6 @@
 ---
 # qou-zdli
+$schema: bean/1.0.0
 title: Remark interpreting 0810.1064v1.pdf at rem:transcendental-accounting
 status: completed
 pr: 8440

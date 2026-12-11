@@ -1,5 +1,6 @@
 ---
 # qou-mt4n
+$schema: bean/1.0.0
 title: 'S2 follow-up: make the hecke-gram schema contract actually execute'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-bwwr
+$schema: bean/1.0.0
 title: 'Research: heat-kernel time as RG time — sign of the colour one-loop coefficient'
 status: todo
 type: task

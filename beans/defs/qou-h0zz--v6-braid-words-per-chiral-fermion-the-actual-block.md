@@ -1,5 +1,6 @@
 ---
 # qou-h0zz
+$schema: bean/1.0.0
 title: 'V6: braid words per chiral fermion -- the actual blocker for T(t)'
 status: todo
 type: task
@@ -9,7 +10,7 @@ tags:
     - reorg-2026-10-04
     - 8f-open
 created_at: 2026-08-10T18:34:14Z
-updated_at: 2026-11-27T23:42:00Z
+updated_at: 2026-12-07T14:00:26Z
 parent: qou-8lxd
 ---
 
@@ -489,3 +490,28 @@ Owner card "Build the action via 2I". On the H^0(B,K) cone the reflection c acts
 Odd permutations reverse the cone orientation instead (det = sgn, all 120 checked).
 Scope-(a) negative: the cone chirality cannot see c. Open: the value of the sign bit; a
 cone with non-central c is not excluded. Keep this bean open.
+
+## 2026-12-05 — u and d words (PR #11730)
+Owner card "Derive separate u and d words". Current dictionary: no separate words; u, d share
+the generation-k B3 strand word, differ by K = q^{2T3}. Under word x weight masses,
+det M_u det M_d = (prod m_k)^2 (a square), so arg det M = 0 over an ordered ring (qou-3aii).
+Gap: no generation-3 up-type row in Table 4; without it the sign is not forced.
+
+## 2026-12-05 — open sign (PR #11805)
+
+The open sign is the overall sign of charge. Status unchanged on purpose: the user is deciding on a card.
+
+## 2026-12-05 — closed by owner ruling (sign convention)
+
+Owner tapped "Convention, close the gap" (2026-12-05 ~10:19Z): the overall sign of charge is the convention Q_e = −1. Gap closed as a convention, not a derivation. Y = 1/3 remains Conditional on class HyperchargeInputs (PR #11805).
+
+## 2026-12-05 — reopened
+
+Kept open: Q_e = −1 is recorded as the working convention, but the owner then asked whether the sign can be derived; that derivation is being explored in the Y = 1/3 thread (PR #11805).
+
+## 2026-12-05 — sign of hypercharge recorded as a convention (N41)
+
+PR #11805 (merged), `QOU.StandardModel.QuarkHyperchargeFromDeterminant`: the volume forms of V and W plus one neutral lepton fix −6Q̄·Q_e = 1 and every relative sign (hydrogen neutral). Reversing Y keeps every input and reverses every charge, so the sign of Y is the overall sign convention of charge. Owner card 2026-12-05 10:34Z, verbatim "A: convention tied to crossings". Recorded as named choice N41 (the electron, primal weights, has charge −1; tied to weights, not crossings, under Route A) in PR #11822 / issue #11820. The sign item of this bean is closed as a convention. Y = 1/3 stays Conditional (class `HyperchargeInputs`, no instance). The bean stays open for its other items (per-fermion braid words).
+
+## 2026-12-07 — inherits residual from closed beans
+qou-kl39 and qou-wqto were closed today (owner, thread "Derive the Standard Model scope"); their open remainder (word → slot bridge / Fock-space input) is tracked here.

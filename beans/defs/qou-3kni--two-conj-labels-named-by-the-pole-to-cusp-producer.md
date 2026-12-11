@@ -1,5 +1,6 @@
 ---
 # qou-3kni
+$schema: bean/1.0.0
 title: 'Two conj: labels named by the pole-to-cusp producers have no carrier -- and neither producer can be re-run here to fix the docstring'
 status: todo
 pr: 8283

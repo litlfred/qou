@@ -1,5 +1,6 @@
 ---
 # qou-v9cd
+$schema: bean/1.0.0
 title: 'Session: alien-calculus resurgence + covariance odd-moment (alien-calculus-resurgence-nvvezn)'
 status: completed
 type: task

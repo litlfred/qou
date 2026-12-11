@@ -1,5 +1,6 @@
 ---
 # qou-04ub
+$schema: bean/1.0.0
 title: Pre-register free-choice classifications for live open binding candidates, before outcomes
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-dr8m
+$schema: bean/1.0.0
 title: MFW lower bound for braid index from the corpus HOMFLY/Markov trace — settle 6_1 = 4 (flagged load-bearing by qou-xpgq)
 status: completed
 type: task

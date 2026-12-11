@@ -1,5 +1,6 @@
 ---
 # qou-brkp
+$schema: bean/1.0.0
 title: Verify & regenerate chi-*-at-q0-50dps family (--fresh 0.15197 vs cached 0.57517 deuteron tr_M discrepancy, qou-49vn)
 status: completed
 type: bug

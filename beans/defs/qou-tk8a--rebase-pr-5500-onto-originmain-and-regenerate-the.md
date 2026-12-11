@@ -1,5 +1,6 @@
 ---
 # qou-tk8a
+$schema: bean/1.0.0
 title: 'Rebase PR #5500 onto origin/main and regenerate the 4 corpus-wide audit witnesses'
 status: completed
 type: task

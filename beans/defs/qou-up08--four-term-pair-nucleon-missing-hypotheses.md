@@ -1,5 +1,6 @@
 ---
 # qou-up08
+$schema: bean/1.0.0
 title: four term pair nucleon missing hypotheses
 status: todo
 type: task

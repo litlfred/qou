@@ -1,5 +1,6 @@
 ---
 # qou-tiwv
+$schema: bean/1.0.0
 title: Cross-check KMJ-48-2-255.pdf at computations/probes/one_loop_ohtsuki_5_2_crosscheck_probe.py
 status: completed
 pr: 8404

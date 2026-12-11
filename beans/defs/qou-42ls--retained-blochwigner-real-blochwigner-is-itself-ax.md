@@ -1,5 +1,6 @@
 ---
 # qou-42ls
+$schema: bean/1.0.0
 title: 'RETAINED: blochWigner_real — blochWigner is itself axiom, no body to unfold'
 status: completed
 type: task

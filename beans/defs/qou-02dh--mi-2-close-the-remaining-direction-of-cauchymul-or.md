@@ -1,5 +1,6 @@
 ---
 # qou-02dh
+$schema: bean/1.0.0
 title: 'MI-2: close the remaining >= direction of cauchyMul_order (Laplace term selection under positivity)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-hjl0
+$schema: bean/1.0.0
 title: 'NS vector 3: Tao averaged-NS barrier audit of QOU regularity claims'
 status: todo
 type: task

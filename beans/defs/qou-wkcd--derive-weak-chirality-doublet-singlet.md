@@ -1,5 +1,6 @@
 ---
 # qou-wkcd
+$schema: bean/1.0.0
 title: 'Derive weak chirality (doublet L vs singlet R): |q|>1, quaternion sides, literature'
 status: todo
 type: task

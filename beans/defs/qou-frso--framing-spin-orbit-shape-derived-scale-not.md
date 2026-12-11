@@ -1,5 +1,6 @@
 ---
 # qou-frso
+$schema: bean/1.0.0
 title: 'Framing spin-orbit: the 2l+1 shape is derived, the scale is not'
 status: todo
 type: task
@@ -7,7 +8,7 @@ priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T00:00:00Z
-updated_at: 2026-11-29T10:23:57Z
+updated_at: 2026-12-05T10:20:00Z
 parent: qou-v2om
 ---
 
@@ -126,3 +127,12 @@ audit `docs/audits/2026-12-04-spin-orbit-strength-from-twist.md`, probe
 
 ## 2026-12-04 Dirac edge words (PR 11272, 3de7173f4)
 Reading R-D (iota_xi = log ribbon twist). Dirac letters keep braid + far commutation, break Hecke quadratic and inverse on all H3/H4 blocks. Only orbit-spin edge sigma^k carries l.s. xi-abs: C=-tau(k+2tau), D=-tau^2, mu=0.0945 (k=2); xi-rel mu=0. Gap: xi-abs 6/7 only at k_N 0.075..0.085 (not adopted); derived k_N=tau(1+tau)=0.115 gives 4/7. Open: the edge-energy unit (what sets k_N in hbar-omega); R-D itself not derived. Stays todo.
+
+## 2026-12-05 — edge-energy unit k_N: one log-energy unit fixes it at ħω, gap test fails (PR #11756, issue #11755)
+Preregistered (`computations/probes/edge_energy_unit/PREREGISTRATION.md`, 98f3d1b2f). Premise U-uniform: the corpus already converts the orbital log twist to energy as ħω·(−ln θ_l) (Test A), so with one unit the orbit–spin Dirac edge is in ħω and k_N = τ(1+τ) = 0.115, not free. S1 (undeformed oscillator + exact edge): 4/7. S2 (u_q(3) oscillator at q₀ + edge): C = −2τ(1+τ), D = −τ(1+2τ), μ = 1 + τ + O(τ²), 2/7 — the excluded R-J ratio returns. The 6/7 window would need a second unit 0.65–0.74 ħω; not proposed (selection). Scope (a). Open lead: Clifford action on the categorical Dirac operator (Lichnerowicz D²) as a separate l·s scale (RMF-type). Stays todo.
+
+## 2026-12-07 — sign test excludes the half for the shell term (PR #12953)
+On the detrended magic +-2 score the full C = -(q0-1) beats no shell term by 6.4 %; C/2 is 4.9 % worse than no shell term; C = 0 is 22 % worse. With D20 this retires the N43 half as a shell-term candidate. C = -(q0-1) itself is still a premise. Next derivation lead (literature: RMF, nucl-th/0502014; Ginocchio pseudospin): l.s strength = gradient of V - S over (2M - (V - S)), central well = V + S; in the oscillator limit C_sigma/hbar omega = kappa hbar omega/(4 M), kappa = Delta/Sigma. A derivation needs two separate corpus fields; test whether the edge and cell budgets (or ribbon twist vs cell well) are such a pair.
+
+## 2026-12-07 — Dirac tensor mapping (PR #12953, Lean QOU/Nuclear/ReebTensorSpinOrbitReading.lean, sorry-free)
+Reading f = (q-1) omega (Reeb cross term as a Moshinsky tensor at the well frequency) with c = -f sigma.L gives C = -2(q-1); the corpus C = -(q-1) holds iff f = (q-1) omega / 2. Sign test: 2C is worse than no shell term (12.83 vs 12.61 on magic +-2), C/2 too (13.27), C wins (11.91). The data bracket C; the factor 1/2 in the tensor frequency is the open premise. Stays todo.

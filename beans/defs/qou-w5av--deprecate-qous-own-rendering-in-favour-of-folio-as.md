@@ -1,5 +1,6 @@
 ---
 # qou-w5av
+$schema: bean/1.0.0
 title: Deprecate qou's own rendering in favour of folio-assistant justthepages
 status: completed
 type: feature

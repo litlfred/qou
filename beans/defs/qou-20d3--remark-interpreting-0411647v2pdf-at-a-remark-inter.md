@@ -1,5 +1,6 @@
 ---
 # qou-20d3
+$schema: bean/1.0.0
 title: Remark interpreting 0411647v2.pdf at a remark interpreting QOU.BraidsAndKnots.YoungDiagramKernel,…
 status: todo
 pr: 8449

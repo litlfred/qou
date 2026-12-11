@@ -1,5 +1,6 @@
 ---
 # qou-8qby
+$schema: bean/1.0.0
 title: 'GAP: braid-action-tensor.lean has 2 unproved diagram chases after Mathlib drift (was 5 errors)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-vn3a
+$schema: bean/1.0.0
 title: 'Session: q-NS in-QOU conditional reframing + gap-closing'
 status: scrapped
 type: epic

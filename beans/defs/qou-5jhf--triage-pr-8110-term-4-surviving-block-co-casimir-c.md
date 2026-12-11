@@ -1,5 +1,6 @@
 ---
 # qou-5jhf
+$schema: bean/1.0.0
 title: 'Triage PR #8110: Term 4: surviving-block co-Casimir C° on the radical quotient (Lean)'
 status: completed
 type: task

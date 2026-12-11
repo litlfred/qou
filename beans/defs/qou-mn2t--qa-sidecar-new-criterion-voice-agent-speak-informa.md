@@ -1,5 +1,6 @@
 ---
 # qou-mn2t
+$schema: bean/1.0.0
 title: 'QA-sidecar NEW criterion voice-agent-speak: informal agent vocab in prose/authorNotes (keystone, wire/wired, flip-flop, probe, sweep) per one-voice style guide'
 status: completed
 type: task

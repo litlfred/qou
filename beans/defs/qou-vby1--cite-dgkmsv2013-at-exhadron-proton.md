@@ -1,5 +1,6 @@
 ---
 # qou-vby1
+$schema: bean/1.0.0
 title: Cite [dgkmsv2013] at ex:hadron-proton
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-6ngr
+$schema: bean/1.0.0
 title: 'PC2: verify Riccati lower bound for pair data at fixed q — two-regime ODE probe (Biot-Savart → hyperbolic overlap)'
 status: completed
 type: task

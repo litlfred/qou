@@ -1,5 +1,6 @@
 ---
 # qou-wxe1
+$schema: bean/1.0.0
 title: Cite 9408099v1.pdf at prop:mi-sw-abelianisation
 status: completed
 type: task

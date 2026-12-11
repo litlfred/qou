@@ -1,5 +1,6 @@
 ---
 # qou-kdh5
+$schema: bean/1.0.0
 title: 'GAP: Peter–Weyl step 3 — Haar biorthogonality of L-eigenbases on dual components (Lean)'
 status: completed
 type: task

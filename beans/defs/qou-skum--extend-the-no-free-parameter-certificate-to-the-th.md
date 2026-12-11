@@ -1,5 +1,6 @@
 ---
 # qou-skum
+$schema: bean/1.0.0
 title: Extend the no-free-parameter certificate to the theta channel
 status: completed
 type: task

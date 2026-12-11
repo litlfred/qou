@@ -1,5 +1,6 @@
 ---
 # i8pt
+$schema: bean/1.0.0
 title: 'assess paper clarity: R-matrix = two-vortex S-matrix statement'
 status: completed
 type: task

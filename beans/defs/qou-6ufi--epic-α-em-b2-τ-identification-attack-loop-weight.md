@@ -1,5 +1,6 @@
 ---
 # qou-6ufi
+$schema: bean/1.0.0
 title: Α_EM B2 τ-identification attack (loop weight = Markov Gram at q₀)
 status: todo
 type: feature

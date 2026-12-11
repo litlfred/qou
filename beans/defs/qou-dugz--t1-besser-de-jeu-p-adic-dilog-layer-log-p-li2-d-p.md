@@ -1,5 +1,6 @@
 ---
 # qou-dugz
+$schema: bean/1.0.0
 title: 'T1: Besser-de Jeu p-adic dilog layer — log_p + Li2 + D_p, verify vs GSWZ printed (271)/(273)/(274)'
 status: todo
 type: task

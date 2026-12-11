@@ -1,5 +1,6 @@
 ---
 # qou-ph2s
+$schema: bean/1.0.0
 title: 'L4-1c(ii): smooth Riemann defect for phi(x)=log(2 sin x/x) — Lipschitz across the removable singularity at 0'
 status: completed
 type: task

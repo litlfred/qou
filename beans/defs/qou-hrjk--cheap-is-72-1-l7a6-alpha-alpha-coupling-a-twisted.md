@@ -1,5 +1,6 @@
 ---
 # qou-hrjk
+$schema: bean/1.0.0
 title: 'CHEAP: is 7^2_1 (L7a6, alpha-alpha coupling) a twisted Whitehead link (Murakami 3.3(8), Zheng)?'
 status: todo
 type: task

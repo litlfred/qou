@@ -1,5 +1,6 @@
 ---
 # qou-pgzo
+$schema: bean/1.0.0
 title: 'GAP: m_H — T(2,8) identification conjectural; RT level selection + invariant→mass map open; probes within 2×'
 status: todo
 pr: 8196

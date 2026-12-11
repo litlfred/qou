@@ -1,5 +1,6 @@
 ---
 # qou-dy2e
+$schema: bean/1.0.0
 title: Cite 1301.4504v4.pdf at rem:information-paradox-incompleteness
 status: completed
 type: task

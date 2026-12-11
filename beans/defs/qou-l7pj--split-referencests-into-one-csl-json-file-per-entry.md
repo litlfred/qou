@@ -1,5 +1,6 @@
 ---
 # qou-l7pj
+$schema: bean/1.0.0
 title: 'Bibliography: split references.ts into one CSL-JSON file per entry in a declared directory (each a Reference node), keep LaTeX/BibTeX output identical'
 status: completed
 type: feature

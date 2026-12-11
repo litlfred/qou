@@ -1,5 +1,6 @@
 ---
 # qou-hksc
+$schema: bean/1.0.0
 title: 'Session: 2026-11-23 PR Consolidation, L2 1-ppQ, SM/Eightfold, Lean KG & Repo Backlog Drain'
 status: in-progress
 type: epic

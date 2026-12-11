@@ -1,5 +1,6 @@
 ---
 # qou-agth
+$schema: bean/1.0.0
 title: 'Antigravity: download Thurston GT3M (full notes, at least Ch. 4 and 7) and ingest into library/'
 status: completed
 type: task

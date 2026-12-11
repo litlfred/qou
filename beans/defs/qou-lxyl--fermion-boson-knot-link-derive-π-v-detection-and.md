@@ -1,5 +1,6 @@
 ---
 # qou-lxyl
+$schema: bean/1.0.0
 title: 'fermion-boson-knot-link: derive π_V detection and spin statements'
 status: todo
 type: task

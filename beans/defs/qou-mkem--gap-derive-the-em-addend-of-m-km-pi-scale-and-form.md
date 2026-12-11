@@ -1,5 +1,6 @@
 ---
 # qou-mkem
+$schema: bean/1.0.0
 title: 'GAP: derive the m_K/m_pi EM addend (alpha/pi)*m_pi^2*(1+log(1+hbar_q)) -- scale and form are chosen, not derived'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-q3np
+$schema: bean/1.0.0
 title: 'Q3 NEGATIVE: no literature connects knot Stokes/DT data to decay observables — and integrality is a structural obstruction to A_omega -> S'
 status: completed
 type: task

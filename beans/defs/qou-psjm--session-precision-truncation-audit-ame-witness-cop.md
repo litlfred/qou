@@ -1,5 +1,6 @@
 ---
 # qou-psjm
+$schema: bean/1.0.0
 title: 'Session: precision-truncation audit — AME + witness-copy classes, HARD GATE wiring, drain queue'
 status: completed
 type: task

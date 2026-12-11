@@ -1,5 +1,6 @@
 ---
 # qou-2b62
+$schema: bean/1.0.0
 title: 'NF-P5: Multiplicative Taft/Frobenius tower norm vs 70.40x electron unit split and 211 ppb muon residual'
 status: completed
 type: task

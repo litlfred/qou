@@ -1,5 +1,6 @@
 ---
 # qou-sgav
+$schema: bean/1.0.0
 title: 'GAP: derive a β-vertex energy for the n–p cell (0.420 MeV under placement B)'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-zwzd
+$schema: bean/1.0.0
 title: 'B5d: Schur-element ↔ q-factorial connection (product formula relating ∏ Schur to [n]_q!). [track5]'
 status: completed
 type: task

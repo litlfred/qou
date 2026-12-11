@@ -1,5 +1,6 @@
 ---
 # qou-c3if
+$schema: bean/1.0.0
 title: 'PROVE(lean): exponent of convergence <= order (Hadamard PI-4), from Mathlib Jensen + counting'
 status: completed
 type: task

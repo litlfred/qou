@@ -1,5 +1,6 @@
 ---
 # qou-kzo1
+$schema: bean/1.0.0
 title: 10 more context-class sorries unswept — same shape as the 8 already refuted
 status: completed
 type: task

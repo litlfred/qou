@@ -1,5 +1,6 @@
 ---
 # qou-cdqu
+$schema: bean/1.0.0
 title: chi-sym-alt-closed-form.lean models 3 letter types; atom_braid_word_3A emits 4
 status: completed
 type: task

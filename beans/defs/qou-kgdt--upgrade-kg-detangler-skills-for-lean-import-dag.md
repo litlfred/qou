@@ -1,5 +1,6 @@
 ---
 # qou-kgdt
+$schema: bean/1.0.0
 title: 'Lean KG Stage 1: Upgrade KG & Detangler Skills (`content-graph`, `lean-mathlibext-curator`, `lean-kg-detangler.py`) and Map Full 4,545-File Lean Subgraph DAG'
 status: completed
 type: task

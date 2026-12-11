@@ -1,5 +1,6 @@
 ---
 # ptlm
+$schema: bean/1.0.0
 title: 'Read the uploaded Ptolemy papers: verify the novelty assessment, and price the Ptolemy route past the Gröbner ceiling'
 status: completed
 type: task

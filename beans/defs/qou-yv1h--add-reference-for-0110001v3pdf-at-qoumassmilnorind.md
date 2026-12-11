@@ -1,5 +1,6 @@
 ---
 # qou-yv1h
+$schema: bean/1.0.0
 title: Add reference for 0110001v3.pdf at QOU.Mass.MilnorIndeterminacyGate
 status: completed
 type: task

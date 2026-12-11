@@ -1,5 +1,6 @@
 ---
 # qou-p5zm
+$schema: bean/1.0.0
 title: Locate + handle Descartes epigraph in its content block (original French?)
 status: completed
 type: task

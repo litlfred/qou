@@ -1,5 +1,6 @@
 ---
 # qou-lwjc
+$schema: bean/1.0.0
 title: 'MILESTONE: close burnside (Σ_λ (f^λ)²=n!) via GNW hook-length + reindexing — core is ALREADY proved (SYTHookGNW.numSYTenum_mul_prodHooks); remaining = encoding-bridge wiring'
 status: completed
 type: epic

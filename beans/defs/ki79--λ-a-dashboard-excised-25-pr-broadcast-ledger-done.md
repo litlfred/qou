@@ -1,5 +1,6 @@
 ---
 # ki79
+$schema: bean/1.0.0
 title: 'λ_A: dashboard excised + 25-PR broadcast + ledger (DONE pending merge)'
 status: completed
 type: task

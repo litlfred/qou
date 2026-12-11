@@ -1,5 +1,6 @@
 ---
 # qou-y3x4
+$schema: bean/1.0.0
 title: '§3b-cond rule 2 is unchecked: conditional_on_class opens no downstream Lean'
 status: todo
 type: task

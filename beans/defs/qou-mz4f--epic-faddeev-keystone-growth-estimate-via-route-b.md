@@ -1,5 +1,6 @@
 ---
 # qou-mz4f
+$schema: bean/1.0.0
 title: 'EPIC: Faddeev keystone growth estimate via Route B (product-norm, no contour integration)'
 status: completed
 type: epic

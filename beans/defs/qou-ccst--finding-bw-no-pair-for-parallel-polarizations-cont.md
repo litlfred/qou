@@ -1,5 +1,6 @@
 ---
 # qou-ccst
+$schema: bean/1.0.0
 title: 'FINDING: BW ''no pair for parallel polarizations'' contradicts tree-level QED'
 status: todo
 type: task

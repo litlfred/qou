@@ -1,5 +1,6 @@
 ---
 # qou-prop3b
+$schema: bean/1.0.0
 title: 'CORRECTED: 34 propagation violators, not ~150 — my screen inverted the answer; 9 platform scripts unrunnable'
 status: todo
 type: task

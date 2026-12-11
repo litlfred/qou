@@ -1,5 +1,6 @@
 ---
 # qou-cdmr
+$schema: bean/1.0.0
 title: 'Lean: general one-generator Hecke collapse with explicit recursion'
 status: completed
 type: task

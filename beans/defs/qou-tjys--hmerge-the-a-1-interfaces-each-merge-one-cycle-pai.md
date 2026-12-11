@@ -1,5 +1,6 @@
 ---
 # qou-tjys
+$schema: bean/1.0.0
 title: 'hmerge: the A-1 interfaces each merge one cycle pair -- discharge ClassicalTraceFloor''s second stated hypothesis'
 status: todo
 pr: 8197

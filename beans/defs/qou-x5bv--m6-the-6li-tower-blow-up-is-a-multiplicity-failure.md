@@ -1,5 +1,6 @@
 ---
 # qou-x5bv
+$schema: bean/1.0.0
 title: 'M6: the 6Li tower blow-up is a MULTIPLICITY failure, not only a period-growth one — bounded cumulant energies still blow up 6.27x'
 status: todo
 pr: 8314

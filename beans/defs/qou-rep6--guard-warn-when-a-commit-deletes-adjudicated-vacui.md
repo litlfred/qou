@@ -1,5 +1,6 @@
 ---
 # qou-rep6
+$schema: bean/1.0.0
 title: 'GUARD: warn when a commit deletes adjudicated vacuity-ledger verdicts'
 status: completed
 type: task

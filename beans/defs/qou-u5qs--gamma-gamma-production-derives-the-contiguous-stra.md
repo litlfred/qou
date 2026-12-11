@@ -1,5 +1,6 @@
 ---
 # qou-u5qs
+$schema: bean/1.0.0
 title: gamma-gamma production DERIVES the contiguous strand layout, uniquely — and that is why there is no 3-cell
 status: todo
 type: task
@@ -7,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-14T19:44:28Z
-updated_at: 2026-11-29T10:25:24Z
+updated_at: 2026-12-05T09:27:23Z
 parent: qou-v2om
 ---
 
@@ -502,3 +503,169 @@ The owner ruled that the γγ selection rule also covers the nuclear bond letter
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+## 2026-12-05 — handover: the #7418 closure LANDED as code, and this bean never recorded it
+
+Session `3a18ea13` (opened 2026-09-14, resumed twice, archiving now). This entry
+exists because of a **record gap, not new work**: the arc's closing results are on
+`main` and have been since 2026-11-20, while this bean's substantive history stops
+at the 2026-09-15 entry above (which is the #7396 half, R5 + three corrections).
+
+### What landed, and where it is now
+
+PR #7418 was **closed without merging** on 2026-11-19T00:22Z, nine minutes after
+its content was ported onto main by another route — `18087beff29` *"Port #7418
+onto main: the single-crossing chain factorizes"* (authored 00:13Z on a sibling
+branch, merged to main 2026-11-20). All four artifacts are live:
+
+| artifact | path on main |
+|---|---|
+| the Lean result | `folio/quantum-observable-universe/lean/HeckeTemperleyLieb/SingleCrossingChainFactorizes.lean` (relocated from `QOU/MathlibExt/` by the `qou-lref` consolidation `559a7210bf5`, 2026-11-24) |
+| the closing audit | `docs/audits/2026-09-15-the-chain-factorizes-and-route-b-closes.md` |
+| the normalisation probe | `computations/onedim/cross_term_normalisation_threshold_probe.py` |
+| the measurement probe | `computations/onedim/production_word_cross_term_probe.py` |
+
+The port **deliberately did not carry the branch's `.beans/` edits** ("beans are
+now branch-mounted"), which is exactly why this entry is needed. `tr_chainWord`
+now has **5 consumers** on main (`MarkovAxiomsPrimitive`, `MarkovTraceProduct`,
+`OcneanuChainFactorisation`, `SingleCrossingChainFactorizes`,
+`QOU/MassTheory/ChainWordJonesClosures`), so the result is load-bearing rather
+than ornamental.
+
+### What is LIVE
+
+**R12 — the chain trace factorizes exactly; the three-body cumulant vanishes
+identically.** `three_body_cumulant_vanishes`, stated division-free so it holds
+over a bare `CommRing`. Derived from `DisjointBlockMultiplicative` via
+`singleCrossingJoin_of_disjointBlock` — a three-tactic proof, no new hypothesis
+anywhere in the file — and composed to `TowerSpan` by
+`singleCrossingJoin_of_towerSpan`. Explicitly unaffected by the 2026-11-15
+re-scope, which exempts "Lean results stated for generic bond weights"; this one
+is stated for a generic `MarkovTrace` tower.
+
+**R10's normalisation RELATION.** `Z = tr_M(W_atom)/tr_free`, so a numerator
+deviation `Δ` is a ratio deviation `X = Δ/tr_free`, and the route-(b) threshold in
+trace units is `tr_free·|b₃|`. That is word-independent algebra and survives.
+
+**C8 — a retraction worth keeping.** The brief for the Lean file asserted the
+single-crossing join does *not* follow from the disjoint-block law plus
+stabilisation. False: the law is `∀ n, …`, and grouping `a · gₘ` into one left
+factor puts it in `H_{m+1}`, where the law applies. The corpus had already made
+the identical error one level down (`TwoSidedMarkov`, retracted 2026-09-07).
+Generalisable form: *"this cannot be derived from X" is a claim about a proof
+attempt, not about X.*
+
+**C9 — an upstream over-reach, left in place.** `UrsellPartitionFunctionB3`
+grounds `Z_S = ∏_e f_e` on `tr_stabWord_eq_prod_tr`, whose hypothesis is the
+**ascending-word** condition; the production word fails it (a nucleon's sequence
+`[0,1,0,1,0,1,0,0,1,0,0]` attains maximal level four times). That file covers the
+gap by measurement ("to 1e-40") in the same breath, so nothing there is wrong —
+what was missing was a theorem for the word actually used, which `tr_chainWord`
+now is.
+
+### What is SUPERSEDED — by the 2026-11-15 γγ re-scope above, not by any error
+
+**R11, the six measurements** (²H/³H/³He × proton/muon, in `H₆` and `H₉`;
+`tr_M(W_atom) = tr_free·∏(z+d_e)` to every printed digit, rel. dev. 2.56e-61 …
+9.17e-61) were taken on `atom_braid_word_3A`. Per the re-scope these are "a record
+of a superseded word, not a current result."
+
+**R10's two threshold NUMBERS** fall the same way, and this bean should say so
+explicitly because the landed audit's scope note names only R11: the thresholds
+³H **0.0416666246879** and ³He **0.0358421011448** are `tr_free·|b₃|` computed
+from that word's `tr_free` and the `b₃` magnitudes −0.293278112721 / −0.190468485549.
+The relation survives; these two figures do not. (The ~1 ppm proximity of the ³H
+threshold to `1/24` was recorded in the probe as an explicit NON-claim and should
+stay one.)
+
+### Open, as of today
+
+1. **`TowerSpan` is still unproved, and is still the single blocker.** Measured on
+   main today: `DisjointBlockTraceLaw.lean` **still carries "Nothing here derives
+   the bond product"**, and the phrase appears in four files including
+   `SingleCrossingChainFactorizes.lean` itself. So R12 remains a **reduction, not a
+   closure** — per "Axiomatization is NOT a Proof" the bond product is still not
+   unconditionally derived; what the arc bought is that the cross-term question is
+   no longer independent, it collapses into one classical structure theorem
+   (`H_{n+1}` is generated by `H_n` and `g_n`), absent from Mathlib rather than
+   mathematically unknown. **This is the recommended next step** and its value has
+   gone UP, not down: `DisjointBlockMultiplicative` had a handful of consumers in
+   September and has **16** on main today, so proving `TowerSpan` would convert a
+   correspondingly larger body of conditional results to unconditional.
+2. **The satisfiability witness is degenerate**, and that is machine-checked rather
+   than asserted (`disjointBlock_of_shifted_le_bot`): `unitMarkovTrace`'s algebra is
+   `R` where `⊥ = ⊤`, so the law holds by linearity and exercises none of what it
+   asserts. No better witness exists while Mathlib has no Hecke tower.
+3. **A semantic necessity check was never run** — a model where the law fails and
+   the conclusion fails with it. Necessity rests on 8 mutants (8/8 red, M8/M9
+   isolating the level choice) plus satisfiability plus trivial-inhabitation. There
+   is a pen-and-paper argument that no small model can work; it is **not** a machine
+   check and must not be quoted as one.
+4. **⁴He was never measured** — `H₁₂` (blocks to dim 132) did not complete in 28 min
+   at 60 dps. Moot for R12, which covers chains of any length; and the measurement
+   would now need a γγ-selected word anyway, per item 5.
+5. **The R11 redo needs a γγ-selected word per nucleus** (PR #7876 per the
+   2026-11-15 entry). Not this session's to do.
+6. **Two items from the 2026-09-14 audit's §7 are untouched**: the `LinearLayout`
+   bridge lemma (joining `GammaGammaForcesTheLayout` to `NoThreeCellOnTheChain` in
+   type rather than prose), and `vertexStrands` as a theorem about
+   `GammaGammaWordSelection.vertex`.
+
+### Not claimed
+
+This entry is a record, not a claim — the bean's claim was released 2026-11-29 and
+stays released. Bean stays **open**: items 1–3 and 6 are live, and per the
+owner ruling of 2026-09-06 a bean whose subject includes open conjectures is not
+closed.
+
+Superseded branch, preserved per the never-delete rule and needed by nothing:
+`claude/trusting-planck-wncjcc` @ `02d2a7e39a` (11,603 commits behind main).
+
+
+### 🛑 Correction to item 1 above, made in the same session, before pushing
+
+Item 1 says "`TowerSpan` is still unproved, and is still the single blocker" and
+recommends proving it. **Both halves are right and the mechanism is stale** — the
+corpus-grep that found the live carriers is what caught it, which is the whole
+reason that check is STRICT.
+
+`TowerSpan` was **reduced one link further on 2026-09-07**, two days after this
+arc's Lean landed and three months before this entry:
+`HeckeTemperleyLieb/TowerSpanReduction.lean` carries `SandwichReduces B m` — a
+claim about one element *shape* (`∀ c ∈ B, g m · c · g m ∈ B + span(sandwich B m)`)
+rather than about every element of every filtration step — and discharges
+`towerSpan_of_sandwichReduces`, plus `disjointBlock_of_sandwichReduces` directly.
+So R12's hypothesis now reduces to `SandwichReduces`, not to `TowerSpan`.
+
+**The blocker did not go away; it moved down one link and kept its shape.** That
+file's own docstring, measured on main today: *"`SandwichReduces` is not proved for
+any tower with a growing filtration"*, citing §"Axiomatization is NOT a Proof" —
+*a reduction between two unproved statements is not a proof* — and noting that the
+only witness has a **constant** filtration, with `towerSpan_of_constant` satisfying
+`TowerSpan` for reasons unrelated to the mathematics. That is **item 2 of this
+entry one level up**: a constant filtration is the `⊥ = ⊤` degeneracy, same defect,
+same reason (Mathlib has no Hecke tower).
+
+**So do not open a bean to "prove `TowerSpan`" — two live carriers already own
+this, and neither is mine to claim:**
+
+- **`qou-301d`** [todo] *"GAP: formalize Jones/Markov-trace multiplicativity under
+  connected sum"* — owns the reduction; its 2026-09-07 entry is where
+  `TowerSpanReduction` is recorded, including `towerSpan_involution` deriving
+  `TowerSpan` from commutativity plus the involution relation.
+- **`qou-0fmb`** [todo] *"PLAN: wire IwahoriHecke algebra to the BraidedTower
+  theorem (#7153)"* — owns what is now the actual next step. Its measured gap:
+  *"grep of `IwahoriHecke/` for `OcneanuTrace`/`MarkovTrace R A`/`BraidedTower`/
+  `TowerSpan` is EMPTY. The concrete algebra is not wired to the abstract
+  framework."* The concrete side already has the `H_{n+1} = H_n ⊕ H_n g_n H_n`
+  structure sorry-free (`HeckeCoset.lean`, bean `qou-uoal`, completed) — which is
+  precisely the classical structure theorem item 1 called "absent from Mathlib".
+
+**Restated next step, for whoever picks this up:** the win is not a fresh proof of
+an abstract structure theorem. It is **`qou-0fmb` S1** — build a single `R`-algebra
+carrying `g : ℕ → A` and a *growing* `H : ℕ → Subalgebra` out of the IwahoriHecke
+type-A tower, which is the one thing that would let `SandwichReduces` be proved
+against a non-degenerate filtration and so discharge R12, the disjoint-block law
+and its 16 consumers at once. The value argument in item 1 stands unchanged and
+is the reason to do it.

@@ -1,5 +1,6 @@
 ---
 # qou-khac
+$schema: bean/1.0.0
 title: Two muon q0 values in circulation, differing at 3.15e-12
 status: scrapped
 type: task

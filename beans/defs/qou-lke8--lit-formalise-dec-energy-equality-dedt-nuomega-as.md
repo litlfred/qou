@@ -1,5 +1,6 @@
 ---
 # qou-lke8
+$schema: bean/1.0.0
 title: 'Lit-formalise: DEC energy equality dE/dt = -nu*Omega as content block (q-NS)'
 status: todo
 type: task

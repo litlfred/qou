@@ -1,5 +1,6 @@
 ---
 # qou-7zob
+$schema: bean/1.0.0
 title: 'NN sector: open the ell/space index -- a flavour-only interface CANNOT split 3S1 from 1S0, proved degenerate'
 status: todo
 type: task

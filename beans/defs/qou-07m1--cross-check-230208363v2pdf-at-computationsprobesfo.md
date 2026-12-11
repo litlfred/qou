@@ -1,5 +1,6 @@
 ---
 # qou-07m1
+$schema: bean/1.0.0
 title: Cross-check 2302.08363v2.pdf at computations/probes/fourone_stokes_series_selfcheck.py
 status: completed
 pr: 8298

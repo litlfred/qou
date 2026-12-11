@@ -1,5 +1,6 @@
 ---
 # qou-91r5
+$schema: bean/1.0.0
 title: 'qou-scene: qou-scene/v1 types, schema, status validator'
 status: in-progress
 type: feature

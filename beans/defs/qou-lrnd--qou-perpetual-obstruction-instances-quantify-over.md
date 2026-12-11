@@ -1,5 +1,6 @@
 ---
 # qou-lrnd
+$schema: bean/1.0.0
 title: QOU perpetual-obstruction instances quantify over p but conclude about a constant
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-r111
+$schema: bean/1.0.0
 title: 'WALL: geodesic existence + uniqueness in H3 (HypMinimizerUnique conjecture)'
 status: todo
 type: task

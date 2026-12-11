@@ -1,5 +1,6 @@
 ---
 # qou-h8yc
+$schema: bean/1.0.0
 title: 'W9: B2 angle-structure LP <-> confinement SDP dual dictionary (GHHR Prop A.3)'
 status: completed
 type: task

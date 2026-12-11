@@ -1,5 +1,6 @@
 ---
 # qou-9q4h
+$schema: bean/1.0.0
 title: 'Three importers are broken on main: unsupported format string passed to mpf.__format__'
 status: completed
 type: bug

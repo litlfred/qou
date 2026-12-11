@@ -1,5 +1,6 @@
 ---
 # qou-snpr
+$schema: bean/1.0.0
 title: 'The brick that supplies the Stirling constant: prod_{j=1}^{N-1} 2 sin(j pi/N) = N'
 status: completed
 type: task

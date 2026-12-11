@@ -1,5 +1,6 @@
 ---
 # qou-6ccl
+$schema: bean/1.0.0
 title: '[CONTENT C4] Split the 3,653 sidecars'
 status: todo
 type: feature

@@ -1,5 +1,6 @@
 ---
 # qou-7vm4
+$schema: bean/1.0.0
 title: 'alpha_k_per_force_assembly bypasses q_parameter: manifest says ideal_muon, code imports q_at directly (proton), and the except-fallback silently picks muon if the import fails'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qanm
+$schema: bean/1.0.0
 title: 'Mature keystone: TwoFiltrationBridge (II-depth <-> GB-depth via e_lambda)'
 status: completed
 type: task

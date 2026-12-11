@@ -1,5 +1,6 @@
 ---
 # qou-xpwx
+$schema: bean/1.0.0
 title: 'The sub-affine (true max-contact) shape: does it carry a surface term, and is the corpus''s max-contact edge set really uncovered by the affine exclusion?'
 status: completed
 type: task

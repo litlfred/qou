@@ -1,5 +1,6 @@
 ---
 # qou-qh7s
+$schema: bean/1.0.0
 title: 'E (MECHANICAL): land MarkovTrace general-n instance via Ocneanu cyclicity bricks (#4126/#4110) — unblock TauFunctorReduction F-laws'
 status: completed
 type: task

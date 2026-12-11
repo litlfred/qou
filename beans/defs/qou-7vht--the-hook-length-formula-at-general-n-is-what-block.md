@@ -1,11 +1,12 @@
 ---
 # qou-7vht
+$schema: bean/1.0.0
 title: The hook length formula at general n is what blocks finrank(H_n/rad) = catalan(n+1) — NOT the Catalan combinatorics (qou-7wf6 already closed that)
-status: todo
+status: completed
 type: task
 priority: normal
 created_at: 2026-09-27T05:30:10Z
-updated_at: 2026-11-22T21:59:12Z
+updated_at: 2026-12-07T13:33:48Z
 parent: qou-0cyu
 ---
 
@@ -416,3 +417,6 @@ been corrected in this pass (corpus-derived; the deciding artifact is the theore
 
 **Status left `todo` deliberately** — bridge 2 is still open, so the bean's subject is not
 closed. Only the blocker's identity changed: research-grade → mechanical.
+
+## 2026-12-07 — triage (thread "Build the Lean and Mathlib foundations", milestone qou-rtxm)
+Measured on main e38f29984 (2026-12-07). Done: BraidKnotOctonion/TraceQuotCatalan.lean `finrank_traceQuot_eq_catalan` (two-row HLF suffices), restated over any char-0 field in TraceQuotGeneric.lean; general-n HLF is also proved (`SYTEnum.numSYTenum_mul_prodHooks`, BraidKnotOctonion/HookLengthFormula.lean). The isomorphism with TL is JimboKernelGeneric (see qou-cf3m).

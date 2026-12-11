@@ -1,5 +1,6 @@
 ---
 # qou-0nrt
+$schema: bean/1.0.0
 title: 'Session: q-stochastic phase space from the LP-dual shadow prices — corpus analysis, gaps, downstream impact (owner 2026-09-16)'
 status: completed
 type: task

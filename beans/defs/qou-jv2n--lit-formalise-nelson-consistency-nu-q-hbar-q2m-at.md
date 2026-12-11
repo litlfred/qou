@@ -1,5 +1,6 @@
 ---
 # qou-jv2n
+$schema: bean/1.0.0
 title: 'Lit-formalise: Nelson consistency nu_q = hbar_q/(2m) at m=1 as content block'
 status: todo
 type: task

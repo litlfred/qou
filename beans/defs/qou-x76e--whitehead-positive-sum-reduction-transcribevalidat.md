@@ -1,5 +1,6 @@
 ---
 # qou-x76e
+$schema: bean/1.0.0
 title: 'Whitehead positive-sum reduction: transcribe+VALIDATE Habiro colored-Jones vs exact ⟨W⟩_N (state-sum tensor-cut ruled out; needs cyclotomic expansion)'
 status: completed
 type: task

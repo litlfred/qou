@@ -1,5 +1,6 @@
 ---
 # qou-x78p
+$schema: bean/1.0.0
 title: 'Dangling references: 82 lean.ref / label refs, 86 broken relative links, 12 missing computation scripts, 4 missing citation keys'
 status: todo
 type: task

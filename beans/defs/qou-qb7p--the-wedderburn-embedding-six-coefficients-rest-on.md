@@ -1,5 +1,6 @@
 ---
 # qou-qb7p
+$schema: bean/1.0.0
 title: The Wedderburn embedding six coefficients rest on is opaque, axiom-bearing, and the wrong shape
 status: completed
 type: task

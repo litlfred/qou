@@ -1,5 +1,6 @@
 ---
 # qou-gr3t
+$schema: bean/1.0.0
 title: 'GAP: general-A bond factorisation for the canonical NON-monotone word — Lean for disjoint nucleon blocks with interior bond crossings (A1 measured it exact at n = 9; MarkovBondFactor general case needs the cross-level Markov axiom)'
 status: completed
 type: task

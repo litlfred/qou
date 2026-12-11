@@ -1,5 +1,6 @@
 ---
 # qou-8plu
+$schema: bean/1.0.0
 title: 'canonical-mass guard: reach --strict green and wire into CI (2 .md hits + no workflow)'
 status: completed
 type: task

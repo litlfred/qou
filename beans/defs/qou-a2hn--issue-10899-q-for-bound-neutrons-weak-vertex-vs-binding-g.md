@@ -1,5 +1,6 @@
 ---
 # qou-a2hn
+$schema: bean/1.0.0
 title: 'Issue #10899: Q_β for bound neutrons: weak vertex vs binding gap (³H, ¹⁴C)'
 status: completed
 type: task

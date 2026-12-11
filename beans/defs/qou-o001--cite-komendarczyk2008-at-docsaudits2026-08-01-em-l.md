@@ -1,5 +1,6 @@
 ---
 # qou-o001
+$schema: bean/1.0.0
 title: Cite [komendarczyk2008] at docs/audits/2026-08-01-em-linking-reads-round1.md
 status: completed
 type: task

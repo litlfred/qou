@@ -1,5 +1,6 @@
 ---
 # qou-1pig
+$schema: bean/1.0.0
 title: The pair layer is a LINEAR RAMP in neutron count, not an isospin structure — B_nn > B_pn > B_pp is backwards
 status: todo
 pr: 8205

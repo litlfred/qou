@@ -1,5 +1,6 @@
 ---
 # thmb
+$schema: bean/1.0.0
 title: Picard–Lefschetz / thimble route to the 5₂ volume conjecture — literature + feasibility
 status: todo
 type: task

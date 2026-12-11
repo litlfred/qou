@@ -1,5 +1,6 @@
 ---
 # qou-ssz6
+$schema: bean/1.0.0
 title: 'RESULT: Q = q0^2 is a fugacity -- the temperature is structurally absent, so A1 dies'
 status: completed
 type: task

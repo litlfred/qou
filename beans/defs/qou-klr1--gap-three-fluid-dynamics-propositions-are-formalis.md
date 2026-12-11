@@ -1,5 +1,6 @@
 ---
 # qou-klr1
+$schema: bean/1.0.0
 title: 'GAP: three fluid-dynamics propositions are formalised twice and the LIBRARY copy is the vacuous one (§0a inverted)'
 status: completed
 type: task

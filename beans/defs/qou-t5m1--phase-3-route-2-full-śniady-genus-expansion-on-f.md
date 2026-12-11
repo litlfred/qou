@@ -1,5 +1,6 @@
 ---
 # qou-t5m1
+$schema: bean/1.0.0
 title: 'Phase 3 route 2: full Śniady genus expansion on (f^λ)^3-biased measure'
 status: scrapped
 type: task

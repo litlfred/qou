@@ -1,5 +1,6 @@
 ---
 # qou-0yy2
+$schema: bean/1.0.0
 title: 'Z1: campaign audit doc — surreal-bridge program ledger (10 merged PRs + probe findings + open remainder)'
 status: completed
 type: task

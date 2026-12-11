@@ -1,5 +1,6 @@
 ---
 # qou-fdjp
+$schema: bean/1.0.0
 title: 'MEASURED: the proton re-pin moves binding by 128 ppb; the binding error is 21-226% — R2 cannot be the cause'
 status: todo
 type: task

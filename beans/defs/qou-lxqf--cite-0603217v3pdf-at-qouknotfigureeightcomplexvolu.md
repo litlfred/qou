@@ -1,5 +1,6 @@
 ---
 # qou-lxqf
+$schema: bean/1.0.0
 title: Cite 0603217v3.pdf at QOU.Knot.FigureEightComplexVolume (docstring) and docs/audits/2026-07-26-sd…
 status: completed
 type: task

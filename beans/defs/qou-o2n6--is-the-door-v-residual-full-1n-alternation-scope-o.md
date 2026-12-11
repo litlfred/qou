@@ -1,5 +1,6 @@
 ---
 # qou-o2n6
+$schema: bean/1.0.0
 title: Is the Door-v residual full (-1)^n alternation? Scope of twoOp_residual_kills_residue against conj:c1-ggm-bar-parity-faces
 status: completed
 type: task

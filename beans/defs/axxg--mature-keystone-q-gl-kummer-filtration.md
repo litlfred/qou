@@ -1,5 +1,6 @@
 ---
 # axxg
+$schema: bean/1.0.0
 title: 'Mature keystone: q_gl_kummer_filtration'
 status: completed
 type: task

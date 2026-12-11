@@ -1,5 +1,6 @@
 ---
 # qou-aiyd
+$schema: bean/1.0.0
 title: Remark interpreting [bufetov2020] at rem:hecke-markov-interpretation
 status: todo
 type: task

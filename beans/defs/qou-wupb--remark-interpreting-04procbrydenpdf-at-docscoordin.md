@@ -1,5 +1,6 @@
 ---
 # qou-wupb
+$schema: bean/1.0.0
 title: Remark interpreting 04procbryden.pdf at docs/coordination/s5-so3-keystone.md
 status: completed
 type: task

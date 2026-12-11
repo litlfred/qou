@@ -1,5 +1,6 @@
 ---
 # qou-nk3h
+$schema: bean/1.0.0
 title: term4 Frobenius co-Casimir reads a witness that has NEVER existed — two producers silently fall back to a constant
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-9y43
+$schema: bean/1.0.0
 title: 'GAP: alpha_EM residual is the uncomputed 2-loop c2 ~ -9.4e-4 (RT phase-2 EmFermionLoop)'
 status: completed
 type: task

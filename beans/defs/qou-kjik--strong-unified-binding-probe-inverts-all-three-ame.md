@@ -1,5 +1,6 @@
 ---
 # qou-kjik
+$schema: bean/1.0.0
 title: strong_unified_binding_probe inverts all three AME anchors and its verdict claims 1ppq; mba-step09b cites it as where B_unified lives
 status: completed
 type: bug

@@ -1,5 +1,6 @@
 ---
 # yd2z
+$schema: bean/1.0.0
 title: FIX prop:skein-generation — genuinely fails to compile (real parse errors, not stale)
 status: completed
 type: task

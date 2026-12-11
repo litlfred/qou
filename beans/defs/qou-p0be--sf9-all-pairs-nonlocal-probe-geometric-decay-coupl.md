@@ -1,5 +1,6 @@
 ---
 # qou-p0be
+$schema: bean/1.0.0
 title: 'SF9: all-pairs nonlocal probe — geometric-decay couplings to every lower rung (closest shell image of full NS triads) + N-source Lean generalization (epic qou-a3n3)'
 status: completed
 type: task

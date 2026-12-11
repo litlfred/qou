@@ -1,5 +1,6 @@
 ---
 # qou-7lio
+$schema: bean/1.0.0
 title: 'GAP: eightfold chapter has no baryon-octet, vector-nonet, equal-spacing/Omega-minus, U-spin blocks'
 status: completed
 type: task

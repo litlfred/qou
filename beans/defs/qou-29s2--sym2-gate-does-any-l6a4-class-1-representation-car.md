@@ -1,5 +1,6 @@
 ---
 # qou-29s2
+$schema: bean/1.0.0
 title: 'Sym2 gate: does any L6a4 class-1 representation carry the flavour triple'
 status: todo
 type: task

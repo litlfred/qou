@@ -1,5 +1,6 @@
 ---
 # qou-py7e
+$schema: bean/1.0.0
 title: 'GAP: lake-cache/qou-v4-24-0-new olean set is incomplete (missing Mathlib.Algebra.Module.LinearMap.Polynomial)'
 status: completed
 type: task

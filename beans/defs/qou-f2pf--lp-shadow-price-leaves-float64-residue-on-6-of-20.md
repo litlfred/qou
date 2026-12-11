@@ -1,5 +1,6 @@
 ---
 # qou-f2pf
+$schema: bean/1.0.0
 title: lp_shadow_price leaves float64 residue on 6 of 20 blocks its docstring says it zeroes
 status: completed
 pr: 8186

@@ -1,5 +1,6 @@
 ---
 # qou-vudb
+$schema: bean/1.0.0
 title: 'Level-3 charge asymmetry cannot inherit level-4 symmetry: wrong A-scaling, and no fixed block to restrict to'
 status: completed
 type: task

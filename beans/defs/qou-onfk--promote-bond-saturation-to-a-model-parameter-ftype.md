@@ -1,5 +1,6 @@
 ---
 # qou-onfk
+$schema: bean/1.0.0
 title: 'Promote bond saturation to a model parameter: f(type, coordination) as the natural relaxation'
 status: todo
 type: task

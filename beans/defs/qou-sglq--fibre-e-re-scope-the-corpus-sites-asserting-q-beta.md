@@ -1,5 +1,6 @@
 ---
 # qou-sglq
+$schema: bean/1.0.0
 title: 'FIBRE-E: re-scope the corpus sites asserting Q_beta bar-oddness as established -- the supporting quantity is not computable'
 status: todo
 type: task

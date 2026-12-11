@@ -1,5 +1,6 @@
 ---
 # qou-5wng
+$schema: bean/1.0.0
 title: 'GAP: atom_bond_dimension_measure.row_tail — premise false under D, float64 q0 cast, and it never ran'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-8vou
+$schema: bean/1.0.0
 title: 'B2 sub-piece (ii): equivariance ⇒ τ(Markov)∝Hodge conditional reduction'
 status: completed
 type: task

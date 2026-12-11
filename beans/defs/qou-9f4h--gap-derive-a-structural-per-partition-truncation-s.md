@@ -1,11 +1,12 @@
 ---
 # qou-9f4h
+$schema: bean/1.0.0
 title: 'GAP: derive a structural per-partition truncation selector lambda -> k_lambda, or prove none exists (the rule in the compute is FITTED)'
 status: todo
 type: task
 priority: normal
 created_at: 2026-10-10T18:19:11Z
-updated_at: 2026-11-29T10:24:42Z
+updated_at: 2026-12-07T07:10:00Z
 parent: b9cj
 ---
 
@@ -473,3 +474,46 @@ same defect class one file over: `closed_form_tau_M.py:79` restates a conditiona
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-07 — new machinery that may unlock this (bean scan)
+
+Thread "Scan beans for newly tractable compute wins", 2026-12-07. A match, not a result: nothing below was run.
+
+`LocalityRenewal.lean` (PR #12649): `slot_renewal` gives f_{N+j}(x) = f_N(x) + f_j(q^{-2N} x) and `observation_renewal` gives the remainder beyond radius N as the same law scaled by rho^N. If k_lambda is a depth cut-off of this slot, the remainder is a known computation, so the infinite-depth value can be computed and no per-partition selector is needed. Check first that the brane-tower k_lambda is this slot depth.
+
+## 2026-12-07 — claimed: renewal test (issue #12699, branch claude/klambda-renewal)
+
+Claimed by thread "Replace the fitted k_λ selector with renewal". Preregistered in
+`docs/audits/2026-12-07-klambda-renewal-prereg.md` before any proof. Proving H1–H3 in
+`MTower/TruncationRenewal.lean`. Predicted: renewal gives the k = ∞ value exactly but no
+finite k; removing the fitted rule then means k = ∞, an owner decision.
+
+## 2026-12-07 — results: renewal (PR #12705) and the pressure depth (PR #12721)
+
+- Renewal (Lean, commutative ring + one T2 limit step): the k-cut is exactly a renewal depth,
+  the infinite-depth value is exact, and every finite cut is Φ(z)/Φ(q^{-k}z). Renewal supplies
+  no finite k. Owner tapped "Merge proofs only (PR 12705)"; the fitted rule stays, labelled a fit.
+- Pressure depth k⋆ = q/(q−1) (mean renewal depth, Σ j q^{-j} = 1/P), preregistered in
+  e89edecc4: fails, towers ~1e6 for D/T/³He. Computed here in ball arithmetic (no longer
+  relayed): k=1 0.4506/3.6886/1.5054, k=∞ 8.63e8/3.99e8/8.26e8.
+- Untested lead from the literature pass: a per-block depth from the principal specialisation,
+  k_λ = ℓ(λ) (or λ₁). Must be preregistered before scoring.
+
+## 2026-12-07 — merged; claim released
+
+PRs #12705 (renewal proofs), #12721 (pressure depth) and #12726 (row-count depths ℓ(λ), λ₁)
+merged on owner taps. All preregistered q-only and shape-only depths fail; renewal fixes k = ∞
+and supplies no finite k. Status back to todo (rule 13a: open conjecture). Remaining untested
+direction: a per-block depth that distinguishes the two-row blocks among themselves.
+
+## 2026-12-07 — two-row-separating depths (branch claude/klambda-two-row-depth)
+
+Thread "Prove the k_λ per-block depth no-go". Preregistered (`1cfec9f83`, ⁴He addendum
+`796e313fc`); results in `docs/audits/2026-12-07-klambda-two-row-results.md`.
+- R-λ₂, R-λ₂⁺, R-2j (λ₁−λ₂), R-dim (λ₁−λ₂+1): all fail on D, T, ³He and ⁴He (|tower| 190 to 5e5).
+- Exhaustive test over every depth function (k ≤ 300 exact, k ≥ 300 by the Lean tail bound
+  `TwoRowDepth.norm_prod_inv_sub_one_le`): the preregistered no-go is FALSE. Separating functions
+  keep |tower| ≤ 10, by deeper cuts on light blocks or by coincidental cancellation.
+- Pattern read off the run, P: k = 2 iff λ₁ − λ₂ ≤ 1: passes ⁴He out of sample, but uniform k = 2
+  passes ⁴He too, so the test had no power. Not a derivation.
+Neither a no-go nor a derivation; the O(1) window cannot separate depths. Stays todo (13a).

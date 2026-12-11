@@ -1,5 +1,6 @@
 ---
 # qou-ut4e
+$schema: bean/1.0.0
 title: Remark interpreting [deturck-gluck2008] at docs/audits/2026-08-01-em-linking-reads-round1.md
 status: completed
 type: task

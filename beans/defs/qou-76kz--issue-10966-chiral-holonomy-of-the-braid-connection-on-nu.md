@@ -1,5 +1,6 @@
 ---
 # qou-76kz
+$schema: bean/1.0.0
 title: 'Issue #10966: Chiral holonomy of the braid connection on nuclear cycles (binding, CSB, tetrahedron orientation)'
 status: completed
 type: task

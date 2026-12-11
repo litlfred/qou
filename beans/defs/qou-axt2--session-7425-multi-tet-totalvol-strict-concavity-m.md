@@ -1,5 +1,6 @@
 ---
 # qou-axt2
+$schema: bean/1.0.0
 title: 'Session: 7425 multi-tet totalVol strict concavity + m004 wiring'
 status: completed
 type: task

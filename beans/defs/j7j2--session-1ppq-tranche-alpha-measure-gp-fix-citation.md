@@ -1,5 +1,6 @@
 ---
 # j7j2
+$schema: bean/1.0.0
 title: 'Session: 1ppQ tranche — α_EM 1/(πb₁) measure scoping + GP kernel bug fix (qou-b2ie) + van der Veen citation check'
 status: completed
 type: epic

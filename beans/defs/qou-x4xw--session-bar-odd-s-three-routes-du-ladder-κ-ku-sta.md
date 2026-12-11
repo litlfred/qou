@@ -1,5 +1,6 @@
 ---
 # qou-x4xw
+$schema: bean/1.0.0
 title: 'Session: bar-odd S — three routes (D(u) ladder, κ_k(u) state-integral, Qβ sensitivity)'
 status: completed
 type: epic

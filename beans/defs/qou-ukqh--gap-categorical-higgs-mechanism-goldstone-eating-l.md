@@ -1,5 +1,6 @@
 ---
 # qou-ukqh
+$schema: bean/1.0.0
 title: 'GAP: categorical Higgs mechanism — Goldstone-eating linking, post-breaking Markov traces and the E_x·mu_0 scale are not derived (CategoricalHiggsMechanism has no instance)'
 status: todo
 type: task

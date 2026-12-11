@@ -1,5 +1,6 @@
 ---
 # qou-orph
+$schema: bean/1.0.0
 title: 'INFRA (measured): 761 of 1598 QOU Lean modules are never built by `lake build`'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-yxt7
+$schema: bean/1.0.0
 title: 'Concrete A3 instantiation: kill faithfulness residues at the S4 rung'
 status: completed
 type: task

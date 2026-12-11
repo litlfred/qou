@@ -1,5 +1,6 @@
 ---
 # qou-s7gn
+$schema: bean/1.0.0
 title: 'nu_q opt M: reconcile brane-fluid mass normalisation (jet-coaction m=hbar_q vs Madelung m=1)'
 status: todo
 type: task

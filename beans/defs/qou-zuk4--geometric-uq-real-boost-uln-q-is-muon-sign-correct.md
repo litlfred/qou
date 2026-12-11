@@ -1,5 +1,6 @@
 ---
 # qou-zuk4
+$schema: bean/1.0.0
 title: 'Geometric u(q₀): real boost u=ln q₀ is muon-sign-correct under corrected form but refuted as full map (nearly-const across anchors); sign-flip needs the boost→spin complex part (diagonal-crossing). Correct third wrong-form probe.'
 status: completed
 type: task

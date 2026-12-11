@@ -1,5 +1,6 @@
 ---
 # yq59
+$schema: bean/1.0.0
 title: He-4 alpha-cluster 4-body binding term — derive-or-refute (opt 1)
 status: completed
 type: task

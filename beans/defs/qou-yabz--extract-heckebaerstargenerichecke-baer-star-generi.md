@@ -1,5 +1,6 @@
 ---
 # qou-yabz
+$schema: bean/1.0.0
 title: Extract HeckeBaerStarGeneric.hecke_baer_star_generic
 status: scrapped
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-tvok
+$schema: bean/1.0.0
 title: 'M1 machinery: explicit theta^-1 Euler-Maclaurin constant C_A for Var(Sum|c|) via CompositeEulerMaclaurin'
 status: todo
 type: task

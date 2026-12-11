@@ -1,5 +1,6 @@
 ---
 # qou-916w
+$schema: bean/1.0.0
 title: 'Gravity C follow-up: obstruction to the full Einstein equation — F⁺ needs contact dim 5, a 4-dim Fefferman space needs M³'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-pkum
+$schema: bean/1.0.0
 title: Add reference for 1104115581.pdf at computations/probes/quillen_anomaly_classification_probe.py
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-a9lv
+$schema: bean/1.0.0
 title: '52 Lean -- Ref: lines across 39 files pair the jones1985 KEY with jones1987''s DOI — per-site adjudication, a blanket key-swap is wrong'
 status: todo
 type: task

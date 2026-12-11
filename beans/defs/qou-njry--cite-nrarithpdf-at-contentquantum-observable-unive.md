@@ -1,5 +1,6 @@
 ---
 # qou-njry
+$schema: bean/1.0.0
 title: Cite nrarith.pdf at folio/quantum-observable-universe/braids-and-knots/self-dual-higgs-real-vol…
 status: completed
 type: task

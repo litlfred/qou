@@ -1,5 +1,6 @@
 ---
 # qou-0e2p
+$schema: bean/1.0.0
 title: 'Q_β element discriminator, ℚ(q)-coefficient leg: is Δ_L bar-odd under ANY ℚ(q)-linear combination of the admissible traces; fix codata_constants.Q_BETA_MEV 8-sig-fig truncation (continues qou-99qc / #7118)'
 status: completed
 type: task

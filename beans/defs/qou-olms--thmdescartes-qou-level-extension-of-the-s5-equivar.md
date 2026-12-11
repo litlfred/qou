@@ -1,5 +1,6 @@
 ---
 # qou-olms
+$schema: bean/1.0.0
 title: 'thm:descartes: QOU-level extension of the S5-equivariant base isomorphism'
 status: todo
 type: task

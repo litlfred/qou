@@ -1,5 +1,6 @@
 ---
 # qou-h940
+$schema: bean/1.0.0
 title: 'Energy-scale bridge: log chart vs mass chart, and the sign conflict'
 status: completed
 type: task

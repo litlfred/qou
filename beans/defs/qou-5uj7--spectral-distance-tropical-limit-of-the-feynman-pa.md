@@ -1,5 +1,6 @@
 ---
 # qou-5uj7
+$schema: bean/1.0.0
 title: 'Spectral distance = tropical limit of the Feynman path sum: formalize d_Connes = minimal Reeb step count'
 status: completed
 type: task

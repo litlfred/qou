@@ -1,5 +1,6 @@
 ---
 # qou-l8az
+$schema: bean/1.0.0
 title: 'Step 1: ExactPairing (X⊗Y) (Yᘁ⊗Xᘁ) — Mathlib Future-work entry, not done'
 status: completed
 type: task

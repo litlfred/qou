@@ -1,5 +1,6 @@
 ---
 # qou-mtlb
+$schema: bean/1.0.0
 title: 'Ingest network/polylog literature cited in the 2026-11-30 SU(2)/A3 paste (triage row S11)'
 status: todo
 type: task

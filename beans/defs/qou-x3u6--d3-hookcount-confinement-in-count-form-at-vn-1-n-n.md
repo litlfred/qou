@@ -1,5 +1,6 @@
 ---
 # qou-x3u6
+$schema: bean/1.0.0
 title: 'D3: hookCount confinement in count form at v=n-1 (N_{n-1} per shape; 0 elsewhere)'
 status: todo
 type: task

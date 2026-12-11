@@ -1,5 +1,6 @@
 ---
 # qou-vilx
+$schema: bean/1.0.0
 title: 'qou-x631: the Kerov-expansion question is orthogonal to the conjecture (one coefficient); FSD and ICV both die at k=18 and k=26'
 status: completed
 type: task

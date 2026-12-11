@@ -1,5 +1,6 @@
 ---
 # qou-bldy
+$schema: bean/1.0.0
 title: 'T3a: Lean the Sym^2 gate -- SU(3) fundamental admits no invariant symmetric form'
 status: completed
 type: task

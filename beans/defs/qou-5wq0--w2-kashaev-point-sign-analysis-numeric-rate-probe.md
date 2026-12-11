@@ -1,5 +1,6 @@
 ---
 # qou-5wq0
+$schema: bean/1.0.0
 title: 'W2: Kashaev-point sign analysis + numeric rate probe -> 4G (feasibility gate for the bricks)'
 status: completed
 type: task

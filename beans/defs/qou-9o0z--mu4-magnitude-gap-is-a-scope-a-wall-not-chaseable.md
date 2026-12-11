@@ -1,5 +1,6 @@
 ---
 # qou-9o0z
+$schema: bean/1.0.0
 title: mu4 magnitude gap is a scope-(a) WALL, not chaseable; + conv-C residue in the live naive-z exclusion
 status: completed
 type: task

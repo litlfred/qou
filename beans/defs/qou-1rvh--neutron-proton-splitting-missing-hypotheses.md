@@ -1,5 +1,6 @@
 ---
 # qou-1rvh
+$schema: bean/1.0.0
 title: neutron proton splitting missing hypotheses
 status: completed
 type: task

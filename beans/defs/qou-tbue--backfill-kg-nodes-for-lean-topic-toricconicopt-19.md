@@ -1,5 +1,6 @@
 ---
 # qou-tbue
+$schema: bean/1.0.0
 title: Backfill KG nodes for Lean topic ToricConicOpt (19 modules)
 status: todo
 type: task

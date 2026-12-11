@@ -1,5 +1,6 @@
 ---
 # qou-1kq0
+$schema: bean/1.0.0
 title: 'path_b probe reports nonzero binding for a FREE nucleon: B_AME(p) = 1.27e-06 MeV'
 status: todo
 pr: 8215

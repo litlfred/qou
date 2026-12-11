@@ -1,5 +1,6 @@
 ---
 # qou-jwbq
+$schema: bean/1.0.0
 title: 'Door-i: analytic summation functor (RSZ ch.5 transcendental q-Borel/q-Laplace) — the ONLY surviving C1<->GGM bridge class (slope-changing); investigate + probe'
 status: todo
 type: task
@@ -7,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-20T03:44:42Z
-updated_at: 2026-11-29T10:24:04Z
+updated_at: 2026-12-07T07:50:00Z
 parent: qou-frzo
 ---
 
@@ -25,3 +26,7 @@ Was in-progress with no bean update since 2026-07-20 and no main commit naming i
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-07 — applicability review after the q-Borel no-gos (thread "Close the resurgence and answered beans")
+
+Verdict: **APPLIES as mathematics; binding motivation NEEDS-OWNER.** The no-gos (#12706, #12768) say Ramis–Sauloy–Zhang summation does not apply to the deuteron-wall series or to the derived binding period, because neither solves a linear q-difference equation. This bean's object is the C1 module and its bridge to GGM, which are q-difference modules, so the no-gos do not touch it. Its link to binding goes through a named q-lift, as for `qou-dk8a`. The PR #8195 progress block above cites a PR that was closed unmerged; `C1SingularLocusAndSlopeLevelBridge.lean` is not evidence on main.

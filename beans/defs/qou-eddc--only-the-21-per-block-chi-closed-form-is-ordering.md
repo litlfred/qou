@@ -1,5 +1,6 @@
 ---
 # qou-eddc
+$schema: bean/1.0.0
 title: Only the (2,1) per-block chi closed form is ordering-dependent; the q^2-1 vanishing survives
 status: completed
 type: task

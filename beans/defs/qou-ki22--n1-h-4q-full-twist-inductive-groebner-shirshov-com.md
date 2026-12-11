@@ -1,5 +1,6 @@
 ---
 # qou-ki22
+$schema: bean/1.0.0
 title: 'N1 [H_4(q) Full-Twist & Inductive Groebner-Shirshov Compute + Lean]: H_4(q) Delta_4^2 Singlet Cell, Transfer-Matrix Reduction & Light/Medium Nuclear Compute (^2H..^40Ca)'
 status: completed
 type: task

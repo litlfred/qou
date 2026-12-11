@@ -1,5 +1,6 @@
 ---
 # qou-alm2
+$schema: bean/1.0.0
 title: Build/close smallest tractable Specht sorry (TBD from map)
 status: completed
 type: task

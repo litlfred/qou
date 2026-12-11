@@ -1,5 +1,6 @@
 ---
 # qou-wdgz
+$schema: bean/1.0.0
 title: Parallelogram bare pole integral
 status: completed
 type: task

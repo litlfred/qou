@@ -1,5 +1,6 @@
 ---
 # qou-b00b
+$schema: bean/1.0.0
 title: 'F1: odd D-ladder Ecalle acceleration — median/Watson resummation via parity-split per-channel estimators + #3805 coord'
 status: scrapped
 type: task

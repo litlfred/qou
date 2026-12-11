@@ -1,5 +1,6 @@
 ---
 # qou-fy2b
+$schema: bean/1.0.0
 title: 'Lean: two-tier eigenfunction lemma (c3=[2]_q exact / D4=(q-1)^2 Phi3 Habiro tail) alongside BindingQGaussianHabiro'
 status: completed
 type: task

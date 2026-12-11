@@ -1,5 +1,6 @@
 ---
 # e9qa
+$schema: bean/1.0.0
 title: 'Session: qa-recursive-atom-knot-atlas'
 status: scrapped
 type: epic

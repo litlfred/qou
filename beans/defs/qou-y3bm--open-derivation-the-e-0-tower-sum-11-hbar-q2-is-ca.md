@@ -1,11 +1,12 @@
 ---
 # qou-y3bm
+$schema: bean/1.0.0
 title: 'OPEN DERIVATION: the E_0 tower sum 1/(1-hbar_q^2) is canonical by ruling but never derived'
 status: todo
 type: task
 priority: normal
 created_at: 2026-09-12T19:04:21Z
-updated_at: 2026-11-22T21:59:12Z
+updated_at: 2026-12-05T00:55:00Z
 parent: qou-avtq
 ---
 
@@ -174,3 +175,5 @@ W13 (PR #8648): tower total IS a positive word count, E0^tower/m_e = sum_k (1-2^
 Parent set to `qou-avtq`: no parent (fell into roadmap Miscellaneous). No change to this bean's scope or status.
 
 2026-12-03 (issue #11048, PR #11050): the q-heat equation is dissipative (PR #11039), so the all-plus series has the sign that rules out. Dissipative readings A=(1+2x)/(1+x) (+0.972 %) and B=1/(1+x) (−0.972 %), Lean QOU.Nuclear.TowerDissipativeReadings. Owner card ~17:34Z: "Keep the ruled 1/(1−x)". Neither reading adopted; owner: "Keep the other Tower as back up", so A and B stay as labelled backups; the conflict is recorded, the series stays canonical by ruling and open by proof. Stays todo.
+
+2026-12-05 (M4, PRs #11633, #11668): DERIVED given one reading of the full-tower ruling. Lean QOU/Nuclear/TowerFactorStructure.lean + TowerGeneratorUniqueness.lean (sorry-free). The corpus Frobenius dual (def:frobenius-dual-h3) gives <K^v,K> = sum c_j^2, so a jet-up step with coefficient hbar^n weighs hbar^(2n), all plus. A series has every jet level = 1 iff it inverts (1 - step) (unitTower_iff), so the only element with a full unit tower is q = 1/(1-hbar_q), and the step is forced to hbar_q (step_forced). Hence 1/(1-hbar_q^2) = q^2/(2q-1), universal (belongs to the aether parameter, not the electron word; the class mass [4]/q^3 is a degree-6 polynomial in hbar and terminates = the Habiro/terminating picture). Remaining reading: 'full tower' = every level populated with unit weight. Owner review on #11633; status left to owner.

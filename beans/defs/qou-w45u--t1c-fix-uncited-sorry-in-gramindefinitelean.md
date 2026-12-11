@@ -1,5 +1,6 @@
 ---
 # qou-w45u
+$schema: bean/1.0.0
 title: 'T1C: Fix uncited sorry in GramIndefinite.lean'
 status: completed
 type: task

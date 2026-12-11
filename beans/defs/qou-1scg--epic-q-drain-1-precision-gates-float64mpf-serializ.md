@@ -1,5 +1,6 @@
 ---
 # qou-1scg
+$schema: bean/1.0.0
 title: 'EPIC [Q-Drain-1]: Precision Gates, Float64/mpf Serialization & Witness Provenance Hygiene'
 status: in-progress
 type: epic

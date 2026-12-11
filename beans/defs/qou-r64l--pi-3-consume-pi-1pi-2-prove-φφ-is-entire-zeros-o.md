@@ -1,5 +1,6 @@
 ---
 # qou-r64l
+$schema: bean/1.0.0
 title: 'PI-3: consume PI-1+PI-2 → prove Φ₁/Φ₂ is entire (zeros of two FaddeevPhi solutions coincide) ⇒ discharge PentagonRigidity.uniqueUpToScalar (currently §3b-cond open); the Faddeev-Kashaev growth/Hadamard selection of phiBProd'
 status: scrapped
 type: task

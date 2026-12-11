@@ -1,5 +1,6 @@
 ---
 # qou-kb8t
+$schema: bean/1.0.0
 title: S4 Simulator pages as declared assets
 status: completed
 type: feature

@@ -1,5 +1,6 @@
 ---
 # qou-uptl
+$schema: bean/1.0.0
 title: '(a-0): the slot is the framed one-strand gas'
 status: completed
 type: task

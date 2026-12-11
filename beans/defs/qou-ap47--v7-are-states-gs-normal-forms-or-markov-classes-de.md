@@ -1,5 +1,6 @@
 ---
 # qou-ap47
+$schema: bean/1.0.0
 title: 'V7: are states GS normal forms or Markov classes? -- decides every state function'
 status: completed
 type: task

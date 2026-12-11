@@ -1,5 +1,6 @@
 ---
 # qou-7gu9
+$schema: bean/1.0.0
 title: 'Attack A: moment-determinacy — both sides carry Gamma(n) moments; Stieltjes determinacy of e^{-s}ds/s => identification reduces to positivity (Lean-able core)'
 status: completed
 type: task

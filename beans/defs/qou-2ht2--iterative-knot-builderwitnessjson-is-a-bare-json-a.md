@@ -1,5 +1,6 @@
 ---
 # qou-2ht2
+$schema: bean/1.0.0
 title: 'iterative-knot-builder.witness.json is a bare JSON array, not a witness: no envelope, no provenance, float64 volumes'
 status: completed
 type: task

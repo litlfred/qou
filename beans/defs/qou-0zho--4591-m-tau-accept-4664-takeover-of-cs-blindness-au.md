@@ -1,5 +1,6 @@
 ---
 # qou-0zho
+$schema: bean/1.0.0
 title: '#4591 m-tau: accept #4664 takeover of CS-blindness audit doc; keep probe unmerged'
 status: completed
 type: task

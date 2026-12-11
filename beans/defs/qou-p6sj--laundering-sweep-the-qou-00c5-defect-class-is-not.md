@@ -1,5 +1,6 @@
 ---
 # qou-p6sj
+$schema: bean/1.0.0
 title: 'Laundering sweep: the qou-00c5 defect class is NOT mechanically detectable — two detectors, both failed'
 status: todo
 type: task

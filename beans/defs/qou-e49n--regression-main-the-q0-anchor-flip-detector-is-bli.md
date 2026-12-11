@@ -1,5 +1,6 @@
 ---
 # qou-e49n
+$schema: bean/1.0.0
 title: 'REGRESSION (main): the q0-anchor FLIP DETECTOR is blind — _q0_value_for_anchor(''muon'') returns the PROTON value, because the tnjb proton sweep (9a9c6b31c7) regenerated computations/q-pinning-50-digit.witness.json AT THE PROTON PIN and that file is the muon branch''s source. 262 honest muon witnesses now misclassify as Q0_FLIP, and a REAL muon->proton flip would read Q0_OK. Gate is BLOCKING as of 2c5776834a.'
 status: completed
 type: task

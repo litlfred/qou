@@ -1,5 +1,6 @@
 ---
 # qou-3dxm
+$schema: bean/1.0.0
 title: 'A1: complex fibre-seeded Newton — derive seed phase from RoU accumulation (zeta_N nearest q0); corpus-grep first (parent qou-82w7)'
 status: scrapped
 type: task

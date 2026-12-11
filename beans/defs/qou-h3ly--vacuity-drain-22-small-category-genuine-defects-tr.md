@@ -1,5 +1,6 @@
 ---
 # qou-h3ly
+$schema: bean/1.0.0
 title: 'VACUITY drain: 22 small-category genuine defects (trivial-true / docstring-sorry-mismatch / unused-hypothesis-rfl)'
 status: completed
 type: task

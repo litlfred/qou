@@ -1,5 +1,6 @@
 ---
 # qou-c9uj
+$schema: bean/1.0.0
 title: Cross-check 9612303v1.pdf at computations/gmo_meson_crosscheck.py
 status: completed
 type: task

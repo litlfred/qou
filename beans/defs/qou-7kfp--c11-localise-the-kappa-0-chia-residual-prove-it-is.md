@@ -1,5 +1,6 @@
 ---
 # qou-7kfp
+$schema: bean/1.0.0
 title: 'C11: localise the kappa_0 = chi(A) residual — prove it is exactly one equation and independent of the structural inputs'
 status: completed
 type: task

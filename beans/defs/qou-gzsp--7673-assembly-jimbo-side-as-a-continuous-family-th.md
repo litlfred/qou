@@ -1,5 +1,6 @@
 ---
 # qou-gzsp
+$schema: bean/1.0.0
 title: '#7673 assembly: Jimbo side as a continuous family + the KZ≅Jimbo comparison theorem with gaps as explicit hypotheses'
 status: todo
 type: task

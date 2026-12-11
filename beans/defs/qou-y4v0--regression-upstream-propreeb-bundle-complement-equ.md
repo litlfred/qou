@@ -1,5 +1,6 @@
 ---
 # qou-y4v0
+$schema: bean/1.0.0
 title: 'REGRESSION (upstream): prop:reeb-bundle-complement-equals-volume dropped out of the §3b-cond item-2 satisfied bucket'
 status: completed
 type: task

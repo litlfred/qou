@@ -1,5 +1,6 @@
 ---
 # qou-a1bi
+$schema: bean/1.0.0
 title: 'Session: D-ladder Ecalle acceleration (unowned item 1 of 07-17 reassessment)'
 status: scrapped
 type: epic

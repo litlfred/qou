@@ -1,5 +1,6 @@
 ---
 # qou-7e67
+$schema: bean/1.0.0
 title: 'A^(1/3): owner-approved plan -- tier+halt propagation, scope-restrict, derive archimedean id, binding-derived size; NO measured-radius input'
 status: todo
 type: task

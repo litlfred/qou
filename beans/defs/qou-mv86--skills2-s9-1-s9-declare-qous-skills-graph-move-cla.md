@@ -1,5 +1,6 @@
 ---
 # qou-mv86
+$schema: bean/1.0.0
 title: '[SKILLS2 S9] Declare qou''s skills graph'
 status: completed
 type: feature

@@ -1,5 +1,6 @@
 ---
 # qou-qwsj
+$schema: bean/1.0.0
 title: hecke-engine v8 write_lean_witness APPENDS — a re-run duplicates Lean decls into a non-compiling witness
 status: completed
 type: task

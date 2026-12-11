@@ -1,5 +1,6 @@
 ---
 # qou-atsd-t5-toral-bound
+$schema: bean/1.0.0
 title: 'T5 (HARD reusable infra, tiered): 𝔤 ⊆ 𝔰𝔩₂ ⟹ rank 𝔤 ≤ 1 — the toral/Cartan dimension bound (the real Mathlib gap for atomicity)'
 status: completed
 type: task

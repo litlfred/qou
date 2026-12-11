@@ -1,5 +1,6 @@
 ---
 # qdzu
+$schema: bean/1.0.0
 title: 'rho_k_h3a probes: Schur-Weyl self-check tolerance floor (~1e-8) + crystal WRONG_SIGN'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-j7t8
+$schema: bean/1.0.0
 title: 'Session: alpha-EM q-deformed polarized theta + #3934 consolidation'
 status: scrapped
 type: epic

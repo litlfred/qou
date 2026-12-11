@@ -1,5 +1,6 @@
 ---
 # qou-emyt
+$schema: bean/1.0.0
 title: 'EXCISION (measured): convention C is a PRODUCER-layer problem -- 70 producers, 86 witnesses, 12 content blocks'
 status: scrapped
 type: task

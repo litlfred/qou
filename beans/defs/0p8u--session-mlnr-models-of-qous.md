@@ -1,5 +1,6 @@
 ---
 # 0p8u
+$schema: bean/1.0.0
 title: 'Session: mlnr models-of-qous'
 status: scrapped
 type: epic

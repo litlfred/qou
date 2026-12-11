@@ -1,5 +1,6 @@
 ---
 # qou-9ta3
+$schema: bean/1.0.0
 title: 15 live witnesses have no producer that can recompute them
 status: scrapped
 type: task

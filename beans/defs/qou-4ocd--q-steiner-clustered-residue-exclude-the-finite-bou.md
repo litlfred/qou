@@ -1,5 +1,6 @@
 ---
 # qou-4ocd
+$schema: bean/1.0.0
 title: 'q-Steiner clustered residue: exclude the finite bounded-run words per k_odd (the remaining open frontier after genNoCycle_of_lead closed the spread regime)'
 status: completed
 type: task

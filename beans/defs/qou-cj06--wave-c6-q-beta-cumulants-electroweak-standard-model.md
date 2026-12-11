@@ -1,5 +1,6 @@
 ---
 # qou-cj06
+$schema: bean/1.0.0
 title: 'Wave C6: Q_beta Cumulants, Electroweak / Standard Model, & N_v Tower Conjectures (14 blocks)'
 status: open
 type: task

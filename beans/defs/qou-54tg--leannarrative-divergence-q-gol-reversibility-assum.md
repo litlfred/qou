@@ -1,5 +1,6 @@
 ---
 # qou-54tg
+$schema: bean/1.0.0
 title: 'LEAN/NARRATIVE DIVERGENCE: q-GoL reversibility assumes involutivity its own proof denies'
 status: completed
 type: task

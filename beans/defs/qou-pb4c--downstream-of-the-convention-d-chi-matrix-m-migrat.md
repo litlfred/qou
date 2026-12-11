@@ -1,5 +1,6 @@
 ---
 # qou-pb4c
+$schema: bean/1.0.0
 title: 'Downstream of the convention-D chi-matrix-m migration: 23 consumers, 14 witnesses, tr_M moved 15.4%'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-2qt2
+$schema: bean/1.0.0
 title: 'R2-core opt 2: bar-symmetrization half — identity + bar-even-channel falsifier'
 status: todo
 type: task

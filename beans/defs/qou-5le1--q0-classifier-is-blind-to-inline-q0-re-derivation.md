@@ -1,5 +1,6 @@
 ---
 # qou-5le1
+$schema: bean/1.0.0
 title: q0 classifier is blind to inline q0 re-derivation and to cross-module Q0 imports
 status: completed
 type: task

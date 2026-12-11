@@ -1,5 +1,6 @@
 ---
 # qou-r8t7
+$schema: bean/1.0.0
 title: Prove H_n(q)/rad(tr_M) = TL_n(q) and the counit hypothesis for categorical-mass-markov
 status: todo
 type: task

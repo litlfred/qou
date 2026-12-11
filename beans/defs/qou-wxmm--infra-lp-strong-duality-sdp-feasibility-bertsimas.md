@@ -1,5 +1,6 @@
 ---
 # qou-wxmm
+$schema: bean/1.0.0
 title: 'Infra: LP strong duality + SDP feasibility (Bertsimas)'
 status: completed
 type: task

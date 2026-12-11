@@ -1,7 +1,8 @@
 ---
 # qreal
+$schema: bean/1.0.0
 title: 'GAP: a redundant `q_real : ℝ` shadows the inherited substrate parameter `q : R`'
-status: todo
+status: completed
 type: task
 priority: high
 tags:
@@ -10,7 +11,7 @@ tags:
     - lean
     - soundness
 created_at: 2026-08-08T13:30:00Z
-updated_at: 2026-11-29T10:24:02Z
+updated_at: 2026-12-07T16:33:40Z
 parent: qou-rtxm
 ---
 
@@ -136,3 +137,6 @@ real. Read each before acting.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-07 — triage (thread "Build the Lean and Mathlib foundations", milestone qou-rtxm)
+Measured on main (2026-12-07): done. Every remaining q_real is `ArchimedeanEval.q_real := eval q` for an evaluation `eval : R →+* ℝ` (QOU/Core/ArchimedeanEval.lean, bean qou-mt7r), so no file carries an independent real shadow of q. The residual noted above (BraneTowerQLaplacianDecayContext has no instance) is a vacuous-carrier question, not a q_real shadow; it belongs with qou-k7ra/k7rb.

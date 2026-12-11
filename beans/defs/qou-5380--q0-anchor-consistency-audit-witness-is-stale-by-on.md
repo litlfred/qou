@@ -1,5 +1,6 @@
 ---
 # qou-5380
+$schema: bean/1.0.0
 title: q0-anchor-consistency audit witness is stale by one count -- gswz_program_convention_immunity lacks a q0 anchor
 status: completed
 type: task

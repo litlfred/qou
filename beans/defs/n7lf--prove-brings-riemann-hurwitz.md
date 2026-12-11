@@ -1,5 +1,6 @@
 ---
 # n7lf
+$schema: bean/1.0.0
 title: Prove brings_riemann_hurwitz
 status: completed
 type: task

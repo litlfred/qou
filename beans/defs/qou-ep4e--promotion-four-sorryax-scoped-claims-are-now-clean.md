@@ -1,5 +1,6 @@
 ---
 # qou-ep4e
+$schema: bean/1.0.0
 title: 'PROMOTION: four sorryAx-scoped claims are now clean and their scoping is stale'
 status: completed
 type: task

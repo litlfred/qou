@@ -1,5 +1,6 @@
 ---
 # qou-58sa
+$schema: bean/1.0.0
 title: 'GAP: the muon anchor-defining witness is 0.85 ppb stale — CODATA-2018 value baked in; blocks the C->D witness migrations'
 status: scrapped
 type: task

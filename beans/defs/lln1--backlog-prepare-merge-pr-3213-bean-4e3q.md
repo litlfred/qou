@@ -1,5 +1,6 @@
 ---
 # lln1
+$schema: bean/1.0.0
 title: 'Backlog: prepare-merge PR #3213 (bean 4e3q)'
 status: completed
 type: task

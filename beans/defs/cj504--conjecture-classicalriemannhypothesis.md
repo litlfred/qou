@@ -1,5 +1,6 @@
 ---
 # cj504
+$schema: bean/1.0.0
 title: 'Conjecture carrier: ClassicalRiemannHypothesis (ClassicalRiemannHypothesis.lean) — §3b, famous-open (aspirational §3b encoding)'
 status: todo
 type: task

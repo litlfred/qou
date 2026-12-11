@@ -1,5 +1,6 @@
 ---
 # qou-1j0b
+$schema: bean/1.0.0
 title: Backfill KG nodes for Lean topic QOU.MassTheory (621 modules)
 status: todo
 type: task

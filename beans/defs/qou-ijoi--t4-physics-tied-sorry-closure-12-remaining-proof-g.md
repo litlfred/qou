@@ -1,5 +1,6 @@
 ---
 # qou-ijoi
+$schema: bean/1.0.0
 title: 'T4: Physics-tied sorry closure (12 remaining proof gaps)'
 status: completed
 type: task

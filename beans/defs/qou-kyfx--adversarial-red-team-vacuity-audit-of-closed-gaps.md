@@ -1,5 +1,6 @@
 ---
 # qou-kyfx
+$schema: bean/1.0.0
 title: Adversarial Red-Team & Vacuity Audit of Closed Gaps 1-5 Lean Theorems and Updated 50-dps Anti-Fitting Probe
 status: completed
 type: task

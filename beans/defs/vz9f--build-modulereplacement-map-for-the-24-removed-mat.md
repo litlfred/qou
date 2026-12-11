@@ -1,5 +1,6 @@
 ---
 # vz9f
+$schema: bean/1.0.0
 title: Build module→replacement map for the 24 removed Mathlib modules (LinearAlgebra.Basic, Data.Nat.Defs, Tactic.Omega, Subgroup.Basic, Data.Set.Finite, …) using the pinned f897ebcf source
 status: completed
 type: task

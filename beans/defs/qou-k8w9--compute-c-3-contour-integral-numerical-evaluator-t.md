@@ -1,5 +1,6 @@
 ---
 # qou-k8w9
+$schema: bean/1.0.0
 title: Compute c_3 contour integral numerical evaluator to arbitrary dps
 status: scrapped
 type: task

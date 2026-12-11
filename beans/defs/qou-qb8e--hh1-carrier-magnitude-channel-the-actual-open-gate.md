@@ -1,5 +1,6 @@
 ---
 # qou-qb8e
+$schema: bean/1.0.0
 title: 'HH^1 carrier: the MAGNITUDE channel — the actual open gate for c_3'
 status: todo
 type: task

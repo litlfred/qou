@@ -1,5 +1,6 @@
 ---
 # qou-iej1
+$schema: bean/1.0.0
 title: Identify + deep-read 12 uploaded papers (2 clusters)
 status: completed
 type: task

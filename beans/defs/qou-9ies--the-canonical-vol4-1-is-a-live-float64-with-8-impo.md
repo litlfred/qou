@@ -1,5 +1,6 @@
 ---
 # qou-9ies
+$schema: bean/1.0.0
 title: The canonical Vol(4_1) is a live float64 with 8 importers, and a 2026-06 audit called it a comment
 status: completed
 type: task

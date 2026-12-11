@@ -1,5 +1,6 @@
 ---
 # fczr
+$schema: bean/1.0.0
 title: 'Session: post-merge tranche — convention decision package + L-2 groundwork + backlog'
 status: completed
 type: epic

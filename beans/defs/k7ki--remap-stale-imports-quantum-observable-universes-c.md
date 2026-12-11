@@ -1,5 +1,6 @@
 ---
 # k7ki
+$schema: bean/1.0.0
 title: 'Remap stale imports: quantum-observable-universes chapter (14 siblings)'
 status: completed
 type: task

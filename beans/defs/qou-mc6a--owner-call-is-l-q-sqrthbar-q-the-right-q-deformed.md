@@ -1,5 +1,6 @@
 ---
 # qou-mc6a
+$schema: bean/1.0.0
 title: 'OWNER CALL: is L_q = sqrt(hbar_q) the right q-deformed filament length? It fixes the whole E_0 tower factor'
 status: todo
 type: task
@@ -8,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - needs-owner
 created_at: 2026-09-12T20:27:08Z
-updated_at: 2026-11-15T13:30:00Z
+updated_at: 2026-12-05T00:55:00Z
 parent: qou-v2om
 ---
 
@@ -90,3 +91,5 @@ Audit doc §6c:
 ## Parented 2026-11-15 (owner-approved bean triage)
 
 Parent `(none)` → `qou-v2om`. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.
+
+2026-12-05 (M4, PR #11633 §3): L_q does not occur in the algebraic q-Laplacian; L_q = sqrt(hbar_q) is only the dictionary between the algebraic and geometric (Kelvin) Laplacian charts, not a physical filament length. With the tower derived from the Frobenius self-pairing of q's jet expansion (y3bm note), the mode index never enters; the Laplacian picture agrees at k = 1 because [1]_q = 1. Owner call remains for the status of this bean.

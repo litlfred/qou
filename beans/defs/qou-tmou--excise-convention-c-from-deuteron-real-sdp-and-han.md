@@ -1,5 +1,6 @@
 ---
 # qou-tmou
+$schema: bean/1.0.0
 title: excise convention C from deuteron_real_sdp and handle the D Gram singularity
 status: completed
 type: task

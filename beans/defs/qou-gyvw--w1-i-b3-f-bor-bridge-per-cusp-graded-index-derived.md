@@ -1,5 +1,6 @@
 ---
 # qou-gyvw
+$schema: bean/1.0.0
 title: 'W1: I_B3 -> F_Bor bridge (per-cusp graded index + derived-bridge invariant; no fit)'
 status: completed
 type: task

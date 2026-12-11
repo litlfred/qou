@@ -1,5 +1,6 @@
 ---
 # cj4df
+$schema: bean/1.0.0
 title: 'Conjecture carrier: QouInfraDischargesGoncharovZeta5 (QouInfraDischargesGoncharovZeta5.lean) — §3b, famous-open (aspirational §3b encoding)'
 status: todo
 type: task

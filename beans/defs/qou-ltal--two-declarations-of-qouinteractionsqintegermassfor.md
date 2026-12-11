@@ -1,5 +1,6 @@
 ---
 # qou-ltal
+$schema: bean/1.0.0
 title: Two declarations of QOU.Interactions.QIntegerMassFormula — one compiled with no consumers, one honest and uncompiled
 status: completed
 type: task

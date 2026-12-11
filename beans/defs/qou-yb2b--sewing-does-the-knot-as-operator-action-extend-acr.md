@@ -1,5 +1,6 @@
 ---
 # qou-yb2b
+$schema: bean/1.0.0
 title: 'Sewing: does the knot-as-operator action extend across the complement, or degenerate there?'
 status: todo
 type: task

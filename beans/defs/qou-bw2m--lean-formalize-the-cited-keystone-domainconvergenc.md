@@ -1,5 +1,6 @@
 ---
 # qou-bw2m
+$schema: bean/1.0.0
 title: 'Lean: formalize the cited keystone domain/convergence results'
 status: completed
 type: task

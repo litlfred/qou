@@ -1,5 +1,6 @@
 ---
 # qou-pbjv
+$schema: bean/1.0.0
 title: 'Infra: Hecke algebra H_n(q) as braided monoidal category in Lean (n≥3) — τ-functor F1/F2 source'
 status: completed
 type: feature

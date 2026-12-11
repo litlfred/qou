@@ -1,5 +1,6 @@
 ---
 # qou-dhsn
+$schema: bean/1.0.0
 title: The level-3 EM term already exists and is mirror-blind; crossing counts are affine so no Coulomb term can be built from them
 status: todo
 type: task

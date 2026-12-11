@@ -1,5 +1,6 @@
 ---
 # qou-alha
+$schema: bean/1.0.0
 title: 'Tier A Compute 2: Add Two-Term Borromean V^3 & e_(2,1) Helpers to derived_masses.py, canonical_mass.py, level1-qvalues.py, and free-neutron-decay.py'
 status: completed
 type: task

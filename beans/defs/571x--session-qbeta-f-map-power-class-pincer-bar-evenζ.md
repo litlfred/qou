@@ -1,5 +1,6 @@
 ---
 # 571x
+$schema: bean/1.0.0
 title: 'Session: qbeta f-map power-class pincer (bar-even/ζ₄) + kernel-constraint Lean'
 status: completed
 type: epic

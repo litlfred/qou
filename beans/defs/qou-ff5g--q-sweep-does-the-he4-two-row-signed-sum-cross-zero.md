@@ -1,5 +1,6 @@
 ---
 # qou-ff5g
+$schema: bean/1.0.0
 title: 'q-sweep: does the He4 two-row signed sum cross zero at some q != q0?'
 status: scrapped
 type: task

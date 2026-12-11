@@ -1,5 +1,6 @@
 ---
 # ct80
+$schema: bean/1.0.0
 title: 'Data-integrity: experimental_constants.py M_E_MEV truncated vs codata_constants sibling (me3r follow-up)'
 status: completed
 type: task

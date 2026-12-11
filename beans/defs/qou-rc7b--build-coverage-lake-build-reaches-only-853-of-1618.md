@@ -1,5 +1,6 @@
 ---
 # qou-rc7b
+$schema: bean/1.0.0
 title: 'BUILD COVERAGE: `lake build` reaches only 853 of 1618 QOU Lean modules — 47% never compiled'
 status: completed
 type: task

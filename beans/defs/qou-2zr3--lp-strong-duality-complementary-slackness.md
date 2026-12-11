@@ -1,5 +1,6 @@
 ---
 # qou-2zr3
+$schema: bean/1.0.0
 title: 'LP strong duality: complementary slackness'
 status: completed
 type: task

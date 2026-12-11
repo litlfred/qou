@@ -1,5 +1,6 @@
 ---
 # qou-7gei
+$schema: bean/1.0.0
 title: 'GAP: vanishing_step''s combinatorial input is a HYPOTHESIS, not a proved Young-diagram fact -- discharge it with the repo''s own eraseCorner'
 status: todo
 type: task

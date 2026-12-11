@@ -1,5 +1,6 @@
 ---
 # qou-7arp
+$schema: bean/1.0.0
 title: 'Author a def: block for the octonion algebra O — the ledger row is an EXPOSITION gap, not a citation gap'
 status: completed
 type: task

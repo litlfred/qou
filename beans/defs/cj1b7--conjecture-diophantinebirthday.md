@@ -1,5 +1,6 @@
 ---
 # cj1b7
+$schema: bean/1.0.0
 title: 'Conjecture carrier: DiophantineBirthday (DiophantineBirthday.lean) — §3b, famous-open (aspirational §3b encoding)'
 status: todo
 type: task

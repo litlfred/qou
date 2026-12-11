@@ -1,5 +1,6 @@
 ---
 # qou-zs4r
+$schema: bean/1.0.0
 title: '[TOOLS T4] Parity harness: witness-parity Tool'
 status: completed
 type: feature

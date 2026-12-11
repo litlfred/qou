@@ -1,5 +1,6 @@
 ---
 # qou-tqec
+$schema: bean/1.0.0
 title: 'W4: B4 residue — GK D5 cyclic-dilog product on explicit 4_1 triangulation'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-b3l8
+$schema: bean/1.0.0
 title: sublemma-2-1-alpha-shift-extract is a muon-era witness whose only regeneration path drops its provenance block
 status: completed
 type: bug

@@ -1,5 +1,6 @@
 ---
 # z77e
+$schema: bean/1.0.0
 title: Resolve 10 placeholders/TODOs in qou/particle-interactions
 status: completed
 type: task

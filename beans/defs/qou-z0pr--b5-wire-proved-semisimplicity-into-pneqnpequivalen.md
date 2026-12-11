@@ -1,5 +1,6 @@
 ---
 # qou-z0pr
+$schema: bean/1.0.0
 title: 'B5: wire proved semisimplicity into PNeqNpEquivalence — replace cited WenzlCriterion class; counting_faithfulness_of_one_lt fully proved modulo complexity citations only'
 status: completed
 type: task

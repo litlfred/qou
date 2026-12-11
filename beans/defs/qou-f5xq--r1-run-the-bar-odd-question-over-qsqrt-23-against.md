@@ -1,5 +1,6 @@
 ---
 # qou-f5xq
+$schema: bean/1.0.0
 title: 'R1: run the bar-odd question over Q(sqrt-23) against the A6 sigma-pair tower (SHAPE only — value is q0-gated)'
 status: completed
 type: task

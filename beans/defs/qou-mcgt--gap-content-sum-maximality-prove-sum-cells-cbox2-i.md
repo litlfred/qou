@@ -1,5 +1,6 @@
 ---
 # qou-mcgt
+$schema: bean/1.0.0
 title: 'GAP: content-sum maximality — prove Sum_cells c(box)^2 is maximised over non-extremal partitions of k at (k-1,1) (closes step D of the w_std tower growth bound)'
 status: completed
 type: task

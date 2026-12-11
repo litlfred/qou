@@ -1,5 +1,6 @@
 ---
 # qou-xbl8
+$schema: bean/1.0.0
 title: 'GAP: derive the tail-lemma per-row bracket bound in Lean (infinite gap-2 lattice cancellation)'
 status: todo
 type: task

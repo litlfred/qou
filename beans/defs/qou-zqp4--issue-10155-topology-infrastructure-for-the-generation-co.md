@@ -1,5 +1,6 @@
 ---
 # qou-zqp4
+$schema: bean/1.0.0
 title: 'Issue #10155: Topology infrastructure for the generation count (PL braid closures, surfaces, annuli)'
 status: todo
 type: task
@@ -8,7 +9,7 @@ tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-04T15:51:31Z
+updated_at: 2026-12-05T09:00:00Z
 parent: qou-5vkl
 ---
 
@@ -41,3 +42,5 @@ Stages:
 - [ ] folio exposition following the KG conventions for Lean (owner, 2026-11-28)
 
 Session: https://claude.ai/code/session_01Qmmkt4r7oBhhK3M8e97KeS
+
+2026-12-05 triage (thread "Triage the 41 untracked qou issues"): Kept open. Stage A done (#10156). Open: stages B (PL surfaces, annuli, Seifert), C (Conway/Alexander genus bound), D (annulus classification), E; PR #10137 still open and cites these steps.

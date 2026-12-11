@@ -1,5 +1,6 @@
 ---
 # qou-nmza
+$schema: bean/1.0.0
 title: 'DRAIN: 71 sites call the f64 Rust engine where an exact MPFR sibling exists'
 status: todo
 type: task

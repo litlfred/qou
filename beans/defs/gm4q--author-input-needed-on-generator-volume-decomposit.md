@@ -1,5 +1,6 @@
 ---
 # gm4q
+$schema: bean/1.0.0
 title: 'Author input needed on generator-volume-decomposition: Binding energy scales exponentially to physically absurd values instead of saturating (e.g. 8.25x10^13 for Bi-210)'
 status: todo
 type: task

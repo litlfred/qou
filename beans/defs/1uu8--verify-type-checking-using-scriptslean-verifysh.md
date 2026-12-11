@@ -1,5 +1,6 @@
 ---
 # 1uu8
+$schema: bean/1.0.0
 title: Verify type-checking using scripts/lean-verify.sh
 status: completed
 type: task

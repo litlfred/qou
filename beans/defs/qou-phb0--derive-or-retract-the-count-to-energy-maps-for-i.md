@@ -1,5 +1,6 @@
 ---
 # qou-phb0
+$schema: bean/1.0.0
 title: 'Derive or retract the count-to-energy maps for isospin weight count and nucleon shells'
 status: todo
 type: task

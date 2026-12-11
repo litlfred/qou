@@ -1,14 +1,15 @@
 ---
 # qou-grph
+$schema: bean/1.0.0
 title: qa-staleness never computes the `graph` hash, so all 9 graph-invalidated criteria are permanently stale by construction
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - close-candidate
     - reorg-2026-10-04
 created_at: 2026-08-29T16:10:00Z
-updated_at: 2026-11-29T10:23:20Z
+updated_at: 2026-12-07T14:02:06Z
 parent: qou-5vkl
 ---
 
@@ -83,3 +84,6 @@ compute it.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-07 — fix opened (thread "Restore repository stability")
+Platform PR https://github.com/litlfred/cat-harness-tools/pull/2647: qa-staleness computes usesGraphHash(rootAbs) and adds `graph` to the current field hash. Measured on qou authors-note right after a 2-criterion detangler sweep: 5/5 stale before, 5/5 fresh after. Reaches qou at the next cat-harness-tools re-pin. Known limit left open: the graph hash depends on the walk root in both tools, so a chapter-level sweep read by a paper-level scan still reads stale. Close this bean when #2647 merges and qou is re-pinned.

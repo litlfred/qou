@@ -1,5 +1,6 @@
 ---
 # qou-ctc3
+$schema: bean/1.0.0
 title: 'B1: the RSZ closure audit names a CLASSICAL-ONLY file as the q-alien successor'
 status: completed
 type: task

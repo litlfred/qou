@@ -1,5 +1,6 @@
 ---
 # qou-ghak
+$schema: bean/1.0.0
 title: MarkovTrace instance at n=2 on H2 — completes a real MarkovTraceContext witness
 status: completed
 type: task

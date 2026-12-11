@@ -1,5 +1,6 @@
 ---
 # qou-xik5
+$schema: bean/1.0.0
 title: 'W1: audit MarkovTrace class fields — is Wenzl positivity actually needed, or surplus like PSD in #4151? (re-scope the gap before building)'
 status: completed
 type: task

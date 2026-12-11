@@ -1,5 +1,6 @@
 ---
 # qou-1mrn
+$schema: bean/1.0.0
 title: 'GAP/FIXED: main did not build from source — 3 QOU library modules (JHopf, JetHorizon, Summary)'
 status: completed
 type: task

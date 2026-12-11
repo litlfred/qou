@@ -1,5 +1,6 @@
 ---
 # qou-mdlv
+$schema: bean/1.0.0
 title: '`.md` vs `.lean` formula divergence is a CLASS, not a singleton — two confirmed, and the grep that finds them is a lower bound'
 status: completed
 type: task

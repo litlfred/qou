@@ -1,5 +1,6 @@
 ---
 # qou-lpio
+$schema: bean/1.0.0
 title: 'Null-dual witnesses: 9 carry LP-dual field names with empty values — track the drain'
 status: todo
 type: task

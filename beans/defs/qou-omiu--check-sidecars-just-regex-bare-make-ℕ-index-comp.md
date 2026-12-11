@@ -1,5 +1,6 @@
 ---
 # qou-omiu
+$schema: bean/1.0.0
 title: 'check-sidecars JUST regex: bare ≤/≥ make ℕ index comparisons read as archimedean (§7c false positive)'
 status: completed
 type: bug

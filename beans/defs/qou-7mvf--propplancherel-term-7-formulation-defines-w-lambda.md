@@ -1,5 +1,6 @@
 ---
 # qou-7mvf
+$schema: bean/1.0.0
 title: prop:plancherel-term-7-formulation defines w_lambda(q)=dim_q^2/[n]_q! in prose; fr_pullback_k3_test now uses d_q^2/D^2 (RT/Verlinde) — block and code diverge
 status: completed
 type: task

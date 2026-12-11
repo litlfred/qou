@@ -1,5 +1,6 @@
 ---
 # qou-d7h1
+$schema: bean/1.0.0
 title: 'GAP: Eightfold Way flavor SU(3) from QOU components — distinguish from colour SU(3), then derive octet/decuplet organization'
 status: completed
 type: task

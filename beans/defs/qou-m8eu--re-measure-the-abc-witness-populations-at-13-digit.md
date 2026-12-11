@@ -1,5 +1,6 @@
 ---
 # qou-m8eu
+$schema: bean/1.0.0
 title: Re-measure the A/B/C witness populations at >=13-digit prefix and publish the LIST
 status: completed
 type: task

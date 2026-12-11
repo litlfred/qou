@@ -1,5 +1,6 @@
 ---
 # qou-v8ct
+$schema: bean/1.0.0
 title: 'Binding E₀ factor 2.656: derive the volume-energy conversion without routing through m_e, or show the residual belongs to the bond factors (decision-frame avenue 1; queued, not dispatched)'
 status: todo
 type: task

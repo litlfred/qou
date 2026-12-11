@@ -1,5 +1,6 @@
 ---
 # qou-1v16
+$schema: bean/1.0.0
 title: Prove S_4 vanishes on concrete H_3 model (HeckeH3Model.lean)
 status: todo
 type: task

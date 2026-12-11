@@ -1,5 +1,6 @@
 ---
 # qou-n9qf
+$schema: bean/1.0.0
 title: '[HEADLINE WITHDRAWN 2026-09-03 — see the closed form] Delta_tr IS extensive and at A<=4 that is the failure: flat 0.29/nucleon vs B/A moving 6.4x, and two corpus scales for it differ 5.5x'
 status: completed
 type: task

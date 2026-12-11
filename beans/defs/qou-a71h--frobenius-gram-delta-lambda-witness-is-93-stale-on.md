@@ -1,5 +1,6 @@
 ---
 # qou-a71h
+$schema: bean/1.0.0
 title: frobenius-gram-delta-lambda witness is 93% stale on main, and it is NOT the pin, the y_lambda, or the native extension
 status: completed
 type: task

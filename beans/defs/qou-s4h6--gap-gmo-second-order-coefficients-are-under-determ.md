@@ -1,5 +1,6 @@
 ---
 # qou-s4h6
+$schema: bean/1.0.0
 title: 'GAP: GMO second-order coefficients are under-determined — two deviations, three coefficients, Y·d invisible'
 status: completed
 type: task

@@ -1,14 +1,16 @@
 ---
 # qou-922d
+$schema: bean/1.0.0
 title: 'Issue #10973: Attack the ³H Coulomb error: Cartan vs Hecke sector, graph-circuit Coulomb, cell radius c'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-04T15:51:31Z
+updated_at: 2026-12-05T10:38:00Z
+updated_at: 2026-12-05T09:00:00Z
 parent: qou-5vkl
 ---
 
@@ -32,3 +34,12 @@ completed and close the issue. Otherwise record what is still open here.
 5. Try to derive c, or show it 
 
 [... truncated; see the issue]
+
+## 2026-12-05 — answered by PR #10975
+
+PR #10975 answers the Cartan-vs-Hecke question; it is complete and in the merge train but NOT yet merged (checked 2026-12-05), so this bean stays todo until it merges. What stays open after it is length c / spacing d, which belongs to qou-mbfv.
+2026-12-05 triage (thread "Triage the 41 untracked qou issues"): Kept open: the attack itself is open PR #10975 (Cartan vs Hecke, graph circuit, cell radius c). The merged PRs are context only (#10965 charge symmetry, #10967 chiral holonomy negative).
+
+## 2026-12-05 — closed
+
+PR #10975 merged (verified on GitHub). The remaining length c / spacing d goes to qou-mbfv and the bond-length thread.

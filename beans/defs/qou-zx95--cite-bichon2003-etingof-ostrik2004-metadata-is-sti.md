@@ -1,5 +1,6 @@
 ---
 # qou-zx95
+$schema: bean/1.0.0
 title: 'CITE: bichon2003 / etingof-ostrik2004 metadata is still UNVERIFIED — M — egress 403 again 2026-09-04; consumed by FibreFunctorDimensionNotCategorical'
 status: completed
 type: task

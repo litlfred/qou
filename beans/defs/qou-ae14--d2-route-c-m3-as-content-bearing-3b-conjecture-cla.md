@@ -1,5 +1,6 @@
 ---
 # qou-ae14
+$schema: bean/1.0.0
 title: 'D2: Route C M3 as content-bearing 3b conjecture class (parent qou-rtec)'
 status: completed
 type: task

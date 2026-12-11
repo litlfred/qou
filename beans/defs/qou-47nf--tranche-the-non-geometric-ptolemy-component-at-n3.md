@@ -1,5 +1,6 @@
 ---
 # qou-47nf
+$schema: bean/1.0.0
 title: 'TRANCHE: the non-geometric Ptolemy component at n=3 — route E''s one surviving branch'
 status: todo
 type: task

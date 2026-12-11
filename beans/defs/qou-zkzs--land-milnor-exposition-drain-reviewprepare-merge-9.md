@@ -1,5 +1,6 @@
 ---
 # qou-zkzs
+$schema: bean/1.0.0
 title: Land Milnor exposition drain — review+prepare-merge ~9 block-split PRs
 status: completed
 type: task

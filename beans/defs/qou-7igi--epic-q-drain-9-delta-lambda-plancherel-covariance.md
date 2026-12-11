@@ -1,5 +1,6 @@
 ---
 # qou-7igi
+$schema: bean/1.0.0
 title: 'EPIC [Q-Drain-9]: Delta_lambda Plancherel Covariance, REV_n = O(sqrt n) & Jack/Kerov Asymptotics'
 status: in-progress
 type: epic

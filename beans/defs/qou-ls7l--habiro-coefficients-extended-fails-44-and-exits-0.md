@@ -1,5 +1,6 @@
 ---
 # qou-ls7l
+$schema: bean/1.0.0
 title: habiro_coefficients_extended fails 4/4 and exits 0 — the L1 gate's Habiro input is unreproducible
 status: completed
 type: task

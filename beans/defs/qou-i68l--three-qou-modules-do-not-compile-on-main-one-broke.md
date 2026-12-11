@@ -1,5 +1,6 @@
 ---
 # qou-i68l
+$schema: bean/1.0.0
 title: three QOU modules do not compile on main, one broken today
 status: completed
 type: bug

@@ -1,5 +1,6 @@
 ---
 # qou-5m9w
+$schema: bean/1.0.0
 title: Remark interpreting 2402.04839v2.pdf at fundamental-knots-operator-basis
 status: completed
 type: task

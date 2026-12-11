@@ -1,5 +1,6 @@
 ---
 # qou-mnp6
+$schema: bean/1.0.0
 title: P2 Faddeev Phi_b modular-double infra + 4_1 state integral at real q0 (U2)
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-4un2
+$schema: bean/1.0.0
 title: 'q0 migration DROPS witness provenance: 17 of 122 lost scriptFile/commitSha, and the audit is blind to it by construction'
 status: completed
 type: bug

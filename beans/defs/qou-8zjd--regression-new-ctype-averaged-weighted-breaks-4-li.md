@@ -1,5 +1,6 @@
 ---
 # qou-8zjd
+$schema: bean/1.0.0
 title: 'REGRESSION: new ctype averaged_weighted breaks 4 live consumers; canonical_word_for fails for every Z>=1,N>=1'
 status: completed
 type: task

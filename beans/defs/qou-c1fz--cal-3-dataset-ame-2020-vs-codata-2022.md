@@ -1,5 +1,6 @@
 ---
 # qou-c1fz
+$schema: bean/1.0.0
 title: 'CAL-3 dataset: AME-2020 vs CODATA-2022'
 status: todo
 type: task

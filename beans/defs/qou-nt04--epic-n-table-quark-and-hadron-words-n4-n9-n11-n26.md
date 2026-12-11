@@ -1,5 +1,6 @@
 ---
 # qou-nt04
+$schema: bean/1.0.0
 title: 'N-table D: Quark and hadron words (N4, N9, N11, N26)'
 status: todo
 type: epic

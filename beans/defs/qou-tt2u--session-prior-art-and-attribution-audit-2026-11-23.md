@@ -1,5 +1,6 @@
 ---
 # qou-tt2u
+$schema: bean/1.0.0
 title: 'Session: prior-art and attribution audit (2026-11-23)'
 status: completed
 type: epic

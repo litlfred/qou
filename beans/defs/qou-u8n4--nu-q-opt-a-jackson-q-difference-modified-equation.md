@@ -1,5 +1,6 @@
 ---
 # qou-u8n4
+$schema: bean/1.0.0
 title: 'nu_q opt A: Jackson q-difference modified-equation (numerical viscosity 1/2 hbar_q x v)'
 status: completed
 type: task

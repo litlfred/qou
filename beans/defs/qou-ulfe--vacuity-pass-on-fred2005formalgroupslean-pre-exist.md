@@ -1,5 +1,6 @@
 ---
 # qou-ulfe
+$schema: bean/1.0.0
 title: Vacuity pass on Fred2005/FormalGroups.lean (pre-existing)
 status: todo
 type: task

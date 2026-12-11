@@ -1,0 +1,19 @@
+---
+# qou-e7uk
+$schema: bean/1.0.0
+title: 'Prove or refute that the Bring residue integral yields the resolvent 1/(1 - h_q q^n) (conj:bring-residue-resolvent)'
+status: todo
+type: task
+priority: normal
+tags:
+    - result-completeness
+    - tracking
+created_at: 2026-12-11T14:19:42Z
+updated_at: 2026-12-11T14:19:42Z
+---
+
+Demoted from prop:bring-residue-resolvent by the result-completeness drain 2026-12-11 (owner standing rule, verbatim "Yes, standing rule (Recommended)", rule 1). The Lean bring-residue-resolvent.lean defines canonicalResolvent n q := (1 - h_q q^n)^{-1} and proves (1 - h_q q^n) * canonicalResolvent = 1 from a class field asserting the denominator is nonzero; the residue or Schwarz integral on Bring surface is not defined or evaluated. The statement also speaks of a simple pole of order n, which needs fixing (a simple pole has order 1). suslin1991 and thurston1978 are cited but do not prove this evaluation.
+
+## Done when
+
+A definition of the residue/Schwarz integral on Bring surface at the pole attached to alpha_shift(p,k) = n, and a Lean proof that it equals (1 - h_q q^n)^{-1}; or retirement to fsh-guts with the owner consent.

@@ -1,5 +1,6 @@
 ---
 # qou-k5jt
+$schema: bean/1.0.0
 title: 'Bridge the opaque markovTrace to the concrete one: make the Hecke interface axioms provable'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-9ojy
+$schema: bean/1.0.0
 title: 'WIRE: burnside bridge (1) dimIrrep=numSYT — custom Partition.hookProduct = YoungDiagram.hookProduct(toYoungDiagram) [2nd hookProduct bridge] + numSYT_mul_hookProduct + ℕ-division'
 status: completed
 type: task

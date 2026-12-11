@@ -1,5 +1,6 @@
 ---
 # qou-6snb
+$schema: bean/1.0.0
 title: 'GAP: Delta_lambda many-body magnitude survives the D-frame re-scoring of all six ansaetze'
 status: todo
 type: task

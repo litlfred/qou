@@ -1,5 +1,6 @@
 ---
 # qou-w2vy
+$schema: bean/1.0.0
 title: 'GAP: binding_from_frobenius_pairing raises on object dtype -- latent behind term 1''s hang'
 status: completed
 type: task

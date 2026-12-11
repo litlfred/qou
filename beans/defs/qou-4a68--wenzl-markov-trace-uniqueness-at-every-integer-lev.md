@@ -1,5 +1,6 @@
 ---
 # qou-4a68
+$schema: bean/1.0.0
 title: Wenzl Markov-trace uniqueness at every integer level r
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-lbgh
+$schema: bean/1.0.0
 title: Convention D leaves the proton tower 6.04% in z from the Phi_q pole
 status: completed
 type: task

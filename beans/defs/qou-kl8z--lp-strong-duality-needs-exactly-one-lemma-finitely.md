@@ -1,5 +1,6 @@
 ---
 # qou-kl8z
+$schema: bean/1.0.0
 title: 'LP strong duality needs exactly one lemma: finitely generated cones are closed'
 status: completed
 type: task

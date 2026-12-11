@@ -1,5 +1,6 @@
 ---
 # qou-4uku
+$schema: bean/1.0.0
 title: 'prepare-merge the clean independent PRs #4858 (genNoCycle) + #4866 (robustness)'
 status: completed
 type: task

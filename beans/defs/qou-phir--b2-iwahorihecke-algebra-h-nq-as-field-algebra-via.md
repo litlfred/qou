@@ -1,5 +1,6 @@
 ---
 # qou-phir
+$schema: bean/1.0.0
 title: 'B2: Iwahori–Hecke algebra H_n(q) as field-algebra (via Mathlib Coxeter T_w basis / quadratic+braid rels) + cell/Specht modules'
 status: todo
 type: task
@@ -1297,3 +1298,14 @@ Steps 1 and 2 of spanning are done (`basisTwOfField`;
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+- 2026-12-07: Corollary 3.8 proved on PR #13015 (bean qou-4lft thread). Remaining 3.14 input: Lemma 3.12 algebra half.
+
+## 2026-12-07: Lemma 3.12 algebra half, decomposed (issue #13014 comment)
+Mathas' proof, in four bricks:
+1. **Garnir composition as a `Composition (n+1)`.** `GarnirShape.garnirComp μ i j` is a `List ℕ` whose middle entries `j` and `rowLen (i+1) - j - 1` can be 0, so it is not a Mathlib `Composition` as it stands. Filter the zeros (Young subgroup unchanged), prove `sum = n+1`, and identify `youngOfComp` of it with "preserves rows other than i, i+1, and the Garnir belt".
+2. **The double-coset sum.** With `X = S_λ · S_ν`: `Σ_{w ∈ X} T_w = Σ_{d ∈ S_ν ∩ D_λ} x_λ T_d` (left S_λ-cosets of X, via `CompositionCosetSum.xComp_mul_Tw` and the bridge in `HeckeCellularYoungBridge`), and also `Σ_{w ∈ X} T_w ∈ H x_ν H`.
+3. **Garnir combinatorics.** `{t^λ d : d ∈ S_ν ∩ D_λ} = {g} ∪ {t row standard : t ▷ g}`. Via Prop 3.7 this is a Bruhat statement: `d(g)` is the unique maximal distinguished representative in `S_ν`. Measure first (probe over n ≤ 6), then prove.
+4. **Assemble.** `m_λ T_{d(g)} = h − Σ_{t ▷ g} m_λ T_{d(t)}` with `h ∈ H x_ν H = H x_μ H` (`CompositionIdeal`, sorted shape `μ = garnirShape >_lex λ` by `GarnirShape.garnirShape_lexGt`), then `CompositionDoubleCoset.spanDoubleCoset` for the Murphy-form span.
+
+Brick 3 is the one with real mathematical content; 1, 2 and 4 are plumbing over existing lemmas.

@@ -1,5 +1,6 @@
 ---
 # qou-zunl
+$schema: bean/1.0.0
 title: 'chi producer scaling wall: chi_lambda_via_gp_hoefsmit / matrix_m_mpfr explode with strand count n (214x / 679x per +3 strands) — profile, exploit symmetry + symbolic forms, unblock the ⁵Li/⁶Li chi caches (takes over #7083 qou-k54t / qou-d9wf)'
 status: scrapped
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-71ma
+$schema: bean/1.0.0
 title: 'GAP (qou-nmpr next obstruction): can the a-function = GS jet-order valuation be promoted from grade-VALUE to single-degree SELECTION (graded Springer/coinvariant structure forced by drivers)?'
 status: todo
 type: task

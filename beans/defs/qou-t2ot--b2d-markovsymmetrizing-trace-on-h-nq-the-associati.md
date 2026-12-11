@@ -1,5 +1,6 @@
 ---
 # qou-t2ot
+$schema: bean/1.0.0
 title: 'B2d: Markov/symmetrizing trace on H_n(q) → the associative symmetric form (instantiates B3a interface). [track2]'
 status: todo
 type: task

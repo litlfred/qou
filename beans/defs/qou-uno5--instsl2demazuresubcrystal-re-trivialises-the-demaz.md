@@ -1,5 +1,6 @@
 ---
 # qou-uno5
+$schema: bean/1.0.0
 title: instSl2DemazureSubcrystal re-trivialises the demazure_closure field that was strengthened away from True
 status: completed
 type: bug

@@ -1,5 +1,6 @@
 ---
 # qou-asp3
+$schema: bean/1.0.0
 title: 'nu_q handoff: ASEP gap = hbar_q^2 and Gaertner Cole-Hopf duality as anchors (R4, R5)'
 status: todo
 type: task

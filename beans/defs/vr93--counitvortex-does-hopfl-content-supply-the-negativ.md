@@ -1,5 +1,6 @@
 ---
 # vr93
+$schema: bean/1.0.0
 title: 'Counit+vortex: does Hopf/L± content supply the negative binding sign? (deuteron)'
 status: completed
 type: task

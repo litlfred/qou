@@ -1,5 +1,6 @@
 ---
 # qou-gkco
+$schema: bean/1.0.0
 title: 'Add the missing Mathlib: complex dilogarithm (continuation + reflection + inversion), upstreamable'
 status: todo
 type: task

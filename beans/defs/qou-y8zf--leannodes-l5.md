@@ -1,5 +1,6 @@
 ---
 # qou-y8zf
+$schema: bean/1.0.0
 title: '[LEANNODES L5] Audit evidence links'
 status: completed
 type: feature

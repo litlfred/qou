@@ -1,5 +1,6 @@
 ---
 # qou-2ixd
+$schema: bean/1.0.0
 title: 'R9 is RED on main: gram.py moved to convention D, the registry still says C'
 status: completed
 type: task

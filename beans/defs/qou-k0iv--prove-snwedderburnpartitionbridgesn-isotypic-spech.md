@@ -1,5 +1,6 @@
 ---
 # qou-k0iv
+$schema: bean/1.0.0
 title: Prove SnWedderburnPartitionBridge.sn_isotypic_specht_split
 status: completed
 type: task

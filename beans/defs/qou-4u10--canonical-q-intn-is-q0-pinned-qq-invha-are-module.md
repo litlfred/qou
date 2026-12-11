@@ -1,5 +1,6 @@
 ---
 # qou-4u10
+$schema: bean/1.0.0
 title: canonical q_int(n) is q0-PINNED (Q/Q_INV/HA are module globals) — add a q-parametric form so the 187 q-parametric local copies have something to import
 status: completed
 type: task

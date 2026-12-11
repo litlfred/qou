@@ -1,5 +1,6 @@
 ---
 # qou-kwoa
+$schema: bean/1.0.0
 title: 'Lean/Mathlib-scale: Hecke character theory for det(twGram) at rank >= 2 (Geck-Pfeiffer 7.2.6)'
 status: completed
 type: task

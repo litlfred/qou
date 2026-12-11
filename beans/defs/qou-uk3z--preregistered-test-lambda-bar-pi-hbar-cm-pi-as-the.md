@@ -1,5 +1,6 @@
 ---
 # qou-uk3z
+$schema: bean/1.0.0
 title: 'Preregistered test: lambda-bar_pi = hbar c/m_pi as the EM charge-term length unit'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # ojtd
+$schema: bean/1.0.0
 title: Resolve 107 placeholders/TODOs in qou/lean/AppendixSurreals
 status: completed
 type: task

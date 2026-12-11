@@ -1,5 +1,6 @@
 ---
 # qou-3a0w
+$schema: bean/1.0.0
 title: 'Bond rule beyond three particles: land #10301 and re-run N = 3..8 at the Stokes-form q₀'
 status: todo
 type: task

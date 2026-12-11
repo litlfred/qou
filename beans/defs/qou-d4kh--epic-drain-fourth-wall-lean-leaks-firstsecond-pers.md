@@ -1,5 +1,6 @@
 ---
 # qou-d4kh
+$schema: bean/1.0.0
 title: 'EPIC: Drain Fourth-Wall Lean Leaks, First/Second-Person Voice & Part I Reading-Order Anachronisms Across Monograph'
 status: todo
 type: epic

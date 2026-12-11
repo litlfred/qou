@@ -1,5 +1,6 @@
 ---
 # qou-fi43
+$schema: bean/1.0.0
 title: 'Formalize-first: exact boost-hyperbola amplification bound (Lean, generic+ℝ)'
 status: completed
 type: task

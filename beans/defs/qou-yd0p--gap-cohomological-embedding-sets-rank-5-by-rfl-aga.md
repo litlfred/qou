@@ -1,5 +1,6 @@
 ---
 # qou-yd0p
+$schema: bean/1.0.0
 title: 'GAP: cohomological_embedding sets rank 5 by rfl against proved rank <= 4'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-1u7x
+$schema: bean/1.0.0
 title: conj:substrate-parameter-locality — q_0 is observed-local (not derived); state d log(O_i)/d log q_0 co-variation as the falsifiable varying-constants signature (Webb alpha / quasar mu bounds). NOT yet in corpus.
 status: todo
 type: task

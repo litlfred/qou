@@ -1,5 +1,6 @@
 ---
 # qou-hyqk
+$schema: bean/1.0.0
 title: 'GAP: pentagon ascension (level>=3 GS strata vanish) is a hypothesis'
 status: todo
 type: task

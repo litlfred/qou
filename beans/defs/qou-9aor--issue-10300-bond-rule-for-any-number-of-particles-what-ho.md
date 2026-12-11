@@ -1,5 +1,6 @@
 ---
 # qou-9aor
+$schema: bean/1.0.0
 title: 'Issue #10300: Bond rule for any number of particles: what holds, and why the three-particle rule stops at N=3'
 status: todo
 type: task
@@ -8,7 +9,7 @@ tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-04T15:51:31Z
+updated_at: 2026-12-05T09:00:00Z
 parent: qou-5vkl
 ---
 
@@ -50,3 +51,5 @@ Open gaps:
 - Prove the N=5,6 next-level facts that are currently stated as hypotheses.
 
 Project thread: https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg1dRDSQD8vXzbHxbibuT7G8
+
+2026-12-05 triage (thread "Triage the 41 untracked qou issues"): Kept open. Done: #10301 (Lean for the N-general parts, ILP optimum from feasibility hypotheses, linear transfer-matrix probe), #10384 (k-independence near q = 1 reduced to valuation gaps). Open: prove k-independence in general (measured only for N = 3..6, gaps are hypotheses) and the N = 5, 6 next-level facts.

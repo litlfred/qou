@@ -1,5 +1,6 @@
 ---
 # qou-lq8g
+$schema: bean/1.0.0
 title: AGENTS.md §4d's authorNotes all-clear was measured against a platform this repo does not use
 status: completed
 type: task

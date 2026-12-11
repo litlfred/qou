@@ -1,5 +1,6 @@
 ---
 # qou-uir6
+$schema: bean/1.0.0
 title: 'Omega_2 pairing vs D7: report the faithful-window scan of P(z) as the result; convention-D values are a two-row diagnostic'
 status: todo
 type: task

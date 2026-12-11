@@ -1,5 +1,6 @@
 ---
 # qou-uzk0
+$schema: bean/1.0.0
 title: 'ctype audit: 20 REACH+VOCAB consumers not covered by test_ctype_consumer_coverage'
 status: completed
 type: task

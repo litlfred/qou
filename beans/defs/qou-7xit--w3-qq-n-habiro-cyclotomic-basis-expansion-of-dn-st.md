@@ -1,5 +1,6 @@
 ---
 # qou-7xit
+$schema: bean/1.0.0
 title: 'W3: (q;q)_n Habiro cyclotomic-basis expansion of D(n) (Stage-6 queued next step)'
 status: completed
 type: task

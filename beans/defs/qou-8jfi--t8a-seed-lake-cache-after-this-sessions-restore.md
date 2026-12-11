@@ -1,5 +1,6 @@
 ---
 # qou-8jfi
+$schema: bean/1.0.0
 title: 'T8a: seed lake-cache after this session''s restore'
 status: scrapped
 type: task

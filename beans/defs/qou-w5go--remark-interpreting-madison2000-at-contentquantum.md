@@ -1,5 +1,6 @@
 ---
 # qou-w5go
+$schema: bean/1.0.0
 title: Remark interpreting [madison2000] at folio/quantum-observable-universe/observations/bec-vortex-…
 status: todo
 pr: 8425

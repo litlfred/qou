@@ -1,5 +1,6 @@
 ---
 # qou-zkia
+$schema: bean/1.0.0
 title: 887 sidecar entries claim a Lean sibling fails to compile; measured ~86% false
 status: completed
 type: task

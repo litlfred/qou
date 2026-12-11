@@ -1,5 +1,6 @@
 ---
 # qou-zuuz
+$schema: bean/1.0.0
 title: 'dilog Part-B a.e. residual: Borel-Cantelli resonance-window route (Mathlib HAS BorelCantelli, LACKS Weyl equidistribution) -- 4 bricks: W_m measure bound, summable schedule, BC a.e., glue to boundary seed'
 status: completed
 pr: 8220

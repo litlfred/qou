@@ -1,5 +1,6 @@
 ---
 # qou-7xa5
+$schema: bean/1.0.0
 title: 'derive-binding-bond-type: the committed witness is a green PASS for a REFUTED law, and its numbers no longer reproduce (7.515 -> 1.795, ordering flipped)'
 status: scrapped
 type: task

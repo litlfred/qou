@@ -1,5 +1,6 @@
 ---
 # r2wx
+$schema: bean/1.0.0
 title: Resolve 6 placeholders/TODOs in qou/lean/QuantumObservableUniverses
 status: completed
 type: task

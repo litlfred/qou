@@ -1,5 +1,6 @@
 ---
 # qou-mzmk
+$schema: bean/1.0.0
 title: Remark interpreting [lurie2009] at folio/quantum-observable-universe/lean/QOU/Glossary.lean
 status: todo
 type: task

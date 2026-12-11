@@ -1,5 +1,6 @@
 ---
 # qou-uer7
+$schema: bean/1.0.0
 title: 'SW-8 general: the Ocneanu Markov weights w_lam(q,z) at every n'
 status: completed
 type: task

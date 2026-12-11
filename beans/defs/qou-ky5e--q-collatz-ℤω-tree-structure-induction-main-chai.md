@@ -1,5 +1,6 @@
 ---
 # qou-ky5e
+$schema: bean/1.0.0
 title: 'q-Collatz ℤ[ω]: tree-structure induction — main chain plus bare k≥1 branches'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-1inh
+$schema: bean/1.0.0
 title: 64 authored blocks cannot enter the KG — 63 have no label, 1 is in a nested subdir
 status: completed
 type: task

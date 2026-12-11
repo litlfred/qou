@@ -1,5 +1,6 @@
 ---
 # qou-d7lh
+$schema: bean/1.0.0
 title: 'L5 [indep]: Lean tetraplectic→Young state-sum: N=5 finite reduction ↔ partitions of 5 / Hoefsmit seminormal (S₅)'
 status: completed
 type: task

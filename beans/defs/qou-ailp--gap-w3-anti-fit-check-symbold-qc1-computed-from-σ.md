@@ -1,5 +1,6 @@
 ---
 # qou-ailp
+$schema: bean/1.0.0
 title: 'GAP W3: anti-fit check symbol(D_q)=C1 computed from Σ independently (kernel_eq_symbol, no target-matching)'
 status: todo
 type: task

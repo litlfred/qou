@@ -1,5 +1,6 @@
 ---
 # qou-5lm6
+$schema: bean/1.0.0
 title: Rivin math/9907032 utilization + gap-closure workplan
 status: completed
 type: epic

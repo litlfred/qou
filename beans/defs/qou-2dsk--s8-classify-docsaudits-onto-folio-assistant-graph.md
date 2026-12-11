@@ -1,12 +1,13 @@
 ---
 # qou-2dsk
+$schema: bean/1.0.0
 title: S8 Classify docs/audits onto folio-assistant graph kinds
 status: todo
 type: feature
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:10:17Z
-updated_at: 2026-11-21T13:00:00Z
+updated_at: 2026-12-07T16:40:00Z
 parent: qou-n4r9
 ---
 
@@ -20,3 +21,6 @@ Owner hard rule: no math or physics content is changed. Every story ends with a 
 Session: https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W. Checked against `origin/main` `2ae54ab4010`. Status unchanged.
 
 - Measured: `docs/audits/` holds **2,934** files today (2,832 when this was written). Classify-only per owner decision 10; moves need approval. Not started.
+
+## 2026-12-07 — classified (classify-only, per decision 10) (session https://claude.ai/code/session_01Qmmkt4s47BGsjsqQdA34Se, thread "Finish the cat-harness migration")
+All 3,884 files under docs/audits/ (was 2,934 on 11-21) classified, nothing moved: content 2,681, attestations 502, beans-notes 319, beans-surveys 205, qa-reports 105, unclear 72. Estimated 5–10% row error, mostly content vs attestations. Compute witnesses kept as content (owner parity rule treats them as math). Table, rules and a reproducing script: /mnt/project-files/cat-harness-migration-2026-12-07/docs-audits-classification.{tsv,md}, docs-audits-classify.py. Before any move: count inbound references (S17 found 189/212 referenced).

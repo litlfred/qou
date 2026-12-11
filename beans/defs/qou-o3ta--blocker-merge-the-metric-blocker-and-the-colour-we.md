@@ -1,5 +1,6 @@
 ---
 # qou-o3ta
+$schema: bean/1.0.0
 title: 'BLOCKER MERGE: the metric blocker and the colour-weight blocker are the SAME null vector, and convention D created it'
 status: todo
 type: task

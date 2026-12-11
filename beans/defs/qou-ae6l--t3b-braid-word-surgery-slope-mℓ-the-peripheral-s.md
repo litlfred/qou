@@ -1,5 +1,6 @@
 ---
 # qou-ae6l
+$schema: bean/1.0.0
 title: 'T3b: braid word → surgery slope (m,ℓ) — the peripheral structure map'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-o4fs
+$schema: bean/1.0.0
 title: Continue implementation from current branch state
 status: scrapped
 type: task

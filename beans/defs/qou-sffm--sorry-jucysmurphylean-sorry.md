@@ -1,5 +1,6 @@
 ---
 # qou-sffm
+$schema: bean/1.0.0
 title: 'Sorry: JucysMurphy.lean sorry'
 status: completed
 type: task

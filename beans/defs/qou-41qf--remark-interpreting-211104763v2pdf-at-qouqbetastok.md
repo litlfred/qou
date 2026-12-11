@@ -1,5 +1,6 @@
 ---
 # qou-41qf
+$schema: bean/1.0.0
 title: Remark interpreting 2111.04763v2.pdf at QOU.QBeta.StokesQZeroDTCount
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-9jsc
+$schema: bean/1.0.0
 title: 'T3h-lit: critical analysis of 6 uploaded papers (Bring, Klein quartic, E₈)'
 status: completed
 type: task

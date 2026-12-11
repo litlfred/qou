@@ -1,14 +1,15 @@
 ---
 # qou-ar7f
+$schema: bean/1.0.0
 title: 'Prop-field drain re-scoped: the HeckeAlgebra trio are SHADOWS, and wenzlBridge is rfl on a def'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - needs-owner
 created_at: 2026-09-03T13:45:21Z
-updated_at: 2026-11-29T10:24:13Z
+updated_at: 2026-12-07T18:35:52Z
 parent: qou-59vq
 ---
 
@@ -106,3 +107,10 @@ recommendation (still **retire**).
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-07 — triage (thread "Build the Lean and Mathlib foundations", milestone qou-rtxm)
+Owner card 'Apply all three' (17:10Z). PR https://github.com/litlfred/qou/pull/13003 (issue #13001). Complete when it merges.
+
+
+## Closed 2026-12-07
+Done by PR #13003, merged by the owner 2026-12-07.

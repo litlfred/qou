@@ -1,5 +1,6 @@
 ---
 # qou-ybls
+$schema: bean/1.0.0
 title: Write script to search for structural relation if appropriate
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-zgg2
+$schema: bean/1.0.0
 title: 'build_atom_nf misuse: four genuine, plus the no-durable-home claim that hid two'
 status: completed
 type: task

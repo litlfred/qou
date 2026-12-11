@@ -1,14 +1,15 @@
 ---
 # qou-z03j
+$schema: bean/1.0.0
 title: Symbolic closed form for the colour-cubic saddle points via the palindromic reduction
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - 8f-colour
 created_at: 2026-09-06T09:30:03Z
-updated_at: 2026-12-04T16:10:00Z
+updated_at: 2026-12-07T13:40:21Z
 parent: qou-8lxd
 ---
 
@@ -115,3 +116,6 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8173, closed o
 
 ## 2026-12-04 — re-measured (S3 sibling): recommend closing
 The palindromic chain sextic → 16w³+24w²−13w+2 → 32t³−50t+25 → u³−u+2/5 is proved on main as `colourSextic_eq_trinomial_chain` (`BraidKnotOctonion/ColourCubicDiscriminant.lean`), with the unit-circle pair explained there. Left open only because this bean asks for a read before closing. Gap map PR #11305.
+
+## 2026-12-07 — closed (owner card "Close 7 beans whose work already landed?", tap "Close all 7", 13:40:04Z, card cmsg_01H9cBvdoT3vcjHkS7QAyTqg5cwMtCcAdPKyq9AsqBTy6e, thread "Derive the Standard Model scope")
+Evidence: `colourSextic_eq_trinomial_chain` in `BraidKnotOctonion/ColourCubicDiscriminant.lean` on main (S3 sibling 2026-12-04 recommended closing).

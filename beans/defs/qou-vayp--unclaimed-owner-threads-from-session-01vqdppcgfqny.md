@@ -1,5 +1,6 @@
 ---
 # qou-vayp
+$schema: bean/1.0.0
 title: 'Unclaimed owner threads from session_01VQDpPcGfQnYtGnKTekPURH: intro fast-pass, observer intent/Out(A), test particles'
 status: completed
 type: task

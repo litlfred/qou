@@ -1,5 +1,6 @@
 ---
 # qou-im9l
+$schema: bean/1.0.0
 title: 'SW-4-gen: general-λ Hoefsmit seminormal rep + braid (Yang-Baxter/axial-distance) — the residual sorry in HoefsmitRep.lean'
 status: completed
 type: task

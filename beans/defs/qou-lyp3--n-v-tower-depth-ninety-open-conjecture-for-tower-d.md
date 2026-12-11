@@ -1,5 +1,6 @@
 ---
 # qou-lyp3
+$schema: bean/1.0.0
 title: 'n-v-tower-depth-ninety: Open conjecture for tower_depth_m_e_to_v_is_ninety'
 status: completed
 pr: 8183

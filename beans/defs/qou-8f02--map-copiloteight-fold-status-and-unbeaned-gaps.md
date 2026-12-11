@@ -1,5 +1,6 @@
 ---
 # qou-8f02
+$schema: bean/1.0.0
 title: Map copilot/eight-fold status and unbeaned gaps
 status: completed
 type: task

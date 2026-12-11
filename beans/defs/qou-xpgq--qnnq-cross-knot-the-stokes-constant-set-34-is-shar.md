@@ -1,5 +1,6 @@
 ---
 # qou-xpgq
+$schema: bean/1.0.0
 title: 'qnnq cross-knot: the Stokes constant set {3,4} is SHARED by 4_1 and 5_2 — prunes crossing-number / #connections / block-size as its index; braid-index (Hecke H_3 Wedderburn) survives; 6_1 predicts {5,10} vs R1''s {5}'
 status: completed
 type: task

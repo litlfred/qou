@@ -1,5 +1,6 @@
 ---
 # qou-xu6w
+$schema: bean/1.0.0
 title: 'Checkpoint 4: Referee-Response Lanes R1-R4 (BarEvenVacuumDispersion & GPMTSignBlockQBeta)'
 status: completed
 type: task

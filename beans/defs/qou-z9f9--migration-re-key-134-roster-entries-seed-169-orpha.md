@@ -1,5 +1,6 @@
 ---
 # qou-z9f9
+$schema: bean/1.0.0
 title: 'Migration: re-key 134 roster entries + seed 169 orphan upload rows'
 status: todo
 type: task

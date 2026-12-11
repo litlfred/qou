@@ -1,5 +1,6 @@
 ---
 # qou-o0lc
+$schema: bean/1.0.0
 title: 'Figure: regular ideal tetrahedron for the figure-eight shape parameter'
 status: todo
 type: task

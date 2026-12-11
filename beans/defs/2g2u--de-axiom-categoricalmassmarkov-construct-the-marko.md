@@ -1,5 +1,6 @@
 ---
 # 2g2u
+$schema: bean/1.0.0
 title: de-axiom CategoricalMassMarkov — construct the Markov-trace mass endomorphism
 status: completed
 type: task

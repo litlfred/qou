@@ -1,5 +1,6 @@
 ---
 # qou-qc8k
+$schema: bean/1.0.0
 title: Cite [habiro2002] at QOU.BraidKnot.HabiroNewtonLadder
 status: completed
 type: task

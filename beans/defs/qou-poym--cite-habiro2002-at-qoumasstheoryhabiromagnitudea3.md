@@ -1,5 +1,6 @@
 ---
 # qou-poym
+$schema: bean/1.0.0
 title: Cite [habiro2002] at QOU.MassTheory.HabiroMagnitudeA3
 status: completed
 type: task

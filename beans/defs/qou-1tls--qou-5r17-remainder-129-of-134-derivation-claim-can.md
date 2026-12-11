@@ -1,5 +1,6 @@
 ---
 # qou-1tls
+$schema: bean/1.0.0
 title: 'qou-5r17 remainder: 129 of 134 derivation-claim candidates still unjudged'
 status: completed
 type: task

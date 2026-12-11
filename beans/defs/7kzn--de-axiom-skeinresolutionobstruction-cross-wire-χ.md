@@ -1,5 +1,6 @@
 ---
 # 7kzn
+$schema: bean/1.0.0
 title: de-axiom SkeinResolutionObstruction — cross-wire χ to qou_obstruction_reduction
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-h9xx
+$schema: bean/1.0.0
 title: 'SF1: self-sustainment check — unforced q-shell model (k_n=[n]_q, DN transfer): does the finite core sustain its own cascade?'
 status: completed
 type: task

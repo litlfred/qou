@@ -1,5 +1,6 @@
 ---
 # qou-j6lf
+$schema: bean/1.0.0
 title: 'R1: prove β=ln q dictionary — Boltzmann weight e^{-βE_λ} ≡ Frobenius weight y_λ(q); read off E_λ'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-59j5
+$schema: bean/1.0.0
 title: 'GAP: the extensive term has no derived energy scale -- m_e vs E_0 moves it 8.19x'
 status: completed
 type: task

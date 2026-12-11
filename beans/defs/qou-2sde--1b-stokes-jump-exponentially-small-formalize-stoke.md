@@ -1,5 +1,6 @@
 ---
 # qou-2sde
+$schema: bean/1.0.0
 title: '1B: Stokes jump = exponentially small (formalize StokesJump defn)'
 status: completed
 type: task

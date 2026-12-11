@@ -1,5 +1,6 @@
 ---
 # qou-8p1e
+$schema: bean/1.0.0
 title: 'qou-8pl1/e: the colour route after the marked-pair exclusion — which premise gets dropped?'
 status: todo
 pr: 8200

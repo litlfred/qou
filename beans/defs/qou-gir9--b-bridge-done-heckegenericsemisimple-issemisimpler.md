@@ -1,5 +1,6 @@
 ---
 # qou-gir9
+$schema: bean/1.0.0
 title: 'B-bridge (DONE): HeckeGenericSemisimple — isSemisimpleRing_of_qGeneric composes B1+B3d; reduces WenzlCriterion discharge to the single Gram identity det(Gram)=[n]_q! for H_n(q). [track5→track2 interface]'
 status: completed
 type: task

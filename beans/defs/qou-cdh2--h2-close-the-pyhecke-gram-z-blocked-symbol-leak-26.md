@@ -1,5 +1,6 @@
 ---
 # qou-cdh2
+$schema: bean/1.0.0
 title: 'H2 (hygiene): close the pyhecke.gram.z blocked-symbol leak — 13 re-exporters + 13 consumers'
 status: completed
 type: task

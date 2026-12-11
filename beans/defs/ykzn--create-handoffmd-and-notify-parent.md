@@ -1,5 +1,6 @@
 ---
 # ykzn
+$schema: bean/1.0.0
 title: Create handoff.md and notify parent
 status: completed
 type: task

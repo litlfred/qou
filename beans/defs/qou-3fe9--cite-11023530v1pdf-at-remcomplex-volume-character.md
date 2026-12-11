@@ -1,5 +1,6 @@
 ---
 # qou-3fe9
+$schema: bean/1.0.0
 title: Cite 1102.3530v1.pdf at rem:complex-volume-character-variety-path
 status: completed
 type: task

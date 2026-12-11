@@ -1,5 +1,6 @@
 ---
 # qou-orjl
+$schema: bean/1.0.0
 title: The charge-type menu is a singleton too, but six of the seven coefficients are not hook products at all
 status: completed
 type: task

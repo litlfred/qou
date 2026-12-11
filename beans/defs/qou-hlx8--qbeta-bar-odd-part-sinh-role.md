@@ -1,5 +1,6 @@
 ---
 # qou-hlx8
+$schema: bean/1.0.0
 title: Does a bar-odd part of the ruled Q_beta trace carry the sinh role (pairing CAL-2 with CAL-3) under z_D?
 status: todo
 type: task

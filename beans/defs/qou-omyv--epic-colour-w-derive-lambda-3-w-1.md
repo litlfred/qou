@@ -1,5 +1,6 @@
 ---
 # qou-omyv
+$schema: bean/1.0.0
 title: 'EPIC: Colour W: derive Lambda^3 W ≅ 1'
 status: in-progress
 type: epic

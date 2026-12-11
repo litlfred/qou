@@ -1,5 +1,6 @@
 ---
 # qou-kyz8
+$schema: bean/1.0.0
 title: 'H2: record wall reduction — biconditional ⟶ single UV-exhaustion hypothesis; wire bridge docstring'
 status: completed
 type: task

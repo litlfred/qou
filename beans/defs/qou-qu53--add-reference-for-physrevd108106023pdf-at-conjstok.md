@@ -1,5 +1,6 @@
 ---
 # qou-qu53
+$schema: bean/1.0.0
 title: Add reference for PhysRevD.108.106023.pdf at conj:stokes-dt-bps-bridge
 status: completed
 type: task

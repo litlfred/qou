@@ -1,0 +1,16 @@
+---
+# qou-o3qr
+$schema: bean/1.0.0
+title: 'Open conjecture conj:z-eq-n-rho-correction: settle or keep tracked'
+status: todo
+type: task
+priority: normal
+tags:
+    - conjecture
+    - result-completeness
+created_at: 2026-12-07T23:37:52Z
+updated_at: 2026-12-07T23:37:52Z
+parent: qou-8lxd
+---
+
+Tracking bean for the open conjecture conj:z-eq-n-rho-correction (folio/quantum-observable-universe/mass-theory/z-eq-n-rho-correction.ts), created by the mass-theory q-z result-completeness drain (qou-165j) so the conjecture is tracked (case (b) of skills/local/result-completeness.md). Done when the conjecture is proved with agreeing narrative and Lean, refuted, or cited to a paper that settles it.

@@ -1,5 +1,6 @@
 ---
 # qou-v4in
+$schema: bean/1.0.0
 title: Attack Δ_λ via knot-operator/Gram-recurrence lens (formalize-first, distinct route)
 status: todo
 type: task

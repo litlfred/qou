@@ -1,5 +1,6 @@
 ---
 # hkmt
+$schema: bean/1.0.0
 title: 'BWH-1: the root-of-unity Hecke/TL quotient is a modular tensor category (S,T from Markov trace)'
 status: todo
 type: task

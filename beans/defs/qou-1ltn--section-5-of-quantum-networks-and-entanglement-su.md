@@ -1,5 +1,6 @@
 ---
 # qou-1ltn
+$schema: bean/1.0.0
 title: Section 5 of quantum-networks-and-entanglement (SU_q(2) x H_4(q) projection onto Q_EM = T_3 + Y/2 & DEC Reeb Hodge-star discrete Maxwell / Poynting / continuum wave limit)
 status: completed
 type: task

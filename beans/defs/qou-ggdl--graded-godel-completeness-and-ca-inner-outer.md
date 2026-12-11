@@ -1,5 +1,6 @@
 ---
 # qou-ggdl
+$schema: bean/1.0.0
 title: "Inner vs Outer Cellular Automata, Intent Back-Action, Lawvere Fixed-Point Obstruction, & Graded Godel Completeness"
 status: completed
 type: task

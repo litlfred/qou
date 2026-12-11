@@ -1,14 +1,15 @@
 ---
 # qou-tleo
+$schema: bean/1.0.0
 title: 'Issue #11033: Glossary coverage QA: every mathematical term in the glossary with a Lean link'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-04T15:51:31Z
+updated_at: 2026-12-05T09:00:00Z
 parent: qou-5vkl
 ---
 
@@ -37,3 +38,5 @@ Measured by the new `scripts/glossary-coverage-qa.py` (this issue's PR). The lex
 | leitner2005-formal-groups | 25 | 0 | 0
 
 [... truncated; see the issue]
+
+2026-12-05 triage (thread "Triage the 41 untracked qou issues"): Settled: glossary coverage QA script and report (#11035), the external-gloss ruling (#11047), the mathlib4 KG dependency (#11049) and the physical-names check (#11068). The 17 undefined particle names moved to #11071 (bean qou-9x7m). Issue closed.
