@@ -3039,7 +3039,6 @@ import QOU.Transcendental.MassTheory.MTower.WholeWordRatioBound.TailLe
 import QOU.Transcendental.MassTheory.MarginalRatioExtensivity
 import QOU.Transcendental.MassTheory.MassComparison
 import QOU.Transcendental.MassTheory.MassComputationChainRoadmap
-import QOU.Transcendental.MassTheory.MassDerivationReal
 import QOU.Transcendental.MassTheory.MassEndomorphism
 import QOU.Transcendental.MassTheory.MassVolDensity
 import QOU.Transcendental.MassTheory.McSpiritRolenModularResurgence
@@ -3321,7 +3320,6 @@ import QOU.Transcendental.Nuclear.WeightSpaceNucleonReal
 import QOU.Transcendental.Nuclear.WeylLevelLaw
 import QOU.Transcendental.Nuclear.WindingGFTransform
 import QOU.Transcendental.Observations.BraneTowerResolvent
-import QOU.Transcendental.Observations.CODATAChainReal
 import QOU.Transcendental.Observations.CasimirEpsilonVacuumReal
 import QOU.Transcendental.Observations.ConjecturesReal
 import QOU.Transcendental.Observations.ConnectorStokesJacobianReal
