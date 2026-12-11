@@ -273,7 +273,7 @@ theorem bernoulli'_isToddSeq : IsToddSeq (bernoulli' : ℕ → ℚ) := by
   intro n
   have hmul := congrArg (fun f : PowerSeries ℚ => (n ! : ℚ) * coeff n f)
     (todd_mul_one_sub_exp_neg ℚ)
-  dsimp only at hmul
+  try dsimp only at hmul
   have hrhs : (n ! : ℚ) * coeff n (X : PowerSeries ℚ) = if n = 1 then 1 else 0 := by
     rw [coeff_X]
     split_ifs with hn
@@ -429,7 +429,7 @@ theorem dyadicToddInt_eq_dyadicCayleyKummer_bernoulli' (n : ℕ) :
           ((2 : ℚ) ^ r * (2 : ℚ) ^ r - (2 : ℚ) ^ r) * mul_div_cancel₀ (bernoulli' r) hrf
       have hmul := congrArg (fun f : PowerSeries ℚ => ((m + 1)! : ℚ) * coeff (m + 1) f)
         dyadicToddDiff_mul_one_add_exp_neg_two
-      dsimp only at hmul
+      try dsimp only at hmul
       have hrhs : ((m + 1)! : ℚ) * coeff (m + 1) (2 * X : PowerSeries ℚ) =
           2 * (if m = 0 then (1 : ℚ) else 0) := by
         have h2c : (2 : PowerSeries ℚ) = C (2 : ℚ) := (map_ofNat C 2).symm

@@ -96,9 +96,8 @@ lemma le_lam {C : Finset (Finset E)} {μ : Finset E → 𝕜} (hμ : ∀ σ ∈ 
     (hσ : σ ∈ C) {u : E} (hu : u ∈ σ) : μ σ / σ.card ≤ lam C μ u := by
   have := single_le_sum (f := fun τ => if u ∈ τ then μ τ / τ.card else 0)
     (fun τ hτ => by
-      dsimp only
       split_ifs <;> [exact div_nonneg (hμ τ hτ) (Nat.cast_nonneg _); rfl]) hσ
-  simpa [hu] using this
+  simpa [hu, lam] using this
 
 omit [AddCommGroup E] [Module 𝕜 E] in
 lemma lam_term_nonneg {C : Finset (Finset E)} {μ : Finset E → 𝕜} (hμ : ∀ σ ∈ C, 0 ≤ μ σ)
@@ -258,20 +257,18 @@ def IsFaceChain (K : SimplicialComplex 𝕜 E) (C : Finset (Finset E)) : Prop :=
 /-- **The barycentric subdivision** of `K` over `𝕜`. -/
 noncomputable def baryComplex (K : SimplicialComplex 𝕜 E) : SimplicialComplex 𝕜 E where
   faces := {s | ∃ C, IsFaceChain K C ∧ s = C.image (bary 𝕜)}
-  empty_notMem := by
-    rintro ⟨C, ⟨hne, -, -⟩, h⟩
-    exact (hne.image (bary 𝕜)).ne_empty h.symm
   indep := by
     rintro s ⟨C, ⟨hne, hK, hch⟩, rfl⟩
     obtain ⟨M, hMC, hM⟩ := exists_max_of_chain hne hch
     exact (affineIndependent_chain_image (K.indep (hK M hMC)) (bary 𝕜)
       (fun σ _ h => bary_eq_centerMass h) C
       (fun σ hσ => ⟨hM σ hσ, K.nonempty_of_mem_faces (hK σ hσ)⟩) hch).1
-  down_closed := by
-    rintro s t ⟨C, ⟨hne, hK, hch⟩, rfl⟩ hts ht
+  isRelLowerSet_faces := by
+    rintro s ⟨C, ⟨hne, hK, hch⟩, rfl⟩
+    refine ⟨hne.image (bary 𝕜), fun t hts ht => ?_⟩
     refine ⟨C.filter (fun σ => bary 𝕜 σ ∈ t), ⟨?_, fun σ hσ => hK σ (mem_filter.mp hσ).1,
       fun σ hσ τ hτ => hch σ (mem_filter.mp hσ).1 τ (mem_filter.mp hτ).1⟩, ?_⟩
-    · obtain ⟨y, hy⟩ := nonempty_iff_ne_empty.mpr ht
+    · obtain ⟨y, hy⟩ := ht
       obtain ⟨σ, hσ, rfl⟩ := mem_image.mp (hts hy)
       exact ⟨σ, mem_filter.mpr ⟨hσ, hy⟩⟩
     · ext y
@@ -301,7 +298,7 @@ noncomputable def baryComplex (K : SimplicialComplex 𝕜 E) : SimplicialComplex
       rintro h
       rw [h, coe_empty, convexHull_empty] at hxF
       exact hxF
-    have hFK : M1 ∩ M2 ∈ K.faces := K.down_closed (hKC M1 hM1C) inter_subset_left hFne
+    have hFK : M1 ∩ M2 ∈ K.faces := K.down_closed (hKC M1 hM1C) inter_subset_left (nonempty_iff_ne_empty.mpr hFne)
     have hTF := K.indep hFK
     set C' := C.filter (fun σ => μ σ ≠ 0) with hC'def
     set D' := D.filter (fun σ => ν σ ≠ 0) with hD'def
@@ -450,14 +447,14 @@ theorem baryComplex_space (K : SimplicialComplex 𝕜 E) : (baryComplex K).space
     have hS1 : ∑ u ∈ S, β u = 1 := by rw [hSdef, sum_filter_ne_zero, hβ1]
     have hSx : ∑ u ∈ S, β u • u = x := by
       have e := sum_filter_of_ne (s := σ) (f := fun u => β u • u) (p := fun u => β u ≠ 0)
-        fun u _ h hb => h (by dsimp only; rw [hb, zero_smul])
+        fun u _ h hb => h (by rw [hb, zero_smul])
       rw [hSdef, e, hβx]
     obtain ⟨C, hne, hC, hch, μ, hμ, hμ1, he⟩ := exists_chain_of_weights S.card S le_rfl β
       (fun u hu => lt_of_le_of_ne (hβ0 u (mem_filter.mp hu).1) (Ne.symm (mem_filter.mp hu).2))
       hS1
     have hSσ : S ⊆ σ := filter_subset _ _
     refine ⟨C.image (bary 𝕜), ⟨C, ⟨hne, fun τ hτ => K.down_closed hσ ((hC τ hτ).1.trans hSσ)
-      (hC τ hτ).2.ne_empty, hch⟩, rfl⟩, ?_⟩
+      (hC τ hτ).2, hch⟩, rfl⟩, ?_⟩
     rw [← hSx, he]
     exact (convex_convexHull 𝕜 _).sum_mem hμ hμ1 fun τ hτ =>
       subset_convexHull 𝕜 _ (mem_coe.mpr (mem_image_of_mem _ hτ))
