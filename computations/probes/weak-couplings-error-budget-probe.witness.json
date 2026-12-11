@@ -1,0 +1,108 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-07T16:18:36.297481+00:00",
+  "commitSha": "9c4af644b5e92d602daee39c1876d677dd467173",
+  "assertions": [
+    {
+      "name": "budget_product_closes",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-40",
+      "source": "tau_out/tau_exp = (1+Delta_R^V) * (V_ud ratio) * (1+3gA^2 ratio) * rest"
+    },
+    {
+      "name": "atlas_tau_coulomb_over_outer_is_outer_factor",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "tolerance": "0",
+      "source": "master-atlas-80dps tau_n rows"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 3,
+  "computation": "weak-couplings-error-budget-probe",
+  "scriptFile": "weak_couplings_error_budget_probe.py",
+  "scriptHash": "0858deb36a5b",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.9.4"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/weak_couplings_error_budget_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/weak_couplings_error_budget_probe.py"
+  },
+  "description": "Diagnostic error budget of the conditional tau_n rows (inner radiative term vs couplings) and of the one-weight no-go (the state gives one weight; the second is a magneton ratio or an operator deformation). Measured values are comparison targets or labelled rate-law inputs only.",
+  "parameters": {
+    "dps": 50,
+    "source_witness": "computations/master-atlas-80dps.witness.json",
+    "zero_fitting": true
+  },
+  "data": {
+    "tau_n_budget": {
+      "tau_n_outer_model_s": "916.044740650399",
+      "tau_n_after_inner_Delta_R_V_s": "893.990007173431",
+      "rel_err_after_inner_pct": "1.774818667",
+      "tau_factor_V_ud_sq_pdg_over_model": "0.989142256658713",
+      "tau_factor_1p3gA2_pdg_over_model": "1.02772048071768",
+      "tau_n_with_pdg_couplings_s": "879.425182313334",
+      "rel_err_rest_pct": "0.1167101905",
+      "log_shares_of_total_miss": {
+        "inner_Delta_R_V": "0.58076235",
+        "V_ud_squared": "-0.26015974",
+        "one_plus_3gA2": "0.65160106",
+        "rest": "0.027796334"
+      },
+      "g_A_zero_times_1_plus_delta_RC_lambda": {
+        "0.014": {
+          "tau_n_s": "873.661834483",
+          "rel_err_pct": "-0.53940864"
+        },
+        "0.020": {
+          "tau_n_s": "865.147115131",
+          "rel_err_pct": "-1.5087528"
+        },
+        "0.026": {
+          "tau_n_s": "856.747976642",
+          "rel_err_pct": "-2.4649389"
+        }
+      },
+      "status": "Diagnostic (labelled comparison); Delta_R^V and PDG couplings are not model outputs"
+    },
+    "one_weight_no_go_magneton": {
+      "magnetic_row_Pb_inv_q3": {
+        "P_b": "0.32854682137082318330",
+        "G_state": "1.6858127145167072668",
+        "mu_ratio_charge_magnetons": "-1.4929218707078223800",
+        "g_A_at_depletion_q3_over_q2sq": "1.2689147927637578112"
+      },
+      "classical_Pb_one_third": {
+        "P_b": "0.33333333333333333333",
+        "G_state": "1.6666666666666666667",
+        "mu_ratio_charge_magnetons": "-1.5000000000000000000",
+        "g_A_at_depletion_q3_over_q2sq": "1.2545035220866090027"
+      },
+      "codata_mu_ratio": "-1.4598980237273943631",
+      "lean": "QOU.StandardModel.NucleonTwoSectorState.twoSector_reads_one_G, Gstate_one_sub",
+      "status": "Diagnostic; a derived second weight (magneton ratio or q-tensor operator) is open"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}
