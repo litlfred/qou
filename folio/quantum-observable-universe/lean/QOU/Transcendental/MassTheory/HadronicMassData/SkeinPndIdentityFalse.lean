@@ -145,8 +145,8 @@ theorem skein_pnd_identity_iff_quartic (q mp mn md : ℝ) (hq : 0 < q) :
   have hs2 : (q ^ (1/2 : ℝ)) ^ 2 = q := by
     rw [← Real.sqrt_eq_rpow]; exact Real.sq_sqrt hq.le
   have hs0 : q ^ (1/2 : ℝ) ≠ 0 := (Real.rpow_pos_of_pos hq _).ne'
-  have h := QOU.MassTheory.skein_pnd_iff_quartic (q ^ (1/2 : ℝ)) mp mn md hs0
-  rw [hs2] at h
+  have h := QOU.MassTheory.skein_pnd_iff_quartic (Units.mk0 (q ^ (1/2 : ℝ)) hs0) mp mn md
+  simp only [Units.val_mk0, Units.val_inv_eq_inv_val, inv_pow, hs2] at h
   rw [hneg]
   exact h
 
