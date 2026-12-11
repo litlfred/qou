@@ -10,13 +10,12 @@ An issue must carry **at least one** of the following. An issue without one is c
 
 | Evidence | What counts |
 |---|---|
-| **Lean counterexample** | A self-contained Lean 4 snippet that compiles against this repository's Lake workspace and proves the negation of a stated result, or shows a stated declaration is vacuous (e.g. its hypotheses are unsatisfiable, or it concludes `True`). Name the declaration (`QOU.…`). |
-| **Failing Python test** | A minimal script or `pytest` test, runnable from the repository root, that fails on `main` and shows a wrong number, a precision loss, or a broken producer. Paste the command and its output. Use `mpmath`, never float64, for any numerical claim. |
+| **Code that shows it** | A minimal, self-contained reproducer in any language (Lean, Python, Rust, …: the language is a tag on one form) that runs against `main` and shows the problem: a Lean 4 snippet that compiles against this repository's Lake workspace and proves the negation of a stated result or shows a declaration vacuous (name the declaration, `QOU.…`), or a script or test that fails and shows a wrong number, a precision loss or a broken producer. Paste the command and its output. Use `mpmath`, never float64, for any numerical claim. This reports the problem; a fix goes in a pull request. |
 | **Pinpoint mathematical citation** | A published source with **theorem/lemma/equation number and page**, plus the exact block it bears on (the `.md` path or the label, e.g. `prop:foo`). "See the literature" or a paper without a location is not a citation. |
 
-Use the issue forms under **New issue**; each form asks for exactly one of these. Blank issues are disabled. Questions, opinions and requests for explanation go to Discussions if enabled, not to issues.
+Use the issue forms under **New issue**, or the feedback panel beside each section of the site, which opens them with the section filled in; each evidence form asks for exactly one of these. Blank issues are disabled. Questions, opinions and requests for explanation go to Discussions if enabled, not to issues.
 
-The **physics comparison points** (a model quantity set against CODATA, AME2020 or PDG) are where the empirical claims of the paper live. A report that such a comparison is wrong is welcome and still needs one of the three items above, typically a failing Python test.
+The **physics comparison points** (a model quantity set against CODATA, AME2020 or PDG) are where the empirical claims of the paper live. A report that such a comparison is wrong is welcome and still needs one of the items above, typically code that shows it.
 
 ### Pull requests: same bar, plus validation
 
