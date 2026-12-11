@@ -161,9 +161,6 @@
    ]
   },
   "QCalculus/GaroufalidisWheelerFigureEight.lean": {
-   "Bcont": [
-    "limit-existence"
-   ],
    "Bser": [
     "limit-existence"
    ],
@@ -171,20 +168,6 @@
     "limit-existence"
    ],
    "fMinus1": [
-    "limit-existence"
-   ],
-   "g00": [
-    "limit-existence"
-   ],
-   "g01": [
-    "limit-existence"
-   ],
-   "thetaPrime": [
-    "limit-existence"
-   ]
-  },
-  "QCalculus/GaroufalidisWheelerHypergeometric.lean": {
-   "phi": [
     "limit-existence"
    ]
   }
