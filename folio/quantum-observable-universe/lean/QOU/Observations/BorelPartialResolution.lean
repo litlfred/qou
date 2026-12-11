@@ -202,15 +202,16 @@ noncomputable def realEmbeddingsEquiv :
     {φ : BringField →+* ℂ // ComplexEmbedding.IsReal φ} ≃ (BringField →+* ℝ) where
   toFun φ := φ.2.embedding
   invFun ψ := ⟨Complex.ofRealHom.comp ψ, by
-    rw [ComplexEmbedding.isReal_iff]; ext x; simp [ComplexEmbedding.conjugate_coe_eq]⟩
+    rw [ComplexEmbedding.isReal_iff]; apply RingHom.ext; intro x
+    simp [ComplexEmbedding.conjugate_coe_eq]⟩
   left_inv φ := Subtype.ext (RingHom.ext fun x => by simp)
   right_inv ψ := RingHom.ext fun x => by simp [ComplexEmbedding.IsReal.embedding]
 
 lemma bringField_nrRealPlaces : nrRealPlaces BringField = 3 := by
   rw [← card_real_embeddings, Fintype.card_eq_nat_card,
     Nat.card_congr realEmbeddingsEquiv,
-    Nat.card_congr (RingHom.equivRatAlgHom),
-    Nat.card_congr (AdjoinRoot.equiv ℝ ℚ bringQ bringQ_ne_zero)]
+    Nat.card_congr (RingHom.equivRatAlgHom _ _)]
+  erw [Nat.card_congr (AdjoinRoot.equiv ℝ ℚ bringQ bringQ_ne_zero)]
   rw [show {x // x ∈ bringQ.aroots ℝ} = {x // x ∈ bringR.roots} by
     rw [aroots, bringQ_map_real]]
   rw [← card_roots_eq_three, Nat.card_eq_fintype_card]
@@ -222,6 +223,10 @@ lemma bringField_nrComplexPlaces : nrComplexPlaces BringField = 1 := by
   omega
 
 /-! ## Cyclotomic signatures -/
+
+instance : IsCyclotomicExtension {3} ℚ (CyclotomicField 3 ℚ) := CyclotomicField.isCyclotomicExtension 3 ℚ
+instance : IsCyclotomicExtension {4} ℚ (CyclotomicField 4 ℚ) := CyclotomicField.isCyclotomicExtension 4 ℚ
+instance : IsCyclotomicExtension {5} ℚ (CyclotomicField 5 ℚ) := CyclotomicField.isCyclotomicExtension 5 ℚ
 
 /-- `ℚ(ζ₃) = ℚ(ζ₆) = ℚ(√−3)` has no real place and one complex place. -/
 theorem cyclotomic3_signature :

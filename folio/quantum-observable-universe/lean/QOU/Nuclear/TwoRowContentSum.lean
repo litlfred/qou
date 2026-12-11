@@ -32,6 +32,7 @@ namespace QOU.Nuclear.TwoRowContentSum
 
 open Finset QOU.Nuclear.TwoRowSpinDuality QOU.SchurWeyl
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **Cells of a two-row diagram.** If `μ` has row lengths `a`, `b` and an empty third row, its
 cells are the first row `{(0, j) | j < a}` and the second row `{(1, j) | j < b}`. -/
 theorem cells_eq_twoRow (μ : YoungDiagram) {a b : ℕ} (ha : μ.rowLen 0 = a) (hb : μ.rowLen 1 = b)
@@ -61,6 +62,7 @@ theorem disjoint_rows (a b : ℕ) :
 
 variable {R : Type*} [CommRing R] (q : Rˣ)
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **Content sum over cells = `JM(a, b)`.** -/
 theorem sum_cells_qp_eq_jm (μ : YoungDiagram) {a b : ℕ} (ha : μ.rowLen 0 = a)
     (hb : μ.rowLen 1 = b) (h2 : μ.rowLen 2 = 0) :
@@ -74,6 +76,7 @@ theorem sum_cells_qp_eq_jm (μ : YoungDiagram) {a b : ℕ} (ha : μ.rowLen 0 = a
     push_cast
     ring
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **Bar content sum over cells = `JM̄(a, b)`.** -/
 theorem sum_cells_qp_neg_eq_jmBar (μ : YoungDiagram) {a b : ℕ} (ha : μ.rowLen 0 = a)
     (hb : μ.rowLen 1 = b) (h2 : μ.rowLen 2 = 0) :

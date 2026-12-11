@@ -564,7 +564,7 @@ theorem yudovich_active_face_psd_mixing_cleared
   · have h1 : (0 : R) < 1 + (-εMin) := add_pos zero_lt_one hPosNeg
     have hEq : 1 - εMin = 1 + (-εMin) := by ring
     rwa [hEq]
-  · have h2 : (1 : R) + 0 < 1 + (-εMin) := add_lt_add_left hPosNeg 1
+  · have h2 : (1 : R) + 0 < 1 + (-εMin) := add_lt_add_right hPosNeg 1
     have hL : (1 : R) + 0 = 1 := add_zero 1
     have hR : 1 - εMin = 1 + (-εMin) := by ring
     rw [hL, ← hR] at h2
