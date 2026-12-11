@@ -148,14 +148,6 @@
     "classical-choice"
    ]
   },
-  "Nuclear/C1ConnectionAnalyticDischarge.lean": {
-   "infSideSeries": [
-    "limit-existence"
-   ],
-   "zeroSideSeries": [
-    "limit-existence"
-   ]
-  },
   "Nuclear/C1ConnectionPoles.lean": {
    "qThetaC": [
     "limit-existence"
