@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-11T20:09:18.952463+00:00",
-  "commitSha": "f8f91a21f1a06ed76d7882ef7e4f447e6a88dc0a",
+  "computedAt": "2026-12-11T20:10:59.044973+00:00",
+  "commitSha": "d6cd5a3d84d61f66b2fc6405cd73749b02534999",
   "assertions": [
     {
       "name": "g_A",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 147,
+  "durationMs": 153,
   "computation": "borromean-axial-coupling",
   "scriptFile": "borromean-axial-coupling.py",
   "scriptHash": "bab02aac7b02",
-  "scriptCommitSha": "20a0a6ff8c994ce7182324c21a5eb3b5d9a0072b",
+  "scriptCommitSha": "5e121467421ebe6edff9daaf669a081865e064cd",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
