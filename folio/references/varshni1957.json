@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "varshni1957",
+  "type": "article-journal",
+  "title": "Comparative Study of Potential Energy Functions for Diatomic Molecules",
+  "author": [
+    {
+      "family": "Varshni",
+      "given": "Y. P."
+    }
+  ],
+  "container-title": "Reviews of Modern Physics",
+  "volume": "29",
+  "issue": "4",
+  "page": "664-682",
+  "issued": {
+    "date-parts": [
+      [
+        1957
+      ]
+    ]
+  },
+  "DOI": "10.1103/RevModPhys.29.664",
+  "note": "Metadata only, no library copy. Cited by the anharmonic vibrational ladder work (bean qou-zf3c, PR #13600); added with the 2026-12-11 H2 intake."
+}

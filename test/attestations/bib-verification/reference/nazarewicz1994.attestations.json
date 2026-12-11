@@ -1,0 +1,49 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "nazarewicz1994",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 565,
+      "verifier": "unknown",
+      "entry": {
+        "source": {
+          "kind": "upload",
+          "file": "library/arxiv-nucl-th-9406008v1/arxiv-nucl-th-9406008v1.pdf"
+        },
+        "id": "nazarewicz1994",
+        "status": "unreviewed",
+        "note": "Examined: library/arxiv-nucl-th-9406008v1. Source: https://arxiv.org/abs/nucl-th/9406008. Owner upload 2026-12-11; copy held in litlfred/qou-private library/arxiv-nucl-th-9406008v1/.",
+        "relevance": {
+          "verdict": "supporting",
+          "rationale": "Shell-correction (Strutinsky) method far from stability: compares standard Strutinsky averaging with the semiclassical Wigner-Kirkwood smooth energy and shows the particle continuum shifts E_shell by up to several MeV at the neutron drip line, moving predicted drip lines by up to Delta N = 10. Background for how far a shell term computed from a bound oscillator basis can be trusted.",
+          "keyResults": [
+            {
+              "locator": "Sec. VI",
+              "statement": "The continuum error in E_shell grows to several MeV at the neutron drip line and depends weakly on deformation, so it can be renormalised at the spherical shape."
+            },
+            {
+              "locator": "Sec. VI",
+              "statement": "Self-consistency between microscopic and macroscopic Fermi energies is needed to keep the Fermi energy tied to the separation energy."
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "no-action",
+              "rationale": "Background for the dn2m thread: continuum error of E_shell at the drip lines; QOU's shell term is scored on bound nuclei."
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-5-5"
+          },
+          "assessed_at": "2026-12-11T20:40:00.000Z"
+        }
+      }
+    }
+  ]
+}

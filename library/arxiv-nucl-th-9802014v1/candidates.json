@@ -1,0 +1,87 @@
+{
+  "_schema": "ingest-candidates/v1",
+  "doc_id": "arxiv-nucl-th-9802014v1",
+  "document_class": "science",
+  "validated": true,
+  "aspects": [],
+  "source": {
+    "structure_sha256": "eeb4f1f38a6f6122e02343820735bb8b1a1eeca47376371af9438a3a9f73015c",
+    "file": "arxiv-nucl-th-9802014v1.pdf"
+  },
+  "provenance": {
+    "title": "Shell corrections for finite depth potentials: Particle continuum effects",
+    "authors": "T. Vertse, A. T. Kruppa, R. J. Liotta, W. Nazarewicz, N. Sandulescu, T. R. Werner",
+    "document_number": "arXiv:nucl-th/9802014v1",
+    "url": "https://arxiv.org/abs/nucl-th/9802014"
+  },
+  "disposition": "fair-use profile (owner, 2026-12-04): result index with short paraphrased statements and locators; no full text, no proofs. Read the source via the reference's URL.",
+  "relevance": {
+    "verdict": "core",
+    "group": "nuclear",
+    "rationale": "Shell corrections for finite-depth potentials with the continuum handled through resonances. The plateau condition of Strutinsky smoothing seldom holds for such potentials, so it proposes a new recipe for E_shell and compares it with the Wigner-Kirkwood expansion; it also recalls that Strutinsky equals Wigner-Kirkwood only under the plateau condition. That is exactly the plateau test the dn2m thread runs (orders 2/4/6, widths 1.0-1.2)."
+  },
+  "summary": {
+    "candidates": 3,
+    "by_kind": {
+      "result": 2,
+      "theorem": 1
+    },
+    "formalization_candidates": 2
+  },
+  "candidates": [
+    {
+      "kind": "result",
+      "source_kind": "result",
+      "number": null,
+      "name": null,
+      "statement": "Plateau condition: the smoothed energy should be stationary in the smoothing width gamma; for finite-depth potentials it usually fails.",
+      "section_file": null,
+      "section_title": "Sec. II, eq. (8)",
+      "pages": null,
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "evidence_kind": "analytic-derivation",
+      "claim_domain": "science",
+      "formalization_candidate": true,
+      "formalization_note": "Statement about a smoothing operator; the curvature-correction (Gauss-Hermite) smoothing preserves polynomials up to degree M, which is algebraic and Lean-able.",
+      "route_to": "formalizer",
+      "fair_use": "paraphrase in this folio's words with locator; no text of the source kept"
+    },
+    {
+      "kind": "theorem",
+      "source_kind": "theorem",
+      "number": null,
+      "name": null,
+      "statement": "Strutinsky smoothing and the Wigner-Kirkwood expansion agree when the plateau condition holds.",
+      "section_file": null,
+      "section_title": "Sec. II (citing earlier proofs)",
+      "pages": null,
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "evidence_kind": "deductive-proof",
+      "claim_domain": "math",
+      "formalization_candidate": true,
+      "formalization_note": "Cited result (earlier references); named hypothesis if used.",
+      "route_to": "formalizer",
+      "fair_use": "paraphrase in this folio's words with locator; no text of the source kept"
+    },
+    {
+      "kind": "result",
+      "source_kind": "result",
+      "number": null,
+      "name": null,
+      "statement": "Generalised Strutinsky smoothing with continuum agrees with Wigner-Kirkwood for weakly bound nuclei near the proton drip line; deviations remain for extreme cases.",
+      "section_file": null,
+      "section_title": "Abstract",
+      "pages": null,
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "evidence_kind": "computational-simulation",
+      "claim_domain": "science",
+      "formalization_candidate": false,
+      "formalization_note": "Comparison only.",
+      "route_to": "compute-check",
+      "fair_use": "paraphrase in this folio's words with locator; no text of the source kept"
+    }
+  ]
+}

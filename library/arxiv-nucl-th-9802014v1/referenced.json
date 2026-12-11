@@ -1,0 +1,34 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "Shell corrections for finite depth potentials: Particle continuum effects",
+    "version": "v1",
+    "document_number": "arXiv:nucl-th/9802014v1",
+    "date": "1998-02-04",
+    "publisher": "arXiv"
+  },
+  "source": {
+    "file": "arxiv-nucl-th-9802014v1.pdf",
+    "sha256": "eeb4f1f38a6f6122e02343820735bb8b1a1eeca47376371af9438a3a9f73015c",
+    "bytes": 338661,
+    "mtime": "2026-12-11T20:24:55Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [],
+  "outline_source": "none",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://arxiv.org/abs/nucl-th/9802014"
+      }
+    },
+    "note": "Text withheld by licence; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "Fair-use profile (owner, 2026-12-04: 'only fair use for lean w/ links back to source'; coordinator brief 2026-12-11). Licence not established; the arXiv abs page shows none to the agent. Copy held in litlfred/qou-private."
+  }
+}

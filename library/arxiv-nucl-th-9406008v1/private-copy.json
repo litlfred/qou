@@ -1,0 +1,14 @@
+{
+  "$schema": "folio-private-copy/v1",
+  "store": "litlfred/qou-private",
+  "path": "library/arxiv-nucl-th-9406008v1/arxiv-nucl-th-9406008v1.pdf",
+  "sha256": "69af5b89df269859c1903ee812d2453af399399547487df26a933b9e5fbea7d8",
+  "bytes": 255625,
+  "from": "https://arxiv.org/abs/nucl-th/9406008",
+  "retrieved": "2026-12-11T20:23:09Z",
+  "licence": {
+    "status": "unknown"
+  },
+  "by": "owner upload; filed by Claude",
+  "ingested": []
+}

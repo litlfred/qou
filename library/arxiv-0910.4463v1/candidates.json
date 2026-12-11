@@ -1,0 +1,50 @@
+{
+  "_schema": "ingest-candidates/v1",
+  "doc_id": "arxiv-0910.4463v1",
+  "document_class": "science",
+  "validated": true,
+  "aspects": [],
+  "source": {
+    "structure_sha256": "7e6680be44b3fdba06995b4c56b4b5291c29d8caaa14ad4584d213fdcac28ceb",
+    "file": "arxiv-0910.4463v1.pdf"
+  },
+  "provenance": {
+    "title": "Stability of Strutinsky shell correction energy in relativistic mean field theory",
+    "authors": "Yifei Niu, Haozhao Liang, Jie Meng",
+    "document_number": "arXiv:0910.4463v1",
+    "url": "https://arxiv.org/abs/0910.4463"
+  },
+  "disposition": "fair-use profile (owner, 2026-12-04): result index with short paraphrased statements and locators; no full text, no proofs. Read the source via the reference's URL.",
+  "relevance": {
+    "verdict": "supporting",
+    "group": "nuclear",
+    "rationale": "Strutinsky shell energy from RMF single-particle spectra of 208Pb: the plateau depends on the basis size (oscillator shells N_f) or box radius, and with proper sizes basis and coordinate-space solutions give the same E_shell. A direct precedent for the dn2m thread's N_cap convergence and plateau-width checks."
+  },
+  "summary": {
+    "candidates": 1,
+    "by_kind": {
+      "result": 1
+    },
+    "formalization_candidates": 0
+  },
+  "candidates": [
+    {
+      "kind": "result",
+      "source_kind": "result",
+      "number": null,
+      "name": null,
+      "statement": "Neutron E_shell of 208Pb against smoothing range gamma for N_f = 10..20 shells, box radii 11-19 fm, and smoothing orders M = 2..5; a plateau appears once the space is large enough.",
+      "section_file": null,
+      "section_title": "Figs. 1-2",
+      "pages": null,
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "evidence_kind": "computational-simulation",
+      "claim_domain": "science",
+      "formalization_candidate": false,
+      "formalization_note": "Comparison only.",
+      "route_to": "compute-check",
+      "fair_use": "paraphrase in this folio's words with locator; no text of the source kept"
+    }
+  ]
+}

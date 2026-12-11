@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "niu2009",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 567,
+      "verifier": "unknown",
+      "entry": {
+        "source": {
+          "kind": "upload",
+          "file": "library/arxiv-0910.4463v1/arxiv-0910.4463v1.pdf"
+        },
+        "id": "niu2009",
+        "status": "unreviewed",
+        "note": "Examined: library/arxiv-0910.4463v1. Source: https://arxiv.org/abs/0910.4463. Owner upload 2026-12-11; copy held in litlfred/qou-private library/arxiv-0910.4463v1/.",
+        "relevance": {
+          "verdict": "supporting",
+          "rationale": "Strutinsky shell energy from RMF single-particle spectra of 208Pb: the plateau depends on the basis size (oscillator shells N_f) or box radius, and with proper sizes basis and coordinate-space solutions give the same E_shell. A direct precedent for the dn2m thread's N_cap convergence and plateau-width checks.",
+          "keyResults": [
+            {
+              "locator": "Figs. 1-2",
+              "statement": "Neutron E_shell of 208Pb against smoothing range gamma for N_f = 10..20 shells, box radii 11-19 fm, and smoothing orders M = 2..5; a plateau appears once the space is large enough."
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "compute-check",
+              "rationale": "dn2m thread: same convergence-vs-plateau test as its N_cap study, for 208Pb; compare plateau widths and orders."
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-5-5"
+          },
+          "assessed_at": "2026-12-11T20:40:00.000Z"
+        }
+      }
+    }
+  ]
+}

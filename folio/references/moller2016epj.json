@@ -1,0 +1,19 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "moller2016epj",
+  "library": {
+    "docId": "moller2016-epjconf-131-03002",
+    "dir": "library/moller2016-epjconf-131-03002",
+    "stage": "sections"
+  },
+  "type": "paper-conference",
+  "title": "The limits of the nuclear chart set by fission and alpha decay",
+  "author": [{"family": "Möller", "given": "Peter"}],
+  "issued": {"date-parts": [[2016]]},
+  "container-title": "EPJ Web of Conferences",
+  "volume": "131",
+  "page": "03002",
+  "DOI": "10.1051/epjconf/201613103002",
+  "URL": "https://doi.org/10.1051/epjconf/201613103002",
+  "note": "Nobel Symposium NS160. CC BY 4.0. Fully ingested at library/moller2016-epjconf-131-03002/ (owner upload 2026-12-11)."
+}

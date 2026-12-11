@@ -1,0 +1,40 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "Stability of Strutinsky shell correction energy in relativistic mean field theory",
+    "version": "v1",
+    "document_number": "arXiv:0910.4463v1",
+    "date": "2009-10-23",
+    "publisher": "arXiv"
+  },
+  "source": {
+    "file": "arxiv-0910.4463v1.pdf",
+    "sha256": "7e6680be44b3fdba06995b4c56b4b5291c29d8caaa14ad4584d213fdcac28ceb",
+    "bytes": 211172,
+    "mtime": "2026-12-11T20:24:55Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [
+    {
+      "level": 1,
+      "title": "References",
+      "page": 7
+    }
+  ],
+  "outline_source": "embedded",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://arxiv.org/abs/0910.4463"
+      }
+    },
+    "note": "Text withheld by licence; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "Fair-use profile (owner, 2026-12-04: 'only fair use for lean w/ links back to source'; coordinator brief 2026-12-11). Licence not established; the arXiv abs page shows none to the agent. Copy held in litlfred/qou-private."
+  }
+}
