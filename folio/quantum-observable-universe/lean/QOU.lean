@@ -1064,6 +1064,7 @@ import QOU.Core.LadderFactorBound
 import QOU.Core.LadderUniformBound
 import QOU.Core.LagrangeSpectralWeight
 import QOU.Core.LatticeBasisChange
+import QOU.Core.LatticeOrbitalMoment
 import QOU.Core.LaurentBoundedness
 import QOU.Core.LawvereCut
 import QOU.Core.LevelWeightSignAlgebra
@@ -1077,6 +1078,7 @@ import QOU.Core.LogCutAdd
 import QOU.Core.LogCutMulPos
 import QOU.Core.LogCutOrder
 import QOU.Core.LogDetThreeBodySignAlgebra
+import QOU.Core.LogFormUniqueness
 import QOU.Core.LogSinCut
 import QOU.Core.MagicNumbersBring
 import QOU.Core.MarginalRatioExtensivity
