@@ -137,3 +137,11 @@ cell factor" (owner tap 2026-12-11 14:47Z in the M1 thread), which covers triang
 tetrahedra that close a cycle of existing strands. If that factor comes out as a per-cycle
 multiplicative weight, the octahedron (three diagonal cycles) is the natural next test; that
 would be an evaluation of M1's object, not a new choice.
+
+**Update (same day, M1 result).** M1's `QOU/MassTheory/ClosingCellCrossingSkein.lean` (branch
+`claude/m1-closing-cell-crossing-1797000572`) shows the cycle-closing factor is not a new number:
+σ = q·1 − e gives τ(σ) = q²τ(e) = z_D. A closing cell weighs z_D if it carries a crossing and
+τ(e) = 1/[2] if it carries a cap; under the deuteron connected-channel rule, the cap's connected
+part is −z_D. Applied to the octahedron, the test reduces to the same open premise: which letter
+(crossing or cap) each of its three diagonal cycles carries. No new octahedron weight follows
+until that premise is derived, so the cavities stay at zero.
