@@ -9,7 +9,7 @@ tags:
     - exact-solutions
     - compute-accuracy
 created_at: 2026-12-11T16:40:00Z
-updated_at: 2026-12-11T18:45:00Z
+updated_at: 2026-12-11T19:05:00Z
 parent: qou-n72n
 ---
 
@@ -20,3 +20,5 @@ Blast radius to check first: `sigma_channel_eV` is read numerically by `folio/va
 Done when: no float64 enters `marginals_phi1` / `sigma_channel_eV`, and the consumers are re-stamped.
 
 Claimed 2026-12-11T18:45Z by thread 'Drain the strangulation milestones' (session_01VQDpPg2RGjqg4fd6gi7hFe), branch `claude/sleepy-sagan-34c977` (joins PR #13529). Owner picked it on a card the same day.
+
+- 2026-12-11T19:05:00Z (thread 'Drain the strangulation milestones'): done on PR #13529 (merge head 218f0b8c10), re-ported onto main's exact_lp.box_lp_max with mpf tolerance 10^-(dps-10). No float64 enters the Phi_1 chain. sigma_channel_eV = 0.864534682436944199857818451789…; active sets O2/N2/CO = 2/3/2 unchanged. The embeddable-knot-operator consumer is re-stamped. Owner ruling 'Re-stamp + fix text (Recommended)': the model underbinds (3 b_sigma = 0.265 D0(N2)), and two block sentences are rewritten to say the energy is open. Checks: KG PASS, strangler clean, deletion guard OK. The two blocks' .qa.json need an independent re-review. Close when #13529 lands.
