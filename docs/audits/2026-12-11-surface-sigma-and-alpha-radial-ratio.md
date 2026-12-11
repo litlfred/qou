@@ -123,3 +123,25 @@ half-density radius from law H) is the smallest and best of the corpus radii. Pe
 owner rule, no radius is chosen or extrapolated from this; it only says that a
 remaining trend of this shape is what a slightly-too-large barrier radius would
 leave behind, and that structure (pn correlation) and radius are not yet separable.
+
+## 7. Proton-side quasi-spin: the trend lives in the closed N = 126 row
+
+Preregistered in `PREREGISTRATION-proton-side.md`; probe `proton_side_probe.py`,
+witness `proton-side.witness.json`. Prediction within each isotone row:
+S(Z)/S(Po) = W_p/5 with W_p = n_p(6 − n_p) for h9/2. Residual log10(pred/emp):
+
+| row | Rn | Ra | Th |
+|---|---|---|---|
+| N = 128 (open neutron shell) | +0.097 | +0.064 | −0.036 |
+| N = 126 (closed neutron shell) | +0.005 | −0.114 | −0.271 |
+
+- **P1 held:** the parameter-free proton pair count works on the N = 128 row to 0.1 dex.
+- **P2 failed:** on the N = 126 row, formation grows faster with Z than the pair count,
+  by up to 0.27 dex at Th.
+
+Reading: the Z trend is not a defect of the quasi-spin proton factor in general. It is
+the closed-shell N = 126 parents gaining α formation as proton pairs are added, as if
+the protons soften the neutron shell closure (proton–neutron mixing across the N = 126
+gap). This agrees with the qualitative account of Qi et al. (arXiv 1004.4523): closed
+shells lack pairing collectivity. A derivation needs a mixing amplitude across the
+gap, which the model does not yet supply; it is not fitted here.
