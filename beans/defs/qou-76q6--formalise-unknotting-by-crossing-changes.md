@@ -10,7 +10,7 @@ tags:
     - citation-lean
     - brings-surface
 created_at: 2026-12-11T18:50:00Z
-updated_at: 2026-12-11T18:50:00Z
+updated_at: 2026-12-11T23:00:00Z
 ---
 
 Result-completeness drain vol3, 2026-12-11. thm:generation-completeness now states reachability of every knot from the unknot T_{1,0} by crossing changes (genus <= 4 as a special case), provedIn lickorish1997 Ch. 1 (finite unknotting number), with the reversal argument in prf:generation-completeness. The Lean declaration generation_completeness takes a crossing-descent property as a structure field. Owner 2026-12-11, verbatim: "external citation counts as a proof.... but then needs bean to formalize in lean".
@@ -18,3 +18,8 @@ Result-completeness drain vol3, 2026-12-11. thm:generation-completeness now stat
 ## Done when
 
 A Lean model of knot diagrams (e.g. planar diagram codes or braid closures) with crossing change as an involution, a proof that every diagram reaches an unknot diagram by finitely many crossing changes (e.g. via descending diagrams), and generation_completeness restated on it without context fields, cited from thm:generation-completeness.
+
+Also (prose-only step of prf:generation-completeness):
+- *Reversal*: crossing change is an involution on diagrams, so applying the same u(K) crossing changes to the resulting unknot diagram returns the diagram of K, i.e. K is reachable from T_{1,0} by u(K) crossing changes.
+
+Scope widened 2026-12-11 (vol3 fix round 2, after independent review rr-vol3 note 3): this bean covers the cited theorem AND the steps argued only in prose in the proof block, which have no Lean either.
