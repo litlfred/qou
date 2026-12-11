@@ -1782,12 +1782,12 @@
     "folio/quantum-observable-universe/molecular-construction/domain-weight-vsepr-angles.md"
    ],
    "formatted": "117.23",
-   "value": 117.23219000906707,
+   "value": 117.23219087165126,
    "provenance": {
     "file": "computations/molecular-angle-master-table.witness.json",
     "path": "data.table.C2H4.predicted_deg",
-    "commitSha": "c6866be7687c39f1bb4071c9625f06d4393220cf",
-    "scriptHash": "f57a47f11b90"
+    "commitSha": "504e230968d3f601503b58c65fda9df9fff7ff17",
+    "scriptHash": "043b43a7774b"
    }
   },
   {
@@ -1802,8 +1802,8 @@
    "provenance": {
     "file": "computations/molecular-angle-master-table.witness.json",
     "path": "data.table.CH4.predicted_deg",
-    "commitSha": "c6866be7687c39f1bb4071c9625f06d4393220cf",
-    "scriptHash": "f57a47f11b90"
+    "commitSha": "504e230968d3f601503b58c65fda9df9fff7ff17",
+    "scriptHash": "043b43a7774b"
    }
   },
   {
@@ -1818,8 +1818,8 @@
    "provenance": {
     "file": "computations/molecular-angle-master-table.witness.json",
     "path": "data.table.CO2.predicted_deg",
-    "commitSha": "c6866be7687c39f1bb4071c9625f06d4393220cf",
-    "scriptHash": "f57a47f11b90"
+    "commitSha": "504e230968d3f601503b58c65fda9df9fff7ff17",
+    "scriptHash": "043b43a7774b"
    }
   },
   {
@@ -1830,12 +1830,12 @@
     "folio/quantum-observable-universe/molecular-construction/domain-weight-vsepr-angles.md"
    ],
    "formatted": "104.72",
-   "value": 104.71945838553091,
+   "value": 104.71945956196375,
    "provenance": {
     "file": "computations/molecular-angle-master-table.witness.json",
     "path": "data.table.H2O.predicted_deg",
-    "commitSha": "c6866be7687c39f1bb4071c9625f06d4393220cf",
-    "scriptHash": "f57a47f11b90"
+    "commitSha": "504e230968d3f601503b58c65fda9df9fff7ff17",
+    "scriptHash": "043b43a7774b"
    }
   },
   {
@@ -1850,8 +1850,8 @@
    "provenance": {
     "file": "computations/molecular-angle-master-table.witness.json",
     "path": "data.table.H2S.predicted_deg",
-    "commitSha": "c6866be7687c39f1bb4071c9625f06d4393220cf",
-    "scriptHash": "f57a47f11b90"
+    "commitSha": "504e230968d3f601503b58c65fda9df9fff7ff17",
+    "scriptHash": "043b43a7774b"
    }
   },
   {
@@ -1862,12 +1862,12 @@
     "folio/quantum-observable-universe/molecular-construction/domain-weight-vsepr-angles.md"
    ],
    "formatted": "106.88",
-   "value": 106.88023340839622,
+   "value": 106.88023311685555,
    "provenance": {
     "file": "computations/molecular-angle-master-table.witness.json",
     "path": "data.table.NH3.predicted_deg",
-    "commitSha": "c6866be7687c39f1bb4071c9625f06d4393220cf",
-    "scriptHash": "f57a47f11b90"
+    "commitSha": "504e230968d3f601503b58c65fda9df9fff7ff17",
+    "scriptHash": "043b43a7774b"
    }
   },
   {

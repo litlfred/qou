@@ -5551,8 +5551,8 @@
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts",
-          "bytes": 6578,
-          "size": "6.4 KB"
+          "bytes": 6845,
+          "size": "6.7 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/braid-chirality-blind-to-hypercharge-sign.jsonld",
@@ -5946,7 +5946,7 @@
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/gqou-multiindex-transfer-and-quantum-pressure-unification-proof.md",
-          "bytes": 4166,
+          "bytes": 4163,
           "size": "4.1 KB"
         },
         {
@@ -5956,8 +5956,8 @@
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/gqou-multiindex-transfer-and-quantum-pressure-unification.jsonld",
-          "bytes": 2174,
-          "size": "2.1 KB"
+          "bytes": 2368,
+          "size": "2.3 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/gqou-multiindex-transfer-and-quantum-pressure-unification.lean",
@@ -5966,18 +5966,33 @@
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/gqou-multiindex-transfer-and-quantum-pressure-unification.md",
-          "bytes": 6257,
-          "size": "6.1 KB"
+          "bytes": 6605,
+          "size": "6.5 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/gqou-multiindex-transfer-and-quantum-pressure-unification.qa.json",
-          "bytes": 836,
-          "size": "836 B"
+          "bytes": 1962,
+          "size": "1.9 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/gqou-multiindex-transfer-and-quantum-pressure-unification.ts",
-          "bytes": 2477,
-          "size": "2.4 KB"
+          "bytes": 2587,
+          "size": "2.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-standard-model/gqou-row-channel-dictionary.jsonld",
+          "bytes": 1231,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-standard-model/gqou-row-channel-dictionary.md",
+          "bytes": 1703,
+          "size": "1.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-standard-model/gqou-row-channel-dictionary.ts",
+          "bytes": 630,
+          "size": "630 B"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/heavy-quark-pendleton-ross-georgi-jarlskog-comparison.jsonld",
@@ -6411,7 +6426,7 @@
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/physics-sm-completeness-against-qou-question.md",
-          "bytes": 4621,
+          "bytes": 4659,
           "size": "4.5 KB"
         },
         {
@@ -6476,22 +6491,22 @@
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/post-landing-sm-class-discharges.jsonld",
-          "bytes": 1738,
+          "bytes": 1736,
           "size": "1.7 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/post-landing-sm-class-discharges.md",
-          "bytes": 6338,
+          "bytes": 6344,
           "size": "6.2 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/post-landing-sm-class-discharges.qa.json",
-          "bytes": 1614,
-          "size": "1.6 KB"
+          "bytes": 2321,
+          "size": "2.3 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/post-landing-sm-class-discharges.ts",
-          "bytes": 2031,
+          "bytes": 2029,
           "size": "2.0 KB"
         },
         {
@@ -6521,13 +6536,13 @@
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/qou-flat-d4-operator-exhaustion.md",
-          "bytes": 3875,
-          "size": "3.8 KB"
+          "bytes": 3998,
+          "size": "3.9 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/qou-flat-d4-operator-exhaustion.qa.json",
-          "bytes": 871,
-          "size": "871 B"
+          "bytes": 1728,
+          "size": "1.7 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/qou-flat-d4-operator-exhaustion.ts",
@@ -6551,8 +6566,8 @@
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/qou-full-tower-uv-and-curved-incompleteness-of-sm27.jsonld",
-          "bytes": 1882,
-          "size": "1.8 KB"
+          "bytes": 1993,
+          "size": "1.9 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/qou-full-tower-uv-and-curved-incompleteness-of-sm27.lean",
@@ -6561,18 +6576,18 @@
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/qou-full-tower-uv-and-curved-incompleteness-of-sm27.md",
-          "bytes": 6997,
-          "size": "6.8 KB"
+          "bytes": 8122,
+          "size": "7.9 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/qou-full-tower-uv-and-curved-incompleteness-of-sm27.qa.json",
-          "bytes": 876,
-          "size": "876 B"
+          "bytes": 1890,
+          "size": "1.8 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/qou-full-tower-uv-and-curved-incompleteness-of-sm27.ts",
-          "bytes": 2346,
-          "size": "2.3 KB"
+          "bytes": 2415,
+          "size": "2.4 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/qou-operator-exhaustion-vs-physics-sm-proof.jsonld",
@@ -6906,7 +6921,7 @@
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/sm-params-intro.md",
-          "bytes": 7330,
+          "bytes": 7325,
           "size": "7.2 KB"
         },
         {
@@ -7215,18 +7230,98 @@
           "size": "3.5 KB"
         },
         {
+          "path": "quantum-observable-universe/appendix-standard-model/tetrahedral-drift-sweedler-mean-and-euler-operator-proof.jsonld",
+          "bytes": 820,
+          "size": "820 B"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-standard-model/tetrahedral-drift-sweedler-mean-and-euler-operator-proof.md",
+          "bytes": 2195,
+          "size": "2.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-standard-model/tetrahedral-drift-sweedler-mean-and-euler-operator-proof.ts",
+          "bytes": 405,
+          "size": "405 B"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-standard-model/tetrahedral-drift-sweedler-mean-and-euler-operator.jsonld",
+          "bytes": 1273,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-standard-model/tetrahedral-drift-sweedler-mean-and-euler-operator.lean",
+          "bytes": 878,
+          "size": "878 B"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-standard-model/tetrahedral-drift-sweedler-mean-and-euler-operator.md",
+          "bytes": 1855,
+          "size": "1.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-standard-model/tetrahedral-drift-sweedler-mean-and-euler-operator.qa.json",
+          "bytes": 1335,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-standard-model/tetrahedral-drift-sweedler-mean-and-euler-operator.ts",
+          "bytes": 1599,
+          "size": "1.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-standard-model/two-port-transfer-channel-calculus-proof.jsonld",
+          "bytes": 740,
+          "size": "740 B"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-standard-model/two-port-transfer-channel-calculus-proof.md",
+          "bytes": 1974,
+          "size": "1.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-standard-model/two-port-transfer-channel-calculus-proof.ts",
+          "bytes": 341,
+          "size": "341 B"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-standard-model/two-port-transfer-channel-calculus.jsonld",
+          "bytes": 1224,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-standard-model/two-port-transfer-channel-calculus.lean",
+          "bytes": 747,
+          "size": "747 B"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-standard-model/two-port-transfer-channel-calculus.md",
+          "bytes": 2523,
+          "size": "2.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-standard-model/two-port-transfer-channel-calculus.qa.json",
+          "bytes": 1385,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-standard-model/two-port-transfer-channel-calculus.ts",
+          "bytes": 1364,
+          "size": "1.3 KB"
+        },
+        {
           "path": "quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-comparison.jsonld",
-          "bytes": 1612,
+          "bytes": 1618,
           "size": "1.6 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-comparison.md",
-          "bytes": 6316,
+          "bytes": 6355,
           "size": "6.2 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-comparison.ts",
-          "bytes": 2128,
+          "bytes": 2134,
           "size": "2.1 KB"
         },
         {
@@ -7236,7 +7331,7 @@
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture.md",
-          "bytes": 2383,
+          "bytes": 2389,
           "size": "2.3 KB"
         },
         {
@@ -11401,8 +11496,8 @@
         },
         {
           "path": "quantum-observable-universe/braids-and-knots/colour-ladder-massive-kenyon-chain.ts",
-          "bytes": 3820,
-          "size": "3.7 KB"
+          "bytes": 4047,
+          "size": "4.0 KB"
         },
         {
           "path": "quantum-observable-universe/braids-and-knots/colour-relabel-remark.jsonld",
@@ -11571,8 +11666,8 @@
         },
         {
           "path": "quantum-observable-universe/braids-and-knots/colour-tower-ladder.ts",
-          "bytes": 1213,
-          "size": "1.2 KB"
+          "bytes": 1432,
+          "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/braids-and-knots/colour-tube-monodromy-braided.jsonld",
@@ -25016,8 +25111,8 @@
         },
         {
           "path": "quantum-observable-universe/glossary.json",
-          "bytes": 176213,
-          "size": "172.1 KB"
+          "bytes": 182705,
+          "size": "178.4 KB"
         },
         {
           "path": "quantum-observable-universe/gravity-spacetime/cr-structure-lorentzian-lift.jsonld",
@@ -29741,8 +29836,8 @@
         },
         {
           "path": "quantum-observable-universe/introduction/intro-sm-26-parameters.md",
-          "bytes": 31263,
-          "size": "30.5 KB"
+          "bytes": 31286,
+          "size": "30.6 KB"
         },
         {
           "path": "quantum-observable-universe/introduction/intro-sm-26-parameters.ts",
@@ -29751,18 +29846,18 @@
         },
         {
           "path": "quantum-observable-universe/introduction/intro-sm-completeness-synopsis.jsonld",
-          "bytes": 3475,
-          "size": "3.4 KB"
+          "bytes": 4268,
+          "size": "4.2 KB"
         },
         {
           "path": "quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md",
-          "bytes": 25623,
-          "size": "25.0 KB"
+          "bytes": 30144,
+          "size": "29.4 KB"
         },
         {
           "path": "quantum-observable-universe/introduction/intro-sm-completeness-synopsis.ts",
-          "bytes": 2529,
-          "size": "2.5 KB"
+          "bytes": 3195,
+          "size": "3.1 KB"
         },
         {
           "path": "quantum-observable-universe/introduction/intro-structure-to-numbers.jsonld",
@@ -43841,8 +43936,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 169152,
-          "size": "165.2 KB"
+          "bytes": 169219,
+          "size": "165.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/AppendixSurreals.lean",
@@ -61716,8 +61811,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/StandardModelCompletenessAndObstructions.lean",
-          "bytes": 81044,
-          "size": "79.1 KB"
+          "bytes": 81113,
+          "size": "79.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/StokesConstantQDimCategoricity.lean",
@@ -61823,6 +61918,11 @@
           "path": "quantum-observable-universe/lean/QOU/StandardModel/TorusLinkElectroweakSchurRatio.lean",
           "bytes": 12599,
           "size": "12.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/TransferChannelAndQuantumPressureCalculus.lean",
+          "bytes": 15633,
+          "size": "15.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/TransferMatrixLie.lean",
