@@ -18,61 +18,23 @@
 import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.Analysis.SumIntegralComparisons
+import QOU.Transcendental.MathlibExt.GaussianSumBounds.AntitoneOnExpNegMulSq
+import QOU.Transcendental.MathlibExt.GaussianSumBounds.IntegralExpNegMulSqLeHalf
+import QOU.Transcendental.MathlibExt.GaussianSumBounds.SumExpNegMulSuccSqLe
+import QOU.Transcendental.MathlibExt.GaussianSumBounds.IntegralIoiExpNegMulSqLe
+
+/-!
+# GaussianSumBounds
+
+Archimedean step: T2 half_sqrt_sub_tail_le_sum_exp_neg_mul_sq
+
+The other archimedean statements of this file are a chain of modules under
+`GaussianSumBounds/`, one each (`qou-lean-rules` §7e).
+-/
 
 namespace MathlibExt
 
 open Real MeasureTheory Set
-
-/-- `x ↦ e^{−a x²}` is antitone on `[0, ∞)` for `a ≥ 0`. -/
-theorem antitoneOn_exp_neg_mul_sq {a : ℝ} (ha : 0 ≤ a) (s : Set ℝ) (hs : s ⊆ Ici 0) :
-    AntitoneOn (fun x : ℝ => Real.exp (-a * x ^ 2)) s := by
-  intro x hx y hy hxy
-  have hx0 : 0 ≤ x := hs hx
-  apply Real.exp_le_exp.mpr
-  have : x ^ 2 ≤ y ^ 2 := by nlinarith
-  nlinarith
-
-/-- `∫_0^T e^{−a x²} ≤ ½√(π/a)` for `T ≥ 0`, `a > 0`. -/
-theorem integral_exp_neg_mul_sq_le_half {a T : ℝ} (ha : 0 < a) (hT : 0 ≤ T) :
-    ∫ x in (0:ℝ)..T, Real.exp (-a * x ^ 2) ≤ √(π / a) / 2 := by
-  rw [intervalIntegral.integral_of_le hT, ← integral_gaussian_Ioi a]
-  refine setIntegral_mono_set (integrable_exp_neg_mul_sq ha).integrableOn ?_
-    (Ioc_subset_Ioi_self).eventuallyLE
-  exact Filter.Eventually.of_forall fun x => (Real.exp_pos _).le
-
-/-- **Gaussian sum, above.**  `Σ_{i<n} e^{−a (i+1)²} ≤ ½√(π/a)`. -/
-theorem sum_exp_neg_mul_succ_sq_le {a : ℝ} (ha : 0 < a) (n : ℕ) :
-    ∑ i ∈ Finset.range n, Real.exp (-a * ((i : ℝ) + 1) ^ 2) ≤ √(π / a) / 2 := by
-  have hanti := antitoneOn_exp_neg_mul_sq ha.le (Icc (0:ℝ) (0 + n))
-    (fun x hx => hx.1)
-  have h := AntitoneOn.sum_le_integral hanti
-  have hI := integral_exp_neg_mul_sq_le_half ha (by positivity : (0:ℝ) ≤ 0 + n)
-  calc ∑ i ∈ Finset.range n, Real.exp (-a * ((i : ℝ) + 1) ^ 2)
-      = ∑ i ∈ Finset.range n, Real.exp (-a * ((0:ℝ) + ((i + 1 : ℕ) : ℝ)) ^ 2) := by
-        refine Finset.sum_congr rfl fun i _ => ?_
-        push_cast; ring_nf
-    _ ≤ ∫ x in (0:ℝ)..0 + n, Real.exp (-a * x ^ 2) := h
-    _ ≤ √(π / a) / 2 := hI
-
-/-- The tail of the Gaussian integral: `∫_T^∞ e^{−a x²} ≤ e^{−a T²}/(a T)`. -/
-theorem integral_Ioi_exp_neg_mul_sq_le {a T : ℝ} (ha : 0 < a) (hT : 0 < T) :
-    ∫ x in Ioi T, Real.exp (-a * x ^ 2) ≤ Real.exp (-a * T ^ 2) / (a * T) := by
-  have hc : -(a * T) < 0 := by nlinarith
-  have hint1 : IntegrableOn (fun x : ℝ => Real.exp (-a * x ^ 2)) (Ioi T) :=
-    (integrable_exp_neg_mul_sq ha).integrableOn
-  have hint2 : IntegrableOn (fun x : ℝ => Real.exp (-(a * T) * x)) (Ioi T) :=
-    integrableOn_exp_mul_Ioi hc T
-  have hle : ∫ x in Ioi T, Real.exp (-a * x ^ 2)
-      ≤ ∫ x in Ioi T, Real.exp (-(a * T) * x) := by
-    refine setIntegral_mono_on hint1 hint2 measurableSet_Ioi fun x hx => ?_
-    have hx : T < x := hx
-    apply Real.exp_le_exp.mpr
-    have : T * x ≤ x ^ 2 := by nlinarith
-    nlinarith
-  rw [integral_exp_mul_Ioi hc T] at hle
-  have heq : -Real.exp (-(a * T) * T) / -(a * T) = Real.exp (-a * T ^ 2) / (a * T) := by
-    rw [neg_div_neg_eq]; congr 1; ring_nf
-  linarith [heq]
 
 /-- **Gaussian sum, below.**
 `Σ_{m<n+1} e^{−a m²} ≥ ½√(π/a) − e^{−a (n+1)²}/(a (n+1))`. -/

@@ -1,6 +1,4 @@
-import QOU.Core.BinomialProductDiv
-import QOU.Transcendental.BraidKnotOctonion.KashaevEndpointSplit
-import QOU.Transcendental.BraidKnotOctonion.LogSincNearZero
+import QOU.Transcendental.BraidKnotOctonion.QBinomialHornSplit.LogSinSplit
 
 /-!
 # The horn split of a `q`-binomial at a root of unity: the area is an integer
@@ -24,20 +22,14 @@ Habiro-ring expansions) therefore live in the horn's **area-free** part; the are
 enters only through explicit `(q;q)_k` factors.
 
 Archimedean step: T2 log_qBinomSin_horn
+
+The earlier statements of this file are a chain of modules under
+`QBinomialHornSplit/`, one archimedean statement each (`qou-lean-rules` §7e).
 -/
 
 namespace QOU.Knot.FigureEightVolume
 
 open Real Finset
-
-/-- The modulus of the Gaussian binomial `[n,k]` at `q = e^{2πi/N}`, as a sine ratio. -/
-noncomputable def qBinomSin (N n k : ℕ) : ℝ :=
-  ∏ j ∈ range k, Real.sin (((n - j : ℕ) : ℝ) * π / N) / Real.sin (((j + 1 : ℕ) : ℝ) * π / N)
-
-theorem log_sin_split {x : ℝ} (hx : 0 < x) (hxπ : x < π) :
-    Real.log (Real.sin x) = Real.log x + logSinc x := by
-  have := Real.sin_pos_of_pos_of_lt_pi hx hxπ
-  unfold logSinc; ring
 
 /-- **Horn split of a `q`-binomial: the area is `log C(n,k)`.** For `k ≤ n < N`. -/
 theorem log_qBinomSin_horn {N n k : ℕ} (hkn : k ≤ n) (hnN : n < N) :

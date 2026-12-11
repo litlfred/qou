@@ -7,6 +7,8 @@ Split from `QOU.Core.B3AggSecantCharacterisation` (strangler): the algebraic
 statement `b3Agg_pos_iff_scale_gt_three` stays in Core over a plain scale `c`;
 only the passage from the real power `3 ^ p` to the exponent `p` uses
 `Real.rpow`, so it lives behind the archimedean cut.
+
+Archimedean step: T1 b3Agg_pos_iff_exponent_gt_one (the real-index power `3 ^ (p : ℝ)`)
 -/
 
 namespace QOU.MassTheory.B3AggSecant
@@ -23,7 +25,7 @@ sharper and more answerable "**is the assembly law superlinear in the bond
 count, and why?**" That is a question about scaling, which the framework can in
 principle settle without reference to the measured sign. -/
 theorem b3Agg_pos_iff_exponent_gt_one (Φ : ℝ → ℝ) {g p : ℝ}
-    (hhom : Φ (3 * g) = (3:ℝ) ^ p * Φ g) (hpos : 0 < Φ g) :
+    (hhom : Φ (3 * g) = (3:ℝ) ^ (p : ℝ) * Φ g) (hpos : 0 < Φ g) :
     0 < b3Agg Φ g ↔ 1 < p := by
   rw [b3Agg_pos_iff_scale_gt_three Φ hhom hpos]
   constructor

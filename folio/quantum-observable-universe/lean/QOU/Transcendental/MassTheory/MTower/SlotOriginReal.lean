@@ -1,4 +1,5 @@
 import QOU.MassTheory.MTower.SlotOrigin
+import QOU.Transcendental.MassTheory.MTower.SlotOriginReal.RpowInj
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Topology.Algebra.Module.Basic
@@ -13,14 +14,14 @@ rests on `Real.rpow_le_rpow_left_iff`); it is back here, with the rest of the re
 The real place enters through `log_of_mul_add` (kept with it, because their statements or proofs are analytic or use it: `levels_forced_by_stabilisation`). Every declaration whose statement and proof are algebraic lives in Core.
 
 Archimedean step: T2 log_of_mul_add
+
+`rpow_inj` is the link `SlotOriginReal/RpowInj` (one archimedean statement per module,
+`qou-lean-rules` §7e).
 -/
 
 set_option autoImplicit false
 
 namespace QOU.MTower.SlotOrigin
-
-theorem rpow_inj {q x y : ℝ} (hq : 1 < q) (h : q ^ x = q ^ y) : x = y :=
-  le_antisymm ((Real.rpow_le_rpow_left_iff hq).mp h.le) ((Real.rpow_le_rpow_left_iff hq).mp h.ge)
 
 open Real
 

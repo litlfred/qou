@@ -1,6 +1,8 @@
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Analysis.Normed.Group.InfiniteSum
 import QOU.Core.CutLimit
+import QOU.Transcendental.Core.GeometricSeriesLocatedCut.SummableOfAbsLeGeometric
+import QOU.Transcendental.Core.GeometricSeriesLocatedCut.AbsPartialSubTsumLeGeometric
 
 /-!
 # Geometrically dominated series as located cuts, with an explicit rate
@@ -21,6 +23,11 @@ by `C·r^m` with `0 ≤ r < 1` the limit is replaced by its cut, with a rate:
 The same argument as `QOU.Transcendental.JacobiThetaLocatedCut` (there over `ℂ`, two-sided),
 stated once for real one-sided series so that each transcendental quantity defined by such
 a series is routed by one line. No `[Coev E]`, no `axiom`, no empirical value.
+
+Archimedean step: T2 convergesTo_tsum_of_abs_le_geometric
+
+The earlier statements of this file are a chain of modules under
+`GeometricSeriesLocatedCut/`, one archimedean statement each (`qou-lean-rules` §7e).
 -/
 
 set_option autoImplicit false
@@ -30,35 +37,6 @@ namespace QOU.Transcendental.GeometricSeriesLocatedCut
 open QOU.Core.CutLimit
 
 variable {f : ℕ → ℝ} {C r : ℝ}
-
-/-- A series dominated by `C·r^m`, `0 ≤ r < 1`, is summable. -/
-theorem summable_of_abs_le_geometric (hr0 : 0 ≤ r) (hr : r < 1)
-    (h : ∀ m : ℕ, |f m| ≤ C * r ^ m) : Summable f :=
-  Summable.of_norm (Summable.of_nonneg_of_le (fun _ => norm_nonneg _)
-    (fun m => by rw [Real.norm_eq_abs]; exact h m)
-    ((summable_geometric_of_lt_one hr0 hr).mul_left C))
-
-/-- **The rate.** `|∑_{k<n} f k − ∑' k, f k| ≤ C·rⁿ/(1 − r)`. -/
-theorem abs_partial_sub_tsum_le_geometric (hr0 : 0 ≤ r) (hr : r < 1)
-    (h : ∀ m : ℕ, |f m| ≤ C * r ^ m) (n : ℕ) :
-    |(∑ k ∈ Finset.range n, f k) - ∑' k, f k| ≤ C * r ^ n / (1 - r) := by
-  have hsum := summable_of_abs_le_geometric hr0 hr h
-  have hb : ∀ i : ℕ, ‖f (i + n)‖ ≤ C * r ^ n * r ^ i := by
-    intro i
-    rw [Real.norm_eq_abs]
-    calc |f (i + n)| ≤ C * r ^ (i + n) := h _
-      _ = C * r ^ n * r ^ i := by ring
-  have hmaj : Summable (fun i : ℕ => C * r ^ n * r ^ i) :=
-    (summable_geometric_of_lt_one hr0 hr).mul_left _
-  have hnorm : Summable (fun i : ℕ => ‖f (i + n)‖) :=
-    Summable.of_nonneg_of_le (fun _ => norm_nonneg _) hb hmaj
-  rw [← hsum.sum_add_tsum_nat_add n, sub_add_cancel_left, abs_neg]
-  calc |∑' i : ℕ, f (i + n)|
-      = ‖∑' i : ℕ, f (i + n)‖ := (Real.norm_eq_abs _).symm
-    _ ≤ ∑' i : ℕ, ‖f (i + n)‖ := norm_tsum_le_tsum_norm hnorm
-    _ ≤ ∑' i : ℕ, C * r ^ n * r ^ i := Summable.tsum_le_tsum hb hnorm hmaj
-    _ = C * r ^ n / (1 - r) := by
-        rw [tsum_mul_left, tsum_geometric_of_lt_one hr0 hr, div_eq_mul_inv]
 
 /-- **From a geometric rate to the located cut.** A sequence within `C·rⁿ` of `L`,
 `0 ≤ r < 1`, converges to `L` as a located cut. -/

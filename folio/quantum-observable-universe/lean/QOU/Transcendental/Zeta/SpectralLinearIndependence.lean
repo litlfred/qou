@@ -7,6 +7,10 @@ import Mathlib.NumberTheory.LSeries.DirichletContinuation
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.RingTheory.Localization.Module
+import QOU.Transcendental.Zeta.SpectralLinearIndependence.LogPrimeLinearIndependent
+import QOU.Transcendental.Zeta.SpectralLinearIndependence.ZetaZerosLIOrdinates
+import QOU.Transcendental.Zeta.SpectralLinearIndependence.NotMertensEpsZeroBound
+import QOU.Transcendental.Zeta.SpectralLinearIndependence.RhLiMertens
 
 /-!
 # Linear independence on both sides of the explicit formula
@@ -52,8 +56,11 @@ that angle (`frobeniusAngle_eq_pi_div_two`). The ring algebra of the trace formu
 
 Algebraic independence of the ordinates is not a standard conjecture and is not stated.
 
-Archimedean step: T2 `log_prime_linearIndependent` (exponential of a real logarithm).
+Archimedean step: T2 frobeniusAngle_eq_pi_div_two (exponential of a real logarithm).
 Sorry-free. The named Props and the class `InghamLI` carry no instance.
+
+The other archimedean statements of this file are a chain of modules under
+`SpectralLinearIndependence/`, one each (`qou-lean-rules` §7e).
 -/
 
 namespace QOU.Transcendental.Zeta.SpectralLinearIndependence
@@ -61,94 +68,6 @@ namespace QOU.Transcendental.Zeta.SpectralLinearIndependence
 open MertensConvolution MertensFunction QOU.Transcendental.Zeta.MertensForm
 
 /-! ## Geometric side: primes -/
-
-/-- **`log p` are `ℚ`-linearly independent** (the geometric side of the explicit formula).
-Exponentiate a relation: `∏ p^{a_p} = 1` in `ℚ`, so every `a_p = 0` by unique factorisation. The
-argument is the generic `QOU.Core.SpectralLIGeneric.linearIndependent_rat_of_exp`, applied at
-`E = Real.exp`; this is the one archimedean statement of the module (`exp (log p) = p`). -/
-theorem log_prime_linearIndependent :
-    LinearIndependent ℚ (fun p : Nat.Primes => Real.log ((p : ℕ) : ℝ)) :=
-  QOU.Core.SpectralLIGeneric.linearIndependent_rat_of_exp Real.exp Real.exp_zero Real.exp_add _
-    fun p => Real.exp_log (by exact_mod_cast p.2.pos)
-
-/-! ## Spectral side: zeros of `ζ` and of Dirichlet `L`-functions -/
-
-/-- A nontrivial zero of `ζ`: a zero in the critical strip `0 < Re ρ < 1`. -/
-def IsNontrivialZero (ρ : ℂ) : Prop := riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1
-
-/-- The positive ordinates `γ > 0` of nontrivial zeros of `ζ`. -/
-def zetaOrdinates : Set ℝ := {γ | 0 < γ ∧ ∃ ρ, IsNontrivialZero ρ ∧ ρ.im = γ}
-
-/-- **The linear independence hypothesis (LI) for `ζ`** (Wintner 1935, Ingham 1942): every
-nontrivial zero is simple, distinct nontrivial zeros have distinct ordinates, and the positive
-ordinates are linearly independent over `ℚ`. Open. -/
-def ZetaZerosLI : Prop :=
-  (∀ ρ, IsNontrivialZero ρ → deriv riemannZeta ρ ≠ 0) ∧
-  (∀ ρ ρ', IsNontrivialZero ρ → IsNontrivialZero ρ' → ρ.im = ρ'.im → ρ = ρ') ∧
-  LinearIndependent ℚ (fun γ : zetaOrdinates => (γ : ℝ))
-
-/-- A positive ordinate of a nontrivial zero of `L(s, χ)` for a primitive Dirichlet character
-`χ` of some modulus `N`. -/
-structure PrimitiveOrdinate where
-  /-- The modulus. -/
-  N : ℕ+
-  /-- The character. -/
-  χ : DirichletCharacter ℂ N
-  primitive : χ.IsPrimitive
-  /-- The ordinate. -/
-  γ : ℝ
-  pos : 0 < γ
-  zero : ∃ ρ : ℂ, χ.LFunction ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ ρ.im = γ
-
-/-- **Grand simplicity hypothesis** (Rubinstein–Sarnak 1994), linear part: the positive
-ordinates of the nontrivial zeros of all primitive Dirichlet `L`-functions, each labelled by its
-character, are linearly independent over `ℚ`. Open. -/
-def GrandSimplicity : Prop :=
-  LinearIndependent ℚ (fun o : PrimitiveOrdinate => o.γ)
-
-/-- The `ζ` component of a `PrimitiveOrdinate`: the trivial character mod `1`, whose
-`L`-function is `ζ`. -/
-noncomputable def zetaOrdinateEmbed (γ : zetaOrdinates) : PrimitiveOrdinate where
-  N := 1
-  χ := 1
-  primitive := DirichletCharacter.isPrimitive_one_level_one
-  γ := γ
-  pos := γ.2.1
-  zero := by
-    obtain ⟨ρ, ⟨hz, h0, h1⟩, him⟩ := γ.2.2
-    refine ⟨ρ, ?_, h0, h1, him⟩
-    have : DirichletCharacter.LFunction (1 : DirichletCharacter ℂ ((1 : ℕ+) : ℕ)) = riemannZeta :=
-      DirichletCharacter.LFunction_modOne_eq
-    rw [this]; exact hz
-
-/-- Grand simplicity contains the linear part of LI for `ζ`. -/
-theorem GrandSimplicity.zetaZerosLI_ordinates (h : GrandSimplicity) :
-    LinearIndependent ℚ (fun γ : zetaOrdinates => (γ : ℝ)) := by
-  have := h.comp zetaOrdinateEmbed (fun a b hab => by
-    have := congrArg PrimitiveOrdinate.γ hab
-    exact Subtype.ext this)
-  exact this
-
-/-! ## Mertens: the `ε = 0` and `ε`-forms under LI -/
-
-/-- **Ingham's theorem (cited, not formalised).** If the ordinates are `ℚ`-linearly independent
-then `limsup M(x)/√x = +∞` and `liminf M(x)/√x = -∞`; in particular the `ε = 0` bound fails.
-Ingham proved this under RH; without RH the bound fails by the classical `Ω`-theorem for `M`.
-Ref: A. E. Ingham, *On two conjectures in the theory of numbers*, Amer. J. Math. 64 (1942)
-313–319; Titchmarsh §14.28. -/
-class InghamLI : Prop where
-  /-- LI refutes `|M(n)| = O(√n)`. -/
-  not_epsZero : ZetaZerosLI → ¬ MertensEpsZeroBound
-
-theorem not_mertensEpsZeroBound [InghamLI] (h : ZetaZerosLI) : ¬ MertensEpsZeroBound :=
-  InghamLI.not_epsZero h
-
-/-- **Consistency of the two Mertens forms with LI.** Under Littlewood's and Ingham's cited
-theorems, RH and LI together give the `ε`-form of the Mertens bound and the failure of the
-`ε = 0` form. Neither hypothesis is claimed. -/
-theorem rh_li_mertens [LittlewoodMertens] [InghamLI] (hRH : RiemannHypothesis)
-    (hLI : ZetaZerosLI) : MertensSqrtBound ∧ ¬ MertensEpsZeroBound :=
-  ⟨LittlewoodMertens.equiv.mp hRH, InghamLI.not_epsZero hLI⟩
 
 /-- The `ε = 0` bound would imply RH under Littlewood: it implies the `ε`-form. -/
 theorem riemannHypothesis_of_epsZero [LittlewoodMertens] (h : MertensEpsZeroBound) :

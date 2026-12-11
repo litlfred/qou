@@ -1,4 +1,7 @@
 import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence
+import QOU.Transcendental.Audit.OldVolumeCarriersRefuted.Vol41EqRat
+import QOU.Transcendental.Audit.OldVolumeCarriersRefuted.NotIrrationalVol41
+import QOU.Transcendental.Audit.OldVolumeCarriersRefuted.NotSingleVolumeIrrational
 
 /-!
 # The decimal-literal volume carriers cannot hold (conjecture audit, chunk C follow-up)
@@ -17,28 +20,20 @@ series as `catalan_G` here, so the Borromean entries agree; the bridge is not
 stated in Lean because `VolumeIrrationalityStatements` (through
 `ClausenFunctionMathlibFiller`) and this module's import cone both declare
 `ClausenFunctionMathlibFiller.Vol_Borromean`, so they cannot be imported together.
+
+Archimedean step: T3 not_borelZagierQOU
+
+The other archimedean statements of this file are a chain of modules under
+`OldVolumeCarriersRefuted/`, one each (`qou-lean-rules` §7e).
 -/
 
 namespace QOU.Audit.ChunkC
 
 open QOU.Archimedean _root_.ConstantOffOnePoint _root_.ClausenFunctionMathlibFiller _root_.DilogReflection _root_.BlochWignerLobachevsky
 
-theorem vol_4_1_eq_rat : vol_4_1 = ((2029883212819307250042405 / 10 ^ 24 : ℚ) : ℝ) := by
-  unfold vol_4_1 QOU.KnotRegistry.figureEightEntry
-  simp only [QOU.KnotTheory.vol_figure_eight]
-  push_cast; norm_num
-
 theorem vol_5_2_eq_rat : vol_5_2 = ((282812208833078 / 10 ^ 14 : ℚ) : ℝ) := by
   unfold vol_5_2
   push_cast; norm_num
-
-/-- `vol_4_1` is a rational number. -/
-theorem not_irrational_vol_4_1 : ¬ Irrational vol_4_1 := by
-  rw [vol_4_1_eq_rat]; exact fun h => h.ne_rat _ rfl
-
-/-- `SingleVolumeIrrational` has no instance. -/
-theorem not_singleVolumeIrrational (h : SingleVolumeIrrational) : False :=
-  not_irrational_vol_4_1 h.vol_4_1_irrational
 
 /-- `BorelZagierQOU` has no instance: `a₁ = vol_5_2`, `a₂ = −vol_4_1`, `a₃ = 0`
     (both rational) is a non-trivial vanishing combination. -/

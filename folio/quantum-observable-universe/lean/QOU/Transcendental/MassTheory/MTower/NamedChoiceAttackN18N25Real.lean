@@ -4,6 +4,8 @@ import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+import QOU.Transcendental.MassTheory.MTower.NamedChoiceAttackN18N25Real.SlotFOnePos
+import QOU.Transcendental.MassTheory.MTower.NamedChoiceAttackN18N25Real.NoAdditiveSlotLaw
 
 /-!
 # Attack on N18 and N25: two scope-limited results on the colour–fidelity chart
@@ -33,6 +35,11 @@ of a fixed word is required to be finite at every `q > 1` (totality in `q`), the
 The two-dimensional Hecke representation of `B₃` used is `σ₁ ↦ [[q,1],[0,-q⁻¹]]`,
 `σ₂⁻¹ ↦ [[-q,0],[1,q⁻¹]]` (eigenvalues `q`, `-q⁻¹`; Hecke relation, base ring `ℝ` here only because
 the file imports the archimedean slot).
+
+Archimedean step: T2 slotF_unbounded
+
+The other archimedean statements of this file are a chain of modules under
+`NamedChoiceAttackN18N25Real/`, one each (`qou-lean-rules` §7e).
 -/
 
 set_option autoImplicit false
@@ -42,44 +49,6 @@ namespace QOU.MTower.NamedChoiceAttack
 open QOU.MTower.ColourFidelity
 
 /-! ## N18 -/
-
-theorem slotF_one_pos {q : ℝ} (hq : 1 < q) : 0 < slotF q 1 := by
-  have hq0 : 0 < q := by linarith
-  have hh : 0 < q - q⁻¹ := by
-    have : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
-    linarith
-  have hs := slotF_summable hq (zero_le_one' ℝ)
-  have h0 : Real.log (1 + 1 * (q ^ (2 * 0 + 1))⁻¹) ≤
-      ∑' m : ℕ, Real.log (1 + 1 * (q ^ (2 * m + 1))⁻¹) :=
-    hs.le_tsum 0 (fun j _ => Real.log_nonneg (by
-      have : 0 ≤ 1 * (q ^ (2 * j + 1))⁻¹ := by positivity
-      linarith))
-  have hlog : 0 < Real.log (1 + 1 * (q ^ (2 * 0 + 1))⁻¹) := by
-    apply Real.log_pos
-    have : 0 < 1 * (q ^ (2 * 0 + 1))⁻¹ := by positivity
-    linarith
-  unfold slotF
-  exact mul_pos hh (lt_of_lt_of_le hlog h0)
-
-/-- No law making `g = f − f(1)` additive on products in `(0, 1]` exists for the slot functional. -/
-theorem no_additive_slot_law {q : ℝ} (hq : 1 < q) :
-    ¬ ∀ x y : ℝ, 0 < x → x ≤ 1 → 0 < y → y ≤ 1 →
-      slotF q (x * y) - slotF q 1 = (slotF q x - slotF q 1) + (slotF q y - slotF q 1) := by
-  intro H
-  have hc : 0 < slotF q 1 := slotF_one_pos hq
-  have hc1 : slotF q 1 ≤ 1 := slotF_le_self hq (zero_le_one' ℝ)
-  have ht0 : 0 < slotF q 1 / 2 := by positivity
-  have ht1 : slotF q 1 / 2 ≤ 1 := by linarith
-  have hft : slotF q (slotF q 1 / 2) ≤ slotF q 1 / 2 := slotF_le_self hq ht0.le
-  have h2 := H _ _ ht0 ht1 ht0 ht1
-  have ht2 : 0 < slotF q 1 / 2 * (slotF q 1 / 2) := by positivity
-  have ht21 : slotF q 1 / 2 * (slotF q 1 / 2) ≤ 1 := by nlinarith
-  have h3 := H _ _ ht2 ht21 ht0 ht1
-  have hnn : 0 ≤ slotF q (slotF q 1 / 2 * (slotF q 1 / 2) * (slotF q 1 / 2)) :=
-    slotF_nonneg hq (by positivity)
-  linarith
-
-/-! ## N25 -/
 
 /-- `σ₁` in the two-dimensional Hecke representation. -/
 noncomputable def hs1 (q : ℝ) : Matrix (Fin 2) (Fin 2) ℝ := !![q, 1; 0, -q⁻¹]

@@ -1,6 +1,4 @@
-import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeSaddle
-import QOU.Transcendental.BraidKnotOctonion.KashaevEndpointSplit
-import QOU.Transcendental.BraidKnotOctonion.LogSincNearZero
+import QOU.Transcendental.BraidKnotOctonion.KashaevHornSplit.SumLogSincNonpos
 
 /-!
 # The "Gabriel's horn" reading of the endpoint split, and the closed-form area bound
@@ -25,33 +23,14 @@ squared tower term and one consequence.
 `log_kashaevProd_le_area`: every tower term is bounded **in closed form** by its area part.
 
 Archimedean step: T2 log_kashaevProd_le_area
+
+The earlier statements of this file are a chain of modules under
+`KashaevHornSplit/`, one archimedean statement each (`qou-lean-rules` §7e).
 -/
 
 namespace QOU.Knot.FigureEightVolume
 
 open Real Finset
-
-/-- The horn split of a squared tower term, from `sum_log_two_sin_split`. -/
-theorem log_kashaevProd_horn {N k : ℕ} (hkN : k < N) :
-    Real.log (kashaevProd N k)
-      = 2 * ((k : ℝ) * Real.log (2 * π / N) + Real.log (Nat.factorial k))
-        + 2 * ∑ j ∈ Finset.Ico 1 (k + 1), logSinc ((j : ℝ) * π / N) := by
-  rw [log_kashaevProd hkN, ← Finset.Ico_succ_right_eq_Icc, Order.succ_eq_add_one]
-  have h := sum_log_two_sin_split (N := N) (k := k) (by omega) hkN
-  simp only [mul_div_assoc] at h ⊢
-  rw [h]; ring
-
-/-- The bulk (horn volume) part is nonpositive. -/
-theorem sum_logSinc_nonpos {N k : ℕ} (hkN : k < N) :
-    ∑ j ∈ Finset.Ico 1 (k + 1), logSinc ((j : ℝ) * π / N) ≤ 0 := by
-  apply Finset.sum_nonpos
-  intro j hj
-  obtain ⟨hj1, hjk⟩ := Finset.mem_Ico.mp hj
-  have hN : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
-  have hjpos : (0 : ℝ) < j := by exact_mod_cast hj1
-  have hjN : (j : ℝ) < N := by exact_mod_cast (by omega : j < N)
-  apply logSinc_nonpos (by positivity)
-  rw [div_lt_iff₀ hN]; nlinarith [Real.pi_pos]
 
 /-- **Closed-form area bound.** Every tower term is bounded by its horn-area part. -/
 theorem log_kashaevProd_le_area {N k : ℕ} (hkN : k < N) :
