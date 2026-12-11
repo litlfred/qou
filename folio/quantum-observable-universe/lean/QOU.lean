@@ -1547,6 +1547,7 @@ import QOU.MassTheory.Backing.Gen3MesonPhiHeckeSeifert
 import QOU.MassTheory.Backing.GramDegeneracyBlocksConnes
 import QOU.MassTheory.Backing.H3MarkovWenzlWeights
 import QOU.MassTheory.Backing.HuygensAbelCatalanPeriodBridge
+import QOU.MassTheory.Backing.KnotOperatorTransition
 import QOU.MassTheory.Backing.LambdaScaleSubstrateForm
 import QOU.MassTheory.Backing.MarkovBranchingThreeTerm
 import QOU.MassTheory.Backing.MarkovTraceRatioExact

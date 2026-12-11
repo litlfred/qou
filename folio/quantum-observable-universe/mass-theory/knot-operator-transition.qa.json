@@ -1288,6 +1288,26 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "Ref does not resolve; actual decl QOU.BraidKnot.knot_operator_transition is rfl on a lookup table that also disagrees with the statement (trefoil at A>=3; the statement says Hopf link). Partial Lean Backing.KnotOperatorTransition.knot_operator_nf proves the five NF expansions (dominant coefficient 1, others in hR) for any shift c; the knot types of the closures are topological and not formalisable with Mathlib."
+      },
+      {
+        "field_hash": {
+          "md": "04139c786388",
+          "ts": "01e566cb701b",
+          "lean": "203d18f0a1b9",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/KnotOperatorTransition.lean"
+        },
+        "result": "warn",
+        "notes": "Ref repointed to knot_operator_nf, which proves the five H3(q) normal-form expansions for any shift c (dominant coefficient 1, others in hR), matching the table's Dominant NF column and proof Steps 1-2 coefficient for coefficient at c=1/2. The Knot type column (Step 3: closures are unknot / Hopf link via Markov moves) is not formalised (no link-isotopy infrastructure); it rests on the cited Markov theorem. Algebraic half agrees; topological half cited, not Lean.",
+        "reviewed_at": "2026-12-11T19:32:06.000Z",
+        "reviewed_sha": "39ae054e5133fceb3a492761336016804dea8dae",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/KnotOperatorTransition.lean:41"
       }
     ],
     "proof-rater-strategy-clarity": [

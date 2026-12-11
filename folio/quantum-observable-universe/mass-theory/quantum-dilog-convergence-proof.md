@@ -10,7 +10,18 @@ $g_k = (1 - a_k)^{-1} - 1 = a_k/(1 - a_k)$ satisfy
 $\lvert g_k\rvert \leq \lvert a_k\rvert /(1 - \lvert z\rvert/q)$ and are
 summable by comparison. Multipliability of $\prod_k (1 + g_k) =
 \prod_k (1 - a_k)^{-1}$ then follows from the one-plus-summable
-criterion for infinite products. $\square$
+criterion for infinite products.
+
+The limit is not zero. A convergent infinite product can tend to $0$ even
+when no factor vanishes, so this needs its own argument. Every factor
+$(1 - a_k)^{-1}$ is positive, because $1 - a_k \geq 1 - \lvert z\rvert/q > 0$,
+so its logarithm $\log(1 + g_k)$ is defined; and since $g_k \to 0$ with
+$\sum_k \lvert g_k\rvert < \infty$, the bound
+$\lvert \log(1 + g_k)\rvert \leq 2\lvert g_k\rvert$ (valid once
+$\lvert g_k\rvert \leq 1/2$) makes $\sum_k \log(1 + g_k)$ converge.
+The product is the exponential of that sum,
+$\Phi_q(z) = \exp\bigl(\sum_{k\geq 1}\log(1 + g_k)\bigr) > 0$,
+so $\Phi_q(z)$ is a positive, hence non-zero, real number. $\square$
 
 *This is the **convergence half** of the brane-tower programme — the
 claim of [brane tower in $z$-Habiro](#conj:brane-tower-z-habiro) that

@@ -1278,6 +1278,26 @@
         "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
         "severity": "minor",
         "evidence": "Narrative proof and Lean quantumDilog_multipliable follow the same route (uniform lower bound c = 1 - |z|/q on the denominators, g_k = a_k/(1 - a_k) bounded by |a_k|/c, geometric comparison, Real.multipliable_one_add_of_summable), and the Lean indexing k+1 matches k >= 1. But the statement says the product converges 'to a well-defined, non-zero real number'; Multipliable only asserts that a limit exists (in Mathlib a product can be multipliable with value 0), and neither the Lean nor the narrative proof shows the limit is non-zero. Fix: add the non-vanishing (e.g. all factors are positive, (1 - a_k)^(-1) >= 1/(1 + |z|/q) > 0... or simply 1 + g_k >= 1 - |g_k| with summable g, giving tprod > 0) in Lean and one sentence in the proof; or drop 'non-zero' from the statement."
+      },
+      {
+        "field_hash": {
+          "md": "17af59bb9bb2",
+          "ts": "3d1dab07d056",
+          "lean": "e90c7af905fe",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/PhiQConvergence/QuantumDilogMultipliable.lean"
+        },
+        "result": "pass",
+        "notes": "Statement (multipliable, limit a non-zero real, 1<q, |z|<q) now matches quantumDilog_converges_pos: Multipliable and 0 < tprod. Narrative proof follows the Lean route: uniform denominator bound, summable deviations, one-plus-summable criterion, then positivity via exp of the summable log series (Real.rexp_tsum_eq_tprod).",
+        "reviewed_at": "2026-12-11T19:29:27.000Z",
+        "reviewed_sha": "39ae054e5133fceb3a492761336016804dea8dae",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/PhiQConvergence/QuantumDilogMultipliable.lean:107"
       }
     ],
     "proof-rater-strategy-clarity": [

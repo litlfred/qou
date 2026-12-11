@@ -7,7 +7,7 @@ export default proposition({
   // The proof lives in the library file PhiQConvergence.lean (sorry-free);
   // ref the library decl directly — no sibling stub (AGENTS.md no-shadowing).
   lean: {
-    ref: "qou:QOU.MassEndomorphism.PhiQConvergence.quantumDilog_multipliable",
+    ref: "qou:QOU.MassEndomorphism.PhiQConvergence.quantumDilog_converges_pos",
     validation: "not_checked",
   },
   uses: ["conj:quantum-dilogarithm"],
@@ -29,6 +29,11 @@ export default proposition({
       date: "2026-12-07",
       body: "`QOU.MassEndomorphism.PhiQConvergence.quantumDilog_multipliable` is proved sorry-free (via `summable_q_inv_geometric`, `quantumDilog_factors_nonzero`, `Real.multipliable_one_add_of_summable`). It is the convergence half of conj:brane-tower-z-habiro. It does not feed the production mass table: conj:mass-endomorphism-tower uses the bounded −Li₂^q form at z = |V̂_i| < 1.",
       see: "docs/audits/2026-06-18-zhabiro-physical-z-pin-and-wiring-verdict.md",
+    },
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Non-vanishing formalised: `QOU.MassEndomorphism.PhiQConvergence.quantumDilog_converges_pos` proves `Multipliable` and `0 < ∏'` (factors positive by `quantumDilog_factor_pos`; log-summability from `quantumDilog_deviation_summable` via `Real.summable_log_one_add_of_summable`; value `exp(∑ log) > 0` by `Real.rexp_tsum_eq_tprod`). The lean.ref now names it; `quantumDilog_multipliable` is kept.",
     },
   ],
 });
