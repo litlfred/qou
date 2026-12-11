@@ -33,7 +33,7 @@ open QOU.HeckeTemperleyLieb.TLCable QOU.HeckeTemperleyLieb.TLSemisimpleQuotient
 open QOU.HeckeTemperleyLieb.TLCupCap QOU.HeckeTemperleyLieb.TLNegligible
 open QOU.HeckeTemperleyLieb.TLQuotientModular
 
-variable {K : Type*} [Field K] {δ ε : K}
+variable {K : Type*} [CommRing K] {δ ε : K}
 
 /-! ## The mirror and the left shift -/
 

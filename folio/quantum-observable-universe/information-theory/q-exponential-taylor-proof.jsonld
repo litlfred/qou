@@ -14,8 +14,10 @@
   "kind": "proof",
   "title": "Proof of Taylor series of $\\exp_q$ (archimedean)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-q-exponential-taylor"
+    "papers/quantum-observable-universe/blocks/prop-q-exponential-taylor",
+    "papers/quantum-observable-universe/blocks/def-q-exponential"
   ],
+  "leanRef": "qou:QOU.Core.QExponentialCoefficients.jacksonDeriv_eq_self_iff",
   "text": "q-exponential-taylor-proof.md",
   "provenance": "authored"
 }

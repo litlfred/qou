@@ -264,6 +264,7 @@ theorem ewDressedTreeComplexity_lt_sweedlerFourHopInv_of_rational_bracket
     linarith
   have htree_lt : ewDressedTreeComplexity q < 287 := by
     unfold ewDressedTreeComplexity ewBareCrossingComplexity
+    rw [Ring.inverse_eq_inv', ← div_eq_mul_inv]
     have hm1 : q * qIntBal q 4 < (1111 / 1000) * (42 / 10) :=
       mul_lt_mul'' hq_hi hb4 hq_pos.le hb4_pos.le
     have hm2 : q * qIntBal q 4 * qIntBal q 6 < (1111 / 1000) * (42 / 10) * (66 / 10) :=
@@ -298,7 +299,7 @@ theorem ewVev_sweedler_loop_shift_eq {K : Type*} [Field K] [CharZero K]
         (1 - (hbarQ q) ^ 2 * (q ^ 2 - 1) ^ 4)) - (1 / α_v) =
       -ewHabiroNormP p q * ((q ^ 2 - 1) ^ 4 - α_v) *
         (1 - (hbarQ q) ^ 2 * ((q ^ 2 - 1) ^ 4 + α_v)) := by
-  rw [hfp]
+  rw [one_div, ← Ring.inverse_eq_inv', hfp]
   exact QOU.StandardModel.EwVevGaps.loopShift_identity
     (ewFixedPointConstP p q) (ewHabiroNormP p q) ((hbarQ q) ^ 2) ((q ^ 2 - 1) ^ 4) α_v
 
