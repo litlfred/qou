@@ -42,7 +42,8 @@ LEAN TIER (--print-axioms, needs LEAN_PATH; registered `warn`). Runs
 `#print axioms` on every resolved declaration and reports
   axioms:<names>     anything beyond propext, Classical.choice, Quot.sound
                      (sorryAx, Lean.ofReduceBool, or a global axiom)
-  unresolved-in-lean the name the static tier found is not in the environment
+A declaration whose module has no olean, or whose olean lacks the name (a stale
+cache), is UNKNOWN and is listed, never PASS. Rebuild the cone and re-run.
 A Lean-tier result clears or confirms the static cone-* screen for that block.
 
 Baseline docs/audits/proved-result-axiom-baseline.json is drain-only: keys are
@@ -292,14 +293,33 @@ def print_axioms(resolved: dict, limit: int | None) -> dict:
         sys.exit(2)
     tree_mod = {}
     jobs = []
+    sibling_only: list[str] = []
     for key, ds in sorted(resolved.items()):
         d = ds[0]
         f = d.file
         mod = tree_mod.setdefault(f, Tree.module_of(f))
         if mod:
             jobs.append((key, mod, d.fqn))
+        else:
+            sibling_only.append(key)
+    lp = [Path(x) for x in os.environ["LEAN_PATH"].split(":") if x]
+
+    def built(mod: str) -> bool:
+        rel_ = Path(*mod.split(".")).with_suffix(".olean")
+        return any((d / rel_).exists() for d in lp)
+    unbuilt = sorted({mod for _, mod, _ in jobs if not built(mod)})
+    jobs = [j for j in jobs if built(j[1])]
+    if sibling_only:
+        print(f"UNKNOWN: {len(sibling_only)} declaration(s) live only in a content-block sibling "
+              ".lean (not a Lake module); compile the sibling with #print axioms appended",
+              file=sys.stderr)
+    if unbuilt:
+        print(f"UNKNOWN: {len(unbuilt)} module(s) have no olean; build them "
+              f"(scripts/lean-build-cone.py) to check their declarations", file=sys.stderr)
     if limit:
         jobs = jobs[:limit]
+    print_axioms.checked = len(jobs)  # type: ignore[attr-defined]
+    print_axioms.unknown = []  # type: ignore[attr-defined]
     out = {}
     by_mod: dict[str, list] = {}
     for key, mod, fqn in jobs:
@@ -325,7 +345,9 @@ def print_axioms(resolved: dict, limit: int | None) -> dict:
             elif re.search(r"'" + re.escape(fqn) + r"' does not depend on any axioms", text):
                 continue
             else:
-                out[key] = "unresolved-in-lean"
+                # Unknown constant: the olean predates the declaration (stale
+                # cache) or the name moved. UNKNOWN, never PASS; not a finding.
+                print_axioms.unknown.append(key)  # type: ignore[attr-defined]
     return out
 
 
@@ -379,9 +401,14 @@ def main() -> int:
     if a.print_axioms:
         lean = print_axioms(resolved, a.limit)
         c = Counter(v for v in lean.values())
-        print(f"#print axioms on {len(resolved) if not a.limit else a.limit} proved-here declarations")
+        print(f"#print axioms on {print_axioms.checked} of {len(resolved)} proved-here declarations "
+              "(the rest have no built olean: UNKNOWN, not PASS)")
         for v, k in c.most_common():
             print(f"  {v:40s} {k}")
+        unk = print_axioms.unknown  # type: ignore[attr-defined]
+        print(f"  {'UNKNOWN (olean lacks the name: stale or renamed)':40s} {len(unk)}")
+        for k in unk:
+            print(f"UNKNOWN {where[k]}")
         for k, v in sorted(lean.items()):
             print(f"{v:40s} {where[k]}")
         if a.json:
