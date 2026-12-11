@@ -31,6 +31,11 @@ export default conjecture({
   ],
   authorNotes: [
     {
+      kind: "status",
+      date: "2026-12-11",
+      body: "**Algebraic part in Lean, comparison in prose (owner card 2026-12-11).** `proton_tower_residual_frobenius q m` now states m·(2 + 1/[2]_q) = m·(2 + q/(q²+1)) for q > 0, and (5/2)·m at q = 1. The measured residual 1.2779 MeV and the decimal q₀ = 1.10998 are retired to fsh-guts retired-lean/q0-measured-comparisons-2026-12-11/; the 0.14 % match (1.2761 vs 1.2779 MeV) stays in prose as the conjecture.",
+    },
+    {
       kind: "deprecated",
       date: "2026-11-28",
       body: "Conjecture audit M2 (docs/audits/2026-11-28-conjecture-audit-M2.md): verdict FALSE. Against the live tower the residual is -12 m_e by construction, not +2.497 m_e; the 12 is a fit and invDimPartitionSum is a stub returning 0. Kept for the record; not to be reworked on its old basis.",
