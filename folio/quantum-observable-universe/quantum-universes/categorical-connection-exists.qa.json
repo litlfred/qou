@@ -1313,6 +1313,25 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "The .md: 'Every quantum universe (C, A, tau) admits a categorical connection, which is a morphism nabla : A -> Omega^1(A) satisfying the Leibniz rule.' The .ts lean ref is 'qou:QOU.CategoricalConnection.exists_kaehler' = 'theorem CategoricalConnection.exists_kaehler (R A) [CommRing R] [CommRing A] [Algebra R A] : exists c : Derivation R A (Omega[A/R]), forall a b, c (a * b) = a . c b + b . c a := <KaehlerDifferential.D R A, ... .leibniz a b>' (categorical-connection-exists.lean:52-56) - commutative module model only, Leibniz inherited from the Derivation type. The categorical theorem (lines 31-45) uses 'Omega1 := 1_ C', 'nabla := (rightUnitor fh.obj).inv', 'leibniz_rhs := fh.mul >> ...', 'leibniz := rfl' - a degenerate A2 witness. The proof block says only 'Witness: the trivial connection nabla_0 = d ... The Leibniz rule ... is part of the differential-calculus axiom of the QU.'"
+      },
+      {
+        "field_hash": {
+          "md": "a05721bed311",
+          "ts": "db616b1430fc",
+          "lean": "4f7f281968d6"
+        },
+        "result": "pass",
+        "notes": "The 15:58 fail reviewed the superseded content (QU-wide statement, lean.ref exists_kaehler, 3-line axiom-appeal proof). Current block: statement is the commutative module model (items 1-3); lean.ref exists_kaehler_universal proves exactly items 1-3 (Leibniz, exists-unique A-linear lift with IsScalarTower, span = top), sorry-free, non-vacuous via item 2. Proof block explains the I/I^2 construction behind the cited Mathlib lemmas; the declaration-name line was moved from the proof prose to the proof .ts authorNotes.",
+        "reviewed_at": "2026-12-11T19:38:01.000Z",
+        "reviewed_sha": "0d107ebab9d01f84acb980fcf0380b5e69275989",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/quantum-universes/categorical-connection-exists.lean:71-87"
       }
     ],
     "proof-rater-strategy-clarity": [

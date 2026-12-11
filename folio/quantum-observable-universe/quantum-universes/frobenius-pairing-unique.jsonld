@@ -24,7 +24,7 @@
     "frobenius-pairing",
     "quantum-universe"
   ],
-  "leanRef": "qou:QOU.FrobeniusHopfData.frobeniusForm_unique_of_schur",
+  "leanRef": "qou:QOU.frobeniusForm_unique_central_symmetric",
   "text": "frobenius-pairing-unique.md",
   "leanSource": "frobenius-pairing-unique.lean",
   "provenance": "authored"

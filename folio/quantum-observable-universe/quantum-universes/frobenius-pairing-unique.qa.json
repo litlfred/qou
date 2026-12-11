@@ -1260,6 +1260,25 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "The .md: 'such that the R-algebra B := tau(A) is finitely generated projective ... and central, Z(B) = R . 1_B. Any two non-degenerate symmetric Frobenius forms ... differ by an invertible scalar'. frobenius-pairing-unique.lean:72-85: 'theorem FrobeniusHopfData.frobeniusForm_unique_of_schur ... [Preadditive C] [Limits.HasKernels C] ... [Simple (1_ C)] (fh1 fh2 : FrobeniusHopfData C) (hobj : fh1.obj = fh2.obj) (hsimple : Simple fh1.obj) : exists c : End (1_ C), IsIso c and fh1.frobeniusForm = (eqToHom hobj >> fh2.frobeniusForm) >> c', via isIso_of_hom_simple. Neither symmetry, centrality nor projectivity appears; the proof block's twist element a, the symmetry computation lambda_1(a x y) = lambda_1(x a y) and the centrality step have no Lean counterpart. The .ts caveat: 'The central symmetric case stated here ... is not formalised.'"
+      },
+      {
+        "field_hash": {
+          "md": "066ab6342c07",
+          "ts": "576a54caf92d",
+          "lean": "3c165af6679d"
+        },
+        "result": "warn",
+        "notes": "Fix (b): new lean.ref frobeniusForm_unique_central_symmetric proves the algebraic core of the stated central symmetric case ring-first, sorry-free: R-linear l1,l2 : B -> R with a -> l_i(a .) bijective, both symmetric, centre R.1 with injective structure map => l2 = c . l1, c in R^x, via exactly the proof block's twist element, centrality from symmetry, inverse twist and cd = 1. eq_smul_of_faithful_linear proves the faithfulness transport step. Warn, not pass: the passage from forms A -> 1 in C to R-linear forms on B = tau(A) through the monoidal functor tau (tau 1 = R, algebra structure on tau A) is not bundled into one QuantumUniverse-level theorem.",
+        "reviewed_at": "2026-12-11T19:38:01.000Z",
+        "reviewed_sha": "0d107ebab9d01f84acb980fcf0380b5e69275989",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/quantum-universes/frobenius-pairing-unique.lean:105-165"
       }
     ],
     "proof-rater-strategy-clarity": [
