@@ -100,3 +100,9 @@ Carl's pick "Braid-native curvature". Schrodinger-free curve: Coulomb in QOU a0,
 - r_e 1.1007 a0 (−21 %), D_e 0.1005 E_h (−42 %), omega_e 6775 cm^-1 (obs 4401): FAIL.
 - omega_e x_e/B_e = Delta: 5.27 with the curve's own depth (+164 %), 3.20 with QOU depth 4.50243 eV (+61 %): FAIL. x H2 0.077 / 0.047, x D2 0.054 / 0.033: FAIL. Direct Dunham read-off 1.62 (info).
 - Reading: winding quantisation about the axis over-binds the electrons near the nuclei axis (r_e too short, well too stiff). The braid supplies the shape (Morse) but not the length or curvature; every Schrodinger-free curve tried so far misses the length scale r_e.
+
+## Addendum I: R17, bond length from the q-spiral and the GS confinement count (preregistered, Carl 20:13-20:14Z)
+H2 word = product of the six pair crossings (corpus table), length 10 in H4; quadratic (S-polynomial s_i^2) reductions on the leading branch L = 10 - len(Dem) = 4 (14 over all branches).
+- (a) q-spiral, factor q0 per reduction: r_e = q0^4 a0 = 1.518 a0 vs 1.401 (+8.3 %) PASS, heavily contaminated (q0 and r_e known; L >= 4 seen before computing). Unadopted candidate.
+- (b) covalent ratio q0^2 = 1.232 a0 (−12 %) FAIL. (c) Brocard pitch: not definable without a new choice.
+- Info: Delta with Wang k and r_e from (a) = 2.35 vs 1.994 (+18 %): the length alone does not rescue the shape number.
