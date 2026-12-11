@@ -58,3 +58,16 @@ Find a strange identity (Eichler integral of a unary or binary theta) for Σ(q)_
 analogue of Zagier's identity for Σ(q)_n. Such a finite closed form would give polynomial
 growth by the triangle inequality. Literature checked, none found: Hikami math/0303250 and
 math-ph/0305039; BOPR PNAS 2012; Bringmann–Folsom–Rhoades.
+
+## Leads (Dec 11, later)
+
+- Andrews–Jiménez-Urroz–Ono, Duke 108 (2001), eq. (6.7), quoted as eq. (1.9) in
+  arXiv 2508.04365: Σ_{n≥0}(1/(q)_∞² − 1/(q)_n²) = (q)_∞⁻²(Σ_k q^k/(1−q^k) − Σ_{n≥1}(−1)^n q^{n(n+1)/2}/(1−q^n)).
+- arXiv 2508.04365 eq. (1.13): Σ_{j≥1}(−1)^{j−1} j q^{j(j+1)/2}/(1−q^j) = (q)_∞² Σ_k (Σ_{n<k} 1/(q)_n²) q^k/(1−q^k).
+- These are partial sums of 1/(q)_n². At ζ, the partial sum to N is exactly F(1) = N⁻²·conj S_N, so they are the
+  closest known sums-of-tails identities. A radial-limit (q → ζ) analysis of (1.13) is the candidate route to
+  a strange identity.
+- Tested and failed: no direct finite match between N²F(1) and the truncated Lambert–false-theta sums
+  Σ_{j<N or 2N, N∤j}(−1)^{j−1} j^p ζ^{j(j+1)/2}/(1−ζ^j), for p = 0, 1.
+- Also: S_N = Σ_{c≤n<N} (ζ;ζ)_c ∏_{j=c+1}^{n}(1−ζ^{−j}) (Abel form of the Fine identity). Each term has modulus
+  ∏_{j≤n} 2 sin(πj/N), so it gives no bound by itself.
