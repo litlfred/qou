@@ -2,7 +2,7 @@ import Mathlib.Algebra.Order.Ring.Abs
 import Mathlib.Algebra.Ring.Int.Parity
 import Mathlib.Data.Rat.Floor
 import Mathlib.SetTheory.Ordinal.Arithmetic
-import Mathlib.SetTheory.Ordinal.NaturalOps
+import MathlibExt.OrdinalNaturalOps
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum

@@ -1,7 +1,10 @@
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Algebra.GeomSum
+import Mathlib.Algebra.Ring.GeomSum
+import Mathlib.Algebra.Field.GeomSum
+import Mathlib.Algebra.Order.Ring.GeomSum
+import Mathlib.Algebra.Order.Field.GeomSum
 import Mathlib.Tactic
 
 /-!

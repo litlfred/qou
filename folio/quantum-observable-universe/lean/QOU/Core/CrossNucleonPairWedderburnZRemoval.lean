@@ -253,7 +253,7 @@ Over a commutative ring, `q⁻¹` is `Ring.inverse q` and `(q² + 1)⁻¹` is `R
 /-- A right inverse is the `Ring.inverse`. -/
 theorem ringInverse_eq_of_mul_eq_one {R : Type*} [CommRing R] {a b : R} (h : a * b = 1) :
     Ring.inverse a = b := by
-  have hu : IsUnit a := isUnit_of_mul_eq_one a b h
+  have hu : IsUnit a := IsUnit.of_mul_eq_one (a := a) b h
   calc Ring.inverse a = Ring.inverse a * (a * b) := by rw [h, mul_one]
     _ = b := by rw [← mul_assoc, Ring.inverse_mul_cancel _ hu, one_mul]
 
@@ -293,7 +293,7 @@ theorem q_add_inv_mul_eq_one (hq : IsUnit q) (hq21 : IsUnit (q ^ 2 + 1)) :
 /-- `[2]_q = q + q⁻¹` is a unit. -/
 theorem q_add_inv_isUnit (hq : IsUnit q) (hq21 : IsUnit (q ^ 2 + 1)) :
     IsUnit (q + Ring.inverse q) :=
-  isUnit_of_mul_eq_one _ _ (q_add_inv_mul_eq_one hq hq21)
+  IsUnit.of_mul_eq_one _ (q_add_inv_mul_eq_one hq hq21)
 
 /-- `((q + q⁻¹)^N)⁻¹ = (q (q² + 1)⁻¹)^N`. -/
 theorem inverse_q_add_inv_pow (hq : IsUnit q) (hq21 : IsUnit (q ^ 2 + 1)) (N : ℕ) :

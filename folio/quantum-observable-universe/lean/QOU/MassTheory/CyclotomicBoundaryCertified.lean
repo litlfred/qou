@@ -93,7 +93,7 @@ def qb2 (k : ℕ) : K := ∑ i ∈ Finset.range k, q ^ (2 * i)
 noncomputable def qbal (k : ℕ) : K := qb2 q k * Ring.inverse (q ^ (k - 1))
 
 private theorem inverse_eq_of_mul_eq_one' {x y : K} (h : x * y = 1) : Ring.inverse x = y := by
-  have hx : IsUnit x := isUnit_of_mul_eq_one _ _ h
+  have hx : IsUnit x := IsUnit.of_mul_eq_one _ h
   calc Ring.inverse x = Ring.inverse x * (x * y) := by rw [h, mul_one]
     _ = y := by rw [← mul_assoc, Ring.inverse_mul_cancel _ hx, one_mul]
 

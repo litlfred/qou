@@ -63,7 +63,7 @@ theorem maxPart_eq_headD (l : List ℕ) (hl : l.Sorted (· ≥ ·)) :
   cases l with
   | nil => rfl
   | cons a t =>
-    obtain ⟨hat, _⟩ := List.sorted_cons.mp hl
+    obtain ⟨hat, _⟩ := List.pairwise_cons.mp hl
     simp only [List.foldl_cons, List.headD_cons]
     rw [show Nat.max (Nat.max 0 0) a = a from by simp]
     exact foldl_max_eq_of_le a t hat

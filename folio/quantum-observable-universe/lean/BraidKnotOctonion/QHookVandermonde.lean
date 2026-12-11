@@ -40,7 +40,7 @@ variable {R : Type*} [CommRing R]
 
 /-- **`β` is strictly decreasing.** On a weakly-decreasing shape the parts are antitone and the
 `(length − 1 − i)` staircase is strictly antitone, so their sum is strictly antitone. -/
-theorem betaNum_lt_betaNum (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) (i k : ℕ)
+theorem betaNum_lt_betaNum (l : List ℕ) (hl : List.Pairwise (· ≥ ·) l) (i k : ℕ)
     (h : i + 1 + k < l.length) : betaNum l (i + 1 + k) < betaNum l i := by
   have hanti : l.getD (i + 1 + k) 0 ≤ l.getD i 0 :=
     QOU.BraidKnot.IdentityI.getD_antitone l hl (by omega)
@@ -51,7 +51,7 @@ theorem betaNum_lt_betaNum (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) (i k 
 
 This is where the `ℕ`-subtraction is discharged: `β_j ≤ β_i` lets `Q^{β_i}` split as
 `Q^{β_j} · Q^{β_i − β_j}`, and the rest is `ring`. -/
-theorem qPow_betaNum_sub (Q : R) (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) (i k : ℕ)
+theorem qPow_betaNum_sub (Q : R) (l : List ℕ) (hl : List.Pairwise (· ≥ ·) l) (i k : ℕ)
     (h : i + 1 + k < l.length) :
     Q ^ betaNum l i - Q ^ betaNum l (i + 1 + k)
       = (-(Q ^ betaNum l (i + 1 + k)))
@@ -69,7 +69,7 @@ theorem qPow_betaNum_sub (Q : R) (l : List ℕ) (hl : List.Sorted (· ≥ ·) l)
 /-- **The Vandermonde pair product, in terms of the `(1 − Q^…)` pair product.**
 
 `∏_{i<j} (x_i − x_j) = (∏_{i<j} (−x_j)) · ∏_{i<j} (1 − Q^{β_i − β_j})`, at `x_i = Q^{β_i}`. -/
-theorem vandermonde_pair_prod (Q : R) (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) :
+theorem vandermonde_pair_prod (Q : R) (l : List ℕ) (hl : List.Pairwise (· ≥ ·) l) :
     (∏ i ∈ range l.length, ∏ k ∈ range (l.length - (i + 1)),
         (Q ^ betaNum l i - Q ^ betaNum l (i + 1 + k)))
       = (∏ i ∈ range l.length, ∏ k ∈ range (l.length - (i + 1)),
@@ -93,7 +93,7 @@ The monomial-and-sign factor `∏_{i<j}(−x_j)` sits on the right rather than b
 the same factor on both sides of any ratio of two such products, so it cancels wherever this is
 consumed. -/
 theorem prodHooksF_one_sub_pow_vandermonde (Q : R) (l : List ℕ)
-    (hl : List.Sorted (· ≥ ·) l) :
+    (hl : List.Pairwise (· ≥ ·) l) :
     prodHooksF (fun n => 1 - Q ^ n) l *
         (∏ i ∈ range l.length, ∏ k ∈ range (l.length - (i + 1)),
           (Q ^ betaNum l i - Q ^ betaNum l (i + 1 + k)))

@@ -84,7 +84,7 @@ theorem deriv_qdim_isUnit {N : ℕ} (hN : 0 < N) {s : R} (hsN : s ^ N = -1)
     (hs1 : IsUnit (s ^ 2 - 1)) (h2N : IsUnit (2 * N : R)) :
     IsUnit ((derivative (qdim N)).eval s) := by
   have hs : IsUnit s := by
-    refine isUnit_of_mul_eq_one s (-s ^ (N - 1)) ?_
+    refine IsUnit.of_mul_eq_one (a := s) (-s ^ (N - 1)) ?_
     rw [mul_neg, ← pow_succ', Nat.sub_add_cancel hN, hsN, neg_neg]
   have h : IsUnit ((derivative (qdim N)).eval s * (s ^ 2 - 1)) := by
     rw [deriv_qdim_mul hsN hs1]; exact h2N.mul (hs.pow _)

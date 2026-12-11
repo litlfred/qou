@@ -91,7 +91,7 @@ theorem eval_mem_ideal {I : Ideal B} {a b : B} (ha : a ∈ I) (hb : b ∈ I) {y 
   | smul c x _ hx => rw [map_smul, Algebra.smul_def]; exact I.mul_mem_left _ hx
 
 theorem isUnit_two : IsUnit (2 : B) := by
-  refine isUnit_of_mul_eq_one (2 : B) ((2 : ℚ)⁻¹ • (1 : B)) ?_
+  refine IsUnit.of_mul_eq_one (a := (2 : B)) ((2 : ℚ)⁻¹ • (1 : B)) ?_
   rw [mul_smul_comm, mul_one, show (2 : B) = (2 : ℚ) • (1 : B) by
     rw [two_smul, one_add_one_eq_two], smul_smul]
   norm_num

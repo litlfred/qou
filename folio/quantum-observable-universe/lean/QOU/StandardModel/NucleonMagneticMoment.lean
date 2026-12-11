@@ -115,7 +115,7 @@ theorem both_close_iff (d r a : R) (h6 : IsUnit (6 : R)) (hr : IsUnit (r + 1)) :
     have hmul : (1 - 3 * ((r - 1) * Ring.inverse (3 * (r + 1)))) * ((r + 1) * Ring.inverse 2) = 1 := by
       rw [Ring.mul_inverse_rev]
       linear_combination e2 - (r - 1) * Ring.inverse (2 : R) * ((r + 1) * Ring.inverse (r + 1)) * e3 - (r - 1) * Ring.inverse (2 : R) * ev
-    refine ⟨(r - 1) * Ring.inverse (3 * (r + 1)), isUnit_of_mul_eq_one _ _ hmul, ?_, ?_⟩
+    refine ⟨(r - 1) * Ring.inverse (3 * (r + 1)), IsUnit.of_mul_eq_one _ hmul, ?_, ?_⟩
     · unfold ratioOf
       rw [inverse_eq_of_mul_eq_one hmul, Ring.mul_inverse_rev]
       linear_combination r * e2 + (r - 1) * Ring.inverse (2 : R) * ((r + 1) * Ring.inverse (r + 1)) * e3 + (r - 1) * Ring.inverse (2 : R) * ev

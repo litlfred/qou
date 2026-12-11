@@ -3,7 +3,7 @@ Copyright (c) 2026 litlfred. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import Mathlib.Algebra.BigOperators.NatAntidiagonal
-import Mathlib.Combinatorics.Enumerative.Catalan
+import Mathlib.Combinatorics.Enumerative.Catalan.Basic
 import Mathlib.Data.Nat.Choose.Central
 import Mathlib.Data.Rat.Defs
 import Mathlib.RingTheory.PowerSeries.Basic

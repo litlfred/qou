@@ -45,7 +45,7 @@ noncomputable def tau (q : K) (k : ℕ) : K :=
 
 /-- `Ring.inverse a = b` from `a b = 1`. -/
 theorem inverse_eq_of_mul_eq_one {a b : K} (h : a * b = 1) : Ring.inverse a = b := by
-  have ha : IsUnit a := isUnit_of_mul_eq_one a b h
+  have ha : IsUnit a := IsUnit.of_mul_eq_one (a := a) b h
   have := Ring.inverse_mul_cancel_left a b ha
   rwa [h, mul_one] at this
 

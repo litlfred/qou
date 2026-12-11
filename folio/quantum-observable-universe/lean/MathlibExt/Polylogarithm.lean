@@ -77,7 +77,10 @@ class TheoremB (K : Type*) [Field K] where
   value_at_5 : cl3OrbitSumPredicted 5 zeta3_value = -(24 / 25) * zeta3_value
 
 /-- **Default instance for Theorem B — verified `N = 5` case only.** -/
-instance defaultTheoremB {K : Type*} [Field K] [CharZero K] (zeta3 : K) : TheoremB K where
+-- Port note (Lean v4.35): an `instance` whose explicit argument `zeta3` cannot be inferred is
+-- now rejected; it was never usable by instance search, so it is a plain `abbrev` (use
+-- `defaultTheoremB z` explicitly, e.g. `haveI := defaultTheoremB z`).
+abbrev defaultTheoremB {K : Type*} [Field K] [CharZero K] (zeta3 : K) : TheoremB K where
   zeta3_value := zeta3
   agrees_at N := N = 5
   agrees_at_5 := rfl

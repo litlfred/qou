@@ -185,7 +185,7 @@ theorem q_mul_qInv : (q : Habiro R) * qInv = 1 := by
   apply Subtype.ext; funext N
   exact mk_X_mul_qInvPoly N
 
-theorem isUnit_q : IsUnit (q : Habiro R) := isUnit_of_mul_eq_one _ _ q_mul_qInv
+theorem isUnit_q : IsUnit (q : Habiro R) := IsUnit.of_mul_eq_one _ q_mul_qInv
 
 /-! ### Cyclotomic series -/
 

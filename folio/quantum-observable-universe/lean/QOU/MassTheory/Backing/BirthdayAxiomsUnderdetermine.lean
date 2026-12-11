@@ -1,6 +1,5 @@
 import Mathlib.Analysis.Real.Hyperreal
-import Mathlib.SetTheory.Ordinal.NaturalOps
-
+import MathlibExt.OrdinalNaturalOps
 /-!
 # Backing for `thm:birthday-axioms-underdetermine`
 

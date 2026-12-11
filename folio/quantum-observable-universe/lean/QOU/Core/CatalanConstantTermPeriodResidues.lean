@@ -4,7 +4,7 @@ Released under Apache 2.0 license.
 -/
 import QOU.Core.StagedSurrealLawvereCut
 import MathlibExt.FormalLaurentResidue
-import Mathlib.Combinatorics.Enumerative.Catalan
+import Mathlib.Combinatorics.Enumerative.Catalan.Basic
 import Mathlib.Data.Nat.Choose.Central
 
 /-!

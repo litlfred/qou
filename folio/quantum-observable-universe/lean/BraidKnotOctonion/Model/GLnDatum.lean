@@ -184,7 +184,7 @@ theorem det_A : (A n q qi).det = q ^ n := by
 
 theorem isUnit_det_A (h : q * qi = 1) : IsUnit (A n q qi).det := by
   rw [det_A]
-  exact (isUnit_of_mul_eq_one q qi h).pow n
+  exact (IsUnit.of_mul_eq_one (a := q) qi h).pow n
 
 variable (n) in
 /-- `x_c = qi^{2(n-1-c)+1}`, the solution of `A x = 1`. -/

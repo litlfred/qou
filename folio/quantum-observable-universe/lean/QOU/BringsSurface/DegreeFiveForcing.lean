@@ -1,7 +1,7 @@
 import Mathlib.GroupTheory.Solvable
 import Mathlib.GroupTheory.SpecificGroups.Alternating
 import Mathlib.GroupTheory.Perm.Fin
-import Mathlib.Combinatorics.Enumerative.Catalan
+import Mathlib.Combinatorics.Enumerative.Catalan.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -346,7 +346,7 @@ theorem fib_pentagon_golden {A B C D E : K} (h : FibPentagon A B C D E) :
   have hinv : Ring.inverse A = A + 1 := by
     calc Ring.inverse A = Ring.inverse A * (A * (A + 1)) := by rw [hmul, mul_one]
       _ = (Ring.inverse A * A) * (A + 1) := by ring
-      _ = A + 1 := by rw [Ring.inverse_mul_cancel _ (isUnit_of_mul_eq_one _ _ hmul), one_mul]
+      _ = A + 1 := by rw [Ring.inverse_mul_cancel _ (IsUnit.of_mul_eq_one _ hmul), one_mul]
   rw [hinv]
   linear_combination hA
 

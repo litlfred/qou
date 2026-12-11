@@ -209,7 +209,7 @@ def skewCorners (lam μ : Partition) : Finset Cell :=
 -- Ref: [sagan2001] Sagan, The Symmetric Group, §3.1 — corner removal preserves partition property
 def Partition.removeCorner (lam : Partition) (row : ℕ) : Partition :=
   ⟨(lam.parts.mapIdx fun i p => if i = row then p - 1 else p).insertionSort (· ≥ ·),
-   List.sorted_insertionSort _ _⟩
+   List.pairwise_insertionSort _ _⟩
 
 /-- The sum of parts after removing a corner at row `row` equals
     the original sum minus 1.
@@ -435,7 +435,7 @@ private theorem part_le_insertionSort_getD (μ : Partition) (l : List ℕ)
         _ = l.countP p := by
             rw [← List.countP_append, List.take_append_drop]
     -- (2) in the sorted list, positions ≥ i all fail p
-    have hpair : s.Pairwise (· ≥ ·) := List.sorted_insertionSort _ _
+    have hpair : s.Pairwise (· ≥ ·) := List.pairwise_insertionSort _ _
     have hdrop : (s.drop i).countP p = 0 := by
       rw [List.countP_eq_zero]
       intro a ha
@@ -731,10 +731,10 @@ theorem branching_nonneg (lam μ : Partition) : 0 ≤ branchingMult lam μ :=
 def addCell (lam : Partition) (row : ℕ) : Partition :=
   if _h : row < lam.parts.length then
     ⟨(lam.parts.set row (lam.parts[row] + 1)).insertionSort (· ≥ ·),
-     by exact List.sorted_insertionSort _ _⟩
+     by exact List.pairwise_insertionSort _ _⟩
   else
     ⟨(lam.parts ++ [1]).insertionSort (· ≥ ·),
-     by exact List.sorted_insertionSort _ _⟩
+     by exact List.pairwise_insertionSort _ _⟩
 
 /-- The covering relation in the Young lattice:
     μ ⋖ lam iff lam = μ + one cell. -/

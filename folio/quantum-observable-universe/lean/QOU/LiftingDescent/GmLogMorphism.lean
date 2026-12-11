@@ -43,7 +43,7 @@ attribute [local instance] noZeroSMulDivisors_nat
 
 /-- The defect of the chain rule at `f`. -/
 def chainDefect (h f : K⟦X⟧) : K⟦X⟧ :=
-  d⁄dX K (f.subst h) - (d⁄dX K f).subst h * d⁄dX K h
+  d⁄dX (f.subst h) - (d⁄dX f).subst h * d⁄dX h
 
 omit [Algebra ℚ K] in
 theorem chainDefect_add {h : K⟦X⟧} (hh : HasSubst h) (f g : K⟦X⟧) :
@@ -89,7 +89,7 @@ theorem chainDefect_eq_zero {h : K⟦X⟧} (h0 : constantCoeff h = 0) (f : K⟦X
 omit [Algebra ℚ K] in
 /-- **The chain rule** `d/dt (f ∘ h) = (f′ ∘ h) · h′` when `h(0) = 0`. -/
 theorem derivative_subst {h : K⟦X⟧} (h0 : constantCoeff h = 0) (f : K⟦X⟧) :
-    d⁄dX K (f.subst h) = (d⁄dX K f).subst h * d⁄dX K h :=
+    d⁄dX (f.subst h) = (d⁄dX f).subst h * d⁄dX h :=
   sub_eq_zero.mp (chainDefect_eq_zero h0 f)
 
 /-! ### The logarithm series -/

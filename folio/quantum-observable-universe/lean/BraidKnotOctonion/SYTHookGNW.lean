@@ -45,7 +45,7 @@ route is the hook-summation identity below (pure `ℚ` partial fractions). -/
 shape `λ` the largest entry `n` occupies a removable corner; deleting it is a bijection
 `SYT(λ) ≃ ⨆_{corners c} SYT(λ ∖ c)`, whence the count splits as a sum.  Proved sorry-free in
 `SYTCornerListConnection.cornerRecursion_proof` via the structural branching rule. -/
-theorem cornerRecursion (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) (hpos : ∀ a ∈ l, 0 < a)
+theorem cornerRecursion (l : List ℕ) (hl : List.Pairwise (· ≥ ·) l) (hpos : ∀ a ∈ l, 0 < a)
     (hne : l ≠ []) :
     numSYTenum l = ((corners l).map (fun c => numSYTenum (removeCorner l c))).sum :=
   cornerRecursion_proof l hl (by
@@ -69,7 +69,7 @@ a self-contained `ℚ` partial-fractions identity over the distinct `β_i` (non-
 Vandermonde/`det_vandermonde` keystone (`SYTVandermonde.interp_leadingCoeff`); the per-corner hook ratio
 (`SYTHookGNWRatio.prodHooks_ratio`/`prodHooks_removeCorner`, incl. the row-drop corner) and the assembly
 over corners (`SYTHookGNWRatio.gnwHookIdentity_proof`) discharge this identity outright. -/
-theorem gnwHookIdentity (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) (hpos : ∀ a ∈ l, 0 < a)
+theorem gnwHookIdentity (l : List ℕ) (hl : List.Pairwise (· ≥ ·) l) (hpos : ∀ a ∈ l, 0 < a)
     (hne : l ≠ []) :
     ((corners l).map (fun c => (prodHooks l : ℚ) / (prodHooks (removeCorner l c) : ℚ))).sum
       = (sz l : ℚ) :=
@@ -82,7 +82,7 @@ machine-checked; the *only* unproved inputs are the two identities above. -/
 
 /-- Strong-induction core: `#SYT(λ) = n! / ∏h_λ` over `ℚ`, conditional on the two GNW identities. -/
 private theorem numSYTenum_eq_div_aux :
-    ∀ (n : ℕ) (l : List ℕ), sz l = n → List.Sorted (· ≥ ·) l → (∀ a ∈ l, 0 < a) →
+    ∀ (n : ℕ) (l : List ℕ), sz l = n → List.Pairwise (· ≥ ·) l → (∀ a ∈ l, 0 < a) →
       (numSYTenum l : ℚ) = ((sz l).factorial : ℚ) / (prodHooks l : ℚ) := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -143,7 +143,7 @@ private theorem numSYTenum_eq_div_aux :
             rw [hSval, hsz, hfact]; field_simp
 
 /-- **#SYT(λ) = n!/∏h_λ over `ℚ`** — conditional on `cornerRecursion` + `gnwHookIdentity`. -/
-theorem numSYTenum_eq_factorial_div (l : List ℕ) (hl : List.Sorted (· ≥ ·) l)
+theorem numSYTenum_eq_factorial_div (l : List ℕ) (hl : List.Pairwise (· ≥ ·) l)
     (hpos : ∀ a ∈ l, 0 < a) :
     (numSYTenum l : ℚ) = ((sz l).factorial : ℚ) / (prodHooks l : ℚ) :=
   numSYTenum_eq_div_aux (sz l) l rfl hl hpos
@@ -151,7 +151,7 @@ theorem numSYTenum_eq_factorial_div (l : List ℕ) (hl : List.Sorted (· ≥ ·)
 /-- **Divisor-free HLF `#SYT(λ) · ∏h_λ = n!`** (over `ℕ`) — conditional on the two GNW identities.
 This is exactly the divisor-free Frame–Robinson–Thrall form; proving the two GNW identities makes it
 unconditional. -/
-theorem numSYTenum_mul_prodHooks (l : List ℕ) (hl : List.Sorted (· ≥ ·) l)
+theorem numSYTenum_mul_prodHooks (l : List ℕ) (hl : List.Pairwise (· ≥ ·) l)
     (hpos : ∀ a ∈ l, 0 < a) :
     numSYTenum l * prodHooks l = (sz l).factorial := by
   have hQ := numSYTenum_eq_factorial_div l hl hpos
@@ -163,7 +163,7 @@ theorem numSYTenum_mul_prodHooks (l : List ℕ) (hl : List.Sorted (· ≥ ·) l)
 
 /-- **General Frame–Robinson–Thrall HLF `#SYT(λ) = dimHLF λ`** via the GNW route (sorry-free).
 Routed through the self-contained corner recursion rather than any Mathlib determinant. -/
-theorem numSYTenum_eq_dimHLF_gnw (l : List ℕ) (hl : List.Sorted (· ≥ ·) l)
+theorem numSYTenum_eq_dimHLF_gnw (l : List ℕ) (hl : List.Pairwise (· ≥ ·) l)
     (hpos : ∀ a ∈ l, 0 < a) :
     numSYTenum l = dimHLF l := by
   have hkey := numSYTenum_mul_prodHooks l hl hpos
@@ -175,7 +175,7 @@ theorem numSYTenum_eq_dimHLF_gnw (l : List ℕ) (hl : List.Sorted (· ≥ ·) l)
 determinant-blocked residual gap (`det(1/(β_i − k + j)!)`, needing Specht/RSK infra absent from the
 pinned Mathlib), here obtained with **no determinant infrastructure**: combine the divisor-free HLF
 `#SYT·∏h = n!` with the merged hook-product identity (i) `∏h · betaProdGap = betaFactProd`. -/
-theorem dimAitkenIdentity_of_gnw (l : List ℕ) (hl : List.Sorted (· ≥ ·) l)
+theorem dimAitkenIdentity_of_gnw (l : List ℕ) (hl : List.Pairwise (· ≥ ·) l)
     (hpos : ∀ a ∈ l, 0 < a) :
     numSYTenum l * betaFactProd l = (sz l).factorial * betaProdGap l := by
   have hi := prodHooks_mul_betaProdGap l hl
@@ -192,13 +192,13 @@ sorry-free names live here, where the GNW proof is available.  These supersede t
 
 /-- **The general-`n` Aitken/Frobenius determinant identity (sorry-free).** Canonical name; closes the
 former determinant-blocked gap via the GNW corner recursion. -/
-theorem dimAitkenIdentity (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) (hpos : ∀ a ∈ l, 0 < a) :
+theorem dimAitkenIdentity (l : List ℕ) (hl : List.Pairwise (· ≥ ·) l) (hpos : ∀ a ∈ l, 0 < a) :
     numSYTenum l * betaFactProd l = (sz l).factorial * betaProdGap l :=
   dimAitkenIdentity_of_gnw l hl hpos
 
 /-- **The general Frame–Robinson–Thrall hook-length formula `#SYT(λ) = dimHLF λ` (sorry-free).**
 Canonical name; the corpus' general-`n` HLF, closed via the GNW corner recursion. -/
-theorem numSYTenum_eq_dimHLF (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) (hpos : ∀ a ∈ l, 0 < a) :
+theorem numSYTenum_eq_dimHLF (l : List ℕ) (hl : List.Pairwise (· ≥ ·) l) (hpos : ∀ a ∈ l, 0 < a) :
     numSYTenum l = dimHLF l :=
   numSYTenum_eq_dimHLF_gnw l hl hpos
 

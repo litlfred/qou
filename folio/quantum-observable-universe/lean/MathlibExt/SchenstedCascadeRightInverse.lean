@@ -70,7 +70,7 @@ theorem rowInsert_of_forall_le : ∀ (r : List ℕ) (x : ℕ), (∀ a ∈ r, a �
 
 /-- Everything before the last entry of a sorted row is `≤` it.
 
-`List.sorted_append` does not exist at this Mathlib pin; `List.Sorted` unfolds to `List.Pairwise`,
+`List.pairwise_append` does not exist at this Mathlib pin; `List.Pairwise` unfolds to `List.Pairwise`,
 so `List.pairwise_append` is the lemma that applies. -/
 theorem dropLast_le_getLast {r : List ℕ} (hs : r.Sorted (· ≤ ·)) (h : r ≠ []) :
     ∀ a ∈ r.dropLast, a ≤ r.getLast h := by

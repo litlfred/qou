@@ -155,7 +155,7 @@ theorem expH_mul_expH_neg (K : HurwitzSeries R) : expH K * expH (-K) = 1 := by
   rw [← expH_add, add_neg_cancel, expH_zero]
 
 theorem isUnit_expH (K : HurwitzSeries R) : IsUnit (expH K) :=
-  isUnit_of_mul_eq_one _ _ (expH_mul_expH_neg K)
+  IsUnit.of_mul_eq_one _ (expH_mul_expH_neg K)
 
 /-- The scalar case: `exp (a · u)` is `Σ aⁿ u^[n]`, i.e. Mathlib-free `expDPScaled a`. -/
 theorem expH_C_mul_dpGamma_one (a : R) : expH (C a * dpGamma 1) = expDPScaled a := by

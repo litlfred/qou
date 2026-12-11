@@ -58,7 +58,7 @@ open Polynomial Matrix
 /-- A right inverse is the `Ring.inverse` (commutative monoid with zero). -/
 theorem ringInverse_eq_of_mul_eq_one {R : Type*} [CommRing R] {a b : R} (h : a * b = 1) :
     Ring.inverse a = b := by
-  have hu : IsUnit a := isUnit_of_mul_eq_one a b h
+  have hu : IsUnit a := IsUnit.of_mul_eq_one (a := a) b h
   calc Ring.inverse a = Ring.inverse a * (a * b) := by rw [h, mul_one]
     _ = b := by rw [← mul_assoc, Ring.inverse_mul_cancel _ hu, one_mul]
 

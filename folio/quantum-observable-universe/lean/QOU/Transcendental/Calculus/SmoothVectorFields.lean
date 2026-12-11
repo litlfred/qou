@@ -2,8 +2,8 @@ import QOU.Core.LieDerivativeFunctionLinear
 import Mathlib.Analysis.Calculus.VectorField
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Analysis.Calculus.DifferentialForm.Basic
-import Mathlib.Analysis.NormedSpace.Alternating.Curry
-import Mathlib.Analysis.NormedSpace.Alternating.Uncurry.Fin
+import Mathlib.Analysis.Normed.Module.Alternating.Curry
+import Mathlib.Analysis.Normed.Module.Alternating.Uncurry.Fin
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 /-!

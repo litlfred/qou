@@ -585,7 +585,7 @@ noncomputable def tetBoundaryLog (R : Type*) [CommRing R] [Algebra ℚ R] : Powe
 /-- **3D-Bulk → 2D-Boundary Hamilton–Jacobi Generating Identity (`dS_bulk = ln z'' d ln z`):**
 `X · d/dX (-Li₂(X)) = ln(1 - X)` in `PowerSeries R` over every `ℚ`-algebra `R`. -/
 theorem eulerDeriv_tetBulkDilog (R : Type*) [CommRing R] [Algebra ℚ R] :
-    X * d⁄dX R (tetBulkDilog R) = tetBoundaryLog R := by
+    X * d⁄dX (tetBulkDilog R) = tetBoundaryLog R := by
   ext (_ | m)
   · simp [tetBoundaryLog]
   · rw [mul_comm, coeff_succ_mul_X, coeff_derivative, tetBulkDilog, tetBoundaryLog,
@@ -605,7 +605,7 @@ theorem eulerDeriv_tetBulkDilog (R : Type*) [CommRing R] [Algebra ℚ R] :
 
 /-- Differential form of the 2D boundary locus `z'' = 1 - z⁻¹` (`(1 - X) · d/dX ln(1 - X) = -1`). -/
 theorem one_sub_X_mul_deriv_tetBoundaryLog (R : Type*) [CommRing R] [Algebra ℚ R] :
-    (1 - X) * d⁄dX R (tetBoundaryLog R) = -1 := by
+    (1 - X) * d⁄dX (tetBoundaryLog R) = -1 := by
   ext (_ | m)
   · rw [sub_mul, one_mul, map_sub, mul_comm X, coeff_zero_mul_X, sub_zero, coeff_derivative,
       tetBoundaryLog, coeff_mk]

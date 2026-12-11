@@ -102,7 +102,7 @@ theorem sorted_getElem_le_iff :
   | cons a t ih =>
       intro hs x r hr
       have hst : t.Sorted (· < ·) := hs.of_cons
-      have hlt : ∀ y ∈ t, a < y := fun y hy => (List.sorted_cons.mp hs).1 y hy
+      have hlt : ∀ y ∈ t, a < y := fun y hy => (List.pairwise_cons.mp hs).1 y hy
       by_cases hax : a ≤ x
       · simp only [List.filter_cons, decide_eq_true_eq, if_pos hax, List.length_cons]
         cases r with

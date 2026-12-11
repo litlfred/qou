@@ -250,7 +250,7 @@ theorem atomic_lp_solvable_iff {R : Type*} [CommRing R] (z h : R) :
       α' + β' * z = 1 → α' * (z - h) + β' = 0 → α = α' ∧ β = β') := by
   refine ⟨⟨fun ⟨α, β, e1, e2⟩ => ?_, fun hu => ?_⟩, fun α β α' β' e1 e2 e1' e2' => ?_⟩
   · have hdet : (1 - z ^ 2 + h * z) * α = 1 := by linear_combination e1 - z * e2
-    exact isUnit_of_mul_eq_one _ _ hdet
+    exact IsUnit.of_mul_eq_one _ hdet
   · obtain ⟨u, hu'⟩ := hu.exists_right_inv
     refine ⟨u, -(z - h) * u, ?_, ?_⟩
     · linear_combination hu'

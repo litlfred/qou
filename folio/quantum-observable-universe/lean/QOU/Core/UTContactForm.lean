@@ -44,7 +44,7 @@ theorem contact_volume_ne_zero [Nontrivial K] {y c s : K} (hcs : s ^ 2 + c ^ 2 =
     (c * Ring.inverse y) * (0 - c * Ring.inverse y)
       - (s * Ring.inverse y) * (0 - -(s * Ring.inverse y)) ≠ 0 := by
   rw [contact_volume_coeff hcs, neg_ne_zero]
-  exact ((isUnit_of_mul_eq_one_right y _ (Ring.mul_inverse_cancel y hy)).pow 2).ne_zero
+  exact ((IsUnit.of_mul_eq_one_right y (Ring.mul_inverse_cancel y hy)).pow 2).ne_zero
 
 /-- **`α(R) = 1`** for the geodesic spray `R = (y c, y s, −c)`. -/
 theorem reeb_alpha_eq_one {y c s : K} (hcs : s ^ 2 + c ^ 2 = 1) (hy : IsUnit y) :

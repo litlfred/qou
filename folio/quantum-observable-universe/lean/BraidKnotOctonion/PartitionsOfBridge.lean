@@ -59,7 +59,7 @@ theorem mem_partsFuel_sound {f : ℕ} : ∀ {t cap : ℕ} {l : List ℕ}, l ∈ 
       have hpcap : min cap (t + 1) - i ≤ cap := by omega
       have hpt : min cap (t + 1) - i ≤ t + 1 := by omega
       refine ⟨?_, ?_, ?_⟩
-      · rw [List.sorted_cons]
+      · rw [List.pairwise_cons]
         exact ⟨fun b hb => (hbound b hb).2, hsort⟩
       · intro a ha
         rcases List.mem_cons.mp ha with rfl | ha
@@ -118,8 +118,8 @@ theorem mem_partsFuel_complete {f : ℕ} : ∀ {t cap : ℕ} {l : List ℕ},
         have := le_sum_of_mem (l := p :: tail) (a := p) (by simp)
         omega
       have hplimit : p ≤ min cap (t + 1) := le_min hpcap hpt
-      have hsorttail : tail.Sorted (· ≥ ·) := (List.sorted_cons.mp hsort).2
-      have hheadge : ∀ b ∈ tail, b ≤ p := fun b hb => (List.sorted_cons.mp hsort).1 b hb
+      have hsorttail : tail.Sorted (· ≥ ·) := (List.pairwise_cons.mp hsort).2
+      have hheadge : ∀ b ∈ tail, b ≤ p := fun b hb => (List.pairwise_cons.mp hsort).1 b hb
       refine ⟨min cap (t + 1) - p, by omega, tail, ?_, ?_⟩
       · have hcancel : min cap (t + 1) - (min cap (t + 1) - p) = p := by omega
         rw [hcancel]

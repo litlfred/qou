@@ -1,6 +1,5 @@
 import QOU.MassTheory.GammaGammaStageLadderAlg
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev
-
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic
 /-!
 # `GammaGammaStageLadder`, step 1 of 9: `trace_pow_eq_two_cos`
 

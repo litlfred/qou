@@ -1,8 +1,7 @@
 import QOU.Transcendental.QCalculus.LocalUniformLimitEntire
 import QOU.Transcendental.QCalculus.PhiBProdMeromorphic
 import QOU.Transcendental.QCalculus.PhiBProd
-import Mathlib.Analysis.NormedSpace.MultipliableUniformlyOn
-
+import Mathlib.Analysis.Normed.Module.MultipliableUniformlyOn
 /-!
 # `PhiBProdProductConvergence`, step 1 of 7: `tendstoLocallyUniformlyOn_prod_one_add_exp`
 

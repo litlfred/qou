@@ -1,7 +1,7 @@
 import HeckeTemperleyLieb.TLSpinChainMarkovTrace
 import QOU.Observations.QCltMarkovShift
 import QOU.Transcendental.Observations.QCltMarkovSpectralMeasure
-import Mathlib.LinearAlgebra.Matrix.Spectrum
+import Mathlib.Analysis.Matrix.Spectrum
 import QOU.Core.MatrixPolynomialConj
 
 /-!

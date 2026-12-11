@@ -80,7 +80,7 @@ class SurrealBase (K : Type u) extends Field K, LinearOrder K, IsStrictOrderedRi
     `[SurrealField K]`. -/
 class BirthdayField (K : Type u) extends SurrealBase K where
   /-- A birthday function, constrained here only from above. -/
-  birthday : K → Ordinal
+  birthday : K → Ordinal.{v}
   /-- The birthday of zero is zero. -/
   birthday_zero : birthday 0 = 0
   /-- The birthday of one is one. -/
@@ -130,7 +130,7 @@ class BirthdayField (K : Type u) extends SurrealBase K where
 
     -- Ref: [conway1976] Ch. 2, Theorem 11 (simplicity)
     -- Ref: [ehrlich2012] §3 (s-hierarchical ordered structures) -/
-class SurrealField (K : Type u) extends BirthdayField K where
+class SurrealField (K : Type u) extends BirthdayField.{u, v} K where
   /-- Conway: the natural number `n` is born on day `n`. -/
   birthday_natCast : ∀ n : ℕ, birthday ((n : ℕ) : K) = (n : Ordinal)
   /-- **Conway simplicity.**  For `x ≠ z`: if every `y` born before `x` lies on the same
@@ -141,7 +141,7 @@ class SurrealField (K : Type u) extends BirthdayField K where
 
 /-- Coerce a real into a `SurrealBase` field. -/
 instance (K : Type u) [SurrealBase K] : Coe ℝ K :=
-  ⟨SurrealBase.ofReal⟩
+  ⟨SurrealBase.ofReal (K := K)⟩
 
 /-- Every `SurrealBase K` is canonically an `Algebra ℝ K` via the
     `ofReal` ring homomorphism.  This unlocks Mathlib's

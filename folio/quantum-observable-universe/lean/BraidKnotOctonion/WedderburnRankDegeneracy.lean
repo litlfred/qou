@@ -169,7 +169,7 @@ def lam0 (n : ℕ) : Partition n where
     rw [List.eq_of_mem_replicate hp]
     norm_num
   decreasing := by
-    simp [List.Sorted, List.pairwise_replicate]
+    simp [List.Pairwise, List.pairwise_replicate]
 
 open Classical in
 /-- **The degenerate Wedderburn decomposition, at every `n`.**

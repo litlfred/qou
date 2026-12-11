@@ -64,7 +64,7 @@ theorem countLt_getD : ∀ (row : List ℕ), row.Sorted (· < ·) → ∀ (c : �
     countLt row (row.getD c 0) = c
   | [], _, c, hc => by simp at hc
   | a :: t, hs, 0, _ => by
-      rw [List.sorted_cons] at hs
+      rw [List.pairwise_cons] at hs
       simp only [List.getD_cons_zero]
       rw [countLt_cons, if_neg (lt_irrefl a)]
       simp only [Nat.add_zero, countLt]
@@ -75,7 +75,7 @@ theorem countLt_getD : ∀ (row : List ℕ), row.Sorted (· < ·) → ∀ (c : �
         simp only [decide_eq_true_eq, Nat.not_lt]
         exact le_of_lt (hs.1 b hb)
   | a :: t, hs, c + 1, hc => by
-      rw [List.sorted_cons] at hs
+      rw [List.pairwise_cons] at hs
       simp only [List.getD_cons_succ]
       have hct : c < t.length := by simpa using hc
       have hmem : t.getD c 0 ∈ t := getD_mem hct
@@ -86,12 +86,12 @@ theorem lt_countLt_of_getD_lt : ∀ (row : List ℕ), row.Sorted (· < ·) → �
     c < row.length → row.getD c 0 < k → c < countLt row k
   | [], _, c, _, hc, _ => by simp at hc
   | a :: t, hs, 0, k, _, hlt => by
-      rw [List.sorted_cons] at hs
+      rw [List.pairwise_cons] at hs
       simp only [List.getD_cons_zero] at hlt
       rw [countLt_cons, if_pos hlt]
       omega
   | a :: t, hs, c + 1, k, hc, hlt => by
-      rw [List.sorted_cons] at hs
+      rw [List.pairwise_cons] at hs
       simp only [List.getD_cons_succ] at hlt
       have hct : c < t.length := by simpa using hc
       have hmem : t.getD c 0 ∈ t := getD_mem hct
@@ -146,7 +146,7 @@ theorem countLt_lt_length_and_getD : ∀ (row : List ℕ), row.Sorted (· < ·) 
     countLt row k < row.length ∧ row.getD (countLt row k) 0 = k
   | [], _, k, hk => by simp at hk
   | a :: t, hs, k, hk => by
-      rw [List.sorted_cons] at hs
+      rw [List.pairwise_cons] at hs
       rcases List.mem_cons.mp hk with rfl | hkt
       · have h0 : countLt (k :: t) k = 0 := by
           rw [countLt_cons, if_neg (lt_irrefl k),

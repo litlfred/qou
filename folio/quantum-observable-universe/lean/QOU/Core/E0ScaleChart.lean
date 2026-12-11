@@ -191,7 +191,7 @@ theorem hbar_sq_ne_e0Weight {q : R} (hq : 1 < q) : hbar q ^ 2 ≠ e0Weight q := 
       nlinarith
   · rw [hbar, Ring.inverse_non_unit _ hu, sub_zero, one_pow]
     intro h
-    exact hu (isUnit_of_mul_eq_one q (q - 1) h.symm)
+    exact hu (IsUnit.of_mul_eq_one (a := q) (q - 1) h.symm)
 
 /-- At every `q > 1`, `ℏ_q² ≠ q(q−1)(1−ℏ_q²)`. -/
 theorem hbar_sq_ne_e0TowerWeight {q : R} (hq : 1 < q) : hbar q ^ 2 ≠ e0TowerWeight q := by

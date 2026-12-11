@@ -59,7 +59,7 @@ noncomputable def negPolylog (k : ℕ) : K⟦X⟧ :=
 omit [CharZero K] in
 /-- `Li_{−(k+1)} = X · d/dX Li_{−k}`: the operator `q d/dq` lowers the index by one. -/
 theorem negPolylog_succ (k : ℕ) :
-    negPolylog K (k + 1) = X * d⁄dX K (negPolylog K k) := by
+    negPolylog K (k + 1) = X * d⁄dX (negPolylog K k) := by
   ext n
   cases n with
   | zero => simp [negPolylog]
@@ -94,7 +94,7 @@ theorem negPolylog_rational (k : ℕ) :
 noncomputable def expNeg : K⟦X⟧ := evalNegHom (exp K)
 
 /-- `d/dh e^{−h} = −e^{−h}` for formal series. -/
-theorem derivative_expNeg : d⁄dX K (expNeg K) = -expNeg K := by
+theorem derivative_expNeg : d⁄dX (expNeg K) = -expNeg K := by
   ext n
   simp only [expNeg, evalNegHom, coeff_derivative, coeff_rescale, coeff_exp, map_neg,
     one_div, Nat.factorial_succ, Nat.cast_mul, pow_succ]
@@ -111,7 +111,7 @@ series: `G_0 = h/(e^h − 1)` (Mathlib `bernoulliPowerSeries`) and
 `tower_eulerian` shows it is `h^{k+1} e^{−h} A_k(e^{−h}) / (1 − e^{−h})^{k+1}`. -/
 noncomputable def tower : ℕ → K⟦X⟧
   | 0 => bernoulliPowerSeries K
-  | k + 1 => ((k : K⟦X⟧) + 1) * tower k - X * d⁄dX K (tower k)
+  | k + 1 => ((k : K⟦X⟧) + 1) * tower k - X * d⁄dX (tower k)
 
 /-- The coefficient of `h^m` in `G_k` is `∏_{j<k} (j + 1 − m)` times that of `G_0`. -/
 theorem coeff_tower (k m : ℕ) :
@@ -119,11 +119,11 @@ theorem coeff_tower (k m : ℕ) :
   induction k with
   | zero => simp
   | succ k ih =>
-    have hX : coeff m (X * d⁄dX K (tower K k)) = (m : K) * coeff m (tower K k) := by
+    have hX : coeff m (X * d⁄dX (tower K k)) = (m : K) * coeff m (tower K k) := by
       rcases m with _ | m
       · simp
       · rw [coeff_succ_X_mul, coeff_derivative]; push_cast; ring
-    have ht : tower K (k + 1) = ((k : K⟦X⟧) + 1) * tower K k - X * d⁄dX K (tower K k) := rfl
+    have ht : tower K (k + 1) = ((k : K⟦X⟧) + 1) * tower K k - X * d⁄dX (tower K k) := rfl
     rw [ht, map_sub, hX, Finset.prod_range_succ]
     have hc : coeff m (((k : K⟦X⟧) + 1) * tower K k) = ((k : K) + 1) * coeff m (tower K k) := by
       rw [show ((k : K⟦X⟧) + 1) = C ((k : K) + 1) by simp, coeff_C_mul]
@@ -175,7 +175,7 @@ theorem tower_eulerian (k : ℕ) :
     simp only [Derivation.leibniz, Derivation.leibniz_pow, map_sub, Derivation.map_one_eq_zero,
       derivative_X, smul_eq_mul, nsmul_eq_mul, Derivation.map_aeval, derivative_expNeg,
       Nat.add_sub_cancel, Nat.cast_add, Nat.cast_one] at h
-    have ht : tower K (k + 1) = ((k : K⟦X⟧) + 1) * tower K k - X * d⁄dX K (tower K k) := rfl
+    have ht : tower K (k + 1) = ((k : K⟦X⟧) + 1) * tower K k - X * d⁄dX (tower K k) := rfl
     rw [ht, eulerianNum]
     simp only [map_add, map_mul, map_sub, map_one, Polynomial.aeval_X,
       map_natCast]
@@ -272,14 +272,14 @@ noncomputable def twistExp (z : K) : K⟦X⟧ := C z * expNeg K
 theorem constantCoeff_expNeg : constantCoeff (expNeg K) = 1 := by
   simp [expNeg, evalNegHom, ← coeff_zero_eq_constantCoeff, coeff_rescale]
 
-theorem derivative_twistExp (z : K) : d⁄dX K (twistExp K z) = -twistExp K z := by
+theorem derivative_twistExp (z : K) : d⁄dX (twistExp K z) = -twistExp K z := by
   simp [twistExp, Derivation.leibniz, derivative_expNeg, derivative_C]
 
 /-- `Li_{−k}(z e^{−h})` as a power series in `h`, for `z ≠ 1`:
 `Li_0 = y/(1 − y)` with `y = z e^{−h}`, and `Li_{−(k+1)} = −d/dh Li_{−k}`. -/
 noncomputable def twistLi (z : K) : ℕ → K⟦X⟧
   | 0 => twistExp K z * (1 - twistExp K z)⁻¹
-  | k + 1 => -d⁄dX K (twistLi z k)
+  | k + 1 => -d⁄dX (twistLi z k)
 
 theorem constantCoeff_one_sub_twistExp (z : K) :
     constantCoeff (1 - twistExp K z) = 1 - z := by
@@ -302,7 +302,7 @@ theorem twistLi_eulerian (z : K) (hz : z ≠ 1) (k : ℕ) :
     simp only [Derivation.leibniz, Derivation.leibniz_pow, map_sub, Derivation.map_one_eq_zero,
       derivative_twistExp, smul_eq_mul, nsmul_eq_mul, Derivation.map_aeval,
       Nat.add_sub_cancel, Nat.cast_add, Nat.cast_one] at h
-    have ht : twistLi K z (k + 1) = -d⁄dX K (twistLi K z k) := rfl
+    have ht : twistLi K z (k + 1) = -d⁄dX (twistLi K z k) := rfl
     rw [ht, eulerianNum]
     simp only [map_add, map_mul, map_sub, map_one, Polynomial.aeval_X, map_natCast]
     linear_combination (-(1 - twistExp K z)) * h
@@ -327,7 +327,7 @@ theorem constantCoeff_twistLi (z : K) (hz : z ≠ 1) (k : ℕ) :
 omit [CharZero K] in
 /-- `d/dh (G(c h)) = c · G'(c h)`. -/
 theorem derivative_rescale (c : K) (f : K⟦X⟧) :
-    d⁄dX K (rescale c f) = C c * rescale c (d⁄dX K f) := by
+    d⁄dX (rescale c f) = C c * rescale c (d⁄dX f) := by
   ext n
   simp only [coeff_derivative, coeff_rescale, coeff_C_mul]
   ring
@@ -335,7 +335,7 @@ theorem derivative_rescale (c : K) (f : K⟦X⟧) :
 omit [CharZero K] in
 /-- `h · d/dh` commutes with `h ↦ c h`. -/
 theorem rescale_X_mul_derivative (c : K) (f : K⟦X⟧) :
-    rescale c (X * d⁄dX K f) = X * d⁄dX K (rescale c f) := by
+    rescale c (X * d⁄dX f) = X * d⁄dX (rescale c f) := by
   rw [map_mul, rescale_X, derivative_rescale]
   ring
 
@@ -435,9 +435,9 @@ theorem distSum_zero (N : ℕ) (ζ : K) (hN : 0 < N) (hζ : IsPrimitiveRoot ζ N
     - X * hP0
 /-- `h^{k+2}(−d/dh)(h^{−(k+1)} H) = (k+1) H − h H'`: the recursion of `tower`. -/
 theorem distSum_succ (N : ℕ) (ζ : K) (k : ℕ) :
-    distSum K N ζ (k + 1) = ((k : K⟦X⟧) + 1) * distSum K N ζ k - X * d⁄dX K (distSum K N ζ k) := by
+    distSum K N ζ (k + 1) = ((k : K⟦X⟧) + 1) * distSum K N ζ k - X * d⁄dX (distSum K N ζ k) := by
   have hT : ∑ a ∈ Finset.Ico 1 N, twistLi K (ζ ^ a) (k + 1) =
-      -d⁄dX K (∑ a ∈ Finset.Ico 1 N, twistLi K (ζ ^ a) k) := by
+      -d⁄dX (∑ a ∈ Finset.Ico 1 N, twistLi K (ζ ^ a) k) := by
     rw [map_sum, ← Finset.sum_neg_distrib]; rfl
   simp only [distSum, hT, Derivation.leibniz, Derivation.leibniz_pow, derivative_X,
     smul_eq_mul, nsmul_eq_mul, Nat.add_sub_cancel, Nat.cast_add, Nat.cast_one]
@@ -446,8 +446,8 @@ theorem distSum_succ (N : ℕ) (ζ : K) (k : ℕ) :
 /-- `Δ_k = G_k(Nh) − G_k(h)` obeys the same recursion. -/
 theorem rescale_tower_succ (c : K) (k : ℕ) :
     rescale c (tower K (k + 1)) =
-      ((k : K⟦X⟧) + 1) * rescale c (tower K k) - X * d⁄dX K (rescale c (tower K k)) := by
-  have ht : tower K (k + 1) = ((k : K⟦X⟧) + 1) * tower K k - X * d⁄dX K (tower K k) := rfl
+      ((k : K⟦X⟧) + 1) * rescale c (tower K k) - X * d⁄dX (rescale c (tower K k)) := by
+  have ht : tower K (k + 1) = ((k : K⟦X⟧) + 1) * tower K k - X * d⁄dX (tower K k) := rfl
   rw [ht, map_sub, map_mul, rescale_X_mul_derivative, map_add, map_natCast, map_one]
 
 /-- **The tower identity.** For every `k`,
@@ -458,7 +458,7 @@ theorem distSum_eq (N : ℕ) (ζ : K) (hN : 0 < N) (hζ : IsPrimitiveRoot ζ N) 
   | zero => exact distSum_zero K N ζ hN hζ
   | succ k ih =>
     rw [distSum_succ, ih, rescale_tower_succ]
-    have ht : tower K (k + 1) = ((k : K⟦X⟧) + 1) * tower K k - X * d⁄dX K (tower K k) := rfl
+    have ht : tower K (k + 1) = ((k : K⟦X⟧) + 1) * tower K k - X * d⁄dX (tower K k) := rfl
     rw [ht, map_sub]
     ring
 

@@ -68,7 +68,7 @@ theorem rowInsert_rowUninsert : ∀ (r : List ℕ), r.Sorted (· ≤ ·) → ∀
     (rowUninsert r y).2 = some z → rowInsert (rowUninsert r y).1 z = (r, some y)
   | [], _, y, z, hz => by simp at hz
   | a :: r, hs, y, z, hz => by
-      rw [List.sorted_cons] at hs
+      rw [List.pairwise_cons] at hs
       obtain ⟨hle, hsr⟩ := hs
       rcases hr : rowUninsert r y with ⟨r'', w⟩
       cases w with

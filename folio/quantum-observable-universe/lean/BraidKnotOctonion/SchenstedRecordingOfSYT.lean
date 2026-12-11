@@ -143,7 +143,7 @@ theorem unshiftT_rows_strict {Q : List (List ℕ)} (hs : ∀ row ∈ Q, row.Sort
   intro row hrow
   simp only [unshiftT, List.mem_map] at hrow
   obtain ⟨r, hr, rfl⟩ := hrow
-  rw [List.Sorted, List.pairwise_map]
+  rw [List.Pairwise, List.pairwise_map]
   refine (hs r hr).imp_of_mem (fun {a b} ha _ hab => ?_)
   have := hpos a (List.mem_flatten.mpr ⟨r, hr, ha⟩)
   omega

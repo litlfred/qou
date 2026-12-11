@@ -87,7 +87,7 @@ theorem staircaseList_sorted (k : ℕ) :
   induction k with
   | zero      => simp [staircaseList]
   | succ k ih =>
-    rw [staircaseList, List.sorted_cons]
+    rw [staircaseList, List.pairwise_cons]
     refine ⟨?_, ih⟩
     intro p hp
     -- Every p ∈ staircaseList k is ≤ k ≤ k+1

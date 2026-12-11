@@ -58,7 +58,7 @@ theorem isUnit_mobius {z : R} (hz : IsUnit z) (hz1 : IsUnit (1 - z)) :
     IsUnit (1 - Ring.inverse z) := by
   have hzi : z * Ring.inverse z = 1 := Ring.mul_inverse_cancel z hz
   have h1 : (1 - z) * Ring.inverse (1 - z) = 1 := Ring.mul_inverse_cancel _ hz1
-  refine isUnit_of_mul_eq_one _ (-(Ring.inverse (1 - z) * z)) ?_
+  refine IsUnit.of_mul_eq_one (-(Ring.inverse (1 - z) * z)) ?_
   linear_combination Ring.inverse (1 - z) * hzi + h1
 
 /-- Under `w = 1 − z⁻¹`, the third shape parameter returns `(1 − z)⁻¹`. -/
@@ -74,6 +74,6 @@ theorem one_sub_inverse_mobius {z : R} (hz : IsUnit z) (hz1 : IsUnit (1 - z)) :
 theorem isUnit_one_sub_mobius {z : R} (hz : IsUnit z) :
     IsUnit (1 - (1 - Ring.inverse z)) := by
   rw [one_sub_mobius]
-  exact isUnit_of_mul_eq_one _ z (Ring.inverse_mul_cancel z hz)
+  exact IsUnit.of_mul_eq_one z (Ring.inverse_mul_cancel z hz)
 
 end QOU.Core.IdealTetrahedronShapeCycle

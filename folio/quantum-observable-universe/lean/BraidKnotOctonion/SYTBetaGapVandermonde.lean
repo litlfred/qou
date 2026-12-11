@@ -74,7 +74,7 @@ theorem betaGapProdF_drop_eq (f : ℕ → M) (l : List ℕ) (i : ℕ) :
 `β_i − β_j = (l[i] − l[j]) + (j − i)` for `j > i`, and the recursion's `a + (k+1) − t[k]` is exactly
 that with `j = i+1+k`.  Needs `l[j] ≤ l[i]`, i.e. that `l` is weakly decreasing — without it the two
 truncated subtractions part company. -/
-theorem betaGap_eq_betaNum_sub (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) (i k : ℕ)
+theorem betaGap_eq_betaNum_sub (l : List ℕ) (hl : List.Pairwise (· ≥ ·) l) (i k : ℕ)
     (h : i + 1 + k < l.length) :
     l.getD i 0 + (k + 1) - l.getD (i + 1 + k) 0 = betaNum l i - betaNum l (i + 1 + k) := by
   have hanti : l.getD (i + 1 + k) 0 ≤ l.getD i 0 :=
@@ -83,7 +83,7 @@ theorem betaGap_eq_betaNum_sub (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) (
   omega
 
 /-- **The β-gap product in Vandermonde pair form.** -/
-theorem prod_betaGapProdF_eq_pair_prod (f : ℕ → M) (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) :
+theorem prod_betaGapProdF_eq_pair_prod (f : ℕ → M) (l : List ℕ) (hl : List.Pairwise (· ≥ ·) l) :
     ((List.range l.length).map
         (fun i => betaGapProdF f (l.getD i 0) (l.drop (i + 1)))).prod
       = ∏ i ∈ Finset.range l.length, ∏ k ∈ Finset.range (l.length - (i + 1)),
@@ -99,7 +99,7 @@ theorem prod_betaGapProdF_eq_pair_prod (f : ℕ → M) (l : List ℕ) (hl : List
 /-- **The divisor-free FRT hook product with a Vandermonde denominator, any commutative monoid.**
 
 `∏_c f(h_λ(c)) · ∏_{i<j} f(β_i − β_j) = ∏_i descFactF f β_i`. -/
-theorem prodHooksF_mul_pair_prod (f : ℕ → M) (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) :
+theorem prodHooksF_mul_pair_prod (f : ℕ → M) (l : List ℕ) (hl : List.Pairwise (· ≥ ·) l) :
     prodHooksF f l *
         (∏ i ∈ Finset.range l.length, ∏ k ∈ Finset.range (l.length - (i + 1)),
           f (betaNum l i - betaNum l (i + 1 + k)))
@@ -116,7 +116,7 @@ This is the hook-length input that
 `QOU.Mathlib.LagrangeCoeffSum.sum_eq_bracket_mul_of_qratio_scaling` needs, cleared of division.
 With `x_i = Q^{β_i}` the middle factor is `∏_{i<j}(x_i − x_j)` up to the monomial `∏_{i<j} x_j`. -/
 theorem prodHooksF_one_sub_pow_pair {R : Type*} [CommRing R] (Q : R) (l : List ℕ)
-    (hl : List.Sorted (· ≥ ·) l) :
+    (hl : List.Pairwise (· ≥ ·) l) :
     prodHooksF (fun n => 1 - Q ^ n) l *
         (∏ i ∈ Finset.range l.length, ∏ k ∈ Finset.range (l.length - (i + 1)),
           (1 - Q ^ (betaNum l i - betaNum l (i + 1 + k))))

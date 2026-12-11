@@ -1,4 +1,4 @@
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic
 import Mathlib.NumberTheory.Niven
 import Mathlib.Data.Nat.Factorial.BigOperators
 import QOU.Core.HornAlgebraicRepack

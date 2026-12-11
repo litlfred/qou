@@ -3,7 +3,7 @@ Copyright (c) 2026 Carl Leitner. All rights reserved.
 Released under CC BY 4.0 license as described in the file LICENSE.
 -/
 import Mathlib.RingTheory.PowerSeries.Basic
-import Mathlib.Algebra.Polynomial.Degree.Definitions
+import Mathlib.Algebra.Polynomial.Degree.Defs
 import Mathlib.Tactic.Linarith
 
 /-!

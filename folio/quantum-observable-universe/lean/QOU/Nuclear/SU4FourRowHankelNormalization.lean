@@ -76,7 +76,7 @@ def toList {n : ℕ} (p : FourRowPartition n) : List ℕ :=
   [p.lam1, p.lam2, p.lam3, p.lam4]
 
 theorem toList_sorted {n : ℕ} (p : FourRowPartition n) :
-    List.Sorted (· ≥ ·) p.toList := by
+    List.Pairwise (· ≥ ·) p.toList := by
   simp [toList, p.h12, p.h23, p.h34, le_trans p.h23 p.h12,
     le_trans p.h34 p.h23, le_trans p.h34 (le_trans p.h23 p.h12)]
 

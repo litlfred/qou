@@ -1,7 +1,7 @@
 import QOU.Transcendental.BraidKnotOctonion.LobachevskyDerivative
 import QOU.Transcendental.BraidKnotOctonion.LobachevskyMaximum
-import Mathlib.Analysis.SpecialFunctions.Integrals.LogTrigonometric
-
+import Mathlib.Analysis.SpecialFunctions.Integrability.Log
+import Mathlib.Analysis.SpecialFunctions.Integrals.Log
 /-!
 # `OrthoschemeBaseIntegral`, step 1 of 12: `measure_sin_eq_zero`
 

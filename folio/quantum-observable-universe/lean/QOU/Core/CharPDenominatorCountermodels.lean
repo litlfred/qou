@@ -106,7 +106,7 @@ theorem no_universal_inverse_of_countermodel {S : Type} [CommRing S] [Nontrivial
     exact not_isUnit_zero
   refine ⟨hnot, fun hall => hnot (hall I₀), ?_⟩
   rintro ⟨G, hG⟩
-  exact hnot (isUnit_of_mul_eq_one (D I₀) (G I₀) (hG I₀))
+  exact hnot (IsUnit.of_mul_eq_one (a := (D I₀)) (G I₀) (hG I₀))
 
 /-- **Dual Positive Gate (`universal_unit_ne_zero_at_point`):**
 Any expression `U` that lifts to a unit at every `QouUniversalInput R` is guaranteed to be

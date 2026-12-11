@@ -26,7 +26,7 @@ namespace QOU.BraidsAndKnots
 /-- **Geometric-chirality leg, UNCONDITIONAL for all `n`.**  Discharges `(†)` via
     `aStat_eq_sumChoose2_conjugate` (`nStatList` is defeq to `aStat`), removing the
     `n ≤ 5` restriction of `parity_eq_w0_sign_of_nStat_eq_sumChoose2`. -/
-theorem parity_eq_w0_sign_general (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) :
+theorem parity_eq_w0_sign_general (l : List ℕ) (hl : List.Pairwise (· ≥ ·) l) :
     deltaSignParity (nStatList l) = (-1 : ℤ) ^ (sumChoose2 (conjugate l)) := by
   have hdagger : nStatList l = sumChoose2 (conjugate l) :=
     aStat_eq_sumChoose2_conjugate l hl
@@ -39,7 +39,7 @@ theorem parity_eq_w0_sign_general (l : List ℕ) (hl : List.Sorted (· ≥ ·) l
     `(-1)^{Σ_i C(λ'_i,2)}` (the **sign**) — with no `n ≤ 5` restriction on either
     leg. -/
 theorem dtEuler_eq_deltaLambda_unconditional
-    (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) (d : ℕ) :
+    (l : List ℕ) (hl : List.Pairwise (· ≥ ·) l) (d : ℕ) :
     dtEulerG (nStatList l) d = deltaLambdaG (nStatList l) d
       ∧ deltaSignParity (nStatList l) = (-1 : ℤ) ^ (sumChoose2 (conjugate l)) :=
   ⟨dtEulerG_eq_deltaLambdaG (nStatList l) d, parity_eq_w0_sign_general l hl⟩

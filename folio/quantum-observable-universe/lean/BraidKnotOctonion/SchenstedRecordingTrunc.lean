@@ -108,7 +108,7 @@ theorem filter_lt_succ_mem : ∀ (row : List ℕ), row.Sorted (· < ·) → ∀ 
     row.filter (· < t + 1) = row.filter (· < t) ++ [t]
   | [], _, t, h => by simp at h
   | a :: rest, hs, t, h => by
-      rw [List.sorted_cons] at hs
+      rw [List.pairwise_cons] at hs
       rw [List.mem_cons] at h
       rcases h with rfl | h
       · have h1 : rest.filter (· < t + 1) = [] :=

@@ -114,7 +114,7 @@ abbrev PreBloch (F : Type*) [CommRing F] [Nontrivial F] [DecidableEq F] :=
 private theorem isUnit_iff_of_isField (hF : IsField F) {z : F} : IsUnit z ↔ z ≠ 0 := by
   refine ⟨IsUnit.ne_zero, fun hz => ?_⟩
   obtain ⟨w, hw⟩ := hF.mul_inv_cancel hz
-  exact isUnit_of_mul_eq_one _ _ hw
+  exact IsUnit.of_mul_eq_one _ hw
 
 /-- Over a field, the generator is the field generator: live exactly off `{0, 1}`. -/
 theorem gen_eq_of_isField (hF : IsField F) (z : F) :
@@ -195,7 +195,7 @@ theorem fiveArgs_admissible {x y : F} (h : Admissible x y) :
   have eY := Ring.mul_inverse_cancel y hy0
   have hyi : IsUnit (1 - Ring.inverse y) := by
     have e : 1 - Ring.inverse y = -(1 - y) * Ring.inverse y := by linear_combination -eY
-    rw [e]; exact hy1.neg.mul (isUnit_of_mul_eq_one_right _ _ eY)
+    rw [e]; exact hy1.neg.mul (IsUnit.of_mul_eq_one_right _ eY)
   have eI := Ring.mul_inverse_cancel _ hyi
   have eB := Ring.mul_inverse_cancel _ hy1
   have hxy1 : IsUnit (x * (1 - y)) := hx0.mul hy1
@@ -227,7 +227,7 @@ theorem delta_fiveRel (β : Additive Fˣ →+ Additive Fˣ →+ G)
   have eY := Ring.mul_inverse_cancel y hy0
   have hyi : IsUnit (1 - Ring.inverse y) := by
     have e : 1 - Ring.inverse y = -(1 - y) * Ring.inverse y := by linear_combination -eY
-    rw [e]; exact hy1.neg.mul (isUnit_of_mul_eq_one_right _ _ eY)
+    rw [e]; exact hy1.neg.mul (IsUnit.of_mul_eq_one_right _ eY)
   have eI := Ring.mul_inverse_cancel _ hyi
   have eB := Ring.mul_inverse_cancel _ hy1
   have hxy1 : IsUnit (x * (1 - y)) := hx0.mul hy1
@@ -312,8 +312,8 @@ def BlochGroup (F : Type*) [CommRing F] [Nontrivial F] [DecidableEq F] :
 theorem phi6_facts {ζ : F} (h : ζ ^ 2 - ζ + 1 = 0) :
     IsUnit ζ ∧ IsUnit (1 - ζ) ∧ 1 - ζ = Ring.inverse ζ := by
   have e : ζ * (1 - ζ) = 1 := by linear_combination -h
-  have h0 : IsUnit ζ := isUnit_of_mul_eq_one _ _ e
-  refine ⟨h0, isUnit_of_mul_eq_one_right _ _ e, ?_⟩
+  have h0 : IsUnit ζ := IsUnit.of_mul_eq_one _ e
+  refine ⟨h0, IsUnit.of_mul_eq_one_right _ e, ?_⟩
   calc 1 - ζ = Ring.inverse ζ * (ζ * (1 - ζ)) := by
         rw [← mul_assoc, Ring.inverse_mul_cancel _ h0, one_mul]
     _ = Ring.inverse ζ := by rw [e, mul_one]

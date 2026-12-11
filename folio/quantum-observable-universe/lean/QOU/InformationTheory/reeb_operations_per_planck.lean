@@ -128,7 +128,7 @@ theorem reeb_operations_per_planck_count {R : Type*} [CommRing R] (q qinv : R)
     (hqinv : q * qinv = 1) (hq1 : IsUnit (q - 1)) (n : R) (hn : n * ((q - 1) * qinv) = 1) :
     IsUnit ((q - 1) * qinv) ∧ n * (q - 1) = q ∧ n = q * Ring.inverse (q - 1) ∧
       n = Ring.inverse ((q - 1) * qinv) := by
-  have hh : IsUnit ((q - 1) * qinv) := isUnit_of_mul_eq_one_right _ _ hn
+  have hh : IsUnit ((q - 1) * qinv) := IsUnit.of_mul_eq_one_right _ hn
   have h1 : n * (q - 1) = q := by
     calc n * (q - 1) = n * ((q - 1) * qinv) * q := by
           rw [mul_assoc n, mul_assoc, mul_comm qinv q, hqinv, mul_one]

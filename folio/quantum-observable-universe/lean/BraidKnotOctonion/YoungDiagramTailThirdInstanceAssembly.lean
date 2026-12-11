@@ -29,7 +29,7 @@ open QOU.BraidsAndKnots.SecondMomentKernelVanishes
 
 /-- Family A is a weakly decreasing list when `a ≥ 3`. -/
 theorem sorted_famA (a c : ℕ) (ha : 3 ≤ a) : (a :: 3 :: List.replicate c 1).Sorted (· ≥ ·) := by
-  simp [List.Sorted, List.pairwise_cons, List.pairwise_replicate, List.mem_replicate]
+  simp [List.Pairwise, List.pairwise_cons, List.pairwise_replicate, List.mem_replicate]
   omega
 
 /-- Family A has positive parts. -/
@@ -263,7 +263,7 @@ theorem shapeTerm_col_eq_row (m i : ℕ) (hi : i ≤ m) :
     omega
   have hs : (colShape (m + 6) i).Sorted (· ≥ ·) := by
     rw [hcol]
-    simp [List.Sorted, List.pairwise_cons, List.pairwise_replicate, List.mem_replicate]
+    simp [List.Pairwise, List.pairwise_cons, List.pairwise_replicate, List.mem_replicate]
   have hpos : ∀ x ∈ colShape (m + 6) i, 0 < x := by
     rw [hcol]
     simp [List.mem_replicate]
@@ -375,10 +375,10 @@ theorem shapes_sum_identity (m : ℕ) :
     4 * (((m + 6 : ℕ) : ℤ) - 2) ^ 2 * ((depthTwoShapes (m + 6)).map (shapeTerm (m + 6))).sum
       = 2 * ∑ k ∈ Finset.range (m + 6 + 1), depthTwoTerm (m + 6) k := by
   have hs2 : (2 :: List.replicate (m + 4) 1).Sorted (· ≥ ·) := by
-    simp [List.Sorted, List.pairwise_cons, List.pairwise_replicate, List.mem_replicate]
+    simp [List.Pairwise, List.pairwise_cons, List.pairwise_replicate, List.mem_replicate]
   have hp2 : ∀ x ∈ 2 :: List.replicate (m + 4) 1, 0 < x := by simp [List.mem_replicate]
   have hs22 : (2 :: 2 :: List.replicate (m + 2) 1).Sorted (· ≥ ·) := by
-    simp [List.Sorted, List.pairwise_cons, List.pairwise_replicate, List.mem_replicate]
+    simp [List.Pairwise, List.pairwise_cons, List.pairwise_replicate, List.mem_replicate]
   have hp22 : ∀ x ∈ 2 :: 2 :: List.replicate (m + 2) 1, 0 < x := by simp [List.mem_replicate]
   have e1 : shapeTerm (m + 6) [m + 6 - 1, 1] = shapeTerm (m + 6) (2 :: List.replicate (m + 4) 1) := by
     rw [show m + 6 - 1 = m + 4 + 1 by omega, ← conj_hookTwo, shapeTerm_conj _ _ hs2 hp2]

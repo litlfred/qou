@@ -54,7 +54,7 @@ theorem getD_paddedRowLens (r : ℕ) (μ : YoungDiagram) (i : ℕ) :
   rw [paddedRowLens, getD_append_replicate_zero, getD_rowLens]
 
 theorem sorted_paddedRowLens (r : ℕ) (μ : YoungDiagram) :
-    List.Sorted (· ≥ ·) (paddedRowLens r μ) :=
+    List.Pairwise (· ≥ ·) (paddedRowLens r μ) :=
   sorted_append_replicate_zero μ.rowLens_sorted _
 
 theorem betaNum_paddedRowLens {r : ℕ} {μ : YoungDiagram} (hr : μ.colLen 0 ≤ r) (i : ℕ) :

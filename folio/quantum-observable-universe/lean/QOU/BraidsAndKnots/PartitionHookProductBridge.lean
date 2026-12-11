@@ -58,7 +58,7 @@ theorem colLen_drop (j : ℕ) :
   | l, _, 0 => by simp
   | [], _, _ + 1 => by simp [IdentityI.colLen]
   | a :: t, hl, k + 1 => by
-    obtain ⟨hat, ht⟩ := List.sorted_cons.mp hl
+    obtain ⟨hat, ht⟩ := List.pairwise_cons.mp hl
     rw [List.drop_succ_cons, colLen_drop j t ht k, IdentityI.colLen_cons]
     by_cases h : j < a
     · simp [h]

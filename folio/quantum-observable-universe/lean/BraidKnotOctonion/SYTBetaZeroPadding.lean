@@ -85,9 +85,9 @@ theorem prodHooksF_append_replicate_zero (f : ℕ → M) (l : List ℕ) (m : ℕ
   rw [colLen_append_replicate_zero]
 
 /-- Padding with empty rows preserves weak decrease. -/
-theorem sorted_append_replicate_zero {l : List ℕ} (hl : List.Sorted (· ≥ ·) l) (m : ℕ) :
-    List.Sorted (· ≥ ·) (l ++ List.replicate m 0) := by
-  rw [List.Sorted, List.pairwise_append]
+theorem sorted_append_replicate_zero {l : List ℕ} (hl : List.Pairwise (· ≥ ·) l) (m : ℕ) :
+    List.Pairwise (· ≥ ·) (l ++ List.replicate m 0) := by
+  rw [List.Pairwise, List.pairwise_append]
   refine ⟨hl, ?_, ?_⟩
   · simp [List.pairwise_replicate]
   · intro a _ b hb

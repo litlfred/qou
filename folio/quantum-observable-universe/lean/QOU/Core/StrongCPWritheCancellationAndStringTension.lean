@@ -1244,7 +1244,7 @@ theorem ringZpow_two_mul (q : R) (m : ℤ) : ringZpow q (2 * m) = ringZpow q m *
 /-- With `bar q · q = 1`, bar acts on `q` as the ring inverse and sends `q⁻¹` back to `q`. -/
 theorem bar_eq_inverse_and_bar_inverse {q : R} (hbarq : BarInvolution.bar q * q = 1) :
     BarInvolution.bar q = Ring.inverse q ∧ BarInvolution.bar (Ring.inverse q) = q := by
-  have hu : IsUnit q := isUnit_of_mul_eq_one q _ (by rw [mul_comm]; exact hbarq)
+  have hu : IsUnit q := IsUnit.of_mul_eq_one (a := q) _ (by rw [mul_comm]; exact hbarq)
   have h1 : BarInvolution.bar q = Ring.inverse q := by
     calc BarInvolution.bar q = BarInvolution.bar q * (q * Ring.inverse q) := by
           rw [Ring.mul_inverse_cancel q hu, mul_one]
@@ -1318,7 +1318,7 @@ theorem cpEven_zpow_iff_zero_and_ne_neg_one
     (IsCPEven (ringZpow q m) ↔ m = 0) ∧
     (IsCPEven (ringZpow q m) → ringZpow q m = 1 ∧ ringZpow q m ≠ -1) ∧
     ¬ IsCPEven (ringZpow q (writheWord t29GluonBraidWord)) := by
-  have hu : IsUnit q := isUnit_of_mul_eq_one q _ (by rw [mul_comm]; exact hbarq)
+  have hu : IsUnit q := IsUnit.of_mul_eq_one (a := q) _ (by rw [mul_comm]; exact hbarq)
   have hqi : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel q hu
   have hi_pos : 0 < Ring.inverse q := inverse_pos_of_pos hq_pos hu
   have hi_ne_one : Ring.inverse q ≠ 1 := by

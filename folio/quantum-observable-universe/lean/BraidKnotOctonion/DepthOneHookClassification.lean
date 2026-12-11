@@ -64,13 +64,13 @@ theorem sorted_singleRow (n : ℕ) (hn : 1 ≤ n) : ([n] : List ℕ).Sorted (· 
 /-- The single-column partition `List.replicate n 1` is weakly decreasing. -/
 theorem sorted_singleCol (n : ℕ) : (List.replicate n 1).Sorted (· ≥ ·) := by
   cases n with
-  | zero => exact List.sorted_nil
+  | zero => exact List.pairwise_nil
   | succ m => exact sorted_hookShape 1 m (Nat.le_refl 1)
 
 /-- A two-corner partition `a :: 2 :: List.replicate c 1` with `2 ≤ a` is weakly decreasing. -/
 theorem sorted_twoCorner (a c : ℕ) (ha : 2 ≤ a) :
     (a :: 2 :: List.replicate c 1).Sorted (· ≥ ·) := by
-  rw [List.sorted_cons]
+  rw [List.pairwise_cons]
   refine ⟨?_, sorted_hookShape 2 c (by omega)⟩
   intro b hb
   rcases List.mem_cons.mp hb with rfl | hbc
@@ -324,7 +324,7 @@ theorem eq_twoCorner_of_carrier_zero_zero (l : List ℕ) (hs : l.Sorted (· ≥ 
     rw [List.getD_eq_getElem _ _ hc1_len, List.getD_eq_getElem _ _ h1_len]
     rcases eq_or_lt_of_le hc_pos.1 with hEq | hLt
     · simp [hEq]
-    · exact List.Sorted.rel_get_of_lt hs hLt
+    · exact List.Pairwise.rel_get_of_lt hs hLt
   have h11_cell : ((1 : ℕ), (1 : ℕ)) ∈ cells l := by
     rw [mem_cells]; dsimp only; omega
   have h11_eq_c : ((1 : ℕ), (1 : ℕ)) = c :=
@@ -359,7 +359,7 @@ theorem eq_twoCorner_of_carrier_zero_zero (l : List ℕ) (hs : l.Sorted (· ≥ 
       | cons b t =>
           simp only [List.getD_cons_succ, List.getD_cons_zero] at hrow1_eq_two
           subst hrow1_eq_two
-          have ha2 : 2 ≤ a := (List.sorted_cons.mp hs).1 2 List.mem_cons_self
+          have ha2 : 2 ≤ a := (List.pairwise_cons.mp hs).1 2 List.mem_cons_self
           have ht1 : t = List.replicate t.length 1 := by
             refine List.eq_replicate_iff.mpr ⟨rfl, fun x hx => ?_⟩
             obtain ⟨k, hk, rfl⟩ := List.mem_iff_getElem.mp hx

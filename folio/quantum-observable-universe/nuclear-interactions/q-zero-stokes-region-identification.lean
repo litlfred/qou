@@ -55,7 +55,7 @@ class UniversalBase (R : Type*) [CommRing R] where
   q_inv : R
   /-- The defining relation `q · q⁻¹ = 1`.  Since `R` is commutative,
       this genuinely witnesses that `q` is a unit
-      (`isUnit_of_mul_eq_one q q_inv q_inv_property : IsUnit q`), matching
+      (`IsUnit.of_mul_eq_one (a := q) q_inv q_inv_property : IsUnit q`), matching
       the `ℤ[q, q⁻¹]` intent above. -/
   q_inv_property : q * q_inv = 1
 
@@ -197,12 +197,12 @@ theorem q_0_exists_in_universal_base
     `q_inv_property : q * q_inv = 1`. -/
 theorem q_isUnit (R : Type*) [CommRing R] [ub : UniversalBase R] :
     IsUnit ub.q :=
-  isUnit_of_mul_eq_one ub.q ub.q_inv ub.q_inv_property
+  IsUnit.of_mul_eq_one (a := ub.q) ub.q_inv ub.q_inv_property
 
 /-- In any `UniversalBase R`, the inverse generator `q_inv` is also a unit. -/
 theorem q_inv_isUnit (R : Type*) [CommRing R] [ub : UniversalBase R] :
     IsUnit ub.q_inv :=
-  isUnit_of_mul_eq_one ub.q_inv ub.q (by rw [mul_comm, ub.q_inv_property])
+  IsUnit.of_mul_eq_one (a := ub.q_inv) ub.q (by rw [mul_comm, ub.q_inv_property])
 
 /-- Under Mostow–Prasad rigidity (`MPD.rigid`), any conjugacy-invariant
     functional `traceInvariant` assigns the exact same value `q_0` to every

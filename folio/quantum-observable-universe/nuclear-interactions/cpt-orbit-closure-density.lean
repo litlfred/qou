@@ -107,7 +107,7 @@ private lemma pt_countP_gt_iff (l : List ℕ) (hs : l.Sorted (· ≥ ·)) (c i :
   induction l generalizing i with
   | nil => simp at hi
   | cons a t ih =>
-    rw [List.sorted_cons] at hs
+    rw [List.pairwise_cons] at hs
     obtain ⟨hle, hst⟩ := hs
     by_cases hc : c ≤ a
     · rw [List.countP_cons_of_pos (by simpa using hc)]
@@ -171,7 +171,7 @@ theorem partitionTranspose_involutive_of_genuine {n : ℕ} (l : Partition n)
     pt_foldr_max_eq l a (fun x hx => by
       rcases List.mem_cons.mp hx with h | h
       · omega
-      · exact (List.sorted_cons.mp hs).1 x h) (by simp [hl])
+      · exact (List.pairwise_cons.mp hs).1 x h) (by simp [hl])
   have h1 := pt_eq (n := n) l
   rw [h1, pt_eq, hM]
   -- max of the transpose is the length of l
@@ -198,7 +198,7 @@ theorem partitionTranspose_involutive_of_genuine {n : ℕ} (l : Partition n)
     exact pt_countP_gt_iff l hs (j + 1) i hi
   rw [hcongr]
   apply pt_countP_range
-  have := (List.sorted_cons.mp hs)
+  have := (List.pairwise_cons.mp hs)
   rcases i with _ | k
   · simp [hl]
   · exact this.1 _ (List.getElem_mem _)

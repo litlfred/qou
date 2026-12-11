@@ -317,7 +317,7 @@ theorem qJM_comm_sigma (m : Fin n) :
     intro hm
     by_cases hk : k < n
     · rw [qJM_succ K q qi n hk]
-      have hfar : (⟨k, hk⟩ : Fin n).val + 2 ≤ (m : ℕ) := by simpa using hm
+      have hfar : (⟨k, hk⟩ : Fin n).val + 2 ≤ (m : ℕ) := by simp only [Fin.val_mk]; omega
       have h1 : σ K q qi n m * σ K q qi n ⟨k, hk⟩
               = σ K q qi n ⟨k, hk⟩ * σ K q qi n m := σ_commute K q qi n m ⟨k, hk⟩ hfar
       have h2 := ih (by omega)

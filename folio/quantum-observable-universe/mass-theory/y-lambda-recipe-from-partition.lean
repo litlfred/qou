@@ -100,7 +100,7 @@ import BraidKnotOctonion.IdentityIContentDecomposition
 import HeckeTemperleyLieb.YoungDiagramCells
 import BraidKnotOctonion.PartitionsOfBridge
 import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.Algebra.Polynomial.Degree.Definitions
+import Mathlib.Algebra.Polynomial.Degree.Defs
 import BraidKnotOctonion.YLambdaRecipeNormaliser
 import BraidKnotOctonion.WenzlSchurElementBridge
 import BraidKnotOctonion.HookLengthFormula
@@ -316,13 +316,13 @@ noncomputable def jonesMarkovTagged {R : Type u} [Field R]
 class WenzlRecipeSpec (R : Type u) [Field R] : Prop where
   y_lambda_recipe_correct_axiom :
     ∀ (q : R) (lam : List ℕ),
-      (∀ p ∈ lam, 0 < p) → List.Sorted (· ≥ ·) lam →
+      (∀ p ∈ lam, 0 < p) → List.Pairwise (· ≥ ·) lam →
       JonesMarkovCoefficient q lam = yLambdaRecipe lam q
 
 theorem y_lambda_recipe_correct {R : Type u} [Field R] [WenzlRecipeSpec R]
     (q : R) (lam : List ℕ)
     (_hpos : ∀ p ∈ lam, 0 < p)
-    (_hnonincr : List.Sorted (· ≥ ·) lam) :
+    (_hnonincr : List.Pairwise (· ≥ ·) lam) :
     JonesMarkovCoefficient q lam = yLambdaRecipe lam q :=
   WenzlRecipeSpec.y_lambda_recipe_correct_axiom q lam _hpos _hnonincr
 

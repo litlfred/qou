@@ -9,7 +9,7 @@ import QOU.MassTheory.ArchimedeanMassFormula
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
-import Mathlib.RingTheory.Real.Irrational
+import Mathlib.NumberTheory.Real.Irrational
 import QOU.MassTheory.SingleVolumeIrrationality
 import QOU.MassTheory.BorelZagierQouVolumes
 import BraidKnotOctonion.BringFigureEightDepth2Witness

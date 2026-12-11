@@ -464,7 +464,7 @@ section Rsl2
 
 variable {𝕜 : Type*} [Field 𝕜] (s : 𝕜) (hs : s ≠ 0) (d : ℕ)
 
-private theorem isUnit_of_mul_eq_one' {κ : Type*} [Fintype κ] [DecidableEq κ]
+private theorem IsUnit.of_mul_eq_one (a := ') {κ : Type*} [Fintype κ] [DecidableEq κ]
     {A B : Matrix κ κ 𝕜} (h : A * B = 1) : IsUnit A :=
   ⟨⟨A, B, h, Matrix.mul_eq_one_comm.mp h⟩, rfl⟩
 
@@ -494,7 +494,7 @@ theorem isUnit_rSum :
 /-- The `U_q(sl₂)` R-matrix on `V_{d+1} ⊗ V_{d+1}` is invertible. -/
 theorem isUnit_rMat : IsUnit (rMat s hs d d) := by
   refine IsUnit.mul ?_ (isUnit_rSum s hs d)
-  refine isUnit_of_mul_eq_one' (B := diagonal fun x => (s ^ (wt d x.1 * wt d x.2))⁻¹) ?_
+  refine IsUnit.of_mul_eq_one (a := ') (B := diagonal fun x => (s ^ (wt d x.1 * wt d x.2))⁻¹) ?_
   rw [cartanTheta, diagonal_mul_diagonal]
   conv_rhs => rw [← diagonal_one]
   congr 1
@@ -504,7 +504,7 @@ theorem isUnit_rMat : IsUnit (rMat s hs d d) := by
 /-- The braiding `Ř = P R` on `V_{d+1} ⊗ V_{d+1}` is invertible. -/
 theorem isUnit_rCheckMat : IsUnit (rCheckMat s hs d d) := by
   obtain ⟨u, hu⟩ := isUnit_rMat s hs d
-  refine isUnit_of_mul_eq_one'
+  refine IsUnit.of_mul_eq_one (a := ') 
     (B := ((u⁻¹ : (Matrix _ _ 𝕜)ˣ) : Matrix _ _ 𝕜).submatrix id Prod.swap) ?_
   rw [rCheckMat, ← hu, ← submatrix_mul _ _ _ _ _ Function.bijective_id, Units.mul_inv]
   exact submatrix_one_equiv (Equiv.prodComm _ _)

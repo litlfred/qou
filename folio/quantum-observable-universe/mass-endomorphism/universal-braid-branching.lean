@@ -181,7 +181,7 @@ theorem oneCellRemovals_pres (lam : List ℕ) (hsort : lam.Sorted (· ≥ ·))
     have hsort_take : (lam.take i).Sorted (·≥·) := hsort.sublist (List.take_sublist _ _)
     have hsort_drop : (lam.drop (i+1)).Sorted (·≥·) := hsort.sublist (List.drop_sublist _ _)
     have hsort_mid : (if ri = 1 then ([]:List ℕ) else [ri-1]).Sorted (·≥·) := by
-      split_ifs <;> simp [List.Sorted]
+      split_ifs <;> simp [List.Pairwise]
     have cross_tm : ∀ a ∈ lam.take i, ∀ b ∈ (if ri = 1 then ([]:List ℕ) else [ri-1]), a ≥ b := by
       intro a ha b hb
       obtain ⟨j, hji, hjl, rfl⟩ := dec_take a ha
@@ -237,7 +237,7 @@ theorem base_enum (lam : List ℕ) (hsort : lam.Sorted (· ≥ ·)) (hpos : ∀ 
   | [a, b], hsort, hpos, hsum =>
       right; left
       simp only [List.sum_cons, List.sum_nil, add_zero] at hsum
-      have hab : a ≥ b := (List.sorted_cons.mp hsort).1 b (by simp)
+      have hab : a ≥ b := (List.pairwise_cons.mp hsort).1 b (by simp)
       have hb : 0 < b := hpos b (by simp)
       have ha : 0 < a := hpos a (by simp)
       have h2 : a = 2 ∧ b = 1 := by omega
@@ -246,9 +246,9 @@ theorem base_enum (lam : List ℕ) (hsort : lam.Sorted (· ≥ ·)) (hpos : ∀ 
       right; right
       simp only [List.sum_cons, List.sum_nil, add_zero] at hsum
       have ha := hpos a (by simp); have hb := hpos b (by simp); have hc := hpos c (by simp)
-      have hs := List.sorted_cons.mp hsort
+      have hs := List.pairwise_cons.mp hsort
       have hab : a ≥ b := hs.1 b (by simp)
-      have hbc : b ≥ c := (List.sorted_cons.mp hs.2).1 c (by simp)
+      have hbc : b ≥ c := (List.pairwise_cons.mp hs.2).1 c (by simp)
       have h3 : a = 1 ∧ b = 1 ∧ c = 1 := by omega
       simp [h3.1, h3.2.1, h3.2.2]
   | [], _, _, hsum => simp at hsum

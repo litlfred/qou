@@ -33,7 +33,7 @@ theorem getD_anti (l : List ℕ) (hs : l.Sorted (· ≥ ·)) {i i' : ℕ} (h : i
     rw [List.getD_eq_getElem _ _ hi, List.getD_eq_getElem _ _ hi']
     rcases eq_or_lt_of_le h with hEq | hLt
     · subst hEq; exact le_refl _
-    · exact List.Sorted.rel_get_of_lt hs hLt
+    · exact List.Pairwise.rel_get_of_lt hs hLt
   · rw [List.getD_eq_default _ _ (by omega)]
     exact Nat.zero_le _
 
@@ -283,7 +283,7 @@ theorem shape_of_carrier_one_zero (l : List ℕ) (hs : l.Sorted (· ≥ ·))
   · simp at hp
   · simp at hp
   · simp only [List.getD_cons_zero, List.getD_cons_succ] at h0 h01 hp
-    have hb : b ≤ a := (List.sorted_cons.mp hs).1 b (by simp)
+    have hb : b ≤ a := (List.pairwise_cons.mp hs).1 b (by simp)
     have ht : t = List.replicate t.length 1 := eq_rep_of_getD_le_one t
       (fun x hx => hpos x (by simp [hx])) (fun i => by
         have := hrows (i + 2) (by omega)
@@ -354,7 +354,7 @@ theorem shape_of_carrier_zero_zero (l : List ℕ) (hs : l.Sorted (· ≥ ·))
     · simp at h12
     · simp at h12
     · simp only [List.getD_cons_succ, List.getD_cons_zero] at h12 h13
-      have hb : b ≤ a := (List.sorted_cons.mp hs).1 b (by simp)
+      have hb : b ≤ a := (List.pairwise_cons.mp hs).1 b (by simp)
       have ht : t = List.replicate t.length 1 := eq_rep_of_getD_le_one t
         (hpos' a b t rfl) (fun i => by simpa using hrows (i + 2) (by omega))
       exact ⟨a, t.length, by omega, by rw [show b = 3 by omega, ← ht]⟩
@@ -376,7 +376,7 @@ theorem shape_of_carrier_zero_zero (l : List ℕ) (hs : l.Sorted (· ≥ ·))
     · simp at h21
     · simp at h21
     · simp only [List.getD_cons_succ, List.getD_cons_zero] at h12 h21 h21'
-      have hb : b ≤ a := (List.sorted_cons.mp hs).1 b (by simp)
+      have hb : b ≤ a := (List.pairwise_cons.mp hs).1 b (by simp)
       have ht : t = List.replicate t.length 1 := eq_rep_of_getD_le_one t
         (fun x hx => hpos x (by simp [hx])) (fun i => by simpa using hrows (i + 3) (by omega))
       exact ⟨a, t.length, by omega, by rw [show b = 2 by omega, show c = 2 by omega, ← ht]⟩
@@ -499,7 +499,7 @@ theorem depthTwoShapes_mem_partsOf (n : ℕ) (hn : 6 ≤ n) (l : List ℕ)
   rw [mem_depthTwoShapes_iff] at hl
   rcases hl with rfl | rfl | rfl | rfl | rfl | rfl | ⟨i, hi, rfl⟩ | ⟨i, hi, rfl⟩ <;>
     apply mem_partsOf_of <;>
-    simp [rowShape, colShape, List.Sorted, List.pairwise_cons, List.pairwise_replicate,
+    simp [rowShape, colShape, List.Pairwise, List.pairwise_cons, List.pairwise_replicate,
       List.mem_replicate] <;> omega
 
 /-- The carrier of each depth-2 shape is a cell with hook length `n − 2`. -/

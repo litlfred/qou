@@ -114,7 +114,7 @@ theorem det_Pint (qi : R) : (Pint qi).det = -(qi ^ 2 * (1 + qi ^ 2)) := by
 theorem isUnit_det_Pint (q qi : R) (hq : q * qi = 1) (h2 : IsUnit (1 + qi ^ 2)) :
     IsUnit (Pint qi).det := by
   rw [det_Pint]
-  have hqi : IsUnit qi := isUnit_of_mul_eq_one qi q (by rw [mul_comm]; exact hq)
+  have hqi : IsUnit qi := IsUnit.of_mul_eq_one (a := qi) q (by rw [mul_comm]; exact hq)
   exact ((hqi.pow 2).mul h2).neg
 
 /-- A functional on weight-space matrices invariant under conjugation by matrices with unit

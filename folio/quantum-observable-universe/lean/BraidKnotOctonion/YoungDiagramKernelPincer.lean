@@ -75,7 +75,7 @@ theorem singleRow_mem_partsOf (k : ℕ) (hk : 1 ≤ k) : [k] ∈ partsOf k := by
   · intro x hx
     simp only [List.mem_singleton] at hx
     omega
-  · exact List.sorted_singleton k
+  · exact List.pairwise_singleton k
   · simpa using hk
 
 
@@ -686,12 +686,12 @@ theorem six_mul_sum_range_sq (m : ℕ) :
 /-- Hook shapes are weakly decreasing. -/
 theorem sorted_hookShape (a c : ℕ) (ha : 1 ≤ a) :
     (a :: List.replicate c 1).Sorted (· ≥ ·) := by
-  rw [List.sorted_cons]
+  rw [List.pairwise_cons]
   refine ⟨fun b hb => le_trans (le_of_eq (List.eq_of_mem_replicate hb)) ha, ?_⟩
   induction c with
-  | zero => exact List.sorted_nil
+  | zero => exact List.pairwise_nil
   | succ c ih =>
-      rw [List.replicate_succ, List.sorted_cons]
+      rw [List.replicate_succ, List.pairwise_cons]
       exact ⟨fun b hb => le_of_eq (List.eq_of_mem_replicate hb), ih⟩
 
 /-- The size of a hook shape is `a + c`. -/

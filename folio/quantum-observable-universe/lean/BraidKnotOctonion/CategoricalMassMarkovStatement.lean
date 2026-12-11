@@ -35,7 +35,7 @@ variable {K : Type*} [Field K]
 
 /-- The hook shape `(m+1, 1, 1)`. -/
 def hookThree (m : ℕ) : YoungDiagram :=
-  YoungDiagram.ofRowLens [m + 1, 1, 1] (by simp [List.Sorted])
+  YoungDiagram.ofRowLens [m + 1, 1, 1] (by simp [List.Pairwise])
 
 theorem hookThree_card (m : ℕ) : (hookThree m).cells.card = m + 2 + 1 := by
   rw [hookThree, card_cells_ofRowLens]; simp

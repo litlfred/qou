@@ -1,7 +1,6 @@
 import Mathlib.NumberTheory.Harmonic.Defs
 import Mathlib.Algebra.IsPrimePow
-import Mathlib.Computability.TMComputable
-
+import Mathlib.Computability.TuringMachine.Computable
 /-!
 # QOU.Core.OpenProblemChecks — finitely checkable forms of RH and P = NP
 

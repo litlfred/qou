@@ -49,7 +49,7 @@ theorem crossingDisc_scale_inv {c r : R} (hc : IsUnit c) (hr : IsUnit r)
       + (Ring.inverse (r ^ 2 + 1)) * h2 + h3
   have hinv : Ring.inverse (c * r + c * Ring.inverse r)
       = Ring.inverse c * r * Ring.inverse (r ^ 2 + 1) := by
-    have hu : IsUnit (c * r + c * Ring.inverse r) := isUnit_of_mul_eq_one _ _ hprod
+    have hu : IsUnit (c * r + c * Ring.inverse r) := IsUnit.of_mul_eq_one _ hprod
     calc Ring.inverse (c * r + c * Ring.inverse r)
         = Ring.inverse (c * r + c * Ring.inverse r) *
             ((c * r + c * Ring.inverse r) * (Ring.inverse c * r * Ring.inverse (r ^ 2 + 1))) := by

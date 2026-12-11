@@ -64,7 +64,7 @@ theorem getD_succ_le_of_sorted : ∀ (l : List ℕ), l.Sorted (· ≥ ·) → �
     l.getD (i + 1) 0 ≤ l.getD i 0
   | [], _, _ => by simp
   | a :: t, h, 0 => by
-      rw [List.sorted_cons] at h
+      rw [List.pairwise_cons] at h
       simp only [List.getD_cons_succ, List.getD_cons_zero]
       cases t with
       | nil => simp
@@ -72,7 +72,7 @@ theorem getD_succ_le_of_sorted : ∀ (l : List ℕ), l.Sorted (· ≥ ·) → �
           simp only [List.getD_cons_zero]
           exact h.1 b (List.mem_cons_self ..)
   | a :: t, h, i + 1 => by
-      rw [List.sorted_cons] at h
+      rw [List.pairwise_cons] at h
       simp only [List.getD_cons_succ]
       exact getD_succ_le_of_sorted t h.2 i
 
@@ -119,20 +119,20 @@ theorem getD_addCell_ne (l : List ℕ) {i j : ℕ} (hj : j ≤ l.length) (hij : 
     · rw [getD_past (by simp; omega), getD_past (by omega)]
 
 /-- A shape is weakly decreasing as soon as each adjacent step is. The positional form is what the
-`addCell` case analysis produces, so this is the bridge back to `List.Sorted`. -/
+`addCell` case analysis produces, so this is the bridge back to `List.Pairwise`. -/
 theorem sorted_of_getD_step : ∀ (l : List ℕ), (∀ m, l.getD (m + 1) 0 ≤ l.getD m 0) →
     l.Sorted (· ≥ ·)
-  | [], _ => List.sorted_nil
+  | [], _ => List.pairwise_nil
   | a :: t, h => by
       have ht : t.Sorted (· ≥ ·) :=
         sorted_of_getD_step t (fun m => by have := h (m + 1); simpa using this)
-      rw [List.sorted_cons]
+      rw [List.pairwise_cons]
       refine ⟨fun b hb => ?_, ht⟩
       cases t with
       | nil => simp at hb
       | cons c rest =>
           have hca : c ≤ a := by have := h 0; simpa using this
-          rw [List.sorted_cons] at ht
+          rw [List.pairwise_cons] at ht
           rcases List.mem_cons.mp hb with rfl | hb'
           · exact hca
           · exact le_trans (ht.1 b hb') hca
@@ -254,7 +254,7 @@ theorem shapeCornersAlong_of_addable {l : List ℕ} {is : List ℕ}
   (shapeCornersAlong_addCellSteps is l hy haa).1
 
 /-- **The empty shape is a Young shape** — the starting point for a whole run. -/
-@[simp] theorem youngShape_nil : YoungShape [] := ⟨List.sorted_nil, by simp⟩
+@[simp] theorem youngShape_nil : YoungShape [] := ⟨List.pairwise_nil, by simp⟩
 
 /-- **Both of brick 18's hypotheses, from an addable sequence out of the empty shape.** This is the
 form the recording tableau will supply: a standard `Q` is an addable sequence, and the shape it

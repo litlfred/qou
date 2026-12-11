@@ -340,7 +340,7 @@ theorem isUnit_of_isUnit_sub_ringInverse {q : R} (hsub : IsUnit (q - Ring.invers
 
 /-- If `a * b = 1` then `Ring.inverse a = b`. -/
 theorem ringInverse_eq_of_mul_eq_one {a b : R} (hab : a * b = 1) : Ring.inverse a = b := by
-  have ha : IsUnit a := isUnit_of_mul_eq_one a b hab
+  have ha : IsUnit a := IsUnit.of_mul_eq_one (a := a) b hab
   calc Ring.inverse a = Ring.inverse a * (a * b) := by rw [hab, mul_one]
     _ = (Ring.inverse a * a) * b := by ring
     _ = b := by rw [Ring.inverse_mul_cancel a ha, one_mul]
@@ -488,7 +488,7 @@ theorem t35_weighted_trace_eq_binomial_iff (w3 w21 w111 : R) (h2 : IsUnit (2 : R
     rw [t35WeightedTrace_eq 1 w3 w21 w111 isUnit_one, Ring.inverse_one] at E1
     have E2 := hall 2 h2
     rw [t35WeightedTrace_eq 2 w3 w21 w111 h2, ← hh] at E2
-    have hhu : IsUnit h := isUnit_of_mul_eq_one h 2 (by rw [mul_comm, h2h])
+    have hhu : IsUnit h := IsUnit.of_mul_eq_one (a := h) 2 (by rw [mul_comm, h2h])
     have E3 := hall h hhu
     rw [t35WeightedTrace_eq h w3 w21 w111 hhu, hinvh] at E3
     have h1023 : IsUnit (1023 : R) :=

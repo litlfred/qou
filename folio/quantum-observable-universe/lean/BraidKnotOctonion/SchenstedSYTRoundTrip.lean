@@ -104,8 +104,8 @@ theorem getD_getD_toListTableau_all (S : QOU.Mathlib.StandardYoungTableau μ) (i
     · rw [getD_row_past (Nat.not_lt.mp hi), List.getD_nil]
 
 /-- Equal row-length lists give equal diagrams; the sortedness proofs are irrelevant. -/
-theorem ofRowLens_congr {w w' : List ℕ} (hw : List.Sorted (· ≥ ·) w)
-    (hw' : List.Sorted (· ≥ ·) w') (h : w = w') : ofRowLens w hw = ofRowLens w' hw' := by
+theorem ofRowLens_congr {w w' : List ℕ} (hw : List.Pairwise (· ≥ ·) w)
+    (hw' : List.Pairwise (· ≥ ·) w') (h : w = w') : ofRowLens w hw = ofRowLens w' hw' := by
   subst h; rfl
 
 /-- The diagram the bridge lands on **is** `μ`. -/

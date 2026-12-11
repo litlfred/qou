@@ -1145,7 +1145,7 @@ noncomputable abbrev fieldOfIsField (k : Type*) [CommRing k] (hk : IsField k) : 
   inv_zero := Ring.inverse_zero k
   mul_inv_cancel a ha := by
     obtain ⟨b, hb⟩ := hk.mul_inv_cancel ha
-    exact Ring.mul_inverse_cancel a (isUnit_of_mul_eq_one a b hb)
+    exact Ring.mul_inverse_cancel a (IsUnit.of_mul_eq_one (a := a) b hb)
   exists_pair_ne := hk.exists_pair_ne
   nnqsmul := _
   nnqsmul_def _ _ := rfl

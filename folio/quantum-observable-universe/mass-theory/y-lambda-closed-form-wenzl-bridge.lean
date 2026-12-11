@@ -111,7 +111,7 @@ structure Partition (n : ℕ) where
   /-- All parts positive. -/
   pos : ∀ p ∈ parts, 0 < p
   /-- Non-increasing. -/
-  nonincr : List.Sorted (· ≥ ·) parts
+  nonincr : List.Pairwise (· ≥ ·) parts
 
 /-- Content `c(i, j) := j - i` for the cell at row `i`, column `j` (0-indexed). -/
 def cellContent (i j : ℕ) : ℤ := (j : ℤ) - (i : ℤ)

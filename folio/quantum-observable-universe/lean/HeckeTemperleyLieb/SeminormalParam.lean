@@ -83,7 +83,7 @@ theorem seminormalParam_one (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) :
     seminormalParam q 1 = q := by
   have hne : q ^ 2 - 1 ≠ 0 := sub_ne_zero.mpr hq2
   have hz : q ^ (-2 * (1 : ℤ)) = (q ^ 2)⁻¹ := by
-    norm_num [zpow_neg, ← zpow_natCast]
+    rw [show (-2 * (1 : ℤ)) = -((2 : ℕ) : ℤ) by norm_num, zpow_neg, zpow_natCast]
   have h1 : (1 : K) - q ^ (-2 * (1 : ℤ)) = (q ^ 2 - 1) / q ^ 2 := by
     rw [hz]; field_simp
   rw [seminormalParam, h1]
@@ -94,7 +94,7 @@ theorem seminormalParam_neg_one (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) :
     seminormalParam q (-1) = -q⁻¹ := by
   have hne : (1 : K) - q ^ 2 ≠ 0 := sub_ne_zero.mpr (Ne.symm hq2)
   have h1 : (1 : K) - q ^ (-2 * (-1 : ℤ)) = 1 - q ^ 2 := by
-    norm_num [← zpow_natCast]
+    rw [show (-2 * (-1 : ℤ)) = ((2 : ℕ) : ℤ) by norm_num, zpow_natCast]
   rw [seminormalParam, h1]
   field_simp
   ring

@@ -219,7 +219,7 @@ conditional-on-`False`. The genuinely open content is the *physical* instance wh
 localization gauge datum (`bwse` / bean `bwhk`), not the Hecke `d_q/D` assembled here. -/
 noncomputable example : HeckeMTC ℝ :=
   heckeMTC (3 / 2) (by norm_num) {[]}
-    (fun l hl => by rw [Finset.mem_singleton] at hl; subst hl; exact List.sorted_nil)
+    (fun l hl => by rw [Finset.mem_singleton] at hl; subst hl; exact List.pairwise_nil)
     (fun l hl => by
       rw [Finset.mem_singleton] at hl; subst hl
       rw [Finset.mem_singleton, conjugate_nil])

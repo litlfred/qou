@@ -7,7 +7,7 @@ import BraidKnotOctonion.SYTEnumeration
 
 **Target:**
 
-    numSYTenum_eq_dimHLF (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) (hpos : ∀ a ∈ l, 0 < a) :
+    numSYTenum_eq_dimHLF (l : List ℕ) (hl : List.Pairwise (· ≥ ·) l) (hpos : ∀ a ∈ l, 0 < a) :
         QOU.Mathlib.SYTEnum.numSYTenum l = QOU.BraidKnot.IdentityI.dimHLF l
 
 This is the single pure-combinatorial identity the merged bridge collapses the dimension hook-length
@@ -68,13 +68,13 @@ def betaFactProd (l : List ℕ) : ℕ :=
 /-- **(i) hook side, general `n` (sorry-free), in the named form.**
 `prodHooks l · betaProdGap l = betaFactProd l` — the Frame–Robinson–Thrall hook product cleared of its
 Vandermonde denominator.  A thin renaming of `prodHooks_mul_betaGapProd`. -/
-theorem prodHooks_mul_betaProdGap (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) :
+theorem prodHooks_mul_betaProdGap (l : List ℕ) (hl : List.Pairwise (· ≥ ·) l) :
     prodHooks l * betaProdGap l = betaFactProd l := by
   unfold betaProdGap betaFactProd
   exact prodHooks_mul_betaGapProd l hl
 
 /-- **The Vandermonde product is positive (sorry-free).** Each beta-gap factor is `≥ 1`. -/
-theorem betaProdGap_pos (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) : 0 < betaProdGap l := by
+theorem betaProdGap_pos (l : List ℕ) (hl : List.Pairwise (· ≥ ·) l) : 0 < betaProdGap l := by
   unfold betaProdGap
   rw [list_range_map_prod]
   apply Finset.prod_pos

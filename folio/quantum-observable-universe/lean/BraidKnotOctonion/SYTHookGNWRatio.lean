@@ -72,7 +72,7 @@ theorem row_range_eq_Ioo (l : List ℕ) (i : ℕ) :
 
 /-- **`betaProdGap` as a pairs product** `∏_{i<j}(βᵢ−βⱼ)` organised by lower index `i` over `j ∈ (i,k)`.
 This form isolates the index-`c` factors needed for the per-corner gap ratio. -/
-theorem betaProdGap_cast_pairs (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) :
+theorem betaProdGap_cast_pairs (l : List ℕ) (hl : List.Pairwise (· ≥ ·) l) :
     ((QOU.Mathlib.SYTEnum.betaProdGap l : ℕ) : ℚ)
       = ∏ i ∈ Finset.range l.length, ∏ j ∈ Finset.Ioo i l.length,
           (betaNat l i - betaNat l j) := by
@@ -96,14 +96,14 @@ theorem betaNat_set_self (l : List ℕ) (c : ℕ) (hc : c < l.length) (hpos : 1 
   norm_num
 
 /-- `betaProdGap` as a single product over the pairs `(i, j)` with `i < j < k`. -/
-theorem betaProdGap_cast_sigma (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) :
+theorem betaProdGap_cast_sigma (l : List ℕ) (hl : List.Pairwise (· ≥ ·) l) :
     ((QOU.Mathlib.SYTEnum.betaProdGap l : ℕ) : ℚ)
       = ∏ p ∈ (Finset.range l.length).sigma (fun i => Finset.Ioo i l.length),
           (betaNat l p.1 - betaNat l p.2) := by
   rw [betaProdGap_cast_pairs l hl, Finset.prod_sigma']
 
 /-- `betaNat` is strictly antitone on indices `< length`: `i < j < k ⟹ βⱼ < βᵢ`. -/
-theorem betaNat_lt (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) {i j : ℕ}
+theorem betaNat_lt (l : List ℕ) (hl : List.Pairwise (· ≥ ·) l) {i j : ℕ}
     (hij : i < j) (hj : j < l.length) : betaNat l j < betaNat l i := by
   rw [betaNat_eq, betaNat_eq]
   have hlen : l.getD j 0 ≤ l.getD i 0 := QOU.BraidKnot.IdentityI.getD_antitone l hl (le_of_lt hij)
@@ -115,7 +115,7 @@ theorem betaNat_lt (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) {i j : ℕ}
   linarith
 
 /-- The gap factor `βᵢ − βⱼ` is nonzero for `i < j < k` (strict antitonicity). -/
-theorem betaNat_ne (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) {i j : ℕ}
+theorem betaNat_ne (l : List ℕ) (hl : List.Pairwise (· ≥ ·) l) {i j : ℕ}
     (hij : i < j) (hj : j < l.length) : betaNat l i - betaNat l j ≠ 0 := by
   have := betaNat_lt l hl hij hj; intro h; linarith [sub_eq_zero.mp h]
 
@@ -123,7 +123,7 @@ theorem betaNat_ne (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) {i j : ℕ}
 pairs `i<j<k` equals the GAP product `∏_{j≠c}(β_c−1−β_j)/(β_c−β_j)`.  Inner ratios are `1` off the
 index-`c` factors (`hr1`); `i>c` columns vanish to `1`, `i<c` columns collapse to the single `j=c`
 factor (sign-flipped to GAP shape), and the `i=c` column is GAP's `Ioo c k` part. -/
-theorem gap_ratio_prod (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) (c : ℕ)
+theorem gap_ratio_prod (l : List ℕ) (hl : List.Pairwise (· ≥ ·) l) (c : ℕ)
     (hc : c < l.length) (hpos : 1 ≤ l.getD c 0) :
     (∏ i ∈ Finset.range l.length, ∏ j ∈ Finset.Ioo i l.length,
         (betaNat (l.set c (l.getD c 0 - 1)) i - betaNat (l.set c (l.getD c 0 - 1)) j)
@@ -203,7 +203,7 @@ theorem gap_ratio_prod (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) (c : ℕ)
 `betaProdGap (l.set c (l[c]−1)) = betaProdGap l · ∏_{j≠c}(β_c−1−β_j)/(β_c−β_j)`.  Factor each pairs
 term `β'ᵢ−β'ⱼ = (βᵢ−βⱼ)·rᵢⱼ` (`mul_div_cancel₀`, gaps nonzero) and evaluate `∏ᵢ∏ⱼ rᵢⱼ` via
 `gap_ratio_prod`. -/
-theorem betaProdGap_ratio (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) (c : ℕ)
+theorem betaProdGap_ratio (l : List ℕ) (hl : List.Pairwise (· ≥ ·) l) (c : ℕ)
     (hcorner : QOU.Mathlib.SYTEnum.IsCorner l c) :
     (QOU.Mathlib.SYTEnum.betaProdGap (l.set c (l.getD c 0 - 1)) : ℚ)
       = (QOU.Mathlib.SYTEnum.betaProdGap l : ℚ)
@@ -211,7 +211,7 @@ theorem betaProdGap_ratio (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) (c : �
             (betaNat l c - 1 - betaNat l j) / (betaNat l c - betaNat l j) := by
   have hc : c < l.length := hcorner.1
   have hpos : 1 ≤ l.getD c 0 := by have := hcorner.2; omega
-  have hl' : List.Sorted (· ≥ ·) (l.set c (l.getD c 0 - 1)) :=
+  have hl' : List.Pairwise (· ≥ ·) (l.set c (l.getD c 0 - 1)) :=
     QOU.Mathlib.SYTEnum.sorted_set_corner l c hl hcorner
   rw [← gap_ratio_prod l hl c hc hpos,
       betaProdGap_cast_pairs (l.set c (l.getD c 0 - 1)) hl', betaProdGap_cast_pairs l hl]
@@ -239,14 +239,14 @@ theorem betaFactProd_pos (l : List ℕ) : 0 < QOU.Mathlib.SYTEnum.betaFactProd l
 `betaFactProd_ratio` (= β_c) with the gap side `betaProdGap_ratio` through identity (i)
 `prodHooks·betaProdGap = betaFactProd` (`prodHooks_mul_betaProdGap`):
 `prodHooks(l)/prodHooks(l∖c) = β_c·∏_{j≠c}(β_c−1−β_j)/(β_c−β_j)`. -/
-theorem prodHooks_ratio (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) (c : ℕ)
+theorem prodHooks_ratio (l : List ℕ) (hl : List.Pairwise (· ≥ ·) l) (c : ℕ)
     (hcorner : QOU.Mathlib.SYTEnum.IsCorner l c) :
     (prodHooks l : ℚ) / (prodHooks (l.set c (l.getD c 0 - 1)) : ℚ)
       = betaNat l c * ∏ j ∈ (Finset.range l.length).erase c,
           (betaNat l c - 1 - betaNat l j) / (betaNat l c - betaNat l j) := by
   have hc : c < l.length := hcorner.1
   have hpos : 1 ≤ l.getD c 0 := by have := hcorner.2; omega
-  have hl' : List.Sorted (· ≥ ·) (l.set c (l.getD c 0 - 1)) :=
+  have hl' : List.Pairwise (· ≥ ·) (l.set c (l.getD c 0 - 1)) :=
     QOU.Mathlib.SYTEnum.sorted_set_corner l c hl hcorner
   have hbg : (QOU.Mathlib.SYTEnum.betaProdGap l : ℚ) ≠ 0 :=
     Nat.cast_ne_zero.mpr (QOU.Mathlib.SYTEnum.betaProdGap_pos l hl).ne'
@@ -306,14 +306,14 @@ theorem prodHooks_append_zero (m : List ℕ) :
 /-- Filtering zeros out of a weakly-decreasing list leaves `prodHooks` unchanged: the zeros form a
 tail suffix, each removable by `prodHooks_append_zero`. -/
 theorem prodHooks_filter_zero_sorted :
-    ∀ (xs : List ℕ), List.Sorted (· ≥ ·) xs →
+    ∀ (xs : List ℕ), List.Pairwise (· ≥ ·) xs →
       prodHooks (xs.filter (· != 0)) = prodHooks xs := by
   intro xs
   induction xs using List.reverseRecOn with
   | nil => intro _; rfl
   | append_singleton ys a ih =>
     intro hxs
-    have hys : List.Sorted (· ≥ ·) ys := hxs.sublist (List.sublist_append_left _ _)
+    have hys : List.Pairwise (· ≥ ·) ys := hxs.sublist (List.sublist_append_left _ _)
     by_cases ha : a = 0
     · subst ha
       have hz : ([0] : List ℕ).filter (· != 0) = [] := by decide
@@ -335,7 +335,7 @@ theorem prodHooks_filter_zero_sorted :
 /-- **(R3) `removeCorner` vs the `set`-decrement agree under `prodHooks`.** The only difference is the
 trailing zero row dropped by the row-drop corner (`l[c]=1`); for a sorted shape that zero is a tail
 suffix, invisible to `prodHooks`. -/
-theorem prodHooks_removeCorner (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) (c : ℕ)
+theorem prodHooks_removeCorner (l : List ℕ) (hl : List.Pairwise (· ≥ ·) l) (c : ℕ)
     (hcorner : QOU.Mathlib.SYTEnum.IsCorner l c) :
     prodHooks (QOU.Mathlib.SYTEnum.removeCorner l c)
       = prodHooks (l.set c (l.getD c 0 - 1)) := by
@@ -367,7 +367,7 @@ theorem prod_betaNat_erase (l : List ℕ) (i : Fin l.length) (h : ℚ → ℚ) :
 /-- **β-Lagrange in `range`/`betaNat` form, evaluating to `sz l`.** The `Fin`-indexed `betaLagrange`
 identity reindexed to a `range` sum over the ℕ-valued `betaNat`, with the ratio split as
 (numerator product)/(denominator product = `vWeight`). -/
-theorem betaLagrange_range (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) (hk : 0 < l.length) :
+theorem betaLagrange_range (l : List ℕ) (hl : List.Pairwise (· ≥ ·) l) (hk : 0 < l.length) :
     ∑ c ∈ range l.length,
         betaNat l c * (∏ j ∈ (range l.length).erase c, (betaNat l c - 1 - betaNat l j))
           / (∏ j ∈ (range l.length).erase c, (betaNat l c - betaNat l j))
@@ -408,7 +408,7 @@ theorem filter_map_sum (L : List ℕ) (p : ℕ → Prop) [DecidablePred p] (f : 
 
 /-- **(R4) The per-corner term in `range`/`betaNat` form.** For a corner `c`, the hook ratio equals the
 β-Lagrange summand (R3 to drop the filter, R2 for the ratio, `prod_div_distrib` to split). -/
-theorem gnw_corner_term (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) (c : ℕ)
+theorem gnw_corner_term (l : List ℕ) (hl : List.Pairwise (· ≥ ·) l) (c : ℕ)
     (hcorner : QOU.Mathlib.SYTEnum.IsCorner l c) :
     (prodHooks l : ℚ) / (prodHooks (QOU.Mathlib.SYTEnum.removeCorner l c) : ℚ)
       = betaNat l c * (∏ j ∈ (range l.length).erase c, (betaNat l c - 1 - betaNat l j))
@@ -419,7 +419,7 @@ theorem gnw_corner_term (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) (c : ℕ
 
 /-- **(R4) Non-corner rows vanish.** For `c < k` that is *not* a corner, the consecutive rows are equal
 (`l[c]=l[c+1]`), so `β_c − 1 = β_{c+1}` and the `j = c+1` numerator factor is `0`. -/
-theorem gnw_noncorner_vanish (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) (hpos : ∀ a ∈ l, 0 < a)
+theorem gnw_noncorner_vanish (l : List ℕ) (hl : List.Pairwise (· ≥ ·) l) (hpos : ∀ a ∈ l, 0 < a)
     (c : ℕ) (hc : c < l.length) (hnc : ¬ QOU.Mathlib.SYTEnum.IsCorner l c) :
     betaNat l c * (∏ j ∈ (range l.length).erase c, (betaNat l c - 1 - betaNat l j))
       / (∏ j ∈ (range l.length).erase c, (betaNat l c - betaNat l j)) = 0 := by
@@ -450,7 +450,7 @@ theorem gnw_noncorner_vanish (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) (hp
 list-sum to a `range` Finset sum (`filter_map_sum` + `list_range_sum`), replaces each term by the
 β-Lagrange summand (corner: `gnw_corner_term`; non-corner: vanishes via `gnw_noncorner_vanish`), and
 evaluates via `betaLagrange_range = sz l`. -/
-theorem gnwHookIdentity_proof (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) (hpos : ∀ a ∈ l, 0 < a)
+theorem gnwHookIdentity_proof (l : List ℕ) (hl : List.Pairwise (· ≥ ·) l) (hpos : ∀ a ∈ l, 0 < a)
     (hne : l ≠ []) :
     ((QOU.Mathlib.SYTEnum.corners l).map
         (fun c => (prodHooks l : ℚ) / (prodHooks (QOU.Mathlib.SYTEnum.removeCorner l c) : ℚ))).sum

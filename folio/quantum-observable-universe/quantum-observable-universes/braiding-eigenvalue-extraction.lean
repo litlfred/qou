@@ -187,7 +187,7 @@ theorem BraidingEigenvalueData.symm_mul_neg_anti
     statement that the braiding actually supplies. -/
 theorem BraidingEigenvalueData.isUnit_lamSym
     (bed : BraidingEigenvalueData) : IsUnit bed.lamSym :=
-  isUnit_of_mul_eq_one _ _ bed.symm_mul_neg_anti
+  IsUnit.of_mul_eq_one _ bed.symm_mul_neg_anti
 
 /-- **Both eigenvalues of `c_{V,V}` are roots of the Hecke polynomial**, in
     its `q`-cleared form.

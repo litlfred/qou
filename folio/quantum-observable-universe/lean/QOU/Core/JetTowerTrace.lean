@@ -109,7 +109,7 @@ theorem unit_not_mem_one (f : A →ₗ[R] R) (hf : f 1 = 1) {t : R} (ht : ¬ IsU
     exact (scalarAdic t : AlgFiltration R A).mul_mem_left v h
   obtain ⟨y, hy⟩ := mem_scalarAdic.mp h1
   apply ht
-  refine isUnit_of_mul_eq_one t (f y) ?_
+  refine IsUnit.of_mul_eq_one (a := t) (f y) ?_
   rw [← hf, ← hy, pow_one, f.map_smul, smul_eq_mul]
 
 /-- So a unit is in no jet level `k ≥ 1`: its stratum projection is undefined. -/

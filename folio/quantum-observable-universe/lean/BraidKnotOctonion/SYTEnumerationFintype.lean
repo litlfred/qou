@@ -193,7 +193,7 @@ theorem isStdFilling_row (l a : List ℕ) (h : isStdFilling l a = true) (hlen : 
 rows: for `i+1 < l.length` and `j < l[i+1]` (≤ `l[i]` by the partition condition),
 `entry i j < entry (i+1) j`. -/
 theorem isStdFilling_adjcol (l a : List ℕ) (h : isStdFilling l a = true) (hlen : a.length = l.sum)
-    (hl : List.Sorted (· ≥ ·) l) (i j : ℕ) (hi : i + 1 < l.length) (hj : j < l[i + 1]'hi) :
+    (hl : List.Pairwise (· ≥ ·) l) (i j : ℕ) (hi : i + 1 < l.length) (hj : j < l[i + 1]'hi) :
     entryFn l a i j < entryFn l a (i + 1) j := by
   have hcols : colsOK (chunk l a) = true := by
     unfold isStdFilling at h; rw [Bool.and_eq_true] at h; simpa using h.2
@@ -226,7 +226,7 @@ theorem isStdFilling_adjcol (l a : List ℕ) (h : isStdFilling l a = true) (hlen
 
 /-- Adjacent-column strictness chains to **general** column strictness. -/
 theorem isStdFilling_col_aux (l a : List ℕ) (h : isStdFilling l a = true) (hlen : a.length = l.sum)
-    (hl : List.Sorted (· ≥ ·) l) (i1 n j : ℕ)
+    (hl : List.Pairwise (· ≥ ·) l) (i1 n j : ℕ)
     (hi2 : i1 + n + 1 < l.length) (hj : j < l[i1 + n + 1]'hi2) :
     entryFn l a i1 j < entryFn l a (i1 + n + 1) j := by
   induction n with
@@ -249,7 +249,7 @@ theorem isStdFilling_col_aux (l a : List ℕ) (h : isStdFilling l a = true) (hle
 
 /-- **Column fact.** For `i1 < i2 < l.length` and `j < l[i2]`, `entry i1 j < entry i2 j`. -/
 theorem isStdFilling_col (l a : List ℕ) (h : isStdFilling l a = true) (hlen : a.length = l.sum)
-    (hl : List.Sorted (· ≥ ·) l) (i1 i2 j : ℕ) (hlt : i1 < i2) (hi2 : i2 < l.length)
+    (hl : List.Pairwise (· ≥ ·) l) (i1 i2 j : ℕ) (hlt : i1 < i2) (hi2 : i2 < l.length)
     (hj : j < l[i2]'hi2) :
     entryFn l a i1 j < entryFn l a i2 j := by
   obtain ⟨n, rfl⟩ : ∃ n, i2 = i1 + n + 1 := ⟨i2 - i1 - 1, by omega⟩
@@ -325,7 +325,7 @@ theorem a_nodup (l a : List ℕ) (hp : a.Perm ((List.range l.sum).map (· + 1)))
 variable {l : List ℕ}
 
 /-- The semistandard Young tableau reshaped from a flat standard filling `a`. -/
-def listToSsyt (hl : List.Sorted (· ≥ ·) l) (a : List ℕ)
+def listToSsyt (hl : List.Pairwise (· ≥ ·) l) (a : List ℕ)
     (hstd : isStdFilling l a = true) (hlen : a.length = l.sum) :
     SemistandardYoungTableau (YoungDiagram.ofRowLens l hl) where
   entry := entryFn l a
@@ -349,7 +349,7 @@ def listToSsyt (hl : List.Sorted (· ≥ ·) l) (a : List ℕ)
 
 /-- The standard Young tableau reshaped from a flat standard filling `a` (a permutation of
 `[1,…,∑l]`): its entry map bijects the cells onto `{1,…,∑l}`. -/
-def listToSYT (hl : List.Sorted (· ≥ ·) l) (a : List ℕ)
+def listToSYT (hl : List.Pairwise (· ≥ ·) l) (a : List ℕ)
     (hp : a.Perm ((List.range l.sum).map (· + 1))) (hstd : isStdFilling l a = true) :
     QOU.Mathlib.StandardYoungTableau (YoungDiagram.ofRowLens l hl) where
   toSsyt := listToSsyt hl a hstd (hp.length_eq.trans (by simp))
@@ -646,7 +646,7 @@ theorem StandardYoungTableau.ext_toSsyt {μ : YoungDiagram} {T1 T2 : StandardYou
   cases T1; cases T2; cases h; rfl
 
 /-- A standard tableau's entry map is grid-injective on its cells. -/
-theorem syt_entry_gridInj (hl : List.Sorted (· ≥ ·) l)
+theorem syt_entry_gridInj (hl : List.Pairwise (· ≥ ·) l)
     (T : StandardYoungTableau (YoungDiagram.ofRowLens l hl)) :
     ∀ i1 j1 i2 j2, (h1 : i1 < l.length) → j1 < l[i1]'h1 → (h2 : i2 < l.length) →
       j2 < l[i2]'h2 → T.entry i1 j1 = T.entry i2 j2 → i1 = i2 ∧ j1 = j2 := by
@@ -660,7 +660,7 @@ theorem syt_entry_gridInj (hl : List.Sorted (· ≥ ·) l)
   exact ⟨congrArg Prod.fst this, congrArg Prod.snd this⟩
 
 /-- The flatten of a standard tableau is a standard filling. -/
-theorem sytToList_mem_standardFillings (hl : List.Sorted (· ≥ ·) l)
+theorem sytToList_mem_standardFillings (hl : List.Pairwise (· ≥ ·) l)
     (T : StandardYoungTableau (YoungDiagram.ofRowLens l hl)) :
     sytToList l T.entry ∈ standardFillings l := by
   rw [mem_standardFillings_iff]
@@ -701,7 +701,7 @@ theorem sytToList_mem_standardFillings (hl : List.Sorted (· ≥ ·) l)
       exact T.toSsyt.col_strict (by omega) (YoungDiagram.mem_ofRowLens.mpr ⟨hi, hj⟩)
 
 /-- The SYT roundtrip: reshaping a tableau's flatten recovers the tableau. -/
-theorem listToSYT_sytToList (hl : List.Sorted (· ≥ ·) l)
+theorem listToSYT_sytToList (hl : List.Pairwise (· ≥ ·) l)
     (T : StandardYoungTableau (YoungDiagram.ofRowLens l hl)) :
     listToSYT hl (sytToList l T.entry)
         ((mem_standardFillings_iff l _).mp (sytToList_mem_standardFillings hl T)).1
@@ -724,7 +724,7 @@ theorem listToSYT_sytToList (hl : List.Sorted (· ≥ ·) l)
     · exact entryFn_zero_of_row l _ i j (by omega)
 
 /-- **The equivalence** `StandardYoungTableau (ofRowLens l hl) ≃ {a // a ∈ standardFillings l}`. -/
-noncomputable def sytEquivStandardFillings (hl : List.Sorted (· ≥ ·) l) :
+noncomputable def sytEquivStandardFillings (hl : List.Pairwise (· ≥ ·) l) :
     StandardYoungTableau (YoungDiagram.ofRowLens l hl) ≃ {a : List ℕ // a ∈ standardFillings l} where
   toFun T := ⟨sytToList l T.entry, sytToList_mem_standardFillings hl T⟩
   invFun a := listToSYT hl a.1 ((mem_standardFillings_iff l _).mp a.2).1
@@ -765,7 +765,7 @@ theorem nat_card_standardFillings (l : List ℕ) :
 
 /-- **The SYT counting bridge.** The brute-force list enumeration `numSYTenum l` equals the
 structure-level count `numStandardYoungTableaux (ofRowLens l hl) = Nat.card (StandardYoungTableau)`. -/
-theorem numSYTenum_eq_numStandardYoungTableaux (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) :
+theorem numSYTenum_eq_numStandardYoungTableaux (l : List ℕ) (hl : List.Pairwise (· ≥ ·) l) :
     numSYTenum l = numStandardYoungTableaux (YoungDiagram.ofRowLens l hl) := by
   simp only [numStandardYoungTableaux_eq_natCard]
   rw [Nat.card_congr (sytEquivStandardFillings hl), nat_card_standardFillings]

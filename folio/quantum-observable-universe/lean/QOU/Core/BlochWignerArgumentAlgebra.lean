@@ -75,10 +75,10 @@ theorem fiveArgs_isUnit (ha : x * a = 1) (hb : y * b = 1) (he : (1 - y) * e = 1)
     (IsUnit (y * a) ∧ IsUnit (1 - y * a)) ∧
       (IsUnit ((1 - a) * c) ∧ IsUnit (1 - (1 - a) * c)) ∧
       (IsUnit ((1 - x) * e) ∧ IsUnit (1 - (1 - x) * e)) := by
-  have ua : IsUnit a := isUnit_of_mul_eq_one_right x a ha
-  have uy : IsUnit y := isUnit_of_mul_eq_one y b hb
-  have ue : IsUnit e := isUnit_of_mul_eq_one_right (1 - y) e he
-  have uc : IsUnit c := isUnit_of_mul_eq_one_right (1 - b) c hc
+  have ua : IsUnit a := IsUnit.of_mul_eq_one_right (b := a) x ha
+  have uy : IsUnit y := IsUnit.of_mul_eq_one (a := y) b hb
+  have ue : IsUnit e := IsUnit.of_mul_eq_one_right (b := e) (1 - y) he
+  have uc : IsUnit c := IsUnit.of_mul_eq_one_right (b := c) (1 - b) hc
   have hc' : c = -(y * e) := by
     linear_combination (-c) * he - e * y * hc - e * c * hb
   refine ⟨⟨uy.mul ua, ?_⟩, ⟨?_, ?_⟩, ⟨h1x.mul ue, ?_⟩⟩

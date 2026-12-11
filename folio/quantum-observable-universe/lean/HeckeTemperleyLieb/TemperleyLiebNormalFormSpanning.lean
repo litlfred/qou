@@ -494,12 +494,12 @@ theorem NFr_bot_lt_top : ∀ x : List (ℕ × ℕ), NFr x → ∀ q ∈ x, q.2 �
 /-- Tops strictly increasing in word order. -/
 theorem sorted_tops (x : List (ℕ × ℕ)) (hx : NFr x) :
     ((x.map Prod.fst).reverse).Sorted (· < ·) := by
-  rw [List.Sorted, List.pairwise_reverse, List.pairwise_map]
+  rw [List.Pairwise, List.pairwise_reverse, List.pairwise_map]
   exact (NFr_pairwise x hx).imp fun h => h.1
 
 theorem sorted_bots (x : List (ℕ × ℕ)) (hx : NFr x) :
     ((x.map Prod.snd).reverse).Sorted (· < ·) := by
-  rw [List.Sorted, List.pairwise_reverse, List.pairwise_map]
+  rw [List.Pairwise, List.pairwise_reverse, List.pairwise_map]
   exact (NFr_pairwise x hx).imp fun h => h.2
 
 /-- The `Fin M`-set of a list of naturals. -/
@@ -508,9 +508,9 @@ def finSet (l : List ℕ) : Finset (Fin M) := Finset.univ.filter (fun y : Fin M 
 theorem map_val_elems {l : List ℕ} (hs : l.Sorted (· < ·)) (hlt : ∀ k ∈ l, k < M) :
     (elems (finSet (M := M) l)).map Fin.val = l := by
   have hs' : ((elems (finSet (M := M) l)).map Fin.val).Sorted (· < ·) := by
-    rw [List.Sorted, List.pairwise_map]
+    rw [List.Pairwise, List.pairwise_map]
     exact (List.pairwise_lt_finRange M).sublist List.filter_sublist
-  apply List.Sorted.eq_of_mem_iff hs' hs
+  apply List.Pairwise.eq_of_mem_iff hs' hs
   intro k
   simp only [List.mem_map, elems, List.mem_filter, List.mem_finRange, true_and, finSet,
     Finset.mem_filter, Finset.mem_univ, decide_eq_true_eq]

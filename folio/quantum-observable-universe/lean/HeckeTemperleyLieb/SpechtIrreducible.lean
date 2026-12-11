@@ -228,14 +228,13 @@ basis.) -/
 
 /-- The form-orthogonal complement `(S^μ)ᗮ` of the Specht module inside `M^μ`. -/
 noncomputable def spechtPerp (μ : YoungDiagram) : Submodule k (Mtab (k := k) μ) :=
-  Submodule.orthogonalBilin (SpechtSubmodule (k := k) μ) (bilinM (k := k) μ)
+  (SpechtSubmodule (k := k) μ).orthogonalBilin (bilinM (k := k) μ)
 
 theorem mem_spechtPerp_iff (μ : YoungDiagram) (x : Mtab (k := k) μ) :
     x ∈ spechtPerp (k := k) μ ↔
       ∀ y ∈ SpechtSubmodule (k := k) μ, bilinM (k := k) μ y x = 0 := by
   unfold spechtPerp
   rw [Submodule.mem_orthogonalBilin_iff]
-  rfl
 
 /-! ## 3.5. The column antisymmetrizer `κ_t` (sorry-free)
 
@@ -420,7 +419,7 @@ theorem kap_of_mem_line_clash (μ : YoungDiagram) (t s : Tableau μ)
       · rw [Equiv.swap_apply_of_ne_of_ne hla hlb]
   -- `τ` fixes the tabloid `{s}` (it stabilizes the row pattern of `s`).
   have hτrow : Tabloid.mk (τ • s) = Tabloid.mk s := by
-    rw [Tabloid.mk, Tabloid.mk, Quotient.eq, rowEquiv_iff]
+    rw [Tabloid.mk, Tabloid.mk]; erw [Quotient.eq]; rw [rowEquiv_iff]
     funext l
     show rowPattern (τ • s) l = rowPattern s l
     rw [rowPattern_smul]
@@ -546,9 +545,9 @@ theorem Col_card {μ : YoungDiagram} (t : Tableau μ) (c : ℕ) :
     (Finset.univ.filter (fun l => colPattern t l = c)).card = μ.colLen c := by
   classical
   have h := filterCard_reindex t (fun cell => cell.2 = c)
-  simp only [colPattern] at *
-  rw [h, YoungDiagram.colLen_eq_card]
-  congr 1
+  rw [YoungDiagram.colLen_eq_card]
+  refine h.trans (congrArg Finset.card ?_)
+  ext x; simp [YoungDiagram.mem_col_iff]
 
 /-- **Gale–Ryser saturation.** Under the no-clash hypothesis, the `s`-row of every label
 is below the height of its `t`-column: `rowPattern s l < colLen (colPattern t l)`.  Proof is
@@ -590,7 +589,7 @@ private theorem row_lt_colLen {μ : YoungDiagram} (t s : Tableau μ)
     have hAC : (Finset.univ.filter (fun l => rowPattern s l < r)).card
         = (μ.cells.filter (fun cell => cell.1 < r)).card := by
       have h := filterCard_reindex s (fun cell => cell.1 < r)
-      simpa only [rowPattern] using h
+      exact h
     have hsum_eq : ∑ c ∈ μ.cells.image Prod.snd,
           (Finset.univ.filter (fun l => rowPattern s l < r ∧ colPattern t l = c)).card
         = ∑ c ∈ μ.cells.image Prod.snd, min r (μ.colLen c) := by
@@ -691,7 +690,7 @@ theorem noclash_match_exists {μ : YoungDiagram} (t s : Tableau μ)
     rw [Equiv.symm_symm]
     exact hP1 l
   · -- `{ρ.symm • s} = {t}`: `ρ` matches `s`-rows to `t`-rows (P2).
-    rw [Tabloid.mk, Tabloid.mk, Quotient.eq, rowEquiv_iff]
+    rw [Tabloid.mk, Tabloid.mk]; erw [Quotient.eq]; rw [rowEquiv_iff]
     funext l
     show rowPattern (ρ.symm • s) l = rowPattern t l
     rw [rowPattern_smul]
@@ -966,8 +965,8 @@ theorem bilinM_polytabloid_self {k : Type} [CommRing k] (μ : YoungDiagram)
     intro π σ
     constructor
     · intro heq
-      rw [Tabloid.mk, Tabloid.mk, Quotient.eq, rowEquiv_iff,
-          rowPattern_smul, rowPattern_smul] at heq
+      rw [Tabloid.mk, Tabloid.mk] at heq; erw [Quotient.eq] at heq
+      rw [rowEquiv_iff, rowPattern_smul, rowPattern_smul] at heq
       have hrow : (σ : Equiv.Perm (Fin (nOf μ)))⁻¹ * (π : Equiv.Perm (Fin (nOf μ)))
           ∈ rowStab t := by
         rw [mem_rowStab]

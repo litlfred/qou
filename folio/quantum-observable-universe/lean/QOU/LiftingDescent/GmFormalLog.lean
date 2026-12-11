@@ -57,19 +57,19 @@ theorem natCast_succ_mul_inv_smul (n : ℕ) (a : K) :
   have e : ((n : K) + 1) = algebraMap ℚ K ((n + 1 : ℕ) : ℚ) := by push_cast; simp
   rw [e, mul_comm, ← Algebra.smul_def, smul_smul, mul_inv_cancel₀ (by positivity), one_smul]
 
-theorem derivative_integ (f : K⟦X⟧) : d⁄dX K (integ f) = f := by
+theorem derivative_integ (f : K⟦X⟧) : d⁄dX (integ f) = f := by
   ext n
   rw [coeff_derivative, integ, coeff_mk, if_neg (Nat.succ_ne_zero n), Nat.add_sub_cancel]
   exact natCast_succ_mul_inv_smul n _
 
 /-- **The formal logarithm** `log f = ∫ f′ f⁻¹`, with `f⁻¹ = Ring.inverse f`. -/
-def formalLog (f : K⟦X⟧) : K⟦X⟧ := integ (d⁄dX K f * Ring.inverse f)
+def formalLog (f : K⟦X⟧) : K⟦X⟧ := integ (d⁄dX f * Ring.inverse f)
 
 theorem constantCoeff_formalLog (f : K⟦X⟧) : constantCoeff (formalLog f) = 0 :=
   constantCoeff_integ _
 
 theorem derivative_formalLog (f : K⟦X⟧) :
-    d⁄dX K (formalLog f) = d⁄dX K f * Ring.inverse f :=
+    d⁄dX (formalLog f) = d⁄dX f * Ring.inverse f :=
   derivative_integ _
 
 /-- **`log` is a homomorphism `G_m → G_a`.** -/
@@ -81,7 +81,7 @@ theorem formalLog_mul {f g : K⟦X⟧} (hf : IsUnit (constantCoeff f))
       Derivation.leibniz, Ring.mul_inverse_rev, smul_eq_mul, smul_eq_mul]
     have hf' := Ring.mul_inverse_cancel f ((PowerSeries.isUnit_iff_constantCoeff).mpr hf)
     have hg' := Ring.mul_inverse_cancel g ((PowerSeries.isUnit_iff_constantCoeff).mpr hg)
-    linear_combination (d⁄dX K g * Ring.inverse g) * hf' + (d⁄dX K f * Ring.inverse f) * hg'
+    linear_combination (d⁄dX g * Ring.inverse g) * hf' + (d⁄dX f * Ring.inverse f) * hg'
   · rw [map_add, constantCoeff_formalLog, constantCoeff_formalLog, constantCoeff_formalLog,
       add_zero]
 
@@ -101,7 +101,7 @@ theorem formalLog_pow {f : K⟦X⟧} (hf : IsUnit (constantCoeff f)) (n : ℕ) :
 
 /-- **The energy series is the invariant derivative of the formal logarithm.** -/
 theorem invLogDeriv_eq (f : K⟦X⟧) :
-    QOU.MassTheory.EnergyReadingTower.invLogDeriv f = (1 + X) * d⁄dX K (formalLog f) := by
+    QOU.MassTheory.EnergyReadingTower.invLogDeriv f = (1 + X) * d⁄dX (formalLog f) := by
   rw [derivative_formalLog, QOU.MassTheory.EnergyReadingTower.invLogDeriv, mul_assoc]
 
 omit [Algebra ℚ K] in

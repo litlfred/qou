@@ -82,7 +82,7 @@ theorem chiral_odd_rank_two {K : Type*} [Field K] [DecidableEq K] (d u v : K) (h
   have hF : IsUnit (F d).det := by
     have := congrArg Matrix.det (F_sq d h1 h2)
     rw [det_mul, det_one] at this
-    exact isUnit_of_mul_eq_one _ _ this
+    exact IsUnit.of_mul_eq_one _ this
   rw [rank_mul_eq_left_of_isUnit_det _ _ hF, rank_mul_eq_right_of_isUnit_det _ _ hF,
     rank_diagonal]
   rw [Fintype.card_subtype]

@@ -1,8 +1,7 @@
 import QOU.Core.LieDerivativeComplex
 import Mathlib.Analysis.Calculus.DifferentialForm.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import Mathlib.Analysis.NormedSpace.Alternating.Curry
-
+import Mathlib.Analysis.Normed.Module.Alternating.Curry
 /-!
 # Bridge: Chevalley–Eilenberg calculus ↔ Mathlib's analytic `extDeriv`
 

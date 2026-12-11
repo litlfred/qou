@@ -54,7 +54,7 @@ def tangentSeries : K[T;T⁻¹] →+* K⟦X⟧ :=
 
 /-- The invariant logarithmic derivative of `G_m` in the coordinate `t = q − 1`:
 `f ↦ (1 + t) f′ / f`. -/
-def invLogDeriv (f : K⟦X⟧) : K⟦X⟧ := (1 + X) * d⁄dX K f * Ring.inverse f
+def invLogDeriv (f : K⟦X⟧) : K⟦X⟧ := (1 + X) * d⁄dX f * Ring.inverse f
 
 /-- **The invariant log-derivative is a homomorphism** from `×` to `+`. -/
 theorem invLogDeriv_mul {f g : K⟦X⟧} (hf : IsUnit (constantCoeff f))
@@ -64,8 +64,8 @@ theorem invLogDeriv_mul {f g : K⟦X⟧} (hf : IsUnit (constantCoeff f))
   have hf' := Ring.mul_inverse_cancel f ((PowerSeries.isUnit_iff_constantCoeff).mpr hf)
   have hg' := Ring.mul_inverse_cancel g ((PowerSeries.isUnit_iff_constantCoeff).mpr hg)
   rw [Derivation.leibniz, Ring.mul_inverse_rev, smul_eq_mul, smul_eq_mul]
-  linear_combination ((1 + X) * d⁄dX K g * Ring.inverse g) * hf' +
-    ((1 + X) * d⁄dX K f * Ring.inverse f) * hg'
+  linear_combination ((1 + X) * d⁄dX g * Ring.inverse g) * hf' +
+    ((1 + X) * d⁄dX f * Ring.inverse f) * hg'
 
 theorem invLogDeriv_one : invLogDeriv (1 : K⟦X⟧) = 0 := by
   simp [invLogDeriv, Ring.inverse_one]
@@ -88,7 +88,7 @@ theorem constantCoeff_invLogDeriv (f : K⟦X⟧) :
     constantCoeff (invLogDeriv f) = coeff 1 f * Ring.inverse (constantCoeff f) := by
   unfold invLogDeriv
   rw [map_mul, map_mul, constantCoeff_ringInverse]
-  have h1 : constantCoeff (d⁄dX K f) = coeff 1 f := by
+  have h1 : constantCoeff (d⁄dX f) = coeff 1 f := by
     rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, PowerSeries.coeff_derivative]
     simp
   rw [h1]
