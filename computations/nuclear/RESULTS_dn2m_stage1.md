@@ -151,3 +151,27 @@ Noted for the next preregistration:
 - The shell correction is converged to < 1 keV only for `M ≥ 70`. Lighter particle numbers need `N_max` > 24.
 
 **Bean status.** The converged ΔN = 2 shell correction exists, which was stage 1′'s question. The C1 deformation-energy arm built on it is refuted over the full range. Nothing goes to production.
+
+---
+
+# Stages 1″, 1‴, 3′: certifying every particle number, then rescoring
+
+| Stage | Particle numbers | Result |
+|---|---|---|
+| 1″ (`PREREGISTRATION_dn2m_stage1second_light_m_convergence.md`) | `M = 49..69` | passes, `N* = 21` (0.47 / 0.36 keV at `ħω₀(100)`), plateau 3,654 / 3,654 |
+| 1′ (above) | `M = 70..127` | passes, `N* = 23` |
+| 1‴ (`PREREGISTRATION_dn2m_stage1third_heavy_m_convergence.md`) | `M = 128..160` | passes, `N* = 25` (0.96 / 0.88 keV at `ħω₀(100)`), plateau 5,742 / 5,742 |
+
+1″ rested on a wrong premise: stage 3's uncertified numbers were `M > 127`, not `M < 70`. 1‴ corrects this, and its preregistration says so.
+
+At `N_max = 26` every particle number in `S_full` is certified.
+
+**Stage 3′** (`PREREGISTRATION_dn2m_stage3prime_full_range_certified.md`, witness `dn2m-stage3prime-full-range-certified.witness.json`) is stage 3 at `N_max = 26`. The convergence certificate is 0.878 keV, so (iii) clears. The medians are unchanged at the printed digits:
+
+| Median | arm_4 | c1a | c1b |
+|---|---:|---:|---:|
+| `Q_α` 1,051 | 18.436 % | 25.894 % | 21.462 % |
+| `Q_α` 180–209 | 32.469 % | 16.352 % | 24.902 % |
+| binding 2,548 | 0.5560 % | 0.6250 % | 0.5244 % |
+
+**Verdict: still refuted, by (i) and (iv).** Stage 3's refutation was not caused by truncation. Nothing is adopted.
