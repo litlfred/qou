@@ -2,7 +2,7 @@
 # qou-uiln
 $schema: bean/1.0.0
 title: 'Lean viewer: every block shows its Lean status, human statement and source link in one glance'
-status: todo
+status: in-progress
 type: feature
 priority: high
 tags:
@@ -32,3 +32,6 @@ Missing (the work of this bean):
 3. A flag for declarations that use the one archimedean/transcendental step (QOU/Transcendental/), per the strangler rules.
 4. A filter on the module tree: show only pending / sorry declarations.
 Platform files: cat-harness-tools `lean-kg-pages.ts`, `lean-kg-ingest.ts`; viewer.js / lean-decl.js.
+
+## Progress
+- 2026-12-11: items 1 and 2 (status chip; block title beside the Lean) in folio-assistant-sci PR #295. They reach qou after it merges, qou re-pins folio-assistant-sci and the Lean render is rebuilt. Next: item 3 (archimedean flag), item 4 (pending-only filter).
