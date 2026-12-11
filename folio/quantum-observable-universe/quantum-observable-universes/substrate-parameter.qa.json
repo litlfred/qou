@@ -1494,6 +1494,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "9acedc3824e2",
+          "ts": "c77e4bdb41eb",
+          "lean": "6d473c444773",
+          "lean_statement": "b9a36326db59"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T18:50:56.436Z",
+        "reviewed_sha": "4a07beaa0fc5fb699fc419017b4e6a2fd5e39fab",
+        "severity": "minor",
+        "evidence": "The ring-level content agrees, but the block's Lean ref does not point at it. substrate-parameter.ts: lean.ref 'qou:QOU.AetherParameter', which is 'structure AetherParameter (M) where field : M -> R_q' with R_q = LaurentPolynomial Z (substrate-parameter.lean): a field over a space M valued in Z[q,q^-1], with no d, no pi_V and no unit condition. The re-based narrative says none of that: R any commutative ring, q a unit, d_q = q^-1 d + (1 - q^-1) pi_V o d for any idempotent pi_V. The declaration that says exactly what the narrative says is QOU.AetherParameterRing.aether_parameter_ring (uniqueness via dq_universal, q d_q = pi_H o d + q pi_V o d, determination of q when pi_H o d is torsion-free, d_q = d at q = 1), which agrees item by item. Fix: repoint lean.ref to qou:QOU.AetherParameterRing.aether_parameter_ring (or a def of d_q) and keep AetherParameter / ArchimedeanAetherField as the realisation in rem:aether-parameter-limits-and-lusztig.",
+        "notes": "Independent reviewer (did not author). Compiled QOU.Core.AetherParameterRing with lean-direct-cone -j 1 (10/10 OK); no sorry. A definition, so result-completeness does not gate on this verdict."
       }
     ],
     "proof-statement-integrity": [
@@ -2562,6 +2581,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-24T10:28:12.946Z",
+  "updated_at": "2026-12-10T18:50:56.436Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }
