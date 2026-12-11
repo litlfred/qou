@@ -37,10 +37,11 @@ Four facts behind the Bring / SU(2) / braid picture
 namespace QOU.BringsSurface.BringBraidIcosahedral
 
 /-- A character of the Hecke relation takes the value `q` or the deformed
-sign `-q⁻¹`. -/
-theorem hecke_char_eigen {R : Type*} [Field R] (q x : R) (hq : q ≠ 0) :
-    x ^ 2 = (q - q⁻¹) * x + 1 ↔ x = q ∨ x = -q⁻¹ := by
-  have hqq : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+sign `-q⁻¹`. Over any commutative ring without zero divisors, with `q` a unit
+(over a field: any `q ≠ 0`, via `Units.mk0`). -/
+theorem hecke_char_eigen {R : Type*} [CommRing R] [NoZeroDivisors R] (q : Rˣ) (x : R) :
+    x ^ 2 = ((q : R) - ↑q⁻¹) * x + 1 ↔ x = q ∨ x = -↑q⁻¹ := by
+  have hqq : (q : R) * ↑q⁻¹ = 1 := q.mul_inv
   constructor
   · intro h
     have : (x - q) * (x + q⁻¹) = 0 := by linear_combination h - hqq

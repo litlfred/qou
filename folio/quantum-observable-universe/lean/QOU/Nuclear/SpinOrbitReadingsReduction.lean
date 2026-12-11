@@ -54,7 +54,7 @@ theorem inv_eq_sub {R : Type*} [CommRing R] [Ring A] [Algebra R A] (h : R) (σ :
 
 /-- Length-two cost gap for any linear functional `τ` with `τ 1 = 1`:
 `τ(σ²) − τ((σ − h)²) = h (2 τ σ − h)`. -/
-theorem gap_two {F : Type*} [Field F] [Algebra F A] (τ : A →ₗ[F] F) (h : F) (σ : A)
+theorem gap_two {F : Type*} [CommRing F] [Algebra F A] (τ : A →ₗ[F] F) (h : F) (σ : A)
     (hσ : σ * σ = h • σ + 1) (h1 : τ 1 = 1) :
     τ (σ * σ) - τ ((σ - h • (1 : A)) * (σ - h • (1 : A))) = h * (2 * τ σ - h) := by
   have e : (σ - h • (1 : A)) * (σ - h • (1 : A)) = (1 - h • σ) + (h * h) • (1 : A) := by

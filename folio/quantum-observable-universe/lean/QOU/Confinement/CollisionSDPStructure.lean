@@ -37,35 +37,43 @@ section Congruence
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- The orthogonal-form matrix `M_o = D⁻¹ M D` for `D = diag d`, with `D⁻¹ = diag d⁻¹`. -/
-def orthoForm {R : Type*} [Field R] (d : n → R) (M : Matrix n n R) : Matrix n n R :=
-  diagonal (fun i => (d i)⁻¹) * M * diagonal d
+/-- The orthogonal-form matrix `M_o = D⁻¹ M D` for `D = diag d` with unit entries, so
+`D⁻¹ = diag d⁻¹` (over a field: any nowhere-zero `d`, via `Units.mk0`). -/
+def orthoForm {R : Type*} [CommRing R] (d : n → Rˣ) (M : Matrix n n R) : Matrix n n R :=
+  diagonal (fun i => (((d i)⁻¹ : Rˣ) : R)) * M * diagonal (fun i => (d i : R))
 
-/-- **Congruence identity** (generic field): `D (M_o + M_oᵀ) D = M G + G Mᵀ`,
-`G = D² = diag (d²)`. -/
-theorem congr_symmPart_eq {R : Type*} [Field R] (d : n → R) (hd : ∀ i, d i ≠ 0)
-    (M : Matrix n n R) :
-    diagonal d * (orthoForm d M + (orthoForm d M)ᵀ) * diagonal d
-      = M * diagonal (fun i => d i * d i) + diagonal (fun i => d i * d i) * Mᵀ := by
-  have hL : diagonal d * diagonal (fun i => (d i)⁻¹) = (1 : Matrix n n R) := by
+/-- **Congruence identity** (generic commutative ring, unit diagonal):
+`D (M_o + M_oᵀ) D = M G + G Mᵀ`, `G = D² = diag (d²)`. -/
+theorem congr_symmPart_eq {R : Type*} [CommRing R] (d : n → Rˣ) (M : Matrix n n R) :
+    diagonal (fun i => (d i : R)) * (orthoForm d M + (orthoForm d M)ᵀ) *
+        diagonal (fun i => (d i : R))
+      = M * diagonal (fun i => (d i : R) * d i) + diagonal (fun i => (d i : R) * d i) * Mᵀ := by
+  have hL : diagonal (fun i => (d i : R)) * diagonal (fun i => (((d i)⁻¹ : Rˣ) : R))
+      = (1 : Matrix n n R) := by
     rw [diagonal_mul_diagonal, ← diagonal_one]
-    congr 1; funext i; exact mul_inv_cancel₀ (hd i)
-  have hR : diagonal (fun i => (d i)⁻¹) * diagonal d = (1 : Matrix n n R) := by
+    congr 1; funext i; exact (d i).mul_inv
+  have hR : diagonal (fun i => (((d i)⁻¹ : Rˣ) : R)) * diagonal (fun i => (d i : R))
+      = (1 : Matrix n n R) := by
     rw [diagonal_mul_diagonal, ← diagonal_one]
-    congr 1; funext i; exact inv_mul_cancel₀ (hd i)
-  have hDD : diagonal d * diagonal d = diagonal (fun i => d i * d i) := diagonal_mul_diagonal _ _
+    congr 1; funext i; exact (d i).inv_mul
+  have hDD : diagonal (fun i => (d i : R)) * diagonal (fun i => (d i : R))
+      = diagonal (fun i => (d i : R) * d i) := diagonal_mul_diagonal _ _
   unfold orthoForm
   rw [transpose_mul, transpose_mul, diagonal_transpose, diagonal_transpose,
     Matrix.mul_add, Matrix.add_mul]
   congr 1
-  · calc diagonal d * (diagonal (fun i => (d i)⁻¹) * M * diagonal d) * diagonal d
-        = (diagonal d * diagonal (fun i => (d i)⁻¹)) * M * (diagonal d * diagonal d) := by
+  · calc diagonal (fun i => (d i : R)) * (diagonal (fun i => (((d i)⁻¹ : Rˣ) : R)) * M *
+          diagonal (fun i => (d i : R))) * diagonal (fun i => (d i : R))
+        = (diagonal (fun i => (d i : R)) * diagonal (fun i => (((d i)⁻¹ : Rˣ) : R))) * M *
+            (diagonal (fun i => (d i : R)) * diagonal (fun i => (d i : R))) := by
           simp only [Matrix.mul_assoc]
-      _ = M * diagonal (fun i => d i * d i) := by rw [hL, hDD, Matrix.one_mul]
-  · calc diagonal d * (diagonal d * (Mᵀ * diagonal (fun i => (d i)⁻¹))) * diagonal d
-        = (diagonal d * diagonal d) * Mᵀ * (diagonal (fun i => (d i)⁻¹) * diagonal d) := by
+      _ = M * diagonal (fun i => (d i : R) * d i) := by rw [hL, hDD, Matrix.one_mul]
+  · calc diagonal (fun i => (d i : R)) * (diagonal (fun i => (d i : R)) *
+          (Mᵀ * diagonal (fun i => (((d i)⁻¹ : Rˣ) : R)))) * diagonal (fun i => (d i : R))
+        = (diagonal (fun i => (d i : R)) * diagonal (fun i => (d i : R))) * Mᵀ *
+            (diagonal (fun i => (((d i)⁻¹ : Rˣ) : R)) * diagonal (fun i => (d i : R))) := by
           simp only [Matrix.mul_assoc]
-      _ = diagonal (fun i => d i * d i) * Mᵀ := by rw [hR, hDD, Matrix.mul_one]
+      _ = diagonal (fun i => (d i : R) * d i) * Mᵀ := by rw [hR, hDD, Matrix.mul_one]
 
 /-- Over `ℝ`, congruence by a real diagonal matrix preserves PSD. -/
 theorem posSemidef_diag_conj {d : n → ℝ} {X : Matrix n n ℝ} (hX : X.PosSemidef) :
@@ -73,12 +81,16 @@ theorem posSemidef_diag_conj {d : n → ℝ} {X : Matrix n n ℝ} (hX : X.PosSem
   have h := hX.conjTranspose_mul_mul_same (diagonal d)
   rwa [diagonal_conjTranspose, star_trivial] at h
 
-/-- **Reading-2 test without square roots** (over `ℝ`): the symmetric part
-`M_o + M_oᵀ` of the orthogonal form is PSD iff `M G + G Mᵀ` is PSD. -/
+/-- **Reading-2 test without square roots** (over `ℝ`): for a nowhere-zero diagonal `d`, the
+symmetric part `M_o + M_oᵀ` of the orthogonal form is PSD iff `M G + G Mᵀ` is PSD. -/
 theorem symmPart_posSemidef_iff {d : n → ℝ} (hd : ∀ i, d i ≠ 0) (M : Matrix n n ℝ) :
-    (orthoForm d M + (orthoForm d M)ᵀ).PosSemidef ↔
+    (orthoForm (fun i => Units.mk0 (d i) (hd i)) M +
+        (orthoForm (fun i => Units.mk0 (d i) (hd i)) M)ᵀ).PosSemidef ↔
       (M * diagonal (fun i => d i * d i) + diagonal (fun i => d i * d i) * Mᵀ).PosSemidef := by
-  rw [← congr_symmPart_eq d hd M]
+  set u : n → ℝˣ := fun i => Units.mk0 (d i) (hd i)
+  have hu : (fun i => (u i : ℝ)) = d := funext fun i => Units.val_mk0 (hd i)
+  have hGG : (fun i => d i * d i) = fun i => (u i : ℝ) * u i := by rw [← hu]
+  rw [hGG, ← congr_symmPart_eq u M, hu]
   constructor
   · exact posSemidef_diag_conj
   · intro h
@@ -90,10 +102,10 @@ theorem symmPart_posSemidef_iff {d : n → ℝ} (hd : ∀ i, d i ≠ 0) (M : Mat
       rw [diagonal_mul_diagonal, ← diagonal_one]
       congr 1; funext i; exact mul_inv_cancel₀ (hd i)
     have e : diagonal (fun i => (d i)⁻¹) *
-        (diagonal d * (orthoForm d M + (orthoForm d M)ᵀ) * diagonal d) *
-          diagonal (fun i => (d i)⁻¹) = orthoForm d M + (orthoForm d M)ᵀ := by
+        (diagonal d * (orthoForm u M + (orthoForm u M)ᵀ) * diagonal d) *
+          diagonal (fun i => (d i)⁻¹) = orthoForm u M + (orthoForm u M)ᵀ := by
       calc _ = (diagonal (fun i => (d i)⁻¹) * diagonal d) *
-              (orthoForm d M + (orthoForm d M)ᵀ) *
+              (orthoForm u M + (orthoForm u M)ᵀ) *
               (diagonal d * diagonal (fun i => (d i)⁻¹)) := by simp only [Matrix.mul_assoc]
         _ = _ := by rw [hR, hL, Matrix.one_mul, Matrix.mul_one]
     rwa [e] at h'
@@ -263,9 +275,9 @@ theorem blend_cost_le {n : Type*} [Fintype n] {A B C : Matrix n n ℝ} {ε : ℝ
     ring
   rw [e, abs_mul, abs_of_nonneg hε0]
 
-/-- **(F) Bound loss of a diagonal shift** (generic ordered field). If `|tr S| ≤ T` and
+/-- **(F) Bound loss of a diagonal shift** (generic ordered commutative ring). If `|tr S| ≤ T` and
 `t ≥ 0`, replacing `Y` by `Y + t • 1` moves `tr (Y * S)` by at most `t * T`. -/
-theorem shift_trace_dist_le {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+theorem shift_trace_dist_le {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     {n : Type*} [Fintype n] [DecidableEq n] (Y S : Matrix n n R) {t T : R}
     (ht : 0 ≤ t) (hS : |S.trace| ≤ T) :
     |((Y + t • (1 : Matrix n n R)) * S).trace - (Y * S).trace| ≤ t * T := by
@@ -305,10 +317,10 @@ theorem weak_duality_shifted {ι : Type*} [Fintype ι] {m k : ℕ}
     w hw hw1 ha hS
 
 /-- **(G) Lipschitz extension of a dual height in a parameter** (generic ordered
-field). If `g + h s p ≤ c s p` for every state, each height term moves by at most `L`
+commutative ring). If `g + h s p ≤ c s p` for every state, each height term moves by at most `L`
 (`|h s p' - h s p| ≤ L`) and each cost drops by at most `Lc` (`c s p - Lc ≤ c s p'`),
 then `g - L - Lc` satisfies the dual inequality at `p'`. -/
-theorem dual_height_lipschitz {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+theorem dual_height_lipschitz {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     {ι P : Type*} (h c : ι → P → R) {g L Lc : R} {p p' : P}
     (hdual : ∀ s, g + h s p ≤ c s p) (hL : ∀ s, |h s p' - h s p| ≤ L)
     (hc : ∀ s, c s p - Lc ≤ c s p') :

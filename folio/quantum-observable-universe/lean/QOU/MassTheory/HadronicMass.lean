@@ -67,9 +67,10 @@ from the topology of quark-binding links. -/
     - `m_plus`:  mass of the `L₊` resolution (positive crossing)
     - `m_minus`: mass of the `L₋` resolution (negative crossing)
     - `m_zero`:  mass of the `L₀` resolution (smoothing) -/
-structure SkeinMassRelation {K : Type*} [Field K] where
-  /-- The half-power variable `t` of the substrate parameter (`q = t²`). -/
-  t : K
+structure SkeinMassRelation {K : Type*} [CommRing K] where
+  /-- The half-power variable `t` of the substrate parameter (`q = t²`), a unit of the
+      base ring (over a field: any `t ≠ 0`). -/
+  t : Kˣ
   /-- Mass of the L₊ resolution. -/
   m_plus : K
   /-- Mass of the L₋ resolution. -/
@@ -78,7 +79,8 @@ structure SkeinMassRelation {K : Type*} [Field K] where
   m_zero : K
   /-- The Skein relation holds, in the half-power variable `t` (`q = t²`):
       `q·m₊ − q⁻¹·m₋ = (t − t⁻¹)·m₀`. -/
-  skein : t ^ 2 * m_plus - (t ^ 2)⁻¹ * m_minus = (t - t⁻¹) * m_zero
+  skein : ((t ^ 2 : Kˣ) : K) * m_plus - ((t ^ 2)⁻¹ : Kˣ) * m_minus
+    = ((t : K) - ((t⁻¹ : Kˣ) : K)) * m_zero
 
 /-- The **quark flavor factor** `Q(q)` encodes the quark content of a
     hadron and its coupling to the substrate parameter `q`.
