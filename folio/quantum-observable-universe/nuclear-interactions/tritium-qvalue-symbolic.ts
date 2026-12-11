@@ -18,4 +18,7 @@ export default proposition({
   uses: [
     "prop:branching-qvalue-factorization",
   ],
+  authorNotes: [
+    { kind: "caveat", date: "2026-12-10", body: "The statement assumes the parity offset $\\delta_3 = 0$ of rem:positron-correction. A corpus grep (2026-12-10) found no derivation: the offset is a per-case choice there. Tracked in bean `qou-ue9e`. Owner card 2026-12-10 on #13103: \"Approve all; tritium gets a bean if δ₃=0 not derived (Recommended)\"." },
+  ],
 });
