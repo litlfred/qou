@@ -1522,17 +1522,10 @@
 "precision": 1
 },
 "computations/h2o_angle_activeset_gb.py": {
-"fit": 2,
 "literal": 1
-},
-"computations/h2o_angle_gb_truncation_inverse.py": {
-"fit": 2
 },
 "computations/h2o_angle_knot_correction.py": {
 "literal": 1
-},
-"computations/h2o_bond_angle_magnitude_vsepr.py": {
-"fit": 2
 },
 "computations/h4_residual_higher_precision_pslq.py": {
 "identify": 2
@@ -2205,9 +2198,6 @@
 "computations/per_braid_tower.py": {
 "precision": 1
 },
-"computations/per_nucleon_shift_derivation.py": {
-"fit": 1
-},
 "computations/per_observable_100x_status.py": {
 "truncation": 2
 },
@@ -2224,7 +2214,6 @@
 "literal": 5
 },
 "computations/pn_alpha_lp_dual.py": {
-"fit": 3,
 "literal": 1
 },
 "computations/pn_letter_causal_test_probe.py": {
@@ -7494,7 +7483,6 @@
 "literal": 9
 },
 "tools/pyhecke/python/pyhecke/lp_dual_solver.py": {
-"fit": 5,
 "literal": 3
 },
 "tools/pyhecke/python/pyhecke/regime_scanner.py": {
