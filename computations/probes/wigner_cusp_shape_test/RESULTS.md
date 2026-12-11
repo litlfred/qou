@@ -22,8 +22,8 @@ the data sit near 2–3. The isospin shape `T(T+1)` matches best, and the produc
 0.993. Away from `N = Z`, the double difference is therefore close to constant, as every quadratic shape
 predicts. Even so, a positive background constant common to `x_k` and `y_k` would pull `r` toward 1.
 Pairing and the non-isovector residual pn interaction are such contributions, and this test cannot
-separate them. A pure `T(T+4)` isovector term would need a background of about `1.5 y_k` in each `δV`
-to be diluted to the measured ratio. Checking that would need its own preregistration. As run, the
+separate them. A pure `T(T+4)` isovector term (`r ≈ 5.2`) would be diluted to the measured 2.43 by a common
+background `c` of about twice its own `N = Z + 2` value, which is about two-thirds of the measured `y_k`. Checking that would need its own preregistration. As run, the
 test does **not** support the SU(4)-Casimir shape over the alternatives.
 
 **What it means for the derivation.** In Wigner's limit the SU(4) Casimir appears only when the
