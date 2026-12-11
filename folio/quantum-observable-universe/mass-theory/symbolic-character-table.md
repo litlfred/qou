@@ -1,12 +1,14 @@
-*Let $H_n$ be the Hecke algebra with $(\sigma_i - q)(\sigma_i + q^{-1}) = 0$ over a field in
-which $q$ is not a root of unity, let $h = q - q^{-1}$, and let $\chi_\lambda$ be the character
-of the seminormal module $S^\lambda$, whose basis is the standard Young tableaux of shape
+*Let $H_n$ be the Hecke algebra with $(\sigma_i - q)(\sigma_i + q^{-1}) = 0$ over a commutative
+ring in which $q$ is a unit and $1 - q^m$ is a unit for every integer $m \neq 0$ (over a field:
+$q$ is not a root of unity), let $h = q - q^{-1}$, and let $\chi_\lambda$ be the character
+of the seminormal module $S^\lambda$, free with basis the standard Young tableaux of shape
 $\lambda$. For every partition $\lambda$ (in particular every $\lambda \vdash n \leq 7$),*
 
-$$\chi_\lambda(\sigma_1) = r_\lambda\, q - k_\lambda\, q^{-1} = c_\lambda\, h, \qquad c_\lambda = \frac{r_\lambda q^2 - k_\lambda}{q^2 - 1} \in \mathbb{Q}(q^2),$$
+$$\chi_\lambda(\sigma_1) = r_\lambda\, q - k_\lambda\, q^{-1} = c_\lambda\, h, \qquad c_\lambda = \frac{r_\lambda q^2 - k_\lambda}{q^2 - 1},$$
 
 *where $r_\lambda$ and $k_\lambda$ count the standard tableaux in which $1$ and $2$ share a row
-and a column, respectively.*
+and a column, respectively; $q^2 - 1$ is a unit, so $c_\lambda$ is a rational function of $q^2$
+with integer coefficients.*
 
 *Self-conjugate partitions have integer coefficients $c_\lambda = f^\lambda/2$:*
 

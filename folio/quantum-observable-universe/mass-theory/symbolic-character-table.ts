@@ -10,7 +10,7 @@ export default proposition({
   cites: ["hoefsmit1974", "sagan2001"],
   tags: ["character", "seminormal", "symbolic", "partition", "self-conjugate"],
   authorNotes: [
-    { kind: "status", date: "2026-12-11", body: "Upgraded back from conj:symbolic-character-table (bean qou-d7kc): `QOU.BraidKnot.SeminormalCharacterTable.symbolic_character_table_hecke` proves the three parts as characters of Hoefsmit's seminormal representation `seminormalRep` of $H_{n+1}(q)$, over a field with $q$ not a root of unity. Part (i) is proved for every shape, so the bound $n \\le 7$ is no longer a restriction." },
+    { kind: "status", date: "2026-12-11", body: "Upgraded back from conj:symbolic-character-table (bean qou-d7kc): `QOU.BraidKnot.SeminormalCharacterTable.symbolic_character_table_hecke` proves the three parts as characters of Hoefsmit's seminormal representation `seminormalRepOf` of $H_{n+1}(q)$, over a commutative ring with $q$ a unit (inverse $q_i$, $q q_i = 1$) and $1 - q^m$ a unit for every integer $m \neq 0$ (`GenericParameter.GenericUnits`; over a field, $q$ not a root of unity). Part (i) is proved for every shape, so the bound $n \\le 7$ is no longer a restriction." },
     {
       kind: "note",
       date: "2026-07-19",
