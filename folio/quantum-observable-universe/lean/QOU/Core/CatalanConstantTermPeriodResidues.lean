@@ -84,7 +84,7 @@ def constantTermLM : LaurentPolynomial R →ₗ[R] R where
   toFun := constantTerm
   map_add' f g := laurentCoeff_add f g 0
   map_smul' r f := by
-    change (r • f) 0 = r * f 0
+    change (r • f).coeff 0 = r * f.coeff 0
     simp [smul_eq_mul]
 
 /-- `algebraicResidue` packaged as an `R`-linear map `LaurentPolynomial R →ₗ[R] R`. -/

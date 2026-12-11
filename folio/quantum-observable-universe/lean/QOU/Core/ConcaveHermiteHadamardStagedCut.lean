@@ -273,9 +273,9 @@ theorem scAsymLowerErr_nonneg {εLo εHi : K} (hLo : 0 ≤ εLo) (hHi : 0 ≤ ε
     simp only [scAsymLowerErr]
     refine add_nonneg ?_ (scAsymLowerErr_nonneg hLo hHi ws)
     split_ifs with hw
-    · exact mul_nonneg (Int.cast_nonneg.mpr hw) hLo
+    · exact mul_nonneg (Int.cast_nonneg hw) hLo
     · have hw' : 0 ≤ -w := by omega
-      exact mul_nonneg (Int.cast_nonneg.mpr hw') hHi
+      exact mul_nonneg (Int.cast_nonneg hw') hHi
 
 theorem scAsymUpperErr_nonneg {εLo εHi : K} (hLo : 0 ≤ εLo) (hHi : 0 ≤ εHi) :
     ∀ ws : List (ℤ × ℕ), 0 ≤ scAsymUpperErr εLo εHi ws
@@ -284,9 +284,9 @@ theorem scAsymUpperErr_nonneg {εLo εHi : K} (hLo : 0 ≤ εLo) (hHi : 0 ≤ ε
     simp only [scAsymUpperErr]
     refine add_nonneg ?_ (scAsymUpperErr_nonneg hLo hHi ws)
     split_ifs with hw
-    · exact mul_nonneg (Int.cast_nonneg.mpr hw) hHi
+    · exact mul_nonneg (Int.cast_nonneg hw) hHi
     · have hw' : 0 ≤ -w := by omega
-      exact mul_nonneg (Int.cast_nonneg.mpr hw') hLo
+      exact mul_nonneg (Int.cast_nonneg hw') hLo
 
 /-- **Unified Multi-Window Linear-Combination Squeeze (`scLinearComb_squeeze`):**
 Propagates two-sided prefix-sum slack `(-εLo, +εHi)` across any weighted list `ws : List (ℤ × ℕ)`,
@@ -311,7 +311,7 @@ theorem scLinearComb_squeeze (G g : K → K) (h εLo εHi : K)
       dsimp [d, dt]; ring
     rw [hsplit]
     split_ifs with hw
-    · have hwK : (0 : K) ≤ (w : K) := Int.cast_nonneg.mpr hw
+    · have hwK : (0 : K) ≤ (w : K) := Int.cast_nonneg hw
       have h1 : -(w : K) * εLo ≤ (w : K) * d := by
         have := mul_le_mul_of_nonneg_left hk_lo hwK
         linarith
@@ -319,7 +319,7 @@ theorem scLinearComb_squeeze (G g : K → K) (h εLo εHi : K)
       constructor <;> linarith
     · have hw_neg : 0 ≤ -w := by omega
       have hnwK : (0 : K) ≤ -(w : K) := by
-        have : (0 : K) ≤ ((-w : ℤ) : K) := Int.cast_nonneg.mpr hw_neg
+        have : (0 : K) ≤ ((-w : ℤ) : K) := Int.cast_nonneg hw_neg
         rwa [Int.cast_neg] at this
       rw [Int.cast_neg]
       have h1 : -(-(w : K) * εHi) ≤ (w : K) * d := by
@@ -364,6 +364,7 @@ theorem runningStageHi_anti (rawHi : ℕ → ℚ) : Antitone (runningStageHi raw
   exact Finset.inf'_mono rawHi (Finset.range_mono (Nat.add_le_add_right hMN 1))
     ⟨0, Finset.mem_range.mpr (Nat.zero_lt_succ M)⟩
 
+set_option backward.isDefEq.respectTransparency false in
 theorem runningStageLo_le_runningStageHi {rawLo rawHi : ℕ → ℚ}
     (hcross : ∀ M N : ℕ, rawLo M ≤ rawHi N) (N : ℕ) :
     runningStageLo rawLo N ≤ runningStageHi rawHi N := by
@@ -406,6 +407,7 @@ theorem mkSCVolumeStagedCut_width_le (rawLo rawHi : ℕ → ℚ)
   have h2 := runningStageHi_le_rawHi rawHi N
   linarith
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Any rational observable `v : ℚ` enclosed by every raw Hermite–Hadamard stage bracket
 `[rawLo N, rawHi N]` automatically induces cross-stage soundness and lies in `InAllStages` of
 `mkSCVolumeStagedCut`. -/
