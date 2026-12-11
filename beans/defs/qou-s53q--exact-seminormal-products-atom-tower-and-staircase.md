@@ -2,14 +2,14 @@
 # qou-s53q
 $schema: bean/1.0.0
 title: 'Exact seminormal products in atom_level_wedderburn_tower and staircase_ew_residual_conjecture (scipy.sparse float64 + ARPACK eigs)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - exact-solutions
     - compute-accuracy
 created_at: 2026-12-11T18:00:00Z
-updated_at: 2026-12-11T21:00:00Z
+updated_at: 2026-12-11T22:45:00Z
 parent: qou-n72n
 ---
 
@@ -36,3 +36,10 @@ Not started. The float runs take about 10 min (atom tower) and 8 min (staircase,
 - Correction: the staircase commits missed PR 13654, which merged before they were pushed. They are now in PR 13696.
 - Atom tower: retired to fsh-guts in PR 13678, by owner tap. Both blocks were repointed to tr_m_atom_via_transfer.
 - ρ₄ certified attempt: ball arithmetic plus acb_mat.eig (Rump) took about 16 min at dim 768 and isolated 0 of 768 eigenvalues, because the spectrum is highly degenerate. The next route is a structural block split, for example under the λ ↦ −1/λ involution seen on (3,2,1), before certification. Open.
+
+## Done (2026-12-11, PR 13696; Carl: "Split that matrix into blocks")
+- **Block split.** The head is σ_1..σ_5; the tail σ_7, σ_9 (and σ_11, σ_13 for ρ_5) commutes with the head and within itself. So V_λ = ⊕_{μ⊢6} V_μ ⊗ W_{λ/μ}, and the spectrum is {r · Π ε_g^{c_g}}, with r exact per-block roots and joint multiplicities from q = 1 characters.
+- **ρ_4:** 7 blocks, all eigenvalues real, 256 distinct; agrees with the full float matrix to 4.3e-15.
+- **ρ_5:** all 292,864 eigenvalues exact in 38 s, with 415 distinct values; the ARPACK code is removed.
+- **Old ρ_5 artifact:** its best ratio of 1.0000000000002 came from two numerical copies of one degenerate eigenvalue.
+- **Caveat:** the ρ_5 best distinct ratio of 1.01134 (3.2e-4 from q^(1/9)) is the best of about 86k ratios, so it is look-elsewhere and not evidence.
