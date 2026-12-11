@@ -209,10 +209,22 @@ def main() -> int:
             M = M @ gen_np[g]
         print(f"  Word product:  {time.time()-t0:.1f}s")
 
-        # Eigenvalues
+        # Eigenvalues. k = 2, 3: exact (bean qou-s53q) -- characteristic
+        # polynomial over Q at the pin's exact rational q in Young's rational
+        # seminormal form, roots from exact cuts (close_321_weinberg_gap.
+        # exact_spectrum). k = 4 (dim 768) stays numeric: a charpoly over Q
+        # with 50-digit rationals is out of reach there; certified enclosures
+        # would be the route.
         t0 = time.time()
-        eigvals = np.linalg.eigvals(M)
-        print(f"  Eigenvalues:   {time.time()-t0:.1f}s")
+        if k in (2, 3):
+            from close_321_weinberg_gap import exact_spectrum
+            _roots, _cp = exact_spectrum(rho, word, sp.Rational(Q_50_DIGIT_STR))
+            eigvals = np.array([complex(r) for r in _roots], dtype=np.complex128)
+            spectrum_method = "exact: charpoly over Q at the pin + certified roots"
+        else:
+            eigvals = np.linalg.eigvals(M)
+            spectrum_method = "numeric: np.linalg.eigvals (dim too large for exact charpoly)"
+        print(f"  Eigenvalues:   {time.time()-t0:.1f}s  ({spectrum_method})")
 
         # Filter and sort
         real_pos = sorted([e.real for e in eigvals
@@ -229,6 +241,7 @@ def main() -> int:
             print(f"  ⚠ No valid ratio found (only {len(real_pos)} positive eigenvalue(s))")
             results[k] = {
                 "skipped": True,
+                "spectrum_method": spectrum_method,
                 "reason": f"insufficient positive eigenvalues ({len(real_pos)})",
                 "n_real_pos_eigs": len(real_pos),
                 "predicted_q_power_inv_hc": float(s_k),
@@ -254,6 +267,7 @@ def main() -> int:
                       f"{abs(residual_obs - s_k):.4e}")
 
         results[k] = {
+            "spectrum_method": spectrum_method,
             "best_ratio_value": float(r),
             "best_ratio_indices": [int(i), int(j)],
             "log_distance": float(d),
