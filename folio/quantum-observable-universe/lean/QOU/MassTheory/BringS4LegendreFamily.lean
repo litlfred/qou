@@ -570,10 +570,10 @@ theorem sq_ne_three_mul_sq (a b : ℕ) (h : a ^ 2 = 3 * b ^ 2) : b = 0 := by
     have : 3 * b ^ 2 ≠ 0 := by positivity
     exact this h.symm
   have h3 : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
-  have e1 : padicValNat 3 (a ^ 2) = 2 * padicValNat 3 a := padicValNat.pow 2 ha
+  have e1 : padicValNat 3 (a ^ 2) = 2 * padicValNat 3 a := padicValNat.pow a 2
   have e2 : padicValNat 3 (3 * b ^ 2) = 1 + 2 * padicValNat 3 b := by
     rw [padicValNat.mul (by norm_num) (by positivity), padicValNat.self (by norm_num),
-      padicValNat.pow 2 hb]
+      padicValNat.pow b 2]
   rw [h] at e1
   omega
 

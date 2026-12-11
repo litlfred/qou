@@ -74,7 +74,7 @@ theorem abv_prod_inv_sub_one_le {ι : Type*} (s : Finset ι) (x w : ι → R)
   rw [h1]
   have h2 := abv_prod_one_add_sub_one_le abv s (fun j => w j - 1)
   have h3 : ∏ j ∈ s, (1 + abv (w j - 1)) ≤ ∏ j ∈ s, (1 + 2 * abv (x j)) := by
-    apply prod_le_prod
+    apply prod_le_prod₀
     · intro j _; linarith [abv.nonneg (w j - 1)]
     · intro j hj; linarith [abv_inv_sub_one_le abv (x j) (w j) (hw j hj) (hx j hj)]
   linarith

@@ -273,9 +273,9 @@ theorem ocneanuWeight_row2_transpose (q z : R) :
   rw [ocneanuWeight_eq_div]
   rw [prod_cells_transpose, prod_cells_transpose]
   have h00 : hookLength row2.transpose (0, 0) = 2 := by
-    simpa using hookLength_transpose row2 (c := (0, 0)) (by decide)
+    exact (hookLength_transpose row2 (c := (0, 0)) (by decide)).trans (by decide)
   have h10 : hookLength row2.transpose (1, 0) = 1 := by
-    simpa using hookLength_transpose row2 (c := (0, 1)) (by decide)
+    exact (hookLength_transpose row2 (c := (0, 1)) (by decide)).trans (by decide)
   show (∏ c ∈ ({(0, 0), (0, 1)} : Finset (ℕ × ℕ)), _) / (∏ c ∈ ({(0, 0), (0, 1)} : Finset (ℕ × ℕ)), _) = _
   rw [Finset.prod_pair (by decide), Finset.prod_pair (by decide)]
   simp only [Prod.swap_prod_mk, h00, h10]
