@@ -37,7 +37,7 @@ variable {R : Type*} [Field R]
 /-- Word by word, the neutron's own-sector quantum trace is `q⁻²` times the proton's. -/
 theorem neutron_constant_ratio (q κ : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (w : List Letter) :
     κ * Tn q w = q⁻¹ ^ 2 * (κ * Tp q w) := by
-  rw [restrictedTrace_ratio q hq hq2 w]
+  rw [restrictedTrace_ratio q hq.isUnit hq2.isUnit w]
   field_simp
 
 /-- Fixing the proton's constant to `12 mₑ` fixes the neutron's to `12 q⁻² mₑ`. -/
@@ -58,7 +58,7 @@ theorem split_of_sector_qtrace (q κ me v : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 �
 theorem bare_sector_constant_no_split (q κ : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
     (w : List Letter) :
     κ * trace (sword q (A₁ q) (A₂ q) w) = κ * trace (sword q (B₁ q) (B₂ q) w) := by
-  rw [trace_sword_eq q hq hq2 w]
+  rw [trace_sword_eq q hq.isUnit hq2.isUnit w]
 
 end Field
 

@@ -19,11 +19,6 @@
     "classical-choice"
    ]
   },
-  "BraidKnotOctonion/FiveTwoVolumeConstant.lean": {
-   "realRoot": [
-    "classical-choice"
-   ]
-  },
   "BraidKnotOctonion/LinkingWellDefinedReal.lean": {
    "lk": [
     "classical-choice"

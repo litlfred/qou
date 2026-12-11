@@ -1,0 +1,19 @@
+[1/k = L/(pi i); s2 = Phi^-1 . Phi] braid-relation defect 3.03e-46, |tr V3 - Jimbo| 7.01e-46
+[1/k = L/(pi i); s2 = Phi . Phi^-1] braid-relation defect 0.0538, |tr V3 - Jimbo| 0.00438
+[1/k = -L/(pi i); s2 = Phi^-1 . Phi] braid-relation defect 3.03e-46, |tr V3 - Jimbo| 7.01e-46
+[1/k = -L/(pi i); s2 = Phi . Phi^-1] braid-relation defect 0.0538, |tr V3 - Jimbo| 0.00438
+V0 holds with 1/k = -L/(pi i) ; Phi^-1 . Phi   ||Phi - 1|| = 0.00442572
+target w = 0.00044776458
+K1 adjacent + associator     t = (1.062682066e-47 + 2.477891589e-51j)  |t|/target 2.37331e-44  miss
+K2 adjacent, no associator   t = (-3.089071017e-6 + 7.150208914e-7j)  |t|/target 0.00708127  miss
+K3 all-pairs + associator    t = (-3.320881455e-49 - 4.586791422e-50j)  |t|/target 7.48699e-46  miss
+associator effect |K1-K2| = 3.17074e-6  relative to |K2|: 1.0
+
+Diagnostics (post hoc, not preregistered):
+  tr(Q12 V3)          = (-0.0565296428312718 + 7.76117416516572e-47j)
+  tr(Phi^-1 Q23 Phi V3) = (0.0565296428312718 - 7.74473666219865e-47j)
+  tr(Q12 V^-3)        = (0.0565296428312718 - 7.7462066827892e-47j)  (reversal identity, Lean: trace_associator_reflection)
+  q = 1.3, Im(1/k) = -0.08351: tr(Q12 V3) + tr(Phi^-1 Q23 Phi V3) = 3.51e-46
+  q = 1.3, Im(1/k) = 0.08351: tr(Q12 V3) + tr(Phi^-1 Q23 Phi V3) = 3.51e-46
+  q = 2.0, Im(1/k) = -0.2206: tr(Q12 V3) + tr(Phi^-1 Q23 Phi V3) = 1.21e-44
+  q = 2.0, Im(1/k) = 0.2206: tr(Q12 V3) + tr(Phi^-1 Q23 Phi V3) = 1.21e-44
