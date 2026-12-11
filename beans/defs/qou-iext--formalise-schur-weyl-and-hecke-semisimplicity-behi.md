@@ -1,0 +1,15 @@
+---
+# qou-iext
+$schema: bean/1.0.0
+title: Formalise Schur-Weyl and Hecke semisimplicity behind cor:descartes-knot-eigenbasis
+status: todo
+type: task
+priority: low
+tags:
+    - lean
+    - brings-surface
+created_at: 2026-12-11T21:21:04Z
+updated_at: 2026-12-11T21:21:04Z
+---
+
+Owner ruling 2026-12-11 (Formalise now). QOU/BringsSurface/DescartesKnotEigenbasisInputs.lean proves the Hecke relation, invertibility and braid relation of the U_q(sl2) braiding on V^{(x)2}, V^{(x)3}, and that positive q != 1 is not a root of unity with all quantum integers positive. Remaining (cited, jimbo1986, via prop:knot-eigenbasis-complete): semisimplicity of H_n(q) from nonvanishing quantum factorials, Schur-Weyl decomposition of V^{(x)n}, detection of summands by Jones-Markov trace, Alexander's theorem. Block: brings-surface/descartes-knot-eigenbasis.
