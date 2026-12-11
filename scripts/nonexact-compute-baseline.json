@@ -2179,9 +2179,6 @@
 "computations/per_basis_row_invariants_probe.py": {
 "precision": 1
 },
-"computations/per_braid_tower.py": {
-"precision": 1
-},
 "computations/per_nucleon_shift_derivation.py": {
 "fit": 1
 },
