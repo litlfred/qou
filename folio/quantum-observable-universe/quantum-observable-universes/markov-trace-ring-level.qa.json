@@ -33,8 +33,25 @@
         "reviewed_at": "2026-12-10T19:01:53.561Z",
         "reviewed_sha": "81769aa1afbea0ed9dd1babf328c193e3e4b7260",
         "notes": "Independent agreement review (reviewer did not author). markov_trace_ring_level (q*qi = 1, (1+q^2)*dinv = 1, every n): tr(1) = 1, tr(xy) = tr(yx), tower compatibility, tr(iota(x) sigma) = q^3 dinv tr(x) = z tr(x), tr(iota(x) sigma^-1) = qi dinv tr(x), tr(iota(x)(q - sigma)) = q dinv tr(x), and q dinv (q + qi) = 1: items 1-5 exactly (Lean's Hecke index n counts generators; the narrative's H_n counts strands, a relabelling covering all n). Non-vacuous: normalizedOcneanuTrace is the concrete d = 2 weighted trace, and tr(1) = 1 with the Markov move fixes it as nonzero. Existence only, as stated; uniqueness and weights are left to thm:jones-markov-trace. Narrative proof explains (Jimbo matrix, colour weights q^{2b}, the colour-independent curl sum q^3). Compiled: lean-direct-cone -j 1, 4/4; no sorry; axioms propext, Classical.choice, Quot.sound. Users: of the 19 repointed, none states uniqueness, y_lambda, Schur-Weyl vanishing, a TL quotient or a C-only fact; vhat-pair-commutation-trace, block-multiplicativity-v-free and corrected-markov-trace work with a Markov trace of free parameter z taken as a hypothesis, so they need no existence statement at all; habiro-pochhammer-bridge uses no trace property. No user needs (b)."
+      },
+      {
+        "field_hash": {
+          "md": "a22ae406fa65",
+          "ts": "4fd16a9abe38",
+          "lean": "f820add54718",
+          "lean_statement": "7d48b25239da"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-dirac-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T14:28:09.523Z",
+        "reviewed_sha": "118b90f7a607312075461187b97ce72f7d8967f8",
+        "evidence": "Re-checked after last-paragraph edit. Items 1-5 match markov_trace_ring_level conjuncts: normalisation, trace, compatibility via heckeEmbed, Markov σ (q^3·dinv) and σ^{-1} (qi·dinv), TL value q·dinv and (q·dinv)(q+qi)=1. New sentence 'The trace is unique: its uniqueness holds over the same ring' is backed by markov_trace_ring_level_uniqueness (over any CommRing with 1+q² a unit). Axioms: standard only."
       }
     ]
   },
-  "updated_at": "2026-12-10T19:01:53.561Z"
+  "updated_at": "2026-12-11T14:28:09.523Z"
 }

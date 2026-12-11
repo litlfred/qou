@@ -103,6 +103,22 @@ theorem curvature_even (γ A : E) (hA : γ * A = -(A * γ)) : γ * (A * A) = A *
     _ = -(A * (γ * A)) := by noncomm_ring
     _ = A * A * γ := by rw [hA]; noncomm_ring
 
+/-- **Flat case**: for a constant parameter (`ℓ = 0`) with `(1 − q⁻¹) d πV d = 0`, the curvature
+vanishes and `(d_q + δ)² = d_q δ + δ d_q`. -/
+theorem dirac_q_flat (qi πV d δ : E) (hdd : d * d = 0) (hc : d * qi = qi * d)
+    (hδ : δ * δ = 0) (hflat : (1 - qi) * (d * πV * d) = 0) :
+    (dq qi πV d + δ) * (dq qi πV d + δ) = dq qi πV d * δ + δ * dq qi πV d := by
+  rw [dirac_q_weitzenbock qi πV d 0 δ hdd (by rw [hc, sub_self]) hδ, hflat]; noncomm_ring
+
+/-- **At `q = 1`** the twist is the identity and `d_q = d`, so `(d + δ)² = dδ + δd`. -/
+theorem dirac_q_one (πV d δ : E) (hdd : d * d = 0) (hδ : δ * δ = 0) :
+    dq 1 πV d = d ∧ (dq 1 πV d + δ) * (dq 1 πV d + δ) = d * δ + δ * d := by
+  have h : dq 1 πV d = d := by unfold dq twist; noncomm_ring
+  refine ⟨h, ?_⟩
+  rw [h]
+  have : (d + δ) * (d + δ) = d * δ + δ * d + d * d + δ * δ := by noncomm_ring
+  rw [this, hdd, hδ, add_zero, add_zero]
+
 /-- **Bundled** (`prop:q-dirac-weitzenbock`): the Weitzenböck form of `(d_q + δ)²`, oddness of
 `d_q + δ` and evenness of the curvature `d_q²` for a grading `γ`. -/
 theorem q_dirac_weitzenbock (qi πV d ℓ δ γ : E) (hdd : d * d = 0) (hℓ : d * qi - qi * d = ℓ)
@@ -111,9 +127,16 @@ theorem q_dirac_weitzenbock (qi πV d ℓ δ γ : E) (hdd : d * d = 0) (hℓ : d
         (dq qi πV d * δ + δ * dq qi πV d) +
           twist qi πV * ((1 - qi) * (d * πV * d) + ℓ * (1 - πV) * d)) ∧
       γ * (dq qi πV d + δ) = -((dq qi πV d + δ) * γ) ∧
-      γ * (dq qi πV d * dq qi πV d) = dq qi πV d * dq qi πV d * γ :=
+      γ * (dq qi πV d * dq qi πV d) = dq qi πV d * dq qi πV d * γ ∧
+      (d * qi = qi * d → (1 - qi) * (d * πV * d) = 0 →
+        dq qi πV d * dq qi πV d = 0 ∧
+        (dq qi πV d + δ) * (dq qi πV d + δ) = dq qi πV d * δ + δ * dq qi πV d) ∧
+      (dq 1 πV d = d ∧ (dq 1 πV d + δ) * (dq 1 πV d + δ) = d * δ + δ * d) :=
   ⟨dirac_q_weitzenbock qi πV d ℓ δ hdd hℓ hδ, dirac_q_odd γ _ _ hγd hγδ,
-    curvature_even γ _ hγd⟩
+    curvature_even γ _ hγd, fun hc hflat =>
+      ⟨by rw [dq_sq_const qi πV d hdd hc, hflat, mul_zero],
+        dirac_q_flat qi πV d δ hdd hc hδ hflat⟩,
+    dirac_q_one πV d δ hdd hδ⟩
 
 end Operators
 

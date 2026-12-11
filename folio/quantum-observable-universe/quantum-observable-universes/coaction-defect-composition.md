@@ -10,6 +10,6 @@ so that $f$ is colinear exactly when $\mathrm{Def}(f) = 0$. For $f \colon X \to 
 $$
   \mathrm{Def}(h \circ g \circ f) = (1_A \otimes (h \circ g)) \circ \mathrm{Def}(f) + (1_A \otimes h) \circ \mathrm{Def}(g) \circ f + \mathrm{Def}(h) \circ g \circ f ,
 $$
-and in a longer chain each factor contributes its own defect, with the factors after it whiskered by $1_A$ and the factors before it unchanged.
+so each factor contributes its own defect, with the factors after it whiskered by $1_A$ and the factors before it unchanged.
 
 Item 1 is the Leibniz rule of the map $f \mapsto \mathrm{Def}(f)$: the defect behaves like a derivation on morphisms, with the comodule structure in the role of the commutator. No axiom of the coactions is used, neither counit nor coassociativity, and no braiding. This is the bookkeeping behind the varying parameter in [where the Dirac operator comes from](#rem:dirac-operator-origin): an operator built by composing colinear maps with one non-colinear multiplication has as its defect the defect of that one factor, carried through the rest of the composite.

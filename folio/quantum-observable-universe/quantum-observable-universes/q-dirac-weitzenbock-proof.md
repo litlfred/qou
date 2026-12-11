@@ -2,4 +2,4 @@
 
 For item 2, anticommutation is additive: $\gamma \circ (d_q + \delta) = -d_q \circ \gamma - \delta \circ \gamma = -(d_q + \delta) \circ \gamma$. For the curvature, moving $\gamma$ through the two factors of $d_q \circ d_q$ changes the sign twice: $\gamma \circ d_q \circ d_q = -d_q \circ \gamma \circ d_q = d_q \circ d_q \circ \gamma$.
 
-For item 3, a constant parameter has $\ell = 0$, and the remaining term of $F^q$ is $T_q$ applied to $(1 - q^{-1})\, d \circ \pi_V \circ d$. At $q = 1$ the twist $T_q$ is the identity, $d_q = d$, and $d \circ d = 0$. $\square$
+For item 3, if $\hat q^{-1}$ commutes with $d$ then $\ell = 0$, and the remaining term of $F^q$ is $T_q$ applied to $(1 - \hat q^{-1})\, d \circ \pi_V \circ d$, which vanishes by hypothesis; item 1 then leaves $\Delta^q$. At $q = 1$ the twist $T_q = \pi_H + \pi_V$ is the identity, so $d_q = d$, and expanding $(d + \delta)^2$ with $d \circ d = 0$ and $\delta \circ \delta = 0$ leaves $d \circ \delta + \delta \circ d$. $\square$
