@@ -52,3 +52,13 @@ R1. Bare cells: exactly 6 ln[2]_q (already observed Dec 7; restated as a check).
 R2. Cell term |L − 6| ≤ 0.15 ln[2]_q (same size as at A = 3).
 R3. B(⁴He) within 10 % of AME 28.296 MeV. Expected to FAIL: six bonds give about 17.7 MeV, so A = 4 would need
     a many-body term the bonds do not supply.
+
+# Amendment 3 (2026-12-11 15:33Z, owner "try closing" the ⁴He gap, before any number): spin-½ nucleon cells
+Physical reading: three quark strands carry spin 3/2 ⊕ 1/2 ⊕ 1/2; the two-row blocks of TL_3 are (3) (spin 3/2,
+the Δ) and (2,1) (spin 1/2). A nucleon is spin 1/2, so its cell is the central idempotent P_(2,1) = 1 − p₃ (p₃ the
+Jones–Wenzl projector, exact in TL_3), not the raw word. Arm: P_(3) (Δ-like) for contrast. Same P1 routes:
+²H one bond (2–3), ³H/³He the Amendment 1 route (cells identical, so no relabelling), ⁴He the Tait route.
+Over/under separately. Ratio = τ(cells · bonds)/τ(cells).
+S1. Report B for A = 2, 3, 4 against AME; bar: ⁴He within 10 % (pass/fail as is; nothing tuned).
+S2. Expectation (not a bar): a spin-½ projector is a sum over the (2,1) block, so the bond can see the cell; the
+    readout per bond moves away from ln[2]_q.
