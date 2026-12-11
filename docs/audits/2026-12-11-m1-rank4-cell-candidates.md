@@ -20,7 +20,7 @@ The unit is E₀ with E₀ ln[2]_{q₀} = 2.953 MeV, so E₀ = 4.2271 MeV.
 | candidate | parameter-free value of the four-nucleon cell term | status |
 |---|---|---|
 | C1 tetrahedral q-6j, bond channel of the ruled word e = q − σ (spin 0) | {0 0 0; 0 0 0} = 1, so **0 MeV** exactly | prediction held |
-| C1′ (reported, not chosen) the other Hecke channel (spin 1) | {1 1 1; 1 1 1}_{q₀} = 0.167787 (classical 1/6 checked), E₀ ln = **−7.55 MeV** | anti-binding |
+| C1′ (reported, not chosen) the other Hecke channel (spin 1) | {1 1 1; 1 1 1}_q = q²(q⁴−q²+1)/((q⁴+1)(q²−q+1)(q²+q+1)) exactly (1/6 at q = 1); 0.167787 at q₀, E₀ ln = **−7.55 MeV** | anti-binding |
 | C2 Wigner SU(4) Casimir, any coefficient | **0** exactly: the energy is Σ over cells of size ≤ 2, so `cellTerm_cellSum` with P C := #C ≤ 2 kills every cell of size ≥ 3 | prediction held |
 | C3 closed K4 web, cup–cap with spin-½ nucleon idempotents | **−0.42 to −0.46 MeV** (PR 13472 / 13520; cited, not recomputed) | anti-binding |
 | C4 octahedral cavity | 0 under the corpus Wigner colouring (PR 11745 / 13458), and ⁴He has no octahedron | not applicable |
