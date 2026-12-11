@@ -266,7 +266,7 @@ The numerical overshoot `E₀·L(q₀,t) > 1.25 · B_AME(²H)` for `t ∈ [0.499
 (any `t` reproducing `≤ 2.4 MeV` has `t ≤ 0.4`), used windows on `z_D(q₀)`, `h(q₀)`, the CODATA
 `mₑ` and the measured `B_AME(²H)`. They are evaluations at the input `q₀` and at measured values,
 so they are retired from Lean (owner card 2026-12-11, "Extend the Dec 7 rule to all"; archived in
-fsh-guts, `retired-lean/deuteron-kernel-2026-12-11/`). The numbers live in
+fsh-guts, `retired-lean/deuteron-kernel-original-2026-12-11/`). The numbers live in
 `computations/deuteron_two_body_kernel_overshoot_probe.py` and in
 `docs/audits/2026-08-26-deuteron-two-body-kernel-parameter-free-failure.md`. -/
 
