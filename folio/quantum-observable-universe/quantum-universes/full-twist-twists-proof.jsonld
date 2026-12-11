@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-full-twist-twists",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:full-twist-twists",
+  "kind": "proof",
+  "title": "Proof that the full twist acts by twists",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-full-twist-twists"
+  ],
+  "text": "full-twist-twists-proof.md",
+  "provenance": "authored"
+}

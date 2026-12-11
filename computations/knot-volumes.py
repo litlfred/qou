@@ -218,6 +218,12 @@ def compute_volume(manifold_name: str) -> float:
             return float(vol_at(manifold_name))  # registry compares in float
         except KeyError:
             return None
+    if manifold_name == "0_1":
+        # The unknot complement is a solid torus: not hyperbolic, volume 0, and
+        # SnapPy has no census entry for it (both routes raise). Before the
+        # raise below existed, the blanket `except: return 0.0` produced this
+        # same 0 for it by accident.
+        return 0.0
     try:
         M = snappy.Manifold(manifold_name)
         return float(M.volume())

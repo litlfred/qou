@@ -1,0 +1,9 @@
+*Item 1.* Multiplying out, $(M_1 M_2)_{12} = a_1 c_2 + c_1 d_2$ and $(M_1 M_2)_{21} = c_1 a_2 + d_1 c_2$, so their difference is $(a_1 - d_1) c_2 - c_1 (a_2 - d_2)$. Because each $M_i$ is symmetric, $M_2 M_1$ is the transpose of $M_1 M_2$: the two products have the same diagonal, and their off-diagonal entries are exchanged. Subtracting, the commutator has zero diagonal and off-diagonal entries $s$ and $-s$. The commutator vanishes exactly when $s = 0$, which is the stated proportionality; and $s = 0$ says precisely that $M_1 M_2$ is symmetric.
+
+*Item 2.* The reduced matrix is symmetric because the original couplings are and $u\,u^{\mathsf T}$ is. Its first row sums to $p(a_{11} + a_{12}) - u_1(u_1 + u_2)$; the first Kirchhoff relation turns $a_{11} + a_{12}$ into $-u_1$ and the third turns $u_1 + u_2$ into $-p$, so the sum is $-p u_1 + u_1 p = 0$. The second row is the same computation with the second Kirchhoff relation. Conservation of current at every node therefore survives the elimination, and the port coupling $p a_{12} - u_1 u_2$ is read off directly. This is the cleared form of [Kron reduction](#prop:kron-reduction).
+
+*Item 3.* Off the diagonal the term $S\,\mathrm{diag}(g)$ contributes nothing, leaving $-g_i g_j$. On the diagonal, $S g_i - g_i^2 = g_i (S - g_i) = g_i (g_j + g_k)$. Row $i$ then sums to $g_i (g_j + g_k) - g_i g_j - g_i g_k = 0$: star--mesh elimination is the special case of Item 2 in which the outer nodes are joined only through the centre.
+
+*Item 4.* The skew of $p M - u\,v^{\mathsf T}$ is $(p b - u_1 v_2) - (p c - u_2 v_1) = p(b - c) + (u_2 v_1 - u_1 v_2)$. When $v = u$ the added term is $u_2 u_1 - u_1 u_2 = 0$, so a reciprocal $M$ stays reciprocal; otherwise the elimination contributes exactly $u_2 v_1 - u_1 v_2$ to the gyrator channel.
+
+Each step is a polynomial identity in the entries, verified in the Lean module by ring normalisation, with Item 2 and Item 3 using the Kirchhoff relations as linear combinations.

@@ -14,6 +14,7 @@
   "kind": "theorem",
   "title": "Aether transcription into counting rings and monotonic observational refinement",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-vacuum-monoid",
     "papers/quantum-observable-universe/blocks/def-quantum-universe",
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
     "papers/quantum-observable-universe/blocks/def-aether-parameter",

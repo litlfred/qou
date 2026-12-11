@@ -14,13 +14,15 @@
   "kind": "definition",
   "title": "Quantum Bloch group and the pentagon identity",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-habiro-ring"
+    "papers/quantum-observable-universe/blocks/def-habiro-ring",
+    "papers/quantum-observable-universe/blocks/def-quantum-dilogarithm-disambiguation"
   ],
   "cites": [
     "references/baseilhac-benedetti2007",
     "references/arxiv-2304.12545v1",
     "references/neumann2004",
-    "references/kirillov1995"
+    "references/kirillov1995",
+    "references/kashaev1996-heisenberg-double"
   ],
   "defines": [
     "quantum-bloch-group"
