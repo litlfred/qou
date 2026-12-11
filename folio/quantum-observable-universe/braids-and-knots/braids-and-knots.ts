@@ -27,6 +27,8 @@ export default chapter({
         "categorical-braiding-intro",
         "colour-singlet-flavour-generator",
         "colour-singlet-flavour-generator-proof",
+        "colour-singlet-invariants",
+        "colour-singlet-invariants-proof",
         "colour-singlet-flavour-generator-scope",
         "colour-singlet-exterior-flavour-symmetric",
         "colour-singlet-exterior-flavour-symmetric-proof",
