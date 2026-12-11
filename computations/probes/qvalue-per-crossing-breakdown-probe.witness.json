@@ -1,0 +1,478 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-11T19:42:38.356211+00:00",
+  "commitSha": "b0eab52525751903f7075eb59996d2b3b335cdc8",
+  "assertions": [
+    {
+      "name": "3H (a) = sigma_0 log of beta-decay-matrix.py",
+      "computed": "0.0512098044427035023197729346463819911019504748165434765628623",
+      "expected": "0.0512098044",
+      "passed": true,
+      "tolerance": "1e-9",
+      "unit": "dimensionless"
+    },
+    {
+      "name": "3H (b) = sigma_1 log of beta-decay-matrix.py",
+      "computed": "0.230299188495232118039477621101091622253515623481413740210942",
+      "expected": "0.2302991885",
+      "passed": true,
+      "tolerance": "1e-9",
+      "unit": "dimensionless"
+    },
+    {
+      "name": "3H second_row: neutron strands contribute 0",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-50",
+      "unit": "dimensionless"
+    },
+    {
+      "name": "3H first_column_RETIRED: neutron strands contribute 0",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-50",
+      "unit": "dimensionless"
+    },
+    {
+      "name": "14C second_row: neutron strands contribute 0",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-50",
+      "unit": "dimensionless"
+    },
+    {
+      "name": "14C first_column_RETIRED: neutron strands contribute 0",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-50",
+      "unit": "dimensionless"
+    },
+    {
+      "name": "60Co second_row: neutron strands contribute 0",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-50",
+      "unit": "dimensionless"
+    },
+    {
+      "name": "60Co first_column_RETIRED: neutron strands contribute 0",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-50",
+      "unit": "dimensionless"
+    },
+    {
+      "name": "90Sr second_row: neutron strands contribute 0",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-50",
+      "unit": "dimensionless"
+    },
+    {
+      "name": "90Sr first_column_RETIRED: neutron strands contribute 0",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-50",
+      "unit": "dimensionless"
+    },
+    {
+      "name": "137Cs second_row: neutron strands contribute 0",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-50",
+      "unit": "dimensionless"
+    },
+    {
+      "name": "137Cs first_column_RETIRED: neutron strands contribute 0",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-50",
+      "unit": "dimensionless"
+    },
+    {
+      "name": "210Bi second_row: neutron strands contribute 0",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-50",
+      "unit": "dimensionless"
+    },
+    {
+      "name": "210Bi first_column_RETIRED: neutron strands contribute 0",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-50",
+      "unit": "dimensionless"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 5,
+  "computation": "qvalue-per-crossing-breakdown-probe",
+  "scriptFile": "qvalue_per_crossing_breakdown_probe.py",
+  "scriptHash": "51debccb9bc1",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/qvalue_per_crossing_breakdown_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/qvalue_per_crossing_breakdown_probe.py"
+  },
+  "description": "Per-generator-group split of Delta ln P for the six beta^- benchmarks of cor:spectral-decomposition-qvalue, second-row vs retired first-column readout at z_D. Diagnostic for bean qou-sq2r; nothing wired.",
+  "parameters": {
+    "q0": "1.10997858275138080759166909561076887987449912187357873607281",
+    "q0_anchor": "proton",
+    "z_D": "0.612688037146465251595829863945899248026308391545064759724287",
+    "inv_z_D_squared": "2.66392012337430938789647578422267900950586695402212744817468"
+  },
+  "data": {
+    "breakdown": [
+      {
+        "nucleus": "3H",
+        "Z": 1,
+        "N": 2,
+        "second_row": {
+          "total_delta_ln_signed": "0.281508992937935620359250555747473613355466098297957216773804",
+          "abs_total": "0.281508992937935620359250555747473613355466098297957216773804",
+          "groups": {
+            "a_proton_strands": {
+              "n_generators": 1,
+              "sign_flips": 0,
+              "generators_with_negative_V": 0,
+              "delta_ln": "0.0512098044427035023197729346463819911019504748165434765628623"
+            },
+            "b_converting_strand": {
+              "n_generators": 1,
+              "sign_flips": 0,
+              "generators_with_negative_V": 0,
+              "delta_ln": "0.230299188495232118039477621101091622253515623481413740210942"
+            },
+            "c_neutron_strands": {
+              "n_generators": 0,
+              "sign_flips": 0,
+              "generators_with_negative_V": 0,
+              "delta_ln": "0.0"
+            }
+          }
+        },
+        "first_column_RETIRED": {
+          "total_delta_ln_signed": "0.227230046067092084424497816399032612218971450182541431333785",
+          "abs_total": "0.227230046067092084424497816399032612218971450182541431333785",
+          "groups": {
+            "a_proton_strands": {
+              "n_generators": 1,
+              "sign_flips": 0,
+              "generators_with_negative_V": 0,
+              "delta_ln": "0.165152952955931448862463669787470272592176185049337115446387"
+            },
+            "b_converting_strand": {
+              "n_generators": 1,
+              "sign_flips": 0,
+              "generators_with_negative_V": 0,
+              "delta_ln": "0.0620770931111606355620341466115623396267952651332043158873978"
+            },
+            "c_neutron_strands": {
+              "n_generators": 0,
+              "sign_flips": 0,
+              "generators_with_negative_V": 0,
+              "delta_ln": "0.0"
+            }
+          }
+        }
+      },
+      {
+        "nucleus": "14C",
+        "Z": 6,
+        "N": 8,
+        "second_row": {
+          "total_delta_ln_signed": "1.86548774147097448820938083358122964334337098875045854144298",
+          "abs_total": "1.86548774147097448820938083358122964334337098875045854144298",
+          "groups": {
+            "a_proton_strands": {
+              "n_generators": 6,
+              "sign_flips": 0,
+              "generators_with_negative_V": 0,
+              "delta_ln": "0.617825308246693090289530611566213579323857004239849208228199"
+            },
+            "b_converting_strand": {
+              "n_generators": 1,
+              "sign_flips": 1,
+              "generators_with_negative_V": 1,
+              "delta_ln": "1.24766243322428139791985022201501606401951398451060933321478"
+            },
+            "c_neutron_strands": {
+              "n_generators": 6,
+              "sign_flips": 0,
+              "generators_with_negative_V": 0,
+              "delta_ln": "0.0"
+            }
+          }
+        },
+        "first_column_RETIRED": {
+          "total_delta_ln_signed": "0.888959311103217691432399305227851212998698281429962678245339",
+          "abs_total": "0.888959311103217691432399305227851212998698281429962678245339",
+          "groups": {
+            "a_proton_strands": {
+              "n_generators": 6,
+              "sign_flips": 0,
+              "generators_with_negative_V": 0,
+              "delta_ln": "0.649217467633931020530922102483716648194957020974544231616231"
+            },
+            "b_converting_strand": {
+              "n_generators": 1,
+              "sign_flips": 0,
+              "generators_with_negative_V": 0,
+              "delta_ln": "0.239741843469286670901477202744134564803741260455418446629108"
+            },
+            "c_neutron_strands": {
+              "n_generators": 6,
+              "sign_flips": 0,
+              "generators_with_negative_V": 0,
+              "delta_ln": "0.0"
+            }
+          }
+        }
+      },
+      {
+        "nucleus": "60Co",
+        "Z": 27,
+        "N": 33,
+        "second_row": {
+          "total_delta_ln_signed": "0.994185549755383829847499847805396951899834673349679940111201",
+          "abs_total": "0.994185549755383829847499847805396951899834673349679940111201",
+          "groups": {
+            "a_proton_strands": {
+              "n_generators": 27,
+              "sign_flips": 0,
+              "generators_with_negative_V": 0,
+              "delta_ln": "2.76587362735915841912563574619723133373130082307139818735375"
+            },
+            "b_converting_strand": {
+              "n_generators": 1,
+              "sign_flips": 0,
+              "generators_with_negative_V": 0,
+              "delta_ln": "-1.77168807760377458927813589839183438183146614972171824724255"
+            },
+            "c_neutron_strands": {
+              "n_generators": 31,
+              "sign_flips": 0,
+              "generators_with_negative_V": 13,
+              "delta_ln": "0.0"
+            }
+          }
+        },
+        "first_column_RETIRED": {
+          "total_delta_ln_signed": "0.528803400796493478155455775961251951638729889496192136789765",
+          "abs_total": "0.528803400796493478155455775961251951638729889496192136789765",
+          "groups": {
+            "a_proton_strands": {
+              "n_generators": 27,
+              "sign_flips": 0,
+              "generators_with_negative_V": 0,
+              "delta_ln": "2.67749615702854876073103523567601509021035973534256959705531"
+            },
+            "b_converting_strand": {
+              "n_generators": 1,
+              "sign_flips": 1,
+              "generators_with_negative_V": 1,
+              "delta_ln": "-2.14869275623205528257557945971476313857162984584637746026555"
+            },
+            "c_neutron_strands": {
+              "n_generators": 31,
+              "sign_flips": 0,
+              "generators_with_negative_V": 12,
+              "delta_ln": "0.0"
+            }
+          }
+        }
+      },
+      {
+        "nucleus": "90Sr",
+        "Z": 38,
+        "N": 52,
+        "second_row": {
+          "total_delta_ln_signed": "-0.551978075363844052253481207609754804177830898901994082748806",
+          "abs_total": "0.551978075363844052253481207609754804177830898901994082748806",
+          "groups": {
+            "a_proton_strands": {
+              "n_generators": 38,
+              "sign_flips": 0,
+              "generators_with_negative_V": 0,
+              "delta_ln": "3.77744520577951137059659171881512629014342858256310555991143"
+            },
+            "b_converting_strand": {
+              "n_generators": 1,
+              "sign_flips": 1,
+              "generators_with_negative_V": 1,
+              "delta_ln": "-4.32942328114335542285007292642488109432125948146509964266023"
+            },
+            "c_neutron_strands": {
+              "n_generators": 50,
+              "sign_flips": 0,
+              "generators_with_negative_V": 22,
+              "delta_ln": "0.0"
+            }
+          }
+        },
+        "first_column_RETIRED": {
+          "total_delta_ln_signed": "0.338915636530553328823279685662309452018477988529880227702758",
+          "abs_total": "0.338915636530553328823279685662309452018477988529880227702758",
+          "groups": {
+            "a_proton_strands": {
+              "n_generators": 38,
+              "sign_flips": 0,
+              "generators_with_negative_V": 0,
+              "delta_ln": "3.82512021357789284833137175383797275801361449192207738788190"
+            },
+            "b_converting_strand": {
+              "n_generators": 1,
+              "sign_flips": 0,
+              "generators_with_negative_V": 0,
+              "delta_ln": "-3.48620457704733951950809206817566330599513650339219716017914"
+            },
+            "c_neutron_strands": {
+              "n_generators": 50,
+              "sign_flips": 0,
+              "generators_with_negative_V": 22,
+              "delta_ln": "0.0"
+            }
+          }
+        }
+      },
+      {
+        "nucleus": "137Cs",
+        "Z": 55,
+        "N": 82,
+        "second_row": {
+          "total_delta_ln_signed": "-1.83785522745840960799000758343811146009361619555380785288180",
+          "abs_total": "1.83785522745840960799000758343811146009361619555380785288180",
+          "groups": {
+            "a_proton_strands": {
+              "n_generators": 55,
+              "sign_flips": 0,
+              "generators_with_negative_V": 0,
+              "delta_ln": "5.45885286011859886895150205609906080210965054882222823385038"
+            },
+            "b_converting_strand": {
+              "n_generators": 1,
+              "sign_flips": 1,
+              "generators_with_negative_V": 1,
+              "delta_ln": "-7.29670808757700847694150963953717226220326674437603608673218"
+            },
+            "c_neutron_strands": {
+              "n_generators": 80,
+              "sign_flips": 0,
+              "generators_with_negative_V": 37,
+              "delta_ln": "0.0"
+            }
+          }
+        },
+        "first_column_RETIRED": {
+          "total_delta_ln_signed": "-0.946776734155148524121411482136603141954136863912798819300110",
+          "abs_total": "0.946776734155148524121411482136603141954136863912798819300110",
+          "groups": {
+            "a_proton_strands": {
+              "n_generators": 55,
+              "sign_flips": 0,
+              "generators_with_negative_V": 0,
+              "delta_ln": "5.50655077279647079198145622035491009307261584997677954698894"
+            },
+            "b_converting_strand": {
+              "n_generators": 1,
+              "sign_flips": 0,
+              "generators_with_negative_V": 0,
+              "delta_ln": "-6.45332750695161931610286770249151323502675271388957836628905"
+            },
+            "c_neutron_strands": {
+              "n_generators": 80,
+              "sign_flips": 0,
+              "generators_with_negative_V": 37,
+              "delta_ln": "0.0"
+            }
+          }
+        }
+      },
+      {
+        "nucleus": "210Bi",
+        "Z": 83,
+        "N": 127,
+        "second_row": {
+          "total_delta_ln_signed": "-2.76058138878668827062604095901558171343572658027267686293754",
+          "abs_total": "2.76058138878668827062604095901558171343572658027267686293754",
+          "groups": {
+            "a_proton_strands": {
+              "n_generators": 83,
+              "sign_flips": 0,
+              "generators_with_negative_V": 0,
+              "delta_ln": "8.30454853558321421111845513146192852065612243646670633051027"
+            },
+            "b_converting_strand": {
+              "n_generators": 1,
+              "sign_flips": 0,
+              "generators_with_negative_V": 0,
+              "delta_ln": "-11.0651299243699024817444960904775102340918490167393831934478"
+            },
+            "c_neutron_strands": {
+              "n_generators": 125,
+              "sign_flips": 0,
+              "generators_with_negative_V": 60,
+              "delta_ln": "0.0"
+            }
+          }
+        },
+        "first_column_RETIRED": {
+          "total_delta_ln_signed": "-3.23429667135320672667368606781635379892284093650543140727075",
+          "abs_total": "3.23429667135320672667368606781635379892284093650543140727075",
+          "groups": {
+            "a_proton_strands": {
+              "n_generators": 83,
+              "sign_flips": 0,
+              "generators_with_negative_V": 0,
+              "delta_ln": "8.21639191692643920390520689516731476994020352823097315907442"
+            },
+            "b_converting_strand": {
+              "n_generators": 1,
+              "sign_flips": 1,
+              "generators_with_negative_V": 1,
+              "delta_ln": "-11.4506885882796459305788929629836685688630444647364045663452"
+            },
+            "c_neutron_strands": {
+              "n_generators": 125,
+              "sign_flips": 0,
+              "generators_with_negative_V": 59,
+              "delta_ln": "0.0"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}
