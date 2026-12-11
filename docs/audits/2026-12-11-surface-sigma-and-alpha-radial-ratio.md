@@ -105,3 +105,21 @@ So the diffuse edge does not cause the Z trend: scope-(a) negative.
 The probe uses mpmath quadrature (Fourier fold), which would add a new non-exact
 compute crossing, so it is kept out of the tree. Code, witness and output are in the
 project files under `handover-2026-12-11/diffuse-barrier/`.
+
+## 6. Radius sensitivity of the Z trend (diagnostic)
+
+Preregistered in `PREREGISTRATION-radius-sensitivity.md`; probe
+`radius_sensitivity_probe.py`, witness `radius-sensitivity.witness.json`.
+
+| touching c | Po | Rn | Ra | Th | spread |
+|---|---|---|---|---|---|
+| c_fcc = 0.829 | −0.209 | −0.116 | −0.031 | +0.026 | 0.235 |
+| 1 | −0.499 | −0.348 | −0.216 | −0.121 | 0.379 |
+| q₀² = 1.232 | −0.958 | −0.717 | −0.513 | −0.356 | 0.602 |
+
+**H1 failed**: the Coulomb-cell radius makes the trend worse, not better. The spread
+grows steadily with c, so the trend is radius-like in shape, and c_fcc (the α
+half-density radius from law H) is the smallest and best of the corpus radii. Per the
+owner rule, no radius is chosen or extrapolated from this; it only says that a
+remaining trend of this shape is what a slightly-too-large barrier radius would
+leave behind, and that structure (pn correlation) and radius are not yet separable.
