@@ -1725,6 +1725,11 @@ import QOU.MassTheory.MTower.CableSymmetriserWeight
 import QOU.MassTheory.MTower.CableTransferCut
 import QOU.MassTheory.MTower.CableOctetCut
 import QOU.MassTheory.MTower.CableH4Cut
+import QOU.MassTheory.MTower.CableH4Certs
+import QOU.MassTheory.MTower.CableH4Cert22
+import QOU.MassTheory.MTower.CableH4Cert31
+import QOU.MassTheory.MTower.CableH4Shape22
+import QOU.MassTheory.MTower.CableH4Shape31
 import QOU.MassTheory.MTower.CentreChartVsTrace
 import QOU.MassTheory.MTower.CentreTraceChart
 import QOU.MassTheory.MTower.ChainChartFactorisation

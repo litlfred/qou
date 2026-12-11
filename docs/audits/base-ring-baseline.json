@@ -2917,8 +2917,7 @@
    "field-tactic": 2
   },
   "QOU/MassTheory/FramingSpinOrbitDiracScale.lean": {
-   "field-class": 1,
-   "field-tactic": 8
+   "field-class": 1
   },
   "QOU/MassTheory/GGMAlternationOnset.lean": {
    "field-class": 1
@@ -3121,8 +3120,7 @@
    "field-tactic": 2
   },
   "QOU/MassTheory/NucleonSectorBurnsideCount.lean": {
-   "field-class": 3,
-   "field-tactic": 6
+   "field-class": 1
   },
   "QOU/MassTheory/NucleonSplittingLegendreCoulomb.lean": {
    "field-class": 1
@@ -3166,8 +3164,7 @@
    "field-tactic": 3
   },
   "QOU/MassTheory/PhotonPairIdleFactor.lean": {
-   "field-class": 1,
-   "field-tactic": 7
+   "field-class": 1
   },
   "QOU/MassTheory/PhotonPairNoFactor.lean": {
    "field-class": 1
@@ -3482,10 +3479,6 @@
    "field-class": 8,
    "field-tactic": 1
   },
-  "QOU/Nuclear/BlochFiveTerm.lean": {
-   "field-class": 3,
-   "field-tactic": 3
-  },
   "QOU/Nuclear/BlockChargeSectorTrace.lean": {
    "field-class": 1,
    "field-tactic": 6
@@ -3571,10 +3564,6 @@
    "field-class": 1,
    "field-tactic": 1
   },
-  "QOU/Nuclear/DecayFibreBarParity.lean": {
-   "field-class": 1,
-   "field-tactic": 6
-  },
   "QOU/Nuclear/DecayFunctionalUnification.lean": {
    "field-class": 1,
    "field-tactic": 2
@@ -3586,19 +3575,11 @@
   "QOU/Nuclear/DeltaLambdaBindingAssembly.lean": {
    "field-class": 5
   },
-  "QOU/Nuclear/DeltaSTwoRowCharacterVanishes.lean": {
-   "field-class": 1,
-   "field-tactic": 4
-  },
   "QOU/Nuclear/DilogTheory.lean": {
    "field-class": 4,
    "field-tactic": 5
   },
   "QOU/Nuclear/DiscriminantCurveInQ.lean": {
-   "field-tactic": 4
-  },
-  "QOU/Nuclear/E0MuonUnit.lean": {
-   "field-class": 1,
    "field-tactic": 4
   },
   "QOU/Nuclear/E0WeightCandidates.lean": {
