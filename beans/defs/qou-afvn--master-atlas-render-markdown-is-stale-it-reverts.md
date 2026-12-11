@@ -1,0 +1,28 @@
+---
+# qou-afvn
+$schema: bean/1.0.0
+title: 'master_atlas --render-markdown is stale: it reverts owner-ruled Annex A table text (aether, muon/tau rows)'
+status: todo
+type: bug
+priority: high
+tags:
+    - stability
+    - annex-a
+created_at: 2026-12-11T18:10:00Z
+updated_at: 2026-12-11T18:10:00Z
+parent: qou-5vkl
+---
+
+Found 2026-12-11 by thread 'Drain the strangulation milestones' (session_01VQDpPg2RGjqg4fd6gi7hFe) while working qou-zl0p.
+
+`python3 computations/master_atlas_jacobian_80dps.py --render-markdown` rewrites the five Annex A tables (`folio/quantum-observable-universe/appendix-knot-periodic-table/master-atlas-{particles,hadrons,decays,nuclides-summary,molecules}.md`) from templates that main has since edited by hand. Running it on main d3a3c08 / f42d66e reverts owner-ruled content, for example:
+- "aether" goes back to "substrate" (owner ruling: *aether*, not substrate);
+- the `:refterm[...]` links are lost;
+- the muon row goes back to "Cinquefoil T(2,5) carrier" from sigma_0^4 sigma_1^-1 / T(2,4);
+- the tau row goes back to *Open* from the Koide derived row;
+- the electron goes back to "2W scale" from "2(W ⊗ sgn)".
+24 lines change across the 5 files. Nobody should run `--render-markdown` until this is fixed. The witness path (no flag) is safe.
+
+Fix: either port the hand edits back into `render_annex_a_tables` / `scrub_registry_markdown`, or retire the renderer to fsh-guts and let the tables read only `:val[...]` values (they already do for the numbers). This is the owner's call: put it on a card.
+
+Done when: `--render-markdown` on main produces no diff, or the flag is retired.
