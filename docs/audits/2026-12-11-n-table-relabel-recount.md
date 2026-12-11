@@ -23,7 +23,7 @@ The recount is done in PR #13464 (owner card in the colour-k thread): N5, N8, N1
 
 **Correction on N8.** The framing-0 derivation above reverses an owner ruling: on 2026-12-07 (owner-rulings row "The neutrino is the unknot with framing ±1", tap 08:41:34Z, thread "Pin down the neutron offset") the owner chose *"A: unknot, framing ±1 (σ1^±1)"* and did **not** choose framing 0. So N8 cannot be retired from N26 alone. It is dropped.
 
-**New lead: N8 is the $g = 0$ rung of N5.** Every lepton word in the corpus is a pure word of N26 with one Markov stabilisation $eta \mapsto eta\,\sigma_1^{\pm1}$:
+**New lead: N8 is the $g = 0$ rung of N5.** Every lepton word in the corpus is a pure word of N26 with one Markov stabilisation $\beta \mapsto \beta\,\sigma_1^{\pm1}$:
 
 | lepton | pure word (N26) | linking $g$ | word | stabilisation |
 |---|---|---|---|---|
