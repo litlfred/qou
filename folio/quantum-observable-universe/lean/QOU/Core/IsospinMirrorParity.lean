@@ -49,4 +49,22 @@ theorem readout_diff_anti_of_mirror (σA : V →+ V) (σR : W →+ W) (T : V →
     σR (T (n - p)) = - T (n - p) := by
   rw [readout_diff_anti_iff σA σR T hT, h, ← h, hσ, add_comm]
 
+/-- **Named hypothesis (owner card 2026-12-11, "Name it as a hypothesis, adopt none"):** the
+nucleon element is isospin-mirror covariant at the level of the readout, i.e. the neutron and
+proton have equal bar-even traces. It is not asserted for the ruled nucleon words, which fail it
+through their gluon pair; no word is adopted. -/
+class IsospinMirrorNucleon (σA : V →+ V) (T : V →+ W) (n p : V) : Prop where
+  evenTrace_eq : T (n + σA n) = T (p + σA p)
+
+/-- Under the named hypothesis, the decay readout `T (n − p)` is bar-odd. -/
+theorem readout_diff_anti (σA : V →+ V) (σR : W →+ W) (T : V →+ W)
+    (hT : ∀ x, T (σA x) = σR (T x)) (n p : V) [h : IsospinMirrorNucleon σA T n p] :
+    σR (T (n - p)) = - T (n - p) :=
+  (readout_diff_anti_iff σA σR T hT n p).mpr h.evenTrace_eq
+
+/-- The hypothesis is not vacuous in either direction: it holds for an isospin-mirror neutron. -/
+theorem IsospinMirrorNucleon.of_mirror (σA : V →+ V) (T : V →+ W)
+    (hσ : ∀ x, σA (σA x) = x) {n p : V} (h : σA n = p) : IsospinMirrorNucleon σA T n p :=
+  ⟨by rw [h, ← h, hσ, add_comm]⟩
+
 end QOU.Core.IsospinMirrorParity
