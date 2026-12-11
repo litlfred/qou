@@ -45,5 +45,11 @@ export default proposition({
       body:
         "Result-completeness drain (owner standing rule 2026-12-11, rules 3 and 4). The old lean.ref (`coupling_sq_eq_tan_sq`) covered one equation of item 2. New lean.ref `QOU.MassTheory.MTower.KenyonChainKron.colour_ladder_massive_kenyon_chain` (in `QOU/MassTheory/MTower/TriangularStrip.lean`) bundles items 1-8 as stated, for q > 1 in an ordered field: the existing G1/G2/rates/G3 (MassiveKenyonChain), K1/K2/K3/K4 (KenyonChainKron) and P1/P2 (TriangularStrip) declarations, plus, proved new in the bundle, the mass positivity, the Q-form of the pivot-normalised diagonal, the rate bounds over an ordered field, [n] > 0 for n >= 1, 1/(1+t^2) = 2/[2], the limiting shunt and the uniqueness of the positive root of the matching curve. Axioms: propext, Classical.choice, Quot.sound. The statement was restated to this algebraic form; the real evaluations (sinh, tanh, the hyperbolic right triangle, angle of parallelism, rhombus angles, turning angle, gd), the uniqueness of the decaying Green function on Z and the existence of the positive root (one-parameter family, lattice class as a choice) moved to rem:colour-ladder-massive-kenyon-chain-geometry.",
     },
+    {
+      kind: "note",
+      date: "2026-12-11",
+      body:
+        "Reviewer follow-up: the last sentence of item 4 (with three or more rim vertices the reduction is not a path, so not the ladder) was not in Lean. Two conjuncts added to `colour_ladder_massive_kenyon_chain` (same lean.ref): for nonnegative conductances with positive hub conductances and positive inverse degree, the reduced coupling between any two rim vertices is positive (so three rim vertices form a triangle); and among any three distinct ladder sites some pair has ladder entry 0. Item 4 states both; the proof's Item 4 gives the triangle argument. Axioms: propext, Classical.choice, Quot.sound.",
+    },
   ],
 });

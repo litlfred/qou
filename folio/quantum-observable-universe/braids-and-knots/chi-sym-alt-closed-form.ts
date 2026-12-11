@@ -66,6 +66,20 @@ export default proposition({
         "when 2 is a unit. Axioms: propext, Classical.choice, Quot.sound. The atomic-word specialisation (letter " +
         "counts of the compute code's word) moved to rem:chi-sym-alt-atomic-word.",
     },
+    {
+      kind: "note",
+      date: "2026-12-11",
+      body:
+        "Reviewer follow-up. (a) The divided form for 2 a unit is now a conjunct of the same lean.ref " +
+        "chi_sym_alt_closed_form: for i2 with 2 * i2 = 1, chi_sym(beta) chi_alt(beta) = (-1)^{...} " +
+        "(1 + H_A^2 i2^2)^{n_ud} prod_P f(d); the statement displays it. (b) Proof, 'The two characters': " +
+        "no longer claims every one-dimensional representation sends all T_g to one root; chi_sym and chi_alt " +
+        "are the two that do (the only ones for H_n(q), all generators being conjugate). (c) The orphan sibling " +
+        "chi-sym-alt-closed-form.lean (namespace QOU.ChiSymAlt, its own chi_sym_alt_closed_form, an existence " +
+        "statement in a tabulated real model) got a SUPERSEDED header naming the Backing theorem as the block's " +
+        "Lean; declarations kept (docs/chi-sym-alt-theorem.md cites two of them). Axioms: propext, " +
+        "Classical.choice, Quot.sound.",
+    },
   ],
   tags: [
     "hecke-character",

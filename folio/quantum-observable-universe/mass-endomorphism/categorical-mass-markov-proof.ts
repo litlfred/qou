@@ -3,7 +3,7 @@ import { proof } from "../../schema/builders";
 export default proof({
   label: "prf:categorical-mass-markov",
   title: "Proof of Categorical mass as Markov trace",
-  uses: ["prop:categorical-mass-markov", "thm:jones-markov-trace", "prop:quantum-schur-weyl-duality", "thm:hecke-radical-is-tl-kernel"],
+  uses: ["prop:categorical-mass-markov", "thm:jones-markov-trace", "thm:hecke-radical-is-tl-kernel"],
   computation: {
     engine: "sympy",
     script: "computations/markov/markov_trace_canonical.py",

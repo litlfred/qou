@@ -25,7 +25,8 @@ This module proves, in `chi_sym_alt_closed_form`:
   `4^{n_ud + |P|} χ_sym(β) χ_alt(β) = (−1)^{#β} (4 + H_A²)^{n_ud + |P|}`.
 
 The factor `4^{n_ud}` clears the denominator of `(1 + H_A²/4)^{n_ud}` (no fractions,
-qou-lean-rules §7c); where `2` is a unit the two forms are equivalent.
+qou-lean-rules §7c). Where `2` is a unit, with inverse `i2` (`2 · i2 = 1`), the bundle also
+proves the divided form `χ_sym(β) χ_alt(β) = (−1)^{…} (1 + H_A² i2²)^{n_ud} ∏_P f(d)`.
 
 Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
@@ -245,7 +246,8 @@ theorem prod_f_blind (q qi : R) (cls : B × R → Fin 4) (hc : ClassOK q qi cls)
 /-- **The proposition, bundled.** Over a commutative ring with `q · qi = 1` and any
 symmetric Coxeter matrix: the normalised quadratic relation and the character values;
 multiplicativity `χ_sym(β) χ_alt(β) = ∏ f(d)`; stationarity; the closed form for any
-letter classification; and the colour-blind corollary. -/
+letter classification; the colour-blind corollary; and, when `2` is a unit with inverse `i2`,
+the closed form without the factor `4^{n_ud}`, with `(1 + H_A² i2²)^{n_ud}`. -/
 theorem chi_sym_alt_closed_form (q qi : R) (hq : q * qi = 1) (hM : ∀ i j, M i j = M j i) :
     (∀ i, sig M q qi i * sig M q qi i = (q - qi) • sig M q qi i + 1) ∧
     (∀ i, chiSym M q hM (sig M q qi i) = q ∧ chiAlt M q hM (sig M q qi i) = -qi) ∧
@@ -260,14 +262,32 @@ theorem chi_sym_alt_closed_form (q qi : R) (hq : q * qi = 1) (hM : ∀ i j, M i 
       (∀ x ∈ w, cls x = 3 → 2 * x.2 + (q - qi) = 0) →
       4 ^ (cnt cls 2 w + cnt cls 3 w) *
           (chiSym M q hM (wordElt M q qi w) * chiAlt M q hM (wordElt M q qi w)) =
-        (-1) ^ w.length * (4 + (q - qi) ^ 2) ^ (cnt cls 2 w + cnt cls 3 w)) := by
+        (-1) ^ w.length * (4 + (q - qi) ^ 2) ^ (cnt cls 2 w + cnt cls 3 w)) ∧
+    (∀ i2 : R, 2 * i2 = 1 → ∀ (cls : B × R → Fin 4), ClassOK q qi cls → ∀ w : List (B × R),
+      chiSym M q hM (wordElt M q qi w) * chiAlt M q hM (wordElt M q qi w) =
+        (-1) ^ (cnt cls 0 w + cnt cls 1 w + cnt cls 2 w) *
+          (1 + (q - qi) ^ 2 * i2 ^ 2) ^ cnt cls 2 w * pProd q qi cls w) := by
   refine ⟨fun i => sig_sq q qi hq i, fun i => ⟨chiSym_sig q qi hq hM i, chiAlt_sig q qi hM i⟩,
-    chi_prod_eq q qi hq hM, four_mul_f q qi, ?_, ?_⟩
+    chi_prod_eq q qi hq hM, four_mul_f q qi, ?_, ?_, ?_⟩
   · intro cls hc w
     rw [chi_prod_eq q qi hq hM]
     exact prod_f_closed q qi cls hc w
   · intro cls hc w hP
     rw [chi_prod_eq q qi hq hM]
     exact prod_f_blind q qi cls hc w hP
+  · intro i2 h2 cls hc w
+    rw [chi_prod_eq q qi hq hM]
+    have e := prod_f_closed q qi cls hc w
+    have h4 : (4 : R) * i2 ^ 2 = 1 := by linear_combination (2 * i2 + 1) * h2
+    have key : 1 + (q - qi) ^ 2 * i2 ^ 2 = (4 + (q - qi) ^ 2) * i2 ^ 2 := by
+      linear_combination -h4
+    generalize (w.map fun x => f q qi x.2).prod = X at e ⊢
+    generalize cnt cls 2 w = n at e ⊢
+    generalize (-1 : R) ^ (cnt cls 0 w + cnt cls 1 w + n) = s at e ⊢
+    calc X = (4 * i2 ^ 2) ^ n * X := by rw [h4, one_pow, one_mul]
+      _ = (i2 ^ 2) ^ n * (4 ^ n * X) := by rw [mul_pow]; ring
+      _ = (i2 ^ 2) ^ n * (s * (4 + (q - qi) ^ 2) ^ n * pProd q qi cls w) := by rw [e]
+      _ = s * ((4 + (q - qi) ^ 2) * i2 ^ 2) ^ n * pProd q qi cls w := by rw [mul_pow]; ring
+      _ = s * (1 + (q - qi) ^ 2 * i2 ^ 2) ^ n * pProd q qi cls w := by rw [key]
 
 end QOU.MassTheory.Backing.ChiSymAltClosedForm

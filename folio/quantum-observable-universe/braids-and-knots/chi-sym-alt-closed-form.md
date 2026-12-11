@@ -26,7 +26,11 @@ $$
     \prod_{d \in P} f(d),
 $$
 
-which, when $2$ is a unit, reads $\chi_{\mathrm{sym}}(\beta)\chi_{\mathrm{alt}}(\beta) = (-1)^{n_\sigma + n_{\sigma^{-1}} + n_{ud}}(1 + H_A^2/4)^{n_{ud}}\prod_{d \in P} f(d)$.
+and, when $2$ is a unit in $R$,
+
+$$
+\chi_{\mathrm{sym}}(\beta)\,\chi_{\mathrm{alt}}(\beta) = (-1)^{\,n_\sigma + n_{\sigma^{-1}} + n_{ud}}\left(1 + H_A^2/4\right)^{n_{ud}}\prod_{d \in P} f(d) .
+$$
 
 **Colour-blind corollary.** If every letter of $P$ also satisfies $2d + H_A = 0$, then
 

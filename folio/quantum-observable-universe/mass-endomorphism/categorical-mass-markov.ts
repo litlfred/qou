@@ -36,5 +36,11 @@ export default proposition({
       body:
         "Lean sibling is archimedean by construction (AGENTS.md §7c): Term 1 of the unified mass formula is the real absolute value `term_one := |tr_M T_w|` (in MeV), so the Markov algebra is typed over `Module ℝ` with `tr_M : A →ₗ[ℝ] ℝ`. The ordering/absolute-value content lives on the observable side of the substrate→archimedean wall — the mass is a genuine real observable, not a gratuitous ℝ-specialisation of otherwise-generic Markov-trace combinatorics.",
     },
+    {
+      kind: "note",
+      date: "2026-12-11",
+      body:
+        "Reviewer follow-up. (i) The proof's 'Which blocks survive' now gives the argument the Lean uses (HeckeTemperleyLieb/OcneanuWeight.lean, ocneanuWeight_conventionD_eq_zero_of_three_rows): the Ocneanu content product, whose cell factor at z = q^3/(q^2+1) is q^{2i}(q^{2(c+2)} - 1)/(q^2+1), c = j - i (checked with sympy), vanishing exactly at content -2, i.e. at the cell (2,0) of every shape with three or more rows; two-row shapes have c >= -1. The Jimbo state sum / quantum Schur–Weyl reading moved to a marked aside in rem:categorical-mass-markov-framing (uses updated: the proof no longer uses prop:quantum-schur-weyl-duality, the framing remark does). (ii) The orphan sibling categorical-mass-markov.lean (namespace QOU.BraidKnot, class MarkovAlgebra) is NOT this block's Lean; its docstring now says so, names categorical_mass_markov as the ref, and corrects its false claim that the quotient is one-dimensional (the block's A has dimension Catalan C_n). The previous note calling that sibling 'archimedean by construction' describes the abstract class only and does not bear on this block's lean.ref, which is over a field of characteristic zero. (iii) The proof now says the statement passes to the quotient H_n(q)/rad, which is the Temperley–Lieb algebra. lean.ref unchanged; Lean unchanged apart from the sibling's docstring.",
+    },
   ],
 });

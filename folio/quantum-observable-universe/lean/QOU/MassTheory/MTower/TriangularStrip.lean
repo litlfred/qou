@@ -28,7 +28,7 @@ degree gives the square strip; mirror symmetry gives the isosceles strip).
 `prop:colour-ladder-massive-kenyon-chain`, in one theorem, for `q > 1` in an ordered field: the
 massive splitting and Green-function rows (`MassiveKenyonChain.lean`, G1), the coupling and diagonal
 in terms of `c_k = cosBeta (q²) k` (G2), the exact rates and their geometric bounds, the fan
-exclusion (G3), the square strip (K4), the ground (K1, K2), the rhombic-strip gaps with
+exclusion (G3, with the reduced rim couplings positive and the ladder having no triangle), the square strip (K4), the ground (K1, K2), the rhombic-strip gaps with
 `[k+1] > 0` (K3), and the triangular strips (P1, P2) with uniqueness of the positive root.
 NOT proved here (real layer or argued only): the evaluations at `q = e^λ` (`sinh`, `tanh`, the
 hyperbolic right triangle, the angle of parallelism, `gd`), the angle readings `tan(β_k/2)`,
@@ -166,7 +166,9 @@ with `[n] = qIntBal q n`, `[2] = q + q⁻¹`, `Q = q²` and `c_k = cosBeta Q k`:
 (1) the massive splitting, the mass, the Dirichlet and infinite Green-function rows;
 (2) the pivot-normalised coupling and diagonal in terms of `c_k`, and in `Q`-form;
 (3) the exact rates and their geometric bounds;
-(4) the fan is excluded; (5) the square strip realises `T`;
+(4) the fan is excluded: eliminating the hub joins every pair of rim vertices (positively, for
+positive conductances), while among any three distinct ladder sites some pair is uncoupled, so
+with three or more rim vertices the reduction is not the ladder; (5) the square strip realises `T`;
 (6) no ungrounded network does, and the mass is the ground conductance;
 (7) the rhombic-strip gaps; (8) the triangular strips. -/
 theorem colour_ladder_massive_kenyon_chain (q : K) (hq : 1 < q) :
@@ -201,6 +203,10 @@ theorem colour_ladder_massive_kenyon_chain (q : K) (hq : 1 < q) :
     -- (4) the fan
     (∀ {V : Type} [Fintype V] [DecidableEq V] (c : V → V → K) (u a b : V) (dinv : K),
       c a b = 0 → c a u ≠ 0 → c u b ≠ 0 → dinv ≠ 0 → starMesh c u dinv a b ≠ 0) ∧
+    (∀ {V : Type} [Fintype V] [DecidableEq V] (c : V → V → K) (u a b : V) (dinv : K),
+      0 ≤ c a b → 0 < c a u → 0 < c u b → 0 < dinv → 0 < starMesh c u dinv a b) ∧
+    (∀ (n : ℕ) (k l m : Fin (n + 2)), k ≠ l → l ≠ m → k ≠ m →
+      ladder (q + q⁻¹) n k l = 0 ∨ ladder (q + q⁻¹) n l m = 0 ∨ ladder (q + q⁻¹) n k m = 0) ∧
     -- (5) the square strip
     (∀ (n : ℕ) (t : K) (ht : 0 < t), 2 * t ^ 2 = q + q⁻¹ - 2 →
       (∀ k l : Fin (n + 2),
@@ -286,7 +292,7 @@ theorem colour_ladder_massive_kenyon_chain (q : K) (hq : 1 < q) :
     fun k => ⟨coupling_sq_rate (q ^ 2) k (by positivity) (hQn _ (by omega)),
       diag_rate (q ^ 2) k (by positivity) (hQn _ (by omega)),
       cos_rate (q ^ 2) k hQ1 (hQn _ (by omega)), rate _ (by omega), rate _ (by omega)⟩,
-    ?_, ?_, ?_, fun n N => colour_ladder_ne_lapM q hq0' n N,
+    ?_, ?_, ?_, ?_, ?_, fun n N => colour_ladder_ne_lapM q hq0' n N,
     fun N S a ha => lapM_partial_row_sum N S ha, hpos,
     fun k => ⟨flat_strip_gap q hq0 k, step_decrease_gap q hq0 hq1 k, step_limit_gap q hq0 k,
       fun hk => one_add_tan_sq_step q hq0 hq1 k (by
@@ -300,6 +306,22 @@ theorem colour_ladder_massive_kenyon_chain (q : K) (hq : 1 < q) :
     linear_combination -hinv
   · intro V _ _ c u a b dinv hab hau hub hd
     exact fan_kron_not_ladder c u a b dinv hab hau hub hd
+  · -- with positive hub conductances every pair of rim vertices is joined after elimination
+    intro V _ _ c u a b dinv hab hau hub hd
+    unfold MathlibExt.Electrical.starMesh
+    have := mul_pos (mul_pos hau hub) hd
+    linarith
+  · -- the ladder couples only consecutive sites: among three distinct sites some pair is not
+    intro n k l m hkl hlm hkm
+    have e1 : (k : ℕ) ≠ l := Fin.val_ne_of_ne hkl
+    have e2 : (l : ℕ) ≠ m := Fin.val_ne_of_ne hlm
+    have e3 : (k : ℕ) ≠ m := Fin.val_ne_of_ne hkm
+    simp only [ladder, if_neg hkl, if_neg hlm, if_neg hkm]
+    by_cases a1 : (k : ℕ) + 1 = l ∨ (l : ℕ) + 1 = k
+    · by_cases a2 : (l : ℕ) + 1 = m ∨ (m : ℕ) + 1 = l
+      · right; right; rw [if_neg (by omega)]
+      · right; left; rw [if_neg a2]
+    · left; rw [if_neg a1]
   · intro n t ht ht2
     refine ⟨fun k l => strip_dirichlet_eq_ladder n q t ht ht2 k l, ?_⟩
     have hb : (0 : K) < q + q⁻¹ := by linarith

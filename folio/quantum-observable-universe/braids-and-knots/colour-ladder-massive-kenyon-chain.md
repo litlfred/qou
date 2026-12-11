@@ -11,7 +11,7 @@ For all $k, a, b \ge 0$,
 $$
 [2][k+1] - [k] - [k+2] = 0, \qquad \frac{[2][a+1][b+1] - [a][b+1] - [a+1][b]}{[a+b+2]} = 1 ,
 $$
-so on $N$ sites with Dirichlet ends the Green function is $G_N(i,j) = [\min(i,j)]\,[N+1-\max(i,j)]/[N+1]$. On $\mathbb Z$ the function $g(x) = q^{-|x|}/h$ solves $Tg = \delta_0$: $[2]\,g(0) - 2g(1) = 1$ and $[2]q^{-x-1} - q^{-x} - q^{-x-2} = 0$ for $x \ge 0$.
+and these are the off-diagonal and diagonal rows of $T\,G_N = 1$ on $N$ sites with Dirichlet ends, for $G_N(i,j) = [\min(i,j)]\,[N+1-\max(i,j)]/[N+1]$. On $\mathbb Z$ the function $g(x) = q^{-|x|}/h$ solves $Tg = \delta_0$: $[2]\,g(0) - 2g(1) = 1$ and $[2]q^{-x-1} - q^{-x} - q^{-x-2} = 0$ for $x \ge 0$.
 
 2. *Coupling and diagonal.* In the pivot-normalised ladder $D^{-1/2} T D^{-1/2}$, $D = \operatorname{diag}(r_k)$, the squared coupling between sites $k$ and $k+1$ and the diagonal at site $k$ are
 $$
@@ -30,15 +30,15 @@ c_k - \frac{Q-1}{Q+1} = \frac{2(Q-1)}{(Q+1)(Q^{k+1}-1)},
 $$
 and the first two errors have absolute values at most $(Q+1)/Q^{k+2}$ and $(Q+1)/Q^{k+1}$. So the chain tends geometrically to the translation-invariant chain with coupling $1/q$, diagonal $1 + q^{-2}$ and shunt $1 + q^{-2} - 2q^{-1} = m^{2}/q$.
 
-4. *The fan is excluded.* Eliminating the hub $u$ of a fan over the chain by Kron reduction (Proposition \ref{prop:kron-reduction}) gives every pair of rim vertices $a, b$ that were not adjacent the conductance $c_{au}c_{ub}/d_u \neq 0$. With three or more rim vertices the result is not a path, so it is not the ladder.
+4. *The fan is excluded.* Eliminating the hub $u$ of a fan over the chain by Kron reduction (Proposition \ref{prop:kron-reduction}) gives every pair of rim vertices $a, b$ that were not adjacent the conductance $c_{au}c_{ub}/d_u \neq 0$; with nonnegative conductances, positive hub conductances and $d_u > 0$, every pair of rim vertices has positive conductance $c_{ab} + c_{au}c_{ub}/d_u$ after the elimination. Among any three distinct sites of $T$ some pair is not coupled. With three or more rim vertices the result is therefore not a path, so it is not the ladder.
 
-5. *A critical planar graph realises the chain.* Let $t > 0$ satisfy $2t^{2} = [2] - 2$. On the box $\{0, \dots, N+1\} \times \{0, 1, 2\}$ of the square grid put conductance $t^{-1}$ on the horizontal edges and $t$ on the vertical ones; with $t = \tan\theta$ these are Kenyon's critical weights $\cot\theta$, $\tan\theta$ for the rectangular isoradial embedding \cite{kenyon2002}. Ground every vertex except the $N$ interior vertices of the middle row, and let $L$ be the Dirichlet Laplacian on those vertices. Then
+5. *A critical planar graph realises the chain.* Let $N \ge 2$ and let $t > 0$ satisfy $2t^{2} = [2] - 2$. On the box $\{0, \dots, N+1\} \times \{0, 1, 2\}$ of the square grid put conductance $t^{-1}$ on the horizontal edges and $t$ on the vertical ones; with $t = \tan\theta$ these are Kenyon's critical weights $\cot\theta$, $\tan\theta$ for the rectangular isoradial embedding \cite{kenyon2002}. Ground every vertex except the $N$ interior vertices of the middle row, and let $L$ be the Dirichlet Laplacian on those vertices. Then
 $$
 T = t\,L, \qquad \frac{1}{1 + t^{2}} = \frac{2}{[2]} .
 $$
 No vertex is eliminated, and the mass $m^{2} = 2t^{2}$ is the conductance from the middle row to the two grounded rows: it is the transverse Dirichlet mass of a massless strip.
 
-6. *A ground is necessary.* The Laplacian of a graph with conductances has zero row sums, and so has every Kron reduction of it, which is again such a graph. The first row of $T$ sums to $[2] - 1 \neq 0$, so $T$ is not the Laplacian of any graph with conductances on its sites, and no reduction without a ground is $T$. If a set $S$ is kept and $a \in S$, the row sum of the Laplacian over $S$ at $a$ is the conductance from $a$ to the complement of $S$. The mass is therefore always supplied by the ground, never by a critical interior.
+6. *A ground is necessary.* Let $N \ge 2$. The Laplacian of a graph with conductances has zero row sums, and so has every Kron reduction of it, which is again such a graph. The first row of $T$ sums to $[2] - 1 \neq 0$, so the ladder $T$ on $N$ sites is not the Laplacian of any graph with conductances on its sites, and no reduction without a ground is $T$. If a set $S$ is kept and $a \in S$, the row sum of the Laplacian over $S$ at $a$ is the conductance from $a$ to the complement of $S$. The mass is therefore always supplied by the ground, never by a critical interior.
 
 7. *The rhombic strip.* Put $t_k = [k+2]/[k]$ for $k \ge 1$, so that $1 + t_k = [2][k+1]/[k]$. Then $[n] > 0$ for $n \ge 1$, and
 $$

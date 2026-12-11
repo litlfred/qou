@@ -31,11 +31,14 @@ namespace QOU
 
 universe u v
 
-/-- **Existence of categorical connections.**
+/-- **A `CategoricalConnection` term exists (vacuous; superseded).**
 
-    For every `FrobeniusHopfData C`, a `CategoricalConnection C fh`
-    term exists — the trivial witness being the de Rham differential
-    `∇₀ = d`; non-trivial witnesses add an `Ad(A)`-valued 1-form. -/
+    For every `FrobeniusHopfData C` this builds a `CategoricalConnection C fh` with
+    `Ω¹ := 𝟙`, `∇ := ρ⁻¹` (the inverse right unitor of `fh.obj`) and
+    `leibniz_rhs := fh.mul ≫ ∇`, so the Leibniz field holds by `rfl`. It is NOT the de Rham
+    differential and carries no Leibniz content, because the structure takes the right side of
+    the Leibniz rule as a free field. Superseded by `CategoricalConnection.exists_kaehler_universal`,
+    the lean.ref of `prop:categorical-connection-exists`. -/
 -- Ref: [kock2004]
 theorem CategoricalConnection.exists
     {C : Type u} [CategoryTheory.Category.{v} C]
