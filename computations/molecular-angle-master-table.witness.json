@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-10T19:36:39.482137+00:00",
-  "commitSha": "504e230968d3f601503b58c65fda9df9fff7ff17",
+  "computedAt": "2026-12-11T12:21:34.216824+00:00",
+  "commitSha": "abc2d4c5a096a926aab9db568e7393af5268815f",
   "assertions": [
     {
       "name": "all second-row angles (sp/sp²/sp³, single+double bonds) within 1°",
@@ -10,28 +10,65 @@
       "expected": true,
       "passed": true,
       "source": "one q^ℓ rule + domain counts + hybridisation base, no fit"
+    },
+    {
+      "name": "angles stable between 100 and 120 dps to 1e-85 deg",
+      "computed": true,
+      "expected": true,
+      "passed": true,
+      "source": "solve_all(100) vs solve_all(120)"
+    },
+    {
+      "name": "each cubic has exactly one real root at the pin (Cardano D > 0)",
+      "computed": true,
+      "expected": true,
+      "passed": true,
+      "source": "cardano_real_root: D = (r/2)^2 + (p/3)^3 of the depressed cubic"
+    },
+    {
+      "name": "closed forms satisfy the analytic gradient conditions dE = 0 to 1e-90",
+      "computed": true,
+      "expected": true,
+      "passed": true,
+      "source": "nh3_grad, h2o_grad (both partials), c2h4_grad at the Cardano roots"
+    },
+    {
+      "name": "(A) every symmetric point is a strict local minimum mod rotations of the full problem (80-dps Hessian)",
+      "computed": true,
+      "expected": true,
+      "passed": true,
+      "source": "analytic Riemannian Hessian on (S^2)^N, mp.eigsy"
+    },
+    {
+      "name": "(B, EXPLORATORY) coarse search finds no configuration below the symmetric point",
+      "computed": true,
+      "expected": true,
+      "passed": true,
+      "source": "96 Halton starts per molecule, 30-dps mpmath descent"
     }
   ],
   "allPassed": true,
-  "durationMs": 4944,
+  "durationMs": 14611,
   "computation": "molecular-angle-master-table",
   "scriptFile": "molecular_angle_master_table.py",
-  "scriptHash": "043b43a7774b",
-  "scriptCommitSha": "5eceaf6252f207c91fea922da8d7ea551658a3b5",
+  "scriptHash": "2d5c6b6e9b70",
+  "scriptCommitSha": "abc2d4c5a096a926aab9db568e7393af5268815f",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 100,
+    "output_dps": 80,
+    "guard_digits": 20,
+    "truncation_bound": "1e-80"
   },
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4"
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -39,12 +76,26 @@
     ],
     "reproduce": "python3 -u computations/molecular_angle_master_table.py"
   },
-  "description": "Master molecular bond-angle table. One rule: symmetric-block domain weight = q^ℓ (single σ→q, double σ²→q², lone e⁻→q³). Per-molecule inputs: AX_nE_m domain counts + hybridisation base (active-set membership of the self-dual s-channel, set by central-atom size). CH₄/NH₃/H₂O/C₂H₄/CO₂ (2nd-row sp/sp²/sp³) within ~0.6°; H₂S (3rd-row pure-p) within 2.1°. No angle fitted.",
+  "description": "Master molecular bond-angle table. One rule: symmetric-block domain weight = q^ℓ (single σ→q, double σ²→q², lone e⁻→q³). Per-molecule inputs: AX_nE_m domain counts + hybridisation base. Angles are roots of closed-form roots of explicit cubics over Q(q) (real Cardano; stated in data.equations), evaluated with mpmath at 100 dps and serialized at 80 significant digits; no float64, no random optimiser. The symmetric points are checked as local minima of the full unreduced problem by an 80-dps Hessian (positive definite modulo rotations) and, exploratorily, by a deterministic coarse search. No angle fitted.",
   "contentBlock": "prop:symmetric-block-domain-weight",
   "parameters": {
-    "q": 1.1099785827513808
+    "q": "1.1099785827513808075916690956107688798744991218735787360728142401817989635744830",
+    "q_pin": "proton: qou_substrate.constants.q_at(dps)",
+    "work_dps": 100,
+    "check_dps": 120,
+    "serialized_significant_digits": 80
   },
   "data": {
+    "equations": {
+      "energy": "E = sum_{i<j} w_i w_j / |p_i - p_j|, p_i unit vectors, w = q^l (bond q, double q^2, lone q^3)",
+      "CH4": "T_d: cos(HCH) = -1/3, HCH = arccos(-1/3)",
+      "Q": "Q = q^4; every cubic below has exactly one real root at the pin (discriminant checked) and is solved by the real Cardano formula (sqrt and cbrt only); no root-finding",
+      "NH3": "C_3v, lone pair on axis, c = cos(bond polar angle from lone pair): 3Q(1+c)^3 - 8c^2 = 0, -1<c<0; cos(HNH) = (3c^2-1)/2. From dE/dtheta = 0 for E = sqrt(3) q^2/sin(theta) + 3q^4/sqrt(2-2c)",
+      "C2H4": "planar C_2v, psi = HCH, t = psi/4, s = sin t: 4q s^3 + 2s^2 - 1 = 0, 0<s<1; HCH = 4 arcsin(s). From dE/dt = 0 for E = q^3/cos t + q^2/(2 sin 2t): 4q s^3 = cos 2t = 1 - 2s^2",
+      "H2O": "C_2v, bonds (+-sin a,0,cos a), lones (0,+-sin b,-cos b), E = q^2/(2 sin a) + q^6/(2 sin b) + 4q^4/sqrt(2+2 cos a cos b). X = cos^2(HOH/2) = cos^2 a: 48Q^2 X^3 + (-136Q^2+40Q-1) X^2 + (123Q^2+12Q) X - 36Q^2 = 0, 0<X<1; cos(HOH) = 2X - 1. From the resultant in y = cos b of the squared equations dE/da = dE/db = 0: the physical root lies in the degree-6 factor, even in x = cos a (the degree-12 cofactor is nonzero there). Y = cos^2 b: the same cubic with Q -> 1/Q (E/q^4 is invariant under (a, q^2) <-> (b, q^-2))",
+      "CO2": "sp base: 180 (exact by the rule)",
+      "H2S": "pure-p base: 90 (exact by the rule)"
+    },
     "table": {
       "CH4": {
         "atom": "C(2)",
@@ -53,10 +104,11 @@
         "lones": "—",
         "active_set": "{s,p}",
         "base": "sp³ 109.47°",
-        "predicted_deg": 109.47122063449069,
-        "observed_deg": 109.5,
-        "miss_deg": -0.028779365509308263,
-        "angle": "X–A–X"
+        "predicted_deg": "109.47122063449069136924599933996243596300684310090794828817110635603974643806040",
+        "observed_deg": "109.5",
+        "miss_deg": "-0.028779365509308630754000660037564036993156899092051711828893643960253561939604437",
+        "angle": "X–A–X",
+        "equation": "T_d: cos(HCH) = -1/3, HCH = arccos(-1/3)"
       },
       "NH3": {
         "atom": "N(2)",
@@ -65,10 +117,11 @@
         "lones": "1× e⁻(ℓ3,q³)",
         "active_set": "{s,p}",
         "base": "sp³ 109.47°",
-        "predicted_deg": 106.88023311685555,
-        "observed_deg": 107.0,
-        "miss_deg": -0.11976688314445028,
-        "angle": "X–A–X"
+        "predicted_deg": "106.88023318189697027586735716774224387969052994255272029991870959718612978392891",
+        "observed_deg": "107.0",
+        "miss_deg": "-0.11976681810302972413264283225775612030947005744727970008129040281387021607108585",
+        "angle": "X–A–X",
+        "equation": "C_3v, lone pair on axis, c = cos(bond polar angle from lone pair): 3Q(1+c)^3 - 8c^2 = 0, -1<c<0; cos(HNH) = (3c^2-1)/2. From dE/dtheta = 0 for E = sqrt(3) q^2/sin(theta) + 3q^4/sqrt(2-2c)"
       },
       "H2O": {
         "atom": "O(2)",
@@ -77,10 +130,11 @@
         "lones": "2× e⁻(ℓ3,q³)",
         "active_set": "{s,p}",
         "base": "sp³ 109.47°",
-        "predicted_deg": 104.71945956196375,
-        "observed_deg": 104.5,
-        "miss_deg": 0.2194595619637454,
-        "angle": "X–A–X"
+        "predicted_deg": "104.71945872832394680427644279846255291305940096485677804482291045214711915617450",
+        "observed_deg": "104.5",
+        "miss_deg": "0.21945872832394680427644279846255291305940096485677804482291045214711915617450043",
+        "angle": "X–A–X",
+        "equation": "C_2v, bonds (+-sin a,0,cos a), lones (0,+-sin b,-cos b), E = q^2/(2 sin a) + q^6/(2 sin b) + 4q^4/sqrt(2+2 cos a cos b). X = cos^2(HOH/2) = cos^2 a: 48Q^2 X^3 + (-136Q^2+40Q-1) X^2 + (123Q^2+12Q) X - 36Q^2 = 0, 0<X<1; cos(HOH) = 2X - 1. From the resultant in y = cos b of the squared equations dE/da = dE/db = 0: the physical root lies in the degree-6 factor, even in x = cos a (the degree-12 cofactor is nonzero there). Y = cos^2 b: the same cubic with Q -> 1/Q (E/q^4 is invariant under (a, q^2) <-> (b, q^-2))"
       },
       "C2H4": {
         "atom": "C(2)",
@@ -89,10 +143,11 @@
         "lones": "—",
         "active_set": "{s,p}",
         "base": "sp² 120°",
-        "predicted_deg": 117.23219087165126,
-        "observed_deg": 116.6,
-        "miss_deg": 0.632190871651261,
-        "angle": "H–C–H"
+        "predicted_deg": "117.23219082666986390037121023994007614299452992381746111911217314737101411565312",
+        "observed_deg": "116.6",
+        "miss_deg": "0.63219082666986390037121023994007614299452992381746111911217314737101411565311880",
+        "angle": "H–C–H",
+        "equation": "planar C_2v, psi = HCH, t = psi/4, s = sin t: 4q s^3 + 2s^2 - 1 = 0, 0<s<1; HCH = 4 arcsin(s). From dE/dt = 0 for E = q^3/cos t + q^2/(2 sin 2t): 4q s^3 = cos 2t = 1 - 2s^2"
       },
       "CO2": {
         "atom": "C(2)",
@@ -101,10 +156,11 @@
         "lones": "—",
         "active_set": "{s,p}",
         "base": "sp 180°",
-        "predicted_deg": 180.0,
-        "observed_deg": 180.0,
-        "miss_deg": 0.0,
-        "angle": "X–A–X"
+        "predicted_deg": "180.00000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "observed_deg": "180.0",
+        "miss_deg": "0.0",
+        "angle": "X–A–X",
+        "equation": "sp base: 180 (exact by the rule)"
       },
       "H2S": {
         "atom": "S(3)",
@@ -113,13 +169,174 @@
         "lones": "2× e⁻(ℓ3,q³)",
         "active_set": "{p}",
         "base": "pure-p 90°",
-        "predicted_deg": 90.0,
-        "observed_deg": 92.1,
-        "miss_deg": -2.0999999999999943,
-        "angle": "X–A–X"
+        "predicted_deg": "90.000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "observed_deg": "92.1",
+        "miss_deg": "-2.1000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "angle": "X–A–X",
+        "equation": "pure-p base: 90 (exact by the rule)"
       }
     },
-    "second_row_max_abs_miss_deg": 0.632190871651261
+    "second_row_max_abs_miss_deg": "0.63219082666986390037121023994007614299452992381746111911217314737101411565311880",
+    "reduced_solution": {
+      "method": "real Cardano closed form of each cubic (sqrt and cbrt only); no root-finding",
+      "NH3_c": "-0.37383411705414321760030373540321512013899231640471240795389588305485864548307436",
+      "C2H4_s_sin_psi_over_4": "0.48950493688025621429111343280335429959149913962350411894053928401417231164485091",
+      "H2O_X_cos2_half_HOH": "0.37295678383370546870368825666008761913603521863890995370621495444985624040563540",
+      "H2O_Y_cos2_b": "0.29371406374946202727773249683938162788546328026954805309456555733076331098494789",
+      "H2O_lone_lone_deg": "114.36649852857790008918805391110649725138531331118195670941590829777267529545132",
+      "C2H4_psi_rad": "2.0460877192516821909202685069036233543128316136231696015725315231057205726899398",
+      "cardano_D_positive_one_real_root": {
+        "NH3": "0.57074233408124880554",
+        "C2H4": "0.011919610957131601235",
+        "H2O": "0.082913794931335804141",
+        "H2O_lone_pair": "0.39723139965370498677"
+      },
+      "gradient_residual_NH3": "2.8575e-101",
+      "gradient_residual_H2O": "2.8575e-101",
+      "gradient_residual_C2H4": "7.1437e-102",
+      "max_abs_angle_diff_100_vs_120_dps": "9.1432e-100"
+    },
+    "global_minimum_check": {
+      "A_local_full_problem_hessian": {
+        "CH4": {
+          "passed": true,
+          "energy": "4.5268497735784948573719028037507128433699504835592904421308877348098279190351758",
+          "riemannian_grad_max_abs": "0.0",
+          "hessian_dim": 8,
+          "n_zero_modes": 3,
+          "rotation_kernel_residual": "8.7492e-102",
+          "min_nonzero_eigenvalue": "0.84878433254596778576",
+          "eigenvalues": [
+            "-1.8307401498855652601e-101",
+            "-6.250712296074941309e-102",
+            "-3.348595872897289987e-102",
+            "0.84878433254596778576",
+            "0.84878433254596778576",
+            "1.3203311839603943334",
+            "1.3203311839603943334",
+            "1.3203311839603943334"
+          ],
+          "hessian_vs_geodesic_second_difference": "6.916e-51"
+        },
+        "NH3": {
+          "passed": true,
+          "energy": "5.0480409868872158578918873982364734981580867121170887520749516799088994883844480",
+          "riemannian_grad_max_abs": "1.0716e-101",
+          "hessian_dim": 8,
+          "n_zero_modes": 3,
+          "rotation_kernel_residual": "1.2486e-101",
+          "min_nonzero_eigenvalue": "0.93889423534625532007",
+          "eigenvalues": [
+            "-1.7916799108851738936e-101",
+            "-9.3599938093873901671e-104",
+            "1.8010399046945612838e-101",
+            "0.93889423534625532007",
+            "0.93889423534625532007",
+            "1.4537431860958166677",
+            "1.4876146122783229978",
+            "1.4876146122783229978"
+          ],
+          "hessian_vs_geodesic_second_difference": "1.2654e-50"
+        },
+        "H2O": {
+          "passed": true,
+          "energy": "5.6121276001857293940750522513982887929803487977872090629689762412110015007379856",
+          "riemannian_grad_max_abs": "1.4287e-101",
+          "hessian_dim": 8,
+          "n_zero_modes": 3,
+          "rotation_kernel_residual": "2.4979e-101",
+          "min_nonzero_eigenvalue": "1.0295416785679951351",
+          "eigenvalues": [
+            "-1.765881305765560351e-101",
+            "-9.7918426287024513518e-103",
+            "4.5426764303704168541e-101",
+            "1.0295416785679951351",
+            "1.0503873984482020101",
+            "1.6156096404009897796",
+            "1.6565115666466845926",
+            "1.6581182144315053307"
+          ],
+          "hessian_vs_geodesic_second_difference": "2.4861e-51"
+        },
+        "C2H4": {
+          "passed": true,
+          "energy": "2.2898905502991404414666457860135033915506284380578349262360599424798602480066127",
+          "riemannian_grad_max_abs": "3.5718e-102",
+          "hessian_dim": 6,
+          "n_zero_modes": 3,
+          "rotation_kernel_residual": "1.3392e-101",
+          "min_nonzero_eigenvalue": "0.7635815993041219317",
+          "eigenvalues": [
+            "-2.3927410219509408896e-101",
+            "-1.2501424592149882618e-101",
+            "-5.5402334619867429896e-102",
+            "0.7635815993041219317",
+            "0.94890871945202060784",
+            "0.95876390738844619095"
+          ],
+          "hessian_vs_geodesic_second_difference": "1.5334e-51"
+        }
+      },
+      "B_coarse_search_EXPLORATORY": {
+        "CH4": {
+          "label": "EXPLORATORY (sampled search, not a proof)",
+          "dps": 30,
+          "n_starts": 96,
+          "starts": "deterministic Halton (bases 2,3) on (S^2)^N",
+          "method": "Riemannian gradient descent, Barzilai-Borwein step + backtracking, stop |grad|<1e-12 or 4000 steps",
+          "end_energy_levels": {
+            "4.52684977358": 96
+          },
+          "lowest_end_energy": "4.526849773578494857371903",
+          "symmetric_energy": "4.526849773578494857371903",
+          "lowest_minus_symmetric": "-7.8886e-31",
+          "passed": true
+        },
+        "NH3": {
+          "label": "EXPLORATORY (sampled search, not a proof)",
+          "dps": 30,
+          "n_starts": 96,
+          "starts": "deterministic Halton (bases 2,3) on (S^2)^N",
+          "method": "Riemannian gradient descent, Barzilai-Borwein step + backtracking, stop |grad|<1e-12 or 4000 steps",
+          "end_energy_levels": {
+            "5.04804098689": 96
+          },
+          "lowest_end_energy": "5.048040986887215857891887",
+          "symmetric_energy": "5.048040986887215857891887",
+          "lowest_minus_symmetric": "-7.8886e-31",
+          "passed": true
+        },
+        "H2O": {
+          "label": "EXPLORATORY (sampled search, not a proof)",
+          "dps": 30,
+          "n_starts": 96,
+          "starts": "deterministic Halton (bases 2,3) on (S^2)^N",
+          "method": "Riemannian gradient descent, Barzilai-Borwein step + backtracking, stop |grad|<1e-12 or 4000 steps",
+          "end_energy_levels": {
+            "5.61212760019": 96
+          },
+          "lowest_end_energy": "5.612127600185729394075052",
+          "symmetric_energy": "5.612127600185729394075052",
+          "lowest_minus_symmetric": "1.5777e-30",
+          "passed": true
+        },
+        "C2H4": {
+          "label": "EXPLORATORY (sampled search, not a proof)",
+          "dps": 30,
+          "n_starts": 96,
+          "starts": "deterministic Halton (bases 2,3) on (S^2)^N",
+          "method": "Riemannian gradient descent, Barzilai-Borwein step + backtracking, stop |grad|<1e-12 or 4000 steps",
+          "end_energy_levels": {
+            "2.2898905503": 96
+          },
+          "lowest_end_energy": "2.289890550299140441466646",
+          "symmetric_energy": "2.289890550299140441466646",
+          "lowest_minus_symmetric": "0.0",
+          "passed": true
+        }
+      },
+      "statement": "Each symmetric stationary point is a critical point of the full unreduced energy on (S^2)^N with Hessian positive definite modulo the 3 rotations (80-dps, part A): a strict local minimum up to rotation. Global minimality is supported, not proved, by the exploratory deterministic coarse search (part B)."
+    }
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
