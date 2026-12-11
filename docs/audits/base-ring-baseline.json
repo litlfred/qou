@@ -1923,7 +1923,7 @@
    "field-tactic": 1
   },
   "QOU/BraidsAndKnots/DerivedCharacterCatalogue.lean": {
-   "field-class": 11,
+   "field-class": 3,
    "field-tactic": 1
   },
   "QOU/BraidsAndKnots/FlavourSplitBarParity.lean": {
@@ -2027,7 +2027,7 @@
   },
   "QOU/BraidsAndKnots/NucleonQEDCovariance.lean": {
    "field-class": 1,
-   "field-tactic": 16
+   "field-tactic": 6
   },
   "QOU/BraidsAndKnots/NucleonWeightSpaceQTrace.lean": {
    "field-class": 1,
@@ -2109,10 +2109,6 @@
   },
   "QOU/BraidsAndKnots/WignerSU4FromSpinIsospin.lean": {
    "field-class": 2
-  },
-  "QOU/BraidsAndKnots/YLambdaQSchur.lean": {
-   "field-class": 33,
-   "field-tactic": 3
   },
   "QOU/BraidsAndKnots/algebraic_quantum_volume_specialization.lean": {
    "field-class": 3,
