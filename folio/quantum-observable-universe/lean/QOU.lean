@@ -2062,6 +2062,7 @@ import QOU.Nuclear.NormalFormLengthInvariants
 import QOU.Nuclear.NucleonContactGeometry
 import QOU.Nuclear.NucleonEMMagneticSign
 import QOU.Nuclear.NucleonEMSharedCell
+import QOU.Nuclear.NucleonChargeSumsSectorOnly
 import QOU.Nuclear.NucleonFlavourIsDetermined
 import QOU.Nuclear.NucleonFlavourTypedLetters
 import QOU.Nuclear.NucleonSU4Characters
