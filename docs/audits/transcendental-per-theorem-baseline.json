@@ -99,7 +99,7 @@
   "QOU/Transcendental/BraidKnotOctonion/LogSineSmoothPart.lean": 9,
   "QOU/Transcendental/BraidKnotOctonion/M004VolumeMaximum.lean": 3,
   "QOU/Transcendental/BraidKnotOctonion/M1DescentDPPConvergence.lean": 2,
-  "QOU/Transcendental/BraidKnotOctonion/ManifoldVolumeBridge.lean": 5,
+  "QOU/Transcendental/BraidKnotOctonion/ManifoldVolumeBridge.lean": 3,
   "QOU/Transcendental/BraidKnotOctonion/ManifoldVolumePositive.lean": 3,
   "QOU/Transcendental/BraidKnotOctonion/MilnorVassilievGrading.lean": 5,
   "QOU/Transcendental/BraidKnotOctonion/MultiTetVolumeConcave.lean": 7,
