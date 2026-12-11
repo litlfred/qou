@@ -1197,6 +1197,7 @@ import QOU.Core.SchurWeylCasimirContent
 import QOU.Core.SegmentCollisionDatumAlgebra
 import QOU.Core.SelfDualityDegree
 import QOU.Core.ShellTransitionKnot
+import QOU.Core.SignedAreaVerticalPlane
 import QOU.Core.SinPiCut
 import QOU.Core.SingleCrossingAlwaysBinds
 import QOU.Core.SlotCoeffBounds
