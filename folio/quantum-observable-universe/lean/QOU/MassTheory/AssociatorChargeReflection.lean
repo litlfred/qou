@@ -2,7 +2,6 @@
 Copyright (c) 2026 litlfred. All rights reserved.
 Released under Apache 2.0 license.
 -/
-import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.RingTheory.Adjoin.Basic
 import Mathlib.Tactic.LinearCombination
 
@@ -19,60 +18,85 @@ alone and over any commutative ring, that
 
 So the associator-carried adjacent insertion equals the `Q₁₂` insertion against the inverse word.
 The KZ duality itself is a cited hypothesis here, not proved. No numerical value enters.
+
+Ring-first: the operators live in an arbitrary `R`-algebra `A` (the endomorphisms of the weight
+space are one instance), and `tr` is any cyclic `R`-linear functional `A → R` (`CyclicTrace`).
+No matrix coordinates are used.
 -/
 
 namespace QOU.MassTheory.AssociatorChargeReflection
 
-open Matrix
+variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A]
 
-variable {n : Type*} [Fintype n] [DecidableEq n] {R : Type*} [CommRing R]
+/-- A cyclic trace on an `R`-algebra: additive, `R`-homogeneous, `tr 1`-free, and
+`tr (X Y) = tr (Y X)`. -/
+structure CyclicTrace (R A : Type*) [CommRing R] [Ring A] [Algebra R A] where
+  /-- The trace map. -/
+  toFun : A → R
+  map_add' : ∀ X Y, toFun (X + Y) = toFun X + toFun Y
+  map_smul' : ∀ (c : R) X, toFun (c • X) = c * toFun X
+  comm' : ∀ X Y, toFun (X * Y) = toFun (Y * X)
+
+namespace CyclicTrace
+
+variable (tr : CyclicTrace R A)
+
+theorem map_sub (X Y : A) : tr.toFun (X - Y) = tr.toFun X - tr.toFun Y := by
+  have h := tr.map_add' (X - Y) Y
+  rw [sub_add_cancel] at h
+  rw [h]; ring
 
 /-- Trace is invariant under conjugation by an involution. -/
-theorem trace_conj_invol (J X : Matrix n n R) (hJ : J * J = 1) :
-    trace (J * X * J) = trace X := by
-  rw [Matrix.trace_mul_comm, ← Matrix.mul_assoc, hJ, Matrix.one_mul]
+theorem conj_invol (J X : A) (hJ : J * J = 1) :
+    tr.toFun (J * X * J) = tr.toFun X := by
+  rw [tr.comm', ← mul_assoc, hJ, one_mul]
+
+end CyclicTrace
+
+variable (tr : CyclicTrace R A)
 
 /-- The reversal identity. Hypotheses: `J² = 1`; `Φi Φ = 1`, `s1i s1 = 1`, `s2l s2li = 1`;
 `J s1 J = s2l`, `J Φ J = Φi` (KZ duality), `J q12 J = q23`. -/
-theorem trace_associator_reflection (J Φ Φi s1 s1i s2l s2li q12 q23 : Matrix n n R)
+theorem trace_associator_reflection (J Φ Φi s1 s1i s2l s2li q12 q23 : A)
     (hJ : J * J = 1) (hΦ' : Φi * Φ = 1) (h1' : s1i * s1 = 1) (h2 : s2l * s2li = 1)
     (hs : J * s1 * J = s2l) (hP : J * Φ * J = Φi) (hq : J * q12 * J = q23) :
-    trace ((Φi * q23 * Φ) * ((s1 * (Φi * s2li * Φ)) * (s1 * (Φi * s2li * Φ)) *
+    tr.toFun ((Φi * q23 * Φ) * ((s1 * (Φi * s2li * Φ)) * (s1 * (Φi * s2li * Φ)) *
         (s1 * (Φi * s2li * Φ)))) =
-      trace (q12 * (((Φi * s2l * Φ) * s1i) * ((Φi * s2l * Φ) * s1i) * ((Φi * s2l * Φ) * s1i))) := by
+      tr.toFun (q12 * (((Φi * s2l * Φ) * s1i) * ((Φi * s2l * Φ) * s1i) *
+        ((Φi * s2l * Φ) * s1i))) := by
   -- conjugation by J is multiplicative
-  have cm : ∀ X Y : Matrix n n R, J * (X * Y) * J = (J * X * J) * (J * Y * J) := by
+  have cm : ∀ X Y : A, J * (X * Y) * J = (J * X * J) * (J * Y * J) := by
     intro X Y
-    calc J * (X * Y) * J = J * X * 1 * Y * J := by simp only [Matrix.mul_one, Matrix.mul_assoc]
-      _ = (J * X * J) * (J * Y * J) := by rw [← hJ]; simp only [Matrix.mul_assoc]
-  have back : ∀ X Y : Matrix n n R, J * X * J = Y → J * Y * J = X := by
-    intro X Y h; rw [← h]; simp only [← Matrix.mul_assoc, hJ, Matrix.one_mul]
-    rw [Matrix.mul_assoc, hJ, Matrix.mul_one]
+    calc J * (X * Y) * J = J * X * 1 * Y * J := by simp only [mul_one, mul_assoc]
+      _ = (J * X * J) * (J * Y * J) := by rw [← hJ]; simp only [mul_assoc]
+  have back : ∀ X Y : A, J * X * J = Y → J * Y * J = X := by
+    intro X Y h; rw [← h]; simp only [← mul_assoc, hJ, one_mul]
+    rw [mul_assoc, hJ, mul_one]
   have hsJ : J * s2l * J = s1 := back _ _ hs
   have hq' : J * q23 * J = q12 := back _ _ hq
   have hPi : J * Φi * J = Φ := by
     have e : (J * Φi * J) * Φi = 1 :=
       calc (J * Φi * J) * Φi = (J * Φi * J) * (J * Φ * J) := by rw [hP]
         _ = J * (Φi * Φ) * J := (cm _ _).symm
-        _ = 1 := by rw [hΦ', Matrix.mul_one, hJ]
-    calc J * Φi * J = (J * Φi * J) * (Φi * Φ) := by rw [hΦ', Matrix.mul_one]
-      _ = ((J * Φi * J) * Φi) * Φ := by simp only [Matrix.mul_assoc]
-      _ = Φ := by rw [e, Matrix.one_mul]
+        _ = 1 := by rw [hΦ', mul_one, hJ]
+    calc J * Φi * J = (J * Φi * J) * (Φi * Φ) := by rw [hΦ', mul_one]
+      _ = ((J * Φi * J) * Φi) * Φ := by simp only [mul_assoc]
+      _ = Φ := by rw [e, one_mul]
   have hs2li : J * s2li * J = s1i := by
     have e : s1 * (J * s2li * J) = 1 :=
       calc s1 * (J * s2li * J) = (J * s2l * J) * (J * s2li * J) := by rw [hsJ]
         _ = J * (s2l * s2li) * J := (cm _ _).symm
-        _ = 1 := by rw [h2, Matrix.mul_one, hJ]
-    calc J * s2li * J = (s1i * s1) * (J * s2li * J) := by rw [h1', Matrix.one_mul]
-      _ = s1i * (s1 * (J * s2li * J)) := by simp only [Matrix.mul_assoc]
-      _ = s1i := by rw [e, Matrix.mul_one]
-  have e : ∀ M : Matrix n n R, trace (Φ * M * Φi) = trace M := by
-    intro M; rw [Matrix.trace_mul_comm, ← Matrix.mul_assoc, hΦ', Matrix.one_mul]
-  rw [← trace_conj_invol J _ hJ]
+        _ = 1 := by rw [h2, mul_one, hJ]
+    calc J * s2li * J = (s1i * s1) * (J * s2li * J) := by rw [h1', one_mul]
+      _ = s1i * (s1 * (J * s2li * J)) := by simp only [mul_assoc]
+      _ = s1i := by rw [e, mul_one]
+  have e : ∀ M : A, tr.toFun (Φ * M * Φi) = tr.toFun M := by
+    intro M; rw [tr.comm', ← mul_assoc, hΦ', one_mul]
+  rw [← tr.conj_invol J _ hJ]
   simp only [cm, hq', hPi, hP, hs, hs2li]
-  calc _ = trace (Φ * (q12 * (((Φi * s2l * Φ) * s1i) * ((Φi * s2l * Φ) * s1i) *
+  calc _ = tr.toFun (Φ * (q12 * (((Φi * s2l * Φ) * s1i) * ((Φi * s2l * Φ) * s1i) *
         ((Φi * s2l * Φ) * s1i))) * Φi) := by
-        congr 1; simp only [Matrix.mul_assoc]
+        congr 1; simp only [mul_assoc]
     _ = _ := e _
 
 /-! ## The mirror cancellation
@@ -93,18 +117,18 @@ theorem cube_add_inv_cube_comm {S : Type*} [CommRing S] (m mi e t : S) (h1 : mi 
   linear_combination (m ^ 2 + m + 1) * h3 + (mi ^ 2 + mi + 1) * h5 +
     ((m + mi) ^ 2 + (m + mi) * t + t ^ 2 - 3) * h6 - 3 * (m + mi) * (1 - e) * h1
 
-/-- The matrix form, through the commutative subalgebra generated by `M, M⁻¹, E`. -/
-theorem cube_add_inv_cube (M Mi E : Matrix n n R) (τ : R) (h1 : Mi * M = 1) (h1' : M * Mi = 1)
+/-- The algebra form, through the commutative subalgebra generated by `M, M⁻¹, E`. -/
+theorem cube_add_inv_cube (M Mi E : A) (τ : R) (h1 : Mi * M = 1) (h1' : M * Mi = 1)
     (hME : M * E = E) (hEM : E * M = E)
     (hCH : (M * M - τ • M + 1) * (1 - E) = 0) :
     M * M * M + Mi * Mi * Mi = (2 : R) • E + (τ ^ 3 - 3 * τ) • (1 - E) := by
   have hMiE : Mi * E = E :=
     calc Mi * E = Mi * (M * E) := by rw [hME]
-      _ = E := by rw [← Matrix.mul_assoc, h1, Matrix.one_mul]
+      _ = E := by rw [← mul_assoc, h1, one_mul]
   have hEMi : E * Mi = E :=
     calc E * Mi = (E * M) * Mi := by rw [hEM]
-      _ = E := by rw [Matrix.mul_assoc, h1', Matrix.mul_one]
-  let s : Set (Matrix n n R) := {M, Mi, E}
+      _ = E := by rw [mul_assoc, h1', mul_one]
+  let s : Set A := {M, Mi, E}
   have hcomm : ∀ a ∈ s, ∀ b ∈ s, a * b = b * a := by
     intro a ha b hb
     simp only [s, Set.mem_insert_iff, Set.mem_singleton_iff] at ha hb
@@ -117,24 +141,26 @@ theorem cube_add_inv_cube (M Mi E : Matrix n n R) (τ : R) (h1 : Mi * M = 1) (h1
   let t : Algebra.adjoin R s := algebraMap R _ τ
   have key := cube_add_inv_cube_comm m mi e t (Subtype.ext h1) (Subtype.ext hME) (by
     apply Subtype.ext
-    simpa [m, e, t, Algebra.smul_def, Matrix.algebraMap_eq_diagonal] using hCH)
+    simpa [m, e, t, Algebra.smul_def] using hCH)
   have := congrArg Subtype.val key
-  simpa [m, mi, e, t, pow_succ, Algebra.smul_def, Matrix.mul_assoc] using this
+  simpa [m, mi, e, t, pow_succ, Algebra.smul_def, mul_assoc, map_ofNat] using this
 
 /-- Charge insertions cancel against the mirror word. -/
-theorem trace_mul_cube_add_inv_cube (Q M Mi E : Matrix n n R) (τ : R) (h1 : Mi * M = 1)
+theorem trace_mul_cube_add_inv_cube (Q M Mi E : A) (τ : R) (h1 : Mi * M = 1)
     (h1' : M * Mi = 1) (hME : M * E = E) (hEM : E * M = E)
-    (hCH : (M * M - τ • M + 1) * (1 - E) = 0) (hQ : trace Q = 0) (hQE : trace (Q * E) = 0) :
-    trace (Q * (M * M * M)) + trace (Q * (Mi * Mi * Mi)) = 0 := by
-  rw [← Matrix.trace_add, ← Matrix.mul_add, cube_add_inv_cube M Mi E τ h1 h1' hME hEM hCH]
-  simp [Matrix.mul_add, Matrix.mul_sub, Matrix.trace_add, Matrix.trace_sub, Matrix.trace_smul,
-    hQ, hQE]
+    (hCH : (M * M - τ • M + 1) * (1 - E) = 0) (hQ : tr.toFun Q = 0)
+    (hQE : tr.toFun (Q * E) = 0) :
+    tr.toFun (Q * (M * M * M)) + tr.toFun (Q * (Mi * Mi * Mi)) = 0 := by
+  rw [← tr.map_add', ← mul_add, cube_add_inv_cube M Mi E τ h1 h1' hME hEM hCH]
+  rw [mul_add, tr.map_add', mul_smul_comm, mul_smul_comm, tr.map_smul', tr.map_smul', mul_sub,
+    mul_one, tr.map_sub, hQ, hQE]
+  ring
 
 /-- **The associator-carried adjacent insertion vanishes** (K1 = 0). Hypotheses: the reversal
 data of `trace_associator_reflection`; `V = σ₁σ₂⁻¹` and `W = σ₂σ₁⁻¹` inverse; `V` fixes the
 spin-`3/2` line `E` and satisfies `V² − τV + 1 = 0` on its complement; `tr Q₁₂ = tr(Q₁₂E) = 0`. -/
 theorem trace_adjacent_associator_insertion_eq_zero
-    (J Φ Φi s1 s1i s2l s2li q12 q23 E : Matrix n n R) (τ : R)
+    (J Φ Φi s1 s1i s2l s2li q12 q23 E : A) (τ : R)
     (hJ : J * J = 1) (hΦ' : Φi * Φ = 1) (h1' : s1i * s1 = 1) (h2 : s2l * s2li = 1)
     (hs : J * s1 * J = s2l) (hP : J * Φ * J = Φi) (hq : J * q12 * J = q23)
     (hWV : ((Φi * s2l * Φ) * s1i) * (s1 * (Φi * s2li * Φ)) = 1)
@@ -142,11 +168,11 @@ theorem trace_adjacent_associator_insertion_eq_zero
     (hVE : (s1 * (Φi * s2li * Φ)) * E = E) (hEV : E * (s1 * (Φi * s2li * Φ)) = E)
     (hCH : ((s1 * (Φi * s2li * Φ)) * (s1 * (Φi * s2li * Φ)) - τ • (s1 * (Φi * s2li * Φ)) + 1) *
       (1 - E) = 0)
-    (hQ : trace q12 = 0) (hQE : trace (q12 * E) = 0) :
-    trace ((q12 + Φi * q23 * Φ) * ((s1 * (Φi * s2li * Φ)) * (s1 * (Φi * s2li * Φ)) *
+    (hQ : tr.toFun q12 = 0) (hQE : tr.toFun (q12 * E) = 0) :
+    tr.toFun ((q12 + Φi * q23 * Φ) * ((s1 * (Φi * s2li * Φ)) * (s1 * (Φi * s2li * Φ)) *
         (s1 * (Φi * s2li * Φ)))) = 0 := by
-  rw [Matrix.add_mul, Matrix.trace_add,
-    trace_associator_reflection J Φ Φi s1 s1i s2l s2li q12 q23 hJ hΦ' h1' h2 hs hP hq]
-  exact trace_mul_cube_add_inv_cube q12 _ _ E τ hWV hVW hVE hEV hCH hQ hQE
+  rw [add_mul, tr.map_add',
+    trace_associator_reflection tr J Φ Φi s1 s1i s2l s2li q12 q23 hJ hΦ' h1' h2 hs hP hq]
+  exact trace_mul_cube_add_inv_cube tr q12 _ _ E τ hWV hVW hVE hEV hCH hQ hQE
 
 end QOU.MassTheory.AssociatorChargeReflection

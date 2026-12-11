@@ -3,11 +3,11 @@ Copyright (c) 2026 litlfred. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Group.Units.Basic
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Data.Real.Basic
 import Mathlib.Algebra.Ring.GeomSum
@@ -46,10 +46,11 @@ theorem two_pin_elimination {R : Type*} [CommRing R] {a F X c rp rmu : R}
     (hp : rp = a * X * F - c) (hmu : rmu = X) : a * F * rmu = rp + c := by
   subst hmu; rw [hp]; ring
 
-/-- Field form of the elimination: `rmu = (rp + c)/(a·F)` whenever `a·F ≠ 0`. -/
-theorem two_pin_elimination_div {K : Type*} [Field K] {a F X c rp rmu : K}
-    (hp : rp = a * X * F - c) (hmu : rmu = X) (h : a * F ≠ 0) : rmu = (rp + c) / (a * F) := by
-  rw [eq_div_iff h, mul_comm]; exact two_pin_elimination hp hmu
+/-- Unit form of the elimination: `rmu = (a·F)⁻¹·(rp + c)` whenever `a·F` is a unit `u` of `R`. -/
+theorem two_pin_elimination_unit {R : Type*} [CommRing R] {a F X c rp rmu : R} (u : Rˣ)
+    (hp : rp = a * X * F - c) (hmu : rmu = X) (hu : (u : R) = a * F) :
+    rmu = ↑u⁻¹ * (rp + c) := by
+  rw [← two_pin_elimination hp hmu, ← hu, ← mul_assoc, Units.inv_mul, one_mul]
 
 /-- **The additive target.** If the proton pin carries an extra term `w`,
 `rp = a·X·F − c + w`, and the muon relation is `rmu = X`, then `w = rp + c − a·F·rmu`: the term
@@ -79,35 +80,43 @@ theorem one_le_jacksonInt {p : ℝ} (h0 : 0 ≤ p) {n : ℕ}
   exact le_add_of_nonneg_left (sum_nonneg fun k _ => pow_nonneg h0 _)
 
 /-- The balanced quantum integer `[n]_q = Σ_{k<n} q^{n−1−2k}` (the quantum dimension of the
-`n`-dimensional irreducible `U_q(sl₂)`-module), written with integer powers. -/
-def balancedInt {K : Type*} [DivisionRing K] (q : K) (n : ℕ) : K :=
-  ∑ k ∈ range n, q ^ ((n : ℤ) - 1 - 2 * k)
+`n`-dimensional irreducible `U_q(sl₂)`-module), for a unit `q` of a commutative ring, written
+with integer powers in the unit group. -/
+def balancedInt {R : Type*} [CommRing R] (q : Rˣ) (n : ℕ) : R :=
+  ∑ k ∈ range n, ((q ^ ((n : ℤ) - 1 - 2 * k) : Rˣ) : R)
 
-/-- `x + x⁻¹ ≥ 2` for `x > 0`. -/
-theorem two_le_add_inv {x : ℝ} (hx : 0 < x) :
-    2 ≤ x + x⁻¹ := by
-  have h : 0 ≤ (x - 1) ^ 2 / x := div_nonneg (sq_nonneg _) hx.le
-  have e : (x - 1) ^ 2 / x = x + x⁻¹ - 2 := by field_simp; ring
-  linarith [e ▸ h]
+/-- `x + x⁻¹ ≥ 2` for a positive unit `x` of `ℝ`. -/
+theorem two_le_add_inv (x : ℝˣ) (hx : 0 < (x : ℝ)) :
+    2 ≤ (x : ℝ) + ↑x⁻¹ := by
+  have h1 : (x : ℝ) * ↑x⁻¹ = 1 := x.mul_inv
+  have h2 : 0 < (↑x⁻¹ : ℝ) := by
+    by_contra hneg
+    push_neg at hneg
+    nlinarith
+  nlinarith [sq_nonneg ((x : ℝ) - 1), mul_pos hx h2]
 
-/-- For `q > 0`, the balanced quantum integer is at least the classical count: `n ≤ [n]_q`. -/
-theorem le_balancedInt {q : ℝ} (hq : 0 < q) (n : ℕ) :
+/-- For a positive unit `q` of `ℝ`, the balanced quantum integer is at least the classical
+count: `n ≤ [n]_q`. -/
+theorem le_balancedInt (q : ℝˣ) (hq : 0 < (q : ℝ)) (n : ℕ) :
     (n : ℝ) ≤ balancedInt q n := by
   unfold balancedInt
-  have hrefl : ∑ k ∈ range n, q ^ ((n : ℤ) - 1 - 2 * k)
-      = ∑ k ∈ range n, (q ^ ((n : ℤ) - 1 - 2 * k))⁻¹ := by
+  have hpos : ∀ m : ℤ, 0 < ((q ^ m : ℝˣ) : ℝ) := fun m => by
+    rw [Units.val_zpow_eq_zpow_val]; exact zpow_pos hq _
+  have hrefl : ∑ k ∈ range n, ((q ^ ((n : ℤ) - 1 - 2 * k) : ℝˣ) : ℝ)
+      = ∑ k ∈ range n, (↑(q ^ ((n : ℤ) - 1 - 2 * k))⁻¹ : ℝ) := by
     rw [← sum_range_reflect]
     refine sum_congr rfl fun k hk => ?_
     have hk' : k < n := mem_range.mp hk
     rw [← zpow_neg]
-    congr 1
+    congr 2
     have e : ((n - 1 - k : ℕ) : ℤ) = (n : ℤ) - 1 - k := by omega
     rw [e]; ring
-  have two : 2 * (n : ℝ) ≤ 2 * ∑ k ∈ range n, q ^ ((n : ℤ) - 1 - 2 * k) := by
+  have two : 2 * (n : ℝ) ≤ 2 * ∑ k ∈ range n, ((q ^ ((n : ℤ) - 1 - 2 * k) : ℝˣ) : ℝ) := by
     calc 2 * (n : ℝ) = ∑ _k ∈ range n, (2 : ℝ) := by simp [mul_comm]
-      _ ≤ ∑ k ∈ range n, (q ^ ((n : ℤ) - 1 - 2 * k) + (q ^ ((n : ℤ) - 1 - 2 * k))⁻¹) :=
-          sum_le_sum fun k _ => two_le_add_inv (zpow_pos hq _)
-      _ = 2 * ∑ k ∈ range n, q ^ ((n : ℤ) - 1 - 2 * k) := by
+      _ ≤ ∑ k ∈ range n, (((q ^ ((n : ℤ) - 1 - 2 * k) : ℝˣ) : ℝ)
+            + (↑(q ^ ((n : ℤ) - 1 - 2 * k))⁻¹ : ℝ)) :=
+          sum_le_sum fun k _ => two_le_add_inv _ (hpos _)
+      _ = 2 * ∑ k ∈ range n, ((q ^ ((n : ℤ) - 1 - 2 * k) : ℝˣ) : ℝ) := by
           rw [sum_add_distrib, ← hrefl]; ring
   linarith
 
@@ -159,9 +168,9 @@ theorem x_mul_jacksonDeriv_jacksonDilogTrunc {p : ℝ} (h0 : 0 ≤ p) (h1 : p < 
   have hJ : jacksonInt p n ≠ 0 := (lt_of_lt_of_le one_pos (one_le_jacksonInt h0 hn1)).ne'
   have hnr : (n : ℝ) ≠ 0 := by exact_mod_cast (by omega : n ≠ 0)
   have e := one_sub_pow_eq p n
-  rw [mul_pow]
-  field_simp
-  linear_combination e
+  rw [mul_pow, ← sub_div, ← one_sub_mul, e, div_eq_div_iff (by positivity) hnr]
+  rw [div_mul_eq_mul_div, div_eq_iff (mul_ne_zero hnr hJ)]
+  ring
 
 /-- Finite `q`-difference equation of the `q`-Pochhammer symbol:
 `(x; p)_{N+1} = (1 − x)·(p·x; p)_N`. -/
@@ -188,8 +197,7 @@ theorem energyReadout_eq {Q : ℝ → ℝ} {h : ℝ} (hQ : DifferentiableAt ℝ 
     energyReadout Q h = -h ^ 2 * deriv (fun t => Q t / t) h := by
   have hd : HasDerivAt (fun t => Q t / t) ((deriv Q h * h - Q h * 1) / h ^ 2) h :=
     HasDerivAt.div hQ.hasDerivAt (hasDerivAt_id' h) hh
-  rw [HasDerivAt.deriv hd, energyReadout]
-  field_simp
+  rw [HasDerivAt.deriv hd, energyReadout, neg_mul, mul_div_cancel₀ _ (pow_ne_zero 2 hh)]
   ring
 
 /-- On a quadratic `Q = V + c₁ħ + c₂ħ²`, the energy readout is `V − c₂ħ²`: the linear term

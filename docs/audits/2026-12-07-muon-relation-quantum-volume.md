@@ -53,7 +53,7 @@ Today: +2.112 × 10⁻⁵ % (Conditional). The bar was "no worse than today"; ev
 it. This is scope (a): these two objects alone do not keep the accuracy. It does not refute a
 quantum relation; whether to accept the accuracy cost is a modelling choice for the owner.
 
-Why the two-pin reading is milder (proved, `two_pin_elimination_div`): with one carrier X in
+Why the two-pin reading is milder (proved, `two_pin_elimination_unit`): with one carrier X in
 both relations, m_μ/m_e = (m_p/m_e + 12)/(2·F_Bor(q₀')). The carrier drops out; it moves m_μ
 only through q₀', which damps the shift by D = −0.128.
 
@@ -96,7 +96,7 @@ q − q⁻¹ rather than ħ_q = 1 − q⁻¹. Not tested; it would need its own 
 
 Owner, verbatim: *"how can we use to close gaps?"*
 
-1. **The volume reaches the 211 ppb muon gap only through q₀.** By `two_pin_elimination_div`,
+1. **The volume reaches the 211 ppb muon gap only through q₀.** By `two_pin_elimination_unit`,
    with one carrier in both relations m_μ/m_e = (m_p/m_e + 12)/(2·F_Bor(q₀)): the carrier leaves
    the formula but still fixes q₀, so a relative change δ in the volume moves m_μ by 0.128·δ.
    Closing the gap needs V(q₀) = Vol(4₁)·(1 − 1.6469 × 10⁻⁶) in both pins (≈ Vol·(1 − 1.74·ħ_q⁶)),
@@ -234,7 +234,8 @@ term t_br = q·tr((Q₁₂ + Q₂₃ + Q₁₃^{br})V³)/(9[2]_q³) at q_μ, aga
 | average (primary) | −(q−1)⁴(q+1)⁴/(6q²(q²+1)) | −1.757 × 10⁻⁴ | 0.392 |
 
 No hit (B2 holds). B1 holds: single forms are O((q−1)³), the bar-symmetric average is
-O((q−1)⁴). Lean (`QOU/MassTheory/BraidedChargeInsertion.lean`, sorry-free): the static all-pairs
+O((q−1)⁴). Lean (`QOU/MassTheory/BraidedChargeInsertion.lean`, sorry-free, over a commutative ring
+with `q` a unit, operators recorded by their nine entries): the static all-pairs
 sum is 0, the four braided traces in closed form, and the averaged insertion
 4·tr(Q_adj V³) + Σ tr(Q₁₃^{br}V³) = −6(q−1)⁴(q+1)⁴(q²+1)²q⁻⁶. The averaged braided term comes out
 almost equal to the adjacent |t_p| (0.392 against 0.394), so making the charge vertex
@@ -271,7 +272,7 @@ tr(Φ⁻¹Q₂₃Φ·V³) = −tr(Q₁₂·V³), at q = q_μ, 1.3 and 2 and for 
 Why, in part (proved). Let J reverse the tensor factors. J swaps σ₁ with σ₂^{loc} and Q₁₂ with Q₂₃,
 and the KZ duality Φ(B, A) = Φ(A, B)⁻¹ (Drinfeld, cited) gives JΦJ = Φ⁻¹. From these alone,
 `QOU/MassTheory/AssociatorChargeReflection.lean` (sorry-free, axioms propext, Classical.choice,
-Quot.sound; any commutative ring, any size) proves
+Quot.sound; any commutative ring `R`, operators in any `R`-algebra with a cyclic trace) proves
 
   tr(Φ⁻¹Q₂₃Φ·(σ₁σ₂⁻¹)³) = tr(Q₁₂·(σ₂σ₁⁻¹)³) = tr(Q₁₂·V⁻³).
 
