@@ -1305,6 +1305,7 @@ import QOU.EightfoldWay.StrangeDownRatioFromGenerationWords
 import QOU.EightfoldWay.StrangeDownRatioAnyWord
 import QOU.EightfoldWay.StrangeDownRatioSumOfWords
 import QOU.EightfoldWay.MesonQQbarChannelNotThreeFour
+import QOU.EightfoldWay.KaonChannelRangeFromStrands
 import QOU.EightfoldWay.MesonH4StrandPairAndUvGate
 import QOU.EightfoldWay.MesonJonesTraceUnitRatio
 import QOU.EightfoldWay.MesonLabelEmbeddings

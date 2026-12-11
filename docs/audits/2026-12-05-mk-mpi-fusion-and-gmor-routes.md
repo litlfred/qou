@@ -130,3 +130,17 @@ Main now carries `QOU.StandardModel.WeinbergAngleRgAndStrangeMesonChannel`. Amon
 ## 9. Status recorded as a formal selection (owner tap 2026-12-11 14:37Z)
 
 m_K²/m_π² = [3]_q[4]_q is a **selection**. Sections 1–8 show that every route available without changing a core definition reduces to an independent input or fails. Those routes are fusion, Jones trace, the γγ word, GMOR, the generation words, any single word, the preregistered subword sum and the sl₃ channel reading. All of them reduce to μ_s/μ_d = 2[3][4] − 1, which is 23 at q = 1. The one route not yet tried, a mass functional other than the trace, would change `def:mass-identity`. Bean qou-mk34 stays open.
+
+## 10. The [2] to [6] range, derived from the strand words (2026-12-11)
+
+Carl chose to derive the range. `StrangeFusionPairSelectionAndDashenShift` on main rests (3,4) on three named premises. S1 says the bottom Clebsch–Gordan channel is the fundamental [2]. S2 says the top channel is the pion crossing count [6]. S3 says the pair is the half-sums of the clasp words π = (3,3) and K = (3,5).
+
+`KaonChannelRangeFromStrands.lean` proves that S1 and S2 are a single condition. Take clasp words with a common first exponent n₁ and half-sums h_π ≤ h_K. Then the following are equivalent (`range_conditions_equiv`):
+
+- the bottom channel is [2];
+- the top channel is the pion's crossing count n₁ + n_π;
+- n_K = n_π + 2.
+
+The corpus words satisfy this, so S3 implies S1 and S2. The range [2] to [6] is therefore derived from the strand definitions (`kaon_pion_range`).
+
+The step from fusion to mass is not derived. Read m_X²/m_π² as the fused dimension [h_π][h_X]. Applied to the pion itself, this gives [3]² rather than 1, which is 9 at q = 1. The predecessor reading has the same defect and gives [2][3], which is 6 at q = 1. Normalising the first reading by its pion value gives [4]/[3], and that is not [3][4]: cleared at q = 1 it reads 4 = 36. So the value [3][4] needs a fusion-to-mass rule that is not normalised at the pion, and that rule is now the whole of the selection. The row stays **Selected**.
