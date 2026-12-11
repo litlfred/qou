@@ -1,4 +1,4 @@
-import QOU.Transcendental.MassTheory.HyperbolicManifoldVolume.QuotientVolumeFiniteIndex
+import QOU.Transcendental.MassTheory.HyperbolicManifoldVolume.QuotientVolumeCommonSubgroup
 import QOU.Transcendental.MassTheory.KnotComplementVolume.QuotientVolumeFigureEight
 
 /-!
@@ -16,11 +16,12 @@ four-punctured torus `T² ∖ {2-torsion}`): `N → S³ ∖ 4₁` has degree `4`
 the fibre) and `N → M_V` has degree `2` (the hyperelliptic quotient). Volume multiplies by the
 degree of a cover, so `4 · Vol(4₁) = Vol(N) = 2 · Vol(M_V)`.
 
-**Proved here (no `sorry`, no empirical input).**
+**Used (proved in `HyperbolicManifoldVolume.QuotientVolumeCommonSubgroup`).**
 * `quotientVolume_ratio_of_common_subgroup`: for subgroups `Γ₀ ≤ Γ₁` of index `4` and
   `Γ₀ ≤ Γ₂` of index `2` of `SL(2, ℂ)` (each with right-coset representatives), with
   fundamental domains for `Γ₁` and `Γ₂`: `Vol(H³/Γ₂) = 2 · Vol(H³/Γ₁)`. This is the cover
   argument, made exact by `quotientVolume_of_le` (volume is multiplicative in the index).
+**Proved here (no `sorry`, no empirical input).**
 * `quotientVolume_mappingTorusLetter`: under the named hypothesis class
   `MappingTorusLetterCover` (the cover data for Riley's `4₁` group and a group of `M_V`) and
   `FigureEightFundamentalDomain`: `Vol(M_V) = 2 · VOL_4_1 = 4 Cl₂(π/3)`.
@@ -31,7 +32,7 @@ instance**: that specific Kleinian groups for `m203` and `4₁` share a subgroup
 used here), and that `M_V` has a fundamental domain is Poincaré's polyhedron theorem, as for
 `4₁`. The class asks for exactly the group-theoretic data the volume argument consumes.
 
-Archimedean step: T3 quotientVolume_ratio_of_common_subgroup
+Archimedean step: T3 quotientVolume_mappingTorusLetter
 
 -- Ref: [thurston1978] Ch. 4 (figure-eight complement), Ch. 6 (volume of covers)
 -- Ref: [ratcliffe] §6.6, §11.2 (fundamental domains, Poincaré's theorem)
@@ -45,23 +46,6 @@ open QOU.Archimedean.HyperbolicVolume QOU.Archimedean.HyperbolicMobius
 open QOU.Archimedean.HyperbolicManifoldVolume
 
 attribute [local instance] mobiusAction
-
-/-- **The cover argument.** A common subgroup of index `4` in `Γ₁` and index `2` in `Γ₂`
-forces `Vol(H³/Γ₂) = 2 · Vol(H³/Γ₁)`. -/
-theorem quotientVolume_ratio_of_common_subgroup {Γ₀ Γ₁ Γ₂ : Subgroup SL2C}
-    [Countable Γ₁] [Countable Γ₂] (h₁ : Γ₀ ≤ Γ₁) (h₂ : Γ₀ ≤ Γ₂)
-    {D₁ D₂ : Set (Fin 3 → ℝ)} (hD₁ : IsFundamentalDomain Γ₁ D₁ hypVolume)
-    (hD₂ : IsFundamentalDomain Γ₂ D₂ hypVolume)
-    (g₁ : Fin 4 → Γ₁) (hc₁ : ∀ γ : Γ₁, ∃! i, (γ : SL2C) * ((g₁ i : SL2C))⁻¹ ∈ Γ₀)
-    (g₂ : Fin 2 → Γ₂) (hc₂ : ∀ γ : Γ₂, ∃! i, (γ : SL2C) * ((g₂ i : SL2C))⁻¹ ∈ Γ₀) :
-    quotientVolume Γ₂ = 2 * quotientVolume Γ₁ := by
-  have e₁ := quotientVolume_of_le h₁ hD₁ g₁ hc₁
-  have e₂ := quotientVolume_of_le h₂ hD₂ g₂ hc₂
-  simp only [Fintype.card_fin, Nat.cast_ofNat] at e₁ e₂
-  rw [e₁] at e₂
-  have : (2 : ENNReal) * quotientVolume Γ₂ = 2 * (2 * quotientVolume Γ₁) := by
-    rw [← e₂, ← mul_assoc]; norm_num
-  exact (ENNReal.mul_right_inj two_ne_zero ENNReal.ofNat_ne_top).mp this
 
 /-- **Named hypothesis (no instance): `ΓV` is a holonomy group of the letter mapping torus
 `M_V = m203`, with a fundamental domain, sharing with Riley's `4₁` group a subgroup `Γ₀` of
