@@ -59,7 +59,6 @@ from multiprocessing import Pool, cpu_count
 from pathlib import Path
 
 import mpmath as mp
-import numpy as np
 
 HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
@@ -82,6 +81,7 @@ from rho_k_h3a_refinement import (  # noqa: E402
 from codata_constants import M_E_MEV, M_P_MEV, M_N_MEV, M_D_MEV  # noqa: E402
 from experimental_constants import m_n_derived_3input  # noqa: E402
 from q_parameter import Q_MP  # noqa: E402
+from lp_closed_form import weighted_l1_single_equality  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
 set_compute_dps()
@@ -116,8 +116,6 @@ def lp_select_delta_lambda(
     y_chi: list[mp.mpf],
     target: mp.mpf,
     cost: list[mp.mpf],
-    *,
-    M_bound: float = 1e6,
 ) -> dict:
     """Solve the operator-selection LP that picks Δ_λ via L¹-min on cost.
 
@@ -126,126 +124,80 @@ def lp_select_delta_lambda(
     The single equality  Σ_λ (y_λ χ^λ) Δ_λ = target  defines an
     affine hyperplane in ℝ^11. With sign-free Δ_λ and a strictly
     positive cost vector t_λ > 0, the naive  min Σ t_λ Δ_λ  is
-    *unbounded* below — flipping any Δ_λ → −∞ along a direction
-    in the constraint nullspace decreases the objective without
-    bound. (Empirically this manifests as scipy hitting the box.)
-
-    Standard fix (Schrijver, *Theory of LP and IP*, §10): split
-    Δ_λ = Δ_λ⁺ − Δ_λ⁻ with both ≥ 0 and minimise the **weighted L¹**
-    norm
+    *unbounded* below. Standard fix (Schrijver, *Theory of LP and IP*,
+    §10): split Δ_λ = Δ_λ⁺ − Δ_λ⁻ with both ≥ 0 and minimise the
+    **weighted L¹** norm
 
         min  Σ_λ t_λ (Δ_λ⁺ + Δ_λ⁻)
-        s.t. Σ_λ (y_λ χ^λ) (Δ_λ⁺ − Δ_λ⁻) = target
+        s.t. Σ_λ a_λ (Δ_λ⁺ − Δ_λ⁻) = target,   a_λ := y_λ χ^λ,
              Δ_λ⁺ ≥ 0, Δ_λ⁻ ≥ 0.
 
-    This is the canonical L¹-regularised LP form for picking a
-    *sparsest* representative on a single-equality manifold (basis
-    pursuit). Standard LP theory guarantees the optimum has at
-    most ONE active partition (basic feasible solution on a 1-row
-    LP is supported on at most 1 column) — meaning the LP picks
-    a *single λ* of its own, just like Occam, BUT now derived from
-    the cost vector rather than from a heuristic search over the
-    11 singletons. This is the principled categorical answer.
+    Closed form (bean qou-ysqm; no iterative solve, no float64)
+    ------------------------------------------------------------
+    The dual is  max target·y₀  s.t. |a_λ y₀| ≤ t_λ  for every λ, so
+    y₀* = sign(target) · min_λ t_λ/|a_λ|. The minimising λ* carries the
+    whole primal, Δ_λ* = target/a_λ*, and primal_obj = dual_obj =
+    |target|·t_λ*/|a_λ*|. A basic solution of a one-row LP has at most one
+    nonzero column, so this is the vertex HiGHS returned before; it is now
+    written down and certified rather than read off a float64 solve.
+    `lp_closed_form.weighted_l1_single_equality` builds it at the working
+    mp precision and checks primal feasibility, dual feasibility,
+    complementary slackness and strong duality before returning.
 
-    Setup (mapped to the canonical primal form `min c·z`)
-    ------------------------------------------------------
-    Variable order: z = [Δ⁺_0, …, Δ⁺_{d-1}, Δ⁻_0, …, Δ⁻_{d-1}]  (length 2d)
-        c = [t_0, …, t_{d-1}, t_0, …, t_{d-1}]
-        A_eq = [yc_0, …, yc_{d-1}, -yc_0, …, -yc_{d-1}]  (1 × 2d)
-        b_eq = [target]
-        z ≥ 0
-
-    Dual record
-    -----------
-        y0_star := res.eqlin.marginals[0]    ← shadow price of the
-                                                mass-equation row
-        y_star_λ := y0_star * |Δ_λ|          ← per-λ binding-energy
-                                                "contribution" shadow
-                                                (single nonzero entry
-                                                at the LP-active λ)
-
-    The active_set is the single-element list [λ*] where Δ_λ* ≠ 0.
+    Dual record (same convention as before)
+    ---------------------------------------
+        y0_star            price of the mass-equation row
+        y_star[λ]          min(rc⁺_λ, rc⁻_λ) = t_λ − |a_λ y₀*| ≥ 0, the
+                           reduced cost of the cheaper split direction
+        active_set         λ with y_star[λ] > 0 (every λ except λ*)
+        ratio_margin       gap between the smallest and second-smallest
+                           t_λ/|a_λ|; positive ⇔ the vertex is unique
     """
-    from scipy.optimize import linprog
-
-    d = len(y_chi)
-    t_np = np.array([float(c) for c in cost], dtype=float)
-    yc_np = np.array([float(yc) for yc in y_chi], dtype=float)
-    target_np = float(target)
-
-    # Variable split: z = [Δ⁺ ; Δ⁻], length 2d.
-    c2 = np.concatenate([t_np, t_np])
-    A_eq = np.concatenate([yc_np, -yc_np]).reshape(1, 2 * d)
-    b_eq = np.array([target_np])
-    # Unbounded above (linprog convention: None = +∞) per Copilot
-    # PR #613 review.  Hard upper-cap (M_bound) silently clipped any
-    # genuinely unbounded LP; with `None` such cases now surface as
-    # explicit `linprog` infeasible/unbounded statuses.  We also keep
-    # `M_bound` as a *threshold* for the post-solve sanity check
-    # below — if the optimum sits within 5% of M_bound it warns that
-    # the LP is near a finite cap (likely an actually unbounded LP
-    # masked by the original code).
-    bounds = [(0.0, None)] * (2 * d)
-
-    res = linprog(
-        c=c2, A_eq=A_eq, b_eq=b_eq, bounds=bounds, method="highs",
-    )
-
-    if not res.success:
-        return {
-            "x_star": [float("nan")] * d,
-            "y0_star": float("nan"),
-            "y_star": [float("nan")] * d,
-            "active_set": [],
-            "primal_obj": float("nan"),
-            "dual_obj": float("nan"),
-            "duality_gap": float("nan"),
-            "feasible": False,
-            "scipy_status": res.message,
-        }
-
-    z = np.asarray(res.x)
-    delta_plus = z[:d]
-    delta_minus = z[d:]
-    delta = delta_plus - delta_minus
-    primal_obj = float(t_np @ (delta_plus + delta_minus))
-
-    # ── Canonical dual extraction (Gemini PR #613 review):
-    # Per AGENTS.md "LP / SDP duals — first-class infra" and the
-    # convention used by `solve_operator_selection_lp` and
-    # `rho_k_h3a_gg_trajectory.py`, `y_star` reports the dual shadow
-    # prices (reduced costs) of the per-λ non-negativity constraints
-    # and `active_set` indexes the entries with non-zero shadow price
-    # (the saturated constraints).  In the split-variable formulation
-    # `z = [Δ⁺ ; Δ⁻]` (length 2d), each LP irrep channel λ has both a
-    # plus and minus reduced cost; we take the smaller of the two so
-    # `y_star[i] ≥ 0` and `y_star[i] = 0` ⇔ at least one direction is
-    # interior.
-    y0_star = float(res.eqlin.marginals[0])
-    rc_plus = res.lower.marginals[:d]
-    rc_minus = res.lower.marginals[d:]
-    y_star = [float(min(p, m)) for p, m in zip(rc_plus, rc_minus)]
-    active_set = [i for i, s in enumerate(y_star) if s > 1e-9]
-
-    # Keep the split-variable per-λ contribution magnitude available
-    # under its descriptive name for downstream tooling.
-    lp_split_per_lambda_contribution = [abs(y0_star) * abs(d_i) for d_i in delta]
-    dual_obj = float(target_np * y0_star)
-    duality_gap = abs(primal_obj - dual_obj)
-
+    r = weighted_l1_single_equality(list(y_chi), list(cost), target)
+    delta = r["x_star"]
+    y_star = r["y_star"]
+    # A reduced cost below the certificate tolerance is zero (λ* itself).
+    tol = mp.mpf(10) ** (-(mp.mp.dps - 5)) * max(
+        [mp.mpf(1)] + [abs(c) for c in cost])
+    active_set = [i for i, s in enumerate(y_star) if s > tol]
+    y0_star = r["y0_star"]
     return {
-        "x_star": list(delta),
+        "x_star": delta,
         "y0_star": y0_star,
         "y_star": y_star,
-        "lp_split_per_lambda_contribution": list(lp_split_per_lambda_contribution),
+        "lp_split_per_lambda_contribution": [abs(y0_star) * abs(d) for d in delta],
         "active_set": active_set,
-        "primal_obj": primal_obj,
-        "dual_obj": dual_obj,
-        "duality_gap": duality_gap,
+        "selected_index": r["i_star"],
+        "ratio_margin": r["ratio_margin"],
+        "unique_vertex": r["unique_vertex"],
+        "primal_obj": r["primal_obj"],
+        "dual_obj": r["dual_obj"],
+        "duality_gap": r["duality_gap"],
+        "certificate": r["certificate"],
         "feasible": True,
-        "scipy_status": res.message,
-        "delta_plus": list(delta_plus),
-        "delta_minus": list(delta_minus),
+        "solver": "closed form (lp_closed_form.weighted_l1_single_equality)",
+        "delta_plus": r["x_plus"],
+        "delta_minus": r["x_minus"],
+    }
+
+
+def _lp_record(cost_choice: str, lp: dict, parts) -> dict:
+    """Witness record of one LP solve, every number as a decimal string."""
+    return {
+        "cost_choice": cost_choice,
+        "feasible": lp["feasible"],
+        "solver": lp["solver"],
+        "x_star": [str(v) for v in lp["x_star"]],
+        "y0_star": str(lp["y0_star"]),
+        "y_star": [str(v) for v in lp["y_star"]],
+        "active_set": lp["active_set"],
+        "selected_partition": list(parts[lp["selected_index"]]),
+        "ratio_margin": str(lp["ratio_margin"]),
+        "unique_vertex": bool(lp["unique_vertex"]),
+        "primal_obj": str(lp["primal_obj"]),
+        "dual_obj": str(lp["dual_obj"]),
+        "duality_gap": str(lp["duality_gap"]),
+        "certificate": lp["certificate"],
     }
 
 
@@ -370,12 +322,16 @@ def main() -> int:
     lp_primary = lp_select_delta_lambda(y_chi_list, target, primary_cost)
     print(f"\n  LP-dual record ({args.cost}):")
     print(f"    feasible      = {lp_primary['feasible']}")
-    print(f"    primal_obj    = {lp_primary['primal_obj']:.6e}")
-    print(f"    dual_obj      = {lp_primary['dual_obj']:.6e}")
-    print(f"    duality_gap   = {lp_primary['duality_gap']:.2e}")
-    print(f"    y0_star       = {lp_primary['y0_star']:+.6e}  "
+    print(f"    primal_obj    = {mp.nstr(lp_primary['primal_obj'], 25)}")
+    print(f"    dual_obj      = {mp.nstr(lp_primary['dual_obj'], 25)}")
+    print(f"    duality_gap   = {mp.nstr(lp_primary['duality_gap'], 3)}")
+    print(f"    y0_star       = {mp.nstr(lp_primary['y0_star'], 25)}  "
           f"(shadow price of the mass equation)")
+    print(f"    selected λ*   = {list(parts[lp_primary['selected_index']])}  "
+          f"(ratio margin {mp.nstr(lp_primary['ratio_margin'], 6)})")
     print(f"    active_set    = {lp_primary['active_set']}")
+    print(f"    certificate   = {lp_primary['certificate']['verified']}  "
+          f"({lp_primary['certificate']['arithmetic']})")
 
     # Solve the secondary cost too — for the comparison block.
     lp_secondary = lp_select_delta_lambda(y_chi_list, target, secondary_cost)
@@ -404,8 +360,7 @@ def main() -> int:
         cmp_rows.append({
             "partition": list(lam),
             "Delta_occam_solo": str(d_occ),
-            # x_star comes from the scipy LP solve — f64 by construction —
-            # so str(<mpf>) printed 50 dps of a 53-bit value.
+            # x_star is the closed-form vertex at the working precision.
             "Delta_lp_dual": str_at_true_precision(d_lp),
             "abs_diff": str(abs(d_occ - d_lp)),
         })
@@ -428,7 +383,7 @@ def main() -> int:
     #   ρ_K^refined = ρ_K^LO + (1/|tr_M|) · Σ_λ (y_λ χ^λ) Δ_λ
     #               = ρ_K^LO + target / |tr_M|
     #               = ρ_K^codata
-    # The closure error is whatever LP residual scipy left.
+    # The closure residual is the working-precision rounding of target/a_λ*.
     sigma_yc_delta = mp.mpf(0)
     for i in range(len(parts)):
         sigma_yc_delta += y_chi_list[i] * lp_vec[i]
@@ -467,10 +422,12 @@ def main() -> int:
         "engineDetail": (
             f"mpmath numeric Hoefsmit at q_0 (50 dps), "
             f"multiprocessing.Pool({args.workers}); "
-            f"scipy.optimize.linprog 'highs' for LP+dual"
+            f"closed-form weighted-L1 LP vertex + verified dual certificate "
+            f"(lp_closed_form, mpmath at working precision)"
             if not args.symbolic
             else "sympy symbolic-q + mpmath evaluation (50 dps), single-threaded; "
-                 "scipy.optimize.linprog 'highs' for LP+dual"
+                 "closed-form weighted-L1 LP vertex + verified dual certificate "
+                 "(lp_closed_form, mpmath at working precision)"
         ),
         "tags": ["lp-dual", "operator-selection-lp", "shadow-price"],
         "parameters": {
@@ -527,43 +484,21 @@ def main() -> int:
             ],
             # ── Required LP-dual fields (per AGENTS.md / lp_dual_witness_validator) ──
             # These are the canonical names the validator looks for.
-            "y0_star": lp_primary["y0_star"],
-            "y_star": lp_primary["y_star"],
+            "y0_star": str(lp_primary["y0_star"]),
+            "y_star": [str(v) for v in lp_primary["y_star"]],
             "active_set": lp_primary["active_set"],
-            "primal_obj": lp_primary["primal_obj"],
-            "dual_obj": lp_primary["dual_obj"],
-            "duality_gap": lp_primary["duality_gap"],
-            "lp_primary": {
-                "cost_choice": args.cost,
-                "feasible": lp_primary["feasible"],
-                "scipy_status": lp_primary["scipy_status"],
-                "x_star": lp_primary["x_star"],
-                "y0_star": lp_primary["y0_star"],
-                "y_star": lp_primary["y_star"],
-                "active_set": lp_primary["active_set"],
-                "primal_obj": lp_primary["primal_obj"],
-                "dual_obj": lp_primary["dual_obj"],
-                "duality_gap": lp_primary["duality_gap"],
-            },
-            "lp_secondary": {
-                "cost_choice": secondary_name,
-                "feasible": lp_secondary["feasible"],
-                "scipy_status": lp_secondary["scipy_status"],
-                "x_star": lp_secondary["x_star"],
-                "y0_star": lp_secondary["y0_star"],
-                "y_star": lp_secondary["y_star"],
-                "active_set": lp_secondary["active_set"],
-                "primal_obj": lp_secondary["primal_obj"],
-                "dual_obj": lp_secondary["dual_obj"],
-                "duality_gap": lp_secondary["duality_gap"],
-            },
+            "primal_obj": str(lp_primary["primal_obj"]),
+            "dual_obj": str(lp_primary["dual_obj"]),
+            "duality_gap": str(lp_primary["duality_gap"]),
+            "lp_primary": _lp_record(args.cost, lp_primary, parts),
+            "lp_secondary": _lp_record(secondary_name, lp_secondary, parts),
             "comparison_to_occam": {
                 "occam_pick_partition": occam_pick["partition"],
                 "occam_pick_Delta_lambda": occam_pick["Delta_lambda"],
                 "lp_active_partitions": [
                     list(parts[i]) for i in lp_primary["active_set"]
                 ],
-                "L_inf_diff": str_at_true_precision(linf),  # lp x_star is binary64 (see above)
+                "L_inf_diff": str_at_true_precision(linf),
                 "per_partition": cmp_rows,
                 "verdict": (
                     "LP-dual reproduces Occam exactly"
@@ -614,7 +549,9 @@ def main() -> int:
     ).save()
     print(f"\n  Wrote {out_path.name} ({out_path.stat().st_size} bytes).")
     print("=" * 96)
-    return 0 if sw_match and lp_primary["feasible"] else 2
+    ok = (sw_match and lp_primary["certificate"]["verified"]
+          and lp_secondary["certificate"]["verified"])
+    return 0 if ok else 2
 
 
 if __name__ == "__main__":

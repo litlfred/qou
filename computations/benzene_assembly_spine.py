@@ -42,11 +42,11 @@ Content block: rem:benzene-assembly-spine
 """
 import _path_bridge  # noqa: F401  — substrate modules live in substrate/
 import sys
+from fractions import Fraction
 from pathlib import Path
 
-from scipy.optimize import linprog
-
 sys.path.insert(0, str(Path(__file__).parent))
+from lp_closed_form import unit_knapsack_lp           # noqa: E402
 from q_parameter import Q as q0, Q_INV as qi          # noqa: E402
 from witness_base import WitnessBuilder               # noqa: E402
 
@@ -66,26 +66,45 @@ def bonding_capacity(Z: int) -> int:
     return min(valence_e, 8 - valence_e)             # symmetric octet rule (matches co_bond_order; H(1)=1, no special-case)
 
 
-def orthogonal_bond_order(channel_pairs: int) -> int:
+LP_RECORDS: dict[str, dict] = {}
+
+
+def orthogonal_bond_order(channel_pairs: int, label: str = "") -> int:
     """Saturated orthogonal σ/π channels for ONE localised bond.
 
-    LP: max Σ x_i s.t. Σ x_i ≤ min(N_DIM, channel_pairs), 0≤x_i≤1, over
+    LP: max Σ b_i x_i s.t. Σ x_i ≤ min(N_DIM, channel_pairs), 0≤x_i≤1, over
     n_candidate > N_DIM candidate orthogonal directions. The cap is the
     spatial dimension (R³ admits ≤3 orthogonal directions) — structural,
-    not fitted. A tiny strictly-decreasing perturbation breaks the
+    not fitted. The strictly-decreasing weights b_i = 1 − i/10⁶ break the
     all-equal degeneracy so the optimum is a unique vertex (per the Gemini/
     Copilot review on co_bond_order_active_set).
+
+    Solved exactly in Q (bean qou-ysqm): the weights are rationals and the
+    optimum of this unit-capacity knapsack is the top-`cap` vertex, with the
+    dual (capacity price y₀, upper-bound prices u_i) built and the KKT
+    conditions checked in exact rational arithmetic by `unit_knapsack_lp`.
     """
     cap = min(N_DIM, channel_pairs)
     n_candidate = N_DIM + 1
-    b = [1.0 - 1e-6 * i for i in range(n_candidate)]
-    r = linprog([-x for x in b], A_ub=[[1.0] * n_candidate], b_ub=[float(cap)],
-                bounds=[(0.0, 1.0)] * n_candidate, method="highs")
-    if not r.success:
-        raise SystemExit(f"orthogonal-channel LP failed: {r.message}")
-    if any(TOL < v < 1.0 - TOL for v in r.x):
-        raise SystemExit(f"non-vertex LP solution {list(r.x)} — degeneracy unbroken")
-    return sum(1 for v in r.x if v > 0.5)
+    b = [1 - Fraction(i, 10**6) for i in range(n_candidate)]
+    r = unit_knapsack_lp(b, cap)
+    if not r["unique_vertex"]:
+        raise SystemExit(f"non-unique LP vertex for weights {b} — degeneracy unbroken")
+    if label:
+        LP_RECORDS[label] = {
+            "lp": "max sum b_i x_i s.t. sum x_i <= cap, 0 <= x_i <= 1",
+            "weights": [str(v) for v in b],
+            "cap": cap,
+            "x_star": [str(v) for v in r["x_star"]],
+            "active_set": r["active_set"],
+            "y0_star": str(r["y0_star"]),
+            "y_star": [str(v) for v in r["y_star"]],
+            "primal_obj": str(r["primal_obj"]),
+            "dual_obj": str(r["dual_obj"]),
+            "duality_gap": str(r["duality_gap"]),
+            "certificate": r["certificate"],
+        }
+    return len(r["active_set"])
 
 
 def aromatic_bond_order(n_ring: int, pi_electrons: int) -> float:
@@ -129,7 +148,7 @@ def main():
 
     # ── D2: acetylene C₂H₂ — each C bonds 1 H + the C≡C; C–C pairs = 4−1 = 3
     cc_pairs_acetylene = cap_C - 1
-    bo_acetylene = orthogonal_bond_order(cc_pairs_acetylene)
+    bo_acetylene = orthogonal_bond_order(cc_pairs_acetylene, "acetylene")
     obs_acetylene = 3
     print("D2  acetylene HC≡CH:")
     print(f"    each C: cap {cap_C} = 1 (C–H) + {cc_pairs_acetylene} (C–C) "
@@ -151,7 +170,7 @@ def main():
 
     # ── saturated-ring control: cyclohexane C₆H₁₂ — 2 H + 2 ring σ per C, no π
     cc_pairs_cyclohexane = 1            # single σ per ring bond; π system absent
-    bo_cyclohexane = orthogonal_bond_order(cc_pairs_cyclohexane)
+    bo_cyclohexane = orthogonal_bond_order(cc_pairs_cyclohexane, "cyclohexane")
     obs_cyclohexane = 1
     print("    control cyclohexane C₆H₁₂ (saturated): "
           f"C–C order = {bo_cyclohexane}  (obs {obs_cyclohexane})")
@@ -194,13 +213,15 @@ def main():
     w.add_data("cyclohexane", {"predicted_bond_order": bo_cyclohexane,
                                "observed_bond_order": obs_cyclohexane})
     w.add_data("aromatic_stabilisation_delta_order", bo_benzene - bo_cyclohexane)
+    # Exact LP primal + dual per solve (LP-dual witness schema, bean qou-ysqm).
+    w.add_data("orthogonal_channel_lp", LP_RECORDS)
 
     w.add_assertion(
         "spine molecular layer reproduces observed bond orders "
         "(acetylene 3, benzene 3/2, cyclohexane 1)",
         computed=[bo_acetylene, bo_benzene, bo_cyclohexane],
         expected=[obs_acetylene, obs_benzene, obs_cyclohexane],
-        source="orthogonal-channel LP (acetylene/cyclohexane) + D₆-symmetric "
+        source="orthogonal-channel LP, exact in Q (acetylene/cyclohexane) + D₆-symmetric "
                "assembly projector (benzene); bond order = structural fact",
     )
     w.add_assertion(
