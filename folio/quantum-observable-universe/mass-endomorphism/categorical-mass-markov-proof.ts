@@ -19,6 +19,7 @@ export default proof({
     requires: ["mpmath", "sympy"],
   },
   authorNotes: [
+    { kind: "note", date: "2026-12-11", body: "The paragraph proving braid-class invariance of the framing-corrected value moved with that claim to rem:categorical-mass-markov-framing (owner standing rule 2026-12-11, rule 3); the proof now covers exactly the three items of categorical_mass_markov." },
     {
       kind: "note",
       date: "2026-12-07",

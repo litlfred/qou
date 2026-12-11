@@ -24,6 +24,7 @@ export default proposition({
     requires: ["pyhecke"],
   },
   authorNotes: [
+    { kind: "note", date: "2026-12-11", body: "Result-completeness drain (owner standing rule 2026-12-11, rules 2 and 3). The statement now names the hypotheses of the Lean declaration (field of characteristic zero, q non-zero and not a root of unity, n ≥ 2 for items 1–2 and n ≥ 3 for item 3) and lists exactly its three items; the definition of the single-level mass is unchanged (singleLevelMass). The braid-class invariance of the framing-corrected value, proved only on the Jimbo braid carrier, and the modulus/bar-parity section moved to rem:categorical-mass-markov-framing; the history note in that section was dropped from the prose. lean.ref unchanged: QOU.SchurWeyl.CategoricalMassMarkovStatement.categorical_mass_markov; sorry-free, axioms propext, Classical.choice, Quot.sound. Bean qou-um8z: relate the Jimbo state sum to wtrace so the invariance lands on this carrier." },
     {
       kind: "status",
       date: "2026-12-07",

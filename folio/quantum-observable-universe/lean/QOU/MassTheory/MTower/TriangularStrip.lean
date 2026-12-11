@@ -1,4 +1,5 @@
 import QOU.MassTheory.MTower.KenyonChainKron
+import QOU.MassTheory.MTower.MassiveKenyonChain
 
 /-!
 # The triangular strip and the lattice class of the colour ladder
@@ -22,6 +23,18 @@ scaled reduction `a⁻¹ L` is the ladder `T` iff `2(x + y)² = m²(1 − xy)` (
 * its mirror-symmetric point `x = y` is unique: `x² = m²/(8 + m²)` (`tri_curve_mirror`).
 So the class is not fixed by the chain: a canonical member needs a chosen criterion (minimal
 degree gives the square strip; mirror symmetry gives the isosceles strip).
+
+**Bundle (`colour_ladder_massive_kenyon_chain`).** The statement of
+`prop:colour-ladder-massive-kenyon-chain`, in one theorem, for `q > 1` in an ordered field: the
+massive splitting and Green-function rows (`MassiveKenyonChain.lean`, G1), the coupling and diagonal
+in terms of `c_k = cosBeta (q²) k` (G2), the exact rates and their geometric bounds, the fan
+exclusion (G3), the square strip (K4), the ground (K1, K2), the rhombic-strip gaps with
+`[k+1] > 0` (K3), and the triangular strips (P1, P2) with uniqueness of the positive root.
+NOT proved here (real layer or argued only): the evaluations at `q = e^λ` (`sinh`, `tanh`, the
+hyperbolic right triangle, the angle of parallelism, `gd`), the angle readings `tan(β_k/2)`,
+`α_k + α_{k+1} > π/2` and the limits, and the EXISTENCE of the positive root of the matching curve
+(it needs a square root; over `ℝ` it is `tri_curve_exists_unique` in
+`QOU/Transcendental/MassTheory/MTower/TriangularStripReal.lean`).
 
 No `sorry`, no axiom.
 -/
@@ -146,6 +159,158 @@ theorem tri_curve_square (m2 x : K) :
 theorem tri_curve_mirror (m2 x : K) :
     2 * (x + x) ^ 2 = m2 * (1 - x * x) ↔ x ^ 2 * (8 + m2) = m2 := by
   constructor <;> intro h <;> linear_combination h
+
+open MathlibExt.Electrical.Ladder QOU.MassTheory.MTower.MassiveKenyonChain in
+/-- **`prop:colour-ladder-massive-kenyon-chain`, bundled.** For `q > 1` in an ordered field,
+with `[n] = qIntBal q n`, `[2] = q + q⁻¹`, `Q = q²` and `c_k = cosBeta Q k`:
+(1) the massive splitting, the mass, the Dirichlet and infinite Green-function rows;
+(2) the pivot-normalised coupling and diagonal in terms of `c_k`, and in `Q`-form;
+(3) the exact rates and their geometric bounds;
+(4) the fan is excluded; (5) the square strip realises `T`;
+(6) no ungrounded network does, and the mass is the ground conductance;
+(7) the rhombic-strip gaps; (8) the triangular strips. -/
+theorem colour_ladder_massive_kenyon_chain (q : K) (hq : 1 < q) :
+    -- (1) massive chain
+    ((q + q⁻¹ = 2 + (q + q⁻¹ - 2) ∧ q + q⁻¹ - 2 = (q - 1) ^ 2 / q ∧ 0 < q + q⁻¹ - 2) ∧
+      (∀ k : ℕ, (q + q⁻¹) * qIntBal q (k + 1) - qIntBal q k - qIntBal q (k + 2) = 0) ∧
+      (∀ a b : ℕ, ((q + q⁻¹) * qIntBal q (a + 1) * qIntBal q (b + 1)
+          - qIntBal q a * qIntBal q (b + 1) - qIntBal q (a + 1) * qIntBal q b)
+            / qIntBal q (a + b + 2) = 1) ∧
+      (q + q⁻¹) * (1 / (q - q⁻¹)) - 2 * (q⁻¹ / (q - q⁻¹)) = 1 ∧
+      (∀ x : ℕ, (q + q⁻¹) * q⁻¹ ^ (x + 1) - q⁻¹ ^ x - q⁻¹ ^ (x + 2) = 0)) ∧
+    -- (2) coupling and diagonal
+    (∀ k : ℕ,
+      qIntBal q k / qIntBal q (k + 2) = (1 - cosBeta (q ^ 2) k) / (1 + cosBeta (q ^ 2) k) ∧
+      (q + q⁻¹) * qIntBal q k / qIntBal q (k + 1)
+        = (q + q⁻¹) ^ 2 * ((1 - cosBeta (q ^ 2) k) / 2) ∧
+      (1 - cosBeta (q ^ 2) k) / (1 + cosBeta (q ^ 2) k)
+        = q ^ 2 * ((q ^ 2) ^ k - 1) / ((q ^ 2) ^ (k + 2) - 1) ∧
+      (q + q⁻¹) * qIntBal q k / qIntBal q (k + 1)
+        = (q ^ 2 + 1) * ((q ^ 2) ^ k - 1) / ((q ^ 2) ^ (k + 1) - 1)) ∧
+    -- (3) rates
+    (∀ k : ℕ,
+      (q ^ 2) * ((q ^ 2) ^ k - 1) / ((q ^ 2) ^ (k + 2) - 1) - 1 / q ^ 2
+          = -((q ^ 2) ^ 2 - 1) / (q ^ 2 * ((q ^ 2) ^ (k + 2) - 1)) ∧
+      (q ^ 2 + 1) * ((q ^ 2) ^ k - 1) / ((q ^ 2) ^ (k + 1) - 1) - (1 + 1 / q ^ 2)
+          = -((q ^ 2) ^ 2 - 1) / (q ^ 2 * ((q ^ 2) ^ (k + 1) - 1)) ∧
+      cosBeta (q ^ 2) k - (q ^ 2 - 1) / (q ^ 2 + 1)
+          = 2 * (q ^ 2 - 1) / ((q ^ 2 + 1) * ((q ^ 2) ^ (k + 1) - 1)) ∧
+      ((q ^ 2) ^ 2 - 1) / (q ^ 2 * ((q ^ 2) ^ (k + 2) - 1)) ≤ (q ^ 2 + 1) / (q ^ 2) ^ (k + 2) ∧
+      ((q ^ 2) ^ 2 - 1) / (q ^ 2 * ((q ^ 2) ^ (k + 1) - 1)) ≤ (q ^ 2 + 1) / (q ^ 2) ^ (k + 1)) ∧
+    (1 + 1 / q ^ 2) - 2 * (1 / q) = (q + q⁻¹ - 2) / q ∧
+    -- (4) the fan
+    (∀ {V : Type} [Fintype V] [DecidableEq V] (c : V → V → K) (u a b : V) (dinv : K),
+      c a b = 0 → c a u ≠ 0 → c u b ≠ 0 → dinv ≠ 0 → starMesh c u dinv a b ≠ 0) ∧
+    -- (5) the square strip
+    (∀ (n : ℕ) (t : K) (ht : 0 < t), 2 * t ^ 2 = q + q⁻¹ - 2 →
+      (∀ k l : Fin (n + 2),
+        t * (strip n t⁻¹ t (inv_nonneg.mpr ht.le) ht.le).lapM (keep n k) (keep n l)
+          = ladder (q + q⁻¹) n k l) ∧
+      1 / (1 + t ^ 2) = 2 / (q + q⁻¹)) ∧
+    -- (6) a ground is necessary
+    (∀ (n : ℕ) (N : Network (Fin (n + 2)) K), ladder (q + q⁻¹) n ≠ N.lapM) ∧
+    (∀ {V : Type} [Fintype V] [DecidableEq V] (N : Network V K) (S : Finset V) (a : V),
+      a ∈ S → ∑ y ∈ S, N.lapM a y = ∑ z ∈ Sᶜ, N.c a z) ∧
+    -- (7) the rhombic strip
+    (∀ k : ℕ, 0 < qIntBal q (k + 1)) ∧
+    (∀ k : ℕ,
+      qIntBal q (k + 2) * qIntBal q (k + 3) - qIntBal q k * qIntBal q (k + 1)
+          = qIntBal q 2 * qIntBal q (2 * k + 3) ∧
+      qIntBal q (k + 1) * qIntBal q (k + 2) - qIntBal q k * qIntBal q (k + 3) = qIntBal q 2 ∧
+      qIntBal q (k + 2) - q ^ 2 * qIntBal q k = qIntBal q 2 * (q ^ k)⁻¹ ∧
+      (1 ≤ k → 1 + qIntBal q (k + 2) / qIntBal q k
+          = (q + q⁻¹) * qIntBal q (k + 1) / qIntBal q k)) ∧
+    -- (8) the triangular strips
+    (∀ (n : ℕ) (a b d : K) (ha : 0 < a) (hb : 0 ≤ b) (hd : 0 ≤ d),
+      2 * (b + d) = (q + q⁻¹ - 2) * a → ∀ k l : Fin (n + 2),
+        a⁻¹ * (tri n a b d ha.le hb hd).lapM (keep n k) (keep n l) = ladder (q + q⁻¹) n k l) ∧
+    (∀ m2 x y : K, 0 < x + y →
+      (2 * (x + y) = m2 * ((1 - x * y) / (x + y)) ↔ 2 * (x + y) ^ 2 = m2 * (1 - x * y))) ∧
+    (∀ m2 y x x' : K, 0 ≤ m2 → 0 ≤ y → 0 < x → 0 < x' →
+      2 * (x + y) ^ 2 = m2 * (1 - x * y) → 2 * (x' + y) ^ 2 = m2 * (1 - x' * y) → x = x') ∧
+    (∀ m2 x : K, 2 * (x + 0) ^ 2 = m2 * (1 - x * 0) ↔ 2 * x ^ 2 = m2) ∧
+    (∀ m2 x : K, 2 * (x + x) ^ 2 = m2 * (1 - x * x) ↔ x ^ 2 * (8 + m2) = m2) := by
+  have hq0' : 0 < q := lt_trans one_pos hq
+  have hq0 : q ≠ 0 := hq0'.ne'
+  have hinv : q * q⁻¹ = 1 := mul_inv_cancel₀ hq0
+  have hqi : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
+  have hqi0 : 0 < q⁻¹ := inv_pos.mpr hq0'
+  have hq1 : q - q⁻¹ ≠ 0 := by intro h; linarith
+  have h2 : (2 : K) ≠ 0 := two_ne_zero
+  have hQ : 1 < q ^ 2 := one_lt_pow₀ hq (by norm_num)
+  have hQ1 : q ^ 2 + 1 ≠ 0 := by positivity
+  have hQn : ∀ n : ℕ, n ≠ 0 → (q ^ 2) ^ n - 1 ≠ 0 := fun n hn =>
+    (sub_pos.mpr (one_lt_pow₀ hQ hn)).ne'
+  have hmass : 0 < q + q⁻¹ - 2 := by
+    have : q + q⁻¹ - 2 = (q - 1) ^ 2 * q⁻¹ := by linear_combination (2 - q) * hinv
+    rw [this]; exact mul_pos (pow_pos (sub_pos.mpr hq) 2) hqi0
+  have hpos : ∀ k : ℕ, 0 < qIntBal q (k + 1) := by
+    intro k
+    unfold qIntBal
+    apply div_pos
+    · have h1 : 1 < q ^ (k + 1) := one_lt_pow₀ hq (by omega)
+      have h2' : q⁻¹ ^ (k + 1) < 1 := pow_lt_one₀ hqi0.le hqi (by omega)
+      linarith
+    · linarith
+  -- a rate bound over the ordered field
+  have rate : ∀ n : ℕ, 1 ≤ n →
+      ((q ^ 2) ^ 2 - 1) / (q ^ 2 * ((q ^ 2) ^ n - 1)) ≤ (q ^ 2 + 1) / (q ^ 2) ^ n := by
+    intro n hn
+    set Q := q ^ 2
+    have hP : Q ≤ Q ^ n := by
+      calc Q = Q ^ 1 := (pow_one Q).symm
+        _ ≤ Q ^ n := pow_le_pow_right₀ hQ.le hn
+    have hP1 : 0 < Q ^ n - 1 := by linarith
+    have hQ0 : 0 < Q := by linarith
+    rw [div_le_div_iff₀ (mul_pos hQ0 hP1) (by positivity)]
+    nlinarith [mul_nonneg (by linarith : (0 : K) ≤ Q + 1) (sub_nonneg.mpr hP)]
+  -- the pivot-normalised diagonal in `Q`-form
+  have hs : q ^ 2 - 1 ≠ 0 := (sub_pos.mpr hQ).ne'
+  have diagQ : ∀ k : ℕ, (q + q⁻¹) * qIntBal q k / qIntBal q (k + 1)
+      = (q ^ 2 + 1) * ((q ^ 2) ^ k - 1) / ((q ^ 2) ^ (k + 1) - 1) := by
+    intro k
+    rw [div_eq_div_iff (hpos k).ne' (hQn _ (by omega))]
+    apply mul_right_cancel₀ (mul_ne_zero hs (pow_ne_zero (k + 1) hq0))
+    have a := qIntBal_Qform q hq0 hq1 k
+    have b := qIntBal_Qform q hq0 hq1 (k + 1)
+    linear_combination ((q ^ k) ^ 2 * q ^ 4 + (q ^ k) ^ 2 * q ^ 3 * q⁻¹ - q ^ 2 - q * q⁻¹) * a
+      + (-(q ^ k) ^ 2 * q ^ 2 - (q ^ k) ^ 2 + q ^ 2 + 1) * b
+      + ((q ^ k) ^ 4 * q ^ 3 - (q ^ k) ^ 2 * q ^ 3 - (q ^ k) ^ 2 * q + q) * hinv
+  refine ⟨⟨⟨ladder_eq_laplacian_add_mass q, mass_sq q hq0, hmass⟩,
+      fun k => green_row_off q hq0 hq1 k,
+      fun a b => green_row_diag q hq0 hq1 a b (hpos (a + b + 1)).ne',
+      green_infinite_centre q hq1, fun x => green_infinite_tail q hq0 x⟩,
+    fun k => ⟨coupling_sq_eq_tan_sq q k hq0 hq1 h2 hQ1 (hQn _ (by omega)) (hQn _ (by omega)),
+      diag_eq_sin_sq q k hq0 hq1 h2 hQ1 (hQn _ (by omega)),
+      tan_sq_half (q ^ 2) k h2 hQ1 (hQn _ (by omega)) (hQn _ (by omega)), diagQ k⟩,
+    fun k => ⟨coupling_sq_rate (q ^ 2) k (by positivity) (hQn _ (by omega)),
+      diag_rate (q ^ 2) k (by positivity) (hQn _ (by omega)),
+      cos_rate (q ^ 2) k hQ1 (hQn _ (by omega)), rate _ (by omega), rate _ (by omega)⟩,
+    ?_, ?_, ?_, fun n N => colour_ladder_ne_lapM q hq0' n N,
+    fun N S a ha => lapM_partial_row_sum N S ha, hpos,
+    fun k => ⟨flat_strip_gap q hq0 k, step_decrease_gap q hq0 hq1 k, step_limit_gap q hq0 k,
+      fun hk => one_add_tan_sq_step q hq0 hq1 k (by
+        obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
+        exact (hpos j).ne')⟩,
+    fun n a b d ha hb hd hm k l => tri_dirichlet_eq_ladder n q a b d ha hb hd hm k l,
+    fun m2 x y hxy => tri_matches_iff m2 x y hxy, ?_,
+    fun m2 x => tri_curve_square m2 x, fun m2 x => tri_curve_mirror m2 x⟩
+  · -- limiting shunt
+    rw [one_div, one_div, div_eq_mul_inv, ← inv_pow]
+    linear_combination -hinv
+  · intro V _ _ c u a b dinv hab hau hub hd
+    exact fan_kron_not_ladder c u a b dinv hab hau hub hd
+  · intro n t ht ht2
+    refine ⟨fun k l => strip_dirichlet_eq_ladder n q t ht ht2 k l, ?_⟩
+    have hb : (0 : K) < q + q⁻¹ := by linarith
+    rw [div_eq_div_iff (by positivity) hb.ne']
+    linear_combination -ht2
+  · intro m2 y x x' hm hy hx hx' h h'
+    have e : (x - x') * (2 * (x + x') + 4 * y + m2 * y) = 0 := by linear_combination h - h'
+    have hpos2 : 0 < 2 * (x + x') + 4 * y + m2 * y := by
+      have := mul_nonneg hm hy; linarith
+    have := (mul_eq_zero.mp e).resolve_right hpos2.ne'
+    linarith
 
 end Tri
 
