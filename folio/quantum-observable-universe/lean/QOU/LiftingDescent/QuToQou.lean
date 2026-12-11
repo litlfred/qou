@@ -42,18 +42,20 @@ open CategoryTheory Opposite
 /-! ### Item 1: descent terminates -/
 
 /-- Along a sequence of natural numbers that drops strictly while positive,
-`d n + n ≤ d 0` as long as every earlier term was positive. -/
+either some term among the first `n + 1` is `0`, or `d n + n ≤ d 0`: each step
+taken at positive dimension costs at least one unit. -/
 theorem dim_add_step_le (d : ℕ → ℕ) (hstrict : ∀ n, 0 < d n → d (n + 1) < d n) :
-    ∀ n, (∀ k < n, 0 < d k) → d n + n ≤ d 0 := by
+    ∀ n, (∃ m, m ≤ n ∧ d m = 0) ∨ d n + n ≤ d 0 := by
   intro n
   induction n with
-  | zero => intro _; simp
-  | succ m ih =>
-    intro hpos
-    have hm : 0 < d m := hpos m (Nat.lt_succ_self m)
-    have h1 := ih (fun k hk => hpos k (Nat.lt_succ_of_lt hk))
-    have h2 := hstrict m hm
-    omega
+  | zero => exact Or.inr (by simp)
+  | succ k ih =>
+    rcases ih with ⟨m, hm, hdm⟩ | hle
+    · exact Or.inl ⟨m, Nat.le_succ_of_le hm, hdm⟩
+    · rcases Nat.eq_zero_or_pos (d k) with h0 | hpos
+      · exact Or.inl ⟨k, Nat.le_succ k, h0⟩
+      · have h2 := hstrict k hpos
+        exact Or.inr (by omega)
 
 /-- **Item 1.** If the Krull dimension `d n` of the centre at step `n` of the
 descent tower starts at `d 0 = d₀` and drops strictly at every step at which it
@@ -61,21 +63,14 @@ is still positive, then there is a first step `m` at which it is `0`, and
 `m ≤ d₀`. -/
 theorem descent_terminates (d : ℕ → ℕ) (hstrict : ∀ n, 0 < d n → d (n + 1) < d n) :
     ∃ m, m ≤ d 0 ∧ d m = 0 ∧ ∀ k < m, 0 < d k := by
-  classical
-  have hex : ∃ m, d m = 0 := by
-    by_contra hne
-    push_neg at hne
-    have hpos : ∀ k < d 0, 0 < d k := fun k _ => Nat.pos_of_ne_zero (hne k)
-    have := dim_add_step_le d hstrict (d 0) hpos
-    exact hne (d 0) (by omega)
-  refine ⟨Nat.find hex, ?_, Nat.find_spec hex, fun k hk => ?_⟩
-  · by_contra hlt
-    push_neg at hlt
-    have hpos : ∀ k < d 0, 0 < d k := fun k hk =>
-      Nat.pos_of_ne_zero (Nat.find_min hex (lt_trans hk hlt))
-    have := dim_add_step_le d hstrict (d 0) hpos
-    exact Nat.find_min hex hlt (by omega)
-  · exact Nat.pos_of_ne_zero (Nat.find_min hex hk)
+  have hwit : ∃ m, m ≤ d 0 ∧ d m = 0 := by
+    rcases dim_add_step_le d hstrict (d 0) with h | hle
+    · exact h
+    · exact ⟨d 0, le_refl _, by omega⟩
+  obtain ⟨m₀, hm₀, hdm₀⟩ := hwit
+  have hex : ∃ m, d m = 0 := ⟨m₀, hdm₀⟩
+  refine ⟨Nat.find hex, le_trans (Nat.find_min' hex hdm₀) hm₀, Nat.find_spec hex,
+    fun k hk => Nat.pos_of_ne_zero (Nat.find_min hex hk)⟩
 
 /-! ### Item 3: the arithmetic of Kummer persistence -/
 
