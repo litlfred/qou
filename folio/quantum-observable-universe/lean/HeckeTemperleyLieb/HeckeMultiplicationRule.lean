@@ -78,10 +78,10 @@ theorem ninv_inv {n : ℕ} (w : Perm (Fin n)) : ninv w⁻¹ = ninv w := by
   unfold ninv
   refine Finset.card_bij' (fun p _ => (w⁻¹ p.2, w⁻¹ p.1)) (fun p _ => (w p.2, w p.1)) ?_ ?_ ?_ ?_
   · intro p hp
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Perm.apply_inv_self] at hp ⊢
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Perm.inv_def, Equiv.apply_symm_apply] at hp ⊢
     exact ⟨hp.2, hp.1⟩
   · intro p hp
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Perm.inv_apply_self] at hp ⊢
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Perm.inv_def, Equiv.symm_apply_apply] at hp ⊢
     exact ⟨hp.2, hp.1⟩
   · intro p _; simp
   · intro p _; simp

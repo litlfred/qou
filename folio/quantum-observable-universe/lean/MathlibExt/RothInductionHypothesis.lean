@@ -58,8 +58,8 @@ theorem index_rescaled_wronskian_le [DecidableEq σ]
         = ∑ k, (rename Sum.inl (φ k) : MvPolynomial (σ ⊕ Unit) ℚ) * rename Sum.inr (ψ k))
     (hWx : mvGenWronskian Dx φ ≠ 0) (hWy : mvGenWronskian Dy ψ ≠ 0)
     (hdeg : ∀ j k, degreeOf j (φ k) ≤ d₁ j)
-    (hB : ∀ m, |coeff m (Matrix.of fun i j =>
-        pderivList ((Dx i).map Sum.inl ++ (Dy j).map Sum.inr) P).det| ≤ B)
+    (hB : ∀ m, |(Matrix.of fun i j =>
+        pderivList ((Dx i).map Sum.inl ++ (Dy j).map Sum.inr) P).det.coeff m| ≤ B)
     (hq2 : ∀ j, 2 ≤ Kh j)
     (hBq : ∀ j, B ≤ Kh j ^ E) (hE : ∀ j, (E : ℚ) ≤ ε * ((r * d₁ j : ℕ) : ℚ)) :
     index (fun j => r * d₁ j) κ (mvGenWronskian Dx φ)
@@ -72,7 +72,7 @@ theorem index_rescaled_wronskian_le [DecidableEq σ]
   have hdegU : ∀ j, degreeOf j U' ≤ r * d₁ j := fun j =>
     degreeOf_integral_factor_le hU' j
       (degreeOf_mvGenWronskian_le j Dx φ (d₁ j) (fun k => hdeg j k))
-  have hBU : ∀ m, |coeff m U'| ≤ B := fun m =>
+  have hBU : ∀ m, |U'.coeff m| ≤ B := fun m =>
     abs_coeff_integral_wronskian_factor_le hfact hV'ne hB m
   have hIHapp := hIH o' (fun j => r * d₁ j) κ Kh U' B E
     (fun j => Nat.mul_ne_zero hr (hd₁ j)) hheight
@@ -159,8 +159,8 @@ theorem index_rescaled_wronskian_le_right [DecidableEq σ]
         = ∑ k, (rename Sum.inl (φ k) : MvPolynomial (σ ⊕ Unit) ℚ) * rename Sum.inr (ψ k))
     (hWx : mvGenWronskian Dx φ ≠ 0) (hWy : mvGenWronskian Dy ψ ≠ 0)
     (hdeg : ∀ j k, degreeOf j (ψ k) ≤ d₂ j)
-    (hB : ∀ m, |coeff m (Matrix.of fun i j =>
-        pderivList ((Dx i).map Sum.inl ++ (Dy j).map Sum.inr) P).det| ≤ B)
+    (hB : ∀ m, |(Matrix.of fun i j =>
+        pderivList ((Dx i).map Sum.inl ++ (Dy j).map Sum.inr) P).det.coeff m| ≤ B)
     (hq2 : ∀ j, 2 ≤ Kh j)
     (hBq : ∀ j, B ≤ Kh j ^ E) (hE : ∀ j, (E : ℚ) ≤ ε * ((r * d₂ j : ℕ) : ℚ)) :
     index (fun j => r * d₂ j) κ (mvGenWronskian Dy ψ)
@@ -173,7 +173,7 @@ theorem index_rescaled_wronskian_le_right [DecidableEq σ]
   have hdegV : ∀ j, degreeOf j V' ≤ r * d₂ j := fun j =>
     degreeOf_integral_factor_le hV' j
       (degreeOf_mvGenWronskian_le j Dy ψ (d₂ j) (fun k => hdeg j k))
-  have hBV : ∀ m, |coeff m V'| ≤ B := fun m =>
+  have hBV : ∀ m, |V'.coeff m| ≤ B := fun m =>
     abs_coeff_integral_wronskian_factor_le_right hfact hU'ne hB m
   have hIHapp := rothLemmaUniform_one 1 ε θ hεθ
     (⟨fun _ => 0, fun _ => (), fun _ => rfl, fun i => Subsingleton.elim _ _⟩ : Unit ≃ Fin 1)
@@ -222,8 +222,8 @@ theorem index_rescaled_wronskian_le_theta [DecidableEq σ]
         = ∑ k, (rename Sum.inl (φ k) : MvPolynomial (σ ⊕ Unit) ℚ) * rename Sum.inr (ψ k))
     (hWx : mvGenWronskian Dx φ ≠ 0) (hWy : mvGenWronskian Dy ψ ≠ 0)
     (hdeg : ∀ j k, degreeOf j (φ k) ≤ d₁ j)
-    (hB : ∀ m, |coeff m (Matrix.of fun i j =>
-        pderivList ((Dx i).map Sum.inl ++ (Dy j).map Sum.inr) P).det| ≤ b) :
+    (hB : ∀ m, |(Matrix.of fun i j =>
+        pderivList ((Dx i).map Sum.inl ++ (Dy j).map Sum.inr) P).det.coeff m| ≤ b) :
     index (fun j => r * d₁ j) κ (mvGenWronskian Dx φ) ≤ ((Θ' : ℚ) : WithTop ℚ) := by
   classical
   obtain ⟨l, U', V', hl, hU', hV', hfact⟩ :=
@@ -233,7 +233,7 @@ theorem index_rescaled_wronskian_le_theta [DecidableEq σ]
   have hdegU : ∀ j, degreeOf j U' ≤ r * d₁ j := fun j =>
     degreeOf_integral_factor_le hU' j
       (degreeOf_mvGenWronskian_le j Dx φ (d₁ j) (fun k => hdeg j k))
-  have hBU : ∀ n, |coeff n U'| ≤ b := fun n =>
+  have hBU : ∀ n, |U'.coeff n| ≤ b := fun n =>
     abs_coeff_integral_wronskian_factor_le hfact hV'ne hB n
   have happ := hΘ'.1 U' κ ⟨hU'ne, hdegU, hBU⟩ hκ
   have hmap : map (algebraMap ℤ ℚ) U' = C l * mvGenWronskian Dx φ := hU'
@@ -253,8 +253,8 @@ theorem index_rescaled_wronskian_le_right_theta [DecidableEq σ]
         = ∑ k, (rename Sum.inl (φ k) : MvPolynomial (σ ⊕ Unit) ℚ) * rename Sum.inr (ψ k))
     (hWx : mvGenWronskian Dx φ ≠ 0) (hWy : mvGenWronskian Dy ψ ≠ 0)
     (hdeg : ∀ j k, degreeOf j (ψ k) ≤ d₂ j)
-    (hB : ∀ m, |coeff m (Matrix.of fun i j =>
-        pderivList ((Dx i).map Sum.inl ++ (Dy j).map Sum.inr) P).det| ≤ b) :
+    (hB : ∀ m, |(Matrix.of fun i j =>
+        pderivList ((Dx i).map Sum.inl ++ (Dy j).map Sum.inr) P).det.coeff m| ≤ b) :
     index (fun j => r * d₂ j) κ' (mvGenWronskian Dy ψ) ≤ ((Θ₁ : ℚ) : WithTop ℚ) := by
   classical
   obtain ⟨l, U', V', hl, hU', hV', hfact⟩ :=
@@ -264,7 +264,7 @@ theorem index_rescaled_wronskian_le_right_theta [DecidableEq σ]
   have hdegV : ∀ j, degreeOf j V' ≤ r * d₂ j := fun j =>
     degreeOf_integral_factor_le hV' j
       (degreeOf_mvGenWronskian_le j Dy ψ (d₂ j) (fun k => hdeg j k))
-  have hBV : ∀ n, |coeff n V'| ≤ b := fun n =>
+  have hBV : ∀ n, |V'.coeff n| ≤ b := fun n =>
     abs_coeff_integral_wronskian_factor_le_right hfact hU'ne hB n
   have happ := hΘ₁.1 V' κ' ⟨hV'ne, hdegV, hBV⟩ hκ'
   have hmap : map (algebraMap ℤ ℚ) V' = C l⁻¹ * mvGenWronskian Dy ψ := hV'
@@ -301,7 +301,7 @@ theorem index_rescaled_wronskian_le_theta_div [DecidableEq σ]
     (W : MvPolynomial (σ ⊕ Unit) ℤ) {c : ℤ} (hc : c ≠ 0)
     (hdet : (Matrix.of fun i j =>
         pderivList ((Dx i).map Sum.inl ++ (Dy j).map Sum.inr) P).det = C c * W)
-    (hB : ∀ m, |coeff m W| ≤ b) :
+    (hB : ∀ m, |W.coeff m| ≤ b) :
     index (fun j => r * d₁ j) κ (mvGenWronskian Dx φ) ≤ ((Θ' : ℚ) : WithTop ℚ) := by
   classical
   obtain ⟨l, l', U', V', hl, hl', hU', hV', hfact⟩ :=
@@ -311,7 +311,7 @@ theorem index_rescaled_wronskian_le_theta_div [DecidableEq σ]
   have hdegU : ∀ j, degreeOf j U' ≤ r * d₁ j := fun j =>
     degreeOf_integral_factor_le hU' j
       (degreeOf_mvGenWronskian_le j Dx φ (d₁ j) (fun k => hdeg j k))
-  have hBU : ∀ n, |coeff n U'| ≤ b := fun n =>
+  have hBU : ∀ n, |U'.coeff n| ≤ b := fun n =>
     abs_coeff_integral_wronskian_factor_le hfact hV'ne hB n
   have happ := hΘ'.1 U' κ ⟨hU'ne, hdegU, hBU⟩ hκ
   have hmap : map (algebraMap ℤ ℚ) U' = C l * mvGenWronskian Dx φ := hU'
@@ -331,7 +331,7 @@ theorem index_rescaled_wronskian_le_right_theta_div [DecidableEq σ]
     (W : MvPolynomial (σ ⊕ Unit) ℤ) {c : ℤ} (hc : c ≠ 0)
     (hdet : (Matrix.of fun i j =>
         pderivList ((Dx i).map Sum.inl ++ (Dy j).map Sum.inr) P).det = C c * W)
-    (hB : ∀ m, |coeff m W| ≤ b) :
+    (hB : ∀ m, |W.coeff m| ≤ b) :
     index (fun j => r * d₂ j) κ' (mvGenWronskian Dy ψ) ≤ ((Θ₁ : ℚ) : WithTop ℚ) := by
   classical
   obtain ⟨l, l', U', V', hl, hl', hU', hV', hfact⟩ :=
@@ -341,7 +341,7 @@ theorem index_rescaled_wronskian_le_right_theta_div [DecidableEq σ]
   have hdegV : ∀ j, degreeOf j V' ≤ r * d₂ j := fun j =>
     degreeOf_integral_factor_le hV' j
       (degreeOf_mvGenWronskian_le j Dy ψ (d₂ j) (fun k => hdeg j k))
-  have hBV : ∀ n, |coeff n V'| ≤ b := fun n =>
+  have hBV : ∀ n, |V'.coeff n| ≤ b := fun n =>
     abs_coeff_integral_wronskian_factor_le_right hfact hU'ne hB n
   have happ := hΘ₁.1 V' κ' ⟨hV'ne, hdegV, hBV⟩ hκ'
   have hmap : map (algebraMap ℤ ℚ) V' = C l' * mvGenWronskian Dy ψ := hV'
