@@ -1,6 +1,6 @@
 # qou-zf3c result: anharmonic vibrational ladder (Dec 11 2026)
 
-Preregistrations and run outputs: docs/audits/2026-12-11-vibrational-ladder/. Scripts: computations/probes/zero-fit/. Lean: QOU/Molecular/VibrationalLadder.lean.
+Preregistration: preregistration.md (written before the run). Script: ladder.py. Output: run-output.txt.
 
 ## Verdict per route (every preregistered route reported)
 | Route | O1 sign of D2(0) | O2 shape S = D2(1)/D2(0) (obs H2 0.979, D2 0.982) |
@@ -94,3 +94,9 @@ The twist ladder's exactly quadratic spectrum (Lean, PR 13600) fixes the Morse f
 - x = omega_e x_e/omega_e: H2 0.02895 vs 0.02757 (−4.8 %), D2 0.02048 vs 0.01984 (−3.1 %), HD 0.02508 vs 0.02404 (−4.2 %), all PASS; not computed before the file.
 - Twist-ladder depth n = 32.5 for H2 (from x = 1/(n+2)); not an integer, so n is a scale readout, not yet a strand count.
 Status: Selected (Morse identification; Wang curve is standard QM on QOU a0, E_h; QOU depth Conditional). Nothing wired.
+
+## Addendum H: R16, winding-quantised (Bohr) H2 curve (preregistered)
+Carl's pick "Braid-native curvature". Schrodinger-free curve: Coulomb in QOU a0, E_h; each electron's angular momentum = integer winding 1 (Hopf linking number); lowest of Chen et al. 2005's three extremum configurations; braid fixes the Morse shape (R15).
+- r_e 1.1007 a0 (−21 %), D_e 0.1005 E_h (−42 %), omega_e 6775 cm^-1 (obs 4401): FAIL.
+- omega_e x_e/B_e = Delta: 5.27 with the curve's own depth (+164 %), 3.20 with QOU depth 4.50243 eV (+61 %): FAIL. x H2 0.077 / 0.047, x D2 0.054 / 0.033: FAIL. Direct Dunham read-off 1.62 (info).
+- Reading: winding quantisation about the axis over-binds the electrons near the nuclei axis (r_e too short, well too stiff). The braid supplies the shape (Morse) but not the length or curvature; every Schrodinger-free curve tried so far misses the length scale r_e.
