@@ -25,9 +25,10 @@ The operator is `D = qi * N + (1 − qi) * P = P + qi * (N − P)`, the corpus f
 4. `dirac_sq_varying_dq`: if `[P, q] = βV` (the Reeb derivative of `q`) and `[N − P, q] = βH` (its
    horizontal derivative), then `D² = P² + qi (P M + M P) + qi² M² − qi (βV + qi βH) qi M`.
 5. `dirac_sq_const`: if `qi` commutes with `N` and `P`, the correction vanishes.
-6. `twist_comp_contraction`: in an `R`-linear category, if the contraction `ι` kills horizontal
-   forms (`(𝟙 − π_V) ≫ ι = 0`), then the aether-parameter twist `T_q = q⁻¹ (𝟙 − π_V) + π_V` is
-   invisible to it: `T_q ≫ ι = ι`. So `q` cannot enter the degree-zero operator through the
+6. `twist_comp_contraction_central`: in an `R`-linear category, if the contraction `ι` kills
+   horizontal forms (`(𝟙 − π_V) ≫ ι = 0`) and is `A`-linear (it commutes with multiplication by
+   `q̂⁻¹`), then the twist `T_q = q̂⁻¹ π_H + π_V` is invisible to it: `T_q ≫ ι = ι`, for a varying
+   central `q̂`. `twist_comp_contraction` is the scalar case, where `A`-linearity is automatic. So `q` cannot enter the degree-zero operator through the
    twist; it enters only through the weights `q⁻¹`, `1 − q⁻¹` of `N` and `P`. No idempotence of
    `π_V` is needed.
 
@@ -115,15 +116,28 @@ universe u v w
 
 variable {R : Type w} [CommRing R] {C : Type u} [Category.{v} C] [Preadditive C] [Linear R C]
 
-/-- **The twist is invisible to a contraction that kills horizontal forms.** -/
-theorem twist_comp_contraction {Y Z : C} (qinv : R) (πV : Y ⟶ Y) (ι : Y ⟶ Z)
-    (hH : (𝟙 Y - πV) ≫ ι = 0) :
-    (qinv • (𝟙 Y - πV) + πV) ≫ ι = ι := by
+/-- **The twist is invisible to an `A`-linear contraction that kills horizontal forms**, for a
+varying central parameter. `LY : Y ⟶ Y` and `LZ : Z ⟶ Z` are multiplication by `q̂⁻¹` on the forms
+and on the algebra; `T_q = q̂⁻¹ π_H + π_V` is `(𝟙 − π_V) ≫ LY + π_V` in diagrammatic order. The
+hypotheses are `ι ∘ π_H = 0` and `A`-linearity of `ι`, `LY ≫ ι = ι ≫ LZ` (multiplying then
+contracting equals contracting then multiplying). No idempotence of `π_V` is used. -/
+theorem twist_comp_contraction_central {Y Z : C} (πV LY : Y ⟶ Y) (LZ : Z ⟶ Z) (ι : Y ⟶ Z)
+    (hH : (𝟙 Y - πV) ≫ ι = 0) (hlin : LY ≫ ι = ι ≫ LZ) :
+    ((𝟙 Y - πV) ≫ LY + πV) ≫ ι = ι := by
   have hV : πV ≫ ι = ι := by
     have h := hH
     rw [Preadditive.sub_comp, Category.id_comp, sub_eq_zero] at h
     exact h.symm
-  rw [Preadditive.add_comp, Linear.smul_comp, hH, smul_zero, zero_add, hV]
+  rw [Preadditive.add_comp, Category.assoc, hlin, ← Category.assoc, hH, Limits.zero_comp,
+    zero_add, hV]
+
+/-- **Scalar parameter** (the case `q̂⁻¹ = q⁻¹ · 1`): `A`-linearity is automatic. -/
+theorem twist_comp_contraction {Y Z : C} (qinv : R) (πV : Y ⟶ Y) (ι : Y ⟶ Z)
+    (hH : (𝟙 Y - πV) ≫ ι = 0) :
+    (qinv • (𝟙 Y - πV) + πV) ≫ ι = ι := by
+  have h := twist_comp_contraction_central πV (qinv • 𝟙 Y) (qinv • 𝟙 Z) ι hH
+    (by rw [Linear.smul_comp, Linear.comp_smul, Category.id_comp, Category.comp_id])
+  rwa [Linear.comp_smul, Category.comp_id] at h
 
 end Twist
 
