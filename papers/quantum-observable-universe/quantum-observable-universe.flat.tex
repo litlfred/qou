@@ -337,7 +337,7 @@
 
 \title{The Mechanics and Elements of Quantum Observable Universes}
 \author{Frederick Carl Leitner}
-\date{2026-12-11 (commit \href{https://github.com/litlfred/qou/commit/bd00c203d80313c7b785b8348d53295f716acb19}{\texttt{bd00c203d}})}
+\date{2026-12-11 (commit \href{https://github.com/litlfred/qou/commit/84dcfbb73f133bf28d02354d8293aa1b57b99c4b}{\texttt{84dcfbb73}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -356,7 +356,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics and Elements of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Carl Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-11 (commit \href{https://github.com/litlfred/qou/commit/bd00c203d80313c7b785b8348d53295f716acb19}{\texttt{bd00c203d}})}
+{\large 2026-12-11 (commit \href{https://github.com/litlfred/qou/commit/84dcfbb73f133bf28d02354d8293aa1b57b99c4b}{\texttt{84dcfbb73}})}
 \end{center}
 
 \vspace{0.8em}
@@ -7483,7 +7483,7 @@ For clause (3), because $\varepsilon_b \circ \Phi_{ab} =\allowbreak{} \varepsilo
 For clause (4), naturality of the fiber and dual reductions along $\pi_N \colon R_{N+1} \to R_N$ maps $\mathcal{R}_a^{(N+1)}$ into $\mathcal{R}_a^{(N)}$, descending to $\pi_{N,*}$ and preserving trace evaluation on every generator $[\varphi \otimes x]_X$.
 \end{proof}
 
-\begin{theorem}[{Categorical exterior-unit $\mathrm{SU}_q(2)$ trace pin, cubic Gelfand--Kirillov growth of the matrix-coefficient aether coend, and scale-chart separation of Convention U-1 from $E_0$}]
+\phantomsection\label{rem:internal-coend-reflection-equation-algebra}\begin{theorem}[{Categorical exterior-unit $\mathrm{SU}_q(2)$ trace pin, cubic Gelfand--Kirillov growth of the matrix-coefficient aether coend, and scale-chart separation of Convention U-1 from $E_0$}]
   \label{thm:aether-coend-growth-and-tl-trace}
   \blockannot[compiled]{thm:aether-coend-growth-and-tl-trace}{QOU.BraidsAndKnots.FibreRankTwoAndE0Closure.fibre_rank_two_and_e0_closure_package}{quantum-observable-universe/quantum-observable-universes/aether-coend-growth-and-tl-trace.md}
   \uses{def:quantum-observable-universe, conj:fibre-rank-naturality, conj:fibre-polynomial-growth, prop:transcription-fibre-rank-two, thm:aether-as-observer-colimit}
@@ -19813,11 +19813,13 @@ The crossing energy is an un-traced, crossing-additive Skein writhe functional i
   \label{def:coulomb-charge}
   \blockannot[compiled]{def:coulomb-charge}{QOU.Braiding.CoulombCharge}{quantum-observable-universe/knots-particles-confinement/coulomb-charge.md}
   \uses{def:crossing-energy}
-Let $\mathfrak{H}$ be a knot composite with braid word $\beta$. Let $n_+(\beta)$ and $n_-(\beta)$ denote the number of positive and negative crossings in $\beta$. One defines the \textbf{\defterm{coulomb-charge}{Coulomb charge}} of $\mathfrak{H}$ as the halved writhe:
+Let $\beta$ be a braid word, and let $n_+(\beta)$ and $n_-(\beta)$ denote the number of positive and negative crossings in $\beta$. One defines the \textbf{\defterm{coulomb-charge}{Coulomb charge}} of $\beta$ as the half-writhe:
 
 \[
-  Q(\mathfrak{H}) =  \tfrac{1}{2}\bigl(n_+(\beta) - n_-(\beta)\bigr).
+  Q(\beta) =  \tfrac{1}{2}\bigl(n_+(\beta) - n_-(\beta)\bigr).
 \]
+
+For a knot composite $\mathfrak{H}$ with braid word $\beta$, write $Q(\mathfrak{H}) = Q(\beta)$.
 
 The crossing energy of \hyperref[def:crossing-energy]{the crossing-energy definition}, $\mathfrak{E}_{\mathrm{cross}} =\allowbreak{} n_+\allowbreak{} q -\allowbreak{} n_-\allowbreak{} q^{-1}$, splits as
 
@@ -19837,15 +19839,9 @@ The multiplicities are not interchangeable. The symmetric $\cosh$ weight carries
   \item The vanishing locus $n_+ = n_-$ annihilates the \emph{symmetric} term, not the antisymmetric one; the antisymmetric-to-symmetric ratio diverges there rather than vanishing.
 \end{itemize}
 
-The identification of $Q$ with an electromagnetic charge is therefore not established by this decomposition. The name is retained for continuity of terminology. What follows establishes three structural facts beyond the decomposition: the halved writhe is not the electric charge, no braid element or invariant pair coupling produces a Coulomb pair term, and what such a term requires.
+The identification of $Q$ with an electromagnetic charge is therefore not established by this decomposition. The name is retained for continuity of terminology. What follows establishes three structural facts beyond the decomposition: a hypercharge cannot be read off the writhe alongside $Q$, no braid element or invariant pair coupling produces a Coulomb pair term, and what such a term requires.
 
-\textbf{The halved writhe is not the electric charge.}
-
-\begin{itemize}
-  \item \emph{Quarks.} Read as single crossings with opposite signs, the \refterm{up-quark}{up quark} and \refterm{down-quark}{down quark} would have writhes $+1$ and $-1$ against charges $+\tfrac{2}{3}$ and $-\tfrac{1}{3}$, and no linear map $Q = c\,w$ fits both. Up and down are now told apart by the strand weight and both carry a positive crossing, so their writhes are equal while their charges differ; the charge is not a function of the writhe at all.
-  \item \emph{Nucleons.} The \refterm{categorical-proton}{proton} and the \refterm{categorical-neutron}{neutron} carry the same nucleon word $V^3 = (\sigma_i\sigma_{i+1}^{-1})^3$, which has writhe $0$; they differ only in which strands are up and down. Their charges are $1$ and $0$, so the charge is not a function of the writhe of the nucleon word, and $Q = w/2$ gives the proton charge $0$.
-  \item \emph{Hypercharge.} If the charge $Q$ and the isospin $I_3$ are both functions of the writhe, then so is $Y = 2(Q - I_3)$. Reading $Q = w/2$ while also reading $I_3$ as a writhe coordinate therefore leaves no hypercharge independent of the writhe: at least one of the two readings has to be given up.
-\end{itemize}
+\textbf{No hypercharge from the writhe.} If the charge $Q$ and the isospin $I_3$ are both functions of the writhe, then so is $Y = 2(Q - I_3)$. Reading $Q = w/2$ while also reading $I_3$ as a writhe coordinate therefore leaves no hypercharge independent of the writhe: at least one of the two readings has to be given up.
 
 \textbf{No braid element or invariant pair coupling gives a Coulomb pair term.} Place two nucleon blocks on six strands, each carrying the core $V^3 = (\sigma_i\sigma_{i+1}^{-1})^3$ on its three strands, and let $\Pi_a$ project a block onto the sector with $a$ up strands. For an insertion $X$ set
 
@@ -22862,7 +22858,7 @@ The \textbf{\defterm{categorical-neutron}{neutron}} is the baryon characterized 
 \]
 \end{definition}
 
-\phantomsection\label{rem:categorical-neutron-properties}\begin{definition}[{Meson (categorical)}]
+\phantomsection\label{rem:categorical-neutron-properties}\phantomsection\label{rem:half-writhe-not-electric-charge}\begin{definition}[{Meson (categorical)}]
   \label{def:categorical-meson}
   \blockannot[compiled]{def:categorical-meson}{QOU.Torsion.CategoricalMeson}{quantum-observable-universe/knots-particles-confinement/categorical-meson.md}
   \uses{def:hadron, def:quark-antiquark-production, sec:knot-notation-convention, sec:introduction-named-choices, def:antiparticle}
@@ -23353,7 +23349,7 @@ Tensoring the three-dimensional fundamental representation with its dual splits 
 \emph{The tensor product of the fundamental triplet and its conjugate
 splits canonically as $V \otimes V^* =\allowbreak{} \operatorname{im} c \oplus\allowbreak{} \ker e$,
 the image of coevaluation and the kernel of evaluation, of dimensions $1$
-and $8$: the flavor singlet and the \refterm{categorical-meson}{meson} octet.
+and $8 = (\dim V)^2 - 1$ at $\dim V = 3$: the flavor singlet and the octet.
 That the octet is irreducible, so that the splitting is
 $\mathbf{3} \otimes \bar{\mathbf{3}} =\allowbreak{} \mathbf{8} \oplus\allowbreak{} \mathbf{1}$
 into irreducibles, is the classical decomposition of $\mathrm{SU}(3)$
@@ -23496,7 +23492,7 @@ framework. The particle names in the table are a dictionary, not part of the
 proof. $\square$
 \end{proof}
 
-\phantomsection\label{rem:meson-mass-splitting}\phantomsection\label{rem:vector-meson-nonet}\begin{theorem}[{Strange $(3, 4)$ two-row fusion characterization, ladder coincidence locus, and cleared Dashen electromagnetic shift}]
+\phantomsection\label{rem:meson-octet-naming}\phantomsection\label{rem:meson-mass-splitting}\phantomsection\label{rem:vector-meson-nonet}\begin{theorem}[{Strange $(3, 4)$ two-row fusion characterization, ladder coincidence locus, and cleared Dashen electromagnetic shift}]
   \label{thm:strange-fusion-pair-selection-and-dashen-shift}
   \blockannot[compiled]{thm:strange-fusion-pair-selection-and-dashen-shift}{QOU.EightfoldWay.StrangeFusionPairSelectionAndDashenShift.strange_fusion_pair_selection_and_dashen_shift_package}{quantum-observable-universe/eightfold-way/strange-fusion-pair-selection-and-dashen-shift.md}
   \uses{def:categorical-meson, prop:meson-octet-decomposition}
@@ -24130,8 +24126,7 @@ $S^{(2,1)}$.
 
 The two octets are one flavour irrep counted with the multiplicity
 $\dim S^{(2,1)} = 2$ of its Hecke partner, not two different multiplets.  The
-decuplet is treated in \hyperref[prop:borromean-decuplet]{the preceding
-proposition}; the octet is the subject here.
+octet is the subject here.
 
 \paragraph{The eight states}
 
@@ -24330,7 +24325,7 @@ $\dim V = 2$ there is no octet, by the row cap in
 identification of the trace difference with a mass difference. $\square$
 \end{proof}
 
-\section{Constituent Magnetic Moments, Axial Coupling, and Annular Nonet Mixing}
+\phantomsection\label{rem:baryon-decuplet-pointer}\section{Constituent Magnetic Moments, Axial Coupling, and Annular Nonet Mixing}
 \label{sec:baryon-magnetic-moments-annular-nonet}
 \sectionannot{sec:baryon-magnetic-moments-annular-nonet}
 \phantomsection\label{prose:baryon-magnetic-moments-annular-nonet-intro}
@@ -59462,7 +59457,7 @@ All algebraic reductions in this chapter are proved symbolically over $\mathbb{Q
   \label{prop:nuclear-groebner-reduction}
   \blockannot[compiled]{prop:nuclear-groebner-reduction}{QOU.Archimedean.nuclear_groebner_reduction}{quantum-observable-universe/nuclear-interactions/nuclear-groebner-reduction.md}
   \uses{prop:braiding-eigenvalue-extraction, rem:hecke-algebra-from-braiding, unital-groebner-bases:def:groebner-basis, unital-groebner-bases:def:division-algorithm, def:hecke-normal-form}
-Every \refterm{stable-nucleus}{nucleus} $\mathcal{N}(Z, N)$ corresponds to a braid word in $B_A$; Gröbner--Shirshov reduction in $H_A(q)$ produces a unique normal form.
+Every braid word $\beta \in B_A$ has a unique Gröbner--Shirshov normal form in $H_A(q)$; the nuclear braid word $\mathcal{N}(Z, N)$ below is one instance.
 
 Let $R = \mathbb{Z}[q, q^{-1}]$, with $q$ a categorical invariant, not a free parameter. Order the generators $\sigma_1 <\allowbreak{} \sigma_2 <\allowbreak{} \cdots <\allowbreak{} \sigma_{A-1}$ and the words in $B_A$ length-lexicographically. With respect to this admissible system $(B, <)$, the ideal $I$ of the Iwahori--Hecke algebra $H_A(q) = R[B_A] / I$ has the Gröbner--Shirshov basis
 
@@ -59472,7 +59467,7 @@ Let $R = \mathbb{Z}[q, q^{-1}]$, with $q$ a categorical invariant, not a free pa
   \sigma_i\sigma_{i-1}\cdots\sigma_j\sigma_i - \sigma_{i-1}\sigma_i\sigma_{i-1}\cdots\sigma_j \ (1 \leq j \leq i - 1) \,\bigr\}
 \]
 
-(the Hecke relation, far commutativity, and the Bokut--Shiao family \cite{bokut2001}, which contains the Yang--Baxter relation $\sigma_i\sigma_{i-1}\sigma_i -\allowbreak{} \sigma_{i-1}\sigma_i\sigma_{i-1}$ as its case $j = i - 1$). The three defining families alone (Hecke, Yang--Baxter, far commutativity) are \textbf{not} a Gröbner--Shirshov basis once $A \geq 4$: they are completed by the Bokut--Shiao family (\hyperref[def:hecke-normal-form]{Hecke normal form}). Every element of $G$ has leading coefficient $1$, so the division algorithm computes a remainder independent of the reduction path \cite{bergman1978}, yielding the unique normal form
+(the Hecke relation, far commutativity, and the Bokut--Shiao family \cite{bokut2001}, which contains the Yang--Baxter relation $\sigma_i\sigma_{i-1}\sigma_i -\allowbreak{} \sigma_{i-1}\sigma_i\sigma_{i-1}$ as its case $j = i - 1$). The three defining families alone (Hecke, Yang--Baxter, far commutativity) are \textbf{not} a Gröbner--Shirshov basis once $A \geq 4$: they are completed by the Bokut--Shiao family (\hyperref[def:hecke-normal-form]{Hecke normal form}). Every element of $G$ has leading coefficient $1$, so the division algorithm computes a remainder independent of the reduction path \cite{bergman1978}, yielding the unique normal form $r(\beta, G) \in H_A(q)$ of every word $\beta \in B_A$; for the nuclear braid word,
 
 \[
   \mathcal{N}(Z, N)
@@ -59503,7 +59498,7 @@ A normal form is obtained by repeatedly rewriting the leading word of an express
 
 \begin{enumerate}
   \item \textbf{The relation set $G$ is a Gröbner--Shirshov basis.} The defining relations of $H_A(q)$ are the Hecke quadratic $\sigma_i^2 -\allowbreak{} (q -\allowbreak{} q^{-1})\sigma_i -\allowbreak{} 1$, the braid relation, and far commutativity. Once $A \geq 4$ they are not closed under composition: two of them can overlap on a word in a way that leaves two different irreducible results. The overlap of the braid relation $\sigma_3\sigma_2\sigma_3 \to\allowbreak{} \sigma_2\sigma_3\sigma_2$ with far commutativity $\sigma_3\sigma_1 \to\allowbreak{} \sigma_1\sigma_3$ over the word $\sigma_3\sigma_2\sigma_3\sigma_1$ has composition $\sigma_2\sigma_3\sigma_2\sigma_1 -\allowbreak{} \sigma_3\sigma_2\sigma_1\sigma_3$, and both of its words are irreducible for those three families (\hyperref[def:hecke-normal-form]{Hecke normal form}). That composition is, up to sign, the Bokut--Shiao relation at $(i, j) = (3, 1)$. Adjoining the whole Bokut--Shiao family \cite{bokut2001} closes the system: every composition of the completed set $G$ reduces to zero, so $G$ is a Gröbner--Shirshov basis of the Iwahori--Hecke algebra for the length-lexicographic order.
-  \item \textbf{Confluence makes the remainder independent of the path.} Every element of $G$ has leading coefficient $1$. By the Diamond Lemma \cite{bergman1978}, the rewriting system of a Gröbner--Shirshov basis with unit leading coefficients is confluent, so the remainder under the division algorithm is independent of the reduction path. Thus $r(\mathcal{N}_{\mathrm{raw}}(Z, N), G)$ specifies a unique normal form $\mathcal{N}(Z, N)$ in $H_A(q)$.
+  \item \textbf{Confluence makes the remainder independent of the path.} Every element of $G$ has leading coefficient $1$. By the Diamond Lemma \cite{bergman1978}, the rewriting system of a Gröbner--Shirshov basis with unit leading coefficients is confluent, so the remainder under the division algorithm is independent of the reduction path. Thus $r(\beta, G)$ specifies a unique normal form in $H_A(q)$ for every word $\beta \in B_A$, and in particular $r(\mathcal{N}_{\mathrm{raw}}(Z, N), G)$ specifies the normal form $\mathcal{N}(Z, N)$.
   \item \textbf{Termination.} Length-lexicographic order well-orders the monomials. Each reduction step removes its leading monomial and introduces only smaller ones, so every reduction sequence terminates. Combined with confluence, this establishes both existence and uniqueness.
 \end{enumerate}
 
@@ -70239,8 +70234,12 @@ $8$ & $9.71$ & $8.03$ & $T_{2,8}$ & $8$ \\
   \label{def:chebyshev-torus-coefficients}
   \blockannot[compiled]{def:chebyshev-torus-coefficients}{QOU.Archimedean.chebyshevTorusCoefficients}{quantum-observable-universe/predicted-spectra/chebyshev-torus-coefficients.md}
 The torus knot $T_{2,n}$ is the closure of $\sigma^n$ in $H_2(q)$.
-Its \textbf{\defterm{chebyshev-torus-coefficients}{crossing coefficients}} $(c_n, d_n)$ in the $2 \times 2$
-\refterm{transfer-matrix-operator}{transfer matrix} satisfy the \textbf{Chebyshev recurrence}:
+Its \textbf{\defterm{chebyshev-torus-coefficients}{crossing coefficients}} $(c_n, d_n)$ in the $2 \times 2$ transfer matrix of a crossing,
+
+\[
+  T(c, d) = \begin{pmatrix} c(q - q^{-1}) + d & c \\ c & d \end{pmatrix},
+\]
+satisfy the \textbf{Chebyshev recurrence}:
 
 \[
   \boxed{
@@ -72786,12 +72785,12 @@ The agreement with experiment holds at the proton-pinned $q_0$ only. Evaluated a
   \blockannot[spec]{conj:electroweak-vev-fixed-point}{QOU.StandardModel.ElectroweakVevFixedPointClassP}{quantum-observable-universe/observations/electroweak-vev-fixed-point.md}
 \textbf{Conjecture.} The electroweak coupling $\alpha_v > 0$ is a fixed point of the Bring–Schwinger self-consistency equation whose tree term is the dressed electroweak tree $q\,\tfrac{[2]_q}{2}[4]_q[6]_q[8]_q$ plus the Bring zero mode $1/p$, and the electroweak scale is read from it.
 
-Under the conjecture $\alpha_v$ is a root of the electroweak fixed-point cubic. The fixed-point form is the hypothesis; the factor $[2]_q/2$ is a named choice of the tree (\hyperref[conj:electroweak-higgs-torus-link-triplet]{conj}, Scope).
+Under the conjecture $\alpha_v$ is a root of the electroweak fixed-point cubic. The fixed-point form is the hypothesis; the factor $[2]_q/2$ is a named choice of the tree.
 
 The experimental uncertainty on the scale is $256\,\mathrm{ppb}$, so the recorded residual of $-29.4\,\mathrm{ppb}$ lies within $0.11\sigma$ and is weak evidence for the form.
 \end{conjecture}
 
-\begin{conjecture}[{Nearest-neighbor $3 \times 3$ skew-Cayley CKM generator hierarchy, correlated $(\mathcal{F}t^\star, \tau_n^\star)$ weak rates, and projective two-coupling Weinberg running}]
+\phantomsection\label{rem:electroweak-vev-tree-factor-pointer}\begin{conjecture}[{Nearest-neighbor $3 \times 3$ skew-Cayley CKM generator hierarchy, correlated $(\mathcal{F}t^\star, \tau_n^\star)$ weak rates, and projective two-coupling Weinberg running}]
   \label{conj:electroweak-unitarity-triangle-and-weinberg-rg}
   \blockannot[spec]{conj:electroweak-unitarity-triangle-and-weinberg-rg}{QOU.StandardModel.ElectroweakTriangleAndWeinbergRG.ElectroweakTriangleAndWeinbergRGClass}{quantum-observable-universe/observations/electroweak-unitarity-triangle-conjecture.md}
   \uses{thm:electroweak-unitarity-triangle-and-weinberg-rg, conj:alpha-em-two-loop-bloch-schwinger, conj:electroweak-vev-fixed-point}
@@ -87293,6 +87292,22 @@ Consequences, contingent on the conjecture: gauge invariance of an observable be
 Read through the canonical quotient, with the gauge automorphisms of an $n$-strand state identified with $B_n$, the conjecture is the faithfulness of the Iwahori--Hecke representation $B_n \to H_n(q)^{\times}$. Its status in the literature is sharp. The reduced Burau representation is a summand of $H_n(q)$, so Burau faithfulness gives Hecke faithfulness at generic $q$: this covers $n = 3$ (Magnus--Peluso) and $n = 4$ (Bharathram--Birman--Brendle, a 2026 preprint, arXiv.05283). Burau is unfaithful for $n \geq 5$, and whether the full Hecke representation of $B_n$ is faithful for $n \geq 5$ is an open problem; for those $n$ the conjecture contains it. The Lawrence--Krammer representation, faithful for all $n$ \cite{bigelow2001}, does \textbf{not} support the conjecture: it factors through the Birman--Murakami--Wenzl algebra, not through $H_n(q)$. The case $n = 2$ is proved exactly: on $B_2 \cong \mathbb{Z}$ the quotient is injective if and only if $q$ is not a root of unity. Two residues remain open. Faithfulness at generic $q$ does not imply faithfulness at a specialised value; for $B_3$ the faithful real specialisations of Burau are classified only partially. And the gauge automorphism monoids of the state groupoid must first be identified with braid groups. In its minimal abstract form, the conjecture asks only for \emph{some} injective homomorphism into $H$, which is weaker than the canonical reading stated here; the canonical quotient reading is stated separately.
 \end{conjecture}
 
+\begin{conjecture}[{The hypercharge invariant}]
+  \label{conj:sm-hypercharge-invariant}
+  \blockannot[spec]{conj:sm-hypercharge-invariant}{QOU.StandardModel.HyperchargeInvariant}{quantum-observable-universe/appendix-standard-model/sm-hypercharge-invariant.md}
+  \uses{def:gauge-action-groupoid, def:coulomb-charge}
+The conjecture is that the knot-state groupoid carries a \textbf{hypercharge invariant}: functions $I_3, Y$ on states, constant on gauge orbits, satisfying the Gell-Mann–Nishijima relation
+
+\[
+  Q \;=\; I_3 + \tfrac{1}{2}\,Y
+\]
+against the derived charge $Q$ of \hyperref[def:coulomb-charge]{the Coulomb-charge definition}, such that $Y$ does \emph{not} factor through the writhe $w$.
+
+The non-factorization clause is the sharp content, and it is not an arbitrary stipulation: the two members of a weight doublet share $Y$ while their inter-block arc writhes differ, so any writhe function fails on the doublet, which falsifies the writhe as a hypercharge assignment. Two facts are proved: the \emph{factorization criterion} — $Y$ factors through $w$ exactly when $Y$ is constant on writhe fibres — and, as a consequence, that any hypercharge invariant forces a writhe-degenerate pair of states separated by $Y$. The conjecture therefore asserts precisely that the state space carries one more independent $\mathrm{U}(1)$'s worth of gauge-invariant data than the writhe provides.
+
+One candidate for the second datum, recorded without endorsement, is the ribbon-framing twist: on a framed link the twist and the writhe are exactly the two independent components of the self-linking number. The helon model \cite{bilson-thompson2005} is precedent for a twist that encodes electric charge, not hypercharge: in that model the weak hypercharges are put in by hand, and matching a twist invariant to hypercharge is left open. The rotation (Whitney degree) $r$ of a knot diagram is a second published crossing-diagram invariant independent of the writhe, used with $w$ to assign charge labels in the $\mathrm{SL}_q(2)$ knot model \cite[§2]{finkelstein2008}; it is recorded here as a candidate on the same terms, without endorsement. Any candidate must pass two batteries before being wired anywhere: the Gell-Mann–Nishijima consistency against the derived $Q$ and $I_3$ on the nucleon doublet, and the first-generation hypercharge spectrum with its $\mathbb{Z}_6$ compatibility relations \cite{baez-huerta2010}, whose global form also arises geometrically as the intersection $S(\mathrm{U}(2)\times\mathrm{U}(3))$ of maximal-rank subgroups of $F_4$ \cite{todorov2018}. A candidate that requires tuning a coupling to pass either battery is a fit, not a derivation, and does not instantiate this class.
+\end{conjecture}
+
 \begin{conjecture}[{Standard-Model truncation: $\mathrm{SU}(3) \times \mathrm{SU}(2) \times \mathrm{U}(1)$ in the archimedean gauge image}]
   \label{conj:sm-gauge-truncation}
   \blockannot[spec]{conj:sm-gauge-truncation}{QOU.StandardModel.StandardModelTruncation}{quantum-observable-universe/appendix-standard-model/sm-gauge-truncation.md}
@@ -87309,25 +87324,9 @@ The statement is deliberately \emph{containment}, not isomorphism: the truncatio
 
 The per-factor evidence is uneven, and the conjecture must be read against a structural constraint the framework has already proved. By \hyperref[thm:su2-emergence]{the $\mathrm{SU}(2)$-emergence theorem}, the gauge group of tensor automorphisms of a \emph{single} \refterm{quantum-observable-universe}{quantum observable universe} fibre is exactly $\mathrm{SU}(2)$ (or its split real form). Consequently the embedding above cannot land in the gauge group of one fibre: any realisation of the $\mathrm{SU}(3)$ and $\mathrm{U}(1)$ factors must come from symmetry visible only at the groupoid level — multi-strand structure, framing data, and the interaction of distinct fibres — and a proposed realisation that places all three factors inside $\mathrm{Aut}^{\otimes}(\tau)$ of one fibre contradicts a proved theorem of the framework.
 
-Current per-factor status. The $\mathrm{SU}(2)$ factor is the proved fibre gauge group. For the $\mathrm{U}(1)$ factor, the framing phase supplies a derived charge — the Coulomb charge $Q = w/2$ of \hyperref[def:coulomb-charge]{the Coulomb-charge definition}, evaluated at the tower's lowest level, since the writhe is preserved by conjugation but shifted by $\pm 1$ under stabilisation; this charge is not the electric charge, because the \refterm{categorical-proton}{proton} and \refterm{categorical-neutron}{neutron} share the nucleon braid word, of writhe $0$ — and the writhe ladder of the inter-nucleon arc matches the third isospin component $I_3$ across the nucleon doublet without a fitted scale (a comparison made at fixed strand number, so the level caveat does not weaken it); the hypercharge $Y$, however, is not obtained: the writhe map is falsified as a $Y$ assignment (the proton and neutron share $Y = +1$ while their writhes differ), and the precisely identified missing object is a second crossing invariant independent of the writhe. One candidate direction, recorded here without endorsement, is the ribbon-framing twist: on a framed link the twist and the writhe are exactly the two independent components of the self-linking number, and the helon model of Bilson-Thompson reads electric charge off ribbon twist in units of $e/3$ \cite{bilson-thompson2005}; whether a \refterm{strand-twist-datum}{per-strand framing datum} exists categorically in this framework, and whether it survives the Gell-Mann–Nishijima and hypercharge-spectrum consistency batteries, is untested. For the $\mathrm{SU}(3)$ factor no categorical derivation exists; what is available here is octonion and colour-complex-structure fragments consistent with a colour sector, but no construction of an $\mathrm{SU}(3)$ action from the three-strand structure. The electroweak isotypic decomposition proposed in \hyperref[conj:g-action-on-aether]{the $G$-action-on-aether conjecture} and the torus-link identifications of \hyperref[conj:electroweak-higgs-torus-link-triplet]{the electroweak triplet conjecture} are themselves conjectural inputs, not support.
+Current per-factor status. The $\mathrm{SU}(2)$ factor is the proved fibre gauge group. For the $\mathrm{U}(1)$ factor, the framing phase supplies a derived charge — the Coulomb charge $Q = w/2$ of \hyperref[def:coulomb-charge]{the Coulomb-charge definition}, evaluated at the tower's lowest level, since the writhe is preserved by conjugation but shifted by $\pm 1$ under stabilisation; this charge is not the electric charge, because the \refterm{categorical-proton}{proton} and \refterm{categorical-neutron}{neutron} share the nucleon braid word, of writhe $0$ — and the writhe ladder of the inter-nucleon arc matches the third isospin component $I_3$ across the nucleon doublet without a fitted scale (a comparison made at fixed strand number, so the level caveat does not weaken it); the hypercharge $Y$, however, is not obtained: the writhe map is falsified as a $Y$ assignment (the proton and neutron share $Y = +1$ while their writhes differ; this nucleon doublet is the instance of the non-factorization clause of \hyperref[conj:sm-hypercharge-invariant]{the hypercharge-invariant conjecture}), and the precisely identified missing object is a second crossing invariant independent of the writhe. One candidate direction, recorded here without endorsement, is the ribbon-framing twist: on a framed link the twist and the writhe are exactly the two independent components of the self-linking number, and the helon model of Bilson-Thompson reads electric charge off ribbon twist in units of $e/3$ \cite{bilson-thompson2005}; whether a \refterm{strand-twist-datum}{per-strand framing datum} exists categorically in this framework, and whether it survives the Gell-Mann–Nishijima and hypercharge-spectrum consistency batteries, is untested. For the $\mathrm{SU}(3)$ factor no categorical derivation exists; what is available here is octonion and colour-complex-structure fragments consistent with a colour sector, but no construction of an $\mathrm{SU}(3)$ action from the three-strand structure. The electroweak isotypic decomposition proposed in \hyperref[conj:g-action-on-aether]{the $G$-action-on-aether conjecture} and the torus-link identifications of \hyperref[conj:electroweak-higgs-torus-link-triplet]{the electroweak triplet conjecture} are themselves conjectural inputs, not support.
 
 Finally, the truncation \emph{mechanism} — the suppression of high-action morphisms at observable scales that would reduce the full categorical symmetry to an effective finite-dimensional group — is a heuristic with no derivation. The conjecture as stated therefore asserts only the containment; it does not assert that the containment is induced by any particular freeze-out mechanism.
-\end{conjecture}
-
-\begin{conjecture}[{The hypercharge invariant}]
-  \label{conj:sm-hypercharge-invariant}
-  \blockannot[spec]{conj:sm-hypercharge-invariant}{QOU.StandardModel.HyperchargeInvariant}{quantum-observable-universe/appendix-standard-model/sm-hypercharge-invariant.md}
-  \uses{def:gauge-action-groupoid, def:coulomb-charge}
-The conjecture is that the knot-state groupoid carries a \textbf{hypercharge invariant}: functions $I_3, Y$ on states, constant on gauge orbits, satisfying the Gell-Mann–Nishijima relation
-
-\[
-  Q \;=\; I_3 + \tfrac{1}{2}\,Y
-\]
-against the derived charge $Q$ of \hyperref[def:coulomb-charge]{the Coulomb-charge definition}, such that $Y$ does \emph{not} factor through the writhe $w$.
-
-The non-factorization clause is the sharp content, and it is not an arbitrary stipulation: the \refterm{categorical-proton}{proton} and \refterm{categorical-neutron}{neutron} share $Y = +1$ while their inter-nucleon arc writhes differ, so any writhe function fails on the nucleon doublet, which falsifies the writhe as a hypercharge assignment. Two facts are proved: the \emph{factorization criterion} — $Y$ factors through $w$ exactly when $Y$ is constant on writhe fibres — and, as a consequence, that any hypercharge invariant forces a writhe-degenerate pair of states separated by $Y$. The conjecture therefore asserts precisely that the state space carries one more independent $\mathrm{U}(1)$'s worth of gauge-invariant data than the writhe provides.
-
-One candidate for the second datum is recorded without endorsement in \hyperref[conj:sm-gauge-truncation]{the truncation conjecture}: the ribbon-framing twist. The helon model \cite{bilson-thompson2005} is precedent for a twist that encodes electric charge, not hypercharge: in that model the weak hypercharges are put in by hand, and matching a twist invariant to hypercharge is left open. The rotation (Whitney degree) $r$ of a knot diagram is a second published crossing-diagram invariant independent of the writhe, used with $w$ to assign charge labels in the $\mathrm{SL}_q(2)$ knot model \cite[§2]{finkelstein2008}; it is recorded here as a candidate on the same terms, without endorsement. Any candidate must pass two batteries before being wired anywhere: the Gell-Mann–Nishijima consistency against the derived $Q$ and $I_3$ on the nucleon doublet, and the first-generation hypercharge spectrum with its $\mathbb{Z}_6$ compatibility relations \cite{baez-huerta2010}, whose global form also arises geometrically as the intersection $S(\mathrm{U}(2)\times\mathrm{U}(3))$ of maximal-rank subgroups of $F_4$ \cite{todorov2018}. A candidate that requires tuning a coupling to pass either battery is a fit, not a derivation, and does not instantiate this class.
 \end{conjecture}
 
 \begin{proposition}[{Gauge anomalies and Fermat's cubic}]
@@ -88069,10 +88068,10 @@ $\mathrm{linkSum} = 2\,\mathrm{lk}$:
 \begin{enumerate}
   \item the leptons $e = \sigma_1\sigma_2\sigma_1$, $\mu = \sigma_1^2\sigma_2^{-1}$,
 $\tau = \sigma_1^4\sigma_2^{-1}$ have linking sums $2, 2, 4$ and all carry charge $-1$;
-  \item the \refterm{categorical-proton}{proton} $(\sigma_1\sigma_2^{-1})^3$ and the neutral $4_1 = (\sigma_1\sigma_2^{-1})^2$ both
+  \item the three-strand block word $(\sigma_1\sigma_2^{-1})^3$ and the neutral $4_1 = (\sigma_1\sigma_2^{-1})^2$ both
 have linking sum $0$, with charges $+1$ and $0$, so electric charge is not a function of
 the linking sum;
-  \item mirroring the \refterm{electron-knot}{electron} word negates its linking sum and leaves its strand permutation
+  \item mirroring the word $\sigma_1\sigma_2\sigma_1$ negates its linking sum and leaves its strand permutation
 unchanged.
 \end{enumerate}
 
@@ -88115,7 +88114,7 @@ the electron it becomes $-2$. $\square$
 word's linking with its strand subset.
 \end{proposition}
 
-\phantomsection\label{rem:lepton-word-gauge-ledger}\begin{theorem}[{Pre-fibre $\Lambda^0 K^5$ Type-I seesaw splitting, radical-free Bring-$A_4$ tribimaximal projector decomposition, and charged-lepton skew-Cayley PMNS reactor--solar--Jarlskog transfer}]
+\phantomsection\label{rem:linking-words-particle-reading}\phantomsection\label{rem:lepton-word-gauge-ledger}\begin{theorem}[{Pre-fibre $\Lambda^0 K^5$ Type-I seesaw splitting, radical-free Bring-$A_4$ tribimaximal projector decomposition, and charged-lepton skew-Cayley PMNS reactor--solar--Jarlskog transfer}]
   \label{thm:bring-a4-seesaw-pmns-weinberg-lock}
   \blockannot[compiled]{thm:bring-a4-seesaw-pmns-weinberg-lock}{QOU.StandardModel.BringA4SeesawPMNS.bring_a4_seesaw_pmns_package}{quantum-observable-universe/appendix-standard-model/bring-a4-seesaw-pmns-weinberg-lock.md}
   \uses{def:quantum-observable-universe, def:aether-parameter, def:gauge-action-groupoid, prop:even-strand-generation, rem:lepton-word-gauge-ledger}
