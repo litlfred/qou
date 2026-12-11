@@ -231,7 +231,7 @@ theorem exists_reduced_alternating_tail
     isRightDescent_of_minRep_mul cs J hmin hv hjJ (by rw [← hwuv]; exact hj)
   obtain ⟨hmpos, hredA, hprodA, hredB, hprodB⟩ :=
     alternatingWord_reduced_of_both_descents cs hij hv hvi hvj
-  obtain ⟨l₁, hl₁len, hl₁⟩ := cs.exists_reduced_word u
+  obtain ⟨l₁, hl₁len, hl₁⟩ := (show ∃ ω : List _, ω.length = cs.length u ∧ u = cs.wordProd ω from (cs.exists_isReduced u).imp fun ω h => ⟨by rw [h.2]; exact h.1.symm, h.2⟩)
   have hlu : ℓ (u * v) = ℓ u + ℓ v := length_minRep_mul cs J hmin hv
   have hkey : ∀ A : List B, cs.IsReduced A → π A = v →
       cs.IsReduced (l₁ ++ A) ∧ π (l₁ ++ A) = w := by

@@ -223,7 +223,7 @@ theorem bruhatLe_iff_forall_reduced {u w : W} :
   · intro h ω hred hw
     exact subword_property cs h hred hw
   · intro h
-    obtain ⟨ω, hred, hw⟩ := cs.exists_reduced_word' w
+    obtain ⟨ω, hred, hw⟩ := cs.exists_isReduced w
     obtain ⟨ω', hsub, hu⟩ := h ω hred hw.symm
     exact ⟨ω, ω', hred, hw.symm, hsub, hu⟩
 

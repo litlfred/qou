@@ -149,7 +149,7 @@ any reduced word for `w` whose product is `v`. Nothing here needs Matsumoto. -/
 theorem bruhatLe_of_reflStep {v w : W} (h : ReflStep cs v w) : BruhatLe cs v w := by
   obtain ⟨t, ht, hw, hlt⟩ := h
   subst hw
-  obtain ⟨ω, hred, hωw⟩ := cs.exists_reduced_word' (v * t)
+  obtain ⟨ω, hred, hωw⟩ := cs.exists_isReduced (v * t)
   have hinv : cs.IsRightInversion (π ω) t := by
     refine ⟨ht, ?_⟩
     rw [← hωw, mul_assoc, ht.mul_self, mul_one]
@@ -211,7 +211,7 @@ theorem reflStep_of_eraseIdx {ω : List B} (hred : cs.IsReduced ω) {j : ℕ} (h
 theorem exists_reduced_concat {w : W} {s : B} (h : cs.IsRightDescent w s) :
     ∃ ω : List B, cs.IsReduced ω ∧ π ω = w * cs.simple s ∧
       cs.IsReduced (ω ++ [s]) ∧ π (ω ++ [s]) = w := by
-  obtain ⟨ω, hred, hω⟩ := cs.exists_reduced_word' (w * cs.simple s)
+  obtain ⟨ω, hred, hω⟩ := cs.exists_isReduced (w * cs.simple s)
   have hprod : π (ω ++ [s]) = w := by
     rw [cs.wordProd_append, cs.wordProd_singleton, ← hω, mul_assoc,
       cs.simple_mul_simple_self, mul_one]

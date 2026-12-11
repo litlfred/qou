@@ -1449,6 +1449,7 @@ theorem closedTangleBracket_id (R : Type u) [CommRing R] (A : Rˣ) :
   rw [CategoryTheory.Functor.map_id]
   rfl
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **Multiplicativity Under Disjoint Tangle Stacking (`closedTangleBracket_comp`):**
 Composing two closed `0 → 0` tangles in `FramedTangleCat` multiplies their Kauffman brackets in `R`. -/
 theorem closedTangleBracket_comp (R : Type u) [CommRing R] (A : Rˣ)

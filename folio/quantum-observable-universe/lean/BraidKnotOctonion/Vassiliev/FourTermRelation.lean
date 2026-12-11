@@ -76,7 +76,7 @@ def oneTermRelators : Set (CDModule R n) :=
   {v | ∃ D : ChordDiagram n, HasAdjacentChord D ∧ v = CDModule.of D}
 
 /-- The one-term (framing-independence) submodule. -/
-def oneTermSubmodule : Submodule R (CDModule R n) :=
+noncomputable def oneTermSubmodule : Submodule R (CDModule R n) :=
   Submodule.span R (oneTermRelators R)
 
 /-! ## The four-term relation (Bar-Natan)
@@ -129,11 +129,11 @@ def fourTermRelators : Set (CDModule R n) :=
     FourTermAdmissible D p ∧ v = fourTermRelator R D p m}
 
 /-- The four-term submodule. -/
-def fourTermSubmodule : Submodule R (CDModule R n) :=
+noncomputable def fourTermSubmodule : Submodule R (CDModule R n) :=
   Submodule.span R (fourTermRelators R)
 
 /-- The full relations submodule imposed on weight systems: 1T together with 4T. -/
-def relationsSubmodule : Submodule R (CDModule R n) :=
+noncomputable def relationsSubmodule : Submodule R (CDModule R n) :=
   oneTermSubmodule R ⊔ fourTermSubmodule R
 
 /-! ## Structural facts (relation-agnostic) -/

@@ -77,7 +77,7 @@ theorem diagramHom_length (e : B ≃ B)
   have hle : ∀ (e' : B ≃ B) (he' : ∀ a b, M (e' a) (e' b) = M a b)
       (x : W), cs.length (diagramHom cs e' he' x) ≤ cs.length x := by
     intro e' he' x
-    rcases cs.exists_reduced_word x with ⟨ω, hlen, rfl⟩
+    rcases (show ∃ ω : List _, ω.length = cs.length x ∧ x = cs.wordProd ω from (cs.exists_isReduced x).imp fun ω h => ⟨by rw [h.2]; exact h.1.symm, h.2⟩) with ⟨ω, hlen, rfl⟩
     rw [diagramHom_wordProd cs e' he' ω]
     calc cs.length (πW (ω.map e')) ≤ (ω.map e').length :=
           cs.length_wordProd_le _

@@ -56,7 +56,7 @@ local prefix:100 "σ" => cs.simple
 the inversion sequence of a reduced word for `w`. -/
 lemma two_le_length_of_eta {w t₁ t₂ : W} (h12 : t₁ ≠ t₂)
     (h1 : eta cs w t₁ = 1) (h2 : eta cs w t₂ = 1) : 2 ≤ ℓ w := by
-  obtain ⟨ω, hlen, rfl⟩ := cs.exists_reduced_word w
+  obtain ⟨ω, hlen, rfl⟩ := (show ∃ ω : List _, ω.length = cs.length w ∧ w = cs.wordProd ω from (cs.exists_isReduced w).imp fun ω h => ⟨by rw [h.2]; exact h.1.symm, h.2⟩)
   have m1 := mem_rightInvSeq_of_eta_eq_one cs h1
   have m2 := mem_rightInvSeq_of_eta_eq_one cs h2
   have hsub : ({t₁, t₂} : Finset W) ⊆ (cs.rightInvSeq ω).toFinset := by
@@ -76,7 +76,7 @@ lemma two_le_length_of_eta {w t₁ t₂ : W} (h12 : t₁ ≠ t₂)
 lemma three_le_length_of_eta {w t₁ t₂ t₃ : W} (h12 : t₁ ≠ t₂)
     (h13 : t₁ ≠ t₃) (h23 : t₂ ≠ t₃) (h1 : eta cs w t₁ = 1)
     (h2 : eta cs w t₂ = 1) (h3 : eta cs w t₃ = 1) : 3 ≤ ℓ w := by
-  obtain ⟨ω, hlen, rfl⟩ := cs.exists_reduced_word w
+  obtain ⟨ω, hlen, rfl⟩ := (show ∃ ω : List _, ω.length = cs.length w ∧ w = cs.wordProd ω from (cs.exists_isReduced w).imp fun ω h => ⟨by rw [h.2]; exact h.1.symm, h.2⟩)
   have m1 := mem_rightInvSeq_of_eta_eq_one cs h1
   have m2 := mem_rightInvSeq_of_eta_eq_one cs h2
   have m3 := mem_rightInvSeq_of_eta_eq_one cs h3

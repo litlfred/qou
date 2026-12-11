@@ -173,11 +173,11 @@ theorem invCount_add_invCount (u v : Perm (Fin (n + 1))) :
     rw [invCount_eq_card_symmDiff u v, hS, card_union_of_disjoint hdisj]
   have h1 : ((invSet v).filter (fun p => p ∈ invSet (u * v))).card + D₁.card = invCount v := by
     rw [hD₁]
-    exact filter_card_add_filter_neg_card_eq_card _
+    exact Finset.card_filter_add_card_filter_not _
   have h2 : ((invSet (u * v)).filter (fun p => p ∈ invSet v)).card + D₂.card
       = invCount (u * v) := by
     rw [hD₂]
-    exact filter_card_add_filter_neg_card_eq_card _
+    exact Finset.card_filter_add_card_filter_not _
   have h3 : ((invSet v).filter (fun p => p ∈ invSet (u * v))).card
       = ((invSet (u * v)).filter (fun p => p ∈ invSet v)).card := by
     rw [filter_mem_eq_inter, filter_mem_eq_inter, Finset.inter_comm]

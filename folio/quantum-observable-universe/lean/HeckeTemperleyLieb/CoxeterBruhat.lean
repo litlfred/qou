@@ -73,12 +73,12 @@ def BruhatLe (u w : W) : Prop :=
     cs.IsReduced ω ∧ cs.wordProd ω = w ∧ ω'.Sublist ω ∧ cs.wordProd ω' = u
 
 theorem bruhatLe_refl (w : W) : BruhatLe cs w w := by
-  obtain ⟨ω, hred, hw⟩ := cs.exists_reduced_word' w
+  obtain ⟨ω, hred, hw⟩ := cs.exists_isReduced w
   exact ⟨ω, ω, hred, hw.symm, List.Sublist.refl ω, hw.symm⟩
 
 /-- **`1 ≤ w`** — the empty subword. -/
 theorem one_bruhatLe (w : W) : BruhatLe cs 1 w := by
-  obtain ⟨ω, hred, hw⟩ := cs.exists_reduced_word' w
+  obtain ⟨ω, hred, hw⟩ := cs.exists_isReduced w
   exact ⟨ω, [], hred, hw.symm, List.nil_sublist ω, cs.wordProd_nil⟩
 
 /-- **Length is monotone** for the subword order: a subword is no longer than its word,
@@ -180,8 +180,8 @@ every row-standard tableau of every partition of `n ≤ 6` — 2 134 710/2 134 7
 ([`dipper_james_forward_step_probe.py`](../../../../../computations/hecke/dipper_james_forward_step_probe.py)). -/
 theorem bruhatLe_of_length_add {u w : W}
     (h : cs.length (u * w) = cs.length u + cs.length w) : BruhatLe cs u (u * w) := by
-  obtain ⟨ω, hred, hw⟩ := cs.exists_reduced_word' u
-  obtain ⟨ω', hred', hw'⟩ := cs.exists_reduced_word' w
+  obtain ⟨ω, hred, hw⟩ := cs.exists_isReduced u
+  obtain ⟨ω', hred', hw'⟩ := cs.exists_isReduced w
   have hu : cs.length u = ω.length := by rw [hw]; exact hred
   have hv : cs.length w = ω'.length := by rw [hw']; exact hred'
   refine ⟨ω ++ ω', ω, ?_, ?_, List.sublist_append_left ω ω', hw.symm⟩
