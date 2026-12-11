@@ -163,6 +163,7 @@ theorem untwisted_neg (q qi u : R) (hq : q * qi = 1) (hu : (q ^ 2 + 1) * u = 1) 
   simp [stated]
   linear_combination (2*q^3) * hu' + (2*q^2) * hq + (2*q^4*u - 2*q^2 + 2*u + 2) * hu
 
+universe v in
 /-- **`prop:frobenius-gram-matrix`.** For the normal-form basis
 `1, σ₀, σ₁, L₊, L₋, e⁻` of `H₃(q)` and its Markov trace with parameters `z, h`:
 
@@ -172,7 +173,8 @@ theorem untwisted_neg (q qi u : R) (hq : q * qi = 1) (hu : (q ^ 2 + 1) * u = 1) 
 3. at the Markov parameter `(q² + 1) z = q³` with `h = q − q⁻¹`, the
    antisymmetriser `(−q³, q², q², −q, −q, 1)` is in the kernel, so `det G = 0`,
    and the leading `5 × 5` minor satisfies
-   `(q² + 1)¹⁰ · det G₅ = −(q⁴ + 1)(q² − q + 1)⁴(q² + q + 1)⁴`. -/
+   `(q² + 1)¹⁰ · det G₅ = −(q⁴ + 1)(q² − q + 1)⁴(q² + q + 1)⁴`;
+4. over an ordered commutative ring, `det G₅ < 0` there. -/
 theorem frobenius_gram_matrix :
     (∀ z h : R, gram z h = stated z h ∧ Matrix.IsSymm (gram z h)) ∧
     (∀ z h : R, (gram z h).det = -(z ^ 2 - h * z - 1) ^ 5 *
@@ -183,8 +185,11 @@ theorem frobenius_gram_matrix :
       gram z (q - qi) *ᵥ ![-q ^ 3, q ^ 2, q ^ 2, -q, -q, 1] = 0 ∧
       (gram z (q - qi)).det = 0 ∧
       (q ^ 2 + 1) ^ 10 * (leadingMinor z (q - qi)).det =
-        -(q ^ 4 + 1) * (q ^ 2 - q + 1) ^ 4 * (q ^ 2 + q + 1) ^ 4) := by
-  refine ⟨fun z h => ?_, gram_det, fun q qi z hq => gram_det_q q qi z hq, fun q qi z hq hz => ?_⟩
+        -(q ^ 4 + 1) * (q ^ 2 - q + 1) ^ 4 * (q ^ 2 + q + 1) ^ 4) ∧
+    (∀ (S : Type v) [CommRing S] [LinearOrder S] [IsStrictOrderedRing S] (q qi z : S),
+      q * qi = 1 → (q ^ 2 + 1) * z = q ^ 3 → (leadingMinor z (q - qi)).det < 0) := by
+  refine ⟨fun z h => ?_, gram_det, fun q qi z hq => gram_det_q q qi z hq, fun q qi z hq hz => ?_,
+    fun S _ _ _ q qi z hq hz => leadingMinor_det_neg q qi z hq hz⟩
   · refine ⟨gram_eq_stated z h, ?_⟩
     rw [gram_eq_stated]
     ext i j

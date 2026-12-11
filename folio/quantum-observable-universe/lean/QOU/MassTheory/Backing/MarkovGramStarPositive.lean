@@ -134,9 +134,11 @@ theorem starGram_sum_sq {S : Type*} [CommRing S] (q qi u : S) (hq : q * qi = 1)
 theorem starGram_mulVec_radical {S : Type*} [CommRing S] (q qi u : S) (hq : q * qi = 1)
     (hu : (q ^ 2 + 1) * u = 1) :
     starGram (q ^ 3 * u) (q - qi) *ᵥ ![-q ^ 3, q ^ 2, q ^ 2, -q, -q, 1] = 0 := by
-  have hz : (q ^ 2 + 1) * (q ^ 3 * u) = q ^ 3 := by linear_combination q ^ 3 * hu
-  obtain ⟨-, -, -, hker⟩ := frobenius_gram_matrix (R := S)
-  have hk := (hker q qi (q ^ 3 * u) hq hz).1
+  have hu1 : (q + qi) * (q * u) = 1 := by linear_combination hu + u * hq
+  obtain ⟨-, hk0, -⟩ := frobenius_gram_partial q qi (q * u) hq hu1
+  have hk : gram (q ^ 3 * u) (q - qi) *ᵥ ![-q ^ 3, q ^ 2, q ^ 2, -q, -q, 1] = 0 := by
+    have e : q ^ 2 * (q * u) = q ^ 3 * u := by ring
+    rwa [e] at hk0
   ext i
   have hi := congrFun hk i
   simp only [starGram, Matrix.mulVec, dotProduct, Matrix.of_apply, Fin.sum_univ_six,
