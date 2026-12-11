@@ -2123,6 +2123,7 @@ import QOU.Nuclear.QuantumTraceFamilyCoth
 import QOU.Nuclear.QuantumTwoIdentity
 import QOU.Nuclear.QuarkWeightTrace
 import QOU.Nuclear.QuiverMirrorAutomorphismExcluded
+import QOU.Nuclear.QuasiSpinSeniorityStaggering
 import QOU.Nuclear.RadialStarSelfConsistentQAlphaAndProlateWkb
 import QOU.Nuclear.RadicalPairingIsSignRep
 import QOU.Nuclear.RationalCoeffRecurrence
