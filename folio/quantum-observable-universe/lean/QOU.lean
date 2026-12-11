@@ -1222,7 +1222,6 @@ import QOU.Core.SurfaceExponentChainAlgebra
 import QOU.Core.SurfaceLawTower
 import QOU.Core.SurrealInfinitesimalTautochroneAndDyadicCuts
 import QOU.Core.SymmetricRunTailRealAlgebra
-import QOU.Core.TLBratteliWalkWeights
 import QOU.Core.TarskiSign
 import QOU.Core.TarskiSignBernstein
 import QOU.Core.TarskiSignKashaev

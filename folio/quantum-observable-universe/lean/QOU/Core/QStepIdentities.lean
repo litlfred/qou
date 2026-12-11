@@ -325,7 +325,7 @@ theorem p_down_ge {q : K} (hq : 1 < q) (n : ℕ) :
 (1) `B(n+2) + B(n) = [2] B(n+1)`; (2) `B 2 = [2]`, `B 3 = [2]² − 1`; closed form
 `(q − q⁻¹) B(n) = qⁿ − q⁻ⁿ`; (3) for `q > 1`, `n ≥ 1`, `0 ≤ 1/(1+q²) − p_down(n) ≤ q^{−2n}`;
 (4) `p_down(n) ≥ 1/[2]² > 0` for every `n ≥ 1` (the almost-sure recurrence of down steps is
-`BratteliProcess.tl_bratteli_walk_reverses_infinitely_often`, in `QOU/Transcendental/Probability`); (5) `1² + 2² = C₃`. -/
+`BratteliProcess.tl_bratteli_walk_statement`, in `QOU/Transcendental/Probability`); (5) `1² + 2² = C₃`. -/
 theorem tl_bratteli_walk {q : K} (hq : 1 < q) :
     (∀ n, bal (q + q⁻¹) (n + 2) + bal (q + q⁻¹) n = (q + q⁻¹) * bal (q + q⁻¹) (n + 1)) ∧
     (bal (q + q⁻¹) 2 = q + q⁻¹ ∧ bal (q + q⁻¹) 3 = (q + q⁻¹) ^ 2 - 1) ∧
