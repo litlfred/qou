@@ -3969,6 +3969,12 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "flag2021" },
   { id: "freyd-etal1985" },
   { id: "kaad-senior2011" },
+  // Ring-level Dirac operator (owner 2026-12-10, "fix categorical durac issues")
+  { id: "kraehmer2004" },
+  { id: "heckenberger-kolb2003" },
+  { id: "kustermans-murphy-tuset2001" },
+  { id: "lim2020" },
+  { id: "beggs-majid2020" },
   { id: "kazhdan-lusztig1993-tensor-ii" },
   { id: "kazhdan-lusztig1994-tensor-iv" },
   { id: "maes-vandaele1998" },
@@ -4177,6 +4183,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "baeyer1885" },
   { id: "huckel1931" },
   { id: "woodward-hoffmann1969" },
+  // 2026-12-10: classical energy-momentum relation, cited by prop:energy-momentum-relation.
+  { id: "landau1975" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
