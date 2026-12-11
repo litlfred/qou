@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-b1-figure-8-row-theorem",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:b1-figure-8-row-theorem",
+  "kind": "proof",
+  "title": "Argument for the depth correspondence at the figure-8 row (Bloch--Suslin + Murakami--Murakami)",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-b1-figure-8-row-theorem",
+    "papers/quantum-observable-universe/blocks/conj-depth-2-identification-bloch-suslin",
+    "papers/quantum-observable-universe/blocks/prop-borel-partial-resolution"
+  ],
+  "cites": [
+    "references/murakami-murakami2001",
+    "references/andersen-hansen2006",
+    "references/murakami2008-acta-vietnam"
+  ],
+  "text": "b1-figure-8-row-theorem-proof.md",
+  "provenance": "authored"
+}
