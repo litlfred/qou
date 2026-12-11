@@ -1,0 +1,49 @@
+# Two follow-ups: the law-H surface width from the bond range, and the radial part of α preformation
+
+**Date:** 2026-12-11 · **Beans:** `qou-usft`, `qou-fcct`, `qou-q0gw` · **Builds on:** PR #11341, `2026-12-05-one-radius-law-two-moments.md`
+**Owner (relayed 2026-12-04 23:26Z):** *"Have siblings pursue all leads and keep trying to derive."*
+Both probes preregistered in their own commits before code. Nothing is wired. AME2020 / NUBASE2020 are comparison only.
+
+## 1. σ for law H from structure — scope (a) negative
+
+Law H anchors the surface width to c(3) = q₀²: σ = 0.5879 λ̄_π = 0.831 fm. Four structural candidates
+([`surface_sigma_from_bond_range/`](../../computations/probes/surface_sigma_from_bond_range/PREREGISTRATION.md)):
+
+| candidate | σ/λ̄_π | vs anchor | c(3) | ³H/³He ΔE_C | mirror median |
+|---|---|---|---|---|---|
+| B1 ruled bond range, density e^{−2r/λ̄_π} | 1.000 | +70 % | 1.758 | −29.4 % | 13.6 % |
+| B2 amplitude read as density | 2.000 | +240 % | 3.210 | −61.3 % | 45.8 % |
+| B3 Yukawa amplitude squared | 0.408 | −31 % | 1.043 | +19.0 % | 17.8 % |
+| B4 FCC Voronoi cell | 0.375 | −36 % | 1.013 | +22.6 % | 19.5 % |
+| law H (anchored) | 0.588 | — | 1.232 | +0.8 % | 4.85 % |
+
+S1–S4 all held: no candidate is within 15 %, and B3 is the closest at −31 %. σ is not derived from the bond-range class,
+and c(3) = q₀² stays an anchor, not a prediction.
+
+**Post-hoc observation, not adopted.** √(σ_B1·σ_B3) = 0.639 is near the exact-energy anchor 0.630. That was seen after
+the run, it has no construction behind it, and it is recorded only so that a later agent does not present it as a finding.
+
+## 2. Radial ratio of α formation — the −0.21 dex
+
+Mang's zero-range amplitude gives S ∝ W_p·W_n·R_p(r_s)⁴·R_n(r_s)⁴. Protons are the same in ²¹⁰,²¹²,²¹⁴Po, so the κ-free
+ratio gains ρ = [R_{2g9/2}(r_s)/R_{3p1/2}(r_s)]⁴ (oscillator orbits, ħω from the equal-⟨r²⟩ ball at r₀ = c_fcc·λ̄_π:
+ħω = 7.30 MeV at A = 208, b = 2.385 fm). [`alpha_radial_overlap/`](../../computations/probes/alpha_radial_overlap/PREREGISTRATION.md)
+
+| matching radius r_s | ρ | ²¹²Po/²¹⁰Po | ²¹⁴Po/²¹⁰Po |
+|---|---|---|---|
+| (none, PR #11341) | 1 | −0.21 dex | −0.22 dex |
+| **R₀ = 6.94 fm (preregistered)** | 0.930 | −0.24 dex | −0.25 dex |
+| touching 8.81 fm (variant) | 1.895 | **+0.07 dex** | **+0.06 dex** |
+
+* **K1 failed, K2 failed** at the preregistered half-density radius: ρ < 1, and the gap widens slightly.
+* **K3 held:** at the touching radius the g9/2 particle pair outweighs the p1/2 hole pair, and both ratios land within 0.07 dex.
+* **Reading, not adopted.** The radial factor closes the −0.21 dex only if the formation amplitude is taken at the touching
+  radius. That is the usual channel radius in Mang-type calculations, but it was the variant here, not the preregistered
+  primary, so this is a lead and not a derivation. The next test is to fix the matching radius from structure, where the
+  α and daughter densities overlap at law H's half-density radii, and to preregister that before rerunning.
+* **κ absolute is not attempted.** Lovas et al. (Phys. Rep. 294, 1998) report that single-shell amplitudes underestimate
+  absolute widths by one to two orders of magnitude. A single-shell κ would repeat that known shortfall. Recorded as the
+  literature-first reason, scope (a).
+
+Oscillator orbits and ħω from the ball are the standard textbook construction (Bohr–Mottelson I), not a corpus object.
+The q-Bessel shells have no radial-node rule yet (PR #11336 D10), so a q-native version waits on that.
