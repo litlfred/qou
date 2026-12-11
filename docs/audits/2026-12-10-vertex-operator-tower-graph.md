@@ -74,3 +74,31 @@ split of H_n at generic q. Ring-first Lean would carry that split as a named hyp
 Constraints kept: the weights are quantum dimensions; nothing assumes that modes commute with each
 other or with 6j data; G = Aut^⊗(τ) is not pulled back to the aether; the Lean is ring-first (T2)
 and has no fractions.
+
+## Dec 11: the joining statement at every level, under one named hypothesis
+
+Lean: `QOU/QuantumObservableUniverses/VertexOperatorTowerStar.lean` (ring-first, no division, no
+sorry; axioms ⊆ {propext, Quot.sound}).
+
+The argument is the literature route made explicit. Write `f_λ` for the central idempotents of
+`H_{n+1}` and `e_μ` for a central idempotent of `H_n`.
+
+1. `pivot_on_block`: a pivot `α = a + bJ`, with `J` commuting with `H_n` and acting on the block
+   `e_μ f_λ` by `κ_{μλ}`, commutes with that block and acts on it by `Δ_{μλ} = a + bκ_{μλ}`.
+2. `block_pivot_inverse`: so `e_μ f_λ α⁻¹ = Δ_{μλ}⁻¹ e_μ f_λ`.
+3. `expect_central_commutes`: `E_n(f_λ)` commutes with all of `H_n` (bimodule property only).
+4. `edge_weight_exists`: under the named hypothesis `BlockCentreScalar` (a central element cut
+   down by `e_μ` is a scalar multiple of `e_μ`; Schur's lemma for the centre of a simple block),
+   `E_n(e_μ f_λ) = w_{μλ} e_μ`.
+5. `star_formula`: summing over `λ` with `Σ f_λ = 1` gives
+   `E_n(e_μ α⁻¹) = (Σ_λ Δ_{μλ}⁻¹ w_{μλ}) e_μ`.
+6. `edge_weight_trace`, `edge_weight_mul_markov`: if the trace is compatible (`τ ∘ E_n = τ`) and
+   takes the Markov values `τ(e_μ) = d_μ y_μ`, `τ(e_μ f_λ) = d_μ y_λ` (multiplicity-free
+   branching), then `w_{μλ} y_μ = y_λ`, so `w_{μλ} = y_λ / y_μ`.
+
+What stays assumed, all of it standard for the Hecke tower at generic `q` (Wenzl 1988;
+Goodman–de la Harpe–Jones 1989 §2.7–2.9): the split semisimple block decomposition
+(`BlockCentreScalar`, the `f_λ`), the conditional expectation as a trace-compatible bimodule map,
+and the Markov values on blocks. No value of `q` enters, and no measured value enters. With these
+hypotheses the conjecture's display is a theorem; promoting the block to a conditional proposition
+is a restatement and waits for the owner's card.

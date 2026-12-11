@@ -20,5 +20,15 @@ export default conjecture({
         "Lean would carry as a named hypothesis. Tracking: qou-vtg1. Audit: " +
         "docs/audits/2026-12-10-vertex-operator-tower-graph.md.",
     },
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body:
+        "General n proved conditionally in QOU.QuantumObservableUniverses.VertexOperatorTowerStar: " +
+        "star_formula gives E_n(e_mu alpha^-1) = (sum Delta^-1 w) e_mu, edge_weight_exists gives the weights " +
+        "under the named hypothesis BlockCentreScalar (Schur for the centre of a simple block), and " +
+        "edge_weight_mul_markov gives w y_mu = y_lambda from trace-compatible Markov values. Promotion to a " +
+        "conditional proposition waits for the owner's card. Audit section Dec 11.",
+    },
   ],
 });
