@@ -26,3 +26,7 @@ Exact route: the module already has an mpf seminormal builder (comment near line
 The three witnesses are produced from exact or certified matrices, with no npz float64 on the value path.
 
 Found by the qou-zxm2 runtime call count (2026-12-11, main 143504f39); see qou-zxm2 for the method.
+
+## Note (2026-12-11)
+
+The mpf route exists but is off by default: `QOU_H3A_MPF=1` in `computations/mass_at_3A_proper.py` (`_H3A_MPF`, `_q_pair`). Its comment says turning it on changes every value past digit ~16 for ~20 consumers and costs about 642x at dim 162 (beans qou-d8gq, qou-2tuv). Either the three cited producers set it per run, or seminormal entries are built over Q(q) (`_cached_seminormal` at a sympy Symbol). Both change cited values beyond digit 16, so the choice belongs to the steward.
