@@ -192,9 +192,6 @@
    ],
    "f1": [
     "limit-existence"
-   ],
-   "fMinus1": [
-    "limit-existence"
    ]
   },
   "QCalculus/GaroufalidisWheelerHypergeometric.lean": {
