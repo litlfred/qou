@@ -322,11 +322,11 @@ theorem farey_mediant_strict_between {a c : R} {b d : ℕ+}
   constructor
   · calc a * (((b : ℕ) : R) + ((d : ℕ) : R))
         = a * ((b : ℕ) : R) + a * ((d : ℕ) : R) := by ring
-      _ < a * ((b : ℕ) : R) + c * ((b : ℕ) : R) := add_lt_add_left hlt _
+      _ < a * ((b : ℕ) : R) + c * ((b : ℕ) : R) := add_lt_add_of_le_of_lt le_rfl hlt
       _ = (a + c) * ((b : ℕ) : R) := by ring
   · calc (a + c) * ((d : ℕ) : R)
         = a * ((d : ℕ) : R) + c * ((d : ℕ) : R) := by ring
-      _ < c * ((b : ℕ) : R) + c * ((d : ℕ) : R) := add_lt_add_right hlt _
+      _ < c * ((b : ℕ) : R) + c * ((d : ℕ) : R) := add_lt_add_of_lt_of_le hlt le_rfl
       _ = c * (((b : ℕ) : R) + ((d : ℕ) : R)) := by ring
 
 end GenericRing
@@ -966,7 +966,7 @@ theorem eudoxus_resolves_sternBrocot_one_third_sum :
       ¬ c.ContainsRatio 1 2 := by
   intro s₁₃ c
   have hcont69 : c.ContainsRatio 6 9 := by
-    simpa using divSlope_add_containsRatio 1 1 3 3
+    exact divSlope_add_containsRatio 1 1 3 3
   have hcont23 : c.ContainsRatio 2 3 := by
     constructor
     · intro p q hlow
@@ -1191,10 +1191,10 @@ noncomputable def surrealJet3 (c₁ c₀ cm1 : R) : ConwayLaurent R :=
 
 theorem ext_coeff {f g : ConwayLaurent R} (h : ∀ m : ℤ, coeff f m = coeff g m) : f = g := by
   ext1
-  exact Finsupp.ext h
+  exact LaurentPolynomial.ext h
 
 theorem mem_support_iff_coeff (f : ConwayLaurent R) (m : ℤ) :
-    m ∈ f.toLaurent.support ↔ coeff f m ≠ 0 :=
+    m ∈ f.toLaurent.coeff.support ↔ coeff f m ≠ 0 :=
   Finsupp.mem_support_iff
 
 theorem coeff_const (r : R) (m : ℤ) : coeff (const r) m = if 0 = m then r else 0 :=
@@ -1217,12 +1217,12 @@ theorem coeff_surrealJet3 (c₁ c₀ cm1 : R) (m : ℤ) :
       laurentCoeff (LaurentPolynomial.C cm1 * LaurentPolynomial.T (-1)) m = _
   rw [laurentCoeff_C_mul_T, laurentCoeff_C, laurentCoeff_C_mul_T]
 
-/-- Convolution formula for Laurent multiplication coefficients across `f.toLaurent.support`. -/
+/-- Convolution formula for Laurent multiplication coefficients across `f.toLaurent.coeff.support`. -/
 theorem coeff_mul_eq_sum_support (f g : ConwayLaurent R) (k : ℤ) :
-    coeff (f * g) k = ∑ i ∈ f.toLaurent.support, coeff f i * coeff g (k - i) := by
+    coeff (f * g) k = ∑ i ∈ f.toLaurent.coeff.support, coeff f i * coeff g (k - i) := by
   have hf : f.toLaurent =
-      ∑ i ∈ f.toLaurent.support, LaurentPolynomial.C (coeff f i) * LaurentPolynomial.T i := by
-    conv_lhs => rw [← Finsupp.sum_single f.toLaurent]
+      ∑ i ∈ f.toLaurent.coeff.support, LaurentPolynomial.C (coeff f i) * LaurentPolynomial.T i := by
+    conv_lhs => rw [← AddMonoidAlgebra.sum_coeff_single f.toLaurent]
     unfold Finsupp.sum
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [LaurentPolynomial.single_eq_C_mul_T]
@@ -1238,16 +1238,17 @@ theorem coeff_mul_eq_sum_support (f g : ConwayLaurent R) (k : ℤ) :
 
 /-- Conway leading exponent `ord_ω(f) ∈ ℤ` (`0` for `f = 0`, `max'(support)` for `f ≠ 0`). -/
 def ordw (f : ConwayLaurent R) : ℤ :=
-  if h : f.toLaurent.support.Nonempty then f.toLaurent.support.max' h else 0
+  if h : f.toLaurent.coeff.support.Nonempty then f.toLaurent.coeff.support.max' h else 0
 
 /-- Conway leading coefficient `lc(f) ∈ R` (`0` for `f = 0`, `coeff f (ordw f)` for `f ≠ 0`). -/
 def leadCoeff (f : ConwayLaurent R) : R :=
-  if h : f.toLaurent.support.Nonempty then coeff f (f.toLaurent.support.max' h) else 0
+  if h : f.toLaurent.coeff.support.Nonempty then coeff f (f.toLaurent.coeff.support.max' h) else 0
 
 theorem support_nonempty_iff {f : ConwayLaurent R} :
-    f.toLaurent.support.Nonempty ↔ f ≠ 0 := by
+    f.toLaurent.coeff.support.Nonempty ↔ f ≠ 0 := by
   rw [Finsupp.support_nonempty_iff]
-  exact ⟨fun h h0 => h (by rw [h0]; rfl), fun h h0 => h (by ext1; exact h0)⟩
+  exact ⟨fun h h0 => h (by rw [h0]; rfl),
+    fun h h0 => h (by ext1; exact LaurentPolynomial.ext fun m => by rw [h0]; rfl)⟩
 
 @[simp]
 theorem leadCoeff_zero : leadCoeff (0 : ConwayLaurent R) = 0 := by
@@ -1256,27 +1257,27 @@ theorem leadCoeff_zero : leadCoeff (0 : ConwayLaurent R) = 0 := by
 
 theorem leadCoeff_eq_coeff_ordw {f : ConwayLaurent R} (hf : f ≠ 0) :
     leadCoeff f = coeff f (ordw f) := by
-  have hne : f.toLaurent.support.Nonempty := support_nonempty_iff.mpr hf
+  have hne : f.toLaurent.coeff.support.Nonempty := support_nonempty_iff.mpr hf
   unfold leadCoeff ordw
   rw [dif_pos hne, dif_pos hne]
 
 theorem leadCoeff_ne_zero_of_ne_zero {f : ConwayLaurent R} (hf : f ≠ 0) :
     leadCoeff f ≠ 0 := by
-  have hne : f.toLaurent.support.Nonempty := support_nonempty_iff.mpr hf
+  have hne : f.toLaurent.coeff.support.Nonempty := support_nonempty_iff.mpr hf
   unfold leadCoeff
   rw [dif_pos hne]
   exact (mem_support_iff_coeff f _).mp (Finset.max'_mem _ hne)
 
 theorem leadCoeff_neg (f : ConwayLaurent R) : leadCoeff (-f) = -leadCoeff f := by
   unfold leadCoeff
-  have hsup : (-f).toLaurent.support = f.toLaurent.support := Finsupp.support_neg f.toLaurent
-  by_cases h : f.toLaurent.support.Nonempty
-  · have h' : (-f).toLaurent.support.Nonempty := hsup.symm ▸ h
+  have hsup : (-f).toLaurent.coeff.support = f.toLaurent.coeff.support := Finsupp.support_neg f.toLaurent.coeff
+  by_cases h : f.toLaurent.coeff.support.Nonempty
+  · have h' : (-f).toLaurent.coeff.support.Nonempty := hsup.symm ▸ h
     rw [dif_pos h', dif_pos h]
-    have hmax : (-f).toLaurent.support.max' h' = f.toLaurent.support.max' h := by
+    have hmax : (-f).toLaurent.coeff.support.max' h' = f.toLaurent.coeff.support.max' h := by
       congr 1
     rw [hmax, coeff_neg]
-  · have h' : ¬ (-f).toLaurent.support.Nonempty := fun hn => h (hsup ▸ hn)
+  · have h' : ¬ (-f).toLaurent.coeff.support.Nonempty := fun hn => h (hsup ▸ hn)
     rw [dif_neg h', dif_neg h, neg_zero]
 
 /-- **Top-Grade Identification Lemma (`ordw_and_leadCoeff_of_top`):**
@@ -1285,9 +1286,9 @@ Whenever `coeff f m ≠ 0` and every grade `k > m` vanishes, `ordw f = m` and
 theorem ordw_and_leadCoeff_of_top {f : ConwayLaurent R} {m : ℤ}
     (hm : coeff f m ≠ 0) (htop : ∀ k : ℤ, m < k → coeff f k = 0) :
     ordw f = m ∧ leadCoeff f = coeff f m := by
-  have hmem : m ∈ f.toLaurent.support := (mem_support_iff_coeff f m).mpr hm
-  have hne : f.toLaurent.support.Nonempty := ⟨m, hmem⟩
-  have hmax : f.toLaurent.support.max' hne = m := by
+  have hmem : m ∈ f.toLaurent.coeff.support := (mem_support_iff_coeff f m).mpr hm
+  have hne : f.toLaurent.coeff.support.Nonempty := ⟨m, hmem⟩
+  have hmax : f.toLaurent.coeff.support.max' hne = m := by
     apply le_antisymm
     · refine Finset.max'_le _ _ _ fun k hk => ?_
       by_contra hlt
@@ -1299,12 +1300,12 @@ theorem ordw_and_leadCoeff_of_top {f : ConwayLaurent R} {m : ℤ}
 
 theorem coeff_eq_zero_of_ordw_lt {f : ConwayLaurent R} (hf : f ≠ 0) {k : ℤ}
     (hk : ordw f < k) : coeff f k = 0 := by
-  have hne : f.toLaurent.support.Nonempty := support_nonempty_iff.mpr hf
+  have hne : f.toLaurent.coeff.support.Nonempty := support_nonempty_iff.mpr hf
   unfold ordw at hk
   rw [dif_pos hne] at hk
   by_contra hnz
-  have hmem : k ∈ f.toLaurent.support := (mem_support_iff_coeff f k).mpr hnz
-  have hle := Finset.le_max' f.toLaurent.support k hmem
+  have hmem : k ∈ f.toLaurent.coeff.support := (mem_support_iff_coeff f k).mpr hnz
+  have hle := Finset.le_max' f.toLaurent.coeff.support k hmem
   omega
 
 end RingStructure
@@ -1391,7 +1392,7 @@ theorem ordw_mul_and_leadCoeff_mul {f g : ConwayLaurent R} (hf : f ≠ 0) (hg : 
     exact leadCoeff_ne_zero_of_ne_zero hg
   have htop_val : coeff (f * g) (ordw f + ordw g) = coeff f (ordw f) * coeff g (ordw g) := by
     rw [coeff_mul_eq_sum_support]
-    have hmem : ordw f ∈ f.toLaurent.support := (mem_support_iff_coeff f _).mpr hcf_nz
+    have hmem : ordw f ∈ f.toLaurent.coeff.support := (mem_support_iff_coeff f _).mpr hcf_nz
     rw [Finset.sum_eq_single (ordw f)]
     · simp
     · intro i hi hne_i
@@ -1471,7 +1472,7 @@ instance : IsOrderedAddMonoid (ConwayLaurent R) where
     rcases hab with rfl | hab'
     · exact Or.inl rfl
     · right
-      have heq : (c + b) - (c + a) = b - a := by ring
+      have heq : (b + c) - (a + c) = b - a := by ring
       rwa [heq]
 
 instance : ZeroLEOneClass (ConwayLaurent R) where

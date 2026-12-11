@@ -92,7 +92,7 @@ def algebraicResidueLM : LaurentPolynomial R →ₗ[R] R where
   toFun := algebraicResidue
   map_add' f g := laurentCoeff_add f g (-1)
   map_smul' r f := by
-    change (r • f) (-1) = r * f (-1)
+    change (r • f).coeff (-1) = r * f.coeff (-1)
     simp [smul_eq_mul]
 
 /-- Exact agreement between `algebraicResidue` and `FormalLaurentResidue.fresidue`. -/
@@ -161,11 +161,11 @@ theorem constantTerm_eq_algebraicResidue_mul_T_neg_one (f : LaurentPolynomial R)
 
 /-- Homogeneous Euler operator `ϑ_z = z d/dz` on `LaurentPolynomial R`, acting by `z^k ↦ k z^k`. -/
 noncomputable def eulerTheta (f : LaurentPolynomial R) : LaurentPolynomial R :=
-  f.sum fun k c => C ((k : R) * c) * T k
+  f.coeff.sum fun k c => C ((k : R) * c) * T k
 
 /-- Formal Laurent derivative `d/dz` on `LaurentPolynomial R`, acting by `z^k ↦ k z^{k-1}`. -/
 noncomputable def laurentDeriv (f : LaurentPolynomial R) : LaurentPolynomial R :=
-  f.sum fun k c => C ((k : R) * c) * T (k - 1)
+  f.coeff.sum fun k c => C ((k : R) * c) * T (k - 1)
 
 @[simp]
 theorem eulerTheta_zero : eulerTheta (0 : LaurentPolynomial R) = 0 :=
@@ -215,7 +215,7 @@ theorem eulerTheta_one : eulerTheta (1 : LaurentPolynomial R) = 0 := by
 theorem eulerTheta_C_mul (r : R) (f : LaurentPolynomial R) :
     eulerTheta (C r * f) = C r * eulerTheta f := by
   classical
-  induction f using Finsupp.induction_linear with
+  induction f using AddMonoidAlgebra.induction_linear with
   | zero => simp
   | add g h ihg ihh => rw [mul_add, eulerTheta_add, eulerTheta_add, ihg, ihh, mul_add]
   | single k s =>
@@ -240,7 +240,7 @@ theorem eulerTheta_sub (f g : LaurentPolynomial R) :
 theorem eulerTheta_eq_laurentDeriv_mul_T (f : LaurentPolynomial R) :
     eulerTheta f = laurentDeriv f * T 1 := by
   classical
-  induction f using Finsupp.induction_linear with
+  induction f using AddMonoidAlgebra.induction_linear with
   | zero => simp
   | add g h ihg ihh => rw [eulerTheta_add, laurentDeriv_add, add_mul, ihg, ihh]
   | single k s =>
@@ -256,7 +256,7 @@ theorem laurentDeriv_eq_eulerTheta_mul_T_neg_one (f : LaurentPolynomial R) :
 theorem laurentCoeff_eulerTheta (f : LaurentPolynomial R) (m : ℤ) :
     laurentCoeff (eulerTheta f) m = (m : R) * laurentCoeff f m := by
   classical
-  induction f using Finsupp.induction_linear with
+  induction f using AddMonoidAlgebra.induction_linear with
   | zero => simp
   | add g h ihg ihh =>
     rw [eulerTheta_add, laurentCoeff_add, laurentCoeff_add, ihg, ihh, mul_add]
@@ -294,13 +294,13 @@ theorem algebraicResidue_laurentDeriv_eq_zero (f : LaurentPolynomial R) :
 theorem eulerTheta_mul (f g : LaurentPolynomial R) :
     eulerTheta (f * g) = eulerTheta f * g + f * eulerTheta g := by
   classical
-  induction f using Finsupp.induction_linear with
+  induction f using AddMonoidAlgebra.induction_linear with
   | zero => simp
   | add f₁ f₂ ih₁ ih₂ =>
     rw [add_mul, eulerTheta_add, eulerTheta_add, ih₁, ih₂]
     ring
   | single a r =>
-    induction g using Finsupp.induction_linear with
+    induction g using AddMonoidAlgebra.induction_linear with
     | zero => simp
     | add g₁ g₂ jh₁ jh₂ =>
       rw [mul_add, eulerTheta_add, eulerTheta_add, jh₁, jh₂]
