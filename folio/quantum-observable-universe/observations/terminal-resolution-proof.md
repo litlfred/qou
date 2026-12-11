@@ -1,3 +1,5 @@
+The idea is that both nucleon masses are linear in the two dressed quark masses, with coefficients built from the two crossing weights. The cross term $\mathcal{S}_{\mathfrak{u}\mathfrak{d}}$ enters both nucleons twice, so it cancels in the difference, which gives (i). For (ii), a linear map of the plane is a bijection exactly when its determinant is invertible, and here the determinant is $3\kappa^2$.
+
 Write $w_+ = q^3/(q^2+1)$ and $w_- = q^{-1}/(q^2+1)$ for the two crossing weights of the [pair Skein mass formula](#lem:pair-skein-mass-formula), so that $\mathcal{S}_{ab} = w_+\mu_a + w_-\mu_b$ and $w_+ + w_- = \kappa$. Substituting into the two nucleon sums gives
 
 $$
@@ -29,3 +31,5 @@ $$
 $$
 
 Substituting these into the linear form returns $(m_p, m_n)$, and substituting the linear form into these returns $(\mu_{\mathfrak{u}}, \mu_{\mathfrak{d}})$, so the map is a bijection. Both parts are identities in $q$; no value of $q$ and no measured mass is used. $\square$
+
+In Lean, `QOU.MassTheory.PairSkeinNucleon` proves (i) as `neutron_sub_proton`, the linear forms as `proton_linear` and `neutron_linear`, the determinant as `det_eq`, the inverse formulas as `up_eq` and `down_eq`, and the bijection as `injective` and `surjective`, collected in `terminal_resolution`, over any field.

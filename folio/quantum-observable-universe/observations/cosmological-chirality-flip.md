@@ -22,7 +22,7 @@ The Hopf algebra becomes cocommutative. The [quantum Planck constant](#def:aethe
 This requires a category of QOU degenerations $\mathbf{QOU}_{\mathrm{deg}}$ with morphisms preserving structure while selectively degrading axioms:
 
 - The **initial object** represents the Big Bang ($q = \infty$, degenerate Frobenius form).
-- The **terminal object** is [Bring's surface](#thm:descartes) ($q = 1$).
+- The **terminal object** is [Bring's surface](#thm:descartes) ($q = 1$); even in $\mathbf{C}_{-6}$ its terminality is conditional on the existence of the Bring QOU ([Bring's surface as a QOU](#rem:brings-is-qou-passage)) and on the lifting hypothesis of the theorem.
 - The **observable era** is the full subcategory with $1 < q < \infty$.
 
 **The :refterm[aeon boundary]{#aeon-boundary}.**

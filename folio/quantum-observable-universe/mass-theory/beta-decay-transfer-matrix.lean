@@ -121,10 +121,13 @@ theorem beta_decay_vanishes_classical :
   unfold Delta_beta T_mix T_nn tm TM.sub
   refine ⟨by norm_num, by norm_num⟩
 
-/-- The Markov-traced volume from a transfer matrix. -/
+/-- The Markov-traced volume from a transfer matrix: `z · a + b` with
+    `(a, b) = (a₂₁, a₂₂)`, the second row (the readout of
+    `thm:markov-trace-factorization`; corrected 2026-12-11 from the first
+    column, which reads the chain with one extra crossing). -/
 -- Ref: [leitner2026] §6/beta-decay-transfer-matrix
 def TM.tracedVolume (M : TM R) (z : R) : R :=
-  z * M.a₁₁ + M.a₂₁
+  z * M.a₂₁ + M.a₂₂
 
 -- ═══════════════════════════════════════════════════════════════════
 -- Witness-backed numeric verification at q = 1.110

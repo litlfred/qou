@@ -1761,6 +1761,21 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "Lean (OneLoopPrefactorInvariance) proves the structural parts: exponent normalisation invariance, k-constancy iff p=-1/2, k^2=1/2 from the saddle hypotheses, vdv algebra. The proposition also asserts measurements (17-digit agreement), cited DGLZ/van der Veen content and analytic asymptotics that no Lean can back."
+      },
+      {
+        "field_hash": {
+          "md": "825805b40701",
+          "ts": "7b752c9ddef4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rv-vol4a-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:34:13.106Z",
+        "reviewed_sha": "51955dbf0c73e5d987b56e22501174a8d663541e",
+        "evidence": "Items 1-4 (one-loop-prefactor-provenance.md) = conjuncts of lean/QOU/Transcendental/MathlibExt/OneLoopPrefactorProvenance.lean one_loop_prefactor_provenance (twoPointExponent def matches p_12; item 3 saddle formulas are explicit hypotheses with k=c*sqrt(|cot|/2); item 4 theta in (pi/2,pi)); Lean item 1 is more general (A,c ≠0). Compiled, axioms standard. Proof explains cancellation of the Hessian and the one-variable saddle; no numerics. Literature/van der Veen/Whitehead material moved to rem:one-loop-prefactor-provenance-context."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2392,5 +2407,5 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T19:32:10.509Z"
+  "updated_at": "2026-12-11T15:34:13.106Z"
 }

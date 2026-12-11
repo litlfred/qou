@@ -1,0 +1,87 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0608",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Few shared contract cores, extended rather than re-invented; the agent/human contract is almost schema-free markdown and everything else enriches it",
+  "decides": "Few shared contract cores, extended rather than re-invented; the agent/human contract is almost schema-free markdown and everything else enriches it",
+  "statement": "Few shared contract cores, extended rather than re-invented; the agent/human contract is almost schema-free markdown and everything else enriches it.",
+  "topics": [
+    "decision-cards"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "A. Few shared cores, extend",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L745",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L745",
+      "quote": "A. Few shared cores, extend … for default, baisc agent/human IO discussion contract should be alsmost scheam freee (e.g. markdown)... everyintn enriches … system-system does scheam contracts do need to have markdown. system-agentic should follow himan-agentic pattern. markdwon + enrichment"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 745"
+    }
+  ],
+  "summary": "Few shared contract cores, extended rather than re-invented; the agent/human contract is almost schema-free markdown and everything else enriches it",
+  "createdAt": "2026-12-04",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L745",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

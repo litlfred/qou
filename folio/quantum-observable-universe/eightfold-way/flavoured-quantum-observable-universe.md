@@ -20,8 +20,8 @@ is kept unchanged for the fundamental $V$.*
 > they count colour monomials when read on $W$ itself.
 
 **Why each clause is there.** At the level of a fibre of dimension $n$, the volume constraint
-$\Lambda^3 W \cong \mathbf{1}$ forces $n = 3$, exactly as $\Lambda^2 V \cong \mathbf{1}$ forces
-$\dim V = 2$; the two constraints cannot hold on one fibre, so $V$ and $W$ are different
+$\Lambda^3 W \cong \mathbf{1}$ is consistent only with $n = 3$ under the classical count, as $\Lambda^2 V \cong \mathbf{1}$ is
+with $\dim V = 2$ (for $V$ the rank is carried by :refterm[N46]{#named-choice-n46}, for $W$ by the datum :refterm[N34]{#named-choice-n34}); the two constraints cannot hold on one fibre, so $V$ and $W$ are different
 objects. The constraint alone is not enough: inside the fibre's own category the spin-$1$
 object $\mathrm{Sym}^2 V$ is, at $q = 1$, three-dimensional with $\Lambda^3 \cong \mathbf{1}$, but it is
 self-dual and yields $\mathrm{SO}(3)$, not $\mathrm{SU}(3)$. Clause 3 excludes it, and since
