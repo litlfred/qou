@@ -803,6 +803,16 @@
    "pr": "#11549",
    "reason": "Hermite–Hadamard telescoping bounds over a strictly ordered field, with step L/N and midpoint/trapezoid weights 1/2 inside the inequalities. Ordered-field inequality: the statement divides by literals or by N inside an order relation over a strictly ordered field; a strictly ordered comm ring in which these are units is already a field (same grade as OqSU2BudgetSign)."
   },
+  "QOU/Core/CoordinationBulkCriterion.lean": {
+   "field-class": 4,
+   "pr": "base-ring drain 2026-12-11 (bean qou-stm1)",
+   "reason": "Hand-reviewed 2026-12-11 (field-bound by statement): the dominance statements quantify over every ε > 0 and need an A with ε^q·A > c, which fails in a non-Archimedean ordered ring (ℤ[x] with x a positive infinitesimal, ε = x, c = 1) and holds in every ordered field (A = 2c/ε^q); [Archimedean] would drop the non-Archimedean ordered fields (surreals). So they need an ordered field."
+  },
+  "QOU/Core/CoordinationSurfaceDeficit.lean": {
+   "field-class": 1,
+   "pr": "base-ring drain 2026-12-11 (bean qou-stm1)",
+   "reason": "Hand-reviewed 2026-12-11 (field-bound by statement): the dominance statements quantify over every ε > 0 and need an A with ε^q·A > c, which fails in a non-Archimedean ordered ring (ℤ[x] with x a positive infinitesimal, ε = x, c = 1) and holds in every ordered field (A = 2c/ε^q); [Archimedean] would drop the non-Archimedean ordered fields (surreals). So they need an ordered field."
+  },
   "QOU/Core/CutApply.lean": {
    "field-class": 1,
    "pr": "cut-apply",
