@@ -49,7 +49,7 @@ cut `expStep x`. -/
 theorem exp_eq_value (x : ℚ) : Real.exp x = value (expStep x) := by
   have hs : HasSum (fun n => (x : ℝ) ^ n / n.factorial) (Real.exp x) := by
     rw [Real.exp_eq_exp_ℝ]
-    exact NormedSpace.expSeries_div_hasSum_exp ℝ (x : ℝ)
+    exact NormedSpace.expSeries_div_hasSum_exp (x : ℝ)
   have h1 := hs.tendsto_sum_nat
   have h2 := tendsto_realise (expStep x)
   have h3 : (fun n => ((expStep x).realStage n : ℝ)) =

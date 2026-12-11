@@ -24,7 +24,7 @@ attribute [local instance] Matrix.linftyOpNormedRing Matrix.linftyOpNormedAlgebr
 
 /-- `exp(iπ M)`. -/
 def expi {L : Type*} [Fintype L] [DecidableEq L] (M : EndL L) : EndL L :=
-  NormedSpace.exp ℂ (((Real.pi : ℂ) * Complex.I) • M)
+  NormedSpace.exp (((Real.pi : ℂ) * Complex.I) • M)
 
 theorem expi_add {L : Type*} [Fintype L] [DecidableEq L] {M N : EndL L} (h : Commute M N) :
     expi (M + N) = expi M * expi N := by
@@ -43,7 +43,7 @@ theorem expi_neg_mul_expi {L : Type*} [Fintype L] [DecidableEq L] (M : EndL L) :
 
 theorem commute_expi {L : Type*} [Fintype L] [DecidableEq L] {X M : EndL L} (h : Commute X M) :
     Commute X (expi M) :=
-  Commute.exp_right ℂ (h.smul_right _)
+  Commute.exp_right (h.smul_right _)
 
 variable (c : ℂ)
 

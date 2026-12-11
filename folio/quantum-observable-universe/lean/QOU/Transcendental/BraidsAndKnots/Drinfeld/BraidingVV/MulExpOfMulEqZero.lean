@@ -25,7 +25,7 @@ variable {m L : Type*} [Fintype L] [DecidableEq L]
 
 /-- If `A * D = 0` then `A * exp D = A`. -/
 theorem mul_exp_of_mul_eq_zero (A : Matrix m (L → Fin 2) ℂ) (D : EndL L) (h : A * D = 0) :
-    A * NormedSpace.exp ℂ D = A := by
+    A * NormedSpace.exp D = A := by
   have hpow : ∀ n : ℕ, A * D ^ (n + 1) = 0 := fun n => by
     rw [pow_succ', ← Matrix.mul_assoc, h, Matrix.zero_mul]
   let g : EndL L →+ Matrix m (L → Fin 2) ℂ :=

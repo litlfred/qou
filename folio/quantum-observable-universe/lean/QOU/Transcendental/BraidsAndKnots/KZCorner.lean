@@ -41,7 +41,7 @@ theorem cpowA_neg_mul_cpowA (X : R) (z : ℂ) : cpowA (-X) z * cpowA X z = 1 := 
 
 omit [CompleteSpace R] in
 theorem commute_cpowA {X Z : R} (h : Commute X Z) (z : ℂ) : Commute (cpowA X z) Z :=
-  (h.smul_left _).exp_left ℂ
+  (h.smul_left _).exp_left
 
 /-- `z ↦ z^X C z^{−X}` satisfies `z Φ' = [X, Φ]` on the slit plane. -/
 theorem hasDerivAt_conj (X C : R) {z : ℂ} (hz : z ∈ Complex.slitPlane) :

@@ -179,7 +179,7 @@ theorem twist_closure_eq (V : C) :
   have key : (β_ Vᘁ V).hom ≫ (β_ V Vᘁ).hom ≫ (Vᘁ ◁ twist V) ≫ ε_ V Vᘁ
       = (Vᘁ ◁ inv (twist V)) ≫ ε_ V Vᘁ := by
     have := congrArg (fun k => (Vᘁ ◁ inv (twist V)) ≫ k) hbal
-    simp only at this
+    (try simp only at this)
     rw [← this, reassoc_of% hcomm]
     rw [← whiskerLeft_comp_assoc, IsIso.inv_hom_id, whiskerLeft_id, id_comp]
   rw [braiding_naturality_left_assoc, braiding_inv_naturality_left_assoc]
@@ -249,7 +249,12 @@ theorem ribbon_hecke_qDim_eq_qint_two (V : C) (q d : k) (hV : 𝟙 V ≠ 0) (hq 
   have h0 : (q - q⁻¹) * d - (q ^ 2 - (q ^ 2)⁻¹) = 0 := by
     have h' := sub_eq_zero.mpr h
     rw [← sub_smul] at h'
-    exact (smul_eq_zero.mp h').resolve_right hV
+    rcases eq_or_ne ((q - q⁻¹) * d - (q ^ 2 - (q ^ 2)⁻¹)) 0 with hx | hx
+    · exact hx
+    · exfalso
+      apply hV
+      have := congrArg (fun f => ((q - q⁻¹) * d - (q ^ 2 - (q ^ 2)⁻¹))⁻¹ • f) h'
+      simpa [smul_smul, inv_mul_cancel₀ hx] using this
   apply mul_left_cancel₀ hq
   linear_combination h0
 

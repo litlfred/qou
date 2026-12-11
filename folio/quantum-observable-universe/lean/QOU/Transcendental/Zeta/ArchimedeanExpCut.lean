@@ -79,7 +79,7 @@ theorem exp_mem_dpCut (x : ℝ) (n₀ : ℕ) (hx : 2 * |x| ≤ n₀ + 2) :
     (dpCut (fun _ => (1 : ℝ)) 1 x (fun _ => by simp) n₀ hx).Contains (Real.exp x) ∧
       (dpCut (fun _ => (1 : ℝ)) 1 x (fun _ => by simp) n₀ hx).Located := by
   refine ⟨dpCut_contains_of_hasSum _ _ _ _ _ _ ?_, located_dpCut _ _ _ _ _ _⟩
-  have h := NormedSpace.expSeries_div_hasSum_exp ℝ x
+  have h := NormedSpace.expSeries_div_hasSum_exp x
   rw [← Real.exp_eq_exp_ℝ] at h
   simpa using h
 

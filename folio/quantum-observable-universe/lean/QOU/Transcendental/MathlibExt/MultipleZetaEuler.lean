@@ -41,14 +41,14 @@ theorem hasSum_telescope (n : ℕ) :
   simp only [sum_telescope]
   have hS : Tendsto (fun K : ℕ => ∑ i ∈ range (n + 1), 1 / ((K : ℝ) + i + 1)) atTop (𝓝 0) := by
     have := tendsto_finset_sum (range (n + 1)) fun (i : ℕ) _ =>
-      (tendsto_one_div_add_atTop_nhds_zero_nat.comp (tendsto_add_atTop_nat i))
+      ((tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).comp (tendsto_add_atTop_nat i))
     simpa [Function.comp_def, Nat.cast_add] using this
   simpa using (tendsto_const_nhds.sub hS).div_const (((n : ℝ) + 1) ^ 2)
 
 /-- Grouping a double series of `ℝ≥0∞` by antidiagonals. -/
 theorem tsum_prod_eq_tsum_antidiagonal (F : ℕ × ℕ → ℝ≥0∞) :
     ∑' p, F p = ∑' j, ∑ p ∈ antidiagonal j, F p := by
-  rw [← (Finset.sigmaAntidiagonalEquivProd (A := ℕ)).tsum_eq, ENNReal.tsum_sigma']
+  rw [← (Finset.HasAntidiagonal.sigmaAntidiagonalEquivProd (A := ℕ)).tsum_eq, ENNReal.tsum_sigma']
   congr 1
   funext j
   exact Finset.tsum_subtype (antidiagonal j) F

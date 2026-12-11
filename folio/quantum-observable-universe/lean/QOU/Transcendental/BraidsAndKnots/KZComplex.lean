@@ -35,6 +35,11 @@ open Set Finset QOU.KZ.FuchsianFormal QOU.KZ.FuchsianConvergence QOU.KZ.Fuchsian
 
 variable {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] [CompleteSpace R]
 
+/-- Mathlib's `NormedSpace.exp` API now takes a `ℚ`-normed-algebra structure; it is the
+restriction of scalars from `ℂ`. -/
+noncomputable local instance (priority := 10) normedAlgebraRatOfC1 : NormedAlgebra ℚ R :=
+  NormedAlgebra.restrictScalars ℚ ℂ R
+
 /-- The sum `H(z) = ∑ z^k H_k` for complex `z`. -/
 noncomputable def cseries (H : ℕ → R) (z : ℂ) : R := ∑' k, z ^ k • H k
 
@@ -141,13 +146,13 @@ theorem gauge_cseries {M H : ℕ → R} {r : ℝ} (hbM : BoundedOn M r) (hbH : B
   rw [natCast_mul_eq_csmul n (H n), smul_smul, mul_comm]
 
 /-- `z^A = exp(log z · A)` with the principal logarithm. -/
-noncomputable def cpowA (A : R) (z : ℂ) : R := NormedSpace.exp ℂ (Complex.log z • A)
+noncomputable def cpowA (A : R) (z : ℂ) : R := NormedSpace.exp (Complex.log z • A)
 
 theorem hasDerivAt_cpowA (A : R) {z : ℂ} (hz : z ∈ Complex.slitPlane) :
     HasDerivAt (cpowA A) (z⁻¹ • (A * cpowA A z)) z :=
   (hasDerivAt_exp_smul_const' (𝕂 := ℂ) A (Complex.log z)).scomp z (Complex.hasDerivAt_log hz)
 
-theorem isUnit_cpowA (A : R) (z : ℂ) : IsUnit (cpowA A z) := NormedSpace.isUnit_exp ℂ _
+theorem isUnit_cpowA (A : R) (z : ℂ) : IsUnit (cpowA A z) := NormedSpace.isUnit_exp _
 
 /-- **The complex local solution** `G(z) = H(z) z^A` on the slit disc. -/
 theorem hasDerivAt_csolution {M H : ℕ → R} {r : ℝ} (hbM : BoundedOn M r) (hbH : BoundedOn H r)
@@ -207,7 +212,8 @@ theorem isKZSolOn_G₀ (A B : R) (H : ℕ → R) (h0 : H 0 = 1) (hH : IsFormalGa
     intro h; rw [sub_eq_zero] at h; rw [← h, norm_one] at hz1; exact lt_irrefl _ hz1
   have h2 : (z - 1) ≠ 0 := by rw [← neg_sub]; exact neg_ne_zero.2 h1
   unfold G₀
-  convert h using 1
+  refine h.congr_deriv ?_
+  symm
   rw [cseries_kzM0 A B hz1, ← smul_mul_assoc]
   congr 1
   unfold kzΩ
@@ -224,7 +230,8 @@ theorem isKZSolOn_G₁ (A B : R) (H : ℕ → R) (h0 : H 0 = 1) (hH : IsFormalGa
     simpa using (hasDerivAt_id z).const_sub (1 : ℂ)
   have h := hw.scomp z hc
   unfold G₁
-  convert h using 1
+  refine h.congr_deriv ?_
+  symm
   rw [neg_one_smul, ← neg_mul]
   congr 1
   unfold kzΩ

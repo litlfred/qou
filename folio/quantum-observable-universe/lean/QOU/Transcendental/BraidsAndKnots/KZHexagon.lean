@@ -272,7 +272,7 @@ end Geometry
 section Hexagon
 
 /-- `e^{−iπX}`. -/
-noncomputable def eπ (X : R) : R := NormedSpace.exp ℂ ((-(Real.pi * Complex.I)) • X)
+noncomputable def eπ (X : R) : R := NormedSpace.exp ((-(Real.pi * Complex.I)) • X)
 
 omit [CompleteSpace R] in
 theorem hasDerivAt_kzΩ (A B : R) {z : ℂ} (hz0 : z ≠ 0) (hz1 : z - 1 ≠ 0) :

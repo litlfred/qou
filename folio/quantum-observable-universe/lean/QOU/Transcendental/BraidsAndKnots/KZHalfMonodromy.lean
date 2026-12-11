@@ -163,7 +163,7 @@ theorem log_neg_div {z : ℂ} (hz : 0 < z.im) :
 
 theorem cpowA_neg_div (A : R) {z : ℂ} (hz : 0 < z.im) :
     cpowA A (-z / (1 - z)) =
-      cpowA (-A) (1 - z) * (cpowA A z * NormedSpace.exp ℂ ((-(Real.pi * Complex.I)) • A)) := by
+      cpowA (-A) (1 - z) * (cpowA A z * NormedSpace.exp ((-(Real.pi * Complex.I)) • A)) := by
   have hc : ∀ a b : ℂ, Commute (a • A) (b • A) := fun a b =>
     ((Commute.refl A).smul_left a).smul_right b
   unfold cpowA
@@ -239,8 +239,8 @@ theorem half_monodromy (A B : R)
     (H₀ H : ℕ → R) (h₀ : H₀ 0 = 1) (hH₀ : IsFormalGauge (kzM0 A B) H₀)
     (h0 : H 0 = 1) (hH : IsFormalGauge (kzM0 A (-A - B)) H) :
     EqOn (fun z => G₁ A H (rho (rho z)))
-      (fun z => G₀ A H₀ z * NormedSpace.exp ℂ ((-(Real.pi * Complex.I)) • A)) T := by
-  set E := NormedSpace.exp ℂ ((-(Real.pi * Complex.I)) • A) with hE
+      (fun z => G₀ A H₀ z * NormedSpace.exp ((-(Real.pi * Complex.I)) • A)) T := by
+  set E := NormedSpace.exp ((-(Real.pi * Complex.I)) • A) with hE
   set K : ℂ → R := fun z => cseries H (-z / (1 - z)) * cpowA (-A) (1 - z) with hK
   set M : ℂ → R := fun z => A + (z * (z - 1)⁻¹) • B with hM
   have hbH := boundedOn_kz_solution A (-A - B) H h0 hH
@@ -301,7 +301,7 @@ theorem half_monodromy (A B : R)
     have hP := (hasDerivAt_cpowA A hslit).mul_const E
     have hKd := (hKan z hzB).differentiableAt.hasDerivAt
     have hu := (hKd.mul hP).unique hX'
-    have hunit : IsUnit (cpowA A z * E) := (isUnit_cpowA A z).mul (NormedSpace.isUnit_exp ℂ _)
+    have hunit : IsUnit (cpowA A z * E) := (isUnit_cpowA A z).mul (NormedSpace.isUnit_exp _)
     have hzΩ : z • kzΩ A B z = M z := by
       simp only [kzΩ, hM, smul_add, smul_smul, mul_inv_cancel₀ hz0, one_smul]
     rw [← hunit.mul_left_eq_zero]

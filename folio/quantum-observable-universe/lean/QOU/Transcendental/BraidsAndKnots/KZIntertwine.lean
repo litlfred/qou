@@ -115,7 +115,7 @@ theorem Φ_intertwine (A B : Matrix ι ι ℂ) (A' B' : Matrix ι' ι' ℂ) (T :
 /-- **`exp` intertwines.** If `T A = A' T` then `T e^{A} = e^{A'} T`. -/
 theorem exp_intertwine (A : Matrix ι ι ℂ) (A' : Matrix ι' ι' ℂ) (T : Matrix ι' ι ℂ)
     (hT : T * A = A' * T) :
-    T * NormedSpace.exp ℂ A = NormedSpace.exp ℂ A' * T := by
+    T * NormedSpace.exp A = NormedSpace.exp A' * T := by
   have hpow : ∀ n : ℕ, T * A ^ n = A' ^ n * T := by
     intro n
     induction n with

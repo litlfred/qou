@@ -27,10 +27,10 @@ section Banach
 variable {R : Type*} [NormedRing R] [NormedAlgebra ℝ R] [CompleteSpace R]
 
 /-- `‖e^x − 1‖ ≤ e^{‖x‖} − 1`. -/
-theorem norm_exp_sub_one_le (x : R) : ‖NormedSpace.exp ℝ x - 1‖ ≤ Real.exp ‖x‖ - 1 := by
+theorem norm_exp_sub_one_le (x : R) : ‖NormedSpace.exp x - 1‖ ≤ Real.exp ‖x‖ - 1 := by
   have hs := NormedSpace.expSeries_summable' (𝕂 := ℝ) x
   have hr := Real.summable_pow_div_factorial ‖x‖
-  have e1 : NormedSpace.exp ℝ x = ∑' n : ℕ, ((n.factorial : ℝ))⁻¹ • x ^ n := by
+  have e1 : NormedSpace.exp x = ∑' n : ℕ, ((n.factorial : ℝ))⁻¹ • x ^ n := by
     rw [NormedSpace.exp_eq_tsum]
   have e2 : Real.exp ‖x‖ = ∑' n : ℕ, ((n.factorial : ℝ))⁻¹ • ‖x‖ ^ n := by
     rw [Real.exp_eq_exp_ℝ, NormedSpace.exp_eq_tsum]
@@ -235,7 +235,7 @@ theorem norm_mul_sub_one_le' {x y : R} {d e : ℝ} (hx : ‖x - 1‖ ≤ d) (hy 
 
 omit [NormOneClass R] in
 theorem norm_tpow_half_sub_one (X : R) {a : ℝ} (hX : ‖X‖ ≤ a) (s : ℝ) (hs : |s| = Real.log 2) :
-    ‖NormedSpace.exp ℝ (s • X) - 1‖ ≤ Real.exp (Real.log 2 * a) - 1 := by
+    ‖NormedSpace.exp (s • X) - 1‖ ≤ Real.exp (Real.log 2 * a) - 1 := by
   refine (norm_exp_sub_one_le _).trans ?_
   gcongr
   rw [norm_smul, Real.norm_eq_abs, hs]
@@ -256,9 +256,9 @@ theorem norm_Φ_sub_one_le (A B : R) (hA : NonResonant A) (hB : NonResonant B) {
   have hG := hΦ (1 / 2) ht
   set S₀ := series (H0 A B hA) (1 / 2)
   set S₁ := series (H0 B A hB) (1 / 2)
-  set TA := NormedSpace.exp ℝ (Real.log (1 / 2) • A)
-  set TB := NormedSpace.exp ℝ (Real.log (1 / 2) • B)
-  set TB' := NormedSpace.exp ℝ ((-Real.log (1 / 2)) • B)
+  set TA := NormedSpace.exp (Real.log (1 / 2) • A)
+  set TB := NormedSpace.exp (Real.log (1 / 2) • B)
+  set TB' := NormedSpace.exp ((-Real.log (1 / 2)) • B)
   have hG' : S₀ * TA = S₁ * TB * Φ A B hA hB := by
     have e : (1 : ℝ) - 1 / 2 = 1 / 2 := by norm_num
     simpa only [G₀, G₁, tpow, e] using hG

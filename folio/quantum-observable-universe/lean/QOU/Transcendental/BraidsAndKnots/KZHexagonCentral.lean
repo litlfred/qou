@@ -30,7 +30,7 @@ theorem commute_Φ {c A B : R} (hA : NonResonant A) (hB : NonResonant B) (hcA : 
 
 omit [CompleteSpace R] in
 theorem commute_eπ {c X : R} (h : Commute c X) : Commute c (eπ X) :=
-  Commute.exp_right ℂ (h.smul_right _)
+  Commute.exp_right (h.smul_right _)
 
 theorem eπ_add {X Y : R} (h : Commute X Y) : eπ (X + Y) = eπ X * eπ Y := by
   unfold eπ

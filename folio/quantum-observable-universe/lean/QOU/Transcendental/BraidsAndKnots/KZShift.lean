@@ -31,6 +31,11 @@ open Set Filter Topology QOU.KZ.FuchsianAnalytic QOU.KZ.AssociatorKZ
 
 variable {R : Type*} [NormedRing R] [NormedAlgebra ℝ R] [CompleteSpace R]
 
+/-- Mathlib's `NormedSpace.exp` API now takes a `ℚ`-normed-algebra structure; it is the
+restriction of scalars from `ℝ`. -/
+noncomputable local instance (priority := 10) normedAlgebraRatOfR1 : NormedAlgebra ℚ R :=
+  NormedAlgebra.restrictScalars ℚ ℝ R
+
 omit [CompleteSpace R] in
 theorem series_delta0 (t : ℝ) : series (delta0 (R := R)) t = 1 := by
   unfold series
@@ -90,7 +95,7 @@ theorem commute_series {c : R} {H : ℕ → R} (h : ∀ k, Commute c (H k)) (t :
 
 omit [CompleteSpace R] in
 theorem commute_tpow {c X : R} (h : Commute c X) (t : ℝ) : Commute c (tpow X t) :=
-  Commute.exp_right ℝ (h.smul_right _)
+  Commute.exp_right (h.smul_right _)
 
 /-- `Φ_KZ(A, B)` commutes with every `c` commuting with `A`, `B` and the formal solutions. -/
 theorem commute_phiKZ (A B c : R) (H₀ H₁ : ℕ → R) (h₀ : H₀ 0 = 1)
