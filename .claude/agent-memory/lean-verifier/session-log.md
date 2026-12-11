@@ -662,3 +662,13 @@ Negative control for "class is uninstantiated": append `#synth C Unit` to a copy
 - TRAP: a class gaining a factor (`radCorr`) in its rate-law field broke an internal `have hrhs_pos : 0 < …` whose TYPE lacked the new factor while its proof term already had it (mul_pos mismatch + downstream linarith fail). Fix was the `have` type only.
 - STABLE: the `map₂` + `collectAxioms` all-local-decls sweep has a working negative control (`theorem ctlBad … := sorry` → `NONSTD ctlBad: [sorryAx]`).
 - 2026-12-04 follow-up: TritiumMirrorCoulombClosure -> StrongChargeSymmetryK3 edit re-verified: cone 42 mods (2 rebuilt) 35 s, all green, no fixes needed.
+
+## 2026-12-11 — tritium second-row readout verify (beta-decay-transfer-matrix, q-value-transition)
+
+- BASELINE (fresh container, no ~/.elan, no .lake): `scripts/lean-toolchain-cache-restore.sh` 38 s;
+  `scripts/lean-cache-restore.sh` 5m49s (base + mathlib-gap + lean-direct-refresh addons) → 3697 mathlib +
+  3465 QOU oleans. `scripts/lean-direct-env.sh` then gives a working LEAN_PATH; autoImplicit control two-sided OK.
+- TRAP: `field_simp` with only `h2 : (2:R) ≠ 0` (from `[NeZero (2:R)]`) leaves `4⁻¹` residue for a `/4`; `ring`
+  then fails. Fix: `have h4 : (4:R) ≠ 0 := by rw [show (4:R) = 2*2 by norm_num]; exact mul_ne_zero h2 h2`.
+- TRAP: a file importing only `Tactic.{Linarith,Positivity,FieldSimp}` has NO `ring` (macro lives in
+  `Ring/RingNF`) → `unknown tactic`; `ring1` IS available (Linarith → `Ring.Basic`). Here `field_simp` alone closed it.
