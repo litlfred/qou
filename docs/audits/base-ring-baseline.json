@@ -352,7 +352,7 @@
    "field-class": 1
   },
   "BraidKnotOctonion/HeckeWedderburnGeneral.lean": {
-   "field-class": 6
+   "field-class": 4
   },
   "BraidKnotOctonion/HomflySkeinReference.lean": {
    "field-class": 1,
@@ -384,7 +384,7 @@
   },
   "BraidKnotOctonion/JimboActionKernel.lean": {
    "field-class": 4,
-   "field-tactic": 3
+   "field-tactic": 2
   },
   "BraidKnotOctonion/JimboGL.lean": {
    "field-class": 4,
@@ -801,7 +801,7 @@
    "field-class": 2
   },
   "BraidKnotOctonion/TLKernelConvention.lean": {
-   "field-class": 4
+   "field-class": 3
   },
   "BraidKnotOctonion/TLKernelEquality.lean": {
    "field-class": 1,
@@ -839,7 +839,7 @@
    "field-tactic": 1
   },
   "BraidKnotOctonion/TraceQuotGeneric.lean": {
-   "field-class": 7,
+   "field-class": 6,
    "field-tactic": 1
   },
   "BraidKnotOctonion/TracedVolumeVsHalfTwist.lean": {
@@ -1377,8 +1377,7 @@
    "field-class": 1
   },
   "HeckeTemperleyLieb/QJucysMurphyEigen.lean": {
-   "field-class": 19,
-   "field-tactic": 2
+   "field-class": 19
   },
   "HeckeTemperleyLieb/QPartitionCombinatorics.lean": {
    "field-class": 1
