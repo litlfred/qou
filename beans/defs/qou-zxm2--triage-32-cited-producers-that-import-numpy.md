@@ -56,9 +56,9 @@ Each of the 32 is classified as (i) no value-path numpy, (ii) float64 with an ex
 
 Method: `sys.setprofile` counter over numpy/scipy C and Python calls, run of each producer, call sites recorded as file:line. Shared baseline in every pyhecke importer: one float64 `np.linalg.pinv` at import (`tools/pyhecke/python/pyhecke/gram.py:457`, `G_PINV`), value path only where `G_PINV` is used (filed in qou-vhbw).
 
-(i) no value-path numpy (8): atomic_chirality_residue, nf_transition_lifting, bring_trefoil_cinquefoil_channel, h2s_bring_residual_mixing, h2s_lone_pair_asymmetry, h2-integer-lp (LP result `tolist` only), bring_chiral_fibre_figure (figure only; not run here, matplotlib absent), and the import-time pinv above.
+(i) no value-path numpy (7): atomic_chirality_residue, nf_transition_lifting, bring_trefoil_cinquefoil_channel, h2s_bring_residual_mixing, h2s_lone_pair_asymmetry, h2-integer-lp (LP result `tolist` only), bring_chiral_fibre_figure (figure only; not run here, matplotlib absent). They still run the import-time pinv above.
 
-(ii) float64 with an exact route (22):
+(ii) float64 with an exact route (23):
 - already done in PRs: h2o_angle_q2_symmetric_block, molecular_angle_derive_related, molecular_angle_symmetric_block_general, molecular_braid_angle_table (PR 13492, qou-7k0l); co_bond_order_active_set, rho_k_h3a_lp_dual (PR 13503, qou-ysqm)
 - qou-s53q: atom_level_wedderburn_tower, staircase_ew_residual_conjecture
 - qou-ugh9: chi_sym_alt_closed_form, h2s_chirality_residue_s3_holonomy, hybridization_sp_gap_braid
