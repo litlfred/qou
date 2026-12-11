@@ -28,5 +28,13 @@ export default definition({
         "therefore sits on the archimedean side of the §7c wall by " +
         "construction.",
     },
+    {
+      kind: "note",
+      date: "2026-12-11",
+      body:
+        "The prose is now stated over any ground ring containing a square root of -1, with the " +
+        "categorical trace and the q-exponential (no Tannaka–Krein). The Lean module is still the " +
+        "archimedean specialisation; a ring-level Lean statement is not yet written.",
+    },
   ],
 });
