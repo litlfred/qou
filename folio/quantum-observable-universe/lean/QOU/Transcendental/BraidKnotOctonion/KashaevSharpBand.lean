@@ -1,3 +1,8 @@
+import QOU.Transcendental.BraidKnotOctonion.KashaevLogAsymptotic
+import QOU.Transcendental.BraidKnotOctonion.FigureEightVolume
+import QOU.Transcendental.MathlibExt.BlochWignerLobachevsky
+import Mathlib.Analysis.Real.Pi.Bounds
+
 /-
   THE SHARP-ORDER LEVEL BAND for the two-tetrahedron (Kashaev) state sum of 4₁.
 
@@ -34,44 +39,40 @@
   Archimedean (ℝ).  Lives under `QOU/Transcendental/`.
 
   -- Ref: [andersen-hansen2006] https://doi.org/10.1142/S0218216506004555
+
+Archimedean step: T2 vol41_eq_two_regular_tetrahedra
+
+The other archimedean statements of this file are one per module in the `KashaevSharpBand/` chain; import `QOU.Transcendental.BraidKnotOctonion.KashaevSharpBand.Vol41MemSharpLevelCut` for all of them.
 -/
-import QOU.Transcendental.BraidKnotOctonion.KashaevSharpBand.LogKashaevSubVolBand
 
-/-!
-# KashaevSharpBand
-
-Archimedean step: T2 vol41_mem_sharp_level_cut
-
-The earlier statements of this file are a chain of modules under
-`KashaevSharpBand/`, one archimedean statement each (`qou-lean-rules` §7e).
--/
 namespace QOU.Knot.FigureEightVolume
-
 open Real QOU.Archimedean _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller
 
-/-- **The same band on the volume scale.**  Multiplying by `2π/N`:
-    `Vol(4₁)` lies within `(2π/N)·(band)` of `(2π/N)·(log ⟨4₁⟩_N − c_N)`. -/
-theorem vol41_mem_sharp_level_cut {N : ℕ} (hN : 36 ≤ N) :
-    (2 * π / N) * (Real.log (kashaev N) - bandCentre N - bandPeakErr N
-        - Real.log (kashaevUpperConst N (bandUpperSplit N))) ≤ VOL_4_1
-      ∧ VOL_4_1 ≤ (2 * π / N) * (Real.log (kashaev N) - bandCentre N + bandPeakErr N
-          - Real.log (bandLowerIndex N) + 1) := by
-  have hpi := Real.pi_pos
-  have hNpos : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
-  obtain ⟨hl, hu⟩ := log_kashaev_sub_vol_band hN
-  have hk : (2 * π / N) * ((N : ℝ) * VOL_4_1 / (2 * π)) = VOL_4_1 := by
-    field_simp
-  have h2 : (0 : ℝ) ≤ 2 * π / N := by positivity
-  constructor
-  · have := mul_le_mul_of_nonneg_left
-      (show Real.log (kashaev N) - bandCentre N - bandPeakErr N
-          - Real.log (kashaevUpperConst N (bandUpperSplit N))
-          ≤ (N : ℝ) * VOL_4_1 / (2 * π) by linarith) h2
-    linarith
-  · have := mul_le_mul_of_nonneg_left
-      (show (N : ℝ) * VOL_4_1 / (2 * π)
-          ≤ Real.log (kashaev N) - bandCentre N + bandPeakErr N
-            - Real.log (bandLowerIndex N) + 1 by linarith) h2
-    linarith
+/-- **Two regular ideal tetrahedra.**  `Vol(4₁) = 2 · (3Λ(π/3))`. -/
+theorem vol41_eq_two_regular_tetrahedra : VOL_4_1 = 2 * (3 * Lob (π / 3)) := by
+  have h := three_Lob_pi_div_three
+  unfold Lob
+  show 2 * Cl_2 (π / 3) = _
+  rw [h]
+
+/-- The saddle grid angle `θ* = ⌊5N/6⌋·π/N`. -/
+noncomputable def saddleAngle (N : ℕ) : ℝ := ((5 * N / 6 : ℕ) : ℝ) * π / N
+
+/-- The centre correction `c_N = log(2N sin θ*) + (π/6N)·cot θ*`. -/
+noncomputable def bandCentre (N : ℕ) : ℝ :=
+  Real.log (2 * N * Real.sin (saddleAngle N))
+    + (π / (6 * N)) * (Real.cos (saddleAngle N) / Real.sin (saddleAngle N))
+
+/-- The explicit error `e_N` of `log_kashaevProd_argmax` (the same expression). -/
+noncomputable def bandPeakErr (N : ℕ) : ℝ :=
+  2 * (1 / (144 * ((5 * N / 6 : ℕ) : ℝ) ^ 2) + 7 / 12 * (π / N) ^ 2
+       + (π / N) ^ 2 / (12 * Real.sin (saddleAngle N) ^ 2))
+  + (2 * (N : ℝ) / π) * (Real.sqrt 3 * (π / N) ^ 2 / 2 + 4 * (π / N) ^ 3 / 6)
+
+/-- The lower split point `m_N = ⌊√⌊N/6⌋⌋` (inside the Gaussian window). -/
+def bandLowerIndex (N : ℕ) : ℕ := Nat.sqrt (N / 6)
+
+/-- The upper split point `w_N = ⌊(2N+5)/3⌋` (inside the secant region). -/
+def bandUpperSplit (N : ℕ) : ℕ := (2 * N + 5) / 3
 
 end QOU.Knot.FigureEightVolume

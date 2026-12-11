@@ -3,7 +3,7 @@
  "schema": "half-power-audit/v1",
  "files": {
   "folio/quantum-observable-universe/appendix-knot-periodic-table/knot-periodic-table.md": {
-   "md-power": 3
+   "md-power": 2
   },
   "folio/quantum-observable-universe/appendix-mass-binding-algorithms/tm-general-form.md": {
    "md-power": 1
@@ -70,7 +70,7 @@
    "md-sqrt": 2
   },
   "folio/quantum-observable-universe/brings-surface/descartes-elliptic-curve-proof.md": {
-   "md-sqrt": 3
+   "md-sqrt": 1
   },
   "folio/quantum-observable-universe/brings-surface/descartes-elliptic-curve.md": {
    "md-power": 1,
@@ -406,9 +406,6 @@
   "folio/quantum-observable-universe/mass-theory/habiro-residue-sum-equivalence.md": {
    "md-power": 3
   },
-  "folio/quantum-observable-universe/mass-theory/hoefsmit-V21-cos-symmetrization.md": {
-   "md-sqrt": 2
-  },
   "folio/quantum-observable-universe/mass-theory/hoefsmit-scattering-pipeline.md": {
    "md-power": 1
   },
@@ -634,9 +631,6 @@
   "folio/quantum-observable-universe/predicted-spectra/schwinger-measure-computational-time.md": {
    "md-power": 1,
    "md-sqrt": 2
-  },
-  "folio/quantum-observable-universe/predicted-spectra/skein-finiteness-bound-table1-data.md": {
-   "md-power": 2
   },
   "folio/quantum-observable-universe/predicted-spectra/spectrahedral-phase-collapse-melt.md": {
    "md-sqrt": 2

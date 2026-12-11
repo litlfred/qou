@@ -1,86 +1,30 @@
-Each crossing contributes a $2 \times 2$ transfer matrix whose entries are Laurent polynomials of exponent at most one in absolute value, so a product of $k$ of them has exponents in $[-k, k]$. The traced volume at each generator adds the Markov parameter, which contributes a fixed shift and a factor $q^2 + 1$ in the denominator. Adding up the spans over the generators gives the bound.
-
-The Iwahori--Hecke algebra $H_A(q)$ is defined over the ring
-$\mathbb{Z}[q^{\pm 1}]$.  Each crossing factor
-$C_{ij} = c_j \sigma_i + d_j$ has coefficients $(c_j, d_j)$
-in $\mathbb{Z}[\tfrac12][q^{\pm 1}]$ (the factor $\tfrac12$ enters only
-through the mixed crossing):
-
-| Pair type | $c_j$ | $d_j$ | Hecke element |
-|-----------|-------|-------|---------------|
-| $\mathfrak{p}$-$\mathfrak{p}$ | $1$ | $0$ | $\sigma$ |
-| $\mathfrak{n}$-$\mathfrak{n}$ | $1$ | $-(q - q^{-1})$ | $\sigma^{-1} = \sigma - (q - q^{-1})$ |
-| mixed | $1$ | $-\frac{1}{2}(q - q^{-1})$ | $\frac{1}{2}(\sigma + \sigma^{-1})$ |
-
-The coefficients $(1, -(q - q^{-1}))$ for nn crossings are forced by the
-Hecke inverse relation $\sigma^{-1} = \sigma - (q - q^{-1})$: since
-$(c\sigma + d)\sigma = c + (c(q - q^{-1}) + d)\sigma$, the equation
-$(c\sigma + d)\sigma = 1$ has the unique solution $c = 1$,
-$d = -(q - q^{-1})$.  For the
-$\mathfrak{p}$-$\mathfrak{p}$ and $\mathfrak{n}$-$\mathfrak{n}$ crossings
-the transfer matrix below has $\det T_j = -1$, a consequence of the Hecke
-relation $\sigma^2 = (q - q^{-1})\sigma + 1$, which forces the eigenvalues
-$q, -q^{-1}$ of $\sigma$ (and of $\sigma^{-1}$) with product $-1$. For the
-mixed crossing $\det T_j = -1 - \tfrac14 (q - q^{-1})^2$. The degree bound
-below does not use the determinant.
-
-The :refterm[transfer matrix]{#transfer-matrix-operator} at each crossing:
+**Why a chain reduces to a row vector.** In the Hecke algebra $\sigma^2 = h\sigma + 1$, so a product of factors at one generator never leaves the span of $1$ and $\sigma$. Multiplying $a\sigma + b$ on the right by one crossing factor $c\sigma + d$ gives
 
 $$
-  T_j(q) = 
-  \begin{pmatrix}
-    c_j(q - q^{-1}) + d_j & c_j \\
-    c_j & d_j
-  \end{pmatrix}
-   \in  \mathrm{M}_2(\mathbb{Z}[\tfrac12][q^{\pm 1}])
+  (a\sigma + b)(c\sigma + d) = ac\,\sigma^2 + (ad + bc)\,\sigma + bd
+  = \bigl(a(ch + d) + bc\bigr)\,\sigma + (ac + bd),
 $$
 
-has entries that are Laurent polynomials in $q$ with exponents in
-$[-1, 1]$.  The
-product of $k_i = A - i - 1$ such matrices at generator $\sigma_i$:
+which is the row vector $(a, b)$ times the matrix $T = \begin{pmatrix} ch + d & c \\ c & d \end{pmatrix}$. The chain $X_i$ starts from the empty product $1 = 0\cdot\sigma_i + 1$, the row vector $(0, 1)$. After its $k_i$ crossings it is $(0, 1)\,M_i$, the second row of $M_i$; so $a_i = (M_i)_{21}$ and $b_i = (M_i)_{22}$. The [factorization theorem](#thm:markov-trace-factorization) then gives $\mathrm{tr}_{\mathrm{Markov}}(\mathcal{N}) = \prod_i (z a_i + b_i)$. The readout is the second row, not the first column. Each $T_j$ is symmetric and the factors at one generator commute, so the first column $\bigl((M_i)_{11}, (M_i)_{21}\bigr)$ is the readout that starts from $(1, 0)$, that is, of the chain $\sigma_i X_i$, with one crossing too many.
+
+**Why the bounds hold.** The entries of $T_j$ contain $q^{-1}$ through $h$. Multiplying $T_j$ by $q$ clears it: with $d_j = -e_j h$ ($e_j = 0, 1, \tfrac12$),
 
 $$
-  M_i(q) =  \prod_{j=i+1}^{A-1} T_j(q)
-   \in  \mathrm{M}_2(\mathbb{Z}[\tfrac12][q^{\pm 1}])
+  q\,T_j = \begin{pmatrix} (1 - e_j)(q^2 - 1) & q \\ q & -e_j (q^2 - 1) \end{pmatrix},
 $$
 
-has entries that are Laurent polynomials in $q$ with exponents in
-$[-k_i, k_i]$.
-The traced volume:
+a matrix of polynomials of degree at most $2$. Each row-vector step multiplies by one such matrix, so it raises the degree by at most $2$; after $k_i$ steps the scaled coefficients $q^{k_i} a_i$ and $q^{k_i} b_i$ are polynomials of degree at most $2k_i$. Scaling all $k_i$ matrices by $q$ scales the row vector by $q^{k_i}$, so nothing else changes. Now
 
 $$
-  \hat{V}_i(q) =  z(q) \cdot (M_i)_{11}(q) + (M_i)_{21}(q)
+  q^{k_i}(q^2 + 1)\,\hat{V}_i = q^3\,(q^{k_i} a_i) + (q^2 + 1)\,(q^{k_i} b_i),
 $$
 
-is, with $z = q^3/(q^2+1)$,
+a polynomial of degree at most $2k_i + 3$. So $\hat{V}_i$ is that polynomial divided by $q^{k_i}(q^2+1)$, and its numerator, as a Laurent polynomial, has span at most $2k_i + 3$. Multiplying the $A - 1$ factors multiplies the numerators, adds their spans, and multiplies the denominators. Up to the unit $q^{\sum k_i}$ the denominator is $(q^2+1)^{A-1}$, and the span is at most
 
 $$
-  \hat{V}_i(q) = \frac{q^3 (M_i)_{11}(q) + (q^2+1)(M_i)_{21}(q)}{q^2+1},
+  \sum_{i=0}^{A-2} (2k_i + 3) = 2\binom{A}{2} + 3(A-1) = (A-1)(A+3).
 $$
 
-a quotient of a Laurent polynomial with exponents in
-$[-k_i, k_i + 3]$ by $q^2 + 1$.  The denominator does not cancel in
-general (for one $\mathfrak{p}$-$\mathfrak{p}$ crossing,
-$\hat{V}_0 = (q^4+1)/(q^2+1)$).
+**The count.** Generator $\sigma_i$ takes $k_i = A - i - 1$ transfer-matrix steps, one for each $j > i$, so the total is $\sum_i k_i = 1 + 2 + \cdots + (A-1) = \binom{A}{2}$, one per nucleon pair. The product stays in factored form throughout.
 
-Writing $N_i = q^3 (M_i)_{11} + (q^2+1)(M_i)_{21}$ for this numerator, one has
-$(q^2+1)\,\hat{V}_i = N_i$, so multiplying the $A-1$ factors gives
-$(q^2+1)^{A-1} P_{\mathcal{N}}(q) = \prod_i N_i$, a Laurent polynomial.
-The product $P_{\mathcal{N}}(q) = \prod_i \hat{V}_i(q)$ is
-therefore a rational function whose denominator divides
-$(q^2+1)^{A-1}$. Exponents add under multiplication, so the exponents of
-$\prod_i N_i$ lie in $[-\sum_i k_i, \sum_i (k_i + 3)]$, and the span of the numerator is bounded by:
-
-$$
-  \operatorname{span} N_{\mathcal{N}}
-   \leq 
-  \sum_{i=0}^{A-2} (2k_i + 3)
-  = 
-  2 \cdot \frac{A(A-1)}{2} + 3(A-1)
-  = 
-  (A-1)(A+3).
-$$
-
-The computation requires exactly
-$\sum_i k_i = \binom{A}{2}$ transfer matrix multiplications
-(one per nucleon pair), and the product is kept in factored form throughout. $\square$
+**Lean.** The sibling `SkeinTransfer` proves these steps over any commutative ring: `chain_mul_crossing` and `chain_readout` (the chain is $a\sigma + b$ with $(a,b)$ the row-vector readout, in any algebra with $\sigma^2 = h\sigma + 1$), `readout_scale` (scaling the matrices by $q$ scales the readout by $q^{k}$), `crossingEntries_deg2` (the scaled entries of the three crossing types have degree at most $2$), and `skein_transfer_matrix_product` (the product of the numerators has degree at most $(A-1)(A+3)$, and $\sum_i k_i = \binom{A}{2}$). The trace factorization itself is the [factorization theorem](#thm:markov-trace-factorization). $\square$

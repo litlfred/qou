@@ -1,19 +1,17 @@
+import QOU.Transcendental.Zeta.GammaGaussSpectralDual
 import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 import Mathlib.RingTheory.Algebraic.Integral
 import Mathlib.NumberTheory.JacobiSum.Basic
 import MathlibExt.BetaSystem
 import MathlibExt.HasseDavenportTwo
 import QOU.Core.HasseDavenportProduct
-import QOU.Transcendental.Zeta.GammaGaussSpectralDual.GammaPowEqProdBeta
 
 /-!
-# `isAlgebraic_exp_pi_rat`
+# `GammaGaussSpectralDual`, step 2 of 6: `isAlgebraic_exp_pi_rat`
 
-One link of `QOU.Transcendental.Zeta.GammaGaussSpectralDual`:
-Rohrlich–Lang in spectral-dual form: `Γ` monomials against Gauss monomials.
-Each module of `QOU/Transcendental/` carries one archimedean
-statement (`qou-lean-rules` §7e, owner 2026-12-04), so the file is a chain of modules;
-statement and proof are unchanged from the single-file version.
+Split from `QOU.Transcendental.Zeta.GammaGaussSpectralDual` so that each module carries one archimedean step
+(owner card 2026-12-11, "Core moves, then split per precedent"; precedent PR c32c2d784).
+The file's overview is in `GammaGaussSpectralDual.lean`, which holds step 1.
 
 Archimedean step: T2 isAlgebraic_exp_pi_rat
 -/
@@ -21,59 +19,7 @@ Archimedean step: T2 isAlgebraic_exp_pi_rat
 namespace QOU.Transcendental.Zeta.GammaGaussSpectralDual
 open BetaSystem Complex
 
-/-- The **`Γ` monomial** `∏_a Γ(⟨a⟩)^{m(a)}` (real, arguments reduced to `[0, 1)`). -/
-noncomputable def gammaMonomial (m : Monomial) : ℝ :=
-  m.prod fun a k => Real.Gamma ((Int.fract a : ℚ) : ℝ) ^ k
-
-end QOU.Transcendental.Zeta.GammaGaussSpectralDual
-
-namespace QOU.Transcendental.Zeta.GammaGaussSpectralDual
-open BetaSystem Complex
-
-/-- The monomial lives at **level `N`**: every argument is `r / N` with `N ∤ r`. -/
-def IsLevel (N : ℕ) (m : Monomial) : Prop :=
-  ∀ a ∈ m.support, ∃ r : ℤ, a = (r : ℚ) / N ∧ ¬ (N : ℤ) ∣ r
-
-end QOU.Transcendental.Zeta.GammaGaussSpectralDual
-
-namespace QOU.Transcendental.Zeta.GammaGaussSpectralDual
-open BetaSystem Complex
-
-/-- The `Γ` monomial is **of Tate type with weight `w`**: `π^{-w} ∏ Γ(⟨a⟩)^{m(a)}` is algebraic. -/
-def GammaTateType (m : Monomial) (w : ℚ) : Prop :=
-  IsAlgebraic ℚ (((gammaMonomial m / Real.pi ^ ((w : ℚ) : ℝ) : ℝ)) : ℂ)
-
-end QOU.Transcendental.Zeta.GammaGaussSpectralDual
-
-namespace QOU.Transcendental.Zeta.GammaGaussSpectralDual
-open BetaSystem Complex
-
-/-- **Deligne / Koblitz–Ogus (cited theorem).** A balanced monomial at level `N` is of Tate type,
-with weight its constant weight `w_m(1)`. Deligne, *Hodge cycles on abelian varieties*
-(LNM 900, 1982), via Koblitz–Ogus (1979). Not formalised: it needs absolute Hodge cycles. -/
-class DeligneKoblitzOgus : Prop where
-  tate_of_balanced : ∀ (N : ℕ) (m : Monomial), 0 < N → IsLevel N m → IsBalanced N m →
-    GammaTateType m (weight m 1)
-
-end QOU.Transcendental.Zeta.GammaGaussSpectralDual
-
-namespace QOU.Transcendental.Zeta.GammaGaussSpectralDual
-open BetaSystem Complex
-
-/-- **Rohrlich's conjecture in balanced form (named conjecture, open).** If a `Γ` monomial at
-level `N` is algebraic times a rational power of `π`, then the monomial is balanced. It follows
-from Rohrlich's conjecture on relations among `Γ` values (Lang 1978), since the standard
-relations are balanced. No instance. -/
-class RohrlichBalancedForm : Prop where
-  balanced_of_tate : ∀ (N : ℕ) (m : Monomial), 0 < N → IsLevel N m →
-    (∃ w : ℚ, GammaTateType m w) → IsBalanced N m
-
 /-! ## The proved instance: reflection -/
-
-end QOU.Transcendental.Zeta.GammaGaussSpectralDual
-
-namespace QOU.Transcendental.Zeta.GammaGaussSpectralDual
-open BetaSystem Complex
 
 /-- `e^{iπq}` is a root of unity for rational `q`, hence algebraic. -/
 theorem isAlgebraic_exp_pi_rat (q : ℚ) :

@@ -1,18 +1,18 @@
 import QOU.Transcendental.BraidKnotOctonion.BorromeanLevelCut.BorromeanFunctionalGeNearSaddle
+import QOU.Transcendental.BraidKnotOctonion.BorromeanLevelCut
+import QOU.Transcendental.BraidKnotOctonion.BorromeanVolume
 
 /-!
-# `borromean_saddle_grid_mem`
+# `BorromeanLevelCut`, step 3 of 7: `borromean_saddle_grid_mem`
 
-One link of `QOU.Transcendental.BraidKnotOctonion.BorromeanLevelCut`:
-BorromeanLevelCut.
-Each module of `QOU/Transcendental/` carries one archimedean
-statement (`qou-lean-rules` §7e, owner 2026-12-04), so the file is a chain of modules;
-statement and proof are unchanged from the single-file version.
+Split from `QOU.Transcendental.BraidKnotOctonion.BorromeanLevelCut` so that each module carries one archimedean step
+(owner card 2026-12-11, "Core moves, then split per precedent"; precedent PR c32c2d784).
+The file's overview is in `BorromeanLevelCut.lean`, which holds step 1.
 
 Archimedean step: T2 borromean_saddle_grid_mem
 -/
-namespace QOU.Knot.FigureEightVolume
 
+namespace QOU.Knot.FigureEightVolume
 open Real
 
 /-- The saddle grid point `a_N = ⌊3N/4⌋·(π/N)` sits in `[3π/4 − 3π/(4N), 3π/4]`. -/

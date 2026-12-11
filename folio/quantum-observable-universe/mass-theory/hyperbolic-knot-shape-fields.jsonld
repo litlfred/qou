@@ -32,7 +32,7 @@
     "ideal-triangulation",
     "number-field"
   ],
-  "leanRef": "qou:QOU.MassTheory.Backing.HyperbolicKnotShapeFields.hyperbolic_knot_shape_fields_edges",
+  "leanRef": "qou:QOU.MassTheory.Backing.HyperbolicKnotShapeFields.hyperbolic_knot_shape_fields",
   "text": "hyperbolic-knot-shape-fields.md",
   "provenance": "authored"
 }

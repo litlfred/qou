@@ -150,12 +150,12 @@ self-adjoint mass endomorphism). -/
     transpose-fixed and decouples from the off-block.)  `a = m_{(3)}`, `b = m_{(1,1,1)}`
     are the branching block contributions — the derivation fixes `B`; it is NOT free
     (contrast Route 2). -/
-def offBlock {R : Type*} [Field R] (a b : R) : R := a - b
+def offBlock {R : Type*} [CommRing R] (a b : R) : R := a - b
 
 /-- Odd diagonal super-block `D` (physical `D = (a+b)/2`; the `/2` cancels in the ratio,
     so `oddDiag a b = a + b`), coincident with the even `e₊` `(2,2)`-entry `A` under the
     symmetric rotation. -/
-def oddDiag {R : Type*} [Field R] (a b : R) : R := a + b
+def oddDiag {R : Type*} [CommRing R] (a b : R) : R := a + b
 
 /-- The Berezinian cross-term `t = B·D⁻¹·C` assembled from the derived branching
     off-blocks (`B = C = offBlock`, `D = oddDiag`), in the `/2`-cancelled normalization. -/

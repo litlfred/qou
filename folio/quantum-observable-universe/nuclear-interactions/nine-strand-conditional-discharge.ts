@@ -6,7 +6,7 @@ export default proposition({
     "Neutral lepton-pair modular cancellation, torus-cut boundary partial trace, Gaussian regulator commensurability, and fifteen-strand mirror-doublet reduction",
   lean: {
     ref: "qou:QOU.Nuclear.NineStrandConditionalDischarge.nine_strand_conditional_discharge_full_package",
-    validation: "validated",
+    validation: "not_checked",
   },
   uses: [
     "def:aether-parameter",
@@ -47,6 +47,11 @@ export default proposition({
       kind: "status",
       date: "2026-12-11",
       body: "Restated (owner card 2026-12-11, \"Apply all\"): item 5 now defines V_lo and V_hi (borromeanLeibnizLo3/Hi3, the three-pair rational bounds on 8G); item 7 states the unconditional reduction Q_beta(3H) = Q_beta(n) - Delta E_Coul and makes the value 2 Lambda L(q) - Delta E_Coul conditional on the energy-balance postulate C9-H (NineStrandEnergyBalance), as the Lean assumes.",
+    },
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Standing rule 2: the energy balance (C9-H, Lean instance NineStrandEnergyBalance mn mp me 0 dF, a hypothesis of the whole package) is now stated in the setting, and item 7's last equality names it. Rule 3: the rational q-window chain of item 5 moves to a remark; main made the same move independently (rem:nine-strand-conditional-discharge-comparison, Lean c9_lambda_scale_hierarchy_rat), so in the merge with main (2026-12-11) the drain branch's duplicate rem:nine-strand-scale-window was retired to fsh-guts and the pointer now names main's remark.",
     },
     {
       kind: "caveat",

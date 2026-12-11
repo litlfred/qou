@@ -1,14 +1,14 @@
-Under the branching identification of the $Q$-value, the $Q$-value for tritium :refterm[beta decay]{#beta-decay-skein} ${}^3\mathrm{H} \to {}^3\mathrm{He} + e^- + \bar\nu_e$ is an exact rational function of $q$ times $m_e$.
+The $Q$-value for tritium :refterm[beta decay]{#beta-decay-skein} ${}^3\mathrm{H} \to {}^3\mathrm{He} + e^- + \bar\nu_e$ has a closed form as a rational function of $q$, once the $Q$-value is identified with the configuration sum of the branching factorisation.
 
 ## Statement
 
-*Let $q > 1$ be real and let $a = -(q^2-1)/(2q)$ and $b = -3(q^2-1)(q^2+1)^2/(4q^3)$ be the proton and neutron channel sums of the [spectator normalisation](#def:spectator-normalization). Assume the branching identification at $(Z, N) = (1, 2)$, $A = 3$ (the odd regime):*
+*Let $q > 1$ be real, $h = q - q^{-1}$, and let $a = -h/2$ and $b = -3(q^2-1)(q^2+1)^2/(4q^3)$ be the proton and neutron channel sums of the [spectator normalisation](#def:spectator-normalization). Assume that the tritium $Q$-value is the branching configuration sum at $(Z, N) = (1, 2)$ times $m_e$, $Q = a\,b\,(a - b)\,m_e$, which is the [parity offset](#rem:positron-correction) identification $Q = (\Sigma_{\mathrm{char}} + \delta_A)\,m_e$ with $\delta_3 = 0$, a modelling input that is not derived (tracked in bean `qou-ue9e`). Then*
 
 $$
   Q({}^3\mathrm{H} \to {}^3\mathrm{He}) = a\,b\,(a - b)\, m_e .
 $$
 
-*Then*
+The configuration sum $ab(a-b)$ is the branching factorization with $(Z, N) = (1, 2)$ and $A = 3$ (the odd regime).
 
 $$
   Q({}^3\mathrm{H} \to {}^3\mathrm{He})
@@ -24,8 +24,6 @@ $$
   = ab(a - b),
 $$
 
-with the modelling step that reads this configuration sum, times $m_e$, as the $Q$-value. The second step is the hypothesis; the statement is the closed form it gives.
+Substituting the channel sums yields the stated closed form.
 
-## Remark on the measured value (a measured comparison)
-
-At the aether parameter $q_0$ the closed form gives $Q({}^3\mathrm{H} \to {}^3\mathrm{He}) \approx 0.0179$ MeV, against the experimental value $Q_{\mathrm{exp}} = 0.0186$ MeV, an error of $-3.64\%$. Fixing $q_0$ uses three CODATA \cite{codata2022} inputs and no other fitted value. This comparison is not part of the statement or its proof.
+The evaluation at the aether parameter and the comparison with experiment are in [Tritium Q-value at the aether parameter](#rem:tritium-qvalue-evaluation).

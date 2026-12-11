@@ -1,18 +1,17 @@
-import QOU.Transcendental.BraidKnotOctonion.KashaevLevelCut.TwoPiLogKashaevLeLevel
+import QOU.Transcendental.BraidKnotOctonion.KashaevLevelCut
+import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeSqueeze
 
 /-!
-# `saddle_grid_mem`
+# `KashaevLevelCut`, step 2 of 6: `saddle_grid_mem`
 
-One link of `QOU.Transcendental.BraidKnotOctonion.KashaevLevelCut`:
-KashaevLevelCut.
-Each module of `QOU/Transcendental/` carries one archimedean
-statement (`qou-lean-rules` §7e, owner 2026-12-04), so the file is a chain of modules;
-statement and proof are unchanged from the single-file version.
+Split from `QOU.Transcendental.BraidKnotOctonion.KashaevLevelCut` so that each module carries one archimedean step
+(owner card 2026-12-11, "Core moves, then split per precedent"; precedent PR c32c2d784).
+The file's overview is in `KashaevLevelCut.lean`, which holds step 1.
 
 Archimedean step: T2 saddle_grid_mem
 -/
-namespace QOU.Knot.FigureEightVolume
 
+namespace QOU.Knot.FigureEightVolume
 open Real
 
 /-- The saddle grid point `x_N = 2⌊5N/6⌋·(π/N)` sits in `[5π/3 − 5π/(3N), 5π/3]`. -/

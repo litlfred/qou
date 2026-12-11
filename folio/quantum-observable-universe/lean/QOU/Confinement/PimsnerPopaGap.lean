@@ -4,6 +4,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
+import QOU.BraidsAndKnots.QSubstrate
 
 /-!
 # Pimsner–Popa constant of `TL₆ ⊂ TL₉` and the three-body gap
@@ -359,15 +360,15 @@ theorem gap_bound_of_PP (E : Matrix n n ℝ →ₗ[ℝ] Matrix n n ℝ) {lam κ'
     rw [div_le_one hpos]; linarith
   exact gap_bound hk hm₀ (hmin _ he0 he1 hrep)
 
-/-- The proton pin `q₀`, read as an exact decimal. -/
-noncomputable def qPin : ℝ := 1.1099785827513808075916690956107688798744991218736
+/-- The proton pin `q₀`. One home for the q₀ literal (Carl's card 2026-12-11, "One home, others reference it"): the value lives only in `QOU.HeckeAlgebra.QSubstrate.q_0`; this name points at it. -/
+noncomputable def qPin : ℝ := QOU.HeckeAlgebra.QSubstrate.q_0
 
 /-- `δ(q₀)⁶ < 66.121`, so `λ(q₀) = δ(q₀)⁻⁶ > 1/66.121`. (`δ(q₀)⁶ = 66.12090429…`.) -/
 theorem delta_pin_pow6_lt : delta qPin ^ 6 < 66.121 := by
-  rw [delta_eq]; unfold qPin; norm_num
+  rw [delta_eq]; unfold qPin QOU.HeckeAlgebra.QSubstrate.q_0; norm_num
 
 theorem delta_pin_pow6_pos : 0 < delta qPin ^ 6 := by
-  have := qInt_pos (n := 2) (by norm_num) (show (0 : ℝ) < qPin by unfold qPin; norm_num)
+  have := qInt_pos (n := 2) (by norm_num) (show (0 : ℝ) < qPin by unfold qPin QOU.HeckeAlgebra.QSubstrate.q_0; norm_num)
   unfold delta; positivity
 
 /-- Monotonicity of the bound `κ (c - g)/(κ + m)` in `κ` (up), `m` (down) and `c - g` (up). -/

@@ -80,9 +80,10 @@ theorem E0_eq (me : R) (q d : Rˣ) :
 
 variable [Invertible (2 : R)]
 
-/-- Coordinate sum (`σ ↦ 1`, not a counit) of the `N=0` neutron−proton NF difference,
-    in `q` (via `h = q − q⁻¹`): `ε(Δ) = (q²−1)(q²−2q−1) / (2q²)`. That this is the
-    coordinate sum of `Δ = NF(n) − NF(p)` is `coordSum_nfDelta_eq_epsNPq`. -/
+/-- Coordinate sum (the functional `σ ↦ 1`, which is not a counit) of the `N=0`
+    neutron−proton NF difference, in `q`
+    (via `h = q − q⁻¹`): `ε(Δ) = (q²−1)(q²−2q−1) / (2q²)`. Matches
+    `QBetaCounitTrace.epsNP_q`. -/
 def epsNPq (q : Rˣ) : R :=
   ((q : R) ^ 2 - 1) * ((q : R) ^ 2 - 2 * (q : R) - 1) * ⅟(2 : R) * (↑q⁻¹ : R) ^ 2
 

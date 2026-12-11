@@ -3,10 +3,10 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:complexified-cartan-modular-double-hitchin",
   title:
-    "Complexified Cartan scaling, the modular-double tetrahedron, and the Fuchsian zero-mode ratio on Bring's surface",
+    "Complexified Cartan scaling, the modular-double tetrahedron, and the algebraic Milnor--Wood bound on Bring's surface",
   lean: {
-    ref: "qou:QOU.BringsSurface.UnitTangentGysin.bring_unit_tangent_h1",
-    validation: "validated",
+    ref: "qou:QOU.BringsSurface.ComplexifiedCartanModularDoubleHitchinBridge.complexified_cartan_statement",
+    validation: "not_checked",
   },
   cites: [
     "edge1978",
@@ -35,6 +35,11 @@ export default proposition({
     "verlinde-formula",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Result-completeness drain (owner standing rule 2026-12-11, rules 3 and 4): kept items 1 and 3, the $A_5$ obstruction of item 2 and the algebraic Milnor--Wood bound of item 4 with the Fuchsian datum and the parity counts, all in the new bundle `complexified_cartan_statement` (lean.ref; the old ref `gysin_split_exact_bring_g4` proved exactness on a model type defined as $\\mathbb{Z}^8 \\oplus \\mathbb{Z}/6$). The uniformisation index, $H_1(T^1B)$, the Goldman and $w_2$ readings, the Verlinde match (a definition in Lean) and the $2/(3\\pi)$ density move to `rem:complexified-cartan-hitchin-context`. Title changed from \"... and the Fuchsian zero-mode ratio on Bring's surface\".",
+    },
     {
       kind: "status",
       date: "2026-12-02",

@@ -1,10 +1,7 @@
-import { remark } from "../../schema/builders";
+import { proof } from "../../schema/builders";
 
-export default remark({
-  label: "rem:plancherel-term-7-well-defined",
-  renamedFrom: ["prf:plancherel-term-7-formulation"],
-  title: "The Molien-weighted log functional is well defined",
-  interprets: "def:plancherel-term-7-formulation",
-  uses: ["def:plancherel-term-7-formulation"],
-  cites: ["steinberg1964"],
+export default proof({
+  label: "prf:plancherel-term-7-formulation",
+  title: "Proof sketch (the claim is a conjecture): Universal residue at curvature-rank $k \\geq 4$ (Molien-weighted log functional)",
+  uses: ["conj:plancherel-term-7-formulation"],
 });

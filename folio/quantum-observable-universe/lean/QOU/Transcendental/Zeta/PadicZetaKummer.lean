@@ -2,12 +2,6 @@ import QOU.Core.PadicNatDensity
 import MathlibExt.PadicZetaKummer
 import Mathlib.NumberTheory.Padics.RingHoms
 import Mathlib.NumberTheory.LSeries.HurwitzZetaValues
-import QOU.Transcendental.Zeta.PadicZetaKummer.OnNatEq
-import QOU.Transcendental.Zeta.PadicZetaKummer.UniformContinuousOnNat
-import QOU.Transcendental.Zeta.PadicZetaKummer.UniformContinuousPadicZeta
-import QOU.Transcendental.Zeta.PadicZetaKummer.ContinuousPadicZeta
-import QOU.Transcendental.Zeta.PadicZetaKummer.PadicZetaNatCast
-import QOU.Transcendental.Zeta.PadicZetaKummer.PadicZetaUnique
 
 /-!
 # The `p`-adic zeta function from Kummer's congruences alone: the completion step
@@ -48,36 +42,43 @@ Math. 214/215 (1964).
 
 Sorry-free, axiom-free.
 
-The other archimedean statements of this file are a chain of modules under
-`PadicZetaKummer/`, one each (`qou-lean-rules` §7e).
+Archimedean step: T3 onNat_eq
+
+The other archimedean statements of this file are one per module in the `PadicZetaKummer/` chain; import `QOU.Transcendental.Zeta.PadicZetaKummer.ZetaRegEqRiemannZeta` for all of them.
 -/
 
 open Kummer PadicZetaKummer QOU.Core.PadicNatDensity
-
 namespace QOU.Transcendental.Zeta.PadicZetaKummer
-
 variable {p : ℕ} [hp : Fact p.Prime] {i : ℕ}
-
 variable (p i)
 
+/-- The Kummer values as a function on `ℕ ⊆ ℤ_p`. -/
+noncomputable def onNat (n : NatP p) : ℚ_[p] :=
+  (zetaReg p (weight p i (show ℕ from n)) : ℚ_[p])
+
+end QOU.Transcendental.Zeta.PadicZetaKummer
+
+open Kummer PadicZetaKummer QOU.Core.PadicNatDensity
+namespace QOU.Transcendental.Zeta.PadicZetaKummer
+variable {p : ℕ} [hp : Fact p.Prime] {i : ℕ}
+variable (p i)
 variable {p i}
 
+lemma onNat_eq (n : ℕ) : onNat p i (show NatP p from n) = (zetaReg p (weight p i n) : ℚ_[p]) :=
+  rfl
+
+end QOU.Transcendental.Zeta.PadicZetaKummer
+
+open Kummer PadicZetaKummer QOU.Core.PadicNatDensity
+namespace QOU.Transcendental.Zeta.PadicZetaKummer
+variable {p : ℕ} [hp : Fact p.Prime] {i : ℕ}
+variable (p i)
+variable {p i}
 variable (p i)
 
-variable {p i}
-
-/-- The regularised values are Mathlib's `ζ` at negative odd integers with the Euler factor at `p`
-removed: for even `k ≥ 2`, `ζ*(1 − k) = (1 − p^{k−1}) · ζ(1 − k)`. -/
-theorem zetaReg_eq_riemannZeta (p : ℕ) {k : ℕ} (hk : 2 ≤ k) (he : Even k) :
-    (zetaReg p k : ℂ) = (1 - (p : ℂ) ^ (k - 1)) * riemannZeta (1 - k) := by
-  obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
-  have hz := riemannZeta_neg_nat_eq_bernoulli j
-  have hj : Odd j := by
-    rcases he with ⟨r, hr⟩; exact ⟨r - 1, by omega⟩
-  have h1 : (1 : ℂ) - ((j + 1 : ℕ) : ℂ) = -(j : ℂ) := by push_cast; ring
-  rw [h1, hz, hj.neg_one_pow]
-  simp only [zetaReg, Nat.add_sub_cancel]
-  push_cast
-  ring
+/-- **The `p`-adic zeta function on the class `i`**, `ζ_{p,i} : ℤ_p → ℚ_p`: the extension by
+density of `n ↦ ζ*(1 − (i + (p − 1) n))` from `ℕ` to `ℤ_p`. -/
+noncomputable def padicZeta : ℤ_[p] → ℚ_[p] :=
+  (uniformInducing_val.isDenseInducing denseRange_val).extend (onNat p i)
 
 end QOU.Transcendental.Zeta.PadicZetaKummer

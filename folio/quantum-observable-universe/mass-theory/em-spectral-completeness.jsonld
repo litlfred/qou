@@ -29,5 +29,6 @@
   ],
   "leanRef": "qou:QOU.Archimedean.em_spectral_completeness_hecke",
   "text": "em-spectral-completeness.md",
+  "leanSource": "em-spectral-completeness.lean",
   "provenance": "authored"
 }

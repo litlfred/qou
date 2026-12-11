@@ -23,6 +23,21 @@
       },
       {
         "field_hash": {
+          "md": "73564a920432",
+          "ts": "5b599e4f466f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rv-vol3-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:39:15.825Z",
+        "reviewed_sha": "6c67db3ea0d6beb4392fcf5277155c1d2d74570b",
+        "evidence": "md vs lean/QOU/StandardModel/PhotonAugmentationStatement.lean photon_augmentation_jet_statement: both generator identities (trivial and sign), span{x : x^2 = c x, c unit} <= any two-sided ideal containing the squares (gives I <= I^2), photon augmentation 1 + q phi0 + q phi1 + phi01. ker eps = (sigma_i - q) is argued in the proof (T_w = q^l(w) mod the ideal), not in Lean. Axioms standard."
+      },
+      {
+        "field_hash": {
           "md": "a0ed32d2197f",
           "ts": "bd325dcb4963",
           "lean": "98c67c0c68d8",
@@ -107,5 +122,5 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T23:36:03.708Z"
+  "updated_at": "2026-12-11T15:39:15.825Z"
 }

@@ -1,18 +1,18 @@
 import QOU.Transcendental.BraidKnotOctonion.BorromeanLevelCut.PsiGeSaddle
+import QOU.Transcendental.BraidKnotOctonion.BorromeanLevelCut
+import QOU.Transcendental.BraidKnotOctonion.BorromeanVolume
 
 /-!
-# `level_le_two_pi_log_borromean`
+# `BorromeanLevelCut`, step 5 of 7: `level_le_two_pi_log_borromean`
 
-One link of `QOU.Transcendental.BraidKnotOctonion.BorromeanLevelCut`:
-BorromeanLevelCut.
-Each module of `QOU/Transcendental/` carries one archimedean
-statement (`qou-lean-rules` §7e, owner 2026-12-04), so the file is a chain of modules;
-statement and proof are unchanged from the single-file version.
+Split from `QOU.Transcendental.BraidKnotOctonion.BorromeanLevelCut` so that each module carries one archimedean step
+(owner card 2026-12-11, "Core moves, then split per precedent"; precedent PR c32c2d784).
+The file's overview is in `BorromeanLevelCut.lean`, which holds step 1.
 
 Archimedean step: T2 level_le_two_pi_log_borromean
 -/
-namespace QOU.Knot.FigureEightVolume
 
+namespace QOU.Knot.FigureEightVolume
 open Real
 
 /-- **Left side of the level cut (lower envelope, against `8G` itself).**

@@ -521,14 +521,12 @@ theorem all_six_corrected_agree :
 -- Witness-backed numeric constants from computation
 -- ═══════════════════════════════════════════════════════════════════
 
-/-- Aether parameter q = 1/(1 - √(Vol(4₁)/m_μ/m_e)) ≈ 1.110.
-    Source: q_parameter.py witness (CODATA 2022 + SnapPy 3.3.2). -/
--- Ref: [leitner2026] §6/hadron-half-life-verification
-noncomputable def q_substrate : ℝ := 1.10997
+/- The decimal `q_substrate := 1.10997` is retired (owner card 2026-12-11, "Restate symbolic, retire windows"; copy in
+   fsh-guts `retired-lean/q0-decimal-literals-2026-12-11/`). `hbarQSq` takes the aether parameter as an argument. -/
 
-/-- ℏ_q² = Vol(4₁)/(m_μ/m_e) ≈ 0.009816. -/
+/-- ℏ_q² = (1 − q⁻¹)² at substrate parameter `q` (≈ 0.009816 at the substrate, prose). -/
 -- Ref: [leitner2026] §6/hadron-half-life-verification
-noncomputable def hbarQSq : ℝ := (1 - q_substrate⁻¹) ^ 2
+noncomputable def hbarQSq (q : ℝ) : ℝ := (1 - q⁻¹) ^ 2
 
 /-- Crossing energy E_× = ½(q - q⁻¹) ≈ 0.10452. -/
 -- Ref: [leitner2026] §6/hadron-half-life-verification

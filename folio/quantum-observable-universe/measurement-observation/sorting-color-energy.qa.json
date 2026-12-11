@@ -1166,19 +1166,6 @@
     "proof-narrative-lean-equiv": [
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive.",
-        "reviewed_at": "2026-07-08T00:35:07.000Z",
-        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain-heuristic",
-          "agent_skill": "local/qa-agent-drain-heuristic",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      },
-      {
-        "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] The block successfully satisfies proof-narrative-lean-equiv.",
         "reviewed_at": "2026-07-07T23:31:44Z",
         "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
@@ -1188,6 +1175,19 @@
           "agent_skill": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
         }
       },
       {
@@ -1223,6 +1223,21 @@
         "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
         "severity": "major",
         "evidence": "lean.ref BraidKnotOctonion.sorting_color_energy does not resolve; the library file lean/BraidKnotOctonion/sorting_color_energy.lean has namespace QOU.BraidKnot. Its theorems match items 1 and 3 (sorting_color_energy_of_heckeRelation, heckeProjector_add_eq_one, heckeProjector_mul_eq_zero, crossingEnergyGap_eq) and part of item 4 (inversionCount_swap_adj: one adjacent swap lowers inv by one; three_socks_inversion_table). Not formalised: that inv(pi) is the minimum number of adjacent swaps (lower bound plus bubble-sort attainment), and item 2's statement that no element of <sigma_i> maps the wedge square onto Sym^2. Repoint lean.ref to QOU.BraidKnot.sorting_color_energy_of_heckeRelation."
+      },
+      {
+        "field_hash": {
+          "md": "f0986fc9127d",
+          "ts": "81ca8ac49919"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rv-vol56-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:36:50.767Z",
+        "reviewed_sha": "d5a90fb1ac3b0faa02ee9f77199ebc1284b137e1",
+        "evidence": "sorting_color_energy_statement (sorting_color_energy.lean, new): complementary orthogonal idempotents e+-, sigma e+ = q e+, sigma e- = -q^-1 e-, e+(x+y sigma)e- = 0 from the Hecke relation with q+q^-1 a unit = items 1-2. Item 3 minimality cited bjorner-brenti2005 Prop 1.5.2 (length = inversion number; key in folio/references), bean qou-uh9e exists. Axioms propext, Quot.sound."
       },
       {
         "field_hash": {
@@ -1268,19 +1283,6 @@
     "proof-statement-integrity": [
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic: No recent signature drift detected.",
-        "reviewed_at": "2026-07-08T00:35:07.000Z",
-        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain-heuristic",
-          "agent_skill": "local/qa-agent-drain-heuristic",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      },
-      {
-        "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] The block successfully satisfies proof-statement-integrity.",
         "reviewed_at": "2026-07-07T23:31:44Z",
         "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
@@ -1290,6 +1292,19 @@
           "agent_skill": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic: No recent signature drift detected.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
         }
       },
       {
@@ -1355,19 +1370,6 @@
     "proof-no-self-assuming-projection": [
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
-        "reviewed_at": "2026-07-08T00:35:07.000Z",
-        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain-heuristic",
-          "agent_skill": "local/qa-agent-drain-heuristic",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      },
-      {
-        "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] The block successfully satisfies proof-no-self-assuming-projection.",
         "reviewed_at": "2026-07-07T23:31:44Z",
         "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
@@ -1377,6 +1379,19 @@
           "agent_skill": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
         }
       },
       {
@@ -1400,19 +1415,6 @@
     "proof-no-trivial-true": [
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
-        "reviewed_at": "2026-07-08T00:35:07.000Z",
-        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain-heuristic",
-          "agent_skill": "local/qa-agent-drain-heuristic",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      },
-      {
-        "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] The block successfully satisfies proof-no-trivial-true.",
         "reviewed_at": "2026-07-07T23:31:44Z",
         "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
@@ -1423,9 +1425,7 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
-      }
-    ],
-    "proof-no-false-premise": [
+      },
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
@@ -1438,7 +1438,9 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
-      },
+      }
+    ],
+    "proof-no-false-premise": [
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] The block successfully satisfies proof-no-false-premise.",
@@ -1451,9 +1453,7 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
-      }
-    ],
-    "proof-no-decide-masking": [
+      },
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
@@ -1466,7 +1466,9 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
-      },
+      }
+    ],
+    "proof-no-decide-masking": [
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] The block successfully satisfies proof-no-decide-masking.",
@@ -1478,6 +1480,19 @@
           "agent_skill": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
         }
       },
       {
@@ -1501,19 +1516,6 @@
     "proof-no-unused-hypotheses": [
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
-        "reviewed_at": "2026-07-08T00:35:07.000Z",
-        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain-heuristic",
-          "agent_skill": "local/qa-agent-drain-heuristic",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      },
-      {
-        "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] The block successfully satisfies proof-no-unused-hypotheses.",
         "reviewed_at": "2026-07-07T23:31:44Z",
         "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
@@ -1524,9 +1526,35 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
       }
     ],
     "proof-rater-strategy-clarity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] The block successfully satisfies proof-rater-strategy-clarity.",
+        "reviewed_at": "2026-07-07T23:31:44Z",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
@@ -1541,19 +1569,6 @@
         },
         "score": {
           "value": 0.85
-        }
-      },
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] The block successfully satisfies proof-rater-strategy-clarity.",
-        "reviewed_at": "2026-07-07T23:31:44Z",
-        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain",
-          "agent_skill": "local/qa-agent-drain",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07"
         }
       },
       {
@@ -1576,22 +1591,6 @@
     "proof-rater-goal-plausibility": [
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
-        "reviewed_at": "2026-07-08T00:35:07.000Z",
-        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain-heuristic",
-          "agent_skill": "local/qa-agent-drain-heuristic",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        },
-        "score": {
-          "value": 0.85
-        }
-      },
-      {
-        "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] The block successfully satisfies proof-rater-goal-plausibility.",
         "reviewed_at": "2026-07-07T23:31:44Z",
         "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
@@ -1602,9 +1601,7 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
-      }
-    ],
-    "proof-rater-novelty": [
+      },
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
@@ -1620,7 +1617,9 @@
         "score": {
           "value": 0.85
         }
-      },
+      }
+    ],
+    "proof-rater-novelty": [
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] The block successfully satisfies proof-rater-novelty.",
@@ -1632,6 +1631,22 @@
           "agent_skill": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
         }
       },
       {
@@ -2599,21 +2614,6 @@
         },
         "result": "pass",
         "reviewer": {
-          "kind": "agent",
-          "id": "agent:pq_09",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-08-22T07:02:00.181Z",
-        "reviewed_sha": "7fb8fcfc1dbb2807b71f228072c268df9ff17611",
-        "severity": "Full-context agent read of the whole block; all ten trap categories judged in context. No instance of this category found."
-      },
-      {
-        "field_hash": {
-          "md": "b8d2a80c8e9f",
-          "ts": "615760fbe885"
-        },
-        "result": "pass",
-        "reviewer": {
           "kind": "script",
           "id": "content/pipeline/language-trap-audit.ts",
           "version": "v1",
@@ -2623,9 +2623,7 @@
         "reviewed_at": "2026-08-15T10:31:00.082Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "no negation-contrast constructions"
-      }
-    ],
-    "trap-rhetorical-pivot": [
+      },
       {
         "field_hash": {
           "md": "b8d2a80c8e9f",
@@ -2637,10 +2635,12 @@
           "id": "agent:pq_09",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-22T07:02:00.218Z",
+        "reviewed_at": "2026-08-22T07:02:00.181Z",
         "reviewed_sha": "7fb8fcfc1dbb2807b71f228072c268df9ff17611",
         "severity": "Full-context agent read of the whole block; all ten trap categories judged in context. No instance of this category found."
-      },
+      }
+    ],
+    "trap-rhetorical-pivot": [
       {
         "field_hash": {
           "md": "b8d2a80c8e9f",
@@ -2657,9 +2657,7 @@
         "reviewed_at": "2026-08-15T10:31:00.082Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "no rhetorical pivots"
-      }
-    ],
-    "trap-em-dash": [
+      },
       {
         "field_hash": {
           "md": "b8d2a80c8e9f",
@@ -2671,10 +2669,12 @@
           "id": "agent:pq_09",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-22T07:02:00.256Z",
+        "reviewed_at": "2026-08-22T07:02:00.218Z",
         "reviewed_sha": "7fb8fcfc1dbb2807b71f228072c268df9ff17611",
         "severity": "Full-context agent read of the whole block; all ten trap categories judged in context. No instance of this category found."
-      },
+      }
+    ],
+    "trap-em-dash": [
       {
         "field_hash": {
           "md": "b8d2a80c8e9f",
@@ -2691,9 +2691,7 @@
         "reviewed_at": "2026-08-15T10:31:00.082Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "dash density acceptable (0 in 171 words)"
-      }
-    ],
-    "trap-triples": [
+      },
       {
         "field_hash": {
           "md": "b8d2a80c8e9f",
@@ -2705,10 +2703,12 @@
           "id": "agent:pq_09",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-22T07:02:00.295Z",
+        "reviewed_at": "2026-08-22T07:02:00.256Z",
         "reviewed_sha": "7fb8fcfc1dbb2807b71f228072c268df9ff17611",
         "severity": "Full-context agent read of the whole block; all ten trap categories judged in context. No instance of this category found."
-      },
+      }
+    ],
+    "trap-triples": [
       {
         "field_hash": {
           "md": "b8d2a80c8e9f",
@@ -2725,9 +2725,7 @@
         "reviewed_at": "2026-08-15T10:31:00.082Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "triple density acceptable (0 in 171 words)"
-      }
-    ],
-    "trap-closing-aphorism": [
+      },
       {
         "field_hash": {
           "md": "b8d2a80c8e9f",
@@ -2739,10 +2737,12 @@
           "id": "agent:pq_09",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-22T07:02:00.333Z",
+        "reviewed_at": "2026-08-22T07:02:00.295Z",
         "reviewed_sha": "7fb8fcfc1dbb2807b71f228072c268df9ff17611",
         "severity": "Full-context agent read of the whole block; all ten trap categories judged in context. No instance of this category found."
-      },
+      }
+    ],
+    "trap-closing-aphorism": [
       {
         "field_hash": {
           "md": "b8d2a80c8e9f",
@@ -2759,9 +2759,7 @@
         "reviewed_at": "2026-08-15T10:31:00.082Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "closer is content, not aphorism"
-      }
-    ],
-    "trap-meta-commentary": [
+      },
       {
         "field_hash": {
           "md": "b8d2a80c8e9f",
@@ -2773,10 +2771,12 @@
           "id": "agent:pq_09",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-22T07:02:00.371Z",
+        "reviewed_at": "2026-08-22T07:02:00.333Z",
         "reviewed_sha": "7fb8fcfc1dbb2807b71f228072c268df9ff17611",
         "severity": "Full-context agent read of the whole block; all ten trap categories judged in context. No instance of this category found."
-      },
+      }
+    ],
+    "trap-meta-commentary": [
       {
         "field_hash": {
           "md": "b8d2a80c8e9f",
@@ -2793,9 +2793,7 @@
         "reviewed_at": "2026-08-15T10:31:00.082Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "no meta-commentary on the block's own rhetoric"
-      }
-    ],
-    "trap-thesis-restatement": [
+      },
       {
         "field_hash": {
           "md": "b8d2a80c8e9f",
@@ -2807,10 +2805,12 @@
           "id": "agent:pq_09",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-22T07:02:00.408Z",
+        "reviewed_at": "2026-08-22T07:02:00.371Z",
         "reviewed_sha": "7fb8fcfc1dbb2807b71f228072c268df9ff17611",
         "severity": "Full-context agent read of the whole block; all ten trap categories judged in context. No instance of this category found."
-      },
+      }
+    ],
+    "trap-thesis-restatement": [
       {
         "field_hash": {
           "md": "b8d2a80c8e9f",
@@ -2827,9 +2827,7 @@
         "reviewed_at": "2026-08-15T10:31:00.082Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "no thesis restatement"
-      }
-    ],
-    "trap-performed-warmth": [
+      },
       {
         "field_hash": {
           "md": "b8d2a80c8e9f",
@@ -2841,10 +2839,12 @@
           "id": "agent:pq_09",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-22T07:02:00.446Z",
+        "reviewed_at": "2026-08-22T07:02:00.408Z",
         "reviewed_sha": "7fb8fcfc1dbb2807b71f228072c268df9ff17611",
         "severity": "Full-context agent read of the whole block; all ten trap categories judged in context. No instance of this category found."
-      },
+      }
+    ],
+    "trap-performed-warmth": [
       {
         "field_hash": {
           "md": "b8d2a80c8e9f",
@@ -2861,9 +2861,7 @@
         "reviewed_at": "2026-08-15T10:31:00.082Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "register is institutional"
-      }
-    ],
-    "trap-superlative": [
+      },
       {
         "field_hash": {
           "md": "b8d2a80c8e9f",
@@ -2875,10 +2873,12 @@
           "id": "agent:pq_09",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-22T07:02:00.483Z",
+        "reviewed_at": "2026-08-22T07:02:00.446Z",
         "reviewed_sha": "7fb8fcfc1dbb2807b71f228072c268df9ff17611",
         "severity": "Full-context agent read of the whole block; all ten trap categories judged in context. No instance of this category found."
-      },
+      }
+    ],
+    "trap-superlative": [
       {
         "field_hash": {
           "md": "b8d2a80c8e9f",
@@ -2895,9 +2895,7 @@
         "reviewed_at": "2026-08-15T10:31:00.082Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "superlative density acceptable (0)"
-      }
-    ],
-    "trap-nonspeakable": [
+      },
       {
         "field_hash": {
           "md": "b8d2a80c8e9f",
@@ -2909,10 +2907,12 @@
           "id": "agent:pq_09",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-22T07:02:00.521Z",
+        "reviewed_at": "2026-08-22T07:02:00.483Z",
         "reviewed_sha": "7fb8fcfc1dbb2807b71f228072c268df9ff17611",
         "severity": "Full-context agent read of the whole block; all ten trap categories judged in context. No instance of this category found."
-      },
+      }
+    ],
+    "trap-nonspeakable": [
       {
         "field_hash": {
           "md": "b8d2a80c8e9f",
@@ -2929,6 +2929,21 @@
         "reviewed_at": "2026-08-15T10:31:00.082Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "sentence lengths speakable"
+      },
+      {
+        "field_hash": {
+          "md": "b8d2a80c8e9f",
+          "ts": "615760fbe885"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_09",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T07:02:00.521Z",
+        "reviewed_sha": "7fb8fcfc1dbb2807b71f228072c268df9ff17611",
+        "severity": "Full-context agent read of the whole block; all ten trap categories judged in context. No instance of this category found."
       }
     ],
     "wall-base-ring-minimal": [
@@ -3246,6 +3261,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T18:40:33.445Z",
+  "updated_at": "2026-12-11T15:36:50.767Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

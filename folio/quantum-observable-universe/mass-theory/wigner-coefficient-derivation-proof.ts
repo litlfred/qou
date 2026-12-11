@@ -3,7 +3,10 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:wigner-coefficient-derivation-argument",
   renamedFrom: ["prf:wigner-coefficient-derivation"],
-  title: "The Frobenius-reciprocity argument for the Wigner coefficient, and its missing step",
   interprets: "conj:wigner-coefficient-derivation",
-  uses: ["conj:wigner-coefficient-derivation", "prop:wedderburn-trace-identity", "conj:q-integer-mass-formula"],
+  title: "Proof of Wigner coefficient $[5]_q! \\cdot m_e$ from Frobenius reciprocity",
+  uses: ["conj:wigner-coefficient-derivation"],
+  authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Was the proof of the former prop:wigner-coefficient-derivation. The block is now conj:wigner-coefficient-derivation (bean qou-nvth), so this text is the argument towards it, not a proof." },
+  ],
 });

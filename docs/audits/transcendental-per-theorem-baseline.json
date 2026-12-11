@@ -137,7 +137,7 @@
   "QOU/Transcendental/BraidKnotOctonion/SeifertSystem.lean": 5,
   "QOU/Transcendental/BraidKnotOctonion/SincDeriv.lean": 3,
   "QOU/Transcendental/BraidKnotOctonion/Topology/PL/ThinTriangle.lean": 5,
-  "QOU/Transcendental/BraidKnotOctonion/TwistFillingNZ.lean": 31,
+  "QOU/Transcendental/BraidKnotOctonion/TwistFillingNZ.lean": 18,
   "QOU/Transcendental/BraidKnotOctonion/UnknotReal.lean": 15,
   "QOU/Transcendental/BraidKnotOctonion/WhiteheadBraidVolumeConjecture.lean": 10,
   "QOU/Transcendental/BraidKnotOctonion/WhiteheadChainVolume.lean": 5,
@@ -161,7 +161,7 @@
   "QOU/Transcendental/BraidsAndKnots/BlockResidues.lean": 12,
   "QOU/Transcendental/BraidsAndKnots/BondCutSymmetryFibreTowerBound.lean": 1,
   "QOU/Transcendental/BraidsAndKnots/BondCutSymmetryLogBound.lean": 4,
-  "QOU/Transcendental/BraidsAndKnots/BondCutSymmetryNoSignDefiniteLogBound.lean": 9,
+  "QOU/Transcendental/BraidsAndKnots/BondCutSymmetryNoSignDefiniteLogBound.lean": 7,
   "QOU/Transcendental/BraidsAndKnots/BringFiberActionInstance.lean": 8,
   "QOU/Transcendental/BraidsAndKnots/Cl3Zeta5PslqIndependence.lean": 6,
   "QOU/Transcendental/BraidsAndKnots/ConfinementPhaseStratificationReal.lean": 5,
@@ -232,7 +232,6 @@
   "QOU/Transcendental/Confinement/SilverRatioBetaDecayNullReal.lean": 5,
   "QOU/Transcendental/Confinement/WeakChiralityRootLabelReal.lean": 1,
   "QOU/Transcendental/Confinement/WedderburnCatalanBridge.lean": 3,
-  "QOU/Transcendental/Confinement/WedderburnCatalanConfinementBridge.lean": 1,
   "QOU/Transcendental/Confinement/WedderburnMassFormulaReal.lean": 2,
   "QOU/Transcendental/Core/BlochDefectJetTaylor.lean": 8,
   "QOU/Transcendental/Core/CategoricalHamiltonianLegendreReal.lean": 7,
@@ -242,7 +241,7 @@
   "QOU/Transcendental/Core/JacobiThetaLocatedCut.lean": 5,
   "QOU/Transcendental/Core/KnotFactorFrobeniusPairing.lean": 1,
   "QOU/Transcendental/Core/PolylogBernoulliCoeff.lean": 3,
-  "QOU/Transcendental/Core/PolylogLocatedCut.lean": 12,
+  "QOU/Transcendental/Core/PolylogLocatedCut.lean": 5,
   "QOU/Transcendental/Core/QBetaEnergyDictionaryReal.lean": 4,
   "QOU/Transcendental/Core/ReebHamiltonianChartBridgeReal.lean": 1,
   "QOU/Transcendental/EightEighteenHabiroSign.lean": 3,
@@ -310,8 +309,6 @@
   "QOU/Transcendental/MassTheory/BridgeAP2Regular.lean": 5,
   "QOU/Transcendental/MassTheory/BridgeAStokesAlgebraic.lean": 2,
   "QOU/Transcendental/MassTheory/BridgeAStokesNBody.lean": 5,
-  "QOU/Transcendental/MassTheory/BringDegenerationVanishingPeriods.lean": 3,
-  "QOU/Transcendental/MassTheory/BringS4FamilyVanishingPeriods.lean": 2,
   "QOU/Transcendental/MassTheory/BringSchwingerNormalizationDerivationReal.lean": 9,
   "QOU/Transcendental/MassTheory/ClosureNormalisationDefect.lean": 5,
   "QOU/Transcendental/MassTheory/ComplexDilogReflectionExt.lean": 13,
@@ -331,7 +328,6 @@
   "QOU/Transcendental/MassTheory/FiveTwoOhtsukiBridge.lean": 20,
   "QOU/Transcendental/MassTheory/GeodesicFaceH3.lean": 2,
   "QOU/Transcendental/MassTheory/GrothendieckPeriodDischarge.lean": 14,
-  "QOU/Transcendental/MassTheory/HadronicMassData.lean": 4,
   "QOU/Transcendental/MassTheory/HyperbolicGeodesicUniqueness.lean": 2,
   "QOU/Transcendental/MassTheory/HyperbolicGeodesicZAxisUniqueness.lean": 1,
   "QOU/Transcendental/MassTheory/HyperbolicIsometryAffine.lean": 5,
@@ -380,13 +376,13 @@
   "QOU/Transcendental/MassTheory/NZVolumeCritical.lean": 13,
   "QOU/Transcendental/MassTheory/NZVolumeInteriorMax.lean": 21,
   "QOU/Transcendental/MassTheory/ObtuseTiling.lean": 4,
-  "QOU/Transcendental/MassTheory/PhiKohnoNormalisation.lean": 2,
+  "QOU/Transcendental/MassTheory/PhiKohnoNormalisation.lean": 4,
   "QOU/Transcendental/MassTheory/QWalkBesselAlgebra.lean": 2,
   "QOU/Transcendental/MassTheory/RingMassLinkingNumber.lean": 8,
   "QOU/Transcendental/MassTheory/SchwingerMeasureShape.lean": 3,
   "QOU/Transcendental/MassTheory/SegmentCollisionDatum.lean": 10,
-  "QOU/Transcendental/MassTheory/SlotRealEvaluation.lean": 4,
-  "QOU/Transcendental/MassTheory/SpuriousClosureBinding.lean": 7,
+  "QOU/Transcendental/MassTheory/SlotRealEvaluation.lean": 1,
+  "QOU/Transcendental/MassTheory/SpuriousClosureBinding.lean": 6,
   "QOU/Transcendental/MassTheory/SurfaceExponentIsDimension.lean": 5,
   "QOU/Transcendental/MassTheory/TotallyGeodesicFaces.lean": 12,
   "QOU/Transcendental/MassTheory/VolumeIndependenceAudit.lean": 4,
@@ -477,10 +473,9 @@
   "QOU/Transcendental/MathlibExt/ParallelogramContour.lean": 8,
   "QOU/Transcendental/MathlibExt/PathLebesgue.lean": 4,
   "QOU/Transcendental/MathlibExt/PeriodicDenseReal.lean": 2,
-  "QOU/Transcendental/MathlibExt/Polylog/Basic.lean": 38,
-  "QOU/Transcendental/MathlibExt/Polylog/BernoulliJet.lean": 26,
-  "QOU/Transcendental/MathlibExt/Polylog/Clausen.lean": 25,
-  "QOU/Transcendental/MathlibExt/Polylog/ClausenHorn.lean": 28,
+  "QOU/Transcendental/MathlibExt/Polylog/Basic.lean": 3,
+  "QOU/Transcendental/MathlibExt/Polylog/Clausen.lean": 16,
+  "QOU/Transcendental/MathlibExt/Polylog/ClausenHorn.lean": 18,
   "QOU/Transcendental/MathlibExt/QGevreyOrder.lean": 44,
   "QOU/Transcendental/MathlibExt/QPochhammerTheta.lean": 6,
   "QOU/Transcendental/MathlibExt/RigidityReductionScope.lean": 1,
@@ -511,7 +506,6 @@
   "QOU/Transcendental/Nuclear/BarEvenJetArchimedean.lean": 2,
   "QOU/Transcendental/Nuclear/BarOddLadderShape.lean": 3,
   "QOU/Transcendental/Nuclear/BetaVertexBudget.lean": 2,
-  "QOU/Transcendental/Nuclear/BondDecayRates.lean": 4,
   "QOU/Transcendental/Nuclear/BondScaleUniversality.lean": 2,
   "QOU/Transcendental/Nuclear/BondWordOptionsReal.lean": 8,
   "QOU/Transcendental/Nuclear/BoostFactorNZNormalization.lean": 5,
@@ -562,7 +556,7 @@
   "QOU/Transcendental/Nuclear/FiveTwoRootStructure.lean": 6,
   "QOU/Transcendental/Nuclear/FiveTwoStepALogAlgebra.lean": 1,
   "QOU/Transcendental/Nuclear/FiveTwoSumRuleIntegrandReal.lean": 3,
-  "QOU/Transcendental/Nuclear/FlavourCellUnitPole.lean": 7,
+  "QOU/Transcendental/Nuclear/FlavourCellUnitPole.lean": 6,
   "QOU/Transcendental/Nuclear/FloorRemainderFromDerivedShapeFields.lean": 3,
   "QOU/Transcendental/Nuclear/HadronChargeLineCoulombReal.lean": 3,
   "QOU/Transcendental/Nuclear/InterfaceScalarReal.lean": 6,
@@ -597,7 +591,7 @@
   "QOU/Transcendental/Nuclear/PhiBSArgumentIdentificationReal.lean": 9,
   "QOU/Transcendental/Nuclear/PressureRadiusGrowth.lean": 9,
   "QOU/Transcendental/Nuclear/PretzelRemainderFromPtolemy.lean": 3,
-  "QOU/Transcendental/Nuclear/QHankelOrthogonalityAndInversionReal.lean": 44,
+  "QOU/Transcendental/Nuclear/QHankelOrthogonalityAndInversionReal.lean": 32,
   "QOU/Transcendental/Nuclear/QTetFccDeficitClosedForm.lean": 5,
   "QOU/Transcendental/Nuclear/Qsqrt3SaddleArithmetic.lean": 12,
   "QOU/Transcendental/Nuclear/SilverRatioCounitExclusionReal.lean": 8,
@@ -614,7 +608,6 @@
   "QOU/Transcendental/Nuclear/UnitaryLineNoEnergy.lean": 1,
   "QOU/Transcendental/Nuclear/WindingGFTransform.lean": 6,
   "QOU/Transcendental/Observations/BraneTowerResolvent.lean": 2,
-  "QOU/Transcendental/Observations/CasimirEpsilonVacuumReal.lean": 2,
   "QOU/Transcendental/Observations/ConjecturesReal.lean": 4,
   "QOU/Transcendental/Observations/ConnectorVol41ChainReal.lean": 15,
   "QOU/Transcendental/Observations/CrossingDiscriminantThetaFree.lean": 1,
@@ -682,17 +675,18 @@
   "QOU/Transcendental/StieltjesCompactDeterminacy.lean": 8,
   "QOU/Transcendental/StochasticMechanics/MacroscopicStabilityEquivalence.lean": 2,
   "QOU/Transcendental/ToricConicOpt/LagrangianCollisionFlowReal.lean": 2,
-  "QOU/Transcendental/Zeta/ArchimedeanExpCut.lean": 2,
-  "QOU/Transcendental/Zeta/CarlsonTheorem.lean": 16,
-  "QOU/Transcendental/Zeta/GammaMultiplication.lean": 11,
-  "QOU/Transcendental/Zeta/HasseConvergence.lean": 13,
-  "QOU/Transcendental/Zeta/HasseFractionalDividedPower.lean": 7,
+  "QOU/Transcendental/Zeta/ArchimedeanExpCut.lean": 1,
+  "QOU/Transcendental/Zeta/ArchimedeanGammaCut.lean": 1,
+  "QOU/Transcendental/Zeta/CarlsonTheorem.lean": 2,
+  "QOU/Transcendental/Zeta/GammaMultiplication.lean": 2,
+  "QOU/Transcendental/Zeta/HasseConvergence.lean": 5,
+  "QOU/Transcendental/Zeta/HasseFractionalDividedPower.lean": 3,
   "QOU/Transcendental/Zeta/IntegerFunctionalEquation.lean": 3,
   "QOU/Transcendental/Zeta/KloostermanSelbergDual.lean": 2,
   "QOU/Transcendental/Zeta/MertensForm.lean": 1,
   "QOU/Transcendental/Zeta/NegativeIntegerAlgebraic.lean": 3,
   "QOU/Transcendental/Zeta/SpectralLinearIndependence.lean": 1,
-  "QOU/Transcendental/Zeta/WeilPositivity.lean": 5,
+  "QOU/Transcendental/Zeta/WeilPositivity.lean": 3,
   "QOU/Transcendental/Zeta/ZeroSymmetry.lean": 4
  },
  "admitted": {
@@ -704,12 +698,12 @@
   "QOU/Transcendental/BraidKnotOctonion/PLSampleGeom.lean": {
    "bean": "qou-9wqx",
    "base": "9b7e8d1a299",
-   "units": 1
+   "units": 2
   },
   "QOU/Transcendental/BraidKnotOctonion/TwistFillingNZ.lean": {
    "bean": "qou-9wqx",
    "base": "9b7e8d1a299",
-   "units": 31
+   "units": 18
   },
   "QOU/Transcendental/BringsSurface/WeilZeta.lean": {
    "bean": "qou-9wqx",
@@ -739,7 +733,7 @@
   "QOU/Transcendental/Core/PolylogLocatedCut.lean": {
    "bean": "qou-9wqx",
    "base": "9b7e8d1a299",
-   "units": 12
+   "units": 5
   },
   "QOU/Transcendental/FluidDynamics/LambCalculusArchimedean.lean": {
    "bean": "qou-9wqx",
@@ -761,25 +755,10 @@
    "base": "9b7e8d1a299",
    "units": 1
   },
-  "QOU/Transcendental/MassTheory/BringDegenerationVanishingPeriods.lean": {
-   "bean": "qou-9wqx",
-   "base": "9b7e8d1a299",
-   "units": 3
-  },
-  "QOU/Transcendental/MassTheory/BringS4FamilyVanishingPeriods.lean": {
-   "bean": "qou-9wqx",
-   "base": "9b7e8d1a299",
-   "units": 2
-  },
   "QOU/Transcendental/MassTheory/CoordinationBulkCriterion.lean": {
    "bean": "qou-9wqx",
    "base": "9b7e8d1a299",
    "units": 3
-  },
-  "QOU/Transcendental/MassTheory/HadronicMassData.lean": {
-   "bean": "qou-9wqx",
-   "base": "9b7e8d1a299",
-   "units": 4
   },
   "QOU/Transcendental/MassTheory/MTower/NamedChoiceAttackN18N25Real.lean": {
    "bean": "qou-9wqx",
@@ -794,7 +773,7 @@
   "QOU/Transcendental/MassTheory/PhiKohnoNormalisation.lean": {
    "bean": "qou-9wqx",
    "base": "9b7e8d1a299",
-   "units": 2
+   "units": 4
   },
   "QOU/Transcendental/MassTheory/QWalkBesselAlgebra.lean": {
    "bean": "qou-9wqx",
@@ -804,7 +783,7 @@
   "QOU/Transcendental/MassTheory/SlotRealEvaluation.lean": {
    "bean": "qou-9wqx",
    "base": "9b7e8d1a299",
-   "units": 4
+   "units": 1
   },
   "QOU/Transcendental/MassTheory/SurfaceExponentIsDimension.lean": {
    "bean": "qou-9wqx",
@@ -814,22 +793,17 @@
   "QOU/Transcendental/MathlibExt/Polylog/Basic.lean": {
    "bean": "qou-9wqx",
    "base": "9b7e8d1a299",
-   "units": 38
-  },
-  "QOU/Transcendental/MathlibExt/Polylog/BernoulliJet.lean": {
-   "bean": "qou-9wqx",
-   "base": "9b7e8d1a299",
-   "units": 26
+   "units": 3
   },
   "QOU/Transcendental/MathlibExt/Polylog/Clausen.lean": {
    "bean": "qou-9wqx",
    "base": "9b7e8d1a299",
-   "units": 25
+   "units": 16
   },
   "QOU/Transcendental/MathlibExt/Polylog/ClausenHorn.lean": {
    "bean": "qou-9wqx",
    "base": "9b7e8d1a299",
-   "units": 28
+   "units": 18
   },
   "QOU/Transcendental/MathlibExt/RothAuxiliaryInt.lean": {
    "bean": "qou-9wqx",
@@ -849,27 +823,32 @@
   "QOU/Transcendental/Zeta/ArchimedeanExpCut.lean": {
    "bean": "qou-9wqx",
    "base": "9b7e8d1a299",
-   "units": 2
+   "units": 1
+  },
+  "QOU/Transcendental/Zeta/ArchimedeanGammaCut.lean": {
+   "bean": "qou-9wqx",
+   "base": "9b7e8d1a299",
+   "units": 1
   },
   "QOU/Transcendental/Zeta/CarlsonTheorem.lean": {
    "bean": "qou-9wqx",
    "base": "9b7e8d1a299",
-   "units": 16
+   "units": 2
   },
   "QOU/Transcendental/Zeta/GammaMultiplication.lean": {
    "bean": "qou-9wqx",
    "base": "9b7e8d1a299",
-   "units": 11
+   "units": 2
   },
   "QOU/Transcendental/Zeta/HasseConvergence.lean": {
    "bean": "qou-9wqx",
    "base": "9b7e8d1a299",
-   "units": 13
+   "units": 5
   },
   "QOU/Transcendental/Zeta/HasseFractionalDividedPower.lean": {
    "bean": "qou-9wqx",
    "base": "9b7e8d1a299",
-   "units": 7
+   "units": 3
   },
   "QOU/Transcendental/Zeta/KloostermanSelbergDual.lean": {
    "bean": "qou-9wqx",
@@ -884,7 +863,7 @@
   "QOU/Transcendental/Zeta/WeilPositivity.lean": {
    "bean": "qou-9wqx",
    "base": "9b7e8d1a299",
-   "units": 5
+   "units": 3
   }
  }
 }

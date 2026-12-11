@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-wedderburn-weight-canonical",
     "papers/quantum-observable-universe/blocks/prop-algebraic-gns-embedding",
-    "papers/quantum-observable-universe/blocks/def-plancherel-term-7-formulation"
+    "papers/quantum-observable-universe/blocks/conj-plancherel-term-7-formulation"
   ],
   "cites": [
     "references/vershik-kerov1977",

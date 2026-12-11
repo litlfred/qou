@@ -8,15 +8,15 @@ import QOU.StandardModel.ElectroweakBringSchwingerBridge
 # `QOU.StandardModel.WeakDecayKMSPassivityAndCouplings` — Reflection-Depleted Axial Charge,
 # Unitary Cayley Cabibbo Identity, and Pusz–Woronowicz KMS Ground-State Passivity
 
-Pure commutative-ring, field, and ordered-ring formalization (`0 ℝ`, `0 sorry`, `0` custom axioms,
+Pure commutative-ring and ordered-ring formalization (`0 ℝ`, `0 sorry`, `0` custom axioms,
 `0` global instances) for the conditional weak-decay coupling and passivity bridge:
 
-1. **Section 1 (`[CommRing R]` / `[Field F]`):** Division-free Laurent identity
+1. **Section 1 (`[CommRing R]`):** Division-free Laurent identity
    `(q + q⁻¹)^2 - 1 = q^2 + 1 + q⁻²` (`[2]_q^2 - 1 = [3]_q`), combining with
    `QOU.QFTMath.SpinFlavour.axial_charge` (`5/3` on `Sym³(ℚ⁴)`) so subtracting the `(2,1)`
    reflection-block Markov weight `[2]_q⁻²` gives `g_A^{(0)}(q) = (5/3)(1 - [2]_q⁻²) =
    (5/3)([3]_q / [2]_q^2)`.
-2. **Section 2 (`[CommRing R]` / `[Field F]`):** Cleared-denominator unitary Cayley / Padé Cabibbo
+2. **Section 2 (`[CommRing R]`, ordered results over `[IsStrictOrderedRing R]`):** Cleared-denominator unitary Cayley / Padé Cabibbo
    identity `([2]_q^2 + 4 h_A^2) V_{ud}^2 = [2]_q^2` and exact two-generation unitarity
    `V_{ud}^2 + V_{us}^2 = 1` with `V_{ud}^2 (1 + 4 P_q^{\mathrm{coll}}) = 1`.
 3. **Section 3 (`[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`):** Constructive
@@ -185,11 +185,13 @@ theorem cabibbo_cayley_unitarity {R : Type*} [CommRing R] (q : Rˣ)
       Ring.inverse ((qTwoUnit q) ^ 2 + 4 * (hSkeinUnit q) ^ 2) *
       (qTwoUnit q * Ring.inverse (qTwoUnit q) + 1) * e2
 
-/-- Over any strict ordered field, `0 < q` automatically discharges non-vanishing denominators and
-places `vUdSq q ∈ (0, 1]` with `vUdSq q + vUsSq q = 1`. -/
+/-- Over a strict ordered commutative ring, `0 < q` makes `[2]_q` and the Cayley denominator
+positive, and for a unit denominator places `vUdSq q ∈ (0, 1]` with `vUdSq q + vUsSq q = 1`.
+(Over an ordered field the denominator is a unit because it is positive.) -/
 theorem cabibbo_cayley_ordered_unitarity
-    {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
-    (q : Fˣ) (hq : 0 < (q : F)) :
+    {F : Type*} [CommRing F] [LinearOrder F] [IsStrictOrderedRing F]
+    (q : Fˣ) (hq : 0 < (q : F))
+    (hden : IsUnit (cabibboCayleyDen (qTwoUnit q) (hSkeinUnit q))) :
     0 < qTwoUnit q ∧
       0 < cabibboCayleyDen (qTwoUnit q) (hSkeinUnit q) ∧
       0 < vUdSq q ∧
@@ -206,18 +208,18 @@ theorem cabibbo_cayley_ordered_unitarity
     rw [cabibboCayleyDen_eq_five_hSkein_sq_add_four]
     have hsq_nonneg : 0 ≤ (hSkeinUnit q) ^ 2 := sq_nonneg _
     linarith
-  have hunit := cabibbo_cayley_unitarity q (isUnit_iff_ne_zero.mpr hden_pos.ne')
-    (isUnit_iff_ne_zero.mpr hq2_pos.ne')
-  have hvud_pos : 0 < vUdSq q := by
-    unfold vUdSq
-    rw [Ring.inverse_eq_inv']
-    exact mul_pos (sq_pos_of_pos hq2_pos) (inv_pos.mpr hden_pos)
-  have hvus_nonneg : 0 ≤ vUsSq q := by
-    unfold vUsSq
-    rw [Ring.inverse_eq_inv']
-    exact mul_nonneg (mul_nonneg (by norm_num) (sq_nonneg _)) (inv_nonneg.mpr hden_pos.le)
-  have hvud_le_one : vUdSq q ≤ 1 := by linarith [hunit.2.1]
-  exact ⟨hq2_pos, hden_pos, hvud_pos, hvud_le_one, hunit.2.1⟩
+  have e1 := Ring.mul_inverse_cancel _ hden
+  have hinv_pos : 0 < Ring.inverse (cabibboCayleyDen (qTwoUnit q) (hSkeinUnit q)) :=
+    pos_of_mul_pos_right (e1 ▸ one_pos) hden_pos.le
+  have hsum : vUdSq q + vUsSq q = 1 := by
+    unfold vUdSq vUsSq
+    unfold cabibboCayleyDen at e1 ⊢
+    linear_combination e1
+  have hvud_pos : 0 < vUdSq q := mul_pos (pow_pos hq2_pos 2) hinv_pos
+  have hvus_nonneg : 0 ≤ vUsSq q :=
+    mul_nonneg (mul_nonneg (by norm_num) (sq_nonneg _)) hinv_pos.le
+  have hvud_le_one : vUdSq q ≤ 1 := by linarith
+  exact ⟨hq2_pos, hden_pos, hvud_pos, hvud_le_one, hsum⟩
 
 /-! ## Section 3: Pusz–Woronowicz KMS Ground-State Passivity & Exact Proton Stability (`Γ_p = 0`) -/
 
@@ -371,7 +373,7 @@ encodes the Behrens–Bühring / Feshbach Fermi golden-rule rate relation
 with `radCorr = (1 + δ_R′)(1 + Δ_R^V)` the radiative factor of the standard law, and the
 reciprocal lifetime relation `tau_n * gamma_n = 1`.
 -- Ref: [behrens-buhring1982] Behrens & Buhring, Electron Radial Wave Functions and Nuclear Beta-decay, Clarendon Press (1982) -/
-class NeutronLifetimeWeakBridgeClass (K : Type*) [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+class NeutronLifetimeWeakBridgeClass (K : Type*) [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     (p : K) (q : Kˣ) (α_v m_e m_p phaseSpace radCorr hbar tau_n gamma_n : K)
     [ElectroweakVevFixedPointClassP p (q : K) α_v] : Prop where
   period_pos : 0 < p
@@ -394,8 +396,9 @@ class NeutronLifetimeWeakBridgeClass (K : Type*) [Field K] [LinearOrder K] [IsSt
 3. Cleared inverse-lifetime identity
    `tau_n * (α_v^4 m_e^5 vUdSq(q) (1 + 3 gAZero(q)^2) phaseSpace) = 4 p^3 hbar m_p^4`. -/
 theorem neutron_lifetime_weak_bridge_derived
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     (p : K) (q : Kˣ) (α_v m_e m_p phaseSpace radCorr hbar tau_n gamma_n : K)
+    (hα : IsUnit α_v) (hden : IsUnit (cabibboCayleyDen (qTwoUnit q) (hSkeinUnit q)))
     [ew : ElectroweakVevFixedPointClassP p (q : K) α_v]
     [inst : NeutronLifetimeWeakBridgeClass K p q α_v m_e m_p phaseSpace radCorr hbar tau_n gamma_n] :
     ewFixedPointCubicP p (q : K) α_v = 0 ∧
@@ -404,8 +407,8 @@ theorem neutron_lifetime_weak_bridge_derived
       tau_n * (α_v ^ 4 * m_e ^ 5 * vUdSq q * (1 + 3 * (gAZero q) ^ 2) * phaseSpace * radCorr) =
         4 * p ^ 3 * hbar * m_p ^ 4 := by
   have hcub : ewFixedPointCubicP p (q : K) α_v = 0 :=
-    (ew_vev_is_fixed_point_rootP p (q : K) α_v inst.period_pos.ne').1
-  have hvud : 0 < vUdSq q := (cabibbo_cayley_ordered_unitarity q inst.q_pos).2.2.1
+    (ewFixedPoint_iff_cubicP p (q : K) α_v hα).mp ew.fixed_point
+  have hvud : 0 < vUdSq q := (cabibbo_cayley_ordered_unitarity q inst.q_pos hden).2.2.1
   have hgA_pos : 0 < 1 + 3 * (gAZero q) ^ 2 := by
     have hsq : 0 ≤ (gAZero q) ^ 2 := sq_nonneg _
     linarith
@@ -470,16 +473,18 @@ noncomputable def trivialModelNeutronLifetimeWeakBridge :
   have hp_ne : p ≠ 0 := hp_pos.ne'
   have hfp : IsElectroweakVevFixedPointP p (q : ℚ) α_v := by
     unfold IsElectroweakVevFixedPointP ewFixedPointConstP ewHabiroNormP
-    rw [ewBringZeroModeP_eq_one_div_p hp_ne, Ring.inverse_eq_inv', ← div_eq_mul_inv, inv_eq_one_div]
+    rw [ewBringZeroModeP_eq_inverse p (isUnit_iff_ne_zero.mpr two_ne_zero)
+      (isUnit_iff_ne_zero.mpr three_ne_zero), Ring.inverse_eq_inv', ← div_eq_mul_inv, inv_eq_one_div,
+      inv_eq_one_div]
     have hdiv : 1 / p = denP / numP := by
       dsimp only [p]
-      field_simp [hnumP_pos.ne', hdenP_pos.ne']
+      exact one_div_div numP denP
     have h1 :
         1 / p - α_v * (QOU.QInteger.qIntBal (q : ℚ) 2 / (8 * p)) *
             (1 - (hbarQ (q : ℚ)) ^ 2 * α_v) =
           (1 / p) * numP := by
       dsimp only [numP]
-      field_simp [hp_ne]
+      ring_nf
     calc
       1 / α_v = ewDressedTreeComplexity (q : ℚ) + denP := by
         dsimp only [denP]; ring
@@ -499,7 +504,8 @@ noncomputable def trivialModelNeutronLifetimeWeakBridge :
   let gamma_n : ℚ := rhs / lhsDen
   let tau_n : ℚ := lhsDen / rhs
   have hq_pos : 0 < (q : ℚ) := by dsimp only [q]; norm_num
-  have hvud_pos : 0 < vUdSq q := (cabibbo_cayley_ordered_unitarity q hq_pos).2.2.1
+  have hvud_pos : 0 < vUdSq q := (cabibbo_cayley_ordered_unitarity q hq_pos
+    (isUnit_iff_ne_zero.mpr (by rw [cabibboCayleyDen_eq_five_hSkein_sq_add_four]; positivity))).2.2.1
   have hrhs_pos : 0 < rhs := by
     dsimp only [rhs]
     have ha4 : 0 < α_v ^ 4 := by dsimp only [α_v]; norm_num
@@ -522,6 +528,7 @@ noncomputable def trivialModelNeutronLifetimeWeakBridge :
         exact div_mul_cancel₀ rhs hlhsDen_pos.ne'
       lifetime_inv_rate := by
         dsimp only [tau_n, gamma_n]
-        field_simp [hrhs_pos.ne', hlhsDen_pos.ne'] }
+        rw [div_mul_div_comm, mul_comm lhsDen rhs]
+        exact div_self (mul_ne_zero hrhs_pos.ne' hlhsDen_pos.ne') }
 
 end QOU.StandardModel

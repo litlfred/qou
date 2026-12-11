@@ -26,4 +26,4 @@ $$
   \frac{1}{\alpha_{EM}} \;=\; q\,[9]_q[10]_q + \frac{2}{3\pi} + \mathcal{O}(\alpha).
 $$
 
-The substitution is the only step that uses the first assumption, and it treats the remainder as an unspecified quantity carried through unchanged; the value of the tree term is likewise taken from the projection above. The argument controls the zero-mode term exactly. It says nothing about the size of the $\mathcal{O}(\alpha)$ remainder beyond what the first assumption asserts. $\square$
+The argument controls the two displayed terms exactly. It says nothing about the size of the $\mathcal{O}(\alpha)$ remainder beyond what the first assumption asserts.

@@ -1,4 +1,4 @@
-import QOU.Transcendental.MathlibExt.Polylog.FiveTerm.LiTwoFiveTermPrime
+import QOU.Transcendental.MathlibExt.FiveTwoAbelFiveTerm
 
 /-!
 # The dilogarithm five-term (Abel) relation for `Li₂`, on the unit square
@@ -32,26 +32,31 @@ rest is `linear_combination`.
   `DilogReflection.LiTwo_reflection'` (`DilogReflection.lean`).
 * `Li₂(1/2) = π²/12 − (log 2)²/2`: `DilogReflection.LiTwo_half` (same file).
 
-Archimedean step: T2 rogersL_fiveTerm_add
+Archimedean step: T2 LiTwo_fiveTerm
 
-The earlier statements of this file are a chain of modules under
-`FiveTerm/`, one archimedean statement each (`qou-lean-rules` §7e).
+The other archimedean statements of this file are one per module in the `FiveTerm/` chain; import `QOU.Transcendental.MathlibExt.Polylog.FiveTerm.RogersLFiveTermAdd` for all of them.
 -/
 
 namespace Polylog.FiveTerm
-
 open QPochhammer DilogReflection FiveTwoRogersReflection
 open FiveTwoAbelFiveTerm
-
 variable {x y : ℝ}
 
-/-- **Five-term relation, Rogers form, restated for reference.** For `0 < x, y < 1`,
-with `L(t) = Li₂(t) + ½ log t · log(1−t)`:
-`L(x) + L(y) = L(xy) + L(x(1−y)/(1−xy)) + L(y(1−x)/(1−xy))`. -/
-theorem rogersL_fiveTerm_add (hx0 : 0 < x) (hx1 : x < 1) (hy0 : 0 < y) (hy1 : y < 1) :
-    rogersL x + rogersL y
-      = rogersL (x * y) + rogersL (x * (1 - y) / (1 - x * y))
-        + rogersL (y * (1 - x) / (1 - x * y)) := by
-  linear_combination rogersL_fiveTerm hx0 hx1 hy0 hy1
+/-- **Abel's five-term relation for `Li₂`** (Zagier's form, factored arguments).
+For `0 < x, y < 1`:
+`Li₂(x) + Li₂(y) − Li₂(xy) = Li₂(x(1−y)/(1−xy)) + Li₂(y(1−x)/(1−xy))
+  + log((1−x)/(1−xy)) · log((1−y)/(1−xy))`. -/
+theorem LiTwo_fiveTerm (hx0 : 0 < x) (hx1 : x < 1) (hy0 : 0 < y) (hy1 : y < 1) :
+    LiTwo x + LiTwo y - LiTwo (x * y)
+      = LiTwo (x * (1 - y) / (1 - x * y)) + LiTwo (y * (1 - x) / (1 - x * y))
+        + Real.log ((1 - x) / (1 - x * y)) * Real.log ((1 - y) / (1 - x * y)) := by
+  have hd := one_sub_mul_pos hx0 hx1 hy0 hy1
+  have h := rogersL_fiveTerm hx0 hx1 hy0 hy1
+  unfold rogersL at h
+  rw [log_inner_left hx0 hx1 hy0 hy1, log_one_sub_inner_left hx0 hx1 hy0 hy1,
+    log_inner_right hx0 hx1 hy0 hy1, log_one_sub_inner_right hx0 hx1 hy0 hy1,
+    Real.log_mul (ne_of_gt hx0) (ne_of_gt hy0)] at h
+  rw [Real.log_div (by linarith) (ne_of_gt hd), Real.log_div (by linarith) (ne_of_gt hd)]
+  linear_combination h
 
 end Polylog.FiveTerm

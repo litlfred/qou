@@ -890,7 +890,8 @@ theorem electroweakDressingFactor_iff_half_qInt2 (q : ℝ) (hq : 1 < q) (D : ℝ
 theorem electroweakDressingFactor_existsUnique (q : ℝ) (hq : 1 < q) :
     ∃! D : ℝ, ElectroweakDressingFactor q D ∧
       ewBareCrossingComplexity q * D = ewDressedTreeComplexity q := by
-  refine ⟨qIntBal q 2 / 2, ⟨?_, (ewDressedTreeComplexity_eq_div q).symm⟩, ?_⟩
+  refine ⟨qIntBal q 2 / 2, ⟨?_, (show ewDressedTreeComplexity q = ewBareCrossingComplexity q * (qIntBal q 2 / 2) by
+      unfold ewDressedTreeComplexity; rw [Ring.inverse_eq_inv', div_eq_mul_inv]).symm⟩, ?_⟩
   · exact (electroweakDressingFactor_iff_half_qInt2 q hq (qIntBal q 2 / 2)).mpr rfl
   · rintro D ⟨hD, _⟩
     exact (electroweakDressingFactor_iff_half_qInt2 q hq D).mp hD
@@ -935,7 +936,8 @@ theorem bringZeroModeScale_discharges_all_ew_classes (q Nv : ℝ)
         perCarrierZeroMode 3 ((bringMapBettiOne / 2 : ℤ) : ℝ) +
         signRule (oneLoopB0 (2 : ℝ) (12 * (1 / 2)) (1 / 2)) *
           (1 / Nv) * ewHabiroNorm q * (1 - (hbarQ q) ^ 2 * (1 / Nv)) := by
-    rw [treeK_one, ewDressedTreeComplexity_eq_div]
+    rw [treeK_one, (show ewDressedTreeComplexity q = ewBareCrossingComplexity q * (qIntBal q 2 / 2) by
+      unfold ewDressedTreeComplexity; rw [Ring.inverse_eq_inv', div_eq_mul_inv])]
     exact inst.scale_fixed_point (qIntBal q 2 / 2) hdress
   have hmin : MinimalElectroweakVevBridgeClass q Nv (1 / Nv) :=
     { Nv_pos := inst.Nv_pos
@@ -988,7 +990,8 @@ noncomputable def trivialModelBringZeroModeScale :
     (electroweakDressingFactor_iff_half_qInt2 q hq1 D).mp hD
   rw [hDeq, hg4, perCarrier_ew, signRule_su2, hinv_Nv]
   unfold IsElectroweakVevFixedPoint ewFixedPointConst at hfp
-  rw [ewDressedTreeComplexity_eq_div] at hfp
+  rw [(show ewDressedTreeComplexity q = ewBareCrossingComplexity q * (qIntBal q 2 / 2) by
+      unfold ewDressedTreeComplexity; rw [Ring.inverse_eq_inv', div_eq_mul_inv])] at hfp
   dsimp only [Nv]
   linarith
 

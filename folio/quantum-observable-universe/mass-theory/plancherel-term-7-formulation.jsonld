@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/def-plancherel-term-7-formulation",
+  "@id": "papers/quantum-observable-universe/blocks/conj-plancherel-term-7-formulation",
   "@type": [
-    "folio-assistant-sci:Definition",
+    "folio-assistant-sci:Conjecture",
     "doco:Section"
   ],
-  "label": "def:plancherel-term-7-formulation",
-  "kind": "definition",
+  "label": "conj:plancherel-term-7-formulation",
+  "kind": "conjecture",
   "title": "Universal residue at curvature-rank $k \\geq 4$ (Molien-weighted log functional)",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-spectral-sequence-collapse"

@@ -1,7 +1,8 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:q-rogers-pentagon-archimedean",
+export default conjecture({
+  label: "conj:q-rogers-pentagon-archimedean",
+  tracking: ["qou-ag98"],
   title:
     "Post-τ pentagon = pre-τ pentagon + q-log² Rogers correction",
   lean: {
@@ -31,6 +32,12 @@ export default proposition({
   authorNotes: [
     { kind: "note", date: "2026-12-11", body: "Formalised (owner ruling 2026-12-11, formalise now), except the classical identity. The Lean sibling defines $[n]_q$ at $q = e^h$, $\\mathrm{Li}_2^q$, $\\mathrm{Li}_2$ and $\\log_q$ by their series and proves: $|1/[n]_q - 1/n| \\le n h^2$ for all $n \\ge 1$ and real $h$ (`inv_qIntE_sub_inv_le`); the series bounds `li2q_sub_li2_le` and `logq_sub_log_le`; for $0 < u, v < 1$ all seven arguments lie in $(0,1)$ (`rogers_args_mem`); and `q_rogers_pentagon_archimedean`, the bound $(5r/(1-r) + 3S(r)^2)h^2$ on the deviation, uniform for arguments in $[-r, r]$. `log_q_bounds` turns $h^2$ into $4(q-1)^2$ for $q \\in [1/2, 2]$. Still a hypothesis in the Lean: the classical Rogers–Abel identity at $q = 1$ (cited to Lewin §1.6; Mathlib has no dilogarithm; bean qou-7xvp). The step from a compact subset of $(0,1)^2$ to one radius $r < 1$ is the compactness argument of the proof and is not formalised. `QRogersAnalyticContinuation` is kept." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean reference `QRogersAnalyticContinuation` is a class whose only content is an unspecified predicate holding at $q = 1$, and its model reads that predicate as $q = 1$; neither the pre-$\\tau$ bare pentagon nor the post-$\\tau$ pentagon with the $\\log_q^2$ correction and $O((q-1)^2)$ remainder is formalised. (Superseded 2026-12-11: see the note of that date.)" },
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Restated as a conjecture by the result-completeness drain (owner standing rule 2026-12-11, verbatim \"Yes, standing rule (Recommended)\", rule 1), tracked by qou-ag98. The Lean QRogersAnalyticContinuation is a class whose predicate is read as q = 1; the series, the uniform O((q-1)^2) estimate and the Rogers-Abel identity are not formalised. The narrative proof appears complete given the classical identity at q = 1; the bean asks for the formalisation, after which the block returns to a proposition.",
+    },
+    { kind: "caveat", date: "2026-11-29", body: "The Lean reference `QRogersAnalyticContinuation` is a class whose only content is an unspecified predicate holding at $q = 1$, and its model reads that predicate as $q = 1$; neither the pre-$\\tau$ bare pentagon nor the post-$\\tau$ pentagon with the $\\log_q^2$ correction and $O((q-1)^2)$ remainder is formalised." },
     {
       kind: "status",
       body: "The $O((q-1)^2)$ statement for real $q > 0$ follows from the classical five-term identity because $1/[n]_q$ is even in $\\log q$.",

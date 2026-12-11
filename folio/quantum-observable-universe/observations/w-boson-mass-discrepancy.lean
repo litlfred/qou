@@ -41,25 +41,16 @@ namespace QOU.Observations.WBoson
 
 /-! ## CODATA and topological constants -/
 
-/-- The CODATA local aether parameter.
-    Unique root q > 1 of (1 - q⁻¹)² = Vol(4₁)/(m_μ/m_e).
-    See: QOU.Experimental.LocalAetherQ -/
-noncomputable def q₀ : ℝ := 1.10998
-
-/-- q₀ > 1 (aether is in the quantum regime). -/
-theorem q₀_gt_one : (1 : ℝ) < q₀ := by unfold q₀; norm_num
-
-/-- q₀ > 0. -/
-theorem q₀_pos : (0 : ℝ) < q₀ := by linarith [q₀_gt_one]
+/- No decimal `q₀` here (owner card 2026-12-11, "Restate symbolic, retire windows"): the aether parameter is an argument `q₀`
+   of every definition that uses it. The former `def q₀ : ℝ := 1.10998`, `q₀_minus_one_val`,
+   `q₀_sq_bounds`, `sensitivity_range` and the measured comparison `forward_backward_agreement`
+   are archived in fsh-guts `retired-lean/q0-decimal-literals-2026-12-11/`; their evaluations at the aether are prose. -/
 
 /-- The displacement from classicality: q₀ - 1. -/
-noncomputable def q₀_minus_one : ℝ := q₀ - 1
+noncomputable def q₀_minus_one (q₀ : ℝ) : ℝ := q₀ - 1
 
-theorem q₀_minus_one_val : q₀_minus_one = 0.10998 := by
-  unfold q₀_minus_one q₀; norm_num
-
-theorem q₀_minus_one_pos : (0 : ℝ) < q₀_minus_one := by
-  rw [q₀_minus_one_val]; norm_num
+theorem q₀_minus_one_pos {q₀ : ℝ} (hq : 1 < q₀) : (0 : ℝ) < q₀_minus_one q₀ := by
+  unfold q₀_minus_one; linarith
 
 /-- Euler characteristic of the Bring surface Σ₄ (genus g = 4).
     χ = 2 - 2g = 2 - 8 = -6. -/
@@ -105,19 +96,19 @@ theorem α_W_pos : (0 : ℝ) < α_W := by unfold α_W; norm_num
     δq(vertex) = (q₀ - 1) × α/(2π) × 1/|χ(Σ₄)|
 
     All three factors are determined:
-    - (q₀ - 1) = 0.10998 from CODATA
+    - (q₀ - 1), the displacement of the substrate parameter from 1
     - α/(2π) = topological charge at vertex
     - 1/|χ| = 1/6 from Gauss-Bonnet on Bring surface -/
-noncomputable def delta_q (alpha : ℝ) : ℝ :=
-  q₀_minus_one * (alpha / (2 * Real.pi)) * kappa
+noncomputable def delta_q (q₀ alpha : ℝ) : ℝ :=
+  q₀_minus_one q₀ * (alpha / (2 * Real.pi)) * kappa
 
 /-- δq is positive for positive coupling. -/
-theorem delta_q_pos {alpha : ℝ} (hα : 0 < alpha) :
-    0 < delta_q alpha := by
+theorem delta_q_pos {q₀ alpha : ℝ} (hq : 1 < q₀) (hα : 0 < alpha) :
+    0 < delta_q q₀ alpha := by
   unfold delta_q
   apply mul_pos
   · apply mul_pos
-    · exact q₀_minus_one_pos
+    · exact q₀_minus_one_pos hq
     · apply div_pos hα
       apply mul_pos (by norm_num : (0:ℝ) < 2) Real.pi_pos
   · exact kappa_pos
@@ -125,10 +116,10 @@ theorem delta_q_pos {alpha : ℝ} (hα : 0 < alpha) :
 /-! ## Specific predictions -/
 
 /-- Predicted δq for CDF W boson (qq̄→W, electroweak vertex). -/
-noncomputable def delta_q_W_CDF : ℝ := delta_q α_W
+noncomputable def delta_q_W_CDF (q₀ : ℝ) : ℝ := delta_q q₀ α_W
 
 /-- Predicted δq for Higgs (gg→H, QCD vertex via top loop). -/
-noncomputable def delta_q_H : ℝ := delta_q α_s
+noncomputable def delta_q_H (q₀ : ℝ) : ℝ := delta_q q₀ α_s
 
 /-! ## Mass sensitivity -/
 
@@ -139,8 +130,8 @@ noncomputable def sensitivity (q : ℝ) : ℝ :=
 
 /-- The predicted CDF W mass shift in MeV.
     δm = δq/q₀ × sensitivity × m_W. -/
-noncomputable def delta_m_W_predicted : ℝ :=
-  delta_q_W_CDF / q₀ * sensitivity q₀ * 80357
+noncomputable def delta_m_W_predicted (q₀ : ℝ) : ℝ :=
+  delta_q_W_CDF q₀ / q₀ * sensitivity q₀ * 80357
 
 /-- The observed CDF W mass shift in MeV. -/
 noncomputable def delta_m_W_observed : ℝ := 80433.5 - 80357
@@ -157,7 +148,7 @@ noncomputable def markov_trace (n : ℕ) (q : ℝ) : ℝ :=
   (qi2 q * q ^ n + (-q⁻¹) ^ n) / (qi2 q + 1)
 
 /-- W/Z mass ratio from Markov traces: tr_M(T₁⁴)/tr_M(T₁⁶). -/
-noncomputable def w_z_ratio : ℝ :=
+noncomputable def w_z_ratio (q₀ : ℝ) : ℝ :=
   markov_trace 4 q₀ / markov_trace 6 q₀
 
 /-! ## Key theorems -/
@@ -165,82 +156,43 @@ noncomputable def w_z_ratio : ℝ :=
 /-- The Higgs/W δq ratio equals α_s/α_W exactly — no free parameters.
     This is because δq ∝ α; the factors (q₀-1) and 1/|χ| cancel. -/
 -- Ref: [leitner2026] Ch. 7, §Vertex δq formula
-theorem higgs_w_ratio_exact :
-    delta_q_H / delta_q_W_CDF = α_s / α_W := by
+theorem higgs_w_ratio_exact {q₀ : ℝ} (hq : 1 < q₀) :
+    delta_q_H q₀ / delta_q_W_CDF q₀ = α_s / α_W := by
   unfold delta_q_H delta_q_W_CDF delta_q
-  have hqm : q₀_minus_one ≠ 0 := ne_of_gt q₀_minus_one_pos
+  have hqm : q₀_minus_one q₀ ≠ 0 := ne_of_gt (q₀_minus_one_pos hq)
   have hk : kappa ≠ 0 := ne_of_gt kappa_pos
   have hW : α_W ≠ 0 := ne_of_gt α_W_pos
   field_simp
 
-/- The forward-predicted CDF shift and the observed shift (76.5 MeV)
-   agree to within a factor of 2 (0.9σ).
+/- The comparison of the predicted CDF shift with the observed `76.5 MeV` (within a
+   factor of two at the substrate) is prose: it uses measured couplings and masses, so
+   it is not a Lean statement (owner card 2026-12-11, "Restate symbolic, retire windows"). -/
 
-   The predicted δm involves Real.pi in the denominator, which prevents
-   direct norm_num evaluation. We bound π ∈ (3.14, 3.15) to reduce
-   the comparison to rational arithmetic. -/
-/-- The predicted CDF W-boson mass shift and the observed shift agree to
-    within a factor of two.
-
-    **Was an axiom; proved 2026-09-04.** The old comment said "full proof
-    requires `Real.pi` bounds" — which is true and is the whole proof: the
-    expression is `K / π` for a rational `K`, and the bounds needed are
-    absurdly loose. `π > 3` gives the first conjunct and `π < 4` the second,
-    so `Real.pi_gt_d6` / `Real.pi_lt_d6` are far more than enough. Nothing
-    was missing except the reduction to `K / π`. -/
--- Ref: [leitner2026] Ch. 7, §Vertex δq formula
-theorem forward_backward_agreement :
-    delta_m_W_predicted < 2 * delta_m_W_observed ∧
-    delta_m_W_observed < 2 * delta_m_W_predicted := by
-  have hpi : (0:ℝ) < Real.pi := Real.pi_pos
-  have hlo : (3:ℝ) < Real.pi := by linarith [Real.pi_gt_d6]
-  have hhi : Real.pi < 4 := by linarith [Real.pi_lt_d6]
-  simp only [delta_m_W_predicted, delta_m_W_observed, delta_q_W_CDF, delta_q,
-             sensitivity, q₀, q₀_minus_one, kappa, α_W, chi_bring]
-  norm_num
-  rw [show (5499:ℝ) / 50000 * (17 / 500 / (2 * Real.pi)) * (1 / 6) / (55499 / 50000)
-        * (5580139001 / 580139001) * 80357
-      = (5499 * 17 * 5580139001 * 80357 * 50000)
-        / (50000 * 500 * 2 * 6 * 55499 * 580139001) / Real.pi by
-      field_simp]
-  refine ⟨?_, ?_⟩
-  · rw [div_lt_iff₀ hpi]
-    nlinarith [hlo]
-  · rw [← mul_div_assoc, lt_div_iff₀ hpi]
-    nlinarith [hhi]
-
-/-- The W/Z mass ratio from Markov traces is positive and less than 1.
-
-    **Was an axiom credited to [jones1985]; proved 2026-09-04.** Nothing of
-    Jones's is needed for *these bounds*: `w_z_ratio` is a ratio of two
-    Markov traces evaluated at the decimal literal `q₀`, so the statement is
-    closed decidable arithmetic and `norm_num` discharges it. The Jones
-    reference belongs on the *construction* of the Markov trace, which is
-    where `markov_trace` cites it — not on the observation that one
-    particular quotient of it lies in `(0, 1)`. -/
+/-- The W/Z mass ratio from Markov traces is positive for `q₀ > 0`: both traces are.
+    Its size at the substrate is prose (the decimal bounds `0 < · < 1` at `q₀ = 1.10998`
+    are archived in fsh-guts `retired-lean/q0-decimal-literals-2026-12-11/`). -/
 -- Ref: [jones1985] Jones, "A polynomial invariant for knots via von Neumann algebras," Bull. AMS 12 (1985)
-theorem w_z_ratio_bounds :
-    0 < w_z_ratio ∧ w_z_ratio < 1 := by
-  constructor <;> · unfold w_z_ratio markov_trace qi2 q₀; norm_num
+theorem w_z_ratio_bounds {q₀ : ℝ} (hq : 0 < q₀) : 0 < w_z_ratio q₀ := by
+  have hi : 0 < q₀⁻¹ := inv_pos.mpr hq
+  have h2 : 0 < qi2 q₀ := by unfold qi2; positivity
+  have ht : ∀ n : ℕ, Even n → 0 < markov_trace n q₀ := by
+    intro n hn
+    unfold markov_trace
+    have : 0 ≤ (-q₀⁻¹) ^ n := hn.pow_nonneg _
+    apply div_pos _ (by linarith)
+    have : 0 < qi2 q₀ * q₀ ^ n := by positivity
+    linarith
+  unfold w_z_ratio
+  exact div_pos (ht 4 (by decide)) (ht 6 (by decide))
 
-/-- q₀² is in the interval (1.232, 1.233).
-    This auxiliary lemma enables the sensitivity proof. -/
-theorem q₀_sq_bounds : (1.232 : ℝ) < q₀ ^ 2 ∧ q₀ ^ 2 < 1.233 := by
-  unfold q₀; constructor <;> nlinarith
-
-/-- The sensitivity ∂ ln m / ∂ ln q = (q₀² + 1)/(q₀² - 1) ∈ (9, 11).
-    Uses q₀² ∈ (1.232, 1.233) to bound the ratio. -/
+/-- The sensitivity `∂ ln m / ∂ ln q = (q² + 1)/(q² − 1)` exceeds `1` for every `q > 1`.
+    Its value near `10` at the substrate is prose. -/
 -- Ref: [leitner2026] Ch. 7, §Mass predictions and CODATA Comparison
-theorem sensitivity_range :
-    9 < sensitivity q₀ ∧ sensitivity q₀ < 11 := by
-  obtain ⟨hlo, hhi⟩ := q₀_sq_bounds
-  have hden_pos : (0 : ℝ) < q₀ ^ 2 - 1 := by linarith
+theorem sensitivity_gt_one {q : ℝ} (hq : 1 < q) : 1 < sensitivity q := by
   unfold sensitivity
-  constructor
-  · rw [lt_div_iff₀ hden_pos]
-    nlinarith
-  · rw [div_lt_iff₀ hden_pos]
-    nlinarith
+  have hden : (0 : ℝ) < q ^ 2 - 1 := by nlinarith
+  rw [lt_div_iff₀ hden]
+  linarith
 
 /-- The geometric factor κ is exactly 1/6, derived from the Euler
     characteristic of the Bring surface via Gauss-Bonnet. -/

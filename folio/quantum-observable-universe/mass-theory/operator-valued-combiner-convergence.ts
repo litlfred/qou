@@ -24,7 +24,7 @@ import { conjecture } from "../../schema/builders";
  */
 export default conjecture({
   label: "conj:operator-valued-combiner-convergence",
-  renamedFrom: ["prop:operator-valued-combiner-convergence"],
+  tracking: ["qou-qkev"],
   title:
     "Operator-valued combiner recursion: " +
     "$\\chi^\\lambda(\\beta_{\\mathrm{atom}})$ assembles from the deuteron base case",
@@ -63,6 +63,11 @@ export default conjecture({
       kind: "status",
       date: "2026-12-11",
       body: "Kind changed proposition -> conjecture (owner card 2026-12-11, \"Apply all\"): the boxed recursion is the field WenzlAOperator.branching_recursion of a class with no instance, and the Lean theorem only iterates it; cv(A) and w(A) are not tied to a character or an LR weight. Tracking bean qou-qkev (prove or refute the recursion; earlier bean qou-30to).",
+    },
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Restated as a conjecture by the result-completeness drain (owner standing rule 2026-12-11, verbatim \"Yes, standing rule (Recommended)\", rule 1), tracked by qou-qkev. The Lean takes the boxed recursion as the class field WenzlAOperator.branching_recursion and only unwinds it by induction (hypothesis equals conclusion); cv(A) and w(A) are not defined from the atomic braid.",
     },
   ],
 });

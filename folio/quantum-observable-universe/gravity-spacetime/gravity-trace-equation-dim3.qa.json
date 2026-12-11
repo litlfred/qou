@@ -6,6 +6,23 @@
         "field_hash": {
           "md": "d91480d7942c",
           "ts": "71a2923a697d",
+          "lean": "5e04cf731ea2",
+          "lean_statement": "15c48b947b68"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-vol56-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T14:41:58.234Z",
+        "reviewed_sha": "300dbfe5b4ee713581452be07bc212df3c1e9b82",
+        "evidence": "Narrative steps match Lean: scaling = coeff_scaling/density_scaling (gravity-trace-equation-dim3.lean:35,40), first variation = first_variation_integrand (:55), pointwise criticality = critical_iff (:74), homothety = homothety_deriv/homothety_critical_iff (:88,:100); Jerison-Lee transformation law and integration by parts cited (jerison-lee1987) and named in the caveat; kappa!=0 stated; axioms propext/Classical.choice/Quot.sound"
+      },
+      {
+        "field_hash": {
+          "md": "d91480d7942c",
+          "ts": "71a2923a697d",
           "lean": "5e04cf731ea2"
         },
         "result": "fail",
@@ -22,5 +39,6 @@
         "evidence": "Statement: θ is a critical point of κ⁻¹E_W + S_q^(3) under pseudo-conformal variations θ ↦ u²θ iff R_θ = κ|f_θ|³ on M. Lean critical_iff (gravity-trace-equation-dim3.lean) states only (∀ v : ℝ, 2*κ⁻¹*R*v − 2*ρ*v = 0) ↔ R = κ*ρ for real numbers R, ρ; first_variation_integrand differentiates a scalar integrand, and homothety_critical_iff is the same scalar fact. No manifold, functional or integral appears; the caveat note says the transformation law, integration by parts and fundamental lemma 'are cited, not formalised'. The narrative proof is a clear explanation of the full argument, so the gap is on the Lean side."
       }
     ]
-  }
+  },
+  "updated_at": "2026-12-11T14:41:58.234Z"
 }

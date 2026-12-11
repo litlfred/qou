@@ -18,13 +18,16 @@
     "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
     "papers/quantum-observable-universe/blocks/prop-knot-eigenbasis-complete"
   ],
+  "cites": [
+    "references/jimbo1986",
+    "references/jones1987"
+  ],
   "tags": [
     "archimedean-universe",
     "knot-invariant",
     "hecke-algebra",
     "schur-weyl"
   ],
-  "leanRef": "qou:QOU.BringsSurface.DescartesKnotEigenbasis.descartes_knot_eigenbasis_inputs",
   "text": "descartes-knot-eigenbasis.md",
   "leanSource": "descartes-knot-eigenbasis.lean",
   "provenance": "authored"

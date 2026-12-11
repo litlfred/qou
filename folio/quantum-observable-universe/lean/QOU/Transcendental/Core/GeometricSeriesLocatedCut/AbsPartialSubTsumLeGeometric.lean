@@ -1,26 +1,21 @@
+import QOU.Transcendental.Core.GeometricSeriesLocatedCut
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Analysis.Normed.Group.InfiniteSum
 import QOU.Core.CutLimit
-import QOU.Transcendental.Core.GeometricSeriesLocatedCut.SummableOfAbsLeGeometric
 
 /-!
-# `abs_partial_sub_tsum_le_geometric`
+# `GeometricSeriesLocatedCut`, step 2 of 3: `abs_partial_sub_tsum_le_geometric`
 
-One link of `QOU.Transcendental.Core.GeometricSeriesLocatedCut`:
-Geometrically dominated series as located cuts, with an explicit rate.
-Each module of `QOU/Transcendental/` carries one archimedean
-statement (`qou-lean-rules` §7e, owner 2026-12-04), so the file is a chain of modules;
-statement and proof are unchanged from the single-file version.
+Split from `QOU.Transcendental.Core.GeometricSeriesLocatedCut` so that each module carries one archimedean step
+(owner card 2026-12-11, "Core moves, then split per precedent"; precedent PR c32c2d784).
+The file's overview is in `GeometricSeriesLocatedCut.lean`, which holds step 1.
 
 Archimedean step: T2 abs_partial_sub_tsum_le_geometric
 -/
 
 set_option autoImplicit false
-
 namespace QOU.Transcendental.GeometricSeriesLocatedCut
-
 open QOU.Core.CutLimit
-
 variable {f : ℕ → ℝ} {C r : ℝ}
 
 /-- **The rate.** `|∑_{k<n} f k − ∑' k, f k| ≤ C·rⁿ/(1 − r)`. -/

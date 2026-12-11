@@ -1,7 +1,4 @@
 import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence
-import QOU.Transcendental.Audit.OldVolumeCarriersRefuted.Vol41EqRat
-import QOU.Transcendental.Audit.OldVolumeCarriersRefuted.NotIrrationalVol41
-import QOU.Transcendental.Audit.OldVolumeCarriersRefuted.NotSingleVolumeIrrational
 
 /-!
 # The decimal-literal volume carriers cannot hold (conjecture audit, chunk C follow-up)
@@ -21,29 +18,21 @@ stated in Lean because `VolumeIrrationalityStatements` (through
 `ClausenFunctionMathlibFiller`) and this module's import cone both declare
 `ClausenFunctionMathlibFiller.Vol_Borromean`, so they cannot be imported together.
 
-Archimedean step: T3 not_borelZagierQOU
+Archimedean step: T3 vol_4_1_eq_rat
 
-The other archimedean statements of this file are a chain of modules under
-`OldVolumeCarriersRefuted/`, one each (`qou-lean-rules` §7e).
+The other archimedean statements of this file are one per module in the `OldVolumeCarriersRefuted/` chain; import `QOU.Transcendental.Audit.OldVolumeCarriersRefuted.NotBorelZagierQOU` for all of them.
 -/
 
 namespace QOU.Audit.ChunkC
-
 open QOU.Archimedean _root_.ConstantOffOnePoint _root_.ClausenFunctionMathlibFiller _root_.DilogReflection _root_.BlochWignerLobachevsky
+
+theorem vol_4_1_eq_rat : vol_4_1 = ((2029883212819307250042405 / 10 ^ 24 : ℚ) : ℝ) := by
+  unfold vol_4_1 QOU.KnotRegistry.figureEightEntry
+  simp only [QOU.KnotTheory.vol_figure_eight]
+  push_cast; norm_num
 
 theorem vol_5_2_eq_rat : vol_5_2 = ((282812208833078 / 10 ^ 14 : ℚ) : ℝ) := by
   unfold vol_5_2
   push_cast; norm_num
-
-/-- `BorelZagierQOU` has no instance: `a₁ = vol_5_2`, `a₂ = −vol_4_1`, `a₃ = 0`
-    (both rational) is a non-trivial vanishing combination. -/
-theorem not_borelZagierQOU (h : BorelZagierQOU) : False := by
-  set r₁ : ℚ := 2029883212819307250042405 / 10 ^ 24
-  set r₂ : ℚ := 282812208833078 / 10 ^ 14
-  have h₁ : vol_4_1 = (r₁ : ℝ) := vol_4_1_eq_rat
-  have h₂ : vol_5_2 = (r₂ : ℝ) := vol_5_2_eq_rat
-  have := h.linear_independent r₂ (-r₁) 0 (by rw [h₁, h₂]; push_cast; ring)
-  have hr : r₂ ≠ 0 := by norm_num [r₂]
-  exact hr this.1
 
 end QOU.Audit.ChunkC

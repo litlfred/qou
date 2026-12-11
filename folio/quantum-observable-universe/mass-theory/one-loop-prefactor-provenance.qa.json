@@ -1297,21 +1297,6 @@
     "trap-negation-contrast": [
       {
         "field_hash": {
-          "md": "5349d9b67ebe",
-          "ts": "41c0864f78a0"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:v03",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-08-21T21:45:16.057Z",
-        "reviewed_sha": "5fe3747acc72f96cb32aaa60c3a94b24ff6bfa10",
-        "evidence": "Eight X-not-Y constructions counted ('the exponent does, the prefactor does not'; 'it is not an assumption of this corpus; it is a cited result'; 'What it is not is a theorem'; 'derived, not calibrated'; 'a prediction, not a fit'; 'and not merely fitted'; 'a property of one summation variable, not of 4_1'; 'arithmetic, not analytic'; 'in the exponent bookkeeping, not in the constant'). Density is high, but this proposition's subject IS the partition of a formula's factors into literature / measured / derived, so each contrast separates two provenance classes the block has to keep apart. Substantive-mathematical-contrast false-positive class throughout."
-      },
-      {
-        "field_hash": {
           "md": "e1f0b1ad9d34",
           "ts": "41c0864f78a0"
         },
@@ -1327,9 +1312,7 @@
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "severity": "major",
         "evidence": "3 negation-contrast construction(s): \", not calibrated.\"; \", not a fit:\" — state the positive claim directly"
-      }
-    ],
-    "trap-rhetorical-pivot": [
+      },
       {
         "field_hash": {
           "md": "5349d9b67ebe",
@@ -1341,10 +1324,12 @@
           "id": "agent:v03",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-21T21:45:16.129Z",
+        "reviewed_at": "2026-08-21T21:45:16.057Z",
         "reviewed_sha": "5fe3747acc72f96cb32aaa60c3a94b24ff6bfa10",
-        "evidence": "'The constant cannot be lifted from DGLZ — but it need not be' and 'It does not have to be: it is now derived directly from the colored Jones' have the setup-then-reframe SHAPE, but both halves are separately verifiable claims (DGLZ's three convention offsets; the saddle derivation of k^2 = 1/2), and the second does not silently carry the first. Not a pivot in the trap sense."
-      },
+        "evidence": "Eight X-not-Y constructions counted ('the exponent does, the prefactor does not'; 'it is not an assumption of this corpus; it is a cited result'; 'What it is not is a theorem'; 'derived, not calibrated'; 'a prediction, not a fit'; 'and not merely fitted'; 'a property of one summation variable, not of 4_1'; 'arithmetic, not analytic'; 'in the exponent bookkeeping, not in the constant'). Density is high, but this proposition's subject IS the partition of a formula's factors into literature / measured / derived, so each contrast separates two provenance classes the block has to keep apart. Substantive-mathematical-contrast false-positive class throughout."
+      }
+    ],
+    "trap-rhetorical-pivot": [
       {
         "field_hash": {
           "md": "e1f0b1ad9d34",
@@ -1361,26 +1346,24 @@
         "reviewed_at": "2026-08-15T10:31:00.423Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "no rhetorical pivots"
-      }
-    ],
-    "trap-em-dash": [
+      },
       {
         "field_hash": {
           "md": "5349d9b67ebe",
           "ts": "41c0864f78a0"
         },
-        "result": "fail",
+        "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "agent:v03",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-21T21:45:16.179Z",
+        "reviewed_at": "2026-08-21T21:45:16.129Z",
         "reviewed_sha": "5fe3747acc72f96cb32aaa60c3a94b24ff6bfa10",
-        "severity": "minor",
-        "evidence": "18 em-dashes in 1532 words (11.7 per 1000). Several are true paired parentheticals ('The analytic input — the Euler-Maclaurin expansion of s_k and Laplace's method — is now formalised'; 'det(Hess) — which is what tau_DG is — is an algebraic number'), but a substantial share append afterthoughts where a full stop or comma belongs: 'a value independent of c and d, hence of the number of components' follows one; 'so in k := ... the Hessian cancels' follows another; the 25-framings sentence runs three dash-joined clauses in a row; and '(normalisation_step_trivial_of_k_agree) — which excludes every candidate with g(1) != g(2)' tacks a consequence onto a citation.",
-        "notes": "Proposed (structural, not applied — the block is dense and several dashes are load-bearing): split the three longest dash-chained sentences (the tau^2 framing sentence, the a-dependence sentence, and the residual-risk closer) into full stops, which alone would bring the density to roughly 8 per 1000."
-      },
+        "evidence": "'The constant cannot be lifted from DGLZ — but it need not be' and 'It does not have to be: it is now derived directly from the colored Jones' have the setup-then-reframe SHAPE, but both halves are separately verifiable claims (DGLZ's three convention offsets; the saddle derivation of k^2 = 1/2), and the second does not silently carry the first. Not a pivot in the trap sense."
+      }
+    ],
+    "trap-em-dash": [
       {
         "field_hash": {
           "md": "e1f0b1ad9d34",
@@ -1398,26 +1381,26 @@
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "severity": "minor",
         "evidence": "18 stylistic spaced dashes in 1372 words (1.31/100w) — restructure into sentences"
-      }
-    ],
-    "trap-triples": [
+      },
       {
         "field_hash": {
           "md": "5349d9b67ebe",
           "ts": "41c0864f78a0"
         },
-        "result": "warn",
+        "result": "fail",
         "reviewer": {
           "kind": "agent",
           "id": "agent:v03",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-21T21:45:16.248Z",
+        "reviewed_at": "2026-08-21T21:45:16.179Z",
         "reviewed_sha": "5fe3747acc72f96cb32aaa60c3a94b24ff6bfa10",
         "severity": "minor",
-        "evidence": "Four triads: the proposition title 'what is literature, what is measured, what is derived'; DGLZ's 'at least three distinct additive offsets' (enumerated and real); Laplace's method 'produces three quantities' (saddle condition, Stirling factor, Hessian — real); and 'No trace field, no cusp number, no choice of manifold enters.' The last is the only reflex one: it is a rhetorical tricolon of negations rather than an enumeration of three things.",
-        "notes": "If tightened: 'Nothing about the manifold enters.' carries the same claim without the tricolon."
-      },
+        "evidence": "18 em-dashes in 1532 words (11.7 per 1000). Several are true paired parentheticals ('The analytic input — the Euler-Maclaurin expansion of s_k and Laplace's method — is now formalised'; 'det(Hess) — which is what tau_DG is — is an algebraic number'), but a substantial share append afterthoughts where a full stop or comma belongs: 'a value independent of c and d, hence of the number of components' follows one; 'so in k := ... the Hessian cancels' follows another; the 25-framings sentence runs three dash-joined clauses in a row; and '(normalisation_step_trivial_of_k_agree) — which excludes every candidate with g(1) != g(2)' tacks a consequence onto a citation.",
+        "notes": "Proposed (structural, not applied — the block is dense and several dashes are load-bearing): split the three longest dash-chained sentences (the tau^2 framing sentence, the a-dependence sentence, and the residual-risk closer) into full stops, which alone would bring the density to roughly 8 per 1000."
+      }
+    ],
+    "trap-triples": [
       {
         "field_hash": {
           "md": "e1f0b1ad9d34",
@@ -1434,24 +1417,26 @@
         "reviewed_at": "2026-08-15T10:31:00.423Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "triple density acceptable (2 in 1372 words)"
-      }
-    ],
-    "trap-closing-aphorism": [
+      },
       {
         "field_hash": {
           "md": "5349d9b67ebe",
           "ts": "41c0864f78a0"
         },
-        "result": "pass",
+        "result": "warn",
         "reviewer": {
           "kind": "agent",
           "id": "agent:v03",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-21T21:45:16.295Z",
+        "reviewed_at": "2026-08-21T21:45:16.248Z",
         "reviewed_sha": "5fe3747acc72f96cb32aaa60c3a94b24ff6bfa10",
-        "evidence": "The block-final sentence is 'The tension lives in the exponent bookkeeping, not in the constant, at the cusp numbers tested.' — a scope-qualified technical claim (the qualifier is what disqualifies it as a composed closer). NOTE the pattern one level down: four paragraphs end on quotable lines ('The 4_1 calibration was never carrying information.'; 'The 4_1 calibration on which the whole c_sigma arc rested is thereby retired.'; 'The obstruction to extending the method is arithmetic, not analytic.'; 'neither of which was put in.'). Each states a real result, so none is a fail on its own; the regularity is worth noting."
-      },
+        "severity": "minor",
+        "evidence": "Four triads: the proposition title 'what is literature, what is measured, what is derived'; DGLZ's 'at least three distinct additive offsets' (enumerated and real); Laplace's method 'produces three quantities' (saddle condition, Stirling factor, Hessian — real); and 'No trace field, no cusp number, no choice of manifold enters.' The last is the only reflex one: it is a rhetorical tricolon of negations rather than an enumeration of three things.",
+        "notes": "If tightened: 'Nothing about the manifold enters.' carries the same claim without the tricolon."
+      }
+    ],
+    "trap-closing-aphorism": [
       {
         "field_hash": {
           "md": "e1f0b1ad9d34",
@@ -1468,26 +1453,24 @@
         "reviewed_at": "2026-08-15T10:31:00.423Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "closer is content, not aphorism"
-      }
-    ],
-    "trap-meta-commentary": [
+      },
       {
         "field_hash": {
           "md": "5349d9b67ebe",
           "ts": "41c0864f78a0"
         },
-        "result": "fail",
+        "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "agent:v03",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-21T21:45:16.352Z",
+        "reviewed_at": "2026-08-21T21:45:16.295Z",
         "reviewed_sha": "5fe3747acc72f96cb32aaa60c3a94b24ff6bfa10",
-        "severity": "major",
-        "evidence": "'Then the two factors have different provenance, and conflating them is the error this block exists to prevent.' narrates the document's own purpose rather than stating the mathematics — the textbook shape of the category. (Two further self-references were judged and PASSED as bookkeeping rather than emphasis-narration: 'and it is the one to state when citing this proposition', which tells a citing author which gap to name, and 'The distinction the proposition draws also fixes the shape of the residual risk', which introduces a derivation.)",
-        "notes": "FIXED INLINE (prose only, one sentence, no math and no meaning change): 'Then the two factors have different provenance, and conflating them is the error this block exists to prevent.' -> 'Then the two factors have different provenance.' The five bullets that follow already do the separating, so nothing is lost. Delimiter balance re-checked after the edit: 6 occurrences of the display delimiter, even."
-      },
+        "evidence": "The block-final sentence is 'The tension lives in the exponent bookkeeping, not in the constant, at the cusp numbers tested.' — a scope-qualified technical claim (the qualifier is what disqualifies it as a composed closer). NOTE the pattern one level down: four paragraphs end on quotable lines ('The 4_1 calibration was never carrying information.'; 'The 4_1 calibration on which the whole c_sigma arc rested is thereby retired.'; 'The obstruction to extending the method is arithmetic, not analytic.'; 'neither of which was put in.'). Each states a real result, so none is a fail on its own; the regularity is worth noting."
+      }
+    ],
+    "trap-meta-commentary": [
       {
         "field_hash": {
           "md": "e1f0b1ad9d34",
@@ -1504,24 +1487,26 @@
         "reviewed_at": "2026-08-15T10:31:00.423Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "no meta-commentary on the block's own rhetoric"
-      }
-    ],
-    "trap-thesis-restatement": [
+      },
       {
         "field_hash": {
           "md": "5349d9b67ebe",
           "ts": "41c0864f78a0"
         },
-        "result": "pass",
+        "result": "fail",
         "reviewer": {
           "kind": "agent",
           "id": "agent:v03",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-21T21:45:16.411Z",
+        "reviewed_at": "2026-08-21T21:45:16.352Z",
         "reviewed_sha": "5fe3747acc72f96cb32aaa60c3a94b24ff6bfa10",
-        "evidence": "The two closing paragraphs state what remains open and analyse the residual risk — new content, not a restatement of the provenance split."
-      },
+        "severity": "major",
+        "evidence": "'Then the two factors have different provenance, and conflating them is the error this block exists to prevent.' narrates the document's own purpose rather than stating the mathematics — the textbook shape of the category. (Two further self-references were judged and PASSED as bookkeeping rather than emphasis-narration: 'and it is the one to state when citing this proposition', which tells a citing author which gap to name, and 'The distinction the proposition draws also fixes the shape of the residual risk', which introduces a derivation.)",
+        "notes": "FIXED INLINE (prose only, one sentence, no math and no meaning change): 'Then the two factors have different provenance, and conflating them is the error this block exists to prevent.' -> 'Then the two factors have different provenance.' The five bullets that follow already do the separating, so nothing is lost. Delimiter balance re-checked after the edit: 6 occurrences of the display delimiter, even."
+      }
+    ],
+    "trap-thesis-restatement": [
       {
         "field_hash": {
           "md": "e1f0b1ad9d34",
@@ -1538,9 +1523,7 @@
         "reviewed_at": "2026-08-15T10:31:00.423Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "no thesis restatement"
-      }
-    ],
-    "trap-performed-warmth": [
+      },
       {
         "field_hash": {
           "md": "5349d9b67ebe",
@@ -1552,10 +1535,12 @@
           "id": "agent:v03",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-21T21:45:16.487Z",
+        "reviewed_at": "2026-08-21T21:45:16.411Z",
         "reviewed_sha": "5fe3747acc72f96cb32aaa60c3a94b24ff6bfa10",
-        "evidence": "No personal register anywhere."
-      },
+        "evidence": "The two closing paragraphs state what remains open and analyse the residual risk — new content, not a restatement of the provenance split."
+      }
+    ],
+    "trap-performed-warmth": [
       {
         "field_hash": {
           "md": "e1f0b1ad9d34",
@@ -1572,9 +1557,7 @@
         "reviewed_at": "2026-08-15T10:31:00.423Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "register is institutional"
-      }
-    ],
-    "trap-superlative": [
+      },
       {
         "field_hash": {
           "md": "5349d9b67ebe",
@@ -1586,10 +1569,12 @@
           "id": "agent:v03",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-21T21:45:16.551Z",
+        "reviewed_at": "2026-08-21T21:45:16.487Z",
         "reviewed_sha": "5fe3747acc72f96cb32aaa60c3a94b24ff6bfa10",
-        "evidence": "'The a-dependence is the sharpest part of this' is the only superlative and it is defended in the following clause (a enters only through a phase, so the whole dependence is interference). 'a far stronger test than the corpus previously had' is comparative and immediately qualified by 'and is still not a proof' — the opposite of inflation."
-      },
+        "evidence": "No personal register anywhere."
+      }
+    ],
+    "trap-superlative": [
       {
         "field_hash": {
           "md": "e1f0b1ad9d34",
@@ -1606,26 +1591,24 @@
         "reviewed_at": "2026-08-15T10:31:00.423Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "superlative density acceptable (0)"
-      }
-    ],
-    "trap-nonspeakable": [
+      },
       {
         "field_hash": {
           "md": "5349d9b67ebe",
           "ts": "41c0864f78a0"
         },
-        "result": "warn",
+        "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "agent:v03",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-21T21:45:16.599Z",
+        "reviewed_at": "2026-08-21T21:45:16.551Z",
         "reviewed_sha": "5fe3747acc72f96cb32aaa60c3a94b24ff6bfa10",
-        "severity": "minor",
-        "evidence": "Two sentences exceed 60 words with three or more dash- or comma-joined clauses (the 'framing by mu - a*lambda ... 25 framings' sentence; the residual-risk closer). They parse, but stall aloud.",
-        "notes": "Same fix as the em-dash entry: splitting those two sentences resolves both categories."
-      },
+        "evidence": "'The a-dependence is the sharpest part of this' is the only superlative and it is defended in the following clause (a enters only through a phase, so the whole dependence is interference). 'a far stronger test than the corpus previously had' is comparative and immediately qualified by 'and is still not a proof' — the opposite of inflation."
+      }
+    ],
+    "trap-nonspeakable": [
       {
         "field_hash": {
           "md": "e1f0b1ad9d34",
@@ -1642,6 +1625,23 @@
         "reviewed_at": "2026-08-15T10:31:00.423Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "sentence lengths speakable"
+      },
+      {
+        "field_hash": {
+          "md": "5349d9b67ebe",
+          "ts": "41c0864f78a0"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:v03",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T21:45:16.599Z",
+        "reviewed_sha": "5fe3747acc72f96cb32aaa60c3a94b24ff6bfa10",
+        "severity": "minor",
+        "evidence": "Two sentences exceed 60 words with three or more dash- or comma-joined clauses (the 'framing by mu - a*lambda ... 25 framings' sentence; the residual-risk closer). They parse, but stall aloud.",
+        "notes": "Same fix as the em-dash entry: splitting those two sentences resolves both categories."
       }
     ],
     "wall-base-ring-minimal": [
@@ -1761,6 +1761,21 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "Lean (OneLoopPrefactorInvariance) proves the structural parts: exponent normalisation invariance, k-constancy iff p=-1/2, k^2=1/2 from the saddle hypotheses, vdv algebra. The proposition also asserts measurements (17-digit agreement), cited DGLZ/van der Veen content and analytic asymptotics that no Lean can back."
+      },
+      {
+        "field_hash": {
+          "md": "825805b40701",
+          "ts": "7b752c9ddef4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rv-vol4a-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:34:13.106Z",
+        "reviewed_sha": "51955dbf0c73e5d987b56e22501174a8d663541e",
+        "evidence": "Items 1-4 (one-loop-prefactor-provenance.md) = conjuncts of lean/QOU/Transcendental/MathlibExt/OneLoopPrefactorProvenance.lean one_loop_prefactor_provenance (twoPointExponent def matches p_12; item 3 saddle formulas are explicit hypotheses with k=c*sqrt(|cot|/2); item 4 theta in (pi/2,pi)); Lean item 1 is more general (A,c ≠0). Compiled, axioms standard. Proof explains cancellation of the Hessian and the one-variable saddle; no numerics. Literature/van der Veen/Whitehead material moved to rem:one-loop-prefactor-provenance-context."
       },
       {
         "field_hash": {
@@ -2452,5 +2467,5 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T19:32:10.509Z"
+  "updated_at": "2026-12-11T15:34:13.106Z"
 }

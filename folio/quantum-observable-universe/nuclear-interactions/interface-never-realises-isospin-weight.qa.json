@@ -1579,6 +1579,23 @@
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
+          "md": "c409c804bb8a",
+          "ts": "8e28ad553b96",
+          "lean": "309ae81bccf7",
+          "lean_statement": "49e5c2023b19"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-backlog",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:50:30.416Z",
+        "reviewed_sha": "bac44736cb40de00ededaa1672cd7faef4bcc800",
+        "notes": "Proof block added with verified lean.ref (PR #13037)."
+      },
+      {
+        "field_hash": {
           "md": "2dd390a978ba",
           "ts": "8e2b415ed701",
           "lean": "64f98172afae",
@@ -1596,6 +1613,22 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "Statement: with q + q⁻¹ > 0, q − z < (z − h)(q + q⁻¹), z(q + q⁻¹) < z + q⁻¹ and −h ≤ d ≤ 0, μ = z + d satisfies μ ≠ μ₋ = (q − z)/(q + q⁻¹) and μ ≠ μ₊ = (z + q⁻¹)/(q + q⁻¹). Lean: theorem interface_never_equals_isospin_weight (q z h d : R) (hs : 0 < q + q⁻¹) (hlo) (hhi) (hd_lo : −h ≤ d) (hd_hi : d ≤ 0) : z + d ≠ (q − z)/(q + q⁻¹) ∧ z + d ≠ (z + q⁻¹)/(q + q⁻¹) (QOU/Nuclear/GramSignature.lean:742), from band_strictly_between, mu_singlet_below_floor (div_lt_iff₀) and mu_triplet_above_ceiling (lt_div_iff₀), then ne_of_gt / ne_of_lt. No sorry."
+      },
+      {
+        "field_hash": {
+          "md": "b58ed65c25e2",
+          "ts": "8e2b415ed701"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T19:05:07.040Z",
+        "reviewed_sha": "14b428b4b00ed8003b14a3ac69a14d9eb53ca85e",
+        "evidence": "Statement unchanged; the inline proof moved to the prf block interface-never-realises-isospin-weight-proof, which argues exactly as the Lean: interface_never_equals_isospin_weight takes the two reduced inequalities and -h ≤ d ≤ 0, gets μ₋ < z + d < μ₊ from band_strictly_between, and closes with ne_of_gt / ne_of_lt.",
+        "notes": "Re-review for PR #13037 (one proof per block), 2026-12-11."
       }
     ],
     "proof-statement-integrity": [
@@ -1643,5 +1676,5 @@
       }
     ]
   },
-  "updated_at": "2026-08-24T19:33:12.489Z"
+  "updated_at": "2026-12-11T19:05:07.040Z"
 }

@@ -28,8 +28,11 @@ noncomputable def surfaceRuleZeroMode (g : ℝ) : ℝ := firstBetti g / gaussBon
 
 theorem carrierRule_ew : carrierRuleZeroMode (ewSeifertGenusSum : ℝ) = ewBringZeroMode := rfl
 
-theorem surfaceRule_em : surfaceRuleZeroMode 4 = bringZeroModeValue :=
-  surfaceRuleP_em Real.pi_ne_zero
+theorem surfaceRule_em : surfaceRuleZeroMode 4 = bringZeroModeValue := by
+  have h := surfaceRuleP_em (K := ℝ) Real.pi_ne_zero
+  unfold QOU.Archimedean.bringZeroModeValueP at h
+  rw [Ring.inverse_eq_inv', ← div_eq_mul_inv] at h
+  exact h
 
 theorem carrierRule_em :
     carrierRuleZeroMode ((torusKnotSeifertGenus 2 9 : ℝ) + torusKnotSeifertGenus 3 5) =
@@ -38,11 +41,14 @@ theorem carrierRule_em :
 
 theorem carrierRule_em_ne :
     carrierRuleZeroMode ((torusKnotSeifertGenus 2 9 : ℝ) + torusKnotSeifertGenus 3 5) ≠
-      bringZeroModeValue :=
-  carrierRuleP_em_ne Real.pi_ne_zero
+      bringZeroModeValue := by
+  have h := carrierRuleP_em_ne (K := ℝ) Real.pi_ne_zero
+  unfold QOU.Archimedean.bringZeroModeValueP at h
+  rw [Ring.inverse_eq_inv', ← div_eq_mul_inv] at h
+  exact h
 
 theorem surfaceRule_ew_ne : surfaceRuleZeroMode 4 ≠ ewBringZeroMode := by
-  rw [ewBringZeroMode_eq_one_div_pi, ← ewBringZeroModeP_eq_one_div_p Real.pi_ne_zero]
+  rw [ewBringZeroMode_eq_one_div_pi, ← (show ewBringZeroModeP Real.pi = 1 / Real.pi by rw [ewBringZeroModeP_eq_inverse _ (isUnit_iff_ne_zero.mpr two_ne_zero) (isUnit_iff_ne_zero.mpr three_ne_zero), Ring.inverse_eq_inv', one_div])]
   exact surfaceRuleP_ew_ne Real.pi_ne_zero
 
 theorem no_single_zero_mode_rule :
@@ -70,7 +76,7 @@ theorem ewFixedPointCubic_eq_shape (q α : ℝ) :
     rw [Ring.inverse_eq_inv', div_eq_mul_inv]
   have hc : ewFixedPointConst q = ewFixedPointConstP Real.pi q := by
     unfold ewFixedPointConst ewFixedPointConstP
-    rw [ewBringZeroMode_eq_one_div_pi, ewBringZeroModeP_eq_one_div_p Real.pi_ne_zero]
+    rw [ewBringZeroMode_eq_one_div_pi, (show ewBringZeroModeP Real.pi = 1 / Real.pi by rw [ewBringZeroModeP_eq_inverse _ (isUnit_iff_ne_zero.mpr two_ne_zero) (isUnit_iff_ne_zero.mpr three_ne_zero), Ring.inverse_eq_inv', one_div])]
   have hcub : ewFixedPointCubic q α = ewFixedPointCubicP Real.pi q α := by
     unfold ewFixedPointCubic ewFixedPointCubicP
     rw [hc, hh]
@@ -143,7 +149,7 @@ theorem ewVevHypotheses_imp_class (q Nv treeTerm zeroMode s c αloop : ℝ)
     rw [Ring.inverse_eq_inv', div_eq_mul_inv]
   have hc : ewFixedPointConst q = ewFixedPointConstP Real.pi q := by
     unfold ewFixedPointConst ewFixedPointConstP
-    rw [ewBringZeroMode_eq_one_div_pi, ewBringZeroModeP_eq_one_div_p Real.pi_ne_zero]
+    rw [ewBringZeroMode_eq_one_div_pi, (show ewBringZeroModeP Real.pi = 1 / Real.pi by rw [ewBringZeroModeP_eq_inverse _ (isUnit_iff_ne_zero.mpr two_ne_zero) (isUnit_iff_ne_zero.mpr three_ne_zero), Ring.inverse_eq_inv', one_div])]
   have hfp : IsElectroweakVevFixedPoint q αloop ↔ IsElectroweakVevFixedPointP Real.pi q αloop := by
     unfold IsElectroweakVevFixedPoint IsElectroweakVevFixedPointP
     rw [hc, hh, one_div, Ring.inverse_eq_inv']

@@ -1531,6 +1531,22 @@
         "reviewed_at": "2026-12-09T17:22:12.963Z",
         "reviewed_sha": "282c799bfb9e913710282746aef049690dcfc32b",
         "evidence": "Verified 1-to-1 correspondence between prop:t-from-trace-cyclicity (inline Proof) and QOU.BraidsAndKnots.TFromTraceCyclicityAll.t_from_trace_cyclicity_package (Markov trace word-reversal invariance, involution R^2 = id, crossing length preservation, and signed generator multiset Perm)."
+      },
+      {
+        "field_hash": {
+          "md": "6de7361f1b1b",
+          "ts": "8e2c47c440b3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T19:05:08.738Z",
+        "reviewed_sha": "14b428b4b00ed8003b14a3ac69a14d9eb53ca85e",
+        "evidence": "Statement unchanged; the word-reversal proof moved to the prf block. t_from_trace_cyclicity_package proves markovTrace ρ (orientationReversal w) = markovTrace ρ w for every Hecke representation and braid word, plus involutivity, length and permutation facts of the reversal, matching the statement.",
+        "notes": "Re-review for PR #13037 (one proof per block), 2026-12-11."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -2211,6 +2227,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-09T17:22:12.963Z",
+  "updated_at": "2026-12-11T19:05:08.738Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

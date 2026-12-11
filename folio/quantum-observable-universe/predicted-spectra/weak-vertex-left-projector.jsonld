@@ -29,5 +29,6 @@
   ],
   "leanRef": "qou:QOU.QuarkState.WeakVertexLeftProjector.weak_vertex_left_projector",
   "text": "weak-vertex-left-projector.md",
+  "leanSource": "weak-vertex-left-projector.lean",
   "provenance": "authored"
 }

@@ -164,81 +164,46 @@ theorem golden_ratio_degeneration :
   rw [p3, p4, p5, p6, hs5]
   ring
 
-/-! ## The Weierstrass shift and the `s`-form (ring-first)
+/-! ## The statement of `prop:descartes-elliptic-curve` -/
 
-The colour cubic of `prop:color-elliptic` is
-`F(X, z) = X³ + (z+1)X² + (z²+z+1)X + (z³+z²+z+1)`. Over any commutative
-ring containing an inverse `t` of `3`, the shift `X = x − (z+1)t` removes
-the `X²` term and produces the Weierstrass form; writing `z = s − u` with
-`s·u = 1` then clears the denominators in `s`. No fractions appear: `t`
-stands for `1/3` and `u` for `s⁻¹`. -/
-
-section RingFirst
-
-variable {R : Type*} [CommRing R]
-
-/-- The colour cubic `F(X, z)` of `prop:color-elliptic`. -/
-def descartesColourCubic (z X : R) : R :=
+/-- The colour cubic `X³ + (z+1)X² + (z²+z+1)X + (z³+z²+z+1)` of `prop:color-elliptic`. -/
+def colourCubic (X z : ℝ) : ℝ :=
   X ^ 3 + (z + 1) * X ^ 2 + (z ^ 2 + z + 1) * X + (z ^ 3 + z ^ 2 + z + 1)
 
-/-- **Weierstrass shift.** With `3t = 1`,
-`F(x − (z+1)t, z) = x³ + t(2z²+z+2)·x + t³(20z³+15z²+15z+20)`,
-i.e. `p(z) = (2z²+z+2)/3` and `r(z) = (20z³+15z²+15z+20)/27`. -/
-theorem descartesColourCubic_shift (t z x : R) (ht : 3 * t = 1) :
-    descartesColourCubic z (x - (z + 1) * t)
-      = x ^ 3 + t * (2 * z ^ 2 + z + 2) * x
-          + t ^ 3 * (20 * z ^ 3 + 15 * z ^ 2 + 15 * z + 20) := by
-  unfold descartesColourCubic
-  linear_combination
-    (-7*t^2*z^3 - 6*t^2*z^2 - 6*t^2*z - 7*t^2 + t*x*z^2 + 2*t*x*z + t*x
-      - 2*t*z^3 - t*z^2 - t*z - 2*t - x^2*z - x^2 - x*z^2 - x*z - x
-      - z^3 - z^2 - z - 1) * ht
+/-- The shift `X = x - (z+1)/3` removes the quadratic term of the colour cubic. -/
+theorem colourCubic_shift (x z : ℝ) :
+    colourCubic (x - (z + 1) / 3) z =
+      x ^ 3 + (2/3 * z ^ 2 + 1/3 * z + 2/3) * x +
+        (20/27 * z ^ 3 + 5/9 * z ^ 2 + 5/9 * z + 20/27) := by
+  unfold colourCubic; ring
 
-/-- **The `s`-form of `p`.** With `z = s − u`, `s·u = 1`:
-`s²(2z²+z+2) = 2s⁴+s³−2s²−s+2`. -/
-theorem descartes_p_sForm (s u : R) (hsu : s * u = 1) :
-    s ^ 2 * (2 * (s - u) ^ 2 + (s - u) + 2) = 2*s^4 + s^3 - 2*s^2 - s + 2 := by
-  linear_combination (-4*s^2 + 2*s*u - s + 2) * hsu
+/-- The `s`-forms of the coefficients at `z = s - s⁻¹`, `s ≠ 0`, with the factor `s² + s - 1`
+of `s³ r`. -/
+theorem coefficients_s_form (s : ℝ) (hs : s ≠ 0) :
+    2/3 * (s - s⁻¹) ^ 2 + 1/3 * (s - s⁻¹) + 2/3 =
+      (2 * s ^ 4 + s ^ 3 - 2 * s ^ 2 - s + 2) / (3 * s ^ 2) ∧
+    20/27 * (s - s⁻¹) ^ 3 + 5/9 * (s - s⁻¹) ^ 2 + 5/9 * (s - s⁻¹) + 20/27 =
+      5 * (s ^ 2 + s - 1) * (4 * s ^ 4 - s ^ 3 - 4 * s ^ 2 + s + 4) / (27 * s ^ 3) := by
+  constructor <;> field_simp <;> ring
 
-/-- **The `s`-form of `r`, with the golden factor.** With `z = s − u`,
-`s·u = 1`: `s³(20z³+15z²+15z+20) = 5(s²+s−1)(4s⁴−s³−4s²+s+4)`. -/
-theorem descartes_r_sForm (s u : R) (hsu : s * u = 1) :
-    s ^ 3 * (20 * (s - u) ^ 3 + 15 * (s - u) ^ 2 + 15 * (s - u) + 20)
-      = 5 * (s^2 + s - 1) * (4*s^4 - s^3 - 4*s^2 + s + 4) := by
-  linear_combination
-    (-60*s^4 + 60*s^3*u - 30*s^3 - 20*s^2*u^2 + 15*s^2*u + 45*s^2
-      - 20*s*u + 15*s - 20) * hsu
-
-end RingFirst
-
-/-- **Proposition (`prop:descartes-elliptic-curve`).** For `q > 0`, with
-`s = √q` and `z = s − s⁻¹`, the colour cubic shifted by `X = x − (z+1)/3`
-is `x³ + p·x + r`, where `p`, `r` have the stated `s`-forms
-(`p = (2s⁴+s³−2s²−s+2)/(3s²)`, `r = 5(s²+s−1)(4s⁴−s³−4s²+s+4)/(27s³)`)
-and equal the stated `q`-forms `weierstrass_p q`, `weierstrass_r q`. -/
-theorem descartes_elliptic_curve_weierstrass (q : ℝ) (hq : 0 < q) :
+/-- **`prop:descartes-elliptic-curve`, as stated.** For `q > 0` and `s = √q`, the shift
+`X = x - (z+1)/3` carries the colour cubic at `z = s - s⁻¹` to `x³ + p x + r`, with `p`, `r`
+given by the `s`-forms and equal to `weierstrass_p q`, `weierstrass_r q`. -/
+theorem descartes_elliptic_curve_statement (q : ℝ) (hq : 0 < q) :
     let s := q ^ (1/2 : ℝ)
     let z := s - s⁻¹
-    let p_z := 2/3 * z ^ 2 + 1/3 * z + 2/3
-    let r_z := 20/27 * z ^ 3 + 5/9 * z ^ 2 + 5/9 * z + 20/27
-    (∀ x : ℝ, descartesColourCubic z (x - (z + 1) / 3) = x ^ 3 + p_z * x + r_z) ∧
-    p_z = (2*s^4 + s^3 - 2*s^2 - s + 2) / (3 * s ^ 2) ∧
-    r_z = 5 * (s^2 + s - 1) * (4*s^4 - s^3 - 4*s^2 + s + 4) / (27 * s ^ 3) ∧
-    p_z = weierstrass_p q ∧ r_z = weierstrass_r q := by
-  intro s z p_z r_z
-  have hsne : s ≠ 0 := ne_of_gt (Real.rpow_pos_of_pos hq _)
-  have hsu : s * s⁻¹ = 1 := mul_inv_cancel₀ hsne
-  have ht : (3 : ℝ) * (1/3) = 1 := by norm_num
+    (∀ x : ℝ, colourCubic (x - (z + 1) / 3) z =
+      x ^ 3 + weierstrass_p q * x + weierstrass_r q) ∧
+    weierstrass_p q = (2 * s ^ 4 + s ^ 3 - 2 * s ^ 2 - s + 2) / (3 * s ^ 2) ∧
+    weierstrass_r q =
+      5 * (s ^ 2 + s - 1) * (4 * s ^ 4 - s ^ 3 - 4 * s ^ 2 + s + 4) / (27 * s ^ 3) := by
+  intro s z
+  have hs : s ≠ 0 := ne_of_gt (Real.rpow_pos_of_pos hq _)
   obtain ⟨hp, hr⟩ := descartes_elliptic_curve q hq
-  refine ⟨fun x => ?_, ?_, ?_, hp, hr⟩
-  · have h := descartesColourCubic_shift (1/3 : ℝ) z x ht
-    rw [show x - (z + 1) / 3 = x - (z + 1) * (1/3) by ring, h]
-    simp only [p_z, r_z]; ring
-  · rw [eq_div_iff (by positivity)]
-    have h := descartes_p_sForm s s⁻¹ hsu
-    simp only [p_z, z]; linear_combination h
-  · rw [eq_div_iff (by positivity)]
-    have h := descartes_r_sForm s s⁻¹ hsu
-    simp only [r_z, z]; linear_combination h
+  obtain ⟨sp, sr⟩ := coefficients_s_form s hs
+  refine ⟨fun x => ?_, ?_, ?_⟩
+  · rw [colourCubic_shift, ← hp, ← hr]
+  · rw [← hp]; exact sp
+  · rw [← hr]; exact sr
 
 end QOU.Archimedean

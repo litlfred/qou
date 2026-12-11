@@ -1,34 +1,25 @@
 import QOU.Transcendental.Zeta.HaberlandPairing.PeterssonConjSymm
+import QOU.Transcendental.Zeta.HaberlandPairing
+import MathlibExt.PeriodPolynomialPairing
+import QOU.Core.ConjPoly
+import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+import Mathlib.Analysis.SpecialFunctions.Exp
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Analysis.Calculus.FDeriv.Basic
 
 /-!
-# `haberland_constant_re_eq_zero`
+# `HaberlandPairing`, step 3 of 4: `haberland_constant_re_eq_zero`
 
-One link of `QOU.Transcendental.Zeta.HaberlandPairing`:
-Haberland's formula: the Petersson product is a pairing of periods.
-Each module of `QOU/Transcendental/` carries one archimedean
-statement (`qou-lean-rules` §7e, owner 2026-12-04), so the file is a chain of modules;
-statement and proof are unchanged from the single-file version.
+Split from `QOU.Transcendental.Zeta.HaberlandPairing` so that each module carries one archimedean step
+(owner card 2026-12-11, "Core moves, then split per precedent"; precedent PR c32c2d784).
+The file's overview is in `HaberlandPairing.lean`, which holds step 1.
 
 Archimedean step: T3 haberland_constant_re_eq_zero
 -/
 
 namespace QOU.Transcendental.Zeta.Haberland
-
 open Complex ComplexConjugate MeasureTheory Polynomial PeriodPolynomial
-
-/-- **Haberland's formula (cited, not formalised).** There is a nonzero constant `c_k` such
-that for all level-one cusp forms `f, g` of weight `k`,
-`c_k (f, g) = ⟨r_f | (T - T⁻¹), conj r_g⟩`.
-Refs: K. Haberland, *Perioden von Modulformen einer Variabler und Gruppencohomologie I*,
-Math. Nachr. 112 (1983) 245–282; W. Kohnen, D. Zagier, *Modular forms with rational periods*,
-in *Modular Forms* (Durham 1983), Ellis Horwood (1984) 197–249, §1.4; V. Paşol, A. A. Popa,
-*Modular forms and period polynomials*, Proc. London Math. Soc. 107 (2013) 713–743, Thm 4.1.
-Archimedean step: T3 `HaberlandFormula`. -/
-class HaberlandFormula (k : ℕ) : Prop where
-  /-- one universal nonzero constant relates the Petersson product and the Haberland form -/
-  identity : ∃ c : ℂ, c ≠ 0 ∧ ∀ f g : ℂ → ℂ, IsLevelOneCuspForm k f → IsLevelOneCuspForm k g →
-    c * petersson k f g =
-      haberlandForm (k - 2) (periodPolynomial k f) (conjPoly (periodPolynomial k g))
 
 /-- **The Haberland constant is purely imaginary** (even weight), as soon as one Petersson
 product is nonzero. Proof: `(f, g)` is Hermitian, `H` is antisymmetric for even `w`, and `H`

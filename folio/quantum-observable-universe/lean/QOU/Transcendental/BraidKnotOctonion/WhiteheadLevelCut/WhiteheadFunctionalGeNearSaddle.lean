@@ -1,19 +1,17 @@
+import QOU.Transcendental.BraidKnotOctonion.WhiteheadLevelCut
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadChainVolume
-import QOU.Transcendental.BraidKnotOctonion.WhiteheadLevelCut.TwoPiLogWhiteheadLeLevel
 
 /-!
-# `whiteheadFunctional_ge_near_saddle`
+# `WhiteheadLevelCut`, step 2 of 5: `whiteheadFunctional_ge_near_saddle`
 
-One link of `QOU.Transcendental.BraidKnotOctonion.WhiteheadLevelCut`:
-WhiteheadLevelCut.
-Each module of `QOU/Transcendental/` carries one archimedean
-statement (`qou-lean-rules` §7e, owner 2026-12-04), so the file is a chain of modules;
-statement and proof are unchanged from the single-file version.
+Split from `QOU.Transcendental.BraidKnotOctonion.WhiteheadLevelCut` so that each module carries one archimedean step
+(owner card 2026-12-11, "Core moves, then split per precedent"; precedent PR c32c2d784).
+The file's overview is in `WhiteheadLevelCut.lean`, which holds step 1.
 
 Archimedean step: T2 whiteheadFunctional_ge_near_saddle
 -/
-namespace QOU.Knot.FigureEightVolume
 
+namespace QOU.Knot.FigureEightVolume
 open Real
 
 /-- **The Whitehead functional just below its saddle, one-sided and explicit.**

@@ -570,7 +570,9 @@ def main() -> int:
             # A drop drains the admitted units first; the admitted list only shrinks.
             a["units"] = max(0, a["units"] - (old.get(f, 0) - data["debt"].get(f, 0)))
         write_baseline(data)
-        print(f"shrank baseline {before} -> {sum(data['debt'].values())} (never raises an entry)")
+        lowered = sum(1 for f in old if data["debt"].get(f, 0) < old[f])
+        print(f"shrank {BASELINE.relative_to(ROOT)}: {before} -> {sum(data['debt'].values())}"
+              f" ({lowered} modules lowered; growth not absorbed, never raises an entry)")
         return 0
     if "--check" in sys.argv:
         base = json.loads(BASELINE.read_text())["debt"]

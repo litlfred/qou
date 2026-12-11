@@ -15,9 +15,7 @@ $$
 
 ## Remark on further values (computation)
 
-Two further sets of values are recorded with this table. They are outside the proposition: they are computed, not proved here.
+*Computed via seminormal form: $a_\rho = h/(1-q^{-2\rho})$
+summed over standard Young tableaux.*
 
-1. For every partition $\lambda \vdash n$, the same count gives $\chi_\lambda(\sigma_1) = r_\lambda q - k_\lambda q^{-1}$, with $r_\lambda$ and $k_\lambda$ the numbers of standard tableaux with $1, 2$ in the same row and in the same column; so $\chi_\lambda(\sigma_1) = c_\lambda h$ with $c_\lambda = (r_\lambda q^2 - k_\lambda)/(q^2 - 1) \in \mathbb{Q}(q^2)$. The values of $r_\lambda$ and $k_\lambda$ for all $\lambda \vdash n \le 7$ were tabulated by the character-table probe.
-2. On $S^{[3,1,1]}$ the seminormal matrices give, as exact rational functions of $q$,
-$$\chi_{[3,1,1]}(\sigma_i \sigma_{i+1}) = h^2, \qquad \chi_{[3,1,1]}(\sigma_i \sigma_j)_{|i-j|\geq 2} = h^2 - 2, \qquad \chi_{[3,1,1]}(\sigma_i \sigma_{i+1} \sigma_{i+2}) = -h .$$
-These were computed from the six-dimensional seminormal matrices. That they do not depend on $i$ is the class-constancy of Hecke characters on minimal-length elements \cite[Ch.~8]{geckpfeiffer2000}, and at $q = 1$ they reduce to the $S_5$ character values $0$, $-2$, $0$ of $\Lambda^2$ of the standard representation on a $3$-cycle, a double transposition and a $4$-cycle.
+The argument towards this statement is in [the character-table argument](#rem:symbolic-character-table-argument).

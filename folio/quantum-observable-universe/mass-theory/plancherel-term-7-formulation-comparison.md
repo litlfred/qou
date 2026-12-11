@@ -1,4 +1,4 @@
-This remark records how the [curvature-rank residue](#def:plancherel-term-7-formulation) compares in scale with measured nuclear binding energies. It is not part of the proposition or its proof.
+This remark records how the [curvature-rank residue](#conj:plancherel-term-7-formulation) compares in scale with measured nuclear binding energies. It is not part of the proposition or its proof.
 
 **Normalisation at $q_0$.** At the :refterm[aether]{#aether} $q_0 = 1.109978595642739\ldots$ the sum of the weights $\dim_q^2 V_\lambda/[n]_q!$ deviates from $1$: $\sum_\lambda w_\lambda(q_0) \approx 1.51$ at $n = 12$.
 

@@ -39,8 +39,7 @@ theorem fig8_cusp {t : ℂ} (ht : GeneratedGluing.K41.minpoly t = 0) :
   rw [i1, i2, i3, ← inv_pow]
   exact ⟨e, by linear_combination (t ^ 3 * t⁻¹ ^ 3 + t ^ 2 * t⁻¹ ^ 2 + t * t⁻¹ + 1) * e⟩
 
-/-- Edge equations for the four tabulated knots, at every root. The `4_1` cusp equations are
-not part of this statement; they are the separate theorem `fig8_cusp` above. -/
+/-- Edge equations for the four tabulated knots, at every root. -/
 theorem hyperbolic_knot_shape_fields_edges :
     (∀ {t : ℂ} (ht : GeneratedGluing.K41.minpoly t = 0),
       (GeneratedCertified.Cert41.triangulation ht).SatisfiesEdgeEquations
@@ -58,5 +57,28 @@ theorem hyperbolic_knot_shape_fields_edges :
     fun ht => GeneratedCertified.Cert52.satisfiesEdgeEquations ht,
     fun ht => GeneratedCertified.Cert61.satisfiesEdgeEquations ht,
     fun ht => GeneratedCertified.Cert72.satisfiesEdgeEquations ht⟩
+
+/-- **`prop:hyperbolic-knot-shape-fields`** as stated: at every complex root of the tabulated
+polynomial, the edge equations of `4_1`, `5_2`, `6_1`, `7_2` hold, and both `4_1` cusp equations
+hold. -/
+theorem hyperbolic_knot_shape_fields :
+    ((∀ {t : ℂ} (ht : GeneratedGluing.K41.minpoly t = 0),
+      (GeneratedCertified.Cert41.triangulation ht).SatisfiesEdgeEquations
+        GeneratedCertified.Cert41.gluing)
+    ∧ (∀ {t : ℂ} (ht : GeneratedGluing.K52.minpoly t = 0),
+      (GeneratedCertified.Cert52.triangulation ht).SatisfiesEdgeEquations
+        GeneratedCertified.Cert52.gluing)
+    ∧ (∀ {t : ℂ} (ht : GeneratedGluing.K61.minpoly t = 0),
+      (GeneratedCertified.Cert61.triangulation ht).SatisfiesEdgeEquations
+        GeneratedCertified.Cert61.gluing)
+    ∧ (∀ {t : ℂ} (ht : GeneratedGluing.K72.minpoly t = 0),
+      (GeneratedCertified.Cert72.triangulation ht).SatisfiesEdgeEquations
+        GeneratedCertified.Cert72.gluing))
+    ∧ (∀ {t : ℂ} (ht : GeneratedGluing.K41.minpoly t = 0),
+      let T := GeneratedCertified.Cert41.triangulation ht
+      (T.tet 0).param 0 * ((T.tet 1).param 2)⁻¹ = 1
+      ∧ (T.tet 0).param 0 * (T.tet 0).param 1 * (T.tet 0).param 2 * (T.tet 1).param 0
+          * ((T.tet 1).param 1)⁻¹ * ((T.tet 1).param 2 ^ 3)⁻¹ = 1) :=
+  ⟨hyperbolic_knot_shape_fields_edges, fun ht => fig8_cusp ht⟩
 
 end QOU.MassTheory.Backing.HyperbolicKnotShapeFields

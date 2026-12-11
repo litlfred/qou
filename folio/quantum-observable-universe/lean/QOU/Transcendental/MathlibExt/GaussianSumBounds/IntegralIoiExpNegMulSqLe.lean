@@ -1,20 +1,17 @@
+import QOU.Transcendental.MathlibExt.GaussianSumBounds.SumExpNegMulSuccSqLe
+import QOU.Transcendental.MathlibExt.GaussianSumBounds
 import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.Analysis.SumIntegralComparisons
-import QOU.Transcendental.MathlibExt.GaussianSumBounds.AntitoneOnExpNegMulSq
-import QOU.Transcendental.MathlibExt.GaussianSumBounds.IntegralExpNegMulSqLeHalf
-import QOU.Transcendental.MathlibExt.GaussianSumBounds.SumExpNegMulSuccSqLe
 
 /-!
-# `integral_Ioi_exp_neg_mul_sq_le`
+# `GaussianSumBounds`, step 4 of 5: `integral_Ioi_exp_neg_mul_sq_le`
 
-One link of `QOU.Transcendental.MathlibExt.GaussianSumBounds`:
-GaussianSumBounds.
-Each module of `QOU/Transcendental/` carries one archimedean
-statement (`qou-lean-rules` §7e, owner 2026-12-04), so the file is a chain of modules;
-statement and proof are unchanged from the single-file version.
+Split from `QOU.Transcendental.MathlibExt.GaussianSumBounds` so that each module carries one archimedean step
+(owner card 2026-12-11, "Core moves, then split per precedent"; precedent PR c32c2d784).
+The file's overview is in `GaussianSumBounds.lean`, which holds step 1.
 
-Archimedean step: T2 integral_Ioi_exp_neg_mul_sq_le
+Archimedean step: T1 integral_Ioi_exp_neg_mul_sq_le
 -/
 
 namespace MathlibExt

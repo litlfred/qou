@@ -1,26 +1,20 @@
 import QOU.Transcendental.BraidKnotOctonion.KashaevConstantCut.KashaevMemModelCut
+import QOU.Transcendental.BraidKnotOctonion.KashaevConstantCut
+import QOU.Core.KashaevSaddleFloor
+import QOU.Transcendental.BraidKnotOctonion.KashaevConstant
 
 /-!
-# `log_kashaev_constant_cut`
+# `KashaevConstantCut`, step 8 of 10: `log_kashaev_constant_cut`
 
-One link of `QOU.Transcendental.BraidKnotOctonion.KashaevConstantCut`:
-The 4₁ constant as an explicit per-level cut.
-Each module of `QOU/Transcendental/` carries one archimedean
-statement (`qou-lean-rules` §7e, owner 2026-12-04), so the file is a chain of modules;
-statement and proof are unchanged from the single-file version.
+Split from `QOU.Transcendental.BraidKnotOctonion.KashaevConstantCut` so that each module carries one archimedean step
+(owner card 2026-12-11, "Core moves, then split per precedent"; precedent PR c32c2d784).
+The file's overview is in `KashaevConstantCut.lean`, which holds step 1.
 
 Archimedean step: T2 log_kashaev_constant_cut
 -/
 
 namespace QOU.Knot.FigureEightVolume
-
 open Real Filter Topology
-
-/-- The explicit centre `ζ_N = (c_N − log N) + L²/a + ½·log(π/(N·a))`; `ζ_N → −¼·log 3`. -/
-noncomputable def cutCentre (N : ℕ) : ℝ :=
-  (bandCentre N - Real.log N)
-    + kashaevTilt N (5 * N / 6) ^ 2 / kashaevGaussCoeff N (5 * N / 6)
-    + Real.log (π / ((N : ℝ) * kashaevGaussCoeff N (5 * N / 6))) / 2
 
 /-- **The explicit log-scale cut with the constant.** For `N ≥ 100`, `12(W+1) ≤ N`, `U(N,W) < 1`:
 `ζ_N − e_N + log(1−U) ≤ log⟨4₁⟩_N − N·Vol/2π − (3/2)·log N ≤ ζ_N + e_N + log(1+U)`. -/

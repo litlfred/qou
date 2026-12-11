@@ -5,7 +5,7 @@ import Mathlib.Tactic.Ring
 /-!
 # QOU.Information.photon_threading_mass — mass as photon-threading cost
 
-**Proposition** ([`prop:photon-threading-mass`](../../../quantum-observable-universe/information-theory/photon-threading-mass.md)).
+**Conjecture** ([`conj:photon-threading-mass`](../../../quantum-observable-universe/information-theory/photon-threading-mass.md)).
 
 Let `𝔋` be a knot composite with braid word `β_𝔋 ∈ B_n`. The categorical
 mass `m_𝔋` equals the total Gröbner–Shirshov reduction cost of threading
@@ -65,7 +65,7 @@ class PhotonThreadingMassContext where
       to mass through the factor `(q − 1)² = 1/c_q²`. -/
   mass_energy_equiv : m_H = E_H * (q - 1) ^ 2
 
-/-- **Mass as photon-threading cost** ([`prop:photon-threading-mass`]).
+/-- **Mass as photon-threading cost** ([`conj:photon-threading-mass`]).
 
     `m_𝔋 = (q − 1)² · |q − q⁻¹| · Σ_w |c_w|`, *derived* by substituting
     the crossing-energy definition into mass–energy equivalence. -/

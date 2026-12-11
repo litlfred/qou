@@ -1,22 +1,19 @@
-import QOU.Transcendental.MathlibExt.Polylog.FiveTerm.LiTwoFiveTerm
+import QOU.Transcendental.MathlibExt.Polylog.FiveTerm
+import QOU.Transcendental.MathlibExt.FiveTwoAbelFiveTerm
 
 /-!
-# `LiTwo_fiveTerm'`
+# `FiveTerm`, step 2 of 3: `LiTwo_fiveTerm'`
 
-One link of `QOU.Transcendental.MathlibExt.Polylog.FiveTerm`:
-The dilogarithm five-term (Abel) relation for `Li₂`, on the unit square.
-Each module of `QOU/Transcendental/` carries one archimedean
-statement (`qou-lean-rules` §7e, owner 2026-12-04), so the file is a chain of modules;
-statement and proof are unchanged from the single-file version.
+Split from `QOU.Transcendental.MathlibExt.Polylog.FiveTerm` so that each module carries one archimedean step
+(owner card 2026-12-11, "Core moves, then split per precedent"; precedent PR c32c2d784).
+The file's overview is in `FiveTerm.lean`, which holds step 1.
 
 Archimedean step: T2 LiTwo_fiveTerm'
 -/
 
 namespace Polylog.FiveTerm
-
 open QPochhammer DilogReflection FiveTwoRogersReflection
 open FiveTwoAbelFiveTerm
-
 variable {x y : ℝ}
 
 /-- **Abel's five-term relation for `Li₂`**, in the expanded-argument form.

@@ -1,4 +1,6 @@
-import QOU.Transcendental.BraidKnotOctonion.KashaevHornSplit.SumLogSincNonpos
+import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeSaddle
+import QOU.Transcendental.BraidKnotOctonion.KashaevEndpointSplit
+import QOU.Transcendental.BraidKnotOctonion.LogSincNearZero
 
 /-!
 # The "Gabriel's horn" reading of the endpoint split, and the closed-form area bound
@@ -22,21 +24,22 @@ squared tower term and one consequence.
 
 `log_kashaevProd_le_area`: every tower term is bounded **in closed form** by its area part.
 
-Archimedean step: T2 log_kashaevProd_le_area
+Archimedean step: T2 log_kashaevProd_horn (the marker formerly named `log_kashaevProd_le_area`, now in the chain)
 
-The earlier statements of this file are a chain of modules under
-`KashaevHornSplit/`, one archimedean statement each (`qou-lean-rules` §7e).
+The other archimedean statements of this file are one per module in the `KashaevHornSplit/` chain; import `QOU.Transcendental.BraidKnotOctonion.KashaevHornSplit.LogKashaevProdLeArea` for all of them.
 -/
 
 namespace QOU.Knot.FigureEightVolume
-
 open Real Finset
 
-/-- **Closed-form area bound.** Every tower term is bounded by its horn-area part. -/
-theorem log_kashaevProd_le_area {N k : ℕ} (hkN : k < N) :
+/-- The horn split of a squared tower term, from `sum_log_two_sin_split`. -/
+theorem log_kashaevProd_horn {N k : ℕ} (hkN : k < N) :
     Real.log (kashaevProd N k)
-      ≤ 2 * ((k : ℝ) * Real.log (2 * π / N) + Real.log (Nat.factorial k)) := by
-  rw [log_kashaevProd_horn hkN]
-  linarith [sum_logSinc_nonpos hkN]
+      = 2 * ((k : ℝ) * Real.log (2 * π / N) + Real.log (Nat.factorial k))
+        + 2 * ∑ j ∈ Finset.Ico 1 (k + 1), logSinc ((j : ℝ) * π / N) := by
+  rw [log_kashaevProd hkN, ← Finset.Ico_succ_right_eq_Icc, Order.succ_eq_add_one]
+  have h := sum_log_two_sin_split (N := N) (k := k) (by omega) hkN
+  simp only [mul_div_assoc] at h ⊢
+  rw [h]; ring
 
 end QOU.Knot.FigureEightVolume

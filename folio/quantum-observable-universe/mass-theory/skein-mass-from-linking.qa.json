@@ -195,22 +195,6 @@
           "lean": "49e667d1d6d9"
         },
         "result": "pass",
-        "notes": "Agentic heuristic check: pass.",
-        "reviewed_at": "2026-07-19T17:19:09.000Z",
-        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
-        "reviewer": {
-          "kind": "agent",
-          "id": "one-voice-audit",
-          "version": "gemini-3.1-pro"
-        }
-      },
-      {
-        "field_hash": {
-          "md": "356ff2891c22",
-          "ts": "0c025ddcf791",
-          "lean": "49e667d1d6d9"
-        },
-        "result": "pass",
         "reviewer": {
           "kind": "script",
           "id": "content/pipeline/qa-checkers-voice.ts",
@@ -220,6 +204,22 @@
         },
         "reviewed_at": "2026-07-13T00:59:15.685Z",
         "reviewed_sha": "8cf9825cc277fc1d21a85adeb8a9ee1b543c8554"
+      },
+      {
+        "field_hash": {
+          "md": "356ff2891c22",
+          "ts": "0c025ddcf791",
+          "lean": "49e667d1d6d9"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
       }
     ],
     "voice-author-notes-pollution": [
@@ -1334,6 +1334,36 @@
         "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
         "severity": "minor",
         "evidence": "The bookkeeping agrees: skein_mass_from_linking_of_resolution takes (T) as hT : H = Q L_Hopf + sum K_i in a real module M, (L) as mass : M ->l[R] R, (V) as hV, and rewrites; skein_mass_torus_constituents is the torus case. Two gaps against the narrative proof: (1) Q is an arbitrary real in Lean, while the statement says Q(q) in Z[q^(+-1)] and the proof's first paragraph is spent proving that (products of +-1 and +-(q - q^-1) along branches); nothing in Lean ties Q to a Laurent polynomial. (2) The proof stresses (L) is linearity only along the terminal resolution, not a global functional; in Lean (L) is a global linear map on M (harmless for an arbitrary M, but if M is the skein module this is the global relation the proof rules out). Fix: take Q = (LaurentPolynomial.eval q) P for P : Z[T;T^-1] (or a hypothesis of that form) and replace mass : M ->l R by additivity/homogeneity on the terms of hT only, or say in the narrative which reading the Lean uses."
+      },
+      {
+        "field_hash": {
+          "md": "b3a9aa50ec03",
+          "ts": "55abaa748bb0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rv-vol4a-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:34:11.614Z",
+        "reviewed_sha": "51955dbf0c73e5d987b56e22501174a8d663541e",
+        "evidence": "Statement with (T),(L),(V) (skein-mass-from-linking.md) = lean/BraidKnotOctonion/skein_mass_from_linking.lean:165 skein_mass_from_linking_of_resolution (M real module, mass linear map, hT, hV, hbarQ q = 1-q^-1); compiled, axioms standard. Proof is the linearity bookkeeping the Lean does (map_add/map_smul/map_sum). Q in Z[q^±1], torus-knot case and the restriction of (L) moved to rem:skein-mass-linking-coefficient. Nit: module docstring lines 6-102 still describe the older def-only disposition."
+      },
+      {
+        "field_hash": {
+          "md": "b3a9aa50ec03",
+          "ts": "55abaa748bb0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rr-vol4a-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T16:27:22.571Z",
+        "reviewed_sha": "f03c166e2fdaef35e7e676d1192788aa0812f410",
+        "evidence": "round 2: only the Lean module/def docstrings changed (skein_mass_from_linking.lean:69-109,128-130), now describing (T),(L),(V) and skein_mass_from_linking_of_resolution; file compiles lean-direct, lean.ref axioms propext/choice/Quot.sound; statement and proof unchanged"
       },
       {
         "field_hash": {
@@ -2538,21 +2568,6 @@
         },
         "result": "pass",
         "reviewer": {
-          "kind": "agent",
-          "id": "agent:f01",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-08-22T02:53:27.730Z",
-        "reviewed_sha": "0524a58c85a0ef5db1cd3e3d415cf0183225f64b",
-        "evidence": "No assert-by-denying constructions."
-      },
-      {
-        "field_hash": {
-          "md": "356ff2891c22",
-          "ts": "a74d0e652bea"
-        },
-        "result": "pass",
-        "reviewer": {
           "kind": "script",
           "id": "content/pipeline/language-trap-audit.ts",
           "version": "v1",
@@ -2562,9 +2577,7 @@
         "reviewed_at": "2026-08-15T10:31:00.328Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "no negation-contrast constructions"
-      }
-    ],
-    "trap-rhetorical-pivot": [
+      },
       {
         "field_hash": {
           "md": "356ff2891c22",
@@ -2576,10 +2589,12 @@
           "id": "agent:f01",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-22T02:53:27.776Z",
+        "reviewed_at": "2026-08-22T02:53:27.730Z",
         "reviewed_sha": "0524a58c85a0ef5db1cd3e3d415cf0183225f64b",
-        "evidence": "A single statement plus its symbol glosses."
-      },
+        "evidence": "No assert-by-denying constructions."
+      }
+    ],
+    "trap-rhetorical-pivot": [
       {
         "field_hash": {
           "md": "356ff2891c22",
@@ -2596,9 +2611,7 @@
         "reviewed_at": "2026-08-15T10:31:00.328Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "no rhetorical pivots"
-      }
-    ],
-    "trap-em-dash": [
+      },
       {
         "field_hash": {
           "md": "356ff2891c22",
@@ -2610,10 +2623,12 @@
           "id": "agent:f01",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-22T02:53:27.814Z",
+        "reviewed_at": "2026-08-22T02:53:27.776Z",
         "reviewed_sha": "0524a58c85a0ef5db1cd3e3d415cf0183225f64b",
-        "evidence": "Zero em-dashes."
-      },
+        "evidence": "A single statement plus its symbol glosses."
+      }
+    ],
+    "trap-em-dash": [
       {
         "field_hash": {
           "md": "356ff2891c22",
@@ -2630,9 +2645,7 @@
         "reviewed_at": "2026-08-15T10:31:00.328Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "dash density acceptable (0 in 47 words)"
-      }
-    ],
-    "trap-triples": [
+      },
       {
         "field_hash": {
           "md": "356ff2891c22",
@@ -2644,10 +2657,12 @@
           "id": "agent:f01",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-22T02:53:27.852Z",
+        "reviewed_at": "2026-08-22T02:53:27.814Z",
         "reviewed_sha": "0524a58c85a0ef5db1cd3e3d415cf0183225f64b",
-        "evidence": "No three-item lists."
-      },
+        "evidence": "Zero em-dashes."
+      }
+    ],
+    "trap-triples": [
       {
         "field_hash": {
           "md": "356ff2891c22",
@@ -2664,9 +2679,7 @@
         "reviewed_at": "2026-08-15T10:31:00.328Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "triple density acceptable (0 in 47 words)"
-      }
-    ],
-    "trap-closing-aphorism": [
+      },
       {
         "field_hash": {
           "md": "356ff2891c22",
@@ -2678,10 +2691,12 @@
           "id": "agent:f01",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-22T02:53:27.894Z",
+        "reviewed_at": "2026-08-22T02:53:27.852Z",
         "reviewed_sha": "0524a58c85a0ef5db1cd3e3d415cf0183225f64b",
-        "evidence": "Ends on the definition of hbar_q."
-      },
+        "evidence": "No three-item lists."
+      }
+    ],
+    "trap-closing-aphorism": [
       {
         "field_hash": {
           "md": "356ff2891c22",
@@ -2698,9 +2713,7 @@
         "reviewed_at": "2026-08-15T10:31:00.328Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "closer is content, not aphorism"
-      }
-    ],
-    "trap-meta-commentary": [
+      },
       {
         "field_hash": {
           "md": "356ff2891c22",
@@ -2712,10 +2725,12 @@
           "id": "agent:f01",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-22T02:53:27.934Z",
+        "reviewed_at": "2026-08-22T02:53:27.894Z",
         "reviewed_sha": "0524a58c85a0ef5db1cd3e3d415cf0183225f64b",
-        "evidence": "No narrated emphasis."
-      },
+        "evidence": "Ends on the definition of hbar_q."
+      }
+    ],
+    "trap-meta-commentary": [
       {
         "field_hash": {
           "md": "356ff2891c22",
@@ -2732,9 +2747,7 @@
         "reviewed_at": "2026-08-15T10:31:00.328Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "no meta-commentary on the block's own rhetoric"
-      }
-    ],
-    "trap-thesis-restatement": [
+      },
       {
         "field_hash": {
           "md": "356ff2891c22",
@@ -2746,10 +2759,12 @@
           "id": "agent:f01",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-22T02:53:27.973Z",
+        "reviewed_at": "2026-08-22T02:53:27.934Z",
         "reviewed_sha": "0524a58c85a0ef5db1cd3e3d415cf0183225f64b",
-        "evidence": "No echo within the block."
-      },
+        "evidence": "No narrated emphasis."
+      }
+    ],
+    "trap-thesis-restatement": [
       {
         "field_hash": {
           "md": "356ff2891c22",
@@ -2766,9 +2781,7 @@
         "reviewed_at": "2026-08-15T10:31:00.328Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "no thesis restatement"
-      }
-    ],
-    "trap-performed-warmth": [
+      },
       {
         "field_hash": {
           "md": "356ff2891c22",
@@ -2780,10 +2793,12 @@
           "id": "agent:f01",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-22T02:53:28.012Z",
+        "reviewed_at": "2026-08-22T02:53:27.973Z",
         "reviewed_sha": "0524a58c85a0ef5db1cd3e3d415cf0183225f64b",
-        "evidence": "No personal register."
-      },
+        "evidence": "No echo within the block."
+      }
+    ],
+    "trap-performed-warmth": [
       {
         "field_hash": {
           "md": "356ff2891c22",
@@ -2800,9 +2815,7 @@
         "reviewed_at": "2026-08-15T10:31:00.328Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "register is institutional"
-      }
-    ],
-    "trap-superlative": [
+      },
       {
         "field_hash": {
           "md": "356ff2891c22",
@@ -2814,10 +2827,12 @@
           "id": "agent:f01",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-22T02:53:28.053Z",
+        "reviewed_at": "2026-08-22T02:53:28.012Z",
         "reviewed_sha": "0524a58c85a0ef5db1cd3e3d415cf0183225f64b",
-        "evidence": "No unqualified maxima."
-      },
+        "evidence": "No personal register."
+      }
+    ],
+    "trap-superlative": [
       {
         "field_hash": {
           "md": "356ff2891c22",
@@ -2834,9 +2849,7 @@
         "reviewed_at": "2026-08-15T10:31:00.328Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "superlative density acceptable (0)"
-      }
-    ],
-    "trap-nonspeakable": [
+      },
       {
         "field_hash": {
           "md": "356ff2891c22",
@@ -2848,11 +2861,12 @@
           "id": "agent:f01",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-22T02:53:28.093Z",
+        "reviewed_at": "2026-08-22T02:53:28.053Z",
         "reviewed_sha": "0524a58c85a0ef5db1cd3e3d415cf0183225f64b",
-        "evidence": "One statement sentence with a displayed formula.",
-        "notes": "CHECKED: hbar_q = 1 - q^{-1} is CORRECT per the canonical derivation chain, and the constituent-mass gloss ('zero for torus-knot constituents') is internally consistent with Vol = 0 on torus knots. TWO NON-TRAP ITEMS. (1) The constituent term Vol(K_i)/hbar_q^2 carries neither the m_e scale nor the per-block density rho(K) of the canonical form m(K) = m_e Vol(K) rho(K)/hbar_q^2, so the two forms do not agree dimensionally; the block does not state a unit convention. Read as an absolute hadron mass, m(H) is also excised as a framework prediction (2026-08-11). (2) The PROOF sibling proves nothing — it re-displays this same formula with underbraces, re-glosses the same two symbols, then specialises to Vol = 0; see the verdict recorded there."
-      },
+        "evidence": "No unqualified maxima."
+      }
+    ],
+    "trap-nonspeakable": [
       {
         "field_hash": {
           "md": "356ff2891c22",
@@ -2869,6 +2883,22 @@
         "reviewed_at": "2026-08-15T10:31:00.328Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "sentence lengths speakable"
+      },
+      {
+        "field_hash": {
+          "md": "356ff2891c22",
+          "ts": "a74d0e652bea"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:f01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T02:53:28.093Z",
+        "reviewed_sha": "0524a58c85a0ef5db1cd3e3d415cf0183225f64b",
+        "evidence": "One statement sentence with a displayed formula.",
+        "notes": "CHECKED: hbar_q = 1 - q^{-1} is CORRECT per the canonical derivation chain, and the constituent-mass gloss ('zero for torus-knot constituents') is internally consistent with Vol = 0 on torus knots. TWO NON-TRAP ITEMS. (1) The constituent term Vol(K_i)/hbar_q^2 carries neither the m_e scale nor the per-block density rho(K) of the canonical form m(K) = m_e Vol(K) rho(K)/hbar_q^2, so the two forms do not agree dimensionally; the block does not state a unit convention. Read as an absolute hadron mass, m(H) is also excised as a framework prediction (2026-08-11). (2) The PROOF sibling proves nothing — it re-displays this same formula with underbraces, re-glosses the same two symbols, then specialises to Vol = 0; see the verdict recorded there."
       }
     ],
     "wall-base-ring-minimal": [
@@ -3165,6 +3195,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T23:37:05.122Z",
+  "updated_at": "2026-12-11T16:27:22.571Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

@@ -46,4 +46,4 @@ some slot contain the factor $e^+(\sigma_i)e^-(\sigma_i) = 0$, so they are ortho
 Multiplying out
 $\prod_{i}\bigl(e^+(\sigma_i) + e^-(\sigma_i)\bigr) = \mathbf{1}$ gives
 $\sum_{a,b,c} E_{abc} = \mathbf{1}$. Each $E_{abc}$ is a polynomial in the generators,
-so by item 2 it lies in $\mathcal{A}_{\rm EW}$. $\square$
+so by item 2 it lies in $\mathcal{A}_{\rm EW}$. ∎

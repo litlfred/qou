@@ -112,10 +112,8 @@ instance by `QOU.BraidKnot.HabiroResidueSumEquivalence.protonExample.archimedean
 agreement of the two Python pipelines is a numerical observation and is
 recorded in the content block's prose, not here. -/
 
-/-- Aether parameter `q_0 = 1.10997...` (proton pin) used throughout the
-    physical-prediction chapters.  Real-valued; `Real.sqrt q_0`
-    gives `u_0`. -/
-noncomputable def q_0_proton : ℝ := 1.1099785827513808  -- :leanval[q_0]{precision=17}
+/- The unused truncated pin `q_0_proton := 1.1099785827513808` is retired (owner card 2026-12-11, "Restate symbolic, retire windows";
+   copy in fsh-guts `retired-lean/q0-decimal-literals-2026-12-11/`): the class carries `q_0` as a field. -/
 
 /-! ## Trivial-zero skeleton instance
 

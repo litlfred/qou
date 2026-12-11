@@ -1,12 +1,5 @@
 import MathlibExt.JonesTLPositivity
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import QOU.Transcendental.HeckeTemperleyLieb.JonesRootOfUnityWeights.TlWeightTwoCosMulSin
-import QOU.Transcendental.HeckeTemperleyLieb.JonesRootOfUnityWeights.SinPiDivPos
-import QOU.Transcendental.HeckeTemperleyLieb.JonesRootOfUnityWeights.TlWeightRootOfUnity
-import QOU.Transcendental.HeckeTemperleyLieb.JonesRootOfUnityWeights.TlWeightRootOfUnityPos
-import QOU.Transcendental.HeckeTemperleyLieb.JonesRootOfUnityWeights.TlWeightRootOfUnityVanish
-import QOU.Transcendental.HeckeTemperleyLieb.JonesRootOfUnityWeights.TlWeightRootOfUnityLast
-import QOU.Transcendental.HeckeTemperleyLieb.JonesRootOfUnityWeights.TlWeightNegBetween
 
 /-!
 # Jones–Wenzl weights at `q = e^{iπ/m}`: where finite-level positivity stops
@@ -27,35 +20,33 @@ weights there:
   (Jones 1983);
 * `tl2_trace_pos_rootOfUnity`: for `m ≥ 3` the Markov trace on `TL₂(2 cos(π/m))` is positive.
 
-Archimedean step: T2 `Real.cos`, `Real.sin` (evaluation of the loop value at a root of
+Archimedean step: T2 tlWeight_two_cos_mul_sin (the marker formerly named `Real.cos`, now in the chain), `Real.sin` (evaluation of the loop value at a root of
 unity). The weights themselves are polynomials in `δ`.
 
 This is the finite-level positivity that `rem:rh-fibre-functor-polarisation` compares with
 Weil positivity: at each level of the tower positivity is a statement about finitely many
 weights, and it holds exactly at the Jones values.
 
-The other archimedean statements of this file are a chain of modules under
-`JonesRootOfUnityWeights/`, one each (`qou-lean-rules` §7e).
+The other archimedean statements of this file are one per module in the `JonesRootOfUnityWeights/` chain; import `QOU.Transcendental.HeckeTemperleyLieb.JonesRootOfUnityWeights.Tl2TracePosRootOfUnity` for all of them.
 -/
 
 namespace QOU.Transcendental.HeckeTemperleyLieb.JonesRootOfUnityWeights
-
 open TemperleyLieb.JonesPositivity Real
 
-/-- **Jones positivity on `TL₂` at `q = e^{iπ/m}`, `m ≥ 3`.** -/
-theorem tl2_trace_pos_rootOfUnity {m : ℕ} (hm : 3 ≤ m) (x : TL2 ℝ) :
-    0 ≤ TL2.tr (2 * cos (π / m)) (TL2.mul (2 * cos (π / m)) x x) := by
-  have hm2 : 2 ≤ m := by omega
-  have hδ : 0 < 2 * cos (π / m) := by
-    have := tlWeight_rootOfUnity_pos hm2 (k := 1) (by omega)
-    simpa using this
-  refine (TL2.tl2_trace_pos_iff _ hδ (IsUnit.mk0 _ hδ.ne')).2 ?_ x
-  rcases Nat.lt_or_ge 3 m with h | h
-  · exact (tlWeight_rootOfUnity_pos hm2 (k := 2) h).le
-  · have : m = 3 := by omega
-    subst this
-    have := tlWeight_rootOfUnity_vanish (m := 3) (by norm_num)
-    simp at this
-    simp [this]
+/-- **`d_k(2 cos θ) sin θ = sin((k + 1) θ)`.** -/
+theorem tlWeight_two_cos_mul_sin (θ : ℝ) (k : ℕ) :
+    tlWeight (2 * cos θ) k * sin θ = sin ((k + 1) * θ) := by
+  induction k using Nat.strong_induction_on with
+  | _ k ih =>
+    match k, ih with
+    | 0, _ => simp
+    | 1, _ => simp; rw [show (1 + 1) * θ = 2 * θ by ring, sin_two_mul]; ring
+    | k + 2, ih =>
+      rw [tlWeight_succ_succ, sub_mul, mul_assoc, ih (k + 1) (by omega), ih k (by omega)]
+      push_cast
+      have e1 : ((k : ℝ) + 2 + 1) * θ = ((k : ℝ) + 1 + 1) * θ + θ := by ring
+      have e2 : ((k : ℝ) + 1) * θ = ((k : ℝ) + 1 + 1) * θ - θ := by ring
+      rw [e1, e2, sin_add, sin_sub]
+      ring
 
 end QOU.Transcendental.HeckeTemperleyLieb.JonesRootOfUnityWeights

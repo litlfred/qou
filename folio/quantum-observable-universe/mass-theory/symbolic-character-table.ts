@@ -1,13 +1,13 @@
-import { proposition } from "../../schema/builders";
-export default proposition({
-  label: "prop:symbolic-character-table",
-  title: "Single-generator character $\\chi_\\lambda(\\sigma_1) = c_\\lambda h$ of the self-conjugate shapes up to $H_7$",
-  cites: ["hoefsmit1974", "sagan2001", "geckpfeiffer2000"],
-  lean: { ref: "qou:QOU.BraidKnot.symbolic_character_table", validation: "not_checked" },
+import { conjecture } from "../../schema/builders";
+export default conjecture({
+  label: "conj:symbolic-character-table",
+  renamedFrom: ["prop:symbolic-character-table"],
+  tracking: ["qou-d7kc"],
+  title: "Symbolic character table $\\chi_\\lambda(\\sigma)$ for all partitions $H_2$--$H_7$",
   uses: ["prop:wedderburn-trace-identity"],
-  proofs: ["prf:symbolic-character-table"],
   tags: ["character", "seminormal", "symbolic", "partition", "self-conjugate"],
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Restated as a conjecture (result-completeness standing rule 1, bean qou-d7kc): the lean.ref named no declaration, and the Lean in the tree proves only the tableau counts $c_\\lambda = f^\\lambda/2$ (`QOU.BraidKnot.ClambdaColumn`), not that the Hecke character is $c_\\lambda h$. The argument (Hoefsmit's seminormal form, a tableau count, and an exact computation for the $[3,1,1]$ pair characters) is kept as `rem:symbolic-character-table-argument`." },
     {
       kind: "status",
       date: "2026-12-11",

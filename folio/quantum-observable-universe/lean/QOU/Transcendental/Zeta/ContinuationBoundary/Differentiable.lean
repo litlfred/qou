@@ -1,17 +1,16 @@
+import QOU.Transcendental.Zeta.ContinuationBoundary.Summable
+import QOU.Transcendental.Zeta.ContinuationBoundary
 import QOU.Transcendental.Zeta.HasseConvergence
+import QOU.Transcendental.Zeta.HasseConvergence.HasseZetaIdentity
 import QOU.Transcendental.Zeta.HasseRate
 import QOU.Core.CutLimit
-import QOU.Transcendental.Zeta.ContinuationBoundary.SummableEulerMajorant
-import QOU.Transcendental.Zeta.ContinuationBoundary.Summable
 
 /-!
-# `differentiable`
+# `ContinuationBoundary`, step 3 of 7: `differentiable`
 
-One link of `QOU.Transcendental.Zeta.ContinuationBoundary`:
-Where analysis enters the continuation of `ζ`.
-Each module of `QOU/Transcendental/` carries one archimedean
-statement (`qou-lean-rules` §7e, owner 2026-12-04), so the file is a chain of modules;
-statement and proof are unchanged from the single-file version.
+Split from `QOU.Transcendental.Zeta.ContinuationBoundary` so that each module carries one archimedean step
+(owner card 2026-12-11, "Core moves, then split per precedent"; precedent PR c32c2d784).
+The file's overview is in `ContinuationBoundary.lean`, which holds step 1.
 
 Archimedean step: T1 differentiable
 -/

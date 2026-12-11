@@ -25,7 +25,7 @@
     "convergence",
     "algebraic-cauchy-limit-half"
   ],
-  "leanRef": "qou:QOU.MassEndomorphism.PhiQConvergence.quantumDilog_converges_pos",
+  "leanRef": "qou:QOU.MassEndomorphism.PhiQConvergence.quantumDilog_converges_ne_zero",
   "text": "quantum-dilog-convergence.md",
   "provenance": "authored"
 }

@@ -14,10 +14,14 @@
   "kind": "theorem",
   "title": "Embeddability closure under knot-particle generation",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-torus-knot-generators"
+    "papers/quantum-observable-universe/blocks/prop-torus-knot-generators",
+    "papers/quantum-observable-universe/blocks/rem-embeddability-closure-spectral-filter"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-embeddability-closure"
+  ],
+  "cites": [
+    "references/seifert1935"
   ],
   "tags": [
     "embeddability",
@@ -28,7 +32,6 @@
     "localized-knot",
     "spectral-filter"
   ],
-  "leanRef": "qou:QOU.BringsSurface.EmbeddabilityClosure.embeddability_closure_block",
   "text": "embeddability-closure.md",
   "leanSource": "embeddability-closure.lean",
   "provenance": "authored"

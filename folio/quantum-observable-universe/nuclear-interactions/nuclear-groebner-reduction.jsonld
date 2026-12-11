@@ -35,7 +35,7 @@
     "temperley-lieb",
     "admissible-system"
   ],
-  "leanRef": "qou:QOU.Archimedean.nuclear_groebner_reduction",
+  "leanRef": "qou:QOU.GrobnerShirshov.Hecke.nuclear_groebner_reduction_statement",
   "text": "nuclear-groebner-reduction.md",
   "leanSource": "nuclear-groebner-reduction.lean",
   "provenance": "authored"

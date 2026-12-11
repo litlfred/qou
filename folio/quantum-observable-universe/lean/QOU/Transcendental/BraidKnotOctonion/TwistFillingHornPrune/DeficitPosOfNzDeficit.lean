@@ -1,21 +1,20 @@
-import QOU.Transcendental.BraidKnotOctonion.TwistFillingHornPrune.VolLtOfNzDeficit
+import QOU.Transcendental.BraidKnotOctonion.TwistFillingHornPrune
+import QOU.Core.TwistFillingQr
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import QOU.Core.TwistFillingQuadratic
 
 /-!
-# `deficit_pos_of_nzDeficit`
+# `TwistFillingHornPrune`, step 2 of 4: `deficit_pos_of_nzDeficit`
 
-One link of `QOU.Transcendental.BraidKnotOctonion.TwistFillingHornPrune`:
-One horn for the twist family: Neumann–Zagier deficits order and prune twist knots.
-Each module of `QOU/Transcendental/` carries one archimedean
-statement (`qou-lean-rules` §7e, owner 2026-12-04), so the file is a chain of modules;
-statement and proof are unchanged from the single-file version.
+Split from `QOU.Transcendental.BraidKnotOctonion.TwistFillingHornPrune` so that each module carries one archimedean step
+(owner card 2026-12-11, "Core moves, then split per precedent"; precedent PR c32c2d784).
+The file's overview is in `TwistFillingHornPrune.lean`, which holds step 1.
 
-Archimedean step: T3 deficit_pos_of_nzDeficit
+Archimedean step: T2 deficit_pos_of_nzDeficit
 -/
 
 set_option autoImplicit false
-
 namespace QOU.Transcendental.TwistFillingHornPrune
-
 open Real QOU.Core.TwistFillingQuadratic
 
 /-- The deficit is positive once `Q > C/π²`. -/

@@ -7,7 +7,7 @@ export default proposition({
   // The proof lives in the library file PhiQConvergence.lean (sorry-free);
   // ref the library decl directly — no sibling stub (AGENTS.md no-shadowing).
   lean: {
-    ref: "qou:QOU.MassEndomorphism.PhiQConvergence.quantumDilog_converges_pos",
+    ref: "qou:QOU.MassEndomorphism.PhiQConvergence.quantumDilog_converges_ne_zero",
     validation: "not_checked",
   },
   uses: ["conj:quantum-dilogarithm"],
@@ -19,6 +19,11 @@ export default proposition({
     "algebraic-cauchy-limit-half",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Result-completeness drain 2026-12-11: the statement says the product is non-zero, which Multipliable alone does not give (a real product can converge to 0). New sorry-free Lean QOU.MassEndomorphism.PhiQConvergence.quantumDilog_converges_ne_zero (QuantumDilogTprodNeZero.lean) proves multipliability and a non-zero value; it is now the lean.ref, and the narrative proof gained the non-vanishing paragraph.",
+    },
     {
       kind: "note",
       date: "2026-08-08",

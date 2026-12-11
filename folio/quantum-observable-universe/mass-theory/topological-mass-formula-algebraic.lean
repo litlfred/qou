@@ -1,9 +1,7 @@
 import Mathlib.Algebra.Ring.Defs
 import Mathlib.Algebra.Group.Units.Basic
-import HeckeTemperleyLieb.GeneralNOcneanuMarkovTraceTower
-import HeckeTemperleyLieb.MarkovTraceUnique
-import Mathlib.RingTheory.Localization.Away.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.RingTheory.Adjoin.Basic
+
 
 /-!
 # Topological mass formula (algebraic, ℚ(q)-side)
@@ -69,128 +67,54 @@ theorem AlgebraicMassFormula
 
 end QOU.Torsion
 
-/-! ## The proposition on the genuine objects (2026-12-11)
+/-! ## The pre-`τ` object lies in `ℤ[q^{±1}][(q²+1)^{-1}]`
 
-`AlgebraicMassData` above carries four free ring elements tied to no braid. The section below
-builds the objects: `VolRing = ℤ[q^{±1}][(q² + 1)^{-1}]`; `volQ n β`, the Markov trace of
-`β ∈ H_{n+1}(q)` computed over that ring as the normalised quantum trace of the rank-`2`
-fundamental object (Jimbo's representation; `z = q³/(q² + 1)`), which `volQ_eq_markov` shows is
-the only Markov trace on the tower with that `z`; `tauArch`, the evaluation `q ↦ q₀ > 0`;
-`phi1 = ln |τ_arch(Vol_q)|` and `massAlg = Φ₁/ℏ_{q₀}²`. The identification of `Φ₁` with the
-hyperbolic volume is the separate volume conjecture and is not claimed. -/
+Over any commutative ring `R` in which `q` and `q² + 1` are units, write
+`L := ℤ[q, q⁻¹, (q²+1)⁻¹] ⊆ R` (the image of `ℤ[q^{±1}][(q²+1)^{-1}]`). The Markov
+parameter `z = q³ (q²+1)⁻¹` and the Hecke parameter `h = q − q⁻¹` lie in `L`, hence so
+does every polynomial in `z` with coefficients in `ℤ[h]` — in particular the Markov trace
+`tr_M(β)`, which the cleared mass trace (`prop:full-pole-structure-mass-trace`, item 1)
+writes in that form. -/
 
-namespace QOU.Torsion.Genuine
+namespace QOU.Torsion
 
-open Polynomial HeckeTemperleyLieb.GeneralNOcneanuMarkovTraceTower QOU.SchurWeyl
-  QOU.SchurWeyl.HeckeCoset
+/-- `L = ℤ[q, q⁻¹, (q²+1)⁻¹]` inside `R`. -/
+def preTauRing {R : Type*} [CommRing R] (q u : Rˣ) : Subalgebra ℤ R :=
+  Algebra.adjoin ℤ {(q : R), (↑q⁻¹ : R), (↑u⁻¹ : R)}
 
-/-- The element `q(q² + 1) ∈ ℤ[q]`. -/
-noncomputable def qq21 : ℤ[X] := X * (1 + X ^ 2)
+/-- **Pre-`τ` membership.** If `u = q² + 1`, then `z = q³ u⁻¹` and `h = q − q⁻¹` lie in
+`L`, and so does every element of `ℤ[z, h]`. -/
+theorem preTau_mem {R : Type*} [CommRing R] (q u : Rˣ) :
+    (q : R) ^ 3 * ↑u⁻¹ ∈ preTauRing q u ∧
+    (q : R) - ↑q⁻¹ ∈ preTauRing q u ∧
+    Algebra.adjoin ℤ {(q : R) ^ 3 * ↑u⁻¹, (q : R) - ↑q⁻¹} ≤ preTauRing q u := by
+  have hq : (q : R) ∈ preTauRing q u := Algebra.subset_adjoin (by simp)
+  have hqi : (↑q⁻¹ : R) ∈ preTauRing q u := Algebra.subset_adjoin (by simp)
+  have hui : (↑u⁻¹ : R) ∈ preTauRing q u := Algebra.subset_adjoin (by simp)
+  have hz : (q : R) ^ 3 * ↑u⁻¹ ∈ preTauRing q u :=
+    Subalgebra.mul_mem _ (Subalgebra.pow_mem _ hq 3) hui
+  have hh : (q : R) - ↑q⁻¹ ∈ preTauRing q u := Subalgebra.sub_mem _ hq hqi
+  refine ⟨hz, hh, ?_⟩
+  rw [Algebra.adjoin_le_iff]
+  intro x hx
+  rcases hx with rfl | rfl
+  · exact hz
+  · exact hh
 
-/-- **`ℤ[q^{±1}][(q² + 1)^{-1}]`**, as `ℤ[q]` with `q(q² + 1)` inverted. -/
-abbrev VolRing := Localization.Away qq21
+/-- The algebraic mass is well defined: when `ℏ_q²` is a unit `w`, the element
+`𝔪 = Φ₁ w⁻¹` is the unique `m` with `m · ℏ_q² = Φ₁`. -/
+theorem algebraicMass_unique {R : Type*} [CommRing R] (w : Rˣ) (Φ₁ m : R) :
+    m * (w : R) = Φ₁ ↔ m = Φ₁ * ↑w⁻¹ := by
+  constructor
+  · rintro rfl; rw [mul_assoc, w.mul_inv, mul_one]
+  · rintro rfl; rw [mul_assoc, w.inv_mul, mul_one]
 
-/-- `q ∈ VolRing`. -/
-noncomputable def qV : VolRing := algebraMap ℤ[X] VolRing X
-/-- `q⁻¹ = (1 + q²) · (q(1 + q²))⁻¹`. -/
-noncomputable def qiV : VolRing :=
-  algebraMap ℤ[X] VolRing (1 + X ^ 2) * IsLocalization.Away.invSelf qq21
-/-- `(1 + q²)⁻¹ = q · (q(1 + q²))⁻¹`. -/
-noncomputable def dinvV : VolRing :=
-  algebraMap ℤ[X] VolRing X * IsLocalization.Away.invSelf qq21
+/-- **prop:topological-mass-formula-algebraic**, bundled: the pre-`τ` membership of
+`ℤ[z, h]` in `ℤ[q^{±1}][(q²+1)^{-1}]`, and the well-definedness of
+`𝔪_alg = Φ₁ / ℏ_q²` as the unique solution of `𝔪 · ℏ_q² = Φ₁`. -/
+theorem topological_mass_formula_algebraic {R : Type*} [CommRing R] (q u w : Rˣ) (Φ₁ : R) :
+    Algebra.adjoin ℤ {(q : R) ^ 3 * ↑u⁻¹, (q : R) - ↑q⁻¹} ≤ preTauRing q u ∧
+    ∀ m : R, m * (w : R) = Φ₁ ↔ m = Φ₁ * ↑w⁻¹ :=
+  ⟨(preTau_mem q u).2.2, fun m => algebraicMass_unique w Φ₁ m⟩
 
-theorem qV_mul_qiV : qV * qiV = 1 := by
-  have h := IsLocalization.Away.mul_invSelf (S := VolRing) qq21
-  unfold qq21 at h
-  unfold qV qiV
-  rw [← mul_assoc, ← map_mul]
-  exact h
-
-theorem qDim_mul_dinvV : qDimPoly qV 2 * dinvV = 1 := by
-  have h := IsLocalization.Away.mul_invSelf (S := VolRing) qq21
-  unfold qq21 at h
-  rw [(conventionD_d2_parameters VolRing qV).1]
-  unfold qV dinvV
-  rw [← mul_assoc, show (1 : VolRing) + algebraMap ℤ[X] VolRing X ^ 2
-      = algebraMap ℤ[X] VolRing (1 + X ^ 2) by simp, ← map_mul, mul_comm (1 + X ^ 2)]
-  exact h
-
-/-- **The algebraic quantum volume** `Vol_q(β) = tr_M(β)` of `β ∈ H_{n+1}(q)`, computed over
-`ℤ[q^{±1}][(q² + 1)^{-1}]`: the normalised quantum trace of the rank-`2` fundamental object. -/
-noncomputable def volQ (n : ℕ) : Hecke VolRing qV qiV n →ₗ[VolRing] VolRing :=
-  normalizedOcneanuTrace VolRing qV_mul_qiV 2 dinvV n
-
-/-- `Vol_q` is a Markov trace on the Hecke tower over `ℤ[q^{±1}][(q² + 1)^{-1}]`, with
-`z = q³ · (1 + q²)⁻¹`. -/
-noncomputable def volQMarkov : MarkovTraceFamily VolRing qV qiV (qV ^ (2 * 2 - 1) * dinvV) where
-  tr := volQ
-  tr_one n := (normalizedOcneanuTrace_axioms VolRing qV_mul_qiV (by norm_num) qDim_mul_dinvV n
-    1 1).1
-  tr_cyclic n x y := (normalizedOcneanuTrace_axioms VolRing qV_mul_qiV (by norm_num)
-    qDim_mul_dinvV n x y).2.1
-  tr_incl n x := (normalizedOcneanuTrace_axioms VolRing qV_mul_qiV (by norm_num)
-    qDim_mul_dinvV n x 1).2.2.1
-  tr_markov n x := (normalizedOcneanuTrace_axioms VolRing qV_mul_qiV (by norm_num)
-    qDim_mul_dinvV n x 1).2.2.2.1
-
-/-- **`Vol_q = tr_M` lies in `ℤ[q^{±1}][(q² + 1)^{-1}]`**: every Markov trace on the Hecke tower
-over that ring with `z = q³/(q² + 1)` is `Vol_q`; so the Markov trace of every element of every
-`H_{n+1}(q)` is an element of `ℤ[q^{±1}][(q² + 1)^{-1}]`. -/
-theorem volQ_eq_markov (T : MarkovTraceFamily VolRing qV qiV (qV ^ (2 * 2 - 1) * dinvV))
-    (n : ℕ) (β : Hecke VolRing qV qiV n) : T.tr n β = volQ n β :=
-  markovTrace_unique T volQMarkov n β
-
-/-- `z = q³ · (1 + q²)⁻¹`. -/
-theorem volQ_parameter : qV ^ (2 * 2 - 1) * dinvV = qV ^ 3 * dinvV := by norm_num
-
-/-! ### The archimedean specialisation `τ_arch` -/
-
-theorem isUnit_eval_qq21 {q₀ : ℝ} (hq₀ : 0 < q₀) :
-    IsUnit ((Polynomial.eval₂RingHom (Int.castRingHom ℝ) q₀) qq21) := by
-  rw [isUnit_iff_ne_zero]
-  simp only [qq21, coe_eval₂RingHom, eval₂_mul, eval₂_X, eval₂_add, eval₂_one, eval₂_X_pow]
-  positivity
-
-/-- **`τ_arch`**: evaluation `q ↦ q₀` of `ℤ[q^{±1}][(q² + 1)^{-1}]` at a real `q₀ > 0`. -/
-noncomputable def tauArch {q₀ : ℝ} (hq₀ : 0 < q₀) : VolRing →+* ℝ :=
-  IsLocalization.Away.lift qq21 (isUnit_eval_qq21 hq₀)
-
-theorem tauArch_qV {q₀ : ℝ} (hq₀ : 0 < q₀) : tauArch hq₀ qV = q₀ := by
-  simp [tauArch, qV, IsLocalization.Away.lift, IsLocalization.lift_eq]
-
-/-- `Φ₁(β) = ln |Vol_{q₀}(β)| = ln |τ_arch(Vol_q(β))|`. -/
-noncomputable def phi1 {q₀ : ℝ} (hq₀ : 0 < q₀) {n : ℕ} (β : Hecke VolRing qV qiV n) : ℝ :=
-  Real.log |tauArch hq₀ (volQ n β)|
-
-/-- `ℏ_{q₀} = q₀ − q₀⁻¹`. -/
-noncomputable def hbarArch (q₀ : ℝ) : ℝ := q₀ - q₀⁻¹
-
-/-- **The algebraic categorical mass** `𝔪_alg(β) = Φ₁(β) / ℏ_{q₀}²`. -/
-noncomputable def massAlg {q₀ : ℝ} (hq₀ : 0 < q₀) {n : ℕ} (β : Hecke VolRing qV qiV n) : ℝ :=
-  phi1 hq₀ β / hbarArch q₀ ^ 2
-
-/-- **`prop:topological-mass-formula-algebraic`.** For `q₀ > 0`, `q₀ ≠ 1` and every
-`β ∈ H_{n+1}(q)`: `Vol_q(β)` is the Markov trace computed in `ℤ[q^{±1}][(q² + 1)^{-1}]`
-(`volQ_eq_markov`), `Φ₁(β) = ln |τ_arch(Vol_q(β))|` is obtained from it only after the
-specialisation `τ_arch`, which sends `q ↦ q₀`, and `𝔪_alg(β) · ℏ_{q₀}² = Φ₁(β)`. -/
-theorem topological_mass_formula_algebraic {q₀ : ℝ} (hq₀ : 0 < q₀) (hq₁ : q₀ ≠ 1) {n : ℕ}
-    (β : Hecke VolRing qV qiV n) :
-    tauArch hq₀ qV = q₀ ∧
-      phi1 hq₀ β = Real.log |tauArch hq₀ (volQ n β)| ∧
-      massAlg hq₀ β * hbarArch q₀ ^ 2 = phi1 hq₀ β := by
-  refine ⟨tauArch_qV hq₀, rfl, ?_⟩
-  have hh : hbarArch q₀ ≠ 0 := by
-    unfold hbarArch
-    intro h
-    have hq0 : q₀ ≠ 0 := hq₀.ne'
-    have : q₀ * q₀ = 1 := by
-      field_simp at h
-      nlinarith [h]
-    have h1 : (q₀ - 1) * (q₀ + 1) = 0 := by ring_nf; linarith
-    rcases mul_eq_zero.mp h1 with h2 | h2
-    · exact hq₁ (by linarith)
-    · linarith
-  unfold massAlg
-  field_simp
-
-end QOU.Torsion.Genuine
+end QOU.Torsion

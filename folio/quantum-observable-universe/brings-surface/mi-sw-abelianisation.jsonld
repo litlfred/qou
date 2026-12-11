@@ -5,22 +5,19 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-mi-sw-abelianisation",
+  "@id": "papers/quantum-observable-universe/blocks/conj-mi-sw-abelianisation",
   "@type": [
-    "folio-assistant-sci:Proposition",
+    "folio-assistant-sci:Conjecture",
     "doco:Section"
   ],
-  "label": "prop:mi-sw-abelianisation",
-  "kind": "proposition",
+  "label": "conj:mi-sw-abelianisation",
+  "kind": "conjecture",
   "title": "Abelianisation of the MI integral on exceptional divisors under a Cartan hypothesis",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-brings-smoothness",
     "papers/quantum-observable-universe/blocks/def-mass-identity",
     "papers/quantum-observable-universe/blocks/rem-weight-space-decomposition",
     "papers/quantum-observable-universe/blocks/rem-color-tube-cubic"
-  ],
-  "proofs": [
-    "papers/quantum-observable-universe/blocks/prf-mi-sw-abelianisation"
   ],
   "cites": [
     "references/seiberg-witten1994b",
@@ -33,7 +30,7 @@
     "references/riera-rodriguez-1992",
     "references/blanes-casas-oteo-ros2009"
   ],
-  "leanRef": "qou:QOU.BringsSurface.MISWAbelianisation.mi_cartan_abelianisation",
+  "leanRef": "qou:QOU.BringsSurface.mi_sw_abelianisation",
   "text": "mi-sw-abelianisation.md",
   "provenance": "authored"
 }

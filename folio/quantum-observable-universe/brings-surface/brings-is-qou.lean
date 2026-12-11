@@ -461,4 +461,42 @@ def standardBringsIsQOU : BringsIsQOU where
   covering_degree := 4
   covering_degree_eq := rfl
 
+
+/-! ## 5. The data of `prop:brings-is-qou`, at general `q`
+
+`prop:brings-is-qou` states the ingredients that Bring's surface supplies to the passage to a
+quantum observable universe, at a general parameter `q` with `[2]_q = q + q⁻¹` a unit (not only
+at `q = 1`). The construction of the universe itself is not formalised; it is the content of
+`rem:brings-is-qou-passage`. -/
+
+/-- At any `q`, the Casimir gap between spin `0` and spin `1` is `[2]_q = q + q⁻¹`. -/
+theorem qCasimir_one_sub_zero {R : Type*} [CommRing R] (q qinv : R) :
+    qCasimir q qinv 1 - qCasimir q qinv 0 = q + qinv := by
+  simp [qCasimir, qNat]
+
+/-- **`prop:brings-is-qou`, the data.** Over a nontrivial commutative ring with `30` a unit and
+a parameter `q` with `q + q⁻¹` a unit: `2, 3, 5, 6, 120` are units; the Woronowicz cotangent
+module has rank `3`; every Casimir intertwiner from spin `0` to spin `1` vanishes; under the
+Kummer reading (`κ_n = 0 ↔ n ∣ χ`) the obstruction vanishes exactly at `n ∈ {1, 2, 3, 6}`;
+`g = 4`, `χ = −6`; and the degree-`4` cover of `ℙ¹` has total ramification `14`. -/
+theorem brings_qou_data (R : Type*) [CommRing R] [Nontrivial R]
+    (h30 : IsUnit (30 : R)) (q qinv : R) (h2q : IsUnit (q + qinv)) :
+    (IsUnit (2 : R) ∧ IsUnit (3 : R) ∧ IsUnit (5 : R) ∧
+      IsUnit (6 : R) ∧ IsUnit (120 : R)) ∧
+    Module.finrank R (WoronowiczCotangent R) = 3 ∧
+    (∀ (W : Type*) [AddCommGroup W] [Module R W]
+      (φ : CasimirIntertwiner R (qCasimir q qinv 0) (qCasimir q qinv 1) W), φ.1 = 0) ∧
+    (∀ (κ : ℕ → ℤ),
+      (∀ n : ℕ, 0 < n → (κ n = 0 ↔ (n : ℤ) ∣ bringsDerivedEuler)) →
+      ∀ n : ℕ, 0 < n → (κ n = 0 ↔ n ∈ ({1, 2, 3, 6} : Finset ℕ))) ∧
+    bringsDerivedGenus = 4 ∧
+    bringsDerivedEuler = -6 ∧
+    riemannHurwitzTotalRam bringsDerivedGenus 0 4 = 14 := by
+  obtain ⟨hu, hrank, -, hk, hg, hchi, hram, -⟩ := brings_is_qou.{_, 0} R h30
+  refine ⟨hu, hrank, ?_, hk, hg, hchi, hram⟩
+  intro W _ _ φ
+  apply casimirIntertwiner_zero_of_isUnit
+  rw [qCasimir_one_sub_zero]
+  exact h2q
+
 end QOU.Brings

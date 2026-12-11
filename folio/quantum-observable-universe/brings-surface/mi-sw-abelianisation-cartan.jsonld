@@ -12,7 +12,7 @@
   ],
   "label": "lem:mi-sw-abelianisation-cartan",
   "kind": "lemma",
-  "title": "Cartan reduction recovers the SW differential",
+  "title": "Cartan reduction: weight split of the SU(2) connection on the exceptional divisor",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-brings-smoothness",
     "papers/quantum-observable-universe/blocks/rem-weight-space-decomposition",
@@ -28,7 +28,8 @@
     "exceptional-divisor",
     "spectral-curve"
   ],
-  "leanRef": "qou:QOU.ArchimedeanUniverse.mi_sw_cartan_reduction_sl2",
+  "leanRef": "qou:QOU.ArchimedeanUniverse.CartanSplit.mi_sw_cartan_weight_split",
   "text": "mi-sw-abelianisation-cartan.md",
+  "leanSource": "mi-sw-abelianisation-cartan.lean",
   "provenance": "authored"
 }

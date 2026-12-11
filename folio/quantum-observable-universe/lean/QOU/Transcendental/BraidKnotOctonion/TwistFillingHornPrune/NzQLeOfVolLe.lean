@@ -1,21 +1,21 @@
 import QOU.Transcendental.BraidKnotOctonion.TwistFillingHornPrune.DeficitPosOfNzDeficit
+import QOU.Transcendental.BraidKnotOctonion.TwistFillingHornPrune
+import QOU.Core.TwistFillingQr
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import QOU.Core.TwistFillingQuadratic
 
 /-!
-# `nzQ_le_of_vol_le`
+# `TwistFillingHornPrune`, step 3 of 4: `nzQ_le_of_vol_le`
 
-One link of `QOU.Transcendental.BraidKnotOctonion.TwistFillingHornPrune`:
-One horn for the twist family: Neumann–Zagier deficits order and prune twist knots.
-Each module of `QOU/Transcendental/` carries one archimedean
-statement (`qou-lean-rules` §7e, owner 2026-12-04), so the file is a chain of modules;
-statement and proof are unchanged from the single-file version.
+Split from `QOU.Transcendental.BraidKnotOctonion.TwistFillingHornPrune` so that each module carries one archimedean step
+(owner card 2026-12-11, "Core moves, then split per precedent"; precedent PR c32c2d784).
+The file's overview is in `TwistFillingHornPrune.lean`, which holds step 1.
 
-Archimedean step: T3 nzQ_le_of_vol_le
+Archimedean step: T2 nzQ_le_of_vol_le
 -/
 
 set_option autoImplicit false
-
 namespace QOU.Transcendental.TwistFillingHornPrune
-
 open Real QOU.Core.TwistFillingQuadratic
 
 /-- **Census pruning.** A twist knot of volume at most `V* < V∞` has

@@ -11,6 +11,11 @@ export default lemma({
   proofs: ["prf:skein-mass-from-linking"],
   authorNotes: [
     { kind: "note", date: "2026-12-11", body: "Lean ref repointed to `skein_mass_from_linking_terminal` (`lean/BraidKnotOctonion/skein_mass_from_linking.lean`, sorry-free), which closes the two gaps of the 2026-12-07 equivalence review. $Q$ is the sum over branches of products of skein coefficients $\\pm 1$, $\\pm(q - q^{-1})$ (`IsSkeinFactor`), and `skeinCoeff_mem_range` shows it is the value at $q$ of some $P \\in \\mathbb{Z}[T, T^{-1}]$ (the proof's first paragraph). Hypothesis (L) is a single equation on the terminal combination for an arbitrary function $\\mathfrak{m}$, not a global linear map, as the proof's last paragraph requires. The global-linear version `skein_mass_from_linking_of_resolution` is kept." },
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Result-completeness drain (owner standing rule 2026-12-11, verbatim \"Yes, standing rule (Recommended)\", rules 2 and 3): (T) and (L) now say what the Lean skein_mass_from_linking_of_resolution assumes, H = Q L_Hopf + sum K_i in a real vector space M with the mass linear on M (M can be the span of the terminal pieces). The claim Q in Z[q^{+-1}], the torus-knot case and the discussion of (L) moved to rem:skein-mass-linking-coefficient.",
+    },
     { kind: "note", date: "2026-12-07", body: "The Lean `skein_mass_from_linking_of_resolution` (in `lean/BraidKnotOctonion/skein_mass_from_linking.lean`) takes (T) as the terminal resolution $H = Q\\,\\mathcal{L}_{\\mathrm{Hopf}} + \\sum_i K_i$ in a real skein module, (L) as linearity of the mass functional on that module, and (V) as $\\mathfrak{m}(K_i) = \\mathrm{Vol}(K_i)/\\hbar_q^2$, and derives the decomposition `skein_mass_from_linking`; the torus-knot case is `skein_mass_torus_constituents`." },
     {
       kind: "note",

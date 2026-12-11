@@ -1,3 +1,5 @@
+import QOU.Transcendental.BraidKnotOctonion.WhiteheadChainVolume
+
 /-
   Vol(Whitehead octahedron) AS A CUT, ONE LEVEL AT A TIME — the explicit
   per-level error band of the four-tetrahedron (Whitehead-chain) positive sum.
@@ -39,38 +41,61 @@
   `QOU/Transcendental/` per the transcendental-boundary rule.
 
   -- Ref: [vanderveen2008] R. van der Veen, Proof of the volume conjecture for Whitehead chains, arXiv:math/0611181.
+
+Archimedean step: T2 two_pi_log_whitehead_le_level
+
+The other archimedean statements of this file are one per module in the `WhiteheadLevelCut/` chain; import `QOU.Transcendental.BraidKnotOctonion.WhiteheadLevelCut.VolOctahedronMemWhiteheadLevelCut` for all of them.
 -/
-import QOU.Transcendental.BraidKnotOctonion.WhiteheadChainVolume
-import QOU.Transcendental.BraidKnotOctonion.WhiteheadLevelCut.TwoPiLogWhiteheadLeLevel
-import QOU.Transcendental.BraidKnotOctonion.WhiteheadLevelCut.WhiteheadFunctionalGeNearSaddle
-import QOU.Transcendental.BraidKnotOctonion.WhiteheadLevelCut.WhiteheadTermFloorSaddle
-import QOU.Transcendental.BraidKnotOctonion.WhiteheadLevelCut.LevelLeTwoPiLogWhitehead
 
-/-!
-# WhiteheadLevelCut
-
-Archimedean step: T2 volOctahedron_mem_whitehead_level_cut
-
-The earlier statements of this file are a chain of modules under
-`WhiteheadLevelCut/`, one archimedean statement each (`qou-lean-rules` §7e).
--/
 namespace QOU.Knot.FigureEightVolume
-
 open Real
 
-/-- **`4G` as the level-`N` cut `{L_N | R_N}`** (`N = 2M + 1`, `M ≥ 4`).  Both
-    options are explicit in `N`, `P_M`, `E(N)`, `W(N)`, `log 2`, `π`. -/
-theorem volOctahedron_mem_whitehead_level_cut {M : ℕ} (hM4 : 4 ≤ M) :
+/-- **Right side of the level cut (upper envelope).**  For `N = 2M + 1`, `M ≥ 2`,
+    `(2π/N)·log P_M ≤ 4G + (2π/N)·log N + W(N) + 10·E(N)`. -/
+theorem two_pi_log_whitehead_le_level {M : ℕ} (hM2 : 2 ≤ M) :
     (2 * π / ((2 * M + 1 : ℕ) : ℝ)) * Real.log (whiteheadKashaev (2 * M + 1) M)
-        - (2 * π / ((2 * M + 1 : ℕ) : ℝ)) * Real.log ((2 * M + 1 : ℕ) : ℝ)
-        - whiteheadSlack (2 * M + 1) - 10 * masterErr (2 * M + 1)
-        ≤ 4 * ClausenFunctionMathlibFiller.Cl_2 (π / 2)
-      ∧ 4 * ClausenFunctionMathlibFiller.Cl_2 (π / 2)
-        ≤ (2 * π / ((2 * M + 1 : ℕ) : ℝ)) * Real.log (whiteheadKashaev (2 * M + 1) M)
-          + whiteheadSlack (2 * M + 1) + 10 * masterErr (2 * M + 1)
-          + 3 * π / ((2 * M + 1 : ℕ) : ℝ) * Real.log 2 := by
-  have hu := two_pi_log_whitehead_le_level (M := M) (by omega)
-  have hl := level_le_two_pi_log_whitehead hM4
-  constructor <;> linarith
+      ≤ (2 * π / ((2 * M + 1 : ℕ) : ℝ)) * Real.log ((2 * M + 1 : ℕ) : ℝ)
+          + 4 * ClausenFunctionMathlibFiller.Cl_2 (π / 2) + whiteheadSlack (2 * M + 1)
+          + 10 * masterErr (2 * M + 1) := by
+  set N := 2 * M + 1 with hNdef
+  have hNpos : (0:ℝ) < ((N:ℕ):ℝ) := by exact_mod_cast (by omega : 0 < N)
+  have h2πN : (0:ℝ) ≤ 2 * π / ((N:ℕ):ℝ) := by positivity
+  have hne : (Finset.range (M + 1)).Nonempty :=
+    ⟨0, Finset.mem_range.mpr (by omega)⟩
+  obtain ⟨k₀, hk₀, hEq⟩ := Finset.exists_mem_eq_sup' hne (whiteheadTerm N M)
+  have hk₀M : k₀ ≤ M := by
+    have := Finset.mem_range.mp hk₀
+    omega
+  have hT0 : 0 < whiteheadTerm N M k₀ := whiteheadTerm_pos (by omega)
+  have hsum : whiteheadKashaev N M ≤ ((N:ℕ):ℝ) * whiteheadTerm N M k₀ := by
+    unfold whiteheadKashaev
+    calc ∑ i ∈ Finset.range (M + 1), whiteheadTerm N M i
+        ≤ ∑ _i ∈ Finset.range (M + 1), whiteheadTerm N M k₀ := by
+          refine Finset.sum_le_sum fun i hi => ?_
+          rw [← hEq]
+          exact Finset.le_sup' (whiteheadTerm N M) hi
+      _ = ((M + 1 : ℕ) : ℝ) * whiteheadTerm N M k₀ := by
+          rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
+      _ ≤ ((N:ℕ):ℝ) * whiteheadTerm N M k₀ := by
+          have hcard : ((M + 1 : ℕ) : ℝ) ≤ ((N:ℕ):ℝ) := by
+            exact_mod_cast (by omega : M + 1 ≤ N)
+          nlinarith [hT0]
+  have hlogle : Real.log (whiteheadKashaev N M)
+      ≤ Real.log ((N:ℕ):ℝ) + Real.log (whiteheadTerm N M k₀) := by
+    calc Real.log (whiteheadKashaev N M)
+        ≤ Real.log (((N:ℕ):ℝ) * whiteheadTerm N M k₀) :=
+          Real.log_le_log (whiteheadKashaev_pos (by omega)) hsum
+      _ = Real.log ((N:ℕ):ℝ) + Real.log (whiteheadTerm N M k₀) :=
+          Real.log_mul (ne_of_gt hNpos) hT0.ne'
+  have hceil := whiteheadTerm_ceiling (N := N) (M := M) (k := k₀) rfl hM2 hk₀M
+  have hmul := mul_le_mul_of_nonneg_left hlogle h2πN
+  calc (2 * π / ((N:ℕ):ℝ)) * Real.log (whiteheadKashaev N M)
+      ≤ (2 * π / ((N:ℕ):ℝ)) * (Real.log ((N:ℕ):ℝ)
+          + Real.log (whiteheadTerm N M k₀)) := hmul
+    _ = (2 * π / ((N:ℕ):ℝ)) * Real.log ((N:ℕ):ℝ)
+        + (2 * π / ((N:ℕ):ℝ)) * Real.log (whiteheadTerm N M k₀) := by ring
+    _ ≤ (2 * π / ((N:ℕ):ℝ)) * Real.log ((N:ℕ):ℝ)
+        + 4 * ClausenFunctionMathlibFiller.Cl_2 (π / 2) + whiteheadSlack N
+        + 10 * masterErr N := by linarith [hceil]
 
 end QOU.Knot.FigureEightVolume

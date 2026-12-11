@@ -145,7 +145,8 @@ theorem mem_traceless_commutant_sl3_sl2_iff [CharZero K] (Y : Matrix (Fin 5) (Fi
         _ = -(3 * Y 0 0) := by ring
     have h2 : (2 : K) ≠ 0 := two_ne_zero
     have hY33 : Y 3 3 = (-(Y 0 0) / 2) * 3 := by
-      calc Y 3 3 = (2 * Y 3 3) / 2 := by field_simp [h2]
+      calc Y 3 3 = (2 * Y 3 3) / 2 := by
+            rw [div_eq_mul_inv]; linear_combination -Y 3 3 * mul_inv_cancel₀ h2
         _ = (-(3 * Y 0 0)) / 2 := by rw [hsum]
         _ = (-(Y 0 0) / 2) * 3 := by ring
     ext i j
@@ -204,8 +205,10 @@ def t3Weight5 (K : Type*) [Field K] (i : Fin 5) : K := T3 K i i
 theorem tr5_T3_sq [CharZero K] : (T3 K * T3 K).trace = (1 : K) / 2 := by
   have h2 : (2 : K) ≠ 0 := two_ne_zero
   simp [T3, Matrix.trace, Matrix.diag, Matrix.mul_apply, Fin.sum_univ_five]
-  field_simp [h2]
-  ring
+  have e2 := mul_inv_cancel₀ h2
+  try simp only [div_eq_mul_inv, one_mul, ← inv_pow]
+  generalize (2 : K)⁻¹ = t at *
+  · linear_combination (t) * e2
 
 /-- Quadratic trace `Tr_5(Y₀²) = 30` on the fundamental `5`. -/
 theorem tr5_Y0_sq : (Y0 K * Y0 K).trace = 30 := by
@@ -220,8 +223,10 @@ theorem tr5_T3_Y0 : (T3 K * Y0 K).trace = 0 := by
 theorem tr5_Q_sq [CharZero K] (α : K) : (Q5 α * Q5 α).trace = (1 : K) / 2 + 30 * α ^ 2 := by
   have h2 : (2 : K) ≠ 0 := two_ne_zero
   simp [Q5, T3, Y0, Matrix.trace, Matrix.diag, Matrix.mul_apply, Fin.sum_univ_five]
-  field_simp [h2]
-  ring
+  have e2 := mul_inv_cancel₀ h2
+  try simp only [div_eq_mul_inv, one_mul, ← inv_pow]
+  generalize (2 : K)⁻¹ = t at *
+  · linear_combination (t) * e2
 
 /-- Quadratic trace `Tr_{10}(X²)` of a diagonal weight `w : Fin 5 → K` on the exterior square
 `10 = Λ²(K⁵)` (sum of `(w i + w j)²` over the 10 basis wedges `e_i ∧ e_j`, `i < j`). -/
@@ -273,8 +278,10 @@ theorem tr10_T3_sq [CharZero K] : tr10DiagSq (t3Weight5 K) = (3 : K) / 2 := by
     simp [t3Weight5, T3, Fin.sum_univ_five]
   rw [(tr10_and_tr5bar10_of_traceless (t3Weight5 K) htr).1]
   simp [t3Weight5, T3, Fin.sum_univ_five]
-  field_simp [h2]
-  ring
+  have e2 := mul_inv_cancel₀ h2
+  try simp only [div_eq_mul_inv, one_mul, ← inv_pow]
+  generalize (2 : K)⁻¹ = t at *
+  · linear_combination (3*t) * e2
 
 /-- On `5̄ ⊕ 10`, `Tr_{5̄ ⊕ 10}(T₃²) = 2`. -/
 theorem tr5bar10_T3_sq [CharZero K] : tr5bar10DiagSq (t3Weight5 K) = 2 := by
@@ -283,8 +290,10 @@ theorem tr5bar10_T3_sq [CharZero K] : tr5bar10DiagSq (t3Weight5 K) = 2 := by
     simp [t3Weight5, T3, Fin.sum_univ_five]
   rw [(tr10_and_tr5bar10_of_traceless (t3Weight5 K) htr).2]
   simp [t3Weight5, T3, Fin.sum_univ_five]
-  field_simp [h2]
-  ring
+  have e2 := mul_inv_cancel₀ h2
+  try simp only [div_eq_mul_inv, one_mul, ← inv_pow]
+  generalize (2 : K)⁻¹ = t at *
+  · linear_combination (2*(2*t + 1)) * e2
 
 /-- `qWeight5 α` is traceless (`∑_i q_i(α) = 0`) for every `α : K`. -/
 theorem sum_qWeight5 (α : K) : (∑ i : Fin 5, qWeight5 α i) = 0 := by
@@ -298,8 +307,10 @@ theorem tr10_Q_sq [CharZero K] (α : K) :
   have h2 : (2 : K) ≠ 0 := two_ne_zero
   rw [(tr10_and_tr5bar10_of_traceless (qWeight5 α) (sum_qWeight5 α)).1]
   simp [qWeight5, Q5, T3, Y0, Fin.sum_univ_five]
-  field_simp [h2]
-  ring
+  have e2 := mul_inv_cancel₀ h2
+  try simp only [div_eq_mul_inv, one_mul, ← inv_pow]
+  generalize (2 : K)⁻¹ = t at *
+  · linear_combination (3*t) * e2
 
 /-- On `5̄ ⊕ 10`, `Tr_{5̄ ⊕ 10}(Q(α)²) = 2 * (1 + 60 α²)`. -/
 theorem tr5bar10_Q_sq [CharZero K] (α : K) :
@@ -307,8 +318,10 @@ theorem tr5bar10_Q_sq [CharZero K] (α : K) :
   have h2 : (2 : K) ≠ 0 := two_ne_zero
   rw [(tr10_and_tr5bar10_of_traceless (qWeight5 α) (sum_qWeight5 α)).2]
   simp [qWeight5, Q5, T3, Y0, Fin.sum_univ_five]
-  field_simp [h2]
-  ring
+  have e2 := mul_inv_cancel₀ h2
+  try simp only [div_eq_mul_inv, one_mul, ← inv_pow]
+  generalize (2 : K)⁻¹ = t at *
+  · linear_combination (2*(2*t + 1)) * e2
 
 /-- **Parameterized `5̄ ⊕ 10` Trace Ratio (`qou-txc1` Part (b), `2026-11-22` Rescope):**
 With the `𝔰𝔩₃ ⊕ 𝔰𝔩₂` commutant scale `α : K` left completely free (`Q(α) = T₃ + α • Y₀`),
@@ -317,8 +330,12 @@ theorem traceRatio_5bar_oplus_10_param [CharZero K] (α : K) (hden : 1 + 60 * α
     tr5bar10DiagSq (t3Weight5 K) / tr5bar10DiagSq (qWeight5 α) =
       1 / (1 + 60 * α ^ 2) := by
   have h2 : (2 : K) ≠ 0 := two_ne_zero
+  have e2 := mul_inv_cancel₀ h2
+  have ed := mul_inv_cancel₀ hden
   rw [tr5bar10_T3_sq, tr5bar10_Q_sq]
-  field_simp [hden, h2]
+  simp only [div_eq_mul_inv, one_mul, mul_inv]
+  generalize (1 + 60 * α ^ 2)⁻¹ = D at *
+  linear_combination D * e2
 
 /-- **Normalization Equivalence (`3 / 8 ↔ α² = 1 / 36`):**
 The parameterized `5̄ ⊕ 10` trace ratio equals `3 / 8` if and only if `α² = 1 / 36`
@@ -337,7 +354,8 @@ theorem traceRatio_5bar_oplus_10_eq_three_eighths_iff [CharZero K] (α : K)
       calc 180 * α ^ 2 = 3 * (1 + 60 * α ^ 2) - 3 := by ring
         _ = 1 * 8 - 3 := by rw [← h]
         _ = 5 := by norm_num
-    calc α ^ 2 = (180 * α ^ 2) / 180 := by field_simp [h180]
+    calc α ^ 2 = (180 * α ^ 2) / 180 := by
+          rw [div_eq_mul_inv]; linear_combination -α ^ 2 * mul_inv_cancel₀ h180
       _ = 5 / 180 := by rw [h1]
       _ = (1 : K) / 36 := by norm_num
   · intro h

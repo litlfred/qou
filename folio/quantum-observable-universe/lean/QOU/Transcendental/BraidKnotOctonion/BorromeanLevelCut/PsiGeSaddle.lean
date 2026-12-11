@@ -1,18 +1,18 @@
 import QOU.Transcendental.BraidKnotOctonion.BorromeanLevelCut.BorromeanSaddleGridMem
+import QOU.Transcendental.BraidKnotOctonion.BorromeanLevelCut
+import QOU.Transcendental.BraidKnotOctonion.BorromeanVolume
 
 /-!
-# `psi_ge_saddle`
+# `BorromeanLevelCut`, step 4 of 7: `psi_ge_saddle`
 
-One link of `QOU.Transcendental.BraidKnotOctonion.BorromeanLevelCut`:
-BorromeanLevelCut.
-Each module of `QOU/Transcendental/` carries one archimedean
-statement (`qou-lean-rules` §7e, owner 2026-12-04), so the file is a chain of modules;
-statement and proof are unchanged from the single-file version.
+Split from `QOU.Transcendental.BraidKnotOctonion.BorromeanLevelCut` so that each module carries one archimedean step
+(owner card 2026-12-11, "Core moves, then split per precedent"; precedent PR c32c2d784).
+The file's overview is in `BorromeanLevelCut.lean`, which holds step 1.
 
 Archimedean step: T2 psi_ge_saddle
 -/
-namespace QOU.Knot.FigureEightVolume
 
+namespace QOU.Knot.FigureEightVolume
 open Real
 
 set_option maxHeartbeats 1000000 in

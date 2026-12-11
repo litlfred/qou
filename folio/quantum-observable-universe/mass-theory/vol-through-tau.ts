@@ -9,6 +9,7 @@ export default proposition({
   uses: [
     "def:archimedean-realization-functor",
     "conj:kashaev-volume-conjecture",
+    "rem:kashaev-as-archimedean-realization",
   ],
   proofs: ["prf:vol-through-tau"],
   cites: ["kashaev1997", "murakami-murakami2001"],
@@ -22,6 +23,7 @@ export default proposition({
       date: "2026-12-11",
       body: "Restated (owner card 2026-12-11, \"Apply all\"): the computation rule (tau_arch of Vol_q(beta) is the Kashaev limit), which the Lean takes as hcomp, is now a hypothesis in the statement; the clause 'there is no other archimedean route' moved to a remark in the body and is marked as unproved interpretation.",
     },
+    { kind: "status", date: "2026-12-11", body: "The computation rule (C), hypothesis `hcomp` of the Lean, is now named in the statement (result-completeness standing rule 2); the clause on no other archimedean route and the identification sketch are in `rem:vol-through-tau-exclusivity` (rule 3)." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): **Proposition (conditional on [`conj:kashaev-volume-conjecture`](#conj:kashaev-volume-conjecture)).**\n\n([`conj:kashaev-volume-conjecture`](#conj:kashaev-volume-conjecture), Lean class `VolumeConjecture`, field `kvc_holds`)\n\n — this composition is the Lean-derived step (`vol_through_tau_of_volumeConjecture`), with the Kashaev identification consumed as the class hypothesis rather than asserted." },
     {
       kind: "refined-framing",

@@ -2,16 +2,9 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:ramified-disc-fusion",
-  // Target: `ramified_disc_fusion` (BraidKnotOctonion/RamifiedDiscFusion.lean).
-  // Over any commutative ring with ζ³ = 1 it proves that every permutation
-  // of the three sectors is a translation j ↦ j + m or a reflection
-  // j ↦ m − j of ℤ/3, and that these act on the (unnormalised) resolvents
-  // w_k = Σ_j ζ^{kj} c_j by ζ^{mk}·w_k(c∘σ) = w_k(c), resp.
-  // w_k(c∘σ) = ζ^{mk}·w_{−k}(c). `ramified_disc_fusion_cyclic` is the (rgb)
-  // case. The geometric reading (fusion, C₃ monodromy) is not part of the
-  // proposition and is not formalised.
+  // lean.ref: the S3 action on the Lagrange resolvents (all three items of the statement).
   lean: {
-    ref: "qou:QOU.BraidsKnots.ramified_disc_fusion",
+    ref: "qou:QOU.BringsSurface.RamifiedDiscFusion.ramified_disc_fusion_statement",
     validation: "not_checked",
   },
   title: "Ramified-disc fusion at the foundry boundary",
@@ -28,4 +21,7 @@ export default proposition({
     "rem:rho-s3-holonomy-exposition",
   ],
   proofs: ["prf:ramified-disc-fusion"],
+  authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Result-completeness drain (owner standing rule 2026-12-11, rule 3): the geometric reading and the trailing foundry-boundary paragraph (fusion, monodromy) moved to rem:ramified-disc-fusion-interpretation. New Lean ramified_disc_fusion_statement proves the cyclic and transposition actions on the resolvents over any commutative ring with $\\zeta^2 + \\zeta + 1 = 0$; the older ref resolvent_agreement acted on powers of $\\zeta$, not on resolvents of amplitudes." },
+  ],
 });

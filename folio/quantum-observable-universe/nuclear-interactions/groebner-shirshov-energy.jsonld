@@ -19,6 +19,9 @@
     "papers/quantum-observable-universe/blocks/def-habiro-ring",
     "papers/quantum-observable-universe/blocks/def-archimedean-realization-functor"
   ],
+  "cites": [
+    "references/bergman1978"
+  ],
   "tags": [
     "groebner-shirshov",
     "hecke-algebra",
@@ -28,7 +31,7 @@
     "division-algorithm",
     "topological-invariant"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.groebner_shirshov_energy_spec",
+  "leanRef": "qou:QOU.MassTheory.Archimedean.groebner_shirshov_energy_statement",
   "text": "groebner-shirshov-energy.md",
   "leanSource": "groebner-shirshov-energy.lean",
   "provenance": "authored"

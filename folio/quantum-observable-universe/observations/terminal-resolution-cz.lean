@@ -17,7 +17,7 @@ they are an invertible function of two dressed quark masses
 (`QOU.MassTheory.PairSkeinNucleon.injective`), so a CODATA match would carry
 no content. An earlier version of this file recorded them equal to CODATA.
 
-The fields below are numerical facts about the stated decimals. They are a
+The record is symbolic in `q₀`; the decimal values above are prose. It is a
 record, not a derivation.
 
 LaTeX label: `ex:terminal-resolution-cz`
@@ -33,21 +33,20 @@ namespace QOU.Examples
 structure CZTerminalResolution where
   /-- The aether parameter `q₀`. -/
   q₀ : ℝ
-  /-- `q₀ ≈ 1.10998`. -/
-  q_val : |q₀ - 1.10998| < 0.0001
   /-- `q₀ > 1`. -/
   q_gt_one : 1 < q₀
   /-- The quantum Planck constant `ℏ_q = 1 − q⁻¹`. -/
   planck : ℝ
-  /-- `planck` agrees with `1 − q₀⁻¹` to the stated decimals. -/
-  planck_def : |planck - (1 - q₀⁻¹)| < 0.00001
+  /-- `planck` is `1 − q₀⁻¹`. -/
+  planck_def : planck = 1 - q₀⁻¹
 
-/-- The record at `q₀ = 1.10998`. -/
-noncomputable def czTerminalResolution : CZTerminalResolution where
-  q₀ := 1.10998
-  q_val := by norm_num
-  q_gt_one := by norm_num
-  planck := 0.09908
-  planck_def := by norm_num [abs_lt]
+/-- The record at a substrate parameter `q₀ > 1`, symbolic (owner card 2026-12-11, "Restate symbolic, retire windows"). At the
+    substrate `ℏ_{q₀} ≈ 0.09908` is prose; the decimal record at `q₀ = 1.10998` is archived
+    in fsh-guts `retired-lean/q0-decimal-literals-2026-12-11/`. -/
+noncomputable def czTerminalResolution (q₀ : ℝ) (hq : 1 < q₀) : CZTerminalResolution where
+  q₀ := q₀
+  q_gt_one := hq
+  planck := 1 - q₀⁻¹
+  planck_def := rfl
 
 end QOU.Examples

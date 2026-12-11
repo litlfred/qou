@@ -15,16 +15,8 @@ $$
 
 **(iii)** *Rank bound.* The Jones evaluations of the embeddable torus knots on the irreducible characters of $H_2(q)$ and $H_3(q)$ form a block matrix of rank at most $4$ for every $q$, so they do not span the $5$-dimensional space of irrep characters.
 
-**(iv)** *Genus 4 is forced.* Assume that $T_{2,3}$ and $T_{2,9}$ are embeddable on $\Sigma_g$ and $T_{2,11}$ is not. Then $g = 4$ and $\chi(\Sigma_g) = -6$, and the embeddable torus knots are exactly $T_{2,3}, T_{2,5}, T_{2,7}, T_{2,9}, T_{3,4}, T_{3,5}$.
+**(iv)** *Genus 4 is forced.* Assume that $T_{2,3}$ and $T_{2,9}$ are embeddable on $\Sigma_g$ and $T_{2,11}$ is not. Then $g = 4$ and $\chi(\Sigma_g) = -6$, and the embeddable torus knots $T_{r,s}$ with $2 \le r < s$ are exactly $T_{2,3}, T_{2,5}, T_{2,7}, T_{2,9}, T_{3,4}, T_{3,5}$.
 
 See [Table 1](#tbl:cohomological-embedding-table1-data).
-
-The cohomology of $\Sigma_4$ admits a knot basis:
-$$
-  H^*(\Sigma_4)
-  = \underbrace{H^0 \oplus H^2}_{\dim 2} \oplus \underbrace{H^{1,0}}_{\dim 4} \oplus \underbrace{H^{0,1}}_{\dim 4}
-$$
-
-See [Table 2](#tbl:cohomological-embedding-table2-data).
 
 The $6$ embeddable knots do not form a basis of the $5$-dimensional space of irrep characters: by (iii) their evaluations span at most $4$ dimensions.

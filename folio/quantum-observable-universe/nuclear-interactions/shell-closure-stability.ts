@@ -5,8 +5,8 @@ export default proposition({
   title:
     "Shell closure stability: monotone stability index and tight dual blocks at closures",
   lean: {
-    ref: "qou:QOU.BraidKnot.shell_closure_terminality",
-    validation: "leanok",
+    ref: "qou:QOU.BraidKnot.shell_closure_stability_statement",
+    validation: "not_checked",
   },
   uses: ["def:dressed-particle", "prop:confinement-topological", "prop:confinement-sdp"],
   computation: {
@@ -28,6 +28,8 @@ export default proposition({
       date: "2026-12-11",
       body: "Made conditional (owner card 2026-12-11, \"Apply all\"): claims 1 and 3 now assume the shadow-price inequality u0*(before) <= u0*(after), the field dual_lift_shadow_le of the Lean class ShellClosureMonotone; block domination is stated as a sufficient condition for it, which is argued in the proof but not formalised.",
     },
+    { kind: "status", date: "2026-12-11", body: "Fix round after independent review rv-vol56 (standing rule 2): the cost-splitting / old-constraint-persistence hypothesis, which the Lean dual_lift_le_optimum uses through one block-indexed predicate ok shared by both steps (hold: old blocks satisfy the same ok at the new step), is now stated in claim 1 next to block domination. Lean unchanged apart from the docstring." },
+    { kind: "status", date: "2026-12-11", body: "lean.ref is now shell_closure_stability_statement: the dual-lift argument of claim 1 (dual_lift_le_optimum, block domination as an explicit hypothesis, no class field carrying the conclusion) and the marginal-peak algebra of claim 2. Claim 3 (tight blocks at closures, which restates the multiplicity hypothesis) and the strong-duality primal reading move to rem:shell-closure-tight-blocks (standing rule 3). The 2026-11-29 caveat is superseded." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration shell_closure_terminality proves the stability inequalities from the hypotheses ShellClosureMonotone and NobleGasMultiOperator, which encode them; the monotonicity of the Frobenius stability index along the dressing chain is not formalised." },
     {
       kind: "note",

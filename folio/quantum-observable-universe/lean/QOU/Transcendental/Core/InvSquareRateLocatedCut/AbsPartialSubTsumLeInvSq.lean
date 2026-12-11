@@ -1,18 +1,16 @@
+import QOU.Transcendental.Core.InvSquareRateLocatedCut
 import QOU.Core.InvSqTelescope
 import Mathlib.Algebra.Order.Archimedean.Basic
 import Mathlib.Analysis.Normed.Group.InfiniteSum
 import Mathlib.Analysis.SpecificLimits.Basic
 import QOU.Core.CutLimit
-import QOU.Transcendental.Core.InvSquareRateLocatedCut.HasSumTelescopeFrom
 
 /-!
-# `abs_partial_sub_tsum_le_inv_sq`
+# `InvSquareRateLocatedCut`, step 2 of 3: `abs_partial_sub_tsum_le_inv_sq`
 
-One link of `QOU.Transcendental.Core.InvSquareRateLocatedCut`:
-Inverse-square dominated series as located cuts: the bare rate.
-Each module of `QOU/Transcendental/` carries one archimedean
-statement (`qou-lean-rules` §7e, owner 2026-12-04), so the file is a chain of modules;
-statement and proof are unchanged from the single-file version.
+Split from `QOU.Transcendental.Core.InvSquareRateLocatedCut` so that each module carries one archimedean step
+(owner card 2026-12-11, "Core moves, then split per precedent"; precedent PR c32c2d784).
+The file's overview is in `InvSquareRateLocatedCut.lean`, which holds step 1.
 
 Archimedean step: T2 abs_partial_sub_tsum_le_inv_sq
 -/

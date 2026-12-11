@@ -1,26 +1,23 @@
+import QOU.Transcendental.MassTheory.KnotRateRelations.Fig8IrrationalIffRate
+import QOU.Transcendental.MassTheory.KnotRateRelations
 import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeSqueeze
 import QOU.Transcendental.MassTheory.Fig8FailureRestatements
 import QOU.Transcendental.MassTheory.FiveTwoOhtsukiBridge
-import QOU.Transcendental.MassTheory.KnotRateRelations.LinearRelationIffTendsto
-import QOU.Transcendental.MassTheory.KnotRateRelations.RationalIffTendsto
-import QOU.Transcendental.MassTheory.KnotRateRelations.IrrationalIffTendsto
-import QOU.Transcendental.MassTheory.KnotRateRelations.Fig8LinearRelationIffRate
-import QOU.Transcendental.MassTheory.KnotRateRelations.Fig8IrrationalIffRate
 
 /-!
-# `fiveTwo_linear_relation_iff_rate`
+# `KnotRateRelations`, step 6 of 7: `fiveTwo_linear_relation_iff_rate`
 
-One link of `QOU.Transcendental.MassTheory.KnotRateRelations`:
-Exact growth rates of the 4₁ and 5₂ towers, and what a relation with `π` would make them.
-Each module of `QOU/Transcendental/` carries one archimedean
-statement (`qou-lean-rules` §7e, owner 2026-12-04), so the file is a chain of modules;
-statement and proof are unchanged from the single-file version.
+Split from `QOU.Transcendental.MassTheory.KnotRateRelations` so that each module carries one archimedean step
+(owner card 2026-12-11, "Core moves, then split per precedent"; precedent PR c32c2d784).
+The file's overview is in `KnotRateRelations.lean`, which holds step 1.
 
 Archimedean step: T2 fiveTwo_linear_relation_iff_rate
 -/
 
 namespace QOU.Archimedean.KnotRateRelations
 open Real Filter
+/-! ## 5₂: conditional on Ohtsuki (A) and the triangulation (D) -/
+
 open QOU.Archimedean.FiveTwoOhtsukiBridge _root_.BlochWignerLobachevsky
 
 /-- **5₂, exact (conditional).** Under Ohtsuki's asymptotic and the triangulation, a relation

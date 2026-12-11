@@ -53,8 +53,8 @@ structure LocalAetherQ where
   q_gt_one : 1 < q
   /-- The defining equation: `(1 - q⁻¹)² = Vol(4₁)/(m_μ/m_e)`. -/
   defining_eq : (1 - q⁻¹) ^ 2 = vol_figure_eight / muon_electron_ratio
-  /-- q ≈ 1.1097 within experimental uncertainty. -/
-  q_approx : |q - 1.1097| < 0.001
+  -- The field `q_approx : |q - 1.1097| < 0.001` (a measured window at a stale decimal) is
+  -- retired (owner card 2026-12-11, "Restate symbolic, retire windows"); the copy is in fsh-guts `retired-lean/q-1-1097-literals-2026-12-11/`. `q` is fixed by `defining_eq`.
 
 @[deprecated LocalAetherQ (since := "2026-11-27")]
 abbrev LocalSubstrateQ := @LocalAetherQ

@@ -21,8 +21,9 @@ and fields, proves the unbroken-$S_3$ doublet degeneracy obstruction, and tests 
 $H_3(q)$ / $TL_3(q)$ operators (`stepPlus`, `r21step`, `y3`, `y21`) for finite-$q$ singlet–doublet
 equipartition.
 
-Every declaration in this module is stated over a generic `[CommRing R]`, `[Field F]`, or ordered
-field `[Field K] [LinearOrder K] [IsStrictOrderedRing K]` (`AGENTS.md §7c`: zero `ℝ`, zero empirical
+Every declaration in this module is stated over a generic `[CommRing R]` (quotients via
+`Ring.inverse`, nonvanishing via `IsUnit`), except §5, whose `[Field K]` and ordered-field binders
+come from the upstream `WeightSpaceMarkov` definitions `r21step`, `y3`, `y21` (`AGENTS.md §7c`: zero `ℝ`, zero empirical
 literals, zero `sorry`, zero custom axioms).
 
 ## Main Results
@@ -58,11 +59,11 @@ literals, zero `sorry`, zero custom axioms).
      all three charged-lepton masses strictly requires chiral breaking $S_3 \downarrow A_3 \cong \mathbb{Z}_3$
      ($b \neq c$).
 
-4. **§4 — Exact Koide Quadratic Resolvent Identity (`[CommRing R]` / `[Field F]`):**
+4. **§4 — Exact Koide Quadratic Resolvent Identity (`[CommRing R]`):**
    - `koide_quadratic_resolvent_ring_identity` & `koide_quadratic_completed_square_and_discriminant`:
      $3(u^2 + v^2 + x^2) - 2(u + v + x)^2 = x^2 - 4(u + v)x + (u^2 + v^2 - 4uv)
      = (x - 2(u + v))^2 - 3(u^2 + 4uv + v^2)$ with discriminant $\Delta(u, v) = 12(u^2 + 4uv + v^2)$,
-     plus `[Field F]` root & Vieta characterization (`koideVecRatio_two_thirds_iff_resolvent_zero`,
+     plus root & Vieta characterization (`koideVecRatio_two_thirds_iff_resolvent_zero`,
      `koide_resolvent_roots_and_vieta`).
 
 5. **§5 — Structural $H_3(q)$ & $TL_3(q)$ Operator Tests & Finite-$q$ Departure (`[Field K]`):**
@@ -419,39 +420,43 @@ theorem koide_hermCirculant_poly_identity {R : Type*} [CommRing R] (a : R) (b : 
   ring
 
 /-- Algebraic Koide ratio $\frac{\mathrm{Tr}(S^2)}{(\mathrm{Tr}\,S)^2} = \frac{3(a^2 + 2 r^2)}{(3a)^2}$
-over a generic `[Field F]` (`rSq = r² = |b|²`). -/
-def koideCirculantRatio {F : Type*} [Field F] (a rSq : F) : F :=
-  (3 * (a ^ 2 + 2 * rSq)) / (3 * a) ^ 2
+over a generic `[CommRing F]` (`rSq = r² = |b|²`; the quotient is `Ring.inverse`, which is the
+field inverse over a field). -/
+noncomputable def koideCirculantRatio {F : Type*} [CommRing F] (a rSq : F) : F :=
+  (3 * (a ^ 2 + 2 * rSq)) * Ring.inverse ((3 * a) ^ 2)
 
 /-- Simplified form $Q_{\mathrm{Koide}}(a, r^2) = \frac{1 + 2 r^2 / a^2}{3}$. -/
-theorem koideCirculantRatio_eq {F : Type*} [Field F] {a : F} (rSq : F)
-    (h3 : (3 : F) ≠ 0) (ha : a ≠ 0) :
-    koideCirculantRatio a rSq = (1 + 2 * rSq / a ^ 2) / 3 := by
+theorem koideCirculantRatio_eq {F : Type*} [CommRing F] {a : F} (rSq : F)
+    (h3 : IsUnit (3 : F)) (ha : IsUnit a) :
+    koideCirculantRatio a rSq =
+      (1 + 2 * rSq * Ring.inverse (a ^ 2)) * Ring.inverse 3 := by
+  have e3 := Ring.mul_inverse_cancel _ h3
+  have ea := Ring.mul_inverse_cancel _ ha
   unfold koideCirculantRatio
-  field_simp [h3, ha]
+  simp only [mul_pow, Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  · linear_combination (-Ring.inverse 3*(3*a^2*Ring.inverse 3*Ring.inverse a^2
+      - 2*rSq*Ring.inverse a^2 - 3*Ring.inverse 3 - 1)) * e3
+      + (9*Ring.inverse 3^3*(a*Ring.inverse a + 1)) * ea
 
 /-- **Exact Koide `2/3` Trace-to-Norm Equivalence (`[koide1983prd]`, `[foot1994]`):**
-over any `[Field F]` (`char F ≠ 3`, `a ≠ 0`),
+over any `[CommRing F]` in which `3` and `a` are units (over a field: `char F ≠ 3`, `a ≠ 0`),
 $Q_{\mathrm{Koide}}(a, r^2) = \frac{2}{3} \iff 2 r^2 = a^2$ (exact equipartition between the
 diagonal democratic self-coupling norm $3a^2$ and the off-diagonal $\mathbb{Z}_3$-hopping norm
 $6r^2$). -/
-theorem koideCirculantRatio_eq_two_thirds_iff {F : Type*} [Field F] {a : F} (r : F)
-    (h3 : (3 : F) ≠ 0) (ha : a ≠ 0) :
-    koideCirculantRatio a (r ^ 2) = 2 / 3 ↔ 2 * r ^ 2 = a ^ 2 := by
+theorem koideCirculantRatio_eq_two_thirds_iff {F : Type*} [CommRing F] {a : F} (r : F)
+    (h3 : IsUnit (3 : F)) (ha : IsUnit a) :
+    koideCirculantRatio a (r ^ 2) = 2 * Ring.inverse 3 ↔ 2 * r ^ 2 = a ^ 2 := by
+  have e3 := Ring.mul_inverse_cancel _ h3
+  have ea := Ring.mul_inverse_cancel _ ha
   unfold koideCirculantRatio
-  have h9a : (3 * a) ^ 2 ≠ 0 := pow_ne_zero 2 (mul_ne_zero h3 ha)
-  have h9 : (9 : F) ≠ 0 := by
-    have e : (9 : F) = 3 * 3 := by norm_num
-    rw [e]; exact mul_ne_zero h3 h3
+  simp only [mul_pow, Ring.mul_inverse_rev, ← Ring.inverse_pow]
   constructor
   · intro h
-    rw [div_eq_div_iff h9a h3] at h
-    have hdiff : 9 * (2 * r ^ 2 - a ^ 2) = 0 := by linear_combination h
-    have hz := (mul_eq_zero.mp hdiff).resolve_left h9
-    linear_combination hz
+    linear_combination 3 * a ^ 2 * h - (a ^ 2 + 2 * r ^ 2) * ((3 * Ring.inverse 3) * (a * Ring.inverse a) + 1) * ((3 * Ring.inverse 3) * ea + e3)
+      + 2 * a ^ 2 * e3
   · intro h
-    rw [div_eq_div_iff h9a h3]
-    linear_combination 9 * h
+    linear_combination 3 * Ring.inverse 3 ^ 2 * Ring.inverse a ^ 2 * h
+      + 2 * Ring.inverse 3 * ((3 * Ring.inverse 3) * ((a * Ring.inverse a) + 1) * ea + e3)
 
 /-! ### Root-Mass Vector Space & Bring's 3-Generation Subspace (`projGen3 = projDem1 + projDoublet2`) -/
 
@@ -464,52 +469,58 @@ def normSq5 {R : Type*} [CommRing R] (v : Fin 5 → R) : R :=
   v 0 ^ 2 + v 1 ^ 2 + v 2 ^ 2 + v 3 ^ 2 + v 4 ^ 2
 
 /-- Root-mass vector Koide ratio $Q(\lambda) = \frac{\lambda_0^2 + \lambda_1^2 + \lambda_2^2}{(\lambda_0 + \lambda_1 + \lambda_2)^2}$. -/
-def koideVecRatio {F : Type*} [Field F] (lam : Fin 3 → F) : F :=
-  normSq3 lam / (lam 0 + lam 1 + lam 2) ^ 2
+noncomputable def koideVecRatio {F : Type*} [CommRing F] (lam : Fin 3 → F) : F :=
+  normSq3 lam * Ring.inverse ((lam 0 + lam 1 + lam 2) ^ 2)
 
 /-- 1D $S_3$-invariant democratic singlet projection $\lambda_{\mathrm{dem}} = \frac{\sum_k \lambda_k}{3}(1,1,1)$. -/
-def demProj3 {F : Type*} [Field F] (lam : Fin 3 → F) : Fin 3 → F :=
-  fun _ => (lam 0 + lam 1 + lam 2) / 3
+noncomputable def demProj3 {F : Type*} [CommRing F] (lam : Fin 3 → F) : Fin 3 → F :=
+  fun _ => (lam 0 + lam 1 + lam 2) * Ring.inverse 3
 
 /-- 2D $S_3$-standard zero-sum doublet projection $\lambda_{\mathrm{doublet}} = \lambda - \lambda_{\mathrm{dem}}$. -/
-def doubletProj3 {F : Type*} [Field F] (lam : Fin 3 → F) : Fin 3 → F :=
+noncomputable def doubletProj3 {F : Type*} [CommRing F] (lam : Fin 3 → F) : Fin 3 → F :=
   fun i => lam i - demProj3 lam i
 
 /-- Orthogonal Pythagorean split of $\lambda \in F^3$ into 1D democratic singlet and 2D zero-sum doublet. -/
-theorem demProj3_doubletProj3_pythagorean_split {F : Type*} [Field F] (h3 : (3 : F) ≠ 0)
+theorem demProj3_doubletProj3_pythagorean_split {F : Type*} [CommRing F] (h3 : IsUnit (3 : F))
     (lam : Fin 3 → F) :
     demProj3 lam + doubletProj3 lam = lam ∧
       doubletProj3 lam 0 + doubletProj3 lam 1 + doubletProj3 lam 2 = 0 ∧
       demProj3 lam 0 * doubletProj3 lam 0 + demProj3 lam 1 * doubletProj3 lam 1 +
           demProj3 lam 2 * doubletProj3 lam 2 = 0 ∧
       normSq3 lam = normSq3 (demProj3 lam) + normSq3 (doubletProj3 lam) := by
+  have e := Ring.mul_inverse_cancel _ h3
   refine ⟨?_, ?_, ?_, ?_⟩
   · ext i; simp [doubletProj3]
-  · simp only [doubletProj3, demProj3]; field_simp [h3]; ring
-  · simp only [doubletProj3, demProj3]; field_simp [h3]; ring
-  · simp only [normSq3, doubletProj3, demProj3]; field_simp [h3]; ring
+  · simp only [doubletProj3, demProj3]
+    · linear_combination (-(lam 0) - (lam 1) - (lam 2)) * e
+  · simp only [doubletProj3, demProj3]
+    · linear_combination (-Ring.inverse 3*((lam 0) + (lam 1) + (lam 2))^2) * e
+  · simp only [normSq3, doubletProj3, demProj3]
+    · linear_combination (-2*Ring.inverse 3*((lam 0) + (lam 1) + (lam 2))^2) * e
 
 /-- **Geometric Foot–Koide Singlet–Doublet Equipartition Theorem (`[foot1994]`):**
-for any root-mass vector $\lambda \in F^3$ with $\sum_{k=0}^2 \lambda_k \neq 0$ (`(3 : F) ≠ 0`),
+for any root-mass vector $\lambda \in F^3$ with $\sum_{k=0}^2 \lambda_k$ and `3` units (over a field: nonzero),
 $Q_{\mathrm{Koide}}(\lambda) = \frac{2}{3} \iff \|\lambda_{\mathrm{doublet}}\|_3^2 = \|\lambda_{\mathrm{dem}}\|_3^2$. -/
-theorem koideVecRatio_eq_two_thirds_iff_equipartition {F : Type*} [Field F]
-    (h3 : (3 : F) ≠ 0) {lam : Fin 3 → F} (hsum : lam 0 + lam 1 + lam 2 ≠ 0) :
-    koideVecRatio lam = 2 / 3 ↔ normSq3 (doubletProj3 lam) = normSq3 (demProj3 lam) := by
+theorem koideVecRatio_eq_two_thirds_iff_equipartition {F : Type*} [CommRing F]
+    (h3 : IsUnit (3 : F)) {lam : Fin 3 → F} (hsum : IsUnit (lam 0 + lam 1 + lam 2)) :
+    koideVecRatio lam = 2 * Ring.inverse 3 ↔
+      normSq3 (doubletProj3 lam) = normSq3 (demProj3 lam) := by
+  have e := Ring.mul_inverse_cancel _ h3
+  have es := Ring.mul_inverse_cancel _ hsum
   have hpyth := (demProj3_doubletProj3_pythagorean_split h3 lam).2.2.2
-  have hdem : normSq3 (demProj3 lam) = (lam 0 + lam 1 + lam 2) ^ 2 / 3 := by
-    simp only [normSq3, demProj3]; field_simp [h3]; ring
+  have hdem : normSq3 (demProj3 lam) = (lam 0 + lam 1 + lam 2) ^ 2 * Ring.inverse 3 := by
+    simp only [normSq3, demProj3]
+    linear_combination (lam 0 + lam 1 + lam 2) ^ 2 * Ring.inverse 3 * e
   unfold koideVecRatio
   rw [hpyth, hdem]
-  have hs2 : (lam 0 + lam 1 + lam 2) ^ 2 ≠ 0 := pow_ne_zero 2 hsum
+  generalize normSq3 (doubletProj3 lam) = d at *
+  generalize lam 0 + lam 1 + lam 2 = s at *
+  simp only [← Ring.inverse_pow]
   constructor
   · intro h
-    rw [div_eq_div_iff hs2 h3] at h
-    field_simp [h3] at h ⊢
-    linear_combination h
+    linear_combination s ^ 2 * h - (s ^ 2 * Ring.inverse 3 + d) * (s * Ring.inverse s + 1) * es
   · intro h
-    rw [h]
-    field_simp [h3, hs2]
-    ring
+    linear_combination Ring.inverse s ^ 2 * h + 2 * Ring.inverse 3 * (s * Ring.inverse s + 1) * es
 
 /-- Membership in Bring's 4D canonical differential space $V_{\mathrm{std}} = \{\sum_{i=0}^4 x_i = 0\}$. -/
 def inBringStd {R : Type*} [CommRing R] (x : Fin 5 → R) : Prop :=
@@ -519,17 +530,17 @@ def inBringStd {R : Type*} [CommRing R] (x : Fin 5 → R) : Prop :=
 3-generation projector `projGen3` (`4 → 3 ⊕ 1`). -/
 def singletVec4 {R : Type*} [CommRing R] : Fin 5 → R := ![1, 1, 1, 1, -4]
 
-def projGen3 {F : Type*} [Field F] (x : Fin 5 → F) : Fin 5 → F :=
-  fun i => x i + (x 4 / 4) * singletVec4 i
+noncomputable def projGen3 {F : Type*} [CommRing F] (x : Fin 5 → F) : Fin 5 → F :=
+  fun i => x i + (x 4 * Ring.inverse 4) * singletVec4 i
 
 /-- $S_3$-invariant democratic line generator $(1, 1, 1, -3, 0)$ inside `projGen3` and the
 $S_3$-equivariant projectors `projDem1` and `projDoublet2` (`3 → 2 ⊕ 1`). -/
 def demVec3 {R : Type*} [CommRing R] : Fin 5 → R := ![1, 1, 1, -3, 0]
 
-def projDem1 {F : Type*} [Field F] (y : Fin 5 → F) : Fin 5 → F :=
-  fun i => -(y 3 / 3) * demVec3 i
+noncomputable def projDem1 {F : Type*} [CommRing F] (y : Fin 5 → F) : Fin 5 → F :=
+  fun i => -(y 3 * Ring.inverse 3) * demVec3 i
 
-def projDoublet2 {F : Type*} [Field F] (y : Fin 5 → F) : Fin 5 → F :=
+noncomputable def projDoublet2 {F : Type*} [CommRing F] (y : Fin 5 → F) : Fin 5 → F :=
   fun i => y i - projDem1 y i
 
 /-- $S_3$-equivariant embedding of 3-generation coordinates $\lambda \in F^3$ into Bring's 3D
@@ -546,12 +557,13 @@ def embedGen3 {R : Type*} [CommRing R] (lam : Fin 3 → R) : Fin 5 → R :=
    `normSq5 (projDoublet2 (embedGen3 lam)) = normSq3 (doubletProj3 lam)`. Consequently,
    naive ambient-$F^5$ equipartition `normSq5 (projDoublet2 y) = normSq5 (projDem1 y)` would give
    $Q = 5/3 \neq 2/3$! -/
-theorem bring_projGen3_ambient_metric_stretch {F : Type*} [Field F]
-    (h3 : (3 : F) ≠ 0) (lam : Fin 3 → F) :
+theorem bring_projGen3_ambient_metric_stretch {F : Type*} [CommRing F]
+    (h3 : IsUnit (3 : F)) (lam : Fin 3 → F) :
     inBringStd (embedGen3 lam) ∧
       projGen3 (embedGen3 lam) = embedGen3 lam ∧
       normSq5 (projDoublet2 (embedGen3 lam)) = normSq3 (doubletProj3 lam) ∧
       normSq5 (projDem1 (embedGen3 lam)) = 4 * normSq3 (demProj3 lam) := by
+  have e := Ring.mul_inverse_cancel _ h3
   refine ⟨?_, ?_, ?_, ?_⟩
   · unfold inBringStd embedGen3
     simp
@@ -560,12 +572,10 @@ theorem bring_projGen3_ambient_metric_stretch {F : Type*} [Field F]
     fin_cases i <;> simp [projGen3, embedGen3, singletVec4]
   · simp only [normSq5, normSq3, projDoublet2, projDem1, embedGen3, demVec3, doubletProj3, demProj3]
     simp
-    field_simp [h3]
-    ring
+    · linear_combination ((3*Ring.inverse 3 - 1)*((lam 0) + (lam 2) + (lam 1))^2) * e
   · simp only [normSq5, normSq3, projDem1, embedGen3, demVec3, demProj3]
     simp
-    field_simp [h3]
-    ring
+    · ring
 
 end KoideTraceToNorm
 
@@ -648,7 +658,7 @@ theorem symmetric_circulant_doublet_degeneracy (a b : R) :
 
 end S3EquivarianceObstruction
 
-/-! ## Section 4: Exact Koide Quadratic Resolvent Identity (`[CommRing R]` / `[Field F]`) -/
+/-! ## Section 4: Exact Koide Quadratic Resolvent Identity (`[CommRing R]`) -/
 
 section KoideQuadraticResolvent
 
@@ -675,22 +685,27 @@ theorem koide_quadratic_completed_square_and_discriminant {R : Type*} [CommRing 
   unfold koideResolventPoly
   exact ⟨by ring, by ring⟩
 
-/-- **Generic-Field Koide Resolvent Equivalence:** over any `[Field F]` (`(3 : F) ≠ 0`,
-$u + v + x \neq 0$), $Q_{\mathrm{Koide}}(u, v, x) = \frac{2}{3}$ holds **if and only if**
+/-- **Generic Koide Resolvent Equivalence:** over any `[CommRing F]` in which `3` and
+$u + v + x$ are units (over a field: nonzero), $Q_{\mathrm{Koide}}(u, v, x) = \frac{2}{3}$ holds **if and only if**
 $x^2 - 4(u + v)x + (u^2 + v^2 - 4uv) = 0$. -/
-theorem koideVecRatio_two_thirds_iff_resolvent_zero {F : Type*} [Field F]
-    (h3 : (3 : F) ≠ 0) {u v x : F} (hsum : u + v + x ≠ 0) :
-    koideVecRatio ![u, v, x] = 2 / 3 ↔ koideResolventPoly u v x = 0 := by
+theorem koideVecRatio_two_thirds_iff_resolvent_zero {F : Type*} [CommRing F]
+    (h3 : IsUnit (3 : F)) {u v x : F} (hsum : IsUnit (u + v + x)) :
+    koideVecRatio ![u, v, x] = 2 * Ring.inverse 3 ↔ koideResolventPoly u v x = 0 := by
+  have e := Ring.mul_inverse_cancel _ h3
+  have es := Ring.mul_inverse_cancel _ hsum
+  have hid := koide_quadratic_resolvent_ring_identity u v x
   dsimp [koideVecRatio, normSq3]
-  have hs2 : (u + v + x) ^ 2 ≠ 0 := pow_ne_zero 2 hsum
-  rw [div_eq_div_iff hs2 h3]
+  simp only [← Ring.inverse_pow]
   constructor
   · intro h
-    rw [← koide_quadratic_resolvent_ring_identity]
-    linear_combination h
+    linear_combination -hid + 3 * (u + v + x) ^ 2 * h
+      - 3 * (u ^ 2 + v ^ 2 + x ^ 2) * ((u + v + x) * Ring.inverse (u + v + x) + 1) * es
+      + 2 * (u + v + x) ^ 2 * e
   · intro h
-    have hid := koide_quadratic_resolvent_ring_identity u v x
-    linear_combination hid + h
+    linear_combination -(u ^ 2 + v ^ 2 + x ^ 2) * Ring.inverse (u + v + x) ^ 2 * e
+      + Ring.inverse 3 * Ring.inverse (u + v + x) ^ 2 * hid
+      + Ring.inverse 3 * Ring.inverse (u + v + x) ^ 2 * h
+      + 2 * Ring.inverse 3 * ((u + v + x) * Ring.inverse (u + v + x) + 1) * es
 
 /-- **Closed-Form Koide Roots & Vieta Identities:** whenever $s^2 = 3(u^2 + 4uv + v^2)$, both
 $x_+ = 2(u + v) + s$ and $x_- = 2(u + v) - s$ annihilate `koideResolventPoly u v` and satisfy
@@ -738,13 +753,14 @@ theorem trace_stepPlus_hecke (q : K) :
 exact determinant $1$ and trace $-1 - (q - q^{-1})^2$. -/
 theorem r21step_det_and_trace (q : K) (hq : q ≠ 0) :
     (r21step q).det = 1 ∧ (r21step q).trace = -1 - (q - q⁻¹) ^ 2 := by
+  have e := mul_inv_cancel₀ hq
   refine ⟨?_, ?_⟩
   · simp [r21step, Matrix.det_fin_two]
-    field_simp [hq]
-    ring
+    simp only [← inv_pow]
+    · linear_combination (q*q⁻¹ + 1) * e
   · simp [r21step, Matrix.trace_fin_two]
-    field_simp [hq]
-    ring
+    simp only [← inv_pow]
+    · linear_combination (-2) * e
 
 /-- Temperley–Lieb / Convention-D Ocneanu Wedderburn Koide ratio when the singlet norm squared is
 weighted by $w_{\mathrm{sing}}(q) = y_{(3)}(q) = 1 - 2/(q + q^{-1})^2$ and the doublet norm squared
@@ -769,22 +785,25 @@ theorem tl3_classical_equipartition_at_one (h2 : (2 : K) ≠ 0) (h3 : (3 : K) �
   have h4 : (4 : K) ≠ 0 := by
     have e : (4 : K) = 2 * 2 := by norm_num
     rw [e]; exact mul_ne_zero h2 h2
+  have e2 := mul_inv_cancel₀ h2
+  have e3 := mul_inv_cancel₀ h3
   have hy3 : y3 (1 : K) = 1 / 2 := by
     unfold y3
     have e : ((1 : K) + 1⁻¹) ^ 2 = 2 * 2 := by norm_num
     rw [e]
-    field_simp [h2]
-    ring
+    simp only [div_eq_mul_inv, mul_inv, one_mul]
+    linear_combination (-1 - (2 : K)⁻¹) * e2
   have hy21 : 2 * y21 (1 : K) = 1 / 2 := by
     unfold y21
     have e : ((1 : K) + 1⁻¹) ^ 2 = 2 * 2 := by norm_num
     rw [e]
-    field_simp [h2]
+    simp only [div_eq_mul_inv, mul_inv, one_mul]
+    linear_combination (2 : K)⁻¹ * e2
   refine ⟨hy3, hy21, ?_⟩
   unfold tl3KoideNormRatio
   rw [hy3, hy21]
-  field_simp [h2, h3]
-  ring
+  simp only [div_eq_mul_inv, mul_inv, inv_inv, one_mul]
+  linear_combination 2 * (3 : K)⁻¹ * e2
 
 /-- **Exact Closed Form & Finite-$q$ Deficit of $Q_{\mathrm{TL3}}(q)$:**
 $Q_{\mathrm{TL3}}(q) = \frac{(q + q^{-1})^2}{3(q^2 + q^{-2})}$ and
@@ -793,25 +812,49 @@ theorem tl3KoideNormRatio_closed_form_and_deficit (q : K) (hq : q ≠ 0)
     (hq2 : q ^ 2 + 1 ≠ 0) (hq4 : q ^ 4 + 1 ≠ 0) (h3 : (3 : K) ≠ 0) :
     tl3KoideNormRatio q = (q + q⁻¹) ^ 2 / (3 * (q ^ 2 + q⁻¹ ^ 2)) ∧
       2 / 3 - tl3KoideNormRatio q = (q - q⁻¹) ^ 2 / (3 * (q ^ 2 + q⁻¹ ^ 2)) := by
+  have e := mul_inv_cancel₀ hq
   have hs : q + q⁻¹ ≠ 0 := by
-    intro h; apply hq2; field_simp [hq] at h; linear_combination h
+    intro h; apply hq2; linear_combination q * h - e
   have hc : q ^ 2 + q⁻¹ ^ 2 ≠ 0 := by
-    intro h; apply hq4; field_simp [hq] at h; linear_combination h
+    intro h; apply hq4; linear_combination q ^ 2 * h - (q * q⁻¹ + 1) * e
+  have es := mul_inv_cancel₀ hs
+  have e2 := mul_inv_cancel₀ hq2
+  have e4 := mul_inv_cancel₀ hq4
+  have ec := mul_inv_cancel₀ hc
+  have e3 := mul_inv_cancel₀ h3
   have hy3_eq : y3 q = (q ^ 4 + 1) / (q ^ 2 + 1) ^ 2 := by
     unfold y3
-    field_simp [hq, hs, hq2]
-    ring
+    simp only [div_eq_mul_inv, mul_inv, inv_inv, ← inv_pow, one_mul]
+    generalize (q + q⁻¹)⁻¹ = T at *
+    generalize (q ^ 2 + 1)⁻¹ = A at *
+    generalize (q ^ 4 + 1)⁻¹ = B at *
+    generalize (q ^ 2 + q⁻¹ ^ 2)⁻¹ = C at *
+    generalize (3 : K)⁻¹ = j at *
+    linear_combination -((q ^ 2 + 1) * A + 1) * e2 + 2 * (q * A + T) * (T * A * e - q * A * es + T * e2)
   have hy3_ne : y3 q ≠ 0 := by
     rw [hy3_eq]
     exact div_ne_zero hq4 (pow_ne_zero 2 hq2)
   have hclosed : tl3KoideNormRatio q = (q + q⁻¹) ^ 2 / (3 * (q ^ 2 + q⁻¹ ^ 2)) := by
     unfold tl3KoideNormRatio
     rw [y3_add_two_y21, hy3_eq]
-    field_simp [hq, hq2, hq4, hc, h3]
+    simp only [div_eq_mul_inv, mul_inv, inv_inv, ← inv_pow, one_mul]
+    generalize (q + q⁻¹)⁻¹ = T at *
+    generalize (q ^ 2 + 1)⁻¹ = A at *
+    generalize (q ^ 4 + 1)⁻¹ = B at *
+    generalize (q ^ 2 + q⁻¹ ^ 2)⁻¹ = C at *
+    generalize (3 : K)⁻¹ = j at *
+    linear_combination j * (-(q ^ 2 + 1) ^ 2 * B * ec + (q ^ 2 + 1) ^ 2 * q⁻¹ ^ 2 * C * e4
+      - (q ^ 2 + 1) ^ 2 * B * C * q ^ 2 * (q * q⁻¹ + 1) * e
+      + (q ^ 2 * (q * q⁻¹ + 1) + 2 * q * q⁻¹) * C * e)
   refine ⟨hclosed, ?_⟩
   rw [hclosed]
-  field_simp [hc, h3]
-  ring
+  simp only [div_eq_mul_inv, mul_inv, inv_inv, ← inv_pow, one_mul]
+  generalize (q + q⁻¹)⁻¹ = T at *
+  generalize (q ^ 2 + 1)⁻¹ = A at *
+  generalize (q ^ 4 + 1)⁻¹ = B at *
+  generalize (q ^ 2 + q⁻¹ ^ 2)⁻¹ = C at *
+  generalize (3 : K)⁻¹ = j at *
+  linear_combination -2 * j * ec
 
 end HeckeAndTemperleyLiebTests
 
@@ -847,8 +890,10 @@ theorem tl3_strict_departure_from_two_thirds {q : K} (hq1 : 1 < q) :
   have hdiff_y : y3 q - 2 * y21 q = (q - q⁻¹) ^ 2 / (q + q⁻¹) ^ 2 := by
     unfold y3 y21
     have hs : q + q⁻¹ ≠ 0 := by positivity
-    field_simp [hs]
-    ring
+    have e := mul_inv_cancel₀ hq0.ne'
+    have es := mul_inv_cancel₀ hs
+    simp only [div_eq_mul_inv, one_mul, ← inv_pow]
+    linear_combination -((q + q⁻¹) * (q + q⁻¹)⁻¹ + 1) * es + 4 * (q + q⁻¹)⁻¹ ^ 2 * e
   have hy_lt : 2 * y21 q < y3 q := by
     have hp : 0 < y3 q - 2 * y21 q := by rw [hdiff_y]; positivity
     linarith
@@ -866,13 +911,13 @@ end OrderedHeckeAndTemperleyLiebObstructions
 
 section Rule13aHypothesisCarrier
 
-variable {F : Type*} [Field F]
+variable {F : Type*} [CommRing F]
 
 /-- **Rule-13a Zero-Instance Hypothesis Class:** encapsulates an open finite-$q$ mechanism mapping
 aether parameter $q \in F$ to a Hermitian circulant square-root mass operator $S_{\mathrm{Herm}}(a, b)$
 over `QuadI F` with singlet–doublet equipartition $2|b|^2 = a^2$ and spectral moments matching its
 three real root-mass eigenvalues $(u, v, x)$. Zero instances are declared anywhere in the corpus. -/
-class KoideCirculantEquipartitionHypothesis (F : Type*) [Field F] where
+class KoideCirculantEquipartitionHypothesis (F : Type*) [CommRing F] where
   /-- Democratic singlet amplitude $a(q)$ ($a(q) \neq 0$). -/
   singletAmp : F → F
   /-- Complex $\mathbb{Z}_3$-hopping amplitude $b(q) \in F[i]$. -/
@@ -890,48 +935,39 @@ class KoideCirculantEquipartitionHypothesis (F : Type*) [Field F] where
       3 * ((singletAmp q) ^ 2 + 2 * QuadI.normSq (hoppingAmp q))
 
 /-- **Constructive Discharge of `KoideCirculantEquipartitionHypothesis` (`def`, never `instance`):**
-Over any characteristic-zero field `F`, any `q`-indexed root-mass triple `u : F → Fin 3 → F`
+Over any commutative ring `F` in which `6` is a unit (e.g. any characteristic-zero field), any `q`-indexed root-mass triple `u : F → Fin 3 → F`
 satisfying the open-strand Koide identity `3(u₀² + u₁² + u₂²) = 2(u₀ + u₁ + u₂)²` (discharged by
 `OpenStrandTraceUniqueness` + `KoideFibreGenerationWeight`) realizes
 `KoideCirculantEquipartitionHypothesis F` with rational Gaussian hopping amplitude
 `⟨a / 2, a / 2⟩ ∈ QuadI F` (`2((a/2)² + (a/2)²) = a²`, needing zero square roots). -/
-def koideCirculantEquipartition_of_koideIdentity [CharZero F]
+noncomputable def koideCirculantEquipartition_of_koideIdentity (h6 : IsUnit (6 : F))
     (u : F → Fin 3 → F)
     (hkoide : ∀ q : F,
       3 * ((u q 0) ^ 2 + (u q 1) ^ 2 + (u q 2) ^ 2) =
         2 * (u q 0 + u q 1 + u q 2) ^ 2) :
     KoideCirculantEquipartitionHypothesis F where
-  singletAmp q := 2 * ((u q 0 + u q 1 + u q 2) / 6)
-  hoppingAmp q := ⟨(u q 0 + u q 1 + u q 2) / 6, (u q 0 + u q 1 + u q 2) / 6⟩
+  singletAmp q := 2 * ((u q 0 + u q 1 + u q 2) * Ring.inverse 6)
+  hoppingAmp q := ⟨(u q 0 + u q 1 + u q 2) * Ring.inverse 6,
+    (u q 0 + u q 1 + u q 2) * Ring.inverse 6⟩
   rootSpectrum := u
   equipartition q := by
     unfold QuadI.normSq
     ring
   trace_moment q := by
-    have h6 : (6 : F) ≠ 0 := by norm_num
-    calc
-      u q 0 + u q 1 + u q 2
-        = 6 * ((u q 0 + u q 1 + u q 2) / 6) := (mul_div_cancel₀ _ h6).symm
-      _ = 3 * (2 * ((u q 0 + u q 1 + u q 2) / 6)) := by ring
+    have e6 := Ring.mul_inverse_cancel _ h6
+    linear_combination -(u q 0 + u q 1 + u q 2) * e6
   sq_trace_moment q := by
+    have e6 := Ring.mul_inverse_cancel _ h6
     unfold QuadI.normSq
     dsimp only
-    have h3 : (3 : F) ≠ 0 := by norm_num
-    have h6 : (6 : F) ≠ 0 := by norm_num
-    apply mul_left_cancel₀ h3
-    calc
-      3 * ((u q 0) ^ 2 + (u q 1) ^ 2 + (u q 2) ^ 2)
-        = 2 * (u q 0 + u q 1 + u q 2) ^ 2 := hkoide q
-      _ = 2 * (6 * ((u q 0 + u q 1 + u q 2) / 6)) ^ 2 := by rw [mul_div_cancel₀ _ h6]
-      _ = 3 * (3 * ((2 * ((u q 0 + u q 1 + u q 2) / 6)) ^ 2 +
-            2 * (((u q 0 + u q 1 + u q 2) / 6) ^ 2 +
-              ((u q 0 + u q 1 + u q 2) / 6) ^ 2))) := by ring
+    linear_combination -((u q 0) ^ 2 + (u q 1) ^ 2 + (u q 2) ^ 2) * (6 * Ring.inverse 6 + 1) * e6
+      + 12 * Ring.inverse 6 ^ 2 * hkoide q
 
 /-- **Non-Vacuous Consequence of `KoideCirculantEquipartitionHypothesis`:** combining the
 Hermitian circulant trace and square-trace moments with $2|b(q)|^2 = a(q)^2$ forces the third
 root-mass eigenvalue $x(q)$ to satisfy the exact monic Koide quadratic resolvent equation
 $x^2 - 4(u + v)x + (u^2 + v^2 - 4uv) = 0$ and completed-square identity
-$(x - 2(u + v))^2 = 3(u^2 + 4uv + v^2)$ over any `[Field F]`. -/
+$(x - 2(u + v))^2 = 3(u^2 + 4uv + v^2)$ over any `[CommRing F]`. -/
 theorem koide_hypothesis_implies_tau_resolvent
     [H : KoideCirculantEquipartitionHypothesis F] (q : F) :
     let u := H.rootSpectrum q 0

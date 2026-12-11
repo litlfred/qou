@@ -1,18 +1,23 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic
 import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Algebra.Polynomial.Laurent
-import Mathlib.Data.Matrix.Basic
-import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Algebra.Polynomial.BigOperators
+
 
 /-!
 # QOU.Archimedean.skein_polynomial_transfer_matrix
 
-The nuclear Skein polynomial P_N(q) = Π_i V̂_i(q) is computed by
-C(A,2) transfer matrix multiplications.  Each V̂_i(q) is a polynomial
-in q^{1/2}, and q simultaneously serves as the Hecke deformation
-parameter, the Skein polynomial variable, and the physical aether
-parameter q = 1.1097.
+The nuclear Skein polynomial `P_N(q) = Π_i V̂_i(q)`, `V̂_i = z a_i + b_i`
+(`thm:markov-trace-factorization`), computed by `C(A,2)` transfer-matrix
+multiplications.
+
+The ring-first content is in `SkeinTransfer` at the end of this file
+(2026-12-11): `chain_readout` (a product of crossing factors `c σ + d` under
+`σ² = h σ + 1` is `a σ + b`, with `(a, b)` the second row of the
+transfer-matrix product), `readout_scale` (scaling by `q` clears `q⁻¹`), and
+`skein_transfer_matrix_product` (the numerator of the product has degree
+`≤ (A − 1)(A + 3)`; `C(A, 2)` multiplications). Nothing archimedean is used
+there.
 
 LaTeX label: `prop:skein-polynomial-transfer-matrix`
 
@@ -61,7 +66,9 @@ noncomputable def crossingMatrix (q c d : ℝ) : TransferMatrix where
 -- ═══════════════════════════════════════════════════════════════════
 
 /-- The traced volume at generator σ_i: V̂_i(q) = z · a_i + b_i,
-    where (a_i, b_i) come from the transfer matrix product M_i and `z` is the
+    where (a_i, b_i) = ((M_i)₂₁, (M_i)₂₂) is the second row of the transfer
+    matrix product M_i (readout corrected 2026-12-11 to the convention of
+    `thm:markov-trace-factorization`; see `SkeinTransfer.chain_readout`) and `z` is the
     Markov parameter in **convention D**, `z = q³/(q² + 1)`.
 
     **Migrated from convention C 2026-08-26 (bean `qou-cxjq` step 3).** This read
@@ -84,7 +91,7 @@ noncomputable def crossingMatrix (q c d : ℝ) : TransferMatrix where
 -- Ref: [leitner2026] §6/skein-polynomial-transfer-matrix
 noncomputable def tracedVolumeFromMatrix (q : ℝ) (M : TransferMatrix) : ℝ :=
   let z := q ^ 3 / (q ^ 2 + 1)   -- convention D
-  z * M.a₁₁ + M.a₂₁
+  z * M.a₂₁ + M.a₂₂
 
 /-- The nuclear Skein polynomial: product of traced volumes.
     P_N(q) = Π_i V̂_i(q). -/
@@ -96,11 +103,9 @@ noncomputable def skeinPolynomial (q : ℝ) (tracedVolumes : List ℝ) : ℝ :=
 -- Degree bound
 -- ═══════════════════════════════════════════════════════════════════
 
-/-- The degree of P_N(q) as a polynomial in q^½ is ≤ A² - 1.
-
-    Each generator σ_i has k_i = A-i-1 crossings, contributing
-    degree ≤ 2k_i + 1 to the polynomial. Summing:
-    Σ(2k_i + 1) = 2·C(A,2) + (A-1) = A(A-1) + (A-1) = A² - 1. -/
+/-- The arithmetic identity `2·C(A,2) + (A-1) = A² - 1`. (It was the
+    convention-C degree count; the live span bound is
+    `SkeinTransfer.skein_transfer_matrix_product`, `(A-1)(A+3)`.) -/
 -- Ref: [leitner2026] §6/skein-polynomial-transfer-matrix
 theorem skein_polynomial_degree_bound (A : ℕ) (hA : 2 ≤ A) :
     2 * Nat.choose A 2 + (A - 1) = A ^ 2 - 1 := by
@@ -219,6 +224,229 @@ structure DoubleBetaCrossTerm where
   /-- The cross-term Δ_{p₁p₂}. -/
   cross_term : ℝ :=
     (P_2beta - P_par) - (P_beta1 - P_par) - (P_beta2 - P_par)
+
+-- ═══════════════════════════════════════════════════════════════════
+-- Ring-first transfer matrix (2026-12-11, owner card: restate in the
+-- `z · a_i + b_i` convention of `thm:markov-trace-factorization`)
+-- ═══════════════════════════════════════════════════════════════════
+
+namespace SkeinTransfer
+
+open Polynomial
+
+section Readout
+
+variable {S : Type*} [CommRing S]
+
+/-- One crossing on the row vector `(a, b)` of a chain `a σ + b`. The crossing
+    enters through its transfer-matrix entries `t = (c h + d, c, d)`: the
+    matrix `[[c h + d, c], [c, d]]`, and `(a, b) ↦ (a, b) · T`. -/
+-- Ref: [leitner2026] prop:skein-polynomial-transfer-matrix
+def step (v : S × S) (t : S × S × S) : S × S :=
+  (v.1 * t.1 + v.2 * t.2.1, v.1 * t.2.1 + v.2 * t.2.2)
+
+/-- The chain coefficients `(a_i, b_i)`: the row vector `(0, 1)` (the empty
+    product `1 = 0 σ + 1`) times the transfer matrices, in order. So `a_i` and
+    `b_i` are the second row `((M_i)₂₁, (M_i)₂₂)` of `M_i = T_1 ⋯ T_k`. -/
+-- Ref: [leitner2026] prop:skein-polynomial-transfer-matrix
+def readout (ts : List (S × S × S)) : S × S := ts.foldl step (0, 1)
+
+/-- The transfer entries of the crossing factor `c σ + d` under `σ² = h σ + 1`. -/
+-- Ref: [leitner2026] prop:skein-polynomial-transfer-matrix
+def entries (h : S) (cd : S × S) : S × S × S := (cd.1 * h + cd.2, cd.1, cd.2)
+
+variable {B : Type*} [Ring B] [Algebra S B]
+
+/-- **One crossing in the Hecke algebra.** If `σ² = h σ + 1`, then
+    `(a σ + b)(c σ + d) = (a (c h + d) + b c) σ + (a c + b d)`. -/
+-- Ref: [leitner2026] prop:skein-polynomial-transfer-matrix
+theorem chain_mul_crossing (σ : B) (h : S) (hσ : σ * σ = h • σ + 1) (v cd : S × S) :
+    (v.1 • σ + algebraMap S B v.2) * (cd.1 • σ + algebraMap S B cd.2)
+      = (step v (entries h cd)).1 • σ + algebraMap S B (step v (entries h cd)).2 := by
+  obtain ⟨a, b⟩ := v
+  obtain ⟨c, d⟩ := cd
+  simp only [step, entries, Algebra.smul_def, map_add, map_mul] at hσ ⊢
+  have hc : σ * algebraMap S B c = algebraMap S B c * σ := (Algebra.commutes c σ).symm
+  have hd : σ * algebraMap S B d = algebraMap S B d * σ := (Algebra.commutes d σ).symm
+  have hb : σ * algebraMap S B b = algebraMap S B b * σ := (Algebra.commutes b σ).symm
+  have hh : σ * algebraMap S B h = algebraMap S B h * σ := (Algebra.commutes h σ).symm
+  have e1 : algebraMap S B a * σ * (algebraMap S B c * σ)
+      = algebraMap S B a * algebraMap S B c * (σ * σ) := by
+    rw [mul_assoc, ← mul_assoc σ, hc, mul_assoc, mul_assoc]
+  have e2 : algebraMap S B a * σ * algebraMap S B d
+      = algebraMap S B a * algebraMap S B d * σ := by rw [mul_assoc, hd, mul_assoc]
+  have e3 : algebraMap S B b * (algebraMap S B c * σ)
+      = algebraMap S B b * algebraMap S B c * σ := by rw [mul_assoc]
+  rw [add_mul, mul_add, mul_add, e1, e2, e3, hσ]
+  simp only [mul_add, add_mul, mul_one, ← mul_assoc]
+  abel_nf
+
+/-- **The chain readout.** Over `σ² = h σ + 1`, a product of crossing factors
+    `c_j σ + d_j` equals `a σ + b` with `(a, b) = readout` of their transfer
+    entries: the second row of the transfer-matrix product. This is the
+    `X_i = a_i σ_i + b_i` of `thm:markov-trace-factorization`, so the trace
+    factor is `z a_i + b_i`. -/
+-- Ref: [leitner2026] prop:skein-polynomial-transfer-matrix; thm:markov-trace-factorization
+theorem chain_readout (σ : B) (h : S) (hσ : σ * σ = h • σ + 1) (cds : List (S × S)) :
+    (cds.map (fun cd => cd.1 • σ + algebraMap S B cd.2)).prod
+      = (readout (cds.map (entries h))).1 • σ
+          + algebraMap S B (readout (cds.map (entries h))).2 := by
+  suffices H : ∀ v : S × S, (v.1 • σ + algebraMap S B v.2)
+      * (cds.map (fun cd => cd.1 • σ + algebraMap S B cd.2)).prod
+      = ((cds.map (entries h)).foldl step v).1 • σ
+          + algebraMap S B ((cds.map (entries h)).foldl step v).2 by
+    have := H (0, 1)
+    simpa [readout] using this
+  induction cds with
+  | nil => intro v; simp
+  | cons cd rest ih =>
+    intro v
+    rw [List.map_cons, List.prod_cons, ← mul_assoc, chain_mul_crossing σ h hσ v cd,
+      List.map_cons, List.foldl_cons]
+    exact ih _
+
+end Readout
+
+section Scaling
+
+variable {S : Type*} [CommRing S]
+
+/-- Multiply all three transfer entries by `x`. -/
+-- Ref: [leitner2026] prop:skein-polynomial-transfer-matrix
+def scale (x : S) (t : S × S × S) : S × S × S := (x * t.1, x * t.2.1, x * t.2.2)
+
+/-- **Scaling.** Scaling every transfer matrix by `x` scales the readout by
+    `x ^ k`, `k` the number of crossings. With `x = q` this clears the
+    `q⁻¹` in `h = q − q⁻¹`: the scaled entries are polynomials. -/
+-- Ref: [leitner2026] prop:skein-polynomial-transfer-matrix
+theorem readout_scale (x : S) (ts : List (S × S × S)) :
+    readout (ts.map (scale x))
+      = (x ^ ts.length * (readout ts).1, x ^ ts.length * (readout ts).2) := by
+  suffices H : ∀ (m : ℕ) (v : S × S),
+      (ts.map (scale x)).foldl step (x ^ m * v.1, x ^ m * v.2)
+        = (x ^ (m + ts.length) * (ts.foldl step v).1,
+           x ^ (m + ts.length) * (ts.foldl step v).2) by
+    have := H 0 (0, 1)
+    simpa [readout] using this
+  induction ts with
+  | nil => intro m v; simp
+  | cons t rest ih =>
+    intro m v
+    simp only [List.map_cons, List.foldl_cons, List.length_cons]
+    have hstep : step (x ^ m * v.1, x ^ m * v.2) (scale x t)
+        = (x ^ (m + 1) * (step v t).1, x ^ (m + 1) * (step v t).2) := by
+      simp only [step, scale, Prod.mk.injEq]; constructor <;> ring
+    rw [hstep, ih (m + 1) (step v t)]
+    simp only [Nat.add_assoc, Nat.add_comm 1]
+
+end Scaling
+
+section Degree
+
+variable {R : Type*} [CommRing R]
+
+/-- Every transfer entry has degree at most `2`. -/
+-- Ref: [leitner2026] prop:skein-polynomial-transfer-matrix
+def EntriesDeg2 (t : R[X] × R[X] × R[X]) : Prop :=
+  t.1.natDegree ≤ 2 ∧ t.2.1.natDegree ≤ 2 ∧ t.2.2.natDegree ≤ 2
+
+/-- **Degree of the readout.** With entries of degree `≤ 2`, `k` crossings give
+    chain coefficients of degree `≤ 2k`. -/
+-- Ref: [leitner2026] prop:skein-polynomial-transfer-matrix
+theorem readout_natDegree_le (ts : List (R[X] × R[X] × R[X]))
+    (hts : ∀ t ∈ ts, EntriesDeg2 t) :
+    (readout ts).1.natDegree ≤ 2 * ts.length ∧ (readout ts).2.natDegree ≤ 2 * ts.length := by
+  suffices H : ∀ (n : ℕ) (v : R[X] × R[X]), v.1.natDegree ≤ n → v.2.natDegree ≤ n →
+      (ts.foldl step v).1.natDegree ≤ n + 2 * ts.length ∧
+      (ts.foldl step v).2.natDegree ≤ n + 2 * ts.length by
+    have := H 0 (0, 1) (by simp) (by simp)
+    simpa [readout] using this
+  induction ts with
+  | nil => intro n v h1 h2; simpa using ⟨h1, h2⟩
+  | cons t rest ih =>
+    intro n v h1 h2
+    obtain ⟨e1, e2, e3⟩ := hts t (List.mem_cons_self ..)
+    have hrest : ∀ t ∈ rest, EntriesDeg2 t := fun t ht => hts t (List.mem_cons_of_mem _ ht)
+    have m : ∀ (p r : R[X]), p.natDegree ≤ n → r.natDegree ≤ 2 → (p * r).natDegree ≤ n + 2 :=
+      fun p r hp hr => (natDegree_mul_le).trans (Nat.add_le_add hp hr)
+    have s1 : (step v t).1.natDegree ≤ n + 2 :=
+      (natDegree_add_le _ _).trans (max_le (m _ _ h1 e1) (m _ _ h2 e2))
+    have s2 : (step v t).2.natDegree ≤ n + 2 :=
+      (natDegree_add_le _ _).trans (max_le (m _ _ h1 e2) (m _ _ h2 e3))
+    have := ih hrest (n + 2) (step v t) s1 s2
+    simp only [List.foldl_cons, List.length_cons]
+    constructor <;> omega
+
+/-- The numerator of `(q² + 1) · V̂ = q³ a + (q² + 1) b`, i.e. of `z a + b`
+    with `z = q³/(q² + 1)`. -/
+-- Ref: [leitner2026] prop:skein-polynomial-transfer-matrix
+noncomputable def num (v : R[X] × R[X]) : R[X] := X ^ 3 * v.1 + (X ^ 2 + 1) * v.2
+
+/-- `k` crossings give a numerator of degree `≤ 2k + 3`. -/
+-- Ref: [leitner2026] prop:skein-polynomial-transfer-matrix
+theorem num_readout_natDegree_le (ts : List (R[X] × R[X] × R[X]))
+    (hts : ∀ t ∈ ts, EntriesDeg2 t) :
+    (num (readout ts)).natDegree ≤ 2 * ts.length + 3 := by
+  obtain ⟨h1, h2⟩ := readout_natDegree_le ts hts
+  have hX3 : (X ^ 3 : R[X]).natDegree ≤ 3 := natDegree_X_pow_le 3
+  have hq : (X ^ 2 + 1 : R[X]).natDegree ≤ 2 :=
+    (natDegree_add_le _ _).trans (max_le (natDegree_X_pow_le 2) (by simp))
+  unfold num
+  refine (natDegree_add_le _ _).trans (max_le ?_ ?_)
+  · exact (natDegree_mul_le).trans (by omega)
+  · exact (natDegree_mul_le).trans (by omega)
+
+/-- The scaled entries `q · (c h + d, c, d)` of the three crossing types, with
+    `c = 1`, `h = q − q⁻¹` and `d = −e h` (`e = 0` for pp, `e = 1` for nn,
+    `e = ½` for the mixed crossing): `((1 − e)(q² − 1), q, −e (q² − 1))`. -/
+-- Ref: [leitner2026] prop:skein-polynomial-transfer-matrix
+noncomputable def crossingEntries (e : R) : R[X] × R[X] × R[X] :=
+  (C (1 - e) * (X ^ 2 - 1), X, -(C e * (X ^ 2 - 1)))
+
+/-- The scaled crossing entries have degree `≤ 2`, for every `e`. -/
+-- Ref: [leitner2026] prop:skein-polynomial-transfer-matrix
+theorem crossingEntries_deg2 (e : R) : EntriesDeg2 (crossingEntries e) := by
+  have hq : (X ^ 2 - 1 : R[X]).natDegree ≤ 2 :=
+    (natDegree_sub_le _ _).trans (max_le (natDegree_X_pow_le 2) (by simp))
+  refine ⟨(natDegree_C_mul_le _ _).trans hq, natDegree_X_le.trans (by norm_num), ?_⟩
+  show (-(C e * (X ^ 2 - 1))).natDegree ≤ 2
+  rw [natDegree_neg]
+  exact (natDegree_C_mul_le _ _).trans hq
+
+/-- `Σ_{i < A−1} (2 (A − i − 1) + 3) = (A − 1)(A + 3)`. -/
+-- Ref: [leitner2026] prop:skein-polynomial-transfer-matrix
+theorem span_sum (A : ℕ) :
+    (Finset.range (A - 1)).sum (fun i => 2 * (A - i - 1) + 3) = (A - 1) * (A + 3) := by
+  rw [Finset.sum_add_distrib, ← Finset.mul_sum, transfer_matrix_steps, Finset.sum_const,
+    Finset.card_range, smul_eq_mul, Nat.choose_two_right,
+    Nat.mul_div_cancel' (Nat.even_mul_pred_self A).two_dvd]
+  rcases A with _ | n
+  · simp
+  · simp only [Nat.add_sub_cancel]; ring
+
+/-- **The skein polynomial as a transfer-matrix product (ring-first form).**
+    Let `ts i` be the scaled transfer entries of the crossings at generator
+    `σ_i`, with `A − i − 1` crossings there, each with entries of degree `≤ 2`
+    (as `crossingEntries e` has). Then the product over the `A − 1` generators
+    of the numerators `q³ a_i + (q² + 1) b_i` of `z a_i + b_i` is a polynomial
+    of degree `≤ (A − 1)(A + 3)`, and the number of transfer-matrix
+    multiplications is `C(A, 2)`. -/
+-- Ref: [leitner2026] prop:skein-polynomial-transfer-matrix
+theorem skein_transfer_matrix_product (A : ℕ) (ts : ℕ → List (R[X] × R[X] × R[X]))
+    (hlen : ∀ i, (ts i).length = A - i - 1) (hdeg : ∀ i, ∀ t ∈ ts i, EntriesDeg2 t) :
+    (∏ i ∈ Finset.range (A - 1), num (readout (ts i))).natDegree ≤ (A - 1) * (A + 3) ∧
+    (Finset.range (A - 1)).sum (fun i => (ts i).length) = Nat.choose A 2 := by
+  refine ⟨?_, ?_⟩
+  · refine (natDegree_prod_le _ _).trans ?_
+    rw [← span_sum A]
+    refine Finset.sum_le_sum fun i _ => ?_
+    have := num_readout_natDegree_le (ts i) (hdeg i)
+    rwa [hlen i] at this
+  · simp only [hlen]; exact transfer_matrix_steps A
+
+end Degree
+
+end SkeinTransfer
 
 end QOU.Archimedean
 

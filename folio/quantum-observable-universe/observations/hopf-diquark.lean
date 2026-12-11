@@ -88,12 +88,18 @@ def hopf_crossing_energy (q : ℝ) : ℝ := q + q⁻¹
 -- Ref: [alford1999]
 def cfl_gap (q : ℝ) : ℝ := hopf_crossing_energy q
 
-/-- At q = 1.1097, the CFL gap is approximately 2.011 Skein units. -/
+/-- The CFL gap exceeds the classical value `2` by exactly `(q − 1)²/q`; so it is at
+    least `2` for every `q > 0`. Symbolic in `q` (owner card 2026-12-11, "Restate symbolic, retire windows"): at the substrate
+    `q₀ ≈ 1.10998` the excess is about `0.011` Skein units, which is prose. -/
 -- Ref: [leitner2026] Ch. 7
-theorem cfl_gap_approx :
-    cfl_gap 1.1097 > 2 ∧ cfl_gap 1.1097 < 2.1 := by
+theorem cfl_gap_approx (q : ℝ) (hq : 0 < q) :
+    cfl_gap q - 2 = (q - 1) ^ 2 / q ∧ 2 ≤ cfl_gap q := by
   unfold cfl_gap hopf_crossing_energy
-  constructor <;> norm_num
+  have hq0 : q ≠ 0 := hq.ne'
+  have key : q + q⁻¹ - 2 = (q - 1) ^ 2 / q := by field_simp; ring
+  refine ⟨key, ?_⟩
+  have : 0 ≤ (q - 1) ^ 2 / q := div_nonneg (sq_nonneg _) hq.le
+  linarith
 
 /-- Borromean binding per baryon number at aether parameter q.
     Uses the topological mass formula with V_B = 7.32772. -/
@@ -107,12 +113,25 @@ def borromean_binding_per_baryon (q : ℝ) (hq : q > 1) : ℝ :=
 def diquark_binding_per_baryon (q : ℝ) : ℝ :=
   (3 / 2) * (q + q⁻¹)
 
-/-- At q = 1.1097, Borromean binding vastly exceeds diquark binding. -/
+/-- Borromean binding exceeds diquark binding throughout `1 < q ≤ 2`, a band that
+    contains the substrate: there `q/(q − 1) ≥ 2`, so the Borromean term is at least
+    `4 · 7.32772`, while `(3/2)(q + q⁻¹) ≤ 15/4`. Symbolic in `q` (owner card 2026-12-11, "Restate symbolic, retire windows");
+    the evaluation at `q₀` is prose. -/
 -- Ref: [leitner2026] Ch. 7
-theorem borromean_dominates_diquark :
-    diquark_binding_per_baryon 1.1097 < 4 := by
-  unfold diquark_binding_per_baryon
-  norm_num
+theorem borromean_dominates_diquark (q : ℝ) (hq : 1 < q) (hq2 : q ≤ 2) :
+    diquark_binding_per_baryon q < borromean_binding_per_baryon q hq := by
+  unfold diquark_binding_per_baryon borromean_binding_per_baryon
+  have hq0 : 0 < q := by linarith
+  have hd : 0 < q - 1 := by linarith
+  have hB : 4 * 7.32772 ≤ 7.32772 / ((q - 1) / q) ^ 2 := by
+    rw [div_pow, div_div_eq_mul_div, le_div_iff₀ (by positivity)]
+    have h2 : 2 * (q - 1) ≤ q := by linarith
+    nlinarith [mul_le_mul h2 h2 (by linarith) hq0.le]
+  have hD : (3 / 2) * (q + q⁻¹) ≤ 15 / 4 := by
+    have hmul : q * q⁻¹ = 1 := mul_inv_cancel₀ hq0.ne'
+    have hinv0 : 0 < q⁻¹ := inv_pos.mpr hq0
+    nlinarith [mul_le_mul_of_nonneg_left (show q - 2 ≤ 0 by linarith) hinv0.le]
+  linarith
 
 end QOU.Archimedean
 

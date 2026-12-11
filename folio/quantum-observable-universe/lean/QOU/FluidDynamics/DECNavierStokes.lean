@@ -205,7 +205,7 @@ end Algebraic
 
 section Ordered
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 variable {V E F : Type*} [Fintype V] [Fintype E] [Fintype F]
 theorem dotProduct_self_nonneg' {n : Type*} [Fintype n] (w : n → K) : 0 ≤ w ⬝ᵥ w := by
   simp only [dotProduct]

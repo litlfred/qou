@@ -1,10 +1,8 @@
-import { remark } from "../../schema/builders";
+import { proof } from "../../schema/builders";
 
-export default remark({
-  label: "rem:knot-indexed-convolution-grid-argument",
-  renamedFrom: ["prf:knot-indexed-convolution-grid"],
-  title: "Why the Markov trace, the Hoefsmit pairing and the interface coupling should sit at depth 0",
-  interprets: "conj:knot-indexed-convolution-grid",
+export default proof({
+  label: "prf:knot-indexed-convolution-grid",
+  title: "Proof sketch (the claim is a conjecture until formalised): the Markov trace, the Hoefsmit pairing and the interface coupling sit at depth 0",
   uses: [
     "conj:knot-indexed-convolution-grid",
     "def:hq-bi-filtration",

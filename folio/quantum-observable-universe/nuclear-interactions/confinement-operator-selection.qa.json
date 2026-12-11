@@ -1096,6 +1096,21 @@
         "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
         "severity": "major",
         "evidence": "confinement_operator_selection.lean:194: conclusion is a conjunction of fields of class BorromeanConfinement (:175, extends BrunnianConfinement :151), which has no instance; the hypothesis assumes the conclusion."
+      },
+      {
+        "field_hash": {
+          "md": "92b73460de22",
+          "ts": "fe2ee0906da1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rv-vol56-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:36:53.268Z",
+        "reviewed_sha": "d5a90fb1ac3b0faa02ee9f77199ebc1284b137e1",
+        "evidence": "Proof now explains each property (permutation cube, per-pair exponent sums, Kauffman bracket in TL3) and the finite 1365-word check; Dec-08 fail referred to the old selection-principle statement, moved to rem:confinement-operator-selection-topological."
       }
     ],
     "proof-no-conj-propagation-violation": [
@@ -1346,6 +1361,21 @@
         "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
         "severity": "major",
         "evidence": "Class C (assumption laundering) + overreach: lean.ref resolves to module lean/QOU/Confinement/confinement_operator_selection.lean whose theorem QOU.ParticleInteractions.confinement_operator_selection (:194) takes [ctx : BorromeanConfinement] and returns its own fields (is_brunnian, is_minimal, three_le_impl_exists, confine_three); classes :151/:175 have no instance. It also asserts a general-n baryon/meson dichotomy absent from the .md. The substantive n=3 facts the .md proves (borromean_sublinks_trivial :143; QOU.Knots.TL.borromean_crossing_minimal, KauffmanTL3.lean:267) are not the ref."
+      },
+      {
+        "field_hash": {
+          "md": "92b73460de22",
+          "ts": "fe2ee0906da1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rv-vol56-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:36:52.616Z",
+        "reviewed_sha": "d5a90fb1ac3b0faa02ee9f77199ebc1284b137e1",
+        "evidence": "borromean_crossing_minimal (KauffmanTL3.lean:267): B3 pure && Brunnian (b2class exponent sums) && Jones != unlink, length 6, and no word in wordsBelow6 (all 4^0..4^5 words) passes; statement now is exactly this braid-word fact. WARNING: closed by native_decide, axioms Lean.ofReduceBool + Lean.trustCompiler (disclosed in proof as compiled evaluation); acceptable only as justified finite check."
       },
       {
         "field_hash": {
@@ -2615,6 +2645,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-08T00:18:26.334Z",
+  "updated_at": "2026-12-11T15:36:53.268Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

@@ -1032,6 +1032,22 @@
         "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
         "severity": "major",
         "evidence": "NuclearGroebnerReduction.lean:132-137: lean.ref target is an unproved Prop-valued def whose body is trivially inhabited by nf = [] (every universally-quantified clause holds vacuously); no theorem discharges the block's claim."
+      },
+      {
+        "field_hash": {
+          "md": "8230176ee923",
+          "ts": "075d11b12226",
+          "lean": "d295e84da4ea"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rr-vol56-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T16:32:16.584Z",
+        "reviewed_sha": "df06f768d4addf5b42801a4d7923f7d0fecfdbed",
+        "evidence": "Dec-08 fail (lean.ref an unproved Prop def) no longer applies: lean.ref is the theorem nuclear_groebner_reduction_statement (NuclearGroebnerReductionStatement.lean:22), proved from heckeCompleted_isGrobnerShirshovBasis, normal_form_exists, heckeCompleted_normalForm_unique; standard axioms."
       }
     ],
     "proof-no-conj-propagation-violation": [
@@ -1394,6 +1410,40 @@
         "severity": "major",
         "evidence": "nuclear-groebner-reduction.md (SM-0 #13372): 'Every braid word beta in B_A has a unique Groebner--Shirshov normal form in H_A(q)'. lean.ref qou:QOU.Archimedean.nuclear_groebner_reduction resolves (lean/QOU/MassTheory/NuclearGroebnerReduction.lean) to a Prop-valued def satisfied by nf = [], not a theorem; the module header says it 'does not formalise the basis or uniqueness'. heckeCompleted_normalForm_unique covers real q>0, q!=1 only. Pre-existing disagreement (baseline: stale); SM-0's generalisation to every word does not change it.",
         "notes": "Fix: point lean.ref at heckeCompleted_normalForm_unique and scope the statement to real q>0, q!=1, or formalise over Z[q^+-1]. Not introduced by #13372."
+      },
+      {
+        "field_hash": {
+          "md": "4b50e4c749ff",
+          "ts": "e4f9ff85678c",
+          "lean": "d295e84da4ea"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rv-vol56-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:37:12.303Z",
+        "reviewed_sha": "d5a90fb1ac3b0faa02ee9f77199ebc1284b137e1",
+        "severity": "major",
+        "evidence": "nuclear_groebner_reduction_statement (NuclearGroebnerReductionStatement.lean:21) matches the narrowed statement (GS basis, unit lc, CoeffEq uniqueness), axioms standard. But the narrowing to drop existence is unnecessary and rem:nuclear-groebner-reduction-scope is wrong: termination (reduction_well_founded, UGB Basic.lean:996) and existence (normal_form_exists with unit lc, Basic.lean:1025) are theorems; normal_form_exists (heckeOrder n) _ (heckeCompleted_rules_lc_isUnit hn hp) f compiles with axioms propext/choice/Quot.sound (checked in scratch). Dependents confinement-selection-intro.md:1 and periodic-table-demand-conjecture.md:41 assert a normal form for every braid word.",
+        "notes": "Add the existence conjunct (forall f, exists nf, ReducesToNF ... f nf) to the Lean bundle, restore existence for every element of R[B_A] in the statement, and rewrite the Termination paragraph of the remark (keep only the Z[q^+-1] ground-ring point). Then dependents need no conditional wording."
+      },
+      {
+        "field_hash": {
+          "md": "8230176ee923",
+          "ts": "075d11b12226",
+          "lean": "d295e84da4ea"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rr-vol56-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T16:32:16.563Z",
+        "reviewed_sha": "df06f768d4addf5b42801a4d7923f7d0fecfdbed",
+        "evidence": "NuclearGroebnerReductionStatement.lean:22-34 compiled, axioms propext/Classical.choice/Quot.sound. New conjunct forall f, exists nf, ReducesToNF ... by normal_form_exists (UGB Basic.lean:1025, a theorem with hlc unit-lc hypothesis, proved by well-founded induction on reduction_well_founded) = statement 'every element reduces modulo G to a normal form in finitely many steps'; uniqueness coefficientwise = heckeCompleted_normalForm_unique; A>=2 <-> n=A-1>0. Proof step 2 explains termination (multiset extension, unit lc, no confluence) as the Lean does. Scope remark now only the ground ring Z[q^+-1]."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1601,6 +1651,22 @@
         "notes": "The Lean sibling folio/quantum-observable-universe/particle-interactions/nuclear-groebner-reduction.lean contains 'sorry' placeholders, rendering the formal proof vacuous.",
         "severity": "major",
         "evidence": "folio/quantum-observable-universe/particle-interactions/nuclear-groebner-reduction.lean:1"
+      },
+      {
+        "field_hash": {
+          "md": "8230176ee923",
+          "ts": "075d11b12226",
+          "lean": "d295e84da4ea"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rr-vol56-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T16:32:16.605Z",
+        "reviewed_sha": "df06f768d4addf5b42801a4d7923f7d0fecfdbed",
+        "evidence": "Old sorry-based fail no longer applies: nuclear_groebner_reduction_statement compiles with no sorry, axioms propext/Classical.choice/Quot.sound; conjuncts are GS-basis, unit lc, existence, uniqueness (none trivially true)."
       }
     ],
     "da-circular": [
@@ -2533,6 +2599,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-10T23:33:23.206Z",
+  "updated_at": "2026-12-11T16:32:16.605Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

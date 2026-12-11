@@ -1,7 +1,9 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:wenzl-bridge-applicability-qou",
+export default conjecture({
+  label: "conj:wenzl-bridge-applicability-qou",
+  renamedFrom: ["prop:wenzl-bridge-applicability-qou"],
+  tracking: ["qou-11n7"],
   title:
     "Applicability of the Wenzl-bridge $y_\\lambda$ formula in QOU: Schur--Weyl + 1-dim trace space",
   lean: {
@@ -20,6 +22,7 @@ export default proposition({
     "qou-axioms",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Restated as a conjecture (result-completeness standing rule 1, bean qou-11n7): the Lean theorem only re-applies the unique field of the assumed class MarkovTraceFamilyOneDim, and SchurWeylSetup and FibreFunctorMarkovTrace are classes with no instance and no link to an aether, H_n(R,q) or the Wenzl closed form. The argument (Schur-Weyl, Tannaka-Krein reconstruction, uniqueness of a Markov trace with given parameter, Wenzl's formula) is kept as rem:wenzl-bridge-applicability-qou-argument." },
     {
       kind: "note",
       date: "2026-12-11",

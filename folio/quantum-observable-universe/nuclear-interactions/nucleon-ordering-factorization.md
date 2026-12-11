@@ -2,40 +2,37 @@ When the Markov trace of $H_3(q)$ decomposes by channel, as the Wedderburn--Arti
 
 ## Statement
 
-*Let $\rho_{\mathrm{sym}}, \rho_{\mathrm{alt}}$ be the one-dimensional representations of $H_3(q)$ and $\rho_{\mathrm{std}}$ its two-dimensional standard representation. Assume that the Markov trace decomposes by channel: there are weights $W_{\mathrm{sym}}, W_{\mathrm{std}}, W_{\mathrm{alt}}$ with*
+*Let $\rho_{\mathrm{sym}}, \rho_{\mathrm{alt}} : H_3(q) \to R$ be the one-dimensional representations and $\rho_{\mathrm{std}} : H_3(q) \to M_2(R)$ the standard representation, and assume that the Markov trace has the channel expansion*
 
 $$
   \mathrm{tr}_M(x) = W_{\mathrm{sym}}\,\rho_{\mathrm{sym}}(x) + W_{\mathrm{std}}\,\mathrm{tr}\bigl(\rho_{\mathrm{std}}(x)\bigr) + W_{\mathrm{alt}}\,\rho_{\mathrm{alt}}(x)
-  \qquad\text{for all } x \in H_3(q).
+  \qquad\text{for all } x \in H_3(q)
 $$
 
-*This hypothesis holds whenever $H_3(q)$ is semisimple (generic $q$), by the Wedderburn--Artin theorem. Under it, the Markov trace of a nucleus decomposes as:*
+*for some weights $W_{\mathrm{sym}}, W_{\mathrm{std}}, W_{\mathrm{alt}} \in R$. Let $\mathcal{N}(\pi) = t_1 t_2 \cdots t_m$ be an ordered product of nucleon and crossing factors. Then*
 
 $$
-  \mathrm{tr}_M(\mathcal{N})
+  \mathrm{tr}_M(\mathcal{N}(\pi))
   =
   W_{\mathrm{sym}} \cdot S(\pi)
-  + W_{\mathrm{std}} \cdot \mathrm{tr}\bigl(\rho_{\mathrm{std}}(\mathcal{N}(\pi))\bigr)
-  + W_{\mathrm{alt}} \cdot A(\pi)
+  + W_{\mathrm{std}} \cdot \mathrm{tr}\bigl(\rho_{\mathrm{std}}(t_1) \cdots \rho_{\mathrm{std}}(t_m)\bigr)
+  + W_{\mathrm{alt}} \cdot A(\pi),
+  \qquad
+  S(\pi) = \prod_k \rho_{\mathrm{sym}}(t_k),\quad A(\pi) = \prod_k \rho_{\mathrm{alt}}(t_k),
 $$
 
-*where $\rho_{\mathrm{std}}(\mathcal{N}(\pi))$ is the ordered product of the $2 \times 2$ standard-channel matrices of the nucleon and crossing factors of $\mathcal{N}(\pi)$.*
+*and:*
 
 *(i) Ordering independence of scalar channels.*
-*The symmetric product $S(\pi)$ and alternating product $A(\pi)$ remain independent of the ordering $\pi$ for a fixed composition.*
+*The symmetric product $S(\pi)$ and the alternating product $A(\pi)$ do not change when the factors are reordered.*
 
 *(ii) Standard-channel factorization.*
-*The standard-channel state emerges from a $2 \times 2$ matrix product.*
+*The standard channel is the trace of the ordered product of the $2 \times 2$ matrices $\rho_{\mathrm{std}}(t_k)$, one fixed matrix per factor: $T_\mathfrak{p}^{\mathrm{std}}$ or $T_\mathfrak{n}^{\mathrm{std}}$ for a nucleon, and a matrix fixed by the pair type for an inter-nucleon crossing.*
 
-*(iii) Jet-descended nucleon blocks.*
-*Intra-nucleon crossings yield fixed $2 \times 2$ transfer matrices $T_\mathfrak{p}^{\mathrm{std}}$ and $T_\mathfrak{n}^{\mathrm{std}}$. Precompute these once.*
+*(iii) Ordering independence of the trace.*
+*Two orderings of the same factors whose ordered standard-channel products have the same trace have the same Markov trace.*
 
-*(iv) Inter-nucleon crossings (transient).*
-*Each inter-nucleon crossing carries a $2 \times 2$ matrix dictated by the pair type.*
-
-## Computational consequence
-
-Factorization reduces the ordering search cost from $\binom{A}{Z} \times O(A^2) \times O(36)$ to $\binom{A}{Z} \times O(A^2) \times O(4)$, providing a $\sim 9 \times$ reduction per ordering.
+For generic $q$ the algebra $H_3(q)$ is semisimple and the assumed channel expansion is the Wedderburn--Artin expansion of a trace into irreducible characters; it is taken here as a hypothesis, and the weights, the explicit crossing matrices and the computational saving are in [Channel weights, crossing matrices and the search cost](#rem:nucleon-ordering-factorization-channels).
 
 ## Compact nucleon notation
 

@@ -3,6 +3,7 @@ import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+import Mathlib.MeasureTheory.Integral.PeakFunction
 
 
 /-!
@@ -202,6 +203,98 @@ theorem qGaussian_integral_eq_one (q t : ℝ) (hq : q ≠ 0) (ht : 0 < t) (n : �
     field_simp
   rw [hpi, neg_div, Real.rpow_neg hbase.le, inv_mul_cancel₀]
   exact (Real.rpow_pos_of_pos hbase _).ne'
+
+
+open Filter Topology MeasureTheory Module in
+/-- **Concentration of the `q`-Gaussian at the origin.** For `q ≠ 0` and every
+    integrable test function `g` continuous at `0`, `∫ G_q(t, x) g(x) dx → g(0)` as
+    `t ↓ 0`; that is, `G_q(t, ·) → δ₀`.  `G_q(t, x) = c^n φ(c x)` with
+    `c = t^{-1/2}` and `φ = G_q(1, ·)`, a positive kernel of unit mass with Gaussian
+    decay, so the peak-function lemma `tendsto_integral_comp_smul_smul_of_integrable`
+    applies. -/
+theorem qGaussian_tendsto_delta (q : ℝ) (hq : q ≠ 0) (n : ℕ)
+    {g : EuclideanSpace ℝ (Fin n) → ℝ} (hg : Integrable g) (h'g : ContinuousAt g 0) :
+    Tendsto (fun t : ℝ => ∫ x, qGaussian q t n x * g x) (𝓝[>] 0) (𝓝 (g 0)) := by
+  have hq2 : (0 : ℝ) < q ^ 2 := by positivity
+  set φ := qGaussian q 1 n with hφdef
+  have hfin : finrank ℝ (EuclideanSpace ℝ (Fin n)) = n := by simp
+  have hφpos : ∀ x, 0 ≤ φ x := fun x => ((qGaussian_integral_eq_one q 1 hq one_pos n).2 x).le
+  have hφint : ∫ x, φ x = 1 := (qGaussian_integral_eq_one q 1 hq one_pos n).1
+  -- Gaussian decay: `‖x‖ⁿ φ(x) → 0` at infinity
+  have hdecay : Tendsto (fun x : EuclideanSpace ℝ (Fin n) => ‖x‖ ^ finrank ℝ
+      (EuclideanSpace ℝ (Fin n)) * φ x) (Bornology.cobounded _) (𝓝 0) := by
+    rw [hfin]
+    have hb : 0 < q ^ 2 / 4 := by positivity
+    have h1 : Tendsto (fun r : ℝ => r ^ ((n : ℝ) / 2) * Real.exp (-(q ^ 2 / 4) * r))
+        atTop (𝓝 0) := tendsto_rpow_mul_exp_neg_mul_atTop_nhds_zero _ _ hb
+    have h2 : Tendsto (fun x : EuclideanSpace ℝ (Fin n) => ‖x‖ ^ 2) (Bornology.cobounded _) atTop :=
+      (tendsto_pow_atTop two_ne_zero).comp tendsto_norm_cobounded_atTop
+    have h3 := (h1.comp h2).const_mul ((4 * Real.pi * 1 / q ^ 2) ^ (-(n : ℝ) / 2))
+    rw [mul_zero] at h3
+    refine h3.congr' (Eventually.of_forall fun x => ?_)
+    simp only [Function.comp, hφdef, qGaussian]
+    have hx : (‖x‖ ^ 2) ^ ((n : ℝ) / 2) = ‖x‖ ^ n := by
+      rw [← Real.rpow_natCast (‖x‖) 2, ← Real.rpow_mul (norm_nonneg _)]
+      rw [show (((2 : ℕ) : ℝ) * ((n : ℝ) / 2)) = (n : ℝ) by push_cast; ring]
+      exact Real.rpow_natCast _ _
+    rw [hx, show -(q ^ 2 / 4) * ‖x‖ ^ 2 = -(q ^ 2 * ‖x‖ ^ 2) / (4 * 1) by ring]
+    ring
+  have hpeak := tendsto_integral_comp_smul_smul_of_integrable hφpos hφint hdecay hg h'g
+  -- reparametrise `c = t^{-1/2}`
+  have hc : Tendsto (fun t : ℝ => t ^ (-(1 : ℝ) / 2)) (𝓝[>] 0) atTop := by
+    have h12 : Tendsto (fun t : ℝ => t ^ ((1 : ℝ) / 2)) (𝓝[>] 0) (𝓝[>] 0) := by
+      refine tendsto_nhdsWithin_iff.2 ⟨?_, ?_⟩
+      · have h0 := (Real.continuousAt_rpow_const 0 ((1 : ℝ) / 2)
+          (Or.inr (by norm_num))).tendsto
+        rw [Real.zero_rpow (by norm_num)] at h0
+        exact h0.mono_left nhdsWithin_le_nhds
+      · filter_upwards [self_mem_nhdsWithin] with t (ht : 0 < t)
+        exact Real.rpow_pos_of_pos ht _
+    refine (tendsto_inv_nhdsGT_zero.comp h12).congr' ?_
+    filter_upwards [self_mem_nhdsWithin] with t (ht : 0 < t)
+    simp only [Function.comp]
+    rw [neg_div, Real.rpow_neg ht.le]
+  refine (hpeak.comp hc).congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with t (ht : 0 < t)
+  simp only [Function.comp, smul_eq_mul, hfin]
+  congr 1
+  funext x
+  congr 1
+  simp only [hφdef, qGaussian, norm_smul, Real.norm_eq_abs]
+  have hc0 : 0 < t ^ (-(1 : ℝ) / 2) := Real.rpow_pos_of_pos ht _
+  rw [abs_of_pos hc0, mul_pow]
+  have hsq : (t ^ (-(1 : ℝ) / 2)) ^ 2 = t⁻¹ := by
+    rw [← Real.rpow_natCast, ← Real.rpow_mul ht.le]
+    norm_num [Real.rpow_neg_one]
+  have hpow : (t ^ (-(1 : ℝ) / 2)) ^ n = t ^ (-(n : ℝ) / 2) := by
+    rw [← Real.rpow_natCast, ← Real.rpow_mul ht.le]; congr 1; ring
+  rw [hsq, hpow]
+  have hbase : (4 * Real.pi * t / q ^ 2) = t * (4 * Real.pi * 1 / q ^ 2) := by ring
+  rw [hbase, Real.mul_rpow ht.le (by positivity)]
+  have : -(q ^ 2 * (t⁻¹ * ‖x‖ ^ 2)) / (4 * 1) = -(q ^ 2 * ‖x‖ ^ 2) / (4 * t) := by
+    field_simp
+  rw [this]
+  ring
+
+/-- **The `q`-Gaussian is a fundamental solution of the `q`-heat equation**
+    (`prop:q-gaussian-solves-q-heat`), with `-Δ_q` acting as `q⁻² ∇²` on
+    Reeb-invariant data: (1) the heat equation for `t > 0`; (2) positivity and unit
+    mass; (3) `G_q(t, ·) → δ₀` as `t ↓ 0` against integrable test functions
+    continuous at `0`. -/
+theorem q_gaussian_solves_q_heat_statement (q : ℝ) (hq : 0 < q) (n : ℕ) :
+    (∀ (t : ℝ) (x : EuclideanSpace ℝ (Fin n)), 0 < t →
+      deriv (fun s : ℝ => qGaussian q s n x) t =
+        (q ^ 2)⁻¹ * ∑ i : Fin n,
+          deriv (deriv (fun r : ℝ =>
+            qGaussian q t n (x + r • EuclideanSpace.single i (1 : ℝ)))) 0) ∧
+    (∀ t : ℝ, 0 < t → (∫ x : EuclideanSpace ℝ (Fin n), qGaussian q t n x) = 1 ∧
+      ∀ x : EuclideanSpace ℝ (Fin n), 0 < qGaussian q t n x) ∧
+    (∀ g : EuclideanSpace ℝ (Fin n) → ℝ, MeasureTheory.Integrable g → ContinuousAt g 0 →
+      Filter.Tendsto (fun t : ℝ => ∫ x, qGaussian q t n x * g x)
+        (nhdsWithin 0 (Set.Ioi 0)) (nhds (g 0))) :=
+  ⟨qGaussianSolvesQHeat q hq n,
+   fun t ht => qGaussian_integral_eq_one q t hq.ne' ht n,
+   fun _ hg h'g => qGaussian_tendsto_delta q hq.ne' n hg h'g⟩
 
 end
 

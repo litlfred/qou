@@ -18,7 +18,7 @@ export default conjecture({
     "prop:faddeev-kashaev-pentagon-quantum-plane",
     "lem:vhat-pair-commutation-trace",
     "prop:jet-tower-convergence",
-    "conj:descended-level-zero",
+    "prop:descended-level-zero",
   ],
   cites: ["kassel1995", "faddeev1994", "kashaev1997"],
   tracking: ["qou-m2tr", "qou-g30z"],

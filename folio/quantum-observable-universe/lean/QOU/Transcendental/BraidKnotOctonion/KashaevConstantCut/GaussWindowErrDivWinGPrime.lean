@@ -1,19 +1,19 @@
 import QOU.Transcendental.BraidKnotOctonion.KashaevConstantCut.BelowLe
+import QOU.Transcendental.BraidKnotOctonion.KashaevConstantCut
+import QOU.Core.KashaevSaddleFloor
+import QOU.Transcendental.BraidKnotOctonion.KashaevConstant
 
 /-!
-# `gaussWindowErr_div_winG'`
+# `KashaevConstantCut`, step 5 of 10: `gaussWindowErr_div_winG'`
 
-One link of `QOU.Transcendental.BraidKnotOctonion.KashaevConstantCut`:
-The 4₁ constant as an explicit per-level cut.
-Each module of `QOU/Transcendental/` carries one archimedean
-statement (`qou-lean-rules` §7e, owner 2026-12-04), so the file is a chain of modules;
-statement and proof are unchanged from the single-file version.
+Split from `QOU.Transcendental.BraidKnotOctonion.KashaevConstantCut` so that each module carries one archimedean step
+(owner card 2026-12-11, "Core moves, then split per precedent"; precedent PR c32c2d784).
+The file's overview is in `KashaevConstantCut.lean`, which holds step 1.
 
 Archimedean step: T2 gaussWindowErr_div_winG'
 -/
 
 namespace QOU.Knot.FigureEightVolume
-
 open Real Filter Topology
 
 /-- `E/G = X + e^{L²/a}·Y·s`. -/

@@ -1,4 +1,5 @@
-import QOU.Transcendental.BraidKnotOctonion.TwistFillingVolume.CurveVolumeEq
+import QOU.Transcendental.MassTheory.BlochWignerSymmetry
+import QOU.Core.WhiteheadDeformationCurve
 
 /-!
 # Volume along the Whitehead deformation curve: `V = 2D(z) + 2D(z − 1)`
@@ -23,29 +24,26 @@ the proofs here. Numerically `2D(1+w_n) + 2D(w_n)` matches SnapPy to 10 digits f
 -- Ref: [neumann-zagier1985] Neumann, Zagier, Topology 24 (1985) 307–332.
 -- Ref: [zagier1986] the Bloch–Wigner dilogarithm.
 
-Archimedean step: T3 curveVolume_eq_twistVolume
+Archimedean step: T3 D_z₃
 
-The earlier statements of this file are a chain of modules under
-`TwistFillingVolume/`, one archimedean statement each (`qou-lean-rules` §7e).
+The other archimedean statements of this file are one per module in the `TwistFillingVolume/` chain; import `QOU.Transcendental.BraidKnotOctonion.TwistFillingVolume.CurveVolumeEqTwistVolume` for all of them.
 -/
 
 set_option autoImplicit false
-
 namespace QOU.Transcendental.TwistFillingVolume
-
 open QOU.Archimedean QOU.Core.WhiteheadDeformationCurve BlochWignerLobachevsky
+
+/-- Total Bloch–Wigner volume of the four Whitehead tetrahedra at curve parameter `z`. -/
+noncomputable def curveVolume (z : ℂ) : ℝ :=
+  BlochWigner_lob z + BlochWigner_lob (z₂ z) + BlochWigner_lob (z₃ z) +
+    BlochWigner_lob (z₄ z)
+
+theorem D_z₃ (z : ℂ) (h0 : z ≠ 0) (h1 : z ≠ 1) :
+    BlochWigner_lob (z₃ z) = BlochWigner_lob z :=
+  BlochWigner_lob_mobius_cycle z h0 h1
 
 /-- Twist-knot volume in one variable: `V(w) = 2D(1 + w) + 2D(w)`. -/
 noncomputable def twistVolume (w : ℂ) : ℝ :=
   2 * BlochWigner_lob (1 + w) + 2 * BlochWigner_lob w
-
-theorem curveVolume_eq_twistVolume (w : ℂ) (h0 : w ≠ -1) (h1 : w ≠ 0) (h2 : w ≠ 1) :
-    curveVolume (1 + w) = twistVolume w := by
-  rw [curveVolume_eq (1 + w) (by intro h; apply h0; linear_combination h)
-    (by intro h; apply h1; linear_combination h)
-    (by intro h; apply h2; linear_combination h)]
-  unfold twistVolume
-  congr 2
-  ring_nf
 
 end QOU.Transcendental.TwistFillingVolume

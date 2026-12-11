@@ -11,7 +11,8 @@ export default conjecture({
   uses: [
     "conj:bond-order-eq-jet-degree",
     "prop:sw-period-residue-sum",
-    "prop:mi-sw-abelianisation",
+    "conj:mi-sw-abelianisation",
+    "conj:magic-A-binding-formula",
   ],
   tags: [
     "binding",

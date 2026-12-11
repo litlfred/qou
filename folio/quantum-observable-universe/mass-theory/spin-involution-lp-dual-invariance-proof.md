@@ -66,8 +66,8 @@ relate $\mathrm{LP}(\beta)$ to $\mathrm{LP}(\sigma(\beta))$.
 By Steps 2–4, $\mathrm{LP}(\beta)$ and $\mathrm{LP}(\sigma(\beta)^*)$
 have feasible sets in $\sigma$-bijection and the same
 $\sigma$-invariant cost; their primal optima coincide. By
-finite-dimensional LP strong duality (both programmes attain their
-primal optimum, so each has a dual optimum of the same value),
+linear-programming strong duality \cite{schrijver1986theory}
+(each is a finite linear program, and a finite primal optimum is attained by the dual with the same value),
 the dual optima coincide. In particular,
 
 $$

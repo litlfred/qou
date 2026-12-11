@@ -10,7 +10,7 @@ export default conjecture({
   },
   uses: [
     "conj:pentagon-uv-commutation",
-    "prop:q-rogers-pentagon-archimedean",
+    "conj:q-rogers-pentagon-archimedean",
     "conj:quantum-dilogarithm-stratified",
     "def:quantum-dilogarithm-disambiguation",
     "def:borromean-baryon",

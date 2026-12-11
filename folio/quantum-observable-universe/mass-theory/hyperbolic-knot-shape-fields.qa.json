@@ -1562,6 +1562,21 @@
       },
       {
         "field_hash": {
+          "md": "8842034da540",
+          "ts": "5fb1ec01ad81"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rv-vol4a-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:34:12.379Z",
+        "reviewed_sha": "51955dbf0c73e5d987b56e22501174a8d663541e",
+        "evidence": "Statement (every complex root t of P; shapes avoid 0,1; all edge equations; 4_1 both cusp equations) = lean/QOU/MassTheory/Backing/HyperbolicKnotShapeFields.lean hyperbolic_knot_shape_fields (GeneratedGluing minpolys match the table; triangulation ht carries ≠0,1; fig8_cusp gives both 4_1 cusp rows); compiled, axioms standard. Proof explains clearing denominators, divisibility by P at every root, 4_1 worked in full. Minimality/discriminants moved to rem:hyperbolic-knot-shape-field-degrees (I rechecked the mod-p irreducibility claims there)."
+      },
+      {
+        "field_hash": {
           "md": "473e5d9b2bf0",
           "ts": "271dad71eb0d",
           "lean": "88eb6e95657d",
@@ -1726,7 +1741,7 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T19:13:01.188Z",
+  "updated_at": "2026-12-11T15:34:12.379Z",
   "label": "prop:hyperbolic-knot-shape-fields",
   "kind": "proposition",
   "paths": {

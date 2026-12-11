@@ -1077,6 +1077,21 @@
         "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
         "severity": "major",
         "evidence": "lean/QOU/Confinement/demand_stability.lean:153-181: 2 of the 3 conclusion conjuncts of demand_stability are hypothesis fields of the instance-free class PeriodicTableDemandConjecture, restated unchanged (hypothesis assumes conclusion). Repoint lean.ref to shell_closed_iff_nfDemandMag_eq_zero (:75), and state clauses 1/3 as Lean defs rather than assumed conclusions."
+      },
+      {
+        "field_hash": {
+          "md": "65efeaac9a85",
+          "ts": "c69bf5575a64"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rv-vol56-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:36:54.496Z",
+        "reviewed_sha": "d5a90fb1ac3b0faa02ee9f77199ebc1284b137e1",
+        "evidence": "Proof explains clause 2 (sum of nonnegative max(-c_w,0) vanishes iff all c_w >= 0) and the one-channel comparison; old Dec-08 fail concerned the beta/AME material now in rem:demand-stability-beta-scaling."
       }
     ],
     "proof-no-conj-propagation-violation": [
@@ -1328,6 +1343,21 @@
         "reviewed_sha": "c61ec1d1366f43874b19102b0aed068eedaaa459",
         "severity": "minor",
         "evidence": "md:13 / proof md:1 clause 2 is claimed for 'every element of a Hecke algebra written in normal form' and any derived atom A(Z,N); Confinement/demand_stability.lean:54-58,131-135 fixes the normal form to Fin 6 -> R (the 6-word H_3 basis), a special case (Class B)."
+      },
+      {
+        "field_hash": {
+          "md": "65efeaac9a85",
+          "ts": "c69bf5575a64"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rv-vol56-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:36:53.904Z",
+        "reviewed_sha": "d5a90fb1ac3b0faa02ee9f77199ebc1284b137e1",
+        "evidence": "demand_stability_general (demand_stability.lean, new 1b): over any Fintype basis, shell-closed iff demand magnitude 0, and the one-channel comparison; clauses 1,3 are definitions as the statement says. Axioms standard."
       },
       {
         "field_hash": {
@@ -2603,6 +2633,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-08T00:52:07.767Z",
+  "updated_at": "2026-12-11T15:36:54.496Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

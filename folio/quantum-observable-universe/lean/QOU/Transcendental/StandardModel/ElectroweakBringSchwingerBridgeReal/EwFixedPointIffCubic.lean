@@ -42,7 +42,7 @@ theorem ewFixedPoint_iff_cubic (q α_v : ℝ) (hα : α_v ≠ 0) :
     rw [Ring.inverse_eq_inv', div_eq_mul_inv]
   have hc : ewFixedPointConst q = ewFixedPointConstP Real.pi q := by
     unfold ewFixedPointConst ewFixedPointConstP
-    rw [ewBringZeroMode_eq_one_div_pi, ewBringZeroModeP_eq_one_div_p Real.pi_ne_zero]
+    rw [ewBringZeroMode_eq_one_div_pi, (show ewBringZeroModeP Real.pi = 1 / Real.pi by rw [ewBringZeroModeP_eq_inverse _ (isUnit_iff_ne_zero.mpr two_ne_zero) (isUnit_iff_ne_zero.mpr three_ne_zero), Ring.inverse_eq_inv', one_div])]
   have h := ewFixedPoint_iff_cubicP Real.pi q α_v (isUnit_iff_ne_zero.mpr hα)
   unfold IsElectroweakVevFixedPointP ewFixedPointCubicP at h
   unfold IsElectroweakVevFixedPoint ewFixedPointCubic

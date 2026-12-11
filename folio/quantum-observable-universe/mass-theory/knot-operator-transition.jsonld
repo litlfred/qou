@@ -12,7 +12,7 @@
   ],
   "label": "prop:knot-operator-transition",
   "kind": "proposition",
-  "title": "Nucleon-addition operators: unknot at $A{=}3$, Hopf link at $A{=}4$",
+  "title": "Dominant normal-form terms of the nucleon-addition operators for $A \\le 3$",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-per-nucleon-channel-decomposition",
     "papers/quantum-observable-universe/blocks/rem-knot-particle-dictionary",
@@ -24,10 +24,8 @@
   ],
   "tags": [
     "knot-operator",
-    "hopf-link",
-    "unknot",
     "nucleon-addition",
-    "topology-transition",
+    "hecke-normal-form",
     "dominant-normal-form"
   ],
   "leanRef": "qou:QOU.MassTheory.Backing.KnotOperatorTransition.knot_operator_nf",

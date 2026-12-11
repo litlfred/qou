@@ -1,4 +1,6 @@
-import QOU.Transcendental.MathlibExt.Polylog.DilogBridge.PolylogTwoEqCLiTwo
+import QOU.Transcendental.MathlibExt.Polylog.Basic
+import QOU.Transcendental.MathlibExt.Polylog.Basic.RealPolylogLeZeta
+import QOU.Transcendental.QCalculus.ComplexDilogarithm
 
 /-!
 # Bridge: `polylog 2` is QOU's complex dilogarithm `cLiTwo`
@@ -8,16 +10,19 @@ import QOU.Transcendental.MathlibExt.Polylog.DilogBridge.PolylogTwoEqCLiTwo
 off the closed disc). Kept out of `Polylog/Basic.lean` so that file stays
 Mathlib-only.
 
-Archimedean step: T2 polylog_two_eq_cLiTwo'
+Archimedean step: T2 polylog_two_eq_cLiTwo
 
-The earlier statements of this file are a chain of modules under
-`DilogBridge/`, one archimedean statement each (`qou-lean-rules` §7e).
+The other archimedean statements of this file are one per module in the `DilogBridge/` chain; import `QOU.Transcendental.MathlibExt.Polylog.DilogBridge.PolylogTwoEqCLiTwoPrime` for all of them.
 -/
 
 namespace Polylog
 
-/-- `polylog 2` and `cLiTwo` are the same function. -/
-theorem polylog_two_eq_cLiTwo' : polylog 2 = QOU.MathlibExt.cLiTwo :=
-  funext polylog_two_eq_cLiTwo
+/-- `Li₂` from the general polylogarithm equals QOU's complex dilogarithm
+`cLiTwo`, at every `z ∈ ℂ` (in particular on the unit disc). -/
+theorem polylog_two_eq_cLiTwo (z : ℂ) : polylog 2 z = QOU.MathlibExt.cLiTwo z := by
+  rw [polylog, QOU.MathlibExt.cLiTwo]
+  refine tsum_congr fun n => ?_
+  push_cast
+  rfl
 
 end Polylog

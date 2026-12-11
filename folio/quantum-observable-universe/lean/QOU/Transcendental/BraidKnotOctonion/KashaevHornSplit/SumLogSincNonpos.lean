@@ -1,19 +1,19 @@
-import QOU.Transcendental.BraidKnotOctonion.KashaevHornSplit.LogKashaevProdHorn
+import QOU.Transcendental.BraidKnotOctonion.KashaevHornSplit
+import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeSaddle
+import QOU.Transcendental.BraidKnotOctonion.KashaevEndpointSplit
+import QOU.Transcendental.BraidKnotOctonion.LogSincNearZero
 
 /-!
-# `sum_logSinc_nonpos`
+# `KashaevHornSplit`, step 2 of 3: `sum_logSinc_nonpos`
 
-One link of `QOU.Transcendental.BraidKnotOctonion.KashaevHornSplit`:
-The "Gabriel's horn" reading of the endpoint split, and the closed-form area bound.
-Each module of `QOU/Transcendental/` carries one archimedean
-statement (`qou-lean-rules` §7e, owner 2026-12-04), so the file is a chain of modules;
-statement and proof are unchanged from the single-file version.
+Split from `QOU.Transcendental.BraidKnotOctonion.KashaevHornSplit` so that each module carries one archimedean step
+(owner card 2026-12-11, "Core moves, then split per precedent"; precedent PR c32c2d784).
+The file's overview is in `KashaevHornSplit.lean`, which holds step 1.
 
 Archimedean step: T2 sum_logSinc_nonpos
 -/
 
 namespace QOU.Knot.FigureEightVolume
-
 open Real Finset
 
 /-- The bulk (horn volume) part is nonpositive. -/

@@ -129,6 +129,21 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "Ref does not resolve; actual decl QOU.ParticleInteractions.operator_selection_lp is conditional on a Context class carrying feasibility of x* and the zero-gap identity (the conclusion). The 'optimal value identically zero whenever feasible' claim needs a feasible point with t.x = 0, which the proof assumes rather than proves; general LP strong duality and the n=3 six-vertex claim are not formalised. Partial Lean (weak duality, t.x >= 0, identity-row certificate) in Backing.OperatorSelectionLp."
+      },
+      {
+        "field_hash": {
+          "md": "54b92d802a42",
+          "ts": "366652b7265e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rv-vol4a-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:34:09.234Z",
+        "reviewed_sha": "51955dbf0c73e5d987b56e22501174a8d663541e",
+        "evidence": "Items 1-4 (operator-selection-lp.md:23-30) = the four conjuncts of lean/QOU/MassTheory/Backing/OperatorSelectionLp.lean operator_selection_lp_partial (ordered comm ring, hrow: G 0 j = t j = 'b_1 = 1', Feasible/DualFeasible match the primal/dual constraints incl. box); compiled, axioms standard. Proof explains identity-row certificate, weak duality term by term, item 4 via items 1-2. Zero-optimum existence, vertex count, strong duality moved to rem:operator-selection-lp-degeneracy."
       }
     ],
     "proof-statement-integrity": [
@@ -2586,6 +2601,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T18:46:07.302Z",
+  "updated_at": "2026-12-11T15:34:09.234Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

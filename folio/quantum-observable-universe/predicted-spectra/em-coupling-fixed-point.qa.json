@@ -80,6 +80,40 @@
         "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
         "evidence": "em-coupling-fixed-point.lean:174 alpha_em_is_fixed_point_root: under class AlphaEmFixedPointNormalization q α (fields alpha_pos : 0<α, b3_normalization : 1/α = T + αH(1-h²α) with T = q[9]_q[10]_q + 2/(3π), H=[2]_q/(8π), h=q-q⁻¹) proves alphaCubic q α = -h²Hα³+Hα²+Tα-1 = 0, via fixedPoint_iff_cubic (div_eq_iff + linear_combination, a genuine iff for α≠0). This matches md: assume the O(α²) normalization hypothesis (the fixed-point relation), conclude P(α)=0; the proof block argues the same clearing of 1/α and its converse. No measured value in the statement (CODATA field removed). lean-verify exit 0, sorry-free (after the Transcendental EmCouplingBringZeroModeReal oleans appeared in the cache; earlier a stale cached QOU.MassTheory.EmCouplingBringZeroMode olean made it fail, rebuilt fresh it checks).",
         "notes": "Minor, statement wording: the md asserts 'This is the archimedean image of a class in B3(C)' as if a fact; Lean's hypothesis carries only the fixed-point equation and α>0, so the B3 identification is an interpretive label of the assumed hypothesis. Phrase it as part of the assumption and state α>0 in the hypothesis, as the proof block already does."
+      },
+      {
+        "field_hash": {
+          "md": "af1a1dfafb3d",
+          "ts": "563bbe7b42e0",
+          "lean": "3af83391a0a6",
+          "lean_statement": "fbb40d2888a1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rv-vol4b-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:36:56.229Z",
+        "reviewed_sha": "41cc9b43670112ba20fd98288a4c64cacb690640",
+        "evidence": "em-coupling-fixed-point.lean:171 alpha_em_is_fixed_point_root: from class AlphaEmFixedPointNormalization (:151, fields alpha_pos and b3_normalization = fixed-point equation; the cubic is not a field) derives alphaCubic q alpha = 0 via fixedPoint_iff_cubic (:112). Statement unchanged; it names the normalisation hypothesis. The demoted conj:photon-ir-zero-mode-bring / conj:em-coupling-bring-zero-mode only motivate the constant T, which the statement writes out; caveat note added. Nit: Lean docstring :163 still calls 2/(3pi) 'the proved zero-mode'. lean-direct compiled 2026-12-11, #print axioms = propext, Classical.choice, Quot.sound (no sorryAx)"
+      },
+      {
+        "field_hash": {
+          "md": "af1a1dfafb3d",
+          "ts": "563bbe7b42e0",
+          "lean": "acfb94c1eabf",
+          "lean_statement": "fbb40d2888a1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rr-vol4b-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T16:26:52.303Z",
+        "reviewed_sha": "bab89a6701476f1c2df5e7379eae61d03b76262e",
+        "evidence": "Round 2: em-coupling-fixed-point.lean diff vs 01f39351f is docstrings/Ref comments only (2/(3pi) now called a constant whose zero-mode identification is conj:photon-ir-zero-mode-bring). Recompiled; alpha_em_is_fixed_point_root : [AlphaEmFixedPointNormalization q a] -> alphaCubic q a = 0, axioms propext, Classical.choice, Quot.sound. Statement/proof unchanged and still consistent."
       }
     ],
     "milnor-amalgamated-flow": [],
@@ -2040,6 +2074,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T23:37:26.973Z",
+  "updated_at": "2026-12-11T16:26:52.303Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

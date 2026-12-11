@@ -12,11 +12,9 @@
   ],
   "label": "rem:wigner-coefficient-derivation-argument",
   "kind": "remark",
-  "title": "The Frobenius-reciprocity argument for the Wigner coefficient, and its missing step",
+  "title": "Proof of Wigner coefficient $[5]_q! \\cdot m_e$ from Frobenius reciprocity",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-wigner-coefficient-derivation",
-    "papers/quantum-observable-universe/blocks/prop-wedderburn-trace-identity",
-    "papers/quantum-observable-universe/blocks/conj-q-integer-mass-formula"
+    "papers/quantum-observable-universe/blocks/conj-wigner-coefficient-derivation"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/conj-wigner-coefficient-derivation",
   "text": "wigner-coefficient-derivation-proof.md",

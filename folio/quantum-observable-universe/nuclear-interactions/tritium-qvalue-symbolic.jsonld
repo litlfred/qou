@@ -15,7 +15,8 @@
   "title": "Symbolic Q-value for tritium beta decay",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-branching-qvalue-factorization",
-    "papers/quantum-observable-universe/blocks/def-spectator-normalization"
+    "papers/quantum-observable-universe/blocks/def-spectator-normalization",
+    "papers/quantum-observable-universe/blocks/rem-positron-correction"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-tritium-qvalue-symbolic"
@@ -27,7 +28,8 @@
     "closed-form",
     "beta-decay"
   ],
-  "leanRef": "qou:QOU.Confinement.tritium_qvalue_symbolic",
+  "leanRef": "qou:QOU.Nuclear.TritiumQvalueSymbolic.tritium_qvalue_symbolic_package",
   "text": "tritium-qvalue-symbolic.md",
+  "leanSource": "tritium-qvalue-symbolic.lean",
   "provenance": "authored"
 }

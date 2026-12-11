@@ -1,25 +1,20 @@
-import QOU.Transcendental.Zeta.ArchimedeanGammaCut.LogGammaMemBrackets
+import QOU.Transcendental.Zeta.ArchimedeanGammaCut
+import QOU.Core.BracketCut
+import Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup
 
 /-!
-# `logGamma_mem_gammaCut`
+# `ArchimedeanGammaCut`, step 2 of 3: `logGamma_mem_gammaCut`
 
-One link of `QOU.Transcendental.Zeta.ArchimedeanGammaCut`:
-The archimedean half of `ζ`, primitive T1: `log Γ` at a non-integer index as a located cut.
-Each module of `QOU/Transcendental/` carries one archimedean
-statement (`qou-lean-rules` §7e, owner 2026-12-04), so the file is a chain of modules;
-statement and proof are unchanged from the single-file version.
+Split from `QOU.Transcendental.Zeta.ArchimedeanGammaCut` so that each module carries one archimedean step
+(owner card 2026-12-11, "Core moves, then split per precedent"; precedent PR c32c2d784).
+The file's overview is in `ArchimedeanGammaCut.lean`, which holds step 1.
 
 Archimedean step: T1 logGamma_mem_gammaCut
 -/
 
 namespace QOU.Transcendental.Zeta.ArchimedeanGammaCut
-
 open QOU.Core.LawvereCut QOU.Core.BracketCut
 open Real
-
-/-- The Gauss/Bohr–Mollerup cut of `log Γ(x)`. -/
-noncomputable def gammaCut {x : ℝ} (hx : 0 < x) (hx1 : x ≤ 1) : Cut ℝ :=
-  bracketCut (gammaLo x) (gammaHi x) (bracket_ev_of_mem (logGamma_mem_brackets hx hx1))
 
 /-- **T1, the archimedean step**: `log Γ(x)` is contained in the cut. -/
 theorem logGamma_mem_gammaCut {x : ℝ} (hx : 0 < x) (hx1 : x ≤ 1) :

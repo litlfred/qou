@@ -5,9 +5,6 @@ import QOU.Transcendental.FormalGroups.GmPeriod
 import QOU.GaussManin.TateCurveCusp
 import QOU.Core.LegendreNodalFibre
 import QOU.Core.PeriodPhaseAlgebra
-import QOU.Transcendental.MassTheory.PhiKohnoNormalisation.HasDerivAtLegendreXC
-import QOU.Transcendental.MassTheory.PhiKohnoNormalisation.LegendreFormEqOnCircle
-import QOU.Transcendental.MassTheory.PhiKohnoNormalisation.LegendrePeriodEq
 
 /-!
 # Φ, germ route: the Kohno form `dx/y` and `dq/q` have the same vanishing period, up to `1/√(−1)`
@@ -65,27 +62,61 @@ Analytic (over `ℂ`):
 --   connected with Gal(Q̄/Q), Leningrad Math. J. 2 (1991) 829–860 (KZ with `ħ/(2πi)`).
 No measured value enters.
 
-Archimedean step: T3 invariantPeriod_eq
+Archimedean step: T1 hasDerivAt_legendreXC
 
-The earlier statements of this file are a chain of modules under
-`PhiKohnoNormalisation/`, one archimedean statement each (`qou-lean-rules` §7e).
+The other archimedean statements of this file are one per module in the `PhiKohnoNormalisation/` chain; import `QOU.Transcendental.MassTheory.PhiKohnoNormalisation.InvariantPeriodEq` for all of them.
 -/
 
 set_option autoImplicit false
-
 namespace QOU.Archimedean
 namespace PhiKohnoNormalisation
-
-/-! ## Algebra: the Legendre nodal fibre is `G_m`, and `dx/y = ε⁻¹ dt/t` -/
-
-
-
-/-! ## Analysis: the vanishing period of `dx/y` -/
-
 section Analysis
-
 open Complex Real
 open QOU.Transcendental.FormalGroups.GmPeriod
+
+/-- **`x′` is the derivative of `x`** (away from the pole `t = 1`). -/
+theorem hasDerivAt_legendreXC (t : ℂ) (ht : t ≠ 1) :
+    HasDerivAt legendreXC (legendreXDerivC t) t := by
+  have h1 : (1 - t) ≠ 0 := sub_ne_zero.mpr (Ne.symm ht)
+  have hN : HasDerivAt (fun s : ℂ => -4 * s) (-4 * 1) t := (hasDerivAt_id t).const_mul (-4)
+  have hD : HasDerivAt (fun s : ℂ => (1 - s) ^ 2) (2 * (1 - t) ^ 1 * (0 - 1)) t :=
+    ((hasDerivAt_const t (1 : ℂ)).sub (hasDerivAt_id t)).pow 2 |>.congr_deriv (by simp)
+  have hq := hN.div hD (pow_ne_zero 2 h1)
+  unfold legendreXC legendreXDerivC
+  convert hq using 1
+  field_simp
+  ring
+
+/-- **Pointwise on the vanishing cycle:** on `|t| = ½`, `x′(t)/y(t) = ε⁻¹ · t⁻¹`. -/
+theorem legendreForm_eq_on_circle (ε : ℂ) (hε : ε ≠ 0) (z : ℂ)
+    (hz : z ∈ Metric.sphere (0 : ℂ) (1 / 2)) :
+    legendreXDerivC z / legendreYC ε z = ε⁻¹ * z⁻¹ := by
+  have hn : ‖z‖ = 1 / 2 := by simpa using hz
+  have hz0 : z ≠ 0 := by rintro rfl; norm_num at hn
+  have hz1 : (1 : ℂ) - z ≠ 0 := by
+    intro h; have : z = 1 := by linear_combination -h
+    rw [this] at hn; norm_num at hn
+  have hz2 : (1 : ℂ) + z ≠ 0 := by
+    intro h; have : z = -1 := by linear_combination h
+    rw [this] at hn; norm_num at hn
+  unfold legendreXDerivC legendreYC
+  field_simp
+
+/-- The vanishing period of the Kohno/Legendre `α = ½` form `dx/y` on the branch `ε`. -/
+noncomputable def legendrePeriod (ε : ℂ) : ℂ :=
+  ∮ z in C(0, 1 / 2), legendreXDerivC z / legendreYC ε z
+
+/-- **`∮ dx/y = 2πi/ε`** (Clemens: `2πi` times the residue `1/√(−1)`). -/
+theorem legendrePeriod_eq (ε : ℂ) (hε : ε ≠ 0) : legendrePeriod ε = 2 * π * I / ε := by
+  have hc : legendrePeriod ε = ∮ z in C(0, 1 / 2), ε⁻¹ * z⁻¹ := by
+    apply circleIntegral.integral_congr (by norm_num)
+    intro z hz
+    exact legendreForm_eq_on_circle ε hε z hz
+  have h0 := circleIntegral.integral_sub_inv_of_mem_ball (c := 0) (w := 0) (R := 1 / 2)
+    (by simp)
+  simp only [sub_zero] at h0
+  rw [hc, circleIntegral.integral_const_mul, h0]
+  field_simp
 
 /-- **`∮ dx/y = ε⁻¹ · ∮_{|q|=1} dq/q`.** The two forms have the same period up to the factor
 `1/√(−1)`. -/
@@ -105,27 +136,9 @@ theorem legendrePeriod_ne_gm (ε : ℂ) (hε : ε ^ 2 = -1) :
 noncomputable def invariantPeriod (ε : ℂ) : ℂ :=
   ∮ z in C(0, 1 / 2), legendreXDerivC z / (2 * legendreYC ε z)
 
-/-- **`∮ dx/(2y) = πi/ε`**: half the `dx/y` period. -/
-theorem invariantPeriod_eq (ε : ℂ) (hε : ε ≠ 0) : invariantPeriod ε = π * I / ε := by
-  have hc : invariantPeriod ε = ∮ z in C(0, 1 / 2), (1 / 2 : ℂ) *
-      (legendreXDerivC z / legendreYC ε z) := by
-    apply circleIntegral.integral_congr (by norm_num)
-    intro z _
-    simp only
-    ring
-  rw [hc, circleIntegral.integral_const_mul]
-  change (1 / 2 : ℂ) * legendrePeriod ε = _
-  rw [legendrePeriod_eq ε hε]; ring
-
 /-- The total `dx/y` period of `g` vanishing cycles (each a node of the Legendre type). -/
 noncomputable def kohnoPeriodSum (ε : ℂ) (g : ℕ) : ℂ := ∑ _j : Fin g, legendrePeriod ε
 
-/-! The norm laws (`‖∮ dx/y‖ = 2π`, `‖∮ dx/(2y)‖ = π`, the branch values `±2π`, the total over `g`
-cycles `π·b₁`, equality of norms with `dq/q`) and the `ħ = 1/(2πi)` normalisation are the
-Core lemmas of `QOU.Core.PeriodPhaseAlgebra` applied to `legendrePeriod_eq`, `invariantPeriod_eq`
-and `gm_period`: the only `π` is in those period identities. -/
-
 end Analysis
-
 end PhiKohnoNormalisation
 end QOU.Archimedean

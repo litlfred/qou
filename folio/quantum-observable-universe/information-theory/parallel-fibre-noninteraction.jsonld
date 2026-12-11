@@ -23,7 +23,7 @@
     "split-link",
     "commutative-monoid"
   ],
-  "leanRef": "qou:QOU.Information.OneDimChannel.parallel_commMonoid_laws",
+  "leanRef": "qou:QOU.Information.OneDimChannel.parallel_fibre_noninteraction_statement",
   "text": "parallel-fibre-noninteraction.md",
   "provenance": "authored"
 }

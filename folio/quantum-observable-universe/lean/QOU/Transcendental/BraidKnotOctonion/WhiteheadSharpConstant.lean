@@ -1,3 +1,6 @@
+import QOU.Transcendental.BraidKnotOctonion.WhiteheadChainVolume
+import QOU.Transcendental.MathlibExt.RootsOfUnityProduct
+
 /-
   WHY THE WHITEHEAD SUM HAS NO POWER OF `N` IN FRONT — the exact half-product.
 
@@ -23,29 +26,59 @@
   exact half-product is proved here.
 
   Archimedean (ℝ).
+
+Archimedean step: T3 whiteheadDen_sq
+
+The other archimedean statements of this file are one per module in the `WhiteheadSharpConstant/` chain; import `QOU.Transcendental.BraidKnotOctonion.WhiteheadSharpConstant.WhiteheadKashaevEqSqrtMulSumQbinomSq` for all of them.
 -/
-import QOU.Transcendental.BraidKnotOctonion.WhiteheadSharpConstant.WhiteheadTermEqSqrtMulQbinomSq
 
-/-!
-# WhiteheadSharpConstant
-
-Archimedean step: T2 whiteheadKashaev_eq_sqrt_mul_sum_qbinom_sq
-
-The earlier statements of this file are a chain of modules under
-`WhiteheadSharpConstant/`, one archimedean statement each (`qou-lean-rules` §7e).
--/
 namespace QOU.Knot.FigureEightVolume
-
 open Real
 
-/-- The Whitehead-chain sum in `U_q(su₂)` form:
-`P_M = √N · Σ_{k=0}^{M} [k+M choose M]_q²`, `N = 2M + 1`. -/
-theorem whiteheadKashaev_eq_sqrt_mul_sum_qbinom_sq (M : ℕ) :
-    whiteheadKashaev (2 * M + 1) M
-      = Real.sqrt ((2 * M + 1 : ℕ) : ℝ)
-        * ∑ k ∈ Finset.range (M + 1), whiteheadQBinom (2 * M + 1) M k ^ 2 := by
-  unfold whiteheadKashaev
-  rw [Finset.mul_sum]
-  exact Finset.sum_congr rfl fun k _ => whiteheadTerm_eq_sqrt_mul_qbinom_sq M k
+/-- **The half-product squares to `N`.** For `N = 2M + 1`,
+`(∏_{j=1}^{M} 2 sin(jπ/N))² = N`. -/
+theorem whiteheadDen_sq (M : ℕ) :
+    whiteheadDen (2 * M + 1) M ^ 2 = ((2 * M + 1 : ℕ) : ℝ) := by
+  set N := 2 * M + 1 with hNdef
+  have hN : N ≠ 0 := by omega
+  have hNpos : (0:ℝ) < N := by exact_mod_cast Nat.pos_of_ne_zero hN
+  have hfull := MathlibExt.prod_two_sin_pi_div N hN
+  have hsplit := Finset.prod_Ico_consecutive
+    (fun j : ℕ => 2 * Real.sin ((j : ℝ) * Real.pi / N)) (show 1 ≤ M + 1 by omega)
+    (show M + 1 ≤ N by omega)
+  have hlow : ∏ j ∈ Finset.Ico 1 (M + 1), (2 * Real.sin ((j : ℝ) * Real.pi / N))
+      = whiteheadDen N M := by
+    unfold whiteheadDen
+    rw [show Finset.Ico 1 (M + 1) = Finset.Icc 1 M from rfl]
+    refine Finset.prod_congr rfl fun j _ => ?_
+    rw [mul_div_assoc]
+  have hhigh : ∏ j ∈ Finset.Ico (M + 1) N, (2 * Real.sin ((j : ℝ) * Real.pi / N))
+      = whiteheadDen N M := by
+    rw [← hlow]
+    refine Finset.prod_nbij' (fun j => N - j) (fun j => N - j) ?_ ?_ ?_ ?_ ?_
+    · intro j hj; simp only [Finset.mem_Ico] at hj ⊢; omega
+    · intro j hj; simp only [Finset.mem_Ico] at hj ⊢; omega
+    · intro j hj; simp only [Finset.mem_Ico] at hj; dsimp only; omega
+    · intro j hj; simp only [Finset.mem_Ico] at hj; dsimp only; omega
+    · intro j hj
+      simp only [Finset.mem_Ico] at hj
+      have hcast : ((N - j : ℕ) : ℝ) = (N : ℝ) - j := by
+        rw [Nat.cast_sub (by omega)]
+      rw [hcast]
+      have harg : ((N : ℝ) - j) * Real.pi / N = Real.pi - (j : ℝ) * Real.pi / N := by
+        field_simp
+      rw [harg, Real.sin_pi_sub]
+  rw [hlow, hhigh] at hsplit
+  rw [sq, hsplit, hfull]
+
+/-! ## The `U_q(su₂)` form: each term is `√N` times a squared quantum binomial -/
+
+/-- The quantum binomial `[k+M choose M]_q` at `q = e^{iπ/N}`, written with the
+balanced quantum integers `[j] = sin(jπ/N)/sin(π/N)`; the common factor
+`2 sin(π/N)` cancels in the ratio, leaving
+`∏_{j=k+1}^{k+M} 2 sin(jπ/N) / ∏_{j=1}^{M} 2 sin(jπ/N)`. -/
+noncomputable def whiteheadQBinom (N M k : ℕ) : ℝ :=
+  (∏ j ∈ Finset.Icc (k + 1) (k + M), (2 * Real.sin ((j : ℝ) * (π / N))))
+    / whiteheadDen N M
 
 end QOU.Knot.FigureEightVolume

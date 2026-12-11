@@ -1,8 +1,6 @@
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Analysis.Normed.Group.InfiniteSum
 import QOU.Core.CutLimit
-import QOU.Transcendental.Core.GeometricSeriesLocatedCut.SummableOfAbsLeGeometric
-import QOU.Transcendental.Core.GeometricSeriesLocatedCut.AbsPartialSubTsumLeGeometric
 
 /-!
 # Geometrically dominated series as located cuts, with an explicit rate
@@ -24,19 +22,22 @@ The same argument as `QOU.Transcendental.JacobiThetaLocatedCut` (there over `ℂ
 stated once for real one-sided series so that each transcendental quantity defined by such
 a series is routed by one line. No `[Coev E]`, no `axiom`, no empirical value.
 
-Archimedean step: T2 convergesTo_tsum_of_abs_le_geometric
+Archimedean step: T2 summable_of_abs_le_geometric
 
-The earlier statements of this file are a chain of modules under
-`GeometricSeriesLocatedCut/`, one archimedean statement each (`qou-lean-rules` §7e).
+The other archimedean statements of this file are one per module in the `GeometricSeriesLocatedCut/` chain; import `QOU.Transcendental.Core.GeometricSeriesLocatedCut.ConvergesToTsumOfAbsLeGeometric` for all of them.
 -/
 
 set_option autoImplicit false
-
 namespace QOU.Transcendental.GeometricSeriesLocatedCut
-
 open QOU.Core.CutLimit
-
 variable {f : ℕ → ℝ} {C r : ℝ}
+
+/-- A series dominated by `C·r^m`, `0 ≤ r < 1`, is summable. -/
+theorem summable_of_abs_le_geometric (hr0 : 0 ≤ r) (hr : r < 1)
+    (h : ∀ m : ℕ, |f m| ≤ C * r ^ m) : Summable f :=
+  Summable.of_norm (Summable.of_nonneg_of_le (fun _ => norm_nonneg _)
+    (fun m => by rw [Real.norm_eq_abs]; exact h m)
+    ((summable_geometric_of_lt_one hr0 hr).mul_left C))
 
 /-- **From a geometric rate to the located cut.** A sequence within `C·rⁿ` of `L`,
 `0 ≤ r < 1`, converges to `L` as a located cut. -/
@@ -56,13 +57,5 @@ theorem convergesTo_of_geometric_rate {s : ℕ → ℝ} {L : ℝ} (hr0 : 0 ≤ r
     rw [lt_div_iff₀ (by positivity)] at hN
     linarith [mul_comm (r ^ N) (|C| + 1)]
   exact lt_of_le_of_lt ((h n).trans hC) hlt
-
-/-- **A geometrically dominated series is a located cut.** The sequence cut of the
-partial sums is located and contains the sum, by the rate `C·rⁿ/(1 − r)`. -/
-theorem convergesTo_tsum_of_abs_le_geometric (hr0 : 0 ≤ r) (hr : r < 1)
-    (h : ∀ m : ℕ, |f m| ≤ C * r ^ m) :
-    ConvergesTo (fun n => ∑ k ∈ Finset.range n, f k) (∑' k, f k) :=
-  convergesTo_of_geometric_rate (C := C / (1 - r)) hr0 hr fun n =>
-    (abs_partial_sub_tsum_le_geometric hr0 hr h n).trans (le_of_eq (by ring))
 
 end QOU.Transcendental.GeometricSeriesLocatedCut

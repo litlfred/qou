@@ -27,7 +27,7 @@
     "jet",
     "tangent-space"
   ],
-  "leanRef": "qou:QOU.PhotonJet.photon_augmentation_jet",
+  "leanRef": "qou:QOU.PhotonJet.photon_augmentation_jet_statement",
   "text": "photon-augmentation-jet.md",
   "provenance": "authored"
 }

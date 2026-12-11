@@ -1,18 +1,18 @@
 import QOU.Transcendental.BraidKnotOctonion.KashaevLevelCut.LevelLeTwoPiLogKashaev
+import QOU.Transcendental.BraidKnotOctonion.KashaevLevelCut
+import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeSqueeze
 
 /-!
-# `vol41_mem_level_cut`
+# `KashaevLevelCut`, step 5 of 6: `vol41_mem_level_cut`
 
-One link of `QOU.Transcendental.BraidKnotOctonion.KashaevLevelCut`:
-KashaevLevelCut.
-Each module of `QOU/Transcendental/` carries one archimedean
-statement (`qou-lean-rules` §7e, owner 2026-12-04), so the file is a chain of modules;
-statement and proof are unchanged from the single-file version.
+Split from `QOU.Transcendental.BraidKnotOctonion.KashaevLevelCut` so that each module carries one archimedean step
+(owner card 2026-12-11, "Core moves, then split per precedent"; precedent PR c32c2d784).
+The file's overview is in `KashaevLevelCut.lean`, which holds step 1.
 
 Archimedean step: T2 vol41_mem_level_cut
 -/
-namespace QOU.Knot.FigureEightVolume
 
+namespace QOU.Knot.FigureEightVolume
 open Real
 
 /-- **`Vol(4₁)` as the level-`N` cut `{L_N | R_N}`.**  Both options are explicit

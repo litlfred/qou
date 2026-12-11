@@ -26,7 +26,7 @@
     "representation-theory",
     "quotients"
   ],
-  "leanRef": "qou:QOU.Brings.OrbifoldSignaturesBlock.orbifold_signatures_block",
+  "leanRef": "qou:QOU.Brings.OrbifoldSignatures.orbifold_signatures_statement",
   "text": "bring-orbifold-signatures.md",
   "provenance": "authored"
 }

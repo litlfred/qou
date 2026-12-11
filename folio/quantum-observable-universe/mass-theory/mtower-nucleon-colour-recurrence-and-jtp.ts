@@ -3,10 +3,10 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:mtower-nucleon-colour-recurrence-and-jtp",
   title:
-    "Symbolic nucleon coloured Jones polynomials, $q$-Askey degree-span obstructions, and $q$-holonomic recurrence bounds",
+    "Colour-tower recurrences and the $q$-Askey degree-span obstruction for the nucleon coloured Jones polynomials",
   lean: {
-    ref: "qou:QOU.MassTheory.MTower.NucleonColourTowerRecurrence.mtower_nucleon_colour_recurrence_and_jtp",
-    validation: "validated",
+    ref: "qou:QOU.MassTheory.MTower.NucleonColourTowerRecurrence.nucleon_colour_recurrence_items",
+    validation: "not_checked",
   },
   computation: {
     engine: "mpmath",
@@ -31,6 +31,11 @@ export default proposition({
   tags: ["mass-tower", "coloured-jones", "q-holonomic", "q-bessel", "little-q-jacobi"],
   authorNotes: [
     { kind: "note", date: "2026-12-11", body: "Formalised (owner ruling 2026-12-11, formalise now). The colour-one polynomials of item 2 were previously stated polynomials. They are now computed in Lean from the braid words: `closureJones3` is the framing-corrected quantum trace $q^{-2\\,\\mathrm{wr}}([4]q^{\\mathrm{wr}} + [2]\\,\\mathrm{tr}\\,\\rho(\\beta))$ over the two $U_q(\\mathfrak{sl}_2)$ channels of $V^{\\otimes 3}$. The Lean proves the braid, inverse and Hecke relations of $\\rho$ and conjugation invariance. `clearedJ1Word{A,B,C,D,F}_eq_closure` compute $q^{18}J_1(w)$ for the five eleven-letter words. The block theorem `mtower_nucleon_colour_recurrence_and_jtp` collects items 1 to 3. Not formalised: (i) the agreement of this trace with the Markov trace across strand numbers, which makes it a link invariant (cited to Jones 1987); (ii) $J_k$ of the closures for $k \\ge 2$ and the extreme-degree laws, which item 3 takes as hypotheses. Both are tracked in bean qou-faxu. The final paragraph (exact reconstruction for $k \\le 6$, annihilator searches) is computation and citation, as before. `nucleon_not_qAskey_or_torus_span` and the other earlier declarations are kept." },
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Result-completeness drain (owner standing rule 2026-12-11, rules 3 and 4): narrowed to the proved items. Former item 2 (the colour-one polynomials of the five closures, which Lean only writes down as definitions) and the closing paragraph (NTT reconstruction, Garoufalidis-Le, order bounds, the $q_0$ ratio statements) moved to `rem:mtower-nucleon-colour-symbolic-data`; former item 3 is now item 2, with the comparison stated as 'unequal to every integer at most 6'. `lean.ref` moved from `nucleon_not_qAskey_or_torus_span` (item 3 only) to the bundle `nucleon_colour_recurrence_items` in the sibling `.lean`, which states items 1 and 2.",
+    },
     {
       kind: "status",
       date: "2026-12-02",

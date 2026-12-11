@@ -1,4 +1,4 @@
-Throughout, $\Gamma(U, A_k)$ is a module over $\mathcal{O}(U)$ and $\Gamma(U, A_0) \subseteq \Gamma(U, A_k)$ is an $\mathcal{O}(U)$-submodule; this is the structure presupposed by the expression $\lambda A_0$ in the statement.
+By hypothesis $\Gamma(U, A_k)$ is a module over $\mathcal{O}(U)$ and $\Gamma(U, A_0) \subseteq \Gamma(U, A_k)$ is an $\mathcal{O}(U)$-submodule; this is the structure that gives the expression $\lambda A_0$ in the statement a meaning.
 
 The whole argument is that a unit generates the unit ideal, and the unit ideal acts on a submodule as the identity; nothing about the horizon beyond its being cut out by an ideal is used.
 

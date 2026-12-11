@@ -1288,6 +1288,21 @@
         "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
         "severity": "major",
         "evidence": "Partial. lean.ref QOU.Observations.AlgebraicGnsEmbedding.markov_gns_null_ideal proves, for any positive tracial real functional on a star-algebra, that the null set is closed under addition and under left and right multiplication: the 'N is an ideal' step of the GNS paragraph. Not formalised: the Ocneanu/Jones-Markov trace on the Hecke tower, its positivity at z = q^3/(q^2+1) (TL factorisation, delta = [2]_q >= 2), the Hilbert completion, boundedness of left multiplication and faithfulness on the quotient. A full formalisation is large; left as a gap."
+      },
+      {
+        "field_hash": {
+          "md": "778328491f9c",
+          "ts": "1cdd1cbe2986"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rv-vol4b-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:36:30.252Z",
+        "reviewed_sha": "41cc9b43670112ba20fd98288a4c64cacb690640",
+        "evidence": "AlgebraicGnsEmbedding.lean:219 algebraic_gns_construction: for tr real-linear with hpos (tr(x*x)>=0), hcyc (tracial) and hherm (tr(x*) = tr x), null set is a two-sided ideal, form well defined and definite, action descends, is a *-action and is faithful mod N. Statement now states (P) positivity+hermitian as hypothesis and claims exactly these, with completion/positivity source moved to rem:algebraic-gns-completion. Proof .md walks the Cauchy-Schwarz argument per clause. lean-direct compiled 2026-12-11, #print axioms = propext, Classical.choice, Quot.sound (no sorryAx)"
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1577,6 +1592,21 @@
         "reviewed_at": "2026-11-24T09:18:02.135Z",
         "reviewed_tree": "56ed367f0de87ab064bc798e7ff0147e3d938bb8",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "778328491f9c",
+          "ts": "1cdd1cbe2986"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rv-vol4b-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:36:30.899Z",
+        "reviewed_sha": "41cc9b43670112ba20fd98288a4c64cacb690640",
+        "evidence": "The 2026-07-07 fail (local/qa-agent-drain) predates the current Lean: lean.ref algebraic_gns_construction (AlgebraicGnsEmbedding.lean:219) proves the ideal, form, action and faithfulness clauses from hypotheses that are not the conclusion; the self-assuming projections were removed (file note at :242)."
       }
     ],
     "da-circular": [
@@ -2965,6 +2995,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T18:40:28.929Z",
+  "updated_at": "2026-12-11T15:36:30.899Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

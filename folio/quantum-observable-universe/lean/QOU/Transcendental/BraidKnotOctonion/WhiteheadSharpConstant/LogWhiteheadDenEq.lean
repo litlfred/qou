@@ -1,18 +1,19 @@
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadSharpConstant.WhiteheadDenEqSqrt
+import QOU.Transcendental.BraidKnotOctonion.WhiteheadSharpConstant
+import QOU.Transcendental.BraidKnotOctonion.WhiteheadChainVolume
+import QOU.Transcendental.MathlibExt.RootsOfUnityProduct
 
 /-!
-# `log_whiteheadDen_eq`
+# `WhiteheadSharpConstant`, step 3 of 5: `log_whiteheadDen_eq`
 
-One link of `QOU.Transcendental.BraidKnotOctonion.WhiteheadSharpConstant`:
-WhiteheadSharpConstant.
-Each module of `QOU/Transcendental/` carries one archimedean
-statement (`qou-lean-rules` §7e, owner 2026-12-04), so the file is a chain of modules;
-statement and proof are unchanged from the single-file version.
+Split from `QOU.Transcendental.BraidKnotOctonion.WhiteheadSharpConstant` so that each module carries one archimedean step
+(owner card 2026-12-11, "Core moves, then split per precedent"; precedent PR c32c2d784).
+The file's overview is in `WhiteheadSharpConstant.lean`, which holds step 1.
 
 Archimedean step: T2 log_whiteheadDen_eq
 -/
-namespace QOU.Knot.FigureEightVolume
 
+namespace QOU.Knot.FigureEightVolume
 open Real
 
 /-- The term-log identity with the exact constant:
@@ -20,7 +21,5 @@ open Real
 theorem log_whiteheadDen_eq (M : ℕ) :
     Real.log (whiteheadDen (2 * M + 1) M) = Real.log ((2 * M + 1 : ℕ) : ℝ) / 2 := by
   rw [whiteheadDen_eq_sqrt, Real.log_sqrt (by positivity)]
-
-/-! ## The `U_q(su₂)` form: each term is `√N` times a squared quantum binomial -/
 
 end QOU.Knot.FigureEightVolume

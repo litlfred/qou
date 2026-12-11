@@ -1,18 +1,18 @@
 import QOU.Transcendental.BraidKnotOctonion.KashaevLevelCut.SaddleGridMem
+import QOU.Transcendental.BraidKnotOctonion.KashaevLevelCut
+import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeSqueeze
 
 /-!
-# `clausen_le_near_saddle`
+# `KashaevLevelCut`, step 3 of 6: `clausen_le_near_saddle`
 
-One link of `QOU.Transcendental.BraidKnotOctonion.KashaevLevelCut`:
-KashaevLevelCut.
-Each module of `QOU/Transcendental/` carries one archimedean
-statement (`qou-lean-rules` §7e, owner 2026-12-04), so the file is a chain of modules;
-statement and proof are unchanged from the single-file version.
+Split from `QOU.Transcendental.BraidKnotOctonion.KashaevLevelCut` so that each module carries one archimedean step
+(owner card 2026-12-11, "Core moves, then split per precedent"; precedent PR c32c2d784).
+The file's overview is in `KashaevLevelCut.lean`, which holds step 1.
 
 Archimedean step: T2 clausen_le_near_saddle
 -/
-namespace QOU.Knot.FigureEightVolume
 
+namespace QOU.Knot.FigureEightVolume
 open Real
 
 /-- **Clausen near its minimum, one-sided and explicit.**  For

@@ -15,17 +15,22 @@
   "title": "Descartes theorem",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-brings-is-qou",
+    "papers/quantum-observable-universe/blocks/rem-brings-is-qou-passage",
     "papers/quantum-observable-universe/blocks/prop-genus-maximal-descent"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-descartes"
+  ],
+  "cites": [
+    "references/riera-rodriguez-1992",
+    "references/edge1978"
   ],
   "tags": [
     "archimedean-universe",
     "terminal-object",
     "brings-surface"
   ],
-  "leanRef": "qou:QOU.BringsSurface.DescartesRigidity.descartes_rigidity",
+  "leanRef": "qou:QOU.Archimedean.descartes_elementary_steps",
   "text": "descartes.md",
   "leanSource": "descartes.lean",
   "provenance": "authored"

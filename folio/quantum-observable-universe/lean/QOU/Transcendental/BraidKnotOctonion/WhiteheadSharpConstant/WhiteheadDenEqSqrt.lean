@@ -1,18 +1,18 @@
-import QOU.Transcendental.BraidKnotOctonion.WhiteheadSharpConstant.WhiteheadDenSq
+import QOU.Transcendental.BraidKnotOctonion.WhiteheadSharpConstant
+import QOU.Transcendental.BraidKnotOctonion.WhiteheadChainVolume
+import QOU.Transcendental.MathlibExt.RootsOfUnityProduct
 
 /-!
-# `whiteheadDen_eq_sqrt`
+# `WhiteheadSharpConstant`, step 2 of 5: `whiteheadDen_eq_sqrt`
 
-One link of `QOU.Transcendental.BraidKnotOctonion.WhiteheadSharpConstant`:
-WhiteheadSharpConstant.
-Each module of `QOU/Transcendental/` carries one archimedean
-statement (`qou-lean-rules` §7e, owner 2026-12-04), so the file is a chain of modules;
-statement and proof are unchanged from the single-file version.
+Split from `QOU.Transcendental.BraidKnotOctonion.WhiteheadSharpConstant` so that each module carries one archimedean step
+(owner card 2026-12-11, "Core moves, then split per precedent"; precedent PR c32c2d784).
+The file's overview is in `WhiteheadSharpConstant.lean`, which holds step 1.
 
-Archimedean step: T2 whiteheadDen_eq_sqrt
+Archimedean step: T3 whiteheadDen_eq_sqrt
 -/
-namespace QOU.Knot.FigureEightVolume
 
+namespace QOU.Knot.FigureEightVolume
 open Real
 
 /-- **The half-product is `√N`.** For `N = 2M + 1`,

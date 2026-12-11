@@ -1,5 +1,8 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 
 /-!
@@ -40,13 +43,8 @@ structure CategoricalProton where
 -- Derived mass from the CODATA aether parameter q₀
 -- ═══════════════════════════════════════════════════════════════════
 
-/-- The CODATA aether parameter q₀ ≈ 1.1097, the unique root q > 1
-    of `(1 - q⁻¹)² = Vol(4₁)/(m_μ/m_e)`.
-    See `QOU.Experimental.LocalAetherQ`. -/
-noncomputable def q₀ : ℝ := 1.10998
-
-/-- q₀ > 1. -/
-theorem q₀_gt_one : (1 : ℝ) < q₀ := by unfold q₀; norm_num
+/- No decimal `q₀` here. The former `def q₀ : ℝ := 1.10998` and the lemmas that evaluated
+   at it are retired (owner card 2026-12-11, "Restate symbolic, retire windows"); copies in fsh-guts `retired-lean/q0-decimal-literals-2026-12-11/`. Everything below is symbolic in `q`. -/
 
 /-- The proton mass as a function of the aether parameter q.
     m_𝔭(q) = S_uu(q) + 2 · S_ud(q), where the pair Skein masses
@@ -57,13 +55,15 @@ noncomputable def proton_mass (q : ℝ) : ℝ :=
   let hbarQ := 1 - q⁻¹
   vol_borromean / hbarQ ^ 2
 
-/-- **What `proton_mass` evaluates to at `q₀`.** A pure arithmetic fact
-    about the formula above: `Vol(𝓑₃)/ℏ_q² ≈ 746.40` at the `q₀` of this
-    file. No experimental value enters. A former axiom asserting
-    `|proton_mass q₀ - 938.272| < 1` was false (this lemma contradicts
-    it) and was deleted on owner approval, 2026-11-23. -/
-theorem proton_mass_q₀_bounds : 746 < proton_mass q₀ ∧ proton_mass q₀ < 747 := by
-  unfold proton_mass q₀
-  norm_num
+/-- **Closed form of `proton_mass`.** `Vol(𝓑₃)/ℏ_q² = Vol(𝓑₃) · q²/(q − 1)²` for
+    `q > 1`. Symbolic in `q`; its value near `746.4` at the substrate is prose (no
+    experimental value enters, and none is compared). -/
+theorem proton_mass_closed_form (q : ℝ) (hq : 1 < q) :
+    proton_mass q = 7.32772475341775 * q ^ 2 / (q - 1) ^ 2 := by
+  unfold proton_mass
+  have hq0 : q ≠ 0 := (by linarith : (0 : ℝ) < q).ne'
+  have hd : q - 1 ≠ 0 := by linarith
+  simp only []
+  field_simp
 
 end QOU.Torsion

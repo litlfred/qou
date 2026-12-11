@@ -1,41 +1,20 @@
 import QOU.Transcendental.BraidKnotOctonion.KashaevConstantCut.GaussWindowErrDivWinGPrime
+import QOU.Transcendental.BraidKnotOctonion.KashaevConstantCut
+import QOU.Core.KashaevSaddleFloor
+import QOU.Transcendental.BraidKnotOctonion.KashaevConstant
 
 /-!
-# `abs_kashaev_div_sub_one_le`
+# `KashaevConstantCut`, step 6 of 10: `abs_kashaev_div_sub_one_le`
 
-One link of `QOU.Transcendental.BraidKnotOctonion.KashaevConstantCut`:
-The 4₁ constant as an explicit per-level cut.
-Each module of `QOU/Transcendental/` carries one archimedean
-statement (`qou-lean-rules` §7e, owner 2026-12-04), so the file is a chain of modules;
-statement and proof are unchanged from the single-file version.
+Split from `QOU.Transcendental.BraidKnotOctonion.KashaevConstantCut` so that each module carries one archimedean step
+(owner card 2026-12-11, "Core moves, then split per precedent"; precedent PR c32c2d784).
+The file's overview is in `KashaevConstantCut.lean`, which holds step 1.
 
 Archimedean step: T2 abs_kashaev_div_sub_one_le
 -/
 
 namespace QOU.Knot.FigureEightVolume
-
 open Real Filter Topology
-
-/-- The `Y`-factor of the Gaussian window error at window `W`. -/
-noncomputable def cutY (N W : ℕ) : ℝ :=
-  Real.exp (-kashaevGaussCoeff N (5 * N / 6) * ((W : ℝ) + 1) ^ 2 / 4)
-    * (1 + 2 * Real.exp (-kashaevGaussCoeff N (5 * N / 6) / 4)
-         / (1 - Real.exp (-kashaevGaussCoeff N (5 * N / 6) / 4)))
-
-/-- The two tails at window `W`. -/
-noncomputable def cutT (N W : ℕ) : ℝ :=
-  (N : ℝ) * Real.exp (-(π * ((W : ℝ) + 1) * (W : ℝ) / (Real.sqrt 3 * N)))
-    + (N : ℝ) * Real.exp (-(Real.sqrt 3 * π * ((W : ℝ) + 1) * (W : ℝ) / N))
-
-/-- **The explicit relative error `U(N, W)`.** Every piece is a closed form in `N` and `W`. -/
-noncomputable def cutU (N W : ℕ) : ℝ :=
-  (Real.exp (cutB N W) - 1)
-      * (1 + winX N
-          + Real.exp (kashaevTilt N (5 * N / 6) ^ 2 / kashaevGaussCoeff N (5 * N / 6))
-            * cutY N W * winS N)
-    + (winX N + Real.exp (kashaevTilt N (5 * N / 6) ^ 2 / kashaevGaussCoeff N (5 * N / 6))
-            * cutY N W * winS N)
-    + (57 + cutT N W) * winS N
 
 /-- **`⟨4₁⟩_N` against its Gaussian model, at an explicit level.** -/
 theorem abs_kashaev_div_sub_one_le {N W : ℕ} (hN100 : 100 ≤ N) (hW : 12 * (W + 1) ≤ N) :

@@ -2,8 +2,7 @@ import { theorem } from "../../schema/builders";
 
 export default theorem({
   label: "thm:hyperelliptic-z5-classification",
-  tracking: ["qou-fou3"],
-  lean: { ref: "qou:QOU.HyperellipticQuintic.minimal_z5_classification", validation: "not_checked" },
+  lean: { ref: "qou:QOU.X5Classification.minimal_z5_classification_core", validation: "not_checked" },
   title: "Minimal-genus hyperelliptic curves with faithful $\\mathbb{Z}_5$-symmetry",
   tags: ["riemann-hurwitz", "hyperelliptic", "z5", "classification", "minimal-genus"],
   uses: [

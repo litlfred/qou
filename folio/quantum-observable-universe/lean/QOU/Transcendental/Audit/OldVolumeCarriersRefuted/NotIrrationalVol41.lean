@@ -1,14 +1,12 @@
+import QOU.Transcendental.Audit.OldVolumeCarriersRefuted
 import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence
-import QOU.Transcendental.Audit.OldVolumeCarriersRefuted.Vol41EqRat
 
 /-!
-# `not_irrational_vol_4_1`
+# `OldVolumeCarriersRefuted`, step 2 of 4: `not_irrational_vol_4_1`
 
-One link of `QOU.Transcendental.Audit.OldVolumeCarriersRefuted`:
-The decimal-literal volume carriers cannot hold (conjecture audit, chunk C follow-up).
-Each module of `QOU/Transcendental/` carries one archimedean
-statement (`qou-lean-rules` §7e, owner 2026-12-04), so the file is a chain of modules;
-statement and proof are unchanged from the single-file version.
+Split from `QOU.Transcendental.Audit.OldVolumeCarriersRefuted` so that each module carries one archimedean step
+(owner card 2026-12-11, "Core moves, then split per precedent"; precedent PR c32c2d784).
+The file's overview is in `OldVolumeCarriersRefuted.lean`, which holds step 1.
 
 Archimedean step: T3 not_irrational_vol_4_1
 -/

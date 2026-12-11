@@ -102,14 +102,12 @@ theorem qNumberReal_zero (q : ℝ) : qNumberReal q 0 = 0 := by
   unfold qNumberReal
   simp
 
-/-- For spin-½ at `q ≈ 1.1097`: `[1/2]_q · [3/2]_q ≈ 0.818` (classical 0.75).
-
-The literal is a rounded illustration, not the aether anchor — the live
-pin is `q_at()` in `qou_substrate.constants`, currently
-`1.1099785827513808`. -/
+/-- The spin-½ q-Casimir `[1/2]_q · [3/2]_q` at aether parameter `q` (classical
+value `3/4` at `q = 1`). Symbolic in `q` (owner card 2026-12-11, "Restate symbolic, retire windows"); at the aether it is
+about `0.818`, which is prose. -/
 -- Ref: [leitner2026] §6/q-angular-momentum
-noncomputable def spinHalfCasimirIllustration : ℝ :=
-  qCasimir qNumberReal 1.1097 (1 / 2 : ℝ)
+noncomputable def spinHalfCasimirIllustration (q : ℝ) : ℝ :=
+  qCasimir qNumberReal q (1 / 2 : ℝ)
 
 end QAngularMomentum
 

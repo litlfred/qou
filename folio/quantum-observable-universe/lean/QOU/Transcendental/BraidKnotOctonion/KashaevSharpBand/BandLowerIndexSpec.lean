@@ -1,18 +1,21 @@
 import QOU.Transcendental.BraidKnotOctonion.KashaevSharpBand.AbsLogPeakSubVolLe
+import QOU.Transcendental.BraidKnotOctonion.KashaevSharpBand
+import QOU.Transcendental.BraidKnotOctonion.KashaevLogAsymptotic
+import QOU.Transcendental.BraidKnotOctonion.FigureEightVolume
+import QOU.Transcendental.MathlibExt.BlochWignerLobachevsky
+import Mathlib.Analysis.Real.Pi.Bounds
 
 /-!
-# `bandLowerIndex_spec`
+# `KashaevSharpBand`, step 4 of 6: `bandLowerIndex_spec`
 
-One link of `QOU.Transcendental.BraidKnotOctonion.KashaevSharpBand`:
-KashaevSharpBand.
-Each module of `QOU/Transcendental/` carries one archimedean
-statement (`qou-lean-rules` §7e, owner 2026-12-04), so the file is a chain of modules;
-statement and proof are unchanged from the single-file version.
+Split from `QOU.Transcendental.BraidKnotOctonion.KashaevSharpBand` so that each module carries one archimedean step
+(owner card 2026-12-11, "Core moves, then split per precedent"; precedent PR c32c2d784).
+The file's overview is in `KashaevSharpBand.lean`, which holds step 1.
 
 Archimedean step: T2 bandLowerIndex_spec
 -/
-namespace QOU.Knot.FigureEightVolume
 
+namespace QOU.Knot.FigureEightVolume
 open Real QOU.Archimedean _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller
 
 /-- The lower split point satisfies `le_log_kashaev`'s hypotheses for `N ≥ 6`. -/

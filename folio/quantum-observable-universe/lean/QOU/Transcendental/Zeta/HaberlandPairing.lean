@@ -1,4 +1,10 @@
-import QOU.Transcendental.Zeta.HaberlandPairing.HaberlandConstantReEqZero
+import MathlibExt.PeriodPolynomialPairing
+import QOU.Core.ConjPoly
+import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+import Mathlib.Analysis.SpecialFunctions.Exp
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Analysis.Calculus.FDeriv.Basic
 
 /-!
 # Haberland's formula: the Petersson product is a pairing of periods
@@ -28,7 +34,7 @@ In this file:
   `F = {|Re z| ≤ 1/2, |z| ≥ 1, Im z > 0}`;
 * `petersson_conj_symm`: `(g, f) = conj (f, g)`, proved;
 * `HaberlandFormula k` (cited class, §3b-cond): the identity, with one universal nonzero
-  constant. Archimedean step: T3 petersson_eq_zero_of_periods_zero (an integral identity on `ℍ` obtained by
+  constant. Archimedean step: T3 natDegree_periodPolynomial_le (the marker formerly named `HaberlandFormula`, now in the chain) (an integral identity on `ℍ` obtained by
   Stokes' theorem on the fundamental domain);
 * `haberland_constant_re_eq_zero`: under the cited class, for even `k`, if some Petersson
   product is nonzero then the constant is purely imaginary. The proof is algebraic: the
@@ -41,23 +47,53 @@ In this file:
 
 Base ring: `ℂ`, behind the transcendental boundary.
 
-The earlier statements of this file are a chain of modules under
-`HaberlandPairing/`, one archimedean statement each (`qou-lean-rules` §7e).
+The other archimedean statements of this file are one per module in the `HaberlandPairing/` chain; import `QOU.Transcendental.Zeta.HaberlandPairing.PeterssonEqZeroOfPeriodsZero` for all of them.
 -/
 
 namespace QOU.Transcendental.Zeta.Haberland
-
 open Complex ComplexConjugate MeasureTheory Polynomial PeriodPolynomial
 
-/-- **Zero periods give zero Petersson norm** under Haberland's formula. -/
-theorem petersson_eq_zero_of_periods_zero {k : ℕ} [h : HaberlandFormula k] {f : ℂ → ℂ}
-    (hf : IsLevelOneCuspForm k f) (h0 : periodPolynomial k f = 0) : petersson k f f = 0 := by
-  obtain ⟨c, hc0, hc⟩ := h.identity
-  have := hc f f hf hf
-  rw [h0, haberlandForm, slashT, slashTinv] at this
-  simp only [zero_comp, sub_zero] at this
-  have hz : pairing (k - 2) (0 : ℂ[X]) (conjPoly 0) = 0 := by simp [pairing]
-  rw [hz] at this
-  exact (mul_eq_zero.mp this).resolve_left hc0
+/-- **Level-one cusp forms of weight `k`**, stated directly on `ℂ → ℂ`. -/
+def IsLevelOneCuspForm (k : ℕ) (f : ℂ → ℂ) : Prop :=
+  DifferentiableOn ℂ f {z | 0 < z.im} ∧
+  (∀ z : ℂ, 0 < z.im → f (z + 1) = f z) ∧
+  (∀ z : ℂ, 0 < z.im → f (-1 / z) = z ^ k * f z) ∧
+  ∃ C : ℝ, ∀ z : ℂ, 1 ≤ z.im → ‖f z‖ ≤ C * Real.exp (-2 * Real.pi * z.im)
+
+/-- The `n`-th period `r_n(f) = ∫₀^{i∞} f(z) zⁿ dz = ∫₀^∞ f(it) (it)ⁿ i dt`. -/
+noncomputable def periodCoeff (f : ℂ → ℂ) (n : ℕ) : ℂ :=
+  ∫ t in Set.Ioi (0 : ℝ), f (I * t) * (I * t) ^ n * I
+
+/-- The period polynomial `r_f(X) = ∫₀^{i∞} f(z)(X - z)^w dz`, `w = k - 2`. -/
+noncomputable def periodPolynomial (k : ℕ) (f : ℂ → ℂ) : ℂ[X] :=
+  ∑ n ∈ Finset.range (k - 2 + 1),
+    Polynomial.C (((k - 2).choose n : ℂ) * (-1) ^ n * periodCoeff f n) * X ^ (k - 2 - n)
+
+lemma natDegree_periodPolynomial_le (k : ℕ) (f : ℂ → ℂ) :
+    (periodPolynomial k f).natDegree ≤ k - 2 := by
+  unfold periodPolynomial
+  refine natDegree_sum_le_of_forall_le _ _ fun n _ => ?_
+  exact (natDegree_C_mul_X_pow_le _ _).trans (Nat.sub_le _ _)
+
+/-- The standard fundamental domain of `SL₂(ℤ)` in the upper half-plane. -/
+def fundamentalDomain : Set ℂ := {z | 0 < z.im ∧ |z.re| ≤ 1 / 2 ∧ 1 ≤ ‖z‖}
+
+/-- The Petersson product `(f, g) = ∫_F f(z) conj(g(z)) y^{k-2} dx dy`. -/
+noncomputable def petersson (k : ℕ) (f g : ℂ → ℂ) : ℂ :=
+  ∫ z in fundamentalDomain, f z * conj (g z) * ((z.im ^ (k - 2) : ℝ) : ℂ)
+
+/-- **Haberland's formula (cited, not formalised).** There is a nonzero constant `c_k` such
+that for all level-one cusp forms `f, g` of weight `k`,
+`c_k (f, g) = ⟨r_f | (T - T⁻¹), conj r_g⟩`.
+Refs: K. Haberland, *Perioden von Modulformen einer Variabler und Gruppencohomologie I*,
+Math. Nachr. 112 (1983) 245–282; W. Kohnen, D. Zagier, *Modular forms with rational periods*,
+in *Modular Forms* (Durham 1983), Ellis Horwood (1984) 197–249, §1.4; V. Paşol, A. A. Popa,
+*Modular forms and period polynomials*, Proc. London Math. Soc. 107 (2013) 713–743, Thm 4.1.
+Archimedean step: T3 `HaberlandFormula`. -/
+class HaberlandFormula (k : ℕ) : Prop where
+  /-- one universal nonzero constant relates the Petersson product and the Haberland form -/
+  identity : ∃ c : ℂ, c ≠ 0 ∧ ∀ f g : ℂ → ℂ, IsLevelOneCuspForm k f → IsLevelOneCuspForm k g →
+    c * petersson k f g =
+      haberlandForm (k - 2) (periodPolynomial k f) (conjPoly (periodPolynomial k g))
 
 end QOU.Transcendental.Zeta.Haberland

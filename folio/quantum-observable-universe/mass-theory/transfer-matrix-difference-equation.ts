@@ -15,8 +15,8 @@ export default proposition({
     },
     {
       kind: "status",
-      date: "2026-11-28",
-      body: "Owner card choice 2026-11-28 21:43Z, *\"Everything, plus Baxterised R(u)\"* (thread \"Relate transfer matrices to Lie algebra and photon\"; review doc https://claude.ai/artifact/Uq287qia8aKztLdtfhaWsj). Lean: `QOU.TransferMatrixLie.transfer_sq`, `transfer_pow_recurrence` (sorry-free, lean-direct exit 0), over any commutative ring. The closed form for $c = 1$, $d = 0$ was checked symbolically for $n \\le 7$ and is not in Lean.",
+      date: "2026-12-11",
+      body: "Lean: `QOU.TransferMatrixLie.transfer_matrix_difference_equation` (sibling `.lean`, over any commutative ring, no sorry) bundles `transfer_sq`, `transfer_pow_recurrence` and the root identities `transfer_char_roots`; the closed form for $T = \\sigma$ is `QOU.Conjectures.pow_eq_heckeCoeff` and `heckeCoeff_closed`.",
     },
   ],
 });

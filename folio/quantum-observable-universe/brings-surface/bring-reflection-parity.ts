@@ -3,12 +3,17 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:bring-reflection-parity",
   title: "Reflection parity of the harmonics of Bring's surface",
-  lean: { ref: "qou:QOU.Brings.ReflectionParityBlock.reflection_parity_block" },
+  lean: { ref: "qou:QOU.Brings.ReflectionParity.reflection_parity_statement" },
   uses: ["prop:bring-harmonic-types", "lem:bring-map-euler-characteristic"],
-  cites: ["edge1978"],
+  cites: ["edge1978", "riera-rodriguez-1992"],
   tags: ["brings-surface", "harmonics", "representation-theory", "maass", "reflection", "combinatorial-map"],
   proofs: ["prf:bring-reflection-parity"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Result-completeness drain (owner standing rule 2026-12-11, rule 2): the hidden input is stated. The full isometry group $S_5 \\times \\langle c\\rangle$ rests on the conformal automorphism group being $S_5$, now cited to Riera–Rodríguez 1992 (who cite González–Rodríguez); the step from there is index-two. Complex conjugation is no longer asserted to equal $c$. lean.ref now names the bundle `reflection_parity_statement` (`QOU/BringsSurface/BringReflectionParityStatement.lean`), which covers items 1–4 (item 4 through `parity_types_from_quotient_spectra`); the old ref covered only the $H^1$ sentence. Formalising the cited input (conformal automorphism group $S_5$) is bean `qou-aguv`.",
+    },
     {
       kind: "status",
       date: "2026-11-28",

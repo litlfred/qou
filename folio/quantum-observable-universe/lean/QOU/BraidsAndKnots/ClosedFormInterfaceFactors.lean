@@ -14,7 +14,9 @@ owner ruling of 2026-08-15), Hecke skein parameter
 subleading `(1+ℏ_q³)` correction was de-wired 2026-06-29 and is NOT used).
 
 Everything is stated in the variable `s` with `q = s²` over a generic
-`{R : Type u} [Field R]`:
+commutative ring `{R : Type u} [CommRing R]` (inverses are `Ring.inverse`, fractions
+`x / y` are `x * Ring.inverse y`, nonvanishing hypotheses are `IsUnit`; over a field these are
+the field statements):
 
   z = s⁶/(s⁴+1),   h = s² − s⁻²,
   δ = (s²−1)²·(1 − s⁻⁸)/3.
@@ -133,7 +135,7 @@ named factor to the `MarkovTrace` class via the `(c, d)` bond data of
 -/
 
 import HeckeTemperleyLieb.Hecke.MarkovTrace
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 import QOU.Core.QStep
@@ -142,7 +144,7 @@ namespace QOU.Hecke.ClosedForm
 
 universe u
 
-variable {R : Type u} [Field R]
+variable {R : Type u} [CommRing R]
 
 /-! ## §1. The primary parameters in the square-root variable `s` (q = s²) -/
 
@@ -166,36 +168,51 @@ the convention migration would make both unreviewable.
 
 Migrated in place because this module has **zero importers** — verified by module
 import, not by name grep — so no recorded statement outside it changes meaning. -/
-def markovZ (s : R) : R := s ^ 6 / (s ^ 4 + 1)
+noncomputable def markovZ (s : R) : R := s ^ 6 * Ring.inverse (s ^ 4 + 1)
 
 /-- Hecke skein parameter `h = q − q⁻¹ = s² − s⁻²`. -/
-def heckeH (s : R) : R := s ^ 2 - (s ^ 2)⁻¹
+noncomputable def heckeH (s : R) : R := s ^ 2 - Ring.inverse (s ^ 2)
 
 /-- Aether Planck parameter `ℏ_q = 1 − q⁻¹` (in `s`: `1 − s⁻²`). -/
-def hbarQ (s : R) : R := QStep.stepBwd (s ^ 2)⁻¹
+noncomputable def hbarQ (s : R) : R := QStep.stepBwd (Ring.inverse (s ^ 2))
 /-- Quantum integer `[2]_q = q + q⁻¹` (in `s`: `s² + s⁻²`). -/
-def quantumTwo (s : R) : R := s ^ 2 + (s ^ 2)⁻¹
+noncomputable def quantumTwo (s : R) : R := s ^ 2 + Ring.inverse (s ^ 2)
 
 /-- PROVEN leading flavor split `δ(q) = (q−1)²·(1−q⁻⁴)/3`
 (conj:flavor-split-aether-mass, `_li_2_q_util.flavor_split_leading`).
 In `s`: `(s²−1)²·(1−s⁻⁸)/3`. -/
-def flavorDelta (s : R) : R := (s ^ 2 - 1) ^ 2 * (1 - ((s ^ 2) ^ 4)⁻¹) / 3
+noncomputable def flavorDelta (s : R) : R :=
+  (s ^ 2 - 1) ^ 2 * (1 - Ring.inverse ((s ^ 2) ^ 4)) * Ring.inverse 3
 
 /-! ## §2. The three interface factors -/
 
 /-- p-p interface factor `f_pp = z` (positive crossing, Markov axiom). -/
-def fPP (s : R) : R := markovZ s
+noncomputable def fPP (s : R) : R := markovZ s
 
 /-- n-n interface factor `f_nn = z − h` (negative crossing, Markov axiom +
 Hecke skein `σ⁻¹ = σ − h·1`). -/
-def fNN (s : R) : R := markovZ s - heckeH s
+noncomputable def fNN (s : R) : R := markovZ s - heckeH s
 
 /-- Bring-color-weighted p-n interface factor
 `f_pn = z − h·(1/2 − δ/4)` (canonical convention since 2026-06-01,
 `closed_form_tau_M.closed_form_ratio` with the PROVEN leading `δ`). -/
-def fPN (s : R) : R := markovZ s - heckeH s * (1 / 2 - flavorDelta s / 4)
+noncomputable def fPN (s : R) : R :=
+  markovZ s - heckeH s * (Ring.inverse 2 - flavorDelta s * Ring.inverse 4)
 
 /-! ## §3. √q form and bar-involution behaviour (`s ↦ s⁻¹`, i.e. `q ↦ q⁻¹`) -/
+
+/-- `(s⁻¹)⁻¹ = s` for a unit `s`. -/
+theorem inverse_inverse_of_isUnit (s : R) (hs : IsUnit s) : Ring.inverse (Ring.inverse s) = s := by
+  have e := Ring.mul_inverse_cancel s hs
+  have et := Ring.mul_inverse_cancel _ (isUnit_ringInverse.2 hs)
+  linear_combination (-Ring.inverse (Ring.inverse s)) * e + s * et
+
+/-- `(s⁻¹)⁻¹ = s` when `s` is a unit or zero (over a field: always). -/
+theorem inverse_inverse_of_isUnit_or_zero (s : R) (hs : IsUnit s ∨ s = 0) :
+    Ring.inverse (Ring.inverse s) = s := by
+  rcases hs with hs | rfl
+  · exact inverse_inverse_of_isUnit s hs
+  · simp
 
 /-- **`z_D = q² · (q + q⁻¹)⁻¹`**: the defining form of the Markov parameter in
 convention D, written in `s` with `q = s²`.
@@ -210,17 +227,24 @@ than `x = √q`, and rescales by `q²` — which is exactly the factorisation
 `z_D = q² · g(q)` of `QOU.BraidKnot.markovZD_eq_sq_mul_kernel`. The rescaling is
 not cosmetic: no argument at all sends `g` to `z_D`, by
 `no_kernel_instantiation_is_conventionD`. -/
-theorem markovZ_eq_sq_mul_inv_sum (s : R) (hs : s ≠ 0) (h4 : s ^ 4 + 1 ≠ 0) :
-    markovZ s = (s ^ 2) ^ 2 * (s ^ 2 + (s ^ 2)⁻¹)⁻¹ := by
+theorem markovZ_eq_sq_mul_inv_sum (s : R) (hs : IsUnit s) (h4 : IsUnit (s ^ 4 + 1)) :
+    markovZ s = (s ^ 2) ^ 2 * Ring.inverse (s ^ 2 + Ring.inverse (s ^ 2)) := by
+  have e := Ring.mul_inverse_cancel s hs
+  have e4 := Ring.mul_inverse_cancel _ h4
+  have hsum : s ^ 2 + Ring.inverse (s ^ 2) = Ring.inverse s ^ 2 * (s ^ 4 + 1) := by
+    rw [← Ring.inverse_pow]
+    linear_combination (-s ^ 2 * (s * Ring.inverse s + 1)) * e
+  rw [hsum, Ring.mul_inverse_rev, Ring.inverse_pow, ← Ring.inverse_pow s, ← Ring.inverse_pow,
+    inverse_inverse_of_isUnit s hs]
   unfold markovZ
-  have hs2 : s ^ 2 ≠ 0 := pow_ne_zero 2 hs
-  field_simp
+  ring
 
 /-- Helper: `(s⁻¹)² + 1` is a unit multiple of `s² + 1`. -/
-theorem inv_sq_add_one_eq (s : R) (hs : s ≠ 0) :
-    (s⁻¹) ^ 2 + 1 = (s ^ 2)⁻¹ * (s ^ 2 + 1) := by
-  field_simp
-  ring
+theorem inv_sq_add_one_eq (s : R) (hs : IsUnit s) :
+    (Ring.inverse s) ^ 2 + 1 = Ring.inverse (s ^ 2) * (s ^ 2 + 1) := by
+  have e := Ring.mul_inverse_cancel s hs
+  rw [← Ring.inverse_pow]
+  linear_combination (-(s * Ring.inverse s + 1)) * e
 
 /-- **`z_D` is bar-COVARIANT of weight `−4`, not bar-even**:
 `z_D(q⁻¹) = z_D(q) / q⁴` (in `s`: divided by `s⁸`).
@@ -245,35 +269,40 @@ bar behaviour still has one.
 
 Independently corroborated from the p-n side by `qou-1oxx` ("the canonical p-n
 convention is not bar-invariant") and `QOU.QBeta.ZBarParity`. -/
-theorem markovZ_bar_weight (s : R) (hs : s ≠ 0) (h4 : s ^ 4 + 1 ≠ 0) :
-    markovZ s⁻¹ = markovZ s / (s ^ 2) ^ 4 := by
-  have hs4 : s ^ 4 ≠ 0 := pow_ne_zero 4 hs
-  have hinv : (s⁻¹) ^ 4 + 1 = (s ^ 4)⁻¹ * (s ^ 4 + 1) := by
-    field_simp
-    ring
-  have hd : (s⁻¹) ^ 4 + 1 ≠ 0 := by
-    rw [hinv]; exact mul_ne_zero (inv_ne_zero hs4) h4
+theorem markovZ_bar_weight (s : R) (hs : IsUnit s) (h4 : IsUnit (s ^ 4 + 1)) :
+    markovZ (Ring.inverse s) = markovZ s * Ring.inverse ((s ^ 2) ^ 4) := by
+  have e := Ring.mul_inverse_cancel s hs
+  have e4 := Ring.mul_inverse_cancel _ h4
+  have hinv : (Ring.inverse s) ^ 4 + 1 = Ring.inverse s ^ 4 * (s ^ 4 + 1) := by
+    linear_combination (-(s * Ring.inverse s + 1) * ((s * Ring.inverse s) ^ 2 + 1)) * e
   unfold markovZ
-  rw [div_eq_iff hd]
-  field_simp
-  ring
+  rw [hinv, Ring.mul_inverse_rev, ← Ring.inverse_pow (Ring.inverse s),
+    inverse_inverse_of_isUnit s hs, ← Ring.inverse_pow]
+  try simp only [← Ring.inverse_pow, ← pow_mul, Nat.reduceMul]
+  · linear_combination (-s^4*Ring.inverse s^6*Ring.inverse (s ^ 4 + 1)*(s*Ring.inverse s + 1)) * e
 
 /-- **`h` is bar-odd**: `h(q⁻¹) = −h(q)` — the Hecke skein parameter changes
 sign under the bar involution (the skein swaps `σ ↔ σ⁻¹`). -/
-theorem heckeH_bar (s : R) : heckeH s⁻¹ = - heckeH s := by
+theorem heckeH_bar (s : R) (hs : IsUnit s ∨ s = 0) :
+    heckeH (Ring.inverse s) = - heckeH s := by
   unfold heckeH
-  rw [inv_pow, inv_inv]
+  rw [← Ring.inverse_pow, inverse_inverse_of_isUnit_or_zero s hs, Ring.inverse_pow]
   ring
 
 /-- **`δ` bar behaviour**: `δ(q⁻¹) = −q²·δ(q)` (in `s`: `−s⁴·δ`). The flavor
 split is bar-odd up to the weight-two factor `q²` — consistent with its
 `ℏ_q²·h·[2]_q/3` decomposition (`ℏ_q(q⁻¹) = −q⁻¹·ℏ_q(q)` twice, `h` odd,
 `[2]_q` even). -/
-theorem flavorDelta_bar (s : R) (hs : s ≠ 0) :
-    flavorDelta s⁻¹ = -(s ^ 4) * flavorDelta s := by
+theorem flavorDelta_bar (s : R) (hs : IsUnit s) :
+    flavorDelta (Ring.inverse s) = -(s ^ 4) * flavorDelta s := by
+  have e := Ring.mul_inverse_cancel s hs
   unfold flavorDelta
-  field_simp
-  ring
+  rw [← pow_mul, ← pow_mul, ← Ring.inverse_pow (Ring.inverse s), inverse_inverse_of_isUnit s hs,
+    ← Ring.inverse_pow]
+  try simp only [Nat.reduceMul]
+  · linear_combination (-Ring.inverse 3*(s - 1)*(s + 1)*(Ring.inverse s - 1)*(Ring.inverse s
+      + 1)*(s*Ring.inverse s + 1)*(s^4*Ring.inverse s^4 + s^4*Ring.inverse s^2
+      + 2*s^4 - s^2*Ring.inverse s^4 + s^2 - Ring.inverse s^2 + 1)) * e
 
 /-- Bar swap on the factors: the positive-crossing factor is bar-COVARIANT of
 weight `−4`, `f_pp(q⁻¹) = f_pp(q)/q⁴`.
@@ -283,8 +312,8 @@ statement was `fPP s⁻¹ = fPP s` — bar-*invariance* — proved by one-line d
 to `markovZ_bar`. Since `f_pp = z` definitionally, this theorem is exactly as
 strong as the bar behaviour of `z`, and inherits the weight that
 `markovZ_bar_weight` records. -/
-theorem fPP_bar_weight (s : R) (hs : s ≠ 0) (h4 : s ^ 4 + 1 ≠ 0) :
-    fPP s⁻¹ = fPP s / (s ^ 2) ^ 4 := markovZ_bar_weight s hs h4
+theorem fPP_bar_weight (s : R) (hs : IsUnit s) (h4 : IsUnit (s ^ 4 + 1)) :
+    fPP (Ring.inverse s) = fPP s * Ring.inverse ((s ^ 2) ^ 4) := markovZ_bar_weight s hs h4
 
 /-- Bar swap on the factors: the negative-crossing factor goes to
 `z/q⁴ + h` — **bar still exchanges the crossing chirality**, now against a
@@ -298,10 +327,10 @@ part the name is about — is untouched; the `z` term carries `q⁻⁴`.
 
 Concretely: `heckeH_bar` is used verbatim, `markovZ_bar` is replaced by
 `markovZ_bar_weight`, and the `+ h` on the right-hand side is unchanged. -/
-theorem fNN_bar_weight (s : R) (hs : s ≠ 0) (h4 : s ^ 4 + 1 ≠ 0) :
-    fNN s⁻¹ = fPP s / (s ^ 2) ^ 4 + heckeH s := by
+theorem fNN_bar_weight (s : R) (hs : IsUnit s) (h4 : IsUnit (s ^ 4 + 1)) :
+    fNN (Ring.inverse s) = fPP s * Ring.inverse ((s ^ 2) ^ 4) + heckeH s := by
   unfold fNN
-  rw [markovZ_bar_weight s hs h4, heckeH_bar s]
+  rw [markovZ_bar_weight s hs h4, heckeH_bar s (Or.inl hs)]
   unfold fPP
   ring
 
@@ -320,24 +349,34 @@ This is the fact that reconciles `markovZ_bar_weight` ("bar scales `z` by
 statements are the same statement. Reading the weight as a *mere* rescaling —
 one that leaves an `h` uncancelled — is what makes the strict average look
 bar-broken under D when it is not. -/
-theorem markovZ_weight_eq_shift (s : R) (hs : s ≠ 0) (h4 : s ^ 4 + 1 ≠ 0) :
-    markovZ s / (s ^ 2) ^ 4 = markovZ s - heckeH s := by
+theorem markovZ_weight_eq_shift (s : R) (hs : IsUnit s) (h4 : IsUnit (s ^ 4 + 1)) :
+    markovZ s * Ring.inverse ((s ^ 2) ^ 4) = markovZ s - heckeH s := by
+  have e := Ring.mul_inverse_cancel s hs
+  have e4 := Ring.mul_inverse_cancel _ h4
   unfold markovZ heckeH
-  field_simp
-  ring
+  simp only [← pow_mul, ← Ring.inverse_pow]
+  try simp only [Nat.reduceMul]
+  · linear_combination ((s*Ring.inverse s + 1)*(s^12*Ring.inverse s^6*Ring.inverse (s ^ 4
+      + 1) - s^10*Ring.inverse s^8*Ring.inverse (s ^ 4 + 1)
+      + s^10*Ring.inverse s^4*Ring.inverse (s ^ 4 + 1) - s^8*Ring.inverse s^6
+      + s^8*Ring.inverse s^2*Ring.inverse (s ^ 4 + 1) - s^6*Ring.inverse s^8*Ring.inverse (s ^ 4
+      + 1) + s^6*Ring.inverse s^8 - s^6*Ring.inverse s^4 + s^6*Ring.inverse (s ^ 4 + 1)
+      + s^4*Ring.inverse s^6 - s^4*Ring.inverse s^2 + s^2*Ring.inverse s^4 - s^2
+      + Ring.inverse s^2)) * e + (-s^8*Ring.inverse s^8*(s - Ring.inverse s)*(s
+      + Ring.inverse s)) * e4
 
 /-- **The `q`-bar of `z` is the shift by `−h`**: `z(q⁻¹) = z(q) − h(q)`.
 
 The `s`-variable twin of `QOU.MassTheory.barZ`; obtained by composing
 `markovZ_bar_weight` with `markovZ_weight_eq_shift`. -/
-theorem markovZ_bar_eq_shift (s : R) (hs : s ≠ 0) (h4 : s ^ 4 + 1 ≠ 0) :
-    markovZ s⁻¹ = markovZ s - heckeH s := by
+theorem markovZ_bar_eq_shift (s : R) (hs : IsUnit s) (h4 : IsUnit (s ^ 4 + 1)) :
+    markovZ (Ring.inverse s) = markovZ s - heckeH s := by
   rw [markovZ_bar_weight s hs h4, markovZ_weight_eq_shift s hs h4]
 
 /-- **The bar carries the p-p factor onto the n-n factor exactly**, with no
 residual weight: `f_pp(q⁻¹) = f_nn(q)`. -/
-theorem fPP_bar_eq_fNN (s : R) (hs : s ≠ 0) (h4 : s ^ 4 + 1 ≠ 0) :
-    fPP s⁻¹ = fNN s := by
+theorem fPP_bar_eq_fNN (s : R) (hs : IsUnit s) (h4 : IsUnit (s ^ 4 + 1)) :
+    fPP (Ring.inverse s) = fNN s := by
   unfold fPP fNN
   exact markovZ_bar_eq_shift s hs h4
 
@@ -345,22 +384,23 @@ theorem fPP_bar_eq_fNN (s : R) (hs : s ≠ 0) (h4 : s ^ 4 + 1 ≠ 0) :
 says the two like-flavour factors are a single two-element orbit of the
 involution — the sharp form of `fNN_bar_weight`, whose right-hand side
 `z/q⁴ + h` is `f_pp` written the long way round. -/
-theorem fNN_bar_eq_fPP (s : R) (hs : s ≠ 0) (h4 : s ^ 4 + 1 ≠ 0) :
-    fNN s⁻¹ = fPP s := by
+theorem fNN_bar_eq_fPP (s : R) (hs : IsUnit s) (h4 : IsUnit (s ^ 4 + 1)) :
+    fNN (Ring.inverse s) = fPP s := by
   unfold fNN fPP
-  rw [markovZ_bar_eq_shift s hs h4, heckeH_bar s]
+  rw [markovZ_bar_eq_shift s hs h4, heckeH_bar s (Or.inl hs)]
   ring
 
 /-- **The strict-averaged interface factor is the `q`-bar symmetriser**:
 `z − h/2 = (z(q) + z(q⁻¹))/2`.
 
 `s`-variable twin of `QOU.MassTheory.strictPn_eq_barSymmetriser`. -/
-theorem strictAvg_eq_bar_symmetriser (s : R) (hs : s ≠ 0) (h4 : s ^ 4 + 1 ≠ 0)
-    (h2 : (2 : R) ≠ 0) :
-    markovZ s - heckeH s / 2 = (markovZ s + markovZ s⁻¹) / 2 := by
+theorem strictAvg_eq_bar_symmetriser (s : R) (hs : IsUnit s) (h4 : IsUnit (s ^ 4 + 1))
+    (h2 : IsUnit (2 : R)) :
+    markovZ s - heckeH s * Ring.inverse 2 =
+      (markovZ s + markovZ (Ring.inverse s)) * Ring.inverse 2 := by
+  have e2 := Ring.mul_inverse_cancel _ h2
   rw [markovZ_bar_eq_shift s hs h4]
-  field_simp
-  ring
+  linear_combination (-markovZ s) * e2
 
 /-- **The strict-averaged interface factor is `q`-bar INVARIANT under
 convention D**: `z(q⁻¹) − h(q⁻¹)/2 = z(q) − h(q)/2`.
@@ -375,23 +415,28 @@ what cancels the shift* `z ↦ z − h`.
 
 Convention C behaves oppositely — there `z` is bar-fixed, so the flipped `h`
 has nothing to cancel against and the defect is `h`. -/
-theorem strictAvg_bar_invariant (s : R) (hs : s ≠ 0) (h4 : s ^ 4 + 1 ≠ 0)
-    (h2 : (2 : R) ≠ 0) :
-    markovZ s⁻¹ - heckeH s⁻¹ / 2 = markovZ s - heckeH s / 2 := by
-  rw [markovZ_bar_eq_shift s hs h4, heckeH_bar s]
-  field_simp
-  ring
+theorem strictAvg_bar_invariant (s : R) (hs : IsUnit s) (h4 : IsUnit (s ^ 4 + 1))
+    (h2 : IsUnit (2 : R)) :
+    markovZ (Ring.inverse s) - heckeH (Ring.inverse s) * Ring.inverse 2 =
+      markovZ s - heckeH s * Ring.inverse 2 := by
+  have e2 := Ring.mul_inverse_cancel _ h2
+  rw [markovZ_bar_eq_shift s hs h4, heckeH_bar s (Or.inl hs)]
+  linear_combination (heckeH s) * e2
 
 /-! ## §4. Structure of the flavor split `δ` -/
 
 /-- **Structural identity** `δ = ℏ_q² · h · [2]_q / 3`
 (conj:flavor-split-aether-mass; `_li_2_q_util.flavor_split_leading`
 docstring). -/
-theorem flavorDelta_eq_hbar_form (s : R) (hs : s ≠ 0) :
-    flavorDelta s = hbarQ s ^ 2 * heckeH s * quantumTwo s / 3 := by
+theorem flavorDelta_eq_hbar_form (s : R) (hs : IsUnit s) :
+    flavorDelta s = hbarQ s ^ 2 * heckeH s * quantumTwo s * Ring.inverse 3 := by
+  have e := Ring.mul_inverse_cancel s hs
   unfold flavorDelta hbarQ heckeH quantumTwo
-  field_simp
-  ring
+  simp only [QStep.stepBwd, ← pow_mul, ← Ring.inverse_pow]
+  try simp only [Nat.reduceMul]
+  · linear_combination (-Ring.inverse 3*(Ring.inverse s - 1)*(Ring.inverse s
+      + 1)*(s*Ring.inverse s + 1)*(s^2*Ring.inverse s^4 + s^2*Ring.inverse s^2
+      + 2*s^2 - 2*Ring.inverse s^4 - Ring.inverse s^2 - 1)) * e
 
 /-- **Exact cubic-vanishing factorization** (the leading-order identity):
 
@@ -400,20 +445,24 @@ theorem flavorDelta_eq_hbar_form (s : R) (hs : s ≠ 0) :
 exhibiting the third-order zero of the flavor split at `q = 1` exactly —
 the algebraic content of the `δ ≈ (4/3)(q−1)³` leading order. Stated in
 `s` with `q = s²`. -/
-theorem flavorDelta_factored (s : R) (hs : s ≠ 0) (h3 : (3 : R) ≠ 0) :
+theorem flavorDelta_factored (s : R) (hs : IsUnit s) (h3 : IsUnit (3 : R)) :
     flavorDelta s
-      = (s ^ 2 - 1) ^ 3 * (s ^ 6 + s ^ 4 + s ^ 2 + 1) / (3 * s ^ 8) := by
+      = (s ^ 2 - 1) ^ 3 * (s ^ 6 + s ^ 4 + s ^ 2 + 1) * Ring.inverse (3 * s ^ 8) := by
+  have e := Ring.mul_inverse_cancel s hs
+  have e3 := Ring.mul_inverse_cancel _ h3
   unfold flavorDelta
-  field_simp
-  ring
+  simp only [Ring.mul_inverse_rev, ← pow_mul, ← Ring.inverse_pow]
+  try simp only [Nat.reduceMul]
+  · linear_combination (-Ring.inverse 3*(s - 1)^2*(s + 1)^2*(s*Ring.inverse s
+      + 1)*(s^2*Ring.inverse s^2 + 1)*(s^4*Ring.inverse s^4 + 1)) * e
 
 /-- `δ(1) = 0`: no flavor split at the classical point `q = 1`. -/
 theorem flavorDelta_one : flavorDelta (1 : R) = 0 := by
-  norm_num [flavorDelta]
+  simp [flavorDelta]
 
 /-- `h(1) = 0`: the skein parameter vanishes at `q = 1`. -/
 theorem heckeH_one : heckeH (1 : R) = 0 := by
-  norm_num [heckeH]
+  simp [heckeH]
 
 /-! ## §5. Factor algebra -/
 
@@ -446,29 +495,25 @@ average plus the flavor-split correction**:
 At `δ = 0` this recovers the strict-averaged convention `z − h/2`; the
 `h·δ/4` term is the quaternionic color-tube asymmetry
 (`closed_form_tau_M` §"bring_color_weighted"). -/
-theorem fPN_eq_skein_avg_add_flavor (s : R) (h2 : (2 : R) ≠ 0) :
-    fPN s = (fPP s + fNN s) / 2 + heckeH s * flavorDelta s / 4 := by
-  have h4 : (4 : R) ≠ 0 := by
-    have h : (4 : R) = 2 * 2 := by norm_num
-    rw [h]
-    exact mul_ne_zero h2 h2
+theorem fPN_eq_skein_avg_add_flavor (s : R) (h2 : IsUnit (2 : R)) :
+    fPN s = (fPP s + fNN s) * Ring.inverse 2 + heckeH s * flavorDelta s * Ring.inverse 4 := by
+  have e2 := Ring.mul_inverse_cancel _ h2
   unfold fPN fPP fNN
-  field_simp
-  ring
+  linear_combination (-markovZ s) * e2
 
 /-- Division-free bridging form `4·f_pn = 4z − (2 − δ)·h` — the shape used
 by the Markov-step identity `τ_M(α·(4σ − (2−δ)h·1)) = (4z − (2−δ)h)·τ_M(α)`
 (cf. `QOU.BraidKnot.interface_knot_markov_z_bar_symmetric` for the δ = 0
 case). -/
-theorem fPN_four_mul (s : R) (h2 : (2 : R) ≠ 0) :
+theorem fPN_four_mul (s : R) (h2 : IsUnit (2 : R)) :
     4 * fPN s = 4 * markovZ s - (2 - flavorDelta s) * heckeH s := by
-  have h4 : (4 : R) ≠ 0 := by
-    have h : (4 : R) = 2 * 2 := by norm_num
-    rw [h]
-    exact mul_ne_zero h2 h2
+  have h4 : IsUnit (4 : R) := by rw [show (4 : R) = 2 * 2 by norm_num]; exact h2.mul h2
+  have e2 := Ring.mul_inverse_cancel _ h2
+  have e4 := Ring.mul_inverse_cancel _ h4
   unfold fPN
-  field_simp
-  ring
+  · linear_combination (-(heckeH s)*(4*(flavorDelta s)*Ring.inverse 4 - (flavorDelta s)
+      + 16*Ring.inverse 2*Ring.inverse 4 - 4*Ring.inverse 2 + 2)) * e2
+      + (2*(heckeH s)*Ring.inverse 2*((flavorDelta s) + 4*Ring.inverse 2 - 2)) * e4
 
 /-- Confluence at `q = 1`: the n-n factor collapses onto the p-p factor
 (`h(1) = 0`). -/
@@ -496,19 +541,19 @@ inductive InterfaceKind : Type
   deriving DecidableEq, Repr
 
 /-- Per-interface factor `f_i(q)` of the closed form. -/
-def interfaceFactor (s : R) : InterfaceKind → R
+noncomputable def interfaceFactor (s : R) : InterfaceKind → R
   | .pp => fPP s
   | .nn => fNN s
   | .pn => fPN s
 
 /-- The interface product `∏_i f_i(q)` over an interface list. -/
-def closedFormProduct (s : R) (ks : List InterfaceKind) : R :=
+noncomputable def closedFormProduct (s : R) (ks : List InterfaceKind) : R :=
   (ks.map (interfaceFactor s)).prod
 
 /-- **Assembly layer of the Phase-5q closed form**: the full closed-form
 value `tr_M³(𝓑_p)^Z · tr_M³(𝓑_n)^N · ∏_i f_i(q)` from the two `H₃`
 building blocks (`closed_form_tau_M.closed_form_tau_M`). -/
-def closedFormTauM (s tauP tauN : R) (Z N : ℕ)
+noncomputable def closedFormTauM (s tauP tauN : R) (Z N : ℕ)
     (ks : List InterfaceKind) : R :=
   tauP ^ Z * tauN ^ N * closedFormProduct s ks
 
@@ -568,10 +613,10 @@ theorem closedFormTauM_deuteron (s tauP tauN : R) :
 /-- Constant coefficient `d_k` of the bridge crossing `σ + d_k·1` realising
 interface kind `k` (p-p: `0`; n-n: `−h`; p-n: `−h·(1/2 − δ/4)`) — the
 `(c, d)` data of `MarkovBondFactor.lean` with `c = 1` throughout. -/
-def bondD (s : R) : InterfaceKind → R
+noncomputable def bondD (s : R) : InterfaceKind → R
   | .pp => 0
   | .nn => - heckeH s
-  | .pn => - (heckeH s * (1 / 2 - flavorDelta s / 4))
+  | .pn => - (heckeH s * (Ring.inverse 2 - flavorDelta s * Ring.inverse 4))
 
 /-- Each interface factor is the conditional expectation `z + d_k` of its
 bridge crossing. -/
@@ -584,7 +629,7 @@ theorem interfaceFactor_eq_bond_expectation (s : R) (k : InterfaceKind) :
 section TraceBridge
 
 variable {n : ℕ} {q : R} {A : Type u}
-  [Ring A] [Algebra R A]
+  [Inv R] [Ring A] [Algebra R A]
   [HA : HeckeAlgebra R n q A]
   [MT : MarkovTrace n q A]
 

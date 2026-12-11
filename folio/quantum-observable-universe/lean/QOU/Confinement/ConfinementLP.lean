@@ -409,4 +409,45 @@ theorem confinement_lp_parts (q qi z n M c : R) (hq : 1 < q) (hqi : q * qi = 1)
 
 end ConfinementLPZD
 
+section ConfinementLPStatement
+
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+
+/-- **Proposition `prop:confinement-lp`** (resolving declaration), over any
+    linearly ordered commutative ring, with `h = q − qi`, `q · qi = 1`, `q > 1`,
+    `n ≥ 0`, `M ≥ 0`:
+    1. for every `z > 0`, `x = n e₁` is feasible;
+    2. for every `z`, every feasible point has objective `tr_M(Φ) = (G x)₁ ≥ 0`;
+    3. at the `z_D` point `z (q² + 1) = q³`, with `c (q−1)(q²−q+1) = n` and
+       `M ≥ c q²`, the scaled sign element is feasible with objective `0`, and a
+       feasible point is optimal iff its Markov trace is `0`.
+    Parts 1–2 hold at every `z`, which `confinement_lp_parts` (stated at `z_D`
+    only) does not say. LP duality is not part of the statement: it is
+    `rem:confinement-lp-dual`. -/
+theorem confinement_lp_statement (q qi n M : R) (hq : 1 < q) (hqi : q * qi = 1)
+    (hn : 0 ≤ n) (hM : 0 ≤ M) :
+    (∀ z : R, 0 < z → ConfinementLPFeasible z (q - qi) n M ![n, 0, 0, 0, 0, 0]) ∧
+    (∀ (z : R) (x : Fin 6 → R), ConfinementLPFeasible z (q - qi) n M x →
+      0 ≤ confinementLPObjective z (q - qi) x) ∧
+    (∀ z c : R, z * (q ^ 2 + 1) = q ^ 3 → c * confinementSignDenom q = n → c * q ^ 2 ≤ M →
+      ConfinementLPFeasible z (q - qi) n M (confinementSignOptimum c q) ∧
+      confinementLPObjective z (q - qi) (confinementSignOptimum c q) = 0 ∧
+      (∀ x, ConfinementLPFeasible z (q - qi) n M x →
+        ((∀ y, ConfinementLPFeasible z (q - qi) n M y →
+            confinementLPObjective z (q - qi) x ≤ confinementLPObjective z (q - qi) y) ↔
+          confinementLPObjective z (q - qi) x = 0))) := by
+  have hq0 : 0 < q := by linarith
+  have hqi0 : 0 < qi := by
+    by_contra hle; push_neg at hle
+    have : q * qi ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hq0.le hle
+    linarith
+  have hh : 0 ≤ q - qi := by nlinarith
+  refine ⟨fun z hz => confinement_lp_feasible z _ n M hz hh hn hM,
+    fun z x hx => confinement_lp_objective_nonneg z _ n M x hx,
+    fun z c hz hc hcM => ?_⟩
+  obtain ⟨h3a, h3b, -, h3d⟩ := confinement_lp_value_zero_zD q qi z n M c hq hqi hz hn hc hcM
+  exact ⟨h3a, h3b, h3d⟩
+
+end ConfinementLPStatement
+
 end QOU.Interactions

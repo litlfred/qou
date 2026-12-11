@@ -6,7 +6,7 @@ export default remark({
   title: "The q-deformed weight $\\widetilde{w}_\\lambda$, and significance for mass-tower computations",
   uses: [
     "prop:plancherel-weight-boundedness",
-    "def:plancherel-term-7-formulation",
+    "conj:plancherel-term-7-formulation",
     "rem:mass-formula-validation",
   ],
 });

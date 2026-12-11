@@ -1,7 +1,8 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 
 /-!
@@ -39,13 +40,8 @@ structure CategoricalNeutron where
 -- Derived mass from the CODATA aether parameter q₀
 -- ═══════════════════════════════════════════════════════════════════
 
-/-- The CODATA aether parameter q₀ ≈ 1.1097, the unique root q > 1
-    of `(1 - q⁻¹)² = Vol(4₁)/(m_μ/m_e)`.
-    See `QOU.Experimental.LocalAetherQ`. -/
-noncomputable def q₀ : ℝ := 1.10998
-
-/-- q₀ > 1. -/
-theorem q₀_gt_one : (1 : ℝ) < q₀ := by unfold q₀; norm_num
+/- No decimal `q₀` here. The former `def q₀ : ℝ := 1.10998` and the lemmas that evaluated
+   at it are retired (owner card 2026-12-11, "Restate symbolic, retire windows"); copies in fsh-guts `retired-lean/q0-decimal-literals-2026-12-11/`. Everything below is symbolic in `q`. -/
 
 /-- The neutron mass as a function of the aether parameter q.
     m_𝔫(q) = 2 · S_ud(q) + S_dd(q), where the pair Skein masses
@@ -58,20 +54,18 @@ noncomputable def neutron_mass (q : ℝ) : ℝ :=
   let skein_asymmetry := (1 / 2) * (q - q⁻¹)  -- crossing energy asymmetry
   vol_borromean / hbarQ ^ 2 + skein_asymmetry
 
-/-- **What `neutron_mass` evaluates to at `q₀`.** A pure arithmetic fact
-    about the formula above: `Vol(𝓑₃)/ℏ_q² + (q − q⁻¹)/2 ≈ 746.50` at the `q₀`
-    of this file. No experimental value enters. A former axiom asserting
-    `|neutron_mass q₀ - 939.565| < 1` was false (this lemma contradicts it) and
-    was deleted, matching the deletion of the proton twin on 2026-11-23. -/
-theorem neutron_mass_q₀_bounds : 746 < neutron_mass q₀ ∧ neutron_mass q₀ < 747 := by
-  unfold neutron_mass q₀
-  norm_num
-
-/-- The former axiom is refuted: the bare Borromean carrier is not the neutron. -/
-theorem not_neutron_mass_near_939 : ¬ (|neutron_mass q₀ - 939.565| < 1) := by
-  intro h
-  have := (abs_lt.mp h).1
-  linarith [neutron_mass_q₀_bounds.2]
+/-- **Closed form of `neutron_mass`.** For `q > 1`,
+    `neutron_mass q = Vol(𝓑₃) · q²/(q − 1)² + (q − q⁻¹)/2`. Symbolic in `q`; its value
+    near `746.5` at the substrate, and hence that the bare Borromean carrier is not the
+    measured neutron, is prose. -/
+theorem neutron_mass_closed_form (q : ℝ) (hq : 1 < q) :
+    neutron_mass q = 7.32772475341775 * q ^ 2 / (q - 1) ^ 2 + (1 / 2) * (q - q⁻¹) := by
+  unfold neutron_mass
+  have hq0 : q ≠ 0 := (by linarith : (0 : ℝ) < q).ne'
+  have hd : q - 1 ≠ 0 := by linarith
+  simp only []
+  congr 1
+  field_simp
 
 /-- The proton-neutron mass splitting is a pure function of q.
     Δm = S_dd(q) - S_uu(q) ≈ 1.293 MeV at q₀. -/

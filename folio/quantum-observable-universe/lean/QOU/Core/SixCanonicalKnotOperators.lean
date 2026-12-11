@@ -167,83 +167,81 @@ theorem boundary_perm_realises_S3 :
     (CanonicalBraid.all.length = 6 ∧ CanonicalBraid.all.Nodup) :=
   ⟨boundaryPerm_injective, boundaryPerm_bijective, canonical_braid_count_six⟩
 
-/-! ## Footprints of words (Step 2 of the narrative proof)
+/-! ### The footprint of a word is the composite of its letters' footprints
 
-The table `boundaryPerm` is not taken on trust for the three words of
-length ≥ 2: the footprint of a word is the composite of the footprints
-of its letters (rightmost letter acting first), and the three longer
-rows are computed from the two one-letter rows. -/
+The table above is tied to the braid words: `wordPerm` is the permutation
+map `B₃ → S₃` on words in `σ₁, σ₂` (a letter goes to its adjacent
+transposition, a word to the composite, so concatenation goes to
+composition), and each table row is `wordPerm` of its canonical word. -/
 
-/-- The two letters `σ₁`, `σ₂` of a braid word on three strands. -/
-inductive ReebLetter where
-  | s1
-  | s2
-deriving DecidableEq, Repr
+/-- The footprint of one letter: `σ₁ ↦ (r g)`, `σ₂ ↦ (g b)`. -/
+-- Ref: [leitner2026] prop:six-canonical-knot-operators
+def letterPerm : Fin 2 → ColorSector → ColorSector
+  | 0 => CanonicalBraid.boundaryPerm .sigma1
+  | 1 => CanonicalBraid.boundaryPerm .sigma2
 
-/-- Footprint of one letter: the transposition of its two active tubes. -/
-def ReebLetter.footprint : ReebLetter → ColorSector → ColorSector
-  | .s1 => CanonicalBraid.sigma1.boundaryPerm
-  | .s2 => CanonicalBraid.sigma2.boundaryPerm
-
-/-- Footprint of a word: the concatenated trajectories compose, the
-    rightmost letter acting first; the empty word moves nothing. -/
-def wordFootprint : List ReebLetter → ColorSector → ColorSector
+/-- The footprint of a word in `σ₁, σ₂`: the composite of its letters'. -/
+-- Ref: [leitner2026] prop:six-canonical-knot-operators
+def wordPerm : List (Fin 2) → ColorSector → ColorSector
   | [] => id
-  | a :: w => a.footprint ∘ wordFootprint w
+  | a :: w => letterPerm a ∘ wordPerm w
 
-/-- The canonical braid word of each row of the table. -/
-def CanonicalBraid.word : CanonicalBraid → List ReebLetter
-  | .identity      => []
-  | .sigma1        => [.s1]
-  | .sigma2        => [.s2]
-  | .garside       => [.s1, .s2, .s1]
-  | .threeCyclePos => [.s1, .s2]
-  | .threeCycleNeg => [.s2, .s1]
+/-- Concatenation of words goes to composition of footprints. -/
+-- Ref: [leitner2026] prop:six-canonical-knot-operators
+theorem wordPerm_append (u v : List (Fin 2)) :
+    wordPerm (u ++ v) = wordPerm u ∘ wordPerm v := by
+  induction u with
+  | nil => rfl
+  | cons a u ih => simp [wordPerm, ih, Function.comp_assoc]
 
-/-- Every row of the table is the footprint of its word: the table is the
-    image of the six canonical words under `π : B₃ → S₃`. -/
-theorem boundaryPerm_eq_wordFootprint (β : CanonicalBraid) :
-    β.boundaryPerm = wordFootprint β.word := by
-  funext s
-  cases β <;> cases s <;> rfl
+/-- Each letter's footprint is an involution, so `σᵢ` and `σᵢ⁻¹` have the
+    same footprint. -/
+-- Ref: [leitner2026] prop:six-canonical-knot-operators
+theorem letterPerm_involutive (a : Fin 2) (s : ColorSector) :
+    letterPerm a (letterPerm a s) = s := by
+  fin_cases a <;> cases s <;> rfl
 
-/-- `π(σ₁σ₂σ₁) = (rg)(gb)(rg)` is the Garside row `(rb)`. -/
-theorem garside_footprint :
-    CanonicalBraid.garside.boundaryPerm =
-      CanonicalBraid.sigma1.boundaryPerm ∘ CanonicalBraid.sigma2.boundaryPerm ∘
-        CanonicalBraid.sigma1.boundaryPerm := by
+/-- The braid relation holds for footprints: `σ₁σ₂σ₁` and `σ₂σ₁σ₂` have the
+    same footprint, so `wordPerm` factors through `B₃`. -/
+-- Ref: [leitner2026] prop:six-canonical-knot-operators
+theorem wordPerm_braid_relation : wordPerm [0, 1, 0] = wordPerm [1, 0, 1] := by
   funext s; cases s <;> rfl
 
-/-- `π(σ₁σ₂) = (rg)(gb)` is the positive 3-cycle row `(rgb)`. -/
-theorem threeCyclePos_footprint :
-    CanonicalBraid.threeCyclePos.boundaryPerm =
-      CanonicalBraid.sigma1.boundaryPerm ∘ CanonicalBraid.sigma2.boundaryPerm := by
-  funext s; cases s <;> rfl
+/-- The canonical braid word of each constructor: `𝟏`, `σ₁`, `σ₂`,
+    `σ₁σ₂σ₁`, `σ₁σ₂`, `σ₂σ₁`. -/
+-- Ref: [leitner2026] prop:six-canonical-knot-operators
+def CanonicalBraid.word : CanonicalBraid → List (Fin 2)
+  | .identity => []
+  | .sigma1 => [0]
+  | .sigma2 => [1]
+  | .garside => [0, 1, 0]
+  | .threeCyclePos => [0, 1]
+  | .threeCycleNeg => [1, 0]
 
-/-- `π(σ₂σ₁) = (gb)(rg)` is the negative 3-cycle row `(rbg)`. -/
-theorem threeCycleNeg_footprint :
-    CanonicalBraid.threeCycleNeg.boundaryPerm =
-      CanonicalBraid.sigma2.boundaryPerm ∘ CanonicalBraid.sigma1.boundaryPerm := by
-  funext s; cases s <;> rfl
+/-- **Each table row is the footprint of its word.** -/
+-- Ref: [leitner2026] prop:six-canonical-knot-operators
+theorem boundaryPerm_eq_wordPerm (β : CanonicalBraid) :
+    β.boundaryPerm = wordPerm β.word := by
+  funext s; cases β <;> cases s <;> rfl
 
-/-- **Proposition (`prop:six-canonical-knot-operators`), combinatorial
-    content.** Given the reading of the flow in the statement (a letter's
-    footprint is the transposition of its active tubes; a word's footprint
-    is the composite of its letters'), the footprint of each canonical word
-    is the table entry, the six footprints are bijections of the three
-    colour tubes, and they are pairwise distinct; there are six of them,
-    so they exhaust `S₃`. -/
+/-- **Six canonical knot operators (bundled).** The footprint of each
+    canonical word `β_w`, computed letter by letter, is its table permutation;
+    the six footprints are distinct bijections of the three colour sectors, so
+    they are the six elements of `S₃`. The reading of footprints as
+    `q`-Reeb-flow trajectories is the conditional hypothesis of the
+    proposition and is not in this theorem. -/
+-- Ref: [leitner2026] prop:six-canonical-knot-operators
 theorem six_canonical_knot_operators :
-    (∀ β : CanonicalBraid, wordFootprint β.word = β.boundaryPerm) ∧
-    Function.Injective (fun β : CanonicalBraid => wordFootprint β.word) ∧
-    (∀ β : CanonicalBraid, Function.Bijective (wordFootprint β.word)) ∧
+    (∀ β : CanonicalBraid, β.boundaryPerm = wordPerm β.word) ∧
+    Function.Injective (fun β : CanonicalBraid => wordPerm β.word) ∧
+    (∀ β : CanonicalBraid, Function.Bijective (wordPerm β.word)) ∧
     (CanonicalBraid.all.length = 6 ∧ CanonicalBraid.all.Nodup) := by
-  have h : (fun β : CanonicalBraid => wordFootprint β.word) =
-      CanonicalBraid.boundaryPerm :=
-    funext fun β => (boundaryPerm_eq_wordFootprint β).symm
-  refine ⟨fun β => (boundaryPerm_eq_wordFootprint β).symm, ?_, ?_,
-    canonical_braid_count_six⟩
-  · rw [h]; exact boundaryPerm_injective
-  · intro β; rw [← boundaryPerm_eq_wordFootprint]; exact boundaryPerm_bijective β
+  refine ⟨boundaryPerm_eq_wordPerm, ?_, ?_, canonical_braid_count_six⟩
+  · intro β γ h
+    apply boundaryPerm_injective
+    simpa [boundaryPerm_eq_wordPerm] using h
+  · intro β
+    rw [← boundaryPerm_eq_wordPerm]
+    exact boundaryPerm_bijective β
 
 end QOU.CategoricalReeb

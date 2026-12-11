@@ -25,7 +25,6 @@ import { conjecture } from "../../schema/builders";
  */
 export default conjecture({
   label: "conj:qbeta-toroidal-harmonics-basis",
-  renamedFrom: ["prop:qbeta-toroidal-harmonics-basis"],
   title: "Toroidal harmonics global basis",
   authorNotes: [
     { kind: "status", date: "2026-12-11", body: "Kind changed proposition -> conjecture (owner card 2026-12-11, \"Apply all\"): none of the three steps is proved. Bean qou-0ctx." },

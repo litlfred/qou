@@ -1203,6 +1203,23 @@
         "field_hash": {
           "md": "c06d00d80a5b",
           "ts": "936a9d16d54b",
+          "lean": "c5fcc5859bea",
+          "lean_statement": "98074f6c4f3d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-vol4b-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T14:21:13.645Z",
+        "reviewed_sha": "82523a7fc5a981c0bf59b8a3d53d7fac5ed874f1",
+        "evidence": "Re-reviewed after the 2026-12-10 fix: the md's last paragraph now names only (n), (1^n) via Phi_2, Phi_3 plus the Markov readout Phi_1 (no (n-1,1) readout claim). Items 1-3 match three_invariant_readouts (wedderburn-mass-formula.lean:227; chainAt = chain of drop (i+1) = prod_{j>i} X_j; transfer_chain :101, det_transfer :136, trace_transfer :144, markov_readout :151). Phi_1..Phi_3 and Phi_2 +- Phi_3 match phi1_eq :186, phi2_eq :192, phi2_add_phi3 :205 for any L multiplicative on nonzero elements (L = ln|.|; the statement's ln|sym/alt| equals the Lean difference since both are nonzero). Weights: hecke_sq :249, weights_relation :254, wedderburnFunctional_eq :266. n>=4 partitions: extra_partitions_of_four_le :282; block correspondence cited geckpfeiffer2000 Ch 7-8 as in the statement; n = 3 list uses prop:three-parameters-wedderburn. Proof steps 1-7 explain each formal check. Compiled lean-direct, axioms propext/Classical.choice/Quot.sound, no sorry."
+      },
+      {
+        "field_hash": {
+          "md": "c06d00d80a5b",
+          "ts": "936a9d16d54b",
           "lean": "c5fcc5859bea"
         },
         "result": "pass",
@@ -2349,6 +2366,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-10T18:48:20.634Z",
+  "updated_at": "2026-12-11T14:21:13.645Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

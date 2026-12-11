@@ -1,12 +1,6 @@
 import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeSqueeze
 import QOU.Transcendental.MassTheory.Fig8FailureRestatements
 import QOU.Transcendental.MassTheory.FiveTwoOhtsukiBridge
-import QOU.Transcendental.MassTheory.KnotRateRelations.LinearRelationIffTendsto
-import QOU.Transcendental.MassTheory.KnotRateRelations.RationalIffTendsto
-import QOU.Transcendental.MassTheory.KnotRateRelations.IrrationalIffTendsto
-import QOU.Transcendental.MassTheory.KnotRateRelations.Fig8LinearRelationIffRate
-import QOU.Transcendental.MassTheory.KnotRateRelations.Fig8IrrationalIffRate
-import QOU.Transcendental.MassTheory.KnotRateRelations.FiveTwoLinearRelationIffRate
 
 /-!
 # Exact growth rates of the 4₁ and 5₂ towers, and what a relation with `π` would make them
@@ -34,28 +28,28 @@ For `4₁` this is unconditional (`fig8_linear_relation_iff_rate`, `fig8_irratio
 `5₂` it is conditional on Ohtsuki (A) and (D) (`fiveTwo_linear_relation_iff_rate`,
 `fiveTwo_irrational_iff_rate`). Nothing here proves any relation holds or fails.
 
-Archimedean step: T2 fiveTwo_irrational_iff_rate
+Archimedean step: T2 linear_relation_iff_tendsto (the marker formerly named `fig8_linear_relation_iff_rate`, now in the chain)
 
-The other archimedean statements of this file are a chain of modules under
-`KnotRateRelations/`, one each (`qou-lean-rules` §7e).
+The other archimedean statements of this file are one per module in the `KnotRateRelations/` chain; import `QOU.Transcendental.MassTheory.KnotRateRelations.FiveTwoIrrationalIffRate` for all of them.
 -/
 
 namespace QOU.Archimedean.KnotRateRelations
-
 open Real Filter
 
-open QOU.Archimedean.FiveTwoOhtsukiBridge _root_.BlochWignerLobachevsky
-
-/-- **5₂, exact (conditional).** `Vol(5₂)` is irrational iff the `5₂` rate is not rational. -/
-theorem fiveTwo_irrational_iff_rate
-    (Li₂ : ℂ → ℂ) (kashaev : ℕ → ℂ) (y ζ ω : ℂ) (vol : ℝ)
-    [OhtsukiAsymptotic kashaev y ζ ω]
-    [FiveTwoTriangulation ((starRingEnd ℂ) (1 / y)) vol]
-    (hbw : IsKummerAtOhtsukiArgs Li₂ y) (hone : (Li₂ 1).im = 0)
-    (hζ : ζ = ohtsukiSum Li₂ y / (2 * (Real.pi : ℂ) * Complex.I)) :
-    Irrational vol ↔
-      ¬ ∃ r : ℚ, Tendsto (fun N : ℕ => (2 * π / N) * Real.log ‖kashaev N‖) atTop
-        (nhds (r : ℝ)) :=
-  irrational_iff_tendsto (volume_conjecture_five_two_wired Li₂ kashaev y ζ ω vol hbw hone hζ)
+/-- **A relation fixes the rate, exactly.** For any sequence `s → v`, a linear relation
+`a + bπ + c·v = 0` (`c ≠ 0`) holds iff `s → −a/c − (b/c)·π`. -/
+theorem linear_relation_iff_tendsto {s : ℕ → ℝ} {v : ℝ} (hs : Tendsto s atTop (nhds v))
+    {a b c : ℚ} (hc : c ≠ 0) :
+    (a : ℝ) + (b : ℝ) * π + (c : ℝ) * v = 0 ↔
+      Tendsto s atTop (nhds (-(a : ℝ) / c - ((b : ℝ) / c) * π)) := by
+  have hc' : (c : ℝ) ≠ 0 := by exact_mod_cast hc
+  have key : (a : ℝ) + (b : ℝ) * π + (c : ℝ) * v = 0 ↔ v = -(a : ℝ) / c - ((b : ℝ) / c) * π := by
+    constructor
+    · intro h; field_simp; linear_combination h
+    · intro h; rw [h]; field_simp; ring
+  rw [key]
+  constructor
+  · intro h; rwa [← h]
+  · intro h; exact tendsto_nhds_unique hs h
 
 end QOU.Archimedean.KnotRateRelations

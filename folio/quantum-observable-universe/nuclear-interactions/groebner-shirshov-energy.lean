@@ -315,42 +315,97 @@ theorem hecke_markov_braid_word_invariance {R M : Type*} [CommRing R] [AddCommGr
     ring
   exact ⟨h1, h2, hcyc.trans h2⟩
 
-/-- **`thm:groebner-shirshov-energy`, items 1–4 and the short-model β-decay remark**
-    (resolving declaration):
-    1. non-Hecke rules (Yang–Baxter, far commutativity, Bokut–Shiao) leave `wordEnergy` unchanged;
-    2. along any path the step changes telescope to the end-point difference;
-    3. an isolated Hecke step changes `wordEnergy` by `|c| (|h| (ℓ − 1) − 2)`, and lowers it when
-       `|h| (ℓ − 1) < 2`;
-    4. a linear trace respecting the Hecke skein relation is invariant under it;
-    and `E(p) − E(n) = −|h|` in the short typed-crossing model.
-    Confluence of the completed rewriting system (so that every path from `ξ₀` ends at the same
-    normal form) is the Gröbner–Shirshov / diamond-lemma theorem, cited, not proved here. -/
-theorem groebner_shirshov_energy_spec :
-    (∀ (u v : List ℕ) (c : ℝ),
-      (∀ i : ℕ, wordEnergy (Finsupp.single (u ++ [i + 1, i, i + 1] ++ v) c)
-          = wordEnergy (Finsupp.single (u ++ [i, i + 1, i] ++ v) c)) ∧
-      (∀ i j : ℕ, wordEnergy (Finsupp.single (u ++ [j, i] ++ v) c)
-          = wordEnergy (Finsupp.single (u ++ [i, j] ++ v) c)) ∧
-      (∀ i j : ℕ, wordEnergy (Finsupp.single (u ++ bokutShiaoRHS i j ++ v) c)
-          = wordEnergy (Finsupp.single (u ++ bokutShiaoLHS i j ++ v) c))) ∧
-    (∀ (x : List ℕ →₀ ℝ) (path : List (List ℕ →₀ ℝ)),
-      (((x :: path).zip path).map fun p => wordEnergy p.2 - wordEnergy p.1).sum
-        = wordEnergy ((x :: path).getLast (List.cons_ne_nil _ _)) - wordEnergy x) ∧
+/-! ## Part 1 (isolated terms), Part 2 (path independence under confluence), headline -/
+
+/-- `wordEnergy` is additive on finitely supported sums with disjoint supports. -/
+theorem wordEnergy_add_of_disjoint (x y : List ℕ →₀ ℝ) (h : Disjoint x.support y.support) :
+    wordEnergy (x + y) = wordEnergy x + wordEnergy y := by
+  rw [wordEnergy, Finsupp.sum_add_index_of_disjoint h, ← wordEnergy, ← wordEnergy]
+
+/-- **Part 1, isolated term.** A length-preserving, coefficient-preserving rewrite
+    `c · w ↦ c · w'` (Yang–Baxter, far commutativity, any Bokut–Shiao rule) of a term
+    whose old and new words occur nowhere else in `ξ = r + c · w` leaves `E` unchanged. -/
+theorem lengthPreserving_step_energy_eq (r : List ℕ →₀ ℝ) (w w' : List ℕ) (c : ℝ)
+    (hw : w ∉ r.support) (hw' : w' ∉ r.support) (hl : w'.length = w.length) :
+    wordEnergy (r + Finsupp.single w' c) = wordEnergy (r + Finsupp.single w c) := by
+  have hd : ∀ v : List ℕ, v ∉ r.support →
+      Disjoint r.support (Finsupp.single v c).support := by
+    intro v hv
+    rw [Finset.disjoint_right]
+    intro a ha
+    have := Finsupp.support_single_subset ha
+    rw [Finset.mem_singleton] at this
+    subst this
+    exact hv
+  rw [wordEnergy_add_of_disjoint _ _ (hd w' hw'), wordEnergy_add_of_disjoint _ _ (hd w hw),
+    wordEnergy_single, wordEnergy_single, hl]
+
+/-- **Why Part 1 needs isolation.** When the rewritten word merges with another term,
+    a length-preserving rewrite can change `E`: rewriting `σ₂σ₁σ₂ ↦ σ₁σ₂σ₁` in
+    `σ₁σ₂σ₁ − σ₂σ₁σ₂` (`E = 6`) gives `0` (`E = 0`). -/
+theorem lengthPreserving_step_can_change_energy_on_merge :
+    wordEnergy (Finsupp.single [1, 2, 1] (1 : ℝ) + Finsupp.single [1, 2, 1] (-1)) = 0 ∧
+      wordEnergy (Finsupp.single [1, 2, 1] (1 : ℝ) + Finsupp.single [2, 1, 2] (-1)) = 6 := by
+  constructor
+  · rw [← Finsupp.single_add]; simp [wordEnergy]
+  · have hd : Disjoint (Finsupp.single [1, 2, 1] (1 : ℝ)).support
+        (Finsupp.single [2, 1, 2] (-1 : ℝ)).support := by
+      rw [Finset.disjoint_left]
+      intro a ha hb
+      have h1 := Finsupp.support_single_subset ha
+      have h2 := Finsupp.support_single_subset hb
+      rw [Finset.mem_singleton] at h1 h2
+      exact absurd (h1.symm.trans h2) (by decide)
+    rw [wordEnergy_add_of_disjoint _ _ hd, wordEnergy_single, wordEnergy_single]
+    norm_num
+
+/-- Total step change along a path, `Σₖ (E(ξₖ₊₁) − E(ξₖ))`. -/
+noncomputable def energyPathChange (x : List ℕ →₀ ℝ) (path : List (List ℕ →₀ ℝ)) : ℝ :=
+  (((x :: path).zip path).map fun p => wordEnergy p.2 - wordEnergy p.1).sum
+
+/-- **Part 2 (conditional on confluence).** If two reduction paths from `ξ₀` end at the
+    same element (the unique normal form, by the diamond lemma for the
+    Gröbner–Shirshov basis), their total changes of `E` agree: both equal
+    `E(nf ξ₀) − E(ξ₀)`. -/
+theorem energyPathChange_eq_of_common_endpoint (x nf : List ℕ →₀ ℝ)
+    (p₁ p₂ : List (List ℕ →₀ ℝ))
+    (h₁ : (x :: p₁).getLast (List.cons_ne_nil _ _) = nf)
+    (h₂ : (x :: p₂).getLast (List.cons_ne_nil _ _) = nf) :
+    energyPathChange x p₁ = wordEnergy nf - wordEnergy x ∧
+      energyPathChange x p₂ = wordEnergy nf - wordEnergy x := by
+  refine ⟨?_, ?_⟩
+  · rw [energyPathChange, energyPath_telescopes, h₁]
+  · rw [energyPathChange, energyPath_telescopes, h₂]
+
+/-- **Headline for `thm:groebner-shirshov-energy`.** Part 1 for isolated terms,
+    Part 2 given a common endpoint (confluence, cited), Part 3 (single Hecke step on an
+    isolated monomial), Part 4 (Hecke skein and Markov-trace evaluations over any
+    commutative ring), and the short-model β-decay difference `E(p) − E(n) = −|h|`. -/
+-- Ref: [leitner2026] quantum-observable-universe/nuclear-interactions/groebner-shirshov-energy.md
+theorem groebner_shirshov_energy_statement :
+    (∀ (r : List ℕ →₀ ℝ) (w w' : List ℕ) (c : ℝ), w ∉ r.support → w' ∉ r.support →
+      w'.length = w.length →
+      wordEnergy (r + Finsupp.single w' c) = wordEnergy (r + Finsupp.single w c)) ∧
+    (∀ (x nf : List ℕ →₀ ℝ) (p₁ p₂ : List (List ℕ →₀ ℝ)),
+      (x :: p₁).getLast (List.cons_ne_nil _ _) = nf →
+      (x :: p₂).getLast (List.cons_ne_nil _ _) = nf →
+      energyPathChange x p₁ = energyPathChange x p₂) ∧
     (∀ (u v : List ℕ) (i : ℕ) (c h : ℝ),
       wordEnergy (Finsupp.single (u ++ [i] ++ v) (c * h) + Finsupp.single (u ++ v) c)
         - wordEnergy (Finsupp.single (u ++ [i, i] ++ v) c)
         = |c| * (|h| * ((u ++ [i, i] ++ v).length - 1) - 2)) ∧
-    (∀ (u v : List ℕ) (i : ℕ) (c h : ℝ), c ≠ 0 →
-      |h| * (((u ++ [i, i] ++ v).length : ℝ) - 1) < 2 →
-      wordEnergy (Finsupp.single (u ++ [i] ++ v) (c * h) + Finsupp.single (u ++ v) c)
-        < wordEnergy (Finsupp.single (u ++ [i, i] ++ v) c)) ∧
     (∀ {R M : Type} [CommRing R] [AddCommGroup M] [Module R M]
-      (τ : M →ₗ[R] R) (h : R) (w_sq w_lin w_id : M),
-      w_sq = h • w_lin + w_id → τ w_sq = h * τ w_lin + τ w_id) ∧
-    (∀ h : ℝ, s3Energy (shortProton h) - s3Energy (shortNeutron h) = -|h|) :=
-  ⟨nonHecke_rules_preserve_energy, energyPath_telescopes, heckeStep_energy_change,
-    heckeStep_lowers_energy_of_lt,
-    fun τ h w_sq w_lin w_id hs => trace_hecke_skein_invariance τ h w_sq w_lin w_id hs,
-    beta_decay_energy_sub_shortModel⟩
+      (τ : M →ₗ[R] R) (h z : R) (e s₁ s₂ s₁₂ s₁₂₁ w_sq₁ w_s₁sq_s₂ : M),
+      τ e = 1 → τ s₁ = z → τ s₂ = z → τ s₁₂ = z ^ 2 →
+      w_sq₁ = h • s₁ + e → w_s₁sq_s₂ = h • s₁₂ + s₂ → τ s₁₂₁ = τ w_s₁sq_s₂ →
+      τ w_sq₁ = h * z + 1 ∧ τ w_s₁sq_s₂ = z * (1 + h * z) ∧ τ s₁₂₁ = z * (1 + h * z)) ∧
+    (∀ h : ℝ, s3Energy (shortProton h) - s3Energy (shortNeutron h) = -|h|) := by
+  refine ⟨fun r w w' c hw hw' hl => lengthPreserving_step_energy_eq r w w' c hw hw' hl,
+    fun x nf p₁ p₂ h₁ h₂ => ?_, heckeStep_energy_change, ?_, beta_decay_energy_sub_shortModel⟩
+  · obtain ⟨e₁, e₂⟩ := energyPathChange_eq_of_common_endpoint x nf p₁ p₂ h₁ h₂
+    rw [e₁, e₂]
+  · intro R M _ _ _ τ h z e s₁ s₂ s₁₂ s₁₂₁ w_sq₁ w_s₁sq_s₂ he hs₁ hs₂ hs₁₂ hsq hsq₂ hcyc
+    exact hecke_markov_braid_word_invariance τ h z e s₁ s₂ s₁₂ s₁₂₁ w_sq₁ w_s₁sq_s₂
+      he hs₁ hs₂ hs₁₂ hsq hsq₂ hcyc
 
 end QOU.MassTheory.Archimedean

@@ -1301,6 +1301,23 @@
         "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
         "severity": "major",
         "evidence": "AlgebraicMassFormula takes h_phi1 : phi1 = mass_alg * hbar_sq as a hypothesis and multiplies by the inverse unit; the four AlgebraicMassData fields are unrelated to any braid (the .ts caveat of 2026-11-29 says the same). The narrative proof's actual content is step 1, that Vol_q(beta) = tr_M(beta) lies in Z[q^(+-1)][(q^2+1)^(-1)] by the cleared mass trace, and step 2, that tau_arch is defined at q0 since q0^2+1 != 0; neither is in the Lean. Fix: state in Lean that tr_M(beta) is the image of an element of Localization.Away (q^2+1) over Z[q, q^-1] (cite the full-pole-structure Lean), and treat the displayed formula as the definition of m_alg; or restate the block as a definition plus that membership lemma."
+      },
+      {
+        "field_hash": {
+          "md": "47bcc2f5583f",
+          "ts": "f504df9485f1",
+          "lean": "83f205f61c46",
+          "lean_statement": "e944b8e0d8fb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rv-vol4b-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:36:28.747Z",
+        "reviewed_sha": "41cc9b43670112ba20fd98288a4c64cacb690640",
+        "evidence": "topological-mass-formula-algebraic.lean:115 topological_mass_formula_algebraic: item 1 = adjoin Z {q^3 u^-1, q - q^-1} <= Z[q,q^-1,u^-1] (preTau_mem:91, u arbitrary unit so the u=q^2+1 case is a specialisation), item 2 = m*w = Phi1 <-> m = Phi1*w^-1 (algebraicMass_unique:107). The step tr_M(beta) in Z[z,h] is named in the statement as resting on prop:full-pole-structure-mass-trace; the archimedean input Phi1 = ln|Vol_q0| is a definition, not a Lean claim. Proof .md explains both items and cites the Lean names. No hidden hypotheses, not vacuous. lean-direct compiled 2026-12-11, #print axioms = propext, Classical.choice, Quot.sound (no sorryAx)"
       }
     ],
     "milnor-amalgamated-flow": [
@@ -2858,6 +2875,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T23:36:43.148Z",
+  "updated_at": "2026-12-11T15:36:28.747Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

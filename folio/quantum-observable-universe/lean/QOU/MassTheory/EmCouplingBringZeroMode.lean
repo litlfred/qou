@@ -1,17 +1,18 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
 /-!
-# Additive Bring Zero-Mode Combinatorics & Symbolic Period Identities (`[Field K]`)
+# Additive Bring Zero-Mode Combinatorics & Symbolic Period Identities (`[CommRing K]`)
 
 Algebraic core of `QOU.MassTheory.EmCouplingBringZeroMode` (`epic qou-dk7p`):
 * Exact `(2,4,5)` hyperbolic-triangle tiling counts (`bringTilingFaces = 240`,
   `bringTilingEdges = 360`, `bringTilingVertices = 114`, `bringTilingEuler = -6`,
   `bringTiling_b1 : 2 - bringTilingEuler = 8`) and `firstBetti g = 2 * g`.
-* Symbolic-period (`p : K`, `p ≠ 0`) Hodge and Gauss–Bonnet identities over any
-  characteristic-zero field `[Field K] [CharZero K]` (`bringZeroModeValueP p = 2 / (3 * p)`,
+* Symbolic-period (`p : K`) Hodge and Gauss–Bonnet identities over any commutative ring in
+  which `2` and `5` are units (`bringZeroModeValueP p = 2 · (3p)⁻¹` with `Ring.inverse`,
   `gaussBonnetAreaP p g = 4 * p * (g - 1)`, `bringSurfaceAreaP p = 12 * p`,
   `hodgeRatioP_at_g4`, `bringZeroMode_fully_tiling_derivedP`).
 
@@ -80,54 +81,90 @@ def gaussBonnetAreaP {K : Type*} [CommRing K] (p g : K) : K := 4 * p * (g - 1)
 
 section SymbolicPeriod
 
-variable {K : Type*} [Field K] [CharZero K]
+/-! Stated over a commutative ring, ring-first (qou-lean-rules §7c): `a / b` is
+`a * Ring.inverse b` (`= a / b` over a field, `Ring.inverse_eq_inv'`), and the identities assume
+only that the small integers `2` and `5` are units (automatic in characteristic zero). The
+period `p` need not be a unit: `Ring.inverse (c * p) = Ring.inverse p * Ring.inverse c` always. -/
+
+variable {K : Type*} [CommRing K]
 
 /-- Symbolic Bring zero-mode `2 / (3p)` with period symbol `p : K`. -/
-def bringZeroModeValueP (p : K) : K := 2 / (3 * p)
+noncomputable def bringZeroModeValueP (p : K) : K := 2 * Ring.inverse (3 * p)
 
 /-- Symbolic genus-Hodge ratio `2g / (4p(g - 1))`. -/
-def hodgeRatioP (p g : K) : K := 2 * g / (4 * p * (g - 1))
+noncomputable def hodgeRatioP (p g : K) : K := 2 * g * Ring.inverse (4 * p * (g - 1))
 
 /-- Symbolic `(2,4,5)` fundamental triangle angle defect `p - (p/2 + p/4 + p/5)`. -/
-def bringFundamentalTriangleAreaP (p : K) : K :=
-  p - (p / 2 + p / 4 + p / 5)
+noncomputable def bringFundamentalTriangleAreaP (p : K) : K :=
+  p - (p * Ring.inverse 2 + p * Ring.inverse 4 + p * Ring.inverse 5)
 
 /-- Symbolic total tiling area `240 · (p / 20) = 12p` of Bring's curve. -/
-def bringSurfaceAreaP (p : K) : K :=
+noncomputable def bringSurfaceAreaP (p : K) : K :=
   240 * bringFundamentalTriangleAreaP p
 
 /-- Symbolic topological homology ratio `(2 · 4) / Area`. -/
-def bringGroupHomologyRatioP (p : K) : K :=
-  (2 * 4) / bringSurfaceAreaP p
+noncomputable def bringGroupHomologyRatioP (p : K) : K :=
+  (2 * 4) * Ring.inverse (bringSurfaceAreaP p)
 
+/-- `8 / (12p) = 2 / (3p)` for a unit `2` (`3` need not be a unit: both sides carry the same
+`Ring.inverse (3p)`). -/
+private theorem eight_inv_twelve (p : K) (h2 : IsUnit (2 : K)) :
+    8 * Ring.inverse (12 * p) = bringZeroModeValueP p := by
+  unfold bringZeroModeValueP
+  have h4 : IsUnit (4 : K) := by
+    have e : (4 : K) = 2 * 2 := by norm_num
+    rw [e]; exact h2.mul h2
+  have e12 : (12 : K) * p = 4 * (3 * p) := by ring
+  rw [e12, Ring.mul_inverse_rev]
+  have e4 := Ring.mul_inverse_cancel _ h4
+  linear_combination 2 * Ring.inverse (3 * p) * e4
 
-theorem hodgeRatioP_at_g4 {p : K} (hp : p ≠ 0) :
+theorem hodgeRatioP_at_g4 (p : K) (h2 : IsUnit (2 : K)) :
     hodgeRatioP p 4 = bringZeroModeValueP p := by
-  unfold hodgeRatioP bringZeroModeValueP
-  field_simp [hp]
-  ring
+  rw [← eight_inv_twelve p h2]
+  unfold hodgeRatioP
+  congr 1
+  · norm_num
+  · congr 1; ring
 
-theorem bring_group_homology_ratioP_exact {p : K} (hp : p ≠ 0) :
+/-- The `(2,4,5)` tiling has total area `12p`, for units `2`, `5`. -/
+theorem bringSurfaceAreaP_eq_twelve (p : K) (h2 : IsUnit (2 : K)) (h5 : IsUnit (5 : K)) :
+    bringSurfaceAreaP p = 12 * p := by
+  unfold bringSurfaceAreaP bringFundamentalTriangleAreaP
+  have h4 : IsUnit (4 : K) := by
+    have e : (4 : K) = 2 * 2 := by norm_num
+    rw [e]; exact h2.mul h2
+  have e2 := Ring.mul_inverse_cancel _ h2
+  have e4 := Ring.mul_inverse_cancel _ h4
+  have e5 := Ring.mul_inverse_cancel _ h5
+  linear_combination (-120 * p) * e2 - 60 * p * e4 - 48 * p * e5
+
+theorem bring_group_homology_ratioP_exact (p : K) (h2 : IsUnit (2 : K)) (h5 : IsUnit (5 : K)) :
     bringGroupHomologyRatioP p = bringZeroModeValueP p := by
-  unfold bringGroupHomologyRatioP bringSurfaceAreaP bringFundamentalTriangleAreaP bringZeroModeValueP
-  field_simp [hp]
-  ring
+  rw [← eight_inv_twelve p h2]
+  unfold bringGroupHomologyRatioP
+  rw [bringSurfaceAreaP_eq_twelve p h2 h5]
+  norm_num
 
-theorem bringSurfaceAreaP_eq_gaussBonnet (p : K) :
+theorem bringSurfaceAreaP_eq_gaussBonnet (p : K) (h2 : IsUnit (2 : K)) (h5 : IsUnit (5 : K)) :
     bringSurfaceAreaP p = gaussBonnetAreaP p 4 := by
-  unfold bringSurfaceAreaP bringFundamentalTriangleAreaP gaussBonnetAreaP
+  rw [bringSurfaceAreaP_eq_twelve p h2 h5]
+  unfold gaussBonnetAreaP
   ring
 
-theorem bringZeroModeP_genus_determined {p : K} (hp : p ≠ 0) :
-    bringZeroModeValueP p = firstBettiP (4 : K) / gaussBonnetAreaP p 4 := by
-  unfold bringZeroModeValueP firstBettiP gaussBonnetAreaP
-  field_simp [hp]
-  ring
+theorem bringZeroModeP_genus_determined (p : K) (h2 : IsUnit (2 : K)) :
+    bringZeroModeValueP p = firstBettiP (4 : K) * Ring.inverse (gaussBonnetAreaP p 4) := by
+  rw [← eight_inv_twelve p h2]
+  unfold firstBettiP gaussBonnetAreaP
+  congr 1
+  · norm_num
+  · congr 1; ring
 
-theorem bringZeroMode_fully_tiling_derivedP {p : K} (hp : p ≠ 0) :
-    ((2 - bringTilingEuler : ℤ) : K) / bringSurfaceAreaP p = bringZeroModeValueP p := by
-  rw [bringTiling_b1_eq_firstBettiP, bringSurfaceAreaP_eq_gaussBonnet]
-  exact (bringZeroModeP_genus_determined hp).symm
+theorem bringZeroMode_fully_tiling_derivedP (p : K) (h2 : IsUnit (2 : K)) (h5 : IsUnit (5 : K)) :
+    ((2 - bringTilingEuler : ℤ) : K) * Ring.inverse (bringSurfaceAreaP p) =
+      bringZeroModeValueP p := by
+  rw [bringTiling_b1_eq_firstBettiP, bringSurfaceAreaP_eq_gaussBonnet p h2 h5]
+  exact (bringZeroModeP_genus_determined p h2).symm
 
 end SymbolicPeriod
 

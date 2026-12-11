@@ -1,3 +1,5 @@
+import QOU.Transcendental.Zeta.SpectralLinearIndependence.NotMertensEpsZeroBound
+import QOU.Transcendental.Zeta.SpectralLinearIndependence
 import QOU.Core.SpectralLISimple
 import QOU.Core.SpectralLIGeneric
 import MathlibExt.PrimePowerIndependence
@@ -7,18 +9,13 @@ import Mathlib.NumberTheory.LSeries.DirichletContinuation
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.RingTheory.Localization.Module
-import QOU.Transcendental.Zeta.SpectralLinearIndependence.LogPrimeLinearIndependent
-import QOU.Transcendental.Zeta.SpectralLinearIndependence.ZetaZerosLIOrdinates
-import QOU.Transcendental.Zeta.SpectralLinearIndependence.NotMertensEpsZeroBound
 
 /-!
-# `rh_li_mertens`
+# `SpectralLinearIndependence`, step 4 of 5: `rh_li_mertens`
 
-One link of `QOU.Transcendental.Zeta.SpectralLinearIndependence`:
-Linear independence on both sides of the explicit formula.
-Each module of `QOU/Transcendental/` carries one archimedean
-statement (`qou-lean-rules` §7e, owner 2026-12-04), so the file is a chain of modules;
-statement and proof are unchanged from the single-file version.
+Split from `QOU.Transcendental.Zeta.SpectralLinearIndependence` so that each module carries one archimedean step
+(owner card 2026-12-11, "Core moves, then split per precedent"; precedent PR c32c2d784).
+The file's overview is in `SpectralLinearIndependence.lean`, which holds step 1.
 
 Archimedean step: T2 rh_li_mertens
 -/

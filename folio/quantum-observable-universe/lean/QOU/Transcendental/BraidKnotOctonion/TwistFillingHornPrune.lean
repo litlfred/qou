@@ -1,4 +1,6 @@
-import QOU.Transcendental.BraidKnotOctonion.TwistFillingHornPrune.NzQLeOfVolLe
+import QOU.Core.TwistFillingQr
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import QOU.Core.TwistFillingQuadratic
 
 /-!
 # One horn for the twist family: Neumann–Zagier deficits order and prune twist knots
@@ -29,29 +31,32 @@ mouth is the Whitehead cusp; the crossing number is the divergent "length".
 -- Ref: [neumann-zagier1985] Neumann, Zagier, Topology 24 (1985) 307–332.
 -- Ref: [purcell2008] Purcell, Cusp shapes under cone deformation.
 
-Archimedean step: T3 crossing_bound_of_vol_le
+Archimedean step: T2 vol_lt_of_nzDeficit
 
-The earlier statements of this file are a chain of modules under
-`TwistFillingHornPrune/`, one archimedean statement each (`qou-lean-rules` §7e).
+The other archimedean statements of this file are one per module in the `TwistFillingHornPrune/` chain; import `QOU.Transcendental.BraidKnotOctonion.TwistFillingHornPrune.CrossingBoundOfVolLe` for all of them.
 -/
 
 set_option autoImplicit false
-
 namespace QOU.Transcendental.TwistFillingHornPrune
-
 open Real QOU.Core.TwistFillingQuadratic
 
-/-- Pruning in the crossing number: with `Q = ((2c−3)²+1)/4`, a twist knot of volume `≤ V*`
-has `(2c − 3)² + 1 ≤ 4(π² + C/Q₀)/(V∞ − V*)`. -/
-theorem crossing_bound_of_vol_le {V : ℤ → ℝ} {Vinf C Q₀ Vstar : ℝ}
-    (h : NZDeficit V Vinf C Q₀) (hQ₀ : 0 < Q₀) (hC : 0 ≤ C) {n : ℤ} (hn : n ≠ 0)
-    (hQ : Q₀ ≤ Qr n) (hV : V n ≤ Vstar) (hstar : Vstar < Vinf) :
-    ((2 * crossing n - 3 : ℤ) : ℝ) ^ 2 + 1 ≤ 4 * ((π ^ 2 + C / Q₀) / (Vinf - Vstar)) := by
-  have := nzQ_le_of_vol_le h hQ₀ hC hn hQ hV hstar
-  unfold Qr at this
-  rw [nzQ_twist n hn] at this
-  unfold qOfCrossing at this
-  push_cast at this ⊢
-  linarith
+/-- **Named hypothesis** (effective Neumann–Zagier for the twist family). Not an axiom. -/
+def NZDeficit (V : ℤ → ℝ) (Vinf C Q₀ : ℝ) : Prop :=
+  ∀ n : ℤ, n ≠ 0 → Q₀ ≤ Qr n → |Vinf - V n - π ^ 2 / Qr n| ≤ C / Qr n ^ 2
+
+/-- Strict volume order from the deficit order. -/
+theorem vol_lt_of_nzDeficit {V : ℤ → ℝ} {Vinf C Q₀ : ℝ} (h : NZDeficit V Vinf C Q₀)
+    {n m : ℤ} (hn : n ≠ 0) (hm : m ≠ 0) (hQn : Q₀ ≤ Qr n) (hQm : Q₀ ≤ Qr m)
+    (hgap : C * (1 / Qr n ^ 2 + 1 / Qr m ^ 2) < π ^ 2 * (1 / Qr n - 1 / Qr m)) :
+    V n < V m := by
+  have h1 := abs_le.mp (h n hn hQn)
+  have h2 := abs_le.mp (h m hm hQm)
+  have e1 : π ^ 2 / Qr n = π ^ 2 * (1 / Qr n) := by ring
+  have e2 : π ^ 2 / Qr m = π ^ 2 * (1 / Qr m) := by ring
+  have e3 : C / Qr n ^ 2 = C * (1 / Qr n ^ 2) := by ring
+  have e4 : C / Qr m ^ 2 = C * (1 / Qr m ^ 2) := by ring
+  rw [e1, e3] at h1
+  rw [e2, e4] at h2
+  nlinarith [h1.1, h1.2, h2.1, h2.2]
 
 end QOU.Transcendental.TwistFillingHornPrune

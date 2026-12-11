@@ -11,6 +11,7 @@ export default proposition({
   cites: ["jones1987"],
   tags: ["weak", "chirality", "hecke-letter", "skein", "left-line", "scope-a"],
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "lean.ref is the sibling bundle `weak_vertex_left_projector` (boxed identity and consequences 1–3, over an ordered field). The statement now names the ordered field, the $|q| = 1$ convention and the hypothesis $P_L \\neq 0$ of consequence 1 (standing rule 2). The knot-level scope and the provenance of $W$ are in `rem:weak-vertex-left-projector-scope` (rule 3)." },
     {
       kind: "status",
       date: "2026-12-11",

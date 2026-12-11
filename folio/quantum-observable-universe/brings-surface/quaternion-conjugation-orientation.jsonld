@@ -22,7 +22,7 @@
     "quaternions",
     "chirality"
   ],
-  "leanRef": "qou:QOU.Tetraplectic.quaternion_conjugation_orientation",
+  "leanRef": "qou:QOU.Tetraplectic.quaternion_conjugation_orientation_statement",
   "text": "quaternion-conjugation-orientation.md",
   "provenance": "authored"
 }

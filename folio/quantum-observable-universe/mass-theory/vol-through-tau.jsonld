@@ -15,7 +15,8 @@
   "title": "$\\mathrm{Vol}(K)$ factors through the fibre functor $\\tau$",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-archimedean-realization-functor",
-    "papers/quantum-observable-universe/blocks/conj-kashaev-volume-conjecture"
+    "papers/quantum-observable-universe/blocks/conj-kashaev-volume-conjecture",
+    "papers/quantum-observable-universe/blocks/rem-kashaev-as-archimedean-realization"
   ],
   "foreshadows": [
     "papers/quantum-observable-universe/blocks/conj-kashaev-volume-conjecture"

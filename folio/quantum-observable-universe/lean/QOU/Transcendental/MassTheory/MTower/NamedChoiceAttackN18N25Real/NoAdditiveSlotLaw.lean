@@ -1,21 +1,19 @@
+import QOU.Transcendental.MassTheory.MTower.NamedChoiceAttackN18N25Real
 import QOU.Transcendental.MassTheory.MTower.ColourFidelityReal
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
-import QOU.Transcendental.MassTheory.MTower.NamedChoiceAttackN18N25Real.SlotFOnePos
 
 /-!
-# `no_additive_slot_law`
+# `NamedChoiceAttackN18N25Real`, step 2 of 3: `no_additive_slot_law`
 
-One link of `QOU.Transcendental.MassTheory.MTower.NamedChoiceAttackN18N25Real`:
-Attack on N18 and N25: two scope-limited results on the colour–fidelity chart.
-Each module of `QOU/Transcendental/` carries one archimedean
-statement (`qou-lean-rules` §7e, owner 2026-12-04), so the file is a chain of modules;
-statement and proof are unchanged from the single-file version.
+Split from `QOU.Transcendental.MassTheory.MTower.NamedChoiceAttackN18N25Real` so that each module carries one archimedean step
+(owner card 2026-12-11, "Core moves, then split per precedent"; precedent PR c32c2d784).
+The file's overview is in `NamedChoiceAttackN18N25Real.lean`, which holds step 1.
 
-Archimedean step: T2 no_additive_slot_law
+Archimedean step: T3 no_additive_slot_law
 -/
 
 set_option autoImplicit false
@@ -39,7 +37,5 @@ theorem no_additive_slot_law {q : ℝ} (hq : 1 < q) :
   have hnn : 0 ≤ slotF q (slotF q 1 / 2 * (slotF q 1 / 2) * (slotF q 1 / 2)) :=
     slotF_nonneg hq (by positivity)
   linarith
-
-/-! ## N25 -/
 
 end QOU.MTower.NamedChoiceAttack

@@ -1,7 +1,8 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:gb-residue-spectral-sum",
+export default conjecture({
+  label: "conj:gb-residue-spectral-sum",
+  tracking: ["qou-rw26"],
   title:
     "Gröbner–Shirshov residue spectral sum for the mass trace",
   lean: {
@@ -9,6 +10,11 @@ export default proposition({
     validation: "not_checked",
   },
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Restated as a conjecture by the result-completeness drain (owner standing rule 2026-12-11, verbatim \"Yes, standing rule (Recommended)\", rule 1), tracked by qou-rw26. The Lean gb_residue_spectral_sum returns a class field of an instance-supplied structure, so the claim is assumed (and its shape differs from the statement); the pole structure and partial fractions are not formalised. The prf: block is kept as a sketch.",
+    },
     {
       kind: "status",
       date: "2026-12-07",

@@ -26,7 +26,7 @@
     "operator-selection",
     "beta-decay"
   ],
-  "leanRef": "qou:QOU.Knots.TL.borromean_confinement_selection",
+  "leanRef": "qou:QOU.Knots.TL.borromean_crossing_minimal",
   "text": "confinement-operator-selection.md",
   "provenance": "authored"
 }
