@@ -3,10 +3,10 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:bring-residue-resolvent-context",
   title: "Algebraic setting and downstream consequences of the Bring-residue resolvent",
-  interprets: "prop:bring-residue-resolvent",
+  interprets: "conj:bring-residue-resolvent",
   tags: ["bring-surface", "residue", "resolvent", "alpha-shift"],
   uses: [
-    "prop:bring-residue-resolvent",
+    "conj:bring-residue-resolvent",
     "thm:spectral-duality-and-cleared-clark-saddles",
   ],
   cites: ["cima-matheson-ross2006"],

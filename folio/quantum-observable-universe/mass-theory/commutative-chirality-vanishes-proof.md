@@ -1,27 +1,26 @@
-**Proof sketch.** What is missing, mathematically, is a proof that $\Phi_3$ has a finite limit as $q \to 1$, i.e. that every alternating character value $\chi^{\mathrm{alt}}_i$ entering $\Phi_3$ stays bounded away from $0$ near $q = 1$; the argument below states this in a parenthesis. Given that limit, the rest is complete.
+The idea is that the chirality term is a product of two factors, one of
+which is forced to zero by the commutative limit while the other is held
+finite by hypothesis (H).
 
-By [Frobenius S-classification](#prop:frobenius-s-classification),
-$h_{\mathrm{A}} = q - q^{-1}$ has $S$-eigenvalue $-1$, so
-$h_{\mathrm{A}}^2$ has eigenvalue $+1$. As $q \to 1$, $h_{\mathrm{A}} \to 0$ continuously,
-hence $h_{\mathrm{A}}^2 \to 0$. The chirality functional
-$\Phi_3 = \sum_i \log\lvert\chi^{\mathrm{sym}}_i / \chi^{\mathrm{alt}}_i\rvert$
-remains finite (each per-factor ratio approaches $\pm 1$ classically;
-the sum of logs approaches $0$ for any chain whose primitive factors
-include at least one ud crossing, and it approaches a finite limit
-otherwise). The product $h_{\mathrm{A}}^2 \Phi_3 \to 0 \cdot \Phi_3 = 0$.
+The first factor is $h_{\mathrm{A}}^2$. The map $q \mapsto h_{\mathrm{A}}(q) = q - q^{-1}$
+is continuous at $q = 1$, because $q$ and $q^{-1}$ both are (the point
+$q = 1$ is away from the pole at $0$), and $h_{\mathrm{A}}(1) = 1 - 1 = 0$.
+Hence $h_{\mathrm{A}} \to 0$ and so $h_{\mathrm{A}}^2 \to 0$ as $q \to 1$.
+This is the algebraic content of the commutative limit: at $q = 1$ the
+Hecke relation $(\sigma - q)(\sigma + q^{-1}) = 0$ becomes $\sigma^2 = 1$,
+and the parameter $h_{\mathrm{A}}$ that measures the departure from the
+symmetric group vanishes. By the
+[Frobenius S-classification](#prop:frobenius-s-classification) the
+factor $h_{\mathrm{A}}^2$ is $S$-even, so this is the minimal even power
+that can multiply the $S$-odd channel $\Phi_3$.
 
-For the quantum 3-integer:
-$\lim_{q \to 1}[3]_q = \lim_{q \to 1}(q^2 + 1 + q^{-2}) = 3$.
+The second factor is $\Phi_3$, which by (H) tends to a finite number $L$.
+A product of two functions with limits has as limit the product of the
+limits, so $h_{\mathrm{A}}^2 \Phi_3 \to 0 \cdot L = 0$. $\square$
 
-**Companion reading.**
-The crossing-energy interpretation of the commutative limit
-([commutative crossing energy](#rem:commutative-crossing-energy))
-shows that the same vanishing $h_{\mathrm{A}} \to 0$ corresponds geometrically
-to the unit-circle parameterisation $q = e^{i\varTheta}$, where the
-crossing weight $q - q^{-1} = 2i\sin\varTheta$ becomes pure imaginary.
-The two readings agree: the chirality channel collapses to zero in
-the strict commutative limit, while a unit-circle deformation
-recovers a non-trivial $\mathrm{U}(1)$ phase.
-
-**Diagnostic application.**
-The commutative limit gives a structural test: a feature of the formula that persists as $q \to 1$ does not depend on the quantum deformation and lies in the classical representation theory of $\mathbb{C}[S_n] = H_n(1)$. In the strict limit the chirality term $h_{\mathrm{A}}^2\Phi_3$, the one $S$-odd carrier, vanishes, so the proton–neutron splitting it carries vanishes with it. A feature that survives the limit, such as the sign of the $\Phi_1$ contribution for $Z = N$ fully paired atoms, is therefore a property of the symmetric group algebra and not of the deformation. $\square$
+Hypothesis (H) cannot be dropped: if $\Phi_3$ were unbounded near
+$q = 1$, the product $0 \cdot \infty$ would be undetermined. Whether (H)
+holds is a property of the alternating character values $\chi^{\mathrm{alt}}_i$
+entering $\Phi_3 = \sum_i \log\lvert\chi^{\mathrm{sym}}_i / \chi^{\mathrm{alt}}_i\rvert$:
+it holds when each $\chi^{\mathrm{alt}}_i$ stays bounded away from $0$
+near $q = 1$.

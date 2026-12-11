@@ -1,0 +1,17 @@
+import { remark } from "../../schema/builders";
+
+export default remark({
+  label: "rem:operator-selection-lp-degeneracy",
+  title: "The operator-selection program: degeneracy, strong duality and complementary slackness",
+  interprets: "prop:operator-selection-lp",
+  uses: ["prop:operator-selection-lp"],
+  cites: ["schrijver1986theory"],
+  tags: ["linear-programming", "lp-duality", "degeneracy"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Split from prop:operator-selection-lp by the result-completeness drain (owner standing rule 2026-12-11, verbatim \"Yes, standing rule (Recommended)\", rules 3 and 4). The proposition now states exactly items 1-4 of QOU.MassTheory.Backing.OperatorSelectionLp.operator_selection_lp_partial. Moved here: the claim that the optimal value is zero whenever feasible (it needs a feasible point with objective 0, not proved), the n = 3 vertex count (computed), strong duality (classical, cited) and its corollaries (complementary slackness, y_0* = 0), and the higher-strand table.",
+    },
+  ],
+});

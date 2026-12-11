@@ -3,6 +3,11 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   authorNotes: [
     {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Result-completeness drain (owner standing rule 2026-12-11, verbatim \"Yes, standing rule (Recommended)\", rules 3 and 4): the statement is narrowed to what the Lean demazure_at_w0_equals_y_lambda proves, saturation at w_0 for q > 1. The Lean takes the non-vanishing of D_{w_0} at q > 1 as the DemazureModel field schur_nonzero; the narrative proof derives it (Step 1). The share for w < w_0, its q = 1 limit and the LP/SDP sentence moved to rem:demazure-fiber-share.",
+    },
+    {
       kind: "note",
       date: "2026-11-24",
       body: "Formalisation audit (`qou-x60n`, `qou-z9ws`): `2026-08-30-context-classes-hand-adjudicated.lean` records the single-partition witness for the retired `QOU.BraidsAndKnots.demazure_fiber_markov_trace` context wrapper.",
