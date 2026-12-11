@@ -1,0 +1,227 @@
+{
+ "electron": {
+  "components": 2,
+  "lk": [
+   1
+  ],
+  "writhe": 3,
+  "jones": "-s**5 - s",
+  "closure_by_jones": "T(2,2)"
+ },
+ "positron": {
+  "components": 2,
+  "lk": [
+   -1
+  ],
+  "writhe": -3,
+  "jones": "(-s**4 - 1)/s**5",
+  "closure_by_jones": "mirror T(2,2)"
+ },
+ "muon": {
+  "components": 2,
+  "lk": [
+   2
+  ],
+  "writhe": 3,
+  "jones": "-s**11 + s**9 - s**7 - s**3",
+  "closure_by_jones": "T(2,4)"
+ },
+ "tau": {
+  "components": 2,
+  "lk": [
+   3
+  ],
+  "writhe": 5,
+  "jones": "-s**17 + s**15 - s**13 + s**11 - s**9 - s**5",
+  "closure_by_jones": "T(2,6)"
+ },
+ "neutrino": {
+  "components": 1,
+  "lk": [],
+  "writhe": 1,
+  "jones": "1",
+  "closure_by_jones": "unknot"
+ },
+ "antineutrino": {
+  "components": 1,
+  "lk": [],
+  "writhe": -1,
+  "jones": "1",
+  "closure_by_jones": "unknot"
+ },
+ "W+": {
+  "components": 2,
+  "lk": [
+   2
+  ],
+  "writhe": 4,
+  "jones": "-s**11 + s**9 - s**7 - s**3",
+  "closure_by_jones": "T(2,4)"
+ },
+ "W-": {
+  "components": 2,
+  "lk": [
+   -2
+  ],
+  "writhe": -4,
+  "jones": "(-s**8 - s**4 + s**2 - 1)/s**11",
+  "closure_by_jones": "mirror T(2,4)"
+ },
+ "Z": {
+  "components": 2,
+  "lk": [
+   3
+  ],
+  "writhe": 6,
+  "jones": "-s**17 + s**15 - s**13 + s**11 - s**9 - s**5",
+  "closure_by_jones": "T(2,6)"
+ },
+ "higgs-boson": {
+  "components": 2,
+  "lk": [
+   4
+  ],
+  "writhe": 8,
+  "jones": "-s**23 + s**21 - s**19 + s**17 - s**15 + s**13 - s**11 - s**7",
+  "closure_by_jones": "T(2,8)"
+ },
+ "higgs-field": {
+  "components": 1,
+  "lk": [],
+  "writhe": 0,
+  "jones": "(s**8 - s**6 + s**4 - s**2 + 1)/s**4",
+  "closure_by_jones": "4_1",
+  "snappy": [
+   "m004(0,0)",
+   "4_1(0,0)",
+   "K2_1(0,0)",
+   "K4a1(0,0)",
+   "otet02_00001(0,0)"
+  ]
+ },
+ "pi+": {
+  "components": 2,
+  "lk": [
+   1
+  ],
+  "writhe": 2,
+  "jones": "-s**5 - s",
+  "closure_by_jones": "T(2,2)"
+ },
+ "pi-": {
+  "components": 2,
+  "lk": [
+   -1
+  ],
+  "writhe": -2,
+  "jones": "(-s**4 - 1)/s**5",
+  "closure_by_jones": "mirror T(2,2)"
+ },
+ "proton": {
+  "components": 3,
+  "lk": [
+   0,
+   0,
+   0
+  ],
+  "writhe": 0,
+  "jones": "-s**6 + 3*s**4 - 2*s**2 + 4 - 2/s**2 + 3/s**4 - 1/s**6",
+  "closure_by_jones": "Borromean",
+  "snappy": [
+   "t12067(0,0)(0,0)(0,0)",
+   "6^3_2(0,0)(0,0)(0,0)",
+   "L6a4(0,0)(0,0)(0,0)",
+   "ooct02_00005(0,0)(0,0)(0,0)"
+  ]
+ },
+ "neutron": {
+  "components": 3,
+  "lk": [
+   0,
+   0,
+   0
+  ],
+  "writhe": 0,
+  "jones": "-s**6 + 3*s**4 - 2*s**2 + 4 - 2/s**2 + 3/s**4 - 1/s**6",
+  "closure_by_jones": "Borromean",
+  "snappy": [
+   "t12067(0,0)(0,0)(0,0)",
+   "6^3_2(0,0)(0,0)(0,0)",
+   "L6a4(0,0)(0,0)(0,0)",
+   "ooct02_00005(0,0)(0,0)(0,0)"
+  ]
+ },
+ "anti-muon": {
+  "components": 2,
+  "lk": [
+   -2
+  ],
+  "writhe": -3,
+  "jones": "(-s**8 - s**4 + s**2 - 1)/s**11",
+  "closure_by_jones": "mirror T(2,4)"
+ },
+ "anti-tau": {
+  "components": 2,
+  "lk": [
+   -3
+  ],
+  "writhe": -5,
+  "jones": "(-s**12 - s**8 + s**6 - s**4 + s**2 - 1)/s**17",
+  "closure_by_jones": "mirror T(2,6)"
+ },
+ "anti-proton": {
+  "components": 3,
+  "lk": [
+   0,
+   0,
+   0
+  ],
+  "writhe": 0,
+  "jones": "-s**6 + 3*s**4 - 2*s**2 + 4 - 2/s**2 + 3/s**4 - 1/s**6",
+  "closure_by_jones": "Borromean",
+  "snappy": [
+   "t12067(0,0)(0,0)(0,0)",
+   "6^3_2(0,0)(0,0)(0,0)",
+   "L6a4(0,0)(0,0)(0,0)",
+   "ooct02_00005(0,0)(0,0)(0,0)"
+  ]
+ },
+ "anti-neutron": {
+  "components": 3,
+  "lk": [
+   0,
+   0,
+   0
+  ],
+  "writhe": 0,
+  "jones": "-s**6 + 3*s**4 - 2*s**2 + 4 - 2/s**2 + 3/s**4 - 1/s**6",
+  "closure_by_jones": "Borromean",
+  "snappy": [
+   "t12067(0,0)(0,0)(0,0)",
+   "6^3_2(0,0)(0,0)(0,0)",
+   "L6a4(0,0)(0,0)(0,0)",
+   "ooct02_00005(0,0)(0,0)(0,0)"
+  ]
+ },
+ "T34": {
+  "components": 1,
+  "lk": [],
+  "writhe": 8,
+  "jones": "-s**16 + s**10 + s**6",
+  "closure_by_jones": "T(3,4)"
+ },
+ "T35": {
+  "components": 1,
+  "lk": [],
+  "writhe": 10,
+  "jones": "-s**20 + s**12 + s**8",
+  "closure_by_jones": "T(3,5)"
+ },
+ "T29": {
+  "components": 1,
+  "lk": [],
+  "writhe": 9,
+  "jones": "-s**26 + s**24 - s**22 + s**20 - s**18 + s**16 - s**14 + s**12 + s**8",
+  "closure_by_jones": "T(2,9)"
+ }
+}

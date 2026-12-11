@@ -504,7 +504,14 @@ PRODUCTION_NUCLEAR_ARM = (
     "arm_4_combined_ln_shared_hf_pauli_y1",
 )
 _PROD_WITNESS_LINK = f"[witness]({PRODUCTION_NUCLEAR_ARM[0]})"
-_PROD_ROW_LABEL = "**Production arm** (owner ruling 2026-12-10; combined Lipkin–Nogami + shared-$A$-core shape relaxation + Pauli $4N$ blocking, single-Yukawa Coulomb, `0` fit, selected constants N50–N54 (owner card 2026-12-11); " + _PROD_WITNESS_LINK + " `arm_4`):"
+# Pairing label (owner card 2026-12-11, "A: relabel arm_4 row honestly (Recommended)"): the arm's
+# pairing gap (3/2) w_tet(q0) / sqrt(A) has a derived shape on one shell (prop:quasi-spin-pairing-gap,
+# Delta = G Omega / 2) but a strength that is not derived (empirical 1/sqrt(A) form, model w_tet scale).
+_PROD_PAIRING_NOTE = (
+    "pairing: shape theorem ([quasi-spin seniority, $\\Delta = G\\Omega/2$](folio/quantum-observable-universe/nuclear-interactions/quasi-spin-pairing-gap.md)); "
+    "strength $G$: a labelled reading, not derived (empirical $1/\\sqrt{A}$ form with the model $w_{\\mathrm{tet}}$ scale)"
+)
+_PROD_ROW_LABEL = "**Production arm** (owner ruling 2026-12-10; combined Lipkin–Nogami + shared-$A$-core shape relaxation + Pauli $4N$ blocking, single-Yukawa Coulomb, `0` fit, selected constants N50–N54 (owner card 2026-12-11); " + _PROD_PAIRING_NOTE + "; " + _PROD_WITNESS_LINK + " `arm_4`):"
 _KEY_AGG = [  # (table, first-cell prefix, label, error column start, status fallback)
     ("Table 3.1b", "**Production arm", f"Nuclear rest masses, 2548 nuclei (median; production arm, {_PROD_WITNESS_LINK})", "Median", "§2d"),
     ("Table 3.2b", "**Production arm", f"Nuclear binding energy, 2548 nuclei (median; production arm, {_PROD_WITNESS_LINK})", "Median", "§2d"),
@@ -3317,7 +3324,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "[`conj:isobaric-qbeta-wigner-tfs`](folio/quantum-observable-universe/nuclear-interactions/isobaric-qbeta-wigner-tfs-conjecture.md)"
     )
     beta_band_rows.append(
-        f"| **Shared-$A$ Hellmann–Feynman Nilsson + Inelastic Cottingham $Q_n(q_0)$ + Virial Wigner $\\mathrm{{SU}}(4)$ + Lipkin–Nogami + Single-Yukawa $F_{{\\mathrm{{Y1}}}}(\\xi)$ + Thomas–Fermi–Scott $\\Delta B_e(Z)$ ($A \\ge 2$, `0` fit)** | `{int(iq_a10['qbeta_total_count'])}` | "
+        f"| **Shared-$A$ Hellmann–Feynman Nilsson + Inelastic Cottingham $Q_n(q_0)$ + Virial $I^2$ / $4T(T+2)$ (Reading) + Lipkin–Nogami + Single-Yukawa $F_{{\\mathrm{{Y1}}}}(\\xi)$ + Thomas–Fermi–Scott $\\Delta B_e(Z)$ ($A \\ge 2$, `0` fit)** | `{int(iq_a10['qbeta_total_count'])}` | "
         f"**`{int(iq_a10['qbeta_exothermic_count'])}/{int(iq_a10['qbeta_total_count'])}`** | `{_fmt_fixed(_m(iq_a10['qbeta_1009_mean_pct']), 1)}%` | "
         f"**`{_fmt_fixed(_m(iq_a10['qbeta_1009_median_pct']), 3)}%`** | `{_fmt_ppq(_m(iq_a10['qbeta_1009_median_pct']) / HUNDRED)}` | "
         f"{iq_cond_link}: [`thm:isobaric-perturbation-wigner-and-atomic-rearrangement`](folio/quantum-observable-universe/nuclear-interactions/isobaric-perturbation-wigner-and-atomic-rearrangement.md) breaks the `10%` composite $Q_{{\\beta^-}}$ ceiling at **`{_fmt_fixed(_m(iq_a10['qbeta_1009_median_pct']), 3)}%` median** (`{_fmt_fixed(_m(iq_a10['qbeta_1009_mean_abs_keV']), 1)} keV` mean / `{_fmt_fixed(_m(iq_a10['qbeta_1009_median_abs_keV']), 1)} keV` med $\\lvert\\Delta Q\\rvert$; odd-$A$ `{_fmt_fixed(_m(iq_a10['qbeta_odd_A_median_pct']), 2)}%`, $\\mathrm{{ee}}\\to\\mathrm{{oo}}$ `{_fmt_fixed(_m(iq_a10['qbeta_ee_to_oo_median_pct']), 2)}%`, $\\mathrm{{oo}}\\to\\mathrm{{ee}}$ **`{_fmt_fixed(_m(iq_a10['qbeta_oo_to_ee_median_pct']), 2)}%`**; **`{_fmt_fixed(_m(iq_a11['qbeta_1009_mean_abs_keV']), 1)} keV` mean $\\lvert\\Delta Q\\rvert$** / `{_fmt_fixed(_m(iq_a11['qbeta_1009_median_pct']), 2)}%` med with cutoff-free $A\\le 16$ topological splice; pure $(N-Z)^2$ no-Wigner control `{_fmt_fixed(_m(iq_a3['qbeta_1009_median_pct']), 2)}%`, `{_fmt_fixed(_m(iq_a3['qbeta_1009_mean_abs_keV']), 1)} keV`), preserving **`{_fmt_fixed(_m(iq_a10['binding_2542_median_pct']), 2)}%`** `2,542`-nuclide binding median, exact `0.0` $Q_\\alpha$ perturbation across `1,051` emitters, and ${{}}^{{208}}\\mathrm{{Pb}}$ $\\alpha$-stability (`{_fmt_fixed(_m(iq_a10['Q_alpha_208Pb_derived_MeV']), 2, signed=True)} MeV`, no arm selected) |"

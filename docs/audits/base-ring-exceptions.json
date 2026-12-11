@@ -269,7 +269,6 @@
   },
   "HeckeTemperleyLieb/TLCupCapCorner.lean": {
    "field-class": 3,
-   "field-tactic": 1,
    "pr": "#11438",
    "reason": "Completeness of the simples of the semisimplified Temperley–Lieb tower; classifying simple idempotents up to equivalence needs a field (bean hkmt)."
   },
@@ -279,47 +278,9 @@
    "reason": "upstream-bound: level_functional_equation_and_modulus uses braid_modular_relation of TLBraidedModular, which is field-bound at a primitive root of unity; the Gauss-sum identity itself is over a commutative ring"
   },
   "HeckeTemperleyLieb/TLGlued.lean": {
-   "field-class": 3,
+   "field-class": 1,
    "pr": "#11438",
    "reason": "The glued K-linear category of the semisimplified Temperley–Lieb tower over all strand counts; built on the negligible quotient over a field (bean hkmt)."
-  },
-  "HeckeTemperleyLieb/TLGluedAssoc.lean": {
-   "field-class": 3,
-   "field-tactic": 8,
-   "pr": "#11438",
-   "reason": "Associativity of the tensor in the glued semisimplified Temperley–Lieb category; built on the negligible quotient over a field (bean hkmt)."
-  },
-  "HeckeTemperleyLieb/TLGluedBalanced.lean": {
-   "field-class": 1,
-   "field-tactic": 1,
-   "pr": "#13460",
-   "reason": "Hand-reviewed 2026-12-11: balancing twist on the glued semisimplified Temperley–Lieb category; the glued Temperley–Lieb stack it builds on is field-bound (TLZigzag zig/zag with the cup P = δ⁻¹ e, TLGluedAssoc, TLGluedMonoidal; all field exceptions under #11438), and its objects live in TLMonObj, the idempotent completion of the quotient by negligible morphisms over a field. A ring restatement needs that upstream stack restated first (bean hkmt). The one field_simp clears A⁻¹ in the curl cancellation (A³)²·A⁻⁶ = 1."
-  },
-  "HeckeTemperleyLieb/TLGluedBraided.lean": {
-   "field-class": 3,
-   "field-tactic": 5,
-   "pr": "#13460",
-   "reason": "Hand-reviewed 2026-12-11: braiding and hexagons on the glued semisimplified Temperley–Lieb category; the glued Temperley–Lieb stack it builds on is field-bound (TLZigzag zig/zag with the cup P = δ⁻¹ e, TLGluedAssoc, TLGluedMonoidal; all field exceptions under #11438), and its objects live in TLMonObj, the idempotent completion of the quotient by negligible morphisms over a field. A ring restatement needs that upstream stack restated first (bean hkmt). The five field_simp calls clear δ⁻¹ and A⁻¹ in scalar identities of that stack."
-  },
-  "HeckeTemperleyLieb/TLGluedMonoidal.lean": {
-   "field-class": 1,
-   "pr": "#11438",
-   "reason": "Linear monoidal structure on the glued semisimplified Temperley–Lieb category; built on the negligible quotient over a field (bean hkmt)."
-  },
-  "HeckeTemperleyLieb/TLGluedRibbon.lean": {
-   "field-class": 1,
-   "pr": "#13460",
-   "reason": "Hand-reviewed 2026-12-11: right duals and ribbon structure on the glued semisimplified Temperley–Lieb category; the glued Temperley–Lieb stack it builds on is field-bound (TLZigzag zig/zag with the cup P = δ⁻¹ e, TLGluedAssoc, TLGluedMonoidal; all field exceptions under #11438), and its objects live in TLMonObj, the idempotent completion of the quotient by negligible morphisms over a field. A ring restatement needs that upstream stack restated first (bean hkmt). The cup is δ⁻¹ e₀, so δ must be invertible."
-  },
-  "HeckeTemperleyLieb/TLGluedTensor.lean": {
-   "field-class": 4,
-   "pr": "#11438",
-   "reason": "Tensor of morphisms in the glued semisimplified Temperley–Lieb category; built on the negligible quotient over a field (bean hkmt)."
-  },
-  "HeckeTemperleyLieb/TLGluedTwist.lean": {
-   "field-class": 1,
-   "pr": "#11438",
-   "reason": "Twist as a natural automorphism of the glued semisimplified Temperley–Lieb category; built on the negligible quotient over a field (bean hkmt)."
   },
   "HeckeTemperleyLieb/TLHopfLinkRow.lean": {
    "field-class": 1,
@@ -327,41 +288,19 @@
    "reason": "at a primitive root of unity the q-integers [m] are nonzero, and nonzero implies invertible (needed for the Jones–Wenzl projectors) only over a field; the Hopf trace and e·p·e identity are over a commutative ring with A and [k] units"
   },
   "HeckeTemperleyLieb/TLNegligibleQuotient.lean": {
-   "field-class": 3,
+   "field-class": 2,
    "pr": "#11438",
    "reason": "Quotient of the Temperley–Lieb tower by the negligible ideal at a primitive root of unity, and its list of simples; semisimplification needs a field (bean hkmt)."
   },
-  "HeckeTemperleyLieb/TLQuotientBraiding.lean": {
-   "field-class": 1,
-   "field-tactic": 1,
-   "pr": "#11438",
-   "reason": "Braiding and balancing twist on the semisimplified Temperley–Lieb quotient by negligible morphisms; the quotient is formed over a field (bean hkmt)."
-  },
   "HeckeTemperleyLieb/TLQuotientModularData.lean": {
-   "field-class": 3,
+   "field-class": 1,
    "pr": "#11438",
    "reason": "Braiding and S/T modular data on the semisimplified Temperley–Lieb quotient; a modular category over a field (bean hkmt)."
-  },
-  "HeckeTemperleyLieb/TLQuotientTensor.lean": {
-   "field-class": 1,
-   "pr": "#11438",
-   "reason": "Tensor product on the semisimplified Temperley–Lieb quotient by negligible morphisms; the quotient is formed over a field (bean hkmt)."
-  },
-  "HeckeTemperleyLieb/TLRectangularHom.lean": {
-   "field-class": 2,
-   "pr": "#11438",
-   "reason": "Hom spaces between simples of the semisimplified Temperley–Lieb tower (quotient by negligible morphisms), as vector spaces over a field (bean hkmt)."
   },
   "HeckeTemperleyLieb/TLSemisimpleQuotient.lean": {
    "field-class": 1,
    "pr": "#11438",
    "reason": "Which Jones–Wenzl projectors survive semisimplification at a root of unity; semisimplification and simple objects need a field (bean hkmt)."
-  },
-  "HeckeTemperleyLieb/TLSlideIso.lean": {
-   "field-class": 1,
-   "field-tactic": 4,
-   "pr": "#11601",
-   "reason": "semisimplification chain (bean hkmt): slide isomorphisms on capEmb/tens of TLCupCapCorner and TLQuotientTensor, field-bound exceptions (#11438); only δ a unit is used here, so it moves with that chain"
   },
   "HeckeTemperleyLieb/TLSpinChainMarkovTrace.lean": {
    "field-class": 1,
@@ -369,22 +308,10 @@
    "pr": "#11601",
    "reason": "the vacuum row from the spin-chain Markov trace is field-bound at a primitive root of unity (as TLVacuumRowFromJonesWenzl); the U_q(sl₂) spin-chain representation itself is restatable with q a unit (follow-up)"
   },
-  "HeckeTemperleyLieb/TLTensorCorner.lean": {
-   "field-class": 1,
-   "field-tactic": 4,
-   "pr": "#11601",
-   "reason": "semisimplification chain (bean hkmt): tensor corners on capEmb/MvN of TLCupCapCorner and TLQuotientTensor, field-bound exceptions (#11438); only δ a unit is used here, so it moves with that chain"
-  },
   "HeckeTemperleyLieb/TLVacuumRowFromJonesWenzl.lean": {
    "field-class": 1,
    "pr": "#11601",
    "reason": "at a primitive root of unity the q-integers [m] are nonzero, and nonzero implies invertible (needed for the Jones–Wenzl projectors) only over a field; ring form vacuum_row_eq_sMatrix_of_isUnit is over a commutative ring"
-  },
-  "HeckeTemperleyLieb/TLZigzag.lean": {
-   "field-class": 1,
-   "field-tactic": 7,
-   "pr": "#11601",
-   "reason": "semisimplification chain (bean hkmt): mvn_slide builds on MvN and capEmb of TLCupCapCorner and TLQuotientBraiding, which are field-bound exceptions (#11438); only δ a unit is used here, so it moves with that chain"
   },
   "HeckeTemperleyLieb/TemperleyLiebMarkovNondegenerate.lean": {
    "field-class": 2,
@@ -592,11 +519,6 @@
    "pr": "#11573",
    "reason": "Hasse-Davenport for a character of order two over a finite field: Mathlib's gaussSum, jacobiSum and quadraticChar take a finite field F (cyclic F^×, the square-root count and the substitution x = (1+y)/2 need 2 invertible in F). The coefficient ring R stays a commutative domain."
   },
-  "MathlibExt/HodgeTheory/EquivariantPolarisedPlane.lean": {
-   "field-tactic": 3,
-   "pr": "base-ring drain 2026-12-11 (bean qou-stm1)",
-   "reason": "Hand-reviewed 2026-12-11: ℝ-typed classification of polarised Hodge data by ℝˣ × ℍ (positive definiteness of gmat ⊗ gram, surjectivity of param), so no ring restatement applies; the three jmat identities now close by unit certificates, and the three field_simp calls left normalise quotients by Im τ and by matrix entries ahead of nlinarith/linarith."
-  },
   "MathlibExt/KZHolonomy/AlgebraicCurvatureAndBraidPerm.lean": {
    "field-class": 1,
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
@@ -699,11 +621,6 @@
    "field-tactic": 3,
    "pr": "#11596",
    "reason": "Ordered remainder after qou-gg5r 1/5 to 5/5: the 1 < q <= 23/20 vertex-chain sign table, positivity and boundary lemmas (onZeroBoundary, strictlyInterior, full-twist invariance), the ElectronNotTwoPhoton-bound neutral-pair factorisation and the master theorem stay over an ordered field (hub ruling: sign tables that need an order may stay, with a reduced count). All algebra is over a commutative ring with IsUnit q (shrink-only entry)."
-  },
-  "QOU/BraidsAndKnots/JonesMarkovWenzl.lean": {
-   "field-class": 1,
-   "pr": "#11896 (base-ring sweep batch 3)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (6 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "QOU/BraidsAndKnots/MarkovMirrorRefutation.lean": {
    "field-class": 2,
@@ -1368,7 +1285,7 @@
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (18 errors; first: failed to synthesize Field F). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "QOU/Nuclear/FramingSpinOrbitBeltScaleBridge.lean": {
-   "field-class": 3,
+   "field-class": 2,
    "pr": "#11896 (base-ring Nuclear batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (50 errors; first: failed to synthesize HDiv K K ?m.16). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -1650,12 +1567,6 @@
    "field-tactic": 2,
    "pr": "#11896 (base-ring sweep final batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (25 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
-  },
-  "QOU/StandardModel/WeakDecayKMSPassivityAndCouplings.lean": {
-   "field-class": 11,
-   "field-tactic": 6,
-   "pr": "#11896 (base-ring sweep final batch)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (14 errors; first: failed to synthesize Inv F). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "ToricConicOpt/BovierKramersResistanceAndCanonicalPenalty.lean": {
    "field-class": 3,

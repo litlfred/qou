@@ -1,0 +1,103 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0292",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "`BraidBoostInertialEquivalence` step (1), after F5: question the conjecture's trace, and test corpus-defined `X` under the regular trace",
+  "decides": "`BraidBoostInertialEquivalence` step (1), after F5: question the conjecture's trace, and test corpus-defined `X` under the regular trace",
+  "statement": "`BraidBoostInertialEquivalence` step (1), after F5: question the conjecture's trace, and test corpus-defined `X` under the regular trace.",
+  "topics": [
+    "beans",
+    "decision-cards",
+    "mass",
+    "conjectures",
+    "knots"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L379",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L379",
+      "quote": "2: question the trace, 1: corpus X, regular trace"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#10496",
+      "url": "https://github.com/litlfred/qou/pull/10496"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-2k68"
+    }
+  ],
+  "decidedAt": "2026-11-30",
+  "raisedAt": "2026-11-30",
+  "history": [
+    {
+      "at": "2026-11-30",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 379"
+    }
+  ],
+  "summary": "`BraidBoostInertialEquivalence` step (1), after F5: question the conjecture's trace, and test corpus-defined `X` under the regular trace",
+  "createdAt": "2026-11-30",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L379",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "10496",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}
