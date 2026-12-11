@@ -3447,5 +3447,6 @@ import TwistedFrobeniusHopf.PairingGaugeFluctuation
 import TwistedFrobeniusHopf.TwistedAmbidextrousAdjunction
 import TwistedFrobeniusHopf.frobenius_dagger_positive_definite
 import TwistedFrobeniusHopf.frobenius_relation
+import QOU.Nuclear.OneDensityOneLength
 import QOU.Nuclear.BulkEdgeShare
 import QOU.Nuclear.OneStateBAndQ
