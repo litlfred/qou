@@ -377,8 +377,9 @@ end HorizontalEmbedding
 def cq : ℂ →+* ℍ[ℝ] where
   toFun z := ⟨z.re, z.im, 0, 0⟩
   map_one' := by ext <;> simp
-  map_mul' z w := by ext <;> simp [Quaternion.re_mul, Quaternion.imI_mul, Quaternion.imJ_mul,
-    Quaternion.imK_mul]
+  map_mul' z w := by
+    ext <;> simp [Quaternion.re_mul, Quaternion.imI_mul, Quaternion.imJ_mul,
+      Quaternion.imK_mul] <;> ring
   map_zero' := by ext <;> simp
   map_add' _ _ := by ext <;> simp
 
@@ -495,6 +496,8 @@ noncomputable def parabolicZ : Multiplicative ℤ →* SL2C where
   map_one' := by
     ext i j; fin_cases i <;> fin_cases j <;> simp [translation]
   map_mul' a b := by
+    apply Subtype.ext
+    show translation _ = translation _ * translation _
     ext i j; fin_cases i <;> fin_cases j <;>
       simp [translation, Matrix.mul_apply, Fin.sum_univ_two, add_comm]
 

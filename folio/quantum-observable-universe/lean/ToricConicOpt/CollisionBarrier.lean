@@ -74,7 +74,7 @@ variable {Adj h Confined}
 
 theorem reach_mono {L L' : ℕ} (hL : L ≤ L') {a b : S} (hab : Reach Adj h L a b) :
     Reach Adj h L' a b :=
-  ReflTransGen.mono (fun _ _ ⟨hxy, hx, hy⟩ => ⟨hxy, hx.trans hL, hy.trans hL⟩) hab
+  ReflTransGen.mono (fun _ _ ⟨hxy, hx, hy⟩ => ⟨hxy, hx.trans hL, hy.trans hL⟩) _ _ hab
 
 theorem reach_trans {L : ℕ} {a b c : S} (hab : Reach Adj h L a b) (hbc : Reach Adj h L b c) :
     Reach Adj h L a c :=
@@ -82,7 +82,7 @@ theorem reach_trans {L : ℕ} {a b c : S} (hab : Reach Adj h L a b) (hbc : Reach
 
 theorem reach_symm (hsymm : ∀ x y, Adj x y → Adj y x) {L : ℕ} {a b : S}
     (hab : Reach Adj h L a b) : Reach Adj h L b a :=
-  ReflTransGen.symmetric (fun _ _ ⟨hxy, hx, hy⟩ => ⟨hsymm _ _ hxy, hy, hx⟩) hab
+  ReflTransGen.mono (fun _ _ ⟨hxy, hx, hy⟩ => ⟨hsymm _ _ hxy, hy, hx⟩) _ _ (reflTransGen_swap.mpr hab)
 
 /-- Every state reached at level `L` from a state of height `≤ L` has height `≤ L`. -/
 theorem height_le_of_reach {L : ℕ} {a b : S} (ha : h a ≤ L) (hab : Reach Adj h L a b) :
@@ -104,7 +104,7 @@ theorem allowed_mono {E E' : ℕ} (hE : E ≤ E') {a b : S} (hab : Allowed Adj h
 /-- Tunnelling only helps: a stepwise-confined transition is allowed. -/
 theorem allowedConf_imp_allowed {E : ℕ} {a b : S} (hab : AllowedConf Adj h Confined E a b) :
     Allowed Adj h Confined E a b :=
-  ⟨hab.1, hab.2.1, ReflTransGen.mono (fun _ _ hxy => hxy.1) hab.2.2⟩
+  ⟨hab.1, hab.2.1, ReflTransGen.mono (fun _ _ hxy => hxy.1) _ _ hab.2.2⟩
 
 /-- Two transitions in a row at one ceiling compose: the ceilings form an ultrametric. -/
 theorem reach_ultrametric {L M : ℕ} {a b c : S} (hab : Reach Adj h L a b)
