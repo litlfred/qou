@@ -634,7 +634,6 @@ import QOU.BraidsAndKnots.QBetaDeltaTauSurrogateOrder2
 import QOU.BraidsAndKnots.QBetaDeltaTauSurrogateTaylorCoefficients
 import QOU.BraidsAndKnots.QBetaKeystoneInteraction
 import QOU.BraidsAndKnots.QBetaPerBlockChiClosedForms
-import QOU.BraidsAndKnots.QCasimirExistsRing
 import QOU.BraidsAndKnots.QuantumTorusAJ
 import QOU.BraidsAndKnots.QuantumTorusDivision
 import QOU.BraidsAndKnots.QuantumTorusSymbol
@@ -656,7 +655,6 @@ import QOU.BraidsAndKnots.SubstrateEWHypotheses
 import QOU.BraidsAndKnots.TFromTraceCyclicity
 import QOU.BraidsAndKnots.TFromTraceCyclicityAll
 import QOU.BraidsAndKnots.TFromTraceCyclicityH3
-import QOU.BraidsAndKnots.TrMHopfSigma1SqFromHecke
 import QOU.BraidsAndKnots.TwoComponentSeifertOrbitalAndSpinStats
 import QOU.BraidsAndKnots.TwoTimeReversals
 import QOU.BraidsAndKnots.WeakDoubletChannelRankConstant
@@ -680,13 +678,11 @@ import QOU.BraidsAndKnots.nsi_q_deformed_kernel
 import QOU.BraidsAndKnots.skein_crossing_asymmetry
 import QOU.BringsSurface.AtomicityJetIndependence
 import QOU.BringsSurface.BarReflectionGridSelection
-import QOU.BringsSurface.BringColourEllipticBlock
 import QOU.BringsSurface.BringCone
 import QOU.BringsSurface.BringConeGauge
 import QOU.BringsSurface.BringConeIcosahedral
 import QOU.BringsSurface.BringConeSplitChirality
 import QOU.BringsSurface.BringConeTwoIAction
-import QOU.BringsSurface.BringDiscreteSunsetBlock
 import QOU.BringsSurface.BringDualLaplacianSpectrum
 import QOU.BringsSurface.BringE8A4Pair
 import QOU.BringsSurface.BringFirstEigenvalueCuts
@@ -700,14 +696,9 @@ import QOU.BringsSurface.BringLatticeSpanFiniteQuotient
 import QOU.BringsSurface.BringLiftingObstructionRoutes
 import QOU.BringsSurface.BringM1bM3ProposalVet
 import QOU.BringsSurface.BringNewtonIdealAndConductor50Arithmetic
-import QOU.BringsSurface.BringOrbifoldSignaturesBlock
-import QOU.BringsSurface.BringReflectionParityBlock
-import QOU.BringsSurface.BringSchurSelection
-import QOU.BringsSurface.BringSmoothnessResolution
 import QOU.BringsSurface.BringSymmetryCharacterTable
 import QOU.BringsSurface.BringSystoleTorusSkein
 import QOU.BringsSurface.BringTetraplecticMotivicBridge
-import QOU.BringsSurface.BringUnitTangentGysin
 import QOU.BringsSurface.BringsSurfaceRoot
 import QOU.BringsSurface.ChartAlgebraCommRing
 import QOU.BringsSurface.ChartCartanOneSidedIdeals
@@ -717,11 +708,8 @@ import QOU.BringsSurface.ColourCubicIso50a1
 import QOU.BringsSurface.ColourNeutralityGrading
 import QOU.BringsSurface.CombinatorialRiemannHurwitz
 import QOU.BringsSurface.DegreeThreeFromQuadric
-import QOU.BringsSurface.DescartesKnotEigenbasisInputs
-import QOU.BringsSurface.DescartesRigidity
 import QOU.BringsSurface.DescentComptonOrthogonalSplit
 import QOU.BringsSurface.DualFrameGaussianExponents
-import QOU.BringsSurface.EmbeddabilityClosureBlock
 import QOU.BringsSurface.EquivariantSurfaceAndBranchedPullback
 import QOU.BringsSurface.EvenLadderEssentialCurves
 import QOU.BringsSurface.EvenLadderMonodromyFixedPoints
@@ -737,7 +725,6 @@ import QOU.BringsSurface.JointGaloisBraidDischarged
 import QOU.BringsSurface.JointGaloisBraidFigure8
 import QOU.BringsSurface.LocalQZetaFunction
 import QOU.BringsSurface.LocalSlotProjectors
-import QOU.BringsSurface.MISWAbelianisationCartan
 import QOU.BringsSurface.MotivesArchimedean
 import QOU.BringsSurface.NonabelianStokesTrace
 import QOU.BringsSurface.OneLoopDefect
