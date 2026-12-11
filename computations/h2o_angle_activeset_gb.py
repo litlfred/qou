@@ -40,7 +40,7 @@ for _p in (str(_HERE),
     if _p not in sys.path:
         sys.path.insert(0, _p)
 import _path_bridge  # noqa: F401
-from vsepr_c2v_stationary import c2v_vsepr_stationary  # noqa: E402 — exact first-order condition
+from vsepr_c2v_stationary import c2v_vsepr_stationary  # noqa: E402 — certified stationary point (Krawczyk cut)
 from witness_base import WitnessBuilder
 from pyhecke.gram import z, hm, nf_tr, nf_of_word
 from q_parameter import Q as q0, HA as h
@@ -64,7 +64,7 @@ def trM_inv_trefoil(h_val: float, identity_nf: list[float]) -> float:
 def vsepr_angle(wH, wL, theta0: float, n: float = 1.0) -> float:
     """H–A–H angle (deg) at the minimum of the C2v two-weight energy.
 
-    Was scipy Nelder–Mead from (theta0, theta0); now the exact stationary
+    Was scipy Nelder–Mead from (theta0, theta0); now the certified stationary
     point (vsepr_c2v_stationary), which needs no start and agrees with the
     old minimiser to its xatol. theta0 is kept for the call signature."""
     return float(c2v_vsepr_stationary(wH, wL, n)[0])  # float64-ok: this probe works in float64 (bisection, batteries)
