@@ -1300,6 +1300,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "626d14a66619",
+          "ts": "2ec5135d38a7",
+          "lean": "5ee88b61d24c"
+        },
+        "result": "fail",
+        "notes": "ts ref is a level-discarding arithmetic fact; the jet lift, l_n, d_{n+1} and 24-relation presentation are not stated.",
+        "reviewed_at": "2026-12-11T17:03:56.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "vertex-algebra-jet-relations.lean:134 theorem euler_level_stable (n) : eulerChar n = eulerChar 0 and eulerChar n = -6, where eulerChar (_n : N) : Z := 2 - 2 * 4 discards n, so the level-invariance is by definition. levelHecke_succ_eq is rfl because levelHecke ignores its level, and its docstring says 'The real claim needs tr_M and l_n formalised; it is not in this file'. The .md headline (every QU/QUO relation lifts to J^n(A), d_{n+1} o l_n = id, 24 relations) has no Lean statement."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1561,6 +1580,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "626d14a66619",
+          "ts": "2ec5135d38a7",
+          "lean": "5ee88b61d24c"
+        },
+        "result": "fail",
+        "notes": "Objection survives: L(B) is a constant-function tautology unrelated to the lifting claim.",
+        "reviewed_at": "2026-12-11T17:03:56.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: euler_level_stable would hold for any constant definition and says nothing about H^(n)(q) -> H^(n+1)(q), the jet embedding, the descent or the relation count; only side items (jet_observability, descent_idempotent) carry content, and the headline remains unformalised."
       }
     ],
     "da-citation-misuse": [

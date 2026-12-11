@@ -1328,6 +1328,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "90ac764ebee7",
+          "ts": "e3d8612b6b56",
+          "lean": "00aff0d1bf31"
+        },
+        "result": "fail",
+        "notes": "Uniqueness is rw of two fields to the same function value; absolute values and the s-power equivalence are absent.",
+        "reviewed_at": "2026-12-11T17:03:55.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "knot-operator-energy-unique.lean theorem KnotOperatorEnergy.shadowPrice_unique (E1 E2 : KnotOperatorEnergy dualValue partition q) : E1.shadowPrice = E2.shadowPrice := by rw [E1.shadowPrice_eq, E2.shadowPrice_eq]. The .md claims E(lambda,q) = |u_lambda(q)| is determined by lambda, q and |.|_v, and E_{v'} = E_v^s when |.|_{v'} = |.|_v^s; no absolute value, no u_lambda and no s-power statement appear."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1639,6 +1658,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "90ac764ebee7",
+          "ts": "e3d8612b6b56",
+          "lean": "00aff0d1bf31"
+        },
+        "result": "fail",
+        "notes": "Objection survives: L(B) is a near-tautology (a function has one value) and omits the absolute-value clause entirely.",
+        "reviewed_at": "2026-12-11T17:03:55.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: L(B) only says two records pinned to the same dualValue partition q agree, which holds for any function and is weaker than, and different from, S(B)'s dependence on the absolute value and its equivalence-class rule E_{v'} = E_v^s."
       }
     ],
     "da-citation-misuse": [

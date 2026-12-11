@@ -930,7 +930,7 @@
           "in_degree": 0,
           "cone_size": 39,
           "depth": 19,
-          "pagerank": 0.000078,
+          "pagerank": 7.8e-05,
           "edge_span_max": 0,
           "edge_span_mean": 0,
           "worst_target": ""
@@ -1563,6 +1563,50 @@
         "reviewed_at": "2026-12-10T23:33:22.946Z",
         "reviewed_sha": "f15f660ded7fd5d814343ebf69925f2782300a07",
         "notes": "Re-review after SM-0 cut (#13372): only the pointer sentence to prop:borromean-decuplet was removed (now rem:baryon-decuplet-pointer). Statement, scope note and weight table unchanged; the 2026-12-07 re-review pass (scoped statement vs OctetWeightDegeneracy) still applies."
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "26faa7c02dfa",
+          "ts": "2f5ef13d3386",
+          "lean": "f44d628d22bb",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/EightfoldWay/OctetWeightDegeneracy.lean"
+        },
+        "result": "warn",
+        "notes": "Scoped claims are stated honestly in the module, but the ts-ref theorem itself is a rfl statement detached from the octet table.",
+        "reviewed_at": "2026-12-11T17:03:56.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "OctetWeightDegeneracy.lean:138 weight_function_cannot_separate_lambda_sigma0 (f : Weight -> S) : forall wLam wSig, wLam = (0,0) -> wSig = (0,0) -> f wLam = f wSig := by rintro ... rfl, which never refers to octetWeights. The .md scope ('the eight octet weights have exactly one collision, at the origin ... decuplet weights are distinct ... isospin is not a function of the weight') is stated by sibling decls lambda_sigma0_same_weight (:118), octet_degeneracy_only_at_origin (:124), decuplet_weights_nodup (:97), isospin_not_a_function_of_weight (:172); the 10+8+8+1 decomposition is cited (jimbo1986), as the .md says."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "26faa7c02dfa",
+          "ts": "2f5ef13d3386",
+          "lean": "f44d628d22bb",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/EightfoldWay/OctetWeightDegeneracy.lean"
+        },
+        "result": "warn",
+        "notes": "Partial, disclosed: Lean checks the table-level weight facts; the decomposition and the weight table's derivation are cited or narrative.",
+        "reviewed_at": "2026-12-11T17:03:56.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: the weights are hard-coded lists copied from the .md table, so L(B) cannot confirm that the (2,1) channel has these weights, and the ts-ref theorem is true for any f by rfl. Partly rebutted: the .md Scope says exactly that the machine check 'starts from that table' and the decomposition is cited; within that scope the collision, distinctness and isospin facts are genuinely decided."
       }
     ]
   },

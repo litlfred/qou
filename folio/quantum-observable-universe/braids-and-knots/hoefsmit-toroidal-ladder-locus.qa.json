@@ -1731,6 +1731,48 @@
         "evidence": "lean.ref QOU.BraidsAndKnots.toroidal_locus_forced (hoefsmit-toroidal-ladder-locus.lean:69): [CommRing R] [IsDomain R], '(h : ∀ d : R, (d + α - β) * (d + α + β + 1) = d ^ 2 - 1) : 2 * α = -1 ∧ (2 * β = 1 ∨ 2 * β = -3)'. The narrative's hypothesis (field of characteristic zero) is stronger than IsDomain, and in such a field the division-free conclusion is exactly α = -1/2, β ∈ {1/2, -3/2}; so the Lean statement implies the narrative one. Proof is coefficient matching at d = 0, 1 and mul_eq_zero, matching the narrative proof; sorry-free, non-vacuous (the module note gives a product-ring counterexample showing IsDomain is load-bearing). Converse (validity) is toroidal_locus_valid. The q-deformed remark in the Context section is not part of the statement.",
         "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
       }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "579c5e0e612f",
+          "ts": "6113c796063b",
+          "lean": "80f5b426018c"
+        },
+        "result": "pass",
+        "notes": "Exact statement in an integral domain",
+        "reviewed_at": "2026-12-11T17:02:44.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "toroidal_locus_forced (hoefsmit-toroidal-ladder-locus.lean:69) assumes ∀ d, (d+α-β)(d+α+β+1) = d^2-1 and concludes 2α = -1 ∧ (2β = 1 ∨ 2β = -3), i.e. the .md's α = -1/2, β ∈ {1/2, -3/2} over a char-0 field (Lean is slightly more general: IsDomain)."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "579c5e0e612f",
+          "ts": "6113c796063b",
+          "lean": "80f5b426018c"
+        },
+        "result": "pass",
+        "notes": "Objection rebutted: Lean is the .md forcing statement",
+        "reviewed_at": "2026-12-11T17:02:44.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "toroidal_locus_forced (:69) has the .md hypothesis verbatim and the conclusion in division-free form; the q-deformed remark and physical reading are context, not part of the claim."
+      }
     ]
   },
   "updated_at": "2026-12-07T23:52:44.648Z",

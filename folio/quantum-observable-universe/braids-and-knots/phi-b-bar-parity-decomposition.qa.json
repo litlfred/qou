@@ -1920,6 +1920,50 @@
         "severity": "major",
         "evidence": "New QOU.MassTheory.Backing.PhiBBarParityDecomposition.phi_b_bar_parity_decomposition: existence of 2f=(f+sf)+(f-sf) with even/odd parts for any ring involution over any CommRing, plus uniqueness when 2 is not a zero divisor (previous ref lacked uniqueness)."
       }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "5efc8f15c120",
+          "ts": "2517840dec3a",
+          "lean": "9effff51e04e",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/PhiBBarParityDecomposition.lean"
+        },
+        "result": "pass",
+        "notes": "Decomposition and uniqueness stated as in .md",
+        "reviewed_at": "2026-12-11T17:03:09.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "phi_b_bar_parity_decomposition (lean/QOU/MassTheory/Backing/PhiBBarParityDecomposition.lean:33) states, for an involutive ring endomorphism σ, 2f = (f+σf)+(f-σf) with the parity laws, and uniqueness when 2x=0 → x=0 — the .md statement verbatim."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "5efc8f15c120",
+          "ts": "2517840dec3a",
+          "lean": "9effff51e04e",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/PhiBBarParityDecomposition.lean"
+        },
+        "result": "pass",
+        "notes": "Objection rebutted",
+        "reviewed_at": "2026-12-11T17:03:09.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Hypotheses (CommRing, involution, 2 non-zero-divisor for uniqueness) and both conclusions of phi_b_bar_parity_decomposition (:33) coincide with the .md."
+      }
     ]
   },
   "updated_at": "2026-12-07T19:32:11.512Z",

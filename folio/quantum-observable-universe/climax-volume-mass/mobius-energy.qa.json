@@ -1307,6 +1307,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "afcfb113dafc",
+          "ts": "4de795687494",
+          "lean": "75a011aaaf26",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/MobiusEnergyClassicalLimit.lean"
+        },
+        "result": "fail",
+        "notes": "Lean adds hypothesis hlim (q->1 limit passes under the two-point integral), absent from the .md statement's hypotheses; E_cat is an arbitrary function.",
+        "reviewed_at": "2026-12-11T17:03:55.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "MobiusEnergyClassicalLimit.lean:54 theorem mobius_energy takes hFH, hR, hRconst, hN (the .md's kernel reductions, (R), (N)) and also hlim : forall rho, Tendsto (fun q => E_cat q rho) (nhdsWithin 1 {1}^c) (nhds (J.I (limKernel * limLine))), with E_cat : R -> C -> R a free function. The .md lists only the two kernel reductions, (R) and (N) before 'Under these hypotheses', so the Lean states a conditionally weaker result: the analytic limit is assumed, and only the integrand algebra is proved."
       }
     ],
     "proof-no-self-assuming-projection": [

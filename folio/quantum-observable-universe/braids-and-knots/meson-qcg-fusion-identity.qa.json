@@ -147,6 +147,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "cdb03cf624c0",
+          "ts": "34026fdab4a4",
+          "lean": "9aeb3e50026a"
+        },
+        "result": "pass",
+        "notes": "Fusion identity stated in multiplied and q-integer forms",
+        "reviewed_at": "2026-12-11T17:03:09.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "meson_qCG_3x4 (meson-qcg-fusion-identity.lean:48) states (q^3-q^-3)(q^4-q^-4) = (q-q^-1)((q^2-q^-2)+(q^4-q^-4)+(q^6-q^-6)) given q·qi = 1; meson_qCG_3x4_qInt (:75) states [3]_q[4]_q = [2]_q+[4]_q+[6]_q directly."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -408,6 +427,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "cdb03cf624c0",
+          "ts": "34026fdab4a4",
+          "lean": "9aeb3e50026a"
+        },
+        "result": "pass",
+        "notes": "Objection rebutted: identical identity",
+        "reviewed_at": "2026-12-11T17:03:09.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "The referenced decl is the denominator-cleared form of [3][4] = [2]+[4]+[6]; :75 restates it with symmetric q-integers, so nothing is weakened."
       }
     ],
     "da-citation-misuse": [

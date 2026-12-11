@@ -1223,6 +1223,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "1db4ab48ea5a",
+          "ts": "ec8c6e074e90",
+          "lean": "a0c374ae84e7"
+        },
+        "result": "pass",
+        "notes": "Both anchor identities stated for all q>0 with dim_q from the q-hook-length formula; non-vacuous.",
+        "reviewed_at": "2026-12-11T17:03:56.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "selection-rule-anchors-c1-c3.lean:117 selection_rule_c1_anchor_derived (hq : 0 < q) : (dimQ q [2] + dimQ q [1,1]) / 2 = 1, and :122 selection_rule_c3_anchor_derived : (sum of dimQ over the five partitions of 4) / 4 = 5/2 + (3/4)(q - q^-1)^2, over an ordered field. dimQ is [n]_q! / prod of hook q-integers computed from the shape (HeckeTemperleyLieb/QHookDimension.lean:106), so these are exactly lw(1) = 1 and lw(3) = 5/2 + (3/4)h^2 of the .md."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1484,6 +1503,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "1db4ab48ea5a",
+          "ts": "ec8c6e074e90",
+          "lean": "a0c374ae84e7"
+        },
+        "result": "pass",
+        "notes": "Objection (hard-coded partition lists, fake dim_q) rebutted: the lists are all partitions of 2 and 4, dimQ is computed from hooks.",
+        "reviewed_at": "2026-12-11T17:03:56.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: L(B) could encode dim_q by fiat or omit partitions. Rebutted: the sums run over [2],[1,1] and [4],[3,1],[2,2],[2,1,1],[1,1,1,1], i.e. all lambda |- 2 and lambda |- 4, and dimQ is the q-hook-length formula; the identities hold for every q > 0 as S(B) claims."
       }
     ],
     "da-citation-misuse": [

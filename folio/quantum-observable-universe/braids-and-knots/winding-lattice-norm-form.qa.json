@@ -947,7 +947,7 @@
           "in_degree": 1,
           "cone_size": 2,
           "depth": 2,
-          "pagerank": 0.000095,
+          "pagerank": 9.5e-05,
           "edge_span_max": 0,
           "edge_span_mean": 0,
           "worst_target": ""
@@ -1689,6 +1689,50 @@
         "reviewed_sha": "2e33aa2037e2293044a364e8b32a2177e205b09f",
         "evidence": "QOU.QBeta.WindingLatticeNormForm.winding_lattice_norm_form (lean/QOU/Nuclear/WindingLatticeNormForm.lean:161): any CommRing, s*s=3: (c(2m+l))^2-(c l s)^2 = c^2((2m+l)^2-3l^2); norm3(pell3 1)=1 and all powers norm 1 [item 1]; normPhi(goldenPow 1) = -1 and normPhi(goldenPow n) = (-1)^n [item 2]. Covers every claim of the italic statement; the unitalicised remark consequences are commentary. Sorry-free, Mathlib-only.",
         "notes": "Independent re-review after the lean.ref bundling fix; reviewer did not author the fix. Bean qou-kmab."
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "1442f4a32a4c",
+          "ts": "28dd5772fff6",
+          "lean": "ca400e84190a",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Nuclear/WindingLatticeNormForm.lean"
+        },
+        "result": "pass",
+        "notes": "Italic statement (identity + Pell/golden norms) stated exactly over CommRing",
+        "reviewed_at": "2026-12-11T17:03:41.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "winding_lattice_norm_form (lean/QOU/Nuclear/WindingLatticeNormForm.lean:161) states, for s*s = 3 in any CommRing, (c(2m+l))^2 - (cls)^2 = c^2((2m+l)^2 - 3l^2), norm3 (pell3 n) = 1 for all n, normPhi (goldenPow 1) = -1 and normPhi (goldenPow n) = (-1)^n — the .md's displayed identity and items 1-2."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "1442f4a32a4c",
+          "ts": "28dd5772fff6",
+          "lean": "ca400e84190a",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Nuclear/WindingLatticeNormForm.lean"
+        },
+        "result": "warn",
+        "notes": "Formal statement matches; the 'never null' and Im V consequences rest on norm3_ne_neg_one / prose, not on the referenced decl",
+        "reviewed_at": "2026-12-11T17:03:42.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Objection: the .md's consequences (form never vanishes on nonzero classes, Im V_{4_1} sign formula) are not in winding_lattice_norm_form (:161); the file has norm3_ne_neg_one (:147) but no non-vanishing statement. The italic proposition itself is fully stated, so the objection is only partial."
       }
     ]
   },

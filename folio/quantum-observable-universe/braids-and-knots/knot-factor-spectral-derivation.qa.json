@@ -166,6 +166,26 @@
         "severity": "critical",
         "evidence": "lean/QOU/BraidKnot/knot_factor_spectral_derivation.lean did not derive the spectral formula. KnotFactorSpectralContext carried ten fields of which eight were DATA - q, Partition, partitions, plancherelWeight, chi_beta, chi_beta_mirror, chi_one, knotFactor - and two were the claims; knot_factor_spectral_derivation was a def whose body was ctx.claim_knot_factor_spectral. The 2026-08-30 pass removed the sibling projection on the stated ground that \"the content stays in the class field ... which asserts the same proposition under the same hypotheses\". That ground is wrong here: a field is a hypothesis only when it constrains the class PARAMETERS, and the sole parameter n does not appear in the identity, so the binder assumed nothing about caller data.",
         "notes": "Repaired to 1a disposition 3. Naming recovers content here (unlike six-term) because the two named propositions COMBINE: knotFactor_eq_one_of_trivial_braid derives a_K = 1 for a braid with the identity character, from the spectral formula plus the normalisation, using the chi_one non-vanishing the class carried as chi_one_ne_zero. That is the propositions own unknot consistency check and it is sorry-free. Verdict stays fail: H_n(R,q), beta_K and its mirror, the characters chi_lambda, the Gram pairing, and the definition w_lambda = dim_q^2(V_lambda)/[n]_q! that makes the weights PLANCHEREL rather than arbitrary reals summing to one are all unencoded. The class field q was unused by the identity and is gone with it. Side fix: five .md paths in the file named braids-and-knots/, a chapter that does not hold this block - it is in mass-theory/. Verified lean-direct exit 0. Bean qou-z9ws."
+      },
+      {
+        "field_hash": {
+          "md": "d9caaf4fd18f",
+          "ts": "f9ecbcda8861",
+          "lean": "16065f9a19e3",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/KnotFactorSpectralDerivation.lean"
+        },
+        "result": "pass",
+        "notes": "All identities stated over abstract semisimple data plus two-row vanishing",
+        "reviewed_at": "2026-12-11T17:02:44.000Z",
+        "reviewed_sha": "f2fbd888297cfcf5bae3902f510cf7741f0aff0e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "knot_factor_spectral_derivation (lean/QOU/MassTheory/Backing/KnotFactorSpectralDerivation.lean:128) states τ(π b·b')/τ(1) = τ(π b·π b') = Σ τ(e_l) χ_l b χ_l b' / χ_l(1)^2, τ(e_l)=y_l χ_l(1), Σ τ(e_l)=1, a_1=1, and at z=q^3/(q^2+1) the trace is a sum over two-row diagrams only — the .md claim, with b' general (stronger)."
       }
     ],
     "proof-no-self-assuming-projection": [

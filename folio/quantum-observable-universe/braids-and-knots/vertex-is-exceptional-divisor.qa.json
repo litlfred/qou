@@ -1322,6 +1322,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "33b2947c9c66",
+          "ts": "3e1e41de7734",
+          "lean": "3eba86869809"
+        },
+        "result": "fail",
+        "notes": "Predicates over free carriers; no Hecke generator, no quantification over σ_i; Φ = id satisfies the localisation predicate",
+        "reviewed_at": "2026-12-11T17:03:41.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "vertex_is_exceptional_divisor (vertex-is-exceptional-divisor.lean:69) is a Prop on an abstract DivisorSupport (free V, A0, onDivisor : V → Prop, toBase) and an arbitrary VertexAction; it does not mention S_p ≅ P^1, the fibre functor or the σ_i, so it does not state the conjecture's 'every Hecke generator σ_i ...'. Nothing is faked (no proof), but the encoding is a free-carrier stand-in."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1651,6 +1670,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "33b2947c9c66",
+          "ts": "3e1e41de7734",
+          "lean": "3eba86869809"
+        },
+        "result": "warn",
+        "notes": "No fake proof; Lean only names predicates; caveat discloses that nothing is formalised",
+        "reviewed_at": "2026-12-11T17:03:41.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Objection: L(B) (:69, :84, :101) is free-carrier predicates that say nothing about H_n(R,q) or the Reeb bundle. Partly rebutted: the block is a conjecture, nothing is proved from these defs, and the caveat says localisation, confinement and completeness are not formalised."
       }
     ],
     "da-citation-misuse": [

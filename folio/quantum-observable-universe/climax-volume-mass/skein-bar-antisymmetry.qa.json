@@ -1192,6 +1192,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "cdc411d6942f",
+          "ts": "e54836db122c",
+          "lean": "aa266327db0e"
+        },
+        "result": "pass",
+        "notes": "Lean states the bar image of (S) and the equivalence of (S) with its bar image; matches the .md's algebraic claim.",
+        "reviewed_at": "2026-12-11T17:03:56.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "skein-bar-antisymmetry.lean:23 skein_bar_antisymmetry (hq : q * qInv = 1) (h : SkeinRel q Lp Lm L0 qInv hq) : Lm - Lp = (qInv - q) * L0, with bar_q_minus_qInv, bar_Lp_minus_Lm (the two displayed sign flips) and skein_bar_consistent : SkeinRel q Lp Lm L0 qInv <-> SkeinRel qInv Lm Lp L0 q (bar applied to (S) is (S) times -1). This is the .md's claim; the elements live in a commutative ring R rather than H_n(q), harmless as only linear operations occur."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1453,6 +1472,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "cdc411d6942f",
+          "ts": "e54836db122c",
+          "lean": "aa266327db0e"
+        },
+        "result": "pass",
+        "notes": "Objection (claim is a linear tautology; L's placed in a commutative ring) does not survive: S(B) itself is that linear statement.",
+        "reviewed_at": "2026-12-11T17:03:56.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: L(B) never defines the bar involution on H_n(q) and puts L+, L-, L0 in a commutative ring, while the Hecke algebra is noncommutative. Rebutted: S(B) only asserts that substituting (L-, L+, L0, q^-1) into (S) yields -(S), a linear identity that L(B) proves and that holds verbatim in any module."
       }
     ],
     "da-citation-misuse": [

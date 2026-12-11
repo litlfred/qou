@@ -1207,6 +1207,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "3724e9fd4717",
+          "ts": "9cf6e6321b68",
+          "lean": "f0bb1b86c369"
+        },
+        "result": "pass",
+        "notes": "Identity stated exactly for every real q>0; positive-closure ratio stated in cleared-denominator ring form.",
+        "reviewed_at": "2026-12-11T17:03:55.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "coulomb-strong-ratio-q-rational.lean:61 theorem coulomb_strong_ratio_q_rational (q : R) (hq : 0 < q) : Real.tanh (Real.log q) = (q^2 - 1)/(q^2 + 1), composed of tanh_log_eq_qDiffOverSum and qDiffOverSum_eq_qSqDiff_over_qSqSum, matching the .md displayed identity for every real q > 0. coulomb_strong_ratio_positive_closure states (n(q-qi))(q^2+1) = (n(q+qi))(q^2-1) given q*qi = 1, the .md's positive-closure ratio clause."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1468,6 +1487,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "3724e9fd4717",
+          "ts": "9cf6e6321b68",
+          "lean": "f0bb1b86c369"
+        },
+        "result": "pass",
+        "notes": "Objection (ratio clause only in cleared form, parts written in by hand) is weak: the .md's headline is the identity, proved exactly.",
+        "reviewed_at": "2026-12-11T17:03:55.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: the positive-closure clause takes the antisymmetric/symmetric parts as n(q - q^-1), n(q + q^-1) by hand rather than from def:coulomb-charge, and clears denominators. Rebutted: with n_- = 0 these are the stated parts, cleared form is equivalent when q^2+1 and q+q^-1 are nonzero, and the main tanh(ln q) identity is proved verbatim."
       }
     ],
     "da-citation-misuse": [

@@ -1414,6 +1414,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "193701e4eca6",
+          "ts": "09e824a4fb71",
+          "lean": "bc77b112353a",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/TraceLocalityMeetsGsNonLocality.lean"
+        },
+        "result": "fail",
+        "notes": "lean.ref is a class whose field is the locality identity; z_- identity absent; nothing proved",
+        "reviewed_at": "2026-12-11T17:03:41.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "class HasReconciliation (lean/QOU/Observations/TraceLocalityMeetsGsNonLocality.lean:35) carries trM, markovParameter and generator as free data with field markovLocality : trM (x * generator n) = markovParameter * trM x — the claim posited as a field (self-assuming), with no H_n(q), no σ_n^-1 / z_- = z - (q - q^-1) identity, and no theorem."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1732,6 +1752,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "193701e4eca6",
+          "ts": "09e824a4fb71",
+          "lean": "bc77b112353a",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/TraceLocalityMeetsGsNonLocality.lean"
+        },
+        "result": "warn",
+        "notes": "Objection survives (Lean posits the claim) but the caveat says it is not formalised",
+        "reviewed_at": "2026-12-11T17:03:41.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "L(B) (HasReconciliation, :35) is satisfied by any instance supplying markovLocality, so it proves nothing about the Hecke Markov trace; the caveat states exactly that the proposition is not formalised."
       }
     ],
     "da-citation-misuse": [

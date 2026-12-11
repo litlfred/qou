@@ -1194,6 +1194,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "0cb230bc3e6e",
+          "ts": "12dca436620b",
+          "lean": "59050d088244"
+        },
+        "result": "fail",
+        "notes": "Lean assumes continuity of the pieces and proves only quotient-minus continuity over R; rationality, p-adic/F_p cases and the ordering clause are absent.",
+        "reviewed_at": "2026-12-11T17:03:56.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "shadow-price-continuity.lean:18 theorem ShadowPriceContinuity (w d cl : R -> R) (q0) (hw hd hc : ContinuousAt ...) (hne : d q0 != 0) : ContinuousAt (fun q => w q / d q - cl q) q0 := (hw.div hd hne).sub hc. The .md claims u_lambda is a rational function with denominator [k]_q! d_lambda(q), continuous on the generic locus over R, Q_p and F_p, and that strict |y_l1| < |y_l2| gives lambda1 <=_q lambda2 on a neighbourhood; only the real continuity step, with continuity assumed for arbitrary w, d, cl, is stated."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1455,6 +1474,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "0cb230bc3e6e",
+          "ts": "12dca436620b",
+          "lean": "59050d088244"
+        },
+        "result": "fail",
+        "notes": "Objection survives: L(B) is the Mathlib fact that w/d - c is continuous when each piece is, strictly weaker than S(B).",
+        "reviewed_at": "2026-12-11T17:03:56.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: L(B) takes the continuity S(B) is supposed to derive from rationality as hypotheses, covers only the archimedean realisation, and omits the neighbourhood-ordering consequence entirely; nothing in the .md discloses the restriction."
       }
     ],
     "da-citation-misuse": [

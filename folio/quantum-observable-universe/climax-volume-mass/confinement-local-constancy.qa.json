@@ -1212,6 +1212,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "01db85c9b2d7",
+          "ts": "d6049a733de9",
+          "lean": "240cca73e21c"
+        },
+        "result": "pass",
+        "notes": "Genuine local-constancy theorem, stated for arbitrary continuous energies/components (a generalisation); non-vacuous.",
+        "reviewed_at": "2026-12-11T17:03:55.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "confinement-local-constancy.lean:125 theorem ConfinementLocalConstancy (u comp : iota -> R -> R) (Q) (hQ : IsOpen Q) (hu hc : ContinuousOn on Q) (hq : q in Q) (hB : q notin phaseBoundaryCont u Q) (hZ : q notin blockZeroSet comp Q) : exists U open, q in U and forall q' in U, levelAt u comp q' = levelAt u comp q. This is the .md conclusion (exists open U with l(K,q') = l(K,q) off B u Z_K); the .md's 'no poles' hypothesis appears as continuity on Q, and blockZeroSet is Z_K verbatim."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1473,6 +1492,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "01db85c9b2d7",
+          "ts": "d6049a733de9",
+          "lean": "240cca73e21c"
+        },
+        "result": "pass",
+        "notes": "Objection (Lean abstracts away H_n, e_lambda, u_lambda) rebutted: the abstract theorem implies the instance.",
+        "reviewed_at": "2026-12-11T17:03:55.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Strongest objection: L(B) never mentions the Hecke algebra, central idempotents or the actual u_lambda, so it might prove a different statement. Rebutted: the theorem quantifies over all continuous u, comp on open Q, so it specialises to E(lambda,q) = |u_lambda(q)| and comp = |e_lambda(q)T_w| under S(B)'s semisimplicity/no-pole hypotheses; levelAt is the confinement level and phaseBoundaryCont the tie/vanishing locus."
       }
     ],
     "da-citation-misuse": [

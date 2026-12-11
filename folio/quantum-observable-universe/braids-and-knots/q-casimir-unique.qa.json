@@ -1329,6 +1329,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f89025425cb9",
+          "ts": "ba431302548e",
+          "lean": "23a33ee6ae48"
+        },
+        "result": "fail",
+        "notes": "Lean proves the negation of an unconstrained variant, not the .md uniqueness",
+        "reviewed_at": "2026-12-11T17:03:41.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QCasimir.not_unique_up_to_scalar_unconstrained (q-casimir-unique.lean:105) states ¬ ∀ central C, C differs from QCasimir by a scalar, for unconstrained C. The .md claims uniqueness among central elements FE + φ(K,K^-1) with eigenvalue [j]_q[j+1]_q; that statement does not appear."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1640,6 +1659,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f89025425cb9",
+          "ts": "ba431302548e",
+          "lean": "23a33ee6ae48"
+        },
+        "result": "warn",
+        "notes": "L(B) is a different (negative) statement; caveat discloses",
+        "reviewed_at": "2026-12-11T17:03:41.000Z",
+        "reviewed_sha": "39909e05ebc1a338e378bb2a94505c63589529dc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stmt-da-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "Objection survives: L(B) (:105) is a counter-statement about unconstrained central elements and does not touch the .md claim; mitigated only because the caveat says the constrained uniqueness is not formalised."
       }
     ],
     "da-citation-misuse": [
