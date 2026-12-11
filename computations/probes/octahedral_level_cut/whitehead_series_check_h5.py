@@ -1,5 +1,6 @@
 import mpmath as mp
-mp.mp.dps=60
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(60)
 exec(open('whitehead_series_check.py').read().split('for M in')[0])
 for M in (48,96,192,384):
     N=2*M+1; h=pi/N

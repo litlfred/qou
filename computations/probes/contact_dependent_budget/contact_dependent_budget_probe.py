@@ -6,7 +6,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 COMPD = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, COMPD)
 import mpmath as mp
-mp.mp.dps = 30
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(30)
 import tetrahedral_3d_simplicial_binding as TB
 from coulomb_energy import coulomb_energy_mev
 from q_parameter import q_at

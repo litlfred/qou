@@ -1,0 +1,48 @@
+in functionentheoretischem Sinne behandelt. 67
+
+den Formeln (9) und (11) so überaus einfach, dass wir nicht länger
+bei ihr zu verweilen brauchen. Wir werden also auch 2, 2, nur in-
+sofern discutiren, als sie Funetionen von Z sind.
+
+Eine solche Untersuchung spaltet sich naturgemäss in zwei Theile.
+Es gilt zunächst, eine allgemeine Uebersicht über die verschiedenen
+Zweige unserer Functionen zu gewinnen, dann aber Mittel anzugeben,
+um den einzelnen Functionszweig durch eonvergente Processe (also etwa
+durch Potenzreihen) zu berechnen. Das Erstere erreichen wir in unseren
+Falle sehr einfach durch die Methode der conformen Abbildung ($ 4, 5).
+Wir erfahren damit zugleich die Form der Reihenentwicklungen, die
+für die verschiedenen Zweige unserer Functionen in Betracht kommen
+($ 5). Es werden uns sodann die Öoefficienten dieser Entwicklungen
+durch den Nachweis geliefert, dass z in Bezug auf Z einer einfachen
+Differentialgleichung dritter Ordnung genügt und in Folge dessen die
+Wurzeln 2, 2, des parallellaufenden Formenproblems als Lösungen
+einer homogenen, linearen Differentialgleichung zweiter Ordnung mit ratio-
+nalen Coefficienten erscheinen (8 6—9). Endlich beweisen wir in $ 10,
+dass auf Grund der letztgenannten Differentialgleichung 2,, 3, parti-
+euläre Fälle der Rliemann’schen P-Funetion sind, womit unsere Unter-
+suchungen an ein wohlumgrenztes und vielfach untersuchtes Gebiet der
+modernen Analysis angeschlossen erscheinen.
+
+Was die Resultate angeht, die wir auf solche Weise gewinnen,
+so sind dieselben der Hauptsache nach bereits alle in der oben ge-
+nannten Arbeit von Hrn. Schwarz enthalten“); nur dass bei Hrn. °
+Schwarz die Anordnung des Stoffes genau die umgekehrte von der-
+jenigen ist, die wir hier einhalten. Ausgehend von der Difterential-
+gleichung der hypergeometrischen Reihe construirt Hr. Schwarz zunächst
+die Differentialgleichung dritter Orduung, von welcher der Quotient z
+zweier Particularlösungen 2,, 2, dieser Differentialgleichung abhängt.
+Er untersucht sodann die econforme Abbildung, welche z von den bei-
+den Halbebenen der unabhängigen Variabeln Z entwirft, und steigt
+endlich durch die Forderung, dass 2 eine algebraische Function von Z
+sein soll, zu den von uns betrachteten z-Functionen und den sie defi-
+nirenden Fundamentalgleichungen auf**). Wir, umgekehrt, begiünen
+mit diesen Gleichungen, construiren aus ihnen die conforme Abbildung,
+erschliessen dann die Existenz der Differentialgleichung dritter Ordnung,
+
+*) Ueber dienigen Fälle, in welchen die Gaussische hypergeometrische Reihe
+eine algebraische Function ihres vierten Elementes darstellt. Borchardt's Journal,
+Bd. 75, p. 292-335 (1872).
+
+**) Ich resumire im Texte von den durch Hrn. Schwarz erhaltenen Resultaten
+
+nur diejenigen, welche zu unserer eigenen Darstellung unmittelbaren Bezug haben.

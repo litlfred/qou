@@ -12,6 +12,7 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "computations"))
 import _path_bridge  # noqa: F401,E402
 import mpmath as mp  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from mpmath import mpf, sqrt, cbrt, matrix, lu_solve, nstr  # noqa: E402
 from qou_substrate.witness import atomic_write_json  # noqa: E402
 import mass_table_comprehensive as mtc  # noqa: E402
@@ -63,10 +64,10 @@ def ols(X, y):
 
 
 def main():
-    mp.mp.dps = 50
+    set_compute_dps(50)
     q = mtc.q_at(mtc.COMPUTE_DPS)
     m_p = mtc.borromean_mass_prediction(q, 1, 0)["m_p_pred_MeV"]
-    mp.mp.dps = max(mp.mp.dps, mtc.COMPUTE_DPS)
+    set_compute_dps(max(mp.mp.dps, mtc.COMPUTE_DPS))
     ev = TetrahedralSimplicialEvaluator(q, mpf(str(mtc.M_E_MEV)), m_p, max_a=430)
     w = json.load(open(os.path.join(ROOT, "computations/mass-table-comprehensive.witness.json")))
     bpred = {(r["A"], r["Z"]): mpf(r["B_pred_MeV"]) for r in w["data"]["rows"] if r.get("B_pred_MeV")}

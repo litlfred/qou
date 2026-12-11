@@ -14,7 +14,7 @@
   "kind": "algorithm",
   "title": "Two-Term Lagrangian Chirality Trace and Tiered $\\mathfrak{Q}_\\beta$ Jet Evaluation ($\\mathcal{L}_1\\text{--}\\mathcal{L}_2$)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-q-beta-categorical-precision-ladder",
+    "papers/quantum-observable-universe/blocks/rem-q-beta-categorical-precision-ladder",
     "papers/quantum-observable-universe/blocks/conj-jet-prefix-gb-filtration",
     "papers/quantum-observable-universe/blocks/def-three-calibration-discipline"
   ],

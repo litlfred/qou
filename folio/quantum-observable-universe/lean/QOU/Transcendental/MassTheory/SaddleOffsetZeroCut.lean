@@ -10,7 +10,11 @@ polynomial changes sign on the rational bracket `[cutLo, cutHi]`. Here: if the o
 `o : ℝ → ℝ` is continuous on the bracket and within `10⁻⁷` of the polynomial there
 (the named tail hypothesis `OffsetTailWithin`), its zero lies in the cut. The tail
 hypothesis is what the observed growth `|oₖ| ≤ 50·(3/2)ᵏ` (`k ≤ 55`) gives with room
-to spare (`< 10⁻¹⁴`); proving that growth for all `k` is the open part of the bean.
+to spare (`< 10⁻¹⁴`).
+
+For the offset built from the GGM towers themselves the hypothesis is not needed:
+`QOU.Transcendental.FiveTwoOffset.offset_zero_in_cut` (`FiveTwoOffset/Zero.lean`) proves
+continuity, both signs and a zero strictly inside the cut from explicit tail bounds.
 -/
 
 namespace QOU.Transcendental.SaddleOffsetZeroCut

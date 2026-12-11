@@ -1,0 +1,50 @@
+90 I, 4. Ueber den algebraischen Charakter
+
+nalen Functionen der x durch diese eine Wurzel und übrigens die be-
+kannten Grössen rational darstellen.
+
+Doch betrachten wir die Eigenschaften der Galois’schen Resol-
+vente genauer.
+
+Zuvörderst, was ihre Gruppe angeht, so wird bei jeder von den
+N Operationen der Gruppe @ eine jede der N Wurzeln:
+
+Buy Roy: Rv-ı
+
+versetzt. Es gibt also auch keine zwei Operationen von G, welche
+beide dieselbe Wurzel R; an dieselbe Stelle R, brächten: die einzelne
+Operation ist vollkommen bestimmt, wenn wir nur wissen, in welcher
+Weise sie ein einzelnes R; beeinflusst. Indem wir den Begriff der
+Transitivität heranziehen, wie er schon soeben benutzt wurde, können
+wir sagen:
+
+Die Gruppe T der Galois’schen Resolvente ist genau einfach transitiv. '
+
+Wir können also die einzelne Vertauschung von FT mit dem Index
+derjenigen Wurzel R; benennen, welche bei ihr aus R, hervorgeht.
+In diesem Siune werden wir sofort das Symbol 8; gebrauchen.
+
+Wir stellen jetzt vermöge des Lagrange’schen Satzes die ver-
+schiedenen Wurzeln Ru, R,,:  Rv-ı durch die erste derselben
+rational dar. Auf solche Weise entstehen N Formeln, die wir folgen-
+dermassen schreiben:
+
+(2) R=%4(R) B=t (BR) Ry-ı= tr-ı (RB)
+Hier bedeuten die %; rationale Functionen des beigesetzten Argumentes,
+die nur insofern vollkommen bestimmt sind, als wir dieselbe nicht mit
+Hülfe der Galois’schen Resolvente selbst modifieiren wollen, und es ist
+%, (R,) natürlich nur der Gleichförmigkeit wegen statt R, selbst ge-
+schrieben. Wir greifen eine dieser Formeln heraus, schreiben sie unter
+Beiseitelassung der bisherigen Indices der R:
+(3) R=w(R)
+und denken uns die Galois’sche Resolvente mit Hülfe dieser Formel
+transformirt (indem wir zwischen der Resolvente und der Formel (3)
+das R eliminiren). So entsteht eine Gleichung vom Grade N für R’,
+welche mit der ursprünglichen Galois’schen Resolvente jedenfalls die
+Wurzel R; gemein hat. Nun ist unsere Resolvente nach Voraussetzung
+irredueibel. Daher haben die beiden Gleichungen vom N! Grade
+überhaupt alle Wurzeln gemein, d. h. sie sind identisch. Wir haben
+'also den Satz:
+
+‚ Die Galois’sche ResoWwente wird durch die N rationalen Transforma-
+tionen (8) in sich selbst transformirt.

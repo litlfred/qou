@@ -3,6 +3,7 @@ import Mathlib.Data.ZMod.Basic
 import Mathlib.Data.Nat.Totient
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.NumberTheory.Divisors
+import QOU.Core.NormSumGeneric
 
 /-!
 # Selberg's eigenvalue conjecture and its geometric dual: Kloosterman sums
@@ -51,8 +52,7 @@ theorem norm_e (x : ℝ) : ‖e x‖ = 1 := by
 theorem norm_kloostermanSum_le (m n : ℤ) (c : ℕ) :
     ‖kloostermanSum m n c‖ ≤ Nat.totient c := by
   unfold kloostermanSum
-  refine (norm_sum_le _ _).trans ?_
-  simp only [norm_e, Finset.sum_const, nsmul_eq_mul, mul_one]
+  refine (QOU.Core.NormSumGeneric.norm_sum_le_card_of_norm_eq_one _ _ fun _ => norm_e _).trans ?_
   rw [Nat.totient]
 
 /-- **Weil's bound for Kloosterman sums (cited theorem).** Weil (1948), from the Riemann

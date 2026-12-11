@@ -2,8 +2,9 @@
 # lower = peakLogMain - peakLogErr + log m - 1,  m = isqrt(N // 6)
 # upper = peakLogMain + peakLogErr + log kashaevUpperConst(N, w),  w = (2N+5)//3
 from mpmath import mp, mpf, sin, cos, log, pi, clsin, sqrt, exp
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from math import isqrt
-mp.dps = 60
+set_compute_dps(60)
 VOL = 2*clsin(2, pi/3)
 def J(N):
     s = mpf(0); g = mpf(1)

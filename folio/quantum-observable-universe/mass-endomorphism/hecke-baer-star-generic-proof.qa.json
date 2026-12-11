@@ -379,6 +379,40 @@
         "reviewed_at": "2026-11-24T07:48:14.331Z",
         "reviewed_tree": "9e79dabe586786c4ca930079177425044e3c5f8f",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "a6ac95886e53",
+          "ts": "b9af13fdc308"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:16:20.000Z",
+        "reviewed_sha": "2e4631e5967977ccfa37819046961036a5903665",
+        "evidence": "Gaps confirmed on the live text and not fixable without new mathematics or a statement change. (1) Step 1 is false: in H_2 the bar map fixes e_(2) = (σ+q^-1)/(q+q^-1) and e_(1,1) separately (checked by hand: σ^-1 = σ - h, h -> -h); it does not send e_λ to e_λ'. (2) Step 3 asserts that idempotents in each block can be chosen self-adjoint; this is equivalent to the bar involution being proper (the block hermitian forms anisotropic), which is not shown. A route exists (for R = Q(q), q transcendental, specialise q -> e^{iθ}, θ small, where the seminormal form is positive definite by continuity from q = 1, so the form is anisotropic) but it is new mathematics and needs Lean. (3) An antilinear q -> q^-1 need not exist on an arbitrary char-0 field R (R = Q, q = 2). (4) The converse 'fails exactly where non-semisimple' is not proved. Lean ref is a refutation of an over-general sketch only. Statement change needed (owner card)."
+      },
+      {
+        "field_hash": {
+          "md": "fcf31b31f920",
+          "ts": "b9af13fdc308"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:49:46.000Z",
+        "reviewed_sha": "feb904e0c74fe834e3e142e14e20ca8c1c13ffd5",
+        "evidence": "Statement restated with an antilinear anti-involution over a field with q-bar = q^{-1}, (P) properness and (S) semisimplicity; converse dropped. Proof: semisimple => annihilators eA; with s = e e*, (P) gives r(s) = r(e*), hence l(s) = l(e) and sA = eA by double annihilator; (P) gives sA + r(s) direct, so A = sA (+) r(s), the idempotent p onto sA is self-adjoint since (sA)* r(s) = 0. Each step justified; false bar-swap step removed."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -1458,7 +1492,7 @@
           "in_degree": 0,
           "cone_size": 1,
           "depth": 1,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""

@@ -42,7 +42,7 @@ section Generic
 variable {R : Type*} [Ring R] [Algebra ℚ R]
 
 /-- `f(G a G⁻¹, b) · G`: the right action at a pair, for an evaluation function `f`. -/
-noncomputable def actEvalF (f : R → R → R) (a b : R) (G : Rˣ) : R :=
+def actEvalF (f : R → R → R) (a b : R) (G : Rˣ) : R :=
   f ((G : R) * a * ↑G⁻¹) b * G
 
 variable (f : R → R → R)
@@ -254,7 +254,7 @@ theorem evK_map_lift (a b : S) (p q : FreeAlgebra ℚ (Fin 2))
 
 /-- **The right action of a rational `g` on `Φ ∈ K ⊗ ℚ⟨X, Y⟩`**, Drinfeld's (5.16) with
 the inverse written through (5.12): `Φ(g · A · g(B, A), B) · g`. -/
-noncomputable def compK (Φ : K ⊗[ℚ] FreeAlgebra ℚ (Fin 2)) (g : FreeAlgebra ℚ (Fin 2)) :
+def compK (Φ : K ⊗[ℚ] FreeAlgebra ℚ (Fin 2)) (g : FreeAlgebra ℚ (Fin 2)) :
     K ⊗[ℚ] FreeAlgebra ℚ (Fin 2) :=
   Algebra.TensorProduct.map (AlgHom.id K K)
       (FreeAlgebra.lift ℚ ![g * FreeAlgebra.ι ℚ 0 * swapPoly g, FreeAlgebra.ι ℚ 1]) Φ *
@@ -334,7 +334,7 @@ theorem eval_zero_zero {R : Type*} [Ring R] [Algebra ℚ R] (p : FreeAlgebra ℚ
 
 variable (K) in
 /-- A unit of `U4 N` as a unit of `K ⊗ U4 N`. -/
-noncomputable def uK (G : (U4 N)ˣ) : (K ⊗[ℚ] U4 N)ˣ :=
+def uK (G : (U4 N)ˣ) : (K ⊗[ℚ] U4 N)ˣ :=
   Units.map (ιK K N).toRingHom.toMonoidHom G
 
 @[simp] theorem val_uK (G : (U4 N)ˣ) :

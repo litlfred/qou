@@ -220,7 +220,8 @@ def main() -> int:
     y = {tuple(k): mp.mpf(str(val)) for k, val in y_lambda_at(N, q0).items()}
 
     # ── GP kernel bug reproducer (documented; not used for results) ──
-    repro_word = [(1, 6), (1, 7), (-1, 9), (1, 8), (-1, 7)]
+    import named_braid_words as NBW  # noqa: E402
+    repro_word = NBW.gp_kernel_repro_word()
     gp_r = pn.chi_lambdas_via_gp([[N]], N, repro_word)
     gp_triv = mp.mpf(0)
     for e, cstr in gp_r[0]:

@@ -17,5 +17,5 @@ export default definition({
   lean: { ref: "qou:QOU.Organic.CovalentBond",
     validation: "not_checked",
   },
-  uses: ["prop:metallic-character-knot"],
+  uses: ["rem:metallic-character-knot"],
 });

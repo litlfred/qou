@@ -30,8 +30,9 @@ sys.path[:0] = [str(ROOT / "qou-mass/src/qou_mass/_internal"), str(ROOT / "compu
                 str(ROOT / "qou-mass/src")]
 
 import mpmath as mm  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 
-mm.mp.dps = 40
+set_compute_dps(40)
 from q_parameter import Q_MP  # noqa: E402
 from qou_mass._internal.canonical_braid_crossings import (  # noqa: E402
     atom_canonical_crossings as acc, d_for_ctype)

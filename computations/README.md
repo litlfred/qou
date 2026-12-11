@@ -88,10 +88,11 @@ H_5+ blocked on Clarabel-rs algorithmic bug (PR #444 `R5_5_BUG_REPORT.md`).
 >   proposition's own `computation` block is `status: "not_run"`. The
 >   declaration is producer-side only; nothing on the other end reads it.
 > - **Its numbers are shape checks, not values.** The Wedderburn PSD evaluation
->   runs at `q_0 = 1.1097`, which is **251 ppm** from the canonical proton pin
->   `1.1099785827513808` — five orders of magnitude coarser than the L2 ppb
->   targets. The witness carries `precision_tier: "float64"` and a `deprecated`
->   block stating this. Do not quote an eigenvalue, `psd_cone_alpha_star` or
+>   ran at `q_0 = 1.1097` until 2026-12-05, which is **251 ppm** from the
+>   canonical proton pin. Since 2026-12-05 (owner ruling) it defaults to the
+>   solved proton pin `1.1099785827513808`; no PSD verdict changed in the
+>   re-run. The evaluation is still float64: the witness carries
+>   `precision_tier: "float64"` and a `deprecated` block stating this. Do not quote an eigenvalue, `psd_cone_alpha_star` or
 >   `psd_cone_gap` from it as a value.
 > - **What IS trustworthy here is the exact half:** the filtration certificates,
 >   jet logs, Wedderburn shapes and every `coefficient_in_q`, carried as ℚ(q)

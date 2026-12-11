@@ -85,40 +85,41 @@ theorem interfaceBond_ne_singleCrossing (m : ℕ) (c : Crossing) :
 theorem interfaceBond_three_length_ne_one : (interfaceBond 3).length ≠ 1 := by
   rw [interfaceBond_length]; norm_num
 
-/-! ## 2. The writhe grading is identically trivial on γγ words -/
+/-! ## 2. The writhe grading is identically trivial on γγ words (commutative ring, integer exponent)
 
-/-- The writhe grading exponent `e = writhe w / 2` of the `T₃` normalisation. -/
-noncomputable def writheExponent (w : Word) : ℝ := (writhe w : ℝ) / 2
+The `T₃` normalisation multiplies the channel scalar by `c^(writhe w / 2)`. With `s` a unit whose
+square is `c`, that factor is `s ^ writhe w` with an integer exponent, so the grading is stated
+here over any commutative ring with no real power (no fractions, owner ruling 2026-12-07). The
+real-exponent form `c ^ (writhe w / 2) = s ^ writhe w` for `c = s² > 0` is a reading of the same
+factor and is not used. -/
 
-/-- **Every γγ word has grading exponent `0`** — immediate from `writhe_eq_zero`. -/
-theorem writheExponent_eq_zero_of_gammaGamma {w : Word} (h : GammaGammaWord w) :
-    writheExponent w = 0 := by
-  unfold writheExponent
-  rw [writhe_eq_zero h]
-  norm_num
+section WritheGrading
 
-/-- **The writhe normalisation factor is exactly `1` on a γγ word**, for any base. -/
-theorem writhe_normalisation_eq_one_of_gammaGamma {w : Word} (h : GammaGammaWord w) (c : ℝ) :
-    c ^ writheExponent w = 1 := by
-  rw [writheExponent_eq_zero_of_gammaGamma h, Real.rpow_zero]
+variable {R : Type*} [CommRing R]
 
-/-- **The `T₃` / writhe grading is VACUOUS on a γγ word**: it multiplies the channel
-scalar by exactly `1`, so it can neither bind harder nor unbind. This is why the
-`t3_grading_cannot_unbind_pp` obstruction has no purchase on a γγ-selected bond — not
-because the bond defeats it, but because the grading it argues about is trivial there. -/
-theorem t3_grading_vacuous_on_gammaGamma {w : Word} (h : GammaGammaWord w) (μ c : ℝ) :
-    μ * c ^ writheExponent w = μ := by
-  rw [writhe_normalisation_eq_one_of_gammaGamma h c, mul_one]
+/-- The writhe grading factor `s ^ writhe w`, `s` a square root of the base `c = s²`. -/
+def writheGrading (s : Rˣ) (w : Word) : Rˣ := s ^ writhe w
 
-/-! ## 3. The sign law, and why the obstruction's hypothesis is essential -/
+/-- **The writhe normalisation factor is exactly `1` on a γγ word**, for any unit `s`. -/
+theorem writhe_normalisation_eq_one_of_gammaGamma {w : Word} (h : GammaGammaWord w) (s : Rˣ) :
+    writheGrading s w = 1 := by
+  rw [writheGrading, writhe_eq_zero h, zpow_zero]
 
-/-- **The obstruction's `μ < 1` hypothesis is essential, not decorative.** For a channel
-scalar above one, carried through a writhe-`0` (γγ) grading, the conclusion of
-`nonneg_writhe_cannot_unbind` is FALSE — so a bond whose trace ratio exceeds one is
-genuinely outside that theorem's scope rather than an unproved case of it. -/
-theorem obstruction_conclusion_false_of_ratio_gt_one {w : Word} (h : GammaGammaWord w)
-    {μ c : ℝ} (hμ : 1 < μ) : ¬ (μ * c ^ writheExponent w < 1) := by
-  rw [t3_grading_vacuous_on_gammaGamma h μ c]
-  exact not_lt.mpr hμ.le
+/-- **The `T₃` / writhe grading is VACUOUS on a γγ word**: it multiplies the channel scalar by
+exactly `1`, so it can neither bind harder nor unbind. -/
+theorem t3_grading_vacuous_on_gammaGamma {w : Word} (h : GammaGammaWord w) (μ : R) (s : Rˣ) :
+    μ * (writheGrading s w : R) = μ := by
+  rw [writhe_normalisation_eq_one_of_gammaGamma h s, Units.val_one, mul_one]
+
+/-- **The obstruction's `μ < 1` hypothesis is essential, not decorative.** For a channel scalar
+above one, carried through a writhe-`0` (γγ) grading, the conclusion of
+`nonneg_writhe_cannot_unbind` is FALSE (any ordered commutative ring). -/
+theorem obstruction_conclusion_false_of_ratio_gt_one {S : Type*} [CommRing S] [PartialOrder S]
+    {w : Word} (h : GammaGammaWord w) {μ : S} (hμ : 1 < μ) (s : Sˣ) :
+    ¬ (μ * (writheGrading s w : S) < 1) := by
+  rw [t3_grading_vacuous_on_gammaGamma h μ s]
+  exact fun h' => (lt_asymm hμ h')
+
+end WritheGrading
 
 end QOU.Mass.GammaGammaEscapesSingleCrossing

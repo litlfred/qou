@@ -8,6 +8,7 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(ROOT, "computations"))
 import _path_bridge  # noqa: F401,E402
 import mpmath as mp  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from mpmath import mpf, nstr  # noqa: E402
 from qou_substrate.witness import atomic_write_json  # noqa: E402
 import beta_conversion_strong_split_probe as P  # noqa: E402
@@ -19,10 +20,10 @@ def median(xs):
 
 
 def main():
-    mp.mp.dps = 50
+    set_compute_dps(50)
     q = P.mtc.q_at(P.mtc.COMPUTE_DPS)
     m_p = P.mtc.borromean_mass_prediction(q, 1, 0)["m_p_pred_MeV"]
-    mp.mp.dps = max(mp.mp.dps, P.mtc.COMPUTE_DPS)
+    set_compute_dps(max(mp.mp.dps, P.mtc.COMPUTE_DPS))
     ev = P.TetrahedralSimplicialEvaluator(q, mpf(str(P.mtc.M_E_MEV)), m_p, max_a=430)
     w = json.load(open(os.path.join(ROOT, "computations/mass-table-comprehensive.witness.json")))
     prod, ec = {}, {}

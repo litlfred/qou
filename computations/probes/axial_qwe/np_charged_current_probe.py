@@ -3,12 +3,14 @@
 Corpus fact (beta-final-fold.json): n and p share the core word V0^3; n->p is a strand relabel d->u.
 Here n := normalised Delta_iso(F) p (q-coproduct isospin lowering), A_+ = sum_i sigma_z^(i) E_iso^(i).
 Reports g_cc = <p|A_+|n>/(<p|p><n|n>)^(1/2) against G, [5]/[3], at q0 and q=1. Spin-up p."""
+from qou_substrate.constants import Q_MP  # noqa: E402
 import io, sys, types, runpy, contextlib
 from pathlib import Path
 from mpmath import mp, mpf, matrix
 import sympy as sp
-mp.dps = 50
-Q0 = mpf("1.1099785827513808")
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(50)
+Q0 = Q_MP
 stub = types.ModuleType("q_parameter"); stub.Q_MP = Q0; sys.modules["q_parameter"] = stub
 old = Path(__file__).resolve().parent.parent / "magnetic_moment_definition" / "rank_projected_moment_probe.py"
 with contextlib.redirect_stdout(io.StringIO()):

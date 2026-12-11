@@ -484,6 +484,19 @@ def build_fcc_shell_ordering(max_a: int = 430, layers: bool = False) -> list[tup
     return ordered
 
 
+def build_fcc_shell_layers(max_a: int = 430) -> list[tuple[tuple[int, int, int], int]]:
+    """Layer-tracking companion of `build_fcc_shell_ordering(layers=True)` (bean qou-8d6i).
+
+    Returns `[(site, layer_index)]` in the same order as `build_fcc_shell_ordering(max_a, layers=True)`,
+    where the layer index n >= 1 is the tetrahedral layer, taxicab key |2x-1| + |2y-1| + |2z-1| = 2n + 1.
+    Cumulative layer sizes are 4, 16, 40, 80, 140 (QOU.Nuclear.FoldLevelLadder.three_mul_foldClosure).
+    Production placement is unchanged: this only reports the layer that `layers=True` discards. The
+    continuous index L(A) for the spacing families is `fold_level_spacing.fold_L`.
+    """
+    sites = build_fcc_shell_ordering(max_a, layers=True)
+    return [(pt, (abs(2 * pt[0] - 1) + abs(2 * pt[1] - 1) + abs(2 * pt[2] - 1) - 1) // 2) for pt in sites]
+
+
 def precompute_complex_for_a(
     a_val: int,
     fcc_pts: list[tuple[int, int, int]],
@@ -828,6 +841,44 @@ class TetrahedralSimplicialEvaluator:
             comp = precompute_complex_for_a(a_val, self._fcc_pts, self._inv_d_cache)
             self._comp_cache[a_val] = comp
         return comp
+
+    def strong_contact_budget_mev(self, z_val: int, n_val: int, bond_share=None) -> mp.mpf:
+        """Strong part with the contact-dependent bond budget (reading R-b, bean qou-h1e0).
+
+        CONDITIONAL on `QOU.Nuclear.BondShareIsContactCount` (conj:bond-share-is-contact-count;
+        class, no instance): each bond keeps the bulk share s = 1/2 of its pair weight at EVERY
+        contact (edges are NOT port-capped), while the face, tetrahedron and hinge cells keep the
+        production three-strand cap. Reading, not derived. Same placement, weights and counting
+        as `evaluate`; the production capped rule stays available as `evaluate()["b_strong_MeV"]`.
+        mpmath only (no float arithmetic)."""
+        a_val = z_val + n_val
+        if a_val < 2:
+            return mp.mpf(0)
+        s = mp.mpf(1) / 2 if bond_share is None else mp.mpf(bond_share)
+        comp = self.complex_for_a(a_val)
+        pp, npf = comp["p_pref"], comp["n_pref"]
+        # Mirror rule (owner rulings 2026-12-05 and 2026-12-07; Conditional on StrongChargeSymmetric,
+        # QOU/Nuclear/MirrorPlacementSymmetry.lean): the strong part is evaluated with min(Z, N)
+        # protons on the p_pref sites. Every strong count below depends only on like/unlike
+        # structure, so a nuclide and its mirror get the same strong part. First wired in PR 11776
+        # (5739ae4766), lost in 284522f70e; restored here, full-table score in
+        # computations/probes/odd_odd_nz_wire.
+        z_lab = min(z_val, n_val)
+        is_p = [False] * a_val
+        for idx in (pp[:z_lab] if z_lab <= len(pp) else pp + npf[: z_lab - len(pp)]):
+            is_p[idx] = True
+        b_like = self.b_pair_mev * self.w_like_ratio
+        w_face = self.b_pair_mev * self.rho_q1
+        w_tet = self.b_pair_mev * self.rho_q1 ** 2
+        e_uncapped = mp.fsum(self.b_pair_mev if is_p[u] != is_p[v] else b_like
+                             for u, v, _c in comp["edge_caps"])
+        cells = (
+            w_face * mp.fsum(c for i, j, k, c in comp["tri_caps"] if (is_p[i] + is_p[j] + is_p[k]) in (1, 2))
+            + w_tet * mp.fsum(c for i, j, k, m, c in comp["tet_caps"] if is_p[i] + is_p[j] + is_p[k] + is_p[m] == 2)
+            + self.w_hinge * mp.fsum(c for _u, _v, t1, t2, c in comp["hinge_caps"]
+                                     if sum(is_p[x] for x in t1) == 2 and sum(is_p[x] for x in t2) == 2)
+        )
+        return s * e_uncapped + cells
 
     def evaluate(self, z_val: int, n_val: int) -> dict[str, mp.mpf | int]:
         """Evaluate 3D q-tetrahedral + equatorial-belt binding for nuclide (Z, N)."""

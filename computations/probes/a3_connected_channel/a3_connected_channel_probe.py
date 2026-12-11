@@ -120,7 +120,8 @@ def qint(x):
 
 def main() -> int:
     import mpmath as mm
-    mm.mp.dps = 50
+    from qou_substrate.precision import set_compute_dps
+    set_compute_dps(50)
     from q_parameter import Q_MP
     from experimental_constants import M_E_MEV
     from codata_constants import (AME_B_DEUTERON_MEV_VALIDATION as BD, AME_B_TRITIUM_MEV_VALIDATION as BT,

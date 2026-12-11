@@ -537,6 +537,41 @@
         },
         "reviewed_at": "2026-08-09T13:01:38.623Z",
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c"
+      },
+      {
+        "field_hash": {
+          "md": "842ce7365a27",
+          "ts": "aabf507a8155",
+          "lean": "8d0622d624e6",
+          "lean_statement": "c31b84c2e5c3"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:37:40.460Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "isEmCoupling_iff (EmCouplingProjection.lean:91) is Iff.rfl on the definition IsEmCoupling: a definitional restatement with no mathematical content; the predicate is also unsatisfiable on its carrier R_q = ℤ[q,q⁻¹]."
+      },
+      {
+        "field_hash": {
+          "md": "842ce7365a27",
+          "ts": "63f31147e722",
+          "lean": "0b767ef72fd5",
+          "lean_statement": "8c43ad8cbc57"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:17:43.631Z",
+        "reviewed_sha": "a535903b36b72697ba864c73eb0ed5b20fc15ce2",
+        "evidence": "em-coupling-projection.lean now proves real content: the singlet scalar from idempotent algebra (:41), existence and uniqueness in FractionRing via IsLocalization (:118), non-unit of [9][10] in Z[q^+-1] via evaluation at q=1 (:108) and in the localised R via a ring map to Z/37 (:191). No Iff.rfl restatement remains in the ref."
       }
     ],
     "proof-no-conj-propagation-violation": [
@@ -1168,6 +1203,43 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07T23:33:29.067070+00:00"
         }
+      },
+      {
+        "field_hash": {
+          "md": "842ce7365a27",
+          "ts": "aabf507a8155",
+          "lean": "8d0622d624e6",
+          "lean_statement": "c31b84c2e5c3"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:37:34.180Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "lean.ref QOU.Archimedean.isEmCoupling_iff (lean/QOU/MassTheory/EmCouplingProjection.lean:91) is 'IsEmCoupling α ↔ qInt 9 * qInt 10 * α = q_inv := Iff.rfl', an unfolding of the definition IsEmCoupling (:83), which itself just is the cleared relation. It proves none of what the md/proof claim: c_{A,A}² e_- = q⁻¹ e_- and tr_τ(c²e_-) = q⁻¹, crossing numbers c(T_{2,9})=9, c(T_{3,5})=10, existence/uniqueness of α in Frac(R), or compatibility with ring maps ι. Worse, α is typed in R_q = LaurentPolynomial ℤ, where [9]_q[10]_q is not a unit, so IsEmCoupling has no solution in the Lean carrier at all, while the md places α_EM in Frac(R). Compiles sorry-free, but vacuous.",
+        "notes": "State over the fraction field (or any comm ring k with [9][10] invertible): prove ∃! α, [9]_q[10]_q·α = q⁻¹, plus the singlet scalar lemma c_{A,A}² e_- = q⁻¹ e_- from the two-strand spectral decomposition and the crossing-number lemma (genus_four_crossing_numbers already gives 9 and 10); point lean.ref at that theorem."
+      },
+      {
+        "field_hash": {
+          "md": "842ce7365a27",
+          "ts": "63f31147e722",
+          "lean": "0b767ef72fd5",
+          "lean_statement": "8c43ad8cbc57"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:17:43.604Z",
+        "reviewed_sha": "a535903b36b72697ba864c73eb0ed5b20fc15ce2",
+        "evidence": "em_coupling_projection_statement (em-coupling-projection.lean:214; lean-verify exit 0, sorry-free; axioms propext, Classical.choice, Quot.sound). Proves: c^2 e- = q^-1 e- for c = q^(1/2)e+ - q^(-1/2)e- given e-^2=e-, e+e-=0; tr(c^2 e-)=q^-1 in the rank-2 model; c(T_{2,9})=9, c(T_{3,5})=10; [9][10] nonzero and non-unit in Z[q,q^-1] and non-unit in R=Z[q^{+-1/2},(q-q^-1)^-1] (map to Z/37, s->2); unique alpha in Frac with [9][10]alpha=q^-1; the relation survives every ring map and fixes alpha wherever [9][10] is invertible. This covers the md claims (R, cleared relation, alpha in Frac(R) since non-unit, numerator q^-1, indices 9 and 10). The earlier vacuity (alpha typed in R_q, Iff.rfl) is gone. Narrative proof argues the same three steps.",
+        "notes": "Minor: conjunct 1 is restricted to 2x2 matrices over S.R though singlet_double_crossing (:41) holds in any algebra; the trace is the plain trace in the diagonal rank-2 model, not tr_tau on the Descartes universe (agrees because rank V- = 1); alpha lives in Frac(Z[q^+-1]), a subfield of Frac(R). Crossing numbers come from the cited Murasugi formula, by rfl."
       }
     ],
     "proof-statement-integrity": [
@@ -2478,6 +2550,6 @@
       }
     ]
   },
-  "updated_at": "2026-08-22T01:30:57.461Z",
+  "updated_at": "2026-12-08T00:17:43.631Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

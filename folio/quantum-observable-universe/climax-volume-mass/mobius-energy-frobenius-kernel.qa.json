@@ -2677,6 +2677,23 @@
         },
         "reviewed_tree": "7dff6187b11753d76af1a486615d4c442bc406f8",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "197d503a28c2",
+          "ts": "8147963f759c",
+          "lean": "4d4e39a6c32d",
+          "lean_statement": "7d7439a2e303"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-snrz-drain-review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:06:49.625Z",
+        "reviewed_sha": "57e6581303dbe0058fbddc7315963de74147d313",
+        "evidence": "Read statement, proof and QOU/BraidsAndKnots/mobius_frobenius_kernel.lean. Statement: both reductions are hypotheses and the conclusion is their composition. Lean mobius_frobenius_kernel: from kernel_approaches_killing (eps-delta convergence to the Killing kernel) and killing_eq_inverse_square, the eps-delta convergence to 1/|gamma(s)-gamma(t)|^2 at every off-diagonal pair, over an ordered field. Same hypotheses, same conclusion; the proof says neither reduction is derived. (Owner may prefer it as a remark: the content is the composition.)"
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -5078,6 +5095,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-21T15:45:51.000Z",
+  "updated_at": "2026-12-08T00:06:49.625Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

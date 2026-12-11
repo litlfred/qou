@@ -2,9 +2,10 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:gram-matrix-h3-symbolic",
+  proofs: ["prf:gram-matrix-h3-symbolic"],
   lean: {
-    ref: "qou:QOU.Interactions.GramMatrixH3Symbolic.gramMatrix",
-    validation: "not_checked",
+    ref: "qou:QOU.Interactions.GramMatrixH3Symbolic.gram_matrix_h3_symbolic_complete",
+    validation: "validated",
   },
   title:
     "The $H_3(q)$ Hoefsmit-seminormal Gram matrix on the 6-element normal-form basis, with the Markov weight $z$ carried symbolically: its determinant factors so that the canonical weight $z = q^3/(q^2+1)$ is a root, hence the canonical Gram is singular with the three-strand $q$-antisymmetriser as its radical.",

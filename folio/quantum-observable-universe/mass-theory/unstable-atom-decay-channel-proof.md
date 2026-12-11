@@ -1,22 +1,5 @@
-**Scope of the LP-relaxation argument.** The proof below was formulated for an existential form of [stability](#def:stable-atom) requiring *some* non-negative integer vector $x \in \mathbb{Z}_{\geq 0}^N$ to satisfy $\mathrm{G}(q)\,x \geq 0$ (which is trivially satisfied by $x = 0$). Under the universal formulation of [stability](#def:stable-atom) applied to the fixed normal-form coefficient vector $x(K, q)$ of $T_w$, the violated constraint is read directly as $\arg\min_\gamma (\mathrm{G}(q)\,x(K, q))_\gamma$ whenever $x(K, q) \in \mathbb{Z}_{\geq 0}^N$; the extension to signed normal-form coefficient vectors and its generic uniqueness remain open.
+*Proof.* Both parts are short once it is clear what is assumed. Uniqueness is not derived from the instability of $K$: it is carried by the selection input of [the shadow-price conjecture](#conj:mass-coefficient-shadow-price), which the statement assumes, and this proof is conditional on that input. The location of a phase boundary is the intermediate value theorem applied to the energy of the candidate channel.
 
-*Proof.*
-*Since $K$ is unstable, the ILP $\{x \in \mathbb{Z}_{\geq 0}^N : \mathrm{G}(q) x \geq 0\}$ has no solution within the :refterm[confinement filtration]{#confinement-level} $J^{\ell(K, q)}(q)$.*
+**(1) Uniqueness of the minimiser.** Let $\lambda_1$ and $\lambda_2$ both minimise the constraint-violation energy at $q$. Since $q$ lies off the boundary variety, the selection input applies to each of them and gives $\lambda_1 = \lambda^*$ and $\lambda_2 = \lambda^*$, hence $\lambda_1 = \lambda_2$. The argument says nothing about whether a minimiser exists; it shows only that there cannot be two. On the boundary variety two partitions can share the same shadow price and the selection input is not available, which is why the hypothesis on $q$ is needed.
 
-*Run the LP relaxation $\{x \in \mathbb{R}_{\geq 0}^N : \mathrm{G}(q) x \geq 0\}$. This is always feasible. The trivial $x = 0$ vector satisfies $G \cdot 0 = 0 \geq 0$. Pick the unique optimal vertex $x^*_{LP} \in \mathbb{R}_{\geq 0}^N$ closest to an integer point.*
-
-*The **violated constraint** is:*
-
-$$
-  \gamma^*(K, q)
-  \;:=\;
-  \arg\min_\gamma\;
-    (\mathrm{G}(q)\, \lceil x^*_{LP} \rceil)_\gamma,
-$$
-
-*which is the constraint with the smallest (most negative) Frobenius positivity value at the rounded integer point. By LP duality ([mass-coefficient-shadow-price](#prop:mass-coefficient-shadow-price)), this corresponds to a unique partition $\lambda^*(K, q)$. This is the operator $e_{\lambda^*}$ that fails to satisfy positivity.*
-
-*Uniqueness: if two distinct partitions $\lambda_1, \lambda_2$ both achieve the minimum at the same integer point, they have identical shadow prices at $q$. That is, $|y_{\lambda_1}(q)| = |y_{\lambda_2}(q)|$. These lie on the **boundary variety** ([local shadow ordering](#def:local-shadow-ordering)) of measure zero. Generically (off the boundary variety), $\lambda^*$ is unique.*
-
-**Connection to phase boundary.**
-*An atom that is stable at $q_1$ and unstable at $q_2$ necessarily crosses a $q^* \in [q_1, q_2]$ where $E(\lambda^*, q^*) = |y_{\lambda^*}(q^*)| = 0$. The LP boundary for the violated constraint vanishes. Crossing $q^*$ flips ILP feasibility.* $\square$
+**(2) A zero of the energy.** The function $q \mapsto E(\lambda^*, q)$ is continuous on $[q_1, q_2]$ and takes a value $\le 0$ at $q_1$ and a value $\ge 0$ at $q_2$. By the intermediate value theorem it takes the value $0$ at some $q^* \in [q_1, q_2]$. Read in terms of stability, an energy that changes sign along $[q_1, q_2]$ must pass through zero, and $q^*$ is where the constraint attached to $\lambda^*$ passes from satisfied to violated. $\square$

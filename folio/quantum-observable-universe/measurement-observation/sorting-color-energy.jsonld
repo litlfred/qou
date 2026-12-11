@@ -14,7 +14,8 @@
   "kind": "proposition",
   "title": "Sorting deposits energy $q + q^{-1}$ per crossing in the colour fibre",
   "uses": [
-    "papers/quantum-observable-universe/blocks/rem-observation-braid"
+    "papers/quantum-observable-universe/blocks/rem-observation-braid",
+    "papers/quantum-observable-universe/blocks/def-sorting-color-energy-gap"
   ],
   "tags": [
     "sorting",
@@ -26,7 +27,7 @@
     "antisymmetric",
     "observation"
   ],
-  "leanRef": "qou:BraidKnotOctonion.sorting_color_energy",
+  "leanRef": "qou:QOU.BraidKnot.sorting_color_energy_of_heckeRelation",
   "text": "sorting-color-energy.md",
   "provenance": "authored"
 }

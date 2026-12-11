@@ -81,6 +81,24 @@ $$
 
 where $\chi(V^3)$ is the trace of $V^3$ on $W_{\mathfrak{p}}$, equal to its trace on $W_{\mathfrak{n}}$ (`epsFlavourV3_eq_neg_h_trace`). All flavour content of the scored functional is the factor $-h/[2]_q^3$.
 
+## The pivot does not commute with the weak vertex (comparison)
+
+The pivot of the convention-D trace is $K = \mathrm{diag}(q, q^{-1})$ on each strand, and the $\beta^-$ vertex is the lowering operator $F$. They do not commute:
+
+$$
+  K F K^{-1} = q^{-2} F,
+  \qquad
+  K E K^{-1} = q^{2} E,
+$$
+
+so the $\beta^+$ relation is the bar image ($q \leftrightarrow q^{-1}$) of the $\beta^-$ one (`QOU.Nuclear.PivotVertex.pivot_conj_lower`, `bar_lower_eq_raise_coeff`). A static cell that reads the two nucleon weights without moving the pivot past the vertex leaves out the factor $q^{-2}$. The same cell counts each of the three strands as $2$, the trace of the identity, where the pivotal trace of $K \otimes K \otimes K$ is $[2]_q^3$ (`pivot_trace_three`). Restoring both multiplies the static cell by
+
+$$
+  c(q) = q^{-2}\Bigl(\frac{[2]_q}{2}\Bigr)^{3} = 0.82499 \quad (q = q_0).
+$$
+
+Applied to the per-state cell $0.9483442$ MeV this gives $\mathfrak{Q}_\beta = 0.7823772$ MeV ($+0.0056\%$ against $0.7823336$ MeV) and $\mathfrak{m}_n - \mathfrak{m}_p = 1.2933762$ MeV ($+0.0034\%$). Applied to the weight-space log splitting $2E_0 \ln q = 0.9484638$ MeV it gives $0.7824759$ MeV ($+0.018\%$). The two static cells differ by $1.3 \times 10^{-4}$ and neither is yet derived as the decay functional, so these are comparisons, not predictions. The side is fixed by the label ruling: $d$ sits on the $K = q$ line, so $\beta^-$ ($d \to u$) is $F$, not $E$. In the pivotal functional $X \mapsto \mathrm{tr}(KX)$ the factor is a twisted-trace (KMS) property, $\mathrm{tr}(K F X) = q^{-2}\,\mathrm{tr}(K X F)$ (`lower_kms`): the vertex read before and after the state differ by $q^{-2}$, and $\beta^+$ carries $q^{2}$. Because the factor reverses under $q \leftrightarrow q^{-1}$ it belongs to the transition, not to either static sector mass. With the static splitting $\Delta = 2E_0 \ln q$ the factor reads $q^{-2} = e^{-\Delta/E_0}$, a detailed-balance weight at scale $E_0$; this reading is a remark, not a step of the comparison. Which ordering is the forward decay is a premise of the comparison.
+
 ## Retired Form A (historical cross-check only)
 
 Weighting every basis element by $1$, the Markov trace at $z = 1$, gives the coordinate sum

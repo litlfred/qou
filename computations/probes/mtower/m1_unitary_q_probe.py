@@ -18,7 +18,8 @@ sys.argv = [os.path.join(HERE, "m1_brunnian_block_probe.py"), str(K)]
 g = {"__file__": os.path.join(HERE, "m1_brunnian_block_probe.py"), "__name__": "b"}
 exec(compile(src, "m1_brunnian_block_probe.py", "exec"), g)
 mp, MC, B9, tri, q0 = g["mp"], g["MC"], g["B9"], g["tri"], g["q"]
-mp.mp.dps = 40
+from qou_substrate.precision import set_compute_dps
+set_compute_dps(40)
 Qc = [mp.mpf(q0)]
 
 

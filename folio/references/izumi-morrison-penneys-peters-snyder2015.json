@@ -1,0 +1,37 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "izumi-morrison-penneys-peters-snyder2015",
+  "type": "article-journal",
+  "title": "Subfactors of index exactly 5",
+  "author": [
+    {
+      "family": "Izumi",
+      "given": "Masaki"
+    },
+    {
+      "family": "Morrison",
+      "given": "Scott"
+    },
+    {
+      "family": "Penneys",
+      "given": "David"
+    },
+    {
+      "family": "Peters",
+      "given": "Emily"
+    },
+    {
+      "family": "Snyder",
+      "given": "Noah"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2014
+      ]
+    ]
+  },
+  "number": "arXiv:1406.2389",
+  "note": "ACCESS: arXiv open page; PDF read for this ingest 2026-12-05 from an owner-supplied copy, not placed in library/ or redistributed (light ingest, owner 2026-12-04). UNVERIFIED: journal venue, volume, pages and DOI (authors, title, year and arXiv number from the PDF itself). Recalled venue (UNVERIFIED): Bulletin of the LMS 2015. Verdict at full-read depth: Classification at index 5 by principal graph enumeration and planar algebra equations solved with Mathematica. No QOU gap."
+}

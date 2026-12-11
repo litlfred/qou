@@ -1,0 +1,411 @@
+{
+ "_schema": "library-extract/v1",
+ "doc_id": "210811825v1",
+ "source": {
+  "file": "fsh-guts/retired-pdfs/library/210811825v1/2108.11825v1.pdf",
+  "sha256_prefix": "1c2a4b317d6239c5",
+  "pdf_pages": "144-150",
+  "printed_pages": "134-140",
+  "snapshots": [
+   "page-144.png",
+   "page-145.png",
+   "page-146.png",
+   "page-147.png",
+   "page-148.png",
+   "page-149.png",
+   "page-150.png"
+  ]
+ },
+ "extracted": "2026-12-07 from the PDF text layer (pdftotext -layout) and checked against the page-149 snapshot; not OCR.",
+ "appendix": "E (FreeFEM++ Code for Genus 4): Bring's surface",
+ "facts_exact": {
+  "area": "12*pi (hyperbolic icosagon)",
+  "tessellation": "240 (2,4,5) triangles",
+  "presentation": "<r,s,t | r^5 = s^2 = t^2 = rtrt = stst = (rs)^4 = (s r^3 s r^2)^2 = e>",
+  "presentation_gap": "f/[f.1^5, f.2^2, f.3^2, f.1*f.3*f.1*f.3, f.2*f.3*f.2*f.3, (f.1*f.2)^4, (f.2*f.1^3*f.2*f.1^2)^2]",
+  "generators": {
+   "r": "rotation of order 5 about the centre of the icosagon",
+   "s": "rotation of order 2 about a vertex where 4 triangles meet",
+   "t": "reflection in the real line"
+  },
+  "gap_order": 240,
+  "gap_structure": "C2 x S5",
+  "character_table": {
+   "classes": [
+    "1a",
+    "2a",
+    "2b",
+    "6a",
+    "2c",
+    "3a",
+    "5a",
+    "4a",
+    "6b",
+    "4b",
+    "6c",
+    "10a",
+    "2d",
+    "2e"
+   ],
+   "centralizer_primes": {
+    "2": [
+     4,
+     3,
+     4,
+     2,
+     3,
+     2,
+     1,
+     3,
+     2,
+     3,
+     2,
+     1,
+     4,
+     4
+    ],
+    "3": [
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     1
+    ],
+    "5": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     1
+    ]
+   },
+   "rows": {
+    "X.1": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "X.2": [
+     1,
+     -1,
+     -1,
+     1,
+     1,
+     1,
+     1,
+     -1,
+     -1,
+     1,
+     -1,
+     -1,
+     1,
+     -1
+    ],
+    "X.3": [
+     1,
+     -1,
+     1,
+     -1,
+     -1,
+     1,
+     1,
+     -1,
+     -1,
+     -1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "X.4": [
+     1,
+     1,
+     -1,
+     -1,
+     -1,
+     1,
+     1,
+     1,
+     1,
+     -1,
+     -1,
+     -1,
+     1,
+     -1
+    ],
+    "X.5": [
+     4,
+     -2,
+     0,
+     1,
+     -2,
+     1,
+     -1,
+     0,
+     1,
+     0,
+     1,
+     -1,
+     0,
+     4
+    ],
+    "X.6": [
+     4,
+     2,
+     0,
+     -1,
+     2,
+     1,
+     -1,
+     0,
+     -1,
+     0,
+     1,
+     -1,
+     0,
+     4
+    ],
+    "X.7": [
+     4,
+     2,
+     0,
+     1,
+     -2,
+     1,
+     -1,
+     0,
+     -1,
+     0,
+     -1,
+     1,
+     0,
+     -4
+    ],
+    "X.8": [
+     4,
+     -2,
+     0,
+     -1,
+     2,
+     1,
+     -1,
+     0,
+     1,
+     0,
+     -1,
+     1,
+     0,
+     -4
+    ],
+    "X.9": [
+     5,
+     1,
+     1,
+     1,
+     1,
+     -1,
+     0,
+     -1,
+     1,
+     -1,
+     -1,
+     0,
+     1,
+     5
+    ],
+    "X.10": [
+     5,
+     -1,
+     1,
+     -1,
+     -1,
+     -1,
+     0,
+     1,
+     -1,
+     1,
+     -1,
+     0,
+     1,
+     5
+    ],
+    "X.11": [
+     5,
+     -1,
+     -1,
+     1,
+     1,
+     -1,
+     0,
+     1,
+     -1,
+     -1,
+     1,
+     0,
+     1,
+     -5
+    ],
+    "X.12": [
+     5,
+     1,
+     -1,
+     -1,
+     -1,
+     -1,
+     0,
+     -1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     -5
+    ],
+    "X.13": [
+     6,
+     0,
+     -2,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     -2,
+     6
+    ],
+    "X.14": [
+     6,
+     0,
+     2,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     -1,
+     -2,
+     -6
+    ]
+   },
+   "note": "'.' in GAP's display is 0. Centralizer exponent rows as printed (0 = '.')."
+  }
+ },
+ "facts_numerical": {
+  "method": "FreeFEM++ P2 finite elements on the Poincare-disc icosagon with periodic side identifications, n = 30, nev = 100, shift sigma = 1e-5; NOT certified",
+  "table_E1": [
+   {
+    "eigenvalue": "1.91556",
+    "numerical_multiplicity": 6
+   },
+   {
+    "eigenvalue": "2.78954",
+    "numerical_multiplicity": 5
+   },
+   {
+    "eigenvalue": "5.89883",
+    "numerical_multiplicity": 5
+   },
+   {
+    "eigenvalue": "7.3379",
+    "numerical_multiplicity": 5
+   },
+   {
+    "eigenvalue": "8.26099",
+    "numerical_multiplicity": 4
+   },
+   {
+    "eigenvalue": "8.55338",
+    "numerical_multiplicity": 6
+   },
+   {
+    "eigenvalue": "13.2289",
+    "numerical_multiplicity": 6
+   },
+   {
+    "eigenvalue": "13.5082",
+    "numerical_multiplicity": 4
+   },
+   {
+    "eigenvalue": "15.1462",
+    "numerical_multiplicity": 4
+   },
+   {
+    "eigenvalue": "17.0459",
+    "numerical_multiplicity": 6
+   },
+   {
+    "eigenvalue": "17.7721",
+    "numerical_multiplicity": 5
+   },
+   {
+    "eigenvalue": "19.0882",
+    "numerical_multiplicity": 6
+   },
+   {
+    "eigenvalue": "22.5953",
+    "numerical_multiplicity": 4
+   },
+   {
+    "eigenvalue": "24.3521",
+    "numerical_multiplicity": 5
+   },
+   {
+    "eigenvalue": "24.6075",
+    "numerical_multiplicity": 4
+   },
+   {
+    "eigenvalue": "28.0573",
+    "numerical_multiplicity": 6
+   },
+   {
+    "eigenvalue": "28.5767",
+    "numerical_multiplicity": 6
+   },
+   {
+    "eigenvalue": "29.6861",
+    "numerical_multiplicity": 4
+   },
+   {
+    "eigenvalue": "31.4013",
+    "numerical_multiplicity": 5
+   }
+  ],
+  "caveat": "Numerical values and 'predicted multiplicities based on the numerical results' (Cook). Guides for probes only; never inputs to a proof."
+ }
+}

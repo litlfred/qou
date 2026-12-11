@@ -89,7 +89,7 @@ def main() -> int:
 
     q = Q_MP
     m_e = mp.mpf(M_E_MEV)
-    Q_codata = mp.mpf("0.78233341")
+    Q_codata = mp.mpf(str(__import__("codata_constants").Q_BETA_MEV))
 
     # substrate quantities
     h = q - 1 / q

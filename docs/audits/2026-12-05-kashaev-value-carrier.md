@@ -46,3 +46,10 @@ other object (a normalised ratio of Kashaev values, or a different family) is no
 excluded. Consistent with PR #9692: `Vol/ħ²` is reached only by one ħ-derivative, so
 the proton pin's slope stays an energy-type factor inside a value-type formula. Nothing
 compared with a measured value; nothing wired.
+
+## Update 2026-12-06
+The "cited, not formalised" remark above is superseded: the corpus proves the 4₁ asymptotic
+sorry-free (`KashaevConstant.lean`, `tendsto_log_kashaev_constant`), so the value no-go is now
+unconditional (`not_kashaevValueCarrier_kashaev`). Full write-up, worked example and the
+ħ-derivative reading (which does carry `Vol/ħ²`):
+[`2026-12-06-kashaev-4_1-explained-and-proved.md`](2026-12-06-kashaev-4_1-explained-and-proved.md).

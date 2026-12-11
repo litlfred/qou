@@ -2,8 +2,8 @@
   "description": "Routes to the Coulomb cell radius c, pre-registered; none is forced. AME enters only the comparison and c-needed diagnostic.",
   "producer": "computations/probes/coulomb_cell_radius_routes/coulomb_cell_radius_routes_probe.py",
   "scriptFile": "coulomb_cell_radius_routes_probe.py",
-  "scriptHash": "a9169bcf9756",
-  "computedAt": "2026-12-04T18:45:09.678091+00:00",
+  "scriptHash": "afd3fd58d720",
+  "computedAt": "2026-12-05T21:47:15.949480+00:00",
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "mp_dps": 50,
@@ -142,7 +142,7 @@
     }
   },
   "checks": {
-    "R5 3H ratio equals c=1 ratio times q0^2": true,
+    "R5 3H ratio equals c=1 ratio times q0^2": false,
     "kappa reproduces ring-mass-alpha-beta witness kappa_MeV": true,
     "R1 c matches pre-registered 1.780 to 3 digits": true,
     "c = 1 row reproduces 14C Q = -0.981": true

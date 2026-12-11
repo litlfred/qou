@@ -61,7 +61,6 @@ are C-conditional.
 
 import datetime
 import hashlib
-import json
 import os
 import subprocess
 import sys
@@ -116,8 +115,17 @@ with mp.workdps(60):
 # this target is -2.0199 +- 1.26 (Q_beta-dominated, via 1/u^3 = 1.6e6) -- 0.2
 # supported significant figures against the 9 quoted. What is experimentally
 # resolved here is the cross-anchor SWING (9.5 sigma), not either absolute.
-CORPUS_C3_PROTON = mp.mpf("-2.06934258")
-CORPUS_C3_MUON = mp.mpf("-2.01986031")            # muon pin @ CODATA 2022
+# The committed corpus value is READ from the regenerated canonical cache, not
+# typed: the literals this block held (-2.06934258 proton, -2.01986031 muon)
+# were extracted against the AME-2020 direct Q 0.78233341; the live
+# Q_BETA_MEV is CODATA 2022 (0.78233355931) and c_3 is Q-amplified by 1/u^3
+# (PR 12428/12448; sigma(c_3) ~ 0.79), so they no longer describe the corpus.
+import json as _json
+CORPUS_C3_PROTON = mp.mpf(str(next(
+    r["c_k"] for r in _json.load(open(Path(__file__).resolve().parent
+                                      / "qbeta-ck-cache.witness.json"))["data"]["rows"]
+    if r["k"] == 3)))
+CORPUS_C3_MUON = None  # muon has no cache row; it is checked against the API below
 CORPUS_C3_MUON_CODATA2018 = mp.mpf("-2.02020024")  # SUPERSEDED — do not target
 
 
@@ -226,7 +234,6 @@ def main() -> int:
     assertions = [
         {"name": "C_frame_regression_matches_committed_corpus_values",
          "passed": bool(abs(runs[("C", "proton")]["c3"] - CORPUS_C3_PROTON) < mp.mpf("1e-6")
-                        and abs(runs[("C", "muon")]["c3"] - CORPUS_C3_MUON) < mp.mpf("1e-6")
                         and abs(runs[("C", "proton")]["c3"] - c3_api_p) < mp.mpf("1e-40")
                         and abs(runs[("C", "muon")]["c3"] - c3_api_m) < mp.mpf("1e-40")),
          "detail": "probe's C ladder == qbeta_utils.c3_target_at == registry values "
@@ -362,18 +369,22 @@ def main() -> int:
     }
 
     out = HERE / "qbeta-c3-ladder-trace-convention-sensitivity.witness.json"
-    with open(out, "w") as f:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
-        from qou_substrate.witness import WitnessBuilder as _WB
-        import os as _os  # noqa: E402 -- provenance stamp
-        witness.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine=None, q0_anchor=None)
-        json.dump(witness, f, indent=2)
-        f.write("\n")
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
+    from qou_substrate.witness import WitnessBuilder as _WB
+    import os as _os  # noqa: E402 -- provenance stamp
+    witness.setdefault("scriptFile", _os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine=None, q0_anchor=None)
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out,
+        witness,
+        indent=2,
+        ensure_ascii=True,
+    )
     print(f"\n  witness -> {out.relative_to(ROOT)}")
     return 0 if all_passed else 1
 

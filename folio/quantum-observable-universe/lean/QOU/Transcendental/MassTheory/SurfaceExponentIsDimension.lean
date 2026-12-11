@@ -1,4 +1,5 @@
 import QOU.Transcendental.MassTheory.CoordinationSurfaceDeficit
+import QOU.Core.SurfaceExponentChainAlgebra
 import Mathlib.Tactic
 
 /-!
@@ -117,18 +118,6 @@ namespace QOU.Mass.SurfaceExponentIsDimension
 open QOU.Mass.CoordinationSurfaceDeficit
 
 /-! ## The production chain, exactly -/
-
-/-- **The path graph's bond count is `A − 1`.** With interior degree `k = 2`, endpoint degree
-`k' = 1` and exactly two endpoints, the handshake count of `CoordinationSurfaceDeficit` gives
-`A − 1` — which is the production word's one inter-nucleon letter per adjacent pair. -/
-theorem chain_bondCount (A : ℝ) : bondCount 2 1 (A - 2) 2 = A - 1 := by
-  unfold bondCount; ring
-
-/-- **The chain's per-nucleon binding is `ε − ε/A`:** exponent `p = 1`. -/
-theorem chain_perNucleon (ε A : ℝ) (hA : A ≠ 0) :
-    ε * bondCount 2 1 (A - 2) 2 / A = ε - ε / A := by
-  rw [chain_bondCount]
-  field_simp
 
 /-- The chain's law is the `d = 1` member of the family `B/A = a − b·A^(−1/d)`: taking
 `a = ε`, `b = ε` and `1/d = 1` reproduces it exactly. -/

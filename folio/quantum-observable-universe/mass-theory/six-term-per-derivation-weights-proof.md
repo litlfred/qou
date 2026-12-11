@@ -5,7 +5,7 @@ free-particle sum.  The binding energy is the
 algebraic difference of the bound atom's mass formula and its
 free baseline.  Each of the six terms contributes additively to
 the categorical mass per
-[unified six-term decomposition](#conj:six-term-mass-formula-complete);
+[unified six-term decomposition](#def:six-term-mass-expression);
 isolating the **physical scale** of each contribution is exactly
 the per-derivation reading above:
 
@@ -56,7 +56,7 @@ Catalan scale it uses is itself conjectural.
 The assembly is implemented in
 the formal derivation
 as `assemble_per_derivation_weights(Z, N)` with hardcoded
-constants $E_{0,\beta} = 0.78233341$ MeV (CODATA \cite{codata2022} β-decay $Q$),
+constants $E_{0,\beta} = 0.78233356$ MeV (CODATA \cite{codata2022} β-decay $Q$),
 $\alpha = m_e \cdot 8G = 3.74446989$ MeV, $m_e = {{ folio-assistant-sci.library.codata-2022.electron-mass-energy-equivalent-in-mev | precision: 6 }}\;\text{MeV}$.
 Across the :refterm[proton]{#categorical-proton}..${}^{9}$Be spectrum (12 atoms):
 

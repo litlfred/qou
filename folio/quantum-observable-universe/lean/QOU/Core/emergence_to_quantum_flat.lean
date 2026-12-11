@@ -45,7 +45,12 @@ class EmergenceToQuantumFlatContext where
 
     Any strict 2-group `G'` satisfying the quantum-flatness condition
     `F_A = B` (under the simplicity constraint `F_A⁻ = 0`) is
-    isomorphic to `INN(G_q)`. -/
+    isomorphic to `INN(G_q)`.
+
+    Not derived here: this returns the class field
+    `EmergenceToQuantumFlatContext.claim_emergence_to_quantum_flat` as it
+    is, so the content is carried by that hypothesis. A derivation is
+    pending (§3b placeholder). -/
 -- Ref: [leitner2026] quantum-observable-universe/quantum-observable-universes/emergence-to-quantum-flat.md
 theorem emergence_to_quantum_flat
     [ctx : EmergenceToQuantumFlatContext]

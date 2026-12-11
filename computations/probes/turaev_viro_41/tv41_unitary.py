@@ -4,8 +4,9 @@
 # q = e^{2 pi i / r}, [n] = sin(2 pi n / r)/sin(2 pi / r)  (Chen-Yang / DKY convention).
 # TV_r ~ sum_{a,b} |e_a| |e_b| {a a b; a b b}^2. Reports (2 pi / r) log |TV_r| vs Vol(4_1).
 from mpmath import mp, mpf, sin, pi, log, sqrt, clsin, mpc, fabs
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 import sys
-mp.dps = 40
+set_compute_dps(40)
 VOL = 2*clsin(2, pi/3)
 def run(r):
     qn = [mpf(0)] + [sin(pi*n/r)/sin(pi/r) for n in range(1, 3*r)]

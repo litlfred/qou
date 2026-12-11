@@ -53,8 +53,10 @@ for name, Am in (("quantum Tr_q", A_q), ("classical Tr", sp.eye(2))):
 assert sp.simplify(state(A_q, 2)(R) - q**3 / (q**2 + 1)) == 0
 
 # ---- N15 -------------------------------------------------------------
-mp.dps = 60
-q0 = mpf('1.1099785827513808')          # recorded proton pin (stated, not derived here)
+from qou_substrate.constants import Q_MP  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(60)
+q0 = Q_MP          # recorded proton pin (stated, not derived here)
 qn = lambda m: (q0**m - q0**-m) / (q0 - 1/q0)
 two = qn(2)
 t_reg = q0 * (two / 2) * qn(4) * qn(6) * qn(8)

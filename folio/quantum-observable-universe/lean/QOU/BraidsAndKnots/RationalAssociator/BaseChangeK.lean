@@ -23,7 +23,7 @@ variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K]
 variable {S : Type*} [Ring S] [Algebra K S] [Algebra ℚ S] [IsScalarTower ℚ K S]
 
 /-- Evaluation of a polynomial over `S` at the central element `c ∈ K`. -/
-noncomputable def evT (c : K) : S[X] →ₐ[K] S :=
+def evT (c : K) : S[X] →ₐ[K] S :=
   Polynomial.eval₂AlgHom' (AlgHom.id K S) (algebraMap K S c)
     (fun a => (Algebra.commutes c a).symm)
 
@@ -79,11 +79,11 @@ variable {S : Type*} [Ring S] [Algebra K S] [Algebra ℚ S] [IsScalarTower ℚ K
 
 variable (K) in
 /-- `X` with coefficient `1` in `K ⊗ ℚ⟨X, Y⟩`. -/
-noncomputable abbrev X1 : K ⊗[ℚ] FreeAlgebra ℚ (Fin 2) := (1 : K) ⊗ₜ FreeAlgebra.ι ℚ 0
+abbrev X1 : K ⊗[ℚ] FreeAlgebra ℚ (Fin 2) := (1 : K) ⊗ₜ FreeAlgebra.ι ℚ 0
 
 variable (K) in
 /-- `Y` with coefficient `1` in `K ⊗ ℚ⟨X, Y⟩`. -/
-noncomputable abbrev Y1 : K ⊗[ℚ] FreeAlgebra ℚ (Fin 2) := (1 : K) ⊗ₜ FreeAlgebra.ι ℚ 1
+abbrev Y1 : K ⊗[ℚ] FreeAlgebra ℚ (Fin 2) := (1 : K) ⊗ₜ FreeAlgebra.ι ℚ 1
 
 @[simp] theorem evK_X1 (a b : S) : evK a b (X1 K) = a := by simp
 
@@ -91,7 +91,7 @@ noncomputable abbrev Y1 : K ⊗[ℚ] FreeAlgebra ℚ (Fin 2) := (1 : K) ⊗ₜ F
 
 /-- **The right action of `G ∈ K ⊗ ℚ⟨X, Y⟩` on `Φ`**: `Φ(G · A · G(B, A), B) · G`, Drinfeld's
 (5.16) with the inverse written through (5.12), now with both arguments over `K`. -/
-noncomputable def compKK (Φ G : K ⊗[ℚ] FreeAlgebra ℚ (Fin 2)) : K ⊗[ℚ] FreeAlgebra ℚ (Fin 2) :=
+def compKK (Φ G : K ⊗[ℚ] FreeAlgebra ℚ (Fin 2)) : K ⊗[ℚ] FreeAlgebra ℚ (Fin 2) :=
   evK (G * X1 K * evK (Y1 K) (X1 K) G) (Y1 K) Φ * G
 
 theorem evK_compKK (a b : S) (Φ G : K ⊗[ℚ] FreeAlgebra ℚ (Fin 2)) :
@@ -99,7 +99,7 @@ theorem evK_compKK (a b : S) (Φ G : K ⊗[ℚ] FreeAlgebra ℚ (Fin 2)) :
   simp only [compKK, map_mul, map_evK, evK_X1, evK_Y1]
 
 /-- `exp(c h) = Σ_{k<n} c^k ⊗ e_k`, the truncated (5.16)-exponential of `c h`, `c ∈ K`. -/
-noncomputable def GK (h : FreeAlgebra ℚ (Fin 2)) (n : ℕ) (c : K) : K ⊗[ℚ] FreeAlgebra ℚ (Fin 2) :=
+def GK (h : FreeAlgebra ℚ (Fin 2)) (n : ℕ) (c : K) : K ⊗[ℚ] FreeAlgebra ℚ (Fin 2) :=
   ∑ k ∈ Finset.range n, (c ^ k) ⊗ₜ expTerm h k
 
 theorem evK_GK (a b : S) (h : FreeAlgebra ℚ (Fin 2)) (n : ℕ) (c : K) :
@@ -203,7 +203,7 @@ theorem word_eq_zero_of_le (w : List (Fin 6)) (hw : M ≤ w.length) :
     word_eq_zero M (w.take M) (by simp [hw]), zero_mul]
 
 /-- The quotient map `U4 N → U4 M`, `t_i ↦ t_i`, for `M ≤ N`. -/
-noncomputable def projU (h : M ≤ N) : U4 N →ₐ[ℚ] U4 M :=
+def projU (h : M ≤ N) : U4 N →ₐ[ℚ] U4 M :=
   lift N (t M) (dk4 M) fun w hw => word_eq_zero_of_le w (by omega)
 
 @[simp] theorem projU_t (h : M ≤ N) (i : Fin 6) : projU h (t N i) = t M i := by
@@ -231,7 +231,7 @@ theorem exists_projU_Fil (h : M ≤ N) {k : ℕ} {u : U4 M} (hu : u ∈ Fil M k)
 
 variable (K) in
 /-- `K ⊗ U4 N → K ⊗ U4 M`. -/
-noncomputable def projK (h : M ≤ N) : K ⊗[ℚ] U4 N →ₐ[K] K ⊗[ℚ] U4 M :=
+def projK (h : M ≤ N) : K ⊗[ℚ] U4 N →ₐ[K] K ⊗[ℚ] U4 M :=
   Algebra.TensorProduct.map (AlgHom.id K K) (projU h)
 
 theorem projK_ιK (h : M ≤ N) (u : U4 N) : projK K h (ιK K N u) = ιK K M (projU h u) := by

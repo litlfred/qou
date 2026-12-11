@@ -1,0 +1,131 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-05T23:55:30.213780+00:00",
+  "commitSha": "c1db63801b31b8c94283f281cc76798be0f33b1b",
+  "assertions": [
+    {
+      "name": "S4_zD",
+      "computed": "0.6127",
+      "expected": "0.6127",
+      "passed": true,
+      "source": "z_D = q^3/(q^2+1) at proton pin"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 6,
+  "computation": "alpha-contact",
+  "scriptFile": "alpha_contact_probe.py",
+  "scriptHash": "a7a69780bbd8",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "mpmath": "1.4.1",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/edge_share_isolated_edges/alpha_contact_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/edge_share_isolated_edges/alpha_contact_probe.py"
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluator proton pin",
+  "weight_family": "markov_y_lambda_convention_D",
+  "description": "PROBE scope (a): alpha-contact variants, D(n alpha) and 2548-nucleus errors; corpus coulomb_energy_mev; nothing wired.",
+  "results": {
+    "AME": {
+      "8": "-0.09184",
+      "12": "7.2747",
+      "16": "14.437",
+      "20": "19.167"
+    },
+    "primary": {
+      "S0": {
+        "8": "4.3866",
+        "12": "12.882",
+        "16": "37.03",
+        "20": "40.72"
+      },
+      "A0": {
+        "8": "-3.1046",
+        "12": "1.0758",
+        "16": "23.032",
+        "20": "32.033"
+      },
+      "A1": {
+        "8": "3.817",
+        "12": "11.294",
+        "16": "33.54",
+        "20": "31.443"
+      },
+      "A01": {
+        "8": "-3.6742",
+        "12": "-0.51217",
+        "16": "19.517",
+        "20": "22.742"
+      }
+    },
+    "criteria": {
+      "S0": {
+        "8Be_within_1.5": false,
+        "12C_16O_20Ne_within": false,
+        "B_4He": "20.1673"
+      },
+      "A0": {
+        "8Be_within_1.5": false,
+        "12C_16O_20Ne_within": false,
+        "B_4He": "20.1673"
+      },
+      "A1": {
+        "8Be_within_1.5": false,
+        "12C_16O_20Ne_within": false,
+        "B_4He": "20.1673"
+      },
+      "A01": {
+        "8Be_within_1.5": false,
+        "12C_16O_20Ne_within": false,
+        "B_4He": "20.1673"
+      }
+    },
+    "secondary": {
+      "S0": {
+        "N": 2548,
+        "mean_pct": "6.41175",
+        "median_pct": "5.44432",
+        "weighted_pct": "4.55602",
+        "4He_err_pct": "-28.727"
+      },
+      "A0": {
+        "N": 2548,
+        "mean_pct": "9.19272",
+        "median_pct": "7.74649",
+        "weighted_pct": "7.00516",
+        "4He_err_pct": "-28.727"
+      },
+      "A1": {
+        "N": 2548,
+        "mean_pct": "22.4308",
+        "median_pct": "22.7717",
+        "weighted_pct": "22.7254",
+        "4He_err_pct": "-28.727"
+      },
+      "A01": {
+        "N": 2548,
+        "mean_pct": "25.2757",
+        "median_pct": "25.1375",
+        "weighted_pct": "25.2124",
+        "4He_err_pct": "-28.727"
+      }
+    }
+  },
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

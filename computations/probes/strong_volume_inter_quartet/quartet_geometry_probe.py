@@ -6,8 +6,9 @@ from qou_substrate.witness import q0_stamped  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__)); COMPD = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, COMPD)
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from tetrahedral_3d_simplicial_binding import build_fcc_shell_ordering
-mp.mp.dps = 30
+set_compute_dps(30)
 AMAX = 300
 order = build_fcc_shell_ordering(AMAX)
 OFFS = [(a, b, c) for a in (0, 1) for b in (0, 1) for c in (0, 1)]

@@ -16,10 +16,12 @@ from __future__ import annotations
 import json, sys
 from pathlib import Path
 import mpmath as mp
+from flint import acb, acb_poly, ctx
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
 from qou_substrate.witness import q0_stamped  # noqa: E402
 
-mp.mp.dps = 40
+set_compute_dps(40)
 
 
 def D(z):
@@ -43,13 +45,24 @@ def filling_poly(n: int):
     return coeffs
 
 
+def _certified_roots(coeffs):
+    """All complex roots of the integer polynomial (coeffs high-to-low), as certified acb balls
+    of radius < 1e-55 (python-flint isolation + refinement; squarefree input, else it raises)."""
+    ctx.prec = 400
+    return acb_poly(coeffs[::-1]).roots(tol=1e-55, maxprec=4000)
+
+
+def _to_mpc(z):
+    return mp.mpc(mp.mpf(z.real.mid().str(60, radius=False)), mp.mpf(z.imag.mid().str(60, radius=False)))
+
+
 def geometric_root(n: int):
     best = None
-    for w in mp.polyroots(filling_poly(n), maxsteps=400, extraprec=400):
-        if abs(w - 1j) < mp.mpf(10) ** -20 or abs(w + 1j) < mp.mpf(10) ** -20:
+    pts = [acb(0, 1), acb(0, -1), acb(0), acb(1), acb(-1)]   # complete root w = ±i and the trivial points
+    for zb in _certified_roots(filling_poly(n)):
+        if any(zb.contains(pt) for pt in pts):
             continue
-        if abs(w) < mp.mpf(10) ** -20 or abs(w - 1) < mp.mpf(10) ** -20 or abs(w + 1) < mp.mpf(10) ** -20:
-            continue
+        w = _to_mpc(zb)
         v = 2 * D(1 + w) + 2 * D(w)
         if best is None or v > best[0]:
             best = (v, w)

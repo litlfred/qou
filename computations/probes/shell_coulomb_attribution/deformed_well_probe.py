@@ -31,11 +31,12 @@ import shell_energy_scale_probe as S  # noqa: E402
 import frdm_refit_probe as R  # noqa: E402
 import oes_level_spacing_probe as O  # noqa: E402
 from mpmath import mp  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from sympy import Rational  # noqa: E402
 from sympy.physics.wigner import clebsch_gordan, gaunt  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
-mp.dps = 30
+set_compute_dps(30)
 BETAS = (-0.30, -0.20, -0.10, 0.0, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45)
 MARGIN_MEV = 40.0
 GAMMA_REL = 1.2
@@ -234,8 +235,10 @@ def main():
                                  model_frac_zero_gap=mp.mpf(zero) / len(model),
                                  frac_beta_star_at_grid_edge=mp.mpf(edge) / nb)
         print(lo, hi, P._fmt(M1[f"A{lo}-{hi}"]), flush=True)
-    d17 = {"A17-56": mp.mpf("1.23672737472"), "A57-150": mp.mpf("0.541925397817"),
-           "A151-300": mp.mpf("0.343193129329")}
+    import json as _json
+    _oes = _json.loads((Path(__file__).resolve().parent / "light_band_oes"
+                        / "light-band-oes-smooth-curvature.witness.json").read_text())["data"]
+    d17 = {k: mp.mpf(_oes[k]["ame_mean"]) for k in ("A17-56", "A57-150", "A151-300")}
 
     # M2: beta* for doubly magic nuclei and the rare-earth band
     M2 = {}
@@ -255,7 +258,7 @@ def main():
     dB_def = [mp.mpf(repr(-float(bstar(r["Z"], r["N"])[1]))) for r in rad]
     dB_sph = [mp.mpf(repr(-float(bstar(r["Z"], r["N"])[2]))) for r in rad]
     M3 = {"spherical_beta0": R.arm(rad, dB_sph), "deformed_beta_star": R.arm(rad, dB_def)}
-    print("M3", P._fmt(M3), flush=True)
+    print("M3", P._fmt(M3), flush=True)  # float64-intentional: dB inputs are float64 level positions from numpy eigh (diagnostic, see module docstring); statistics are mpmath
 
     a = M1["A17-56"]
     magic_ok = all(abs(v["beta_star"]) <= mp.mpf("0.05") for k, v in M2.items() if k.startswith("Z"))
@@ -276,7 +279,7 @@ def main():
     w.add_data("M1_half_gap", P._fmt(M1))
     w.add_data("M1_D17_ame_diff_mean", P._fmt(d17))
     w.add_data("M2_beta_star", P._fmt(M2))
-    w.add_data("M3_D15a_refit", P._fmt(M3))
+    w.add_data("M3_D15a_refit", P._fmt(M3))  # float64-intentional: dB inputs are float64 level positions from numpy eigh (diagnostic, see module docstring); statistics are mpmath
     for k, v in preds.items():
         w.add_assertion(f"prediction_{k}", 1 if v else 0, 1, tolerance=0,
                         source="PREREGISTRATION.md addendum D18")

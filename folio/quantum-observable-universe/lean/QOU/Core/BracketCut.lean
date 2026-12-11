@@ -115,12 +115,6 @@ lemma mem_top_K (a : K) : a ∈ (⊤ : Ideal K) := Submodule.mem_top
 lemma dpK_fact (n : ℕ) (a : K) : (n.factorial : K) * (dpK K).dpow n a = a ^ n :=
   (dpK K).factorial_mul_dpow_eq_pow (mem_top_K a)
 
-/-- Over an ordered field the divided power is `x^j / j!`. -/
-lemma dpK_eq_div (j : ℕ) (x : K) : (dpK K).dpow j x = x ^ j / (j.factorial : K) := by
-  have hf : (j.factorial : K) ≠ 0 := by exact_mod_cast j.factorial_ne_zero
-  rw [eq_div_iff hf, mul_comm]
-  exact dpK_fact j x
-
 /-- `(N + 1) · a^{[N+1]} = a · a^{[N]}` (the axiom `mul_dpow` with `dpow_one`). -/
 lemma dpK_succ (N : ℕ) (a : K) :
     ((N + 1 : ℕ) : K) * (dpK K).dpow (N + 1) a = a * (dpK K).dpow N a := by

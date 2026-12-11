@@ -1,5 +1,6 @@
 import mpmath as mp
-mp.mp.dps=40
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(40)
 pi=mp.pi
 def logP(M):
     N=2*M+1; h=pi/N

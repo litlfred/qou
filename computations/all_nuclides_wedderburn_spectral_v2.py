@@ -140,14 +140,22 @@ def m_det(m):
 
 
 # Crossing codes: 'pos' = sigma (c=1,d=0); 'inv' = sigma^-1 (c=1,d=-h);
-# 'mix' = (sigma + sigma^-1)/2 (c=1,d=-h/2).
+# 'mix' = sigma + d_pn with d_pn the CANONICAL p-n offset (colour-weighted,
+# owner R3), NOT the colour-blind -h/2.  Every path below (brute, fast, 1-dim
+# blocks) must use the same d_pn; the brute path and the 1-dim blocks used
+# -h/2 while the fast std block used d_pn, which gave the 2.1e-3 deviation
+# of `brute_vs_fast_blocks_light` (h*delta/4 per p-n crossing).
+# The INTRA-nucleon quark u-d mixed crossings stay colour-blind (-h/2), exactly
+# as atom.py does ("NOT the quark u-d mixed crossings"): code 'qmix'.
+D_PN = _pn_d(H)
 CD = {"pos": (mp.mpf(1), mp.mpf(0)),
       "inv": (mp.mpf(1), -H),
-      "mix": (mp.mpf(1), -H / 2)}
+      "mix": (mp.mpf(1), D_PN),
+      "qmix": (mp.mpf(1), -H / 2)}
 
 # 1-dim block factors per code: sym(sigma)=q, alt(sigma)=-1/q.
-SYM_F = {"pos": Q0, "inv": QI, "mix": (Q0 + QI) / 2}
-ALT_F = {"pos": -QI, "inv": -Q0, "mix": -(Q0 + QI) / 2}
+SYM_F = {"pos": Q0, "inv": QI, "mix": Q0 + D_PN, "qmix": (Q0 + QI) / 2}
+ALT_F = {"pos": -QI, "inv": -Q0, "mix": -QI + D_PN, "qmix": -(Q0 + QI) / 2}
 
 # std eigen-branch factors (lambda in {q, -1/q}); used by the fast path.
 EIG = {"+": Q0, "-": -QI}
@@ -170,9 +178,9 @@ def ordering_pn(Z: int, N: int) -> list[str]:
 # Intra-nucleon crossing sequences (gen, code) — mirrors atom.py 218-242.
 INTRA = {
     "p": [(0, "pos"), (1, "inv")] * 3
-         + [(0, "pos"), (0, "mix"), (1, "mix")] + [(0, "pos")] * 2,
+         + [(0, "pos"), (0, "qmix"), (1, "qmix")] + [(0, "pos")] * 2,
     "n": [(0, "pos"), (1, "inv")] * 3
-         + [(0, "mix"), (0, "mix"), (1, "inv")] + [(0, "pos")] * 2,
+         + [(0, "qmix"), (0, "qmix"), (1, "inv")] + [(0, "pos")] * 2,
 }
 
 
@@ -224,14 +232,14 @@ def blocks_fast(Z: int, N: int, *, P_intra, N_intra):
     sym = mp.mpf(1); alt = mp.mpf(1); std = [r[:] for r in ID2]
     two_q = Q0 + QI
     p_prev = n_prev = 0
-    pos_n = inv_n = mix_n = 0          # 1-dim exponent tallies
+    pos_n = inv_n = mix_n = qmix_n = 0  # 1-dim exponent tallies
     for t in order:
         # intra block
         std = m2(std, P_intra if t == "p" else N_intra)
         if t == "p":
-            pos_n += 6; inv_n += 3; mix_n += 2
+            pos_n += 6; inv_n += 3; qmix_n += 2
         else:
-            pos_n += 5; inv_n += 4; mix_n += 2
+            pos_n += 5; inv_n += 4; qmix_n += 2
         # inter with all previous (commuting family in rho(sigma_0))
         if p_prev + n_prev:
             if t == "p":
@@ -257,11 +265,12 @@ def blocks_fast(Z: int, N: int, *, P_intra, N_intra):
         E = [[fm, mp.mpf(0)], [(-Q0) * (fq - fm) / two_q, fq]]
         std = m2(std, E)
     sym = (SYM_F["pos"] ** pos_n * SYM_F["inv"] ** inv_n
-           * SYM_F["mix"] ** mix_n)
+           * SYM_F["mix"] ** mix_n * SYM_F["qmix"] ** qmix_n)
     # alt: track sign separately (every factor negative at q>1)
-    T = pos_n + inv_n + mix_n
+    T = pos_n + inv_n + mix_n + qmix_n
     alt = ((-1) ** (T % 2)
-           * (QI ** pos_n * Q0 ** inv_n * (two_q / 2) ** mix_n))
+           * (QI ** pos_n * Q0 ** inv_n * (-ALT_F["mix"]) ** mix_n
+              * (-ALT_F["qmix"]) ** qmix_n))
     assert T == 11 * A + A * (A - 1) // 2 + Z, "crossing-count closed form"
     return sym, alt, std, T
 

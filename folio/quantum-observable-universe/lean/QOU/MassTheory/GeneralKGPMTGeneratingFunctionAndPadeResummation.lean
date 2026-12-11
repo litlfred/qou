@@ -367,9 +367,13 @@ theorem two_row_ocneanu_weight_agrees_h4 {F : Type*} [Field F] (q : F)
   have hb5 : qIntBal q 5 = (q ^ 8 + q ^ 6 + q ^ 4 + q ^ 2 + 1) / q ^ 4 := by
     rw [qIntBal_def, div_eq_div_iff hqdiff (pow_ne_zero 4 hq)]
     field_simp [hq]; ring
-  rw [H4GPMTModifiedDimensionCumulants.w4_conventionD q hq2 hq41 hq421,
-      H4GPMTModifiedDimensionCumulants.w31_conventionD q hq2 hq41 hq421,
-      H4GPMTModifiedDimensionCumulants.w22_conventionD q hq2 hq41 hq421]
+  have hu2 := isUnit_iff_ne_zero.mpr hq2
+  have hu41 := isUnit_iff_ne_zero.mpr hq41
+  have hu421 := isUnit_iff_ne_zero.mpr hq421
+  rw [H4GPMTModifiedDimensionCumulants.w4_conventionD q hu2 hu41 hu421,
+      H4GPMTModifiedDimensionCumulants.w31_conventionD q hu2 hu41 hu421,
+      H4GPMTModifiedDimensionCumulants.w22_conventionD q hu2 hu41 hu421]
+  simp only [Ring.inverse_eq_inv']
   simp only [twoRowOcneanuWeight_eq_div]
   norm_num only
   rw [hb5, hb3, hb1, hb2]
@@ -420,7 +424,7 @@ def contentNegTwoMult (lam : List ℕ) : ℕ :=
   (contentNegTwoCells lam).length
 
 /-- Constant term `(q^{2(j - i) + 1} - q) z_D + (q^2 - 1)` of cell `(i, j)` at `z = z_D`. -/
-def cellValAtZD {F : Type*} [Field F] (q : F) (i j : ℕ) : F :=
+noncomputable def cellValAtZD {F : Type*} [Field F] (q : F) (i j : ℕ) : F :=
   (q ^ (2 * j + 1) * q⁻¹ ^ (2 * i) - q) * zD q + (q ^ 2 - 1)
 
 /-- Linear slope `q^{2(j - i) + 1} - q` of cell `(i, j)` with respect to `z - z_D`. -/
@@ -463,8 +467,8 @@ theorem cell_val_and_slope_content_neg_two {F : Type*} [Field F] (q : F)
     ring
   have hval : cellValAtZD q (c + 2) c = 0 := by
     unfold cellValAtZD zD
-    change cellSlope q (c + 2) c * (q ^ 3 / (q ^ 2 + 1)) + (q ^ 2 - 1) = 0
-    rw [hslope]
+    change cellSlope q (c + 2) c * (q ^ 3 * Ring.inverse (q ^ 2 + 1)) + (q ^ 2 - 1) = 0
+    rw [hslope, Ring.inverse_eq_inv']
     field_simp [hq, hq2]
     ring
   refine ⟨hval, hslope, ?_⟩
@@ -582,13 +586,13 @@ theorem d_mod_general_agrees_h3_h4 {F : Type*} [Field F] (q : F)
   have hp211 : (diagramCells [2, 1, 1]).Perm ((2, 0) :: [(0, 0), (0, 1), (1, 0)]) := by decide
   have hp1111 : (diagramCells [1, 1, 1, 1]).Perm ((2, 0) :: [(0, 0), (1, 0), (3, 0)]) := by decide
   have cv00 : cellValAtZD q 0 0 = (q ^ 4 - 1) / (q ^ 2 + 1) := by
-    unfold cellValAtZD zD; field_simp [hq2]; ring
+    unfold cellValAtZD zD; rw [Ring.inverse_eq_inv']; field_simp [hq2]; ring
   have cv10 : cellValAtZD q 1 0 = (q ^ 2 - 1) / (q ^ 2 + 1) := by
-    unfold cellValAtZD zD; rw [inv_pow]; field_simp [hq, hq2]; ring
+    unfold cellValAtZD zD; rw [Ring.inverse_eq_inv']; rw [inv_pow]; field_simp [hq, hq2]; ring
   have cv01 : cellValAtZD q 0 1 = (q ^ 6 - 1) / (q ^ 2 + 1) := by
-    unfold cellValAtZD zD; field_simp [hq2]; ring
+    unfold cellValAtZD zD; rw [Ring.inverse_eq_inv']; field_simp [hq2]; ring
   have cv30 : cellValAtZD q 3 0 = -(q ^ 2 - 1) / (q ^ 2 * (q ^ 2 + 1)) := by
-    unfold cellValAtZD zD; rw [inv_pow]; field_simp [hq, hq2]; ring
+    unfold cellValAtZD zD; rw [Ring.inverse_eq_inv']; rw [inv_pow]; field_simp [hq, hq2]; ring
   have hd111_den : hookDenom q [1, 1, 1] = (q ^ 6 - 1) * (q ^ 4 - 1) * (q ^ 2 - 1) := by
     unfold hookDenom
     have hc : diagramCells [1, 1, 1] = [(0, 0), (1, 0), (2, 0)] := rfl
@@ -624,7 +628,7 @@ theorem d_mod_general_agrees_h3_h4 {F : Type*} [Field F] (q : F)
   · rw [d_mod_general_one_closed_form q hq hq2 [1, 1, 1] [(0, 0), (1, 0)] hp111, hd111_den]
     have hn : nStat [1, 1, 1] = 3 := rfl
     rw [hn]
-    simp only [List.map, List.prod_cons, List.prod_nil, cv00, cv10, dMod111, mul_one,
+    simp only [List.map, List.prod_cons, List.prod_nil, cv00, cv10, H4GPMTModifiedDimensionCumulants.dMod111_eq_div, mul_one,
       div_mul_div_comm]
     have hDL : q ^ 3 * ((q ^ 6 - 1) * (q ^ 4 - 1) * (q ^ 2 - 1)) * ((q ^ 2 + 1) * (q ^ 2 + 1)) ≠ 0 :=
       mul_ne_zero (mul_ne_zero (pow_ne_zero 3 hq) (mul_ne_zero (mul_ne_zero hq6m1 hq4m1) hqm1))
@@ -635,14 +639,15 @@ theorem d_mod_general_agrees_h3_h4 {F : Type*} [Field F] (q : F)
   · rw [d_mod_general_one_closed_form q hq hq2 [2, 1, 1] [(0, 0), (0, 1), (1, 0)] hp211, hd211_den]
     have hn : nStat [2, 1, 1] = 3 := rfl
     rw [hn]
-    simp only [List.map, List.prod_cons, List.prod_nil, cv00, cv01, cv10, dMod211]
+    simp only [List.map, List.prod_cons, List.prod_nil, cv00, cv01, cv10,
+      H4GPMTModifiedDimensionCumulants.dMod211_eq_div]
     field_simp [hq, hqm1, hq2, hq41, hq4m1, hq8m1]
     ring
   · rw [d_mod_general_one_closed_form q hq hq2 [1, 1, 1, 1] [(0, 0), (1, 0), (3, 0)] hp1111,
         hd1111_den]
     have hn : nStat [1, 1, 1, 1] = 6 := rfl
     rw [hn]
-    simp only [List.map, List.prod_cons, List.prod_nil, cv00, cv10, cv30, dMod1111, mul_one,
+    simp only [List.map, List.prod_cons, List.prod_nil, cv00, cv10, cv30, H4GPMTModifiedDimensionCumulants.dMod1111_eq_div, mul_one,
       div_mul_div_comm]
     have hDL :
         q ^ 3 * ((q ^ 8 - 1) * (q ^ 6 - 1) * (q ^ 4 - 1) * (q ^ 2 - 1)) *

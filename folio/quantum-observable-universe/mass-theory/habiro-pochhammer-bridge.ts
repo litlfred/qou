@@ -9,7 +9,7 @@ export default proposition({
   },
   uses: [
     "prop:habiro-precision-ladder-equivalence",
-    "thm:jones-markov-trace",
+    "thm:markov-trace-ring-level",
     "def:habiro-ring",
   ],
   cites: [

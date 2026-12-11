@@ -27,13 +27,14 @@ for p in (_ROOT / "tools" / "qou-substrate" / "python", _ROOT / "computations",
         sys.path.insert(0, str(p))
 
 import mpmath as mp  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.codata import codata  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.precision import fmt, set_compute_dps  # noqa: E402
 
 WORK_DPS = 50
 set_compute_dps(WORK_DPS)
-mp.mp.dps = WORK_DPS
+set_compute_dps(WORK_DPS)
 
 
 def _load(name: str, path: Path):
@@ -45,10 +46,10 @@ def _load(name: str, path: Path):
 
 ALPHA = _load("alpha_n126", _ROOT / "computations" / "probes" /
               "alpha_decay_n126_and_derived_qalpha" / "alpha_decay_n126_qalpha_probe.py")
-mp.mp.dps = WORK_DPS
+set_compute_dps(WORK_DPS)
 import coulomb_energy as CE  # noqa: E402
 import mirror_nuclei_coulomb_systematics as MIR  # noqa: E402
-mp.mp.dps = WORK_DPS
+set_compute_dps(WORK_DPS)
 
 
 def main() -> int:

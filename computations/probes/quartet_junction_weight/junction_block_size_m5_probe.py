@@ -5,11 +5,12 @@ from qou_substrate.witness import q0_stamped  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__)); COMPD = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, COMPD)
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 import tetrahedral_3d_simplicial_binding as T
 from q_parameter import q_at
 from qou_substrate.exact import to_fraction, ball_to_mpf, _bits
 from flint import ctx
-mp.mp.dps = 50
+set_compute_dps(50)
 src = inspect.getsource(T._k2_slot1_balls)
 marker = '    return {\n        "b1_k2_markov": b1_k2_markov,'
 assert marker in src

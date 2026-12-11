@@ -40,6 +40,14 @@ of the Hecke algebra in `End((K^d)^{⊗n})` (semisimple at generic `q`), it turn
 `B = A'` (generation, DJ4) into `B' = A''= A`, which is G3.4.
 -/
 
+/- Prefer the instances that do not use Zorn's lemma (bean `qou-wb99`): `K` is free and finite
+over itself by `Module.Free.self` / `Module.Finite.self`, and a module over a division ring has
+no zero smul divisors by `GroupWithZero.toNoZeroSMulDivisors`. Otherwise instance search can
+reach these through `Module.Free.of_divisionRing` or `Module.instFiniteDimensionalOfIsReflexive`,
+which choose a basis by Zorn's lemma. -/
+attribute [local instance high] Module.Free.self Module.Finite.self
+  GroupWithZero.toNoZeroSMulDivisors
+
 namespace QOU.MathlibExt.Bicommutant
 
 open Module

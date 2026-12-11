@@ -19,6 +19,8 @@ _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE))
 import coulomb_alpha_one_radius_probe as P  # noqa: E402
 mp = P.mp
+# Watson integral of the fcc lattice, closed form (Guttmann 2010, P(0;1)_fcc = 9 Gamma(1/3)^6 / (2^(14/3) pi^4) = 1.344661...)
+WATSON_FCC = 9 * mp.gamma(mp.mpf(1) / 3) ** 6 / (mp.mpf(2) ** (mp.mpf(14) / 3) * mp.pi ** 4)
 NB = [v for v in itertools.product((-1, 0, 1), repeat=3) if sum(abs(x) for x in v) == 2]
 SIGMA = 2.0
 
@@ -108,7 +110,7 @@ def main() -> int:
             c24, c32 = cap_inf(S, 24), cap_inf(S, 32)
             rows[A] = (c24, c32)
         c1, c3 = rows[1][1], rows[3][1]
-        print(f"\n[{name}]  Cap(1)={c1:.5f} (Watson 12/1.344661={12/1.344661:.5f})")
+        print(f"\n[{name}]  Cap(1)={c1:.5f} (Watson 12/W_fcc={mp.nstr(12 / WATSON_FCC, 6)})")
         print("   A   Cap24    Cap32   L-diff   c_Ka    c_Kb")
         tab = {}
         for A in As:

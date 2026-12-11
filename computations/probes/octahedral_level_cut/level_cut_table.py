@@ -9,7 +9,8 @@ Whitehead (N = 2M+1): 4G in [L_N, R_N],
   R_N = (2pi/N) log P_M + W(N) + 10 E(N) + (3 pi/N) log 2
 """
 import mpmath as mp
-mp.mp.dps = 40
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(40)
 pi, ln = mp.pi, mp.log
 G = mp.catalan
 

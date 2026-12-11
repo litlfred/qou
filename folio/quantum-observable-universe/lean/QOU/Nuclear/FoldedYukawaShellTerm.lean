@@ -42,23 +42,15 @@ variable {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
 /-- **Conjecture (no instance).** The production binding of `(Z, N)` is the radial placement
 binding plus the shell term of one folded-Yukawa well (depth `V`, mass number `A = Z + N`)
 shared by both species, with the well's range the strand-pair bond range and its spin–orbit
-coupling the corpus `C`. -/
+coupling the corpus `C`. The range, the coupling, the shell energy, the depth and both bindings
+are parameters, so an instance is a claim about them, not a choice of them (2026-12-07,
+issue #12798). -/
 class ShellTerm (F : Type*) [Field F] [LinearOrder F] [IsStrictOrderedRing F] (lam q : F)
-    [CrossingStrandBondRangeHypothesis F lam] [RadialSpinOrbitReductionHypothesis F q] where
-  /-- surface range of the well -/
-  range : F
+    [CrossingStrandBondRangeHypothesis F lam] [RadialSpinOrbitReductionHypothesis F q]
+    (range spinOrbit : F) (shellEnergy : F → ℕ → ℕ → F) (depth : ℕ → ℕ → F)
+    (placeBinding binding : ℕ → ℕ → F) : Prop where
   range_eq : range = lam / 2
-  /-- spin–orbit coupling of the well -/
-  spinOrbit : F
   spinOrbit_eq_class : spinOrbit = (RadialSpinOrbitReductionHypothesis.spinOrbitCoupling (q := q))
-  /-- shell energy `δE(V, A, n)` of `n` nucleons of one species in the well of depth `V` -/
-  shellEnergy : F → ℕ → ℕ → F
-  /-- depth of the well of `(Z, N)` -/
-  depth : ℕ → ℕ → F
-  /-- radial placement binding minus Coulomb (no shell structure) -/
-  placeBinding : ℕ → ℕ → F
-  /-- production binding -/
-  binding : ℕ → ℕ → F
   binding_eq : ∀ Z N : ℕ, binding Z N = placeBinding Z N
     - (shellEnergy (depth Z N) (Z + N) Z + shellEnergy (depth Z N) (Z + N) N)
 
@@ -75,23 +67,28 @@ theorem deltaB_swap (E : F → ℕ → ℕ → F) (V : F) (Z N : ℕ) :
   ring
 
 variable {lam q : F} [CrossingStrandBondRangeHypothesis F lam]
-  [RadialSpinOrbitReductionHypothesis F q]
+  [RadialSpinOrbitReductionHypothesis F q] {range spinOrbit : F} {shellEnergy : F → ℕ → ℕ → F}
+  {depth : ℕ → ℕ → F} {placeBinding binding : ℕ → ℕ → F}
 
 /-- A two-strand bond at the shell range has the amplitude a one-strand bond has at `lam`. -/
-theorem range_pair [h : ShellTerm F lam q] :
-    bondAmp (lam := lam) 2 h.range =
-      (CrossingStrandBondRangeHypothesis.amp (F := F) (lam := lam)) lam := by
-  rw [h.range_eq]
-  exact pair_range
+theorem range_pair
+    [h : ShellTerm F lam q range spinOrbit shellEnergy depth placeBinding binding] :
+    bondAmp (lam := lam) 2 range =
+      CrossingStrandBondRangeHypothesis.amp (F := F) (lam := lam) lam := by
+  rw [h.range_eq, div_eq_mul_inv, ← Ring.inverse_eq_inv]
+  exact pair_range (two_ne_zero : (2 : F) ≠ 0).isUnit
 
 /-- The shell term's spin–orbit coupling is the corpus `C = −(q − 1)`. -/
-theorem spinOrbit_eq [h : ShellTerm F lam q] : h.spinOrbit = -(q - 1) := by
+theorem spinOrbit_eq
+    [h : ShellTerm F lam q range spinOrbit shellEnergy depth placeBinding binding] :
+    spinOrbit = -(q - 1) := by
   rw [h.spinOrbit_eq_class]
   exact RadialSpinOrbitReductionHypothesis.h_so_dirac
 
 /-- The binding exceeds the placement binding by exactly the shell term: it enters once. -/
-theorem binding_sub_place [h : ShellTerm F lam q] (Z N : ℕ) :
-    h.binding Z N - h.placeBinding Z N = deltaB h.shellEnergy (h.depth Z N) Z N := by
+theorem binding_sub_place
+    [h : ShellTerm F lam q range spinOrbit shellEnergy depth placeBinding binding] (Z N : ℕ) :
+    binding Z N - placeBinding Z N = deltaB shellEnergy (depth Z N) Z N := by
   rw [h.binding_eq]
   unfold deltaB
   ring

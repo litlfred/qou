@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "80e16bd82cad",
+          "ts": "3878b857a681"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T23:25:38.945Z",
+        "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
+        "notes": "Verified 1-to-1 against QOU.PhotonDiscussionChecks.logMean_mul_log_sub (PhotonDiscussionChecks.lean:38, sorry-free): Real.log_injOn_pos gives log y - log x != 0 for 0 < x, 0 < y, x != y, and field_simp closes logMean x y * (log y - log x) = y - x; inline Proof polished in Milnor voice."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T23:25:38.945Z"
+}

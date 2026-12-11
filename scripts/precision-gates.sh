@@ -263,6 +263,17 @@ GATES=(
   # computations/audits/mpf-json-encoder-baseline.json. Canonical safe writer:
   # `qou_substrate.witness.atomic_write_json` / `WitnessBuilder.save()`.
   "mpf json encoder ratchet|computations/audits/mpf_json_encoder_audit.py|--strict|yes|yes"
+  # BLOCKING as of 2026-12-07 (bean qou-oyde). The sibling class of the gate
+  # above: an import inside a truncating `with open(path, "w")` destroys the
+  # witness when the import raises, because open(..., "w") truncates before the
+  # body runs. Fired on main once (qbeta-chain-closed-form 6018 -> 0 bytes,
+  # 36501d7b01). 257 producers carried the provenance-stamp template; 256 were
+  # moved to atomic_write_json, and the one left (in an open PR) is baselined.
+  # Green at its baseline, so it can only fire on a new case.
+  "truncating-open import ratchet|computations/audits/truncating_open_import_audit.py|--strict|yes|yes"
+  # Re-derived c_3 witnesses (CODATA 2022) may not carry superseded 2018/AME-2020 era
+  # figures in their prose. Scope is the four witnesses it names, never dated audit docs.
+  "c_3 superseded-literal guard|computations/audits/c3_superseded_literal_audit.py||yes|yes"
   # ADVISORY, red on arrival, and never wired in at all until now.
   #
   # Catches a dependency renaming or removing a module-level name while the

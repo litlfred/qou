@@ -68,7 +68,7 @@ theorem hQ_mul_T (e : ℤ) : (hQ : R[T;T⁻¹]) * T e = T (e + 1) - T (e - 1) :=
   rw [hQ, sub_mul, h₁, h₂]
 
 /-- The `R`-submodule spanned by the monomials `qᵉ` with `a ≤ e ≤ b`. -/
-noncomputable def spanRange (a b : ℤ) : Submodule R R[T;T⁻¹] :=
+def spanRange (a b : ℤ) : Submodule R R[T;T⁻¹] :=
   Submodule.span R {p : R[T;T⁻¹] | ∃ e : ℤ, a ≤ e ∧ e ≤ b ∧ p = T e}
 
 theorem T_mem_spanRange {a b e : ℤ} (h₁ : a ≤ e) (h₂ : e ≤ b) :

@@ -89,7 +89,8 @@ def main():
 
     PARTS = [(3,), (2, 1), (1, 1, 1)]
     DIM = {(3,): 1, (2, 1): 2, (1, 1, 1): 1}
-    DELTA2 = [(0, 'sigma'), (1, 'sigma')] * 3  # full twist (σ₀σ₁)³ ∈ Z(H₃)
+    import named_braid_words as NBW  # noqa: E402
+    DELTA2 = NBW.full_twist("gen_name")  # full twist (σ₀σ₁)³ ∈ Z(H₃)
 
     def content(lam):
         return sum(j - i for i, r in enumerate(lam) for j in range(r))

@@ -1,10 +1,11 @@
 """Lowest-spin junction table J(a,b)/b_pair, a+b <= 7 (up to 21 strands), from M(1..7) of sparse_lowspin_engine.py.
 Preregistered in PREREGISTRATION-21.md (@99bdabd69) before any odd-strand value. Exact reading, mpf, no AME value."""
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 import json, os, glob
 import mpmath as mp
 from qou_substrate.witness import _mpf_strict_json_default as _j
 from qou_substrate.witness import q0_stamped
-HERE = os.path.dirname(os.path.abspath(__file__)); mp.mp.dps = 40
+HERE = os.path.dirname(os.path.abspath(__file__)); set_compute_dps(40)
 M = {}
 for f in sorted(glob.glob(os.path.join(HERE, "lowspin_M_values_*_dps85.json"))):
     M.update({int(k): mp.mpf(v) for k, v in json.load(open(f)).items()})

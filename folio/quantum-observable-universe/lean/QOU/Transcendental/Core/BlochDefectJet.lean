@@ -1,90 +1,15 @@
-import QOU.Core.BlochDefectJet
+import QOU.Transcendental.Core.BlochDefectJetTaylor
 
 /-!
-# Taylor coefficients of the two-loop Bloch defect jet
+# Taylor coefficients of the two-loop Bloch defect jet: Transcendental-side marker
 
-Bean `qou-l4t2`. Archimedean step of `QOU.Core.BlochDefectJet`. The core file states the jet
-of `Δ_{B₃}(x) = ζ(3) − Li₃(e^{−x})` in divided powers, `Σ_{k ≥ 3} a_k x^[k]` with
-`a_k = B_{k−2}/(k−2)`, and inverts no factorial. Reading `x^[k]` as `x^k/k!` gives the Taylor
-coefficients
+Bean `qou-l4t2`. The ℚ-valued Taylor coefficients `jetCoeff k = B_{k−2}/((k−2)·k!)` and their
+lemmas (`jetCoeff_eq_dpJetCoeff_div`, `jetCoeff_third_deriv`, `jetCoeff_odd_eq_zero`,
+`jetCoeff_even`, `jetCoeff_three/four/six`, `hbar_coeffs`) moved to
+`QOU.Transcendental.Core.BlochDefectJetTaylor` (owner decision, issue #11909, "Move algebra to Core"), with
+names, namespace `QOU.Core.BlochDefectJet` and statements unchanged. This module declares
+nothing; it re-exports that file so existing importers keep resolving.
 
-  `e_k = a_k / k! = B_{k−2} / ((k−2)·k!)`,
-
-which the certified cut `QOU.Transcendental.MassTheory.BlochDefectExactJet` sums over `ℝ`.
-Inverting `k!` is the archimedean step (owner, 2026-12-03: no factorial is inverted before the
-archimedean layer), so it lives here, behind the boundary.
-
-* `jetCoeff_eq_dpJetCoeff_div`: `e_k = a_k / k!`.
-* `jetCoeff_third_deriv`: `k(k−1)(k−2)·e_k = B_{k−2}/(k−2)!` for `k ≥ 3`.
-* `jetCoeff_odd_eq_zero`: inversion parity, `e_k = 0` for odd `k ≥ 5`.
-* `jetCoeff_three`, `_four`, `_six`: `−1/12, 1/288, −1/86400`; in `ħ = x/2` (`hbar_coeffs`):
-  `−2/3, 1/18, −1/1350`.
-
--- Ref: [dlmf] NIST DLMF §25.12.12 (polylogarithm expansion about `z = 1`).
--- Ref: [lewin1981] L. Lewin, Polylogarithms and Associated Functions, North-Holland (1981), §7.
+What stays archimedean is not stated here: reading `x^[k]` as `x^k/k!` over `ℝ` and summing the
+series, in `QOU.Transcendental.MassTheory.BlochDefectExactJet`.
 -/
-
-set_option autoImplicit false
-
-namespace QOU.Core.BlochDefectJet
-
-open Nat
-
-/-- The Taylor jet coefficient `e_k = B_{k−2} / ((k−2)·k!)` of `x^k` in `ζ(3) − Li₃(e^{−x})`,
-meaningful for `k ≥ 3`. -/
-def jetCoeff (k : ℕ) : ℚ := bernoulli (k - 2) / (((k - 2 : ℕ) : ℚ) * (k ! : ℚ))
-
-/-- The Taylor coefficient is the divided-power coefficient over `k!`. -/
-theorem jetCoeff_eq_dpJetCoeff_div (k : ℕ) : jetCoeff k = dpJetCoeff k / (k ! : ℚ) := by
-  unfold jetCoeff dpJetCoeff
-  rw [div_div]
-
-/-- **Third derivative.** For `k ≥ 3`, `k(k−1)(k−2)·e_k = B_{k−2}/(k−2)!`: differentiating the
-jet three times gives the Bernoulli series `Σ_j B_j x^{j−1}/j!` of `1/(eˣ − 1)`, `j ≥ 1`. -/
-theorem jetCoeff_third_deriv (k : ℕ) (hk : 3 ≤ k) :
-    (k : ℚ) * ((k - 1 : ℕ) : ℚ) * ((k - 2 : ℕ) : ℚ) * jetCoeff k =
-      bernoulli (k - 2) / ((k - 2) ! : ℚ) := by
-  obtain ⟨j, rfl⟩ : ∃ j, k = j + 3 := ⟨k - 3, by omega⟩
-  have e1 : j + 3 - 1 = j + 2 := by omega
-  have e2 : j + 3 - 2 = j + 1 := by omega
-  rw [e1, e2]
-  unfold jetCoeff
-  rw [e2]
-  have hf : ((j + 3) ! : ℚ) = (j + 3) * (j + 2) * (j + 1 : ℕ) ! := by
-    rw [Nat.factorial_succ, Nat.factorial_succ]; push_cast; ring
-  rw [hf]
-  have h1 : ((j + 1 : ℕ) : ℚ) ≠ 0 := by positivity
-  have h2 : ((j + 1 : ℕ) ! : ℚ) ≠ 0 := by positivity
-  have h3 : ((j + 3 : ℕ) : ℚ) ≠ 0 := by positivity
-  have h4 : ((j + 2 : ℕ) : ℚ) ≠ 0 := by positivity
-  push_cast at h1 h3 h4 ⊢
-  field_simp
-
-/-- **Inversion parity.** `e_k = 0` for every odd `k ≥ 5` (`dpJetCoeff_odd_eq_zero`). -/
-theorem jetCoeff_odd_eq_zero (k : ℕ) (hodd : Odd k) (hk : 5 ≤ k) : jetCoeff k = 0 := by
-  rw [jetCoeff_eq_dpJetCoeff_div, dpJetCoeff_odd_eq_zero k hodd hk, zero_div]
-
-/-- The even coefficients, `e_{2m+4} = B_{2m+2}/((2m+2)·(2m+4)!)`. -/
-theorem jetCoeff_even (m : ℕ) :
-    jetCoeff (2 * m + 4) =
-      bernoulli (2 * m + 2) / (((2 * m + 2 : ℕ) : ℚ) * ((2 * m + 4) ! : ℚ)) := by
-  unfold jetCoeff
-  have : 2 * m + 4 - 2 = 2 * m + 2 := by omega
-  rw [this]
-
-theorem jetCoeff_three : jetCoeff 3 = -1 / 12 := by
-  rw [jetCoeff_eq_dpJetCoeff_div, dpJetCoeff_three]; simp [Nat.factorial]; norm_num
-
-theorem jetCoeff_four : jetCoeff 4 = 1 / 288 := by
-  rw [jetCoeff_eq_dpJetCoeff_div, dpJetCoeff_four]; simp [Nat.factorial]; norm_num
-
-theorem jetCoeff_six : jetCoeff 6 = -1 / 86400 := by
-  rw [jetCoeff_eq_dpJetCoeff_div, dpJetCoeff_six]; simp [Nat.factorial]; norm_num
-
-/-- In `ħ = x/2`: the coefficients of `ħ^k` are `2^k e_k`. -/
-theorem hbar_coeffs :
-    (2 : ℚ) ^ 3 * jetCoeff 3 = -2 / 3 ∧ (2 : ℚ) ^ 4 * jetCoeff 4 = 1 / 18 ∧
-      (2 : ℚ) ^ 6 * jetCoeff 6 = -1 / 1350 := by
-  rw [jetCoeff_three, jetCoeff_four, jetCoeff_six]; norm_num
-
-end QOU.Core.BlochDefectJet

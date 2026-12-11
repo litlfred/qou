@@ -1,0 +1,144 @@
+{
+ "A": [
+  {
+   "name": "T(2,2)",
+   "components": 2,
+   "regina_sfs": null
+  },
+  {
+   "name": "T(2,3)",
+   "components": 1,
+   "regina_sfs": null,
+   "alexander": [
+    1,
+    -1,
+    1
+   ],
+   "alexander_matches_cyclotomic": true
+  },
+  {
+   "name": "T(2,4)",
+   "components": 2,
+   "regina_sfs": null
+  },
+  {
+   "name": "T(2,5)",
+   "components": 1,
+   "regina_sfs": null,
+   "alexander": [
+    1,
+    -1,
+    1,
+    -1,
+    1
+   ],
+   "alexander_matches_cyclotomic": true
+  },
+  {
+   "name": "T(2,6)",
+   "components": 2,
+   "regina_sfs": null
+  },
+  {
+   "name": "T(2,7)",
+   "components": 1,
+   "regina_sfs": null,
+   "alexander": [
+    1,
+    -1,
+    1,
+    -1,
+    1,
+    -1,
+    1
+   ],
+   "alexander_matches_cyclotomic": true
+  },
+  {
+   "name": "T(3,4)",
+   "components": 1,
+   "regina_sfs": null,
+   "alexander": [
+    1,
+    -1,
+    0,
+    1,
+    0,
+    -1,
+    1
+   ],
+   "alexander_matches_cyclotomic": true
+  },
+  {
+   "name": "T(3,5)",
+   "components": 1,
+   "regina_sfs": null,
+   "alexander": [
+    1,
+    -1,
+    0,
+    1,
+    -1,
+    1,
+    0,
+    -1,
+    1
+   ],
+   "alexander_matches_cyclotomic": true
+  }
+ ],
+ "B": [
+  {
+   "n": 2,
+   "components": 1,
+   "regina_sfs": "Figure eight knot complement",
+   "vol_mean": 2.0298832128193074,
+   "vol_rel_spread": 2.1877574386817386e-16,
+   "vol_min": 2.029883212819307
+  },
+  {
+   "n": 3,
+   "components": 3,
+   "regina_sfs": null,
+   "vol_mean": 7.327724753417753,
+   "vol_rel_spread": 4.84831758608764e-16,
+   "vol_min": 7.327724753417751
+  },
+  {
+   "n": 4,
+   "components": 1,
+   "regina_sfs": null,
+   "vol_mean": 12.350906209158198,
+   "vol_rel_spread": 1.0067680593818754e-15,
+   "vol_min": 12.350906209158191
+  },
+  {
+   "n": 5,
+   "components": 1,
+   "regina_sfs": null,
+   "vol_mean": 17.085709482982857,
+   "vol_rel_spread": 8.317392221467788e-16,
+   "vol_min": 17.08570948298285
+  },
+  {
+   "n": 6,
+   "components": 3,
+   "regina_sfs": null,
+   "vol_mean": 21.63159867919266,
+   "vol_rel_spread": 1.149660555395052e-15,
+   "vol_min": 21.63159867919265
+  }
+ ],
+ "C": [
+  {
+   "name": "sigma1 sigma2 sigma1 (3 strands)",
+   "components": 2,
+   "regina_sfs": null
+  },
+  {
+   "name": "sigma1^3 (2 strands)",
+   "components": 1,
+   "regina_sfs": null
+  }
+ ]
+}

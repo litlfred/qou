@@ -9,11 +9,12 @@ import json
 import os
 
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
 from qou_substrate.witness import q0_stamped
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-mp.mp.dps = 40
+set_compute_dps(40)
 
 M0 = {k: mp.mpf(v) for k, v in json.load(open(os.path.join(HERE, "singlet_M0_values_2_4_6.json"))).items()}
 b = mp.mpf(json.load(open(os.path.join(HERE, "junction-singlet.witness.json")))["result"]["b_pair_scale"])

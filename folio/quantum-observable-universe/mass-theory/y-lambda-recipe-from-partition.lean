@@ -90,6 +90,7 @@
 -/
 
 import Mathlib.Algebra.Field.Basic
+import Mathlib.Algebra.Polynomial.Eval.Defs
 import Mathlib.Data.List.Basic
 import Mathlib.Data.Nat.Factorial.Basic
 import Mathlib.Data.List.Sort
@@ -97,6 +98,14 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import BraidKnotOctonion.IdentityIContentDecomposition
 import HeckeTemperleyLieb.YoungDiagramCells
+import BraidKnotOctonion.PartitionsOfBridge
+import Mathlib.RingTheory.Localization.FractionRing
+import Mathlib.Algebra.Polynomial.Degree.Definitions
+import BraidKnotOctonion.YLambdaRecipeNormaliser
+import BraidKnotOctonion.WenzlSchurElementBridge
+import BraidKnotOctonion.HookLengthFormula
+import BraidKnotOctonion.SYTEnumerationBridge
+import HeckeTemperleyLieb.SchurElementQFactorialProduct
 
 namespace QOU.BraidsAndKnots
 
@@ -317,45 +326,497 @@ theorem y_lambda_recipe_correct {R : Type u} [Field R] [WenzlRecipeSpec R]
     JonesMarkovCoefficient q lam = yLambdaRecipe lam q :=
   WenzlRecipeSpec.y_lambda_recipe_correct_axiom q lam _hpos _hnonincr
 
-/-- **External axiom (Wenzl 1988):** Plancherel completeness
-    `Σ_λ⊢n d_λ · y_λ(q) = 1`. -/
--- Ref: [wenzl1988] Wenzl, "Hecke algebras of type A_n and subfactors," Invent. Math. 92 (1988). Verified-clean — see folio/bib-qa-verifications.json
-axiom plancherel_via_recipe_axiom :
-    ∀ {R : Type u} [Field R] (q : R) (n : ℕ)
-      (parts : List (List ℕ)),
-      (∀ lam : List ℕ, lam.foldr (· + ·) 0 = n → lam ∈ parts) →
-      parts.Nodup →
-      (parts.map (fun lam => (hookDim lam : R) * yLambdaRecipe lam q)).sum
-        = (1 : R)
+/-- `Z_n` is the sum `Σ_{µ ⊢ n} d_µ · s_µ` written as a list sum. -/
+theorem partitionFunctionZ_eq_sum {R : Type u} [Field R] (n : ℕ) (q : R) :
+    partitionFunctionZ n q =
+      ((partitionsOf n).map (fun mu => (hookDim mu : R) * schurPrincipal mu q)).sum := by
+  unfold partitionFunctionZ
+  induction partitionsOf n with
+  | nil => simp
+  | cons mu t ih => simp [List.foldr_cons, ih, add_comm]
 
-/-- **Plancherel completeness**: Σ_λ⊢n d_λ · y_λ(q) = 1 for every n. -/
+/-- **Plancherel completeness of the recipe**: `Σ_{λ ⊢ n} d_λ · y_λ(q) = 1`, summed over
+    the genuine partitions of `n` (`partitionsOf n`: weakly decreasing positive lists
+    summing to `n`), wherever `Z_n(q) ≠ 0`.
+
+    Proved from the definitions: `y_λ = s_λ / Z_n` and `Z_n = Σ_µ d_µ s_µ`, so the sum is
+    `Z_n / Z_n`. Until 2026-12-07 this was `plancherel_via_recipe_axiom`, whose
+    hypothesis asked a finite duplicate-free list to contain every list summing to `n`,
+    including the infinitely many with trailing zeros, so it could never be met (owner
+    card 2026-12-07, "Restate on real definitions"; bean qou-zfhp). Under the recipe
+    the identity is the normalisation itself; that `y_λ` is the Jones–Markov
+    coefficient is the separate hypothesis `WenzlRecipeSpec`. -/
+-- Ref: [wenzl1988] Wenzl, "Hecke algebras of type A_n and subfactors," Invent. Math. 92 (1988). Verified-clean — see folio/bib-qa-verifications.json
 theorem plancherel_via_recipe {R : Type u} [Field R]
-    (q : R) (n : ℕ)
-    (parts : List (List ℕ))
-    (_parts_complete : ∀ lam : List ℕ,
-      lam.foldr (· + ·) 0 = n → lam ∈ parts)
-    (_parts_nodup : parts.Nodup) :
-    (parts.map
-      (fun lam => (hookDim lam : R) * yLambdaRecipe lam q)).sum
-        = (1 : R) :=
-  plancherel_via_recipe_axiom q n parts _parts_complete _parts_nodup
+    (q : R) (n : ℕ) (hZ : partitionFunctionZ n q ≠ 0) :
+    ((partitionsOf n).map
+      (fun lam => (hookDim lam : R) * yLambdaRecipe lam q)).sum = (1 : R) := by
+  have hrw : ∀ lam ∈ partitionsOf n,
+      (hookDim lam : R) * yLambdaRecipe lam q =
+        (hookDim lam : R) * schurPrincipal lam q * (partitionFunctionZ n q)⁻¹ := by
+    intro lam hlam
+    have hsum : lam.foldr (· + ·) 0 = n := by
+      rw [← List.sum_eq_foldr]
+      exact (QOU.Mathlib.PartitionsOfBridge.mem_partitionsOf.mp hlam).2.2
+    rw [yLambdaRecipe, hsum, div_eq_mul_inv, mul_assoc]
+  rw [List.map_congr_left hrw, List.sum_map_mul_right, ← partitionFunctionZ_eq_sum,
+    mul_inv_cancel₀ hZ]
 
-/-- **Cyclotomic factorisation**: the recipe output factors as
-    P_λ(v) / D_n(v) where D_n is a pure product of cyclotomic
-    polynomials Φ_d(v). -/
-opaque YLambdaRecipeCyclotomicFactor : Prop
+/-- The **cyclotomic denominator** of `y_λ`:
+    `D_λ(q) = (1 + q²)^n · ∏_{(i,j) ∈ λ} (1 − q^{2 h(i,j)})`, with `n = |λ|`.
+    Every factor is, up to sign, a product of cyclotomic polynomials `Φ_d(q)`:
+    `1 + q² = Φ₄(q)` and `1 − q^{2h} = −∏_{d ∣ 2h} Φ_d(q)`. -/
+noncomputable def yLambdaCyclotomicDenominator {R : Type u} [Field R]
+    (lam : List ℕ) (q : R) : R :=
+  (1 + q ^ 2) ^ (lam.foldr (· + ·) 0) *
+    (lam.zip (List.range lam.length)).foldr
+      (fun (p : ℕ × ℕ) acc =>
+        acc * (List.range p.1).foldr
+          (fun j inner => inner * (1 - q ^ (2 * cellHook lam p.2 j))) 1) 1
 
-/-- **External axiom (Wenzl 1988):** cyclotomic factorisation of the
-    y_λ recipe denominator. -/
+/-! ## Proof of the cyclotomic factorisation
+
+The route: (1) each `s_µ(q)` is `N_µ(q)/H_µ(q)`, a ratio of integer polynomials in `q`,
+cell by cell (`Q^i(1 − X Q^{c}) = Q^i − Q^{2+j}`); (2) on the Young-diagram carrier the
+library proves `Z_n = [2]_Q^n = (1 + q²)^n` at generic `Q`
+(`QOU.SchurWeyl.sum_dim_schurPrincipal`), and the bridges below move the list recipe onto
+it (`schurPrincipal_eq_wenzl`, `hookDim_eq_numSYT`); (3) taking `q = X` in the fraction
+field of `ℤ[X]` and clearing the denominators `H_µ` gives an identity in `ℤ[X]`, which then
+holds in every field; (4) under the hypotheses each `H_µ(q)` is nonzero, so
+`Z_n(q) = (1 + q²)^n` and `y_λ · D_λ = N_λ(q)`. -/
+
+private theorem foldr_mul_eq_prod {α M : Type*} [CommMonoid M] (l : List α) (g : α → M) :
+    l.foldr (fun a acc => acc * g a) 1 = (l.map g).prod := by
+  induction l with
+  | nil => simp
+  | cons a t ih => simp [ih, mul_comm]
+
+private theorem zip_range'_foldr {M : Type*} [CommMonoid M] (F : ℕ → ℕ → M) (l : List ℕ) (k : ℕ) :
+    (l.zip (List.range' k l.length)).foldr (fun (p : ℕ × ℕ) acc => acc * F p.2 p.1) 1
+      = ∏ i ∈ Finset.range l.length, F (k + i) ((l[i]?).getD 0) := by
+  induction l generalizing k with
+  | nil => simp
+  | cons a t ih =>
+    rw [List.length_cons, List.range'_succ, List.zip_cons_cons, List.foldr_cons, ih,
+      Finset.prod_range_succ']
+    simp only [List.getElem?_cons_succ, List.getElem?_cons_zero, Option.getD_some,
+      add_zero]
+    congr 1
+    apply Finset.prod_congr rfl
+    intro i _
+    rw [show k + 1 + i = k + (i + 1) by omega]
+
+private theorem dfold {M : Type*} [CommMonoid M] (lam : List ℕ) (f : ℕ → ℕ → M) :
+    (lam.zip (List.range lam.length)).foldr
+      (fun (p : ℕ × ℕ) acc => acc * (List.range p.1).foldr (fun j inner => inner * f p.2 j) 1) 1
+      = ∏ i ∈ Finset.range lam.length, ∏ j ∈ Finset.range ((lam[i]?).getD 0), f i j := by
+  rw [List.range_eq_range']
+  have := zip_range'_foldr (fun i r => (List.range r).foldr (fun j inner => inner * f i j) 1) lam 0
+  simp only [zero_add] at this
+  rw [this]
+  apply Finset.prod_congr rfl
+  intro i _
+  rw [foldr_mul_eq_prod, QOU.MathlibExt.WenzlSchurElementBridge.list_range_map_prod]
+
+private theorem zip_range'_foldr_add (l : List ℕ) (k : ℕ) :
+    (l.zip (List.range' k l.length)).foldr (fun (p : ℕ × ℕ) acc => acc + p.2 * p.1) 0
+      = ∑ i ∈ Finset.range l.length, (k + i) * ((l[i]?).getD 0) := by
+  induction l generalizing k with
+  | nil => simp
+  | cons a t ih =>
+    rw [List.length_cons, List.range'_succ, List.zip_cons_cons, List.foldr_cons, ih,
+      Finset.sum_range_succ']
+    simp only [List.getElem?_cons_succ, List.getElem?_cons_zero, Option.getD_some,
+      add_zero]
+    congr 1
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [show k + 1 + i = k + (i + 1) by omega]
+
+private theorem nPartition_eq (lam : List ℕ) :
+    nPartition lam = ∑ i ∈ Finset.range lam.length, i * ((lam[i]?).getD 0) := by
+  unfold nPartition
+  rw [List.range_eq_range', zip_range'_foldr_add]
+  simp
+
+
+private theorem countP_range_getD (l : List ℕ) (p : ℕ → Bool) :
+    (List.range l.length).countP (fun r => p (l.getD r 0)) = l.countP p := by
+  induction l with
+  | nil => simp
+  | cons a t ih =>
+    rw [List.length_cons, List.range_succ_eq_map, List.countP_cons, List.countP_map, List.countP_cons]
+    simp only [Function.comp_def, List.getD_cons_zero, List.getD_cons_succ]
+    rw [ih]
+
+private theorem cellHook_eq_hookLength (lam : List ℕ) (i j : ℕ) (hj : j < (lam[i]?).getD 0) :
+    cellHook lam i j = QOU.MathlibExt.QPartitionCombinatorics.Partition.hookLength lam i j := by
+  have hi : i < lam.length := by
+    by_contra h
+    push_neg at h
+    rw [List.getElem?_eq_none h, Option.getD_none] at hj
+    omega
+  have hget : (lam[i]?).getD 0 = lam[i] := by
+    rw [List.getElem?_eq_getElem hi, Option.getD_some]
+  rw [hget] at hj
+  have hleg : (List.range (lam.length - i - 1)).countP
+      (fun r => if h : i + 1 + r < lam.length then decide (lam.get ⟨i + 1 + r, h⟩ > j) else false)
+      = ((lam.drop (i + 1)).filter (· > j)).length := by
+    conv_rhs => rw [← List.countP_eq_length_filter, ← countP_range_getD, List.length_drop]
+    rw [show lam.length - (i + 1) = lam.length - i - 1 by omega]
+    apply List.countP_congr
+    intro r hr
+    rw [List.mem_range] at hr
+    have hr' : i + 1 + r < lam.length := by omega
+    simp only [dif_pos hr', List.getD_eq_getElem?_getD, List.getElem?_drop,
+      List.getElem?_eq_getElem hr', Option.getD_some, List.get_eq_getElem]
+  unfold cellHook QOU.MathlibExt.QPartitionCombinatorics.Partition.hookLength
+  simp only [dif_pos hi, List.getElem?_eq_getElem hi, if_pos hj]
+  rw [hleg]
+  simp only [List.get_eq_getElem]
+  omega
+
+
+open QOU.MathlibExt.WenzlSchurElementBridge in
+private theorem cellHook_eq_hook (lam : List ℕ) (hl : lam.Sorted (· ≥ ·)) (hpos : ∀ x ∈ lam, 0 < x)
+    (i j : ℕ) (hj : j < (lam[i]?).getD 0) :
+    cellHook lam i j = QOU.QBeta.WenzlWeight.hook (YoungDiagram.ofRowLens lam hl) (i, j) := by
+  rw [hook_ofRowLens_eq_hookLength lam hl hpos i j hj, cellHook_eq_hookLength lam i j hj]
+
+/-- Cell numerator `Q^i − Q^{2+j}`, `Q = q²`, of the cell in row `i`, column `j`. -/
+def yLambdaCellNum {R : Type*} [CommRing R] (q : R) (i j : ℕ) : R := (q ^ 2) ^ i - (q ^ 2) ^ (2 + j)
+
+/-- `N_λ(q) = ∏_{(i,j) ∈ λ} (q^{2i} − q^{4+2j})`, the numerator `P_λ`. -/
+def yLambdaNum {R : Type*} [CommRing R] (lam : List ℕ) (q : R) : R :=
+  ∏ i ∈ Finset.range lam.length, ∏ j ∈ Finset.range ((lam[i]?).getD 0), yLambdaCellNum q i j
+
+/-- `H_λ(q) = ∏_{(i,j) ∈ λ} (1 − q^{2h(i,j)})`. -/
+def yLambdaHookDen {R : Type*} [CommRing R] (lam : List ℕ) (q : R) : R :=
+  ∏ i ∈ Finset.range lam.length, ∏ j ∈ Finset.range ((lam[i]?).getD 0),
+    (1 - (q ^ 2) ^ cellHook lam i j)
+
+private theorem cell_factor {R : Type*} [Field R] (q : R) (i j : ℕ) :
+    (q ^ 2) ^ i * (1 - universalX q * (q ^ 2) ^ cellContent i j) = yLambdaCellNum q i j := by
+  unfold yLambdaCellNum universalX cellContent
+  by_cases hq : q = 0
+  · subst hq
+    rcases Nat.eq_zero_or_pos i with rfl | hi
+    · simp
+    · simp [zero_pow (by omega : i ≠ 0)]
+  · have hQ : q ^ 2 ≠ 0 := pow_ne_zero 2 hq
+    have h4 : q ^ 4 = (q ^ 2) ^ (2 : ℤ) := by rw [zpow_ofNat]; ring
+    rw [h4, mul_sub, mul_one, ← zpow_natCast (q ^ 2) i, ← zpow_natCast (q ^ 2) (2 + j),
+      ← zpow_add₀ hQ, ← zpow_add₀ hQ]
+    congr 2
+    push_cast
+    ring
+
+private theorem schurPrincipal_eq_Nf_div_Hf {R : Type u} [Field R] (lam : List ℕ) (q : R) :
+    schurPrincipal lam q = yLambdaNum lam q / yLambdaHookDen lam q := by
+  unfold schurPrincipal
+  simp only []
+  rw [dfold lam (fun i j => (1 - universalX q * (q ^ 2) ^ cellContent i j) /
+    (1 - (q ^ 2) ^ cellHook lam i j))]
+  have hpre : (q ^ 2) ^ nPartition lam = ∏ i ∈ Finset.range lam.length,
+      ∏ _j ∈ Finset.range ((lam[i]?).getD 0), (q ^ 2) ^ i := by
+    rw [nPartition_eq, ← Finset.prod_pow_eq_pow_sum]
+    apply Finset.prod_congr rfl
+    intro i _
+    rw [Finset.prod_const, Finset.card_range, ← pow_mul, ← pow_mul, ← pow_mul]
+  rw [hpre, ← Finset.prod_mul_distrib, yLambdaNum, yLambdaHookDen, ← Finset.prod_div_distrib]
+  apply Finset.prod_congr rfl
+  intro i _
+  rw [← Finset.prod_mul_distrib, ← Finset.prod_div_distrib]
+  apply Finset.prod_congr rfl
+  intro j _
+  rw [← mul_div_assoc, cell_factor]
+
+
+private theorem nPartition_eq_nLambda (lam : List ℕ) :
+    nPartition lam = QOU.MathlibExt.QPartitionCombinatorics.nLambda lam := by
+  rw [nPartition_eq, QOU.MathlibExt.QPartitionCombinatorics.nLambda,
+    QOU.MathlibExt.WenzlSchurElementBridge.list_range_foldl_add]
+  rfl
+
+open QOU.MathlibExt.WenzlSchurElementBridge in
+/-- The list recipe's `s_λ` is the Young-diagram `schurPrincipal` at level `r = 2`,
+    `Q = q²` (`q ≠ 0`). -/
+theorem schurPrincipal_eq_wenzl {R : Type u} [Field R] (q : R) (hq : q ≠ 0)
+    (lam : List ℕ) (hl : lam.Sorted (· ≥ ·)) (hpos : ∀ x ∈ lam, 0 < x) :
+    schurPrincipal lam q
+      = QOU.QBeta.WenzlWeight.schurPrincipal 2 (q ^ 2) (YoungDiagram.ofRowLens lam hl) := by
+  have hQ : q ^ 2 ≠ 0 := pow_ne_zero 2 hq
+  rw [QOU.QBeta.WenzlWeight.schurPrincipal_def, prod_cells_ofRowLens,
+    nPart_ofRowLens_eq_nLambda, ← nPartition_eq_nLambda]
+  unfold schurPrincipal
+  simp only []
+  rw [dfold lam (fun i j => (1 - universalX q * (q ^ 2) ^ cellContent i j) /
+    (1 - (q ^ 2) ^ cellHook lam i j))]
+  congr 1
+  apply Finset.prod_congr rfl
+  intro i _
+  apply Finset.prod_congr rfl
+  intro j hj
+  rw [Finset.mem_range] at hj
+  rw [← cellHook_eq_hook lam hl hpos i j hj, universalX]
+  congr 2
+  have h4 : q ^ 4 = (q ^ 2) ^ (2 : ℤ) := by rw [zpow_ofNat]; ring
+  rw [h4, ← zpow_add₀ hQ]
+  rfl
+
+open QOU.MathlibExt.WenzlSchurElementBridge in
+/-- The list `hookDim` is the number of standard Young tableaux of the diagram. -/
+theorem hookDim_eq_numSYT (lam : List ℕ) (hl : lam.Sorted (· ≥ ·)) (hpos : ∀ x ∈ lam, 0 < x) :
+    hookDim lam = QOU.Mathlib.numStandardYoungTableaux (YoungDiagram.ofRowLens lam hl) := by
+  set D := YoungDiagram.ofRowLens lam hl
+  have hprod : (lam.zip (List.range lam.length)).foldr
+      (fun (p : ℕ × ℕ) acc =>
+        acc * (List.range p.1).foldr (fun j inner => inner * cellHook lam p.2 j) 1) 1
+      = D.hookLengthProduct := by
+    rw [dfold lam (fun i j => cellHook lam i j), YoungDiagram.hookLengthProduct,
+      prod_cells_ofRowLens]
+    apply Finset.prod_congr rfl
+    intro i _
+    apply Finset.prod_congr rfl
+    intro j hj
+    rw [Finset.mem_range] at hj
+    have hmem : (i, j) ∈ D := by
+      rw [YoungDiagram.mem_iff_lt_rowLen, rowLen_ofRowLens_getD]; exact hj
+    rw [cellHook_eq_hook lam hl hpos i j hj, D.hookLength_eq_of_mem hmem]
+    rfl
+  have hn : lam.foldr (· + ·) 0 = D.cells.card := by
+    rw [QOU.Mathlib.SYTEnum.card_cells_ofRowLens, List.sum_eq_foldr]
+  unfold hookDim
+  simp only []
+  rw [hprod, hn, ← QOU.Mathlib.numStandardYoungTableaux_mul_hookLengthProduct,
+    Nat.mul_div_cancel _ D.hookLengthProduct_pos]
+
+
+open QOU.Mathlib.PartitionsOfBridge in
+private theorem partitionFunctionZ_eq_wenzl {R : Type u} [Field R] (q : R) (hq : q ≠ 0) (n : ℕ) :
+    partitionFunctionZ n q =
+      ∑ ν : {ν : YoungDiagram // ν.cells.card = n},
+        (QOU.Mathlib.numStandardYoungTableaux ν.1 : R)
+          * QOU.QBeta.WenzlWeight.schurPrincipal 2 (q ^ 2) ν.1 := by
+  rw [partitionFunctionZ_eq_sum, ← List.sum_toFinset _ (partitionsOf_nodup n)]
+  refine Finset.sum_bij'
+    (fun μ h => ⟨YoungDiagram.ofRowLens μ (mem_partitionsOf.mp (List.mem_toFinset.mp h)).1, by
+      rw [QOU.Mathlib.SYTEnum.card_cells_ofRowLens,
+        (mem_partitionsOf.mp (List.mem_toFinset.mp h)).2.2]⟩)
+    (fun ν _ => ν.1.rowLens) (fun _ _ => Finset.mem_univ _) ?_ ?_ ?_ ?_
+  · intro ν _
+    rw [List.mem_toFinset, mem_partitionsOf]
+    refine ⟨ν.1.rowLens_sorted, fun a ha => ν.1.pos_of_mem_rowLens a ha, ?_⟩
+    rw [← QOU.Mathlib.SYTEnum.card_cells_ofRowLens ν.1.rowLens ν.1.rowLens_sorted,
+      YoungDiagram.ofRowLens_to_rowLens_eq_self, ν.2]
+  · intro μ h
+    exact YoungDiagram.rowLens_ofRowLens_eq_self
+      (hw := (mem_partitionsOf.mp (List.mem_toFinset.mp h)).1)
+      (mem_partitionsOf.mp (List.mem_toFinset.mp h)).2.1
+  · intro ν _
+    exact Subtype.ext YoungDiagram.ofRowLens_to_rowLens_eq_self
+  · intro μ h
+    obtain ⟨hs, hpos, _⟩ := mem_partitionsOf.mp (List.mem_toFinset.mp h)
+    rw [hookDim_eq_numSYT μ hs hpos, schurPrincipal_eq_wenzl q hq μ hs hpos]
+
+private theorem X_pow_ne_one (m : ℕ) (hm : m ≠ 0) : (Polynomial.X : Polynomial ℤ) ^ m ≠ 1 := by
+  intro h
+  have := congrArg Polynomial.natDegree h
+  rw [Polynomial.natDegree_X_pow, Polynomial.natDegree_one] at this
+  exact hm this
+
+/-- The field where `q` is generic: fractions of `ℤ[X]`. -/
+abbrev YLambdaGenericField := FractionRing (Polynomial ℤ)
+
+/-- The generic point `q = X`. -/
+noncomputable def yLambdaGenericQ : YLambdaGenericField := algebraMap (Polynomial ℤ) YLambdaGenericField Polynomial.X
+
+private theorem q0_pow_ne_one (m : ℕ) (hm : m ≠ 0) : yLambdaGenericQ ^ m ≠ 1 := by
+  rw [yLambdaGenericQ, ← map_pow, ← map_one (algebraMap (Polynomial ℤ) YLambdaGenericField)]
+  intro h
+  exact X_pow_ne_one m hm (IsFractionRing.injective (Polynomial ℤ) YLambdaGenericField h)
+
+private theorem q0_ne_zero : yLambdaGenericQ ≠ 0 := by
+  intro h
+  have := q0_pow_ne_one 1 one_ne_zero
+  rw [pow_one, h] at this
+  exact this (by
+    exfalso
+    have h1 : (Polynomial.X : Polynomial ℤ) = 0 :=
+      IsFractionRing.injective (Polynomial ℤ) YLambdaGenericField (by rw [map_zero]; exact h)
+    exact Polynomial.X_ne_zero h1)
+
+private theorem partitionFunctionZ_closed {R : Type u} [Field R] (q : R) (hq : q ≠ 0)
+    (hgen : ∀ k : ℤ, k ≠ 0 → (q ^ 2) ^ k ≠ 1) (h1 : 1 + q ^ 2 ≠ 0) (n : ℕ) :
+    partitionFunctionZ n q = (1 + q ^ 2) ^ n := by
+  have hQ0 : q ^ 2 ≠ 0 := pow_ne_zero 2 hq
+  have hlb : QOU.SchurWeyl.levelBracket 2 (q ^ 2) = 1 + q ^ 2 := by
+    simp [QOU.SchurWeyl.levelBracket, Finset.sum_range_succ]
+  have hbr : QOU.SchurWeyl.levelBracket 2 (q ^ 2) ≠ 0 := by rw [hlb]; exact h1
+  have hQ1 : q ^ 2 ≠ 1 := by
+    have := hgen 1 one_ne_zero
+    rwa [zpow_one] at this
+  have h := QOU.SchurWeyl.sum_dim_schurPrincipal (q ^ 2) hQ0 hgen hbr hQ1 n
+  rw [partitionFunctionZ_eq_wenzl q hq n, ← hlb, ← h]
+
+private theorem partitionFunctionZ_generic (n : ℕ) :
+    partitionFunctionZ n yLambdaGenericQ = (1 + yLambdaGenericQ ^ 2) ^ n := by
+  have hgen : ∀ k : ℤ, k ≠ 0 → (yLambdaGenericQ ^ 2) ^ k ≠ 1 := by
+    intro k hk
+    rcases k with m | m
+    · have hm : m ≠ 0 := by intro h; apply hk; simp [h]
+      rw [Int.ofNat_eq_coe, zpow_natCast, ← pow_mul]
+      exact q0_pow_ne_one _ (by omega)
+    · rw [zpow_negSucc, inv_ne_one, ← pow_mul]
+      exact q0_pow_ne_one _ (by omega)
+  have h1 : 1 + yLambdaGenericQ ^ 2 ≠ 0 := by
+    intro h
+    have h1 : (1 + Polynomial.X ^ 2 : Polynomial ℤ) = 0 :=
+      IsFractionRing.injective (Polynomial ℤ) YLambdaGenericField (by simp [yLambdaGenericQ] at h ⊢; exact h)
+    have := congrArg (Polynomial.eval 0) h1
+    simp at this
+  exact partitionFunctionZ_closed yLambdaGenericQ q0_ne_zero hgen h1 n
+
+private theorem map_Nf {A B : Type*} [CommRing A] [CommRing B] (φ : A →+* B) (lam : List ℕ) (q : A) :
+    φ (yLambdaNum lam q) = yLambdaNum lam (φ q) := by
+  simp [yLambdaNum, yLambdaCellNum, map_prod, map_sub, map_pow]
+
+private theorem map_Hf {A B : Type*} [CommRing A] [CommRing B] (φ : A →+* B) (lam : List ℕ) (q : A) :
+    φ (yLambdaHookDen lam q) = yLambdaHookDen lam (φ q) := by
+  simp [yLambdaHookDen, map_prod, map_sub, map_pow]
+
+/-- The product of all hook denominators over `µ ⊢ n`. -/
+def yLambdaHookDenAll {A : Type*} [CommRing A] (n : ℕ) (q : A) : A :=
+  ((partitionsOf n).map (fun μ => yLambdaHookDen μ q)).prod
+
+/-- The same product with `µ`'s own factor left out. -/
+def yLambdaHookDenOmit {A : Type*} [CommRing A] (n : ℕ) (μ : List ℕ) (q : A) : A :=
+  ((@List.erase _ instBEqOfDecidableEq (partitionsOf n) μ).map (fun ν => yLambdaHookDen ν q)).prod
+
+private theorem map_Lp {A B : Type*} [CommRing A] [CommRing B] (φ : A →+* B) (n : ℕ) (q : A) :
+    φ (yLambdaHookDenAll n q) = yLambdaHookDenAll n (φ q) := by
+  simp [yLambdaHookDenAll, map_list_prod, List.map_map, Function.comp_def, map_Hf]
+
+private theorem map_Cp {A B : Type*} [CommRing A] [CommRing B] (φ : A →+* B) (n : ℕ) (μ : List ℕ)
+    (q : A) : φ (yLambdaHookDenOmit n μ q) = yLambdaHookDenOmit n μ (φ q) := by
+  simp [yLambdaHookDenOmit, map_list_prod, List.map_map, Function.comp_def, map_Hf]
+
+private theorem Z_mul_Lp {R : Type u} [Field R] (q : R) (n : ℕ)
+    (hH : ∀ μ ∈ partitionsOf n, yLambdaHookDen μ q ≠ 0) :
+    partitionFunctionZ n q * yLambdaHookDenAll n q =
+      ((partitionsOf n).map (fun μ => (hookDim μ : R) * yLambdaNum μ q * yLambdaHookDenOmit n μ q)).sum := by
+  rw [partitionFunctionZ_eq_sum, ← List.sum_map_mul_right]
+  congr 1
+  apply List.map_congr_left
+  intro μ hμ
+  simp only [yLambdaHookDenOmit, yLambdaHookDenAll]
+  rw [schurPrincipal_eq_Nf_div_Hf, ← List.prod_map_erase _ hμ]
+  field_simp [hH μ hμ]
+
+private theorem one_le_cellHook (lam : List ℕ) (i j : ℕ) : 1 ≤ cellHook lam i j := by
+  unfold cellHook; exact Nat.le_add_left 1 _
+
+private theorem Hf_q0_ne_zero (μ : List ℕ) : yLambdaHookDen μ yLambdaGenericQ ≠ 0 := by
+  unfold yLambdaHookDen
+  rw [Finset.prod_ne_zero_iff]
+  intro i _
+  rw [Finset.prod_ne_zero_iff]
+  intro j _
+  rw [sub_ne_zero, ← pow_mul]
+  exact (q0_pow_ne_one _ (by have := one_le_cellHook μ i j; omega)).symm
+
+/-- The integer-polynomial identity `Σ_µ d_µ N_µ C_µ = (1 + X²)^n · L_n`. -/
+private theorem poly_identity (n : ℕ) :
+    ((partitionsOf n).map (fun μ => (hookDim μ : Polynomial ℤ) * yLambdaNum μ Polynomial.X
+        * yLambdaHookDenOmit n μ Polynomial.X)).sum
+      = (1 + Polynomial.X ^ 2) ^ n * yLambdaHookDenAll n Polynomial.X := by
+  apply IsFractionRing.injective (Polynomial ℤ) YLambdaGenericField
+  have hψ : algebraMap (Polynomial ℤ) YLambdaGenericField Polynomial.X = yLambdaGenericQ := rfl
+  simp only [map_list_sum, List.map_map, Function.comp_def, map_mul, map_natCast, map_Nf,
+    map_Cp, map_pow, map_add, map_one, map_Lp, hψ]
+  rw [← Z_mul_Lp yLambdaGenericQ n (fun μ _ => Hf_q0_ne_zero μ), partitionFunctionZ_generic]
+
+private theorem cellHook_le (n : ℕ) (μ : List ℕ) (hμ : μ ∈ partitionsOf n) (i j : ℕ)
+    (hj : j < (μ[i]?).getD 0) : cellHook μ i j ≤ n := by
+  obtain ⟨hs, hpos, hsum⟩ := QOU.Mathlib.PartitionsOfBridge.mem_partitionsOf.mp hμ
+  have hmem : (i, j) ∈ (YoungDiagram.ofRowLens μ hs).cells := by
+    rw [YoungDiagram.mem_cells, YoungDiagram.mem_iff_lt_rowLen,
+      QOU.MathlibExt.WenzlSchurElementBridge.rowLen_ofRowLens_getD]
+    exact hj
+  have hb := (QOU.Hecke.SchurElementQFactorialProduct.hook_bounds_of_mem_cells hmem).2
+  rw [QOU.Mathlib.SYTEnum.card_cells_ofRowLens, hsum] at hb
+  rw [cellHook_eq_hook μ hs hpos i j hj]
+  exact hb
+
+/-- **Closed form of the normaliser in any field.** If `q^{2k} ≠ 1` for `1 ≤ k ≤ n`, then
+    every hook denominator of every `µ ⊢ n` is nonzero and `Z_n(q) = (1 + q²)^n`. -/
+theorem partitionFunctionZ_closed_form {R : Type u} [Field R] (q : R) (n : ℕ)
+    (hk : ∀ k : ℕ, 1 ≤ k → k ≤ n → q ^ (2 * k) ≠ 1) :
+    (∀ μ ∈ partitionsOf n, yLambdaHookDen μ q ≠ 0) ∧ partitionFunctionZ n q = (1 + q ^ 2) ^ n := by
+  have hH : ∀ μ ∈ partitionsOf n, yLambdaHookDen μ q ≠ 0 := by
+    intro μ hμ
+    unfold yLambdaHookDen
+    rw [Finset.prod_ne_zero_iff]
+    intro i _
+    rw [Finset.prod_ne_zero_iff]
+    intro j hj
+    rw [Finset.mem_range] at hj
+    rw [sub_ne_zero, ← pow_mul]
+    exact (hk _ (one_le_cellHook μ i j) (cellHook_le n μ hμ i j hj)).symm
+  refine ⟨hH, ?_⟩
+  have hL : yLambdaHookDenAll n q ≠ 0 := by
+    unfold yLambdaHookDenAll
+    intro h
+    obtain ⟨μ, hμ, h0⟩ := List.mem_map.mp (List.prod_eq_zero_iff.mp h)
+    exact hH μ hμ h0
+  have hpoly := congrArg (Polynomial.eval₂RingHom (Int.castRingHom R) q) (poly_identity n)
+  have hφX : (Polynomial.eval₂RingHom (Int.castRingHom R) q) Polynomial.X = q :=
+    Polynomial.eval₂_X _ _
+  simp only [map_list_sum, List.map_map, Function.comp_def, map_mul, map_natCast, map_Nf,
+    map_Cp, map_pow, map_add, map_one, map_Lp, hφX] at hpoly
+  rw [← Z_mul_Lp q n hH] at hpoly
+  exact mul_right_cancel₀ hL hpoly
+
+/-- **Cyclotomic factorisation of the recipe.** For every genuine partition `λ ⊢ n` the
+    integer polynomial `P_λ = N_λ = ∏_{(i,j) ∈ λ} (q^{2i} − q^{4+2j})` satisfies
+    `y_λ(q) · D_λ(q) = P_λ(q)` in every field, wherever `1 + q² ≠ 0` and `q^{2k} ≠ 1` for
+    `1 ≤ k ≤ n`. So the reduced denominator of `y_λ` divides `D_λ`, a product of cyclotomic
+    polynomials.
+
+    History (bean qou-zfhp). Until 2026-12-07 the conclusion was an opaque `Prop` asserted by
+    `y_lambda_cyclotomic_via_recipe_axiom`. Under the owner card of 2026-12-07 ("Restate on
+    real definitions") it became the named class `YLambdaRecipeCyclotomicFactor`. Its first
+    statement assumed only `Z_n(q) ≠ 0` and `D_λ(q) ≠ 0`, and that version is **false**: over
+    `ZMod 11`, at `λ = (3,2)` and any `q ≠ 0, ±1`, `q^{10} = 1` kills the hook-5 denominators
+    of `(5)` and `(1⁵)`, Lean's `x / 0 = 0` changes `Z_5(q)`, and `D_{(3,2)}` stays nonzero.
+    The hypothesis was corrected to the present one and the class is now this theorem. -/
 -- Ref: [wenzl1988] Wenzl, "Hecke algebras of type A_n and subfactors," Invent. Math. 92 (1988). Verified-clean — see folio/bib-qa-verifications.json
-axiom y_lambda_cyclotomic_via_recipe_axiom :
-    ∀ {R : Type u} [Field R] (q : R) (lam : List ℕ),
-      YLambdaRecipeCyclotomicFactor
-
-theorem y_lambda_cyclotomic_via_recipe {R : Type u} [Field R]
-    (q : R) (lam : List ℕ) :
-    YLambdaRecipeCyclotomicFactor :=
-  y_lambda_cyclotomic_via_recipe_axiom q lam
+theorem y_lambda_cyclotomic_via_recipe (n : ℕ) (lam : List ℕ) (hlam : lam ∈ partitionsOf n) :
+    ∃ P : Polynomial ℤ,
+      ∀ {R : Type u} [Field R] (q : R), 1 + q ^ 2 ≠ 0 →
+        (∀ k : ℕ, 1 ≤ k → k ≤ n → q ^ (2 * k) ≠ 1) →
+        yLambdaRecipe lam q * yLambdaCyclotomicDenominator lam q =
+          Polynomial.eval₂ (Int.castRingHom R) q P := by
+  refine ⟨yLambdaNum lam Polynomial.X, ?_⟩
+  intro R _ q h1 hk
+  obtain ⟨hH, hZ⟩ := partitionFunctionZ_closed_form q n hk
+  have hsum : lam.foldr (· + ·) 0 = n := by
+    rw [← List.sum_eq_foldr]
+    exact (QOU.Mathlib.PartitionsOfBridge.mem_partitionsOf.mp hlam).2.2
+  have hD : (lam.zip (List.range lam.length)).foldr
+      (fun (p : ℕ × ℕ) acc =>
+        acc * (List.range p.1).foldr (fun j inner => inner * (1 - q ^ (2 * cellHook lam p.2 j))) 1) 1
+      = yLambdaHookDen lam q := by
+    rw [dfold lam (fun i j => 1 - q ^ (2 * cellHook lam i j)), yLambdaHookDen]
+    simp only [pow_mul]
+  have hev : Polynomial.eval₂ (Int.castRingHom R) q (yLambdaNum lam Polynomial.X) = yLambdaNum lam q := by
+    have := map_Nf (Polynomial.eval₂RingHom (Int.castRingHom R) q) lam Polynomial.X
+    simpa only [Polynomial.coe_eval₂RingHom, Polynomial.eval₂_X] using this
+  have hHl := hH lam hlam
+  have hpow : (1 + q ^ 2) ^ n ≠ 0 := pow_ne_zero n h1
+  unfold yLambdaRecipe yLambdaCyclotomicDenominator
+  rw [hsum, hZ, hD, schurPrincipal_eq_Nf_div_Hf, hev]
+  field_simp
 
 /-! ## Worked example: n = 2 -/
 

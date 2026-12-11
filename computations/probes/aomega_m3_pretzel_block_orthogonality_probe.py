@@ -33,6 +33,7 @@ import os
 import sys
 
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 import sympy as sp
 from qou_substrate.witness import q0_stamped  # noqa: E402
 
@@ -41,7 +42,7 @@ sys.path.insert(0, HERE)
 import aomega_m3_pretzel_index_factorisation_blocks_probe as P18  # noqa: E402
 
 b3, I_D, nu = P18.b3, P18.I_D, P18.nu
-mp.mp.dps = 50
+set_compute_dps(50)
 NU, ND = 60, 90
 WINDOW = range(-3, 3)
 

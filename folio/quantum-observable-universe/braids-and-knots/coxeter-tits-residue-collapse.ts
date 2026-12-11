@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:coxeter-tits-residue-collapse",
+  proofs: ["prf:coxeter-tits-residue-collapse"],
   lean: {
     ref: "qou:QOU.Machinery.CoxeterParabolic.isReduced_iji_iff",
     validation: "not_checked",

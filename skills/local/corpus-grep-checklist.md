@@ -597,3 +597,5 @@ is cheap and decisive, just run the probe — this rule targets
 wide/expensive searches, not every one-off check. Full protocol +
 precedent table:
 [`.claude/skills/local/compute-author.md §3.3`](compute-author.md#formalize-first).
+
+**Strand counts.** Strands, crossings and folds are different numbers; take the count from the word, never guess: see [`docs/coordination/strand-count-determination.md`](../../docs/coordination/strand-count-determination.md).

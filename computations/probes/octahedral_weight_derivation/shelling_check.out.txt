@@ -1,0 +1,9 @@
+PASS S1 K_2: only (0..1)
+PASS S1 K_3: only (0..2)
+PASS S1 K_4: only (0..3)
+PASS S2 octahedron multisets are the five preregistered
+PASS S2 geometric f makes every order agree
+PASS S2 every positive solution is geometric
+PASS S3 r = 1, f0 = rho, octahedron = b*rho^4
+octahedron multiset counts: {(0, 0, 2, 2, 4, 4): 48, (0, 0, 2, 3, 3, 4): 96, (0, 1, 1, 2, 4, 4): 96, (0, 1, 1, 3, 3, 4): 192, (0, 1, 2, 2, 3, 4): 288}
+ALL PASS

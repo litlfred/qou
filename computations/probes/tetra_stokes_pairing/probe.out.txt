@@ -1,0 +1,41 @@
+S1/S2 shape census (exact)
+A=1 n=3 shapes=3 classical Plancherel mass on >=3 rows = 0.166667 (total 1)
+  z_D: sum f*y = 1 (==1: True); shapes y=0: 1/3; Markov mass on >=3 rows = 0
+  z=q: sum f*y = 1 (==1: True); shapes y=0: 2/3; Markov mass on >=3 rows = 0
+  z=1: sum f*y = 1 (==1: True); shapes y=0: 0/3; Markov mass on >=3 rows = -0.0139948
+A=2 n=6 shapes=11 classical Plancherel mass on >=3 rows = 0.816667 (total 1)
+  z_D: sum f*y = 1 (==1: True); shapes y=0: 7/11; Markov mass on >=3 rows = 0
+  z=q: sum f*y = 1 (==1: True); shapes y=0: 10/11; Markov mass on >=3 rows = 0
+  z=1: sum f*y = 1 (==1: True); shapes y=0: 0/11; Markov mass on >=3 rows = -0.267437
+A=3 n=9 shapes=30 classical Plancherel mass on >=3 rows = 0.986602 (total 1)
+  z_D: sum f*y = 1 (==1: True); shapes y=0: 25/30; Markov mass on >=3 rows = 0
+  z=q: sum f*y = 1 (==1: True); shapes y=0: 29/30; Markov mass on >=3 rows = 0
+  z=1: sum f*y = 1 (==1: True); shapes y=0: 0/30; Markov mass on >=3 rows = -1.3772
+A=4 n=12 shapes=77 classical Plancherel mass on >=3 rows = 0.999566 (total 1)
+  z_D: sum f*y = 1 (==1: True); shapes y=0: 70/77; Markov mass on >=3 rows = 0
+  z=q: sum f*y = 1 (==1: True); shapes y=0: 76/77; Markov mass on >=3 rows = 0
+  z=1: sum f*y = 1 (==1: True); shapes y=0: 0/77; Markov mass on >=3 rows = -5.47931
+S3 colour-singlet rectangle (A,A,A): f*y
+  A=1 z_D: f*y = 0  (zero: True)
+  A=1 z=q: f*y = 0  (zero: True)
+  A=1 z=1: f*y = -0.01399478722  (zero: False)
+  A=2 z_D: f*y = 0  (zero: True)
+  A=2 z=q: f*y = 0  (zero: True)
+  A=2 z=1: f*y = -0.0005815768109  (zero: False)
+  A=3 z_D: f*y = 0  (zero: True)
+  A=3 z=q: f*y = 0  (zero: True)
+  A=3 z=1: f*y = -0.0004013962849  (zero: False)
+  A=4 z_D: f*y = 0  (zero: True)
+  A=4 z=q: f*y = 0  (zero: True)
+  A=4 z=1: f*y = -0.0006525217525  (zero: False)
+S4 ladder ratios f*y(A+1)/f*y(A) vs rho
+  rho^2 = [2][3]/[4] = 1.48930712; rho = 1.220371714 (display only)
+  z_D A=1->2: undefined (0 -> 0)
+  z_D A=2->3: undefined (0 -> 0)
+  z_D A=3->4: undefined (0 -> 0)
+  z=q A=1->2: undefined (0 -> 0)
+  z=q A=2->3: undefined (0 -> 0)
+  z=q A=3->4: undefined (0 -> 0)
+  z=1 A=1->2: ratio 0.041556674; ratio^2/rho^2 = 0.00115957
+  z=1 A=2->3: ratio 0.69018619; ratio^2/rho^2 = 0.319851
+  z=1 A=3->4: ratio 1.6256298; ratio^2/rho^2 = 1.77443

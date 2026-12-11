@@ -142,9 +142,10 @@ def pair_weight_mev(
 
 
 def r_rms_cal3_conditional(A: int) -> "mp.mpf":
-    """CONDITIONAL length: r_rms = sqrt(3/5)·λ̄_π·A^{1/3}, the rms radius of the uniform
-    ball that `coulomb_energy.nuclear_radius_fm` uses (coefficient 1 on ħc/m_π selected,
-    A^{1/3} assumed). Not derived; carried only so a number can be printed."""
+    """CONDITIONAL length: r_rms = sqrt(3/5)·c·λ̄_π·A^{1/3}, the rms radius of the uniform
+    ball that `coulomb_energy.nuclear_radius_fm` uses, at its default cell coefficient
+    c = q₀² (owner card 2026-12-04; c = 1 was the earlier selected value; A^{1/3} assumed).
+    Not derived; carried only so a number can be printed."""
     key = (mp.mp.prec, A)
     val = _R_RMS_CAL3_CACHE.get(key)
     if val is None:

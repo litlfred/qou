@@ -1,9 +1,13 @@
 {
   "status": "stated",
-  "licence": "CC BY 4.0",
-  "statedIn": "pdginfo table of pdg.sqlite: license = 'CC BY 4.0'",
+  "id": "CC-BY-4.0",
+  "basis": "pdginfo table of pdg.sqlite: license = 'CC BY 4.0'",
   "attribution": "S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024)",
   "searched": [
-    "pdg.sqlite table pdginfo (row 'license')"
+    {
+      "where": "pdg.sqlite table pdginfo (row 'license')",
+      "result": "license = 'CC BY 4.0'",
+      "on": "2026-12-06"
+    }
   ]
 }

@@ -1,4 +1,5 @@
 import QOU.Core.CoordinationSurfaceDeficit
+import QOU.Core.SurfaceLawTower
 import QOU.MassTheory.CoordinationSaturation
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic.FieldSimp
@@ -88,65 +89,8 @@ open QOU.Mass.CoordinationSaturation
 /-- The surface count of a compact 3-D packing, **as a hypothesis**: `A_surf = c·A^(2/3)`. -/
 noncomputable def surfaceCount (c A : ℝ) : ℝ := c * A ^ ((2 : ℝ) / 3)
 
-/-- **The SEMF volume-minus-surface shape, exactly.** Under the packing surface law the
-per-nucleon binding is `ε·k/2 − (ε·c·(k−k')/2)·A^(−1/3)` — the volume term and the surface
-term of the semi-empirical mass formula, with no constant beyond `(ε, k, k', c)`. -/
-theorem perNucleon_surfaceLaw (ε k k' c A : ℝ) (hApos : 0 < A)
-    (Aint : ℝ) (hA : A = Aint + surfaceCount c A) :
-    ε * bondCount k k' Aint (surfaceCount c A) / A
-      = ε * k / 2 - (ε * c * (k - k') / 2) * A ^ (-(1 : ℝ) / 3) := by
-  rw [perNucleon_split ε k k' Aint (surfaceCount c A) A hA (ne_of_gt hApos)]
-  unfold surfaceCount
-  have hpow : A ^ ((2 : ℝ) / 3) / A = A ^ (-(1 : ℝ) / 3) := by
-    calc A ^ ((2 : ℝ) / 3) / A
-        = A ^ ((2 : ℝ) / 3) / A ^ ((1 : ℝ)) := by rw [Real.rpow_one]
-      _ = A ^ ((2 : ℝ) / 3 - (1 : ℝ)) := (Real.rpow_sub hApos _ _).symm
-      _ = A ^ (-(1 : ℝ) / 3) := by norm_num
-  rw [show c * A ^ ((2 : ℝ) / 3) / A = c * (A ^ ((2 : ℝ) / 3) / A) by ring, hpow]
-  ring
-
-/-- **The limit recovers saturation (explicit `δ`-`A₀` dominance, zero `Filter`/`Tendsto`).**
-Under the surface law, `B/A` approaches `ε·k/2` within any `δ > 0` for all `A ≥ A₀`: this file
-refines `CoordinationSaturation.bounded_degree_saturates` (which is the plateau itself) by giving
-the `A^(−1/3)` approach to it, and does not contradict it. -/
-theorem perNucleon_tendsto_plateau (ε k k' c : ℝ) :
-    ∀ δ : ℝ, 0 < δ → ∃ A₀ : ℝ, 0 < A₀ ∧ ∀ A : ℝ, A₀ ≤ A →
-      |(ε * k / 2 - (ε * c * (k - k') / 2) * A ^ (-(1 : ℝ) / 3)) - ε * k / 2| < δ := by
-  intro δ hδ
-  let C : ℝ := |ε * c * (k - k') / 2|
-  let η : ℝ := δ / (C + 1)
-  have hC_nn : 0 ≤ C := abs_nonneg _
-  have hC1_pos : 0 < C + 1 := by linarith
-  have hη_pos : 0 < η := div_pos hδ hC1_pos
-  have hη3_pos : 0 < η ^ 3 := pow_pos hη_pos 3
-  refine ⟨max 1 ((η ^ 3)⁻¹ + 1), by positivity, fun A hA => ?_⟩
-  have hA1 : (1 : ℝ) ≤ A := le_trans (le_max_left _ _) hA
-  have hApos : 0 < A := lt_of_lt_of_le zero_lt_one hA1
-  have hA_gt : (η ^ 3)⁻¹ < A := by
-    have : (η ^ 3)⁻¹ + 1 ≤ A := le_trans (le_max_right _ _) hA
-    linarith
-  let u : ℝ := A ^ (-(1 : ℝ) / 3)
-  have hu_pos : 0 < u := Real.rpow_pos_of_pos hApos _
-  have hu3 : u ^ (3 : ℕ) = A⁻¹ := by
-    dsimp only [u]
-    rw [← Real.rpow_natCast, ← Real.rpow_mul hApos.le]
-    norm_num
-    exact Real.rpow_neg_one A
-  have hu3_lt : u ^ 3 < η ^ 3 := by
-    rw [hu3]
-    exact inv_lt_of_inv_lt₀ hη3_pos hA_gt
-  have hu_lt : u < η := by
-    by_contra hge
-    push_neg at hge
-    have hpow_le : η ^ 3 ≤ u ^ 3 := pow_le_pow_left₀ hη_pos.le hge 3
-    linarith
-  have hsimp : (ε * k / 2 - (ε * c * (k - k') / 2) * u) - ε * k / 2 =
-      -((ε * c * (k - k') / 2) * u) := by ring
-  change |(ε * k / 2 - (ε * c * (k - k') / 2) * u) - ε * k / 2| < δ
-  rw [hsimp, abs_neg, abs_mul, abs_of_pos hu_pos]
-  calc C * u
-      ≤ C * η := mul_le_mul_of_nonneg_left hu_lt.le hC_nn
-    _ < (C + 1) * η := mul_lt_mul_of_pos_right (by linarith) hη_pos
-    _ = δ := mul_div_cancel₀ δ hC1_pos.ne'
+/-! `perNucleon_surfaceLaw` and `perNucleon_tendsto_plateau` are in `QOU.Core.SurfaceLawTower`,
+with `A = t³` (integer powers of `t` over an ordered commutative ring; owner card 2026-12-07,
+*"Substitute A = t^d"*). This module keeps the real-power definition `surfaceCount`. -/
 
 end QOU.Mass.CoordinationSurfaceDeficit

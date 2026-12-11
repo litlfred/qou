@@ -45,7 +45,7 @@ local notation "F2" => FreeAlgebra ℚ (Fin 2)
 
 /-- `exp(X/2)` truncated at degree `N`: `Σ_{k<N} X^k / (2^k k!)`. In `U4 N` (words of length
 `N` vanish) its evaluations are those of the full exponential. -/
-noncomputable def expHalfTrunc (N : ℕ) : F2 :=
+def expHalfTrunc (N : ℕ) : F2 :=
   ∑ k ∈ Finset.range N, ((2 ^ k * k.factorial : ℕ) : ℚ)⁻¹ • FreeAlgebra.ι ℚ 0 ^ k
 
 theorem expHalfTrunc_three : expHalfTrunc 3 = expHalfPoly := by

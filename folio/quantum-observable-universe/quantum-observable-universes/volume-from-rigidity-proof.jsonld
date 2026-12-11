@@ -14,7 +14,9 @@
   "kind": "proof",
   "title": "Proof of Volume form from rigidity and symplectic self-duality",
   "uses": [
-    "papers/quantum-observable-universe/blocks/lem-volume-from-rigidity"
+    "papers/quantum-observable-universe/blocks/lem-volume-from-rigidity",
+    "papers/quantum-observable-universe/blocks/conj-fibre-rank-naturality",
+    "papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth"
   ],
   "text": "volume-from-rigidity-proof.md",
   "provenance": "authored"

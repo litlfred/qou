@@ -41,10 +41,21 @@ So the recasting is possible only as: colour value = eigenvalue of a winding gen
 | **Proofs** | Lean, generic `R`: (i) JM eigenvalues on `H_3` are `q^{±2}`, (ii) `K_c` commutes with `σ` (the no-go for plain `B_n`), (iii) the `(1³)` eigenvalue. None needs `ℝ` or a measured value. | 3 small lemmas |
 | **Convention D interplay (flagged, not verified here)** | The colour singlet is the `(1³)` column, and under convention D the Markov weight `y_(1³)` vanishes (`ConventionDAdmissibleRoots`, per the corpus). N30's factor is a factor on the baryon, not a trace weight on that block, so there is no contradiction, but a reader who merges the two readings will meet one. Needs a sentence. | exposition |
 
+## Attack on S2: can an annular X split colours on W itself? (2026-12-05, second pass)
+
+Probe (symbolic `q`, exact): take `X = diag(Q_1,Q_2,Q_3)` acting on the first strand of `W ⊗ W`, with the corpus Jimbo braiding `R`, and impose the type-B (annular) braid relation `X₁ R X₁ R = R X₁ R X₁`. The residuals are `Q_j (Q_i − Q_j)(q² − 1)/q` for `i < j`. Hence:
+
+- **At `q ≠ ±1` every invertible diagonal solution is scalar** (`Q_1 = Q_2 = Q_3`). The only other solutions have a zero eigenvalue (`diag(a,a,0)`, `diag(a,0,0)`): projector-type, not group elements.
+- **At `q = ±1` the relation holds for any `Q`**, the classical symmetric-group case where colours are free.
+- So the three-valued colour label cannot be realised as an eigenvalue of an annular generator **on the module `W` itself**. The obstruction is exactly the q-deformation `h = q − q⁻¹ ≠ 0`.
+- The literature route (Ariki–Koike with distinct `Q_c`) works on a *different* module: separate summands `W_1 ⊕ W_2 ⊕ W_3`, one per colour (the Levi `gl_1³`, Sakamoto–Shoji). That replaces `SU(3)` by its torus, which loses the off-diagonal (gluon) exchanges that `SU(3)` colour has.
+
+So S2 as a statement about `W` is **refuted for the corpus braiding**, not just "needs a new datum". It would need either a different module (torus colour) or a non-diagonal `X` that gives up weight-preservation. Scope: invertible, weight-preserving `X`, one strand, `N = 3`; non-diagonal `X` not searched.
+
 ## Verdict
 
 - S1 is true and already used. It could be stated as such in N30 and in the annular-label block, as a spectral description of an existing choice.
-- S2 is a real and standard recasting, but it is a **change of axiom datum**, not a removal of one, and it needs the annular enlargement of `B_n`. It does not make `W` unnecessary; it renames its rank-3 content as a degree-3 relation.
+- S2 is standard in the literature, but on the corpus's own `W` and braiding it is **refuted** (second-pass section above): an invertible weight-preserving annular `X` on `W` is scalar when `q ≠ ±1`. It survives only on a torus-split module, which gives up `SU(3)`. It does not make `W` unnecessary.
 - S3 (colour and flavour as one variable) is refuted by Greenberg's count under N36. It is consistent with the owner's "keep shared" ruling only as a bookkeeping name, not as one spectral variable.
 
 **Default if nothing is decided:** nothing changes. **Recommendation (judgement):** record S1 as a remark (no register change), and hold S2 as an optional re-statement. No register row is edited by this PR. Any edit to N30, N34 or N35 waits for an owner card.

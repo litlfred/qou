@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/prop-cusp-shape-bar-parity",
     "papers/quantum-observable-universe/blocks/prop-meridian-holonomy-boost"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-winding-lattice-norm-form"
+  ],
   "tags": [
     "cusp-torus",
     "geodesic",
@@ -28,7 +31,7 @@
     "golden-ratio",
     "brings-surface"
   ],
-  "leanRef": "qou:QOU.QBeta.WindingLatticeNormForm.winding_lorentz_form",
+  "leanRef": "qou:QOU.QBeta.WindingLatticeNormForm.winding_lattice_norm_form",
   "text": "winding-lattice-norm-form.md",
   "provenance": "authored"
 }

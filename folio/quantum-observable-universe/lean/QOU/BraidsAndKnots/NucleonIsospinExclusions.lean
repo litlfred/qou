@@ -82,10 +82,10 @@ theorem intertwine_letter (q : R) (hq : q ≠ 0) (l : Letter) :
     P q * letter q (A₁ q) (A₂ q) l = letter q (B₁ q) (B₂ q) l * P q := by
   obtain ⟨g, s⟩ := l
   cases g <;> cases s <;> simp only [letter, Bool.false_eq_true, if_false, if_true]
-  · exact intertwine_inv q (intertwine₂ q hq)
-  · exact intertwine₂ q hq
-  · exact intertwine_inv q (intertwine₁ q hq)
-  · exact intertwine₁ q hq
+  · exact intertwine_inv q (intertwine₂ q hq.isUnit)
+  · exact intertwine₂ q hq.isUnit
+  · exact intertwine_inv q (intertwine₁ q hq.isUnit)
+  · exact intertwine₁ q hq.isUnit
 
 theorem intertwine_sword (q : R) (hq : q ≠ 0) (w : List Letter) :
     P q * sword q (A₁ q) (A₂ q) w = sword q (B₁ q) (B₂ q) w * P q := by
@@ -99,8 +99,8 @@ theorem intertwine_sword (q : R) (hq : q ≠ 0) (w : List Letter) :
 theorem trace_sword_eq (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (w : List Letter) :
     trace (sword q (A₁ q) (A₂ q) w) = trace (sword q (B₁ q) (B₂ q) w) := by
   have hdet : IsUnit (P q).det := by
-    rw [det_P q hq]
-    exact isUnit_iff_ne_zero.mpr (div_ne_zero (neg_ne_zero.mpr hq2) (pow_ne_zero 4 hq))
+    rw [det_P q hq.isUnit]
+    exact (neg_ne_zero.mpr hq2).isUnit.mul (hq.isUnit.ringInverse.pow 4)
   have key : sword q (B₁ q) (B₂ q) w = P q * sword q (A₁ q) (A₂ q) w * (P q)⁻¹ := by
     rw [intertwine_sword q hq w, mul_assoc, Matrix.mul_nonsing_inv _ hdet, mul_one]
   rw [key, Matrix.trace_mul_cycle, Matrix.nonsing_inv_mul _ hdet, one_mul]
@@ -188,8 +188,8 @@ theorem commutant_trace_eq (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
       rw [← Matrix.smul_mul, ← Matrix.mul_smul, ← lowerBlock_eq q hq, h]
     exact smul_right_injective _ hq h'
   have hdet : IsUnit (P q).det := by
-    rw [det_P q hq]
-    exact isUnit_iff_ne_zero.mpr (div_ne_zero (neg_ne_zero.mpr hq2) (pow_ne_zero 4 hq))
+    rw [det_P q hq.isUnit]
+    exact (neg_ne_zero.mpr hq2).isUnit.mul (hq.isUnit.ringInverse.pow 4)
   have key : Y = P q * X * (P q)⁻¹ := by
     rw [hP, mul_assoc, Matrix.mul_nonsing_inv _ hdet, mul_one]
   rw [key, Matrix.trace_mul_cycle, Matrix.nonsing_inv_mul _ hdet, one_mul]

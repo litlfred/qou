@@ -8,6 +8,7 @@ import json, os
 import sympy as sp
 from sympy import kronecker_product as kp
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
 
 q = sp.symbols('q', positive=True); qi = 1/q; h = q - qi
@@ -52,7 +53,7 @@ checks['loopS = -h([2]^2 + t - 1)/([2]^2 + 2)'] = sp.simplify(loopS + h*(q2**2 +
 checks['[2]^2 = 1 + [3]'] = sp.simplify(q2**2 - 1 - q3) == 0
 
 # numbers at the proton pin
-mp.mp.dps = 60
+set_compute_dps(60)
 here = os.path.dirname(os.path.abspath(__file__))
 q0 = mp.mpf(json.load(open(os.path.join(here, '..', 'np_strong_unit', 'result.json')))['q0'])
 M_E = mp.mpf('0.51099895069')   # CODATA 2022 m_e, MeV (CAL-1, the scale)

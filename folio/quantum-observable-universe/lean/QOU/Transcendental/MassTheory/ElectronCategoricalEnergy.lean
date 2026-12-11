@@ -1,6 +1,12 @@
-import QOU.Observations.ElectronWeightAdditivity
-import QOU.Transcendental.Nuclear.SpectatorEnergyMap
-import QOU.Transcendental.Core.QBetaEnergyDictionaryReal
+import QOU.Transcendental.MassTheory.ElectronCategoricalEnergy.DerivedUnitEqMulE0
+
+/-!
+
+The earlier steps of this file are a chain of modules under `ElectronCategoricalEnergy/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T2 derived_unit_classical_limit
+-/
 
 set_option autoImplicit false
 
@@ -45,128 +51,6 @@ namespace QOU.Transcendental.MassTheory.ElectronCategoricalEnergy
 
 open QOU.Observations.ElectronWeightAdditivity QOU.QBeta.SpectatorEnergyMap
 open Filter Topology
-
-/-- Energy additive over non-interacting parts, on positive trace values. -/
-def AdditiveOnTraces (Φ : ℝ → ℝ) : Prop :=
-  ∀ x y : ℝ, 0 < x → 0 < y → Φ (x * y) = Φ x + Φ y
-
-/-- **Additivity and continuity force `Φ = c·log`, with no constant.** -/
-theorem additive_eq_log (Φ : ℝ → ℝ) (hA : AdditiveOnTraces Φ) (hc : ContinuousOn Φ (Set.Ioi 0)) :
-    ∃ c : ℝ, ∀ x : ℝ, 0 < x → Φ x = c * Real.log x := by
-  obtain ⟨c, d, h⟩ := eq_log_of_spectatorInvariant Φ (spectator_of_additive Φ hA) hc
-  have h1 : Φ 1 = 0 := by
-    have := hA 1 1 one_pos one_pos
-    rw [mul_one] at this
-    linarith
-  have hd : d = 0 := by
-    have := h 1 one_pos
-    rw [Real.log_one, mul_zero, zero_add] at this
-    linarith
-  exact ⟨c, fun x hx => by rw [h x hx, hd, add_zero]⟩
-
-/-- **CAL-1 fixes the map uniquely.** -/
-theorem cal1_unique (Φ : ℝ → ℝ) (hA : AdditiveOnTraces Φ) (hc : ContinuousOn Φ (Set.Ioi 0))
-    (τ m : ℝ) (hτ : 0 < τ) (hτ1 : τ ≠ 1) (hcal : Φ τ = m) :
-    ∀ x : ℝ, 0 < x → Φ x = m * Real.log x / Real.log τ := by
-  obtain ⟨c, h⟩ := additive_eq_log Φ hA hc
-  have hl : Real.log τ ≠ 0 := Real.log_ne_zero_of_pos_of_ne_one hτ hτ1
-  have hcm : c = m / Real.log τ := by
-    rw [h τ hτ] at hcal
-    field_simp
-    linarith
-  intro x hx
-  rw [h x hx, hcm]
-  ring
-
-/-- The derived map. -/
-noncomputable def derivedMap (τ m : ℝ) (x : ℝ) : ℝ := m * Real.log x / Real.log τ
-
-theorem derived_map_additive (τ m : ℝ) : AdditiveOnTraces (derivedMap τ m) := by
-  intro x y hx hy
-  unfold derivedMap
-  rw [Real.log_mul hx.ne' hy.ne']
-  ring
-
-theorem derived_map_continuousOn (τ m : ℝ) : ContinuousOn (derivedMap τ m) (Set.Ioi 0) := by
-  unfold derivedMap
-  refine ContinuousOn.div_const (ContinuousOn.mul continuousOn_const ?_) _
-  exact Real.continuousOn_log.mono (fun x hx => (ne_of_gt (Set.mem_Ioi.mp hx)))
-
-theorem derived_map_cal1 (τ m : ℝ) (hτ : 0 < τ) (hτ1 : τ ≠ 1) : derivedMap τ m τ = m := by
-  have hl : Real.log τ ≠ 0 := Real.log_ne_zero_of_pos_of_ne_one hτ hτ1
-  unfold derivedMap
-  field_simp
-
-/-- **Dictionary form: `Φ y = m_e·𝔈(y)/𝔈_e`, the `ln q` cancels.** -/
-theorem derived_dictionary_form (q τ m y : ℝ) (hq : 1 < q) :
-    derivedMap τ m y = m * QOU.Thermo.energyOf (Real.log q) y /
-      QOU.Thermo.energyOf (Real.log q) τ := by
-  have hl : Real.log q ≠ 0 := (Real.log_pos hq).ne'
-  unfold derivedMap QOU.Thermo.energyOf
-  by_cases hτ : Real.log τ = 0
-  · simp [hτ]
-  · field_simp
-
-/-- **The electron's categorical energy is the writhe plus the one-row block:**
-`𝔈_e = −3 + 𝔈(y₍₃₎)`. -/
-theorem electron_energy_split (q : ℝ) (hq : 1 < q) :
-    QOU.Thermo.energyOf (Real.log q) (tauE q) =
-      -3 + QOU.Thermo.energyOf (Real.log q) (QOU.QBeta.WeightSpaceMarkov.y3 q) := by
-  have hq0 : 0 < q := by linarith
-  have hl : Real.log q ≠ 0 := (Real.log_pos hq).ne'
-  have hy : 0 < QOU.QBeta.WeightSpaceMarkov.y3 q := by
-    have h := tauE_pos q hq0
-    rw [tauE_eq_framing_mul_y3 q hq0.ne' (by positivity)] at h
-    exact pos_of_mul_pos_right h (by positivity)
-  rw [tauE_eq_framing_mul_y3 q hq0.ne' (by positivity)]
-  unfold QOU.Thermo.energyOf
-  rw [Real.log_mul (by positivity) hy.ne', Real.log_pow]
-  field_simp
-  push_cast
-  ring
-
-/-- **The derived per-nat unit is negative on `1 < q ≤ 6/5`.** -/
-theorem derived_unit_neg (q m : ℝ) (hm : 0 < m) (h1 : 1 < q) (h2 : q ≤ 6 / 5) :
-    m / Real.log (tauE q) < 0 := by
-  have hτ := tauE_pos q (by linarith)
-  have hτ1 := tauE_lt_one q h1.le h2
-  exact div_neg_of_pos_of_neg hm (Real.log_neg hτ hτ1)
-
-/-- **The derived chart puts the neutron above the proton** (n–p log cell, any word, trace and
-normalisation). -/
-theorem derived_cell_pos (q m t D : ℝ) (hm : 0 < m) (h1 : 1 < q) (h2 : q ≤ 6 / 5)
-    (ht : 0 < t) (hD : 0 < D) :
-    0 < derivedMap (tauE q) m (epsN q t D) - derivedMap (tauE q) m (epsP q t D) := by
-  have key := (log_cell_pos_iff (m / Real.log (tauE q)) 0 q t D h1 ht hD).mpr
-    (derived_unit_neg q m hm h1 h2)
-  unfold derivedMap
-  have e : ∀ x, m * Real.log x / Real.log (tauE q) = m / Real.log (tauE q) * Real.log x + 0 := by
-    intro x; ring
-  rw [e, e]
-  exact key
-
-/-- The n–p cell in the derived chart: `2·m_e·ln q/(−ln τ_e)`. -/
-theorem derived_cell_eq (q m t D : ℝ) (hq : 1 < q) (ht : 0 < t) (hD : 0 < D) :
-    derivedMap (tauE q) m (epsN q t D) - derivedMap (tauE q) m (epsP q t D) =
-      2 * m * Real.log q / (-Real.log (tauE q)) := by
-  have key := log_cell (m / Real.log (tauE q)) 0 q t D (by linarith) ht hD
-  unfold derivedMap
-  have e : ∀ x, m * Real.log x / Real.log (tauE q) = m / Real.log (tauE q) * Real.log x + 0 := by
-    intro x; ring
-  rw [e, e, key]
-  by_cases hl : Real.log (tauE q) = 0
-  · simp [hl]
-  · field_simp
-
-/-- **The derived per-nat unit as a multiple of `E₀`:** `1/(−ln τ_e) = E₀ · q(q−1)/(−ln τ_e)`. -/
-theorem derived_unit_eq_mul_e0 (q : ℝ) (hq : 1 < q) :
-    1 / (-Real.log (tauE q)) = e0 q * (q * (q - 1) / (-Real.log (tauE q))) := by
-  have h0 : q ≠ 0 := by linarith
-  have h1 : q - 1 ≠ 0 := by linarith
-  unfold e0
-  by_cases hl : Real.log (tauE q) = 0
-  · simp [hl]
-  · field_simp
 
 /-- **Classical limit: `1/(−ln τ_e) → 1/ln 2` as `q → 1`.** -/
 theorem derived_unit_classical_limit :

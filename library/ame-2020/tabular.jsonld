@@ -10,7 +10,115 @@
     "publisher": "IAEA Atomic Mass Data Center",
     "primaryUrl": "https://www-nds.iaea.org/amdc/ame2020/mass_1.mas20.txt",
     "citation": "W.J. Huang, M. Wang, F.G. Kondev, G. Audi, S. Naimi, Chinese Physics C 45, 030002 (2021); M. Wang et al., Chinese Physics C 45, 030003 (2021)",
-    "fortranFormat": "a1,i3,i5,i5,i5,1x,a3,a4,1x,f14.6,f12.6,f13.5,1x,f10.5,1x,a2,f13.5,f11.5,1x,i3,1x,f13.6,f12.6"
+    "fortranFormat": "a1,i3,i5,i5,i5,1x,a3,a4,1x,f14.6,f12.6,f13.5,1x,f10.5,1x,a2,f13.5,f11.5,1x,i3,1x,f13.6,f12.6",
+    "access": {
+      "$schema": "folio-remote-access/v1",
+      "authority": {
+        "name": "IAEA Atomic Mass Data Center (AMDC)",
+        "homepage": "https://www-nds.iaea.org/amdc/"
+      },
+      "edition": {
+        "label": "AME2020",
+        "citation": "W.J. Huang, M. Wang, F.G. Kondev, G. Audi, S. Naimi, Chinese Physics C 45, 030002 (2021); M. Wang et al., Chinese Physics C 45, 030003 (2021)"
+      },
+      "locator": {
+        "primaryUrl": "https://www-nds.iaea.org/amdc/ame2020/mass_1.mas20.txt",
+        "transport": "vendored",
+        "via": {
+          "kind": "git",
+          "name": "litlfred/qou",
+          "version": "2c02eb143",
+          "path": "library/mass_1.mas20.txt",
+          "reason": "the file was committed to this repository on 2026-12-05 (commit 2c02eb143); the download URL and date of the original fetch were not recorded, so the primary URL is the AMDC's published address for this file, not a recorded fetch"
+        }
+      },
+      "retrieval": {
+        "retrievedAt": null,
+        "retrievedAtReason": "not recorded at ingestion (2026-12-05): the commit history shows the file arrived then, not when the authority was asked; no date is invented",
+        "tool": "git (committed verbatim); no fetch tool recorded"
+      },
+      "integrity": {
+        "sha256": "e8599c6d7f724fac91934e59f1b9de8fb8f63e820f4b39456b790665ed2a3307",
+        "bytes": 472648
+      },
+      "terms": {
+        "file": "library/ame-2020/licence.json",
+        "status": "stated",
+        "citationRequirement": "the AMDC asks that AME2020 be cited as the two Chinese Physics C 45 papers above"
+      },
+      "format": {
+        "id": "fixed-width",
+        "layoutKind": "fortran-format",
+        "headerLines": 36,
+        "layout": "a1,i3,i5,i5,i5,1x,a3,a4,1x,f14.6,f12.6,f13.5,1x,f10.5,1x,a2,f13.5,f11.5,1x,i3,1x,f13.6,f12.6 (the file's own header); '#' marks an estimated value (replaced by a decimal point in the record, with the estimate flag kept); '*' marks not calculable"
+      },
+      "selection": {
+        "language": "all",
+        "expectedRows": 3558,
+        "rationale": "every nuclide line of the table below the column header; none dropped, so binding-energy probes see the whole table"
+      },
+      "transform": {
+        "tool": "scripts/ingest-reference-datasets.py",
+        "valueRule": "decimal-strings"
+      },
+      "output": {
+        "values": "library/ame-2020/values.json",
+        "tabular": "library/ame-2020/tabular.jsonld",
+        "rows": 3558
+      },
+      "checks": [
+        {
+          "id": "hash-matches-source",
+          "ran": true,
+          "result": "pass",
+          "on": "2026-12-06",
+          "evidence": "sha256 of library/mass_1.mas20.txt equals source.sha256 (recomputed on every ingest run)"
+        },
+        {
+          "id": "rerun-reproduces-record",
+          "ran": true,
+          "result": "pass",
+          "on": "2026-12-06",
+          "evidence": "python3 scripts/ingest-reference-datasets.py --check regenerates every file of the entry from the source and compares byte for byte"
+        },
+        {
+          "id": "row-count-matches-selection",
+          "ran": true,
+          "result": "pass",
+          "on": "2026-12-06",
+          "evidence": "3558 rows parsed from the source equal the 3558 in values.json and in the tabular sheet"
+        },
+        {
+          "id": "terms-recorded",
+          "ran": true,
+          "result": "pass",
+          "on": "2026-12-06",
+          "evidence": "licence.json present and in check-source-licence's shape"
+        },
+        {
+          "id": "no-float-in-values",
+          "ran": true,
+          "result": "pass",
+          "on": "2026-12-06",
+          "evidence": "every value is a decimal string as the source prints it; the ingest script never constructs a float for a value"
+        },
+        {
+          "id": "record-schema-valid",
+          "ran": false,
+          "evidence": "folio-tabular-records/v1 and folio-remote-access/v1 validators need the composed checkout; folio-remote-access/v1 was validated with its own test copy only"
+        },
+        {
+          "id": "blind-round-trip",
+          "ran": true,
+          "result": "pass",
+          "on": "2026-12-06",
+          "evidence": "a blind checker given only the entry directory reconstructed the source, route, selection, terms and field meanings; see the audit doc for round 1 (gaps found) and round 2"
+        }
+      ]
+    },
+    "mtime": null,
+    "mimetype_sniffed": null,
+    "mimetype_source": "unrecognised"
   },
   "sheets": [
     {
@@ -23,7 +131,31 @@
         "Atomic mass"
       ],
       "rows": 3558,
-      "columns": 5
+      "columns": 5,
+      "shape_source": "counted"
+    }
+  ],
+  "n_sheets": 1,
+  "header_vocabulary": [
+    "Nuclide",
+    "Mass excess",
+    "Binding energy/A",
+    "Beta-decay energy",
+    "Atomic mass"
+  ],
+  "narrative": [
+    {
+      "text": "Atomic Mass Evaluation 2020, every nuclide row of the AMDC file. Fields: `nuclide`, `Z`, `N`, `A`; `mass_excess_keV` and `atomic_mass_micro_u` with their uncertainties, as the file prints them; `binding_energy_per_A_keV` as printed; `beta_decay_energy_keV` where the file gives one; `origin` the file's origin code (null when blank); a value the file marks '*' (not calculable) is null, not zero; `estimated` true when the file marks any of the row's values with '#' (an estimate from systematics, not a measurement). `binding_energy_keV` is NOT in the source: it is derived as Z*Delta(1H) + N*Delta(n) - Delta from the mass excesses (Delta(1H) and Delta(n) are the AME2020 mass excesses of the rows `h-1` and `n-1` of this same record; the unit is keV throughout, as the field names say and the file's header states), with the uncertainty AME gives for B/A times A (see `binding_energy_derivation`). Values are decimal strings and never floats.",
+      "lang": "en",
+      "state": "draft",
+      "drafted_by": {
+        "kind": "agent",
+        "id": "claude-code",
+        "model": "claude-sonnet-5-5",
+        "date": "2026-12-06",
+        "skill": "remote-data-access"
+      },
+      "drafted_at": "2026-12-06"
     }
   ]
 }

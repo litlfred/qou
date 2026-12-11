@@ -42,6 +42,16 @@ namespace Polylog.Clausen
 open Real Set
 open scoped Nat
 
+/-- The second Bernoulli polynomial: `B₂(x) = x² − x + 1/6` (algebra in `QOU.Core.BernoulliFunLowDegree`). -/
+theorem bernoulliFun_two (x : ℝ) : bernoulliFun 2 x = x ^ 2 - x + 1 / 6 := by
+  have := QOU.Core.BernoulliFunLowDegree.eval_bernoulli_two (R := ℝ) x
+  simpa [bernoulliFun] using this
+
+/-- The third Bernoulli polynomial: `B₃(x) = x³ − (3/2)x² + (1/2)x`. -/
+theorem bernoulliFun_three (x : ℝ) : bernoulliFun 3 x = x ^ 3 - 3 / 2 * x ^ 2 + 1 / 2 * x := by
+  have := QOU.Core.BernoulliFunLowDegree.eval_bernoulli_three (R := ℝ) x
+  simpa [bernoulliFun] using this
+
 private lemma cos_nat_mul_pi' (n : ℕ) : Real.cos (n * π) = (-1 : ℝ) ^ n := by
   simpa using Real.cos_nat_mul_pi_sub 0 n
 

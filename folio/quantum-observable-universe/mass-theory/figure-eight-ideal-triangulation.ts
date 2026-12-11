@@ -19,5 +19,19 @@ export default proposition({
     "thm:kummer-bloch-wigner-identity",
     "prop:figure-eight-kashaev-habiro-reading",
   ],
-  cites: ["thurston1978", "milnor1982"],
+  cites: ["thurston1978", "milnor1982", "riley1972", "ratcliffe"],
+  authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-07",
+      body:
+        "Narrative updated on the owner's card choice 'Both remarks (recommended)' (2026-12-07T17:57:49Z, milestone qou-rtxm, PR #13013). Lean: `QOU.Archimedean.KnotComplementVolume.quotientVolume_figureEight` (lean/QOU/Transcendental/MassTheory/KnotComplementVolume/QuotientVolumeFigureEight.lean; group theory in lean/QOU/Core/RileyKnotGroups.lean) proves `quotientVolume rileyGroup₄₁ = ofReal VOL_4_1`, where `quotientVolume` is the covolume of Riley's holonomy group for the hyperbolic measure, conditional on the named class `FigureEightFundamentalDomain` (T₁ ∪ T₂ is a fundamental domain; Poincaré's polyhedron theorem, not formalised; no instance). Face pairings and edge cycles: `QOU.Core.RileyParabolicRepresentation`. Cited, not formalised: Riley's faithfulness theorem, Thurston's hyperbolisation, Mostow rigidity.",
+    },
+    {
+      kind: "note",
+      date: "2026-12-07",
+      body:
+        "Wording updated on the owner's card 'Merge PRs 13013, 13069 and 13126, and update the volume wording?', choice 'Merge all three, update wording' (2026-12-07T21:42:34Z, milestone qou-rtxm). The named fundamental-domain class is now derived from the one shared hypothesis `QOU.Archimedean.IdealPoincare.IdealPoincarePolyhedron` (Poincaré's polyhedron theorem, ideal form; no instance; lean/QOU/Transcendental/MassTheory/IdealPoincarePolyhedron.lean). Lean: `QOU.Archimedean.KnotComplementPoincare.figureEightFundamentalDomain_of_poincare` (instance) and `quotientVolume_figureEight_of_poincare` (lean/QOU/Transcendental/MassTheory/KnotComplementPoincare/FigureEightVolume.lean). Proved without hypothesis: the triangulation in Riley's coordinates (`QOU.Core.RileyIdealTriangulations`), face pairings as words in X, Y with edge holonomies 1 and pairing group equal to Riley's image (`QOU.Core.RileyPoincareWords`, `pairGroup₄₁`), and the angle, edge, cusp and consistency conditions `D41_conditions`. Cited, not formalised: Poincaré's polyhedron theorem (Ratcliffe §11.2), Riley's faithfulness theorem, Thurston's hyperbolisation, Mostow rigidity.",
+    },
+  ],
 });

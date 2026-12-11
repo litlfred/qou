@@ -94,8 +94,12 @@ for (a,b,p),c in E.items(): coef[p]=coef[p]+c*mom(a,b)
 c=[coef[2*i] for i in range(K//2+1)]
 e98=[Fr(9,8)**i/fact(i) for i in range(len(c))]
 kap=[sum((c[j]*e98[i-j] for j in range(i+1)),F([0,0,0])) for i in range(len(c))]
-mp.mp.dps=30
-y0=mp.findroot(lambda y:(y-1)**3-y, mp.mpc('0.3376','0.5623'))
+from qou_substrate.precision import set_compute_dps
+set_compute_dps(30)
+import sys as _sx; from pathlib import Path as _Px  # noqa: E401
+_sx.path.insert(0, str(_Px(__file__).resolve().parents[2]))
+from exact_algebraic import all_roots_mp  # exact: Z-poly + CRootOf cut (qou-sdx8)
+y0=min(all_roots_mp([1, -3, 2, -1]), key=lambda r: abs(r - mp.mpc('0.3376','0.5623')))  # (y-1)^3 - y = y^3-3y^2+2y-1: exact Z-polynomial root, cut
 for i,k in enumerate(kap):
     print(f"kappa_{i} =",k)
     print("   numeric:",mp.nstr(k.num(y0),20))

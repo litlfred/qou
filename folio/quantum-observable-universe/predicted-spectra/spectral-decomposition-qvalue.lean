@@ -1,6 +1,9 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Data.Nat.Basic
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.NormNum
+import Mathlib.Data.Nat.GCD.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
@@ -222,5 +225,67 @@ theorem tower_terminates_at_degree_2 (r s : ℕ)
 theorem torus_knot_self_duality (r s : ℕ) :
     (r - 1) * (s - 1) = (s - 1) * (r - 1) := by
   ring
+
+/-! ## §3  Part (v): the torus knots on `Σ₄` and the degree bound -/
+
+/-- **Embeddable torus knots on `Σ₄`.** For `2 ≤ r < s` coprime, the genus
+    `(r-1)(s-1)/2` is at most `4` exactly for the six labels
+    `τ(2,3), τ(2,5), τ(2,7), τ(2,9), τ(3,4), τ(3,5)`. -/
+theorem genus_le_four_iff (r s : ℕ) (hr : 2 ≤ r) (hrs : r < s)
+    (hc : Nat.Coprime r s) :
+    (r - 1) * (s - 1) ≤ 8 ↔ (r, s) ∈ embeddableOnBrings := by
+  constructor
+  · intro h
+    have hs : s ≤ 9 := by
+      have : 1 * (s - 1) ≤ (r - 1) * (s - 1) := Nat.mul_le_mul_right _ (by omega)
+      omega
+    have hr9 : r ≤ 8 := by omega
+    interval_cases r <;> interval_cases s <;> simp_all [embeddableOnBrings] <;>
+      revert hc <;> decide
+  · intro h
+    simp only [embeddableOnBrings, List.mem_cons, Prod.mk.injEq, List.not_mem_nil,
+      or_false] at h
+    rcases h with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ |
+      ⟨rfl, rfl⟩ <;> norm_num
+
+/-- **The degree tower on `Σ₄` stops at degree 2.** A torus knot `τ(r, s³)`
+    with `r, s ≥ 2` and `gcd(r, s) = 1` has genus greater than `4`. -/
+theorem degree_three_not_on_genus_four (r s : ℕ) (hr : 2 ≤ r) (hs : 2 ≤ s)
+    (hc : Nat.Coprime r s) : 4 < (r - 1) * (s ^ 3 - 1) / 2 := by
+  have hs3 : 8 ≤ s ^ 3 := by
+    calc 8 = 2 ^ 3 := by norm_num
+      _ ≤ s ^ 3 := Nat.pow_le_pow_left hs 3
+  rcases Nat.lt_or_ge r 3 with h | h
+  · have hr2 : r = 2 := by omega
+    subst hr2
+    have hs3' : 3 ≤ s := by
+      by_contra hlt
+      have : s = 2 := by omega
+      subst this; revert hc; decide
+    have : 27 ≤ s ^ 3 := by
+      calc 27 = 3 ^ 3 := by norm_num
+        _ ≤ s ^ 3 := Nat.pow_le_pow_left hs3' 3
+    omega
+  · have : 2 * 7 ≤ (r - 1) * (s ^ 3 - 1) :=
+      Nat.mul_le_mul (by omega) (by omega)
+    omega
+
+/-- **Spectral decomposition on `Σ₄`, parts (iv) and (v).** The knot-operator
+    product over the embeddable labels collapses to the active shell's factor
+    when every other shell is non-embeddable or unchanged; the embeddable labels
+    with `2 ≤ r < s` coprime are exactly the six of `embeddableOnBrings`; and no
+    knot of degree `3` embeds on `Σ₄`. -/
+theorem spectral_decomposition_qvalue_genus_four
+    {ι : Type*} (E : Finset ι) (S : ι → ShellState) (active : ι)
+    (hActive : active ∈ E)
+    (hInactive : ∀ τ ∈ E, τ ≠ active →
+        (S τ).embeddable = false ∨
+        ((S τ).daughterTrace = (S τ).parentTrace ∧ (S τ).parentTrace ≠ 0)) :
+    ∏ τ ∈ E, shellFactor (S τ) = shellFactor (S active) ∧
+    (∀ r s : ℕ, 2 ≤ r → r < s → Nat.Coprime r s →
+        ((r - 1) * (s - 1) ≤ 8 ↔ (r, s) ∈ embeddableOnBrings)) ∧
+    (∀ r s : ℕ, 2 ≤ r → 2 ≤ s → Nat.Coprime r s → 4 < (r - 1) * (s ^ 3 - 1) / 2) :=
+  ⟨shell_product_collapse E S active hActive hInactive, genus_le_four_iff,
+    degree_three_not_on_genus_four⟩
 
 end QOU.Archimedean

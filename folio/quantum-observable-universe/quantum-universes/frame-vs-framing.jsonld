@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-frame-vs-framing",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:frame-vs-framing",
+  "kind": "remark",
+  "title": "Frame and framing",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-quantum-universe",
+    "papers/quantum-observable-universe/blocks/prop-coend-ribbon-functional",
+    "papers/quantum-observable-universe/blocks/prop-full-twist-twists",
+    "papers/quantum-observable-universe/blocks/cor-vacuum-ring",
+    "papers/quantum-observable-universe/blocks/cor-closed-diagram-frame-coinvariant"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-coend-ribbon-functional",
+  "cites": [
+    "references/kassel1995",
+    "references/turaev1994"
+  ],
+  "tags": [
+    "notation",
+    "frame-coaction",
+    "framing",
+    "twist",
+    "vacuum-ring"
+  ],
+  "text": "frame-vs-framing.md",
+  "provenance": "authored"
+}

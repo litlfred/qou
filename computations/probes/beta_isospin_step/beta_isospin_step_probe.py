@@ -14,7 +14,8 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "computations"))
 import _path_bridge  # noqa: F401,E402
 import mpmath as mp  # noqa: E402
-mp.mp.dps = 30
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(30)
 from q_parameter import q_at  # noqa: E402
 from codata_constants import M_E_MEV  # noqa: E402
 from codata_constants import M_N_MEV_VALIDATION, M_P_MEV_VALIDATION  # noqa: E402

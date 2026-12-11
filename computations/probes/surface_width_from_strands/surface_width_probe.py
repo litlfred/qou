@@ -20,12 +20,19 @@ mp = P.mp
 
 
 def selfenergy_ball_yukawa(R, a):
-    """(1/π)∫|F(k)|² dk, F = 3 j1(kR)/(kR) / (1 + k²a²); equals E_C/(Z²e²) in units of 1/λ̄."""
-    def f(k):
-        x = k * R
-        j1x = (mp.sin(x) - x * mp.cos(x)) / x ** 3 if x > mp.mpf("1e-8") else mp.mpf(1) / 3 - x ** 2 / 30
-        return (3 * j1x) ** 2 / (1 + (k * a) ** 2) ** 2
-    return mp.quad(f, [0, 1 / R, 10 / R, 50 / R, mp.inf]) / mp.pi
+    """(1/π)∫|F(k)|² dk, F = 3 j1(kR)/(kR) / (1 + k²a²); equals E_C/(Z²e²) in units of 1/λ̄.
+
+    Closed form (replaces the former k-quadrature). The kernel (4π/k²)/(1+k²a²)² has
+    partial fractions 1/k² − a²/(1+k²a²) − a²/(1+k²a²)², i.e. in real space
+        W(r) = (1 − e^{−r/a}(1 + r/(2a)))/r,
+    and for a uniform ball p(d)/d = 3d/R³ − 9d²/(4R⁴) + 3d⁴/(16R⁶) on [0, 2R], so
+        E = (1/2) [ 6/(5R) − Σ_n c_n (J_n + J_{n+1}/(2a)) ],  J_n = ∫_0^{2R} d^n e^{−d/a} dd = a^{n+1} γ(n+1, 2R/a)."""
+    L = 2 * R
+    J = lambda n: a ** (n + 1) * mp.gammainc(n + 1, 0, L / a)  # noqa: E731
+    tot = mp.mpf(6) / (5 * R)
+    for n, c in ((1, 3 / R ** 3), (2, -mp.mpf(9) / (4 * R ** 4)), (4, mp.mpf(3) / (16 * R ** 6))):
+        tot -= c * (J(n) + J(n + 1) / (2 * a))
+    return tot / 2
 
 
 def med(v):

@@ -5,7 +5,7 @@ export default proposition({
   title:
     "Neutral lepton-pair modular cancellation, torus-cut boundary partial trace, Gaussian regulator commensurability, and fifteen-strand mirror-doublet reduction",
   lean: {
-    ref: "qou:QOU.Nuclear.NineStrandConditionalDischarge.nine_strand_conditional_discharge_package",
+    ref: "qou:QOU.Nuclear.NineStrandConditionalDischarge.nine_strand_conditional_discharge_full_package",
     validation: "validated",
   },
   uses: [
@@ -23,7 +23,7 @@ export default proposition({
     "wenzl1988",
     "jimbo1986",
     "schwinger1948",
-    "thurston",
+    "thurston1978",
     "faddeev1995",
   ],
   computation: {

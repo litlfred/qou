@@ -1,3 +1,5 @@
+import QOU.Transcendental.MassTheory.FiveTwoInnerRecurrence.OhtsukiSumEqInnerF
+
 /-
   5₂ INNER SUM — the exact cyclic recurrence that carries the phase cancellation.
 
@@ -34,106 +36,15 @@
   which numerically has |F(1)| → 1 but needs its own argument.
 
   -- Ref: [ohtsuki2016] T. Ohtsuki, Quantum Topol. 7 (2016), eq. (7)
+
+The earlier steps of this file are a chain of modules under `FiveTwoInnerRecurrence/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T3 norm_ohtsukiSum_le_of_innerF
 -/
-import QOU.Transcendental.MassTheory.FiveTwoHornSplit
-import QOU.Transcendental.MathlibExt.RootsOfUnityProduct
 
 namespace QOU.Knot.FiveTwoHorn
 open Real QOU.Archimedean QOU.Knot.FigureEightVolume
-
-theorem zetaN_pow_N {N : ℕ} (hN : N ≠ 0) : zetaN N ^ N = 1 :=
-  (Complex.isPrimitiveRoot_exp N hN).pow_eq_one
-
-theorem qPochZ_endpoint {N : ℕ} (hN : N ≠ 0) : qPochZ N (N - 1) = N := by
-  unfold qPochZ
-  rw [show Finset.Icc 1 (N - 1) = Finset.Ico 1 N by ext j; simp; omega]
-  exact MathlibExt.prod_one_sub_zeta_pow hN (Complex.isPrimitiveRoot_exp N hN)
-
-theorem qPochZ_succ (N j : ℕ) : qPochZ N (j + 1) = qPochZ N j * (1 - zetaN N ^ (j + 1)) := by
-  unfold qPochZ; rw [Finset.prod_Icc_succ_top (by omega)]
-
-theorem qPochZ_ne_zero {N j : ℕ} (hj : j < N) : qPochZ N j ≠ 0 := by
-  intro h
-  have := norm_qPochZ hj
-  rw [h, norm_zero] at this
-  exact (sinProd_pos hj).ne' this.symm
-
-/-- The inner (j-)sum of Ohtsuki's 5₂ sum, completed to the full range:
-`F(y) = Σ_{j<N} y^j / (ζ;ζ)_j²`. -/
-noncomputable def innerF (N : ℕ) (y : ℂ) : ℂ :=
-  ∑ j ∈ Finset.range N, y ^ j / qPochZ N j ^ 2
-
-/-- **The cyclic recurrence.** On `y^N = 1`,
-`(1 − y)F(y) − 2F(ζy) + F(ζ²y) = −1/N²`. -/
-theorem innerF_rec {N : ℕ} (hN : N ≠ 0) {y : ℂ} (hy : y ^ N = 1) :
-    (1 - y) * innerF N y - 2 * innerF N (zetaN N * y) + innerF N (zetaN N ^ 2 * y)
-      = -1 / (N : ℂ) ^ 2 := by
-  obtain ⟨M, rfl⟩ : ∃ M, N = M + 1 := ⟨N - 1, by omega⟩
-  set z := zetaN (M + 1)
-  set c : ℕ → ℂ := fun j => 1 / qPochZ (M + 1) j ^ 2 with hc
-  have hshift : ∀ j, j < M → c (j + 1) * (1 - z ^ (j + 1)) ^ 2 = c j := by
-    intro j hj
-    have h1 := qPochZ_ne_zero (N := M + 1) (j := j) (by omega)
-    have h2 := qPochZ_ne_zero (N := M + 1) (j := j + 1) (by omega)
-    have h3 : (1 - z ^ (j + 1)) ≠ 0 := by
-      intro h0; apply h2; rw [qPochZ_succ, h0, mul_zero]
-    simp only [hc]
-    rw [qPochZ_succ]; field_simp
-    exact div_self (pow_ne_zero 2 h3)
-  have hF : ∀ w : ℂ, innerF (M + 1) w = ∑ j ∈ Finset.range (M + 1), c j * w ^ j := by
-    intro w; unfold innerF; refine Finset.sum_congr rfl (fun j _ => ?_); simp only [hc]; ring
-  have hend : c M = 1 / ((M + 1 : ℕ) : ℂ) ^ 2 := by
-    have he := qPochZ_endpoint (N := M + 1) (by omega)
-    rw [Nat.add_sub_cancel] at he
-    simp only [hc]; rw [he]
-  -- combine termwise
-  have hterm : ∀ j, (1 - y) * (c j * y ^ j) - 2 * (c j * (z * y) ^ j) + c j * (z ^ 2 * y) ^ j
-      = c j * (1 - z ^ j) ^ 2 * y ^ j - y * (c j * y ^ j) := by
-    intro j; rw [mul_pow, mul_pow, ← pow_mul, mul_comm 2 j, pow_mul]; ring
-  rw [hF, hF, hF, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
-  rw [Finset.sum_congr rfl (fun j _ => hterm j), Finset.sum_sub_distrib, ← Finset.mul_sum]
-  rw [Finset.sum_range_succ' (fun j => c j * (1 - z ^ j) ^ 2 * y ^ j)]
-  simp only [pow_zero, sub_self, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow,
-    mul_zero, zero_mul, add_zero]
-  rw [Finset.sum_range_succ (fun j => c j * y ^ j)]
-  have hs : ∑ j ∈ Finset.range M, c (j + 1) * (1 - z ^ (j + 1)) ^ 2 * y ^ (j + 1)
-      = y * ∑ j ∈ Finset.range M, c j * y ^ j := by
-    rw [Finset.mul_sum]; refine Finset.sum_congr rfl (fun j hj => ?_)
-    rw [hshift j (Finset.mem_range.mp hj)]; ring
-  rw [hs, hend]
-  have hyM : y * y ^ M = 1 := by rw [← pow_succ']; exact hy
-  linear_combination (-1 / ((M + 1 : ℕ) : ℂ) ^ 2) * hyM
-
-/-- The part of the completed inner sum that Ohtsuki's sum leaves out (`j ≥ N − i`). -/
-noncomputable def innerTail (N i : ℕ) : ℂ :=
-  ∑ j ∈ Finset.Ico (N - i) N, ((zetaN N)⁻¹ ^ i) ^ j / qPochZ N j ^ 2
-
-/-- **Ohtsuki's sum through the completed inner sum.**
-`O_N = N² ζ Σ_{i<N} (F(ζ^{−i}) − T_i) / (ζ;ζ)_i`. -/
-theorem ohtsukiSum_eq_innerF (N : ℕ) :
-    ohtsukiSum N = ∑ i ∈ Finset.range N, (N : ℂ) ^ 2 * zetaN N
-      * (innerF N ((zetaN N)⁻¹ ^ i) - innerTail N i) / qPochZ N i := by
-  unfold ohtsukiSum
-  rw [Finset.sum_filter, Finset.sum_product]
-  refine Finset.sum_congr rfl (fun i hi => ?_)
-  have hiN := Finset.mem_range.mp hi
-  have hsplit : innerF N ((zetaN N)⁻¹ ^ i) - innerTail N i
-      = ∑ j ∈ Finset.range (N - i), ((zetaN N)⁻¹ ^ i) ^ j / qPochZ N j ^ 2 := by
-    unfold innerF innerTail
-    rw [← Finset.sum_range_add_sum_Ico _ (show N - i ≤ N by omega)]; ring
-  rw [hsplit, Finset.mul_sum, Finset.sum_div]
-  rw [← Finset.sum_range_add_sum_Ico _ (show N - i ≤ N by omega)]
-  have hzero : ∑ j ∈ Finset.Ico (N - i) N, (if i + j < N then ohtsukiTerm N i j else 0) = 0 :=
-    Finset.sum_eq_zero (fun j hj => by
-      have := (Finset.mem_Ico.mp hj).1; rw [if_neg (by omega)])
-  rw [hzero, add_zero]
-  refine Finset.sum_congr rfl (fun j hj => ?_)
-  have hj := Finset.mem_range.mp hj
-  rw [if_pos (by omega)]
-  unfold ohtsukiTerm
-  have h1 := qPochZ_ne_zero hiN
-  have h2 := qPochZ_ne_zero (show j < N by omega)
-  rw [← pow_mul]; field_simp
 
 /-- **Conditional sharp bound.** If the completed inner sum obeys the horn law
 `|F(ζ^{−i})| ≤ K / ∏_{k≤i} 2 sin(πk/2N)` (numerically `K → 1`), then

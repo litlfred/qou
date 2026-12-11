@@ -171,7 +171,7 @@ theorem singlet_theta_zero (q ν : K) (hsinglet : ν * (q ^ 6)⁻¹ = 1) :
   have h1 : ν * ((-q⁻¹) * (-q⁻¹)) ^ 3 = 1 := by rw [fullTwist_111, hsinglet]
   refine ⟨?_, ?_, h1⟩
   · unfold IsCPEven; rw [h1, BarInvolution.bar_one]
-  · unfold IsPurePhase; rw [h1, BarInvolution.bar_one, inv_one]
+  · unfold IsPurePhase; rw [h1, BarInvolution.bar_one, one_mul]
 
 /-- **`ColorSectorCPEven` from the colour singlet**, with the framing phase
     defined as the computed singlet twist rather than set to `1` by hand. The

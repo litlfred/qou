@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kashaev1996-heisenberg-double",
+  "type": "article-journal",
+  "title": "The Heisenberg double and the pentagon relation",
+  "author": [
+    {
+      "family": "Kashaev",
+      "given": "R. M."
+    }
+  ],
+  "container-title": "Algebra i Analiz",
+  "volume": "8",
+  "issue": "4",
+  "issued": {
+    "date-parts": [
+      [
+        1996
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/q-alg/9503005",
+  "note": "[unreviewed] by agent (claude-opus-5-5) 2026-12-10. arXiv q-alg/9503005 (submitted 1995-03-14), read via arxiv.org: §3, eq. (3.5) writes the Drinfeld-double R-matrix as R_{12,34} = S''_{14} S_{13} S~_{24} S'_{23} (four Heisenberg-double S-factors); the Yang-Baxter equation (3.7) follows from eight pentagon relations ((1.2), (3.2), (3.8)). Journal volume/issue from the mathdoc record AA_1996_8_4_a2 (Algebra i Analiz 8:4, 1996); page range not verified, so omitted. Full text not ingested into library/: shell egress to export.arxiv.org is refused (HTTP 403) in this session."
+}

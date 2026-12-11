@@ -4,7 +4,8 @@ coefficients f_n (poles cancel in the k-sum) and exactly for the colour factor
 (-1)^n ∏|1-ζ^j|²; K_{-1} = 4₁, K_1 = 3₁, K_2 = 5₂, K_{-2} = 6₁. Used to (i) identify which p is 5₂, (ii) compare |⟨5₂⟩_N| with
 Ohtsuki's 1 + κ₁·(2πi/N) to see the size of the O(1/N²) remainder."""
 import mpmath as mp, sys
-mp.mp.dps = 80
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(80)
 
 def kashaev(N, p, delta=mp.mpf('1e-35')):
     zeta = mp.exp(2j*mp.pi/N); q = zeta*(1+delta)

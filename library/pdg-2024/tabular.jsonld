@@ -12,7 +12,119 @@
     "obtainedFrom": "PyPI package pdg==0.1.4 (https://pypi.org/project/pdg/0.1.4/), file pdg/pdg.sqlite, the PDG's own 2024 database release (data_release_timestamp 2025-04-14 13:53:03 PDT). pdg.lbl.gov itself is refused by this session's network policy.",
     "citation": "S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024)",
     "dataRelease": "2025-04-14 13:53:03 PDT",
-    "selection": "pdgdata rows with in_summary_table = 1 and data_type in (M, G, T); values read from display_value_text, never from the REAL columns"
+    "selection": "pdgdata rows with in_summary_table = 1 and data_type in (M, G, T); values read from display_value_text, never from the REAL columns",
+    "access": {
+      "$schema": "folio-remote-access/v1",
+      "authority": {
+        "name": "Particle Data Group (LBNL)",
+        "homepage": "https://pdg.lbl.gov/"
+      },
+      "edition": {
+        "label": "2024",
+        "citation": "S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024)"
+      },
+      "locator": {
+        "primaryUrl": "https://pdg.lbl.gov/2024/api/index.html",
+        "transport": "package-distribution",
+        "via": {
+          "kind": "pypi",
+          "name": "pdg",
+          "version": "0.1.4",
+          "path": "pdg/pdg.sqlite",
+          "distributionSha256": "6f9ae80e53fe28e1d6b71a061441996981f01b5711c94b7f8081012a8615874b",
+          "reason": "pdg.lbl.gov is blocked by the ingesting session's network policy; the PDG's own pdg package ships the database"
+        }
+      },
+      "retrieval": {
+        "retrievedAt": null,
+        "retrievedAtReason": "not recorded at ingestion (2026-12-05): the commit history shows the file arrived then, not when the authority was asked; no date is invented",
+        "tool": "pip download pdg==0.1.4; sqlite3 (read-only)"
+      },
+      "integrity": {
+        "sha256": "a925777fd0066bce4a90752959c07a87d3834a8d68f39a53ba8cd38d22fd532e",
+        "bytes": 7593984
+      },
+      "terms": {
+        "file": "library/pdg-2024/licence.json",
+        "status": "stated"
+      },
+      "format": {
+        "id": "sqlite",
+        "tables": [
+          "pdgdata",
+          "pdgid",
+          "pdginfo"
+        ],
+        "valueColumn": "display_value_text"
+      },
+      "selection": {
+        "language": "sql",
+        "statement": "select d.pdgid, i.description, i.data_type, d.value_type, d.limit_type, d.display_value_text, d.unit_text, d.scale_factor, d.comment, i.parent_pdgid from pdgdata d join pdgid i on i.id = d.pdgid_id where d.in_summary_table = 1 and i.data_type in ('M', 'G', 'T') order by d.pdgid, d.sort",
+        "expectedRows": 936,
+        "rationale": "the summary-table masses, widths and lifetimes: the quantities the framework compares against; the REAL columns are never read because the PDG's published text carries the rounding it intends"
+      },
+      "transform": {
+        "tool": "scripts/ingest-reference-datasets.py",
+        "valueRule": "decimal-strings"
+      },
+      "output": {
+        "values": "library/pdg-2024/values.json",
+        "tabular": "library/pdg-2024/tabular.jsonld",
+        "rows": 936
+      },
+      "checks": [
+        {
+          "id": "hash-matches-source",
+          "ran": true,
+          "result": "pass",
+          "on": "2026-12-06",
+          "evidence": "sha256 of pdg.sqlite equals the pinned PDG_SQLITE_SHA256 and source.sha256; the wheel sha256 6f9ae80e… is in locator.via"
+        },
+        {
+          "id": "rerun-reproduces-record",
+          "ran": true,
+          "result": "pass",
+          "on": "2026-12-06",
+          "evidence": "python3 scripts/ingest-reference-datasets.py --check regenerates every file of the entry from the source and compares byte for byte"
+        },
+        {
+          "id": "row-count-matches-selection",
+          "ran": true,
+          "result": "pass",
+          "on": "2026-12-06",
+          "evidence": "936 rows parsed from the source equal the 936 in values.json and in the tabular sheet"
+        },
+        {
+          "id": "terms-recorded",
+          "ran": true,
+          "result": "pass",
+          "on": "2026-12-06",
+          "evidence": "licence.json present and in check-source-licence's shape"
+        },
+        {
+          "id": "no-float-in-values",
+          "ran": true,
+          "result": "pass",
+          "on": "2026-12-06",
+          "evidence": "every value is a decimal string as the source prints it; the ingest script never constructs a float for a value"
+        },
+        {
+          "id": "record-schema-valid",
+          "ran": false,
+          "evidence": "folio-tabular-records/v1 and folio-remote-access/v1 validators need the composed checkout; folio-remote-access/v1 was validated with its own test copy only"
+        },
+        {
+          "id": "blind-round-trip",
+          "ran": true,
+          "result": "pass",
+          "on": "2026-12-06",
+          "evidence": "a blind checker given only the entry directory reconstructed the source, route, selection, terms and field meanings; see the audit doc for round 1 (gaps found) and round 2"
+        }
+      ]
+    },
+    "mtime": null,
+    "mimetype_sniffed": null,
+    "mimetype_source": "unrecognised"
   },
   "sheets": [
     {
@@ -25,7 +137,31 @@
         "Unit"
       ],
       "rows": 936,
-      "columns": 5
+      "columns": 5,
+      "shape_source": "counted"
+    }
+  ],
+  "n_sheets": 1,
+  "header_vocabulary": [
+    "Quantity",
+    "PDG id",
+    "Value",
+    "Uncertainty",
+    "Unit"
+  ],
+  "narrative": [
+    {
+      "text": "Particle Data Group 2024 summary-table masses, widths and lifetimes (936 rows) selected from the PDG's own sqlite database by the SQL statement in the access record. Fields: `quantity` (the PDG description), `pdgid`, `parent_pdgid`, `data_type` (mass, width or lifetime), `pdg_value_type` (the PDG's own code, documented in its pdgdoc table: AC = our average, from weighted average of selected data; E = our estimate, from estimate chosen by person rather than statistical procedure; FC = our fit, from constrained or overdetermined multi-parameter fit of selected data; L = best limit, best limit among available data; OL = our limit, for special cases where limit is evaluated from measured ratios or other data; V = our evaluation, not from direct measurement, but evaluated from measurements of related quantities), `display` (the published text, e.g. `3054+-11`), `unit`, and the parsed `kind` (measured, approximate, range, lower-limit, upper-limit, unparsed), `value`, `uncertainty`, `scale_factor` (the PDG's S, stored there as a REAL and quoted as the shortest decimal that round-trips, because the database holds no text for it; the only value not taken from display text). `+-` gives a symmetric error; asymmetric errors are kept as separate plus and minus entries in the parsed record. A pdgid can have several summary rows, so the slug is not an identifier: use `pdgid`. Other values are read from the published text, never from the database's REAL columns, so no value passes through a float.",
+      "lang": "en",
+      "state": "draft",
+      "drafted_by": {
+        "kind": "agent",
+        "id": "claude-code",
+        "model": "claude-sonnet-5-5",
+        "date": "2026-12-06",
+        "skill": "remote-data-access"
+      },
+      "drafted_at": "2026-12-06"
     }
   ]
 }

@@ -24,7 +24,7 @@ namespace QOU.StandardModel.PhotonStoppingDepthConjecture
 
 open QOU.Hecke QOU.Hecke.IwahoriHecke
 
-variable (K : Type*) [Field K] (q : K) [Invertible q] (m : ℕ)
+variable (K : Type*) [CommRing K] (q : K) [Invertible q] (m : ℕ)
 
 /-- The photon space `F₁ = span{1, σᵢ, σᵢσᵢ₊₁⁻¹}` inside `H_{m+1}(q)`. -/
 noncomputable def photonSpace : Submodule K (IwahoriHecke K q m) :=

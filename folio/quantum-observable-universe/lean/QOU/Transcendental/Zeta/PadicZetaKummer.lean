@@ -1,3 +1,4 @@
+import QOU.Core.PadicNatDensity
 import MathlibExt.PadicZetaKummer
 import Mathlib.NumberTheory.Padics.RingHoms
 import Mathlib.NumberTheory.LSeries.HurwitzZetaValues
@@ -42,28 +43,13 @@ Math. 214/215 (1964).
 Sorry-free, axiom-free.
 -/
 
-open Kummer PadicZetaKummer
+open Kummer PadicZetaKummer QOU.Core.PadicNatDensity
 
 namespace QOU.Transcendental.Zeta.PadicZetaKummer
 
 variable {p : ℕ} [hp : Fact p.Prime] {i : ℕ}
 
 variable (p i)
-
-/-- The natural numbers inside `ℤ_p`. -/
-def natPts : Set ℤ_[p] := Set.range (Nat.cast : ℕ → ℤ_[p])
-
-lemma dense_natPts : Dense (natPts p) := PadicInt.denseRange_natCast
-
-/-- `ℕ` carrying the `p`-adic pseudometric pulled back along `ℕ → ℤ_p`: the points of
-`ℤ_p` that are named by a natural number, each carrying its name (no choice). -/
-def NatP (_p : ℕ) : Type := ℕ
-
-noncomputable instance : PseudoMetricSpace (NatP p) :=
-  PseudoMetricSpace.induced (fun n : ℕ => (n : ℤ_[p])) inferInstance
-
-/-- The inclusion `ℕ → ℤ_p`, on the named points. -/
-noncomputable def natEmb : NatP p → ℤ_[p] := fun n : ℕ => (n : ℤ_[p])
 
 /-- The Kummer values as a function on `ℕ ⊆ ℤ_p`. -/
 noncomputable def onNat (n : NatP p) : ℚ_[p] :=
@@ -73,12 +59,6 @@ variable {p i}
 
 lemma onNat_eq (n : ℕ) : onNat p i (show NatP p from n) = (zetaReg p (weight p i n) : ℚ_[p]) :=
   rfl
-
-lemma uniformInducing_val : IsUniformInducing (natEmb p) :=
-  isUniformInducing_iff_uniformSpace.2 rfl
-
-lemma denseRange_val : DenseRange (natEmb p) :=
-  PadicInt.denseRange_natCast
 
 /-- **Kummer = uniform continuity.** -/
 theorem uniformContinuous_onNat (hi : Admissible p i) : UniformContinuous (onNat p i) := by

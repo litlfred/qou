@@ -83,7 +83,7 @@ def baryon_mass (q : ℝ) (hq : q > 1) : ℝ :=
     as an explicit hypothesis to remain `theorem`/`proposition` per
     AGENTS.md §3b-cond.
 
-    Ref: [leitner2026] Ch. 6 §3, conj:borromean-quark -/
+    Ref: [leitner2026] Ch. 6 §3, def:borromean-quark -/
 class BorromeanQuark where
   /-- The baryon mass functional (depends on q). -/
   bare_mass : ℝ → ℝ
@@ -135,7 +135,7 @@ theorem baryon_mass_from_volume [inst : BorromeanQuark]
     inhabit `BorromeanBaryon` and have the expected charge sums.
     Discharged by exhibiting `proton_partition` and `neutron_partition`
     as the canonical witnesses. -/
--- Ref: [leitner2026] Ch. 6 §3, conj:borromean-quark
+-- Ref: [leitner2026] Ch. 6 §3, def:borromean-quark
 instance canonical : BorromeanQuark where
   bare_mass := fun q => borromean_volume / (1 - 1/q)^2
   volume_calibrates_mass := fun _ _ => rfl

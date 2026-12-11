@@ -159,7 +159,7 @@ theorem gA_of_ratio [c : SharedSpinIsospinElement R] (h6 : IsUnit (6 : R)) :
 
 section LargeNcBand
 
-variable (K : Type*) [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable (K : Type*) [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- **Conjecture (open, no instance).** The two spin-isospin elements used in the corpus,
 `G_mag` (the magnetic row) and `G_ax` (the axial row), agree within the large-`N_c`

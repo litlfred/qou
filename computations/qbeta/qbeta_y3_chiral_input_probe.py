@@ -9,8 +9,9 @@ CODATA values enter only the comparison lines.  Probe only: writes no witness.
 """
 import sympy as sp
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 
-mp.mp.dps = 40
+set_compute_dps(40)
 checks = []
 q = sp.symbols("q", positive=True)
 br = lambda n: (q**n - q**-n)/(q - q**-1)
@@ -44,7 +45,7 @@ checks.append(("C2 keeps y111 = 0", twisted(1)["111"] == 0))
 
 from qou_substrate.constants import q_at  # noqa: E402
 q0 = mp.mpf(str(q_at()))
-me = mp.mpf("0.51099895069"); Qc = mp.mpf("0.78233341")   # comparison only
+me = mp.mpf("0.51099895069"); Qc = mp.mpf(str(__import__("codata_constants").Q_BETA_MEV))   # comparison only
 hn = q0 - 1/q0; b2 = q0 + 1/q0
 E0 = me/(q0*(q0 - 1)); E0t = E0/(1 - ((q0 - 1)/q0)**2)
 pref = hn*b2/2

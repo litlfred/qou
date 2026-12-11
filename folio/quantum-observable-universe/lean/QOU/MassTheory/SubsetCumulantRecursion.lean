@@ -60,7 +60,7 @@ variable {ι : Type*} [DecidableEq ι] {R : Type*} [CommRing R]
 
 /-- Möbius cumulants of a set function, by the recursion the probes run:
 `cum L S = L S − Σ_{T ⊊ S} cum L T`. -/
-noncomputable def cum (L : Finset ι → R) (S : Finset ι) : R :=
+def cum (L : Finset ι → R) (S : Finset ι) : R :=
   L S - ∑ T ∈ (S.powerset.erase S).attach, cum L T.1
 termination_by S.card
 decreasing_by
@@ -85,7 +85,7 @@ theorem sum_powerset_cum (L : Finset ι → R) (S : Finset ι) :
 /-! ### The size-only (`c_k`) recursion -/
 
 /-- The scalar recursion for an exchangeable system: `c_k = f_k − Σ_{j<k} C(k,j) c_j`. -/
-noncomputable def sizeCum (f : ℕ → R) (k : ℕ) : R :=
+def sizeCum (f : ℕ → R) (k : ℕ) : R :=
   f k - ∑ j ∈ (Finset.range k).attach, (k.choose j.1 : R) * sizeCum f j.1
 termination_by k
 decreasing_by exact Finset.mem_range.mp j.2

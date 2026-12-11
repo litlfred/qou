@@ -1,5 +1,4 @@
-import QOU.Transcendental.BraidKnotOctonion.KashaevSharpBand
-import QOU.Transcendental.MassTheory.Fig8SmallStatements
+import QOU.Transcendental.MassTheory.Fig8FailureRestatements.GrowthOfRationalVol
 
 /-!
 # What a relation between `π` and `Vol(4₁)` would force on the folded-tetrahedra tower
@@ -27,39 +26,15 @@ nothing here proves one fails. The point is that each open rung is now a stateme
 exponential growth of a sequence of cyclotomic integers, with an explicit error at every
 level.
 
-Archimedean step: T2 growth_of_linear_relation
+The earlier steps of this file are a chain of modules under `Fig8FailureRestatements/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T1 exists_linear_relation_of_not_linIndep
 -/
 
 namespace QOU.Archimedean.Fig8Motive
 
 open Real QOU.Knot.FigureEightVolume
-
-/-- **A linear relation becomes a circle-only growth rate.** If `a + bπ + c·Vol(4₁) = 0` with
-`c ≠ 0`, then for every `N ≥ 36` the folded tower `log J_N` sits within the sharp band of
-`N·(−(a + bπ)/c)/(2π)`. -/
-theorem growth_of_linear_relation {a b c : ℚ} (hc : c ≠ 0)
-    (hrel : (a : ℝ) + (b : ℝ) * π + (c : ℝ) * VOL_4_1 = 0) {N : ℕ} (hN : 36 ≤ N) :
-    bandCentre N - bandPeakErr N + Real.log (bandLowerIndex N) - 1
-        ≤ Real.log (kashaev N) - (N : ℝ) * (-((a : ℝ) + (b : ℝ) * π) / (c : ℝ)) / (2 * π)
-      ∧ Real.log (kashaev N) - (N : ℝ) * (-((a : ℝ) + (b : ℝ) * π) / (c : ℝ)) / (2 * π)
-        ≤ bandCentre N + bandPeakErr N
-            + Real.log (kashaevUpperConst N (bandUpperSplit N)) := by
-  have hc' : (c : ℝ) ≠ 0 := by exact_mod_cast hc
-  have hV : VOL_4_1 = -((a : ℝ) + (b : ℝ) * π) / (c : ℝ) := by
-    field_simp
-    linear_combination hrel
-  rw [← hV]
-  exact log_kashaev_sub_vol_band hN
-
-/-- **A rational volume becomes a rational multiple of `1/π` as growth rate.** -/
-theorem growth_of_rational_vol {r : ℚ} (hr : VOL_4_1 = (r : ℝ)) {N : ℕ} (hN : 36 ≤ N) :
-    bandCentre N - bandPeakErr N + Real.log (bandLowerIndex N) - 1
-        ≤ Real.log (kashaev N) - (N : ℝ) * (r : ℝ) / (2 * π)
-      ∧ Real.log (kashaev N) - (N : ℝ) * (r : ℝ) / (2 * π)
-        ≤ bandCentre N + bandPeakErr N
-            + Real.log (kashaevUpperConst N (bandUpperSplit N)) := by
-  rw [← hr]
-  exact log_kashaev_sub_vol_band hN
 
 /-- A failure of the linear rung is exactly such a relation with `c ≠ 0` or a relation
 `a + bπ = 0` with `(a, b) ≠ 0`; the latter is excluded once `π` is irrational. So a failure of

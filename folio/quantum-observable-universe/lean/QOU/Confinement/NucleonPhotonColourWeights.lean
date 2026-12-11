@@ -35,7 +35,7 @@ Coordinates are those of `QOU.QuarkState.pairNFChiral_eq`: basis
   can tell them apart. This is definitional and is stated only to name it.
 * **The scored two-term term is zero for every element, not only for `V³`**
   (`allPairs_connected_zero_P`, `allPairs_connected_zero_N`): `Q₁₂ + Q₂₃ + Q₁₃` is the
-  scalar `0` on `W_p` and `−1/3` on `W_n` (`NucleonWeightSpaceTwoTerm.QPairP_eq_sum`,
+  scalar `0` on `W_p` and `−3` on `W_n` in ninth-units (`−1/3` in charge units) (`NucleonWeightSpaceTwoTerm.QPairP_eq_sum`,
   `QPairN_eq_sum`), so its connected part vanishes on every matrix.
 
 Base ring (§7c): generic `[CommRing R]` for the NF statements; `[Field R]` where the
@@ -193,19 +193,19 @@ theorem allPairs_connected_zero_P (M : Matrix (Fin 3) (Fin 3) K) :
     trace ((Q12p + Q23p + Q13p) * M) = 0 := by
   rw [QPairP_eq_sum]; simp [QPairP]
 
-/-- **Scored two-term term, neutron: the all-pairs insertion is the scalar `−1/3`, so its
-connected part `tr(Q_pair M) + tr(M)/3` is zero for every matrix.** -/
-theorem allPairs_connected_zero_N (h3 : (3 : K) ≠ 0) (M : Matrix (Fin 3) (Fin 3) K) :
-    trace ((Q12n + Q23n + Q13n) * M) + trace M / 3 = 0 := by
-  rw [QPairN_eq_sum h3]; simp [QPairN, Matrix.trace_smul]
-  field_simp; ring
+/-- **Scored two-term term, neutron: the all-pairs insertion is the scalar `−3` (ninth-units;
+`−1/3` in charge units), so its connected part `tr(Q_pair M) + 3 tr(M)` is zero for every
+matrix.** -/
+theorem allPairs_connected_zero_N (M : Matrix (Fin 3) (Fin 3) K) :
+    trace ((Q12n + Q23n + Q13n) * M) + 3 * trace M = 0 := by
+  rw [QPairN_eq_sum]; simp [QPairN, Matrix.trace_smul]
 
 /-- In particular for every photon-pair element, at any colour weights. -/
-theorem allPairs_connected_zero_pair (h3 : (3 : K) ≠ 0) (q a0 a1 a2 b0 b1 b2 : K) :
+theorem allPairs_connected_zero_pair (q a0 a1 a2 b0 b1 b2 : K) :
     trace ((Q12p + Q23p + Q13p) * nfP q (pairNFChiral (q - q⁻¹) a0 a1 a2 b0 b1 b2)) = 0 ∧
     trace ((Q12n + Q23n + Q13n) * nfN q (pairNFChiral (q - q⁻¹) a0 a1 a2 b0 b1 b2)) +
-      trace (nfN q (pairNFChiral (q - q⁻¹) a0 a1 a2 b0 b1 b2)) / 3 = 0 :=
-  ⟨allPairs_connected_zero_P _, allPairs_connected_zero_N h3 _⟩
+      3 * trace (nfN q (pairNFChiral (q - q⁻¹) a0 a1 a2 b0 b1 b2)) = 0 :=
+  ⟨allPairs_connected_zero_P _, allPairs_connected_zero_N _⟩
 
 end WeightSpace
 

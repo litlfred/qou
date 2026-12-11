@@ -31,7 +31,7 @@
     "spectral-sequence",
     "narrative-replacement"
   ],
-  "leanRef": "qou:QOU.BraidKnot.GradedMarkovTraceFromGSFiltration.gradedTrace_exists_unique",
+  "leanRef": "qou:QOU.BraidKnot.graded_trace_descent",
   "text": "graded-markov-trace-from-gs-filtration.md",
   "provenance": "authored"
 }

@@ -1,7 +1,8 @@
 # Probe (not a proof): per-level band of KashaevLevelCut.lean vs the exact 4_1 Kashaev sum.
 # Also reports J_N / (3^{-1/4} N^{3/2} e^{N Vol/2pi}) - 1 (Andersen-Hansen model). Needs mpmath.
 from mpmath import mp, mpf, sin, log, pi, clsin, sqrt, exp
-mp.dps=60
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(60)
 VOL=2*clsin(2,pi/3)
 def J(N):
     s=mpf(0); g=mpf(1)

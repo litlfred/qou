@@ -10,58 +10,58 @@
  "data": {
   "binding_column": "B_pred_MeV",
   "n_transitions": 1009,
-  "dQn_MeV": "-0.456896071265",
-  "M1_median_rel_total": "1.66777",
-  "M2_median_rel_binding_only": "1.56354",
-  "M3_median_rel_neutron_only": "0.108058",
-  "M4_share_qn": "0.00225324",
-  "M4_share_dB": "0.91716",
-  "M4_share_cross": "0.0805871",
-  "rms_dDB_MeV": "9.2179862",
+  "dQn_MeV": "-0.432451025067",
+  "M1_median_rel_total": "1.29463",
+  "M2_median_rel_binding_only": "1.2141",
+  "M3_median_rel_neutron_only": "0.102277",
+  "M4_share_qn": "0.00322496",
+  "M4_share_dB": "0.909891",
+  "M4_share_cross": "0.0868844",
+  "rms_dDB_MeV": "7.2638928",
   "frame_check_max_abs_MeV": "3.95e-5",
   "scored": {
-   "exothermic": 228,
-   "mean_abs_rel_err": "6.10748327028",
-   "median_abs_rel_err": "1.66777270944"
+   "exothermic": 417,
+   "mean_abs_rel_err": "4.04956200081",
+   "median_abs_rel_err": "1.29463449543"
   },
   "by_band": {
    "1-19": {
     "n": 37,
-    "median_rel_total": "0.7617",
-    "median_rel_binding_only": "0.73957",
-    "rms_dDB": "12.7417",
-    "mean_dDB": "-11.324"
+    "median_rel_total": "0.6632",
+    "median_rel_binding_only": "0.64205",
+    "rms_dDB": "11.4272",
+    "mean_dDB": "-9.68267"
    },
    "20-59": {
     "n": 180,
-    "median_rel_total": "0.87576",
-    "median_rel_binding_only": "0.83834",
-    "rms_dDB": "9.52675",
-    "mean_dDB": "-7.60325"
+    "median_rel_total": "0.81981",
+    "median_rel_binding_only": "0.78956",
+    "rms_dDB": "8.56007",
+    "mean_dDB": "-6.29268"
    },
    "60-149": {
     "n": 493,
-    "median_rel_total": "1.5309",
-    "median_rel_binding_only": "1.4486",
-    "rms_dDB": "8.44223",
-    "mean_dDB": "-7.60434"
+    "median_rel_total": "1.1906",
+    "median_rel_binding_only": "1.1022",
+    "rms_dDB": "6.62948",
+    "mean_dDB": "-5.57021"
    },
    "150-399": {
     "n": 299,
-    "median_rel_total": "4.3776",
-    "median_rel_binding_only": "4.2262",
-    "rms_dDB": "9.72114",
-    "mean_dDB": "-9.05503"
+    "median_rel_total": "3.1481",
+    "median_rel_binding_only": "2.9702",
+    "rms_dDB": "6.73202",
+    "mean_dDB": "-5.48749"
    }
   },
   "M5_n_with_corpus_coulomb": 1009,
   "M6_diag_coeffs": {
-   "asym": "14.129",
-   "pairing": "-9.14334",
-   "coulomb": "0.0114809",
-   "const": "3.06455"
+   "asym": "13.8725",
+   "pairing": "-8.03353",
+   "coulomb": "0.11293",
+   "const": "3.32857"
   },
-  "M6_rms_after_shapes_MeV": "2.95611",
-  "M6_median_rel_after_shapes_with_Qn_exp": "0.42522"
+  "M6_rms_after_shapes_MeV": "3.10308",
+  "M6_median_rel_after_shapes_with_Qn_exp": "0.49595"
  }
 }

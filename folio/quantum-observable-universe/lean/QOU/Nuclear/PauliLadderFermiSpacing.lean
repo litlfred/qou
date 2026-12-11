@@ -74,29 +74,27 @@ theorem ladderShift_isobar_diff (d : R) (N Z : ℕ) :
   ring
 
 /-- **Conjecture (no instance).** The single-species Pauli ladder of a nucleus with mass number
-`A` has spacing `d_A` with `3·A·d_A = 8·ε`, for one Fermi energy `ε` common to all nuclei, and the
-binding missing from the bond network is the two-species ladder energy `ladderShift d_A N Z`.
-The paper reads `ε` as the Fermi energy of a gas at the corpus radius-law density
-(`conj:pauli-ladder-fermi-spacing`); both that density and the Fermi-gas level spacing are
-Readings, not derivations. -/
-class FermiSpacing (R : Type*) [CommRing R] where
-  /-- the Fermi energy common to all nuclei -/
-  epsF : R
-  /-- the ladder spacing at mass number `A` -/
-  spacing : ℕ → R
+`A` has spacing `spacing A` with `3·A·d_A = 8·ε`, for one Fermi energy `epsF` common to all nuclei,
+and the binding `correction N Z` missing from the bond network is the two-species ladder energy
+`ladderShift d_A N Z`. The paper reads `ε` as the Fermi energy of a gas at the corpus radius-law
+density (`conj:pauli-ladder-fermi-spacing`); that density is a Reading. The spacing law itself is
+the three-dimensional Weyl count (`QOU.Nuclear.FermiSpacingFromWeylCount.spacing_of_weyl`).
+`epsF`, `spacing` and `correction` are parameters, so an instance is a claim about them, not a
+choice of them (2026-12-07, issue #12798). -/
+class FermiSpacing (R : Type*) [CommRing R] (epsF : R) (spacing : ℕ → R)
+    (correction : ℕ → ℕ → R) : Prop where
   /-- Fermi-gas spacing: `3·A·d_A = 8·ε` -/
   spacing_eq : ∀ A : ℕ, spacing A * (3 * (A : R)) = 8 * epsF
-  /-- the conditional binding correction (subtracted from the production binding) -/
-  correction : ℕ → ℕ → R
   /-- the missing binding is the two-species ladder energy at that spacing -/
   correction_eq : ∀ N Z : ℕ, correction N Z = ladderShift (spacing (N + Z)) N Z
 
 /-- Under the conjecture, on even-even nuclei the correction is `ε·(N − Z)²/(3A)`: the asymmetry
 coefficient is `ε/3`. -/
-theorem asymmetry_coefficient (h2 : IsUnit (2 : R)) [h : FermiSpacing R] (a b : ℕ)
+theorem asymmetry_coefficient {epsF : R} {spacing : ℕ → R} {correction : ℕ → ℕ → R}
+    (h2 : IsUnit (2 : R)) [h : FermiSpacing R epsF spacing correction] (a b : ℕ)
     (_hA : 0 < a + b) :
-    h.correction (2 * a) (2 * b) * (3 * ((2 * a + 2 * b : ℕ) : R)) =
-      h.epsF * ((2 * a : ℕ) - (2 * b : ℕ) : R) ^ 2 := by
+    correction (2 * a) (2 * b) * (3 * ((2 * a + 2 * b : ℕ) : R)) =
+      epsF * ((2 * a : ℕ) - (2 * b : ℕ) : R) ^ 2 := by
   rw [h.correction_eq]
   have hs := h.spacing_eq (2 * a + 2 * b)
   have h4 : IsUnit (4 : R) := by
@@ -105,15 +103,15 @@ theorem asymmetry_coefficient (h2 : IsUnit (2 : R)) [h : FermiSpacing R] (a b : 
   have h8 : IsUnit (8 : R) := by
     have : (8 : R) = 2 ^ 3 := by norm_num
     rw [this]; exact h2.pow 3
-  have he := ladderShift_even_even h4 (h.spacing (2 * a + 2 * b)) a b
+  have he := ladderShift_even_even h4 (spacing (2 * a + 2 * b)) a b
   apply h8.mul_left_cancel
-  calc 8 * (ladderShift (h.spacing (2 * a + 2 * b)) (2 * a) (2 * b) * (3 * ((2 * a + 2 * b : ℕ) : R)))
-        = (8 * ladderShift (h.spacing (2 * a + 2 * b)) (2 * a) (2 * b)) *
+  calc 8 * (ladderShift (spacing (2 * a + 2 * b)) (2 * a) (2 * b) * (3 * ((2 * a + 2 * b : ℕ) : R)))
+        = (8 * ladderShift (spacing (2 * a + 2 * b)) (2 * a) (2 * b)) *
             (3 * ((2 * a + 2 * b : ℕ) : R)) := by ring
-    _ = h.spacing (2 * a + 2 * b) * ((2 * a : ℕ) - (2 * b : ℕ) : R) ^ 2 *
+    _ = spacing (2 * a + 2 * b) * ((2 * a : ℕ) - (2 * b : ℕ) : R) ^ 2 *
             (3 * ((2 * a + 2 * b : ℕ) : R)) := by rw [he]
-    _ = (h.spacing (2 * a + 2 * b) * (3 * ((2 * a + 2 * b : ℕ) : R))) *
+    _ = (spacing (2 * a + 2 * b) * (3 * ((2 * a + 2 * b : ℕ) : R))) *
             ((2 * a : ℕ) - (2 * b : ℕ) : R) ^ 2 := by ring
-    _ = 8 * (h.epsF * ((2 * a : ℕ) - (2 * b : ℕ) : R) ^ 2) := by rw [hs]; ring
+    _ = 8 * (epsF * ((2 * a : ℕ) - (2 * b : ℕ) : R) ^ 2) := by rw [hs]; ring
 
 end QOU.Nuclear.PauliLadderFermiSpacing

@@ -15,7 +15,8 @@
   "title": "Obstruction to self-intersection",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-mobius-energy",
-    "papers/quantum-observable-universe/blocks/rem-r-matrix-braiding"
+    "papers/quantum-observable-universe/blocks/rem-r-matrix-braiding",
+    "papers/quantum-observable-universe/blocks/lem-nsi-q-deformed-kernel"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-non-self-intersection"
@@ -26,7 +27,7 @@
     "non-cocommutativity",
     "knot-energy"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.non_self_intersection",
+  "leanRef": "qou:QOU.BraidsAndKnots.non_self_intersection_of_divergent_bound",
   "text": "non-self-intersection.md",
   "provenance": "authored"
 }

@@ -18,10 +18,11 @@ sys.path.insert(0, str(REPO / "tools/qou-substrate/python"))
 sys.path.insert(0, str(REPO / "computations"))
 sys.path.insert(0, str(REPO / "computations/substrate"))
 import mpmath as mp  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from mpmath import mpf  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 
-mp.mp.dps = 30
+set_compute_dps(30)
 Q0 = mpf(Q_50_DIGIT_STR)
 e12 = json.loads((HERE / "coulomb-graph-pauli.witness.json").read_text())["data"]
 ZA = {r["pair"]: r["A"] for r in e12["absolute_rows"]}

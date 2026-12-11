@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "125448cd026c",
+          "ts": "7fb8e57f2bc1",
+          "lean": "55786c8a193e",
+          "lean_statement": "cf21a1ffe0e7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:mass-theory-qz-drain-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:37:13.896Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "notes": "Agree, with the scope the narrative itself states. 4_1: kashaev N is the real part of the Habiro element figureEight at zeta_N, kashaev_eq_sum gives the positive product sum (the algebraic part), and kashaev_saddle_volume (the lean.ref) gives (2 pi/N) log kashaev N -> VOL_4_1 = 2 Cl_2(pi/3) via the Riemann-sum/Clausen squeeze (the analytic part). B_3: tendsto_two_pi_log_borromeanKashaev and tendsto_log_borromeanKashaev_vol in BorromeanVolume.lean give the limit 8 Cl_2(pi/2) for the explicit positive sum. Both files sorry-free (the word occurs only in comments). As the narrative says, equality of these sums with the coloured Jones values (Habiro's cyclotomic expansion) is cited, and Vol is identified with the Clausen values by definition. Suggestion: add a capstone conjunction of the two limits and point lean.ref at it, since the ref names only the 4_1 half."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:37:13.896Z"
+}

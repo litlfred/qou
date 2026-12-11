@@ -1,0 +1,45 @@
+{
+ "generating (2,4,5) triples in S5 (position order 2,4,5)": 120,
+ "orbit size": 720,
+ "orbit position-order patterns": {
+  "(4, 5, 2)": 120,
+  "(5, 4, 2)": 120,
+  "(5, 2, 4)": 120,
+  "(2, 5, 4)": 120,
+  "(4, 2, 5)": 120,
+  "(2, 4, 5)": 120
+ },
+ "braid relation holds on orbit": true,
+ "orbit modulo simultaneous conjugation": 6,
+ "words": {
+  "e = s0 s1 s0": {
+   "cycle_type": {
+    "2": 360
+   },
+   "fixed": 0
+  },
+  "mu = s0^4 s1^-1": {
+   "cycle_type": {
+    "8": 30,
+    "10": 24,
+    "12": 20
+   },
+   "fixed": 0
+  },
+  "tau candidate s0^6 s1^-1": {
+   "cycle_type": {
+    "2": 120,
+    "10": 48
+   },
+   "fixed": 0
+  },
+  "(s0 s1)^3 (full twist)": {
+   "cycle_type": {
+    "1": 720
+   },
+   "fixed": 720
+  }
+ },
+ "q0Anchor": "independent",
+ "q0AnchorReason": "finite permutation-group computation on Bring's dessin (S5 monodromy); no q is involved"
+}

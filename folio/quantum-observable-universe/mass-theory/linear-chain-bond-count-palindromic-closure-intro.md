@@ -1,0 +1,3 @@
+Counting nearest-neighbor links along an open chain of $n$ baryonic slots yields the exact bond multiplicity $M_n = n - 1$, fixing the leading combinatorial slope of light-isotope binding without adjustable weights. At four strands, the Milnor triple-linking invariant activates an additional tetrahedral $\alpha$-cluster gate absent from two- and three-body systems.
+
+Summing balanced quantum dimensions across involutive tableaux produces generating polynomials $C_n(q)$ that are simultaneously palindromic and bar-even in $q + q^{-1}$. When the per-term mass tower converges on each fixed partition sector, those palindromic recurrences close the multi-baryon binding sum conditionally in closed algebraic form.

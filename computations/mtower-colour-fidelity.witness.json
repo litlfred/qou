@@ -1,8 +1,8 @@
 {
   "engine": "mpmath+python-flint-arb",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-04T23:54:12.755982+00:00",
-  "commitSha": "eaacf5268a88f24e2e64811d330cef3af3d0a7f0",
+  "computedAt": "2026-12-05T21:53:54.380106+00:00",
+  "commitSha": "aded60e239ff78870657ab551c4e53b7938a38f9",
   "assertions": [
     {
       "name": "fusion_engine_matches_f6b_k_le_3",
@@ -22,7 +22,7 @@
     },
     {
       "name": "f_equals_production_li2q",
-      "computed": "7.9297e-86",
+      "computed": "1.8412e-86",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-40",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 8,
+  "durationMs": 10,
   "computation": "mtower-colour-fidelity",
   "scriptFile": "mtower_colour_fidelity.py",
-  "scriptHash": "e6b555831c03",
-  "scriptCommitSha": "be6747ee3a5f5dc197753e3c8668b89e2264e47d",
+  "scriptHash": "252bf56ec947",
+  "scriptCommitSha": "054233e6fa29d14ced196a340ea3a06537fd580f",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -60,10 +60,9 @@
   },
   "invocation": {
     "argv": [
-      "computations/mtower_colour_fidelity.py",
-      "20"
+      "computations/mtower_colour_fidelity.py"
     ],
-    "reproduce": "python3 -u computations/mtower_colour_fidelity.py 20"
+    "reproduce": "python3 -u computations/mtower_colour_fidelity.py"
   },
   "description": "PROVISIONAL derived colour-fidelity mass tower (owner 2026-11-30): M_S(W) = Sum_k tau(P_k) (f(1/R^_k) - f(1)), R^_k = [k+1]^n J_k(E_Z(W)^dag E_Z(W))/J_k(W)^2 with E_Z the conjugation average onto the centre (owner 2026-12-04; CHART=centre), f = -Li_2^q(-.), vacuum form S (owner 2026-12-01); B = M(free) - M(bound) over the gamma-gamma V^3 bond pieces, cells P and G; truncated at K with the Lean tail bound f(1) T(K) (F8). No fitting.",
   "auditOnly": "docs/audits/2026-11-30-mtower-colour-fidelity-production.md",
@@ -1371,7 +1370,7 @@
     "cross_checks": {
       "fusion_vs_f6b_max_rel_dev_k_le_3": "1.1845e-70",
       "arb_max_rel_radius": "5.4336e-57",
-      "f_vs_production_li2q_max_abs_dev": "7.9297e-86"
+      "f_vs_production_li2q_max_abs_dev": "1.8412e-86"
     }
   },
   "q0Anchor": "proton",

@@ -7,6 +7,7 @@ export default proposition({
     validation: "not_checked",
   },
   uses: ["def:local-shadow-ordering"],
+  proofs: ["prf:shadow-price-continuity"],
   tags: [
     "shadow-price",
     "continuity",

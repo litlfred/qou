@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidKnotOctonion.CechNerveTetrahedron
+import QOU.Core.Cech.SplitCore
 
 /-!
 # Čech 2-cochains on a cover with connected intersections are nerve values
@@ -40,11 +41,6 @@ open CechGerbe
 
 variable {X : Type} [TopologicalSpace X] {G : Type} [TopologicalSpace G] [CommGroup G]
   [IsTopologicalGroup G] [DiscreteTopology G]
-
-/-- An open family whose pairwise and triple intersections are preconnected. -/
-structure ConnFamily {ι : Type} (U : ι → Opens X) : Prop where
-  pre3 : ∀ i j k, IsPreconnected ((U i ⊓ U j ⊓ U k : Opens X) : Set X)
-  pre2 : ∀ i j, IsPreconnected ((U i ⊓ U j : Opens X) : Set X)
 
 variable {ι : Type} {U : ι → Opens X}
 

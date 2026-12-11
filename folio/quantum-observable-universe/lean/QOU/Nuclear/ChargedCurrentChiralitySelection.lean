@@ -40,7 +40,7 @@ and fields (§7c: zero `ℝ`, zero empirical literals, zero `sorry`):
    - Under derived `[2]_q⁻³ K^{⊗3}` quantum-trace weighting, covariant `Q_pair` has identically
      vanishing `k ≥ 1` connected jet (`qTraceDiff_allPairs_connected_eq_zero`), while adjacent
      `Q₁₂ + Q₂₃` has exact `O((q - 1)⁴)` connected `Ppos` jet
-     `(q - 1)⁴(q + 1)⁴(q² + 2)(2q⁴ + 1) / (9 q⁴ (q² + 1)³)` (`qTraceDiff_adj_connected_eq`).
+     `(q - 1)⁴(q + 1)⁴(q² + 2)(2q⁴ + 1) / (q⁴ (q² + 1)³)` in ninth-units (`qTraceDiff_adj_connected_eq`).
    - Contrasts the negative `SU(6)` pointlike nucleon dipole difference `(-2/3)² - 1 = -5/9` with the
      positive `SU(6)` `56`-plet constituent Breit–Fermi hyperfine difference `(-1) - (-4/3) = +1/3`,
      exact opposite of static electric `Q_pair(n - p) = -1/3` (`breitFermi_add_static_QPair_eq_zero`).
@@ -325,7 +325,7 @@ private theorem trace_leftCartanP_V3_nf (q d₀ d₁ : F) (hq : q ≠ 0) :
       nfBorCs0 q * (q * d₀ + (q - q⁻¹) * d₁) +
       nfBorCs1 q * ((q - q⁻¹) * d₀ + q * d₁) +
       (nfBorCLplus q + nfBorCLminus q) * (q * (q - q⁻¹) * d₁) := by
-  rw [borromeanV3A_nf_expansion q hq]
+  rw [borromeanV3A_nf_expansion q hq.isUnit]
   simp [leftCartanP, A₁, A₂, mul_add, Matrix.trace_fin_three]
   ring
 
@@ -335,7 +335,7 @@ private theorem trace_leftCartanN_V3_nf (q d₀ d₁ : F) (hq : q ≠ 0) :
       nfBorCs0 q * ((q - q⁻¹) * d₁ + q * d₁) +
       nfBorCs1 q * (q * d₀ + (q - q⁻¹) * d₁) +
       (nfBorCLplus q + nfBorCLminus q) * (q * (q - q⁻¹) * d₁) := by
-  rw [borromeanV3B_nf_expansion q hq]
+  rw [borromeanV3B_nf_expansion q hq.isUnit]
   simp [leftCartanN, B₁, B₂, mul_add, Matrix.trace_fin_three]
   ring
 
@@ -351,6 +351,7 @@ theorem f2SignedBareNeg_eq (q : F) (hq : q ≠ 0) (hq1 : q - 1 ≠ 0)
     trace_leftCartanP_V3_nf q (bareNegD0 q) (bareNegD1 q) hq]
   unfold e0FullOverMe f2SignedBareNeg bareNegD0 bareNegD1
     nfBorC1 nfBorCs0 nfBorCs1 nfBorCLplus nfBorCLminus
+  simp only [Ring.inverse_eq_inv']
   simp only [qd2_eq]
   have hd : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
   have ht : 1 - (1 - q⁻¹) ^ 2 = (2 * q - 1) / q ^ 2 := by field_simp; ring
@@ -382,6 +383,7 @@ theorem f2SignedPairStdNeg_eq (q : F) (hq : q ≠ 0) (hq1 : q - 1 ≠ 0)
     trace_leftCartanP_V3_nf q (pairStdNegD0 q) (pairStdNegD1 q) hq]
   unfold e0FullOverMe f2SignedPairStdNeg pairStdNegD0 pairStdNegD1
     nfBorC1 nfBorCs0 nfBorCs1 nfBorCLplus nfBorCLminus
+  simp only [Ring.inverse_eq_inv']
   simp only [qd2_eq]
   have hd : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
   have ht : 1 - (1 - q⁻¹) ^ 2 = (2 * q - 1) / q ^ 2 := by field_simp; ring
@@ -438,8 +440,8 @@ def qTraceDiffV3 (q : F) (Xp Xn : Matrix (Fin 3) (Fin 3) F) : F :=
 
 /-- **Covariant all-pairs `Q_pair` has identically zero `k ≥ 1` `Ppos` connected jet on `V³`.** -/
 theorem qTraceDiff_allPairs_connected_eq_zero (q : F) :
-    qTraceDiffV3 q QPairP (QPairN - (-1 / 3 : F) • (1 : Matrix (Fin 3) (Fin 3) F)) = 0 := by
-  have hzeroN : (QPairN : Matrix (Fin 3) (Fin 3) F) - (-1 / 3 : F) • 1 = 0 := by
+    qTraceDiffV3 q QPairP (QPairN - (-3 : F) • (1 : Matrix (Fin 3) (Fin 3) F)) = 0 := by
+  have hzeroN : (QPairN : Matrix (Fin 3) (Fin 3) F) - (-3 : F) • 1 = 0 := by
     ext i j; fin_cases i <;> fin_cases j <;> simp [QPairN]
   have hzeroP : (QPairP : Matrix (Fin 3) (Fin 3) F) = 0 := rfl
   unfold qTraceDiffV3
@@ -448,26 +450,25 @@ theorem qTraceDiff_allPairs_connected_eq_zero (q : F) :
 
 /-- **Adjacent `Q₁₂ + Q₂₃` connected `k = 4` `Ppos` transient jet closed form:**
 under derived `[2]_q⁻³ K^{⊗3}` quantum-trace weighting, subtracting the `k = 0` static scalar
-`(-2/9) I₃` on `W_n` yields `(q - 1)⁴(q + 1)⁴(q² + 2)(2q⁴ + 1) / (9 q⁴ (q² + 1)³)`. -/
-theorem qTraceDiff_adj_connected_eq (q : F) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
-    (h3 : (3 : F) ≠ 0) :
+`-2 I₃` on `W_n` (ninth-units; `(-2/9) I₃` in charge units) yields
+`(q - 1)⁴(q + 1)⁴(q² + 2)(2q⁴ + 1) / (q⁴ (q² + 1)³)`. -/
+theorem qTraceDiff_adj_connected_eq (q : F) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
     qTraceDiffV3 q (Q12p + Q23p)
-        ((Q12n + Q23n) - (-2 / 9 : F) • (1 : Matrix (Fin 3) (Fin 3) F)) =
+        ((Q12n + Q23n) - (-2 : F) • (1 : Matrix (Fin 3) (Fin 3) F)) =
       (q - 1) ^ 4 * (q + 1) ^ 4 * (q ^ 2 + 2) * (2 * q ^ 4 + 1) /
-        (9 * q ^ 4 * (q ^ 2 + 1) ^ 3) := by
-  have h9 : (9 : F) = 3 * 3 := by ring
+        (q ^ 4 * (q ^ 2 + 1) ^ 3) := by
   have hconnN :
-      trace (((Q12n + Q23n) - (-2 / 9 : F) • (1 : Matrix (Fin 3) (Fin 3) F)) * borromeanV3B q) =
-        trace ((Q12n + Q23n) * borromeanV3B q) + (2 / 9 : F) * trace (borromeanV3B q) := by
+      trace (((Q12n + Q23n) - (-2 : F) • (1 : Matrix (Fin 3) (Fin 3) F)) * borromeanV3B q) =
+        trace ((Q12n + Q23n) * borromeanV3B q) + 2 * trace (borromeanV3B q) := by
     rw [Matrix.sub_mul, Matrix.smul_mul, Matrix.one_mul, Matrix.trace_sub, Matrix.trace_smul,
       smul_eq_mul]
     ring
   unfold qTraceDiffV3
-  rw [hconnN, trace_QAdjn_borromeanV3_connected q hq h3, trace_QAdjp_borromeanV3 q hq h3]
-  simp only [qd2_eq]
+  rw [hconnN, trace_QAdjn_borromeanV3_connected q hq.isUnit, trace_QAdjp_borromeanV3 q hq.isUnit]
+  simp only [qd2_eq, Ring.inverse_eq_inv']
   have hd : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
-  rw [hd, h9]
-  field_simp [hq, hq2, h3]
+  rw [hd]
+  field_simp [hq, hq2]
   ring
 
 /-- Pointlike `SU(6)` magnetic dipole squared difference `(μ_n / μ_p)² - 1 = (-2/3)² - 1 = -5/9`. -/

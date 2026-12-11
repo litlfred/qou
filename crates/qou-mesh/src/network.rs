@@ -34,40 +34,102 @@ pub fn current<R: RingScalar>(m: &Mesh<R>, phi: &[R], x: usize, y: usize) -> R {
     m.weight(x, y).mul_val(&phi[x].sub_val(&phi[y]))
 }
 
-/// Invert a square matrix by Gauss–Jordan, choosing a unit pivot in each column.
-fn invert<R: RingScalar>(mut a: Vec<Vec<R>>) -> Option<Vec<Vec<R>>> {
+/// Sequential Schur (Kron) elimination of a square matrix in one order, with the same pivot
+/// rule as Gauss–Jordan: in column `col`, the first row at or below `col` whose entry is a unit.
+///
+/// Eliminating the leading variable replaces the trailing block by its Schur complement
+/// `A22 - A21 A11^-1 A12`; doing so for every column leaves `P A = L U`. From it come, at once:
+/// the inverse `U^-1 L^-1 P` (every Green-function entry) and the determinant
+/// `sign(P) * prod(pivots)`. `None` exactly when Gauss–Jordan with unit pivots would give
+/// `None` (the trailing blocks evolve identically in both).
+fn eliminate<R: RingScalar>(mut a: Vec<Vec<R>>, want_inverse: bool) -> Option<(Option<Vec<Vec<R>>>, R)> {
     let n = a.len();
-    let mut inv: Vec<Vec<R>> = (0..n)
-        .map(|i| (0..n).map(|j| if i == j { R::one() } else { R::zero() }).collect())
-        .collect();
+    let mut perm: Vec<usize> = (0..n).collect();
+    let mut pinvs: Vec<R> = Vec::with_capacity(n);
+    let mut det = R::one();
+    let mut odd = false;
     for col in 0..n {
         let (piv, pinv) = (col..n).find_map(|r| a[r][col].try_inv().map(|u| (r, u)))?;
-        a.swap(col, piv);
-        inv.swap(col, piv);
-        for j in 0..n {
-            a[col][j] = a[col][j].mul_val(&pinv);
-            inv[col][j] = inv[col][j].mul_val(&pinv);
+        if piv != col {
+            a.swap(col, piv);
+            perm.swap(col, piv);
+            odd = !odd;
         }
-        for r in 0..n {
-            if r != col && !a[r][col].is_zero() {
-                let f = a[r][col].clone();
-                for j in 0..n {
-                    let t = f.mul_val(&a[col][j]);
-                    a[r][j] = a[r][j].sub_val(&t);
-                    let t = f.mul_val(&inv[col][j]);
-                    inv[r][j] = inv[r][j].sub_val(&t);
+        det = det.mul_val(&a[col][col]);
+        for r in col + 1..n {
+            if a[r][col].is_zero() {
+                continue;
+            }
+            let f = a[r][col].mul_val(&pinv);
+            for j in col + 1..n {
+                if a[col][j].is_zero() {
+                    continue;
+                }
+                let t = f.mul_val(&a[col][j]);
+                a[r][j] = a[r][j].sub_val(&t);
+            }
+            a[r][col] = f; // multiplier L[r][col]
+        }
+        pinvs.push(pinv);
+    }
+    if odd {
+        det = det.neg_val();
+    }
+    if !want_inverse {
+        return Some((None, det));
+    }
+    // L^-1 (unit lower): Linv[i][j] = -sum_{k=j}^{i-1} L[i][k] Linv[k][j].
+    let mut linv: Vec<Vec<R>> = vec![vec![R::zero(); n]; n];
+    for j in 0..n {
+        linv[j][j] = R::one();
+        for i in j + 1..n {
+            let mut s = R::zero();
+            for k in j..i {
+                if !a[i][k].is_zero() && !linv[k][j].is_zero() {
+                    s = s.add_val(&a[i][k].mul_val(&linv[k][j]));
                 }
             }
+            linv[i][j] = s.neg_val();
         }
     }
-    Some(inv)
+    // U^-1 (upper): Uinv[i][i] = pinv_i, Uinv[i][j] = -pinv_i sum_{k=i+1}^{j} U[i][k] Uinv[k][j].
+    let mut uinv: Vec<Vec<R>> = vec![vec![R::zero(); n]; n];
+    for i in (0..n).rev() {
+        uinv[i][i] = pinvs[i].clone();
+        for j in i + 1..n {
+            let mut s = R::zero();
+            for k in i + 1..=j {
+                if !a[i][k].is_zero() && !uinv[k][j].is_zero() {
+                    s = s.add_val(&a[i][k].mul_val(&uinv[k][j]));
+                }
+            }
+            uinv[i][j] = s.mul_val(&pinvs[i]).neg_val();
+        }
+    }
+    // inv = U^-1 L^-1 P: column perm[k] of inv is column k of M = U^-1 L^-1.
+    let mut inv: Vec<Vec<R>> = vec![vec![R::zero(); n]; n];
+    for i in 0..n {
+        for k in 0..n {
+            let mut s = R::zero();
+            for t in i.max(k)..n {
+                if !uinv[i][t].is_zero() && !linv[t][k].is_zero() {
+                    s = s.add_val(&uinv[i][t].mul_val(&linv[t][k]));
+                }
+            }
+            inv[i][perm[k]] = s;
+        }
+    }
+    Some((Some(inv), det))
 }
 
-/// The Green function grounded at `r`: the inverse of the reduced Laplacian (row and column
-/// `r` removed), extended by zero. `None` when no unit pivot is found.
-///
-/// lean-ref: qou:MathlibExt.Electrical.RNetwork.greenGround computes
-pub fn green_ground<R: RingScalar>(m: &Mesh<R>, r: usize) -> Option<Vec<Vec<R>>> {
+/// The inverse of a square matrix by the same sequential Schur elimination, or `None` when no
+/// unit pivot is found. Used for the screened (shunted) networks of [`crate::aether`].
+pub fn matrix_inverse<R: RingScalar>(a: Vec<Vec<R>>) -> Option<Vec<Vec<R>>> {
+    eliminate(a, true)?.0
+}
+
+/// The reduced Laplacian (row and column `r` removed) and the kept indices.
+fn reduced_laplacian<R: RingScalar>(m: &Mesh<R>, r: usize) -> (Vec<usize>, Vec<Vec<R>>) {
     let n = m.len();
     let keep: Vec<usize> = (0..n).filter(|&i| i != r).collect();
     let red: Vec<Vec<R>> = keep
@@ -84,14 +146,44 @@ pub fn green_ground<R: RingScalar>(m: &Mesh<R>, r: usize) -> Option<Vec<Vec<R>>>
                 .collect()
         })
         .collect();
-    let inv = invert(red)?;
+    (keep, red)
+}
+
+/// The Green function grounded at `r`: the inverse of the reduced Laplacian (row and column
+/// `r` removed), extended by zero. `None` when no unit pivot is found.
+///
+/// Computed by one sequential Schur elimination (see [`green_ground_det`]).
+///
+/// lean-ref: qou:MathlibExt.Electrical.RNetwork.greenGround computes
+pub fn green_ground<R: RingScalar>(m: &Mesh<R>, r: usize) -> Option<Vec<Vec<R>>> {
+    green_ground_det(m, r).map(|(g, _)| g)
+}
+
+/// The grounded Green function together with the determinant of the reduced Laplacian, from
+/// the same elimination. The determinant is the product of the elimination pivots (times the
+/// sign of the row permutation); by the Kirchhoff matrix-tree theorem it is the weighted
+/// spanning-tree count of the network, whichever vertex is grounded.
+pub fn green_ground_det<R: RingScalar>(m: &Mesh<R>, r: usize) -> Option<(Vec<Vec<R>>, R)> {
+    let n = m.len();
+    let (keep, red) = reduced_laplacian(m, r);
+    let (inv, det) = eliminate(red, true)?;
+    let inv = inv?;
     let mut g = vec![vec![R::zero(); n]; n];
     for (i, &x) in keep.iter().enumerate() {
         for (j, &y) in keep.iter().enumerate() {
             g[x][y] = inv[i][j].clone();
         }
     }
-    Some(g)
+    Some((g, det))
+}
+
+/// The weighted spanning-tree count `sum_T prod_{e in T} c(e)` (Kirchhoff's matrix-tree
+/// theorem): the determinant of the Laplacian with vertex `r` removed, as the product of the
+/// Schur pivots. Forward elimination only, about a third of the work of the Green function.
+/// `None` when no unit pivot is found. Self-loops do not enter (they cancel in the Laplacian).
+pub fn spanning_tree_weight<R: RingScalar>(m: &Mesh<R>, r: usize) -> Option<R> {
+    let (_, red) = reduced_laplacian(m, r);
+    eliminate(red, false).map(|(_, d)| d)
 }
 
 /// The potential when a unit current enters at `source` and leaves at the grounded `sink`:
@@ -150,6 +242,35 @@ mod tests {
     use crate::ZMod;
     use num_rational::BigRational;
 
+    /// Reference Gauss–Jordan inverse, kept as the oracle the elimination is tested against.
+    fn invert<R: RingScalar>(mut a: Vec<Vec<R>>) -> Option<Vec<Vec<R>>> {
+        let n = a.len();
+        let mut inv: Vec<Vec<R>> = (0..n)
+            .map(|i| (0..n).map(|j| if i == j { R::one() } else { R::zero() }).collect())
+            .collect();
+        for col in 0..n {
+            let (piv, pinv) = (col..n).find_map(|r| a[r][col].try_inv().map(|u| (r, u)))?;
+            a.swap(col, piv);
+            inv.swap(col, piv);
+            for j in 0..n {
+                a[col][j] = a[col][j].mul_val(&pinv);
+                inv[col][j] = inv[col][j].mul_val(&pinv);
+            }
+            for r in 0..n {
+                if r != col && !a[r][col].is_zero() {
+                    let f = a[r][col].clone();
+                    for j in 0..n {
+                        let t = f.mul_val(&a[col][j]);
+                        a[r][j] = a[r][j].sub_val(&t);
+                        let t = f.mul_val(&inv[col][j]);
+                        inv[r][j] = inv[r][j].sub_val(&t);
+                    }
+                }
+            }
+        }
+        Some(inv)
+    }
+
     fn q(n: i64, d: i64) -> BigRational {
         BigRational::new(n.into(), d.into())
     }
@@ -203,4 +324,142 @@ mod tests {
         }
     }
 
+    /// Weighted spanning-tree count by brute force over edge subsets (tiny graphs).
+    fn brute_trees(n: usize, edges: &[(usize, usize, i64)]) -> i64 {
+        let mut total = 0;
+        for mask in 0u32..(1 << edges.len()) {
+            if mask.count_ones() as usize != n - 1 {
+                continue;
+            }
+            let mut comp: Vec<usize> = (0..n).collect();
+            let mut w = 1;
+            let mut ok = true;
+            for (k, &(a, b, c)) in edges.iter().enumerate() {
+                if mask >> k & 1 == 1 {
+                    let (ca, cb) = (comp[a], comp[b]);
+                    if ca == cb {
+                        ok = false;
+                        break;
+                    }
+                    for x in comp.iter_mut() {
+                        if *x == cb {
+                            *x = ca;
+                        }
+                    }
+                    w *= c;
+                }
+            }
+            if ok {
+                total += w;
+            }
+        }
+        total
+    }
+
+    fn weighted(n: usize, edges: &[(usize, usize, i64)]) -> Mesh<BigRational> {
+        let mut m = Mesh::empty(n);
+        for &(a, b, c) in edges {
+            m.set_edge(a, b, q(c, 1));
+        }
+        m
+    }
+
+    #[test]
+    fn tree_weight_matches_matrix_tree_and_brute_force() {
+        // K4 has 16 spanning trees (Cayley); a weighted graph vs brute force.
+        let k4: Mesh<BigRational> = complete(4, &<BigRational as RingScalar>::one());
+        assert_eq!(spanning_tree_weight(&k4, 0).unwrap(), q(16, 1));
+        let edges = [(0, 1, 2), (1, 2, 3), (2, 3, 5), (3, 0, 7), (0, 2, 11), (1, 3, 13), (3, 4, 17), (4, 0, 19)];
+        let m = weighted(5, &edges);
+        let want = q(brute_trees(5, &edges), 1);
+        for r in 0..5 {
+            assert_eq!(spanning_tree_weight(&m, r).unwrap(), want, "ground {r}");
+            let (g, d) = green_ground_det(&m, r).unwrap();
+            assert_eq!(d, want);
+            assert_eq!(g, green_ground(&m, r).unwrap());
+        }
+    }
+
+    #[test]
+    fn bring_tree_weight_is_grounding_independent() {
+        let m: Mesh<BigRational> = bring_graph(&<BigRational as RingScalar>::one());
+        let d0 = spanning_tree_weight(&m, 0).unwrap();
+        assert!(d0 > q(0, 1));
+        assert_eq!(spanning_tree_weight(&m, 17).unwrap(), d0);
+    }
+
+    #[test]
+    fn elimination_agrees_with_gauss_jordan() {
+        let m: Mesh<BigRational> = bring_graph(&<BigRational as RingScalar>::one());
+        for r in [0usize, 5] {
+            let (keep, red) = reduced_laplacian(&m, r);
+            let inv = invert(red).unwrap();
+            let g = green_ground(&m, r).unwrap();
+            for (i, &x) in keep.iter().enumerate() {
+                for (j, &y) in keep.iter().enumerate() {
+                    assert_eq!(g[x][y], inv[i][j]);
+                }
+            }
+        }
+        // Mod p, where a zero diagonal pivot forces a row swap, and a singular matrix gives None.
+        type F = ZMod<7>;
+        let mut mm: Mesh<F> = Mesh::empty(5);
+        for (a, b, c) in [(0, 1, 3), (1, 2, 4), (2, 3, 2), (3, 4, 5), (4, 0, 1), (1, 3, 6)] {
+            mm.set_edge(a, b, F::new(c));
+        }
+        for r in 0..5 {
+            assert_eq!(green_ground(&mm, r), {
+                let (keep, red2) = reduced_laplacian(&mm, r);
+                invert(red2).map(|inv| {
+                    let mut g = vec![vec![F::zero(); 5]; 5];
+                    for (i, &x) in keep.iter().enumerate() {
+                        for (j, &y) in keep.iter().enumerate() {
+                            g[x][y] = inv[i][j].clone();
+                        }
+                    }
+                    g
+                })
+            });
+        }
+        let disconnected: Mesh<BigRational> = Mesh::empty(3);
+        assert!(green_ground(&disconnected, 0).is_none());
+        assert!(spanning_tree_weight(&disconnected, 0).is_none());
+    }
+
+    #[test]
+    fn swap_sign_is_tracked() {
+        // Over Z/7 a path 0-1-2 with grounding at 2 and weights making the first diagonal
+        // pivot a non-unit exercises the swap branch; det must still equal the tree weight.
+        type F = ZMod<7>;
+        let mut m: Mesh<F> = Mesh::empty(4);
+        for (a, b, c) in [(0, 1, 3), (1, 2, 4), (2, 3, 2), (0, 3, 4), (0, 2, 1)] {
+            m.set_edge(a, b, F::new(c));
+        }
+        let edges = [(0, 1, 3), (1, 2, 4), (2, 3, 2), (0, 3, 4), (0, 2, 1)];
+        let want = brute_trees(4, &edges).rem_euclid(7);
+        for r in 0..4 {
+            assert_eq!(spanning_tree_weight(&m, r), Some(F::new(want as _)));
+        }
+    }
+
+    /// Timing, run with `cargo test --release -- --ignored --nocapture`.
+    #[test]
+    #[ignore]
+    fn timing_grid_elimination_vs_gauss_jordan() {
+        use std::time::Instant;
+        let m: Mesh<BigRational> = crate::builders::grid(8, 8, &<BigRational as RingScalar>::one());
+        let (_, red) = reduced_laplacian(&m, 0);
+        let t = Instant::now();
+        let a = invert(red).unwrap();
+        let t_gj = t.elapsed();
+        let t = Instant::now();
+        let (g, d) = green_ground_det(&m, 0).unwrap();
+        let t_el = t.elapsed();
+        let t = Instant::now();
+        let d2 = spanning_tree_weight(&m, 0).unwrap();
+        let t_tw = t.elapsed();
+        assert_eq!(d, d2);
+        assert_eq!(g[1][1], a[0][0]);
+        println!("64-vertex grid: gauss-jordan {t_gj:?}, elimination {t_el:?}, tree weight only {t_tw:?}");
+    }
 }

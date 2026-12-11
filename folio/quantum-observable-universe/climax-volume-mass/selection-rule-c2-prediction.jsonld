@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-selection-rule-anchors-c1-c3"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-selection-rule-c2-prediction"
+  ],
   "tags": [
     "selection-rule",
     "linking-weight",

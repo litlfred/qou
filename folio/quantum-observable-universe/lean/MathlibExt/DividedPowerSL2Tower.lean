@@ -333,7 +333,6 @@ def lineSupp : AddSubgroup Fn where
     ∀ v, F v ≠ 0 → ∃ ℓ ∈ L, (ℓ.1 : ℚ) * v.1 + (ℓ.2 : ℚ) * v.2 = 0}
   zero_mem' := ⟨∅, by simp, fun v h => (h rfl).elim⟩
   add_mem' := by
-    skip
     rintro F G ⟨L, hL, hF⟩ ⟨L', hL', hG⟩
     refine ⟨L ∪ L', fun ℓ hℓ => ?_, fun v hv => ?_⟩
     · rcases Finset.mem_union.1 hℓ with h | h
@@ -350,7 +349,6 @@ def lineSupp : AddSubgroup Fn where
     exact ⟨L, hL, fun v hv => hF v (by simpa using hv)⟩
 
 lemma lineSupp_slash (γ : SL2Z) {F : Fn} (hF : F ∈ lineSupp) : fslash γ F ∈ lineSupp := by
-  skip
   obtain ⟨L, hL, hF⟩ := hF
   let g : Matrix (Fin 2) (Fin 2) ℤ := γ
   have hdet : g 0 0 * g 1 1 - g 0 1 * g 1 0 = 1 := by

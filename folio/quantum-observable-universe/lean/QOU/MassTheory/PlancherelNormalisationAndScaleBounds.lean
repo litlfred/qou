@@ -239,7 +239,7 @@ section RealBounds
 
 /-! ### 3b. Bean `qou-hgm6`: `5₂` Saddle-Offset Quadratic Balance Root over `ℝ` -/
 
-/-- Quadratic-balance truncation `1 - 9q - 28q²` of the `5₂` Stokes offset series `o(q)`.
+/-- Quadratic part `1 - 9q - 28q²` of the `5₂` Stokes offset series `o(q)`.
 Its root is not the zero of `o`: the zero lies in the rational cut of
 `QOU.Mass.SaddleOffsetZeroCut` (`quadRoot_below_cut`). -/
 def saddleQuadPoly (q : ℝ) : ℝ := 1 - 9 * q - 28 * q ^ 2

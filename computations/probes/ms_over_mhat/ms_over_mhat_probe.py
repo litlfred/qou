@@ -8,10 +8,11 @@ diagnostics only; they enter no candidate.
 import sys
 from pathlib import Path
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "tools/qou-substrate/python"))
-mp.mp.dps = 70
+set_compute_dps(70)
 from qou_substrate.constants import Q_50_DIGIT_STR  # proton pin
 
 q = mp.mpf(Q_50_DIGIT_STR)

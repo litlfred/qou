@@ -1,0 +1,42 @@
+Fünftes Kapitel.
+Allgemeine Theoreme und Gesichtspunkte.
+
+$ 1. Würdigung des bisherigen Gedankengangs, Verallgemeinerungen.
+
+Nachdem wir jetzt im dritten und vierten Kapitel die wesentlichen
+Eigenschaften unserer Fundamentalaufgaben studirt haben, werden wir
+fragen, worin die merkwürdige Einfachheit derselben, die sich überall
+bewährt hat, in letzter Ursache begründet sei. Hierüber kann, wie
+ich glaube, kein Zweifel sein: es ist die Eigenschaft dieser Probleme,
+dass immer aus einer ihrer Lösungen alle anderen durch a priori bekannte
+lineare Substitutionen hervorgehen. Der geometrische Apparat, von dem
+wir in den Entwickelungen des ersten und zweiten Kapitels ausgegangen
+sind, hat gedient, um zu unseren Problemen hinzuführen und ihre
+ersten Eigenschaften zu veranschaulichen: nun er uns dieses geleistet
+hat, können wir ihn in der Folge bei Seite lassen*). Indem wir uns
+diese Auffassung bilden, werden wir naturgemäss fragen, ob nicht auch
+andere Gleichungen oder Gleichungssysteme existiren mögen, welche
+in jenem wesentlichsten Punkte mit unseren Fundamentalaufgaben
+übereinstimmen?
+
+Wir suchen also zuvörderst, so weit es möglich ist, nach neuen
+endlichen Gruppen linearer Substitutionen einer Veränderlichen z (oder
+zweier homogener Veränderlicher 2,, %). Aber wir werden sofort
+zeigen ($ 2), dass alle solche Gruppen auf die uns bereits bekannten
+zurückkommen. Wenn wir also unsere Fragestellung in der erwähn-
+ten, nächstliegenden Weise auffassen, so sind die bisher behandelten
+Gleichungen und Gleichungssysteme die einzigen ihrer Art. Es ist
+dies ein Resultat, welches geeignet ist, unseren bisherigen Betrach-
+tungen, die bei ihrer inductiven Form zuvörderst auf kein fest um-
+grenztes Ziel loszusteuern schienen, einen gewissen absoluten Werth
+beizulegen. In der That sehen wir, dass unsere Fundamentalgleichungen
+bei zahlreichen mathematischen Untersuchungen der letzten Jahre immer
+
+*) Es soll dies nur ad hoc und dann ferner für die Entwickelungen des zweiten
+hier folgenden Abschnittes gelten. Für die genauere Durchführung der im Texte
+in Aussicht genommenen Verallgemeinerungen ist eine anschauungsmässige Deutung,
+jedenfalls sobald es sich um transcendente Functionen handelt, zur Zeit durchaus
+unentbehrlich, wie wir denn auch in $. 6 des gegenwärtigen Kapitels sozusagen
+unwillkürlich auf geometrische Erläuterungen zurückfallen.
+
+Klein, Gleichungen 5. Grades, 8

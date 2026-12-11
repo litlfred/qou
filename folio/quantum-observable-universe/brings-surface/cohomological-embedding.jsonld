@@ -12,7 +12,7 @@
   ],
   "label": "prop:cohomological-embedding",
   "kind": "proposition",
-  "title": "Cohomological embedding: torus knot representations exhaust $H^1(\\Sigma_g)$",
+  "title": "Cohomological embedding: the Seifert-genus criterion forces genus $4$",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-fivefold-symmetry"
   ],

@@ -34,4 +34,8 @@ product label: eigenvalues of one sigma on a quark pair are {a,-1/a}×{b,-1/b}
   a=b=2 (same parameter): [4, -1, -1, 1/4]  distinct=False
 PASS a≠±b: four (colour,weak) pair channels are separated by sigma alone
 PASS a=b: the two mixed channels (S,A),(A,S) coincide at eigenvalue -1
+annular relation residuals: ['-Q2*(Q1 - Q2)*(q - 1)*(q + 1)/q', '-Q3*(Q1 - Q3)*(q - 1)*(q + 1)/q', '-Q3*(Q2 - Q3)*(q - 1)*(q + 1)/q', '0', 'Q2*(Q1 - Q2)*(q - 1)*(q + 1)/q', 'Q3*(Q1 - Q3)*(q - 1)*(q + 1)/q', 'Q3*(Q2 - Q3)*(q - 1)*(q + 1)/q']
+solutions: [{Q1: Q2, Q3: 0}, {Q1: Q3, Q2: Q3}, {Q2: 0, Q3: 0}]
+PASS every invertible diagonal solution has Q1=Q2=Q3 (scalar): annular X cannot split colours on W
+PASS non-invertible solutions exist only with zero eigenvalues (projector-type, not group elements)
 ALL PASS

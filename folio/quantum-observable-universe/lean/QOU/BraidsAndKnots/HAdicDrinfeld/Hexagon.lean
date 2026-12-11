@@ -66,7 +66,7 @@ theorem realize3_t (N : ℕ) (c : k) (hc : c ^ N = 0) (i : Fin 6) :
   exact (Algebra.smul_def (A := T3 k A) c (D.t3 i)).symm
 
 /-- `R = E(c t)`. -/
-noncomputable def rMatrix (E : FreeAlgebra ℚ (Fin 2)) (c : k) : A ⊗[k] A :=
+def rMatrix (E : FreeAlgebra ℚ (Fin 2)) (c : k) : A ⊗[k] A :=
   eval (c • D.t) 0 E
 
 /-- **Quasi-cocommutativity of `R`.** -/

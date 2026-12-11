@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """D21: pooled within-isobar (N-Z)^2/A slope, all vs far vs near. Preregistration: PREREGISTRATION_ISOBAR.md."""
+from qou_substrate.witness import q0_stamped
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -37,7 +38,7 @@ def main():
     w.add_data("slopes", {k: (v if isinstance(v, int) else fmt(v, 12)) for k, v in r.items()})
     for k, v in chk.items():
         w.add_assertion(f"prediction_{k}", 1 if v else 0, 1, tolerance=0, source="PREREGISTRATION_ISOBAR.md")
-    w.save()
+    w.save(q0_stamped({}, "proton"))
 
 if __name__ == "__main__":
     main()

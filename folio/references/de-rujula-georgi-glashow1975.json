@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "de-rujula-georgi-glashow1975",
+  "type": "article-journal",
+  "title": "Hadron masses in a gauge theory",
+  "author": [
+    {
+      "family": "De Rújula",
+      "given": "A."
+    },
+    {
+      "family": "Georgi",
+      "given": "Howard"
+    },
+    {
+      "family": "Glashow",
+      "given": "S. L."
+    }
+  ],
+  "container-title": "Physical Review D",
+  "volume": "12",
+  "issue": "1",
+  "page": "147-162",
+  "issued": {
+    "date-parts": [
+      [
+        1975
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRevD.12.147",
+  "URL": "https://doi.org/10.1103/PhysRevD.12.147"
+}

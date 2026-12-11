@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """D20: why the model's smooth curvature vanishes far from N=Z. Preregistration: PREREGISTRATION_FAR.md.
 Model strong part only; AME is comparison boundary. Nothing fitted/wired. mpmath arithmetic."""
+from qou_substrate.witness import q0_stamped
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -62,7 +63,7 @@ def main():
     w.add_data("profile", {k: [v[0], fmt(v[1], 8), fmt(v[2], 8)] for k, v in prof.items()})
     for k, v in chk.items():
         w.add_assertion(f"prediction_{k}", 1 if v else 0, 1, tolerance=0, source="PREREGISTRATION_FAR.md")
-    w.save()
+    w.save(q0_stamped({}, "proton"))
 
 if __name__ == "__main__":
     main()

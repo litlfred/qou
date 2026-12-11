@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-q-exp-entire"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-beta-eq-ln-q-dictionary"
+  ],
   "tags": [
     "partition-function",
     "markov-trace",

@@ -36,7 +36,7 @@ check("y3_eff = y_D / tau_D(V^3)", sp.simplify(y3eff - yD[0]/tau(V3, yD)) == 0)
 mp.mp.dps = 40
 qq = mp.mpf(str(q_at()))
 f = lambda e: sp.lambdify(q, e, "mpmath")(qq)
-me = mp.mpf("0.51099895069"); Qc = mp.mpf("0.78233341")
+me = mp.mpf("0.51099895069"); Qc = mp.mpf(str(__import__("codata_constants").Q_BETA_MEV))
 pref = (qq - 1/qq)*(qq + 1/qq)/2
 E00 = me/(qq*(qq - 1)); E0t = E00/(1 - (1 - 1/qq)**2)
 print("\ntau_D(V^3) =", mp.nstr(f(tau(V3, yD)), 15))

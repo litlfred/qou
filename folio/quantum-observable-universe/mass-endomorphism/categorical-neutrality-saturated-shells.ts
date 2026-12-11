@@ -1,7 +1,7 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:categorical-neutrality-saturated-shells",
+export default conjecture({
+  label: "conj:categorical-neutrality-saturated-shells",
   title:
     "Categorical neutrality of saturated shells: full-twist identity action on $\\Phi_n$ at magic $n$",
   lean: {

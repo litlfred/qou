@@ -10,4 +10,4 @@
 | Strange quark | $\mathfrak{s}$ | unknot strand, $\sigma_i^{-1}$ (partner $T_{2,5}^{\sigma}$) | $0$ | $0$ |
 | Charm quark | $\mathfrak{c}$ | unknot strand, $\sigma_i$ (partner $T_{2,5}$) | $0$ | $0$ |
 | Bottom quark | $\mathfrak{b}$ | unknot strand, $\sigma_i^{-1}$ (partner $T_{2,7}^{\sigma}$) | $0$ | $0$ |
-| Hopf${}^2$ color binding *(force carrier sector $H^{0,1}$)* | $\mathfrak{t}$ | $T_{3,4}$ | $3$ | $8$ |
+| Hopf${}^2$ color binding *(force carrier sector $H^{0,1}$)* | — | $T_{3,4}$ | $3$ | $8$ |

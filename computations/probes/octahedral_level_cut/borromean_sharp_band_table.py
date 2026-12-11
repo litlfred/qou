@@ -8,7 +8,8 @@ with every constant exactly as defined in Lean (borCentre, borPeakErr,
 borUpper, borLower), W chosen to maximise the lower end.  No fitted values.
 """
 from mpmath import mp, mpf, pi, sin, cos, log, exp, sqrt, catalan, fsum
-mp.dps = 40
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(40)
 
 def logg(N, k):  # log of kashaevProd = prod_{j<=k} (2 sin(j pi/N))^2
     return fsum(2 * log(2 * sin(j * pi / N)) for j in range(1, k + 1))

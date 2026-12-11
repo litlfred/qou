@@ -47,6 +47,7 @@ for _p in (
     sys.path.insert(0, str(_ROOT / _p))
 
 import mpmath as mp  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.codata import codata  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
@@ -104,7 +105,7 @@ def spectrum_integral(w0: mp.mpf, shape) -> mp.mpf:
 
 def main() -> int:
     t0 = time.time()
-    mp.mp.dps = COMPUTE_DPS
+    set_compute_dps(COMPUTE_DPS)
     one = mp.mpf(1)
     hundred = mp.mpf(100)
     q0 = q_at(COMPUTE_DPS)

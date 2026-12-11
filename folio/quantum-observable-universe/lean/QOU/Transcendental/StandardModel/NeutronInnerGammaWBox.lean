@@ -1,4 +1,5 @@
 import QOU.Core.NachtmannWeight
+import QOU.Core.TwoStageFunctionalAdd
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Set
@@ -36,7 +37,7 @@ content.
 **What is proved.**
 * `nachtmannWeight_one`: at `r = 1` (the Bjorken limit `Q² → ∞` at fixed `x`) the Nachtmann
   weight is `3/4`, so `M₃ → ∫₀¹ F₃` there.
-* `nachtmannM3_add`, `gammaWBox_add`: the box is additive in `F₃`. This is the split the
+* `box_split` (via `QOU.Core.TwoStageFunctionalAdd.stage2_add`): the box is additive in `F₃`. This is the split the
   literature uses (elastic Born part `C_Born` plus the inelastic remainder); any model `F3`
   that is a sum of channel contributions gives a sum of boxes.
 
@@ -54,6 +55,7 @@ recorded as open in the audit, with no class.
 namespace QOU.StandardModel.NeutronInnerGammaWBox
 
 open MeasureTheory
+open QOU.Core.TwoStageFunctionalAdd (stage2_add)
 
 /-- Nachtmann's variable `r = √(1 + 4 m_N² x² / Q²)`. -/
 noncomputable def nachtmannR (mN x Q2 : ℝ) : ℝ := Real.sqrt (1 + 4 * mN ^ 2 * x ^ 2 / Q2)
@@ -66,37 +68,6 @@ noncomputable def nachtmannM3 (mN : ℝ) (F3 : ℝ → ℝ → ℝ) (Q2 : ℝ) :
 noncomputable def gammaWBox (alpha mN MW : ℝ) (F3 : ℝ → ℝ → ℝ) : ℝ :=
   3 * alpha / (2 * Real.pi) *
     ∫ Q2 in Set.Ioi (0 : ℝ), nachtmannM3 mN F3 Q2 / (Q2 * (1 + Q2 / MW ^ 2))
-
-/-- The first moment is additive in the structure function. -/
-theorem nachtmannM3_add (mN Q2 : ℝ) (F G : ℝ → ℝ → ℝ)
-    (hF : IntervalIntegrable (fun x => nachtmannWeight (nachtmannR mN x Q2) * F x Q2)
-      volume 0 1)
-    (hG : IntervalIntegrable (fun x => nachtmannWeight (nachtmannR mN x Q2) * G x Q2)
-      volume 0 1) :
-    nachtmannM3 mN (fun x Q => F x Q + G x Q) Q2 = nachtmannM3 mN F Q2 + nachtmannM3 mN G Q2 := by
-  unfold nachtmannM3
-  simp only [mul_add]
-  rw [intervalIntegral.integral_add hF hG, mul_add]
-
-/-- **The box is additive in the structure function** (e.g. Born plus inelastic). -/
-theorem gammaWBox_add (alpha mN MW : ℝ) (F G : ℝ → ℝ → ℝ)
-    (hF1 : ∀ Q2, IntervalIntegrable (fun x => nachtmannWeight (nachtmannR mN x Q2) * F x Q2)
-      volume 0 1)
-    (hG1 : ∀ Q2, IntervalIntegrable (fun x => nachtmannWeight (nachtmannR mN x Q2) * G x Q2)
-      volume 0 1)
-    (hF2 : IntegrableOn (fun Q2 => nachtmannM3 mN F Q2 / (Q2 * (1 + Q2 / MW ^ 2)))
-      (Set.Ioi 0))
-    (hG2 : IntegrableOn (fun Q2 => nachtmannM3 mN G Q2 / (Q2 * (1 + Q2 / MW ^ 2)))
-      (Set.Ioi 0)) :
-    gammaWBox alpha mN MW (fun x Q => F x Q + G x Q) =
-      gammaWBox alpha mN MW F + gammaWBox alpha mN MW G := by
-  unfold gammaWBox
-  have h : (fun Q2 => nachtmannM3 mN (fun x Q => F x Q + G x Q) Q2 / (Q2 * (1 + Q2 / MW ^ 2)))
-      = fun Q2 => nachtmannM3 mN F Q2 / (Q2 * (1 + Q2 / MW ^ 2))
-          + nachtmannM3 mN G Q2 / (Q2 * (1 + Q2 / MW ^ 2)) := by
-    funext Q2
-    rw [nachtmannM3_add mN Q2 F G (hF1 Q2) (hG1 Q2), add_div]
-  rw [h, integral_add hF2 hG2, mul_add]
 
 /-- **Conjecture class (open, no instance).** The model's photon exchange at the `B₃(ℂ)`
 weak vertex is the dispersive `γW` box of its own isoscalar structure function: `box =
@@ -117,7 +88,13 @@ class InnerGammaWBoxClass where
   box_eq : box = gammaWBox alpha mN MW F3
   alpha_pos : 0 < alpha
 
-/-- Under the class, a decomposition of the model's `F3` into channels decomposes the box. -/
+/-- **The box is additive in the structure function** (e.g. Born plus inelastic): under the
+class, a decomposition of the model's `F3` into channels decomposes the box. This is the
+module's one archimedean statement. Its algebra, the additivity of the two-stage functional
+`c₂ · J₂ (Q² ↦ c₁ · J₁ (x ↦ w · F) / d)` once `J₁`, `J₂` are additive, is
+`QOU.Core.TwoStageFunctionalAdd.stage2_add`; what remains here is additivity of the interval
+and half-line integrals (`intervalIntegral.integral_add`, `integral_add`) and their
+integrability hypotheses. -/
 theorem box_split [inst : InnerGammaWBoxClass] (F G : ℝ → ℝ → ℝ)
     (hFG : inst.F3 = fun x Q => F x Q + G x Q)
     (hF1 : ∀ Q2, IntervalIntegrable
@@ -129,6 +106,13 @@ theorem box_split [inst : InnerGammaWBoxClass] (F G : ℝ → ℝ → ℝ)
     (hG2 : IntegrableOn (fun Q2 => nachtmannM3 inst.mN G Q2 / (Q2 * (1 + Q2 / inst.MW ^ 2)))
       (Set.Ioi 0)) :
     inst.box = gammaWBox inst.alpha inst.mN inst.MW F + gammaWBox inst.alpha inst.mN inst.MW G := by
-  rw [inst.box_eq, hFG, gammaWBox_add _ _ _ F G hF1 hG1 hF2 hG2]
+  rw [inst.box_eq, hFG]
+  exact stage2_add (3 * inst.alpha / (2 * Real.pi)) (4 / 3)
+    (fun f => ∫ x in (0 : ℝ)..1, f x) (fun f => ∫ Q2 in Set.Ioi (0 : ℝ), f Q2)
+    (fun Q2 x => nachtmannWeight (nachtmannR inst.mN x Q2))
+    (fun a Q2 => a / (Q2 * (1 + Q2 / inst.MW ^ 2))) (fun x Q => F x Q) (fun x Q => G x Q)
+    (fun a b Q2 => add_div a b _)
+    (fun Q2 => intervalIntegral.integral_add (hF1 Q2) (hG1 Q2))
+    (integral_add hF2 hG2)
 
 end QOU.StandardModel.NeutronInnerGammaWBox

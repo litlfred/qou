@@ -38,11 +38,11 @@ namespace CasimirData
 variable (D : CasimirData k A)
 
 /-- `(Δ ⊗ id) Δ (a)`. -/
-noncomputable def coprod3 (a : A) : T3 k A :=
+def coprod3 (a : A) : T3 k A :=
   Algebra.TensorProduct.map D.Δ (AlgHom.id k A) (D.Δ a)
 
 /-- `(id ⊗ Δ) Δ (a)`, re-associated to the left. -/
-noncomputable def coprod3' (a : A) : T3 k A :=
+def coprod3' (a : A) : T3 k A :=
   (Algebra.TensorProduct.assoc k k A A A).symm (Algebra.TensorProduct.map (AlgHom.id k A) D.Δ (D.Δ a))
 
 end CasimirData
@@ -81,7 +81,7 @@ theorem quasiCoassoc (U : CounitData D) (Φ : FreeAlgebra ℚ (Fin 2)) (a : A) :
 /-! ### The triangle axiom -/
 
 /-- `id ⊗ ε ⊗ id : A^{⊗3} → A^{⊗2}`. -/
-noncomputable def middleCounit (U : CounitData D) : T3 k A →ₐ[k] A ⊗[k] A :=
+def middleCounit (U : CounitData D) : T3 k A →ₐ[k] A ⊗[k] A :=
   Algebra.TensorProduct.map
     ((Algebra.TensorProduct.rid k k A).toAlgHom.comp
       (Algebra.TensorProduct.map (AlgHom.id k A) U.ε)) (AlgHom.id k A)

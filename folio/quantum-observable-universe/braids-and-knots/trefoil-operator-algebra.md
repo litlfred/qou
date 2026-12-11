@@ -1,6 +1,6 @@
 Inside the binary dihedral group of [the $\mathrm{SU}(2)$ generators of $\mathrm{Dic}_3$](#def:su2-generators), the braid generators of $B_3$ are represented by the two transposition lifts:
 $$
-  s_1=\beta=\begin{pmatrix}0&i\\i&0\end{pmatrix},
+  s_1=\beta=\begin{pmatrix}0 & i \\ i & 0\end{pmatrix},
   \qquad
   s_2=\alpha^2\beta=\begin{pmatrix}0&e^{7i\pi/6}\\ e^{-i\pi/6}&0\end{pmatrix}.
 $$

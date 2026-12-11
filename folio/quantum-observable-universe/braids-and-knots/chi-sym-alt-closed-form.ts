@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:chi-sym-alt-closed-form",
+  proofs: ["prf:chi-sym-alt-closed-form"],
   title:
     "Closed form for $\\chi_{\\mathrm{sym}}(\\beta)\\,\\chi_{\\mathrm{alt}}(\\beta)$ " +
     "on the atomic word, with the colour-weighted interface carried exactly",

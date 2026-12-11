@@ -440,11 +440,11 @@ theorem IsSmoothForm.extDeriv {r s m : WithTop ℕ∞} [IsManifold I r M]
 /-! ### Linearity -/
 
 omit [I.Boundaryless] in
-noncomputable instance : AddCommGroup (ManifoldForm I M F k) :=
+instance : AddCommGroup (ManifoldForm I M F k) :=
   inferInstanceAs (AddCommGroup (∀ x : M, TangentSpace I x [⋀^Fin k]→L[𝕜] F))
 
 omit [I.Boundaryless] in
-noncomputable instance : Module 𝕜 (ManifoldForm I M F k) :=
+instance : Module 𝕜 (ManifoldForm I M F k) :=
   inferInstanceAs (Module 𝕜 (∀ x : M, TangentSpace I x [⋀^Fin k]→L[𝕜] F))
 
 omit [I.Boundaryless] in

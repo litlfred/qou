@@ -154,7 +154,7 @@ theorem twistContent_nonneg {n k : ℕ} (hn : 4 ≤ n) (hk : 2 * k ≤ n) : 0 �
   nlinarith
 
 /-- The orientation-free twist scalar on block `(n − k, k)`. -/
-noncomputable def twistScalar {R : Type*} [Field R] (q : R) (n k : ℕ) : R :=
+def twistScalar {R : Type*} [Field R] (q : R) (n k : ℕ) : R :=
   q ^ (2 * twistContent n k) + q ^ (-(2 * twistContent n k))
 
 variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]

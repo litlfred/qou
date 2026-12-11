@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "boe-kujawa-nakano2019",
+  "type": "article",
+  "title": "Tensor triangular geometry for quantum groups",
+  "author": [
+    {
+      "family": "Boe",
+      "given": "Brian D."
+    },
+    {
+      "family": "Kujawa",
+      "given": "Jonathan R."
+    },
+    {
+      "family": "Nakano",
+      "given": "Daniel K."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2017
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1702.01289",
+  "note": "arXiv:1702.01289 (v3, 2019)"
+}

@@ -597,7 +597,6 @@ open Polynomial
 
 theorem diag2_sum {ι : Type*} (s : Finset ι) (f : ι → A) :
     diag2 (∑ i ∈ s, f i) = ∑ i ∈ s, diag2 (f i) := by
-  skip
   induction s using Finset.induction_on with
   | empty => ext i j; fin_cases i <;> fin_cases j <;> simp [diag2]
   | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, diag2_add, ih]

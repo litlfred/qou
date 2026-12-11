@@ -612,7 +612,7 @@
           "in_degree": 0,
           "cone_size": 18,
           "depth": 13,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -932,6 +932,57 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "[sidecar review 2026-11-15, issue #8030] The replacement 1/r² ↦ [2]_q/(r² − ħ_q²) is asserted after writing the q-commutator; no step connects them. \"Strictly stronger\" is false for r < ħ_q (kernel negative). A simple pole at r = ħ_q gives a principal-value integral with opposite-sign sides, not an \"infinite barrier\"."
+      },
+      {
+        "field_hash": {
+          "md": "ff5ca1953ad2",
+          "ts": "bf11b5067d94"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:15:07.000Z",
+        "reviewed_sha": "d0a9eabcf4bb4b010e4c481ea6e8c133ad83da40",
+        "evidence": "Proof rewritten: the hard singularity is now derived step by step (hbar_q != 0 for q != 1, q[2]_q = q^2+1 > 0, factor (r-hbar)(r+hbar), lower bound |[2]_q|/(3|hbar||r-hbar|)), matching Lean nsi_q_kernel_hard_singularity. The false 'infinite barrier' and 'strictly stronger' claims are removed; the sign change across the simple pole is stated. Remaining gap: the inheritance of the kernel by the categorical mass is a hypothesis (Lean context field), while lem:nsi-q-deformed-kernel asserts it outright. Statement change needed to name it."
+      },
+      {
+        "field_hash": {
+          "md": "a5ec65e2b509",
+          "ts": "333d46a2ebbc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:47:56.000Z",
+        "reviewed_sha": "5765be3d6bad0f286d9a2b85de77887f8ad177b3",
+        "evidence": "Statement now names the kernel identification as hypothesis (K); the proof cites (K) for the inheritance claim and proves the simple pole at |r| = |hbar_q| from the factorisation r^2 - hbar_q^2 = (r - hbar_q)(r + hbar_q) with [2]_q != 0. Each step follows; conditional only on (K), as stated."
+      },
+      {
+        "field_hash": {
+          "md": "a5ec65e2b509",
+          "ts": "a34e0f749d89"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:46:59.000Z",
+        "reviewed_sha": "30f76f18bfd292a59240b78c933e8fd314197c58",
+        "evidence": "re-stamped after removing construction-history notes"
       }
     ],
     "da-lean-narrative-divergence": [

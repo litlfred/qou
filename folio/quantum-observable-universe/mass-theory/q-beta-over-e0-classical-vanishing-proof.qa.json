@@ -152,6 +152,23 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "q-beta-over-e0-classical-vanishing.md:21 '(+0.168% without CODATA input ...) ... gives 0.4447 MeV (−43.16%)'",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: exposition"
+      },
+      {
+        "field_hash": {
+          "md": "d97db7b37e96",
+          "ts": "e0f45741a915"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:16:30.000Z",
+        "reviewed_sha": "53e89c1208a9f57e193884ed65952ca08e2e845a",
+        "evidence": "The cited 0.4447 MeV / CODATA line is no longer in the statement (moved to rem:q-beta-over-e0-classical-vanishing-ladder-reading). Proof now derives the closed form of S from the two definitions (m_e and one q cancel), then evaluates at q = 1, names the needed unit 2 (matching Lean qbeta_over_e0_at_one_eq_zero, which takes 2 as a unit; sorry-free), and locates the zero in E0's pole factor (q-1). The unsupported 'no rearrangement can cancel' line is gone."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -961,7 +978,7 @@
           "in_degree": 0,
           "cone_size": 108,
           "depth": 29,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""

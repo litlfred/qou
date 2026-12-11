@@ -58,10 +58,10 @@ number is measured or fitted.
 
 ## Scope
 
-Pre-Archimedean only: no `ℝ`, `ℂ`, limit or regulator. That these exact roots are the
-geometric (complete-structure) shapes, and the volumes of the bundles, are the probe's
-numerical identification and live outside this file; the regulator belongs under
-`QOU/Transcendental/`. The datum depends on the polarization (which edge row is
+Pre-Archimedean only: no `ℝ`, `ℂ`, limit or regulator. Which root is the geometric
+(complete-structure) one is proved elsewhere: for `R⁴L` in `BlochWignerPositive`
+(`Im s > 0` gives every shape `Im > 0`), for `R⁶L` in `LeptonBundleNahmTauSelector`. The
+volumes and the regulator belong under `QOU/Transcendental/`. The datum depends on the polarization (which edge row is
 dropped and which cusp curve is added); the class `∑ [z_i]` does not. That the
 `Φ_b` state integral has the saddle equations `1 − z = z^{−B⁻¹A}` is cited, not proved.
 

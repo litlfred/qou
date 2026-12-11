@@ -1,13 +1,13 @@
 {
-  "engine": "mpmath 50 dps",
+  "engine": "python-flint arb, certified cuts",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-05T11:23:37.116240+00:00",
-  "commitSha": "ae93a5439579809b2705fd8350f6e02c0342ffc4",
+  "computedAt": "2026-12-07T21:09:23.154865+00:00",
+  "commitSha": "8cbcdc32cbf3dee8788e7bc054b398699457c2fc",
   "assertions": [
     {
       "name": "a_kin_is_eps_F_over_3",
-      "computed": "11.6770861499",
-      "expected": "11.6770861499",
+      "computed": "11.6732130066",
+      "expected": "11.6732130066",
       "passed": true,
       "tolerance": "0",
       "source": "sym_energy_even with d = 8 eps_F/(3A)"
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 5,
   "computation": "pauli-ladder-conditional",
   "scriptFile": "pauli_ladder_conditional.py",
-  "scriptHash": "36d15bcbd878",
-  "scriptCommitSha": "647f9af6f271a8fe2b040d1b07b41cb3e7433cac",
+  "scriptHash": "093c09fc4e04",
+  "scriptCommitSha": "ace8c0ec65c5fb91ba7229442fd8adb314686865",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -55,7 +55,10 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "cvxpy": "absent"
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "40f22203f532b1f1"
   },
   "invocation": {
     "argv": [
@@ -76,26 +79,26 @@
       "no_fit": "no parameter fitted, scanned or chosen against data"
     },
     "inputs": {
-      "m_N_model_MeV": "938.690305867037",
+      "m_N_model_MeV": "939.001760992365",
       "lambda_pi_fm": "1.41381693076304",
       "r0_fermi_fcc_fm": "1.17206015343023",
-      "eps_F_MeV": "35.0312584496374",
-      "a_kin_MeV": "11.6770861498791",
+      "eps_F_MeV": "35.019639019894",
+      "a_kin_MeV": "11.6732130066313",
       "qbeta_free_neutron_model_MeV": "0.349878974933204"
     },
     "binding": {
       "count": 2542,
-      "production_mean_abs_pct": "30.005661",
-      "production_median_abs_pct": "31.653191",
-      "conditional_mean_abs_pct": "35.004183",
-      "conditional_median_abs_pct": "35.402774",
-      "conditional_within_10pct": 4,
+      "production_mean_abs_pct": "5.8433044",
+      "production_median_abs_pct": "5.4147323",
+      "conditional_mean_abs_pct": "10.864787",
+      "conditional_median_abs_pct": "9.442767",
+      "conditional_within_10pct": 1484,
       "conditional_bound": 2540,
       "conditional_signed_mean_pct_by_band": {
-        "A_2_to_16": "-45.8759",
-        "A_17_to_56": "-27.9823",
-        "A_57_to_150": "-32.7699",
-        "A_151_plus": "-38.7616"
+        "A_2_to_16": "-49.0034",
+        "A_17_to_56": "-14.6099",
+        "A_57_to_150": "-10.243",
+        "A_151_plus": "-8.02479"
       }
     },
     "t1_pairing": {
@@ -115,32 +118,97 @@
     },
     "composite_qbeta": {
       "count": 1009,
-      "production_mean_abs_pct": "607.2636",
-      "production_median_abs_pct": "173.48655",
-      "production_exothermic": 276,
+      "production_mean_abs_pct": "404.95716",
+      "production_median_abs_pct": "129.46361",
+      "production_exothermic": 417,
       "production_median_abs_pct_by_band": {
-        "A_2_to_16": "73.1829",
-        "A_17_to_56": "84.1652",
-        "A_57_to_150": "160.4",
-        "A_151_plus": "458.603"
+        "A_2_to_16": "72.6694",
+        "A_17_to_56": "80.4238",
+        "A_57_to_150": "118.545",
+        "A_151_plus": "320.264"
       },
-      "conditional_mean_abs_pct": "207.07714",
-      "conditional_median_abs_pct": "46.431501",
-      "conditional_exothermic": 947,
+      "conditional_mean_abs_pct": "386.07817",
+      "conditional_median_abs_pct": "69.473624",
+      "conditional_exothermic": 1003,
       "conditional_median_abs_pct_by_band": {
-        "A_2_to_16": "27.5628",
-        "A_17_to_56": "24.7009",
-        "A_57_to_150": "35.6555",
-        "A_151_plus": "112.555"
+        "A_2_to_16": "27.0198",
+        "A_17_to_56": "26.4903",
+        "A_57_to_150": "58.92",
+        "A_151_plus": "206.939"
       },
-      "conditional_pair_mean_abs_pct": "206.48036",
-      "conditional_pair_median_abs_pct": "42.937218",
-      "conditional_pair_exothermic": 957,
+      "conditional_pair_mean_abs_pct": "384.88409",
+      "conditional_pair_median_abs_pct": "70.3636",
+      "conditional_pair_exothermic": 1004,
       "conditional_pair_median_abs_pct_by_band": {
-        "A_2_to_16": "27.5628",
-        "A_17_to_56": "25.1329",
-        "A_57_to_150": "35.2765",
-        "A_151_plus": "109.844"
+        "A_2_to_16": "30.0438",
+        "A_17_to_56": "25.9684",
+        "A_57_to_150": "59.6478",
+        "A_151_plus": "224.274"
+      }
+    },
+    "coordination_conditional": {
+      "conjecture": "coordination-stiffness reading (strategy file qou-8d6i, Prop 6)",
+      "lean_class": "QOU.Nuclear.SymmetryContentIdentities.CoordinationStiffnessReading",
+      "derived_part": "sq_sum_le_weighted, weighted_equality (SymmetryContentIdentities.lean)",
+      "readings": [
+        "stiffness of a site proportional to z_i/12",
+        "charge relaxes (Kron reduction)",
+        "ladder spacing times F(A)"
+      ],
+      "status": "Conditional comparison column; nothing in production changed; decoy-matched",
+      "columns": {
+        "radius": {
+          "bind_mean_pct": "11.173",
+          "bind_median_pct": "9.44277",
+          "qbeta_median_pct": "69.2353",
+          "qbeta_pair_median_pct": "69.8454",
+          "qbeta_median_by_band": {
+            "A_2_to_16": "27.02",
+            "A_17_to_56": "26.49",
+            "A_57_to_150": "58.92",
+            "A_151_plus": "206.94"
+          },
+          "decoy_pct_qbeta": "99.5",
+          "decoy_pct_binding": "100.0"
+        },
+        "radius*F_harm": {
+          "bind_mean_pct": "8.85028",
+          "bind_median_pct": "8.02051",
+          "qbeta_median_pct": "48.0531",
+          "qbeta_pair_median_pct": "47.5096",
+          "qbeta_median_by_band": {
+            "A_2_to_16": "35.916",
+            "A_17_to_56": "40.162",
+            "A_57_to_150": "40.808",
+            "A_151_plus": "116.51"
+          },
+          "decoy_pct_qbeta": "34.0",
+          "decoy_pct_binding": "11.0"
+        },
+        "radius*F_arith": {
+          "bind_mean_pct": "9.12353",
+          "bind_median_pct": "8.24798",
+          "qbeta_median_pct": "45.4009",
+          "qbeta_pair_median_pct": "43.837",
+          "qbeta_median_by_band": {
+            "A_2_to_16": "33.54",
+            "A_17_to_56": "37.453",
+            "A_57_to_150": "38.574",
+            "A_151_plus": "109.31"
+          },
+          "decoy_pct_qbeta": "24.0",
+          "decoy_pct_binding": "19.5"
+        }
+      },
+      "null_range": {
+        "qbeta": [
+          "42.785",
+          "77.365"
+        ],
+        "binding": [
+          "7.1455",
+          "9.4241"
+        ]
       }
     }
   },

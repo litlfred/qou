@@ -1,15 +1,15 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-06-03T20:27:54.431782+00:00",
-  "commitSha": "efbdea701c43151f5363e822d49c112bd9521410",
+  "computedAt": "2026-12-06T04:48:48.855378+00:00",
+  "commitSha": "40f0467827a2c7ce9242364d02a1a871829d7f3c",
   "assertions": [
     {
       "name": "q_N_7_matches_q_codata_within_1_ppb",
-      "computed": "0.7823334099999999999999999999999999999999999999999994098296040398407753",
-      "expected": "0.7823334099999999999999999999999999999999999999999994098296040398407753",
+      "computed": "0.782333559310000000000000000000000000000000000000000142468838",
+      "expected": "0.782333559310000000000000000000000000000000000000000142468838",
       "passed": true,
-      "tolerance": "0.000000001",
+      "tolerance": "0.00000000100000000000000000000000000000000000000000000000000000000000",
       "source": "cal-anchored c_3..c_7 by construction give Q_codata"
     },
     {
@@ -28,11 +28,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 15,
+  "durationMs": 4,
   "computation": "qbeta-sa-qa-chain-gamma",
   "scriptFile": "qbeta_sa_qa_chain_gamma.py",
-  "scriptHash": "08d27f2531ad",
-  "scriptCommitSha": "7fd30e32fac0dba442847e070fcf87aab1e1d7b9",
+  "scriptHash": "d2dcc740c61f",
+  "scriptCommitSha": "e62c172822c66c520e3cbb0f9cf4256175121346",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -40,37 +40,43 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.4.0"
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/qbeta/qbeta_sa_qa_chain_gamma.py"
+    ],
+    "reproduce": "python3 -u computations/qbeta/qbeta_sa_qa_chain_gamma.py"
   },
   "data": {
     "u_substrate": "0.00851723455015614218925557360331",
     "one_over_u_substrate": "117.409001021542550045447142069",
     "q_a_at_q0_MeV": "0.783645827374621213074939751341",
-    "cos_factor_at_q0": "0.998398945253084499336489635207",
-    "q_codata_MeV": "0.78233341",
+    "cos_factor_at_q0": "0.998999136574409781000164313151",
+    "q_codata_MeV": "0.78233355931",
     "partial_products_pi_k_at_u_sub": {
       "2": "0.999927456715617626498201895199",
-      "3": "0.999926178227462743056070434904"
+      "3": "0.99932562066973194965701979967"
     },
     "c_k_extracted": {
       "2": "-1.0",
-      "3": "-2.06934257711516783787971951725"
+      "3": "-974.1231856054314717471800337"
     },
     "q_n_partial_MeV": {
-      "2": "0.782334410277840137760143636388",
-      "3": "0.78233341"
+      "2": "0.782804713582601608047366699594",
+      "3": "0.78233355931"
     },
     "c_k_plus_1_over_c_k_ratios": [
       {
         "k": 2,
         "c_k": "-1.0",
-        "c_{k+1}/c_k": 2.069342577115168,
-        "c_{k+1}/c_k / (1/u)": 0.01762507609391446
+        "c_{k+1}/c_k": 974.1231856054314,
+        "c_{k+1}/c_k / (1/u)": 8.296835652546745
       }
     ],
     "final_q_n_err_ppb": 0.0,

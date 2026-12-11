@@ -1,0 +1,7 @@
+E1 node force balance tet: Matrix([[0, 0, 0]])  oct: Matrix([[0, 0, 0]])
+E1 eps_eff/eps = 1
+D1 g_tt: delta/a=0.33165049 delta/h=0.382957  L(wedge)=0.47873094
+D1 g_to: delta/a=0.49747573 delta/h=0.57443549  L(wedge)=0.22881808
+D1 corpus-candidate hits/trials: 0 / 24
+F1: d= 2.12073 fm  F= 4.64582 MeV/fm  string/F= 193.723
+F2: required Q^2/(4 pi alpha hbarc) = 193.723  => Q/e = 13.9184

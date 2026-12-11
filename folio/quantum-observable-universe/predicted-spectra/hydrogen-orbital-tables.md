@@ -50,4 +50,4 @@ In the backup reading this is a heuristic for the Rydberg formula from the R-I c
 | $n=2 \to 3$ | $+1$ | $1.89$ eV | $656.3$ nm | Balmer-$\alpha$ |
 | $n=3 \to 4$ | $+1$ | $0.66$ eV | $1875$ nm | Paschen-$\alpha$ |
 
-Each line is one [photon](#def:photon). The strand-adding curl appends one generator per absorbed photon, so a single photon that raises the level by $2$ (Lyman-$\beta$) is not yet accounted for. In the backup trefoil reading the column doubles ($+2$ R-I moves per level). The $\Delta E$ and $\lambda$ columns are the measured hydrogen lines, not derived here.
+Each line is one [photon](#def:photon). The strand-adding curl appends one generator per absorbed photon, so a single photon that raises the level by $2$ (Lyman-$\beta$) is not yet accounted for. In the backup trefoil reading the column doubles ($+2$ R-I moves per level). The $\Delta E$ and $\lambda$ columns are the measured hydrogen lines, given as inputs for comparison.

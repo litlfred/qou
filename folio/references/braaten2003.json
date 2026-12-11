@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "braaten2003",
+  "type": "article-journal",
+  "title": "An Infrared Renormalization Group Limit Cycle in QCD",
+  "author": [
+    {
+      "family": "Braaten",
+      "given": "E."
+    },
+    {
+      "family": "Hammer",
+      "given": "H.-W."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2003
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/nucl-th/0303038",
+  "note": "arXiv:nucl-th/0303038. UNVERIFIED: authors, title and year taken from a cached arXiv abstract page; journal/volume/DOI inferred from DOI (Phys. Rev. Lett. 91, 102002 (inferred from DOI)). Cited in qou audits but absent from the bibliography (inventory docs/audits/2026-12-05-literature-inventory.md). ACCESS (checked 2026-12-05, issue qou#12166): arXiv abstract page reached via cached copy, licence not stated there. Light ingest (owner 2026-12-04): citation only, no full text in public qou.",
+  "DOI": "10.1103/PhysRevLett.91.102002"
+}

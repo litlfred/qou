@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "evans-pugh2010a2planar",
+  "type": "article-journal",
+  "title": "A2-planar algebras I",
+  "author": [
+    {
+      "family": "Evans",
+      "given": "David E."
+    },
+    {
+      "family": "Pugh",
+      "given": "Mathew"
+    }
+  ],
+  "container-title": "Quantum Topology",
+  "volume": "1",
+  "issue": "4",
+  "page": "321-377",
+  "issued": {
+    "date-parts": [
+      [
+        2010
+      ]
+    ]
+  },
+  "DOI": "10.4171/QT/8",
+  "URL": "https://doi.org/10.4171/QT/8",
+  "note": "arXiv:0906.4225 [math.OA]. Metadata read 2026-12-07 from the publisher page https://ems.press/journals/qt/articles/3483 (DOI 10.4171/QT/8; no licence stated there, copyright European Mathematical Society). Light ingest (owner 2026-12-04): citation only, no full text in public qou; export.arxiv.org was refused by this session's egress, so the full-text library ingest is still open (issue #12650). Used in docs/audits/2026-12-07-colour-w-a2-spider.md as the planar-algebra form of the A2 spider."
+}

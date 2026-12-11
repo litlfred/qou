@@ -1,0 +1,60 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "edddef4d5273",
+          "ts": "9470a98ea851",
+          "lean": "cec3c6f2949e",
+          "lean_statement": "9bb1521b95fa"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-C-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:45:31.619Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "major",
+        "evidence": "Class B: lean.ref one_sub_cos_half_deficit_q (lean/QOU/Transcendental/Nuclear/QTetFccDeficitClosedForm.lean:134) proves only '1 - cos (halfDeficit (qInt3 q)) = (q - q⁻¹) ^ 4 / (2 * D (qInt3 q))' for q ≠ 0 (sorry-free, real arccos argument, matches narrative). The .md proposition also asserts the dihedral cosines cos θ_T = [2]_{q^2}/(2[3]_q), cos θ_O = -1/[3]_q, D(3)=32, and 'δ > 0 unless q = ±1'; these sit in separate decls (tet_dihedral_cos_eq / oct_dihedral_cos_eq in QOU/Core/QTetFccDeficitClosedForm.lean, D_three, halfDeficit_q_pos at :149) not in the referenced statement. Also the dihedral angles enter Lean as definitions (regularPolygonAngleCos = Napier's rule 'encoded as definitions', Core file :52), and halfDeficit is defined as arccos(1/x) - arccos((x-1)/(2x)), so the hyperbolic geometry is a cited input, not proved; the .md says 'Their dihedral angles satisfy' without flagging that. Narrative proof is explanatory and correct. Fix: add a bundling theorem (identity ∧ D 3 = 32 ∧ (q^2≠1 → 0 < halfDeficit (qInt3 q)) ∧ dihedral-cos eqs) as lean.ref, and say in the .md that the vertex-figure formulas are cited (ratcliffe) inputs."
+      },
+      {
+        "field_hash": {
+          "md": "4a68c6113866",
+          "ts": "d9e18ece8318",
+          "lean": "7aa4283b4050",
+          "lean_statement": "1bcb40e54e3d"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-R2-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:27:51.226Z",
+        "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
+        "evidence": "Class B, major (definitional reading). .md:9 defines delta = 2pi - 2theta_T - 2theta_O from the dihedral angles. Lean conjunct 1 (q-cell-fcc-deficit-closed-form.lean:31-34) gives only the cosines tetDihedralCos/octDihedralCos; the deficit conjuncts (lines 40-45) are about halfDeficit, which QTetFccDeficitClosedForm.lean:80 defines directly as 'arccos (1 / x) - arccos ((x - 1) / (2 * x))'. No conjunct links halfDeficit (qInt3 q) to pi - arccos(tetDihedralCos ..) - arccos(octDihedralCos ..), and the .md names only the vertex-figure formulas as cited inputs, not this reading (the Lean header line 19 calls it a reading 'encoded as definitions'). Rest matches: [3]_q-3=h^2, key_identity, 1-cos = (x-3)^2/(2D) and h^4/(2D), D 3 = 32, halfDeficit > 0 for q^2 != 1; sorry-free; narrative explanatory. Fix: add conjunct forall q:R, q != 0 -> halfDeficit (qInt3 q) = pi - arccos (tetDihedralCos (faceCos (coshEdge q))) - arccos (octDihedralCos (faceCos (coshEdge q))) (arccos_neg + the cosine conjuncts), or list the reading as an input in the .md."
+      },
+      {
+        "field_hash": {
+          "md": "4a68c6113866",
+          "ts": "d9e18ece8318",
+          "lean": "a3d617d82554",
+          "lean_statement": "4caa23233211"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-R4-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:41:53.638Z",
+        "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
+        "evidence": "q-cell-fcc-deficit-closed-form.lean:47-77: dihedral cosines from the cited vertex-figure formulas (faceCos, regularPolygonAngleCos with k=1/4,1/2; md names both as cited inputs \\cite{ratcliffe}), '[2]_{q^2} = [3]_q - 1', '[3]_q - 3 = (q - q^-1)^2', key_identity, halfDeficit_eq_pi_sub_dihedrals ties 'halfDeficit (qInt3 q) = pi - arccos(tet) - arccos(oct)' i.e. delta/2, deficit identity in x (1<=x) and in q ('(q - q^-1)^4 / (2*D)'), 'D 3 = 32', '0 < halfDeficit' for q^2 != 1 (md: delta>0 unless q=+-1). Asymptotic delta ~ h^2/(2 sqrt2) is flagged 'not separately formalised'; edge reading l = 2 ln q flagged as cited reading. Sorry-free, standard axioms. Narrative derives Napier cosines, the arccos difference, rationalisation by D(x), and the strict arccos monotonicity for positivity."
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T00:42:58.000Z"
+}

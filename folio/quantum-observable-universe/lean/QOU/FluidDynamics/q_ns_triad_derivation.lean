@@ -73,7 +73,7 @@ variable {K : Type*} [Field K]
 
 /-- Couplings that are pairwise skew in the (output, advected) slots give a
     triad system once symmetrised in the pair. -/
-noncomputable def ofTransportSkew (w : ℕ → K) (D : ℕ → ℕ → ℕ → K)
+def ofTransportSkew (w : ℕ → K) (D : ℕ → ℕ → ℕ → K)
     (hsel : ∀ n p r, ¬ FusionTriad n p r → D n p r = 0)
     (hskew : ∀ n p r, w n * D n p r + w r * D r p n = 0) : TriadCoeff K where
   w := w
@@ -147,7 +147,7 @@ theorem qField_div_free (q : K) (X ξ : Derivation K A A) (θ : A) (τ : A →�
 /-! ### Modal couplings of an advection -/
 
 /-- Modal couplings `Dₙₚᵣ = τ(eₙ · Xₚ eᵣ) / τ(eₙ²)`. -/
-noncomputable def modalD (τ : A →ₗ[K] K) (e : ℕ → A) (X : ℕ → Derivation K A A)
+def modalD (τ : A →ₗ[K] K) (e : ℕ → A) (X : ℕ → Derivation K A A)
     (n p r : ℕ) : K :=
   τ (e n * X p (e r)) / τ (e n * e n)
 
@@ -164,7 +164,7 @@ theorem modalD_skew (τ : A →ₗ[K] K) (e : ℕ → A) (X : ℕ → Derivation
 
 /-- **The triad system of a divergence-free advection.** The conservation field
     is proved from the Leibniz rule; only the selection rule is assumed. -/
-noncomputable def advectionTriad (τ : A →ₗ[K] K) (e : ℕ → A) (X : ℕ → Derivation K A A)
+def advectionTriad (τ : A →ₗ[K] K) (e : ℕ → A) (X : ℕ → Derivation K A A)
     (hdiv : ∀ p f, τ (X p f) = 0) (h2 : (2 : K) ≠ 0)
     (hw : ∀ n, modalW τ e n ≠ 0)
     (hsel : ∀ n p r, ¬ FusionTriad n p r → τ (e n * X p (e r)) = 0) : TriadCoeff K :=

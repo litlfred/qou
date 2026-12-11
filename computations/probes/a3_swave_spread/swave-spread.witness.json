@@ -1,0 +1,28 @@
+{
+ "d_fm": "2.1207254",
+ "AME": "0.763755",
+ "arms": {
+  "point": {
+   "rigid": "0.67899655",
+   "swave": "0.93835734",
+   "rigid_err_pct": "-11.098",
+   "swave_err_pct": "22.861",
+   "bracket_AME": true,
+   "swave_over_rigid": "1.38198"
+  },
+  "smeared_a=lam/2": {
+   "rigid": "0.59448343",
+   "swave": "0.64740139",
+   "rigid_err_pct": "-22.163",
+   "swave_err_pct": "-15.234",
+   "bracket_AME": false,
+   "swave_over_rigid": "1.08902"
+  }
+ },
+ "P1_abs_diff_quad_vs_exact": "1.1884e-14",
+ "P1_holds_to_1e-8": true,
+ "production_qhankel_A3_split": "0.76958349",
+ "production_err_pct": "0.76314",
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

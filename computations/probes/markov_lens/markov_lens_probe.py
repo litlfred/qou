@@ -154,7 +154,8 @@ for fn in ("C-b", "C-c"):
 # numbers at the proton pin, for reading only
 try:
     import mpmath as mp
-    mp.mp.dps = 60
+    from qou_substrate.precision import set_compute_dps
+    set_compute_dps(60)
     sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "..",
                                     "tools", "qou-substrate", "python"))
     from qou_substrate.constants import Q_50_DIGIT_STR

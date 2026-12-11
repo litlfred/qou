@@ -5,7 +5,7 @@ import Mathlib.CategoryTheory.Monoidal.Category
 /-!
 # §8–§10  Descent, Descent Involution, Brane Boundary
 
-Descent (reverse traversal of the brane tower), the descent involution
+Descent (reverse traversal of the brane tower), the descent projection
 `τ_n = ℓ_n ∘ 𝔡_{n+1}`, eigenspace decomposition, and the defining
 boundary of the brane.
 -/
@@ -49,7 +49,7 @@ structure DescentInvolution (V : Type*) where
   tau : V → V
   idempotent : ∀ (v : V), tau (tau v) = tau v
 
-/-- Build the descent involution from jet prolongation data. -/
+/-- Build the descent projection from jet prolongation data. -/
 def DescentInvolution.fromJetProlongation
     {C : Type u} [CategoryTheory.Category.{v} C]
     [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
@@ -61,7 +61,7 @@ def DescentInvolution.fromJetProlongation
   rw [← CategoryTheory.Category.assoc jp.ascent jp.restriction,
       jp.retraction, CategoryTheory.Category.id_comp]
 
-/-- **Eigenspace decomposition** of the descent involution.
+/-- **Eigenspace decomposition** of the descent projection.
     LaTeX: `\label{prop:descent-eigenspaces}` -/
 structure EigenspaceDecomposition (V : Type*) (di : DescentInvolution V) where
   desc : Set V

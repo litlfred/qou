@@ -20,11 +20,12 @@ import sys
 from pathlib import Path
 
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools/qou-substrate/python"))
 from qou_substrate import constants as C  # noqa: E402
 
-mp.mp.dps = 50
+set_compute_dps(50)
 q = mp.mpf(repr(C.Q))
 HBARC = mp.mpf("197.3269804")
 M_PI = mp.mpf("139.57039")
@@ -75,8 +76,14 @@ def etf_sigma(a: mp.mpf, xi: mp.mpf):
         e = mp.e ** (z / a)
         return -rho0 * e / (a * (1 + e) ** 2)
 
-    tf = mp.quad(lambda z: Ctf * rho(z) ** (mp.mpf(5) / 3) - (mp.mpf(3) / 5) * eF * rho(z), [-40 * a, -10 * a, 0, 10 * a, 40 * a])
-    grad = mp.quad(lambda z: hb2_8m * drho(z) ** 2 / rho(z), [-40 * a, -10 * a, 0, 10 * a, 40 * a])
+    # Exact Fermi-profile integrals (x = z/a, t = 1/(1+e^x), dx = -dt/(t(1-t))):
+    #   tf   = (3/5) eF rho0 a * Int [(1+e^x)^(-5/3) - (1+e^x)^(-1)] dx
+    #        = (3/5) eF rho0 a * Int_0^1 (t^(2/3) - 1)/(1 - t) dt = -(3/5) eF rho0 a H_{2/3}
+    #   grad = hb2_8m * rho0 / a * Int e^(2x)/(1+e^x)^3 dx = hb2_8m * rho0 / a * B(2, 1) = hb2_8m rho0 / (2 a)
+    # (H_s is the harmonic number psi(s+1) + gamma.) These are the integrals over the whole
+    # line; the former mp.quad cut them at +-40a, so they differ by O(e^-40).
+    tf = -(mp.mpf(3) / 5) * eF * rho0 * a * mp.harmonic(mp.mpf(2) / 3)
+    grad = hb2_8m * rho0 / (2 * a)
     return tf, grad, tf + xi * grad
 
 

@@ -1,32 +1,31 @@
 {
   "engine": "python-stdlib",
-  "computedAt": "2026-12-04T09:30:15.284601+00:00",
+  "computedAt": "2026-12-06T14:49:26.644060+00:00",
   "computation": "codata-truncation-audit",
   "scriptFile": "codata_truncation_audit.py",
   "description": "Hand-typed CODATA/substrate constants that are a short prefix of the canonical value, and so compute a different number. Separates that class from exact duplication, which is qou-46ke's original and much larger scope. Canonical values are read from codata_constants / q_parameter at run time, never typed here.",
   "min_shared_digits": 6,
-  "truncated_total": 95,
-  "truncated_files": 85,
-  "divergent_total": 75,
-  "divergent_files": 62,
-  "rounded_total": 11,
-  "rounded_files": 10,
-  "blocking_total": 181,
+  "truncated_total": 81,
+  "truncated_files": 74,
+  "divergent_total": 55,
+  "divergent_files": 49,
+  "rounded_total": 10,
+  "rounded_files": 9,
+  "blocking_total": 146,
   "by_constant": {
     "m_e": 12,
-    "q0": 63,
-    "q0_muon": 48,
+    "q0": 55,
+    "q0_muon": 43,
     "q0_muon_live": 10,
-    "B_2H": 17,
-    "B_3H": 4,
-    "B_4He": 11,
-    "B_3He": 4,
-    "m_p": 10,
+    "B_2H": 8,
+    "B_3He": 2,
+    "B_4He": 7,
+    "m_p": 7,
     "m_mu": 1,
     "m_n": 1
   },
-  "exact_duplicates": 362,
-  "declared_intentional": 1,
+  "exact_duplicates": 368,
+  "declared_intentional": 6,
   "findings": [
     {
       "file": "computations/a4_interface_trace_integration_all.py",
@@ -137,69 +136,6 @@
       "use_instead": "q_parameter.Q_MP"
     },
     {
-      "file": "computations/binding_alpha_shift_witness.py",
-      "line": 55,
-      "constant": "B_2H",
-      "literal": "2.224566",
-      "canonical": "2.2245662",
-      "verdict": "TRUNCATED",
-      "use_instead": "codata_constants.AME_B_DEUTERON_MEV_VALIDATION"
-    },
-    {
-      "file": "computations/binding_alpha_shift_witness.py",
-      "line": 56,
-      "constant": "B_3H",
-      "literal": "8.481798",
-      "canonical": "8.4817962",
-      "verdict": "DIVERGENT",
-      "use_instead": "codata_constants.AME_B_TRITIUM_MEV_VALIDATION"
-    },
-    {
-      "file": "computations/binding_alpha_shift_witness.py",
-      "line": 58,
-      "constant": "B_4He",
-      "literal": "28.295674",
-      "canonical": "28.2956624",
-      "verdict": "DIVERGENT",
-      "use_instead": "codata_constants.AME_B_HE4_MEV_VALIDATION"
-    },
-    {
-      "file": "computations/binding_depth_stratified_knot_weighted.py",
-      "line": 242,
-      "constant": "B_2H",
-      "literal": "2.22456607",
-      "canonical": "2.2245662",
-      "verdict": "DIVERGENT",
-      "use_instead": "codata_constants.AME_B_DEUTERON_MEV_VALIDATION"
-    },
-    {
-      "file": "computations/binding_depth_stratified_lr.py",
-      "line": 293,
-      "constant": "B_2H",
-      "literal": "2.22456607",
-      "canonical": "2.2245662",
-      "verdict": "DIVERGENT",
-      "use_instead": "codata_constants.AME_B_DEUTERON_MEV_VALIDATION"
-    },
-    {
-      "file": "computations/binding_depth_stratified_rust.py",
-      "line": 201,
-      "constant": "B_2H",
-      "literal": "2.22456607",
-      "canonical": "2.2245662",
-      "verdict": "DIVERGENT",
-      "use_instead": "codata_constants.AME_B_DEUTERON_MEV_VALIDATION"
-    },
-    {
-      "file": "computations/binding_depth_stratified_selfconj.py",
-      "line": 199,
-      "constant": "B_2H",
-      "literal": "2.22456607",
-      "canonical": "2.2245662",
-      "verdict": "DIVERGENT",
-      "use_instead": "codata_constants.AME_B_DEUTERON_MEV_VALIDATION"
-    },
-    {
       "file": "computations/binding_row_length_stratification.py",
       "line": 51,
       "constant": "B_2H",
@@ -263,87 +199,6 @@
       "use_instead": "codata_constants.AME_B_HE4_MEV_VALIDATION"
     },
     {
-      "file": "computations/crystal_lattice_geometry.py",
-      "line": 71,
-      "constant": "q0",
-      "literal": "1.1099785828",
-      "canonical": "1.1099785827513808075916690956107688798744991218736",
-      "verdict": "ROUNDED",
-      "use_instead": "q_parameter.Q_MP"
-    },
-    {
-      "file": "computations/delta_lambda_l1_ceiling_sign_prune.py",
-      "line": 121,
-      "constant": "B_2H",
-      "literal": "2.224566",
-      "canonical": "2.2245662",
-      "verdict": "TRUNCATED",
-      "use_instead": "codata_constants.AME_B_DEUTERON_MEV_VALIDATION"
-    },
-    {
-      "file": "computations/delta_lambda_l1_ceiling_sign_prune.py",
-      "line": 122,
-      "constant": "B_3H",
-      "literal": "8.481798",
-      "canonical": "8.4817962",
-      "verdict": "DIVERGENT",
-      "use_instead": "codata_constants.AME_B_TRITIUM_MEV_VALIDATION"
-    },
-    {
-      "file": "computations/delta_lambda_l1_ceiling_sign_prune.py",
-      "line": 123,
-      "constant": "B_3He",
-      "literal": "7.718043",
-      "canonical": "7.71804132",
-      "verdict": "DIVERGENT",
-      "use_instead": "codata_constants.AME_B_HE3_MEV_VALIDATION"
-    },
-    {
-      "file": "computations/delta_lambda_l1_ceiling_sign_prune.py",
-      "line": 124,
-      "constant": "B_4He",
-      "literal": "28.295673",
-      "canonical": "28.2956624",
-      "verdict": "DIVERGENT",
-      "use_instead": "codata_constants.AME_B_HE4_MEV_VALIDATION"
-    },
-    {
-      "file": "computations/delta_lambda_magnitude_deficit_profile.py",
-      "line": 65,
-      "constant": "B_2H",
-      "literal": "2.224566",
-      "canonical": "2.2245662",
-      "verdict": "TRUNCATED",
-      "use_instead": "codata_constants.AME_B_DEUTERON_MEV_VALIDATION"
-    },
-    {
-      "file": "computations/delta_lambda_magnitude_deficit_profile.py",
-      "line": 66,
-      "constant": "B_3H",
-      "literal": "8.481798",
-      "canonical": "8.4817962",
-      "verdict": "DIVERGENT",
-      "use_instead": "codata_constants.AME_B_TRITIUM_MEV_VALIDATION"
-    },
-    {
-      "file": "computations/delta_lambda_magnitude_deficit_profile.py",
-      "line": 67,
-      "constant": "B_3He",
-      "literal": "7.718043",
-      "canonical": "7.71804132",
-      "verdict": "DIVERGENT",
-      "use_instead": "codata_constants.AME_B_HE3_MEV_VALIDATION"
-    },
-    {
-      "file": "computations/delta_lambda_magnitude_deficit_profile.py",
-      "line": 68,
-      "constant": "B_4He",
-      "literal": "28.295673",
-      "canonical": "28.2956624",
-      "verdict": "DIVERGENT",
-      "use_instead": "codata_constants.AME_B_HE4_MEV_VALIDATION"
-    },
-    {
       "file": "computations/deltalambda/mu3_target_robustness_audit_probe.py",
       "line": 64,
       "constant": "B_2H",
@@ -362,17 +217,8 @@
       "use_instead": "codata_constants.AME_B_HE4_MEV_VALIDATION"
     },
     {
-      "file": "computations/deuteron_real_sdp.py",
-      "line": 82,
-      "constant": "B_2H",
-      "literal": "2.22456607",
-      "canonical": "2.2245662",
-      "verdict": "DIVERGENT",
-      "use_instead": "codata_constants.AME_B_DEUTERON_MEV_VALIDATION"
-    },
-    {
       "file": "computations/e_hartree_round24_molecular_reuse.py",
-      "line": 94,
+      "line": 97,
       "constant": "q0",
       "literal": "1.1099785827513808075901793757796478271484375",
       "canonical": "1.1099785827513808075916690956107688798744991218736",
@@ -408,7 +254,7 @@
     },
     {
       "file": "computations/hecke/h3_gram_degeneracy_is_wedderburn_weight_vanishing.py",
-      "line": 233,
+      "line": 236,
       "constant": "q0",
       "literal": "1.1099785827513808",
       "canonical": "1.1099785827513808075916690956107688798744991218736",
@@ -426,7 +272,7 @@
     },
     {
       "file": "computations/jpsi_boundstate_mass_probe.py",
-      "line": 90,
+      "line": 93,
       "constant": "m_p",
       "literal": "938.272",
       "canonical": "938.27208943",
@@ -435,7 +281,7 @@
     },
     {
       "file": "computations/knot-volumes.py",
-      "line": 183,
+      "line": 186,
       "constant": "q0_muon_live",
       "literal": "1.10997",
       "canonical": "1.109978595642739046681795129380001752700065561029011556974045769999095",
@@ -470,24 +316,6 @@
       "use_instead": "codata_constants.M_E_MEV"
     },
     {
-      "file": "computations/meson_h6_typed_trace.py",
-      "line": 45,
-      "constant": "q0_muon",
-      "literal": "1.10997859555733",
-      "canonical": "1.1099785955573347198997632204832250266562084087801536866079811461449",
-      "verdict": "TRUNCATED",
-      "use_instead": "q_parameter.Q_MUON_50_DIGIT_STR"
-    },
-    {
-      "file": "computations/metallic_q_illustration.py",
-      "line": 31,
-      "constant": "q0_muon",
-      "literal": "1.1099785955541805",
-      "canonical": "1.1099785955573347198997632204832250266562084087801536866079811461449",
-      "verdict": "DIVERGENT",
-      "use_instead": "q_parameter.Q_MUON_50_DIGIT_STR"
-    },
-    {
       "file": "computations/metallic_q_n4_character_sweep.py",
       "line": 61,
       "constant": "q0_muon",
@@ -497,49 +325,13 @@
       "use_instead": "q_parameter.Q_MUON_50_DIGIT_STR"
     },
     {
-      "file": "computations/neutrino_mass_volume_exclusion.py",
-      "line": 36,
-      "constant": "m_p",
-      "literal": "938.272",
-      "canonical": "938.27208943",
-      "verdict": "TRUNCATED",
-      "use_instead": "codata_constants.M_P_MEV_VALIDATION"
-    },
-    {
       "file": "computations/per_atom_audit_witnesses.py",
-      "line": 74,
+      "line": 77,
       "constant": "m_e",
       "literal": "0.510998950",
       "canonical": "0.51099895069",
       "verdict": "TRUNCATED",
       "use_instead": "codata_constants.M_E_MEV"
-    },
-    {
-      "file": "computations/per_atom_rho_deviation.py",
-      "line": 89,
-      "constant": "B_2H",
-      "literal": "2.22456612",
-      "canonical": "2.2245662",
-      "verdict": "DIVERGENT",
-      "use_instead": "codata_constants.AME_B_DEUTERON_MEV_VALIDATION"
-    },
-    {
-      "file": "computations/per_atom_rho_deviation.py",
-      "line": 90,
-      "constant": "B_3H",
-      "literal": "8.4817984",
-      "canonical": "8.4817962",
-      "verdict": "DIVERGENT",
-      "use_instead": "codata_constants.AME_B_TRITIUM_MEV_VALIDATION"
-    },
-    {
-      "file": "computations/per_atom_rho_deviation.py",
-      "line": 93,
-      "constant": "B_4He",
-      "literal": "28.2956912",
-      "canonical": "28.2956624",
-      "verdict": "DIVERGENT",
-      "use_instead": "codata_constants.AME_B_HE4_MEV_VALIDATION"
     },
     {
       "file": "computations/phase5/phase2b2_dim_v21_categorical_bridge.py",
@@ -588,7 +380,7 @@
     },
     {
       "file": "computations/probes/aomega_o2_stokes_to_observable_mechanism.py",
-      "line": 70,
+      "line": 74,
       "constant": "q0",
       "literal": "1.1099785827513808",
       "canonical": "1.1099785827513808075916690956107688798744991218736",
@@ -740,15 +532,6 @@
       "use_instead": "q_parameter.Q_MUON_50_DIGIT_STR"
     },
     {
-      "file": "computations/probes/nf_channel_exact_repair_options_probe.py",
-      "line": 161,
-      "constant": "q0",
-      "literal": "1.1099785827513808",
-      "canonical": "1.1099785827513808075916690956107688798744991218736",
-      "verdict": "TRUNCATED",
-      "use_instead": "q_parameter.Q_MP"
-    },
-    {
       "file": "computations/probes/pairwise_magnitude_gap_probe.py",
       "line": 40,
       "constant": "B_2H",
@@ -795,7 +578,7 @@
     },
     {
       "file": "computations/probes/qbeta_5two_colored_tower_barodd_qstar_probe.py",
-      "line": 89,
+      "line": 92,
       "constant": "q0_muon",
       "literal": "1.10997859303152",
       "canonical": "1.1099785955573347198997632204832250266562084087801536866079811461449",
@@ -848,15 +631,6 @@
       "use_instead": "q_parameter.q_muon_at()"
     },
     {
-      "file": "computations/probes/the_em_coupling_projection_block_cites_a_producer_that_leaves_no_witness_probe.py",
-      "line": 94,
-      "constant": "q0_muon",
-      "literal": "1.1099785955541805752815940796095093779932822799587",
-      "canonical": "1.1099785955573347198997632204832250266562084087801536866079811461449",
-      "verdict": "DIVERGENT",
-      "use_instead": "q_parameter.Q_MUON_50_DIGIT_STR"
-    },
-    {
       "file": "computations/probes/the_gram_block_publishes_a_D_eigenvalue_no_pin_produces_probe.py",
       "line": 86,
       "constant": "q0_muon_live",
@@ -867,25 +641,7 @@
     },
     {
       "file": "computations/probes/tower_e0_pole_conditioning_probe.py",
-      "line": 110,
-      "constant": "m_p",
-      "literal": "938.272",
-      "canonical": "938.27208943",
-      "verdict": "TRUNCATED",
-      "use_instead": "codata_constants.M_P_MEV_VALIDATION"
-    },
-    {
-      "file": "computations/probes/tower_e0_pole_conditioning_probe.py",
-      "line": 173,
-      "constant": "m_p",
-      "literal": "938.272",
-      "canonical": "938.27208943",
-      "verdict": "TRUNCATED",
-      "use_instead": "codata_constants.M_P_MEV_VALIDATION"
-    },
-    {
-      "file": "computations/probes/tower_e0_pole_conditioning_probe.py",
-      "line": 266,
+      "line": 113,
       "constant": "m_p",
       "literal": "938.272",
       "canonical": "938.27208943",
@@ -920,24 +676,6 @@
       "use_instead": "q_parameter.q_muon_at()"
     },
     {
-      "file": "computations/q0_provenance_audit.py",
-      "line": 43,
-      "constant": "q0",
-      "literal": "1.1099785827513808",
-      "canonical": "1.1099785827513808075916690956107688798744991218736",
-      "verdict": "TRUNCATED",
-      "use_instead": "q_parameter.Q_MP"
-    },
-    {
-      "file": "computations/q0_provenance_audit.py",
-      "line": 44,
-      "constant": "q0_muon",
-      "literal": "1.1099785955541805",
-      "canonical": "1.1099785955573347198997632204832250266562084087801536866079811461449",
-      "verdict": "DIVERGENT",
-      "use_instead": "q_parameter.Q_MUON_50_DIGIT_STR"
-    },
-    {
       "file": "computations/qbeta/c3_w2_c1_qborel_singularity.py",
       "line": 96,
       "constant": "q0",
@@ -958,15 +696,6 @@
     {
       "file": "computations/qbeta/ck_qgevrey_slope_probe.py",
       "line": 77,
-      "constant": "q0",
-      "literal": "1.1099785827513808",
-      "canonical": "1.1099785827513808075916690956107688798744991218736",
-      "verdict": "TRUNCATED",
-      "use_instead": "q_parameter.Q_MP"
-    },
-    {
-      "file": "computations/qbeta/descartes_lambda_shape_upper_half_plane.py",
-      "line": 71,
       "constant": "q0",
       "literal": "1.1099785827513808",
       "canonical": "1.1099785827513808075916690956107688798744991218736",
@@ -1053,15 +782,6 @@
       "canonical": "1.1099785955573347198997632204832250266562084087801536866079811461449",
       "verdict": "DIVERGENT",
       "use_instead": "q_parameter.Q_MUON_50_DIGIT_STR"
-    },
-    {
-      "file": "computations/qbeta/qbeta_c3_muon_anchor_codata_edition_attribution_probe.py",
-      "line": 164,
-      "constant": "q0",
-      "literal": "1.10997858",
-      "canonical": "1.1099785827513808075916690956107688798744991218736",
-      "verdict": "TRUNCATED",
-      "use_instead": "q_parameter.Q_MP"
     },
     {
       "file": "computations/qbeta/qbeta_c3_qstar_k31_repin_probe.py",
@@ -1244,15 +964,6 @@
       "use_instead": "q_parameter.Q_MP"
     },
     {
-      "file": "computations/qbeta/qbeta_hoefsmit_chi_cross_anchor_stage_b_unblocked_probe.py",
-      "line": 111,
-      "constant": "q0",
-      "literal": "1.10997858",
-      "canonical": "1.1099785827513808075916690956107688798744991218736",
-      "verdict": "TRUNCATED",
-      "use_instead": "q_parameter.Q_MP"
-    },
-    {
       "file": "computations/qbeta/qbeta_hoefsmit_stage_b_per_block_ck_probe.py",
       "line": 101,
       "constant": "q0_muon",
@@ -1389,7 +1100,7 @@
     },
     {
       "file": "computations/qbeta/qbeta_t3_multiknot_binding_probe.py",
-      "line": 48,
+      "line": 51,
       "constant": "m_e",
       "literal": "0.51099895000",
       "canonical": "0.51099895069",
@@ -1398,7 +1109,7 @@
     },
     {
       "file": "computations/qbeta/qbeta_t3_multiknot_binding_probe.py",
-      "line": 49,
+      "line": 52,
       "constant": "m_mu",
       "literal": "105.6583745",
       "canonical": "105.6583755",
@@ -1407,7 +1118,7 @@
     },
     {
       "file": "computations/qbeta/qbeta_t3_multiknot_binding_probe.py",
-      "line": 50,
+      "line": 53,
       "constant": "m_p",
       "literal": "938.27208816",
       "canonical": "938.27208943",
@@ -1416,7 +1127,7 @@
     },
     {
       "file": "computations/qbeta/qbeta_t3_multiknot_binding_probe.py",
-      "line": 51,
+      "line": 54,
       "constant": "m_n",
       "literal": "939.56542052",
       "canonical": "939.56542194",
@@ -1452,7 +1163,7 @@
     },
     {
       "file": "computations/run_jones_markov_atlas_all_atoms.py",
-      "line": 88,
+      "line": 91,
       "constant": "m_e",
       "literal": "0.510998950",
       "canonical": "0.51099895069",
@@ -1461,7 +1172,7 @@
     },
     {
       "file": "computations/stamp_joint_tower_witness.py",
-      "line": 67,
+      "line": 75,
       "constant": "q0",
       "literal": "1.1099785827513808",
       "canonical": "1.1099785827513808075916690956107688798744991218736",
@@ -1533,7 +1244,7 @@
     },
     {
       "file": "computations/test_q0_migration_tolerance_triage.py",
-      "line": 64,
+      "line": 67,
       "constant": "q0_muon",
       "literal": "1.1099785955573347199",
       "canonical": "1.1099785955573347198997632204832250266562084087801536866079811461449",
@@ -1542,30 +1253,12 @@
     },
     {
       "file": "computations/test_q0_migration_tolerance_triage.py",
-      "line": 65,
+      "line": 68,
       "constant": "q0_muon",
       "literal": "1.1099785955573347199",
       "canonical": "1.1099785955573347198997632204832250266562084087801536866079811461449",
       "verdict": "ROUNDED",
       "use_instead": "q_parameter.Q_MUON_50_DIGIT_STR"
-    },
-    {
-      "file": "computations/test_q0_migration_tolerance_triage.py",
-      "line": 72,
-      "constant": "q0",
-      "literal": "1.1099785827513808",
-      "canonical": "1.1099785827513808075916690956107688798744991218736",
-      "verdict": "TRUNCATED",
-      "use_instead": "q_parameter.Q_MP"
-    },
-    {
-      "file": "computations/test_q0_migration_tolerance_triage.py",
-      "line": 72,
-      "constant": "q0",
-      "literal": "1.1099785827513808",
-      "canonical": "1.1099785827513808075916690956107688798744991218736",
-      "verdict": "TRUNCATED",
-      "use_instead": "q_parameter.Q_MP"
     },
     {
       "file": "computations/three_quark_borromean_lp_sweep.py",
@@ -1586,15 +1279,6 @@
       "use_instead": "q_parameter.Q_MUON_50_DIGIT_STR"
     },
     {
-      "file": "computations/two_quark_volume_weighted_clean.py",
-      "line": 25,
-      "constant": "q0_muon",
-      "literal": "1.1099785955541805",
-      "canonical": "1.1099785955573347198997632204832250266562084087801536866079811461449",
-      "verdict": "DIVERGENT",
-      "use_instead": "q_parameter.Q_MUON_50_DIGIT_STR"
-    },
-    {
       "file": "computations/wedderburn_beta3_provenance_probe.py",
       "line": 102,
       "constant": "q0_muon",
@@ -1605,7 +1289,7 @@
     },
     {
       "file": "computations/wedderburn_mass_table_convention_d.py",
-      "line": 72,
+      "line": 74,
       "constant": "m_e",
       "literal": "0.51099895",
       "canonical": "0.51099895069",
@@ -1659,8 +1343,8 @@
     }
   ],
   "scriptHash": "a68397977099",
-  "scriptCommitSha": "970d06ba89cc8ef6b62881f2e71f1684b241c3b4",
-  "commitSha": "d7ca4c0874824e8bd41e3f45af586d0efc831050",
+  "scriptCommitSha": "c0a50e538acfacd921f6f9cc297dd352b02e3f1c",
+  "commitSha": "cd5c338782a6471cda22c6915341cbbc469e31a9",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

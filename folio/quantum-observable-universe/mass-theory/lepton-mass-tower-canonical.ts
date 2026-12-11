@@ -9,7 +9,7 @@ export default conjecture({
   title:
     "Canonical operator-level lepton-mass-tower formula: there exists a categorical formula $\\mathfrak{m}(K_\\ell) = m_e \\cdot \\mathcal{F}_\\ell(q)$ for each lepton $\\ell \\in \\{\\mathfrak{e}, \\mu, \\tau\\}$ expressed as a per-braid Markov-trace-weighted sum over $K_\\ell$'s braid representative, without invoking the superseded scalar aether density $\\rho_q = 1/\\hbar_q^2$ as a dimensional factor.",
   uses: [
-    "prop:rho-k-graded-expansion",
+    "rem:rho-k-graded-expansion",
     "conj:per-braid-mass-tower",
     "prop:categorical-mass-markov",
     "def:typed-crossing-operator",
@@ -42,7 +42,7 @@ export default conjecture({
       date: "2026-05-24",
       body:
         "**Open conjecture (PR #1127 Phase 3 finding).** Set up the formal framework " +
-        "for the lepton variant of [`prop:rho-k-graded-expansion`](rho-k-graded-expansion.md). " +
+        "for the lepton variant of [`rem:rho-k-graded-expansion`](rho-k-graded-expansion.md). " +
         "The atomic graded expansion `ρ_K^LO + ρ_K^single-gen + ρ_K^pair-gen + ...` is " +
         "framed for nuclei (LO piece `Z·m_p + N·m_n + Z·m_e`); for leptons (`Z = N = 0`), " +
         "the LO piece is **zero**, and the canonical formula must take a different form. " +

@@ -6,10 +6,14 @@ Variant  (not adopted): μ₁ = 1/(2 · 2π · [2]_q),     same H, c₂ formulas
 so H = 1/(4π) exactly and c₂ = Δ_B3/(16π² [2]_q).
 CODATA appears only in the comparison column; it chooses nothing.
 """
-from mpmath import mp, mpf, zeta, polylog, log, pi, findroot
+from mpmath import mp, mpf, zeta, polylog, log, pi
+import sys as _sx; from pathlib import Path as _Px  # noqa: E401
+_sx.path.insert(0, str(_Px(__file__).resolve().parents[2]))
+from exact_algebraic import schwinger_branch  # certified cut of the perturbative branch (qou-sdx8)
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.constants import Q_50_DIGIT_STR  # noqa: E402
 
-mp.dps = 50
+set_compute_dps(50)
 q = mpf(Q_50_DIGIT_STR)   # proton pin (Carl, Nov 28)
 CODATA = mpf("137.035999177")           # comparison only
 
@@ -21,8 +25,11 @@ D = zeta(3) - polylog(3, q ** -2)
 
 def inv_alpha(mu1):
     H, c2 = s2 * mu1, s2 * mu1 ** 2 * D
-    f = lambda a: 1 / a - (T + Z + a * H * (1 - h2 * a) + c2 * a ** 2)
-    return 1 / findroot(f, 1 / mpf(137)), H, c2
+    # f(a) = 1/a - (T + Z + a*H*(1 - h2*a) + c2*a^2) = 0 is the cubic
+    #   (H*h2 - c2) a^3 - H a^2 - (T + Z) a + 1 = 0, i.e. schwinger_branch's cubic with
+    #   T -> T + Z and c*H = H*h2 - c2. The branch continuing a = 1/(T+Z) is the one the
+    #   former findroot(f, 1/137) converged to.
+    return 1 / schwinger_branch(T + Z, H, h2 - c2 / H), H, c2
 
 
 rows = [("baseline  mu1 = 1/(8 pi)", 1 / (8 * pi)),

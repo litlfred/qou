@@ -4,9 +4,9 @@ export default remark({
   label: "rem:nuclear-regimes-shadow-price-kinks-prior-art",
   title:
     "Prior art for toric chamber flips, magic-shell shadow-price kinks, and finite-nucleon phase walls",
-  interprets: "prop:nuclear-operator-regimes",
+  interprets: "rem:nuclear-operator-regimes",
   uses: [
-    "prop:nuclear-operator-regimes",
+    "rem:nuclear-operator-regimes",
     "prop:nuclear-chamber-groebner-basis",
   ],
   cites: [

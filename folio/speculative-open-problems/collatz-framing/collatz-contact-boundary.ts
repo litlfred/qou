@@ -3,6 +3,7 @@ import { conjecture } from "../../schema/builders";
 export default conjecture({
   label: "conj:collatz-contact-boundary",
   title: "Withdrawn contact-threshold reformulation of $q$-Collatz",
+  tracking: ["qcz9", "qou-ifot"],
   lean: {
     ref: "qou:QOU.BringsSurface.collatz_contact_boundary",
     validation: "stub",

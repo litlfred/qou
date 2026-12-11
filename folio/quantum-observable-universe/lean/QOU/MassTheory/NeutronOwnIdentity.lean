@@ -88,7 +88,8 @@ theorem wholeTrace_eq_trM (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
       QOU.BraidsAndKnots.trM_borromean_num (q - q⁻¹) /
         QOU.BraidsAndKnots.trM_borromean_den (q - q⁻¹) := by
   unfold wholeTrace sectorTrace qd2
-  rw [extremalV3_eq_one q hq, trace_borromeanV3A q hq, trace_borromeanV3B q hq]
+  rw [extremalV3_eq_one q hq, trace_borromeanV3A q hq.isUnit, trace_borromeanV3B q hq.isUnit]
+  simp only [Ring.inverse_eq_inv']
   unfold QOU.BraidsAndKnots.trM_borromean_num
     QOU.BraidsAndKnots.trM_borromean_den
   have hden : (q - q⁻¹) ^ 2 + 4 = (q ^ 2 + 1) ^ 2 / q ^ 2 := by field_simp; ring
@@ -102,7 +103,7 @@ unchanged. -/
 theorem wholeTrace_reflect (q : R) (hq : q ≠ 0) :
     sectorTrace q (q⁻¹ ^ 3) q⁻¹ q (q ^ 3) = wholeTrace q := by
   unfold wholeTrace sectorTrace
-  rw [trace_borromeanV3A q hq, trace_borromeanV3B q hq]
+  rw [trace_borromeanV3A q hq.isUnit, trace_borromeanV3B q hq.isUnit]
   ring
 
 /-- `F_Bor = tr_M(β_Bor)·[3]_q!/q³` (the production observable; the production code takes the
@@ -139,7 +140,7 @@ ratio `q⁻²` exactly. -/
 theorem sector_ratio (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
     sectorF q q⁻¹ (borromeanV3B q) = q⁻¹ ^ 2 * sectorF q q (borromeanV3A q) := by
   unfold sectorF qd2
-  rw [trace_borromeanV3A q hq, trace_borromeanV3B q hq]
+  rw [trace_borromeanV3A q hq.isUnit, trace_borromeanV3B q hq.isUnit]
   have e2 : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
   rw [e2]
   field_simp

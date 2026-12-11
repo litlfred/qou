@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "morton-manchon-2007-homfly-annulus",
+  "type": "article",
+  "title": "Geometrical relations and plethysms in the Homfly skein of the annulus",
+  "author": [
+    {
+      "family": "Morton",
+      "given": "Hugh R."
+    },
+    {
+      "family": "Manchón",
+      "given": "Pedro M. G."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2007
+      ]
+    ]
+  },
+  "number": "arXiv:0707.2851",
+  "note": "ACCESS: arXiv open page; PDF read (abstract, introduction, section headings) for this ingest 2026-12-05 from an owner-supplied copy (v1, 19 Jul 2007), not placed in library/ or redistributed (light ingest, owner 2026-12-04). UNVERIFIED: journal venue, volume, pages, DOI (recalled: J. London Math. Soc. 78 (2008)). Formulae relating Schur functions and Turaev's closed-braid basis of the Homfly skein of the annulus, Rosso-Jones cable formula via plethysm. Verdict: background for Hecke closures; no gap-closing statement found at this depth."
+}

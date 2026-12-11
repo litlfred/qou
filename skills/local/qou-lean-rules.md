@@ -572,11 +572,47 @@ the parameter). What is *not* cheap is the downstream code that
 inherits the wrong specialisation and accretes archimedean assumptions
 silently. Prefer the more general signature at the point of authoring.
 
-**Lean integer / rational literals** — `(2 : R)`, `((3 : ℕ) : R)`,
-`((p / q : ℚ) : R)` — are uniformly available over any `CommRing R`
-(via `Nat.cast`, `Int.cast`, `Rat.cast`), so concrete combinatorial
-identities like `[2]_q = q + q⁻¹` state cleanly over generic `R` with
-`q : R`.
+**Ring first; a field only where the argument needs one (STRICT, owner 2026-12-07).**
+Owner, on the generic-q Schur–Weyl PR: "change over all... this is part of strangulation
+milestone" / "should have been done this way in first place, why not? update skills/processes"
+/ "QOU preference". The table row "Inverse ⇒ `[Field R]`" is **not** a licence to state a
+whole file over a field. Before writing a `[Field K]` binder:
+
+1. State the structural result over `{R : Type*} [CommRing R]`. Write an inverse as a unit
+   (`q : Rˣ`, `IsUnit q`, or a pair `q qi` with `q * qi = 1`, as `QuantumGLJantzen` does),
+   never `q⁻¹` in a field.
+2. Where the proof needs something a ring lacks, turn that thing into a **named hypothesis
+   of the ring theorem**: semisimplicity, a Wedderburn split `A ≃ₐ[R] Π λ, Matrix _ _ R`, a
+   unit determinant, or a nonzero quantum integer as `IsUnit`. Then discharge that
+   hypothesis over a field in a separate, small instantiation lemma.
+3. Dimension counting (`finrank`, ranks, "dim A ≤ dim B so equal") is the usual reason a
+   proof is a field proof. Keep it in the instantiation layer. Don't let it decide the
+   signature of the main theorem.
+4. Each `docs/audits/base-ring-exceptions.json` entry must say **why the ring statement
+   fails**, with an example over a ring (ℤ[q,q⁻¹], a root of unity, a non-domain). "The
+   proof uses dimensions" is not a reason. Strangler crossings with no such reason are
+   refactored before merge.
+
+Why this rule exists: the 2026-12-07 double-centraliser work was first written over
+fields, following the field-based APIs it built on, and its base-ring crossings went into
+exceptions instead of being designed away. Field-first signatures spread downstream and
+cost the strangulation milestone a refactor later.
+
+**No fractions in a ring statement; use divided powers (STRICT, owner 2026-12-07).**
+Owner, 02:09:57Z: *"Yes ... No fractions.  Lots doing divided powers.   Follow corpus"*.
+Integer literals `(2 : R)`, `((3 : ℕ) : R)` are available over any `CommRing R` and
+state identities like `[2]_q = q + q⁻¹` (with `q` a unit) cleanly. A rational constant
+such as 1/2, 3/8 or 2/3 is **not**: do not bring it in as `⅟2`, `[Invertible 2]`,
+`Ring.inverse 2` or `((p / q : ℚ) : R)` (which needs a division ring anyway). Clear the
+denominator, or state the quantity as a divided power (`x^[n] = xⁿ/n!` as the corpus's
+`MathlibExt/DividedPowerHurwitzRing.lean` and the q-divided-power files do), and follow
+the divided-power conventions already in the corpus. The `divided-power` strangler
+ratchet ([`strangler-guard`](strangler-guard.md)) holds the line.
+
+**Measured values never enter a formal proof** (`req:content-lifecycle#no-measured-values-in-proofs`;
+the owner is a mathematician). The CODATA row of the table above is for a labelled
+input definition behind the archimedean wall, read only by compute and witnesses;
+no theorem's hypotheses or proof may use it.
 
 **Archimedean specialisation** — when a generic-`R` block needs to
 specialise to `ℝ` for a numerical evaluation (e.g. computing the

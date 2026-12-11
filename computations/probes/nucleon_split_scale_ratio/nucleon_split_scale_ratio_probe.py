@@ -20,6 +20,7 @@ sys.path.insert(0, str(ROOT / "computations" / "substrate"))
 sys.path.insert(0, str(ROOT / "computations"))
 
 from qou_substrate.constants import q_at  # noqa: E402
+from tetrahedral_3d_simplicial_binding import solve_form_b_alpha  # noqa: E402
 
 WORK_DPS = 85
 mp.dps = WORK_DPS
@@ -32,11 +33,11 @@ t0_em = (
     + mpf(2) / (mpf(3) * pi)
 )
 hab_norm = ((q**2 - q ** (-2)) / h) / (mpf(8) * pi)
-alpha_inv = mp.findroot(
-    lambda a: a**3 - t0_em * a**2 - hab_norm * a + h**2 * hab_norm,
-    t0_em,
-)
-alpha = mpf(1) / alpha_inv
+# The Form-B cubic a^3 - T a^2 - H a + h^2 H = 0 for a = alpha^-1, as a certified cut:
+# the root is algebraic over Q(q, 1/pi), isolated by interval Newton on Arb balls
+# (solve_form_b_alpha; was mp.findroot from T, bean qou-sdx5).
+alpha = solve_form_b_alpha(q)
+alpha_inv = mpf(1) / alpha
 assert abs(alpha_inv - (t0_em + hab_norm * alpha * (mpf(1) - h**2 * alpha))) < mpf(10) ** (-80)
 assert abs(alpha_inv - mpf("137.03599912695091242")) < mpf("1e-16")
 Q = mpf(1) / mpf(3)

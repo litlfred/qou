@@ -45,10 +45,10 @@ theorem der3_zero_dir (p : F3) : der3 0 p = 0 := by
 section Family
 
 /-- The linear forms `a, b, c, s = Y₁, Y₂, Y₃, −Y₁ − Y₂ − Y₃`. -/
-noncomputable abbrev peS : F3 := -(Yg 0 + Yg 1 + Yg 2)
+abbrev peS : F3 := -(Yg 0 + Yg 1 + Yg 2)
 
 /-- The left-multiplication parts, for `i < j`. -/
-noncomputable def peW0 : Fin 5 → Fin 5 → F3 :=
+def peW0 : Fin 5 → Fin 5 → F3 :=
   ![![0, 0, peS, Yg 0, Yg 1 + Yg 2],
     ![0, 0, 0, Yg 1, -Yg 1],
     ![0, 0, 0, Yg 2, Yg 0 + Yg 1],
@@ -56,15 +56,15 @@ noncomputable def peW0 : Fin 5 → Fin 5 → F3 :=
     ![0, 0, 0, 0, 0]]
 
 /-- The Leibniz parts, for `i < j`. -/
-noncomputable def peD0 : Fin 5 → Fin 5 → Fin 3 → F3 :=
+def peD0 : Fin 5 → Fin 5 → Fin 3 → F3 :=
   ![![0, d12, -d12 - d23, 0, d23],
     ![0, 0, d23, 0, -d12 - d23],
     ![0, 0, 0, 0, d12],
     ![0, 0, 0, 0, 0],
     ![0, 0, 0, 0, 0]]
 
-noncomputable def peW (i j : Fin 5) : F3 := peW0 i j + peW0 j i
-noncomputable def peD (i j : Fin 5) : Fin 3 → F3 := peD0 i j + peD0 j i
+def peW (i j : Fin 5) : F3 := peW0 i j + peW0 j i
+def peD (i j : Fin 5) : Fin 3 → F3 := peD0 i j + peD0 j i
 
 theorem peW0_mem (i j : Fin 5) : peW0 i j ∈ FF3 1 := by
   have a := Yg_mem_FF3 0
@@ -98,7 +98,7 @@ theorem peD_mem (i j : Fin 5) (k : Fin 3) : peD i j k ∈ FF3 2 :=
   add_mem (peD0_mem i j k) (peD0_mem j i k)
 
 /-- The underlying linear maps. -/
-noncomputable def peF (i j : Fin 5) : F3 →ₗ[ℚ] F3 :=
+def peF (i j : Fin 5) : F3 →ₗ[ℚ] F3 :=
   LinearMap.mulLeft ℚ (peW i j) + derL (peD i j)
 
 theorem peF_apply (i j : Fin 5) (p : F3) : peF i j p = peW i j * p + der3 (peD i j) p := rfl
@@ -110,7 +110,7 @@ theorem raises_peF (i j : Fin 5) : Raises (peF i j) :=
 variable (N : ℕ)
 
 /-- **The five-strand family** on `M3 N`. -/
-noncomputable def xE (i j : Fin 5) : Module.End ℚ (M3 N) := qop N (peF i j) (raises_peF i j)
+def xE (i j : Fin 5) : Module.End ℚ (M3 N) := qop N (peF i j) (raises_peF i j)
 
 variable {N}
 
@@ -233,7 +233,7 @@ theorem word_eq_zero_of_qop (g : Fin 6 → Module.End ℚ (M3 N))
     simpa [hw] using hq
 
 /-- The first-four-strand generators of a relabelled family. -/
-noncomputable def relGen (σ : Fin 5 → Fin 5) : Fin 6 → Module.End ℚ (M3 N) :=
+def relGen (σ : Fin 5 → Fin 5) : Fin 6 → Module.End ℚ (M3 N) :=
   ![xE N (σ 0) (σ 1), xE N (σ 0) (σ 2), xE N (σ 0) (σ 3), xE N (σ 1) (σ 2),
     xE N (σ 1) (σ 3), xE N (σ 2) (σ 3)]
 
@@ -263,7 +263,7 @@ section Sum
 variable (N : ℕ)
 
 /-- Left multiplication: `ℚ⟨Y₁, Y₂, Y₃⟩ → End(M3 N)`. -/
-noncomputable def psiL : F3 →ₐ[ℚ] Module.End ℚ (M3 N) :=
+def psiL : F3 →ₐ[ℚ] Module.End ℚ (M3 N) :=
   FreeAlgebra.lift ℚ ![qL N 0, qL N 1, qL N 2]
 
 variable {N}
@@ -287,7 +287,7 @@ theorem xE_eq_psiL {i j : Fin 5} {w : F3} (hw : peW i j = w) (hD : peD i j = 0) 
 def swp : Fin 5 → Fin 5 := ![0, 3, 2, 1, 4]
 
 /-- The hexagon-polynomial sum of the permutation argument. -/
-noncomputable def hexSum (g : F2) : F3 :=
+def hexSum (g : F2) : F3 :=
   eval (Yg 0) (Yg 2) g + eval (Yg 0) peS g + eval (Yg 1) (Yg 2) g + eval (Yg 1) peS g
 
 /-- **The permutation sum lies in `FF3 N`.** -/
@@ -325,7 +325,7 @@ local notation "𝕏" => FreeAlgebra.ι ℚ (0 : Fin 2)
 local notation "𝕐" => FreeAlgebra.ι ℚ (1 : Fin 2)
 
 /-- The substitution `Yᵢ ↦ X_{g i}` from `ℚ⟨Y₁, Y₂, Y₃⟩` to `ℚ⟨X, Y⟩`. -/
-noncomputable def qmap (g : Fin 3 → Fin 2) : F3 →ₐ[ℚ] F2 :=
+def qmap (g : Fin 3 → Fin 2) : F3 →ₐ[ℚ] F2 :=
   FreeAlgebra.lift ℚ fun i => FreeAlgebra.ι ℚ (g i)
 
 /-- The substitution preserves word length, so it maps `FF3 m` into `FF m`. -/

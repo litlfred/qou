@@ -1,7 +1,8 @@
 # Probe (not a proof): smallest U(N,W) over a W grid N^(0.45..0.69), and 2e_N, for large N.
 import sys; sys.path.insert(0,'.')
 from mpmath import mp, mpf, log, sqrt
-mp.dps=30
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(30)
 exec(open('constant_cut_table.py').read().split('print("N  W*')[0])
 for N in [10**5, 10**6, 10**7, 10**8, 10**9, 10**10]:
     a,L,eN,z=parts(N)

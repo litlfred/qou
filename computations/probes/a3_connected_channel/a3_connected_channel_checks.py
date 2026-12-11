@@ -22,7 +22,9 @@ def C_of(A,letters):
     W=word_elem(A,letters); c=list(range(A-1)); (wc,)=word_elem(A,c).keys()
     conn={w:v for w,v in W.items() if full_support(w)}
     return sp.cancel(tr_elem(conn)/tr_T(wc))
-import mpmath as mm; mm.mp.dps=30
+import mpmath as mm
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(30)
 sys.path[:0]=[str(HERE.parents[1]), str(HERE.parents[2] / 'qou-mass/src/qou_mass/_internal')]
 from q_parameter import Q_MP
 from codata_constants import M_E_MEV  # noqa: E402

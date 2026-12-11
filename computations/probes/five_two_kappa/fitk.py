@@ -1,6 +1,7 @@
 """Fit kappa_2, kappa_3 from exact Kashaev values (N=150..500) after removing kappa_1; compare with gauss_exact.py."""
 import mpmath as mp
-mp.mp.dps=50
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(50)
 exec(open('numhp.py').read().split("res={}")[0])
 Ns=[150,200,250,300,350,400,450,500]
 rs={N:kashaev(N)/(mp.exp(N*zeta)*N**mp.mpf(1.5)*om) for N in Ns}

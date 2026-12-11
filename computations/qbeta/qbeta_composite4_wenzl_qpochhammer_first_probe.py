@@ -51,7 +51,7 @@ from _precision import set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
-C3_TARGET = "-2.06934257711516783787971951725"
+C3_TARGET = __import__("qbeta_utils").c3_proton_str(50)
 
 
 # ── Python mirror of QOU.Machinery.QPochhammer (Lean, PR #1791) ──

@@ -483,6 +483,11 @@ def chi_rust_at_q_mpf(
             "(--use-mu-n-blocks) does not need it."
         )
     laurent = ph.chi_q_via_gp(list(shape), n_strands, list(word))
+    return _laurent_at_q_mpf(laurent, q_mpf)
+
+
+def _laurent_at_q_mpf(laurent, q_mpf: object) -> object:
+    """Sum an exact half-exponent Laurent `[(d_key, c_str), ...]` at q."""
     # Precompute sqrt_q once: half-exp keys are math q-exp · 2, so
     # q^(d_key/2) = sqrt_q^d_key with d_key an integer. mpmath does
     # binary integer exponentiation — much faster than fractional
@@ -493,6 +498,36 @@ def chi_rust_at_q_mpf(
         d_int = int(d_key)
         total = total + mpmath.mpf(int(c_str)) * (sqrt_q ** d_int)
     return total
+
+
+def chi_rust_at_q_mpf_batch(
+    shapes: list[tuple[int, ...]],
+    n_strands: int,
+    word: list[tuple[int, int]],
+    q_mpf: object,
+) -> list[object]:
+    """`[chi_rust_at_q_mpf(λ, n_strands, word, q_mpf) for λ in shapes]`
+    from ONE Geck–Pfeiffer reduction (`chi_lambdas_via_gp`, beans
+    qou-mtx9 / qou-za3q).
+
+    The reduction depends on `(n_strands, word)` only, so the per-shape
+    loop repeated it once per λ. The batched call returns the same exact
+    integer Laurent per shape (checked equal as Python objects on the
+    D / T / ³He / ⁴He atomic words,
+    `probes/chi_batched_gp/batched_vs_per_shape_probe.py`), and the sum
+    at q is the same code, so every value is bit-identical. ⁴He, all 77
+    partitions: 466 s → 6.6 s.
+    """
+    if ph is None:
+        raise RuntimeError(
+            "pyhecke_native unavailable: the Rust reference chi_lambdas_via_gp "
+            "cannot run."
+        )
+    shapes = [tuple(s) for s in shapes]
+    if not shapes:
+        return []
+    laurents = ph.chi_lambdas_via_gp([list(s) for s in shapes], n_strands, list(word))
+    return [_laurent_at_q_mpf(lau, q_mpf) for lau in laurents]
 
 
 # ── Main: benchmark vs Rust chi_q_via_gp ──────────────────────────

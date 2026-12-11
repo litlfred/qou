@@ -1,0 +1,47 @@
+II, 4. Das Problem der A, 213
+
+Die Disposition für die folgenden Entwickelungen ist mit dem,
+was wir sagten, bereits gegeben. Es gilt zunächst, das Problem der
+A in explieiter Form aufzustellen, wobei wir wieder in ausgiebiger
+Weise von geometrischer Interpretation Gebrauch machen werden.
+Indem wir sodann die zugehörigen Resolventen studiren, gewinnen
+wir den Uebergang zu den Jacobi’schen Gleichungen sechsten Grades
+und den auf dieselben bezüglichen Untersuchungen von Brioschi
+und Kronecker. Ich wende mich schliesslich zur Auflösung unseres
+Problems und zeige, dass sich dieselbe mit Hülfe einer Ikosaederglei-
+chung und einer zutretenden Quadratwurzel, in genauer Analogie mit
+der im vorigen Kapitel dargelegten Gordan’schen Theorie, durch-
+führen lüsst*).
+
+$ 2. Die Substitutionen der A; invariante Formen.
+
+Um jetzt zunächst die Substitutionen unserer A explieite zu be-
+stimmen, recurriren wir auf die erzeugenden Ikosaedersubstitutionen
+$ und Z, bez. U. Wir hatten für die A,, A:
+
+Sk eHtEh, = elg
+(3) TFT Ay,
+VB .y=- te) hl — EA;
+\U: %=-Tf4, =Hth,.
+Indem wir dieselben Formeln für die A,’, Ay anschreiben**), erhalten
+wir aus (1) für unsere A folgende Substitutionen:
+S: N =A, A=&A, Ay=eA,
+VA, = AtHA+A,
+(4 T:1Y5 A —=2A+ (+) At+(te)A,
+Vy-2Ahtlet+MAtEtE)A;
+U:A) =—A,, A=—A, y=-A,
+Variabelen Ay, Ay," An—ı bezieben. Ich habe dies für a = 7 im 15. Bande
+
+2
+der Math. Annalen (1879) in Ausführung gebracht, siehe insbesondere pag.
+268—275 daselbst.
+
+*) Die hauptsächlichen bei/der folgenden Darstellung zu benutzenden Ueber-
+legungen sind von mir am 18. Nov. 1876 der Erlanger Societit vorgelegt worden
+[ Weitere Untersuchungen über das Ikosaeder, 1]; man vergl. ferner den zweiten
+Abschnitt meiner im zwölften Annalenbande (1877) unter gleichem Titel erschie-
+nenen Abhandlung. Die Entwickelungen $ 8-13 wurden jetzt erst hinzugefügt.
+
+**) Es wird, wie ich hoffe, kein Missverstündniss euzeugen, dass die Buch-
+staben A,', A, gerade auch in den Formeln (3) linker Hand, in natürlich ganz
+anderer Bedeutung, gebraucht worden sind,

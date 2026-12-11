@@ -506,9 +506,9 @@ fn main() {
 
             struct B { z: usize, n: usize, name: &'static str, q_exp: f64 }
             let benchmarks = [
-                B{z:1,n:2,name:"³H→³He",q_exp:0.01861},B{z:6,n:8,name:"¹⁴C→¹⁴N",q_exp:0.15648},
-                B{z:27,n:33,name:"⁶⁰Co→⁶⁰Ni",q_exp:0.31817},B{z:38,n:52,name:"⁹⁰Sr→⁹⁰Y",q_exp:0.54590},
-                B{z:55,n:82,name:"¹³⁷Cs→¹³⁷Ba",q_exp:0.51400},B{z:83,n:127,name:"²¹⁰Bi→²¹⁰Po",q_exp:1.16270},
+                B{z:1,n:2,name:"³H→³He",q_exp:qou_named_inputs::AME2020_QBETA_H3_MEV},B{z:6,n:8,name:"¹⁴C→¹⁴N",q_exp:qou_named_inputs::AME2020_QBETA_C14_MEV},
+                B{z:27,n:33,name:"⁶⁰Co→⁶⁰Ni",q_exp:qou_named_inputs::Q_CO60_MEV},B{z:38,n:52,name:"⁹⁰Sr→⁹⁰Y",q_exp:qou_named_inputs::AME2020_QBETA_Sr90_MEV},
+                B{z:55,n:82,name:"¹³⁷Cs→¹³⁷Ba",q_exp:0.51400},B{z:83,n:127,name:"²¹⁰Bi→²¹⁰Po",q_exp:qou_named_inputs::Q_BI210_MEV},
             ];
             println!("Q-VALUES (transfer matrix, log_q basis, κ_q={:.6} MeV, ln(q)={:.6}, q₀={:.5})", kappa_q, ln_q, engine.q);
             println!("{:>16} {:>8} {:>8} {:>8} {:>8} {:>7}", "Decay","Q_pred","Q_exp","log_q","F","Error");
@@ -615,12 +615,12 @@ fn main() {
 
             struct B { z: usize, n: usize, name: &'static str, q_exp: f64 }
             let benchmarks = [
-                B{z:1,n:2,name:"³H→³He",q_exp:0.01861},
-                B{z:6,n:8,name:"¹⁴C→¹⁴N",q_exp:0.15648},
-                B{z:27,n:33,name:"⁶⁰Co→⁶⁰Ni",q_exp:0.31817},
-                B{z:38,n:52,name:"⁹⁰Sr→⁹⁰Y",q_exp:0.54590},
+                B{z:1,n:2,name:"³H→³He",q_exp:qou_named_inputs::AME2020_QBETA_H3_MEV},
+                B{z:6,n:8,name:"¹⁴C→¹⁴N",q_exp:qou_named_inputs::AME2020_QBETA_C14_MEV},
+                B{z:27,n:33,name:"⁶⁰Co→⁶⁰Ni",q_exp:qou_named_inputs::Q_CO60_MEV},
+                B{z:38,n:52,name:"⁹⁰Sr→⁹⁰Y",q_exp:qou_named_inputs::AME2020_QBETA_Sr90_MEV},
                 B{z:55,n:82,name:"¹³⁷Cs→¹³⁷Ba",q_exp:0.51400},
-                B{z:83,n:127,name:"²¹⁰Bi→²¹⁰Po",q_exp:1.16270},
+                B{z:83,n:127,name:"²¹⁰Bi→²¹⁰Po",q_exp:qou_named_inputs::Q_BI210_MEV},
             ];
 
             println!("{:>16} {:>8} {:>8} {:>8} {:>8} {:>7} {:>7} {:>7} {:>10} {:>8}",
@@ -763,7 +763,7 @@ fn main() {
             // but with 3A strands and quark-level type classification.
 
             let m_e_mev = hecke_engine::kg::value_f64(&qou_constants::codata::M_E_MEV); // electron rest mass, KG default CODATA edition (issue #11247)
-            let q_neutron_mev = 0.78233355931_f64; // Q(n→p e⁻ ν̄) = m_n − m_p − m_e, CODATA 2022 (was 0.78233341, the 2018 value)
+            let q_neutron_mev = hecke_engine::kg::neutron_beta_q_mev(); // Q(n→p e⁻ ν̄) = m_n − m_p − m_e from the KG, exact difference, one rounding
             let min_q_threshold = 0.001_f64;        // MeV, filter near-zero noise
 
             let ln_q = engine.q.ln();
@@ -845,12 +845,12 @@ fn main() {
             // ── Benchmark nuclei ────────────────────────────────────
             struct B { z: usize, n: usize, name: &'static str, q_exp: f64 }
             let benchmarks = [
-                B{z:1,n:2,name:"³H→³He",q_exp:0.01861},
-                B{z:6,n:8,name:"¹⁴C→¹⁴N",q_exp:0.15648},
-                B{z:27,n:33,name:"⁶⁰Co→⁶⁰Ni",q_exp:0.31817},
-                B{z:38,n:52,name:"⁹⁰Sr→⁹⁰Y",q_exp:0.54590},
+                B{z:1,n:2,name:"³H→³He",q_exp:qou_named_inputs::AME2020_QBETA_H3_MEV},
+                B{z:6,n:8,name:"¹⁴C→¹⁴N",q_exp:qou_named_inputs::AME2020_QBETA_C14_MEV},
+                B{z:27,n:33,name:"⁶⁰Co→⁶⁰Ni",q_exp:qou_named_inputs::Q_CO60_MEV},
+                B{z:38,n:52,name:"⁹⁰Sr→⁹⁰Y",q_exp:qou_named_inputs::AME2020_QBETA_Sr90_MEV},
                 B{z:55,n:82,name:"¹³⁷Cs→¹³⁷Ba",q_exp:0.51400},
-                B{z:83,n:127,name:"²¹⁰Bi→²¹⁰Po",q_exp:1.16270},
+                B{z:83,n:127,name:"²¹⁰Bi→²¹⁰Po",q_exp:qou_named_inputs::Q_BI210_MEV},
             ];
 
             println!("{:>16} {:>4} {:>5} {:>10} {:>10} {:>10} {:>10} {:>7} {:>10} {:>7}",

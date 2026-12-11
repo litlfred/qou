@@ -1,0 +1,51 @@
+I, 5. Allgemeine Theoreme und Gesichtspunkte. 131
+
+während wir sonst gewöhnlich die v nach ihrer Grösse anordneten),
+für »,=3, 4, 5 der Reihe nach Tetraeder, Oktaeder, Ikosaeder, so-
+dann für grössere Werthe von », eine unendliche Reihe transcendenter
+“Functionen, deren Abschluss für », — oo die elliptischen Modulfunc-
+tionen sind.
+
+$ 7. Auflösung der Tetraedeı-, Oktaeder- und Ikosaeder-Gleichung
+durch elliptische Modulfunctionen.
+
+So kurz die vorstehenden Andeutungen sind, so genügen sie doch,
+um verständlich zu machen, warum man die Gleichungen des Tetra-
+eders, Oktaeders, Ikosaeders (oder auch den speciellen, gerade genannten
+Fall der Diedergleichung) durch elliptische Modulfunctionen lösen kann.
+Gedenken wir zunächst der logarithmischen Auflösung der binomischen
+Gleichung: j
+
+"—=Z,
+oder auch, was ganz analog ist, der trigonometrischen Auflösung der
+Diedergleichung:
+at ot= —4Z+2.
+Beide Lösungen lassen sich als Grenzfall einer trivialen, algebraischen
+Lösung ansehen, die darin besteht, dass man, unter m eine beliebige
+positive ganze Zahl verstanden, zuvörderst & aus der Gleichung
+
+gmun—Z, oder grr + mr — —4Z +2
+berechnet und dann 2 einer rationalen Function von & gleich findet:
+ae".
+
+Die transcendenten Lösungen erwachsen hieraus, indem wir m = oo
+
+nehmen, worauf £" in der eben geschilderten Weise in e?, Er" +5"
+. &
+
+in 2 cosi& übergeht, und z—= e* wird.
+
+Genau dieselbe. Bewandtniss hat es nun mit der Darstellung unserer
+Fundamental-Irrationalitäten durch elliptische Modulfunctionen. Man
+überzeugt sich zunächst, dass eine jede der Schwarz’'schen Funetionen
+%,, Vs, v, sich durch jede andere »,', v,,v, eindeutig darstellen lässt,
+deren Exponenten ganzzahlige Multipla der ursprünglichen v,, vs, vs sind.
+Insbesondere also, wenn wir uns auf jene Serie von Funetionen be-
+schränken, bei denen „—=2, ,=3 sind, so wird zur eindeutigen
+Darstellung nur die Bedingung erforderlich sein, dass v, durch »,
+theilbar ist. Dies aber ist jedenfalls der Fall, wenn v, =® ist.
+Alle Functionen unserer Serie lassen sich also durch die elliptische Mo-
+
+Auls der elliptischen Functionen führt, und der andererseits in der Folge bei der
+
+Auflösung der Gleichungen dritten Grades zu Grunde gelegt werden wird,

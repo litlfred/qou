@@ -1,12 +1,10 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:categorical-instanton-exists",
+export default conjecture({
+  label: "conj:categorical-instanton-exists",
   title: "Existence of categorical instantons",
-  lean: { ref: "qou:QOU.CategoricalInstanton.exists",
-    validation: "not_checked",
-  },
   uses: ["def:categorical-instanton"],
-  proofs: ["prf:categorical-instanton-exists"],
+  tracking: ["qou-vqbn"],
+  cites: ["belavin-polyakov-schwartz-tyupkin1975"],
   tags: ["existence", "instanton", "self-duality"],
 });

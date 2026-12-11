@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Pair-channel diagonal elements of A2 = sum_i sigma_z^i tau_3^i on q-CG spin and isospin pair states.
 Pre-registered in PREREGISTRATION_singlet.md. Corpus coproduct (left K^-1, right K) as in the state derivation."""
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 import sympy as sp
 from functools import reduce
 from mpmath import mp, mpf
-mp.dps = 30
+set_compute_dps(30)
 kp = lambda *m: reduce(lambda a, b: sp.kronecker_product(a, b), m)
 def run(sv):
     s = sp.Float(sv, 40); q = s**2
@@ -25,8 +26,8 @@ def run(sv):
             v = kp(va, vb)
             out[(a, b)] = sp.N((v.T*A2*v)[0], 15)
     return out
-for label, sv in (("q=1", "1.0"), ("q0", "1.0535")):   # s = sqrt(1.1099785827513808)
-    sv = sv if label == "q=1" else str(1.1099785827513808**0.5)
+from qou_substrate.constants import Q_50_DIGIT_STR  # proton-pinned q0, 50 digits (read, not copied)
+for label, sv in (("q=1", "1.0"), ("q0", mp.nstr(mp.sqrt(mpf(Q_50_DIGIT_STR)), 40))):   # s = sqrt(q0)
     o = run(sv)
     print(label)
     for (a, b), x in o.items():

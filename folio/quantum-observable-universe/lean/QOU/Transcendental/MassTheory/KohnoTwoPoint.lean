@@ -6,6 +6,7 @@ import Mathlib.Tactic.Module
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Topology.Algebra.Module.FiniteDimension
+import QOU.Core.KohnoTwoPoint
 
 /-!
 # Drinfeld–Kohno for two strands, proved
@@ -29,174 +30,17 @@ Scope: two strands only. The `n`-strand theorem (Kohno 1987, Thm 1.2.8 and
 Remark 1.3.14) is cited elsewhere, not proved here.
 
 Basis order of `V ⊗ V`: `0 = ↑↑, 1 = ↑↓, 2 = ↓↑, 3 = ↓↓`.
+
+The algebraic part (the matrices `Ω`, `P_anti`, the flip, `Ř(q)`, the conjugator, and the
+conjugation, trace and Hecke identities for the classical exchange) lives in
+`QOU.Core.KohnoTwoPoint`, same namespace, same names, over a commutative ring in which `2` and
+`q` are units. What stays here is the KZ transport along the half-turn and its consequences at
+`q = e^c`.
 -/
 
 open Matrix Set
 
 namespace QOU.Mass.KohnoTwoPoint
-
-/-! ## Algebraic part, over any field -/
-
-section Algebra
-
-variable {R : Type*} [Field R] [CharZero R]
-
-/-- The split Casimir `Ω = e⊗f + f⊗e + ½ h⊗h` on `V ⊗ V`. -/
-def casimir : Matrix (Fin 4) (Fin 4) R :=
-  !![1/2, 0, 0, 0;
-     0, -1/2, 1, 0;
-     0, 1, -1/2, 0;
-     0, 0, 0, 1/2]
-
-/-- The projector onto the antisymmetric (singlet) line. -/
-def antiProj : Matrix (Fin 4) (Fin 4) R :=
-  !![0, 0, 0, 0;
-     0, 1/2, -1/2, 0;
-     0, -1/2, 1/2, 0;
-     0, 0, 0, 0]
-
-/-- The flip `x ⊗ y ↦ y ⊗ x`. -/
-def flip : Matrix (Fin 4) (Fin 4) R :=
-  !![1, 0, 0, 0;
-     0, 0, 1, 0;
-     0, 1, 0, 0;
-     0, 0, 0, 1]
-
-/-- The Jimbo R-matrix `Ř(q)` of `U_q(𝔰𝔩₂)` on `V ⊗ V`
-(eigenvalue `q` on the triplet, `-q⁻¹` on the singlet). -/
-def rCheck (q : R) : Matrix (Fin 4) (Fin 4) R :=
-  !![q, 0, 0, 0;
-     0, 0, 1, 0;
-     0, 1, q - q⁻¹, 0;
-     0, 0, 0, q]
-
-/-- The weight operator `K ⊗ K`, `K = diag(1, q²)`. -/
-def weightKK (q : R) : Matrix (Fin 4) (Fin 4) R :=
-  Matrix.diagonal ![1, q ^ 2, q ^ 2, q ^ 4]
-
-/-- The weight-preserving conjugator: identity on `↑↑` and `↓↓`, and on the
-weight-zero block it sends the classical eigenvectors `↑↓ ± ↓↑` to the
-`q`-eigenvectors of `Ř`. -/
-def conj (q : R) : Matrix (Fin 4) (Fin 4) R :=
-  !![1, 0, 0, 0;
-     0, 1, 0, 0;
-     0, (q - q⁻¹)/2, (q + q⁻¹)/2, 0;
-     0, 0, 0, 1]
-
-/-- Its inverse, when `q + q⁻¹ ≠ 0`. -/
-def conjInv (q : R) : Matrix (Fin 4) (Fin 4) R :=
-  !![1, 0, 0, 0;
-     0, 1, 0, 0;
-     0, -(q - q⁻¹)/(q + q⁻¹), 2/(q + q⁻¹), 0;
-     0, 0, 0, 1]
-
-lemma antiProj_mul_self : (antiProj : Matrix (Fin 4) (Fin 4) R) * antiProj = antiProj := by
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [antiProj, Matrix.mul_apply, Fin.sum_univ_four] <;> norm_num
-
-lemma casimir_eq : (casimir : Matrix (Fin 4) (Fin 4) R) = (1/2 : R) • 1 - (2 : R) • antiProj := by
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [casimir, antiProj] <;> norm_num
-
-lemma flip_eq : (flip : Matrix (Fin 4) (Fin 4) R) = 1 - (2 : R) • antiProj := by
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [flip, antiProj] <;> norm_num
-
-/-- On `ℂ² ⊗ ℂ²` the split Casimir is the flip minus one half. This is why the
-`n`-point KZ residues are `s_{ij} − ½` in the symmetric-group algebra
-(content block `def:kz-connection-sl2`). -/
-lemma casimir_eq_flip :
-    (casimir : Matrix (Fin 4) (Fin 4) R) = flip - (1/2 : R) • 1 := by
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [casimir, flip] <;> norm_num
-
-lemma qq_ne {q : R} (hq0 : q ≠ 0) (hq : q ^ 2 + 1 ≠ 0) : q + q⁻¹ ≠ 0 := by
-  intro h
-  apply hq
-  have : q * (q + q⁻¹) = q ^ 2 + 1 := by field_simp
-  rw [← this, h, mul_zero]
-
-lemma conj_mul_conjInv {q : R} (hq0 : q ≠ 0) (hq : q ^ 2 + 1 ≠ 0) :
-    conj q * conjInv q = 1 := by
-  have h := qq_ne hq0 hq
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [conj, conjInv, Matrix.mul_apply, Fin.sum_univ_four] <;> field_simp <;> ring
-
-lemma conjInv_mul_conj {q : R} (hq0 : q ≠ 0) (hq : q ^ 2 + 1 ≠ 0) :
-    conjInv q * conj q = 1 := by
-  have h := qq_ne hq0 hq
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [conj, conjInv, Matrix.mul_apply, Fin.sum_univ_four] <;> field_simp <;> ring
-
-/-- The conjugator preserves total weight: it commutes with `K ⊗ K`. -/
-lemma conj_commute_weight (q : R) : conj q * weightKK q = weightKK q * conj q := by
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [conj, weightKK, Matrix.mul_apply, Matrix.diagonal] <;> ring
-
-/-- The classical exchange shape `q·P_sym − q⁻¹·P_anti`, written with `P_anti`. -/
-def classicalExchange (q : R) : Matrix (Fin 4) (Fin 4) R :=
-  q • (1 - antiProj) - q⁻¹ • antiProj
-
-/-- **Algebraic core.** `Ř(q) · S = S · (q P_sym − q⁻¹ P_anti)`. -/
-theorem rCheck_mul_conj {q : R} (hq0 : q ≠ 0) :
-    rCheck q * conj q = conj q * classicalExchange q := by
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [rCheck, conj, classicalExchange, antiProj, Matrix.mul_apply, Fin.sum_univ_four] <;>
-    field_simp <;> ring
-
-theorem classicalExchange_eq_conj {q : R} (hq0 : q ≠ 0) (hq : q ^ 2 + 1 ≠ 0) :
-    classicalExchange q = conjInv q * rCheck q * conj q := by
-  rw [Matrix.mul_assoc, rCheck_mul_conj hq0, ← Matrix.mul_assoc, conjInv_mul_conj hq0 hq,
-    Matrix.one_mul]
-
-/-- The weighted trace of every power of the classical exchange equals that of
-`Ř(q)`, because the conjugator preserves weight. -/
-theorem trace_weight_classicalExchange_pow {q : R} (hq0 : q ≠ 0) (hq : q ^ 2 + 1 ≠ 0)
-    (k : ℕ) :
-    trace (weightKK q * classicalExchange q ^ k) = trace (weightKK q * rCheck q ^ k) := by
-  have hpow : classicalExchange q ^ k = conjInv q * rCheck q ^ k * conj q := by
-    induction k with
-    | zero => simp [conjInv_mul_conj hq0 hq]
-    | succ k ih =>
-      rw [pow_succ, ih, classicalExchange_eq_conj hq0 hq, pow_succ]
-      simp only [Matrix.mul_assoc]
-      rw [← Matrix.mul_assoc (conj q) (conjInv q), conj_mul_conjInv hq0 hq, Matrix.one_mul]
-  have hcomm' : weightKK q * conjInv q = conjInv q * weightKK q := by
-    have h1 := conj_commute_weight q
-    calc weightKK q * conjInv q
-        = conjInv q * conj q * (weightKK q * conjInv q) := by
-          rw [conjInv_mul_conj hq0 hq, Matrix.one_mul]
-      _ = conjInv q * (conj q * weightKK q) * conjInv q := by simp only [Matrix.mul_assoc]
-      _ = conjInv q * (weightKK q * conj q) * conjInv q := by rw [h1]
-      _ = conjInv q * weightKK q * (conj q * conjInv q) := by simp only [Matrix.mul_assoc]
-      _ = conjInv q * weightKK q := by rw [conj_mul_conjInv hq0 hq, Matrix.mul_one]
-  rw [hpow]
-  have hre : weightKK q * (conjInv q * rCheck q ^ k * conj q) =
-      conjInv q * (weightKK q * rCheck q ^ k) * conj q := by
-    rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, hcomm']; simp only [Matrix.mul_assoc]
-  rw [hre, Matrix.trace_mul_comm, ← Matrix.mul_assoc, conj_mul_conjInv hq0 hq, Matrix.one_mul]
-
-/-- **The Hecke quadratic of the classical exchange.** `q P_sym − q⁻¹ P_anti` has the two
-eigenvalues `q` and `−q⁻¹`, so `(β − q)(β + q⁻¹) = 0`. This is the relation the corpus
-calls the "curvature" `F(σ) = σ² − (q − q⁻¹)σ − 1`; here it is an eigenvalue relation. -/
-theorem classicalExchange_hecke {q : R} (hq : q ≠ 0) :
-    (classicalExchange q - q • (1 : Matrix (Fin 4) (Fin 4) R)) *
-      (classicalExchange q + q⁻¹ • 1) = 0 := by
-  have h1 : classicalExchange q - q • (1 : Matrix (Fin 4) (Fin 4) R) =
-      -(q + q⁻¹) • antiProj := by
-    unfold classicalExchange; module
-  have h2 : classicalExchange q + q⁻¹ • (1 : Matrix (Fin 4) (Fin 4) R) =
-      (q + q⁻¹) • (1 - antiProj) := by
-    unfold classicalExchange; module
-  rw [h1, h2, smul_mul_smul_comm, Matrix.mul_sub, Matrix.mul_one, antiProj_mul_self,
-    sub_self, smul_zero]
-
-end Algebra
 
 /-! ## Analytic part, over ℂ: the KZ transport along the half-turn -/
 
@@ -230,7 +74,7 @@ lemma casimir_mulVec_transport (c : ℂ) (t : ℝ) (x : Fin 4 → ℂ) :
     rw [Matrix.mulVec_mulVec, antiProj_mul_self]
   rw [casimir_eq, transport]
   simp only [Matrix.sub_mulVec, Matrix.smul_mulVec, Matrix.one_mulVec,
-    Matrix.mulVec_add, Matrix.mulVec_smul, hP]
+    Matrix.mulVec_add, Matrix.mulVec_smul, hP, invOf_eq_inv]
   ext i
   simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
   ring
@@ -311,7 +155,7 @@ theorem exchange_eq_classical (c : ℂ) :
   simp only [Matrix.mul_apply, Fin.sum_univ_four] at this
   simp only [Matrix.sub_mul, Matrix.mul_add, Matrix.one_mul, Matrix.mul_smul, Matrix.smul_mul,
     Matrix.mul_one, hP, Matrix.sub_apply, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul,
-    Matrix.one_apply]
+    Matrix.one_apply, Ring.inverse_eq_inv']
   rw [← e1, ← e2]
   ring
 
@@ -319,7 +163,8 @@ theorem exchange_eq_conj_rCheck (c : ℂ) (hq : Complex.exp c ^ 2 + 1 ≠ 0) :
     flip * halfMonodromy c =
       Complex.exp (-c / 2) •
         (conjInv (Complex.exp c) * rCheck (Complex.exp c) * conj (Complex.exp c)) := by
-  rw [exchange_eq_classical, classicalExchange_eq_conj (Complex.exp_ne_zero c) hq]
+  rw [exchange_eq_classical,
+    classicalExchange_eq_conj (Complex.exp_ne_zero c).isUnit (Ne.isUnit hq)]
 
 /-- **Weighted trace.** For every two-strand braid `σ^k`, the weighted trace of
 the KZ monodromy equals that of the Jimbo R-matrix, times the writhe scalar
@@ -329,7 +174,7 @@ theorem trace_weight_exchange_pow (c : ℂ) (hq : Complex.exp c ^ 2 + 1 ≠ 0) (
       Complex.exp (-c / 2) ^ k *
         trace (weightKK (Complex.exp c) * rCheck (Complex.exp c) ^ k) := by
   rw [exchange_eq_classical, smul_pow, Matrix.mul_smul, Matrix.trace_smul, smul_eq_mul,
-    trace_weight_classicalExchange_pow (Complex.exp_ne_zero c) hq]
+    trace_weight_classicalExchange_pow (Complex.exp_ne_zero c).isUnit (Ne.isUnit hq)]
 
 /-- At a real `q > 1` the hypothesis `q² + 1 ≠ 0` holds, so the theorem applies
 at the purely imaginary coupling `λ = ln q / (iπ)` (`c = iπλ = ln q`). -/
@@ -352,7 +197,8 @@ theorem exchange_hecke (c : ℂ) :
     have : c / 2 + -c / 2 = 0 := by ring
     rw [this, Complex.exp_zero, one_smul]
   rw [hβ]
-  exact classicalExchange_hecke (Complex.exp_ne_zero c)
+  have h := classicalExchange_hecke (Complex.exp_ne_zero c).isUnit
+  rwa [Ring.inverse_eq_inv'] at h
 
 
 /-- The normalised KZ exchange `β = e^{c/2} · P · Hol` on `V ⊗ V`. -/
@@ -384,13 +230,6 @@ the KZ exchange is the transposition of the two points: the shadow involution
 `QOU.Mass.HeckeMonodromy.shadow_involution`, here at the specialisation `c = 0`. -/
 theorem kzExchange_zero : kzExchange 0 = flip := by
   simp [kzExchange, halfMonodromy]
-
-theorem flip_mul_flip : (flip : Matrix (Fin 4) (Fin 4) ℂ) * flip = 1 := by
-  rw [flip_eq]
-  have h := (antiProj_mul_self : (antiProj : Matrix (Fin 4) (Fin 4) ℂ) * antiProj = antiProj)
-  simp only [sub_mul, mul_sub, Matrix.one_mul, Matrix.mul_one, Matrix.smul_mul,
-    Matrix.mul_smul, smul_smul, h]
-  module
 
 /-- The shadow involution of `QOU.Mass.HeckeMonodromy` for the two-point KZ exchange:
 at `q = 1` the exchange squares to the identity. -/

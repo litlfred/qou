@@ -118,43 +118,105 @@ theorem writhe_normalisation_binds_harder {μ c : ℝ}
       _ = μ := mul_one μ
       _ < 1 := hμ1
 
-/-- **A non-negative writhe exponent can never unbind.** The writhe grading sends
-`μ ↦ μ · (1-h)^(e/2)` with `0 < 1-h < 1`. For `e ≥ 0` that factor is `≤ 1`, so a
-channel already in `(0,1)` stays there.
+/-- **The gap between `z` and `h` is exactly `1/(q(q²+1))`.** The `q⁴` terms
+cancel identically:
 
-This is the general form of `writhe_normalisation_binds_harder`, stated on the
-real exponent so it applies to a whole grading rather than one factor. -/
-theorem nonneg_writhe_cannot_unbind {μ c e : ℝ}
+    z - h = q³/(q²+1) - (q²-1)/q = [q⁴ - (q⁴ - 1)] / [q(q²+1)] = 1/[q(q²+1)].
+
+So the bottom of the admissible family sits a computable distance above `0`, for
+every `q > 0` — there is no `q` at which the family degenerates. -/
+theorem markovZ_sub_heckeH {q : ℝ} (hq : 0 < q) :
+    markovZ q - heckeH q = 1 / (q * (q ^ 2 + 1)) := by
+  have h1 : (q:ℝ) ^ 2 + 1 ≠ 0 := by positivity
+  have hq' : (q:ℝ) ≠ 0 := ne_of_gt hq
+  have hh : heckeH q = (q ^ 2 - 1) / q := by
+    rw [eq_div_iff hq']
+    unfold heckeH QStep.stepTwo
+    rw [sub_mul, inv_mul_cancel₀ hq']
+    ring
+  rw [markovZ, hh, div_sub_div _ _ h1 hq', div_eq_div_iff (mul_ne_zero h1 hq')
+    (mul_ne_zero hq' h1)]
+  ring
+
+/-- **`h < z` for every `q > 0`, unconditionally**, by the exact gap above. This
+keeps the whole admissible family strictly positive, so `log μ` is defined on all
+of it. -/
+theorem h_lt_markovZ {q : ℝ} (hq : 0 < q) : heckeH q < markovZ q := by
+  have hgap : 0 < markovZ q - heckeH q := by
+    rw [markovZ_sub_heckeH hq]; positivity
+  linarith
+
+/-- **The admissible interface family lies in `(0, 1)`.** `d` runs over
+`[-h, 0]`: `d = 0` is `σ`, `d = -h` is `σ⁻¹`. -/
+theorem interface_mem_Ioo {q d : ℝ} (hq : 0 < q)
+    (hlo : -heckeH q ≤ d) (hhi : d ≤ 0) (hz : q ^ 3 < q ^ 2 + 1) :
+    0 < markovZ q + d ∧ markovZ q + d < 1 := by
+  refine ⟨?_, ?_⟩
+  · have := h_lt_markovZ hq
+    linarith
+  · have := markovZ_lt_one hq hz
+    linarith
+
+/-- **Contrapositive: unbinding needs a large `q`.** If some admissible single
+crossing fails to bind, then `q² + 1 ≤ q³` — i.e. `q` is at least the real root
+of `q³ = q² + 1` (`≈ 1.46557`). The substrate anchor `q₀ ≈ 1.10998` is 24 % below
+that, so this is not a near-miss. -/
+theorem unbinding_needs_large_q {q d : ℝ} (hq : 0 < q)
+    (hlo : -heckeH q ≤ d) (hhi : d ≤ 0) (hub : 1 ≤ markovZ q + d) :
+    q ^ 2 + 1 ≤ q ^ 3 := by
+  by_contra hcon
+  push_neg at hcon
+  obtain ⟨_, hlt⟩ := interface_mem_Ioo hq hlo hhi hcon
+  linarith
+
+/-- **A T-blind grading cannot discriminate the channels.** If both channels are
+scaled by the same factor `c ≠ 0`, their ratio is unchanged — so no common
+grading can change which channel is closer to the unbinding threshold.
+
+This is the writhe: the normalisation `(1-h)^(e/2)` depends on the exponent sum,
+which is a property of the *word*, not of the Wedderburn block, so both channels
+receive it identically and it cancels here. -/
+theorem common_factor_cancels_in_ratio {a b c : ℝ} (hc : c ≠ 0) (hb : b ≠ 0) :
+    (a * c) / (b * c) = a / b :=
+  mul_div_mul_right a b hc
+
+/-- **A reciprocal (T-odd) grading does move the ratio.** If the two channels
+receive `t` and `t⁻¹`, the ratio is multiplied by `t²` — strictly monotone in `t`,
+so the channels can be reordered.
+
+This is the ribbon twist: `θ_λ = q^{c(λ)}` with `c(λ') = -c(λ)`
+(`QOU.BraidKnot.KeystoneModularTwist`), so at `n = 2` the symmetric block gets
+`q^{f}` and the antisymmetric block `q^{-f}`. -/
+theorem reciprocal_factors_scale_ratio {a b t : ℝ} (ht : t ≠ 0) (hb : b ≠ 0) :
+    (a * t) / (b * t⁻¹) = (a / b) * t ^ 2 := by
+  rw [div_eq_iff (mul_ne_zero hb (inv_ne_zero ht)), div_eq_mul_inv]
+  have E1 : b⁻¹ * b = 1 := inv_mul_cancel₀ hb
+  have E2 : t * t⁻¹ = 1 := mul_inv_cancel₀ ht
+  linear_combination (-(a * t)) * E1 + (-(a * t) * (b⁻¹ * b)) * E2
+
+/-- **A non-negative writhe exponent can never unbind** (generic in the power operation).
+The writhe grading sends `μ ↦ μ · c^e` with `0 ≤ c ≤ 1`. For `e ≥ 0` any power `pw c e` in `[0,1]`
+keeps a channel already in `(0,1)` there. The real-power instance is
+`QOU.Transcendental.Nuclear.nonneg_writhe_cannot_unbind_rpow`. -/
+theorem nonneg_writhe_cannot_unbind {μ c e : ℝ} {pw : ℝ → ℝ → ℝ}
+    (hpw : ∀ c e : ℝ, 0 ≤ c → c ≤ 1 → 0 ≤ e → 0 ≤ pw c e ∧ pw c e ≤ 1)
     (hc0 : 0 ≤ c) (hc1 : c ≤ 1) (he : 0 ≤ e)
     (hμ0 : 0 < μ) (hμ1 : μ < 1) :
-    μ * c ^ e < 1 := by
-  have hpow_le : c ^ e ≤ 1 := Real.rpow_le_one hc0 hc1 he
-  have hpow_nn : 0 ≤ c ^ e := Real.rpow_nonneg hc0 e
-  calc μ * c ^ e ≤ μ * 1 := by
-        exact mul_le_mul_of_nonneg_left hpow_le (le_of_lt hμ0)
+    μ * pw c e < 1 := by
+  obtain ⟨_, hle⟩ := hpw c e hc0 hc1 he
+  calc μ * pw c e ≤ μ * 1 := mul_le_mul_of_nonneg_left hle (le_of_lt hμ0)
     _ = μ := mul_one μ
     _ < 1 := hμ1
 
-/-- **The `T₃` grading provably cannot unbind the `pp` channel.**
-
-The corpus grades the strong-isospin interface by crossing sign — `σ` (positive
-writhe) for `pp`, `σ⁻¹` (negative) for `nn` — i.e. by `T₃`
-(`QOU.ParticleInteractions.WeakIsospinT3Grading`). A `T₃` grading therefore hands
-`pp` a **non-negative** writhe exponent, and by `nonneg_writhe_cannot_unbind` any
-non-negative exponent keeps the channel bound.
-
-So the failure is not that the framework picked the wrong magnitude for `pp`: it
-picked a sign that makes unbinding **impossible**, whatever the magnitude. Nature
-has `a^N_pp = −17.3 fm` — unbound.
-
-The `nn` side is not excluded by this (its `T₃` writhe is negative, the helpful
-direction) — but it is quantitatively far off: unbinding `nn` needs `e ≤ −7.74`
-at the substrate anchor against the `T₃` assignment's `e = −1`. -/
-theorem t3_grading_cannot_unbind_pp {q e : ℝ} (hq : 0 < q)
-    (hz : q ^ 3 < q ^ 2 + 1) (hh0 : 0 ≤ 1 - heckeH q) (hh1 : 1 - heckeH q ≤ 1)
+/-- **The `T₃` grading provably cannot unbind the `pp` channel** (generic in the power operation).
+A `T₃` grading hands `pp` a non-negative writhe exponent, so by `nonneg_writhe_cannot_unbind` the
+channel stays bound whatever the magnitude. Nature has `a^N_pp = −17.3 fm`, unbound. -/
+theorem t3_grading_cannot_unbind_pp {q e : ℝ} {pw : ℝ → ℝ → ℝ}
+    (hpw : ∀ c e : ℝ, 0 ≤ c → c ≤ 1 → 0 ≤ e → 0 ≤ pw c e ∧ pw c e ≤ 1)
+    (hq : 0 < q) (hz : q ^ 3 < q ^ 2 + 1) (hh0 : 0 ≤ 1 - heckeH q) (hh1 : 1 - heckeH q ≤ 1)
     (hT3 : 0 ≤ e) :
-    markovZ q * (1 - heckeH q) ^ e < 1 :=
-  nonneg_writhe_cannot_unbind hh0 hh1 hT3 (markovZ_pos hq) (markovZ_lt_one hq hz)
+    markovZ q * pw (1 - heckeH q) e < 1 :=
+  nonneg_writhe_cannot_unbind hpw hh0 hh1 hT3 (markovZ_pos hq) (markovZ_lt_one hq hz)
 
 /-! ### T-blind vs T-odd gradings
 

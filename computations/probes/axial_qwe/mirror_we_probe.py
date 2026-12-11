@@ -5,12 +5,14 @@ Step 1: n = Delta(F)_iso p is T-fixed (Delta(F) commutes with R^iso); n' = Delta
 Step 2: for the iso-projected (rank-1 under q-adjoint) operators, compare r_pn = <p|T_+|n>/<p|T_3|p> for
   (a) the full projected axial operator and (b) the iso-only projected sum_i E_i, both with the same Pi.
 Equal r_pn => one q-CG function, i.e. an m-independent reduced element exists on this state pair."""
+from qou_substrate.constants import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 import io, sys, types, runpy, contextlib
 from pathlib import Path
 from mpmath import mp, mpf, matrix
 import sympy as sp
-mp.dps = 50
-Q0 = mpf("1.1099785827513808")
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(50)
+Q0 = Q_MP
 stub = types.ModuleType("q_parameter"); stub.Q_MP = Q0; sys.modules["q_parameter"] = stub
 old = Path(__file__).resolve().parent.parent / "magnetic_moment_definition" / "rank_projected_moment_probe.py"
 src = old.read_text().split("q0 = +Q_MP")[0]          # definitions only, not the printing tail
@@ -20,7 +22,7 @@ s, p_sym, E_, F_, cops, kps, to_mp = (ns[k] for k in ("s","p_sym","E_","F_","cop
 kp, kron, eye = ns["kp"], ns["kron"], ns["eye"]
 msqrt = ns["msqrt"]
 I8 = sp.eye(8)
-sval = sp.sqrt(sp.Float("1.1099785827513808", 60)); q = Q0
+sval = sp.sqrt(sp.Float(Q_50_DIGIT_STR, 60)); q = Q0
 # --- step 1: mirror fixedness ---
 def cop_op(X, n, left, right):
     return sum((kps(*([left]*i + [X] + [right]*(n-i-1))) for i in range(n)), sp.zeros(2**n))
@@ -101,8 +103,11 @@ print("iso-only  T_3 on p:", mp.nstr(ex(T3,p,p),12), " T_3 on n:", mp.nstr(ex(T3
       " ratio n/p:", mp.nstr(ex(T3,n,n)/ex(T3,p,p),12), " -q^-2:", mp.nstr(-q**-2,12), " -q^2:", mp.nstr(-q**2,12))
 print("r_pn iso-only :", mp.nstr(r_iso, 15))
 print("r_pn full proj:", mp.nstr(r_full, 15), "  difference:", mp.nstr(r_full-r_iso, 5))
-Gundef_ratio = mpf("1.6553421689629")/mpf("1.68581271451671")
-print("r_pn undeformed operator (np_result): 1.6553421689629/1.68581271451671 =", mp.nstr(Gundef_ratio, 12))
+import json as _json
+_G_M = _json.loads((Path(__file__).resolve().parent.parent / "magnetic_moment_definition"
+                  / "chiral-three-strand.witness.json").read_text())["results"]["primary_axial_chiral_magnetic_mirror"]["G_M"]
+Gundef_ratio = mpf("1.6553421689629")/mpf(_G_M)
+print("r_pn undeformed operator (np_result): 1.6553421689629/%s =" % _G_M, mp.nstr(Gundef_ratio, 12))
 
 # ---- step 3: where do the operators sit relative to the braid algebra? (mirror action T_i, q0) ----
 Tm = [to_mp(Tt, sval) for Tt in T]

@@ -1,0 +1,49 @@
+I, 2. Einführung von = + iy. 53
+
+Die Invariantentheorie besitzt, wie man sieht, vermöge dieser
+Bemerkungen die Bedeutung eines Hülfsmittels der Rechnung. Was
+unsere ferneren invariantentheoretischen Ausführungen angeht, so recur-
+riren wir auf die allgemeine Theorie der binären biquadratischen
+Formen. Sei
+(47) F= 12° + 4a,2°% + 692,°2? + 40,2,2° + 92°
+eine solche Form. So haben wir einmal, wie schon erwähnt, zwei
+Covarianten, die wir jetzt, unter gehöriger Fixirung der Zahlenfactoren,
+mit H und 7 bezeichnen wollen:
+
+Fr Fr OF BF
+1 02? 820% 1 7 ©,
+a) ÄH-ia| or or TE ou ou
+
+00: 0 De
+Wir haben ferner 2 Invarianten:
+% % 0
+4) =: 1, = m — 40, +3a}, H=|ma|,
+9% 9 a |
+(wo ich linker Hand diejenige Bezeichnung angewandt habe, auf die
+ich später, im Anschluss an Weierstrass’ Theorie der elliptischen
+Functionen, ohnehin zurückkommen muss). Wir haben endlich als ein-
+zige Relation zwischen diesen Formen die folgende:
+(50) 49° —g,HP+gFP+T—=0.
+Setzen wir jetzt unser ® an Stelle von F, so kommt vor allen
+Dingen:
+=)
+Das heisst, wenn wir die geometrische Redeweise aufnehmen,
+
+welche z. B. bei Olebsch ]. c. pag. 171 erklärt ist: j
+Die Form ® stellt, gleich Null gesetzt, eine äquianharmonische Punkt-
+
+gruppe vor*).
+Wir finden ferner für unser ®:
+" -1 _
+H= = "Y T=4t, R=zy
+
+Salmon-Fiedler (Algebra der linearen Transformationen, Leipzig, 2. Aufl. 1877),
+Faä de Bruno-Walter (Einleitung in die Theorie der binären Formen, Leipzig
+1881) etc.
+
+*) Zu demselben Ergebnisse kommen wir natürlich, wenn wir das Doppelver-
+hältniss von 4 complexen Werthen z= x + iy allgemein auf der Kugel geometrisch
+interpretiren, wie dies Hr. Wedekind in seiner Inauguraldissertation (Erlangen 1874)
+
+‚und in seiner bezüglichen Notiz in den Mathematischen Annalen (Bd. IX, 1875)
+ausgeführt hat.

@@ -4,7 +4,7 @@ export default theorem({
   label: "thm:mtower-jacobi-triple-product-rothe",
   title: "Formal Jacobi triple product from bilateral Rothe stabilization",
   lean: {
-    ref: "qou:MathlibExt.JacobiTripleProduct.formal_jacobi_triple_product_symmetric",
+    ref: "qou:QOU.MassTheory.Backing.MtowerJacobiTripleProductRothe.mtower_jacobi_triple_product_rothe",
     validation: "validated",
   },
   uses: ["prop:mtower-q-base", "prop:mtower-radial-trace-log"],

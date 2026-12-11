@@ -20,33 +20,36 @@ namespace QOU.Nuclear.StrandPairCapHalfBudget
 open Finset Matrix QOU.Nuclear.CKMWebPortCapAndModeSum
 
 /-- Under the 3-strand-pair rule (edge weight at most the arithmetic mean of the two vertex caps
-times the adjacency), the unordered bond sum is at most `3A/2`. -/
+times the adjacency), the unordered bond sum is at most `3A/2`. Stated with the halves cleared,
+over an ordered commutative ring (owner ruling 2026-12-07: no fractions):
+`2 · W_eff i j ≤ Adj i j · (cap_i + cap_j)` gives `2 · Σ_{i<j} W_eff i j ≤ 3A`. -/
 theorem unorderedBondSum_le_three_halves
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {A : ℕ}
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] {A : ℕ}
     (Adj W_eff : Matrix (Fin A) (Fin A) K)
     (hAdjSym : ∀ i j, Adj i j = Adj j i) (hAdjNN : ∀ i j, 0 ≤ Adj i j)
     (hWSym : ∀ i j, W_eff i j = W_eff j i) (hWDiag : ∀ i, W_eff i i = 0)
-    (hWDom : ∀ i j, W_eff i j ≤
-        Adj i j * (cap3Strand (∑ k, Adj i k) + cap3Strand (∑ k, Adj j k)) / 2) :
-    unorderedBondSum W_eff ≤ 3 * (A : K) / 2 := by
+    (hWDom : ∀ i j, 2 * W_eff i j ≤
+        Adj i j * (cap3Strand (∑ k, Adj i k) + cap3Strand (∑ k, Adj j k))) :
+    2 * unorderedBondSum W_eff ≤ 3 * (A : K) := by
   let deg : Fin A → K := fun i => ∑ k : Fin A, Adj i k
   have hdegNN : ∀ i, 0 ≤ deg i := fun i => Finset.sum_nonneg fun k _ => hAdjNN i k
   have h2W := siteIncidentSum_eq_two_mul_unorderedBondSum W_eff hWSym hWDiag
-  have hdom_sum : siteIncidentSum W_eff ≤
-      ∑ i : Fin A, ∑ j : Fin A, Adj i j * (cap3Strand (deg i) + cap3Strand (deg j)) / 2 := by
+  have hdom_sum : 2 * siteIncidentSum W_eff ≤
+      ∑ i : Fin A, ∑ j : Fin A, Adj i j * (cap3Strand (deg i) + cap3Strand (deg j)) := by
     unfold siteIncidentSum
-    exact Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => hWDom i j
+    rw [Finset.mul_sum]
+    exact Finset.sum_le_sum fun i _ => by
+      rw [Finset.mul_sum]; exact Finset.sum_le_sum fun j _ => hWDom i j
   have hrhs_eq :
-      (∑ i : Fin A, ∑ j : Fin A, Adj i j * (cap3Strand (deg i) + cap3Strand (deg j)) / 2) =
-        ∑ i : Fin A, deg i * cap3Strand (deg i) := by
+      (∑ i : Fin A, ∑ j : Fin A, Adj i j * (cap3Strand (deg i) + cap3Strand (deg j))) =
+        2 * ∑ i : Fin A, deg i * cap3Strand (deg i) := by
     have hsplit :
-        (∑ i : Fin A, ∑ j : Fin A, Adj i j * (cap3Strand (deg i) + cap3Strand (deg j)) / 2) =
-          (1 / 2 : K) * (∑ i : Fin A, ∑ j : Fin A, Adj i j * cap3Strand (deg i)) +
-          (1 / 2 : K) * (∑ i : Fin A, ∑ j : Fin A, Adj i j * cap3Strand (deg j)) := by
-      rw [← mul_add, ← Finset.sum_add_distrib]
-      rw [Finset.mul_sum]
+        (∑ i : Fin A, ∑ j : Fin A, Adj i j * (cap3Strand (deg i) + cap3Strand (deg j))) =
+          (∑ i : Fin A, ∑ j : Fin A, Adj i j * cap3Strand (deg i)) +
+          (∑ i : Fin A, ∑ j : Fin A, Adj i j * cap3Strand (deg j)) := by
+      rw [← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl fun i _ => ?_
-      rw [← Finset.sum_add_distrib, Finset.mul_sum]
+      rw [← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl fun j _ => ?_
       ring
     have hfirst :

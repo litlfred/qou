@@ -737,6 +737,7 @@ def main() -> int:
         B_3d_cas = mp.mpf(0)
         E_C_corpus = mp.mpf(0)
         B_shell = mp.mpf(0)
+        B_cap_rule = mp.mpf(0)
         B_3d_belt_occ = mp.mpf(0)
         B_sym_1d = mp.mpf(0)
         B_qCLT = mp.mpf(0)
@@ -749,14 +750,21 @@ def main() -> int:
             # nucleon spacing and is about 10x too weak (owner card 2026-12-04, option C;
             # docs/audits/2026-12-04-binding-error-anatomy.md). The old column is kept as B_3d_cas_MeV.
             E_C_corpus = mp.mpf(coulomb_energy_mev(Z, A))
-            B_pred = r3d["b_strong_MeV"] - E_C_corpus
+            # Previous production rule (every bond port-capped), kept as a comparison column.
+            B_cap_pre = r3d["b_strong_MeV"] - E_C_corpus
+            B_cap_rule = B_cap_pre + shell_term.delta_b(Z, N, B_cap_pre)
+            # Strong part: contact-dependent bond budget (owner tap 2026-12-05 "wire it up as
+            # conditional"; reading R-b, bean qou-h1e0). CONDITIONAL on
+            # QOU.Nuclear.BondShareIsContactCount (conj:bond-share-is-contact-count, class with no
+            # instance): bonds keep the bulk share 1/2 at every contact, cells keep the three-strand cap.
+            B_pred = tet_eval.strong_contact_budget_mev(Z, N) - E_C_corpus
             # Shell term, depth from this nucleus's own pre-shell binding (never reads itself).
             B_shell = shell_term.delta_b(Z, N, B_pred)
             B_pred = B_pred + B_shell
             B_3d_cas = r3d["b_pred_cas_MeV"]
             B_3d_beta = r3d["b_pred_beta_MeV"]
             B_3d_belt_occ = r3d["b_pred_belt_occ_MeV"]
-            B_method = ("3D FCC q-tetrahedral simplicial strong part (radial placement) - corpus Coulomb"
+            B_method = ("3D FCC q-tetrahedral simplicial strong part, contact-dependent bond budget (radial placement) - corpus Coulomb"
                         + (" + folded-Yukawa shell term" if A >= 16 else "") + " (0-fit, Conditional)")
 
             sym_binding = try_binding_symbolic_log_trace(Z, N)
@@ -823,11 +831,13 @@ def main() -> int:
         # Caveats
         caveats = []
         caveats.append("Family A λ_A (PROVED)")
+        if Z > N and A >= 2:
+            caveats.append("Conditional: mirror rule, strong part at min(Z,N) protons (StrongChargeSymmetric)")
         if Z > 0 and N > 0:
             caveats.append("flavor-split (PROVED)")
         if A >= 2:
             caveats.append(
-                "Conditional: 3-strand port cap min(1, 3/deg(v)) and linear spectral measure q_0 * M_1(q_0^{-1})"
+                "Conditional: contact-dependent bond budget (bond share 1/2 at every contact; conj:bond-share-is-contact-count), 3-strand cell cap and linear spectral measure q_0 * M_1(q_0^{-1})"
             )
         if A >= 16:
             caveats.append(
@@ -863,6 +873,7 @@ def main() -> int:
             # Folded-Yukawa shell term (A >= 16), already inside B_pred_MeV; Conditional on
             # conj:folded-yukawa-shell-term. Level positions float64-intentional (nuclear_shell_term.py).
             "B_shell_MeV": _dp(B_shell) if B_shell else None,
+            "B_pred_cap_rule_MeV": _dp(B_cap_rule) if B_cap_rule else None,
             "B_3d_belt_occ_MeV": _dp(B_3d_belt_occ) if B_3d_belt_occ else None,
             "B_sym_1d_MeV": _dp(B_sym_1d) if B_sym_1d else None,
             "B_qCLT_MeV": _dp(B_qCLT) if B_qCLT else None,

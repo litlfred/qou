@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "waldschmidt2009-auxiliary-functions-transcendence",
+  "type": "article-journal",
+  "title": "Auxiliary functions in transcendental number theory",
+  "author": [
+    {
+      "family": "Waldschmidt",
+      "given": "Michel"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2009
+      ]
+    ]
+  },
+  "number": "arXiv:0908.4024",
+  "note": "ACCESS: arXiv open page (v1, 27 Aug 2009), SASTRA lectures; owner-supplied copy 2026-12-06, not placed in library/. UNVERIFIED: recalled Ramanujan J. 20 (2009) 341-373. One passing Carlson mention in a list of authors on integer-valued entire functions. Relevance: background for the Carlson/Polya/Gel'fond line; no theorem to snapshot."
+}

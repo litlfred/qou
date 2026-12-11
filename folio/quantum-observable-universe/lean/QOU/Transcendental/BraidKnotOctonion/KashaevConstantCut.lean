@@ -1,3 +1,4 @@
+import QOU.Core.KashaevSaddleFloor
 import QOU.Transcendental.BraidKnotOctonion.KashaevConstant
 
 /-!
@@ -114,7 +115,14 @@ theorem abs_kashaev_sub_model_le_explicit {N W : ℕ} (hN : 100 ≤ N) (hW : 12 
                                    / N))) := by
   have hpi := Real.pi_pos
   have hNR : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
-  have hθ := abs_le.mp (saddleAngle_sub_le (N := N) (by omega))
+  have hθ_ : |saddleAngle N - 5 * π / 6| ≤ π / N := by
+    have hNR_ : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+    have h_ := QOU.Core.saddleAngle_abs_le_inv (R := ℝ) N (θ := saddleAngle N)
+      (iN := (N : ℝ)⁻¹) (s := 1 / 6) Real.pi_pos.le
+      (by unfold saddleAngle; rw [div_eq_mul_inv]) (inv_mul_cancel₀ hNR_.ne')
+      (by positivity) (by norm_num) (by norm_num)
+    rwa [show 5 * π * (1 / 6) = 5 * π / 6 by ring, show π * (N : ℝ)⁻¹ = π / N by ring] at h_
+  have hθ := abs_le.mp hθ_
   have hπN : π / N ≤ π / 100 :=
     div_le_div_of_nonneg_left hpi.le (by norm_num) (by exact_mod_cast hN)
   obtain ⟨_, hθhi⟩ := argmax_angle_mem (N := N) (by omega)
@@ -279,7 +287,7 @@ theorem abs_kashaev_div_sub_one_le {N W : ℕ} (hN100 : 100 ≤ N) (hW : 12 * (W
   rw [← ha, ← hL] at hEG
   have hY0 : 0 ≤ cutY N W := by
     have hd : 0 < 1 - Real.exp (-a / 4) := by
-      have := one_sub_exp_neg_pos (x := a / 4) (by positivity)
+      have := sub_pos.2 (Real.exp_lt_one_iff.2 (neg_lt_zero.2 (by positivity : (0:ℝ) < a / 4)))
       rwa [show -(a / 4) = -a / 4 by ring] at this
     unfold cutY; rw [← ha]; positivity
   have hEGe : E / winG N = winX N + Real.exp (L ^ 2 / a) * cutY N W * winS N := by

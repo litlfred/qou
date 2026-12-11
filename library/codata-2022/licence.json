@@ -1,5 +1,8 @@
 {
-  "status": "unknown",
+  "status": "stated",
+  "id": "LicenseRef-US-Government-Work",
+  "basis": "Owner ruling 2026-12-06 (ofri, verbatim: 'Us government is open access when published on the website'): NIST is a US federal agency, its published CODATA values are a US government work, open access on publication (17 U.S.C. 105: no US copyright). The SRD statement below (Commerce secures copyright on SRD compilations, 15 U.S.C. 290e) was read and is NOT resolved by this ruling for use outside the US; the owner's ruling governs for this repository. Acknowledge NIST as the source.",
+  "attribution": "Source: National Institute of Standards and Technology (NIST), U.S. Department of Commerce, CODATA Internationally Recommended Values of the Fundamental Physical Constants, https://physics.nist.gov/cuu/Constants/ ; edition and citation as in the entry's access record. A U.S. government work.",
   "searched": [
     {
       "where": "https://physics.nist.gov/cuu/Constants/ (NIST, the publisher)",
@@ -10,7 +13,22 @@
       "where": "SciPy, scipy/constants/_codata.py (the copy actually used)",
       "result": "SciPy's code is BSD-3-Clause; the module states its source is NIST (https://physics.nist.gov/cuu/Constants/) and states no licence for the data itself",
       "on": "2026-09-30"
+    },
+    {
+      "where": "https://physics.nist.gov/cuu/Constants/ (the CODATA landing page, read through a fetch tool)",
+      "result": "states no licence, terms or copyright for the values; links NIST's database disclaimer (https://www.nist.gov/pml/database-disclaimer) and a privacy statement",
+      "on": "2026-12-06"
+    },
+    {
+      "where": "https://www.nist.gov/pml/database-disclaimer",
+      "result": "a warranty and liability disclaimer only; no statement on use, copying, redistribution, copyright or citation",
+      "on": "2026-12-06"
+    },
+    {
+      "where": "https://www.nist.gov/open/copyright-fair-use-and-licensing-statements-srd-data-software-and-technical-series-publications (NIST copyright, fair use and licensing statements)",
+      "result": "for Standard Reference Data it states 'Copyright protection on this compilation of data has been secured by the Secretary of the U.S. Department of Commerce' and points to nist.gov/srd for licensing of SRD that is licensed; it gives no licence terms. Non-SRD NIST data is stated to be generally not subject to US copyright, with a request to acknowledge NIST. Whether the CODATA tables are SRD under that statement is not established.",
+      "on": "2026-12-06"
     }
   ],
-  "note": "CODATA values are published by NIST as Standard Reference Data; whether the SRD Act (15 U.S.C. 290e) or U.S. government-work status governs reuse is NOT established here. Next place to look: NIST's CODATA terms-of-use page, from an environment that can reach physics.nist.gov."
+  "note": "Status moved from unknown to stated on the owner's ruling of 2026-12-06. Residual: NIST's SRD copyright statement (15 U.S.C. 290e) was not shown to exclude CODATA; a check of NIST's CODATA terms from an environment that can reach physics.nist.gov would close it."
 }

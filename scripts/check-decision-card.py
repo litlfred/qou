@@ -24,7 +24,12 @@ Beyond the JSON schema, the check enforces what a schema cannot:
     evidence; exactly one recommended option; the default names an option or
     says nothing changes; an irreversible step never takes a default;
   * card limits: label <= 40 bytes, card line <= 200 bytes, judgement <= 200
-    bytes, question about twelve words with no Markdown.
+    bytes, question about twelve words with no Markdown;
+  * selection (owner, 2026-12-06): the card says which options exclude each
+    other; mode "single" means all options are pairwise exclusive, mode
+    "multi" needs at least one combinable pair and is posted multi-select;
+    the default on silence takes one option only; backupOrder names only
+    options that exist and are not the recommendation.
 """
 from __future__ import annotations
 
@@ -38,6 +43,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SCHEMA = ROOT / "schemas/decision-card/decision-card.schema.json"
 EXAMPLE = ROOT / "schemas/decision-card/examples/koide.json"
 ASK_SCHEMA_CANDIDATES = [
+    ROOT / "cat-harness/schemas/skills/ask-the-person/input.schema.json",
     ROOT / "folio-assistant/cat-harness/schemas/skills/ask-the-person/input.schema.json",
     ROOT.parent / "folio-assistant-lite/cat-harness/schemas/skills/ask-the-person/input.schema.json",
     ROOT.parent / "folio-assistant/cat-harness/schemas/skills/ask-the-person/input.schema.json",
@@ -109,6 +115,22 @@ def check(card: dict, schema: dict) -> tuple[list[str], list[str]]:
     if not card["reversible"] and default is not None:
         errors.append("ifUnanswered: the step cannot be undone, so silence must not take an option; "
                       "set option to null and say the work waits")
+
+    sel = card["selection"]
+    pairs = {frozenset((a, b)) for g in sel["exclusive"] for a in g for b in g if a != b}
+    for g in sel["exclusive"]:
+        for x in g:
+            if x not in letters:
+                errors.append(f"selection: exclusive group names option {x}, which does not exist")
+    allpairs = {frozenset((a, b)) for a in letters for b in letters if a < b}
+    if sel["mode"] == "single" and pairs != allpairs:
+        errors.append("selection: mode single needs every pair of options to be exclusive; "
+                      "list them in 'exclusive', or set mode multi")
+    if sel["mode"] == "multi" and pairs >= allpairs:
+        errors.append("selection: mode multi but every pair is exclusive; set mode single")
+    for x in sel.get("backupOrder", []):
+        if x not in letters:
+            errors.append(f"selection: backupOrder names option {x}, which does not exist")
 
     for o in opts:
         tag = f"option {o['letter']}"
@@ -197,6 +219,15 @@ def render_prose(card: dict) -> str:
            f"**Blast radius.** {card['blastRadius']['summary']}"]
     for a in card["blastRadius"]["assets"]:
         out.append(f"- {link(a)}" + (f": {a['what']}" if a.get("what") else ""))
+    sel = card["selection"]
+    if sel["mode"] == "multi":
+        out += ["", "**Selection: multi-select.** Tap every option you want. "
+                + sel["text"] + " After you answer, the sibling does your picks, then tries the remaining "
+                "options that your picks do not exclude as backups, in order "
+                + ", ".join(sel.get("backupOrder") or [o["letter"] for o in ordered(card)])
+                + ", and reports each result. Say so if you want a backup left out."]
+    else:
+        out += ["", "**Selection: pick one.** " + sel["text"] + " No backups are tried."]
     out += ["", f"**Numbers that move.** {card['blastRadius']['numbersMove']}", "",
             f"**Default if unanswered.** "
             + (f"Option {default} ({by[default]['label']}). " if default else "")
@@ -253,8 +284,11 @@ def render_card(card: dict) -> dict:
             elif len((line + " Default if no answer.").encode()) <= 200:
                 line += " Default if no answer."
         options.append({"label": label, "consequence": line})
+    sel = card["selection"]
     return {"question": card["question"], "options": options, "recommended": 0,
-            "reason": card["recommendation"]["judgement"]}
+            "reason": card["recommendation"]["judgement"],
+            "multiSelect": sel["mode"] == "multi",
+            "exclusive": sel["exclusive"]}
 
 
 def render_ask_the_person(card: dict) -> dict:
@@ -308,6 +342,14 @@ def selftest() -> int:
     del nodefault["ifUnanswered"]
     errs_c, _ = check(nodefault, schema)
     caught = any("ifUnanswered" in e for e in errs_c)
+    badsel = json.loads(json.dumps(good))
+    badsel["selection"]["mode"] = "single"
+    errs_s, _ = check(badsel, schema)
+    print(("PASS" if any("mode single" in e for e in errs_s) else "FAIL") + " single with combinable options is caught")
+    nosel = json.loads(json.dumps(good))
+    del nosel["selection"]
+    errs_n, _ = check(nosel, schema)
+    print(("PASS" if any("selection" in e for e in errs_n) else "FAIL") + " missing selection is a schema error")
     print(("PASS" if caught else "FAIL") + " missing default is a schema error")
     return 0 if ok and not missed and caught else 1
 

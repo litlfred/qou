@@ -1,36 +1,5 @@
 {
  "schema": "qou-rust-constant-provenance-baseline/v1",
  "note": "Tolerated backlog of hand-typed CODATA/AME/q0 literals in Rust (issue #11247). Drains only; scripts/rust-constant-provenance-check.py --baseline blocks new ones.",
- "entries": [
-  [
-   "crates/hecke-engine/src/bin/joint_tower_sdp.rs",
-   "q0-literal",
-   "1.1097"
-  ],
-  [
-   "crates/hecke-engine/src/bin/joint_tower_sdp.rs",
-   "q0-literal",
-   "1.1099785827513808"
-  ],
-  [
-   "crates/hecke-engine/src/bin/r5_5_diagnose_h5.rs",
-   "q0-literal",
-   "1.1097"
-  ],
-  [
-   "crates/hecke-engine/src/bin/r5_5_minimal_h5.rs",
-   "q0-literal",
-   "1.1097"
-  ],
-  [
-   "crates/hecke-engine/src/bin/r5_5_scale_test.rs",
-   "q0-literal",
-   "1.1097"
-  ],
-  [
-   "crates/hecke-engine/src/bin/r5_6_smoke.rs",
-   "q0-literal",
-   "1.1097"
-  ]
- ]
+ "entries": []
 }

@@ -1,0 +1,6 @@
+norm-2 vectors: 20
+|S5| = 120 |A5| = 60  det = -1 on all 60 odd elements (they swap the two rulings of the quadric)
+A5 classes (order, trace on V): {(1, 4): 1, (2, 0): 15, (3, 1): 20, (5, -1): 24}
+tau0 = (-0.5 + 0.18667646246280992321j)  j(5 tau0) = -12.5 (paper: -25/2)
+SIGN = 1  S5-fixed a: 1  b: 1
+  a = ['0', '0', '0', '0'] b = ['0', '0', '0', '0'] |theta| = 1.29634

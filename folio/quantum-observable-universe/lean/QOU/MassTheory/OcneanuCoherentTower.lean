@@ -102,7 +102,6 @@ noncomputable def ocneanuW (q z : R) : ∀ k, youngGraph.V k → R :=
 theorem ocneanu_coherent {q : R} (hq0 : q ≠ 0)
     (hgen : ∀ k : ℤ, k ≠ 0 → ((q ^ 2 : R)) ^ k ≠ 1) (z : R) :
     Coherent youngGraph (ocneanuW q z) := by
-  skip
   intro k ν
   have hb := sum_addable_ocneanuWeight hq0 hgen z ν.1
   change ocneanuWeight q z ν.1 = _
