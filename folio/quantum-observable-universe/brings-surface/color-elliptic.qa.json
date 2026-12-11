@@ -1383,6 +1383,23 @@
         "severity": "major",
         "evidence": "disagree: color_elliptic_of_powerSum (color_elliptic.lean:93-96) proves only the difference-quotient elimination; derivation of h_3 from p1=p2=p3=0, smoothness, 50a1, branch sextic and j-variation are absent from the decl.",
         "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
+      },
+      {
+        "field_hash": {
+          "md": "70ec06a574ac",
+          "ts": "4adac29d4bdb",
+          "lean": "fbe541aeb661",
+          "lean_statement": "1be8232da3c7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rv-vol3-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:39:03.900Z",
+        "reviewed_sha": "6c67db3ea0d6beb4392fcf5277155c1d2d74570b",
+        "evidence": "md items 1-2 vs lean/QOU/BringsSurface/ColorEllipticStatement.lean color_elliptic_statement: h3 in power-sum ideal (6 unit), F = h3(X,z,1), M and 5M^{-1} carry 50a1 <-> h3 (CommRing), c4=25, Delta=-1250, j=-25/2, disc_F = -D(z,1), D(1,0)=16, jz(0)=128, jz(2)=110592/739. Genus-1 via degree-genus formula cited; 'six zeros' correctly weakened. Axioms standard."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2585,6 +2602,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T23:35:51.473Z",
+  "updated_at": "2026-12-11T15:39:03.900Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

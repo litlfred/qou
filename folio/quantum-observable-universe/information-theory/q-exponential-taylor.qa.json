@@ -100,6 +100,23 @@
       },
       {
         "field_hash": {
+          "md": "ead346b3513b",
+          "ts": "1134a9677d71",
+          "lean": "e5ee999fb27e",
+          "lean_statement": "1e79fafd5cf7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-backlog",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:49:33.781Z",
+        "reviewed_sha": "c225f16096f509bfaf74e38fb46aa7f35d437791",
+        "notes": "Narrative proof rewritten to follow the lean.ref declaration step by step; Lean verified sorry-free (PR #13059)."
+      },
+      {
+        "field_hash": {
           "md": "453a2e8f1f55",
           "ts": "4f58d1d8da26",
           "lean": "2d4a2ae7dbd3",

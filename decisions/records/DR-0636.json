@@ -1,0 +1,126 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0636",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "The annular class of a braid closure goes in beside def:mass-identity as a named conditional; reading a particle's label as this class is named choice N31",
+  "decides": "Use the annular class to separate electron from meson?",
+  "statement": "The annular class of a braid closure goes in beside def:mass-identity as a named conditional; reading a particle's label as this class is named choice N31.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "beans",
+    "decision-cards",
+    "mass",
+    "named-choices",
+    "q0",
+    "conjectures",
+    "knots",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Named conditional beside mass",
+      "chosen": true
+    },
+    {
+      "label": "Record only, keep open",
+      "chosen": false
+    },
+    {
+      "label": "Prefer colour N30 only",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L773",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L773",
+      "quote": "Named conditional beside mass … Record only, keep open … Prefer colour N30 only"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMLxqmikqNa5nPsvDHgqBTMv"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11489",
+      "url": "https://github.com/litlfred/qou/pull/11489"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-wp3y"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 773"
+    }
+  ],
+  "summary": "The annular class of a braid closure goes in beside def:mass-identity as a named conditional; reading a particle's label as this class is named choice N31",
+  "createdAt": "2026-12-04",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L773",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11489",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}
