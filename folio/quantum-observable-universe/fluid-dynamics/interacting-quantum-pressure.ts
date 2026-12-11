@@ -24,10 +24,23 @@ export default proposition({
         "carries the pair energy JᵀGJ of prop:field-sum-quantum-pressure, and link the thermodynamic " +
         "pressure to the field-sum pressure without the Gaussian hypothesis. Proved sorry-free in " +
         "`QOU/Information/InteractingQuantumPressure.lean`: (a) `boltz_add`, `boltz_sum`, " +
-        "`pairEnergy_eq_sum`; (b) `interactingZ_free`, `interactingZ_free_eq_partitionZ`, `pairZ_zero`; " +
+        "`pairEnergy_eq_dot`; (b) `interactingZ_free`, `interactingZ_free_eq_partitionZ`, `pairZ_zero`; " +
         "(c) `pairEnergy_add_single`, `pairEnergy_of_solve`; (d) `insertion_energy`, `insertion_boltz`, " +
         "`interactingZ_step`. Axioms: propext, Classical.choice, Quot.sound. The logarithm and the " +
         "volume derivative are archimedean and are not formalised here.",
+    },
+    {
+      kind: "note",
+      date: "2026-12-11",
+      body:
+        "Ring-first restatement for the pre-transcription strangler (thread \"Unblock " +
+        "strangler-blocked stale drafts\"; coordinator relay of the standing pick, card option " +
+        "\"Restate in rings, note any narrowing\"). The propagator is a kernel V → V → R, not a " +
+        "Matrix; (c) takes the solve and left-inverse relations entrywise; (d) takes the region " +
+        "block as an additive, scalar-commuting, self-adjoint operator on sources with a left " +
+        "inverse, in place of a symmetric matrix with a left inverse. Every symmetric matrix with a " +
+        "left inverse gives such an operator, so nothing is lost; `boltz_sum` takes DecidableEq " +
+        "instead of `classical`, and the trace is additive (H →+ R) to match def:quantum-pressure.",
     },
   ],
 });

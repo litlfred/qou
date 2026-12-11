@@ -1,6 +1,7 @@
 import QOU.FluidDynamics.DiscreteQuantumPressure
 import ToricConicOpt.ChainReaction
-import Mathlib.LinearAlgebra.Matrix.SchurComplement
+import Mathlib.Algebra.Star.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.RingTheory.DividedPowers.Basic
 import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
@@ -12,7 +13,7 @@ import Mathlib.Tactic.NoncommRing
 # The field-sum quantum pressure on an electrical network
 
 Owner question, 2026-12-07 (thread "Restate quantum pressure and explore the field-sum
-version"): the quantum pressure at a point as the sum, over all particles in the ether, of
+version"): the quantum pressure at a point as the sum, over all particles in the aether, of
 their attractive and repulsive fields; finite because the fields decay, so a given precision
 needs only a causally connected region; with confinement levels as the cutoffs.
 
@@ -29,22 +30,26 @@ Ring level (`[CommRing K]`, no inverse of a numeral, no order):
 * `rowSum_mul_shunt` — the total field of a unit charge at every site is `1/m²`:
   `m² · Σ_y G(x, y) = 1`, given uniqueness.
 * `block_elimination_with_sources` — Kron/Gröbner elimination of an interior block that carries
-  sources: the boundary sees the Schur complement and the effective charge
-  `J_B − L_BU M J_U`, exactly. Charges may lie in any module (`act`), for instance a Hecke
-  algebra over the conductance ring.
-* `trace_effCharge` — any linear trace commutes with the reduction: the traced effective
-  charge is the effective charge of the traced charges.
-* `schur_pivot_field`, `schur_quadratic_increment` — adding one site `v` to a region: the new
-  field at `v` satisfies `s · P'_v = −b·φ` and the quadratic form grows by `(b·φ)²/s`, stated
-  division-free as `s · (J·X) = s · (J·φ) + (b·φ)²`, with `s` the Schur pivot.
-* `det_addSite` — the determinant grows by the Schur pivot (`Matrix.det_fromBlocks₁₁`).
-* `pow_apply_eq_zero_of_not_reach` — `(Bⁿ)(x, y) = 0` unless `y` is reached from `x` in exactly
-  `n` steps (`ChainReaction.Reach`).
+  sources, as an identity among the corner blocks `L_BB, L_BU, L_UB, L_UU` and charge columns in
+  any ring `E` (for Hecke-valued charges, blocks over the Hecke algebra): the boundary sees the
+  Schur complement and the effective charge `J_B − L_BU M J_U`, exactly.
+* `trace_effCharge` — a trace that commutes with the scalar blocks commutes with the reduction:
+  the traced effective charge is the effective charge of the traced charges.
+* `schur_pivot_field`, `schur_quadratic_increment` — adding one site `v` to a region, in a ring
+  with involution: the new field at `v` satisfies `s · x_v = −b*φ`, and `J*X = J*φ − (φ*b) x_v`;
+  when the `1 × 1` corner commutes this is `s · (J*X) = s · (J*φ) + (b*φ)²`, division-free, with
+  `s` the Schur pivot.
+* `walk` — the `n`-step walk sum `(Bⁿ)(x, y) = Σ B(x, j₁) ⋯ B(j_{n−1}, y)` of a kernel `B`;
+  `walk_eq_zero_of_not_reach` — it vanishes unless `y` is reached from `x` in exactly `n`
+  steps (`ChainReaction.Reach`).
 * `green_causal` — the exact, division-free causal truncation: if `(c − B) G = 1` and `y` is
-  not reached from `x` in fewer than `N` steps, then `c^N · G(x, y) = (B^N G)(x, y)`.
-* `heatKernel_mem_span` — divided powers: the entry `(x, y)` of the heat kernel
-  `Σ_n γ_n(t) Bⁿ` lies in the ideal spanned by `γ_n(t)`, `n ≥ d`, when `y` is not reached
-  from `x` in fewer than `d` steps; `heatKernel_mem_ideal` — it lies in `I` once `d ≥ 1`.
+  not reached from `x` in fewer than `N` steps, then `c^N · G(x, y) = Σ_j Bᴺ(x, j) G(j, y)`.
+* `heatKernel_mem_span` — divided powers: the heat kernel `Σ_n γ_n(t) Bⁿ(x, y)` lies in the
+  ideal spanned by `γ_n(t)`, `n ≥ d`, when `y` is not reached from `x` in fewer than `d` steps;
+  `heatKernel_mem_ideal` — it lies in `I` once `d ≥ 1`.
+
+Ring-first (2026-12-11): no `Matrix` and no module of charges; kernels are functions
+`V → V → K`, block identities live in a ring.
 
 Ordered-ring level (`[CommRing K] [LinearOrder K] [IsStrictOrderedRing K]`, no division, no `ℝ`):
 * `screened_nonneg` — minimum principle: `κ ≥ 0`, `m² > 0` and `(−Δ + m²)φ ≥ 0` give `φ ≥ 0`.
@@ -64,7 +69,7 @@ set_option linter.unusedSectionVars false
 
 namespace QOU.FluidDynamics.FieldSumPressure
 
-open Finset Matrix QOU.FluidDynamics.DiscreteQuantumPressure QOU.Optimization.ChainReaction
+open Finset QOU.FluidDynamics.DiscreteQuantumPressure QOU.Optimization.ChainReaction
 
 /-! ## §1 Ring level: the screened operator and the Madelung identity -/
 
@@ -158,84 +163,41 @@ theorem rowSum_mul_shunt [DecidableEq V] (κ : V → V → K) (m2 : K) (G : V �
 
 end Ring
 
+
 /-! ## §2 Kron/Gröbner elimination with sources, and the trace -/
 
 section Kron
 
-variable {R : Type*} [CommRing R] {H : Type*} [AddCommGroup H] [Module R H]
-variable {B U : Type*} [Fintype B] [DecidableEq B] [Fintype U] [DecidableEq U]
-
-/-- A scalar matrix acting on charges in an `R`-module `H` (for instance a Hecke algebra). -/
-def act {m n : Type*} [Fintype n] (A : Matrix m n R) (v : n → H) : m → H :=
-  fun i => ∑ j, A i j • v j
-
-theorem act_add {m n : Type*} [Fintype n] (A : Matrix m n R) (v w : n → H) :
-    act A (v + w) = act A v + act A w := by
-  funext i; simp [act, smul_add, sum_add_distrib]
-
-theorem act_neg {m n : Type*} [Fintype n] (A : Matrix m n R) (v : n → H) :
-    act A (-v) = -act A v := by
-  funext i; simp [act, sum_neg_distrib]
-
-theorem act_sub_left {m n : Type*} [Fintype n] (A A' : Matrix m n R) (v : n → H) :
-    act (A - A') v = act A v - act A' v := by
-  funext i; simp [act, sub_smul, sum_sub_distrib]
-
-theorem act_mul {m n p : Type*} [Fintype n] [Fintype p] (A : Matrix m n R) (A' : Matrix n p R)
-    (v : p → H) : act (A * A') v = act A (act A' v) := by
-  funext i
-  simp only [act, mul_apply, sum_smul, smul_sum, smul_smul]
-  rw [sum_comm]
-
-theorem act_sub {m n : Type*} [Fintype n] (A : Matrix m n R) (v w : n → H) :
-    act A (v - w) = act A v - act A w := by
-  funext i; simp [act, smul_sub, sum_sub_distrib]
-
-theorem act_one (v : U → H) : act (1 : Matrix U U R) v = v := by
-  funext i
-  simp [act, one_apply]
+variable {E : Type*} [Ring E]
 
 /-- **Elimination of an interior block that carries sources.** If the interior equations
 `L_UU φ_U + L_UB φ_B = J_U` hold and `M` is a left inverse of `L_UU`, the current into the
 boundary is the Schur complement acting on `φ_B` plus the transported interior charge. -/
-theorem block_elimination_with_sources (L_BB : Matrix B B R) (L_BU : Matrix B U R)
-    (L_UB : Matrix U B R) (L_UU M : Matrix U U R) (hM : M * L_UU = 1)
-    (phiB : B → H) (phiU : U → H) (JU : U → H)
-    (hInt : act L_UU phiU + act L_UB phiB = JU) :
-    act L_BB phiB + act L_BU phiU
-      = act (L_BB - L_BU * M * L_UB) phiB + act (L_BU * M) JU := by
-  have hmul : act M (act L_UU phiU + act L_UB phiB) = act M JU := by rw [hInt]
-  rw [act_add, ← act_mul, hM, act_one, ← act_mul] at hmul
-  have hphiU : phiU = act M JU - act (M * L_UB) phiB := eq_sub_of_add_eq hmul
-  rw [hphiU, act_sub, ← act_mul, ← act_mul, act_sub_left, Matrix.mul_assoc]
-  abel
+theorem block_elimination_with_sources (L_BB L_BU L_UB L_UU M phiB phiU JU : E)
+    (hM : M * L_UU = 1) (hInt : L_UU * phiU + L_UB * phiB = JU) :
+    L_BB * phiB + L_BU * phiU = (L_BB - L_BU * M * L_UB) * phiB + L_BU * M * JU := by
+  have hphiU : phiU = M * JU - M * L_UB * phiB := by
+    rw [← hInt, mul_add, ← mul_assoc, hM, one_mul, mul_assoc]; abel
+  rw [hphiU]; noncomm_ring
 
 /-- The effective boundary charge of a reduced unit: `J_B − L_BU M J_U`. -/
-def effCharge (L_BU : Matrix B U R) (M : Matrix U U R) (JB : B → H) (JU : U → H) : B → H :=
-  JB - act (L_BU * M) JU
+def effCharge (L_BU M JB JU : E) : E := JB - L_BU * M * JU
 
 /-- **Exactness of the cutoff.** If moreover the boundary current is `J_B`, the boundary field
 solves the reduced (Schur-complement) system with the effective charge, whatever the interior. -/
-theorem reduced_system (L_BB : Matrix B B R) (L_BU : Matrix B U R)
-    (L_UB : Matrix U B R) (L_UU M : Matrix U U R) (hM : M * L_UU = 1)
-    (phiB : B → H) (phiU : U → H) (JB : B → H) (JU : U → H)
-    (hInt : act L_UU phiU + act L_UB phiB = JU) (hBd : act L_BB phiB + act L_BU phiU = JB) :
-    act (L_BB - L_BU * M * L_UB) phiB = effCharge L_BU M JB JU := by
-  rw [effCharge, ← hBd, block_elimination_with_sources L_BB L_BU L_UB L_UU M hM phiB phiU JU hInt]
+theorem reduced_system (L_BB L_BU L_UB L_UU M phiB phiU JB JU : E) (hM : M * L_UU = 1)
+    (hInt : L_UU * phiU + L_UB * phiB = JU) (hBd : L_BB * phiB + L_BU * phiU = JB) :
+    (L_BB - L_BU * M * L_UB) * phiB = effCharge L_BU M JB JU := by
+  rw [effCharge, ← hBd, block_elimination_with_sources L_BB L_BU L_UB L_UU M phiB phiU JU hM hInt]
   abel
 
-/-- A linear trace commutes with a scalar matrix action. -/
-theorem trace_act {m n : Type*} [Fintype n] (tr : H →ₗ[R] R) (A : Matrix m n R) (v : n → H)
-    (i : m) : tr (act A v i) = (A *ᵥ (fun j => tr (v j))) i := by
-  simp [act, mulVec, dotProduct, map_sum, map_smul, smul_eq_mul]
-
-/-- **The trace commutes with the reduction.** The traced effective charge is the effective
+/-- **The trace commutes with the reduction.** If `tr` is additive and commutes with left
+multiplication by the scalar block `L_BU M`, the traced effective charge is the effective
 charge of the traced charges. -/
-theorem trace_effCharge (tr : H →ₗ[R] R) (L_BU : Matrix B U R) (M : Matrix U U R)
-    (JB : B → H) (JU : U → H) (b : B) :
-    tr (effCharge L_BU M JB JU b)
-      = tr (JB b) - ((L_BU * M) *ᵥ (fun j => tr (JU j))) b := by
-  rw [effCharge, Pi.sub_apply, map_sub, trace_act]
+theorem trace_effCharge (tr : E →+ E) (L_BU M JB JU : E)
+    (htr : tr (L_BU * M * JU) = L_BU * M * tr JU) :
+    tr (effCharge L_BU M JB JU) = effCharge L_BU M (tr JB) (tr JU) := by
+  rw [effCharge, effCharge, map_sub, htr]
 
 end Kron
 
@@ -243,51 +205,54 @@ end Kron
 
 section Bridge
 
-variable {R : Type*} [CommRing R] {U : Type*} [Fintype U] [DecidableEq U]
+variable {E : Type*} [Ring E] [StarRing E]
 
 /-- **The new field at the added site.** Region block `A` (with left inverse `M`), coupling
-`b` of the new site `v` to the region, diagonal `d`. Let `A φ = J` and `A w = b`, and let
-`(X, x_v)` solve the enlarged system with no charge at `v`. With the Schur pivot
-`s = d − b·w`, `s · x_v = −(b·φ)`. -/
-theorem schur_pivot_field (A M : Matrix U U R) (hM : M * A = 1) (b J φ w X : U → R) (d xv : R)
-    (hφ : A *ᵥ φ = J) (hw : A *ᵥ w = b)
-    (h1 : A *ᵥ X + xv • b = J) (h2 : b ⬝ᵥ X + d * xv = 0) :
-    (d - b ⬝ᵥ w) * xv = -(b ⬝ᵥ φ) ∧ X = φ - xv • w := by
-  have hX : X = φ - xv • w := by
-    have e : A *ᵥ X = A *ᵥ (φ - xv • w) := by
-      rw [mulVec_sub, mulVec_smul, hφ, hw]; exact eq_sub_of_add_eq h1
-    have := congrArg (M *ᵥ ·) e
-    simpa [mulVec_mulVec, hM] using this
+column `b` of the new site `v` to the region, diagonal `d`. Let `A φ = J` and `A w = b`, and
+let `(X, x_v)` solve the enlarged system with no charge at `v`. With the Schur pivot
+`s = d − b* w`, `s · x_v = −(b* φ)` and `X = φ − w x_v`. -/
+theorem schur_pivot_field (A M b J φ w X d xv : E) (hM : M * A = 1)
+    (hφ : A * φ = J) (hw : A * w = b)
+    (h1 : A * X + b * xv = J) (h2 : star b * X + d * xv = 0) :
+    (d - star b * w) * xv = -(star b * φ) ∧ X = φ - w * xv := by
+  have hX : X = φ - w * xv := by
+    have e : A * (X - (φ - w * xv)) = 0 := by
+      rw [mul_sub, mul_sub, hφ, ← mul_assoc, hw]
+      rw [← h1]; abel
+    have := congrArg (M * ·) e
+    simp only [← mul_assoc, hM, one_mul, mul_zero] at this
+    exact sub_eq_zero.mp this
   refine ⟨?_, hX⟩
-  rw [hX, dotProduct_sub, dotProduct_smul, smul_eq_mul] at h2
-  linear_combination h2
+  rw [hX] at h2
+  have : star b * φ - star b * w * xv + d * xv = 0 := by
+    rw [← h2]; noncomm_ring
+  rw [sub_mul]
+  exact eq_neg_of_add_eq_zero_left (by rw [← this]; abel)
 
-/-- **The quadratic increment, division-free.** If moreover `A` is symmetric, then
-`s · (J·X) = s · (J·φ) + (b·φ)²`: the quadratic form `JᵀGJ` grows by `(b·φ)²/s`. -/
-theorem schur_quadratic_increment (A M : Matrix U U R) (hM : M * A = 1) (hA : Aᵀ = A)
-    (b J φ w X : U → R) (d xv : R)
-    (hφ : A *ᵥ φ = J) (hw : A *ᵥ w = b)
-    (h1 : A *ᵥ X + xv • b = J) (h2 : b ⬝ᵥ X + d * xv = 0) :
-    (d - b ⬝ᵥ w) * (J ⬝ᵥ X) = (d - b ⬝ᵥ w) * (J ⬝ᵥ φ) + (b ⬝ᵥ φ) ^ 2 := by
-  obtain ⟨hs, hX⟩ := schur_pivot_field A M hM b J φ w X d xv hφ hw h1 h2
-  have hJw : J ⬝ᵥ w = b ⬝ᵥ φ := by
-    rw [← hφ, ← hw, dotProduct_comm (A *ᵥ w), dotProduct_mulVec, ← mulVec_transpose, hA,
-      dotProduct_comm]
-  rw [hX, dotProduct_sub, dotProduct_smul, smul_eq_mul, hJw]
-  linear_combination (-(b ⬝ᵥ φ)) * hs
+/-- **The quadratic increment.** If moreover `A` is self-adjoint, then
+`J* X = J* φ − (φ* b) x_v`. -/
+theorem schur_quadratic_field (A M b J φ w X d xv : E) (hM : M * A = 1) (hA : star A = A)
+    (hφ : A * φ = J) (hw : A * w = b)
+    (h1 : A * X + b * xv = J) (h2 : star b * X + d * xv = 0) :
+    star J * X = star J * φ - (star φ * b) * xv := by
+  obtain ⟨-, hX⟩ := schur_pivot_field A M b J φ w X d xv hM hφ hw h1 h2
+  have hJw : star J * w = star φ * b := by
+    rw [← hφ, star_mul, hA, mul_assoc, hw]
+  rw [hX, mul_sub, ← mul_assoc, hJw]
 
-/-- **The determinant grows by the Schur pivot.** -/
-theorem det_addSite (A : Matrix U U R) [Invertible A] (b : U → R) (d : R) :
-    (Matrix.fromBlocks A (Matrix.of fun i (_ : Unit) => b i) (Matrix.of fun (_ : Unit) j => b j)
-        (Matrix.of fun _ _ => d)).det
-      = A.det * (d - b ⬝ᵥ (⅟A *ᵥ b)) := by
-  rw [Matrix.det_fromBlocks₁₁, Matrix.det_unique (n := Unit)]
-  congr 1
-  simp only [Matrix.sub_apply, Matrix.mul_apply, Matrix.of_apply, dotProduct, mulVec,
-    Matrix.invOf_eq_nonsing_inv, Finset.sum_mul, Finset.mul_sum]
-  congr 1
-  rw [Finset.sum_comm]
-  exact sum_congr rfl fun _ _ => sum_congr rfl fun _ _ => by ring
+/-- **The quadratic increment, division-free.** When the `1 × 1` corner commutes (`s` commutes
+with `φ* b`) and is self-adjoint (`φ* b = b* φ`), `s · (J* X) = s · (J* φ) + (b* φ)²`: the
+quadratic form `JᵀGJ` grows by `(b·φ)²/s`. -/
+theorem schur_quadratic_increment (A M b J φ w X d xv : E) (hM : M * A = 1) (hA : star A = A)
+    (hφ : A * φ = J) (hw : A * w = b)
+    (h1 : A * X + b * xv = J) (h2 : star b * X + d * xv = 0)
+    (hc : (d - star b * w) * (star φ * b) = (star φ * b) * (d - star b * w))
+    (hsym : star φ * b = star b * φ) :
+    (d - star b * w) * (star J * X) = (d - star b * w) * (star J * φ) + (star b * φ) ^ 2 := by
+  obtain ⟨hs, -⟩ := schur_pivot_field A M b J φ w X d xv hM hφ hw h1 h2
+  have e : (d - star b * w) * (star φ * b * xv) = -(star b * φ) ^ 2 := by
+    rw [← mul_assoc, hc, mul_assoc, hs, hsym, mul_neg, sq]
+  rw [schur_quadratic_field A M b J φ w X d xv hM hA hφ hw h1 h2, mul_sub, e, sub_neg_eq_add]
 
 end Bridge
 
@@ -297,72 +262,117 @@ section Causal
 
 variable {R : Type*} [CommRing R] {V : Type*} [Fintype V] [DecidableEq V]
 
-/-- Adjacency of a matrix: a nonzero entry. -/
-def adjOf (B : Matrix V V R) (x y : V) : Prop := B x y ≠ 0
+/-- The `n`-step walk sum of a kernel `B : V → V → R`:
+`walk B n x y = Σ_{j₁,…} B(x, j₁) ⋯ B(j_{n−1}, y)`, built by appending the last step. -/
+def walk (B : V → V → R) : ℕ → V → V → R
+  | 0, x, y => if x = y then 1 else 0
+  | n + 1, x, y => ∑ j, walk B n x j * B j y
 
-/-- **Locality of walks.** `(Bⁿ)(x, y) = 0` unless `y` is reached from `x` in exactly `n`
+/-- Adjacency of a kernel: a nonzero entry. -/
+def adjOf (B : V → V → R) (x y : V) : Prop := B x y ≠ 0
+
+omit [Fintype V] [DecidableEq V] in
+/-- `Reach` is monotone in the target set. -/
+theorem reach_mono {ι : Type*} (adj : ι → ι → Prop) {D D' : ι → Prop} (h : ∀ i, D i → D' i) :
+    ∀ (n : ℕ) (i : ι), Reach adj D n i → Reach adj D' n i := by
+  intro n
+  induction n with
+  | zero => exact h
+  | succ n ih => rintro i ⟨j, hj, hr⟩; exact ⟨j, hj, ih j hr⟩
+
+omit [Fintype V] [DecidableEq V] in
+/-- Reaching `D` in `n + 1` steps is reaching, in `n` steps, a vertex with an edge into `D`. -/
+theorem reach_succ_iff {ι : Type*} (adj : ι → ι → Prop) (D : ι → Prop) :
+    ∀ (n : ℕ) (i : ι), Reach adj D (n + 1) i ↔ Reach adj (fun j => ∃ z, adj j z ∧ D z) n i := by
+  intro n
+  induction n with
+  | zero => intro i; exact Iff.rfl
+  | succ n ih =>
+    intro i
+    constructor
+    · rintro ⟨j, hj, hr⟩; exact ⟨j, hj, (ih j).1 hr⟩
+    · rintro ⟨j, hj, hr⟩; exact ⟨j, hj, (ih j).2 hr⟩
+
+/-- **Locality of walks.** `Bⁿ(x, y) = 0` unless `y` is reached from `x` in exactly `n`
 steps of `B`. -/
-theorem pow_apply_eq_zero_of_not_reach (B : Matrix V V R) (y : V) :
-    ∀ (n : ℕ) (x : V), ¬ Reach (adjOf B) (· = y) n x → (B ^ n) x y = 0 := by
+theorem walk_eq_zero_of_not_reach (B : V → V → R) :
+    ∀ (n : ℕ) (x y : V), ¬ Reach (adjOf B) (· = y) n x → walk B n x y = 0 := by
   intro n
   induction n with
   | zero =>
-    intro x hx
+    intro x y hx
     simp only [Reach] at hx
-    simp [hx]
+    simp [walk, hx]
   | succ n ih =>
-    intro x hx
-    rw [pow_succ', mul_apply]
+    intro x y hx
+    rw [reach_succ_iff] at hx
+    simp only [walk]
     refine sum_eq_zero fun j _ => ?_
-    by_cases hj : B x j = 0
+    by_cases hj : B j y = 0
     · simp [hj]
-    · rw [ih j (fun hr => hx ⟨j, hj, hr⟩), mul_zero]
+    · rw [ih x j (fun hr => hx (reach_mono _ (fun i hi => ⟨y, hi ▸ hj, rfl⟩) n x hr)), zero_mul]
 
-/-- **Exact causal truncation, division-free.** If `(c − B) G = 1` and `y` is not reached
-from `x` in fewer than `N` steps, then `c^N · G(x, y) = (B^N G)(x, y)`: the field at `x` of a
-charge at `y` is exactly the `N`-step propagated field. -/
-theorem green_causal (B G : Matrix V V R) (c : R) (hG : (Matrix.scalar V c - B) * G = 1)
+/-- **Exact causal truncation, division-free.** If `(c − B) G = 1` as kernels and `y` is not
+reached from `x` in fewer than `N` steps, then `c^N · G(x, y) = Σ_j Bᴺ(x, j) G(j, y)`: the field
+at `x` of a charge at `y` is exactly the `N`-step propagated field. -/
+theorem green_causal (B G : V → V → R) (c : R)
+    (hG : ∀ x y, c * G x y - ∑ j, B x j * G j y = if x = y then 1 else 0)
     (N : ℕ) (x y : V) (hfar : ∀ n < N, ¬ Reach (adjOf B) (· = y) n x) :
-    c ^ N * G x y = (B ^ N * G) x y := by
-  have hcomm : Commute (Matrix.scalar V c) B := Matrix.scalar_commute c (fun _ => Commute.all _ _) B
-  have hgeom := hcomm.geom_sum₂_mul N
-  set S := ∑ i ∈ range N, Matrix.scalar V c ^ i * B ^ (N - 1 - i) with hS
-  -- `S (c − B) G = (c^N − B^N) G`, and `(c − B) G = 1`.
-  have key : S = (Matrix.scalar V c ^ N - B ^ N) * G := by
-    rw [← hgeom, Matrix.mul_assoc, hG, Matrix.mul_one]
-  have hSxy : S x y = 0 := by
-    rw [hS, Matrix.sum_apply]
-    refine sum_eq_zero fun i hi => ?_
-    have hi' : N - 1 - i < N := by have := mem_range.1 hi; omega
-    rw [← map_pow, Matrix.scalar_apply, Matrix.diagonal_mul,
-      pow_apply_eq_zero_of_not_reach B y _ x (hfar _ hi'), mul_zero]
-  have := congrFun (congrFun key x) y
-  rw [hSxy, Matrix.sub_mul, Matrix.sub_apply, ← map_pow, Matrix.scalar_apply,
-    Matrix.diagonal_mul] at this
-  linear_combination (-1 : R) * this
+    c ^ N * G x y = ∑ j, walk B N x j * G j y := by
+  have key : ∀ n, c ^ n * G x y =
+      ∑ j, walk B n x j * G j y + ∑ i ∈ range n, c ^ (n - 1 - i) * walk B i x y := by
+    intro n
+    induction n with
+    | zero => simp [walk]
+    | succ n ih =>
+      have hstep : ∀ j, c * G j y = ∑ k, B j k * G k y + (if j = y then 1 else 0) := by
+        intro j; linear_combination hG j y
+      have e1 : c * ∑ j, walk B n x j * G j y
+          = ∑ k, walk B (n + 1) x k * G k y + walk B n x y := by
+        calc c * ∑ j, walk B n x j * G j y = ∑ j, walk B n x j * (c * G j y) := by
+              rw [mul_sum]; exact sum_congr rfl fun _ _ => by ring
+          _ = ∑ j, walk B n x j * (∑ k, B j k * G k y + (if j = y then 1 else 0)) := by
+              simp only [hstep]
+          _ = ∑ k, (∑ j, walk B n x j * B j k) * G k y + walk B n x y := by
+              simp only [mul_add, sum_add_distrib, mul_ite, mul_one, mul_zero, sum_ite_eq',
+                mem_univ, if_true, mul_sum, sum_mul]
+              rw [sum_comm]
+              congr 1
+              exact sum_congr rfl fun _ _ => sum_congr rfl fun _ _ => by ring
+          _ = ∑ k, walk B (n + 1) x k * G k y + walk B n x y := rfl
+      have e2 : c * ∑ i ∈ range n, c ^ (n - 1 - i) * walk B i x y + walk B n x y
+          = ∑ i ∈ range (n + 1), c ^ (n + 1 - 1 - i) * walk B i x y := by
+        rw [sum_range_succ, mul_sum, Nat.add_sub_cancel, Nat.sub_self, pow_zero, one_mul]
+        congr 1
+        refine sum_congr rfl fun i hi => ?_
+        have : n - i = n - 1 - i + 1 := by have := mem_range.1 hi; omega
+        rw [this, pow_succ]; ring
+      rw [pow_succ', mul_assoc, ih, mul_add, e1, ← e2]; ring
+  rw [key N, add_eq_left]
+  refine sum_eq_zero fun i hi => ?_
+  rw [walk_eq_zero_of_not_reach B i x y (hfar i (mem_range.1 hi)), mul_zero]
 
 variable {I : Ideal R} (hI : DividedPowers I)
 
-/-- The heat kernel truncated at order `N`, in divided powers: `Σ_{n<N} γ_n(t) Bⁿ`. -/
-def heatKernel (B : Matrix V V R) (t : R) (N : ℕ) : Matrix V V R :=
-  ∑ n ∈ range N, hI.dpow n t • B ^ n
+/-- The heat kernel truncated at order `N`, in divided powers: `Σ_{n<N} γ_n(t) Bⁿ(x, y)`. -/
+def heatKernel (B : V → V → R) (t : R) (N : ℕ) (x y : V) : R :=
+  ∑ n ∈ range N, hI.dpow n t * walk B n x y
 
 /-- **Causal cone in divided powers.** If `y` is not reached from `x` in fewer than `d`
-steps, the entry `(x, y)` of the heat kernel lies in the ideal spanned by `γ_n(t)`, `n ≥ d`:
+steps, the heat kernel at `(x, y)` lies in the ideal spanned by `γ_n(t)`, `n ≥ d`:
 the influence of a source `d` causal steps away enters at divided-power level `d`. -/
-theorem heatKernel_mem_span (B : Matrix V V R) (t : R) (N d : ℕ) (x y : V)
+theorem heatKernel_mem_span (B : V → V → R) (t : R) (N d : ℕ) (x y : V)
     (hfar : ∀ n < d, ¬ Reach (adjOf B) (· = y) n x) :
     heatKernel hI B t N x y ∈ Ideal.span {a | ∃ n, d ≤ n ∧ a = hI.dpow n t} := by
-  rw [heatKernel, Matrix.sum_apply]
-  refine Submodule.sum_mem _ fun n _ => ?_
-  rw [Matrix.smul_apply, smul_eq_mul]
+  rw [heatKernel]
+  refine _root_.sum_mem fun n _ => ?_
   by_cases hn : n < d
-  · rw [pow_apply_eq_zero_of_not_reach B y n x (hfar n hn), mul_zero]; exact Ideal.zero_mem _
+  · rw [walk_eq_zero_of_not_reach B n x y (hfar n hn), mul_zero]; exact Ideal.zero_mem _
   · exact Ideal.mul_mem_right _ _ (Ideal.subset_span ⟨n, by omega, rfl⟩)
 
 /-- Once the source is at least one causal step away and `t ∈ I`, the heat-kernel entry
 lies in the divided-power ideal `I`. -/
-theorem heatKernel_mem_ideal (B : Matrix V V R) (t : R) (ht : t ∈ I) (N d : ℕ) (hd : 1 ≤ d)
+theorem heatKernel_mem_ideal (B : V → V → R) (t : R) (ht : t ∈ I) (N d : ℕ) (hd : 1 ≤ d)
     (x y : V) (hfar : ∀ n < d, ¬ Reach (adjOf B) (· = y) n x) :
     heatKernel hI B t N x y ∈ I := by
   have h := heatKernel_mem_span hI B t N d x y hfar

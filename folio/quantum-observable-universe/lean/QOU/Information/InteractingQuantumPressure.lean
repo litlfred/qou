@@ -16,12 +16,12 @@ Everything is ring-first. Data, over a commutative ring `R` with divided powers 
 
 * a finite set `V` of sites and a finite set `S` of one-fibre knot states;
 * a traced weight `w s = tr_M(b_s) ∈ I` and a charge `e s ∈ R` for each state;
-* a symmetric propagator `G : Matrix V V R` with entries in `I` (in the network, the Green's
+* a symmetric propagator kernel `G : V → V → R` with entries in `I` (in the network, the Green's
   function of `−Δ + m²`).
 
 A configuration of `N` knots is an element of `Sym (V × S) N`, a multiset of `N` (site, state)
 labels: this is `Conf_N(U) = (U × S)^N` up to permutation of the knots. Its source is
-`J_k(x) = Σ_s (number of knots at (x, s)) · e s`, its pair energy is `E(k) = J_kᵀ G J_k`, and its
+`J_k(x) = Σ_s (number of knots at (x, s)) · e s`, its pair energy is `E(k) = Σ_{x,y} J_k(x) G(x,y) J_k(y)`, and its
 Boltzmann weight is the divided-power exponential series `exp_γ(−E(k)) = Σ_n γ_n(−E(k)) Xⁿ`
 in the coupling `X` (at the archimedean layer `X = β/2`, since the physical energy is `½ JᵀGJ`).
 
@@ -35,12 +35,13 @@ Proved (sorry-free):
 * `interactingZ_free`, `interactingZ_free_eq_partitionZ`, `pairZ_zero` — with zero pair energy,
   `Z_N = γ_N(|V| z)`: the independent-knot partition function `partitionZ` of
   `def:quantum-pressure` is recovered.
-* `pairEnergy_of_solve` — if `L X = J` and `G L = 1`, then `Jᵀ G J = J·X`: source times
-  field-sum pressure.
+* `pairEnergy_of_solve` — if `Σ_z L(y,z) X(z) = J(y)` and `Σ_y G(x,y) L(y,z) = δ_{xz}`, then
+  the pair energy is `J·X`: source times field-sum pressure.
 * `pairEnergy_add_single` — the field-sum pressure `P = G J` is the source derivative of the
   pair energy: adding charge `a` at `y` adds `2a P_y + a² G_yy`.
 * `insertion_energy` — **the exact link.** Add one site `v` with coupling `b`, diagonal `d` and
-  charge `J_v`. With `A φ = J`, `A w = b`, the Schur pivot `s = d − b·w`, and `(X, x_v)` the
+  charge `J_v`. The region block `A` is an additive operator on sources, self-adjoint for the
+  dot product, `R`-homogeneous and with a left inverse. With `A φ = J`, `A w = b`, the Schur pivot `s = d − b·w`, and `(X, x_v)` the
   field-sum pressure of the enlarged network, `s x_v = J_v − b·φ` and
   `J·X + J_v x_v = J·φ + s x_v²`. Division-free, and no Gaussian integral enters.
 * `insertion_boltz` — hence the Boltzmann weight of every configuration on the enlarged region
@@ -57,7 +58,7 @@ set_option autoImplicit false
 
 namespace QOU.Information.InteractingQuantumPressure
 
-open Finset Matrix PowerSeries
+open Finset PowerSeries
 
 /-! ## §1 The Boltzmann series -/
 
@@ -82,9 +83,9 @@ theorem boltz_add {E E' : R} (hE : E ∈ I) (hE' : E' ∈ I) :
   rfl
 
 /-- The Boltzmann series of a finite sum of energies is the product of their series. -/
-theorem boltz_sum {ι : Type*} (s : Finset ι) (E : ι → R) (hE : ∀ i ∈ s, E i ∈ I) :
+theorem boltz_sum {ι : Type*} [DecidableEq ι] (s : Finset ι) (E : ι → R)
+    (hE : ∀ i ∈ s, E i ∈ I) :
     boltz hI (∑ i ∈ s, E i) = ∏ i ∈ s, boltz hI (E i) := by
-  classical
   induction s using Finset.induction_on with
   | empty => simp [boltz_zero]
   | insert a s ha ih =>
@@ -99,44 +100,83 @@ end Boltz
 
 section Energy
 
-variable {R : Type*} [CommRing R] {V : Type*} [Fintype V] [DecidableEq V]
+variable {R : Type*} [CommRing R] {V : Type*} [Fintype V]
 
-/-- The pair energy `Jᵀ G J` of a source `J`. -/
-def pairEnergy (G : Matrix V V R) (J : V → R) : R := J ⬝ᵥ (G *ᵥ J)
+/-- The dot product `u·v = Σ_x u x v x` of two sources. -/
+def dot (u v : V → R) : R := ∑ x, u x * v x
 
-omit [DecidableEq V] in
-/-- The pair energy is the sum over ordered pairs of sites of `J_x G_xy J_y`. -/
-theorem pairEnergy_eq_sum (G : Matrix V V R) (J : V → R) :
-    pairEnergy G J = ∑ x, ∑ y, J x * G x y * J y := by
-  simp only [pairEnergy, dotProduct, mulVec, mul_sum]
+/-- The field `(G J)_y = Σ_x G(y,x) J(x)` of a source `J` under a kernel `G`. -/
+def field (G : V → V → R) (J : V → R) (y : V) : R := ∑ x, G y x * J x
+
+/-- The pair energy `Σ_{x,y} J x G(x,y) J y` of a source `J`. -/
+def pairEnergy (G : V → V → R) (J : V → R) : R := ∑ x, ∑ y, J x * G x y * J y
+
+/-- The pair energy is the source dotted with its field. -/
+theorem pairEnergy_eq_dot (G : V → V → R) (J : V → R) :
+    pairEnergy G J = dot J (field G J) := by
+  simp only [pairEnergy, dot, field, mul_sum]
   exact sum_congr rfl fun _ _ => sum_congr rfl fun _ _ => by ring
 
-/-- **The field-sum pressure is the source derivative of the pair energy.** For symmetric `G`,
-adding charge `a` at `y` adds `2 a (G J)_y + a² G_yy`. -/
-theorem pairEnergy_add_single (G : Matrix V V R) (hG : Gᵀ = G) (J : V → R) (y : V) (a : R) :
-    pairEnergy G (J + Pi.single y a) =
-      pairEnergy G J + 2 * a * (G *ᵥ J) y + a ^ 2 * G y y := by
-  have hsym : Pi.single y a ⬝ᵥ (G *ᵥ J) = J ⬝ᵥ (G *ᵥ Pi.single y a) := by
-    rw [dotProduct_comm J, dotProduct_mulVec, ← mulVec_transpose, hG]
-  have h1 : Pi.single y a ⬝ᵥ (G *ᵥ J) = a * (G *ᵥ J) y := by
-    simp [single_dotProduct]
-  have h2 : Pi.single y a ⬝ᵥ (G *ᵥ Pi.single y a) = a ^ 2 * G y y := by
-    simp [single_dotProduct, mulVec_single, pow_two, mul_comm, mul_left_comm]
-  simp only [pairEnergy, mulVec_add, add_dotProduct, dotProduct_add] at *
-  rw [← hsym, h1, h2]
+theorem dot_comm (u v : V → R) : dot u v = dot v u := by
+  simp only [dot]; exact sum_congr rfl fun _ _ => mul_comm _ _
+
+theorem dot_add (u v v' : V → R) : dot u (v + v') = dot u v + dot u v' := by
+  simp only [dot, Pi.add_apply, mul_add, sum_add_distrib]
+
+theorem dot_sub (u v v' : V → R) : dot u (v - v') = dot u v - dot u v' := by
+  simp only [dot, Pi.sub_apply, mul_sub, sum_sub_distrib]
+
+theorem dot_smul (u v : V → R) (c : R) : dot u (c • v) = c * dot u v := by
+  simp only [dot, Pi.smul_apply, smul_eq_mul, mul_sum]
+  exact sum_congr rfl fun _ _ => by ring
+
+/-- **The field-sum pressure is the source derivative of the pair energy.** For a symmetric
+kernel `G`, adding charge `a` at `y` adds `2 a (G J)_y + a² G(y,y)`. -/
+theorem pairEnergy_add_single [DecidableEq V] (G : V → V → R) (hG : ∀ x y, G x y = G y x)
+    (J : V → R) (y : V) (a : R) :
+    pairEnergy G (fun x => J x + if x = y then a else 0) =
+      pairEnergy G J + 2 * a * field G J y + a ^ 2 * G y y := by
+  have hexp : ∀ x z, (J x + if x = y then a else 0) * G x z * (J z + if z = y then a else 0) =
+      J x * G x z * J z + (if x = y then a * G y z * J z else 0) +
+        (if z = y then a * G y x * J x else 0) +
+        (if x = y then (if z = y then a ^ 2 * G y y else 0) else 0) := by
+    intro x z
+    by_cases hx : x = y <;> by_cases hz : z = y
+    · subst hx; subst hz; simp only [if_true]; ring
+    · subst hx; simp only [if_true, hz, if_false]; ring
+    · subst hz; simp only [if_true, hx, if_false]; rw [hG x]; ring
+    · simp only [hx, hz, if_false]; ring
+  simp only [pairEnergy, hexp, sum_add_distrib, sum_ite_eq', mem_univ, if_true, field]
+  have h2 : (∑ x, ∑ z, if x = y then a * G y z * J z else 0) = ∑ z, a * G y z * J z := by
+    rw [sum_comm]; simp
+  have h3 : (∑ x, ∑ z, if x = y then (if z = y then a ^ 2 * G y y else 0) else 0) =
+      a ^ 2 * G y y := by
+    rw [sum_comm]; simp
+  have hs : ∑ z, a * G y z * J z = a * ∑ z, G y z * J z := by
+    rw [mul_sum]; exact sum_congr rfl fun _ _ => mul_assoc _ _ _
+  rw [h2, h3, hs]
   ring
 
-/-- If `X` is the field-sum pressure of `J`, `L X = J`, and `G` is a left inverse of `L`, the
-pair energy is `J·X`: source times field-sum pressure. -/
-theorem pairEnergy_of_solve (G L : Matrix V V R) (hGL : G * L = 1) (J X : V → R)
-    (hX : L *ᵥ X = J) : pairEnergy G J = J ⬝ᵥ X := by
-  rw [pairEnergy, ← hX, mulVec_mulVec, hGL, one_mulVec]
+/-- If `X` is the field-sum pressure of `J`, `Σ_z L(y,z) X z = J y`, and `G` is a left inverse
+of `L`, `Σ_y G(x,y) L(y,z) = δ_{xz}`, the pair energy is `J·X`: source times field-sum
+pressure. -/
+theorem pairEnergy_of_solve [DecidableEq V] (G L : V → V → R)
+    (hGL : ∀ x z, ∑ y, G x y * L y z = if x = z then 1 else 0)
+    (J X : V → R) (hX : ∀ y, ∑ z, L y z * X z = J y) : pairEnergy G J = dot J X := by
+  rw [pairEnergy_eq_dot]
+  -- `field G J x = Σ_y G x y J y = Σ_y G x y Σ_z L y z X z = Σ_z δ_{xz} X z = X x`
+  have hf : ∀ x, field G J x = X x := by
+    intro x
+    simp only [field, ← hX, mul_sum]
+    rw [sum_comm]
+    have : ∀ z, ∑ y, G x y * (L y z * X z) = (if x = z then 1 else 0) * X z := by
+      intro z; rw [← hGL x z, sum_mul]; exact sum_congr rfl fun _ _ => by ring
+    simp only [this, ite_mul, one_mul, zero_mul, sum_ite_eq, mem_univ, if_true]
+  simp only [dot, hf]
 
-omit [DecidableEq V] in
 /-- If the propagator has entries in `I`, every pair energy lies in `I`. -/
-theorem pairEnergy_mem {I : Ideal R} (G : Matrix V V R) (hG : ∀ x y, G x y ∈ I) (J : V → R) :
+theorem pairEnergy_mem {I : Ideal R} (G : V → V → R) (hG : ∀ x y, G x y ∈ I) (J : V → R) :
     pairEnergy G J ∈ I := by
-  rw [pairEnergy_eq_sum]
   exact I.sum_mem fun x _ => I.sum_mem fun y _ =>
     I.mul_mem_right _ (I.mul_mem_left _ (hG x y))
 
@@ -164,8 +204,8 @@ noncomputable def interactingZ (w : S → R) (E : Multiset (V × S) → R) (N : 
   ∑ k ∈ (univ : Finset (V × S)).sym N,
     PowerSeries.C (dpWeight hI w (k : Multiset (V × S))) * boltz hI (E k)
 
-/-- The interacting partition function of the pair energy `Jᵀ G J`. -/
-noncomputable def pairZ (w : S → R) (e : S → R) (G : Matrix V V R) (N : ℕ) : PowerSeries R :=
+/-- The interacting partition function of the pair energy. -/
+noncomputable def pairZ (w : S → R) (e : S → R) (G : V → V → R) (N : ℕ) : PowerSeries R :=
   interactingZ hI w (fun k => pairEnergy G (source e k)) N
 
 /-- **Independent knots are recovered.** With zero energy, the interacting partition function
@@ -181,8 +221,8 @@ theorem interactingZ_free (w : S → R) (hw : ∀ s, w s ∈ I) (N : ℕ) :
 /-- **Agreement with `def:quantum-pressure`.** On `U` sites with traced weights `tr(b s)`, the
 interacting partition function with zero energy is `partitionZ` of
 `QOU.Information.QuantumPressureWellFormed`. -/
-theorem interactingZ_free_eq_partitionZ {H : Type*} [AddCommGroup H] [Module R H]
-    (tr : H →ₗ[R] R) (b : S → H) (hw : ∀ s, tr (b s) ∈ I) (N U : ℕ) :
+theorem interactingZ_free_eq_partitionZ {H : Type*} [AddCommGroup H]
+    (tr : H →+ R) (b : S → H) (hw : ∀ s, tr (b s) ∈ I) (N U : ℕ) :
     interactingZ (V := Fin U) hI (fun s => tr (b s)) (fun _ => 0) N =
       PowerSeries.C (QuantumPressureWellFormed.partitionZ hI tr b N U) := by
   rw [interactingZ_free hI _ hw, QuantumPressureWellFormed.partitionZ,
@@ -192,9 +232,9 @@ theorem interactingZ_free_eq_partitionZ {H : Type*} [AddCommGroup H] [Module R H
 
 /-- With zero propagator the pair-energy partition function is the independent-knot one. -/
 theorem pairZ_zero (w e : S → R) (hw : ∀ s, w s ∈ I) (N : ℕ) :
-    pairZ hI w e (0 : Matrix V V R) N =
+    pairZ hI w e (fun _ _ : V => (0 : R)) N =
       PowerSeries.C (hI.dpow N ((Fintype.card V : R) * ∑ s, w s)) := by
-  have : (fun k : Multiset (V × S) => pairEnergy (0 : Matrix V V R) (source e k)) =
+  have : (fun k : Multiset (V × S) => pairEnergy (fun _ _ : V => (0 : R)) (source e k)) =
       fun _ => 0 := by
     funext k; simp [pairEnergy]
   rw [pairZ, this, interactingZ_free hI w hw]
@@ -205,45 +245,49 @@ end Partition
 
 section Insertion
 
-variable {R : Type*} [CommRing R] {U : Type*} [Fintype U] [DecidableEq U]
+variable {R : Type*} [CommRing R] {U : Type*} [Fintype U]
 
-/-- **The insertion identity.** Region block `A` (symmetric, with left inverse `M`), coupling `b`
-of the new site `v`, diagonal `d`, charge `J_v` at `v`. Let `A φ = J`, `A w = b`, and let
+/-- **The insertion identity.** The region block is an additive operator `A` on sources,
+`R`-homogeneous, self-adjoint for the dot product, with a left inverse `M`; `b` is the coupling
+of the new site `v`, `d` its diagonal, `J_v` its charge. Let `A φ = J`, `A w = b`, and let
 `(X, x_v)` be the field-sum pressure of the enlarged network:
 `A X + x_v b = J`, `b·X + d x_v = J_v`. With the Schur pivot `s = d − b·w`,
 `s x_v = J_v − b·φ` and the pair energy of the enlarged source is
 `J·X + J_v x_v = J·φ + s x_v²`. Division-free; no Gaussian integral enters. -/
-theorem insertion_energy (A M : Matrix U U R) (hM : M * A = 1) (hA : Aᵀ = A)
+theorem insertion_energy (A : (U → R) →+ (U → R)) (M : (U → R) → (U → R))
+    (hM : ∀ v, M (A v) = v) (hAs : ∀ (c : R) v, A (c • v) = c • A v)
+    (hA : ∀ u v, dot u (A v) = dot (A u) v)
     (b J φ w X : U → R) (d xv Jv : R)
-    (hφ : A *ᵥ φ = J) (hw : A *ᵥ w = b)
-    (h1 : A *ᵥ X + xv • b = J) (h2 : b ⬝ᵥ X + d * xv = Jv) :
-    (d - b ⬝ᵥ w) * xv = Jv - b ⬝ᵥ φ ∧
-      J ⬝ᵥ X + Jv * xv = J ⬝ᵥ φ + (d - b ⬝ᵥ w) * xv ^ 2 := by
+    (hφ : A φ = J) (hw : A w = b)
+    (h1 : A X + xv • b = J) (h2 : dot b X + d * xv = Jv) :
+    (d - dot b w) * xv = Jv - dot b φ ∧
+      dot J X + Jv * xv = dot J φ + (d - dot b w) * xv ^ 2 := by
   have hX : X = φ - xv • w := by
-    have e : A *ᵥ X = A *ᵥ (φ - xv • w) := by
-      rw [mulVec_sub, mulVec_smul, hφ, hw]; exact eq_sub_of_add_eq h1
-    have := congrArg (M *ᵥ ·) e
-    simpa [mulVec_mulVec, hM] using this
-  have hJw : J ⬝ᵥ w = b ⬝ᵥ φ := by
-    rw [← hφ, ← hw, dotProduct_comm (A *ᵥ w), dotProduct_mulVec, ← mulVec_transpose, hA,
-      dotProduct_comm]
-  have hs : (d - b ⬝ᵥ w) * xv = Jv - b ⬝ᵥ φ := by
-    rw [hX, dotProduct_sub, dotProduct_smul, smul_eq_mul] at h2
+    have e : A X = A (φ - xv • w) := by
+      rw [map_sub, hAs, hφ, hw]; exact eq_sub_of_add_eq h1
+    have := congrArg M e
+    rwa [hM, hM] at this
+  have hJw : dot J w = dot b φ := by
+    rw [← hφ, ← hw, ← hA, dot_comm]
+  have hs : (d - dot b w) * xv = Jv - dot b φ := by
+    rw [hX, dot_sub, dot_smul] at h2
     linear_combination h2
   refine ⟨hs, ?_⟩
-  rw [hX, dotProduct_sub, dotProduct_smul, smul_eq_mul, hJw]
+  rw [hX, dot_sub, dot_smul, hJw]
   linear_combination (-xv) * hs
 
 variable {I : Ideal R} (hI : DividedPowers I)
 
 /-- **The Boltzmann weight of the enlarged source** is the old weight times `exp_γ(−s x_v²)`. -/
-theorem insertion_boltz (A M : Matrix U U R) (hM : M * A = 1) (hA : Aᵀ = A)
+theorem insertion_boltz (A : (U → R) →+ (U → R)) (M : (U → R) → (U → R))
+    (hM : ∀ v, M (A v) = v) (hAs : ∀ (c : R) v, A (c • v) = c • A v)
+    (hA : ∀ u v, dot u (A v) = dot (A u) v)
     (b J φ w X : U → R) (d xv Jv : R)
-    (hφ : A *ᵥ φ = J) (hw : A *ᵥ w = b)
-    (h1 : A *ᵥ X + xv • b = J) (h2 : b ⬝ᵥ X + d * xv = Jv)
-    (hE : J ⬝ᵥ φ ∈ I) (hs : d - b ⬝ᵥ w ∈ I) :
-    boltz hI (J ⬝ᵥ X + Jv * xv) = boltz hI (J ⬝ᵥ φ) * boltz hI ((d - b ⬝ᵥ w) * xv ^ 2) := by
-  rw [(insertion_energy A M hM hA b J φ w X d xv Jv hφ hw h1 h2).2,
+    (hφ : A φ = J) (hw : A w = b)
+    (h1 : A X + xv • b = J) (h2 : dot b X + d * xv = Jv)
+    (hE : dot J φ ∈ I) (hs : d - dot b w ∈ I) :
+    boltz hI (dot J X + Jv * xv) = boltz hI (dot J φ) * boltz hI ((d - dot b w) * xv ^ 2) := by
+  rw [(insertion_energy A M hM hAs hA b J φ w X d xv Jv hφ hw h1 h2).2,
     boltz_add hI hE (I.mul_mem_right _ hs)]
 
 end Insertion
@@ -255,28 +299,31 @@ section Step
 variable {R : Type*} [CommRing R] {I : Ideal R} (hI : DividedPowers I)
 variable {U : Type*} [Fintype U] [DecidableEq U] {S : Type*} [Fintype S] [DecidableEq S]
 
-/-- **The one-site volume step, exactly.** Let `A` be the region block of `U` (symmetric, with a
-left inverse) and `A'` that of `U ∪ {v}` = `Option U`, given by `b` and `d`. For each
-configuration `k` on the enlarged region, let `J_k` and `J_k(v)` be its sources on `U` and at
-`v`, `φ_k = A⁻¹ J_k` its field-sum pressure on the old region, and `(X_k, x_v(k))` the field-sum
-pressure of the enlarged network. Then the interacting partition function on `U ∪ {v}` is the
-sum over its configurations of the old-region Boltzmann series of `J_k·φ_k` times
-`exp_γ(−s x_v(k)²)`: a function of the field-sum pressure at the added site alone. -/
-theorem interactingZ_step (A M : Matrix U U R) (hM : M * A = 1) (hA : Aᵀ = A)
-    (b w : U → R) (d : R) (hw : A *ᵥ w = b) (hs : d - b ⬝ᵥ w ∈ I)
+/-- **The one-site volume step, exactly.** Let `A` be the region block of `U` (an additive,
+`R`-homogeneous, self-adjoint operator on sources with a left inverse) and `A'` that of
+`U ∪ {v}` = `Option U`, given by `b` and `d`. For each configuration `k` on the enlarged
+region, let `J_k` and `J_k(v)` be its sources on `U` and at `v`, `φ_k` with `A φ_k = J_k` its
+field-sum pressure on the old region, and `(X_k, x_v(k))` the field-sum pressure of the
+enlarged network. Then the interacting partition function on `U ∪ {v}` is the sum over its
+configurations of the old-region Boltzmann series of `J_k·φ_k` times `exp_γ(−s x_v(k)²)`: a
+function of the field-sum pressure at the added site alone. -/
+theorem interactingZ_step (A : (U → R) →+ (U → R)) (M : (U → R) → (U → R))
+    (hM : ∀ v, M (A v) = v) (hAs : ∀ (c : R) v, A (c • v) = c • A v)
+    (hA : ∀ u v, dot u (A v) = dot (A u) v)
+    (b w : U → R) (d : R) (hw : A w = b) (hs : d - dot b w ∈ I)
     (wt : S → R) (J : Multiset (Option U × S) → U → R) (Jv : Multiset (Option U × S) → R)
     (φ X : Multiset (Option U × S) → U → R) (xv : Multiset (Option U × S) → R)
-    (hφ : ∀ k, A *ᵥ φ k = J k)
-    (h1 : ∀ k, A *ᵥ X k + xv k • b = J k) (h2 : ∀ k, b ⬝ᵥ X k + d * xv k = Jv k)
-    (hE : ∀ k, J k ⬝ᵥ φ k ∈ I) (N : ℕ) :
-    interactingZ hI wt (fun k => J k ⬝ᵥ X k + Jv k * xv k) N =
+    (hφ : ∀ k, A (φ k) = J k)
+    (h1 : ∀ k, A (X k) + xv k • b = J k) (h2 : ∀ k, dot b (X k) + d * xv k = Jv k)
+    (hE : ∀ k, dot (J k) (φ k) ∈ I) (N : ℕ) :
+    interactingZ hI wt (fun k => dot (J k) (X k) + Jv k * xv k) N =
       ∑ k ∈ (univ : Finset (Option U × S)).sym N,
         PowerSeries.C (dpWeight hI wt (k : Multiset (Option U × S))) *
-          (boltz hI (J k ⬝ᵥ φ k) * boltz hI ((d - b ⬝ᵥ w) * xv k ^ 2)) := by
+          (boltz hI (dot (J k) (φ k)) * boltz hI ((d - dot b w) * xv k ^ 2)) := by
   unfold interactingZ
   refine sum_congr rfl fun k _ => ?_
-  rw [insertion_boltz hI A M hM hA b (J k) (φ k) w (X k) d (xv k) (Jv k) (hφ k) hw (h1 k) (h2 k)
-    (hE k) hs]
+  rw [insertion_boltz hI A M hM hAs hA b (J k) (φ k) w (X k) d (xv k) (Jv k) (hφ k) hw (h1 k)
+    (h2 k) (hE k) hs]
 
 end Step
 
