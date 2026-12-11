@@ -178,7 +178,6 @@ the polynomial. (Moved from `QOU.Transcendental.MathlibExt.RothAuxiliaryInt`, pe
 strangler `qou-tnz0`; name and statement unchanged.) -/
 theorem map_ofBox {m : ℕ} (f : R →+* S) (r : Fin m → ℕ) (c : (Fin m →₀ ℕ) → R) :
     map f (ofBox r c) = ofBox r (fun n => f (c n)) := by
-  classical
   rw [ofBox, ofBox, map_sum]
   exact Finset.sum_congr rfl (fun n _ => map_monomial f n (c n))
 
