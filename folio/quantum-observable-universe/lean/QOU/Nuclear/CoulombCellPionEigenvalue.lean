@@ -102,7 +102,7 @@ theorem c_eq_sq [h : CellPionEigenvalue R] : h.c = h.q ^ 2 := by
   have e1 := h.cell_eigen
   rw [sq_eigen h.s h.q h.v h.sym] at e1
   have e2 : (h.q ^ 2 - h.c) • h.v = 0 := by rw [sub_smul, e1, sub_self]
-  rcases smul_eq_zero.mp e2 with h0 | h0
+  rcases NoZeroSMulDivisors.eq_zero_or_eq_zero_of_smul_eq_zero e2 with h0 | h0
   · exact (sub_eq_zero.mp h0).symm
   · exact absurd h0 h.v_ne
 

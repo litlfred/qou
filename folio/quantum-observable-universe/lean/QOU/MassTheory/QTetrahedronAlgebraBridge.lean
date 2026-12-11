@@ -890,8 +890,9 @@ def QTetAlgebraRep.negate {A : Type*} [Ring A] [Algebra R A] {q : Rˣ}
   x i j := -rep.x i j
   inv_antipodal i j hij := by simp [rep.inv_antipodal i j hij]
   equitable_face i j k h := by
-    unfold EquitablePair
-    simpa [neg_mul_neg] using rep.equitable_face i j k h
+    have hf := rep.equitable_face i j k h
+    unfold EquitablePair at hf ⊢
+    simpa [neg_mul_neg] using hf
   serre_hinge i := by
     have hs := rep.serre_hinge i
     unfold QSerreCubic at hs ⊢
@@ -1080,7 +1081,7 @@ def evalModV1 (q t u : Rˣ) (hu : (1 - (t : R)) * (u : R) = 1) :
       (try exact absurd hij (by decide)) <;>
       · rw [mat2_eq_iff, h1_00, h1_01, h1_10, h1_11]
         simp only [Matrix.mul_apply, Fin.sum_univ_two]
-        dsimp only [evalModV1Mat, Fin.isValue, Fin.val_zero, Fin.val_one]
+        dsimp only [evalModV1Mat, Fin.isValue, Fin.val_zero, Fin.val_one, Fin.coe_ofNat_eq_mod, Nat.reduceMod]
         simp only [↓reduceIte, one_ne_zero]
         exact ⟨by linear_combination hqq, by ring, by ring, by linear_combination hqq⟩
   equitable_face i j k hcond := by
@@ -1102,43 +1103,43 @@ def evalModV1 (q t u : Rˣ) (hu : (1 - (t : R)) * (u : R) = 1) :
     · -- (0, 1, 2)
       rw [mat2_eq_iff]; simp only [Matrix.sub_apply, Matrix.smul_apply, Matrix.mul_apply,
         Fin.sum_univ_two, smul_eq_mul, h1_00, h1_01, h1_10, h1_11]
-      dsimp only [evalModV1Mat, qH, Fin.isValue, Fin.val_zero, Fin.val_one]
+      dsimp only [evalModV1Mat, qH, Fin.isValue, Fin.val_zero, Fin.val_one, Fin.coe_ofNat_eq_mod, Nat.reduceMod]
       simp only [↓reduceIte, one_ne_zero]
       exact ⟨by linear_combination (qr - qi) * hqq, by ring, by ring, by linear_combination (qr - qi) * hqq⟩
     · -- (0, 1, 3)
       rw [mat2_eq_iff]; simp only [Matrix.sub_apply, Matrix.smul_apply, Matrix.mul_apply,
         Fin.sum_univ_two, smul_eq_mul, h1_00, h1_01, h1_10, h1_11]
-      dsimp only [evalModV1Mat, qH, Fin.isValue, Fin.val_zero, Fin.val_one]
+      dsimp only [evalModV1Mat, qH, Fin.isValue, Fin.val_zero, Fin.val_one, Fin.coe_ofNat_eq_mod, Nat.reduceMod]
       simp only [↓reduceIte, one_ne_zero]
       exact ⟨by linear_combination (qr - qi) * hqq, by ring, by ring, by linear_combination (qr - qi) * hqq⟩
     · -- (0, 2, 3)
       rw [mat2_eq_iff]; simp only [Matrix.sub_apply, Matrix.smul_apply, Matrix.mul_apply,
         Fin.sum_univ_two, smul_eq_mul, h1_00, h1_01, h1_10, h1_11]
-      dsimp only [evalModV1Mat, qH, Fin.isValue, Fin.val_zero, Fin.val_one]
+      dsimp only [evalModV1Mat, qH, Fin.isValue, Fin.val_zero, Fin.val_one, Fin.coe_ofNat_eq_mod, Nat.reduceMod]
       simp only [↓reduceIte, one_ne_zero]
       exact ⟨by linear_combination (qr - qi) * hqq, by ring, by ring, by linear_combination (qr - qi) * hqq⟩
     · -- (1, 2, 0)
       rw [mat2_eq_iff]; simp only [Matrix.sub_apply, Matrix.smul_apply, Matrix.mul_apply,
         Fin.sum_univ_two, smul_eq_mul, h1_00, h1_01, h1_10, h1_11]
-      dsimp only [evalModV1Mat, qH, Fin.isValue, Fin.val_zero, Fin.val_one]
+      dsimp only [evalModV1Mat, qH, Fin.isValue, Fin.val_zero, Fin.val_one, Fin.coe_ofNat_eq_mod, Nat.reduceMod]
       simp only [↓reduceIte, one_ne_zero]
       exact ⟨by linear_combination (qr - qi) * hqq, by ring, by ring, by linear_combination (qr - qi) * hqq⟩
     · -- (1, 2, 3)
       rw [mat2_eq_iff]; simp only [Matrix.sub_apply, Matrix.smul_apply, Matrix.mul_apply,
         Fin.sum_univ_two, smul_eq_mul, h1_00, h1_01, h1_10, h1_11]
-      dsimp only [evalModV1Mat, qH, Fin.isValue, Fin.val_zero, Fin.val_one]
+      dsimp only [evalModV1Mat, qH, Fin.isValue, Fin.val_zero, Fin.val_one, Fin.coe_ofNat_eq_mod, Nat.reduceMod]
       simp only [↓reduceIte, one_ne_zero]
       exact ⟨by linear_combination (qr - qi) * hqq, by ring, by ring, by linear_combination (qr - qi) * hqq⟩
     · -- (1, 3, 0)
       rw [mat2_eq_iff]; simp only [Matrix.sub_apply, Matrix.smul_apply, Matrix.mul_apply,
         Fin.sum_univ_two, smul_eq_mul, h1_00, h1_01, h1_10, h1_11]
-      dsimp only [evalModV1Mat, qH, Fin.isValue, Fin.val_zero, Fin.val_one]
+      dsimp only [evalModV1Mat, qH, Fin.isValue, Fin.val_zero, Fin.val_one, Fin.coe_ofNat_eq_mod, Nat.reduceMod]
       simp only [↓reduceIte, one_ne_zero]
       exact ⟨by linear_combination (qr - qi) * hqq, by ring, by ring, by linear_combination (qr - qi) * hqq⟩
     · -- (2, 0, 1)
       rw [mat2_eq_iff]; simp only [Matrix.sub_apply, Matrix.smul_apply, Matrix.mul_apply,
         Fin.sum_univ_two, smul_eq_mul, h1_00, h1_01, h1_10, h1_11]
-      dsimp only [evalModV1Mat, qH, Fin.isValue, Fin.val_zero, Fin.val_one]
+      dsimp only [evalModV1Mat, qH, Fin.isValue, Fin.val_zero, Fin.val_one, Fin.coe_ofNat_eq_mod, Nat.reduceMod]
       simp only [↓reduceIte, one_ne_zero]
       refine ⟨?_, ?_, by ring, ?_⟩
       · linear_combination (2 * qr * ti * ur - 2 * qr * ti - 2 * qr * ur + qr -
@@ -1150,19 +1151,19 @@ def evalModV1 (q t u : Rˣ) (hu : (1 - (t : R)) * (u : R) = 1) :
     · -- (2, 3, 0)
       rw [mat2_eq_iff]; simp only [Matrix.sub_apply, Matrix.smul_apply, Matrix.mul_apply,
         Fin.sum_univ_two, smul_eq_mul, h1_00, h1_01, h1_10, h1_11]
-      dsimp only [evalModV1Mat, qH, Fin.isValue, Fin.val_zero, Fin.val_one]
+      dsimp only [evalModV1Mat, qH, Fin.isValue, Fin.val_zero, Fin.val_one, Fin.coe_ofNat_eq_mod, Nat.reduceMod]
       simp only [↓reduceIte, one_ne_zero]
       exact ⟨by linear_combination (qr - qi) * hqq, by ring, by ring, by linear_combination (qr - qi) * hqq⟩
     · -- (2, 3, 1)
       rw [mat2_eq_iff]; simp only [Matrix.sub_apply, Matrix.smul_apply, Matrix.mul_apply,
         Fin.sum_univ_two, smul_eq_mul, h1_00, h1_01, h1_10, h1_11]
-      dsimp only [evalModV1Mat, qH, Fin.isValue, Fin.val_zero, Fin.val_one]
+      dsimp only [evalModV1Mat, qH, Fin.isValue, Fin.val_zero, Fin.val_one, Fin.coe_ofNat_eq_mod, Nat.reduceMod]
       simp only [↓reduceIte, one_ne_zero]
       exact ⟨by linear_combination (qr - qi) * hqq, by ring, by ring, by linear_combination (qr - qi) * hqq⟩
     · -- (3, 0, 1)
       rw [mat2_eq_iff]; simp only [Matrix.sub_apply, Matrix.smul_apply, Matrix.mul_apply,
         Fin.sum_univ_two, smul_eq_mul, h1_00, h1_01, h1_10, h1_11]
-      dsimp only [evalModV1Mat, qH, Fin.isValue, Fin.val_zero, Fin.val_one]
+      dsimp only [evalModV1Mat, qH, Fin.isValue, Fin.val_zero, Fin.val_one, Fin.coe_ofNat_eq_mod, Nat.reduceMod]
       simp only [↓reduceIte, one_ne_zero]
       refine ⟨?_, by ring, ?_, ?_⟩
       · linear_combination (qr * tr * ti - 2 * qi * tr * ti + qi) * hqq +
@@ -1174,7 +1175,7 @@ def evalModV1 (q t u : Rˣ) (hu : (1 - (t : R)) * (u : R) = 1) :
     · -- (3, 0, 2)
       rw [mat2_eq_iff]; simp only [Matrix.sub_apply, Matrix.smul_apply, Matrix.mul_apply,
         Fin.sum_univ_two, smul_eq_mul, h1_00, h1_01, h1_10, h1_11]
-      dsimp only [evalModV1Mat, qH, Fin.isValue, Fin.val_zero, Fin.val_one]
+      dsimp only [evalModV1Mat, qH, Fin.isValue, Fin.val_zero, Fin.val_one, Fin.coe_ofNat_eq_mod, Nat.reduceMod]
       simp only [↓reduceIte, one_ne_zero]
       refine ⟨?_, by ring, by ring, ?_⟩
       · linear_combination (-qr * tr * ur + qr * ur + 2 * qi * tr * ur - 2 * qi * ur + qi) * hqq +
@@ -1184,7 +1185,7 @@ def evalModV1 (q t u : Rˣ) (hu : (1 - (t : R)) * (u : R) = 1) :
     · -- (3, 1, 2)
       rw [mat2_eq_iff]; simp only [Matrix.sub_apply, Matrix.smul_apply, Matrix.mul_apply,
         Fin.sum_univ_two, smul_eq_mul, h1_00, h1_01, h1_10, h1_11]
-      dsimp only [evalModV1Mat, qH, Fin.isValue, Fin.val_zero, Fin.val_one]
+      dsimp only [evalModV1Mat, qH, Fin.isValue, Fin.val_zero, Fin.val_one, Fin.coe_ofNat_eq_mod, Nat.reduceMod]
       simp only [↓reduceIte, one_ne_zero]
       exact ⟨by linear_combination (qr - qi) * hqq, by ring, by ring, by linear_combination (qr - qi) * hqq⟩
   serre_hinge i := by
@@ -1199,7 +1200,7 @@ def evalModV1 (q t u : Rˣ) (hu : (1 - (t : R)) * (u : R) = 1) :
         · rw [sq, mat2_eq_iff]
           simp only [Matrix.sub_apply, Matrix.smul_apply, Matrix.mul_apply, Fin.sum_univ_two,
             smul_eq_mul, h1_00, h1_01, h1_10, h1_11]
-          dsimp only [evalModV1Mat, Fin.isValue, Fin.val_zero, Fin.val_one]
+          dsimp only [evalModV1Mat, Fin.isValue, Fin.val_zero, Fin.val_one, Fin.coe_ofNat_eq_mod, Nat.reduceMod]
           simp only [↓reduceIte, one_ne_zero]
           exact ⟨by linear_combination -hqq, by ring, by ring, by linear_combination -hqq⟩
     exact qSerreCubic_of_cayley_two q _ _ (hcayley i (i + 1) (by decide +revert))
@@ -1214,7 +1215,7 @@ theorem evalModV1_commutator_identity (q t u : Rˣ) :
   refine ⟨?_, ?_⟩
   · rw [mat2_eq_iff]
     simp only [Matrix.smul_apply, Matrix.sub_apply, Matrix.mul_apply, Fin.sum_univ_two, smul_eq_mul]
-    dsimp only [evalModV1Mat, qH, Fin.isValue, Fin.val_zero, Fin.val_one]
+    dsimp only [evalModV1Mat, qH, Fin.isValue, Fin.val_zero, Fin.val_one, Fin.coe_ofNat_eq_mod, Nat.reduceMod]
     simp only [↓reduceIte, one_ne_zero]
     refine ⟨?_, ?_, ?_, ?_⟩
     · linear_combination (((q : R) - ((q⁻¹ : Rˣ) : R)) ^ 2) * htt
@@ -1223,7 +1224,7 @@ theorem evalModV1_commutator_identity (q t u : Rˣ) :
     · linear_combination -(((q : R) - ((q⁻¹ : Rˣ) : R)) ^ 2) * htt
   · rw [mat2_eq_iff]
     simp only [Matrix.smul_apply, Matrix.sub_apply, Matrix.mul_apply, Fin.sum_univ_two, smul_eq_mul]
-    dsimp only [evalModV1Mat, qH, Fin.isValue, Fin.val_zero, Fin.val_one]
+    dsimp only [evalModV1Mat, qH, Fin.isValue, Fin.val_zero, Fin.val_one, Fin.coe_ofNat_eq_mod, Nat.reduceMod]
     simp only [↓reduceIte, one_ne_zero]
     refine ⟨by ring, by ring, ?_, by ring⟩
     · linear_combination -(((q : R) - ((q⁻¹ : Rˣ) : R)) ^ 2) * htt
