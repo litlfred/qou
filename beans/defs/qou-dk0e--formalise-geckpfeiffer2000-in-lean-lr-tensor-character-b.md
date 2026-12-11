@@ -1,0 +1,30 @@
+---
+# qou-dk0e
+$schema: bean/1.0.0
+title: 'Formalise geckpfeiffer2000 in Lean (cor:lr-tensor-character-bridge, provedIn)'
+status: todo
+type: task
+priority: normal
+tags:
+    - result-completeness
+    - lean-formalisation
+    - provedin-citation
+created_at: 2026-12-11T14:40:00Z
+updated_at: 2026-12-11T14:40:00Z
+parent: qou-pcit
+---
+
+`cor:lr-tensor-character-bridge` (`folio/quantum-observable-universe/mass-theory/lr-tensor-character-bridge.ts`) is provedIn **geckpfeiffer2000**: Ch. 7 and Ch. 9 (parabolic restriction of Iwahori–Hecke characters along H_{n_1} ⊗ ⋯ ⊗ H_{n_k} ↪ H_n and q-invariance of Littlewood–Richardson multiplicities; iterated LR character rule in macdonald1995, Ch. I, §9).
+
+Owner 2026-12-11, verbatim: "external citation counts as a proof.... but then needs bean to formalize in lean" (rule landed in #13421).
+
+## Lean today
+
+- lean.ref: `qou:QOU.BraidsAndKnots.lr_tensor_character_bridge`
+- Block caveat: The Lean declaration `lr_tensor_character_bridge` derives the displayed Littlewood–Richardson factorisation from the assumed sum-over-copies decomposition of the tensor character (a class field); that decomposition, the restriction of $V_\nu$ along the parabolic chain, is not formalised.
+
+Beans the block already names: qou-d4kh (todo); none of them is an open bean for this formalisation.
+
+## Done when
+
+Lean proves the statement geckpfeiffer2000 gives at the locator above, in the form the block uses, with no empirical values and no new axioms; lean.ref points at it; the block's caveat is updated. If part of the statement is out of reach, say which part and why in the block caveat.
