@@ -208,6 +208,7 @@ export default chapter({
       blocks: [
         "cohomological-embedding-chebyshev-genus-intro",
         "photon-filtration-depth-bounds",
+        "rem-photon-filtration-depth-upper-bound",
         "photon-stopping-depth",
         "borromean-photon-factorisations",
         "cohomological-embedding",
