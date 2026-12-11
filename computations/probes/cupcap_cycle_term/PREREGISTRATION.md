@@ -62,3 +62,12 @@ Over/under separately. Ratio = τ(cells · bonds)/τ(cells).
 S1. Report B for A = 2, 3, 4 against AME; bar: ⁴He within 10 % (pass/fail as is; nothing tuned).
 S2. Expectation (not a bar): a spin-½ projector is a sum over the (2,1) block, so the bond can see the cell; the
     readout per bond moves away from ln[2]_q.
+
+# Amendment 4 (2026-12-11 15:37Z, standing pick "Evaluate the tetrahedron", before any number)
+A single TL network for the nucleus: each nucleon is a trivalent vertex, the TL_3 element that joins its three
+quark lines into one component, V = e₁e₂ (arm e₂e₁); bonds are the cup–caps of the P1 routes (edges). The
+ratio τ(V-cells · bonds)/τ(V-cells) is then the ribbon-graph evaluation: τ(D) = d^{loops − n}, so the readout is
+L = (loops of the unbonded cells) − (loops of the bonded network). For a planar tetrahedron (⁴He) the ribbon
+faces are 4: prediction L = 4 − ... computed, not assumed; the face count is what the run reports.
+T1. Report L and B for A = 2, 3, 4 (over/under), against AME; bar: ⁴He within 10 %.
+T2. Report the closure loop counts (exact, from tl_exact.py).
