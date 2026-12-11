@@ -70,6 +70,7 @@ PRODUCERS = {
     "trace_bond_exchange_sectors.py": ["trace_bond_exchange_sectors.out.md", "trace_bond_exchange_sectors.out.json"],
     "pauli_ladder_cells_a4.py": ["pauli_ladder_cells_a4.out.md", "pauli_ladder_cells_a4.out.json"],
     "ope_pair_cells_a4.py": ["ope_pair_cells_a4.out.md", "ope_pair_cells_a4.out.json"],
+    "fm_three_body_cells_a4.py": ["fm_three_body_cells_a4.out.md", "fm_three_body_cells_a4.out.json"],
 }
 LIBRARIES = {"mobius_cells.py", "fcc_shapes.py", "cell_expansion_qa.py"}
 

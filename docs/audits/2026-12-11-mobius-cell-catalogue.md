@@ -194,6 +194,15 @@ The corpus does have a derived, spin–isospin-dependent two-nucleon term outsid
 
 So the pair rank separates cleanly: the pion-exchange term supplies the pair structure (pp, nn unbound; pn bound), and the bond trace's pair is the wrong object for it. The missing ⁴He binding is then a genuine three- and four-body cell, about 4 MeV per triangle and 5 MeV on the tetrahedron, which matches the chiral-EFT need for a three-nucleon force (library refs in the M1 note). The bond trace contributes at most 0.1 MeV per triangle to it. The A = 3 side of the OPE probe gives only Hall–Post upper bounds, so the three-body cell is not computed here. Nothing adopted or wired.
 
+### 8.8 The pion three-nucleon force (owner "keep trying to close the gaps")
+
+The corpus's derived three-body term is the zero-fit Fujita–Miyazawa Δ(1232) two-pion-exchange force (`computations/nuclear/fujita_miyazawa_3n_and_bbn_qvalues_probe.py`, bean qou-w7a1, Conditional, four arms, selected = none). Its literal cells (`fm_three_body_cells_a4.py`): triangle = W(K₃) = **0.33–0.42 MeV**; tetrahedron = W(K₄) − 4 W(K₃) = **−0.04 to −0.42 MeV**.
+
+- Against the literal data cells (pnn 4.03, ppn 3.27, ppnn 4.79), the pion three-nucleon force supplies **8–13 % of each triangle cell and none of the tetrahedron**. With OPE pairs (§8.7) and FM triangles, ⁴He still lacks about 2·3.6 + 2·2.9 + 4.8 ≈ 18 MeV.
+- The probe's headline ("⁴He closed to < 0.8 %") adds W(K₄) ≈ 1.3 MeV to production's 27.06 MeV ⁴He. Production's 27.06 already carries its own triangle (2.78) and tetrahedron (3.39) cells, which are model weights, not derived cells (§5–7), and whose heavy-band joint rule is inadmissible (§6). So the 0.8 % closure is production's fiat cells plus a 1.3 MeV derived correction, not a derivation of the three- and four-body cells.
+
+So the open datum is now sharp: a three-body cell of about 3.6 MeV (pnn) and 2.9 MeV (ppn) beyond Fujita–Miyazawa, and a four-body cell of about 4.8 MeV, from anything derived. Neither the bond trace, its spin/exchange sectors, nor the pion-exchange two- and three-body terms supply it. Nothing adopted.
+
 ## 9. QA review (owner "make sure all compute is updated and complete … set up QA")
 
 `computations/cell_expansion/cell_expansion_qa.py` is the standing check, registered as compute-qa gates `cell-expansion` (warn, with self-test; step in `witness-staleness.yml`) and `cell-expansion-rerun` (advisory). It checks:
