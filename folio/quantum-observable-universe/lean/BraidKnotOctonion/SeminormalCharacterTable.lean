@@ -214,13 +214,13 @@ theorem seminormalParam_mul_pos (hq2 : GenericParameter.NotRootOfUnity q) (d : �
   have hz : q ^ (-2 * (d : ℤ)) = q⁻¹ ^ (2 * d) := by
     rw [show (-2 * (d : ℤ)) = -((2 * d : ℕ) : ℤ) by push_cast; ring, zpow_neg, zpow_natCast,
       inv_pow]
-  rw [seminormalParam, hz, div_mul_cancel₀ _ (one_sub_inv_pow_ne q hq2 (by omega))]
+  rw [seminormalParam_eq_div, hz, div_mul_cancel₀ _ (one_sub_inv_pow_ne q hq2 (by omega))]
 
 theorem seminormalParam_mul_neg (hq2 : GenericParameter.NotRootOfUnity q) (d : ℕ) (hd : 0 < d) :
     seminormalParam q (-(d : ℤ)) * (1 - q ^ (2 * d)) = q - q⁻¹ := by
   have hz : q ^ (-2 * -(d : ℤ)) = q ^ (2 * d) := by
     rw [show (-2 * -(d : ℤ)) = ((2 * d : ℕ) : ℤ) by push_cast; ring, zpow_natCast]
-  rw [seminormalParam, hz, div_mul_cancel₀ _ (one_sub_pow_ne q hq2 (by omega))]
+  rw [seminormalParam_eq_div, hz, div_mul_cancel₀ _ (one_sub_pow_ne q hq2 (by omega))]
 
 /-! ## The shape `[3,1,1]` and its six standard tableaux -/
 
