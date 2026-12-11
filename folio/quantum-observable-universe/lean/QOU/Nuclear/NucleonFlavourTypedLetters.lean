@@ -141,14 +141,14 @@ theorem proj_comm_gen0 (k : ℕ) (α β : R) (m : Matrix (Fin 2) (Fin 2) R) :
   ext ⟨a, b, c⟩ ⟨a', b', c'⟩
   simp only [proj, Matrix.diagonal_mul, Matrix.mul_diagonal]
   fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases a' <;> fin_cases b' <;>
-    fin_cases c' <;> simp [gen0, typed, nd]
+    fin_cases c' <;> simp [gen0, typed, nd, mul_comm]
 
 theorem proj_comm_gen1 (k : ℕ) (α β : R) (m : Matrix (Fin 2) (Fin 2) R) :
     proj k * gen1 (typed α β m) = gen1 (typed α β m) * proj k := by
   ext ⟨a, b, c⟩ ⟨a', b', c'⟩
   simp only [proj, Matrix.diagonal_mul, Matrix.mul_diagonal]
   fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases a' <;> fin_cases b' <;>
-    fin_cases c' <;> simp [gen1, typed, nd]
+    fin_cases c' <;> simp [gen1, typed, nd, mul_comm]
 
 /-- Restricted trace is cyclic for a two-letter word when the letters preserve the weight. -/
 theorem trW_pow_swap (k n : ℕ) (A B : Matrix S3 S3 R)

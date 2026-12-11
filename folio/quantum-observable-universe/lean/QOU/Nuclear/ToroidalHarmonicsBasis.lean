@@ -72,7 +72,7 @@ theorem f_map_mode_projection {K : Type*} [Field K] [CharZero K]
 
 /-- Constant-term linear functional `CT_T(p) = p 0` on `R[T, T⁻¹]`. -/
 def laurentConstantTerm {R : Type*} [Semiring R] (p : R[T;T⁻¹]) : R :=
-  p 0
+  p.coeff 0
 
 /-- **Algebraic Laurent Fourier-mode orthogonality:** in `R[T, T⁻¹]`, the constant term of
 `T j * T (-k)` equals `1` if `j = k` and `0` otherwise, replacing analytic angle integration
@@ -81,8 +81,8 @@ theorem laurent_fourier_orthogonality {R : Type*} [CommRing R] [DecidableEq ℤ]
     laurentConstantTerm ((LaurentPolynomial.T j : R[T;T⁻¹]) * LaurentPolynomial.T (-k)) =
       if j = k then 1 else 0 := by
   rw [← LaurentPolynomial.T_add]
-  change (Finsupp.single (j + -k) (1 : R)) 0 = if j = k then 1 else 0
-  rw [Finsupp.single_apply]
+  change (AddMonoidAlgebra.single (j + -k) (1 : R)).coeff 0 = if j = k then 1 else 0
+  rw [AddMonoidAlgebra.coeff_single, Finsupp.single_apply]
   by_cases hjk : j = k
   · subst hjk
     simp
