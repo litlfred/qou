@@ -1847,7 +1847,6 @@
 "precision": 1
 },
 "computations/master_atlas_jacobian_80dps.py": {
-"rootfind": 3,
 "truncation": 2
 },
 "computations/me_additive_term_structure.py": {
@@ -2021,10 +2020,6 @@
 },
 "computations/molecular_angle_derive_related.py": {
 "fit": 2
-},
-"computations/molecular_angle_master_table.py": {
-"fit": 3,
-"literal": 1
 },
 "computations/molecular_angle_symmetric_block_general.py": {
 "fit": 2

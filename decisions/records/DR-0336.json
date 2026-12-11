@@ -1,0 +1,100 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0336",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Electrical-network write-up: 5 blocks in braids-and-knots, as a section just before rem:colour-tower-ladder",
+  "decides": "F7 electrical-network write-up: which outline?",
+  "statement": "Electrical-network write-up: 5 blocks in braids-and-knots, as a section just before rem:colour-tower-ladder.",
+  "topics": [
+    "lean",
+    "knots"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L509",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L509",
+      "quote": "5 blocks (Recommended) … Braids-and-knots"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-mfx2"
+    }
+  ],
+  "decidedAt": "2026-11-30",
+  "raisedAt": "2026-11-30",
+  "history": [
+    {
+      "at": "2026-11-30",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 509"
+    }
+  ],
+  "summary": "Electrical-network write-up: 5 blocks in braids-and-knots, as a section just before rem:colour-tower-ladder",
+  "createdAt": "2026-11-30",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L509",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator",
+      "session-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

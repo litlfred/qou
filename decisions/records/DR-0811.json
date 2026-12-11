@@ -1,0 +1,120 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0811",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Ladder density: record the sphere-density result and derive one nuclear density shared by the Coulomb term and the Pauli ladder; nothing is switched",
+  "decides": "What should happen with the ladder density result?",
+  "statement": "Ladder density: record the sphere-density result and derive one nuclear density shared by the Coulomb term and the Pauli ladder; nothing is switched.",
+  "topics": [
+    "decision-cards",
+    "nuclear",
+    "terminology",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "A: record + derive shared density",
+      "chosen": true
+    },
+    {
+      "label": "B: record only",
+      "chosen": false
+    },
+    {
+      "label": "C: switch ladder to sphere",
+      "chosen": false
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L121",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L121",
+      "quote": "A: record + derive shared density … A: test sector-share term"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#12599",
+      "url": "https://github.com/litlfred/qou/pull/12599"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-8d6i"
+    },
+    {
+      "kind": "file",
+      "ref": "`docs/audits/2026-12-07-sector-share-symmetry-term.md` §3, §7; PR #12599; bean `qou-8d6i` §3l–§3m"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 121"
+    }
+  ],
+  "summary": "Ladder density: record the sphere-density result and derive one nuclear density shared by the Coulomb term and the Pauli ladder; nothing is switched",
+  "createdAt": "2026-12-07",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L121",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "12599",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

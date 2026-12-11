@@ -37,14 +37,14 @@ open QOU.HeckeTemperleyLieb.TLGlued QOU.HeckeTemperleyLieb.TLSlideIso
 
 section Closed
 
-variable {K : Type*} [Field K] {δ : K}
+variable {K : Type*} [CommRing K] {δ : K}
 
-theorem slideU_mul_slideV_P (hδ : δ ≠ 0) {a b n m : ℕ} (ha : a ≤ n) (hpa : n % 2 = a % 2) :
+theorem slideU_mul_slideV_P (hδ : IsUnit δ) {a b n m : ℕ} (ha : a ≤ n) (hpa : n % 2 = a % 2) :
     slideU δ a m (P δ b m) n * slideV δ a m (P δ b m) n = tens δ (P δ a n) (P δ b m) := by
   obtain ⟨k, rfl⟩ : ∃ k, n = a + 2 * k := ⟨(n - a) / 2, by omega⟩
   exact slideU_mul_slideV hδ a m (P_idem δ hδ b m) k
 
-theorem slideV_mul_slideU_P (hδ : δ ≠ 0) {a b n m : ℕ} (ha : a ≤ n) (hpa : n % 2 = a % 2)
+theorem slideV_mul_slideU_P (hδ : IsUnit δ) {a b n m : ℕ} (ha : a ≤ n) (hpa : n % 2 = a % 2)
     (hb : b ≤ m) (hpb : m % 2 = b % 2) :
     slideV δ a m (P δ b m) n * slideU δ a m (P δ b m) n = P δ (a + b + 1) (n + m + 1) := by
   obtain ⟨k, rfl⟩ : ∃ k, n = a + 2 * k := ⟨(n - a) / 2, by omega⟩
@@ -62,7 +62,7 @@ end Closed
 
 section Level
 
-variable {K : Type*} [Field K] {δ ε : K} (T : MarkovTower δ ε) (hε : δ * ε = 1)
+variable {K : Type*} [CommRing K] {δ ε : K} (T : MarkovTower δ ε) (hε : δ * ε = 1)
 
 /-- The source slide word in the quotient. -/
 noncomputable def sUQ (a b m n : ℕ) : Q T (n + m + 1) := (slideU δ a m (P δ b m) n : Q T _)
@@ -77,7 +77,7 @@ noncomputable def tensLvl (a b a' b' : ℕ) {n m : ℕ} (φ : Q T n) (ψ : Q T m
 include hε in
 theorem sUQ_mul_sVQ {a b n m : ℕ} (ha : a ≤ n) (hpa : n % 2 = a % 2) :
     sUQ T a b m n * sVQ T a b m n = tensQ T (PQ T a n) (PQ T b m) := by
-  rw [sUQ, sVQ, ← RingCon.coe_mul, slideU_mul_slideV_P (left_ne_zero_of_mul_eq_one hε) ha hpa,
+  rw [sUQ, sVQ, ← RingCon.coe_mul, slideU_mul_slideV_P (isUnit_of_mul_eq_one δ ε hε) ha hpa,
     PQ, PQ, tensQ_coe]
 
 include hε in
@@ -85,7 +85,7 @@ theorem sVQ_mul_sUQ {a b n m : ℕ} (ha : a ≤ n) (hpa : n % 2 = a % 2) (hb : b
     (hpb : m % 2 = b % 2) :
     sVQ T a b m n * sUQ T a b m n = PQ T (a + b + 1) (n + m + 1) := by
   rw [sUQ, sVQ, ← RingCon.coe_mul,
-    slideV_mul_slideU_P (left_ne_zero_of_mul_eq_one hε) ha hpa hb hpb, PQ]
+    slideV_mul_slideU_P (isUnit_of_mul_eq_one δ ε hε) ha hpa hb hpb, PQ]
 
 include hε in
 /-- **The level tensor is a morphism** `[a + b + 1] → [a' + b' + 1]`. -/
@@ -141,7 +141,7 @@ theorem tensLvl_capQ_right {a b a' b' n m : ℕ} (hb : b ≤ m) (hb' : b' ≤ m)
   rw [capQ_coe, tensQ_coe, tensQ_coe, ← RingCon.coe_mul, ← RingCon.coe_mul, ← RingCon.coe_mul,
     ← RingCon.coe_mul, capQ_coe, P_succ_succ δ (by omega : b ≠ m + 1 + 1),
     P_succ_succ δ (by omega : b' ≠ m + 1 + 1),
-    slide_conj_capEmb_right (left_ne_zero_of_mul_eq_one hε)]
+    slide_conj_capEmb_right (isUnit_of_mul_eq_one δ ε hε)]
 
 include hε in
 /-- **Two more strands on the first factor** are two more strands on the tensor. -/
@@ -154,7 +154,7 @@ theorem tensLvl_capQ_left {a b a' b' n m : ℕ} (ha : a ≤ n) (ha' : a' ≤ n) 
   unfold tensLvl sUQ sVQ
   rw [capQ_coe, tensQ_coe, tensQ_coe, ← RingCon.coe_mul, ← RingCon.coe_mul, ← RingCon.coe_mul,
     ← RingCon.coe_mul, capQ_coe, recastQ_coe,
-    slide_conj_succ (left_ne_zero_of_mul_eq_one hε) ha ha' (P δ b m) (P δ b' m) x y,
+    slide_conj_succ (isUnit_of_mul_eq_one δ ε hε) ha ha' (P δ b m) (P δ b' m) x y,
     pl_zero_recast (by omega)]
 
 end Level
@@ -163,7 +163,7 @@ end Level
 
 section LevelFunctor
 
-variable {K : Type*} [Field K] {δ ε : K} {T : MarkovTower δ ε} {hε : δ * ε = 1}
+variable {K : Type*} [CommRing K] {δ ε : K} {T : MarkovTower δ ε} {hε : δ * ε = 1}
 
 /-- The tensor of two level objects. -/
 def lobjT {n m : ℕ} (A : LObj T hε n) (A' : LObj T hε m) : LObj T hε (n + m + 1) :=
@@ -242,7 +242,7 @@ end LevelFunctor
 
 section Glued
 
-variable {K : Type*} [Field K] {δ ε : K} {T : MarkovTower δ ε} {hε : δ * ε = 1}
+variable {K : Type*} [CommRing K] {δ ε : K} {T : MarkovTower δ ε} {hε : δ * ε = 1}
 
 /-- **The tensor of two objects**: `[a] ⊗ [b] = [a + b + 1]` (`a + 1` and `b + 1` strands). -/
 def tensObj (X Y : GObj T hε) : GObj T hε := ⟨X.a + Y.a + 1⟩
