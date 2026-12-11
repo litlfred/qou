@@ -74,6 +74,10 @@ theorem bringTiling_b1_eq_firstBetti :
     ((2 - bringTilingEuler : ℤ) : ℝ) = firstBetti 4 :=
   bringTiling_b1_eq_firstBettiP
 
+/-- Symbolic Gauss–Bonnet area `4p(g - 1)` of a genus-`g` hyperbolic surface. Division-free, so
+it is stated over any commutative ring. -/
+def gaussBonnetAreaP {K : Type*} [CommRing K] (p g : K) : K := 4 * p * (g - 1)
+
 section SymbolicPeriod
 
 variable {K : Type*} [Field K] [CharZero K]
@@ -96,8 +100,6 @@ def bringSurfaceAreaP (p : K) : K :=
 def bringGroupHomologyRatioP (p : K) : K :=
   (2 * 4) / bringSurfaceAreaP p
 
-/-- Symbolic Gauss–Bonnet area `4p(g - 1)` of a genus-`g` hyperbolic surface. -/
-def gaussBonnetAreaP (p g : K) : K := 4 * p * (g - 1)
 
 theorem hodgeRatioP_at_g4 {p : K} (hp : p ≠ 0) :
     hodgeRatioP p 4 = bringZeroModeValueP p := by
