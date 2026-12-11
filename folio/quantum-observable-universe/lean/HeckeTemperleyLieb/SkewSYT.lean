@@ -509,11 +509,11 @@ theorem skewCorners_nonempty_proved (lam μ : Partition)
   have hRne : ((skewCells lam μ).image Cell.row).Nonempty := hSne.image _
   set R := ((skewCells lam μ).image Cell.row).max' hRne with hR
   -- maximal column among the row-R cells
-  have hTne : ((skewCells lam μ).filter fun d => d.row = R).Nonempty := by
+  set T := (skewCells lam μ).filter fun d => d.row = R with hT
+  have hTne : T.Nonempty := by
     obtain ⟨cR, hcR, hcRrow⟩ := Finset.mem_image.mp (Finset.max'_mem _ hRne)
     exact ⟨cR, Finset.mem_filter.mpr ⟨hcR, hcRrow⟩⟩
-  have hCne : (((skewCells lam μ).filter fun d => d.row = R).image
-      Cell.col).Nonempty := hTne.image _
+  have hCne : (T.image Cell.col).Nonempty := hTne.image _
   obtain ⟨c, hcT, hccol⟩ := Finset.mem_image.mp (Finset.max'_mem _ hCne)
   have hcS : c ∈ skewCells lam μ := (Finset.mem_filter.mp hcT).1
   have hcrow : c.row = R := (Finset.mem_filter.mp hcT).2
@@ -523,17 +523,17 @@ theorem skewCorners_nonempty_proved (lam μ : Partition)
   refine ⟨hcS, ?_, ?_⟩
   · -- a right neighbour in lam/μ would beat the column maximum
     intro hmem
-    have hmemT : (⟨c.row, c.col + 1⟩ : Cell) ∈
-        (skewCells lam μ).filter fun d => d.row = R :=
+    have hmemT : (⟨c.row, c.col + 1⟩ : Cell) ∈ T :=
       Finset.mem_filter.mpr ⟨hmem, hcrow⟩
-    have hle : c.col + 1 ≤ (((skewCells lam μ).filter
-        fun d => d.row = R).image Cell.col).max' hCne :=
+    have hle : Cell.col ⟨c.row, c.col + 1⟩ ≤ (T.image Cell.col).max' hCne :=
       Finset.le_max' _ _ (Finset.mem_image_of_mem Cell.col hmemT)
+    simp only at hle
     omega
   · -- a below neighbour in lam/μ would beat the row maximum
     intro hmem
-    have hle : c.row + 1 ≤ R :=
+    have hle : Cell.row ⟨c.row + 1, c.col⟩ ≤ R :=
       Finset.le_max' _ _ (Finset.mem_image_of_mem Cell.row hmem)
+    simp only at hle
     omega
 
 /-- **Removing the witnessed row preserves containment — proved.**
