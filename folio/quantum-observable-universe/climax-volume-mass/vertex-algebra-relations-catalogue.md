@@ -601,7 +601,7 @@ See [Table 1](#tbl:vertex-algebra-relations-table1-data).
 
 ### C-10: \v{C}ech--Yekutieli :refterm[descent]{#descent} cocycle
 
-The cosimplicial crossed groupoid structure on the brane tower provides a \v{C}ech cocycle condition at each level. In knot variables, the twisted 2-cocycle is:
+The level-wise \v{C}ech data of the brane tower (the Yekutieli triples at each level $n$, not the cosimplicial identities between levels, which are [conjectural](#conj:cosimplicial-crossed-groupoid)) provide a \v{C}ech cocycle condition at each level. In knot variables, the twisted 2-cocycle is:
 
 $$
   d\!\bigl(g^{(n)}_{ijk}\bigr)

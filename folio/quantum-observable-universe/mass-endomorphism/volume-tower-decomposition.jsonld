@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Tower-level decomposition of hyperbolic volume",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-cosimplicial-crossed-groupoid"
+    "papers/quantum-observable-universe/blocks/conj-cosimplicial-crossed-groupoid"
   ],
   "tags": [
     "hyperbolic-volume",
