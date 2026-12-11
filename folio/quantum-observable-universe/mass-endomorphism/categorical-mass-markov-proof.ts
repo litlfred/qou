@@ -3,7 +3,7 @@ import { proof } from "../../schema/builders";
 export default proof({
   label: "prf:categorical-mass-markov",
   title: "Proof of Categorical mass as Markov trace",
-  uses: ["prop:categorical-mass-markov", "thm:jones-markov-trace", "prop:quantum-schur-weyl-duality", "thm:hecke-radical-is-tl-kernel"],
+  uses: ["prop:categorical-mass-markov", "thm:jones-markov-trace", "thm:hecke-radical-is-tl-kernel"],
   computation: {
     engine: "sympy",
     script: "computations/markov/markov_trace_canonical.py",
@@ -19,6 +19,7 @@ export default proof({
     requires: ["mpmath", "sympy"],
   },
   authorNotes: [
+    { kind: "note", date: "2026-12-11", body: "The paragraph proving braid-class invariance of the framing-corrected value moved with that claim to rem:categorical-mass-markov-framing (owner standing rule 2026-12-11, rule 3); the proof now covers exactly the three items of categorical_mass_markov." },
     {
       kind: "note",
       date: "2026-12-07",

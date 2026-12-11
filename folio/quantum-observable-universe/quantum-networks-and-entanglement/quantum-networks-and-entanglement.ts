@@ -41,6 +41,7 @@ export default chapter({
         "vertex-operator-kron-tower",
         "vertex-operator-kron-tower-proof",
         "vertex-operator-tower-graph",
+        "vertex-operator-tower-graph-proof",
       ],
     }),
     section({

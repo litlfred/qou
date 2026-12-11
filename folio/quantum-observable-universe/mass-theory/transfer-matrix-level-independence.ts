@@ -1,7 +1,9 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:transfer-matrix-level-independence",
+export default conjecture({
+  label: "conj:transfer-matrix-level-independence",
+  renamedFrom: ["prop:transfer-matrix-level-independence"],
+  tracking: ["qou-8nrb"],
   lean: { ref: "qou:QOU.transfer_matrix_level_independence_of_derived",
     validation: "not_checked",
   },
@@ -14,8 +16,8 @@ export default proposition({
     "def:categorical-transfer-matrix",
     "def:bundle-isotopy-equivalence",
   ],
-  proofs: ["prf:transfer-matrix-level-independence"],
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Restated as a conjecture (result-completeness standing rule 1, bean qou-8nrb): the Lean transfer_matrix_level_independence_of_derived only shows that configurations with equal constituent lists have equal fold, a structure-field rewrite; part 1 (agreement with the Markov trace of the composite), part 2 (path independence of the writhe-normalised trace) and part 3 (well-definedness on isotopy classes, via Markov's theorem) are not formalised. The argument is kept as rem:transfer-matrix-level-independence-argument." },
     { kind: "status", date: "2026-12-01", body: "Statement clause \"Conditional on crystal-graph-realization\" dropped (owner card 2026-12-01, \"fix remainign\"): the proof does not use it. Wording change only." },
     { kind: "status", date: "2026-12-01", body: "Status unchanged. Removed `conj:crystal-graph-realization` from uses: the proof of parts 1 to 3 uses the constituent-composite lemma, Markov's theorem and the Markov trace product, and never the crystal-graph realisation; the conditional banner in the prose is now stronger than the proof needs." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration transfer_matrix_level_independence_of_derived proves that configurations with equal constituent polynomials have equal composite, given that the composite is the product of the constituents (a field of DerivedComposite); the derivation of the composite Markov trace from the constituent insertion points is not formalised." },

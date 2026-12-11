@@ -5,7 +5,7 @@ export default conjecture({
   title:
     "Bloch-group decomposition of $2/(3\\pi)$ from $S_5$-equivariantly embeddable hyperbolic knots in Bring's surface",
   uses: [
-    "prop:em-coupling-bring-zero-mode",
+    "conj:em-coupling-bring-zero-mode",
     "rem:figure-8-archimedean-illustration",
   ],
   cites: [
@@ -52,7 +52,7 @@ export default conjecture({
     {
       kind: "status",
       body:
-        "**Open structural sub-conjecture.** This is the K-theoretic identification required to inhabit the typeclass [`QOU.Archimedean.BringZeroModeBlochClass`](em-coupling-bring-zero-mode.lean) from [prop:em-coupling-bring-zero-mode](#prop:em-coupling-bring-zero-mode). The statement is a concrete, falsifiable prediction once the '$S_5$-equivariantly embeddable' condition is made precise. The proof attempt below establishes (i) the relevant field structure unconditionally, (ii) the figure-8 contribution as a worked classical sub-piece, and (iii) the irreducible open problem.",
+        "**Open structural sub-conjecture.** This is the K-theoretic identification required to inhabit the typeclass [`QOU.Archimedean.BringZeroModeBlochClass`](em-coupling-bring-zero-mode.lean) from [conj:em-coupling-bring-zero-mode](#conj:em-coupling-bring-zero-mode). The statement is a concrete, falsifiable prediction once the '$S_5$-equivariantly embeddable' condition is made precise. The proof attempt below establishes (i) the relevant field structure unconditionally, (ii) the figure-8 contribution as a worked classical sub-piece, and (iii) the irreducible open problem.",
     },
   ],
 });

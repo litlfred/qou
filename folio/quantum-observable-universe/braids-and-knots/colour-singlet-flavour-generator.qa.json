@@ -19,8 +19,25 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "lean.ref QOU.Braiding.HopfColourTensorBraid.singlet_rescale (lean/BraidKnotOctonion/HopfColourTensorBraid.lean:59) states only the scalar identity: 'theorem singlet_rescale (q qi b : K) (hqi : q * qi = 1) : -q * (-qi * b) = b'. The .md claims four items about Jimbo's braiding on (K^3)^{\\otimes n}: (1) Hecke + braid relation + commutation with coproducts, (2) singlet line spanned by eps_q with eigenvalue -q^-1, (3) X = -q^-1 b on singlets, (4) 'any linear trace tau ... is (-q^{-1})^{e(w)} times its value in the generators b'. Items 1-2 exist only for n=3 in JimboGl3Singlet (hecke, braid, comm_E/F/L, R12_eps, singlet_unique), not referenced; item 3 is only the scalar identity, not the restriction of X to K eps_q (x) W; item 4 is not formalised. Lean proves far less than the narrative (Class B).",
         "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      },
+      {
+        "field_hash": {
+          "md": "b41f17b6a060",
+          "ts": "630ada84093f",
+          "lean": "852035c2cc5e",
+          "lean_statement": "625b6c85ac35"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-11-b8",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:10:14.667Z",
+        "reviewed_sha": "e48d33dc1507d1c1ab010c17d8e77f413c134b75",
+        "evidence": "Lean colour_singlet_flavour_generator (lean/BraidKnotOctonion/JimboGl3Singlet.lean:251-282) over a Field K with q!=0, q^2+1!=0 matches the md hypotheses. Item 1: Hecke as R^2=(q-q^-1)R+1 (equivalent to (R-q)(R+q^-1)=0), braid on T3, comm with DE/DF/DL (:253-257; coproducts :76-84 match Delta E=E(x)K+1(x)E etc.). Item 2: DE3/DF3 kill eps, DL3 acts by q, R12/R23 act by -q^-1, singlet_unique (:259-264, proof :171-241, only needs q+q^-1!=0). Item 3: singlet_sector in any K-algebra (HopfColourTensorBraid.lean:118). Item 4: trace_word_scale for any K-linear tau and unit generators, wordEval/expSum (:134-139,171). Proof narrative follows the Lean: entrywise fin_cases checks, uniqueness order (diagonal pairs, then (a,b,a), then neighbour permutations), the K[Y] identity of singlet_sector (verified by hand, holds with q^-1 as free symbol plus q q^-1=1), induction on word length. The step 'X = -q^-1 b on the singlet sector' is a one-line reading of item 2 (R acts by a scalar on eps), stated as such. Not vacuous."
       }
     ]
   },
-  "updated_at": "2026-12-07T23:52:05.563Z"
+  "updated_at": "2026-12-11T15:10:14.667Z"
 }

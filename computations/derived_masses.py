@@ -462,6 +462,8 @@ def _resolve_q(q=None, anchor: str = "proton") -> mp.mpf:
         return _q_0()
     if isinstance(q, (mp.mpf, Fraction)):
         return q  # an exact rational passes through (certified cuts, bean qou-sdx10)
+    if type(q).__name__ == "arb":
+        return q  # an Arb ball passes through (certified cuts, bean qou-sdx10)
     with mp.workdps(max(50, mp.mp.dps)):
         return mp.mpf(str(q))
 
@@ -777,6 +779,37 @@ def q_beta_kashiwara_n2_mev() -> mp.mpf:
     b = mp.sqrt(1 - q_sq / (q_sq + 1) ** 2)        # Hoefsmit b (= probe's d1·d2+1)
     Q_N1 = Q_A * mp.cos(alpha - b * hbar_q ** 2 / 2)
     return Q_N1 * (1 - b ** 2 * hbar_q ** 4)
+
+
+def q_beta_kashiwara_n2_ball(prec: int = 400):
+    """`q_beta_kashiwara_n2_mev` as a certified Arb ball (bean qou-sdx10).
+
+    Same formula and the same RETIRED MIXED BASE status (the warning is emitted the
+    same way): q is the certified proton-pin ball `qou_substrate.exact.q0_ball` (the
+    cut `_q_0` approximates at 60 digits) and m_e is its published
+    decimal (`certified_cut.src`). sqrt and cos are Arb's, so the result carries a proved radius.
+    """
+    from flint import arb, ctx, fmpq
+    from qou_substrate.exact import q0_ball
+    from certified_cut import src
+    warnings.warn(
+        "q_beta_kashiwara_n2_mev is the RETIRED MIXED BASE (z=1 Form A base "
+        "with a convention-D phase); it is not a convention-D prediction. See "
+        "qbeta/qbeta-mn-mixed-base-d-cells.witness.json.",
+        RetiredMixedBaseWarning, stacklevel=2)
+    with ctx.workprec(prec):
+        q = +q0_ball(prec)
+        fe = src(M_E_MEV)
+        me = arb(fmpq(fe.numerator, fe.denominator))
+        Q_A = me * abs(q ** 2 - 2 * q - 1) * (q + 1) / (2 * q ** 3)
+        h = q - 1 / q
+        z = q ** 3 / (q ** 2 + 1)
+        hbar_q = (q - 1) / q
+        alpha = (z - 1) * h / 2
+        q_sq = q ** 2
+        b = (1 - q_sq / (q_sq + 1) ** 2).sqrt()
+        Q_N1 = Q_A * (alpha - b * hbar_q ** 2 / 2).cos()
+        return Q_N1 * (1 - b ** 2 * hbar_q ** 4)
 
 
 @lru_cache(maxsize=None)

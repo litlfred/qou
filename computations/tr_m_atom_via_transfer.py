@@ -85,7 +85,8 @@ def _trM(chi: dict, y: dict) -> "mp.mpf":
 
 
 def tr_m_atom_zn(Z: int, N: int, *, m_pp: int = 1, m_pn: int = 1,
-                 m_nn: int = 1, dps: int = 50, q=None):
+                 m_nn: int = 1, dps: int = 50, q=None,
+                 max_rows: int | None = None):
     """`(tr_M_atom, tr_M_free, chi_atom, wall_sec)` for nucleon counts
     `(Z, N)` at q₀ — the (Z,N)-keyed entry point for binding consumers
     (`binding_canonical`, `canonical_tr_m_via_branching`).
@@ -117,7 +118,36 @@ def tr_m_atom_zn(Z: int, N: int, *, m_pp: int = 1, m_pn: int = 1,
     symbolic `tr_M_element` and native `chi_lambda_all_partitions_mpfr`
     per-partition paths: ⁶Li in ~0.2 s vs markov_peel's ~17 min (~5000×),
     validated transfer ≡ full Hoefsmit (`char_fast`) to the 50-dps floor.
+
+    Row cap (2026-12-08, `probes/two_row_kernels/PREREGISTRATION.md`). Where
+    every y_λ with three or more rows is exactly zero (convention D,
+    `WenzlWeightVanishing`), the FREE-word χ — used only inside the trace and
+    never returned — is computed on ≤2-row shapes alone; tr_M is unchanged.
+    The returned `chi_atom` keeps every λ ⊢ n by default, because callers
+    serialise it (`by_partition`, `n_partitions`). `max_rows=2` caps it too,
+    for trace-only callers; it refuses if a weight it would drop is nonzero.
     """
+    if type(q).__name__ == "arb":
+        # BALL PATH (bean qou-sdx10): certified balls, no working precision. y_λ are
+        # the exact convention-D rational functions on the ball; χ is the transfer
+        # in ball arithmetic. The word is the production word (its float d tags are
+        # re-identified in the ring of q by `chi_monotone_transfer._word_exact`).
+        from closed_form_tau_M import _y_lambda_ball
+        n = 3 * (Z + N)
+        y = _y_lambda_ball(n, q)
+        t0 = time.time()
+        chi_atom = chi_all_lambda_any(
+            atom_braid_word_3A(Z, N, m_pp=m_pp, m_pn=m_pn, m_nn=m_nn,
+                               include_inter=True), n, q=q)
+        chi_free = chi_all_lambda_any(
+            atom_braid_word_3A(Z, N, m_pp=m_pp, m_pn=m_pn, m_nn=m_nn,
+                               include_inter=False), n, q=q)
+        wall = time.time() - t0
+        zero = type(q)(0)
+
+        def _tr(chi):
+            return sum((y[l] * chi[l] for l in y if l in chi), zero)
+        return _tr(chi_atom), _tr(chi_free), chi_atom, wall
     if mp.mp.dps < dps:
         mp.mp.dps = dps
     n = 3 * (Z + N)
@@ -127,16 +157,22 @@ def tr_m_atom_zn(Z: int, N: int, *, m_pp: int = 1, m_pn: int = 1,
     # BOTH y_λ and χ so the trace is evaluated consistently at that q.
     y_q = Q0 if q is None else q
     y = {tuple(k): mp.mpf(str(v)) for k, v in y_lambda_at(n, y_q).items()}
+    # The cap is decided from the weights actually in hand, not assumed.
+    two_row = all(v == 0 for lam, v in y.items() if len(lam) > 2)
+    if max_rows is not None and any(
+            v != 0 for lam, v in y.items() if len(lam) > max_rows):
+        raise ValueError(f"max_rows={max_rows} would drop a nonzero y_λ")
+    free_rows = 2 if two_row else None
     t0 = time.time()
     # q-parameterised core: build the word AT q (q=None → q₀, byte-identical),
     # so q≠q₀ (e.g. q₀⁻¹, simulator N-grids) re-lifts cleanly instead of
     # raising "unrecognised crossing".
     chi_atom = chi_all_lambda_any(
         atom_braid_word_3A(Z, N, m_pp=m_pp, m_pn=m_pn, m_nn=m_nn,
-                           include_inter=True, q=q), n, q=q)
+                           include_inter=True, q=q), n, q=q, max_rows=max_rows)
     chi_free = chi_all_lambda_any(
         atom_braid_word_3A(Z, N, m_pp=m_pp, m_pn=m_pn, m_nn=m_nn,
-                           include_inter=False, q=q), n, q=q)
+                           include_inter=False, q=q), n, q=q, max_rows=free_rows)
     wall = time.time() - t0
     return _trM(chi_atom, y), _trM(chi_free, y), chi_atom, wall
 
@@ -277,7 +313,7 @@ def main() -> int:
         )
     w.add_assertion(
         "free_chi_matches_parabolic_lr_50dps",
-        computed=free_lr_max, expected=0.0, tolerance=1e-40,
+        computed=free_lr_max, expected=0.0, tolerance=1e-40,  # float64-ok: witness tolerance tag, not a computed value
         source="chi_free_via_lr (independent parabolic-LR formula)",
     )
     w.save()

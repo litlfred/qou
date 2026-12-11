@@ -1,0 +1,96 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0209",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The monograph is retitled Mechanics and Elements of Quantum Observable Worlds (MEQOW) and is to be split into separate volumes MEQOW 0, I, II, ..., in logical order, with Volume 0…",
+  "decides": "The monograph is retitled Mechanics and Elements of Quantum Observable Worlds (MEQOW) and is to be split into separate volumes MEQOW 0, I, II, ..., in logical order, with Volume 0…",
+  "statement": "The monograph is retitled Mechanics and Elements of Quantum Observable Worlds (MEQOW) and is to be split into separate volumes MEQOW 0, I, II, ..., in logical order, with Volume 0 (introduction, architecture) pointing physicists to the results and key formulas; comparisons with experimental data go in one marked chapter at the end of Volumes IV and V and are never cited by a proof.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "paper"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "End of Vols IV and V",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L178",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L178",
+      "quote": "want to change title of paper to \"Mechanics and Element of Quantum Observable Worlds\". each volumne own paper so we have MEQOW: I, MEQOW: II etc. Intro/prologue.archicecture etc. in Vol 0 ... i want logical order presentation, but vol 0 should make it clear where physicss should look to to jump to results and key formulas … End of Vols IV and V … Yes, start PR 1"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`folio/quantum-observable-universe/meqow-volumes.ts`; `scripts/check-meqow-volumes.ts`; plan doc https://claude.ai/artifact/Nr1Tu47qjJevMwgj2mLzyR"
+    }
+  ],
+  "decidedAt": "2026-11-28",
+  "raisedAt": "2026-11-28",
+  "history": [
+    {
+      "at": "2026-11-28",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 178"
+    }
+  ],
+  "summary": "The monograph is retitled Mechanics and Elements of Quantum Observable Worlds (MEQOW) and is to be split into separate volumes MEQOW 0, I, II, ..., in logical order, with Volume 0…",
+  "createdAt": "2026-11-28",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L178",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}
