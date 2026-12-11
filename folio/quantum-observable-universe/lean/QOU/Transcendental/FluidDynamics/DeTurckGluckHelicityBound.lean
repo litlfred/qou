@@ -117,8 +117,7 @@ theorem helicity_bound_of_norm_bound {M : Type*} [MeasurableSpace M] {μ : Measu
   have hV' : MemLp (fun x => ‖V x‖) (ENNReal.ofReal 2) ν := by
     simpa using hV.norm
   have hprod : Integrable (fun x => ‖B x‖ * ‖V x‖) ν := by
-    have := hB.norm.integrable_mul hV.norm
-    simpa using this
+    exact hB.norm.integrable_mul hV.norm
   have h1 : |helicity μ Ω B V| ≤ ∫ x, ‖B x‖ * ‖V x‖ ∂ν := by
     unfold helicity
     rw [← Real.norm_eq_abs]

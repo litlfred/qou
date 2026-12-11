@@ -214,7 +214,7 @@ theorem equatorialPolarViscosity_and_pionSphere_real_package
           (q₀ ^ 2 + 1) * (Real.log q₀) ^ 2 := by
         calc (((110997858 : ℝ) / 100000000) ^ 2 + 1) * u_lo ^ 2
             ≤ (q₀ ^ 2 + 1) * u_lo ^ 2 :=
-              mul_le_mul_of_nonneg_right (add_le_add_right hq2_lo 1) (by positivity)
+              mul_le_mul_of_nonneg_right (add_le_add hq2_lo le_rfl) (by positivity)
           _ < (q₀ ^ 2 + 1) * (Real.log q₀) ^ 2 :=
               mul_lt_mul_of_pos_left hlog_sq_lo (by positivity)
       exact lt_of_le_of_lt h1 (lt_trans h2 h3)
@@ -225,7 +225,7 @@ theorem equatorialPolarViscosity_and_pionSphere_real_package
             < (q₀ ^ 2 + 1) * u_hi ^ 2 :=
               mul_lt_mul_of_pos_left hlog_sq_hi (by positivity)
           _ ≤ (((110997859 : ℝ) / 100000000) ^ 2 + 1) * u_hi ^ 2 :=
-              mul_le_mul_of_nonneg_right (add_le_add_right hq2_hi 1) (by positivity)
+              mul_le_mul_of_nonneg_right (add_le_add hq2_hi le_rfl) (by positivity)
       have h2 : (((110997859 : ℝ) / 100000000) ^ 2 + 1) * u_hi ^ 2 <
           ((1004538 : ℝ) / 1000000) * (2 * ((10997858 : ℝ) / 100000000) ^ 2) := by
         norm_num [u_hi]

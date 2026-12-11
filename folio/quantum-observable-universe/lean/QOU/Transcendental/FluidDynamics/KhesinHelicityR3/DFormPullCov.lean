@@ -20,7 +20,7 @@ theorem dForm_pullCov {ψ A : E3 → E3} {y : E3} (hψ : ContDiffAt ℝ 2 ψ y)
   have hψd : DifferentiableAt ℝ ψ y := hψ.differentiableAt (by norm_num)
   have hAψ : DifferentiableAt ℝ (fun z => A (ψ z)) y := hA.comp y hψd
   have hDψ : DifferentiableAt ℝ (fderiv ℝ ψ) y :=
-    (hψ.fderiv_right (m := 1) (by norm_num)).differentiableAt le_rfl
+    (hψ.fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)
   have hcol : ∀ w : E3, DifferentiableAt ℝ (fun z => fderiv ℝ ψ z w) y := fun w =>
     hDψ.clm_apply (differentiableAt_const w)
   have hcolD : ∀ w x : E3, fderiv ℝ (fun z => fderiv ℝ ψ z w) y x =
