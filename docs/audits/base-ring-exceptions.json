@@ -63,6 +63,11 @@
    "pr": "front-C kappa-family (stacked on #11624)",
    "reason": "Evaluation at a transcendental x extends from R = Z[q,q^-1,(q^2+1)^-1] to its fraction field (IsFractionRing.lift), which needs a field target. The R-tower, its trace and its shadow are over R."
   },
+  "BraidKnotOctonion/MarkovQuotientCounit.lean": {
+   "field-class": 1,
+   "pr": "owner card 2026-12-11 \"Re-admit, tied to a bean\" (bean qou-xlwq)",
+   "reason": "Hand-reviewed 2026-12-11: the one [Field K] [CharZero K] binder is the Hecke section, about SeminormalRep.wtrace (the Ocneanu trace through the seminormal two-row blocks), its radical and TraceQuot (traceRadicalIdeal_eq_ker, twoRowProduct), all over a field upstream (Hoefsmit entries 1/[c]_q); the abstract section is already over a commutative ring; no field_simp. Field-bound through the Markov-trace / seminormal layer, re-admitted on the owner's 2026-12-11 ruling; drains when that layer is restated over a commutative ring (bean qou-xlwq)."
+  },
   "BraidKnotOctonion/MarkovTraceEveryStrandCount.lean": {
    "field-class": 1,
    "pr": "#11896 (base-ring sweep batch 3)",
@@ -72,6 +77,11 @@
    "field-class": 1,
    "pr": "#11794",
    "reason": "Field-bound upstream: wtrace and Ocneanu uniqueness (eq_wtrace_of_markov) are stated over a field, and the forced Markov parameter z_D = q^3/(q^2+1) needs division by q^2+1."
+  },
+  "BraidKnotOctonion/OcneanuWeightRowColumn.lean": {
+   "field-class": 1,
+   "pr": "owner card 2026-12-11 \"Re-admit, tied to a bean\" (bean qou-xlwq)",
+   "reason": "Hand-reviewed 2026-12-11: the ring statements (ocneanuWeight_row/col, T2) are over a CommRing; the one [Field K] binder is the Field section, kept for wenzlWeight_row (T4), whose wenzlWeight r (q²) is defined over a field (HeckeTemperleyLieb.WenzlWeightLevelR, it divides by [r]_Q^|μ|). The other lemma there, ocneanuWeight_col_of_ne_zero, is only the q⁻¹ instantiation of the ring statement and adds no binder. Field-bound through the Markov-trace / seminormal layer, re-admitted on the owner's 2026-12-11 ruling; drains when that layer is restated over a commutative ring (bean qou-xlwq)."
   },
   "BraidKnotOctonion/PLBall.lean": {
    "field-class": 4,
@@ -245,6 +255,11 @@
    "field-class": 1,
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (7 errors; first: failed to synthesize HPow K ℤ ?m.12). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
+  "HeckeTemperleyLieb/QHeatKernelRate.lean": {
+   "field-class": 1,
+   "pr": "owner card 2026-12-11 \"Re-admit, tied to a bean\" (bean qou-xlwq)",
+   "reason": "Hand-reviewed 2026-12-11: the one [Field K] binder covers heatRate_block, the block eigenvalue from QJucysMurphyEigen.barSymJMSum_block_eigenvalue_of_pos, which is built on the seminormal (Hoefsmit) blocks over a field. The zpow q^c brackets and t⁻¹ in heatRate could take units, but the binder stays for heatRate_block; no field_simp. Field-bound through the Markov-trace / seminormal layer, re-admitted on the owner's 2026-12-11 ruling; drains when that layer is restated over a commutative ring (bean qou-xlwq)."
   },
   "HeckeTemperleyLieb/QHeatKernelRecursion.lean": {
    "field-class": 1,
@@ -709,6 +724,11 @@
    "field-class": 2,
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (25 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
+  "QOU/BraidsAndKnots/MarkovTrace.lean": {
+   "field-class": 2,
+   "pr": "owner card 2026-12-11 \"Re-admit, tied to a bean\" (bean qou-xlwq)",
+   "reason": "Hand-reviewed 2026-12-11: both [Field K] binders are JonesMarkovCoefficient and its rfl identification with JonesMarkovWenzl.wenzlClosedForm, the Wenzl Markov-trace weight y_λ, defined over a field upstream (inverse hook q-integers [h]_t⁻¹ and zpow t^(2n·c); JonesMarkovWenzl is itself a field exception). Tied to the JonesMarkovWenzl stack. Field-bound through the Markov-trace / seminormal layer, re-admitted on the owner's 2026-12-11 ruling; drains when that layer is restated over a commutative ring (bean qou-xlwq)."
   },
   "QOU/BraidsAndKnots/MirrorTraceBar.lean": {
    "field-class": 1,
@@ -1210,6 +1230,26 @@
    "field-tactic": 3,
    "pr": "#11896 (base-ring sweep final batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (97 errors; first: failed to synthesize HDiv F F F). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
+  "QOU/MassTheory/Backing/HeckeRadicalIsTlKernel.lean": {
+   "field-class": 1,
+   "pr": "owner card 2026-12-11 \"Re-admit, tied to a bean\" (bean qou-xlwq)",
+   "reason": "Hand-reviewed 2026-12-11: one file-level [Field K] [CharZero K] binder. Every item is about SeminormalRep.wtrace (the seminormal Ocneanu trace at z = q³/(q²+1)) and its radical, through TLKernelEquality and seminormalRep_skeinRelator_oneRow; the Hoefsmit seminormal matrices have entries 1/[c]_q, which exist only over a field. The TL side (skeinToTL) is already over a ring upstream. Field-bound through the Markov-trace / seminormal layer, re-admitted on the owner's 2026-12-11 ruling; drains when that layer is restated over a commutative ring (bean qou-xlwq)."
+  },
+  "QOU/MassTheory/Backing/KnotFactorSpectralDerivation.lean": {
+   "field-class": 1,
+   "pr": "owner card 2026-12-11 \"Re-admit, tied to a bean\" (bean qou-xlwq)",
+   "reason": "Hand-reviewed 2026-12-11: the spectral identity is already over any CommRing with Ring.inverse; the one [Field K] binder is the two-row survival section, which uses eq_wtrace_of_markov and seminormalRep traces (entries 1/[c]_q, field-only upstream) to expand every Markov trace in seminormal characters. Field-bound through the Markov-trace / seminormal layer, re-admitted on the owner's 2026-12-11 ruling; drains when that layer is restated over a commutative ring (bean qou-xlwq)."
+  },
+  "QOU/MassTheory/Backing/WenzlQmnSynergy.lean": {
+   "field-class": 1,
+   "pr": "owner card 2026-12-11 \"Re-admit, tied to a bean\" (bean qou-xlwq)",
+   "reason": "Hand-reviewed 2026-12-11: one [Field K] binder: the statement is the character expansion of every Markov trace in SeminormalRep.seminormalRep traces (ocneanuMarkovTraceEveryZ, eq_ocneanuWtrace_of_markov, wtraceW; Hoefsmit seminormal form with 1/[c]_q entries), defined over a field upstream. Field-bound through the Markov-trace / seminormal layer, re-admitted on the owner's 2026-12-11 ruling; drains when that layer is restated over a commutative ring (bean qou-xlwq)."
+  },
+  "QOU/MassTheory/Backing/YLambdaClosedFormWenzlBridge.lean": {
+   "field-class": 1,
+   "pr": "owner card 2026-12-11 \"Re-admit, tied to a bean\" (bean qou-xlwq)",
+   "reason": "Hand-reviewed 2026-12-11: one [Field K] binder: the closed form expands every Markov trace in seminormal characters (ocneanuMarkovTraceEveryZ_tr_wenzl, SeminormalRep.seminormalRep, field-only upstream) with weights wenzlWeight r (q²) (field-only), and the level-uniqueness step divides by 1 − Q^r. Field-bound through the Markov-trace / seminormal layer, re-admitted on the owner's 2026-12-11 ruling; drains when that layer is restated over a commutative ring (bean qou-xlwq)."
   },
   "QOU/MassTheory/ColouredJonesResidue.lean": {
    "field-class": 1,
