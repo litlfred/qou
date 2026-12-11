@@ -118,6 +118,7 @@ export default chapter({
         "vacuum-state-proof",
         "global-gluing",
         "global-gluing-proof",
+        "global-gluing-twisted-quantization-remark",
         "ordering-jet-compatibility",
         "ordering-jet-compatibility-proof",
         "jet-stratified-reduction",
