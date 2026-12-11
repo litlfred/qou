@@ -1939,6 +1939,7 @@ import QOU.MassTheory.MTower.SuqHaar
 import QOU.MassTheory.MTower.SuqStatesUpstream
 import QOU.MassTheory.MTower.SymmetricRunTail
 import QOU.MassTheory.MTower.TauJWSl2
+import QOU.MassTheory.MTower.TransferDetCharacter
 import QOU.MassTheory.MTower.TruncationRenewal
 import QOU.MassTheory.MTower.TwoRowDepth
 import QOU.MassTheory.MagnusCurvatureCommutator
