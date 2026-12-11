@@ -1,7 +1,7 @@
 *The knot operator energy $E(\lambda, q) = |u_\lambda(q)|$ ([knot operator energy](#def:knot-operator-energy)) is **uniquely determined** by:*
 
 1. *the partition $\lambda \vdash k$ (a classical Young diagram — $q$-independent indexing),*
-2. *the :refterm[aether parameter]{#aether-parameter} $q$ in the generic locus,*
+2. *the :refterm[aether deformation parameter]{#aether-parameter} $q$ in the generic locus,*
 3. *the choice of absolute value $|\cdot|_v$ on $R$ (archimedean or non-archimedean).*
 
 *Uniqueness holds up to equivalence of absolute values: if $|\cdot|_{v'} = |\cdot|_v^{\,s}$ with $s > 0$, the energies satisfy $E_{v'}(\lambda, q) = E_v(\lambda, q)^{s}$; in particular they are equal for the normalised representative of the equivalence class.*

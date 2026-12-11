@@ -398,7 +398,7 @@ Gell-Mann--Nishijima relation.
 
 9. **Ocneanu/Markov trace parameter.**
    The Markov trace $\tau$ on $H_n(q)$ involves a second parameter
-   $z$ (the trace parameter).  In QOU, $q$ is the :refterm[aether parameter]{#aether-parameter}
+   $z$ (the trace parameter).  In QOU, $q$ is the :refterm[aether deformation parameter]{#aether-parameter}
    (observed at the point of observation as $q_0$, not derived from Bring topology).
    Along the Wenzl family $z_r = q^r/[r]_q$, a fibre of quantum dimension
    $[r]_q$ pins $z = z_r$ with nothing left to choose: $V_2$ fixes

@@ -21,4 +21,4 @@ $$
   \sum_{\text{basis } w} c_w(q_0)
 $$
 
-evaluated at the :refterm[aether parameter]{#aether-parameter} $q_0$.
+evaluated at the :refterm[aether deformation parameter]{#aether-parameter} $q_0$.

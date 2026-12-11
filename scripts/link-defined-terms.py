@@ -20,7 +20,7 @@ code, headings, existing directives and markdown links, HTML comments, and the
 block's own defined terms. Terms listed in scripts/link-defined-terms.skip
 (one phrase per line) are never linked.
 The matched text is kept as the link label. Longer terms are matched first, so
-"aether parameter" wins over "aether" where both fit.
+"aether deformation parameter" wins over "aether" where both fit.
 """
 import json, re, sys, collections
 from pathlib import Path

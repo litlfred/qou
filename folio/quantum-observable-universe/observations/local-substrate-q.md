@@ -1,4 +1,4 @@
-Let $r$ be the muon--electron mass ratio $m_\mu / m_e$ entering the calibration CAL-2, and let $\mathrm{Vol}(4_1) = 2\,\mathrm{Cl}_2(\pi/3)$ be the hyperbolic volume of the figure-eight knot. In any sufficiently small neighbourhood $U \subset M$ of the observable universe, the aether parameter $q$ ([aether parameter](#def:aether-parameter)) is fixed by
+Let $r$ be the muon--electron mass ratio $m_\mu / m_e$ entering the calibration CAL-2, and let $\mathrm{Vol}(4_1) = 2\,\mathrm{Cl}_2(\pi/3)$ be the hyperbolic volume of the figure-eight knot. In any sufficiently small neighbourhood $U \subset M$ of the observable universe, the aether deformation parameter $q$ ([aether deformation parameter](#def:aether-parameter)) is fixed by
 
 $$
   (1 - q^{-1})^{2} = \frac{\mathrm{Vol}(4_1)}{r}.

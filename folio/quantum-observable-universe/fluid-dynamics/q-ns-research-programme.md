@@ -1,7 +1,7 @@
 The conditional [global regularity statement](#conj:q-ns-wellposedness) and the [regularity-breakdown conjecture](#conj:regularity-breakdown) organise the :refterm[brane]{#brane} $q$-Navier--Stokes model around a one-parameter family of deformed hydrodynamic equations and its $q \to 1^+$ degeneration.
 
 **Scope of the $q$-deformed formulation.**
-For :refterm[aether parameter]{#aether-parameter} $q > 1$, exponential growth of the $q$-Laplacian eigenvalues $[k]_q^2$ and positive induced viscosity $\nu_q = (q - 1)/(2q)$ supply regularising mechanisms absent at $q = 1$. Studying $q \to 1^+$ probes how those internal mechanisms degenerate, while separating the unrescaled inviscid Euler limit ($\nu_q \to 0$) from fixed-viscosity classical Navier--Stokes dynamics on $\mathbb{R}^3$.
+For :refterm[aether deformation parameter]{#aether-parameter} $q > 1$, exponential growth of the $q$-Laplacian eigenvalues $[k]_q^2$ and positive induced viscosity $\nu_q = (q - 1)/(2q)$ supply regularising mechanisms absent at $q = 1$. Studying $q \to 1^+$ probes how those internal mechanisms degenerate, while separating the unrescaled inviscid Euler limit ($\nu_q \to 0$) from fixed-viscosity classical Navier--Stokes dynamics on $\mathbb{R}^3$.
 
 **Five open problems in the $q$-NS programme.**
 

@@ -29,7 +29,7 @@ The spectral-sequence framing enforces architectural rigidity:
 
 Hochschild cohomology $HH^*(H_n(R, q))$ is established by Kosmann-Schwarzbach, Lambe–Stasheff, and Burciu–Scheimbauer. These supply deformation-theoretic data: $HH^2$ controls deformations, $HH^3$ controls obstructions. Because the nil-Coxeter associated graded $\operatorname{gr}_L H_n$ has cubic braid relations in degree $3$ for $n \ge 3$, it is non-Koszul: higher-arity Massey differentials ($d_4 \neq 0$ at $n = 3$, stabilizing at $E_5$; $d_6 \neq 0$ at $n = 4$, stabilizing at $E_7$) obstruct quadratic $E_2$ collapse, and computational homomorphism and cohomology spaces follow finite radical/Loewy filtration layers rather than quadratic Koszul resolutions [@lux-szoke2003; @lux-pahlings2010]. Unconditional finite stabilization $E_{L_{\max}+1} = E_\infty$ once the bidegree-$(r, 1 - r)$ step exceeds the filtration span $L_{\max}$ holds over every commutative ring $R$.
 
-The filtration $J^\bullet(q)$ incorporates the specific aether parameter $q$, forming a finer grading than standard length. This yields $q$-dependent differentials. 
+The filtration $J^\bullet(q)$ incorporates the specific aether deformation parameter $q$, forming a finer grading than standard length. This yields $q$-dependent differentials. 
 
 Reshetikhin–Turaev invariants at roots of unity emerge as residues of the $E_\infty$ pages when $q = \zeta_\ell$ collapses the filtration. The RT evaluation operates strictly as a spectral-sequence specialization.
 

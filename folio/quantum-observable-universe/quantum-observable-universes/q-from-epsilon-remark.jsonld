@@ -12,7 +12,7 @@
   ],
   "label": "rem:q-from-epsilon-remark",
   "kind": "remark",
-  "title": "The aether parameter as a derived quantity",
+  "title": "The aether deformation parameter as a derived quantity",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-q-from-epsilon",
     "papers/quantum-observable-universe/blocks/def-reeb-epsilon"

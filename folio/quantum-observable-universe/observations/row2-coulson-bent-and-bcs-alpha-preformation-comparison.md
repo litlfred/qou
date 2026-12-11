@@ -1,4 +1,4 @@
-Evaluating the constructions of [the row2 coulson bent and bcs alpha preformation theorem](#thm:row2-coulson-bent-and-bcs-alpha-preformation) at the proton-pinned [aether parameter](#def:aether-parameter) $q_0 \approx 1.10997858$ yields two parameter-free empirical comparisons.
+Evaluating the constructions of [the row2 coulson bent and bcs alpha preformation theorem](#thm:row2-coulson-bent-and-bcs-alpha-preformation) at the proton-pinned [aether deformation parameter](#def:aether-parameter) $q_0 \approx 1.10997858$ yields two parameter-free empirical comparisons.
 
 ## Row-$2$ hydride and alkene equilibrium bond angles
 

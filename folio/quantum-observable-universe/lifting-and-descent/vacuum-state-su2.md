@@ -35,7 +35,7 @@ $$
 $$
 The convergence is exact after finitely many steps. The discrete Peter–Weyl decomposition eliminates the need for an $\epsilon$-$\delta$ argument.
 
-**:refterm[Bring's surface]{#brings-surface} specialisation.** On Bring's QOU at the specific :refterm[aether parameter]{#aether-parameter} $q_0$ (recorded in the archimedean witness ledger), the Haar state evaluates to:
+**:refterm[Bring's surface]{#brings-surface} specialisation.** On Bring's QOU at the specific :refterm[aether deformation parameter]{#aether-parameter} $q_0$ (recorded in the archimedean witness ledger), the Haar state evaluates to:
 $$
   \varphi(t^j_{m,m'})
   = \frac{\delta_{j,0}\,\delta_{m,0}\,\delta_{m',0}}{1},

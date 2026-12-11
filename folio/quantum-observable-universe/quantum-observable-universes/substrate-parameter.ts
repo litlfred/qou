@@ -5,7 +5,7 @@ export default definition({
   defines: ["aether-parameter"],
   renamedFrom: ["def:substrate-parameter"],
   cites: ["lusztig1993"],
-  title: "Aether parameter",
+  title: "Aether deformation parameter",
   tags: ["substrate", "deformation", "fibre-coordinate"],
   lean: { ref: "qou:QOU.AetherParameterRing.aether_parameter_ring",
     validation: "leanok",

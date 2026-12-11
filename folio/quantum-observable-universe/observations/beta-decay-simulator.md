@@ -1,4 +1,4 @@
-This simulator computes nuclear beta-decay half-lives from the :refterm[aether parameter]{#aether-parameter} $q$. It evaluates the :refterm[transfer matrix]{#transfer-matrix-operator} Skein polynomial.
+This simulator computes nuclear beta-decay half-lives from the :refterm[aether deformation parameter]{#aether-parameter} $q$. It evaluates the :refterm[transfer matrix]{#transfer-matrix-operator} Skein polynomial.
 
 ## Computed quantities
 

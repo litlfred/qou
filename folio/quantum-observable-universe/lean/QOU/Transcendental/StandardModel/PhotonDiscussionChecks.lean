@@ -61,7 +61,7 @@ theorem eosc_eq_e0_div_hbar {K : Type*} [Field K] {q : K} (hq : q ≠ 0) (hq1 : 
   field_simp
 
 /-- **`ℏ_q = 1 − q⁻¹` is a coordinate of the multiplicative formal group.**
-    Multiplying Aether parameters adds their `ℏ` by the formal group law
+    Multiplying Aether deformation parameters adds their `ℏ` by the formal group law
     `F(s, t) = s + t − s t` of `Ĝ_m`: `ℏ_{q q'} = ℏ_q + ℏ_{q'} − ℏ_q ℏ_{q'}`. -/
 theorem hbar_mul {K : Type*} [Field K] (q q' : K) :
     1 - (q * q')⁻¹ = (1 - q⁻¹) + (1 - q'⁻¹) - (1 - q⁻¹) * (1 - q'⁻¹) := by

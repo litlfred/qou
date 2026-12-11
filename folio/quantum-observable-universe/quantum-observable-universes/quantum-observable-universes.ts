@@ -140,7 +140,7 @@ export default chapter({
 
     // ── Substrate parameter ───────────────────────────────────────────
     section({
-      title: "Braiding eigenvalues and the aether parameter",
+      title: "Braiding eigenvalues and the aether deformation parameter",
       label: "sec:aether-parameter",
       renamedFrom: ["sec:substrate-parameter"],
       blocks: [

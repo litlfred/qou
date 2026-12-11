@@ -1,4 +1,4 @@
-The meridian holonomy of the cusp torus is multiplication by the :refterm[aether parameter]{#aether-parameter} $q$: one meridian turn is one application of the $R$-matrix — one crossing, one knot operation. Under the bar-split of the cusp shape, this holonomy satisfies the boost identity
+The meridian holonomy of the cusp torus is multiplication by the :refterm[aether deformation parameter]{#aether-parameter} $q$: one meridian turn is one application of the $R$-matrix — one crossing, one knot operation. Under the bar-split of the cusp shape, this holonomy satisfies the boost identity
 $$
   \mathrm{barEven}(q)^2 - \mathrm{barOdd}(q)^2 = 4 \qquad (q \neq 0),
 $$

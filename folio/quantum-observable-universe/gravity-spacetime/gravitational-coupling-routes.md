@@ -18,6 +18,6 @@ Two limits are clear already. First, varying $\theta$ inside a fixed CR structur
 
 *Status: gives a candidate value of $G$, not a derivation.*
 
-**Archimedean specialisation.** What follows evaluates real-analytic quantities numerically at the aether parameter. With the puncture $q$-dimensions and Casimir weights of the entropy-pole Lean sibling, the critical value is $s_\star(q_0) \approx 1.3108$, so Route 3 gives $G \approx 0.191$ in Casimir-weight units. That is a number of order one, not a large hierarchy.
+**Archimedean specialisation.** What follows evaluates real-analytic quantities numerically at the aether deformation parameter. With the puncture $q$-dimensions and Casimir weights of the entropy-pole Lean sibling, the critical value is $s_\star(q_0) \approx 1.3108$, so Route 3 gives $G \approx 0.191$ in Casimir-weight units. That is a number of order one, not a large hierarchy.
 
 **What is proved.** For Route 1, the trace equation in contact dimension $3$ is [a proposition](#prop:gravity-trace-equation-dim3), whose Lean sibling proves the scaling and first-variation algebra. Lean also proves the pseudo-conformal weight count of Route 1: with the scaling rules above as hypotheses, the weight is identically $1$ exactly in contact dimension $3$. It also proves the facts about $G_q$ recorded in [the gravitational constant](#def:gravitational-constant): $G_q(\hbar_q/c_q)^2 = 1$ holds exactly when $S_{\mathrm{cell}} = c_q\hbar_q^3$, and the Planck triple defined by $(\hbar_q, c_q, G_q)$ is $m_P^2 = (q-1)^4/q^3$, $\ell_P^2 = q$, $t_P^2 = q(q-1)^2$.

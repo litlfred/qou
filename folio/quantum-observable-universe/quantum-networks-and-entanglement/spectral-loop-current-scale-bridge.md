@@ -32,7 +32,7 @@ q\,\mathcal{M}_1(q^{-1}) = \frac{1 + q}{\hbar_q^3}, \qquad
 \mathcal{M}_1(q^{-2}) = \frac{1 + q^{-2}}{(1 - q^{-2})^3}, \qquad
 \frac{\mathcal{M}_1(q^{-1})}{\mathcal{M}_1(q^{-2})} = \frac{(1 + q^{-1})^4}{1 + q^{-2}}.
 $$
-**Evaluation at the input $q_0$.** The :refterm[aether parameter]{#aether-parameter} $q_0$ is an input, so the following values are an evaluation of the closed forms above, not part of the proposition, with no Lean. At $q = q_0$,
+**Evaluation at the input $q_0$.** The :refterm[aether deformation parameter]{#aether-parameter} $q_0$ is an input, so the following values are an evaluation of the closed forms above, not part of the proposition, with no Lean. At $q = q_0$,
 $$
 1954 < \mathcal{M}_1(q^{-1}) < 1955, \qquad
 2169 < q\,\mathcal{M}_1(q^{-1}) < 2170, \qquad

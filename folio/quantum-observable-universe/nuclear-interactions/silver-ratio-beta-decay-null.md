@@ -1,4 +1,4 @@
-*Let $q$ be the :refterm[aether parameter]{#aether-parameter}, $h = q - q^{-1}$ the Hecke skein
+*Let $q$ be the :refterm[aether deformation parameter]{#aether-parameter}, $h = q - q^{-1}$ the Hecke skein
 parameter, and $\mathfrak{E}_\times(q) = \tfrac{1}{2}(q - q^{-1}) = h/2$ the
 per-crossing energy. Then:*
 

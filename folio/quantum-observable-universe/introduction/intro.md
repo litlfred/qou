@@ -87,7 +87,7 @@ numbers, measured once and then held still. Suppose instead they are
 allowed to vary, not arbitrarily but in a controlled, algebraic way.
 How does that change the mechanics of observation? That is the question
 this paper asks, and the variation enters through a single number, the
-:refterm[aether parameter]{#aether-parameter} $q$. Here is the twist it
+:refterm[aether deformation parameter]{#aether-parameter} $q$. Here is the twist it
 brings. When $q$ is exactly $1$ the shared aether is an ordinary
 symmetry: there really is a vantage point for every rotation. When $q$
 moves away from $1$, almost all of those vantage points disappear, yet
@@ -209,7 +209,7 @@ quantity: rotation gives angular momentum, shifts in time give energy,
 a change of gauge gives charge. Her theorem is the bridge from the
 symmetries *observed* to the quantities *measured*, and it is why a
 trace is the right notion of integration here: a trace is a device for
-extracting one number from a symmetric process. Once the aether
+extracting one number from a symmetric process. Once the aether deformation
 parameter moves away from $1$, the bridge bends rather than breaks.
 Conserved quantities pick up corrections, and some identities
 that held exactly become approximate ones.

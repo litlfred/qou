@@ -12,7 +12,7 @@
   ],
   "label": "rem:bar-self-dual-confinement-band-comparison",
   "kind": "remark",
-  "title": "Comparison of the confinement band with the observed aether parameter",
+  "title": "Comparison of the confinement band with the observed aether deformation parameter",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-bar-self-dual-confinement-band"
   ],

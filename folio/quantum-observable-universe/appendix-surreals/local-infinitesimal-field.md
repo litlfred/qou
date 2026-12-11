@@ -1,4 +1,4 @@
-The appendix so far treats the :refterm[aether parameter]{#aether-parameter} $q = 1 +
+The appendix so far treats the :refterm[aether deformation parameter]{#aether-parameter} $q = 1 +
 \varepsilon$ as a **single global element** of the valuation ring
 $\mathcal{O} \subset \mathbf{No}$. This conjecture proposes a
 richer structure: $\varepsilon$ is a **sheaf** of infinitesimals
@@ -34,7 +34,7 @@ by stripping infinitesimal fluctuations.
 
 ## Conjecture
 
-The aether parameter is not a global constant $q \in \mathbb{R}$
+The aether deformation parameter is not a global constant $q \in \mathbb{R}$
 but a **section of the structure sheaf** valued in $\mathcal{O}$:
 
 $$
@@ -46,7 +46,7 @@ infinitesimals on $X(\mathcal{O})$. Writing $\varepsilon(x)$ for
 the stalk at a point $x \in X$:
 
 1. **Local variation**: $\varepsilon(x)$ may differ from
- $\varepsilon(y)$ for distinct $x, y \in X$ — the aether
+ $\varepsilon(y)$ for distinct $x, y \in X$ — the aether deformation
  parameter *fluctuates* across the scheme.
 
 2. **Standard-part global constant**: $\mathrm{st}(\varepsilon(x)) = 0$

@@ -1,5 +1,5 @@
 **Part I: Foundations.**
-This paper's destination is a concise table of dimensionless quantities set against measured constants—lepton and :refterm[meson]{#categorical-meson} mass ratios, the electroweak scale, the fine-structure constant—each computed from one algebraic skeleton and a single :refterm[aether parameter]{#aether-parameter} ([Table](#tbl:intro-sm-26-parameters)). That skeleton is the subject of Part I.
+This paper's destination is a concise table of dimensionless quantities set against measured constants—lepton and :refterm[meson]{#categorical-meson} mass ratios, the electroweak scale, the fine-structure constant—each computed from one algebraic skeleton and a single :refterm[aether deformation parameter]{#aether-parameter} ([Table](#tbl:intro-sm-26-parameters)). That skeleton is the subject of Part I.
 
 [*Quantum Universes*](#chap:qu) introduces the **:refterm[quantum universe]{#quantum-universe}** (QU) as the ring-free categorical skeleton $(\mathbf{C}, A)$ — a balanced :refterm[braided monoidal category]{#braided-monoidal-category} $\mathbf{C}$ paired with a [Frobenius--Hopf aether](#def:frobenius-hopf-aether) object $A$ coacting naturally on every system via $\delta_X \colon X \to A \otimes X$ — and equips it over a commutative counting ring $R$ with a faithful strong monoidal transcription functor $\tau$ to form a **model**
 $$
@@ -35,7 +35,7 @@ Each term is a scalar in the ground ring $R = \mathrm{End}_{\mathbf{C}}(\mathbf{
 [*Lifting and Descent*](#chap:torsion) resolves global extensions of local categorical data. The :refterm[quantum lifting condition]{#yekutieli-lifting-condition} states that an object admits a lift if and only if its obstruction class $\kappa(x) \in H^2(S, B)$ vanishes. The :refterm[descent projection]{#descent-involution} $\hat{\tau}$ decomposes the algebra into observable (descended) and pre-observable (transient) modes. The lifting obstructions reduce to the genus of the base curve: $\chi_{\mathrm{eu}}(M_0) = 2 - 2g$ with $g \geq 1$, and the Descartes condition fixes $g = 4$. The Kummer exact sequence filtrates the obstruction space, revealing an obstruction that vanishes at the levels $n \mid \chi(A)$ and persists at every other level.
 
 **Part II: Structural Mechanics.**
-[*Braids and Knots*](#chap:path-integrals-braiding) replaces continuum path integrals with discrete braid-group representations inside the Iwahori–Hecke algebra $H_n(q)$. The aether parameter $q$ fixes the :refterm[crossing energy]{#crossing-energy}:
+[*Braids and Knots*](#chap:path-integrals-braiding) replaces continuum path integrals with discrete braid-group representations inside the Iwahori–Hecke algebra $H_n(q)$. The aether deformation parameter $q$ fixes the :refterm[crossing energy]{#crossing-energy}:
 $$
   E_\times = q + q^{-1} = [2]_q.
 $$

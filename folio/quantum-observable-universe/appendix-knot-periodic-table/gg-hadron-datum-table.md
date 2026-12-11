@@ -4,7 +4,7 @@ $$
 \gamma(\varphi_0, \varphi_1, \varphi_{01}) = \mathbf{1} + \varphi_0 \sigma_0 + \varphi_1 \sigma_1 + \varphi_{01} V, \qquad V = \sigma_0 \sigma_1^{-1} = L_+ - h_{\mathrm{A}} \sigma_0 \in H_3(q),
 $$
 
-evaluated at the proton-anchored :refterm[aether parameter]{#aether-parameter} $q_0 = 1.109978582751380808\ldots$ with Hecke step $h_{\mathrm{A}} = q_0 - q_0^{-1} = 0.209060298795639315\ldots$ and $SU(2)$ Markov closure weight $z = q_0^3 / (q_0^2 + 1) = 0.612688037146465252\ldots$. On the six-element normal-form basis $\{\mathbf{1}, \sigma_0, \sigma_1, L_+, L_-, e^-\}$ ([Hecke normal form](#def:hecke-normal-form)), the $SU(2)$ Markov trace carries basis weights $[1,\, z,\, z,\, z^2,\, z^2,\, h_{\mathrm{A}} z^2 + z]$ and decomposes exclusively over the two-row Specht modules $\lambda \in \{(3), (2,1)\}$:
+evaluated at the proton-anchored :refterm[aether deformation parameter]{#aether-parameter} $q_0 = 1.109978582751380808\ldots$ with Hecke step $h_{\mathrm{A}} = q_0 - q_0^{-1} = 0.209060298795639315\ldots$ and $SU(2)$ Markov closure weight $z = q_0^3 / (q_0^2 + 1) = 0.612688037146465252\ldots$. On the six-element normal-form basis $\{\mathbf{1}, \sigma_0, \sigma_1, L_+, L_-, e^-\}$ ([Hecke normal form](#def:hecke-normal-form)), the $SU(2)$ Markov trace carries basis weights $[1,\, z,\, z,\, z^2,\, z^2,\, h_{\mathrm{A}} z^2 + z]$ and decomposes exclusively over the two-row Specht modules $\lambda \in \{(3), (2,1)\}$:
 
 $$
 \operatorname{tr}_M(W) = y_{(3)} \chi^{(3)}(W) + y_{(2,1)} \chi^{(2,1)}(W), \qquad y_{(3)} = \frac{q_0^4 + 1}{(q_0^2 + 1)^2}, \quad y_{(2,1)} = \frac{q_0^2}{(q_0^2 + 1)^2}, \quad y_{(1,1,1)} = 0.

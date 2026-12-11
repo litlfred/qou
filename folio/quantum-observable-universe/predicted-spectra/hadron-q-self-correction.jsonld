@@ -12,7 +12,7 @@
   ],
   "label": "def:hadron-q-self-correction",
   "kind": "definition",
-  "title": "Effective aether parameter: hadron self-deformation of $q$",
+  "title": "Effective aether deformation parameter: hadron self-deformation of $q$",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-hadron-half-life",
     "papers/quantum-observable-universe/blocks/prop-qou-canonical-action"

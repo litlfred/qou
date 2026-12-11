@@ -60,7 +60,7 @@ export default chapter({
 
     // ── Substrate parameter from lepton masses ────────────────────────
     section({
-      title: "Aether Parameter from Lepton Masses",
+      title: "Aether Deformation Parameter from Lepton Masses",
       label: "sec:aether-from-leptons",
       renamedFrom: ["sec:substrate-from-leptons"],
       blocks: [

@@ -1,7 +1,7 @@
 The linear $\mathrm{C}_6$ chain and benzene represent two different topological states.
 
 **Energy accounting via reduced Alexander polynomials.**
-The :refterm[crossing energy]{#crossing-energy} is conjectured ([the ring-closure barrier conjecture](#conj:ring-closure-barrier)) to be proportional to the reduced Alexander polynomial weight at the :refterm[aether parameter]{#aether-parameter} $q$:
+The :refterm[crossing energy]{#crossing-energy} is conjectured ([the ring-closure barrier conjecture](#conj:ring-closure-barrier)) to be proportional to the reduced Alexander polynomial weight at the :refterm[aether deformation parameter]{#aether-parameter} $q$:
 
 | Structure | Binding topology | $\tilde\Delta(q)$ | At $q \approx 1$ |
 |-----------|-----------------|-------------|------------------:|

@@ -73,7 +73,7 @@ theorem tetra_dihedral_at_one (h2 : IsUnit (2 : R)) :
 /-- **Conjecture (no instance).** The Coulomb cell coefficient is the eigenvalue of the pion
 letter `σ²` on the symmetric channel of a Hecke module. -/
 class CellPionEigenvalue (R : Type*) [CommRing R] where
-  /-- the aether parameter -/
+  /-- the aether deformation parameter -/
   q : R
   q_ne : IsUnit q
   /-- the Hecke module carrying the pion letter -/

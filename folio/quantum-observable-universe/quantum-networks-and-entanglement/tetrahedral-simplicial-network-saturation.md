@@ -27,7 +27,7 @@ Let $(\mathbf{C}, A, \tau)$ be a [quantum observable universe](#def:quantum-obse
    \qquad
    \frac{1}{A}\sum_{m=0}^{A-1} \frac{\alpha\mu_m}{1 + \beta\mu_m} < \frac{\alpha}{\beta}
    $$
-   [@weyl1923; @lyons-peres2016]. For every $q > 0$ the Kenyon conductance ratio satisfies $\rho^2 = \frac{[2]_q[3]_q}{[4]_q} = 1 + (q^2 + q^{-2})^{-1}$ [@kenyon2002]. **Evaluation at the input $q_0$.** At the :refterm[aether parameter]{#aether-parameter} $q_0$, an input with no Lean, this gives $\rho > \frac{6}{5}$, and the Turaev--Viro hinge factor [@turaev-viro1992] satisfies $\frac{1}{10} < \frac{[2]_{q_0}^2}{[3]_{q_0}^2[4]_{q_0}} < \frac{11}{100}$; these values are an evaluation, not part of the proposition.
+   [@weyl1923; @lyons-peres2016]. For every $q > 0$ the Kenyon conductance ratio satisfies $\rho^2 = \frac{[2]_q[3]_q}{[4]_q} = 1 + (q^2 + q^{-2})^{-1}$ [@kenyon2002]. **Evaluation at the input $q_0$.** At the :refterm[aether deformation parameter]{#aether-parameter} $q_0$, an input with no Lean, this gives $\rho > \frac{6}{5}$, and the Turaev--Viro hinge factor [@turaev-viro1992] satisfies $\frac{1}{10} < \frac{[2]_{q_0}^2}{[3]_{q_0}^2[4]_{q_0}} < \frac{11}{100}$; these values are an evaluation, not part of the proposition.
 
 5. **Equatorial multi-tetrahedron belt folding ($28, 50, 82, 126$) and the post-closure $Q_\alpha$ kink.** Smooth local $2$-tetrahedron hinge layers of capacity $(N + 1)(N + 2)$ close at $(2, 8, 20, 40, 70, 112, 168)$. Above the $B_3$ Borromean threshold $N(N + 1) > |S_3| = 6$ ($N \ge 3$), extruding the equatorial perimeter belt of $m_N = 2(N + 1)$ tetrahedra yields major-shell capacities $(2, 6, 12, 8, 22, 32, 44)$ and cumulative magic closures $(2, 8, 20, 28, 50, 82, 126)$ satisfying
    $$

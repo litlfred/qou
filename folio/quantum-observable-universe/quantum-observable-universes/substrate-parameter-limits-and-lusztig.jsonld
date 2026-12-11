@@ -12,7 +12,7 @@
   ],
   "label": "rem:aether-parameter-limits-and-lusztig",
   "kind": "remark",
-  "title": "Limits of the aether parameter and the Lusztig integral form",
+  "title": "Limits of the aether deformation parameter and the Lusztig integral form",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-aether-parameter",
     "papers/quantum-observable-universe/blocks/def-categorical-reeb"

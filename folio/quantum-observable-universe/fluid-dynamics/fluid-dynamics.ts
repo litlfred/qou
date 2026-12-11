@@ -5,7 +5,7 @@ import { chapter, section } from "../../schema/builders";
  *
  * The brane of a quantum observable universe carries a natural fluid
  * dynamics whose viscosity, vortex spectrum, and turbulence structure
- * depend on the aether parameter q:
+ * depend on the aether deformation parameter q:
  * (1) the brane fluid, vortex spectrum, and q-deformed turbulence,
  * (2) conditional global regularity of the q-NS model for q > 1,
  * (3) the global surface Euler class NS(A) = e(ξ) on the spectral surface

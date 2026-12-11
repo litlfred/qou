@@ -71,7 +71,7 @@
     {
       "id": "aether",
       "prefLabel": "Aether",
-      "definition": "**Aether.** Let $(\\mathbf{C}, A, \\tau)$ be a quantum observable universe. Its **aether** is the self-dual Frobenius–Hopf algebra object $A$ of $\\mathbf{C}$ ([Frobenius–Hopf aether](#def:frobenius-hopf-aether)). The **aether parameter** is the scalar $q \\in \\mathrm{End}(\\mathbf{1})$ of [aether parameter](#def:aether-parameter); it is a coordinate on the fibre $\\mathbb{G}_m$, not on the base ([base, not fibre](#rem:aether-line-bundle-base-not-fibre)). A quantity is **aether-derived** when it is built from $q$ and the categorical data $(\\mathbf{C}, A, \\tau)$ alone.",
+      "definition": "**Aether.** Let $(\\mathbf{C}, A, \\tau)$ be a quantum observable universe. Its **aether** is the self-dual Frobenius–Hopf algebra object $A$ of $\\mathbf{C}$ ([Frobenius–Hopf aether](#def:frobenius-hopf-aether)). The **aether deformation parameter** is the scalar $q \\in \\mathrm{End}(\\mathbf{1})$ of [aether deformation parameter](#def:aether-parameter); it is a coordinate on the fibre $\\mathbb{G}_m$, not on the base ([base, not fibre](#rem:aether-line-bundle-base-not-fibre)). A quantity is **aether-derived** when it is built from $q$ and the categorical data $(\\mathbf{C}, A, \\tau)$ alone.",
       "notation": "aether",
       "scopeNote": "Defined at rem:glossary-aether (remark) in \"Notation Register, Categorical Glossary, and Index of Definitions\", section \"Glossary of geometric, information-theoretic, and homological notions\".",
       "source": "folio/quantum-observable-universe/notation/glossary-aether.md#rem:glossary-aether",
@@ -82,23 +82,23 @@
       "prefLabel": "aether line bundle",
       "definition": "The **aether line bundle** is the trivial $\\mathbb{G}_m$-torsor",
       "notation": "aether-line-bundle",
-      "scopeNote": "Defined at def:aether-line-bundle (definition) in \"Quantum Observable Universes\", section \"Braiding eigenvalues and the aether parameter\"; Lean: qou:SubstrateLineBundle.",
+      "scopeNote": "Defined at def:aether-line-bundle (definition) in \"Quantum Observable Universes\", section \"Braiding eigenvalues and the aether deformation parameter\"; Lean: qou:SubstrateLineBundle.",
       "source": "folio/quantum-observable-universe/quantum-observable-universes/substrate-line-bundle.md#def:aether-line-bundle",
       "status": "authored"
     },
     {
       "id": "aether-parameter",
-      "prefLabel": "aether parameter",
-      "definition": "The **aether parameter** is the unit $q \\in R^{\\times}$ indexing this family. The operator $d_q$ is the unique morphism that scales the horizontal component of $d$ by $q^{-1}$ and fixes the vertical one,",
+      "prefLabel": "aether deformation parameter",
+      "definition": "The **aether deformation parameter** is the unit $q \\in R^{\\times}$ indexing this family. The operator $d_q$ is the unique morphism that scales the horizontal component of $d$ by $q^{-1}$ and fixes the vertical one,",
       "notation": "aether-parameter",
-      "scopeNote": "Defined at def:aether-parameter (definition) in \"Quantum Observable Universes\", section \"Braiding eigenvalues and the aether parameter\"; Lean: qou:QOU.AetherParameterRing.aether_parameter_ring.",
+      "scopeNote": "Defined at def:aether-parameter (definition) in \"Quantum Observable Universes\", section \"Braiding eigenvalues and the aether deformation parameter\"; Lean: qou:QOU.AetherParameterRing.aether_parameter_ring.",
       "source": "folio/quantum-observable-universe/quantum-observable-universes/substrate-parameter.md#def:aether-parameter",
       "status": "authored"
     },
     {
       "id": "aether-parameter-planck",
       "prefLabel": "aether Planck constant",
-      "definition": "The **aether parameter** $q \\in \\mathbb{C}^*$ is the deformation parameter of the Frobenius--Hopf algebra $A$. The **aether Planck constant** associated to $q$ is the quantum Planck constant",
+      "definition": "The **aether deformation parameter** $q \\in \\mathbb{C}^*$ is the deformation parameter of the Frobenius--Hopf algebra $A$. The **aether Planck constant** associated to $q$ is the quantum Planck constant",
       "notation": "aether-parameter-planck",
       "scopeNote": "Defined at def:aether-parameter-planck (definition) in \"Quantum Observable Universes\", section \"The algebraic layer and the Reeb derivation\"; Lean: qou:QOU.AlgebraicSubstrate.AetherParameterPlanck.",
       "source": "folio/quantum-observable-universe/quantum-observable-universes/substrate-parameter-planck.md#def:aether-parameter-planck",
@@ -107,7 +107,7 @@
     {
       "id": "algebraic-primality",
       "prefLabel": "algebraically prime at $q$",
-      "definition": "*Fix an aether parameter $q > 1$. For each strand count $n \\geq 1$, the confinement SDP selects a canonical state $\\psi_n(q)$. Say that $n$ is **algebraically prime at $q$** if $\\psi_n(q)$ is not contained in the closed span of any non-trivial tensor product*",
+      "definition": "*Fix an aether deformation parameter $q > 1$. For each strand count $n \\geq 1$, the confinement SDP selects a canonical state $\\psi_n(q)$. Say that $n$ is **algebraically prime at $q$** if $\\psi_n(q)$ is not contained in the closed span of any non-trivial tensor product*",
       "notation": "algebraic-primality",
       "scopeNote": "Defined at def:algebraic-primality (definition) in \"Nuclear Interactions and Binding\", section \"Algebraic primality and Convention-D bar parity\"; Lean: qou:QOU.Interactions.AlgebraicPrimality.IsAlgebraicallyPrime.",
       "source": "folio/quantum-observable-universe/nuclear-interactions/algebraic-primality.md#def:algebraic-primality",
@@ -827,7 +827,7 @@
     {
       "id": "classical-limit-obstruction",
       "prefLabel": "classical limit obstruction",
-      "definition": "Let $(\\mathbf{C}, A, \\tau)$ be a quantum universe over a Noetherian ring $R$ with aether parameter $q$ and classical limit functor $\\mathcal{L} : \\mathbf{C}_q \\to \\mathbf{C}_1$ ([classical limit functor](#def:classical-limit-functor)). The **classical limit obstruction** of the quantum universe is the Hochschild cohomology group",
+      "definition": "Let $(\\mathbf{C}, A, \\tau)$ be a quantum universe over a Noetherian ring $R$ with aether deformation parameter $q$ and classical limit functor $\\mathcal{L} : \\mathbf{C}_q \\to \\mathbf{C}_1$ ([classical limit functor](#def:classical-limit-functor)). The **classical limit obstruction** of the quantum universe is the Hochschild cohomology group",
       "notation": "classical-limit-obstruction",
       "scopeNote": "Defined at def:classical-limit-obstruction (definition) in \"Lifting and Descent\", section \"Kummer filtration and motivic Galois enrichment\"; Lean: qou:QOU.ClassicalLimitObstruction.",
       "source": "folio/quantum-observable-universe/lifting-and-descent/classical-limit-obstruction.md#def:classical-limit-obstruction",
@@ -926,7 +926,7 @@
     {
       "id": "color-sector-coords",
       "prefLabel": "color sector coordinates",
-      "definition": "With notation as in [exceptional divisor](#def:exceptional-divisor), fix the aether parameter $q$ ([aether parameter](#def:aether-parameter)) and set $\\phi \\in [0,\\pi]$, $\\psi \\in [0, 2\\pi/3]$. Define the **color sector coordinates** — the **red**, **green**, and **blue** sector embeddings — by",
+      "definition": "With notation as in [exceptional divisor](#def:exceptional-divisor), fix the aether deformation parameter $q$ ([aether deformation parameter](#def:aether-parameter)) and set $\\phi \\in [0,\\pi]$, $\\psi \\in [0, 2\\pi/3]$. Define the **color sector coordinates** — the **red**, **green**, and **blue** sector embeddings — by",
       "notation": "color-sector-coords",
       "scopeNote": "Defined at def:color-sector-coords (definition) in \"Bring's Surface\", section \"Seiberg--Witten residue periods and the Descartes elliptic curve\"; Lean: qou:QOU.ColorSectorCoords.",
       "source": "folio/quantum-observable-universe/brings-surface/color-sector-coords.md#def:color-sector-coords",
@@ -1304,7 +1304,7 @@
     {
       "id": "direct-limit-algebra",
       "prefLabel": "direct limit algebra",
-      "definition": "Let $(\\mathbf{C}, A, \\tau)$ be a [quantum observable universe](#def:quantum-observable-universe) with aether parameter $q$ and [recursive brane tower](#def:recursive-brane-tower) $\\{A_n\\}_{n \\geq 0}$. The **direct limit algebra** of the quantum observable universe is the colimit in the category of $R$-algebras: $$ \\mathcal{A}_\\infty = \\varinjlim_{n} \\mathrm{End}_{\\mathbf{C}}(A_n), $$ taken over the tower of endomorphism algebras with transition maps induced by the canonical embeddings $A_n \\hookrightarrow A_{n+1}$.",
+      "definition": "Let $(\\mathbf{C}, A, \\tau)$ be a [quantum observable universe](#def:quantum-observable-universe) with aether deformation parameter $q$ and [recursive brane tower](#def:recursive-brane-tower) $\\{A_n\\}_{n \\geq 0}$. The **direct limit algebra** of the quantum observable universe is the colimit in the category of $R$-algebras: $$ \\mathcal{A}_\\infty = \\varinjlim_{n} \\mathrm{End}_{\\mathbf{C}}(A_n), $$ taken over the tower of endomorphism algebras with transition maps induced by the canonical embeddings $A_n \\hookrightarrow A_{n+1}$.",
       "notation": "direct-limit-algebra",
       "scopeNote": "Defined at def:direct-limit-algebra (definition) in \"Lifting and Descent\", section \"Direct Limit Algebra\"; Lean: qou:QOU.DirectLimitAlgebra.",
       "source": "folio/quantum-observable-universe/lifting-and-descent/direct-limit-algebra.md#def:direct-limit-algebra",
@@ -1817,7 +1817,7 @@
     {
       "id": "gravitational-constant",
       "prefLabel": "gravitational constant",
-      "definition": "The **gravitational constant** at aether parameter $q$ is",
+      "definition": "The **gravitational constant** at aether deformation parameter $q$ is",
       "notation": "gravitational-constant",
       "scopeNote": "Defined at def:gravitational-constant (definition) in \"Information-Theoretic Perspectives\", section \"Information-geometric gravitational coupling and Reeb Julia Hausdorff dimension\"; Lean: qou:QOU.Information.gravitationalConstant.",
       "source": "folio/quantum-observable-universe/information-theory/gravitational-constant.md#def:gravitational-constant",
@@ -1934,7 +1934,7 @@
     {
       "id": "hadron-half-life",
       "prefLabel": "beta-decay half-life",
-      "definition": "Let $(\\mathbf{C}, A, \\tau)$ be the Descartes universe with aether parameter $q$, and let $\\mathcal{N}(Z, N)$ ([stable nucleus](#def:stable-nucleus)) be a nucleus with proton displacement $\\delta p = p - p_{\\mathrm{stab}}(A)$ from the valley of stability. The **beta-decay half-life** is modelled by",
+      "definition": "Let $(\\mathbf{C}, A, \\tau)$ be the Descartes universe with aether deformation parameter $q$, and let $\\mathcal{N}(Z, N)$ ([stable nucleus](#def:stable-nucleus)) be a nucleus with proton displacement $\\delta p = p - p_{\\mathrm{stab}}(A)$ from the valley of stability. The **beta-decay half-life** is modelled by",
       "notation": "hadron-half-life",
       "scopeNote": "Defined at def:hadron-half-life (definition) in \"Predicted Particle Spectra\", section \"Hadron half-life, KMS passivity, and linking-density self-deformation\"; Lean: qou:QOU.Archimedean.hadron_half_life.",
       "source": "folio/quantum-observable-universe/predicted-spectra/hadron-half-life.md#def:hadron-half-life",
@@ -1943,7 +1943,7 @@
     {
       "id": "hadron-q-self-correction",
       "prefLabel": "hadron self-deformation",
-      "definition": "Let $\\mathcal{N}(Z, N) = Z\\mathfrak{p} \\oplus N\\mathfrak{n}$ be a nucleus ([stable nucleus](#def:stable-nucleus)). The signed crossing excess, the imbalance between positive ($\\mathfrak{p}$--$\\mathfrak{p}$) and negative ($\\mathfrak{n}$--$\\mathfrak{n}$) Hopf crossings, is taken as a modelling postulate to determine the **hadron self-deformation** of the aether parameter:",
+      "definition": "Let $\\mathcal{N}(Z, N) = Z\\mathfrak{p} \\oplus N\\mathfrak{n}$ be a nucleus ([stable nucleus](#def:stable-nucleus)). The signed crossing excess, the imbalance between positive ($\\mathfrak{p}$--$\\mathfrak{p}$) and negative ($\\mathfrak{n}$--$\\mathfrak{n}$) Hopf crossings, is taken as a modelling postulate to determine the **hadron self-deformation** of the aether deformation parameter:",
       "notation": "hadron-q-self-correction",
       "scopeNote": "Defined at def:hadron-q-self-correction (definition) in \"Predicted Particle Spectra\", section \"Hadron half-life, KMS passivity, and linking-density self-deformation\"; Lean: qou:QOU.Archimedean.hadron_q_self_correction.",
       "source": "folio/quantum-observable-universe/predicted-spectra/hadron-q-self-correction.md#def:hadron-q-self-correction",
@@ -2087,9 +2087,9 @@
     {
       "id": "hyperbolic-coordinate",
       "prefLabel": "hyperbolic coordinate",
-      "definition": "Let $K$ be a field, $q \\in K^\\times$ an [aether parameter](#def:aether-parameter) with $q^2 + 1$ invertible, and write $[2] = q + q^{-1}$ and $h = q - q^{-1}$. The **hyperbolic coordinate** of $q$ is",
+      "definition": "Let $K$ be a field, $q \\in K^\\times$ an [aether deformation parameter](#def:aether-parameter) with $q^2 + 1$ invertible, and write $[2] = q + q^{-1}$ and $h = q - q^{-1}$. The **hyperbolic coordinate** of $q$ is",
       "notation": "hyperbolic-coordinate",
-      "scopeNote": "Defined at def:hyperbolic-coordinate-o (definition) in \"Quantum Observable Universes\", section \"Braiding eigenvalues and the aether parameter\"; Lean: qou:QOU.QuantumObservableUniverses.hyperbolicCoordinate.",
+      "scopeNote": "Defined at def:hyperbolic-coordinate-o (definition) in \"Quantum Observable Universes\", section \"Braiding eigenvalues and the aether deformation parameter\"; Lean: qou:QOU.QuantumObservableUniverses.hyperbolicCoordinate.",
       "source": "folio/quantum-observable-universe/quantum-observable-universes/hyperbolic-coordinate-o.md#def:hyperbolic-coordinate-o",
       "status": "authored"
     },
@@ -2123,7 +2123,7 @@
     {
       "id": "information-speed-of-light",
       "prefLabel": "speed of light",
-      "definition": "The **speed of light** at aether parameter $q$ is the ratio of the spatial coupling weight $q^{-1}$ to the temporal coupling weight $\\hbar_q = 1 - q^{-1}$ of the [$q$-connection](#ex:q-connection):",
+      "definition": "The **speed of light** at aether deformation parameter $q$ is the ratio of the spatial coupling weight $q^{-1}$ to the temporal coupling weight $\\hbar_q = 1 - q^{-1}$ of the [$q$-connection](#ex:q-connection):",
       "notation": "information-speed-of-light",
       "scopeNote": "Defined at def:information-speed-of-light (definition) in \"Lifting and Descent\", section \"The causal cone and the energy--momentum relation\"; Lean: qou:QOU.Information.speedOfLight.",
       "source": "folio/quantum-observable-universe/lifting-and-descent/information-speed-of-light.md#def:information-speed-of-light",
@@ -2132,7 +2132,7 @@
     {
       "id": "information-theoretic-time",
       "prefLabel": "information-theoretic time",
-      "definition": "The **information-theoretic time** at aether parameter $q$ is the cumulative Reeb operation count:",
+      "definition": "The **information-theoretic time** at aether deformation parameter $q$ is the cumulative Reeb operation count:",
       "notation": "information-theoretic-time",
       "scopeNote": "Defined at def:information-theoretic-time (definition) in \"Information-Theoretic Perspectives\", section \"Time and Computation\"; Lean: qou:QOU.informationTheoreticTime.",
       "source": "folio/quantum-observable-universe/information-theory/information-theoretic-time.md#def:information-theoretic-time",
@@ -2231,7 +2231,7 @@
     {
       "id": "knot-operator-energy",
       "prefLabel": "knot operator energy",
-      "definition": "*Let $H_n(R, q)$ be the Hecke algebra at aether parameter $q$. For each Wedderburn block indexed by a partition $\\lambda \\vdash k$ ($k = 2, \\ldots, k_{\\max}(K, q)$, where $k_{\\max}(K, q)$ is the per-atom truncation determined by the interaction-strand requirement of $K$ — see [confinement level](#def:confinement-level)), the **knot operator energy** of $\\lambda$ at $q$ is the magnitude of its Kantorovich--Fenchel LP-dual reduced cost (shadow price) relative to the attaining minimum sector of the [categorical Hamiltonian](#def:categorical-hamiltonian) in dimensionless per-irrep units:*",
+      "definition": "*Let $H_n(R, q)$ be the Hecke algebra at aether deformation parameter $q$. For each Wedderburn block indexed by a partition $\\lambda \\vdash k$ ($k = 2, \\ldots, k_{\\max}(K, q)$, where $k_{\\max}(K, q)$ is the per-atom truncation determined by the interaction-strand requirement of $K$ — see [confinement level](#def:confinement-level)), the **knot operator energy** of $\\lambda$ at $q$ is the magnitude of its Kantorovich--Fenchel LP-dual reduced cost (shadow price) relative to the attaining minimum sector of the [categorical Hamiltonian](#def:categorical-hamiltonian) in dimensionless per-irrep units:*",
       "notation": "knot-operator-energy",
       "scopeNote": "Defined at def:knot-operator-energy (definition) in \"q-Hyperbolic Geometry\", section \"Knot-operator energy\"; Lean: qou:QOU.BraidKnot.KnotOperatorEnergy.",
       "source": "folio/quantum-observable-universe/climax-volume-mass/knot-operator-energy.md#def:knot-operator-energy",
@@ -2420,7 +2420,7 @@
     {
       "id": "magic-shell-coupling-kappa",
       "prefLabel": "expression $\\kappa_{\\mathrm{closed}}$",
-      "definition": "*Let $q$ be an aether parameter and $m_e$ a mass scale. The **expression $\\kappa_{\\mathrm{closed}}$** is*",
+      "definition": "*Let $q$ be an aether deformation parameter and $m_e$ a mass scale. The **expression $\\kappa_{\\mathrm{closed}}$** is*",
       "notation": "magic-shell-coupling-kappa",
       "scopeNote": "Defined at def:magic-shell-coupling-kappa (definition) in \"Knots, Particles, and Confinement\", section \"Magic shells and the $\\\\kappa$ coupling\"; Lean: qou:QOU.BraidsAndKnots.MagicShellCouplingKappa.",
       "source": "folio/quantum-observable-universe/knots-particles-confinement/magic-shell-coupling-kappa.md#def:magic-shell-coupling-kappa",
@@ -3266,7 +3266,7 @@
     {
       "id": "operational-entropy",
       "prefLabel": "operational entropy",
-      "definition": "Let $f_q(z) = z^2 + c_q$ be the quadratic iteration on the exceptional divisor $\\mathcal{S}_c \\cong \\mathbb{P}^1(\\mathbb{C})$ ([Julia set of Reeb flow](#rem:julia-set-reeb)). Let $\\mu_q$ be the measure of maximal entropy on the Julia set $J(f_q)$. One defines the **operational entropy** of the Reeb dynamics at aether parameter $q$ as:",
+      "definition": "Let $f_q(z) = z^2 + c_q$ be the quadratic iteration on the exceptional divisor $\\mathcal{S}_c \\cong \\mathbb{P}^1(\\mathbb{C})$ ([Julia set of Reeb flow](#rem:julia-set-reeb)). Let $\\mu_q$ be the measure of maximal entropy on the Julia set $J(f_q)$. One defines the **operational entropy** of the Reeb dynamics at aether deformation parameter $q$ as:",
       "notation": "operational-entropy",
       "scopeNote": "Defined at def:operational-entropy (definition) in \"Information-Theoretic Perspectives\", section \"Golden Ratio, Julia Sets, and Discrete Dynamics\"; Lean: qou:QOU.Information.operationalEntropy.",
       "source": "folio/quantum-observable-universe/information-theory/operational-entropy.md#def:operational-entropy",
@@ -3374,7 +3374,7 @@
     {
       "id": "planck-time",
       "prefLabel": "Planck time",
-      "definition": "Let $q \\in k^\\times \\setminus \\{1\\}$ denote the aether parameter ([aether parameter](#def:aether-parameter)). Let $\\hbar_q = 1 - q^{-1}$ denote the quantum Planck constant ([quantum Planck constant](#def:quantum-planck-constant)). One defines the **Planck time** as",
+      "definition": "Let $q \\in k^\\times \\setminus \\{1\\}$ denote the aether deformation parameter ([aether deformation parameter](#def:aether-parameter)). Let $\\hbar_q = 1 - q^{-1}$ denote the quantum Planck constant ([quantum Planck constant](#def:quantum-planck-constant)). One defines the **Planck time** as",
       "notation": "planck-time",
       "scopeNote": "Defined at def:planck-time (definition) in \"Information-Theoretic Perspectives\", section \"Time and Computation\"; Lean: qou:QOU.planckTime.",
       "source": "folio/quantum-observable-universe/information-theory/planck-time.md#def:planck-time",
@@ -3509,7 +3509,7 @@
     {
       "id": "q-bit",
       "prefLabel": "$q$-bit",
-      "definition": "A **$q$-bit** is the natural unit of information in a QOU with aether parameter $q$. It is the information generated by one application of the $q$-connection $\\nabla_q$ across a fibre, which corresponds to one crossing resolution in the Iwahori--Hecke algebra $H_n(q)$ or one iteration of the quadratic map $f_q(z) = z^2 + c(q)$ on the exceptional divisor.",
+      "definition": "A **$q$-bit** is the natural unit of information in a QOU with aether deformation parameter $q$. It is the information generated by one application of the $q$-connection $\\nabla_q$ across a fibre, which corresponds to one crossing resolution in the Iwahori--Hecke algebra $H_n(q)$ or one iteration of the quadratic map $f_q(z) = z^2 + c(q)$ on the exceptional divisor.",
       "notation": "q-bit",
       "scopeNote": "Defined at rem:glossary-q-bit (remark) in \"Notation Register, Categorical Glossary, and Index of Definitions\", section \"Glossary of geometric, information-theoretic, and homological notions\".",
       "source": "folio/quantum-observable-universe/notation/glossary-q-bit.md#rem:glossary-q-bit",
@@ -3536,7 +3536,7 @@
     {
       "id": "q-deformed-commutator",
       "prefLabel": "$q$-deformed commutator",
-      "definition": "Let $\\hat{X}, \\hat{P}$ be the position and momentum observables on the fibre $\\mathbb{P}^1(\\mathbb{C})$. Let $J \\colon H \\to H$ be the complex structure on the Levi distribution ($J^2 = -\\mathrm{Id}$). Let $q \\in \\mathrm{End}(\\mathbf{1})$ be the aether parameter. The **$q$-deformed commutator** of $\\hat{X}$ and $\\hat{P}$ at a point $p \\in M$ is",
+      "definition": "Let $\\hat{X}, \\hat{P}$ be the position and momentum observables on the fibre $\\mathbb{P}^1(\\mathbb{C})$. Let $J \\colon H \\to H$ be the complex structure on the Levi distribution ($J^2 = -\\mathrm{Id}$). Let $q \\in \\mathrm{End}(\\mathbf{1})$ be the aether deformation parameter. The **$q$-deformed commutator** of $\\hat{X}$ and $\\hat{P}$ at a point $p \\in M$ is",
       "notation": "q-deformed-commutator",
       "scopeNote": "Defined at def:q-deformed-commutator (definition) in \"Quantum Observable Universes\", section \"Heisenberg commutator\"; Lean: qou:QOU.BraidsAndKnots.NsiQDeformedKernelContext.qDeformedCommutator.",
       "source": "folio/quantum-observable-universe/quantum-observable-universes/q-deformed-commutator.md#def:q-deformed-commutator",
@@ -3563,7 +3563,7 @@
     {
       "id": "q-energy",
       "prefLabel": "$q$-energy",
-      "definition": "The **$q$-energy** of a particle knot $K$ evaluates the [categorical Hamiltonian](#def:categorical-hamiltonian) in the dimensionless aether action/mass chart ($\\ell_P = \\hbar_q\\,t_P = 1$), summing the rotational, translational, and rest-action projections derived from $(\\mathbf{C}, A, \\tau)$ and the aether parameter $q$.",
+      "definition": "The **$q$-energy** of a particle knot $K$ evaluates the [categorical Hamiltonian](#def:categorical-hamiltonian) in the dimensionless aether action/mass chart ($\\ell_P = \\hbar_q\\,t_P = 1$), summing the rotational, translational, and rest-action projections derived from $(\\mathbf{C}, A, \\tau)$ and the aether deformation parameter $q$.",
       "notation": "q-energy",
       "scopeNote": "Defined at def:q-energy (definition) in \"q-Hyperbolic Geometry\", section \"Lagrange Resolvents and $q$-Deformed Kinematics\"; Lean: qou:QOU.Archimedean.QEnergy.",
       "source": "folio/quantum-observable-universe/climax-volume-mass/q-energy.md#def:q-energy",
@@ -3580,8 +3580,8 @@
     },
     {
       "id": "q-from-epsilon",
-      "prefLabel": "aether parameter associated to $\\varepsilon$",
-      "definition": "Let $\\varepsilon \\in \\mathrm{Der}(A)$ be the [Reeb infinitesimal](#def:reeb-epsilon). The **aether parameter associated to $\\varepsilon$** is",
+      "prefLabel": "aether deformation parameter associated to $\\varepsilon$",
+      "definition": "Let $\\varepsilon \\in \\mathrm{Der}(A)$ be the [Reeb infinitesimal](#def:reeb-epsilon). The **aether deformation parameter associated to $\\varepsilon$** is",
       "notation": "q-from-epsilon",
       "scopeNote": "Defined at def:q-from-epsilon (definition) in \"Quantum Observable Universes\", section \"The algebraic layer and the Reeb derivation\"; Lean: qou:QOU.BringsSurface.QFromEpsilon.",
       "source": "folio/quantum-observable-universe/quantum-observable-universes/q-from-epsilon.md#def:q-from-epsilon",
@@ -3680,7 +3680,7 @@
     {
       "id": "q-step",
       "prefLabel": "$q$-steps",
-      "definition": "Let $R$ be a commutative ring and let the aether parameter $q$ be a unit of $R$. The **$q$-steps** are the forward step, the backward step and the two-sided step",
+      "definition": "Let $R$ be a commutative ring and let the aether deformation parameter $q$ be a unit of $R$. The **$q$-steps** are the forward step, the backward step and the two-sided step",
       "notation": "q-step",
       "scopeNote": "Defined at def:q-step (definition) in \"Quantum Observable Universes\", section \"Quantum gauge group, $q$-steps, and the exceptional divisor\"; Lean: qou:QStep.stepTwo.",
       "source": "folio/quantum-observable-universe/quantum-observable-universes/q-step.md#def:q-step",
@@ -3707,7 +3707,7 @@
     {
       "id": "q-yang-mills-levi",
       "prefLabel": "$q$-weighted curvature–Levi functional",
-      "definition": "Let $(\\mathbf{C}, \\varTheta, G, \\mathcal{S})$ be an archimedean quantum observable universe with instanton connection $A$ and aether parameter $q$. The **$q$-weighted curvature–Levi functional** is",
+      "definition": "Let $(\\mathbf{C}, \\varTheta, G, \\mathcal{S})$ be an archimedean quantum observable universe with instanton connection $A$ and aether deformation parameter $q$. The **$q$-weighted curvature–Levi functional** is",
       "notation": "q-yang-mills-levi",
       "scopeNote": "Defined at def:q-yang-mills-levi (definition) in \"Models of QOUs\", section \"Physical interpretation and the main result\"; Lean: qou:QOU.QYangMillsLevi.",
       "source": "folio/quantum-observable-universe/models-of-qous/q-yang-mills-levi.md#def:q-yang-mills-levi",
@@ -3761,7 +3761,7 @@
     {
       "id": "quantum-entropy",
       "prefLabel": "quantum entropy",
-      "definition": "Let $(\\mathbf{C}, A, \\tau)$ be a quantum observable universe with aether parameter $q$, and let $U \\subset M$ be a region. The **quantum entropy** of $U$ is the non-abelian surface integral $$ S_q(U) = -\\,\\mathrm{tr}_{\\mathrm{Ad}} \\!\\oint_{\\partial U} \\omega_{\\mathcal{F}} \\,\\wedge\\, *\\eta_q, $$ where $\\mathcal{F} = \\mathrm{Ad}(A)$ is the adjoint bundle, $\\omega_{\\mathcal{F}}$ is the adjoint connection, $\\eta_q = (2q-1)/q^3$ is the operational entropy density, and $*$ is the Hodge star on $\\partial U$.",
+      "definition": "Let $(\\mathbf{C}, A, \\tau)$ be a quantum observable universe with aether deformation parameter $q$, and let $U \\subset M$ be a region. The **quantum entropy** of $U$ is the non-abelian surface integral $$ S_q(U) = -\\,\\mathrm{tr}_{\\mathrm{Ad}} \\!\\oint_{\\partial U} \\omega_{\\mathcal{F}} \\,\\wedge\\, *\\eta_q, $$ where $\\mathcal{F} = \\mathrm{Ad}(A)$ is the adjoint bundle, $\\omega_{\\mathcal{F}}$ is the adjoint connection, $\\eta_q = (2q-1)/q^3$ is the operational entropy density, and $*$ is the Hodge star on $\\partial U$.",
       "notation": "quantum-entropy",
       "scopeNote": "Defined at def:quantum-entropy (definition) in \"Information-Theoretic Perspectives\", section \"Surface-integral entropy, temperature, pressure, and fibre knot volume\"; Lean: qou:QOU.Information.quantumEntropy.",
       "source": "folio/quantum-observable-universe/information-theory/quantum-entropy.md#def:quantum-entropy",
@@ -3842,7 +3842,7 @@
     {
       "id": "quantum-temperature",
       "prefLabel": "quantum temperature",
-      "definition": "Let $(\\mathbf{C}, A, \\tau)$ be a quantum observable universe with aether parameter $q$ and Planck time $t_P(q) = q/(q-1) = 1/\\hbar_q$. The **quantum temperature** of a region $U \\subset M$ is $$ T_q(U) = \\hbar_q = \\frac{q - 1}{q}, $$ and the **inverse temperature** is $\\beta_q = 1/T_q = t_P(q)$.",
+      "definition": "Let $(\\mathbf{C}, A, \\tau)$ be a quantum observable universe with aether deformation parameter $q$ and Planck time $t_P(q) = q/(q-1) = 1/\\hbar_q$. The **quantum temperature** of a region $U \\subset M$ is $$ T_q(U) = \\hbar_q = \\frac{q - 1}{q}, $$ and the **inverse temperature** is $\\beta_q = 1/T_q = t_P(q)$.",
       "notation": "quantum-temperature",
       "scopeNote": "Defined at def:quantum-temperature (definition) in \"Information-Theoretic Perspectives\", section \"Surface-integral entropy, temperature, pressure, and fibre knot volume\"; Lean: qou:QOU.Information.quantumTemperature.",
       "source": "folio/quantum-observable-universe/information-theory/quantum-temperature.md#def:quantum-temperature",
@@ -4768,8 +4768,8 @@
     },
     {
       "id": "three-calibration-discipline",
-      "prefLabel": "Definition (calibrated aether parameter).",
-      "definition": "**Definition (calibrated aether parameter).** Let $r = \\mathrm{Vol}(4_1)/(m_\\mu/m_e)$, where $\\mathrm{Vol}(4_1) = 2\\,\\mathrm{Cl}_2(\\pi/3)$ is the hyperbolic volume of the figure-eight knot. Since $0 < r < 1$, the equation",
+      "prefLabel": "Definition (calibrated aether deformation parameter).",
+      "definition": "**Definition (calibrated aether deformation parameter).** Let $r = \\mathrm{Vol}(4_1)/(m_\\mu/m_e)$, where $\\mathrm{Vol}(4_1) = 2\\,\\mathrm{Cl}_2(\\pi/3)$ is the hyperbolic volume of the figure-eight knot. Since $0 < r < 1$, the equation",
       "notation": "three-calibration-discipline",
       "scopeNote": "Defined at def:three-calibration-discipline (definition) in \"Physical Observations\", section \"The Aether Consistency Window\"; Lean: qou:QOU.Observations.CalibrationTriple.",
       "source": "folio/quantum-observable-universe/observations/three-calibration-discipline.md#def:three-calibration-discipline",
@@ -5057,7 +5057,7 @@
     {
       "id": "yekutieli-triple",
       "prefLabel": "quantum lifting triple",
-      "definition": "Let $(\\mathbf{C}, A, \\tau)$ be a quantum observable universe with recursive brane tower $\\{A_n\\}_{n \\geq 0}$ ([recursive brane tower](#def:recursive-brane-tower)) and aether parameter $q$. Let $\\{U_i\\}$ be a covering of the underlying site $\\mathcal{S}$ trivialising every level of the tower. The **quantum lifting triple** at level $n$ over an intersection $U_i \\cap U_j$ is the datum $(x_{ij}^{(n)}, g_{ij}^{(n)}, a_{ij}^{(n)})$, where:",
+      "definition": "Let $(\\mathbf{C}, A, \\tau)$ be a quantum observable universe with recursive brane tower $\\{A_n\\}_{n \\geq 0}$ ([recursive brane tower](#def:recursive-brane-tower)) and aether deformation parameter $q$. Let $\\{U_i\\}$ be a covering of the underlying site $\\mathcal{S}$ trivialising every level of the tower. The **quantum lifting triple** at level $n$ over an intersection $U_i \\cap U_j$ is the datum $(x_{ij}^{(n)}, g_{ij}^{(n)}, a_{ij}^{(n)})$, where:",
       "notation": "yekutieli-triple",
       "scopeNote": "Defined at def:yekutieli-triple (definition) in \"Lifting and Descent\", section \"Cosimplicial Crossed Groupoid Structure\"; Lean: qou:QOU.LiftingDescent.CosimplicialCrossedGroupoid.YekutieliTriple.",
       "source": "folio/quantum-observable-universe/lifting-and-descent/yekutieli-triple.md#def:yekutieli-triple",
