@@ -1331,7 +1331,7 @@
   },
   "HeckeTemperleyLieb/OcneanuWeightWindowInvolution.lean": {
    "field-class": 1,
-   "field-tactic": 9
+   "field-tactic": 8
   },
   "HeckeTemperleyLieb/OffDiagNonvanishing.lean": {
    "field-class": 1,
@@ -3025,10 +3025,6 @@
   "QOU/MassTheory/H4GPMTModifiedDimensionCumulants.lean": {
    "field-class": 5,
    "field-tactic": 8
-  },
-  "QOU/MassTheory/HadronicMass.lean": {
-   "field-class": 8,
-   "field-tactic": 1
   },
   "QOU/MassTheory/HeckeSectorRep.lean": {
    "field-class": 1

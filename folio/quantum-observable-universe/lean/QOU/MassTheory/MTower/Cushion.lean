@@ -81,8 +81,9 @@ theorem glued_row_one (M C : Matrix n n ℝ) (A : ℝ) (hA : A ≠ 0) (e u w : n
   have hw' := congrFun hw i
   simp only [add_mulVec, smul_mulVec, mulVec_add, mulVec_sub, mulVec_smul, Pi.add_apply,
     Pi.sub_apply, Pi.smul_apply, smul_eq_mul] at hu' hw' ⊢
-  field_simp
-  linear_combination hu' + (A - 1) * hw'
+  have eA := mul_inv_cancel₀ hA
+  simp only [one_div]
+  linear_combination A⁻¹ * hu' + (A - 1) * A⁻¹ * hw' + e i * eA
 
 /-- Row `b ≠ 1` of the glued system: `(M + A C)x_b − C Σ x = 0`. -/
 theorem glued_row_other (M C : Matrix n n ℝ) (A : ℝ) (hA : A ≠ 0) (e u w : n → ℝ)
@@ -94,8 +95,9 @@ theorem glued_row_other (M C : Matrix n n ℝ) (A : ℝ) (hA : A ≠ 0) (e u w :
   have hw' := congrFun hw i
   simp only [add_mulVec, smul_mulVec, mulVec_add, mulVec_sub, mulVec_smul, Pi.add_apply,
     Pi.sub_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply] at hu' hw' ⊢
-  field_simp
-  linear_combination hu' - hw'
+  have eA := mul_inv_cancel₀ hA
+  simp only [one_div]
+  linear_combination A⁻¹ * hu' - A⁻¹ * hw'
 
 /-- Two-port source `e₁ − e₂`, row 1: `(M + A C)w − C (w − w) = e`. -/
 theorem glued_two_port_row_one (M C : Matrix n n ℝ) (A : ℝ) (e w : n → ℝ)

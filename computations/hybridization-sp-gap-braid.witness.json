@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-21T06:26:21.850971+00:00",
-  "commitSha": "d9819664e0bd0561b58bee89e283e7bf5dd00265",
+  "computedAt": "2026-12-11T17:24:14.754043+00:00",
+  "commitSha": "4ea4510900645c35f8cb194cb739a14dbeddc262",
   "assertions": [
     {
       "name": "s-electron word is a palindrome (self-dual ⇒ ℓ=0, symmetric block)",
@@ -20,11 +20,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 13,
+  "durationMs": 6,
   "computation": "hybridization-sp-gap-braid",
   "scriptFile": "hybridization_sp_gap_braid.py",
-  "scriptHash": "16df1bdaa3cd",
-  "scriptCommitSha": "cd3b5cac19b6ffd06ab36947924cf3dc95a660bb",
+  "scriptHash": "6eff5d668bb5",
+  "scriptCommitSha": "4ea4510900645c35f8cb194cb739a14dbeddc262",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -33,14 +33,14 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.3",
-    "pyhecke_native_build": "a6049e98cf53fd91"
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -56,7 +56,7 @@
   "data": {
     "s_word_palindrome_self_dual": true,
     "p_word_palindrome": false,
-    "s_on_symmetric_block_q3": 1.3675518369513862,
+    "s_on_symmetric_block_q3": 1.3675518369513853,
     "penetration_flip_by_shell": {
       "n2": {
         "inner_shells": 1,

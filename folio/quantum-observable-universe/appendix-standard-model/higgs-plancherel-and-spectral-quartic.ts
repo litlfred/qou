@@ -30,6 +30,7 @@ export default theorem({
     "quantum-su2",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-11", body: "Owner card 2026-12-11, verbatim \"Extend the Dec 7 rule to all\": the cited Lean is restated symbolic in q (and in the masses); its q0-window, decimal-q0 and measured-mass enclosures are retired to fsh-guts (retired-lean/q0-windows-2026-12-11). The evaluation at q_0 stays in prose (Evaluation at q0), with no Lean." },
     {
       kind: "status",
       date: "2026-12-09",

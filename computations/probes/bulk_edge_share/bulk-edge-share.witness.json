@@ -1,0 +1,151 @@
+{
+  "A1_classical": {
+    "2": {
+      "c": [
+        "1/2",
+        "1/2"
+      ],
+      "idempotent": true,
+      "equals_1_over_N": true
+    },
+    "3": {
+      "c": [
+        "1/3",
+        "1/3",
+        "1/3"
+      ],
+      "idempotent": true,
+      "equals_1_over_N": true
+    },
+    "4": {
+      "c": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "idempotent": true,
+      "equals_1_over_N": true
+    }
+  },
+  "A2_q": {
+    "2": {
+      "T": {
+        "c": [
+          "1331/2210",
+          "1331/2210"
+        ],
+        "predicted": "1331/2210",
+        "holds": true,
+        "equals_minus_1_over_[N]": false,
+        "idempotent": true
+      },
+      "q-T": {
+        "c": [
+          "110/221",
+          "110/221"
+        ],
+        "predicted": "110/221",
+        "holds": true,
+        "equals_minus_1_over_[N]": false,
+        "idempotent": true
+      },
+      "Tinv": {
+        "c": [
+          "1000/2431",
+          "1000/2431"
+        ],
+        "predicted": "1000/2431",
+        "holds": true,
+        "equals_minus_1_over_[N]": false,
+        "idempotent": true
+      }
+    },
+    "3": {
+      "T": {
+        "c": [
+          "161051/367410",
+          "161051/367410",
+          "161051/367410"
+        ],
+        "predicted": "161051/367410",
+        "holds": true,
+        "equals_minus_1_over_[N]": false,
+        "idempotent": true
+      },
+      "q-T": {
+        "c": [
+          "24310/36741",
+          "24310/36741",
+          "24310/36741"
+        ],
+        "predicted": "24310/36741",
+        "holds": true,
+        "equals_minus_1_over_[N]": false,
+        "idempotent": true
+      },
+      "Tinv": {
+        "c": [
+          "100000/404151",
+          "100000/404151",
+          "100000/404151"
+        ],
+        "predicted": "100000/404151",
+        "holds": true,
+        "equals_minus_1_over_[N]": false,
+        "idempotent": true
+      }
+    },
+    "4": {
+      "T": {
+        "c": [
+          "19487171/54456610",
+          "19487171/54456610",
+          "19487171/54456610",
+          "19487171/54456610"
+        ],
+        "predicted": "19487171/54456610",
+        "holds": true,
+        "equals_minus_1_over_[N]": false,
+        "idempotent": true
+      },
+      "q-T": {
+        "c": [
+          "4041510/5445661",
+          "4041510/5445661",
+          "4041510/5445661",
+          "4041510/5445661"
+        ],
+        "predicted": "4041510/5445661",
+        "holds": true,
+        "equals_minus_1_over_[N]": false,
+        "idempotent": true
+      },
+      "Tinv": {
+        "c": [
+          "10000000/59902271",
+          "10000000/59902271",
+          "10000000/59902271",
+          "10000000/59902271"
+        ],
+        "predicted": "10000000/59902271",
+        "holds": true,
+        "equals_minus_1_over_[N]": false,
+        "idempotent": true
+      }
+    }
+  },
+  "F_fcc": {
+    "rows": [
+      [
+        12,
+        3,
+        6,
+        0
+      ]
+    ],
+    "as_predicted": true,
+    "average_share_inside1_across_quarter": "7/16"
+  },
+  "all_predictions_held": true
+}

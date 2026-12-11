@@ -15,7 +15,7 @@
   "title": "The q-difference kernel R is the jet-prolongation symbol, carried by the binding q-lift module",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-binding-genfun-qdifference",
-    "papers/quantum-observable-universe/blocks/prop-mi-sw-abelianisation",
+    "papers/quantum-observable-universe/blocks/conj-mi-sw-abelianisation",
     "papers/quantum-observable-universe/blocks/prop-sw-period-residue-sum"
   ],
   "cites": [

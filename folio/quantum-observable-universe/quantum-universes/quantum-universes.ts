@@ -127,6 +127,7 @@ export default chapter({
         "categorical-connection",
         "categorical-connection-exists",
         "categorical-connection-exists-proof",
+        "categorical-connection-exists-braided",
         "categorical-connection-unique",
         "categorical-connection-unique-proof",
         "categorical-jet",
