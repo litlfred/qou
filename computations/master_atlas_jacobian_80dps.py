@@ -74,6 +74,43 @@ import molecular_angle_master_table as _mamt  # noqa: E402  (shared exact VSEPR 
 
 WORK_DPS: int = 95
 SERIALIZE_DPS: int = 80
+
+# Derivatives (bean qou-zl0p). Every Jacobian entry is a central difference
+# taken TWICE, at two elevated working precisions with two step sizes, and the
+# two values must agree to DERIV_AGREE_DIGITS > SERIALIZE_DPS significant
+# digits before the entry is written. For an arm (dps, k) the step is
+# h = x * 10^-k: the O(h^2) truncation is ~10^-2k relative and the rounding
+# error ~10^(k - dps), so the arms below are each good to ~120 digits and the
+# check certifies the 80 that are serialized. A routine that silently caps its
+# own precision (a fixed-dps constant, a truncated root) makes the arms
+# disagree and raises instead of writing manufactured digits.
+DERIV_ARMS: tuple[tuple[int, int], ...] = ((WORK_DPS + 100, 60), (WORK_DPS + 130, 70))
+DERIV_AGREE_DIGITS: int = SERIALIZE_DPS + 5
+
+
+def _verified_derivative(f: Callable[[mpf], mpf], x: mpf, what: str) -> tuple[mpf, mpf]:
+    """f'(x) by central differences at the two DERIV_ARMS, checked to agree.
+
+    Returns (f'(x) from the higher-precision arm, relative disagreement of the
+    two arms). Raises ArithmeticError if they agree to fewer than
+    DERIV_AGREE_DIGITS digits.
+    """
+    vals: list[mpf] = []
+    for dps, k in DERIV_ARMS:
+        with mp.workdps(dps):
+            h: mpf = x * mpf(10) ** (-k)
+            vals.append((f(x + h) - f(x - h)) / (mpf(2) * h))
+    with mp.workdps(DERIV_ARMS[-1][0]):
+        a, b = vals
+        scale: mpf = max(abs(a), abs(b))
+        rel: mpf = abs(a - b) / scale if scale != 0 else mpf(0)
+        if rel > mpf(10) ** (-DERIV_AGREE_DIGITS):
+            raise ArithmeticError(
+                f"{what}: derivative arms {DERIV_ARMS} agree only to "
+                f"{mp.nstr(rel, 3)} relative (< {DERIV_AGREE_DIGITS} digits); "
+                "the routine is not smooth at this precision"
+            )
+        return +b, rel
 ANNEX_A_DIR: Path = (
     REPO_ROOT / "folio" / "quantum-observable-universe" / "appendix-knot-periodic-table"
 )
@@ -346,19 +383,11 @@ def compute_master_atlas() -> dict[str, Any]:
         q_p: mpf = q_at(WORK_DPS)
         q_mu: mpf = q_muon_at(WORK_DPS)
 
-        # Implicit derivative dq_0^(p) / d(m_p/m_e) = 1 / Phi_p'(q_0^(p))
-        eps_q: mpf = mpf("1e-31")
-        dphi_dq: mpf = (
-            _proton_ratio_at(q_p * (mpf(1) + eps_q), vol41)
-            - _proton_ratio_at(q_p * (mpf(1) - eps_q), vol41)
-        ) / (mpf(2) * q_p * eps_q)
-        # Guard check against step 1e-28 (O(h^2) ~ 1e-56) to prove >52-digit derivative stability
-        eps_q_check: mpf = mpf("1e-28")
-        dphi_dq_check: mpf = (
-            _proton_ratio_at(q_p * (mpf(1) + eps_q_check), vol41)
-            - _proton_ratio_at(q_p * (mpf(1) - eps_q_check), vol41)
-        ) / (mpf(2) * q_p * eps_q_check)
-        deriv_rel_agreement: mpf = abs(dphi_dq - dphi_dq_check) / abs(dphi_dq)
+        # Implicit derivative dq_0^(p) / d(m_p/m_e) = 1 / Phi_p'(q_0^(p)),
+        # with Phi_p' verified at two working precisions (qou-zl0p).
+        dphi_dq, deriv_rel_agreement = _verified_derivative(
+            lambda q: _proton_ratio_at(q, vol41), q_p, "Phi_p'(q_0^(p))")
+        deriv_max_disagreement: list[mpf] = [deriv_rel_agreement]
 
         dq_drp: mpf = mpf(1) / dphi_dq
         sigma_qp: mpf = abs(dq_drp) * sigma_rp
@@ -383,19 +412,13 @@ def compute_master_atlas() -> dict[str, Any]:
             o_at_mu: mpf = fn(m_e, q_mu, m_pi_pm)
             delta_mu_pin: mpf = o_at_mu - o_pred
 
-            eps: mpf = mpf("1e-30")
-            d_me: mpf = (
-                fn(m_e * (mpf(1) + eps), q_p, m_pi_pm)
-                - fn(m_e * (mpf(1) - eps), q_p, m_pi_pm)
-            ) / (mpf(2) * m_e * eps)
-            d_q: mpf = (
-                fn(m_e, q_p * (mpf(1) + eps), m_pi_pm)
-                - fn(m_e, q_p * (mpf(1) - eps), m_pi_pm)
-            ) / (mpf(2) * q_p * eps)
-            d_mpi: mpf = (
-                fn(m_e, q_p, m_pi_pm * (mpf(1) + eps))
-                - fn(m_e, q_p, m_pi_pm * (mpf(1) - eps))
-            ) / (mpf(2) * m_pi_pm * eps)
+            d_me, r_me = _verified_derivative(
+                lambda x: fn(x, q_p, m_pi_pm), m_e, f"{key}: dO/dm_e")
+            d_q, r_q = _verified_derivative(
+                lambda x: fn(m_e, x, m_pi_pm), q_p, f"{key}: dO/dq0")
+            d_mpi, r_mpi = _verified_derivative(
+                lambda x: fn(m_e, q_p, x), m_pi_pm, f"{key}: dO/dm_pi")
+            deriv_max_disagreement[0] = max(deriv_max_disagreement[0], r_me, r_q, r_mpi)
 
             sigma_pred: mpf = mp.sqrt(
                 (d_me * sigma_me) ** 2
@@ -767,6 +790,12 @@ def compute_master_atlas() -> dict[str, Any]:
             "m_pi_pm_MeV": fmt(m_pi_pm, dps=SERIALIZE_DPS),
             "m_pi_pm_sigma_MeV": fmt(sigma_mpi_pm, dps=SERIALIZE_DPS),
             "deriv_step_rel_agreement": fmt(deriv_rel_agreement, dps=SERIALIZE_DPS),
+            # qou-zl0p: every Jacobian entry is the agreement of two central
+            # differences at (dps, step 10^-k) = DERIV_ARMS; this is the worst
+            # relative disagreement over all of them (Phi_p' included).
+            "deriv_arms_dps_step_exp": [[d, k] for d, k in DERIV_ARMS],
+            "deriv_required_agreement_digits": DERIV_AGREE_DIGITS,
+            "deriv_max_arm_disagreement": fmt(deriv_max_disagreement[0], dps=SERIALIZE_DPS),
         }
 
         return {
@@ -777,6 +806,7 @@ def compute_master_atlas() -> dict[str, Any]:
             "m_e": m_e,
             "vol41": vol41,
             "deriv_rel_agreement": deriv_rel_agreement,
+            "deriv_max_disagreement": deriv_max_disagreement[0],
             "vsepr_legacy_diffs": (nh3_diff, h2o_diff, c2h4_diff),
             "anchors": anchors,
             "observables": serializable_obs,
@@ -818,10 +848,12 @@ def save_witness(res: dict[str, Any]) -> Path:
             source="m_e * Phi_p(q_0^(p)) reproduces m_e * (m_p/m_e)_CODATA2022 to >75 digits",
         )
         w.add_assertion(
-            "frechet_derivative_stability_55dps",
-            computed=bool(res["deriv_rel_agreement"] < mpf("1e-50")),
+            "frechet_jacobian_verified_beyond_serialized_width",
+            computed=bool(res["deriv_max_disagreement"] < mpf(10) ** (-DERIV_AGREE_DIGITS)),
             expected=True,
-            source="Phi_p'(q_0^(p)) central differences at eps=1e-30 vs eps=1e-22 agree to >50 digits",
+            source=(f"every Jacobian entry and Phi_p'(q_0^(p)): central differences at "
+                    f"(dps, step) = {[(d, f'1e-{k}') for d, k in DERIV_ARMS]} agree to "
+                    f">{DERIV_AGREE_DIGITS} digits (> {SERIALIZE_DPS} serialized; qou-zl0p)"),
         )
         nh3_d, h2o_d, c2h4_d = res["vsepr_legacy_diffs"]
         w.add_assertion(
