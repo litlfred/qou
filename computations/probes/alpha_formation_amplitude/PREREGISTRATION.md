@@ -22,15 +22,20 @@ same overlap machinery is what a proton–neutron mixing amplitude across N = 12
   Gaussian integrals), not by quadrature: jj→LS recoupling, projection of each pair
   onto relative 0s, then of the two pair centres of mass onto relative 0s, leaving the
   α–core relative motion in the 22-quantum L = 0 state φ_{11,0}.
-- Output: the spectroscopic amplitude c, and the formation probability
-  S_th = |c|² · R φ²_{11,0}(R) integrated per Mang zero-range convention, evaluated at the
-  touching radius used by the Gamow WKB.
+- Output: the spectroscopic amplitude c, and the formation amplitude
+  F(R) = c·R_{11,0}(R; b_rel), where b_rel = b/√(4·208/212) carries the core recoil.
+  Amended before any run (2026-12-11): the probability compared with S_req is the
+  reduced width in Wigner units, S_th = R³F(R)²/3 at the touching radius R_t. The plain
+  spectroscopic factor |c|² is also reported.
 
 ## Checks
 
 - **F0 (sanity):** for (0s)⁴ the code returns c = 1.
-- **F1 (sanity):** the pair projection reproduces the Talmi–Moshinsky bracket table for
-  one tabulated case (Moshinsky–Smirnov 1996) exactly.
+- **F1 (sanity, amended before any run, 2026-12-11):** the bracket table is not available
+  offline, so the check is internal instead. Projecting a pair onto relative 0s must
+  leave exactly one centre-of-mass oscillator state, because oscillator quanta are
+  conserved. So the squared norm of the projected cm function must equal the squared
+  bracket, exactly.
 - **F2 (the gap):** d = log10(S_th / S_req(²¹²Po)) is reported. Expected from the
   literature: −2 ≤ d ≤ −1.
 - **F3:** κ counts as derived only if |d| ≤ 0.3. Otherwise the result is a scope-(a)
