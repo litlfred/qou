@@ -135,7 +135,7 @@ theorem dmetric_trace_nonneg (W : Matrix n n ℝ) (δ : n → ℝ) (hδ : ∀ i,
       ∑ i, ∑ j, W i j ^ 2 * δ j / δ i := by
     simp only [trace, diag, mul_apply, hM]
     refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-    field_simp
+    ring
   rw [this]
   exact Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ =>
     div_nonneg (mul_nonneg (sq_nonneg _) (hδ j).le) (hδ i).le
@@ -163,7 +163,9 @@ theorem F_dagger (d : ℝ) (hd : 2 ≤ d) :
 /-- **Counterexample.** `x = 1 + σ₁` against its mirror `1 + σ₁⁻¹` on the singlet channel. -/
 theorem mirror_counterexample (q : ℝ) (hq : 0 < q) (h1 : q ≠ 1) :
     (1 - q⁻¹) * (1 - q) < 0 := by
-  have : (1 - q⁻¹) * (1 - q) = -((q - 1) ^ 2 / q) := by field_simp; ring
+  have : (1 - q⁻¹) * (1 - q) = -((q - 1) ^ 2 / q) := by
+    have e := mul_inv_cancel₀ hq.ne'
+    linear_combination (q - 1) * e
   rw [this, neg_neg_iff_pos]
   have : q - 1 ≠ 0 := sub_ne_zero.2 h1
   exact div_pos (by positivity) hq

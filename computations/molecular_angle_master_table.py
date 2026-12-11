@@ -179,27 +179,37 @@ def h2o_Y(q):
     return cardano_real_root(*_h2o_cubic(1 / q ** 4))
 
 
-def ax3_planar_s(r):
-    """Three coplanar domains, weights (r·w, w, w): s = sin(ψ/4), ψ the angle
-    between the two w-domains, is the real root of 4r s³ + 2s² − 1 (C₂H₄: r = q;
-    equal weights r = 1: s = 1/2, ψ = 120°)."""
-    return cardano_real_root(4 * r, mpf(2), mpf(0), mpf(-1))
+def hydride_angle_deg(q, n_bond, n_lone):
+    """Bond–bond angle (degrees) of AX_nE_m at lone/bond weight ratio q².
+
+    The closed forms above, for callers that weight bond 1 and lone q² (an
+    overall factor q times the table's bond q, lone q³: same stationary
+    point). AX₄E₀: arccos(−1/3); AX₃E₁: the NH₃ cubic; AX₂E₂: the H₂O
+    cubic. Other domain counts are not covered and raise.
+    """
+    if (n_bond, n_lone) == (4, 0):
+        return _deg(mp.acos(mpf(-1) / 3))
+    if (n_bond, n_lone) == (3, 1):
+        c, _ = nh3_c(q)
+        if not -1 < c < 0:
+            raise ValueError("closed-form NH3 root left (-1, 0)")
+        return _deg(mp.acos((3 * c ** 2 - 1) / 2))
+    if (n_bond, n_lone) == (2, 2):
+        X, _ = h2o_X(q)
+        if not 0 < X < 1:
+            raise ValueError("closed-form H2O root left (0, 1)")
+        return _deg(mp.acos(2 * X - 1))
+    raise ValueError(f"no closed form for AX{n_bond}E{n_lone}")
 
 
-def vsepr_bond_angles_deg(q):
-    """X–A–X angles (degrees) of the weighted-repulsion global minima at the
-    current mpmath precision: CH₄, NH₃, H₂O (bond q, lone q³) and C₂H₄ H–C–H
-    (C=C q², C–H q). Closed forms only (prop:weighted-repulsion-global-minimum
-    proves each is the unique global minimum)."""
-    c, _ = nh3_c(q)
-    X, _ = h2o_X(q)
-    s, _ = ax3_planar_s(q)
-    return {
-        "CH4": _deg(mp.acos(mpf(-1) / 3)),
-        "NH3": _deg(mp.acos((3 * c ** 2 - 1) / 2)),
-        "H2O": _deg(mp.acos(2 * X - 1)),
-        "C2H4": _deg(4 * mp.asin(s)),
-    }
+def trigonal_angle_deg(rho):
+    """Planar AX₃ with weights (w₀, w, w), rho = w₀/w > 0: the angle between
+    the two equal domains (degrees). s = sin(angle/4) is the real root of
+    4ρ s³ + 2s² − 1 (the C₂H₄ cubic with q → ρ); ρ = 1 gives s = 1/2, 120°."""
+    s, _ = c2h4_s(rho)
+    if not 0 < s < 1:
+        raise ValueError("closed-form trigonal root left (0, 1)")
+    return _deg(4 * mp.asin(s))
 
 
 # analytic gradient conditions (used only to ASSERT the closed forms)
