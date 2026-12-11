@@ -1,6 +1,6 @@
 **Proof.** The idea is that every element of the formula is a polynomial in the commuting Jucys–Murphy elements, and these act diagonally on the seminormal basis. A polynomial in them is therefore determined by the function it induces on standard tableaux, and each of the four cross-checks becomes a statement about that function.
 
-*The projectors.* Fix the Hoefsmit seminormal basis $\{v_S\}$ of each irreducible $V_\mu$, $\mu \vdash n$ ([Hoefsmit seminormal form](#prop:hoefsmit-seminormal-form)). By the [Jucys–Murphy proposition](#prop:jucys-murphy-central-elements-qou), $J_k v_S = q^{2 c_S(k)} v_S$. For a standard tableau $T$ put
+*The projectors.* Fix the Hoefsmit seminormal basis $\{v_S\}$ of each irreducible $V_\mu$, $\mu \vdash n$. On this basis the Jucys–Murphy elements act diagonally by $J_k v_S = q^{2 c_S(k)} v_S$. For a standard tableau $T$ put
 
 $$
   \pi_T \;=\; \prod_{k=1}^{n} \prod_{\substack{|d| \le n-1 \\ d \ne c_T(k)}} \frac{J_k - q^{2d}}{q^{2c_T(k)} - q^{2d}} .

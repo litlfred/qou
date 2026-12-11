@@ -2,6 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   authorNotes: [
+    { kind: "status", date: "2026-12-07", body: "Open conjecture, tracked by bean qou-fq4l (result-completeness case (b))." },
     {
       kind: "refined-framing",
       date: "2026-11-16",

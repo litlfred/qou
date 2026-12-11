@@ -72,7 +72,6 @@ theorem tower_stable (α : ℕ → R) (d : ι → ℕ) (c : ι → R) {K : ℕ} 
 `τ(x) = Σ_λ τ(e_λ x)` (since `Σ_λ e_λ = 1`). -/
 theorem tower_total (d : ι → ℕ) (c : ι → R) :
     ∑ k ∈ range (kstar d c + 1), stratum d c k = ∑ l, c l := by
-  classical
   have h1 : ∑ l, c l = ∑ l ∈ univ.filter (fun l => d l ≤ kstar d c), c l := by
     rw [sum_filter]
     apply sum_congr rfl

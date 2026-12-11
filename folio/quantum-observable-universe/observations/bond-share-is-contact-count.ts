@@ -11,4 +11,12 @@ export default conjecture({
   lean: { ref: "qou:QOU.Nuclear.ContactDependentBudgetConjecture.BondShareIsContactCount" },
   uses: ["conj:three-strand-port-cap", "conj:bond-uses-one-fundamental-port"],
   tags: ["nuclear-binding"],
+  authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): Lean: class `BondShareIsContactCount` and theorems `totalShare_bulk`, `totalShare_lt_budget`, `totalShare_strictMono` in [`ContactDependentBudgetConjecture.lean`](../lean/QOU/Nuclear/ContactDependentBudgetConjecture.lean)." },
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Tracked by bean qou-iqgk: what proves, refutes or supersedes this conjecture.",
+    },
+  ],
 });

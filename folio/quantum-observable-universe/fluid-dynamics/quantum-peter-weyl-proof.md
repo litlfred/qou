@@ -1,3 +1,5 @@
+*Argument sketch.* Orthogonality comes from Schur's lemma applied to the Haar state, completeness from Tannaka--Krein reconstruction of $A$ as the span of matrix coefficients, and the eigenvalue from Schur's lemma applied to the equivariant operator $\Delta_q$. What the sketch does not supply is a construction of $\Delta_q$ on $A$ whose equivariance and Casimir value are checked, which is why the statement is a conjecture.
+
 *Step 1: Orthogonality (a).*
 The Frobenius form $\int_A$ induces, via the
 [snake identities](#def:frobenius-pairing)
@@ -19,7 +21,7 @@ $$
 with $\mathrm{tr}\,F_j = [2j+1]_q$ the quantum dimension \cite{woronowicz1987, klimyk-schmudgen1997}. The twist cannot be dropped: at $j = \tfrac12$ the two diagonal values are $q^{\pm1}/[2]_q$.
 
 *Step 2: Completeness (b).*
-The proof uses the **Tannaka--Krein
+The argument uses the **Tannaka--Krein
 reconstruction**.  The fibre functor
 $\tau \colon \mathbf{C} \to R\text{-Mod}$ is faithful and exact
 (axiom of QOU).  By the Tannaka--Krein theorem, $A$ is

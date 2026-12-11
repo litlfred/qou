@@ -14,7 +14,7 @@ export default proposition({
     "golden-octet",
   ],
   lean: {
-    ref: "qou:QOU.Archimedean.ModuliSymmetryD4.moduli_symmetry_d4_faithful",
+    ref: "qou:QOU.Archimedean.ModuliSymmetryD4.moduli_symmetry_d4_statement",
     validation: "not_checked",
   },
   uses: [

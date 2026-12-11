@@ -3066,6 +3066,43 @@
         "reviewed_sha": "9c43cdd0c038721f7a2df71ff6deeac806917dd9",
         "evidence": "Full re-read of the proposition at 9c43cdd0 (scoped to H_3(q) on (2,1) by the fix). The headline identity (H_3(q), (2,1), every braid word) now matches QOU.ParticleInteractions.CBar.trace_conj_eq_trace_bar (any field, q != 0, every Word); the earlier major (prose for every n and lambda, Lean for one case) is resolved. Residual: the second italic sentence (one-dimensional characters of H_n(q) for every n) is narrative-only. The proof and authorNotes say so, the statement itself does not. The Lean header comment still describes the general-n statement as 'narrative proof' rather than an unformalised remark (doc-comment drift only).",
         "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "5cda03ce6106",
+          "ts": "8c35b72eaf29",
+          "lean": "d6420b1560db",
+          "lean_statement": "159aab877d70"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kpc-review-B",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:45:51.629Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "major",
+        "evidence": "Statement (c-equals-bar-iff-all-1dim.md:7) also asserts 'The same identity holds for the one-dimensional characters of H_n(q) for every n ... So C = bar holds on every irreducible character of H_3(q)'. Lean ref c-equals-bar-iff-all-1dim.lean:89 'theorem trace_conj_eq_trace_bar ... (eval q (conj w)).trace = (eval q⁻¹ w).trace' covers only the (2,1) rep of H_3 (gen, l.28). The 1-dim characters and the every-irrep-of-H_3 conclusion are not in Lean (ts authorNote admits 'not in Lean').",
+        "notes": "Smallest fix: add a Lean lemma for a 1-dim character (eval into K with every sigma_i -> eps, eps = q or -q^-1; conj word gives eps^-1 = eps(q^-1)) and conjoin it into the referenced theorem; else move the 1-dim sentence and the 'every irreducible character of H_3' conclusion out of the statement into a remark."
+      },
+      {
+        "field_hash": {
+          "md": "6a852a76fd28",
+          "ts": "159891993346",
+          "lean": "75a92352eba0",
+          "lean_statement": "fc419a71fef3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kpc-rereview-R3",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:38:50.612Z",
+        "reviewed_sha": "4610fb7932719b257d6993713be2a0f0b073f54b",
+        "evidence": "Statement (H3(q), (2,1) and both 1-dim characters, every braid word) matches c_equals_bar_H3 (c-equals-bar-iff-all-1dim.lean:172-181): Hecke quadratic/braid/inverse for gen, trace(eval q qi (conj w)) = trace(eval qi q w) via intertwiner P=diag(1,q^2) (P_eval_conj, P_mul_P), char1 identities for sigma->q and sigma->-qi. Over CommRing with q*qi=1, ring-first. Classification and general-n Tits extension are in remarks marked not formalised/cited. Narrative proof opens with the mechanism (conjugation by fixed P, traces invariant).",
+        "notes": "Minor: char1_quadratic (1-dim reps satisfy the Hecke quadratic) is not a conjunct of c_equals_bar_H3; could be added."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -5367,6 +5404,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-21T13:18:37.000Z",
+  "updated_at": "2026-12-08T00:38:50.612Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

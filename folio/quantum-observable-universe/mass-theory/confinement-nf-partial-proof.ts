@@ -34,6 +34,11 @@ export default proposition({
   ],
   proofs: ["prf:confinement-nf-partial-proof"],
   cites: ["schrijver1986theory", "macdonald1995"],
+  provedIn: {
+    cite: "schrijver1986theory",
+    locator:
+      "Ch. 7, §7.2 (finite-dimensional LP strong duality, giving T_3), §7.4 (complementary slackness) and §7.9 (Goldman–Tucker strict complementarity, giving T_1)",
+  },
   lean: { ref: "qou:QOU.BraidKnot.ConfinementNFPartial.theorem_3_strong_duality" },
   tags: [
     "lp-duality",
@@ -50,6 +55,11 @@ export default proposition({
     status: "verified",
   },
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-09",
+      body: "Finite-dimensional LP strong duality ($T_3$), complementary slackness, and Goldman–Tucker strict complementarity ($T_1$) are cited (`provedIn`) to Schrijver Ch. 7 (§7.2, §7.4, §7.9), while $T_2$ is stated explicitly as a conditional reduction to Sub-lemma 2.1 (`|Δ_resid| ≤ duality_gap` plus `duality_gap = 0 ⇒ Δ_resid = 0`, verified in `ConfinementNFPartial`).",
+    },
     { kind: "status", date: "2026-12-01", body: "Status unchanged. Removed `conj:crystal-graph-realization` from uses: T1 and T3 are LP duality and T2 is proved as a reduction to Sub-lemma 2.1; the conjecture is cited only for the operator-valued strengthening of Sub-lemma 2.1, which the proof does not use." },
     { kind: "note", date: "2026-12-07", body: "Stale wording corrected on the owner's card of 2026-12-07 (\"Do all of these\"). The two status notes below said the Lean side of $T_1$ and $T_3$ was \"currently `sorry`-stubs against an LP-duality library; routine integration with Mathlib's LP infrastructure once it lands\" and that it remained \"routine integration with Mathlib's LP-duality library — three `sorry`s in `confinement-nf-partial-proof.lean`\". The Lean file has no `sorry` (it consumes `HasFiniteLPDuality`, per the note of 2026-11-20), and since 2026-12-07 (bean `qou-k7ra` item 7) it uses the library LP objects." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): — Lean side now consumes the `HasFiniteLPDuality` class instance rather than carrying a free-standing `sorry`." },

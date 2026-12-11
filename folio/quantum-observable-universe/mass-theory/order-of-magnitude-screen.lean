@@ -138,18 +138,17 @@ theorem screen_prod_one {ι : Type*} (s : Finset ι) (r f : ι → K)
     (hr : ∀ i ∈ s, 0 ≤ r i) (hf : ∀ i ∈ s, 0 ≤ f i)
     (h : ∀ i ∈ s, Screen (r i) 1 (f i)) :
     Screen (∏ i ∈ s, r i) 1 (∏ i ∈ s, f i) := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => simpa using screen_refl (le_refl (1 : K)) zero_le_one
-  | insert j s hj ih =>
-    rw [Finset.prod_insert hj, Finset.prod_insert hj]
-    have ih' := ih (fun i hi => hr i (Finset.mem_insert_of_mem hi))
-      (fun i hi => hf i (Finset.mem_insert_of_mem hi))
-      (fun i hi => h i (Finset.mem_insert_of_mem hi))
+  | cons j s hj ih =>
+    rw [Finset.prod_cons, Finset.prod_cons]
+    have ih' := ih (fun i hi => hr i (Finset.mem_cons_of_mem hi))
+      (fun i hi => hf i (Finset.mem_cons_of_mem hi))
+      (fun i hi => h i (Finset.mem_cons_of_mem hi))
     have := screen_mul
-      zero_le_one (hf j (Finset.mem_insert_self j s)) zero_le_one
-      (Finset.prod_nonneg fun i hi => hf i (Finset.mem_insert_of_mem hi))
-      (h j (Finset.mem_insert_self j s)) ih'
+      zero_le_one (hf j (Finset.mem_cons_self j s)) zero_le_one
+      (Finset.prod_nonneg fun i hi => hf i (Finset.mem_cons_of_mem hi))
+      (h j (Finset.mem_cons_self j s)) ih'
     simpa using this
 
 /-! ## §3 Conditional rejection soundness -/

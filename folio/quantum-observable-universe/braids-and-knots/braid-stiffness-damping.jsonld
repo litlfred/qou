@@ -35,7 +35,7 @@
     "temperley-lieb",
     "classical-formula"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidMechanics.fusion_stiffness",
+  "leanRef": "qou:QOU.BraidsAndKnots.BraidMechanics.braid_stiffness_damping",
   "text": "braid-stiffness-damping.md",
   "provenance": "authored"
 }

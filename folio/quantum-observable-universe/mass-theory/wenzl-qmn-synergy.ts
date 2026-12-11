@@ -8,7 +8,7 @@ export default proposition({
   title:
     "Wenzl-bridge + q-Murnaghan-Nakayama synergy: the character expansion of $\\mathrm{tr}_M$",
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.markov_trace_via_wenzl_qmn",
+    ref: "qou:QOU.MassTheory.Backing.WenzlQmnSynergy.markov_trace_character_expansion",
     validation: "not_checked",
   },
   uses: ["prop:y-lambda-recipe-from-partition"],

@@ -1,0 +1,27 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "796d2ad3d5af",
+          "ts": "2d3c8fac91e5",
+          "lean": "c5ff51c85f9f",
+          "lean_statement": "0424421415dc"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bring-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:35:44.313Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "disagree: lean.ref hopf_trace_h1_reversing (BringReflectionParity.lean:186) is decide on literal vectors for the H1 sentence only; 'the full isometry group is S_5 x <c>, of order 240' (.md:1) is not formalised.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:35:44.313Z"
+}

@@ -613,8 +613,9 @@ theorem v3_bond_deficit_proton_enclosure {K : Type*} [CommRing K] [LinearOrder K
   nlinarith [mul_le_mul_of_nonneg_left hL hE.le, mul_lt_mul_of_pos_left hexc_cap hE]
 
 /-- **Master Package (`lightNuclei_v3_bond_deficit_package`, `qou-7g4i`):**
-Collects the `[CommRing R]` generic-`(z, h)` `V³` trace evaluations, the convention-D cleared
-identities, and the unconditional closed form of `1 - r₂`. The `0.0021 · E` single-bond cap at
+Collects the `[CommRing R]` generic-`(z, h)` `V³` trace evaluations and their value `1` on the
+one-row locus, the convention-D quadratic defect and cleared identities, the unconditional closed
+form of `1 - r₂`, and its `h⁴, h⁶` jet (`v3_bond_deficit_h4_h6_jet`). The `0.0021 · E` single-bond cap at
 the input `q₀` is an evaluation, not part of the package (owner card 2026-12-07: theorems stay
 symbolic in `q`; see `v3_bond_deficit_proton_enclosure`, kept only as that evaluation). -/
 theorem lightNuclei_v3_bond_deficit_package.{u} :
@@ -622,8 +623,11 @@ theorem lightNuclei_v3_bond_deficit_package.{u} :
       trV3Core z h = 1 + h ^ 4 * (z ^ 2 - h * z - 1) ∧
       trV3TwoBond z h = 1 + h ^ 4 * (2 + h ^ 2) * (z ^ 2 - h * z - 1) ∧
       trV3Core z h - trV3TwoBond z h = -h ^ 4 * (1 + h ^ 2) * (z ^ 2 - h * z - 1)) ∧
+    (∀ {R : Type u} [CommRing R] (z h : R),
+      z ^ 2 - h * z - 1 = 0 → trV3Core z h = 1 ∧ trV3TwoBond z h = 1) ∧
     (∀ {R : Type u} [CommRing R] (q qi z h : R),
       q * qi = 1 → z * (q ^ 2 + 1) = q ^ 3 → h = q - qi →
+      (h ^ 2 + 4) * (z ^ 2 - h * z - 1) = -(3 + h ^ 2) ∧
       (h ^ 2 + 4) * trV3Core z h = 4 + h ^ 2 - 3 * h ^ 4 - h ^ 6 ∧
       (h ^ 2 + 4) * trV3TwoBond z h = 4 + h ^ 2 - 6 * h ^ 4 - 5 * h ^ 6 - h ^ 8 ∧
       (h ^ 2 + 4) * (trV3Core z h - trV3TwoBond z h) = h ^ 4 * (1 + h ^ 2) * (3 + h ^ 2)) ∧
@@ -633,15 +637,25 @@ theorem lightNuclei_v3_bond_deficit_package.{u} :
         (q - Ring.inverse q) ^ 6) →
       1 - trV3TwoBond (q ^ 3 * Ring.inverse (q ^ 2 + 1)) (q - Ring.inverse q) *
             Ring.inverse (trV3Core (q ^ 3 * Ring.inverse (q ^ 2 + 1)) (q - Ring.inverse q)) =
-        v3BondDeficit (q - Ring.inverse q)) := by
-  refine ⟨?_, ?_, ?_⟩
+        v3BondDeficit (q - Ring.inverse q)) ∧
+    (∀ {F : Type u} [CommRing F] (h : F),
+      IsUnit (4 : F) → IsUnit (4 + h ^ 2 - 3 * h ^ 4 - h ^ 6) →
+      h ^ 4 * (1 + h ^ 2) * (3 + h ^ 2) * Ring.inverse (4 + h ^ 2 - 3 * h ^ 4 - h ^ 6) -
+          (3 * Ring.inverse 4) * h ^ 4 =
+        h ^ 6 * (13 + 13 * h ^ 2 + 3 * h ^ 4) *
+          Ring.inverse (4 * (4 + h ^ 2 - 3 * h ^ 4 - h ^ 6))) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · intro R _ z h
     exact ⟨trV3Core_closed_form z h, trV3TwoBond_closed_form z h, trV3Core_sub_trV3TwoBond z h⟩
+  · intro R _ z h hz
+    exact trV3_vanishes_on_hecke_quadratic z h hz
   · intro R _ q qi z h hq hz hh
     obtain ⟨hc1, _, hc2, hc3, _⟩ := v3BondDeficit_convD_commRing q qi z h hq hz hh
-    exact ⟨hc1, hc2, hc3⟩
+    exact ⟨convD_hecke_quadratic_defect q qi z h hq hz hh, hc1, hc2, hc3⟩
   · intro F _ q hq hq2 hden
     exact v3_bond_deficit_closed_form_field q hq hq2 hden
+  · intro F _ h h4 hd
+    exact v3_bond_deficit_h4_h6_jet h h4 hd
 
 end ProtonEnclosureAndCap
 

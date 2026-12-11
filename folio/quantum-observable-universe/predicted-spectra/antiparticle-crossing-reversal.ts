@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:antiparticle-crossing-reversal",
-  lean: { ref: "qou:QOU.Torsion.AntiparticleMirror.antiparticle_crossing_reversal_of_words" },
+  lean: { ref: "qou:QOU.Torsion.AntiparticleMirror.antiparticle_crossing_reversal_items_1_3" },
   title: "Crossing reversal is the word part of the antiparticle",
   uses: ["def:knot-particle-generation", "def:coulomb-charge", "def:antiparticle", "def:crossing-energy", "def:electron-knot", "def:positron-knot", "rem:lepton-word-gauge-ledger"],
   tags: [

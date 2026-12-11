@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "Nonlinear estimates and uniqueness for the $q$-Navier--Stokes system",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-q-spectral-sobolev",
+    "papers/quantum-observable-universe/blocks/conj-q-spectral-sobolev",
     "papers/quantum-observable-universe/blocks/conj-q-ns-wellposedness"
   ],
   "tags": [
