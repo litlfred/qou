@@ -15,6 +15,7 @@
   "title": "Framing correction and the modulus in the single-level mass",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-categorical-mass-markov",
+    "papers/quantum-observable-universe/blocks/prop-categorical-mass-markov-framing-invariance",
     "papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-categorical-mass-markov",

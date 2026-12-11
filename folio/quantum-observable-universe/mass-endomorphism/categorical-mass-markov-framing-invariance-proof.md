@@ -1,0 +1,11 @@
+The braid group maps to the units of the Hecke algebra because the generators $\sigma_i$ are invertible, $\sigma_i^{-1} = \sigma_i - (q - q^{-1})$ by the quadratic relation, and they satisfy the braid and far-commutation relations that present $B_n$. Adding an inert strand to a braid is the tower inclusion $\iota$ in the algebra: both are homomorphisms, and they agree on generators.
+
+Conjugation changes neither the number of strands nor the writhe, since the writhe is a homomorphism to $\mathbb{Z}$, and $\int \rho(\gamma)\rho(\beta)\rho(\gamma)^{-1} = \int \rho(\beta)$ by cyclicity.
+
+A positive stabilisation $\beta \mapsto \beta\sigma_n$ raises $n$ and $w$ by one and multiplies the trace by $z$. The prefactor gains $(1+q^2)\,q^{-1}\cdot q^{-2} = (1+q^2)\,q^{-3}$, and $(1+q^2)\,q^{-3} z = 1$ is the defining equation of $z$.
+
+A negative stabilisation $\beta \mapsto \beta\sigma_n^{-1}$ raises $n$ by one and lowers $w$ by one. Writing $\sigma_n^{-1} = \sigma_n - (q - q^{-1})$ and using the Markov property together with $\int \iota(x) = \int x$, the trace is multiplied by $z_- = z - (q - q^{-1})$. Multiplying by $1 + q^2$ gives $q^3 - (q^3 - q^{-1}) = q^{-1}$, so $z_- = q^{-1}(1+q^2)^{-1}$. The prefactor gains $(1+q^2)\,q^{-1}\cdot q^{2} = (1+q^2)\,q$, which cancels $z_-$.
+
+Nothing here uses a model of the trace, only its four properties, so the argument runs over any commutative ring in which $q$ and $1+q^2$ are units. Over a field with $q$ not a root of unity, the Ocneanu-weighted trace of [the Markov-trace proposition](#prop:categorical-mass-markov) has these properties, and conversely any Markov trace with parameter $q^3/(q^2+1)$ agrees with it on every $H_n$, because a Markov trace is determined by its parameter (Theorem \ref{thm:jones-markov-trace}); the corrected values therefore agree too.
+
+In Lean (`BraidKnotOctonion/HeckeCarrierMarkovInvariance.lean`): the braid representation is `heckeBraidRep` with the tower square `heckeBraidRep_braidTower`; the negative peel scalar is `tr_peel_neg`; the three moves are `heckeJones_conj`, `heckeJones_peel`, `heckeJones_peel_neg`, bundled as `heckeJones_markov_invariant`; the specialisation to the trace of the proposition is `wtrace_markov_invariant`, and independence of the trace is `heckeJones_eq_wtrace`, through `eq_wtrace_of_markov`.

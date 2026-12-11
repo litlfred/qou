@@ -105,6 +105,8 @@ export default chapter({
         "categorical-mass-markov",
         "kz-connection-sl2",
         "categorical-mass-markov-proof",
+        "categorical-mass-markov-framing-invariance",
+        "categorical-mass-markov-framing-invariance-proof",
         "categorical-mass-markov-framing",
         "atomic-mass-gb-nf",
         "hecke-branching-trace-decomposition",
