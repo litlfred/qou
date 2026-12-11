@@ -283,7 +283,7 @@ theorem exp_neg_le_norm_canonicalProduct {a : ℕ → ℂ} (p : ℕ) {σ : ℝ}
         linarith
     _ = ∏ i ∈ Finset.range N, Real.exp (-(K * ‖z / a i‖ ^ σ)) := Real.exp_sum _ _
     _ ≤ ∏ i ∈ Finset.range N, ‖weierstrassFactor p (z / a i)‖ :=
-        Finset.prod_le_prod (fun i _ => (Real.exp_pos _).le)
+        Finset.prod_le_prod₀ (fun i _ => (Real.exp_pos _).le)
           (fun i _ => exp_neg_le_norm_weierstrassFactor_div p hσ0 hpσ hσp (ha i) hz (hsep i))
     _ = ‖∏ i ∈ Finset.range N, weierstrassFactor p (z / a i)‖ := (norm_prod _ _).symm
 

@@ -4,6 +4,10 @@ Copyright (c) 2026 litlfred. All rights reserved.
 import BraidKnotOctonion.OS.Monoidal
 import BraidKnotOctonion.SkeinDatum
 
+-- Lean v4.35 port: `obj`/word-level structural recursion is unfolded at default transparency in
+-- these proofs (as it was before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `QOU.OrientedSkein.OS.Datum` — the universal oriented skein datum
 
