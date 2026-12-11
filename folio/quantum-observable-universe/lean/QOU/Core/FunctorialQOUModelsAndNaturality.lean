@@ -493,24 +493,19 @@ strong monoidal unit isomorphism `εIso M.transcribe : 𝟙_ D ≅ M.transcribe.
 `M.unitEndEquiv.symm : End(𝟙_ D) ≃+* R`. -/
 def closedEval : End (𝟙_ M.base.C) →* R where
   toFun e :=
-    M.unitEndEquiv.symm
+    M.unitEndEquiv.symm (End.of
       ((Functor.Monoidal.εIso M.transcribe).hom ≫
-        M.transcribe.map e ≫
-        (Functor.Monoidal.εIso M.transcribe).inv)
+        M.transcribe.map e.asHom ≫
+        (Functor.Monoidal.εIso M.transcribe).inv))
   map_one' := by
-    change M.unitEndEquiv.symm (_ ≫ M.transcribe.map (𝟙 (𝟙_ M.base.C)) ≫ _) = 1
-    rw [M.transcribe.map_id, Category.id_comp, Iso.hom_inv_id]
+    rw [End.one_asHom, M.transcribe.map_id, Category.id_comp, Iso.hom_inv_id]
     exact M.unitEndEquiv.symm.map_one
   map_mul' e₁ e₂ := by
     -- In `CategoryTheory.End`, `e₁ * e₂` is `e₂ ≫ e₁`!
-    change M.unitEndEquiv.symm (_ ≫ M.transcribe.map (e₂ ≫ e₁) ≫ _) =
-      M.unitEndEquiv.symm _ * M.unitEndEquiv.symm _
     rw [← M.unitEndEquiv.symm.map_mul]
     congr 1
-    change _ ≫ M.transcribe.map (e₂ ≫ e₁) ≫ _ =
-      (_ ≫ M.transcribe.map e₂ ≫ _) ≫ (_ ≫ M.transcribe.map e₁ ≫ _)
-    rw [M.transcribe.map_comp]
-    simp only [Category.assoc, Iso.inv_hom_id_assoc]
+    ext1
+    simp only [End.mul_asHom, M.transcribe.map_comp, Category.assoc, Iso.inv_hom_id_assoc]
 
 /-- Transcribed `R`-module Haar flat map
 `τ(ev_A)^♭ : F(A_R) →ₗ[R] (F(A_R) →ₗ[R] 𝟙_ (ModuleCat R))`. -/

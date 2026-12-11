@@ -205,7 +205,7 @@ noncomputable def jimboThree (u : R) (hu : u * (qp q 1 ^ 3 + qp q 1 + qp q (-1))
       rw [casimirVVV_eq, reflSum_eq_Slit]
       simp only [map_add, map_mul, aeval_C, aeval_X, Algebra.algebraMap_eq_smul_one,
         smul_mul_assoc, one_mul]
-      rw [add_smul, MulAction.mul_smul]
+      rw [add_smul, mul_smul]
     rw [hC, spectralElement, Fin.sum_univ_two]
     simp only [Fin.val_zero, Fin.val_one, ← map_smul, ← map_add]
     congr 1

@@ -55,7 +55,7 @@ theorem alt_card : ∀ i, (alt i).card = 12 := by decide
 theorem stab_conj (g h : Perm (Fin 5)) (i : Fin 5) :
     h ∈ stab i ↔ g * h * g⁻¹ ∈ stab (g i) := by
   simp only [stab, Finset.mem_filter, Finset.mem_univ, true_and, Perm.mul_apply,
-    Perm.inv_apply_self]
+    Perm.inv_def, Equiv.symm_apply_apply]
   exact ⟨fun h1 => by rw [h1], fun h1 => g.injective h1⟩
 
 theorem sign_conj (g h : Perm (Fin 5)) : Perm.sign (g * h * g⁻¹) = Perm.sign h := by

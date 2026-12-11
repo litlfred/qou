@@ -126,7 +126,7 @@ theorem pow_smul_rho21_eq_qRho21 (q : Rˣ) (w : Braid3Word) :
       simp only [List.length_cons, pow_succ', rho21, qRho21]
       calc ((q : R) * (q : R) ^ gs.length) • (gen21 q g * rho21 q gs)
           = ((q : R) • gen21 q g) * (((q : R) ^ gs.length) • rho21 q gs) := by
-              rw [MulAction.mul_smul, Matrix.smul_mul, Matrix.mul_smul]
+              rw [mul_smul, Matrix.smul_mul, Matrix.mul_smul]
         _ = qGen21 (q : R) g * qRho21 (q : R) gs := by
               rw [smul_gen21_eq_qGen21, ih]
 
@@ -200,7 +200,7 @@ theorem pow_two_len_trace_strain21 (q : Rˣ) (w : Braid3Word) :
         = ((q : R) ^ w.length * (q : R) ^ w.length) • (rho21 q w.reverse * rho21 q w) := by
             rw [two_mul, pow_add]
       _ = ((q : R) ^ w.length) • (((q : R) ^ w.length) • (rho21 q w.reverse * rho21 q w)) :=
-            MulAction.mul_smul _ _ _
+            mul_smul _ _ _
       _ = (((q : R) ^ w.length) • rho21 q w.reverse) * (((q : R) ^ w.length) • rho21 q w) := by
             rw [← Matrix.mul_smul, ← Matrix.smul_mul]
       _ = qRho21 (q : R) w.reverse * qRho21 (q : R) w := by rw [h1, h2]
@@ -294,7 +294,7 @@ theorem strain21_eBraid_eq_one_and_trace_two (q : Rˣ) :
       calc ((q : R) ^ 6) • (rho21 q eBraid * rho21 q eBraid)
           = (((q : R) ^ 3) • rho21 q eBraid) * (((q : R) ^ 3) • rho21 q eBraid) := by
               have h6 : (q : R) ^ 6 = (q : R) ^ 3 * (q : R) ^ 3 := by ring
-              rw [h6, MulAction.mul_smul, ← Matrix.mul_smul, ← Matrix.smul_mul]
+              rw [h6, mul_smul, ← Matrix.mul_smul, ← Matrix.smul_mul]
         _ = qRho21 (q : R) eBraid * qRho21 (q : R) eBraid := by rw [hp]
         _ = ((q : R) ^ 6) • (1 : Matrix (Fin 2) (Fin 2) R) := by
               ext i j
@@ -306,11 +306,11 @@ theorem strain21_eBraid_eq_one_and_trace_two (q : Rˣ) :
         = (1 : R) • strain21 q eBraid := (one_smul _ _).symm
       _ = ((((q⁻¹ : Rˣ) : R)) ^ 6 * (q : R) ^ 6) • strain21 q eBraid := by rw [hqp6]
       _ = (((q⁻¹ : Rˣ) : R)) ^ 6 • (((q : R) ^ 6) • strain21 q eBraid) :=
-            MulAction.mul_smul _ _ _
+            mul_smul _ _ _
       _ = (((q⁻¹ : Rˣ) : R)) ^ 6 • (((q : R) ^ 6) • (1 : Matrix (Fin 2) (Fin 2) R)) := by
             rw [hscaled]
       _ = ((((q⁻¹ : Rˣ) : R)) ^ 6 * (q : R) ^ 6) • (1 : Matrix (Fin 2) (Fin 2) R) :=
-            (MulAction.mul_smul _ _ _).symm
+            (mul_smul _ _ _).symm
       _ = 1 := by rw [hqp6, one_smul]
   refine ⟨rfl, h1, ?_⟩
   rw [h1]

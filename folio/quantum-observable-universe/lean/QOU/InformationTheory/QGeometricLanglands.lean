@@ -187,7 +187,7 @@ structure QHeckeOperator (M : Type u) where
 -- Ref: [frenkel2007] Frenkel, "Lectures on the Langlands Program and Conformal Field Theory," arXiv:hep-th/0512172
 structure QHeckeEigensheaf (M : Type u) where
   /-- The q-Hecke operator data. -/
-  heckeOp : QHeckeOperator.{u, y} M
+  heckeOp : QHeckeOperator.{u} M
   /-- The eigenvalue q-local system. -/
   eigenvalue : QLocalSystem.{u, v} M
   /-- Tensor compatibility (encoded as the consistency condition on
@@ -309,7 +309,7 @@ class FibreFunctorRigidity (M : Type u) where
           `rem:fibre-functor-rigidity` -/
 -- Ref: [frenkel2007] Frenkel, "Lectures on the Langlands Program and Conformal Field Theory," arXiv:hep-th/0512172
 theorem q_hecke_eigenvalue {M : Type u} [inst : FibreFunctorRigidity.{u, v} M]
-    (es : QHeckeEigensheaf.{u, v, y} M) (es' : QHeckeEigensheaf.{u, v, y} M)
+    (es : QHeckeEigensheaf.{u, v} M) (es' : QHeckeEigensheaf.{u, v} M)
     (_h_op : es.heckeOp = es'.heckeOp)
     (h_sp : es.eigenvalue.sp = es'.eigenvalue.sp)
     (h_res : ∀ p, es.eigenvalue.holonomyResidue p =

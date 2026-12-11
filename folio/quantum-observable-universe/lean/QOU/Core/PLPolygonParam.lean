@@ -215,7 +215,7 @@ theorem param_rotate (t : ℝ) : param P.rotate t = param P (t + 1 / (P.n + 1)) 
     · have he : ((Fin.last P.n : Fin (P.n + 1)) : ℝ) = P.n := by simp
       rw [show (((Fin.last P.n : Fin (P.n + 1)) : ℝ) + u) / (P.n + 1) + 1 / (P.n + 1) =
           (((0 : Fin (P.n + 1)) : ℝ) + u) / (P.n + 1) + ((1 : ℤ) : ℝ) by
-            rw [he, Fin.val_zero, Nat.cast_zero, zero_add, Int.cast_one, div_add_div_same,
+            rw [he, Fin.val_zero, Nat.cast_zero, zero_add, Int.cast_one, ← add_div,
               div_add_one hN.ne']; congr 1; ring]
       have hlt : (((0 : Fin (P.n + 1)) : ℝ) + u) / (P.n + 1) < 1 := by
         rw [div_lt_one hN]; simp; linarith

@@ -57,7 +57,7 @@ theorem g2_mul_g2 : g2 k * g2 k = 1 := by
 abbrev T2 : Type _ := KZ2 k ⊗[k] KZ2 k
 
 /-- The kernel of multiplication `A ⊗ A → A`. -/
-def omegaIdeal : Ideal (T2 k) :=
+noncomputable def omegaIdeal : Ideal (T2 k) :=
   RingHom.ker (Algebra.TensorProduct.lmul' k : T2 k →ₐ[k] KZ2 k)
 
 /-- Universal differentials `Ω¹ᵤ(k[ℤ/2])`. -/
