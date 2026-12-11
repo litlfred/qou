@@ -27,7 +27,7 @@
     "colour",
     "quantum-group"
   ],
-  "leanRef": "qou:QOU.Braiding.JimboGl3Singlet.invariants_eq_line",
+  "leanRef": "qou:QOU.Braiding.JimboGl3Invariants.invariants_eq_line",
   "text": "colour-singlet-invariants.md",
   "provenance": "authored"
 }

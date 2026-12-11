@@ -18,10 +18,11 @@ seminormal-form input `τ(Y Y†) = Σ_λ y_λ ‖Y_λ‖²_F ≥ 0`):
 * `‖X‖² = S²` iff `X − S·1` lies in the null cone `{Y | τ(Y Y†) = 0}` of the
   form (uniqueness only up to that null cone; no non-degeneracy assumed).
 
-The hypotheses are discharged at `z = q³/(q²+1)` (ordered field, `q > 1`) in
-`QOU.SchurWeyl.SeminormalRep.t_beta_hypotheses_conventionD`
-(`BraidKnotOctonion/WtraceTwistedNullCone.lean`), which also identifies the null
-cone with the joint kernel of the blocks of shapes with at most two rows.
+The hypotheses hold at `z = q³/(q²+1)` over an ordered field for `q > 1`:
+`QOU.SchurWeyl.SeminormalRep.wtrace_dag` and `wtrace_mul_dag_nonneg`
+(`BraidKnotOctonion/WtraceTwistedPositivity.lean`). Not formalised: the
+identification of the null cone there with the blocks of shapes with three or
+more rows (bean qou-ifuw).
 
 -- Ref: [leitner2026] quantum-observable-universe/mass-theory/t-beta-markov-frobenius-collapse.md
 -/
