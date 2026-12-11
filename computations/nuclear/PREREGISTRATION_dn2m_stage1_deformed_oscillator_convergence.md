@@ -81,3 +81,12 @@ S1a minimum of `f` per point (both `κ`); S1b `e_min(N)` per corner; S1c `e₀(N
 ## 7. Literature
 
 Nilsson, Dan. Mat. Fys. Medd. 29 no. 16 (1955) (deformed oscillator, `l²` and `l·s`); Strutinsky, Nucl. Phys. A 95 (1967) 420, A 122 (1968) 1; Brack, Damgaard, Jensen, Pauli, Strutinsky, Wong, Rev. Mod. Phys. 44 (1972) 320 (curvature-correction orders, plateau condition, the need for a complete spectrum above λ̃); Bengtsson & Ragnarsson, Nucl. Phys. A 436 (1985) 14 (stretched coordinates, the `⟨l²⟩_N` subtraction, shell-dependent `μ_N` as prior art); Bohr & Mottelson vol. II (1975), §4-5 and App. 6A (equipotential/Bohr-shape correspondence, Bohr–Wheeler drop).
+
+## 8. Amendment A1 (2026-12-11, written before any stage-1 output was read; report-only)
+
+Prompted by the nuclear-constants audit thread: `D = 11/500` is a named choice, not derived. At `C = C_K(q₀)` the zero-FP magic chamber ∩ Mayer–Jensen cone allows `D ∈ (0.020137, 0.025560)`.
+
+- **Sensitivity, report only.** S1b, S1c and the S2 value `Δ(N)` at `N*` (or at `N_cap`) are also reported at `D = 0.020137` and `D = 0.025560`, the two ends of that interval. The verdict of §5 is decided at `D = 11/500` only, as written above. Nothing is selected from the sensitivity runs.
+- **Correction to §1.** `ρ²Y₂μ` and the `|Δl| ≤ 2` part of `ρ²Y₄₀` couple `ΔN = 0, ±2` only. The `|Δl| = 4` part of `ρ²Y₄₀` is not a ladder polynomial and couples every `ΔN` of equal parity. All of it is kept, inside `N ≤ N_max`, as §1 already requires ("nothing is projected").
+- **Precision bound (§1).** `‖H‖₂` in the backward-stable term is the largest eigenvalue modulus of the block, not its Frobenius norm.
+- **Smoke test.** The producer was run once at `N_cap = 16` to check that it executes. That run is not a stage-1 result and its numbers are not used.
