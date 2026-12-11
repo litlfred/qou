@@ -1200,6 +1200,7 @@ import QOU.Core.RileyPoincareWords
 import QOU.Core.RingInverse
 import QOU.Core.RingMassLinkingThreeStrand
 import QOU.Core.RothArithmetic
+import QOU.Core.RydbergBindingShape
 import QOU.Core.SDPStrongDuality
 import QOU.Core.SchurWeylCasimirContent
 import QOU.Core.SegmentCollisionDatumAlgebra
@@ -3243,6 +3244,7 @@ import QOU.Transcendental.MathlibExt.TaylorRemainder
 import QOU.Transcendental.MathlibExt.TrapezoidRule
 import QOU.Transcendental.MathlibExt.VanDerPutReversatPureModules
 import QOU.Transcendental.MathlibExt.WeierstrassFactorEstimate
+import QOU.Transcendental.Molecular.RydbergBindingCurve
 import QOU.Transcendental.Nuclear.AfreeThetaConstraintReal
 import QOU.Transcendental.Nuclear.ArgUPhaseBranchSelection
 import QOU.Transcendental.Nuclear.BarEvenForcesStationarity
