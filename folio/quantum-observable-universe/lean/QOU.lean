@@ -2127,6 +2127,7 @@ import QOU.Nuclear.RadialStarSelfConsistentQAlphaAndProlateWkb
 import QOU.Nuclear.RadicalPairingIsSignRep
 import QOU.Nuclear.RationalCoeffRecurrence
 import QOU.Nuclear.ReadingThreeCapParity
+import QOU.Nuclear.CupCapCycleTerm
 import QOU.Nuclear.ReadingThreeTraceFloor
 import QOU.Nuclear.ReadingsExchangeSignNoGo
 import QOU.Nuclear.ReebTensorSpinOrbitReading
