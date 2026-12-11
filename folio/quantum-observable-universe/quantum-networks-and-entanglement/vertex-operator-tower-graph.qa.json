@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6d5ec9450313",
+          "ts": "80bb28439787",
+          "lean": "e45577f89e42",
+          "lean_statement": "b9eb26140756"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:b7-m2-session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T19:11:02.475Z",
+        "reviewed_sha": "2a4ad38a7c111c33db28f2c2f24adf497a5a893d",
+        "evidence": "Statement: E_n(e_mu alpha^-1) = (sum_lambda y_lambda/y_mu Delta^-1) e_mu under End-blocks (matrix units), trace-compatible bimodule E_n, Markov block values. Lean: VertexOperatorTowerStar.star_formula gives (sum Delta^-1 w) e; edge_weight_exists (BlockCentreScalar, from Algebra.BlockCentre.blockCentreScalar_of_endBlock/_of_wedderburn) gives E(e f)=w e; edge_weight_mul_markov gives w y_mu = y_lambda, i.e. the ratio when y_mu is a unit; pivot_on_block derives the commuting/eigen hypotheses from alpha=a+bJ. Same hypotheses, same conclusion; the narrative proof (prf block) walks the same three steps.",
+        "notes": "Division y_lambda/y_mu in the narrative is read as w*y_mu=y_lambda in Lean (ring-first)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T19:11:02.475Z"
+}
