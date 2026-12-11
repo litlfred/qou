@@ -20,3 +20,9 @@ With no winner, `arm_combined_winners` = arm_4 plus nothing. By §2 that is **id
 ## Card question
 
 *Promote the combined arm to production?* It is arm_4 itself, so there is nothing to promote. The useful next step is the C1 follow-up: a new preregistration with `N_max` chosen by an a-priori convergence rule. C1 is the only component whose target band improved.
+
+## Update 2026-12-11: C1′ and closure
+
+- **C1′, #13426** (`PREREGISTRATION_c1prime_nmax_convergence.md`): `N_max` was raised from 13 under an a-priori rule (< 1 keV, cap 24). Refutation (a) fired. The first violation grew 36 → 271 → … → 449 keV per added shell and levelled off at about 0.45 MeV, always at (β₂, γ, β₄) = (0.35, 60°, 0.12), M = 70. C1′ does not win either. **The combined arm is still arm_4.**
+- **Mechanism.** Arm_4's `l²` centroid term (`D = 11/500`), together with a single-j deformation coupling growing like `(N + 3/2)`, keeps pulling low-K orbitals of every new shell to the Fermi level. The Strutinsky shell correction therefore does not converge in `N_max`.
+- **Owner card (2026-12-11, verbatim):** *"Close; bean for ΔN=2 mixing (Recommended)"*. qou-9t44 is closed as refuted. The convergent route is tracked in **qou-dn2m** (full deformed-oscillator diagonalisation with ΔN = 2 mixing), which is preregistered before any run and not started.
