@@ -38,8 +38,6 @@
       "properties": {
         "kind": {
           "enum": [
-            "lean-counterexample",
-            "failing-python-test",
             "math-citation"
           ]
         },

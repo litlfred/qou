@@ -1,21 +1,5 @@
 [
   {
-    "form": "lean-counterexample.yml",
-    "heading": "∀ Lean counterexample",
-    "explain": "A stated result is false or vacuous, shown by a Lean snippet that compiles against this repository.",
-    "word": "Lean counterexample",
-    "order": 22,
-    "prefill": { "declaration": "block" }
-  },
-  {
-    "form": "failing-python-test.yml",
-    "heading": "🐍 Failing Python test",
-    "explain": "A wrong number, precision loss or broken producer, shown by a minimal failing test.",
-    "word": "Failing Python test",
-    "order": 24,
-    "prefill": { "target": "block" }
-  },
-  {
     "form": "math-citation.yml",
     "heading": "📚 Pinpoint citation",
     "explain": "A published result that contradicts this section, already proves it, or is missing, with its exact theorem and page.",
