@@ -918,11 +918,11 @@ theorem bringAltF3_c5_s4_s3xs2_fixed_eq_zero :
     simp only [permActAltF3, LinearMap.coe_mk, AddHom.coe_mk, Submodule.coe_smul_of_tower,
       Pi.smul_apply, smul_eq_mul, hs01, hs23, permActStdF3, permVec, Equiv.swap_inv]
       at hv0 hv1 hv2 hv3 hv4
-    have z0 : v.1 0 = 0 := zmod3_neg_eq_self (by simpa using hv0)
-    have z1 : v.1 1 = 0 := zmod3_neg_eq_self (by simpa using hv1)
-    have z2 : v.1 2 = 0 := zmod3_neg_eq_self (by simpa using hv2)
-    have z3 : v.1 3 = 0 := zmod3_neg_eq_self (by simpa using hv3)
-    have z4 : v.1 4 = 0 := zmod3_neg_eq_self (by simpa using hv4)
+    have z0 : v.1 0 = 0 := zmod3_neg_eq_self (by simpa [Equiv.swap_apply_of_ne_of_ne] using hv0)
+    have z1 : v.1 1 = 0 := zmod3_neg_eq_self (by simpa [Equiv.swap_apply_of_ne_of_ne] using hv1)
+    have z2 : v.1 2 = 0 := zmod3_neg_eq_self (by simpa [Equiv.swap_apply_of_ne_of_ne] using hv2)
+    have z3 : v.1 3 = 0 := zmod3_neg_eq_self (by simpa [Equiv.swap_apply_of_ne_of_ne] using hv3)
+    have z4 : v.1 4 = 0 := zmod3_neg_eq_self (by simpa [Equiv.swap_apply_of_ne_of_ne] using hv4)
     apply Subtype.ext
     funext k
     fin_cases k <;> simp [z0, z1, z2, z3, z4]
@@ -939,11 +939,11 @@ theorem bringAltF3_c5_s4_s3xs2_fixed_eq_zero :
     simp only [permActAltF3, LinearMap.coe_mk, AddHom.coe_mk, Submodule.coe_smul_of_tower,
       Pi.smul_apply, smul_eq_mul, hs01, hs34, permActStdF3, permVec, Equiv.swap_inv]
       at hv0 hv1 hv2 hv3 hv4
-    have z0 : v.1 0 = 0 := zmod3_neg_eq_self (by simpa using hv0)
-    have z1 : v.1 1 = 0 := zmod3_neg_eq_self (by simpa using hv1)
-    have z2 : v.1 2 = 0 := zmod3_neg_eq_self (by simpa using hv2)
-    have z3 : v.1 3 = 0 := zmod3_neg_eq_self (by simpa using hv3)
-    have z4 : v.1 4 = 0 := zmod3_neg_eq_self (by simpa using hv4)
+    have z0 : v.1 0 = 0 := zmod3_neg_eq_self (by simpa [Equiv.swap_apply_of_ne_of_ne] using hv0)
+    have z1 : v.1 1 = 0 := zmod3_neg_eq_self (by simpa [Equiv.swap_apply_of_ne_of_ne] using hv1)
+    have z2 : v.1 2 = 0 := zmod3_neg_eq_self (by simpa [Equiv.swap_apply_of_ne_of_ne] using hv2)
+    have z3 : v.1 3 = 0 := zmod3_neg_eq_self (by simpa [Equiv.swap_apply_of_ne_of_ne] using hv3)
+    have z4 : v.1 4 = 0 := zmod3_neg_eq_self (by simpa [Equiv.swap_apply_of_ne_of_ne] using hv4)
     apply Subtype.ext
     funext k
     fin_cases k <;> simp [z0, z1, z2, z3, z4]
