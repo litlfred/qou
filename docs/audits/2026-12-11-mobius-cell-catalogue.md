@@ -111,6 +111,18 @@ Reading, by the theorems:
 
   Up to A = 4 all three agree, because every degree is at most 3 and every cap is 1. From there on, the most binding an admissible joint rule allows (R-min) falls 14–28 % short. Production's heavy-band accuracy therefore rests on a joint occupancy that the corpus's own Lean rules out, and the shortfall it hides is the same heavy deficit the M4 thread found (×1.53 needed per nucleon). Nothing is chosen or wired.
 
+## 8. Octahedra by Stokes average (owner "try", 16:24Z; preregistration Amendment 2)
+
+Stokes on simplices needs every octahedron split into four tetrahedra around one of its three diagonals. The O_h-invariant choice is the uniform average over the diagonals, which adds no constant. The sub-tetrahedra carry production's tetrahedron weight and its 2p2n label rule, with R-min joint occupancy (`octahedron_reading.py`):
+
+| Reading | mean abs. error | median abs. error | A 17–56 (median) | A 57–150 (median) | A 151+ (median) |
+|---|---|---|---|---|---|
+| production, geometric (inadmissible) | 10.87 % | 5.32 % | −10.72 % | −7.51 % | −1.21 % |
+| R-min | 23.68 % | 19.41 % | −28.99 % | −21.77 % | −14.68 % |
+| R-min + octahedra (O-prod) | 17.08 % | 12.35 % | −24.28 % | −15.49 % | −6.89 % |
+
+²⁰⁸Pb has 111 octahedra, adding 125.6 MeV. The octahedra close about half of the admissible heavy gap, so the cavities carry real binding once a cell fills them. This conflicts with the Wigner SU(4) quartet rule of qou-h1e0, under which every diagonal tetrahedron contains a same-coset pair and the octahedron weighs 0 (arm O-wig, identical to R-min). Which label rule a Stokes sub-tetrahedron obeys, charge (2p2n) or spin–isospin quartet, is the open question. The data cannot decide it without selecting by the miss. Nothing is chosen or wired.
+
 ## 6. What this does not do
 
 - Nothing is wired and no route is selected by residual.
