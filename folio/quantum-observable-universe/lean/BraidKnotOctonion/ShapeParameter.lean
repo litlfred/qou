@@ -2,6 +2,7 @@ import BraidKnotOctonion.GluingData
 import Mathlib.Data.Complex.Basic
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
@@ -69,10 +70,10 @@ theorem param_ne_zero : ∀ i, S.param i ≠ 0
 /-- **`z · z′ · z″ = −1`** — pure algebra, no positivity. -/
 theorem param_prod : S.param 0 * S.param 1 * S.param 2 = -1 := by
   simp only [param_zero, param_one, param_two]
-  have h0 := S.ne_zero
-  have h1 := S.one_sub_ne_zero
-  field_simp
-  ring
+  have e1 : S.z * S.z⁻¹ = 1 := mul_inv_cancel₀ S.ne_zero
+  have e2 : (1 - S.z) * (1 - S.z)⁻¹ = 1 := mul_inv_cancel₀ S.one_sub_ne_zero
+  simp only [one_div]
+  linear_combination (-1 : ℂ) * e2 + (-(1 - S.z)⁻¹) * e1
 
 /-- A shape is **flat** when it is real — the degenerate tetrahedron. -/
 def IsFlat : Prop := S.z.im = 0
