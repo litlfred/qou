@@ -78,7 +78,7 @@ branch of the inductive step. -/
 theorem seminormalParam_sq_of_one {K : Type*} [Field K] (q : K) (hq : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) :
     seminormalParam q 1 ^ 2 = q ^ (2 * (1 : ℤ)) := by
   rw [seminormalParam_one q hq (QOU.SchurWeyl.GenericParameter.sq_ne_one hq2)]
-  norm_num [← zpow_natCast]
+  rw [mul_one]; exact (zpow_ofNat q 2).symm
 
 theorem seminormalParam_sq_of_neg_one {K : Type*} [Field K] (q : K) (hq : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) :
     seminormalParam q (-1) ^ 2 = q ^ (2 * (-1 : ℤ)) := by
@@ -398,6 +398,7 @@ not merely unproved, it is **false**, so `0 < N` is not bookkeeping. -/
 
 open QOU.Mathlib (StandardYoungTableau)
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **Block eigenvalue of `Θ` on the irreducible `ρ_λ` — PROVED, for `0 < N`.**
 
 For every `λ ⊢ N` with `N ≥ 1` the seminormal representation `ρ_λ : H_{N-1}(q) →ₐ M_{d_λ}(ℝ)`

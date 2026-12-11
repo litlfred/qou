@@ -66,6 +66,7 @@ open Equiv (Perm)
 
 variable {k : Type} [Field k] [CharZero k]
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **The commutant computation at one tableau.** An equivariant endomorphism of `S^μ` scales the
 polytabloid `e_t`.
 
@@ -118,7 +119,7 @@ theorem endo_polytabloid_smul {μ : YoungDiagram} (t : Tableau μ)
           = Θ ((Equiv.Perm.sign (π : Perm (Fin (nOf μ))) : ℤ) •
               spechtRep (k := k) μ (π : Perm (Fin (nOf μ))) y) := by
       intro π
-      rw [map_zsmul, hΘeq]
+      rw [Θ.map_smul_of_tower, hΘeq]
     rw [Finset.sum_congr rfl (fun π _ => hterm π), ← map_sum, hsum, map_nsmul]
   -- but `κ_t` lands in the line `k·e_t` for every input.
   obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.mp
