@@ -29,7 +29,8 @@
     "q-logarithm",
     "log-squared-correction"
   ],
-  "leanRef": "qou:QOU.BraidKnot.QRogersAnalyticContinuation",
+  "leanRef": "qou:QOU.BraidKnot.QRogersGenuine.q_rogers_pentagon_archimedean",
   "text": "q-rogers-pentagon-archimedean.md",
+  "leanSource": "q-rogers-pentagon-archimedean.lean",
   "provenance": "authored"
 }

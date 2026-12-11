@@ -1,4 +1,5 @@
 import Mathlib.Tactic
+import Mathlib.Data.Matrix.Basic
 
 /-!
 # QOU.ArchimedeanUniverse.mi_sw_cartan_reduction
@@ -147,5 +148,90 @@ theorem mi_sw_cartan_reduction {R Ω : Type*} [CommRing R]
   · rw [eq_cartanEmbed_of_offdiag_zero ctx.A ctx.abelianised_plus
       ctx.abelianised_minus, ctx.cartan_local_form]
   · rw [ctx.cartan_local_form, ctx.sw_eq_local_form]
+
+/-! ## The lemma on genuine `𝔰𝔩₂`-valued forms (2026-12-11)
+
+`WeightDecomposedForm` above records the three components as free data. Here the connection
+form is the genuine object: an `𝔰𝔩₂`-valued `1`-form is a traceless `2 × 2` matrix of scalar
+`1`-forms, `A : Matrix (Fin 2) (Fin 2) Ω` with `A₀₀ + A₁₁ = 0`, where `Ω` is any module of scalar
+`1`-forms over a commutative ring `R` (`R = ℂ` and `Ω` the holomorphic or smooth `1`-forms on
+`𝒮_c` is the intended instance). The tensor `ω ⊗ X` of a form and a matrix is the matrix with
+entries `X i j • ω`.
+
+* `sl2_weight_decomposition` (item 2): every traceless `A` is
+  `A⁰ ⊗ H + A⁺ ⊗ E₊ + A⁻ ⊗ E₋` with `A⁰ = A₀₀`, `A⁺ = A₀₁`, `A⁻ = A₁₀`;
+  `sl2_weight_decomposition_unique`: the coefficients are unique.
+* `lambdaSW X dz := X • dz` is the Seiberg–Witten differential on the chosen sheet, a definition.
+* `mi_sw_cartan_reduction_sl2` (item 3): if the off-diagonal components vanish and the Cartan
+  component is `X • dz`, then `A = λ_SW ⊗ H` and `A⁰ = λ_SW`.
+
+Not formalised: item 1, that every principal `SU(2)`-bundle over `S² ≅ ℙ¹(ℂ)` is trivial
+(`π₁(SU(2)) = 0` classifies bundles over `S²` by clutching); Mathlib has no classification of
+principal bundles. The `1`-form `A|_{𝒮_c}` is therefore taken in a trivialisation. -/
+
+section SL2Forms
+
+variable {R Ω : Type*} [CommRing R] [AddCommGroup Ω] [Module R Ω]
+
+/-- The Cartan generator `H = diag(1, −1)`. -/
+def sl2H : Matrix (Fin 2) (Fin 2) R := !![1, 0; 0, -1]
+/-- The raising generator `E₊`. -/
+def sl2E : Matrix (Fin 2) (Fin 2) R := !![0, 1; 0, 0]
+/-- The lowering generator `E₋`. -/
+def sl2F : Matrix (Fin 2) (Fin 2) R := !![0, 0; 1, 0]
+
+/-- `ω ⊗ X`: a scalar `1`-form times a `2 × 2` matrix, as a matrix of `1`-forms. -/
+def formTensor (ω : Ω) (X : Matrix (Fin 2) (Fin 2) R) : Matrix (Fin 2) (Fin 2) Ω :=
+  fun i j => X i j • ω
+
+/-- An `𝔰𝔩₂`-valued `1`-form: a traceless matrix of `1`-forms. -/
+def IsSl2Form (A : Matrix (Fin 2) (Fin 2) Ω) : Prop := A 0 0 + A 1 1 = 0
+
+/-- **Item 2 (weight-space decomposition).** -/
+theorem sl2_weight_decomposition (A : Matrix (Fin 2) (Fin 2) Ω) (hA : IsSl2Form A) :
+    A = formTensor (A 0 0) (sl2H (R := R))
+      + formTensor (A 0 1) (sl2E (R := R))
+      + formTensor (A 1 0) (sl2F (R := R)) := by
+  have h11 : A 1 1 = -A 0 0 := eq_neg_of_add_eq_zero_right hA
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [formTensor, sl2H, sl2E, sl2F, h11]
+
+/-- **Item 2, uniqueness**: the coefficients of `H, E₊, E₋` are determined by the form. -/
+theorem sl2_weight_decomposition_unique (a b c a' b' c' : Ω)
+    (h : formTensor a (sl2H (R := R)) + formTensor b (sl2E (R := R)) + formTensor c (sl2F (R := R))
+      = formTensor a' (sl2H (R := R)) + formTensor b' (sl2E (R := R))
+        + formTensor c' (sl2F (R := R))) :
+    a = a' ∧ b = b' ∧ c = c' := by
+  have h00 := congrFun (congrFun h 0) 0
+  have h01 := congrFun (congrFun h 0) 1
+  have h10 := congrFun (congrFun h 1) 0
+  simp [formTensor, sl2H, sl2E, sl2F] at h00 h01 h10
+  exact ⟨h00, h01, h10⟩
+
+/-- The decomposition always produces an `𝔰𝔩₂`-valued form. -/
+theorem isSl2Form_decomposition (a b c : Ω) :
+    IsSl2Form (formTensor a (sl2H (R := R)) + formTensor b (sl2E (R := R))
+      + formTensor c (sl2F (R := R))) := by
+  simp [IsSl2Form, formTensor, sl2H, sl2E, sl2F]
+
+/-- **The Seiberg–Witten differential** on the chosen sheet of the spectral curve:
+`λ_SW = X dz`, with `X` the Higgs-field eigenvalue on that sheet. -/
+def lambdaSW (X : R) (dz : Ω) : Ω := X • dz
+
+/-- **`lem:mi-sw-abelianisation-cartan`, items 2–3, on `𝔰𝔩₂`-valued forms.** In the
+trivialising gauge, if the off-diagonal components vanish (`A⁺ = A⁻ = 0`) and the Cartan
+component is the Higgs eigenvalue form `X dz`, the connection form is the Cartan embedding
+`λ_SW ⊗ H` and its Cartan component is `λ_SW`. -/
+theorem mi_sw_cartan_reduction_sl2 (A : Matrix (Fin 2) (Fin 2) Ω) (hA : IsSl2Form A)
+    (X : R) (dz : Ω) (hplus : A 0 1 = 0) (hminus : A 1 0 = 0) (hcartan : A 0 0 = X • dz) :
+    A = formTensor (lambdaSW X dz) (sl2H (R := R)) ∧
+      A 0 0 = lambdaSW X dz := by
+  refine ⟨?_, hcartan⟩
+  rw [sl2_weight_decomposition (R := R) A hA, hplus, hminus, hcartan]
+  ext i j
+  simp [formTensor, lambdaSW]
+
+end SL2Forms
 
 end QOU.ArchimedeanUniverse

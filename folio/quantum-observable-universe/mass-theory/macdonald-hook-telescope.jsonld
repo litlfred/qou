@@ -35,7 +35,7 @@
     "kostka-frobenius",
     "crystal-basis-shortcut"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.macdonald_hook_telescope",
+  "leanRef": "qou:QOU.BraidsAndKnots.MacdonaldGenuine.macdonald_hook_telescope_genuine",
   "text": "macdonald-hook-telescope.md",
   "leanSource": "macdonald-hook-telescope.lean",
   "provenance": "authored"

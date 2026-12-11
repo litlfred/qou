@@ -25,7 +25,7 @@ $$
 Z_n\big|_{X = Q^r} = \sum_{\mu \vdash n} f^\mu s_{\mu, Q^r}(Q) = \bigl(1 + Q + \cdots + Q^{r-1}\bigr)^n = \Bigl(\frac{1 - Q^r}{1 - Q}\Bigr)^n .
 $$
 
-**Step 4: from integer levels to all $X$.** Treat $Q$ as an indeterminate and work over the field $\mathbb{Q}(Q)$. Both $Z_n = \sum_\mu f^\mu s_{\mu, X}(Q)$ and $\bigl((1 - X)/(1 - Q)\bigr)^n$ are polynomials in $X$ of degree at most $n$ with coefficients in $\mathbb{Q}(Q)$, since each $s_{\mu, X}(Q)$ has exactly $n$ factors linear in $X$. By Step 3 they agree at $X = Q^r$ for every $r \ge 1$, and these values are pairwise distinct because $Q$ is transcendental. A polynomial of degree at most $n$ with infinitely many roots is zero, so
+**Step 4: from integer levels to all $X$.** Work over a commutative ring without zero divisors in which $Q$ is a unit and not a root of unity; the field $\mathbb{Q}(Q)$ with $Q$ an indeterminate is the basic example. Both $Z_n = \sum_\mu f^\mu s_{\mu, X}(Q)$ and $\bigl((1 - X)/(1 - Q)\bigr)^n$ are polynomials in $X$, since each $s_{\mu, X}(Q)$ is a constant times $n$ factors linear in $X$. By Step 3 they agree at $X = Q^r$ for every $r \ge 1$. These values are pairwise distinct: $Q^a = Q^b$ with $a < b$ would give $Q^{b-a} = 1$ after cancelling the unit $Q^a$. A nonzero polynomial over such a ring has only finitely many roots, so the difference of the two sides is zero, and
 
 $$
 Z_n = \Bigl(\frac{1 - X}{1 - Q}\Bigr)^n

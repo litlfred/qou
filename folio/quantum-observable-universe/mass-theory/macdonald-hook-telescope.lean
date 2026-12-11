@@ -37,6 +37,11 @@
 
 import Mathlib.Algebra.Ring.Units
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Algebra.Polynomial.Roots
+import Mathlib.Combinatorics.Young.YoungDiagram
+import HeckeTemperleyLieb.Mathlib.StandardYoungTableau
+import MathlibExt.LRSymmetry.Branching
 
 namespace QOU.BraidsAndKnots
 
@@ -202,5 +207,159 @@ theorem y_lambda_closed_form_via_telescope
     with maximum absolute deviation `≈ 2.5 · 10⁻⁵¹`. -/
 theorem macdonald_hook_telescope_witness_scope :
     1 + 1 + 2 + 3 + 5 + 7 + 11 = 30 := by decide
+
+
+/-! ## Genuine objects (owner ruling 2026-12-11, formalise now)
+
+The declarations above carry `Z_n` as an opaque symbol with value `0`, which makes them vacuous.
+This section defines `Z_n` from the partitions of `n`, the standard-tableau counts, the contents
+and the hook lengths, as a polynomial in the level variable `X` over a commutative domain `K`
+with `Q` a unit. It proves:
+
+* Step 1: the level relation forces `X = Q^r` (`wenzl_level_eq_pow`);
+* Step 4: if the telescope holds at the integer levels `X = Q^r`, `r ≥ 1`, it holds as an
+  identity of polynomials in `X` (`macdonald_hook_telescope_of_integer_levels`), provided `Q` is
+  not a root of unity;
+* Step 5: the single-product closed form for `y_λ` follows (`y_lambda_closed_form_genuine`).
+
+The integer-level identity (Steps 2–3: the hook-content formula for `s_μ(1, Q, …, Q^{r-1})` and
+`p_1^n = Σ_μ f^μ s_μ`) is a hypothesis; Mathlib has no Schur polynomials. -/
+
+namespace MacdonaldGenuine
+
+open Polynomial Finset
+
+/-- The `n × n` box, which contains every Young diagram with `n` cells. -/
+def box (n : ℕ) : YoungDiagram where
+  cells := range n ×ˢ range n
+  isLowerSet := by
+    intro a b hba hb
+    simp only [Finset.coe_product, Finset.coe_range, Set.mem_prod, Set.mem_Iio] at hb ⊢
+    exact ⟨lt_of_le_of_lt hba.1 hb.1, lt_of_le_of_lt hba.2 hb.2⟩
+
+/-- The partitions of `n`, as the Young diagrams with `n` cells inside the `n × n` box. -/
+noncomputable def shapes (n : ℕ) : Finset YoungDiagram :=
+  (LittlewoodRichardson.subdiagrams (box n)).filter (fun μ => μ.cells.card = n)
+
+/-- Hook length of the cell `(i, j)`: arm + leg + 1. -/
+def hookLength (μ : YoungDiagram) (c : ℕ × ℕ) : ℕ :=
+  (μ.rowLen c.1 - c.2 - 1) + (μ.colLen c.2 - c.1 - 1) + 1
+
+/-- Content `c(i, j) = j - i` of a cell. -/
+def cellContent (c : ℕ × ℕ) : ℤ := (c.2 : ℤ) - c.1
+
+/-- `n(μ) = Σ_{(i,j) ∈ μ} i`. -/
+def nStat (μ : YoungDiagram) : ℕ := ∑ c ∈ μ.cells, c.1
+
+variable {K : Type*} [CommRing K]
+
+/-- The hook product `Π_{x ∈ μ} (1 - Q^{h(x)})`. -/
+def hookProd (μ : YoungDiagram) (Q : K) : K := ∏ c ∈ μ.cells, (1 - Q ^ hookLength μ c)
+
+/-- The numerator `Q^{n(μ)} Π_{x ∈ μ} (1 - X Q^{c(x)})` of the Wenzl Schur element, a polynomial
+in the level variable `X`. -/
+noncomputable def schurNum (μ : YoungDiagram) (Q : Kˣ) : K[X] :=
+  C ((Q : K) ^ nStat μ) * ∏ c ∈ μ.cells, (1 - C (((Q ^ cellContent c : Kˣ)) : K) * X)
+
+/-- The Wenzl Schur element `s_{μ,X}(Q) = Q^{n(μ)} Π (1 - X Q^{c(x)}) / Π (1 - Q^{h(x)})`
+(the hook product is inverted with `Ring.inverse`; it is a unit whenever `Q` is not a root of
+unity of order `≤ n` in a field). -/
+noncomputable def schurElement (μ : YoungDiagram) (Q : Kˣ) : K[X] :=
+  C (Ring.inverse (hookProd μ (Q : K))) * schurNum μ Q
+
+/-- The Wenzl-bridge normalisation `Z_n = Σ_{μ ⊢ n} f^μ s_{μ,X}(Q)`. -/
+noncomputable def wenzlZ (n : ℕ) (Q : Kˣ) : K[X] :=
+  ∑ μ ∈ shapes n, C ((QOU.Mathlib.numStandardYoungTableaux μ : K)) * schurElement μ Q
+
+/-- The Jones–Markov coefficient `y_λ = s_{λ,X}(Q) / Z_n` at a value `x` of the level. -/
+noncomputable def yLambda (n : ℕ) (μ : YoungDiagram) (Q : Kˣ) (x : K) : K :=
+  (schurElement μ Q).eval x * Ring.inverse ((wenzlZ n Q).eval x)
+
+/-- **Step 1.** If the level `r` is fixed by `q z (1 - Q^r) = Q^r (1 - Q)` and `1 - Q^r` is a
+unit, then `1 - Q + q z = (1 - Q)/(1 - Q^r)` and `X = q z/(1 - Q + q z) = Q^r`, in the
+division-free form `Q^r (1 - Q + q z) = q z`. -/
+theorem wenzl_level_eq_pow (Q qz : K) (r : ℕ) (hr : IsUnit (1 - Q ^ r))
+    (hlevel : qz * (1 - Q ^ r) = Q ^ r * (1 - Q)) :
+    (1 - Q + qz) * (1 - Q ^ r) = 1 - Q ∧ Q ^ r * (1 - Q + qz) = qz := by
+  refine ⟨by linear_combination hlevel, ?_⟩
+  apply hr.mul_left_cancel
+  linear_combination (-(1 - Q ^ r)) * hlevel
+
+variable [IsDomain K]
+
+/-- If `Q` is not a root of unity, the integer levels `Q^{r+1}` are pairwise distinct. -/
+theorem pow_succ_injective (Q : Kˣ) (hQ : ∀ m : ℕ, 0 < m → (Q : K) ^ m ≠ 1) :
+    Function.Injective (fun r : ℕ => (Q : K) ^ (r + 1)) := by
+  have key : ∀ a b : ℕ, a < b → (Q : K) ^ (a + 1) ≠ (Q : K) ^ (b + 1) := by
+    intro a b hab h
+    have hu : IsUnit ((Q : K) ^ (a + 1)) := (Q.isUnit).pow _
+    have : (Q : K) ^ (a + 1) * 1 = (Q : K) ^ (a + 1) * (Q : K) ^ (b - a) := by
+      rw [mul_one, ← pow_add, show a + 1 + (b - a) = b + 1 by omega, h]
+    exact hQ (b - a) (by omega) (hu.mul_left_cancel this).symm
+  intro a b h
+  rcases lt_trichotomy a b with hab | rfl | hab
+  · exact absurd h (key a b hab)
+  · rfl
+  · exact absurd h.symm (key b a hab)
+
+/-- **Step 4 (integer levels to all `X`).** If `Q` is not a root of unity and the telescope
+`Z_n(Q^r) (1 - Q)^n = (1 - Q^r)^n` holds at every integer level `r ≥ 1`, then
+`Z_n (1 - Q)^n = (1 - X)^n` as polynomials in `X`: the difference has infinitely many roots. -/
+theorem macdonald_hook_telescope_of_integer_levels (Q : Kˣ)
+    (hQ : ∀ m : ℕ, 0 < m → (Q : K) ^ m ≠ 1) (n : ℕ)
+    (hInt : ∀ r : ℕ, 1 ≤ r →
+      (wenzlZ n Q).eval ((Q : K) ^ r) * (1 - (Q : K)) ^ n = (1 - (Q : K) ^ r) ^ n) :
+    wenzlZ n Q * C ((1 - (Q : K)) ^ n) = (1 - X) ^ n := by
+  rw [← sub_eq_zero]
+  apply Polynomial.eq_zero_of_infinite_isRoot
+  apply Set.infinite_of_injective_forall_mem (pow_succ_injective Q hQ)
+  intro r
+  simp only [Set.mem_setOf_eq, IsRoot, eval_sub, eval_mul, eval_C, eval_pow, eval_one, eval_X]
+  rw [hInt (r + 1) (by omega), sub_self]
+
+omit [IsDomain K] in
+/-- **Step 5 (closed form for `y_λ`).** Under the telescope identity, at a level `x` with
+`1 - x` a unit,
+`y_λ(x) (1 - x)^n = (1 - Q)^n s_{λ,x}(Q)`, that is
+`y_λ = Q^{n(λ)} (1 - Q)^n/(1 - x)^n · Π (1 - x Q^{c}) / Π (1 - Q^{h})`. -/
+theorem y_lambda_closed_form_genuine (Q : Kˣ) (n : ℕ) (μ : YoungDiagram) (x : K)
+    (htel : wenzlZ n Q * C ((1 - (Q : K)) ^ n) = (1 - X) ^ n) (hx : IsUnit (1 - x)) :
+    yLambda n μ Q x * (1 - x) ^ n =
+      (1 - (Q : K)) ^ n * (Ring.inverse (hookProd μ (Q : K)) * (Q : K) ^ nStat μ *
+        ∏ c ∈ μ.cells, (1 - ((Q ^ cellContent c : Kˣ) : K) * x)) := by
+  have hev : (wenzlZ n Q).eval x * (1 - (Q : K)) ^ n = (1 - x) ^ n := by
+    have := congrArg (Polynomial.eval x) htel
+    simpa [eval_mul, eval_C, eval_pow, eval_sub, eval_one, eval_X] using this
+  have hZ : IsUnit ((wenzlZ n Q).eval x) := by
+    have h2 : IsUnit ((wenzlZ n Q).eval x * (1 - (Q : K)) ^ n) := hev ▸ hx.pow n
+    exact isUnit_of_mul_isUnit_left h2
+  have hs : (schurElement μ Q).eval x = Ring.inverse (hookProd μ (Q : K)) * (Q : K) ^ nStat μ *
+      ∏ c ∈ μ.cells, (1 - ((Q ^ cellContent c : Kˣ) : K) * x) := by
+    simp [schurElement, schurNum, eval_prod, mul_assoc]
+  unfold yLambda
+  rw [hs, ← hev]
+  calc _ = (Ring.inverse (hookProd μ (Q : K)) * (Q : K) ^ nStat μ *
+        ∏ c ∈ μ.cells, (1 - ((Q ^ cellContent c : Kˣ) : K) * x)) *
+        (Ring.inverse ((wenzlZ n Q).eval x) * (wenzlZ n Q).eval x) * (1 - (Q : K)) ^ n := by ring
+    _ = _ := by rw [Ring.inverse_mul_cancel _ hZ]; ring
+
+/-- **Block theorem (`prop:macdonald-hook-telescope`), with the integer-level identity as
+hypothesis.** For a unit `Q` of a commutative domain that is not a root of unity, if the
+telescope holds at every integer level `X = Q^r` (the classical hook-content and Frobenius
+identities, cited), then `Z_n (1 - Q)^n = (1 - X)^n` identically in `X`, and every `y_λ`
+has the single-product closed form at every level `x` with `1 - x` a unit. -/
+theorem macdonald_hook_telescope_genuine (Q : Kˣ) (hQ : ∀ m : ℕ, 0 < m → (Q : K) ^ m ≠ 1)
+    (n : ℕ)
+    (hInt : ∀ r : ℕ, 1 ≤ r →
+      (wenzlZ n Q).eval ((Q : K) ^ r) * (1 - (Q : K)) ^ n = (1 - (Q : K) ^ r) ^ n) :
+    wenzlZ n Q * C ((1 - (Q : K)) ^ n) = (1 - X) ^ n ∧
+      ∀ (μ : YoungDiagram) (x : K), IsUnit (1 - x) →
+        yLambda n μ Q x * (1 - x) ^ n =
+          (1 - (Q : K)) ^ n * (Ring.inverse (hookProd μ (Q : K)) * (Q : K) ^ nStat μ *
+            ∏ c ∈ μ.cells, (1 - ((Q ^ cellContent c : Kˣ) : K) * x)) := by
+  have htel := macdonald_hook_telescope_of_integer_levels Q hQ n hInt
+  exact ⟨htel, fun μ x hx => y_lambda_closed_form_genuine Q n μ x htel hx⟩
+
+end MacdonaldGenuine
 
 end QOU.BraidsAndKnots

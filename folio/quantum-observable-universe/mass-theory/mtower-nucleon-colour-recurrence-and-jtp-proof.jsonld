@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-mtower-nucleon-colour-recurrence-and-jtp"
   ],
+  "cites": [
+    "references/jones1987"
+  ],
   "text": "mtower-nucleon-colour-recurrence-and-jtp-proof.md",
   "provenance": "authored"
 }

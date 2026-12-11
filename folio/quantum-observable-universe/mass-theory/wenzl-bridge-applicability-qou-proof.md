@@ -26,30 +26,39 @@ $\dim_R V_\lambda^{H_n} = d_\lambda$ is the Hecke irrep dimension. A trace on
 $\mathrm{End}_H(V^{\otimes n})$ pulls back along the surjection to a trace on
 $H_n(R, q)$ that vanishes on the remaining blocks.
 
-*Step 2 (fibre-functor trace = Markov trace).* Let $\mathrm{tr}$ be the
-normalised categorical trace of $\mathbf{C}$ on
-$\mathrm{End}_R(V^{\otimes (n+1)})$, read through $\tau$ and pulled back to
-$H_{n+1}(R, q)$ through the surjection of Step 1. It is a trace because the
-categorical trace is cyclic. It has the Markov property
-$\mathrm{tr}(x \cdot \sigma_n) = z \cdot \mathrm{tr}(x)$ for $x \in H_n$:
-since $x$ does not touch the last strand, the trace may first be taken over
-that strand alone, and the partial trace of the single crossing $\sigma_n$
-over it is a scalar multiple $z$ of the identity on the remaining strand.
-With the Hecke presentation $(\sigma_i - q)(\sigma_i + q^{-1}) = 0$ on the
-rank-$2$ fundamental $V$ of quantum dimension $[2]_q = q + q^{-1}$
-($r = 2$, $Q = q^2$), this scalar is
-$z = q^3/(q^2 + 1) = q^2/[2]_q$, which matches
-$z_{\mathrm{GL}} = q\,z = Q^2(1 - Q)/(1 - Q^2)$ in Step 4 below.
+*Step 2 (fibre-functor trace = Markov trace).* Take $V = \tau(A) = R^d$ with
+its weight basis $v_0, \dots, v_{d-1}$, on which $K$ acts by $q^{2b}$, so
+the quantum dimension is $[d] = \sum_{b<d} q^{2b}$ (for $d = 2$ this is
+$1 + q^2$, which is $[2]_q = q + q^{-1}$ up to the unit $q$). Jimbo's
+$R$-matrix gives the action of $\sigma_i$ on $V^{\otimes(n+1)}$, and the
+quantum trace of an endomorphism $f$ is the ordinary trace of
+$K^{\otimes(n+1)} f$; divided by $[d]^{\,n+1}$ it is $1$ on the identity.
+It is cyclic because $K^{\otimes(n+1)}$ commutes with the image of the
+Hecke algebra. It is compatible with adding a strand, because an extra
+strand that carries the identity contributes the factor $[d]$, which the
+normalisation removes. The Markov property is a one-strand computation:
+for $x \in H_n$ the last strand is touched only by $\sigma_n$, and the
+weighted partial trace of the crossing over that strand,
+$\sum_{b<d} q^{2b}\,R_{ab,ab}$, equals $q^{2d-1}$ whatever the colour $a$
+of the other strand is. So $\mathrm{tr}(x\,\sigma_n) = z\,\mathrm{tr}(x)$
+with $z = q^{2d-1}/[d]$, which for $d = 2$ is $z = q^3/(q^2 + 1) = q^2/[2]_q$,
+matching $z_{\mathrm{GL}} = q\,z = Q^2(1 - Q)/(1 - Q^2)$ in Step 4 below.
 
-*Step 3 (uniqueness of the trace).* By Chlouveraki HDR Theorem 6.20
-(equivalently Juyumaya's Theorem 12 at $d = 1$), for each value of $z$
-there is exactly one family of linear functionals on the tower
-$\{H_n(R, q)\}_{n \ge 1}$ that is (a) a trace on each $H_n$, (b) Markov
-with parameter $z$, (c) compatible with the inclusions
-$H_n \hookrightarrow H_{n+1}$, and normalised by $\mathrm{tr}(1) = 1$
-([Jones–Markov trace](#thm:jones-markov-trace)). The categorical trace of
-Step 2 has all four properties at $z = q^2/[2]_q$, so it is the Markov
-trace $\mathrm{tr}_M$ at that parameter. In particular $\mathrm{tr}_M$ is
+*Step 3 (uniqueness of the trace).* A family of functionals on the tower
+$\{H_n(R, q)\}$ that is a trace on each $H_n$, compatible with the
+inclusions $H_n \hookrightarrow H_{n+1}$, normalised by $\mathrm{tr}(1) = 1$
+and Markov with parameter $z$ is determined by $z$
+([Jones–Markov trace](#thm:jones-markov-trace); Chlouveraki HDR Theorem 6.20).
+The reason is that $H_{n+1}$ is spanned by the elements
+$\iota(w)\,r_j$ with $w \in H_n$ and $r_j = \sigma_n \sigma_{n-1} \cdots$
+a descending run of length $j \le n+1$. For $j = 0$ the trace of
+$\iota(w)$ is the trace of $w$ one level down. For $j \ge 1$ the run is
+$\sigma_n\,\iota(t)$ for some $t \in H_n$, so cyclicity moves $\iota(t)$ to
+the front and the Markov property removes $\sigma_n$:
+$\mathrm{tr}(\iota(w)\,\sigma_n\,\iota(t)) = z\,\mathrm{tr}(t w)$.
+By induction on $n$ every value is fixed by $z$ and $\mathrm{tr}(1) = 1$.
+The trace of Step 2 has all four properties, so it is the Markov trace
+$\mathrm{tr}_M$ at that parameter. In particular $\mathrm{tr}_M$ is
 determined by $(\mathbf{C}, A, \tau)$, which is the first half of the
 statement.
 

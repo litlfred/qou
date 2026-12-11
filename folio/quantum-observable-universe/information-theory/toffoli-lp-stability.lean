@@ -1,4 +1,7 @@
 import MathlibExt.GroundRingCore
+import QOU.InformationTheory.ToffoliTransferAmplitudes
+import Mathlib.LinearAlgebra.Matrix.Notation
+import Mathlib.Tactic
 import Mathlib.Algebra.Polynomial.Laurent
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Sqrt
@@ -1003,5 +1006,210 @@ theorem toffoli_lp_stability_convention_d {q : ℝ} (hq : 1 < q) :
     toffoliFlip_neg_of_one_lt hq, ?_, toffoliFlip_mul_coneCoord_nonpos q hq0⟩
   rw [coneCoordRow5_pos_iff]
   simpa [coneRow5Numerator] using hpoly.2.2.1
+
+
+/-! ## Spectrum of the convention-D Gram matrix (owner ruling 2026-12-11, formalise now)
+
+Over a field, with `q ≠ 0`, `q² + 1 ≠ 0`, `q⁴ + q² + 1 ≠ 0` and `2 ≠ 0`, the Gram matrix
+`G(q) = gramConvD q` is diagonalised by the explicit eigenbasis `toffEigP q` with inverse
+`toffEigQ q`: eigenvalues `0`, `-a`, `a`, `a`, `a`, `b` with `a = (q⁴+q²+1)/(q²+1)²` and
+`b = (q⁸+q⁶+2q⁴+q²+1)/(q²+1)`. Hence the radical is exactly the line through
+`(-q³, q², q², -q, -q, 1)`; and for `q > 0` the quotient condition number is `b/a`. -/
+
+section GramSpectrum
+
+open Matrix
+
+variable {F : Type*} [Field F]
+
+/-- The Gram matrix as a matrix. -/
+def toffGram (q : F) : Matrix (Fin 6) (Fin 6) F := Matrix.of (QOU.InformationTheory.gramConvD q)
+
+/-- The eigenvalue `a = (q⁴+q²+1)/(q²+1)²`. -/
+def toffEigA (q : F) : F := (q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2
+
+/-- The eigenvalue `b = (q⁸+q⁶+2q⁴+q²+1)/(q²+1)`. -/
+def toffEigB (q : F) : F := (q ^ 8 + q ^ 6 + 2 * q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1)
+
+/-- Eigenbasis (columns): radical, `-a`, three `a`-vectors, `b`. -/
+def toffEigP (q : F) : Matrix (Fin 6) (Fin 6) F :=
+  !![-q^3, 0, 0, -2, -(q - 1)*(q + 1)/q, (1/q^3);
+      q^2, 0, -1, -2*(q - 1)*(q + 1)/q, -(q^4 - q^2 + 1)/q^2, (1/q^2);
+      q^2, 0, 1, 0, 0, (1/q^2);
+      -q, -1, 0, 1, 0, 1/q;
+      -q, 1, 0, 1, 0, 1/q;
+      1, 0, 0, 0, 1, 1]
+
+/-- `q³ ·` the eigenbasis, a polynomial matrix. -/
+def toffEigPp (q : F) : Matrix (Fin 6) (Fin 6) F :=
+  !![-q^6, 0, 0, -2*q^3, -q^4 + q^2, 1;
+      q^5, 0, -q^3, -2*q^4 + 2*q^2, -q^5 + q^3 - q, q;
+      q^5, 0, q^3, 0, 0, q;
+      -q^4, -q^3, 0, q^3, 0, q^2;
+      -q^4, q^3, 0, q^3, 0, q^2;
+      q^3, 0, 0, 0, q^3, q^3]
+
+/-- `2 (q²+1)(q⁴+q²+1) ·` the inverse eigenbasis, a polynomial matrix. -/
+def toffEigN (q : F) : Matrix (Fin 6) (Fin 6) F :=
+  !![-2*q^3, 2*q^2, 2*q^2, -2*q, -2*q, 2;
+      0, 0, 0, -q^6 - 2*q^4 - 2*q^2 - 1, q^6 + 2*q^4 + 2*q^2 + 1, 0;
+      2*q^5 - 2*q, -2*q^4 - 2*q^2, 2*q^6 + 2*q^4 + 2*q^2 + 2, 0, 0, -2*q^4 - 2*q^2;
+      -2*q^4 - 2*q^2, 0, 0, q^6 + 1, q^6 + 1, -2*q^5 + 2*q;
+      0, -2*q^4 - 2*q^2, -2*q^4 - 2*q^2, -2*q^5 + 2*q, -2*q^5 + 2*q, 4*q^4 + 4*q^2;
+      2*q^3, 2*q^4, 2*q^4, 2*q^5, 2*q^5, 2*q^6]
+
+/-- The inverse of the eigenbasis. -/
+def toffEigQ (q : F) : Matrix (Fin 6) (Fin 6) F :=
+  (2 * (q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1))⁻¹ • toffEigN q
+
+/-- The diagonal of eigenvalues. -/
+def toffEigD (q : F) : Matrix (Fin 6) (Fin 6) F :=
+  Matrix.diagonal ![0, -toffEigA q, toffEigA q, toffEigA q, toffEigA q, toffEigB q]
+
+variable {q : F} (hq : q ≠ 0) (hd : q ^ 2 + 1 ≠ 0) (he : q ^ 4 + q ^ 2 + 1 ≠ 0) (h2 : (2 : F) ≠ 0)
+
+set_option maxHeartbeats 4000000 in
+include hq hd in
+theorem toffGram_mul_eigP : toffGram q * toffEigP q = toffEigP q * toffEigD q := by
+  have hd' : 1 + q ^ 2 ≠ 0 := by rw [add_comm]; exact hd
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [toffGram, toffEigP, toffEigD, toffEigA, toffEigB, QOU.InformationTheory.gramConvD,
+      QOU.InformationTheory.gramMatrixZH, Matrix.mul_apply, Fin.sum_univ_succ] <;>
+    field_simp <;> ring
+
+theorem toffEigN_mul_eigPp :
+    toffEigN q * toffEigPp q = (2 * q ^ 3 * (q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1)) • (1 : Matrix (Fin 6) (Fin 6) F) := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [toffEigN, toffEigPp, Matrix.mul_apply, Fin.sum_univ_succ, Matrix.one_apply] <;> ring
+
+include hq in
+theorem toffEigP_eq : toffEigP q = (q ^ 3)⁻¹ • toffEigPp q := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [toffEigP, toffEigPp] <;> field_simp <;> ring_nf
+
+include hq hd he h2 in
+theorem toffEigQ_mul_eigP : toffEigQ q * toffEigP q = 1 := by
+  rw [toffEigQ, toffEigP_eq hq, Matrix.smul_mul, Matrix.mul_smul, toffEigN_mul_eigPp, smul_smul,
+    smul_smul]
+  have hA : 2 * (q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1) ≠ 0 := mul_ne_zero (mul_ne_zero h2 hd) he
+  have hB : q ^ 3 ≠ 0 := pow_ne_zero 3 hq
+  have : (2 * (q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1))⁻¹ * (q ^ 3)⁻¹ *
+      (2 * q ^ 3 * (q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1)) = 1 := by
+    rw [show 2 * q ^ 3 * (q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1) =
+      (2 * (q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1)) * q ^ 3 by ring, ← mul_inv,
+      inv_mul_cancel₀ (mul_ne_zero hA hB)]
+  rw [this, one_smul]
+
+include hq hd he h2 in
+/-- **The radical is exactly one-dimensional.** If `a ≠ 0` and `b ≠ 0`, every `x` with
+`G(q) x = 0` is a multiple of `(-q³, q², q², -q, -q, 1)`. -/
+theorem toffGram_radical (ha : toffEigA q ≠ 0) (hb : toffEigB q ≠ 0) (x : Fin 6 → F)
+    (hx : toffGram q *ᵥ x = 0) :
+    ∃ c : F, x = c • ![-q ^ 3, q ^ 2, q ^ 2, -q, -q, 1] := by
+  have hQP := toffEigQ_mul_eigP hq hd he h2
+  have hPQ : toffEigP q * toffEigQ q = 1 := Matrix.mul_eq_one_comm.mp hQP
+  have hGP := toffGram_mul_eigP hq hd
+  set c := toffEigQ q *ᵥ x with hc
+  have hxc : x = toffEigP q *ᵥ c := by rw [hc, Matrix.mulVec_mulVec, hPQ, Matrix.one_mulVec]
+  have hDc : toffEigD q *ᵥ c = 0 := by
+    have : toffEigP q *ᵥ (toffEigD q *ᵥ c) = 0 := by
+      rw [Matrix.mulVec_mulVec, ← hGP, ← Matrix.mulVec_mulVec, ← hxc, hx]
+    have h3 := congrArg (toffEigQ q *ᵥ ·) this
+    simp only [Matrix.mulVec_mulVec, Matrix.mulVec_zero] at h3
+    rwa [← Matrix.mul_assoc, hQP, Matrix.one_mul] at h3
+  have hci : ∀ i : Fin 6, i ≠ 0 → c i = 0 := by
+    intro i hi
+    have := congrFun hDc i
+    fin_cases i
+    · exact absurd rfl hi
+    all_goals
+      simp [toffEigD, Matrix.mulVec_diagonal] at this
+      first
+        | exact this.resolve_left (neg_ne_zero.mpr ha)
+        | exact this.resolve_left ha
+        | exact this.resolve_left hb
+        | (rcases this with h | h <;> [exact absurd h ha; exact h])
+        | (rcases this with h | h <;> [exact absurd h hb; exact h])
+        | exact this
+  refine ⟨c 0, ?_⟩
+  rw [hxc]
+  ext i
+  have h1 := hci 1 (by decide); have h2' := hci 2 (by decide); have h3 := hci 3 (by decide)
+  have h4 := hci 4 (by decide); have h5 := hci 5 (by decide)
+  fin_cases i <;>
+  · simp [Matrix.mulVec, dotProduct, Fin.sum_univ_succ, toffEigP, h1, h2', h3, h4, h5]
+    try ring
+
+end GramSpectrum
+
+section GramSpectrumOrdered
+
+open Matrix
+
+variable {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+
+/-- For `q > 0`: `0 < a ≤ b`, so the nonzero eigenvalues have moduli `a` (four times) and `b`,
+and the quotient condition number is `b/a = (q²+1)(q⁸+q⁶+2q⁴+q²+1)/(q⁴+q²+1)`. -/
+theorem toff_quotient_condition_number {q : F} (hq : 0 < q) :
+    0 < toffEigA q ∧ toffEigA q ≤ toffEigB q ∧
+      toffEigB q / toffEigA q =
+        (q ^ 2 + 1) * (q ^ 8 + q ^ 6 + 2 * q ^ 4 + q ^ 2 + 1) / (q ^ 4 + q ^ 2 + 1) := by
+  have hd : 0 < q ^ 2 + 1 := by positivity
+  have he : 0 < q ^ 4 + q ^ 2 + 1 := by positivity
+  refine ⟨by unfold toffEigA; positivity, ?_, ?_⟩
+  · unfold toffEigA toffEigB
+    rw [div_le_div_iff₀ (by positivity) hd]
+    nlinarith [pow_pos hq 2, pow_pos hq 4, pow_pos hq 6, pow_pos hq 8, pow_pos hq 10,
+      pow_pos hq 12]
+  · unfold toffEigA toffEigB
+    field_simp
+
+/-- The radical, for `q > 0`. -/
+theorem toffGram_radical_pos {q : F} (hq : 0 < q) (x : Fin 6 → F)
+    (hx : toffGram q *ᵥ x = 0) :
+    ∃ c : F, x = c • ![-q ^ 3, q ^ 2, q ^ 2, -q, -q, 1] := by
+  have hb : 0 < toffEigB q := by unfold toffEigB; positivity
+  exact toffGram_radical hq.ne' (by positivity) (by positivity) two_ne_zero
+    (toff_quotient_condition_number hq).1.ne' hb.ne' x hx
+
+end GramSpectrumOrdered
+
+section BlockTheorem
+
+open Matrix QOU.InformationTheory
+
+/-- **Block theorem (`prop:toffoli-lp-stability`).** For `q > 0` in an ordered field, with
+`z = q³/(q²+1)` and `h = q - q⁻¹`: items 1, 2 and 4 as in
+`QOU.InformationTheory.toffoli_lp_stability`, and item 3 in full: the radical of `G(q)` is exactly
+the line through `(-q³, q², q², -q, -q, 1)`, and the nonzero eigenvalues have moduli `a ≤ b`, so
+the quotient condition number is `(q²+1)(q⁸+q⁶+2q⁴+q²+1)/(q⁴+q²+1)`. -/
+theorem toffoli_lp_stability_with_spectrum {F : Type*} [Field F] [LinearOrder F]
+    [IsStrictOrderedRing F] {q : F} (hq : 0 < q) :
+    ((0 < diagTransfer8 true true true (q ^ 3 * (q ^ 2 + 1)⁻¹) (q - q⁻¹) ∧
+      0 < diagTransfer8 true true false (q ^ 3 * (q ^ 2 + 1)⁻¹) (q - q⁻¹) ∧
+      (offDiagTransfer8 true true false true true true (q ^ 3 * (q ^ 2 + 1)⁻¹) (q - q⁻¹) = 0 ↔
+        q = 1) ∧
+      (offDiagTransfer8 true true true true true false (q ^ 3 * (q ^ 2 + 1)⁻¹) (q - q⁻¹) = 0 ↔
+        q = 1)) ∧
+    (∀ i : Fin 6, (∑ j : Fin 6, gramConvDCleared q i j * antisymVec q j) = 0) ∧
+    (1 < q → ∀ (k0 k1 k2 : Bool) (i : Fin 6),
+      0 < ∑ j : Fin 6, gramConvDCleared q i j * toffoli8NFCleared k0 k1 k2 q j) ∧
+    (∑ j : Fin 6, gramMatrixZH (q ^ 3 * (q ^ 2 + 1)⁻¹) (q - q⁻¹) 5 j *
+        toffoli8NF true true true (q - q⁻¹) j) * (q ^ 2 + 1) ^ 2 =
+        8 * (q ^ 10 + q ^ 6 - q ^ 4 + q ^ 2 - 1) ∧
+    (9 ≤ 10 * q → 0 < ∑ j : Fin 6, gramMatrixZH (q ^ 3 * (q ^ 2 + 1)⁻¹) (q - q⁻¹) 5 j *
+        toffoli8NF true true true (q - q⁻¹) j)) ∧
+    (∀ x : Fin 6 → F, toffGram q *ᵥ x = 0 → ∃ c : F, x = c • ![-q ^ 3, q ^ 2, q ^ 2, -q, -q, 1]) ∧
+    (0 < toffEigA q ∧ toffEigA q ≤ toffEigB q ∧
+      toffEigB q / toffEigA q =
+        (q ^ 2 + 1) * (q ^ 8 + q ^ 6 + 2 * q ^ 4 + q ^ 2 + 1) / (q ^ 4 + q ^ 2 + 1)) :=
+  ⟨QOU.InformationTheory.toffoli_lp_stability hq (mul_inv_cancel₀ hq.ne')
+      (mul_inv_cancel₀ (by positivity)),
+    fun x hx => toffGram_radical_pos hq x hx, toff_quotient_condition_number hq⟩
+
+end BlockTheorem
 
 end QOU.Information

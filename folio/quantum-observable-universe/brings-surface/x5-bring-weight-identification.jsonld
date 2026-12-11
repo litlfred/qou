@@ -23,7 +23,7 @@
     "bring",
     "hyperelliptic"
   ],
-  "leanRef": "qou:QOU.HyperellipticQuintic.bring_weight_match",
+  "leanRef": "qou:QOU.HyperellipticQuintic.Genuine.x5_bring_weight_identification",
   "text": "x5-bring-weight-identification.md",
   "leanSource": "x5-bring-weight-identification.lean",
   "provenance": "authored"

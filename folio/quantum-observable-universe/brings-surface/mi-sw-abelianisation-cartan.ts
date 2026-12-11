@@ -3,6 +3,11 @@ import { lemma } from "../../schema/builders";
 export default lemma({
   authorNotes: [
     {
+      kind: "note",
+      date: "2026-12-11",
+      body: "Formalised on $\\mathfrak{sl}_2$-valued forms (owner ruling 2026-12-11, formalise now), in `QOU/MassTheory/mi_sw_cartan_reduction.lean`. The connection form is a traceless $2\\times 2$ matrix of scalar $1$-forms over any commutative ring; `sl2_weight_decomposition` and `sl2_weight_decomposition_unique` prove item 2 (existence and uniqueness of $A = A^0\\otimes H + A^+\\otimes E_+ + A^-\\otimes E_-$), `lambdaSW` defines $\\lambda_{\\mathrm{SW}} = X\\,dz$, and `mi_sw_cartan_reduction_sl2` proves item 3 under its stated hypothesis. Not formalised: item 1, the triviality of every principal $\\mathrm{SU}(2)$-bundle over $S^2$ (Mathlib has no classification of principal bundles; bean qou-jh7o), and the remark that $A^0$ is purely imaginary when $A$ comes from $\\mathfrak{su}(2)$. The class-based `mi_sw_cartan_reduction` is kept.",
+    },
+    {
       kind: "caveat",
       date: "2026-11-29",
       body: "The Lean declaration mi_sw_cartan_reduction derives $A = \\mathrm{cartanEmbed}(X\\,dz)$ and $A^0 = \\lambda_{\\mathrm{SW}}$ from hypotheses that the off-diagonal components vanish and that the Cartan component equals $X\\,dz$; the trivialisation of the bundle over $\\mathcal{S}_c$ and the identification of the Cartan component with $X\\,dz$ are assumed, not formalised.",
@@ -12,7 +17,7 @@ export default lemma({
   label: "lem:mi-sw-abelianisation-cartan",
   title: "Cartan reduction recovers the SW differential",
   lean: {
-    ref: "qou:QOU.ArchimedeanUniverse.mi_sw_cartan_reduction",
+    ref: "qou:QOU.ArchimedeanUniverse.mi_sw_cartan_reduction_sl2",
     validation: "not_checked",
   },
   uses: [

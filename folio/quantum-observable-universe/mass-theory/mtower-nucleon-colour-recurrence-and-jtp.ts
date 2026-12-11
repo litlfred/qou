@@ -5,7 +5,7 @@ export default proposition({
   title:
     "Symbolic nucleon coloured Jones polynomials, $q$-Askey degree-span obstructions, and $q$-holonomic recurrence bounds",
   lean: {
-    ref: "qou:QOU.MassTheory.MTower.NucleonColourTowerRecurrence.nucleon_not_qAskey_or_torus_span",
+    ref: "qou:QOU.MassTheory.MTower.NucleonColourTowerRecurrence.mtower_nucleon_colour_recurrence_and_jtp",
     validation: "validated",
   },
   computation: {
@@ -26,9 +26,11 @@ export default proposition({
     "gasper-rahman-2004",
     "kalfagianni-tran2015",
     "wenzl1988",
+    "jones1987",
   ],
   tags: ["mass-tower", "coloured-jones", "q-holonomic", "q-bessel", "little-q-jacobi"],
   authorNotes: [
+    { kind: "note", date: "2026-12-11", body: "Formalised (owner ruling 2026-12-11, formalise now). The colour-one polynomials of item 2 were previously stated polynomials. They are now computed in Lean from the braid words: `closureJones3` is the framing-corrected quantum trace $q^{-2\\,\\mathrm{wr}}([4]q^{\\mathrm{wr}} + [2]\\,\\mathrm{tr}\\,\\rho(\\beta))$ over the two $U_q(\\mathfrak{sl}_2)$ channels of $V^{\\otimes 3}$. The Lean proves the braid, inverse and Hecke relations of $\\rho$ and conjugation invariance. `clearedJ1Word{A,B,C,D,F}_eq_closure` compute $q^{18}J_1(w)$ for the five eleven-letter words. The block theorem `mtower_nucleon_colour_recurrence_and_jtp` collects items 1 to 3. Not formalised: (i) the agreement of this trace with the Markov trace across strand numbers, which makes it a link invariant (cited to Jones 1987); (ii) $J_k$ of the closures for $k \\ge 2$ and the extreme-degree laws, which item 3 takes as hypotheses. Both are tracked in bean qou-faxu. The final paragraph (exact reconstruction for $k \\le 6$, annihilator searches) is computation and citation, as before. `nucleon_not_qAskey_or_torus_span` and the other earlier declarations are kept." },
     {
       kind: "status",
       date: "2026-12-02",

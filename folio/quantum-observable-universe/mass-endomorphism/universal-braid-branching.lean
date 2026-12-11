@@ -408,4 +408,263 @@ theorem convergence_bound_envelope_nonneg
     linarith
   positivity
 
+/-- Pieri rule cast into any commutative ring. -/
+theorem cast_pieri_comm {R : Type*} [CommRing R] (mu lam : List ℕ) (hne : lam ≠ mu) :
+    (skewSYTCount mu lam : R)
+      = ((oneCellRemovals lam).map (fun x => (skewSYTCount mu x : R))).sum := by
+  rw [pieri_skew_syt mu lam hne, Nat.cast_list_sum, List.map_map]; rfl
+
+/-- The universal branching formula over any commutative ring (the same induction as
+`universal_braid_branching`, without the specialisation to `ℝ`). -/
+theorem universal_braid_branching_comm {R : Type*} [CommRing R]
+    (chi : List ℕ → R) (chi_sym chi_std chi_alt : R)
+    -- Restriction/linearity step: above the base level the character
+    -- decomposes over the one-cell removals (branching of ρ_λ↓H_{k-1}).
+    (h_rec : ∀ lam : List ℕ, lam.sum > 3 →
+      chi lam = ((oneCellRemovals lam).map chi).sum)
+    -- Base case k = 3: the three H₃ characters.
+    (h_base : chi [3] = chi_sym ∧ chi [2, 1] = chi_std ∧ chi [1, 1, 1] = chi_alt)
+    (lam : List ℕ) (hsort : lam.Sorted (· ≥ ·)) (hpos : ∀ a ∈ lam, 0 < a)
+    (hsum : lam.sum ≥ 3) :
+    chi lam =
+      (skewSYTCount [3] lam : R) * chi_sym +
+      (skewSYTCount [2, 1] lam : R) * chi_std +
+      (skewSYTCount [1, 1, 1] lam : R) * chi_alt := by
+  -- Strong induction on lam.sum: the step interchanges the removal sum
+  -- with the three-term decomposition and closes with pieri_skew_syt;
+  -- the base case is h_base after enumerating the partitions of 3.
+  -- Ref: [hoefsmit1974] §2.3; [wenzl1988]; [leitner2026] §5.12 prop:universal-braid-branching
+  obtain ⟨hb3, hb21, hb111⟩ := h_base
+  generalize hn : lam.sum = n
+  induction n using Nat.strong_induction_on generalizing lam with
+  | _ n ih =>
+    rcases Nat.lt_or_ge n 4 with hlt | hge
+    · -- base case: n = 3
+      have hn3 : lam.sum = 3 := by omega
+      rcases base_enum lam hsort hpos hn3 with rfl | rfl | rfl
+      · rw [show skewSYTCount [3] [3] = 1 from skewSYTCount_self _,
+            show skewSYTCount [2, 1] [3] = 0 from
+              skewSYTCount_eq_zero_of_ne_of_sum_le _ _ (by decide) (by decide),
+            show skewSYTCount [1, 1, 1] [3] = 0 from
+              skewSYTCount_eq_zero_of_ne_of_sum_le _ _ (by decide) (by decide), hb3]
+        push_cast; ring
+      · rw [show skewSYTCount [3] [2, 1] = 0 from
+              skewSYTCount_eq_zero_of_ne_of_sum_le _ _ (by decide) (by decide),
+            show skewSYTCount [2, 1] [2, 1] = 1 from skewSYTCount_self _,
+            show skewSYTCount [1, 1, 1] [2, 1] = 0 from
+              skewSYTCount_eq_zero_of_ne_of_sum_le _ _ (by decide) (by decide), hb21]
+        push_cast; ring
+      · rw [show skewSYTCount [3] [1, 1, 1] = 0 from
+              skewSYTCount_eq_zero_of_ne_of_sum_le _ _ (by decide) (by decide),
+            show skewSYTCount [2, 1] [1, 1, 1] = 0 from
+              skewSYTCount_eq_zero_of_ne_of_sum_le _ _ (by decide) (by decide),
+            show skewSYTCount [1, 1, 1] [1, 1, 1] = 1 from skewSYTCount_self _, hb111]
+        push_cast; ring
+    · -- inductive step: n ≥ 4
+      have hstep : lam.sum > 3 := by omega
+      have hne3 : lam ≠ [3] := by rintro rfl; simp at hstep
+      have hne21 : lam ≠ [2, 1] := by rintro rfl; simp at hstep
+      have hne111 : lam ≠ [1, 1, 1] := by rintro rfl; simp at hstep
+      rw [h_rec lam hstep]
+      have key : ∀ x ∈ oneCellRemovals lam,
+          chi x = (skewSYTCount [3] x : R) * chi_sym +
+            (skewSYTCount [2, 1] x : R) * chi_std +
+            (skewSYTCount [1, 1, 1] x : R) * chi_alt := by
+        intro x hx
+        obtain ⟨hxs, hxp⟩ := oneCellRemovals_pres lam hsort hpos x hx
+        have hxsucc := oneCellRemovals_sum_succ lam x hx
+        exact ih x.sum (by omega) x hxs hxp (by omega) rfl
+      rw [List.map_congr_left key, sum_lin]
+      rw [cast_pieri_comm [3] lam hne3, cast_pieri_comm [2, 1] lam hne21,
+        cast_pieri_comm [1, 1, 1] lam hne111]
+
+
+/-! ## Base characters from the Hoefsmit seminormal form, over a commutative ring
+
+The standard representation `ρ_{(2,1)}` of `H₃` in Hoefsmit's seminormal form, written with
+`x = q`, `u = q⁻¹` and `w = (1 + q²)⁻¹` in a commutative ring: `T₁ = diag(q, -q⁻¹)` and `T₂` has
+diagonal `α = -q⁻¹/(1+q²) = -1/(q³+q)` and `γ = q³/(1+q²)`, with off-diagonal entries `1` and
+`1 + αγ`. The braid, quadratic and inverse relations are proved, and the three base characters
+of the table are computed from these matrices. -/
+
+section Hoefsmit
+
+variable {R : Type*} [CommRing R]
+
+/-- Hoefsmit matrix of `T₁` on `ρ_{(2,1)}`. -/
+def hoefT1 (x u : R) : Matrix (Fin 2) (Fin 2) R := !![x, 0; 0, -u]
+
+/-- Hoefsmit matrix of `T₂` on `ρ_{(2,1)}`: diagonal `α = -u w`, `γ = x³ w`. -/
+def hoefT2 (x u w : R) : Matrix (Fin 2) (Fin 2) R :=
+  !![-u * w, 1; 1 + (-u * w) * (x ^ 3 * w), x ^ 3 * w]
+
+/-- `T₁⁻¹ = T₁ - (q - q⁻¹)` (see `hoefT1inv_eq`). -/
+def hoefT1inv (x u : R) : Matrix (Fin 2) (Fin 2) R := !![x - (x - u), 0; 0, -u - (x - u)]
+
+/-- `T₂⁻¹ = T₂ - (q - q⁻¹)` (see `hoefT2inv_eq`). -/
+def hoefT2inv (x u w : R) : Matrix (Fin 2) (Fin 2) R :=
+  !![-u * w - (x - u), 1; 1 + (-u * w) * (x ^ 3 * w), x ^ 3 * w - (x - u)]
+
+theorem hoefT1inv_eq (x u : R) : hoefT1inv x u = hoefT1 x u - (x - u) • 1 := by
+  ext i j; fin_cases i <;> fin_cases j <;> simp [hoefT1inv, hoefT1]
+
+theorem hoefT2inv_eq (x u w : R) : hoefT2inv x u w = hoefT2 x u w - (x - u) • 1 := by
+  ext i j; fin_cases i <;> fin_cases j <;> simp [hoefT2inv, hoefT2]
+
+/-- `M = T₁ T₂⁻¹`, whose closure powers give the unknot, figure-eight and Borromean rings. -/
+def hoefM (x u w : R) : Matrix (Fin 2) (Fin 2) R := hoefT1 x u * hoefT2inv x u w
+
+/-- `[3]_q = q² + 1 + q⁻²`. -/
+def qInt3 (x u : R) : R := x ^ 2 + 1 + u ^ 2
+
+variable (x u w : R) (hu : x * u = 1) (hw : (1 + x ^ 2) * w = 1)
+include hu hw
+
+theorem hoef_braid :
+    hoefT1 x u * hoefT2 x u w * hoefT1 x u = hoefT2 x u w * hoefT1 x u * hoefT2 x u w := by
+  rw [← sub_eq_zero]
+
+  simp only [hoefT1, hoefT2, hoefT1inv, hoefT2inv, Matrix.mul_fin_two]
+  ext i j
+  fin_cases i <;> fin_cases j
+  · simp [Matrix.sub_apply, Matrix.one_apply, Matrix.smul_apply] <;>
+      linear_combination (u*w^2*x^4 + u*w^2*x^2 + u*w*x^4 + u*w*x^2 - u*x^2 - u - w^2*x^5 - w^2*x^3 - 2*w*x^5 - w*x^3 + 2*x^3) * hu + (-u^2*w*x^3 - u^2*w*x - u^2*x^3 - u^2*x + u*w*x^4 + u*w*x^2 + 2*u*x^4 + u*x^2 - w*x^3 - 2*x^3) * hw
+  · simp [Matrix.sub_apply, Matrix.one_apply, Matrix.smul_apply] <;>
+      linear_combination (-w*x^4 - w*x^2 + x^2) * hu + (u*x^3 + u*x - x^2) * hw
+  · simp [Matrix.sub_apply, Matrix.one_apply, Matrix.smul_apply] <;>
+      linear_combination (u*w^3*x^7 + u*w^3*x^5 + u*w^2*x^7 + u*w*x^7 - u*x^5 - w^3*x^8 - w^3*x^6 - 2*w^2*x^8 - w^2*x^6 - 3*w*x^8 - w*x^6 - w*x^4 - w*x^2 + 3*x^6 + x^2) * hu + (-u^2*w^2*x^6 - u^2*w^2*x^4 - u^2*w*x^6 - u^2*x^6 + u*w^2*x^7 + u*w^2*x^5 + 2*u*w*x^7 + u*w*x^5 + 3*u*x^7 + u*x^5 + u*x^3 + u*x - w^2*x^6 - 2*w*x^6 - 3*x^6 - x^2) * hw
+  · simp [Matrix.sub_apply, Matrix.one_apply, Matrix.smul_apply] <;>
+      linear_combination (-u*w*x^4 + u*x^2 - w^2*x^7 - w^2*x^5 - w*x^7 + x^5 + x) * hu + (u^2*x^3 + u*w*x^6 + u*w*x^4 + u*x^6 - w*x^5 - x^5) * hw
+
+theorem hoef_quadratic :
+    hoefT2 x u w * hoefT2 x u w - (x - u) • hoefT2 x u w - 1 = 0 := by
+
+  simp only [hoefT1, hoefT2, hoefT1inv, hoefT2inv, Matrix.mul_fin_two]
+  ext i j
+  fin_cases i <;> fin_cases j
+  · simp [Matrix.sub_apply, Matrix.one_apply, Matrix.smul_apply] <;>
+      linear_combination (-u*w^2*x + w^2*x^4 + w^2*x^2 + w*x^4 - x^2) * hu + (u^2*w - u*w*x^3 - u*w*x - u*x^3 + w*x^2 + x^2) * hw
+  · simp [Matrix.sub_apply, Matrix.one_apply, Matrix.smul_apply] <;>
+      linear_combination (w*x) * hu + (-u + x) * hw
+  · simp [Matrix.sub_apply, Matrix.one_apply, Matrix.smul_apply] <;>
+      linear_combination (-u*w^3*x^4 + w^3*x^7 + w^3*x^5 + w^2*x^7 + w*x^7 + w*x - x^5) * hu + (u^2*w^2*x^3 - u*w^2*x^6 - u*w^2*x^4 - u*w*x^6 - u*x^6 - u + w^2*x^5 + w*x^5 + x^5 + x) * hw
+  · simp [Matrix.sub_apply, Matrix.one_apply, Matrix.smul_apply] <;>
+      linear_combination (w^2*x^4) * hu + (-u*w*x^3 + w*x^4) * hw
+
+theorem hoef_T2_mul_inv : hoefT2 x u w * hoefT2inv x u w - 1 = 0 := by
+
+  simp only [hoefT1, hoefT2, hoefT1inv, hoefT2inv, Matrix.mul_fin_two]
+  ext i j
+  fin_cases i <;> fin_cases j
+  · simp [Matrix.sub_apply, Matrix.one_apply, Matrix.smul_apply] <;>
+      linear_combination (-u*w^2*x + w^2*x^4 + w^2*x^2 + w*x^4 - x^2) * hu + (u^2*w - u*w*x^3 - u*w*x - u*x^3 + w*x^2 + x^2) * hw
+  · simp [Matrix.sub_apply, Matrix.one_apply, Matrix.smul_apply] <;>
+      linear_combination (w*x) * hu + (-u + x) * hw
+  · simp [Matrix.sub_apply, Matrix.one_apply, Matrix.smul_apply] <;>
+      linear_combination (-u*w^3*x^4 + w^3*x^7 + w^3*x^5 + w^2*x^7 + w*x^7 + w*x - x^5) * hu + (u^2*w^2*x^3 - u*w^2*x^6 - u*w^2*x^4 - u*w*x^6 - u*x^6 - u + w^2*x^5 + w*x^5 + x^5 + x) * hw
+  · simp [Matrix.sub_apply, Matrix.one_apply, Matrix.smul_apply] <;>
+      linear_combination (w^2*x^4) * hu + (-u*w*x^3 + w*x^4) * hw
+
+theorem hoef_inv_mul_T2 : hoefT2inv x u w * hoefT2 x u w - 1 = 0 := by
+
+  simp only [hoefT1, hoefT2, hoefT1inv, hoefT2inv, Matrix.mul_fin_two]
+  ext i j
+  fin_cases i <;> fin_cases j
+  · simp [Matrix.sub_apply, Matrix.one_apply, Matrix.smul_apply] <;>
+      linear_combination (-u*w^2*x + w^2*x^4 + w^2*x^2 + w*x^4 - x^2) * hu + (u^2*w - u*w*x^3 - u*w*x - u*x^3 + w*x^2 + x^2) * hw
+  · simp [Matrix.sub_apply, Matrix.one_apply, Matrix.smul_apply] <;>
+      linear_combination (w*x) * hu + (-u + x) * hw
+  · simp [Matrix.sub_apply, Matrix.one_apply, Matrix.smul_apply] <;>
+      linear_combination (-u*w^3*x^4 + w^3*x^7 + w^3*x^5 + w^2*x^7 + w*x^7 + w*x - x^5) * hu + (u^2*w^2*x^3 - u*w^2*x^6 - u*w^2*x^4 - u*w*x^6 - u*x^6 - u + w^2*x^5 + w*x^5 + x^5 + x) * hw
+  · simp [Matrix.sub_apply, Matrix.one_apply, Matrix.smul_apply] <;>
+      linear_combination (w^2*x^4) * hu + (-u*w*x^3 + w*x^4) * hw
+
+theorem hoef_T1_mul_inv : hoefT1 x u * hoefT1inv x u - 1 = 0 := by
+
+  simp only [hoefT1, hoefT2, hoefT1inv, hoefT2inv, Matrix.mul_fin_two]
+  ext i j
+  fin_cases i <;> fin_cases j
+  · simp [Matrix.sub_apply, Matrix.one_apply, Matrix.smul_apply] <;>
+      linear_combination (1) * hu + (0) * hw
+  · simp [Matrix.sub_apply, Matrix.one_apply, Matrix.smul_apply] <;>
+      ring
+  · simp [Matrix.sub_apply, Matrix.one_apply, Matrix.smul_apply] <;>
+      ring
+  · simp [Matrix.sub_apply, Matrix.one_apply, Matrix.smul_apply] <;>
+      linear_combination (1) * hu + (0) * hw
+
+theorem hoef_inv_mul_T1 : hoefT1inv x u * hoefT1 x u - 1 = 0 := by
+
+  simp only [hoefT1, hoefT2, hoefT1inv, hoefT2inv, Matrix.mul_fin_two]
+  ext i j
+  fin_cases i <;> fin_cases j
+  · simp [Matrix.sub_apply, Matrix.one_apply, Matrix.smul_apply] <;>
+      linear_combination (1) * hu + (0) * hw
+  · simp [Matrix.sub_apply, Matrix.one_apply, Matrix.smul_apply] <;>
+      ring
+  · simp [Matrix.sub_apply, Matrix.one_apply, Matrix.smul_apply] <;>
+      ring
+  · simp [Matrix.sub_apply, Matrix.one_apply, Matrix.smul_apply] <;>
+      linear_combination (1) * hu + (0) * hw
+
+/-- Figure-eight row input: `tr M = 2 - [3]`. -/
+theorem hoef_trace_M : Matrix.trace (hoefM x u w) = 2 - qInt3 x u := by
+  simp only [hoefM, hoefT1, hoefT2inv, qInt3, pow_succ, pow_zero, Matrix.one_fin_two,
+    Matrix.mul_fin_two, Matrix.trace_fin_two_of] <;>
+    linear_combination (w*x^4 + w*x^2 - x^2 + 1) * hu + (-u*x^3 - u*x + x^2) * hw
+
+/-- Figure-eight entry: `tr M² = (2 - [3])² - 2`. -/
+theorem hoef_trace_M_sq :
+    Matrix.trace (hoefM x u w ^ 2) = (2 - qInt3 x u) ^ 2 - 2 := by
+  simp only [hoefM, hoefT1, hoefT2inv, qInt3, pow_succ, pow_zero, Matrix.one_fin_two,
+    Matrix.mul_fin_two, Matrix.trace_fin_two_of] <;>
+    linear_combination (-2*u^2*w*x^4 + 2*u^2*x^2 - 2*u^2 - u*w^2*x^7 - 2*u*w^2*x^5 - u*w^2*x^3 - u*w*x^7 + 2*u*w*x^5 + u*w*x^3 + u*x^5 - 2*u*x^3 + u*x + w^2*x^8 + 2*w^2*x^6 + w^2*x^4 + 2*w*x^8 - 2*w*x^4 - 2*x^6 + x^4 - 2*x^2 - 1) * hu + (2*u^3*x^3 + u^2*w*x^6 + 2*u^2*w*x^4 + u^2*w*x^2 + u^2*x^6 - 2*u^2*x^4 - u^2*x^2 - u*w*x^7 - 2*u*w*x^5 - u*w*x^3 - 2*u*x^7 + 2*u*x^3 + w*x^6 + w*x^4 + 2*x^6 - x^4) * hw
+
+/-- Borromean entry: `tr M³ = (2 - [3])([3]² - 4[3] + 1)`. -/
+theorem hoef_trace_M_cube :
+    Matrix.trace (hoefM x u w ^ 3) =
+      (2 - qInt3 x u) * (qInt3 x u ^ 2 - 4 * qInt3 x u + 1) := by
+  simp only [hoefM, hoefT1, hoefT2inv, qInt3, pow_succ, pow_zero, Matrix.one_fin_two,
+    Matrix.mul_fin_two, Matrix.trace_fin_two_of] <;>
+    linear_combination (3*u^4*w*x^4 - 3*u^4*x^2 + 3*u^4 + 3*u^3*w^2*x^7 + 3*u^3*w^2*x^5 + 3*u^3*w*x^7 - 6*u^3*w*x^5 - 3*u^3*x^5 + 6*u^3*x^3 - 3*u^3*x + u^2*w^3*x^10 + 3*u^2*w^3*x^8 + 3*u^2*w^3*x^6 + u^2*w^3*x^4 + u^2*w^2*x^10 - 3*u^2*w^2*x^8 - 6*u^2*w^2*x^6 - 2*u^2*w^2*x^4 + u^2*w*x^10 - 6*u^2*w*x^8 + 3*u^2*w*x^6 + u^2*w*x^4 - u^2*x^8 + 6*u^2*x^6 - 6*u^2*x^4 + 7*u^2*x^2 - u*w^3*x^11 - 3*u*w^3*x^9 - 3*u*w^3*x^7 - u*w^3*x^5 - 2*u*w^2*x^11 + 6*u*w^2*x^7 + 4*u*w^2*x^5 - 3*u*w*x^11 + 6*u*w*x^9 + 3*u*w*x^7 - 6*u*w*x^5 - 3*u*w*x^3 + 3*u*x^9 - 7*u*x^7 + 3*u*x^5 - 2*u*x + w^3*x^12 + 3*w^3*x^10 + 3*w^3*x^8 + w^3*x^6 + 3*w^2*x^12 + 3*w^2*x^10 - 3*w^2*x^8 - 3*w^2*x^6 + 6*w*x^12 - 3*w*x^10 - 6*w*x^8 + 6*w*x^6 + 3*w*x^4 - 6*x^10 + 6*x^8 - x^6 - 2) * hu + (-3*u^5*x^3 - 3*u^4*w*x^6 - 3*u^4*w*x^4 - 3*u^4*x^6 + 6*u^4*x^4 - u^3*w^2*x^9 - 3*u^3*w^2*x^7 - 3*u^3*w^2*x^5 - u^3*w^2*x^3 - u^3*w*x^9 + 3*u^3*w*x^7 + 6*u^3*w*x^5 + 2*u^3*w*x^3 - u^3*x^9 + 6*u^3*x^7 - 3*u^3*x^5 - u^3*x^3 + u^2*w^2*x^10 + 3*u^2*w^2*x^8 + 3*u^2*w^2*x^6 + u^2*w^2*x^4 + 2*u^2*w*x^10 - 6*u^2*w*x^6 - 4*u^2*w*x^4 + 3*u^2*x^10 - 6*u^2*x^8 - 3*u^2*x^6 + 6*u^2*x^4 + 3*u^2*x^2 - u*w^2*x^11 - 3*u*w^2*x^9 - 3*u*w^2*x^7 - u*w^2*x^5 - 3*u*w*x^11 - 3*u*w*x^9 + 3*u*w*x^7 + 3*u*w*x^5 - 6*u*x^11 + 3*u*x^9 + 6*u*x^7 - 6*u*x^5 - 3*u*x^3 + w^2*x^10 + 2*w^2*x^8 + w^2*x^6 + 3*w*x^10 + w*x^8 - 2*w*x^6 + 6*x^10 - 6*x^8 + x^6 + 3*x^4) * hw
+
+omit hw in
+/-- In the one-dimensional channels `T₁, T₂ ↦ q` (`[3]`) and `T₁, T₂ ↦ -q⁻¹` (`[1³]`), the word
+`(T₁ T₂⁻¹)^n` acts by `1`. -/
+theorem hoef_one_dim_channels (n : ℕ) : (x * u) ^ n = 1 ∧ ((-u) * (-x)) ^ n = 1 := by
+  refine ⟨by rw [hu, one_pow], ?_⟩
+  rw [show (-u) * (-x) = x * u by ring, hu, one_pow]
+
+end Hoefsmit
+
+
+/-- **Block theorem with the base table computed (`prop:universal-braid-branching`).** Let `x = q`,
+`u = q⁻¹`, `w = (1 + q²)⁻¹` in a commutative ring, and let `n ∈ {0, 2, 3}` index the unknot, the
+figure-eight and the Borromean rings, the closures of `(T₁T₂⁻¹)ⁿ`. If a character family `χ` on
+Young diagrams obeys the one-cell-removal branching rule above size `3` and takes at size `3` the
+traces of `(T₁T₂⁻¹)ⁿ` in the three irreducible representations of `H₃` (the two one-dimensional
+channels and the Hoefsmit matrices `hoefT1`, `hoefT2`), then for every `λ ⊢ k ≥ 3`
+`χ(λ) = f^{λ/[3]} + f^{λ/[2,1]} tr(Mⁿ) + f^{λ/[1³]}`, where `tr(M⁰) = 2`,
+`tr(M²) = (2 - [3])² - 2` and `tr(M³) = (2 - [3])([3]² - 4[3] + 1)`. The branching rule is a
+hypothesis: the restriction `ρ_λ↓H₃` of the seminormal representation is not formalised. -/
+theorem universal_braid_branching_hoefsmit {R : Type*} [CommRing R] (x u w : R)
+    (hu : x * u = 1) (hw : (1 + x ^ 2) * w = 1) (n : ℕ) (chi : List ℕ → R)
+    (h_rec : ∀ lam : List ℕ, lam.sum > 3 → chi lam = ((oneCellRemovals lam).map chi).sum)
+    (h_base : chi [3] = (x * u) ^ n ∧ chi [2, 1] = Matrix.trace (hoefM x u w ^ n) ∧
+      chi [1, 1, 1] = ((-u) * (-x)) ^ n)
+    (lam : List ℕ) (hsort : lam.Sorted (· ≥ ·)) (hpos : ∀ a ∈ lam, 0 < a)
+    (hsum : lam.sum ≥ 3) :
+    chi lam = (skewSYTCount [3] lam : R) + (skewSYTCount [2, 1] lam : R) *
+        Matrix.trace (hoefM x u w ^ n) + (skewSYTCount [1, 1, 1] lam : R) ∧
+      Matrix.trace (hoefM x u w ^ 0) = 2 ∧
+      Matrix.trace (hoefM x u w ^ 2) = (2 - qInt3 x u) ^ 2 - 2 ∧
+      Matrix.trace (hoefM x u w ^ 3) = (2 - qInt3 x u) * (qInt3 x u ^ 2 - 4 * qInt3 x u + 1) := by
+  obtain ⟨h1, h2⟩ := hoef_one_dim_channels x u hu n
+  obtain ⟨b3, b21, b111⟩ := h_base
+  refine ⟨?_, ?_, hoef_trace_M_sq x u w hu hw, hoef_trace_M_cube x u w hu hw⟩
+  · have := universal_braid_branching_comm chi 1 (Matrix.trace (hoefM x u w ^ n)) 1 h_rec
+      ⟨b3.trans h1, b21, b111.trans h2⟩ lam hsort hpos hsum
+    rw [this]; ring
+  · simp
+
 end QOU.BraidKnot

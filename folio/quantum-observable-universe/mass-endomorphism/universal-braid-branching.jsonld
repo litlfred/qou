@@ -29,7 +29,7 @@
     "chebyshev",
     "convergence"
   ],
-  "leanRef": "qou:QOU.BraidKnot.universal_braid_branching",
+  "leanRef": "qou:QOU.BraidKnot.universal_braid_branching_hoefsmit",
   "text": "universal-braid-branching.md",
   "leanSource": "universal-braid-branching.lean",
   "provenance": "authored"
