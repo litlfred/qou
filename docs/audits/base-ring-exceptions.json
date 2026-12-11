@@ -1368,7 +1368,7 @@
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (18 errors; first: failed to synthesize Field F). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "QOU/Nuclear/FramingSpinOrbitBeltScaleBridge.lean": {
-   "field-class": 3,
+   "field-class": 2,
    "pr": "#11896 (base-ring Nuclear batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (50 errors; first: failed to synthesize HDiv K K ?m.16). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -1652,8 +1652,8 @@
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (25 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "QOU/StandardModel/WeakDecayKMSPassivityAndCouplings.lean": {
-   "field-class": 11,
-   "field-tactic": 6,
+   "field-class": 3,
+   "field-tactic": 3,
    "pr": "#11896 (base-ring sweep final batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (14 errors; first: failed to synthesize Inv F). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
