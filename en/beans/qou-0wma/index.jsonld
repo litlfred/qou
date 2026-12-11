@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-0wma",
+  "dcterms:title": "Molecular angles: prove the symmetric critical points are global minima (CH₄, NH₃, H₂O, C₂H₄) and give each angle's minimal polynomial over ℚ(q)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T05:08:17Z",
+  "dcterms:modified": "2026-12-11T05:08:17Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-n72n/",
+    "dcterms:identifier": "qou-n72n",
+    "dcterms:title": "Epic: exact solutions — replace every numerical search behind a paper-cited value with an exact solution"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0wma--molecular-angles-prove-global-minimum-and-give-minimal-polyn.md"
+  },
+  "dcterms:description": "Producer: `computations/molecular_angle_master_table.py` (PR #13420). Energy E = Σ_{i<j} w_i w_j/|p_i − p_j| on (S²)^N, weights q (bond), q² (double), q³ (lone pair).\n\nState as of #13420: an analytic Riemannian Hessian at 100 dps shows each symmetric point is a strict local minimum modulo rotations (proved). Global minimality is only SUPPORTED by an exploratory deterministic coarse search (96/96 Halton starts per molecule end at E*). That is not a proof.\n\n## To do\n\n1. **Global minimum (proof).** Either eliminate the full critical-point system (Gröbner basis / resultants after fixing the rotation gauge, polynomial in the coordinates and the inverse distances), enumerate ALL real critical points and compare energies; or use interval arithmetic (branch-and-bound over a fundamental domain of (S²)^N / SO(3) with rigorous enclosures of E). Literature first: the weighted Thomson problem, Schwartz's proof for N = 5, and the N = 4 case.\n2. **Exact algebraic form.** Give the minimal polynomial over ℚ(q) of cos θ for H₂O (the two-variable system in a, b; eliminate b) and for C₂H₄ (one variable in ψ), alongside NH₃'s cubic 3q⁴(1+c)³ = 8c² (c = cos of the bond-to-lone-pair-axis angle, −1 < c < 0). Name which real root is the angle, and have the producer evaluate that root with mpmath.\n\n## Done when\n\nThe witness states global minimality as proved, with the method named, and carries the three minimal polynomials and the root selection."
+}

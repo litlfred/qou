@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-zxm2",
+  "dcterms:title": "Triage the 32 remaining paper-cited producers that import numpy (float64 exposure + numerical search)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T05:08:17Z",
+  "dcterms:modified": "2026-12-11T05:08:17Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-n72n/",
+    "dcterms:identifier": "qou-n72n",
+    "dcterms:title": "Epic: exact solutions — replace every numerical search behind a paper-cited value with an exact solution"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zxm2--triage-32-cited-producers-that-import-numpy.md"
+  },
+  "dcterms:description": "At #13420, 33 producers behind witnesses cited from `folio/**.md|.ts` import numpy. One is fixed (`molecular_angle_master_table.py`). The other 32 need triage: is numpy in the VALUE path (float64 exposure), and is there a numerical search (optimiser, eigen-solve used as a root find, finite differences)? An import is not exposure: decide by a runtime call counter, as in the `qou-oiz3` method, not by grep.\n\n- `computations/atom_level_wedderburn_tower.py`\n- `computations/atomic_chirality_residue.py`\n- `computations/binding_k_solver.py`\n- `computations/borromean-axial-coupling.py`\n- `computations/bring_chiral_fibre_figure.py`\n- `computations/bring_trefoil_cinquefoil_channel.py`\n- `computations/chi_sym_alt_closed_form.py`\n- `computations/close_321_weinberg_gap.py`\n- `computations/co_bond_order_active_set.py`\n- `computations/confinement-operator-selection.py`\n- `computations/gram-matrix-dual.py`\n- `computations/h2-integer-lp.py`\n- `computations/h2o_angle_q2_symmetric_block.py`\n- `computations/h2s_bring_residual_mixing.py`\n- `computations/h2s_chirality_residue_s3_holonomy.py`\n- `computations/h2s_lone_pair_asymmetry.py`\n- `computations/hbond_vdw_sdp.py`\n- `computations/probes/he4_sdp_compositional_probe.py`\n- `computations/hybridization_sp_gap_braid.py`\n- `computations/intermediate_knot_detection.py`\n- `computations/lp_confinement_nf_forcing.py`\n- `computations/molecular_angle_derive_related.py`\n- `computations/molecular_angle_symmetric_block_general.py`\n- `computations/molecular_braid_angle_table.py`\n- `computations/molecular-frobenius-lp.py`\n- `computations/nf_transition_lifting.py`\n- `computations/option_e_phase1_h3_cross_check.py`\n- `computations/per_nucleon_shift_derivation.py`\n- `computations/rho_k_h3a_gg_trajectory.py`\n- `computations/rho_k_h3a_lp_dual.py`\n- `computations/snappy_cusp_seeding.py`\n- `computations/staircase_ew_residual_conjecture.py`\n\n## Done when\n\nEach of the 32 is classified as (i) no value-path numpy, (ii) float64 with an exact route, filed as a child of qou-n72n, or (iii) float64 with no exact source, stated as such in the witness."
+}

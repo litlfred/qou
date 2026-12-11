@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-zl0p",
+  "dcterms:title": "master_atlas_jacobian_80dps: replace finite-difference Jacobians (≈45–50 good digits of 80) with exact derivatives",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T05:08:17Z",
+  "dcterms:modified": "2026-12-11T05:08:17Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-n72n/",
+    "dcterms:identifier": "qou-n72n",
+    "dcterms:title": "Epic: exact solutions — replace every numerical search behind a paper-cited value with an exact solution"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zl0p--atlas-finite-difference-jacobians-to-exact-derivatives.md"
+  },
+  "dcterms:description": "`computations/master_atlas_jacobian_80dps.py` takes dO/dq₀ (and the implicit dq₀/d(m_p/m_e) via Φ_p′) by central differences, at eps = 1e-30 and eps_q = 1e-31, for every observable. Measured at #13420: swapping only the VSEPR angle routine moved the theta_* `jacobian.dO_dq0` at ~1e-46 relative, so the 80-digit `jacobian` and `sigma_pred` strings carry roughly 45–50 good digits; the rest are manufactured.\n\nRoute: analytic derivatives (closed forms differentiated symbolically, or implicit-function derivatives of the stationarity equations for the angles), or mpmath `diff` with a verified error bound; otherwise serialize each Jacobian at its own width. Re-stamp two-step; the base arm must reproduce the committed atlas first.\n\n## Done when\n\nEvery Jacobian entry in `master-atlas-80dps.witness.json` is exact to its serialized width, checked at two working precisions."
+}

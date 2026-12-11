@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 2268,
+      "count": 2278,
       "unit": "open beans"
     }
   },
@@ -10480,6 +10480,21 @@
       "preview": "",
       "file": "beans/defs/qou-0wkm--r2-a-lean-prove-d2-mu-bar-sign-rep-schur-vanishing.md",
       "page": "qou-0wkm/"
+    },
+    {
+      "id": "qou-0wma",
+      "title": "Molecular angles: prove the symmetric critical points are global minima (CH₄, NH₃, H₂O, C₂H₄) and give each angle's minimal polynomial over ℚ(q)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-n72n",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T05:08:17Z",
+      "updatedAt": "2026-12-11T05:08:17Z",
+      "preview": "Producer: `computations/molecular_angle_master_table.py` (PR #13420). Energy E = Σ_{i<j} w_i w_j/|p_i − p_j| on (S²)^N, weights q (bond), q² (double), q³ (lone pair).\n\nState as of #13420: an analytic Riemannian Hessian at 100 dps shows each symmetric point is a strict local minimum modulo rotations (proved). Global minimality is only SUPPORTED by an exploratory deterministic coarse search (96/96 H",
+      "file": "beans/defs/qou-0wma--molecular-angles-prove-global-minimum-and-give-minimal-polyn.md",
+      "page": "qou-0wma/"
     },
     {
       "id": "qou-0wqd",
@@ -26230,6 +26245,21 @@
       "preview": "## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-08-10 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n## 2026-11-16 — Round 46 execution (`Q-10V9-4 = 1`, PR `litlfred/qou#8144`, commit `8fecf0a5bc64b5831742a0515ad6f634a0202925`)\n\n- **Probe & Witness:** `computations/qbeta/joint_ohtsuki_graded_tower_",
       "file": "beans/defs/qou-7jok--build-the-joint-graded-tower-over-4-15-2b-3-from-t.md",
       "page": "qou-7jok/"
+    },
+    {
+      "id": "qou-7k0l",
+      "title": "Exact solutions for the 4 other paper-cited angle producers that use scipy.optimize.minimize",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-n72n",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T05:08:17Z",
+      "updatedAt": "2026-12-11T05:08:17Z",
+      "preview": "These producers feed witnesses cited by the molecular-construction blocks (`domain-weight-vsepr-angles`, `symmetric-block-domain-weight`) and use scipy.optimize.minimize (three of them with random restarts):\n\n- `computations/h2o_angle_q2_symmetric_block.py` (minimize)\n- `computations/molecular_angle_derive_related.py` (minimize + random restarts)\n- `computations/molecular_angle_symmetric_block_gen",
+      "file": "beans/defs/qou-7k0l--other-4-cited-angle-producers-scipy-optimize-minimize-to-exa.md",
+      "page": "qou-7k0l/"
     },
     {
       "id": "qou-7k15",
@@ -46562,6 +46592,21 @@
       "page": "qou-eo5q/"
     },
     {
+      "id": "qou-eocf",
+      "title": "Prove or refute that every tensor-tower summand is detected by a braid closure (conj:knot-eigenbasis-detection)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T05:06:06Z",
+      "updatedAt": "2026-12-11T05:06:06Z",
+      "preview": "Split from prop:knot-eigenbasis-complete item 2 on owner card 2026-12-11, verbatim: \"Cite item 1, conj 2–3 (Recommended)\". Claim: for every two-row λ there is β ∈ B_n with y_λ χ_λ(ρ_n(β)) ≠ 0 in tr_M(ρ_n(β)). Known for n = 2 only (two_strand_blocks_detected).\n\n## Done when\n\nProved in Lean for all n (y_λ a nonzero quantum dimension and a braid with χ_λ ≠ 0), or refuted and the conjecture retired to",
+      "file": "beans/defs/qou-eocf--prove-every-tensor-tower-summand-is-detected.md",
+      "page": "qou-eocf/"
+    },
+    {
       "id": "qou-eodz",
       "title": "Cite [khesin2003] at rem:helicity-physical",
       "status": "completed",
@@ -65132,6 +65177,21 @@
       "page": "qou-lxqf/"
     },
     {
+      "id": "qou-lxvm",
+      "title": "Prove or refute that the tensor-tower summands span the physical state space (conj:knot-eigenbasis-spanning)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T05:06:06Z",
+      "updatedAt": "2026-12-11T05:06:06Z",
+      "preview": "Split from prop:knot-eigenbasis-complete item 3 on owner card 2026-12-11, verbatim: \"Cite item 1, conj 2–3 (Recommended)\". Claim: the blocks labelled by two-row partitions span V_phys = lim V^{⊗n} along x ↦ x ⊗ v₀ by finite sums; the argument uses the branching rule along H_n ⊂ H_{n+1}.\n\n## Done when\n\nProved in Lean from the decomposition (bean qou-vaxh) and the branching rule, or refuted and reti",
+      "file": "beans/defs/qou-lxvm--prove-tensor-tower-summands-span-the-direct-limit.md",
+      "page": "qou-lxvm/"
+    },
+    {
       "id": "qou-lxyl",
       "title": "fermion-boson-knot-link: derive π_V detection and spin statements",
       "status": "todo",
@@ -68654,6 +68714,21 @@
       "page": "qou-n6u5/"
     },
     {
+      "id": "qou-n72n",
+      "title": "Epic: exact solutions — replace every numerical search behind a paper-cited value with an exact solution",
+      "status": "todo",
+      "type": "epic",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T05:08:17Z",
+      "updatedAt": "2026-12-11T05:08:17Z",
+      "preview": "Owner, 2026-12-11, verbatim: \"bean to find exact solutions\".\n\nReplace every numerical search (optimiser, random restarts, finite-difference derivative, float LP) behind a paper-cited value with an EXACT solution: a closed form, or an algebraic number given as a specific root of an explicit polynomial over ℚ(q), evaluated in mpmath (≥ 80 dps, no float64).\n\nContext: PR #13420 did this for `computati",
+      "file": "beans/defs/qou-n72n--exact-solutions-replace-every-numerical-search-behind-cited-v.md",
+      "page": "qou-n72n/"
+    },
+    {
       "id": "qou-n730",
       "title": "DP-5 Moment–cumulant and EGF files onto moment_cumulant_ode",
       "status": "completed",
@@ -68682,6 +68757,21 @@
       "preview": "Independent proof-narrative-lean-equiv review, 2026-12-07 (epic qou-lfe3), recorded in folio/quantum-observable-universe/brings-surface/brings-is-qou.qa.json.\n\nFinding: disagree: narrative concludes Sigma_4 determines a QOU for general q; brings-is-qou.lean:362-376 fixes q=1 ('qCasimir (1 : R) 1 0', :368), builds rank 3 into WoronowiczCotangent := Fin 3 -> R (:212) and takes Kummer as a hypothesis",
       "file": "beans/defs/qou-n79j--fix-agreement-disagree-brings-is-qou-brings-surfac.md",
       "page": "qou-n79j/"
+    },
+    {
+      "id": "qou-n7c8",
+      "title": "Formalise leitner2006 Thm 3.7 in Lean (prop:skew-poisson-integration, provedIn)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T05:06:06Z",
+      "updatedAt": "2026-12-11T05:06:06Z",
+      "preview": "prop:skew-poisson-integration (folio/quantum-observable-universe/models-of-qous/skew-poisson-integration.ts) is provedIn leitner2006 Thm 3.7 (#13419). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". The Lean today covers the PBW basis and formal group law for one-dimensional H_i (FormalGroups.PBW.formalGroup_of_splay); missing: U = Di",
+      "file": "beans/defs/qou-n7c8--formalise-leitner2006-thm-3-7-in-lean.md",
+      "page": "qou-n7c8/"
     },
     {
       "id": "qou-n7mj",
@@ -92521,6 +92611,21 @@
       "page": "qou-v9cd/"
     },
     {
+      "id": "qou-vaxh",
+      "title": "Formalise in Lean the cited decomposition of the tensor tower (prop:knot-eigenbasis-complete, provedIn jimbo1986/wenzl1988)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T05:06:06Z",
+      "updatedAt": "2026-12-11T05:06:06Z",
+      "preview": "prop:knot-eigenbasis-complete (folio/quantum-observable-universe/braids-and-knots/knot-eigenbasis-complete.ts) is provedIn jimbo1986 (q-Schur–Weyl duality) and wenzl1988 (semisimplicity and seminormal basis of H_n(q) at generic q). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". The Lean today proves only n = 2 (QOU.Braiding.two_stran",
+      "file": "beans/defs/qou-vaxh--formalise-jimbo-wenzl-tensor-tower-decomposition-in-lean.md",
+      "page": "qou-vaxh/"
+    },
+    {
       "id": "qou-vayp",
       "title": "Unclaimed owner threads from session_01VQDpPcGfQnYtGnKTekPURH: intro fast-pass, observer intent/Out(A), test particles",
       "status": "completed",
@@ -102097,6 +102202,21 @@
       "page": "qou-yslf/"
     },
     {
+      "id": "qou-ysqm",
+      "title": "Exact LP for the 3 paper-cited linprog producers: exact rational LP or an exact dual certificate",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-n72n",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T05:08:17Z",
+      "updatedAt": "2026-12-11T05:08:17Z",
+      "preview": "These producers solve LPs with float64 scipy.optimize.linprog behind cited witnesses:\n\n- `computations/benzene_assembly_spine.py`: a box-bounded knapsack used to count vertices\n- `computations/co_bond_order_active_set.py`: linprog ×3, plus one minimize\n- `computations/rho_k_h3a_lp_dual.py`: linprog ×6\n\nRoute: solve the LP in exact rational arithmetic (Fraction simplex), or keep the solve and verif",
+      "file": "beans/defs/qou-ysqm--3-linprog-producers-exact-rational-lp-or-dual-certificate.md",
+      "page": "qou-ysqm/"
+    },
+    {
       "id": "qou-ystb",
       "title": "Cite 0305423v3.pdf at prop:q-plancherel-asymptotic-skeleton",
       "status": "scrapped",
@@ -104014,6 +104134,21 @@
       "page": "qou-zkzs/"
     },
     {
+      "id": "qou-zl0p",
+      "title": "master_atlas_jacobian_80dps: replace finite-difference Jacobians (≈45–50 good digits of 80) with exact derivatives",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-n72n",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T05:08:17Z",
+      "updatedAt": "2026-12-11T05:08:17Z",
+      "preview": "`computations/master_atlas_jacobian_80dps.py` takes dO/dq₀ (and the implicit dq₀/d(m_p/m_e) via Φ_p′) by central differences, at eps = 1e-30 and eps_q = 1e-31, for every observable. Measured at #13420: swapping only the VSEPR angle routine moved the theta_* `jacobian.dO_dq0` at ~1e-46 relative, so the 80-digit `jacobian` and `sigma_pred` strings carry roughly 45–50 good digits; the rest are manufa",
+      "file": "beans/defs/qou-zl0p--atlas-finite-difference-jacobians-to-exact-derivatives.md",
+      "page": "qou-zl0p/"
+    },
+    {
       "id": "qou-zljf",
       "title": "Prove conj:q-heat-kernel-spectral-decomposition (Peter-Weyl decomposition of the q-heat kernel)",
       "status": "todo",
@@ -105175,6 +105310,21 @@
       "preview": "Fix both Ref: lines in WindingGFTransform.lean — the identifier attached to this key (use the registered one) and the garoufalidis-gu-marino2021 / arXiv-2012.00062 mismatch (that arXiv id belongs to garoufalidis-gu-marino2023peacock).\n\nSource: `library/arxiv-1112.5179v1/1112.5179v1.pdf` (`dimofte-gaiotto-gukov2013`)\nRelevance: **core** — agent assessment, not yet adjudicated.\n\nRaised by `local/pap",
       "file": "beans/defs/qou-zxlz--cite-dimofte-gaiotto-gukov2013-at-contentquantum-o.md",
       "page": "qou-zxlz/"
+    },
+    {
+      "id": "qou-zxm2",
+      "title": "Triage the 32 remaining paper-cited producers that import numpy (float64 exposure + numerical search)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-n72n",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T05:08:17Z",
+      "updatedAt": "2026-12-11T05:08:17Z",
+      "preview": "At #13420, 33 producers behind witnesses cited from `folio/**.md|.ts` import numpy. One is fixed (`molecular_angle_master_table.py`). The other 32 need triage: is numpy in the VALUE path (float64 exposure), and is there a numerical search (optimiser, eigen-solve used as a root find, finite differences)? An import is not exposure: decide by a runtime call counter, as in the `qou-oiz3` method, not b",
+      "file": "beans/defs/qou-zxm2--triage-32-cited-producers-that-import-numpy.md",
+      "page": "qou-zxm2/"
     },
     {
       "id": "qou-zxuy",
@@ -110892,8 +111042,8 @@
         "page": "qou-ufju/"
       }
     ],
-    "orphanOpen": 436,
-    "openTotal": 2268,
+    "orphanOpen": 446,
+    "openTotal": 2278,
     "coveredOpen": 1819,
     "duplicateIds": 0
   }
