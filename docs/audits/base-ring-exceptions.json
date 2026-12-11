@@ -289,10 +289,27 @@
    "pr": "#11438",
    "reason": "Associativity of the tensor in the glued semisimplified Temperley–Lieb category; built on the negligible quotient over a field (bean hkmt)."
   },
+  "HeckeTemperleyLieb/TLGluedBalanced.lean": {
+   "field-class": 1,
+   "field-tactic": 1,
+   "pr": "#13460",
+   "reason": "Hand-reviewed 2026-12-11: balancing twist on the glued semisimplified Temperley–Lieb category; the glued Temperley–Lieb stack it builds on is field-bound (TLZigzag zig/zag with the cup P = δ⁻¹ e, TLGluedAssoc, TLGluedMonoidal; all field exceptions under #11438), and its objects live in TLMonObj, the idempotent completion of the quotient by negligible morphisms over a field. A ring restatement needs that upstream stack restated first (bean hkmt). The one field_simp clears A⁻¹ in the curl cancellation (A³)²·A⁻⁶ = 1."
+  },
+  "HeckeTemperleyLieb/TLGluedBraided.lean": {
+   "field-class": 3,
+   "field-tactic": 5,
+   "pr": "#13460",
+   "reason": "Hand-reviewed 2026-12-11: braiding and hexagons on the glued semisimplified Temperley–Lieb category; the glued Temperley–Lieb stack it builds on is field-bound (TLZigzag zig/zag with the cup P = δ⁻¹ e, TLGluedAssoc, TLGluedMonoidal; all field exceptions under #11438), and its objects live in TLMonObj, the idempotent completion of the quotient by negligible morphisms over a field. A ring restatement needs that upstream stack restated first (bean hkmt). The five field_simp calls clear δ⁻¹ and A⁻¹ in scalar identities of that stack."
+  },
   "HeckeTemperleyLieb/TLGluedMonoidal.lean": {
    "field-class": 1,
    "pr": "#11438",
    "reason": "Linear monoidal structure on the glued semisimplified Temperley–Lieb category; built on the negligible quotient over a field (bean hkmt)."
+  },
+  "HeckeTemperleyLieb/TLGluedRibbon.lean": {
+   "field-class": 1,
+   "pr": "#13460",
+   "reason": "Hand-reviewed 2026-12-11: right duals and ribbon structure on the glued semisimplified Temperley–Lieb category; the glued Temperley–Lieb stack it builds on is field-bound (TLZigzag zig/zag with the cup P = δ⁻¹ e, TLGluedAssoc, TLGluedMonoidal; all field exceptions under #11438), and its objects live in TLMonObj, the idempotent completion of the quotient by negligible morphisms over a field. A ring restatement needs that upstream stack restated first (bean hkmt). The cup is δ⁻¹ e₀, so δ must be invertible."
   },
   "HeckeTemperleyLieb/TLGluedTensor.lean": {
    "field-class": 4,
