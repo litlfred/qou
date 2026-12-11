@@ -9,7 +9,7 @@ tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-11T15:20:00Z
-updated_at: 2026-12-11T15:20:00Z
+updated_at: 2026-12-11T22:31:31Z
 related: [qou-h0v1]
 ---
 
@@ -18,3 +18,7 @@ prop:t-beta-markov-frobenius-collapse (folio/quantum-observable-universe/mass-en
 ## Done when
 
 Lean proves (I) and (P) for H_n(q) over an ordered commutative ring at the Markov parameter (or a Hoefsmit orthogonal model with star = transpose, instantiating QOU.MassTheory.Backing.MarkovGramStarPositive.star_trace_of_model), and the null-cone identification; the remark cites the declarations.
+
+## Fill-lean 2026-12-11 (qou PR #13694, branch claude/fill-lean-F1-2026-12-11)
+
+(I) and (P) for all n are on main (wtrace_dag, wtrace_mul_dag_nonneg) and now cited. The null-cone identification is proved in project files fill-lean-drain-beans-2026-12-11/F1-held-WtraceTwistedNullCone.lean but needs [Field K] (seminormalRep over a field): port to the ring seminormalRepOf before it lands.

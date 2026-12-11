@@ -10,7 +10,7 @@ tags:
     - citation-lean
     - brings-surface
 created_at: 2026-12-11T18:50:00Z
-updated_at: 2026-12-11T20:49:33Z
+updated_at: 2026-12-11T22:31:31Z
 ---
 
 Result-completeness drain vol3, 2026-12-11. thm:generation-completeness now states reachability of every knot from the unknot T_{1,0} by crossing changes (genus <= 4 as a special case), provedIn lickorish1997 Ch. 1 (finite unknotting number), with the reversal argument in prf:generation-completeness. The Lean declaration generation_completeness takes a crossing-descent property as a structure field. Owner 2026-12-11, verbatim: "external citation counts as a proof.... but then needs bean to formalize in lean".
@@ -27,3 +27,7 @@ Scope widened 2026-12-11 (vol3 fix round 2, after independent review rr-vol3 not
 
 
 2026-12-11: the content block now cites this work item as its tracking work item (owner card "Apply all", worker R1).
+
+## Fill-lean 2026-12-11 (qou PR #13693, branch claude/fill-lean-E-2026-12-11)
+
+RESEARCH: no knot-isotopy model in the repo. Route: knot type = Markov class of a braid word; show the descending sign choice gives a word Markov-equivalent to the trivial one. Est. 1-2 weeks.

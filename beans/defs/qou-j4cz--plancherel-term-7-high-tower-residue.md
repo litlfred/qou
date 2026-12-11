@@ -9,7 +9,7 @@ tags:
     - result-completeness
     - tracking
 created_at: 2026-12-11T14:30:59Z
-updated_at: 2026-12-11T14:30:59Z
+updated_at: 2026-12-11T22:31:31Z
 ---
 
 Demoted from prop:plancherel-term-7-formulation by the result-completeness drain 2026-12-11 (owner standing rule, verbatim "Yes, standing rule (Recommended)", rule 1). The block defines the curvature-rank-k residue functional with the Molien weight and asserts that the high-tower mass contribution is alpha * sum_{k>=4} Phi_k with alpha = m_e 8G. No theorem states the claim: the lean.ref plancherel_term_7 is a def over abstract blocks with the dim_q^2/[n]! weight, not the Molien weight. Its checkable mathematical content (normalisation and positivity of the Molien weight) rests on the fake-degree identity (steinberg1964).
@@ -17,3 +17,7 @@ Demoted from prop:plancherel-term-7-formulation by the result-completeness drain
 ## Done when
 
 Split the block: (a) a definition of Phi_k with the Molien weight; (b) a proposition, proved in Lean, that the Molien weights are positive for q > 1 and sum to 1 (fake-degree identity, citing steinberg1964 or proved); (c) the extraction claim kept as a conjecture with a precise statement of what "extracts the high-tower contribution" means, with no measured constant in the formal statement.
+
+## Fill-lean 2026-12-11 (qou PR #13688, branch claude/fill-lean-B1-2026-12-11)
+
+Parts (a)+(b) done: prop:molien-weight-probability, Lean QOU.MassTheory.MolienWeightProbability (positivity for q > 1, sum = 1 via molienSum_eq_qFactorial; molienPhi = Phi_k with the Molien weight). (c) restated with an unspecified constant alpha; open: a definition of the high-tower part m^{>=4} independent of Phi.

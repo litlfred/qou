@@ -9,7 +9,7 @@ tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-11T15:50:00Z
-updated_at: 2026-12-11T15:50:00Z
+updated_at: 2026-12-11T22:31:31Z
 related: [qou-h0v1]
 ---
 
@@ -18,3 +18,7 @@ Filed by the Vol I–II result-completeness drain (owner standing rule 2026-12-1
 ## Done when
 
 Proof (Lean) or counterexample for the braided statement; conjecture status updated.
+
+## Fill-lean 2026-12-11 (qou PR #13695, branch claude/fill-lean-F2-2026-12-11)
+
+Triage: believed true (universal calculus Omega^1 = ker mu in an abelian monoidal category with exact tensor; braiding not needed). Route: Mathlib Mon_/Bimod plus kernels. Est. 1-2 days. prop:categorical-connection-unique now states non-emptiness as commutative / conditional.

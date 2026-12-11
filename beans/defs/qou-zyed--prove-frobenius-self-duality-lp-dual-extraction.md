@@ -9,7 +9,7 @@ tags:
     - result-completeness
     - tracking
 created_at: 2026-12-11T14:22:19Z
-updated_at: 2026-12-11T20:49:37Z
+updated_at: 2026-12-11T22:31:31Z
 ---
 
 Demoted from prop:frobenius-self-duality-forces-lp-dual-extraction by the result-completeness drain 2026-12-11 (owner standing rule, verbatim "Yes, standing rule (Recommended)", rule 1). The lean.ref names a structure that takes the trace and the pairing as data. Not formalised: the radical I_n of the Markov trace is the sum of the blocks with three or more rows at z = q^3/(q^2+1); H_n/I_n = TL_n(q); the descended pairing is non-degenerate on TL_n(q) over R; and the LP strong-duality reading of Obs_tau as shadow prices.
@@ -21,3 +21,7 @@ Lean proofs of: the radical description, H_n/I_n = TL_n(q), non-degeneracy of th
 
 
 2026-12-11: the content block now cites this work item as its tracking work item (owner card "Apply all", worker R1).
+
+## Fill-lean 2026-12-11 (qou PR #13688, branch claude/fill-lean-B1-2026-12-11)
+
+Radical, H/rad = TL, non-degeneracy and Obs_tau: TL = TL^* proved: prop:markov-quotient-frobenius-self-duality, Lean markov_quotient_frobenius_self_duality. Remaining: a precise LP on TL_n with order and strong-duality hypotheses, and the shadow-price identification.

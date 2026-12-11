@@ -9,7 +9,7 @@ tags:
     - result-completeness
     - tracking
 created_at: 2026-12-11T12:00:00Z
-updated_at: 2026-12-11T12:00:00Z
+updated_at: 2026-12-11T22:31:31Z
 ---
 
 Split from prop:qou-is-ccc by the 2026-12-11 result-completeness drain (owner standing rule 1, verbatim "Yes, standing rule (Recommended)"). Claim: for a chain of adjacent aeons in an affine chart of a QOU, the initial boundary datum CMB(S_0^(k+1)) of each aeon equals the terminal degree >= 1 boundary datum of its predecessor on the shared aeon boundary. The proposition now proves only CCC-1 and CCC-3 (QOU.qou_is_ccc_statement); adjacency gives the shared boundary, but no construction of the CMB datum of an aeon from its predecessor exists, in prose or in Lean.
@@ -17,3 +17,7 @@ Split from prop:qou-is-ccc by the 2026-12-11 result-completeness drain (owner st
 ## Done when
 
 The CMB-of-aeon construction is defined (beyond the field structure of JetHorizon), the identity is proved in Lean for adjacent aeons, and the conjecture is folded back into prop:qou-is-ccc; or a counterexample chain is exhibited and the conjecture retired to fsh-guts with the owner's consent.
+
+## Fill-lean 2026-12-11 (qou PR #13691, branch claude/fill-lean-D1-2026-12-11)
+
+RESEARCH: no construction of the CMB datum of an aeon from its predecessor; providing one is a core-definition change (owner card). Route: CMB(S_0^(k+1)) as the degree >= 1 jet restriction of JetHorizon on the shared boundary.
