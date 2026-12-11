@@ -31,7 +31,7 @@
     "two-loop",
     "selection-rule"
   ],
-  "leanRef": "qou:QOU.Core.BringSunsetSchur.SchurDatum.spectral_sunset_statement_of_schur",
+  "leanRef": "qou:QOU.Core.BringSunsetSchur.spectral_sunset_statement_of_schur",
   "text": "bring-spectral-sunset-selection.md",
   "provenance": "authored"
 }

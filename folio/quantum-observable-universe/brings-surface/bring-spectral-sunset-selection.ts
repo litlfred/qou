@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:bring-spectral-sunset-selection",
   title: "Selection rule for the typed spectral sunset on Bring's surface",
-  lean: { ref: "qou:QOU.Core.BringSunsetSchur.SchurDatum.spectral_sunset_statement_of_schur" },
+  lean: { ref: "qou:QOU.Core.BringSunsetSchur.spectral_sunset_statement_of_schur" },
   cites: ["serre1977"],
   uses: ["prop:bring-harmonic-types", "prop:bring-reflection-parity"],
   tags: ["brings-surface", "harmonics", "representation-theory", "maass", "two-loop", "selection-rule"],
@@ -12,7 +12,7 @@ export default proposition({
     {
       kind: "status",
       date: "2026-12-11",
-      body: "Fill-lean wave (bean `qou-kmno`): the selection rule (S) is now a conclusion, proved in `QOU/Core/BringSunsetSchur.lean` (`SchurDatum.selection`, from `invariant_functional_eq_zero`, `trilinear_isotypic_eq_zero`, `trilinear_parity_eq_zero`) over a commutative ring with 120 and 2 units. The remaining hypotheses are the invariance of the triple integral under S5 and the reflection (analytic: isometries preserve the area form) and, in Lean, the field `no_invariants`: a type triple with N = 0 has no invariants in its tensor product (the character formula for the multiplicity, serre1977). The Schur argument formerly in rem:bring-sunset-selection-schur is now the proof.",
+      body: "Fill-lean wave (bean `qou-kmno`): the selection rule (S) is now a conclusion, proved in `QOU/Core/BringSunsetSchur.lean` (`bring_selection`, from `MathlibExt/InvariantTrilinearSchur.lean`: `invariant_functional_eq_zero`, `trilinear_isotypic_eq_zero`, `trilinear_parity_eq_zero`, `SchurTypedDatum.selection`) over a commutative ring with 120 and 2 units. The remaining hypotheses are the invariance of the triple integral under S5 and the reflection (analytic: isometries preserve the area form) and, in Lean, the field `SchurTypedDatum.no_invariants`: a type triple with N = 0 has no invariants in its tensor product (the character formula for the multiplicity, serre1977). The Schur argument formerly in rem:bring-sunset-selection-schur is now the proof.",
     },
     {
       kind: "status",

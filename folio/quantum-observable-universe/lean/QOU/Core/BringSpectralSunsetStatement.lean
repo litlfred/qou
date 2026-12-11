@@ -7,7 +7,7 @@ import QOU.Core.BringSpectralSunset
 type-adapted eigenbasis, `C_{abc} = 0` unless `N(ρ_a, ρ_b, ρ_c) ≠ 0` and an even number of the
 three modes are reflection-odd. In Lean `(S)` is the field `TypedCut.selection`; it is derived
 from isometry invariance of the integral and Schur's lemma in `QOU/Core/BringSunsetSchur.lean`
-(`SchurDatum.selection`), which is the block's `lean.ref`. Under `(S)`, the sunset on every
+(`bring_selection`), which is the block's `lean.ref`. Under `(S)`, the sunset on every
 finite cut is the sum over allowed typed triples, the forbidden part and every forbidden
 partial sunset vanish, and the counts are those of `BringTripleSelection.lean`. Weights and triple products live in any commutative ring.
 -/
