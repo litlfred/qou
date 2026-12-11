@@ -1300,6 +1300,12 @@ import QOU.EightfoldWay.LinkingDoesNotFixCharge
 import QOU.EightfoldWay.MarkovTraceKeepsBothChannels
 import QOU.EightfoldWay.MesonEmEndpointNotQDim
 import QOU.EightfoldWay.MesonFusionReadingNotSelected
+import QOU.EightfoldWay.MesonGammaGammaRatioEquivalence
+import QOU.EightfoldWay.StrangeDownRatioFromGenerationWords
+import QOU.EightfoldWay.StrangeDownRatioAnyWord
+import QOU.EightfoldWay.StrangeDownRatioSumOfWords
+import QOU.EightfoldWay.MesonQQbarChannelNotThreeFour
+import QOU.EightfoldWay.KaonChannelRangeFromStrands
 import QOU.EightfoldWay.MesonH4StrandPairAndUvGate
 import QOU.EightfoldWay.MesonJonesTraceUnitRatio
 import QOU.EightfoldWay.MesonLabelEmbeddings
@@ -2220,6 +2226,7 @@ import QOU.Nuclear.UnifiedHamiltonianDifferenceLaws
 import QOU.Nuclear.UnifiedTopologicalAtlasWeld
 import QOU.Nuclear.UniversalScaleMinimax
 import QOU.Nuclear.UqSU4CasimirContentIdentity
+import QOU.Nuclear.UqSU4CasimirFromFullTwist
 import QOU.Nuclear.UqSU4CasimirOfYoungShape
 import QOU.Nuclear.VertexAverageIdentities
 import QOU.Nuclear.WeakVertexTwoTerm
@@ -2475,6 +2482,7 @@ import QOU.StandardModel.Su3StructureConstants
 import QOU.StandardModel.Su3Su2U1Z6GroupAndCommutant
 import QOU.StandardModel.ThetaQcdFramingCp
 import QOU.StandardModel.TorusLinkElectroweakSchurRatio
+import QOU.StandardModel.TransferChannelAndQuantumPressureCalculus
 import QOU.StandardModel.TwistBatteryVacuity
 import QOU.StandardModel.TwistChargeAnomalyReduction
 import QOU.StandardModel.TwistSeparationContent

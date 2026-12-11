@@ -7,9 +7,10 @@ The classical Bloch group `𝓑(ℂ)` is presented by the five-term relation
 of the dilogarithm `Li₂`.  The **quantum Bloch group** `𝔅(q)(R)` replaces
 this with the **pentagon identity** of the quantum dilogarithm `Φ_q`,
 
-  `Φ_q(u) Φ_q(v) = Φ_q(v) Φ_q(u v) Φ_q(u)`,   where  `u v = q (v u)`,
+  `Φ_q(v) Φ_q(u) = Φ_q(u) Φ_q(-v u) Φ_q(v)`,   where  `u v = q (v u)`,
 
-i.e. the Yang–Baxter equation in exponential form.  The generating data
+from which the Yang–Baxter equation follows through the Heisenberg double
+(Kashaev 1996, §3).  The generating data
 of the group is a pair `(u, v)` in an `R`-algebra satisfying the
 quantum-torus relation `u v = q • (v u)` — the operator condition under
 which the pentagon identity holds.  This is the algebraic (pre-archimedean)
@@ -27,8 +28,9 @@ namespace QOU
 quantum-torus pair `(u, v)` in an `R`-algebra `A` satisfying
 `u * v = q • (v * u)`.  This is exactly the relation under which the
 quantum-dilogarithm pentagon identity
-`Φ_q(u) Φ_q(v) = Φ_q(v) Φ_q(u v) Φ_q(u)` (Yang–Baxter in exponential
-form) holds, and it linearises to the Hecke relation
+`Φ_q(v) Φ_q(u) = Φ_q(u) Φ_q(-v u) Φ_q(v)` holds (for the corpus
+`Φ_q(z) = ∏_{k≥1} (1 - q^{-k} z)⁻¹`; proved as
+`QOU.FaddeevKashaevPentagon.faddeev_kashaev_pentagon_corpus_normalisation`), and it linearises to the Hecke relation
 `σ² = (q − q⁻¹) σ + 1` on the traced volumes. -/
 structure QuantumBlochGroup (R : Type*) [CommRing R] (q : R)
     (A : Type*) [Ring A] [Algebra R A] where

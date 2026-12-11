@@ -24,7 +24,7 @@ export default theorem({
       "computations/probes/ontological-transcription-counting-tower-probe.witness.json",
     status: "verified",
   },
-  uses: [
+  uses: ["prop:vacuum-monoid", 
     "def:quantum-universe",
     "def:quantum-observable-universe",
     "def:aether-parameter",

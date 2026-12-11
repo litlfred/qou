@@ -54,11 +54,8 @@ cut `IsLogCut L` (zero `Real.log` or analytic imports).
   weight `t ∈ [0.499, ½]`, `E₀·L(q,t) > 1.25 · B_AME(²H)`.
 * `required_weight_far_from_balanced` — conversely, **any** `t` reproducing a
   deuteron binding `≤ 2.4` satisfies `t ≤ 0.4`.
-* `derived_weight_near_balanced` — the derived rational weight satisfies
-  `t = ½ − δ/4 ∈ [0.4996, ½]` over every ordered field `K`.
-* `no_flavour_split_rescue` — combining the last two: the departure from
-  balance that the deuteron demands exceeds `250 ×` the derived flavour split
-  `δ/4`.
+* The bounds on the derived weight `t = ½ − δ/4` on the proton-pin interval are an evaluation
+  at the input `q₀`, retired from Lean (owner card 2026-12-11, "Extend the Dec 7 rule to all").
 
 ## Scope of the negative — scope (a), NOT scope (b)
 
@@ -363,79 +360,6 @@ theorem required_weight_far_from_balanced {L : K → K} (hL : IsLogCut L)
   linarith only [hbind, hprod, hc_end]
 
 /-! ## §7. Purely rational derived colour weight bounds over any ordered field `K` -/
-
-/-- The derived weight `t = ½ − δ(q)/4` is near-balanced over every ordered field `K`:
-on the proton-pin interval `0 ≤ δ(q) ≤ 0.001377`. -/
-theorem flavorDelta_small {q : K}
-    (hq1 : (1.1099785 : K) ≤ q) (hq2 : q ≤ 1.1099786) :
-    0 ≤ flavorDelta q ∧ flavorDelta q ≤ 0.001377 := by
-  have hq0 : (0 : K) < q := lt_of_lt_of_le (by norm_num) hq1
-  have hq4pos : (0 : K) < q ^ 4 := pow_pos hq0 4
-  have hq4hi : q ^ 4 ≤ 1.5180 := by
-    calc q ^ 4 ≤ (1.1099786 : K) ^ 4 := pow_le_pow_left₀ hq0.le hq2 4
-      _ ≤ 1.5180 := by norm_num
-  have hinvlo : (0.6587 : K) ≤ (q ^ 4)⁻¹ := by
-    rw [le_inv_comm₀ (by norm_num) hq4pos]
-    exact le_trans hq4hi (by norm_num)
-  have hq4lo : (1 : K) ≤ q ^ 4 := one_le_pow₀ (le_trans (by norm_num) hq1)
-  have hinvhi : (q ^ 4)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ hq4lo
-  have hsub_nn : (0 : K) ≤ 1 - (q ^ 4)⁻¹ := sub_nonneg.mpr hinvhi
-  have hsub_hi : 1 - (q ^ 4)⁻¹ ≤ 1 - 0.6587 := sub_le_sub_left hinvlo 1
-  have hsq : (q - 1) ^ 2 ≤ 0.01209530 := by
-    have hq_sub_nn : (0 : K) ≤ q - 1 := by
-      have hc : (0 : K) ≤ 1.1099785 - 1 := by norm_num
-      linarith only [hq1, hc]
-    have hq_sub_hi : q - 1 ≤ 0.1099786 := by
-      have hc : (1.1099786 : K) - 1 = 0.1099786 := by norm_num
-      linarith only [hq2, hc]
-    calc (q - 1) ^ 2 ≤ (0.1099786 : K) ^ 2 := pow_le_pow_left₀ hq_sub_nn hq_sub_hi 2
-      _ ≤ 0.01209530 := by norm_num
-  have hsq0 : (0 : K) ≤ (q - 1) ^ 2 := sq_nonneg _
-  constructor
-  · unfold flavorDelta
-    positivity
-  · unfold flavorDelta
-    have hprod_sq : (q - 1) ^ 2 * (1 - (q ^ 4)⁻¹) ≤ 0.01209530 * (1 - 0.6587) :=
-      mul_le_mul hsq hsub_hi hsub_nn (by norm_num)
-    calc (q - 1) ^ 2 * (1 - (q ^ 4)⁻¹) / 3
-        ≤ 0.01209530 * (1 - 0.6587) / 3 := div_le_div_of_nonneg_right hprod_sq (by norm_num)
-      _ ≤ 0.001377 := by norm_num
-
-/-- **The derived colour weight is bar-balanced to one part in a thousand** over every
-ordered field `K`: `t = ½ − δ(q)/4 ∈ [0.4996, ½]` on `[1.1099785, 1.1099786]`. -/
-theorem derived_weight_near_balanced {q : K}
-    (hq1 : (1.1099785 : K) ≤ q) (hq2 : q ≤ 1.1099786) :
-    (0.4996 : K) ≤ tDerived q ∧ tDerived q ≤ 1 / 2 := by
-  obtain ⟨hd0, hdhi⟩ := flavorDelta_small hq1 hq2
-  constructor
-  · unfold tDerived
-    have h4 : flavorDelta q / 4 ≤ 0.001377 / 4 := div_le_div_of_nonneg_right hdhi (by norm_num)
-    calc (0.4996 : K) ≤ 1 / 2 - 0.001377 / 4 := by norm_num
-      _ ≤ 1 / 2 - flavorDelta q / 4 := sub_le_sub_left h4 (1 / 2)
-  · unfold tDerived
-    have h4 : (0 : K) ≤ flavorDelta q / 4 := div_nonneg hd0 (by norm_num)
-    linarith only [h4]
-
-/-- **The flavour split cannot rescue the deuteron.** -/
-theorem no_flavour_split_rescue {L : K → K} (hL : IsLogCut L)
-    (hlog2 : (0.6931471803 : K) < L 2) {me q t : K}
-    (hq1 : (1.1099785 : K) ≤ q) (hq2 : q ≤ 1.1099786)
-    (hzlo : (0.6126879 : K) ≤ zD q) (hzhi : zD q ≤ 0.6126881)
-    (hhlo : (0.2090601 : K) ≤ hq q) (hhhi : hq q ≤ 0.2090604)
-    (hE : (4.185980 : K) ≤ E0 me q)
-    (hthi : t ≤ 1 / 2)
-    (hbind : BSymDeuteron L me q t ≤ 2.4) :
-    250 * (flavorDelta q / 4) < tDerived q - t := by
-  have hle : t ≤ 0.4 :=
-    required_weight_far_from_balanced hL hlog2 hzlo hzhi hhlo hhhi hE hthi hbind
-  have hd := (derived_weight_near_balanced hq1 hq2).1
-  have hdhi := (flavorDelta_small hq1 hq2).2
-  have h250 : 250 * (flavorDelta q / 4) ≤ 250 * (0.001377 / 4) := by
-    have h4 : flavorDelta q / 4 ≤ 0.001377 / 4 := div_le_div_of_nonneg_right hdhi (by norm_num)
-    exact mul_le_mul_of_nonneg_left h4 (by norm_num)
-  have hc : (250 : K) * (0.001377 / 4) < 0.4996 - 0.4 := by norm_num
-  have hgap : (0.4996 : K) - 0.4 ≤ tDerived q - t := sub_le_sub hd hle
-  exact lt_of_le_of_lt h250 (lt_of_lt_of_le hc hgap)
 
 end OrderedFieldKernel
 
