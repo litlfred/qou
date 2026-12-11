@@ -99,6 +99,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "Statement: Q_beta^cat = Q_beta^A cos(alpha - b hbar^2/2)(1 - b^2 hbar^4)(1 - 2 b^3 hbar^6)(1 - 2 b^4 b^4 hbar^8)(1 - (b^2 + 1/2) b^5 hbar^10)..., 'This derives the free-neutron beta-decay Q-value', with +0.0071 ppm residual at the muon pin. Lean q_beta_categorical_precision_ladder (lean/QOU/Transcendental/BraidsAndKnots/QBetaCategoricalPrecisionLadderReal/QBetaCategoricalPrecisionLadder.lean:16) states Q_beta_categorical q m_e = Q_beta_form_A q m_e * cos(alpha q - hoefsmitB q * hbarQ q^2/2) * ... with jonesHopfClassicalLimit for the -2 coefficients, proved by 'unfold Q_beta_categorical N1_factor ... N5_factor; ring'. That is a by-definition identity; why each rung's coefficient arises is not formalised. The .ts note (2026-12-07) reclassifies it as a remark supported only by a fit/comparison."
+      },
+      {
+        "field_hash": {
+          "md": "d30ae7550530",
+          "ts": "96ecbd2e9f77",
+          "lean": "566c05bc7f22",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/QBetaCategoricalPrecisionLadderReal/QBetaCategoricalPrecisionLadder.lean"
+        },
+        "result": "warn",
+        "notes": "TIE-BREAK: the boxed five-factor product matches q_beta_categorical_precision_ladder factor for factor (N1 cos(alpha - b hbar^2/2), N2 1 - b^2 hbar^4, N3 with jonesHopfClassicalLimit = -2, N4 -2 b^4 b^4 hbar^8, N5 -(b^2 + 1/2) b^5 hbar^10). There is no narrative proof (the block is now a remark, .ts 2026-12-07), so there is nothing to drift from in steps. Warn because the md says the ladder is 'derived' by a categorical recursion and the Lean carries no derivation: the per-rung sources (Kashiwara f1, J_Hopf) exist only as docstrings on definitions. Also the md says 'four-rung' in line 2 and 'five rungs' in the same paragraph.",
+        "reviewed_at": "2026-12-11T17:16:21.000Z",
+        "reviewed_sha": "843e729ff8f6fb0c48c5d12862ff40e568c13f2c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:tiebreak-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/QBetaCategoricalPrecisionLadderReal/QBetaCategoricalPrecisionLadder.lean:16-26; folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/QBetaCategoricalPrecisionLadderReal/QBetaCategoricalEqAlg.lean:15-36"
       }
     ],
     "proof-statement-integrity": [
@@ -147,6 +167,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "theorem q_beta_categorical_precision_ladder (lean/QOU/Transcendental/BraidsAndKnots/QBetaCategoricalPrecisionLadderReal/QBetaCategoricalPrecisionLadder.lean:16) : Q_beta_categorical q m_e = Q_beta_form_A * cos(alpha - b hbar^2/2) * (1 - b^2 hbar^4) * ... proved by unfolding the definitions of Q_beta_categorical and its factors. Nothing ties any rung coefficient to a categorical source; the .md asserts 'This derives the free-neutron beta-decay Q-value', which has no Lean statement."
+      },
+      {
+        "field_hash": {
+          "md": "d30ae7550530",
+          "ts": "96ecbd2e9f77",
+          "lean": "566c05bc7f22",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/QBetaCategoricalPrecisionLadderReal/QBetaCategoricalPrecisionLadder.lean"
+        },
+        "result": "fail",
+        "notes": "TIE-BREAK: the statement is a definitional tautology. Q_beta_categorical is defined (QBetaCategoricalEqAlg.lean) as Q_beta_form_A * N1_factor * ... * N5_factor, and the theorem states that it equals the same product written out; the proof is 'unfold Q_beta_categorical N1_factor ... N5_factor; ring'. The hypothesis _hq : 0 < q is unused. Nothing about the ladder (that the rungs follow from the categorical sources, or that the series converges or approaches anything) is stated. No measured value enters the Lean (m_e is a free real), which is correct.",
+        "reviewed_at": "2026-12-11T17:16:21.000Z",
+        "reviewed_sha": "843e729ff8f6fb0c48c5d12862ff40e568c13f2c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:tiebreak-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/QBetaCategoricalPrecisionLadderReal/QBetaCategoricalPrecisionLadder.lean:16-26; folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/QBetaCategoricalPrecisionLadderReal/QBetaCategoricalEqAlg.lean:35-38"
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -681,6 +721,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "theorem q_beta_categorical_precision_ladder (lean/QOU/Transcendental/BraidsAndKnots/QBetaCategoricalPrecisionLadderReal/QBetaCategoricalPrecisionLadder.lean:16) : Q_beta_categorical q m_e = Q_beta_form_A * cos(alpha - b hbar^2/2) * (1 - b^2 hbar^4) * ... proved by unfolding the definitions of Q_beta_categorical and its factors. Nothing ties any rung coefficient to a categorical source; the .md asserts 'This derives the free-neutron beta-decay Q-value', which has no Lean statement."
+      },
+      {
+        "field_hash": {
+          "md": "d30ae7550530",
+          "ts": "96ecbd2e9f77",
+          "lean": "566c05bc7f22",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/QBetaCategoricalPrecisionLadderReal/QBetaCategoricalPrecisionLadder.lean"
+        },
+        "result": "fail",
+        "notes": "TIE-BREAK: objection survives. The md's content is that a categorical recursion derives Q_beta and that its rungs approach CODATA from above (+0.0071 ppm at the muon pin, +0.0377 ppm at the proton pin). The Lean proves only that a defined product equals itself, so none of the md's claims (derivation of each rung, sign pattern, approach to CODATA) has formal support; the only support is the numerical CODATA comparison, which is why the owner reclassified it as a remark on 2026-12-07. A remark with a lean ref to a tautology reads as formal backing it does not have.",
+        "reviewed_at": "2026-12-11T17:16:21.000Z",
+        "reviewed_sha": "843e729ff8f6fb0c48c5d12862ff40e568c13f2c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:tiebreak-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/QBetaCategoricalPrecisionLadderReal/QBetaCategoricalPrecisionLadder.lean:16-26; q-beta-categorical-precision-ladder.ts:41"
       }
     ],
     "da-citation-misuse": [

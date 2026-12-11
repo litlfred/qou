@@ -1672,6 +1672,26 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "QOU.Machinery.CoxeterParabolic.simple_injective (HeckeTemperleyLieb/CoxeterGeometricRepresentationFull.lean:286), 'Function.Injective cs.simple' for every CoxeterSystem, sorry-free, matches the narrative's 's_i ≠ s_j with no hypothesis'. But the narrative states the representation as 'the free module ⊕ ℝ α_i ... ⟨α_i, α_j⟩ = -cos(π/m_ij)' and asserts those f_i satisfy (f_i f_j)^m = 1. The Lean (reflEnd_isLiftable, reflEnd_pair_pow_eq_one) works over GeomField = AlgebraicClosure ℚ with 'bilinCoeff = -(primRootTwoMul m + (primRootTwoMul m)⁻¹) / 2', primRootTwoMul being a Classical.choose primitive 2m-th root, i.e. some Galois conjugate -cos(kπ/m), not -cos(π/m) over ℝ. The real-form relation the narrative states is not proved anywhere in the cone; the .ts author note ('bilinCoeff = -Real.cos (Real.pi / m)', 'root space is B →₀ ℝ') is stale and false of the current Lean.",
         "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      },
+      {
+        "field_hash": {
+          "md": "defbbcd91b2a",
+          "ts": "a3b69e488172",
+          "lean": "55fac2a1725b",
+          "lean_path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/CoxeterGeometricRepresentationFull.lean"
+        },
+        "result": "fail",
+        "notes": "TIE-BREAK: class C drift (different proof route and base field). The proof narrative (coxeter-geometric-representation-proof.md) proves (f_i f_j)^m = 1 by Euclidean geometry over R: the Gram matrix on P is positive definite (1 - c^2 > 0), E = P (+) P-perp, f_i f_j is a rotation by 2pi/m. The Lean reflEnd_pair_pow_eq_one works over GeomField = AlgebraicClosure Q with bilinCoeff = -(zeta + zeta^-1)/2 for a chosen primitive 2m-th root primRootTwoMul, and uses the Laurent two-step recursion periodic_of_two_step_laurent plus 2 - 2c^2 = -(zeta - zeta^-1)^2/2 != 0; there is no order, positivity, orthogonal splitting or rotation in the Lean. The distinctness step matches simple_injective exactly. The block statement prose (Chebyshev recursion) is closer to the Lean than the proof narrative is, but still says R and -cos(pi/m).",
+        "reviewed_at": "2026-12-11T17:12:41.000Z",
+        "reviewed_sha": "843e729ff8f6fb0c48c5d12862ff40e568c13f2c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:tiebreak-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/CoxeterGeometricRepresentationFull.lean:122-124, 286-297; folio/quantum-observable-universe/lean/HeckeTemperleyLieb/CoxeterGeometricRepresentation.lean:90-93; proof md '*Order 3 <= m*' paragraph"
       }
     ],
     "proof-statement-integrity": [
@@ -1694,6 +1714,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "simple_injective (cs : CoxeterSystem M W) : Function.Injective cs.simple (lean/HeckeTemperleyLieb/CoxeterGeometricRepresentationFull.lean:286), via geomRepFull built from reflEnd_isLiftable (:256) and reflEnd_pair_pow_eq_one (:122, (f_i f_j)^m = 1 for m ≥ 3). This is the .md conclusion \"s_i ≠ s_j with no hypothesis\", unweakened."
+      },
+      {
+        "field_hash": {
+          "md": "defbbcd91b2a",
+          "ts": "a3b69e488172",
+          "lean": "55fac2a1725b",
+          "lean_path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/CoxeterGeometricRepresentationFull.lean"
+        },
+        "result": "pass",
+        "notes": "TIE-BREAK: simple_injective (cs : CoxeterSystem M W) : Function.Injective cs.simple holds for every Coxeter matrix and every Coxeter system with no extra hypothesis; it is proved through the genuine homomorphism geomRepFull = cs.lift <reflEnd M, reflEnd_isLiftable M>, with reflEnd_isLiftable covering m = 0 (infinite), m = 2 and every m >= 3. No True, no free Prop, no self-assumption, no measured input. This is exactly the md headline 's_i != s_j with no hypothesis'.",
+        "reviewed_at": "2026-12-11T17:12:41.000Z",
+        "reviewed_sha": "843e729ff8f6fb0c48c5d12862ff40e568c13f2c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:tiebreak-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/CoxeterGeometricRepresentationFull.lean:256-297"
       }
     ],
     "da-lean-narrative-divergence": [
@@ -1716,6 +1756,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "Strongest objection: the .md defines the pairing over R with −cos(π/m_ij); the Lean uses −(ζ + ζ⁻¹)/2 for a Classical.choose primitive 2m-th root ζ in AlgebraicClosure ℚ, which equals −cos(kπ/m) for some unit k, not necessarily k = 1. The Coxeter relations and s_i ≠ s_j still follow, so the headline holds, but the representation stated is not exactly the one proved. Partial."
+      },
+      {
+        "field_hash": {
+          "md": "defbbcd91b2a",
+          "ts": "a3b69e488172",
+          "lean": "55fac2a1725b",
+          "lean_path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/CoxeterGeometricRepresentationFull.lean"
+        },
+        "result": "warn",
+        "notes": "TIE-BREAK: the strongest case is real but does not reach the headline. The md states the Coxeter relations for the specific real form <alpha_i, alpha_j> = -cos(pi/m) on (+) R alpha_i; the Lean proves them for bilinCoeff over AlgebraicClosure Q with an independently chosen primitive root per bond order, i.e. for some Galois conjugate of that form, and never for the real representation. So the md sentence 'the f_i [with -cos(pi/m)] satisfy the Coxeter relations' has no Lean counterpart as written. The conclusion s_i != s_j is unaffected, since any faithful-on-generators representation suffices. Also the .ts authorNote (2026-08-09) still says the root space is B ->0 R with Real.cos, which contradicts the current Lean.",
+        "reviewed_at": "2026-12-11T17:12:41.000Z",
+        "reviewed_sha": "843e729ff8f6fb0c48c5d12862ff40e568c13f2c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:tiebreak-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/CoxeterGeometricRepresentation.lean:52-93 (GeomField, primRootTwoMul, bilinCoeff); coxeter-geometric-representation.ts:9-24"
       }
     ]
   },

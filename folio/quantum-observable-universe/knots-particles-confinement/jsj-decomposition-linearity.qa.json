@@ -1475,6 +1475,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "Lean: class AtomicJSJDecomposition (LinearJSJVolume.lean:77) states the conjectured linear decomposition; JSJ_volume_additivity (line 91) and the increment lemmas (lines 102-137) follow from it. The block is a conjecture and the class names its postulate honestly; volume additivity is assumed inside the class rather than derived, which is acceptable for a conjecture but worth a bean."
+      },
+      {
+        "field_hash": {
+          "md": "287cd9005844",
+          "ts": "89207c8f632c",
+          "lean": "5987cd5b72c0",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/LinearJSJVolume.lean"
+        },
+        "result": "warn",
+        "notes": "TIE-BREAK: the derivation shape matches (hypothesis + additivity => JSJ_volume_additivity, then atomic_volume_additive / increments). Two drifts: (B) the md places the conjectural content 'entirely in the decomposition hypothesis' (JSJ along inter-nucleon tori into Z+N hyperbolic pieces), but AtomicJSJDecomposition encodes only free piece-volume functions protonPieceVol/neutronPieceVol, no tori or pieces; (C) the md calls Thurston additivity a theorem, while the Lean folds it into the open class as field thurston_jsj_split rather than citing it.",
+        "reviewed_at": "2026-12-11T17:10:40.000Z",
+        "reviewed_sha": "843e729ff8f6fb0c48c5d12862ff40e568c13f2c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:tiebreak-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/LinearJSJVolume.lean:77-88 (AtomicJSJDecomposition), 91-93 (JSJ_volume_additivity)"
       }
     ],
     "proof-statement-integrity": [
@@ -1497,6 +1517,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "class AtomicJSJDecomposition (LinearJSJVolume.lean:77) has free protonPieceVol, neutronPieceVol with proton_piece_sum, neutron_piece_sum and thurston_jsj_split; JSJ_volume_additivity (line 91) rewrites them. Vol, AtomicKnot, Vol_p, Vol_n are opaque constants (lines 13-29), not knot complements or hyperbolic volume, and no essential tori or pieces appear."
+      },
+      {
+        "field_hash": {
+          "md": "287cd9005844",
+          "ts": "89207c8f632c",
+          "lean": "5987cd5b72c0",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/LinearJSJVolume.lean"
+        },
+        "result": "fail",
+        "notes": "TIE-BREAK: JSJ_volume_additivity is a rewrite of three class fields (thurston_jsj_split, proton_piece_sum, neutron_piece_sum); with protonPieceVol/neutronPieceVol free, the class is logically equivalent to the conclusion Vol(AtomicKnot Z N) = Z*Vol_p + N*Vol_n (self-assumption). AtomicKnot, Vol, Vol_p, Vol_n are opaque, so nothing topological is stated. The decomposition hypothesis, which the md names as the whole conjectural content, is absent: the Lean conjecture is weaker than the md's.",
+        "reviewed_at": "2026-12-11T17:10:40.000Z",
+        "reviewed_sha": "843e729ff8f6fb0c48c5d12862ff40e568c13f2c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:tiebreak-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/LinearJSJVolume.lean:13,21,28-29 (opaque), 87-93"
       }
     ],
     "da-lean-narrative-divergence": [
@@ -1519,6 +1559,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "The .md places the conjectural content in the JSJ decomposition into Z proton and N neutron hyperbolic pieces; L(B) assumes the resulting volume split over opaque carriers, so it does not state that hypothesis."
+      },
+      {
+        "field_hash": {
+          "md": "287cd9005844",
+          "ts": "89207c8f632c",
+          "lean": "5987cd5b72c0",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/LinearJSJVolume.lean"
+        },
+        "result": "fail",
+        "notes": "TIE-BREAK: strongest case survives. The md's claim is a JSJ decomposition of a knot complement into exactly Z proton and N neutron hyperbolic pieces; the Lean's AtomicJSJDecomposition mentions no torus, piece or JSJ structure, only that an opaque Vol equals a sum of two free functions. Also unaddressed: the .ts 2026-11-28 audit notes the pn connector (sigma+sigma^-1)/2 is a Hecke element not a braid, so K(Z,N) is undefined for mixed isotopes, which the md never states.",
+        "reviewed_at": "2026-12-11T17:10:40.000Z",
+        "reviewed_sha": "843e729ff8f6fb0c48c5d12862ff40e568c13f2c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:tiebreak-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/LinearJSJVolume.lean:77-88; jsj-decomposition-linearity.ts:39 audit note"
       }
     ]
   },

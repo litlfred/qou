@@ -1451,6 +1451,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "The .md: 'there is an injective Q-linear map Φ : g → End(V) into the endomorphisms of the three-strand state space V' and 'Bracket compatibility is the natural strengthening, deliberately omitted from the class'. The .ts ref qou:QOU.StandardModel.ColourBridge resolves to lean/QOU/StandardModel/ColourBridge.lean:46, class ColourBridge K g q with field bridge : ∃ Φ : g →ₗ⁅K⁆ Matrix (Fin 3) (Fin 3) K, Function.Injective Φ ∧ ∀ x, rCheckN q q⁻¹ * primDelta (Φ x) = primDelta (Φ x) * rCheckN q q⁻¹ — a Lie hom with a crossing condition, i.e. a strictly stronger, different statement. The Lean itself is an honest conjecture class (no instance at the intended g = su3 e ⊗ Q(i); calibrations q_eq_one_of_e01_mem and colourBridge_gl3_one are proved), but the narrative statement matches the superseded ColourStabilizerAction dimension-count class, not the referenced Lean."
+      },
+      {
+        "field_hash": {
+          "md": "0ed0d5bbeac8",
+          "ts": "39a9d05433d4",
+          "lean": "85bbeb47a249",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/StandardModel/ColourBridge.lean"
+        },
+        "result": "fail",
+        "notes": "TIE-BREAK: class C drift. The md states the conjecture as an injective Q-linear map Phi : g -> End(V) into the three-strand state space with bracket compatibility 'deliberately omitted from the class'; the ref ColourBridge K g q demands a Lie hom g ->L gl3(K) (brackets kept), K-linear, commuting with Jimbo's crossing rCheckN q q^-1. Different target (gl3(K) = End K^3, not End V), different structure (Lie, crossing), and none of q_eq_one_of_e01_mem / colourBridge_gl3_one is narrated. The md matches the old ColourStabilizerAction, not the ref.",
+        "reviewed_at": "2026-12-11T17:11:10.000Z",
+        "reviewed_sha": "843e729ff8f6fb0c48c5d12862ff40e568c13f2c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:tiebreak-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/StandardModel/ColourBridge.lean:46-50; folio/quantum-observable-universe/appendix-standard-model/sm-colour-stabilizer-action.md:1 ('deliberately omitted from the class')"
       }
     ],
     "proof-statement-integrity": [
@@ -1473,6 +1493,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "The .ts ref resolves to class ColourBridge K g q (lean/QOU/StandardModel/ColourBridge.lean:46): ∃ Φ : g →ₗ⁅K⁆ Matrix (Fin 3) (Fin 3) K injective with Φ x commuting with rCheckN q q⁻¹ — a Lie hom with a crossing condition, while the .md states an injective Q-linear map g → End(V) and says bracket compatibility is \"deliberately omitted from the class\". The .md statement is matched by ColourStabilizerAction g V (ColourStabilizerAction.lean:45), honest and non-vacuous (dimension refutation), but it is not the referenced declaration."
+      },
+      {
+        "field_hash": {
+          "md": "0ed0d5bbeac8",
+          "ts": "39a9d05433d4",
+          "lean": "85bbeb47a249",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/StandardModel/ColourBridge.lean"
+        },
+        "result": "warn",
+        "notes": "TIE-BREAK: ColourBridge itself is a sound, non-vacuous Prop class (no True, no free Prop; bridge is an existential over Lie homs with injectivity and a crossing equation; colourBridge_gl3_one shows satisfiability, q_eq_one_of_e01_mem shows it bites). Not a fail: it is stronger, not weaker, than the md. Warn because the colour algebra is an abstract parameter g: the intended g = su3 e (x) Q(i) is not formalised, so no Lean statement is about su(3) specifically, and the class at generic q is effectively a q = 1 statement.",
+        "reviewed_at": "2026-12-11T17:11:10.000Z",
+        "reviewed_sha": "843e729ff8f6fb0c48c5d12862ff40e568c13f2c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:tiebreak-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/StandardModel/ColourBridge.lean:23-25, 46-57, 70-71"
       }
     ],
     "da-lean-narrative-divergence": [
@@ -1495,6 +1535,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "Strongest objection: L(B) = ColourBridge (ColourBridge.lean:46) asks for a Lie hom into gl₃ compatible with Jimbo's crossing, which the .md says is deliberately not in the class. The .md-shaped class ColourStabilizerAction (ColourStabilizerAction.lean:45) exists and is honest, and the .md concedes it is tautologically satisfied on O. Neither class is vacuous, but the ref and the statement disagree. Partial."
+      },
+      {
+        "field_hash": {
+          "md": "0ed0d5bbeac8",
+          "ts": "39a9d05433d4",
+          "lean": "85bbeb47a249",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/StandardModel/ColourBridge.lean"
+        },
+        "result": "fail",
+        "notes": "TIE-BREAK: strongest case survives. The md says in its own words that bracket compatibility is 'deliberately omitted from the class' and that the target is End(V) of the three-strand state space; the class the .ts ref names (ColourBridge, restated 2026-11-15 option A) includes the bracket (LieHom) and targets gl3(K) with Jimbo-crossing compatibility. The md's prose about 'the class' therefore describes ColourStabilizerAction, a different declaration; a reader checking the md against the ref finds a contradiction, not a drift in detail.",
+        "reviewed_at": "2026-12-11T17:11:10.000Z",
+        "reviewed_sha": "843e729ff8f6fb0c48c5d12862ff40e568c13f2c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:tiebreak-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/StandardModel/ColourBridge.lean:15, 46-50; folio/quantum-observable-universe/appendix-standard-model/sm-colour-stabilizer-action.md:1; sm-colour-stabilizer-action.ts:66-79"
       }
     ]
   },

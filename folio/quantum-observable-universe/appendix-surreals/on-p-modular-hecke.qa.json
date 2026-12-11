@@ -1003,6 +1003,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "The .md conjectures a bijection Φ_p : KLcells_n(ζ_p) ≅ On_p^[n] (nimbers of p-adic depth ≤ n) and states \"at p = 2, n = 3 the three Kazhdan–Lusztig cells of H_3(-1) are conjectured to match the first three nimbers 0, 1, *2\". lean/QOU/Observations/Conjectures.lean:631, class OnPModularHecke p Cell frobCell cellDepth requires ∀ n, ∃ φ : Cell n ≃ NimberDepthVector p n (= Fin n → ZMod p) intertwining a (ZMod p)ˣ action and depth; theorem card_cells_eq_pow (:642) derives Fintype.card (Cell n) = p ^ n, i.e. 8 at p = 2, n = 3, contradicting the narrative instance. Cell is an arbitrary caller type (no Hecke algebra, no KL cells), and NimberDepthVector carries only digit-wise addition, not the nimber field. Honest class (no instance), but its statement and the narrative disagree."
+      },
+      {
+        "field_hash": {
+          "md": "c9f41007b89c",
+          "ts": "df198c3bb69b",
+          "lean": "1ab2966d277b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/Conjectures.lean"
+        },
+        "result": "fail",
+        "notes": "TIE-BREAK: class B/C drift. The md conjecture is a bijection KLcells_n(zeta_p) -> On_p^[n] with worked instance p = 2, n = 3: three KL cells of H_3(-1) <-> nimbers 0, 1, *2. The Lean OnPModularHecke asks for Cell n ~= NimberDepthVector p n, and OnPModularHecke.card_cells_eq_pow derives card(Cell n) = p^n, i.e. 8 cells at p = 2, n = 3, so the Lean and the md's own worked case disagree. KL cells, H_n(zeta_p) and nim-multiplication do not appear in the Lean at all.",
+        "reviewed_at": "2026-12-11T17:14:46.000Z",
+        "reviewed_sha": "843e729ff8f6fb0c48c5d12862ff40e568c13f2c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:tiebreak-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/Observations/Conjectures.lean:631-650"
       }
     ],
     "proof-statement-integrity": [
@@ -1038,6 +1058,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "class OnPModularHecke p Cell frobCell cellDepth (lean/QOU/Observations/Conjectures.lean:631) asks ∀ n, ∃ φ : Cell n ≃ NimberDepthVector p n (= Fin n → ZMod p) intertwining a (ZMod p)ˣ action and depth; card_cells_eq_pow (:642) derives card (Cell n) = p^n. The general .md claim Φ_p : KLcells_n(ζ_p) ≅ On_p^[n] is encoded (Cell is caller-supplied, not the KL cells), but the .md's instance pairs three KL cells of H_3(−1) with 0, 1, *2, while the Lean demands 8 at p = 2, n = 3."
+      },
+      {
+        "field_hash": {
+          "md": "c9f41007b89c",
+          "ts": "df198c3bb69b",
+          "lean": "1ab2966d277b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/Conjectures.lean"
+        },
+        "result": "fail",
+        "notes": "TIE-BREAK: Cell, frobCell and cellDepth are free class parameters with no link to Kazhdan-Lusztig cells or to H_n(zeta_p); the class is inhabited by taking Cell n := NimberDepthVector p n, frobCell := scalar action and cellDepth := nimberSupportDepth with phi = id. As a statement about modular Hecke algebras it is therefore vacuous (free-data pattern). Where it does pin something (card = p^n), it contradicts the md and the true cell counts (.ts audit 2026-11-28: S_3 has 4 left / 3 two-sided cells, not 8; at n = 1 one cell vs p nimbers).",
+        "reviewed_at": "2026-12-11T17:14:46.000Z",
+        "reviewed_sha": "843e729ff8f6fb0c48c5d12862ff40e568c13f2c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:tiebreak-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/Observations/Conjectures.lean:631-650; on-p-modular-hecke.ts:27-31"
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1319,6 +1359,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "Strongest objection: OnPModularHecke.card_cells_eq_pow gives 2^3 = 8 cells at p = 2, n = 3, but the .md says the three KL cells of H_3(−1) match 0, 1, *2. Either the Lean or the .md instance states a different conjecture, and the block text does not reconcile them; Cell is also not tied to Kazhdan–Lusztig cells. Objection survives."
+      },
+      {
+        "field_hash": {
+          "md": "c9f41007b89c",
+          "ts": "df198c3bb69b",
+          "lean": "1ab2966d277b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/Conjectures.lean"
+        },
+        "result": "fail",
+        "notes": "TIE-BREAK: objection survives decisively. The Lean conclusion card(Cell 3) = 2^3 = 8 at p = 2 and the md's worked instance (3 cells <-> 3 nimbers) cannot both hold, and the actual KL cell counts for S_3 (4 left, 3 two-sided) match neither. The md also contains independent mathematical errors flagged by the 2026-11-28 audit (union of F_{2^{2^k}} is the finite nimbers, not On_2; mex nim-addition is always characteristic 2, so 'On_p for odd p' and 'XOR-mod-p' are wrong). The .ts marks the block deprecated / false as stated, but the md still presents it as an open conjecture.",
+        "reviewed_at": "2026-12-11T17:14:46.000Z",
+        "reviewed_sha": "843e729ff8f6fb0c48c5d12862ff40e568c13f2c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:tiebreak-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/Observations/Conjectures.lean:637-650; on-p-modular-hecke.ts:27-31; md 'Background: nimber surreals', 'Proof strategy' items 3-4"
       }
     ],
     "da-citation-misuse": [

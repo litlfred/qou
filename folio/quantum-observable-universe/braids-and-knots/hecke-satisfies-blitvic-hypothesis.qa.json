@@ -161,6 +161,26 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "lean.ref QOU.Observations.markovTrace_centred_cube_ne_zero_of_pos (lean/HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean:180) proves tr(sigma~^3) != 0 for q>0 -- which the .md's own Remark says 'is not itself an obstruction'. The headline claim, 'do not satisfy the hypotheses of Blitvic's two-parameter non-commutative central limit theorem ... for two independent reasons', is not stated in Lean: reason 1 is only the positivity centred_sq_pos_conventionD (:203), with Condition 2(1) itself never formalised; reason 2 ('The scalar commutation relation (10) fails ... no scalar relation') has no Lean counterpart (no proof that sigma_i sigma_{i+1} != mu sigma_{i+1} sigma_i for every scalar mu). The displayed moment formulas, -357/250 and the closed form are correctly proved (centred_sq, centred_cube, centred_cube_conventionD, ofMarkovTrace), sorry-free. Lean ref covers the remark, not the result (Class B).",
         "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      },
+      {
+        "field_hash": {
+          "md": "cb4dbf9e4da1",
+          "ts": "505d0c459823",
+          "lean": "e769996414dc",
+          "lean_path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean"
+        },
+        "result": "warn",
+        "notes": "TIE-BREAK: the computational steps of hecke-satisfies-blitvic-hypothesis-proof.md match the Lean exactly, including the polynomial reductions: (X-z)^2 = p + (h-2z)X + (1+z^2) is the 'key' in centred_sq; (X-z)^3 = (X+h-3z)p + ... is the 'key' in centred_cube; Markov restriction at x = 1 = ofMarkovTrace; q = 2 value = centred_cube_at_two; general q = centred_cube_conventionD; variance positivity = centred_sq_conventionD / centred_sq_pos_conventionD (Condition 2(1)). Warn because the second obstruction (commutation relation (10) fails: braid relation gives no scalar mu, and mu = 1 forces q_B t^-1 = 1) is narrative-only, with no Lean.",
+        "reviewed_at": "2026-12-11T17:13:45.000Z",
+        "reviewed_sha": "843e729ff8f6fb0c48c5d12862ff40e568c13f2c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:tiebreak-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean:89-111, 130-142, 155-213"
       }
     ],
     "proof-statement-integrity": [
@@ -196,6 +216,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "markovTrace_centred_cube_ne_zero_of_pos (lean/HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean:180): for q > 0 in an ordered field and any MarkovTraceFamily at z = q³/(q² + 1), tr(σ̃³) ≠ 0 — the .md's third-moment display, non-vacuous. The headline (\"do not satisfy the hypotheses of Blitvić's two-parameter non-commutative central limit theorem … for two independent reasons\") is not a Lean statement: Condition 2(1) is only the positivity of hz + 1 − z² in a separate lemma, and the failure of the scalar commutation relation (10) is not formalised."
+      },
+      {
+        "field_hash": {
+          "md": "cb4dbf9e4da1",
+          "ts": "505d0c459823",
+          "lean": "e769996414dc",
+          "lean_path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean"
+        },
+        "result": "warn",
+        "notes": "TIE-BREAK: the ref markovTrace_centred_cube_ne_zero_of_pos is a sound, non-vacuous statement (any ordered field, any q > 0, any MarkovTraceFamily at z = q^3/(q^2+1); conclusion tr(sigma~^3) != 0 from the closed form, no True / free Prop / self-assumption / measured value). Not a fail. Warn because it states the third-moment fact that the md's own Remark says 'is not itself an obstruction', not the block's headline (Blitvic's hypotheses fail). The declaration that carries Condition 2(1), centred_sq_pos_conventionD, is in the same file but is not the ref, and relation (10) is stated nowhere.",
+        "reviewed_at": "2026-12-11T17:13:45.000Z",
+        "reviewed_sha": "843e729ff8f6fb0c48c5d12862ff40e568c13f2c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:tiebreak-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean:180-187 (ref), 203-213 (centred_sq_pos_conventionD)"
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -654,6 +694,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "Strongest objection: L(B) is tr(σ̃³) ≠ 0, which the .md Remark says \"is not itself an obstruction\"; the two reasons that make up the claim (Condition 2(1), relation (10)) are not stated in Lean as a failure of Blitvić's hypotheses. Objection survives."
+      },
+      {
+        "field_hash": {
+          "md": "cb4dbf9e4da1",
+          "ts": "505d0c459823",
+          "lean": "e769996414dc",
+          "lean_path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean"
+        },
+        "result": "fail",
+        "notes": "TIE-BREAK: the objection survives. The md's conclusion is that the Hecke generators fail Blitvic's Theorem 2 hypotheses, for two named reasons, and its Remark says the nonzero third moment is not an obstruction. The .ts lean ref names exactly that non-obstruction (markovTrace_centred_cube_ne_zero_of_pos). Of the two real obstructions, 2(1) is proved in centred_sq_pos_conventionD but unreferenced, and (10) (no scalar commutation between adjacent generators) has no Lean at all; 'no scalar relation' is asserted, not proved, in the narrative too. Fix is a ref repoint plus a Lean statement for (10).",
+        "reviewed_at": "2026-12-11T17:13:45.000Z",
+        "reviewed_sha": "843e729ff8f6fb0c48c5d12862ff40e568c13f2c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:tiebreak-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean:180-187, 203-213; md item 2 and Remark"
       }
     ],
     "da-citation-misuse": [

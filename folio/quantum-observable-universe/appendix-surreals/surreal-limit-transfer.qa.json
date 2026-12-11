@@ -1463,6 +1463,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "The .md: ev_ω constant → ofReal, additive, multiplicative, eventual domination → surreal order, a_n → L ⇒ ev_ω(a) − L ∈ m; consequences \"derived, fully proved, from the hypotheses of the conjecture\": (1) limits = st ∘ ev_ω, (2) limit comparison \"transferred to a single surreal inequality at ω and ... recovered by the proved monotonicity of st\". lean/QOU/Observations/SurrealLimitTransfer.lean:74, class SurrealLimitTransfer K has exactly evalOmega, evalOmega_const, evalOmega_add, evalOmega_mul, evalOmega_le_of_eventuallyLE, evalOmega_isClose_of_tendstoReal; standardPart_evalOmega_of_tendstoReal (:112) derives (1) from the class. tendstoReal_le_of_eventuallyLE (:168) proves (2) as (convergesTo_of_tendstoReal ha).le_of_eventuallyLE ..., a classical CutLimit argument with no surreal evaluation, so the narrative mechanism for (2) is not the Lean one."
+      },
+      {
+        "field_hash": {
+          "md": "257c602d5267",
+          "ts": "bd16bc123b3f",
+          "lean": "dae2a019254d",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/SurrealLimitTransfer.lean"
+        },
+        "result": "warn",
+        "notes": "TIE-BREAK: class SurrealLimitTransfer matches the md hypotheses field for field (evalOmega_const/_add/_mul/_le_of_eventuallyLE/_isClose_of_tendstoReal), and consequence 1 (limits = st o ev_omega) is derived from them exactly as the md says (standardPart_evalOmega_of_tendstoReal). Class C drift on consequence 2: the md says limit comparison is derived 'from the hypotheses of the conjecture' by transferring to one surreal inequality at omega and using st-monotonicity; the Lean tendstoReal_le_of_eventuallyLE takes no [SurrealLimitTransfer K] and is proved from QOU.Core.CutLimit located cuts. The module docstring (lines 27-36) still describes the old surreal route, contradicting its own code.",
+        "reviewed_at": "2026-12-11T17:14:26.000Z",
+        "reviewed_sha": "843e729ff8f6fb0c48c5d12862ff40e568c13f2c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:tiebreak-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/Observations/SurrealLimitTransfer.lean:74-91, 112-119, 147-172; folio/quantum-observable-universe/lean/QOU/Observations/SurrealLimitTransfer.lean:27-36"
       }
     ],
     "proof-statement-integrity": [
@@ -1485,6 +1505,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "class SurrealLimitTransfer K (lean/QOU/Observations/SurrealLimitTransfer.lean:74) has evalOmega with evalOmega_const (= ofReal), evalOmega_add, evalOmega_mul, evalOmega_le_of_eventuallyLE and evalOmega_isClose_of_tendstoReal, exactly the .md conjecture (constants, additivity, multiplicativity, eventual domination to order, a_n → L ⇒ ev_ω(a) − L ∈ m); no instance, not trivially inhabited. Consequence 1 is standardPart_evalOmega_of_tendstoReal (:112)."
+      },
+      {
+        "field_hash": {
+          "md": "257c602d5267",
+          "ts": "bd16bc123b3f",
+          "lean": "dae2a019254d",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/SurrealLimitTransfer.lean"
+        },
+        "result": "pass",
+        "notes": "TIE-BREAK: the conjecture class is content-bearing: six structural fields, no True, no free Prop, no field equal to a conclusion; the derived theorems use the fields non-trivially (finite-ness, standardPart_eq_of_isClose). It is not vacuous and not contradictory: a model exists at K = R* (surrealLimitTransferHyperreal / surrealLimitTransferHyperrealDyadic, kept as defs, not instances). Caveat: the class is parametric in K [SurrealBase K], so the md's claim about No specifically is the class at K = No, which nothing states; that is a scope note, not a weakening of the stated class.",
+        "reviewed_at": "2026-12-11T17:14:26.000Z",
+        "reviewed_sha": "843e729ff8f6fb0c48c5d12862ff40e568c13f2c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:tiebreak-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/Observations/SurrealLimitTransfer.lean:74-91; lean/QOU/Observations/DyadicBirthdayHyperreal.lean:327"
       }
     ],
     "da-lean-narrative-divergence": [
@@ -1507,6 +1547,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "Strongest objection: the .md says limit comparison is derived by transfer to a surreal inequality at ω, but no theorem derives it from the class. It is proved unconditionally as tendstoReal_le_of_eventuallyLE (SurrealLimitTransfer.lean:168) via located cuts, a stronger statement; the different route is a proof-narrative matter, not a statement divergence. The class itself is faithful. Rebutted."
+      },
+      {
+        "field_hash": {
+          "md": "257c602d5267",
+          "ts": "bd16bc123b3f",
+          "lean": "dae2a019254d",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/SurrealLimitTransfer.lean"
+        },
+        "result": "warn",
+        "notes": "TIE-BREAK: two divergences survive, neither makes a claim false. (1) The md says consequence 2 is derived from the conjecture's hypotheses via a surreal inequality at omega; the Lean proves it unconditionally from located cuts (tendstoReal_le_of_eventuallyLE, no class binder), so the md's description of the route is wrong though the result holds more strongly. (2) The md calls the package 'open, with no proof', but the corpus builds the class at K = R* (surrealLimitTransferHyperreal), and the md itself grants that a Robinson ultrapower supplies the map for No; the 'conjecture' is a parametric interface claim, not open mathematics. The earlier pass rebutted (1) only.",
+        "reviewed_at": "2026-12-11T17:14:26.000Z",
+        "reviewed_sha": "843e729ff8f6fb0c48c5d12862ff40e568c13f2c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:tiebreak-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/Observations/SurrealLimitTransfer.lean:166-172; lean/QOU/Transcendental/HyperrealLimitTransfer.lean:234; md 'Model-theoretic scope'"
       }
     ]
   },

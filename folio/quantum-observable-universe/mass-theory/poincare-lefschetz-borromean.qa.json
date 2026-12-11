@@ -1278,6 +1278,25 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "class PoincareLefschetzBorromean (D : BorromeanHomology) (poincare-lefschetz-borromean.lean) with duality : rankHrel k = rankH (3-k), h1_rank : rankH 1 = 3, pairing_eq_vol : plPairing = vol_B3; borromeanHomologyModel_satisfies discharges it by rfl on a hand-chosen D. The .md conjecture that Vol(B_3) = 8G arises as the Poincare-Lefschetz pairing of the volume form with the fundamental class reduces to 'this real equals vol_B3', a vacuous encoding."
+      },
+      {
+        "field_hash": {
+          "md": "aa3ef1d47eb5",
+          "ts": "d94aa5e2304a",
+          "lean": "220739aa60ea"
+        },
+        "result": "fail",
+        "notes": "TIE-BREAK: objection survives, and it cuts against the md as well. The md's claim (volume form paired with the fundamental class gives Vol = 8G) is, for a finite-volume hyperbolic manifold, the definition of volume as the integral of the volume form, so it is either a tautology or a known theorem, not open (the earlier audit's KNOWN-THEOREM / relabel-as-remark verdict). The Lean conjecture is a free real equated to vol_B3. Neither the md's 'What remains open' items nor any homology of the Borromean complement is formalised; the md's 'H^2(boundary B_3) = H_1' is a mis-statement of the duality.",
+        "reviewed_at": "2026-12-11T17:15:45.000Z",
+        "reviewed_sha": "843e729ff8f6fb0c48c5d12862ff40e568c13f2c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:tiebreak-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/mass-theory/poincare-lefschetz-borromean.lean:113-120, 161-176; md lines 1-16, 'What remains open'"
       }
     ],
     "da-citation-misuse": [
@@ -1512,6 +1531,25 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "Statement: PL duality H^k(M,boundary) = H_{3-k}(M) for M = S^3 minus B_3, H_1 = Z^3, and the duality pairs the volume form with the fundamental class to give Vol(B_3) = 8G. Lean class PoincareLefschetzBorromean (D : BorromeanHomology) (mass-theory/poincare-lefschetz-borromean.lean:113) has fields duality : forall k <= 3, D.rankHrel k = D.rankH (3-k), h1_rank : D.rankH 1 = 3, pairing_eq_vol : D.plPairing = vol_B3, where rankH, rankHrel : N -> N and plPairing : R are free data of D. No instance; borromeanHomologyModel_satisfies is explicitly a consistency witness, and not_poincareLefschetz_of_h1_rank_two shows it discriminates. Honest, no fake proof, but the topological content is not encoded."
+      },
+      {
+        "field_hash": {
+          "md": "aa3ef1d47eb5",
+          "ts": "d94aa5e2304a",
+          "lean": "220739aa60ea"
+        },
+        "result": "warn",
+        "notes": "TIE-BREAK: the three md ingredients map to the three fields of PoincareLefschetzBorromean (duality, h1_rank, pairing_eq_vol), and the md's 'in particular' rank-3 statement is derived (rankHrel_two_eq_three), as is 8G (plPairing_eq_eight_catalan). There is no narrative proof to drift from (conjecture). Warn, not pass: the Lean works only with ranks and a bare real, not with groups, isomorphisms or a pairing (class B, Lean strictly weaker), as its own docstring discloses; and the md text 'H^2(boundary B_3) = H_1' is not what the Lean or Poincare-Lefschetz says (H^2(M, boundary) = H_1(M)).",
+        "reviewed_at": "2026-12-11T17:15:45.000Z",
+        "reviewed_sha": "843e729ff8f6fb0c48c5d12862ff40e568c13f2c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:tiebreak-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/mass-theory/poincare-lefschetz-borromean.lean:88-120, 126-137; md line 9"
       }
     ],
     "proof-statement-integrity": [
@@ -1546,6 +1584,25 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "class PoincareLefschetzBorromean (D : BorromeanHomology) (poincare-lefschetz-borromean.lean) with duality : rankHrel k = rankH (3-k), h1_rank : rankH 1 = 3, pairing_eq_vol : plPairing = vol_B3; borromeanHomologyModel_satisfies discharges it by rfl on a hand-chosen D. The .md conjecture that Vol(B_3) = 8G arises as the Poincare-Lefschetz pairing of the volume form with the fundamental class reduces to 'this real equals vol_B3', a vacuous encoding."
+      },
+      {
+        "field_hash": {
+          "md": "aa3ef1d47eb5",
+          "ts": "d94aa5e2304a",
+          "lean": "220739aa60ea"
+        },
+        "result": "fail",
+        "notes": "TIE-BREAK: BorromeanHomology is free data (rankH, rankHrel : N -> N, plPairing : R) not tied to S^3 minus B_3, so the conjecture field pairing_eq_vol : D.plPairing = vol_B3 says only that some real equals vol_B3. borromeanHomologyModel sets plPairing := vol_B3 and borromeanHomologyModel_satisfies discharges all three fields by rfl. The class is therefore satisfiable by construction and states nothing about the Borromean complement (free-data pattern). The honest docstring does not change the verdict on the statement.",
+        "reviewed_at": "2026-12-11T17:15:45.000Z",
+        "reviewed_sha": "843e729ff8f6fb0c48c5d12862ff40e568c13f2c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:tiebreak-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/mass-theory/poincare-lefschetz-borromean.lean:88-120, 161-176"
       }
     ],
     "proof-no-self-assuming-projection": [
