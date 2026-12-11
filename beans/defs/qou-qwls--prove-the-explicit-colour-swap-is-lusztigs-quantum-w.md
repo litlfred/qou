@@ -1,7 +1,7 @@
 ---
 # qou-qwls
 $schema: bean/1.0.0
-title: 'Prove the explicit colour swap is Lusztig's quantum Weyl element (conj:quantum-weyl-colour-swap-is-lusztig)'
+title: 'Prove the explicit colour swap is Lusztig''s quantum Weyl element (conj:quantum-weyl-colour-swap-is-lusztig)'
 status: todo
 type: task
 priority: normal
