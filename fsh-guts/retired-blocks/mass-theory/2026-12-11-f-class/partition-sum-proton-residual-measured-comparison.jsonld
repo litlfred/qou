@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-partition-sum-proton-residual-measured-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:partition-sum-proton-residual-measured-comparison",
+  "kind": "remark",
+  "title": "Measured comparison: the proton tower residual against the partition sum",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-partition-sum-proton-residual",
+    "papers/quantum-observable-universe/blocks/prop-h3-frobenius-casimir-markov-trace"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/conj-partition-sum-proton-residual",
+  "cites": [
+    "references/codata2022"
+  ],
+  "tags": [
+    "proton",
+    "residual",
+    "partition-sum",
+    "measured-comparison"
+  ],
+  "text": "partition-sum-proton-residual-measured-comparison.md",
+  "provenance": "authored"
+}

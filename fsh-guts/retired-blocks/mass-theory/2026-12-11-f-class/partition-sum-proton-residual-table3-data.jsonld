@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/tbl-partition-sum-proton-residual-table3-data",
+  "@type": [
+    "folio-assistant-core:Table",
+    "doco:Table"
+  ],
+  "label": "tbl:partition-sum-proton-residual-table3-data",
+  "kind": "table",
+  "title": "Quantum and classical inverse-dimension sums $\\sum_{\\lambda \\vdash n} 1/\\dim_q(\\lambda)$ for $n = 3, 4, 5$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-partition-sum-proton-residual"
+  ],
+  "tags": [
+    "extracted-table"
+  ],
+  "text": "partition-sum-proton-residual-table3-data.md",
+  "provenance": "authored"
+}
