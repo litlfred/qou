@@ -337,7 +337,7 @@
 
 \title{The Mechanics and Elements of Quantum Observable Universes}
 \author{Frederick Carl Leitner}
-\date{2026-12-11 (commit \href{https://github.com/litlfred/qou/commit/434a61c7794274372afac648def6389a13727160}{\texttt{434a61c77}})}
+\date{2026-12-11 (commit \href{https://github.com/litlfred/qou/commit/900918e31a7a63173329df6f2ee7cbc90abd3095}{\texttt{900918e31}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -356,7 +356,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics and Elements of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Carl Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-11 (commit \href{https://github.com/litlfred/qou/commit/434a61c7794274372afac648def6389a13727160}{\texttt{434a61c77}})}
+{\large 2026-12-11 (commit \href{https://github.com/litlfred/qou/commit/900918e31a7a63173329df6f2ee7cbc90abd3095}{\texttt{900918e31}})}
 \end{center}
 
 \vspace{0.8em}
@@ -2040,7 +2040,7 @@ The coordinate ring $\mathcal{O}(\mathrm{SU}(2))$ is the algebra of polynomial f
 \label{sec:closed-diagrams}
 \sectionannot{sec:closed-diagrams}
 \phantomsection\label{sec:closed-diagrams-intro}
-A diagram with no open strands is a morphism $\mathbf{1} \to \mathbf{1}$ of $\mathbf{C}$. This section collects what such closed diagrams are before any transcription: they multiply commutatively and act on every hom-set (\hyperref[prop:vacuum-monoid]{vacuum monoid}); closing an endomorphism along a pivotal structure produces one (\hyperref[def:categorical-trace]{categorical trace}), independently of the dual used to close it (\hyperref[thm:categorical-trace-properties]{trace calculus}); the pivotal structures themselves differ by monoidal automorphisms of the identity functor (\hyperref[prop:pivotal-structures-torsor]{pivotal torsor}); and two monoidal functors related by a monoidal natural transformation read out the same value on every closed diagram (\hyperref[prop:closed-diagram-observer-independence]{observer independence}). None of these statements uses a ground ring, a fibre functor or a deformation parameter; they hold in the bare monoidal category.
+A diagram with no open strands is a morphism $\mathbf{1} \to \mathbf{1}$ of $\mathbf{C}$. This section collects what such closed diagrams are before any transcription: they multiply commutatively and act on every hom-set (\hyperref[prop:vacuum-monoid]{vacuum monoid}); closing an endomorphism along a pivotal structure produces one (\hyperref[def:categorical-trace]{categorical trace}), independently of the dual used to close it (\hyperref[thm:categorical-trace-properties]{trace calculus}); the pivotal structures themselves differ by monoidal automorphisms of the identity functor (\hyperref[prop:pivotal-structures-torsor]{pivotal torsor}); and two monoidal functors related by a monoidal natural transformation read out the same value on every closed diagram (\hyperref[prop:closed-diagram-observer-independence]{observer independence}). Closing a braid is taking such a trace (\hyperref[def:braid-closure]{braid closure}), and both Markov moves become identities of the trace (\hyperref[thm:markov-moves-trace-identities]{Markov moves}). None of these statements uses a ground ring, a fibre functor or a deformation parameter; they hold in the bare monoidal category.
 
 \begin{proposition}[{Closed diagrams commute and act on every hom-set}]
   \label{prop:vacuum-monoid}
@@ -2218,7 +2218,60 @@ The only part of a monoidal natural transformation that sees the unit object is 
 The same naturality square at an open $f \colon X \to X$ is the intertwining relation; there is no unit axiom at $X$, so nothing removes $\eta_X$ from it.
 \end{proof}
 
-\section{The Quantum Universe}
+\begin{definition}[{Braid closure as a categorical trace}]
+  \label{def:braid-closure}
+  \blockannot[compiled]{def:braid-closure}{QOU.PreTranscription.T0BraidClosureMarkov.braidClosure}{quantum-observable-universe/quantum-universes/braid-closure.md}
+  \uses{def:categorical-trace, def:rigid-monoidal-category}
+Let $\mathbf{C}$ be a braided \hyperref[def:rigid-monoidal-category]{rigid monoidal category} with a pivotal structure, let $V$ be an object, and let $\rho \colon B_n \to\allowbreak{} \mathrm{Aut}(V^{\otimes n})$ be the action of the braid group in which the generator $\sigma_i$ acts by the braiding $c_{V,V}$ on strands $i$ and $i+1$ and by identities elsewhere. The \defterm{braid-closure}{braid closure} of $\beta \in B_n$ is the closed diagram
+
+\[
+  \widehat{\beta} \;=\; \operatorname{tr}\bigl(\rho(\beta)\bigr) \;\in\; \mathrm{End}_{\mathbf{C}}(\mathbf{1}),
+\]
+the \hyperref[def:categorical-trace]{categorical trace} of $\rho(\beta)$. Drawn out, the trace opens $n$ nested strand pairs from the vacuum, braids the $n$ left strands by $\beta$, and closes each braided strand with its return strand: this is Alexander's closure of $\beta$, with the blackboard framing. The same formula defines the closure $\operatorname{tr}(\rho(g))$ of an element $g$ of any group acting on an object through $\rho$.
+\end{definition}
+
+\begin{theorem}[{Markov moves are identities of the categorical trace}]
+  \label{thm:markov-moves-trace-identities}
+  \blockannot[compiled]{thm:markov-moves-trace-identities}{QOU.PreTranscription.T0BraidClosureMarkov.markov_moves_trace_identities}{quantum-observable-universe/quantum-universes/markov-moves-trace-identities.md}
+  \uses{def:braid-closure, thm:categorical-trace-properties, prop:vacuum-monoid}
+Let $\mathbf{C}$ be a braided rigid monoidal category with a pivotal structure and \hyperref[def:categorical-trace]{categorical trace} $\operatorname{tr}$. For $g \colon Y \otimes V \to\allowbreak{} Y \otimes V$ let $\operatorname{ptr}_V(g) \colon Y \to\allowbreak{} Y$ be the \emph{partial trace}, which closes only the last strand $V$. For $\beta \colon X \otimes V \to\allowbreak{} X \otimes V$ and a crossing $c \colon V \otimes V \to\allowbreak{} V \otimes V$ let $\beta \cdot c =\allowbreak{} (\mathrm{id}_X \otimes c) \circ (\beta \otimes \mathrm{id}_V)$ be the \emph{stabilisation} of $\beta$ by $c$ with a fresh strand, and write $\kappa^{\pm}_V =\allowbreak{} \operatorname{ptr}_V(c^{\pm 1}_{V,V}) \in \mathrm{End}(V)$ for the two \emph{curls}, a single crossing with one strand closed. Then:
+
+\begin{enumerate}
+  \item \textbf{Markov I.} The \hyperref[def:braid-closure]{braid closure} is a class function: $\widehat{g\beta g^{-1}} =\allowbreak{} \widehat{\beta}$.
+  \item \textbf{Partial trace.} $\operatorname{tr}(g) =\allowbreak{} \operatorname{tr}(\operatorname{ptr}_V(g))$.
+  \item \textbf{Markov II.} $\operatorname{ptr}_V(\beta \cdot c) =\allowbreak{} (\mathrm{id}_X \otimes \operatorname{ptr}_V(c)) \circ \beta$; hence
+\end{enumerate}
+
+\[
+  \operatorname{tr}\bigl(\beta \cdot c^{\pm 1}_{V,V}\bigr) \;=\; \operatorname{tr}\bigl((\mathrm{id}_X \otimes \kappa^{\pm}_V) \circ \beta\bigr).
+\]
+
+\begin{enumerate}
+  \item \textbf{Scalar curl.} If the curl is a closed diagram acting on $V$, $\operatorname{ptr}_V(c) =\allowbreak{} s \cdot \mathrm{id}_V$ with $s \in \mathrm{End}_{\mathbf{C}}(\mathbf{1})$, then $\operatorname{tr}(\beta \cdot c) =\allowbreak{} s \circ \operatorname{tr}(\beta)$.
+  \item \textbf{Stabilisation without a crossing.} $\operatorname{tr}(\beta \otimes \mathrm{id}_V) =\allowbreak{} \operatorname{tr}(\beta)\, d_V$.
+\end{enumerate}
+
+So the closure is invariant under the first Markov move and changes under the second by the curl, a Reidemeister-I loop. When the curl is a scalar (item 4), as for the generator of a Temperley–Lieb category, the second move multiplies the closure by that scalar, and dividing by its power along the writhe gives an invariant of unframed links.
+\end{theorem}
+
+\begin{proof}[{Proof that Markov moves are trace identities}]
+  \label{prf:markov-moves-trace-identities}
+  \blockannot[drafted]{prf:markov-moves-trace-identities}{}{quantum-observable-universe/quantum-universes/markov-moves-trace-identities-proof.md}
+  \uses{thm:markov-moves-trace-identities, thm:categorical-trace-properties, prop:vacuum-monoid}
+Both Markov moves say what can be pulled around a closed loop, so both reduce to the \hyperref[thm:categorical-trace-properties]{trace calculus}.
+
+\emph{Markov I.} The action is a homomorphism, so $\rho(g\beta g^{-1}) =\allowbreak{} \rho(g)\rho(\beta)\rho(g)^{-1}$, and the trace is invariant under conjugation by an isomorphism (cyclicity).
+
+\emph{Partial trace.} Take the dual of $Y \otimes V$ to be $V^{*} \otimes Y^{*}$ with nested cups and caps; by independence of the dual this does not change the trace, and by monoidality of the pivotal structure the closing map splits into the closing maps of $V$ and of $Y$. The trace of $g$ is then a $Y$-loop drawn around a $V$-loop, and the $V$-loop with $g$ inside it is by definition $\operatorname{ptr}_V(g)$. No morphism moves past another; only the bracketing changes.
+
+\emph{Markov II.} Two properties of the partial trace give it. It is natural in the open strand: a morphism $h \otimes \mathrm{id}_V$ applied before $g$ slides out of the $V$-loop, because $h$ and the cup act on different strands (interchange law), so $\operatorname{ptr}_V(g \circ (h \otimes \mathrm{id}_V)) =\allowbreak{} \operatorname{ptr}_V(g) \circ h$. And a strand $X$ that the crossing does not touch passes straight through the loop, $\operatorname{ptr}_V(\mathrm{id}_X \otimes c) =\allowbreak{} \mathrm{id}_X \otimes \operatorname{ptr}_V(c)$, by coherence alone. Applying the first with $h = \beta$ and the second to the crossing gives the open form, and item 2 turns it into the trace identity.
+
+\emph{Scalar curl.} If $\operatorname{ptr}_V(c) =\allowbreak{} s \cdot \mathrm{id}_V$, the closed diagram $s$ sits beside the last strand of $X \otimes V$. In a braided category the left and right actions of closed diagrams agree (\hyperref[prop:vacuum-monoid]{vacuum monoid}, item 4), so $s$ beside the last strand is $s$ acting on all of $X \otimes V$; it then slides past $\beta$ and, by linearity of the trace, out of the loop.
+
+\emph{No crossing.} This is multiplicativity, $\operatorname{tr}(\beta \otimes \mathrm{id}_V) =\allowbreak{} \operatorname{tr}(\beta)\operatorname{tr}(\mathrm{id}_V)$.
+\end{proof}
+
+\phantomsection\label{rem:markov-curl-twist}\section{The Quantum Universe}
 \label{sec:quantum-universe}
 \sectionannot{sec:quantum-universe}
 \phantomsection\label{sec:quantum-universe-intro}
@@ -5471,7 +5524,7 @@ The trace is the normalised weighted trace of the two-colour representation of J
 \begin{theorem}[{Uniqueness and Schur–Weyl blocks of the Markov trace over C (Jones, 1987)}]
   \label{thm:jones-markov-trace}
   \blockannot[compiled]{thm:jones-markov-trace}{QOU.Braiding.jonesMarkov_H3_conventionD}{quantum-observable-universe/quantum-observable-universes/jones-markov-trace.md}
-  \uses{thm:markov-trace-ring-level, prop:braid-action-tensor, prop:braiding-eigenvalue-extraction}
+  \uses{thm:markov-moves-trace-identities, thm:markov-trace-ring-level, prop:braid-action-tensor, prop:braiding-eigenvalue-extraction}
 Let $q \in \mathbb{C}^{\times}$ not be a root of unity. The Iwahori--Hecke algebra $H_n(\mathbb{C}, q)$ admits a unique $\mathbb{C}$-linear functional $\mathrm{tr}_M$ satisfying the following three properties; it is \hyperref[thm:markov-trace-ring-level]{the ring-level Markov trace} taken at $R = \mathbb{C}$:
 
 \begin{enumerate}
@@ -12849,7 +12902,7 @@ Two polygonal links are $\Delta$-equivalent when a finite sequence of $\Delta$-m
 \begin{proposition}[{Alexander's theorem: every oriented link is a closed braid}]
   \label{prop:alexander-theorem}
   \blockannot[compiled]{prop:alexander-theorem}{QOU.LinkCarrier.AlexanderTheorem}{quantum-observable-universe/braids-and-knots/alexander-theorem.md}
-  \uses{def:polygonal-link-type}
+  \uses{def:braid-closure, def:polygonal-link-type}
 \emph{Every oriented link in $S^3$ is the closure of a braid: for each oriented link $L$ there are $n \ge 1$ and $\beta \in B_n$ such that the closure $\hat\beta$ has the \hyperref[def:polygonal-link-type]{link type} of $L$.}
 
 \textbf{Proof.} This is Alexander's theorem \cite{alexander1923}; see \cite{birman1974} for a modern account. A polygonal representative of $L$ is modified one edge at a time until it winds monotonically around a fixed axis, and is then read off as a closed braid. $\square$
@@ -46377,7 +46430,7 @@ For three-strand baryon closures, symbolic colored Jones recurrences combine wit
 \begin{proposition}[{Markov moves on the slot ratios, the two-slot cumulant and the Ursell regrouping}]
   \label{prop:mtower-markov-moves}
   \blockannot[compiled]{prop:mtower-markov-moves}{QOU.MassTheory.Backing.MtowerMarkovMoves.mtower_markov_moves}{quantum-observable-universe/mass-theory/mtower-markov-moves.md}
-  \uses{def:mtower-slot-ratio}
+  \uses{thm:markov-moves-trace-identities, def:mtower-slot-ratio}
 \emph{At convention D, $z = q^3/(q^2+1)$, $\bar z = 1/(q(q^2+1))$, $h = q - q^{-1}$:}
 
 \begin{enumerate}
@@ -96846,7 +96899,7 @@ Label & Title & Chapter & Lean \\
 \end{adjustbox}
 
 \phantomsection\label{prose:volume-index-i}
-This volume covers \hyperref[chap:qu]{Quantum Universes}, \hyperref[chap:qou]{Quantum Observable Universes}, \hyperref[chap:models-qou]{Models of QOUs}, \hyperref[chap:torsion]{Lifting and Descent}, \hyperref[app:surreals]{Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations}. It has 102 definitions and 9 notation blocks. The \hyperref[sec:glossary-monoidal]{glossary} and the \hyperref[sec:definition-index]{index of definitions} cover the whole paper.
+This volume covers \hyperref[chap:qu]{Quantum Universes}, \hyperref[chap:qou]{Quantum Observable Universes}, \hyperref[chap:models-qou]{Models of QOUs}, \hyperref[chap:torsion]{Lifting and Descent}, \hyperref[app:surreals]{Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations}. It has 103 definitions and 9 notation blocks. The \hyperref[sec:glossary-monoidal]{glossary} and the \hyperref[sec:definition-index]{index of definitions} cover the whole paper.
 
 \subparagraph{Definitions}\mbox{}\par
 
@@ -96870,6 +96923,7 @@ Definition & Title & Chapter & Lean \\
 \hyperref[def:aether-parameter-planck]{def} & Aether parameter and quantum Planck constant & Quantum Observable Universes & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumObservableUniverses.SubstrateParameterPlanck/QOU.AlgebraicSubstrate.AetherParameterPlanck}{\texttt{QOU.\allowbreak{}Algebraic\allowbreak{}Substrate.\allowbreak{}Aether\allowbreak{}Parameter\allowbreak{}Planck}} \\
 \hyperref[def:arc-space]{def} & Arc space $\mathcal{L}(X)$ of the brane tower & Lifting and Descent & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.LiftingDescent.LiftingDescentRoot/QOU.LiftingDescent.ArcSpace}{\texttt{QOU.\allowbreak{}Lifting\allowbreak{}Descent.\allowbreak{}Arc\allowbreak{}Space}} \\
 \hyperref[def:birthday-grading]{def} & Birthday grading on a surreal-coefficient category & Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Observations.BirthdayGrading}{\texttt{QOU.\allowbreak{}Observations.\allowbreak{}Birthday\allowbreak{}Grading}} \\
+\hyperref[def:braid-closure]{def} & Braid closure as a categorical trace & Quantum Universes & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.PreTranscription.T0BraidClosureMarkov/QOU.PreTranscription.T0BraidClosureMarkov.braidClosure}{\texttt{QOU.\allowbreak{}Pre\allowbreak{}Transcription.\allowbreak{}T0\allowbreak{}Braid\allowbreak{}Closure\allowbreak{}Markov.\allowbreak{}braid\allowbreak{}Closure}} \\
 \hyperref[def:braid-group]{def} & Braid group on three strands & Quantum Observable Universes & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumObservableUniverses.BraidGroup/QOU.BraidGroupData}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Group\allowbreak{}Data}} \\
 \hyperref[def:braid-twist-flip]{def} & Braid involutions: twist and flip & Quantum Observable Universes & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.BraidTwistFlip}{\texttt{QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}Braid\allowbreak{}Twist\allowbreak{}Flip}} \\
 \hyperref[def:categorical-q-connection]{def} & Categorical $q$-deformed connection & Quantum Observable Universes & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.QDifferentialGeometry/QOU.CategoricalQConnection}{\texttt{QOU.\allowbreak{}Categorical\allowbreak{}QConnection}} \\
@@ -101277,7 +101331,7 @@ Andreas Čap and A.~Rod Gover.
 \chapter*{Glossary of Definitions}
 \label{app:definition-glossary}
 \addcontentsline{toc}{chapter}{Glossary of Definitions}
-Every definition in the text, alphabetically (328 entries). Each term links to its definition; $\forall$ links its Lean declaration.
+Every definition in the text, alphabetically (329 entries). Each term links to its definition; $\forall$ links its Lean declaration.
 \begin{multicols}{2}\small\raggedright
 \par\medskip{\bfseries A}\par\nopagebreak
 \hangindent=1em\hyperref[def:adelic-base-ring]{Adelic base ring $\mathbb{A}$}\dotfill\ref{def:adelic-base-ring}, p.\,\pageref{def:adelic-base-ring}\,\folioleanhref{QOU.AlgebraicSubstrate.AdelicBaseRing}{$\forall$}\par
@@ -101307,6 +101361,7 @@ Every definition in the text, alphabetically (328 entries). Each term links to i
 \hangindent=1em\hyperref[def:borromean-baryon]{Borromean baryon}\dotfill\ref{def:borromean-baryon}, p.\,\pageref{def:borromean-baryon}\,\folioleanhref{QOU.Archimedean.BorromeanBaryon}{$\forall$}\par
 \hangindent=1em\hyperref[def:f-bor-borromean-observable]{Borromean categorical observable}\dotfill\ref{def:f-bor-borromean-observable}, p.\,\pageref{def:f-bor-borromean-observable}\,\folioleanhref{QOU.BraidsAndKnots.F_Bor}{$\forall$}\par
 \hangindent=1em\hyperref[def:aeon-boundary]{Boundary of an aeon}\dotfill\ref{def:aeon-boundary}, p.\,\pageref{def:aeon-boundary}\,\folioleanhref{QOU.aeonBoundary}{$\forall$}\par
+\hangindent=1em\hyperref[def:braid-closure]{Braid closure as a categorical trace}\dotfill\ref{def:braid-closure}, p.\,\pageref{def:braid-closure}\,\folioleanhref{QOU.PreTranscription.T0BraidClosureMarkov.braidClosure}{$\forall$}\par
 \hangindent=1em\hyperref[def:braid-group]{Braid group on three strands}\dotfill\ref{def:braid-group}, p.\,\pageref{def:braid-group}\,\folioleanhref{QOU.BraidGroupData}{$\forall$}\par
 \hangindent=1em\hyperref[def:braid-twist-flip]{Braid involutions: twist and flip}\dotfill\ref{def:braid-twist-flip}, p.\,\pageref{def:braid-twist-flip}\,\folioleanhref{QOU.BraidsAndKnots.BraidTwistFlip}{$\forall$}\par
 \hangindent=1em\hyperref[def:breit-wheeler-pair-production]{Breit--Wheeler pair production (categorical)}\dotfill\ref{def:breit-wheeler-pair-production}, p.\,\pageref{def:breit-wheeler-pair-production}\,\folioleanhref{QOU.MassTheory.BreitWheelerPairProduction}{$\forall$}\par
