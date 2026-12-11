@@ -97,3 +97,14 @@ Each nucleon cell is the central idempotent P_(2,1) = 1 − p₃ (spin ½), with
 | 4 | 15.77 MeV (−44.3 %) | 19.33 (−31.7 %) | 28.296 |
 
 S1 (⁴He within 10 %) **fails**. With spin-½ cells ³H lands at −1.0 %. That was not a bar, it is reported as found, and nothing was tuned. The spin-½ projector lowers the per-bond readout at A = 3 (2.84 ln[2]_q for three bonds) and more at A = 4 (5.34 for six). So the ⁴He gap grows to about 12.5 MeV. Bonds plus nucleon cells cannot close it. Production closes ⁴He (29.3 MeV) only by adding four face cells and one tetrahedron cell to the six bonds. Under the cup–cap ruling the corresponding object is the closing-cell skein of the M1 coupler (PR 13469: τ(σ) = q² τ(e)). The open step is to evaluate the ⁴He tetrahedral network with spin-½ vertices exactly (a Kauffman–Lins Tet evaluation), not as a product of bond factors.
+
+## Addendum 5: the nucleus as one TL network with trivalent nucleon vertices (Amendment 4), negative
+Each nucleon is the TL_3 element that joins its three lines (V = e₁e₂; arm e₂e₁), and the bonds are the P1 cup–caps. Everything is computed exactly (`trivalent_network.py`).
+
+| A | ratio (exact) | readout | AME |
+|---|---|---|---|
+| 2 | q/(q²+1) | 1 ln[2]_q, 2.953 MeV | 2.225 |
+| 3 | −q⁵/(q²+1)² or −1/(q(q²+1)²) | **negative trace: reading 3 fails, no readout** | 8.482 |
+| 4 | (q⁸ − q⁶ + q⁴ + 1)/(q²+1)³ (or its mirror) | 1.90–1.92 ln[2]_q, 5.6 MeV (−80 %) | 28.296 |
+
+T1 **fails**. Joining the quark lines at the vertex collapses the network: the free cells already have a single loop each, and bonds can only merge loops. The triangle even gives a negative trace. So the ⁴He gap cannot be closed inside the cup–cap TL network by bonds (six ln[2]_q), by spin-½ cells (−44 %), or by trivalent vertices (−80 %, A = 3 not positive). What remains is a cell term outside the bond network: production's four faces plus one tetrahedron. Deriving that belongs with qou-h1e0 and the Wigner full-twist route (qou-8d6i). As the M1 coupler notes (`ClosingCellCrossingSkein.lean`, PR 13469), under the cup–cap ruling a closing cell carries caps, so production's z_D factor does not reappear unless a network produces it, and none of the networks tried here does.
