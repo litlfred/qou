@@ -12,9 +12,13 @@
   ],
   "label": "prf:sw-period-residue-sum-circle",
   "kind": "proof",
-  "title": "Proof of the residue sum on a circle and of the branch-locus algebra",
+  "title": "Proof of the residue sum on a circle",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-sw-period-residue-sum-circle"
+  ],
+  "cites": [
+    "references/ahlfors1979",
+    "references/forster1981"
   ],
   "text": "sw-period-residue-sum-circle-proof.md",
   "provenance": "authored"
