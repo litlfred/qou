@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/lem-coaction-defect-composition",
+  "@type": [
+    "folio-assistant-sci:Lemma",
+    "doco:Section"
+  ],
+  "label": "lem:coaction-defect-composition",
+  "kind": "lemma",
+  "title": "The coaction defect of a composite",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-quantum-universe"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-coaction-defect-composition"
+  ],
+  "tags": [
+    "coaction",
+    "comodule",
+    "colinear",
+    "leibniz",
+    "ring-level",
+    "pre-transcription"
+  ],
+  "leanRef": "qou:QOU.PreTranscription.T2CoactionDefect.coaction_defect_composition",
+  "text": "coaction-defect-composition.md",
+  "provenance": "authored"
+}

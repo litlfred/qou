@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-coaction-defect-composition",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:coaction-defect-composition",
+  "kind": "proof",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/lem-coaction-defect-composition"
+  ],
+  "leanRef": "qou:QOU.PreTranscription.T2CoactionDefect.coaction_defect_composition",
+  "text": "coaction-defect-composition-proof.md",
+  "provenance": "authored"
+}
