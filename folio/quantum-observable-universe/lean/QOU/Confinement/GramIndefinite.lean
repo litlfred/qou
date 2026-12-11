@@ -223,13 +223,13 @@ theorem gram_indefinite_witness :
   have hkey : (-1 : R_t) = 2 • LaurentPolynomial.T 4 := by linear_combination h00
   -- Put the left side in single-monomial form `-(T 0)` too, then distinguish the
   -- two Laurent polynomials by their degree-`4` coefficient: `(-(T 0))(4) = 0` on
-  -- the left, `(2 • T 4)(4) = 2` on the right.  (`R_t = ℤ →₀ ℤ` definitionally, so
-  -- the explicit-domain coefficient functional resolves the `Finsupp` `FunLike`.)
+  -- the left, `(2 • T 4)(4) = 2` on the right, read through the coefficient map.
   rw [show (-1 : R_t) = -(LaurentPolynomial.T 0) by rw [LaurentPolynomial.T_zero]] at hkey
-  have h4 := congrArg (fun f : ℤ →₀ ℤ => f 4) hkey
+  have h4 := congrArg (fun f : R_t => f.coeff 4) hkey
   simp only [LaurentPolynomial.T] at h4
-  rw [Finsupp.neg_apply, Finsupp.smul_apply] at h4
-  simp only [Finsupp.single_apply] at h4
+  rw [AddMonoidAlgebra.coeff_neg, AddMonoidAlgebra.coeff_smul, Finsupp.neg_apply,
+    Finsupp.smul_apply] at h4
+  simp only [AddMonoidAlgebra.coeff_single, Finsupp.single_apply] at h4
   norm_num at h4
 
 end QOU.Interactions

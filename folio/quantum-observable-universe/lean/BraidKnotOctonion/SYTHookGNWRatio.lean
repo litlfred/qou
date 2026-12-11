@@ -67,7 +67,7 @@ theorem betaFactProd_ratio (l : List ℕ) (c : ℕ) (hc : c < l.length) (hpos : 
 theorem row_range_eq_Ioo (l : List ℕ) (i : ℕ) :
     ∏ m ∈ Finset.range (l.length - 1 - i), (betaNat l i - betaNat l (i + 1 + m))
       = ∏ j ∈ Finset.Ioo i l.length, (betaNat l i - betaNat l j) := by
-  rw [← Nat.Ico_succ_left, Finset.prod_Ico_eq_prod_range,
+  rw [← Finset.Ico_add_one_left_eq_Ioo, Finset.prod_Ico_eq_prod_range,
       show l.length - 1 - i = l.length - (i + 1) from by omega]
 
 /-- **`betaProdGap` as a pairs product** `∏_{i<j}(βᵢ−βⱼ)` organised by lower index `i` over `j ∈ (i,k)`.
@@ -424,7 +424,7 @@ theorem gnw_noncorner_vanish (l : List ℕ) (hl : List.Pairwise (· ≥ ·) l) (
     betaNat l c * (∏ j ∈ (range l.length).erase c, (betaNat l c - 1 - betaNat l j))
       / (∏ j ∈ (range l.length).erase c, (betaNat l c - betaNat l j)) = 0 := by
   have hnlt : ¬ (l.getD (c + 1) 0 < l.getD c 0) := fun h => hnc ⟨hc, h⟩
-  have hge : l.getD c 0 ≤ l.getD (c + 1) 0 := le_of_not_lt hnlt
+  have hge : l.getD c 0 ≤ l.getD (c + 1) 0 := not_lt.mp hnlt
   have hle : l.getD (c + 1) 0 ≤ l.getD c 0 :=
     QOU.BraidKnot.IdentityI.getD_antitone l hl (Nat.le_succ c)
   have heq : l.getD (c + 1) 0 = l.getD c 0 := le_antisymm hle hge

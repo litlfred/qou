@@ -39,7 +39,7 @@ theorem recordingCells_val_map (w : List ℕ) :
     ((recordingShape w).cells.val.map
       (fun c : ℕ × ℕ => ((shiftT (insertWordRec w).2).getD c.1 []).getD c.2 0))
       = (↑(List.range w.length) : Multiset ℕ).map (· + 1) := by
-  rw [recordingShape, content_eq_cells_map, content_shiftT_recording]
+  rw [recordingShape, content_eq_cells_map _ (tableauShape_sorted (shiftT_colStrict (insertWordRec_colStrict w))).pairwise, content_shiftT_recording]
 
 /-- The recording shape has exactly `|w|` cells. -/
 theorem recordingCells_card (w : List ℕ) : (recordingShape w).cells.card = w.length := by

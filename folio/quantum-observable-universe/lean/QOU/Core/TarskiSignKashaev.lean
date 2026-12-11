@@ -158,7 +158,7 @@ theorem five_gt_half {c : K} (hc : c ^ 2 + c - 1 = 0) (h0 : 0 < c) : (1 / 2 : K)
   have e : bernstein (0 : K) (1 / 2) 2 (coeffs [4, 6, 1]) x = -(x ^ 2 + x - 1) := by
     simp [bernstein, coeffs, sum_range_succ]; ring
   rw [e] at h
-  intro h'; simp only at h'; linarith
+  intro h'; (try simp only at h'); linarith
 
 /-- Sign 4 of `c₅`: `c ≤ 3/4`. Certificate: `Ψ₅ = 5(1 - x)² + 20(x - 3/4)(1 - x)
 + 16(x - 3/4)²` on `[3/4, 1]`. -/
@@ -218,7 +218,7 @@ theorem seven_gt_one {c : K} (hc : c ^ 3 + c ^ 2 - 2 * c - 1 = 0) (h0 : 0 < c) :
       = -(x ^ 3 + x ^ 2 - 2 * x - 1) := by
     simp [bernstein, coeffs, sum_range_succ]; ring
   rw [e] at h
-  intro h'; simp only at h'; linarith
+  intro h'; (try simp only at h'); linarith
 
 /-- Sign 3 of `c₇`: `c ≤ 2`. Certificate: `Ψ₇(2 + t) = 7 + 14t + 7t² + t³`. -/
 theorem seven_le_two {c : K} (hc : c ^ 3 + c ^ 2 - 2 * c - 1 = 0) : ¬ (2 : K) < c := by

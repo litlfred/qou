@@ -159,7 +159,7 @@ theorem newRowIndex_uninsert {T : List (List ℕ)} (hs : RowsSorted T) (hc : Col
     (hne : NoEmptyRows T) {i : ℕ} (hcorner : IsCorner T i) {x : ℕ}
     (hx : (uninsert T i).2 = some x) :
     newRowIndex (uninsert T i).1 x = i := by
-  have hy : YoungShape (tableauShape T) := ⟨tableauShape_sorted hc, tableauShape_pos hne⟩
+  have hy : YoungShape (tableauShape T) := ⟨(tableauShape_sorted hc).pairwise, tableauShape_pos hne⟩
   have hcs : QOU.Mathlib.SYTEnum.IsCorner (tableauShape T) i := (isCorner_iff_shape T i).mp hcorner
   have hT : insert (uninsert T i).1 x = T := insert_uninsert T i hs hc hne x hx
   have hm : tableauShape (uninsert T i).1 = QOU.Mathlib.SYTEnum.removeCorner (tableauShape T) i :=

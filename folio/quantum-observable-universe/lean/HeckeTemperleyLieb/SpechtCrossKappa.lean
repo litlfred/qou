@@ -127,7 +127,7 @@ theorem kapCross_of_eq_zero_of_clash {μ ν : YoungDiagram} (h : nOf μ = nOf ν
       · rw [Equiv.swap_apply_of_ne_of_ne hla hlb]
   -- the transported `τ` fixes the tabloid `{s}`
   have hτrow : Tabloid.mk ((transportPerm h τ) • s) = Tabloid.mk s := by
-    rw [Tabloid.mk, Tabloid.mk, Quotient.eq, rowEquiv_iff]
+    rw [Tabloid.mk, Tabloid.mk]; erw [Quotient.eq]; rw [rowEquiv_iff]
     funext l
     show rowPattern ((transportPerm h τ) • s) l = rowPattern s l
     rw [rowPattern_smul]
