@@ -156,7 +156,7 @@ theorem F_dagger (d : ℝ) (hd : 2 ≤ d) :
     simp [Dg, det_diagonal, Fin.prod_univ_three]
   have hinv : IsUnit (Dg d).det := by
     rw [hdet, isUnit_iff_ne_zero]; exact mul_ne_zero p1.ne' p2.ne'
-  rw [← F_selfadjoint d h1 h2, Matrix.mul_assoc, Matrix.mul_nonsing_inv _ hinv, Matrix.mul_one]
+  rw [← F_selfadjoint d (isUnit_iff_ne_zero.mpr h1) (isUnit_iff_ne_zero.mpr h2), Matrix.mul_assoc, Matrix.mul_nonsing_inv _ hinv, Matrix.mul_one]
 
 /-! ## The mirror is the wrong star -/
 

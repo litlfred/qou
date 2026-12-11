@@ -8,6 +8,7 @@ export default proof({
     "prop:binding-period-involution-statistic",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-11", body: "Steps 4 and 5 (polynomiality, degree $n^2 - H_{\\min}(n)$, closed form of $H_{\\min}$) moved with their claims to rem:binding-period-involution-statistic-degree; the proof now covers the identity only (owner standing rule 2026-12-11, rule 3). The small-$n$ Lean instances belong to prop:binding-period-involution-statistic-small-n." },
     { kind: "note", date: "2026-12-07", body: "The Lean sibling decides the exponent multisets and proves the identity for $n = 3, 4$ from the computable RSK insertion (kernel-checked)." },
   ],
 });
