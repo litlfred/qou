@@ -46,29 +46,50 @@ namespace QOU.QBeta.Bloch
     z₃ = (1−b)/a,  z₄ = (a+b−1)/(ab),  z₅ = (1−a)/b,  z₆ = a,  z₇ = b
 -/
 
-/-- `z₄ = (a + b − 1)/(ab)` in the cyclic five-term recurrence. -/
-theorem lyness_z4 {F : Type*} [Field F] {a b : F} (ha : a ≠ 0) (hb : b ≠ 0) :
-    (1 - (1 - b) / a) / b = (a + b - 1) / (a * b) := by
-  field_simp
-  ring
+/-- `Ring.inverse` is an involution on units. -/
+private theorem inverse_inverse_of_isUnit {F : Type*} [CommRing F] {x : F} (hx : IsUnit x) :
+    Ring.inverse (Ring.inverse x) = x := by
+  have h : Ring.inverse x * x = 1 := Ring.inverse_mul_cancel x hx
+  calc Ring.inverse (Ring.inverse x)
+      = Ring.inverse (Ring.inverse x) * (Ring.inverse x * x) := by rw [h, mul_one]
+    _ = x := by rw [← mul_assoc, Ring.inverse_mul_cancel _ hx.ringInverse, one_mul]
+
+/-- `z₄ = (a + b − 1)/(ab)` in the cyclic five-term recurrence (over a commutative ring,
+`x⁻¹` read as `Ring.inverse x`; over a field the hypotheses are `a ≠ 0`, `b ≠ 0`). -/
+theorem lyness_z4 {F : Type*} [CommRing F] {a b : F} (ha : IsUnit a) (hb : IsUnit b) :
+    (1 - (1 - b) * Ring.inverse a) * Ring.inverse b = (a + b - 1) * Ring.inverse (a * b) := by
+  have ea := Ring.mul_inverse_cancel a ha
+  rw [Ring.mul_inverse_rev]
+  linear_combination (-Ring.inverse b) * ea
 
 /-- `z₅ = (1 − a)/b` in the cyclic five-term recurrence. -/
-theorem lyness_z5 {F : Type*} [Field F] {a b : F} (ha : a ≠ 0) (hb : b ≠ 0)
-    (h1b : (1 : F) - b ≠ 0) :
-    (1 - (a + b - 1) / (a * b)) / ((1 - b) / a) = (1 - a) / b := by
-  rw [div_div_eq_mul_div, div_eq_div_iff (by simpa using h1b) hb]
-  field_simp
-  ring
+theorem lyness_z5 {F : Type*} [CommRing F] {a b : F} (ha : IsUnit a) (hb : IsUnit b)
+    (h1b : IsUnit (1 - b)) :
+    (1 - (a + b - 1) * Ring.inverse (a * b)) * Ring.inverse ((1 - b) * Ring.inverse a)
+      = (1 - a) * Ring.inverse b := by
+  have ea := Ring.mul_inverse_cancel a ha
+  have eb := Ring.mul_inverse_cancel b hb
+  have ec := Ring.mul_inverse_cancel _ h1b
+  rw [Ring.mul_inverse_rev, Ring.mul_inverse_rev, inverse_inverse_of_isUnit ha]
+  · linear_combination (-a*Ring.inverse b - a*Ring.inverse (1 - b) + Ring.inverse b) * ea
+      + (-a*Ring.inverse a*(a*b*Ring.inverse b*Ring.inverse (1 - b)
+      - a*Ring.inverse b*Ring.inverse (1 - b) + a*Ring.inverse b
+      + a*Ring.inverse (1 - b) - b*Ring.inverse b*Ring.inverse (1 - b)
+      + Ring.inverse b*Ring.inverse (1 - b) - Ring.inverse b)) * eb
+      + (-a*b*Ring.inverse a*Ring.inverse b^2*(a - 1)) * ec
 
 /-- **The cyclic five-term relation has period 5**: `z₆ = z₁`.
 
 The survey states this as "implies by a short calculation that they have
 period 5" (`library/arxiv-2304.12545v1/2304.12545v1.pdf` §3). This is that calculation. -/
-theorem lyness_period_five {F : Type*} [Field F] {a b : F} (ha : a ≠ 0)
-    (hb : b ≠ 0) (hab : a + b - 1 ≠ 0) :
-    (1 - (1 - a) / b) / ((a + b - 1) / (a * b)) = a := by
-  field_simp
-  ring
+theorem lyness_period_five {F : Type*} [CommRing F] {a b : F} (ha : IsUnit a)
+    (hb : IsUnit b) (hab : IsUnit (a + b - 1)) :
+    (1 - (1 - a) * Ring.inverse b) * Ring.inverse ((a + b - 1) * Ring.inverse (a * b)) = a := by
+  have ea := Ring.mul_inverse_cancel a ha
+  have eb := Ring.mul_inverse_cancel b hb
+  have ed := Ring.mul_inverse_cancel _ hab
+  rw [Ring.mul_inverse_rev, inverse_inverse_of_isUnit (ha.mul hb)]
+  · linear_combination (-a*(b*Ring.inverse (a + b - 1) - 1)) * eb + (a*b*Ring.inverse b) * ed
 
 /-! ### The five-term element lies in `ker d`
 

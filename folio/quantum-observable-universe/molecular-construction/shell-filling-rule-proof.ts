@@ -5,8 +5,7 @@ export default proof({
   title: "Proof of Shell filling minimises $\\Phi_1$: the LP dual of the electron assignment",
   uses: [
     "prop:shell-filling-rule",
-    "def:electron-shell-braid-capacity",
-    "prop:shell-capacity-self-square",
+    "rem:shell-filling-rule-aufbau-hund",
   ],
   cites: ["bertsimas1997"],
 });
