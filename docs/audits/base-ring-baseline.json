@@ -999,8 +999,7 @@
    "field-class": 1
   },
   "HeckeTemperleyLieb/ExplicitCentralIdempotentHecke.lean": {
-   "field-class": 1,
-   "field-tactic": 14
+   "field-class": 1
   },
   "HeckeTemperleyLieb/FullRank.lean": {
    "field-class": 8
@@ -1109,8 +1108,7 @@
    "field-class": 1
   },
   "HeckeTemperleyLieb/HeckeH4BlockRep.lean": {
-   "field-class": 1,
-   "field-tactic": 15
+   "field-class": 1
   },
   "HeckeTemperleyLieb/HeckeH4Characters.lean": {
    "field-class": 1,
@@ -1349,7 +1347,7 @@
    "field-tactic": 1
   },
   "HeckeTemperleyLieb/QHookBound.lean": {
-   "field-tactic": 14
+   "field-tactic": 10
   },
   "HeckeTemperleyLieb/QHookDimension.lean": {
    "field-class": 6,
