@@ -90,7 +90,7 @@ Odd powers of Q carry odd polynomials in σ, and even powers carry even ones. Th
 The entries that were also pinned ray by ray agree: c ← −1.80 = Qσ, c ← 0.755 = −1, −0.445 ← c = Qσ (up to orientation sign), and 1.247 ← c = −Qσ.
 
 **Open**
-- Region IV (arg τ < 0, where |q̃| > 1) needs the other branch of the blocks before S⁺ = S_{I→II}·S_{IV→I} closes. The scans found no jumps between −10° and 25°.
+- Region IV (arg τ < 0, where |q̃| > 1) is not identified on its own block branch. The order-70 segment scans (−10°→15° at r = 0.25 and 0.28, 12°→28°, 152°→168°) show no jump above the fit residual (relative size ~1e-9). So at leading order S⁺ = S_{I→II} up to the 0° and 180° rays themselves, where the scans find no constant. A full check of S⁺ still needs the |q̃| > 1 blocks.
 - The leading entry c ← −0.445 is 2Qσ, which is 4 at x = 1, while GZ's full matrix has 2. GZ's matrix collects both half-planes in their q-normalisation; this is not yet reconciled.
 
 ## Relation to the 2026-09-13 ring verdict
@@ -119,7 +119,7 @@ with an odd power of σ̃. Two qualifications:
 
 ## Not done
 
-- The full S⁺ needs region IV (see above).
+- Region IV on its own block branch (see above).
 - No entry-by-entry check against GZ at x = 1 has been made; the moduli match, the signs are open.
 - Thimble orientations are not fixed canonically.
 - No Lean is written. Any formal statement would be a named hypothesis about Borel summability, recorded under QOU/Transcendental/.
