@@ -93,7 +93,7 @@ def deuteron_tower_ball(prec: int = 400) -> dict:
     """The deuteron tower of `deuteron_tower` as certified Arb balls (bean qou-sdx10).
 
     Same formulas: q₀ is the pinned 50-digit string read as the rational it is,
-    m_e is its source value read as the rational it is, E₀ = m_e/(q₀(q₀−1)) via
+    m_e is its published decimal (`certified_cut.src`), E₀ = m_e/(q₀(q₀−1)) via
     `qbeta_e0.order_zero_scaled`, the traces come from `tr_m_atom_zn` at a ball q,
     and Li_2^q from `li_2_q_ball` (certified tail). Returns the `_mpf` block's keys
     as balls under `_ball`; no working precision is set.
@@ -101,13 +101,13 @@ def deuteron_tower_ball(prec: int = 400) -> dict:
     from fractions import Fraction
     from flint import arb, ctx, fmpq
     from q_parameter import Q_50_DIGIT_STR
-    from certified_cut import fr
+    from certified_cut import src
     from _li_2_q_util import li_2_q_ball
     import sys as _s0, pathlib as _p0; _s0.path.insert(0, str(next(p for p in _p0.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0 as _qbeta_e0  # noqa: E401,E402,E702 (#8590)
     with ctx.workprec(prec):
         f0 = Fraction(Q_50_DIGIT_STR)
         q = arb(fmpq(f0.numerator, f0.denominator))
-        fe = fr(M_E)
+        fe = src(M_E)
         me = arb(fmpq(fe.numerator, fe.denominator))
         E0 = _qbeta_e0.order_zero_scaled(me, q)
         z = q ** 3 / (q ** 2 + 1)
