@@ -1,13 +1,13 @@
 | VOA concept | QOU realisation | Location |
 |-------------|----------------|----------|
-| Graded state space $V = \bigoplus V_n$ | :refterm[Brane]{#brane} tower $\bigoplus A_n = \bigoplus J^n(A_0)$ | [brane tower](#def:recursive-brane-tower) |
-| Conformal weight $n$ | Jet prolongation level $n$ | [jet prolongation](#prop:jet-prolongation) |
+| Graded state space $V = \bigoplus V_n$ | Hecke tower $\bigoplus_n H_n$, levels joined by $\iota\colon H_n \hookrightarrow H_{n+1}$ | [vertex operator](#def:vertex-operator) |
+| Conformal weight $n$ | Number of strands $n$ (level $H_n$ of the tower) | [vertex operator](#def:vertex-operator) |
 | Formal variable $z$ | Affine coordinate $z = v_1/v_2$ on the standard chart ($v_2 \neq 0$) of $\mathcal{S}_p \cong \mathbb{P}^1(\mathbb{C})$; coordinate ring $\mathbb{C}[z]$ | [vertex operator](#def:vertex-operator) |
 | Vertex operator $Y(a, z)$ | $R$-matrix insertion at $z \in \mathcal{S}_p$ | [R-matrix braiding](#rem:r-matrix-braiding) |
-| Modes $a_m$ | Laurent coefficients of $\check{R}_{(a)}$ on $\mathcal{S}_p$ | [vertex operator](#def:vertex-operator) |
+| Modes $a_m$ | Operators $x \mapsto E_n(a\,\sigma_n^{m}\,\iota(x))$ on $H_n$, through the conditional expectation of the Markov trace | [vertex operator](#def:vertex-operator) |
 | $L_0$ (conformal weight operator) | Reeb charge: zero-mode of $\xi_q$ | [Reeb bundle](#def:reeb-bundle) |
-| $L_{-1}$ (translation) | Jet prolongation $j\colon A_n \to A_{n+1}$ | [jet prolongation](#prop:jet-prolongation) |
-| Vacuum $\lvert 0 \rangle$ | Unknot $1 \in A_0$ | identity of coordinate ring |
+| $L_{-1}$ (translation) | Inclusion $\iota\colon H_n \to H_{n+1}$ (add a strand) | [vertex operator](#def:vertex-operator) |
+| Vacuum $\lvert 0 \rangle$ | Unknot $1 \in H_0$ | identity of the ground ring |
 | OPE singularity $(z - w)^{-n}$ | Strand collision on $\mathcal{S}_p$; Skein resolution | [vertex operator](#def:vertex-operator) |
 | OPE channels | Hecke eigenvalues $q$ (bosonic) and $-q^{-1}$ (fermionic) | [fermion action](#rem:observation-fermion-action) |
 | Contour integral $\oint$ | Integration around Reeb fibre of $\mathcal{R}_p$ | [Reeb bundle](#def:reeb-bundle) |
