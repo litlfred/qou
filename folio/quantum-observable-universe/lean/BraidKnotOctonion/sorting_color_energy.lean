@@ -9,6 +9,8 @@ import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Algebra.GroupWithZero.Units.Basic
 
 /-!
 # QOU.BraidKnot.sorting_color_energy — Hecke eigendecomposition, sorting projectors, and inversion-count crossing energy
@@ -28,8 +30,9 @@ import Mathlib.Tactic.Positivity
    `E_colour(w) = inv(w) · (q + q⁻¹)`, and swapping an adjacent disordered pair
    `a > b` reduces `inv` by `1` and deposits `q + q⁻¹`.
 
-**Base ring (§7c).** Everything is stated over generic `[CommRing R]` / `[Field K]` /
-`[Field K] [LinearOrder K] [IsStrictOrderedRing K]` with **zero `Real` / `ℝ`** imports.
+**Base ring (§7c).** Everything is stated over a generic `[CommRing R]` (ordered results over
+`[CommRing K] [LinearOrder K] [IsStrictOrderedRing K]`), with `q⁻¹ := Ring.inverse q` and unit
+hypotheses; the `FieldForms` section recovers the `/`, `⁻¹` forms. **Zero `Real` / `ℝ`** imports.
 
 Bean `qou-z9ws`.
 
@@ -102,117 +105,145 @@ end AlgebraicHeckeRoots
 
 section ProjectorsAndEnergyGap
 
-/-- Single-crossing colour energy gap `ΔE_colour = q − (−q⁻¹) = q + q⁻¹` over any field `K`. -/
-def crossingEnergyGap {K : Type*} [Field K] (q : K) : K :=
-  q - (-q⁻¹)
+/-- Single-crossing colour energy gap `ΔE_colour = q − (−q⁻¹) = q + q⁻¹` over any commutative
+ring, with `q⁻¹ := Ring.inverse q` (the field inverse when `R` is a field). -/
+noncomputable def crossingEnergyGap {K : Type*} [CommRing K] (q : K) : K :=
+  q - (-Ring.inverse q)
 
-theorem crossingEnergyGap_eq {K : Type*} [Field K] (q : K) :
-    crossingEnergyGap q = q + q⁻¹ := by
+theorem crossingEnergyGap_eq {K : Type*} [CommRing K] (q : K) :
+    crossingEnergyGap q = q + Ring.inverse q := by
   unfold crossingEnergyGap
   ring
 
-/-- Exact AM-GM identity `q + q⁻¹ − 2 = (q − 1)² / q` over any field `K` (`q ≠ 0`). -/
-theorem crossingEnergyGap_sub_two_eq {K : Type*} [Field K] {q : K} (hq : q ≠ 0) :
-    crossingEnergyGap q - 2 = (q - 1) ^ 2 / q := by
+/-- Exact AM-GM identity `(q + q⁻¹ − 2)·q = (q − 1)²` for a unit `q`. -/
+theorem crossingEnergyGap_sub_two_mul {K : Type*} [CommRing K] {q : K} (hq : IsUnit q) :
+    (crossingEnergyGap q - 2) * q = (q - 1) ^ 2 := by
   rw [crossingEnergyGap_eq]
-  have hmul : (q + q⁻¹ - 2) * q = (q - 1) ^ 2 := by
-    calc
-      (q + q⁻¹ - 2) * q = q ^ 2 + q⁻¹ * q - 2 * q := by ring
-      _ = q ^ 2 + 1 - 2 * q := by rw [inv_mul_cancel₀ hq]
-      _ = (q - 1) ^ 2 := by ring
-  exact (eq_div_iff hq).mpr hmul
+  have e := Ring.inverse_mul_cancel _ hq
+  linear_combination e
 
-/-- Over any strict-ordered field `K`, `0 < q + q⁻¹` and `2 ≤ q + q⁻¹` for `q > 0`. -/
-theorem crossingEnergyGap_pos {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {q : K} (hq : 0 < q) :
+/-- `q + q⁻¹ − 2 = (q − 1)²·q⁻¹` for a unit `q`. -/
+theorem crossingEnergyGap_sub_two_eq {K : Type*} [CommRing K] {q : K} (hq : IsUnit q) :
+    crossingEnergyGap q - 2 = (q - 1) ^ 2 * Ring.inverse q := by
+  rw [← crossingEnergyGap_sub_two_mul hq, mul_assoc, Ring.mul_inverse_cancel _ hq, mul_one]
+
+/-- For a positive unit `q` in a strict ordered commutative ring, `q⁻¹ > 0`. -/
+theorem inverse_pos_of_pos {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {q : K} (hu : IsUnit q) (hq : 0 < q) : 0 < Ring.inverse q := by
+  have e : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hu
+  rcases lt_trichotomy (Ring.inverse q) 0 with h | h | h
+  · have : q * Ring.inverse q < 0 := mul_neg_of_pos_of_neg hq h
+    rw [e] at this; exact absurd this (by norm_num)
+  · rw [h, mul_zero] at e; exact absurd e (by norm_num)
+  · exact h
+
+/-- Over a strict ordered commutative ring, `0 < q + q⁻¹` for a positive unit `q`. -/
+theorem crossingEnergyGap_pos {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {q : K} (hu : IsUnit q) (hq : 0 < q) :
     0 < crossingEnergyGap q := by
   rw [crossingEnergyGap_eq]
+  have := inverse_pos_of_pos hu hq
   positivity
 
-theorem crossingEnergyGap_ge_two {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {q : K} (hq : 0 < q) :
+theorem crossingEnergyGap_ge_two {K : Type*} [CommRing K] [LinearOrder K]
+    [IsStrictOrderedRing K] {q : K} (hu : IsUnit q) (hq : 0 < q) :
     2 ≤ crossingEnergyGap q := by
   have hsub : 0 ≤ crossingEnergyGap q - 2 := by
-    rw [crossingEnergyGap_sub_two_eq (ne_of_gt hq)]
+    rw [crossingEnergyGap_sub_two_eq hu]
+    have := inverse_pos_of_pos hu hq
     positivity
   linarith
 
-theorem crossingEnergyGap_gt_two {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {q : K} (hq : 0 < q) (hne : q ≠ 1) :
+theorem crossingEnergyGap_gt_two {K : Type*} [CommRing K] [LinearOrder K]
+    [IsStrictOrderedRing K] {q : K} (hu : IsUnit q) (hq : 0 < q) (hne : q ≠ 1) :
     2 < crossingEnergyGap q := by
   have hsub : 0 < crossingEnergyGap q - 2 := by
-    rw [crossingEnergyGap_sub_two_eq (ne_of_gt hq)]
-    have hsq : 0 < (q - 1) ^ 2 := sq_pos_of_ne_zero (sub_ne_zero.mpr hne)
-    exact div_pos hsq hq
+    rw [crossingEnergyGap_sub_two_eq hu]
+    have hsq : 0 < (q - 1) ^ 2 := by
+      rcases lt_or_gt_of_ne (sub_ne_zero.mpr hne) with h | h
+      · nlinarith
+      · positivity
+    exact mul_pos hsq (inverse_pos_of_pos hu hq)
   linarith
 
-/-- Symmetric Hecke spectral projector `e₊ = (σ + q⁻¹) / (q + q⁻¹)` over any field `K`. -/
-def heckeProjectorSym {K : Type*} [Field K] (q σ : K) : K :=
-  (σ + q⁻¹) / (q + q⁻¹)
+/-- Symmetric Hecke spectral projector `e₊ = (σ + q⁻¹)·(q + q⁻¹)⁻¹` over any commutative ring. -/
+noncomputable def heckeProjectorSym {K : Type*} [CommRing K] (q σ : K) : K :=
+  (σ + Ring.inverse q) * Ring.inverse (q + Ring.inverse q)
 
-/-- Antisymmetric Hecke spectral projector `e₋ = (q − σ) / (q + q⁻¹)` over any field `K`. -/
-def heckeProjectorWedge {K : Type*} [Field K] (q σ : K) : K :=
-  (q - σ) / (q + q⁻¹)
+/-- Antisymmetric Hecke spectral projector `e₋ = (q − σ)·(q + q⁻¹)⁻¹` over any commutative ring. -/
+noncomputable def heckeProjectorWedge {K : Type*} [CommRing K] (q σ : K) : K :=
+  (q - σ) * Ring.inverse (q + Ring.inverse q)
 
-/-- Partition of unity: `e₊ + e₋ = 1` whenever `q + q⁻¹ ≠ 0`. -/
-theorem heckeProjector_add_eq_one {K : Type*} [Field K] {q : K}
-    (hdenom : q + q⁻¹ ≠ 0) (σ : K) :
+/-- Partition of unity: `e₊ + e₋ = 1` whenever `q + q⁻¹` is a unit. -/
+theorem heckeProjector_add_eq_one {K : Type*} [CommRing K] {q : K}
+    (hdenom : IsUnit (q + Ring.inverse q)) (σ : K) :
     heckeProjectorSym q σ + heckeProjectorWedge q σ = 1 := by
   unfold heckeProjectorSym heckeProjectorWedge
-  rw [← add_div]
-  have hnum : σ + q⁻¹ + (q - σ) = q + q⁻¹ := by ring
-  rw [hnum, div_self hdenom]
+  have e := Ring.mul_inverse_cancel _ hdenom
+  linear_combination e
 
 /-- On the symmetric eigenspace (`σ = q`), `e₊(q) = 1` and `e₋(q) = 0`. -/
-theorem heckeProjector_at_sym {K : Type*} [Field K] {q : K} (hdenom : q + q⁻¹ ≠ 0) :
+theorem heckeProjector_at_sym {K : Type*} [CommRing K] {q : K}
+    (hdenom : IsUnit (q + Ring.inverse q)) :
     heckeProjectorSym q q = 1 ∧ heckeProjectorWedge q q = 0 := by
   unfold heckeProjectorSym heckeProjectorWedge
-  exact ⟨div_self hdenom, by simp⟩
+  have e := Ring.mul_inverse_cancel _ hdenom
+  exact ⟨by linear_combination e, by ring⟩
 
 /-- On the antisymmetric eigenspace (`σ = −q⁻¹`), `e₊(−q⁻¹) = 0` and `e₋(−q⁻¹) = 1`. -/
-theorem heckeProjector_at_wedge {K : Type*} [Field K] {q : K} (hdenom : q + q⁻¹ ≠ 0) :
-    heckeProjectorSym q (-q⁻¹) = 0 ∧ heckeProjectorWedge q (-q⁻¹) = 1 := by
+theorem heckeProjector_at_wedge {K : Type*} [CommRing K] {q : K}
+    (hdenom : IsUnit (q + Ring.inverse q)) :
+    heckeProjectorSym q (-Ring.inverse q) = 0 ∧ heckeProjectorWedge q (-Ring.inverse q) = 1 := by
   unfold heckeProjectorSym heckeProjectorWedge
-  refine ⟨by simp, ?_⟩
-  have hnum : q - -q⁻¹ = q + q⁻¹ := by ring
-  rw [hnum, div_self hdenom]
+  have e := Ring.mul_inverse_cancel _ hdenom
+  exact ⟨by ring, by linear_combination e⟩
 
 /-- Orthogonality of the spectral projectors: `(σ − q)(σ + q⁻¹) = 0 ⟹ e₊ e₋ = 0`. -/
-theorem heckeProjector_mul_eq_zero {K : Type*} [Field K] {q σ : K}
-    (hhecke : (σ - q) * (σ + q⁻¹) = 0) :
+theorem heckeProjector_mul_eq_zero {K : Type*} [CommRing K] {q σ : K}
+    (hhecke : (σ - q) * (σ + Ring.inverse q) = 0) :
     heckeProjectorSym q σ * heckeProjectorWedge q σ = 0 := by
   unfold heckeProjectorSym heckeProjectorWedge
-  rw [div_mul_div_comm]
-  have hnum : (σ + q⁻¹) * (q - σ) = -((σ - q) * (σ + q⁻¹)) := by ring
-  rw [hnum, hhecke, neg_zero, zero_div]
+  linear_combination (-(Ring.inverse (q + Ring.inverse q)) ^ 2) * hhecke
 
 /-- Idempotence of the symmetric projector: `(σ − q)(σ + q⁻¹) = 0 ⟹ e₊² = e₊`. -/
-theorem heckeProjectorSym_sq {K : Type*} [Field K] {q σ : K}
-    (hdenom : q + q⁻¹ ≠ 0) (hhecke : (σ - q) * (σ + q⁻¹) = 0) :
+theorem heckeProjectorSym_sq {K : Type*} [CommRing K] {q σ : K}
+    (hdenom : IsUnit (q + Ring.inverse q)) (hhecke : (σ - q) * (σ + Ring.inverse q) = 0) :
     (heckeProjectorSym q σ) ^ 2 = heckeProjectorSym q σ := by
   have hsum := heckeProjector_add_eq_one hdenom σ
   have hmul := heckeProjector_mul_eq_zero hhecke
-  calc
-    (heckeProjectorSym q σ) ^ 2
-        = heckeProjectorSym q σ * (heckeProjectorSym q σ + heckeProjectorWedge q σ) -
-          heckeProjectorSym q σ * heckeProjectorWedge q σ := by ring
-    _ = heckeProjectorSym q σ * 1 - 0 := by rw [hsum, hmul]
-    _ = heckeProjectorSym q σ := by ring
+  linear_combination heckeProjectorSym q σ * hsum - hmul
 
 /-- Idempotence of the antisymmetric projector: `(σ − q)(σ + q⁻¹) = 0 ⟹ e₋² = e₋`. -/
-theorem heckeProjectorWedge_sq {K : Type*} [Field K] {q σ : K}
-    (hdenom : q + q⁻¹ ≠ 0) (hhecke : (σ - q) * (σ + q⁻¹) = 0) :
+theorem heckeProjectorWedge_sq {K : Type*} [CommRing K] {q σ : K}
+    (hdenom : IsUnit (q + Ring.inverse q)) (hhecke : (σ - q) * (σ + Ring.inverse q) = 0) :
     (heckeProjectorWedge q σ) ^ 2 = heckeProjectorWedge q σ := by
   have hsum := heckeProjector_add_eq_one hdenom σ
   have hmul := heckeProjector_mul_eq_zero hhecke
-  calc
-    (heckeProjectorWedge q σ) ^ 2
-        = (heckeProjectorSym q σ + heckeProjectorWedge q σ) * heckeProjectorWedge q σ -
-          heckeProjectorSym q σ * heckeProjectorWedge q σ := by ring
-    _ = 1 * heckeProjectorWedge q σ - 0 := by rw [hsum, hmul]
-    _ = heckeProjectorWedge q σ := by ring
+  linear_combination heckeProjectorWedge q σ * hsum - hmul
 
 end ProjectorsAndEnergyGap
+
+section FieldForms
+
+variable {K : Type*} [Field K]
+
+/-- Field form: `ΔE_colour = q + q⁻¹`. -/
+theorem crossingEnergyGap_eq_inv (q : K) : crossingEnergyGap q = q + q⁻¹ := by
+  rw [crossingEnergyGap_eq, Ring.inverse_eq_inv']
+
+/-- Field form of the AM-GM identity: `q + q⁻¹ − 2 = (q − 1)² / q` for `q ≠ 0`. -/
+theorem crossingEnergyGap_sub_two_eq_div {q : K} (hq : q ≠ 0) :
+    crossingEnergyGap q - 2 = (q - 1) ^ 2 / q := by
+  rw [crossingEnergyGap_sub_two_eq hq.isUnit, Ring.inverse_eq_inv', div_eq_mul_inv]
+
+/-- Field form of the projectors: `e₊ = (σ + q⁻¹)/(q + q⁻¹)`, `e₋ = (q − σ)/(q + q⁻¹)`. -/
+theorem heckeProjector_eq_div (q σ : K) :
+    heckeProjectorSym q σ = (σ + q⁻¹) / (q + q⁻¹) ∧
+      heckeProjectorWedge q σ = (q - σ) / (q + q⁻¹) := by
+  unfold heckeProjectorSym heckeProjectorWedge
+  simp only [Ring.inverse_eq_inv', div_eq_mul_inv, and_self]
+
+end FieldForms
 
 /-! ## Item (4): Inversion count `inv(w)` and total colour-sorting energy `inv(w) · (q + q⁻¹)` -/
 
