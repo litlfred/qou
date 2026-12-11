@@ -164,6 +164,7 @@ export default chapter({
         "mass-algebraic-markov-gram-intro",
         "em-spectral-completeness",
         "em-spectral-completeness-proof",
+        "rem-em-spectral-singlet-unit-object",
         "borromean-two-photon-factorisation",
         "trace-flavour-no-go",
       ],
