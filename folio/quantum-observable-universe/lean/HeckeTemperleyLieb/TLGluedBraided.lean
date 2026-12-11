@@ -3,7 +3,6 @@ import HeckeTemperleyLieb.TLGluedTwist
 import MathlibExt.Ribbon
 
 set_option autoImplicit false
-
 /-!
 # The braiding on the glued Temperley–Lieb category
 
@@ -22,9 +21,13 @@ and every theorem below carries the hypothesis `hι : ι ^ 2 = -1`. The base fie
 must therefore contain a square root of `-1`. This is the usual sign twist of the
 Kauffman-bracket category at `δ = A² + A⁻²` (compare [kauffman1987], [turaev1994]).
 
-Main results: `βG` (the braiding on `GObj`) and `βG_nat` (naturality in both
-slots, for every glued morphism), proved by generator induction
-(`TLGluedAssoc.glued_induction`).
+Main results:
+* `βG`, `βGi`: the braiding on `GObj` and its inverse.
+* `βG_nat`: naturality in both slots for every glued morphism, by generator
+  induction (`TLGluedAssoc.glued_induction`).
+* `hexF`, `hexR`: the two hexagons on `GObj`.
+* `braidedCategory`: Mathlib `BraidedCategory` on the idempotent completion
+  `TLGluedMonoidal.TLMonObj`.
 
 -- Ref: [kauffman1987] https://doi.org/10.1016/0040-9383(87)90009-7
 -- Ref: [turaev1994] https://doi.org/10.1515/9783110435221
@@ -483,6 +486,328 @@ theorem βG_nat {X X' Y Y' : GObj T hε} (f : X ⟶ X') (g : Y ⟶ Y') :
     rw [← tensHom_comp, Category.id_comp, Category.comp_id]
   rw [e1, e2, Category.assoc, βG_nat2 hA hδ hι, ← Category.assoc, βG_nat1 hA hδ hι,
     Category.assoc]
+
+/-! ### Hexagons -/
+
+theorem eqToHom_gl {X Y : GObj T hε} (h : X = Y) :
+    eqToHom h = gl T hε Y.a (a := X.a) (b := Y.a) (congrArg GObj.a h).le
+      (congrArg (· % 2) (congrArg GObj.a h)) le_rfl rfl 1
+      (by rw [congrArg GObj.a h]; exact mem_top _ 1) := by
+  subst h
+  rw [eqToHom_refl]
+  exact (gl_id X.a).symm
+
+theorem tensLvl_base' {n a a' b b' m : ℕ} (h : a = n) (h' : a' = n) (φ : Q T n) {ψ : Q T m}
+    (hψ : ψ ∈ HomSp T m b b') : tensLvl T a b a' b' φ ψ = tensQ T φ ψ := by
+  subst h h'
+  exact tensLvl_base T φ hψ
+
+theorem hexF_el (a b c : ℕ) (h : a + (b + c + 1) + 1 = b + (a + c + 1) + 1)
+    (h' : a + b + 1 + c + 1 = b + (a + c + 1) + 1) :
+    recast δ h (ι ^ ((a + 1) * (b + c + 1 + 1)) • C δ A (a + (b + c + 1) + 1) 0 a (b + c + 1)) =
+      tens δ (1 : TLFin K δ b) (ι ^ ((a + 1) * (c + 1)) • C δ A (a + c + 1) 0 a c) *
+        recast δ h' (tens δ (ι ^ ((a + 1) * (b + 1)) • C δ A (a + b + 1) 0 a b)
+          (1 : TLFin K δ c)) := by
+  rw [tens_one_left, tens_one_right]
+  simp only [map_smul]
+  rw [pl_C _ _ _ _ _ _ (by omega), pl_C _ _ _ _ _ _ (by omega), recast_C, recast_C,
+    smul_mul_smul_comm, C_hex_right 0 b c a, ← pow_add]
+  congr 1
+  · congr 1; ring
+  · simp
+
+theorem recastQ_one {N N' : ℕ} (h : N = N') : recastQ T h (1 : Q T N) = 1 := by
+  subst h; rfl
+
+theorem recastQ_trans {N N' N'' : ℕ} (h : N = N') (h' : N' = N'') (φ : Q T N) :
+    recastQ T h' (recastQ T h φ) = recastQ T (h.trans h') φ := by
+  subst h h'; rfl
+
+theorem gl_comp' {N N' : ℕ} (h : N = N') {a b c : ℕ} (ha : a ≤ N) (pa : a % 2 = N % 2)
+    (hb : b ≤ N) (pb : b % 2 = N % 2) (hb' : b ≤ N') (pb' : b % 2 = N' % 2) (hc : c ≤ N')
+    (pc : c % 2 = N' % 2) (φ : Q T N) (hφ : φ ∈ HomSp T N a b) (ψ : Q T N')
+    (hψ : ψ ∈ HomSp T N' b c) :
+    gl T hε N ha pa hb pb φ hφ ≫ gl T hε N' hb' pb' hc pc ψ hψ =
+      gl T hε N' (by omega) (by omega) hc pc (ψ * recastQ T h φ)
+        (comp_mem T hε (recastQ_mem h hφ) hψ) := by
+  subst h
+  exact gl_comp N _ _ _ _ _ _ φ hφ ψ hψ
+
+/-- **The first hexagon** on the glued category. -/
+theorem hexF (X Y Z : GObj T hε) :
+    eqToHom (tensObj_assoc X Y Z) ≫ βG hε A ι X (tensObj Y Z) ≫ eqToHom (tensObj_assoc Y Z X) =
+      tensHom (βG hε A ι X Y) (𝟙 Z) ≫ eqToHom (tensObj_assoc Y X Z) ≫
+        tensHom (𝟙 Y) (βG hε A ι X Z) := by
+  obtain ⟨a⟩ := X
+  obtain ⟨b⟩ := Y
+  obtain ⟨c⟩ := Z
+  rw [← gl_id c, ← gl_id b]
+  unfold βG
+  rw [tensHom_gl, tensHom_gl, eqToHom_gl, eqToHom_gl, eqToHom_gl]
+  rw [gl_comp' (T := T) (hε := hε) (h := ?h1), gl_comp' (T := T) (hε := hε) (h := ?h2),
+    gl_comp' (T := T) (hε := hε) (h := ?h3), gl_comp' (T := T) (hε := hε) (h := ?h4),
+    gl_level (T := T) (hε := hε) (b + (a + c + 1) + 1) (h := ?h5)]
+  rotate_left
+  all_goals try (first | rfl | (dsimp only [tensObj]; omega))
+  refine gl_congr (T := T) (hε := hε) _ _ _ _ _ _ _ ?_
+  dsimp only
+  rw [tensLvl_base' rfl (by omega) _ (one_mem_HomSp T c),
+    tensLvl_base T (1 : Q T b) (mem_top' (by omega) _)]
+  simp only [recastQ_one, one_mul, mul_one, recastQ_trans]
+  rw [brQ, brQ, brQ, tensQ_one_coe, ← RingCon.coe_one, tensQ_coe, recastQ_coe, recastQ_coe,
+    ← RingCon.coe_mul]
+  exact congrArg _ (hexF_el a b c _ _)
+
+theorem hexR_el (a b c : ℕ) (h : a + b + 1 + c + 1 = a + c + 1 + b + 1)
+    (h' : a + (b + c + 1) + 1 = a + c + 1 + b + 1) :
+    recast δ h (ι ^ ((a + b + 1 + 1) * (c + 1)) • C δ A (a + b + 1 + c + 1) 0 (a + b + 1) c) =
+      tens δ (ι ^ ((a + 1) * (c + 1)) • C δ A (a + c + 1) 0 a c) (1 : TLFin K δ b) *
+        recast δ h' (tens δ (1 : TLFin K δ a)
+          (ι ^ ((b + 1) * (c + 1)) • C δ A (b + c + 1) 0 b c)) := by
+  rw [tens_one_left, tens_one_right]
+  simp only [map_smul]
+  rw [pl_C _ _ _ _ _ _ (by omega), pl_C _ _ _ _ _ _ (by omega), recast_C, recast_C,
+    smul_mul_smul_comm, C_hex_left 0 a c b, ← pow_add]
+  congr 1
+  · congr 1; ring
+  · simp
+
+/-- **The second hexagon** on the glued category. -/
+theorem hexR (X Y Z : GObj T hε) :
+    eqToHom (tensObj_assoc X Y Z).symm ≫ βG hε A ι (tensObj X Y) Z ≫
+        eqToHom (tensObj_assoc Z X Y).symm =
+      tensHom (𝟙 X) (βG hε A ι Y Z) ≫ eqToHom (tensObj_assoc X Z Y).symm ≫
+        tensHom (βG hε A ι X Z) (𝟙 Y) := by
+  obtain ⟨a⟩ := X
+  obtain ⟨b⟩ := Y
+  obtain ⟨c⟩ := Z
+  rw [← gl_id a, ← gl_id b]
+  unfold βG
+  rw [tensHom_gl, tensHom_gl, eqToHom_gl, eqToHom_gl, eqToHom_gl]
+  rw [gl_comp' (T := T) (hε := hε) (h := ?h1), gl_comp' (T := T) (hε := hε) (h := ?h2),
+    gl_comp' (T := T) (hε := hε) (h := ?h3), gl_comp' (T := T) (hε := hε) (h := ?h4),
+    gl_level (T := T) (hε := hε) (a + c + 1 + b + 1) (h := ?h5)]
+  rotate_left
+  all_goals try (first | rfl | (dsimp only [tensObj]; omega))
+  refine gl_congr (T := T) (hε := hε) _ _ _ _ _ _ _ ?_
+  dsimp only
+  rw [tensLvl_base' rfl (by omega) _ (one_mem_HomSp T b),
+    tensLvl_base T (1 : Q T a) (mem_top' (by omega) _)]
+  simp only [recastQ_one, one_mul, mul_one, recastQ_trans]
+  rw [brQ, brQ, brQ, tensQ_one_coe, ← RingCon.coe_one, tensQ_coe, recastQ_coe, recastQ_coe,
+    ← RingCon.coe_mul]
+  exact congrArg _ (hexR_el a b c _ _)
+
+/-! ### The inverse braiding -/
+
+theorem mem_top2 {N a b : ℕ} (ha : a = N) (hb : b = N) (φ : Q T N) : φ ∈ HomSp T N a b := by
+  subst ha hb; exact mem_top _ φ
+
+variable (hε) in
+/-- The inverse braiding `ι^{-(a+1)(b+1)} σ_{a,b}⁻¹ : [b] ⊗ [a] ⟶ [a] ⊗ [b]`. -/
+noncomputable def βGi (A ι : K) (X Y : GObj T hε) : tensObj Y X ⟶ tensObj X Y :=
+  gl T hε (X.a + Y.a + 1) (a := Y.a + X.a + 1) (b := X.a + Y.a + 1) (by omega) (by omega) le_rfl
+    rfl ((ι ^ ((X.a + 1) * (Y.a + 1)))⁻¹ • crossInvQ A T X.a Y.a)
+    (mem_top2 (by omega) rfl _)
+
+theorem iota_ne_zero (hι : ι ^ 2 = -1) : ι ≠ 0 := by
+  rintro rfl
+  have : (0 : K) = -1 := by simp at hι
+  exact one_ne_zero (neg_eq_zero.mp this.symm)
+
+include hA hδ hι in
+theorem βG_βGi (X Y : GObj T hε) : βG hε A ι X Y ≫ βGi hε A ι X Y = 𝟙 (tensObj X Y) := by
+  obtain ⟨a⟩ := X
+  obtain ⟨b⟩ := Y
+  unfold βG βGi
+  rw [gl_comp]
+  refine (gl_congr _ _ _ _ _ _ (mem_top _ 1) ?_).trans (gl_id _)
+  rw [brQ_eq, smul_mul_smul_comm, inv_mul_crossQ hA hδ, inv_mul_cancel₀ (pow_ne_zero _
+    (iota_ne_zero hι)), one_smul]
+
+include hA hδ hι in
+theorem βGi_βG (X Y : GObj T hε) : βGi hε A ι X Y ≫ βG hε A ι X Y = 𝟙 (tensObj Y X) := by
+  unfold βG βGi
+  rw [gl_comp, gl_level (Y.a + X.a + 1) (by omega)]
+  refine (gl_congr _ _ _ _ _ _ (mem_top _ 1) ?_).trans (gl_id _)
+  rw [brQ_eq, smul_mul_smul_comm, crossQ_mul_inv hA hδ, mul_inv_cancel₀ (pow_ne_zero _
+    (iota_ne_zero hι)), one_smul, recastQ_one]
+
+include hA hδ hι in
+theorem βGi_nat {X X' Y Y' : GObj T hε} (f : X ⟶ X') (g : Y ⟶ Y') :
+    tensHom g f ≫ βGi hε A ι X' Y' = βGi hε A ι X Y ≫ tensHom f g := by
+  have h := βG_nat hA hδ hι f g
+  calc tensHom g f ≫ βGi hε A ι X' Y'
+      = βGi hε A ι X Y ≫ (βG hε A ι X Y ≫ tensHom g f) ≫ βGi hε A ι X' Y' := by
+        simp only [Category.assoc]
+        rw [← Category.assoc (βGi hε A ι X Y), βGi_βG hA hδ hι, Category.id_comp]
+    _ = βGi hε A ι X Y ≫ tensHom f g := by
+        rw [← h, Category.assoc, βG_βGi hA hδ hι, Category.comp_id]
+
+/-! ### Hexagons with idempotent corners -/
+
+include hA hδ hι in
+theorem βG_nat_assoc {X X' Y Y' W : GObj T hε} (f : X ⟶ X') (g : Y ⟶ Y')
+    (k : tensObj Y' X' ⟶ W) :
+    βG hε A ι X Y ≫ tensHom g f ≫ k = tensHom f g ≫ βG hε A ι X' Y' ≫ k := by
+  rw [← Category.assoc, ← βG_nat hA hδ hι, Category.assoc]
+
+theorem assoc_nat_assoc {X Y Z X' Y' Z' W : GObj T hε} (f : X ⟶ X') (g : Y ⟶ Y') (h : Z ⟶ Z')
+    (k : tensObj X' (tensObj Y' Z') ⟶ W) :
+    eqToHom (tensObj_assoc X Y Z) ≫ tensHom f (tensHom g h) ≫ k =
+      tensHom (tensHom f g) h ≫ eqToHom (tensObj_assoc X' Y' Z') ≫ k := by
+  rw [← Category.assoc, ← assoc_nat f g h, Category.assoc]
+
+theorem assoc_nat_symm {X Y Z X' Y' Z' : GObj T hε} (f : X ⟶ X') (g : Y ⟶ Y') (h : Z ⟶ Z') :
+    tensHom f (tensHom g h) ≫ eqToHom (tensObj_assoc X' Y' Z').symm =
+      eqToHom (tensObj_assoc X Y Z).symm ≫ tensHom (tensHom f g) h := by
+  have e := assoc_nat f g h
+  calc tensHom f (tensHom g h) ≫ eqToHom (tensObj_assoc X' Y' Z').symm
+      = eqToHom (tensObj_assoc X Y Z).symm ≫ (eqToHom (tensObj_assoc X Y Z) ≫
+          tensHom f (tensHom g h)) ≫ eqToHom (tensObj_assoc X' Y' Z').symm := by
+        simp only [Category.assoc, eqToHom_trans_assoc, eqToHom_refl, Category.id_comp]
+    _ = eqToHom (tensObj_assoc X Y Z).symm ≫ tensHom (tensHom f g) h := by
+        rw [← e]
+        simp only [Category.assoc, eqToHom_trans, eqToHom_refl, Category.comp_id]
+
+theorem assoc_nat_symm_assoc {X Y Z X' Y' Z' W : GObj T hε} (f : X ⟶ X') (g : Y ⟶ Y')
+    (h : Z ⟶ Z') (k : tensObj (tensObj X' Y') Z' ⟶ W) :
+    eqToHom (tensObj_assoc X Y Z).symm ≫ tensHom (tensHom f g) h ≫ k =
+      tensHom f (tensHom g h) ≫ eqToHom (tensObj_assoc X' Y' Z').symm ≫ k := by
+  rw [← Category.assoc, ← assoc_nat_symm f g h, Category.assoc]
+
+theorem idem_assoc {X W : GObj T hε} {e : X ⟶ X} (he : e ≫ e = e) (k : X ⟶ W) :
+    e ≫ e ≫ k = e ≫ k := by
+  rw [← Category.assoc, he]
+
+include hA hδ hι in
+theorem hexF_corner {X Y Z : GObj T hε} (p : X ⟶ X) (q : Y ⟶ Y) (r : Z ⟶ Z) (hp : p ≫ p = p)
+    (hq : q ≫ q = q) (hr : r ≫ r = r) :
+    (tensHom (tensHom p q) r ≫ eqToHom (tensObj_assoc X Y Z)) ≫
+        (tensHom p (tensHom q r) ≫ βG hε A ι X (tensObj Y Z)) ≫
+          (tensHom (tensHom q r) p ≫ eqToHom (tensObj_assoc Y Z X)) =
+      tensHom (tensHom p q ≫ βG hε A ι X Y) r ≫
+        (tensHom (tensHom q p) r ≫ eqToHom (tensObj_assoc Y X Z)) ≫
+          tensHom q (tensHom p r ≫ βG hε A ι X Z) := by
+  have hI : tensHom (tensHom p q) r ≫ tensHom (tensHom p q) r = tensHom (tensHom p q) r := by
+    rw [← tensHom_comp, ← tensHom_comp, hp, hq, hr]
+  have hJ : tensHom p (tensHom q r) ≫ tensHom p (tensHom q r) = tensHom p (tensHom q r) := by
+    rw [← tensHom_comp, ← tensHom_comp, hp, hq, hr]
+  have h1 : tensHom (tensHom p q ≫ βG hε A ι X Y) r =
+      tensHom (tensHom p q) r ≫ tensHom (βG hε A ι X Y) (𝟙 Z) := by
+    rw [← tensHom_comp, Category.comp_id]
+  have h2 : tensHom q (tensHom p r ≫ βG hε A ι X Z) =
+      tensHom q (tensHom p r) ≫ tensHom (𝟙 Y) (βG hε A ι X Z) := by
+    rw [← tensHom_comp, Category.comp_id]
+  have h3 : ∀ {W} (k : tensObj (tensObj Y X) Z ⟶ W),
+      tensHom (βG hε A ι X Y) (𝟙 Z) ≫ tensHom (tensHom q p) r ≫ k =
+        tensHom (tensHom p q) r ≫ tensHom (βG hε A ι X Y) (𝟙 Z) ≫ k := by
+    intro W k
+    rw [← Category.assoc, ← Category.assoc, ← tensHom_comp, ← tensHom_comp,
+      ← βG_nat hA hδ hι, Category.id_comp, Category.comp_id]
+  simp only [Category.assoc]
+  rw [h1, h2, βG_nat_assoc hA hδ hι, idem_assoc hJ, assoc_nat_assoc, idem_assoc hI]
+  simp only [Category.assoc]
+  rw [h3, assoc_nat_assoc, h3, idem_assoc hI, idem_assoc hI]
+  congr 1
+  exact hexF X Y Z
+
+include hA hδ hι in
+theorem hexR_corner {X Y Z : GObj T hε} (p : X ⟶ X) (q : Y ⟶ Y) (r : Z ⟶ Z) (hp : p ≫ p = p)
+    (hq : q ≫ q = q) (hr : r ≫ r = r) :
+    (tensHom p (tensHom q r) ≫ eqToHom (tensObj_assoc X Y Z).symm) ≫
+        (tensHom (tensHom p q) r ≫ βG hε A ι (tensObj X Y) Z) ≫
+          (tensHom r (tensHom p q) ≫ eqToHom (tensObj_assoc Z X Y).symm) =
+      tensHom p (tensHom q r ≫ βG hε A ι Y Z) ≫
+        (tensHom p (tensHom r q) ≫ eqToHom (tensObj_assoc X Z Y).symm) ≫
+          tensHom (tensHom p r ≫ βG hε A ι X Z) q := by
+  have hI : tensHom (tensHom p q) r ≫ tensHom (tensHom p q) r = tensHom (tensHom p q) r := by
+    rw [← tensHom_comp, ← tensHom_comp, hp, hq, hr]
+  have hJ : tensHom p (tensHom q r) ≫ tensHom p (tensHom q r) = tensHom p (tensHom q r) := by
+    rw [← tensHom_comp, ← tensHom_comp, hp, hq, hr]
+  have h1 : tensHom p (tensHom q r ≫ βG hε A ι Y Z) =
+      tensHom p (tensHom q r) ≫ tensHom (𝟙 X) (βG hε A ι Y Z) := by
+    rw [← tensHom_comp, Category.comp_id]
+  have h2 : tensHom (tensHom p r ≫ βG hε A ι X Z) q =
+      tensHom (tensHom p r) q ≫ tensHom (βG hε A ι X Z) (𝟙 Y) := by
+    rw [← tensHom_comp, Category.comp_id]
+  have h3 : ∀ {W} (k : tensObj X (tensObj Z Y) ⟶ W),
+      tensHom (𝟙 X) (βG hε A ι Y Z) ≫ tensHom p (tensHom r q) ≫ k =
+        tensHom p (tensHom q r) ≫ tensHom (𝟙 X) (βG hε A ι Y Z) ≫ k := by
+    intro W k
+    rw [← Category.assoc, ← Category.assoc, ← tensHom_comp, ← tensHom_comp,
+      ← βG_nat hA hδ hι, Category.id_comp, Category.comp_id]
+  simp only [Category.assoc]
+  rw [h1, h2, βG_nat_assoc hA hδ hι, idem_assoc hI, assoc_nat_symm_assoc, idem_assoc hJ]
+  simp only [Category.assoc]
+  rw [h3, assoc_nat_symm_assoc, h3, idem_assoc hJ, idem_assoc hJ]
+  congr 1
+  exact hexR X Y Z
+
+/-! ### The braiding on the idempotent completion -/
+
+open QOU.HeckeTemperleyLieb.TLGluedMonoidal
+
+include hA hδ hι in
+theorem corner_βG (P Q : TLMonObj T hε) :
+    tensHom P.p Q.p ≫ (tensHom P.p Q.p ≫ βG hε A ι P.X Q.X) ≫ tensHom Q.p P.p =
+      tensHom P.p Q.p ≫ βG hε A ι P.X Q.X := by
+  rw [Category.assoc, ← βG_nat hA hδ hι, ← Category.assoc, ← Category.assoc, ← tensHom_comp,
+    ← tensHom_comp, P.idem, Q.idem, P.idem, Q.idem]
+
+include hA hδ hι in
+theorem corner_βGi (P Q : TLMonObj T hε) :
+    tensHom Q.p P.p ≫ (tensHom Q.p P.p ≫ βGi hε A ι P.X Q.X) ≫ tensHom P.p Q.p =
+      tensHom Q.p P.p ≫ βGi hε A ι P.X Q.X := by
+  rw [Category.assoc, ← βGi_nat hA hδ hι, ← Category.assoc, ← Category.assoc, ← tensHom_comp,
+    ← tensHom_comp, P.idem, Q.idem, P.idem, Q.idem]
+
+/-- **The braiding** `P ⊗ Q ≅ Q ⊗ P` on the idempotent completion. -/
+noncomputable def mBraid (P Q : TLMonObj T hε) : mTensObj P Q ≅ mTensObj Q P where
+  hom := ⟨tensHom P.p Q.p ≫ βG hε A ι P.X Q.X, corner_βG hA hδ hι P Q⟩
+  inv := ⟨tensHom Q.p P.p ≫ βGi hε A ι P.X Q.X, corner_βGi hA hδ hι P Q⟩
+  hom_inv_id := TLMonHom.ext (by
+    dsimp only [comp_f, id_f, mTensObj_p]
+    rw [Category.assoc, ← Category.assoc (βG _ _ _ _ _), ← βG_nat hA hδ hι, Category.assoc,
+      βG_βGi hA hδ hι, Category.comp_id, ← tensHom_comp, P.idem, Q.idem])
+  inv_hom_id := TLMonHom.ext (by
+    dsimp only [comp_f, id_f, mTensObj_p]
+    rw [Category.assoc, ← Category.assoc (βGi _ _ _ _ _), ← βGi_nat hA hδ hι, Category.assoc,
+      βGi_βG hA hδ hι, Category.comp_id, ← tensHom_comp, P.idem, Q.idem])
+
+@[simp] theorem mBraid_hom_f (P Q : TLMonObj T hε) :
+    (mBraid hA hδ hι P Q).hom.f = tensHom P.p Q.p ≫ βG hε A ι P.X Q.X := rfl
+
+/-- **The braided monoidal structure** on the idempotent-completed glued Temperley–Lieb category,
+for `δ = A² + A⁻²` and a chosen square root `ι` of `-1` in the base field. -/
+noncomputable def braidedCategory : BraidedCategory (TLMonObj T hε) where
+  braiding := mBraid hA hδ hι
+  braiding_naturality_right X {Y Z} f := TLMonHom.ext (by
+    show tensHom X.p f.f ≫ (tensHom X.p Z.p ≫ βG hε A ι X.X Z.X) =
+      (tensHom X.p Y.p ≫ βG hε A ι X.X Y.X) ≫ tensHom f.f X.p
+    rw [← Category.assoc, ← tensHom_comp, X.idem, f.comm_right, Category.assoc,
+      ← βG_nat hA hδ hι, ← Category.assoc, ← tensHom_comp, X.idem, f.comm_left])
+  braiding_naturality_left {X Y} f Z := TLMonHom.ext (by
+    show tensHom f.f Z.p ≫ (tensHom Y.p Z.p ≫ βG hε A ι Y.X Z.X) =
+      (tensHom X.p Z.p ≫ βG hε A ι X.X Z.X) ≫ tensHom Z.p f.f
+    rw [← Category.assoc, ← tensHom_comp, Z.idem, f.comm_right, Category.assoc,
+      ← βG_nat hA hδ hι, ← Category.assoc, ← tensHom_comp, Z.idem, f.comm_left])
+  hexagon_forward X Y Z := TLMonHom.ext (by
+    show (tensHom (tensHom X.p Y.p) Z.p ≫ eqToHom (tensObj_assoc X.X Y.X Z.X)) ≫
+        (tensHom X.p (tensHom Y.p Z.p) ≫ βG hε A ι X.X (tensObj Y.X Z.X)) ≫
+          (tensHom (tensHom Y.p Z.p) X.p ≫ eqToHom (tensObj_assoc Y.X Z.X X.X)) =
+      tensHom (tensHom X.p Y.p ≫ βG hε A ι X.X Y.X) Z.p ≫
+        (tensHom (tensHom Y.p X.p) Z.p ≫ eqToHom (tensObj_assoc Y.X X.X Z.X)) ≫
+          tensHom Y.p (tensHom X.p Z.p ≫ βG hε A ι X.X Z.X)
+    exact hexF_corner hA hδ hι X.p Y.p Z.p X.idem Y.idem Z.idem)
+  hexagon_reverse X Y Z := TLMonHom.ext (by
+    show (tensHom X.p (tensHom Y.p Z.p) ≫ eqToHom (tensObj_assoc X.X Y.X Z.X).symm) ≫
+        (tensHom (tensHom X.p Y.p) Z.p ≫ βG hε A ι (tensObj X.X Y.X) Z.X) ≫
+          (tensHom Z.p (tensHom X.p Y.p) ≫ eqToHom (tensObj_assoc Z.X X.X Y.X).symm) =
+      tensHom X.p (tensHom Y.p Z.p ≫ βG hε A ι Y.X Z.X) ≫
+        (tensHom X.p (tensHom Z.p Y.p) ≫ eqToHom (tensObj_assoc X.X Z.X Y.X).symm) ≫
+          tensHom (tensHom X.p Z.p ≫ βG hε A ι X.X Z.X) Y.p
+    exact hexR_corner hA hδ hι X.p Y.p Z.p X.idem Y.idem Z.idem)
 end Glued
 
 end QOU.HeckeTemperleyLieb.TLGluedBraided
