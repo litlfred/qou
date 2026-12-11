@@ -1,0 +1,52 @@
+# Render QA on the published site (qou-uirq, UI milestone qou-ufju).
+#
+# After each successful Site publish of main, scripts/site-render-qa.py reads
+# the gh-pages tree (no checkout of it) and counts: blocks with no page at
+# their IRI, margin markers leaked into headings, raw :val[...] / {{ qou. }}
+# tokens, dead links inside the site, and missing translations. The counts are
+# compared with docs/qa/site-render-baseline.json: a rise is a ::warning::,
+# never a failure (gate rule: only merge:guard, the KG JSON-LD check and a new
+# strangler crossing block). The page is published at /en/qa/render/; the
+# main publish rebuilds en/, so this job writes it again after each one.
+name: Site render QA
+
+on:
+  workflow_run:
+    workflows: ["Site publish"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-render-qa
+  cancel-in-progress: true
+
+jobs:
+  qa:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: main
+
+      - name: Count render defects on gh-pages
+        run: |
+          set -euo pipefail
+          git fetch -q --depth 1 origin gh-pages:refs/remotes/origin/gh-pages
+          OUT=$(mktemp -d)
+          python3 -I scripts/site-render-qa.py --ref origin/gh-pages \
+            --out-json "$OUT/en/qa/render/index.json" --out-html "$OUT/en/qa/render/index.html"
+          echo "OUT=$OUT" >> "$GITHUB_ENV"
+
+      - name: Publish the page
+        run: |
+          set -euo pipefail
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          bash scripts/lib/gh-pages-put.sh -m "site render QA (run $GITHUB_RUN_ID)" \
+            "en/qa/render/index.html=$OUT/en/qa/render/index.html" \
+            "en/qa/render/index.json=$OUT/en/qa/render/index.json"
