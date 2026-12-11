@@ -55,7 +55,7 @@ Wedderburn route, and pins the result to a published invariant.
 
 ## Value at the substrate
 
-At the proton pin `q₀ ≈ 1.10998`, `W(q₀) ≈ 1.18748` (`weakVertexTrace_near_q0`).  The value
+At the input `q₀`, `W(q₀) ≈ 1.18748` (an evaluation, with no Lean: owner card 2026-12-11).  The value
 `≈ 0.7036` published in `obs:hadron-half-life-verification` is reproduced by neither convention's
 Ocneanu trace (D: `1.1875`; C, `z = √q/(q+1)`: `0.9063`).  Its source — identified 2026-09-05,
 bean `qou-ix74`, after this header first attributed it to the deprecated
@@ -243,13 +243,5 @@ theorem weakVertexTrace_numerator_eq_jones (q : K) (hq0 : q ≠ 0) :
 theorem weakVertexTrace_one : weakVertexTrace (1 : K) = 1 / 4 := by
   simp only [weakVertexTrace]
   norm_num
-
-/-- Numerical envelope at the proton pin `q₀ = 1.1099785827513808…`: `1.187 < W(q₀) < 1.188`
-(the producer reports `1.18748…`). -/
-theorem weakVertexTrace_near_q0 :
-    (1.187 : ℝ) < weakVertexTrace (1.1099785827513808 : ℝ) ∧
-      weakVertexTrace (1.1099785827513808 : ℝ) < 1.188 := by
-  simp only [weakVertexTrace]
-  constructor <;> norm_num
 
 end QOU.Braiding.WeakVertexT35

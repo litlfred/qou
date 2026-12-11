@@ -1,15 +1,15 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-24T17:54:09.983027+00:00",
-  "commitSha": "5c84911450ce9a1f2f4f5d1a58329b06ecdc9bf8",
+  "computedAt": "2026-12-11T14:55:59.377612+00:00",
+  "commitSha": "08df7223c555e2c555c011fef19d9a1da6a22462",
   "assertions": [
     {
       "name": "symmetric-block lone/bond ratio = q² exactly",
       "computed": true,
       "expected": true,
       "passed": true,
-      "source": "trivial rep σ_i↦q ⇒ e⁻=σ₀σ₁σ₀↦q³, σ↦q, ratio q³/q=q²; numerically matched to 1e-9 via the Hoefsmit seminormal block"
+      "source": "trivial rep σ_i↦q ⇒ e⁻=σ₀σ₁σ₀↦q³, σ↦q, ratio q³/q=q²; checked as an identity of rational functions of q on the symbolic Hoefsmit seminormal block"
     },
     {
       "name": "only the symmetric block (the C₂ᵥ-selected one) gives q²",
@@ -20,11 +20,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 25,
+  "durationMs": 174,
   "computation": "h2o-angle-q2-symmetric-block",
   "scriptFile": "h2o_angle_q2_symmetric_block.py",
-  "scriptHash": "165d678e84a4",
-  "scriptCommitSha": "4db77890a72ec5ffaddefafa437fc483b33bc5b8",
+  "scriptHash": "5348bc110e5c",
+  "scriptCommitSha": "08df7223c555e2c555c011fef19d9a1da6a22462",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -36,10 +36,8 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "f78d45e8bc0b9ef6"
+    "mpmath": "1.4.1",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -50,35 +48,41 @@
   "description": "H₂O lone/bond weight ratio = q² DERIVED from the symmetric Wedderburn block. The C₂ᵥ assembly projector (S₂ H-exchange stabiliser, rem:h2o-c2v-from-projector) selects the symmetric (trivial) rep of the local H₃(q), on which σ↦q so bond σ↦q and lone e⁻=σ₀σ₁σ₀↦q³, giving lone/bond = q² EXACTLY (verified across all 3 blocks: sym→q², alt→q⁻², std→0). Feeding r=q² into the trace-weighted VSEPR (n=1) gives θ=104.72° (obs 104.5°). PROMOTES the earlier kernel-conditional q² near-match to a kernel-independent derived ratio; only the 0.22° residual carries the VSEPR-kernel/geometry approximation. No fit.",
   "contentBlock": "prop:h2o-bond-angle-shift",
   "parameters": {
-    "q": 1.1099785827513808
+    "q": "1.1099785827513808075916690956107688798744991218735787360728142401817989635744830",
+    "q_pin": "proton: qou_substrate.constants.q_at(dps)",
+    "work_dps": 100
   },
   "data": {
-    "q_squared": 1.232052454166764,
+    "q_squared": "1.2320524541667639312698045135356361848496814229169998014832869261672840295307930",
     "block_ratios": {
       "sym V(3)": {
         "dim": 1,
-        "sigma_trace": 1.109978582751381,
-        "e_minus_trace": 1.3675518369513862,
-        "lone_over_bond": 1.2320524541667646
+        "sigma_trace": "1.1099785827513808075916690956107688798744991218735787360728142401817989635744830",
+        "e_minus_trace": "1.3675518369513851879667240299093610007110975207727678766059074741038295442070308",
+        "lone_over_bond": "1.2320524541667639312698045135356361848496814229169998014832869261672840295307930",
+        "lone_over_bond_exact": "q**2"
       },
       "std V(2,1)": {
         "dim": 2,
-        "sigma_trace": 0.20906029879563925,
-        "e_minus_trace": 1.1102230246251565e-16,
-        "lone_over_bond": 5.310539739113366e-16
+        "sigma_trace": "0.20906029879563931543084621312967494385975749526302455538169605445897589891824990",
+        "e_minus_trace": "0.0",
+        "lone_over_bond": "0.0",
+        "lone_over_bond_exact": "0"
       },
       "alt V(1,1,1)": {
         "dim": 1,
-        "sigma_trace": -0.9009182839557418,
-        "e_minus_trace": -0.7312337075494344,
-        "lone_over_bond": 0.8116537543657586
+        "sigma_trace": "-0.90091828395574149216082288248109393601474162661055418069111818572282306465623312",
+        "e_minus_trace": "-0.73123370754943367404135278109510642676398980932948222406505996575015259899131978",
+        "lone_over_bond": "0.81165375436575805813221482214175212491853253779650630755266387068800625083814485",
+        "lone_over_bond_exact": "q**(-2)"
       }
     },
-    "sym_block_ratio": 1.2320524541667646,
+    "sym_block_ratio": "1.2320524541667639312698045135356361848496814229169998014832869261672840295307930",
     "sym_ratio_equals_q2_exact": true,
-    "theta_at_r_eq_q2_deg": 104.71946018960544,
-    "observed_deg": 104.5,
-    "residual_deg": 0.21946018960544222,
+    "theta_at_r_eq_q2_deg": "104.71945872832394680427644279846255291305940096485677804482291045214711915617450",
+    "theta_method": "closed form: real Cardano root of the master-table H2O cubic at Q = q^4 (no search)",
+    "observed_deg": "104.50000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "residual_deg": "0.21945872832394680427644279846255291305940096485677804482291045214711915617450043",
     "finding": "DERIVED: w_lone/w_bond = q² = 1.232052 on the symmetric Wedderburn block that the C₂ᵥ assembly projector selects (σ↦q ⇒ e⁻↦q³). This is a ratio of Hecke eigenvalues — kernel-independent, not fitted. The VSEPR angle at r=q² is 104.72° vs observed 104.5° (+0.22°); the residual is the VSEPR-kernel + points-on-a-sphere approximation, not the ratio. Promotes the owner's q² lever from a Coulomb-conditional near-match to a derivation."
   },
   "q0Anchor": "proton",
