@@ -170,17 +170,6 @@
     "limit-existence"
    ]
   },
-  "MathlibExt/BesselAiryReal.lean": {
-   "airyF": [
-    "limit-existence"
-   ],
-   "airyG": [
-    "limit-existence"
-   ],
-   "besselSeries": [
-    "limit-existence"
-   ]
-  },
   "MathlibExt/BorelLaplace.lean": {
    "borelSum": [
     "limit-existence"
@@ -222,11 +211,6 @@
   },
   "Nuclear/PressureRadiusGrowth.lean": {
    "lam0": [
-    "limit-existence"
-   ]
-  },
-  "Nuclear/QHankelOrthogonalityAndInversionReal.lean": {
-   "hahnExtonSeries": [
     "limit-existence"
    ]
   },
