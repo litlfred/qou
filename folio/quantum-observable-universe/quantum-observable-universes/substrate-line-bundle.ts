@@ -10,7 +10,7 @@ export default definition({
     ref: "qou:SubstrateLineBundle",
     validation: "not_checked",
   },
-  uses: ["def:aether-parameter"],
+  uses: ["def:aether-parameter", "def:categorical-reeb", "def:weight-decomposition"],
   tags: [
     "line-bundle",
     "multiplicative-group",
