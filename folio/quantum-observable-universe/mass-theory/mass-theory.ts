@@ -555,6 +555,8 @@ export default chapter({
       label: "sec:plancherel-alpha-spectral",
       blocks: [
         "intro-plancherel-alpha-ribbon",
+        "molien-weight-probability",
+        "molien-weight-probability-proof",
         "plancherel-term-7-formulation",
         "unified-curvature-rank-mass-formula",
         "unified-curvature-rank-mass-formula-table-data",
