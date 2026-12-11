@@ -1,5 +1,7 @@
 # Closes issues that carry none of the three kinds of evidence required by
 # CONTRIBUTING.md §"Contribution policy". The owner (litlfred) is exempt.
+# Questions, error reports and comments from the site's feedback panel (labels
+# question, error-report, feedback) also pass (owner's choice, 2026-12-11).
 # Issues opened from the forms carry an `evidence:*` label, or `reproducer`
 # (the one code form for every language, owner 2026-12-11), and pass; an
 # issue opened through the API without one is checked for a ```lean or
@@ -21,7 +23,11 @@ jobs:
           script: |
             const issue = context.payload.issue;
             const labels = (issue.labels || []).map(l => l.name);
-            if (labels.some(l => l.startsWith('evidence:') || l === 'reproducer')) return;
+            // The site's feedback panel files questions, error reports and
+            // comments through their own forms (owner's choice, 2026-12-11):
+            // those pass by their label; everything else still needs evidence.
+            const PANEL = ['reproducer', 'question', 'error-report', 'feedback'];
+            if (labels.some(l => l.startsWith('evidence:') || PANEL.includes(l))) return;
             const body = issue.body || '';
             const hasLean = /```lean[\s\S]+?```/.test(body);
             const hasPy = /```python[\s\S]+?```/.test(body);
