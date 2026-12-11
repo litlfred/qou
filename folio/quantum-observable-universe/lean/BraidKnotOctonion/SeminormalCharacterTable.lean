@@ -43,12 +43,30 @@ variable {μ : YoungDiagram} {K : Type*} [Field K] (q : K)
 local notation "SCC.rowClass" => QOU.BraidKnot.SeminormalCharacterConnector.rowClass
 local notation "SCC.colClass" => QOU.BraidKnot.SeminormalCharacterConnector.colClass
 
+/-- The tableaux in which `1` and `2` share a row (decidable form of `SCC.rowClass`). -/
+noncomputable def rowClass1 (μ : YoungDiagram) : Finset (StandardYoungTableau μ) :=
+  Finset.univ.filter (fun T => (cellOf T 1).1 = (cellOf T (1 + 1)).1)
+
+/-- The tableaux in which `1` and `2` share a column (decidable form of `SCC.colClass`). -/
+noncomputable def colClass1 (μ : YoungDiagram) : Finset (StandardYoungTableau μ) :=
+  Finset.univ.filter (fun T => (cellOf T 1).2 = (cellOf T (1 + 1)).2)
+
+theorem rowClass1_eq (μ : YoungDiagram) : rowClass1 μ = SCC.rowClass μ := by
+  ext T
+  simp only [rowClass1, QOU.BraidKnot.SeminormalCharacterConnector.rowClass,
+    Finset.mem_filter, Finset.mem_univ, true_and]
+  exact Iff.rfl
+
+theorem colClass1_eq (μ : YoungDiagram) : colClass1 μ = SCC.colClass μ := by
+  ext T
+  simp only [colClass1, QOU.BraidKnot.SeminormalCharacterConnector.colClass,
+    Finset.mem_filter, Finset.mem_univ, true_and]
+  exact Iff.rfl
+
 theorem axialDist_one_of_mem_rowClass (hn : 2 ≤ μ.cells.card) {T : StandardYoungTableau μ}
     (hT : T ∈ SCC.rowClass μ) : axialDist T 1 = 1 := by
-  classical
-  have hrow : (cellOf T 1).1 = (cellOf T (1 + 1)).1 := by
-    have := (Finset.mem_filter.1 hT).2
-    exact this
+  rw [← rowClass1_eq] at hT
+  have hrow : (cellOf T 1).1 = (cellOf T (1 + 1)).1 := (Finset.mem_filter.1 hT).2
   have h1 : (1 : ℕ) ∈ Set.Icc 1 μ.cells.card := ⟨le_rfl, by omega⟩
   have h2 : (1 + 1 : ℕ) ∈ Set.Icc 1 μ.cells.card := ⟨by omega, by omega⟩
   have hm₁ : cellOf T 1 ∈ μ.cells := cellOf_mem T h1
@@ -62,10 +80,8 @@ theorem axialDist_one_of_mem_rowClass (hn : 2 ≤ μ.cells.card) {T : StandardYo
 
 theorem axialDist_one_of_mem_colClass (hn : 2 ≤ μ.cells.card) {T : StandardYoungTableau μ}
     (hT : T ∈ SCC.colClass μ) : axialDist T 1 = -1 := by
-  classical
-  have hcol : (cellOf T 1).2 = (cellOf T (1 + 1)).2 := by
-    have := (Finset.mem_filter.1 hT).2
-    exact this
+  rw [← colClass1_eq] at hT
+  have hcol : (cellOf T 1).2 = (cellOf T (1 + 1)).2 := (Finset.mem_filter.1 hT).2
   have h1 : (1 : ℕ) ∈ Set.Icc 1 μ.cells.card := ⟨le_rfl, by omega⟩
   have h2 : (1 + 1 : ℕ) ∈ Set.Icc 1 μ.cells.card := ⟨by omega, by omega⟩
   have hm₁ : cellOf T 1 ∈ μ.cells := cellOf_mem T h1
@@ -80,15 +96,13 @@ theorem axialDist_one_of_mem_colClass (hn : 2 ≤ μ.cells.card) {T : StandardYo
 theorem diag_sum_genMat_one (hq0 : q ≠ 0) (hq2 : q ^ 2 ≠ 1) (hn : 2 ≤ μ.cells.card) :
     ∑ T, genMat q 1 le_rfl hn T T
       = ((SCC.rowClass μ).card : K) * q - ((SCC.colClass μ).card : K) * q⁻¹ := by
-  classical
   simp only [genMat_diag]
   have hU : SCC.rowClass μ ∪ SCC.colClass μ = Finset.univ := by
-    rw [Finset.eq_univ_iff_forall]; intro T
-    rw [Finset.mem_union, QOU.BraidKnot.SeminormalCharacterConnector.rowClass,
-      QOU.BraidKnot.SeminormalCharacterConnector.colClass, Finset.mem_filter, Finset.mem_filter]
+    rw [← rowClass1_eq, ← colClass1_eq, Finset.eq_univ_iff_forall]; intro T
+    rw [Finset.mem_union, rowClass1, colClass1, Finset.mem_filter, Finset.mem_filter]
     rcases QOU.BraidKnot.SeminormalCharacterConnector.sameRow12_or_sameCol12 T hn with h | h
-    · exact Or.inl ⟨@Finset.mem_univ _ (QOU.BraidKnot.SeminormalCharacterConnector.instFintypeSYT μ) T, h⟩
-    · exact Or.inr ⟨@Finset.mem_univ _ (QOU.BraidKnot.SeminormalCharacterConnector.instFintypeSYT μ) T, h⟩
+    · exact Or.inl ⟨Finset.mem_univ T, h⟩
+    · exact Or.inr ⟨Finset.mem_univ T, h⟩
   rw [← hU, Finset.sum_union (QOU.BraidKnot.SeminormalCharacterConnector.disjoint_rowClass_colClass hn)]
   have hr : ∑ T ∈ SCC.rowClass μ, seminormalParam q (axialDist T 1)
       = ∑ _T ∈ SCC.rowClass μ, q := Finset.sum_congr rfl (fun T hT => by
