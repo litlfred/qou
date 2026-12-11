@@ -68,6 +68,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "The .md: 'Big Bang: q → ∞ (ħ_q → 1 ...)', 'Heat death: q → 1⁺ ... the end state is massless', 'HeatDeath ... is evaluation at a specific transfinite surreal ε^ω', 'BigBang := St_QOU(QOU_{q = ω})'. lean/QOU/Observations/Conjectures.lean:390, class BigBangHeatDeath (obsMass : K → K) (epsOmega : K) has bigBang_st_zero : standardPart (obsMass (1 + epsOmega)) = 0 and heatDeath_st_one : standardPart (obsMass (omegaSurreal K)) = 1, its docstring saying '2. Big-Bang endpoint (q = 1 + epsOmega) is finite with massless standard part 0; 3. Heat-Death endpoint (q = ω) ...' — the reverse of the .md. The unconditional theorem rational_bigBang_heatDeath_endpoints (:320) for c_q = (q-1)⁻¹ and ħ_q = 1 - q⁻¹ is correct and matches the .md's item 3 kernel, but the conjecture class contradicts the narrative's naming and carries obsMass as an arbitrary K → K rather than the QOU mass formula."
+      },
+      {
+        "field_hash": {
+          "md": "6d27f07f723d",
+          "ts": "a5c0b6862ba2",
+          "lean": "bcc9c76aba45",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Observations/Conjectures.lean"
+        },
+        "result": "warn",
+        "notes": "Fixed (b) the Class D inversion: class BigBangHeatDeath now names q = 1 + epsOmega (ε^ω) the heat-death endpoint (heatDeath_st_zero, massless) and q = ω the Big-Bang endpoint (bigBang_st_one), matching the .md and the 2026-11-28 owner direction. Remaining scope drift (warn): the class constrains a scalar observable obsMass : K → K, not the functor St_QOU on surreal QOUs; item 5 (aeon crossover) is not formalised. Non-vacuous: not_of_const refutes constant observables; the rational endpoint laws are proved unconditionally.",
+        "reviewed_at": "2026-12-11T19:08:51.000Z",
+        "reviewed_sha": "52392a9fb1da5c3928156c4610b8f8572bfde1f8",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/Observations/Conjectures.lean:394-402 (class fields heatDeath_isFinite/heatDeath_st_zero at 1+epsOmega, bigBang_isFinite/bigBang_st_one at ω); .md items 1-2: HeatDeath at ε^ω, BigBang := St_QOU(QOU_{q=ω})"
       }
     ],
     "proof-statement-integrity": [

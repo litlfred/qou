@@ -121,22 +121,61 @@ theorem eigenbasis_decomposition
   -- Ref: [chari1994guide] https://doi.org/10.1017/CBO9780511623868
   decomp.partitions_length
 
-/-- **Trace collapse (finiteness clause of the definition).**  The
-    content block `lem:feynman-trace-collapse` is a definition: on the
-    complete eigenbasis, the path-integral amplitude is *defined* as the
-    finite weighted sum `Σ_{λ ⊢ n, ℓ(λ) ≤ 2} w_λ · tr_{S_λ}(ρ(β))`, with no
-    measure on paths constructed.  What this declaration proves is the
-    finiteness that makes the definition well posed: the sum runs over at
-    most `n/2 + 1` partitions, the two-row partitions of `n`.  No
-    regularisation is needed because `H_n(R, q)` is semisimple at `q` not a
-    root of unity.  The bound is the same as `eigenbasis_decomposition`.
+/-- **Two-row partitions of `n`.**  A partition `λ ⊢ n` with at most two
+    rows is a pair `(λ₁, λ₂)` with `λ₁ ≥ λ₂ ≥ 0` and `λ₁ + λ₂ = n` (a zero
+    second row is the one-row partition `(n)`).  Defined by the two
+    conditions, cut out of the finite box `[0, n] × [0, n]`. -/
+def twoRowPartitions (n : ℕ) : Finset (ℕ × ℕ) :=
+  ((Finset.range (n + 1)) ×ˢ (Finset.range (n + 1))).filter
+    (fun p => p.2 ≤ p.1 ∧ p.1 + p.2 = n)
 
-    LaTeX: `\label{lem:feynman-trace-collapse}` -/
+/-- A two-row partition is fixed by its second row `k = λ₂`, which ranges
+    over `0, …, ⌊n/2⌋`: the partitions are exactly `(n - k, k)`. -/
+theorem twoRowPartitions_eq_image (n : ℕ) :
+    twoRowPartitions n = (Finset.range (n / 2 + 1)).image (fun k => (n - k, k)) := by
+  ext ⟨a, b⟩
+  simp only [twoRowPartitions, Finset.mem_filter, Finset.mem_product, Finset.mem_range,
+    Finset.mem_image, Prod.mk.injEq]
+  constructor
+  · rintro ⟨⟨_, _⟩, hba, hsum⟩
+    exact ⟨b, by omega, by omega, rfl⟩
+  · rintro ⟨k, hk, rfl, rfl⟩
+    omega
+
+/-- **Path-integral amplitude on the eigenbasis** (`def:feynman-trace-collapse`),
+    over any commutative ring `R`: the weighted sum
+    `Σ_{λ ⊢ n, ℓ(λ) ≤ 2} w_λ · t_λ` over the two-row partitions, where `t_λ`
+    stands for the sector trace `tr_{S_λ}(ρ(β))` and `w_λ` for the Markov
+    weight.  The braid action on each `S_λ` is not formalised here, so the
+    sector traces enter as data. -/
+def eigenbasisAmplitude {R : Type*} [CommRing R] (n : ℕ) (w t : ℕ × ℕ → R) : R :=
+  ∑ p ∈ twoRowPartitions n, w p * t p
+
+/-- **Trace collapse (finiteness clause of the definition).**  The sum that
+    defines the path-integral amplitude on the eigenbasis has exactly
+    `⌊n/2⌋ + 1` terms: one per two-row partition `(n - k, k)`, `0 ≤ k ≤ ⌊n/2⌋`.
+    Derived from the definition of `twoRowPartitions`, not assumed: the map
+    `k ↦ (n - k, k)` is injective (it is read back off the second
+    coordinate) and hits exactly the two-row partitions.
+
+    LaTeX: `\label{def:feynman-trace-collapse}` -/
 -- Ref: [feynman1948] Feynman, "Space-time approach to non-relativistic quantum mechanics," Rev. Mod. Phys. 20 (1948)
-theorem trace_collapse
-    (decomp : PathIntegrals.SchurWeylDecomposition) :
-    decomp.partitions.length ≤ decomp.n / 2 + 1 :=
-  eigenbasis_decomposition decomp
+theorem trace_collapse (n : ℕ) :
+    (twoRowPartitions n).card = n / 2 + 1 := by
+  rw [twoRowPartitions_eq_image, Finset.card_image_of_injective, Finset.card_range]
+  intro k l h
+  exact congrArg Prod.snd h
+
+/-- The amplitude is the explicit finite sum over the second row
+    `k = 0, …, ⌊n/2⌋`; no regularisation enters. -/
+theorem eigenbasisAmplitude_eq_sum_range {R : Type*} [CommRing R] (n : ℕ)
+    (w t : ℕ × ℕ → R) :
+    eigenbasisAmplitude n w t =
+      ∑ k ∈ Finset.range (n / 2 + 1), w (n - k, k) * t (n - k, k) := by
+  unfold eigenbasisAmplitude
+  rw [twoRowPartitions_eq_image, Finset.sum_image]
+  intro k _ l _ h
+  exact congrArg Prod.snd h
 
 /-- **Markov identification — typeclass.** The Markov-weighted
     sum of partial traces on the eigenbasis equals the Jones–Markov

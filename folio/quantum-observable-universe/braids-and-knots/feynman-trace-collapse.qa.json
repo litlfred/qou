@@ -1301,6 +1301,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "The .md (now a definition) defines ⟨ψ_f|ψ_i⟩ := Σ_{λ ⊢ n, ℓ(λ) ≤ 2} w_λ · tr_{S_λ}(ρ(β)) and says the sum needs no regularisation because V_λ ≠ 0 only for the ⌊n/2⌋ + 1 two-row partitions. lean/QOU/StandardModel/FeynmanPathIntegrals.lean:136, theorem trace_collapse (decomp : SchurWeylDecomposition) : decomp.partitions.length ≤ decomp.n / 2 + 1 := eigenbasis_decomposition decomp, and eigenbasis_decomposition is decomp.partitions_length, a field of the structure at lean/QOU/StandardModel/PathIntegrals.lean:414. The bound is a hypothesis carried by the structure (the eigenbasis_decomposition docstring itself notes it is not provable from partitions without Nodup), and no weighted trace sum, ρ(β) or w_λ appears; class MarkovIdentification (x y : ℝ) with a refl instance carries no content."
+      },
+      {
+        "field_hash": {
+          "md": "61db5a41ddaf",
+          "ts": "e7d8912491c8",
+          "lean": "6f47b2f1a74e",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/StandardModel/FeynmanPathIntegrals.lean"
+        },
+        "result": "pass",
+        "notes": "Fixed (b): trace_collapse no longer projects a structure field. twoRowPartitions n is defined by λ1 ≥ λ2, λ1+λ2 = n; eigenbasisAmplitude is the weighted sum Σ w_λ·t_λ over it in any CommRing; trace_collapse derives card = n/2 + 1 from the injective parametrisation k ↦ (n-k, k). The Schur–Weyl decomposition is a hypothesis in both the .md ('Suppose ...') and the Lean; the sector traces tr_{S_λ}(ρ(β)) and Markov weights enter as data, matching the .md's definition.",
+        "reviewed_at": "2026-12-11T19:08:51.000Z",
+        "reviewed_sha": "52392a9fb1da5c3928156c4610b8f8572bfde1f8",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/StandardModel/FeynmanPathIntegrals.lean:128 (twoRowPartitions), :151 (eigenbasisAmplitude), :163 (trace_collapse, card = n/2+1 by card_image_of_injective); .md: sum over λ ⊢ n, ℓ(λ) ≤ 2 with ⌊n/2⌋+1 partitions"
       }
     ],
     "proof-rater-strategy-clarity": [
