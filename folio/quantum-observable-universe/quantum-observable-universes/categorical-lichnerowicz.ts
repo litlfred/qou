@@ -7,7 +7,7 @@ export default remark({
     { kind: "caveat", date: "2026-12-07", body: "Owner ruling 2026-12-07 (issue #12793, Dolbeault--Dirac reading): the earlier claim that $\\mathrm{Sc}_q = 0$ on the Bring background is withdrawn for the hyperbolic metric ($R = -2$). The algebraic steps of the Dolbeault reading (block-diagonal square, Clifford relation, the Kähler identity in complex dimension one, integration by parts from a closed trace) are proved in Lean in QOU.Lichnerowicz.DolbeaultDirac; the Chern-connection and closed-trace inputs are hypotheses." },
   ],
   label: "rem:categorical-lichnerowicz-reduction",
-  renamedFrom: ["rem:categorical-lichnerowicz-reduction"],
+  renamedFrom: ["prop:categorical-lichnerowicz"],
   interprets: "conj:categorical-lichnerowicz",
   title:
     "Reduction of the categorical Lichnerowicz conjecture to a $q$-Weitzenböck identity",
