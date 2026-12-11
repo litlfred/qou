@@ -28,7 +28,7 @@
     "division-algorithm",
     "topological-invariant"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.groebner_shirshov_energy",
+  "leanRef": "qou:QOU.MassTheory.Archimedean.groebner_shirshov_energy_spec",
   "text": "groebner-shirshov-energy.md",
   "leanSource": "groebner-shirshov-energy.lean",
   "provenance": "authored"

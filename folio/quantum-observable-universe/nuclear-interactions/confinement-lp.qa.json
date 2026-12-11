@@ -98,6 +98,26 @@
         "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
         "severity": "minor",
         "evidence": "Class B/C: md:59-60 parts 1-2 are for general z>0, and part 2 claims the primal and dual optima exist with equal value; lean/QOU/Confinement/ConfinementLP.lean:312 confinement_lp_parts proves parts 1-2 only under hz : z*(q^2+1)=q^3 (z_D), and its docstring says 'Strong duality ... is not formalised here'. The derivation of the dual program (md:34-53) is not formalised either. Part 3 (value 0 at z_D, sign element optimal, optimal iff trace 0) does agree. Fix: conjoin confinement_lp_feasible/objective_nonneg at general z, and mark the duality step as cited."
+      },
+      {
+        "field_hash": {
+          "md": "ff37c74e86ae",
+          "ts": "a9b057dc6c3b",
+          "lean": "5431dc4accf6",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Confinement/ConfinementLP.lean"
+        },
+        "result": "pass",
+        "notes": "Fix (b)+(a): confinement_lp_parts now proves part 1 (feasibility of n e1) and the lower bound of part 2 at every z>0, n>=0, M>=0 (h = q - q^-1, q>1), plus weak duality for the stated dual program (new confinement_lp_weak_duality via the Lagrangian identity), and part 3 at z_D as before. Attainment and strong duality are the cited LP theorem [bertsimas1997], named as such in proof Step 3 and the Lean docstring. Proof Step 1 now explains the weak-duality split.",
+        "reviewed_at": "2026-12-11T19:31:27.000Z",
+        "reviewed_sha": "39ae054e5133fceb3a492761336016804dea8dae",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "confinement-lp.md:59-61 parts 1-3; confinement-lp-proof.md Step 1 (weak duality), Step 3 (cites bertsimas1997); lean/QOU/Confinement/ConfinementLP.lean confinement_lp_parts, confinement_lp_weak_duality, confinementLPObjective_lagrangian; lean-verify exit 0 sorry-free"
       }
     ],
     "proof-statement-integrity": [

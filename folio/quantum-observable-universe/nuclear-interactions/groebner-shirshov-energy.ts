@@ -13,7 +13,7 @@ export default theorem({
     "division-algorithm",
     "topological-invariant",
   ],
-  lean: { ref: "qou:QOU.MassTheory.Archimedean.groebner_shirshov_energy",
+  lean: { ref: "qou:QOU.MassTheory.Archimedean.groebner_shirshov_energy_spec",
     validation: "validated",
   },
   uses: [
@@ -23,6 +23,11 @@ export default theorem({
     "def:archimedean-realization-functor",
   ],
   authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-11",
+      body: "lean.ref repointed from the definition groebner_shirshov_energy (a legacy step weight |c|(q - 1/q), not the word-length change) to the theorem groebner_shirshov_energy_spec, which conjoins nonHecke_rules_preserve_energy (item 1: Yang--Baxter, far commutativity and Bokut--Shiao rules preserve wordEnergy), energyPath_telescopes (item 2), heckeStep_energy_change and heckeStep_lowers_energy_of_lt (item 3), trace_hecke_skein_invariance (item 4) and beta_decay_energy_sub_shortModel. Confluence of the completed system is the cited Gröbner--Shirshov theorem.",
+    },
     {
       kind: "caveat",
       date: "2026-11-29",

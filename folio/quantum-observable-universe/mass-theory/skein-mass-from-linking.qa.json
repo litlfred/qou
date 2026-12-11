@@ -1354,6 +1354,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "folio/quantum-observable-universe/lean/BraidKnotOctonion/skein_mass_from_linking.lean:237"
+      },
+      {
+        "field_hash": {
+          "md": "6c2660f1191d",
+          "ts": "58727f108415",
+          "lean": "af1770fadfdb",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/skein_mass_from_linking.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Proof (branch coefficients products of +-1, +-(q-q^-1) hence Q in Z[q^+-1]; evaluation by (L) on the terminal combination and (V)) matches skeinFactor_mem_range, skeinCoeff_mem_range and skein_mass_from_linking_terminal, with (L) only on the terminal combination (hL), as the prose insists.",
+        "reviewed_at": "2026-12-11T19:53:01.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "skein_mass_from_linking.lean:237"
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1494,6 +1514,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "skein_mass_from_linking_of_resolution (lean/BraidKnotOctonion/skein_mass_from_linking.lean:170) takes a linear map mass : M →ₗ[ℝ] ℝ (L), the terminal resolution H = Q • L_Hopf + Σ_{i<n} K i (T) and mass (K i) = Vol_K i / hbarQ q ^ 2 (V), and concludes skein_mass_from_linking (:123), i.e. mass H = Q * mass L_Hopf + Σ Vol_K i / hbarQ q ^ 2, with hbarQ q = stepBwd q⁻¹ (ħ_q = 1 - q⁻¹); this is the .md lemma."
+      },
+      {
+        "field_hash": {
+          "md": "6c2660f1191d",
+          "ts": "58727f108415",
+          "lean": "af1770fadfdb",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/skein_mass_from_linking.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Hypotheses (T) hT, (L) hL, (V) hV are the lemma's own stated hypotheses; mass is an arbitrary function, not assumed linear; Q is shown in Z[T,T^-1]. Bookkeeping by design, as the prose says. No measured value.",
+        "reviewed_at": "2026-12-11T19:53:01.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "skein_mass_from_linking.lean:237"
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -2216,6 +2256,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "Strongest objection: with (T) and (L) assumed, nothing is left to prove, and Q ∈ ℤ[q^±1] is not enforced (Q : ℝ). Rebutted: the .md is explicitly a conditional lemma 'evaluating m on the terminal Skein resolution', and the Lean proof (skein_mass_from_linking.lean:176-178) performs exactly that evaluation via map_add, map_smul, map_sum; Q's ring membership is descriptive, not a hypothesis used."
+      },
+      {
+        "field_hash": {
+          "md": "6c2660f1191d",
+          "ts": "58727f108415",
+          "lean": "af1770fadfdb",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/skein_mass_from_linking.lean"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: Module docstring is stale: it still says Q 'is a real number, not a Laurent polynomial evaluated at q', that terminality/the resolution are not encoded, and that the manuscript proof 'restates the decomposition' so 'the gap is the manuscript's'. The current proof and skein_mass_from_linking_terminal contradict all three.",
+        "reviewed_at": "2026-12-11T19:53:01.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "skein_mass_from_linking.lean:95"
       }
     ],
     "milnor-amalgamated-flow": [

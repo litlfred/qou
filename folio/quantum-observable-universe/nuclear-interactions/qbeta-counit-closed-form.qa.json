@@ -1294,6 +1294,26 @@
         "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
         "severity": "minor",
         "evidence": "Class D + partial definitional laundering: lean.ref qbeta_energy_scale.lean:88 Qbeta_closed proves epsNPq q * E0 = me(q+1)(q^2-2q-1)·½·q^-3 (matches the closed form, CommRing, q and q-1 units), but epsNPq (:82) is defined as the claimed value (q^2-1)(q^2-2q-1)/(2q^2); Δ=NF(n)-NF(p) and its coordinate sum, the narrative proof's main step, are not computed in Lean. Lean docstrings (:14, :79) call ε 'the Frobenius counit', contradicting .md:1 'it is *not* a counit'. Also .md:33 carries measured-Q-value percentages (+12.470%, -43.157%, +0.168%)."
+      },
+      {
+        "field_hash": {
+          "md": "249fb9507704",
+          "ts": "ab7b9fb8823a",
+          "lean": "4a84241ae184",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Confinement/qbeta_energy_scale.lean"
+        },
+        "result": "pass",
+        "notes": "Fix (b)+(c): new Qbeta_closed_of_typed_crossings computes Δ = NF(n) − NF(p) from the typed-crossing products in the H_3 normal-form basis (nfDelta_eq: shared σ0σ1 cancels), its coordinate sum h²/2 − h, the q-form (q²−1)(q²−2q−1)/(2q²), and the product with E0 = m_e/(q(q−1)); CommRing with q, q−1 units and ⅟2. This is exactly the proof's three steps. Lean docstrings no longer call ε a counit. Residual not in this criterion: statement block's scope section quotes measured percentages (owner call).",
+        "reviewed_at": "2026-12-11T19:34:36.000Z",
+        "reviewed_sha": "39ae054e5133fceb3a492761336016804dea8dae",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "qbeta-counit-closed-form.md:1-5; qbeta-counit-closed-form-proof.md (difference element, coordinate sum, product); lean/QOU/Confinement/qbeta_energy_scale.lean Qbeta_closed_of_typed_crossings, nfDelta_eq, coordSum_nfDelta_eq_epsNPq; lean-verify exit 0 sorry-free"
       }
     ],
     "proof-rater-strategy-clarity": [

@@ -530,6 +530,25 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "theorem proton_tower_residual_frobenius (partition-sum-proton-residual.lean) : exists eps, |eps| <= electronMass*(4/1000) and protonTowerResidualMeV = electronMass*(2 + 1/qInt2) + eps, proved by norm_num on decimal defs. The .md conjecture Delta m_p = m_e sum_{lambda |- 3} 1/dim_q lambda, with Delta m_p from the pure-tower mass at q_0, is not stated; the tower mass is a literal and the partition sum def returns 0."
+      },
+      {
+        "field_hash": {
+          "md": "dd66b928b3d7",
+          "ts": "c80f872c2043",
+          "lean": "c7d93d9318f2"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Strongest case is not a Lean/prose divergence but a kind issue: the block is a conjecture whose own prose and Lean (proton_residual_live_tower_fails) show it false against the live tower; Delta in Lean is a free symbol rather than m_p^CODATA - m^tower. Content of Lean and prose agree.",
+        "reviewed_at": "2026-12-11T19:52:59.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "partition-sum-proton-residual.lean:215"
       }
     ],
     "da-non-sequitur": [
@@ -1103,6 +1122,25 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "folio/quantum-observable-universe/mass-theory/partition-sum-proton-residual.lean:155 not_protonResidualPartitionSum_of_nonpos; :169 proton_residual_live_tower_fails"
+      },
+      {
+        "field_hash": {
+          "md": "dd66b928b3d7",
+          "ts": "c80f872c2043",
+          "lean": "c7d93d9318f2"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Conjecture with no proof block; the Lean proves only what the prose says is proved: the fraction-free equivalence (proton_tower_residual_frobenius), classical point 2S=5 (partitionSumN3_classical), S>2 for [2]_q>0 (partitionSumN3_gt_two), failure for Delta<=0 (not_protonResidualPartitionSum_of_nonpos, proton_residual_live_tower_fails) and the ring form m_e(14[2]_q+1)=0 (proton_residual_live_tower_iff). The conjectured identity itself is not proved, as the prose says. The 'over a field only at [2]_q=-1/14 or m_e=0' step is a one-line consequence not stated in Lean.",
+        "reviewed_at": "2026-12-11T19:52:59.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "partition-sum-proton-residual.lean:94"
       }
     ],
     "proof-no-axiom-growth": [
@@ -1399,6 +1437,25 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "theorem proton_tower_residual_frobenius (partition-sum-proton-residual.lean) : exists eps, |eps| <= electronMass*(4/1000) and protonTowerResidualMeV = electronMass*(2 + 1/qInt2) + eps, proved by norm_num on decimal defs. The .md conjecture Delta m_p = m_e sum_{lambda |- 3} 1/dim_q lambda, with Delta m_p from the pure-tower mass at q_0, is not stated; the tower mass is a literal and the partition sum def returns 0."
+      },
+      {
+        "field_hash": {
+          "md": "dd66b928b3d7",
+          "ts": "c80f872c2043",
+          "lean": "c7d93d9318f2"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: No measured value; Delta, m_e, b symbols. Ref theorem is an honest reformulation (iff), not a proof of the conjecture. The integer 12 (a fitted integer per the block caveat) enters only proton_residual_live_tower_iff as the k=12 case of the refutation, not the ref theorem.",
+        "reviewed_at": "2026-12-11T19:52:59.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "partition-sum-proton-residual.lean:94"
       }
     ],
     "proof-substantive": [

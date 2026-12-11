@@ -1279,6 +1279,25 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "folio/quantum-observable-universe/quantum-universes/frobenius-pairing-unique.lean:105-165"
+      },
+      {
+        "field_hash": {
+          "md": "066ab6342c07",
+          "ts": "576a54caf92d",
+          "lean": "3c165af6679d"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Proof steps (twist element a with l2 = l1(a.), inverse twist b, symmetry makes a central, ab = 1, centrality turns a, b into scalars with cd = 1, faithful R-linear tau reflects the proportionality) match frobeniusForm_unique_central_symmetric and eq_smul_of_faithful_linear.",
+        "reviewed_at": "2026-12-11T19:53:03.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "frobenius-pairing-unique.lean:112"
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1367,6 +1386,25 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "QOU.FrobeniusHopfData.frobeniusForm_unique_of_schur (frobenius-pairing-unique.lean:75) assumes Preadditive C, HasKernels, Simple (𝟙_ C) and Simple fh₁.obj, and proves ∃ c : End (𝟙_ C), IsIso c ∧ fh₁.frobeniusForm = (eqToHom ≫ fh₂.frobeniusForm) ≫ c. The .md assumes τ(A) f.g. projective and central with symmetric forms."
+      },
+      {
+        "field_hash": {
+          "md": "066ab6342c07",
+          "ts": "576a54caf92d",
+          "lean": "3c165af6679d"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Non-degeneracy as bijectivity of a -> l(a.), symmetry and centre R.1 with injective structure map are the stated hypotheses; all used; ring-first; no measured value.",
+        "reviewed_at": "2026-12-11T19:53:03.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "frobenius-pairing-unique.lean:112"
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1706,6 +1744,25 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "QOU.FrobeniusHopfData.frobeniusForm_unique_of_schur (frobenius-pairing-unique.lean:75) assumes Preadditive C, HasKernels, Simple (𝟙_ C) and Simple fh₁.obj, and proves ∃ c : End (𝟙_ C), IsIso c ∧ fh₁.frobeniusForm = (eqToHom ≫ fh₂.frobeniusForm) ≫ c. The .md assumes τ(A) f.g. projective and central with symmetric forms."
+      },
+      {
+        "field_hash": {
+          "md": "066ab6342c07",
+          "ts": "576a54caf92d",
+          "lean": "3c165af6679d"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: The lean.ref proves the algebraic core on B only; the statement is about the forms on A in C, and the composition with eq_smul_of_faithful_linear is never made in one Lean theorem. The two counterexamples in the statement are not formalised. Module docstring still opens with the older 'simple A / Schur' story.",
+        "reviewed_at": "2026-12-11T19:53:03.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "frobenius-pairing-unique.lean:164"
       }
     ],
     "da-citation-misuse": [

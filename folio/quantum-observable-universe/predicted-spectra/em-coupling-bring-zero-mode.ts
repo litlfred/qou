@@ -31,10 +31,11 @@ export default proposition({
     "derivation-lead",
   ],
   lean: {
-    ref: "qou:QOU.Archimedean.bring_zero_mode_additive_form",
+    ref: "qou:QOU.Archimedean.em_coupling_bring_zero_mode_additive",
     validation: "not_checked",
   },
   authorNotes: [
+    { kind: "note", date: "2026-12-11", body: "Lean ref moved from `bring_zero_mode_additive_form` (which takes the expected-false `BringZeroModeBlochClass` and is kept) to `QOU.Archimedean.em_coupling_bring_zero_mode_additive` (lean/QOU/MassTheory/EmCouplingBringZeroModeAdditive.lean). Ring-first: over any commutative ring with 2 a unit and a symbol `p` for pi, quotients cleared. It takes the additive postulate as explicit hypotheses (`z * 4p(g-1) = 2 - chi` of the Bring tiling at g = 4, i.e. z = b1/Area, and `invAlpha = tree + z + r`) and proves b1 = 2g, z = 2g/(4p(g-1)), z = 2/(3p), that the 240-triangle tiling area equals the Gauss-Bonnet area, the sphere-volume identification z = 4p/(3 * 2p^2), and invAlpha = tree + 2/(3p) + r (all cleared). The remainder `r` stands for the O(alpha) terms; the tree value is an input. No Bloch class is used." },
     {
       kind: "refined-framing",
       date: "2026-11-21",

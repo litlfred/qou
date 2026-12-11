@@ -150,6 +150,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "JetHorizon.lean:324; qou-is-ccc-proof.md CCC-1 and CCC-3 paragraphs"
+      },
+      {
+        "field_hash": {
+          "md": "8a7b25aea24b",
+          "ts": "c3f8df4b13c1",
+          "lean": "5f5d90928820",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/InformationTheory/JetHorizon.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Narrative CCC-1 (unit generates unit ideal, lambda A_0 = A_0, same zero locus) is exactly horizon_conformal_invariance as used in qou_is_ccc; CCC-3 (degree-0 sections are zero, any pairing zero on the zero section vanishes identically) matches the third conjunct. CCC-2 excluded in both.",
+        "reviewed_at": "2026-12-11T19:53:18.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/InformationTheory/JetHorizon.lean:324"
       }
     ],
     "proof-statement-integrity": [
@@ -185,6 +205,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "qou_is_ccc (JetHorizon.lean:306) concludes (forall s, s = zero 0) and (exists s, s != zero 1) and (exists s, s != zero 2) := <H.degree_zero_vanishes, H.degree_one_leaks, H.degree_two_leaks>, exactly the structure fields (lines 57-65). The .md CCC-1 asserts invariance of (A_1/A_0, A_2/A_0)|_{S_b} under rescaling of A_0; no rescaling appears."
+      },
+      {
+        "field_hash": {
+          "md": "8a7b25aea24b",
+          "ts": "c3f8df4b13c1",
+          "lean": "5f5d90928820",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/InformationTheory/JetHorizon.lean"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: qou_is_ccc is non-vacuous but near-tautological: CCC-1 is Ideal.span{u}=top for a unit u, with modules N1,N2 and generator g arbitrary and not connected to the JetHorizon H; CCC-3 is the structure field JetHorizon.degree_zero_vanishes (definitional, as the md admits). No measured values.",
+        "reviewed_at": "2026-12-11T19:53:18.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/InformationTheory/JetHorizon.lean:324"
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -601,6 +641,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "L(B) assumes CCC-3 as structure data and replaces CCC-1 by degree-0 vanishing; the block text does not rebut this."
+      },
+      {
+        "field_hash": {
+          "md": "8a7b25aea24b",
+          "ts": "c3f8df4b13c1",
+          "lean": "5f5d90928820",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/InformationTheory/JetHorizon.lean"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: Strongest case: the md says the boundary datum (A_1/A_0, A_2/A_0) depends only on the conformal class of the horizon ideal of the aeon boundary; the Lean's N1, N2, g are free and unrelated to H.algebra, so CCC-1 is a statement about every module and every unit, not about the aeon boundary. 'Only the degree>=1 quotient crosses, which is exactly the conformal data' is not formalised.",
+        "reviewed_at": "2026-12-11T19:53:18.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/InformationTheory/JetHorizon.lean:324"
       }
     ],
     "da-citation-misuse": [

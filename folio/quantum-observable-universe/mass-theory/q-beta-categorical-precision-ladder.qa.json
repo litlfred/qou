@@ -119,6 +119,23 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/QBetaCategoricalPrecisionLadderReal/QBetaCategoricalPrecisionLadder.lean:16-26; folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/QBetaCategoricalPrecisionLadderReal/QBetaCategoricalEqAlg.lean:15-36"
+      },
+      {
+        "field_hash": {
+          "md": "5ce635ed0f01",
+          "ts": "d9df90b57bfe"
+        },
+        "result": "n/a",
+        "notes": "REREVIEW 2026-12-11: Remark with no lean.ref; nothing to compare.",
+        "reviewed_at": "2026-12-11T19:53:00.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        }
       }
     ],
     "proof-statement-integrity": [
@@ -187,6 +204,23 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/QBetaCategoricalPrecisionLadderReal/QBetaCategoricalPrecisionLadder.lean:16-26; folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/QBetaCategoricalPrecisionLadderReal/QBetaCategoricalEqAlg.lean:35-38"
+      },
+      {
+        "field_hash": {
+          "md": "5ce635ed0f01",
+          "ts": "d9df90b57bfe"
+        },
+        "result": "n/a",
+        "notes": "REREVIEW 2026-12-11: Remark with no lean.ref; nothing to compare.",
+        "reviewed_at": "2026-12-11T19:53:00.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        }
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -741,6 +775,23 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/QBetaCategoricalPrecisionLadderReal/QBetaCategoricalPrecisionLadder.lean:16-26; q-beta-categorical-precision-ladder.ts:41"
+      },
+      {
+        "field_hash": {
+          "md": "5ce635ed0f01",
+          "ts": "d9df90b57bfe"
+        },
+        "result": "n/a",
+        "notes": "REREVIEW 2026-12-11: Remark with no lean.ref; nothing to compare.",
+        "reviewed_at": "2026-12-11T19:53:00.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        }
       }
     ],
     "da-citation-misuse": [

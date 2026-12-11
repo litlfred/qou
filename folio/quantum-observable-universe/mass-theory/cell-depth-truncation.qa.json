@@ -109,6 +109,25 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "folio/quantum-observable-universe/mass-theory/cell-depth-truncation.lean:149; folio/quantum-observable-universe/mass-theory/cell-depth-truncation.lean:173; folio/quantum-observable-universe/mass-theory/cell-depth-truncation.lean:223; folio/quantum-observable-universe/mass-theory/cell-depth-truncation.lean:286; folio/quantum-observable-universe/mass-theory/cell-depth-truncation.lean:304; folio/quantum-observable-universe/mass-theory/cell-depth-truncation.lean:333"
+      },
+      {
+        "field_hash": {
+          "md": "dcf943cecf36",
+          "ts": "bd4f4da2c366",
+          "lean": "6925ec9affcb"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Items 1-3 narrative (tau(e_lambda x)=y_lambda chi_lambda(x); strata above k* vanish; Sum E_k = 1) matches trace_factor/trace_strata_of_characters; item 4 (index character is an algebra map, units map to units, a(lambda)<=C(n,2) with equality at (n)) matches kstar_eq_choose_of_isUnit, aDepth_le, aDepth_indiscrete; item 5 matches phiTrunc_succ_ne and no_stable_phi_tower.",
+        "reviewed_at": "2026-12-11T19:53:19.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/mass-theory/cell-depth-truncation.lean:75"
       }
     ],
     "voice-status-leak": [
@@ -1728,6 +1747,25 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "cell-depth-truncation.lean: stratum_eq_zero_of_gt (:48), tower_stable (:59), tower_total (:73) work over c : iota -> R with kstar = sup of d over supp c, and kstar_eq_of_max_in_supp (:103) is item 4 with the maximal-block-in-support fact as a hypothesis; no_stable_phi_tower (:147) is item 5. The .md defines k_star via chi_lambda(x) != 0 on H_n(K,q) and asserts k_star(T_w) = binom n 2; the Lean is honest and non-vacuous but the Hecke-specific parts are not stated."
+      },
+      {
+        "field_hash": {
+          "md": "dcf943cecf36",
+          "ts": "bd4f4da2c366",
+          "lean": "6925ec9affcb"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: The ref tower_stable is only item 2, on an abstract coefficient vector c with k* computed from supp c, not from chi_lambda(x); the trace-level statement of items 1-3 is trace_strata_of_characters, item 4 is kstar_eq_choose_of_isUnit and item 5 no_stable_phi_tower. The ref therefore under-states the proposition. All decls are non-vacuous, ring-first, no measured values.",
+        "reviewed_at": "2026-12-11T19:53:19.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/mass-theory/cell-depth-truncation.lean:75"
       }
     ],
     "da-lean-narrative-divergence": [
@@ -1749,6 +1787,25 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "cell-depth-truncation.lean: stratum_eq_zero_of_gt (:48), tower_stable (:59), tower_total (:73) work over c : iota -> R with kstar = sup of d over supp c, and kstar_eq_of_max_in_supp (:103) is item 4 with the maximal-block-in-support fact as a hypothesis; no_stable_phi_tower (:147) is item 5. The .md defines k_star via chi_lambda(x) != 0 on H_n(K,q) and asserts k_star(T_w) = binom n 2; the Lean is honest and non-vacuous but the Hecke-specific parts are not stated."
+      },
+      {
+        "field_hash": {
+          "md": "dcf943cecf36",
+          "ts": "bd4f4da2c366",
+          "lean": "6925ec9affcb"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: Strongest case: someone checking the ref sees an abstract finite-sum lemma (true for any depth function, as the md itself says) rather than the trace statement; the KL a-function identification and cell-irreducible correspondence are cited only. Mechanical fix: add a capstone conjoining items 1-5 and point lean.ref at it.",
+        "reviewed_at": "2026-12-11T19:53:19.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/mass-theory/cell-depth-truncation.lean:75"
       }
     ]
   },

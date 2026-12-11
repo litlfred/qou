@@ -126,6 +126,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/ChiralityWritheRibbonFirstOrder.lean: chirality_writhe_ribbon_first_order; folio/quantum-observable-universe/lean/QOU/Core/QPowDoubleRootIdentity.lean: double_root_identity"
+      },
+      {
+        "field_hash": {
+          "md": "0243d9907e5e",
+          "ts": "f388bb8b09a7",
+          "lean": "5be177187faf",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/ChiralityWritheRibbonFirstOrder.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Step 2 double-root identity (q(q^{2n}-1)-n(q^2-1)=(q-1)^2(S_n-n), rho_n=q(S_n-n)/(q+1)^2, q->q^{-1} for negative m) is pow_two_mul_eq_nat/zpow_two_mul_eq with gNat/gInt; Step 3 assembly with remainder continuous at q=1 and U!=0 nearby is the refine/filter_upwards block of chirality_writhe_ribbon_first_order. Step 1 (twist acts by q^{2kappa_lambda}) is cited in both.",
+        "reviewed_at": "2026-12-11T19:53:18.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/ChiralityWritheRibbonFirstOrder.lean:65"
       }
     ],
     "proof-statement-integrity": [
@@ -161,6 +181,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "chirality_writhe_ribbon (lean/QOU/BraidsAndKnots/ChiralityWritheRibbon.lean:277) fixes q : ℝ and concludes ∃ c_avg R, c_avg = Σyχκ/Σyχ ∧ chiralityFactor = 1 + w·(q−q⁻¹)·c_avg + R·(q−q⁻¹)²; R is taken as residual/h². No limit or bound on R as q → 1 appears, so the .md's asymptotic claim is not stated."
+      },
+      {
+        "field_hash": {
+          "md": "0243d9907e5e",
+          "ts": "f388bb8b09a7",
+          "lean": "5be177187faf",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/ChiralityWritheRibbonFirstOrder.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Statement is general (arbitrary continuous channel weights, integer contents, writhe), hypotheses hcont and hU are exactly the md's regularity and tr_M(beta)|_{q=1}!=0; conclusion is a genuine O(h^2) claim (R continuous at 1). Real-analytic, correctly in Transcendental layer; no measured values.",
+        "reviewed_at": "2026-12-11T19:53:18.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/ChiralityWritheRibbonFirstOrder.lean:65"
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -442,6 +482,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "chirality_writhe_ribbon (lean/QOU/BraidsAndKnots/ChiralityWritheRibbon.lean:277) fixes q : ℝ and concludes ∃ c_avg R, c_avg = Σyχκ/Σyχ ∧ chiralityFactor = 1 + w·(q−q⁻¹)·c_avg + R·(q−q⁻¹)²; R is taken as residual/h². No limit or bound on R as q → 1 appears, so the .md's asymptotic claim is not stated."
+      },
+      {
+        "field_hash": {
+          "md": "0243d9907e5e",
+          "ts": "f388bb8b09a7",
+          "lean": "5be177187faf",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/ChiralityWritheRibbonFirstOrder.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Strongest case: the Lean LHS is Sum y chi q^{2 w kappa}/Sum y chi, not tr_M(beta Delta^{2w})/tr_M(beta); the identification is Step 1 (Jucys-Murphy eigenvalue), cited not formalised, and kappa is not constrained to be a total content. The md says the eigenvalue is cited, so this is disclosed, not hidden.",
+        "reviewed_at": "2026-12-11T19:53:18.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/ChiralityWritheRibbonFirstOrder.lean:65"
       }
     ],
     "da-citation-misuse": [

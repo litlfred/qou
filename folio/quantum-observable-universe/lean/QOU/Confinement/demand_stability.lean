@@ -22,14 +22,16 @@ import Mathlib.Tactic.Ring
 1. **Namespace Resolution Fix:** Placed in `namespace QOU.Confinement` matching
    `demand-stability.ts` (`lean.ref: "qou:QOU.Confinement.demand_stability"`), with backward-
    compatible aliases exported in `QOU.ParticleInteractions`.
-2. **Concrete 6-Basis Demand Functional (`nfDemandMag`):** Over any ordered commutative ring
-   `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` (`0` `Real.*`), defines
-   `nfDemandMag c = ∑ i : Fin 6, max (-c i) 0` and `IsShellClosedNF c := ∀ i, 0 ≤ c i`.
+2. **Demand Functional over Any Finite Basis (`nfDemandMag`):** Over any ordered commutative ring
+   `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` (`0` `Real.*`) and any finite basis
+   `ι` of a Hecke algebra, defines `nfDemandMag c = ∑ w : ι, max (-c w) 0` and
+   `IsShellClosedNF c := ∀ w, 0 ≤ c w`. The `H_3(q)` case is `ι = Fin 6`.
 3. **Unconditional Discharge of Clause 2 (`shell_closed_iff_nfDemandMag_eq_zero`):**
    Proves unconditionally that `IsShellClosedNF c ↔ nfDemandMag c = 0` — removing the raw
    `dem_mag = 0` axiom previously packed into `PeriodicTableDemandConjecture` and deriving
    `ctx.dem_mag ctx.Z ctx.N = 0` from non-negativity of the normal-form coordinates.
-4. **Unconditional Single-Channel Beta-Demand Monotonicity (`nfDemandMag_lt_of_more_neg_e_channel`):**
+4. **Unconditional Single-Channel Beta-Demand Monotonicity (`nfDemandMag_lt_of_more_neg_channel`,
+   any finite basis and any distinguished channel; `H_3` case `nfDemandMag_lt_of_more_neg_e_channel`):**
    Proves that when non-$e^-$ channels are shell-closed (`0 ≤ c i` for `i ≠ 5`) and
    `c_n 5 < c_p 5 ≤ 0`, total demand satisfies `nfDemandMag c_p < nfDemandMag c_n`.
 5. **Non-Vacuous `§3b-cond` Hypothesis Class (`0` Global Instances + `trivialModel`):**
@@ -50,29 +52,30 @@ section AlgebraicDemand
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- Demand magnitude `|dem(c)| = ∑_{i=0}^5 max(-c_i, 0)` of a 6-basis normal-form vector `c`. -/
-def nfDemandMag (c : Fin 6 → R) : R :=
-  ∑ i : Fin 6, max (-c i) 0
+/-- Demand magnitude `|dem(c)| = ∑_w max(-c_w, 0)` of a normal-form coefficient vector
+`c : ι → R` over any finite basis `ι` of a Hecke algebra (for `H_3(q)`, `ι = Fin 6`). -/
+def nfDemandMag {ι : Type*} [Fintype ι] (c : ι → R) : R :=
+  ∑ i : ι, max (-c i) 0
 
-/-- Shell-closure predicate: every normal-form coordinate `c_i` is non-negative (`dem(c) = ∅`). -/
-def IsShellClosedNF (c : Fin 6 → R) : Prop :=
-  ∀ i : Fin 6, 0 ≤ c i
+/-- Shell-closure predicate: every normal-form coordinate `c_w` is non-negative (`dem(c) = ∅`). -/
+def IsShellClosedNF {ι : Type*} (c : ι → R) : Prop :=
+  ∀ i : ι, 0 ≤ c i
 
-/-- Every summand `max (-c_i) 0` is non-negative, so `0 ≤ nfDemandMag c`. -/
-theorem nfDemandMag_nonneg (c : Fin 6 → R) : 0 ≤ nfDemandMag c := by
+/-- Every summand `max (-c_w) 0` is non-negative, so `0 ≤ nfDemandMag c`. -/
+theorem nfDemandMag_nonneg {ι : Type*} [Fintype ι] (c : ι → R) : 0 ≤ nfDemandMag c := by
   unfold nfDemandMag
   exact Finset.sum_nonneg (fun i _ => le_max_right (-c i) 0)
 
-/-- Each single-channel demand `-c_i` is bounded above by `nfDemandMag c`. -/
-theorem neg_coord_le_nfDemandMag (c : Fin 6 → R) (i : Fin 6) :
+/-- Each single-channel demand `-c_w` is bounded above by `nfDemandMag c`. -/
+theorem neg_coord_le_nfDemandMag {ι : Type*} [Fintype ι] (c : ι → R) (i : ι) :
     max (-c i) 0 ≤ nfDemandMag c := by
   unfold nfDemandMag
   exact Finset.single_le_sum (fun j _ => le_max_right (-c j) 0) (Finset.mem_univ i)
 
 /-- **Unconditional Clause 2 of `prop:demand-stability` (`shell_closed_iff_nfDemandMag_eq_zero`):**
-A 6-basis normal-form vector `c` is shell-closed (`∀ i, 0 ≤ c i`) if and only if its demand
-magnitude vanishes (`nfDemandMag c = 0`). -/
-theorem shell_closed_iff_nfDemandMag_eq_zero (c : Fin 6 → R) :
+A normal-form vector `c` over any finite basis is shell-closed (`∀ w, 0 ≤ c w`) if and only if
+its demand magnitude vanishes (`nfDemandMag c = 0`). -/
+theorem shell_closed_iff_nfDemandMag_eq_zero {ι : Type*} [Fintype ι] (c : ι → R) :
     IsShellClosedNF c ↔ nfDemandMag c = 0 := by
   constructor
   · intro hclosed
@@ -82,7 +85,7 @@ theorem shell_closed_iff_nfDemandMag_eq_zero (c : Fin 6 → R) :
     have hle : -c i ≤ 0 := neg_nonpos.mpr (hclosed i)
     exact max_eq_right hle
   · intro hzero i
-    have hnn : ∀ j ∈ (Finset.univ : Finset (Fin 6)), 0 ≤ max (-c j) 0 :=
+    have hnn : ∀ j ∈ (Finset.univ : Finset ι), 0 ≤ max (-c j) 0 :=
       fun j _ => le_max_right (-c j) 0
     have hall := (Finset.sum_eq_zero_iff_of_nonneg hnn).mp hzero
     have hi : max (-c i) 0 = 0 := hall i (Finset.mem_univ i)
@@ -91,6 +94,33 @@ theorem shell_closed_iff_nfDemandMag_eq_zero (c : Fin 6 → R) :
         -c i ≤ max (-c i) 0 := le_max_left (-c i) 0
         _ = 0 := hi
     exact neg_nonpos.mp hle
+
+/-- If only the channel `e` can be negative, the demand is carried by that channel alone:
+`nfDemandMag c = max (-c e) 0`, over any finite basis. -/
+theorem nfDemandMag_eq_channel_of_nonneg_off {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (c : ι → R) (e : ι) (hoff : ∀ i : ι, i ≠ e → 0 ≤ c i) :
+    nfDemandMag c = max (-c e) 0 := by
+  unfold nfDemandMag
+  rw [← Finset.add_sum_erase _ _ (Finset.mem_univ e)]
+  have hz : ∑ i ∈ Finset.univ.erase e, max (-c i) 0 = 0 := by
+    apply Finset.sum_eq_zero
+    intro i hi
+    exact max_eq_right (neg_nonpos.mpr (hoff i (Finset.ne_of_mem_erase hi)))
+  rw [hz, add_zero]
+
+/-- **Single-channel beta-demand comparison over any finite basis:** if `c_p`, `c_n` are
+non-negative off the channel `e` and `c_n e < c_p e ≤ 0`, then
+`nfDemandMag c_p < nfDemandMag c_n`. -/
+theorem nfDemandMag_lt_of_more_neg_channel {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (c_p c_n : ι → R) (e : ι)
+    (hp_off : ∀ i : ι, i ≠ e → 0 ≤ c_p i) (hn_off : ∀ i : ι, i ≠ e → 0 ≤ c_n i)
+    (hpe : c_p e ≤ 0) (hnp : c_n e < c_p e) :
+    nfDemandMag c_p < nfDemandMag c_n := by
+  rw [nfDemandMag_eq_channel_of_nonneg_off c_p e hp_off,
+      nfDemandMag_eq_channel_of_nonneg_off c_n e hn_off,
+      max_eq_left (neg_nonneg.mpr hpe),
+      max_eq_left (neg_nonneg.mpr (le_of_lt (lt_of_lt_of_le hnp hpe)))]
+  linarith
 
 /-- If only channel `5` (`e⁻ = σ₀σ₁σ₀`) can be negative while channels `0..4` are non-negative,
 then `nfDemandMag c = max (-c 5) 0`. -/
@@ -125,16 +155,17 @@ theorem nfDemandMag_lt_of_more_neg_e_channel (c_p c_n : Fin 6 → R)
 
 /-- **Package for `prop:demand-stability` (unconditional).** Clauses 1 and 3 of the
 proposition are definitions; its result, clause 2, is `shell_closed_iff_nfDemandMag_eq_zero`
-(a normal form is shell-closed, every coefficient non-negative, iff its demand magnitude vanishes).
-The beta-decay reading is `nfDemandMag_lt_of_more_neg_e_channel`: when channels `0..4` are
-non-negative on both normal forms, the less negative `e⁻` coefficient has the smaller demand. -/
-theorem demand_stability_package :
-    (∀ c : Fin 6 → R, IsShellClosedNF c ↔ nfDemandMag c = 0) ∧
-    (∀ c_p c_n : Fin 6 → R,
-      (∀ i : Fin 6, i ≠ 5 → 0 ≤ c_p i) → (∀ i : Fin 6, i ≠ 5 → 0 ≤ c_n i) →
-      c_p 5 ≤ 0 → c_n 5 < c_p 5 → nfDemandMag c_p < nfDemandMag c_n) :=
+for a normal form over *any* finite basis `ι` of a Hecke algebra (a normal form is shell-closed,
+every coefficient non-negative, iff its demand magnitude vanishes). The beta-decay reading is
+`nfDemandMag_lt_of_more_neg_channel`: when both normal forms are non-negative off one channel
+`e` (the `e⁻` word), the less negative `e`-coefficient has the smaller demand. -/
+theorem demand_stability_package (ι : Type*) [Fintype ι] [DecidableEq ι] :
+    (∀ c : ι → R, IsShellClosedNF c ↔ nfDemandMag c = 0) ∧
+    (∀ (e : ι) (c_p c_n : ι → R),
+      (∀ i : ι, i ≠ e → 0 ≤ c_p i) → (∀ i : ι, i ≠ e → 0 ≤ c_n i) →
+      c_p e ≤ 0 → c_n e < c_p e → nfDemandMag c_p < nfDemandMag c_n) :=
   ⟨shell_closed_iff_nfDemandMag_eq_zero,
-    fun c_p c_n hp hn hp5 hnp => nfDemandMag_lt_of_more_neg_e_channel c_p c_n hp hn hp5 hnp⟩
+    fun e c_p c_n hp hn hpe hnp => nfDemandMag_lt_of_more_neg_channel c_p c_n e hp hn hpe hnp⟩
 
 /-! ## §2. Structured Context and Conditional Periodic-Table Landscape (`§3b-cond`) -/
 

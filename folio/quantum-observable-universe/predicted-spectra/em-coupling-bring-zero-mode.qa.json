@@ -1847,6 +1847,46 @@
         "severity": "major",
         "evidence": "lean.ref bring_zero_mode_additive_form (lean/QOU/Transcendental/MassTheory/EmCouplingBringZeroModeBloch.lean:127, compiles) assumes [BringZeroModeBlochClass] and returns its field: an algebraic Bloch-Wigner combination with value hodgeRatio 4. That class is documented as expected false with no instance. The md statement (md:2-12) is: under the additive postulate and the [10]_q coefficient, 1/alpha_EM = q[9]_q[10]_q + 2g/(4pi(g-1)) + O(alpha), with 2/(3pi) = b_1/Area = Vol(S^2)/(3 Vol(S^3)). Nothing of that (alpha_EM, the additive hypothesis, b_1, Gauss-Bonnet area, sphere volumes) is in the Lean statement; the narrative proof does not use any Bloch class (the md itself says one 'is not needed'). The O(alpha) term is not a formal claim at all. Lean validation is marked not_checked.",
         "notes": "Retarget lean.ref to a theorem taking the additive postulate as an explicit hypothesis (invAlpha = tree + b1/Area + r) and concluding invAlpha = q[9]_q[10]_q + 2/(3pi) + r using hodgeRatio_at_g4 and the Gauss-Bonnet/tiling lemmas in QOU/MassTheory/EmCouplingBringZeroMode.lean; drop O(alpha) from the formal statement (owner: wording of the statement). Keep the CODATA comparison out of the proposition (it is already outside statement/proof)."
+      },
+      {
+        "field_hash": {
+          "md": "f1e5fa6be92c",
+          "ts": "f312ba5424c2",
+          "lean": "80d3b90e1b91",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/EmCouplingBringZeroModeAdditive.lean"
+        },
+        "result": "pass",
+        "notes": "Fix (b)+(c): new theorem QOU.Archimedean.em_coupling_bring_zero_mode_additive (MassTheory/EmCouplingBringZeroModeAdditive.lean, sorry-free, field-generic with symbol p for pi, no Bloch class) takes the additive postulate as an explicit hypothesis invAlpha = tree + b1/Area + r (b1 = 2 - chi, Area from the (2,4,5) tiling) and concludes invAlpha = tree + 2g/(4p(g-1)) + r at g=4, = tree + 2/(3p) + r, identification 1 (2g/(4p(g-1)) = b1/Area_GB, tiling area = Gauss-Bonnet area) and identification 2 (2/(3p) = Vol(S^2)/(3 Vol(S^3)) with 4p, 2p^2). lean.ref repointed from bring_zero_mode_additive_form (expected-false class, kept). The O(alpha) term is the unspecified remainder r; the tree value is an input of the conditional statement, its value coming from prop:em-coupling-projection in the narrative. Proof md adds the tiling Euler count and says how the remainder is carried. Numerical table stays outside statement/proof.",
+        "reviewed_at": "2026-12-11T19:39:32.000Z",
+        "reviewed_sha": "d8837fee88ac2a0460a199b5107e01af08bf2b93",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/MassTheory/EmCouplingBringZeroModeAdditive.lean:36; folio/quantum-observable-universe/predicted-spectra/em-coupling-bring-zero-mode.md:1-27; folio/quantum-observable-universe/predicted-spectra/em-coupling-bring-zero-mode-proof.md"
+      },
+      {
+        "field_hash": {
+          "md": "f1e5fa6be92c",
+          "ts": "0bddaa30bc37",
+          "lean": "085fdbc162d7",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/EmCouplingBringZeroModeAdditive.lean"
+        },
+        "result": "pass",
+        "notes": "Supersedes this reviewer's earlier entry today (Lean restated ring-first after the base-ring ratchet; content unchanged). Fix (b)+(c): QOU.Archimedean.em_coupling_bring_zero_mode_additive (MassTheory/EmCouplingBringZeroModeAdditive.lean, sorry-free, CommRing with 2 a unit, symbol p for pi, quotients cleared) takes the additive postulate as hypotheses (z * 4p(g-1) = 2 - chi of the Bring tiling at g=4, invAlpha = tree + z + r) and proves b1 = 2g, z = 2g/(4p(g-1)), z = 2/(3p), tiling area (240 triangles of defect p/20) = Gauss-Bonnet area, z = Vol(S^2)/(3 Vol(S^3)) with 4p and 2p^2, and invAlpha = tree + 2/(3p) + r. lean.ref repointed from bring_zero_mode_additive_form (expected-false Bloch class, kept). O(alpha) = unspecified remainder r; tree value is an input of the conditional, its value supplied in the narrative by prop:em-coupling-projection. Note: proof-substantive still carries the 2026-12-07 agent fail against the old ref and needs re-review.",
+        "reviewed_at": "2026-12-11T19:44:50.000Z",
+        "reviewed_sha": "6a839061d9e3f401271743b162904284a1b27399",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/MassTheory/EmCouplingBringZeroModeAdditive.lean:39; folio/quantum-observable-universe/predicted-spectra/em-coupling-bring-zero-mode.md:1-27; folio/quantum-observable-universe/predicted-spectra/em-coupling-bring-zero-mode-proof.md"
       }
     ],
     "proof-rater-strategy-clarity": [

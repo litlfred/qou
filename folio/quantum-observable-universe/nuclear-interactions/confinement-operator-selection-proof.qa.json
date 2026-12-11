@@ -3182,6 +3182,26 @@
         "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
         "evidence": "Gap: QOU.Confinement.confinement_operator_selection rests on the context class BorromeanConfinement, and crossing-minimality (borromean_crossing_minimal) is proved by native_decide, which qou-lean-rules forbids; the narrative's Rolfsen-table argument is not formalised.",
         "notes": "Gap: QOU.Confinement.confinement_operator_selection rests on the context class BorromeanConfinement, and crossing-minimality (borromean_crossing_minimal) is proved by native_decide, which qou-lean-rules forbids; the narrative's Rolfsen-table argument is not formalised."
+      },
+      {
+        "field_hash": {
+          "md": "c9ccb151f05c",
+          "ts": "ddc9611b66c3",
+          "lean": "1036d8342f04",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/KauffmanTL3.lean"
+        },
+        "result": "pass",
+        "notes": "Fix (c)+(b)+(a): lean.ref repointed to QOU.Knots.TL.borromean_confinement_selection (KauffmanTL3.lean), the n=3 statement the block makes: Borromean (s1 s2^-1)^3 pure, Brunnian (2-sublink exponent sums 0, B2 = Z), Jones-nontrivial, 6 crossings; and new pure_brunnian_below6_freely_trivial: every pure Brunnian word of length <6 freely reduces to the empty word, so no shorter nontrivial Brunnian 3-braid closure exists. native_decide replaced by decide +kernel (no compiler trust). Proof's minimality paragraph now explains this cancellation argument (Rolfsen table kept as an alternative); Jones invariance and Borromean nontriviality are cited. The old context-class theorem is no longer the ref.",
+        "reviewed_at": "2026-12-11T19:46:12.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "confinement-operator-selection.md:1; confinement-operator-selection-proof.md Topological selection + Minimality; lean/QOU/BraidsAndKnots/KauffmanTL3.lean borromean_confinement_selection, pure_brunnian_below6_freely_trivial, borromean_crossing_minimal (decide +kernel); lean-verify exit 0 sorry-free"
       }
     ]
   },

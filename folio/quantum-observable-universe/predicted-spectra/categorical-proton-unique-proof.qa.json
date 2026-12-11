@@ -1565,6 +1565,26 @@
         "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
         "evidence": "Gap: lean.ref CategoricalProton.unique_up_to_isotopy is structure extensionality under a class ProtonSameHeckeNF whose fields are the four field equalities (self-assuming). No H3(q), normal form or closure isotopy. A genuine theorem needs the H3 normal-form and Borromean-closure infrastructure; not added.",
         "notes": "Gap: lean.ref CategoricalProton.unique_up_to_isotopy is structure extensionality under a class ProtonSameHeckeNF whose fields are the four field equalities (self-assuming). No H3(q), normal form or closure isotopy. A genuine theorem needs the H3 normal-form and Borromean-closure infrastructure; not added."
+      },
+      {
+        "field_hash": {
+          "md": "9ccdbf0a58d3",
+          "ts": "8eb66f73dc5a",
+          "lean": "ba5107acc62b",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/MassTheory/BorromeanNormalForm.lean"
+        },
+        "result": "warn",
+        "notes": "Fix (a): proof rewritten to explain QOU.CategoricalProton.unique_normal_form: normal-form uniqueness via the faithful 6x6 left regular representation (L1, L2 satisfy the Hecke and braid relations; first column reads back coordinates) and generators_conjugate_distinct (sigma_0, sigma_1 conjugate by sigma_0 sigma_1, distinct matrices). Warn, not pass: the isotopy of the three labelled Borromean closures is cited as a standard fact, not formalised, and 're-placing the down quark changes the normal form' is backed in Lean only by the generator example. Those are statement-level gaps of prop:categorical-proton-unique (owner decision), not of this proof's exposition.",
+        "reviewed_at": "2026-12-11T19:39:16.000Z",
+        "reviewed_sha": "d8837fee88ac2a0460a199b5107e01af08bf2b93",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/MassTheory/BorromeanNormalForm.lean:182-206; folio/quantum-observable-universe/predicted-spectra/categorical-proton-unique.lean:83; folio/quantum-observable-universe/predicted-spectra/categorical-proton-unique-proof.md:3-7"
       }
     ]
   },

@@ -24,7 +24,7 @@
     "references/beardon1983",
     "references/ratcliffe"
   ],
-  "leanRef": "qou:QOU.Archimedean.bring_zero_mode_additive_form",
+  "leanRef": "qou:QOU.Archimedean.em_coupling_bring_zero_mode_additive",
   "text": "em-coupling-bring-zero-mode-proof.md",
   "provenance": "authored"
 }

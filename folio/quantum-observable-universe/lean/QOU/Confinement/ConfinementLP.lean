@@ -180,6 +180,53 @@ theorem confinement_lp_objective_nonneg (z h n M : R) (x : Fin 6 → R)
     (hx : ConfinementLPFeasible z h n M x) : 0 ≤ confinementLPObjective z h x := by
   rw [confinementLPObjective_eq_gx_zero]; exact hx.2.1 0
 
+/-- Slack `w_j = t_j − y₀ − Σ_i G_{ij} y_i` of the dual constraint `j`; it is the
+    multiplier of the bound `x_j ≥ −M`. -/
+def confinementLPDualSlack (z h y0 : R) (y : Fin 6 → R) (j : Fin 6) : R :=
+  confinementLPTrace z h j - y0 - ∑ i, gramMatrixZH z h i j * y i
+
+/-- Dual feasibility: `y_i ≥ 0` and `y₀ + Σ_i G_{ij} y_i ≤ t_j` for every `j`
+    (`y₀` is free). -/
+def ConfinementLPDualFeasible (z h y0 : R) (y : Fin 6 → R) : Prop :=
+  (∀ i, 0 ≤ y i) ∧ ∀ j, 0 ≤ confinementLPDualSlack z h y0 y j
+
+/-- Dual objective `n y₀ − M Σ_j (t_j − y₀ − Σ_i G_{ij} y_i)`. -/
+def confinementLPDualObjective (z h n M y0 : R) (y : Fin 6 → R) : R :=
+  n * y0 - M * ∑ j, confinementLPDualSlack z h y0 y j
+
+omit [LinearOrder R] [IsStrictOrderedRing R] in
+/-- Lagrangian identity: `t · x = y₀ Σ x + Σ_i y_i (G x)_i + Σ_j w_j x_j`. It holds
+    because `G` is symmetric (`gramMatrixZH_symm`); the proof checks it entrywise. -/
+theorem confinementLPObjective_lagrangian (z h y0 : R) (y x : Fin 6 → R) :
+    confinementLPObjective z h x =
+      y0 * (∑ j, x j) + (∑ i, y i * confinementLPGx z h x i) +
+        ∑ j, confinementLPDualSlack z h y0 y j * x j := by
+  unfold confinementLPObjective confinementLPGx confinementLPDualSlack
+  simp only [Fin.sum_univ_six]
+  simp only [gramMatrixZH, confinementLPTrace]
+  simp
+  ring
+
+/-- **Weak duality** for the confinement program, at every `z` and `h`: the dual
+    objective of a dual-feasible `(y₀, y)` never exceeds the primal objective of a
+    primal-feasible `x`. This is the inequality that makes the stated program the
+    dual of the primal. -/
+theorem confinement_lp_weak_duality (z h n M y0 : R) (x y : Fin 6 → R)
+    (hx : ConfinementLPFeasible z h n M x) (hy : ConfinementLPDualFeasible z h y0 y) :
+    confinementLPDualObjective z h n M y0 y ≤ confinementLPObjective z h x := by
+  rw [confinementLPObjective_lagrangian z h y0 y x, hx.1]
+  have h1 : 0 ≤ ∑ i, y i * confinementLPGx z h x i :=
+    Finset.sum_nonneg (fun i _ => mul_nonneg (hy.1 i) (hx.2.1 i))
+  have h2 : ∑ j, confinementLPDualSlack z h y0 y j * (-M) ≤
+      ∑ j, confinementLPDualSlack z h y0 y j * x j :=
+    Finset.sum_le_sum (fun j _ => mul_le_mul_of_nonneg_left (hx.2.2 j) (hy.2 j))
+  have h3 : ∑ j, confinementLPDualSlack z h y0 y j * (-M) =
+      -(M * ∑ j, confinementLPDualSlack z h y0 y j) := by
+    rw [Finset.mul_sum, ← Finset.sum_neg_distrib]
+    exact Finset.sum_congr rfl (fun j _ => by ring)
+  unfold confinementLPDualObjective
+  linarith
+
 end ConfinementLPParts
 
 section ConfinementLPZD
@@ -297,21 +344,33 @@ theorem confinement_lp_value_zero_zD (q qi z n M c : R) (hq : 1 < q) (hqi : q * 
   · rw [h0]; exact confinement_lp_objective_nonneg _ _ _ _ y hy
 
 /-- **Proposition `prop:confinement-lp`, parts 1–3** (resolving declaration),
-    over any linearly ordered commutative ring. At the `z_D` point
-    (`z (q² + 1) = q³`, `h = q − qi`, `q · qi = 1`), `q > 1`, `n ≥ 0`, with
-    `c (q−1)(q²−q+1) = n` and `M ≥ c q²`:
-    1. `x = n e₁` is feasible;
-    2. every feasible point has objective `tr_M(Φ) = (G x)₁ ≥ 0`;
-    3. the scaled sign element is feasible with objective `0`, so the optimal
-       value is `0` and is attained, and a feasible point is optimal iff its
-       Markov trace is `0`.
+    over any linearly ordered commutative ring, with `q > 1`, `q · qi = 1` and
+    `h = q − qi`.
+    * At **every** Markov parameter `z' > 0`, net demand `n' ≥ 0` and bound `M' ≥ 0`:
+      1. `x = n' e₁` is feasible;
+      2. every feasible point has objective `tr_M(Φ) = (G x)₁ ≥ 0`, and every
+         dual-feasible `(y₀, y)` has dual objective at most every primal objective
+         (weak duality, so the stated program is the dual of the primal).
+    * At the `z_D` point (`z (q² + 1) = q³`), `n ≥ 0`, with `c (q−1)(q²−q+1) = n` and
+      `M ≥ c q²`:
+      3. the scaled sign element is feasible with objective `0`, so the optimal
+         value is `0` and is attained, and a feasible point is optimal iff its
+         Markov trace is `0`.
     Over a field, `qi = q⁻¹`, `z = q³/(q²+1)` and `c = n/((q−1)(q²−q+1))`
-    satisfy the hypotheses. Strong duality (the dual attains the same value) is
-    the cited LP theorem and is not formalised here. -/
+    satisfy the hypotheses. That a feasible LP bounded below attains its minimum
+    and that the dual optimum then equals it (strong duality) is the cited LP
+    theorem and is not formalised here. -/
 -- Ref: [bertsimas1997] https://www.isbns.net/isbn/9781886529199 (LP strong duality)
 theorem confinement_lp_parts (q qi z n M c : R) (hq : 1 < q) (hqi : q * qi = 1)
     (hz : z * (q ^ 2 + 1) = q ^ 3) (hn : 0 ≤ n) (hc : c * confinementSignDenom q = n)
     (hM : c * q ^ 2 ≤ M) :
+    (∀ z' n' M' : R, 0 < z' → 0 ≤ n' → 0 ≤ M' →
+      ConfinementLPFeasible z' (q - qi) n' M' ![n', 0, 0, 0, 0, 0]) ∧
+    (∀ (z' n' M' : R) (x : Fin 6 → R), ConfinementLPFeasible z' (q - qi) n' M' x →
+      0 ≤ confinementLPObjective z' (q - qi) x) ∧
+    (∀ (z' n' M' y0 : R) (x y : Fin 6 → R), ConfinementLPFeasible z' (q - qi) n' M' x →
+      ConfinementLPDualFeasible z' (q - qi) y0 y →
+      confinementLPDualObjective z' (q - qi) n' M' y0 y ≤ confinementLPObjective z' (q - qi) x) ∧
     ConfinementLPFeasible z (q - qi) n M ![n, 0, 0, 0, 0, 0] ∧
     (∀ x, ConfinementLPFeasible z (q - qi) n M x →
       0 ≤ confinementLPObjective z (q - qi) x) ∧
@@ -342,7 +401,10 @@ theorem confinement_lp_parts (q qi z n M c : R) (hq : 1 < q) (hqi : q * qi = 1)
     have : c * confinementSignDenom q < 0 := mul_neg_of_neg_of_pos hneg hD
     linarith
   have hM0 : 0 ≤ M := le_trans (mul_nonneg hc0 (sq_nonneg q)) hM
-  exact ⟨confinement_lp_feasible _ _ n M hzpos hh hn hM0,
+  exact ⟨fun z' n' M' hz' hn' hM' => confinement_lp_feasible _ _ n' M' hz' hh hn' hM',
+    fun z' n' M' x hx => confinement_lp_objective_nonneg _ _ n' M' x hx,
+    fun z' n' M' y0 x y hx hy => confinement_lp_weak_duality _ _ n' M' y0 x y hx hy,
+    confinement_lp_feasible _ _ n M hzpos hh hn hM0,
     fun x hx => confinement_lp_objective_nonneg _ _ n M x hx, h3a, h3b, h3d⟩
 
 end ConfinementLPZD

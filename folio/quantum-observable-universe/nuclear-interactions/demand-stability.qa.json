@@ -1328,6 +1328,26 @@
         "reviewed_sha": "c61ec1d1366f43874b19102b0aed068eedaaa459",
         "severity": "minor",
         "evidence": "md:13 / proof md:1 clause 2 is claimed for 'every element of a Hecke algebra written in normal form' and any derived atom A(Z,N); Confinement/demand_stability.lean:54-58,131-135 fixes the normal form to Fin 6 -> R (the 6-word H_3 basis), a special case (Class B)."
+      },
+      {
+        "field_hash": {
+          "md": "a3cea773abc8",
+          "ts": "c5d2a37a337f",
+          "lean": "9df2a8f92e67",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Confinement/demand_stability.lean"
+        },
+        "result": "pass",
+        "notes": "Fix (b): nfDemandMag, IsShellClosedNF and the package now range over any finite basis ι of a Hecke algebra (H_3 is ι = Fin 6), with the e-channel comparison for any distinguished channel; this matches clause 2 'every element of a Hecke algebra written in normal form' and the comparison lemma in the proof. Clauses 1 and 3 are definitions; the landscape claim is the conjecture, as the proof says.",
+        "reviewed_at": "2026-12-11T19:29:04.000Z",
+        "reviewed_sha": "39ae054e5133fceb3a492761336016804dea8dae",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "demand-stability.md:13 clause 2; demand-stability-proof.md:3-5; lean/QOU/Confinement/demand_stability.lean demand_stability_package (ι : Type*) [Fintype ι], shell_closed_iff_nfDemandMag_eq_zero, nfDemandMag_lt_of_more_neg_channel; lean-verify exit 0 sorry-free"
       }
     ],
     "proof-rater-strategy-clarity": [

@@ -1000,6 +1000,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "The .md conjectures each G^(n)(H_q) is a Baer-*-ring, the inclusions are Baer-*-morphisms, and a projection system with p_n^(i) self-adjoint, 'p_n^(i) p_m^(j) = 0 when (n,i) != (m,j)' and 'sum_i p_n^(i) . id = id'. The lean.ref 'qou:BraidKnotOctonion.GradedBaerStarHq' resolves to BraidKnotOctonion/GradedBaerStarHq.lean:35-46: 'class GradedBaerStarHq (Hq) [InvolutiveStar Hq] where depth : Hq -> N; IsProjection : Hq -> Prop; proj_selfadjoint : forall p, IsProjection p -> star p = p' - IsProjection is not tied to p*p = p or p = star p, so the class is inhabited by IsProjection := fun _ => False on any star type. The deprecated author note says the system forces every x in G^(0) to be 0 (QOU.ConjectureAudit.ChunkS.orthogonal_projection_systems_degenerate)."
+      },
+      {
+        "field_hash": {
+          "md": "9ef6f5eeafa4",
+          "ts": "e6d3a3572c93",
+          "lean": "d80ba4d41304",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/GradedBaerStarHq.lean"
+        },
+        "result": "n/a",
+        "notes": "REREVIEW 2026-12-11: Conjecture with no proof; the Lean class has no instance and claims no proof.",
+        "reviewed_at": "2026-12-11T19:53:03.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "GradedBaerStarHq.lean:35"
       }
     ],
     "proof-statement-integrity": [
@@ -1035,6 +1055,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "QOU.BraidKnot.GradedBaerStarHq (BraidKnotOctonion/GradedBaerStarHq.lean:35) is a class over [InvolutiveStar Hq] with fields depth : Hq → ℕ, IsProjection : Hq → Prop and proj_selfadjoint : IsProjection p → star p = p; choosing IsProjection := fun _ => False inhabits it. The lean.ref namespace BraidKnotOctonion also does not match QOU.BraidKnot."
+      },
+      {
+        "field_hash": {
+          "md": "9ef6f5eeafa4",
+          "ts": "e6d3a3572c93",
+          "lean": "d80ba4d41304",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/GradedBaerStarHq.lean"
+        },
+        "result": "fail",
+        "notes": "REREVIEW 2026-12-11: class GradedBaerStarHq is trivially inhabited: IsProjection and depth are instance-chosen fields, so IsProjection := fun _ => False makes proj_selfadjoint hold vacuously. Orthogonality, partition of unity, Baer annihilator property and the filtration morphisms of the statement are absent.",
+        "reviewed_at": "2026-12-11T19:53:03.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "GradedBaerStarHq.lean:35"
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1376,6 +1416,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "QOU.BraidKnot.GradedBaerStarHq (BraidKnotOctonion/GradedBaerStarHq.lean:35) is a class over [InvolutiveStar Hq] with fields depth : Hq → ℕ, IsProjection : Hq → Prop and proj_selfadjoint : IsProjection p → star p = p; choosing IsProjection := fun _ => False inhabits it. The lean.ref namespace BraidKnotOctonion also does not match QOU.BraidKnot."
+      },
+      {
+        "field_hash": {
+          "md": "9ef6f5eeafa4",
+          "ts": "e6d3a3572c93",
+          "lean": "d80ba4d41304",
+          "lean_path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/GradedBaerStarHq.lean"
+        },
+        "result": "fail",
+        "notes": "REREVIEW 2026-12-11: Prose conjectures that each G^(n) is a Baer-*-ring, inclusions are Baer-*-morphisms, and an orthogonal complete projection system exists; Lean keeps only 'projections are self-adjoint' over a free predicate. Lean docstring also describes a `noncomputable instance ... sorry` that is commented out, and links conj:graded-baer-star-hq (lower-case) while the label is conj:graded-baer-star-Hq.",
+        "reviewed_at": "2026-12-11T19:53:03.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "GradedBaerStarHq.lean:12"
       }
     ],
     "da-citation-misuse": [

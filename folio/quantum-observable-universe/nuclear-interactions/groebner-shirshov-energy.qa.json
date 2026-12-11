@@ -1354,6 +1354,25 @@
         "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
         "severity": "major",
         "evidence": "Class A: lean.ref groebner-shirshov-energy.lean:171 is a def ('noncomputable def groebner_shirshov_energy (q : ℝ) (coeffs : List ℝ) : ℝ := totalEnergyChange q coeffs'), not a theorem; totalEnergyChange (:89) sums heckeEnergyChange = |coeff|*(q-1/q) >= 0 (:48), contradicting .md item 3 'The sign is not fixed: for |h|(l-1)<2 the step lowers E'. Item 1 is definitional ('| .yangBaxter => 0', :66); item 2 confluence unformalised. Matching theorems exist (heckeStep_energy_change, energyPath_telescopes, trace_hecke_skein_invariance, beta_decay_energy_sub_shortModel) but are not the ref."
+      },
+      {
+        "field_hash": {
+          "md": "5c5c691d722a",
+          "ts": "229a1c7bff6a",
+          "lean": "b210a103238d"
+        },
+        "result": "pass",
+        "notes": "Fix (c)+(b): lean.ref repointed from the def groebner_shirshov_energy (legacy step weight, docstring now says so) to the new theorem groebner_shirshov_energy_spec, which proves item 1 (new nonHecke_rules_preserve_energy: YB, far-comm and Bokut-Shiao rules preserve wordEnergy), item 2 telescoping, item 3 single-step change and the new heckeStep_lowers_energy_of_lt (|h|(l-1)<2 lowers E, matching 'sign not fixed'), item 4 skein invariance, and the short-model beta-decay difference. Confluence is cited (GS main theorem), as the proof says. Proof Parts 1 and 3 now explain the length count and the sign.",
+        "reviewed_at": "2026-12-11T19:32:45.000Z",
+        "reviewed_sha": "39ae054e5133fceb3a492761336016804dea8dae",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "groebner-shirshov-energy.md items 1-4; groebner-shirshov-energy-proof.md Parts 1-4; groebner-shirshov-energy.lean groebner_shirshov_energy_spec; lean-verify exit 0 sorry-free"
       }
     ],
     "proof-rater-strategy-clarity": [

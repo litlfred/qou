@@ -22,7 +22,7 @@ This is the first brick of the link-invariant library that will close
 crossing-minimality (enumerate pure 3-braids of length `≤ 6`, compute each
 bracket, confirm the minimal nontrivial Brunnian closure is the Borromean — the
 "enumerate in Python, assert in Lean" plan; the full enumeration will use
-`native_decide` for speed, documented as such). See
+kernel `decide +kernel`, a few minutes of kernel time). See
 `docs/workplans/2026-06-17-lean-link-invariant-library.md`.
 -/
 
@@ -151,7 +151,7 @@ set_option maxRecDepth 100000 in
     `B₃` being non-abelian). -/
 theorem borromean_link_nontrivial : bracket borromean ≠ bracket unlink3 := by decide
 
-/-! ## Brick 2 — crossing-minimality by enumerate-then-assert (`native_decide`)
+/-! ## Brick 2 — crossing-minimality by enumerate-then-assert (`decide +kernel`)
 
 The last residual of the Brunnian confinement selection: the Borromean is *the*
 **crossing-minimal** nontrivial Brunnian 3-braid. Realising the author's
@@ -177,13 +177,16 @@ Two decidable invariants combine:
   makes this lower bound *safer* (it under-counts nontrivial links, never over-
   counts, so `nontrivialBrunnian w = false` is never a false negative).
 
-`native_decide` is required (not kernel `decide`): ~1365 words × a Laurent-
-polynomial bracket each is far beyond kernel reduction (brick 1's single bracket
-took ~45 s). `native_decide` compiles the decision procedure, adding the axioms
-`Lean.ofReduceBool` + `Lean.trustCompiler` — trusting the Lean compiler, the same
-trust class as the Python enumeration oracle
-([`b3_brunnian_minimality_enumeration.py`](../../../../../computations/probes/b3_brunnian_minimality_enumeration.py));
-the two verdicts agree (minimal `= 6`), which is the audit. -/
+The enumeration is checked by kernel reduction (`decide +kernel`, no
+`native_decide`, no compiler trust); it agrees with the Python
+enumeration oracle
+([`b3_brunnian_minimality_enumeration.py`](../../../../../computations/probes/b3_brunnian_minimality_enumeration.py)).
+
+The Jones test certifies nontriviality only in one direction (a link with the
+unlink's Jones polynomial need not be trivial). The minimality argument therefore
+does not rest on it: `pure_brunnian_below6_freely_trivial` shows that every pure
+word of length `< 6` passing the Brunnian test freely reduces to the empty word,
+so it is the trivial braid and closes to the 3-unlink. -/
 
 /-- Underlying strand permutation of a 3-braid word (each position holds a
     strand; `σ₁` swaps positions 0,1; `σ₂` swaps positions 1,2). The closure has
@@ -247,9 +250,8 @@ def wordsBelow6 : List (List (Nat × Bool)) := (List.range 6).flatMap allWords
 
 set_option maxRecDepth 10000 in
 /-- **Crossing-minimality of the Borromean confinement operator** (machine-
-    checked by `native_decide`; axioms `Lean.ofReduceBool` + `Lean.trustCompiler`,
-    i.e. trusting the Lean compiler — cross-checked against the Python enumeration
-    oracle, both yielding minimal crossing number `= 6`). Among 3-braid closures
+    checked by kernel reduction, `decide +kernel` — cross-checked against the Python
+    enumeration oracle, both yielding minimal crossing number `= 6`). Among 3-braid closures
     (the framework's 3-quark setting):
 
     1. the Borromean braid `(σ₁σ₂⁻¹)³` is pure, Brunnian and nontrivial (a valid
@@ -268,7 +270,43 @@ theorem borromean_crossing_minimal :
     nontrivialBrunnian borromean = true ∧
     borromean.length = 6 ∧
     wordsBelow6.all (fun w => !nontrivialBrunnian w) = true := by
-  native_decide
+  decide +kernel
+
+/-- Free reduction of a braid word: cancel adjacent `σᵢ^{±1} σᵢ^{∓1}` pairs (stack form). -/
+def freeReduce (w : List (Nat × Bool)) : List (Nat × Bool) :=
+  (w.foldl (fun (st : List (Nat × Bool)) g =>
+      match st with
+      | h :: t => if h.1 == g.1 && h.2 != g.2 then t else g :: h :: t
+      | [] => [g]) []).reverse
+
+set_option maxRecDepth 10000 in
+/-- **Every pure Brunnian 3-braid word of length `< 6` is the trivial braid.** For each
+    word of length `< 6` whose closure has three components (`isPure`) and whose three
+    2-sublinks have exponent sum `0` (`brunnian`), cancelling adjacent inverse letters
+    leaves the empty word. So the braid is the identity of `B₃` and its closure is the
+    3-component unlink: no braid word of length `< 6` closes to a nontrivial Brunnian
+    3-link. Checked by kernel reduction over all `1365` words. -/
+theorem pure_brunnian_below6_freely_trivial :
+    wordsBelow6.all (fun w => !(isPure w && brunnian w) || (freeReduce w).isEmpty) = true := by
+  decide +kernel
+
+/-- **`prop:confinement-operator-selection` at `n = 3` (resolving declaration).** Among
+    3-braid closures, the Borromean braid `(σ₁σ₂⁻¹)³` is selected by crossing-minimal
+    Brunnian nontriviality:
+    1. it is pure (three components), Brunnian (every 2-sublink has exponent sum `0`,
+       i.e. is the unlink, since `B₂ ≅ ℤ`) and nontrivial (its Jones invariant differs
+       from the 3-unlink's), with `6` crossings;
+    2. every braid word with fewer than `6` crossings whose closure is a pure Brunnian
+       3-link freely reduces to the empty word, so it is the trivial braid and closes to
+       the unlink; in particular none is nontrivial Brunnian.
+    Both by kernel evaluation (`decide +kernel`). That the Jones polynomial is an isotopy
+    invariant (so differing from the unlink's certifies nontriviality) is Kauffman's
+    theorem, cited. -/
+theorem borromean_confinement_selection :
+    (nontrivialBrunnian borromean = true ∧ borromean.length = 6 ∧
+      wordsBelow6.all (fun w => !nontrivialBrunnian w) = true) ∧
+    wordsBelow6.all (fun w => !(isPure w && brunnian w) || (freeReduce w).isEmpty) = true :=
+  ⟨borromean_crossing_minimal, pure_brunnian_below6_freely_trivial⟩
 
 /-! ## Library validation + reuse — the figure-eight knot `4₁`
 

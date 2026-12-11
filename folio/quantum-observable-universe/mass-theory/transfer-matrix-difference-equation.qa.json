@@ -39,6 +39,70 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "folio/quantum-observable-universe/lean/QOU/StandardModel/TransferMatrixLie.lean:272"
+      },
+      {
+        "field_hash": {
+          "md": "321a75e7b9b9",
+          "ts": "b46f8756ef51",
+          "lean": "2813beb0211f",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/StandardModel/TransferMatrixLie.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Inline proof (T^2 relation from sigma^2 = h sigma + 1; recurrence by multiplying by T^n; character values c s + d are roots; for h = q - q^-1 sum and product of cq+d, d-cq^-1) matches transfer_sq, transfer_pow_recurrence, transfer_char_value, transfer_char_root, transfer_char_roots, bundled in transfer_matrix_difference_equation. The trailing a_n closed form after the QED is not formalised (minor).",
+        "reviewed_at": "2026-12-11T19:53:01.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "TransferMatrixLie.lean:272"
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "321a75e7b9b9",
+          "ts": "b46f8756ef51",
+          "lean": "2813beb0211f",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/StandardModel/TransferMatrixLie.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Any commutative ring, any R-algebra, hypothesis H used; no measured value; ring-first. Bundle gives sum/product of the two roots, which is what the prose argues.",
+        "reviewed_at": "2026-12-11T19:53:01.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "TransferMatrixLie.lean:272"
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "321a75e7b9b9",
+          "ts": "b46f8756ef51",
+          "lean": "2813beb0211f",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/StandardModel/TransferMatrixLie.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Strongest case: 'the characteristic roots are cq+d and d-cq^-1' over a general commutative ring (with zero divisors a monic quadratic can have other roots); Lean proves the factorisation data (sum/product), which is the correct reading. Minor.",
+        "reviewed_at": "2026-12-11T19:53:01.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "TransferMatrixLie.lean:290"
       }
     ]
   },

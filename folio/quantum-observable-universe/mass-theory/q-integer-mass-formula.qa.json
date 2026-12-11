@@ -69,6 +69,25 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "Statement: BW coefficients are q-integer products at q_0 (Volume 2[2]_q[7]_q m_e ~ 15.67 MeV, etc.), 'Binding energies are predicted without empirical inputs'. Lean class QIntegerMassFormula (mass-theory/q-integer-mass-formula.lean:150) has free f_magic, tolerance <= 1/100 and fits_AME : forall q m_e Z N (B_AME : R), exists delta, |delta| <= tolerance /\\ B_AME = (1+delta) * binding_energy_bw ...; quantifying over every real B_AME makes it unsatisfiable, as the .ts caveat records ('C5.not_inhabited ... proves ... uninhabitable'). fits_AME_conditional is ':= inst.fits_AME q m_e Z N B_AME'. The file's own comment says it is not compiled by lake and that the coefficients 'were chosen against the measured table and are NOT derived'."
+      },
+      {
+        "field_hash": {
+          "md": "d1237771cc3c",
+          "ts": "b41c413327f1",
+          "lean": "4e38dad52fc2"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Conjecture; the prose says only the four coefficient relations are proved with q, m_e symbolic and [2]_q a unit, which is exactly q_integer_mass_formula (asym_volume_relation, pairing_volume_cross_relation, shell_eq_cube_q2_mul_exchange, exchange_coulomb_relation). The BW identification is not claimed proved.",
+        "reviewed_at": "2026-12-11T19:53:00.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "q-integer-mass-formula.lean:61"
       }
     ],
     "milnor-amalgamated-flow": [
@@ -122,6 +141,25 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "class QIntegerMassFormula (q-integer-mass-formula.lean:150) has fits_AME : ∀ q m_e Z N (B_AME : ℝ), ∃ δ, |δ| ≤ tolerance ∧ B_AME = (1+δ) * binding_energy_bw ..., which with tolerance ≤ 1/100 is false for any B_AME far from the formula, so the class is uninhabitable and fits_AME_conditional (:186) is a projection of it; the .md claim that the BW coefficients are q-integer products is only built into the defs lambda_V etc. The .ts ref QOU.Confinement.QIntegerMassFormula does not match the file namespace QOU.Interactions."
+      },
+      {
+        "field_hash": {
+          "md": "d1237771cc3c",
+          "ts": "b41c413327f1",
+          "lean": "4e38dad52fc2"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: No measured value; the old fits_AME class is retired. Relations are non-trivial ring identities with hq2 used for items 3,4.",
+        "reviewed_at": "2026-12-11T19:53:00.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "q-integer-mass-formula.lean:61"
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -519,6 +557,25 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "Strongest objection: L(B) states a different and unsatisfiable claim. It survives: fits_AME (q-integer-mass-formula.lean:~180) quantifies over all real B_AME and all q, m_e, so no instance exists, while the .md claim (coefficients are [n]_q products at q_0; binding energies predicted without empirical inputs) is not a proposition in the Lean at all; the coefficients are simply defined that way (lambda_V :34 etc.)."
+      },
+      {
+        "field_hash": {
+          "md": "d1237771cc3c",
+          "ts": "b41c413327f1",
+          "lean": "4e38dad52fc2"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: q_int in QOU/Core/QIntegerMassFormulaCoefficients.lean:26 is (q^n - q^-n)*Ring.inverse(q - q^-1), so at q = +-1 Lean's [n]_q is 0, not n (paper [2]_1 = 2), and lambda_C, lambda_ex use Ring.inverse: not the Laurent-polynomial quantum integer and against the ring-first/no-fractions rule (qou-lean-rules 7c). Relations 1-2 are then trivially 0=0 at q=1, where the prose's 'classical' reading lives.",
+        "reviewed_at": "2026-12-11T19:53:00.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QIntegerMassFormulaCoefficients.lean:26"
       }
     ],
     "da-citation-misuse": [

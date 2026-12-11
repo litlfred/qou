@@ -1298,6 +1298,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/PhiQConvergence/QuantumDilogMultipliable.lean:107"
+      },
+      {
+        "field_hash": {
+          "md": "17af59bb9bb2",
+          "ts": "3d1dab07d056",
+          "lean": "e90c7af905fe",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/PhiQConvergence/QuantumDilogMultipliable.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Proof steps (factor bound 1-a_k >= 1-|z|/q, deviation g_k summable by comparison, one-plus-summable multipliability, positivity via exp of summable logs) match quantumDilog_deviation_summable, quantumDilog_multipliable, quantumDilog_factor_pos, quantumDilog_converges_pos. Only difference: prose uses |log(1+g)| <= 2|g|, Lean uses Real.summable_log_one_add_of_summable (same fact, class A).",
+        "reviewed_at": "2026-12-11T19:53:00.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QuantumDilogMultipliable.lean:107"
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1387,6 +1407,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "quantumDilog_multipliable (lean/QOU/Transcendental/MassTheory/PhiQConvergence/QuantumDilogMultipliable.lean:25) proves Multipliable (fun k => (1 - q^(-(k+1)) z)⁻¹) for 1 < q, |z| < q, matching the .md hypotheses and product. The .md also asserts the product converges to a non-zero real; Mathlib's Multipliable does not include that, and no tprod ≠ 0 lemma is stated (the docstring asserts it only in prose)."
+      },
+      {
+        "field_hash": {
+          "md": "17af59bb9bb2",
+          "ts": "3d1dab07d056",
+          "lean": "e90c7af905fe",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/PhiQConvergence/QuantumDilogMultipliable.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Statement matches: 1<q, |z|<q, Multipliable and tprod > 0 for prod (1 - q^-(k+1) z)^-1. No measured value; archimedean analysis lives in the Transcendental tree as required.",
+        "reviewed_at": "2026-12-11T19:53:00.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QuantumDilogMultipliable.lean:107"
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1926,6 +1966,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "Strongest objection: Mathlib Multipliable admits a zero limit, so L(B) is weaker than 'converges to a well-defined, non-zero real number'. Partly rebutted: the proof at QuantumDilogMultipliable.lean:25-82 bounds each factor's denominator below by c = 1 - |z|/q > 0 and gets summability of the deviations, which does imply a nonzero limit mathematically, but that conclusion is not stated in Lean."
+      },
+      {
+        "field_hash": {
+          "md": "17af59bb9bb2",
+          "ts": "3d1dab07d056",
+          "lean": "e90c7af905fe",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/PhiQConvergence/QuantumDilogMultipliable.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Strongest case: the scope note quotes Phi_q(0.989) ~ 6.7e5, which no Lean checks; it is outside the proof and labelled a note. No divergence in the proved claim.",
+        "reviewed_at": "2026-12-11T19:53:00.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "QuantumDilogMultipliable.lean:107"
       }
     ],
     "milnor-amalgamated-flow": [

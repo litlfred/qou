@@ -1252,6 +1252,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "folio/quantum-observable-universe/mass-theory/y-lambda-recipe-from-partition.lean:371"
+      },
+      {
+        "field_hash": {
+          "md": "4d2ef93e6612",
+          "ts": "7347469a46b9",
+          "lean": "3fb6996f160c",
+          "lean_path": "folio/quantum-observable-universe/mass-theory/y-lambda-recipe-from-partition.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: The second proof paragraph ('the same identity from Wenzl's closed form ... rests on Wenzl's identification, cited, and Z_n != 0') is exactly wedderburn_trace_identity_of_wenzl = WenzlRecipeSpec rewrite + plancherel_via_recipe (Z_n/Z_n). The first paragraph (tr_M = sum y_lambda chi^lambda) is a cited argument, not claimed formalised.",
+        "reviewed_at": "2026-12-11T19:53:01.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "y-lambda-recipe-from-partition.lean:371"
       }
     ],
     "proof-statement-integrity": [
@@ -1287,6 +1307,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "plancherel_via_recipe (lean/QOU/BraidsAndKnots/PlancherelViaRecipe.lean:96) concludes exists i, d i * y i != 0 from the class field normalization : sum d i * y i = 1, i.e. the .md identity is assumed, not stated as a conclusion; the authorNotes caveat discloses this and the result is cited to Wenzl Thm 3.4."
+      },
+      {
+        "field_hash": {
+          "md": "4d2ef93e6612",
+          "ts": "7347469a46b9",
+          "lean": "3fb6996f160c",
+          "lean_path": "folio/quantum-observable-universe/mass-theory/y-lambda-recipe-from-partition.lean"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: JonesMarkovCoefficient in this file is an `opaque` (line 288), so WenzlRecipeSpec (no instance) can never be discharged and is a free cited axiom; the proved content reduces to sum d_lambda s_lambda / Z_n = 1. The statement's hypotheses (char 0, [k]_q != 0 for 2<=k<=n) are replaced by hZ : Z_n != 0, which is not derived from them although the same file proves Z_n = (1+q^2)^n. A different JonesMarkovCoefficient (= wenzlClosedForm) exists in QOU/BraidsAndKnots/MarkovTrace.lean:85.",
+        "reviewed_at": "2026-12-11T19:53:01.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "y-lambda-recipe-from-partition.lean:288"
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1712,6 +1752,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "plancherel_via_recipe (lean/QOU/BraidsAndKnots/PlancherelViaRecipe.lean:96) concludes exists i, d i * y i != 0 from the class field normalization : sum d i * y i = 1, i.e. the .md identity is assumed, not stated as a conclusion; the authorNotes caveat discloses this and the result is cited to Wenzl Thm 3.4."
+      },
+      {
+        "field_hash": {
+          "md": "4d2ef93e6612",
+          "ts": "7347469a46b9",
+          "lean": "3fb6996f160c",
+          "lean_path": "folio/quantum-observable-universe/mass-theory/y-lambda-recipe-from-partition.lean"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: Statement assumes [k]_q != 0 and char 0; Lean assumes Z_n(q) != 0 and the Wenzl class over an opaque y_lambda. The Lean thus never touches a Markov trace; the identity is the recipe's normalisation. Prose is candid about the route, but the stated hypotheses and the Lean hypotheses differ.",
+        "reviewed_at": "2026-12-11T19:53:01.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "y-lambda-recipe-from-partition.lean:371"
       }
     ],
     "da-citation-misuse": [

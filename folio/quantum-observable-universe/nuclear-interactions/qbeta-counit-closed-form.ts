@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:qbeta-counit-closed-form",
   proofs: ["prf:qbeta-counit-closed-form"],
   lean: {
-    ref: "qou:QOU.Interactions.QBetaEnergyScale.Qbeta_closed",
+    ref: "qou:QOU.Interactions.QBetaEnergyScale.Qbeta_closed_of_typed_crossings",
     validation: "not_checked",
   },
   title:
@@ -22,6 +22,7 @@ export default proposition({
     "lean-verified",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-11", body: "lean.ref repointed from Qbeta_closed (which took ε(Δ) as the closed-form value epsNPq) to Qbeta_closed_of_typed_crossings, which builds NF(p) = σ₀(σ₁ − h/2) and NF(n) = (σ₀ − h/2)(σ₁ − h) in the normal-form basis (linProd, nfProton, nfNeutron), computes Δ = NF(n) − NF(p) (nfDelta_eq), its coordinate sum h²/2 − h (coordSum_nfDelta) and its value in q (coordSum_nfDelta_eq_epsNPq), then multiplies by 𝔈₀ (Qbeta_closed). Lean docstrings no longer call ε a Frobenius counit. Open: the measured-Q percentages in the scope section of the statement block (owner call)." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): Formalized as `QOU.QBeta.CounitSigmaOne.h_eq_zero_of_image_one`." },
     {
       kind: "note",

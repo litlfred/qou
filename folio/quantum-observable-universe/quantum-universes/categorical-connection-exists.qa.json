@@ -1332,6 +1332,25 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "folio/quantum-observable-universe/quantum-universes/categorical-connection-exists.lean:71-87"
+      },
+      {
+        "field_hash": {
+          "md": "a05721bed311",
+          "ts": "db616b1430fc",
+          "lean": "4f7f281968d6"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Items 1-3 of the proof (Leibniz, universality via the descended map with uniqueness from spanning, span of dA) correspond to the three conjuncts of CategoricalConnection.exists_kaehler_universal (Derivation.leibniz, liftKaehlerDifferential + liftKaehlerDifferential_unique, span_range_derivation). The prose's I/I^2 construction is the content of the Mathlib lemmas used.",
+        "reviewed_at": "2026-12-11T19:53:03.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "categorical-connection-exists.lean:78"
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1420,6 +1439,25 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "QOU.CategoricalConnection.exists_kaehler (categorical-connection-exists.lean:51) takes [CommRing A] [Algebra R A] and proves ∃ c : Derivation R A Ω[A⁄R], ∀ a b, c(a*b) = a • c b + b • c a. The .md states that every quantum universe (C, A, τ) admits ∇ : A → Ω¹(A) with the Leibniz rule."
+      },
+      {
+        "field_hash": {
+          "md": "a05721bed311",
+          "ts": "db616b1430fc",
+          "lean": "4f7f281968d6"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Statement matches the commutative-model statement exactly; universality makes it non-vacuous (excludes the zero derivation, as the prose notes). No measured value; ring-first.",
+        "reviewed_at": "2026-12-11T19:53:03.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "categorical-connection-exists.lean:78"
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1759,6 +1797,25 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "QOU.CategoricalConnection.exists_kaehler (categorical-connection-exists.lean:51) takes [CommRing A] [Algebra R A] and proves ∃ c : Derivation R A Ω[A⁄R], ∀ a b, c(a*b) = a • c b + b • c a. The .md states that every quantum universe (C, A, τ) admits ∇ : A → Ω¹(A) with the Leibniz rule."
+      },
+      {
+        "field_hash": {
+          "md": "a05721bed311",
+          "ts": "db616b1430fc",
+          "lean": "4f7f281968d6"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Strongest case: the label promises existence of a categorical connection, but both prose and Lean restrict to the commutative module model; the braided case is a separate conjecture. The vacuous CategoricalConnection.exists stays in the file, documented as superseded.",
+        "reviewed_at": "2026-12-11T19:53:03.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "categorical-connection-exists.lean:43"
       }
     ],
     "da-citation-misuse": [

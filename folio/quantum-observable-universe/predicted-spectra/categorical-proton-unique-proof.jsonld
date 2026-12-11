@@ -17,7 +17,8 @@
     "papers/quantum-observable-universe/blocks/prop-categorical-proton-unique",
     "papers/quantum-observable-universe/blocks/def-categorical-proton",
     "papers/quantum-observable-universe/blocks/prop-hadron-unique",
-    "papers/quantum-observable-universe/blocks/def-hecke-normal-form"
+    "papers/quantum-observable-universe/blocks/def-hecke-normal-form",
+    "papers/quantum-observable-universe/blocks/prop-categorical-proton-exists"
   ],
   "text": "categorical-proton-unique-proof.md",
   "provenance": "authored"

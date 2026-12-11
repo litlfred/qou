@@ -18,9 +18,9 @@ LaTeX label: `prop:aether-radial-coordinate`
 
 - [leitner2026] §1-quantum-observable-universe/aether-radial-coordinate
 
-**Ground ring**: `ℝ` (archimedean realisation).
-Evaluates formal results at q₀ ≈ 1.1098 for comparison with
-experimental data. NOT part of the formal proof chain.
+**Ground ring**: `ℝ` (archimedean realisation). NOT part of the formal
+proof chain; the block's claim is proved in
+`QOU/Transcendental/Core/AetherRadialChart.lean` (`QOU.aether_radial_chart`).
 See `GroundRingAnnotations.lean`.
 -/
 

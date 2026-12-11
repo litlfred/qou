@@ -1495,6 +1495,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/LinearJSJVolume.lean:77-88 (AtomicJSJDecomposition), 91-93 (JSJ_volume_additivity)"
+      },
+      {
+        "field_hash": {
+          "md": "e97cb65bbad0",
+          "ts": "544cdd466443",
+          "lean": "53effbd249ed",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/LinearJSJVolume.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Narrative induction (empty word = unknot = 0; one block = B_3 = 8[i]; each block via one crossing adds a connected summand and 8[i]) is vol_chainWord / vol_pureAtomWord from the JSJVolumeClass fields unknot, borromean, connectedSum; domain restriction matches atomWord_mixed; Bloch-group membership matches borromeanClass_mem_blochGroup.",
+        "reviewed_at": "2026-12-11T19:53:18.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/LinearJSJVolume.lean:199"
       }
     ],
     "proof-statement-integrity": [
@@ -1537,6 +1557,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/LinearJSJVolume.lean:13,21,28-29 (opaque), 87-93"
+      },
+      {
+        "field_hash": {
+          "md": "e97cb65bbad0",
+          "ts": "544cdd466443",
+          "lean": "53effbd249ed",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/LinearJSJVolume.lean"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: JSJ_volume_additivity is a theorem about an arbitrary vol satisfying the hypothesis structure JSJVolumeClass, whose connectedSum field asserts the exact per-step additivity in PreBloch F that the induction consumes; the cited results (Thurston/Gromov/Soma) are about real volume / Gromov norm, so the Bloch-class form of the field is stronger than what is cited. Also a kind:conjecture block whose Lean proves its displayed law (conditionally).",
+        "reviewed_at": "2026-12-11T19:53:18.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/LinearJSJVolume.lean:199"
       }
     ],
     "da-lean-narrative-divergence": [
@@ -1579,6 +1619,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/LinearJSJVolume.lean:77-88; jsj-decomposition-linearity.ts:39 audit note"
+      },
+      {
+        "field_hash": {
+          "md": "e97cb65bbad0",
+          "ts": "544cdd466443",
+          "lean": "53effbd249ed",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/LinearJSJVolume.lean"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: Strongest case: nothing ties vol to the exterior of the closure of the word, so the theorem holds for any additive bookkeeping function; and the block is labelled conj: while narrative and Lean present a conditional theorem. Kind/label is an owner decision (authorNote 2026-12-11 already flags it).",
+        "reviewed_at": "2026-12-11T19:53:18.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/LinearJSJVolume.lean:199"
       }
     ]
   },

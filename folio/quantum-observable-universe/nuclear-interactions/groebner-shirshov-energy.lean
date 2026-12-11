@@ -43,7 +43,9 @@ inductive DivisionStepType
   | yangBaxter  -- σ_iσ_{i+1}σ_i → σ_{i+1}σ_iσ_{i+1} (energy-preserving)
   | farComm     -- σ_iσ_j → σ_jσ_i, |i-j|≥2 (energy-preserving)
 
-/-- Magnitude of the Hecke crossing-asymmetry step scale: `|coeff| * (q - 1/q)`. -/
+/-- Hecke crossing-asymmetry step weight `|coeff| * (q - 1/q)`. This is a bookkeeping weight
+    for the list-based step model below, not the word-length change of a Hecke step; that change
+    is `heckeStep_energy_change`, whose sign is not fixed. -/
 -- Ref: [leitner2026] §6/groebner-shirshov-energy
 noncomputable def heckeEnergyChange (q : ℝ) (coeff : ℝ) : ℝ :=
   |coeff| * (q - 1 / q)
@@ -166,7 +168,8 @@ theorem beta_decay_energy_eq_shortModel_at_h_zero :
   simp at this
   linarith
 
-/-- Top-level alias matching the manifest declaration `lean.ref`. -/
+/-- Total step weight of a list of Hecke step coefficients (legacy alias of
+    `totalEnergyChange`). The block's statement is `groebner_shirshov_energy_spec`. -/
 -- Ref: [leitner2026] §6/groebner-shirshov-energy
 noncomputable def groebner_shirshov_energy (q : ℝ) (coeffs : List ℝ) : ℝ :=
   totalEnergyChange q coeffs
@@ -235,6 +238,49 @@ theorem heckeStep_can_lower_energy :
   norm_num at this
   linarith
 
+/-- **Sign of a Hecke step.** On an isolated monomial `c · u σᵢσᵢ v` with `c ≠ 0` and length `ℓ`,
+    if `|h| (ℓ − 1) < 2` the Hecke step strictly lowers `wordEnergy`. -/
+theorem heckeStep_lowers_energy_of_lt (u v : List ℕ) (i : ℕ) (c h : ℝ) (hc : c ≠ 0)
+    (hsmall : |h| * (((u ++ [i, i] ++ v).length : ℝ) - 1) < 2) :
+    wordEnergy (Finsupp.single (u ++ [i] ++ v) (c * h) + Finsupp.single (u ++ v) c)
+      < wordEnergy (Finsupp.single (u ++ [i, i] ++ v) c) := by
+  have hchg := heckeStep_energy_change u v i c h
+  have hpos : 0 < |c| := abs_pos.mpr hc
+  have hneg : |c| * (|h| * (((u ++ [i, i] ++ v).length : ℝ) - 1) - 2) < 0 :=
+    mul_neg_of_pos_of_neg hpos (by linarith)
+  linarith
+
+/-! ## Length-preserving rules leave `wordEnergy` unchanged -/
+
+/-- Replacing the word of a monomial by a word of the same length leaves `wordEnergy` unchanged. -/
+theorem wordEnergy_single_eq_of_length_eq (w w' : List ℕ) (c : ℝ) (hlen : w'.length = w.length) :
+    wordEnergy (Finsupp.single w' c) = wordEnergy (Finsupp.single w c) := by
+  rw [wordEnergy_single, wordEnergy_single, hlen]
+
+/-- The descending run `σᵢ σᵢ₋₁ ⋯ σⱼ` as a list of generator indices. -/
+def descRun (i j : ℕ) : List ℕ := (List.range (i - j + 1)).map (fun k => i - k)
+
+/-- Left side `σᵢ σᵢ₋₁ ⋯ σⱼ σᵢ` of the Bokut–Shiao rule. -/
+def bokutShiaoLHS (i j : ℕ) : List ℕ := descRun i j ++ [i]
+
+/-- Right side `σᵢ₋₁ σᵢ σᵢ₋₁ ⋯ σⱼ` of the Bokut–Shiao rule. -/
+def bokutShiaoRHS (i j : ℕ) : List ℕ := (i - 1) :: descRun i j
+
+/-- **Item 1.** Yang–Baxter, far commutativity and every Bokut–Shiao rule replace a subword by
+    one of equal length with coefficient `1`, so on a monomial `c · u w v` they leave
+    `wordEnergy` unchanged. -/
+theorem nonHecke_rules_preserve_energy (u v : List ℕ) (c : ℝ) :
+    (∀ i : ℕ, wordEnergy (Finsupp.single (u ++ [i + 1, i, i + 1] ++ v) c)
+        = wordEnergy (Finsupp.single (u ++ [i, i + 1, i] ++ v) c)) ∧
+    (∀ i j : ℕ, wordEnergy (Finsupp.single (u ++ [j, i] ++ v) c)
+        = wordEnergy (Finsupp.single (u ++ [i, j] ++ v) c)) ∧
+    (∀ i j : ℕ, wordEnergy (Finsupp.single (u ++ bokutShiaoRHS i j ++ v) c)
+        = wordEnergy (Finsupp.single (u ++ bokutShiaoLHS i j ++ v) c)) := by
+  refine ⟨fun i => ?_, fun i j => ?_, fun i j => ?_⟩ <;>
+    apply wordEnergy_single_eq_of_length_eq <;>
+    simp [bokutShiaoRHS, bokutShiaoLHS]
+  omega
+
 /-! ## Generic `[CommRing R]` Hecke Skein Trace Invariance (`tr_M` Well-Definedness on `H_n(R, q)`) -/
 
 /-- **Hecke Skein Trace Invariance (`[CommRing R]`):**
@@ -268,5 +314,43 @@ theorem hecke_markov_braid_word_invariance {R M : Type*} [CommRing R] [AddCommGr
     rw [trace_hecke_skein_invariance τ h w_s₁sq_s₂ s₁₂ s₂ hs₁sq_s₂, hs₁₂, hs₂]
     ring
   exact ⟨h1, h2, hcyc.trans h2⟩
+
+/-- **`thm:groebner-shirshov-energy`, items 1–4 and the short-model β-decay remark**
+    (resolving declaration):
+    1. non-Hecke rules (Yang–Baxter, far commutativity, Bokut–Shiao) leave `wordEnergy` unchanged;
+    2. along any path the step changes telescope to the end-point difference;
+    3. an isolated Hecke step changes `wordEnergy` by `|c| (|h| (ℓ − 1) − 2)`, and lowers it when
+       `|h| (ℓ − 1) < 2`;
+    4. a linear trace respecting the Hecke skein relation is invariant under it;
+    and `E(p) − E(n) = −|h|` in the short typed-crossing model.
+    Confluence of the completed rewriting system (so that every path from `ξ₀` ends at the same
+    normal form) is the Gröbner–Shirshov / diamond-lemma theorem, cited, not proved here. -/
+theorem groebner_shirshov_energy_spec :
+    (∀ (u v : List ℕ) (c : ℝ),
+      (∀ i : ℕ, wordEnergy (Finsupp.single (u ++ [i + 1, i, i + 1] ++ v) c)
+          = wordEnergy (Finsupp.single (u ++ [i, i + 1, i] ++ v) c)) ∧
+      (∀ i j : ℕ, wordEnergy (Finsupp.single (u ++ [j, i] ++ v) c)
+          = wordEnergy (Finsupp.single (u ++ [i, j] ++ v) c)) ∧
+      (∀ i j : ℕ, wordEnergy (Finsupp.single (u ++ bokutShiaoRHS i j ++ v) c)
+          = wordEnergy (Finsupp.single (u ++ bokutShiaoLHS i j ++ v) c))) ∧
+    (∀ (x : List ℕ →₀ ℝ) (path : List (List ℕ →₀ ℝ)),
+      (((x :: path).zip path).map fun p => wordEnergy p.2 - wordEnergy p.1).sum
+        = wordEnergy ((x :: path).getLast (List.cons_ne_nil _ _)) - wordEnergy x) ∧
+    (∀ (u v : List ℕ) (i : ℕ) (c h : ℝ),
+      wordEnergy (Finsupp.single (u ++ [i] ++ v) (c * h) + Finsupp.single (u ++ v) c)
+        - wordEnergy (Finsupp.single (u ++ [i, i] ++ v) c)
+        = |c| * (|h| * ((u ++ [i, i] ++ v).length - 1) - 2)) ∧
+    (∀ (u v : List ℕ) (i : ℕ) (c h : ℝ), c ≠ 0 →
+      |h| * (((u ++ [i, i] ++ v).length : ℝ) - 1) < 2 →
+      wordEnergy (Finsupp.single (u ++ [i] ++ v) (c * h) + Finsupp.single (u ++ v) c)
+        < wordEnergy (Finsupp.single (u ++ [i, i] ++ v) c)) ∧
+    (∀ {R M : Type} [CommRing R] [AddCommGroup M] [Module R M]
+      (τ : M →ₗ[R] R) (h : R) (w_sq w_lin w_id : M),
+      w_sq = h • w_lin + w_id → τ w_sq = h * τ w_lin + τ w_id) ∧
+    (∀ h : ℝ, s3Energy (shortProton h) - s3Energy (shortNeutron h) = -|h|) :=
+  ⟨nonHecke_rules_preserve_energy, energyPath_telescopes, heckeStep_energy_change,
+    heckeStep_lowers_energy_of_lt,
+    fun τ h w_sq w_lin w_id hs => trace_hecke_skein_invariance τ h w_sq w_lin w_id hs,
+    beta_decay_energy_sub_shortModel⟩
 
 end QOU.MassTheory.Archimedean

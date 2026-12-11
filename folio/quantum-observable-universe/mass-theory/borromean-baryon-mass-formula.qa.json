@@ -1157,6 +1157,25 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "Strongest case: with skeinContribution ≡ 0, baryonMassOverMe cannot express the orientation dependence that the .md puts 'entirely on the Skein term S(B)', and MassFormula is an empty record. The .md has no proof section to anchor a rebuttal, and the empirical_target_* defaults (measured-derived) contradict the rule that measured values stay out of formal statements."
+      },
+      {
+        "field_hash": {
+          "md": "828fcafc46ec",
+          "ts": "4389e4e4ddb7",
+          "lean": "2779d1b4cfe0"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: Strongest case: S(B), the Skein contribution of the orientation partition, is a free function in the Lean, and 'c depends only on B_3 and q' is encoded only as constancy over the baryon type; so the predicate is never instantiated at the paper's S and the conjecture's specific content (which S) is outside Lean. Mechanical: name/define S or state the conjecture for the paper's S once defined.",
+        "reviewed_at": "2026-12-11T19:53:19.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/mass-theory/borromean-baryon-mass-formula.lean:48"
       }
     ],
     "da-reproducibility": [
@@ -1671,6 +1690,25 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "The .md conjectures 𝔪(B) = 𝔪_{B₃}(q₀) + m_e · S(B) for every Borromean baryon, with the orientation dependence entirely in the Skein term. The .ts ref QOU.Borromean.MassFormula resolves to borromean-baryon-mass-formula.lean:140 class MassFormula with free proton_mass_over_me, neutron_mass_over_me, qbeta_residual, whose docstring says the class 'asserts no relation between them, so it carries no mathematical claim yet'. skeinContribution (line 81) is 'match k with | 0 => 0 | 1 => 0 -- placeholder | 2 => 0 -- placeholder | _ => 0', and mass_formula_shape (line 104) is rfl. BorromeanCommonScale (line 59) has fields 'empirical_target_proton : ℝ := 2.4599527869' and 'empirical_target_neutron : ℝ := 2.4633436333', measured-derived values in a Lean carrier. The .md has no proof and the Lean states nothing of the claim."
+      },
+      {
+        "field_hash": {
+          "md": "828fcafc46ec",
+          "ts": "4389e4e4ddb7",
+          "lean": "2779d1b4cfe0"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: No proof block (conjecture). The two consequences the md says are proved with symbols (mass difference = m_e (S(B)-S(B')); conjecture iff remainder constant) are mass_difference_of_massFormula and massFormula_iff exactly.",
+        "reviewed_at": "2026-12-11T19:53:19.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/mass-theory/borromean-baryon-mass-formula.lean:48"
       }
     ],
     "milnor-amalgamated-flow": [
@@ -1724,6 +1762,25 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "The .ts ref QOU.Borromean.MassFormula (borromean-baryon-mass-formula.lean:~140) has free fields proton_mass_over_me, neutron_mass_over_me, qbeta_residual and its docstring says it 'asserts no relation between them, so it carries no mathematical claim yet'. skeinContribution k is 0 for every k ('-- placeholder'), mass_formula_shape is proved by rfl, and BorromeanCommonScale has 'empirical_target_proton : ℝ := 2.4599527869' and 'empirical_target_neutron : ℝ := 2.4633436333'. The .md's 𝔪(B) = 𝔪_{B3}(q0) + m_e·S(B) for every Borromean baryon is not stated."
+      },
+      {
+        "field_hash": {
+          "md": "828fcafc46ec",
+          "ts": "4389e4e4ddb7",
+          "lean": "2779d1b4cfe0"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: MassFormula is a non-vacuous existential predicate (can fail for given mass, S, m_e), ring-first, no measured values; the retired CODATA-fitted class is gone. Lean does not prove the conjecture, consistent with kind.",
+        "reviewed_at": "2026-12-11T19:53:19.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/mass-theory/borromean-baryon-mass-formula.lean:48"
       }
     ],
     "proof-no-self-assuming-projection": [

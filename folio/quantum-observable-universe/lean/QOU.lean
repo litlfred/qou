@@ -1649,6 +1649,7 @@ import QOU.MassTheory.DeuteronNaiveZMagnitude
 import QOU.MassTheory.DiagonalInsertionExpansionCommRing
 import QOU.MassTheory.DoorVParityNoIdentity
 import QOU.MassTheory.EmCouplingBringZeroMode
+import QOU.MassTheory.EmCouplingBringZeroModeAdditive
 import QOU.MassTheory.EmGermMomentVanishing
 import QOU.MassTheory.EquidistantCoordinationCap
 import QOU.MassTheory.ExtremalPrincipleDoesNotDetermine
@@ -2767,6 +2768,7 @@ import QOU.Transcendental.Confinement.WeakChiralityRootLabelReal
 import QOU.Transcendental.Confinement.WedderburnCatalanBridge
 import QOU.Transcendental.Confinement.WedderburnCatalanConfinementBridge
 import QOU.Transcendental.Confinement.WedderburnMassFormulaReal
+import QOU.Transcendental.Core.AetherRadialChart
 import QOU.Transcendental.Core.BlochDefectJet
 import QOU.Transcendental.Core.BlochDefectJetTaylor
 import QOU.Transcendental.Core.CategoricalHamiltonianLegendreReal

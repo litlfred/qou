@@ -88,6 +88,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "folio/quantum-observable-universe/lean/QOU/StandardModel/PentagonUvCommutation.lean:168-185, 273-281; folio/quantum-observable-universe/mass-theory/pentagon-uv-commutation.md '## Proof' steps 1-4"
+      },
+      {
+        "field_hash": {
+          "md": "b028f93cdb55",
+          "ts": "b4b8bef22f9e",
+          "lean": "8de2579a1f63",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/StandardModel/PentagonUvCommutation.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Conjecture; the prose 'What is established' paragraph accurately describes the Lean: tau_hat_involutive / tau_hat_tau_desc / tau_hat_tau_trans for an idempotent projection, and pentagon_uv_commutation_inter_level only under residual_in_descended plus hker, which the prose itself says already give the conclusion.",
+        "reviewed_at": "2026-12-11T19:53:00.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "PentagonUvCommutation.lean:273"
       }
     ],
     "milnor-amalgamated-flow": [
@@ -162,6 +182,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "folio/quantum-observable-universe/lean/QOU/StandardModel/PentagonUvCommutation.lean:181-185, 273-281, 444-458"
+      },
+      {
+        "field_hash": {
+          "md": "b028f93cdb55",
+          "ts": "b4b8bef22f9e",
+          "lean": "8de2579a1f63",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/StandardModel/PentagonUvCommutation.lean"
+        },
+        "result": "fail",
+        "notes": "REREVIEW 2026-12-11: The lean.ref pentagon_uv_commutation_inter_level is self-assuming: the structure field residual_in_descended (tau_desc R_q = R_q) plus hypothesis hker (tau_desc R_q = 0) give R_q = 0 directly, i.e. u v = q (v u) is assumed. u, v are abstract fields, not level-shift conjugates of V-hat_i. A conjecture's Lean ref names a theorem that 'proves' the conjecture's display by assumption.",
+        "reviewed_at": "2026-12-11T19:53:00.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "PentagonUvCommutation.lean:183"
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -463,6 +503,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "folio/quantum-observable-universe/lean/QOU/StandardModel/PentagonUvCommutation.lean:273-281; pentagon-uv-commutation.ts:28"
+      },
+      {
+        "field_hash": {
+          "md": "b028f93cdb55",
+          "ts": "b4b8bef22f9e",
+          "lean": "8de2579a1f63",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/StandardModel/PentagonUvCommutation.lean"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: Lean module docstring is stale against the prose: it says the operators 'satisfy the quantum-torus relation' on B_lambda^trans and cites a 'Substantive derivation: 4 steps in the narrative .md' (hatV_pair_commutes_of_farCommuting, hatV_braid_quadratic_swap), while the .md says 'This is not a proof' and contains no 4-step derivation.",
+        "reviewed_at": "2026-12-11T19:53:00.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "PentagonUvCommutation.lean:1"
       }
     ],
     "da-citation-misuse": [

@@ -104,6 +104,25 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "folio/quantum-observable-universe/mass-theory/archimedean-functor-uniqueness.lean:311 theorem archimedean_functor_uniqueness_blochD; :321 archimedean_functor_eq_blochD; QOU/Transcendental/MassTheory/BlochRigidity/Instance.lean:30 instance blochSuslinRigidity_blochD; .md: 'tau_arch is uniquely determined, up to a single multiplicative real scalar ... on every shape parameter z in C minus {0,1}'"
+      },
+      {
+        "field_hash": {
+          "md": "fc560c8d8ce3",
+          "ts": "33ad5888ffd5",
+          "lean": "79c1ea8a2304"
+        },
+        "result": "fail",
+        "notes": "REREVIEW 2026-12-11: The md's displayed five-term relation D(x)-D(y)+D(y/x)-D((1-y^{-1})/(1-x^{-1}))+D((1-y)/(1-x))=0 is not the one in the Lean (SuslinFiveTerm: ...-f((1-x^{-1})/(1-y^{-1}))+f((1-x)/(1-y))) and is false: at x=0.3+0.7i, y=-0.4+1.2i it evaluates to 2.076 while Suslin's form gives 0 (mpmath). Also the statement md says (C2) is 'taken as a hypothesis (cited, not re-proved)' while the proof md and archimedean_functor_uniqueness_blochD discharge it via blochSuslinRigidity_blochD.",
+        "reviewed_at": "2026-12-11T19:53:18.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/mass-theory/archimedean-functor-uniqueness.md:40"
       }
     ],
     "milnor-amalgamated-flow": [
@@ -157,6 +176,25 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "archimedean_functor_uniqueness (archimedean-functor-uniqueness.lean:113) takes 'D τ_arch : ℝ → ℝ' with [BlochSuslinUniqueness D] and returns hD.uniqueness, concluding ∃ c, ∀ x ≠ 0, 1, τ_arch x = c * D x. In the same file archimedean_functor_hyps_force_zero (line ~262) proves the hypotheses give τ_arch = 0, blochSuslinUniqueness_iff proves 'BlochSuslinUniqueness D ↔ D = 0', and instBlochSuslinUniquenessZero inhabits it at D = 0. The .md's uniqueness over shape parameters z ∈ ℂ∖{0,1} with D the Bloch–Wigner function is not stated."
+      },
+      {
+        "field_hash": {
+          "md": "fc560c8d8ce3",
+          "ts": "33ad5888ffd5",
+          "lean": "79c1ea8a2304"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: archimedean_functor_uniqueness_blochD is a real theorem on C\\{0,1} (non-vacuous; the degenerate real-slice version is correctly shown to force D=0 by blochSuslinUniqueness_iff). But the block's displayed requirement lim_{q->1} tau_arch(Phi_q(z)) = D(z) is replaced by agreement at z=i (archimedean_functor_eq_blochD), so the archimedean-limit hypothesis never enters the Lean; and the block is kind conjecture while its Lean proves the uniqueness unconditionally.",
+        "reviewed_at": "2026-12-11T19:53:19.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/mass-theory/archimedean-functor-uniqueness.md:40"
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -437,6 +475,25 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "Strongest case, established by the Lean itself: pentagonCoherent_antisymm_eq_zero shows any antisymmetric pentagon-coherent real function vanishes off {0,1}, so the conclusion of archimedean_functor_uniqueness holds with any c and D = 0. The .md's content lives on ℂ∖{0,1} via Bloch–Suslin (C2), and the ArchimedeanLimit hypothesis (C1) is not taken; nothing in the block's text rebuts the vacuity."
+      },
+      {
+        "field_hash": {
+          "md": "fc560c8d8ce3",
+          "ts": "33ad5888ffd5",
+          "lean": "79c1ea8a2304"
+        },
+        "result": "fail",
+        "notes": "REREVIEW 2026-12-11: Strongest case: the narrative's pentagon is wrong (sign/orientation of the last two arguments), the statement and proof disagree on whether (C2) is assumed, and the 'conditional on conj:dilogarithm-archimedean-limit' banner is not reflected in the Lean, which proves uniqueness up to scalar with no such hypothesis.",
+        "reviewed_at": "2026-12-11T19:53:19.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/mass-theory/archimedean-functor-uniqueness.md:40"
       }
     ],
     "da-citation-misuse": [

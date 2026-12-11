@@ -119,6 +119,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/DeltaLambdaRefutation.lean:163 coCasimirSum_pos_of_dominant; md 'That dominance at the deuteron braid is the step not proved here'"
+      },
+      {
+        "field_hash": {
+          "md": "4f86449b66d2",
+          "ts": "ea6bd31abdd4",
+          "lean": "59d0bbd32167",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/DeltaLambdaRefutation.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: The sign argument (p>=0, t<0 give |p-t| = p-t >= -t > tau; positive rescaling keeps sign) is miss_ge_of_wrong_sign, coCasimir_refuted_deuteron and coCasimir_wrong_sign line for line.",
+        "reviewed_at": "2026-12-11T19:53:20.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/DeltaLambdaRefutation.lean:70"
       }
     ],
     "proof-statement-integrity": [
@@ -167,6 +187,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "coCasimir_refuted_deuteron (lean/QOU/BraidsAndKnots/DeltaLambdaRefutation.lean) proves tol < |coCasimirSum − targetSigned| where coCasimirSum, targetSigned (empirical −B_D/m_e) and tol = 1 are ℚ literals defs. The co-Casimir prescription Δ_λ = 1/dim_q(λ) is never applied in Lean, so the refutation is a literal comparison, with a measured value inside the proof."
+      },
+      {
+        "field_hash": {
+          "md": "4f86449b66d2",
+          "ts": "ea6bd31abdd4",
+          "lean": "59d0bbd32167",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/DeltaLambdaRefutation.lean"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Statement over a linearly ordered commutative ring with p, t, tau, rho as symbols; matches the md's italic statement exactly, uses no measured value (the numbers moved to the measured-comparison remark).",
+        "reviewed_at": "2026-12-11T19:53:20.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/DeltaLambdaRefutation.lean:70"
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -701,6 +741,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "coCasimir_refuted_deuteron (lean/QOU/BraidsAndKnots/DeltaLambdaRefutation.lean) proves tol < |coCasimirSum − targetSigned| where coCasimirSum, targetSigned (empirical −B_D/m_e) and tol = 1 are ℚ literals defs. The co-Casimir prescription Δ_λ = 1/dim_q(λ) is never applied in Lean, so the refutation is a literal comparison, with a measured value inside the proof."
+      },
+      {
+        "field_hash": {
+          "md": "4f86449b66d2",
+          "ts": "ea6bd31abdd4",
+          "lean": "59d0bbd32167",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/DeltaLambdaRefutation.lean"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: Strongest case: the block is titled as a refutation of the co-Casimir ansatz at the deuteron, but the formal content is a generic two-line ordered-ring inequality; the load-bearing fact (the co-Casimir sum at the deuteron braid is positive) is unproved, as the md honestly says (dominance of the one-row term is computed, not derived). The refutation is therefore computational, not formal.",
+        "reviewed_at": "2026-12-11T19:53:20.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/DeltaLambdaRefutation.lean:70"
       }
     ],
     "da-citation-misuse": [

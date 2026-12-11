@@ -1297,6 +1297,25 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "folio/quantum-observable-universe/mass-theory/poincare-lefschetz-borromean.lean:113-120, 161-176; md lines 1-16, 'What remains open'"
+      },
+      {
+        "field_hash": {
+          "md": "e0587f559bce",
+          "ts": "3b170565d1c6",
+          "lean": "8552f5eaa259"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Strongest case: kind/label. Block is conj: but its prose says 'No part of the statement above is open' and the Lean docstring says 'not an open conjecture'; content of Lean and prose agree. Indexing differs (x_1 in prose vs x0 in Lean) only by 0/1-basing.",
+        "reviewed_at": "2026-12-11T19:53:00.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "poincare-lefschetz-borromean.lean:43"
       }
     ],
     "da-citation-misuse": [
@@ -1550,6 +1569,25 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "folio/quantum-observable-universe/mass-theory/poincare-lefschetz-borromean.lean:88-120, 126-137; md line 9"
+      },
+      {
+        "field_hash": {
+          "md": "e0587f559bce",
+          "ts": "3b170565d1c6",
+          "lean": "8552f5eaa259"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Prose 'What is proved' (Artin action, abelianisation acts through the strand permutation, (s1 s2^-1)^3 pure, relators nontrivial in F_3, H_1 = Z^3 on meridians; PL duality cited) matches artinGen, lift_comp_artin, borromeanPerm_eq_one, artin_borromean_ne, borromeanH1_equiv, PoincareLefschetzH2, poincareLefschetz_borromean. Volume sentence correctly marked definitional+cited in both.",
+        "reviewed_at": "2026-12-11T19:53:00.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "poincare-lefschetz-borromean.lean:206"
       }
     ],
     "proof-statement-integrity": [
@@ -1603,6 +1641,25 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "folio/quantum-observable-universe/mass-theory/poincare-lefschetz-borromean.lean:88-120, 161-176"
+      },
+      {
+        "field_hash": {
+          "md": "e0587f559bce",
+          "ts": "3b170565d1c6",
+          "lean": "8552f5eaa259"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: poincareLefschetz_borromean takes the cited duality as a Prop structure PoincareLefschetzH2 on Hrel2 (legitimate cited hypothesis, Mathlib lacks relative cohomology); the Z^3 is computed from the actual Borromean relators (borromeanH1_equiv), not assumed. No measured value.",
+        "reviewed_at": "2026-12-11T19:53:00.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "poincare-lefschetz-borromean.lean:198"
       }
     ],
     "proof-no-self-assuming-projection": [

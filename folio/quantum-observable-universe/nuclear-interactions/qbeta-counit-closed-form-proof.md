@@ -1,4 +1,4 @@
-The closed form is the product of two rational functions of $q$: the coordinate sum of the difference element $\Delta$, and the energy scale $\mathfrak{E}_0$. We compute $\Delta$ from the typed crossings, sum its coordinates, and multiply.
+The closed form is the product of two rational functions of $q$: the coordinate sum of the difference element $\Delta$, and the energy scale $\mathfrak{E}_0$. The proof computes $\Delta$ from the typed crossings, sums its coordinates, and multiplies.
 
 **The difference element.** With $h = q - q^{-1}$, the [typed crossing operators](#def:typed-crossing-operator) of the proton $[u,u,d]$ and neutron $[u,d,d]$ give $\mathrm{NF}(p) = \sigma_0(\sigma_1 - \tfrac h2) = \sigma_0\sigma_1 - \tfrac h2\sigma_0$ and $\mathrm{NF}(n) = (\sigma_0 - \tfrac h2)(\sigma_1 - h) = \sigma_0\sigma_1 - h\sigma_0 - \tfrac h2\sigma_1 + \tfrac{h^2}{2}\mathbf{1}$. The shared term $\sigma_0\sigma_1$ cancels in the difference, leaving
 

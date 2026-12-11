@@ -12,7 +12,7 @@ export default proof({
   ],
   cites: ["riera-rodriguez-1992", "beardon1983", "ratcliffe"],
   lean: {
-    ref: "qou:QOU.Archimedean.bring_zero_mode_additive_form",
+    ref: "qou:QOU.Archimedean.em_coupling_bring_zero_mode_additive",
     validation: "not_checked",
   },
 });

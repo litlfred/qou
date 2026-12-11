@@ -71,6 +71,25 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "folio/quantum-observable-universe/knots-particles-confinement/electroweak-higgs-torus-link-triplet.lean:172-184 (crossings : Fin 3 -> N; identification : crossings 0 = 4 ...); md 'C_top identification | The full map above'"
+      },
+      {
+        "field_hash": {
+          "md": "ead2cc36675f",
+          "ts": "a420af40ef14",
+          "lean": "b51575d7bc26"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: C2 narrative (sigma_1^c closes to T(2,c); parity gives components; Seifert algorithm chi=2-c gives g=k-1; window 0<g<4) matches numComponents_even/odd, isCanonicalGenus_even_iff, isEWCarrier_torusLink_iff; enumeration/order argument matches ew_enumeration and ewTriplet_iff; sector argument matches sector_not_forced_by_link ((q^c)^2 != +-1).",
+        "reviewed_at": "2026-12-11T19:53:18.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/knots-particles-confinement/electroweak-higgs-torus-link-triplet.lean:268"
       }
     ],
     "milnor-amalgamated-flow": [
@@ -130,6 +149,25 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "folio/quantum-observable-universe/knots-particles-confinement/electroweak-higgs-torus-link-triplet.lean:85-91, 142-160, 175-184"
+      },
+      {
+        "field_hash": {
+          "md": "ead2cc36675f",
+          "ts": "a420af40ef14",
+          "lean": "b51575d7bc26"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Ref EWHiggsTorusLinkTriplet is the conjecture predicate on an assignment L, stated on actual braid words; ewTriplet_iff proves it equivalent to EWSelectionPrinciple + CrossingOrdered, and mirror_selection/mirror_not_triplet show C1 alone does not force it. Non-vacuous, ring-first sector part, no measured values. Lean does not prove the physical identification, consistent with kind conjecture.",
+        "reviewed_at": "2026-12-11T19:53:18.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/knots-particles-confinement/electroweak-higgs-torus-link-triplet.lean:268"
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1435,6 +1473,25 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "folio/quantum-observable-universe/knots-particles-confinement/electroweak-higgs-torus-link-triplet.lean:65 ('raw k - 1 / 4 is used inline'), 175-184; md lines 1-9"
+      },
+      {
+        "field_hash": {
+          "md": "ead2cc36675f",
+          "ts": "a420af40ef14",
+          "lean": "b51575d7bc26"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: Strongest case: 'Seifert genus' in the selection rule is the genus of the Seifert-algorithm surface (IsCanonicalGenus), with minimality cited (Stallings/Cromwell) and unused, as the md says. The 'Scope of the closure' numerics (N_v, G_F, m_Z/m_W at 50 dps, measured comparisons) have no Lean in this file and live in a conjecture block; acceptable as scope prose but they should not read as derived.",
+        "reviewed_at": "2026-12-11T19:53:18.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/knots-particles-confinement/electroweak-higgs-torus-link-triplet.lean:268"
       }
     ],
     "da-citation-misuse": [

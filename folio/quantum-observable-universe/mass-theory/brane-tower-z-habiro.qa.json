@@ -88,6 +88,25 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "folio/quantum-observable-universe/mass-theory/brane-tower-z-habiro.lean:121 isZHabiroCauchy_towerPartialSum_iff; md 'Formal statement' paragraph"
+      },
+      {
+        "field_hash": {
+          "md": "f263c27e27e8",
+          "ts": "d931ae5ea17f",
+          "lean": "632094015c41"
+        },
+        "result": "pass",
+        "notes": "REREVIEW 2026-12-11: No proof block; the 'Formal statement' prose (P_m | P_n, Cauchy iff summands eventually divisible by every P_n, finite towers and unbounded-depth towers are Cauchy, symbolic refutation of level selection) matches zPochhammerUnit_dvd, isZHabiroCauchy_towerPartialSum_iff, _of_vanish, _of_depth, levelSelection_isEmpty_of_miss.",
+        "reviewed_at": "2026-12-11T19:53:19.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/mass-theory/brane-tower-z-habiro.lean:170"
       }
     ],
     "milnor-amalgamated-flow": [
@@ -141,6 +160,25 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "class BraneTowerZHabiro (brane-tower-z-habiro.lean:44) has 'recoversBinding (ell k : ℕ) (B_target eps : ℝ) : Prop' and recovery_holds; 'instance canonical (n₀ : ℕ) (q : ℝ) : BraneTowerZHabiro n₀ q' sets 'recoversBinding := fun _ _ _ _ => True' and 'recovery_holds := fun _ _ _ _ _ => trivial'. Lines 447-449 define ameDeuteronMeV := 2.224566, ameTritiumMeV, ameHelium3MeV used in later theorems. The .md conjectures Cauchy convergence of the brane-tower partial sums in the z-Habiro topology and a canonical n⋆; neither is stated."
+      },
+      {
+        "field_hash": {
+          "md": "f263c27e27e8",
+          "ts": "d931ae5ea17f",
+          "lean": "632094015c41"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: BraneTowerZHabiro is a content-bearing class with no instance, but the summand Phi is a free parameter (not the quantum dilogarithm), so claim (1) is stated for every Phi and its paper content (which Phi) is absent; BraneTowerLevelSelection drops 'derivable from aether data alone' (Lean docstring admits). lpDualActiveSetIncludesPairKnotAtMagicShells (line 260) is a hard-coded table checked against itself (rfl-type), carrying no content. No measured values in Lean.",
+        "reviewed_at": "2026-12-11T19:53:19.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/mass-theory/brane-tower-z-habiro.lean:170"
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -538,6 +576,25 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "Strongest case: the 'Tautological-recovery skeleton instance' (line ~62) makes BraneTowerZHabiro hold for every n₀ and q with recoversBinding ≡ True, so any theorem taking it as hypothesis is unconditional and contentless; its own docstring says it 'Encodes none of the conjectural recovery content'. The AME constants (lines 447-449) put measured data into formal statements. Nothing in the .md rebuts this."
+      },
+      {
+        "field_hash": {
+          "md": "f263c27e27e8",
+          "ts": "d931ae5ea17f",
+          "lean": "632094015c41"
+        },
+        "result": "warn",
+        "notes": "REREVIEW 2026-12-11: Strongest case: the md asserts the tower lies in the z-Habiro completion of Z[q^{+-1}][z] and that the analytic prerequisite is proved, but the Lean never constructs Phi_q's summands, so neither claim is pinned; the md 'structural findings' (LP active sets, tr_M(sigma_pp)=0.0622) rest on witness data mirrored by a tautological def.",
+        "reviewed_at": "2026-12-11T19:53:19.000Z",
+        "reviewed_sha": "80e5fbbe7c4fa906ca2d7d911949f74f4c3d346b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/mass-theory/brane-tower-z-habiro.lean:170"
       }
     ],
     "da-citation-misuse": [
