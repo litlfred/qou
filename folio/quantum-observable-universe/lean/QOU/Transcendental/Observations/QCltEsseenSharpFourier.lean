@@ -117,7 +117,9 @@ theorem integrable_ee_prod (hμ : Integrable id μ) (s : ℝ) :
 
 theorem D_eq_integral [IsProbabilityMeasure μ] (z : ℝ) : D μ z = ∫ y, ee y z ∂μ := by
   simp only [ee]
-  rw [integral_sub (integrable_const _ |>.indicator measurableSet_Iic) (integrable_const _),
+  have h1 : Integrable (fun y => (Iic z).indicator (1 : ℝ → ℝ) y) μ :=
+    (integrable_const (1 : ℝ)).indicator measurableSet_Iic
+  rw [integral_sub h1 (integrable_const _),
     integral_indicator_one measurableSet_Iic, integral_const, D]
   simp
 

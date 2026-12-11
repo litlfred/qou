@@ -145,7 +145,7 @@ theorem qhankel_window (Q : Kˣ) (t : K) (F : ℤ → K)
         casoratian (fun k => F (k + m)) (fun k => F (k + n)) (a - 1)) := by
   refine green_window t _ _ (fun k => ((Q ^ k : Kˣ) : K)) (fun k => F (k + m))
     (fun k => F (k + n)) ?_ ?_ a N
-  · intro k; have := dilate_eigen Q t F hF m k; simp only at this ⊢; linear_combination this
-  · intro k; have := dilate_eigen Q t F hF n k; simp only at this ⊢; linear_combination this
+  · intro k; have := dilate_eigen Q t F hF m k; (try simp only at this ⊢); linear_combination this
+  · intro k; have := dilate_eigen Q t F hF n k; (try simp only at this ⊢); linear_combination this
 
 end QOU.Nuclear.QHankel

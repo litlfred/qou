@@ -53,7 +53,7 @@ theorem factorialPow_succ_le_iff {K : Type*} [Field K] [LinearOrder K]
   rw [hstep]
   constructor
   · intro h
-    have := (mul_le_iff_le_one_left hpos).mp (by rwa [mul_comm] at h)
+    have := (mul_le_iff_le_one_left hpos).mp h
     exact this
   · intro h
     calc (((N : K) + 1) * x) * ((N ! : K) * x ^ N)

@@ -158,9 +158,9 @@ theorem halfTwistDihedral_and_pionSphereK2_real_package :
       rw [← Real.sqrt_sq (show (0 : ℝ) ≤ s_hi by positivity)]
       exact Real.sqrt_lt_sqrt hq_pos.le (lt_of_le_of_lt hq_hi (by dsimp only [s_hi]; norm_num))
     have hq2_lo : ((110997858 : ℝ) / 100000000) ^ 2 + 1 ≤ q₀ ^ 2 + 1 :=
-      add_le_add_right (pow_le_pow_left₀ (by positivity) hq_lo 2) 1
+      add_le_add (pow_le_pow_left₀ (by positivity) hq_lo 2) le_rfl
     have hq2_hi : q₀ ^ 2 + 1 ≤ ((110997859 : ℝ) / 100000000) ^ 2 + 1 :=
-      add_le_add_right (pow_le_pow_left₀ hq_pos.le hq_hi 2) 1
+      add_le_add (pow_le_pow_left₀ hq_pos.le hq_hi 2) le_rfl
     have hrew_k : ∀ k : ℕ, k ≤ 4 → tfcgShareReal q₀ k = Real.sqrt q₀ ^ (6 - k) / (q₀ ^ 2 + 1) := by
       intro k hk
       rw [eq_div_iff hden_pos.ne', mul_comm]

@@ -125,8 +125,10 @@ def twistHom (q : ℂ) (hq : q ≠ 0) : Khat →+* Khat where
 /-- **The difference automorphism** `φ` of `K̂ = ℂ((z))`, `φ f(z) = f(qz)`, for `q ≠ 0`. -/
 def phi (q : ℂ) (hq : q ≠ 0) : Khat ≃+* Khat :=
   RingEquiv.ofRingHom (twistHom q hq) (twistHom q⁻¹ (inv_ne_zero hq))
-    (by ext f m; simp [twistHom, ← mul_assoc, inv_mul_cancel₀ (zpow_ne_zero m hq)])
-    (by ext f m; simp [twistHom, ← mul_assoc, mul_inv_cancel₀ (zpow_ne_zero m hq)])
+    (by ext f m; simp [twistHom, ← mul_assoc, inv_mul_cancel₀ (zpow_ne_zero m hq),
+      mul_inv_cancel₀ (zpow_ne_zero m hq)])
+    (by ext f m; simp [twistHom, ← mul_assoc, inv_mul_cancel₀ (zpow_ne_zero m hq),
+      mul_inv_cancel₀ (zpow_ne_zero m hq)])
 
 @[simp] lemma phi_coeff (q : ℂ) (hq : q ≠ 0) (f : Khat) (m : ℤ) :
     (phi q hq f).coeff m = q ^ m * f.coeff m := rfl

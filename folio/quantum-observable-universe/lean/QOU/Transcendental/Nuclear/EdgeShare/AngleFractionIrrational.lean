@@ -38,7 +38,7 @@ theorem angleFraction_irrational {t o : ℕ} (hto : t ≠ o) : Irrational (angle
       (fun n => by
         have e1 : ((n + 2 : ℕ) : ℝ) * θ = ((n + 1 : ℕ) : ℝ) * θ + θ := by push_cast; ring
         have e2 : (n : ℝ) * θ = ((n + 1 : ℕ) : ℝ) * θ - θ := by push_cast; ring
-        simp only []
+        (try simp only [])
         rw [e1, e2, cos_add, cos_sub]; ring) r.den).1
     have hint : (u r.den : ℝ) ^ 2 = (9 : ℝ) ^ r.den := by
       rw [← hu, mul_pow, hsq, mul_one, ← pow_mul, show (9 : ℝ) = 3 ^ 2 by norm_num, ← pow_mul,

@@ -85,7 +85,7 @@ theorem edge_integral_eq_sub {f F : ℂ → ℂ} {a ω : ℂ} {R : ℝ}
     have hu : HasDerivAt (fun s : ℝ => a + (s : ℂ) * ω) ω t := by
       simpa using ((Complex.ofRealCLM.hasDerivAt (x := t)).mul_const ω).const_add a
     have := (hF _ (segment_mem_ball hR ht)).scomp t hu
-    simpa [mul_comm] using this
+    exact this.congr_deriv (smul_eq_mul _ _)
   have hint : IntervalIntegrable (fun t : ℝ => ω * f (a + (t : ℂ) * ω)) volume 0 1 :=
     (Continuous.intervalIntegrable (by fun_prop) 0 1)
   have := intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv hint

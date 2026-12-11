@@ -58,6 +58,7 @@ theorem hasDerivAt_bNat (q : ℝ) (hq : 1 < q) :
   have h1 : q - 1 ≠ 0 := by linarith
   have := (hasDerivAt_id q).div ((hasDerivAt_id q).sub_const 1) h1
   convert this using 1
+  (try (first | rfl | (funext _; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.neg_apply, Pi.smul_apply, Function.comp_apply, id_eq, id]; ring_nf; done) | (funext _; simp; done) | (funext _; simp; ring_nf; done)))
   simp only [id]
   field_simp
   ring
@@ -65,6 +66,7 @@ theorem hasDerivAt_bNat (q : ℝ) (hq : 1 < q) :
 theorem hasDerivAt_bT (q : ℝ) : HasDerivAt (fun x => x * (x - 1)) (2 * q - 1) q := by
   have := (hasDerivAt_id q).mul ((hasDerivAt_id q).sub_const 1)
   convert this using 1
+  (try (first | rfl | (funext _; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.neg_apply, Pi.smul_apply, Function.comp_apply, id_eq, id]; ring_nf; done) | (funext _; simp; done) | (funext _; simp; ring_nf; done)))
   simp only [id]
   ring
 
@@ -73,9 +75,11 @@ theorem hasDerivAt_bTower (q : ℝ) (hq : 0 < q) :
   have hn : HasDerivAt (fun x => (x - 1) * (2 * x - 1)) (1 * (2 * q - 1) + (q - 1) * 2) q := by
     have := ((hasDerivAt_id q).sub_const 1).mul (((hasDerivAt_id q).const_mul 2).sub_const 1)
     convert this using 1
+    (try (first | rfl | (funext _; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.neg_apply, Pi.smul_apply, Function.comp_apply, id_eq, id]; ring_nf; done) | (funext _; simp; done) | (funext _; simp; ring_nf; done)))
     simp [id]
   have := hn.div (hasDerivAt_id q) hq.ne'
   convert this using 1
+  (try (first | rfl | (funext _; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.neg_apply, Pi.smul_apply, Function.comp_apply, id_eq, id]; ring_nf; done) | (funext _; simp; done) | (funext _; simp; ring_nf; done)))
   simp only [id]
   field_simp
   ring

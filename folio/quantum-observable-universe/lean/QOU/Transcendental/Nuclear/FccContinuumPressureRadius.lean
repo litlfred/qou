@@ -36,12 +36,12 @@ noncomputable def radialMode'' (k r : ℝ) : ℝ :=
 lemma hasDerivAt_sin_mul (k r : ℝ) :
     HasDerivAt (fun r => Real.sin (k * r)) (Real.cos (k * r) * k) r := by
   have h := (Real.hasDerivAt_sin (k * r)).comp r ((hasDerivAt_id r).const_mul k)
-  simpa using h
+  exact h.congr_deriv (by ring)
 
 lemma hasDerivAt_cos_mul (k r : ℝ) :
     HasDerivAt (fun r => Real.cos (k * r)) (-Real.sin (k * r) * k) r := by
   have h := (Real.hasDerivAt_cos (k * r)).comp r ((hasDerivAt_id r).const_mul k)
-  simpa using h
+  exact h.congr_deriv (by ring)
 
 theorem hasDerivAt_radialMode (k : ℝ) {r : ℝ} (hr : r ≠ 0) :
     HasDerivAt (radialMode k) (radialMode' k r) r := by

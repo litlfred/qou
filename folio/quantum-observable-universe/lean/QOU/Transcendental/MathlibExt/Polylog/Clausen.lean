@@ -75,7 +75,7 @@ theorem hasSum_cos_div_pow_even {k : ℕ} (hk : k ≠ 0) {θ : ℝ} (hθ : θ �
   have h := hasSum_one_div_nat_pow_mul_cos hk (mem_Icc_div θ hθ)
   simp only [two_pi_mul_div] at h
   convert h using 2 with n
-  ring
+  all_goals first | rfl | ring
 
 /-- **Glaisher–Clausen sine values.** For `k ≥ 1` and `0 ≤ θ ≤ 2π`,
 `Σ_{n≥1} sin(nθ)/n^{2k+1} = (−1)^{k+1}(2π)^{2k+1}/(2·(2k+1)!) · B_{2k+1}(θ/2π)`,
@@ -87,7 +87,7 @@ theorem hasSum_sin_div_pow_odd {k : ℕ} (hk : k ≠ 0) {θ : ℝ} (hθ : θ ∈
   have h := hasSum_one_div_nat_pow_mul_sin hk (mem_Icc_div θ hθ)
   simp only [two_pi_mul_div] at h
   convert h using 2 with n
-  ring
+  all_goals first | rfl | ring
 
 /-! ### Complex form: real / imaginary parts of `Σ e^{inθ}/n^s` -/
 

@@ -127,7 +127,7 @@ theorem borelTransform_factorial_tendsto {z : ℝ} (hz : |z| < 1) :
 
 /-- The factorial series `Σ n! zⁿ` has a convergent Borel transform on the unit
     disc — a nonvacuous instance of the conditional class. -/
-instance instBorelTransformConverges_factorial {z : ℝ} (hz : |z| < 1) :
+theorem instBorelTransformConverges_factorial {z : ℝ} (hz : |z| < 1) :
     BorelTransformConverges (fun k => (k ! : ℝ)) z where
   converges := ⟨(1 - z)⁻¹, borelTransform_factorial_tendsto hz⟩
 
@@ -279,7 +279,7 @@ theorem borelTransform_tendsto_tsum_of_gevrey1 {a : ℕ → ℝ} {C A z : ℝ}
       (nhds (∑' n, borelCoeff a n * z ^ n)) := by
   have hs := summable_borel_of_gevrey1 h hA hz
   have h1 := hs.hasSum.tendsto_sum_nat.comp (tendsto_add_atTop_nat 1)
-  simpa only [partialBorel] using h1
+  exact h1
 
 /-- **Every Gevrey-1 sequence has a convergent Borel transform on its disc**
     (`A·|z| < 1`) — hypothesis half (i) of Nevanlinna–Sokal, sorry-free, as a
@@ -296,8 +296,7 @@ theorem borelTransformValue_eq_tsum (a : ℕ → ℝ) (z : ℝ)
     (hs : Summable (fun n => borelCoeff a n * z ^ n)) :
     borelTransformValue a z = ∑' n, borelCoeff a n * z ^ n :=
   tendsto_nhds_unique (borelTransform_tendsto a z)
-    (by simpa only [partialBorel] using
-      hs.hasSum.tendsto_sum_nat.comp (tendsto_add_atTop_nat 1))
+    (hs.hasSum.tendsto_sum_nat.comp (tendsto_add_atTop_nat 1))
 
 /-- **Quantitative disc bound**: the Borel value of a Gevrey-1 sequence is
     bounded by `C/(1 − A·|z|)` on the disc. (The exponential-type control that
