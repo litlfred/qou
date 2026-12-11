@@ -1,0 +1,20 @@
+---
+# qou-o6n0
+$schema: bean/1.0.0
+title: 'Formalise the n-strand colour-singlet line and singlets = U_q-invariants'
+status: todo
+type: task
+priority: normal
+tags:
+    - result-completeness
+    - lean-formalisation
+created_at: 2026-12-11T15:50:00Z
+updated_at: 2026-12-11T15:50:00Z
+related: [qou-h0v1]
+---
+
+Filed by the Vol I–II result-completeness drain (owner standing rule 2026-12-11; qou PR #13484). Block: folio/quantum-observable-universe/braids-and-knots/colour-singlet-flavour-generator-scope (rem). Lean QOU.Braiding.JimboGl3Singlet.colour_singlet_flavour_generator covers V⊗V, V^{⊗3} and the joint −q⁻¹-eigenspace only. The extension to (K^3)^{⊗n} for all n and the identification of the singlets with the U_q-invariants are argued, not formalised.
+
+## Done when
+
+Lean proves the n-strand statement and the invariant-subspace identification; the remark becomes a proved result or cites them.
