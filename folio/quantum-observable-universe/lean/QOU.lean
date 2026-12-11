@@ -2967,6 +2967,7 @@ import QOU.Transcendental.MassTheory.GrothendieckPeriodDownstreamConjectures
 import QOU.Transcendental.MassTheory.GroundStateOrderingRefutationReal
 import QOU.Transcendental.MassTheory.HadronicMassData
 import QOU.Transcendental.MassTheory.HadronicMassData.SkeinPndIdentityFalse
+import QOU.MassTheory.SkeinPndQuartic
 import QOU.Transcendental.MassTheory.HbarDerivativeCarrier
 import QOU.Transcendental.MassTheory.HeatKernelLeadingCoeffGaussian
 import QOU.Transcendental.MassTheory.HeatKernelQDeformations

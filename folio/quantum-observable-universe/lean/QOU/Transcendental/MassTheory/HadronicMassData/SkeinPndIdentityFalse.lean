@@ -1,3 +1,4 @@
+import QOU.MassTheory.SkeinPndQuartic
 import QOU.Transcendental.MassTheory.HadronicMassData.MassSumRule
 import QOU.Transcendental.MassTheory.HadronicMassData
 import QOU.MassTheory.HadronicMass
@@ -133,20 +134,6 @@ crossing is an open modelling question and is deliberately not answered here.
 
 Bean `qou-z9ws`; `docs/audits/2026-08-30-skein-mass-relation-is-false.lean`. -/
 
-/-- **The proton/neutron/deuteron Skein instantiation as a quartic, over any field.**
-With `s` a unit standing for `q^{1/2}`, the instantiation
-`s²·m_p − (s²)⁻¹·m_n = (s − s⁻¹)·m_d` holds iff `m_p s⁴ − m_d s³ + m_d s − m_n = 0`:
-multiply through by `s²`. No measured value enters; the masses are variables. -/
-theorem skein_pnd_iff_quartic {K : Type*} [Field K] (s mp mn md : K) (hs : s ≠ 0) :
-    s ^ 2 * mp - (s ^ 2)⁻¹ * mn = (s - s⁻¹) * md ↔
-      mp * s ^ 4 - md * s ^ 3 + md * s - mn = 0 := by
-  have key : s ^ 2 * mp - (s ^ 2)⁻¹ * mn - (s - s⁻¹) * md
-      = (mp * s ^ 4 - md * s ^ 3 + md * s - mn) / s ^ 2 := by
-    field_simp
-    ring
-  rw [← sub_eq_zero, key, div_eq_zero_iff]
-  simp [hs]
-
 /-- **The Skein instantiation at a real substrate parameter `q > 0`.**
 `q·m_p − q⁻¹·m_n = (q^{1/2} − q^{-1/2})·m_d` holds iff `s = q^{1/2}` is a root of
 `m_p s⁴ − m_d s³ + m_d s − m_n`. Symbolic in `q` and the three masses. At the CODATA
@@ -158,7 +145,7 @@ theorem skein_pnd_identity_iff_quartic (q mp mn md : ℝ) (hq : 0 < q) :
   have hs2 : (q ^ (1/2 : ℝ)) ^ 2 = q := by
     rw [← Real.sqrt_eq_rpow]; exact Real.sq_sqrt hq.le
   have hs0 : q ^ (1/2 : ℝ) ≠ 0 := (Real.rpow_pos_of_pos hq _).ne'
-  have h := skein_pnd_iff_quartic (q ^ (1/2 : ℝ)) mp mn md hs0
+  have h := QOU.MassTheory.skein_pnd_iff_quartic (q ^ (1/2 : ℝ)) mp mn md hs0
   rw [hs2] at h
   rw [hneg]
   exact h
