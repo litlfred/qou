@@ -337,7 +337,7 @@
 
 \title{The Mechanics and Elements of Quantum Observable Universes}
 \author{Frederick Carl Leitner}
-\date{2026-12-11 (commit \href{https://github.com/litlfred/qou/commit/fe35d48b3bf3bceda56c0a1325d4e34e3046f7d6}{\texttt{fe35d48b3}})}
+\date{2026-12-11 (commit \href{https://github.com/litlfred/qou/commit/a7090464d6b993a81b2e87ea39184404e1687c62}{\texttt{a7090464d}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -356,7 +356,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics and Elements of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Carl Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-11 (commit \href{https://github.com/litlfred/qou/commit/fe35d48b3bf3bceda56c0a1325d4e34e3046f7d6}{\texttt{fe35d48b3}})}
+{\large 2026-12-11 (commit \href{https://github.com/litlfred/qou/commit/a7090464d6b993a81b2e87ea39184404e1687c62}{\texttt{a7090464d}})}
 \end{center}
 
 \vspace{0.8em}
@@ -14277,6 +14277,8 @@ Sum of Temperley–Lieb generators along a chain & open XXZ chain, $\Delta = \co
 Bar involution exchanging the two channels & rotation $x\mapsto ix$ with $q\mapsto q^{-1}$ (\hyperref[rem:channel-rotation-askey-lit]{remark}) & continuous $q$-Hermite $\leftrightarrow$ $q^{-1}$-Hermite \cite{ismail-masson1994} & Hermite three-term recurrence & even channel has no archimedean measure at $q_0>1$ \\
 Translation-type step without a compact Casimir & contraction $\mathrm{SU}_q(2)\to E_q(2)$ \cite{koelink1994}; Jackson variants \cite{koornwinderswarttouw1992} & Hahn–Exton $q$-Bessel (\hyperref[lem:hahn-exton-second-order-qdifference]{second-order equation}) & Bessel order contiguity ($q$-Lommel) & continuous spectrum: scattering, collision \\
 Markov closure, branching $H_n\to H_{n+1}$ & Bratteli diagram of the Hecke tower & Markov weights & \hyperref[prop:markov-branching-three-term]{three-term branching} & all $n$ \\
+Vertex-operator mode $a_m = E(a\,s^m\,\iota x)$ & the pair $(H_{n+1}, H_n)$, averaged by the conditional expectation $E$ (\hyperref[def:vertex-operator]{vertex operator}) & two atoms $q$ and $-q^{-1}$; $[2]\,E(s^m) =\allowbreak{} (z +\allowbreak{} q^{-1})\,q^m +\allowbreak{} (q -\allowbreak{} z)(-q^{-1})^m$, weights fixed by the Markov value $z$ alone, the same in every block, both positive at the Jones–Ocneanu value & $a_{m+2} =\allowbreak{} (q -\allowbreak{} q^{-1})\,a_{m+1} +\allowbreak{} a_m$; even modes $e_{j+1} =\allowbreak{} (q^2 +\allowbreak{} q^{-2})\,e_j -\allowbreak{} e_{j-1}$ & all $n$ \\
+Vertex-operator pivot on a block & the same pair, through its central idempotents (\hyperref[prop:vertex-operator-tower-graph]{tower graph}) & Markov branching weights $y_\lambda/y_\mu$ at the Jucys–Murphy contents of the addable boxes; on a two-row block of spin $m$, weights $[m+2]/([2][m+1])$ and $[m]/([2][m+1])$, content gap $m + 1$ & Kron reduction of the star at $\mu$ & under the block-scalar hypothesis of the tower graph \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -69594,7 +69596,7 @@ which vanishes only at $s = 1$. So $E_2/E_1 \ne 1/4$ for every $q \ne 1$ (Lean: 
 \begin{proposition}[{Pauli's relation from the self-square and a two-term scale balance}]
   \label{prop:rydberg-scale-balance}
   \blockannot[compiled]{prop:rydberg-scale-balance}{QOU.Observations.RydbergContentLadder.rydberg_scale_balance_statement}{quantum-observable-universe/predicted-spectra/rydberg-scale-balance.md}
-  \uses{prop:rydberg-content-ladder, prop:shell-capacity-self-square, prop:rydberg-qdim-ladder-not-rydberg}
+  \uses{prop:rydberg-content-ladder, prop:shell-capacity-self-square, prop:rydberg-qdim-ladder-not-rydberg, prop:discrete-quantum-pressure, rem:discrete-quantum-pressure-madelung-factor}
 \emph{Let $V_j$ be the $\mathfrak{su}_2$ irreducible of dimension $n = 2j+1$, with generators $J_a$ and Casimir $C = j(j+1)$. On the self-square $\mathrm{End}(V_j) =\allowbreak{} V_j \otimes V_j^{*}$, let $A_a$ be left multiplication by $J_a$ and $B_a$ the right action. Put $L_a = A_a + B_a$ and $M_a = A_a - B_a$. Then}
 
 \[
@@ -69619,6 +69621,8 @@ For the minimum, clearing denominators gives
 with equality exactly at $s = 2K/\kappa$. With $K = \tau n^2$, where $n^2 = 4C + 1$ is the \hyperref[prop:rydberg-content-ladder]{full-twist exponent}, the minimum is $-\kappa^2/(4\tau n^2)$. This is Pauli's relation $E\,(4C+1) = -\kappa^2/(4\tau)$, and the reciprocal comes out of the two degrees rather than being assumed. $\square$
 
 \textbf{What is still an input.} Two things are not derived from the Hecke algebra here. One is that the level energy is a balance of a degree $-2$ term against a degree $-1$ term. The other is that the degree $-2$ coefficient is $\tau\,(L^2 + M^2 + 1)$. The ladder $1/n^2$ is therefore derived from these two inputs, with no identification between $n$ and the diagram chosen to match it.
+
+\textbf{Both degrees from one Laplacian.} The first input can be traded for a named hypothesis about the aether: the degree $-2$ term is the \hyperref[prop:discrete-quantum-pressure]{discrete quantum pressure}, and charge couples linearly to a field whose energy is its total quantum pressure. The Coulomb term is then the Green function of the same graph Laplacian. The total pressure of an amplitude is its Dirichlet energy, by part (c) of that proposition, so a field $\varphi$ with a source $J$ has energy $\varphi^{\top} L \varphi -\allowbreak{} 2 J^{\top}\varphi$. Completing the square gives $(\varphi -\allowbreak{} GJ)^{\top} L (\varphi -\allowbreak{} GJ) -\allowbreak{} J^{\top} G J$ with $G = L^{-1}$, so the field settles at $GJ$ and two sources interact through $G$. The pressure is linear in the edge weights, so on a lattice of spacing $h$ with weights $h^{-2}$ it carries the factor $h^{-2}$. The Green function of weights $h^{-2}$ carries $h^{2}$, and a unit charge spread over $h^{d}$ sites carries $h^{-d}$, so the potential has degree $2 - d$. The kinetic degree is then twice the potential degree, the ratio that Pauli's reciprocal law forces, exactly when $d = 3$. Three is the dimension of $\mathfrak{su}_2$, and of the group manifold $S^3$ that carries the self-square in Fock's reading. On the tetrahedral lattice, the face-centred cubic lattice whose twelve neighbour vectors are the roots of $A_3$, the neighbour vectors have no drift and second moment $8 I_3$, so its Laplacian is isotropic in three dimensions; giving every edge the same power of $q$ only rescales $G$. Why the aether is this lattice is not derived here. The decay $n^{2-d}$ of the lattice Green function is the classical result of Watson and Joyce \cite{watson1939-triple, joyce1998} and is cited, not proved. The coefficient $\tau$ is not supplied by this hypothesis: the categorical Madelung value $2 - [2]_q$ is a uniform shift that cancels in every difference (\hyperref[rem:discrete-quantum-pressure-madelung-factor]{Madelung factor}).
 
 \textbf{The Fock reading of the same square.} Read $L^2 + M^2 + 1$ as $-\Delta_{S^3} + 1$ on the block $\mathrm{End}(V_j)$ of $L^2(S^3)$. Fock's Coulomb operator $(-\Delta + 1)^{-1/2}$ is then the positive $\omega$ with $\omega^2 n^2 = 1$, so $\omega = 1/n$, and Fock's energy $-\kappa\,\omega^2$ is $-\kappa/n^2$. That last identification is Fock's and is an input. The Laplacian here is the undeformed one built from the full-twist exponent. With the $q$-Casimir $[j][j+1]$ of the corpus's quantum Peter–Weyl theorem in its place, the ladder deforms, as in \hyperref[prop:rydberg-qdim-ladder-not-rydberg]{the quantum-dimension no-go}.
 \end{proposition}
@@ -99609,6 +99613,13 @@ Andr{\'{e}} Joyal and Ross Street.
 \newblock {Braided Tensor Categories}.
 \newblock {\em Advances in Mathematics}, 102(1):20--78, 1993.
 
+\bibitem{joyce1998}
+G.~S. Joyce.
+\newblock {On the cubic modular transformation and the cubic lattice Green
+  functions}.
+\newblock {\em Journal of Physics A: Mathematical and General},
+  31(22):5105--5115, 1998.
+
 \bibitem{kac1966}
 Mark Kac.
 \newblock {Can one hear the shape of a drum?}
@@ -101286,6 +101297,11 @@ Lawrence~C. Washington.
 \newblock {\em {Introduction to Cyclotomic Fields}}.
 \newblock Number~83 in Graduate Texts in Mathematics. Springer, 2nd edition,
   1997.
+
+\bibitem{watson1939-triple}
+George~Neville Watson.
+\newblock {Three triple integrals}.
+\newblock {\em The Quarterly Journal of Mathematics}, os-10(1):266--276, 1939.
 
 \bibitem{webster-williamson-2014-markov}
 Ben Webster and Geordie Williamson.
