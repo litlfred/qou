@@ -27,9 +27,10 @@ export default proposition({
         "`QOU/FluidDynamics/FieldSumPressure.lean`: (a) `qp_fieldSum`, " +
         "`qp_fieldSum_of_source_eq_zero`, `qp_fieldSum_bulk`; (b) `rowSum_mul_shunt`, " +
         "`screened_nonneg`, `shunt_mul_abs_le`; (c) `causal_decay`, `causal_truncation`; " +
-        "(d) `pow_apply_eq_zero_of_not_reach`, `green_causal`, `heatKernel_mem_span`, " +
+        "(d) `walk_eq_zero_of_not_reach`, `green_causal`, `heatKernel_mem_span`, " +
         "`heatKernel_mem_ideal`; (e) `block_elimination_with_sources`, `reduced_system`, " +
-        "`trace_effCharge`; (f) `schur_pivot_field`, `schur_quadratic_increment`, `det_addSite`. " +
+        "`trace_effCharge`; (f) `schur_pivot_field`, `schur_quadratic_field`, `schur_quadratic_increment`. " +
+        "Ring-first (2026-12-11): kernels as functions, block identities in a ring (with involution in (f)); no Matrix, no module of charges; the determinant statement is no longer formalised. " +
         "Axioms: propext, Classical.choice, Quot.sound.",
     },
   ],
