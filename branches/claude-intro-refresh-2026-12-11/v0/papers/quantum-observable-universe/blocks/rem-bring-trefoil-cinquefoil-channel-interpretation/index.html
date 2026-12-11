@@ -26,9 +26,14 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-bring-trefoil-cinquefoil-channel",
     "papers/quantum-observable-universe/blocks/rem-color-tube-cubic",
-    "papers/quantum-observable-universe/blocks/def-hyperelliptic-quintic"
+    "papers/quantum-observable-universe/blocks/def-hyperelliptic-quintic",
+    "papers/quantum-observable-universe/blocks/prop-lagrange-resolvent-transform",
+    "papers/quantum-observable-universe/blocks/prop-x5-z5-automorphism"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-bring-trefoil-cinquefoil-channel",
+  "cites": [
+    "references/washington1997"
+  ],
   "tags": [
     "brings-surface",
     "trefoil",
@@ -86,6 +91,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <li><strong><code class="language-math math-inline">\zeta_5</code> carrier</strong>: The cinquefoil <code class="language-math math-inline">T_{2,5}</code> (<code class="language-math math-inline">g=2</code>) embeds the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-hyperelliptic-quintic">hyperelliptic quintic</a> <code class="language-math math-inline">\mathcal{X}_5</code> via the first Lagrange resolvent <code class="language-math math-inline">w_1</code> of the cyclic <code class="language-math math-inline">\mathbb{Z}_5 \subset S_5</code>.</li>
 </ul>
 <p>The Gauss sum <code class="language-math math-inline">g = \sqrt5</code> is read as the source of the irrational scale of the chiral residue, so that its only available irrational scale is <code class="language-math math-inline">\sqrt5</code>, yielding the Bring constant <code class="language-math math-inline">1/\sqrt5</code>. The <code class="language-math math-inline">\sqrt5</code> emerges from the <code class="language-math math-inline">\mathbb{Z}_5</code>-orbit Gauss sum carried by the resolvent <code class="language-math math-inline">w_1</code>, not the cubic fibre.</p>
+<p><strong>Where <code class="language-math math-inline">\zeta_5</code> enters, and why <code class="language-math math-inline">\sqrt5</code> is the only quadratic irrationality.</strong> The cyclic <code class="language-math math-inline">\mathbb{Z}_5 \subset S_5</code> acts on Bring's surface by permuting coordinates, and its first Lagrange resolvent <code class="language-math math-inline">w_1</code> is an eigenvector of eigenvalue <code class="language-math math-inline">\zeta_5^{-1}</code> (<a href="../../../../../en/quantum-observable-universe/#prop:lagrange-resolvent-transform">the discrete Fourier transform on Bring's surface</a>), the same weight as the coordinate <code class="language-math math-inline">x</code> of <code class="language-math math-inline">\mathcal{X}_5</code> under its <code class="language-math math-inline">\mathbb{Z}_5</code> automorphism (<a href="../../../../../en/quantum-observable-universe/#prop:x5-z5-automorphism">the <code class="language-math math-inline">\mathbb{Z}_5</code> automorphism</a>). The Galois group of <code class="language-math math-inline">\mathbb{Q}(\zeta_5)/\mathbb{Q}</code> is <code class="language-math math-inline">(\mathbb{Z}/5)^\times</code>, cyclic of order <code class="language-math math-inline">4</code>, with exactly one subgroup of index <code class="language-math math-inline">2</code>, so <code class="language-math math-inline">\mathbb{Q}(\zeta_5)</code> has exactly one quadratic subfield <span class="cite" data-keys="washington1997">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/washington1997/">Washington 1997</a>]</span>. It contains <code class="language-math math-inline">g = \sqrt5</code>, so it is <code class="language-math math-inline">\mathbb{Q}(\sqrt5)</code>, and every element of <code class="language-math math-inline">\mathbb{Q}(\zeta_5)</code> of degree <code class="language-math math-inline">2</code> over <code class="language-math math-inline">\mathbb{Q}</code>, <code class="language-math math-inline">1/\sqrt5 = \sqrt5/5</code> among them, lies there. These two facts are not in the proposition's Lean.</p>
 <p>This geometric scaffold underpins the H<code class="language-math math-inline">_2</code>S bond-angle conjecture by fixing the available <code class="language-math math-inline">\sqrt5</code> scaling and establishing why the chiral channel accesses it via the ambient <code class="language-math math-inline">S_5</code>-linkage.</p>
 </div>
 <div class="fa-block fa-block-theorem" markdown="1">
@@ -97,8 +103,9 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <dt>label</dt><dd>rem:bring-trefoil-cinquefoil-channel-interpretation</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>The chiral channel and the Bring constant $1/\sqrt5$</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-bring-trefoil-cinquefoil-channel</li><li>papers/quantum-observable-universe/blocks/rem-color-tube-cubic</li><li>papers/quantum-observable-universe/blocks/def-hyperelliptic-quintic</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-bring-trefoil-cinquefoil-channel</li><li>papers/quantum-observable-universe/blocks/rem-color-tube-cubic</li><li>papers/quantum-observable-universe/blocks/def-hyperelliptic-quintic</li><li>papers/quantum-observable-universe/blocks/prop-lagrange-resolvent-transform</li><li>papers/quantum-observable-universe/blocks/prop-x5-z5-automorphism</li></ul></dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-bring-trefoil-cinquefoil-channel</dd>
+<dt>cites</dt><dd>references/washington1997</dd>
 <dt>tags</dt><dd><ul><li>brings-surface</li><li>trefoil</li><li>cinquefoil</li><li>chirality</li><li>sqrt5</li></ul></dd>
 <dt>text</dt><dd>bring-trefoil-cinquefoil-channel-interpretation.md</dd>
 <dt>provenance</dt><dd>authored</dd>

@@ -25,17 +25,22 @@
   "title": "Descartes theorem",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-brings-is-qou",
+    "papers/quantum-observable-universe/blocks/rem-brings-is-qou-passage",
     "papers/quantum-observable-universe/blocks/prop-genus-maximal-descent"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-descartes"
+  ],
+  "cites": [
+    "references/riera-rodriguez-1992",
+    "references/edge1978"
   ],
   "tags": [
     "archimedean-universe",
     "terminal-object",
     "brings-surface"
   ],
-  "leanRef": "qou:QOU.Archimedean.descartes",
+  "leanRef": "qou:QOU.Archimedean.descartes_elementary_steps",
   "text": "descartes.md",
   "leanSource": "descartes.lean",
   "provenance": "authored"
@@ -83,9 +88,9 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p><span class="fa-block-kind">Theorem</span> <strong>Descartes theorem.</strong> Let <code class="language-math math-inline">\mathbf{C}_{-6}</code> denote the category whose objects are quantum observable universes over <code class="language-math math-inline">R</code> at a fixed value of the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a> <code class="language-math math-inline">q</code> satisfying the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-archimedean-condition">Descartes condition</a> <code class="language-math math-inline">\chi_{\mathrm{eu}}(M_0) = -6</code> and whose base curve carries a faithful action of <code class="language-math math-inline">S_5</code>, and whose morphisms are QOU maps that preserve the Euler characteristic and whose underlying map of base curves is <code class="language-math math-inline">S_5</code>-equivariant. Then:</p>
 <ol>
 <li><em>(base curves)</em> for every Descartes universe <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> in <code class="language-math math-inline">\mathbf{C}_{-6}</code> there is a unique <code class="language-math math-inline">S_5</code>-equivariant isomorphism from its base curve to <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-brings-surface">Bring's surface</a> <code class="language-math math-inline">\Sigma_4</code>;</li>
-<li><em>(QOU maps)</em> if, moreover, every <code class="language-math math-inline">S_5</code>-equivariant isomorphism of base curves between objects of <code class="language-math math-inline">\mathbf{C}_{-6}</code> lifts to a unique QOU map, then the Bring QOU is a terminal object in <code class="language-math math-inline">\mathbf{C}_{-6}</code>: every Descartes universe has a unique morphism to it.</li>
+<li><em>(QOU maps)</em> suppose that the Bring QOU exists as an object of <code class="language-math math-inline">\mathbf{C}_{-6}</code>, that is, that the data of Bring's surface passes to a quantum observable universe under the hypotheses named in <a href="../../../../../en/quantum-observable-universe/#rem:brings-is-qou-passage">Bring's surface as a QOU</a>, and that every <code class="language-math math-inline">S_5</code>-equivariant isomorphism of base curves between objects of <code class="language-math math-inline">\mathbf{C}_{-6}</code> lifts to a unique QOU map; then the Bring QOU is a terminal object in <code class="language-math math-inline">\mathbf{C}_{-6}</code>: every Descartes universe has a unique morphism to it.</li>
 </ol>
-<p>On base curves the restriction to <code class="language-math math-inline">S_5</code>-curves is forced: a non-constant holomorphic map between two genus-<code class="language-math math-inline">4</code> curves has degree <code class="language-math math-inline">1</code> by Riemann--Hurwitz, hence is an isomorphism, so a morphism to the Bring QOU exists only from a universe whose base curve is isomorphic to <code class="language-math math-inline">\Sigma_4</code>. A genus-<code class="language-math math-inline">4</code> curve with a faithful <code class="language-math math-inline">S_5</code>-action is isomorphic to <code class="language-math math-inline">\Sigma_4</code>, and since <code class="language-math math-inline">S_5</code> has trivial centre and no outer automorphisms, an <code class="language-math math-inline">S_5</code>-equivariant isomorphism to <code class="language-math math-inline">\Sigma_4</code> exists and is unique.</p>
+<p>On base curves the restriction to <code class="language-math math-inline">S_5</code>-curves is forced: a non-constant holomorphic map between two genus-<code class="language-math math-inline">4</code> curves has degree <code class="language-math math-inline">1</code> by Riemann--Hurwitz, hence is an isomorphism, so a morphism to the Bring QOU exists only from a universe whose base curve is isomorphic to <code class="language-math math-inline">\Sigma_4</code>. A genus-<code class="language-math math-inline">4</code> curve with a faithful <code class="language-math math-inline">S_5</code>-action is isomorphic to <code class="language-math math-inline">\Sigma_4</code> <span class="cite" data-keys="riera-rodriguez-1992">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/riera-rodriguez-1992/">Riera and Rodríguez 1992</a>]</span>, and since <code class="language-math math-inline">S_5</code> has trivial centre and no outer automorphisms, an <code class="language-math math-inline">S_5</code>-equivariant isomorphism to <code class="language-math math-inline">\Sigma_4</code> exists and is unique.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -96,10 +101,11 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <dt>label</dt><dd>thm:descartes</dd>
 <dt>kind</dt><dd>theorem</dd>
 <dt>title</dt><dd>Descartes theorem</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-brings-is-qou</li><li>papers/quantum-observable-universe/blocks/prop-genus-maximal-descent</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-brings-is-qou</li><li>papers/quantum-observable-universe/blocks/rem-brings-is-qou-passage</li><li>papers/quantum-observable-universe/blocks/prop-genus-maximal-descent</li></ul></dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-descartes</dd>
+<dt>cites</dt><dd><ul><li>references/riera-rodriguez-1992</li><li>references/edge1978</li></ul></dd>
 <dt>tags</dt><dd><ul><li>archimedean-universe</li><li>terminal-object</li><li>brings-surface</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.Archimedean.descartes</dd>
+<dt>leanRef</dt><dd>qou:QOU.Archimedean.descartes_elementary_steps</dd>
 <dt>text</dt><dd>descartes.md</dd>
 <dt>leanSource</dt><dd>descartes.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

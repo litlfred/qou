@@ -1759,6 +1759,14 @@
       "isTest": false
     },
     {
+      "module": "cat-harness-tools/schemas/library/entry-section-map.ts",
+      "instance": "cat-harness-tools",
+      "name": "entry-section-map",
+      "graphNode": "schema",
+      "summary": "`<library>/<slug>/section-map.json` — where an entry's OLD page sections are",
+      "isTest": false
+    },
+    {
       "module": "cat-harness-tools/schemas/library/glossary-ledger.ts",
       "instance": "cat-harness-tools",
       "name": "glossary-ledger",
@@ -56671,6 +56679,221 @@
       "unresolved": [],
       "external": [
         "EXTRACTION_STATES",
+        "z"
+      ],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "cat-harness-tools/schemas/library/entry-section-map.ts#SectionMap",
+      "name": "SectionMap",
+      "module": "cat-harness-tools/schemas/library/entry-section-map.ts",
+      "kind": "type-alias",
+      "fields": [],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "cat-harness-tools/schemas/library/entry-section-map.ts#SectionMapPageSchema",
+      "name": "SectionMapPageSchema",
+      "module": "cat-harness-tools/schemas/library/entry-section-map.ts",
+      "kind": "zod-object",
+      "fields": [
+        {
+          "name": "page",
+          "type": "z.number().int().positive()",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "number",
+          "links": {
+            "number": "https://zod.dev/api#numbers"
+          },
+          "doc": "The PDF page, 1-based."
+        },
+        {
+          "name": "sections",
+          "type": "z.array(z.string().min(1))",
+          "optional": false,
+          "array": true,
+          "card": "1..*",
+          "utype": "string[]",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "The new sections covering the page, in reading order. Empty when none does (a page no section holds)."
+        },
+        {
+          "name": "blocks",
+          "type": "z.array(z.string().min(1))",
+          "optional": false,
+          "array": true,
+          "card": "1..*",
+          "utype": "string[]",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Their prose blocks, `library/<slug>/blocks/prose-…`, in the same order."
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [
+        "z"
+      ],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "cat-harness-tools/schemas/library/entry-section-map.ts#SectionMapSchema",
+      "name": "SectionMapSchema",
+      "module": "cat-harness-tools/schemas/library/entry-section-map.ts",
+      "kind": "zod-object",
+      "fields": [
+        {
+          "name": "$schema",
+          "type": "z.literal(SECTION_MAP_SCHEMA_ID)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "SECTION_MAP_SCHEMA_ID"
+        },
+        {
+          "name": "doc_id",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "at",
+          "type": "z.string().regex(/^\\d{4}-\\d{2}-\\d{2}/)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "ISO date the map was built."
+        },
+        {
+          "name": "from",
+          "type": "z .object({ granularity: z.literal(\"page\"), /** Old page sections read. */ sections: z.number().int().nonnegative(), /*…",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "z .object({ granularity: literal(\"page\"), /** Old page sections read. */ sections: number().int().nonnegative(), /*…",
+          "doc": "The split the old citations were made against."
+        },
+        {
+          "name": "pages",
+          "type": "z.record(z.string().regex(OLD_PAGE_ID), SectionMapPageSchema)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "record",
+          "links": {
+            "record": "https://zod.dev/api#records"
+          },
+          "doc": "Keyed by the old section id (`page-012`)."
+        },
+        {
+          "name": "sentences",
+          "type": "z.record(z.string().regex(SENTENCE_LOCATION), SectionMapSentenceSchema)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "record",
+          "links": {
+            "record": "https://zod.dev/api#records"
+          },
+          "doc": "Keyed by the old location (`p12:s3`)."
+        },
+        {
+          "name": "unmatched",
+          "type": "z.number().int().nonnegative()",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "number",
+          "links": {
+            "number": "https://zod.dev/api#numbers"
+          },
+          "doc": "Old sentences with no matching new sentence."
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [
+        "cat-harness-tools/schemas/library/entry-section-map.ts#SectionMapPageSchema",
+        "cat-harness-tools/schemas/library/entry-section-map.ts#SectionMapSentenceSchema"
+      ],
+      "unresolved": [],
+      "external": [
+        "OLD_PAGE_ID",
+        "SECTION_MAP_SCHEMA_ID",
+        "SENTENCE_LOCATION",
+        "z"
+      ],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "cat-harness-tools/schemas/library/entry-section-map.ts#SectionMapSentenceSchema",
+      "name": "SectionMapSentenceSchema",
+      "module": "cat-harness-tools/schemas/library/entry-section-map.ts",
+      "kind": "zod-object",
+      "fields": [
+        {
+          "name": "section",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "sentence",
+          "type": "z.number().int().positive()",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "number",
+          "links": {
+            "number": "https://zod.dev/api#numbers"
+          },
+          "doc": "1-based, as `sentencesOf` numbers the section's text."
+        },
+        {
+          "name": "match",
+          "type": "z.literal(\"part\").optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "\"part\"",
+          "doc": "Absent: the same sentence. `part`: one holds the other, at least 20"
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [
         "z"
       ],
       "source": "zod",
@@ -152337,6 +152560,22 @@
       "array": false
     },
     {
+      "from": "cat-harness-tools/schemas/library/entry-section-map.ts#SectionMapSchema",
+      "to": "cat-harness-tools/schemas/library/entry-section-map.ts#SectionMapPageSchema",
+      "via": "pages",
+      "kind": "field",
+      "optional": false,
+      "array": false
+    },
+    {
+      "from": "cat-harness-tools/schemas/library/entry-section-map.ts#SectionMapSchema",
+      "to": "cat-harness-tools/schemas/library/entry-section-map.ts#SectionMapSentenceSchema",
+      "via": "sentences",
+      "kind": "field",
+      "optional": false,
+      "array": false
+    },
+    {
       "from": "cat-harness-tools/schemas/library/glossary-ledger.ts#LedgerSchema",
       "to": "cat-harness-tools/schemas/library/glossary-ledger.ts#LedgerEntrySchema",
       "via": "concepts",
@@ -170725,6 +170964,18 @@
       "typologies": [
         "docs"
       ]
+    },
+    {
+      "id": "folio-library-section-map/v1",
+      "source": "node-kind",
+      "instance": "cat-harness-tools",
+      "parents": [],
+      "subclasses": [],
+      "typologies": [
+        "library"
+      ],
+      "page": "en/cat-harness-tools/folio-library-section-map/v1/",
+      "note": "cat-harness-tools/schemas/library/entry-section-map.ts#SectionMapKind — an export this reader does not model as a declaration"
     },
     {
       "id": "folio-lsi-index/v1",

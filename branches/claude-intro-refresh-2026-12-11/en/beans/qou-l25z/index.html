@@ -1232,7 +1232,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p><code>QOU/MathlibExt/BraidGroup.lean:8-9</code>:</p>
 <blockquote>
 <p>"<strong>Mathlib has no braid groups.</strong> Verified by search: <strong>no file matching <code>*braid*</code>
-anywhere in <code>Mathlib/</code></strong>, and <code>Mathlib/GroupTheory/</code> carries <code>Coxeter</code> but not the
+anywhere in <code>Mathlib/</code></strong>, and <a href="https://github.com/litlfred/qou/tree/HEAD/Mathlib/GroupTheory"><code>Mathlib/GroupTheory/</code></a> carries <code>Coxeter</code> but not the
 braid group itself."</p>
 </blockquote>
 <p><strong>The conclusion is correct.</strong> Measured 2026-09-04 against pinned mathlib
@@ -1259,7 +1259,7 @@ size.</p>
 <p>"<strong>Mathlib has no braid groups.</strong> Measured: <code>grep -rl 'BraidGroup' Mathlib/</code> → 0
 files. (<code>find Mathlib -iname '*braid*'</code> does return four files, all <strong>braided monoidal
 categories</strong> — <code>CategoryTheory/Monoidal/Braided/</code> and friends — which is a different
-object.) <code>Mathlib/GroupTheory/</code> carries <code>Coxeter</code> but not the braid group."</p>
+object.) <a href="https://github.com/litlfred/qou/tree/HEAD/Mathlib/GroupTheory"><code>Mathlib/GroupTheory/</code></a> carries <code>Coxeter</code> but not the braid group."</p>
 </blockquote>
 <p>The rest of the file is unaffected: <code>exponentSum</code> and its well-definedness argument
 stand, and the <code>PresentedGroup</code> construction is the right one.</p>

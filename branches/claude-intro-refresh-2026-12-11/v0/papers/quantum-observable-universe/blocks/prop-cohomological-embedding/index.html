@@ -39,7 +39,7 @@
     "magic-numbers",
     "shell-model"
   ],
-  "leanRef": "qou:QOU.Archimedean.cohomological_embedding",
+  "leanRef": "qou:QOU.Archimedean.cohomological_embedding_statement",
   "text": "cohomological-embedding.md",
   "leanSource": "cohomological-embedding.lean",
   "provenance": "authored"
@@ -93,12 +93,8 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <pre><code class="language-math math-display">  k_{\max}(r, p, g)
   = \max\!\left\{k : \frac{(r-1)(p^k - 1)}{2} \leq g\right\}</code></pre>
 <p><strong>(iii)</strong> <em>Rank bound.</em> The Jones evaluations of the embeddable torus knots on the irreducible characters of <code class="language-math math-inline">H_2(q)</code> and <code class="language-math math-inline">H_3(q)</code> form a block matrix of rank at most <code class="language-math math-inline">4</code> for every <code class="language-math math-inline">q</code>, so they do not span the <code class="language-math math-inline">5</code>-dimensional space of irrep characters. (Corrected 2026-12-04: this item previously claimed completeness, which is false; Lean <code>QOU.BringsSurface.TorusEvaluationBlockRank</code>.)</p>
-<p><strong>(iv)</strong> <em>Genus 4 is forced.</em> Assume that <code class="language-math math-inline">T_{2,3}</code> and <code class="language-math math-inline">T_{2,9}</code> are embeddable on <code class="language-math math-inline">\Sigma_g</code> and <code class="language-math math-inline">T_{2,11}</code> is not. Then <code class="language-math math-inline">g = 4</code> and <code class="language-math math-inline">\chi(\Sigma_g) = -6</code>, and the embeddable torus knots are exactly <code class="language-math math-inline">T_{2,3}, T_{2,5}, T_{2,7}, T_{2,9}, T_{3,4}, T_{3,5}</code>.</p>
+<p><strong>(iv)</strong> <em>Genus 4 is forced.</em> Assume that <code class="language-math math-inline">T_{2,3}</code> and <code class="language-math math-inline">T_{2,9}</code> are embeddable on <code class="language-math math-inline">\Sigma_g</code> and <code class="language-math math-inline">T_{2,11}</code> is not. Then <code class="language-math math-inline">g = 4</code> and <code class="language-math math-inline">\chi(\Sigma_g) = -6</code>, and the embeddable torus knots <code class="language-math math-inline">T_{r,s}</code> with <code class="language-math math-inline">2 \le r &#x3C; s</code> are exactly <code class="language-math math-inline">T_{2,3}, T_{2,5}, T_{2,7}, T_{2,9}, T_{3,4}, T_{3,5}</code>.</p>
 <p>See <a href="../../../../../en/quantum-observable-universe/#tbl:cohomological-embedding-table1-data">Table 1</a>.</p>
-<p>The cohomology of <code class="language-math math-inline">\Sigma_4</code> admits a knot basis:</p>
-<pre><code class="language-math math-display">  H^*(\Sigma_4)
-  = \underbrace{H^0 \oplus H^2}_{\dim 2} \oplus \underbrace{H^{1,0}}_{\dim 4} \oplus \underbrace{H^{0,1}}_{\dim 4}</code></pre>
-<p>See <a href="../../../../../en/quantum-observable-universe/#tbl:cohomological-embedding-table2-data">Table 2</a>.</p>
 <p>The <code class="language-math math-inline">6</code> embeddable knots do not form a basis of the <code class="language-math math-inline">5</code>-dimensional space of irrep characters: by (iii) their evaluations span at most <code class="language-math math-inline">4</code> dimensions.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
@@ -113,7 +109,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/rem-fivefold-symmetry</dd>
 <dt>examples</dt><dd>papers/quantum-observable-universe/blocks/rem-fivefold-symmetry</dd>
 <dt>tags</dt><dd><ul><li>cohomological-embedding</li><li>torus-knot</li><li>representation</li><li>jones-polynomial</li><li>genus</li><li>completeness</li><li>magic-numbers</li><li>shell-model</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.Archimedean.cohomological_embedding</dd>
+<dt>leanRef</dt><dd>qou:QOU.Archimedean.cohomological_embedding_statement</dd>
 <dt>text</dt><dd>cohomological-embedding.md</dd>
 <dt>leanSource</dt><dd>cohomological-embedding.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

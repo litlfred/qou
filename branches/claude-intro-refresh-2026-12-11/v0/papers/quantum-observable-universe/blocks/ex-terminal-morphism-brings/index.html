@@ -25,6 +25,7 @@
   "title": "Constructive terminal morphism to Bring's QOU",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-descartes",
+    "papers/quantum-observable-universe/blocks/rem-brings-is-qou-passage",
     "papers/speculative-open-problems/blocks/ex-tannaka-krein-su2",
     "papers/quantum-observable-universe/blocks/prop-vacuum-state"
   ],
@@ -78,7 +79,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/ex-terminal-morphism-brings</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#ex:terminal-morphism-brings">en/quantum-observable-universe/#ex:terminal-morphism-brings</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Example</span> <strong>Constructive terminal morphism to Bring's QOU.</strong> The unique terminal morphism is constructed from any Descartes universe <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> in <code class="language-math math-inline">\mathbf{C}_{-6}</code> to Bring's QOU <code class="language-math math-inline">(\mathbf{C}_B, A_B, \tau_B)</code>.</p>
+<p><span class="fa-block-kind">Example</span> <strong>Constructive terminal morphism to Bring's QOU.</strong> This example sketches the unique morphism from a Descartes universe <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> in <code class="language-math math-inline">\mathbf{C}_{-6}</code> to Bring's QOU <code class="language-math math-inline">(\mathbf{C}_B, A_B, \tau_B)</code>. It is conditional, as item 2 of <a href="../../../../../en/quantum-observable-universe/#thm:descartes">the Descartes theorem</a> is: it assumes that Bring's QOU exists as an object of <code class="language-math math-inline">\mathbf{C}_{-6}</code>, that is, the hypotheses of <a href="../../../../../en/quantum-observable-universe/#rem:brings-is-qou-passage">Bring's surface as a QOU</a>, and that <code class="language-math math-inline">S_5</code>-equivariant isomorphisms of base curves lift uniquely to QOU maps. The steps below illustrate what such a morphism consists of under those assumptions; they do not remove them.</p>
 <p><strong>Step 1: Fix the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a>.</strong>
 Objects of <code class="language-math math-inline">\mathbf{C}_{-6}</code> are taken at a fixed value of the aether parameter <code class="language-math math-inline">q</code>: each carries a specialisation <code class="language-math math-inline">\iota \colon \mathbb{Z}[q, q^{-1}] \to k</code>, and morphisms commute with these specialisations. The <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-archimedean-condition">Descartes condition</a> <code class="language-math math-inline">\chi_{\mathrm{eu}}(M_0) = -6</code> constrains the base curve, not <code class="language-math math-inline">q</code>; <code class="language-math math-inline">q</code> ranges over its admissible values, and the local value <code class="language-math math-inline">q_0</code> is one of them. For source and target in <code class="language-math math-inline">\mathbf{C}_{-6}</code> the specialisations <code class="language-math math-inline">\iota, \iota_B</code> therefore agree, which gives an isomorphism of base rings. Define <code class="language-math math-inline">\phi_0 \colon k \to k</code> as the identity. The terminality below is a statement for each value of <code class="language-math math-inline">q</code>.</p>
 <p><strong>Step 2: Construct the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-monoidal-functor">monoidal functor</a>.</strong>
@@ -105,7 +106,7 @@ Suppose <code class="language-math math-inline">\phi'</code> is another such mor
 <dt>label</dt><dd>ex:terminal-morphism-brings</dd>
 <dt>kind</dt><dd>example</dd>
 <dt>title</dt><dd>Constructive terminal morphism to Bring's QOU</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-descartes</li><li>papers/speculative-open-problems/blocks/ex-tannaka-krein-su2</li><li>papers/quantum-observable-universe/blocks/prop-vacuum-state</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-descartes</li><li>papers/quantum-observable-universe/blocks/rem-brings-is-qou-passage</li><li>papers/speculative-open-problems/blocks/ex-tannaka-krein-su2</li><li>papers/quantum-observable-universe/blocks/prop-vacuum-state</li></ul></dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/thm-descartes</dd>
 <dt>tags</dt><dd><ul><li>brings-surface</li><li>terminal-object</li><li>constructive</li><li>archimedean-universe</li></ul></dd>
 <dt>text</dt><dd>terminal-morphism-brings.md</dd>

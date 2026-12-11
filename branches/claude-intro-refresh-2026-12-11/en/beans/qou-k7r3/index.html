@@ -18,10 +18,10 @@
   "dcterms:identifier": "qou-k7r3",
   "dcterms:title": "Exact Q(q) seminormal blocks for the three cited H_3A producers (follow-up to qou-ugh9)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-11T17:40:00Z",
-  "dcterms:modified": "2026-12-11T17:40:00Z",
+  "dcterms:modified": "2026-12-11T20:30:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-n72n/",
     "dcterms:identifier": "qou-n72n",
@@ -30,7 +30,7 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-k7r3--exact-qq-seminormal-h3a-cited-producers.md"
   },
-  "dcterms:description": "PR 13550 (qou-ugh9) moved `chi_sym_alt_closed_form`, `h2s_chirality_residue_s3_holonomy` and `hybridization_sp_gap_braid` from the float64 npz cache to mpf blocks (`QOU_H3A_MPF=1`). The project prefers exact values, so this bean does the exact step: call `_cached_seminormal(shape, q)` with a sympy Symbol (the symbolic path already exists, held in memory) and reduce every cited trace in Q(q) before evaluating at the pin.\n\nThese producers use small shapes ((3), (2,1) and the chi_sym shapes), so the symbolic build is cheap. Expected payoff: the h2s chiral characters on (2,1), now about 1e-71 at mpf, become exactly 0 as rational functions.\n\n## Done when\n\nThe three witnesses record their cited quantities as exact elements of Q(q), with 80-digit values at q_0, and any identically-zero quantity is shown as exactly 0."
+  "dcterms:description": "PR 13550 (qou-ugh9) moved `chi_sym_alt_closed_form`, `h2s_chirality_residue_s3_holonomy` and `hybridization_sp_gap_braid` from the float64 npz cache to mpf blocks (`QOU_H3A_MPF=1`). The project prefers exact values, so this bean does the exact step: call `_cached_seminormal(shape, q)` with a sympy Symbol (the symbolic path already exists, held in memory) and reduce every cited trace in Q(q) before evaluating at the pin.\n\nThese producers use small shapes ((3), (2,1) and the chi_sym shapes), so the symbolic build is cheap. Expected payoff: the h2s chiral characters on (2,1), now about 1e-71 at mpf, become exactly 0 as rational functions.\n\n## Done when\n\nThe three witnesses record their cited quantities as exact elements of Q(q), with 80-digit values at q_0, and any identically-zero quantity is shown as exactly 0.\n\n## Done (2026-12-11, PR 13602)\n\nh2s: both (2,1) lone-pair characters are identically 0 in Q(q), asserted. hybridization: s on (3) is exactly q^3. chi_sym_alt_closed_form stays on mpf: its blocks are 1-dimensional and its precision is set by the colour offset delta."
 }
 </script>
 <style>
@@ -1192,14 +1192,14 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
   <div class="bb-badges">
     <span class="bb-pill is-id">qou-k7r3</span>
     <span class="bb-pill is-type is-task">story</span>
-    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-status is-completed">completed</span>
     <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
   </div>
   <h1>Exact Q(q) seminormal blocks for the three cited H_3A producers (follow-up to qou-ugh9)</h1>
   <div class="bb-toolbar">
     <div class="bb-stamps">
       <span>Created <time datetime="2026-12-11T17:40:00Z">2026-12-11 17:40 UTC</time></span>
-      <span>Updated <time datetime="2026-12-11T17:40:00Z">2026-12-11 17:40 UTC</time></span>
+      <span>Updated <time datetime="2026-12-11T20:30:00Z">2026-12-11 20:30 UTC</time></span>
     </div>
     <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-k7r3--exact-qq-seminormal-h3a-cited-producers.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-k7r3--exact-qq-seminormal-h3a-cited-producers.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
   </div>
@@ -1209,12 +1209,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
     <h2 class="fa-workplan-panel-title">Details</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Id</th><td><code>qou-k7r3</code></td></tr>
-      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
       <tr><th scope="row">Part of</th><td><a href="../qou-n72n/">Epic: exact solutions — replace every numerical search behind a paper-cited value with an exact solution</a> <a href="../qou-n72n/"><code>qou-n72n</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-12-11T17:40:00Z">2026-12-11 17:40 UTC</time></td></tr>
-      <tr><th scope="row">Updated</th><td><time datetime="2026-12-11T17:40:00Z">2026-12-11 17:40 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-11T20:30:00Z">2026-12-11 20:30 UTC</time></td></tr>
     </tbody></table>
   </section>
   <section class="fa-workplan-panel" aria-label="Dependencies">
@@ -1232,6 +1232,8 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>These producers use small shapes ((3), (2,1) and the chi_sym shapes), so the symbolic build is cheap. Expected payoff: the h2s chiral characters on (2,1), now about 1e-71 at mpf, become exactly 0 as rational functions.</p>
 <h2>Done when</h2>
 <p>The three witnesses record their cited quantities as exact elements of Q(q), with 80-digit values at q_0, and any identically-zero quantity is shown as exactly 0.</p>
+<h2>Done (2026-12-11, <a href="https://github.com/litlfred/qou/pull/13602">PR 13602</a>)</h2>
+<p>h2s: both (2,1) lone-pair characters are identically 0 in Q(q), asserted. hybridization: s on (3) is exactly q^3. chi_sym_alt_closed_form stays on mpf: its blocks are 1-dimensional and its precision is set by the colour offset delta.</p>
 
 
 </section>

@@ -18,10 +18,10 @@
   "dcterms:identifier": "qou-wqm3",
   "dcterms:title": "Exact LP inputs and backend for 4 pyhecke lp_dual_solver producers (rho_k_h3a_gg_trajectory, borromean-axial-coupling, lp_confinement_nf_forcing, hbond_vdw_sdp)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-11T18:00:00Z",
-  "dcterms:modified": "2026-12-11T18:00:00Z",
+  "dcterms:modified": "2026-12-11T20:30:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-n72n/",
     "dcterms:identifier": "qou-n72n",
@@ -30,7 +30,7 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wqm3--exact-lp-inputs-pyhecke-solver.md"
   },
-  "dcterms:description": "- `computations/rho_k_h3a_gg_trajectory.py`: `scipy.optimize.linprog` x2 via `pyhecke/lp_dual_solver.py` lines 1300-1312 (scipy backend, float marginals).\n- `computations/borromean-axial-coupling.py` line 235: float pairing `u_A @ GRAM_INV[ix_(A,A)] @ obs_A` after the LP.\n- `computations/lp_confinement_nf_forcing.py` lines 171-184: float64 Gram diagonal fed to the solver.\n- `computations/hbond_vdw_sdp.py` lines 172-173: float64 `np.diag([tr_ep, tr_em])` fed to clarabel-MPFR (50 dps).\n\nExact route: `computations/exact_lp.py` from PR 13503 (box, capacity-box and single-equality L1 closed forms with dual certificates), or an exact rational dual certificate checked in Fractions on the active set; build inputs from exact traces, not float64.\n\n## Done when\n\nEach LP optimum and dual is exact (or certified by an exact dual check), with inputs never passing through float64.\n\nFound by the qou-zxm2 runtime call count (2026-12-11, main 143504f39); see qou-zxm2 for the method."
+  "dcterms:description": "- `computations/rho_k_h3a_gg_trajectory.py`: `scipy.optimize.linprog` x2 via `pyhecke/lp_dual_solver.py` lines 1300-1312 (scipy backend, float marginals).\n- `computations/borromean-axial-coupling.py` line 235: float pairing `u_A @ GRAM_INV[ix_(A,A)] @ obs_A` after the LP.\n- `computations/lp_confinement_nf_forcing.py` lines 171-184: float64 Gram diagonal fed to the solver.\n- `computations/hbond_vdw_sdp.py` lines 172-173: float64 `np.diag([tr_ep, tr_em])` fed to clarabel-MPFR (50 dps).\n\nExact route: `computations/exact_lp.py` from PR 13503 (box, capacity-box and single-equality L1 closed forms with dual certificates), or an exact rational dual certificate checked in Fractions on the active set; build inputs from exact traces, not float64.\n\n## Done when\n\nEach LP optimum and dual is exact (or certified by an exact dual check), with inputs never passing through float64.\n\nFound by the qou-zxm2 runtime call count (2026-12-11, main 143504f39); see qou-zxm2 for the method.\n\n## Progress (2026-12-11, PR 13599)\n\nexact_lp.simplex_lp_min plus as_lp_dual_result give the closed form for a positive diagonal Gram. Done: rho_k_h3a_gg_trajectory (G = I, costs at mpf), lp_confinement_nf_forcing (exact over Q), hbond_vdw_sdp (mpf). Open: borromean-axial-coupling, which has a general 6x6 Gram read from the float gram-matrix-dual witness. It needs the exact Q(q) Gram (qou-vhbw) and a general exact LP certificate."
 }
 </script>
 <style>
@@ -1192,14 +1192,14 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
   <div class="bb-badges">
     <span class="bb-pill is-id">qou-wqm3</span>
     <span class="bb-pill is-type is-task">story</span>
-    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-status is-in-progress">in progress</span>
     <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
   </div>
   <h1>Exact LP inputs and backend for 4 pyhecke lp_dual_solver producers (rho_k_h3a_gg_trajectory, borromean-axial-coupling, lp_confinement_nf_forcing, hbond_vdw_sdp)</h1>
   <div class="bb-toolbar">
     <div class="bb-stamps">
       <span>Created <time datetime="2026-12-11T18:00:00Z">2026-12-11 18:00 UTC</time></span>
-      <span>Updated <time datetime="2026-12-11T18:00:00Z">2026-12-11 18:00 UTC</time></span>
+      <span>Updated <time datetime="2026-12-11T20:30:00Z">2026-12-11 20:30 UTC</time></span>
     </div>
     <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wqm3--exact-lp-inputs-pyhecke-solver.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-wqm3--exact-lp-inputs-pyhecke-solver.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
   </div>
@@ -1209,12 +1209,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
     <h2 class="fa-workplan-panel-title">Details</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Id</th><td><code>qou-wqm3</code></td></tr>
-      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Status</th><td>in progress</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
       <tr><th scope="row">Part of</th><td><a href="../qou-n72n/">Epic: exact solutions — replace every numerical search behind a paper-cited value with an exact solution</a> <a href="../qou-n72n/"><code>qou-n72n</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-12-11T18:00:00Z">2026-12-11 18:00 UTC</time></td></tr>
-      <tr><th scope="row">Updated</th><td><time datetime="2026-12-11T18:00:00Z">2026-12-11 18:00 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-11T20:30:00Z">2026-12-11 20:30 UTC</time></td></tr>
     </tbody></table>
   </section>
   <section class="fa-workplan-panel" aria-label="Dependencies">
@@ -1234,10 +1234,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/lp_confinement_nf_forcing.py"><code>computations/lp_confinement_nf_forcing.py</code></a> lines 171-184: float64 Gram diagonal fed to the solver.</li>
 <li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/hbond_vdw_sdp.py"><code>computations/hbond_vdw_sdp.py</code></a> lines 172-173: float64 <code>np.diag([tr_ep, tr_em])</code> fed to clarabel-MPFR (50 dps).</li>
 </ul>
-<p>Exact route: <code>computations/exact_lp.py</code> from <a href="https://github.com/litlfred/qou/pull/13503">PR 13503</a> (box, capacity-box and single-equality L1 closed forms with dual certificates), or an exact rational dual certificate checked in Fractions on the active set; build inputs from exact traces, not float64.</p>
+<p>Exact route: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/exact_lp.py"><code>computations/exact_lp.py</code></a> from <a href="https://github.com/litlfred/qou/pull/13503">PR 13503</a> (box, capacity-box and single-equality L1 closed forms with dual certificates), or an exact rational dual certificate checked in Fractions on the active set; build inputs from exact traces, not float64.</p>
 <h2>Done when</h2>
 <p>Each LP optimum and dual is exact (or certified by an exact dual check), with inputs never passing through float64.</p>
 <p>Found by the <a href="../qou-zxm2/">qou-zxm2</a> runtime call count (2026-12-11, main 143504f39); see <a href="../qou-zxm2/">qou-zxm2</a> for the method.</p>
+<h2>Progress (2026-12-11, <a href="https://github.com/litlfred/qou/pull/13599">PR 13599</a>)</h2>
+<p>exact_lp.simplex_lp_min plus as_lp_dual_result give the closed form for a positive diagonal Gram. Done: rho_k_h3a_gg_trajectory (G = I, costs at mpf), lp_confinement_nf_forcing (exact over Q), hbond_vdw_sdp (mpf). Open: borromean-axial-coupling, which has a general 6x6 Gram read from the float gram-matrix-dual witness. It needs the exact Q(q) Gram (<a href="../qou-vhbw/">qou-vhbw</a>) and a general exact LP certificate.</p>
 
 
 </section>

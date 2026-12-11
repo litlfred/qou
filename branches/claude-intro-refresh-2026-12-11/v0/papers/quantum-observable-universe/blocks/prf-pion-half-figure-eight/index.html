@@ -22,7 +22,7 @@
   ],
   "label": "prf:pion-half-figure-eight",
   "kind": "proof",
-  "title": "Proof of the pion braid and $\\sigma_1\\sigma_2^{-1}$ have identical eigenvalue phases on $V_{(2,1)}$",
+  "title": "Proof that $(\\sigma_1\\sigma_2)^2\\sigma_2\\sigma_1$ and $\\sigma_1\\sigma_2^{-1}$ act by the same matrix on $V_{(2,1)}$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-pion-half-figure-eight"
   ],
@@ -69,51 +69,21 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-pion-half-figure-eight</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:pion-half-figure-eight">en/quantum-observable-universe/#prf:pion-half-figure-eight</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of the pion braid and <code class="language-math math-inline">\sigma_1\sigma_2^{-1}</code> have identical eigenvalue phases on <code class="language-math math-inline">V_{(2,1)}</code>.</strong> Write <code class="language-math math-inline">\rho</code> for the action of <code class="language-math math-inline">B_3</code> on the two-dimensional irreducible
-module <code class="language-math math-inline">V_{(2,1)}</code> of <code class="language-math math-inline">H_3(q)</code>, on which each <code class="language-math math-inline">\rho(\sigma_i)</code> satisfies
-<code class="language-math math-inline">\sigma_i^2 = h\sigma_i + 1</code>, <code class="language-math math-inline">h = q - q^{-1}</code>, and so has the two
-distinct eigenvalues <code class="language-math math-inline">q</code> and <code class="language-math math-inline">-q^{-1}</code>; in particular
-<code class="language-math math-inline">\det\rho(\sigma_i) = -1</code> and <code class="language-math math-inline">\operatorname{tr}\rho(\sigma_i) = h</code>.</p>
-<p><strong>Step 1: the full twist acts trivially.</strong> Put
-<code class="language-math math-inline">Y = \rho(\sigma_1\sigma_2\sigma_1)</code>. The braid relation gives
-<code class="language-math math-inline">Y\rho(\sigma_1)Y^{-1} = \rho(\sigma_2)</code> and <code class="language-math math-inline">Y^2 = \rho(\Delta^2)</code>,
-where <code class="language-math math-inline">\Delta^2 = (\sigma_1\sigma_2)^3</code> is central in <code class="language-math math-inline">B_3</code>. By Schur's
-lemma <code class="language-math math-inline">Y^2 = c\,I</code> for a scalar <code class="language-math math-inline">c \neq 0</code>. If <code class="language-math math-inline">Y</code> were scalar then
-<code class="language-math math-inline">\rho(\sigma_1) = \rho(\sigma_2)</code>, and the diagonalisable operator
-<code class="language-math math-inline">\rho(\sigma_1)</code>, with two distinct eigenvalues, would have invariant
-eigenlines contradicting irreducibility. So <code class="language-math math-inline">Y</code> is a non-scalar root of
-the separable polynomial <code class="language-math math-inline">x^2 - c</code>, hence has eigenvalues <code class="language-math math-inline">\pm\sqrt{c}</code>
-and <code class="language-math math-inline">\det Y = -c</code>. Since <code class="language-math math-inline">\det Y = (\det\rho(\sigma_1))^2\det\rho(\sigma_2) = -1</code>,
-so <code class="language-math math-inline">c = 1</code> and <code class="language-math math-inline">\rho(\Delta^2) = I</code>.</p>
-<p><strong>Step 2: the two braids agree on <code class="language-math math-inline">V_{(2,1)}</code>.</strong> From
-<code class="language-math math-inline">\sigma_1\sigma_2\sigma_1 = \sigma_2\sigma_1\sigma_2</code> it follows that
-<code class="language-math math-inline">\sigma_1^{-1}\sigma_2\sigma_1 = \sigma_2\sigma_1\sigma_2^{-1}</code>, so in <code class="language-math math-inline">B_3</code></p>
+<p><span class="fa-block-kind">Proof</span> <strong>Proof that <code class="language-math math-inline">(\sigma_1\sigma_2)^2\sigma_2\sigma_1</code> and <code class="language-math math-inline">\sigma_1\sigma_2^{-1}</code> act by the same matrix on <code class="language-math math-inline">V_{(2,1)}</code>.</strong> The mechanism is that the full twist <code class="language-math math-inline">\Delta^2 = (\sigma_1\sigma_2)^3</code> acts trivially on <code class="language-math math-inline">V_{(2,1)}</code>, and in <code class="language-math math-inline">B_3</code> the braid <code class="language-math math-inline">\beta_6</code> differs from <code class="language-math math-inline">\sigma_1\sigma_2^{-1}</code> by exactly one full twist. The formal proof checks both facts on explicit <code class="language-math math-inline">2\times 2</code> matrices, so it holds over any commutative ring with <code class="language-math math-inline">q</code> and <code class="language-math math-inline">q^2+1</code> invertible.</p>
+<p><strong>The matrices.</strong> Write <code class="language-math math-inline">\bar q = q^{-1}</code> and <code class="language-math math-inline">t = (q^2+1)^{-1}</code>. In the seminormal basis,</p>
+<pre><code class="language-math math-display">  \rho(\sigma_1) = \begin{pmatrix} q &#x26; 0 \\ 0 &#x26; -\bar q \end{pmatrix},\qquad
+  \rho(\sigma_2) = \begin{pmatrix} -\bar q t &#x26; 1 \\ (q^2-q+1)(q^2+q+1)\,t^2 &#x26; q^3 t \end{pmatrix}.</code></pre>
+<p>Each satisfies the Hecke relation <code class="language-math math-inline">\sigma_i^2 = h\sigma_i + 1</code>, so <code class="language-math math-inline">\rho(\sigma_2)^{-1} = \rho(\sigma_2) - h</code>; the formal proof takes this matrix as the candidate inverse and checks <code class="language-math math-inline">\rho(\sigma_2)\rho(\sigma_2)^{-1} = 1</code> entrywise. It also checks the braid relation <code class="language-math math-inline">\rho(\sigma_1)\rho(\sigma_2)\rho(\sigma_1) = \rho(\sigma_2)\rho(\sigma_1)\rho(\sigma_2)</code>, so <code class="language-math math-inline">\rho</code> is a representation of <code class="language-math math-inline">B_3</code>.</p>
+<p><strong>Step 1: the full twist acts trivially.</strong> Multiplying out, <code class="language-math math-inline">(\rho(\sigma_1)\rho(\sigma_2))^3 = I</code>. The reason is Schur's lemma: <code class="language-math math-inline">\Delta^2</code> is central in <code class="language-math math-inline">B_3</code>, so it acts on the irreducible <code class="language-math math-inline">V_{(2,1)}</code> by a scalar, and that scalar is <code class="language-math math-inline">q^{2c}</code> with <code class="language-math math-inline">c = 0 + 1 - 1 = 0</code> the content sum of the shape <code class="language-math math-inline">(2,1)</code>. Each entry of the matrix identity is a polynomial identity in <code class="language-math math-inline">q</code>, <code class="language-math math-inline">\bar q</code>, <code class="language-math math-inline">t</code> that follows from <code class="language-math math-inline">q\bar q = 1</code> and <code class="language-math math-inline">(q^2+1)t = 1</code>; the formal proof exhibits the combination of these two relations for each entry.</p>
+<p><strong>Step 2: the two braids agree.</strong> The braid relation gives <code class="language-math math-inline">\sigma_1^{-1}\sigma_2\sigma_1 = \sigma_2\sigma_1\sigma_2^{-1}</code>, and so, in <code class="language-math math-inline">B_3</code>,</p>
 <pre><code class="language-math math-display">  \beta_6 = (\sigma_1\sigma_2)^2\sigma_2\sigma_1
   = \Delta^2\,\sigma_2^{-1}\sigma_1^{-1}\sigma_2\sigma_1
   = \Delta^2\,\sigma_2^{-1}\sigma_2\sigma_1\sigma_2^{-1}
   = \Delta^2\,\sigma_1\sigma_2^{-1}.</code></pre>
-<p>By Step 1, <code class="language-math math-inline">\rho(\beta_6) = \rho(\sigma_1\sigma_2^{-1})</code>. The two
-operators coincide, so they have the same eigenvalues and the same
-eigenvalue phases, which is the displayed identity. Squaring,
-<code class="language-math math-inline">\rho(\sigma_1\sigma_2^{-1})^2 = \rho(\beta_6)^2</code>, which is the
-second assertion: on <code class="language-math math-inline">V_{(2,1)}</code> the figure-eight operator is the square
-of the rotation <code class="language-math math-inline">\rho(\beta_6)</code>.</p>
-<p><strong>Step 3: the common eigenvalues.</strong> Let <code class="language-math math-inline">X = \rho(\sigma_1\sigma_2)</code>. Then
-<code class="language-math math-inline">X^3 = \rho(\Delta^2) = I</code> and <code class="language-math math-inline">\det X = 1</code>. <code class="language-math math-inline">X</code> is not scalar (otherwise
-<code class="language-math math-inline">\rho(\sigma_2)</code> would commute with <code class="language-math math-inline">\rho(\sigma_1)</code> and preserve its
-eigenlines), and <code class="language-math math-inline">x^3 - 1</code> is separable, so <code class="language-math math-inline">X</code> has eigenvalues
-<code class="language-math math-inline">\omega, \omega^2</code> with <code class="language-math math-inline">\omega = e^{2\pi i/3}</code>, whence
-<code class="language-math math-inline">\operatorname{tr}X = -1</code>. Since <code class="language-math math-inline">\rho(\sigma_2)^{-1} = \rho(\sigma_2) - h</code>,</p>
-<pre><code class="language-math math-display">  \operatorname{tr}\rho(\sigma_1\sigma_2^{-1})
-  = \operatorname{tr}X - h\operatorname{tr}\rho(\sigma_1)
-  = -(h^2 + 1),</code></pre>
-<p>and the determinant is <code class="language-math math-inline">(-1)(-1)^{-1} = 1</code>. The common characteristic
-polynomial is therefore <code class="language-math math-inline">\lambda^2 + (h^2+1)\lambda + 1</code>, with roots
-<code class="language-math math-inline">\lambda = \tfrac{1}{2}\bigl(-(h^2+1) \pm \sqrt{(h^2+1)^2 - 4}\bigr)</code>. For
-<code class="language-math math-inline">h^2 &#x3C; 1</code>, that is <code class="language-math math-inline">\varphi^{-1} &#x3C; q &#x3C; \varphi</code>, they are complex
-conjugate of modulus <code class="language-math math-inline">1</code> with phase <code class="language-math math-inline">\pm\arccos\bigl(-(h^2+1)/2\bigr)</code>;
-for <code class="language-math math-inline">h^2 \geq 1</code> they are real and negative, with phase <code class="language-math math-inline">\pi</code>. <code class="language-math math-inline">\square</code></p>
+<p>With Step 1 this gives <code class="language-math math-inline">\rho(\beta_6) = \rho(\sigma_1\sigma_2^{-1})</code>. The formal proof checks this matrix equality directly, entry by entry, by the same kind of combination of <code class="language-math math-inline">q\bar q = 1</code> and <code class="language-math math-inline">(q^2+1)t = 1</code>. Squaring both sides gives <code class="language-math math-inline">\rho(\sigma_1\sigma_2^{-1})^2 = \rho(\beta_6)^2</code>.</p>
+<p><strong>Step 3: the common characteristic polynomial.</strong> For the common matrix <code class="language-math math-inline">M = \rho(\sigma_1)\rho(\sigma_2)^{-1}</code>, the trace is <code class="language-math math-inline">q(-\bar q t - h) - \bar q(q^3 t - h) = -(h^2+1)</code> after using <code class="language-math math-inline">q\bar q = 1</code> and <code class="language-math math-inline">(q^2+1)t = 1</code>, and the determinant is <code class="language-math math-inline">\det\rho(\sigma_1)\cdot\det\rho(\sigma_2)^{-1} = (-1)(-1) = 1</code>. A <code class="language-math math-inline">2\times 2</code> matrix has characteristic polynomial <code class="language-math math-inline">\lambda^2 - (\operatorname{tr}M)\lambda + \det M</code>, which here is <code class="language-math math-inline">\lambda^2 + (h^2+1)\lambda + 1</code>. Since the two operators are the same matrix, they share this polynomial, its roots and their phases. <code class="language-math math-inline">\square</code></p>
 </div>
+<div class="fa-block fa-block-remark" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/pion-half-figure-eight-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/pion-half-figure-eight-proof.md</a>.</p>
@@ -121,7 +91,7 @@ for <code class="language-math math-inline">h^2 \geq 1</code> they are real and 
 <dl>
 <dt>label</dt><dd>prf:pion-half-figure-eight</dd>
 <dt>kind</dt><dd>proof</dd>
-<dt>title</dt><dd>Proof of the pion braid and $\sigma_1\sigma_2^{-1}$ have identical eigenvalue phases on $V_{(2,1)}$</dd>
+<dt>title</dt><dd>Proof that $(\sigma_1\sigma_2)^2\sigma_2\sigma_1$ and $\sigma_1\sigma_2^{-1}$ act by the same matrix on $V_{(2,1)}$</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-pion-half-figure-eight</dd>
 <dt>text</dt><dd>pion-half-figure-eight-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>

@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-k7r3",
   "dcterms:title": "Exact Q(q) seminormal blocks for the three cited H_3A producers (follow-up to qou-ugh9)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-11T17:40:00Z",
-  "dcterms:modified": "2026-12-11T17:40:00Z",
+  "dcterms:modified": "2026-12-11T20:30:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-n72n/",
     "dcterms:identifier": "qou-n72n",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-k7r3--exact-qq-seminormal-h3a-cited-producers.md"
   },
-  "dcterms:description": "PR 13550 (qou-ugh9) moved `chi_sym_alt_closed_form`, `h2s_chirality_residue_s3_holonomy` and `hybridization_sp_gap_braid` from the float64 npz cache to mpf blocks (`QOU_H3A_MPF=1`). The project prefers exact values, so this bean does the exact step: call `_cached_seminormal(shape, q)` with a sympy Symbol (the symbolic path already exists, held in memory) and reduce every cited trace in Q(q) before evaluating at the pin.\n\nThese producers use small shapes ((3), (2,1) and the chi_sym shapes), so the symbolic build is cheap. Expected payoff: the h2s chiral characters on (2,1), now about 1e-71 at mpf, become exactly 0 as rational functions.\n\n## Done when\n\nThe three witnesses record their cited quantities as exact elements of Q(q), with 80-digit values at q_0, and any identically-zero quantity is shown as exactly 0."
+  "dcterms:description": "PR 13550 (qou-ugh9) moved `chi_sym_alt_closed_form`, `h2s_chirality_residue_s3_holonomy` and `hybridization_sp_gap_braid` from the float64 npz cache to mpf blocks (`QOU_H3A_MPF=1`). The project prefers exact values, so this bean does the exact step: call `_cached_seminormal(shape, q)` with a sympy Symbol (the symbolic path already exists, held in memory) and reduce every cited trace in Q(q) before evaluating at the pin.\n\nThese producers use small shapes ((3), (2,1) and the chi_sym shapes), so the symbolic build is cheap. Expected payoff: the h2s chiral characters on (2,1), now about 1e-71 at mpf, become exactly 0 as rational functions.\n\n## Done when\n\nThe three witnesses record their cited quantities as exact elements of Q(q), with 80-digit values at q_0, and any identically-zero quantity is shown as exactly 0.\n\n## Done (2026-12-11, PR 13602)\n\nh2s: both (2,1) lone-pair characters are identically 0 in Q(q), asserted. hybridization: s on (3) is exactly q^3. chi_sym_alt_closed_form stays on mpf: its blocks are 1-dimensional and its precision is set by the colour offset delta."
 }

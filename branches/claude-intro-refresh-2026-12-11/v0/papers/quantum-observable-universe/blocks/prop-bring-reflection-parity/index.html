@@ -31,7 +31,8 @@
     "papers/quantum-observable-universe/blocks/prf-bring-reflection-parity"
   ],
   "cites": [
-    "references/edge1978"
+    "references/edge1978",
+    "references/riera-rodriguez-1992"
   ],
   "tags": [
     "brings-surface",
@@ -41,7 +42,7 @@
     "reflection",
     "combinatorial-map"
   ],
-  "leanRef": "qou:QOU.Brings.ReflectionParity.hopf_trace_h1_reversing",
+  "leanRef": "qou:QOU.Brings.ReflectionParity.reflection_parity_statement",
   "text": "bring-reflection-parity.md",
   "provenance": "authored"
 }
@@ -85,9 +86,9 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-bring-reflection-parity</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:bring-reflection-parity">en/quantum-observable-universe/#prop:bring-reflection-parity</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition</span> <strong>Reflection parity of the harmonics of Bring's surface.</strong> <em>On the darts <code class="language-math math-inline">S_5</code> of <a href="../../../../../en/quantum-observable-universe/#lem:bring-map-euler-characteristic">the Bring map</a>, let <code class="language-math math-inline">T = (2\,4)</code>, the unique element with <code class="language-math math-inline">TST = S^{-1}</code>, <code class="language-math math-inline">TAT = A</code> and <code class="language-math math-inline">T^2 = 1</code>. Then <code class="language-math math-inline">c(x) = xT</code> is an orientation-reversing automorphism of the map that commutes with <code class="language-math math-inline">S_5</code>, and the full isometry group is <code class="language-math math-inline">S_5 \times \langle c \rangle</code>, of order <code class="language-math math-inline">240</code>.</em></p>
+<p><span class="fa-block-kind">Proposition</span> <strong>Reflection parity of the harmonics of Bring's surface.</strong> <em>On the darts <code class="language-math math-inline">S_5</code> of <a href="../../../../../en/quantum-observable-universe/#lem:bring-map-euler-characteristic">the Bring map</a>, let <code class="language-math math-inline">T = (2\,4)</code>, the unique element with <code class="language-math math-inline">TST = S^{-1}</code>, <code class="language-math math-inline">TAT = A</code> and <code class="language-math math-inline">T^2 = 1</code>. Then <code class="language-math math-inline">c(x) = xT</code> is an orientation-reversing automorphism of the map that commutes with <code class="language-math math-inline">S_5</code>. Since the conformal automorphism group of Bring's curve is <code class="language-math math-inline">S_5</code> <span class="cite" data-keys="riera-rodriguez-1992">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/riera-rodriguez-1992/">Riera and Rodríguez 1992</a>]</span>, the full isometry group is <code class="language-math math-inline">S_5 \times \langle c \rangle</code>, of order <code class="language-math math-inline">240</code>.</em></p>
 <ol>
-<li><em><code class="language-math math-inline">c</code> fixes no vertex, edge or face, so it acts freely. <code class="language-math math-inline">\mathcal{B}/c</code> is a closed non-orientable surface with <code class="language-math math-inline">\chi = -3</code>. This matches the curve: <code class="language-math math-inline">c</code> is complex conjugation, and <code class="language-math math-inline">\sum x_i^2 = 0</code> has no nonzero real solution.</em></li>
+<li><em><code class="language-math math-inline">c</code> fixes no vertex, edge or face, so it acts freely. <code class="language-math math-inline">\mathcal{B}/c</code> is a closed non-orientable surface with <code class="language-math math-inline">\chi = -3</code>. This matches the curve, where complex conjugation, an orientation-reversing isometry commuting with <code class="language-math math-inline">S_5</code>, has no fixed point, because <code class="language-math math-inline">\sum x_i^2 = 0</code> has no nonzero real solution.</em></li>
 <li><em>The sides of the <code class="language-math math-inline">(2,4,5)</code> flag triangle are the mirrors of <code class="language-math math-inline">(T, c)</code>, <code class="language-math math-inline">(ST, c)</code> and <code class="language-math math-inline">(AT, c)</code>. Their pairwise products are <code class="language-math math-inline">S^{-1}</code>, <code class="language-math math-inline">A</code> and <code class="language-math math-inline">SA</code>, and <code class="language-math math-inline">T</code> is odd while <code class="language-math math-inline">ST</code> and <code class="language-math math-inline">AT</code> are even. So the four one-dimensional types are boundary problems on the triangle: <code class="language-math math-inline">[5]^+</code> is Neumann on every side, <code class="language-math math-inline">[5]^-</code> is Dirichlet on every side, <code class="language-math math-inline">[1^5]^+</code> is Dirichlet on the edge side and Neumann on the other two, and <code class="language-math math-inline">[1^5]^-</code> is the reverse.</em></li>
 <li><em>Every type of <a href="../../../../../en/quantum-observable-universe/#prop:bring-harmonic-types">the classification by <code class="language-math math-inline">S_5</code> type</a> splits as <code class="language-math math-inline">\rho^+ \oplus \rho^-</code>, and the fourteen types of <code class="language-math math-inline">S_5 \times C_2</code> are exhaustive. The harmonic <code class="language-math math-inline">1</code>-cochains are <code class="language-math math-inline">[2,1^3]^+ \oplus [2,1^3]^-</code>. The vertex functions are <code class="language-math math-inline">[5]^+ + [4,1]^+ + [2,1^3]^- + [3,2]^+ + [2^2,1]^+ + [2^2,1]^- + [3,1^2]^-</code>.</em></li>
 <li><em>For any eigenspace of the Laplacian, the fourteen multiplicities <code class="language-math math-inline">m_\rho^\pm</code> are integer combinations of its multiplicities on the seven quotients <code class="language-math math-inline">\mathcal{B}/H</code> of <a href="../../../../../en/quantum-observable-universe/#prop:bring-harmonic-types">the classification</a> and on the seven quotients <code class="language-math math-inline">\mathcal{B}/(H \times \langle c \rangle)</code>.</em></li>
@@ -104,9 +105,9 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <dt>title</dt><dd>Reflection parity of the harmonics of Bring's surface</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-bring-harmonic-types</li><li>papers/quantum-observable-universe/blocks/lem-bring-map-euler-characteristic</li></ul></dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-bring-reflection-parity</dd>
-<dt>cites</dt><dd>references/edge1978</dd>
+<dt>cites</dt><dd><ul><li>references/edge1978</li><li>references/riera-rodriguez-1992</li></ul></dd>
 <dt>tags</dt><dd><ul><li>brings-surface</li><li>harmonics</li><li>representation-theory</li><li>maass</li><li>reflection</li><li>combinatorial-map</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.Brings.ReflectionParity.hopf_trace_h1_reversing</dd>
+<dt>leanRef</dt><dd>qou:QOU.Brings.ReflectionParity.reflection_parity_statement</dd>
 <dt>text</dt><dd>bring-reflection-parity.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

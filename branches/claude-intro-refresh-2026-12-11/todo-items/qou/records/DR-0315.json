@@ -1,0 +1,99 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0315",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Slot chart: carry both h·ln Z (Z = ∏1/R_k = \\ | τx\\ | ²/τ(x†x), the pairing fidelity) and Σg(1/R_k) as research columns until F3d's radial pexp decides ln vs polylog",
+  "decides": "Slot chart: carry both h·ln Z (Z = ∏1/R_k = \\ | τx\\ | ²/τ(x†x), the pairing fidelity) and Σg(1/R_k) as research columns until F3d's radial pexp decides ln vs polylog",
+  "statement": "Slot chart: carry both h·ln Z (Z = ∏1/R_k = \\ | τx\\ | ²/τ(x†x), the pairing fidelity) and Σg(1/R_k) as research columns until F3d's radial pexp decides ln vs polylog.",
+  "topics": [
+    "decision-cards"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L488",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L488",
+      "quote": "Carry both until F3d (Recommended)"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-mfx2"
+    }
+  ],
+  "decidedAt": "2026-11-30",
+  "raisedAt": "2026-11-30",
+  "history": [
+    {
+      "at": "2026-11-30",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 488"
+    }
+  ],
+  "summary": "Slot chart: carry both h·ln Z (Z = ∏1/R_k = \\ | τx\\ | ²/τ(x†x), the pairing fidelity) and Σg(1/R_k) as research columns until F3d's radial pexp decides ln vs polylog",
+  "createdAt": "2026-11-30",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L488",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator",
+      "session-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

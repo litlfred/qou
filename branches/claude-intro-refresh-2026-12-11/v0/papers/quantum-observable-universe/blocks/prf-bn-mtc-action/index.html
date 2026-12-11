@@ -24,8 +24,11 @@
   "kind": "proof",
   "title": "Proof of Braid group action on $\\mathbf{V}^{\\otimes n}$ does not factor through $S_n$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-bn-mtc-action"
+    "papers/quantum-observable-universe/blocks/prop-bn-mtc-action",
+    "papers/quantum-observable-universe/blocks/def-observable-mtc",
+    "papers/quantum-observable-universe/blocks/def-braid-group"
   ],
+  "leanRef": "qou:QOU.bnAction",
   "text": "bn-mtc-action-proof.md",
   "provenance": "authored"
 }
@@ -90,6 +93,7 @@ of <code class="language-math math-inline">S_n</code>, so <code class="language-
 that distinguishes the braid <code class="language-math math-inline">\sigma_i</code> from its inverse
 <code class="language-math math-inline">\sigma_i^{-1}</code>, in contrast with the symmetric-group action seen by
 <code class="language-math math-inline">q = 1</code> observables (<a href="../../../../../en/quantum-observable-universe/#rem:u1-phase-tube">the <code class="language-math math-inline">\mathrm{U}(1)</code> phase-tube remark</a>). <code class="language-math math-inline">\square</code></p>
+<p><strong>Lean.</strong> <code>QOU.bnAction</code> proves the non-factorisation step: if a quotient <code class="language-math math-inline">\pi</code> sends <code class="language-math math-inline">\sigma</code> to an involution and a representation <code class="language-math math-inline">\rho</code> sends <code class="language-math math-inline">\sigma</code> to the braiding <code class="language-math math-inline">c_{\mathbf{V},\mathbf{V}}</code> with <code class="language-math math-inline">c_{\mathbf{V},\mathbf{V}}^{\,2} \neq \mathrm{id}</code>, then <code class="language-math math-inline">\rho</code> does not factor through <code class="language-math math-inline">\pi</code>. The underlying group lemma <code>QOU.not_factorsThrough_of_sq_ne_one</code> holds for arbitrary groups. The Lean statement is the case <code class="language-math math-inline">n = 2</code>, where <code class="language-math math-inline">\rho_2(\sigma_1)</code> is the bare braiding; for general <code class="language-math math-inline">n</code> the same lemma applies once <code class="language-math math-inline">\rho_n(\sigma_i)^2 \neq 1</code> is supplied for the whiskered braiding, and that tensor-power step is not formalised.</p>
 </div>
 
 </section>
@@ -99,7 +103,8 @@ that distinguishes the braid <code class="language-math math-inline">\sigma_i</c
 <dt>label</dt><dd>prf:bn-mtc-action</dd>
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof of Braid group action on $\mathbf{V}^{\otimes n}$ does not factor through $S_n$</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-bn-mtc-action</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-bn-mtc-action</li><li>papers/quantum-observable-universe/blocks/def-observable-mtc</li><li>papers/quantum-observable-universe/blocks/def-braid-group</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.bnAction</dd>
 <dt>text</dt><dd>bn-mtc-action-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

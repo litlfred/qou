@@ -47,7 +47,7 @@
     "seifert-genus",
     "S5"
   ],
-  "leanRef": "qou:QOU.BringChiralCinquefoil.bring_trefoil_cinquefoil_channel",
+  "leanRef": "qou:QOU.BringChiralCinquefoil.bring_trefoil_cinquefoil_channel_statement",
   "text": "bring-trefoil-cinquefoil-channel.md",
   "leanSource": "bring-trefoil-cinquefoil-channel.lean",
   "provenance": "authored"
@@ -94,12 +94,11 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Proposition</span> <strong>The trefoil <code class="language-math math-inline">+</code> cinquefoil channel in Bring's <code class="language-math math-inline">\Sigma_4</code>.</strong> In Bring's genus-<code class="language-math math-inline">4</code> surface <code class="language-math math-inline">\Sigma_4</code>:</p>
 <ol>
-<li><strong>Two distinct knots.</strong> The trefoil <code class="language-math math-inline">T_{2,3}</code> (<code class="language-math math-inline">g=1</code>) and the cinquefoil <code class="language-math math-inline">T_{2,5}</code> (<code class="language-math math-inline">g=2</code>) both embed in <code class="language-math math-inline">\Sigma_4</code>, and they are distinct, with <code class="language-math math-inline">g(T_{2,3}) = 1 &#x3C; g(T_{2,5}) = 2 &#x3C; g(\Sigma_4) = 4</code>.</li>
-<li><strong>The <code class="language-math math-inline">\zeta_5</code> symmetry is not a symmetry of the cubic fibre.</strong> A group of order <code class="language-math math-inline">5</code> acts trivially on the three-point colour fibre of the colour-tube cubic, so the <code class="language-math math-inline">5</code>-fold <code class="language-math math-inline">\zeta_5</code> symmetry is not a covering symmetry of that fibre. It is carried instead by the first Lagrange resolvent <code class="language-math math-inline">w_1</code> of the cyclic <code class="language-math math-inline">\mathbb{Z}_5 \subset S_5</code>, an eigenvector of eigenvalue <code class="language-math math-inline">\zeta_5^{-1}</code>, the same weight as the coordinate <code class="language-math math-inline">x</code> of the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-hyperelliptic-quintic">hyperelliptic quintic</a> <code class="language-math math-inline">\mathcal{X}_5</code> under its <code class="language-math math-inline">\mathbb{Z}_5</code> automorphism.</li>
-<li><strong><code class="language-math math-inline">\sqrt5</code> is the only quadratic irrationality of <code class="language-math math-inline">\zeta_5</code>.</strong> The quadratic Gauss sum over the <code class="language-math math-inline">\mathbb{Z}_5</code>-orbit satisfies</li>
+<li><strong>Two distinct knots.</strong> The trefoil <code class="language-math math-inline">T_{2,3}</code> (<code class="language-math math-inline">g=1</code>) and the cinquefoil <code class="language-math math-inline">T_{2,5}</code> (<code class="language-math math-inline">g=2</code>) both embed in <code class="language-math math-inline">\Sigma_4</code> (they are on <a href="../../../../../en/quantum-observable-universe/#prop:torus-embeddable-complete">the complete list of embeddable torus knots</a>), and they are distinct, with <code class="language-math math-inline">g(T_{2,3}) = 1 &#x3C; g(T_{2,5}) = 2 &#x3C; g(\Sigma_4) = 4</code>.</li>
+<li><strong>The <code class="language-math math-inline">\zeta_5</code> symmetry is not a symmetry of the cubic fibre.</strong> A group of order <code class="language-math math-inline">5</code> acts trivially on any set of three points, in particular on the three-point colour fibre of the colour-tube cubic, so the <code class="language-math math-inline">5</code>-fold <code class="language-math math-inline">\zeta_5</code> symmetry is not a covering symmetry of that fibre.</li>
+<li><strong>The quadratic Gauss sum of <code class="language-math math-inline">\mathbb{Z}_5</code> is <code class="language-math math-inline">+\sqrt5</code>.</strong> With <code class="language-math math-inline">\zeta_5 = e^{2\pi i/5}</code>,</li>
 </ol>
-<pre><code class="language-math math-display">  g \;=\; \sum_{k=0}^{4} \zeta_5^{\,k^2}, \qquad g^2 = 5, \qquad g = +\sqrt5,</code></pre>
-<p>and <code class="language-math math-inline">\mathbb{Q}(\sqrt5)</code> is the only quadratic subfield of <code class="language-math math-inline">\mathbb{Q}(\zeta_5)</code>: every element of <code class="language-math math-inline">\mathbb{Q}(\zeta_5)</code> of degree <code class="language-math math-inline">2</code> over <code class="language-math math-inline">\mathbb{Q}</code> lies in <code class="language-math math-inline">\mathbb{Q}(\sqrt5)</code>, which contains <code class="language-math math-inline">1/\sqrt5 = \sqrt5/5</code>.</p>
+<pre><code class="language-math math-display">  g \;=\; \sum_{k=0}^{4} \zeta_5^{\,k^2} \;=\; +\sqrt5, \qquad g^2 = 5 .</code></pre>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -113,7 +112,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-torus-embeddable-complete</li><li>papers/quantum-observable-universe/blocks/prop-x5-z5-automorphism</li><li>papers/quantum-observable-universe/blocks/def-hyperelliptic-quintic</li><li>papers/quantum-observable-universe/blocks/prop-lagrange-resolvent-transform</li><li>papers/quantum-observable-universe/blocks/prop-genus-maximal-descent</li><li>papers/quantum-observable-universe/blocks/rem-color-tube-cubic</li></ul></dd>
 <dt>cites</dt><dd><ul><li>references/washington1997</li><li>references/bolza1887</li></ul></dd>
 <dt>tags</dt><dd><ul><li>brings-surface</li><li>torus-knot</li><li>trefoil</li><li>cinquefoil</li><li>chirality</li><li>zeta5</li><li>quintic</li><li>sqrt5</li><li>seifert-genus</li><li>S5</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.BringChiralCinquefoil.bring_trefoil_cinquefoil_channel</dd>
+<dt>leanRef</dt><dd>qou:QOU.BringChiralCinquefoil.bring_trefoil_cinquefoil_channel_statement</dd>
 <dt>text</dt><dd>bring-trefoil-cinquefoil-channel.md</dd>
 <dt>leanSource</dt><dd>bring-trefoil-cinquefoil-channel.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

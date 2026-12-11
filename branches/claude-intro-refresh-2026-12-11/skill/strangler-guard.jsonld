@@ -4,9 +4,9 @@
   "partOf": "https://litlfred.github.io/qou/qou.jsonld",
   "staging": {
     "branch": "claude/intro-refresh-2026-12-11",
-    "sha": "bde4862449b3eb0a613d8ea350fbb05f877d52d7",
+    "sha": "452b31b7b4ee85a7c19a3d1066b0f0963c5235e2",
     "pr": "claude/intro-refresh-2026-12-11",
-    "run": "48834924699"
+    "run": "48856128040"
   },
   "@graph": [
     {
@@ -16,7 +16,7 @@
       "title": "Strangler guard",
       "description": "Keep a finished strangler finished. Use when a commit or PR touches Lean or a ratchet baseline, when merging a qou PR, when a lean-qa ratchet goes red on main, or when starting or closing a strangler migration (transcendental boundary, per-theorem transcendental, generic base ring, MathlibExt namespace, divided powers, Coev routing, local classical use, pre-transcription functor boundaries T0..T5). Runs every strict lean-qa ratchet diff-scoped, so only crossings the change itself adds are reported, and refuses baseline growth.",
       "instructionsPath": "skills/local/strangler-guard.md",
-      "instructionLines": 156,
+      "instructionLines": 164,
       "hasInstructions": true,
       "hasIOContract": false,
       "ambiguous": true

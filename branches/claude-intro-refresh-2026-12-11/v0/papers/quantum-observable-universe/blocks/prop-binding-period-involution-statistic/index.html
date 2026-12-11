@@ -26,7 +26,10 @@
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-binding-period-involution-statistic"
   ],
-  "leanRef": "qou:QOU.Mass.BindingInvolutionStatistic.binding_period_involution_statistic_four",
+  "cites": [
+    "references/stanley1999",
+    "references/sagan2001"
+  ],
   "text": "binding-period-involution-statistic.md",
   "leanSource": "binding-period-involution-statistic.lean",
   "provenance": "authored"
@@ -86,16 +89,7 @@ be the content sum of a shape. Then</em></p>
 \;=\;
 \sum_{w \in \mathrm{Inv}(S_n)} q^{\,2\,\mathrm{maj}(w) + \mathrm{content}(\lambda(w))} .</code></pre>
 <p><em>In particular both sides specialise at <code class="language-math math-inline">q = 1</code> to the involution count
-<code class="language-math math-inline">I(n)</code>. The common value is a polynomial in <code class="language-math math-inline">q</code> of degree</em></p>
-<pre><code class="language-math math-display">\deg \;=\; n^{2} \;-\; H_{\min}(n),
-\qquad
-H_{\min}(n) \;=\; \min_{\lambda \vdash n} \sum_{c \in \lambda} h(c),</code></pre>
-<p><em>the minimum being over partitions of <code class="language-math math-inline">n</code> of the total hook length. Writing
-<code class="language-math math-inline">T_k = k(k+1)/2</code>, this minimum is itself closed-form,</em></p>
-<pre><code class="language-math math-display">H_{\min}(n) \;=\; 2n - 1 \;+\; \sum_{k \ge 2,\; T_k \le n-1} (n - T_k)
-\;=\; \tfrac{2\sqrt{2}}{3}\, n^{3/2} + O(n),</code></pre>
-<p><em>attained at the staircase <code class="language-math math-inline">(k, k-1, \dots, 1)</code> when <code class="language-math math-inline">n = T_k</code> is triangular,
-where it equals the square pyramidal number <code class="language-math math-inline">k(k+1)(2k+1)/6</code>.</em></p>
+<code class="language-math math-inline">I(n)</code>.</em></p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -107,7 +101,7 @@ where it equals the square pyramidal number <code class="language-math math-inli
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>The balanced dimension sum is the involution generating function for $2\,\mathrm{maj} + \mathrm{content} \circ \mathrm{RSK}$</dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-binding-period-involution-statistic</dd>
-<dt>leanRef</dt><dd>qou:QOU.Mass.BindingInvolutionStatistic.binding_period_involution_statistic_four</dd>
+<dt>cites</dt><dd><ul><li>references/stanley1999</li><li>references/sagan2001</li></ul></dd>
 <dt>text</dt><dd>binding-period-involution-statistic.md</dd>
 <dt>leanSource</dt><dd>binding-period-involution-statistic.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

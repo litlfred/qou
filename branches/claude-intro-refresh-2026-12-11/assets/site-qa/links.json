@@ -1,6 +1,6 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 81438,
+ "pages": 81473,
  "unresolved": [
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
@@ -2327,6 +2327,10 @@
    "href": "branches/"
   },
   {
+   "page": "index.html",
+   "href": "decisions/"
+  },
+  {
    "page": "ru/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/lean/MathlibExt/ClausenFunctionMathlibFiller.lean"
   },
@@ -2851,10 +2855,6 @@
    "href": "../../../../../en/quantum-observable-universe/strand-charges-are-holomorphic-differentials.md"
   },
   {
-   "page": "v0/papers/quantum-observable-universe/blocks/prop-categorical-mass-markov/index.html",
-   "href": "../../../../../en/quantum-observable-universe/binding-qbeta-complex-volume.md"
-  },
-  {
    "page": "v0/papers/quantum-observable-universe/blocks/prop-chirality-sign-is-hypercharge-sign/index.html",
    "href": "../../../../../en/quantum-observable-universe/even-strand-generation.md"
   },
@@ -2905,10 +2905,6 @@
   {
    "page": "v0/papers/quantum-observable-universe/blocks/prop-h3-markov-wenzl-weights/index.html",
    "href": "../../../../../en/quantum-observable-universe/borromean-markov-trace-closed-form.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/prop-hecke-branching-trace-decomposition/index.html",
-   "href": "../../../../../en/quantum-observable-universe/operator-valued-magnitude-budget.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/prop-hecke-sign-channel-is-fermi/index.html",
@@ -3317,6 +3313,10 @@
   {
    "page": "v0/papers/quantum-observable-universe/blocks/rem-calibration-inputs/index.html",
    "href": "../../../../../en/nuclear-interactions/neutron-qvalue-symbolic.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/rem-categorical-mass-markov-framing/index.html",
+   "href": "../../../../../en/quantum-observable-universe/binding-qbeta-complex-volume.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/rem-channel-rotation-askey-lit/index.html",

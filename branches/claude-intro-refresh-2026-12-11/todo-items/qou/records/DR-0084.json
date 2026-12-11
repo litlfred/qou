@@ -1,0 +1,112 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0084",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "𝔈 is a categorical energy, and its scale to physical energy is still to be derived, hopefully from CAL-1/2/3",
+  "decides": "𝔈 is a categorical energy, and its scale to physical energy is still to be derived, hopefully from CAL-1/2/3",
+  "statement": "𝔈 is a categorical energy, and its scale to physical energy is still to be derived, hopefully from CAL-1/2/3.",
+  "topics": [
+    "pull-requests",
+    "beans",
+    "mass"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L328",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L328",
+      "quote": "\\frakE is categorical energy. Needs scaling (coming form CAL123 hopefully)"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#9002",
+      "url": "https://github.com/litlfred/qou/pull/9002"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#8955",
+      "url": "https://github.com/litlfred/qou/pull/8955"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-91w7"
+    }
+  ],
+  "decidedAt": "2026-11-22",
+  "raisedAt": "2026-11-22",
+  "history": [
+    {
+      "at": "2026-11-22",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 328"
+    }
+  ],
+  "summary": "𝔈 is a categorical energy, and its scale to physical energy is still to be derived, hopefully from CAL-1/2/3",
+  "createdAt": "2026-11-22",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L328",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "9002",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "8955",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

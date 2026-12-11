@@ -24,7 +24,11 @@
   "kind": "theorem",
   "title": "Generation completeness: all embeddable knots are reachable",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-torus-embeddable-complete"
+    "papers/quantum-observable-universe/blocks/prop-torus-embeddable-complete",
+    "papers/quantum-observable-universe/blocks/prop-torus-knot-generators"
+  ],
+  "cites": [
+    "references/lickorish1997"
   ],
   "tags": [
     "completeness",
@@ -35,7 +39,6 @@
     "spectral-filter",
     "embeddability"
   ],
-  "leanRef": "qou:QOU.Archimedean.generation_completeness",
   "text": "generation-completeness.md",
   "leanSource": "generation-completeness.lean",
   "provenance": "authored"
@@ -80,7 +83,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/thm-generation-completeness</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:generation-completeness">en/quantum-observable-universe/#thm:generation-completeness</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Theorem</span> <strong>Generation completeness: all embeddable knots are reachable.</strong> Every knot embeddable in <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-brings-surface">Bring's surface</a> is reachable from the generator set <code class="language-math math-inline">\mathcal{G}</code> by Skein operations alone. Let <code class="language-math math-inline">K</code> be any knot with Seifert genus <code class="language-math math-inline">g(K) \leq 4</code>. Then <code class="language-math math-inline">K</code> is reachable from <code class="language-math math-inline">\mathcal{G}</code> by a finite sequence of Skein crossing changes. The generation scheme produces every knot type that admits a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-localized-knot">localized knot</a> structure in the Descartes universe.</p>
+<p><span class="fa-block-kind">Theorem</span> <strong>Generation completeness: all embeddable knots are reachable.</strong> Every knot is reachable from the generator set <code class="language-math math-inline">\mathcal{G}</code> by a finite sequence of Skein crossing changes, starting from the unknot <code class="language-math math-inline">T_{1,0} \in \mathcal{G}</code>. In particular every knot <code class="language-math math-inline">K</code> with Seifert genus <code class="language-math math-inline">g(K) \leq 4</code>, the knots embeddable in <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-brings-surface">Bring's surface</a>, is reachable, and the generation scheme produces every knot type that admits a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-localized-knot">localized knot</a> structure in the Descartes universe. The genus bound plays no role in reachability.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -91,9 +94,9 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <dt>label</dt><dd>thm:generation-completeness</dd>
 <dt>kind</dt><dd>theorem</dd>
 <dt>title</dt><dd>Generation completeness: all embeddable knots are reachable</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-torus-embeddable-complete</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-torus-embeddable-complete</li><li>papers/quantum-observable-universe/blocks/prop-torus-knot-generators</li></ul></dd>
+<dt>cites</dt><dd>references/lickorish1997</dd>
 <dt>tags</dt><dd><ul><li>completeness</li><li>skein</li><li>unknotting</li><li>genus</li><li>generation</li><li>spectral-filter</li><li>embeddability</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.Archimedean.generation_completeness</dd>
 <dt>text</dt><dd>generation-completeness.md</dd>
 <dt>leanSource</dt><dd>generation-completeness.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

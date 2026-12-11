@@ -71,43 +71,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-shadow-price-continuity</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:shadow-price-continuity">en/quantum-observable-universe/#prf:shadow-price-continuity</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of continuity of shadow prices on the generic locus.</strong> Both claims come from one observation: a shadow price is built from
-<code class="language-math math-inline">q</code>-integers and quantum dimensions by field operations, so it is a rational
-function of <code class="language-math math-inline">q</code>, and rational functions are continuous wherever their
-denominators do not vanish. The ordering statement then follows because a
-strict inequality between continuous quantities survives small perturbations.</p>
-<p><em>Rationality.</em> The <code class="language-math math-inline">q</code>-factorial <code class="language-math math-inline">[k]_q! = [1]_q [2]_q \cdots [k]_q</code> is a
-product of <code class="language-math math-inline">q</code>-integers, each a Laurent polynomial in <code class="language-math math-inline">q</code>. The quantum
-dimension <code class="language-math math-inline">d_\lambda(q)</code> is, by the quantum hook-length formula, a ratio of
-products of <code class="language-math math-inline">q</code>-integers, so it is a rational function of <code class="language-math math-inline">q</code>; the Wedderburn
-weight <code class="language-math math-inline">w_\lambda(q) = d_q(\lambda)^2/[k]_q!</code> is then rational as well. The
-shadow price of <a href="../../../../../en/quantum-observable-universe/#def:knot-operator-energy">the knot operator energy</a>,</p>
-<pre><code class="language-math math-display">  u_\lambda(q) = \frac{w_\lambda(q)}{d_\lambda(q)} - \frac{1}{[k]_q!},</code></pre>
-<p>is a difference of two quotients. Bringing it over the common denominator
-<code class="language-math math-inline">[k]_q! \cdot d_\lambda(q)</code> writes it as one rational function whose
-denominator is that product, with coefficients in the base ring.</p>
-<p><em>Continuity.</em> On the generic locus, where <code class="language-math math-inline">[k]_q! \cdot d_\lambda(q) \neq 0</code>,
-<code class="language-math math-inline">u_\lambda</code> is a polynomial divided by a nonvanishing polynomial. In
-<code class="language-math math-inline">\mathbb{R}</code> and in <code class="language-math math-inline">\mathbb{Q}_p</code> addition, multiplication and inversion of
-nonzero elements are continuous, so such a quotient is continuous; over
-<code class="language-math math-inline">\mathbb{R}</code> it is moreover smooth, since polynomials are. Over
-<code class="language-math math-inline">\mathbb{F}_p</code> there is no analytic continuity to speak of: the function is
-simply well defined at every point of the locus, and the Zariski topology on
-the finitely many <code class="language-math math-inline">\mathbb{F}_p</code>-points is discrete.</p>
-<p><em>Local ordering.</em> Let <code class="language-math math-inline">q</code> lie in the generic locus of both <code class="language-math math-inline">\lambda_1</code> and
-<code class="language-math math-inline">\lambda_2</code>, so that both shadow prices are defined and continuous near <code class="language-math math-inline">q</code>,
-and suppose <code class="language-math math-inline">\lvert y_{\lambda_1}(q) \rvert &#x3C; \lvert y_{\lambda_2}(q) \rvert</code>.
-The absolute value is continuous, so
-<code class="language-math math-inline">g(q') = \lvert y_{\lambda_2}(q') \rvert - \lvert y_{\lambda_1}(q') \rvert</code> is
-continuous near <code class="language-math math-inline">q</code> with <code class="language-math math-inline">g(q) > 0</code>. The set where <code class="language-math math-inline">g > 0</code> is therefore an
-open neighbourhood <code class="language-math math-inline">U</code> of <code class="language-math math-inline">q</code>, and on <code class="language-math math-inline">U</code> the inequality
-<code class="language-math math-inline">\lvert y_{\lambda_1}(q') \rvert \le \lvert y_{\lambda_2}(q') \rvert</code> holds,
-which is exactly the defining condition of
-<code class="language-math math-inline">\lambda_1 \preceq_q \lambda_2</code> in
-<a href="../../../../../en/quantum-observable-universe/#def:local-shadow-ordering">the local shadow-price ordering</a>. In the
-<code class="language-math math-inline">\mathbb{F}_p</code> case the same conclusion holds with <code class="language-math math-inline">U = \{q\}</code>. <code class="language-math math-inline">\square</code></p>
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of continuity of shadow prices on the generic locus.</strong> Both claims come from one observation: a shadow price is built from its ingredients by ring operations and by inverting the denominators, and those operations are well defined, and continuous, wherever the denominators are invertible. The ordering statement then follows because a strict inequality between continuous quantities survives small perturbations.</p>
+<p><em>The common denominator.</em> Write <code class="language-math math-inline">F = [k]_q!</code> and <code class="language-math math-inline">d = d_\lambda(q)</code>, with inverses <code class="language-math math-inline">F^{-1}</code>, <code class="language-math math-inline">d^{-1}</code>. Multiplying <code class="language-math math-inline">u_\lambda = w_\lambda d^{-1} - F^{-1}</code> by <code class="language-math math-inline">F d</code> and using <code class="language-math math-inline">d d^{-1} = 1</code> and <code class="language-math math-inline">F F^{-1} = 1</code> gives <code class="language-math math-inline">u_\lambda F d = w_\lambda F - d</code>: the shadow price is the numerator <code class="language-math math-inline">w_\lambda F - d</code> over the denominator <code class="language-math math-inline">F d</code>. Conversely, if <code class="language-math math-inline">v\,F d = w_\lambda F - d</code>, multiplying by <code class="language-math math-inline">F^{-1}d^{-1}</code> gives <code class="language-math math-inline">v = w_\lambda d^{-1} - F^{-1}</code>, because <code class="language-math math-inline">F d</code> is a unit. So the quotient is determined uniquely by its numerator and denominator. This uses only the ring axioms, so it holds in every realisation, <code class="language-math math-inline">\mathbb{F}_p</code> included. The formal proof checks both identities by exhibiting each as a combination of the relations <code class="language-math math-inline">d d^{-1} = 1</code>, <code class="language-math math-inline">F F^{-1} = 1</code> (and, for uniqueness, the hypothesis on <code class="language-math math-inline">v</code>).</p>
+<p><em>Continuity.</em> In a normed field, polynomials are continuous (sums and products of the identity and constants), and the quotient of two continuous functions is continuous at every point where the denominator is nonzero, because inversion is continuous away from <code class="language-math math-inline">0</code>. So <code class="language-math math-inline">y_{\lambda_i} = N_i/D_i</code> is continuous at <code class="language-math math-inline">q_0</code> when <code class="language-math math-inline">D_i(q_0) \neq 0</code>. This covers <code class="language-math math-inline">\mathbb{R}</code> and <code class="language-math math-inline">\mathbb{Q}_p</code> at once, since both are normed fields.</p>
+<p><em>Local ordering.</em> The norm is continuous, so <code class="language-math math-inline">q \mapsto |y_{\lambda_1}(q)|</code> and <code class="language-math math-inline">q \mapsto |y_{\lambda_2}(q)|</code> are continuous at <code class="language-math math-inline">q_0</code>, where the first is strictly smaller. A strict inequality between two functions continuous at <code class="language-math math-inline">q_0</code> holds on a whole neighbourhood of <code class="language-math math-inline">q_0</code>, and that neighbourhood contains an open set <code class="language-math math-inline">U \ni q_0</code>. On <code class="language-math math-inline">U</code>, in particular <code class="language-math math-inline">|y_{\lambda_1}(q)| \le |y_{\lambda_2}(q)|</code>, which is exactly the defining condition of <code class="language-math math-inline">\lambda_1 \preceq_{q_0} \lambda_2</code> in <a href="../../../../../en/quantum-observable-universe/#def:local-shadow-ordering">the local shadow-price ordering</a>. <code class="language-math math-inline">\square</code></p>
 </div>
-<div class="fa-block fa-block-proposition" markdown="1">
+<div class="fa-block fa-block-remark" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/climax-volume-mass/shadow-price-continuity-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/climax-volume-mass/shadow-price-continuity-proof.md</a>.</p>

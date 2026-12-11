@@ -1000,12 +1000,12 @@
     "folio/quantum-observable-universe/molecular-construction/co2-vsepr-and-per-bond-energy.md"
    ],
    "formatted": "11.09",
-   "value": 11.09,
+   "value": "11.0900000000000000000000000000000000000000000000000000000000",
    "provenance": {
     "file": "computations/co-bond-order-active-set.witness.json",
     "path": "data.observed_D0_CO_eV",
-    "commitSha": "23924bf73163c27977800788b758fbd1cac82f48",
-    "scriptHash": "93db996b65a6"
+    "commitSha": "16f959f20150181a1d5d00d6cd04c798a69d0558",
+    "scriptHash": "38cf2251a41f"
    }
   },
   {
@@ -1020,8 +1020,8 @@
    "provenance": {
     "file": "computations/co-bond-order-active-set.witness.json",
     "path": "data.sigma_channel_eV",
-    "commitSha": "23924bf73163c27977800788b758fbd1cac82f48",
-    "scriptHash": "93db996b65a6"
+    "commitSha": "16f959f20150181a1d5d00d6cd04c798a69d0558",
+    "scriptHash": "38cf2251a41f"
    }
   },
   {
@@ -1182,8 +1182,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.anchors.hbar_q_proton_80dps",
-    "commitSha": "e75fce0598984645dd505184d52228e4f196623f",
-    "scriptHash": "718381d1f4fa"
+    "commitSha": "1873bec641ad9820f5b97777427068b92c88db67",
+    "scriptHash": "ff4d3b92032d"
    }
   },
   {
@@ -1198,8 +1198,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.anchors.markov_z_proton_80dps",
-    "commitSha": "e75fce0598984645dd505184d52228e4f196623f",
-    "scriptHash": "718381d1f4fa"
+    "commitSha": "1873bec641ad9820f5b97777427068b92c88db67",
+    "scriptHash": "ff4d3b92032d"
    }
   },
   {
@@ -1214,8 +1214,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.anchors.q0_proton_80dps",
-    "commitSha": "e75fce0598984645dd505184d52228e4f196623f",
-    "scriptHash": "718381d1f4fa"
+    "commitSha": "1873bec641ad9820f5b97777427068b92c88db67",
+    "scriptHash": "ff4d3b92032d"
    }
   },
   {
@@ -1230,8 +1230,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.anchors.vol_4_1_80dps",
-    "commitSha": "e75fce0598984645dd505184d52228e4f196623f",
-    "scriptHash": "718381d1f4fa"
+    "commitSha": "1873bec641ad9820f5b97777427068b92c88db67",
+    "scriptHash": "ff4d3b92032d"
    }
   },
   {
@@ -1246,8 +1246,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.nuclide_summary.2.B_AME_MeV",
-    "commitSha": "e75fce0598984645dd505184d52228e4f196623f",
-    "scriptHash": "718381d1f4fa"
+    "commitSha": "1873bec641ad9820f5b97777427068b92c88db67",
+    "scriptHash": "ff4d3b92032d"
    }
   },
   {
@@ -1262,8 +1262,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.nuclide_summary.3.B_AME_MeV",
-    "commitSha": "e75fce0598984645dd505184d52228e4f196623f",
-    "scriptHash": "718381d1f4fa"
+    "commitSha": "1873bec641ad9820f5b97777427068b92c88db67",
+    "scriptHash": "ff4d3b92032d"
    }
   },
   {
@@ -1278,8 +1278,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.nuclide_summary.4.B_AME_MeV",
-    "commitSha": "e75fce0598984645dd505184d52228e4f196623f",
-    "scriptHash": "718381d1f4fa"
+    "commitSha": "1873bec641ad9820f5b97777427068b92c88db67",
+    "scriptHash": "ff4d3b92032d"
    }
   },
   {
@@ -1294,8 +1294,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.nuclide_summary.5.B_AME_MeV",
-    "commitSha": "e75fce0598984645dd505184d52228e4f196623f",
-    "scriptHash": "718381d1f4fa"
+    "commitSha": "1873bec641ad9820f5b97777427068b92c88db67",
+    "scriptHash": "ff4d3b92032d"
    }
   },
   {
@@ -1310,8 +1310,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.observables.delta_m_np_MeV.pred",
-    "commitSha": "e75fce0598984645dd505184d52228e4f196623f",
-    "scriptHash": "718381d1f4fa"
+    "commitSha": "1873bec641ad9820f5b97777427068b92c88db67",
+    "scriptHash": "ff4d3b92032d"
    }
   },
   {
@@ -1326,8 +1326,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.observables.m_e_MeV.pred",
-    "commitSha": "e75fce0598984645dd505184d52228e4f196623f",
-    "scriptHash": "718381d1f4fa"
+    "commitSha": "1873bec641ad9820f5b97777427068b92c88db67",
+    "scriptHash": "ff4d3b92032d"
    }
   },
   {
@@ -1342,8 +1342,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.observables.m_k_pm_MeV.exp",
-    "commitSha": "e75fce0598984645dd505184d52228e4f196623f",
-    "scriptHash": "718381d1f4fa"
+    "commitSha": "1873bec641ad9820f5b97777427068b92c88db67",
+    "scriptHash": "ff4d3b92032d"
    }
   },
   {
@@ -1358,8 +1358,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.observables.m_k_pm_MeV.pred",
-    "commitSha": "e75fce0598984645dd505184d52228e4f196623f",
-    "scriptHash": "718381d1f4fa"
+    "commitSha": "1873bec641ad9820f5b97777427068b92c88db67",
+    "scriptHash": "ff4d3b92032d"
    }
   },
   {
@@ -1374,8 +1374,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.observables.m_mu_MeV.pred",
-    "commitSha": "e75fce0598984645dd505184d52228e4f196623f",
-    "scriptHash": "718381d1f4fa"
+    "commitSha": "1873bec641ad9820f5b97777427068b92c88db67",
+    "scriptHash": "ff4d3b92032d"
    }
   },
   {
@@ -1390,8 +1390,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.observables.m_mu_MeV.pred",
-    "commitSha": "e75fce0598984645dd505184d52228e4f196623f",
-    "scriptHash": "718381d1f4fa"
+    "commitSha": "1873bec641ad9820f5b97777427068b92c88db67",
+    "scriptHash": "ff4d3b92032d"
    }
   },
   {
@@ -1406,8 +1406,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.observables.m_mu_MeV.pull_exp",
-    "commitSha": "e75fce0598984645dd505184d52228e4f196623f",
-    "scriptHash": "718381d1f4fa"
+    "commitSha": "1873bec641ad9820f5b97777427068b92c88db67",
+    "scriptHash": "ff4d3b92032d"
    }
   },
   {
@@ -1422,8 +1422,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.observables.m_mu_MeV.rel_ppb",
-    "commitSha": "e75fce0598984645dd505184d52228e4f196623f",
-    "scriptHash": "718381d1f4fa"
+    "commitSha": "1873bec641ad9820f5b97777427068b92c88db67",
+    "scriptHash": "ff4d3b92032d"
    }
   },
   {
@@ -1438,8 +1438,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.observables.m_pi_pm_MeV.exp",
-    "commitSha": "e75fce0598984645dd505184d52228e4f196623f",
-    "scriptHash": "718381d1f4fa"
+    "commitSha": "1873bec641ad9820f5b97777427068b92c88db67",
+    "scriptHash": "ff4d3b92032d"
    }
   },
   {
@@ -1454,8 +1454,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.observables.m_pi_pm_MeV.pred",
-    "commitSha": "e75fce0598984645dd505184d52228e4f196623f",
-    "scriptHash": "718381d1f4fa"
+    "commitSha": "1873bec641ad9820f5b97777427068b92c88db67",
+    "scriptHash": "ff4d3b92032d"
    }
   },
   {
@@ -1470,8 +1470,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.observables.q_beta_base_MeV.exp",
-    "commitSha": "e75fce0598984645dd505184d52228e4f196623f",
-    "scriptHash": "718381d1f4fa"
+    "commitSha": "1873bec641ad9820f5b97777427068b92c88db67",
+    "scriptHash": "ff4d3b92032d"
    }
   },
   {
@@ -1486,8 +1486,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.observables.q_beta_base_MeV.pred",
-    "commitSha": "e75fce0598984645dd505184d52228e4f196623f",
-    "scriptHash": "718381d1f4fa"
+    "commitSha": "1873bec641ad9820f5b97777427068b92c88db67",
+    "scriptHash": "ff4d3b92032d"
    }
   },
   {
@@ -1502,8 +1502,8 @@
    "provenance": {
     "file": "computations/molecular-angle-master-table.witness.json",
     "path": "data.table.C2H4.predicted_deg",
-    "commitSha": "abc2d4c5a096a926aab9db568e7393af5268815f",
-    "scriptHash": "2d5c6b6e9b70"
+    "commitSha": "c2ba77a542a59a100d3d4129f022a1430335a547",
+    "scriptHash": "45f09e55c1ec"
    }
   },
   {
@@ -1518,8 +1518,8 @@
    "provenance": {
     "file": "computations/molecular-angle-master-table.witness.json",
     "path": "data.table.CH4.predicted_deg",
-    "commitSha": "abc2d4c5a096a926aab9db568e7393af5268815f",
-    "scriptHash": "2d5c6b6e9b70"
+    "commitSha": "c2ba77a542a59a100d3d4129f022a1430335a547",
+    "scriptHash": "45f09e55c1ec"
    }
   },
   {
@@ -1534,8 +1534,8 @@
    "provenance": {
     "file": "computations/molecular-angle-master-table.witness.json",
     "path": "data.table.CO2.predicted_deg",
-    "commitSha": "abc2d4c5a096a926aab9db568e7393af5268815f",
-    "scriptHash": "2d5c6b6e9b70"
+    "commitSha": "c2ba77a542a59a100d3d4129f022a1430335a547",
+    "scriptHash": "45f09e55c1ec"
    }
   },
   {
@@ -1550,8 +1550,8 @@
    "provenance": {
     "file": "computations/molecular-angle-master-table.witness.json",
     "path": "data.table.H2O.predicted_deg",
-    "commitSha": "abc2d4c5a096a926aab9db568e7393af5268815f",
-    "scriptHash": "2d5c6b6e9b70"
+    "commitSha": "c2ba77a542a59a100d3d4129f022a1430335a547",
+    "scriptHash": "45f09e55c1ec"
    }
   },
   {
@@ -1566,8 +1566,8 @@
    "provenance": {
     "file": "computations/molecular-angle-master-table.witness.json",
     "path": "data.table.H2S.predicted_deg",
-    "commitSha": "abc2d4c5a096a926aab9db568e7393af5268815f",
-    "scriptHash": "2d5c6b6e9b70"
+    "commitSha": "c2ba77a542a59a100d3d4129f022a1430335a547",
+    "scriptHash": "45f09e55c1ec"
    }
   },
   {
@@ -1582,8 +1582,8 @@
    "provenance": {
     "file": "computations/molecular-angle-master-table.witness.json",
     "path": "data.table.NH3.predicted_deg",
-    "commitSha": "abc2d4c5a096a926aab9db568e7393af5268815f",
-    "scriptHash": "2d5c6b6e9b70"
+    "commitSha": "c2ba77a542a59a100d3d4129f022a1430335a547",
+    "scriptHash": "45f09e55c1ec"
    }
   },
   {
