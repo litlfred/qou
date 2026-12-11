@@ -33,9 +33,9 @@ theorem continuous_mvPolynomial_eval (P : MvPolynomial σ ℝ) :
     Continuous (fun y : σ → ℝ => eval y P) := by
   induction P using MvPolynomial.induction_on with
   | C a => simpa only [eval_C] using continuous_const
-  | add p q hp hq => simpa only [map_add] using hp.add hq
+  | add p q hp hq => simp only [map_add]; exact hp.add hq
   | mul_X p i hp =>
-    simpa only [map_mul, eval_X] using hp.mul (continuous_apply i)
+    simp only [map_mul, eval_X]; exact hp.mul (continuous_apply i)
 
 /-- The non-vanishing set of a real polynomial is open. -/
 theorem isOpen_eval_ne_zero (P : MvPolynomial σ ℝ) :
@@ -86,6 +86,8 @@ def coordsHomeomorph : (ι → Fin 3 → ℝ) ≃ₜ (ι × Fin 3 → ℝ) where
   continuous_toFun := continuous_pi fun p => (continuous_apply p.2).comp (continuous_apply p.1)
   continuous_invFun := continuous_pi fun a => continuous_pi fun c => continuous_apply (a, c)
 
+theorem coordsHomeomorph_apply (x : ι → Fin 3 → ℝ) : coordsHomeomorph x = coordsR x := rfl
+
 variable [Fintype ι] [DecidableEq ι]
 
 theorem dense_det4_ne_zero (Q : Finset (ι × ι × ι × ι))
@@ -96,7 +98,7 @@ theorem dense_det4_ne_zero (Q : Finset (ι × ι × ι × ι))
   have := hd.preimage (coordsHomeomorph (ι := ι)).isOpenMap
   convert this using 1
   ext x
-  simp [coordsHomeomorph, eval_det4PolyR, det4R, det4]
+  simp [coordsHomeomorph_apply, eval_det4PolyR, det4R, det4]
 
 omit [DecidableEq ι] in
 theorem isOpen_det4_ne_zero (Q : Finset (ι × ι × ι × ι)) :
@@ -106,7 +108,7 @@ theorem isOpen_det4_ne_zero (Q : Finset (ι × ι × ι × ι)) :
       (coordsHomeomorph (ι := ι)).continuous
   convert this using 1
   ext x
-  simp [coordsHomeomorph, eval_det4PolyR, det4R, det4]
+  simp [coordsHomeomorph_apply, eval_det4PolyR, det4R, det4]
 
 /-- **Configurations in general position are dense.** -/
 theorem dense_generalPosition : Dense {x : ι → Fin 3 → ℝ | GeneralPosition x} := by

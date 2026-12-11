@@ -500,7 +500,7 @@ theorem exists_ambientIsotopy_of_delta (Q : (unitInterval → E ≃ₜ E) → Pr
         have hlt : ((P.n : ℝ) + 2 * u) / (P.n + 2) < 1 := by
           rw [div_lt_one (by positivity)]; linarith
         rw [hx] at hlt ⊢
-        have h0 : (0 : Fin (P.n + 1 + 1)) = (0 : Fin (P.n + 1)).castSucc := rfl
+        have h0 : (0 : Fin ((P.subdivideLast c).n + 1)) = (0 : Fin (P.n + 1)).castSucc := rfl
         rw [(P.subdivideLast c).param_piece_unit _ (by linarith) (by linarith) hlt,
           Polygon.subdivideLast_v_last, Polygon.subdivideLast_next_last, h0,
           Polygon.subdivideLast_v_castSucc]

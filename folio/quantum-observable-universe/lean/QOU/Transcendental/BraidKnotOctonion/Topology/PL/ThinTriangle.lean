@@ -62,7 +62,7 @@ theorem exists_triangle_disjoint_of_near {a b c : E} {K : Set E} (hK : IsClosed 
     ∃ ε, 0 < ε ∧ ∀ a' b' c' : E, dist a' a < ε → dist b' b < ε → dist c' c < ε →
       Disjoint (convexHull ℝ {a', b', c'}) K := by
   have hfin : ({a, b, c} : Set E).Finite := by simp
-  obtain ⟨ε, hε, hP⟩ := exists_hull_disjoint_of_near hfin.isCompact_convexHull
+  obtain ⟨ε, hε, hP⟩ := exists_hull_disjoint_of_near (Set.Finite.isCompact_convexHull (𝕜 := ℝ) hfin)
     (convex_convexHull ℝ _) hK h
   refine ⟨ε, hε, fun a' b' c' ha hb hc => hP _ ?_⟩
   intro p hp
@@ -76,7 +76,7 @@ triangle `abc` misses `K` whenever `dist c a < ε`. -/
 theorem exists_thin_triangle_disjoint {a b : E} {K : Set E} (hK : IsClosed K)
     (h : Disjoint (segment ℝ a b) K) :
     ∃ ε, 0 < ε ∧ ∀ c : E, dist c a < ε → Disjoint (convexHull ℝ {a, b, c}) K := by
-  obtain ⟨ε, hε, hP⟩ := exists_hull_disjoint_of_near (by rw [← convexHull_pair]; exact (Set.toFinite _).isCompact_convexHull)
+  obtain ⟨ε, hε, hP⟩ := exists_hull_disjoint_of_near (by rw [← convexHull_pair]; exact Set.Finite.isCompact_convexHull (𝕜 := ℝ) (Set.toFinite _))
     (convex_segment a b) hK h
   refine ⟨ε, hε, fun c hc => hP _ ?_⟩
   intro p hp

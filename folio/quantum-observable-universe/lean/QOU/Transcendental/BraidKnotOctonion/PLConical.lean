@@ -50,8 +50,8 @@ theorem exists_ray_mem_polyhedron [FiniteDimensional ℝ E] {κ : Type} [Fintype
     intro j
     by_cases h : φ j p < r j
     · have ht : Tendsto (fun δ : ℝ => δ * ‖φc j‖) (𝓝 0) (𝓝 0) := by
-        have := (continuous_id.mul continuous_const : Continuous fun δ : ℝ => δ * ‖φc j‖).tendsto 0
-        simpa using this
+        have := (tendsto_id : Tendsto (fun δ : ℝ => δ) (𝓝 0) (𝓝 0)).mul_const ‖φc j‖
+        simpa only [zero_mul, id_eq] using this
       have hev := (ht.eventually (gt_mem_nhds (sub_pos.mpr h)))
       exact (hev.filter_mono nhdsWithin_le_nhds).mono fun δ hδ _ => hδ.le
     · exact Eventually.of_forall fun δ h' => absurd h' h
@@ -106,7 +106,7 @@ theorem IsPL.exists_ray_affine [FiniteDimensional ℝ E] {f : E → F} (hf : IsP
     by_contra hno
     push_neg at hno
     have hall : ∀ᶠ s in 𝓝[>] (0 : ℝ), ∀ i, p + s • u ∉ K i :=
-      eventually_all.mpr fun i => (not_frequently.mp (hno i))
+      eventually_all.mpr fun i => hno i
     obtain ⟨s, hs⟩ := hall.exists
     have hmem : p + s • u ∈ ⋃ i, K i := hKu ▸ mem_univ _
     obtain ⟨i, hi⟩ := mem_iUnion.mp hmem

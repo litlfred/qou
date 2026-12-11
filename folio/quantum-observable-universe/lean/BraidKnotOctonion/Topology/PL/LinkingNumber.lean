@@ -88,12 +88,12 @@ lemma iota_eq_zero_of_disjoint {p q a b c : E3}
 /-! ## Edge sums and subdivision -/
 
 /-- The sum of `F` over the oriented edges of a polygon. -/
-def edgeSum (P : Polygon ℝ E3) (F : E3 → E3 → ℤ) : ℤ := ∑ i, F (P.v i) (P.v (P.next i))
+noncomputable def edgeSum (P : Polygon ℝ E3) (F : E3 → E3 → ℤ) : ℤ := ∑ i, F (P.v i) (P.v (P.next i))
 
 lemma edgeSum_subdivideLast (P : Polygon ℝ E3) (c : E3) (F : E3 → E3 → ℤ) :
     edgeSum (P.subdivideLast c) F =
       edgeSum P F - F (P.v (Fin.last _)) (P.v 0) + F (P.v (Fin.last _)) c + F c (P.v 0) := by
-  have h0 : (0 : Fin (P.n + 2)) = (0 : Fin (P.n + 1)).castSucc := rfl
+  have h0 : (0 : Fin ((P.subdivideLast c).n + 1)) = (0 : Fin (P.n + 1)).castSucc := rfl
   unfold edgeSum
   show ∑ i : Fin (P.n + 1 + 1), F ((P.subdivideLast c).v i)
       ((P.subdivideLast c).v ((P.subdivideLast c).next i)) = _

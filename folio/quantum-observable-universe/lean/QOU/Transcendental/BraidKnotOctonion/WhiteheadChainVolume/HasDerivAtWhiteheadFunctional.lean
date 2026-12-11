@@ -30,7 +30,7 @@ theorem hasDerivAt_whiteheadFunctional {y : ℝ} (h1 : 0 < y) (h2 : y < π / 2) 
       simpa using ((hasDerivAt_id y).const_mul 2).add_const π
     exact hd.comp y hlin
   have hsum := (hc1.const_mul (2:ℝ)).sub (hc2.const_mul (2:ℝ))
-  convert hsum using 1
+  refine hsum.congr_deriv ?_
   rw [show (2:ℝ) * y / 2 = y by ring,
     show ((2:ℝ) * y + π) / 2 = y + π / 2 by ring]
   ring

@@ -315,7 +315,7 @@ omit [IsStrictOrderedRing 𝕜] in
 lemma card_filter_add_le (s : Finset E) :
     (s.filter fun u => ψ u < c).card + (s.filter fun v => c < ψ v).card ≤ s.card := by
   classical
-  have h := Finset.filter_card_add_filter_neg_card_eq_card (s := s) (fun x => ψ x < c)
+  have h := Finset.card_filter_add_card_filter_not (s := s) (fun x => ψ x < c)
   have : (s.filter fun v => c < ψ v).card ≤ (s.filter fun x => ¬ ψ x < c).card :=
     Finset.card_le_card fun x hx => by
       simp only [Finset.mem_filter] at hx ⊢
@@ -378,12 +378,13 @@ noncomputable def sliceComplex [DecidableEq E] (K : SimplicialComplex 𝕜 E)
     (hdim : ∀ s ∈ K.faces, s.card ≤ 3) (hgen : ∀ s ∈ K.faces, ∀ v ∈ s, ψ v ≠ c) :
     SimplicialComplex 𝕜 E where
   faces := {σ | ∃ τ ∈ K.faces, crossSet ψ c τ = σ ∧ σ.Nonempty}
-  empty_notMem := fun ⟨_, _, _, h⟩ => Finset.not_nonempty_empty h
   indep := by
     rintro σ ⟨τ, hτ, rfl, -⟩
     exact affineIndependent_of_card_le_two 𝕜 (card_crossSet_le_two (hdim τ hτ))
-  down_closed := by
-    rintro σ t ⟨τ, hτ, rfl, hne⟩ hts ht
+  isRelLowerSet_faces := by
+    rintro σ ⟨τ, hτ, rfl, hne⟩
+    refine ⟨hne, fun t hts htne => ?_⟩
+    have ht : t ≠ ∅ := htne.ne_empty
     by_cases heq : t = crossSet ψ c τ
     · exact ⟨τ, hτ, heq.symm, heq ▸ hne⟩
     have hlt : t.card < (crossSet ψ c τ).card :=

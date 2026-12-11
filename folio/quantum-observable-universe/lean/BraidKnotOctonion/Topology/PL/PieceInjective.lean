@@ -45,7 +45,7 @@ namespace Polygon
 variable (P : Polygon ℝ E)
 
 /-- The point at parameter `u` on edge `i`. -/
-def seg (i : Fin (P.n + 1)) (u : ℝ) : E := (1 - u) • P.v i + u • P.v (P.next i)
+noncomputable def seg (i : Fin (P.n + 1)) (u : ℝ) : E := (1 - u) • P.v i + u • P.v (P.next i)
 
 @[simp] lemma seg_zero (i : Fin (P.n + 1)) : P.seg i 0 = P.v i := by simp [seg]
 

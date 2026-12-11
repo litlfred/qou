@@ -62,7 +62,7 @@ noncomputable def expExtension :
       apply ContinuousMap.ext
       intro x
       apply Multiplicative.toAdd.injective
-      rw [postcomp_apply, toAdd_intToReal, hn x]
+      erw [postcomp_apply, toAdd_intToReal, hn x]
       rfl
     · rintro ⟨a, rfl⟩
       apply ContinuousMap.ext

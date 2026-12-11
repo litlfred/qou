@@ -132,7 +132,8 @@ theorem tendsto_log_norm_div_of_tendsto_one {f : ℕ → ℂ} {ζ ω : ℂ} (hω
       simpa using h.norm
     have hlog : Tendsto (fun N : ℕ => Real.log ‖f N / g N‖) atTop (𝓝 0) := by
       have := (Real.continuousAt_log (one_ne_zero)).tendsto.comp hnorm
-      simpa using this
+      rw [Real.log_one] at this
+      exact this
     refine Tendsto.congr' ?_ (hlog.div_atTop tendsto_natCast_atTop_atTop)
     filter_upwards [hf, hg] with N hfN hgN
     rw [norm_div, Real.log_div (norm_ne_zero_iff.mpr hfN) (norm_ne_zero_iff.mpr hgN)]
