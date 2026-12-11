@@ -55,45 +55,64 @@ def trivPhoton (q a b c : R) : R := 1 + q * (a + b) + c
 def signPhoton (q a b c : R) : R := 1 - (a + b) / q + c
 
 theorem S1_mul_S1inv (q : R) (hq : q ≠ 0) : S1 q * S1inv q = 1 := by
+  have e := mul_inv_cancel₀ hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [S1, S1inv, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+    simp [div_eq_mul_inv, S1, S1inv, Matrix.mul_apply, Fin.sum_univ_two, hq]
 
 theorem hecke_S0 (q : R) (hq : q ≠ 0) :
     S0 q * S0 q = (q - q⁻¹) • S0 q + 1 := by
+  have e := mul_inv_cancel₀ hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [S0, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+    simp [div_eq_mul_inv, S0, Matrix.mul_apply, Fin.sum_univ_two, hq]
+  · linear_combination (1) * e
+  · ring
+  · linear_combination (1) * e
 
 theorem hecke_S1 (q : R) (hq : q ≠ 0) :
     S1 q * S1 q = (q - q⁻¹) • S1 q + 1 := by
+  have e := mul_inv_cancel₀ hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [S1, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+    simp [div_eq_mul_inv, S1, Matrix.mul_apply, Fin.sum_univ_two, hq]
+  · linear_combination (1) * e
+  · ring
+  · linear_combination (1) * e
 
 theorem braid_S (q : R) (hq : q ≠ 0) :
     S0 q * S1 q * S0 q = S1 q * S0 q * S1 q := by
+  have e := mul_inv_cancel₀ hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [S0, S1, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+    simp [div_eq_mul_inv, S0, S1, Matrix.mul_apply, Fin.sum_univ_two, hq]
 
 /-- `V³ = 1 + h²(V - V²)` for the chiral vertex `V = σ₀σ₁⁻¹` on the two-dimensional block. -/
 theorem vertex_cube (q : R) (hq : q ≠ 0) :
     let V := S0 q * S1inv q
     V * V * V = 1 + (q - q⁻¹) ^ 2 • (V - V * V) := by
   intro V
+  have e := mul_inv_cancel₀ hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [V, S0, S1inv, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+    simp [div_eq_mul_inv, V, S0, S1inv, Matrix.mul_apply, Fin.sum_univ_two, hq]
+  · linear_combination (-2*q^4 + q^3*q⁻¹ + q^2 + q*q⁻¹ + 1) * e
+  · linear_combination (q*(2*q^2 - q*q⁻¹ + 2*q⁻¹^2 - 1)) * e
+  · linear_combination (-q*(2*q^2 - q*q⁻¹ + 2*q⁻¹^2 - 1)) * e
+  · linear_combination (2*q^2 + q*q⁻¹^3 - 2*q⁻¹^4 + 3*q⁻¹^2) * e
 
 
 /-- Entries of a photon in the two-dimensional block. -/
 theorem photonMat_eq (q a b c : R) (hq : q ≠ 0) :
     photonMat q a b c = !![a * q - b / q - c * q ^ 2 + 1, b + c * q;
       a - c * q, -a / q + b * q + c - c / q ^ 2 + 1] := by
+  have e := mul_inv_cancel₀ hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [photonMat, S0, S1, S1inv] <;> field_simp <;> ring
+    simp [div_eq_mul_inv, ← inv_pow, photonMat, S0, S1, S1inv, hq]
+  · ring
+  · ring
+  · ring
 
 /-- The electron `σ₀σ₁σ₀` in the two-dimensional block is the antidiagonal `-1`. -/
 theorem electronMat_eq (q : R) (hq : q ≠ 0) : electronMat q = !![0, -1; -1, 0] := by
+  have e := mul_inv_cancel₀ hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [electronMat, S0, S1, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;>
-    first | ring1 | simp
+    simp [div_eq_mul_inv, electronMat, S0, S1, Matrix.mul_apply, Fin.sum_univ_two, hq]
 
 set_option maxHeartbeats 1000000 in
 /-- **The electron is not a two-photon product.** If
@@ -115,30 +134,20 @@ theorem electron_not_two_photon (q a b c a' b' c' l : R) (hq : q ≠ 0)
     Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_cons, Matrix.head_fin_const,
     Pi.smul_apply, smul_eq_mul] at h00 h01 h10 h11
   simp only [trivPhoton, signPhoton] at ht hs
+  simp only [div_eq_mul_inv, ← inv_pow] at h00 h01 h10 h11 hs
+  have e := mul_inv_cancel₀ hq
   have H00 : a*a'*q^4 - a*b'*q^2 - a*c'*q^5 + a*q^3 - a'*c*q^5 + a'*c*q^3 + a'*q^3 + b*b' - b*q + b'*c*q^3 - b'*q + c*c'*q^6 - c*c'*q^4 - c*q^4 - c'*q^4 + q^2 = 0 := by
-    linear_combination (norm := skip) q ^ 2 * h00
-    field_simp
-    ring
+    linear_combination q ^ 2 * h00 + (a*b'*q^2 + a'*b*q^2 - b*b'*q*q⁻¹ - b*b' - b*c'*q^3 + b*q - b'*c*q^3 + b'*q) * e
   have H01 : a*b'*q^3 + a*c'*q^4 - a'*b*q - a'*c*q^2 + b*b'*q^3 - b*b'*q - b*c' + b*q^2 + b'*q^2 - c*c'*q^5 + c*c'*q^3 - c*c'*q + c*q^3 + c'*q^3 + l*q^2 = 0 := by
-    linear_combination (norm := skip) q ^ 2 * h01
-    field_simp
-    ring
+    linear_combination q ^ 2 * h01 + (a'*b*q + a'*c*q^2 + b*b'*q + b*c'*q^2 + b*c'*q*q⁻¹ + b*c' + c*c'*q^2*q⁻¹ + c*c'*q) * e
   have H10 : a*a'*q^3 - a*a'*q - a*b'*q - a*c'*q^4 + a*c'*q^2 + a*q^2 + a'*b*q^3 - a'*c*q^4 + a'*c*q^2 - a'*c + a'*q^2 - b*c'*q^4 + b'*c*q^2 + c*c'*q^5 - c*c'*q^3 + c*c'*q - c*q^3 - c'*q^3 + l*q^2 = 0 := by
-    linear_combination (norm := skip) q ^ 2 * h10
-    field_simp
-    ring
+    linear_combination q ^ 2 * h10 + (a*a'*q + a*b'*q - a*c'*q^2 + a'*c*q*q⁻¹ + a'*c - b'*c*q^2 - c*c'*q^2*q⁻¹ - c*c'*q) * e
   have H11 : a*a'*q^2 + a*c'*q^5 - a*c'*q^3 + a*c'*q - a*q^3 - a'*b*q^4 - a'*c*q^3 + a'*c*q - a'*q^3 + b*b'*q^6 + b*c'*q^5 - b*c'*q^3 + b*q^5 - b'*c*q^3 + b'*q^5 - c*c'*q^6 + c*c'*q^4 - 2*c*c'*q^2 + c*c' + c*q^4 - c*q^2 + c'*q^4 - c'*q^2 + q^4 = 0 := by
-    linear_combination (norm := skip) q ^ 4 * h11
-    field_simp
-    ring
+    linear_combination q ^ 4 * h11 + (-a*a'*q^3*q⁻¹ - a*a'*q^2 + a*b'*q^4 - a*c'*q^3*q⁻¹^2 + a*c'*q^3 - a*c'*q^2*q⁻¹ - a*c'*q + a*q^3 + a'*b*q^4 - a'*c*q^3*q⁻¹^2 + a'*c*q^3 - a'*c*q^2*q⁻¹ - a'*c*q + a'*q^3 + b*c'*q^4*q⁻¹ + b*c'*q^3 + b'*c*q^4*q⁻¹ + b'*c*q^3 - c*c'*q^3*q⁻¹^3 + 2*c*c'*q^3*q⁻¹ - c*c'*q^2*q⁻¹^2 + 2*c*c'*q^2 - c*c'*q*q⁻¹ - c*c' + c*q^3*q⁻¹ + c*q^2 + c'*q^3*q⁻¹ + c'*q^2) * e
   have HT : a*a'*q^2 + a*b'*q^2 + a*c'*q + a*q + a'*b*q^2 + a'*c*q + a'*q + b*b'*q^2 + b*c'*q + b*q + b'*c*q + b'*q + c*c' + c + c' - l*q^3 + 1 = 0 := by
-    linear_combination (norm := skip) q ^ 0 * ht
-    field_simp
-    ring
+    linear_combination ht
   have HS : a*a'*q + a*b'*q - a*c'*q^2 - a*q^2 + a'*b*q - a'*c*q^2 - a'*q^2 + b*b'*q - b*c'*q^2 - b*q^2 - b'*c*q^2 - b'*q^2 + c*c'*q^3 + c*q^3 + c'*q^3 + l + q^3 = 0 := by
-    linear_combination (norm := skip) q ^ 3 * hs
-    field_simp
-    ring
+    linear_combination q ^ 3 * hs + (-a*a'*q^2*q⁻¹ - a*a'*q - a*b'*q^2*q⁻¹ - a*b'*q + a*c'*q^2 + a*q^2 - a'*b*q^2*q⁻¹ - a'*b*q + a'*c*q^2 + a'*q^2 - b*b'*q^2*q⁻¹ - b*b'*q + b*c'*q^2 + b*q^2 + b'*c*q^2 + b'*q^2 - l*q^2*q⁻¹^2 - l*q*q⁻¹ - l) * e
   have hD : q ^ 3 * ((q ^ 2 + 1) * (q ^ 2 - q + 1) * (q ^ 2 + q + 1)) ≠ 0 :=
     mul_ne_zero (pow_ne_zero _ hq) (mul_ne_zero (mul_ne_zero h1 h2) h3)
   have hDld : q ^ 3 * ((q ^ 2 + 1) * (q ^ 2 - q + 1) * (q ^ 2 + q + 1)) *
