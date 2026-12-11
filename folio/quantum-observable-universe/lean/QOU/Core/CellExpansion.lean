@@ -191,6 +191,30 @@ theorem cellTerm_residual_off_family (O w : Finset ι → M) (P : Finset ι → 
     cellTerm (fun X => O X - ∑ C ∈ X.powerset.filter P, w C) S = cellTerm O S := by
   rw [cellTerm_sub, cellTerm_cellSum, if_neg hS, sub_zero]
 
+/-- **Local models.** An observable is a sum of local weights over a cell family `P` if and
+only if its cell terms vanish off `P`. (Then the weights are its cell terms.) -/
+theorem cellTerm_vanish_off_iff (O : Finset ι → M) (P : Finset ι → Prop) [DecidablePred P] :
+    (∀ S, ¬ P S → cellTerm O S = 0) ↔
+      ∃ w : Finset ι → M, ∀ X, O X = ∑ C ∈ X.powerset.filter P, w C := by
+  constructor
+  · intro h
+    refine ⟨cellTerm O, fun X => ?_⟩
+    rw [← sum_cellTerm O X]
+    exact (sum_filter_of_ne (fun S _ hS => by
+      by_contra hc; exact hS (h S hc))).symm
+  · rintro ⟨w, hw⟩ S hS
+    have : O = fun X => ∑ C ∈ X.powerset.filter P, w C := funext hw
+    rw [this, cellTerm_cellSum, if_neg hS]
+
+/-- **Rank truncation (Stokes collapse).** An observable that is a sum of local weights on
+cells of at most `k` sites (for the face-centred cubic complex, simplices: `k = 4`) has no
+cell term of rank above `k`; conversely, vanishing above rank `k` forces such a form. -/
+theorem cellTerm_rank_truncation_iff (O : Finset ι → M) (k : ℕ) :
+    (∀ S : Finset ι, k < #S → cellTerm O S = 0) ↔
+      ∃ w : Finset ι → M, ∀ X, O X = ∑ C ∈ X.powerset.filter (fun C => #C ≤ k), w C := by
+  rw [← cellTerm_vanish_off_iff]
+  simp only [not_le]
+
 /-! ### Connected clusters -/
 
 section Connected
