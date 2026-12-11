@@ -56,6 +56,8 @@ export default chapter({
             "trace-locality-meets-gs-nonlocality-proof",
             "hecke-satisfies-blitvic-hypothesis",
             "hecke-satisfies-blitvic-hypothesis-proof",
+            "hecke-no-scalar-commutation",
+            "hecke-no-scalar-commutation-proof",
             "hecke-satisfies-blitvic-commutation-and-odd-moments",
             "bar-involution",
             "bar-involution-parity-decomposition",
