@@ -1,6 +1,5 @@
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
-import Mathlib.LinearAlgebra.Matrix.Trace
 
 /-!
 # The n–p cell at second order: the nucleon trace is fourth order, and one tower (2026-12-08)
@@ -23,7 +22,7 @@ no measured value.
    of their level-zero masses; `ratio_cancels_if_unit_dressed`: if the unit were dressed too, the
    tower would cancel from the ratio (cleared form).
 4. `trace_twist_invariant`: conjugating by an invertible `J` (`Ji * J = 1`) leaves a trace
-   unchanged. With `J` a weight-zero Drinfeld twist (Drinfeld–Kohno), this is why the
+   unchanged, for any cyclic functional `tr : A → R` on any ring `A` of operators. With `J` a weight-zero Drinfeld twist (Drinfeld–Kohno), this is why the
    associator's second-order term does not reach the cell (audit part 4, reading A2).
 
 ## What is NOT claimed
@@ -77,10 +76,11 @@ theorem ratio_cancels_if_unit_dressed (T a b u : R) :
 /-- Non-vacuity: at `x = 0`, `T = 1` satisfies the hypothesis. -/
 example : (1 : ℤ) * (1 - 0) = 1 := by ring
 
-/-- A twist does not change a trace: `tr(J X Ji) = tr X` when `Ji * J = 1`. -/
-theorem trace_twist_invariant {n : Type*} [Fintype n] [DecidableEq n]
-    (J Ji X : Matrix n n R) (hJ : Ji * J = 1) :
-    (J * X * Ji).trace = X.trace := by
-  rw [Matrix.mul_assoc, Matrix.trace_mul_comm, Matrix.mul_assoc, hJ, Matrix.mul_one]
+/-- A twist does not change a trace: `tr(J X Ji) = tr X` when `Ji * J = 1`, for any cyclic
+functional `tr` (`tr (X Y) = tr (Y X)`) on a ring `A` of operators. -/
+theorem trace_twist_invariant {A : Type*} [Ring A] (tr : A → R)
+    (htr : ∀ X Y : A, tr (X * Y) = tr (Y * X)) (J Ji X : A) (hJ : Ji * J = 1) :
+    tr (J * X * Ji) = tr X := by
+  rw [mul_assoc, htr, mul_assoc, hJ, mul_one]
 
 end QOU.Nuclear.NPSecondOrderBudget
