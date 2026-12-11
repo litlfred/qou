@@ -118,7 +118,7 @@ def tr_adj_n_conn(q):
 
 def tr_all_p(q):
     """tr((Q₁₂+Q₂₃+Q₁₃)_p V_p³) = 0  (`QPairP_eq_sum`: Q_pair = 0 on W_p)."""
-    return mp.mpf(0) * q
+    return 0 * q  # exact 0 in q's own type (mpf or Arb ball)
 
 
 def tr_all_n(q):
@@ -146,7 +146,9 @@ def t_weight(q, nucleon: str, insertion: str = "adjacent", connected: bool = Fal
         if insertion == "adjacent":
             raw = tr_adj_n_conn(q) if connected else tr_adj_n(q)
         elif insertion == "all_pairs":
-            raw = (tr_all_n(q) + tr_v3(q) / 3) if connected else tr_all_n(q)
+            # connected: tr_all_n + tr(V³)/3 ≡ 0 (`deltaT_allPairs_connected_eq_zero`), written as
+            # the identity's exact 0 so a ball stays exact (a ball minus itself is not 0).
+            raw = 0 * q if connected else tr_all_n(q)
         else:
             raise ValueError(f"unknown insertion {insertion!r}")
         k = 1 / q
@@ -323,18 +325,45 @@ def symbolic_map() -> dict:
 
 # ── producer ────────────────────────────────────────────────────────────────────────────────
 
+#: Arb working precision (bits) for the producer. No mpmath working precision is set: q₀ is
+#: the certified proton-pin ball, m_e its published decimal, every closed form above is a
+#: rational function of q, and every printed string is certified (bean qou-sdx10).
+PREC = 400
+
+
 def main() -> int:
+    from flint import ctx
+    with ctx.workprec(PREC):
+        return _main()
+
+
+def _main() -> int:
     import _path_bridge  # noqa: F401
     from qou_substrate.precision import COMPUTE_DPS
-    from _precision import fmt
     from codata_constants import M_E_MEV
-    from qou_substrate.constants import q_at
+    from qou_substrate.exact import q0_ball
+    from flint import arb, fmpq
+    import certified_cut
+
+    def fmt(x, n: int) -> str:
+        """`mp.nstr(x, n, strip_zeros=False)`, emitted only when the whole ball rounds to it;
+        an identity's exact 0 prints "0.0"."""
+        b = certified_cut.ball(x)
+        if b.is_zero():
+            return mp.nstr(mp.mpf(0), n, strip_zeros=False)
+        certified_cut.nstr(b, n, dps=COMPUTE_DPS)  # raises unless the n digits are certified
+        return mp.nstr(certified_cut.to_mpf(b, COMPUTE_DPS), n, strip_zeros=False)
+
+    def dec(s: str):
+        from fractions import Fraction
+        f = Fraction(s)
+        return arb(fmpq(f.numerator, f.denominator))
 
     sym = symbolic_map()
-    mp.mp.dps = COMPUTE_DPS
-    q = q_at(COMPUTE_DPS)
-    m_e = mp.mpf(str(M_E_MEV))
-    kev = mp.mpf(1000)
+    q = +q0_ball(PREC)  # the certified proton pin (q_at is its mpf cut)
+    f_me = certified_cut.src(M_E_MEV)  # the published CODATA decimal
+    m_e = arb(fmpq(f_me.numerator, f_me.denominator))
+    kev = 1000
 
     rows = {}
     for ins in ("adjacent", "all_pairs"):
@@ -373,8 +402,8 @@ def main() -> int:
 
     pre = delta_em_charge_insertion_mev(q, m_e, "adjacent")
     # Recorded 2026-11-19 05:15Z at the proton pin (bean qou-99qc); reproduced here.
-    assert abs(delta_t(q, "adjacent") - mp.mpf("-0.0734705048628237")) < mp.mpf("1e-15")
-    assert abs(pre - mp.mpf("-0.0375433509")) < mp.mpf("1e-9")
+    assert abs(delta_t(q, "adjacent") - dec("-0.0734705048628237")) < dec("1e-15")
+    assert abs(pre - dec("-0.0375433509")) < dec("1e-9")
 
     witness = {
         "computation": "two-term-qtrace-weighting",

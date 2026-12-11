@@ -7194,9 +7194,6 @@
 "computations/two_term_qed_isotope_and_nucleon_compute.py": {
 "precision": 3
 },
-"computations/two_term_qtrace_weighting.py": {
-"precision": 1
-},
 "computations/unified-mass-molecular.py": {
 "literal": 1
 },
