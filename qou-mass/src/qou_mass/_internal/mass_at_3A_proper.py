@@ -22,7 +22,7 @@ each λ ⊢ 3A.
 
 Key design decisions:
 
-1. Calibration: E_0 = 0.78233341 MeV (free-neutron β-decay Q-value),
+1. Calibration: E_0 = 0.78233356 MeV (free-neutron β-decay Q-value),
    per prop:categorical-mass-markov.  NO Catalan / ALPHA.
 
 2. Braid word: uses the same walk as atom_per_generator_volumes —
@@ -45,6 +45,9 @@ Key design decisions:
    never the default.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 from codata_constants import (
     ame_binding_mev,
@@ -1643,7 +1646,7 @@ def binding_3A_tower(Z: int, N: int, *, m_pp=1, m_pn=1, m_nn=1, q=None,
         B     = E_0 · ( 𝔪_free − 𝔪_atom ).
 
     Replaces the H_3 per-generator weighting used in
-    tower_binding_full.  E_0 = 0.78233341 MeV (β-decay Q), no Catalan.
+    tower_binding_full.  E_0 = 0.78233356 MeV (β-decay Q), no Catalan.
     """
     # Canonical API: prop:mass-tower-operator-valued
     # (the Φ_q tower implementation is re-exported from
@@ -1736,7 +1739,7 @@ if __name__ == "__main__":
                     help="Max A to evaluate (p(3A) cost grows fast)")
     ap.add_argument("--E0", type=float, default=E_0_CALIBRATION_MEV,
                     help="Calibration E_0 in MeV "
-                         "(default = β-decay Q = 0.78233341)")
+                         "(default = β-decay Q = 0.78233356)")
     ap.add_argument("--verbose", "-v", action="store_true")
     args = ap.parse_args()
 
@@ -1841,7 +1844,7 @@ if __name__ == "__main__":
             "V̂_i = Σ_λ w_λ · χ_λ(W_i)/d_λ, then "
             "𝔪 = |Π V̂_i| + Σ Φ_q(|V̂_i|) + z² Σ_{adj} Φ_q(|V̂_i V̂_j|), "
             "and B = E_0 · (𝔪_free − 𝔪_atom).\n"
-            "E_0 = 0.78233341 MeV (free-neutron β-decay Q). No Catalan."
+            "E_0 = 0.78233356 MeV (free-neutron β-decay Q). No Catalan."
         ),
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "parameters": {"q0": Q0_PROTON, "E_0_MeV": args.E0,

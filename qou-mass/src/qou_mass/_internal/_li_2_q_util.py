@@ -120,7 +120,12 @@ def li_2_q(
     (terms ~ 1/n at the boundary).  We return ``mp.mpf('inf')`` only
     when |z| ≥ q.  In particular Li_2^q(-1) IS FINITE at q_0 ≈ 1.11
     (alternating series with super-exponentially-decaying terms).
-    Truncation cuts at the first term whose magnitude < eps.
+    Stopping rule (a PROVED remainder, milestone qou-sdx0 / bean sdx9): for
+    q > 1, [n]_q = q^{n-1} + q^{n-3} + ... + q^{-(n-1)} >= q^{n-1}, so with
+    rho = |z|/q < 1 the n-th term is at most q rho^n / n and the tail after N
+    terms is at most q rho^{N+1} / ((N+1)(1 - rho)). The sum stops when that
+    BOUND (not the last term) is below eps, so the returned value is within
+    eps of Li_2^q(z): a closed-form cut, not a "looks small" cut-off.
     """
     if q_inv is None:
         q_inv = mpf(1) / q
@@ -159,6 +164,9 @@ def li_2_q(
         return mpf("inf")
     total = mpf(0)
     z_pow = mpf(1)
+    rho = mp.fabs(z_val) / q
+    tail_scale = q / (1 - rho)       # tail after N terms <= tail_scale * rho^{N+1}/(N+1)
+    rho_pow = rho
     for n in range(1, max_k + 1):
         z_pow = z_pow * z_val  # z^n
         qn = _q_int(n, q, q_inv)
@@ -166,7 +174,8 @@ def li_2_q(
             return mpf("inf")
         term = z_pow / (mpf(n) * qn)
         total = total + term
-        if mp.fabs(term) < eps:
+        rho_pow = rho_pow * rho      # rho^{n+1}
+        if tail_scale * rho_pow / (n + 1) < eps:
             return total
     raise RuntimeError(
         f"li_2_q: series did not reach eps={mp.nstr(eps, 3)} within "
@@ -249,12 +258,16 @@ def li_2_q_negative_continuation(
     total = mpf(0)
     q_pow = q_inv           # q^{-1-2m} at m = 0
     q_step = q_inv * q_inv  # multiply by q^{-2} each step
+    # Stopping rule (PROVED remainder, bean sdx9): with x_m = |z| q^{-1-2m},
+    # 0 < log(1 + x_m) <= x_m, so the tail after the current factor is at most
+    # SUM_{k>m} x_k = x_{m+1} / (1 - q^{-2}). Stop when that bound is below eps.
+    tail_scale = mp.fabs(z_val) / (1 - q_step)
     for _ in range(max_m):
         term = mp.log(1 - z_val * q_pow)   # 1 - z·q^{..} > 1 since z < 0
         total = total + term
-        if mp.fabs(term) < eps:
-            break
         q_pow = q_pow * q_step
+        if tail_scale * q_pow < eps:
+            break
     return -h * total
 
 

@@ -1,0 +1,34 @@
+== (A) finite type: [n]_q > 0 for real q > 0 ==
+[1]_q = 1   (q^0[n] has coefficients [1], all >= 0, not all 0)
+[2]_q = q + 1/q   (q^1[n] has coefficients [1, 0, 1], all >= 0, not all 0)
+[3]_q = q**2 + 1 + q**(-2)   (q^2[n] has coefficients [1, 0, 1, 0, 1], all >= 0, not all 0)
+[4]_q = q**3 + q + 1/q + q**(-3)   (q^3[n] has coefficients [1, 0, 1, 0, 1, 0, 1], all >= 0, not all 0)
+[5]_q = q**4 + q**2 + 1 + q**(-2) + q**(-4)   (q^4[n] has coefficients [1, 0, 1, 0, 1, 0, 1, 0, 1], all >= 0, not all 0)
+[6]_q = q**5 + q**3 + q + 1/q + q**(-3) + q**(-5)   (q^5[n] has coefficients [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1], all >= 0, not all 0)
+so sum_k m_k [k+1]_q = 0 with m_k >= 0 forces every m_k = 0.
+
+== (B) the identity Sum^S_{m>=1}(x^m + x^-m - 2) ==
+value = 0
+unknot  h^2 * Sum^S [n]^2       = 0
+2-unlink (Sum^S [n]^2)^2         = 0
+Hopf    h^2 * Sum^S_m [nm]^2 at fixed n = 0  (so the double sum is 0)
+
+== (C) Gaussian growth of the Deligne-squared knot summands ==
+-- trefoil
+N=1: q-degree of [N]^2 J_N(q) J_N(1/q) in [0, 0], span 0
+N=2: q-degree of [N]^2 J_N(q) J_N(1/q) in [-8, 8], span 16
+N=3: q-degree of [N]^2 J_N(q) J_N(1/q) in [-22, 22], span 44
+N=4: q-degree of [N]^2 J_N(q) J_N(1/q) in [-42, 42], span 84
+N=5: q-degree of [N]^2 J_N(q) J_N(1/q) in [-68, 68], span 136
+N=6: q-degree of [N]^2 J_N(q) J_N(1/q) in [-100, 100], span 200
+N=7: q-degree of [N]^2 J_N(q) J_N(1/q) in [-138, 138], span 276
+-- figure-eight
+N=1: q-degree of [N]^2 J_N(q) J_N(1/q) in [0, 0], span 0
+N=2: q-degree of [N]^2 J_N(q) J_N(1/q) in [-10, 10], span 20
+N=3: q-degree of [N]^2 J_N(q) J_N(1/q) in [-28, 28], span 56
+N=4: q-degree of [N]^2 J_N(q) J_N(1/q) in [-54, 54], span 108
+N=5: q-degree of [N]^2 J_N(q) J_N(1/q) in [-88, 88], span 176
+N=6: q-degree of [N]^2 J_N(q) J_N(1/q) in [-130, 130], span 260
+N=7: q-degree of [N]^2 J_N(q) J_N(1/q) in [-180, 180], span 360
+span second differences are constant and nonzero: the summand is Gaussian in N,
+so no shift-invariant (geometric) or zeta value exists for the sum (scheme S is silent).
