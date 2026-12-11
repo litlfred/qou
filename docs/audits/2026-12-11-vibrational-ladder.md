@@ -137,3 +137,6 @@ The corpus compares E_cov,0 = 2 E_Ry/([3]_q0+3) = 4.50243 eV with D0(H2) = 4.478
 - Frame A (a = 1/a0): De 4.764 eV; nu1 −2.7 % (H2 and D2) PASS; D0(D2) +0.49 % PASS (new, mass-dependent test); VQD spread unchanged 0.33/0.26 FAIL. In frame A the VQD spread does not depend on the depth at all (depth only shifts delta by a constant), so the remaining drift is the range a = 1/a0.
 - Frame B (Wang omega): De 4.760 eV; nu1 −4.5 %, omega x −2.1/−3.2 %, D0(D2) +0.46 % PASS; VQD 0.44/0.37 FAIL.
 - Info: R15 Delta with the corrected De = 1.927 vs 1.994 (−3.4 %), still inside the band.
+
+## Addendum O: R23, range correction from the Herring-Flicker prefactor: no-go (Carl tap 20:54Z)
+Local matching gives a(R) = 1 - 5/(4R): it needs a matching point (r_e, unavailable in this frame) and is not a small correction at any bonding distance (0.11 at 1.4 a0, 0.58 at 3 a0). The exchange law fixes only a = 1/a0 asymptotically. See R23-no-go.md.
