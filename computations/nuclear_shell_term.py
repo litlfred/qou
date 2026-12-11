@@ -25,7 +25,12 @@ Hamiltonian on a 1/12 fm grid in a box R + 8 lambda_bar_pi (numpy eigvalsh), and
 is float64. The discretisation error of the levels is O(h^2), about 1e-2 MeV, far below the
 model's own error (several MeV); an exact-arithmetic eigen-solve of ~13 000 wells is not
 feasible in the production run. The result is handed back as an mpmath mpf from its float
-repr and labelled Conditional. Scope: A >= 16 (the scope of the D9-D14 preregistration);
+repr and labelled Conditional.
+Measured budget (bean qou-sdx14, 2026-12-11; 16O, 40Ca, 90Zr, 208Pb): float64 rounding of the
+levels moves dB_shell by about 1e-11 MeV (eigvalsh vs a tridiagonal solver); the 1/12 fm grid
+biases it by +0.013 to +0.023 MeV relative to h -> 0 (clean O(h^2): halving ratios 3.92-4.00,
+Richardson estimates agree to <= 7e-5 MeV). So the term carries a one-signed grid bias of at
+most ~0.03 MeV, and certified eigenvalues would not change it. Scope: A >= 16 (the scope of the D9-D14 preregistration);
 below it the term is 0.
 """
 from __future__ import annotations

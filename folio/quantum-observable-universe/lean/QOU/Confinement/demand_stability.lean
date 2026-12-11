@@ -136,6 +136,62 @@ theorem demand_stability_package :
   ⟨shell_closed_iff_nfDemandMag_eq_zero,
     fun c_p c_n hp hn hp5 hnp => nfDemandMag_lt_of_more_neg_e_channel c_p c_n hp hn hp5 hnp⟩
 
+/-! ## §1b. Any finite normal-form basis
+
+The statement of `prop:demand-stability` is for any element written in normal form over a
+finite basis `B` (the reduced words of a Hecke algebra), not only the six words of `H₃`.
+The same proofs run over any finite index type. -/
+
+/-- Demand magnitude `|dem(c)| = Σ_{w ∈ B} max(-c_w, 0)` of a normal form `c : B → R`
+over a finite basis `B`. -/
+def nfDemandMagOn {B : Type*} [Fintype B] (c : B → R) : R :=
+  ∑ w, max (-c w) 0
+
+/-- **Clause 2 of `prop:demand-stability`, any finite basis.** A normal form is shell-closed
+(every coefficient non-negative) iff its demand magnitude vanishes. -/
+theorem shell_closed_iff_nfDemandMagOn_eq_zero {B : Type*} [Fintype B] (c : B → R) :
+    (∀ w, 0 ≤ c w) ↔ nfDemandMagOn c = 0 := by
+  have hnn : ∀ w ∈ (Finset.univ : Finset B), 0 ≤ max (-c w) 0 :=
+    fun w _ => le_max_right (-c w) 0
+  unfold nfDemandMagOn
+  rw [Finset.sum_eq_zero_iff_of_nonneg hnn]
+  refine ⟨fun h w _ => max_eq_right (neg_nonpos.mpr (h w)), fun h w => ?_⟩
+  have hw : max (-c w) 0 = 0 := h w (Finset.mem_univ w)
+  have : -c w ≤ 0 := hw ▸ le_max_left (-c w) 0
+  exact neg_nonpos.mp this
+
+/-- If every channel except `e` is non-negative, the demand magnitude is carried by `e`. -/
+theorem nfDemandMagOn_eq_of_nonneg_off {B : Type*} [Fintype B] [DecidableEq B]
+    (c : B → R) (e : B) (hoff : ∀ w, w ≠ e → 0 ≤ c w) :
+    nfDemandMagOn c = max (-c e) 0 := by
+  unfold nfDemandMagOn
+  rw [Finset.sum_eq_single e (fun w _ hw => max_eq_right (neg_nonpos.mpr (hoff w hw)))
+    (fun h => absurd (Finset.mem_univ e) h)]
+
+/-- **The comparison behind clause 1, any finite basis.** If two normal forms are
+non-negative off the channel `e` and `c_n(e) < c_p(e) ≤ 0`, then `|dem(c_p)| < |dem(c_n)|`. -/
+theorem nfDemandMagOn_lt_of_more_neg {B : Type*} [Fintype B] [DecidableEq B]
+    (c_p c_n : B → R) (e : B)
+    (hp : ∀ w, w ≠ e → 0 ≤ c_p w) (hn : ∀ w, w ≠ e → 0 ≤ c_n w)
+    (hp5 : c_p e ≤ 0) (hnp : c_n e < c_p e) :
+    nfDemandMagOn c_p < nfDemandMagOn c_n := by
+  rw [nfDemandMagOn_eq_of_nonneg_off c_p e hp, nfDemandMagOn_eq_of_nonneg_off c_n e hn,
+    max_eq_left (neg_nonneg.mpr hp5), max_eq_left (neg_nonneg.mpr (hnp.le.trans hp5))]
+  linarith
+
+/-- **Proposition `prop:demand-stability`** (resolving declaration). Over any finite
+normal-form basis `B` and any linearly ordered commutative ring `R`: (clause 2) a normal
+form is shell-closed iff its demand magnitude vanishes; (comparison) if two normal forms
+are non-negative off a channel `e` and `c_n(e) < c_p(e) ≤ 0`, then `|dem(c_p)| < |dem(c_n)|`.
+Clauses 1 and 3 are definitions. -/
+theorem demand_stability_general (B : Type*) [Fintype B] [DecidableEq B] :
+    (∀ c : B → R, (∀ w, 0 ≤ c w) ↔ nfDemandMagOn c = 0) ∧
+    (∀ (c_p c_n : B → R) (e : B),
+      (∀ w, w ≠ e → 0 ≤ c_p w) → (∀ w, w ≠ e → 0 ≤ c_n w) →
+      c_p e ≤ 0 → c_n e < c_p e → nfDemandMagOn c_p < nfDemandMagOn c_n) :=
+  ⟨shell_closed_iff_nfDemandMagOn_eq_zero,
+    fun c_p c_n e hp hn hp5 hnp => nfDemandMagOn_lt_of_more_neg c_p c_n e hp hn hp5 hnp⟩
+
 /-! ## §2. Structured Context and Conditional Periodic-Table Landscape (`§3b-cond`) -/
 
 /-- Context for `prop:demand-stability` over an ordered commutative ring `R`, deriving

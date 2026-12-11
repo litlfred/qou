@@ -430,9 +430,6 @@
 "computations/binding_combiner_markov_peel_fallback.py": {
 "precision": 1
 },
-"computations/binding_crossing_moment_viability.py": {
-"precision": 1
-},
 "computations/binding_energy_ungated_deuteron_measurement.py": {
 "precision": 1
 },
@@ -440,9 +437,6 @@
 "literal": 1
 },
 "computations/binding_is_not_a_link_invariant_probe.py": {
-"precision": 1
-},
-"computations/binding_log_free_energy.py": {
 "precision": 1
 },
 "computations/binding_n3_forcing_probe.py": {
@@ -453,9 +447,6 @@
 },
 "computations/binding_sdp_bondgraph_degenerate.py": {
 "literal": 1
-},
-"computations/binding_selection_rule_tau_closure.py": {
-"precision": 1
 },
 "computations/binding_single_pipeline_comparison.py": {
 "precision": 6
@@ -468,7 +459,7 @@
 "precision": 1
 },
 "computations/borromean_binding_recompute.py": {
-"precision": 2
+"precision": 1
 },
 "computations/borromean_chi_independent_crosscheck.py": {
 "precision": 1
@@ -1373,9 +1364,6 @@
 "computations/descartes_n3_channel_separation_probe.py": {
 "precision": 2
 },
-"computations/deuteron_from_scratch_ledger.py": {
-"precision": 1
-},
 "computations/deuteron_two_body_kernel_overshoot_probe.py": {
 "measured_inverse": 2
 },
@@ -2183,9 +2171,6 @@
 "precision": 1
 },
 "computations/per_basis_row_invariants_probe.py": {
-"precision": 1
-},
-"computations/per_braid_tower.py": {
 "precision": 1
 },
 "computations/per_observable_100x_status.py": {
@@ -7199,9 +7184,6 @@
 },
 "computations/two_term_qed_isotope_and_nucleon_compute.py": {
 "precision": 3
-},
-"computations/two_term_qtrace_weighting.py": {
-"precision": 1
 },
 "computations/unified-mass-molecular.py": {
 "literal": 1

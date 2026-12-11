@@ -1,6 +1,6 @@
 **Three computations of the same quantity.**
 
-One computes the mass $\mathfrak{m}_{\mathfrak{H}}$ using three independent methods. All three yield identical results:
+The mass $\mathfrak{m}_{\mathfrak{H}}$ has three candidate computations. The first two agree by [the rest energy of a braid class](#cor:braid-rest-energy); agreement of the third with them is [the photon-threading conjecture](#conj:photon-threading-mass), so what follows is conditional on it:
 
 | Method | Domain | Computes $\mathfrak{m}_{\mathfrak{H}}$ as |
 |--------|--------|------------------------------|
@@ -8,7 +8,7 @@ One computes the mass $\mathfrak{m}_{\mathfrak{H}}$ using three independent meth
 | Ribbon trace | Algebraic | $\lVert\mathrm{tr}_{\mathrm{ribbon}}(\rho(\beta_{\mathfrak{H}}))\rVert \cdot (q-1)^2$ |
 | Gröbner--Shirshov reduction | Computational | $(q-1)^2 \sum \lvert c_w\rvert \cdot \lvert q - q^{-1}\rvert$ |
 
-The first represents the definition ([mass over $\mathbb{C}$](#ex:mass-identity-su2)). The second derives from the ribbon category structure ([rest energy of a braid class](#cor:braid-rest-energy)). The third forms the content of this proposition.
+The first represents the definition ([mass over $\mathbb{C}$](#ex:mass-identity-su2)). The second derives from the ribbon category structure ([rest energy of a braid class](#cor:braid-rest-energy)). The third is the content of the conjecture.
 
 **Physical picture.**
 

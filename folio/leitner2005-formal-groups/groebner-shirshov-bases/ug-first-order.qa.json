@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f126dcc5d498",
+          "ts": "8332b3ed5f94"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T19:05:56.541Z",
+        "reviewed_sha": "3fbf7b77c207e84659dbf895bf25952ddd9e42de",
+        "evidence": "Proposition 3.2.3: x^I ⋆_λ x^J ≡ x^I·x^J + λ π_<(x^I, x^J) mod λ². ordSym_mul: ordSym a · ordSym b = ordSym(ab) + ε·ordSym(skewedBracket a b) with ε the first-order parameter (ε² = 0), for all polynomials a, b, so in particular monomials; skewedBracket is π_< of (2.2.2).",
+        "notes": "Narrative–Lean review for PR #11218, 2026-12-11."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T19:05:56.541Z"
+}
