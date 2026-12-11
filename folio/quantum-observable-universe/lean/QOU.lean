@@ -3058,6 +3058,7 @@ import QOU.Transcendental.MassTheory.MTower.FramingLevelsReal
 import QOU.Transcendental.MassTheory.MTower.HalfRatioStateReal
 import QOU.Transcendental.MassTheory.MTower.InversionDual
 import QOU.Transcendental.MassTheory.MTower.KenyonChainKronReal
+import QOU.Transcendental.MassTheory.MTower.KenyonChainHyperbolicTriangle
 import QOU.Transcendental.MassTheory.MTower.LogDetSubmodularReal
 import QOU.Transcendental.MassTheory.MTower.MassStatesDownstreamReal
 import QOU.Transcendental.MassTheory.MTower.MassiveKenyonChainReal

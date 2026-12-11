@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-colour-ladder-hyperbolic-right-triangle",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:colour-ladder-hyperbolic-right-triangle",
+  "kind": "proposition",
+  "title": "The colour-ladder number c_k is the cosine of a hyperbolic right-triangle angle",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-colour-ladder-massive-kenyon-chain"
+  ],
+  "tags": [
+    "kenyon",
+    "hyperbolic-geometry",
+    "right-triangle",
+    "colour-ladder"
+  ],
+  "leanRef": "qou:QOU.MassTheory.MTower.KenyonChainGreen.colour_ladder_hyperbolic_right_triangle",
+  "text": "colour-ladder-hyperbolic-right-triangle.md",
+  "provenance": "authored"
+}

@@ -223,6 +223,8 @@ export default chapter({
         "braid-operation-dispersion-table-data",
         "colour-ladder-massive-kenyon-chain",
         "colour-ladder-massive-kenyon-chain-proof",
+        "colour-ladder-green-function-unique",
+        "colour-ladder-hyperbolic-right-triangle",
         "colour-ladder-massive-kenyon-chain-geometry",
         "braid-stiffness-damping",
         "braid-stiffness-damping-proof",
