@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "paulhus-wootton2025",
+  "type": "article",
+  "title": "Signatures of alternating group actions with non-zero quotient genus",
+  "author": [
+    {
+      "family": "Paulhus",
+      "given": "Jennifer"
+    },
+    {
+      "family": "Wootton",
+      "given": "Aaron"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2025,
+        9
+      ]
+    ]
+  },
+  "DOI": "10.48550/arXiv.2509.19692",
+  "URL": "https://arxiv.org/abs/2509.19692"
+}

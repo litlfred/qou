@@ -1,0 +1,37 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bressler-gorokhovsky-nest-tsygan2007",
+  "type": "article-journal",
+  "title": "Deformation quantization of gerbes",
+  "author": [
+    {
+      "family": "Bressler",
+      "given": "Paul"
+    },
+    {
+      "family": "Gorokhovsky",
+      "given": "Alexander"
+    },
+    {
+      "family": "Nest",
+      "given": "Ryszard"
+    },
+    {
+      "family": "Tsygan",
+      "given": "Boris"
+    }
+  ],
+  "container-title": "Advances in Mathematics",
+  "volume": "214",
+  "issue": "1",
+  "page": "230-266",
+  "issued": {
+    "date-parts": [
+      [
+        2007
+      ]
+    ]
+  },
+  "DOI": "10.1016/j.aim.2007.02.002",
+  "URL": "https://doi.org/10.1016/j.aim.2007.02.002"
+}

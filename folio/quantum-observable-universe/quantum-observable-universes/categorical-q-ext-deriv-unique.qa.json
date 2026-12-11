@@ -1243,6 +1243,42 @@
         "severity": "major",
         "evidence": "Lean is equality of structures with the same data, not the (1)–(3) characterisation. The formula contradicts condition (1). On ℝ³ with Θ = dz − y dx, ξ = ∂_z and π_V = Θ∧ι_ξ, the 0-form f = z is horizontal. Yet d_q f = q⁻¹dz + (1−q⁻¹)Θ ≠ q⁻¹dz. The formula post-composes π_V, but the proof pre-composes it (d∘π_V); the two differ.",
         "notes": "Hand review 2026-11-15 (statement vs Lean); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "12017749c217",
+          "ts": "64c69daff4f0",
+          "lean": "45d16ab5efff",
+          "lean_statement": "97878c2027f1"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-qou-universes-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:54:03.863Z",
+        "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
+        "severity": "major",
+        "evidence": "categorical-q-ext-deriv-unique-proof.md is two drafts spliced together: '... d preserves the weight grading, and therefore' breaks off mid-sentence into 'The idea is that d_q is d followed by a fixed rescaling'; it says the result 'rests on one fact, that d commutes with the weight projections' and 'The argument uses the weight projection of the definition', contradicting the statement's π_V = Θ_A ∧ ι_ξ and the later '**Why the conditions are on the output.**' paragraph; and it says 'The Lean theorem CategoricalQExtDeriv.unique proves a weaker statement ... the characterisation by (1) to (3) is not formalised. □' before a second '**Lean.**' paragraph and a second □. Lean ref: categorical-q-ext-deriv-unique.lean theorem categorical_q_ext_deriv_unique (d πV : Module.End R M) (hπ : πV * πV = πV) (q : Rˣ) : ∃! D : Module.End R M, ...",
+        "notes": "The Lean (Module.End version) matches the .md conditions (1)-(2), idempotent π_V and unit q, and the second draft of the proof matches it; but the narrative proof as written is self-contradictory and cites a superseded Lean name. Also class B: the .md has D : Ω^k → Ω^{k+1} in C, while the cited Lean is the module model with one object. Fix: delete the stale first draft (from 'The proposition has two halves' through the first □, keeping 'The idea is...' onward), and repoint lean.ref to the categorical QOU.QExtDeriv.existsUnique_dq (d : X ⟶ Y, πV : Y ⟶ Y idempotent, any R-linear preadditive C). Also the .md ends with an 'Archimedean specialisation' paragraph announcing analytic content that never follows."
+      },
+      {
+        "field_hash": {
+          "md": "b5cd062557f9",
+          "ts": "d8d32ccf3369",
+          "lean": "45d16ab5efff",
+          "lean_statement": "97878c2027f1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-qou-universes-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:35:54.201Z",
+        "reviewed_sha": "47c818485d6209e4532f9f3f50969759a344f290",
+        "notes": "Compared .md (R-linear preadditive C, d:X->Y, pi_V idempotent; d_q unique D with pi_H∘D = q^-1 pi_H∘d and pi_V∘D = pi_V∘d) with QOU.QExtDeriv.existsUnique_dq (QExtDerivUniversal.lean): same conditions in diagrammatic order (D ≫ horiz πV, D ≫ πV), Lean slightly more general (qinv arbitrary). Proof explains the split via pi_H + pi_V = id and the idempotence check, matching eq_dq_of / dq_comp_horiz / dq_comp_vert. De Rham 'in particular' is a parameter instance, conditional on idempotence; post-QED remarks on classical idempotence and the R^3 example are unformalised side remarks (minor)."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2404,6 +2440,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-15T21:55:13.827Z",
+  "updated_at": "2026-12-08T00:35:54.201Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

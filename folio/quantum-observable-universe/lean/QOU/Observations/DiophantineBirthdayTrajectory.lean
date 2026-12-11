@@ -250,6 +250,142 @@ theorem liouvilleWith_of_frequent_runs (α : ℝ) (t : ℕ) (hirr : Irrational �
   intro h
   exact hirr ⟨(m : ℚ) / 2 ^ n, by rw [h]; push_cast; ring⟩
 
+/-! ### §3c — the mirror case: runs of `-` signs
+
+A `-` step keeps the **lower** bound and lowers the upper one, so a run of `-` signs freezes
+`lo` exactly as a run of `+` freezes `hi`. The statements below mirror the `+` chain of
+`GonshorConvergence` step for step, with `lo` in place of `hi`; the greedy rule emits `-`
+exactly when the current value does not undershoot `α`. -/
+
+/-- A `-` step leaves the **lower** bound alone (it lowers the upper one). -/
+theorem step_minus_lo (g : GonshorState) (h : Bracketed g) :
+    (g.step Sign.minus).lo = g.lo := by
+  simp [GonshorState.step, h.hasLo]
+
+/-- **A run of `-` freezes the lower bound**, and stays in the bisection regime. -/
+theorem foldl_replicate_minus_lo (k : ℕ) (g : GonshorState) (h : Bracketed g) :
+    ((List.replicate k Sign.minus).foldl GonshorState.step g).lo = g.lo
+      ∧ Bracketed ((List.replicate k Sign.minus).foldl GonshorState.step g) := by
+  induction k generalizing g with
+  | zero => simpa using h
+  | succ k ih =>
+    obtain ⟨hb', _⟩ := Bracketed.step g h Sign.minus
+    obtain ⟨hlo, hbk⟩ := ih (g.step Sign.minus) hb'
+    refine ⟨?_, ?_⟩
+    · rw [List.replicate_succ, List.foldl_cons, hlo, step_minus_lo g h]
+    · rw [List.replicate_succ, List.foldl_cons]; exact hbk
+
+/-- After a run of `k` minus-signs, `α` is within `gap / 2ᵏ` of `g.lo`, a rational fixed
+before the run began. -/
+theorem run_minus_approximates {α : ℝ} {g : GonshorState} (k : ℕ) (hb : Bracketed g)
+    (hbr : Brackets α ((List.replicate k Sign.minus).foldl GonshorState.step g)) :
+    |α - ((g.lo : ℚ) : ℝ)| ≤ (((g.gap / 2 ^ k : ℚ)) : ℝ) := by
+  obtain ⟨hlo, hbk⟩ := foldl_replicate_minus_lo k g hb
+  have hgap := (Bracketed.foldl_gap (List.replicate k Sign.minus) g hb).2
+  rw [List.length_replicate] at hgap
+  obtain ⟨bl, bh⟩ := hbr
+  have hhi : α ≤ ((((List.replicate k Sign.minus).foldl GonshorState.step g).hi : ℚ) : ℝ) :=
+    bh hbk.hasHi
+  have hlo' : ((g.lo : ℚ) : ℝ) ≤ α := by
+    have := bl hbk.hasLo
+    rwa [hlo] at this
+  have hgd : g.gap = g.hi - g.lo := rfl
+  have hpos : (0 : ℚ) < g.gap / 2 ^ k :=
+    div_pos hb.gap_pos (by positivity)
+  have hwidth : (((List.replicate k Sign.minus).foldl GonshorState.step g).hi : ℚ)
+      = g.lo + g.gap / 2 ^ k := by
+    have hg : ((List.replicate k Sign.minus).foldl GonshorState.step g).gap
+        = g.gap / 2 ^ k := hgap
+    simp only [GonshorState.gap] at hg
+    rw [hlo] at hg
+    rw [← hgd] at hg
+    linarith
+  have hposR : (0 : ℝ) ≤ ((g.gap / 2 ^ k : ℚ) : ℝ) := by exact_mod_cast hpos.le
+  rw [abs_le]
+  refine ⟨by linarith, ?_⟩
+  rw [hwidth] at hhi
+  push_cast at hhi ⊢
+  linarith
+
+/-- A step where the value does not undershoot `α` is a `-` step. -/
+theorem expandState_succ_minus (α : ℝ) (n : ℕ)
+    (h : α ≤ ((expandState α n).value : ℝ)) :
+    expandState α (n + 1) = (expandState α n).step Sign.minus := by
+  rw [expandState]; simp [not_lt.mpr h]
+
+/-- **`α` never undershot in the window ⟹ that window is a minus-run.** -/
+theorem expandState_minus_run (α : ℝ) (n : ℕ) :
+    ∀ k, (∀ j, j < k → α ≤ ((expandState α (n + j)).value : ℝ)) →
+      expandState α (n + k)
+        = (List.replicate k Sign.minus).foldl GonshorState.step (expandState α n) := by
+  intro k
+  induction k with
+  | zero => intro _; simp
+  | succ k ih =>
+    intro h
+    have hk := ih fun j hj => h j (Nat.lt_succ_of_lt hj)
+    rw [← Nat.add_assoc, expandState_succ_minus α (n + k) (h k (Nat.lt_succ_self k)), hk,
+      List.replicate_succ']
+    simp [List.foldl_append]
+
+/-- **A run of `k` minus-signs gives a dyadic of denominator `2ⁿ` accurate to `gapₙ / 2ᵏ`**:
+the frozen lower bound, which is dyadic at level `n` by `expandState_dyadic`. -/
+theorem expansion_minus_run_approximates (α : ℝ) (n k : ℕ)
+    (hb : Bracketed (expandState α n))
+    (hrun : ∀ j, j < k → α ≤ ((expandState α (n + j)).value : ℝ)) :
+    ∃ m : ℤ, |α - (m : ℝ) / 2 ^ n| ≤ (((expandState α n).gap / 2 ^ k : ℚ) : ℝ) := by
+  obtain ⟨m, hm⟩ := (expandState_dyadic α n).2.1
+  refine ⟨m, ?_⟩
+  have hbr : Brackets α
+      ((List.replicate k Sign.minus).foldl GonshorState.step (expandState α n)) := by
+    rw [← expandState_minus_run α n k hrun]; exact expandState_brackets α (n + k)
+  have hmain := run_minus_approximates k hb hbr
+  have h2 : (2 : ℚ) ^ n ≠ 0 := by positivity
+  have hlo : (expandState α n).lo = (m : ℚ) / 2 ^ n :=
+    (eq_div_iff h2).mpr (by rw [mul_comm]; exact hm)
+  rwa [hlo, Rat.cast_div, Rat.cast_intCast, Rat.cast_pow, Rat.cast_ofNat] at hmain
+
+/-- **A run of `k ≥ n·t` minus-signs gives approximation exponent `t`**, mirroring
+`approx_exponent_of_run`. -/
+theorem approx_exponent_of_minus_run (α : ℝ) (n k t : ℕ)
+    (hb : Bracketed (expandState α n))
+    (hg : (expandState α n).gap ≤ 1)
+    (hrun : ∀ j, j < k → α ≤ ((expandState α (n + j)).value : ℝ))
+    (hk : n * t ≤ k) :
+    ∃ m : ℤ, |α - (m : ℝ) / 2 ^ n| ≤ 1 / ((2 : ℝ) ^ n) ^ t := by
+  obtain ⟨m, hm⟩ := expansion_minus_run_approximates α n k hb hrun
+  refine ⟨m, hm.trans ?_⟩
+  have hgR : (((expandState α n).gap : ℚ) : ℝ) ≤ 1 := by exact_mod_cast hg
+  have hstep : (((expandState α n).gap / 2 ^ k : ℚ) : ℝ)
+      = (((expandState α n).gap : ℚ) : ℝ) / 2 ^ k := by push_cast; ring
+  rw [hstep]
+  have h1 : (((expandState α n).gap : ℚ) : ℝ) / 2 ^ k ≤ 1 / 2 ^ k := by gcongr
+  refine h1.trans ?_
+  have hpow : ((2 : ℝ) ^ n) ^ t = 2 ^ (n * t) := by rw [← pow_mul]
+  rw [hpow]
+  gcongr; norm_num
+
+/-- **Infinitely many runs of length `n·t`, of either sign ⟹ `LiouvilleWith t`.**
+
+At each chosen `n` the run may be of `+` signs (the value undershoots `α` throughout, so the
+upper bound is frozen) or of `-` signs (the value never undershoots, so the lower bound is
+frozen); the two kinds may alternate along the sequence of `n`. -/
+theorem liouvilleWith_of_frequent_sign_runs (α : ℝ) (t : ℕ) (hirr : Irrational α)
+    (hfreq : ∀ N : ℕ, ∃ n, N ≤ n ∧ Bracketed (expandState α n)
+      ∧ (expandState α n).gap ≤ 1
+      ∧ ((∀ j, j < n * t → ((expandState α (n + j)).value : ℝ) < α)
+        ∨ (∀ j, j < n * t → α ≤ ((expandState α (n + j)).value : ℝ)))) :
+    LiouvilleWith (t : ℝ) α := by
+  refine liouvilleWith_of_dyadic_runs α t fun N => ?_
+  obtain ⟨n, hn, hb, hg, hrun⟩ := hfreq N
+  obtain ⟨m, hm⟩ : ∃ m : ℤ, |α - (m : ℝ) / 2 ^ n| ≤ 1 / ((2 : ℝ) ^ n) ^ t := by
+    rcases hrun with hrun | hrun
+    · exact approx_exponent_of_run α n (n * t) t hb hg hrun (le_refl _)
+    · exact approx_exponent_of_minus_run α n (n * t) t hb hg hrun (le_refl _)
+  refine ⟨n, hn, m, ?_, hm⟩
+  intro h
+  exact hirr ⟨(m : ℚ) / 2 ^ n, by rw [h]; push_cast; ring⟩
+
 /-! ### §4 — the remaining input is a THEOREM, not a conjecture
 
 What stands between the pieces above and an actual separation is **Thue–Siegel–Roth**: an
@@ -314,7 +450,8 @@ open SurrealField in
 2. `LiouvilleWith p` is invariant under rational shifts and still takes both truth values;
 3. approximability to every order forces transcendence (Liouville), with `liouvilleNumber 2` as
    a transcendental witness;
-4. frequent runs of length `≥ n t` in the sign expansion of an irrational give `LiouvilleWith t`;
+4. frequent runs of length `≥ n t` in the sign expansion of an irrational, each made of `+`
+   signs or of `-` signs, give `LiouvilleWith t`;
 5. given Thue–Siegel–Roth (`RothExponent`, a hypothesis), `LiouvilleWith 3` fails on every
    algebraic irrational and holds on `liouvilleNumber 2`. -/
 theorem diophantine_birthday_trajectory (K : Type*) [BirthdayField K] :
@@ -327,7 +464,8 @@ theorem diophantine_birthday_trajectory (K : Type*) [BirthdayField K] :
     (∀ (α : ℝ) (t : ℕ), Irrational α →
       (∀ N : ℕ, ∃ n, N ≤ n ∧ Bracketed (expandState α n)
         ∧ (expandState α n).gap ≤ 1
-        ∧ ∀ j, j < n * t → ((expandState α (n + j)).value : ℝ) < α) →
+        ∧ ((∀ j, j < n * t → ((expandState α (n + j)).value : ℝ) < α)
+          ∨ (∀ j, j < n * t → α ≤ ((expandState α (n + j)).value : ℝ)))) →
       LiouvilleWith (t : ℝ) α) ∧
     (RothExponent →
       (∀ α : ℝ, IsAlgebraic ℚ α → Irrational α → ¬ LiouvilleWith 3 α) ∧
@@ -337,7 +475,7 @@ theorem diophantine_birthday_trajectory (K : Type*) [BirthdayField K] :
     liouvilleWith_separates,
     liouville_trajectory_direction_settled,
     liouvilleNumber_two_transcendental,
-    fun α t hirr hfreq => liouvilleWith_of_frequent_runs α t hirr hfreq,
+    fun α t hirr hfreq => liouvilleWith_of_frequent_sign_runs α t hirr hfreq,
     roth_separates⟩
 
 end QOU.AppendixSurreals

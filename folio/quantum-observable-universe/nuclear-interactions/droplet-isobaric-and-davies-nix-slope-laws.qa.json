@@ -1,0 +1,40 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "254f2485b3f5",
+          "ts": "bbf096e06120",
+          "lean": "475aa85f8a32"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "proof-narrative-lean-equivalence:slot10-w5n1",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T07:52:33.030Z",
+        "reviewed_sha": "349705d66fe944ece93473d1817b66a1777a9e66",
+        "notes": "Verified 1-to-1 item-by-item equivalence between thm:droplet-isobaric-and-davies-nix-slope-laws (Items 1-4) and prf:droplet-isobaric-and-davies-nix-slope-laws against Stage-T2 QOU.Nuclear.DropletIsobaricAndSlopeLaws (droplet_isobaric_and_davies_nix_slope_stage_t2_bundle, alpha_step_neutron_excess_invariant, wignerCasimirCleared4_eq_sq_add_two_abs_and_alpha_invariant, droplet_effective_symmetry_stiffens_with_A, cube_root_witness_prod_strict_mono, droplet_alpha_step_denominator_grows, fccDropletRatioCleared4_mul_q, davies_nix_coulomb_preserves_bulk_order_xi, daviesNixDoubleFoldPolyCleared8_deficit_factored, daviesNixDoubleFoldPolyCleared8_strict_softening, coulomb_pair_alpha_step_and_pb_to_u_diff, prolateRelaxation_cleared_nonneg, deformation_sign_trap_and_unscreened_resolution, mid_shell_arch_concavity_and_qalpha_lowering, fcc_octahedral_alpha_slope_lowers_qalpha_preserving_he4) over [CommRing R] and [LinearOrder R] [IsStrictOrderedRing R] with 0 sorry, 0 [Field], 0 Matrix, 0 ModuleCat, 0 classical, and 0 Real imports."
+      },
+      {
+        "field_hash": {
+          "md": "1610f0c5abf8",
+          "ts": "bbf096e06120",
+          "lean": "475aa85f8a32"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w7a5-qbeta-sub8",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T17:52:06.580Z",
+        "reviewed_sha": "1930067951ee5b6b2a0ca48eea8c777bb929e6c9",
+        "notes": "Re-verified 1-to-1 item-by-item equivalence between Items 1-4 of thm:droplet-isobaric-and-davies-nix-slope-laws (post-#13325 citation syntax update) and prf:droplet-isobaric-and-davies-nix-slope-laws against Stage-T2 QOU.Nuclear.DropletIsobaricAndSlopeLaws.droplet_isobaric_and_davies_nix_slope_stage_t2_bundle and its constituent theorems over [CommRing R] / [LinearOrder R] [IsStrictOrderedRing R] (0 sorry, 0 [Field], 0 Matrix, 0 Real)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T17:52:06.580Z"
+}

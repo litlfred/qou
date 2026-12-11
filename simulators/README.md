@@ -127,8 +127,21 @@ m.free();
 ```
 
 Mesh kinds: `grid {cols, rows}`, `ribbon {tetrahedra}`, `complete {n}`,
-`bring {}`, `slit {cols, rows, wall_row, openings}`, each with an optional
-`weight`. Results are residues in Z/N, or exact rationals `"p/q"` where the
+`bring {}`, `slit {cols, rows, wall_row, openings}`, `aether {k, levels, tail}`,
+each with an optional `weight`.
+
+The aether (`crates/qou-mesh/src/aether.rs`) is the fusion graph of `V_k` with
+the forced shunt `[k+1] − (k+1)` (`prop:aether-shunt-forced`). Particles are
+signed sources, and the pressure is solved from them:
+
+```js
+const a = qm.mesh({ modulus: 65537, kind: "aether", k: 1, levels: 24, tail: true });
+a.setQ(2);
+a.setSources([1, ...Array(23).fill(0)]);       // one particle on V0
+a.fieldSumExact().P.slice(0, 3);               // ["1", "1/2", "1/4"]: q^-n/(q-1)
+a.observer(6).agree;                           // true: Kron-reduced levels see the same P
+a.setRule("fieldsum").step(5);                 // relax at nu_q = hbar_q/2; P is a fixed point
+``` Results are residues in Z/N, or exact rationals `"p/q"` where the
 engine keeps the network over the rationals too. `qm.raw` is the wasm-bindgen
 module itself (types in `pkg-mesh/qou_mesh_wasm.d.ts`).
 

@@ -5,7 +5,7 @@ export default remark({
   interprets: "prop:kron-reduction",
   title: "Ladders, the colour tower and Bring's graph as Kron reductions",
   uses: ["prop:kron-reduction", "prop:kron-tower-resistance", "rem:colour-tower-ladder", "prop:bring-discrete-sunset"],
-  cites: ["lam-pylyavskyy2015"],
+  cites: ["baez-fong2018", "lam-pylyavskyy2015"],
   tags: ["electrical-network", "kron-reduction", "continued-fraction", "brings-surface"],
   lean: { ref: "qou:MathlibExt.Electrical.Ladder.ladder_step_starMesh" },
   authorNotes: [

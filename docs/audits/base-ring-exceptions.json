@@ -824,7 +824,6 @@
   },
   "QOU/Core/FunctorialQOUModelsAndNaturality.lean": {
    "field-class": 8,
-   "field-tactic": 11,
    "pr": "#11549",
    "reason": "bichon_rank_two_discriminant_identities and rank_two_emergent_unitarity are a GL₂ normal form over an ordered field: they divide by arbitrary nonzero entries (α, Δ, b − c, q + 1, det E) and build an explicit inverse; a ring version would need every pivot a unit. The rest of the file is already CommRing."
   },

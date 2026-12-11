@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "fc0f5016a851",
+          "ts": "2d07aa865eaf",
+          "lean": "87b83f401193",
+          "lean_statement": "d50f663531c6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:wave7-w7a2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T13:06:00.000Z",
+        "reviewed_sha": "438997c4c352cf4631c15af1994d28d9ecefca4c",
+        "evidence": "Verified 1-to-1 correspondence between Items 1-3 of thm:nilsson-deformed-shell-and-oddodd-pairing (and prf:nilsson-deformed-shell-and-oddodd-pairing) and the three conjuncts of QOU.Nuclear.NilssonDeformedShellAndOddOddPairing.nilsson_oddodd_and_translead_cliff_package over [CommRing R] / [IsStrictOrderedRing R] at Stage T2 (0 sorry, 0 custom axioms, 0 Matrix, 0 ModuleCat, 0 [Field], 0 classical, 0 R)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T13:06:00.000Z"
+}

@@ -49,5 +49,4 @@ $N^2 = 0$.
 The last remark of the statement follows from the same matrices: $T$ and
 $\sigma_0\sigma_1^{-1}$ do not commute in this representation, so the photon
 does not preserve the band momentum, while (2) shows that it preserves the pairing
-with $v$. All five parts were checked in exact symbolic algebra and are
-formalised in `QOU.Observations.CrystalPhotonCollision`. $\square$
+with $v$. $\square$

@@ -565,6 +565,27 @@ theorem stacked_crossing_trace_conventionD (q : R) (hq : 0 < q) :
   field_simp
   ring
 
+/-- **Package: only the log functional is extensive.** Over an ordered field with an
+`OrderedLogComparison`: the log form sends products to sums; the linear form's
+extensivity defect is exactly `-(a (1 - x)(1 - y))`, nonzero whenever `a ≠ 0`, `x ≠ 1`
+and `y ≠ 1`; and the linear form has the ceiling `a (t_free - t_atom) < a t_free` for
+`a > 0`, `t_atom > 0`. Bundles `logForm_extensive`, `linearForm_extensivity_defect`,
+`linearForm_not_extensive` and `linearForm_ceiling` (stated in this section to reuse its
+ordered-field variable). -/
+theorem binding_functional_is_the_log_package (L : OrderedLogComparison R) :
+    (∀ a x y : R, 0 < x → 0 < y →
+      -a * L.log (x * y) = -a * L.log x + -a * L.log y) ∧
+    (∀ a x y : R,
+      a * (1 - x * y) - (a * (1 - x) + a * (1 - y)) = -(a * ((1 - x) * (1 - y)))) ∧
+    (∀ a x y : R, a ≠ 0 → x ≠ 1 → y ≠ 1 →
+      a * (1 - x * y) - (a * (1 - x) + a * (1 - y)) ≠ 0) ∧
+    (∀ a t_free t_atom : R, 0 < a → 0 < t_atom →
+      a * (t_free - t_atom) < a * t_free) :=
+  ⟨fun a x y hx hy => logForm_extensive L a x y hx hy,
+   fun a x y => linearForm_extensivity_defect a x y,
+   fun a x y ha hx hy => linearForm_not_extensive a x y ha hx hy,
+   fun a t_free t_atom ha ht => linearForm_ceiling a t_free t_atom ha ht⟩
+
 end MarkovRepeatConventionD
 
 end QOU.QBeta.InterfaceScalar

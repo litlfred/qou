@@ -1,0 +1,7 @@
+Let $F, G \colon \mathbf{C} \to \mathbf{D}$ be strong monoidal functors between monoidal categories, with unit comparisons $\varepsilon_F \colon \mathbf{1}_{\mathbf{D}} \xrightarrow{\sim} F(\mathbf{1}_{\mathbf{C}})$ and $\varepsilon_G$. The *readout* of a closed diagram $s \in \mathrm{End}_{\mathbf{C}}(\mathbf{1})$ under $F$ is $\hat F(s) = \varepsilon_F^{-1} \circ F(s) \circ \varepsilon_F \in \mathrm{End}_{\mathbf{D}}(\mathbf{1})$. Then:
+
+1. every monoidal natural endomorphism $\gamma$ of $F$ is the identity on the unit, $\gamma_{\mathbf{1}} = \mathrm{id}_{F(\mathbf{1})}$;
+2. the readout $\hat F \colon \mathrm{End}_{\mathbf{C}}(\mathbf{1}) \to \mathrm{End}_{\mathbf{D}}(\mathbf{1})$ is a map of monoids;
+3. for every monoidal natural transformation $\eta \colon F \Rightarrow G$, the readouts agree on closed diagrams, $\hat F(s) = \hat G(s)$, whereas on an open endomorphism $f \colon X \to X$ the transformation only intertwines, $\eta_X \circ F(f) = G(f) \circ \eta_X$.
+
+When $\eta$ is invertible, item 3 says that $G(f) = \eta_X\, F(f)\, \eta_X^{-1}$ is determined by $F(f)$ only up to the choice of $\eta$, while $\hat G(s) = \hat F(s)$ involves no choice at all. Item 1 does not distinguish open from closed diagrams: by naturality a monoidal automorphism of a single functor $F$ commutes with $F(f)$ for every $f$. The distinction appears only when two different functors are compared.

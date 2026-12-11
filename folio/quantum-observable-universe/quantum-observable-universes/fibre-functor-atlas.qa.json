@@ -1155,6 +1155,42 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4e47cf44b77e",
+          "ts": "25b95641052e",
+          "lean": "b2fe6013b6bb",
+          "lean_statement": "5893a859b9ed"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-qou-universes-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:52:54.987Z",
+        "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
+        "severity": "minor",
+        "evidence": "fibre-functor-atlas.md:1 '...is either empty or a torsor under Aut^⊗(τ') ≅ G, and composition of these isomorphisms satisfies the cocycle condition' vs lean/QOU/Core/fibre_functor_atlas.lean:34 'cocycle : ∀ i j k : FFIdx, g i k = g j k * g i j' (class field, assumed) and :76-80 'theorem fibre_functor_atlas_torsor ... (η₀ : a ≅ b) ... : Function.Bijective (fun g : a ≅ a => g ≪≫ η₀) ∧ (∀ i, ctx.g i i = 1) ∧ (∀ i j, ctx.g j i = (ctx.g i j)⁻¹)'",
+        "notes": "Torsor part agrees: iso_torsor proves the bijection Aut(a) → Iso(a,b) in any category, which instantiates to fibre functors with monoidal natural isos. Class C on the cocycle part: the .md asserts composition SATISFIES the cocycle condition, but the Lean takes it as a hypothesis on abstract g : FFIdx → FFIdx → G unconnected to composition of isomorphisms, and derives only g_ii=1, g_ji=g_ij⁻¹. The identification Aut^⊗(τ') ≅ G by conjugation is not formalised. Narrative proof is explanatory and states the cocycle is taken as hypothesis. The .ts has no proofs[] (prf found by stem)."
+      },
+      {
+        "field_hash": {
+          "md": "d35fbf0c05c7",
+          "ts": "25b95641052e",
+          "lean": "b2fe6013b6bb",
+          "lean_statement": "5893a859b9ed"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-qou-universes-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:35:58.152Z",
+        "reviewed_sha": "47c818485d6209e4532f9f3f50969759a344f290",
+        "notes": "Compared .md item 1 (g ↦ η0∘g bijection Aut(τ') -> Iso(τ',τ'') in any category) and item 2 (cocycle g_ik = g_jk g_ij gives g_ii=1, g_ji=g_ij^-1) with fibre_functor_atlas_torsor = ⟨iso_torsor η₀, fibre_functor_atlas.1, .2.1⟩: exact match, cocycle is a class hypothesis not a conclusion. Proof explains both steps. Notes: the result is generic category/group theory; the QOU (C,A,τ) and G = Aut⊗(τ) framing is not used by the Lean (monoidality not modelled); 2026-11-29 caveat text is stale."
       }
     ],
     "proof-statement-integrity": [
@@ -2173,6 +2209,6 @@
       }
     ]
   },
-  "updated_at": "2026-10-10T12:00:00.000Z",
+  "updated_at": "2026-12-08T00:35:58.152Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

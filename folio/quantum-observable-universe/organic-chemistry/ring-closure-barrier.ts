@@ -11,6 +11,7 @@ export default conjecture({
   ],
   label: "conj:ring-closure-barrier",
   title: "Ring-closure energy barrier from braid rearrangement",
+  tracking: ["qou-lg07"],
   tags: [
     "ring-closure",
     "energy-barrier",

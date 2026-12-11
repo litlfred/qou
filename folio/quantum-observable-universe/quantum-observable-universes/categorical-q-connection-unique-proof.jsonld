@@ -14,7 +14,8 @@
   "kind": "proof",
   "title": "Proof of uniqueness of the categorical $q$-connection",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-categorical-q-connection-unique"
+    "papers/quantum-observable-universe/blocks/prop-categorical-q-connection-unique",
+    "papers/quantum-observable-universe/blocks/def-categorical-q-connection"
   ],
   "text": "categorical-q-connection-unique-proof.md",
   "provenance": "authored"

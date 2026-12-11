@@ -1,4 +1,4 @@
-Closing a braid adds a coevaluation (cup) below each strand and an evaluation (cap) above it.
+In [braid closure and unseen subwords](#prop:closure-unseen-subword), closing a braid adds a coevaluation (cup) below each strand and an evaluation (cap) above it.
 It adds no crossing. An observation in this framework inserts a crossing, so closure is not an observation.
 
 **Cups and caps as entangled pairs.** The coevaluation of $V$ is the maximally entangled vector

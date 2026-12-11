@@ -2,7 +2,7 @@ The idea is that the [bar involution](#def:bar-involution) $q \mapsto q^{-1}$ ac
 
 *Both sides are defined.* Since $q \neq 0$, $q^{-1}$ exists and $h$ is defined at $q$ and at $q^{-1}$. Since $q^{-2} + 1 = q^{-2}(q^2 + 1)$, the hypothesis $q^2 + 1 \neq 0$ also gives $q^{-2} + 1 \neq 0$, so $z$ is defined at $q^{-1}$ as well.
 
-*Step 1: $\overline{h} = -h$.* We have $h(q^{-1}) = q^{-1} - q = -h(q)$, directly from the definition.
+*Step 1: $\overline{h} = -h$.* Directly from the definition, $h(q^{-1}) = q^{-1} - q = -h(q)$.
 
 *Step 2: $\overline{z} = z - h$.* Multiplying the numerator and the denominator of $z(q^{-1})$ by $q^3$ gives
 $$
@@ -24,6 +24,6 @@ $$
 $$
 The left side vanishes exactly when $(c + \overline{c} - 1)\,h = 0$, which is the stated equivalence.
 
-*Step 4: constant coefficients.* If $c$ is constant then $\overline{c} = c$, and the criterion reads $(2c - 1)\,h = 0$. In a field, a product is zero only if one factor is. So with $h \neq 0$ we get $2c = 1$. When $2$ is invertible this means $c = \tfrac12$. Conversely, $c = \tfrac12$ makes the bracket vanish, so $z - h/2$ is bar-invariant for every admissible $q$. If $2 = 0$ in $R$, the equation $2c = 1$ has no solution, and no constant coefficient gives a bar-invariant averaging.
+*Step 4: constant coefficients.* If $c$ is constant then $\overline{c} = c$, and the criterion reads $(2c - 1)\,h = 0$. In a field, a product is zero only if one factor is. So with $h \neq 0$ one obtains $2c = 1$. When $2$ is invertible this means $c = \tfrac12$. Conversely, $c = \tfrac12$ makes the bracket vanish, so $z - h/2$ is bar-invariant for every admissible $q$. If $2 = 0$ in $R$, the equation $2c = 1$ has no solution, and no constant coefficient gives a bar-invariant averaging.
 
 The criterion constrains only the combination $c + \overline{c}$. A $q$-dependent coefficient such as $c = \tfrac12 + g$ with $\overline{g} = -g$ passes as well. So uniqueness holds only within the constant coefficients, as stated. ∎

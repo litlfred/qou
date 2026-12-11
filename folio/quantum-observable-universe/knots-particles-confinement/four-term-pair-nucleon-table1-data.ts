@@ -26,7 +26,7 @@ export default table({
         "On a grid (a step 1e-4, b step 1e-3) the old entries are reproduced for a ∈ [0.0486, 0.0490], b = 0.020 only, so the reconstruction is not unique in a. " +
         "The table is a worked illustration of the γγ normal form, not a prediction. " +
         "Second column: the corpus-derived eigenvalue pair γ₊ = γ(0,0,qh), γ₋ = γ(0,0,−q⁻¹h) of prop:borromean-two-photon-factorisation, γ₊γ₋ = (σ₀σ₁⁻¹)³; it has no e⁻ term. " +
-        "The nucleon nets 0.999 / 0.811 of conj:four-term-pair-nucleon do not depend on the photon (prop:confinement-universality: the confinement word contains no photon coefficient) and are not recomputed here.",
+        "The nucleon nets 0.999 / 0.811 of conj:four-term-pair-nucleon do not depend on the photon (rem:confinement-universality: the confinement word contains no photon coefficient) and are not recomputed here.",
       see: "https://github.com/litlfred/qou/pull/8583",
     },
   ],

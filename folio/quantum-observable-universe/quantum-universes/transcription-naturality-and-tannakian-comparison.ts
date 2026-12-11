@@ -8,7 +8,7 @@ export default proposition({
     ref: "qou:QOU.Core.FunctorialModels.tannakian_gauge_and_baseChange_naturality",
     validation: "leanok",
   },
-  uses: ["def:quantum-universe", "def:tannaka-dual"],
+  uses: ["prop:closed-diagram-observer-independence", "def:quantum-universe", "def:tannaka-dual"],
   cites: ["lawvere1963", "ulbrich1990", "deligne1990", "lusztig1993"],
   proofs: ["prf:transcription-naturality-tannakian-comparison"],
   authorNotes: [

@@ -17,7 +17,26 @@
         "reviewed_sha": "cce1e95fb1c82fd7b53a90bfc879ec6e6360818d",
         "notes": "Remediated branch/formalisation commentary, raw labels, and mechanical titles into direct third-person Milnor prose (qou-bni2, qou-vbjg Tranche 3)."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0c46c5fb4735",
+          "ts": "03ea6a022fdf",
+          "lean": "b17a3da48f0e",
+          "lean_statement": "9a6228676865"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:36:29.562Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "notes": "Exposition: ok. Item 1 = stab_conj (:55), alt_conj (:65) via sign_conj (:61); stab_card/alt_card 24/12. Item 2 = u_fixed_by_alt (:72), u_flipped_by_odd_stab (:74) under twistZ g y = sign(g)·y∘g⁻¹ (HyperchargeSignIsBringOrientation.lean:81), u i = 4 at i, -1 elsewhere = 5e_i − 1. Item 3 = alt0_invariants (:78) over Q, hypotheses: traceless plus invariance under the two 3-cycles swap 1 2 * swap 2 3 and swap 2 3 * swap 3 4 (both in Alt(0)), which is weaker than the .md's 'fixed by Alt(0)', so Lean proves at least the claim. The Chevalley–Weil reading and the physical identification are under 'Consequence' and la"
+      }
     ]
   },
-  "updated_at": "2026-11-28T22:55:41.708Z"
+  "updated_at": "2026-12-07T23:36:29.562Z"
 }
