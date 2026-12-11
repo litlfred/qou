@@ -109,6 +109,7 @@ export default chapter({
         "mi-sw-abelianisation",
         "mi-sw-abelianisation-cartan",
         "mi-sw-abelianisation-cartan-proof",
+        "rem-mi-sw-cartan-seiberg-witten",
         "mi-sw-abelianisation-proof",
       ],
     }),

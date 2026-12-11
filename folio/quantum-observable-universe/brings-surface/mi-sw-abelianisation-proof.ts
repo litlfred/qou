@@ -6,6 +6,7 @@ export default proof({
   uses: [
     "prop:mi-sw-abelianisation",
     "lem:mi-sw-abelianisation-cartan",
+    "rem:mi-sw-cartan-seiberg-witten",
     "prop:jet-prolongation",
   ],
   authorNotes: [

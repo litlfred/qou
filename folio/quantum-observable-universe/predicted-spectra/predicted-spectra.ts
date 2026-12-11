@@ -360,6 +360,7 @@ export default chapter({
         "shell-closure-normal-form-table3-data",
         "shell-closure-normal-form-table2-data",
         "shell-closure-normal-form-table1-data",
+        "rem-shell-closure-palindromic-histogram",
       ],
     }),
     section({

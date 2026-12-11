@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-mi-sw-abelianisation",
     "papers/quantum-observable-universe/blocks/lem-mi-sw-abelianisation-cartan",
+    "papers/quantum-observable-universe/blocks/rem-mi-sw-cartan-seiberg-witten",
     "papers/quantum-observable-universe/blocks/prop-jet-prolongation"
   ],
   "text": "mi-sw-abelianisation-proof.md",
