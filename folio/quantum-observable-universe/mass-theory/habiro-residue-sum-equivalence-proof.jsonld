@@ -12,11 +12,11 @@
   ],
   "label": "prf:habiro-residue-sum-equivalence",
   "kind": "proof",
-  "title": "Proof sketch (the claim is a conjecture): the Habiro / residue-sum equivalence (Mittag-Leffler form)",
+  "title": "Proof: the Habiro / residue-sum equivalence (Mittag-Leffler form)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-habiro-residue-sum-equivalence",
-    "papers/quantum-observable-universe/blocks/conj-full-pole-structure-mass-trace",
-    "papers/quantum-observable-universe/blocks/conj-gb-residue-spectral-sum"
+    "papers/quantum-observable-universe/blocks/prop-habiro-residue-sum-equivalence",
+    "papers/quantum-observable-universe/blocks/prop-full-pole-structure-mass-trace",
+    "papers/quantum-observable-universe/blocks/prop-gb-residue-spectral-sum"
   ],
   "cites": [
     "references/habiro2004",

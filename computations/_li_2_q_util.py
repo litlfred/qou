@@ -798,9 +798,11 @@ def linking_weight_family_a(q: mpf, q_inv: mpf | None = None) -> mpf:
     expression in production scripts (Gemini PR #942 review, 2026-05-23
     — centralize to avoid drift).
     """
-    qi = mpf(1) / q if q_inv is None else q_inv
+    # An Arb ball q stays a ball (bean qou-sdx10); any other q takes the mpf path unchanged.
+    c = type(q) if type(q).__name__ == "arb" else mpf
+    qi = c(1) / q if q_inv is None else q_inv
     h = q - qi
-    return mpf(5) / 2 + mpf(3) * h ** 2 / 4
+    return c(5) / 2 + c(3) * h ** 2 / 4
 
 
 # NOTE: the legacy alias `lambda_scale_family_a = linking_weight_family_a`

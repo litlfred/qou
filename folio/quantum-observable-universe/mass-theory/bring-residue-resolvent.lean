@@ -17,7 +17,7 @@
   where h_q = q - q⁻¹ is the bar-invariant substrate shift.  This file
   derives the resolvent form structurally from a contour-integral
   axiomatisation of the residue / Schwarz integral on Bring's surface:
-  the residue at the simple pole of order `n` carries a geometric-
+  the residue at the pole of order `n` carries a geometric-
   series resolvent, evaluated as `1 / (1 - h_q · q^n)` under the
   canonical Hecke normalisation.
 
@@ -64,7 +64,7 @@ noncomputable def canonicalResolvent
     parameter `q`.**
 
     Axiomatises the contour-integral / Schwarz-integral on Bring's
-    surface around the simple pole of order `n` of σ on the
+    surface around the pole of order `n` of σ on the
     relevant torus knot (T(p, k) with α_shift(p, k) = n).  The
     sole field `pole_nonzero` records the **non-vanishing of the
     denominator** `1 - h_q · q^n`, which is the precondition for the

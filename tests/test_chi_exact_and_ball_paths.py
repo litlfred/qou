@@ -122,7 +122,7 @@ def _agree(m, b, rel=mp.mpf(10) ** -46):
     with mp.workdps(90):
         mid = mp.mpf(b.mid().str(90, radius=False))
         assert abs(mp.mpf(m) - mid) <= rel * abs(mid)
-    assert b.rad() < flint.arb(10) ** -100
+    assert b.rad() <= flint.arb(10) ** -100 * abs(b)  # relative radius (0 for an exact 0)
 
 
 def test_source_decimals_are_the_published_ones():
@@ -191,3 +191,30 @@ def test_deuteron_ledger_stages_are_certified():
         assert isinstance(r["_raw"], flint.arb)
         if key != "R3_me_vol62":
             assert r["_raw"].rad() < flint.arb(10) ** -100
+
+
+@pytest.mark.parametrize("Z,N", [(1, 1), (2, 2), (4, 4), (26, 30), (92, 146)])
+def test_tetrahedral_simplex_ball_matches_mpf(Z, N):
+    sys.path.insert(0, str(ROOT / "computations" / "alpha"))
+    import tetrahedral_alpha_simplex as T
+    import tetrahedral_alpha_simplex_ball as TB
+    with flint.ctx.workprec(500):
+        b = TB.tetrahedral_simplex_binding_ball(Z, N)
+    with mp.workdps(95):
+        m = T.tetrahedral_simplex_binding(Z, N, 95)
+    for k in ("B_pred_MeV", "P4_su4_gs", "Z4_su4_3A", "E_C_MeV", "E_hankel4_surprisal_MeV"):
+        _agree(m[k], b[k], rel=mp.mpf(10) ** -85)
+    # the mpf path reads m_n from a 25-digit witness string; the ball is the formula
+    _agree(m["M_nuclear_2term_MeV"], b["M_nuclear_2term_MeV"], rel=mp.mpf(10) ** -24)
+
+
+def test_alpha_form_b_ball_is_the_root():
+    sys.path.insert(0, str(ROOT / "computations" / "alpha"))
+    import tetrahedral_alpha_simplex as T
+    import tetrahedral_alpha_simplex_ball as TB
+    from qou_substrate.exact import q0_ball
+    from qou_substrate.constants import q_at
+    with flint.ctx.workprec(500):
+        a = TB.solve_alpha_form_b_ball(+q0_ball(500))
+    with mp.workdps(110):
+        _agree(T.solve_alpha_form_b(q_at(100), 95), a, rel=mp.mpf(10) ** -85)

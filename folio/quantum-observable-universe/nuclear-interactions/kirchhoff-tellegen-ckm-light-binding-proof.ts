@@ -6,11 +6,10 @@ export default proof({
   title: "Proof of the Kirchhoff--Tellegen port-determinant light-binding proposition",
   uses: [
     "prop:kirchhoff-tellegen-ckm-light-binding",
-    "conj:kirchhoff-tellegen-port-reduction-hypothesis",
   ],
   lean: {
-    ref: "qou:QOU.Nuclear.KirchhoffTellegenLightBinding.kirchhoff_tellegen_conditional_light_signs",
-    validation: "leanok",
+    ref: "qou:QOU.Nuclear.KirchhoffTellegenLightBinding.kirchhoff_tellegen_light_binding_items",
+    validation: "not_checked",
   },
   authorNotes: [
     {

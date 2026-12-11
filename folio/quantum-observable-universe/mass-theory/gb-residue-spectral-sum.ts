@@ -1,15 +1,19 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:gb-residue-spectral-sum",
-  tracking: ["qou-rw26"],
+export default proposition({
+  label: "prop:gb-residue-spectral-sum",
   title:
     "Gröbner–Shirshov residue spectral sum for the mass trace",
   lean: {
-    ref: "qou:QOU.BraidKnot.gb_residue_spectral_sum",
+    ref: "qou:QOU.MassTheory.MarkovTracePoleStructure.gb_residue_spectral_sum_decomposition",
     validation: "not_checked",
   },
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Proved in Lean (bean qou-rw26, fill-lean wave): gb_residue_spectral_sum_decomposition in QOU/MassTheory/MarkovTracePoleStructure.lean, for every Markov trace over a commutative ring with q = u^2, u and u^4+1 units and (u^4+1) z = u^6: the cleared form u^e (u^4+1)^m tr = N(u) (markovTrace_cleared), the partial fractions over Z (partialFraction_int: u^e and (u^4+1)^m are coprime and monic in Z[u]) giving tr = P(u) + A(u) u^-e + B(u) (u^4+1)^-m with deg A < e, deg B < 4m (markovTrace_partialFraction), and tr(sigma_1) = u^2 - u^2/(u^4+1) (markovTrace_σ_two). The statement is now phrased by this decomposition; its reading through the principal parts PP_zeta and the explicit residue formula is a paragraph outside the proposition (uniqueness of partial fractions over Q(zeta_8), not in Lean). It had been restated as a conjecture by the result-completeness drain of 2026-12-11 (its Lean was a class field).",
+    },
     {
       kind: "status",
       date: "2026-12-11",
@@ -29,6 +33,7 @@ export default conjecture({
     },
   ],
   uses: [
+    "prop:full-pole-structure-mass-trace",
     "def:cyclotomic-principal-part",
     "def:hecke-normal-form",
     "prop:categorical-mass-markov",
