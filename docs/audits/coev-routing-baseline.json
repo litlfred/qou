@@ -25,34 +25,9 @@
     "classical-choice"
    ]
   },
-  "BraidKnotOctonion/CechSphereFine.lean": {
-   "Covers": [
-    "classical-choice"
-   ],
-   "Reach": [
-    "classical-choice"
-   ],
-   "coreData": [
-    "classical-choice"
-   ],
-   "fam": [
-    "classical-choice"
-   ],
-   "split0": [
-    "classical-choice"
-   ],
-   "split1": [
-    "classical-choice"
-   ]
-  },
   "BraidKnotOctonion/FiveTwoVolumeConstant.lean": {
    "realRoot": [
     "classical-choice"
-   ]
-  },
-  "BraidKnotOctonion/JonquiereCyclotomicTateRationalityReal.lean": {
-   "polylogSeries": [
-    "limit-existence"
    ]
   },
   "BraidKnotOctonion/LinkingWellDefinedReal.lean": {
@@ -132,30 +107,8 @@
     "limit-existence"
    ]
   },
-  "MassTheory/HyperbolicVolumeTranscendence.lean": {
-   "catalan_G": [
-    "limit-existence"
-   ]
-  },
-  "MassTheory/MTower/ColourFidelityReal.lean": {
-   "slotF": [
-    "limit-existence"
-   ],
-   "towerMass": [
-    "limit-existence"
-   ],
-   "towerMassD": [
-    "limit-existence"
-   ],
-   "towerMassS": [
-    "limit-existence"
-   ]
-  },
   "MassTheory/MTower/SuqHaarReal.lean": {
    "IsWoronowiczHaarSpectral": [
-    "limit-existence"
-   ],
-   "towerSum": [
     "limit-existence"
    ]
   },
@@ -180,17 +133,6 @@
     "limit-existence"
    ]
   },
-  "MathlibExt/BesselAiryReal.lean": {
-   "airyF": [
-    "limit-existence"
-   ],
-   "airyG": [
-    "limit-existence"
-   ],
-   "besselSeries": [
-    "limit-existence"
-   ]
-  },
   "MathlibExt/BorelLaplace.lean": {
    "borelSum": [
     "limit-existence"
@@ -204,14 +146,6 @@
   "MathlibExt/CechPrincipalCircleClassification.lean": {
    "paracompactCocycleChern": [
     "classical-choice"
-   ]
-  },
-  "MathlibExt/MultipleZetaReal.lean": {
-   "compConst": [
-    "limit-existence"
-   ],
-   "mzv": [
-    "limit-existence"
    ]
   },
   "Nuclear/C1ConnectionAnalyticDischarge.lean": {
@@ -232,17 +166,6 @@
   },
   "Nuclear/PressureRadiusGrowth.lean": {
    "lam0": [
-    "limit-existence"
-   ]
-  },
-  "Nuclear/QHankelOrthogonalityAndInversionReal.lean": {
-   "hahnExtonPhi": [
-    "limit-existence"
-   ],
-   "hahnExtonSeries": [
-    "limit-existence"
-   ],
-   "qExpEuler": [
     "limit-existence"
    ]
   },
@@ -268,9 +191,6 @@
     "limit-existence"
    ],
    "Bser": [
-    "limit-existence"
-   ],
-   "E1": [
     "limit-existence"
    ],
    "f1": [

@@ -42,6 +42,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import mpmath as mp
+from _li_2_q_util import li_2_q as _li_2_q_cert  # noqa: E402 — certified Li_2^q (sums to working precision)
 
 from per_generator_V_hat_general import per_generator_V_hat_general  # noqa: E402
 from _precision import str_at_true_precision  # noqa: E402
@@ -51,15 +52,8 @@ from _precision import set_compute_dps  # noqa: E402
 def li2q_sym(z_arg: mp.mpf, q: mp.mpf, max_terms: int = 600) -> mp.mpf:
     """Symmetric (Rogers) q-dilog Li_2^q(z) = Σ z^n / (n·[n]_q),
     [n]_q = (q^n - q^{-n})/(q - q^{-1}). → Li_2(z) as q→1 (no 1/ℏ)."""
-    h = q - 1 / q
-    s = mp.mpf(0)
-    for n in range(1, max_terms + 1):
-        qn = (q ** n - q ** (-n)) / h
-        t = z_arg ** n / (n * qn)
-        s += t
-        if mp.fabs(t) < mp.mpf(10) ** (-55):
-            break
-    return s
+    # Was a local loop stopping at |t| < 1e-55; now the certified series.
+    return _li_2_q_cert(z_arg, q)
 
 
 def log_phi_q(z_arg: mp.mpf, q: mp.mpf, max_k: int = 100000) -> mp.mpf:

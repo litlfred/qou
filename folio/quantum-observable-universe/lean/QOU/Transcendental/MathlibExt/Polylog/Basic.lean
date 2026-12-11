@@ -41,10 +41,13 @@ Namespace `Polylog`, as Mathlib would name it (MathlibExt namespace ruling,
 `QOU.Transcendental.Core.PolylogLocatedCut`.
 
 -- Ref: [lewin1981] Lewin, *Polylogarithms and Associated Functions* (1981)
+
+Archimedean step: T2 polylog_eq_tsum_term
+
+The other archimedean statements of this file are one per module in the `Basic/` chain; import `QOU.Transcendental.MathlibExt.Polylog.Basic.RealPolylogLeZeta` for all of them.
 -/
 
 namespace Polylog
-
 open Complex
 
 /-! ### Definitions -/
@@ -62,10 +65,6 @@ noncomputable def realPolylog (s : ℕ) (x : ℝ) : ℝ :=
 /-- `Li_s z` is the sum of its terms `term s z n`. -/
 theorem polylog_eq_tsum_term (s : ℕ) (z : ℂ) : polylog s z = ∑' n, term s z n := rfl
 
-/-- The real polylogarithm is the sum of its terms `realTerm s x n`. -/
-theorem realPolylog_eq_tsum_realTerm (s : ℕ) (x : ℝ) :
-    realPolylog s x = ∑' n, realTerm s x n := rfl
-
 /-! ### Elementary term estimates -/
 
 
@@ -73,101 +72,6 @@ theorem realPolylog_eq_tsum_realTerm (s : ℕ) (x : ℝ) :
 `‖z^(n+1)/(n+1)^s‖ = ‖z‖^(n+1)/(n+1)^s`. -/
 theorem norm_term (s : ℕ) (z : ℂ) (n : ℕ) : ‖term s z n‖ = realTerm s ‖z‖ n := by
   rw [term, realTerm, norm_div, norm_pow, norm_pow, Complex.norm_natCast]
-
-
-/-- The shifted geometric series: `∑_{n ≥ 0} x^(n+1) = x / (1 - x)` for `‖x‖ < 1`. -/
-theorem hasSum_pow_succ {K : Type*} [NormedDivisionRing K] {x : K} (hx : ‖x‖ < 1) :
-    HasSum (fun n : ℕ => x ^ (n + 1)) (x * (1 - x)⁻¹) := by
-  have h := (hasSum_geometric_of_norm_lt_one hx).mul_left x
-  convert h using 1
-  funext n
-  rw [pow_succ']
-
-/-- The tail `ζ`-series `∑_{n ≥ 0} 1/(n+1)^s` converges for `s ≥ 2`. -/
-theorem summable_one_div_succ_pow {s : ℕ} (hs : 2 ≤ s) :
-    Summable fun n : ℕ => 1 / ((n + 1 : ℕ) : ℝ) ^ s :=
-  (summable_nat_add_iff 1 (f := fun n : ℕ => 1 / (n : ℝ) ^ s)).mpr
-    (Real.summable_one_div_nat_pow.mpr (by omega))
-
-/-! ### Summability -/
-
-/-- The real series `∑ x^(n+1)/(n+1)^s` converges for `|x| < 1`, any `s`. -/
-theorem summable_realTerm_of_abs_lt {x : ℝ} (hx : |x| < 1) (s : ℕ) :
-    Summable (realTerm s x) := by
-  have hg : Summable fun n : ℕ => |x| ^ (n + 1) :=
-    (hasSum_pow_succ (x := |x|) (by rwa [Real.norm_eq_abs, abs_abs])).summable
-  refine Summable.of_norm_bounded hg fun n => ?_
-  rw [Real.norm_eq_abs, abs_realTerm]
-  exact realTerm_le_pow (abs_nonneg x) s n
-
-/-- The real series `∑ x^(n+1)/(n+1)^s` converges for `|x| ≤ 1` when `s ≥ 2`. -/
-theorem summable_realTerm_of_abs_le {x : ℝ} (hx : |x| ≤ 1) {s : ℕ} (hs : 2 ≤ s) :
-    Summable (realTerm s x) := by
-  refine Summable.of_norm_bounded (summable_one_div_succ_pow hs) fun n => ?_
-  rw [Real.norm_eq_abs, abs_realTerm]
-  exact realTerm_le_inv (abs_nonneg x) hx s n
-
-/-- The complex series converges exactly when the real series of norms does:
-summability of `∑ z^(n+1)/(n+1)^s` depends only on `‖z‖`. -/
-theorem summable_term_iff (s : ℕ) (z : ℂ) :
-    Summable (term s z) ↔ Summable (realTerm s ‖z‖) := by
-  rw [← summable_norm_iff]
-  simp only [norm_term]
-
-/-- `Li_s` converges on the open unit disc, for every weight `s`. -/
-theorem summable_term_of_norm_lt {z : ℂ} (hz : ‖z‖ < 1) (s : ℕ) : Summable (term s z) :=
-  (summable_term_iff s z).mpr
-    (summable_realTerm_of_abs_lt (by rwa [abs_of_nonneg (norm_nonneg z)]) s)
-
-/-- `Li_s` converges on the closed unit disc when `s ≥ 2`. -/
-theorem summable_term_of_norm_le {z : ℂ} (hz : ‖z‖ ≤ 1) {s : ℕ} (hs : 2 ≤ s) :
-    Summable (term s z) :=
-  (summable_term_iff s z).mpr
-    (summable_realTerm_of_abs_le (by rwa [abs_of_nonneg (norm_nonneg z)]) hs)
-
-/-! ### Closed-form bounds -/
-
-/-- On the open unit disc, `‖Li_s z‖ ≤ ‖z‖ / (1 - ‖z‖)` for every weight `s`. -/
-theorem norm_polylog_le_of_norm_lt {z : ℂ} (hz : ‖z‖ < 1) (s : ℕ) :
-    ‖polylog s z‖ ≤ ‖z‖ / (1 - ‖z‖) := by
-  have h := hasSum_pow_succ (x := ‖z‖) (by rwa [norm_norm])
-  rw [← div_eq_mul_inv] at h
-  exact tsum_of_norm_bounded h fun n =>
-    (norm_term s z n).trans_le (realTerm_le_pow (norm_nonneg z) s n)
-
-/-- On the closed unit disc, for `s ≥ 2`, `‖Li_s z‖ ≤ ∑_{n ≥ 1} 1/nˢ`. -/
-theorem norm_polylog_le_tsum {z : ℂ} (hz : ‖z‖ ≤ 1) {s : ℕ} (hs : 2 ≤ s) :
-    ‖polylog s z‖ ≤ ∑' n : ℕ, 1 / ((n + 1 : ℕ) : ℝ) ^ s :=
-  tsum_of_norm_bounded (summable_one_div_succ_pow hs).hasSum fun n =>
-    (norm_term s z n).trans_le (realTerm_le_inv (norm_nonneg z) hz s n)
-
-/-! ### Special values -/
-
-/-- `Li_s 0 = 0`. -/
-@[simp] theorem polylog_zero_right (s : ℕ) : polylog s 0 = 0 := by
-  simp [polylog]
-
-/-- `Li_0 z = z / (1 - z)` on the open unit disc. -/
-theorem polylog_zero {z : ℂ} (hz : ‖z‖ < 1) : polylog 0 z = z / (1 - z) := by
-  rw [div_eq_mul_inv, ← (hasSum_pow_succ hz).tsum_eq, polylog]
-  simp only [pow_zero, div_one]
-
-/-- `Li_1 z = -log (1 - z)` on the open unit disc (principal branch). -/
-theorem polylog_one {z : ℂ} (hz : ‖z‖ < 1) : polylog 1 z = -Complex.log (1 - z) := by
-  have h := Complex.hasSum_taylorSeries_neg_log hz
-  have h2 := h.tsum_eq
-  rw [h.summable.tsum_eq_zero_add] at h2
-  rw [← h2, polylog]
-  simp
-
-/-- `Li_s 1 = ζ(s)` for `s ≥ 2`. -/
-theorem polylog_one_right {s : ℕ} (hs : 2 ≤ s) : polylog s 1 = riemannZeta s := by
-  rw [zeta_nat_eq_tsum_of_gt_one (by omega : 1 < s)]
-  have hsum : Summable fun n : ℕ => 1 / ((n + 1 : ℕ) : ℂ) ^ s := by
-    exact (summable_term_of_norm_le (z := 1) (by simp) hs).congr fun n => by simp [term]
-  rw [tsum_eq_zero_add' (f := fun n : ℕ => 1 / (n : ℂ) ^ s) hsum, polylog]
-  have : (s : ℕ) ≠ 0 := by omega
-  simp [this]
 
 /-! ### Power series and analyticity -/
 
@@ -180,16 +84,6 @@ theorem norm_coeff_le_one (s n : ℕ) : ‖coeff s n‖ ≤ 1 := by
     simp only [coeff, hn.ne', if_false, norm_div, norm_one, norm_pow, Complex.norm_natCast]
     exact div_le_one_of_le₀ (one_le_pow₀ h1) (by positivity)
 
-/-- In standard indexing, `Li_s z = ∑_{n ≥ 0} cₙ zⁿ` wherever the series converges. -/
-theorem polylog_eq_tsum_coeff {s : ℕ} {z : ℂ} (h : Summable (term s z)) :
-    polylog s z = ∑' n : ℕ, coeff s n * z ^ n := by
-  rw [tsum_eq_zero_add' (f := fun n => coeff s n * z ^ n)]
-  · simp only [coeff, if_true, zero_mul, zero_add, Nat.succ_ne_zero, if_false]
-    refine tsum_congr fun n => ?_
-    simp [div_eq_mul_inv, mul_comm]
-  · refine h.congr fun n => ?_
-    simp [term, coeff, div_eq_mul_inv, mul_comm]
-
 /-- The power series `∑ cₙ zⁿ` of `Li_s` has radius of convergence at least `1`. -/
 theorem radius_coeff_ge_one (s : ℕ) :
     1 ≤ (FormalMultilinearSeries.ofScalars ℂ (coeff s)).radius := by
@@ -199,183 +93,5 @@ theorem radius_coeff_ge_one (s : ℕ) :
     rw [FormalMultilinearSeries.ofScalars_norm]
     simpa using norm_coeff_le_one s n
   simpa using FormalMultilinearSeries.le_radius_of_bound _ 1 h
-
-/-- `Li_s` is represented on the open unit ball by its power series `∑ zⁿ/nˢ`. -/
-theorem hasFPowerSeriesOnBall_polylog (s : ℕ) :
-    HasFPowerSeriesOnBall (polylog s)
-      (FormalMultilinearSeries.ofScalars ℂ (coeff s)) 0 1 := by
-  have hrad : 0 < (FormalMultilinearSeries.ofScalars ℂ (coeff s)).radius :=
-    lt_of_lt_of_le (by norm_num) (radius_coeff_ge_one s)
-  refine (((FormalMultilinearSeries.ofScalars ℂ (coeff s)).hasFPowerSeriesOnBall
-    hrad).mono (by norm_num) (radius_coeff_ge_one s)).congr ?_
-  intro z hz
-  rw [mem_emetric_ball_zero_iff] at hz
-  have hz' : ‖z‖ < 1 := by
-    rw [show (1 : ENNReal) = ((1 : NNReal) : ENNReal) by simp, enorm_lt_coe] at hz
-    exact_mod_cast hz
-  have hsum : (FormalMultilinearSeries.ofScalars ℂ (coeff s)).sum z
-      = ∑' n : ℕ, coeff s n * z ^ n := by
-    simpa [smul_eq_mul] using
-      congrFun (FormalMultilinearSeries.ofScalarsSum_eq_tsum (coeff s)) z
-  rw [hsum, ← polylog_eq_tsum_coeff (summable_term_of_norm_lt hz' s)]
-
-/-- `Li_s` is analytic on the open unit disc. -/
-theorem analyticOnNhd_polylog (s : ℕ) :
-    AnalyticOnNhd ℂ (polylog s) (EMetric.ball (0 : ℂ) 1) :=
-  (hasFPowerSeriesOnBall_polylog s).analyticOnNhd
-
-/-- `Li_s` is analytic at every point of the open unit disc. -/
-theorem analyticAt_polylog (s : ℕ) {z : ℂ} (hz : ‖z‖ < 1) : AnalyticAt ℂ (polylog s) z :=
-  analyticOnNhd_polylog s z (by
-    rw [mem_emetric_ball_zero_iff, ← ofReal_norm_eq_enorm]
-    exact_mod_cast (ENNReal.ofReal_lt_one).mpr hz)
-
-/-! ### The derivative law `z · Li_s' = Li_{s-1}` -/
-
-/-- Termwise differentiated series converges on the open disc:
-`Li_s'(z) = ∑_{n ≥ 0} (n+1) zⁿ / (n+1)^s` for `‖z‖ < 1`. -/
-theorem hasDerivAt_polylog_tsum (s : ℕ) {z : ℂ} (hz : ‖z‖ < 1) :
-    HasDerivAt (polylog s)
-      (∑' n : ℕ, ((n + 1 : ℕ) : ℂ) * z ^ n / ((n + 1 : ℕ) : ℂ) ^ s) z := by
-  set r : ℝ := (1 + ‖z‖) / 2 with hr
-  have hr1 : r < 1 := by rw [hr]; linarith
-  have hzr : ‖z‖ < r := by rw [hr]; linarith
-  have hr0 : 0 ≤ r := (norm_nonneg z).trans hzr.le
-  have hrn : ‖r‖ < 1 := by rwa [Real.norm_eq_abs, abs_of_nonneg hr0]
-  have hu : Summable fun n : ℕ => ((n + 1 : ℕ) : ℝ) * r ^ n := by
-    have := (hasSum_coe_mul_geometric_of_norm_lt_one hrn).summable.add
-      (summable_geometric_of_lt_one hr0 hr1)
-    refine this.congr fun n => ?_
-    push_cast; ring
-  have key := hasDerivAt_tsum_of_isPreconnected (u := fun n : ℕ => ((n + 1 : ℕ) : ℝ) * r ^ n)
-    (g := fun n y => term s y n)
-    (g' := fun n y => ((n + 1 : ℕ) : ℂ) * y ^ n / ((n + 1 : ℕ) : ℂ) ^ s)
-    (t := Metric.ball (0 : ℂ) r) (y₀ := 0) (y := z) hu Metric.isOpen_ball
-    (convex_ball (0 : ℂ) r).isPreconnected ?_ ?_ (Metric.mem_ball_self ((norm_nonneg z).trans_lt hzr))
-    ?_ (by rwa [mem_ball_zero_iff])
-  · exact key
-  · intro n y _
-    have := (hasDerivAt_pow (n + 1) y).div_const (((n + 1 : ℕ) : ℂ) ^ s)
-    simpa [term] using this
-  · intro n y hy
-    rw [mem_ball_zero_iff] at hy
-    rw [norm_div, norm_mul, norm_pow, norm_pow, Complex.norm_natCast]
-    calc ((n + 1 : ℕ) : ℝ) * ‖y‖ ^ n / ((n + 1 : ℕ) : ℝ) ^ s
-        ≤ ((n + 1 : ℕ) : ℝ) * ‖y‖ ^ n :=
-          div_le_self (by positivity) (one_le_succ_pow s n)
-      _ ≤ ((n + 1 : ℕ) : ℝ) * r ^ n := by gcongr
-  · simpa [term] using (summable_zero : Summable fun _ : ℕ => (0 : ℂ))
-
-/-- For `s ≥ 1`, `z` times the differentiated series is `Li_{s-1} z`. -/
-theorem mul_tsum_deriv_eq (s : ℕ) (hs : 1 ≤ s) (z : ℂ) :
-    z * ∑' n : ℕ, ((n + 1 : ℕ) : ℂ) * z ^ n / ((n + 1 : ℕ) : ℂ) ^ s = polylog (s - 1) z := by
-  rw [← tsum_mul_left, polylog]
-  refine tsum_congr fun n => ?_
-  obtain ⟨t, rfl⟩ : ∃ t, s = t + 1 := ⟨s - 1, by omega⟩
-  have hc : ((n + 1 : ℕ) : ℂ) ≠ 0 := by exact_mod_cast Nat.succ_ne_zero n
-  rw [Nat.add_sub_cancel, pow_succ]
-  field_simp
-  ring
-
-/-- **Derivative law.** For `s ≥ 1` and `0 < ‖z‖ < 1`,
-`Li_s'(z) = Li_{s-1}(z) / z`. -/
-theorem hasDerivAt_polylog {s : ℕ} (hs : 1 ≤ s) {z : ℂ} (hz : ‖z‖ < 1) (hz0 : z ≠ 0) :
-    HasDerivAt (polylog s) (polylog (s - 1) z / z) z := by
-  have h := hasDerivAt_polylog_tsum s hz
-  rwa [← mul_tsum_deriv_eq s hs z, mul_div_cancel_left₀ _ hz0]
-
-/-- **Derivative law, multiplied out.** For `s ≥ 1` and `‖z‖ < 1`,
-`z · Li_s'(z) = Li_{s-1}(z)` (including `z = 0`). -/
-theorem mul_deriv_polylog {s : ℕ} (hs : 1 ≤ s) {z : ℂ} (hz : ‖z‖ < 1) :
-    z * deriv (polylog s) z = polylog (s - 1) z := by
-  rw [(hasDerivAt_polylog_tsum s hz).deriv, mul_tsum_deriv_eq s hs z]
-
-/-- `Li_s'(0) = 1` for every weight `s`. -/
-theorem hasDerivAt_polylog_zero (s : ℕ) : HasDerivAt (polylog s) 1 0 := by
-  have h := hasDerivAt_polylog_tsum s (z := 0) (by simp)
-  rw [tsum_eq_single 0 (fun n hn => by simp [hn])] at h
-  simpa using h
-
-/-! ### Continuity on the closed disc -/
-
-/-- For `s ≥ 2`, `Li_s` is continuous on the closed unit disc `‖z‖ ≤ 1`. -/
-theorem continuousOn_polylog_closedBall {s : ℕ} (hs : 2 ≤ s) :
-    ContinuousOn (polylog s) (Metric.closedBall (0 : ℂ) 1) := by
-  have := continuousOn_tsum (f := fun n z => term s z n) (s := Metric.closedBall (0 : ℂ) 1)
-    (fun n => ((continuous_pow (n + 1)).div_const _).continuousOn)
-    (summable_one_div_succ_pow hs) (fun n z hz => (norm_term s z n).trans_le
-      (realTerm_le_inv (norm_nonneg z) (mem_closedBall_zero_iff.mp hz) s n))
-  exact this
-
-/-! ### The real polylogarithm -/
-
-/-- On real arguments `Li_s` is real: `Li_s(x) = realPolylog s x` for every real `x`. -/
-theorem polylog_ofReal (s : ℕ) (x : ℝ) : polylog s (x : ℂ) = (realPolylog s x : ℂ) := by
-  rw [realPolylog, Complex.ofReal_tsum, polylog]
-  refine tsum_congr fun n => ?_
-  push_cast
-  rfl
-
-/-- The real part of `Li_s` at a real argument is the real polylogarithm. -/
-theorem re_polylog_ofReal (s : ℕ) (x : ℝ) : (polylog s (x : ℂ)).re = realPolylog s x := by
-  rw [polylog_ofReal, Complex.ofReal_re]
-
-/-- `realPolylog s 0 = 0`. -/
-@[simp] theorem realPolylog_zero_right (s : ℕ) : realPolylog s 0 = 0 := by
-  simp [realPolylog]
-
-/-- For `s ≥ 2`, `realPolylog s 1 = ζ(s)` (as complex numbers). -/
-theorem realPolylog_one_right {s : ℕ} (hs : 2 ≤ s) :
-    (realPolylog s 1 : ℂ) = riemannZeta s := by
-  rw [← polylog_ofReal, Complex.ofReal_one, polylog_one_right hs]
-
-/-- For `s ≥ 2`, `realPolylog s 1 = Re ζ(s)`. -/
-theorem realPolylog_one_right_eq_re {s : ℕ} (hs : 2 ≤ s) :
-    realPolylog s 1 = (riemannZeta s).re := by
-  rw [← realPolylog_one_right hs, Complex.ofReal_re]
-
-/-- For `s ≥ 2` and `‖z‖ ≤ 1`, `‖Li_s z‖ ≤ ζ(s)`. -/
-theorem norm_polylog_le_zeta {z : ℂ} (hz : ‖z‖ ≤ 1) {s : ℕ} (hs : 2 ≤ s) :
-    ‖polylog s z‖ ≤ (riemannZeta s).re := by
-  rw [← realPolylog_one_right_eq_re hs, realPolylog]
-  simpa using norm_polylog_le_tsum hz hs
-
-/-- **Real derivative law.** For `s ≥ 1`, `|x| < 1`, `x ≠ 0`:
-`d/dx realPolylog s x = realPolylog (s-1) x / x`. -/
-theorem hasDerivAt_realPolylog {s : ℕ} (hs : 1 ≤ s) {x : ℝ} (hx : |x| < 1) (hx0 : x ≠ 0) :
-    HasDerivAt (realPolylog s) (realPolylog (s - 1) x / x) x := by
-  have h := (hasDerivAt_polylog hs (z := (x : ℂ)) (by rwa [Complex.norm_real, Real.norm_eq_abs])
-    (by exact_mod_cast hx0)).real_of_complex
-  have hf : (fun t : ℝ => (polylog s (t : ℂ)).re) = realPolylog s := by
-    funext t; exact re_polylog_ofReal s t
-  rw [hf, polylog_ofReal, ← Complex.ofReal_div, Complex.ofReal_re] at h
-  exact h
-
-/-- For `0 ≤ x`, `realPolylog s x ≥ 0`. -/
-theorem realPolylog_nonneg (s : ℕ) {x : ℝ} (hx : 0 ≤ x) : 0 ≤ realPolylog s x :=
-  tsum_nonneg fun n => realTerm_nonneg hx s n
-
-/-- `realPolylog s` is monotone on `[0, 1)`, for every weight `s`. -/
-theorem monotoneOn_realPolylog_Ico (s : ℕ) : MonotoneOn (realPolylog s) (Set.Ico 0 1) := by
-  intro x hx y hy hxy
-  have habs : ∀ t ∈ Set.Ico (0 : ℝ) 1, |t| < 1 := fun t ht => by
-    rw [abs_of_nonneg ht.1]; exact ht.2
-  exact Summable.tsum_le_tsum (fun n => realTerm_mono hx.1 hxy s n)
-    (summable_realTerm_of_abs_lt (habs x hx) s) (summable_realTerm_of_abs_lt (habs y hy) s)
-
-/-- For `s ≥ 2`, `realPolylog s` is monotone on `[0, 1]`. -/
-theorem monotoneOn_realPolylog_Icc {s : ℕ} (hs : 2 ≤ s) :
-    MonotoneOn (realPolylog s) (Set.Icc 0 1) := by
-  intro x hx y hy hxy
-  have habs : ∀ t ∈ Set.Icc (0 : ℝ) 1, |t| ≤ 1 := fun t ht => by
-    rw [abs_of_nonneg ht.1]; exact ht.2
-  exact Summable.tsum_le_tsum (fun n => realTerm_mono hx.1 hxy s n)
-    (summable_realTerm_of_abs_le (habs x hx) hs) (summable_realTerm_of_abs_le (habs y hy) hs)
-
-/-- For `s ≥ 2` and `0 ≤ x ≤ 1`, `0 ≤ realPolylog s x ≤ ζ(s)`. -/
-theorem realPolylog_le_zeta {s : ℕ} (hs : 2 ≤ s) {x : ℝ} (hx : x ∈ Set.Icc (0 : ℝ) 1) :
-    realPolylog s x ≤ (riemannZeta s).re := by
-  rw [← realPolylog_one_right_eq_re hs]
-  exact monotoneOn_realPolylog_Icc hs hx ⟨zero_le_one, le_rfl⟩ hx.2
 
 end Polylog

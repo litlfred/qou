@@ -10,6 +10,8 @@ export default remark({
     "sec:cp-violation-evidence",
     "prop:u1-equivariant-reduction",
     "rem:symmetry-preserving-leptons",
+    "thm:descartes",
+    "rem:brings-is-qou-passage",
   ],
   tags: [
     "big-bang", "heat-death", "chirality", "cosmological",
