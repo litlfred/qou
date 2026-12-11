@@ -25,6 +25,11 @@ export default theorem({
   cites: ["bergman1978"],
   authorNotes: [
     {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Merge with main (2026-12-11): statement items 1-2 and the Lean bundle groebner_shirshov_energy_statement are main's (owner card 2026-12-07: item 1 for terms isolated in xi, with the merge counterexample; item 2 given a common endpoint, confluence cited). From the drain branch: the aether-value and 11-letter-model observations moved to rem:groebner-shirshov-energy-scope (standing rule 3), and the narrative proof explains each item.",
+    },
+    {
       kind: "caveat",
       date: "2026-12-07",
       body: "Updated 2026-12-07 (owner card, Lean-backing pass): the ref `groebner_shirshov_energy_statement` proves Part 1 for isolated terms, Part 2 with confluence as a hypothesis (cited, bergman1978), Parts 3 and 4, and the short-model β-decay difference; `lengthPreserving_step_can_change_energy_on_merge` proves the merge counterexample that narrowed Part 1.",

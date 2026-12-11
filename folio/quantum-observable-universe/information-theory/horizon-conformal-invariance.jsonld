@@ -27,7 +27,7 @@
     "observability",
     "degree-zero"
   ],
-  "leanRef": "qou:QOU.horizon_conformal_invariance",
+  "leanRef": "qou:QOU.horizon_conformal_invariance_statement",
   "text": "horizon-conformal-invariance.md",
   "provenance": "authored"
 }
