@@ -30,3 +30,15 @@ P2. Charge symmetry of the strong part: AME ³H − ³He = 0.764 MeV, almost all
     proton middles.
 P3. Bar: B(³H) within 10 % of AME 8.482 MeV under the primary weight, for at least one transport.
 Nothing is wired whatever the outcome.
+
+# Amendment 1 (2026-12-11, owner card "Use the port rule", before any number): K3 under port rule P1
+P1 of the derived port placement (`QOU/Nuclear/ThreeStrandPortCapDerivation.lean`): one strand pair per bond,
+so each quark strand carries at most one bond. The corpus K3 route breaks it (strands 2 and 6 carry two bonds).
+Route: bonds in the corpus order (0,1), (1,2), (0,2); (0,1) on strands 2–3 and (1,2) on strands 5–6 (adjacent,
+no transport), (0,2) from a free strand a ∈ {0, 1} of nucleon 0 to a free strand b ∈ {7, 8} of nucleon 2,
+transported over (or under) the strands between, cup–cap at (b−1, b), transported back (as `k4_quark_disjoint.py`).
+Averages: the four (a, b) strand choices uniformly (no derived weight exists; uniform is the classical Haar
+weight of `S3HaarUniformThreePortPlacement.lean`), then the nucleon relabelling average with the primary
+q^{2ℓ}/[3]_{q²}! weight as before (uniform arm reported). Over/under reported separately (χ bit).
+Q1. Bare cells: every strand choice reads exactly 3 ln[2]_q (strand graph is a matching).
+Q2. ³H within 10 % of AME (primary weight, either transport). Q3. |B(³He) − B(³H)| < 0.3 MeV.
