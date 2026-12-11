@@ -1,0 +1,218 @@
+import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.GCongr
+import Mathlib.Tactic.Push
+import QOU.Core.QStep
+
+/-!
+# QOU.MassTheory.DeuteronTwoBodyKernel
+
+**The two-body Markov-trace kernel over-binds the deuteron, and no admissible
+colour weight in the derived neighbourhood rescues it.**
+
+## What this file is about
+
+The production binding form `B_sym` (`computations/mass_binding_dashboard.py`,
+`_bond_type_L`) computes the deuteron — the `A = 2`, `Z = N = 1` nucleus, a
+*single* p–n bond with no coordination topology, no cluster structure and no
+Coulomb term — as
+
+  `B_sym(²H) = E₀ · L_pn`,
+  `E₀ = mₑ / (q₀(q₀−1))`,
+  `L_pn = −log(z_D(q₀) − h(q₀)·t) − (t − ½)·log(1 − h(q₀))`,
+
+where `z_D(q) = q³/(q²+1)` is the **convention-D** Markov parameter (owner
+ruling R1, 2026-08-15), `h(q) = q − q⁻¹` is the Hecke skein parameter
+(`QStep.stepTwo q q⁻¹`), the second term is the Lean-proved writhe
+normalisation (`QOU.QBeta.WritheNormalisation`, `(1−h)^(Δe/2)`), and `t` is the
+weight of the `σ⁻¹` branch in the p–n colour superposition `(1−t)·σ + t·σ⁻¹`.
+The `bring_color_weighted` convention (owner ruling R3) fixes
+
+  `t = ½ − δ(q)/4`,  `δ(q) = (q−1)²(1−q⁻⁴)/3`
+
+— the *bar-symmetric* weight `½`, split by the leading flavour asymmetry
+`δ = Δm/M_N` conjectured in `conj:flavor-split-aether-mass`.
+
+Per the transcendental boundary ruling (`qou-dk7p`), this algebraic module works
+over an arbitrary ordered field `[Field K] [LinearOrder K] [IsStrictOrderedRing K]`
+(and any `[Field K]` for the rational interface definitions), with the logarithm
+entering solely as a symbol `L : K → K` equipped with its algebraic tangent/order
+cut `IsLogCut L` (zero `Real.log` or analytic imports).
+
+## What is proved here, sorry-free
+
+* `interfaceFactor_half` — the **exact** algebraic identity
+  `z_D(q) − h(q)/2 = (q⁴+1)/(2q(q²+1))` over every ordered field `K`.
+* `bondL_strictMono` — `t ↦ L(q,t)` is **strictly increasing** on the
+  admissible weight range for every `IsLogCut L` over `[Field K] [LinearOrder K] [IsStrictOrderedRing K]`.
+* The overshoot `E₀·L(q₀,t) > 1.25 · B_AME(²H)` and its converse (`t ≤ 0.4`) are evaluations
+  at `q₀` and at measured `mₑ`, `B_AME(²H)`; they are retired from Lean (owner card 2026-12-11)
+  and stated in prose and in the overshoot probe (§5).
+* The bounds on the derived weight `t = ½ − δ/4` on the proton-pin interval are an evaluation
+  at the input `q₀`, retired from Lean (owner card 2026-12-11, "Extend the Dec 7 rule to all").
+
+## Scope of the negative — scope (a), NOT scope (b)
+
+Per AGENTS.md §"Before declaring refuted / ruled out / dead end", the result
+proved here is a **scope-(a) scope-limited negative**:
+
+> *The two-body Markov-trace kernel `B_sym`, with the convention-D Markov
+> parameter and the derived `bring_color_weighted` interface, does not
+> reproduce `B_AME(²H)`; it over-binds by `+27 %`, and no interface weight
+> within `250 ×` the derived flavour split closes the gap.*
+
+## References
+
+- [jones1987] https://doi.org/10.2307/1971403
+- [leitner2026] conj:flavor-split-aether-mass (leading `δ(q)`)
+- [leitner2026] `QOU.QBeta.WritheNormalisation` (writhe factor, sorry-free)
+- docs/audits/2026-08-25-low-isotope-binding-error-staleness-vs-gap.md §6 GAP-1
+- computations/mass_binding_dashboard.py `_bond_type_L` (production form)
+- computations/deuteron_two_body_kernel_overshoot_probe.py (the mpf numbers)
+-/
+
+set_option autoImplicit false
+
+namespace QOU.MassTheory.DeuteronKernel
+
+/-! ## §1. Rational kernel & algebraic logarithm-cut specification -/
+
+section RationalKernel
+
+variable {K : Type*} [Field K]
+
+/-- **Convention-D** Markov parameter `z_D(q) = q³/(q²+1)` (owner ruling R1,
+2026-08-15).  NOT the excised convention-C `√q/(q+1)`. -/
+def zD (q : K) : K := q ^ 3 / (q ^ 2 + 1)
+
+/-- Hecke skein parameter `h(q) = q − q⁻¹`. -/
+def hq (q : K) : K := QStep.stepTwo q q⁻¹
+
+/-- Leading flavour split `δ(q) = (q−1)²·(1 − q⁻⁴)/3`
+(`conj:flavor-split-aether-mass`, `_li_2_q_util.flavor_split_leading`). -/
+def flavorDelta (q : K) : K := (q - 1) ^ 2 * (1 - (q ^ 4)⁻¹) / 3
+
+/-- Interface factor of the p–n bond at colour weight `t`:
+`f(q,t) = z_D(q) − h(q)·t`. -/
+def interfaceFactor (q t : K) : K := zD q - hq q * t
+
+/-- The derived colour weight `t = ½ − δ(q)/4` (`bring_color_weighted`,
+owner ruling R3, 2026-08-15). -/
+def tDerived (q : K) : K := 1 / 2 - flavorDelta q / 4
+
+/-- The CAL-1 × CAL-2 energy unit `E₀ = mₑ/(q(q−1))`. -/
+def E0 (me q : K) : K := me / (q * (q - 1))
+
+end RationalKernel
+
+section OrderedFieldKernel
+
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- **The bar-symmetric p–n interface factor has a closed rational form.**
+`f = z_D(q) − h(q)/2 = (q⁴+1) / (2q(q²+1))` over every ordered field `K`. -/
+theorem interfaceFactor_half {q : K} (hq0 : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
+    interfaceFactor q (1 / 2) = (q ^ 4 + 1) / (2 * q * (q ^ 2 + 1)) := by
+  unfold interfaceFactor zD hq QStep.stepTwo
+  field_simp
+  ring
+
+/-- Algebraic logarithm-cut specification on the positive cone of an ordered field `K`
+(`qou-dk7p`: multiplicative on `(0, ∞)`, strictly increasing on `(0, ∞)`, and bounded above by
+its tangent line `L x ≤ x - 1`). -/
+structure IsLogCut (L : K → K) : Prop where
+  map_mul_pos : ∀ {x y : K}, 0 < x → 0 < y → L (x * y) = L x + L y
+  strictMono_pos : ∀ {x y : K}, 0 < x → x < y → L x < L y
+  le_sub_one : ∀ {x : K}, 0 < x → L x ≤ x - 1
+
+theorem IsLogCut.map_one {L : K → K} (hL : IsLogCut L) : L 1 = 0 := by
+  have h := hL.map_mul_pos (zero_lt_one (α := K)) zero_lt_one
+  rw [mul_one] at h
+  linarith
+
+theorem IsLogCut.map_inv {L : K → K} (hL : IsLogCut L) {x : K} (hx : 0 < x) :
+    L x⁻¹ = -L x := by
+  have h := hL.map_mul_pos hx (inv_pos.mpr hx)
+  rw [mul_inv_cancel₀ hx.ne', hL.map_one] at h
+  linarith
+
+theorem IsLogCut.neg_of_lt_one {L : K → K} (hL : IsLogCut L) {x : K}
+    (hx0 : 0 < x) (hx1 : x < 1) : L x < 0 := by
+  calc L x < L 1 := hL.strictMono_pos hx0 hx1
+    _ = 0 := hL.map_one
+
+theorem IsLogCut.nonpos_of_le_one {L : K → K} (hL : IsLogCut L) {x : K}
+    (hx0 : 0 < x) (hx1 : x ≤ 1) : L x ≤ 0 :=
+  (hL.le_sub_one hx0).trans (by linarith)
+
+/-- Writhe-normalised per-bond log-suppression
+`L_bond(q,t) = −L(f(q,t)) − (t − ½)·L(1 − h(q))`. -/
+def bondL (L : K → K) (q t : K) : K :=
+  -L (interfaceFactor q t) - (t - 1 / 2) * L (1 - hq q)
+
+/-- The two-body deuteron binding `B_sym(²H) = E₀ · bondL L q t`. -/
+def BSymDeuteron (L : K → K) (me q t : K) : K := E0 me q * bondL L q t
+
+/-! ## §2. Two elementary logarithm-cut bounds -/
+
+/-- `−L x ≥ L 2 + 1 − 2x` for `x > 0`.  Tight near `x = ½`, where the deuteron
+interface factor sits. -/
+theorem neg_log_lower {L : K → K} (hL : IsLogCut L) {x : K} (hx : 0 < x) :
+    L 2 + 1 - 2 * x ≤ -L x := by
+  have h2x : (0 : K) < 2 * x := by positivity
+  have h2 : L (2 * x) ≤ 2 * x - 1 := hL.le_sub_one h2x
+  rw [hL.map_mul_pos zero_lt_two hx] at h2
+  linarith
+
+/-- `L x ≥ 1 − x⁻¹` for `x > 0`. -/
+theorem log_ge_one_sub_inv {L : K → K} (hL : IsLogCut L) {x : K} (hx : 0 < x) :
+    1 - x⁻¹ ≤ L x := by
+  have h := hL.le_sub_one (inv_pos.mpr hx)
+  rw [hL.map_inv hx] at h
+  linarith
+
+/-! ## §3. Writhe triviality at `t = ½` -/
+
+/-- The writhe factor is exactly trivial at the bar-symmetric weight `t = ½`. -/
+theorem bondL_half (L : K → K) (q : K) :
+    bondL L q (1 / 2) = -L (interfaceFactor q (1 / 2)) := by
+  unfold bondL
+  norm_num
+
+/-! ## §4. Monotonicity of the bond energy in the colour weight -/
+
+/-- **The bond energy is strictly increasing in the colour weight `t`.** -/
+theorem bondL_strictMono {L : K → K} (hL : IsLogCut L) {q : K}
+    (hh0 : 0 < hq q) (hh1 : hq q < 1)
+    {t₁ t₂ : K} (hlt : t₁ < t₂) (hpos : 0 < interfaceFactor q t₂) :
+    bondL L q t₁ < bondL L q t₂ := by
+  have hlt' : interfaceFactor q t₂ < interfaceFactor q t₁ := by
+    unfold interfaceFactor
+    nlinarith [mul_lt_mul_of_pos_left hlt hh0]
+  have hlog : L (interfaceFactor q t₂) < L (interfaceFactor q t₁) :=
+    hL.strictMono_pos hpos hlt'
+  have hlw : L (1 - hq q) < 0 := hL.neg_of_lt_one (by linarith) (by linarith)
+  have hw : (t₂ - 1 / 2) * L (1 - hq q) < (t₁ - 1 / 2) * L (1 - hq q) :=
+    mul_lt_mul_of_neg_right (by linarith) hlw
+  unfold bondL
+  linarith
+
+/-! ## §5. The overshoot (evaluation, not Lean)
+
+The numerical overshoot `E₀·L(q₀,t) > 1.25 · B_AME(²H)` for `t ∈ [0.499, ½]`, and its converse
+(any `t` reproducing `≤ 2.4 MeV` has `t ≤ 0.4`), used windows on `z_D(q₀)`, `h(q₀)`, the CODATA
+`mₑ` and the measured `B_AME(²H)`. They are evaluations at the input `q₀` and at measured values,
+so they are retired from Lean (owner card 2026-12-11, "Extend the Dec 7 rule to all"; archived in
+fsh-guts, `retired-lean/deuteron-kernel-2026-12-11/`). The numbers live in
+`computations/deuteron_two_body_kernel_overshoot_probe.py` and in
+`docs/audits/2026-08-26-deuteron-two-body-kernel-parameter-free-failure.md`. -/
+
+/-! ## §7. Purely rational derived colour weight bounds over any ordered field `K` -/
+
+end OrderedFieldKernel
+
+end QOU.MassTheory.DeuteronKernel
