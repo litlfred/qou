@@ -1,0 +1,4 @@
+q=1: T5 ground channel cell = -7.62461898616 (exact -3ln2-8ln[2] = -7.62461898616)  -> -32.230343 MeV
+q=1: T6 Jones-Wenzl channel cell = -0.116654522277  -> -0.49311517 MeV
+q0: T5 ground channel cell = -7.66808814083 (exact -3ln2-8ln[2] = -7.66808814083)  -> -32.414094 MeV
+q0: T6 Jones-Wenzl channel cell = -0.116668856564  -> -0.49317577 MeV

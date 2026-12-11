@@ -34,3 +34,20 @@ negative. So a positive rank-4 cell needs an object that is neither a function o
 coproduct-built central element (Casimir). Two candidates are not covered here: a q-deformed Casimir (not two-body) and
 a genuinely four-strand central element, such as the Jones–Wenzl projector p₄ on the four nucleon spin-½ lines, or the
 Gelfand–Tsetlin quantum Casimirs of H₄. Those are the next preregistered tests.
+
+## Follow-up: four-strand central elements (preregistered in `PREREGISTRATION_FOUR_STRAND.md`)
+Each nucleon is taken as one spin-½ line, and O(X) = ln τ(z(|X|)) for a central idempotent family z of TL. The
+four-nucleon cell is O₄ − 4O₃ + 6O₂ − 4O₁ + O₀ (`cellTerm`, PR 13520). Output: `probe_four_strand.out.txt`.
+
+| test | exact cell (in ln units) | at q₀ | MeV |
+|---|---|---|---|
+| T5 ground (spin-singlet) channel, as in ⁴He | −3 ln 2 − 8 ln[2] | −7.668 | **−32.4** |
+| T6 Jones–Wenzl top channel p₄ | ln([5][3]⁶/[4]⁴) − 4 ln[2] | −0.1167 | **−0.49** |
+| T7 q-Casimir | not run: non-adjacent subsets need a braiding choice | | |
+
+Both are negative, as predicted. A channel weight of four lines is a fusion probability, and the data-processing
+inequality of `CentreFusionDataProcessing` (M1, PR #11613) makes such weights lose under fusion. So no central idempotent
+of the four nucleon lines can give a positive rank-4 cell in this log-trace reading. Together with C1–C4, a positive
+four-nucleon cell has to come from something other than bonds, Brunnian letters, 6j weights, Casimirs, or channel
+weights of the nucleon lines. The open candidates are an internal (quark-level, 12-strand) object, or a different
+energy reading than E₀ · ln τ.
