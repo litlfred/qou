@@ -2021,10 +2021,6 @@
   "QOU/BraidsAndKnots/NonResonantInt.lean": {
    "field-tactic": 1
   },
-  "QOU/BraidsAndKnots/NucleonIsospinExclusions.lean": {
-   "field-class": 1,
-   "field-tactic": 7
-  },
   "QOU/BraidsAndKnots/NucleonQEDCovariance.lean": {
    "field-class": 1,
    "field-tactic": 6
@@ -2077,8 +2073,7 @@
    "field-class": 1
   },
   "QOU/BraidsAndKnots/SkeinNormalisation.lean": {
-   "field-class": 1,
-   "field-tactic": 7
+   "field-class": 1
   },
   "QOU/BraidsAndKnots/StrangeStrandOctet.lean": {
    "field-class": 1,
