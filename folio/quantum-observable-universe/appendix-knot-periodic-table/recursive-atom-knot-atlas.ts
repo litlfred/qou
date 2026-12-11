@@ -21,7 +21,6 @@ export default definition({
     // `qou:QOU.BraidKnot.nucleus_uniqueness_closed (3*A)`; named
     // wrappers exist at per-isotope (10), per-element (118), and
     // per-stable-isotope (252) granularities.
-    "conj:canonical-knot-id-sdp",
   ],
   cites: ["wenzl1988", "ame2020"],
   computation: {
@@ -42,6 +41,11 @@ export default definition({
     "appendix",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Seed closures relabelled (owner ruling 2026-12-11, verbatim option \"Relabel as Hopf link (Recommended)\"). The proton and neutron seed words `σ_1 σ_2 σ_1` and `σ_1 σ_2⁻¹ σ_1` in B_3 are odd words, so their strand permutation is the transposition (1 3) and their closures have two components (`odd_word_two_components`); by the Markov moves `σ_1 σ_2^{±1} σ_1 ∼ σ_1² σ_2^{±1} ∼ σ_1²` both close to the Hopf link L_H (linking number +1), not the trefoil / mirror trefoil (one component). The braid words are unchanged; `closure_knot` and `binding_link` now read L_H. The Lean record now carries the structured ledger word and a `ClosureType`, and `atlas_labels_checked` proves for every entry that the printed word renders the structured word and that `numComponents` of the word equals the component count of the closure type, so a trefoil label on these words no longer compiles; `nucleon_seed_hopf_linking` checks the linking number. Still open, not changed here: the registry gives the proton and neutron as the Borromean `(σ_1 σ_2^{-1})^3`, and the proton seed word coincides letter for letter with the electron word `σ_0 σ_1 σ_0` (`proton_seed_word_eq_electron_word`).",
+    },
     {
       kind: "status",
       date: "2026-12-11",
