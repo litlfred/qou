@@ -43,7 +43,6 @@ theorem closureLink_of_length_le_one {n : ℕ} (w : BraidWord n) (hw : w.length 
     ∀ c : Fin (reps w).card, (∀ g ∈ w, repOf w c ≠ loIdx g.gen) →
       DeltaEquiv (PolygonalLink.single ((closureLink w).comp c) ((closureLink w).simple c))
         unknot := by
-  classical
   -- the strand permutation of the empty word and of a single crossing
   have hnil : endPerm ([] : BraidWord n) = 1 := rfl
   have hsingle : ∀ g : BraidCrossing n, endPerm [g] = crossingSwap g := fun g => by
