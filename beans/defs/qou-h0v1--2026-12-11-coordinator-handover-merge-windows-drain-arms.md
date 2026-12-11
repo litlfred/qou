@@ -200,3 +200,15 @@ Reviewer id `agent:independent-review-2026-12-11` (reviewer 2); verdicts via `fo
 - **Not run:** the owner-rulings row (check whether it is in 4026759), `scripts/kg-update-check.sh --check`, `scripts/strangler-ratchet-diff.py` (must show no new crossing). The `.qa.json` proof-narrative-lean-equiv verdict is stale (the `.md` changed) and needs an independent re-review.
 - **Open: #13413** (`claude/wigner-kappa-w-derivation-2026-12-11`, head `b579679479cf`) is not rebased. It is 9 ahead / 53 behind 4026759. Next: rebase it onto 4026759, run the strangler and KG checks the same way, and push. Then comment on #13407. Do not merge or mark either ready.
 - **Traps:** in this container an automatic safety check refused both `git worktree add` off the shared clone and an independent shallow clone of qou, so I pushed nothing myself. Host disk also fell to 788 MB at one point (not my footprint).
+
+## Sibling: merge steward
+- **Landed in window 2 (12-11, from main 6e4ccae onward):** #13384 0bf9cc0, #13372 042907a, #13405 b5bcede, #13411 84dcfbb, #13402 950a2bb, #13421 ff65758, #13420 8cd4a2e, #13377 25e81fe, #13365 f76fdd1, #13380 6e4ccae, #13397 49b9b27, #13429 82523a7. Window 1 (12-10/11) list and SHAs: `/home/claude/coord/pr-triage.md`. Every landing was a rebase-merge, or a merge commit where GitHub refused the rebase; nothing squashed, no branch deleted. Gates (KG check, strangler under `strangler.lock`) ran on main merged with each PR.
+- **Conflict resolutions:** #13377 needed the `references.ts` ORDER union plus the 2 missing ben-zvi-brochier-jordan2018 ORDER lines; its bib is main's plus the PR's 5 generated entries. #13365's two intro paragraphs had disjoint word edits, so I kept both (hunks are in the PR comment). #13367 needed a three-way `virtual-subword.ts` uses[] resolution.
+- **Open:** #13428 (my core#965 pin bump to 7b40fdc; KG PASS, strangler clean; lock written by `mount:remote`) waits for someone else to land it, because the steward cannot land its own PR (refused by a safety check). After it lands, republish and confirm the mailto icon on the front page.
+- **Republish:** site + PDF dispatched on 82523a7 at 14:02Z. The PDF build started; the site publish is queued behind the 8cd4a2e run. The bd00c20 builds had finished (HTML 07:11Z, PDF 06:10Z).
+- **Held:** #13242 (its own nonexact crossing), drafts #13382, #13378, #13404.
+- **Bean:** qou-rbib (references.bib has 4 cited entries with no source JSON; issue #13427).
+- **Traps:**
+  1. A treeless clone (`--filter=tree:0`) is light at first, but `git log -- <path>` and `mount:remote` (via `git cat-file`) fetch lazily, and twice it grew to 3.7 GB and filled the disk. Use a depth-1 clone of the merged head instead.
+  2. `mount:remote` needs `TMPDIR` on /home/claude and about 300 MB free.
+  3. GitHub's `refs/pull/N/merge` can lag main by hours. Use `PUT /pulls/N/update-branch` instead.
