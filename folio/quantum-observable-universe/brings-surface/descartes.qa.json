@@ -1319,6 +1319,23 @@
         "severity": "major",
         "evidence": "vacuous: Archimedean.lean:47-50 'theorem descartes ... := ctx.claim_descartes_terminal X' returns the class field unchanged (docstring: 'Not derived here'); doc states the unrestricted category, not S5-equivariant.",
         "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
+      },
+      {
+        "field_hash": {
+          "md": "6b717cabf131",
+          "ts": "dc0d632d04a4",
+          "lean": "0c0bb26e2003",
+          "lean_statement": "d565af67ec72"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rv-vol3-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:39:31.111Z",
+        "reviewed_sha": "6c67db3ea0d6beb4392fcf5277155c1d2d74570b",
+        "evidence": "Item 2 (md:4) calls the Bring QOU a terminal object of C_{-6}, presupposing that Sigma_4 carries a QOU structure. After this branch narrowed prop:brings-is-qou to data (the QOU construction is now rem:brings-is-qou-passage, conditional on Haar-form and gerbe hypotheses), that presupposition is unproved; uses[] still lists prop:brings-is-qou. Fix: make item 2 conditional on the Bring QOU existing (cite the remark's hypotheses). Classification step provedIn riera-rodriguez-1992 is sound; descartes_elementary_steps (genus 4, RH degree 1, trivial centre, S5 non-abelian) agrees with the steps it names; Out(S5)=1 is narrative only (bean qou-aguv). Axioms standard."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2516,6 +2533,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T23:35:52.288Z",
+  "updated_at": "2026-12-11T15:39:31.111Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

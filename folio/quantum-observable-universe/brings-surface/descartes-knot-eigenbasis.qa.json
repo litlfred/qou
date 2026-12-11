@@ -1296,6 +1296,23 @@
         "severity": "major",
         "evidence": "vacuous: descartes-knot-eigenbasis.lean:577-584 witnesses with 'tr := fun n x => (n / 2 + 1 : N) * x', 'trSummand := fun _ _ x => x', independent of the Hecke algebra.",
         "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
+      },
+      {
+        "field_hash": {
+          "md": "e0734f137df4",
+          "ts": "a1fff89bff3b",
+          "lean": "66fe0884d526",
+          "lean_statement": "94dd7720c032"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rv-vol3-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:39:31.136Z",
+        "reviewed_sha": "6c67db3ea0d6beb4392fcf5277155c1d2d74570b",
+        "evidence": "Case (c), non-blocking for the ratchet. Citation sound: jimbo1986 q-Schur-Weyl gives the two-row decomposition for q not a root of unity. But lean.ref descartes_knot_eigenbasis (descartes-knot-eigenbasis.lean:577) is the trivial witness trSummand = id (its own docstring says so): it does not state the corollary, and detection/spanning are neither in the cited source nor in Lean. Author brief forbids a vacuous lean.ref on a proved result: drop or repoint lean.ref (keep bean qou-qy9v), or cite a source for detection."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2592,6 +2609,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T23:35:52.374Z",
+  "updated_at": "2026-12-11T15:39:31.136Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

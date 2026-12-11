@@ -1193,6 +1193,23 @@
         "severity": "major",
         "evidence": "disagree: embeddability-closure.lean:87-88 proves genus <= 4 over a hard-coded list with genus a stored field (:42); closure under Hopf linking / colour-tube threading and items 2-3 are not modelled.",
         "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
+      },
+      {
+        "field_hash": {
+          "md": "d72f5de700cd",
+          "ts": "9cac80069936",
+          "lean": "ad6e420c0479",
+          "lean_statement": "c7eea167395b"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rv-vol3-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:39:31.158Z",
+        "reviewed_sha": "6c67db3ea0d6beb4392fcf5277155c1d2d74570b",
+        "evidence": "Case (c), non-blocking for the ratchet. Citation sound for the torus-knot genus (seifert1935); twist knots 4_1, 5_2 genus 1 and 'linking moves fix components' are narrative only. lean.ref embeddability_closure (embeddability-closure.lean:87) checks a fixed list whose genera are data fields, so it does not state the theorem (disclosed in the 2026-12-11 note, bean qou-t0no). Drop or repoint lean.ref per the author brief."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -2178,6 +2195,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T23:35:52.403Z",
+  "updated_at": "2026-12-11T15:39:31.158Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }
