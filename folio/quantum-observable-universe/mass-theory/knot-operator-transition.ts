@@ -1,15 +1,20 @@
 import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:knot-operator-transition",
-  title: "Nucleon-addition operators: unknot at $A{=}3$, Hopf link at $A{=}4$",
+  title: "Dominant normal-form terms of the nucleon-addition operators for $A \\le 3$",
   lean: {
     ref: "qou:QOU.MassTheory.Backing.KnotOperatorTransition.knot_operator_nf",
     validation: "not_checked",
   },
   uses: ["def:per-nucleon-channel-decomposition", "rem:knot-particle-dictionary", "def:atomic-braid", "def:hecke-normal-form"],
   proofs: ["prf:knot-operator-transition"],
-  tags: ["knot-operator", "hopf-link", "unknot", "nucleon-addition", "topology-transition", "dominant-normal-form"],
+  tags: ["knot-operator", "nucleon-addition", "hecke-normal-form", "dominant-normal-form"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Fix round after independent review: the title no longer names the knot types (unknot at A = 3, Hopf link at A = 4), which are in rem:knot-operator-transition-closures and not part of the statement; it now names what the statement and knot_operator_nf prove, the dominant normal-form terms. The tags hopf-link, unknot and topology-transition moved with the claim to the remark.",
+    },
     {
       kind: "status",
       date: "2026-12-11",

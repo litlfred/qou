@@ -14,7 +14,6 @@ export default proposition({
     "hoefsmit1974",
     "wenzl1988",
     "jones1985",
-    "codata2022",
   ],
   tags: [
     "hecke-algebra",
@@ -39,6 +38,11 @@ export default proposition({
     status: "experimental",
   },
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Fix round after independent review: item 3 now assumes 2 != 0 in R, which the definition of cos_alg as (zeta + zeta^{-1})/2 needs (the Lean identity holds over any field because Lean sets x/0 = 0, but cos_alg then means nothing). codata2022 moved to rem:hoefsmit-V21-cos-ansatz, the only block that cites it.",
+    },
     {
       kind: "status",
       date: "2026-12-11",

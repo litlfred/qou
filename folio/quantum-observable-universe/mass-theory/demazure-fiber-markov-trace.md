@@ -10,7 +10,7 @@ $$
   \;}
 $$
 
-*For $q > 1$ the denominator $D_{w_0}(\lambda)$ is non-zero, so the functional is defined, and at the longest element $w_0$ it saturates to the Jones–Markov coefficient:*
+*Assume $\ell(\lambda) \le n$ and $q > 0$. Then the denominator $D_{w_0}(\lambda)$ is non-zero, so the functional is defined at $w_0$, and at the longest element it saturates to the Jones–Markov coefficient:*
 
 $$
   T^{\mathrm{Dem}}(\lambda;\, w_0) \;=\; y_\lambda .

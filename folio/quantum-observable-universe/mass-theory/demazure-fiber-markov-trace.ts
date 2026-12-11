@@ -5,6 +5,11 @@ export default proposition({
     {
       kind: "status",
       date: "2026-12-11",
+      body: "Fix round after independent review (the non-vanishing of D_{w_0} was the class field schur_nonzero, with no instance). The lean.ref is now demazure_at_w0_equals_y_lambda_of_tableau_sum, which derives D_{w_0} != 0 for q > 0 from its tableau expansion (hypothesis hD over a non-empty finite set) and does not use schur_nonzero. The hidden hypothesis l(lambda) <= n is stated, and the range is q > 0. The tableau expansion D_{w_0} = s_lambda = sum over SSYT is cited (kashiwara1991, macdonald1995); its Lean formalisation is bean qou-iicg.",
+    },
+    {
+      kind: "status",
+      date: "2026-12-11",
       body: "Result-completeness drain (owner standing rule 2026-12-11, verbatim \"Yes, standing rule (Recommended)\", rules 3 and 4): the statement is narrowed to what the Lean demazure_at_w0_equals_y_lambda proves, saturation at w_0 for q > 1. The Lean takes the non-vanishing of D_{w_0} at q > 1 as the DemazureModel field schur_nonzero; the narrative proof derives it (Step 1). The share for w < w_0, its q = 1 limit and the LP/SDP sentence moved to rem:demazure-fiber-share.",
     },
     {
@@ -40,7 +45,7 @@ export default proposition({
   title:
     "Demazure-fiber Markov-trace functional $T^{\\mathrm{Dem}}(\\lambda; w) = y_\\lambda \\cdot D_w(\\lambda) / D_{w_0}(\\lambda)$",
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.demazure_at_w0_equals_y_lambda",
+    ref: "qou:QOU.BraidsAndKnots.demazure_at_w0_equals_y_lambda_of_tableau_sum",
     validation: "not_checked",
   },
   computation: {
@@ -52,7 +57,7 @@ export default proposition({
   },
   uses: ["prop:macdonald-hook-telescope"],
   proofs: ["prf:demazure-fiber-markov-trace"],
-  cites: ["kashiwara1991", "lecouvey2007"],
+  cites: ["kashiwara1991", "lecouvey2007", "macdonald1995"],
   tags: [
     "demazure",
     "markov-trace",

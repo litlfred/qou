@@ -12,6 +12,6 @@ $$
 
 1. *both matrices satisfy the Hecke quadratic $M^2 = (q - q^{-1})\,M + I$;*
 2. *$\operatorname{tr}\rho_{(2,1)}(\sigma_1) = q - q^{-1}$ and $\det\rho_{(2,1)}(\sigma_1) = -1$;*
-3. *for $\zeta \in R^\times$ put $\cos_{\mathrm{alg}}(\zeta) = (\zeta + \zeta^{-1})/2$; the symmetrised character $t \cdot \cos_{\mathrm{alg}}(\zeta)$ is unchanged under $\zeta \mapsto \zeta^{-1}$, for every $t \in R$.*
+3. *if moreover $2 \neq 0$ in $R$, then for $\zeta \in R^\times$ put $\cos_{\mathrm{alg}}(\zeta) = (\zeta + \zeta^{-1})/2$; the symmetrised character $t \cdot \cos_{\mathrm{alg}}(\zeta)$ is unchanged under $\zeta \mapsto \zeta^{-1}$, for every $t \in R$.*
 
 *The 1-d Hecke irreps use the closed form of [the 1-d irrep characters](#prop:hecke-1d-irrep-closed-form-character). The eigenphase ansatz built on item 3, and the decomposition of the Markov trace it suggests, are in [the cosine-symmetrisation ansatz](#rem:hoefsmit-V21-cos-ansatz).*

@@ -24,6 +24,7 @@
 
 import Mathlib.Data.Real.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.Ring
 
 namespace QOU.BraidsAndKnots
@@ -104,6 +105,48 @@ theorem demazure_at_w0_equals_y_lambda
     demazureFiberMarkovTrace lam inst.w0 q = yLambda lam q := by
   unfold demazureFiberMarkovTrace demazureRatio
   rw [div_self (inst.schur_nonzero lam q hq)]
+  ring
+
+/-! ## Non-vanishing of the denominator from the tableau expansion
+
+`schur_nonzero` above is a class field: an instance must supply it.  The
+theorems below derive it instead, for `q > 0`, from the expansion of
+`D_{w₀}(λ)` at the principal specialisation as a sum of powers of `q`
+over a non-empty finite set (the semistandard tableaux of shape `λ` with
+entries in `{1, …, n}`, which is non-empty when `ℓ(λ) ≤ n`).  That
+expansion — `D_{w₀}(λ) = s_λ` and the combinatorial formula for `s_λ` —
+is the cited classical input, taken as the hypothesis `hD`. -/
+
+/-- A non-empty finite sum of powers of a positive real is positive. -/
+theorem principal_tableau_sum_pos {ι : Type*} (S : Finset ι) (hS : S.Nonempty)
+    (e : ι → ℕ) {q : ℝ} (hq : 0 < q) :
+    0 < ∑ T ∈ S, q ^ e T :=
+  Finset.sum_pos (fun T _ => pow_pos hq (e T)) hS
+
+/-- **Non-vanishing of `D_{w₀}(λ)`** for `q > 0`, from its tableau
+    expansion `hD` over a non-empty tableau set `S`. -/
+theorem demazure_w0_ne_zero_of_tableau_sum
+    (lam : Partition n) {q : ℝ} (hq : 0 < q)
+    {ι : Type*} (S : Finset ι) (hS : S.Nonempty) (e : ι → ℕ)
+    (hD : inst.demazureCharacter lam inst.w0 q = ∑ T ∈ S, q ^ e T) :
+    inst.demazureCharacter lam inst.w0 q ≠ 0 := by
+  rw [hD]
+  exact (principal_tableau_sum_pos S hS e hq).ne'
+
+/-- **Saturation at `w₀`, with the denominator's non-vanishing derived**
+    (not read off the class field `schur_nonzero`): for `q > 0`, if
+    `D_{w₀}(λ)` is the tableau sum `hD` over a non-empty set, then
+    `T^Dem(λ; w₀) = y_λ`. -/
+theorem demazure_at_w0_equals_y_lambda_of_tableau_sum
+    (lam : Partition n) {q : ℝ} (hq : 0 < q)
+    {ι : Type*} (S : Finset ι) (hS : S.Nonempty) (e : ι → ℕ)
+    (hD : inst.demazureCharacter lam inst.w0 q = ∑ T ∈ S, q ^ e T) :
+    demazureFiberMarkovTrace lam inst.w0 q = yLambda lam q ∧
+      inst.demazureCharacter lam inst.w0 q ≠ 0 := by
+  have hne := demazure_w0_ne_zero_of_tableau_sum lam hq S hS e hD
+  refine ⟨?_, hne⟩
+  unfold demazureFiberMarkovTrace demazureRatio
+  rw [div_self hne]
   ring
 
 /-! ## Schur recovery at principal specialisation

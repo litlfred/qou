@@ -5,6 +5,7 @@ export default remark({
   title: "The cosine-symmetrisation ansatz for the $V_{(2,1)}$ character",
   interprets: "prop:hoefsmit-V21-cos-symmetrization",
   uses: ["prop:hoefsmit-V21-cos-symmetrization", "def:borromean-quark"],
+  cites: ["codata2022"],
   tags: ["hoefsmit", "eigenphase-ansatz", "markov-trace"],
   authorNotes: [
     {

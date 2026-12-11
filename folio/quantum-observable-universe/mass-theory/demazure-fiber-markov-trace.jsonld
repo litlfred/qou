@@ -21,7 +21,8 @@
   ],
   "cites": [
     "references/kashiwara1991",
-    "references/lecouvey2007"
+    "references/lecouvey2007",
+    "references/macdonald1995"
   ],
   "tags": [
     "demazure",
@@ -32,7 +33,7 @@
     "wenzl-bridge",
     "crystal-basis-shortcut"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.demazure_at_w0_equals_y_lambda",
+  "leanRef": "qou:QOU.BraidsAndKnots.demazure_at_w0_equals_y_lambda_of_tableau_sum",
   "text": "demazure-fiber-markov-trace.md",
   "leanSource": "demazure-fiber-markov-trace.lean",
   "provenance": "authored"

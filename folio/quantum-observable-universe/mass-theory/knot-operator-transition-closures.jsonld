@@ -21,7 +21,10 @@
   "tags": [
     "knot-type",
     "braid-closure",
-    "nucleon-addition"
+    "nucleon-addition",
+    "hopf-link",
+    "unknot",
+    "topology-transition"
   ],
   "text": "knot-operator-transition-closures.md",
   "provenance": "authored"

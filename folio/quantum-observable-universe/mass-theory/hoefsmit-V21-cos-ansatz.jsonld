@@ -18,6 +18,9 @@
     "papers/quantum-observable-universe/blocks/def-borromean-quark"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-hoefsmit-V21-cos-symmetrization",
+  "cites": [
+    "references/codata2022"
+  ],
   "tags": [
     "hoefsmit",
     "eigenphase-ansatz",

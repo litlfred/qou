@@ -6,4 +6,4 @@ The three items are direct $2 \times 2$ computations; the only point needing car
 
 *Item 1 for $\sigma_1$.* By Cayley–Hamilton every $2 \times 2$ matrix satisfies $M^2 = (\operatorname{tr} M)\,M - (\det M)\,I$. With the trace and determinant of item 2 this is exactly $M^2 = (q - q^{-1})M + I$.
 
-*Item 3.* $\cos_{\mathrm{alg}}(\zeta^{-1}) = (\zeta^{-1} + \zeta)/2 = \cos_{\mathrm{alg}}(\zeta)$, so multiplying by $t$ gives the same value for $\zeta$ and $\zeta^{-1}$. $\square$
+*Item 3.* Since $2 \neq 0$, $\cos_{\mathrm{alg}}$ is defined, and $\cos_{\mathrm{alg}}(\zeta^{-1}) = (\zeta^{-1} + \zeta)/2 = \cos_{\mathrm{alg}}(\zeta)$, so multiplying by $t$ gives the same value for $\zeta$ and $\zeta^{-1}$. $\square$

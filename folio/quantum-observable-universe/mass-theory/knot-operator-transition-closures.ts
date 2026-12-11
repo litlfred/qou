@@ -5,7 +5,7 @@ export default remark({
   title: "Closures of the nucleon-addition operators: unknot, unknot, Hopf link",
   interprets: "prop:knot-operator-transition",
   uses: ["prop:knot-operator-transition", "rem:knot-particle-dictionary"],
-  tags: ["knot-type", "braid-closure", "nucleon-addition"],
+  tags: ["knot-type", "braid-closure", "nucleon-addition", "hopf-link", "unknot", "topology-transition"],
   authorNotes: [
     {
       kind: "status",

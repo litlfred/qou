@@ -28,12 +28,4 @@ establishes that $\Phi_q$ is a genuine analytic object on $\lvert z\rvert
 < q$, so the $z$-Habiro Cauchy-limit construction has a well-defined
 target.*
 
-**Note (scope).** *Convergence does not bound the per-generator values
-$\Phi_q(\lvert\hat V_i\rvert)$ uniformly as $\lvert\hat V_i\rvert \to 1$. At the
-physical brane-tower argument $z_i = \lvert\hat V_i^{\mathrm{full}}\rvert
-\in [0.85, 1)$ the product is convergent but enormous
-($\Phi_q(0.989) \approx 6.7 \times 10^5$), which is why the canonical
-mass tower [mass-endomorphism tower](#conj:mass-endomorphism-tower)
-evaluates the bounded symmetric form $-\mathrm{Li}_2^q(-\lvert\hat
-V_i\rvert)$ rather than $\Phi_q$. The proposition closes the analytic
-existence question, not the regularization question.*
+The proposition establishes convergence and non-vanishing, not a uniform bound on the values as $\lvert z\rvert \to 1$; that is discussed in [the scope of the convergence result](#rem:quantum-dilog-convergence-scope).

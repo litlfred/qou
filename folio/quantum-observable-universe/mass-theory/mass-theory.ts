@@ -597,6 +597,7 @@ export default chapter({
         "mass-endomorphism-tower",
         "mass-endomorphism-tower-phi-q-history",
         "quantum-dilog-convergence-proof",
+        "quantum-dilog-convergence-scope",
         "kashaev-volume-conjecture",
         "volume-conjecture-figure-eight-borromean",
         "figure-eight-kashaev-habiro-reading",
