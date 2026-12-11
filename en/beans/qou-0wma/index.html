@@ -21,7 +21,7 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-11T05:08:17Z",
-  "dcterms:modified": "2026-12-11T05:08:17Z",
+  "dcterms:modified": "2026-12-11T12:28:27Z",
   "dcterms:isPartOf": {
     "@id": "../qou-n72n/",
     "dcterms:identifier": "qou-n72n",
@@ -30,7 +30,7 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0wma--molecular-angles-prove-global-minimum-and-give-minimal-polyn.md"
   },
-  "dcterms:description": "Producer: `computations/molecular_angle_master_table.py` (PR #13420). Energy E = Σ_{i<j} w_i w_j/|p_i − p_j| on (S²)^N, weights q (bond), q² (double), q³ (lone pair).\n\nState as of #13420: an analytic Riemannian Hessian at 100 dps shows each symmetric point is a strict local minimum modulo rotations (proved). Global minimality is only SUPPORTED by an exploratory deterministic coarse search (96/96 Halton starts per molecule end at E*). That is not a proof.\n\n## To do\n\n1. **Global minimum (proof).** Either eliminate the full critical-point system (Gröbner basis / resultants after fixing the rotation gauge, polynomial in the coordinates and the inverse distances), enumerate ALL real critical points and compare energies; or use interval arithmetic (branch-and-bound over a fundamental domain of (S²)^N / SO(3) with rigorous enclosures of E). Literature first: the weighted Thomson problem, Schwartz's proof for N = 5, and the N = 4 case.\n2. **Exact algebraic form.** Give the minimal polynomial over ℚ(q) of cos θ for H₂O (the two-variable system in a, b; eliminate b) and for C₂H₄ (one variable in ψ), alongside NH₃'s cubic 3q⁴(1+c)³ = 8c² (c = cos of the bond-to-lone-pair-axis angle, −1 < c < 0). Name which real root is the angle, and have the producer evaluate that root with mpmath.\n\n## Done when\n\nThe witness states global minimality as proved, with the method named, and carries the three minimal polynomials and the root selection."
+  "dcterms:description": "Producer: `computations/molecular_angle_master_table.py` (PR #13420). Energy E = Σ_{i<j} w_i w_j/|p_i − p_j| on (S²)^N, weights q (bond), q² (double), q³ (lone pair).\n\nState as of #13420: an analytic Riemannian Hessian at 100 dps shows each symmetric point is a strict local minimum modulo rotations (proved). Global minimality is only SUPPORTED by an exploratory deterministic coarse search (96/96 Halton starts per molecule end at E*). That is not a proof.\n\n## To do\n\n1. **Global minimum (proof).** Either eliminate the full critical-point system (Gröbner basis / resultants after fixing the rotation gauge, polynomial in the coordinates and the inverse distances), enumerate ALL real critical points and compare energies; or use interval arithmetic (branch-and-bound over a fundamental domain of (S²)^N / SO(3) with rigorous enclosures of E). Literature first: the weighted Thomson problem, Schwartz's proof for N = 5, and the N = 4 case.\n2. **Exact algebraic form.** Give the minimal polynomial over ℚ(q) of cos θ for H₂O (the two-variable system in a, b; eliminate b) and for C₂H₄ (one variable in ψ), alongside NH₃'s cubic 3q⁴(1+c)³ = 8c² (c = cos of the bond-to-lone-pair-axis angle, −1 < c < 0). Name which real root is the angle, and have the producer evaluate that root with mpmath.\n\n## Done when\n\nThe witness states global minimality as proved, with the method named, and carries the three minimal polynomials and the root selection.\n\n## 2026-12-11 — exact algebraic forms DONE (PR #13420, head 3dd56c8e); global-minimum proof still OPEN\n\nWith Q = q⁴, each angle is the unique real root of an explicit cubic over ℚ(q), written with the real Cardano formula (sqrt and cbrt only). There is no root-finding in `molecular_angle_master_table.py` or `master_atlas_jacobian_80dps.py`, and the non-exact ratchet is green.\n\n- NH₃: 3Q(1+c)³ − 8c² = 0, −1 < c < 0, and cos∠HNH = (3c²−1)/2.\n- C₂H₄: s = sin(∠HCH/4), 4q s³ + 2s² − 1 = 0.\n- H₂O: X = cos²(∠HOH/2), 48Q²X³ + (−136Q²+40Q−1)X² + (123Q²+12Q)X − 36Q² = 0, and cos∠HOH = 2X − 1. Y = cos² b (lone pair) is the same cubic with Q → 1/Q.\n\nAt the pin, the one-real-root property (Cardano D > 0) and the gradient conditions (≤ 2.9e-101) are asserted in the witness.\n\nStill open, and the reason this bean stays todo: item 1, a PROOF that these symmetric critical points are the global minima of the full problem. The Hessian shows strict local minima (proved); the 96/96 coarse search is exploratory."
 }
 </script>
 <style>
@@ -1191,7 +1191,7 @@ details.bb-more > .bb-log-list {
   <div class="bb-toolbar">
     <div class="bb-stamps">
       <span>Created <time datetime="2026-12-11T05:08:17Z">2026-12-11 05:08 UTC</time></span>
-      <span>Updated <time datetime="2026-12-11T05:08:17Z">2026-12-11 05:08 UTC</time></span>
+      <span>Updated <time datetime="2026-12-11T12:28:27Z">2026-12-11 12:28 UTC</time></span>
     </div>
     <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0wma--molecular-angles-prove-global-minimum-and-give-minimal-polyn.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-0wma--molecular-angles-prove-global-minimum-and-give-minimal-polyn.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
   </div>
@@ -1206,7 +1206,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Priority</th><td>normal</td></tr>
       <tr><th scope="row">Part of</th><td><a href="../qou-n72n/">Epic: exact solutions — replace every numerical search behind a paper-cited value with an exact solution</a> <a href="../qou-n72n/"><code>qou-n72n</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-12-11T05:08:17Z">2026-12-11 05:08 UTC</time></td></tr>
-      <tr><th scope="row">Updated</th><td><time datetime="2026-12-11T05:08:17Z">2026-12-11 05:08 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-11T12:28:27Z">2026-12-11 12:28 UTC</time></td></tr>
     </tbody></table>
   </section>
   <section class="fa-workplan-panel" aria-label="Dependencies">
@@ -1229,6 +1229,15 @@ details.bb-more > .bb-log-list {
 </ol>
 <h2>Done when</h2>
 <p>The witness states global minimality as proved, with the method named, and carries the three minimal polynomials and the root selection.</p>
+<h2>2026-12-11 — exact algebraic forms DONE (<a href="https://github.com/litlfred/qou/pull/13420">PR #13420</a>, head 3dd56c8e); global-minimum proof still OPEN</h2>
+<p>With Q = q⁴, each angle is the unique real root of an explicit cubic over ℚ(q), written with the real Cardano formula (sqrt and cbrt only). There is no root-finding in <code>molecular_angle_master_table.py</code> or <code>master_atlas_jacobian_80dps.py</code>, and the non-exact ratchet is green.</p>
+<ul>
+<li>NH₃: 3Q(1+c)³ − 8c² = 0, −1 &#x3C; c &#x3C; 0, and cos∠HNH = (3c²−1)/2.</li>
+<li>C₂H₄: s = sin(∠HCH/4), 4q s³ + 2s² − 1 = 0.</li>
+<li>H₂O: X = cos²(∠HOH/2), 48Q²X³ + (−136Q²+40Q−1)X² + (123Q²+12Q)X − 36Q² = 0, and cos∠HOH = 2X − 1. Y = cos² b (lone pair) is the same cubic with Q → 1/Q.</li>
+</ul>
+<p>At the pin, the one-real-root property (Cardano D > 0) and the gradient conditions (≤ 2.9e-101) are asserted in the witness.</p>
+<p>Still open, and the reason this bean stays todo: item 1, a PROOF that these symmetric critical points are the global minima of the full problem. The Hessian shows strict local minima (proved); the 96/96 coarse search is exploratory.</p>
 
 
 </section>

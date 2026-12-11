@@ -1466,8 +1466,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.anchors.hbar_q_proton_80dps",
-    "commitSha": "8cbcdc32cbf3dee8788e7bc054b398699457c2fc",
-    "scriptHash": "bd605390902b"
+    "commitSha": "e75fce0598984645dd505184d52228e4f196623f",
+    "scriptHash": "718381d1f4fa"
    }
   },
   {
@@ -1482,8 +1482,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.anchors.markov_z_proton_80dps",
-    "commitSha": "8cbcdc32cbf3dee8788e7bc054b398699457c2fc",
-    "scriptHash": "bd605390902b"
+    "commitSha": "e75fce0598984645dd505184d52228e4f196623f",
+    "scriptHash": "718381d1f4fa"
    }
   },
   {
@@ -1498,8 +1498,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.anchors.q0_proton_80dps",
-    "commitSha": "8cbcdc32cbf3dee8788e7bc054b398699457c2fc",
-    "scriptHash": "bd605390902b"
+    "commitSha": "e75fce0598984645dd505184d52228e4f196623f",
+    "scriptHash": "718381d1f4fa"
    }
   },
   {
@@ -1514,8 +1514,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.anchors.vol_4_1_80dps",
-    "commitSha": "8cbcdc32cbf3dee8788e7bc054b398699457c2fc",
-    "scriptHash": "bd605390902b"
+    "commitSha": "e75fce0598984645dd505184d52228e4f196623f",
+    "scriptHash": "718381d1f4fa"
    }
   },
   {
@@ -1530,8 +1530,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.nuclide_summary.2.B_AME_MeV",
-    "commitSha": "8cbcdc32cbf3dee8788e7bc054b398699457c2fc",
-    "scriptHash": "bd605390902b"
+    "commitSha": "e75fce0598984645dd505184d52228e4f196623f",
+    "scriptHash": "718381d1f4fa"
    }
   },
   {
@@ -1546,8 +1546,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.nuclide_summary.3.B_AME_MeV",
-    "commitSha": "8cbcdc32cbf3dee8788e7bc054b398699457c2fc",
-    "scriptHash": "bd605390902b"
+    "commitSha": "e75fce0598984645dd505184d52228e4f196623f",
+    "scriptHash": "718381d1f4fa"
    }
   },
   {
@@ -1562,8 +1562,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.nuclide_summary.4.B_AME_MeV",
-    "commitSha": "8cbcdc32cbf3dee8788e7bc054b398699457c2fc",
-    "scriptHash": "bd605390902b"
+    "commitSha": "e75fce0598984645dd505184d52228e4f196623f",
+    "scriptHash": "718381d1f4fa"
    }
   },
   {
@@ -1578,8 +1578,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.nuclide_summary.5.B_AME_MeV",
-    "commitSha": "8cbcdc32cbf3dee8788e7bc054b398699457c2fc",
-    "scriptHash": "bd605390902b"
+    "commitSha": "e75fce0598984645dd505184d52228e4f196623f",
+    "scriptHash": "718381d1f4fa"
    }
   },
   {
@@ -1594,8 +1594,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.observables.delta_m_np_MeV.pred",
-    "commitSha": "8cbcdc32cbf3dee8788e7bc054b398699457c2fc",
-    "scriptHash": "bd605390902b"
+    "commitSha": "e75fce0598984645dd505184d52228e4f196623f",
+    "scriptHash": "718381d1f4fa"
    }
   },
   {
@@ -1610,8 +1610,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.observables.m_e_MeV.pred",
-    "commitSha": "8cbcdc32cbf3dee8788e7bc054b398699457c2fc",
-    "scriptHash": "bd605390902b"
+    "commitSha": "e75fce0598984645dd505184d52228e4f196623f",
+    "scriptHash": "718381d1f4fa"
    }
   },
   {
@@ -1626,8 +1626,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.observables.m_k_pm_MeV.exp",
-    "commitSha": "8cbcdc32cbf3dee8788e7bc054b398699457c2fc",
-    "scriptHash": "bd605390902b"
+    "commitSha": "e75fce0598984645dd505184d52228e4f196623f",
+    "scriptHash": "718381d1f4fa"
    }
   },
   {
@@ -1642,8 +1642,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.observables.m_k_pm_MeV.pred",
-    "commitSha": "8cbcdc32cbf3dee8788e7bc054b398699457c2fc",
-    "scriptHash": "bd605390902b"
+    "commitSha": "e75fce0598984645dd505184d52228e4f196623f",
+    "scriptHash": "718381d1f4fa"
    }
   },
   {
@@ -1658,8 +1658,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.observables.m_mu_MeV.pred",
-    "commitSha": "8cbcdc32cbf3dee8788e7bc054b398699457c2fc",
-    "scriptHash": "bd605390902b"
+    "commitSha": "e75fce0598984645dd505184d52228e4f196623f",
+    "scriptHash": "718381d1f4fa"
    }
   },
   {
@@ -1674,8 +1674,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.observables.m_mu_MeV.pred",
-    "commitSha": "8cbcdc32cbf3dee8788e7bc054b398699457c2fc",
-    "scriptHash": "bd605390902b"
+    "commitSha": "e75fce0598984645dd505184d52228e4f196623f",
+    "scriptHash": "718381d1f4fa"
    }
   },
   {
@@ -1690,8 +1690,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.observables.m_mu_MeV.pull_exp",
-    "commitSha": "8cbcdc32cbf3dee8788e7bc054b398699457c2fc",
-    "scriptHash": "bd605390902b"
+    "commitSha": "e75fce0598984645dd505184d52228e4f196623f",
+    "scriptHash": "718381d1f4fa"
    }
   },
   {
@@ -1706,8 +1706,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.observables.m_mu_MeV.rel_ppb",
-    "commitSha": "8cbcdc32cbf3dee8788e7bc054b398699457c2fc",
-    "scriptHash": "bd605390902b"
+    "commitSha": "e75fce0598984645dd505184d52228e4f196623f",
+    "scriptHash": "718381d1f4fa"
    }
   },
   {
@@ -1722,8 +1722,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.observables.m_pi_pm_MeV.exp",
-    "commitSha": "8cbcdc32cbf3dee8788e7bc054b398699457c2fc",
-    "scriptHash": "bd605390902b"
+    "commitSha": "e75fce0598984645dd505184d52228e4f196623f",
+    "scriptHash": "718381d1f4fa"
    }
   },
   {
@@ -1738,8 +1738,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.observables.m_pi_pm_MeV.pred",
-    "commitSha": "8cbcdc32cbf3dee8788e7bc054b398699457c2fc",
-    "scriptHash": "bd605390902b"
+    "commitSha": "e75fce0598984645dd505184d52228e4f196623f",
+    "scriptHash": "718381d1f4fa"
    }
   },
   {
@@ -1754,8 +1754,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.observables.q_beta_base_MeV.exp",
-    "commitSha": "8cbcdc32cbf3dee8788e7bc054b398699457c2fc",
-    "scriptHash": "bd605390902b"
+    "commitSha": "e75fce0598984645dd505184d52228e4f196623f",
+    "scriptHash": "718381d1f4fa"
    }
   },
   {
@@ -1770,8 +1770,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.observables.q_beta_base_MeV.pred",
-    "commitSha": "8cbcdc32cbf3dee8788e7bc054b398699457c2fc",
-    "scriptHash": "bd605390902b"
+    "commitSha": "e75fce0598984645dd505184d52228e4f196623f",
+    "scriptHash": "718381d1f4fa"
    }
   },
   {
@@ -1782,12 +1782,12 @@
     "folio/quantum-observable-universe/molecular-construction/domain-weight-vsepr-angles.md"
    ],
    "formatted": "117.23",
-   "value": 117.23219087165126,
+   "value": "117.23219082666986390037121023994007614299452992381746111911217314737101411565312",
    "provenance": {
     "file": "computations/molecular-angle-master-table.witness.json",
     "path": "data.table.C2H4.predicted_deg",
-    "commitSha": "504e230968d3f601503b58c65fda9df9fff7ff17",
-    "scriptHash": "043b43a7774b"
+    "commitSha": "abc2d4c5a096a926aab9db568e7393af5268815f",
+    "scriptHash": "2d5c6b6e9b70"
    }
   },
   {
@@ -1798,12 +1798,12 @@
     "folio/quantum-observable-universe/molecular-construction/domain-weight-vsepr-angles.md"
    ],
    "formatted": "109.47",
-   "value": 109.47122063449069,
+   "value": "109.47122063449069136924599933996243596300684310090794828817110635603974643806040",
    "provenance": {
     "file": "computations/molecular-angle-master-table.witness.json",
     "path": "data.table.CH4.predicted_deg",
-    "commitSha": "504e230968d3f601503b58c65fda9df9fff7ff17",
-    "scriptHash": "043b43a7774b"
+    "commitSha": "abc2d4c5a096a926aab9db568e7393af5268815f",
+    "scriptHash": "2d5c6b6e9b70"
    }
   },
   {
@@ -1813,13 +1813,13 @@
    "usedIn": [
     "folio/quantum-observable-universe/molecular-construction/domain-weight-vsepr-angles.md"
    ],
-   "formatted": "180",
-   "value": 180,
+   "formatted": "180.00",
+   "value": "180.00000000000000000000000000000000000000000000000000000000000000000000000000000",
    "provenance": {
     "file": "computations/molecular-angle-master-table.witness.json",
     "path": "data.table.CO2.predicted_deg",
-    "commitSha": "504e230968d3f601503b58c65fda9df9fff7ff17",
-    "scriptHash": "043b43a7774b"
+    "commitSha": "abc2d4c5a096a926aab9db568e7393af5268815f",
+    "scriptHash": "2d5c6b6e9b70"
    }
   },
   {
@@ -1830,12 +1830,12 @@
     "folio/quantum-observable-universe/molecular-construction/domain-weight-vsepr-angles.md"
    ],
    "formatted": "104.72",
-   "value": 104.71945956196375,
+   "value": "104.71945872832394680427644279846255291305940096485677804482291045214711915617450",
    "provenance": {
     "file": "computations/molecular-angle-master-table.witness.json",
     "path": "data.table.H2O.predicted_deg",
-    "commitSha": "504e230968d3f601503b58c65fda9df9fff7ff17",
-    "scriptHash": "043b43a7774b"
+    "commitSha": "abc2d4c5a096a926aab9db568e7393af5268815f",
+    "scriptHash": "2d5c6b6e9b70"
    }
   },
   {
@@ -1845,13 +1845,13 @@
    "usedIn": [
     "folio/quantum-observable-universe/molecular-construction/domain-weight-vsepr-angles.md"
    ],
-   "formatted": "90",
-   "value": 90,
+   "formatted": "90.000",
+   "value": "90.000000000000000000000000000000000000000000000000000000000000000000000000000000",
    "provenance": {
     "file": "computations/molecular-angle-master-table.witness.json",
     "path": "data.table.H2S.predicted_deg",
-    "commitSha": "504e230968d3f601503b58c65fda9df9fff7ff17",
-    "scriptHash": "043b43a7774b"
+    "commitSha": "abc2d4c5a096a926aab9db568e7393af5268815f",
+    "scriptHash": "2d5c6b6e9b70"
    }
   },
   {
@@ -1862,12 +1862,12 @@
     "folio/quantum-observable-universe/molecular-construction/domain-weight-vsepr-angles.md"
    ],
    "formatted": "106.88",
-   "value": 106.88023311685555,
+   "value": "106.88023318189697027586735716774224387969052994255272029991870959718612978392891",
    "provenance": {
     "file": "computations/molecular-angle-master-table.witness.json",
     "path": "data.table.NH3.predicted_deg",
-    "commitSha": "504e230968d3f601503b58c65fda9df9fff7ff17",
-    "scriptHash": "043b43a7774b"
+    "commitSha": "abc2d4c5a096a926aab9db568e7393af5268815f",
+    "scriptHash": "2d5c6b6e9b70"
    }
   },
   {

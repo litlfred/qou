@@ -5551,7 +5551,7 @@
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts",
-          "bytes": 6845,
+          "bytes": 6887,
           "size": "6.7 KB"
         },
         {
@@ -6286,18 +6286,33 @@
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/linking-does-not-fix-charge.md",
-          "bytes": 3190,
+          "bytes": 3168,
           "size": "3.1 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/linking-does-not-fix-charge.qa.json",
-          "bytes": 1878,
-          "size": "1.8 KB"
+          "bytes": 2640,
+          "size": "2.6 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/linking-does-not-fix-charge.ts",
           "bytes": 935,
           "size": "935 B"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-standard-model/linking-words-particle-reading.jsonld",
+          "bytes": 931,
+          "size": "931 B"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-standard-model/linking-words-particle-reading.md",
+          "bytes": 334,
+          "size": "334 B"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-standard-model/linking-words-particle-reading.ts",
+          "bytes": 412,
+          "size": "412 B"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/markov-trace-keeps-both-channels.jsonld",
@@ -6741,8 +6756,8 @@
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/sm-gauge-truncation.md",
-          "bytes": 4403,
-          "size": "4.3 KB"
+          "bytes": 4547,
+          "size": "4.4 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/sm-gauge-truncation.qa.json",
@@ -6766,7 +6781,7 @@
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/sm-hypercharge-invariant.md",
-          "bytes": 2390,
+          "bytes": 2381,
           "size": "2.3 KB"
         },
         {
@@ -21775,6 +21790,21 @@
           "size": "2.6 KB"
         },
         {
+          "path": "quantum-observable-universe/eightfold-way/baryon-decuplet-pointer.jsonld",
+          "bytes": 822,
+          "size": "822 B"
+        },
+        {
+          "path": "quantum-observable-universe/eightfold-way/baryon-decuplet-pointer.md",
+          "bytes": 313,
+          "size": "313 B"
+        },
+        {
+          "path": "quantum-observable-universe/eightfold-way/baryon-decuplet-pointer.ts",
+          "bytes": 346,
+          "size": "346 B"
+        },
+        {
           "path": "quantum-observable-universe/eightfold-way/baryon-magnetic-moments-annular-nonet-intro.jsonld",
           "bytes": 493,
           "size": "493 B"
@@ -21826,13 +21856,13 @@
         },
         {
           "path": "quantum-observable-universe/eightfold-way/baryon-octet-decomposition.md",
-          "bytes": 6467,
-          "size": "6.3 KB"
+          "bytes": 6385,
+          "size": "6.2 KB"
         },
         {
           "path": "quantum-observable-universe/eightfold-way/baryon-octet-decomposition.qa.json",
-          "bytes": 52508,
-          "size": "51.3 KB"
+          "bytes": 53203,
+          "size": "52.0 KB"
         },
         {
           "path": "quantum-observable-universe/eightfold-way/baryon-octet-decomposition.ts",
@@ -22091,8 +22121,8 @@
         },
         {
           "path": "quantum-observable-universe/eightfold-way/eightfold-way.ts",
-          "bytes": 4948,
-          "size": "4.8 KB"
+          "bytes": 5013,
+          "size": "4.9 KB"
         },
         {
           "path": "quantum-observable-universe/eightfold-way/flavor-charge-assignments.jsonld",
@@ -22231,13 +22261,13 @@
         },
         {
           "path": "quantum-observable-universe/eightfold-way/meson-octet-decomposition.md",
-          "bytes": 4522,
+          "bytes": 4519,
           "size": "4.4 KB"
         },
         {
           "path": "quantum-observable-universe/eightfold-way/meson-octet-decomposition.qa.json",
-          "bytes": 59829,
-          "size": "58.4 KB"
+          "bytes": 60585,
+          "size": "59.2 KB"
         },
         {
           "path": "quantum-observable-universe/eightfold-way/meson-octet-decomposition.ts",
@@ -22258,6 +22288,21 @@
           "path": "quantum-observable-universe/eightfold-way/meson-octet-intro.ts",
           "bytes": 111,
           "size": "111 B"
+        },
+        {
+          "path": "quantum-observable-universe/eightfold-way/meson-octet-naming.jsonld",
+          "bytes": 804,
+          "size": "804 B"
+        },
+        {
+          "path": "quantum-observable-universe/eightfold-way/meson-octet-naming.md",
+          "bytes": 233,
+          "size": "233 B"
+        },
+        {
+          "path": "quantum-observable-universe/eightfold-way/meson-octet-naming.ts",
+          "bytes": 338,
+          "size": "338 B"
         },
         {
           "path": "quantum-observable-universe/eightfold-way/nonet-annular-singlet-and-borromean-discharge-comparison.jsonld",
@@ -31471,8 +31516,8 @@
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/coulomb-charge.md",
-          "bytes": 10226,
-          "size": "10.0 KB"
+          "bytes": 9423,
+          "size": "9.2 KB"
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/coulomb-charge.qa.json",
@@ -32650,6 +32695,21 @@
           "size": "447 B"
         },
         {
+          "path": "quantum-observable-universe/knots-particles-confinement/half-writhe-not-electric-charge.jsonld",
+          "bytes": 1042,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/half-writhe-not-electric-charge.md",
+          "bytes": 962,
+          "size": "962 B"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/half-writhe-not-electric-charge.ts",
+          "bytes": 433,
+          "size": "433 B"
+        },
+        {
           "path": "quantum-observable-universe/knots-particles-confinement/helion.jsonld",
           "bytes": 636,
           "size": "636 B"
@@ -33256,7 +33316,7 @@
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts",
-          "bytes": 17514,
+          "bytes": 17557,
           "size": "17.1 KB"
         },
         {
@@ -58391,8 +58451,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/IsobaricPerturbationWignerAndAtomicRearrangement.lean",
-          "bytes": 31497,
-          "size": "30.8 KB"
+          "bytes": 31685,
+          "size": "30.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/IsospinBondClassAsymmetry.lean",
@@ -114621,7 +114681,7 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/isobaric-perturbation-wigner-and-atomic-rearrangement-comparison.md",
-          "bytes": 8489,
+          "bytes": 8537,
           "size": "8.3 KB"
         },
         {
@@ -114636,7 +114696,7 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/isobaric-perturbation-wigner-and-atomic-rearrangement-proof.md",
-          "bytes": 5082,
+          "bytes": 5075,
           "size": "5.0 KB"
         },
         {
@@ -114656,13 +114716,13 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/isobaric-perturbation-wigner-and-atomic-rearrangement.md",
-          "bytes": 5745,
-          "size": "5.6 KB"
+          "bytes": 5815,
+          "size": "5.7 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/isobaric-perturbation-wigner-and-atomic-rearrangement.qa.json",
-          "bytes": 1110,
-          "size": "1.1 KB"
+          "bytes": 2201,
+          "size": "2.1 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/isobaric-perturbation-wigner-and-atomic-rearrangement.ts",
@@ -114676,8 +114736,8 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/isobaric-qbeta-wigner-tfs-conjecture.md",
-          "bytes": 2801,
-          "size": "2.7 KB"
+          "bytes": 2849,
+          "size": "2.8 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/isobaric-qbeta-wigner-tfs-conjecture.ts",
@@ -115841,8 +115901,8 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/nuclear-groebner-reduction-proof.md",
-          "bytes": 2755,
-          "size": "2.7 KB"
+          "bytes": 2845,
+          "size": "2.8 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/nuclear-groebner-reduction-proof.qa.json",
@@ -115866,13 +115926,13 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/nuclear-groebner-reduction.md",
-          "bytes": 2007,
+          "bytes": 2076,
           "size": "2.0 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/nuclear-groebner-reduction.qa.json",
-          "bytes": 89554,
-          "size": "87.5 KB"
+          "bytes": 90754,
+          "size": "88.6 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/nuclear-groebner-reduction.ts",
@@ -119866,13 +119926,28 @@
         },
         {
           "path": "quantum-observable-universe/observations/electroweak-vev-fixed-point.md",
-          "bytes": 731,
-          "size": "731 B"
+          "bytes": 634,
+          "size": "634 B"
         },
         {
           "path": "quantum-observable-universe/observations/electroweak-vev-fixed-point.ts",
           "bytes": 1055,
           "size": "1.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/observations/electroweak-vev-tree-factor-pointer.jsonld",
+          "bytes": 879,
+          "size": "879 B"
+        },
+        {
+          "path": "quantum-observable-universe/observations/electroweak-vev-tree-factor-pointer.md",
+          "bytes": 407,
+          "size": "407 B"
+        },
+        {
+          "path": "quantum-observable-universe/observations/electroweak-vev-tree-factor-pointer.ts",
+          "bytes": 396,
+          "size": "396 B"
         },
         {
           "path": "quantum-observable-universe/observations/elliptic-stability-locus.jsonld",
@@ -122261,7 +122336,7 @@
         },
         {
           "path": "quantum-observable-universe/observations/observations.ts",
-          "bytes": 23298,
+          "bytes": 23345,
           "size": "22.8 KB"
         },
         {
@@ -126176,8 +126251,8 @@
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/chebyshev-torus-coefficients.md",
-          "bytes": 728,
-          "size": "728 B"
+          "bytes": 786,
+          "size": "786 B"
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/chebyshev-torus-coefficients.qa.json",
@@ -136505,6 +136580,21 @@
           "size": "363 B"
         },
         {
+          "path": "quantum-observable-universe/quantum-observable-universes/internal-coend-reflection-equation-algebra.jsonld",
+          "bytes": 1125,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/internal-coend-reflection-equation-algebra.md",
+          "bytes": 2922,
+          "size": "2.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/internal-coend-reflection-equation-algebra.ts",
+          "bytes": 629,
+          "size": "629 B"
+        },
+        {
           "path": "quantum-observable-universe/quantum-observable-universes/intro-heisenberg-commutator.jsonld",
           "bytes": 445,
           "size": "445 B"
@@ -139656,8 +139746,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts",
-          "bytes": 29021,
-          "size": "28.3 KB"
+          "bytes": 29075,
+          "size": "28.4 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/quantum-planck-constant.jsonld",

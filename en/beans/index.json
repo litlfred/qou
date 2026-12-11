@@ -10491,7 +10491,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-11T05:08:17Z",
-      "updatedAt": "2026-12-11T05:08:17Z",
+      "updatedAt": "2026-12-11T12:28:27Z",
       "preview": "Producer: `computations/molecular_angle_master_table.py` (PR #13420). Energy E = Σ_{i<j} w_i w_j/|p_i − p_j| on (S²)^N, weights q (bond), q² (double), q³ (lone pair).\n\nState as of #13420: an analytic Riemannian Hessian at 100 dps shows each symmetric point is a strict local minimum modulo rotations (proved). Global minimality is only SUPPORTED by an exploratory deterministic coarse search (96/96 H",
       "file": "beans/defs/qou-0wma--molecular-angles-prove-global-minimum-and-give-minimal-polyn.md",
       "page": "qou-0wma/"
@@ -32187,14 +32187,14 @@
     {
       "id": "qou-9t44",
       "title": "Q_alpha mid-mass: hexadecapole beta_4 < 0 and oblate/triaxial gamma shape evolution for 180 <= A <= 209",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-10v9",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-10T15:00:00Z",
-      "updatedAt": "2026-12-10T15:00:00Z",
+      "updatedAt": "2026-12-11T12:25:00Z",
       "preview": "Opened 2026-12-10 by the accuracy-headline rewire thread (branch `claude/accuracy-headline-rewire-2026-12-10`) from the owner's 2026-12-09 discussion (\"anything outstaning on accuract? Q_alpha bad still\") and the 2026-12-10 instruction to analyse that discussion and pick up the work. Tracking only: no thread is working this yet. Zero-fit rule applies (NO FITTING, EXCEPT CAL-1/2/3; pre-register arm",
       "file": "beans/defs/qou-9t44--q-alpha-mid-mass-hexadecapole-beta-4-0-and-oblate.md",
       "page": "qou-9t44/"
@@ -44002,6 +44002,21 @@
       "preview": "Braid group acts on monodromy triples (g0, g1, g_inf) in S_5 by Hurwitz moves; orbit is a finite graph on which B_3 acts by relabelling maps. Realises braid + far-commutation, not the quadratic relation. Compute orbit size and the permutation action of qou's e, mu, tau words; exposition only, no physics identification.\n\nReport: /mnt/project-files/braid-graph-rewrites-2026-11-29/report.md (thread '",
       "file": "beans/defs/qou-dmkk--compute-hurwitz-b-3-orbit-of-brings-dessin-monodro.md",
       "page": "qou-dmkk/"
+    },
+    {
+      "id": "qou-dn2m",
+      "title": "Convergent shell correction for the C1 deformation energy: full deformed-oscillator diagonalisation with ΔN = 2 mixing",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-10v9",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T12:25:00Z",
+      "updatedAt": "2026-12-11T12:25:00Z",
+      "preview": "Opened 2026-12-11 on the owner card (verbatim): *\"Close; bean for ΔN=2 mixing (Recommended)\"*. **Not started.** Tracking only.\n\n**Why.** qou-9t44 (C1, #13422; C1′, #13426) was refuted. Arm_4's `l²` centroid term together with the single-j coupling (which grows like `N + 3/2`) gives a Strutinsky shell correction that does not converge in `N_max`: about 0.45 MeV per added shell, at (β₂, γ, β₄) = (0.",
+      "file": "beans/defs/qou-dn2m--convergent-shell-correction-deformed-oscillator-dn2-mixing.md",
+      "page": "qou-dn2m/"
     },
     {
       "id": "qou-dnev",
@@ -110807,14 +110822,14 @@
         "file": "beans/defs/qou-10v9--program-l2-at-1-ppq-mass-and-binding-accuracy.md",
         "status": "in-progress",
         "epics": 27,
-        "total": 943,
-        "closed": 349,
+        "total": 944,
+        "closed": 350,
         "open": 594,
         "inProgress": 27,
         "todo": 567,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.37009544008483564,
+        "share": 0.3707627118644068,
         "page": "qou-10v9/"
       },
       {

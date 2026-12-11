@@ -10,7 +10,7 @@
       "title": "QOU content-object architecture",
       "description": "\"How qou's content is laid out: content-object triples, type system, pipeline, key files, bibliography, dependency graph, cross-paper references, markdown and TeX authoring patterns, formalization status and to-dos, authorNotes, and the project structure.\"",
       "instructionsPath": "skills/local/qou-content-architecture.md",
-      "instructionLines": 675,
+      "instructionLines": 679,
       "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
       "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "hasInstructions": true,

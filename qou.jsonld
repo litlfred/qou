@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/bd00c203d80313c7b785b8348d53295f716acb19",
-  "sourceCommitSha": "bd00c203d80313c7b785b8348d53295f716acb19",
-  "sourceTree": "0e391516221ec4d9be90ddaf2130c44582089973",
-  "sourceCommitAt": "2026-12-11T06:50:52+01:00",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/8cd4a2e06d1382bfac98e720b7b7db9b54adb5d5",
+  "sourceCommitSha": "8cd4a2e06d1382bfac98e720b7b7db9b54adb5d5",
+  "sourceTree": "fa53091412732d346a0b1b3df06309c7cafb5e2c",
+  "sourceCommitAt": "2026-12-11T14:08:48+01:00",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -1315,7 +1315,7 @@
       "title": "QOU content-object architecture",
       "description": "\"How qou's content is laid out: content-object triples, type system, pipeline, key files, bibliography, dependency graph, cross-paper references, markdown and TeX authoring patterns, formalization status and to-dos, authorNotes, and the project structure.\"",
       "instructionsPath": "skills/local/qou-content-architecture.md",
-      "instructionLines": 675,
+      "instructionLines": 679,
       "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
       "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "hasInstructions": true,
@@ -2104,7 +2104,7 @@
       "title": "Result completeness",
       "description": "\"Every result block is proved here (narrative statement, narrative proof and a Lean proof that resolves and agrees with them), a conjecture with tracking beans, or a result provedIn an external paper. Use when authoring or changing a theorem, proposition, lemma, corollary or conjecture, when reviewing or merging a PR that touches one, and in post-publication QA. Drain-only ratchet: only what a change adds is blocked.\"",
       "instructionsPath": "skills/local/result-completeness.md",
-      "instructionLines": 84,
+      "instructionLines": 90,
       "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
       "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "hasInstructions": true,
@@ -15830,7 +15830,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 32001,
+      "fileCount": 32019,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {

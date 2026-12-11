@@ -71,8 +71,9 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#def:chebyshev-torus-coefficients">en/quantum-observable-universe/#def:chebyshev-torus-coefficients</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Definition</span> <strong>Chebyshev crossing coefficients of <code class="language-math math-inline">T_{2,n}</code>.</strong> The torus knot <code class="language-math math-inline">T_{2,n}</code> is the closure of <code class="language-math math-inline">\sigma^n</code> in <code class="language-math math-inline">H_2(q)</code>.
-Its <strong><dfn class="defterm" id="term-chebyshev-torus-coefficients">crossing coefficients</dfn></strong> <code class="language-math math-inline">(c_n, d_n)</code> in the <code class="language-math math-inline">2 \times 2</code>
-<a class="refterm" href="../../../../../en/quantum-observable-universe/#term-transfer-matrix-operator">transfer matrix</a> satisfy the <strong>Chebyshev recurrence</strong>:</p>
+Its <strong><dfn class="defterm" id="term-chebyshev-torus-coefficients">crossing coefficients</dfn></strong> <code class="language-math math-inline">(c_n, d_n)</code> in the <code class="language-math math-inline">2 \times 2</code> transfer matrix of a crossing,</p>
+<pre><code class="language-math math-display">  T(c, d) = \begin{pmatrix} c(q - q^{-1}) + d &#x26; c \\ c &#x26; d \end{pmatrix},</code></pre>
+<p>satisfy the <strong>Chebyshev recurrence</strong>:</p>
 <pre><code class="language-math math-display">  \boxed{
     c_n = U_{n-1}(\tfrac{q - q^{-1}}{2}),
     \qquad
