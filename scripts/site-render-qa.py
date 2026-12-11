@@ -68,6 +68,8 @@ def is_prose(page: str) -> bool:
         return True
     return len(parts) > 2 and parts[0] in ("en",) + LOCALES and parts[1] in PROSE_SECTIONS
 VALUE_RE = re.compile(rb":val\[|\{\{\s*qou\.")
+# An unresolved cross-document ref published as a link: `<doc-slug>:<kind>:<label>`.
+XREF_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)+:[a-z]+[:-]")
 
 
 def tree(ref: str) -> dict[str, str]:
@@ -108,8 +110,11 @@ def blobs(shas: list[str]):
 def resolve(page: str, link: str, files: dict[str, str]) -> str | None:
     """The tree path a link names, '' when it is outside the site, None when dead."""
     u = urlsplit(link)
-    if u.scheme in ("mailto", "javascript", "data", "tel", "blob"):
-        return ""
+    if u.scheme and u.scheme not in ("http", "https"):
+        # mailto:, javascript:, data:, about:blank (an iframe placeholder), …
+        # A cross-paper ref left as `slug:kind:label` also parses as a scheme,
+        # so it is caught before this, in XREF_RE.
+        return None if XREF_RE.match(link) else ""
     if u.scheme in ("http", "https"):
         if u.netloc not in SITE_HOSTS or not u.path.startswith(SITE_BASE):
             return ""
