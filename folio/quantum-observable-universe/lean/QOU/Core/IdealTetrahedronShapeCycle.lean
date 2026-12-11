@@ -76,4 +76,14 @@ theorem isUnit_one_sub_mobius {z : R} (hz : IsUnit z) :
   rw [one_sub_mobius]
   exact isUnit_of_mul_eq_one _ z (Ring.inverse_mul_cancel z hz)
 
+/-- Under `u = (1 − z)⁻¹`, the second shape parameter `(1 − u)⁻¹` is `1 − z⁻¹`: the
+tetrahedron rotated by `z ↦ 1/(1 − z)` has, as its second edge parameter, the third edge
+parameter of the original. Over a field this is `1/(1 − 1/(1 − z)) = 1 − 1/z`. -/
+theorem inverse_one_sub_inverse_one_sub {z : R} (hz : IsUnit z) (hz1 : IsUnit (1 - z)) :
+    Ring.inverse (1 - Ring.inverse (1 - z)) = 1 - Ring.inverse z := by
+  have ha : Ring.inverse (1 - z) * (1 - z) = 1 := Ring.inverse_mul_cancel _ hz1
+  have hb : Ring.inverse z * z = 1 := Ring.inverse_mul_cancel _ hz
+  apply inverse_eq_of_mul_eq_one
+  linear_combination Ring.inverse z * ha + Ring.inverse (1 - z) * hb
+
 end QOU.Core.IdealTetrahedronShapeCycle

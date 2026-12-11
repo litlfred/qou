@@ -57,7 +57,7 @@
   "QOU/Transcendental/BraidKnotOctonion/IdealTetLawOfSines.lean": 8,
   "QOU/Transcendental/BraidKnotOctonion/IdealTetrahedronVolumeConcave.lean": 9,
   "QOU/Transcendental/BraidKnotOctonion/IdealTetrahedronVolumeConcavity.lean": 13,
-  "QOU/Transcendental/BraidKnotOctonion/IdealTriangulation.lean": 25,
+  "QOU/Transcendental/BraidKnotOctonion/IdealTriangulation.lean": 12,
   "QOU/Transcendental/BraidKnotOctonion/Kashaev.lean": 4,
   "QOU/Transcendental/BraidKnotOctonion/KashaevArgmax.lean": 2,
   "QOU/Transcendental/BraidKnotOctonion/KashaevAsymptotic.lean": 1,
