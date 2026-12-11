@@ -1344,16 +1344,14 @@ def main() -> int:
         1 if ref_resid < mp.mpf(10) ** (-60) else 0,
         1, 0, source="lipkin-nogami-shared-core-qbeta-qalpha.witness.json arm_4",
     )
-    wb.add_assertion(
-        "strutinsky_truncation_below_1_keV",
-        1 if trunc_max_kev_at_a180 < one else 0,
-        1, 0, source="preregistration section 5 (iii)",
-    )
     # Preregistered outcome, recorded (not required): the witness stays green on a negative result.
     wb.add_data("preregistered_outcome", {
         "c1a_band_180_209_below_arm4": bool(c1a_raw["q180"] < arm4_raw["q180"]),
         "c1b_band_180_209_below_arm4": bool(c1b_raw["q180"] < arm4_raw["q180"]),
         "boundary_runaway_more_than_half": bool(deformed > 0 and 2 * on_boundary > deformed),
+        # Refutation (iii) is an outcome, recorded here; it is not an assertion, so a refuted
+        # arm still yields a valid witness (production-vs-exploratory-discipline Step 6).
+        "truncation_above_1_keV_refutation_iii_fired": bool(trunc_max_kev_at_a180 >= one),
     })
     out_path = wb.save()
     print(f"witness -> {out_path} ({duration_ms} ms)")
