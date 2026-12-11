@@ -46,8 +46,9 @@ theorem log_lambdaSym_expansion (q : ℝ) (hq : 0 < q) (Z N : ℕ) :
       Real.log_zpow, Real.log_pow]
   have h := log_lambdaSym_expansion_alg (Real.log q) (Real.log (qInt2 q / 2)) Z N
   dsimp only at h
+  rw [invOf_eq_inv] at h
   simp only [A, T]
-  rw [mul_comm _ (Real.log q), mul_comm _ (Real.log (qInt2 q / 2))]
-  exact h
+  rw [mul_comm _ (Real.log q), mul_comm _ (Real.log (qInt2 q / 2)), h]
+  ring
 
 end QOU.BraidKnot

@@ -1,5 +1,6 @@
 import QOU.Transcendental.MassTheory.BringDegenerationVanishingPeriods
 import QOU.MassTheory.BringS4LegendreFamily
+import QOU.Core.BringCycleSumCusps
 
 /-!
 # Vanishing periods at the cusps of the `S₄` family through Bring's curve
@@ -13,8 +14,9 @@ one-parameter `S₄`-equisymmetric family through Bring's curve (Galois closures
 polynomials; its `A₄`-quotient is the Legendre family) is totally degenerate with `b₁ = 4`. Here
 the corpus's vanishing-period sum is evaluated on those cusps.
 
-* `graphPeriodSum_s4_cusp`: at each of the three boundary points, `graphPeriodSum Γ =
-  vanishingPeriodSum 4`.
+* At each of the three boundary points `graphPeriodSum Γ = vanishingPeriodSum 4`: that count is
+  graph combinatorics, stated for every value `p` in Core
+  (`QOU.Core.BringCycleSumCusps.graphCycleSum_s4_cusp`; `IsS4Cusp` lives there too).
 * `phi_equation_s4_cusp`: the Φ **equation** `channelCount · (1/‖graphPeriodSum Γ‖) = a₀` holds
   there. An equation, not the class `GermPeriodShare`.
 * `phi_equation_bouquet4`, `phi_equation_doubledTriangle`: the same on the two stabilised graphs.
@@ -37,19 +39,6 @@ open QOU.MassTheory.BringMaximalDegeneration QOU.MassTheory.BringS4LegendreFamil
 open BringDegenerationVanishingPeriods
 
 variable {V H : Type*} [Fintype V] [Fintype H] [DecidableEq V]
-
-/-- The three boundary points of the `S₄` family, as cusp counts. -/
-def IsS4Cusp (d : CuspCounts) : Prop :=
-  d = cuspCounts 4 24 24 [1, 0, 2, 3] [0, 1, 3, 2] [0, 2, 1, 3] [2, 0, 3, 1] ∨
-    d = cuspCounts 4 24 24 [0, 1, 3, 2] [0, 2, 1, 3] [2, 0, 3, 1] [1, 0, 2, 3] ∨
-    d = cuspCounts 4 24 24 [1, 0, 2, 3] [0, 3, 2, 1] [0, 1, 3, 2] [2, 0, 3, 1]
-
-/-- At every cusp of the `S₄` family, the vanishing-period sum is `vanishingPeriodSum 4`. -/
-theorem graphPeriodSum_s4_cusp (Γ : StableGraph V H) (d : CuspCounts) (hd : IsS4Cusp d)
-    (B : AdmissibleBridge Γ d) :
-    graphPeriodSum Γ = vanishingPeriodSum 4 := by
-  obtain ⟨hT, hg, _⟩ := s4_cusp_totallyDegenerate Γ d hd B
-  exact graphPeriodSum_bring Γ hT hg
 
 /-- **The Φ equation at every cusp of the `S₄` family** (an equation, not `GermPeriodShare`),
 conditional on the cited Harris–Mumford bridge. -/

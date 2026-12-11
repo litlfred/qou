@@ -114,4 +114,21 @@ theorem convex_pair_prod_le_quarter {μp μm : ℝ} (hsum : μp + μm = 1) :
     μp * μm ≤ 1 / 4 := by
   nlinarith [sq_nonneg (μp - μm)]
 
+section SubUnit
+
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- **The same cap under a *sub*-unit normalisation `μ₊ + μ₋ ≤ 1`,** over any
+ordered commutative ring, in the fraction-free form `4·μ₊·μ₋ ≤ 1`. Carrying less
+than the whole trace makes the product smaller, not larger — which is the step
+that decides the direction of the escape in `reaching_target_forces_over_unit_sum`. -/
+theorem prod_le_quarter_of_sum_le_one {μp μm : K}
+    (hp : 0 < μp) (hm : 0 < μm) (hsum : μp + μm ≤ 1) :
+    4 * (μp * μm) ≤ 1 := by
+  have hs0 : 0 ≤ μp + μm := by linarith
+  have hsq : (μp + μm) * (μp + μm) ≤ 1 := by nlinarith
+  nlinarith [sq_nonneg (μp - μm)]
+
+end SubUnit
+
 end QOU.QBeta

@@ -20,7 +20,8 @@
   "cites": [
     "references/halverson_ram_1998",
     "references/wenzl1988",
-    "references/hoefsmit1974"
+    "references/hoefsmit1974",
+    "references/geckpfeiffer2000"
   ],
   "tags": [
     "hecke",
@@ -31,7 +32,7 @@
     "trace-decomposition",
     "operator-valued"
   ],
-  "leanRef": "qou:QOU.MassEndomorphism.branch_trace_of_branching",
+  "leanRef": "qou:QOU.MassEndomorphism.hecke_branching_trace_decomposition",
   "text": "hecke-branching-trace-decomposition.md",
   "leanSource": "hecke-branching-trace-decomposition.lean",
   "provenance": "authored"

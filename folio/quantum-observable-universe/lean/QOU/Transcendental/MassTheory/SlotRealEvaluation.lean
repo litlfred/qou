@@ -76,7 +76,8 @@ theorem one_le_slotE {p x : ℝ} (hp0 : 0 ≤ p) (hp1 : p < 1) (hx : 0 ≤ x) :
     1 ≤ slotE p x := by
   have hs := summable_slot hp0 hp1 x
   have h0 : slotCoeff p 0 * x ^ 0 = 1 := by
-    unfold slotCoeff qPochSelf
+    rw [slotCoeff_eq_div]
+    unfold qPochSelf
     rw [prod_range_zero]
     norm_num
   rw [← h0]
