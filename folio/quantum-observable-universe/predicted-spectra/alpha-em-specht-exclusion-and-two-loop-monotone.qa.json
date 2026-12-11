@@ -54,8 +54,25 @@
         "reviewed_at": "2026-12-11T14:44:23.605Z",
         "reviewed_sha": "2866623886f322a718e496e1aae912bf11b2e62d",
         "evidence": "Re-attested after a non-semantic edit: the only change to the statement is the context link anchors #prop:em-coupling-bring-zero-mode / #prop:photon-ir-zero-mode-bring renamed to #conj:… (those blocks became conjectures 2026-12-11); none of items 1-4 uses them. Statement text otherwise byte-identical to the one passed by agent:independent-rereview-2026-12-08. Lean ref alpha_em_specht_exclusion_and_two_loop_monotone_statement re-compiled 2026-12-11, axioms propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "29de6ee411a2",
+          "ts": "9409568dd05d",
+          "lean": "32a67f87423d",
+          "lean_statement": "10e2a0bf46a5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rv-vol4b-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:36:56.148Z",
+        "reviewed_sha": "41cc9b43670112ba20fd98288a4c64cacb690640",
+        "evidence": "Independent re-check of the author's self-attestation: the only .md change is the two context link anchors (#prop: -> #conj: for em-coupling-bring-zero-mode, photon-ir-zero-mode-bring) in the preamble; items 1-4 and the proof .md never use those blocks (grep), so the 2026-12-08 independent equivalence review still applies. lean.ref alpha_em_specht_exclusion_and_two_loop_monotone_statement (alpha-em-specht-exclusion-and-two-loop-monotone.lean:93) recompiled; lean-direct compiled 2026-12-11, #print axioms = propext, Classical.choice, Quot.sound (no sorryAx)"
       }
     ]
   },
-  "updated_at": "2026-12-11T14:44:23.605Z"
+  "updated_at": "2026-12-11T15:36:56.148Z"
 }
