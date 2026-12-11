@@ -2,7 +2,7 @@
  "$comment": "Drain-only baseline of scripts/result-completeness-ratchet.py (issue #13032). Keys are <tier>|<paper>|<block label>, so a moved block keeps its entry; values the reason when recorded. Shrink with --update; never hand-add an entry.",
  "counts": {
   "structural": 22,
-  "agreement": 169
+  "agreement": 164
  },
  "baseline": {
   "agreement|fothleitner2003-quaternionic-flags|lem:rank-divisible-by-four": "unreviewed",
@@ -29,11 +29,9 @@
   "agreement|quantum-observable-universe|prop:antiparticle-crossing-reversal": "stale",
   "agreement|quantum-observable-universe|prop:binding-period-involution-statistic": "stale",
   "agreement|quantum-observable-universe|prop:braid-action-tensor": "disagree",
-  "agreement|quantum-observable-universe|prop:braid-closure-geometry": "unreviewed",
   "agreement|quantum-observable-universe|prop:braid-prime-tests-are-frobenius-tests": "unreviewed",
   "agreement|quantum-observable-universe|prop:brane-tower-q-laplacian-decay": "unreviewed",
   "agreement|quantum-observable-universe|prop:bring-discrete-sunset": "unreviewed",
-  "agreement|quantum-observable-universe|prop:bring-frobenius-traces": "unreviewed",
   "agreement|quantum-observable-universe|prop:bring-orbifold-signatures": "unreviewed",
   "agreement|quantum-observable-universe|prop:bring-reflection-parity": "unreviewed",
   "agreement|quantum-observable-universe|prop:bring-spectral-sunset-selection": "unreviewed",
@@ -66,7 +64,6 @@
   "agreement|quantum-observable-universe|prop:demazure-fiber-markov-trace": "disagree",
   "agreement|quantum-observable-universe|prop:descartes-elliptic-curve": "stale",
   "agreement|quantum-observable-universe|prop:em-coupling-bring-zero-mode": "unreviewed",
-  "agreement|quantum-observable-universe|prop:figure-eight-reeb-rotation": "stale",
   "agreement|quantum-observable-universe|prop:frobenius-lepton-meson-bridge": "disagree",
   "agreement|quantum-observable-universe|prop:frobenius-pairing-exists": "disagree",
   "agreement|quantum-observable-universe|prop:frobenius-pairing-unique": "stale",
@@ -80,7 +77,6 @@
   "agreement|quantum-observable-universe|prop:habiro-residue-sum-equivalence": "stale",
   "agreement|quantum-observable-universe|prop:hecke-branching-trace-decomposition": "stale",
   "agreement|quantum-observable-universe|prop:hecke-satisfies-blitvic-hypothesis": "stale",
-  "agreement|quantum-observable-universe|prop:hoefsmit-binding-amplitude": "stale",
   "agreement|quantum-observable-universe|prop:horizon-conformal-invariance": "unreviewed",
   "agreement|quantum-observable-universe|prop:hyperbolic-knot-shape-fields": "unreviewed",
   "agreement|quantum-observable-universe|prop:inductive-gb-reduction": "unreviewed",
@@ -91,7 +87,6 @@
   "agreement|quantum-observable-universe|prop:knot-operator-energy-unique": "stale",
   "agreement|quantum-observable-universe|prop:knot-operator-selection": "unreviewed",
   "agreement|quantum-observable-universe|prop:knot-operator-transition": "unreviewed",
-  "agreement|quantum-observable-universe|prop:lagrange-resolvent-transform": "disagree",
   "agreement|quantum-observable-universe|prop:main-commutative-diagram": "stale",
   "agreement|quantum-observable-universe|prop:mi-sw-abelianisation": "unreviewed",
   "agreement|quantum-observable-universe|prop:mobius-energy": "unreviewed",
