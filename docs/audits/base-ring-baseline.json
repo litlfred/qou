@@ -2662,7 +2662,7 @@
   },
   "QOU/MassTheory/AltCharShiftMultiset.lean": {
    "field-class": 2,
-   "field-tactic": 9
+   "field-tactic": 6
   },
   "QOU/MassTheory/ArchimedeanMassFormula.lean": {
    "field-tactic": 2
@@ -2680,7 +2680,7 @@
   },
   "QOU/MassTheory/B3ExtensiveCellSumCarrier.lean": {
    "field-class": 1,
-   "field-tactic": 9
+   "field-tactic": 4
   },
   "QOU/MassTheory/B3SignOneRoot.lean": {
    "field-class": 1
@@ -2798,7 +2798,7 @@
   },
   "QOU/MassTheory/BrunnianWordN3TwoRow.lean": {
    "field-class": 1,
-   "field-tactic": 9
+   "field-tactic": 7
   },
   "QOU/MassTheory/C1FormalSolutionGrowth.lean": {
    "field-class": 1,
@@ -2824,7 +2824,7 @@
   },
   "QOU/MassTheory/ChainTraceFactor.lean": {
    "field-class": 2,
-   "field-tactic": 9
+   "field-tactic": 1
   },
   "QOU/MassTheory/ClassicalTraceFloorParity.lean": {
    "field-class": 7
@@ -3005,7 +3005,7 @@
   },
   "QOU/MassTheory/GroundStateOrderingRefutation.lean": {
    "field-class": 1,
-   "field-tactic": 10
+   "field-tactic": 3
   },
   "QOU/MassTheory/GrowingWidthCutShapeExclusion.lean": {
    "field-tactic": 1
@@ -3219,8 +3219,7 @@
    "field-class": 1
   },
   "QOU/MassTheory/PlancherelNormalisationAndScaleBounds.lean": {
-   "field-class": 1,
-   "field-tactic": 21
+   "field-class": 1
   },
   "QOU/MassTheory/PnBalancePointSpectralGap.lean": {
    "field-tactic": 3
@@ -3234,7 +3233,7 @@
   },
   "QOU/MassTheory/PnOffsetBarOddClass.lean": {
    "field-class": 1,
-   "field-tactic": 10
+   "field-tactic": 8
   },
   "QOU/MassTheory/PoincareCenteringOfQ3.lean": {
    "field-class": 1,
@@ -3242,11 +3241,11 @@
   },
   "QOU/MassTheory/ProtonQ3OcneanuSlopes.lean": {
    "field-class": 2,
-   "field-tactic": 9
+   "field-tactic": 1
   },
   "QOU/MassTheory/ProtonQ3SchurElement.lean": {
    "field-class": 7,
-   "field-tactic": 21
+   "field-tactic": 1
   },
   "QOU/MassTheory/ProtonReebKZWeight.lean": {
    "field-class": 1,
@@ -3352,7 +3351,7 @@
   },
   "QOU/MassTheory/SkewHoweProtonSchurNorm.lean": {
    "field-class": 1,
-   "field-tactic": 9
+   "field-tactic": 2
   },
   "QOU/MassTheory/StackedCrossingWritheFramingFlip.lean": {
    "field-tactic": 1
