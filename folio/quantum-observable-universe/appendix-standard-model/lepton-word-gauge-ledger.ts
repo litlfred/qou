@@ -8,7 +8,7 @@ import { remark } from "../../schema/builders";
  */
 export default remark({
   label: "rem:lepton-word-gauge-ledger",
-  title: "What a charged-lepton word carries",
+  title: "Gauge content of a charged-lepton word",
   interprets: "prop:neutral-lepton-fixes-charges",
   uses: [
     "prop:neutral-lepton-fixes-charges",
@@ -20,6 +20,7 @@ export default remark({
   ],
   tags: ["appendix", "standard-model", "lepton", "generation", "linking-number"],
   authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from reader prose during Tranche 12 voice drain (qou-6dtd): Lean declaration for bar-image antiparticle mass: `QOU.StandardModel.AntiparticleCPImageMass.massCP_eq_bar`." },
     {
       kind: "status",
       date: "2026-11-29",

@@ -1,13 +1,19 @@
-The curvature of a connection on an infinitesimal loop is the failure of transport around the loop to return to the identity, and to first order transport along a direction $\delta q$ is $1 + \delta q$. So the identity is a short computation in a non-commutative ring: going around the parallelogram one way and then the other way, the first-order terms cancel and only the ordering of the two increments remains.
+Curvature is the failure of the two covariant shifts to commute. The plain shifts of sections do commute, so when the mixed covariant shift $\tau_1\nabla_2 - \tau_2\nabla_1$ is expanded, the double shifts cancel and what is left is the connection matrices, shifted in two different orders. For the germ connection the shifts fix the increments, so the two orders differ only by the order of the factors $1 + \delta q_i$, and the first-order terms cancel to leave the commutator.
 
-*The identity.* In the [two-observer parallelogram](#rem:two-observer-parallelogram) the two [observations](#def:observation) at $p$ transport the fibre by $T_1 = 1 + \delta q_1$ and $T_2 = 1 + \delta q_2$. The $q$-curvature on the loop they span is the transport defect $F_q = T_1T_2 - T_2T_1$, the difference between the two orders of traversal. Expanding,
+*(a) The structure equation.* Expand the left side with $\nabla_i s = \tau_i s - A_i s$ and semilinearity, $\tau_1(A_2 s) = \sigma_1(A_2)\,\tau_1 s$:
 $$
-  T_1T_2 - T_2T_1 = (1 + \delta q_1 + \delta q_2 + \delta q_1\delta q_2) - (1 + \delta q_2 + \delta q_1 + \delta q_2\delta q_1) = \delta q_1\delta q_2 - \delta q_2\delta q_1 ,
+  \tau_1(\nabla_2 s) - \tau_2(\nabla_1 s) = \tau_1\tau_2 s - \sigma_1(A_2)\,\tau_1 s - \tau_2\tau_1 s + \sigma_2(A_1)\,\tau_2 s = \sigma_2(A_1)\,\tau_2 s - \sigma_1(A_2)\,\tau_1 s ,
 $$
-because the constant and linear terms are the same in both orders. The right side is $[\delta q_1, \delta q_2]$. No relation in the Hecke algebra $H_n(R[[h]], q)$ is used beyond associativity and distributivity, so the identity holds in any ring.
+because $\tau_1\tau_2 = \tau_2\tau_1$. Now write $\tau_2 s = \nabla_2 s + A_2 s$ and $\tau_1 s = \nabla_1 s + A_1 s$: the right side becomes $\sigma_2(A_1)\nabla_2 s - \sigma_1(A_2)\nabla_1 s + (\sigma_2(A_1)A_2 - \sigma_1(A_2)A_1)s$, and the last bracket is $K$. If $s$ is flat in both directions, $\nabla_1 s = \nabla_2 s = 0$, every term but $Ks$ vanishes on both sides, and $Ks = 0$.
 
-*Consequence 1.* Since the commutator and $F_q$ are equal, one vanishes exactly when the other does: the observers agree if and only if the loop is flat. Over a commutative ring every commutator is zero, so $F_q = 0$ identically, which is the remark that non-commutativity of the germ algebra is what makes $F_q$ possible.
+*(b) The germ curvature.* In the [two-observer parallelogram](#rem:two-observer-parallelogram) the [observations](#def:observation) at $p$ transport the fibre to first order by $1 + \delta q_i$, which are the connection matrices. Since the shifts are ring maps fixing $\delta q_1, \delta q_2$, $\sigma_2(1 + \delta q_1) = 1 + \delta q_1$ and $\sigma_1(1 + \delta q_2) = 1 + \delta q_2$, so
+$$
+  K = (1 + \delta q_1)(1 + \delta q_2) - (1 + \delta q_2)(1 + \delta q_1) = F_q .
+$$
+Expanding, the constant and linear terms are the same in both orders, and $F_q = \delta q_1\delta q_2 - \delta q_2\delta q_1 = [\delta q_1, \delta q_2]$. Only associativity and distributivity are used, so this holds in any ring, the Hecke algebra included.
 
-*Consequence 2.* Exchanging the observers replaces $[\delta q_1, \delta q_2]$ by $[\delta q_2, \delta q_1] = -[\delta q_1, \delta q_2]$, so $F_q$ changes sign, as a $2$-form evaluated on a loop with reversed orientation should.
+*Consequence 1.* Since the commutator and the curvature are equal, one vanishes exactly when the other does: the observers agree if and only if the loop is flat.
 
-Two parts of the statement are readings rather than consequences of this computation. The claim that non-cocommutativity of the Hopf structure generically forces $F_q \neq 0$ for fermionic observations is not derived here; the computation shows only that $F_q$ is the commutator, which is nonzero exactly when the two increments fail to commute. The identification of this $F_q$ with the intrinsic curvature of the $q$-flat connection is likewise a reading of the definition of $F_q$ as a transport defect. The Lean declarations `QOU.LocalQ.ObservationParallelogram.commutator_eq_curvature`, `agree_iff_flat` and `curvature_antisymm` prove the identity and both consequences over an arbitrary ring, with $F_q$ defined as the transport defect. $\square$
+*Consequence 2.* Exchanging the observers replaces $[\delta q_1, \delta q_2]$ by $[\delta q_2, \delta q_1] = -[\delta q_1, \delta q_2]$, so the curvature changes sign, as a $2$-form evaluated on a loop with reversed orientation should.
+
+*Remark.* Over a commutative ring every commutator is zero, so the germ curvature vanishes identically: the non-commutativity of the germ algebra is what makes a nonzero $q$-curvature possible, and it promotes the parallelogram's $\delta q(p)$ to the kinematic half of how the :refterm[aether parameter]{#aether-parameter} $q$ evolves locally at a point. $\square$

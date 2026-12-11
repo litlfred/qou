@@ -18,6 +18,7 @@ export default conjecture({
   },
   uses: [
     "def:quantum-bloch-group",
+    "prop:faddeev-kashaev-pentagon-quantum-plane",
     "lem:vhat-pair-commutation-trace",
     "prop:jet-tower-convergence",
     "conj:descended-level-zero",

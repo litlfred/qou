@@ -288,6 +288,36 @@ theorem threeStrand_eigenvalue_primitive_cube_root (lam : R)
   have h0 : (3 : R) = 0 := by linear_combination hchar
   exact h3 h0
 
+/-- **`prop:three-strand-color-winding-rigidity`, bundled.** For `q` a unit with `1 − q⁴`
+invertible, axial entry `a` with `a (1 − q⁴) = h` and binding amplitude `β` with
+`β² = a₋₂ a + 1`, the rotation `M = σ₁σ₂` on the `(2,1)` Hoefsmit block has trace `−1`,
+determinant `1`, satisfies the `ζ₃` quadratic `M² = −M − 1`, and cubes to the identity; and any
+root `λ` of the characteristic polynomial `λ² + λ + 1` satisfies `λ³ = 1`, with `λ ≠ 1` over a
+domain where `3 ≠ 0`. -/
+theorem threeStrand_color_winding_rigidity (q : Rˣ) (a β : R)
+    (ha : a * (1 - (q : R) ^ 4) = heckeH q)
+    (hu4 : IsUnit ((1 : R) - (q : R) ^ 4))
+    (hβ : β ^ 2 = axialNeg q a * a + 1) :
+    (threeStrandRotation q a β).a + (threeStrandRotation q a β).d = -1 ∧
+    (threeStrandRotation q a β).a * (threeStrandRotation q a β).d
+      - (threeStrandRotation q a β).b * (threeStrandRotation q a β).c = 1 ∧
+    M2.mul (threeStrandRotation q a β) (threeStrandRotation q a β)
+      = ⟨-(threeStrandRotation q a β).a - 1, -(threeStrandRotation q a β).b,
+          -(threeStrandRotation q a β).c, -(threeStrandRotation q a β).d - 1⟩ ∧
+    M2.mul (threeStrandRotation q a β)
+      (M2.mul (threeStrandRotation q a β) (threeStrandRotation q a β)) = M2.one ∧
+    (∀ lam : R, lam ^ 2 + lam + 1 = 0 →
+      lam ^ 3 = 1 ∧ ([IsDomain R] → (3 : R) ≠ 0 → lam ≠ 1)) := by
+  have hu : IsUnit ((1 : R) - (q : R) ^ 2) := by
+    have e : (1 : R) - (q : R) ^ 4 = ((1 : R) - (q : R) ^ 2) * (1 + (q : R) ^ 2) := by ring
+    rw [e] at hu4
+    exact isUnit_of_mul_isUnit_left hu4
+  have htr := threeStrand_trace q a β ha hu
+  have hdet := threeStrand_det q a β hβ
+  exact ⟨htr, hdet, M2.quadratic_of_trace_det _ htr hdet,
+    threeStrand_cubes_to_one q a β ha hu hβ,
+    fun lam h => threeStrand_eigenvalue_primitive_cube_root lam h⟩
+
 end HoefsmitGeneratorsAndEigenvalues
 
 end QOU.BraidsAndKnots

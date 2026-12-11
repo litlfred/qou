@@ -33,10 +33,11 @@ Vacuum *energy* is zero by normalisation (Geom(unknot) = 0). The only
 nonzero vacuum pressure in the corpus is the Casimir ε-vacuum conjecture,
 which is postulated to match a measured formula and is not derived.
 
-Open modelling point (not changed here): the corpus calls the unknot the
+Modelling point: the corpus calls the unknot the
 vacuum and also speaks of "a gas of unknots". Under PV = NT such a gas has
 pressure NT, so either unknots are not counted in N, or the vacuum carries
-pressure. This needs an owner ruling.
+pressure. **Ruled 2026-12-07 (owner card): N counts only nontrivial knots; the vacuum
+is not a particle and carries no pressure.**
 
 ## Photons in A as an initial state (owner, 2026-12-07)
 

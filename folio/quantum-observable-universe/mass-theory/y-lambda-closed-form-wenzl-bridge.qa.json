@@ -1144,6 +1144,41 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "Full review 2026-11-21. The md claims y_lambda (the central coefficients of the Jones-Markov trace) EQUAL the Wenzl Schur-element ratio s_lambda/(sum d_mu s_mu) with Q=q^2 and r solving q z = Q^r(1-Q)/(1-Q^r). The named Lean y_lambda_closed_form_wenzl_bridge (sibling .lean) proves jonesMarkovCoefficient parts q lam = yLambdaWenzlBridge parts lam q, but jonesMarkovCoefficient is DEFINED as the same Wenzl ratio at (Q,X)=(q^2,q^4); the proof is unfold plus rw wenzlX_eq_pow_four. It is definition-equals-definition and never touches a Markov trace, a Hecke algebra or its Wedderburn coefficients, so the identification y_lambda = Wenzl ratio (the whole content of the claim) is not encoded. What is genuinely proved: wenzlX_eq_pow_four (under convention D, X = Q^r collapses to q^4, i.e. level r=2), a real and correct computation. The uniqueness theorems are rfl (definitional) or a projection of the MarkovTraceFamilyOneDim class field, whose unique field quantifies over an arbitrary type H with only unit and appendGen data and is stronger than Chlouveraki 6.20 (likely unsatisfiable as stated). Also: the md writes s_lambda(1,Q,...,Q^{r-1}) and the closing prose says no linear solve is needed; neither is connected in Lean. Convention D is used, consistent with rulings. Fix: state the theorem against the actual Markov-trace weights (e.g. markovWeights / Ocneanu weight from the library) and prove equality."
+      },
+      {
+        "field_hash": {
+          "md": "54c84d2ba959",
+          "ts": "ce569b267960",
+          "lean": "4e746fd5688b",
+          "lean_statement": "ef6efde91690"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:07:36.499Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "QOU.MassTheory.Backing.YLambdaClosedFormWenzlBridge.y_lambda_closed_form_wenzl_bridge proves, over a field at generic q and integer level r >= 1: q z_r = Q^r(1-Q)/(1-Q^r), r is the unique level with that parameter, and every Markov trace at z_r equals sum_lambda [s_lambda(1..Q^(r-1)) / sum_mu d_mu s_mu] chi_lambda on the seminormal characters. The old theorem equated two definitions."
+      },
+      {
+        "field_hash": {
+          "md": "54c84d2ba959",
+          "ts": "ce569b267960",
+          "lean": "4e746fd5688b",
+          "lean_statement": "ef6efde91690"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T20:10:28.021Z",
+        "reviewed_sha": "010913ccc5ed27f4c9d0a050eb83f04bbff7b8d0",
+        "evidence": "y_lambda_closed_form_wenzl_bridge over a field with q generic: q z_r = Q^r(1-Q)/(1-Q^r); the level r is unique; every Markov trace at z_r is Σ_λ (s_λ(1,…,Q^{r-1}) / Σ_μ d_μ s_μ) χ_λ. Statement unchanged; proof steps now use mul_div lemmas instead of field_simp."
       }
     ],
     "milnor-amalgamated-flow": [

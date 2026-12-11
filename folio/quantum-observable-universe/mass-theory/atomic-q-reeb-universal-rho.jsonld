@@ -13,6 +13,9 @@
   "label": "conj:atomic-q-reeb-universal-rho",
   "kind": "conjecture",
   "title": "Universal-ρ normalisation on the atomic q-Reeb object (Lever 3)",
+  "cites": [
+    "references/ame2020"
+  ],
   "tags": [
     "mass-theory",
     "q-reeb",

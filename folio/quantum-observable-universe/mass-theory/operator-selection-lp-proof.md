@@ -1,4 +1,4 @@
-The whole argument rests on one observation: the NF basis contains the identity $b_1 = \mathbf{1}$, so the first row of the Gram matrix is the objective vector, $G_{1j} = \mathrm{tr}_M(\mathbf{1} \cdot b_j) = t_j$. This hands us a dual certificate for free and locates the common optimal value of the two programs. The price, recorded in the statement's degeneracy section, is that the bound the certificate gives is the constraint $t \cdot x \geq 0$ itself.
+The whole argument rests on one observation: the NF basis contains the identity $b_1 = \mathbf{1}$, so the first row of the Gram matrix is the objective vector, $G_{1j} = \mathrm{tr}_M(\mathbf{1} \cdot b_j) = t_j$. This supplies an explicit dual certificate directly and locates the common optimal value of the two programs. The price, recorded in the statement's degeneracy section, is that the bound the certificate gives is the constraint $t \cdot x \geq 0$ itself.
 
 ## Feasibility and boundedness
 

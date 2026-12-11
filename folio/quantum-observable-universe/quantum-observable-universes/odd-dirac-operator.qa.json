@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d7b14f1d0d43",
+          "ts": "a610ef997db6",
+          "lean": "c083b764b9de"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T18:49:48.409Z",
+        "reviewed_sha": "421f7fa4d624f895fcbd5ef2a1a0b73ccbe34923",
+        "notes": "Independent agreement review (reviewer did not author). MathlibExt.OddDirac.oddDirac = b.fst >> x+ >> b.inr + b.snd >> x- >> b.inl is D = i1 x+ p0 + i0 x- p1 (diagrammatic order), grading = i0 p0 - i1 p1; x- is independent data, no dagger, as stated. Lean needs only Preadditive and a BinaryBicone (the four relations the narrative lists), more general than an R-linear category. Compiled here: lean-direct-cone -j 1 (T2OddDirac 2/2, CellDiracBridge 3/3); no sorry."
+      }
+    ]
+  },
+  "updated_at": "2026-12-10T18:49:48.409Z"
+}

@@ -694,15 +694,6 @@
         "conj:categorical-dq-squared-curvature"
       ]
     },
-    "prf:categorical-fourier-exists": {
-      "derived": [
-        "conj:categorical-fourier-peter-weyl"
-      ],
-      "declared": [],
-      "effective": [
-        "conj:categorical-fourier-peter-weyl"
-      ]
-    },
     "prf:categorical-laplace-exists": {
       "derived": [
         "conj:categorical-laplace-monoidal"
@@ -863,7 +854,7 @@
         "tbl:alpha-shift-torus-knot-table-data"
       ]
     },
-    "prop:b1-torus-knot-rows-theorem": {
+    "conj:b1-torus-knot-rows-theorem": {
       "derived": [
         "tbl:b1-torus-knot-rows-theorem-table-data"
       ],
@@ -2482,11 +2473,11 @@
     "rem:planck-reynolds": {
       "derived": [],
       "declared": [
-        "prop:discrete-vortex-spectrum",
+        "conj:discrete-vortex-spectrum",
         "rem:vortex-intensity-modes"
       ],
       "effective": [
-        "prop:discrete-vortex-spectrum",
+        "conj:discrete-vortex-spectrum",
         "rem:vortex-intensity-modes"
       ]
     },

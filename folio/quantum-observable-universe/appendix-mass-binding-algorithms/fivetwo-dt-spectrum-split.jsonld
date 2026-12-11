@@ -26,7 +26,7 @@
     "amphichiral",
     "structural-exclusion"
   ],
-  "leanRef": "qou:QOU.QBeta.FiveTwoDTSpectrumSplit.symmetric_scalar_blind_to_chirality",
+  "leanRef": "qou:QOU.QBeta.FiveTwoDTSpectrumSplit.fiveTwo_dt_spectrum_split",
   "text": "fivetwo-dt-spectrum-split.md",
   "provenance": "authored"
 }

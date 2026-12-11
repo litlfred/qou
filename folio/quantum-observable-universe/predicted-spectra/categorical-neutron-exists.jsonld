@@ -25,7 +25,7 @@
     "neutron",
     "baryon"
   ],
-  "leanRef": "qou:QOU.CategoricalNeutron.exists",
+  "leanRef": "qou:QOU.CategoricalNeutron.exists_in_hecke",
   "text": "categorical-neutron-exists.md",
   "leanSource": "categorical-neutron-exists.lean",
   "provenance": "authored"

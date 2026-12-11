@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b9fcba8d8d8d",
+          "ts": "d92e191aac4d",
+          "lean": "86e608ed6aef",
+          "proof_md": "031788de16cd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "proof-narrative-lean-equivalence:writer-a2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T21:24:49.000Z",
+        "reviewed_sha": "ab5a72ae5430ebde3f51c5c5b791fbd9520af07f",
+        "notes": "Verified 1-to-1 equivalence between prop:jucys-murphy-four-row-wigner-cusp (Items 1-4) and prf:jucys-murphy-four-row-wigner-cusp against QOU.Nuclear.JucysMurphyFourRowWigner.jucys_murphy_four_row_wigner_cusp_package (+ pauli_sandwich_cleared, pauli_coester_floor_remainder, pauliNum_mul_qInt_succ_sub, pauli_sandwich_ordered_bounds, pauli_d4_and_d16_bounds, jucys_murphy_all_pairs_reflection_decomp, alphaColumnDeltaTwo_eq, alphaClusterJMTwo_eq, alphaClusterJMTwo_at_four_eq_zero, alpha_cluster_jm_sign_reversal, jmFourRowCellSumTwo_eq_closed, jmFourRowClosedTwo_wigner_isospin_diff, wigner_su4_classical_casimir_and_cusp, wigner_isospin_penalty_and_growth, d1K4_comp_d2Delta3Boundary, simplicial_cycle_kernels_light_nuclei, bettiGradedBinding_mobius_inversion) over [CommRing R], noncommutative associative R-algebras, and strict linearly ordered commutative rings with 0 sorry, 0 [Field] binders, 0 classical tactics, and 0 Real imports."
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T21:24:49.000Z"
+}

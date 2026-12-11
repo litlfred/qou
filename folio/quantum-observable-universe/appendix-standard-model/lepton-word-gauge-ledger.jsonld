@@ -12,7 +12,7 @@
   ],
   "label": "rem:lepton-word-gauge-ledger",
   "kind": "remark",
-  "title": "What a charged-lepton word carries",
+  "title": "Gauge content of a charged-lepton word",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-neutral-lepton-fixes-charges",
     "papers/quantum-observable-universe/blocks/prop-chirality-sign-is-hypercharge-sign",

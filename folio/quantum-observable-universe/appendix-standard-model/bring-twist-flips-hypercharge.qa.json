@@ -17,7 +17,45 @@
         "reviewed_sha": "cce1e95fb1c82fd7b53a90bfc879ec6e6360818d",
         "notes": "Remediated branch/formalisation commentary, raw labels, and mechanical titles into direct third-person Milnor prose (qou-bni2, qou-vbjg Tranche 3)."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "225d9e1ba7cf",
+          "ts": "6b3c2841d553",
+          "lean": "a040ea60684c",
+          "lean_statement": "6053b46074d8"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:35:41.889Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "[disagree] Items 1, 3 and the generator checks of item 2 match: untwisted_fixes_Y (l.46), twist_flips_Y_isospin/colour (l.50,53), twist_fixes_Y_even (l.56), twisted_colour_invariant_eq_zero (l.59). But item 2 concludes (.md:4) 'So S_3 x S_2 acts on the line QY by its sign character' from (01), (34), (01)(34) only; these generate a Klein four-group, not S_3 x S_2 (the 3-cycles / (12) are never checked), and this file never proves twist is a group action. The full 12-element statement exists elsewhere: `twist_colourIsospin` / `twistZ_colourIsospin` in StandardModel/HyperchargeSignIsBringOrientation.lean:96 ('∀ g ∈ colourIsospin, twistZ g YZ = sign g • YZ', decide +kernel). It is not in this block's cited cone.",
+        "notes": "Proposed fix: Cite the 12-element check (`twist_colourIsospin` in HyperchargeSignIsBringOrientation.lean) for the last sentence of item 2, or narrow that sentence to the elements checked: (01) and (34) act by -1 and (01)(34) by +1."
+      },
+      {
+        "field_hash": {
+          "md": "ad8c3bd008aa",
+          "ts": "4d0306fcac27",
+          "lean": "a040ea60684c",
+          "lean_statement": "6053b46074d8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-rereview-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:02:45.722Z",
+        "reviewed_sha": "d492e6a3e46898bc2ecdfe13c7f96cf13f371a08",
+        "notes": "Re-review after statement scoping. Item 1 = untwisted_fixes_Y (:46). Item 2 is now narrowed to the three checked elements (.md:4 'each of these three elements acts on Y by its sign') = twist_flips_Y_isospin (:50), twist_flips_Y_colour (:53), twist_fixes_Y_even (:56). Item 3 = twisted_colour_invariant_eq_zero (:59). The twist def (:40) is the honest sgn(g)·y∘g⁻¹. The twelve-element claim moved to a Remark (.md:9) that points to hypercharge-sign-is-bring-orientation, where twist_colourIsospin (HyperchargeSignIsBringOrientation.lean:101) proves it. Proof arithmetic for item 3 checked by hand: (01)-invariance gives y2 = y3 = y4 = 0"
+      }
     ]
   },
-  "updated_at": "2026-11-28T22:55:41.706Z"
+  "updated_at": "2026-12-08T00:02:45.722Z"
 }

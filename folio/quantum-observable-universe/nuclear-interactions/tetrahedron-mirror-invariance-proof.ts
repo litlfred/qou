@@ -6,7 +6,7 @@ export default proof({
   title: "Every factor is a quantum integer",
   uses: ["prop:tetrahedron-mirror-invariance"],
   lean: {
-    ref: "qou:QOU.Nuclear.TetrahedronMirrorInvariance.sixjSq_inv",
+    ref: "qou:QOU.Nuclear.TetrahedronMirrorInvariance.tetrahedron_mirror_invariance_package",
   },
   authorNotes: [
     {

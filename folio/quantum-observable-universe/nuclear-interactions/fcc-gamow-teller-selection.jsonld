@@ -1,0 +1,42 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-fcc-gamow-teller-selection",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:fcc-gamow-teller-selection",
+  "kind": "proposition",
+  "title": "Discrete $\\Lambda_{\\mathrm{FCC}}$ beta-selection rules, parity orthogonality, the $K_3$ mirror-doublet $\\lvert M_{\\mathrm{F}}\\rvert^2 = 1$, $\\lvert M_{\\mathrm{GT}}\\rvert^2 = 3$ quartet, and Mayer--Jensen open-subshell pair bounds",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/prop-framing-spin-orbit-belt-scale",
+    "papers/quantum-observable-universe/blocks/prop-branching-qvalue-factorization"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-fcc-gamow-teller-selection"
+  ],
+  "cites": [
+    "references/wigner1937",
+    "references/mayer1949",
+    "references/haxel-jensen-suess1949",
+    "references/behrens-buhring1982"
+  ],
+  "tags": [
+    "beta-decay",
+    "gamow-teller",
+    "selection-rules",
+    "parity",
+    "magic-numbers",
+    "mayer-jensen",
+    "tritium"
+  ],
+  "leanRef": "qou:QOU.Nuclear.FccGamowTellerSelection.fcc_gamow_teller_selection_package",
+  "text": "fcc-gamow-teller-selection.md",
+  "provenance": "authored"
+}

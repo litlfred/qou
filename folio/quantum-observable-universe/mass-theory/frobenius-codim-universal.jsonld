@@ -25,7 +25,7 @@
     "tqft",
     "theorem"
   ],
-  "leanRef": "qou:QOU.BraidKnot.frobenius_codim_universal",
+  "leanRef": "qou:frobenius_codim_central_trace",
   "text": "frobenius-codim-universal.md",
   "leanSource": "frobenius-codim-universal.lean",
   "provenance": "authored"

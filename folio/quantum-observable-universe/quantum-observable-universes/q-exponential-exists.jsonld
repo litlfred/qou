@@ -25,7 +25,7 @@
     "grouplike",
     "hopf-algebra"
   ],
-  "leanRef": "qou:QOU.QExponential.exists_in_shuffle_hopf",
+  "leanRef": "qou:QOU.QExponentialExists.q_exponential_exists",
   "text": "q-exponential-exists.md",
   "leanSource": "q-exponential-exists.lean",
   "provenance": "authored"

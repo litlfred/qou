@@ -6,7 +6,7 @@ export default corollary({
     "No admissible interface element realises either isospin weight: the two mechanisms compute on disjoint sets",
   lean: {
     ref: "qou:QOU.QBeta.GramSignature.interface_never_equals_isospin_weight",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: ["prop:interface-band-between-isospin-weights"],
   tags: ["impossibility", "isospin", "interface", "convention-d"],

@@ -123,6 +123,19 @@ theorem nfDemandMag_lt_of_more_neg_e_channel (c_p c_n : Fin 6 → R)
   rw [hp_max, hn_max]
   linarith
 
+/-- **Package for `prop:demand-stability` (unconditional).** Clauses 1 and 3 of the
+proposition are definitions; its result, clause 2, is `shell_closed_iff_nfDemandMag_eq_zero`
+(a normal form is shell-closed, every coefficient non-negative, iff its demand magnitude vanishes).
+The beta-decay reading is `nfDemandMag_lt_of_more_neg_e_channel`: when channels `0..4` are
+non-negative on both normal forms, the less negative `e⁻` coefficient has the smaller demand. -/
+theorem demand_stability_package :
+    (∀ c : Fin 6 → R, IsShellClosedNF c ↔ nfDemandMag c = 0) ∧
+    (∀ c_p c_n : Fin 6 → R,
+      (∀ i : Fin 6, i ≠ 5 → 0 ≤ c_p i) → (∀ i : Fin 6, i ≠ 5 → 0 ≤ c_n i) →
+      c_p 5 ≤ 0 → c_n 5 < c_p 5 → nfDemandMag c_p < nfDemandMag c_n) :=
+  ⟨shell_closed_iff_nfDemandMag_eq_zero,
+    fun c_p c_n hp hn hp5 hnp => nfDemandMag_lt_of_more_neg_e_channel c_p c_n hp hn hp5 hnp⟩
+
 /-! ## §2. Structured Context and Conditional Periodic-Table Landscape (`§3b-cond`) -/
 
 /-- Context for `prop:demand-stability` over an ordered commutative ring `R`, deriving

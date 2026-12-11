@@ -1,4 +1,4 @@
-Closing a braid adds a coevaluation (cup) below each strand and an evaluation (cap) above it.
+In [braid closure and unseen subwords](#prop:closure-unseen-subword), closing a braid adds a coevaluation (cup) below each strand and an evaluation (cap) above it.
 It adds no crossing. An observation in this framework inserts a crossing, so closure is not an observation.
 
 **Cups and caps as entangled pairs.** The coevaluation of $V$ is the maximally entangled vector
@@ -30,4 +30,4 @@ segments are closed by short paths whose contribution vanishes in the limit
 \cite{komendarczyk2008}; the closing arcs are again unseen.
 
 Which physical object the closure axis is (a :refterm[photon]{#photon} loop, a periodic direction, or nothing) is
-an interpretation and is not derived here.
+an interpretation; its derivation is pending.

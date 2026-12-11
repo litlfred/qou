@@ -22,5 +22,11 @@ export default proposition({
         "follows from chirality. Still open: why n = 5 rather than another odd " +
         "number, and the chirality sign. Bean qou-h0zz.",
     },
+    {
+      kind: "note",
+      date: "2026-12-07",
+      body:
+        "Proof's scope sentence narrowed: evenPart_odd_moment_zero needs [NoZeroSMulDivisors N K], so 'over any commutative ring' now covers items 1-3 and the f-symmetry (evenPart_vectorlike_of_even) only, and the odd-moment vanishing is stated with its no-additive-torsion hypothesis (item 4 and proof). Review sm2 (disagree).",
+    },
   ],
 });

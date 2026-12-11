@@ -168,4 +168,16 @@ theorem inversion_coeff3 :
       Sminus3, Matrix.mul_apply, Fin.sum_univ_three,
       Matrix.transpose_apply, Matrix.add_apply]
 
+/-! ## The proposition, bundled
+
+`prop:fivetwo-stokes-unimodular` states all three facts at once: both leading
+Stokes matrices are unimodular, they satisfy the inversion relation, and the
+rational `W₋₁` block has determinant `-2`. -/
+
+/-- **`prop:fivetwo-stokes-unimodular`.** `det S⁺(0) = det S⁻(0) = 1`,
+`(S⁺(0))ᵀ S⁻(0) = I`, and `det W₋₁(0) = -2` (over `ℚ`). -/
+theorem fiveTwo_stokes_unimodular :
+    Splus0.det = 1 ∧ Sminus0.det = 1 ∧ Splus0ᵀ * Sminus0 = 1 ∧ Wminus1_0.det = -2 :=
+  ⟨Splus0_det, Sminus0_det, Splus0_transpose_mul_Sminus0, Wminus1_0_det⟩
+
 end QOU.QBeta.FiveTwoStokes
