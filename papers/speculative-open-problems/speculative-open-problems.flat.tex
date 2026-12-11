@@ -303,7 +303,7 @@
 
 \title{Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}
 \author{Frederick Carl Leitner}
-\date{2026-12-11 (commit \href{https://github.com/litlfred/qou/commit/900918e31a7a63173329df6f2ee7cbc90abd3095}{\texttt{900918e31}})}
+\date{2026-12-11 (commit \href{https://github.com/litlfred/qou/commit/04f86a540bf3779d8c51d6e42109b5898165c362}{\texttt{04f86a540}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -322,7 +322,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}\\[0.8em]
 {\large Frederick Carl Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-11 (commit \href{https://github.com/litlfred/qou/commit/900918e31a7a63173329df6f2ee7cbc90abd3095}{\texttt{900918e31}})}
+{\large 2026-12-11 (commit \href{https://github.com/litlfred/qou/commit/04f86a540bf3779d8c51d6e42109b5898165c362}{\texttt{04f86a540}})}
 \end{center}
 
 \vspace{0.8em}
@@ -886,7 +886,34 @@ Let $A$ be a $q$-local system of rank $n$ (\hyperref[def:q-local-system]{$q$-loc
 Its kernel is the space of solutions of the equation $s(qz) = A(z)s(z)$, its flat sections. A gauge transformation $g$ intertwines the operators: $\nabla_{g \cdot A} \circ g =\allowbreak{} \sigma_q(g) \circ \nabla_A$, where $g$ and $\sigma_q(g)$ act by multiplication. In particular $g$ carries flat sections of $A$ to flat sections of $g \cdot A$.
 \end{definition}
 
-\phantomsection\label{rem:q-flat-connection}\section{$q$-Hecke correspondences}
+\phantomsection\label{rem:q-flat-connection}\begin{conjecture}[{Bring periods from the $S_5$ action on the quantum character variety of Bring's surface}]
+  \label{conj:bring-factorization-homology-s5-action}
+  \blockannot[drafted]{conj:bring-factorization-homology-s5-action}{}{speculative-open-problems/q-geometric-langlands/bring-factorization-homology-s5-action.md}
+  \uses{quantum-observable-universe:def:brings-surface, quantum-observable-universe:lem:brings-riemann-hurwitz}
+Let $\Sigma_4$ be Bring's surface, the genus-four Riemann surface whose group of conformal automorphisms is $S_5$. Let $\mathcal{A}$ be the ind-completion of the finite-dimensional type-one $U_q(\mathfrak{sl}_2)$-modules, with $q > 1$, so that $q$ is not a root of unity. Two facts come first.
+
+\begin{itemize}
+  \item \textbf{The action exists.} Factorization homology is functorial for diffeomorphisms \cite{ben-zvi-brochier-jordan2018-integrating, ben-zvi-brochier-jordan2018-character-varieties}. An automorphism of finite order of a hyperbolic surface is not isotopic to the identity, so $S_5$ embeds in the mapping class group of $\Sigma_4$. It therefore acts on the category $\int_{\Sigma_4} \mathcal{A}$ by linear autoequivalences, and on the algebra $A_{\Sigma_4} =\allowbreak{} \mathrm{End}(\mathrm{Dist}_{\Sigma_4})$ of endomorphisms of its distinguished object (the quantum character variety) by algebra automorphisms. These are not braided autoequivalences: the integral over a closed surface has no disks left to braid.
+  \item \textbf{It permutes no handles.} The quotient $\Sigma_4/S_5$ is a sphere (the Riemann–Hurwitz count). Hence $H_1(\Sigma_4; \mathbb{Q})^{S_5} =\allowbreak{} H_1(\Sigma_4/S_5; \mathbb{Q}) =\allowbreak{} 0$. A permutation action on the eight handle generators of a gluing pattern would induce a permutation representation on $H_1$, and every permutation representation has a nonzero invariant vector. So no gluing pattern carries the $S_5$ action as a permutation of its handles: the action exists, but it is not visible on a presentation.
+\end{itemize}
+
+\textbf{Conjecture.} Let $c \in S_5$ be a $5$-cycle and $\zeta_5 = e^{2\pi i/5}$. There is a linear functional $\omega \colon A_{\Sigma_4} \to\allowbreak{} \mathbb{C}(q)$ with the following three properties.
+
+\begin{enumerate}
+  \item It is invariant under $S_5$.
+  \item It is built from the categorical data alone, with no choice of handlebody filling.
+  \item For every simple closed curve $\gamma$ with Wilson loop $W_\gamma \in A_{\Sigma_4}$, the twisted averages
+\end{enumerate}
+
+\[
+T_k(\gamma) \;=\; \sum_{j=0}^{4} \zeta_5^{-jk}\, \omega\bigl(c^{j} \cdot W_\gamma\bigr), \qquad k \in \mathbb{Z}/5,
+\]
+have classical limits $q \to 1$ whose ratios are the $\zeta_5$ period ratios of Bring's surface.
+
+\textbf{What is not known.} No functional with these properties is known. The obvious states, from a handlebody bounding $\Sigma_4$, break the $S_5$ symmetry. Any candidate $\omega$ must be named before anything is computed. Choosing among several candidates by comparing their $T_k$ with a target ratio would be a fit, not a test.
+\end{conjecture}
+
+\section{$q$-Hecke correspondences}
 \label{sec:q-hecke-correspondences}
 \sectionannot{sec:q-hecke-correspondences}
 \phantomsection\label{sec:q-hecke-correspondences-intro}
@@ -1958,7 +1985,7 @@ What the tower does prove is the approach to the volume. The figure-eight comple
 
 This chapter separates the two requirements any transcendence argument through the period conjecture must meet, of which the tower proves the first, from the unconditional route through integer linear forms, which the tower does not yet reach.
 
-\phantomsection\label{rem:vol41-weight-two-requirements}\phantomsection\label{rem:vol41-linear-form-gap}\phantomsection\label{rem:vol41-function-field-analogue}\phantomsection\label{rem:vol41-qdifference-hypertranscendence-note}\phantomsection\label{rem:vol41-circle-tetrahedron-ladder}\phantomsection\label{rem:vol41-relations-ladder}\phantomsection\label{rem:vol41-horn-and-complex-volume}%
+\phantomsection\label{rem:vol41-weight-two-requirements}\phantomsection\label{rem:vol41-perturbative-tower-no-transcendence}\phantomsection\label{rem:vol41-linear-form-gap}\phantomsection\label{rem:vol41-function-field-analogue}\phantomsection\label{rem:vol41-qdifference-hypertranscendence-note}\phantomsection\label{rem:vol41-circle-tetrahedron-ladder}\phantomsection\label{rem:vol41-relations-ladder}\phantomsection\label{rem:vol41-horn-and-complex-volume}%
  \clearpage
 \chapter{Cross-Problem Speculative Tables and Analogies}
 \label{chap:cross-problem-unification}
@@ -2097,6 +2124,16 @@ Vijay Balasubramanian, Jackson~R. Fliss, Robert~G. Leigh, and Onkar Parrikar.
 \newblock {Multi-Boundary Entanglement in Chern-Simons Theory and Link
   Invariants}.
 \newblock {\em Journal of High Energy Physics}, 2017(04):061, 2017.
+
+\bibitem{ben-zvi-brochier-jordan2018-integrating}
+David Ben-Zvi, Adrien Brochier, and David Jordan.
+\newblock {Integrating quantum groups over surfaces}.
+\newblock {\em Journal of Topology}, 11:874--917, 2018.
+
+\bibitem{ben-zvi-brochier-jordan2018-character-varieties}
+David Ben-Zvi, Adrien Brochier, and David Jordan.
+\newblock {Quantum character varieties and braided module categories}.
+\newblock {\em Selecta Mathematica, New Series}, 24:4711--4748, 2018.
 
 \bibitem{bloch2000}
 Spencer~J. Bloch.

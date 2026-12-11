@@ -337,7 +337,7 @@
 
 \title{The Mechanics and Elements of Quantum Observable Universes}
 \author{Frederick Carl Leitner}
-\date{2026-12-11 (commit \href{https://github.com/litlfred/qou/commit/900918e31a7a63173329df6f2ee7cbc90abd3095}{\texttt{900918e31}})}
+\date{2026-12-11 (commit \href{https://github.com/litlfred/qou/commit/04f86a540bf3779d8c51d6e42109b5898165c362}{\texttt{04f86a540}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -356,7 +356,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics and Elements of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Carl Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-11 (commit \href{https://github.com/litlfred/qou/commit/900918e31a7a63173329df6f2ee7cbc90abd3095}{\texttt{900918e31}})}
+{\large 2026-12-11 (commit \href{https://github.com/litlfred/qou/commit/04f86a540bf3779d8c51d6e42109b5898165c362}{\texttt{04f86a540}})}
 \end{center}
 
 \vspace{0.8em}
@@ -2271,7 +2271,69 @@ Both Markov moves say what can be pulled around a closed loop, so both reduce to
 \emph{No crossing.} This is multiplicativity, $\operatorname{tr}(\beta \otimes \mathrm{id}_V) =\allowbreak{} \operatorname{tr}(\beta)\operatorname{tr}(\mathrm{id}_V)$.
 \end{proof}
 
-\phantomsection\label{rem:markov-curl-twist}\section{The Quantum Universe}
+\phantomsection\label{rem:markov-curl-twist}\phantomsection\label{ex:universal-temperley-lieb-vacuum-ring}\begin{proposition}[{The loop of a rank-two self-duality: rescaling invariance and the snake sign}]
+  \label{prop:self-dual-loop-sign}
+  \blockannot[compiled]{prop:self-dual-loop-sign}{QOU.PreTranscription.T2SelfDualLoopSign.self_dual_loop_sign}{quantum-observable-universe/quantum-universes/self-dual-loop-sign.md}
+  \uses{def:snake-identity, def:categorical-trace, ex:universal-temperley-lieb-vacuum-ring}
+Let $S$ be a commutative ring and let $V$ have basis $e_0, e_1$. Consider a self-duality of $V$ whose cup is off the diagonal, $\cup =\allowbreak{} a\, e_0 \otimes e_1 +\allowbreak{} b\, e_1 \otimes e_0$ with $a, b \in S^{\times}$, and whose cap $\cap(e_i \otimes e_j) = c_{ij}$ satisfies the \hyperref[def:snake-identity]{snake identity} with sign $\nu$: $(\cap \otimes \mathrm{id})(\mathrm{id} \otimes \cup) =\allowbreak{} \nu \cdot \mathrm{id}_V$. Then:
+
+\begin{enumerate}
+  \item the cap is forced by the cup: $c_{00} = c_{11} = 0$, $c_{01} = \nu b^{-1}$, $c_{10} = \nu a^{-1}$, and the loop is $d =\allowbreak{} \cap \circ \cup =\allowbreak{} \nu\,(a b^{-1} +\allowbreak{} b a^{-1})$;
+  \item rescaling the cup by a unit, $\cup' = u \cup$, forces $\cap' = u^{-1} \cap$ and leaves the loop unchanged;
+  \item for $a = A$, $b = -A^{-1}$,
+\end{enumerate}
+
+\[
+  d = -\nu\,(A^{2} + A^{-2}).
+\]
+
+A symplectic snake, $\nu = -1$, gives $d = A^2 + A^{-2}$; the isotopy-invariant convention $\nu = 1$ gives Kauffman's loop $-A^2 - A^{-2}$ \cite{kauffman-lins1994}. The sign is part of the chosen duality data, not forced by $V$.
+\end{proposition}
+
+\begin{proof}[{Proof of the self-dual loop sign}]
+  \label{prf:self-dual-loop-sign}
+  \blockannot[drafted]{prf:self-dual-loop-sign}{}{quantum-observable-universe/quantum-universes/self-dual-loop-sign-proof.md}
+  \uses{prop:self-dual-loop-sign}
+Written in the basis, the snake identity says that the matrix of the cap times the matrix of the cup is $\nu$ times the identity. Because the cup is off the diagonal, each of the four entries of this product involves a single term: $c_{01} b = \nu$, $c_{00} a = 0$, $c_{11} b = 0$, $c_{10} a = \nu$. Multiplying by the inverses of $a$ and $b$ (units, so nothing is divided) solves for the cap, and the loop is the full contraction $c_{01} a +\allowbreak{} c_{10} b =\allowbreak{} \nu (a b^{-1} +\allowbreak{} b a^{-1})$.
+
+Rescaling the cup by a unit $u$ replaces $a, b$ by $ua, ub$; the same computation gives the cap entries $u^{-1} c_{ij}$, and in the loop the factors $u$ and $u^{-1}$ cancel. So the loop is a property of the line spanned by the cup, which is the rank-one statement: a duality is determined up to this rescaling, and the loop does not see the rescaling.
+
+For $a = A$ and $b = -A^{-1}$ the inverses are $A^{-1}$ and $-A$, and $\nu (A \cdot (-A) +\allowbreak{} (-A^{-1}) \cdot A^{-1}) =\allowbreak{} -\nu (A^2 +\allowbreak{} A^{-2})$.
+\end{proof}
+
+\begin{proposition}[{The full twist on three strands acts by twists}]
+  \label{prop:full-twist-twists}
+  \blockannot[compiled]{prop:full-twist-twists}{QOU.PreTranscription.T0FullTwist.full_twist_on_hom}{quantum-observable-universe/quantum-universes/full-twist-twists.md}
+  \uses{thm:markov-moves-trace-identities, rem:markov-curl-twist}
+Let $\mathbf{C}$ be a braided monoidal category with a \emph{twist}: a natural automorphism $\theta$ of the identity functor (not a monoidal one) satisfying the balancing axiom $\theta_{X \otimes Y} =\allowbreak{} c_{Y,X} \circ c_{X,Y} \circ (\theta_X \otimes \theta_Y)$. For objects $A, B, C$ let $R_{A,B,C} =\allowbreak{} c_{A, B \otimes C} \circ \alpha_{A,B,C} \colon (A \otimes B) \otimes C \to\allowbreak{} (B \otimes C) \otimes A$ move the first strand past the other two. Then the composite of three such moves, the positive full twist $\Delta^2 = (\sigma_1\sigma_2)^3$, is
+
+\[
+  R_{C,A,B} \circ R_{B,C,A} \circ R_{A,B,C}
+  \;=\; \theta_{(A \otimes B) \otimes C} \circ \bigl((\theta_A^{-1} \otimes \theta_B^{-1}) \otimes \theta_C^{-1}\bigr),
+\]
+and for every morphism $f \colon (A \otimes B) \otimes C \to\allowbreak{} D$,
+
+\[
+  f \circ \Delta^2 \;=\; \theta_D \circ f \circ \bigl((\theta_A^{-1} \otimes \theta_B^{-1}) \otimes \theta_C^{-1}\bigr).
+\]
+
+In particular, when $\theta$ acts on $A, B, C, D$ by closed diagrams, the full twist acts on $\mathrm{Hom}((A \otimes B) \otimes C, D)$ by the single scalar $\theta_D\,\theta_A^{-1}\theta_B^{-1}\theta_C^{-1}$ \cite{turaev1994, bakalovkirillov2001}.
+\end{proposition}
+
+\begin{proof}[{Proof that the full twist acts by twists}]
+  \label{prf:full-twist-twists}
+  \blockannot[drafted]{prf:full-twist-twists}{}{quantum-observable-universe/quantum-universes/full-twist-twists-proof.md}
+  \uses{prop:full-twist-twists}
+The argument has a braid part and a twist part.
+
+\emph{Braid part.} Expanding each move $R$ with the hexagon axiom writes it as two adjacent crossings. After the associators that meet their inverses cancel, both the three-move composite and the composite "monodromy of $A$ with $B$, then monodromy of $A \otimes B$ with $C$" begin with the same crossing of $A$ and $B$. What remains on each side is one of the two ways of passing three strands through each other, and the two are equal by the Yang–Baxter equation. So $\Delta^2$ equals the monodromy $c_{C, A \otimes B}\, c_{A \otimes B, C}$ applied after $(c_{B,A} c_{A,B}) \otimes \mathrm{id}_C$.
+
+\emph{Twist part.} The balancing axiom says the twist of a tensor product is the product of twists followed by a monodromy. Applied to $(A \otimes B) \otimes C$ and then to $A \otimes B$, it writes $\theta_{(A\otimes B)\otimes C}$ as $(\theta_A \otimes \theta_B) \otimes \theta_C$ followed by exactly the two monodromies of the braid part. Precomposing with the inverse twists cancels the first factor, which gives the first formula.
+
+\emph{Action on morphisms.} Naturality of $\theta$ at $f$ is $f \circ \theta_{(A\otimes B)\otimes C} =\allowbreak{} \theta_D \circ f$; substituting into $f \circ \Delta^2$ gives the second formula.
+\end{proof}
+
+\section{The Quantum Universe}
 \label{sec:quantum-universe}
 \sectionannot{sec:quantum-universe}
 \phantomsection\label{sec:quantum-universe-intro}
@@ -2378,7 +2440,7 @@ Rigidity and inner-product structures are not required here. Duals for arbitrary
 \textbf{On the counting ring.} A model $(\mathbf{C}, A, \tau)$ requires of $R$ only that it be a commutative ring, with no field assumption and no distinguished parameter carried as primitive data. Along any ring homomorphism $\varphi \colon R \to S$, scalar extension defines specialization morphisms $(R, \tau) \to (S, \tau')$ between models.
 \end{definition}
 
-\begin{proposition}[{Existence of quantum universes}]
+\phantomsection\label{rem:trace-monoid-braid-words}\begin{proposition}[{Existence of quantum universes}]
   \label{prop:quantum-universe-exists}
   \blockannot[compiled]{prop:quantum-universe-exists}{QOU.QuantumUniverse.exists_instance}{quantum-observable-universe/quantum-universes/quantum-universe-exists.md}
   \uses{def:quantum-universe, ex:rigid-monoidal-vect}
@@ -4641,7 +4703,38 @@ The recurrence follows from the Clebsch–Gordan rule for any rank that is invar
 Given N46 the fibre has rank two (\hyperref[prop:transcription-fibre-rank-two]{rank two}). \hyperref[conj:fibre-rank-naturality]{Fibre-rank naturality} is an equivalent reading of the same fact at the classical point; N46 replaces it as the stated hypothesis.
 \end{conjecture}
 
-\phantomsection\label{rem:q-generic-ground-ring}\begin{proposition}[{Bożejko–Speicher $q$-Gaussian obstruction at the aether $q_0 > 1$}]
+\phantomsection\label{rem:q-generic-ground-ring}\begin{proposition}[{Lifting a loop value to a parameter, and the branch points}]
+  \label{prop:loop-parameter-lift}
+  \blockannot[compiled]{prop:loop-parameter-lift}{QOU.PreTranscription.T2LoopParameterLift.loop_parameter_lift}{quantum-observable-universe/quantum-observable-universes/loop-parameter-lift.md}
+  \uses{def:categorical-trace, def:aether-parameter, rem:q-generic-ground-ring}
+Let $S$ be a commutative ring and let $d, q \in S$ satisfy $q^2 + d\,q + 1 = 0$, so that $q$ is a parameter whose loop value is $d = -(q + q^{-1})$ (a \hyperref[def:categorical-trace]{categorical dimension} read in $S$). Then:
+
+\begin{enumerate}
+  \item $q$ is a unit, with $q^{-1} = -(q + d)$;
+  \item $(2q + d)^2 = d^2 - 4$;
+  \item if $d^2 - 4$ is a unit, then for every first-order variation $d + \delta\varepsilon$ of the loop value in the dual numbers $S[\varepsilon]/(\varepsilon^2)$ there is exactly one $\eta \in S$ such that $q + \eta\varepsilon$ is a root of $t^2 +\allowbreak{} (d +\allowbreak{} \delta\varepsilon)\,t +\allowbreak{} 1$;
+  \item if $2q + d = 0$, a branch point such as $q = 1$, $d = -2$, then $t^2 +\allowbreak{} (d +\allowbreak{} \delta\varepsilon)\,t +\allowbreak{} 1$ has a root of the form $q + \eta\varepsilon$ only when $\delta = 0$.
+\end{enumerate}
+
+So a family of loop values $d(x)$ determines a family of \hyperref[def:aether-parameter]{aether parameters} $q(x)$ to first order, uniquely, wherever $d^2 - 4$ is invertible. Through a branch point $d = \pm 2$ (where $q = q^{-1}$) a non-constant $d(x)$ cannot be followed by a differentiable root. The two roots $q$ and $q^{-1}$ meet there, and the choice between them can switch.
+\end{proposition}
+
+\begin{proof}[{Proof of the loop-parameter lift}]
+  \label{prf:loop-parameter-lift}
+  \blockannot[drafted]{prf:loop-parameter-lift}{}{quantum-observable-universe/quantum-observable-universes/loop-parameter-lift-proof.md}
+  \uses{prop:loop-parameter-lift}
+Everything comes from the quadratic $f(t) = t^2 + d\,t + 1$ and its derivative $f'(t) = 2t + d$ at the root $q$.
+
+\emph{Unit.} The equation says $q(q + d) = -1$, so $-(q + d)$ is an inverse of $q$. Hence $d = -q - q^{-1}$.
+
+\emph{Derivative and discriminant.} Expanding, $(2q +\allowbreak{} d)^2 =\allowbreak{} 4(q^2 +\allowbreak{} dq) +\allowbreak{} d^2 =\allowbreak{} -4 +\allowbreak{} d^2$. The derivative at the root squares to the discriminant, so it is a unit exactly when $d^2 - 4$ is.
+
+\emph{First-order lift.} In the dual numbers $\varepsilon^2 = 0$, so $(q +\allowbreak{} \eta\varepsilon)^2 +\allowbreak{} (d +\allowbreak{} \delta\varepsilon)(q +\allowbreak{} \eta\varepsilon) +\allowbreak{} 1$ has constant term $f(q) = 0$ and $\varepsilon$-coefficient $(2q + d)\eta + q\delta$. This is Newton's method in one step: $q + \eta\varepsilon$ is a root exactly when $(2q + d)\eta = -q\delta$. If $2q + d$ is a unit, this linear equation has the single solution $\eta = -q\delta\,(2q + d)^{-1}$.
+
+\emph{Branch point.} If $2q + d = 0$ the equation becomes $q\delta = 0$, and $q$ is a unit, so $\delta = 0$. No ring division is used anywhere; the only inverse taken is that of the unit $2q + d$, given as a hypothesis.
+\end{proof}
+
+\begin{proposition}[{Bożejko–Speicher $q$-Gaussian obstruction at the aether $q_0 > 1$}]
   \label{prop:q-gaussian-obstruction-at-q0}
   \blockannot[compiled]{prop:q-gaussian-obstruction-at-q0}{QOU.MassTheory.qGaussianObstructionAtQ0}{quantum-observable-universe/quantum-observable-universes/q-gaussian-obstruction-at-q0.md}
 \emph{At the \refterm{aether-parameter}{aether parameter} $q_0 \approx 1.10998 > 1$, the Bożejko-Speicher non-commutative $q$-Gaussian (the $q$-Fock-space construction) does not exist. The sequence of even moments}
@@ -7063,7 +7156,7 @@ and the first-order term $[w_1, w_2]$ is the $q$-curvature of the two-observer p
 The direction $w_p$ is a vector in the probe space, not a choice between a forward crossing $\sigma_i$ and a backward crossing $\sigma_i^{-1}$. The first-order data are taken in $h\,W$ rather than in the $1$-jet space $\mathfrak{m}_p/\mathfrak{m}_p^2$ because that space is zero at any character of a semisimple Hecke fibre: $(\sigma -\allowbreak{} q)^2 =\allowbreak{} -(q +\allowbreak{} q^{-1})(\sigma -\allowbreak{} q)$, so $\sigma - q \in \mathfrak{m}_p^2$ whenever $q + q^{-1}$ is invertible.
 \end{definition}
 
-\phantomsection\label{rem:observation-photon-probe}\begin{proposition}[{Observation increases quantum energy and deforms the action}]
+\phantomsection\label{rem:observation-photon-probe}\phantomsection\label{rem:observation-closure-reading}\begin{proposition}[{Observation increases quantum energy and deforms the action}]
   \label{prop:observation-energy}
   \blockannot[compiled]{prop:observation-energy}{QOU.QuantumObservableUniverse.observation_energy}{quantum-observable-universe/quantum-observable-universes/observation-energy.md}
   \uses{def:observation, def:quantum-planck-constant, def:categorical-action}
@@ -26129,7 +26222,7 @@ Orthogonality of the splitting with respect to the Frobenius norm would add squa
 \textbf{Proof.} Drinfeld proved the statement for formal $\lambda$ through quasi-Hopf algebras and the associator \cite{drinfeld1990}; Kohno proved it for $\mathfrak{sl}_2$ at generic $\lambda$ by comparing the monodromy with the $R$-matrix representation \cite{kohno1987}. An account is in \cite{kassel1995}. $\square$
 \end{proposition}
 
-\begin{proposition}[{Categorical mass as Markov trace}]
+\phantomsection\label{rem:pentagon-pachner-moebius}\phantomsection\label{rem:tetrahedral-net-symmetry}\begin{proposition}[{Categorical mass as Markov trace}]
   \label{prop:categorical-mass-markov}
   \blockannot[compiled]{prop:categorical-mass-markov}{QOU.SchurWeyl.CategoricalMassMarkovStatement.categorical_mass_markov}{quantum-observable-universe/mass-endomorphism/categorical-mass-markov.md}
 The categorical mass descends to the Iwahori–Hecke algebra. Single-level categorical mass is defined as the absolute value of the Markov trace.
@@ -61241,7 +61334,48 @@ For Item 3, inducting on $n_r$ along row $r$ via $[n +\allowbreak{} 1]_q\,[n +\a
 For Item 4, direct coordinate expansion verifies $\partial_1(\partial_2 f) = 0$ on $\partial\Delta^3$. Solving the linear homogeneous equations $\partial_1(e_{01}) =\allowbreak{} (-e_{01}, e_{01}) =\allowbreak{} 0$ on $K_2$ gives $e_{01} = 0$; $\partial_1(c_{01}, c_{02}, c_{12}) =\allowbreak{} 0$ on $\partial\Delta^2$ expresses $c_{02} = -c_{01}$ and $c_{12} = c_{01}$; $\partial_1 c = 0$ on $K_4$ expresses $(c_0, c_1, c_2) =\allowbreak{} (c_3 +\allowbreak{} c_4, -c_3 +\allowbreak{} c_5, -c_4 -\allowbreak{} c_5)$ freely in terms of $(c_3, c_4, c_5) \in R^3$; and $\partial_2 f = 0$ on $\partial\Delta^3$ forces $(f_0, f_1, f_2, f_3) =\allowbreak{} (f_0, -f_0, f_0, -f_0)$. Evaluating $\binom{A}{2}$ and $\binom{A - 1}{2}$ at $A \in \{2, 3, 4\}$ gives $(1, 0, 0)$, $(3, 1, 0)$, and $(6, 3, 1)$, and substituting $(\varepsilon_{\mathrm{edge}}, \varepsilon_{\mathrm{loop}}, \varepsilon_{\mathrm{cav}}) =\allowbreak{} (B_2, B_3 -\allowbreak{} 3 B_2, B_4 -\allowbreak{} 3 B_3 +\allowbreak{} 3 B_2)$ recovers $(B_2, B_3, B_4)$ identically in $R$.
 \end{proof}
 
-\phantomsection\label{rem:jucys-murphy-four-row-wigner-cusp-benchmark}\begin{proposition}[{Pre-fibre Otsuka monopole tensor spin-saturation cancellation, $2 \times 2$ doublet matrix factorisation, and cleared Wigner $T = 0$ quasideuteron pair decomposition across $A = 17\dots 56$}]
+\phantomsection\label{rem:jucys-murphy-four-row-wigner-cusp-benchmark}\begin{proposition}[{The full twist pins the $U_q(\mathfrak{su}_4)$ Casimir of a Young shape}]
+  \label{prop:uqsu4-casimir-from-full-twist}
+  \blockannot[compiled]{prop:uqsu4-casimir-from-full-twist}{QOU.Nuclear.UqSU4CasimirFromFullTwist.uqSU4_casimir_from_full_twist}{quantum-observable-universe/nuclear-interactions/uqsu4-casimir-from-full-twist.md}
+  \uses{prop:alpha-shift-torus-knot, prop:hoefsmit-seminormal-form, prop:jucys-murphy-four-row-wigner-cusp}
+Let $R$ be a commutative ring and $q \in R^\times$ a unit. For a Young diagram $\lambda$ write $\vert \lambda\vert $ for its number of boxes, $c(\lambda) =\allowbreak{} \sum_{(i,j) \in \lambda} (j -\allowbreak{} i)$ for its content sum, and
+
+\[
+  C(\lambda) = \langle \lambda, \lambda + 2\rho \rangle_{\mathfrak{gl}_4} = 4\,|\lambda| + 2\,c(\lambda)
+\]
+for the classical $\mathfrak{gl}_4$ Casimir eigenvalue of the shape. The unit $q^{2c(\lambda)}$ is the eigenvalue of the full twist on the block of $\lambda$: over a field of characteristic zero, with $q$ not a root of unity, the full twist $\Delta^2$ of the braid group $B_n$ acts on the seminormal module of every $\lambda \vdash n$ (these modules are the Wedderburn blocks of the Hecke algebra $H_n(q)$) by the scalar $q^{2c(\lambda)}$, and by no other power of $q$ (see \hyperref[prop:alpha-shift-torus-knot]{the torus-knot full-twist bound} and the proof below) [@ram1997].
+
+Call a function $C' \colon \{\text{Young diagrams}\} \to\allowbreak{} \mathbb{Z}$ a \emph{full-twist Casimir} if $q^{C'(\lambda) - 4\vert \lambda\vert } =\allowbreak{} q^{2c(\lambda)}$ for every Young diagram $\lambda$ with at most four rows: the Casimir, shifted by $4\vert \lambda\vert $, is the exponent of the full-twist eigenvalue.
+
+\begin{enumerate}
+  \item \emph{The classical Casimir $C$ is a full-twist Casimir.}
+  \item \emph{If no positive power of $q$ equals $1$, it is the only one: every full-twist Casimir $C'$ satisfies $C'(\lambda) = C(\lambda)$ for every diagram with at most four rows. In particular, $C + k$ is not a full-twist Casimir for any integer $k \ne 0$.}
+  \item \emph{On diagrams with the same number of boxes, $C(\lambda) -\allowbreak{} C(\mu) =\allowbreak{} 2\,(c(\lambda) -\allowbreak{} c(\mu))$.}
+\end{enumerate}
+
+Item 3 is the content form that the Wigner supermultiplet energy takes [@wigner1937]. Item 3 alone does not fix the Casimir: every function $2c(\lambda) +\allowbreak{} f(\vert \lambda\vert )$ satisfies it. Items 1 and 2 fix it by the full twist's eigenvalue.
+
+In a ribbon category the full twist on $V^{\otimes n}$ acts on the $\lambda$-isotypic part by $\theta_\lambda\,\theta_V^{-n}$. For $U_q(\mathfrak{gl}_4)$ the ribbon element acts on the irreducible of highest weight $\lambda$ by $q^{\langle\lambda,\lambda+2\rho\rangle}$, and $\langle\varepsilon_1, \varepsilon_1 +\allowbreak{} 2\rho\rangle =\allowbreak{} 4$ [@drinfeld1990; @reshetikhin-turaev1990]. Through Jimbo's Schur–Weyl duality between $U_q(\mathfrak{gl}_4)$ and $H_n(q)$ on $V^{\otimes n}$, $V = K^4$ [@jimbo1986], the Hecke full twist is the ribbon full twist, and $q^{C(\lambda) - 4n} =\allowbreak{} q^{2c(\lambda)}$ is the Hecke-side eigenvalue. This paper cites that identification and does not prove it. It proves items 1–3 and the full-twist eigenvalue.
+\end{proposition}
+
+\begin{proof}[{The full twist is the product of the Jucys--Murphy elements, which the seminormal form diagonalises}]
+  \label{prf:uqsu4-casimir-from-full-twist}
+  \blockannot[compiled]{prf:uqsu4-casimir-from-full-twist}{QOU.Nuclear.UqSU4CasimirFromFullTwist.uqSU4_casimir_from_full_twist}{quantum-observable-universe/nuclear-interactions/uqsu4-casimir-from-full-twist-proof.md}
+  \uses{prop:uqsu4-casimir-from-full-twist}
+The proof has two halves. The first computes the full twist's eigenvalue on each block. The second reads the Casimir off that eigenvalue and shows that it can be read in only one way.
+
+\emph{The full twist as a product.} Write $\delta_k =\allowbreak{} \sigma_0\sigma_1\cdots\sigma_{k-1}$ for the ascending run, so that $\Delta^2 = \delta_{n-1}^{\,n}$, and let $L_0 = 1$, $L_{k+1} = \sigma_k L_k \sigma_k$ be the multiplicative Jucys–Murphy elements. Unwinding the recursion, $L_k$ is the word $\sigma_{k-1}\cdots\sigma_0 \cdot \sigma_0\cdots\sigma_{k-1}$, a descending run followed by $\delta_k$. One braid move, $\sigma_{m+1}\sigma_m\sigma_{m+1} =\allowbreak{} \sigma_m\sigma_{m+1}\sigma_m$, lets a descending run pass through $\delta_m$. An induction on $n$ built on that move gives $L_0 L_1 \cdots L_{n-1} =\allowbreak{} \delta_{n-1}^{\,n}$. Only the braid and far-commutation relations enter, not the quadratic Hecke relation.
+
+\emph{The eigenvalue on a block.} On the seminormal module of $\lambda \vdash n$, whose basis is indexed by standard tableaux $T$, each $L_k$ is diagonal: it multiplies the basis vector of $T$ by $q^{2\,\mathrm{ct}}$, where $\mathrm{ct}$ is the content of the box of $T$ that holds $k+1$ [@ram1997]. The product $L_0 \cdots L_{n-1}$ is therefore diagonal with entry $q^{2\sum_k \mathrm{ct}_T(k+1)}$. As $k$ runs from $0$ to $n-1$, the box holding $k+1$ visits every box of $\lambda$ exactly once, whatever $T$ is. So every entry is $q^{2c(\lambda)}$, and the full twist is that scalar. If the full twist were also the scalar $q^a$, comparing one diagonal entry would give $q^a = q^{2c(\lambda)}$. There is such an entry, because every diagram has at least one standard tableau. Then $q^{a - 2c(\lambda)} = 1$, and since $q$ is not a root of unity, $a = 2c(\lambda)$.
+
+\emph{Reading the Casimir off the eigenvalue.} Because $\vert \lambda\vert $ is the number of boxes, $C(\lambda) -\allowbreak{} 4\vert \lambda\vert =\allowbreak{} 2c(\lambda)$ term by term. So $q^{C(\lambda) - 4\vert \lambda\vert } =\allowbreak{} q^{2c(\lambda)}$, and $C$ is a full-twist Casimir (item 1). Now suppose $C'$ is another one. On a diagram with at most four rows, $q^{C'(\lambda) - 4\vert \lambda\vert }$ and $q^{C(\lambda) - 4\vert \lambda\vert }$ both equal $q^{2c(\lambda)}$. In the group of units this gives $q^{C'(\lambda) - C(\lambda)} = 1$. If the exponent were a nonzero integer $m$, then $q^{\vert m\vert } = 1$, against the assumption that no positive power of $q$ is $1$. So $C'(\lambda) = C(\lambda)$ (item 2). For $C + k$ with $k \ne 0$, the exponent is $k$, and this fails already on the empty diagram.
+
+\emph{The difference law.} When $\vert \lambda\vert =\allowbreak{} \vert \mu\vert$, the size terms $4\vert \lambda\vert $ and $4\vert \mu\vert $ cancel in $C(\lambda) - C(\mu)$, which leaves twice the difference of the content sums (item 3).
+
+The content of the proposition is in item 2. The difference law of item 3 holds for every function $2c(\lambda) +\allowbreak{} f(\vert \lambda\vert )$ at every $q$. Fixing the Casimir by the full twist's eigenvalue leaves exactly one admissible function, the classical $\langle \lambda, \lambda +\allowbreak{} 2\rho \rangle$. The operator half is over a field, because the seminormal matrices divide by $q$-integers. The Casimir half needs only a commutative ring with $q$ a unit.
+\end{proof}
+
+\begin{proposition}[{Pre-fibre Otsuka monopole tensor spin-saturation cancellation, $2 \times 2$ doublet matrix factorisation, and cleared Wigner $T = 0$ quasideuteron pair decomposition across $A = 17\dots 56$}]
   \label{prop:otsuka-monopole-tensor-iron-peak}
   \blockannot[compiled]{prop:otsuka-monopole-tensor-iron-peak}{QOU.Nuclear.OtsukaMonopoleTensor.otsuka_monopole_tensor_iron_peak_package}{quantum-observable-universe/nuclear-interactions/otsuka-monopole-tensor-iron-peak.md}
   \uses{conj:wigner-su4-from-spin-isospin, prop:kashiwara-crystal-a3-d3-and-watson-fcc-coulomb, prop:jucys-murphy-four-row-wigner-cusp}
@@ -78047,7 +78181,27 @@ By (a) the level offset of the pressure is a choice of normalisation in the towe
 \textbf{Remark (corner count on the Young lattice).} On the Young lattice, $\deg^{\uparrow}(\lambda) -\allowbreak{} \deg^{\downarrow}(\lambda) =\allowbreak{} 1$ for $\lambda \neq \emptyset$. On the truncation to diagrams with at most $N$ rows the difference is $1$ unless $\lambda$ has $N$ rows, where it is $0$, and $1 \leq\allowbreak{} \deg^{\uparrow}(\lambda) \leq\allowbreak{} N$. For $N = 2$, $\deg^{\uparrow}(\lambda) = 1$ exactly when the two rows are equal, which happens only at even $n$. The reason is elementary: along the rim of a Young diagram, addable and removable corners alternate and begin and end with an addable one. Bounding the rows by $N$ removes the addable corner in row $N+1$ when there are $N$ rows, and at most one addable corner lies in each of the rows $1, \dots, N$. For $N = 2$, a diagram $(\lambda_1, \lambda_2)$ has the single addable corner of row $1$ exactly when $\lambda_1 = \lambda_2$, which forces $n = 2\lambda_1$ to be even.
 \end{proposition}
 
-\begin{proposition}[{Relational quantum-pressure gradient and the reduced Burau chiral transfer matrix}]
+\begin{lemma}[{Group-like elements carry no quantum stress}]
+  \label{lem:group-like-quantum-stress}
+  \blockannot[compiled]{lem:group-like-quantum-stress}{Coalgebra.quantumStress_of_comul_eq}{quantum-observable-universe/fluid-dynamics/group-like-quantum-stress.md}
+  \uses{prop:discrete-quantum-pressure}
+Let $H$ be a bialgebra over a commutative ring $R$, not necessarily commutative, with comultiplication $\Delta$, and let $\xi \colon H \to R$ be $R$-linear. Put $\partial_\xi =\allowbreak{} (\mathrm{id} \otimes \xi) \circ \Delta \colon H \to\allowbreak{} H$. If $\rho \in H$ is group-like, $\Delta \rho = \rho \otimes \rho$, then $\partial_\xi \rho = \xi(\rho)\,\rho$, $\partial_\xi^2 \rho =\allowbreak{} \xi(\rho)^2 \rho$, and the division-free stress vanishes:
+
+\[
+  (\partial_\xi \rho)^2 - \rho\,\partial_\xi^2 \rho \;=\; 0 .
+\]
+
+The same holds for every multiple $r\rho$, $r \in R$. The converse fails: $r\rho$ with $r \neq 1$, and $0$, have zero stress and are not group-like. This is the Hopf-algebraic form of the fact that exponentials carry no \hyperref[prop:discrete-quantum-pressure]{quantum pressure}. When $\xi$ is an infinitesimal character, $\xi(ab) =\allowbreak{} \xi(a)\varepsilon(b) +\allowbreak{} \varepsilon(a)\xi(b)$, the map $\partial_\xi$ is a derivation; the vanishing above does not use this.
+\end{lemma}
+
+\begin{proof}[{Proof that group-likes carry no quantum stress}]
+  \label{prf:group-like-quantum-stress}
+  \blockannot[drafted]{prf:group-like-quantum-stress}{}{quantum-observable-universe/fluid-dynamics/group-like-quantum-stress-proof.md}
+  \uses{lem:group-like-quantum-stress}
+A group-like element is an eigenvector of every right convolution: applying $\mathrm{id} \otimes \xi$ to $\rho \otimes \rho$ gives $\rho \otimes \xi(\rho)$, which is $\xi(\rho)\rho$ under $H \otimes R \cong H$. Applying $\partial_\xi$ again multiplies by the same scalar, because $\partial_\xi$ is $R$-linear. The stress is then $(\xi(\rho)\rho)^2 -\allowbreak{} \rho\,\xi(\rho)^2\rho$. The scalar $\xi(\rho)$ lies in $R$, which acts centrally on the algebra $H$, so both terms equal $\xi(\rho)^2 \rho^2$ and cancel; commutativity of $H$ is never used. For $r\rho$ every term acquires the factor $r^2$.
+\end{proof}
+
+\phantomsection\label{rem:tower-quantum-pressure-pointer}\begin{proposition}[{Relational quantum-pressure gradient and the reduced Burau chiral transfer matrix}]
   \label{prop:relational-quantum-pressure-gradient}
   \blockannot[compiled]{prop:relational-quantum-pressure-gradient}{QOU.FluidDynamics.RelationalQuantumPressureGradient.relational_quantum_pressure_gradient_and_burau_spiroid}{quantum-observable-universe/fluid-dynamics/relational-quantum-pressure-gradient.md}
   \uses{prop:discrete-quantum-pressure}
@@ -99535,6 +99689,13 @@ Christian Kassel and Vladimir Turaev.
 Louis~H. Kauffman.
 \newblock {State models and the Jones polynomial}.
 \newblock {\em Topology}, 26(3):395--407, 1987.
+
+\bibitem{kauffman-lins1994}
+Louis~H. Kauffman and S{\'o}stenes~L. Lins.
+\newblock {\em {Temperley-Lieb Recoupling Theory and Invariants of
+  3-Manifolds}}.
+\newblock Number 134 in Annals of Mathematics Studies. Princeton University
+  Press, 1994.
 
 \bibitem{kauffman-lomonaco-2016}
 Louis~H. Kauffman and Jr. Lomonaco, Samuel~J.
