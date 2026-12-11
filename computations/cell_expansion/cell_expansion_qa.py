@@ -69,6 +69,7 @@ PRODUCERS = {
                                             "trace_bond_spin_channels_unitary.out.json"],
     "trace_bond_exchange_sectors.py": ["trace_bond_exchange_sectors.out.md", "trace_bond_exchange_sectors.out.json"],
     "pauli_ladder_cells_a4.py": ["pauli_ladder_cells_a4.out.md", "pauli_ladder_cells_a4.out.json"],
+    "ope_pair_cells_a4.py": ["ope_pair_cells_a4.out.md", "ope_pair_cells_a4.out.json"],
 }
 LIBRARIES = {"mobius_cells.py", "fcc_shapes.py", "cell_expansion_qa.py"}
 
@@ -219,6 +220,9 @@ def check_invariants(rep, D=None):
     ex = json.loads((D / "trace_bond_exchange_sectors.out.json").read_text())
     rep.check("invariants", "exchange sectors recombine to exactly 1 bond",
               all(abs(float(v["all"][2]) - 1) < 1e-6 for v in ex.values()))
+    ope = json.loads((D / "ope_pair_cells_a4.out.json").read_text())
+    rep.check("invariants", "OPE: every arm has pp = nn = 0 (1S0 unbound) and pn > 0",
+              all(v["singlet_unbound"] and v["pn"] > 0 for v in ope.values()), f"{len(ope)} arms")
     lc = json.loads((D / "literal_cells_a4.out.json").read_text())
     ok = True
     for var in ("over", "under"):

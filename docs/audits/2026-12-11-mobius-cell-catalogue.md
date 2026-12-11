@@ -184,6 +184,16 @@ The only pair-sensitive cost in the corpus outside the bond network is the Pauli
 
 It does favour pn over pp and nn, but it is a bulk Fermi-gas term: it puts cells on single sites (measured one-site cells are 0), its pair split is 16 MeV against the needed ≈ 2.2, and it alternates in sign at ranks 3 and 4. So it is not the missing pair term, and the corpus has no derived pair-level cost that separates pn from pp and nn at A ≤ 4. That pair-level datum, a spin–isospin-dependent two-nucleon term, is the open item. Nothing adopted.
 
+### 8.7 The corpus's non-bond pair term: one-pion exchange (owner tapped "Look for a non-bond pair term")
+
+The corpus does have a derived, spin–isospin-dependent two-nucleon term outside the bond network: the zero-fit, dipole-regularised one-pion exchange of `computations/nuclear/deuteron_triton_coupled_tensor_probe.py` (bean qou-w4d5, Conditional, coupled ³S₁–³D₁ at ≥ 85 digits; its arms are reported with selectedArm = none). `ope_pair_cells_a4.py` reads its literal pair cells from the witness, every arm, none chosen:
+
+- In **every arm** the ¹S₀ channel has no bound state at A = 2, so the pp and nn pair cells are 0, and the ³S₁–³D₁ deuteron is bound. This is exactly the measured literal pair structure that the bond trace cannot give (§8.1–8.6).
+- The arms differ in the deuteron scale: pn = 0.61 to 2.30 MeV (two arms within 3.3 % of 2.2246, one at −1.9 %; not chosen).
+- With these pairs, the literal remainder that three- and four-body cells must carry is ³H 3.9–7.3, ³He 3.1–6.5, ⁴He 19.1–25.9 MeV. For the deuteron-scale arms this is the data's own rank-3 + rank-4 total (2·4.03 + 2·3.27 + 4.79 = 19.4 MeV).
+
+So the pair rank separates cleanly: the pion-exchange term supplies the pair structure (pp, nn unbound; pn bound), and the bond trace's pair is the wrong object for it. The missing ⁴He binding is then a genuine three- and four-body cell, about 4 MeV per triangle and 5 MeV on the tetrahedron, which matches the chiral-EFT need for a three-nucleon force (library refs in the M1 note). The bond trace contributes at most 0.1 MeV per triangle to it. The A = 3 side of the OPE probe gives only Hall–Post upper bounds, so the three-body cell is not computed here. Nothing adopted or wired.
+
 ## 9. QA review (owner "make sure all compute is updated and complete … set up QA")
 
 `computations/cell_expansion/cell_expansion_qa.py` is the standing check, registered as compute-qa gates `cell-expansion` (warn, with self-test; step in `witness-staleness.yml`) and `cell-expansion-rerun` (advisory). It checks:
