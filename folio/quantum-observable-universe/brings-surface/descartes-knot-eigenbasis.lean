@@ -1077,7 +1077,6 @@ theorem descartes_seminormalRep_surjective (D : DescartesData) (m : ℕ)
     (lam : Nat.Partition (m + 1)) :
     Function.Surjective (seminormalRep D.q D.q_ne_zero (descartes_notRootOfUnity D) m
       (partitionShape_card_succ lam)) := by
-  classical
   intro M
   set W := AnyChar.heckeWedderburnF D.q D.q_ne_zero (descartes_notRootOfUnity D) m
   refine ⟨W.symm (Pi.single lam M), ?_⟩
@@ -1100,7 +1099,6 @@ theorem descartes_eq_sum_isoComp (D : DescartesData) (m : ℕ) (v : DescartesTen
     ∃ w : Nat.Partition (m + 1) → DescartesTensor m,
       v = ∑ lam, w lam ∧ (∀ lam, w lam ∈ descartesIsoComp D m lam) ∧
       ∀ lam, 2 < (partitionShape lam).colLen 0 → w lam = 0 := by
-  classical
   set Φ := isotypicDecomp 2 D.q D.q_ne_zero (descartes_notRootOfUnity D) m
   refine ⟨fun lam => Φ (Pi.single lam (Φ.symm v lam)), ?_, fun lam => ⟨_, rfl⟩, ?_⟩
   · rw [← map_sum, Finset.univ_sum_single, LinearEquiv.apply_symm_apply]
