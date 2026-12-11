@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-11T15:52:38.183961+00:00",
-  "commitSha": "d3a3c0809330d7b53c8b1a6e28f5dd3765dca6e6",
+  "computedAt": "2026-12-11T18:22:19.855728+00:00",
+  "commitSha": "8360c379184ef531de4fa898a7e5f62fbc1c3258",
   "assertions": [
     {
       "name": "ab-initio covalent valence (cap=10-Z) -> active-set (O2,N2,CO) = (2,3,2)",
@@ -24,7 +24,7 @@
       "computed": true,
       "expected": true,
       "passed": true,
-      "source": "box LP solved in Q, y_k = max(m_k,0) at optimum; KKT certificate exact"
+      "source": "box LP in closed form, y_k = max(m_k,0) at optimum; KKT certificate verified"
     },
     {
       "name": "interleaved single-chain topology under-binds pi pairs (active-set < 3)",
@@ -35,11 +35,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 9,
   "computation": "co-bond-order-active-set",
   "scriptFile": "co_bond_order_active_set.py",
-  "scriptHash": "0c68db00e807",
-  "scriptCommitSha": "ace663ec0097b1e9539a1d9faec1ecc34803f459",
+  "scriptHash": "bf1d00485987",
+  "scriptCommitSha": "52a58f7edf43aeb684c995078fe1669bbbd57c44",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -65,71 +65,72 @@
   "description": "CO bond order from the bond-selection LP active set. Computes per-shared-pair marginal binding via the reduced (2k+2)-strand covalent channel, solves max sum_k k*y_k s.t. 0<=y_k<=max(m_k,0), and reports |active_set| as the predicted bond order. Probe of the 'SDP active-set = bond order' hypothesis. Zero fitted parameters.",
   "contentBlock": "prop:co-lp-dual-binding",
   "parameters": {
-    "q": 1.1099785827513808,
-    "TWO_Q": 2.0108968667071223,
-    "E_MOL_eV": 6.72932460783094,
-    "dress": 5
+    "q": "1.10997858275138080759166909561076887987449912187357873607281",
+    "TWO_Q": "2.01089686670712229975249197809186281588924074848413291676393",
+    "E_MOL_eV": "6.72932460783094035823618319022307432400067206592415613813370",
+    "dress": 5,
+    "work_dps": 70
   },
   "data": {
     "binding_per_k": [
-      0.0,
-      0.12847272688122136,
-      -2.5510574819322835,
-      -5.1308130107600665,
-      -7.987929766501892
+      "0.0",
+      "0.128472726881221027440259032414277025366134261747068524526449",
+      "-2.55105748193228527482416827501914614159287691133224636501148",
+      "-5.13081301076006946763546287435497507767468447468565087105451",
+      "-7.98792976650189543648205330848010366272693207505406943549893"
     ],
     "marginals_phi1": [
-      0.12847272688122136,
-      -2.679530208813505,
-      -2.579755528827783,
-      -2.857116755741825
+      "0.128472726881221027440259032414277025366134261747068524526449",
+      "-2.67953020881350630226442730743342316695901117307931488953793",
+      "-2.57975552882778419281129459933582893608180756335340450604303",
+      "-2.85711675574182596884659043412512858505224760036841856444442"
     ],
     "marginals_eV": [
-      0.8645346824369464,
-      -18.031428571595097,
-      -17.36001236232872,
-      -19.226466091859567
+      "0.864534682436944199857818451789206168975612691643896587118450",
+      "-18.0314285715951060253937601757300223926892172012951880903015",
+      "-17.3600123623287290172566104631523179291035189230011043870839",
+      "-19.2264660918595716518096907927470276694676213877693749477746"
     ],
-    "sigma_channel_eV": 0.8645346824369464,
+    "sigma_channel_eV": "0.864534682436944199857818451789206168975612691643896587118450",
     "observed_D0_CO_eV": "11.0900000000000000000000000000000000000000000000000000000000",
     "y_star": [
-      0.12847272688122136,
-      0.0,
-      0.0,
-      0.0
+      "0.128472726881221027440259032414277025366134261747068524526449",
+      "0.0",
+      "0.0",
+      "0.0"
     ],
-    "y0_star": 0.0,
+    "y0_star": "0",
     "active_set": [
       0
     ],
-    "primal_obj": 0.12847272688122136,
-    "dual_obj": 0.12847272688122136,
-    "duality_gap": 0.0,
+    "primal_obj": "0.128472726881221027440259032414277025366134261747068524526449",
+    "dual_obj": "0.128472726881221027440259032414277025366134261747068524526449",
+    "duality_gap": "0.0",
     "lp_exact": {
-      "lp": "max sum_k k*y_k s.t. 0 <= y_k <= max(m_k, 0), solved in Q",
+      "lp": "max sum_k k*y_k s.t. 0 <= y_k <= max(m_k, 0), closed form at the working precision",
       "upper_bounds": [
-        "144647431227385/1125899906842624",
-        "0",
-        "0",
-        "0"
+        "0.128472726881221027440259032414277025366134261747068524526449",
+        "0.0",
+        "0.0",
+        "0.0"
       ],
       "y_star": [
-        "144647431227385/1125899906842624",
-        "0",
-        "0",
-        "0"
+        "0.128472726881221027440259032414277025366134261747068524526449",
+        "0.0",
+        "0.0",
+        "0.0"
       ],
       "upper_bound_prices": [
-        "1",
-        "2",
-        "3",
-        "4"
+        "1.00000000000000000000000000000000000000000000000000000000000",
+        "2.00000000000000000000000000000000000000000000000000000000000",
+        "3.00000000000000000000000000000000000000000000000000000000000",
+        "4.00000000000000000000000000000000000000000000000000000000000"
       ],
-      "primal_obj": "144647431227385/1125899906842624",
-      "dual_obj": "144647431227385/1125899906842624",
-      "duality_gap": "0",
+      "primal_obj": "0.128472726881221027440259032414277025366134261747068524526449",
+      "dual_obj": "0.128472726881221027440259032414277025366134261747068524526449",
+      "duality_gap": "0.0",
       "certificate": {
-        "arithmetic": "exact rational (Q)",
+        "arithmetic": "mpmath at 70 dps, tolerance 4.0e-65",
         "checks": {
           "primal_feasible": true,
           "dual_feasible": true,
@@ -142,7 +143,7 @@
     "single_chain_active_set": 1,
     "observed_bond_order": 3,
     "orthogonal_channel_model": {
-      "single_channel_eV": 0.8645346824369464,
+      "single_channel_eV": "0.864534682436944199857818451789206168975612691643896587118450",
       "N_spatial_dim": 3,
       "valence_rule": "bonding_capacity = 10 - Z (octet, 2nd row); no input",
       "diatomics": {
@@ -263,7 +264,7 @@
         }
       },
       "co_active_set": 2,
-      "caveat": "ab-initio octet valence: O2/N2 active-set = observed (2/3); CO covalent = 2, observed 3 includes 1 DATIVE bond (O->C, isoelectronic with N2) not yet derived. cap=3=dim(R^3) [non-circular]. Equal-channel energy overbinds pending lateral-pi reduction."
+      "caveat": "ab-initio octet valence: O2/N2 active-set = observed (2/3); CO covalent = 2, observed 3 includes 1 DATIVE bond (O->C, isoelectronic with N2) not yet derived. cap=3=dim(R^3) [non-circular]. Equal-channel energy UNDERbinds (3*b_sigma < D_0); a lateral-pi reduction only lowers it, so the energy is open."
     },
     "finding": "Interleaved (2k+2)-chain gives active_set=1: only sigma binds; the pi pairs anti-bind (ee-repulsion accumulates in one chain). 'Bond order = active-set cardinality' holds for ORTHOGONAL orbital channels (sigma _|_ pi_x _|_ pi_y), each an independent ~H2-like channel — NOT a single growing chain. co-lp-dual-binding.md's one-chain decreasing-marginal mechanism needs correction (WS-F/WS-B follow-up)."
   },
