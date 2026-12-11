@@ -1,0 +1,58 @@
+# Results: dn2m stage 1, full deformed oscillator with ΔN = 2 mixing (`qou-dn2m`)
+
+- **Preregistration:** `PREREGISTRATION_dn2m_stage1_deformed_oscillator_convergence.md` (commit c9f1fd8a8, amendment A1 c059d1c95, both before any output was read).
+- **Witness:** `dn2m-stage1-deformed-oscillator-convergence.witness.json`, stamped at 6ec2db389 (`commitSha == scriptCommitSha`), `q0Anchor = proton`, run time 99 min, eigenvalue bound 2.2 × 10⁻¹⁰ ħω₀ (limit 10⁻⁸).
+- Model only. No AME quantity is read. `fitted_parameters = 0`, `selected = "none"`.
+
+## Verdict (preregistered): refutation (a)
+
+`N_cap = 32` was reached with `Δ(32) ≥ 1 keV`. Stage 2 (scoring) is **not** preregistered on this basis. Nothing is promoted.
+
+## What each check gave
+
+| Check | Result |
+|---|---|
+| S1a, `κ = 1` (derived) | passes at all 174 points: `min f = 0.3553` |
+| S1a, `κ = 4` (C1's) | **fails at 82 of 174 points**, `min f = −1.579`. The potential is unbounded below even at `β₂ = 0.05` once `β₄ = 0.12`. |
+| S1b, shell minima at the 8 corners | rise at every shell `N = 0..32` at every corner (for example 1.54 → 19.57 ħω₀ at `(0.35, 0°, −0.08)`). The increase per shell slows towards the predicted turnover near `N ≈ 43`. |
+| S1c, ground level | the drift over the last two shells is ≤ 10⁻⁴ keV at every corner |
+| S2, `Δ(N)` | 31.3 keV at `N = 13`, then about 1.0–1.2 keV (first violation found) through `N = 32`. The scan of each `N` stops at its first violation, so these are lower bounds. |
+| S3, plateau at `N_cap` (report only) | order 2 at width 1.0: 0 of 9,222 pairs. Order 4 at 1.2: 9,222 of 9,222. Order 6 at 1.2: 9,222 of 9,222. |
+| A1, `D` sensitivity (report only) | `D = 0.020137`: `Δ(32) = 0.53 keV`. `D = 0.025560`: `Δ(32) = 37.9 keV`. S1b and S1c hold at both ends. |
+
+**Compared with C1 and C1′.** C1′ changed by about 450 keV per added shell and did not settle. Here the change falls by a factor of about 30 by `N = 16`. The pathology C1′ found came from `κ = 4`: four times the deformed-oscillator coupling, and unbounded below once the ΔN = 2 couplings are kept.
+
+## Exploratory diagnostic (not preregistered; selects nothing)
+
+`dn2m_stage1_tail_diagnostic_exploratory.py` computes the full `max_M |δe(N) − δe(N−1)|` in keV at three corners, for four variants. "Ladder-Y40" keeps only the `|ΔN| ≤ 2` part of `ρ²Y₄₀`.
+
+| Corner `(β₂, γ, β₄)` | Variant | N = 20 | 24 | 28 | 32 |
+|---|---|---:|---:|---:|---:|
+| (0.35, 0°, +0.12) | full, `D = 11/500` | 147.2 | 27.6 | 6.83 | **2.02** |
+| (0.35, 0°, +0.12) | ladder-Y40 | 44.9 | 3.95 | 0.30 | 0.022 |
+| (0.35, 0°, +0.12) | full, `D = 0.020137` | 116.0 | 17.9 | 3.00 | 0.53 |
+| (0.35, 0°, +0.12) | full, `D = 0` | 68.7 | 5.20 | 0.59 | 0.032 |
+| (0.35, 0°, 0) | full | 1.00 | 0.016 | < 0.001 | < 0.001 |
+| (0.35, 60°, +0.12) | full | 0.83 | 0.033 | 0.001 | < 0.001 |
+
+**Reading.**
+- The slow corner is the prolate end with `β₄ = +0.12`. There `f` is smallest on the symmetry axis (0.356), so the potential is soft along `z` and the spherical basis needs many shells.
+- The tail is geometric, not a drift. At the full corner it falls by a factor of about 0.75 per shell, so it would cross 1 keV near `N ≈ 35`. This was not run, and the cap is not raised (§3).
+- The slow part is the `l → l + 4` element of `ρ²Y₄₀`. This element is not a ladder polynomial, so it reaches every higher shell. A larger `D` makes it slower, because the `l²` term pulls the high-`l` levels of high shells down towards the Fermi window.
+- Every other corner converges well inside the cap.
+
+## Review (independent, before this note)
+
+No blockers. Fixed after the run, with no effect on this verdict:
+- Refutation (b) is now added only when S2 converged.
+- A precision bound above 10⁻⁸ now invalidates the run.
+
+Noted for the next preregistration:
+1. S1 for `κ = 4` was run only as S1a. The text said all of S1.
+2. Convergence was checked only at C1's Strutinsky setting (order 2, width 1.0), while S3's fallback is order 6 at 1.2. The next rule must check convergence at the setting it scores with.
+3. The A1 wording "every ΔN" should read: the `l → l + 4` element is non-zero only from the lower-`l` state up to higher shells.
+4. The matrix elements are rounded more than once, not once. The bound still holds with a wide margin.
+
+## Next step (proposed, needs a new preregistration)
+
+**Stage 1′: a deformed cylindrical basis.** Use oscillator quanta `(n_z, n_⊥, Λ)` with `ω_z`, `ω_⊥` taken from the quadrupole part of `f_g` itself. These are derived from the shape, not fitted. This is the standard remedy for slow spherical-basis convergence at large deformation (as in Bengtsson & Ragnarsson 1985). In that basis the quadrupole is diagonal, and only `ρ²Y₄₀`, `l²` and `l·s` couple shells. The rule would be the same as here (two consecutive steps below 1 keV, cap fixed in advance), checked at the Strutinsky setting that stage 2 will use. Order 4 or 6 at width 1.2 is suggested by S3.

@@ -296,8 +296,10 @@ def main() -> int:
         ref.append("d")
     if n_star is None:
         ref.append("a")
-    if setting is None:
-        ref.append("b")
+    if setting is None and n_star is not None:
+        ref.append("b")  # section 4: at N_cap after an S2 failure the plateau is report-only
+    if not bound_max < 1e-8:
+        ref = ["invalid run: precision bound above 1e-8 (section 1)"]
     verdict = "stage 1 passes: preregister stage 2" if not ref else f"refuted: {', '.join('(' + r + ')' for r in ref)}"
     print("VERDICT:", verdict, "N*", n_star, "bound", bound_max, flush=True)
 
