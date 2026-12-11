@@ -26,7 +26,7 @@
     "schur-weyl",
     "chirality"
   ],
-  "leanRef": "qou:QOU.BraidKnot.regimeSwitchedBinding",
+  "leanRef": "qou:QOU.BraidKnot.RegimeSwitchConjecture",
   "text": "mass-formula-regime-switching.md",
   "leanSource": "mass-formula-regime-switching.lean",
   "provenance": "authored"

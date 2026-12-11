@@ -46,6 +46,7 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Topology.Basic
 import Mathlib.Tactic
+import HeckeTemperleyLieb.MarkovTraceOnHecke
 
 namespace QOU.BraidKnot
 
@@ -486,5 +487,101 @@ def pipelineStatus : PipelineStage → String
   | PipelineStage.ameCompare => "OK — mass-table-ppb witness"
   | PipelineStage.methodologyTag => "OK — methodology-deprecation.witness.json"
   | PipelineStage.postArchimedeanNaming => "OK as borrowed theorem (volume conjecture)"
+
+
+/-! ## The mass invariant on the actual Markov trace of `H₃(q)` (added 2026-12-11)
+
+The symbolic section above treats `tr_M(T_w)` and `tr_M(C_{dim_q})` as free
+symbols.  Here they are the actual Markov trace of `H₃(q)`:
+`QOU.Machinery.H3.trM z h` on the Gröbner–Shirshov normal-form module
+`Fin 6 → R` (basis `γ, σ₀, σ₁, L₊, L₋, e⁻`, weights `1, z, z, z², z², hz² + z`,
+`h = q − q⁻¹`), whose cyclicity and Markov property are proved in that file.
+A braid word is reduced to normal form by the right actions of the generators;
+an inverse letter acts as `σᵢ⁻¹ = σᵢ − h` (the Hecke relation
+`σᵢ² = hσᵢ + 1`).  The tower term stays a symbol: it is transcendental
+(a sum of quantum dilogarithms) and has no ring-level value. -/
+
+section ActualTrace
+
+open QOU.Machinery.H3
+
+variable {R : Type*} [CommRing R]
+
+/-- Right action of one braid letter `(i, ε)` on the normal-form module:
+    `σ₀` or `σ₁` for `ε = true`, and `σᵢ⁻¹ = σᵢ − h` for `ε = false`. -/
+def letterAct (h : R) : Bool × Bool → (Fin 6 → R) → (Fin 6 → R)
+  | (false, true), v => mulσ₀ h v
+  | (true, true), v => mulσ₁ h v
+  | (false, false), v => mulσ₀ h v - h • v
+  | (true, false), v => mulσ₁ h v - h • v
+
+/-- The unit `γ = 1` of `H₃(q)` in normal-form coordinates. -/
+def nfOne : Fin 6 → R := ![1, 0, 0, 0, 0, 0]
+
+/-- The normal form of the Hecke element `T_w` of a braid word `w` (letters
+    `(generator, sign)`, generator `false = σ₀`, `true = σ₁`), read left to
+    right. -/
+def wordNF (h : R) (w : List (Bool × Bool)) : Fin 6 → R :=
+  w.foldl (fun v a => letterAct h a v) nfOne
+
+/-- The inverse letter really inverts the generator: `σ₀ · (σ₀ − h) = 1` on
+    the normal-form module (the Hecke relation). -/
+theorem letterAct_inv_σ₀ (h : R) (v : Fin 6 → R) :
+    letterAct h (false, false) (letterAct h (false, true) v) = v := by
+  funext i
+  fin_cases i <;> simp [letterAct, mulσ₀]
+
+/-- The categorical mass invariant of a braid word in `H₃(q)`, on the actual
+    Markov trace: `ν · [tr_M(T_w) + tower + tr_M(C)]`, for a central (or any)
+    element `C` of `H₃(q)` in normal form and a symbolic tower term. -/
+def massInvariantH3 (ν : ℕ) (z h : R) (w : List (Bool × Bool)) (tower : R)
+    (C : Fin 6 → R) : R :=
+  (ν : R) * (trM z h (wordNF h w) + tower + trM z h C)
+
+/-- **The mass identity on the actual traces.**  For every braid word `w` in
+    `B₃`, every element `C` of `H₃(q)` and every tower term,
+    `M = ν · [tr_M(T_w) + tower + tr_M(C)]` is the categorical mass invariant
+    of the symbolic section evaluated on the Markov trace of `H₃(q)`, and the
+    two trace terms combine into one trace:
+    `M = ν · [tr_M(T_w + C) + tower]`. -/
+theorem atom_knot_mass_identity (ν : ℕ) (z h : R) (w : List (Bool × Bool)) (tower : R)
+    (C : Fin 6 → R) :
+    massInvariantH3 ν z h w tower C =
+        categoricalMassInvariant ν (trM z h (wordNF h w)) tower (trM z h C) ∧
+      massInvariantH3 ν z h w tower C =
+        (ν : R) * (trM z h (wordNF h w + C) + tower) := by
+  refine ⟨rfl, ?_⟩
+  unfold massInvariantH3
+  rw [trM_add]; ring
+
+/-- The realised binding `m_e · M` on the actual traces splits into the three
+    contributions `ν m_e tr_M(T_w)`, `ν m_e tower`, `ν m_e tr_M(C)`. -/
+theorem atom_knot_binding_expand (mₑ : R) (ν : ℕ) (z h : R) (w : List (Bool × Bool))
+    (tower : R) (C : Fin 6 → R) :
+    mₑ * massInvariantH3 ν z h w tower C =
+      (ν : R) * mₑ * trM z h (wordNF h w) + (ν : R) * mₑ * tower +
+        (ν : R) * mₑ * trM z h C := by
+  unfold massInvariantH3; ring
+
+/-- The mass invariant is invariant under conjugating the braid element:
+    `tr_M(u · T_w) = tr_M(T_w · u)` (cyclicity of the Markov trace), so `M`
+    depends on `T_w` only through its class under conjugation. -/
+theorem massInvariantH3_trace_cyclic (z h : R) (u v : Fin 6 → R) :
+    trM z h (mulNF h u v) = trM z h (mulNF h v u) :=
+  trM_cyclic z h u v
+
+/-- Worked value: the electron word `σ₀σ₁σ₀` (Hopf-link closure in `B₃`) has
+    normal form `e⁻` and Markov trace `h z² + z`. -/
+theorem trM_electron_word (z h : R) :
+    trM z h (wordNF h [(false, true), (true, true), (false, true)]) = h * z ^ 2 + z := by
+  simp [wordNF, letterAct, nfOne, trM, TRM, mulσ₀, mulσ₁, Fin.sum_univ_succ]
+
+/-- Worked value: the trefoil word `σ₀³` has Markov trace `h + (1 + h²) z`. -/
+theorem trM_trefoil_word (z h : R) :
+    trM z h (wordNF h [(false, true), (false, true), (false, true)]) =
+      h + (1 + h ^ 2) * z := by
+  simp [wordNF, letterAct, nfOne, trM, TRM, mulσ₀, Fin.sum_univ_succ]; ring
+
+end ActualTrace
 
 end QOU.BraidKnot

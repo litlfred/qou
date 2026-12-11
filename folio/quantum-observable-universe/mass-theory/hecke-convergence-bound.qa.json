@@ -1272,6 +1272,25 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "Statement: '|tr_M(W) - sum_{lambda in A} W_lambda tr_{rho_lambda}(W)| <= C · q^{-Delta} where Delta is the gap in content norm between the active set and the next-leading partition'. Lean hecke-convergence-bound.lean: header 'Evidence: H₃ (0.10%), H₄ (0.020%), H₅ (0.006%). Geometric mean ratio r ≈ 4.1.'; noncomputable def convergenceRate : ℝ := 4.0; def baseError : ℝ := 0.001; def predictedMAE k := baseError * convergenceRate ^ (3 - k : ℤ); theorem hecke_convergence_bound : predictedMAE 11 < 2e-8 := by unfold ...; norm_num."
+      },
+      {
+        "field_hash": {
+          "md": "578eebae353e",
+          "ts": "ad1b79895132",
+          "lean": "f1a48a43f76c"
+        },
+        "result": "warn",
+        "notes": "Trace-truncation bound now formalised: tail identity over any CommRing, q^Δ·|error| ≤ β^ℓ·Σ_{λ∉A} a_λ dim λ over an ordered ring, character bound from generator norms. Narrative proof matches. Remaining hypotheses, stated as such in the narrative: weight decay |W_λ| q^Δ ≤ a_λ outside the active set, generator norm bound β, linear growth of Δ in n.",
+        "reviewed_at": "2026-12-11T19:20:20.000Z",
+        "reviewed_sha": "1e07de282ce0e25bcd99dd853898f168fa1320d9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:strengthen-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/mass-theory/hecke-convergence-bound.lean:134 hecke_trace_truncation_bound; md: 'The decay of the weights outside the active set is an input here, not derived'"
       }
     ],
     "proof-rater-strategy-clarity": [

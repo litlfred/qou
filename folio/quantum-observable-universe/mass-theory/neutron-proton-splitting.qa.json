@@ -1285,6 +1285,26 @@
         "reviewed_at": "2026-11-24T09:06:11.012Z",
         "reviewed_tree": "2299eed37df0972d06d2ff53978dc353a1ad1a08",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "db95f502be2f",
+          "ts": "1e6f91026251",
+          "lean": "91a76433bb00",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/LiftingDescent/neutron_proton_splitting.lean"
+        },
+        "result": "pass",
+        "notes": "Traced volumes built from the quark words uud/udd via the convention-D transfer matrices at z=q^3/(q^2+1); closed forms, ordering Φ(udd) ≤ Φ(uud) for q ≥ 1 with equality iff q=1, splitting α·log[q²(q⁴+q²+2)(q⁴+1)/(q²+1)³], positivity iff α>0 ∧ q>1. Narrative proof explains exactly these steps. No measured value.",
+        "reviewed_at": "2026-12-11T19:20:20.000Z",
+        "reviewed_sha": "1e07de282ce0e25bcd99dd853898f168fa1320d9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:strengthen-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/LiftingDescent/neutron_proton_splitting.lean:227 neutron_proton_splitting_from_words"
       }
     ],
     "proof-rater-strategy-clarity": [

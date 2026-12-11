@@ -99,6 +99,26 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "Statement: 'The signed binding density yields +0.145 m_e, missing the target -4.35 m_e ... This algebraic refutation eliminates the co-Casimir ansatz'. Lean QOU/BraidsAndKnots/DeltaLambdaRefutation.lean: def coCasimirSum : ℚ := 173120471677 / 1000000000000; def targetSigned : ℚ := -4353367491256 / 1000000000000 with docstring 'Empirical −B_D/m_e ... the deuteron binding-density target'; def tol : ℚ := 1; theorem coCasimir_refuted_deuteron : tol < |coCasimirSum - targetSigned| by norm_num; coCasimir_wrong_sign likewise on the literals."
+      },
+      {
+        "field_hash": {
+          "md": "4f86449b66d2",
+          "ts": "ea6bd31abdd4",
+          "lean": "59d0bbd32167",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/DeltaLambdaRefutation.lean"
+        },
+        "result": "warn",
+        "notes": "Sign lemma (the italic statement) fully proved. Positivity of the co-Casimir sum reduced: weights 1/dim_q positive, one-row character positive for q>0 on every braid word, positivity from one dominating block, combined with the sign lemma. OPEN: dominance of the one-row block at the deuteron braid in H6(q) (hypothesis hdom); the md states this.",
+        "reviewed_at": "2026-12-11T19:20:21.000Z",
+        "reviewed_sha": "1e07de282ce0e25bcd99dd853898f168fa1320d9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:strengthen-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/DeltaLambdaRefutation.lean:163 coCasimirSum_pos_of_dominant; md 'That dominance at the deuteron braid is the step not proved here'"
       }
     ],
     "proof-statement-integrity": [

@@ -30,6 +30,7 @@ export default conjecture({
     "gb-filtration",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Lean strengthened (agent:strengthen-2026-12-11): the M2 verdict FALSE is now shown symbolically, with no measured value. units_inv_pos, qInt2_pos and partitionSumN3_gt_two give S = 2 + 1/[2]_q > 2 for q > 0; not_protonResidualPartitionSum_of_nonpos shows the identity fails for every residual Δ ≤ 0 with m_e > 0; proton_residual_live_tower_fails applies this to the proton-pinned live residual -k·m_e (k = 12, by construction of q0) at every q > 0; proton_residual_live_tower_iff gives the ring form m_e(14[2]_q + 1) = 0. The muon-pin residual (-11.99955 m_e) is a measured-side number and stays in the comparison remark." },
     { kind: "status", date: "2026-12-11", body: "Lean made symbolic (owner ruling 2026-12-11, verbatim option \"Symbolic + remark (Recommended)\"): proton_tower_residual_frobenius now proves, for any residual Δ, scale m_e and unit b = [2]_q, that Δ = m_e(2 + 1/[2]_q) iff [2]_q·Δ = m_e(2[2]_q + 1), with the partition sum over λ ⊢ 3 defined (no longer a stub returning 0). The decimals, the 0.4 % tolerance and the neutron-side miss moved to rem:partition-sum-proton-residual-measured-comparison. Once symbolic the theorem is an elementary rewriting; the conjecture itself (audit verdict FALSE) is not asserted." },
     {
       kind: "deprecated",

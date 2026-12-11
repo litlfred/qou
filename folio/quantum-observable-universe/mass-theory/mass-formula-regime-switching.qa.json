@@ -83,6 +83,25 @@
         "reviewed_at": "2026-11-16T07:13:31.114Z",
         "reviewed_sha": "5f209b510c5b50294fd755d263c17c75d49be3ed",
         "evidence": "Conjecture block: statement-to-Lean equivalence is not applicable; the Lean carrier is a conjecture class, not a proof."
+      },
+      {
+        "field_hash": {
+          "md": "e7752d97c15d",
+          "ts": "664ebb3f7893",
+          "lean": "ff13edf9f0d9"
+        },
+        "result": "warn",
+        "notes": "Conjecture now stated as a Prop (three admissible contributions summing to B with the dominant index equal to the pair-graph regime), not proved. Proved: index changes iff A∈{2,4}, dominance unique, and the Prop is trivially true without a uniformity constraint, which the md explains. The admissible class is a parameter: 'does not branch on A' is not formalised.",
+        "reviewed_at": "2026-12-11T19:20:21.000Z",
+        "reviewed_sha": "1e07de282ce0e25bcd99dd853898f168fa1320d9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:strengthen-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/mass-theory/mass-formula-regime-switching.lean:148 RegimeSwitchConjecture; :177 regimeSwitch_trivial_without_uniformity"
       }
     ],
     "milnor-amalgamated-flow": [

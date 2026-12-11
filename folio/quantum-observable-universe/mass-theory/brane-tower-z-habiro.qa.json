@@ -69,6 +69,25 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "The .md conjectures that brane-tower partial sums are Cauchy in the z-Habiro topology and that a canonical n⋆ recovers the empirical binding 'uniformly across atoms'. Sibling brane-tower-z-habiro.lean:44 class BraneTowerZHabiro has a free 'recoversBinding (ell k : ℕ) (B_target eps : ℝ) : Prop' and 'recovery_holds', and line 62 'instance canonical (n₀ : ℕ) (q : ℝ) : BraneTowerZHabiro n₀ q' sets 'recoversBinding := fun _ _ _ _ => True', 'recovery_holds := fun _ _ _ _ _ => trivial' (its docstring: 'Encodes none of the conjectural recovery content ... but discharges the §3b-cond hypothesis'). Instance search therefore discharges the conjecture everywhere. Lines 447-449 define ameDeuteronMeV, ameTritiumMeV, ameHelium3MeV, used in thresholdTritium and the theorem operator_tower_violates_tritium_threshold (line 472), so measured values enter formal statements. No Cauchy/convergence statement is formalised."
+      },
+      {
+        "field_hash": {
+          "md": "f263c27e27e8",
+          "ts": "d931ae5ea17f",
+          "lean": "632094015c41"
+        },
+        "result": "pass",
+        "notes": "Partial sums now built from the per-generator volumes (towerPartialSum); Cauchy-ness proved equivalent to summands eventually divisible by every P_n; finite-tower and unbounded-depth sufficient conditions. Conjecture classes have no instance; the per-generator summand family is a parameter, which the md names as the open part.",
+        "reviewed_at": "2026-12-11T19:20:21.000Z",
+        "reviewed_sha": "1e07de282ce0e25bcd99dd853898f168fa1320d9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:strengthen-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/mass-theory/brane-tower-z-habiro.lean:121 isZHabiroCauchy_towerPartialSum_iff; md 'Formal statement' paragraph"
       }
     ],
     "milnor-amalgamated-flow": [

@@ -1084,6 +1084,25 @@
         "reviewed_at": "2026-11-16T07:13:31.715Z",
         "reviewed_sha": "5f209b510c5b50294fd755d263c17c75d49be3ed",
         "evidence": "Conjecture block: statement-to-Lean equivalence is not applicable; the Lean carrier is a conjecture class, not a proof."
+      },
+      {
+        "field_hash": {
+          "md": "dd66b928b3d7",
+          "ts": "c80f872c2043",
+          "lean": "c7d93d9318f2"
+        },
+        "result": "pass",
+        "notes": "M2 verdict FALSE now shown symbolically: S = 2 + 1/[2]_q > 2 for q>0, so the identity fails for every residual Δ ≤ 0 with m_e>0, in particular for the proton-pinned live residual -12 m_e at every q>0; ring form m_e(14[2]_q+1)=0. The md explains the sign argument; the conjectured identity is not asserted.",
+        "reviewed_at": "2026-12-11T19:20:21.000Z",
+        "reviewed_sha": "1e07de282ce0e25bcd99dd853898f168fa1320d9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:strengthen-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/mass-theory/partition-sum-proton-residual.lean:155 not_protonResidualPartitionSum_of_nonpos; :169 proton_residual_live_tower_fails"
       }
     ],
     "proof-no-axiom-growth": [

@@ -17,12 +17,20 @@ What is proved:
   fraction-free form `[2]_q · S = 2·[2]_q + 1`;
 * at `[2]_q = 2` (the classical point `q = 1`) the sum satisfies `2·S = 5`;
 * the conjectured identity `Δ = mₑ · S` is equivalent to the
-  fraction-free identity `[2]_q · Δ = mₑ · (2·[2]_q + 1)`.
+  fraction-free identity `[2]_q · Δ = mₑ · (2·[2]_q + 1)`;
+* **the identity fails symbolically against the live tower**
+  (added 2026-12-11): `S > 2` whenever `[2]_q > 0`, so `mₑ · S > 0` for a
+  positive scale and no residual `Δ ≤ 0` satisfies the identity
+  (`not_protonResidualPartitionSum_of_nonpos`).  The live tower fixes `q₀`
+  from the production identity `m_p = m_tower − 12·mₑ`, so its residual is
+  `−12·mₑ` by construction; `proton_residual_live_tower_fails` shows the
+  identity is false for that residual at every `q > 0`, and
+  `proton_residual_live_tower_iff` gives the ring form
+  `mₑ · (14·[2]_q + 1) = 0`.
 
-What is **not** proved, and not asserted: that the conjectured identity
-holds for the actual proton residual.  The conjecture audit M2
+What is **not** asserted: the conjectured identity.  The conjecture audit M2
 (`docs/audits/2026-11-28-conjecture-audit-M2.md`) found it false against
-the live tower; the numbers (CODATA `m_p`, `m_e`, the tower values, the
+the live tower, and the theorems above confirm this without numbers; the numbers (CODATA `m_p`, `m_e`, the tower values, the
 neutron counterpart) are in
 `rem:partition-sum-proton-residual-measured-comparison`.
 
@@ -109,5 +117,73 @@ theorem proton_tower_residual_classical (Δ mₑ : R) (b : Rˣ) (hb : (b : R) = 
   constructor
   · intro h; linear_combination h
   · intro h; linear_combination h
+
+/-! ## The identity fails against a non-positive residual
+
+The partition sum is positive whenever `[2]_q` is: `S = 2 + [2]_q⁻¹` and the
+inverse of a positive unit is positive.  So `mₑ · S` is positive for a positive
+scale, and the conjectured identity cannot hold for a residual `Δ ≤ 0`.  The live
+proton tower is such a case: the aether value `q₀` is solved from the production
+identity `m_p = m_tower − 12·mₑ`, so against that tower the residual is `−12·mₑ`
+by construction, for every value of the inputs (no measured number is used). -/
+
+section Ordered
+
+variable {S : Type*} [CommRing S] [LinearOrder S] [IsStrictOrderedRing S]
+
+/-- The inverse of a positive unit is positive. -/
+theorem units_inv_pos {b : Sˣ} (hb : 0 < (b : S)) : 0 < ((b⁻¹ : Sˣ) : S) := by
+  have h1 : (b : S) * ((b⁻¹ : Sˣ) : S) = 1 := by simp
+  rcases lt_trichotomy ((b⁻¹ : Sˣ) : S) 0 with h | h | h
+  · have : (b : S) * ((b⁻¹ : Sˣ) : S) < 0 := mul_neg_of_pos_of_neg hb h
+    rw [h1] at this; exact absurd this (not_lt.mpr zero_le_one)
+  · rw [h, mul_zero] at h1; exact absurd h1 zero_ne_one
+  · exact h
+
+/-- `[2]_q = q + q⁻¹` is positive for a positive unit `q`. -/
+theorem qInt2_pos {q : Sˣ} (hq : 0 < (q : S)) : 0 < (q : S) + ((q⁻¹ : Sˣ) : S) :=
+  add_pos hq (units_inv_pos hq)
+
+/-- The partition sum over `λ ⊢ 3` is positive when `[2]_q > 0`; in fact
+    `S > 2`. -/
+theorem partitionSumN3_gt_two {b : Sˣ} (hb : 0 < (b : S)) : 2 < partitionSumN3 b := by
+  rw [partitionSumN3_eq]; linarith [units_inv_pos hb]
+
+/-- **The conjectured identity fails for every non-positive residual.**  If
+    the scale is positive, `[2]_q > 0` and `Δ ≤ 0`, then
+    `Δ ≠ mₑ · Σ_{λ ⊢ 3} 1/dim_q λ`. -/
+theorem not_protonResidualPartitionSum_of_nonpos {Δ mₑ : S} {b : Sˣ}
+    (hm : 0 < mₑ) (hb : 0 < (b : S)) (hΔ : Δ ≤ 0) :
+    ¬ ProtonResidualPartitionSum Δ mₑ b := by
+  intro h
+  have hS : 0 < partitionSumN3 b := lt_trans two_pos (partitionSumN3_gt_two hb)
+  have : 0 < mₑ * partitionSumN3 b := mul_pos hm hS
+  unfold ProtonResidualPartitionSum at h
+  linarith
+
+/-- **Against the live tower the identity fails for every `q > 0`.**  The live
+    residual is `−k·mₑ` with `k = 12` (the integer of the production identity
+    from which `q₀` is solved).  For any `k : ℕ`, any positive scale and any
+    positive unit `q`, with `[2]_q = q + q⁻¹`, the identity
+    `−k·mₑ = mₑ(2 + 1/[2]_q)` is false. -/
+theorem proton_residual_live_tower_fails (k : ℕ) {mₑ : S} (hm : 0 < mₑ)
+    (q b : Sˣ) (hq : 0 < (q : S)) (hb : (b : S) = q + ((q⁻¹ : Sˣ) : S)) :
+    ¬ ProtonResidualPartitionSum (-((k : S) * mₑ)) mₑ b := by
+  refine not_protonResidualPartitionSum_of_nonpos hm (hb ▸ qInt2_pos hq) ?_
+  have : 0 ≤ (k : S) * mₑ := mul_nonneg (Nat.cast_nonneg k) hm.le
+  linarith
+
+end Ordered
+
+/-- Ring form of the live-tower case, `k = 12`: the identity
+    `−12·mₑ = mₑ · S` holds exactly when `mₑ · (14·[2]_q + 1) = 0`.  Over any
+    commutative ring; the identity can hold only at `[2]_q = −1/14` or
+    `mₑ = 0`. -/
+theorem proton_residual_live_tower_iff (mₑ : R) (b : Rˣ) :
+    ProtonResidualPartitionSum (-(12 * mₑ)) mₑ b ↔ mₑ * (14 * (b : R) + 1) = 0 := by
+  rw [proton_tower_residual_frobenius]
+  constructor
+  · intro h; linear_combination -h
+  · intro h; linear_combination -h
 
 end QOU.BraidKnot

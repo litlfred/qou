@@ -12,7 +12,10 @@ two content-bearing classes with **no instance** (both are open):
 1. `BraneTowerZHabiro` (primary, ring-first): the brane-tower partial sums
    `S_N = Σ_{i ≤ N} Trunc[Φ_q(V̂_i)] ∈ R[z]` are Cauchy in the `z`-Habiro
    topology, i.e. for every level `n` they eventually agree modulo the
-   `z`-Pochhammer `P_n(q, z) = ∏_{k=1}^{n} (1 − q^{−k} z)`.
+   `z`-Pochhammer `P_n(q, z) = ∏_{k=1}^{n} (1 − q^{−k} z)`.  The partial
+   sums are built from the per-generator volumes (`towerPartialSum`), and
+   Cauchy-ness is shown equivalent to the summands being eventually
+   divisible by every `P_n` (`isZHabiroCauchy_towerPartialSum_iff`).
 2. `BraneTowerLevelSelection` (archimedean): a level-selection rule `n⋆`
    such that the cyclotomic projection at level `n⋆(𝔥)` is within relative
    error `ε` of the target binding `B(𝔥)` for every confined particle `𝔥`.
@@ -85,17 +88,94 @@ theorem isZHabiroCauchy_of_eventually_const (q : Rˣ) (S : ℕ → R[X]) (N₀ :
   rw [h M hM, sub_self]
   exact dvd_zero _
 
+/-! ### The partial sums, built from the volumes (added 2026-12-11)
+
+The brane tower of a particle is `Σ_i Φ_q(V̂_i)`, one summand per generator.
+The partial sums are now constructed: given the per-generator volumes
+`V : ℕ → R` and the per-generator summand `Φ : R → R[X]` (the truncated quantum
+dilogarithm in `z`, evaluated on a volume), `S_N = Σ_{i < N} Φ(V i)`.  Because
+the `z`-Habiro ideals form a descending chain, Cauchy-ness of `S` is a condition
+on the summands alone: the partial sums are Cauchy exactly when, at every level
+`n`, the summands are eventually divisible by `P_n` (the non-archimedean
+"terms tend to zero" criterion). -/
+
+/-- The brane-tower partial sum `S_N = Σ_{i < N} Φ(V̂_i)` built from the
+    per-generator volumes `V` and the per-generator summand `Φ`. -/
+noncomputable def towerPartialSum (Φ : R → R[X]) (V : ℕ → R) (N : ℕ) : R[X] :=
+  ∑ i ∈ Finset.range N, Φ (V i)
+
+/-- Each step adds one generator: `S_{N+1} = S_N + Φ(V̂_N)`. -/
+theorem towerPartialSum_succ (Φ : R → R[X]) (V : ℕ → R) (N : ℕ) :
+    towerPartialSum Φ V (N + 1) = towerPartialSum Φ V N + Φ (V N) := by
+  simp [towerPartialSum, Finset.sum_range_succ]
+
+/-- The difference of two partial sums is the sum of the summands in between. -/
+theorem towerPartialSum_sub (Φ : R → R[X]) (V : ℕ → R) {N M : ℕ} (h : N ≤ M) :
+    towerPartialSum Φ V M - towerPartialSum Φ V N = ∑ i ∈ Finset.Ico N M, Φ (V i) := by
+  unfold towerPartialSum
+  rw [Finset.sum_Ico_eq_sub _ h]
+
+/-- **Cauchy criterion for the brane tower.**  The partial sums built from the
+    volumes are `z`-Habiro Cauchy if and only if, for every level `n`, the
+    summands `Φ(V̂_i)` are divisible by `P_n(q, z)` for all large `i`. -/
+theorem isZHabiroCauchy_towerPartialSum_iff (q : Rˣ) (Φ : R → R[X]) (V : ℕ → R) :
+    IsZHabiroCauchy q (towerPartialSum Φ V) ↔
+      ∀ n : ℕ, ∃ N : ℕ, ∀ i : ℕ, N ≤ i → zPochhammerUnit q n ∣ Φ (V i) := by
+  constructor
+  · intro h n
+    obtain ⟨N, hN⟩ := h n
+    refine ⟨N, fun i hi => ?_⟩
+    have h1 := hN (i + 1) (by omega)
+    have h2 := hN i hi
+    have : Φ (V i) = (towerPartialSum Φ V (i + 1) - towerPartialSum Φ V N) -
+        (towerPartialSum Φ V i - towerPartialSum Φ V N) := by
+      rw [towerPartialSum_succ]; ring
+    rw [this]; exact dvd_sub h1 h2
+  · intro h n
+    obtain ⟨N, hN⟩ := h n
+    refine ⟨N, fun M hM => ?_⟩
+    rw [towerPartialSum_sub Φ V hM]
+    exact Finset.dvd_sum fun i hi => hN i (Finset.mem_Ico.mp hi).1
+
+/-- A tower whose summands vanish beyond some generator (finitely many
+    generators contribute) is `z`-Habiro Cauchy. -/
+theorem isZHabiroCauchy_towerPartialSum_of_vanish (q : Rˣ) (Φ : R → R[X]) (V : ℕ → R)
+    (N₀ : ℕ) (h : ∀ i, N₀ ≤ i → Φ (V i) = 0) :
+    IsZHabiroCauchy q (towerPartialSum Φ V) :=
+  (isZHabiroCauchy_towerPartialSum_iff q Φ V).mpr fun _ =>
+    ⟨N₀, fun i hi => by rw [h i hi]; exact dvd_zero _⟩
+
+/-- A summand divisible by `P_m` is divisible by every `P_n` with `n ≤ m`, so it
+    suffices that the summands are eventually divisible by `P_{n(i)}` with
+    `n(i)` unbounded (monotone criterion). -/
+theorem isZHabiroCauchy_towerPartialSum_of_depth (q : Rˣ) (Φ : R → R[X]) (V : ℕ → R)
+    (depth : ℕ → ℕ) (hdepth : ∀ n, ∃ N, ∀ i, N ≤ i → n ≤ depth i)
+    (hdiv : ∀ i, zPochhammerUnit q (depth i) ∣ Φ (V i)) :
+    IsZHabiroCauchy q (towerPartialSum Φ V) :=
+  (isZHabiroCauchy_towerPartialSum_iff q Φ V).mpr fun n => by
+    obtain ⟨N, hN⟩ := hdepth n
+    exact ⟨N, fun i hi => dvd_trans (zPochhammerUnit_dvd q (hN i hi)) (hdiv i)⟩
+
 -- Ref: [leitner2026] conj:brane-tower-z-habiro
 -- Ref: [leitner2026] def:z-habiro-ring
 /-- **BraneTowerZHabiro** — claim (1) of the conjecture, open.
 
-    For the aether unit `q` and the brane-tower partial sums
-    `towerPartialSum N = Σ_{i ≤ N} Trunc[Φ_q(V̂_i)]` of a confined particle,
-    the partial sums are Cauchy in the `z`-Habiro topology.  The partial
-    sums are a parameter: their construction from the per-generator
-    volumes is not formalised here.  No instance is given. -/
-class BraneTowerZHabiro (q : Rˣ) (towerPartialSum : ℕ → R[X]) : Prop where
-  cauchy : IsZHabiroCauchy q towerPartialSum
+    For the aether unit `q`, the per-generator volumes `V` of a confined
+    particle and the per-generator summand `Φ` (the truncated quantum
+    dilogarithm), the brane-tower partial sums `towerPartialSum Φ V` are
+    Cauchy in the `z`-Habiro topology.  Equivalent, by
+    `isZHabiroCauchy_towerPartialSum_iff`, to the summands tending to zero
+    `z`-Habiro-adically.  No instance is given: which summand family `Φ`
+    reproduces `Φ_q` is the open algebraic gap. -/
+class BraneTowerZHabiro (q : Rˣ) (Φ : R → R[X]) (V : ℕ → R) : Prop where
+  cauchy : IsZHabiroCauchy q (towerPartialSum Φ V)
+
+/-- The conjecture's claim (1), restated on the summands. -/
+theorem braneTowerZHabiro_iff (q : Rˣ) (Φ : R → R[X]) (V : ℕ → R) :
+    BraneTowerZHabiro q Φ V ↔
+      ∀ n : ℕ, ∃ N : ℕ, ∀ i : ℕ, N ≤ i → zPochhammerUnit q n ∣ Φ (V i) :=
+  ⟨fun h => (isZHabiroCauchy_towerPartialSum_iff q Φ V).mp h.cauchy,
+   fun h => ⟨(isZHabiroCauchy_towerPartialSum_iff q Φ V).mpr h⟩⟩
 
 end ZHabiro
 
