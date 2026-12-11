@@ -421,9 +421,6 @@
 "computations/binding_a3plus_arccosh_growth_split.py": {
 "literal": 1
 },
-"computations/binding_canonical.py": {
-"precision": 1
-},
 "computations/binding_channel_saturation_probe.py": {
 "precision": 1
 },
@@ -1525,9 +1522,6 @@
 "computations/h2o_angle_knot_correction.py": {
 "literal": 1
 },
-"computations/h2o_angle_q2_symmetric_block.py": {
-"fit": 2
-},
 "computations/h2o_bond_angle_magnitude_vsepr.py": {
 "fit": 2
 },
@@ -2018,14 +2012,7 @@
 "computations/molecular-trefoil-scan.py": {
 "literal": 1
 },
-"computations/molecular_angle_derive_related.py": {
-"fit": 2
-},
-"computations/molecular_angle_symmetric_block_general.py": {
-"fit": 2
-},
 "computations/molecular_braid_angle_table.py": {
-"fit": 2,
 "literal": 1
 },
 "computations/mp_habiro_c4_keystone_probe.py": {
@@ -2164,9 +2151,6 @@
 },
 "computations/option_e_multi_isotope_delta_lambda_probe_v3.py": {
 "precision": 2
-},
-"computations/option_e_phase1_h3_cross_check.py": {
-"fit": 1
 },
 "computations/option_e_probe1_derive_1plusq_over_2.py": {
 "precision": 1

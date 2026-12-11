@@ -20,6 +20,21 @@
         "severity": "major",
         "evidence": "vacuous: the selection rule '.md:7 C_abc = 0 unless ...' is the structure field `selection` (BringSpectralSunset.lean:55, 'cited, not formalised'); lean.ref sunset_by_type (:119) is a fiberwise regrouping true for any typing.",
         "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
+      },
+      {
+        "field_hash": {
+          "md": "45647f889559",
+          "ts": "b2d54985f5e7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rv-vol3-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:38:47.671Z",
+        "reviewed_sha": "6c67db3ea0d6beb4392fcf5277155c1d2d74570b",
+        "evidence": "md now states (S) as a hypothesis (md:9); Lean Core/BringSpectralSunsetStatement.lean spectral_sunset_statement takes it as TypedCut.selection, proves allowed-only sum, typed regrouping, forbidden partials zero, counts 572/200/343, 0<=N<=2, N([2,1^3]^3)=0. Proof explains both parts; Schur justification in rem:bring-sunset-selection-schur (bean qou-kmno exists). Axioms standard."
       }
     ],
     "proof-substantive": [
@@ -41,8 +56,23 @@
         "severity": "major",
         "evidence": "vacuous: the selection rule '.md:7 C_abc = 0 unless ...' is the structure field `selection` (BringSpectralSunset.lean:55, 'cited, not formalised'); lean.ref sunset_by_type (:119) is a fiberwise regrouping true for any typing.",
         "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
+      },
+      {
+        "field_hash": {
+          "md": "45647f889559",
+          "ts": "b2d54985f5e7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rv-vol3-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:38:48.271Z",
+        "reviewed_sha": "6c67db3ea0d6beb4392fcf5277155c1d2d74570b",
+        "evidence": "Earlier fail (selection rule was a hidden structure field) no longer applies: (S) is now an explicit hypothesis of the statement (md:9) and the remaining content (exact counts 572/143/343, N bounds, holomorphic cubic forbidden) is proved by finite computation in BringTripleSelection + spectral_sunset_statement."
       }
     ]
   },
-  "updated_at": "2026-12-07T23:35:51.263Z"
+  "updated_at": "2026-12-11T15:38:48.271Z"
 }

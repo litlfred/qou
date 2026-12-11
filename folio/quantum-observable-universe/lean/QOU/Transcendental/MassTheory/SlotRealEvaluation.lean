@@ -1,13 +1,14 @@
-/-
-Copyright (c) 2026 QOU contributors. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.Real
 import Mathlib.Analysis.Normed.Group.InfiniteSum
 import QOU.Core.SlotCoeffBounds
 import QOU.Core.CutLimit
 import QOU.Core.SlotRatioBounds
+
+/-
+Copyright (c) 2026 QOU contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 
 /-!
 # Real evaluation of the slot series: convergence, positivity, certified remainder
@@ -25,15 +26,15 @@ certified tail `QOU.Core.QPochhammerHornSplit.slot_tail_le`:
 
 Open: `E(x) > 0` on `−q < x < 0` (needs Euler's product at real `p`, a limit statement).
 
-Archimedean step: T2 QOU.Transcendental.SlotRealEvaluation.summable_slot
+Archimedean step: T2 summable_slot (the marker formerly named `QOU.Transcendental.SlotRealEvaluation.summable_slot`, now in the chain)
 
 Archimedean (`ℝ`, `tsum`); lives under `QOU/Transcendental/`.
+
+The other archimedean statements of this file are one per module in the `SlotRealEvaluation/` chain; import `QOU.Transcendental.MassTheory.SlotRealEvaluation.SlotEConvergesTo` for all of them.
 -/
 
 set_option autoImplicit false
-
 namespace QOU.Transcendental.SlotRealEvaluation
-
 open Finset Filter QOU.Core.QPochhammerHornSplit QOU.Core.CutLimit
 
 /-- `E(x) = Σ_n e_n xⁿ`. -/
@@ -57,8 +58,6 @@ theorem exists_ratio_lt_one {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p < 1) (y : ℝ) (h
   calc y * slotRatio p (n0 + 1) ≤ y * (1 / (y + 1)) := mul_le_mul_of_nonneg_left h3.le hy
     _ < 1 := by rw [mul_one_div, div_lt_one (by linarith)]; linarith
 
-
-
 /-- **Convergence.** For `0 ≤ p < 1` the slot series `Σ e_n xⁿ` converges absolutely for every
 real `x`. -/
 theorem summable_slot {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p < 1) (x : ℝ) :
@@ -70,58 +69,5 @@ theorem summable_slot {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p < 1) (x : ℝ) :
       (sum_range_le hp0 hp1 (abs_nonneg x) N hN)
   refine Summable.of_norm_bounded habs fun n => ?_
   rw [Real.norm_eq_abs, abs_mul, abs_pow, abs_of_nonneg (slotCoeff_nonneg hp0 hp1 n)]
-
-/-- **Positivity.** `E(x) ≥ 1` for `x ≥ 0`, so the slot logarithm `h log E(x)` is defined. -/
-theorem one_le_slotE {p x : ℝ} (hp0 : 0 ≤ p) (hp1 : p < 1) (hx : 0 ≤ x) :
-    1 ≤ slotE p x := by
-  have hs := summable_slot hp0 hp1 x
-  have h0 : slotCoeff p 0 * x ^ 0 = 1 := by
-    rw [slotCoeff_eq_div]
-    unfold qPochSelf
-    rw [prod_range_zero]
-    norm_num
-  rw [← h0]
-  exact hs.le_tsum 0 fun n _ => mul_nonneg (slotCoeff_nonneg hp0 hp1 n) (pow_nonneg hx n)
-
-/-- **Certified remainder.** For `x ≥ 0` and `ρ = x r_{N+1} < 1`,
-`0 ≤ E(x) − Σ_{n≤N} e_n xⁿ ≤ e_{N+1} x^{N+1} / (1 − ρ)`. -/
-theorem slotE_sub_partial_le {p x : ℝ} (hp0 : 0 ≤ p) (hp1 : p < 1) (hx : 0 ≤ x) (N : ℕ)
-    (hρ : x * slotRatio p (N + 1) < 1) :
-    0 ≤ slotE p x - ∑ n ∈ range (N + 1), slotCoeff p n * x ^ n ∧
-      slotE p x - ∑ n ∈ range (N + 1), slotCoeff p n * x ^ n ≤
-        slotCoeff p (N + 1) * x ^ (N + 1) / (1 - x * slotRatio p (N + 1)) := by
-  have hs := summable_slot hp0 hp1 x
-  have hsplit := hs.sum_add_tsum_nat_add (N + 1)
-  have hnn : ∀ i, 0 ≤ slotCoeff p i * x ^ i := fun i =>
-    mul_nonneg (slotCoeff_nonneg hp0 hp1 i) (pow_nonneg hx i)
-  have hE : slotE p x = ∑' n, slotCoeff p n * x ^ n := rfl
-  have heq : slotE p x - ∑ n ∈ range (N + 1), slotCoeff p n * x ^ n =
-      ∑' m, slotCoeff p (m + (N + 1)) * x ^ (m + (N + 1)) := by
-    rw [hE, ← hsplit]
-    ring
-  rw [heq]
-  refine ⟨tsum_nonneg fun m => hnn _, ?_⟩
-  refine Real.tsum_le_of_sum_range_le (fun m => hnn _) fun M => ?_
-  have h := slot_tail_le hp0 hp1 hx N M hρ
-  have e : ∑ m ∈ range M, slotCoeff p (m + (N + 1)) * x ^ (m + (N + 1)) =
-      ∑ m ∈ range M, slotCoeff p (N + 1 + m) * x ^ (N + 1 + m) :=
-    sum_congr rfl fun m _ => by rw [add_comm m (N + 1)]
-  rw [e]
-  exact h
-
-/-- **`E(x)` as a located cut** (route (a) of the owner ruling 2026-11-30). The partial sums
-converge to `slotE p x` in the sense of `QOU.Core.CutLimit.ConvergesTo`; the explicit rate is
-`slotE_sub_partial_le`. -/
-theorem slotE_convergesTo {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p < 1) (x : ℝ) :
-    ConvergesTo (fun N => ∑ n ∈ range N, slotCoeff p n * x ^ n) (slotE p x) := by
-  have h : Tendsto (fun N => ∑ n ∈ range N, slotCoeff p n * x ^ n) atTop (nhds (slotE p x)) :=
-    (summable_slot hp0 hp1 x).hasSum.tendsto_sum_nat
-  apply convergesTo_of_tendstoEps
-  intro ε hε
-  have h1 := (tendsto_order.1 h).1 (slotE p x - ε) (by linarith)
-  have h2 := (tendsto_order.1 h).2 (slotE p x + ε) (by linarith)
-  obtain ⟨N, hN⟩ := eventually_atTop.1 (h1.and h2)
-  exact ⟨N, fun n hn => abs_lt.mpr
-    ⟨by linarith [(hN n hn).1], by linarith [(hN n hn).2]⟩⟩
 
 end QOU.Transcendental.SlotRealEvaluation

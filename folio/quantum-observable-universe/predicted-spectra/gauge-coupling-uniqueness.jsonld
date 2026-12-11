@@ -14,7 +14,8 @@
   "kind": "corollary",
   "title": "Uniqueness of the scalar gauge coupling on $A \\otimes A$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-em-spectral-completeness"
+    "papers/quantum-observable-universe/blocks/thm-em-spectral-completeness",
+    "papers/quantum-observable-universe/blocks/rem-em-spectral-singlet-unit-object"
   ],
   "tags": [
     "uniqueness",
