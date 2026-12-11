@@ -200,7 +200,6 @@ export default chapter({
         "bring-reflection-parity-proof",
         "bring-spectral-sunset-selection",
         "bring-spectral-sunset-selection-proof",
-        "bring-sunset-selection-schur",
         "bring-discrete-sunset",
         "bring-discrete-sunset-proof",
         "bring-orbifold-signatures",
