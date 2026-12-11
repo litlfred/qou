@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:borromean-h4-categorical-derivation",
   title:
     "Borromean $h^4 = -3/4$ derived as $(-3) \\cdot (1/4)$ via R-matrix + Markov normalisation",
-  lean: { ref: "qou:QOU.BraidsAndKnots.borromean_h4_numeric_factorisation" },
+  lean: { ref: "qou:QOU.MassTheory.Backing.BorromeanH4CategoricalDerivation.borromean_h4_categorical_derivation" },
   uses: [
     "prop:borromean-markov-trace-closed-form",
     "prop:h3-markov-wenzl-weights",

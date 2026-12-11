@@ -1,5 +1,6 @@
 import QOU.MassTheory.PairSkeinMassConventionD
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.FieldSimp
 
 /-!
 # QOU.MassTheory.PairSkeinNucleon — nucleon masses under the pair Skein formula
@@ -47,19 +48,19 @@ open QOU.MassTheory.PairSkeinD
 variable {K : Type*} [Field K]
 
 /-- Crossing-pair mass `S_ab`, the convention-D Markov trace. -/
-def pairSkein (q a b : K) : K := pairMassD q a b
+noncomputable def pairSkein (q a b : K) : K := pairMassD q a b
 
 /-- Proton mass `S_uu + 2·S_ud` under the pair Skein formula. -/
-def protonMass (q u d : K) : K := pairSkein q u u + 2 * pairSkein q u d
+noncomputable def protonMass (q u d : K) : K := pairSkein q u u + 2 * pairSkein q u d
 
 /-- Neutron mass `2·S_ud + S_dd` under the pair Skein formula. -/
-def neutronMass (q u d : K) : K := 2 * pairSkein q u d + pairSkein q d d
+noncomputable def neutronMass (q u d : K) : K := 2 * pairSkein q u d + pairSkein q d d
 
 /-- The positive-crossing weight `w₊ = z_D`. -/
-def wPos (q : K) : K := zD q
+noncomputable def wPos (q : K) : K := zD q
 
 /-- The negative-crossing weight `w₋ = z_D − h`. -/
-def wNeg (q : K) : K := zD q - hD q
+noncomputable def wNeg (q : K) : K := zD q - hD q
 
 theorem kappaD_eq_wPos_add_wNeg (q : K) : kappaD q = wPos q + wNeg q := by
   rw [kappaD_eq]; unfold wPos wNeg; ring
@@ -94,8 +95,9 @@ theorem det_eq (a b : K) :
 /-- `κ ≠ 0` whenever `q ≠ 0`, `q² + 1 ≠ 0` and `q⁴ + 1 ≠ 0`. -/
 theorem kappaD_ne_zero (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
     (hq4 : q ^ 4 + 1 ≠ 0) : kappaD q ≠ 0 := by
-  rw [kappaD_closed q hq hq2]
-  exact div_ne_zero hq4 (mul_ne_zero hq hq2)
+  rw [kappaD_closed q (isUnit_iff_ne_zero.mpr hq) (isUnit_iff_ne_zero.mpr hq2),
+    Ring.inverse_eq_inv']
+  exact mul_ne_zero hq4 (inv_ne_zero (mul_ne_zero hq hq2))
 
 /-- **Inverse, up quark.** When `κ ≠ 0` and `3 ≠ 0`, `μ_u` is recovered from
 `(m_p, m_n)`. -/

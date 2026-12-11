@@ -81,4 +81,22 @@ theorem trace_ratio_observable (q : ℝ) (hq : 1 < q)
   apply this
   exact Nat.lt_of_lt_of_le (by omega : p < p + 1) (Finset.mem_Ico.mp hi).1
 
+/-- **Which generators cancel, from locality.** Let the generator volume at
+    `σ_i` be `F i t`, a function of the nucleon types `t`, that depends only on
+    the types of nucleons `j ≥ i` (the crossings of nucleon `i` with later
+    nucleons). If the decay changes the type of nucleon `p` alone, then
+    `V̂_i^par = V̂_i^dau` for every `i > p`, and the full product of squared
+    ratios equals the product over `i ≤ p`. -/
+-- Ref: [leitner2026] Ch. 7, §trace-ratio-observable
+theorem trace_ratio_observable_of_local {τ : Type*} (F : ℕ → (ℕ → τ) → ℝ)
+    (hloc : ∀ i (t t' : ℕ → τ), (∀ j, i ≤ j → t j = t' j) → F i t = F i t')
+    (t_par t_dau : ℕ → τ) (p : ℕ) (hdecay : ∀ j, j ≠ p → t_par j = t_dau j)
+    (hne : ∀ i, p < i → F i t_dau ≠ 0) (q : ℝ) (hq : 1 < q) :
+    ∀ A : ℕ, p ≤ A →
+      ∏ i ∈ Finset.range (A + 1), (F i t_par / F i t_dau) ^ 2
+      = trace_ratio_product (fun i => F i t_par) (fun i => F i t_dau) p := by
+  have hcancel : ∀ i, p < i → F i t_par = F i t_dau := fun i hi =>
+    hloc i t_par t_dau (fun j hj => hdecay j (by omega))
+  exact trace_ratio_observable q hq (fun i => F i t_par) (fun i => F i t_dau) p hcancel hne
+
 end QOU.Archimedean

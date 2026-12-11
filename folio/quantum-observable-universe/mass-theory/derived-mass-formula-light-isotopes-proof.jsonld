@@ -14,7 +14,8 @@
   "kind": "remark",
   "title": "Provenance of the terms of the derived light-isotope mass formula",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-derived-mass-formula-light-isotopes"
+    "papers/quantum-observable-universe/blocks/def-derived-mass-formula-light-isotopes",
+    "papers/quantum-observable-universe/blocks/rem-wedderburn-functional-atomic-reading"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-derived-mass-formula-light-isotopes",
   "text": "derived-mass-formula-light-isotopes-proof.md",

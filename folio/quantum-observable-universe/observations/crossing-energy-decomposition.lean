@@ -223,4 +223,32 @@ theorem ratio_two_one_ne_tanh (q : ℝ) (hq : 1 < q) :
   rw [ratio_general 2 1 q hq h]
   norm_num
 
+/-- **`prop:crossing-energy-decomposition`, all four claims.** For `q > 1`,
+`λ = ln q`, and a composite with `p` positive and `m` negative crossings:
+
+1. the channels are `(p - m) cosh λ` and `(p + m) sinh λ`, and they sum to the
+   crossing energy `p q - m q⁻¹`;
+2. the mirror (`p ↔ m`) negates the symmetric channel and fixes the
+   antisymmetric one;
+3. a composite and its mirror together carry `2 · E_asym`;
+4. for a positive closure (`m = 0`, `p ≥ 1`) the ratio is `tanh λ`, and for
+   `p ≠ m` it is `((p + m)/(p - m)) tanh λ`. -/
+-- Ref: [leitner2026] Ch. 7, §crossing-energy-decomposition
+theorem crossing_energy_decomposition (p m : ℕ) (q : ℝ) (hq : 1 < q) :
+    (symChannel p m q = ((p : ℝ) - m) * Real.cosh (Real.log q) ∧
+      asymChannel p m q = ((p : ℝ) + m) * Real.sinh (Real.log q) ∧
+      crossingEnergy p m q = symChannel p m q + asymChannel p m q) ∧
+    (symChannel m p q = -symChannel p m q ∧ asymChannel m p q = asymChannel p m q) ∧
+    crossingEnergy p m q + crossingEnergy m p q = 2 * asymChannel p m q ∧
+    (p ≠ 0 → asymChannel p 0 q / symChannel p 0 q = Real.tanh (Real.log q)) ∧
+    ((p : ℝ) - m ≠ 0 → asymChannel p m q / symChannel p m q
+      = (((p : ℝ) + m) / ((p : ℝ) - m)) * Real.tanh (Real.log q)) := by
+  have hq0 : 0 < q := by linarith
+  refine ⟨⟨?_, ?_, crossingEnergy_split p m q⟩, ⟨symChannel_mirror p m q,
+    asymChannel_mirror p m q⟩, ?_, fun hp => ratio_positive_braid p hp q hq,
+    fun hpm => ratio_general p m q hq hpm⟩
+  · unfold symChannel; rw [symmetricWeight_eq_cosh q hq0]
+  · unfold asymChannel; rw [antisymmetricWeight_eq_sinh q hq0]
+  · unfold crossingEnergy asymChannel antisymmetricWeight; ring
+
 end QOU.Braiding

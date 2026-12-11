@@ -29,7 +29,7 @@
     "lean-formalised",
     "draft"
   ],
-  "leanRef": "qou:QOU.Mass.SubsetCumulantRecursion.cum_eq_sizeCum",
+  "leanRef": "qou:QOU.MassTheory.Backing.SubsetCumulantRecursionBundle.subset_cumulant_recursion",
   "sorryFree": true,
   "text": "subset-cumulant-recursion.md",
   "provenance": "authored"

@@ -11,4 +11,4 @@ $$
 
 and $b^2 \neq 0$, $\hbar_q \neq 0$ for $q \neq 1$ with $[3]_q \neq 0$.
 
-*Item 3.* With $q = 1 + t$, $\hbar_q = t/(1+t) = t - t^2 + O(t^3)$, so $\hbar_q^4 = t^4 - 4t^5 + O(t^6)$; the coefficient $b^2$ also depends on $t$, so we need its first two Taylor coefficients. At $q = 1$, $b^2(1) = [3]_1/[2]_1^2 = 3/4$. Since $b^2$ is bar-even, $f(q) = b^2(q)$ satisfies $f(q^{-1}) = f(q)$, and differentiating at $q = 1$ gives $f'(1) = -f'(1)$, so $b^2 = 3/4 + O(t^2)$. The $t^5$ coefficient of $b^2\hbar_q^4$ is therefore $\tfrac34 \cdot (-4) = -3 \neq 0$, and the factor $1 - b^2\hbar_q^4$ has an odd-degree term. $\blacksquare$
+*Item 3.* With $q = 1 + t$, $\hbar_q = t/(1+t) = t - t^2 + O(t^3)$, so $\hbar_q^4 = t^4 - 4t^5 + O(t^6)$; the coefficient $b^2$ also depends on $t$, requiring its first two Taylor coefficients. At $q = 1$, $b^2(1) = [3]_1/[2]_1^2 = 3/4$. Since $b^2$ is bar-even, $f(q) = b^2(q)$ satisfies $f(q^{-1}) = f(q)$, and differentiating at $q = 1$ gives $f'(1) = -f'(1)$, so $b^2 = 3/4 + O(t^2)$. The $t^5$ coefficient of $b^2\hbar_q^4$ is therefore $\tfrac34 \cdot (-4) = -3 \neq 0$, and the factor $1 - b^2\hbar_q^4$ has an odd-degree term. $\blacksquare$

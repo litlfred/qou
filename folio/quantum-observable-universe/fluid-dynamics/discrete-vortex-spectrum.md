@@ -20,7 +20,7 @@ Then:
 
    where $I_q$ represents the $q$-deformed moment of inertia of the filament cross-section.
 
-3. The ladder modes $E_\pm$ of the weight-space decomposition mediate transitions between intensity levels $j \to j'$ under the strict selection rule $|j - j'| = 1$. The energy exchanged evaluates to
+3. Transitions between neighbouring intensity levels, $j \to j'$ with $|j - j'| = 1$, exchange the energy difference of the two levels. The selection rule is part of the vortex model; it is not produced by the ladder operators $E_\pm$, which change the weight $m$ within a fixed spin $j$. The energy exchanged evaluates to
 
    $$
      \Delta E_{j \to j'} = 
@@ -31,6 +31,8 @@ Then:
 4. In the :refterm[classical limit]{#classical-limit-functor} $q \to 1$:
    - $[k]_q \to k$, returning the classical Kelvin-wave spectrum.
    - $[j]_q[j+1]_q \to j(j+1)$, reducing the energy levels to the rigid-rotor spectrum of standard angular momentum.
-   - The selection rule $\Delta j = \pm 1$ reduces to the classical dipole selection rule.
+   - The selection rule $\Delta j = \pm 1$ has the form of the classical dipole selection rule.
+
+The first two limits in item 4 hold independently of items 1–3, which are the conjectural part: they are properties of the $q$-number alone. Writing $[k]_q = q^{k-1} + q^{k-3} + \cdots + q^{-(k-1)}$, a sum of $k$ powers of $q$, each term equals $1$ at $q = 1$, so $[k]_1 = k$, and since $[k]_q$ is a Laurent polynomial in $q$ this value is also its limit as $q \to 1$; applied to the factors of $[n]_q[n+1]_q$ for integer $n$ this gives the rigid-rotor values $n(n+1)$.
 
 **Archimedean specialisation.** What follows sits on the archimedean side of the algebraic→archimedean wall: it invokes real- or complex-analytic constructs — real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the aether parameter $q_0$. Any generic categorical / $q$-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.

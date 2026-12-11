@@ -23,7 +23,7 @@
     "existence",
     "connection"
   ],
-  "leanRef": "qou:QOU.CategoricalConnection.exists",
+  "leanRef": "qou:QOU.CategoricalConnection.exists_kaehler",
   "text": "categorical-connection-exists.md",
   "leanSource": "categorical-connection-exists.lean",
   "provenance": "authored"

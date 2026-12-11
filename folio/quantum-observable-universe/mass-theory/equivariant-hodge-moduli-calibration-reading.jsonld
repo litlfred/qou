@@ -12,7 +12,7 @@
   ],
   "label": "rem:equivariant-hodge-moduli-calibration-reading",
   "kind": "remark",
-  "title": "What the three-parameter count says about the calibrations",
+  "title": "The three-parameter count and the calibrations",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-equivariant-hodge-moduli-three-parameters",
     "papers/quantum-observable-universe/blocks/conj-calibration-cohomology-alignment"

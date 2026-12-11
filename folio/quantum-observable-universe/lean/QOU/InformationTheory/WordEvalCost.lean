@@ -64,4 +64,15 @@ theorem traceCost_not_superPoly (d : ℕ) :
   rw [e] at hn
   exact lt_irrefl _ hn
 
+/-- **Bounded-width trace cost** (`prop:bounded-width-trace-cost`), collected: the evaluator returns
+`tr(M₁ ⋯ M_c)`, uses `d · c · d²` multiplications, which is at most `d³ c`, and at fixed `d` the
+count is not super-polynomial in `c`. -/
+theorem bounded_width_trace_cost (l : List (Matrix (Fin d) (Fin d) K)) :
+    (traceCost l).1 = Matrix.trace l.prod ∧
+    (traceCost l).2 = d * (l.length * (d * d)) ∧
+    (traceCost l).2 ≤ d ^ 3 * l.length ∧
+    ¬ QOU.Information.SuperPolynomial (fun c => d * (c * (d * d))) :=
+  ⟨traceCost_fst l, traceCost_snd l, by rw [traceCost_snd]; nlinarith [Nat.zero_le d],
+   traceCost_not_superPoly d⟩
+
 end QOU.Information.WordEval

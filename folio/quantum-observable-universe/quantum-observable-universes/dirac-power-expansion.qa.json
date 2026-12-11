@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8ccc918ca548",
+          "ts": "6cf2b4147235",
+          "lean": "59a35a39b3d9",
+          "lean_statement": "2d4f299f5f3d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-qou-universes-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:54:11.869Z",
+        "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
+        "notes": "Compared items 1-5 with QOU.DiracPowerExpansion (lean/QOU/Core/DiracPowerExpansion.lean): twoTerm_sq, trace_twoTerm_sq, trace_twoTerm_pow_four (lean.ref; coefficients 1,4,4,2,4,1 over the six rotation classes, cyclic R-linear t), trace_rankOne (finite free M, trace of x -> f(s x) v is f(s v)), weights_sum_one (q unit). Generic a,b in commutative R, M an R-algebra: same generality as the narrative proof's reduction; sorry-free. Narrative proof explains each item (rotation-class count for item 3). Note: 'weights lie in Z[q^-1]' (item 5, second half) is not formalised; trivial."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:54:11.869Z"
+}

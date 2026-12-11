@@ -5,11 +5,16 @@ export default proposition({
   title:
     "Classical Turing-completeness of steady Euler / Reeb flows (Cardona–Miranda–Peralta-Salas–Presas)",
   lean: {
-    ref: "qou:QOU.InformationTheory.ReebTuringClassical",
+    ref: "qou:QOU.Information.ReebTuringClassical",
     validation: "not_checked",
   },
   uses: [],
   cites: ["cardona2021", "cardona2023"],
+  provedIn: {
+    cite: "cardona2021",
+    locator:
+      "main theorem (Turing-complete Reeb flow on a closed contact 3-manifold with undecidable trajectory reachability); Riemannian 3-sphere steady-Euler realization in cardona2023",
+  },
   tags: [
     "reeb-flow",
     "euler-flow",
@@ -19,6 +24,7 @@ export default proposition({
     "information-theory",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "Lean ref repointed from the drifted name QOU.InformationTheory.ReebTuringClassical to QOU.Information.ReebTuringClassical. That theorem proves only the computational step, that the halting predicate on program codes is not a computable predicate (Mathlib ComputablePred.halting_problem). The flow-theoretic content, the Etnyre–Ghrist correspondence and the Turing-complete Reeb flow, is a cited published theorem [cardona2021, cardona2023] and is not formalised." },
     {
       kind: "note",
       date: "2026-07-25",

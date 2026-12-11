@@ -238,4 +238,21 @@ noncomputable def ordering_jet_compatibility : Prop :=
   ∀ n : ℕ, WellFounded (fun (w w' : MonomialBasis) =>
     degLex w w' ∧ ∀ g ∈ w, g < n)
 
+/-- **Ordering–jet compatibility, items 1–4 bundled.** For a strictly monotone
+    relabelling `φ` of the alphabet (the jet embedding): (1) `degLex` is carried
+    along `ℓ_n(w) = w.map φ`; (2) it is compatible with multiplication of words
+    on both sides; (3) it is well-founded on each level; (4) reduction terminates
+    from every word of a finite level. The order is the same relation on words
+    at every level, so a leading monomial does not depend on the level. -/
+-- Ref: [leitner2026] §3/ordering-jet-compatibility
+theorem ordering_jet_compatibility_items {φ : ℕ → ℕ} (hφ : StrictMono φ) :
+    (∀ a b : MonomialBasis, degLex a b → degLex (a.map φ) (b.map φ)) ∧
+    (∀ a b c d : MonomialBasis, degLex a b → degLex (c ++ a ++ d) (c ++ b ++ d)) ∧
+    (∀ n, 0 < n → WellFounded (fun (w w' : MonomialBasis) =>
+      degLex w w' ∧ ∀ g ∈ w, g < n)) ∧
+    (∀ n (w : MonomialBasis), (∀ g ∈ w, g < n) →
+      Acc (fun (u v : MonomialBasis) => degLex u v ∧ ∀ g ∈ u, g < n) w) :=
+  ⟨fun _ _ h => ordering_extends hφ h, fun a b c d h => ordering_compatible a b c d h,
+    fun n hn => wellfounded_at_level n hn, fun n w hw => direct_limit_terminates n w hw⟩
+
 end QOU.Torsion

@@ -28,7 +28,7 @@
     "bar-involution",
     "sign-twist"
   ],
-  "leanRef": "qou:QOU.BraidKnot.ExplicitCentralIdempotentGeneral.explicit_central_idempotent_cross_checks",
+  "leanRef": "qou:QOU.BraidKnot.ExplicitCentralIdempotentCentreBasis.explicit_central_idempotent_cross_checks_all",
   "text": "explicit-central-idempotent-cross-checks.md",
   "provenance": "authored"
 }

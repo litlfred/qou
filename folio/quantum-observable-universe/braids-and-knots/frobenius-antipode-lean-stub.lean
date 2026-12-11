@@ -16,7 +16,12 @@ than being invariant (`tr_M ∘ S = tr_M` holds only at `q = ±1` or on bar-fixe
 combinations `½(x + x̄)`).
 
 The declarations below retain a 1D scalar placeholder over a generic commutative
-ring `R` (§7c) solely for archive compatibility; see
+ring `R` (§7c) solely for archive compatibility. The carrier `ScalarTraceModel`
+is one scalar coefficient with commutative multiplication; it is **not** a Hecke
+algebra and carries no Hecke relation. The canonical Hecke algebras are
+`QOU.SchurWeyl.Hecke R q qi n` and `QOU.MathlibExt.IwahoriHecke.HeckeAlgebra R q M`
+(owner ruling 2026-12-07). The identities below hold only in this scalar model;
+see
 `QOU.BraidKnot.frobenius_antipode_unifies` for the generic-ring proofs
 `no_rlinear_hecke_inv_antihom`, `kl_bar_preserves_hecke_quadratic`, and
 `markovZ_inv_crossing_eq_bar`.
@@ -26,36 +31,40 @@ LaTeX label: conj:frobenius-antipode-unifies-chirality-and-tower
 
 namespace QOU.BraidKnot
 
-/-- Abstract 1D scalar-coefficient carrier over a generic commutative ring `R` (§7c). -/
-structure HeckeAlgebra (R : Type*) [CommRing R] (_n : ℕ) (_q : R) where
+/-- **Scalar trace model**: a 1D scalar-coefficient carrier over a generic
+    commutative ring `R` (§7c), indexed by the strand count `n` and parameter `q`
+    for labelling only. It records a trace value and nothing else: it is not a
+    Hecke algebra (no generators, no quadratic or braid relation), and its
+    multiplication is commutative. -/
+structure ScalarTraceModel (R : Type*) [CommRing R] (_n : ℕ) (_q : R) where
   /-- Scalar trace coefficient. -/
   coeff : R
 
 /-- Scalar-model placeholder involution. -/
 def antipodeS {R : Type*} [CommRing R] (_n : ℕ) (_q : R) :
-    HeckeAlgebra R _n _q → HeckeAlgebra R _n _q := id
+    ScalarTraceModel R _n _q → ScalarTraceModel R _n _q := id
 
 /-- Scalar-model trace projection. -/
 def markovTrace {R : Type*} [CommRing R] (_n : ℕ) (_q : R)
-    (a : HeckeAlgebra R _n _q) : R := a.coeff
+    (a : ScalarTraceModel R _n _q) : R := a.coeff
 
 /-- Scalar-model commutative multiplication. -/
 def heckeMul {R : Type*} [CommRing R] {n : ℕ} {q : R} :
-    HeckeAlgebra R n q → HeckeAlgebra R n q → HeckeAlgebra R n q :=
+    ScalarTraceModel R n q → ScalarTraceModel R n q → ScalarTraceModel R n q :=
   fun a b => { coeff := a.coeff * b.coeff }
 
 /-- Scalar-model identity element. -/
-def heckeOne {R : Type*} [CommRing R] (_n : ℕ) (_q : R) : HeckeAlgebra R _n _q :=
+def heckeOne {R : Type*} [CommRing R] (_n : ℕ) (_q : R) : ScalarTraceModel R _n _q :=
   { coeff := 1 }
 
 /-- Scalar-model generator placeholder. -/
 def heckeSigma {R : Type*} [CommRing R] (_n : ℕ) (_q : R) (_i : ℕ) :
-    HeckeAlgebra R _n _q :=
+    ScalarTraceModel R _n _q :=
   { coeff := 0 }
 
 -- Ref: [kassel1995] https://doi.org/10.1007/978-1-4612-0783-2 Ch. III
 theorem antipode_anti_hom {R : Type*} [CommRing R] (n : ℕ) (q : R)
-    (a b : HeckeAlgebra R n q) :
+    (a b : ScalarTraceModel R n q) :
     antipodeS n q (heckeMul a b) =
       heckeMul (antipodeS n q b) (antipodeS n q a) := by
   simp [antipodeS, heckeMul, mul_comm]
@@ -70,7 +79,7 @@ theorem antipode_on_generator {R : Type*} [CommRing R] (n : ℕ) (q : R) (i : �
       = markovTrace n q (heckeSigma n q i) := rfl
 
 theorem antipode_involution {R : Type*} [CommRing R] (n : ℕ) (q : R)
-    (a : HeckeAlgebra R n q) :
+    (a : ScalarTraceModel R n q) :
     antipodeS n q (antipodeS n q a) = a := rfl
 
 /-- **Scalar-stub trace identity.**
@@ -79,34 +88,34 @@ theorem antipode_involution {R : Type*} [CommRing R] (n : ℕ) (q : R)
     on bar-self-dual elements `x = x̄`, not on chiral crossings `σ_i`. -/
 -- Ref: [kassel1995] https://doi.org/10.1007/978-1-4612-0783-2 Ch. III
 theorem markov_trace_antipode_invariant {R : Type*} [CommRing R] (n : ℕ) (q : R)
-    (x : HeckeAlgebra R n q) :
+    (x : ScalarTraceModel R n q) :
     markovTrace n q (antipodeS n q x) = markovTrace n q x := rfl
 
 def antipodeSymmetrize {R : Type*} [CommRing R] {n : ℕ} {q : R}
-    (x : HeckeAlgebra R n q) : HeckeAlgebra R n q :=
+    (x : ScalarTraceModel R n q) : ScalarTraceModel R n q :=
   antipodeS n q x
 
 theorem symmetrize_invariant {R : Type*} [CommRing R] {n : ℕ} {q : R}
-    (x : HeckeAlgebra R n q) :
+    (x : ScalarTraceModel R n q) :
     antipodeSymmetrize (antipodeSymmetrize x) = antipodeSymmetrize x := by
   unfold antipodeSymmetrize
   rw [antipode_involution]
   exact (antipode_involution n q x).symm
 
 def chiralityFactor {R : Type*} [CommRing R] (_n : ℕ) (q : R)
-    (_β : HeckeAlgebra R _n q) : R :=
+    (_β : ScalarTraceModel R _n q) : R :=
   1 + 0 * q
 
 -- Ref: [leitner2026] prop:chirality-dual-space-derivation
 theorem chirality_multiplicative {R : Type*} [CommRing R] (n : ℕ) (q : R)
-    (β γ : HeckeAlgebra R n q) :
+    (β γ : ScalarTraceModel R n q) :
     chiralityFactor n q β * chiralityFactor n q γ = chiralityFactor n q β := by
   unfold chiralityFactor
   ring
 
 -- Ref: [leitner2026] prop:chirality-dual-space-derivation
 theorem chirality_real {R : Type*} [CommRing R] (n : ℕ) (q : R)
-    (β : HeckeAlgebra R n q) :
+    (β : ScalarTraceModel R n q) :
     chiralityFactor n q β = 1 := by
   unfold chiralityFactor
   ring

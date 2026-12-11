@@ -20,7 +20,7 @@
     "mass-tower",
     "markov-trace"
   ],
-  "leanRef": "qou:QOU.BraidKnot.QDilogCoeffHasSum.hasSum_coeff",
+  "leanRef": "qou:QOU.Transcendental.MassTheory.Backing.MtowerQBase.mtower_q_base",
   "text": "mtower-q-base.md",
   "provenance": "authored"
 }

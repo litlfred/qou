@@ -1,13 +1,14 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:q-ns-nonlinear-uniqueness",
+export default conjecture({
+  label: "conj:q-ns-nonlinear-uniqueness",
+  renamedFrom: ["prop:q-ns-nonlinear-uniqueness"],
   lean: { ref: "qou:QOU.FluidDynamics.p1_nonlinear_uniqueness", validation: "not_checked" },
   title:
     "Nonlinear estimates and uniqueness for the $q$-Navier--Stokes system",
   uses: [
-    "prop:q-spectral-sobolev",
-    "thm:q-ns-wellposedness",
+    "conj:q-spectral-sobolev",
+    "conj:q-ns-wellposedness",
   ],
   tags: [
     "nonlinear-estimate",
@@ -18,6 +19,7 @@ export default proposition({
     "regularity",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "Open; tracked by bean qou-6cf9 (prove or refute)." },
     {
       kind: "note",
       date: "2026-08-07",

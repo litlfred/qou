@@ -24,7 +24,7 @@
     "minimal-polynomial",
     "splitting-field"
   ],
-  "leanRef": "qou:QOU.Archimedean.GoldenQuartetGalois.golden_quartet_galois",
+  "leanRef": "qou:QOU.Archimedean.GoldenQuartetGalois.golden_quartet_galois_statement",
   "text": "golden-quartet-galois.md",
   "leanSource": "golden-quartet-galois.lean",
   "provenance": "authored"

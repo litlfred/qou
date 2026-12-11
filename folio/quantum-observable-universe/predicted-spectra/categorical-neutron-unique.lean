@@ -1,4 +1,5 @@
 import Mathlib.Data.Real.Basic
+import QOU.MassTheory.BorromeanNormalForm
 
 
 /-!
@@ -69,5 +70,25 @@ theorem CategoricalNeutron.unique_up_to_isotopy
   cases Q
   simp only [CategoricalNeutron.mk.injEq]
   exact ⟨e1, e2, e3, e4⟩
+
+universe u
+
+/-- **The normal form of 𝔫 = 𝓑₃(𝔲, 𝔡, 𝔡) is unique.** (1) Any coordinate vector on the
+    normal-form basis of `H₃` that evaluates to the Borromean word `(σ₁σ₂⁻¹)³` in
+    every algebra satisfying the Hecke relation `σᵢ² = c σᵢ + 1` and the braid
+    relation is `borromeanPow c 3` (proved through a faithful 6×6 left regular
+    representation). (2) Conjugate braids need not share a normal form: `σ₂` is
+    conjugate to `σ₁` by `σ₁σ₂`, yet the two generators differ. The isotopy of
+    the three labelled Borromean closures is not formalised. -/
+theorem CategoricalNeutron.unique_normal_form {R : Type u} [CommRing R] [Nontrivial R] (c : R) :
+    (∀ v : BorromeanNF.Coord R,
+      (∀ (A : Type u) [Ring A] [Algebra R A] (s1 s2 : A),
+        s1 * s1 = c • s1 + 1 → s2 * s2 = c • s2 + 1 → s1 * s2 * s1 = s2 * s1 * s2 →
+        BorromeanNF.eval s1 s2 v = (s1 * (s2 - c • (1 : A))) ^ 3) →
+      v = BorromeanNF.borromeanPow c 3) ∧
+    (∀ (A : Type u) [Ring A] (s1 s2 : A), s1 * s2 * s1 = s2 * s1 * s2 →
+      s1 * s2 * s1 = s2 * (s1 * s2)) ∧ BorromeanNF.L1 c ≠ BorromeanNF.L2 c :=
+  ⟨fun v hv => BorromeanNF.borromean_normal_form_unique c v hv,
+    BorromeanNF.generators_conjugate_distinct c⟩
 
 end QOU

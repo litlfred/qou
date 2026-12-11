@@ -1,5 +1,6 @@
 import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic.Ring
+import Mathlib.Algebra.Ring.GeomSum
 
 /-!
 # QOU.FluidDynamics.kelvin_dispersion_derivation — Kelvin dispersion from the q-Laplacian
@@ -91,5 +92,32 @@ theorem kelvin_undamped_dispersion {K : Type*} [CommRing K] [LinearOrder K] [IsS
 theorem kelvin_damped_decay {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] [ctx : KelvinDispersionContext K] (k : ℕ) :
     ctx.gamma k * (2 * ctx.Lq ^ 2) = ctx.nuq * (ctx.qInt k) ^ 2 :=
   ctx.decay k
+
+/-! ### The ladder, derived
+
+The context field `zDq_ladder` is the following identity of the symmetric `q`-derivative
+`D_q f(z) = (f(qz) − f(q⁻¹z))/((q − q⁻¹) z)` on a monomial, stated division-free over any
+commutative ring with `u` in the slot of `q⁻¹`: the coefficient `[k]_q` is the polynomial
+`∑_{j<k} q^j u^{k−1−j}`, which is `(q^k − q^{−k})/(q − q^{−1})` when `u = q⁻¹` and
+`q − q⁻¹` is invertible. -/
+
+/-- The `q`-integer as a polynomial in `q` and `u = q⁻¹`: `[k]_q = ∑_{j<k} q^j u^{k−1−j}`. -/
+def qIntPoly {R : Type*} [CommRing R] (q u : R) (k : ℕ) : R :=
+  ∑ j ∈ Finset.range k, q ^ j * u ^ (k - 1 - j)
+
+/-- **`z D_q (zᵏ) = [k]_q zᵏ`, division-free.** `(qz)ᵏ − (uz)ᵏ = (q − u)·[k]_q·zᵏ`: dividing
+by `(q − u)·z` and multiplying by `z` is the ladder `z D_q (zᵏ) = [k]_q zᵏ`. -/
+theorem zDq_monomial {R : Type*} [CommRing R] (q u z : R) (k : ℕ) :
+    (q * z) ^ k - (u * z) ^ k = (q - u) * (qIntPoly q u k * z ^ k) := by
+  rw [mul_pow, mul_pow, ← sub_mul, ← geom_sum₂_mul, qIntPoly]
+  ring
+
+/-- **`Δ_q (zᵏ) = −[k]_q² zᵏ` from the ladder.** Applying `z D_q` twice to `zᵏ` multiplies
+by `[k]_q` each time, so `−(z D_q)²` has coefficient `−[k]_q²`: with `c = [k]_q`, the
+step `(qz)ᵏ − (uz)ᵏ = (q − u)·c·zᵏ` applied to `c·zᵏ` gives `(q − u)·c²·zᵏ`. -/
+theorem zDq_monomial_twice {R : Type*} [CommRing R] (q u z : R) (k : ℕ) :
+    qIntPoly q u k * ((q * z) ^ k - (u * z) ^ k)
+      = (q - u) * ((qIntPoly q u k) ^ 2 * z ^ k) := by
+  rw [zDq_monomial]; ring
 
 end QOU.FluidDynamics
