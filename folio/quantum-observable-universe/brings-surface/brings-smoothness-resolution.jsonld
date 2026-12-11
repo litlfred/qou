@@ -23,7 +23,7 @@
     "branch-point",
     "color"
   ],
-  "leanRef": "qou:QOU.BringsSurface.brings_smoothness_resolution",
+  "leanRef": "qou:QOU.BringsSurface.SmoothnessResolution.brings_smoothness_resolution",
   "text": "brings-smoothness-resolution.md",
   "leanSource": "brings-smoothness-resolution.lean",
   "provenance": "authored"

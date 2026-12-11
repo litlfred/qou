@@ -33,7 +33,7 @@
     "references/riera-rodriguez-1992",
     "references/blanes-casas-oteo-ros2009"
   ],
-  "leanRef": "qou:QOU.BringsSurface.mi_sw_abelianisation",
+  "leanRef": "qou:QOU.BringsSurface.MISWAbelianisation.mi_cartan_abelianisation",
   "text": "mi-sw-abelianisation.md",
   "provenance": "authored"
 }

@@ -36,7 +36,7 @@
     "hitchin-section",
     "verlinde-formula"
   ],
-  "leanRef": "qou:QOU.BringsSurface.ComplexifiedCartanModularDoubleHitchinBridge.gysin_split_exact_bring_g4",
+  "leanRef": "qou:QOU.BringsSurface.UnitTangentGysin.bring_unit_tangent_h1",
   "text": "complexified-cartan-modular-double-hitchin.md",
   "provenance": "authored"
 }

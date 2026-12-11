@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:bring-orbifold-signatures",
   title: "Orbifold signatures of the symmetry quotients of Bring's surface",
-  lean: { ref: "qou:QOU.Brings.OrbifoldSignatures.cone_orders_derived" },
+  lean: { ref: "qou:QOU.Brings.OrbifoldSignaturesBlock.orbifold_signatures_block" },
   uses: ["prop:bring-harmonic-types", "prop:bring-reflection-parity"],
   tags: ["brings-surface", "orbifold", "representation-theory", "quotients"],
   proofs: ["prf:bring-orbifold-signatures"],
@@ -13,6 +13,12 @@ export default proposition({
       date: "2026-11-28",
       body:
         "Bean `qou-u81q`, owner card 2026-11-28 (\"Both\"). Lean, sorry-free: `QOU/BringsSurface/BringOrbifoldSignatures.lean`. The cone points of every `B/H` are derived from class distributions and fixed-cell counts. The `B/(H × c)` table is computed by `computations/probes/bring_orbifold_signatures_probe.py` and checked in Lean for consistency (orbifold Euler characteristic, mirror criterion, valid underlying surfaces); it is not derived there. The class distributions of the 19 subgroup classes come from the enumeration probe of `bring-symmetry-quotients`.",
+    },
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body:
+        "Owner ruling 2026-12-11 (Formalise now); partial. New Lean, sorry-free: `QOU.Brings.OrbifoldSignaturesBlock.orbifold_signatures_block` in `QOU/BringsSurface/BringOrbifoldSignaturesBlock.lean`. Derived: the fixed cells of every element of S5, counted over the 120 darts for one element per class and carried to every conjugate by the dart bijection x ↦ yx, and their identification with the inputs of the cone formula; with the existing cone formula, Euler-characteristic, mirror-criterion and surface-validity checks. Still not derived in Lean: the class distributions of the 19 subgroup classes (enumeration probe), the Burnside and orbit–stabiliser steps from fixed cells to cone points, and the item (ii) table, which comes from the quotient complexes of the probe `computations/probes/bring_orbifold_signatures_probe.py`. A direct kernel computation of stabilisers over explicit subgroups ran out of memory on this machine. Tracked in bean `qou-a56g`.",
     },
   ],
 });

@@ -5,13 +5,19 @@ export default proposition({
   title:
     "Smoothness of the Bring's surface and intrinsic resolution of projection singularities",
   tags: ["brings-surface", "smooth", "resolution", "branch-point", "color"],
-  lean: { ref: "qou:QOU.BringsSurface.brings_smoothness_resolution",
+  lean: { ref: "qou:QOU.BringsSurface.SmoothnessResolution.brings_smoothness_resolution",
     validation: "not_checked",
   },
   uses: [
     "rem:color-bundles",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body:
+        "Formalised under the owner ruling of 2026-12-11 (\"Formalise now\"): `QOU/BringsSurface/BringSmoothnessResolution.lean`, `brings_smoothness_resolution`, sorry-free. Item 1 is the Vandermonde/two-value argument of the block-local file, reproduced in the library. Item 2 is new and replaces the old ring identity: for the three colour values $r_1,r_2,r_3$ over $z$ and a branch point $z_c$, `intrinsic_resolution` proves the exact identity $(r_1-r_2)^2\\,W = -(z-z_c)\\,Q(z,z_c)$ with $W = ((r_1-r_3)(r_2-r_3))^2$, $Q(z_c,z_c) = D'(z_c) \\neq 0$ (Bézout certificate for $D$, `branch_point_simple`), and $W \\neq 0$ at the branch point (`no_triple_root`: the colour cubic never has a triple root in characteristic zero). So $z - z_c$ is a unit times $\\delta^2$. Nothing is cited. The block-local declarations are kept.",
+    },
     {
       kind: "caveat",
       date: "2026-11-24",

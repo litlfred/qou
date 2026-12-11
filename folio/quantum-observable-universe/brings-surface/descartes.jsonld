@@ -25,7 +25,7 @@
     "terminal-object",
     "brings-surface"
   ],
-  "leanRef": "qou:QOU.Archimedean.descartes",
+  "leanRef": "qou:QOU.BringsSurface.DescartesRigidity.descartes_rigidity",
   "text": "descartes.md",
   "leanSource": "descartes.lean",
   "provenance": "authored"

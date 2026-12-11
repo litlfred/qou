@@ -3,11 +3,17 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:bring-discrete-sunset",
   title: "The exact discrete sunset on the Bring map graph",
-  lean: { ref: "qou:QOU.Brings.DiscreteSunset.discrete_sunset" },
+  lean: { ref: "qou:QOU.Brings.DiscreteSunsetBlock.discrete_sunset_block" },
   uses: ["prop:bring-spectral-sunset-selection", "prop:bring-reflection-parity"],
   tags: ["brings-surface", "harmonics", "representation-theory", "two-loop", "selection-rule", "graph-laplacian"],
   proofs: ["prf:bring-discrete-sunset"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body:
+        "Formalised as one block theorem under the owner ruling of 2026-12-11 (\"Formalise now\"): `QOU/BringsSurface/BringDiscreteSunsetBlock.lean`, `discrete_sunset_block`, the conjunction of parts (i)–(vi), sorry-free, by `decide +kernel` on the integer matrices plus a short polynomial argument. New here: part (iii) in full (`allowed_triples_nonzero`: $26$ allowed unordered nontrivial triples, $25$ with nonzero partial sunset, the only zero being $\\mathrm{std}^+\\otimes\\mathrm{std}^+\\otimes[3,2]^+$); and part (v)'s claim that the splitting is not the loop order, as `sunset_not_polynomial_in_laplacian` and `bubble_not_polynomial_in_laplacian` (any $p(\\Delta)$ is the scalar $p(2)$ on both $[3,2]^+$ and $[3,1,1]^-$, the two kernels are not), with `sunset_equivariant` for their invariance. Not formalised: the dimension counts $7$ (commutant) and $6$ (span of the powers of $\\Delta$) quoted as explanation in (v); the non-membership they explain is proved directly.",
+    },
     {
       kind: "status",
       date: "2026-11-29",

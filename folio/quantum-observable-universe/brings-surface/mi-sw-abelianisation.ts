@@ -2,11 +2,12 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:mi-sw-abelianisation",
-  lean: { ref: "qou:QOU.BringsSurface.mi_sw_abelianisation",
-    validation: "stub",
+  lean: { ref: "qou:QOU.BringsSurface.MISWAbelianisation.mi_cartan_abelianisation",
+    validation: "not_checked",
   },
   title: "Abelianisation of the MI integral on exceptional divisors under a Cartan hypothesis",
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Owner ruling 2026-12-11 (Formalise now); partial. New Lean, sorry-free, over any commutative ring: `QOU.BringsSurface.MISWAbelianisation.mi_cartan_abelianisation` in `QOU/BringsSurface/MISWAbelianisationCartan.lean` proves Step 2 of the proof in discrete form: an ordered product of Cartan factors diag(z, z⁻¹) is the Cartan element of the product of the multipliers and does not depend on the order of the factors, while off the Cartan subalgebra the order matters (EF ≠ FE); and the Killing form gives K(cH, cH) = 8c². Not formalised: the limit from ordered products to the multiplicative integral (archimedean, with D(z) = exp(aH)), the identification of the Cartan coefficient with the prolonged Seiberg–Witten differential (an assumption of the statement), and the residue theorem of Step 3. Tracked in bean `qou-fu3g`. The class `MISWAbelianisation` and `mi_sw_abelianisation` are kept." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration mi_sw_abelianisation proves the equality of the two sequences only by projecting the field abelianises of the hypothesis class MISWAbelianisation, so it assumes the conclusion; the abelianisation of the multiplicative integral on the exceptional divisor is not formalised." },
     {
       kind: "note",
