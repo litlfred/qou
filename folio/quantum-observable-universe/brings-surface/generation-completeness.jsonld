@@ -14,7 +14,11 @@
   "kind": "theorem",
   "title": "Generation completeness: all embeddable knots are reachable",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-torus-embeddable-complete"
+    "papers/quantum-observable-universe/blocks/prop-torus-embeddable-complete",
+    "papers/quantum-observable-universe/blocks/prop-torus-knot-generators"
+  ],
+  "cites": [
+    "references/lickorish1997"
   ],
   "tags": [
     "completeness",

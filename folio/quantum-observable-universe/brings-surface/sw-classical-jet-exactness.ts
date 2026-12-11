@@ -8,7 +8,7 @@ export default proposition({
   title: "The classical-jet prolongation of $\\lambda_{\\mathrm{SW}}$ is exact for $n \\ge 1$",
   uses: [
     "prop:sw-period-residue-sum",
-    "prop:mi-sw-abelianisation",
+    "conj:mi-sw-abelianisation",
   ],
   proofs: ["prf:sw-classical-jet-exactness"],
   authorNotes: [

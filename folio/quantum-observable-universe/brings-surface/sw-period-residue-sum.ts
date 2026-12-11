@@ -7,13 +7,15 @@ export default proposition({
     validation: "validated",
   },
   title: "The Seiberg–Witten period is an algebraic residue sum",
-  cites: ["donagi1997"],
+  cites: ["donagi1997", "forster1981", "ahlfors1979"],
+  provedIn: { cite: "forster1981", locator: "Thm. 10.21 (residue theorem on a compact Riemann surface); the bounding-cycle form, the classical-jet vanishing and the bar-symmetry of the branch locus are argued in prf:sw-period-residue-sum" },
   uses: [
-    "prop:mi-sw-abelianisation",
+    "conj:mi-sw-abelianisation",
     "rem:brings-smoothness",
   ],
   proofs: ["prf:sw-period-residue-sum"],
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Result-completeness drain (owner standing rule 2026-12-11): the residue-sum identity is the residue theorem, cited (provedIn forster1981); its Lean formalisation is tracked by bean qou-w8z3. The statement and proof no longer rely on conj:mi-sw-abelianisation (now a conjecture, qou-mgbh): $\\lambda_{\\mathrm{SW}}^{(n)}$ enters as a meromorphic form with poles at the branch points." },
     {
       kind: "caveat",
       date: "2026-11-29",

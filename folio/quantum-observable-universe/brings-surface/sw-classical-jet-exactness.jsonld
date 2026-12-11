@@ -15,7 +15,7 @@
   "title": "The classical-jet prolongation of $\\lambda_{\\mathrm{SW}}$ is exact for $n \\ge 1$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-sw-period-residue-sum",
-    "papers/quantum-observable-universe/blocks/prop-mi-sw-abelianisation"
+    "papers/quantum-observable-universe/blocks/conj-mi-sw-abelianisation"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-sw-classical-jet-exactness"
