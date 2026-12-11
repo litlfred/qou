@@ -1,0 +1,216 @@
+{
+ "name": "aomega-m3-pretzel-stokes-x-deformed",
+ "description": "Numerical (Borel-Pade) Stokes constants of the (-2,3,7) pretzel level-2 state integral at x=e^{0.1}: complex<-(-1.80) = Q(X+1/X), complex<-0.755 = -1, 1.247<-complex = -Q(X+1/X), -0.445<-complex = +-Q(X+1/X); Q=qtilde^{1/2}, X=xtilde^{1/2}.",
+ "computation": "aomega-m3-pretzel-stokes-x-deformed",
+ "engine": "python+mpmath",
+ "scriptFile": "pretzel237_stokes_x/stokes.py",
+ "computedAt": "2026-12-11T18:13:57.712481+00:00",
+ "durationMs": 0,
+ "auditOnly": true,
+ "auditDoc": "docs/audits/2026-12-11-pretzel-237-stokes-x-deformed.md",
+ "parameters": {
+  "knot": "pretzel(-2,3,7)",
+  "v": "0.05",
+  "x": "e^{2v}",
+  "series_order_K": 70,
+  "series_dps": 300,
+  "borel_pade_dps": 90,
+  "Q": "qtilde^{1/2}=exp(-i pi/tau)",
+  "X": "xtilde^{1/2}=exp(v/tau)",
+  "saddle_order": [
+   "-1.80",
+   "c-",
+   "c+",
+   "-0.445",
+   "0.755",
+   "1.247"
+  ],
+  "normalisation": "Phi_s = sqrt(i) exp(V0/hbar + T1)/sqrt(-2 V2) phi_s(hbar), hbar=2 pi i tau; -1.80 lift with msh=-1"
+ },
+ "data": {
+  "entries": [
+   {
+    "entry": "c- <- -1.80",
+    "claim": "Q^1 * X+1/X",
+    "segment_rays_deg": "40_25_58",
+    "r": "0.25",
+    "tau": "(0.0478777776949 + 0.0401742256054j)",
+    "value_over_Q^c": "(2.07872568164 - 0.641309547495j)",
+    "ratio_to_claim": "(1.000009478 + 5.700218161e-6j)"
+   },
+   {
+    "entry": "c- <- -1.80",
+    "claim": "Q^1 * X+1/X",
+    "segment_rays_deg": "40_25_58",
+    "r": "0.28",
+    "tau": "(0.0600578843405 + 0.0503945485994j)",
+    "value_over_Q^c": "(2.05757650698 - 0.405305911242j)",
+    "ratio_to_claim": "(1.000016292 - 9.457314587e-5j)"
+   },
+   {
+    "entry": "c- <- -1.80",
+    "claim": "Q^1 * X+1/X",
+    "segment_rays_deg": "40_25_58",
+    "r": "0.31",
+    "tau": "(0.0736168709837 + 0.0617718892909j)",
+    "value_over_Q^c": "(2.04014041251 - 0.268804040694j)",
+    "ratio_to_claim": "(0.9994807863 - 0.0001529888626j)"
+   },
+   {
+    "entry": "c- <- 0.755",
+    "claim": "Q^0 * -1",
+    "segment_rays_deg": "40_25_58",
+    "r": "0.25",
+    "tau": "(0.0478777776949 + 0.0401742256054j)",
+    "value_over_Q^c": "(-0.999855891638 - 0.00045869293525j)",
+    "ratio_to_claim": "(0.9998558916 + 0.0004586929352j)"
+   },
+   {
+    "entry": "c- <- 0.755",
+    "claim": "Q^0 * -1",
+    "segment_rays_deg": "40_25_58",
+    "r": "0.28",
+    "tau": "(0.0600578843405 + 0.0503945485994j)",
+    "value_over_Q^c": "(-1.00162727273 + 0.000477174362004j)",
+    "ratio_to_claim": "(1.001627273 - 0.000477174362j)"
+   },
+   {
+    "entry": "c- <- 0.755",
+    "claim": "Q^0 * -1",
+    "segment_rays_deg": "40_25_58",
+    "r": "0.31",
+    "tau": "(0.0736168709837 + 0.0617718892909j)",
+    "value_over_Q^c": "(-0.999598885421 + 0.00257621335627j)",
+    "ratio_to_claim": "(0.9995988854 - 0.002576213356j)"
+   },
+   {
+    "entry": "1.247 <- c+",
+    "claim": "Q^1 * -(X+1/X)",
+    "segment_rays_deg": "77_70_85",
+    "r": "0.22",
+    "tau": "(0.0108876310302 + 0.0471595111356j)",
+    "value_over_Q^c": "(-1.09679410877 + 0.387628178978j)",
+    "ratio_to_claim": "(0.9960985611 + 0.006471325768j)"
+   },
+   {
+    "entry": "1.247 <- c+",
+    "claim": "Q^1 * -(X+1/X)",
+    "segment_rays_deg": "77_70_85",
+    "r": "0.25",
+    "tau": "(0.0140594408965 + 0.0608981290491j)",
+    "value_over_Q^c": "(-1.42272416022 + 0.267537644553j)",
+    "ratio_to_claim": "(0.9861841703 - 0.01154342959j)"
+   },
+   {
+    "entry": "1.247 <- c+",
+    "claim": "Q^1 * -(X+1/X)",
+    "segment_rays_deg": "77_70_85",
+    "r": "0.265",
+    "tau": "(0.0157971877913 + 0.0684251377995j)",
+    "value_over_Q^c": "(-1.54132286929 + 0.244712522951j)",
+    "ratio_to_claim": "(0.9930589216 - 0.02596348081j)"
+   },
+   {
+    "entry": "1.247 <- c+",
+    "claim": "Q^1 * -(X+1/X)",
+    "segment_rays_deg": "77_70_85",
+    "r": "0.28",
+    "tau": "(0.0176361626606 + 0.0763906130792j)",
+    "value_over_Q^c": "(-1.65150803619 + 0.230594907003j)",
+    "ratio_to_claim": "(1.009068215 - 0.03740835141j)"
+   },
+   {
+    "entry": "1.247 <- c+",
+    "claim": "Q^1 * -(X+1/X)",
+    "segment_rays_deg": "77_70_85",
+    "r": "0.31",
+    "tau": "(0.0216177963224 + 0.0936369632259j)",
+    "value_over_Q^c": "(-1.8596605791 + 0.188324211422j)",
+    "ratio_to_claim": "(1.058848885 - 0.03846238945j)"
+   },
+   {
+    "entry": "-0.445 <- c+",
+    "claim": "Q^1 * +-(X+1/X)",
+    "segment_rays_deg": "51_48_54",
+    "r": "0.22",
+    "tau": "(0.0304591069268 + 0.0376138645345j)",
+    "value_over_Q^c": "(1.78112259439 - 1.12019178295j)",
+    "ratio_to_claim": "(1.068782143 - 0.02871705485j)"
+   },
+   {
+    "entry": "-0.445 <- c+",
+    "claim": "Q^1 * +-(X+1/X)",
+    "segment_rays_deg": "51_48_54",
+    "r": "0.25",
+    "tau": "(0.0393325244406 + 0.0485716225911j)",
+    "value_over_Q^c": "(1.84425831564 - 0.614937878969j)",
+    "ratio_to_claim": "(1.004509871 - 0.0003439638122j)"
+   },
+   {
+    "entry": "-0.445 <- c+",
+    "claim": "Q^1 * +-(X+1/X)",
+    "segment_rays_deg": "51_48_54",
+    "r": "0.28",
+    "tau": "(0.0493387186583 + 0.0609282433782j)",
+    "value_over_Q^c": "(1.78297784583 - 0.310291663866j)",
+    "ratio_to_claim": "(0.9310253569 + 0.02877130541j)"
+   }
+  ],
+  "S_I_to_II": {
+   "rows_cols": [
+    "-1.80",
+    "c-",
+    "c+",
+    "-0.445",
+    "0.755",
+    "1.247"
+   ],
+   "Q": "qtilde^{1/2}",
+   "sigma": "xtilde^{1/2}+xtilde^{-1/2}",
+   "offdiag": {
+    "c-": {
+     "-1.80": "Q s",
+     "c+": "-Q^4 s^2",
+     "-0.445": "2 Q s",
+     "0.755": "-1",
+     "1.247": "Q s"
+    },
+    "c+": {
+     "-1.80": "Q s",
+     "c-": "Q^2",
+     "-0.445": "2 Q s",
+     "0.755": "-1",
+     "1.247": "Q s"
+    },
+    "-0.445": {
+     "-1.80": "Q^2 s^2",
+     "c-": "Q s",
+     "c+": "Q s",
+     "0.755": "-Q s",
+     "1.247": "Q^2 s^2"
+    },
+    "0.755": {
+     "-1.80": "Q^3 (s^3-s)",
+     "c-": "Q^2 (s^2-1)",
+     "c+": "Q^2 (s^2-1)",
+     "-0.445": "2 Q^3 (s^3-s)",
+     "1.247": "Q^3 (s^3-s)"
+    },
+    "1.247": {
+     "-1.80": "-Q^2 s^2",
+     "c-": "-Q s",
+     "c+": "-Q s",
+     "-0.445": "-2 Q^2 s^2",
+     "0.755": "Q s"
+    }
+   },
+   "evaluated_at_tau": "0.25^2 e^{30 deg i}",
+   "relative_agreement": "1e-22 (next q-tilde order)",
+   "script": "pretzel237_stokes_x/exactS.py"
+  }
+ },
+ "verdict": "NUMERICAL: S+(x;0) entries at half-integer qtilde carry odd sigma = xtilde^{1/2}+xtilde^{-1/2}, matching the 2026-09-13 ring verdict entry by entry; moduli match GZ (2,1,2,2) at x=1. Region route: S_{I->II} = C_II C_I^{-1} from integer region data is unipotent with entries Q^c p(sigma), p in Z[sigma], parity of c = parity of p.",
+ "assertions": [],
+ "q0Anchor": "independent",
+ "q0AnchorReason": "no q0-dependent field; pure knot-invariant numerics"
+}
