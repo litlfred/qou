@@ -289,6 +289,39 @@ theorem capacitated_shell_occupancy_or_hole_pos
     0 < u ∨ 0 < w := by
   omega
 
+/-- **Proposition `prop:nuclear-chamber-groebner-basis`** (resolving declaration), over any
+linearly ordered additive commutative group `R`: (1) the eleven rules lie in `ker A₀` and are
+strictly cost-decreasing on the physical chamber; (2) the `⁵He`, `¹²C`, `¹⁴N`, `⁹Be`, `⁹B` normal
+forms, each irreducible; (3) the Hoyle orientation, the Mayer–Jensen magic closures and the
+non-vanishing of capacitated shell fibers. The Graver counts, the reduced-Gröbner-basis claim and
+shell confluence are `conj:nuclear-chamber-graver-enumeration`, not stated here. -/
+theorem nuclear_chamber_groebner_basis_statement
+    {R : Type*} [AddCommGroup R] [LinearOrder R] [IsOrderedAddMonoid R] :
+    (∀ r : Fin 11, ∀ row : Fin 2, ∑ j : Fin 6, A0Cluster row j * gPhys r j = 0) ∧
+    (∀ Bd Bt Bh Ba : R, inPhysicalChamber Bd Bt Bh Ba →
+      ∀ r : Fin 11, 0 < ipObj (clusterReducedCost Bd Bt Bh Ba) (gPhys r)) ∧
+    (reduceGPhysSteps 10 ![2, 3, 0, 0, 0, 0] = ![0, 1, 0, 0, 0, 1] ∧
+      isIrreducibleGPhys ![0, 1, 0, 0, 0, 1] = true) ∧
+    (reduceGPhysSteps 20 ![6, 6, 0, 0, 0, 0] = ![0, 0, 0, 0, 0, 3] ∧
+      reduceGPhysSteps 20 ![7, 7, 0, 0, 0, 0] = ![0, 0, 1, 0, 0, 3] ∧
+      reduceGPhysSteps 20 ![4, 5, 0, 0, 0, 0] = ![0, 1, 0, 0, 0, 2] ∧
+      reduceGPhysSteps 20 ![5, 4, 0, 0, 0, 0] = ![1, 0, 0, 0, 0, 2] ∧
+      isIrreducibleGPhys ![0, 0, 0, 0, 0, 3] = true ∧
+      isIrreducibleGPhys ![0, 0, 1, 0, 0, 3] = true ∧
+      isIrreducibleGPhys ![0, 1, 0, 0, 0, 2] = true ∧
+      isIrreducibleGPhys ![1, 0, 0, 0, 0, 2] = true) ∧
+    (∀ cAlpha cBe8 cC12 : R, 2 • cAlpha < cBe8 → cC12 < 3 • cAlpha →
+      (∑ j : Fin 3, AHoyle j * gBe8Fission j = 0) ∧
+      (∑ j : Fin 3, AHoyle j * gHoyleFusion j = 0) ∧
+      0 < ipObj ![cAlpha, cBe8, cC12] gBe8Fission ∧
+      0 < ipObj ![cAlpha, cBe8, cC12] gHoyleFusion) ∧
+    mayerJensenCaps.scanl (· + ·) 0 = [0, 2, 8, 20, 28, 50, 82, 126] ∧
+    (∀ u w C : ℕ, u + w = C → 1 ≤ C → 0 < u ∨ 0 < w) :=
+  ⟨gPhys_in_kernel_A0, fun _ _ _ _ hC => gPhys_strict_cost_decrease_of_chamber hC,
+    he5_normal_form_eq_alpha_neutron, light_nuclide_normal_forms,
+    fun a b c h1 h2 => hoyle_triple_alpha_bottleneck a b c h1 h2,
+    mayerJensen_cumulative_magic, fun _ _ _ h1 h2 => capacitated_shell_occupancy_or_hole_pos h1 h2⟩
+
 /-! ## §5. Bootstrap Derivation-Gap Theorems (`(D,Q)` Axial Coherence & `a+b=7` Meson Uniqueness) -/
 
 section BootstrapGapClosures

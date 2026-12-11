@@ -1,0 +1,3 @@
+This remark evaluates item 5 of [the nine-strand reduction](#prop:nine-strand-conditional-discharge) on a rational window for the input $q_0$. It is a numerical placement, not part of the proposition, and has no Lean proof.
+
+For $q \in [\tfrac{11099}{10000}, \tfrac{11100}{10000}]$, rational interval arithmetic places the $q$-regular volume scale window $[V_{\mathrm{lo}}, V_{\mathrm{hi}}]$ of $\Lambda = V\,\mathfrak{m}_e$ strictly between $1$ and the Reeb-tick scales: $1 < V_{\mathrm{lo}} < V_{\mathrm{hi}} < (q(q - 1))^{-1} < q((q - 1)(2q - 1))^{-1}$. So on this window the two families of scales of item 5 do not overlap.

@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Standing rule 4: the statement is narrowed to what the Lean proves: for real q > 0, q != 1, the completed system is a Gröbner--Shirshov basis with unit leading coefficients and normal forms are unique coefficientwise (new resolving theorem nuclear_groebner_reduction_statement in QOU/GrobnerShirshov/NuclearGroebnerReductionStatement.lean). Existence for every word (termination) and the ground ring Z[q, q^-1] (bean qou-qspu) move to rem:nuclear-groebner-reduction-scope. The 2026-11-29 caveat is superseded." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration nuclear_groebner_reduction is a proposition naming the existence of a reduced normal form of bounded length and is not proved; that G is a Gröbner–Shirshov basis of the ideal and that the normal form is unique are not formalised." },
     {
       kind: "refined-framing",
@@ -22,7 +23,7 @@ export default proposition({
     "temperley-lieb",
     "admissible-system",
   ],
-  lean: { ref: "qou:QOU.Archimedean.nuclear_groebner_reduction",
+  lean: { ref: "qou:QOU.GrobnerShirshov.Hecke.nuclear_groebner_reduction_statement",
     validation: "not_checked",
   },
   uses: [

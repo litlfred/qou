@@ -34,7 +34,7 @@
     "drip-line",
     "hoyle-state"
   ],
-  "leanRef": "qou:QOU.MathlibInfra.gPhys_strict_cost_decrease_of_chamber",
+  "leanRef": "qou:QOU.MathlibInfra.nuclear_chamber_groebner_basis_statement",
   "text": "nuclear-chamber-groebner-basis.md",
   "provenance": "authored"
 }

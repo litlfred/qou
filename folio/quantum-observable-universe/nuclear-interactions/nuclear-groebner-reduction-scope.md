@@ -1,0 +1,5 @@
+This remark records what [the nuclear Gröbner reduction](#prop:nuclear-groebner-reduction) does not yet prove.
+
+**Termination and existence.** Length-lexicographic order well-orders the monomials, and each reduction step removes its leading monomial and introduces only smaller ones, so every reduction sequence is expected to terminate and every braid word to have a normal form. Combined with confluence this would give existence and uniqueness of $r(\beta, G)$ for every $\beta \in B_A$. The termination argument is not formalised for the completed Hecke system acting on arbitrary elements.
+
+**Ground ring.** In the model $q$ is a categorical invariant, not a free parameter, and the natural ground ring is $R = \mathbb{Z}[q, q^{-1}]$. The Gröbner--Shirshov property of $G$ over $R$ is expected to hold by the same overlap resolutions, since every leading coefficient is $\pm 1$ and every resolution is a polynomial identity in $q^{\pm 1}$, but it is checked here only for real $q > 0$, $q \neq 1$.

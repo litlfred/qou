@@ -5,8 +5,8 @@ export default proposition({
   title:
     "Physical cluster chamber, drip-line monomer reduction, and the Hoyle triple-alpha bottleneck",
   lean: {
-    ref: "qou:QOU.MathlibInfra.gPhys_strict_cost_decrease_of_chamber",
-    validation: "validated",
+    ref: "qou:QOU.MathlibInfra.nuclear_chamber_groebner_basis_statement",
+    validation: "not_checked",
   },
   proofs: ["prf:nuclear-chamber-groebner-basis"],
   uses: [
@@ -36,6 +36,7 @@ export default proposition({
     "hoyle-state",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Standing rule 1: the Graver/circuit/universal-Gröbner/fan counts, the claim that the eleven rules are the minimal reduced Gröbner basis, and shell confluence move to conj:nuclear-chamber-graver-enumeration (bean qou-tduc). The 2026-11-29 caveat is resolved by the narrowing; lean.ref is the bundle nuclear_chamber_groebner_basis_statement covering all remaining items." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration `gPhys_strict_cost_decrease_of_chamber` proves that each of the eleven binomials strictly decreases the cluster cost inside the physical chamber; the Graver, circuit, universal Gröbner and Gröbner-fan counts ($28$, $17$, $27$, $73$) and the reducedness of the eleven-element basis are not formalised by it." },
     {
       kind: "note",
