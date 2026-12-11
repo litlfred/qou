@@ -39,9 +39,6 @@ export default chapter({
       blocks: [
         "particle-conjectures-intro",
         "higgs-t28",
-        "s5-equivariant-torus-knots",
-        "s5-equivariant-torus-knots-table-data",
-        "s5-equivariant-torus-knots-proof",
         "symmetry-preserving-leptons",
         "three-generations-even-ladder",
         "three-generations-even-ladder-proof",
@@ -150,6 +147,7 @@ export default chapter({
         "conditional-hypotheses-ew-nine-strand-intro",
         "alpha-em-two-loop-bloch-schwinger",
         "electroweak-vev-fixed-point",
+        "electroweak-vev-tree-factor-pointer",
         "electroweak-unitarity-triangle-conjecture",
         "weak-axial-cabibbo-cayley",
         "neutron-lifetime-weak-bridge",

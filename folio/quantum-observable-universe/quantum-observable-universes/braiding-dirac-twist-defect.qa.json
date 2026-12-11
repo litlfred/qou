@@ -1,0 +1,40 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "46ad27251c58",
+          "ts": "09fd02d10af6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:dirac-sibling-author-review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T14:22:09.854Z",
+        "reviewed_sha": "8fcab99138668b38112b082fe71e6474d84f4710",
+        "notes": "Author review (not independent), 2026-12-10: every numbered item of the statement matched to a conjunct of the bundled Lean theorem (same hypotheses; Lean is over a preadditive category, which contains the R-linear case); composition order and biproduct legs checked (D = i1 x+ p0 + i0 x- p1 is fst>>x+>>inr + snd>>x->>inl); Lean compiled with lean-direct, axioms propext/Quot.sound (+Classical.choice only via Mathlib Mat R in the cellular bridge). Independent re-review requested in the PR."
+      },
+      {
+        "field_hash": {
+          "md": "46ad27251c58",
+          "ts": "09fd02d10af6",
+          "lean": "9f221aa6ec79",
+          "lean_statement": "a88b001214d0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T18:49:50.435Z",
+        "reviewed_sha": "421f7fa4d624f895fcbd5ef2a1a0b73ccbe34923",
+        "notes": "Independent agreement review (reviewer did not author). T2OddDirac.braiding_dirac_twist_defect = braidDirac_sq_twist + braidDirac_sq_eq_id_iff. Balancing hypotheses as stated (theta_{X(x)Y} = beta_{Y,X} beta_{X,Y} (theta_X (x) theta_Y), both orders); twist-defect blocks theta_{X(x)Y} o (theta_X^-1 (x) theta_Y^-1) match; item 3 is stated against i0 p0 + i1 p1, which the narrative identifies with the identity because it assumes a biproduct (Lean uses a bicone and proves the equation with i0 p0 + i1 p1, the precise form). Item 1 is braidDirac_sq. Narrative proof explains. Axioms propext, Quot.sound. Compiled here: lean-direct-cone -j 1 (T2OddDirac 2/2, CellDiracBridge 3/3); no sorry."
+      }
+    ]
+  },
+  "updated_at": "2026-12-10T18:49:50.435Z"
+}

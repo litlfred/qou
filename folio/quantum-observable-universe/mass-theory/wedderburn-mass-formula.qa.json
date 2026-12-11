@@ -1179,6 +1179,25 @@
         "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
         "severity": "major",
         "evidence": "lean.ref QOU.WedderburnMass.atomicMass is a definition with free beta_2, beta_3 and free invariants; the .ts notes of 2026-11-29 and 2026-12-07 say the same. The theorem's proved content per the narrative proof (Steps 1-3: T(X) is the regular representation of R[sigma], T(X)T(X') = T(XX'), det T(X) = lambda_sym * lambda_alt, tr_M(X_i) = z (M_i)_12 + (M_i)_22, the extremal-block correspondence) has no Lean behind this ref. The listed side facts (extremal_exhausts_iff_n_le_three, adjacentChain_twice_lt_allPairs_twice, beta3_of_beta2) match the statement's side remarks but not the correspondence. Fix: point lean.ref at (or add) ring-level lemmas for the transfer-matrix homomorphism, the determinant factorisation and the trace readout over a CommRing with q a unit, plus a capstone; the mass formula stays a definition. Also note: Step 3.1 calls tr_M(X_i) the standard-block readout, but the Markov trace is a weighted sum over all blocks; the narrative should say why it is attached to the standard block."
+      },
+      {
+        "field_hash": {
+          "md": "c31d59eecf61",
+          "ts": "936a9d16d54b",
+          "lean": "c5fcc5859bea",
+          "lean_statement": "98074f6c4f3d"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T18:48:20.634Z",
+        "reviewed_sha": "da606524753f2dee40444f8ba4d9ada4ec344641",
+        "severity": "minor",
+        "evidence": "One sentence still claims more than is proved. wedderburn-mass-formula.md, last paragraph: 'The three blocks read here are the extremal ones, labelled by (n), (n-1,1) and (1^n).' The readouts are Phi_2, Phi_3 (the two one-dimensional characters (n), (1^n), via det/trace of M_i) and Phi_1, which the statement itself calls the Markov-trace readout; nothing in the statement, the proof or the Lean (three_invariant_readouts, phi1_eq, phi2_eq, phi2_add_phi3) reads the (n-1,1) block. The PR body says this exact claim ('Phi_1 <-> the standard (n-1,1) block') was dropped as unprovable, so the sentence reintroduces it. Everything else agrees: items 1-3 = transfer_mul/transfer_chain, epsSym_mul/epsAlt_mul, det_transfer/trace_transfer, markov_readout, bundled in three_invariant_readouts; log readouts = phi1_eq, phi2_eq, phi2_add_phi3 (any L additive on products of nonzero elements, e.g. ln|.| at R = R); weights = qInt3_mul_h, hecke_sq, weights_relation; n >= 4 partitions = extra_partitions_of_four_le, the block correspondence cited (Geck-Pfeiffer). Fix: e.g. 'The blocks read here are the two one-dimensional extremal blocks (n) and (1^n), through Phi_2 and Phi_3, together with the Markov readout Phi_1; for n = 3 the extremal blocks (3), (2,1), (1^3) are all the blocks ...'. Compiled standalone (lean, LEAN_NUM_THREADS=1): exit 0, no sorry, axioms propext, Classical.choice, Quot.sound.",
+        "notes": "Independent reviewer (did not author). Narrative proof Steps 1-7 explain the mechanism and pass the exposition bar; only the one statement sentence fails."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -2273,6 +2292,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T23:36:46.316Z",
+  "updated_at": "2026-12-10T18:48:20.634Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }
