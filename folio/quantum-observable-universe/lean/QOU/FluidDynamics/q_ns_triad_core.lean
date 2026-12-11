@@ -27,7 +27,7 @@ No empirical value enters any proof.
 ## References
 
 - [leitner2026] fluid-dynamics/q-navier-stokes.md (`def:q-navier-stokes`)
-- [leitner2026] fluid-dynamics/quantum-peter-weyl.md (`thm:quantum-peter-weyl`)
+- [leitner2026] fluid-dynamics/quantum-peter-weyl.md (`conj:quantum-peter-weyl`)
 -/
 
 namespace QOU.FluidDynamics.ModalTriad

@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "cartier-foata1969",
+  "type": "book",
+  "title": "Problèmes combinatoires de commutation et réarrangements",
+  "author": [
+    {
+      "family": "Cartier",
+      "given": "Pierre"
+    },
+    {
+      "family": "Foata",
+      "given": "Dominique"
+    }
+  ],
+  "publisher": "Springer",
+  "publisher-place": "Berlin, Heidelberg",
+  "collection-title": "Lecture Notes in Mathematics",
+  "collection-number": 85,
+  "issued": {
+    "date-parts": [
+      [
+        1969
+      ]
+    ]
+  },
+  "DOI": "10.1007/BFb0079468",
+  "URL": "https://doi.org/10.1007/BFb0079468",
+  "note": "Verified 2026-12-10 by web search (doi.org unreachable from the sandbox); DOI matches the Springer landing page. Trace monoids, Cartier-Foata normal form; cited by rem:trace-monoid-braid-words and prop:trace-prefix-causal-site."
+}

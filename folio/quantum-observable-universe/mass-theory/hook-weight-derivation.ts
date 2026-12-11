@@ -12,6 +12,7 @@ export default conjecture({
     "conj:shell-transition-knot",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "Tracking: bean qou-6fc7 holds the open work on this conjecture (result-completeness case (b), issue #13032)." },
     { kind: "status", body: "In the Lean, $\\beta_4 = -\\tfrac12 w_{[2,2]}(4)$ is the definition of $\\beta_4$. That this is the coefficient of $\\Phi_4$ in the four-channel mass formula is not derived. The weight $w_{[2,2]}(4) = ([4]_q/[2]_q)^2/[4]_q!$ is itself computable." },
     {
       kind: "note",

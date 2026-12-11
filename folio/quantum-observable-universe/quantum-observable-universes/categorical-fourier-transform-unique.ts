@@ -1,15 +1,13 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:categorical-fourier-unique",
+export default conjecture({
+  label: "conj:categorical-fourier-unique",
   title: "Uniqueness of the categorical Fourier transform",
-  lean: { ref: "qou:QOU.CategoricalFourier.unique",
-    validation: "not_checked",
-  },
   uses: [
-    "prop:categorical-fourier-exists",
-    "prop:categorical-laplace-unique",
+    "conj:categorical-fourier-exists",
+    "conj:categorical-laplace-unique",
+    "conj:categorical-laplace-monoidal",
   ],
-  proofs: ["prf:categorical-fourier-unique"],
-  tags: ["uniqueness", "fourier"],
+  tracking: ["qou-wmcj"],
+  tags: ["uniqueness", "fourier", "conditional"],
 });

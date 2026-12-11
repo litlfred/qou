@@ -14,5 +14,4 @@ As a check, the right-hand side is
 $(q^2 - q^{-2})\sigma_1 + q + q^{-1} = [2]_q\bigl((q - q^{-1})\sigma_1 + 1\bigr)$,
 which is $[2]_q\sigma_1^2$ by the Hecke relation. The identity needs only that
 $q$ is a unit, for the cleared form, and that $[2]_q$ is a unit, for the
-projector form; it is checked in Lean as
-`QOU.HopfSymmetric.hopf_symmetric_decomposition`. $\square$
+projector form. $\square$

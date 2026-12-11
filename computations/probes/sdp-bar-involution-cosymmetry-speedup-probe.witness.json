@@ -1,0 +1,251 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-09T00:34:56.063822+00:00",
+  "commitSha": "690e213467017300730bdbf5bb4a613e83736163",
+  "assertions": [
+    {
+      "name": "cholesky_2x_folding_accuracy_below_1e_90",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "Karapetiants-Samko 2x block-folded Cholesky agrees with unfolded O(d^3) Cholesky to < 1e-90"
+    },
+    {
+      "name": "nondegenerate_ipm_certificate_agreement_below_1e_80",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "Folded (d/2)-dimensional 85-dps IPM agrees with unfolded d-dimensional IPM to < 1e-80"
+    },
+    {
+      "name": "h3_229a_yudovich_cosymmetry_agreement_below_1e_80",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "229-mass-number H_3(q_0) cosymmetry certificates match unfolded 85-dps IPM to < 1e-80 with KKT < 1e-90"
+    },
+    {
+      "name": "dense_cholesky_2x_folding_speedup_exceeds_5x",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "Dense 85-dps O(d^3) Cholesky 2x folding achieves >= 5x measured wall-clock speedup (asymptotic 8x)"
+    },
+    {
+      "name": "nuclide_229a_sweep_speedup_exceeds_100x",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "Karapetiants-Samko 6->4 folding + Yudovich cosymmetry quotient solves all 229 A-values > 100x faster"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 7,
+  "computation": "sdp-bar-involution-cosymmetry-speedup-probe",
+  "scriptFile": "sdp_bar_involution_cosymmetry_speedup_probe.py",
+  "scriptHash": "25f1c11646ab",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/sdp_bar_involution_cosymmetry_speedup_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/sdp_bar_involution_cosymmetry_speedup_probe.py"
+  },
+  "description": "Certified 85-dps benchmark witness for Compute Accelerator 1 (qou-ca1y): Karapetiants-Samko bar-involution 2x basis folding (~8x dense O(d^3) Cholesky/KKT reduction) + Yudovich cosymmetry analytic face quotient across 85-dps LP/SDP solvers and the 229-mass-number H_3(q_0) nuclide chart sweep (0 float64).",
+  "parameters": {
+    "work_dps": 112,
+    "out_dps": 85,
+    "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+  },
+  "data": {
+    "cholesky_karapetiants_samko_2x_folding": [
+      {
+        "d_full": 48,
+        "d_folded": 24,
+        "exact_cubic_op_ratio": 8,
+        "unfolded_ms": "51.4503",
+        "folded_ms": "9.01027",
+        "measured_speedup_x": "5.7102",
+        "max_err_q_invariant_rhs": "2.43642e-114",
+        "max_err_general_rhs": "4.87285e-114"
+      },
+      {
+        "d_full": 64,
+        "d_folded": 32,
+        "exact_cubic_op_ratio": 8,
+        "unfolded_ms": "110.612",
+        "folded_ms": "18.5716",
+        "measured_speedup_x": "5.956",
+        "max_err_q_invariant_rhs": "1.62428e-114",
+        "max_err_general_rhs": "2.03035e-114"
+      },
+      {
+        "d_full": 96,
+        "d_folded": 48,
+        "exact_cubic_op_ratio": 8,
+        "unfolded_ms": "360.219",
+        "folded_ms": "53.2541",
+        "measured_speedup_x": "6.7642",
+        "max_err_q_invariant_rhs": "2.43642e-114",
+        "max_err_general_rhs": "4.06071e-114"
+      }
+    ],
+    "nondegenerate_bar_symmetric_ipm_85dps": [
+      {
+        "d_full": 24,
+        "d_folded": 12,
+        "ipm_iterations_unfolded": 43,
+        "ipm_iterations_folded": 43,
+        "unfolded_ms": "2214.3",
+        "folded_ms": "420.364",
+        "measured_speedup_x": "5.2676",
+        "primal_obj_85dps": "34.78720088967574413227716921749367881931056705715219209412780339737956145880819581633",
+        "y0_star_85dps": "2.898933407472978677689764101457806568275880588096016007843983616448296788234016318007",
+        "active_set": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "max_certificate_discrepancy": "2.48666e-82",
+        "unfolded_degenerate_face_skew_drift": "4.00974e-10",
+        "folded_skew_drift_exact": "0.0",
+        "folded_duality_gap": "2.48666e-82",
+        "folded_kkt_primal_residual": "0.0",
+        "folded_kkt_dual_residual": "2.48784e-90"
+      },
+      {
+        "d_full": 36,
+        "d_folded": 18,
+        "ipm_iterations_unfolded": 42,
+        "ipm_iterations_folded": 43,
+        "unfolded_ms": "5818.78",
+        "folded_ms": "1030.16",
+        "measured_speedup_x": "5.6484",
+        "primal_obj_85dps": "55.6191077915432676891329284907140789211146403037817172840694793378363382177620128648",
+        "y0_star_85dps": "4.634925649295272307427744040892839910092886691981809773672456611486361518146834405355",
+        "active_set": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35
+        ],
+        "max_certificate_discrepancy": "5.43558e-82",
+        "unfolded_degenerate_face_skew_drift": "9.8703e-11",
+        "folded_skew_drift_exact": "0.0",
+        "folded_duality_gap": "5.43558e-82",
+        "folded_kkt_primal_residual": "0.0",
+        "folded_kkt_dual_residual": "9.91537e-90"
+      }
+    ],
+    "h3_nuclide_chart_229a_yudovich_cosymmetry_sweep": {
+      "n_distinct_a": 229,
+      "d_full": 6,
+      "d_folded": 4,
+      "d_quotient": 1,
+      "cosymmetry_analytic_face_all": true,
+      "active_channels": [
+        "γ"
+      ],
+      "reference_8_sample_ms": "884.636",
+      "reference_229_projected_ms": "25322.7",
+      "accelerated_229_total_ms": "47.2744",
+      "projected_sweep_speedup_x": "535.653",
+      "max_obj_discrepancy_vs_unfolded_ipm": "5.28889e-84",
+      "max_dual_discrepancy_vs_unfolded_ipm": "3.85173e-89",
+      "max_duality_gap_across_229": "1.42873e-100",
+      "max_kkt_residual_across_229": "1.71448e-100",
+      "pb208_x_star_85dps": [
+        "2305.035210645906236459031625655564918103130453211915219629106374147483709055134147061",
+        "-2076.648366432670959235617888950260162783066040715011791225809147782412664792272239335",
+        "-2076.648366432670959235617888950260162783066040715011791225809147782412664792272239335",
+        "1870.890482666015764126212097271430817932686032185654571629314540491755638141183884575",
+        "1870.890482666015764126212097271430817932686032185654571629314540491755638141183884575",
+        "-1685.519443112595846240220042297906228402370436153200780436117159566169655752957437541"
+      ],
+      "pb208_y0_star_85dps": "0.0",
+      "pb208_y_star_85dps": [
+        "1.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0"
+      ]
+    },
+    "summary_metrics": {
+      "overall_max_discrepancy": "5.43558e-82",
+      "best_dense_cholesky_speedup_x": "6.7642",
+      "best_nondegenerate_ipm_speedup_x": "5.6484",
+      "nuclide_229a_sweep_speedup_x": "535.653"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

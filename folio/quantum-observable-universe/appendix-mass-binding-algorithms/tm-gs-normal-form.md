@@ -1,4 +1,4 @@
-*Let $\mathcal{N}(Z, N)$ be a :refterm[nucleus]{#stable-nucleus} with $A \geq 2$ nucleons, with each crossing between nucleons of types $\tau_i$ and $\tau_j$ at generator $\sigma_i$ the linear element $c\,\sigma_i + d \in H_A(q)$, and let*
+*Let $q$ be real with $q > 0$ and $q \neq 1$. Let $\mathcal{N}(Z, N)$ be a :refterm[nucleus]{#stable-nucleus} with $A \geq 2$ nucleons, with each crossing between nucleons of types $\tau_i$ and $\tau_j$ at generator $\sigma_i$ the linear element $c\,\sigma_i + d \in H_A(q)$ with real coefficients $c, d$, and let*
 
 $$
 \Xi_A \;=\; \prod_{i=0}^{A-2} \; \prod_{j=A-1}^{i+1} \bigl(c_{ji}\,\sigma_i + d_{ji}\bigr)
@@ -6,7 +6,7 @@ $$
 
 *be the block-ordered nucleus element (blocks ordered by increasing generator index; the inner product taken in decreasing $j$, matching the transfer-matrix order). Then the Gröbner--Shirshov reduction of $\Xi_A$:*
 
-1. *uses only the Hecke rule $\sigma_i^2 \to (q - q^{-1})\sigma_i + 1$ — zero Yang--Baxter and zero far-commutativity steps along every reduction path, and the block computation takes at most $\binom{A-1}{2}$ block multiplications, each one use of the Hecke relation;*
+1. *uses only the Hecke rule $\sigma_i^2 \to (q - q^{-1})\sigma_i + 1$ — zero Yang--Baxter and zero far-commutativity steps along every reduction path; and since block $i$ carries the $A-1-i$ crossings of the nucleons $j > i$, multiplying out the blocks takes $\binom{A-1}{2}$ block multiplications, each one use of the Hecke relation;*
 2. *terminates in the chain form*
    $$
    \bar{\mathcal{N}}(A) \;=\; \prod_{i=0}^{A-2} \bigl(a_i\,\sigma_i + b_i\bigr),

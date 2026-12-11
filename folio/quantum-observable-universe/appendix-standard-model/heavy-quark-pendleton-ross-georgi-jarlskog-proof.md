@@ -1,0 +1,12 @@
+All four parts hold by direct polynomial and ordered-ring identities in $R$ without division or coordinate matrices.
+
+For part (1), evaluating the binomial coefficients gives $\binom{5}{0} + \binom{5}{2} + \binom{5}{4} = 1 + 10 + 5 = 16$. Substituting $(s_Q, s_u, s_d, s_L, s_e) = (1, 4, -2, -3, -6)$ into $\mathcal{H}(a, b) = a^2 + b^2$ yields $1^2 + 4^2 = 17$, $1^2 + (-2)^2 = 5$, and $(-3)^2 + (-6)^2 = 45$ in $R$. When $5 g_Y^2 = 3 g_1^2$, multiplying by $-8$ gives $-40 g_Y^2 = -24 g_1^2$, which is $(5 - 45) g_Y^2 = -24 g_1^2$.
+
+For part (2), $9 Y_t - 16 G_3 + 14 G_3 = 9 Y_t - 2 G_3$ in $R$, so $9 Y_t - 16 G_3 + 14 G_3 = 0$ holds if and only if $9 Y_t = 2 G_3$. Expanding $12(9 Y_t) - (12(2 G_3) + 3(9 G_2) + 17 G_Y) = 108 Y_t - (24 G_3 + 27 G_2 + 17 G_Y)$ gives the cleared electroweak equivalence. Assuming $5 G_Y = 3 G_1$ and $54 Y_t = 12 G_3 + 27 G_2 + 17 G_Y$, forming the linear combination $5(54 Y_t - 12 G_3 - 27 G_2 - 17 G_Y) + 17(5 G_Y - 3 G_1) = 0$ eliminates $G_Y$ to give $270 Y_t = 60 G_3 + 135 G_2 + 51 G_1$, i.e. $3(90 Y_t) = 3(20 G_3 + 45 G_2 + 17 G_1)$. Subtracting $F u_{\mathrm{IR},2} = u_{0,2} + I_F$ from $F u_{\mathrm{IR},1} = u_{0,1} + I_F$ cancels $I_F$ and yields $F(u_{\mathrm{IR},1} - u_{\mathrm{IR},2}) = u_{0,1} - u_{0,2}$. Over a strictly linearly ordered commutative ring with $1 < F$ and $0 < u_{\mathrm{IR},1} - u_{\mathrm{IR},2}$, positivity of $F - 1$ gives $0 < (F - 1)(u_{\mathrm{IR},1} - u_{\mathrm{IR},2}) = (u_{0,1} - u_{0,2}) - (u_{\mathrm{IR},1} - u_{\mathrm{IR},2})$, whence $u_{\mathrm{IR},1} - u_{\mathrm{IR},2} < u_{0,1} - u_{0,2}$.
+
+For part (3), $(1 + 1 + 1 - 3) y = 0$ in $R$, and $0 \cdot (3 B_d) - A^2 = -A^2 = 0 \cdot B_d - A^2$. Substituting $y_\mu = 3 y_s$ and $y_d = 3 y_e$ yields $y_\mu y_e = 3 y_s y_e = y_s (3 y_e) = y_s y_d$, and for $(m_s, m_d, m_\mu, m_e) = (R_q y_s, R_q y_d, R_\ell y_\mu, R_\ell y_e)$ both transport factors commute and match on each side:
+$$
+9\, m_s\, m_e = 9 (R_q y_s)(R_\ell y_e) = (R_q \cdot 3 y_e)(R_\ell \cdot 3 y_s) = m_d\, m_\mu.
+$$
+
+For part (4), substituting $y_b = y_\tau$ into $y_b^2 y_c = c_{10} y_s^2 y_t$ and multiplying by $9$ gives $9 y_\tau^2 y_c = c_{10} (3 y_s)^2 y_t = c_{10} y_\mu^2 y_t$. Finally, taking $9$ times $2 \delta_r = -c_{b\tau} Y_t + 2 \Delta_g$ plus $c_{b\tau}$ times $2 \delta_t = 9 Y_t - 2 C_{g,t}$ cancels $\mp 9 c_{b\tau} Y_t$ and gives $9(2 \delta_r) + c_{b\tau}(2 \delta_t) = -2 c_{b\tau} C_{g,t} + 18 \Delta_g$, which rearranges to $9(2 \delta_r) = -c_{b\tau}(2 \delta_t + 2 C_{g,t}) + 18 \Delta_g$.

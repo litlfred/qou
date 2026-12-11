@@ -14,7 +14,9 @@
   "kind": "remark",
   "title": "Simplicity of the unit object and uniqueness of $\\epsilon$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-rigid-monoidal-category"
+    "papers/quantum-observable-universe/blocks/def-rigid-monoidal-category",
+    "papers/quantum-observable-universe/blocks/def-quantum-universe",
+    "papers/quantum-observable-universe/blocks/prop-vacuum-monoid"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-rigid-monoidal-category",
   "tags": [

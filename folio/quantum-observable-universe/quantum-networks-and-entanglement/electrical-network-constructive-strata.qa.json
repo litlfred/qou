@@ -1,0 +1,60 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "9cc2758c08aa",
+          "ts": "f7ad708ebd35",
+          "lean": "c847a140e551",
+          "lean_statement": "b1b2ef14d309"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-B-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:46:45.567Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "major",
+        "evidence": "electrical-network-constructive-strata.lean:43-148 substantive for strata 1-3 (KVL, clearedStarMesh_lap, kennelly_units, lap_clearedPot, effResUnit_spec, Rayleigh, effResComp_eq_effRes; sorry-free). Stratum 4 md claims 'Every finite algebraic ... law holds inside Strata 1-3; Dedekind order completion enters solely at infinite-graph ... limits'; Lean is discrete_electrical_needs_zero_real_completion : forall m : ElectricalModule, m != .realLimits <-> (electricalModuleStratum m).1 != .realArchimedeanBridge, proved by 'decide' over a hand-written tag table (ConstructiveStrataClassification.lean:110-182) - definitional laundering; narrative item 4 is 'Direct inspection of the stratum table'. Fix: drop item 4 from the proposition (move to a remark) or narrow it to 'each listed module is tagged below realArchimedeanBridge'."
+      },
+      {
+        "field_hash": {
+          "md": "d65f2b196a94",
+          "ts": "f7ad708ebd35",
+          "lean": "ce2f37c14293",
+          "lean_statement": "02b9fd386def"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-R2-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:27:51.317Z",
+        "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
+        "evidence": "Narrative/Lean agree: electrical-network-constructive-strata.lean:41-111 states KVL telescoping over AddCommGroup, cleared star-mesh Schur identity, Kennelly units (d*(xyz s^-2)=1, ya*yb*d^-1=x), lap clearedPot = T_r * (delta_a - delta_b) at every vertex, unit scaling with effResUnit, doubled Green identity, Dirichlet Cauchy-Schwarz, cleared Rayleigh d(phi' a - phi' b) <= d'(phi a - phi b), cleared rebound/hysteresis, T_r != 0 and effResComp (= clearedEffRes/T_r) = N.effRes for every r, sum lap = 0, K2/K3 tree polynomials, energy >= 0, harmonic constancy; sorry-free; narrative explanatory. Warn (not drift but a statement error): the Remark (.md:36) writes 'R^W(a,b) = inf_n R_{G_n^W}(a,b) <= sup_n R_{G_n^F}(a,b) = R^F(a,b)'; inf/sup are swapped against prop:kron-tower-resistance item 3 (wired increases, free decreases: sup_n R^W_n <= inf_n R^F_n). Minor: F_clr(0) = -kappa*alpha equality not stated in Lean (only < 0), true by definition clearedReboundForce. Fix: swap to sup/inf in the Remark."
+      },
+      {
+        "field_hash": {
+          "md": "4ed103c30ab0",
+          "ts": "f7ad708ebd35",
+          "lean": "ce2f37c14293",
+          "lean_statement": "02b9fd386def"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-R4-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:41:53.687Z",
+        "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
+        "evidence": "electrical-network-constructive-strata.lean:39-117: stratum 1 KVL over AddCommGroup, clearedStarMesh_lap (clearedStarMesh = degree*c + c c, degree = sum over univ.erase v, matching D_v), Kennelly units product = 1 and leg product = x, 'N.lap (clearedPot N r a b) x = kirchhoffTreePoly N r * unitSrcRing a b x' at every x, kirchhoffTreePoly = (redLap r).det, K2 = c, K3 = xy+yz+zx, unit case effResUnit_spec, sum of Laplacian = 0. Stratum 2 over strict ordered CommRing with OrdRingNetwork passivity: doubled Green identity, energy >= 0, Cauchy-Schwarz, connected harmonic constancy, cleared Rayleigh 'd*(phi' a - phi' b) <= d'*(phi a - phi b)', clearedReboundForce turnaround and hysteresis. Stratum 3: Liouville -> 'kirchhoffTreePoly != 0' and 'effResComp .. r a b = N.effRes a b' for every r (hence r-independent). Remark is explicitly bookkeeping, not a theorem. Sorry-free, standard axioms; narrative explains telescoping, Cramer/adjugate, energy argument for Cauchy-Schwarz and Rayleigh."
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T00:42:58.000Z"
+}

@@ -3,6 +3,7 @@ import { conjecture } from "../../schema/builders";
 export default conjecture({
   label: "conj:confinement-phase-boundaries",
   title: "Phase boundaries of the confinement locus",
+  tracking: ["qou-50a7", "qou-qynz"],
   uses: [
     "prop:confinement-phase-stratification",
     "prop:level-sufficiency",

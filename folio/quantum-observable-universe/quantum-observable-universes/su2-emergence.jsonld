@@ -29,7 +29,7 @@
     "gauge-group",
     "su2"
   ],
-  "leanRef": "qou:QOU.su2_emergence_rank_forced",
+  "leanRef": "qou:QOU.su2_emergence_of_rankNaturality",
   "text": "su2-emergence.md",
   "leanSource": "su2-emergence.lean",
   "provenance": "authored"

@@ -38,8 +38,8 @@ $$
 $$
 
 What the identity rests on: the reading $M_X = E_0^{(2)}\lvert\mathrm{tr}_M^X\rvert$
-is an input of this remark, with no Lean statement, and it differs
-from [the mass identity](#def:mass-identity), which takes no absolute value.
+is an input of this remark, and it differs
+from the unmoduled mass trace identity, which takes no absolute value.
 The hypotheses that the decay crosses a magic number, and that parent and
 daughter carry different shell operators, are not used: the identity holds for
 every β-decay under the same reading. The compound-chain extension described

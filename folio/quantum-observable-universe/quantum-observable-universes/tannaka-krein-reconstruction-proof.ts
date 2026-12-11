@@ -9,4 +9,7 @@ export default proof({
     "def:quantum-observable-universe",
     "def:quantum-su2",
   ],
+  authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from the block prose by the one-voice drain (qou-6dtd): Lean's `pointEquiv` builds the bijection from the universal property of the quotient ring; `Intertwines.tmul` proves closure under the tensor-matrix product; `instBialgebraCoend` packages the bialgebra structure on $H_D$." },
+  ],
 });
