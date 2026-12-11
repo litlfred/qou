@@ -10,7 +10,7 @@ tags:
     - compute-accuracy
     - second-row-readout
 created_at: 2026-12-11T19:30:00Z
-updated_at: 2026-12-11T19:55:00Z
+updated_at: 2026-12-11T20:25:00Z
 ---
 
 Owner's tap 2026-12-11 19:27Z ("PR + flag block for review").
@@ -35,3 +35,14 @@ Refs: PR for the producer (stacked on litlfred/qou#13572); result table
 (T_nn^(N−1) → T_mix^(N−1)) gives ≈ (N−1)·ln((1+q⁻²)/2), plus a parity term from T_mix² = ((q+q⁻¹)/2)²·I
 that can flip the sign of the converting strand's V. So Q_bare ≈ |Z − N + 1|·ℏ_q·m_e/3 is a cancellation of
 two large terms; |·| hides that ⁹⁰Sr, ¹³⁷Cs, ²¹⁰Bi totals are negative. The readout change moves only the converting strand.
+
+## Finding 2026-12-11 20:25Z: ¹⁴C miss in the production binding arm (branch claude/qbeta-six-benchmarks-production-2026-12-11)
+Production arm 4 scores the six benchmarks g.s.→g.s.: ³H +32.6%, ¹⁴C +1503%, ⁶⁰Co +50.5%, ⁹⁰Sr −17.1%, ¹³⁷Cs −4.4%, ²¹⁰Bi −1.4%.
+ΔB(¹⁴N − ¹⁴C) = +1.725 MeV vs AME2020 −0.626. Per term: incident-star bond polynomial +4.713 (min(Z,N) 6→7),
+explicit kinetic −a_kin_k2(N−Z)²/A +2.292, pairing −2.720, Coulomb −2.560.
+Isospin curvature (N−Z)²/A convention: A=10 bond 11.09 + kinetic 8.02 = 19.11; A=14 16.50 + 8.02 = 24.52 MeV;
+Danielewicz & Lee 2014 (IAS) a_a ≈ 10 MeV near A ≈ 10.
+Derivation trace: a_kin_k2 = ε_F/3 at sphere density r0 = λ_π (8.02 MeV), with no surface factor in the light branch,
+whereas the bulk branch uses 2a_kin_fcc/(1+κ_ss A^(−1/3)). The light bond polynomial already weights like bonds by
+w_like/pn = 0.788, i.e. it carries a potential symmetry part. No record found of why both are added in the light branch.
+Same shape of issue as qou-8d6i §3j–3n (kinetic scale / density, sector-share double count). Any change needs owner's tap.
