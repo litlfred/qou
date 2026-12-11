@@ -601,7 +601,7 @@ end RMatrix
 
 /-! ### The R-matrix over a commutative ring
 
-`zpowOf s si n` is `sⁿ` for `n : ℤ`, with `si` standing for `s⁻¹`; `cartanThetaOf`, `rSumOf`,
+`zpowOf s si hsi n` is `sⁿ` for `n : ℤ`, `s` a unit with inverse `si`; `cartanThetaOf`, `rSumOf`,
 `rMatOf` are `Θ`, `S`, `R = Θ S` built from it, `rcoefOf` and the ring irreducibles.  Over a
 field with `s² − s⁻² ≠ 0` they are the field objects at `si = s⁻¹` (`rMat_eq_rMatOf`). -/
 
@@ -609,13 +609,21 @@ section RingForm
 
 variable {R : Type*} [CommRing R]
 
-/-- `sⁿ` for `n : ℤ` over a commutative ring, `si` standing for `s⁻¹`. -/
-def zpowOf (s si : R) (n : ℤ) : R := if 0 ≤ n then s ^ n.toNat else si ^ (-n).toNat
+/-- `sⁿ` for `n : ℤ` over a commutative ring: the power of the unit `s` with inverse `si`. -/
+def zpowOf (s si : R) (hsi : s * si = 1) (n : ℤ) : R := ((Units.mkOfMulEqOne s si hsi ^ n : Rˣ) : R)
+
+theorem zpowOf_add (s si : R) (hsi : s * si = 1) (a b : ℤ) :
+    zpowOf s si hsi (a + b) = zpowOf s si hsi a * zpowOf s si hsi b := by
+  simp only [zpowOf, zpow_add, Units.val_mul]
+
+theorem zpowOf_natCast (s si : R) (hsi : s * si = 1) (n : ℕ) :
+    zpowOf s si hsi n = s ^ n := by
+  simp only [zpowOf, zpow_natCast, Units.val_pow_eq_pow_val, Units.val_mkOfMulEqOne]
 
 /-- The Cartan factor `Θ = s^{H⊗H}` over a commutative ring. -/
-def cartanThetaOf (s si : R) (m m' : ℕ) :
+def cartanThetaOf (s si : R) (hsi : s * si = 1) (m m' : ℕ) :
     Matrix (Fin (m + 1) × Fin (m' + 1)) (Fin (m + 1) × Fin (m' + 1)) R :=
-  Matrix.diagonal fun x => zpowOf s si (wt m x.1 * wt m' x.2)
+  Matrix.diagonal fun x => zpowOf s si hsi (wt m x.1 * wt m' x.2)
 
 /-- The truncated polynomial part `S = Σ_{n ≤ M} c_n Eⁿ ⊗ Fⁿ` over a commutative ring. -/
 noncomputable def rSumOf {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
@@ -623,23 +631,20 @@ noncomputable def rSumOf {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype 
   ∑ n ∈ Finset.range (M + 1), rcoefOf s si n • ((E ^ n) ⊗ₖ (F ^ n))
 
 /-- **The `U_q(sl₂)` R-matrix over a commutative ring** on `V_{m+1} ⊗ V_{m'+1}`. -/
-noncomputable def rMatOf (s si : R) (m m' : ℕ) :
+noncomputable def rMatOf (s si : R) (hsi : s * si = 1) (m m' : ℕ) :
     Matrix (Fin (m + 1) × Fin (m' + 1)) (Fin (m + 1) × Fin (m' + 1)) R :=
-  cartanThetaOf s si m m' *
+  cartanThetaOf s si hsi m m' *
     rSumOf s si (irrepEOf (s ^ 2) (si ^ 2) m) (irrepFOf (s ^ 2) (si ^ 2) m') (rOrder m m')
 
 end RingForm
 
 /-- Over a field, `zpowOf s s⁻¹` is `zpow`. -/
-theorem zpowOf_inv (s : 𝕜) (n : ℤ) : zpowOf s s⁻¹ n = s ^ n := by
-  unfold zpowOf
-  split_ifs with h
-  · rw [← zpow_natCast, Int.toNat_of_nonneg h]
-  · rw [inv_pow, ← zpow_natCast, Int.toNat_of_nonneg (by omega), zpow_neg, inv_inv]
+theorem zpowOf_inv {s : 𝕜} (hs : s ≠ 0) (n : ℤ) : zpowOf s s⁻¹ (mul_inv_cancel₀ hs) n = s ^ n := by
+  rw [zpowOf, Units.val_zpow_eq_zpow_val, Units.val_mkOfMulEqOne]
 
-theorem cartanTheta_eq_cartanThetaOf (s : 𝕜) (m m' : ℕ) :
-    cartanTheta s m m' = cartanThetaOf s s⁻¹ m m' := by
-  simp only [cartanTheta, cartanThetaOf, zpowOf_inv]
+theorem cartanTheta_eq_cartanThetaOf {s : 𝕜} (hs : s ≠ 0) (m m' : ℕ) :
+    cartanTheta s m m' = cartanThetaOf s s⁻¹ (mul_inv_cancel₀ hs) m m' := by
+  simp only [cartanTheta, cartanThetaOf, zpowOf_inv hs]
 
 theorem rSum_eq_rSumOf {s : 𝕜} (hq2 : s ^ 2 - (s ^ 2)⁻¹ ≠ 0) {ι κ : Type*} [Fintype ι]
     [DecidableEq ι] [Fintype κ] [DecidableEq κ] (ρ : Rep (s ^ 2) ι) (σ : Rep (s ^ 2) κ) (M : ℕ) :
@@ -648,8 +653,8 @@ theorem rSum_eq_rSumOf {s : 𝕜} (hq2 : s ^ 2 - (s ^ 2)⁻¹ ≠ 0) {ι κ : Ty
 
 /-- **Over a field with `s² − s⁻² ≠ 0`, `rMat` is the ring R-matrix at `si = s⁻¹`.** -/
 theorem rMat_eq_rMatOf {s : 𝕜} (hs : s ≠ 0) (hq2 : s ^ 2 - (s ^ 2)⁻¹ ≠ 0) (m m' : ℕ) :
-    rMat s hs m m' = rMatOf s s⁻¹ m m' := by
-  rw [rMat, rMatOf, cartanTheta_eq_cartanThetaOf, rSum_eq_rSumOf hq2, inv_pow]
+    rMat s hs m m' = rMatOf s s⁻¹ (mul_inv_cancel₀ hs) m m' := by
+  rw [rMat, rMatOf, cartanTheta_eq_cartanThetaOf hs, rSum_eq_rSumOf hq2, inv_pow]
   simp only [irrep, irrepE_eq_irrepEOf hq2, irrepF_eq_irrepFOf hq2]
 
 end QOU.Mass.QuantumSl2
