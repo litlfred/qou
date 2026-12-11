@@ -1,0 +1,23 @@
+---
+# qou-zf1g
+$schema: bean/1.0.0
+title: 'Carbon colour from the honeycomb spectrum: graphite black, graphene absorbs pi*alpha'
+status: todo
+type: task
+priority: high
+tags:
+    - zero-fit-benchmarks
+created_at: 2026-12-11T19:15:00Z
+updated_at: 2026-12-11T19:15:00Z
+parent: qou-zfe1
+---
+
+Source: Carl 2026-12-11 19:05Z, "check electrical network spectral properties". The MathlibExt/Electrical library
+(weighted Laplacian spectra, rank-one moves, Kron/Schur reduction over a comm ring) applies to the carbon lattice graph.
+Observables: (1) the honeycomb adjacency spectrum has no gap (Dirac points), so graphite absorbs at every visible wavelength and looks black.
+This is a pure graph-spectrum statement, provable in Lean now. (2) The single-layer graphene absorbance is pi*alpha (about 2.29 percent
+with the Form C alpha), against 2.3 +- 0.1 percent measured (Nair et al. 2008, Science 320, 1308). Blocked part: the optical-response
+(Kubo) step from the spectrum to the absorbance is not in the corpus. Diamond (sp3, all bonds saturated) has a gap: the ratio gap/E_h is
+about 0.20, out of scope until band structure exists.
+
+Preregistration rule: see milestone qou-zfm0.
