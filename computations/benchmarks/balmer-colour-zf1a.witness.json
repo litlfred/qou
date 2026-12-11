@@ -1,0 +1,68 @@
+{
+  "bean": "qou-zf1a",
+  "preregistration": "computations/benchmarks/PREREGISTRATION_balmer_zf1a.md",
+  "witness_commit": "1873bec641ad9820f5b97777427068b92c88db67",
+  "R_inf_eV": "13.6056931235702",
+  "R_H_eV": "13.5982872648627",
+  "tolerance_alpha_sq": "5.32514e-5",
+  "dataset": "NIST ASD v5.12 H I (Kramida 2010), accessed 2026-12-11",
+  "rows": [
+    {
+      "n": 3,
+      "line": "H\u03b1",
+      "lambda_pred_nm": "656.469606305",
+      "lambda_ritz_nm": "656.4632",
+      "lambda_obs_nm": "656.460",
+      "sigma_ratio_pred": "1",
+      "O1_rel": "0.0",
+      "O2_rel_ritz": "9.75882e-6",
+      "O2_rel_obs": "1.46335e-5",
+      "O3_band": "red",
+      "O3_in_band": true,
+      "pass_": true
+    },
+    {
+      "n": 4,
+      "line": "H\u03b2",
+      "lambda_pred_nm": "486.273782448",
+      "lambda_ritz_nm": "486.2691",
+      "lambda_obs_nm": "486.271",
+      "sigma_ratio_pred": "27/20",
+      "O1_rel": "1.29482e-7",
+      "O2_rel_ritz": "9.62934e-6",
+      "O2_rel_obs": "5.72201e-6",
+      "O3_band": "cyan",
+      "O3_in_band": true,
+      "pass_": true
+    },
+    {
+      "n": 5,
+      "line": "H\u03b3",
+      "lambda_pred_nm": "434.173020043",
+      "lambda_ritz_nm": "434.1691",
+      "lambda_obs_nm": "434.1692",
+      "sigma_ratio_pred": "189/125",
+      "O1_rel": "7.29972e-7",
+      "O2_rel_ritz": "9.02884e-6",
+      "O2_rel_obs": "8.79851e-6",
+      "O3_band": "violet",
+      "O3_in_band": true,
+      "pass_": true
+    },
+    {
+      "n": 6,
+      "line": "H\u03b4",
+      "lambda_pred_nm": "410.293503941",
+      "lambda_ritz_nm": "410.28991",
+      "lambda_obs_nm": "410.2892",
+      "sigma_ratio_pred": "8/5",
+      "O1_rel": "9.99294e-7",
+      "O2_rel_ritz": "8.75952e-6",
+      "O2_rel_obs": "1.049e-5",
+      "O3_band": "violet",
+      "O3_in_band": true,
+      "pass_": true
+    }
+  ],
+  "all_pass": true
+}
