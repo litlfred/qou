@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-11T15:18:15.978495+00:00",
-  "commitSha": "00918276d92f0137a3ecefcb86853196ff2593cf",
+  "computedAt": "2026-12-11T16:56:10.256343+00:00",
+  "commitSha": "c2ba77a542a59a100d3d4129f022a1430335a547",
   "assertions": [
     {
       "name": "all second-row angles (sp/sp²/sp³, single+double bonds) within 1°",
@@ -55,11 +55,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 13338,
+  "durationMs": 13089,
   "computation": "molecular-angle-master-table",
   "scriptFile": "molecular_angle_master_table.py",
-  "scriptHash": "9fc357101031",
-  "scriptCommitSha": "00918276d92f0137a3ecefcb86853196ff2593cf",
+  "scriptHash": "45f09e55c1ec",
+  "scriptCommitSha": "c2ba77a542a59a100d3d4129f022a1430335a547",
   "precisionMetadata": {
     "compute_dps": 100,
     "output_dps": 80,
