@@ -1309,3 +1309,5 @@ Mathas' proof, in four bricks:
 4. **Assemble.** `m_λ T_{d(g)} = h − Σ_{t ▷ g} m_λ T_{d(t)}` with `h ∈ H x_ν H = H x_μ H` (`CompositionIdeal`, sorted shape `μ = garnirShape >_lex λ` by `GarnirShape.garnirShape_lexGt`), then `CompositionDoubleCoset.spanDoubleCoset` for the Murphy-form span.
 
 Brick 3 is the one with real mathematical content; 1, 2 and 4 are plumbing over existing lemmas.
+
+- 2026-12-11: PR #13015 merged by the owner (Thm 1.11 support, Young bridge, Cor 3.8, Garnir-belt probe on main). Next: Lemma 3.12 algebra half per issue #13014.
