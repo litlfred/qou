@@ -1,0 +1,35 @@
+# The 1s Lamb shift: what it is, how it is derived, how it meets QOU
+
+Status: diagnostic, Conditional. Literature-first section is from memory of the standard sources (Bethe 1947; Welton 1948; Kroll and Lamb 1949; Eides, Grotch and Shelyuto, Phys. Rep. 342 (2001); Yerokhin and Shabaev 2015; CODATA 2022); not re-ingested, numbers marked (lit) are literature values. Probe and preregistration: `computations/probes/lamb_shift/`.
+
+## 1. What it is
+In the Dirac equation with a fixed Coulomb potential, 2s(1/2) and 2p(1/2) have the same energy. Lamb and Retherford (1947) found 2s higher by about 1058 MHz. The cause is that the electron is not alone: it couples to the quantised electromagnetic field. For the 1s level the same effect is larger (about 8.17 GHz in hydrogen) and grows like Z^4 for hydrogen-like ions. Two pieces: (i) self-energy, the electron emits and reabsorbs a photon, roughly 96 percent of the effect at low Z; (ii) vacuum polarisation, the photon of the Coulomb field briefly makes an electron-positron pair, which weakens the pull of the nucleus at short range (opposite sign, small).
+
+## 2. How it is derived
+- Welton picture: vacuum fluctuations make the electron position jitter, mean square displacement <dr^2> = (2 alpha / pi) (hbar/mc)^2 L. The potential energy is averaged over the jitter: DeltaE = (1/6) <dr^2> <laplacian V>. For the Coulomb potential <laplacian V> = 4 pi Z alpha hbar c |psi(0)|^2, and for 1s |psi(0)|^2 = (Z alpha mc/hbar)^3 / pi. That gives
+  DeltaE = (4 alpha (Z alpha)^4 / (3 pi n^3)) m c^2 L.
+  L is a logarithm of an energy ratio: upper cutoff m c^2 (above that the non-relativistic picture fails), lower cutoff the atomic energy scale (Z alpha)^2 m c^2.
+- Bethe 1947: do it properly in second-order perturbation theory with photon energy k. The lower cutoff is replaced by the Bethe logarithm ln k0, an average of ln|E_m - E_n| over all hydrogen excited states weighted by dipole matrix elements: ln k0(1s) = 2.984, ln k0(2s) = 2.812 (lit). Result for S states:
+  DeltaE = (4 alpha (Z alpha)^4 / (3 pi n^3)) m c^2 [ ln(1/(Z alpha)^2) - ln k0 + 19/30 ],
+  where 19/30 = 5/6 (self-energy constant) - 1/5 (vacuum polarisation, Uehling).
+- Higher orders (Eides et al.; Yerokhin and Shabaev for high Z): terms alpha (Z alpha)^5, alpha (Z alpha)^6 ln^2, two-loop alpha^2 (Z alpha)^4, nuclear size and recoil.
+
+Which vertices and scales: the electron-photon vertex (e gamma^mu) twice in the self-energy loop with one electron propagator in the Coulomb field; the photon propagator; for vacuum polarisation the closed electron loop inserted in the photon line (two more vertices). Scales: m_e c^2 (upper), (Z alpha)^2 m_e c^2 (atomic), Z alpha m_e c (momentum), alpha (loop counting), ln k0 (Bethe log), the ultraviolet cutoff removed by mass renormalisation (the only place infinities are subtracted).
+
+## 3. Scores (probe, mpmath, alpha = 1/137.035999177)
+Targets: hydrogen thread, H 1S-2S excess of Dirac with reduced mass over CODATA 2022 = 7.1e9 Hz; C VI Dirac above NIST theory by 196 cm^-1 (n-independent, so 1s only).
+| arm | H 1S-2S | ratio | C VI 1s (cm^-1) | ratio |
+|---|---|---|---|---|
+| W0 Welton, L = ln 1/(Z a)^2 | 9.344e9 Hz | 1.32 | 293.5 | 1.50 |
+| W1 Welton, L + ln 2 | 1.000e10 Hz | 1.41 | 326.0 | 1.66 |
+| B Bethe leading formula | 7.088e9 Hz | 0.998 | 183.2 | 0.935 |
+O VIII 1s leading formula: 493.8 cm^-1 (W0 842, W1 945); no committed target compared here.
+Prediction check (preregistered): Welton arms miss by tens of percent as predicted. The Bethe arm met the 1 percent hydrogen prediction and missed the 5 percent C VI prediction (6.5 percent low), as expected from the missing alpha(Z alpha)^5 and (Z alpha)^6 terms, which are large at Z = 6. The Z^4 estimate 826 vs 1296 in the thread is consistent with a log that falls with Z.
+Reading: the Welton picture gets the Z^4 structure and the size within a factor 1.5, but its cutoff is a free choice. The Bethe log is what fixes it, and it needs the full hydrogen spectrum. Using ln k0 from the literature is an input, not a derivation.
+
+## 4. QOU map
+Exists in the corpus: vacuum polarisation as a qualitative statement (`observations/vacuum-polarization-virtual-pairs.md`: virtual pair at the exceptional divisor, Skein resolution (q - q^-1) L0 as an R-II move, corrects the crossing energy); a photon-electron trace in Lean (`QOU/StandardModel/PhotonElectronTrace.lean`, name only checked here); alpha derivation (`AlphaEmForm...`), E0 energy unit, one-sided weak vertex factor (1+o)^-2, Coulomb edge weight; a Foldy-Darwin zitterbewegung factor 1 - lambdabar_p^2/(8 r_p^2) in the Cottingham block (proton, not electron). Muonic-hydrogen Lamb shift appears only as proton-radius data.
+Not in the corpus (grep of folio, docs, beans): any electron self-energy, a Bethe logarithm, a loop with a cutoff, or an electron-photon vertex with a loop; the electron-mass-origin audit states "no self-energy origin of m_e". So the leading logarithm (the (Z alpha)^4 ln(Z alpha)^-2 term) has no QOU counterpart yet.
+
+## 5. Candidate (not a result)
+The natural QOU object for the log is a closed Skein/Hecke loop on the electron strand with a q-deformed cutoff, where ln(1/(Z alpha)^2) would be a ratio of two energy scales m_e and (Z alpha)^2 m_e set by E0 and the Coulomb edge weight. That is a conjecture; no Lean class exists, so nothing is wired. First falsifiable step: whether the corpus Coulomb edge weight reproduces |psi(0)|^2 (Z alpha)^3 scaling, which the Welton prefactor needs.

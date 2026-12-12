@@ -1,0 +1,10 @@
+H 1S-2S W0 9.3436065e+9 Hz ratio to 7.1e9: 1.316
+H 1S-2S W1 1.0001754e+10 Hz ratio to 7.1e9: 1.4087
+H 1S-2S B 7.0881318e+9 Hz ratio to 7.1e9: 0.99833
+C VI 1s W0 293.52 cm^-1  ratio to 196: 1.4976
+C VI 1s W1 326.036 cm^-1  ratio to 196: 1.6635
+C VI 1s B 183.242 cm^-1  ratio to 196: 0.93491
+O VIII 1s W0 842.365 cm^-1 
+O VIII 1s W1 945.132 cm^-1 
+O VIII 1s B 493.832 cm^-1 
+Z alpha (C VI) = 0.0437841  Z^4 scaling 826 vs 1296
