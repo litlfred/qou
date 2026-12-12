@@ -27,3 +27,9 @@ Weinberg 1989 and Zel'dovich 1967: vacuum energy density ρ with P = −ρ. Volo
 
 ## Status and next step
 Negative, scope (a)/(b). Nothing in the paper changes. The open item stays the one in the E₀ handoff: the unit factor q^k and the factor beyond h. A vacuum pressure would need the unconstructed W(V) first.
+
+## Backups run after the coordinator's request
+
+**e as the charge unit (scope a/b).** The corpus has no located charge block (units survey), so I used the unverified |Q| = qħ_q² = (q−1)²/q the coordinator cited, as a label only. Exact identity: ε²·Q·q³ = m_e² (so ε = m_e·q^(−3/2)·Q^(−1/2)); it is a rewriting of q(q−1), not a relation to e. Dimensional check: a charge enters energy as e²/length = αε with α = e²/ħc; the test "αε = m_e" would need α = q(q−1) = 0.122, against 1/137.036 (factor 16.7). The measured α is empirical and only compared. Q·ε/m_e = 0.0893 is 12.2 times α, no match. Vacuum permittivity: a unit-system convention (SI 2019), no content. Negative.
+
+**Gibbs-weight route (scope b).** With Z = V^N W(V) the vacuum-free pressure is P = T(N/V + W'/W), zero at the equilibrium volume v (`bound-knot-gas-law-stiffness`). A Conditional class "ε = ħc/(v·κ)" can only carry ε, v or the coefficient κ as a field, which makes the theorem a projection of its own hypothesis (self-assuming, forbidden by §3b-cond 5). W(V) itself is unconstructed (PR 13879), so there is no non-vacuous hypothesis to state. Not written as a class; no Lean added. Negative, and it reduces to: W must first be constructed from the braid structure.
