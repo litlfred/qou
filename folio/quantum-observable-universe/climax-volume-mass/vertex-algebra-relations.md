@@ -1,7 +1,15 @@
-The :refterm[vertex operator algebra]{#vertex-operator} $(V, Y, |0\rangle)$ inherits every QU and QUO axiom as a relation on the Hecke generators $\sigma_1, \ldots, \sigma_{n-1}$ of $H_n(R, q)$, translated into **knot coordinates**: braid words in $\sigma_i$, the affine coordinate $z$ on $\mathcal{S}_p$, the Markov trace $\mathrm{tr}_M$, and cup/cap morphisms $\cup\colon \mathbf{1} \to V^{\vee} \otimes V$, $\cap\colon V \otimes V^{\vee} \to \mathbf{1}$. The generators obey the Hecke relation
+*Let $H_n(R, q)$ be the Iwahori--Hecke algebra over a commutative ring $R$, generated as an $R$-algebra by the units $\sigma_1, \ldots, \sigma_{n-1}$, which obey the Hecke relation*
 
 $$
-  \sigma_i^2 = (q - q^{-1})\sigma_i + 1 \qquad (1 \leq i \leq n-1),
+  \sigma_i^2 = (q - q^{-1})\sigma_i + 1 \qquad (1 \leq i \leq n-1).
 $$
 
-and the vertex algebra of a QUO is the quotient of the free algebra on $\{\sigma_i, \cup, \cap, L_{-1}, \mathrm{tr}_M, d, d_q, \star\}$ by **25 relations** — 13 structural (the QU/QUO axioms QU-1 through QUO-4) and 12 cohomological (C-1 through C-10) — catalogued in [Table 2](#tbl:vertex-algebra-relations-table2-data) and [Table 3](#tbl:vertex-algebra-relations-table3-data), coupled with the Hecke--Skein dictionary $\sigma_i \leftrightarrow L_+$, $\sigma_i^{-1} \leftrightarrow L_-$, $1 \leftrightarrow L_0$. Among the structural relations, observability (QUO-2) states that an element fixed under conjugation by every generator $\sigma_i$ is central in $H_n(R, q)$; on each Wedderburn block it acts as a scalar.
+*Two of the QU/QUO axioms, translated into relations on these generators, hold in $H_n(R, q)$:*
+
+1. *(QUO-2, observability) an element $w \in H_n(R, q)$ is fixed under conjugation by every generator, $\sigma_i w \sigma_i^{-1} = w$ for all $i$, if and only if $w$ lies in the centre $Z(H_n(R, q))$;*
+2. *(QUO-3a, skein balance) every $R$-linear functional $\tau\colon H_n(R, q) \to R$, in particular the Markov trace $\mathrm{tr}_M$, satisfies*
+$$
+  \sum_{i=1}^{n-1} \bigl(\tau(\sigma_i) - \tau(\sigma_i^{-1})\bigr) = (n-1)(q - q^{-1})\,\tau(1).
+$$
+
+*The full list of the QU and QUO axioms as relations on Hecke generators is [the catalogue](#rem:vertex-algebra-relations-catalogue), and that the list presents the :refterm[vertex operator algebra]{#vertex-operator} of a QUO is [a conjecture](#conj:vertex-algebra-presentation).*
