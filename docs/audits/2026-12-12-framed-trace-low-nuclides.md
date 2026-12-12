@@ -1,0 +1,88 @@
+# Framed trace on the low nuclides: raw versus framed (2026-12-12)
+
+Scope (a). Conditional column only; the raw column stays the default; no row is Derived.
+Preregistration: `computations/probes/framed_trace_low_nuclides/PREREGISTRATION.md` (written before the run).
+Probe: `computations/probes/framed_trace_low_nuclides/framed_trace_low_nuclides.py`; output `computations/framed_trace_low_nuclides.out.json`.
+Lean class: `QOU/Core/FramedTraceReading.lean` (no instance, no `sorry`, lean-direct exit 0).
+Issue: #13866.
+
+## What the production mass code uses
+* The word trace is `tr_m_atom_zn` on `atom_braid_word_3A` (the 3A-strand network: 11 letters per nucleon plus one letter per bond), at the proton-pin q0.
+* The dashboard column `B_sym` is `alpha ln(tr_free/tr_atom)` plus a fixed writhe shift `-alpha ln(1-h)/2 * n_de`
+  (`_chain_writhe_shift`). So production already removes writhe by a hand-set factor `(1-h)^(1/2)` per unit of bond exponent. The framed trace replaces that by `q^(-N e)`, N = 2.
+* The headline `m_can_3d` (`B_3d_simplex`) and the constituent masses do not read the word trace. By code reading (not rerun): the tetrahedral simplex file has no trace call; the constituent masses use the six-letter Borromean core, whose exponent sum is 0. Both are unchanged by framing.
+
+## Exponent sums (weighted: sigma +1, sigma^-1 -1, averaged letter 0, colour-weighted p-n letter delta/2)
+Proton block 3, neutron block 1 (from the free words: 2H 4, 3H 5, 3He 7, 4He 8). Bond letters: pp letter sigma (+1), nn letter sigma^-1 (-1), pn letter +0.00069.
+Words with nonzero bond exponent: 3H (nn bond, -1), 3He (pp bond, +1), 7Li (net -1). 2H, 4He, 6Li have net bond exponent 0.0007. Every word has nonzero nucleon exponent, which cancels in `tr_free/tr_atom` as a scalar but not through the averaged letters (their framed shift is not a scalar).
+
+## Table: binding and mass, raw versus framed (N = 2)
+Columns: B = binding in MeV from the trace route. "raw" = unnormalised ratio. "production" = raw plus the existing writhe shift (what `/dashboard-low` prints as B_sym). "framed" = Conditional. Binding error = (B - B_AME)/B_AME in percent. Mass = Z m_p + N m_n - B (dashboard two-term constituents); mass error in percent against the AME nuclear mass.
+
+| nuclide | bond exponent | B_AME | B raw | B production | B framed | B err % raw | B err % production | B err % framed | mass err % raw | mass err % production | mass err % framed |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| 2H | 0.0007 | 2.225 | 2.861 | 2.861 | 2.953 | +28.6 | +28.6 | +32.8 | -0.0349 | -0.0348 | -0.0398 |
+| 3H | -0.9993 | 8.482 | 6.697 | 6.201 | 5.906 | -21.0 | -26.9 | -30.4 | 0.0623 | 0.0800 | 0.0905 |
+| 3He | 1.0007 | 7.718 | 4.932 | 5.428 | 5.906 | -36.1 | -29.7 | -23.5 | 0.0986 | 0.0809 | 0.0639 |
+| 4He | 0.0007 | 28.296 | 8.768 | 8.767 | 8.860 | -69.0 | -69.0 | -68.7 | 0.5230 | 0.5230 | 0.5205 |
+| 6Li | 0.0007 | 31.994 | 14.674 | 14.674 | 14.766 | -54.1 | -54.1 | -53.8 | 0.3083 | 0.3083 | 0.3066 |
+| 7Li | -0.9993 | 39.245 | 18.510 | 18.014 | 17.719 | -52.8 | -54.1 | -54.8 | 0.3163 | 0.3239 | 0.3284 |
+
+Control: N = 0 reproduces the raw traces to relative 0.0 (harness check passed on all six).
+
+## Reading
+* The framed binding does not close the gap to AME for any nuclide: 4He is still 69 % under, 6Li 54 %, 7Li 55 %. Mass errors move by at most 0.011 percentage points.
+* Preregistered decision rule (smaller absolute mass error than the production column, counted over six): framed is better on 3He, 4He, 6Li and worse on 2H, 3H, 7Li. Three of six. No improvement claim.
+* Framing makes 3H and 3He agree: both give B = 5.906 MeV (raw 6.697 vs 4.932, production 6.201 vs 5.428). The nn sigma^-1 bond and the pp sigma bond get the same weight, so the isospin mirror is exact under the reading (register row N32). AME has 8.482 vs 7.718, a 0.76 MeV split that the framed reading removes; the Coulomb term (E_C in the dashboard) is what separates the mirrors, so this is not an error by itself, but it means the trace column carries no pp/nn asymmetry at all.
+* 3H moves 6.201 to 5.906 and 7Li 18.014 to 17.719: the bond exponent -1 words move by the same -0.295 MeV.
+* The absolute-trace column `B_can0 = alpha (tr_free - tr_atom)` shrinks by a factor 2 to 12 under framing (e.g. 4He 0.330 to 0.063) and its mass error moves by under 0.01 percentage points.
+
+## Commutative ring
+Yes. Over any commutative ring R with q a unit the reading needs only: the Hecke relation (giving `sigma^-1 = sigma - h`), the stabilisation factors `z` and `z - h`, and the identity `z - h = q^-4 z` for the N = 2 fibre value (needs `q + q^-1` a unit, or the cleared form). Proved in `FramedTraceReading.lean`: `fibre_ratio`, `fibre_ratio_unit`, `lift_letter`, `framed_stab_pos/neg`, and `framed_curl_blind` (framed mass is blind to the sign of a curl under the class). The class `FramedTraceReading` carries the Conditional premise `mass = framed trace`; it has no instance.
+
+## Assumptions to name
+1. The lift of a Hecke letter `sigma + d` to the group algebra has no identity term (`a sigma + b sigma^-1`, `a + b = 1`). A different lift changes the averaged and colour-weighted letters.
+2. N = 2 is the fibre dimension; no other N was run.
+3. Only the 1D chain words (A <= 7) were run. 3D simplex binding is a different construction.
+
+## Options for the owner
+1. Keep raw (default). Cost none; framed stays a Conditional column.
+2. Adopt framing as a register convention row (like N37/N45). Cost: all trace-route columns move; the existing writhe shift in `_chain_writhe_shift` would be retired in favour of `q^(-N e)`. Risk: removes the 3H/3He trace asymmetry. Commits to the lift in assumption 1.
+Recommendation (judgement): option 1 until the lift is derived; the result is neutral on mass error (3 of 6).
+
+## Addendum: the lift derived from diagram independence (owner request 17:05Z)
+* Markov invariance of `f(b) = mu^n lambda^e tr(b)` needs `lambda mu z = 1` and `mu (z - h) = lambda`. With `z - h = q^(-2N) z` these force `lambda^2 = q^(-2N)` (`markov_forces_lambda`) and are solved by `lambda = q^(-N)`, `mu z = q^N` (`markov_solution`). So the framing factor `q^(-N e)` is derived from diagram independence, not chosen. Sign `lambda = -q^(-N)` is the only other solution in a domain.
+* The framed generator `s = q^(-N) sigma` satisfies `s - q^(-2N) s^-1 = q^(-N) h` (`framed_generator_relation`).
+* The framed functional does not descend through the Hecke relation: applied to `sigma - sigma^-1 - h` at `b = 1` it leaves `-h` (`framed_not_descending`). So a lift of each Hecke letter to the braid group algebra is needed. The corpus defines the averaged letter `sigma - h/2` and the colour-weighted letter `sigma - h(1/2 - delta/4)` as weight-1 averages over crossing sign (`mass_at_3A_proper.py` docstring, line 617), i.e. convex combinations of `sigma` and `sigma^-1`; that is the lift used, with no identity term. This rests on that corpus definition; a different definition of the letter changes the lift.
+* Categorical counterpart (from PR 13853, not imported): `ptrRight_stabilise_twist` gives the positive kink `ptr(beta_{V,V}) = theta_V`; the negative kink is open there. The bridge from `theta_V` to the scalar `lambda^-1` is not done here.
+* Downstream: 72 files under `computations/` call `tr_m_atom_zn` or the chain writhe shift; none besides the dashboard low group has been rerun with framing.
+
+## Addendum 2: Q_β family and electron rows (framed as a Conditional column, N=2)
+
+Probe: `computations/probes/framed_trace_low_nuclides/framed_trace_rows.py`, output `framed_trace_rows.out.json`. Raw stays default; nothing is wired as Derived.
+
+| row | trace raw | trace framed | Q raw (MeV) | Q framed (MeV) | vs CODATA raw | vs CODATA framed |
+|---|--:|--:|--:|--:|--:|--:|
+| Q_β scored V³ (exponent sum 0) | 0.0769805346 | 0.0769805346 | 0.3498789749 | 0.3498789749 | −55.2775 % | −55.2775 % |
+| m_n, Δ_pn (inherit Q_β) | unchanged | unchanged | | | | |
+| nuc11_interleaved history cell (e=3) | 0.154194885 | 0.08244842677 | 0.7008206503 | 0.3747307185 | −10.4192 % | −52.1009 % |
+| electron σ0σ1σ0 (e=3) | 0.6911664784 | 0.3695686064 | | | | |
+| trefoil σ0³ (e=3) | 0.8485266071 | 0.4537094976 | | | | |
+
+m_μ, α_em⁻¹ and m_K/m_π are not word traces and do not move. delta_S was not computed.
+Caveats: the Markov normalisation μⁿ is not applied; the 72 consumer files were counted, not rerun.
+
+## Addendum 3: Markov normalisation μⁿ (checked, not adopted)
+
+Markov invariance gives μ = q^N / z = [2] at N=2. Multiplying by μ^n (n = 3 strands) on top of the framed trace:
+
+| cell | framed | framed × μ³ | vs CODATA (framed → framed × μ³) |
+|---|--:|--:|--:|
+| scored V³ (e=0) | 0.3499 MeV | 2.845 MeV | −55.28 % → +263.7 % |
+| nuc11_interleaved (e=3) | 0.3747 MeV | 3.047 MeV | −52.10 % → +289.5 % |
+
+μⁿ changes the scored V³ row too, which has e=0, so it is not a framing effect. The scored trace already carries its own [2]-type normalisation, so applying μⁿ on top double-counts it. The worse nuc11 cell is the factor q^(−6) = 0.5347 from e=3; nothing here shows it is physical. Not adopted. delta_S_short_normal_form (raw trace 0.106236, word not yet extracted) is not framed: its exponent sum is needed first.
+
+## Addendum 4: the framed binding equals α(A−1) ln μ (observation)
+
+With μ = [2] = 2.01090 (ln μ = 0.69858) and α = 4.2275 MeV, the quantity α(A−1) ln μ is 2.953 (A=2), 5.906 (A=3), 8.860 (A=4) MeV. These equal the framed B_sym column for 2H, 3H/3He and 4He (2.953, 5.906, 5.906, 8.860). So the framed binding of the low nuclides is, to the digits shown, the Markov strand factor and carries no information about the word. That is why 3H and 3He coincide. Consequence: the framed column cannot be read as a prediction until the strand normalisation of the production trace (tr(1)=1 convention, μ^(n−1) versus μ^n) is read from `tr_m_atom_zn`. Scope (a): a statement about this column, not about framing in general.
