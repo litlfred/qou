@@ -163,3 +163,22 @@ commutative (Eckmann–Hilton). The Hecke relation `(σ−q)(σ+q⁻¹)=0` then 
   Whether the two filtrations agree is a test (compare for `n ≤ 5`), not an assumption.
 * The unit-coefficient obstruction (§1) is stated in `End(1)`-linear terms: `τ(e_λ) ≠ 0` is a
   unit statement in `k((h))`, which is why it survives this move.
+
+## 9. Pre-transcription classification (from the strangler thread, 2026-12-12)
+
+`scripts/pre-transcription-audit.py` classifies a module by regex over comment-stripped code; the
+highest-stage match wins. T4 and T3 (Matrix, `[Field]`, `ModuleCat`, `LinearMap`, `→ₗ[`,
+`[Module`, `Submodule`, `TensorProduct`) are not allowed in a new module; T2 (`[CommRing]`,
+`[Preadditive]`, `[Linear]`, `Polynomial`, `ℤ`, `ℚ`, …) is allowed only without T3/T4 tokens.
+Classification of the candidate's statements, scope (a), a heuristic classifier and not a proof
+of basis-freedom:
+
+| Statement | Stage | Condition |
+|---|---|---|
+| Graph with nonnegative weights | T0 | weights in an ordered monoid/semiring (`[AddCommMonoid]`, `[OrderedSemiring]`); any `ℤ`/`ℚ` or `[CommRing R]` gives T2 |
+| Cone lattice points | T2 | stated as a subset of `ι → ℤ` or `ι →₀ ℕ`; avoid `Submodule`, `→ₗ` |
+| Krull–Schmidt completion, multiplicities `ι →₀ ℕ` | T0 or T2 | `[Preadditive]`, `[Linear R]`, idempotent completion; no `ModuleCat`/`Module` |
+| ILP over `End(𝟙)` | T2 | state in `[Preadditive C] [Linear R C]` form with `R := End 𝟙`; `Module.End` and `LinearMap.trace` are T3 |
+
+Any module that must say `Module.End` or `Matrix` belongs in an existing tracked T3/T4 home or
+needs a `Strangler-admit:` line in the PR body.
