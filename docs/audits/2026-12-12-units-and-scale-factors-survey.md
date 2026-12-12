@@ -56,7 +56,7 @@ SI 2019 fixes k_B, h and c, so a step-to-kelvin map needs exactly one energy per
 
 ## 3. Derivation attempts (preregistered; results)
 
-- **Chosen route (kinematic closure).** Require c = ℓ/t, ħ = Et, E = mc² with the electron as the unit mass. This fixes E_step = κ⁻¹ m_e c_q² with κ the electron's mass in step units, and moves the whole question into κ: **the energy per step is not a new choice, it is the already-recorded U-1 choice** (κ = f q... under U-1, E_step = m_e/f, which equals E₀ at the u → 1 truncation). The probe cannot select κ: the candidates differ by c² = 82.7, ħ_q, 1/f, [4]/q³. No derivation of κ. Result: reduced to U-1, not derived.
+- **Chosen route (kinematic closure).** Require c = ℓ/t, ħ = Et, E = mc² with the electron as the unit mass. This fixes E_step = κ⁻¹ m_e c_q² with κ the electron's mass in step units, and moves the whole question into κ: **the energy per step is not a new choice, it is the already-recorded U-1 choice** (under U-1, E_step = m_e/f, which equals E₀ at the u → 1 truncation). The probe cannot select κ: the candidates differ by c² = 82.7, ħ_q, 1/f, [4]/q³. No derivation of κ. Result: reduced to U-1, not derived.
 - **Backup B1 (Compton clock as the step time).** t_C = 1.2e-3 matches neither t_I (ratio 1.2e-4) nor t_G (ratio 1.034e-2 = m_G): t_C = t_G only if m_e = m_G, i.e. the gravity chart again. Fails closure with Layer I (U1 fails there already).
 - **Backup B2 (pion range as the step length).** Nothing in q₀ ties m_π (audit 2026-12-07); the Planck-step reading 2m_π = 3ħ_q m_p was tested there and failed T1/T2. No new content.
 - **Backup B3 (U-1 unit) and B4 (whole class mass [4]/q³).** Both tabulated above; they differ by a factor 26 and are not distinguished without an electron-weight choice.
