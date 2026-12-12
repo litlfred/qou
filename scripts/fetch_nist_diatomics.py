@@ -20,10 +20,9 @@ def get(url):
     with urllib.request.urlopen(req, timeout=60) as r:
         return r.read().decode("utf-8", "replace")
 def title_ok(html, formula):
-    # page heading carries the formula; subscripts are rendered as <sub>n</sub>
-    plain = re.sub(r"<sub>(\d+)</sub>", r"\1", html)
-    m = re.search(r"<title>(.*?)</title>", plain, re.S | re.I)
-    return bool(m) and formula.lower() in re.sub(r"\s", "", m.group(1)).lower() or ("Formula: " + formula) in re.sub(r"<[^>]+>", "", plain)
+    # the species page prints "Formula: <formula>"; subscripts are <sub>n</sub>
+    plain = re.sub(r"<[^>]+>", "", re.sub(r"<sub>(\d+)</sub>", r"\1", html))
+    return re.search(r"Formula:\s*" + re.escape(formula) + r"(?![A-Za-z0-9])", plain) is not None
 def page_for(formula, cas):
     cands = []
     if cas: cands.append(cas)
