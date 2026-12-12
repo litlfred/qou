@@ -1,0 +1,25 @@
+# Volume-order part of the strong deficit (ACCURACY.md §5.1 row 1)
+
+**Date:** 2026-12-12. **Scope (a):** nothing wired, no Conditional row, no Lean. Preregistration committed before the run: `computations/probes/strong_deficit_volume_order/PREREGISTRATION.md`. Probe: `volume_deficit_probe.py` (mpmath 40 dps, reads `binding_error_budget/rows_cache.json`, 2484 AME2020 rows with A >= 16). Literature: held audits only (per-contact shape, octahedral cavities and cells; Goldstone 1957, Coester 1970, Hafstad-Teller 1938); PRs 13738 and 13739 cover the Z-step part and were not repeated.
+
+## Result
+| band | n | median delta/A (MeV) | median delta/A^(2/3) | median R | OLS slope on I^2 | intercept |
+|---|---|---|---|---|---|---|
+| 16-40 | 192 | 0.797 | 2.481 | 1.0931 | -9.79 | 1.122 |
+| 41-90 | 478 | 0.763 | 3.097 | 1.0803 | -5.33 | 0.930 |
+| 91-150 | 747 | 0.516 | 2.558 | 1.0508 | -5.39 | 0.648 |
+| 151-250 | 1015 | 0.276 | 1.566 | 1.0264 | -4.47 | 0.406 |
+
+delta = B_AME - B_production (the Coulomb column cancels); R = (B_AME + Cc)/(B_production + Cc), the ratio on the strong part.
+
+Preregistered predictions:
+* **P1 (volume order, delta/A flat for A >= 41): FAILS.** Spread 2.77; delta/A^(2/3) spread 1.98 is also not flat. The additive per-nucleon deficit is not a constant.
+* **P2 (R flat, spread < 1.10 for A >= 41): HOLDS.** Spread 1.052 (1.065 over all four bands). The deficit is multiplicative on the strong part, as a per-contact term predicts.
+* **P3 (asymmetry removed, intercept spread < 1.5): FAILS.** Slope sign is negative in every band (consistent), but the I^2-free intercept still varies by 2.29.
+* **P4 (one factor f takes mean error below 4 %): HOLDS as a diagnostic.** f = median R (A >= 41) = 1.0418; mean error on A >= 16 falls from 5.83 % to 3.15 % (bands 10.8/9.5/6.0/3.3 -> 8.0/5.0/1.5/2.4). f is a size, not a model.
+
+## Reading
+The deficit is a roughly constant fraction (2.6 to 9.3 %) of the strong part, drifting monotonically down with A (R: 1.093, 1.080, 1.051, 1.026). Flat to 5 % is not exactly flat: the drift is a real A-dependence, so a single scalar is a first-order description only. The "factor 1.29" in ACCURACY row 1 is not reproduced with the strong part defined as B + Cc on this table (it gives 1.04); the row's definition of the strong part should be checked by its owner. Because the shell term stays in R, and light bands (16-40) are the worst, part of the band-1 excess is the shell/alpha problem rather than the extensive term.
+
+## What this does and does not say
+Open object: a derivation of one dimensionless per-contact factor near 1.04 with a slow A decline (derives bond weight and shell weight, row 1). No corpus object supplies it; this probe does not either. Nothing here uses the factor in the model. Caveats: the corpus Coulomb column is itself 0.71 of liquid-drop and enters R; deficit includes pairing, asymmetry and shell remainders; the I^2 slopes are descriptive OLS, not predictions.
