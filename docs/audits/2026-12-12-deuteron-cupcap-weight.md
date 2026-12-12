@@ -68,3 +68,27 @@ Scope (a). Nothing wired. Bare cells only: B = n x E0 ln[2]_q (2.9532 MeV, E0 to
 | R4 tree, n = A-1 | 2, -30 % | 3, -69 % | 5, -54 % | 6, -55 % |
 
 Reading: no count rule fits all of 3H, 4He, 6Li, 7Li. R2 matches A=3 and A=4 bond counts by construction but overshoots at A>=6 by 39-58 %, so a cap is needed. R1 is the only rule that undershoots both Li nuclei by less than 25 % and is uniform in A, but it is wrong at A=3 (+39 %, it adds a fourth bond that the port rule P1 does not allow for a triangle). AME needs n = 10.8 (6Li) and 13.3 (7Li) bare bonds. A mixed rule (complete graph up to the port limit of three bonds per nucleon, else R1) is the natural candidate, but A=3 and A=4 are then both K_A and the cap first binds at A=5; it was not computed here because that needs the strand-level port placement, not a count.
+
+## Addendum 6: R1 reconciled with A = 3 and A = 4; R2 and R3 as backups (owner card tap 10:48Z, relay 10:48Z)
+
+Scope (a). Reading only; nothing wired; rows stay Unclassified until a Lean class exists. Arithmetic on the bond count only, bare cells.
+
+**Reconciliation (this corrects addendum 5).** Addendum 5 wrote R1 as n = floor(3A/2) and claimed it conflicts with the A = 3 triangle (+39 %). That used the formula where a simple graph cannot reach it: three nucleons carry at most C(3,2) = 3 bonds. The rule is n = min(C(A,2), floor(3A/2)). It reads 1, 3, 6 at A = 2, 3, 4, which are exactly the ruled counts (K2, K3 under port rule P1, K4 where each nucleon already uses its three strands). So there is no seam at A = 4 to 5: the cap first binds at A = 5 (n = 7 instead of 10), and the A <= 4 rules are the same formula. The +39 % row in addendum 5 is withdrawn as an artefact of using the formula below its validity range.
+
+| Nucleus | A | n = min(C(A,2), floor(3A/2)) | B = n x 2.9532 MeV | vs AME |
+|---|---|---|---|---|
+| 2H | 2 | 1 | 2.95 | +32.8 % |
+| 3H | 3 | 3 | 8.86 | +4.5 % |
+| 4He | 4 | 6 | 17.72 | -37.4 % |
+| 6Li | 6 | 9 | 26.58 | -16.9 % |
+| 7Li | 7 | 10 | 29.53 | -24.7 % |
+| 12C | 12 | 18 | 53.16 | -42.3 % |
+| 16O | 16 | 24 | 70.88 | -44.5 % |
+
+12C and 16O were added only to show the trend: the degree cap undershoots more as A grows, because the bond count grows as 1.5 A while AME binding per nucleon keeps rising to 8.6 MeV at A = 16. So R1 alone does not close the A-growth gap of addendum 4; it is the per-A part of the bound, and the cycle term still has to be added.
+
+**Backups, reported as the standing rule asks.**
+- R2 (complete graph, uncapped): +39 % at 6Li, +58 % at 7Li (addendum 5). With the three-strand cap added it is identical to R1, so it is not a separate rule once the cap is respected.
+- R3 (alpha core plus small cluster, no inter-cluster bond): -35 % at 6Li, -32 % at 7Li. It undershoots because it forbids the cluster-to-core bonds that the degree cap still allows.
+
+No rule is derived. R1 is a counting Reading from the owner card; whether a bond may use any strand pair is the content of the port rule, which is a conjecture until a Lean class carries it.
