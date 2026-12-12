@@ -64,3 +64,49 @@ A \arrow[r,"\Delta"'] & A\otimes A
 ```
 
 **Schur--Weyl as Hom-duals.** Rigidity bends $\mathrm{End}(V^{\otimes n})$ to $\mathrm{Hom}(\mathbf 1,V^{\otimes 2n})$, which is spanned by cup and cap diagrams. For a rank-two generator these generate the Temperley--Lieb algebra $\mathrm{TL}_n([2])$, and the Jones--Wenzl projectors $P_k$ cut out the simple objects. The Pieri step $\tau(P_{k+1})=\tau(P_k)-\tau(P_k')$ and the rank recurrence $r_{k+2}+r_k=n\,r_{k+1}$ are Lean `trace_pieri` and `fusionRank_two` (conditional on the Wenzl partial-trace identity).
+
+**The antipode.** The antipode $S$ of the Hopf structure satisfies $m\circ(S\otimes 1)\circ\Delta=\eta\circ\varepsilon$.
+
+```tex
+\begin{tikzpicture}[scale=0.9, line width=1.2pt, line cap=round]
+  \draw (0,0) -- (0,.6);
+  \draw (0,.6) .. controls (0,1) and (-.5,1) .. (-.5,1.4);
+  \draw (0,.6) .. controls (0,1) and (.5,1) .. (.5,1.4);
+  \node[draw,fill=white,minimum width=.5cm,minimum height=.4cm,inner sep=1pt] at (-.5,1.7) {$S$};
+  \draw (-.5,1.95) .. controls (-.5,2.3) and (0,2.3) .. (0,2.7);
+  \draw (.5,1.4) -- (.5,2.0) .. controls (.5,2.3) and (0,2.3) .. (0,2.7);
+  \draw (0,2.7) -- (0,3.2);
+  \node at (1.6,1.6) {$=$};
+  \draw (2.6,0) -- (2.6,.5); \fill (2.6,.5) circle (2pt);
+  \fill (2.6,2.7) circle (2pt); \draw (2.6,2.7) -- (2.6,3.2);
+\end{tikzpicture}
+```
+
+**Markov stabilisation.** The closure $\hat\beta$ joins each top strand to the bottom strand around the right. Stabilisation adds a strand and one crossing: $\widehat{(\beta\otimes 1)\sigma_n}$ has the same closure as $\hat\beta$ up to a kink, so $\mathrm{tr}_M(\beta\sigma_n)=z\,\mathrm{tr}_M(\beta)$. The kink is the twist $\theta$ and the free strand is the loop value $[N]$, so $z_N=\theta/[N]$ (see above).
+
+```tex
+\begin{tikzpicture}[scale=0.9, line width=1.2pt, line cap=round]
+  \draw (0,0) .. controls (0,.8) and (1.6,.4) .. (1.6,1.2) .. controls (1.6,1.9) and (.9,1.9) .. (.9,1.3)
+        .. controls (.9,.9) and (1.5,.8) .. (1.6,.6);
+  \node at (2.4,.8) {$=\;\theta$};
+  \draw (3.6,0) -- (3.6,1.6);
+\end{tikzpicture}
+```
+
+**Jones--Wenzl recursion.** The projector $P_{k+1}$ is $P_k\otimes 1$ minus $\tfrac{[k]}{[k+1]}$ times $(P_k\otimes 1)\,e_k\,(P_k\otimes 1)$, where $e_k$ is the cup--cap on the last two strands, and $P_k\circ P_k=P_k$.
+
+```tex
+\begin{tikzpicture}[scale=0.9, line width=1.2pt, line cap=round]
+  \node[draw,minimum width=1.4cm,minimum height=1cm] at (0,.6) {$P_{k+1}$};
+  \node at (1.4,.6) {$=$};
+  \node[draw,minimum width=1cm,minimum height=1cm] at (2.6,.6) {$P_k$}; \draw (3.4,0) -- (3.4,1.2);
+  \node at (4.2,.6) {$-\;\tfrac{[k]}{[k+1]}$};
+  \node[draw,minimum width=.9cm,minimum height=.5cm] at (6.1,1.6) {$P_k$};
+  \draw (6.7,0) .. controls (6.7,.5) and (7.3,.5) .. (7.3,0);
+  \draw (6.7,1.2) .. controls (6.7,.8) and (7.3,.8) .. (7.3,1.2);
+  \draw (6.1,1.35) -- (6.1,.0);
+  \node[draw,minimum width=.9cm,minimum height=.5cm] at (6.1,-.2) {$P_k$};
+\end{tikzpicture}
+```
+
+Lean: `trace_pieri` (Pieri step, conditional) and `fusionRank_two`, `fusionRank_ge_three` (rank recurrence). The antipode, Markov and Jones--Wenzl figures are layout-level and will be checked in the TeX build.
