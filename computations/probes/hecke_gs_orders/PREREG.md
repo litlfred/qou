@@ -15,3 +15,8 @@ P5. Anick 2-chains = minimal leading monomials, so Anick chain counts give an up
 
 Not tested: Gröbner fan as a polyhedral object (only the 2^... permutation orders deglex), non-deglex orders, roots of unity, symbolic h.
 Decision rule: a prediction is confirmed only if it holds for every order and both h values; otherwise report the counterexample.
+
+## Addendum (before running tor.py): graded Tor vs Anick chains
+Object: gr A = nilCoxeter algebra N_n (σ_i^2=0, braid, far-commutation; the word-length associated graded of H_n(q)). Tor^{N_n}_i(k,k) bigraded by internal degree, computed exactly over F_p (p=32003) from the normalized bar complex for n=3,4, homological degree i<=4 where feasible. Compare per order with Anick i-chain counts built from the minimal leading monomials of probe.py (h=3).
+Predictions: Q1. Anick i-chain count >= dim Tor_i(N_n) for every order and i (upper bound). Q2. Equality holds for i=1 (generators) and i=2 only if the leading set is a minimal relation set; expect strict inequality at i=2 for orders with 8 leading monomials in n=4 (relations of N_4: 3 squares+3 braid-type = 6... ) and equality for the best order. Q3. Tor_i(N_n) is order independent (it is an invariant of N_n); the Anick counts are not. Stated decision rule: the fan-extremum "minimum Anick count over orders" equals dim Tor_i exactly when some order is perfect; report the gap.
+Not tested: H_n(q) itself (semisimple at generic q, Tor_{>0}=0), h-dependence, n=5.
