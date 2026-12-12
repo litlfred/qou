@@ -154,3 +154,20 @@ T3 follows from V3 plus one more fact: a bond joins strands of the same colour. 
 | 1 cap 3 not 6 | derived from K4 saturating all ports | that reading of 4He itself |
 | 2 maximum count wins | holds at A = 3, 4 (margin over 10x), open at A >= 5 | cycle loss per added bond < ln[2]_q for capped graphs |
 | 3 colour label | not derivable | a colour-matching rule for a bond |
+
+## Addendum 9: premise 2 at A = 5, 6 and the W6 backup for premise 1 (coordinator relay 2026-12-12 10:54Z)
+
+Scope (a). Nothing wired. **Declared before reading any number below**, in this order: (P1) with bare cells and a one-pair-per-bond placement, every strand is used by at most one bond, the strand graph is a matching, and the readout is exactly n ln[2]_q for every A, so the cycle loss is zero; (P2) the only loss is the cell term, which depends on the cells of each nucleon and is at most about 0.1 ln[2]_q per nucleon-cycle at A = 3, 4; (P3) the exact trace at A = 5 (15 strands) and A = 6 (18 strands) with the corpus two-row machinery is not feasible in this container. P3 was a feasibility prediction made from the block sizes below, not an outcome I measured by running it.
+
+**What exists.** The bare readout at A = 3 and A = 4 is exact: `he4_port_rule.out.txt` gives `R1 bare over/under 6.0000000000000` for the Tait K4 route (a cycle of four nucleons), and the K3 port-rule audit gives exactly 3 for all eight strand choices. This supports P1 at two sizes of nucleon cycle. The cell loss at A = 4 is 6 - 5.856 to 5.906 = 0.09 to 0.14 ln[2]_q over six bonds (about 1.6 to 2.4 % of the readout).
+
+**What is not run.** `bond_word_cupcap_probe.TwoRow` builds dense two-row matrices. The largest block has dimension 1430 at 15 strands and 4862 at 18 strands, and the trace multiplies the full matrix by each letter of the word (a word of order 100 letters). That is of order 10^9 to 10^11 arb multiplications per block at 340 bits, which I did not attempt. A sparse vector-per-basis-state implementation (or a TL diagram state sum) would be needed. So premise 2 at A = 5, 6 is **neither confirmed nor refuted**; what is exact is that the bare part cannot lose binding for any matching.
+
+**Reduction.** For premise 2 it therefore remains to show that the cell term per added bond stays below 1 ln[2]_q for graphs of degree at most 3. At A = 3, 4 the whole cell loss is under 0.15, so the margin is at least 6x per bond; for A >= 5 the cells of different nucleons interact only through the graph, and a nucleon of degree 3 has the same local structure as in K4. I have not proved that the corrections add. That non-additivity is the missing premise.
+
+**W6 backup for premise 1** (K4 half used, one port per bond, degree cap 6). The count is min(C(A,2), 3A). It agrees with the ruled counts at A = 2 to 4, is the complete graph for every A up to 7, so 6Li has 15 bonds (+38.5 %) and 7Li 21 bonds (+58.0 %). It cannot be tested with the ruled bond: a bond that uses a single port is a single strand, which `BondPortNeutrality.bond_one_strand_not_neutral` excludes as a neutral bond, and the ruled bond e = q - sigma acts on a strand pair. So W6 has a count but no bond operator, and its count already overshoots 6Li and 7Li by more than the per-quark cap undershoots them.
+
+| Premise | Result at A = 5, 6 | Status |
+|---|---|---|
+| 2 maximum count wins | bare part exact; cell part not run | open, needs a sparse trace |
+| 1 backup (W6, cap 6) | count +38.5 %, +58.0 % for 6Li, 7Li; no bond operator exists | not derivable |
