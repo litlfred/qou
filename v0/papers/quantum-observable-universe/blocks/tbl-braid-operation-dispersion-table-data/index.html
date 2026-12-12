@@ -33,7 +33,9 @@
     "papers/quantum-observable-universe/blocks/rem-tl-is-the-xxz-chain",
     "papers/quantum-observable-universe/blocks/rem-channel-rotation-askey-lit",
     "papers/quantum-observable-universe/blocks/lem-hahn-exton-second-order-qdifference",
-    "papers/quantum-observable-universe/blocks/prop-markov-branching-three-term"
+    "papers/quantum-observable-universe/blocks/prop-markov-branching-three-term",
+    "papers/quantum-observable-universe/blocks/def-vertex-operator",
+    "papers/quantum-observable-universe/blocks/prop-vertex-operator-tower-graph"
   ],
   "cites": [
     "references/reshetikhin-turaev1990",
@@ -164,6 +166,20 @@ addEventListener("DOMContentLoaded", () => {
 <td><a href="../../../../../en/quantum-observable-universe/#prop:markov-branching-three-term">three-term branching</a></td>
 <td>all <code class="language-math math-inline">n</code></td>
 </tr>
+<tr>
+<td>Vertex-operator mode <code class="language-math math-inline">a_m = E(a\,s^m\,\iota x)</code></td>
+<td>the pair <code class="language-math math-inline">(H_{n+1}, H_n)</code>, averaged by the conditional expectation <code class="language-math math-inline">E</code> (<a href="../../../../../en/quantum-observable-universe/#def:vertex-operator">vertex operator</a>)</td>
+<td>two atoms <code class="language-math math-inline">q</code> and <code class="language-math math-inline">-q^{-1}</code>; <code class="language-math math-inline">[2]\,E(s^m) = (z + q^{-1})\,q^m + (q - z)(-q^{-1})^m</code>, weights fixed by the Markov value <code class="language-math math-inline">z</code> alone, the same in every block, both positive at the Jones–Ocneanu value</td>
+<td><code class="language-math math-inline">a_{m+2} = (q - q^{-1})\,a_{m+1} + a_m</code>; even modes <code class="language-math math-inline">e_{j+1} = (q^2 + q^{-2})\,e_j - e_{j-1}</code></td>
+<td>all <code class="language-math math-inline">n</code></td>
+</tr>
+<tr>
+<td>Vertex-operator pivot on a block</td>
+<td>the same pair, through its central idempotents (<a href="../../../../../en/quantum-observable-universe/#prop:vertex-operator-tower-graph">tower graph</a>)</td>
+<td>Markov branching weights <code class="language-math math-inline">y_\lambda/y_\mu</code> at the Jucys–Murphy contents of the addable boxes; on a two-row block of spin <code class="language-math math-inline">m</code>, weights <code class="language-math math-inline">[m+2]/([2][m+1])</code> and <code class="language-math math-inline">[m]/([2][m+1])</code>, content gap <code class="language-math math-inline">m + 1</code></td>
+<td>Kron reduction of the star at <code class="language-math math-inline">\mu</code></td>
+<td>under the block-scalar hypothesis of the tower graph</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -176,7 +192,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>tbl:braid-operation-dispersion-table-data</dd>
 <dt>kind</dt><dd>table</dd>
 <dt>title</dt><dd>Spectrum and recurrence of each braid operation</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/rem-colour-tower-ladder</li><li>papers/quantum-observable-universe/blocks/rem-braid-group-n-strand</li><li>papers/quantum-observable-universe/blocks/def-q-casimir</li><li>papers/quantum-observable-universe/blocks/rem-r-matrix-braiding</li><li>papers/quantum-observable-universe/blocks/prop-q-tetrahedron-algebra-leonard-hinge-bridge</li><li>papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure</li><li>papers/quantum-observable-universe/blocks/rem-tl-is-the-xxz-chain</li><li>papers/quantum-observable-universe/blocks/rem-channel-rotation-askey-lit</li><li>papers/quantum-observable-universe/blocks/lem-hahn-exton-second-order-qdifference</li><li>papers/quantum-observable-universe/blocks/prop-markov-branching-three-term</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/rem-colour-tower-ladder</li><li>papers/quantum-observable-universe/blocks/rem-braid-group-n-strand</li><li>papers/quantum-observable-universe/blocks/def-q-casimir</li><li>papers/quantum-observable-universe/blocks/rem-r-matrix-braiding</li><li>papers/quantum-observable-universe/blocks/prop-q-tetrahedron-algebra-leonard-hinge-bridge</li><li>papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure</li><li>papers/quantum-observable-universe/blocks/rem-tl-is-the-xxz-chain</li><li>papers/quantum-observable-universe/blocks/rem-channel-rotation-askey-lit</li><li>papers/quantum-observable-universe/blocks/lem-hahn-exton-second-order-qdifference</li><li>papers/quantum-observable-universe/blocks/prop-markov-branching-three-term</li><li>papers/quantum-observable-universe/blocks/def-vertex-operator</li><li>papers/quantum-observable-universe/blocks/prop-vertex-operator-tower-graph</li></ul></dd>
 <dt>cites</dt><dd><ul><li>references/reshetikhin-turaev1990</li><li>references/kirillov-reshetikhin1989</li><li>references/zhedanov1991</li><li>references/terwilliger2001</li><li>references/koekoek-lesky-swarttouw2010</li><li>references/koornwinder1990</li><li>references/koelink1994</li><li>references/koornwinderswarttouw1992</li><li>references/ismail-masson1994</li></ul></dd>
 <dt>tags</dt><dd><ul><li>askey-scheme</li><li>dispersion</li><li>three-term-recurrence</li><li>braid-operation</li></ul></dd>
 <dt>text</dt><dd>braid-operation-dispersion-table-data.md</dd>

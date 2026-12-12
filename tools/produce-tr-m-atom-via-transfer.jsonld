@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-tr-m-atom-via-transfer",
       "title": "Produce tr-m-atom-via-transfer.witness.json",
-      "description": "Run the computation `computations/tr_m_atom_via_transfer.py`, which writes `computations/tr-m-atom-via-transfer.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/appendix-mass-binding-algorithms/hecke-gs-monotone-transfer.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/tr_m_atom_via_transfer.py`, which writes `computations/tr-m-atom-via-transfer.witness.json`. Wired from 3 content block(s): `folio/quantum-observable-universe/appendix-mass-binding-algorithms/hecke-gs-monotone-transfer.ts`, `folio/quantum-observable-universe/mass-theory/e-infinity-page-identifications.ts`, `folio/quantum-observable-universe/mass-theory/schur-weyl-mass-decomposition.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

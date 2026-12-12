@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>conj:gibbs-vertex-state</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-gibbs-vertex-state",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:gibbs-vertex-state",
+  "kind": "conjecture",
+  "title": "The vertex state is the Gibbs state of $K$, and the weak vertex sits on two doublet legs",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-one-sided-vertex-normalisation"
+  ],
+  "tags": [
+    "beta-decay",
+    "neutron-mass",
+    "gibbs"
+  ],
+  "leanRef": "qou:QOU.Nuclear.GibbsVertexState.VertexOnExtremalLegs",
+  "text": "gibbs-vertex-state.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/conj-gibbs-vertex-state/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>conj:gibbs-vertex-state</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/conj-gibbs-vertex-state</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#conj:gibbs-vertex-state">en/quantum-observable-universe/#conj:gibbs-vertex-state</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Conjecture</span> <strong>The vertex state is the Gibbs state of <code class="language-math math-inline">K</code>, and the weak vertex sits on two doublet legs.</strong> <strong>Conjecture (conditional).</strong> Take the doublet <code class="language-math math-inline">V=\mathbb{C}^2</code> with <code class="language-math math-inline">K=\mathrm{diag}(q,q^{-1})</code>. Assume (i) the vertex state is the Gibbs state <code class="language-math math-inline">\omega(x)=\mathrm{tr}(Kx)/[2]</code>, and (ii) the weak vertex is a two-dimensional representation, so it sits on two doublet legs. The vertex factor of a process is then the uniform-state weight divided by the Gibbs weight of the leg states the vertex occupies. The conjecture is the Lean class <code>VertexOnExtremalLegs</code> (and, for the two-leg premise, <code>TwoDoubletLegs</code>); neither has an instance.</p>
+<p><strong>What the state does and does not change.</strong> The Gibbs weights of the two states of a doublet are <code class="language-math math-inline">p_+=q/(q+q^{-1})</code> and <code class="language-math math-inline">p_-=q^{-1}/(q+q^{-1})</code>, so <code class="language-math math-inline">p_+/p_-=q^2</code>. This is the Boltzmann factor of a two-level system: at <code class="language-math math-inline">q=1</code> both weights are <code class="language-math math-inline">1/2</code> and the classical counting is recovered. The braiding eigenvalues (<code class="language-math math-inline">q</code> three times, <code class="language-math math-inline">-q^{-1}</code> once), the Casimir and Jucys–Murphy spectra and the singlet invariant vector do not depend on the state. What changes are expectation values: the singlet carries <code class="language-math math-inline">1/[2]^2</code> and the triplet <code class="language-math math-inline">[3]/[2]^2</code> instead of <code class="language-math math-inline">1/4</code> and <code class="language-math math-inline">3/4</code>, and in general a block of spin <code class="language-math math-inline">j</code> with multiplicity <code class="language-math math-inline">m_j</code> in <code class="language-math math-inline">V^{\otimes n}</code> carries <code class="language-math math-inline">m_j[2j+1]/[2]^n</code>, which sums to <code class="language-math math-inline">1</code> exactly.</p>
+<p><strong>The Markov parameter.</strong> Among diagonal weights on the second leg, the Gibbs weight is the only one for which the partial trace of the braiding is a scalar. The scalar is <code class="language-math math-inline">q\,p_+=q^3/(q^2+1)=z_D</code>. So <code class="language-math math-inline">z_D</code> is the Gibbs mean of the braiding on one leg, not an additional choice. The uniform weight, <code class="language-math math-inline">K^2</code> and <code class="language-math math-inline">K^{-1}</code> all fail this test.</p>
+<p><strong>The vertex factor.</strong> With <code class="language-math math-inline">o=\tanh\ln q</code> one has <code class="language-math math-inline">2p_+=1+o</code> and <code class="language-math math-inline">2p_-=1-o</code>, and the ratio of uniform to Gibbs weight is multiplicative over legs. Two legs both up (the highest-weight, one-sided choice) give <code class="language-math math-inline">(1+o)^{-2}</code>; both down give <code class="language-math math-inline">(1-o)^{-2}</code>; one up and one down, which includes the singlet, give <code class="language-math math-inline">1/(1-o^2)</code> with no handed factor. The premise that the vertex is a doublet pair fixes the leg count at two. It does not fix which leg states the vertex occupies, and the exponent <code class="language-math math-inline">2</code> of the one-sided comparison column holds only for the both-up choice.</p>
+<p><strong>Convention.</strong> <code class="language-math math-inline">K=q^H</code> with <code class="language-math math-inline">H=\mathrm{diag}(1,-1)</code>, so <code class="language-math math-inline">KEK^{-1}=q^2E</code>. With the Hecke normalisation used here the Gibbs state of <code class="language-math math-inline">K</code> is the one that makes the partial trace of the braiding scalar, whereas <code class="language-math math-inline">K^2</code> is not.</p>
+<p><strong>Haar weights.</strong> For <code class="language-math math-inline">\mathrm{SU}_q(2)</code> at spin <code class="language-math math-inline">1/2</code> the Haar weights <code class="language-math math-inline">h(a^*a),h(b^*b)</code> equal the Gibbs weights at the inverse parameter <code class="language-math math-inline">q\mapsto q^{-1}</code> (Lean <code>haar_eq_gibbs</code>, given the cited relation <code class="language-math math-inline">h(b^*b)(1+Q^2)=1</code>).</p>
+<p><strong>Why highest weight.</strong> In <code class="language-math math-inline">V\\otimes V</code> the only basis vectors of non-zero weight are both-up and both-down (Lean <code>charged_pair_extremal</code>). So if the weak vertex carries charge, that is, has non-zero weight, it is automatically extremal, and the exponent <code class="language-math math-inline">2</code> is the leg count. A neutral vertex (photon, <code class="language-math math-inline">Z</code>) has weight <code class="language-math math-inline">0</code> and gets <code class="language-math math-inline">1/(1-o^2)</code>, with no handed factor. That a weak vertex is charged is part of the dictionary, not proved. The sign of the weight is the charge of the process: the both-down value <code class="language-math math-inline">(1-o)^{-2}</code> belongs to the conjugate process, not to the same one.</p>
+<p><strong>Singlet projected out.</strong> The <code class="language-math math-inline">q</code>-antisymmetriser annihilates both-up, so no <code class="language-math math-inline">q</code>-antisymmetric vector of weight <code class="language-math math-inline">2</code> exists; the only <code class="language-math math-inline">q</code>-antisymmetric highest-weight vector is the singlet. A variant of the conjecture removes the singlet and takes the uniform reference over the three-dimensional <code class="language-math math-inline">q</code>-symmetric block: the factor is then <code class="language-math math-inline">[3]/(3q^2)</code>, which equals the product reading times the bar-even correction <code class="language-math math-inline">4[3]/(3[2]^2)=1+\tfrac13 t^2+O(t^4)</code> with <code class="language-math math-inline">q=e^t</code> (Lean <code>SymmetricBlockVertex</code>, no instance). It is one of several readings examined and is not selected.</p>
+<p>Proved identities: <code>QOU/Nuclear/GibbsVertexState.lean</code>. Audit: <code>docs/audits/2026-12-06-gibbs-state-as-vertex-state.md</code>.</p>
+<p>The two-leg premise itself rests on a flat classical limit of the weak fibre: the categorical axioms alone allow a three-dimensional fibre with a rank-one antisymmetric channel, whose pivotal element has three eigenvalues and so different Gibbs weights. The Lean class <code>FlatDoubletPremise</code> carries this input (no instance); it forces fibre dimension two.</p>
+</div>
+<div class="fa-block fa-block-conjecture" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/gibbs-vertex-state.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/gibbs-vertex-state.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Conjecture</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>conj:gibbs-vertex-state</dd>
+<dt>kind</dt><dd>conjecture</dd>
+<dt>title</dt><dd>The vertex state is the Gibbs state of $K$, and the weak vertex sits on two doublet legs</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/conj-one-sided-vertex-normalisation</dd>
+<dt>tags</dt><dd><ul><li>beta-decay</li><li>neutron-mass</li><li>gibbs</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.GibbsVertexState.VertexOnExtremalLegs</dd>
+<dt>text</dt><dd>gibbs-vertex-state.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

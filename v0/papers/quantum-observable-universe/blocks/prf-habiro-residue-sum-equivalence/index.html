@@ -22,11 +22,11 @@
   ],
   "label": "prf:habiro-residue-sum-equivalence",
   "kind": "proof",
-  "title": "Proof sketch (the claim is a conjecture): the Habiro / residue-sum equivalence (Mittag-Leffler form)",
+  "title": "Proof: the Habiro / residue-sum equivalence (Mittag-Leffler form)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-habiro-residue-sum-equivalence",
-    "papers/quantum-observable-universe/blocks/conj-full-pole-structure-mass-trace",
-    "papers/quantum-observable-universe/blocks/conj-gb-residue-spectral-sum"
+    "papers/quantum-observable-universe/blocks/prop-habiro-residue-sum-equivalence",
+    "papers/quantum-observable-universe/blocks/prop-full-pole-structure-mass-trace",
+    "papers/quantum-observable-universe/blocks/prop-gb-residue-spectral-sum"
   ],
   "cites": [
     "references/habiro2004",
@@ -67,67 +67,43 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-habiro-residue-sum-equivalence</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:habiro-residue-sum-equivalence">en/quantum-observable-universe/#prf:habiro-residue-sum-equivalence</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof sketch (the claim is a conjecture): the Habiro / residue-sum equivalence (Mittag-Leffler form).</strong> <strong>Scope.</strong> The identification of the principal parts below with the stratum residues
-of <a href="../../../../../en/quantum-observable-universe/#conj:gb-residue-spectral-sum">the Gröbner–Shirshov residue spectral sum</a> in its
-formal reading, where they carry the quantum dilogarithm <code class="language-math math-inline">\Phi_q</code> and a formal Cauchy
-kernel, is not proved here; its <a href="../../../../../en/quantum-observable-universe/#conj:gs-archimedean-agreement-residue">proton instance</a>
-is a conjecture.</p>
-<p>The two constructions agree because they are two ways of writing out one rational
+<p><span class="fa-block-kind">Proof</span> <strong>Proof: the Habiro / residue-sum equivalence (Mittag-Leffler form).</strong> The two constructions agree because they are two ways of writing out one rational
 function. The Markov trace of a fixed braid word is an element of <code class="language-math math-inline">\mathbb{Q}(u)</code>,
-<code class="language-math math-inline">u = q^{1/2}</code>. The Habiro side expands its numerator in the cyclotomic basis
-<code class="language-math math-inline">(u;u)_m</code>. The residue side splits the same function into its polynomial part and its
-principal parts at its poles. Both are exact identities in <code class="language-math math-inline">\mathbb{Q}(u)</code>, so they
-remain equal after evaluation at any <code class="language-math math-inline">u_0</code> that is not a pole.</p>
-<p><strong>Step 1: the trace is a rational function with known poles.</strong> Fix <code class="language-math math-inline">T_w \in H_n(q)</code>.
-By <a href="../../../../../en/quantum-observable-universe/#conj:full-pole-structure-mass-trace">the pole structure of the mass trace</a>, which
-rests on Jones's description of the Markov trace <span class="cite" data-keys="jones1987">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/jones1987/">Jones 1987</a>]</span>,
-<code class="language-math math-inline">\mathrm{tr}_M(T_w)</code> is a polynomial of degree at most <code class="language-math math-inline">n-1</code> in
-<code class="language-math math-inline">z = q^3/(q^2+1)</code> with coefficients in <code class="language-math math-inline">\mathbb{Z}[h]</code>, <code class="language-math math-inline">h = q - q^{-1}</code>. Substituting
-<code class="language-math math-inline">q = u^2</code> and clearing denominators gives</p>
-<pre><code class="language-math math-display">  f_w(u) \;:=\; \mathrm{tr}_M(T_w)\big|_{q = u^2} \;=\; \frac{\widetilde N(u)}{D(u)},
-  \qquad
-  D(u) \;=\; c\, u^{e}\,(u^4 + 1)^{n-1},</code></pre>
-<p>with <code class="language-math math-inline">\widetilde N \in \mathbb{Z}[u]</code>, a nonzero integer <code class="language-math math-inline">c</code> and some <code class="language-math math-inline">e \ge 0</code>.
-After cancelling common factors, the only poles of <code class="language-math math-inline">f_w</code> are <code class="language-math math-inline">u = 0</code> and the four
-primitive eighth roots of unity, the roots of <code class="language-math math-inline">u^4 + 1</code>. Neither is a positive real
-number, so <code class="language-math math-inline">f_w(u_0)</code> is defined for every <code class="language-math math-inline">u_0 = q_0^{1/2}</code> with <code class="language-math math-inline">q_0 > 0</code>. (At
-<code class="language-math math-inline">q_0 = 0</code> both sides are undefined.)</p>
+<code class="language-math math-inline">u = q^{1/2}</code>, with a known integer denominator. The Habiro side expands its numerator in
+the cyclotomic basis <code class="language-math math-inline">(u;u)_m</code>; the residue side splits the same function into its
+polynomial part and its principal parts. Both are exact identities of integer polynomials
+after clearing the denominator, so they remain equal after evaluation at any <code class="language-math math-inline">u_0</code> at
+which <code class="language-math math-inline">u_0</code> and <code class="language-math math-inline">u_0^4 + 1</code> are invertible.</p>
+<p><strong>Step 1: the cleared numerator.</strong> By <a href="../../../../../en/quantum-observable-universe/#prop:gb-residue-spectral-sum">the residue spectral sum</a>,
+Step 2, which rests on <a href="../../../../../en/quantum-observable-universe/#prop:full-pole-structure-mass-trace">the pole structure of the mass trace</a>,
+there are <code class="language-math math-inline">e \ge 0</code> and <code class="language-math math-inline">\widetilde N \in \mathbb{Z}[u]</code> with</p>
+<pre><code class="language-math math-display">  u^{e}\,(u^4 + 1)^{n-1}\, f_w(u) \;=\; \widetilde N(u).</code></pre>
+<p>That proposition also gives the partial-fraction decomposition of item 2, by division with
+remainder of integer polynomials by the coprime monic polynomials <code class="language-math math-inline">u^{e}</code> and
+<code class="language-math math-inline">(u^4+1)^{n-1}</code>.</p>
 <p><strong>Step 2: the Habiro side is a finite rewriting of the numerator.</strong> The cyclotomic
 coefficients come from repeated division. Put <code class="language-math math-inline">N_0 = \widetilde N</code>. For
 <code class="language-math math-inline">m = 0, 1, 2, \dots</code>, divide <code class="language-math math-inline">N_m</code> by <code class="language-math math-inline">1 - u^{m+1}</code>:</p>
 <pre><code class="language-math math-display">  N_m \;=\; a_m + (1 - u^{m+1})\, N_{m+1}, \qquad \deg a_m \le m .</code></pre>
 <p>The divisor has leading coefficient <code class="language-math math-inline">-1</code>, which is a unit, so <code class="language-math math-inline">a_m</code> and <code class="language-math math-inline">N_{m+1}</code> keep
 integer coefficients. Substituting each line into the one before telescopes to</p>
-<pre><code class="language-math math-display">  \widetilde N \;=\; \sum_{m=0}^{M} a_m\,(u;u)_m \;+\; (u;u)_{M+1}\, N_{M+1}.</code></pre>
-<p>Each division lowers the degree by <code class="language-math math-inline">m+1</code>, so after finitely many steps
-<code class="language-math math-inline">\deg N_M \le M</code>. Then <code class="language-math math-inline">a_M = N_M</code>, <code class="language-math math-inline">N_{M+1} = 0</code>, and the expansion stops. So the
-cyclotomic expansion <code class="language-math math-inline">\widetilde N = \sum_m a_m(u)\,(u;u)_m</code> is an identity of
-polynomials, and the Habiro value
-<code class="language-math math-inline">\sum_m a_m(u_0)(u_0;u_0)_m / D(u_0)</code> is <code class="language-math math-inline">f_w(u_0)</code>. Reading the expansion in the Habiro
-ring adds nothing at this stage: <code class="language-math math-inline">\mathbb{Z}[u]</code> embeds in its Habiro completion
-<span class="cite" data-keys="habiro2004">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/habiro2004/">Habiro 2008</a>]</span>, and on the image of a polynomial the archimedean realization is
-evaluation.</p>
-<p><strong>Step 3: the residue side is the partial-fraction decomposition of the same
-function.</strong> The factors <code class="language-math math-inline">u^{e}</code> and <code class="language-math math-inline">(u^4+1)^{n-1}</code> are coprime in <code class="language-math math-inline">\mathbb{Q}[u]</code>.
-Division with remainder followed by Bézout's identity therefore gives a unique
-decomposition</p>
-<pre><code class="language-math math-display">  f_w(u) \;=\; P(u) \;+\; \sum_{j=1}^{e} \frac{\alpha_j}{u^{j}}
-  \;+\; \frac{B(u)}{(u^4+1)^{n-1}},
-  \qquad \deg B &#x3C; 4(n-1).</code></pre>
-<p>The three terms are the entire part, the origin-polar part and the cyclotomic part.
-Over <code class="language-math math-inline">\mathbb{Q}(\zeta_8)</code> the last term splits further into principal parts
-<code class="language-math math-inline">\sum_j \beta_{\zeta,j}(u - \zeta)^{-j}</code> at each root <code class="language-math math-inline">\zeta</code> of <code class="language-math math-inline">u^4 + 1</code>. The
-coefficient <code class="language-math math-inline">\beta_{\zeta,j}</code> is the residue of <code class="language-math math-inline">(u-\zeta)^{j-1} f_w</code> at <code class="language-math math-inline">\zeta</code>, so
-this is the residue sum at roots of unity. Galois conjugation permutes the four roots
-together with their coefficients, so the sum of the four principal parts has rational
-coefficients and equals <code class="language-math math-inline">B/(u^4+1)^{n-1}</code>. Again this is an identity in
-<code class="language-math math-inline">\mathbb{Q}(u)</code>: no limit and no analytic continuation is involved.</p>
-<p><strong>Step 4: evaluation.</strong> Steps 2 and 3 express the same element <code class="language-math math-inline">f_w \in \mathbb{Q}(u)</code>
-in two ways. Evaluation at <code class="language-math math-inline">u_0 > 0</code> is a ring map on the rational functions regular at
-<code class="language-math math-inline">u_0</code>, so</p>
+<pre><code class="language-math math-display">  \widetilde N \;=\; \sum_{m=0}^{M-1} a_m\,(u;u)_m \;+\; (u;u)_{M}\, N_{M}.</code></pre>
+<p>While <code class="language-math math-inline">N_{m+1} \ne 0</code> its degree is <code class="language-math math-inline">\deg N_m - (m+1)</code>, so the degrees strictly decrease and
+some <code class="language-math math-inline">N_M</code> is <code class="language-math math-inline">0</code>; the expansion then stops, and
+<code class="language-math math-inline">\widetilde N = \sum_{m&#x3C;M} a_m(u)\,(u;u)_m</code> is an identity of polynomials. Since
+<code class="language-math math-inline">\mathbb{Z}[u]</code> embeds in its Habiro completion
+(<a href="../../../../../en/quantum-observable-universe/#prop:full-pole-structure-mass-trace">the pole structure of the mass trace</a>, Part 2),
+this finite sum is also the cyclotomic expansion of the image of <code class="language-math math-inline">\widetilde N</code> there.</p>
+<p><strong>Step 3: evaluation.</strong> Write <code class="language-math math-inline">C = (u^4+1)^{n-1}</code>. From Step 1,
+<code class="language-math math-inline">f_w = u^{-e} C^{-1} \widetilde N</code> wherever <code class="language-math math-inline">u</code> and <code class="language-math math-inline">u^4+1</code> are invertible, and
+substituting Step 2 gives the Habiro value. Substituting the decomposition
+<code class="language-math math-inline">\widetilde N = P\,u^{e} C + A\,C + B\,u^{e}</code> instead gives
+<code class="language-math math-inline">f_w = P + A\,u^{-e} + B\,C^{-1}</code>, the residue value. Both are identities in any commutative
+ring where <code class="language-math math-inline">u</code> and <code class="language-math math-inline">u^4+1</code> are units, hence at the real number <code class="language-math math-inline">u_0 = q_0^{1/2} > 0</code>, where
+<code class="language-math math-inline">u_0^4 + 1 > 0</code>:</p>
 <pre><code class="language-math math-display">  \frac{\sum_m a_m(u_0)\,(u_0;u_0)_m}{D(u_0)}
   \;=\; f_w(u_0) \;=\;
-  P(u_0) + \sum_{j} \alpha_j u_0^{-j} + \sum_{\zeta, j} \beta_{\zeta,j}\,(u_0 - \zeta)^{-j}.</code></pre>
+  P(u_0) + \frac{A(u_0)}{u_0^{e}} + \frac{B(u_0)}{(u_0^4+1)^{n-1}} .</code></pre>
 <p>This is the claimed agreement. The neutron case shows how the pieces behave: its
 denominator has no factor <code class="language-math math-inline">u^4 + 1</code>, so <code class="language-math math-inline">B = 0</code> and the cyclotomic part vanishes
 identically. The direct seminormal trace computes the same <code class="language-math math-inline">f_w</code> a third way, because
@@ -142,8 +118,8 @@ the Markov trace is a weighted sum of matrix traces whose entries all lie in
 <dl>
 <dt>label</dt><dd>prf:habiro-residue-sum-equivalence</dd>
 <dt>kind</dt><dd>proof</dd>
-<dt>title</dt><dd>Proof sketch (the claim is a conjecture): the Habiro / residue-sum equivalence (Mittag-Leffler form)</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/conj-habiro-residue-sum-equivalence</li><li>papers/quantum-observable-universe/blocks/conj-full-pole-structure-mass-trace</li><li>papers/quantum-observable-universe/blocks/conj-gb-residue-spectral-sum</li></ul></dd>
+<dt>title</dt><dd>Proof: the Habiro / residue-sum equivalence (Mittag-Leffler form)</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-habiro-residue-sum-equivalence</li><li>papers/quantum-observable-universe/blocks/prop-full-pole-structure-mass-trace</li><li>papers/quantum-observable-universe/blocks/prop-gb-residue-spectral-sum</li></ul></dd>
 <dt>cites</dt><dd><ul><li>references/habiro2004</li><li>references/jones1987</li></ul></dd>
 <dt>text</dt><dd>habiro-residue-sum-equivalence-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>

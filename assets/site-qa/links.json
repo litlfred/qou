@@ -1,6 +1,6 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 81590,
+ "pages": 81595,
  "unresolved": [
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
@@ -2759,6 +2759,10 @@
    "href": "../../../../../en/quantum-observable-universe/proton-normaliser-kl-coordinate.md"
   },
   {
+   "page": "v0/papers/quantum-observable-universe/blocks/def-gibbs-weight/index.html",
+   "href": "../../../../../en/lean/QOU/Nuclear/GibbsVertexState.lean"
+  },
+  {
    "page": "v0/papers/quantum-observable-universe/blocks/def-nucleon-elements-gamma-gamma-base/index.html",
    "href": "../../../../../en/lean/QOU/Nuclear/BetaDecayConjectureAudit.lean"
   },
@@ -2773,6 +2777,10 @@
   {
    "page": "v0/papers/quantum-observable-universe/blocks/def-skein-binding-lagrangian/index.html",
    "href": "../../../../../en/mass-theory/q-clt-jsj-mass-scaling.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/def-vertex-factor/index.html",
+   "href": "../../../../../en/lean/QOU/Nuclear/GibbsVertexState.lean"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/ex-double-magic-Ca40-diagram/index.html",

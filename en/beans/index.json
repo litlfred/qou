@@ -53342,7 +53342,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-11T14:05:00Z",
-      "updatedAt": "2026-12-11T21:45:00Z",
+      "updatedAt": "2026-12-11T23:27:00Z",
       "preview": "The owner asked on 2026-12-11 (verbatim): *\"please wrap uo your work and create a handover workitem and provide link here. ask siblings to contirbute\"*. This bean is the handover from the coordinator. Each sibling adds its own `## Sibling: <name>` section at the end.\n\n## 1. Landed\n\n- **Merge window 1** (2026-12-10 19:00Z → 12-11 07:00Z): 31 PRs, #13360–#13400. They cover:\n  - the Vol 0 and Vol I c",
       "file": "beans/defs/qou-h0v1--2026-12-11-coordinator-handover-merge-windows-drain-arms.md",
       "page": "qou-h0v1/"

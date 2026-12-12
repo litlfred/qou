@@ -25,7 +25,8 @@
   "title": "Frobenius self-duality of $(H_n(R,q),\\tau)$ forces $\\tau$-extraction to produce LP-dual variables",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-operator-selection-lp",
-    "papers/quantum-observable-universe/blocks/prop-wedderburn-trace-identity"
+    "papers/quantum-observable-universe/blocks/prop-wedderburn-trace-identity",
+    "papers/quantum-observable-universe/blocks/prop-markov-quotient-frobenius-self-duality"
   ],
   "tags": [
     "frobenius-self-duality",
@@ -71,17 +72,9 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/conj-frobenius-self-duality-forces-lp-dual-extraction</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#conj:frobenius-self-duality-forces-lp-dual-extraction">en/quantum-observable-universe/#conj:frobenius-self-duality-forces-lp-dual-extraction</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Conjecture</span> <strong>Frobenius self-duality of <code class="language-math math-inline">(H_n(R,q),\tau)</code> forces <code class="language-math math-inline">\tau</code>-extraction to produce LP-dual variables.</strong> <em>Let <code class="language-math math-inline">I_n \subset H_n(R,q)</code> be the radical of the Markov trace
-<code class="language-math math-inline">\tau</code>, the sum of the Wedderburn blocks <code class="language-math math-inline">V_\lambda</code> with
-<code class="language-math math-inline">y_\lambda = 0</code>. At the Markov parameter <code class="language-math math-inline">z = q^3/(q^2+1)</code> these are the shapes with three
-or more rows, so <code class="language-math math-inline">I_n = 0</code> for <code class="language-math math-inline">n \le 2</code> and <code class="language-math math-inline">H_n/I_n = TL_n(q)</code>.
-The trace descends to a non-degenerate symmetric bilinear pairing
-on <code class="language-math math-inline">TL_n(q)</code>. This makes <code class="language-math math-inline">(TL_n(q),\tau)</code> a Frobenius algebra,
-hence canonically isomorphic to its <code class="language-math math-inline">R</code>-linear dual. Under this isomorphism, the primal LP variable
-<code class="language-math math-inline">x \in TL_n</code> and the dual LP variable <code class="language-math math-inline">u \in TL_n^*</code> live in the
-same space, and the Observation Frame
-<code class="language-math math-inline">\mathrm{Obs}_\tau(a) := \tau(a \cdot -)</code> extracts the
-shadow-price representative of every observable.</em></p>
+<p><span class="fa-block-kind">Conjecture</span> <strong>Frobenius self-duality of <code class="language-math math-inline">(H_n(R,q),\tau)</code> forces <code class="language-math math-inline">\tau</code>-extraction to produce LP-dual variables.</strong> <em>Let <code class="language-math math-inline">\tau</code> be the Markov trace at <code class="language-math math-inline">z = q^3/(q^2+1)</code> and let <code class="language-math math-inline">I_n</code> be the radical of its trace form. By <a href="../../../../../en/quantum-observable-universe/#prop:markov-quotient-frobenius-self-duality">the Frobenius self-duality of the Markov quotient</a>, <code class="language-math math-inline">I_n</code> is the part carried by the Wedderburn blocks with three or more rows, <code class="language-math math-inline">H_n/I_n = TL_n(q)</code>, the trace descends to a non-degenerate symmetric pairing on <code class="language-math math-inline">TL_n(q)</code>, and <code class="language-math math-inline">\mathrm{Obs}_\tau(a) := \tau(a \cdot -)</code> is an isomorphism of <code class="language-math math-inline">TL_n(q)</code> onto its linear dual (over a field of characteristic zero, <code class="language-math math-inline">q</code> not a root of unity).</em></p>
+<p><em>Conjecture. Under this isomorphism the primal LP variable <code class="language-math math-inline">x \in TL_n</code> and the dual LP variable <code class="language-math math-inline">u \in TL_n^*</code> of the <a href="../../../../../en/quantum-observable-universe/#prop:operator-selection-lp">operator-selection programme</a> live in the same space, and the Observation Frame <code class="language-math math-inline">\mathrm{Obs}_\tau</code> extracts the shadow-price representative of every observable: each <code class="language-math math-inline">\tau</code>-extracted coefficient of a Frobenius-positivity-constrained programme is the optimal dual variable of the corresponding constraint.</em></p>
+<p>What is open is the last sentence: a statement of the operator-selection programme on <code class="language-math math-inline">TL_n(q)</code> with its order <code class="language-math math-inline">\preceq_\tau</code>, the strong-duality hypotheses under which it holds, and the identification of the optimal dual variables with <code class="language-math math-inline">\tau</code>-extracted coefficients.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -92,7 +85,7 @@ shadow-price representative of every observable.</em></p>
 <dt>label</dt><dd>conj:frobenius-self-duality-forces-lp-dual-extraction</dd>
 <dt>kind</dt><dd>conjecture</dd>
 <dt>title</dt><dd>Frobenius self-duality of $(H_n(R,q),\tau)$ forces $\tau$-extraction to produce LP-dual variables</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-operator-selection-lp</li><li>papers/quantum-observable-universe/blocks/prop-wedderburn-trace-identity</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-operator-selection-lp</li><li>papers/quantum-observable-universe/blocks/prop-wedderburn-trace-identity</li><li>papers/quantum-observable-universe/blocks/prop-markov-quotient-frobenius-self-duality</li></ul></dd>
 <dt>tags</dt><dd><ul><li>frobenius-self-duality</li><li>lp-duality</li><li>shadow-price</li><li>markov-trace</li><li>observation-frame</li><li>structural-justification</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.BraidsAndKnots.FrobeniusSelfDualityForcesLPDualExtraction</dd>
 <dt>text</dt><dd>frobenius-self-duality-forces-lp-dual-extraction.md</dd>

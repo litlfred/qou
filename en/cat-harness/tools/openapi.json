@@ -13979,54 +13979,6 @@
         ]
       }
     },
-    "/tools/produce-atom-level-wedderburn-tower": {
-      "post": {
-        "operationId": "produce-atom-level-wedderburn-tower",
-        "summary": "Produce atom-level-wedderburn-tower.witness.json",
-        "description": "Run the computation `computations/atom_level_wedderburn_tower.py`, which writes `computations/atom-level-wedderburn-tower.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/mass-theory/e-infinity-page-identifications.ts`, `folio/quantum-observable-universe/mass-theory/schur-weyl-mass-decomposition.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
-        "tags": [
-          "compute-integration-watcher"
-        ],
-        "externalDocs": {
-          "description": "The Tool's page",
-          "url": "qou/produce-atom-level-wedderburn-tower/"
-        },
-        "responses": {
-          "200": {
-            "description": "The Tool's declared outputs.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "atom-level-wedderburn-tower": {
-                      "$ref": "#/components/schemas/RepoPath",
-                      "description": "`computations/atom-level-wedderburn-tower.witness.json`, a computation-witness node."
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "x-tool-iri": "https://litlfred.github.io/qou/tools/produce-atom-level-wedderburn-tower.jsonld",
-        "x-invoke": {
-          "shell": "python3 -u computations/atom_level_wedderburn_tower.py"
-        },
-        "x-install": {
-          "none": true
-        },
-        "x-requires": {
-          "runtime": [
-            "python3"
-          ],
-          "network": false
-        },
-        "x-satisfies": [
-          "compute-integration-watcher"
-        ]
-      }
-    },
     "/tools/produce-atomic-chirality-residue": {
       "post": {
         "operationId": "produce-atomic-chirality-residue",
@@ -25193,7 +25145,7 @@
       "post": {
         "operationId": "produce-tr-m-atom-via-transfer",
         "summary": "Produce tr-m-atom-via-transfer.witness.json",
-        "description": "Run the computation `computations/tr_m_atom_via_transfer.py`, which writes `computations/tr-m-atom-via-transfer.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/appendix-mass-binding-algorithms/hecke-gs-monotone-transfer.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/tr_m_atom_via_transfer.py`, which writes `computations/tr-m-atom-via-transfer.witness.json`. Wired from 3 content block(s): `folio/quantum-observable-universe/appendix-mass-binding-algorithms/hecke-gs-monotone-transfer.ts`, `folio/quantum-observable-universe/mass-theory/e-infinity-page-identifications.ts`, `folio/quantum-observable-universe/mass-theory/schur-weyl-mass-decomposition.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],

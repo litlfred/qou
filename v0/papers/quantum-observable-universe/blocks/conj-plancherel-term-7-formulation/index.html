@@ -24,7 +24,8 @@
   "kind": "conjecture",
   "title": "Universal residue at curvature-rank $k \\geq 4$ (Molien-weighted log functional)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-spectral-sequence-collapse"
+    "papers/quantum-observable-universe/blocks/prop-spectral-sequence-collapse",
+    "papers/quantum-observable-universe/blocks/prop-molien-weight-probability"
   ],
   "leanRef": "qou:QOU.WedderburnMass.plancherel_term_7",
   "text": "plancherel-term-7-formulation.md",
@@ -72,10 +73,11 @@ addEventListener("DOMContentLoaded", () => {
 <pre><code class="language-math math-display">  \Phi_k(\mathcal{K}, \mathcal{T})
   \;:=\; \sum_{\substack{\lambda \,\vdash\, n \\ \mathrm{depth}(\lambda) = k}}
   w_\lambda(q) \cdot \log\Bigl|\!\int_{A_\lambda}\! \rho(\beta_\mathcal{K}) \cdot \mathcal{T}\Bigr|.</code></pre>
-<p><em>The universal residue extracts the high-tower contribution as:</em></p>
+<p><em>Here <code class="language-math math-inline">\mathrm{depth}</code> is the curvature-rank grading of the Wedderburn blocks. By <a href="../../../../../en/quantum-observable-universe/#prop:molien-weight-probability">the Molien-weight proposition</a> the weights <code class="language-math math-inline">w_\lambda(q)</code> are positive and sum to one for <code class="language-math math-inline">q > 1</code>, so each <code class="language-math math-inline">\Phi_k</code> is a weighted average over its stratum, and the <code class="language-math math-inline">\Phi_k</code> add up over <code class="language-math math-inline">k</code> to the full Molien average of <code class="language-math math-inline">\log|\int_{A_\lambda}\rho(\beta_\mathcal{K})\cdot\mathcal{T}|</code>.</em></p>
+<p><em>Conjecture (extraction of the high tower). There is a constant <code class="language-math math-inline">\alpha</code>, independent of the knot <code class="language-math math-inline">\mathcal{K}</code> and of <code class="language-math math-inline">\mathcal{T}</code>, such that the high-tower part of the mass functional, <code class="language-math math-inline">\mathfrak{m}^{\geq 4}_{q,\mathcal{K}}(\mathcal{T})</code> (the mass functional minus its contributions from the strata <code class="language-math math-inline">k \leq 3</code>), is</em></p>
 <pre><code class="language-math math-display">  \mathfrak{m}^{\geq 4}_{q,\mathcal{K}}(\mathcal{T})
-  \;=\; \alpha \cdot \!\!\sum_{k \geq 4}\!\Phi_k(\mathcal{K}, \mathcal{T}),
-  \qquad \alpha \;=\; m_e \cdot 8G.</code></pre>
+  \;=\; \alpha \cdot \!\!\sum_{k \geq 4}\!\Phi_k(\mathcal{K}, \mathcal{T}).</code></pre>
+<p>The proposed value of the constant is <code class="language-math math-inline">\alpha = m_e \cdot 8G</code>. It is a physical normalisation and is not part of the conjecture's formal content.</p>
 <p>At low strata (<code class="language-math math-inline">k \leq 3</code>), the restricted Frobenius integral routes through distinct hyperbolic-knot ideals. At deep strata (<code class="language-math math-inline">k \geq 4</code>), specific knot identities evaporate. The surviving residue isolates the universal Frobenius co-Casimir tail, dependent solely on the block weight topology.</p>
 <p><strong>On the choice of weight family.</strong> The Molien weight is not a renormalisation of <code class="language-math math-inline">\dim_q^2 V_\lambda/[n]_q!</code>: the two weights differ by up to a factor <code class="language-math math-inline">1831</code> per partition at <code class="language-math math-inline">n = 9</code>, which is <code class="language-math math-inline">A = 3</code>. Three properties distinguish the Molien weight.</p>
 <p><strong>Three distinct objects carry the name "Molien", and only the first two enter here.</strong> (i) The <em>fake-degree identity</em> <code class="language-math math-inline">\sum_\lambda f^\lambda q^{-\kappa_\lambda}\dim_q(\lambda) = [n]_q!</code>. (ii) The <em>Molien weight</em> <code class="language-math math-inline">f^\lambda q^{-\kappa_\lambda}\dim_q(\lambda)/[n]_q!</code>, the measure that identity normalises. (iii) The two-variable <em>Molien series</em> <code class="language-math math-inline">M_\nu(u,t)</code> attached to the Jones–Markov traces at <code class="language-math math-inline">n = 3</code> and <code class="language-math math-inline">n = 4</code>, a generating function and not a weight on partitions.</p>
@@ -105,7 +107,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>conj:plancherel-term-7-formulation</dd>
 <dt>kind</dt><dd>conjecture</dd>
 <dt>title</dt><dd>Universal residue at curvature-rank $k \geq 4$ (Molien-weighted log functional)</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-spectral-sequence-collapse</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-spectral-sequence-collapse</li><li>papers/quantum-observable-universe/blocks/prop-molien-weight-probability</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.WedderburnMass.plancherel_term_7</dd>
 <dt>text</dt><dd>plancherel-term-7-formulation.md</dd>
 <dt>leanSource</dt><dd>plancherel-term-7-formulation.lean</dd>

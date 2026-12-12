@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <ul>
-<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/atom_level_wedderburn_tower.py"><code>computations/atom_level_wedderburn_tower.py</code></a>: 2397 scipy.sparse float64 products of seminormal matrices at lines 90-91, with <code>float(d_for_ctype(...))</code> added to the diagonal; seminormal matrices come from <a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/syt_prefix_cache.py"><code>pyhecke/syt_prefix_cache.py</code></a> as float64 sparse.</li>
+<li><code>computations/atom_level_wedderburn_tower.py</code>: 2397 scipy.sparse float64 products of seminormal matrices at lines 90-91, with <code>float(d_for_ctype(...))</code> added to the diagonal; seminormal matrices come from <a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/syt_prefix_cache.py"><code>pyhecke/syt_prefix_cache.py</code></a> as float64 sparse.</li>
 <li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/staircase_ew_residual_conjecture.py"><code>computations/staircase_ew_residual_conjecture.py</code></a>: 86975 sparse matmuls at line 313 and <code>scipy.sparse.linalg.eigs</code> (ARPACK, a numerical eigen-search) near line 320.</li>
 </ul>
 <p>Exact route: seminormal entries are rational functions of q (Young orthogonal form at rational q, or <code>_cached_seminormal</code> at a sympy Symbol as in <a href="https://github.com/litlfred/qou/pull/13492">PR 13492</a>); traces of word products are exact in Q(q). Replace ARPACK by an exact characteristic polynomial and certified root isolation, or drop the eigenvalue sample if only traces are cited.</p>
