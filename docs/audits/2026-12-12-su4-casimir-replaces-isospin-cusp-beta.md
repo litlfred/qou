@@ -142,3 +142,22 @@ Predictions: (1) R5 brings the x >= 0.3 band closer to zero than R3 by 30 %: FAI
 Reading: R3 flattens the sign pattern's growth (spread between the x 0.1-0.2 and >= 0.3 bands falls from 10.1 MeV to 6.6 MeV) but over-penalises the near-symmetric bands (x < 0.1 moves from +0.26 to -3.06),
 so a slope-shape change alone cannot remove an underestimate that grows with x; a convex q-curvature makes the middle bands much worse. Neither shape reproduces a sign-flipping repair; the remaining
 x-dependent shortfall is not the isospin Casimir shape. Scope (a); nothing wired; no Lean class added (the full-twist class already exists and yields the R3 shape).
+
+## Amendment 5: the corpus surface-symmetry form (R7-R9), scope (a), nothing wired
+Literature context (not input): Myers-Swiatecki / Danielewicz screen the volume symmetry coefficient, a_A = a_V/(1 + (a_S/a_V) A^(-1/3)). Corpus: production writes
+a_kin^FCC/(1 + kappa A^(-1/3)) [D^2 + D(D+4)]/A with D^2 + D(D+4) = 8 T(T+1), so it already is a T(T+1) Casimir with a corpus scale (a_kin derived, kappa = 9/(4 q0) and the D(D+4) half Readings).
+Replacing the model's own isospin part by it (R7), zero fit, same construction as R3 (probe rerun, preregistration Amendment 5, all four predictions held):
+
+| rule | signed median Q error by x: <0.1 / 0.1-0.2 / 0.2-0.3 / >=0.3 (MeV) | binding median | beta median / mean | alpha-Q median (A 157-198) |
+|---|---|---|---|---|
+| baseline | +0.26 / -3.24 / -7.21 / -13.34 | 4.33% | 122.1% / 381.5% | 102.0% (143.8%) |
+| R3 | -3.06 / -3.91 / -5.92 / -10.50 | 3.00% | 113.4% / 361.8% | 125.2% (203.5%) |
+| **R7 (D^2 + D(D+4), screened)** | **-0.22 / +0.19 / -0.22 / +0.67** | 5.08% | **43.3% / 194.0%** | 154.2% (231.1%) |
+| R8 (D^2 only, screened) | -3.68 / -5.45 / -8.03 / -10.39 | 3.07% | 143.9% / 485.1% | 148.0% (222.0%) |
+| R9 (R7 without screening) | +2.20 / +4.96 / +6.01 / +15.99 | 7.75% | 129.6% / 552.0% | 161.7% (240.6%) |
+
+Reading. (i) The corpus form removes the beta bias in |N-Z|/A entirely (signed medians within 0.7 MeV in every band, including x >= 0.3 where baseline is -13.3), and cuts the beta median from 122% to 43%.
+(ii) Both halves and the screening are needed: derived D^2 half alone (R8) and the unscreened form (R9) are each worse than R7 on beta; R9 overshoots by +16 MeV at x >= 0.3, so the screening 1/(1+kappa A^(-1/3)) is doing real work, as in the literature form.
+(iii) R7's k_A has the sign of R3's projected k in 98.0% of chains with median ratio 1.64 (R7 -0.330, R3 -0.193 MeV per T(T+1)): the Reading is the right size and sign.
+(iv) Cost: parent binding median 4.33% -> 5.08% (R3 gets 3.00%), and alpha Q worsens further. So the form fixes the beta/isospin direction and not the absolute binding level; the two are different objects (binding includes the volume/Coulomb budget it was never tuned against).
+(v) Status unchanged: kappa and the D(D+4) half are Readings, so this is a comparison, not a derivation of the surface term. Whether the Readings hold is owner/Lean-class business (beta thread owns the symmetry-model card).
