@@ -128,3 +128,17 @@ Still labels only: rows 1-27 families, row 29 field content, Z[ker G_SM] for the
 ## 12. Rank-1 lead (K[2] x y3, Kron star) closes negative on existing theorems
 
 Scope (a). The star formula (`VertexOperatorTowerStar.star_formula`) has conductances `w lambda` with `w lambda * y_mu = y_lambda` (`edge_weight_mul_markov`), so every conductance is a Markov weight, not a free parameter. Under convention D the weight of every shape with three rows is zero (`ocneanuWeight_conventionD_eq_zero_of_three_rows`), so the leaf `(1^3)` has conductance 0 and drops out of the Kron reduction. The Schur complement of the star therefore cannot fix y3; it reproduces route 2 of `2026-12-03-y3-four-routes.md` (`y3 = y111 = 0`, Q_beta = 0 on the isospin-1/2 block). No new compute was needed; no row changes. The only way the star would move y3 is a pivot or conductance not equal to a Markov weight, which is a new input and would need a ruling. Cell K[2] x G4 is now marked tried, negative.
+
+## 13. Disposition of ranks 2-7 (owner: "go all")
+
+Scope (a) throughout; no number was produced, and that is deliberate.
+
+| Rank | Cell | Disposition | Why |
+|---|---|---|---|
+| 2 | K[2] x Lamb | Routed, owned by the Lamb thread (see section 9); `kronSchur2` and `kronElim` tie in `SmRowsKronSchur` is the Lean tool it can import. | Same Schur complement as that thread's loop. |
+| 3 | K[2] x pairing | Not run. Needs the pair-bond network written down first (which ports, which core). Compare against the existing Reading dim_q(27)=29.43 and the 2026-12-12 combined test (PR 13717, negative) before any new number. | No network is defined in the corpus; choosing one after seeing 29.4 is selection against the target. |
+| 4 | K[2] x n-p unit x2 | Not run. A series/parallel Schur ratio of two equal conductances gives 2 or 1/2 for any network; hitting x2 is no evidence. Needs an n-p network fixed by the ruled braid word, then an exact symbolic reduction. | Target known, so any hit is a postdiction. |
+| 6 | Z[ker G_SM] | Now defined for any ring hom (`centreKernel`, SmRowsReebKmsAndKernel); for commutative A it equals ker. For the SM it needs the gauge-group algebra, not available. No test. | Definition exists; the SM instance does not. |
+| 7 | D[2,+] x strong deficit | Not run (recommendation stands). | Highest selection hazard; mechanism not stated. |
+
+What would unblock 3 and 4: the owner or the owning threads naming the port network (nodes, conductances) before the computation, so a preregistration can fix it.
