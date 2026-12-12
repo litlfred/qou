@@ -20,7 +20,7 @@ So z_N is not a free Reading once the rank N (N46) and the two-summand decomposi
 In a ribbon category the dual V* has the same twist as V (θ_{V*} = θ_V). The mirror word (σ → σ⁻¹, q → q⁻¹) has twist `q^{−N}` = θ⁻¹. So the antiparticle-as-mirror reading identifies the antiparticle with the reversed-braiding object, **not** with the dual V*. N32 is therefore the choice "antiparticle = mirror, not dual". Stated, not proved in Lean (needs the ribbon axiom). Scope (a): constrains the route, excludes nothing.
 
 ## Lean
-`QOU/PreTranscription/T0KinkTwistDimension.lean`: `qn`, `qn_mul_h`, `kink_identity`, `opposite_kink`; lean-direct exit 0, axioms propext, Quot.sound. Generic commutative ring with q·qi = 1. No instance, no wiring.
+`QOU/PreTranscription/T2KinkTwistDimension.lean`: `qn`, `qn_mul_h`, `kink_identity`, `opposite_kink`; lean-direct exit 0, axioms propext, Quot.sound. Generic commutative ring with q·qi = 1. No instance, no wiring.
 
 Register edit (N34 Reading, N46 merge, N32 wording) waits for the owner.
 
