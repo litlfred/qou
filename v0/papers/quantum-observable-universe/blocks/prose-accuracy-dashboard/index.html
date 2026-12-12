@@ -62,7 +62,10 @@
     "row-tau-n-bare",
     "row-v-ud-cayley",
     "row-tau-n-coulomb",
+    "row-tau-n-inner-sym3",
     "row-tau-n-outer",
+    "row-tau-n-inner-sharedg",
+    "row-g-a-shared-g",
     "row-ft-00-superallowed",
     "row-t-half-3h-mirror",
     "row-t-half-137cs-1u",
@@ -196,6 +199,22 @@ addEventListener("DOMContentLoaded", () => {
 <td><code class="language-math math-inline">+4.3\%</code> (<code class="language-math math-inline">75.3\sigma</code>)</td>
 <td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-conditional">conditional</a> on <a href="../../../../../en/quantum-observable-universe/#conj:electroweak-vev-fixed-point">electroweak-vev-fixed-point</a>, <a href="../../../../../en/quantum-observable-universe/#conj:weak-axial-cabibbo-cayley">weak-axial-cabibbo-cayley</a>, <a href="../../../../../en/quantum-observable-universe/#conj:neutron-lifetime-weak-bridge">neutron-lifetime-weak-bridge</a>, <a href="../../../../../en/quantum-observable-universe/#conj:neutron-outer-radiative-dressing">neutron-outer-radiative-dressing</a>; depends on rows <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-tau-n-coulomb">neutron lifetime, Coulomb phase space</a>, <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-alpha-form-b">fine-structure constant, Form B</a> (presumed)</td>
 <td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-discrepant">discrepant</a></td>
+</tr>
+<tr>
+<td>Free-neutron lifetime <code class="language-math math-inline">\tau_n^{f_C,\mathrm{out}}</code> with inner box, <code class="language-math math-inline">5/3</code> axial arm (s)</td>
+<td><code class="language-math math-inline">895.33</code></td>
+<td><code class="language-math math-inline">878.4</code> <span class="cite" data-keys="pdg2024">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/pdg2024/">Navas and Particle Data Group 2024</a>]</span></td>
+<td><code class="language-math math-inline">+1.9\%</code> (<code class="language-math math-inline">33.9\sigma</code>)</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-conditional">conditional</a> on <a href="../../../../../en/quantum-observable-universe/#conj:electroweak-vev-fixed-point">electroweak-vev-fixed-point</a>, <a href="../../../../../en/quantum-observable-universe/#conj:weak-axial-cabibbo-cayley">weak-axial-cabibbo-cayley</a>, <a href="../../../../../en/quantum-observable-universe/#conj:neutron-lifetime-weak-bridge">neutron-lifetime-weak-bridge</a>, <a href="../../../../../en/quantum-observable-universe/#conj:neutron-outer-radiative-dressing">neutron-outer-radiative-dressing</a>, <a href="../../../../../en/quantum-observable-universe/#conj:inner-gamma-w-radiative-box-beta-shift">inner-gamma-w-radiative-box-beta-shift</a>; depends on rows <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-tau-n-outer">neutron lifetime with outer correction</a></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-discrepant">discrepant</a></td>
+</tr>
+<tr>
+<td>Free-neutron lifetime <code class="language-math math-inline">\tau_n^{f_C,\mathrm{out}}</code> with inner box, shared-<code class="language-math math-inline">G</code> axial arm (s)</td>
+<td><code class="language-math math-inline">878.58</code></td>
+<td><code class="language-math math-inline">878.4</code> <span class="cite" data-keys="pdg2024">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/pdg2024/">Navas and Particle Data Group 2024</a>]</span></td>
+<td><code class="language-math math-inline">+200</code> ppm (<code class="language-math math-inline">0.4\sigma</code>)</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-conditional">conditional</a> on <a href="../../../../../en/quantum-observable-universe/#conj:electroweak-vev-fixed-point">electroweak-vev-fixed-point</a>, <a href="../../../../../en/quantum-observable-universe/#conj:shared-g-within-large-nc-band">shared-g-within-large-nc-band</a>, <a href="../../../../../en/quantum-observable-universe/#conj:neutron-lifetime-weak-bridge">neutron-lifetime-weak-bridge</a>, <a href="../../../../../en/quantum-observable-universe/#conj:neutron-outer-radiative-dressing">neutron-outer-radiative-dressing</a>, <a href="../../../../../en/quantum-observable-universe/#conj:inner-gamma-w-radiative-box-beta-shift">inner-gamma-w-radiative-box-beta-shift</a>; depends on rows <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-tau-n-outer">neutron lifetime with outer correction</a>, <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-g-a-shared-g">nucleon axial coupling, shared-G form</a></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-within-1-sigma">within 1σ</a></td>
 </tr>
 <tr>
 <td>Neutron mass (MeV)</td>
@@ -652,6 +671,30 @@ addEventListener("DOMContentLoaded", () => {
 <td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-v-weak">electroweak scale</a> (Fermi constant from the Bring-Schwinger fixed point); <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-g-a-zero">nucleon axial coupling</a> (axial coupling at the base point); <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-v-ud-cayley">Cabibbo matrix element</a> (Cabibbo matrix element at the base point)</td>
 </tr>
 <tr>
+<td><dfn class="defterm" id="term-row-tau-n-inner-sym3">neutron lifetime with inner box, 5/3 arm</dfn></td>
+<td><code>tau_n_inner_sym3</code></td>
+<td>Conditional</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-tau-n-outer">neutron lifetime with outer correction</a> (the outer-corrected lifetime divided by (1 + Delta_R^V))</td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-row-tau-n-outer">neutron lifetime with outer correction</dfn></td>
+<td><code>tau_n_outer</code></td>
+<td>Conditional</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-tau-n-coulomb">neutron lifetime, Coulomb phase space</a> (the Coulomb-phase-space lifetime divided by the outer correction); <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-alpha-form-b">fine-structure constant, Form B</a> (the basis says 'the model alpha' without naming the form; presumed, not read off the basis)</td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-row-tau-n-inner-sharedg">neutron lifetime with inner box, shared-G arm</dfn></td>
+<td><code>tau_n_inner_sharedg</code></td>
+<td>Conditional</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-tau-n-outer">neutron lifetime with outer correction</a> (the outer-corrected lifetime divided by (1 + Delta_R^V)); <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-g-a-shared-g">nucleon axial coupling, shared-G form</a> (the shared-G axial coupling)</td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-row-g-a-shared-g">nucleon axial coupling, shared-G form</dfn></td>
+<td><code>g_a_shared_g</code></td>
+<td>Conditional</td>
+<td>no other row</td>
+</tr>
+<tr>
 <td><dfn class="defterm" id="term-row-tau-n-outer">neutron lifetime with outer correction</dfn></td>
 <td><code>tau_n_outer</code></td>
 <td>Conditional</td>
@@ -693,7 +736,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>kind</dt><dd>prose</dd>
 <dt>title</dt><dd>Accuracy dashboard</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/rem-glossary-estimate-status</dd>
-<dt>defines</dt><dd><ul><li>row-m-mu</li><li>row-m-p</li><li>row-m-mu-type-b</li><li>row-m-e</li><li>row-m-tau-over-m-e</li><li>row-m-k</li><li>row-mk-over-mpi</li><li>row-m-pi</li><li>row-m-n</li><li>row-q-beta-free-neutron</li><li>row-delta-m-np</li><li>row-delta-m-np-strong-type-b</li><li>row-m-n-borromean-quadrupole</li><li>row-delta-m-np-borromean-quadrupole</li><li>row-binding-pauli-ladder</li><li>row-tetrahedral-3d-simplicial</li><li>row-binding-pauli-ladder-edge-share</li><li>row-binding-one-cell-edge-share</li><li>row-binding-edge-share-unknown-mechanism</li><li>row-q-beta-pauli-ladder</li><li>row-q-beta-pauli-pairing</li><li>row-nuclear-rest-mass-3d</li><li>row-alpha-form-b</li><li>row-alpha-form-c</li><li>row-rydberg-form-b</li><li>row-rydberg-form-c</li><li>row-q-beta-borromean-quadrupole</li><li>row-q-beta-tritium-15-strand</li><li>row-coulomb-3h-3he-watson-fcc</li><li>row-v-weak</li><li>row-mu-p-mu-n</li><li>row-g-a-zero</li><li>row-tau-n-bare</li><li>row-v-ud-cayley</li><li>row-tau-n-coulomb</li><li>row-tau-n-outer</li><li>row-ft-00-superallowed</li><li>row-t-half-3h-mirror</li><li>row-t-half-137cs-1u</li><li>row-be8-wkb-width</li></ul></dd>
+<dt>defines</dt><dd><ul><li>row-m-mu</li><li>row-m-p</li><li>row-m-mu-type-b</li><li>row-m-e</li><li>row-m-tau-over-m-e</li><li>row-m-k</li><li>row-mk-over-mpi</li><li>row-m-pi</li><li>row-m-n</li><li>row-q-beta-free-neutron</li><li>row-delta-m-np</li><li>row-delta-m-np-strong-type-b</li><li>row-m-n-borromean-quadrupole</li><li>row-delta-m-np-borromean-quadrupole</li><li>row-binding-pauli-ladder</li><li>row-tetrahedral-3d-simplicial</li><li>row-binding-pauli-ladder-edge-share</li><li>row-binding-one-cell-edge-share</li><li>row-binding-edge-share-unknown-mechanism</li><li>row-q-beta-pauli-ladder</li><li>row-q-beta-pauli-pairing</li><li>row-nuclear-rest-mass-3d</li><li>row-alpha-form-b</li><li>row-alpha-form-c</li><li>row-rydberg-form-b</li><li>row-rydberg-form-c</li><li>row-q-beta-borromean-quadrupole</li><li>row-q-beta-tritium-15-strand</li><li>row-coulomb-3h-3he-watson-fcc</li><li>row-v-weak</li><li>row-mu-p-mu-n</li><li>row-g-a-zero</li><li>row-tau-n-bare</li><li>row-v-ud-cayley</li><li>row-tau-n-coulomb</li><li>row-tau-n-inner-sym3</li><li>row-tau-n-outer</li><li>row-tau-n-inner-sharedg</li><li>row-g-a-shared-g</li><li>row-ft-00-superallowed</li><li>row-t-half-3h-mirror</li><li>row-t-half-137cs-1u</li><li>row-be8-wkb-width</li></ul></dd>
 <dt>text</dt><dd>accuracy-dashboard.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>
