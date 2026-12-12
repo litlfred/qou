@@ -71,3 +71,7 @@ E3 stays Open; nothing wired.
 ## E3: all-strands vertex (scope-(a) negative)
 
 `computations/eightfold/e3_allstrand_vertex_probe.py` (preregistered; target outside the search space). 174 words of length 1 to 3 in σ₀, σ₁, σ₂ and inverses that involve σ₂, on the 4-strand Burau module (the (4)+(3,1) block), rungs σ₀⁴/σ₀², framing factors q^{−2,0,+2}: 522 forms, no exact match to 2[3][4]−1. Limitation: the (2,2) block of H₄ is not in this module, so the trace is unweighted, not a Markov trace. The strand-count test with a full H₄ Markov trace is untried. E3 stays Open.
+
+## E3: full H₄ Markov-trace vertex (scope-(a) negative)
+
+`computations/eightfold/e3_h4_markov_vertex_probe.py` (preregistered; vertex set fixed by the previous probe, target outside the span). Irreps (4), (3,1) (Burau minus trivial) and (2,2) (2-dim; s₃ = s₁ because (12)(34) is trivial there, braid and commutation checked). With y_(211) = y_(1111) = 0 and z = q³/(q²+1), the weights solve tr(1)=1 and the Markov property on four words, and all seven Markov conditions (including the three not used to solve) vanish exactly, so this is a valid convention-D Markov trace on H₄. Weights: y₄ = (q⁸+q⁶+q⁴+q²+1)/(q²+1)⁴, y₃₁ = q²(q⁴+q²+1)/(q²+1)⁴, y₂₂ = q⁴/(q²+1)⁴. With it, 174 vertex words × framing q^{−2,0,+2} = 522 forms: no exact match to 2[3][4]−1. Scope: words of length ≤3 in σ₀,σ₁,σ₂ involving σ₂ and rungs σ₀⁴/σ₀². E3 stays Open.
