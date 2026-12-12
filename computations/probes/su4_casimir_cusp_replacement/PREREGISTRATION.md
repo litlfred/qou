@@ -1,0 +1,37 @@
+# Replace the model's isospin cusp by an SU(4)/isospin Casimir T(T+1): beta before/after (2026-12-12)
+
+Scope (a), diagnostic. Nothing wired, nothing enters a proof, no Conditional row (a row needs a compiled Lean class; none is proposed here).
+Written and committed before the probe runs. Follows docs/audits/2026-12-05-asymmetry-term-on-the-contact-budget-base.md
+(bean qou-o16c: model has c2 ~ -0.13, cusp ~ -11.4 per |Tz| on straddling chains; AME has c2 ~ cusp ~ -1.5/-1.8; "Casimir would have to REPLACE the cusp").
+
+## Literature first
+Wigner 1937 (supermultiplet): symmetry energy is a Casimir of SU(4); isospin part ~ T(T+1), with equal weight on the
+quadratic and the linear-in-|T| part (a_W = a_sym at leading order); Franzini-Radicati 1963; Satula et al. 1997 (Wigner energy);
+Danielewicz-Lee 2009 (volume plus surface symmetry energy). Context only, no literature number is an input.
+Corpus: PR 13716 / bean qou-w1dk (pair-sum = combination of 1, S(S+1), T(T+1) and the SU(4) Casimir with n-independent coefficients),
+PRs 12085/12087 (two-coupling class; the scale g is NOT derived).
+
+## Object
+The 1009 beta-minus transitions of PR 12144 (probe computations/probes/beta_accuracy_table, NEW column = B_pred_MeV of
+mass-table-comprehensive.witness.json, contact budget). Q error = dQn + dDB, mean |error|/Q_exp is the headline (baseline 129.5 %).
+Exact Fraction arithmetic, no float64, no mpmath, no fitting to AME in any primary rule.
+
+## Construction (fixed now)
+Per mass number A, over every Z with a model row: S = B_pred + E_C_corpus - B_shell (strong part). Tz=(N-Z)/2, T=|Tz|, P = T(T+1) = Tz^2 + |Tz|.
+Exact least squares of S on [1, |Tz|, Tz^2] gives the model's own isospin part I = m1|Tz| + m2 Tz^2 (chain needs >= 4 members).
+Replacement I' = k P, so B_new = B_pred - I + I'. Scale k is chosen ONLY from the model's own chain, never from data:
+* R1  k = m1 (the model's cusp kept; the quadratic is raised to equal it)
+* R2  k = m2 (the model's curvature kept; the cusp is removed)
+* R3  k = <I,P>/<P,P> over the chain Z values (the Casimir closest to the model's own isospin dependence; PRIMARY)
+* R0  k = 0 (remove the isospin part; control)
+* ORACLE (comparison only, not a result): k from the same projection applied to AME strong B_AME + E_C_corpus. This uses measurement
+  and is therefore a fit; it only bounds what any scale could do.
+Chains with fewer than 4 members, or transitions whose Z or Z+1 chain is missing, keep B_pred unchanged (counted and reported).
+
+## Predictions (before running)
+1. Baseline reproduces mean |error|/Q = 129.5 % on the same 1009 transitions.
+2. R1 worsens it (the quadratic becomes cusp-sized, 6x AME). R2 and R3 change the mean by less than 25 % relative to 129.5 %.
+3. R3 lowers the straddling-chain cusp/curvature ratio to exactly c2 = cusp by construction, so that check is not evidence.
+4. The beta error stays above 90 % under every non-oracle rule: the dominant dDB error is not the isospin shape alone.
+5. The oracle lowers the mean error materially more than R3, which would say the scale, not the shape, is the open datum.
+A negative or partial result is reported as scope (a). If R3 is not better than baseline the cusp replacement is not supported by this test.
