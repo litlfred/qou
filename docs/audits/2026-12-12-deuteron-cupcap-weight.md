@@ -92,3 +92,37 @@ Scope (a). Reading only; nothing wired; rows stay Unclassified until a Lean clas
 - R3 (alpha core plus small cluster, no inter-cluster bond): -35 % at 6Li, -32 % at 7Li. It undershoots because it forbids the cluster-to-core bonds that the degree cap still allows.
 
 No rule is derived. R1 is a counting Reading from the owner card; whether a bond may use any strand pair is the content of the port rule, which is a conjecture until a Lean class carries it.
+
+## Addendum 7: is the bond count derived? (owner objection 2026-12-12 10:49Z, "random rule ... not derived")
+
+Scope (a) for numbers, (b) only where a Lean theorem is cited. Nothing wired.
+
+**Status change.** The owner is right that the card choice was an unspecified choice. Wherever "R1" appears above, read it as *an unspecified choice, not a derivation*. This addendum says what part of it the corpus already derives and which premises are missing.
+
+**Literature first (corpus).** Bean-level prior work exists: `docs/audits/2026-11-27-nucleus-bond-valence.md` (gap G5, Lean `QOU/MassTheory/NucleusBondValence.lean`, sorry-free), `docs/audits/2026-11-27-strand-end-merge-ceiling.md`, and `docs/audits/2026-12-07-bulk-edge-share-derivation.md` (port count and K4 saturation). The count was not new; I had not read the bond-valence audit before proposing R1.
+
+**What the corpus derives.**
+
+| Piece of the rule | Status | Source |
+|---|---|---|
+| a bond on every nucleon pair is at most one (simple graph) | premise of the bond word | ruled bond is one cup-cap per pair |
+| bonds per nucleon are bounded by a valence cap k, then M <= kA/2 | **proved (b)** | `two_mul_card_le_of_valence` |
+| complete graph is excluded for A >= 5 | **proved (b)** | Pauli closure, `MaxContactSimplex`; `k4_tait_bijection_and_k5_obstruction` (K5 has degree 4 > N_c = 3) |
+| cap k = 3 per nucleon (one bond per quark) | the one valence the corpus has as a Lean object (colour valence N_c = 3, Tait on K4) | `TetrahedralFluxRingAndMajoranaCluster` |
+| the count is the maximum allowed by the cap | **selection premise**: bond is attractive at q0 (0 < z - h/2 = 0.508 < 1), owner ruling 2026-11-22 energy minimisation | bond-valence audit sect. 2 |
+
+So n = min(C(A,2), floor(3A/2)) is not a random formula. It is the bond-valence audit's V3 count (one bond per quark) with the simple-graph limit at A = 2, 3. The colour-labelled variant T3 of that audit counts 3 floor(A/2); the two agree at A = 2 (after the simple-graph limit), 3, 4, 6 and differ at odd A >= 5.
+
+| Nucleus | V3 (= R1) bonds, B vs AME | T3 bonds, B vs AME |
+|---|---|---|
+| 3H | 3, +4.5 % | 3, +4.5 % |
+| 4He | 6, -37.4 % | 6, -37.4 % |
+| 6Li | 9, -16.9 % | 9, -16.9 % |
+| 7Li | 10, -24.7 % | 9, -32.3 % |
+
+**Exactly which premises are missing.** Three.
+1. **Why the valence is one bond per quark and not per strand end (k = 3 vs 6, V6).** The corpus has no object for per-strand-end; V3 and T3 are both quark-based, and recorded as a derived, honest miss that the cap which would match AME has no corpus object. The cap is a premise, not a theorem.
+2. **Maximising bonds.** It holds when every added bond is attractive. This is shown for an isolated bond. With the cycle term, a closed strand cycle costs binding (the K4 cycle route gives a Hopf link, cycle-term audit result 5), so the maximum-count graph need not minimise the energy once cycles carry a cost. Under port rule P1 the cycle term almost vanishes at A = 3 (addendum 2 of the cycle audit), which supports the maximisation there, but it is not shown for A >= 5.
+3. **V3 vs T3 at odd A >= 5.** Whether the bonds carry a colour label, which forbids the overfull graph, is not decided; it moves 7Li from -24.7 % to -32.3 %.
+
+**Verdict.** Partly derived: the shape (a finite degree cap, the K5 obstruction, the count scaling with A) is corpus-derived; the three premises above are not, and no Lean class carries them as a hypothesis. A Conditional row would need a class such as `OneBondPerQuarkMaximalGraph`; none exists, so the rows stay Unclassified.
