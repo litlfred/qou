@@ -38,7 +38,7 @@ $$
 
 The product of $k$ transfer matrices at generator $\sigma_i$
 gives the full chain reduction $M_i = \prod_{j} T_j(q)$, and
-the Markov-traced volume is $\hat{V}_i = z \cdot (M_i)_{11} + (M_i)_{21}$.
+the Markov-traced volume is $\hat{V}_i = z \cdot (M_i)_{21} + (M_i)_{22}$, read from the second row of $M_i$.
 
 ## The operator algebra
 

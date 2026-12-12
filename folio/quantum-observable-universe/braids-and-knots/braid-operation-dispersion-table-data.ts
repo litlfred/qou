@@ -13,6 +13,8 @@ export default table({
     "rem:channel-rotation-askey-lit",
     "lem:hahn-exton-second-order-qdifference",
     "prop:markov-branching-three-term",
+    "def:vertex-operator",
+    "prop:vertex-operator-tower-graph",
   ],
   cites: [
     "reshetikhin-turaev1990",
@@ -27,6 +29,12 @@ export default table({
   ],
   tags: ["askey-scheme", "dispersion", "three-term-recurrence", "braid-operation"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body:
+        "Owner card 2026-12-11 (\"Yes: PR with text and Lean\"): two vertex-operator rows added. Lean in `QOU/BraidsAndKnots/BraidDispersion.lean`: `voTrace_two_atom`, `voTrace_even_chebyshev`, `voWeights_jonesOcneanu`, `twoRow_weights_sum`, `twoRow_content_gap`; the pivot row rests on `VertexOperatorTowerStar.star_formula` (conditional on `BlockCentreScalar`). Table with all rows and where each connects: project file vertex-dispersion-2026-12-11/table.md.",
+    },
     {
       kind: "status",
       date: "2026-12-03",

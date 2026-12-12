@@ -1,0 +1,105 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0612",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Foth–Leitner Lemma 3.6 (rank of a quatrisson 4-vector divisible by 4) is false as stated",
+  "decides": "Foth–Leitner Lemma 3.6 (rank of a quatrisson 4-vector divisible by 4) is false as stated",
+  "statement": "Foth–Leitner Lemma 3.6 (rank of a quatrisson 4-vector divisible by 4) is false as stated.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "paper",
+    "site"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Erratum: false as stated (Rec.)",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L749",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L749",
+      "quote": "Erratum: false as stated (Rec.)"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11246",
+      "url": "https://github.com/litlfred/qou/pull/11246"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 749"
+    }
+  ],
+  "summary": "Foth–Leitner Lemma 3.6 (rank of a quatrisson 4-vector divisible by 4) is false as stated",
+  "createdAt": "2026-12-04",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L749",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11246",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

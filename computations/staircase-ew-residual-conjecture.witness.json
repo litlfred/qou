@@ -1,9 +1,15 @@
 {
   "engine": "numpy",
-  "engineVersion": "numpy 2.4.6",
-  "computedAt": "2026-08-30T07:17:18.670023+00:00",
-  "commitSha": "4ced5d1ff9021a11e7d20adf42c204b7b1ced28c",
+  "engineVersion": "numpy 2.5.5",
+  "computedAt": "2026-12-11T22:23:17.704372+00:00",
+  "commitSha": "0040035f740d390d150c6d88d26f8e5fc6af7fe8",
   "assertions": [
+    {
+      "name": "k4_split_spectrum_matches_full_matrix",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
     {
       "name": "k3_residual_matches_q_one_fifth",
       "computed": true,
@@ -42,11 +48,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 316905,
+  "durationMs": 108925,
   "computation": "staircase-ew-residual-conjecture",
   "scriptFile": "staircase_ew_residual_conjecture.py",
-  "scriptHash": "6b7c348356a7",
-  "scriptCommitSha": "6af337c6c1c60d1a91d6d167eec9a08d1644739d",
+  "scriptHash": "35aee3ef9676",
+  "scriptCommitSha": "0040035f740d390d150c6d88d26f8e5fc6af7fe8",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -54,14 +60,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "4d25408e46482f36"
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -69,7 +76,7 @@
     ],
     "reproduce": "python3 -u computations/staircase_ew_residual_conjecture.py"
   },
-  "description": "Test the staircase EW-residual conjecture: q^(1/(2k-1)) appears as the residual factor between raw β_EW spectral ratio and the structurally-meaningful ratio for staircase ρ_k = (k, k-1, …, 1).  Verified for k=3 (q^(1/5) closes the cot θ_W gap to 0.13%).  Tests k=2 (n=3, dim=2), k=3 (n=6, dim=16) for cross-validation, and k=4 (n=10, dim=768) for the prediction.  ρ_5 (dim≈3·10⁵) recorded as prediction only.",
+  "description": "Test the staircase EW-residual conjecture: q^(1/(2k-1)) appears as the residual factor between raw β_EW spectral ratio and the structurally-meaningful ratio for staircase ρ_k = (k, k-1, …, 1).  Verified for k=3 (q^(1/5) closes the cot θ_W gap to 0.13%).  Tests k=2 (n=3, dim=2), k=3 (n=6, dim=16) for cross-validation, and k=4 (n=10, dim=768) for the prediction, and ρ_5 (dim 292,864) exactly by block split.",
   "contentBlock": "conj:weinberg-angle-categorical",
   "parameters": {
     "q_0": 1.1099785827513808
@@ -119,40 +126,170 @@
         "q_pow_inv_hc": 1.011660877446512
       }
     },
+    "k4_block_split": {
+      "m": 6,
+      "head_generators": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "tail_generators": [
+        7,
+        9
+      ],
+      "tail_powers": {
+        "7": 6,
+        "9": 4
+      },
+      "n_blocks": 7,
+      "blocks": [
+        {
+          "mu": [
+            4,
+            2
+          ],
+          "dim_mu": 9,
+          "dim_W": 8,
+          "joint_multiplicities": {
+            "(1, 1)": 2,
+            "(1, -1)": 2,
+            "(-1, 1)": 2,
+            "(-1, -1)": 2
+          }
+        },
+        {
+          "mu": [
+            4,
+            1,
+            1
+          ],
+          "dim_mu": 10,
+          "dim_W": 8,
+          "joint_multiplicities": {
+            "(1, 1)": 2,
+            "(1, -1)": 2,
+            "(-1, 1)": 2,
+            "(-1, -1)": 2
+          }
+        },
+        {
+          "mu": [
+            3,
+            3
+          ],
+          "dim_mu": 5,
+          "dim_W": 8,
+          "joint_multiplicities": {
+            "(1, 1)": 2,
+            "(1, -1)": 2,
+            "(-1, 1)": 2,
+            "(-1, -1)": 2
+          }
+        },
+        {
+          "mu": [
+            3,
+            2,
+            1
+          ],
+          "dim_mu": 16,
+          "dim_W": 24,
+          "joint_multiplicities": {
+            "(1, 1)": 6,
+            "(1, -1)": 6,
+            "(-1, 1)": 6,
+            "(-1, -1)": 6
+          }
+        },
+        {
+          "mu": [
+            3,
+            1,
+            1,
+            1
+          ],
+          "dim_mu": 10,
+          "dim_W": 8,
+          "joint_multiplicities": {
+            "(1, 1)": 2,
+            "(1, -1)": 2,
+            "(-1, 1)": 2,
+            "(-1, -1)": 2
+          }
+        },
+        {
+          "mu": [
+            2,
+            2,
+            2
+          ],
+          "dim_mu": 5,
+          "dim_W": 8,
+          "joint_multiplicities": {
+            "(1, 1)": 2,
+            "(1, -1)": 2,
+            "(-1, 1)": 2,
+            "(-1, -1)": 2
+          }
+        },
+        {
+          "mu": [
+            2,
+            2,
+            1,
+            1
+          ],
+          "dim_mu": 9,
+          "dim_W": 8,
+          "joint_multiplicities": {
+            "(1, 1)": 2,
+            "(1, -1)": 2,
+            "(-1, 1)": 2,
+            "(-1, -1)": 2
+          }
+        }
+      ],
+      "distinct_eigenvalues": 256,
+      "numeric_crosscheck_max_rel_diff": 4.2502083561946805e-15
+    },
     "empirical_results": {
       "2": {
         "skipped": true,
+        "spectrum_method": "exact: charpoly over Q at the pin + certified roots",
         "reason": "insufficient positive eigenvalues (1)",
         "n_real_pos_eigs": 1,
         "predicted_q_power_inv_hc": 1.0353921461282078
       },
       "3": {
-        "best_ratio_value": 1.0920785798883728,
+        "spectrum_method": "exact: charpoly over Q at the pin + certified roots",
+        "best_ratio_value": 1.0920785798883716,
         "best_ratio_indices": [
-          8,
+          10,
           9
         ],
-        "log_distance": 0.06721469027457812,
-        "relative_error": 0.06952507015911588,
+        "log_distance": 0.0672146902745771,
+        "relative_error": 0.0695250701591148,
         "predicted_q_power_inv_hc": 1.021087406325035,
         "n_real_pos_eigs": 8,
-        "top_two_ratio": 1.7831507148237866
+        "top_two_ratio": 1.783150714823785
       },
       "4": {
-        "best_ratio_value": 1.0135740205390367,
+        "spectrum_method": "exact: block split H_6 ⊗ tail generators, charpoly per block over Q + certified roots",
+        "best_ratio_value": 1.0135740205390342,
         "best_ratio_indices": [
-          241,
-          182
+          674,
+          178
         ],
-        "log_distance": 0.0014230983731690783,
-        "relative_error": 0.0014220862488536423,
+        "log_distance": 0.0014230983731714879,
+        "relative_error": 0.0014220862488560485,
         "predicted_q_power_inv_hc": 1.015017462915395,
         "n_real_pos_eigs": 384,
-        "top_two_ratio": 1.0000000000000033
+        "top_two_ratio": 1.0
       }
     },
-    "k5_matrix_free_sweep": {
-      "attempted": true,
+    "k5_exact_split": {
       "shape": [
         5,
         4,
@@ -163,61 +300,350 @@
       "n": 15,
       "dimension": 292864,
       "word_length": 49,
-      "generators_used": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        7,
-        9,
-        11,
-        13
+      "method": "exact: block split H_6 ⊗ tail generators, charpoly per block over Q",
+      "split": {
+        "m": 6,
+        "head_generators": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "tail_generators": [
+          7,
+          9,
+          11,
+          13
+        ],
+        "tail_powers": {
+          "7": 4,
+          "9": 4,
+          "11": 4,
+          "13": 4
+        },
+        "n_blocks": 9,
+        "blocks": [
+          {
+            "mu": [
+              5,
+              1
+            ],
+            "dim_mu": 5,
+            "dim_W": 768,
+            "joint_multiplicities": {
+              "(1, 1, 1, 1)": 48,
+              "(1, 1, 1, -1)": 48,
+              "(1, 1, -1, 1)": 48,
+              "(1, 1, -1, -1)": 48,
+              "(1, -1, 1, 1)": 48,
+              "(1, -1, 1, -1)": 48,
+              "(1, -1, -1, 1)": 48,
+              "(1, -1, -1, -1)": 48,
+              "(-1, 1, 1, 1)": 48,
+              "(-1, 1, 1, -1)": 48,
+              "(-1, 1, -1, 1)": 48,
+              "(-1, 1, -1, -1)": 48,
+              "(-1, -1, 1, 1)": 48,
+              "(-1, -1, 1, -1)": 48,
+              "(-1, -1, -1, 1)": 48,
+              "(-1, -1, -1, -1)": 48
+            }
+          },
+          {
+            "mu": [
+              4,
+              2
+            ],
+            "dim_mu": 9,
+            "dim_W": 3456,
+            "joint_multiplicities": {
+              "(1, 1, 1, 1)": 216,
+              "(1, 1, 1, -1)": 216,
+              "(1, 1, -1, 1)": 216,
+              "(1, 1, -1, -1)": 216,
+              "(1, -1, 1, 1)": 216,
+              "(1, -1, 1, -1)": 216,
+              "(1, -1, -1, 1)": 216,
+              "(1, -1, -1, -1)": 216,
+              "(-1, 1, 1, 1)": 216,
+              "(-1, 1, 1, -1)": 216,
+              "(-1, 1, -1, 1)": 216,
+              "(-1, 1, -1, -1)": 216,
+              "(-1, -1, 1, 1)": 216,
+              "(-1, -1, 1, -1)": 216,
+              "(-1, -1, -1, 1)": 216,
+              "(-1, -1, -1, -1)": 216
+            }
+          },
+          {
+            "mu": [
+              4,
+              1,
+              1
+            ],
+            "dim_mu": 10,
+            "dim_W": 3456,
+            "joint_multiplicities": {
+              "(1, 1, 1, 1)": 216,
+              "(1, 1, 1, -1)": 216,
+              "(1, 1, -1, 1)": 216,
+              "(1, 1, -1, -1)": 216,
+              "(1, -1, 1, 1)": 216,
+              "(1, -1, 1, -1)": 216,
+              "(1, -1, -1, 1)": 216,
+              "(1, -1, -1, -1)": 216,
+              "(-1, 1, 1, 1)": 216,
+              "(-1, 1, 1, -1)": 216,
+              "(-1, 1, -1, 1)": 216,
+              "(-1, 1, -1, -1)": 216,
+              "(-1, -1, 1, 1)": 216,
+              "(-1, -1, 1, -1)": 216,
+              "(-1, -1, -1, 1)": 216,
+              "(-1, -1, -1, -1)": 216
+            }
+          },
+          {
+            "mu": [
+              3,
+              3
+            ],
+            "dim_mu": 5,
+            "dim_W": 2688,
+            "joint_multiplicities": {
+              "(1, 1, 1, 1)": 168,
+              "(1, 1, 1, -1)": 168,
+              "(1, 1, -1, 1)": 168,
+              "(1, 1, -1, -1)": 168,
+              "(1, -1, 1, 1)": 168,
+              "(1, -1, 1, -1)": 168,
+              "(1, -1, -1, 1)": 168,
+              "(1, -1, -1, -1)": 168,
+              "(-1, 1, 1, 1)": 168,
+              "(-1, 1, 1, -1)": 168,
+              "(-1, 1, -1, 1)": 168,
+              "(-1, 1, -1, -1)": 168,
+              "(-1, -1, 1, 1)": 168,
+              "(-1, -1, 1, -1)": 168,
+              "(-1, -1, -1, 1)": 168,
+              "(-1, -1, -1, -1)": 168
+            }
+          },
+          {
+            "mu": [
+              3,
+              2,
+              1
+            ],
+            "dim_mu": 16,
+            "dim_W": 7936,
+            "joint_multiplicities": {
+              "(1, 1, 1, 1)": 496,
+              "(1, 1, 1, -1)": 496,
+              "(1, 1, -1, 1)": 496,
+              "(1, 1, -1, -1)": 496,
+              "(1, -1, 1, 1)": 496,
+              "(1, -1, 1, -1)": 496,
+              "(1, -1, -1, 1)": 496,
+              "(1, -1, -1, -1)": 496,
+              "(-1, 1, 1, 1)": 496,
+              "(-1, 1, 1, -1)": 496,
+              "(-1, 1, -1, 1)": 496,
+              "(-1, 1, -1, -1)": 496,
+              "(-1, -1, 1, 1)": 496,
+              "(-1, -1, 1, -1)": 496,
+              "(-1, -1, -1, 1)": 496,
+              "(-1, -1, -1, -1)": 496
+            }
+          },
+          {
+            "mu": [
+              3,
+              1,
+              1,
+              1
+            ],
+            "dim_mu": 10,
+            "dim_W": 3456,
+            "joint_multiplicities": {
+              "(1, 1, 1, 1)": 216,
+              "(1, 1, 1, -1)": 216,
+              "(1, 1, -1, 1)": 216,
+              "(1, 1, -1, -1)": 216,
+              "(1, -1, 1, 1)": 216,
+              "(1, -1, 1, -1)": 216,
+              "(1, -1, -1, 1)": 216,
+              "(1, -1, -1, -1)": 216,
+              "(-1, 1, 1, 1)": 216,
+              "(-1, 1, 1, -1)": 216,
+              "(-1, 1, -1, 1)": 216,
+              "(-1, 1, -1, -1)": 216,
+              "(-1, -1, 1, 1)": 216,
+              "(-1, -1, 1, -1)": 216,
+              "(-1, -1, -1, 1)": 216,
+              "(-1, -1, -1, -1)": 216
+            }
+          },
+          {
+            "mu": [
+              2,
+              2,
+              2
+            ],
+            "dim_mu": 5,
+            "dim_W": 2688,
+            "joint_multiplicities": {
+              "(1, 1, 1, 1)": 168,
+              "(1, 1, 1, -1)": 168,
+              "(1, 1, -1, 1)": 168,
+              "(1, 1, -1, -1)": 168,
+              "(1, -1, 1, 1)": 168,
+              "(1, -1, 1, -1)": 168,
+              "(1, -1, -1, 1)": 168,
+              "(1, -1, -1, -1)": 168,
+              "(-1, 1, 1, 1)": 168,
+              "(-1, 1, 1, -1)": 168,
+              "(-1, 1, -1, 1)": 168,
+              "(-1, 1, -1, -1)": 168,
+              "(-1, -1, 1, 1)": 168,
+              "(-1, -1, 1, -1)": 168,
+              "(-1, -1, -1, 1)": 168,
+              "(-1, -1, -1, -1)": 168
+            }
+          },
+          {
+            "mu": [
+              2,
+              2,
+              1,
+              1
+            ],
+            "dim_mu": 9,
+            "dim_W": 3456,
+            "joint_multiplicities": {
+              "(1, 1, 1, 1)": 216,
+              "(1, 1, 1, -1)": 216,
+              "(1, 1, -1, 1)": 216,
+              "(1, 1, -1, -1)": 216,
+              "(1, -1, 1, 1)": 216,
+              "(1, -1, 1, -1)": 216,
+              "(1, -1, -1, 1)": 216,
+              "(1, -1, -1, -1)": 216,
+              "(-1, 1, 1, 1)": 216,
+              "(-1, 1, 1, -1)": 216,
+              "(-1, 1, -1, 1)": 216,
+              "(-1, 1, -1, -1)": 216,
+              "(-1, -1, 1, 1)": 216,
+              "(-1, -1, 1, -1)": 216,
+              "(-1, -1, -1, 1)": 216,
+              "(-1, -1, -1, -1)": 216
+            }
+          },
+          {
+            "mu": [
+              2,
+              1,
+              1,
+              1,
+              1
+            ],
+            "dim_mu": 5,
+            "dim_W": 768,
+            "joint_multiplicities": {
+              "(1, 1, 1, 1)": 48,
+              "(1, 1, 1, -1)": 48,
+              "(1, 1, -1, 1)": 48,
+              "(1, 1, -1, -1)": 48,
+              "(1, -1, 1, 1)": 48,
+              "(1, -1, 1, -1)": 48,
+              "(1, -1, -1, 1)": 48,
+              "(1, -1, -1, -1)": 48,
+              "(-1, 1, 1, 1)": 48,
+              "(-1, 1, 1, -1)": 48,
+              "(-1, 1, -1, 1)": 48,
+              "(-1, 1, -1, -1)": 48,
+              "(-1, -1, 1, 1)": 48,
+              "(-1, -1, 1, -1)": 48,
+              "(-1, -1, -1, 1)": 48,
+              "(-1, -1, -1, -1)": 48
+            }
+          }
+        ]
+      },
+      "distinct_eigenvalues": 415,
+      "n_positive_distinct": 208,
+      "leading_eigenvalues_with_multiplicity": [
+        {
+          "value": "139.293984692263433796143588761",
+          "multiplicity": 48
+        },
+        {
+          "value": "116.633277846378299900515955286",
+          "multiplicity": 216
+        },
+        {
+          "value": "102.969246329862335840903252556",
+          "multiplicity": 168
+        },
+        {
+          "value": "93.6162707126708261562029519617",
+          "multiplicity": 48
+        },
+        {
+          "value": "78.5398335397879644251541683951",
+          "multiplicity": 48
+        },
+        {
+          "value": "78.499762756835639460180001625",
+          "multiplicity": 216
+        },
+        {
+          "value": "69.9019653068667138939039467452",
+          "multiplicity": 216
+        },
+        {
+          "value": "65.857764391807220263216738214",
+          "multiplicity": 216
+        },
+        {
+          "value": "64.6838021098541586406918960205",
+          "multiplicity": 216
+        },
+        {
+          "value": "61.7547942524256131133114604722",
+          "multiplicity": 496
+        },
+        {
+          "value": "60.452681490936650006757496243",
+          "multiplicity": 192
+        },
+        {
+          "value": "56.5943472551473167075323309416",
+          "multiplicity": 496
+        },
+        {
+          "value": "50.6180824137385397096957127029",
+          "multiplicity": 864
+        },
+        {
+          "value": "44.6879817925597539393464126512",
+          "multiplicity": 672
+        },
+        {
+          "value": "44.2614827442519832627944008843",
+          "multiplicity": 216
+        },
+        {
+          "value": "43.2193815923891720803154429529",
+          "multiplicity": 216
+        }
       ],
-      "eig_sample_size": 256,
       "target_q_pow_inv_hc": 1.011660877446512,
-      "eigs_runtime_seconds": 266.18308782577515,
-      "leading_real_eigenvalues": [
-        139.29398469226754,
-        139.29398469226717,
-        139.293984692267,
-        139.29398469226643,
-        139.29398469226638,
-        139.29398469226638,
-        139.2939846922662,
-        139.29398469226618,
-        139.29398469226615,
-        139.29398469226606,
-        139.293984692266,
-        139.2939846922658,
-        139.29398469226575,
-        139.29398469226572,
-        139.2939846922657,
-        139.2939846922657,
-        139.2939846922655,
-        139.29398469226538,
-        139.29398469226535,
-        139.2939846922653,
-        139.29398469226527,
-        139.29398469226524,
-        139.2939846922652,
-        139.29398469226513,
-        139.29398469226504,
-        139.29398469226498,
-        139.2939846922649,
-        139.29398469226487,
-        139.2939846922648,
-        139.29398469226476,
-        139.29398469226464,
-        139.29398469226453
-      ],
-      "best_pairwise_ratio_match": {
-        "ratio": 1.0000000000462235,
-        "relative_error": 0.011526468661831747,
-        "numerator_index": 119,
-        "denominator_index": 180,
-        "numerator_eigenvalue": 102.96924633462145,
-        "denominator_eigenvalue": 102.96924632986185
+      "best_distinct_ratio_match": {
+        "ratio": "1.01134195222466231558810547459",
+        "numerator_eigenvalue": "1.10907616715431819393762707155",
+        "denominator_eigenvalue": "1.09663814965320941009899063185",
+        "relative_error": 0.0003152491402598925
       }
     },
     "k2_skipped_due_to_degeneracy": true

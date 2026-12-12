@@ -1,0 +1,113 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0164",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "QOU existence and the fibre–adjoint involution",
+  "decides": "QOU existence and the fibre–adjoint involution",
+  "statement": "QOU existence and the fibre–adjoint involution.",
+  "topics": [
+    "lean",
+    "beans",
+    "decision-cards",
+    "q0",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Wait for Rep(SU_q(2))",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L190",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L190",
+      "quote": "Wait for Rep(SU_q(2)) … Keep it for qou-aawz only … Pin τ_Ad to the antipode … Weaken to: A faithful over R"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#9741",
+      "url": "https://github.com/litlfred/qou/pull/9741"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-aawz"
+    },
+    {
+      "kind": "file",
+      "ref": "`fiber-adjoint-involution.lean` (PR #9741)"
+    }
+  ],
+  "decidedAt": "2026-11-27",
+  "raisedAt": "2026-11-27",
+  "history": [
+    {
+      "at": "2026-11-27",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 190"
+    }
+  ],
+  "summary": "QOU existence and the fibre–adjoint involution",
+  "createdAt": "2026-11-27",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L190",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "9741",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

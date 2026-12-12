@@ -219,6 +219,94 @@ theorem fine_root_of_unity :
       rw [htop] at hs
       linear_combination hs + (ζ ^ e - 1) * hsum
 
+omit hN in
+/-- `t^N = 1`. -/
+theorem t_pow_N : t ^ N = 1 := by
+  calc t ^ N = t ^ N * ζ ^ N := by rw [hζ, mul_one]
+    _ = (ζ * t) ^ N := by ring
+    _ = 1 := by rw [hζt, one_pow]
+
+omit hN in
+/-- **Reflection.** `a_j · b_{N−1−j} = a_{N−1}` for `j < N`, where `a = (ζ;ζ)`, `b = (t;t)`. -/
+theorem apoch_reflect (j : ℕ) (hj : j < N) :
+    apoch ζ j * apoch t (N - 1 - j) = apoch ζ (N - 1) := by
+  unfold apoch
+  conv_rhs => rw [show N - 1 = j + (N - 1 - j) by omega, prod_range_add]
+  congr 1
+  rw [← prod_range_reflect]
+  refine prod_congr rfl (fun i hi => ?_)
+  have hi' := mem_range.1 hi
+  congr 1
+  -- t^{N−(j+i+1)} = ζ^{j+i+1}
+  rw [show N - 1 - j - 1 - i + 1 = N - (j + i + 1) by omega,
+    t_pow_sub ζ t N hζt hζ (j + i + 1) (by omega)]
+
+omit hN in
+/-- `Σ_{j<N} ζ^j b_{N−1−j}² = Σ_{m<N} t^{m+1} b_m²`. -/
+theorem sum_zeta_pow_reflect_sq :
+    ∑ j ∈ range N, ζ ^ j * apoch t (N - 1 - j) ^ 2
+      = ∑ m ∈ range N, t ^ (m + 1) * apoch t m ^ 2 := by
+  rw [← sum_range_reflect]
+  refine sum_congr rfl (fun m hm => ?_)
+  have hm' := mem_range.1 hm
+  rw [show N - 1 - (N - 1 - m) = m by omega]
+  congr 1
+  calc ζ ^ (N - 1 - m) = ζ ^ (N - 1 - m) * (ζ * t) ^ (m + 1) := by rw [hζt, one_pow, mul_one]
+    _ = ζ ^ (N - 1 - m + (m + 1)) * t ^ (m + 1) := by rw [mul_pow, pow_add]; ring
+    _ = t ^ (m + 1) := by rw [show N - 1 - m + (m + 1) = N by omega, hζ, one_mul]
+
+/-- **The `F(ζ)` side.** `Σ_{j<N} ζ^j b_{N−1−j}² = Σ_{n<N} a_n`: BOPR read through the
+reflection. Over `ℂ` this is `N²·F(ζ) = Σ (ζ;ζ)_n`, Kontsevich's strange function. -/
+theorem sum_zeta_pow_reflect_sq_eq_strange :
+    ∑ j ∈ range N, ζ ^ j * apoch t (N - 1 - j) ^ 2 = ∑ n ∈ range N, apoch ζ n := by
+  rw [sum_zeta_pow_reflect_sq ζ t N hζt hζ]
+  exact bopr_root_of_unity t ζ N hN (by rw [mul_comm]; exact hζt) (t_pow_N ζ t N hζt hζ)
+
+omit hN hζt hζ in
+/-- **The `F(1)` side.** `Σ_{j<N} b_{N−1−j}² = Σ_{m<N} b_m²`. -/
+theorem sum_reflect_sq :
+    ∑ j ∈ range N, apoch t (N - 1 - j) ^ 2 = ∑ m ∈ range N, apoch t m ^ 2 := by
+  rw [← sum_range_reflect]
+  refine sum_congr rfl (fun m hm => ?_)
+  rw [show N - 1 - (N - 1 - m) = m by have := mem_range.1 hm; omega]
+
 end rootOfUnity
+
+section inverses
+
+variable (ζ t : R) (N : ℕ) (hN : 0 < N) (hζt : ζ * t = 1) (hζ : ζ ^ N = 1)
+  (hA : apoch ζ (N - 1) = N) (c : ℕ → R) (hc : ∀ j < N, c j * apoch ζ j = 1)
+include hζt hζ hA hc
+
+omit hN in
+/-- `N·c_j = b_{N−1−j}` when `c_j` inverts `a_j` and `a_{N−1} = N`. Division-free form of
+`1/a_j = b_{N−1−j}/N`. -/
+theorem natCast_mul_inv_apoch (j : ℕ) (hj : j < N) :
+    (N : R) * c j = apoch t (N - 1 - j) := by
+  have h := apoch_reflect ζ t N hζt hζ j hj
+  rw [hA] at h
+  linear_combination (-c j) * h + apoch t (N - 1 - j) * hc j hj
+
+include hN in
+/-- **`F(ζ)` is Kontsevich's strange function over `N²`**, division-free:
+`N² · Σ_{j<N} ζ^j c_j² = Σ_{n<N} a_n`, where `c_j a_j = 1`. -/
+theorem inner_at_zeta :
+    (N : R) ^ 2 * ∑ j ∈ range N, ζ ^ j * c j ^ 2 = ∑ n ∈ range N, apoch ζ n := by
+  rw [← sum_zeta_pow_reflect_sq_eq_strange ζ t N hN hζt hζ, mul_sum]
+  refine sum_congr rfl (fun j hj => ?_)
+  rw [← natCast_mul_inv_apoch ζ t N hζt hζ hA c hc j (mem_range.1 hj)]
+  ring
+
+omit hN in
+/-- **`F(1)` is the square sum on the `t` side over `N²`**, division-free:
+`N² · Σ_{j<N} c_j² = Σ_{m<N} b_m²`. -/
+theorem inner_at_one :
+    (N : R) ^ 2 * ∑ j ∈ range N, c j ^ 2 = ∑ m ∈ range N, apoch t m ^ 2 := by
+  rw [← sum_reflect_sq t N, mul_sum]
+  refine sum_congr rfl (fun j hj => ?_)
+  rw [← natCast_mul_inv_apoch ζ t N hζt hζ hA c hc j (mem_range.1 hj)]
+  ring
+
+end inverses
 
 end QOU.Knot.StrangeFine

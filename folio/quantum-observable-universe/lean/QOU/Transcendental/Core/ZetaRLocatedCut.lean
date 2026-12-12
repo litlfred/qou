@@ -1,6 +1,6 @@
 import QOU.Transcendental.Core.InvSquareSeriesLocatedCut
 import QOU.Transcendental.MathlibExt.Polylog.ClausenHorn
-
+import QOU.Transcendental.MathlibExt.Polylog.ClausenHorn.LobEqHorn
 /-!
 # The real zeta values `zetaR s = ∑ 1/k^s` (`s ≥ 2`) as located cuts
 

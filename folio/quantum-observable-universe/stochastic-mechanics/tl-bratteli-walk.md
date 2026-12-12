@@ -8,4 +8,5 @@ $$
 $$
 So $p_{\downarrow}(n) \to 1/(1+q^{2}) > 0$, with an explicit rate.
 4. Consequently the down probability is bounded below by a positive constant for all large $n$, and a path of the walk reverses infinitely often almost surely. The walk drifts upward, but its number of reversals does not stabilise.
-5. The algebra on three strands has no spin-2 block: the two-row shapes $[3]$ and $[2,1]$ have dimensions $1$ and $2$, and $1^{2} + 2^{2} = 5 = C_3 = \dim \mathrm{TL}_3$. Generators two or more apart commute.
+
+The block count of the algebra on three strands is recorded in [the three-strand Temperley--Lieb blocks](#rem:tl-bratteli-walk-three-strands).

@@ -25,15 +25,6 @@ import { conjecture } from "../../schema/builders";
  */
 export default conjecture({
   label: "conj:qbeta-toroidal-harmonics-basis",
-  renamedFrom: ["prop:qbeta-toroidal-harmonics-basis"],
-  tracking: ["qou-tdp8"],
-  authorNotes: [
-    {
-      kind: "status",
-      date: "2026-12-11",
-      body: "Reclassified from a proposition to a conjecture (owner card 2026-12-11, Q1 \"Yes (Recommended)\"): none of the three steps of its sketch is proved. Tracking bean qou-tdp8.",
-    },
-  ],
   title: "Toroidal harmonics global basis",
   tags: ["qbeta", "toroidal-harmonics", "habiro", "continuum-limit"],
   uses: [

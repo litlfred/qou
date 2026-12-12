@@ -91,6 +91,21 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "80273844d3af",
+          "ts": "364074011e61"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-r9-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T21:48:24.733Z",
+        "reviewed_sha": "f99dbc70291c40904a06b309ae4c3d156d4b82bf",
+        "evidence": "lean.ref QOU.BraidKnot.gb_spectral_sequence_filtration (GBSpectralSequenceFiltration.lean:206-235) compiles, axioms propext/Classical.choice/Quot.sound, no sorry. Part (1): conjunct 1 = mul_le_of_generated (L_a L_b <= L_{a+b} from generation in degree one with G={1}u{T_s}; the Hecke inputs L_0=R.1, T_w=T_s T_sw, the step rule are hypotheses supplied by the Setting rule, as the .md proof says); conjunct 2 = hochschildDiff_mem (d F^p C^k <= F^p C^{k+1}, signs match the displayed differential; cochains as functions of tuples, multilinear case is a special case, explained in .md); F^{p+1}<=F^p is InFiltration.anti and the Z-extension is extZ_mul, both proved in the same file (lines 85-103, 192-194) but not conjuncts of the bundle (note). Part (2): conjuncts 3-4 = hochschild_coxeter_weight_bounds and coxeter_hochschild_diff_vanishes_above_k_plus_two_N (window [-N,kN], d_r=0 for r>(k+2)N), matching .md (2). Existence/E_0/E_1 (Weibel Thm 5.4.1), convergence (Classical Convergence Thm 5.5.1), d o d=0 and HH^0 (sec 9.1), separable vanishing (sec 9.2, Thm 9.2.11) are provedIn weibel1994: locators verified against the Weibel chapter PDFs at math.mit.edu/~hrm/palestine/weibel/. Narrative proof explains the induction and the face-weight bookkeeping. Old part (2) is in rem:gb-spectral-sequence-first-page with bean qou-6ks0; beans qou-qek8/qou-liep exist."
       }
     ],
     "proof-statement-integrity": [
@@ -2656,6 +2671,6 @@
       }
     ]
   },
-  "updated_at": "2026-08-29T15:52:33.383Z",
+  "updated_at": "2026-12-11T21:48:24.733Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

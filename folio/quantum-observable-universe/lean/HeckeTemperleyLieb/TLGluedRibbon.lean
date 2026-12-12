@@ -48,7 +48,7 @@ open QOU.HeckeTemperleyLieb.TLGluedMonoidal
 
 section Ribbon
 
-variable {K : Type*} [Field K] {δ ε : K} {T : MarkovTower δ ε} {hε : δ * ε = 1}
+variable {K : Type*} [CommRing K] {δ ε : K} {T : MarkovTower δ ε} {hε : δ * ε = 1}
 
 variable (T hε) in
 /-- The one-strand object `[0]`. -/
@@ -77,7 +77,7 @@ theorem evG_vacIdem : evG (T := T) (hε := hε) ≫ vacIdem = evG := by
   rw [gl_comp 1]
   refine gl_congr 1 _ _ _ _ _ _ ?_
   rw [vacQ, capQ0, ← RingCon.coe_mul, vacTL, smul_mul_assoc, gen_sq (by omega), smul_smul,
-    inv_mul_cancel₀ (left_ne_zero_of_mul_eq_one hε), one_smul]
+    Ring.inverse_mul_cancel δ (isUnit_of_mul_eq_one δ ε hε), one_smul]
 
 theorem snakeG1 :
     tensHom (vacIdem (T := T) (hε := hε)) (𝟙 (GObj.mk 0)) ≫
@@ -91,7 +91,7 @@ theorem snakeG1 :
   refine gl_congr (0 + 1 + 1) _ _ _ _ _ _ ?_
   rw [tensLvl_base T _ (mem_top 0 _), tensLvl_base T _ (mem_top 1 _), vacQ, capQ0,
     ← RingCon.coe_one, tensQ_coe, tensQ_coe, recastQ_coe, ← RingCon.coe_mul, PQ,
-    ← RingCon.coe_mul, p_mul_zV (left_ne_zero_of_mul_eq_one hε)]
+    ← RingCon.coe_mul, p_mul_zV (isUnit_of_mul_eq_one δ ε hε)]
   congr 1
   rw [tens_one_left, tens_one_right, pl_gen _ (by omega), vacTL, map_smul, pl_gen _ (by omega),
     map_smul, recast_gen, zV, zag_succ, zag_succ, zag, mul_one, mul_smul_comm]
@@ -108,7 +108,7 @@ theorem snakeG2 :
   refine gl_congr (0 + 1 + 1) _ _ _ _ _ _ ?_
   rw [tensLvl_base T _ (mem_top 0 _), tensLvl_base T _ (mem_top 1 _), vacQ, capQ0,
     ← RingCon.coe_one, tensQ_coe, tensQ_coe, recastQ_coe, ← RingCon.coe_mul, PQ,
-    ← RingCon.coe_mul, zU_mul_p (left_ne_zero_of_mul_eq_one hε)]
+    ← RingCon.coe_mul, zU_mul_p (isUnit_of_mul_eq_one δ ε hε)]
   congr 1
   rw [tens_one_left, tens_one_right, pl_gen _ (by omega), vacTL, map_smul, pl_gen _ (by omega),
     map_smul, recast_gen, zU, zig_succ, zig_succ, zig, one_mul, mul_smul_comm]
