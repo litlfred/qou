@@ -46,3 +46,27 @@ Model-structure card: option (c), carry S2 as a Conditional comparison column wi
 ## Provenance and process
 Parts 2 to 9 were committed with their preregistrations in the same commits, so preregistration-before-run cannot be verified from history for them (independent review note, 2026-12-12). From part 10 on each preregistration is its own commit before the probe (part 10: ff721e3 then 6927a5f). Part 7 is a fit and is kept out of every scored column.
 Literature: Weizsaecker 1935 and Bethe and Bacher 1936 for the volume/symmetry separation; Wigner SU(4) supermultiplet theory for the pair channel states.
+
+## Addendum (2026-12-12, parts 11 and reconciliation with PR 13722)
+
+### Correction of the a_kin constant
+Parts 4 to 7 used a_kin = 13.1426 MeV, the Weyl-arm value. ACCURACY A16 and `QOU.Nuclear.PauliKineticSymmetryShape` name 11.6732 MeV (eps_F/3 at r0^FCC) as the production prefactor. Part 11 reran the three symmetry probes at 11.6732: the S2 Z-step gain is 6.42 MeV (106 % of the 6.07 MeV shortfall, was 119 %), beta median 0.456 (was 0.44), parent error 9.91 % un-anchored and 2.03 % with the fitted level constant (was 10.5 % and 1.94 %). Every number quoted earlier in this audit for S2 is the Weyl-arm value unless it says 11.6732.
+
+### Two measures that look contradictory and are not
+| | PR 13772 shape test | PR 13722 Amendments 4 and 6 |
+|---|---|---|
+| what is compared | Pearson of a shape g(D, A) against the negated beta error, plus a through-origin amplitude | the model with its own isospin part REPLACED by the corpus screened form, scored by beta median and signed Q per band |
+| level | level-blind (Pearson); amplitude through the origin absorbs the level | level included |
+| A16 / S2 result | correlation 0.59 / 0.54, amplitude 0.40 / 0.84 of corpus | replacement R7: beta median 43.3 %, signed Q within 0.7 MeV per band, binding 4.33 % to 5.08 % |
+| additive use of the same k | 13772 additive amplitude 2.5x below corpus | 13722: additive form overshoots by +7.6 MeV, beta median 175 %, binding 11.8 % |
+The explanation (measured by the Casimir thread, consistent with the shape test): the model already contains an isospin part. Adding the corpus term on top double counts it, so a fit to the additive column finds an amplitude below the corpus value (0.40 for A16). Replacing the model's own part by the corpus form removes the double count and lands on the zero crossing of the signed error. The surface factor lowers the correlation (SH2) but the net amplitude is what fixes the level, so the replacement can win on the median while losing on correlation. Neither measure alone is a derivation; both are comparison columns.
+
+### 2x2 from PR 13722 Amendment 6 (a_kin 11.6732, replacement)
+| form | beta median | signed Q at x >= 0.3 | binding median |
+|---|---|---|---|
+| baseline | 122 % | -13.3 MeV | 4.33 % |
+| screened full (R7) | 43 % | +0.7 | 5.08 % |
+| screened D^2 only | 144 % | -10.4 | 3.07 % |
+| unscreened full | 130 % | +16.0 | 7.75 % |
+| unscreened D^2 only | 101 % | -4.1 | 3.18 % |
+At 13.1426 R7 gives beta median 49.5 %, signed Q +3.2 MeV, binding 6.0 %. Name the constant whenever R7 is quoted.

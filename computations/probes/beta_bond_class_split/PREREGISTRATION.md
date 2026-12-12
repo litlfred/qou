@@ -178,3 +178,15 @@ Reading (scope a, one placement family tested, no level constant): a charge-inde
 Finding before any run: parts 4 to 7 used a_kin = (1/6)(3 pi^2/4)^(2/3) m_pi^2/m_p = 13.1426 MeV (the lambdabar_pi Weyl arm). ACCURACY A16 and the Lean file PauliKineticSymmetryShape name 11.6732 MeV (eps_F/3 at r0^FCC, witness tf-cg-half-twist-k2-ladder-unification) as the production prefactor. The two differ by 12.8 %. The probes' S2 amplitude is linear in a_kin, so the Z-step gain scales exactly by 11.6732/13.1426 = 0.8882.
 Rerun: the lambda probe (lambda = 1 and 1/2), the reanchor probe and the level-neutral probe with a_kin = 11.6732 MeV (read from the corpus witness if present, otherwise the value in the Lean file), nothing else changed. The old 13.1426 numbers stay in their witnesses and are labelled as the Weyl-arm values.
 Predictions: P46 the lambda = 1 Z-step gain at 11.6732 is 6.41 MeV (+/- 0.02), 105.6 % of the 6.07 MeV shortfall (7.22 x 0.8882). P47 the beta median at lambda = 1 is within 0.05 of the 13.1426 value in absolute terms (0.44). P48 the parent error with the anchored level constant stays below 2.5 %.
+
+### Part 11 result (run 2026-12-12 after preregistration commit 4c324f8; witnesses *-akin11p6732.witness.json, probes *_akin_probe.py, which differ from the originals only in the a_kin line and the witness name)
+Production prefactor a_kin = 11.6732 MeV (ACCURACY A16). Parts 4 to 7 used 13.1426 MeV (Weyl arm); those witnesses stay as written and are labelled Weyl-arm.
+| Quantity | 13.1426 (Weyl arm, parts 4-7) | 11.6732 (A16 production) |
+|---|---|---|
+| S2 lambda = 1: Z-step gain, of 6.07 shortfall | 7.22 MeV, 119 % | 6.416 MeV, 105.7 % |
+| S2 lambda = 1: beta median | 0.44 | 0.456 |
+| S2 lambda = 1: parent error un-anchored (all / A >= 91) | 10.5 % / 9.3 % | 9.91 % / 8.73 % |
+| S2 lambda = 1: parent error with fitted level constant (all / A >= 91) | 1.94 % / 1.42 % | 2.03 % / 1.44 % (constant -0.805 MeV per nucleon) |
+| S2 lambda = 1/2: Z-step gain, beta median | 3.61 MeV, 0.757 | 3.21 MeV, 0.810 |
+| level-neutral, parents-mean anchor lambda = 1 (parent error) | 5.18 % | 5.20 % (mu -0.386 MeV per nucleon) |
+P46 confirmed (6.416 MeV, 105.7 %); P47 confirmed (0.456 against 0.44); P48 confirmed (2.03 %). Reading (scope a): the constant only rescales the amplitude, the conclusions of parts 4 to 7 are unchanged, and at the production a_kin the derived D^2 half supplies about the whole 6.07 MeV shortfall (106 %) rather than 119 %. Part 7 remains a labelled one-parameter fit.
