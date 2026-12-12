@@ -152,3 +152,13 @@ What these do **not** prove: that the ribbon twist of `U_q`-modules is `u^(a(a+2
 Conditional input), the Hecke ring / Karoubi fusion wiring (R-F, R-S), or any relation between the
 filtration and the Casimir value. `theta_forced` makes the dependence explicit: the whole value is
 fixed by the single input `θ 1 = u^3`.
+
+## 8. Second Lean round (all lean-direct clean, no `sorry`)
+
+| File | Proves | Does not prove |
+|---|---|---|
+| `T0HighestWeightCausalCover` | the PBW exponent lattice `Fin r → ℕ` is the prefix lattice of `T0PrefixCausalSite`; every vector is the join of its pure-direction pieces (`sup_single`), so the pure-direction sieve covers (`pureDirection_covers`); a lowering step is a strict prefix step raising depth by 1 | any scalar; that a Verma module's PBW filtration is this lattice is cited (Dixmier), not proved |
+| `T2HeckeEigenvalues` | convention stated in the header: corpus Hecke relation `(σ−q)(σ+q⁻¹)=0`; `σ² = hσ+1`, `σ⁻¹ = σ−h` two-sided, skein `σ−σ⁻¹=h`; every algebra map to a commutative domain sends `σ` to `q` or `−q⁻¹` | the map to the ribbon `R`-matrix (`q^{1/2}`), which is a cited convention note |
+| bridge `T0GradingBridge` (not committed here) | `T0CentreWeights.Grading` forgets to my `Grading`, so the braid and monodromy fixed-point lemmas apply to it | depends on PR 13863's `T0CentreWeights`; compiled against that branch, kept in `/mnt/project-files/verma-categorical/` for that thread to fold in |
+
+PR 13863's `T0CentreWeights` already proves that gradings commute with the braiding, so `T0BraidFixedByGrading.braid_fixed` is redundant with it once that PR lands; the bridge shows the two agree.
