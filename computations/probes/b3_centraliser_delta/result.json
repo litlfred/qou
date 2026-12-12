@@ -1,0 +1,75 @@
+{
+ "braid_relation_21": "True",
+ "Delta_21": "[[0, -1], [-1, 0]]",
+ "Delta_21_sq": "[[1, 0], [0, 1]]",
+ "eig_Delta_21": {
+  "-1": 1,
+  "1": 1
+ },
+ "Delta_[3]": "q^3",
+ "Delta_[1^3]": "-q^-3",
+ "Delta2_scalars": [
+  "q^6",
+  "1",
+  "q^-6"
+ ],
+ "distinct_eigs_in_regular_image": 4,
+ "commutant_dim_of_Delta_in_6dim_image": 4,
+ "SL2Zn": {
+  "2": {
+   "group": 6,
+   "centraliser": 2,
+   "order_Delta": 2
+  },
+  "3": {
+   "group": 24,
+   "centraliser": 4,
+   "order_Delta": 4
+  },
+  "4": {
+   "group": 48,
+   "centraliser": 8,
+   "order_Delta": 4
+  },
+  "5": {
+   "group": 120,
+   "centraliser": 4,
+   "order_Delta": 4
+  },
+  "6": {
+   "group": 144,
+   "centraliser": 8,
+   "order_Delta": 4
+  },
+  "7": {
+   "group": 336,
+   "centraliser": 8,
+   "order_Delta": 4
+  },
+  "8": {
+   "group": 384,
+   "centraliser": 16,
+   "order_Delta": 4
+  },
+  "9": {
+   "group": 648,
+   "centraliser": 12,
+   "order_Delta": 4
+  },
+  "10": {
+   "group": 720,
+   "centraliser": 8,
+   "order_Delta": 4
+  },
+  "11": {
+   "group": 1320,
+   "centraliser": 12,
+   "order_Delta": 4
+  },
+  "12": {
+   "group": 1152,
+   "centraliser": 32,
+   "order_Delta": 4
+  }
+ }
+}
