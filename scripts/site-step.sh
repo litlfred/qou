@@ -147,6 +147,9 @@ lean_subkgs() {
   # Cited-result links into the library paper pages, once the pinned publisher knows the flag.
   local lib=()
   grep -q -- '--library-base' "$kg" && lib=(--library-base ../../cat-harness/library/qou/)
+  # The one archimedean step lives in QOU/Transcendental/ (strangler rule): flag its
+  # declarations on their Lean cards, once the pinned publisher knows the flag (qou-uiln).
+  grep -q -- '--boundary-modules' "$kg" && lib+=(--boundary-modules QOU.Transcendental)
   local repo ref pkg paper o roots sib
   repo=$(python3 -I -c 'import json;print(json.load(open("qou.json"))["repository"])')
   ref=${SITE_COMMIT:-$(git rev-parse HEAD)}

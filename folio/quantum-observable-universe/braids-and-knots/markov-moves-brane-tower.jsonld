@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level",
     "papers/quantum-observable-universe/blocks/thm-weight-decomposition-exists",
-    "papers/quantum-observable-universe/blocks/prop-cosimplicial-crossed-groupoid",
+    "papers/quantum-observable-universe/blocks/conj-cosimplicial-crossed-groupoid",
     "papers/quantum-observable-universe/blocks/def-direct-limit-algebra"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level",

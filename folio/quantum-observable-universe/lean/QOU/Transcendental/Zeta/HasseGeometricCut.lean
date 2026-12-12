@@ -1,7 +1,7 @@
 import QOU.Core.AntitoneWeightedTail
 import QOU.Transcendental.Zeta.HasseDifferenceNonneg
 import QOU.Transcendental.Zeta.HasseConvergence
-
+import QOU.Transcendental.Zeta.HasseConvergence.HasseZetaIdentity
 /-!
 # The Hasse series for real `s > 0`: a geometric located cut
 
@@ -60,7 +60,7 @@ theorem eta_geometric_cut {s : ℝ} (hs : 0 < s) (hs1 : s ≠ 1) :
   refine ⟨?_, fun N => ?_⟩
   · -- the complex Hasse series is the real one
     have hdelta : ∀ n, delta n (s : ℂ) = Complex.ofReal (hasseDiff s n 1) := fun n => by
-      unfold hasseDiff fwdDiff delta
+      unfold hasseDiff fwdDiff; rw [delta_def]
       simp only [Real.rpow_eq_pow]
       rw [fwdDiff, Complex.ofReal_sum]
       refine sum_congr rfl fun l _ => ?_

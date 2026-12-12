@@ -492,6 +492,23 @@
         "severity": "minor",
         "evidence": "lean.ref weakVertex_sub_letter (lean/QOU/Confinement/WeakVertexLeftProjector.lean:93, sorry-free, verified) states W - sigma = -((q-q^-1) . leftLine q sigma) for q != 0, q+q^-1 != 0, sigma a Hecke letter, in both regimes, which is exactly the boxed claim (md:10-13). Consequences 1-3 are proved in the same file (insertion_mul_rightLine/leftLine, one_sided_iff_smul_leftLine, skein_dominant_root), not in lean.ref; consequence 1's 'vanishes exactly when q-q^-1=0' (md:17) needs leftLine != 0, which insertion_eq_zero_iff (:168) assumes and the narrative omits. Not in any Lean: the knot-level scope claims (md:29-37) tr_M((s1 s2)^5 P_R) = -q^2/(q^2+1)^3, the period-3 statement, and the iff characterisation tau(x P_R)=0 for all x <-> y_(2,1)=y_(1^3)=0; these rest on a sympy probe and a narrative proof only. md:33 '-9.33% at the proton-anchored q0' is a calibrated numerical value inside the proposition.",
         "notes": "Bundle consequences 1-3 with weakVertex_sub_letter in lean.ref and add the leftLine != 0 (equivalently sigma not a scalar) hypothesis to consequence 1 in the md; either formalise the H_3 trace characterisation (three Wedderburn blocks, finite symbolic computation) or move the knot-level scope paragraph and the q0 percentage to a remark."
+      },
+      {
+        "field_hash": {
+          "md": "7325d6c161fe",
+          "ts": "6c60668b233a",
+          "lean": "deb7be1f9f0a",
+          "lean_statement": "951bddd86e1b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rv-vol4b-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:36:56.330Z",
+        "reviewed_sha": "41cc9b43670112ba20fd98288a4c64cacb690640",
+        "evidence": "weak-vertex-left-projector.lean:31 weak_vertex_left_projector over an ordered field K, q != 0, q+q^-1 != 0, IsLetter q sigma: W - sigma = -(q-q^-1) P_L; (W-sigma)P_R = 0; (W-sigma)P_L = -(q-q^-1)P_L; P_L != 0 -> (W = sigma iff q-q^-1 = 0); a+b sigma kills P_R iff it is c P_L; t sigma - t^-1 sigma^-1 = (t-t^-1)(t+t^-1)P_L for the root of modulus >1. leftLine/rightLine/weakVertex (LeftLineDefinition.lean:64-71) use the |q|>1 split with P_- at |q|<=1 as the .md states. Hidden hypotheses now stated; knot-level material moved to rem:weak-vertex-left-projector-scope. lean-direct compiled 2026-12-11, #print axioms = propext, Classical.choice, Quot.sound (no sorryAx)"
       }
     ],
     "proof-substantive": [
@@ -1928,5 +1945,5 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T23:38:42.225Z"
+  "updated_at": "2026-12-11T15:36:56.330Z"
 }

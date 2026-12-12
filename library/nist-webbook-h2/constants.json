@@ -1,0 +1,9 @@
+{
+  "source": "NIST Chemistry WebBook, SRD 69: Hydrogen (H2), Constants of diatomic molecules, ground state X 1Sigma_g+ (Huber and Herzberg compilation, data collected through November 1976)",
+  "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C1333740&Mask=1000",
+  "accessed": "2026-12-12 (page printed 5:45 AM, supplied by the owner)",
+  "terms": "Data compilation copyright by the U.S. Secretary of Commerce on behalf of the U.S.A. All rights reserved. Added to the repository on the owner's explicit permission, 2026-12-12 ('can add NIST data to litlfred/qou'); the supplied PDF sits beside this file.",
+  "units": {"Te": "cm-1", "omega_e": "cm-1", "omega_e_x_e": "cm-1", "B_e": "cm-1", "alpha_e": "cm-1", "D_e_centrifugal": "cm-1", "r_e": "angstrom"},
+  "X_1Sigma_g_plus": {"Te": 0, "omega_e": 4401.213, "omega_e_x_e": 121.336, "B_e": 60.8530, "alpha_e": 3.0622, "D_e_centrifugal": 0.0471, "r_e": 0.74144},
+  "note": "The page does not list the dissociation energy; the 38297 cm-1 used in the probes is recalled and unverified."
+}

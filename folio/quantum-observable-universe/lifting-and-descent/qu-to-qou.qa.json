@@ -1208,6 +1208,21 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "[sidecar review 2026-11-15, issue #8030] library ref `qu_to_qou` (`Torsion/YekutieliTriple.lean:149`) proves only χ_n = 2−2g from the `EulerCharStability.stable` field; it encodes none of items 1–6 (the `.ts` authorNote already says so). The hashed sibling packages all five properties as structure fields (`trace_map`, `kummer_persistence`, `riemann_hurwitz`, `terminates`) and projects them. Item 6 is genuinely proved elsewhere (`PresheafCentralExtension.exists_lift_iff`, per the authorNote; not re-checked here). S↔P: items 2 and 3 are correct (I checked the exponential-sequence and Kummer-sequence arguments; n∈{1,2,3,6} for χ = −6 is right). Item 4 is **false as stated** when χ > 0: Riemann–Hurwitz gives R_tot = 2d − χ(S), which equals 2d + | χ | only for χ(S) ≤ 0; counterexample: the identity ℙ¹ → ℙ¹ (d = 1, R_tot = 0, but 2d+ | χ"
+      },
+      {
+        "field_hash": {
+          "md": "5c36dda969a7",
+          "ts": "04f89fd15796"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-r9-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T21:48:25.865Z",
+        "reviewed_sha": "f99dbc70291c40904a06b309ae4c3d156d4b82bf",
+        "evidence": "lean.ref QOU.LiftingDescent.QuToQou.qu_to_qou_items (QuToQou.lean:131-153) compiles, axioms propext/Classical.choice/Quot.sound, no sorry. Item 1 = descent_terminates (first m <= d0 with d m = 0, all earlier positive) = statement item 1 with the strict-drop and finite d0 hypotheses explicit; prf item (1) explains the d_n + n <= d_0 induction of dim_add_step_le. Item 3 arithmetic = kummer_arithmetic (n-th root iff class in Z/n vanishes iff n | chi; finitely many n for chi != 0), prf item (3) separates the Kummer-sequence identification (narrative, bean qou-tx5g) from this arithmetic. Item 5 = exists_lift_iff, matches statement and prf item (5). Items 2 and 4 cite lem:unit-tangent-euler-number (Milnor-Stasheff Cor 11.12) and lem:riemann-hurwitz (Forster Thm 17.14); item 4 now restricted to a holomorphic map of compact Riemann surfaces so the citation applies. Old item 5 is rem:qu-to-qou-terminal-fibre; old .lean retired to fsh-guts retired-blocks/lifting-and-descent/qu-to-qou.lean. Note: prf (1) 'the centre is Artinian' needs the centre Noetherian (pre-existing)."
       }
     ],
     "proof-statement-integrity": [
@@ -2156,6 +2171,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-15T22:00:13.967Z",
+  "updated_at": "2026-12-11T21:48:25.865Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

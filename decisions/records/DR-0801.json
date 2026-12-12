@@ -1,0 +1,100 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0801",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Quantum Schur–Weyl double centraliser: prove both halves at generic q by change of field",
+  "decides": "How far should the Schur–Weyl double centraliser be extended beyond ordered fields?",
+  "statement": "Quantum Schur–Weyl double centraliser: prove both halves at generic q by change of field.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "transcendental",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Generic q, plus both halves",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L111",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L111",
+      "quote": "Generic q, plus both halves"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-gl34"
+    },
+    {
+      "kind": "file",
+      "ref": "`BraidKnotOctonion/QuantumGLGenericField.lean`, `MathlibExt/MatrixSpecialization.lean`; bean qou-gl34"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 111"
+    }
+  ],
+  "summary": "Quantum Schur–Weyl double centraliser: prove both halves at generic q by change of field",
+  "createdAt": "2026-12-07",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L111",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

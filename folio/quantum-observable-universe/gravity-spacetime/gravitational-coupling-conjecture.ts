@@ -12,7 +12,7 @@ export default conjecture({
   uses: [
     "def:categorical-action",
     "def:q-yang-mills-levi",
-    "prop:variational-equations",
+    "conj:variational-einstein-yang-mills",
     "def:gravitational-constant",
     "prose:cr-structure-lorentzian-lift",
     "rem:gravitational-coupling-routes",

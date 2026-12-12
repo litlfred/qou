@@ -54,7 +54,7 @@ Descartes condition $\chi(\mathcal{S}) = -6$
   & Reeb Euler class $e(\xi) = -6 \in H^2(\mathcal{S}, \mathbb{Z})$; Kummer persistence $-6 \bmod n \neq 0$ for $n \nmid 6$ ($H^2(\mathcal{S}, \mathcal{O}^\times) = 0$)
   & \cite{yekutieli2010}; Thm.~\ref{thm:qu-to-qou} \\[6pt]
 Cosimplicial crossed groupoid
-  (Prop.~\ref{prop:cosimplicial-crossed-groupoid})
+  (Conj.~\ref{conj:cosimplicial-crossed-groupoid})
   & Cosimplicial object in crossed groupoids; \v{C}ech nerve of a gerbe
   & \cite[\S1--2]{yekutieli2010} \\[6pt]
 Twisted $2$-cocycle $d(g_{ijk}) = a \cdot g \cdot a^{-1}$

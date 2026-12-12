@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-10T15:46:25.411827+00:00",
-  "commitSha": "672866c098b68b3c64103cfff7fb7f78fa49d87b",
+  "computedAt": "2026-12-12T02:11:56.975136+00:00",
+  "commitSha": "7d61fa23f69f8b27afe1676362859c5276b43234",
   "assertions": [
     {
       "name": "stage_t2_lipkin_nogami_variance_racah_subcritical_and_shape_relaxation_exact",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 4,
   "computation": "lipkin-nogami-shared-core-qbeta-qalpha",
   "scriptFile": "lipkin_nogami_shared_core_qbeta_qalpha_probe.py",
-  "scriptHash": "810b9c0f274a",
-  "scriptCommitSha": "672866c098b68b3c64103cfff7fb7f78fa49d87b",
+  "scriptHash": "3cc364e84a9d",
+  "scriptCommitSha": "1089559a8d2e7c43f06d3d90b30e1d7ea1a7c38e",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -45,8 +45,10 @@
     "python": "3.13.18",
     "numpy": "2.5.3",
     "scipy": "1.18.1",
+    "sympy": "1.12",
     "mpmath": "1.4.1",
-    "cvxpy": "absent"
+    "clarabel": "0.11.1",
+    "cvxpy": "1.9.4"
   },
   "invocation": {
     "argv": [
@@ -59,7 +61,7 @@
   "parameters": {
     "work_dps": 95,
     "output_dps": 85,
-    "duration_ms": 62331
+    "duration_ms": 25489
   },
   "data": {
     "anti_fit_protocol": {

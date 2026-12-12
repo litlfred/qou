@@ -12,9 +12,9 @@
   ],
   "label": "prf:frobenius-self-duality-forces-lp-dual-extraction",
   "kind": "proof",
-  "title": "Proof of Frobenius self-duality of $(H_n(R,q),\\tau)$ forces $\\tau$-extraction to produce LP-dual variables",
+  "title": "Proof sketch (not a proof; the claim is a conjecture): Frobenius self-duality of $(H_n(R,q),\\tau)$ forces $\\tau$-extraction to produce LP-dual variables",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-frobenius-self-duality-forces-lp-dual-extraction"
+    "papers/quantum-observable-universe/blocks/conj-frobenius-self-duality-forces-lp-dual-extraction"
   ],
   "text": "frobenius-self-duality-forces-lp-dual-extraction-proof.md",
   "provenance": "authored"

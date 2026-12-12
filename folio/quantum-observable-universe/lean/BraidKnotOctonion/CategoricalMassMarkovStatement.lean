@@ -33,6 +33,34 @@ open QOU.QBeta.MarkovTraceQuotient QOU.SchurWeyl.TraceQuotGeneric
 
 variable {K : Type*} [Field K]
 
+/-! ### Field forms of the `MarkovQuotientCounit` counit exclusion
+
+`MarkovQuotientCounit` states the exclusion over a commutative ring (`wtraceOf`); over a field
+`wtrace` is `wtraceOf` at `qi = q⁻¹` (`wtrace_apply_eq_wtraceOf`), which gives these. -/
+
+/-- **The Ocneanu Markov trace at convention D is not multiplicative** on `H_{m+2}(q)`, over
+any field, for `q ≠ 0` not a root of unity.  Field form of
+`MarkovQuotientCounit.wtraceOf_not_multiplicative`. -/
+theorem _root_.QOU.SchurWeyl.MarkovQuotientCounit.wtrace_not_multiplicative {q : K} (hq0 : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) (m : ℕ) :
+    ¬ ∀ x y : Hecke K q q⁻¹ (m + 1),
+        wtrace q hq0 hq2 (m + 1) (x * y)
+          = wtrace q hq0 hq2 (m + 1) x * wtrace q hq0 hq2 (m + 1) y := by
+  intro h
+  refine MarkovQuotientCounit.wtraceOf_not_multiplicative (mul_inv_cancel₀ hq0)
+    (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) m fun x y => ?_
+  simpa only [wtrace_apply_eq_wtraceOf] using h x y
+
+/-- **No algebra homomorphism `H_n(q)/rad → K` is the descended Markov trace** (`n ≥ 2`
+strands, convention D).  Field form of `MarkovQuotientCounit.no_algHom_eq_quotTraceOf`. -/
+theorem _root_.QOU.SchurWeyl.MarkovQuotientCounit.no_algHom_eq_quotTrace {q : K} (hq0 : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) (m : ℕ) :
+    ¬ ∃ ε : TraceQuot (wtrace q hq0 hq2 (m + 1)) (wtrace_cyclic q hq0 hq2 (m + 1)) →ₐ[K] K,
+        ∀ a, ε a = quotTrace (wtrace q hq0 hq2 (m + 1)) (wtrace_cyclic q hq0 hq2 (m + 1)) a :=
+  MarkovQuotientCounit.no_algHom_eq_quotTrace_of_not_multiplicative _ _
+    (MarkovQuotientCounit.wtrace_not_multiplicative hq0 hq2 m)
+
+
 /-- The hook shape `(m+1, 1, 1)`. -/
 def hookThree (m : ℕ) : YoungDiagram :=
   YoungDiagram.ofRowLens [m + 1, 1, 1] (by simp [List.Sorted])

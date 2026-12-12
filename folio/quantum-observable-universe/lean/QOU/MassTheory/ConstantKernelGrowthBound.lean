@@ -38,7 +38,7 @@ candidates, and the corpus does not settle between them here:
 
   (a) the identification `a_D^(n) = I n / n` (`prop:sw-classical-jet-exactness`);
   (b) `a_D^(n) = φ (M ^ n v₀)` for a fixed finite-rank `M`
-      (`prop:mi-sw-abelianisation`) — super-exponential growth cannot be the
+      (`conj:mi-sw-abelianisation`) — super-exponential growth cannot be the
       orbit of a fixed finite-rank operator, whatever `V`'s rank;
   (c) the word "`n`-independent" in the fixed-depth proposition.
 

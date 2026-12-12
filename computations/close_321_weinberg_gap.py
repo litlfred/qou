@@ -282,6 +282,83 @@ def beta_ew_matrix(shape, q0_sym, word):
     return M, dim
 
 
+_Q_DET = sp.Symbol("q", positive=True)
+
+
+def exact_block_det(shape, word):
+    """det ρ_λ(β) over Q(q), exactly: the product of det ρ_λ(σ_g) over the
+    word. Each generator acts with eigenvalues q and −q⁻¹, so every factor,
+    and the product, is a signed Laurent monomial ±q^k (asserted)."""
+    matrices, dim, _ = _hoefsmit_build(list(shape), _Q_DET)
+    d = sp.Integer(1)
+    for g in word:
+        if g >= len(matrices):
+            continue
+        d *= sp.factor(sp.radsimp(matrices[g].det()))
+    d = sp.factor(sp.simplify(d))
+    coeff, rest = d.as_coeff_Mul()
+    if coeff not in (1, -1) or not (rest == 1 or rest.is_Pow and rest.base == _Q_DET
+                                     or rest == _Q_DET):
+        raise ValueError(f"block det is not ±q^k: {d}")
+    return d
+
+
+def _young_block(shape, q_value):
+    """Young's (non-orthogonal) seminormal form of λ at q_value, exactly over Q.
+
+    Hoefsmit's orthogonal form puts √β on both off-diagonal entries of each
+    2×2 pair (T, s_iT); conjugating by a diagonal gauge moves them to (1, β),
+    β = M_{T,S}·M_{S,T} ∈ Q(q). The result is rational, has the same
+    characteristic polynomial, and satisfies the quadratic and braid relations
+    (checked over Q(q) for (3,2,1) when this was written; bean qou-vhbw)."""
+    matrices, dim, _ = _hoefsmit_build(list(shape), _Q_DET)
+    out = []
+    for M in matrices:
+        Y = sp.zeros(dim, dim)
+        for i in range(dim):
+            Y[i, i] = M[i, i]
+            for j in range(i + 1, dim):
+                if M[i, j] != 0:
+                    Y[i, j] = sp.Integer(1)
+                    Y[j, i] = sp.cancel(sp.radsimp(M[i, j] * M[j, i]))
+        out.append(Y.subs(_Q_DET, q_value))
+    return out, dim
+
+
+def exact_spectrum(shape, word, q_value, dps=40):
+    """Spectrum of ρ_λ(β) at a RATIONAL q, from exact cuts (bean qou-vhbw).
+
+    The word is multiplied out over Q in Young's form, its characteristic
+    polynomial is taken over Q (DomainMatrix), and its roots come from
+    `exact_algebraic.all_roots_mp` (isolating intervals, then refinement):
+    no floating-point eigensolver.
+
+    For the β_EW word on (3,2,1) the characteristic polynomial was also
+    computed over Q(q) itself (Young form over QQ(q), ~50 s, not run here):
+    q¹¹²·χ(x) has coefficients in Z[q], it is irreducible over Q(q) of degree
+    16, and it is anti-reciprocal (c_{16−k} = (−1)^k c_k), so the spectrum is
+    closed under λ ↦ −1/λ identically in q, not only at q_0.
+
+    Returns (roots as mpf/mpc, charpoly
+    coefficients as Fractions-in-sympy, highest degree first)."""
+    from sympy.polys.matrices import DomainMatrix
+    import exact_algebraic as _ea
+    ys, dim = _young_block(shape, q_value)
+    dms = [DomainMatrix.from_Matrix(Y).convert_to(sp.QQ) for Y in ys]
+    M = DomainMatrix.eye(dim, sp.QQ)
+    for g in word:
+        if g >= len(dms):
+            continue
+        M = M * dms[g]
+    cp = [sp.Rational(int(c.numerator), int(c.denominator)) for c in M.charpoly()]
+    return _ea.all_roots_mp(cp, dps=dps), cp
+
+
+def _monomial_sign(d):
+    """Sign of ±q^k for q > 0, exactly."""
+    return 1 if sp.expand(d).as_coeff_Mul()[0] > 0 else -1
+
+
 # ── Path A: sign-coherent conjugate-pair Wedderburn aggregate ───
 
 def path_a_signed_wedderburn(q0, q0_float, word, cot_codata, wb):
@@ -300,9 +377,9 @@ def path_a_signed_wedderburn(q0, q0_float, word, cot_codata, wb):
         chi_lam = float(M_lam.trace())
         d_q_lam = float(dim_q(lam, q0))
         w_lam = d_q_lam ** 2 / fact_n
-        # det via numpy (matches predecessor probe convention)
-        det_lam = float(np.real(np.prod(np.linalg.eigvals(
-            np.array(M_lam.tolist(), dtype=np.complex128)))))
+        # det exactly: a signed Laurent monomial ±q^k in Q(q) (qou-vhbw)
+        det_lam_sym = exact_block_det(lam, word)
+        det_lam = float(det_lam_sym.subs(_Q_DET, q0))
 
         if lap is None:
             # Self-conjugate (3,2,1): only one term.
@@ -317,7 +394,8 @@ def path_a_signed_wedderburn(q0, q0_float, word, cot_codata, wb):
                 "det_lambda": det_lam,
                 "pair_sum": w_lam * chi_lam,
                 "det_product": det_lam,  # det²= +1 reduces to det = ±1
-                "sign": int(np.sign(det_lam)) if det_lam != 0 else 0,
+                "det_lambda_exact": str(det_lam_sym),
+                "sign": _monomial_sign(det_lam_sym),
             }
             print(f"  λ = {str(lam):<14} (self-conj)  "
                   f"w·χ = {w_lam*chi_lam:>+12.4f}  "
@@ -327,8 +405,8 @@ def path_a_signed_wedderburn(q0, q0_float, word, cot_codata, wb):
             chi_lap = float(M_lap.trace())
             d_q_lap = float(dim_q(lap, q0))
             w_lap = d_q_lap ** 2 / fact_n
-            det_lap = float(np.real(np.prod(np.linalg.eigvals(
-                np.array(M_lap.tolist(), dtype=np.complex128)))))
+            det_lap_sym = exact_block_det(lap, word)
+            det_lap = float(det_lap_sym.subs(_Q_DET, q0))
             pair_sum = w_lam * chi_lam + w_lap * chi_lap
             det_prod = det_lam * det_lap
             row = {
@@ -344,7 +422,8 @@ def path_a_signed_wedderburn(q0, q0_float, word, cot_codata, wb):
                 "w_chi_lambda_prime": w_lap * chi_lap,
                 "pair_sum": pair_sum,
                 "det_product": det_prod,
-                "sign": int(np.sign(det_prod)) if det_prod != 0 else 0,
+                "det_product_exact": str(sp.expand(det_lam_sym * det_lap_sym)),
+                "sign": _monomial_sign(det_lam_sym * det_lap_sym),
             }
             print(f"  ({str(lam):<10}, {str(lap):<10})  "
                   f"w·χ + w·χ′ = {pair_sum:>+12.4f}  "
@@ -556,8 +635,12 @@ def path_b_syt_pairing(q0, word, eigs_321_sorted, cot_codata, wb):
     print()
 
     # The 8 positive eigenvalues of M_(3,2,1) (sorted descending).
-    # The bar-involution on the spectrum forces ev · ev' = +1, so the
-    # 8 positive eigenvalues are also paired (4 pairs of (a, 1/a)).
+    # CORRECTED (bean qou-vhbw): the pairing is λ ↔ −1/λ, not (a, 1/a).
+    # The characteristic polynomial is anti-reciprocal, c_{16−k} = (−1)^k c_k
+    # (checked exactly in main()), so each positive eigenvalue a pairs with
+    # the NEGATIVE eigenvalue −1/a; the 8 positive eigenvalues are not paired
+    # among themselves (e.g. 5.2403 ↔ −0.19083). This is the bar involution
+    # q ↦ −q⁻¹ acting on the eigenvalue of each generator.
     pos_eigs = sorted([e for e in eigs_321_sorted if e > 0], reverse=True)
     print(f"  Positive eigenvalues of M_(3,2,1) ({len(pos_eigs)} of them):")
     for k, e in enumerate(pos_eigs):
@@ -850,11 +933,26 @@ def main() -> int:
 
     # ── Compute the (3,2,1) eigenvalues once (shared by B and C) ──
     word = beta_ew_delta_I_word_n6()
-    M_321, dim_321 = beta_ew_matrix((3, 2, 1), q0, word)
-    eigs_321 = np.linalg.eigvals(
-        np.array(M_321.tolist(), dtype=np.complex128)
-    ).real
-    eigs_321_sorted = sorted(eigs_321, key=lambda x: -x)
+    # Exact (bean qou-vhbw): characteristic polynomial over Q at the pin's
+    # exact rational q, roots from isolating intervals. No eigensolver.
+    import mpmath as _mp
+    _roots, _cp = exact_spectrum((3, 2, 1), word, sp.Rational(Q_50_DIGIT_STR))
+    dim_321 = len(_cp) - 1
+    if any(_mp.im(r) != 0 for r in _roots):
+        raise AssertionError("M_(3,2,1) has non-real eigenvalues at q_0")
+    _anti_reciprocal = all(_cp[dim_321 - k] == (-1) ** k * _cp[k] * _cp[dim_321] / _cp[0]
+                           for k in range(dim_321 + 1))
+    eigs_321_exact = sorted((_mp.re(r) for r in _roots), reverse=True)
+    eigs_321_sorted = [float(e) for e in eigs_321_exact]
+    wb.add_assertion(
+        "charpoly_321_anti_reciprocal",
+        computed=int(_anti_reciprocal), expected=1,
+    )
+    wb.add_data("eigenvalues_321_str", [_mp.nstr(e, 30) for e in eigs_321_exact])
+    wb.add_data("eigenvalues_321_method",
+                "charpoly over Q at the exact rational pin (Young seminormal "
+                "form), roots by exact_algebraic.all_roots_mp; anti-reciprocal "
+                "charpoly => spectrum closed under λ ↦ −1/λ")
 
     wb.add_assertion(
         "predecessor_321_dim_eq_16", computed=dim_321, expected=16

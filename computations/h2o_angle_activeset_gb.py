@@ -30,7 +30,6 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from scipy.optimize import minimize
 
 _HERE = Path(__file__).resolve().parent
 _QOU_ROOT = next((_a for _a in Path(__file__).resolve().parents
@@ -41,6 +40,7 @@ for _p in (str(_HERE),
     if _p not in sys.path:
         sys.path.insert(0, _p)
 import _path_bridge  # noqa: F401
+from vsepr_c2v_stationary import c2v_vsepr_stationary  # noqa: E402 — certified stationary point (Krawczyk cut)
 from witness_base import WitnessBuilder
 from pyhecke.gram import z, hm, nf_tr, nf_of_word
 from q_parameter import Q as q0, HA as h
@@ -62,18 +62,12 @@ def trM_inv_trefoil(h_val: float, identity_nf: list[float]) -> float:
 
 
 def vsepr_angle(wH, wL, theta0: float, n: float = 1.0) -> float:
-    def E(x):
-        th, ph = x
-        sH, cH = np.sin(th / 2), np.cos(th / 2)
-        sL, cL = np.sin(ph / 2), np.cos(ph / 2)
-        dHH, dLL = 2 * sH, 2 * sL
-        dHL = np.sqrt(sH ** 2 + sL ** 2 + (cH + cL) ** 2)
-        if min(dHH, dLL, dHL) < 1e-6:
-            return 1e9
-        return wH * wH / dHH ** n + wL * wL / dLL ** n + 4 * wH * wL / dHL ** n
-    r = minimize(E, [np.radians(theta0), np.radians(theta0)],
-                 method="Nelder-Mead", options={"xatol": 1e-7, "fatol": 1e-12})
-    return float(np.degrees(r.x[0]))
+    """H–A–H angle (deg) at the minimum of the C2v two-weight energy.
+
+    Was scipy Nelder–Mead from (theta0, theta0); now the certified stationary
+    point (vsepr_c2v_stationary), which needs no start and agrees with the
+    old minimiser to its xatol. theta0 is kept for the call signature."""
+    return float(c2v_vsepr_stationary(wH, wL, n)[0])  # float64-ok: this probe works in float64 (bisection, batteries)
 
 
 def main() -> None:
