@@ -16,3 +16,6 @@ y_(2) is a **near-match with no derived map** (the log of a loop value is not a 
 
 ## Open for the owner
 Re-score ACCURACY §3.2a/§5.1 priority 7 on the ruled bond e? Default: no change; the row stays on V³ with this audit linked.
+
+## Addendum: the spin-versus-isospin map is not derived (relay from the pairing thread, PR 13746)
+The y_(2) cell is consistent only if the H₂ Markov shape tracks spin (deuteron = spin triplet, so (2)). If it tracks isospin, the weight is y_(1,1) and the result is 0.730 MeV (−67 %, cell W4). The identity y_(2) = [3]/[2]² holds for any sl₂ doublet, so it does not say which label the shape carries. The map is underived; the near-match stays a Reading.
