@@ -237,3 +237,12 @@ P54 (t = 1 spread < 25 %) failed; P55 (t = 1 median r in [0.67, 1.5]) failed; P5
 - Next on this route, if wanted: t = 3 and more through the Richardson–Gaudin equations, which are algebraic, so a certified polynomial root isolation would replace the dimension cap without a numeric solver.
 
 Scope (a). Nothing wired, no Lean class, no measured value in any proof.
+
+## Addendum 11: the 27 channel is selected by the like pair's quantum numbers (exact group theory; Reading)
+`like_pair_channel_check.py`, `like_pair_channel.witness.json`. Literature (comparison only, not verified from text here): de Swart 1963 for 8⊗8 = 1+8s+27+8a+10+10̄;
+Oka–Yazaki / Stoks–Rijken for the NN ¹S₀ channel in the 27 and the deuteron in the 10̄.
+* With nucleon hypercharge Y = 1, the like pairs nn and pp have Y = 2, I = 1. Only the 27 (highest weight Y=2, I=1) and the 10̄ (Y=2, I=0) reach Y = 2 in 8⊗8; the 1, 8s, 8a, 10 do not.
+  The four Y=2 states split 3 (I=1) + 1 (I=0), so the three I=1 states lie wholly in the 27 and the I=0 state (deuteron) in the 10̄. So the like-pair channel is **forced to be the 27**
+  with no channel averaging; this is why the output-braiding averages (Addendum 4) miss: the channel is fixed by Y and I, not averaged. Dimension check 1+8+8+10+10̄+27 = 64 passes.
+* **Not derived:** (i) that the pair closure counts the channel's states by the quantum trace of the identity, giving dim_q(27) = 29.43 (a hypothesis; the Lean class `PairClosure27` carries it as `G·A = dim_q(27)·ε`);
+  (ii) the unit ε as energy per state; (iii) the q-number convention (q² version misses); (iv) the A-shape. Reading, scope (a), nothing wired; Conditional only behind the Lean class and an owner call.
