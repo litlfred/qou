@@ -1,7 +1,8 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:chirality-from-frobenius-self-pairing",
+export default conjecture({
+  label: "conj:chirality-from-frobenius-self-pairing",
+  tracking: ["qou-kmnk"],
   title:
     "Chirality factor from Frobenius self-pairing: $a_K = \\langle \\beta, \\beta^{\\ast} \\rangle_\\tau$",
   // The ref now names a DECLARATION, not the module. The bare
@@ -18,10 +19,13 @@ export default proposition({
   // amphichiral sublinks) are NOT formalised.
   lean: {
     ref: "qou:QOU.BraidKnot.ChiralityFrobenius.chirality_amphichiral_via_qInt3",
-    validation: "not_checked",
+    validation: "stub",
   },
   uses: [
     "def:frobenius-self-pairing-chirality",
+  ],
+  authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Restated as a conjecture by the result-completeness drain (owner standing rule 2026-12-11, verbatim \"Yes, standing rule (Recommended)\", rule 1), tracked by qou-kmnk. The block had no proof. The Lean behind it proves two Laurent-polynomial identities, $2 - [3]_q = -1 - h^2$ and $1 - h^2 = 4 - [3]_q$ over any commutative ring with $q$ a unit; neither evaluates the self-pairing $a_K(\\beta)$ of def:frobenius-self-pairing-chirality on any braid, and items 1 and 3 have no derivation at all." },
   ],
   tags: [
     "chirality",

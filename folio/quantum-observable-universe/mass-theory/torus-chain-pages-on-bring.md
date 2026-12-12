@@ -1,5 +1,5 @@
-Every knotted component of the [canonical closure](#prop:canonical-closure-torus-chain)
-is a $(2, 2g+1)$-torus knot with $g \in \{1, 2, 3\}$, and a torus knot is
+If the [canonical closure](#conj:canonical-closure-torus-chain) is the conjectured chain, every
+knotted component is a $(2, 2g+1)$-torus knot with $g \in \{1, 2, 3\}$, and a torus knot is
 fibered: its complement is an open book whose pages are Seifert surfaces of
 genus $g$ sharing the knot as binding, with monodromy of order $2(2g+1)$ and a
 unimodular Seifert form, so $H_1(\text{page})$ is self-dual -- a frame with a
