@@ -183,7 +183,9 @@ def main() -> int:
     print("      the derived odd ingredient, NOT the swing)")
     honest_smooth = rel_slope < 1e5
 
-    wb = WitnessBuilder("qbeta-5two-chirality-state-integral", engine="mpmath")
+    # start_time=t0: durationMs covers the quadratures, not just the save.
+    wb = WitnessBuilder("qbeta-5two-chirality-state-integral", engine="mpmath",
+                        start_time=t0)
     wb.set_description(
         "A1 (bean qou-u5xq): the 5₂ Andersen–Kashaev state integral "
         "Z = ∫Φ_b(v)³e^{−2πiv²}dv on the substrate ray τ = iβ (b = √β·e^{iπ/4}, "
