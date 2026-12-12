@@ -16,7 +16,7 @@ All results are scope (a). Nothing here derives r_e or k; nothing is wired into 
 I1 held, I2 held. I3 held for HD and for alpha_e of D2, but D_e of D2 misses the 3 percent line by 0.36 points (anharmonic and adiabatic corrections). Read: the electrons-only frame (r_e and k independent of nuclear mass) is confirmed at the 0.1 percent level. This is textbook Born-Oppenheimer and says nothing about the corpus.
 
 ## Test II, ladders across molecules
-q-rotor E_3/E_1 = 6.22044. Measured: H2 5.9535, HD 5.9657, D2 5.9775, N2 5.9998, CO 5.9998, HCl 5.9970. The q-rotor misses by +4.48, +4.27, +4.06, +3.68, +3.68, +3.73 percent. II1 held in substance (fails everywhere, same size). Slip in the preregistration: I wrote that the measured ratio is within 0.01 percent of 6; that is true for N2 and CO only. The light molecules sit 0.4 to 0.8 percent below 6 because of centrifugal stretching. II2 held: omega_e x_e is positive in all six, so measured vibrational spacings shrink and the q-number ladder grows.
+q-rotor E_3/E_1 = 6.22044. Measured: H2 5.9535, HD 5.9657, D2 5.9775, N2 5.9998, CO 5.9998, HCl 5.9970. The q-rotor misses by +4.48, +4.27, +4.06, +3.68, +3.68, +3.73 percent. II1 held in substance (fails everywhere, same size). **Correction to the preregistration (erratum appended there):** II1 stated the measured ratio is within 0.01 percent of 6. That holds for N2 and CO only. H2, HD, D2 and HCl lie 0.05 to 0.8 percent below 6 from centrifugal stretching. The miss of the q-rotor is therefore 3.7 to 4.5 percent, not a flat 3.7. II2 held: omega_e x_e is positive in all six, so measured vibrational spacings shrink and the q-number ladder grows.
 
 ## Test III, force-constant frame across molecules
 | molecule | rho = r_e/a0 | kappa (E_h/a0^2) | kappa / 0.04355 |

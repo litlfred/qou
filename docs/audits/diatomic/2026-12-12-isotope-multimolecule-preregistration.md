@@ -27,3 +27,6 @@ Frame: r_e = rho a0, k = kappa E_h/a0^2, units fixed by m_e, alpha, hbar, c, wit
 
 ## Not done
 No derivation of r_e or k for any molecule. No ACCURACY row (no compiled Lean class, and results are disagreements). Any negative is reported as scope (a).
+
+## Erratum (added after scoring, 2026-12-12)
+Prediction II1 said the measured E_3/E_1 is within 0.01 percent of 6. That is wrong for the light molecules: N2 and CO are, but H2 (5.9535), HD (5.9657), D2 (5.9775) and HCl (5.9970) lie 0.05 to 0.8 percent below 6 from centrifugal stretching. The original text above is left as written; the scoring uses the measured values.

@@ -1,0 +1,9 @@
+{
+ "source": "NIST Chemistry WebBook, SRD 69: Water (H2O), Vibrational and/or electronic energy levels (Shimanouchi, 1972)",
+ "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=800",
+ "accessed": "2026-12-12 (page printed by the owner)",
+ "terms": "Data compilation copyright by the U.S. Secretary of Commerce on behalf of the U.S.A. All rights reserved. Added on the owner's explicit permission, 2026-12-12; the supplied PDF sits beside this file.",
+ "units": {"nu": "cm-1"},
+ "H2O_fundamentals": {"nu1_sym_str": {"selected": 3657, "infrared_gas": 3656.65}, "nu2_bend": {"selected": 1595, "infrared_gas": 1594.59}, "nu3_anti_str": {"selected": 3756, "infrared_gas": 3755.79}},
+ "note": "Uncertainty 0 to 1 cm-1 (rating A). D2O is on a separate WebBook page, not yet supplied."
+}
