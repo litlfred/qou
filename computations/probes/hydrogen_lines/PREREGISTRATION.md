@@ -129,3 +129,10 @@ The Dirac residual is constant in n to 0.2 cm^-1. A Lamb shift that sits on the 
 ## Addendum 10 (O VIII Lyman series, Z=8, 16O reduced mass; diagnostic written after seeing levels, repeats Addendum 9)
 Dirac minus theory (cm^-1): +545.68, +546.08, +546.21, +546.26, +546.28 for n=2..6 (1.0e-4 to 8.0e-5). Constant in n to 0.6 cm^-1, as at Z=6. Bohr minus theory: -4574 to -5388 cm^-1 (-8.7e-4 to -7.9e-4).
 Scaling of the constant: O VIII/C VI = 2.786 against pure Z^4 = 3.160. A leading-order 1s Lamb form Z^4*(4/3 ln((Z alpha)^-2) - 4/3 ln k0 + 10/9) with ln k0(1s)=2.984 predicts 2.72; the observed ratio is 2.5% above that. Scaling estimate only; higher-order terms and the 16O/12C nuclear mass difference are not included.
+
+## Addendum 11 (scoring the Lamb thread's QED predictions, PR 13809 doc section 10; literature constants, not QOU; written after both numbers were known)
+1s shift, cm^-1, orders (Z alpha)^4 / ^5 / ^6 against the Dirac residual here:
+- C VI: 183.24 / 198.06 / 195.62 vs 195.87-196.04; sixth order is 0.13-0.21 % low (-0.25 to -0.42 cm^-1).
+- O VIII: 493.83 / 556.27 / 543.99 vs 545.68-546.28; sixth order is 0.31-0.42 % low (-1.7 to -2.3 cm^-1). O/C ratio 2.781 predicted vs 2.786.
+- Cl XVII 2s (order 5 only): 1092.3 vs 977, +11.8 % (Z alpha = 0.124, series poor, sixth order omitted).
+The residuals are therefore the standard 1s radiative shift to a few tenths of a percent at Z=6, 8. The remainder is the size of the NIST theory's own higher-order terms and the nuclear-size and recoil terms not included in either side. Out-of-model; no scorecard row.
