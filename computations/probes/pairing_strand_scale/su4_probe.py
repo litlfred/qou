@@ -11,6 +11,6 @@ d6 = n(4)*n(3)/n(2)
 r = {"sym_share": mp.nstr(sym,10), "anti_share": mp.nstr(anti,10),
  "U1_sym_vs_y2_rel": mp.nstr(rel(sym,y2),5), "U1_anti_vs_y11_rel": mp.nstr(rel(anti,y11),5),
  "dimq6": mp.nstr(d6,10), "two_n3": mp.nstr(2*n(3),10), "U2_rel": mp.nstr(rel(d6,2*n(3)),5)}
-r["U1_pass"] = bool(rel(sym,y2)<0.02 and rel(anti,y11)<0.02); r["U2_pass"] = bool(r["U2_rel"] and rel(d6,2*n(3))<0.01)
+r["U1_pass"] = bool(rel(sym,y2)<0.02 and rel(anti,y11)<0.02); r["U2_pass"] = bool(rel(d6,2*n(3))<0.01)
 r["U3_pass"] = False if not r["U1_pass"] else None
 print(json.dumps(r, indent=1)); json.dump(r, open("su4.witness.json","w"), indent=1)
