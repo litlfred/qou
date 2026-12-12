@@ -8,20 +8,21 @@ Gap-register rows S9 (bean `qou-mk34`, named choice N40) and S12 (red team 2026-
 2. **Sensitivity (check, not proof).** In `m_K²/m_π² = [3]_q[4]_q + (α_EM/π)(3q²−1)/(2q²)` the coupling enters only through the second term. Replacing the derived 1/α_EM by a value 468 ppb different moves m_K/m_π by **0.048 ppb**, against a 100× target of 263.6 ppb (from the witness). So the unresolved κ cannot decide the L2 verdict. Float64 sanity run at q₀ = 1.1099785827513808; the shift (5e-11 relative) is far above the double-precision floor but this was not run through the mpmath gates, so treat the digits as two significant figures. It agrees with the red team's 0.05 ppb for the CODATA swap.
 3. **Consequence.** The honest L2 caveats for m_K/m_π are (i) the (3,4) pair, (ii) the truncation order of the EM factor, not α_EM. Discharging κ would not move the verdict. S12 should be reworded and de-prioritised; it stays a conditional class (never Derived) and the derivation of `Gq` stays a separate research bean.
 
-## S9: the (3,4) pair
+## S9: the (3,4) pair (corrected after reading the existing arc)
 
-Facts from the corpus: `[3][4] = [2]+[4]+[6]` is a proved q-Clebsch–Gordan identity (Lean sibling of `meson-qcg-fusion-identity`), so the **form** is derived once a pair is given; the **pair** is not. Bean `qou-mk34` / PR 11808 (2026-12-05) showed that under `def:labelled-mass-trace` the kaon and pion share a word (N26) and s, d share the label, so m_K = m_π unless a generation-carrying datum is added; the GMOR reading needs m_s/m̂ = a/c, which is the same open ratio the eightfold thread (E3) owns. Owner ruling 2026-12-07 relabels N40 a fit (Selected row).
+An earlier draft of this section said no value-blind rule was found. That under-read the corpus. The pair has been worked in detail already: [2026-11-20-mk-mpi-derivation-status.md](2026-11-20-mk-mpi-derivation-status.md), [2026-11-27-mk-mpi-selection-status.md](2026-11-27-mk-mpi-selection-status.md) and §§7-11 of [2026-12-05-mk-mpi-fusion-and-gmor-routes.md](2026-12-05-mk-mpi-fusion-and-gmor-routes.md). In summary:
 
-Value-blind structure test (the only kind allowed here): any rule must pick `(a,b)` from the algebra, not from m_K/m_π. Candidates the corpus already carries are the fusion channels `[a][b] = Σ [a+b-1-2j]`, the pion carrier T(2,3) and kaon carrier T(2,5) (strand index 2, windings 3 and 5); neither yields the pair (3,4) without reference to the target. I did **not** find a rule giving (3,4) without reference to the target, and I did not write one, because choosing a rule because it returns (3,4) is the selection the N40 relabel records.
+- `QOU.EightfoldWay.StrangeFusionPairSelectionAndDashenShift` characterizes (3,4) as the unique pair whose Clebsch-Gordan range runs [2] to [6], under three named premises (S1 bottom channel [2], S2 top channel the pion crossing count, S3 half-sums of the clasp words (3,3) and (3,5)).
+- `KaonChannelRangeFromStrands.lean` (§10) shows S1 and S2 are one condition, implied by S3, so the range [2] to [6] is derived from the strand words.
+- What is not derived is the step from fusion to mass: reading m_X²/m_π² as the fused dimension gives [3]² for the pion itself, and normalising at the pion gives [4]/[3], not [3][4]. §9 records the row as a formal Selection (owner tap 2026-12-11 14:37Z); §11 tested five pion-offset fusion rules.
+- N40 is relabelled a fit (owner 2026-12-07). The sl₃ channel reading is not a quark-antiquark channel (§8).
 
-**Result: negative / unchanged.** (3,4) stays Selected (a fit). Not marked Derived.
+**Result: unchanged.** Selected, scope (a). The one untried route named in §9 is a mass functional other than the trace, which changes `def:mass-identity`.
 
-## What would change this (owner choice, not made here)
+## Option B (backup, tried, not adopted)
 
-| Option | Means | Costs | Risks | Commits to |
-|---|---|---|---|---|
-| A. Reword S12 only | Register and N-table say "conditional class, no instance, numerically irrelevant (0.05 ppb)" | one wording edit, no number moves | none | nothing |
-| B. A. plus a generation datum for K | Add a generation-carrying label to the kaon word (gives m_K ≠ m_π); pair then determined by the label | new Lean class plus preregistration, shared with eightfold E3 | new named choice | a new N row |
-| C. Leave as is | nothing changes; N40 stays a fit | none | register keeps an overstated "open sorry" | nothing |
+Option B was "give the kaon a generation-carrying label so m_K differs from m_π". By the corpus above that does not by itself supply the missing fusion-to-mass rule: the kaon word already carries the generation in its second exponent (3,5), and S3 already uses it. So B adds a named choice without closing the gap. Not adopted, no new choice created.
 
-Recommendation (my judgement): A now, B only through the eightfold thread.
+## S12 wording (owner chose option A, 2026-12-11)
+
+Reworded as: "conditional class `ChernSimonsCorrectionConjecture`, no instance; numerically irrelevant to the L2 verdict (0.048 ppb against 263.6 ppb)". No number moves. The α_EM derivation itself is the sibling arc `qou-aemx` / `qou-08zf`; this note does not touch it.
