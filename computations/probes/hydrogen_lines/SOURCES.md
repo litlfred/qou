@@ -16,3 +16,6 @@ All retrieved 2026-12-12 from NIST ASD v5.12; Kramida, A., Ralchenko, Yu., Reade
 
 ## C VI (hydrogen-like carbon), retrieved 2026-12-12
 `data/nist_asd_v5.12/NIST_ASD_C_VI_lines.pdf`: NIST ASD v5.12, C VI, 44 lines, 90-1000 nm (Kramida, Ralchenko, Reader, NIST ASD Team 2024, doi:10.18434/T4W30F). Only n=4-5 (112.41-112.53 nm vac) and n=5-6 (206.88-207.09 nm air) lines. The values are Ritz wavelengths from THEORETICAL levels (Yerokhin and Shabaev 2015, Erickson 1977), not measurements. A comparison with them tests the model against QED theory, not experiment. No 2s-2p line (about 20 um) is in range, so no Lamb test.
+
+## C VI and C V, 2-20000 nm, retrieved 2026-12-12
+`NIST_ASD_C_VI_lines_2-20000nm.pdf` (C VI, 137 lines, includes 1s-2p at 3.37 nm) and `NIST_ASD_C_V_lines_2-20000nm.pdf` (C V, He-like, 148 lines; two-electron, outside the hydrogenic model, kept as data only). Same citation (doi:10.18434/T4W30F). C VI levels are THEORY (Yerokhin and Shabaev 2015), so the comparison is model vs QED theory.

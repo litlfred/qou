@@ -38,7 +38,9 @@ theorem mu_over_electron (me M : R) (h : me + M ≠ 0) (hme : me ≠ 0) :
   by_cases hM : M = 0
   · exact Or.inr hM
   · left
+    have h' : M + me ≠ 0 := by rwa [add_comm]
     unfold mu
     field_simp
+    rw [add_comm M me]
 
 end QOU.Observations.TwoBodyReducedMass

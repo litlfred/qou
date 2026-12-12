@@ -108,3 +108,10 @@ Prediction (within 5e-3) FAILED and the falsifier (2e-2) FIRED. Reading, scope (
 
 ## Addendum 6 (C VI, written after seeing the line list, run after: low-stakes range test)
 Bohr level ladder with Z=6 and 12C nuclear reduced mass (nuclear mass 12u-6m_e, u/m_e=1822.888486209 CODATA 2018, pinned) on Form C Ry. Result: n=4-5 vac 112.50725 nm (listed Ritz 112.4123-112.5257 nm); n=5-6 vac 207.1156 nm (air about 207.058; listed 206.885-207.090 air). Both inside the fine-structure spread; reduced-mass shift 4.6e-5 relative at Z=6 (11.8x smaller than H). Not a centroid test, not precision. Z^2 scaling holds at the fine-structure spread level (about 1e-3); theory levels only.
+
+## Addendum 7 (C VI Lyman-alpha, written after seeing the 2p levels; run after; no prior prediction was stated, so this is a diagnostic, not a test)
+Level list: 2p1/2 2 963 878.2865, 2p3/2 2 964 353.25787 cm^-1 (theory). Degeneracy centroid 2 964 194.934.
+- Bohr, Z=6, 12C reduced mass: 2 962 772.043; model/theory-1 = -4.80e-4.
+- Dirac 2p splitting Ry*rm*alpha^2*Z^4/16 = 473.315 vs 474.971 listed: -3.5e-3 (remainder is Lamb/QED and higher order, scaling estimate only).
+- Dirac 1s-2p centroid: 2 964 390.80, higher than theory by 195.87 cm^-1 (6.6e-5). Sign and size are what the Z^4-scaled 1s Lamb shift predicts (hydrogen 1S-2S gave +0.24 cm^-1; 196/0.24 = 826 against Z^4 = 1296, reduced by the slowly falling log). Scaling estimate only, not a QED calculation.
+Out-of-model arm (Dirac, Lamb) as before. No scorecard row.
