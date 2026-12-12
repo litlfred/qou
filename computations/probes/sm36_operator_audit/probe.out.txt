@@ -1,0 +1,14 @@
+X1 = 1.414876611
+z_D          elasticity(q0)=    1.89603629  q->1:       2.0  hitX1=False hitX2=False
+1+o          elasticity(q0)=  0.8960362899  q->1:       1.0  hitX1=False hitX2=False
+1-o          elasticity(q0)=   -1.10396371  q->1:      -1.0  hitX1=False hitX2=False
+1/(1+o)      elasticity(q0)= -0.8960362899  q->1:      -1.0  hitX1=False hitX2=False
+h            elasticity(q0)=   9.618740996  q->1:   1.0e+12  hitX1=False hitX2=False
+hbar         elasticity(q0)=   9.092679456  q->1:   1.0e+12  hitX1=False hitX2=False
+[2]          elasticity(q0)=  0.1039637101  q->1:   1.0e-12  hitX1=False hitX2=False
+[3]          elasticity(q0)=  0.2762413131  q->1: 2.66667e-12  hitX1=False hitX2=False
+q(q-1)       elasticity(q0)=   11.09267946  q->1:   1.0e+12  hitX1=False hitX2=False
+1-hbar^2     elasticity(q0)=  -0.180299089  q->1:  -2.0e-12  hitX1=False hitX2=False
+(1+o)/(1-o)  elasticity(q0)=           2.0  q->1:       2.0  hitX1=False hitX2=True
+q^2+1        elasticity(q0)=    1.10396371  q->1:       1.0  hitX1=False hitX2=False
+total hits 1 (null expectation ~0.04)
