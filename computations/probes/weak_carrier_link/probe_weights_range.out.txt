@@ -1,0 +1,20 @@
+pair uu -> [('uu', q**2)]
+pair ud -> [('ud', 1), ('du', (q - 1)*(q + 1)/q)]
+pair dd -> [('dd', q**2)]
+pair du -> [('ud', (q - 1)*(q + 1)/q), ('du', (q**4 - q**2 + 1)/q**2)]
+W-bundle around strand uuu -> [('uuu', q**4)]
+W-bundle around strand uud -> [('uud', 1), ('udu', (q - 1)*(q + 1)/q), ('duu', (q - 1)*(q + 1))]
+W-bundle around strand ddu -> [('udd', (q - 1)*(q + 1)), ('dud', q*(q - 1)*(q + 1)), ('ddu', (q**6 - q**4 + 1)/q**2)]
+W-bundle around strand ddd -> [('ddd', q**4)]
+
+q0 values: q^2=1.23205 q^4=1.51795 h=0.20906
+
+T3 labels: u:+,d:-, e-: -, e+ (dual): +, nu:+, nubar:-, ubar:-, dbar:+, quark Q: u 2/3, d -1/3, e -1, nu 0
+example classes: nu-u like T3 -> phase q^2 although Q(nu)=0 ; e- -- d like T3 phase q^2 ; e- - e+ unlike -> exchange
+
+kappa=ln q0=0.104341 ; mass 2sinh(k/2)=0.104388 ; g=q+1/q-2=0.010897
+ k=1 strands: ratio q0^1, kappa=0.10434, range=9.5840 steps
+ k=2 strands: ratio q0^2, kappa=0.20868, range=4.7920 steps
+ k=3 strands: ratio q0^3, kappa=0.31302, range=3.1947 steps
+ k=4 strands: ratio q0^4, kappa=0.41736, range=2.3960 steps
+ pion/W mass ratio recalled 80377/139.57=575.9 ; strands needed at fixed q0 for that range ratio ~ 576
