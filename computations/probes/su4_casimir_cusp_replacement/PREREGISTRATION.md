@@ -35,3 +35,9 @@ Chains with fewer than 4 members, or transitions whose Z or Z+1 chain is missing
 4. The beta error stays above 90 % under every non-oracle rule: the dominant dDB error is not the isospin shape alone.
 5. The oracle lowers the mean error materially more than R3, which would say the scale, not the shape, is the open datum.
 A negative or partial result is reported as scope (a). If R3 is not better than baseline the cusp replacement is not supported by this test.
+
+## Amendment 1 (option C, committed before it runs)
+Same rules R0-R3 and ORACLE applied to the binding table itself: every row with AME binding and A >= 16 whose chain was fitted.
+Reported: mean and median |B_new - B_AME|/B_AME, rms of B_new - B_AME (MeV), by A band, and the odd-A subset.
+Prediction: R3 changes the median relative binding error by less than 10 % relative (the isospin part is a small part of B), and the
+beta gain therefore comes from the difference Z to Z+1, not from the binding level.
