@@ -74,3 +74,33 @@ No statement was added. The only exhaustion class already in Lean is `PhysicsSmC
 Treat "36 = complete" as an unproved scope claim. Cheapest next step that adds information: run the Molien-Weyl count over (P1)-(P4) at d ≤ 6 for one generation, compare to the catalogue row by row, and record which Warsaw operators QOU does and does not contain. If QOU lacks most of the 59, state that the catalogue is the "symmetry-selected" subset and name the symmetry; that is what would turn 36 into a theorem. If nothing is done: the 27 stay a proved comparison with the SM list, rows 28-36 stay catalogue entries, no text changes.
 
 Beans and PRs to link: SM-36 audit PR 13817; forces catalogue PR 13815; `qou-vtg1`.
+
+## 8. Follow-up: the d ≤ 6 comparison and candidate selecting symmetries (2026-12-12)
+
+Scope (a). Preregistered here before any further step; nothing wired, nothing Derived, no measured value enters.
+
+**Figure re-fetched.** Henning, Lu, Melia, Murayama, arXiv:1512.03433 (ar5iv page, fetched this session): the one-generation total counts, **including hermitian conjugates**, are **2 at d = 5 and 84 at d = 6**. The page text did not give the three-generation d = 6 figure or the baryon-number split (the fetch covered the first 100000 of 120150 characters; the remainder was not read). The "59" in section 1 is the Warsaw-basis number in a different convention (hermitian conjugates not double-counted); it is **recalled and not re-fetched**, so do not compare it with 84 directly. Section 1 and the recommendation in section 7 should be read with 84 (one generation, h.c. included) as the checked number.
+
+**The count was not run here.** I did not run a Molien-Weyl integral; I used the published totals. A first-principles run over (P1)-(P4) remains the next step and would check the literature number against the corpus field content (no right-handed-neutrino operators are in the 84).
+
+**Row by row, d ≥ 5.**
+
+| Dimension | Literature (one generation) | Catalogue rows | Match |
+|---|---|---|---|
+| 5 | 2 (Weinberg and h.c.) | Row 30 (neutral Kron-Schur, Weinberg form); also `exhaustive_matter_higgs_singlets_d4_and_d5`: unique Δ L = +2 singlet | consistent |
+| 6 | 84, in the Warsaw classes X³, H⁶, H⁴D², ψ²H³, X²H², ψ²XH, ψ²H²D, ψ⁴ (class names recalled) | Row 31 (one four-fermion Pati-Salam contact), Row 32 (3-body contact, not a field operator of this kind) | **one catalogue class against eight literature classes**, none of the other seven present |
+
+The catalogue counts a class as one row, the literature counts independent operators, so "1 against 84" is not a like-for-like ratio; "1 class against 8 classes" is the fairer reading. Either way **the catalogue is not the full d = 6 SM-EFT list**, and nothing in the corpus says it should be.
+
+**Candidate symmetries or principles that could select the rows.** These are candidates only. None is tested here, and none is claimed to produce the list.
+
+| Candidate | Where in the corpus | What it would have to forbid at d = 6 | Check that would test it |
+|---|---|---|---|
+| Convention-D vanishing, y_(1³) = 0 (no antisymmetric third row) | `ocneanuWeight_conventionD_eq_zero_of_three_rows`, sorry-free | operators needing the alternating block | does each missing Warsaw class factor through the (1³) block? |
+| Weak doublet of rank 2, self-dual | `WeakDoubletTLBraid.lean` (rank 2 is a premise) | operators with more than two doublet lines per vertex | count doublet lines per missing class |
+| Kron-Schur arity cap (K_4 cumulant ends the tower) | Rows 30-32 labels | arity ≥ 4 couplings | state a theorem that K[n], n ≥ 4, reduces |
+| Bar-parity (even/odd under q ↦ q⁻¹) | Rows 34-35 | operators of the wrong parity | assign parity to each Warsaw class |
+| Triality, Δ(3B) = 0 | Row 31 | B-violating d = 6 operators (these are part of the 84) | remove B-violating ones from the 84 and recount |
+| Strand-count bound at fixed tower level | tower lemma | operators needing more strands than the level provides | map each class to a minimum strand count |
+
+**Preregistered tests (not run).** T1: factor each of the eight Warsaw classes through the convention-D block structure; pass if the classes the catalogue omits all vanish there, with exact equality and no fitting. T2: remove B-violating operators from the 84 and report the remainder against the catalogue classes. Report negatives. A selection that works only after tuning which rows to keep is selection against the target and counts as a failure.
