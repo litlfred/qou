@@ -85,10 +85,10 @@ theorem isSample_of_finset (S : Finset ℝ) {m : ℕ} (hcard : S.card = m + 1) {
 theorem ofFn_sampled (S : Finset ℝ) {m : ℕ} (hcard : S.card = m + 1) (hm : 2 ≤ m) :
     List.ofFn (Q.sampled hm (fun k => S.orderEmbOfFin hcard k)).v = Q.sampleVerts S := by
   apply List.ext_getElem
-  · simp [sampleVerts, sampled, hcard]
+  · simp [sampleVerts, sampled, sampledG, hcard]
   · intro n h1 h2
     rw [List.getElem_ofFn]
-    simp only [sampleVerts, sampled, Finset.orderEmbOfFin_apply, List.getElem_map]
+    simp only [sampleVerts, sampled, sampledG, Finset.orderEmbOfFin_apply, List.getElem_map]
     rfl
 
 /-- **Filling a separated set of times with a grid.** A finite `R ⊆ [0, 1 - 2/p]` containing

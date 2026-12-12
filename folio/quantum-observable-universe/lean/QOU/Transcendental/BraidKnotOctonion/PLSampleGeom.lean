@@ -3,6 +3,7 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import QOU.Core.PLSampleTimes
+import QOU.Core.PLSampleGeneric
 import QOU.Transcendental.BraidKnotOctonion.PLParamBiLip
 import BraidKnotOctonion.PLInscribed
 
@@ -35,18 +36,15 @@ angle bound at every vertex.
 
 namespace QOU.MathlibExt.PL
 
-open Set
+open Set QOU.Core.PLParamGeneric
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 namespace Polygon
 
 /-- The polygon whose vertices are `Q.param (σ k)`. -/
-noncomputable def sampled (Q : Polygon ℝ E) {m : ℕ} (hm : 2 ≤ m) (σ : Fin (m + 1) → ℝ) :
-    Polygon ℝ E where
-  n := m
-  two_le := hm
-  v k := Q.param (σ k)
+noncomputable abbrev sampled (Q : Polygon ℝ E) {m : ℕ} (hm : 2 ≤ m) (σ : Fin (m + 1) → ℝ) :
+    Polygon ℝ E := sampledG Q hm σ
 
 /-- The sampling hypotheses. -/
 structure IsSample (Q : Polygon ℝ E) {m : ℕ} (σ : Fin (m + 1) → ℝ) (γ Γ : ℝ) : Prop
@@ -60,79 +58,38 @@ namespace IsSample
 variable {Q : Polygon ℝ E} {m : ℕ} {σ : Fin (m + 1) → ℝ} {γ Γ : ℝ} (hS : Q.IsSample σ γ Γ)
 include hS
 
-omit hS in
-lemma param_snext (k : Fin (m + 1)) : Q.param (snext σ k) = Q.param (σ (finRotate (m + 1) k)) := by
-  by_cases hk : k = Fin.last m
-  · simp only [snext, hk, if_true]; exact Q.param_add_one _
-  · rw [snext_of_ne hk]
-
-/-- **Each sampled edge lies on one edge of `Q`.** -/
-lemma piece (k : Fin (m + 1)) : ∃ (i : Fin (Q.n + 1)) (a b : ℝ), 0 ≤ a ∧ a ≤ b ∧ b ≤ 1 ∧
-    σ k = ((i : ℝ) + a) / (Q.n + 1) ∧ snext σ k = ((i : ℝ) + b) / (Q.n + 1) := by
-  obtain ⟨i, a, ha0, ha1, hk⟩ := Q.exists_piece (hS.mem k).1 (hS.mem k).2
-  have hN : (0 : ℝ) < Q.n + 1 := by positivity
-  refine ⟨i, a, (Q.n + 1) * snext σ k - i, ha0, ?_, ?_, hk, by field_simp; ring⟩
-  · have := hS.lt_snext k
-    rw [hk, div_lt_iff₀ hN] at this
-    linarith
-  · suffices h : snext σ k ≤ ((i : ℝ) + 1) / (Q.n + 1) by
-      rw [le_div_iff₀ hN] at h; linarith
-    by_cases hi : (i : ℕ) + 1 < Q.n + 1
-    · obtain ⟨k', hk'⟩ := hS.vert ⟨i + 1, hi⟩
-      have hvt : Q.vtime ⟨i + 1, hi⟩ = ((i : ℝ) + 1) / (Q.n + 1) := by simp [vtime]
-      rw [hvt] at hk'
-      have hlt : σ k < σ k' := by
-        rw [hk, hk']; exact (div_lt_div_iff_of_pos_right hN).mpr (by linarith)
-      have hkk : k < k' := hS.mono.lt_iff_lt.mp hlt
-      have hkl : k ≠ Fin.last m := fun h => by
-        rw [h] at hkk; exact absurd hkk (not_lt.mpr (Fin.le_last _))
-      rw [snext_of_ne hkl, ← hk']
-      apply hS.mono.monotone
-      rw [Fin.le_iff_val_le_val, coe_finRotate_of_ne_last hkl]
-      rw [Fin.lt_iff_val_lt_val] at hkk
-      omega
-    · have : (i : ℝ) + 1 = Q.n + 1 := by
-        have := i.isLt; norm_cast; omega
-      rw [this, div_self hN.ne']; exact hS.snext_le_one k
-
-/-- **Points of a sampled edge are `Q.param` of the matching times.** -/
-lemma edge_param (hm : 2 ≤ m) (k : Fin (m + 1)) {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r ≤ 1) :
-    (Q.sampled hm σ).v k + r • ((Q.sampled hm σ).v ((Q.sampled hm σ).next k) -
-      (Q.sampled hm σ).v k) = Q.param (σ k + r * (snext σ k - σ k)) := by
-  obtain ⟨i, a, b, ha0, hab, hb1, hk, hk'⟩ := hS.piece k
-  have hN : (0 : ℝ) < Q.n + 1 := by positivity
-  have hvk : (Q.sampled hm σ).v k = Q.v i + a • (Q.v (Q.next i) - Q.v i) := by
-    show Q.param (σ k) = _; rw [hk]; exact Q.param_local i ha0 (hab.trans hb1)
-  have hvk' : (Q.sampled hm σ).v ((Q.sampled hm σ).next k) =
-      Q.v i + b • (Q.v (Q.next i) - Q.v i) := by
-    show Q.param (σ (finRotate (m + 1) k)) = _
-    rw [← param_snext k, hk']; exact Q.param_local i (ha0.trans hab) hb1
-  have ht : σ k + r * (snext σ k - σ k) = ((i : ℝ) + (a + r * (b - a))) / (Q.n + 1) := by
-    rw [hk, hk']; field_simp; ring
-  rw [hvk, hvk', ht, Q.param_local i (by nlinarith [mul_nonneg hr0 (sub_nonneg.mpr hab)])
-    (by nlinarith [mul_le_mul_of_nonneg_right hr1 (sub_nonneg.mpr hab)])]
-  module
+/-- The real-line sampling hypotheses imply the generic ones (`IsSampleG`). -/
+lemma toG : IsSampleG Q σ γ Γ where
+  toSampleTimes := hS.toSampleTimes
+  vert i := by
+    obtain ⟨k, hk⟩ := hS.vert i
+    exact ⟨k, by rw [hk]; simp [vtime, QOU.Core.PLParamGeneric.vtime, QOU.Core.PLParamGeneric.invN,
+      div_eq_mul_inv]⟩
+  gap_ge := hS.gap_ge
+  gap_le := hS.gap_le
 
 /-- **Sampled edges are short.** -/
 lemma edge_len (hm : 2 ≤ m) {Lm : ℝ} (hL : ∀ i, ‖Q.v (Q.next i) - Q.v i‖ ≤ Lm)
     (k : Fin (m + 1)) :
     ‖(Q.sampled hm σ).v ((Q.sampled hm σ).next k) - (Q.sampled hm σ).v k‖ ≤
       (Q.n + 1) * Lm * (snext σ k - σ k) := by
-  obtain ⟨i, a, b, ha0, hab, hb1, hk, hk'⟩ := hS.piece k
+  obtain ⟨i, a, b, ha0, hab, hb1, hk, hk'⟩ := hS.toG.piece k
   have hN : (0 : ℝ) < Q.n + 1 := by positivity
   have hvk : (Q.sampled hm σ).v k = Q.v i + a • (Q.v (Q.next i) - Q.v i) := by
-    show Q.param (σ k) = _; rw [hk]; exact Q.param_local i ha0 (hab.trans hb1)
+    show Q.param (σ k) = _; rw [hk]; exact paramG_local Q i ha0 (hab.trans hb1)
   have hvk' : (Q.sampled hm σ).v ((Q.sampled hm σ).next k) =
       Q.v i + b • (Q.v (Q.next i) - Q.v i) := by
-    show Q.param (σ (finRotate (m + 1) k)) = _
-    rw [← param_snext k, hk']; exact Q.param_local i (ha0.trans hab) hb1
-  have hg : snext σ k - σ k = (b - a) / (Q.n + 1) := by rw [hk, hk']; ring
+    show paramG Q (σ (finRotate (m + 1) k)) = _
+    rw [← IsSampleG.param_snext (Q := Q) (σ := σ) k, hk']
+    exact paramG_local Q i (ha0.trans hab) hb1
+  have hg : snext σ k - σ k = (b - a) * invN Q := by rw [hk, hk']; ring
   rw [hvk, hvk', show Q.v i + b • (Q.v (Q.next i) - Q.v i) - (Q.v i + a • (Q.v (Q.next i) - Q.v i))
     = (b - a) • (Q.v (Q.next i) - Q.v i) by module, norm_smul, Real.norm_eq_abs,
     abs_of_nonneg (sub_nonneg.mpr hab), hg]
   calc (b - a) * ‖Q.v (Q.next i) - Q.v i‖ ≤ (b - a) * Lm :=
         mul_le_mul_of_nonneg_left (hL i) (sub_nonneg.mpr hab)
-    _ = (Q.n + 1) * Lm * ((b - a) / (Q.n + 1)) := by field_simp
+    _ = (Q.n + 1) * Lm * ((b - a) * invN Q) := by
+        linear_combination (-(b - a) * Lm) * mul_invN Q
 
 /-- **The sampled vertices are distinct.** -/
 lemma injective (hQ : Q.IsSimple) (hm : 2 ≤ m) : Function.Injective (Q.sampled hm σ).v := by
@@ -159,7 +116,7 @@ lemma mem_edge_time (hm : 2 ≤ m) {k : Fin (m + 1)} {a : E} (ha : a ∈ (Q.samp
     ∃ x, σ k ≤ x ∧ x ≤ snext σ k ∧ a = Q.param x := by
   obtain ⟨r, ⟨hr0, hr1⟩, rfl⟩ := ((Q.sampled hm σ).mem_edge_iff).mp ha
   have hg : 0 ≤ snext σ k - σ k := (sub_pos.mpr (hS.lt_snext k)).le
-  refine ⟨σ k + r * (snext σ k - σ k), by nlinarith, by nlinarith, hS.edge_param hm k hr0 hr1⟩
+  refine ⟨σ k + r * (snext σ k - σ k), by nlinarith, by nlinarith, hS.toG.edge_param hm k hr0 hr1⟩
 
 /-- **Non-adjacent sampled edges are separated.** -/
 lemma sep (hm : 2 ≤ m) {c : ℝ}
@@ -216,8 +173,12 @@ lemma angle (hm : 2 ≤ m) {c Lm : ℝ} (hc0 : 0 < c) (hLm : 0 < Lm)
   have hβ'1 : β' ≤ 1 := (div_le_one hlam).mpr (le_max_right _ _)
   have hαe : α = lam * α' := by simp only [α']; field_simp
   have hβe : β = lam * β' := by simp only [β']; field_simp
-  have hp := hS.edge_param hm k (r := 1 - α') (by linarith) (by linarith)
-  have hq := hS.edge_param hm k' (r := β') hβ'0 hβ'1
+  have hp : P.v k + (1 - α') • (P.v (P.next k) - P.v k) =
+      Q.param (σ k + (1 - α') * (snext σ k - σ k)) :=
+    hS.toG.edge_param hm k (r := 1 - α') (by linarith) (by linarith)
+  have hq : P.v k' + β' • (P.v (P.next k') - P.v k') =
+      Q.param (σ k' + β' * (snext σ k' - σ k')) :=
+    hS.toG.edge_param hm k' (r := β') hβ'0 hβ'1
   set x := σ k + (1 - α') * g
   set y := σ k' + β' * g'
   set j : ℝ := if k = Fin.last m then 1 else 0 with hj
