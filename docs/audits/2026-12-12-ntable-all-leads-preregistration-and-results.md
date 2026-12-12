@@ -17,3 +17,9 @@ Owner request: "try all the N table leads". Lean for N30/N13 is owned by the GS 
 
 ## Method note
 The z-transformation was computed with plain floats at q0 = 1.1099785827513808; it is an identity (z_N = q^N (q-q^-1)/(q^N-q^-N)), so the check is only a sanity test.
+
+## Update 17:30Z: what the new results do to the leads
+* Kink lemma, positive half (PR 13853, T0KinkLemma: ptrRight_braiding_eq_twist, ptrRight_stabilise_twist, sorry-free): the closure of a positive crossing inserts theta. Rows that cited a curl-is-twist hypothesis for positive crossings (N13 premise; the framing readings of the retired N8/N2/N29) no longer need CurlIsTwist for that half. The negative curl (inverse crossing gives theta^-1) is still open, so N32's mirror statement stays conditional on it.
+* Framed trace as a Conditional column (PR 13873): the compute rerun for the factor q^(-N e) lives there; this PR carries only the analysis. No register row changes.
+* N30: Schur gives only a scalar twist. The value q^(8/3) for the sl3 colour fundamental needs an sl3 Casimir, not the sl2 theta_even. Unchanged: not derived.
+* N46, N24, N34: still unrun; each needs a definition or literature check first (see table above).
