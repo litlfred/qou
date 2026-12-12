@@ -5,6 +5,7 @@ import Mathlib.Tactic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FinCases
 import QOU.Core.BraidWordIntertwine
+import QOU.Core.BraidWordTrace
 
 /-!
 # The proton and neutron weight spaces carry isomorphic braid actions
@@ -50,10 +51,9 @@ noncomputable def B₂ (q : R) : Matrix (Fin 3) (Fin 3) R :=
 noncomputable def P (q : R) : Matrix (Fin 3) (Fin 3) R :=
   !![Ring.inverse q ^ 2, Ring.inverse q, 0; Ring.inverse q, 0, Ring.inverse q; 0, Ring.inverse q, 1]
 
-/-- A braid word in `σ₁, σ₂` (`true` = `σ₁`), evaluated on a pair of matrices. -/
-def word (X Y : Matrix (Fin 3) (Fin 3) R) : List Bool → Matrix (Fin 3) (Fin 3) R
-  | [] => 1
-  | b :: w => (if b then X else Y) * word X Y w
+/-- A braid word in `σ₁, σ₂` (`true` = `σ₁`), evaluated in any monoid. -/
+abbrev word {A : Type*} [Monoid A] (X Y : A) : List Bool → A :=
+  QOU.Core.BraidWordIntertwine.wordM X Y
 
 end Defs
 
@@ -76,12 +76,6 @@ theorem det_P (q : R) (hq : IsUnit q) :
 
 theorem intertwine_word (q : R) (hq : IsUnit q) (w : List Bool) :
     P q * word (A₁ q) (A₂ q) w = word (B₁ q) (B₂ q) w * P q := by
-  have h : ∀ (X Y : Matrix (Fin 3) (Fin 3) R) (w : List Bool),
-      word X Y w = QOU.Core.BraidWordIntertwine.wordM X Y w := by
-    intro X Y w; induction w with
-    | nil => rfl
-    | cons b w ih => simp only [word, QOU.Core.BraidWordIntertwine.wordM, ih]
-  rw [h, h]
   exact QOU.Core.BraidWordIntertwine.intertwine_wordM (intertwine₁ q hq) (intertwine₂ q hq) w
 
 /-- **Equal plain traces.** For `q` and `q² + 1` units, every braid word has the same
@@ -91,8 +85,12 @@ theorem trace_word_eq (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) (w : Li
   have hdet : IsUnit (P q).det := by
     rw [det_P q hq]
     exact (hq2.neg.mul (hq.ringInverse.pow 4))
-  have key : word (B₁ q) (B₂ q) w = P q * word (A₁ q) (A₂ q) w * (P q)⁻¹ := by
-    rw [intertwine_word q hq w, mul_assoc, Matrix.mul_nonsing_inv _ hdet, mul_one]
-  rw [key, Matrix.trace_mul_cycle, Matrix.nonsing_inv_mul _ hdet, one_mul]
+  have hP : IsUnit (P q) := (Matrix.isUnit_iff_isUnit_det _).2 hdet
+  have hT := QOU.Core.BraidWordTrace.trace_map_wordM_eq (R := R) (M := Fin 3 → R)
+    (Matrix.toLinAlgEquiv' : _ ≃ₐ[R] _).toAlgHom.toMonoidHom hP (intertwine₁ q hq)
+    (intertwine₂ q hq) w
+  have h1 : ∀ A, LinearMap.trace R (Fin 3 → R) (Matrix.toLinAlgEquiv' A) = A.trace :=
+    fun A => Matrix.trace_toLin'_eq A
+  exact (h1 _).symm.trans (hT.trans (h1 _))
 
 end QOU.BraidsAndKnots.NucleonWeightSpaceTraces
