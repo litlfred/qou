@@ -23,3 +23,10 @@ In a ribbon category the dual V* has the same twist as V (θ_{V*} = θ_V). The m
 `QOU/PreTranscription/T0KinkTwistDimension.lean`: `qn`, `qn_mul_h`, `kink_identity`, `opposite_kink`; lean-direct exit 0, axioms propext, Quot.sound. Generic commutative ring with q·qi = 1. No instance, no wiring.
 
 Register edit (N34 Reading, N46 merge, N32 wording) waits for the owner.
+
+## Twist normalisation: corpus remark versus the kink identity (open item for the owner)
+`rem:sqrt-q-ribbon-structure` states θ_V = q^{1/2}·id on the defining SU_q(2) representation, with no normalisation given. The kink identity gives, for σ with Hecke eigenvalues q, −q⁻¹ (the corpus Hecke relation σ² = hσ + 1), θ = q^N, so θ = q² for N = 2.
+- Rescaling σ by a constant c scales the kink by c. The standard SU_q(2) R-matrix is q^{-1/2}σ, giving θ = q^{3/2} for N = 2.
+- Neither q² nor q^{3/2} equals the remark's q^{1/2}. They differ by q^{3/2} and q respectively, so a pure rescaling of σ does not reconcile them, and the remark's value may include a central or determinant factor, or be a different convention for q.
+- The remark is unsourced as written. I have **not** edited it. This is one item for the owner: which normalisation of σ and of θ the paper adopts, and whether `rem:sqrt-q-ribbon-structure` should state q^{3/2} (standard) or q² (Hecke), or give its convention.
+- No number in the corpus depends on this: z_N uses θ/[N] under the Hecke normalisation, and z₂ = q³/(q²+1) matches the corpus.
