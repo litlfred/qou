@@ -108,8 +108,12 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
              "conditional on the lepton relation m_mu/m_e = Vol(4_1)/hbar_q^2 (conj:muon-lepton-relation), "
              "evaluated at the q0 fixed by the proton calibration m_p/m_e = 2(Vol(4_1)/hbar_q^2)F_Bor - 12; "
              "the +211 ppb is the gap between the two pins (the 12 would need to be 11.99955)"),
-    "m_mu_type_b": ("Derived", TYPE_B_MUON_DISCHARGE_LEAN, "theorem type_b_muon_equipartition_discharge_package",
-                    "derived via TypeBMuonEquipartitionDischarge (#13299): pure-(2,1) Borromean core localization "
+    "m_mu_type_b": ("Conditional", TYPE_B_MUON_DISCHARGE_LEAN, "theorem type_b_muon_equipartition_discharge_package",
+                    "conditional (relabelled from Derived 2026-12-12, owner card): the Lean theorem takes as hypotheses the "
+                    "boundary scale Lambda_Bor = 8G m_e with unit coefficient and the replacement 12 -> 12 - delta_k of the "
+                    "fitted proton constant 12 (ruling 2026-11-18); neither is derived. Lambda_Bor=8G is the only hit of 22 "
+                    "preregistered scales (probes/lambda_bor_selection), a 0.47 % match, not a derivation. "
+                    "Via TypeBMuonEquipartitionDischarge (#13299): pure-(2,1) Borromean core localization "
                     "in H_3(R, h), four-strand Type-B reflection defect factorization, Z/3Z color-singlet valence "
                     "equipartition 3 delta_k = -tr_{M,4}(P_1)(8G), and Euler double-pole promotion E_q(hbar_q^-1) = hbar_q^-2 "
                     "move proton-pinned m_mu from +211.206 ppb to -1.0250 ppb (-0.0471 sigma vs CODATA 2022 m_mu)"),
@@ -515,6 +519,7 @@ CONJECTURES: dict[str, list[str]] = {
     # Owner tap 2026-12-04 ("Relabel both"): the proton assembly is the q0 calibration; the muon
     # row tests the lepton relation.
     "m_mu": ["conj:muon-lepton-relation"],
+    "m_mu_type_b": ["conj:type-b-higgs-pole-split"],
     "delta_m_np_strong_type_b": ["conj:type-b-higgs-pole-split"],
     "m_n_borromean_quadrupole": ["conj:borromean-diquark-quadrupole-split"],
     "delta_m_np_borromean_quadrupole": ["conj:borromean-diquark-quadrupole-split"],

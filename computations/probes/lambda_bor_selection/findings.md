@@ -1,0 +1,2 @@
+# Findings (run 2026-12-12, probe.py, mpmath 50 dps)
+Of 22 preregistered scales only 8G = Vol(Borromean) hits (ratio 1.0046586; next-closest 8 at 1.097, 4V41 at 1.113). Null expectation 0.03 hits. Scope (a): this says 8G is not an arbitrary pick among natural scales, not that the coefficient 1 on 8G or the replacement 12 -> 12 - dk is derived. The list was fixed before running (preregistration.md). Unknown: how many candidate scales were considered when 8G was first adopted; if many, the 0.03 is too small.

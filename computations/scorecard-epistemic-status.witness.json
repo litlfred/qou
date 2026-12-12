@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-11T14:16:17.187945+00:00",
-  "commitSha": "49b81a6b5456becaee3021f8ec4138b4978ef85a",
+  "computedAt": "2026-12-12T01:21:30.082580+00:00",
+  "commitSha": "982e9595a9ba3fbbf61e623c3ddce66e228e1650",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -17,8 +17,8 @@
   "durationMs": 2,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "85d24970c248",
-  "scriptCommitSha": "49b81a6b5456becaee3021f8ec4138b4978ef85a",
+  "scriptHash": "8c653dcb804a",
+  "scriptCommitSha": "967fb01f555e1e2b8849c817657cccd7801863ff",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -30,7 +30,7 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
+    "mpmath": "1.3.0",
     "clarabel": "0.11.1",
     "cvxpy": "1.9.4"
   },
@@ -150,12 +150,20 @@
         "name": "muon mass"
       },
       "m_mu_type_b": {
-        "status": "Derived",
-        "derivation_status": "derived",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/derived",
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "folio/quantum-observable-universe/lean/QOU/StandardModel/TypeBMuonEquipartitionDischarge.lean",
         "basis_excerpt": "theorem type_b_muon_equipartition_discharge_package",
-        "gloss": "derived via TypeBMuonEquipartitionDischarge (#13299): pure-(2,1) Borromean core localization in H_3(R, h), four-strand Type-B reflection defect factorization, Z/3Z color-singlet valence equipartition 3 delta_k = -tr_{M,4}(P_1)(8G), and Euler double-pole promotion E_q(hbar_q^-1) = hbar_q^-2 move proton-pinned m_mu from +211.206 ppb to -1.0250 ppb (-0.0471 sigma vs CODATA 2022 m_mu)",
+        "gloss": "conditional (relabelled from Derived 2026-12-12, owner card): the Lean theorem takes as hypotheses the boundary scale Lambda_Bor = 8G m_e with unit coefficient and the replacement 12 -> 12 - delta_k of the fitted proton constant 12 (ruling 2026-11-18); neither is derived. Lambda_Bor=8G is the only hit of 22 preregistered scales (probes/lambda_bor_selection), a 0.47 % match, not a derivation. Via TypeBMuonEquipartitionDischarge (#13299): pure-(2,1) Borromean core localization in H_3(R, h), four-strand Type-B reflection defect factorization, Z/3Z color-singlet valence equipartition 3 delta_k = -tr_{M,4}(P_1)(8G), and Euler double-pole promotion E_q(hbar_q^-1) = hbar_q^-2 move proton-pinned m_mu from +211.206 ppb to -1.0250 ppb (-0.0471 sigma vs CODATA 2022 m_mu)",
+        "conjectures": [
+          {
+            "label": "conj:type-b-higgs-pole-split",
+            "md": "folio/quantum-observable-universe/observations/type-b-higgs-pole-split-conjecture.md",
+            "lean_ref": "qou:QOU.Nuclear.TypeBHiggsPoleSplit.TypeBHiggsPoleSplitClass",
+            "title": "Type-B Hecke boundary pole coupling for strong $n\\text{--}p$ isospin splitting and the proton--muon pin counterterm"
+          }
+        ],
         "depends_on": [
           {
             "row": "m_p",
@@ -2057,9 +2065,9 @@
     },
     "counts": {
       "Calibration": 3,
-      "Derived": 14,
+      "Derived": 13,
       "Selected": 5,
-      "Conditional": 55,
+      "Conditional": 56,
       "Unclassified": 8
     },
     "conditional_without_paper_conjecture": [],
@@ -2140,6 +2148,11 @@
           "item": "Odd-odd N = Z sign (T → P label in the ladder)",
           "where": "`docs/audits/2026-12-07-odd-odd-nz-sign.md`",
           "status": "Open; derive the label from the isospin channel."
+        },
+        "A16": {
+          "item": "Symmetry term a_kin/(1+κA^(-1/3))·[D² + D(D+4)]/A, D = |N − Z| (production Q_β/Q_α and #13355 arms)",
+          "where": "`computations/nuclear/lipkin_nogami_shared_core_qbeta_qalpha_probe.py`; `QOU/Nuclear/PauliKineticSymmetryShape.lean` (#13413)",
+          "status": "D² half derived: kinetic a_kin = ε_F/3 = 11.6732 MeV at r₀^FCC (#13387); Pauli filling gives pure D². D(D+4) = 4T(T+2) half: shape and coefficient Reading (virial), not derived (owner card 2026-12-11)."
         },
         "B1": {
           "item": "Mass tower chart R̂_k uses the centre average E_Z, which is not a trace; the per-bond sum is a definition",
