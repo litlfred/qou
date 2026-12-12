@@ -1,6 +1,6 @@
 # H2 sub-Planck circuit reading: findings (2026-12-12, issue 13793)
 
-Preregistration committed and pushed first (`2026-12-12-circuit-reading-preregistration.md`). Probe `computations/probes/h2_circuit_reading_probe.py`. C1 and C2 both held. Targets: rho 1.40112, kappa 0.369194 (NIST WebBook, owner page).
+Preregistration committed and pushed first (`2026-12-12-circuit-reading-preregistration.md`). Probe `fsh-guts/retired-probes/diatomic/computations/probes/h2_circuit_reading_probe.py (retired 2026-12-12, branch cat/cat-harness/fsh-guts)`. C1 and C2 both held. Targets: rho 1.40112, kappa 0.369194 (NIST WebBook, owner page).
 
 | Variant | rho | error | kappa | error | free choices |
 |---|---|---|---|---|---|

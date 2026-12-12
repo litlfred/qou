@@ -1,6 +1,6 @@
 # H2 sub-Planck circuit reading: preregistration (2026-12-12, issue 13793)
 
-Committed and pushed before the probe `computations/probes/h2_circuit_reading_probe.py` is written or run. Scope (a), Conditional readings. Targets: rho = r_e/a0 = 1.40112, kappa = k a0^2/E_h = 0.369194 (NIST WebBook H2, owner-supplied page).
+Committed and pushed before the probe `fsh-guts/retired-probes/diatomic/computations/probes/h2_circuit_reading_probe.py (retired 2026-12-12, branch cat/cat-harness/fsh-guts)` is written or run. Scope (a), Conditional readings. Targets: rho = r_e/a0 = 1.40112, kappa = k a0^2/E_h = 0.369194 (NIST WebBook H2, owner-supplied page).
 
 ## Derived pieces available (read first)
 E_h = m_e c^2 alpha^2 (alpha derived, Conditional); molecular energy unit E_mol = E_h/[2]_q^2 (h2-molecular-binding.py); facet capacitor ratios (tet-oct C = eps a/sqrt2, tet-tet 3 eps a/(2 sqrt2); audit 2026-12-05-facet-capacitor-model); Kron conductance stiffening and HookSumElasticity (stiffening of folded strands, no length); E0 = m_e/(q(q-1)) only if the electron weight is q(q-1) (a missing choice, audit 2026-12-04).

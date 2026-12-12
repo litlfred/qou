@@ -1,6 +1,6 @@
 # H2 bond length and force constant: route, units, and a classical baseline (2026-12-12, issue 13793)
 
-Scope (a), Conditional readings only. Preregistration: `2026-12-12-bohr-ring-baseline-preregistration.md`. Probe: `computations/probes/h2_bohr_ring_baseline_probe.py`.
+Scope (a), Conditional readings only. Preregistration: `2026-12-12-bohr-ring-baseline-preregistration.md`. Probe: `fsh-guts/retired-probes/diatomic/computations/probes/h2_bohr_ring_baseline_probe.py (retired 2026-12-12, branch cat/cat-harness/fsh-guts)`.
 
 ## How the corpus fixed other scales (read first)
 - Energy: E_h = m_e alpha^2 from the e-hartree derivation (predicted-spectra/e-hartree-categorical-derivation.md, scored in ACCURACY.md via the Rydberg row). Molecular binding unit E_mol = E_h/[2]_q^2 (computations/h2-molecular-binding.py).
