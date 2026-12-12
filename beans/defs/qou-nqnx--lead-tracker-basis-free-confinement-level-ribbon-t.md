@@ -5,7 +5,7 @@ status: in-progress
 type: epic
 priority: normal
 created_at: 2026-12-12T16:24:24Z
-updated_at: 2026-12-12T17:50:28Z
+updated_at: 2026-12-12T18:05:46Z
 ---
 
 Tracker for the leads from thread 'Categorify GS confinement level without R'. Table lives in docs/audits/2026-12-12-basis-free-confinement-level-literature-and-statement.md §15. PR https://github.com/litlfred/qou/pull/13853, issue #13852. Update rows as results land.
@@ -23,3 +23,5 @@ Tracker for the leads from thread 'Categorify GS confinement level without R'. T
 2026-12-12 N30: eightfold thread (PR 13751) proved classical sl3 Casimir 3C=8 on the fundamental; no quadratic q-Casimir found in U_q(sl3) (unverified); theta_W = q^(8/3) = t^8 (t^3=q) needs a fractional K exponent, i.e. adjoining t. So ColourTwistValue stays Conditional; the value must come from the weight formula q^(lambda,lambda+2rho) via the twist, not a quadratic q-Casimir.
 
 N30 weight-formula route: T2WeightFormulaTwist.lean proved reduction; only θ_W=t^8 assumed (audit 15.8).
+
+Jet orders 0-3 of axioms: T3JetOrderAxioms.lean, audit 16. Open: Haar order-by-order, measurability, volume.
