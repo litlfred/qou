@@ -25,3 +25,13 @@ Hits within 0.1 %: **0 of 26** (decoy rate 0.008). P1 and P2 held. The odd-only 
 
 ## Next step that would be a derivation
 Compute the actual level-1 jet `Δ^{(1)}` of the proton and neutron sector masses on the braided tower (the per-braid tower in PR #13570's Arb balls) and compare with `Δ^{(0)}`: a measured ratio replaces the unit-weight assumption. Not done here; it needs the certified tower modules.
+
+## Addendum: what the one existing measurement of the jet levels says (same day)
+
+The only measured level amplitudes in the corpus are `computations/jet-tower-delta-max.witness.json` (`conj:jet-tower-uniform-delta-max`, atoms D, T, ³He, levels 1–7, **binding** differences `Δ^(n) = 𝔪^(n)(free) − 𝔪^(n)(atom)`). Read from the committed witness, no re-run:
+
+* `|Δ^(n+1)|/|Δ^(n)|` for D starts at 0.509 and falls to 0.59 → 0.60 (n = 1…6: 0.509, 0.520, 0.541, 0.561, 0.578, 0.590); the measured geometric ratio of `ħ_q^{2n}Δ^(n)` is 0.0050 to 0.0058, i.e. **0.51 to 0.59 of the predicted `ħ_q² = 0.00982`**. The unit-weight reading (`w_n = 1`) is therefore not what the level amplitudes show in this object: they decay.
+* Direction: a decaying weight (`w_1/w_0 ≈ 0.5`) lowers the tower factor from `1.00992` to about `1.0049`, which moves the n–p cell the **wrong** way (prediction P2 above). It does not help close the remainder.
+* Caveats. (i) The object is the binding functional of atoms, not the nucleon-sector mass difference the n–p cell uses; the corpus defines no jet levels `Δ^(n)` of a single nucleon sector, and I did not invent one. (ii) The witness values are float64 (16 digits): the ratio 0.5 is a coarse fact and is safe at that precision, but nothing finer should be read from it (precision rule). (iii) `conj:jet-tower-uniform-delta-max` is a conjecture; the bound holds, equality does not.
+
+So the "level-1 jet of the proton and neutron" is not computable from existing modules: it needs a definition of the sector jet functional (a new reading, owner call), not a run of the certified tower.
