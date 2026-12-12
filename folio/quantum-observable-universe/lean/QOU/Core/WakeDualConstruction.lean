@@ -77,6 +77,18 @@ theorem stationary_healing {ω v c ℓ k : R} (hc : c ≠ 0) (hk : k ≠ 0) (hω
   field_simp
   linear_combination h
 
+/-- Relational, finite version (filtration level `n`): on an eigenmode `Δ a = -λ a` of the finite
+graph Laplacian, the linearised hydrodynamic equation
+`ρ̈ = c² Δ ρ - (1/2) Δ² ρ` (Q taken as the relational `-Δa/a`, mobility and Q-weight both the
+single edge weight `κ`) gives `ω² = c² λ + λ² / 2`. No mass appears: the coefficient `1/2` is
+a pure number and `b` is absorbed into the spectrum `λ`. -/
+theorem relational_dispersion {ρ ω c l : R} (hρ : ρ ≠ 0)
+    (hdisp : -(ω ^ 2) * ρ = c ^ 2 * (-l * ρ) - (1 / 2) * (l ^ 2 * ρ)) :
+    ω ^ 2 = c ^ 2 * l + l ^ 2 / 2 := by
+  have h : ρ * (ω ^ 2 - (c ^ 2 * l + l ^ 2 / 2)) = 0 := by linear_combination -hdisp
+  have := (mul_eq_zero.mp h).resolve_left hρ
+  linear_combination this
+
 end Generic
 
 section Ordered
