@@ -1,7 +1,8 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:plancherel-term-7-formulation",
+export default conjecture({
+  label: "conj:plancherel-term-7-formulation",
+  tracking: ["qou-j4cz"],
   title:
     "Universal residue at curvature-rank $k \\geq 4$ (Molien-weighted log functional)",
   lean: {
@@ -10,8 +11,19 @@ export default proposition({
   },
   uses: [
     "prop:spectral-sequence-collapse",
+    "prop:molien-weight-probability",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Split per bean qou-j4cz: positivity and normalisation of the Molien weight are now prop:molien-weight-probability, proved in Lean (QOU.MassTheory.MolienWeightProbability; the Molien-weighted Phi_k is molienPhi there). The extraction claim stays a conjecture, stated with an unspecified constant alpha; the value m_e 8G is a proposed physical normalisation outside the formal statement.",
+    },
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Restated as a conjecture by the result-completeness drain (owner standing rule 2026-12-11, verbatim \"Yes, standing rule (Recommended)\", rule 1), tracked by qou-j4cz. No theorem states the claim: the Lean plancherel_term_7 is a def over abstract blocks with the dim_q^2/[n]! weight, not the Molien weight of the statement, and alpha = m_e 8G is a physical constant. The prf: block is kept as a sketch.",
+    },
     { kind: "note", date: "2026-12-03", body: "Moved from the prose by the old-language sweep (#11104): the functional was formerly defined against $\\dim_q^2 V_\\lambda/[n]_q!$ and now uses the Molien weight." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration plancherel_term_7 is a definition of the sum of curvature-rank log functionals over $k \\ge 4$; no property of the residue functional stated in the proposition is formalised." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): **One caution on citing the identity.** `molienSum_eq_qFactorial` is $" },

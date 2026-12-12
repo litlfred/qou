@@ -155,14 +155,16 @@ theorem split_zero_of_total {G : Type*} [AddCommGroup G] {E : Type*} [AddCommGro
     F (total (fun s => α s.1 + β s.2) nNu) - F (total (fun s => α s.1 + β s.2) pE) = 0 := by
   rw [total_separable, sub_self]
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
+
+local notation "ri" => Ring.inverse
 
 /-- Multiplicative (grouplike) weight of one strand: `g_type · k^{±1}`. -/
-def gw (gq gl k : R) : Ty × Fl → R
+noncomputable def gw (gq gl k : R) : Ty × Fl → R
   | (.quark, .u) => gq * k
-  | (.quark, .d) => gq * k⁻¹
+  | (.quark, .d) => gq * ri k
   | (.lepton, .u) => gl * k
-  | (.lepton, .d) => gl * k⁻¹
+  | (.lepton, .d) => gl * ri k
 
 /-- **The grouplike four-strand weight is equal on `n ⊗ ν` and `p ⊗ e⁻` for all dressings.** -/
 theorem grouplike_weight_eq (gq gl k : R) :
@@ -173,7 +175,7 @@ theorem grouplike_weight_eq (gq gl k : R) :
 /-! ## Part B: matrices -/
 
 /-- `K = diag(q, q⁻¹)`. -/
-def Kd (q : R) : Matrix (Fin 2) (Fin 2) R := !![q, 0; 0, q⁻¹]
+noncomputable def Kd (q : R) : Matrix (Fin 2) (Fin 2) R := !![q, 0; 0, ri q]
 /-- `E = e₀₁` (d → u). -/
 def Ed : Matrix (Fin 2) (Fin 2) R := !![0, 1; 0, 0]
 /-- `F = e₁₀` (u → d). -/
@@ -181,17 +183,21 @@ def Fd : Matrix (Fin 2) (Fin 2) R := !![0, 0; 1, 0]
 /-- `2T³ = diag(1, −1)`. -/
 def Hd : Matrix (Fin 2) (Fin 2) R := !![1, 0; 0, -1]
 
-theorem K_E (q : R) (hq : q ≠ 0) : Kd q * Ed = (q ^ 2) • (Ed * Kd q) := by
+theorem K_E (q : R) (hq : IsUnit q) : Kd q * Ed = (q ^ 2) • (Ed * Kd q) := by
+  have e := Ring.mul_inverse_cancel q hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    (simp [Kd, Ed, Matrix.mul_apply, Fin.sum_univ_two]; try field_simp)
+    simp [Kd, Ed, Matrix.mul_apply, Fin.sum_univ_two]
+  linear_combination (-q) * e
 
-theorem K_F (q : R) (hq : q ≠ 0) : Kd q * Fd = (q⁻¹ ^ 2) • (Fd * Kd q) := by
+theorem K_F (q : R) (hq : IsUnit q) : Kd q * Fd = (ri q ^ 2) • (Fd * Kd q) := by
+  have e := Ring.mul_inverse_cancel q hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    (simp [Kd, Fd, Matrix.mul_apply, Fin.sum_univ_two]; try field_simp)
+    simp [Kd, Fd, Matrix.mul_apply, Fin.sum_univ_two]
+  · linear_combination (-Ring.inverse q) * e
 
 /-- **The charged-current exchange commutes with the hypercharge-dressed grading**, for all
 `g_q, g_ℓ`. -/
-theorem EF_commutes_dressed (q gq gl : R) (hq : q ≠ 0) :
+theorem EF_commutes_dressed (q gq gl : R) (hq : IsUnit q) :
     kroneckerMap (· * ·) (gq • Kd q) (gl • Kd q) * kroneckerMap (· * ·) Ed Fd =
       kroneckerMap (· * ·) Ed Fd * kroneckerMap (· * ·) (gq • Kd q) (gl • Kd q) := by
   rw [Matrix.smul_kronecker, Matrix.kronecker_smul, smul_smul, Matrix.smul_mul,
@@ -199,8 +205,10 @@ theorem EF_commutes_dressed (q gq gl : R) (hq : q ≠ 0) :
     K_E q hq, K_F q hq, Matrix.smul_kronecker, Matrix.kronecker_smul, smul_smul,
     Matrix.mul_kronecker_mul]
   rw [smul_smul]
-  congr 1
-  field_simp
+  have e := Ring.mul_inverse_cancel q hq
+  have : gq * gl * q ^ 2 * ri q ^ 2 = gq * gl := by
+    linear_combination gq * gl * (q * ri q + 1) * e
+  rw [this]
 
 /-- The cleared Gell-Mann–Nishijima charge `2Q = 2T³ + Y` on a strand of hypercharge `y`. -/
 def twoQ (y : R) : Matrix (Fin 2) (Fin 2) R := !![1 + y, 0; 0, -1 + y]
@@ -219,12 +227,12 @@ theorem EF_commutes_charge (yq yl : R) :
   all_goals ring
 
 /-- Jimbo `Ř` on `V ⊗ V`, basis `uu, ud, du, dd` (as in #8638 / #8673). -/
-def Rc (q : R) : Matrix (Fin 4) (Fin 4) R :=
-  !![q, 0, 0, 0; 0, 0, 1, 0; 0, 1, q - q⁻¹, 0; 0, 0, 0, q]
+noncomputable def Rc (q : R) : Matrix (Fin 4) (Fin 4) R :=
+  !![q, 0, 0, 0; 0, 0, 1, 0; 0, 1, q - ri q, 0; 0, 0, 0, q]
 
 /-- Dressed grading `(g₁ K) ⊗ (g₂ K)` in the basis `uu, ud, du, dd`. -/
-def Kdr (q g₁ g₂ : R) : Matrix (Fin 4) (Fin 4) R :=
-  (g₁ * g₂) • diagonal ![q ^ 2, 1, 1, q⁻¹ ^ 2]
+noncomputable def Kdr (q g₁ g₂ : R) : Matrix (Fin 4) (Fin 4) R :=
+  (g₁ * g₂) • diagonal ![q ^ 2, 1, 1, ri q ^ 2]
 
 /-- **The strand-tracked crossing intertwines the dressed gradings with the labels swapped.** -/
 theorem Rc_intertwines_dressed (q gq gl : R) :
@@ -234,7 +242,8 @@ theorem Rc_intertwines_dressed (q gq gl : R) :
 
 /-- **Weight transport.** If `X` commutes with a grading `D` and `D v = a v`, then
 `D (X v) = a (X v)`; if moreover `X v ≠ 0` and `D (X v) = b (X v)`, then `a = b`. -/
-theorem weight_transport {M : Type*} [AddCommGroup M] [Module R M] (D X : M →ₗ[R] M)
+theorem weight_transport {M : Type*} [AddCommGroup M] [Module R M] [NoZeroSMulDivisors R M]
+    (D X : M →ₗ[R] M)
     (hDX : D ∘ₗ X = X ∘ₗ D) (v : M) (a b : R) (hv : D v = a • v)
     (hXv : D (X v) = b • X v) (hne : X v ≠ 0) : a = b := by
   have h1 : D (X v) = a • X v := by
@@ -250,37 +259,36 @@ theorem weight_transport {M : Type*} [AddCommGroup M] [Module R M] (D X : M →�
 
 /-- **A scalar per-strand dressing cancels in the normalised trace.** -/
 theorem normalised_trace_dressing_cancels {n : Type*} [Fintype n] [DecidableEq n]
-    (K X : Matrix n n R) (g : R) (hg : g ≠ 0) :
-    trace (g • K * X) / trace (g • K) = trace (K * X) / trace K := by
-  rw [Matrix.smul_mul, Matrix.trace_smul, Matrix.trace_smul, smul_eq_mul, smul_eq_mul]
-  by_cases hK : trace K = 0
-  · simp [hK]
-  · field_simp
+    (K X : Matrix n n R) (g : R) (hg : IsUnit g) :
+    trace (g • K * X) * ri (trace (g • K)) = trace (K * X) * ri (trace K) := by
+  rw [Matrix.smul_mul, Matrix.trace_smul, Matrix.trace_smul, smul_eq_mul, smul_eq_mul,
+    Ring.mul_inverse_rev]
+  linear_combination trace (K * X) * ri (trace K) * Ring.mul_inverse_cancel g hg
 
 /-! ## Part D: the per-strand unnormalised additive energy (a new premise) -/
 
 /-- `K`-eigenvalue of a flavour: `κ(u) = q`, `κ(d) = q⁻¹`. -/
-def kappa (q : R) : Fl → R
+noncomputable def kappa (q : R) : Fl → R
   | .u => q
-  | .d => q⁻¹
+  | .d => ri q
 
 /-- Per-strand energy `g_type · κ(flavour)`. -/
-def eps (q gq gl : R) : Ty × Fl → R
+noncomputable def eps (q gq gl : R) : Ty × Fl → R
   | (.quark, f) => gq * kappa q f
   | (.lepton, f) => gl * kappa q f
 
 /-- Released energy `E(n ⊗ ν) − E(p ⊗ e⁻)` of the additive per-strand energy. -/
-def split (q gq gl : R) : R := total (eps q gq gl) nNu - total (eps q gq gl) pE
+noncomputable def split (q gq gl : R) : R := total (eps q gq gl) nNu - total (eps q gq gl) pE
 
 /-- **`split = (g_ℓ − g_q)(q − q⁻¹)`.** -/
-theorem split_eq (q gq gl : R) : split q gq gl = (gl - gq) * (q - q⁻¹) := by
+theorem split_eq (q gq gl : R) : split q gq gl = (gl - gq) * (q - ri q) := by
   unfold split
   rw [total_nNu, total_pE]
   simp only [eps, kappa]
   ring
 
 /-- **Zero iff quark and lepton strands carry the same dressing.** -/
-theorem split_eq_zero_iff (q gq gl : R) (hh : q - q⁻¹ ≠ 0) :
+theorem split_eq_zero_iff [NoZeroDivisors R] (q gq gl : R) (hh : q - ri q ≠ 0) :
     split q gq gl = 0 ↔ gl = gq := by
   rw [split_eq]
   constructor
@@ -291,19 +299,19 @@ theorem split_eq_zero_iff (q gq gl : R) (hh : q - q⁻¹ ≠ 0) :
   · intro h; rw [h, sub_self, zero_mul]
 
 /-- With `g_q = s = q^{c/3}` and `g_ℓ = s⁻³ = q^{−c}` (hypercharges `1/3` and `−1`). -/
-theorem split_hyper_eq (q s : R) : split q s (s⁻¹ ^ 3) = (s⁻¹ ^ 3 - s) * (q - q⁻¹) :=
+theorem split_hyper_eq (q s : R) : split q s (ri s ^ 3) = (ri s ^ 3 - s) * (q - ri q) :=
   split_eq q s _
 
 /-- At `q = 1` the split vanishes for every dressing. -/
 theorem split_at_one (gq gl : R) : split 1 gq gl = 0 := by
-  rw [split_eq]; simp
+  rw [split_eq]; simp [Ring.inverse_one]
 
 /-- **On an ordered field, with `s > 0` and `q − q⁻¹ ≠ 0`, the hypercharge split is zero iff
 `s = 1`, i.e. iff `c = 0`.** -/
 theorem split_hyper_eq_zero_iff {L : Type*} [Field L] [LinearOrder L] [IsStrictOrderedRing L]
     (q s : L) (hs : 0 < s) (hh : q - q⁻¹ ≠ 0) :
     split q s (s⁻¹ ^ 3) = 0 ↔ s = 1 := by
-  rw [split_eq_zero_iff q s _ hh]
+  rw [split_eq_zero_iff q s _ (by rwa [Ring.inverse_eq_inv'])]
   constructor
   · intro h
     have h4 : s ^ 4 = 1 := by

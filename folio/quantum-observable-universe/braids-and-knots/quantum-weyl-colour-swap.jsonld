@@ -12,13 +12,10 @@
   ],
   "label": "prop:quantum-weyl-colour-swap",
   "kind": "proposition",
-  "title": "The quantum Weyl colour swap commutes with the braiding and fixes the colour singlet",
+  "title": "An explicit colour swap that commutes with the braiding and fixes the colour singlet",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-colour-braid-commuting-singlet",
     "papers/quantum-observable-universe/blocks/prop-colour-relabel-singlet"
-  ],
-  "cites": [
-    "references/lusztig1993"
   ],
   "tags": [
     "colour",

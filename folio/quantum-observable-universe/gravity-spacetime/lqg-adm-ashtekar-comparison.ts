@@ -20,7 +20,7 @@ export default remark({
     "def:categorical-dirac-operator",
     "rem:rieffel-metric-quotient-faithfulness",
     "def:categorical-instanton",
-    "prop:reeb-u1-chart-swap",
+    "conj:reeb-u1-chart-swap",
     "def:contact-affine-chart",
     "conj:categorical-reeb-exists",
     "ex:categorical-reeb-brings",

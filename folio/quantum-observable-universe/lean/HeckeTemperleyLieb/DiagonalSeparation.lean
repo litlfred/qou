@@ -21,8 +21,10 @@ the subalgebra it generates cannot contain either matrix unit.  Separation is ex
 ingredient, and it is what `SeminormalSimpleSpectrum.seminormalRep_qJM_spectrum_injective`
 supplies for the `q`-Jucys–Murphy family.
 
-Stated over a `Field R` because the normalisation divides by `d i v − d j v`; the index type is a
-`Fintype` with `DecidableEq`, and the family index `V` need only be nonempty.
+Stated over a commutative ring `R`: the normalisation divides by `d i v − d j v`, so separation is
+asked as a unit difference (`single_self_mem_of_separating_of_isUnit`); over a field that is
+`d i v ≠ d j v` (`single_self_mem_of_separating`).  The index type is a `Fintype` with
+`DecidableEq`, and the family index `V` need only be nonempty.
 
 LaTeX label: `lem:separating-diagonals-generate-units`
 -/
@@ -30,19 +32,19 @@ LaTeX label: `lem:separating-diagonals-generate-units`
 namespace QOU.SchurWeyl
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 variable {V : Type*} [Nonempty V]
 
 /-- **Separating diagonals generate the diagonal matrix units.**  If `A` contains
 `diagonal (d · v)` for every `v`, and the tuples `d i ·` separate the indices, then
 `single i i 1 ∈ A` for every `i`. -/
-theorem single_self_mem_of_separating (A : Subalgebra R (Matrix ι ι R)) (d : ι → V → R)
-    (hmem : ∀ v : V, Matrix.diagonal (fun i => d i v) ∈ A)
-    (hsep : ∀ i j : ι, i ≠ j → ∃ v : V, d i v ≠ d j v) (i : ι) :
+theorem single_self_mem_of_separating_of_isUnit (A : Subalgebra R (Matrix ι ι R))
+    (d : ι → V → R) (hmem : ∀ v : V, Matrix.diagonal (fun i => d i v) ∈ A)
+    (hsep : ∀ i j : ι, i ≠ j → ∃ v : V, IsUnit (d i v - d j v)) (i : ι) :
     Matrix.single i i (1 : R) ∈ A := by
   classical
   -- a separating index for every `j`, total (arbitrary and unused at `j = i`)
-  have htot : ∀ j : ι, ∃ v : V, j ≠ i → d i v ≠ d j v := by
+  have htot : ∀ j : ι, ∃ v : V, j ≠ i → IsUnit (d i v - d j v) := by
     intro j
     by_cases h : j = i
     · exact ⟨Classical.arbitrary V, fun hne => absurd h hne⟩
@@ -50,7 +52,8 @@ theorem single_self_mem_of_separating (A : Subalgebra R (Matrix ι ι R)) (d : �
       exact ⟨v, fun _ => hv⟩
   choose w hw using htot
   -- the normalised difference indexed by `j`; at `U = i` it is `1`, at `U = j` it is `0`
-  set g : ι → ι → R := fun j U => (d i (w j) - d j (w j))⁻¹ * (d U (w j) - d j (w j)) with hg
+  set g : ι → ι → R := fun j U => Ring.inverse (d i (w j) - d j (w j)) * (d U (w j) - d j (w j))
+    with hg
   have hfactor_mem : ∀ j : ι, Matrix.diagonal (fun U => g j U) ∈ A := by
     intro j
     have hconst : Matrix.diagonal (fun _ : ι => d j (w j))
@@ -59,7 +62,7 @@ theorem single_self_mem_of_separating (A : Subalgebra R (Matrix ι ι R)) (d : �
       by_cases h : U = W <;>
         simp [Matrix.smul_apply, h]
     have hrw : Matrix.diagonal (fun U => g j U)
-        = (d i (w j) - d j (w j))⁻¹ •
+        = Ring.inverse (d i (w j) - d j (w j)) •
             (Matrix.diagonal (fun U => d U (w j)) - Matrix.diagonal (fun _ : ι => d j (w j))) := by
       ext U W
       by_cases h : U = W <;>
@@ -91,15 +94,14 @@ theorem single_self_mem_of_separating (A : Subalgebra R (Matrix ι ι R)) (d : �
     rw [Finset.prod_apply]
     refine Finset.prod_eq_one (fun j hj => ?_)
     have hji : j ≠ i := (Finset.mem_erase.mp hj).1
-    have hne : d i (w j) - d j (w j) ≠ 0 := sub_ne_zero_of_ne (hw j hji)
-    show (d i (w j) - d j (w j))⁻¹ * (d i (w j) - d j (w j)) = 1
-    exact inv_mul_cancel₀ hne
+    show Ring.inverse (d i (w j) - d j (w j)) * (d i (w j) - d j (w j)) = 1
+    exact Ring.inverse_mul_cancel _ (hw j hji)
   -- value at any `U ≠ i`: the factor indexed by `j = U` vanishes there
   have hPU : ∀ U : ι, U ≠ i → (∏ j ∈ Finset.univ.erase i, (fun U => g j U)) U = 0 := by
     intro U hU
     rw [Finset.prod_apply]
     refine Finset.prod_eq_zero (Finset.mem_erase.mpr ⟨hU, Finset.mem_univ U⟩) ?_
-    show (d i (w U) - d U (w U))⁻¹ * (d U (w U) - d U (w U)) = 0
+    show Ring.inverse (d i (w U) - d U (w U)) * (d U (w U) - d U (w U)) = 0
     rw [sub_self, mul_zero]
   have hPeq : P = Matrix.single i i (1 : R) := by
     ext U W
@@ -131,5 +133,14 @@ theorem eq_top_of_single_mem (A : Subalgebra R (Matrix ι ι R))
     rw [Matrix.smul_single, smul_eq_mul, mul_one]
   rw [this]
   exact Subalgebra.smul_mem _ (h i j) _
+
+/-- Field form of `single_self_mem_of_separating_of_isUnit`: over a field, separation is
+`d i v ≠ d j v`. -/
+theorem single_self_mem_of_separating {K : Type*} [Field K] (A : Subalgebra K (Matrix ι ι K))
+    (d : ι → V → K) (hmem : ∀ v : V, Matrix.diagonal (fun i => d i v) ∈ A)
+    (hsep : ∀ i j : ι, i ≠ j → ∃ v : V, d i v ≠ d j v) (i : ι) :
+    Matrix.single i i (1 : K) ∈ A :=
+  single_self_mem_of_separating_of_isUnit A d hmem (fun i j hij =>
+    (hsep i j hij).imp fun _ h => (sub_ne_zero.mpr h).isUnit) i
 
 end QOU.SchurWeyl

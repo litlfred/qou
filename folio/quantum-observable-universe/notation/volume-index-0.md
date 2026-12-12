@@ -7,8 +7,8 @@ This volume covers [Introduction](#chap:introduction), [Author's Note](#chap:aut
 
 | Definition | Title | Chapter | Lean |
 |------------|-------|---------|------|
-| [def:q-beta-bar-even-kernel-typeclass](#def:q-beta-bar-even-kernel-typeclass) | $\mathfrak{Q}_\beta$ formalize-first unified typeclass — bundling three §4 gates (radius-of-convergence, $q=1$ shadow, direction sanity) into one parametric Lean typeclass so any future kernel candidate $F(q)$ becomes a single class-instance attempt | Formal Verification Architecture, MathlibExt, and Reservoir Libraries | [`QOU.QBeta.BarEvenKernelTypeclass.BarEvenKernel`](https://litlfred.github.io/qou/en/lean/qou/#/m/AppendixFormalisationNotes.QBetaBarEvenKernelTypeclass/QOU.QBeta.BarEvenKernelTypeclass.BarEvenKernel) |
-| [def:mass-side-kernel-formalize-first-gates](#def:mass-side-kernel-formalize-first-gates) | Mass-side $\S 4$ formalize-first gates as parametric Lean classes — anchor-stability, $q=1$ shadow, and direction sanity for linking-weight candidates $w(q)$ | Formal Verification Architecture, MathlibExt, and Reservoir Libraries | [`QOU.Mass.MassSideKernelFormalize.MassSideKernel`](https://litlfred.github.io/qou/en/lean/qou/#/m/AppendixFormalisationNotes.MassSideKernelFormalizeFirstGates/QOU.Mass.MassSideKernelFormalize.MassSideKernel) |
+| [def:q-beta-bar-even-kernel-typeclass](#def:q-beta-bar-even-kernel-typeclass) | $\mathfrak{Q}_\beta$ formalize-first unified typeclass — bundling three §4 gates (radius-of-convergence, $q=1$ shadow, direction sanity) into one parametric Lean typeclass so any future kernel candidate $F(q)$ becomes a single class-instance attempt | Formal Verification Architecture, MathlibExt, and Reservoir Libraries | `QOU.QBeta.BarEvenKernelTypeclass.BarEvenKernel` |
+| [def:mass-side-kernel-formalize-first-gates](#def:mass-side-kernel-formalize-first-gates) | Mass-side $\S 4$ formalize-first gates as parametric Lean classes — anchor-stability, $q=1$ shadow, and direction sanity for linking-weight candidates $w(q)$ | Formal Verification Architecture, MathlibExt, and Reservoir Libraries | `QOU.Mass.MassSideKernelFormalize.MassSideKernel` |
 
 #### Notation
 

@@ -7,6 +7,8 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.LinearCombination
+import BraidKnotOctonion.lagrange_resolvent_transform
 
 
 /-!
@@ -103,5 +105,118 @@ theorem lagrange_resolvent_diagonal_action
   norm_num
   -- Case-split on k ∈ {0,1,2,3,4}, reduce ζ powers mod 5, close by ring
   fin_cases k <;> ring_nf <;> simp <;> ring
+
+/-! ## The Bring-surface case over a commutative ring
+
+The declarations above work over `ℂ` with the explicit root `e^(2πi/5)`.  The
+statement's `n = 5` content is ring-level: it needs only a root `z` of the
+cyclotomic polynomial `1 + z + z² + z³ + z⁴` (any primitive fifth root of unity)
+and `2, 3, 5` invertible.  The resolvents are the library transform
+`lagrangeResolventTransform 5 s z` with an invertible normalisation `s` (the
+statement's `s = 1/√5`).  Two power-sum identities, each an ideal-membership
+certificate in `(Φ₅(z))`, carry everything:
+
+* `5 p₂ = W₀² + 2 (W₁W₄ + W₂W₃)`;
+* `25 p₃ = W₀³ + 6 W₀ (W₁W₄ + W₂W₃) + 3 (W₁²W₃ + W₂²W₁ + W₄²W₂ + W₃²W₄)`,
+
+for the unnormalised resolvents `W_k = Σ_j z^(kj) x_j`, while `W₀ = p₁`. -/
+
+section BringRing
+
+variable {R : Type*} [CommRing R]
+
+/-- The unnormalised resolvents, written out. -/
+theorem bring_resolvent_explicit (z : R) (x : Fin 5 → R) :
+    lagrangeResolventTransform 5 1 z x 0 = x 0 + x 1 + x 2 + x 3 + x 4 ∧
+    lagrangeResolventTransform 5 1 z x 1 = x 0 + z * x 1 + z ^ 2 * x 2 + z ^ 3 * x 3 + z ^ 4 * x 4 ∧
+    lagrangeResolventTransform 5 1 z x 2
+      = x 0 + z ^ 2 * x 1 + z ^ 4 * x 2 + z ^ 6 * x 3 + z ^ 8 * x 4 ∧
+    lagrangeResolventTransform 5 1 z x 3
+      = x 0 + z ^ 3 * x 1 + z ^ 6 * x 2 + z ^ 9 * x 3 + z ^ 12 * x 4 ∧
+    lagrangeResolventTransform 5 1 z x 4
+      = x 0 + z ^ 4 * x 1 + z ^ 8 * x 2 + z ^ 12 * x 3 + z ^ 16 * x 4 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;>
+    simp [lagrangeResolventTransform, Fin.sum_univ_five]
+
+/-- **Power sums in resolvent coordinates** (unnormalised, `s = 1`). -/
+theorem bring_power_sums_resolvent (z : R) (hz : 1 + z + z ^ 2 + z ^ 3 + z ^ 4 = 0)
+    (x : Fin 5 → R) :
+    let W := lagrangeResolventTransform 5 1 z x
+    W 0 = ∑ j, x j ∧
+    5 * ∑ j, x j ^ 2 = W 0 ^ 2 + 2 * (W 1 * W 4 + W 2 * W 3) ∧
+    25 * ∑ j, x j ^ 3 = W 0 ^ 3 + 6 * W 0 * (W 1 * W 4 + W 2 * W 3)
+      + 3 * (W 1 ^ 2 * W 3 + W 2 ^ 2 * W 1 + W 4 ^ 2 * W 2 + W 3 ^ 2 * W 4) := by
+  intro W
+  obtain ⟨h0, h1, h2, h3, h4⟩ := bring_resolvent_explicit z x
+  refine ⟨?_, ?_, ?_⟩
+  · simp only [W, Fin.sum_univ_five, h0]
+  · simp only [W, Fin.sum_univ_five, h0, h1, h2, h3, h4]
+    linear_combination (-(2*x 0*x 1 + 2*x 0*x 2*z^2 + 2*x 0*x 2 + 2*x 0*x 3 + 2*x 0*x 4 - 4*x 1^2 + 2*x 1*x 2 + 2*x 1*x 3 + 2*x 1*x 4 - 4*x 2^2 + 2*x 2*x 3 + 2*x 2*x 4*z^14 + 2*x 2*x 4 - 4*x 3^2 + 2*x 3*x 4 + 4*x 4^2*z^16 - 4*x 4^2 + z^15*(2*x 3*x 4 - 4*x 4^2) + z^13*(2*x 1*x 4 - 2*x 2*x 4) + z^12*(2*x 0*x 4 - 2*x 1*x 4 + 2*x 2*x 4) + z^11*(-2*x 0*x 4 - 2*x 2*x 4 + 4*x 3^2 - 2*x 3*x 4 + 4*x 4^2) + z^10*(2*x 1*x 4 + 2*x 2*x 3 + 2*x 2*x 4 - 4*x 3^2 + 2*x 3*x 4 - 4*x 4^2) + z^9*(2*x 1*x 3 - 2*x 1*x 4) + z^8*(2*x 0*x 3 + 2*x 0*x 4 - 2*x 1*x 3 + 2*x 1*x 4) + z^7*(-2*x 0*x 3 + 2*x 1*x 3) + z^6*(-2*x 0*x 4 - 2*x 1*x 3 - 2*x 1*x 4 + 4*x 2^2 - 2*x 2*x 3 - 2*x 2*x 4 + 4*x 3^2 - 2*x 3*x 4 + 4*x 4^2) + z^5*(2*x 0*x 3 + 2*x 1*x 2 + 2*x 1*x 3 + 2*x 1*x 4 - 4*x 2^2 + 2*x 2*x 3 + 2*x 2*x 4 - 4*x 3^2 + 2*x 3*x 4 - 4*x 4^2) + z^4*(2*x 0*x 2 - 2*x 0*x 3 + 2*x 0*x 4) + z^3*(-2*x 0*x 2 + 2*x 0*x 3) + z*(-2*x 0*x 2 - 2*x 0*x 3 - 2*x 0*x 4 + 4*x 1^2 - 2*x 1*x 2 - 2*x 1*x 3 - 2*x 1*x 4 + 4*x 2^2 - 2*x 2*x 3 - 2*x 2*x 4 + 4*x 3^2 - 2*x 3*x 4 + 4*x 4^2))) * hz
+  · simp only [W, Fin.sum_univ_five, h0, h1, h2, h3, h4]
+    linear_combination (-(15*x 0^2*x 1 + 15*x 0^2*x 2 + 15*x 0^2*x 3 + 15*x 0^2*x 4 + 3*x 0*x 1^2 + 6*x 0*x 1*x 2 + 6*x 0*x 1*x 3 + 6*x 0*x 1*x 4 + 3*x 0*x 2^2 + 6*x 0*x 2*x 3 + 6*x 0*x 2*x 4 + 3*x 0*x 3^2 + 6*x 0*x 3*x 4 + 3*x 0*x 4^2 - 24*x 1^3 + 3*x 1^2*x 2 + 3*x 1^2*x 3 + 3*x 1^2*x 4 + 3*x 1*x 2^2 + 6*x 1*x 2*x 3 + 6*x 1*x 2*x 4 + 3*x 1*x 3^2 + 6*x 1*x 3*x 4 + 3*x 1*x 4^2 - 24*x 2^3 + 3*x 2^2*x 3 + 3*x 2^2*x 4 + 3*x 2*x 3^2 + 6*x 2*x 3*x 4 + 3*x 2*x 4^2 - 24*x 3^3 + 3*x 3^2*x 4 + 3*x 3*x 4^2*z^34 + 3*x 3*x 4^2*z^33 + 3*x 3*x 4^2 + 6*x 4^3*z^36 - 6*x 4^3*z^35 - 24*x 4^3 + z^32*(3*x 2*x 4^2 + 3*x 3*x 4^2) + z^31*(-3*x 2*x 4^2 - 9*x 3*x 4^2 + 6*x 4^3) + z^30*(3*x 1*x 4^2 + 6*x 2*x 4^2 + 9*x 3^2*x 4 - 6*x 4^3) + z^29*(-3*x 1*x 4^2 - 6*x 2*x 4^2 - 3*x 3^2*x 4 + 3*x 3*x 4^2) + z^28*(3*x 0*x 4^2 + 6*x 2*x 3*x 4 + 9*x 2*x 4^2 - 3*x 3^2*x 4 + 3*x 3*x 4^2) + z^27*(-3*x 0*x 4^2 + 6*x 1*x 4^2 - 6*x 2*x 4^2 - 3*x 3^2*x 4 + 3*x 3*x 4^2) + z^26*(6*x 1*x 3*x 4 - 6*x 1*x 4^2 + 6*x 2*x 3*x 4 - 3*x 2*x 4^2 + 6*x 3^3 - 9*x 3*x 4^2 + 6*x 4^3) + z^25*(-6*x 1*x 3*x 4 + 3*x 1*x 4^2 - 6*x 2*x 3*x 4 + 6*x 2*x 4^2 - 6*x 3^3 + 9*x 3^2*x 4 - 6*x 4^3) + z^24*(6*x 0*x 3*x 4 + 6*x 0*x 4^2 + 6*x 1*x 3*x 4 + 6*x 1*x 4^2 + 9*x 2^2*x 4 + 3*x 2*x 3^2 - 6*x 2*x 4^2 - 3*x 3^2*x 4 + 3*x 3*x 4^2) + z^23*(-6*x 0*x 3*x 4 - 3*x 0*x 4^2 - 9*x 1*x 4^2 - 9*x 2^2*x 4 + 3*x 2*x 3^2 + 9*x 2*x 4^2 - 3*x 3^2*x 4 + 3*x 3*x 4^2) + z^22*(-3*x 0*x 4^2 + 6*x 1*x 2*x 4 + 3*x 1*x 3^2 + 6*x 1*x 4^2 + 6*x 2^2*x 4 + 3*x 2*x 3^2 - 6*x 2*x 4^2 - 3*x 3^2*x 4 + 3*x 3*x 4^2) + z^21*(6*x 0*x 3*x 4 - 3*x 1*x 3^2 + 6*x 1*x 3*x 4 - 6*x 1*x 4^2 - 6*x 2^2*x 4 - 9*x 2*x 3^2 + 6*x 2*x 3*x 4 - 3*x 2*x 4^2 + 6*x 3^3 - 9*x 3*x 4^2 + 6*x 4^3) + z^20*(6*x 0*x 2*x 4 + 3*x 0*x 3^2 + 9*x 0*x 4^2 + 6*x 1*x 3^2 - 6*x 1*x 3*x 4 + 3*x 1*x 4^2 + 9*x 2^2*x 3 + 3*x 2^2*x 4 - 6*x 2*x 3*x 4 + 6*x 2*x 4^2 - 6*x 3^3 + 9*x 3^2*x 4 - 6*x 4^3) + z^19*(-6*x 0*x 2*x 4 - 3*x 0*x 3^2 - 3*x 0*x 4^2 - 6*x 1*x 3^2 + 6*x 1*x 4^2 - 3*x 2^2*x 3 + 6*x 2^2*x 4 + 3*x 2*x 3^2 - 6*x 2*x 4^2 - 3*x 3^2*x 4 + 3*x 3*x 4^2) + z^18*(6*x 0*x 2*x 4 - 3*x 0*x 4^2 + 9*x 1^2*x 4 + 6*x 1*x 2*x 3 + 9*x 1*x 3^2 - 9*x 1*x 4^2 - 3*x 2^2*x 3 - 9*x 2^2*x 4 + 3*x 2*x 3^2 + 9*x 2*x 4^2 - 3*x 3^2*x 4 + 3*x 3*x 4^2) + z^17*(-6*x 0*x 2*x 4 + 6*x 0*x 3^2 - 3*x 0*x 4^2 - 9*x 1^2*x 4 - 6*x 1*x 3^2 + 6*x 1*x 4^2 - 3*x 2^2*x 3 + 6*x 2^2*x 4 + 3*x 2*x 3^2 - 6*x 2*x 4^2 - 3*x 3^2*x 4 + 3*x 3*x 4^2) + z^16*(6*x 0*x 1*x 4 + 6*x 0*x 2*x 3 + 12*x 0*x 2*x 4 - 6*x 0*x 3^2 + 6*x 0*x 3*x 4 + 12*x 0*x 4^2 + 6*x 1*x 2*x 3 + 6*x 1*x 2*x 4 - 3*x 1*x 3^2 + 6*x 1*x 3*x 4 + 6*x 1*x 4^2 + 6*x 2^3 - 6*x 2^2*x 4 - 9*x 2*x 3^2 + 6*x 2*x 3*x 4 + 9*x 2*x 4^2 + 6*x 3^3 + 3*x 3*x 4^2 + 24*x 4^3) + z^15*(-6*x 0*x 2*x 3 - 6*x 0*x 2*x 4 + 3*x 0*x 3^2 - 3*x 0*x 4^2 + 6*x 1^2*x 4 - 6*x 1*x 2*x 3 - 6*x 1*x 2*x 4 + 6*x 1*x 3^2 - 9*x 1*x 4^2 - 6*x 2^3 + 9*x 2^2*x 3 + 3*x 2^2*x 4 - 6*x 2*x 4^2 - 6*x 3^3 + 15*x 3^2*x 4 + 3*x 3*x 4^2 - 24*x 4^3) + z^14*(6*x 0*x 2*x 3 + 6*x 0*x 2*x 4 + 6*x 0*x 3^2 - 3*x 0*x 4^2 + 9*x 1^2*x 3 - 6*x 1^2*x 4 + 3*x 1*x 2^2 + 6*x 1*x 2*x 4 - 6*x 1*x 3^2 + 6*x 1*x 4^2 - 3*x 2^2*x 3 + 12*x 2^2*x 4 + 3*x 2*x 3^2 + 6*x 2*x 3*x 4 + 9*x 2*x 4^2) + z^13*(-6*x 0*x 2*x 4 - 9*x 0*x 3^2 - 3*x 0*x 4^2 - 9*x 1^2*x 3 + 15*x 1^2*x 4 + 3*x 1*x 2^2 + 9*x 1*x 3^2 + 6*x 1*x 3*x 4 + 6*x 1*x 4^2 - 3*x 2^2*x 3 - 15*x 2^2*x 4 + 3*x 2*x 3^2 - 6*x 2*x 4^2) + z^12*(15*x 0^2*x 4 + 6*x 0*x 1*x 3 + 6*x 0*x 1*x 4 + 3*x 0*x 2^2 + 12*x 0*x 2*x 4 + 6*x 0*x 3^2 + 6*x 0*x 3*x 4 + 12*x 0*x 4^2 + 6*x 1^2*x 3 - 12*x 1^2*x 4 + 3*x 1*x 2^2 - 6*x 1*x 3^2 - 9*x 1*x 4^2 - 3*x 2^2*x 3 + 15*x 2^2*x 4 + 3*x 2*x 3^2 + 6*x 2*x 3*x 4 + 6*x 2*x 4^2) + z^11*(-15*x 0^2*x 4 - 3*x 0*x 2^2 + 6*x 0*x 2*x 3 - 6*x 0*x 2*x 4 + 6*x 0*x 3^2 - 3*x 0*x 4^2 - 6*x 1^2*x 3 - 3*x 1^2*x 4 - 9*x 1*x 2^2 + 6*x 1*x 2*x 3 + 6*x 1*x 2*x 4 + 9*x 1*x 3^2 + 6*x 1*x 4^2 + 6*x 2^3 - 15*x 2^2*x 4 + 3*x 2*x 3^2 - 3*x 2*x 4^2 + 24*x 3^3 - 3*x 3^2*x 4 - 3*x 3*x 4^2 + 24*x 4^3) + z^10*(6*x 0*x 2^2 + 6*x 0*x 2*x 4 - 9*x 0*x 3^2 - 3*x 0*x 4^2 + 9*x 1^2*x 2 + 3*x 1^2*x 3 + 15*x 1^2*x 4 - 6*x 1*x 3^2 + 6*x 1*x 3*x 4 + 3*x 1*x 4^2 - 6*x 2^3 + 15*x 2^2*x 3 + 15*x 2^2*x 4 + 3*x 2*x 3^2 + 6*x 2*x 3*x 4 + 3*x 2*x 4^2 - 24*x 3^3 + 3*x 3^2*x 4 + 3*x 3*x 4^2 - 24*x 4^3) + z^9*(6*x 0*x 1*x 3 - 6*x 0*x 2^2 - 6*x 0*x 2*x 4 + 6*x 0*x 3^2 - 3*x 0*x 4^2 - 3*x 1^2*x 2 + 12*x 1^2*x 3 - 15*x 1^2*x 4 + 3*x 1*x 2^2 + 6*x 1*x 2*x 3 + 9*x 1*x 3^2 - 6*x 1*x 4^2) + z^8*(15*x 0^2*x 3 + 15*x 0^2*x 4 + 6*x 0*x 1*x 2 + 6*x 0*x 1*x 4 + 9*x 0*x 2^2 + 6*x 0*x 2*x 3 + 12*x 0*x 2*x 4 + 6*x 0*x 3^2 + 6*x 0*x 3*x 4 + 9*x 0*x 4^2 - 3*x 1^2*x 2 - 15*x 1^2*x 3 + 15*x 1^2*x 4 + 3*x 1*x 2^2 + 6*x 1*x 2*x 4 - 6*x 1*x 3^2 + 6*x 1*x 4^2) + z^7*(-15*x 0^2*x 3 - 6*x 0*x 2^2 - 6*x 0*x 2*x 4 - 9*x 0*x 3^2 - 3*x 1^2*x 2 + 15*x 1^2*x 3 + 3*x 1*x 2^2 + 6*x 1*x 2*x 3 + 6*x 1*x 3^2 + 6*x 1*x 3*x 4) + z^6*(-15*x 0^2*x 4 + 6*x 0*x 1*x 2 + 6*x 0*x 1*x 3 + 9*x 0*x 2^2 + 6*x 0*x 2*x 4 + 6*x 0*x 3^2 - 3*x 0*x 4^2 + 6*x 1^3 - 15*x 1^2*x 3 - 15*x 1^2*x 4 + 3*x 1*x 2^2 - 3*x 1*x 3^2 - 6*x 1*x 3*x 4 - 3*x 1*x 4^2 + 24*x 2^3 - 3*x 2^2*x 3 - 3*x 2^2*x 4 - 3*x 2*x 3^2 - 6*x 2*x 3*x 4 - 3*x 2*x 4^2 + 24*x 3^3 - 3*x 3^2*x 4 - 3*x 3*x 4^2 + 24*x 4^3) + z^5*(15*x 0^2*x 3 - 6*x 0*x 2^2 + 6*x 0*x 2*x 3 - 6*x 0*x 2*x 4 + 3*x 0*x 3^2 - 3*x 0*x 4^2 - 6*x 1^3 + 15*x 1^2*x 2 + 15*x 1^2*x 3 + 15*x 1^2*x 4 + 3*x 1*x 2^2 + 6*x 1*x 2*x 3 + 6*x 1*x 2*x 4 + 3*x 1*x 3^2 + 6*x 1*x 3*x 4 + 3*x 1*x 4^2 - 24*x 2^3 + 3*x 2^2*x 3 + 3*x 2^2*x 4 + 3*x 2*x 3^2 + 6*x 2*x 3*x 4 + 3*x 2*x 4^2 - 24*x 3^3 + 3*x 3^2*x 4 + 3*x 3*x 4^2 - 24*x 4^3) + z^4*(15*x 0^2*x 2 - 15*x 0^2*x 3 + 15*x 0^2*x 4 + 3*x 0*x 1^2 + 6*x 0*x 1*x 2 + 6*x 0*x 1*x 4 + 9*x 0*x 2^2 + 12*x 0*x 2*x 4 - 6*x 0*x 3^2 + 6*x 0*x 4^2) + z^3*(-15*x 0^2*x 2 + 15*x 0^2*x 3 + 3*x 0*x 1^2 + 6*x 0*x 1*x 3 - 6*x 0*x 2^2 - 6*x 0*x 2*x 4 + 6*x 0*x 3^2 + 6*x 0*x 3*x 4) + z^2*(15*x 0^2*x 2 + 3*x 0*x 1^2 + 6*x 0*x 1*x 2 + 6*x 0*x 2^2 + 6*x 0*x 2*x 3 + 6*x 0*x 2*x 4) + z*(-15*x 0^2*x 2 - 15*x 0^2*x 3 - 15*x 0^2*x 4 + 3*x 0*x 1^2 - 3*x 0*x 2^2 - 6*x 0*x 2*x 3 - 6*x 0*x 2*x 4 - 3*x 0*x 3^2 - 6*x 0*x 3*x 4 - 3*x 0*x 4^2 + 24*x 1^3 - 3*x 1^2*x 2 - 3*x 1^2*x 3 - 3*x 1^2*x 4 - 3*x 1*x 2^2 - 6*x 1*x 2*x 3 - 6*x 1*x 2*x 4 - 3*x 1*x 3^2 - 6*x 1*x 3*x 4 - 3*x 1*x 4^2 + 24*x 2^3 - 3*x 2^2*x 3 - 3*x 2^2*x 4 - 3*x 2*x 3^2 - 6*x 2*x 3*x 4 - 3*x 2*x 4^2 + 24*x 3^3 - 3*x 3^2*x 4 - 3*x 3*x 4^2 + 24*x 4^3))) * hz
+
+/-- **The Bring constraints in resolvent coordinates.**  For a primitive fifth
+root of unity `z` (a root of `Φ₅`), an invertible normalisation `s`, and `2, 3, 5`
+invertible, the three power-sum constraints `p₁ = p₂ = p₃ = 0` hold exactly when
+the resolvents `w = lagrangeResolventTransform 5 s z x` satisfy the linear
+projection `w₀ = 0`, the quadric `w₁w₄ + w₂w₃ = 0` and the cubic
+`w₁²w₃ + w₄²w₂ + w₂²w₁ + w₃²w₄ = 0`. -/
+theorem bring_constraints_resolvent (z s : R) (hz : 1 + z + z ^ 2 + z ^ 3 + z ^ 4 = 0)
+    (hs : IsUnit s) (h2 : IsUnit (2 : R)) (h3 : IsUnit (3 : R)) (h5 : IsUnit (5 : R))
+    (x : Fin 5 → R) :
+    let w := lagrangeResolventTransform 5 s z x
+    (∑ j, x j = 0 ∧ ∑ j, x j ^ 2 = 0 ∧ ∑ j, x j ^ 3 = 0) ↔
+      (w 0 = 0 ∧ w 1 * w 4 + w 2 * w 3 = 0 ∧
+        w 1 ^ 2 * w 3 + w 4 ^ 2 * w 2 + w 2 ^ 2 * w 1 + w 3 ^ 2 * w 4 = 0) := by
+  intro w
+  set W := lagrangeResolventTransform 5 1 z x with hW
+  have hscale : ∀ k, w k = s * W k := by
+    intro k; simp [w, W, lagrangeResolventTransform]
+  obtain ⟨hp1, hp2, hp3⟩ := bring_power_sums_resolvent z hz x
+  have hQ : w 1 * w 4 + w 2 * w 3 = s ^ 2 * (W 1 * W 4 + W 2 * W 3) := by
+    simp only [hscale]; ring
+  have hC : w 1 ^ 2 * w 3 + w 4 ^ 2 * w 2 + w 2 ^ 2 * w 1 + w 3 ^ 2 * w 4
+      = s ^ 3 * (W 1 ^ 2 * W 3 + W 2 ^ 2 * W 1 + W 4 ^ 2 * W 2 + W 3 ^ 2 * W 4) := by
+    simp only [hscale]; ring
+  rw [hscale 0, hQ, hC, hs.mul_right_eq_zero, (hs.pow 2).mul_right_eq_zero,
+    (hs.pow 3).mul_right_eq_zero]
+  constructor
+  · rintro ⟨e1, e2, e3⟩
+    have hW0 : W 0 = 0 := hp1.trans e1
+    refine ⟨hW0, ?_, ?_⟩
+    · rw [← h2.mul_right_eq_zero]
+      linear_combination -hp2 + 5 * e2 - W 0 * hW0
+    · rw [← h3.mul_right_eq_zero]
+      linear_combination -hp3 + 25 * e3
+        - (W 0 ^ 2 + 6 * (W 1 * W 4 + W 2 * W 3)) * hW0
+  · rintro ⟨e1, e2, e3⟩
+    refine ⟨hp1.symm.trans e1, ?_, ?_⟩
+    · rw [← h5.mul_right_eq_zero]
+      linear_combination hp2 + W 0 * e1 + 2 * e2
+    · have h25 : IsUnit (25 : R) := by
+        have : (25 : R) = 5 * 5 := by norm_num
+        rw [this]; exact h5.mul h5
+      rw [← h25.mul_right_eq_zero]
+      linear_combination hp3 + (W 0 ^ 2 + 6 * (W 1 * W 4 + W 2 * W 3)) * e1 + 3 * e3
+
+/-- **`prop:lagrange-resolvent-transform`, both parts.**  (1) For every `n > 0`,
+normalisation `s` and `n`-th root of unity `ζ`, the cyclic shift acts on the
+resolvent `w_k` by the phase `ζ^((n − k) mod n) = ζ^(−k)`.  (2) For `n = 5` the
+three Bring power-sum constraints become `w₀ = 0`, the quadric and the cubic
+(`bring_constraints_resolvent`). -/
+theorem lagrange_resolvent_transform_bring :
+    (∀ (n : ℕ) (hn : 0 < n) (s ζ : R), ζ ^ n = 1 → ∀ (x : Fin n → R) (k : Fin n),
+      lagrangeResolventTransform n s ζ (cyclicShift n hn x) k
+        = ζ ^ ((n - k.val) % n) * lagrangeResolventTransform n s ζ x k) ∧
+    (∀ (z s : R), 1 + z + z ^ 2 + z ^ 3 + z ^ 4 = 0 → IsUnit s → IsUnit (2 : R) →
+      IsUnit (3 : R) → IsUnit (5 : R) → ∀ x : Fin 5 → R,
+      let w := lagrangeResolventTransform 5 s z x
+      ((∑ j, x j = 0 ∧ ∑ j, x j ^ 2 = 0 ∧ ∑ j, x j ^ 3 = 0) ↔
+        (w 0 = 0 ∧ w 1 * w 4 + w 2 * w 3 = 0 ∧
+          w 1 ^ 2 * w 3 + w 4 ^ 2 * w 2 + w 2 ^ 2 * w 1 + w 3 ^ 2 * w 4 = 0))) :=
+  ⟨fun n hn s ζ hζ x k => lagrange_resolvent_transform n hn s ζ hζ x k,
+   fun z s hz hs h2 h3 h5 x => bring_constraints_resolvent z s hz hs h2 h3 h5 x⟩
+
+end BringRing
 
 end QOU.BringsSurface

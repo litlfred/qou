@@ -26,6 +26,40 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "06a53054644e",
+          "ts": "a40b6e6beaa6"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:drain-narrative-lean-2026-12-12",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-12T01:11:16.225Z",
+        "reviewed_sha": "b0b87560ef53e9f7686efd80a5369d657d8fd5d1",
+        "severity": "major",
+        "evidence": "Class B scope mismatch (first review), recorded by the block's own 2026-12-04 note. lean.ref UGB.UnitalGroebner.MainTheorem.theorem2_free (lean/UGB/UnitalGroebner/MainTheorem.lean) proves for A = k⟨G⟩ the free algebra, a rewriting system with unit leading coefficients and compositions reducing to zero: (0) normal-form monomials linearly independent, (1) A/I ≅ Õ(𝒢) as k-modules, (2) A = I ⊕ Õ(𝒢). Items (1) and (2) match the md; the differences are the hypotheses: the md takes an arbitrary free R-algebra A without quasi-zeros with an admissible system and a unital Gröbner basis (Definition 5.1), the Lean takes the free algebra and the S-polynomial condition. Õ(𝒢) is read as in the md's proposed erratum (c).",
+        "notes": "Fix options for the owner: narrow the md to the free-algebra case (with the general admissible-system case a tracked conjecture), or formalise the general case."
+      },
+      {
+        "field_hash": {
+          "md": "211994e2bc50",
+          "ts": "a40b6e6beaa6",
+          "lean": "2b729af17295",
+          "lean_statement": "5fea52c136bd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:drain-2026-12-12-narrow",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-12T02:43:19.629Z",
+        "reviewed_sha": "eda26ca5d8d130865599219485d9221dec139d5a",
+        "evidence": "Statement narrowed to the free associative algebra; matches UGB.UnitalGroebner.MainTheorem.theorem2_free (MainTheorem.lean:80), conclusions (1) quotient iso and (2) IsCompl. Read-only check; not compiled by reviewer."
       }
     ],
     "voice-status-leak": [
@@ -1416,6 +1450,6 @@
       }
     ]
   },
-  "updated_at": "2026-08-15T10:31:01.679Z",
+  "updated_at": "2026-12-12T02:43:19.629Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

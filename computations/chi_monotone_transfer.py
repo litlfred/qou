@@ -65,6 +65,8 @@ builder is re-lifted to MPFR here (δ rebuilt from flavor_split_leading).
 """
 from __future__ import annotations
 
+from fractions import Fraction
+
 import _path_bridge  # noqa: F401, E402
 from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import sys  # noqa: E402
@@ -85,11 +87,22 @@ _TOL = 1e-9
 
 # ── Young-lattice (fine Bratteli) primitives — partition = descending tuple ──
 @lru_cache(maxsize=4096)
-def _addable(shape: tuple[int, ...]) -> tuple[tuple[int, int], ...]:
-    """Addable corner boxes (r, c) — adding one yields a valid partition."""
+def _addable(shape: tuple[int, ...],
+             max_rows: int | None = None) -> tuple[tuple[int, int], ...]:
+    """Addable corner boxes (r, c) — adding one yields a valid partition.
+
+    `max_rows` (default `None`: no cap, the behaviour before 2026-12-08) keeps
+    only boxes with row index `r < max_rows`. It is part of the cache key, so a
+    capped and an uncapped call never share an entry. `max_rows=2` is exact for
+    any trace whose weights vanish on shapes with three or more rows
+    (convention D, `WenzlWeightVanishing`): the ≤2-row Young lattice is closed
+    downward, so every ≤2-row χ^λ is built from ≤2-row shapes only.
+    Preregistered in `probes/two_row_kernels/PREREGISTRATION.md`.
+    """
     rows = shape
     out = []
-    for r in range(len(rows) + 1):
+    top = len(rows) + 1 if max_rows is None else min(len(rows) + 1, max_rows)
+    for r in range(top):
         cur = rows[r] if r < len(rows) else 0
         above = rows[r - 1] if r - 1 >= 0 else None
         if above is None or cur < above:
@@ -119,6 +132,61 @@ def _is_symbolic(x) -> bool:
     return bool(fs)
 
 
+def _is_exact(x) -> bool:
+    """True for a q that runs the transfer in exact or certified arithmetic (bean
+    qou-sdx10): a rational (`fractions.Fraction`, flint `fmpq`) or an Arb ball
+    (flint `arb`). An `mpf`, a `float`, an `int` and a sympy symbol answer False,
+    so their callers keep the existing code paths exactly."""
+    return isinstance(x, Fraction) or type(x).__name__ in ("fmpq", "arb")
+
+
+def _ring_const(q, f: Fraction):
+    """The rational `f` in the number type of `q` (exact; an Arb ball of radius 0)."""
+    if isinstance(q, Fraction):
+        return f
+    from flint import fmpq
+    v = fmpq(f.numerator, f.denominator)
+    return v if type(q).__name__ == "fmpq" else type(q)(v)
+
+
+def _ring_float(x) -> float:
+    """Float tag of an exact/ball template, only to classify the word's float d."""
+    return float(x.mid()) if type(x).__name__ == "arb" else float(x)  # float64-ok: classifier only
+
+
+def _word_exact(word, q):
+    """`[(d, gen0)]` with every d exact (rational q) or a certified ball (Arb q).
+
+    Same classifier as the numeric path (nearest template to the word's float d),
+    but the templates are built in the ring of q: σ 0, σ⁻¹ −h, averaged −h/2, and
+    the colour-weighted p-n −h·(½ − δ/4) with δ = flavor_split_leading(q₀), where
+    q₀ is the pinned 50-digit string read as the rational it is (the numeric
+    path's `_avg_color_delta()` evaluates the same closed form at that same q₀),
+    plus the general-q leading/subleading variants at q itself.
+    """
+    from _li_2_q_util import flavor_split_leading
+    from q_parameter import Q_50_DIGIT_STR
+    h = q - 1 / q
+    q0 = _ring_const(q, Fraction(Q_50_DIGIT_STR))
+    deltas = [flavor_split_leading(q0), flavor_split_leading(q),
+              flavor_split_leading(q) * (1 + ((q - 1) / q) ** 3)]
+    half = _ring_const(q, Fraction(1, 2))
+    templates = [_ring_const(q, Fraction(0)), -h, -h / 2] + [-(h * (half - d / 4)) for d in deltas]
+    tf = [_ring_float(t) for t in templates]
+    out = []
+    for c, d, g in word:
+        cf, df = float(c), float(d)  # float64-ok: the word stores d as a float template tag
+        if abs(cf - 1.0) > _TOL:
+            raise ValueError(f"unsupported crossing c={c} at gen={g} (expect c=1)")
+        k = min(range(len(tf)), key=lambda i: abs(df - tf[i]))
+        if abs(df - tf[k]) > _TOL:
+            raise ValueError(
+                f"unrecognised crossing (c={c}, d={d}) at gen={g}; expected "
+                "σ / σ⁻¹ / averaged / color-weighted p-n")
+        out.append((templates[k], g))
+    return out
+
+
 # ── MPFR re-lift of the (float) atom word ──────────────────────────────────
 def word_to_mpfr(word, q: "mp.mpf"):
     """`[(d_mpf, gen0)]` from a `[(c, d_float, gen0)]` atom word.
@@ -129,6 +197,8 @@ def word_to_mpfr(word, q: "mp.mpf"):
     flavor_split_leading). Raises on any unrecognised template so
     convention drift fails loudly (mirrors chi_cd_mpfr.to_braid_terms).
     """
+    if _is_exact(q):
+        return _word_exact(word, q)
     h = q - 1 / q
     symbolic = _is_symbolic(q)
     # The floats below are a TEMPLATE CLASSIFIER, not a computation (d is
@@ -143,7 +213,7 @@ def word_to_mpfr(word, q: "mp.mpf"):
         if symbolic:
             out.append((d, g))
             continue
-        cf, df = float(c), float(d)
+        cf, df = float(c), float(d)  # float64-ok: template classifier; d is rebuilt at full dps below
         if abs(cf - 1.0) > _TOL:
             raise ValueError(f"unsupported crossing c={c} at gen={g} (expect c=1)")
         # NEAREST template, not the first one within `_TOL` (bean `qou-v1cp`).
@@ -165,7 +235,7 @@ def word_to_mpfr(word, q: "mp.mpf"):
         # reject set is unchanged too: this still raises exactly when no
         # template lies within _TOL, so genuine convention drift fails loudly.
         if templates is None:
-            templates = [(v, float(v)) for v in _d_templates(q, h)]
+            templates = [(v, float(v)) for v in _d_templates(q, h)]  # float64-ok: classifier tags only
         d_mp, best_f = min(templates, key=lambda t: abs(df - t[1]))
         if abs(df - best_f) > _TOL:
             raise ValueError(
@@ -236,7 +306,8 @@ def _alpha_beta(ds, q, qi):
 
 
 # ── the transfer-matrix sweep ──────────────────────────────────────────────
-def chi_all_lambda(word, n: int, *, dps: int = 50, q=None):
+def chi_all_lambda(word, n: int, *, dps: int = 50, q=None,
+                   max_rows: int | None = None):
     """`{λ ⊢ n: χ^λ(word)}` (mpf) for a MONOTONE (c,d,gen0) braid `word`,
     via the fine-Bratteli transfer matrix. NO d_λ materialisation.
 
@@ -245,7 +316,10 @@ def chi_all_lambda(word, n: int, *, dps: int = 50, q=None):
     is in bijection with the Bratteli edge s_g ⊂ s_{g+1}). Applying O_g
     advances s_{g+1}→s_{g+2} by one box (content c_other); the block
     diagonal is α_g·D(δ′)+β_g with δ′ = c_other − c_this. D(δ′) and (α,β)
-    are cached, so the inner loop is ~3 mpf ops per edge."""
+    are cached, so the inner loop is ~3 mpf ops per edge.
+
+    `max_rows` (default `None` = every λ ⊢ n) restricts the sweep to shapes
+    with at most that many rows; see `_addable`."""
     if mp.mp.dps < dps:
         mp.mp.dps = dps
     if q is None:
@@ -277,13 +351,14 @@ def chi_all_lambda(word, n: int, *, dps: int = 50, q=None):
         alpha, beta = ab.get(g, _ident)
         new = defaultdict(int)
         for (shape, c_this), a in amp.items():
-            for (r, c) in _addable(shape):
+            for (r, c) in _addable(shape, max_rows):
                 c_other = c - r
                 f = alpha * D(c_other - c_this) + beta
                 new[(_add(shape, (r, c)), c_other)] += a * f
         amp = dict(new)
 
-    out: dict[tuple, mp.mpf] = defaultdict(mp.mpf)
+    _zero = _ring_const(q, Fraction(0)) if _is_exact(q) else mp.mpf(0)
+    out: dict[tuple, mp.mpf] = defaultdict(lambda: _zero)
     for (lam, _c), a in amp.items():                      # s_n = λ
         out[lam] += a
     return dict(out)

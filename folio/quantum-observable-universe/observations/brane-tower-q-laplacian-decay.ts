@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:brane-tower-q-laplacian-decay",
   title:
     "Brane-tower convergence: the q-heat resolvent bounds the $\\hbar_q^{2n}$ tower on every mode",
-  lean: { ref: "qou:QOU.Observations.BraneTowerResolvent.resolventMode_sub_le", validation: "not_checked" },
+  lean: { ref: "qou:QOU.Observations.BraneTowerResolvent.brane_tower_q_laplacian_decay", validation: "not_checked" },
   uses: [
     "def:q-heat-equation",
     "def:q-resolvent",
@@ -21,6 +21,7 @@ export default proposition({
   ],
   proofs: ["prf:brane-tower-q-laplacian-decay"],
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "The statement now names its inputs (an orthonormal eigenbasis with $\\lambda_k \\geq 0$; the conjectural spectrum is only an instance) and reads the power-series display as the formal expansion of the resolvent (rule 2). lean.ref is the sibling bundle `brane_tower_q_laplacian_decay`, which proves items 1 and 2 in eigenbasis coordinates and item 3 per mode. The all-plus backup form and its $q_0$ numbers are in `rem:brane-tower-q-laplacian-decay-comparison` (rule 3)." },
     {
       kind: "refined-framing",
       date: "2026-12-03",

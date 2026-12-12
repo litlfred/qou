@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-vacuum-ring-sqrt-q",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:vacuum-ring-sqrt-q",
+  "kind": "conjecture",
+  "title": "The vacuum ring contains a unit square root of $q$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/cor-vacuum-ring"
+  ],
+  "tags": [
+    "vacuum-ring",
+    "conjecture",
+    "inertia"
+  ],
+  "leanRef": "qou:QOU.Observations.VacuumRingSqrtQ",
+  "text": "vacuum-ring-sqrt-q.md",
+  "provenance": "authored"
+}

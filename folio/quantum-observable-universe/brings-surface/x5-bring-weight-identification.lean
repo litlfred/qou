@@ -2,6 +2,7 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Data.Complex.Basic
 import Mathlib.Data.ZMod.Basic
+import Mathlib.RingTheory.Algebraic.Basic
 
 /-!
 # `QOU.HyperellipticQuintic.bring_weight_match` — `ℤ₅`-weight identification (`prop:x5-bring-weight-identification`)
@@ -151,3 +152,45 @@ theorem bring_weight_match : zeta5 ^ (4 : ℕ) = zeta5⁻¹ :=
   QOU.HyperellipticQuintic.bring_weight_match
 
 end QOU.X5BringWeight
+
+namespace QOU.HyperellipticQuintic
+
+open Polynomial
+
+/-- **The weight-matching isomorphism of the spans of powers.** Let `x ∈ A` and
+    `w ∈ B` be transcendental over the field `K` (their powers are linearly
+    independent) and eigenvectors of `K`-algebra maps `σA`, `σB` with the same
+    eigenvalue `μ`. Then `x^k ↦ w^k` extends to an isomorphism
+    `e : K[x] ≃ K[w]` of the spans of the powers (`K[x]` is the range of
+    `aeval x`), sending `f(x) ↦ f(w)` for every polynomial `f`, and it is
+    equivariant: `σA` and `σB` act on `f(x)` and `f(w)` by the same
+    substitution `f ↦ f(μ X)`. For `prop:x5-bring-weight-identification`,
+    `x` is the coordinate on `𝒳₅`, `w = w₁` and `μ = ζ₅⁻¹`
+    (`lagrangeResolvent_shift_eigenvalue`, `bring_weight_match`); the
+    transcendence of `x` and `w₁` is the linear-independence step of the
+    narrative proof. -/
+-- Ref: [leitner2026] prop:x5-bring-weight-identification
+theorem weight_match_iso {K A B : Type*} [Field K] [CommRing A] [CommRing B]
+    [Algebra K A] [Algebra K B] (σA : A →ₐ[K] A) (σB : B →ₐ[K] B) (μ : K)
+    (x : A) (w : B) (hx : Transcendental K x) (hw : Transcendental K w)
+    (hσx : σA x = algebraMap K A μ * x) (hσw : σB w = algebraMap K B μ * w) :
+    ∃ e : (aeval (R := K) x).range ≃ₐ[K] (aeval (R := K) w).range,
+      (∀ f : K[X], (e ⟨aeval x f, f, rfl⟩ : B) = aeval w f) ∧
+      (∀ f : K[X], σA (aeval x f) = aeval x (f.comp (C μ * X)) ∧
+                   σB (aeval w f) = aeval w (f.comp (C μ * X))) := by
+  have ix : Function.Injective (aeval (R := K) x) :=
+    (transcendental_iff_injective).mp hx
+  have iw : Function.Injective (aeval (R := K) w) :=
+    (transcendental_iff_injective).mp hw
+  let eX := AlgEquiv.ofInjective (aeval (R := K) x) ix
+  let eW := AlgEquiv.ofInjective (aeval (R := K) w) iw
+  refine ⟨eX.symm.trans eW, fun f => ?_, fun f => ⟨?_, ?_⟩⟩
+  · have h : eX f = ⟨aeval x f, f, rfl⟩ := rfl
+    simp only [AlgEquiv.trans_apply, ← h, AlgEquiv.symm_apply_apply]
+    rfl
+  · rw [← Polynomial.aeval_algHom_apply, hσx, aeval_comp]
+    rw [map_mul, aeval_C, aeval_X]
+  · rw [← Polynomial.aeval_algHom_apply, hσw, aeval_comp]
+    rw [map_mul, aeval_C, aeval_X]
+
+end QOU.HyperellipticQuintic

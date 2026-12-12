@@ -6,7 +6,7 @@ import QOU.Core.CategoricalHamiltonianLegendre
 Display sibling for `def:categorical-hamiltonian` (`quantum-observable-universes/categorical-hamiltonian`).
 The authoritative definitions and proofs live in `QOU.Core.CategoricalHamiltonianLegendre`:
 - `QOU.Core.CategoricalHamiltonianLegendre.CategoricalHamiltonianVel` (`[CommRing R]`)
-- `QOU.Core.CategoricalHamiltonianLegendre.canonicalHamiltonian` (`[Field K]`)
+- `QOU.Core.CategoricalHamiltonianLegendre.canonicalHamiltonian` (`[CommRing K]`)
 - `QOU.Core.CategoricalHamiltonianLegendre.three_unit_chart_bridge` (`[Field K]`)
 
 In accordance with the no-shadowing-stub rule and §7c pre-wall base-ring generality, this
@@ -37,9 +37,9 @@ abbrev categoricalHamiltonianVel_re_export
     (L : CategoricalLagrangian R C fh) : fh.obj ⟶ fh.obj :=
   QOU.Core.CategoricalHamiltonianLegendre.CategoricalHamiltonianVel L
 
-/-- Display re-export of the `[Field K]` phase-space canonical Reeb-momentum Hamiltonian. -/
-abbrev canonicalHamiltonian_re_export
-    {K : Type*} [Field K] (a₂ a₁ a₀ p_reeb : K) : K :=
+/-- Display re-export of the `[CommRing K]` phase-space canonical Reeb-momentum Hamiltonian. -/
+noncomputable abbrev canonicalHamiltonian_re_export
+    {K : Type*} [CommRing K] (a₂ a₁ a₀ p_reeb : K) : K :=
   QOU.Core.CategoricalHamiltonianLegendre.canonicalHamiltonian a₂ a₁ a₀ p_reeb
 
 end QOU
