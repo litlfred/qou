@@ -111,7 +111,9 @@ lemma subst_mul (γ δ : Matrix (Fin 2) (Fin 2) ℤ) :
 `RatAlgebra.dividedPowers` on the unit ideal; it is the only divided-power structure there,
 `RatAlgebra.dividedPowers_unique`). All statements below go through its `dpow`; no factorial is
 inverted in this file's lattice statements. -/
-noncomputable def dpPol : DividedPowers (⊤ : Ideal Pol) := DividedPowers.RatAlgebra.dividedPowers ⊤
+noncomputable def dpPol : DividedPowers (⊤ : Ideal Pol) :=
+  haveI : DecidablePred (· ∈ (⊤ : Ideal Pol)) := fun _ => isTrue Submodule.mem_top
+  DividedPowers.RatAlgebra.dividedPowers ⊤
 
 lemma mem_top_pol (P : Pol) : P ∈ (⊤ : Ideal Pol) := Submodule.mem_top
 
