@@ -9,13 +9,15 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 rat = lambda x: F(str(x))
 import mpmath as _mp
-_mp.mp.dps = 60
 from qou_substrate.constants import Q_50_DIGIT_STR as _Q0
 # a_kin^FCC (derived eps_F/3), read from its corpus witness at full precision
 AKIN = F(json.load(open(os.path.join(ROOT, "computations/probes/tf-cg-half-twist-k2-ladder-unification.witness.json")), parse_float=str)
          ["data"]["tfcg_ribbon_framing_and_k2_scales"]["a_kin_k1_fcc_mN_MeV"][:50])
-KAPPA = F(str(_mp.nstr(9 / (4 * _mp.mpf(_Q0)), 50)))  # kappa = 9/(4 q0), a Reading
-A3 = lambda A: F(str(_mp.nstr(_mp.mpf(A) ** (-_mp.mpf(1) / 3), 50)))
+with _mp.workdps(60):
+    KAPPA = F(str(_mp.nstr(9 / (4 * _mp.mpf(_Q0)), 50)))  # kappa = 9/(4 q0), a Reading
+def A3(A):
+    with _mp.workdps(60):
+        return F(str(_mp.nstr(_mp.mpf(A) ** (-_mp.mpf(1) / 3), 50)))
 QN_EXP = rat("0.78233")
 
 
@@ -43,11 +45,11 @@ def isospin_part(chain):
 
 def shape5(t):
     import mpmath as mp
-    mp.mp.dps = 60
-    q = mp.mpf(Q0_STR)
-    qn = lambda x: (q ** x - q ** (-x)) / (q - 1 / q)
-    x = mp.mpf(abs(t).numerator) / mp.mpf(abs(t).denominator)
-    return F(mp.nstr(qn(x) * qn(x + 1), 50))
+    with mp.workdps(60):
+        q = mp.mpf(Q0_STR)
+        qn = lambda x: (q ** x - q ** (-x)) / (q - 1 / q)
+        x = mp.mpf(abs(t).numerator) / mp.mpf(abs(t).denominator)
+        return F(mp.nstr(qn(x) * qn(x + 1), 50))
 
 
 Q0_STR = "1.1099785827513808"
