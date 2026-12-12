@@ -7645,7 +7645,91 @@
     "alphaQ_median": "1.48136",
     "alphaQ_median_A157_198": "2.19640",
     "n_alpha_157_198": 420
+   },
+   "R7": {
+    "signed_by_x_band": {
+     "x0.0-0.1": {
+      "n": 15,
+      "signed_median_MeV": "-0.219"
+     },
+     "x0.1-0.2": {
+      "n": 328,
+      "signed_median_MeV": "0.194"
+     },
+     "x0.2-0.3": {
+      "n": 619,
+      "signed_median_MeV": "-0.224"
+     },
+     "x0.3-1.0": {
+      "n": 47,
+      "signed_median_MeV": "0.666"
+     }
+    },
+    "binding_median": "0.05075",
+    "beta_median": "0.43271",
+    "beta_mean": "1.9399",
+    "alphaQ_median": "1.54182",
+    "alphaQ_median_A157_198": "2.31093",
+    "n_alpha_157_198": 420
+   },
+   "R8": {
+    "signed_by_x_band": {
+     "x0.0-0.1": {
+      "n": 15,
+      "signed_median_MeV": "-3.681"
+     },
+     "x0.1-0.2": {
+      "n": 328,
+      "signed_median_MeV": "-5.445"
+     },
+     "x0.2-0.3": {
+      "n": 619,
+      "signed_median_MeV": "-8.034"
+     },
+     "x0.3-1.0": {
+      "n": 47,
+      "signed_median_MeV": "-10.388"
+     }
+    },
+    "binding_median": "0.03070",
+    "beta_median": "1.43855",
+    "beta_mean": "4.8505",
+    "alphaQ_median": "1.48041",
+    "alphaQ_median_A157_198": "2.22025",
+    "n_alpha_157_198": 420
+   },
+   "R9": {
+    "signed_by_x_band": {
+     "x0.0-0.1": {
+      "n": 15,
+      "signed_median_MeV": "2.196"
+     },
+     "x0.1-0.2": {
+      "n": 328,
+      "signed_median_MeV": "4.956"
+     },
+     "x0.2-0.3": {
+      "n": 619,
+      "signed_median_MeV": "6.014"
+     },
+     "x0.3-1.0": {
+      "n": 47,
+      "signed_median_MeV": "15.991"
+     }
+    },
+    "binding_median": "0.07751",
+    "beta_median": "1.29609",
+    "beta_mean": "5.5204",
+    "alphaQ_median": "1.61701",
+    "alphaQ_median_A157_198": "2.40578",
+    "n_alpha_157_198": 420
    }
+  },
+  "amendment5_k_compare": {
+   "median_R7_k": "-0.3295",
+   "median_R3_k": "-0.1930",
+   "same_sign_fraction": "0.9796",
+   "ratio_median": "1.6383"
   },
   "chain_diagnostics": {
    "n_straddling": 220,

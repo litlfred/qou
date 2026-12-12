@@ -8,6 +8,12 @@ from fractions import Fraction as F
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 rat = lambda x: F(str(x))
+import mpmath as _mp
+_mp.mp.dps = 60
+from qou_substrate.constants import Q_50_DIGIT_STR as _Q0
+AKIN = rat("11.6732")  # a_kin^FCC, Lean PauliKineticSymmetryShape.lean (derived eps_F/3)
+KAPPA = F(str(_mp.nstr(9 / (4 * _mp.mpf(_Q0)), 50)))  # kappa = 9/(4 q0), a Reading
+A3 = lambda A: F(str(_mp.nstr(_mp.mpf(A) ** (-_mp.mpf(1) / 3), 50)))
 QN_EXP = rat("0.78233")
 
 
@@ -86,6 +92,8 @@ def main():
         if mm is None: continue
         m1, m2 = mm; tzs = [t for t, _ in ch.values()]
         d = {"R0": F(0), "R1": m1, "R2": m2, "R3": proj(m1, m2, tzs), "R5": proj(m1, m2, tzs, shape5)}
+        den = A * (1 + KAPPA * A3(A))
+        d["R7"] = -8 * AKIN / den; d["R8"] = -4 * AKIN / den; d["R9"] = -8 * AKIN / A
         am = isospin_part(ame_chains.get(A, {}))
         if am: d["ORACLE"] = proj(am[0], am[1], [t for t, _ in ame_chains[A].values()])
         per[A] = (m1, m2, d)
@@ -96,6 +104,7 @@ def main():
         m1, m2, d = per[A]
         if rule not in d: return b
         tz = F(A - 2 * Z, 2); P = shape5(tz) if rule == "R5" else tz * tz + abs(tz)
+        if rule == "R8": P = tz * tz
         return b - (m1 * abs(tz) + m2 * tz * tz) + d[rule] * P
 
     qn = rat(json.load(open(os.path.join(ROOT, "computations/probes/tetrahedral-3d-electrical-stokes-binding-table-probe.witness.json")))
@@ -192,7 +201,7 @@ def main():
     out["per_transition"] = pt
     a4 = {}
     xb = [(F(0), F(1, 10)), (F(1, 10), F(1, 5)), (F(1, 5), F(3, 10)), (F(3, 10), F(1))]
-    for rule in [None, "R3", "R5"]:
+    for rule in [None, "R3", "R5", "R7", "R8", "R9"]:
         sg = {}
         for lo, hi in xb:
             sel = []
@@ -213,6 +222,10 @@ def main():
         a4[rule or "BASELINE"] = dict(signed_by_x_band=sg, binding_median=dec(median(brel), 5), beta_median=dec(median(be), 5), beta_mean=dec(sum(be) / len(be), 4),
                                       alphaQ_median=dec(median(ae), 5), alphaQ_median_A157_198=dec(median(ae2), 5), n_alpha_157_198=len(ae2))
     out["amendment4_q_casimir"] = a4
+    ks = [(per[A][2]["R7"], per[A][2]["R3"]) for A in per if A >= 16]
+    out["amendment5_k_compare"] = dict(median_R7_k=dec(median([a for a, _ in ks]), 4), median_R3_k=dec(median([b for _, b in ks]), 4),
+                                       same_sign_fraction=dec(F(sum(1 for a, b in ks if a * b > 0), len(ks)), 4),
+                                       ratio_median=dec(median([a / b for a, b in ks if b != 0]), 4))
     # chain diagnostics (model's own cusp and curvature, A>=16, chains with both signs of Tz)
     st = [(A, m1, m2, per[A][2]["R3"]) for A, (m1, m2, _) in per.items() if A >= 16 and min(t for t, _ in chains[A].values()) < 0 < max(t for t, _ in chains[A].values())]
     out["chain_diagnostics"] = dict(n_straddling=len(st), median_m1_cusp=dec(median([x[1] for x in st]), 4),
