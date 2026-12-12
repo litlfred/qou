@@ -20,3 +20,9 @@ Open (the real gap): the Gibbs volume factor W(V) is unconstructed, so V W' = -N
 
 ## 2026-12-12 (later)
 Z^(1/3) retired: fails held-out chalcogen (13.6 %) and pnictogen (18.8 %) series. Lean HeckeGibbsVolumeFactor: a single positive Hecke channel cannot give a zero-pressure bound state; W needs the antisymmetric channel (class TwoChannelGibbsFactor, no instance). Open: crossing number to volume map, weights a, b for a real network. Diatomic thread asked to review (PR #13879).
+
+## 2026-12-12 update
+- Lean classes renamed to carry the unit (BackscatterLengthIsUnitLength/unitLength, QFrameUnitReading/unit0); old names are deprecated aliases; ReebSpectralTransform.lean lean-direct exit 0; PR 13879.
+- q-root per CAL (588 formulas r*q^(j/n)): chance level in all three units; CAL-2 has no corpus length target.
+- 3A-strand bound-state search (A=2,3,4, full-twist-power proxy): no root, all channel contents positive (scope a). Another crossing-to-volume map is not excluded.
+- Open: Lean for "3 CAL = 3 length units" is definitional (L_i E_i = hbar c), judged notation, not written.
