@@ -25,7 +25,7 @@ export default proposition({
     "def:categorical-instanton",
     "conj:categorical-reeb-exists",
     "ex:categorical-reeb-brings",
-    "prop:reeb-u1-chart-swap",
+    "conj:reeb-u1-chart-swap",
   ],
   cites: [
     "lichnerowicz1963",

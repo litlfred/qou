@@ -2,7 +2,7 @@
  "$comment": "Drain-only baseline of scripts/result-completeness-ratchet.py (issue #13032). Keys are <tier>|<paper>|<block label>, so a moved block keeps its entry; values the reason when recorded. Shrink with --update; never hand-add an entry.",
  "counts": {
   "structural": 10,
-  "agreement": 18
+  "agreement": 17
  },
  "baseline": {
   "agreement|leitner2005-formal-groups|prop:integration": "unreviewed",
@@ -14,7 +14,6 @@
   "agreement|quantum-observable-universe|prop:q-casimir-exists": "disagree",
   "agreement|quantum-observable-universe|prop:q-casimir-unique": "disagree",
   "agreement|quantum-observable-universe|prop:quantum-weyl-colour-swap": "unreviewed",
-  "agreement|quantum-observable-universe|prop:reeb-u1-chart-swap": "stale",
   "agreement|quantum-observable-universe|prop:skew-poisson-integration": "disagree",
   "agreement|quantum-observable-universe|prop:topological-mass-upper-bound": "stale",
   "agreement|quantum-observable-universe|prop:trace-locality-meets-gs-non-locality": "stale",
