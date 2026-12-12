@@ -11,8 +11,9 @@ from mpmath import mp  # noqa: E402
 
 rows = T.load()
 acc = defaultdict(list)
-for r in rows: acc[r["A"]].append(float(r["Bp"]) / r["A"])
-T.K.SBAR.update({A: sum(v) / len(v) for A, v in acc.items()})
+for r in rows: acc[r["A"]].append(mp.mpf(str(r["Bp"])) / r["A"])
+# the shell-model library (shell_sign_test, numpy eigvalsh) is float64 internally; mpf is kept for all averaging here and cast only at that boundary
+T.K.SBAR.update({A: float(mp.fsum(v) / len(v)) for A, v in acc.items()})
 dB = T.H.shell_dB_C(rows, 1.2, T.F.LAM / 2, float(-(T.P.Q0 - 1)))
 O = [i for i, r in enumerate(rows) if T.d(r["Z"]) >= 3 and T.d(r["N"]) >= 3]
 X = [T.basis(rows[i]) for i in O]
