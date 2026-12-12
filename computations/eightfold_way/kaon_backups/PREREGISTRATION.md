@@ -30,7 +30,7 @@ U_q(sl_2) x U_q(sl_3)_col x U_q(sl_3)_gen with cost a+b1+b2+c1+c2 <= 3, q-dimens
 - Test D (selection count): the number of ordered pairs (X,Y) in the search space with
   dim_q X / dim_q Y = [3][4] exactly, versus the number of ordered pairs. A pair count above 1
   means the datum does not select.
-- Test E: does any rule that does not name 12 or [4] produce a [4]? (a [4] needs sl_2 spin 3/2.)
+- Test E: does any rule that does not name 12 or [4] produce a [4]? (CORRECTED in the audit: [4] already occurs in octet-type isotypes.)
 
 ## Option 3, keep Selected
 Not a probe. Record: selection, GMOR import named (Gell-Mann-Oakes-Renner 1968, Weinberg 1977,
