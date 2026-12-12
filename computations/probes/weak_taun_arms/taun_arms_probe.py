@@ -1,0 +1,19 @@
+import sys, json
+sys.path.insert(0, "/home/user/qou/tools/qou-substrate/python")
+from qou_substrate.precision import set_compute_dps; set_compute_dps()
+import mpmath as mp
+q0 = mp.mpf("1.1099785827513808"); t = mp.cbrt(q0); bottle = mp.mpf("878.4")
+qn = lambda k, b: (b**k - b**-k)/(b - 1/b)
+def gA(arm, b): 
+    r = qn(3, b)/qn(2, b)**2
+    return (mp.mpf(5)/3*r) if arm == "5/3" else ((3 - 4/qn(3, b))*r)
+def V2(b): h = b - 1/b; return qn(2, b)**2/(qn(2, b)**2 + 4*h**2)
+tau0 = {"5/3": mp.mpf("895.33"), "sharedG": mp.mpf("878.58")}
+def tau(arm, b): return tau0[arm]*V2(q0)*(1+3*gA(arm, q0)**2)/(V2(b)*(1+3*gA(arm, b)**2))
+out = {}
+for arm in tau0:
+    for name, b in (("q0", q0), ("t", t), ("t^2", t**2)):
+        v = tau(arm, b); out[f"{arm}_b={name}"] = {"tau_s": mp.nstr(v,7), "rel_vs_bottle": mp.nstr((v-bottle)/bottle,4), "passes": bool(abs(v-bottle) <= bottle/100)}
+    e = mp.mpf("1e-6")
+    out[f"A1_dlntau_dlnb_{arm}"] = mp.nstr((mp.log(tau(arm, q0*(1+e))) - mp.log(tau(arm, q0*(1-e))))/(mp.log(1+e)-mp.log(1-e)), 6)
+print(json.dumps(out, indent=1)); json.dump(out, open("taun_arms.witness.json","w"), indent=1)
