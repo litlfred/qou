@@ -7,6 +7,7 @@ A molecule is named in outside databases by its InChI string and its InChIKey. T
 | connectivity | bond graph, fixed up to graph isomorphism |
 | hydrogen layer | terminal hydrogen atoms |
 | bond order | not in InChI; taken from the structure; a bond of order $b$ is read as $b$ crossings |
+| aromatic bond | convention: weight 3 in a doubled scale (single 2, double 4); this makes the benzene word independent of the Kekulé structure but doubles every other crossing count |
 
 Charge and stereo layers have no reading here. A sign rule for the stereo layer can be written, but it takes the sign from the label it would explain, so it adds no content.
 

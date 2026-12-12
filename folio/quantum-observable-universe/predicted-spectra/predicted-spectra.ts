@@ -519,5 +519,10 @@ export default chapter({
         "outro-predicted-spectra",
       ],
     }),
+    section({
+      title: "Labelling molecular spectra by InChIKey",
+      label: "sec:molecular-spectra-identifiers",
+      blocks: ["molecular-spectra-identifiers"],
+    }),
   ],
 });
