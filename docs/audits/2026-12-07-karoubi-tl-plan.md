@@ -168,3 +168,15 @@ Every declaration depends only on `[propext, Classical.choice, Quot.sound]`.
   simple objects include the empty object S 0. Over a general CommRing an arbitrary (n, e) need not
   be a biproduct of simples (an idempotent scalar c ∉ {0,1} gives c·p_s); over a field or local
   ring it is. Krull–Schmidt uniqueness is not stated.
+
+### Update (quantum-group side, issue #13252)
+
+- **M7: done (non-monoidal).** `HeckeTemperleyLieb/TLRectFibreFunctor.lean`:
+  `rho_comp` (ρ(d2)ρ(d1) = δ^L ρ(e) for every pair of composable diagrams, any CommRing, q a unit,
+  δ = −(q + q⁻¹); proved over ℤ[T, T⁻¹] and specialised by `eval₂`), `rhoF : TLCat K δ ⥤ ModuleCat K`
+  (additive, K-linear), `rhoF_faithful` (over a domain), `rhoM_addStrand` (ρ(f ⊔ |) = ρ(f) ⊗ 1).
+  Not proved: the full monoidal structure of ρ, fullness.
+- **M8 route (not started):** the corpus `qForm p` in `OqSU2FRTCoend.lean` equals `capE q` at p = q⁻¹,
+  so the statement is O_{q⁻¹}(SU(2))-equivariance of ρ at q. Close the comodule-map property under
+  products and sums, prove it for Cap/Cup via `intertwines_fund_iff`, then extend to all diagrams
+  by the same induction as `rho_comp`.
