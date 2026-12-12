@@ -287,14 +287,16 @@ Carl at 23:06Z: *"update hadover"*. Newer than the 21:45Z section where they dif
 
 | Gap | Beans / PRs | Owner thread | Live? |
 |---|---|---|---|
-| Drain stack review | #13403 to #13419 (open) | drain stack review thread | live |
-| Vol I to VI result-completeness drain | #13646 (round two) | Vol I-VI result-completeness drain thread | live |
-| Exact bond-angle minima | qou-0wma, qou-7k0l | exact bond-angle minima thread | live |
-| dN=2 shell mixing | qou-dn2m, draft #13543 | dN=2 shell mixing thread | live |
-| Lean citation formalisation | qou-pcit, qou-mr0u, qou-rbib | Lean citation formalisation thread | live |
-| Q_beta 1.023 | (no bean named) | Q_beta 1.023 thread | live |
-| g_A / V_ud / moments weight | (no bean named) | g_A/V_ud/moments weight thread | live |
-| Muon pin | (no bean named) | muon pin thread | live |
+| Drain stack review | #13403 to #13419 (open) | [drain stack review](#cmsg_011bkBLBMGfXd4kzKFRJBWKu2Exsgz3xmxTsRnyAfeSrav) | live |
+| Vol I to VI result-completeness drain | #13646 (round two) | [Vol I-VI drain](#cmsg_011bkBLBMGfXd4kzKFRJBWKu3yX7RRv2otZiMDKNopR9R6) | live |
+| Exact bond-angle minima | qou-0wma, qou-7k0l | [exact bond-angle minima](#cmsg_011bkBLBMGfXd4kzKFRJBWKuHGGM8jUTLFhEE96eW5iBrh) | live |
+| dN=2 shell mixing | qou-dn2m, draft #13543 | [dN=2 shell mixing (also Wigner review, qou-w1dk)](#cmsg_011bkBLBMGfXd4kzKFRJBWKu6QQSAjxeTZHN55qhVJzyi9) | live |
+| Lean citation formalisation | qou-pcit, qou-mr0u, qou-rbib | [Lean citations](#cmsg_011bkBLBMGfXd4kzKFRJBWKuPRbro5ePMBhemG8j8Zq6zk) | live |
+| Q_beta 1.023 | (no bean named) | [Q_beta 1.023](#cmsg_011bkBLBMGfXd4kzKFRJBWKu7g2gVm1ifydsnUipBafu3o) | live |
+| g_A / V_ud / moments weight | (no bean named) | [g_A/V_ud/moments](#cmsg_011bkBLBMGfXd4kzKFRJBWKuUiFMKpXETKA5GFaMneDpfs) | live |
+| Muon pin | (no bean named) | [muon pin](#cmsg_011bkBLBMGfXd4kzKFRJBWKuJ6Mp37oYY4a2K2buhbn3i1) | live |
 | Producers to exact solutions | qou-n72n; qou-ysqm, zxm2, zl0p completed | producers sibling | partly done |
 
 "Live" means a thread was started for it per the coordinator at 01:06Z; it is not a check of thread state.
+
+Other owner threads named by the coordinator (01:06Z): N-table thread [N-table](#cmsg_011bkBLBMGfXd4kzKFRJBWKuPrLjkbkdsKsQrnwTHhThbx); SM [SM](#cmsg_011bkBLBMGfXd4kzKFRJBWKu7qdJFVroLnUB1XzxVSxNZC); eightfold [eightfold](#cmsg_011bkBLBMGfXd4kzKFRJBWKu5dTtqJNoFefYfnCaa8Edz7); accuracy table [accuracy table](#cmsg_011bkBLBMGfXd4kzKFRJBWKuQR6UL8k5PGPweEBh2bcXNF); census [census](#cmsg_011bkBLBMGfXd4kzKFRJBWKuWvnY6FVwRjL4u587j7jKXx); merge steward [merge steward](#cmsg_011bkBLBMGfXd4kzKFRJBWKuQkkT6nSKarbH8ZGCjoc5Q2).
