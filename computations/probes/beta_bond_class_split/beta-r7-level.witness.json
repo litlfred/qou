@@ -1,0 +1,34 @@
+{
+  "description": "Comparison column: PR 13722 R7 replacement with the part-7 level constant; nothing wired.",
+  "allPassed": true,
+  "checks": {
+    "n": true
+  },
+  "data": {
+    "committed": {
+      "parent_err_all": "0.0583853",
+      "parent_err_A_ge_91": "0.0402239",
+      "level_constant_MeV_per_nucleon": "0.0"
+    },
+    "committed + level constant": {
+      "parent_err_all": "0.0333179",
+      "parent_err_A_ge_91": "0.0201956",
+      "level_constant_MeV_per_nucleon": "-0.418883"
+    },
+    "R7": {
+      "parent_err_all": "0.0767064",
+      "parent_err_A_ge_91": "0.0526062",
+      "level_constant_MeV_per_nucleon": "0.0"
+    },
+    "R7 + level constant": {
+      "parent_err_all": "0.0309033",
+      "parent_err_A_ge_91": "0.0236275",
+      "level_constant_MeV_per_nucleon": "-0.59994"
+    },
+    "beta_median_committed": "1.22076",
+    "beta_median_R7": "0.432716",
+    "P49": true,
+    "P50": true,
+    "P51": true
+  }
+}

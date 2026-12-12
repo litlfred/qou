@@ -195,3 +195,14 @@ P46 confirmed (6.416 MeV, 105.7 %); P47 confirmed (0.456 against 0.44); P48 conf
 Input: the per-nuclide table data.per_nuclide_R7.rows of PR 13722 (witness su4-casimir-cusp-replacement.witness.json, 1336 nuclides, signed change dB_R7 of the model parent binding, a_kin 11.673213, zero where the A chain has fewer than 4 members). Comparison columns only; nothing wired; the level constant is the same labelled one-parameter fit as part 7 (mean signed residual per nucleon over the beta parents), and stays out of any scored column.
 Parent binding error (mean relative, all and A >= 91) for: committed; committed + level constant (3.33 % in part 7); R7; R7 + level constant. The beta median is level-independent (parent and daughter share A, so the constant cancels in Q) and stays at the R7 value, which I check by recomputing it from the table.
 Predictions: P49 R7 alone raises the parent error above the committed 5.84 % (the 13722 report: binding median 4.33 % to 5.08 %). P50 R7 plus the level constant brings the parent error below 3.33 % (the committed-plus-constant value). P51 the beta median recomputed from the table with the committed dqn matches the 13722 value 0.433 within 0.01.
+
+### Part 12 result (run 2026-12-12 after preregistration commit 6f9ef5d; probe beta_r7_level_probe.py, witness beta-r7-level.witness.json; R7 table read from PR 13722 at 87ab8e1)
+Mean relative parent binding error over the beta parents (the committed and the committed-plus-constant rows reproduce parts 1 and 7):
+| Column | all | A >= 91 | level constant (MeV per nucleon) |
+|---|---|---|---|
+| committed | 5.84 % | 4.02 % | none |
+| committed + level constant (part 7) | 3.33 % | 2.02 % | -0.419 |
+| R7 | 7.67 % | 5.26 % | none |
+| R7 + level constant | 3.09 % | 2.36 % | -0.600 |
+Beta median: committed 1.221, R7 0.433 (matches 13722). The level constant cancels in Q (parent and daughter share A), so combining it with R7 leaves the beta median at 0.433.
+P49, P50, P51 confirmed. Note the 13722 report quotes the binding MEDIAN (4.33 % to 5.08 %); the mean error here is higher (7.67 %) because the R7 tail is longer. Reading (scope a): with a level constant R7 reaches 3.09 % parent error against 3.33 % for the committed model, so the replacement keeps the beta gain (122 % to 43 %) and does not cost parent binding once the level is anchored, but A >= 91 gets worse (2.36 % against 2.02 %) and the constant remains a one-parameter fit. A derived volume anchor is still the missing step. Nothing wired.
