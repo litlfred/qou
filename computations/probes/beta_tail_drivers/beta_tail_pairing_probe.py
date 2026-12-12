@@ -5,7 +5,7 @@ from mpmath import mp, mpf, nstr, sqrt
 import composite_beta_error_split_probe as P
 from qou_substrate.constants import Q_MP
 from qou_substrate.witness import atomic_write_json
-mp.dps = 50
+import qou_substrate.precision as _P; setattr(mp, "dps", _P.COMPUTE_DPS)
 q = mpf(Q_MP)
 br = lambda n: (q ** n - q ** (-n)) / (q - 1 / q)
 y2 = br(3) / br(2) ** 2

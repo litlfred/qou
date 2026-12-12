@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from mpmath import mp, mpf, nstr, sqrt
 import composite_beta_error_split_probe as P
 from qou_substrate.witness import atomic_write_json
-mp.dps = 50
+import qou_substrate.precision as _P; setattr(mp, "dps", _P.COMPUTE_DPS)
 rows, qn_model = P.load(); meas, bame = P.measured_set()
 dqn = qn_model - P.QN_EXP
 T = []
