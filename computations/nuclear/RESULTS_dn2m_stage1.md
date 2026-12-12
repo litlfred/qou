@@ -315,3 +315,61 @@ Bold marks the value inside the chamber (0.020137, 0.025560).
 - lighter nuclides: D_F is lower.
 
 Nothing is scored or adopted.
+
+## Stage 6⁗: where the proton l² excess comes from
+
+**Preregistration:** `PREREGISTRATION_dn2m_stage6fourth_proton_l2_decomposition.md` (committed by the previous driver before any run). **Probe:** `dn2m_stage6fourth_proton_l2_decomposition_probe.py` (written by the takeover session from the stage 6‴ probe, committed before the run); **result:** `dn2m-stage6fourth-proton-l2-decomposition.result.json`. Run under `flock heavy.lock`, checkpointed per nuclide and variant. A diagnostic attribution only; nothing is a candidate, nothing is selected, no AME value is read. The neutron reference reproduces stage 6‴ (¹²⁰Sn 0.0279, ²³⁸U 0.0251).
+
+| nuclide | neutron D_F | P0 corpus | P1 Coulomb shape removed | P2 one radius |
+|---|---|---|---|---|
+| ¹²⁰Sn | 0.0279 | 0.0309 | 0.0178 | 0.0358 |
+| ¹⁷⁰Yb | 0.0258 | 0.0392 | 0.0297 | 0.0454 |
+| ²⁰⁸Pb | undefined (3s virtual) | 0.0358 | 0.0206 | 0.0419 |
+| ²³⁸U | 0.0251 | 0.0380 | 0.0256 | 0.0446 |
+
+The chamber is 0.020137 to 0.025560.
+
+- **P1 − P0 (Coulomb shape inside the nucleus):** 0.0131, 0.0095, 0.0152, 0.0124 for Sn, Yb, Pb, U. Removing the shape brings the proton D_F down to the neutron level or below it (¹²⁰Sn P1 0.0178 is below the neutron 0.0279). So the Coulomb shape accounts for essentially all of the proton excess.
+- **P2 − P0 (the two corpus radii differing):** +0.0049, +0.0062, +0.0061, +0.0066. Putting the Coulomb ball at the well radius raises D_F further, so the radius mismatch (R_C 8.6–10.8 fm against well 5.8–7.3 fm) is not the cause; it partly offsets the shape effect.
+- **In the chamber:** P1 lands in it for ²⁰⁸Pb (0.0206) and at its upper edge for ²³⁸U (0.02566, above 0.02556 by 0.0001).
+
+**Reading (scope a, attribution only).** The proton l² strength runs high because of the shape of the corpus Coulomb potential inside the nucleus, not because of the radius choice. This says nothing about whether the corpus Coulomb ball radius (c = q₀², owner ruling) is right. A model change needs the owner's tap, and none is proposed. Limits: float64 finite-difference levels (declared); ¹²⁰Sn and ¹⁷⁰Yb in P1 are not bracketed by the chamber, so no band claim is made.
+
+## Stage 6''''': finite-size (diffuse) proton Coulomb, F0 / F2 (takeover branch, PR #13734)
+
+**Preregistration:** `PREREGISTRATION_dn2m_stage6fifth_finite_size_proton_coulomb.md`, committed before the probe ran. **Probe:** `dn2m_stage6fifth_finite_size_coulomb_probe.py` (float64 finite-difference solver as in 6'''', declared). **Result:** `dn2m-stage6fifth-finite-size-coulomb.result.json`. Neutron reference reproduced stage 6''' exactly for 120Sn (0.027854, to all digits). Chamber 0.020137-0.025560. `selected = "none"`.
+
+| nuclide | P0 (ball, 6'''') | F0 diffuse at R_C | F2 diffuse at well radius |
+|---|---|---|---|
+| 120Sn | 0.0309 | 0.0308 | 0.0357 |
+| 170Yb | 0.0392 | 0.0391 | 0.0453 |
+| 208Pb | 0.0358 | 0.0357 | 0.0418 |
+| 238U | 0.0380 | 0.0927 (artefact, see below) | 0.0445 |
+
+**Decision rule (fixed in advance): NEGATIVE, scope (a).** 0 of 4 nuclides inside the chamber for F0 and 0 of 4 for F2.
+
+**What it shows.** Giving the proton charge the corpus diffuse edge at the ruled radius changes D_F by less than 0.0002 (3 nuclides), so the sharp ball edge is not what raises the proton D_F. Moving the radius to the well radius raises it by +0.005 to +0.007, as in P2. The Coulomb potential inside the nucleus matters (P1, no Coulomb, is lower), but its shape at the edge and its radius do not bring D_F into the chamber. This completes the preregistered test; the Coulomb radius ruling c = q0^2 is untouched and nothing is wired.
+
+**Caveat on 238U (important for 6'''' as well).** In the 238U proton spectrum the l = 1 and l = 3 "resonances" the detector picks are not physical: Gamma = 6.8e5 MeV (l = 1) in F0 and, in the stage 6'''' P0 run, Gamma = 1.8e31 MeV at E = 0.67 MeV (l = 3). The F0 value 0.0927 comes from an l = 3 resonance at 17.9 MeV that appears only in this run. The 238U numbers (P0, F0, F2 and P1) are therefore not reliable and the 238U row carries no weight in the conclusion above; the negative stands on the three other nuclides. The resonance detector needs a width cut before 238U can be used; not done here.
+
+**Convergence.** The Poisson profile at dr = 0.01 and 0.005 fm agrees in V_C(0) to 3e-6 relative or better (stored per nuclide, V0_F0/V0_F2). The preregistered D_F agreement at the two resolutions was NOT run (cost); only V_C(0) was compared. Plateau against the numerical grid (NGRID_PER_FM) is inherited from 6'''' and not re-checked.
+
+**Process note.** Background jobs were killed between turns and each case takes 10 to 40 minutes, so the run was held in the foreground in four parallel chunks with per-case checkpoints (`dn2m-stage6fifth.checkpoint.*.json`).
+
+### Stage 6''''' amendment B: second-resolution rerun and screened backups
+
+**Preregistration:** `PREREGISTRATION_dn2m_stage6fifth_amendment_B_backups.md` (committed before the runs). **Result:** `dn2m-stage6fifth-amendmentB.result.json`. 238U excluded throughout (spurious l = 1, 3 resonances).
+
+**B1, D_F at Poisson dr = 0.005 against 0.01.** Preregistered criterion: relative agreement 1e-4. **Not met.** Relative differences: F0 5.4e-4 (120Sn), 2.2e-4 (170Yb), 2.1e-4 (208Pb); F2 1.0e-3, 9.8e-4, 1.2e-3. So by the preregistered rule the F0/F2 values are formally *unconverged*. The absolute shifts are at most 4.5e-5, against a distance of at least 0.005 from the chamber edge, so the NEGATIVE verdict cannot flip on this. Plateau in the radial grid (NGRID_PER_FM) is still inherited and not re-checked.
+
+**B2, screened backups** (ball potential times exp(-r/xi), free matching; xi from earlier preregistered lengths only):
+
+| nuclide | S1 xi = 3 lambda_bar/2 | S2 xi = 2 lambda_bar | chamber |
+|---|---|---|---|
+| 120Sn | 0.0368 | 0.0366 | 0.0201-0.0256 |
+| 170Yb | 0.0479 | 0.0485 | |
+| 208Pb | 0.0421 | 0.0427 | |
+
+**Backup verdict: NEGATIVE (scope (a)).** 0 of 3 inside the chamber for both S1 and S2; screening raises D_F further above the chamber than the uniform ball (P0 0.031-0.039), so it moves the wrong way. These are diagnostic variants with no derivation and the screening lengths were not chosen by outcome. Nothing wired; c = q0^2 untouched; `selected = "none"`.
+
+**Net for 6'''''.** None of P0, F0, F2, S1, S2 puts the proton D_F in the chamber; only removing the Coulomb term (P1, 208Pb) does. The proton l^2 excess is tied to the presence of the interior Coulomb potential, and no corpus-length variant of it tested here removes it.
