@@ -103,6 +103,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/probes/alpha_seniority_preformation/alpha_seniority_preformation_probe.witness.json", "§3.5a, §4"),
     ("computations/probes/weak-kms-passivity-couplings-and-tau-n-probe.witness.json", "§2, §3.4a"),
     ("computations/probes/neutron-outer-rc-and-ft-ratio-probe.witness.json", "§3.4a (tau_n outer-correction row, conditional)"),
+    ("computations/probes/inner-gamma-w-radiative-box-beta-probe.witness.json", "§3.4a (tau_n inner-box rows, conditional)"),
     ("computations/probes/fcc-gamow-teller-halflife-selection-probe.witness.json", "§3.4a, §4 (superallowed Ft and Lambda_FCC nuclear beta half-life rows, conditional)"),
     ("computations/probes/magnetic_moment_definition/magnetic-moment-definition.witness.json", "§3.4a (mu_p/mu_n row, conditional)"),
     ("computations/probes/watson-cserti-fcc-greens-coulomb-probe.witness.json", "§2, §3.3a, §3.7a, §4"),
@@ -2872,6 +2873,10 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     taun_out_s = _m(orc["tau_n_with_outer"]["tau_n_fC_outer_s"])
     taun_out_rel = _m(orc["tau_n_with_outer"]["rel_err_after"])
     taun_out_pull = _m(orc["tau_n_with_outer"]["z_pull_after"])
+    ibx = loaded["computations/probes/inner-gamma-w-radiative-box-beta-probe.witness.json"]["data"]
+    ibx_drv = _m(ibx["inner_gamma_w_radiative_box"]["Delta_R_V_qou_pred"])
+    ibx_sym = ibx["free_neutron_lifetime_matrix"]["sym3_5_over_3_axial_arm"]["outer_plus_inner_delta_rv"]
+    ibx_shg = ibx["free_neutron_lifetime_matrix"]["shared_g_qcg_axial_arm"]["outer_plus_inner_delta_rv"]
     mmw = loaded["computations/probes/magnetic_moment_definition/magnetic-moment-definition.witness.json"]["data"]["mu_ratio"]
     mu_pred = _m(mmw["mu_ratio_pred"])
     mu_exp = _m(mmw["mu_ratio_codata2022"])
@@ -2955,6 +2960,20 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`{_fmt_fixed(taun_out_s, 2)} s` | `{_fmt_fixed(taun_exp_s, 1)} ± {_fmt_fixed(taun_unc_s, 1)} s` | "
             f"`{_fmt_rel_human(taun_out_rel)}` | `{_fmt_ppq(taun_out_rel)}` | `{_fmt_fixed(taun_out_pull, 1, signed=True)}σ` | "
             f"{_st('tau_n_outer')}: outer radiative correction only (`OuterRadiativeDressingClass`, no instance); inner $\\Delta_R^V$ and $\\delta_{{\\mathrm{{RC}}}}^{{\\lambda}}$ not included |"
+        ),
+        (
+            f"| Free-neutron lifetime $\\tau_n^{{f_C,\\mathrm{{out}}}}$ with inner box, $5/3$ axial arm | "
+            f"$\\tau_n^{{f_C,\\mathrm{{out}}}} / (1 + \\Delta_R^V)$, $\\Delta_R^V = {_fmt_fixed(ibx_drv, 6)}$ (Sirlin box on model inputs; $3Y = 6\\bar Q = 1$ is open, $A_g = 0$ is assumed) | "
+            f"`{_fmt_fixed(_m(ibx_sym['tau_n_pred_s']), 2)} s` | `{_fmt_fixed(taun_exp_s, 1)} ± {_fmt_fixed(taun_unc_s, 1)} s` | "
+            f"`{_fmt_rel_human(_m(ibx_sym['rel_err']))}` | `{_fmt_ppq(_m(ibx_sym['rel_err']))}` | `{_fmt_fixed(_m(ibx_sym['pull_exp_sigma']), 1, signed=True)}σ` | "
+            f"{_st('tau_n_inner_sym3')}: inner box added to the outer-corrected lifetime (`InnerGammaWRadiativeBoxAndAtomicShiftClass`, no instance); no arm is selected |"
+        ),
+        (
+            f"| Free-neutron lifetime $\\tau_n^{{f_C,\\mathrm{{out}}}}$ with inner box, shared-$G$ axial arm | "
+            f"$\\tau_n^{{f_C,\\mathrm{{out}}}} / (1 + \\Delta_R^V)$, $\\Delta_R^V = {_fmt_fixed(ibx_drv, 6)}$ (Sirlin box on model inputs; $3Y = 6\\bar Q = 1$ is open, $A_g = 0$ is assumed) | "
+            f"`{_fmt_fixed(_m(ibx_shg['tau_n_pred_s']), 2)} s` | `{_fmt_fixed(taun_exp_s, 1)} ± {_fmt_fixed(taun_unc_s, 1)} s` | "
+            f"`{_fmt_rel_human(_m(ibx_shg['rel_err']))}` | `{_fmt_ppq(_m(ibx_shg['rel_err']))}` | `{_fmt_fixed(_m(ibx_shg['pull_exp_sigma']), 1, signed=True)}σ` | "
+            f"{_st('tau_n_inner_sharedg')}: inner box added to the outer-corrected lifetime (`InnerGammaWRadiativeBoxAndAtomicShiftClass`, no instance); no arm is selected |"
         ),
     ])
     gtw = loaded["computations/probes/fcc-gamow-teller-halflife-selection-probe.witness.json"]["data"]
@@ -4540,6 +4559,14 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         (
             f"| Free-neutron lifetime $\\tau_n^{{f_C,\\mathrm{{out}}}}$ (s) | ${_fmt_fixed(taun_out_s, 2)}$ | ${_fmt_fixed(taun_exp_s, 1)}${_src('pdg2024')} | "
             f"{_rel(taun_out_rel)}{_sig(taun_out_pull)} | {_made('tau_n_outer')} | {_agree('tau_n_outer', taun_out_pull)} |"
+        ),
+        (
+            f"| Free-neutron lifetime $\\tau_n^{{f_C,\\mathrm{{out}}}}$ with inner box, $5/3$ axial arm (s) | ${_fmt_fixed(_m(ibx_sym['tau_n_pred_s']), 2)}$ | ${_fmt_fixed(taun_exp_s, 1)}${_src('pdg2024')} | "
+            f"{_rel(_m(ibx_sym['rel_err']))}{_sig(_m(ibx_sym['pull_exp_sigma']))} | {_made('tau_n_inner_sym3')} | {_agree('tau_n_inner_sym3', _m(ibx_sym['pull_exp_sigma']))} |"
+        ),
+        (
+            f"| Free-neutron lifetime $\\tau_n^{{f_C,\\mathrm{{out}}}}$ with inner box, shared-$G$ axial arm (s) | ${_fmt_fixed(_m(ibx_shg['tau_n_pred_s']), 2)}$ | ${_fmt_fixed(taun_exp_s, 1)}${_src('pdg2024')} | "
+            f"{_rel(_m(ibx_shg['rel_err']))}{_sig(_m(ibx_shg['pull_exp_sigma']))} | {_made('tau_n_inner_sharedg')} | {_agree('tau_n_inner_sharedg', _m(ibx_shg['pull_exp_sigma']))} |"
         ),
         _obs_row("Neutron mass (MeV)", "m_n_MeV", 4, "m_n", with_pull=False),
         (
