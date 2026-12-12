@@ -2505,6 +2505,11 @@ import QOU.StandardModel.SpinFlavourAxialCharge
 import QOU.StandardModel.SpinorMinkowski
 import QOU.StandardModel.StandardModelCompletenessAndObstructions
 import QOU.StandardModel.SmRowsEulerBridge
+import QOU.StandardModel.SmRowsReebKmsAndKernel
+import QOU.StandardModel.SmRowsReggeDeficit
+import QOU.StandardModel.SmRowsHookIdempotent
+import QOU.StandardModel.SmRowsMobiusCumulant
+import QOU.StandardModel.SmRowsKronSchur
 import QOU.StandardModel.StrandChargesAreHolomorphicDifferentials
 import QOU.StandardModel.StrandComponentLedger
 import QOU.StandardModel.StrandCountFromBring

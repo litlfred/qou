@@ -108,3 +108,19 @@ New file `QOU/StandardModel/SmRowsEulerBridge.lean` (imported in `QOU.lean`), ri
 - `row35_hbar_under_euler`: `euler hbar_q = T (-1)`.
 
 Verified lean-direct, `lean -DautoImplicit=false -s 65536`, exit 0, on a restored cache with the 3-module cone rebuilt (`-B`). This certifies the file and its import cone only, not the library; `check-sidecars.sh` and the base-ring gate were not run. It is wiring: it adds no physics, and Row 35's KMS/Reeb dynamics is still undefined.
+
+
+## 11. Lean operator definitions added (second tranche)
+
+All over generic `[CommRing R]`, `autoImplicit false`, lean-direct exit 0 with forced rebuild, no sorry/axiom/native_decide, axioms only propext/Classical.choice/Quot.sound. Files in `QOU/StandardModel/`:
+
+| Rows | File | Real definition | Not tied (honest) |
+|---|---|---|---|
+| 30-31 | SmRowsKronSchur | `kronSchur2`, `sweedlerStep`; tied to T's `kronElim` (0,0) entry; recovers `MR*mNu=mD^2` | `kron_elim_kirchhoff` unused (needs zero row sums); no physical identification |
+| 32 | SmRowsMobiusCumulant | `mobiusCumulant` over `Finset.powerset`; equals `mobiusThreeBodyCumulant` at card 3; vanishes on pairwise-additive E | Mobius inversion skipped; vanishing only for card 3; row32 theorem not rewritten |
+| 28-29 | SmRowsHookIdempotent | (2,1) rep of H_3(q) as 2x2 matrices (division-free basis), Hecke and braid relations, trivial/sign blocks vanish, `E*E=(q+qInv)E`, TL relation | no abstract H_3(q); cleared idempotent is `c*1` on the rep; field content of rows 28-29 not covered |
+| 33 | SmRowsReggeDeficit | `reggeDeficit`, `reggeQuad`, linearity, disjoint-union additivity | bridge to `clearedCellEntropyNum` is a one-hinge polynomial identity only; no actual A3 hinge data; Hausdorff part untied |
+| 35-36 | SmRowsReebKmsAndKernel | `kmsTwist u` algebra endomorphism of R[T;T^-1], composition law, first-order tie to `euler`; `centreKernel` (NonUnitalSubring) | not linked to `row35_reeb_kms_*` numerics |
+| 34-35 | SmRowsEulerBridge | (first tranche) row 34 = `euler`, row 35 hbar under `euler` | |
+
+Still labels only: rows 1-27 families, row 29 field content, Z[ker G_SM] for the actual SM gauge group.
