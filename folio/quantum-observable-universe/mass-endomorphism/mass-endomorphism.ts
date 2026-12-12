@@ -108,6 +108,8 @@ export default chapter({
         "kz-connection-sl2",
         "categorical-mass-markov-proof",
         "categorical-mass-markov-framing",
+        "mass-identity-kz-every-coupling",
+        "mass-identity-kz-every-coupling-proof",
         "atomic-mass-gb-nf",
         "hecke-branching-trace-decomposition",
         "hecke-branching-trace-decomposition-proof",
