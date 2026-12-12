@@ -192,4 +192,55 @@ theorem absolute_needs_unit {q qi : R} [StepRatioRule R q] [QFrameComptonReading
       = (q + qi - 2) * QFrameComptonReading.compton0 (q := q) (qi := qi) * shellSum q p := by
   rw [StepRatioRule.len_eq, h, step_eq_pressure]
 
+/-! ### Why one-sided: two first-order causal laws, and the mirror pole changes the profile -/
+
+/-- The zero mode of the shell difference: `(1 − X) · ∑ Xᵖ = 1` (the constant is annihilated by the
+difference; this is the pole at `z = 1`, fixed by duality). -/
+theorem accumulation_zero_mode : (1 - X : PowerSeries R) * PowerSeries.mk (fun _ => (1 : R)) = 1 := by
+  ext n
+  rcases n with _ | n
+  · simp [coeff_one]
+  · simp [sub_mul, coeff_succ_X_mul, coeff_one]
+
+/-- Two first-order causal laws: dilation `(1 − qX) A = S` and accumulation `(1 − X) S = 1`. -/
+class TwoCausalLaws (R : Type*) [CommRing R] (q : R) where
+  A : PowerSeries R
+  S : PowerSeries R
+  dilation : (1 - C q * X) * A = S
+  accumulation : (1 - X) * S = 1
+
+/-- The two laws give the forward-hit boundary condition, hence the one-sided response. -/
+instance (priority := low) forwardOfLaws {R : Type*} [CommRing R] (q : R) [T : TwoCausalLaws R q] :
+    ForwardHitResponse R q where
+  resp := TwoCausalLaws.A (q := q)
+  boundary := by
+    have h1 := TwoCausalLaws.dilation (q := q)
+    have h2 := TwoCausalLaws.accumulation (q := q)
+    calc (1 - X) * (1 - C q * X) * TwoCausalLaws.A (q := q)
+        = (1 - X) * ((1 - C q * X) * TwoCausalLaws.A (q := q)) := by ring
+      _ = 1 := by rw [h1, h2]
+
+/-- The first coefficient of the mirror response is `q + qi`. -/
+theorem mirror_first_coeff (q qi : R) (R' : PowerSeries R)
+    (h : (1 - C q * X) * (1 - C qi * X) * R' = 1) : coeff 1 R' = q + qi := by
+  have e : (1 - C q * X) * (1 - C qi * X) = 1 - C (q + qi) * X + C (q * qi) * X ^ 2 := by
+    simp only [map_add, map_mul]; ring
+  have h0 := congrArg (coeff 0) h
+  have h1 := congrArg (coeff 1) h
+  rw [e] at h0 h1
+  rw [add_mul, sub_mul, one_mul, mul_assoc, mul_assoc, map_add, map_sub, coeff_C_mul, coeff_C_mul,
+    coeff_X_pow_mul'] at h1 h0
+  simp [coeff_one, coeff_zero_X_mul] at h0
+  simp [coeff_one, coeff_succ_X_mul] at h1
+  linear_combination h1 + (q + qi) * h0
+
+/-- Duality symmetrisation changes the profile: the mirror response `(1 − qX)(1 − qiX) R' = 1` and
+the one-sided one differ at the first shell by `qi − 1` (zero only at `qi = 1`). -/
+theorem mirror_first_coeff_diff (q qi : R) (R' : PowerSeries R)
+    (h : (1 - C q * X) * (1 - C qi * X) * R' = 1) :
+    coeff 1 R' - coeff 1 (oneSided q) = qi - 1 := by
+  rw [mirror_first_coeff q qi R' h]
+  simp [oneSided, shellSum, Finset.sum_range_succ]
+  ring
+
 end QOU.FluidDynamics.ReebSpectralTransform
