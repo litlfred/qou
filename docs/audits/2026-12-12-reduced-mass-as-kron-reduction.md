@@ -128,3 +128,9 @@ Prediction ratio = sqrt(q): PASS to 1e-45. So the two inertias do not agree: the
 (1) Under the same composition law (additive n x, or series x/n) chain/shell = sqrt(q) for every n.
 (2) The corpus translational reading m_n = [n]_q/hbar_q against n times the one-strand chain mass: m_n/(n sqrt(g)) = [n]_q sqrt(q)/(n g), growing with n (96.7 at n=1 to 123.8 at n=12); and m_n - n m_1 grows (0, 0.110, 0.441, ... 33.9), so m_n is neither additive nor series.
 So the sqrt(q) offset is a one-strand fact that persists under both composition laws; the [n]_q reading is a different object.
+
+## Same comparison in u, q = u^2 (no square root; owner: "use u")
+Over a commutative ring with u ui = 1 (`QOU/Observations/ShellChainInertiaU.lean`, lean-direct clean, no sorry):
+shell_1 = (u^2-1) ui^2 = (u^2-1)/u^2; chain_1 = (u^2-1) ui = u - ui; chain = u * shell (so the ratio is u, `chain_eq_u_mul_shell`).
+n strands: additive n*shell, n*chain; series shell/n, chain/n (n ni = 1); ratio u for every n (`additive_ratio`, `series_ratio`).
+Corpus reading: m_n = [n]_q/hbar_q = u^(4-2n) (u^(4n)-1) / ((u^4-1)(u^2-1)) (not additive, not series, as before).
