@@ -24,3 +24,9 @@ A positive hit is a comparison, not a derivation (selection hazard stated in the
 
 ## Outcome (appended after the run; predictions above unchanged)
 P1 held (T1 spread 2.76). P2 held. P3 failed marginally at A=200 (6454 against the stated 6.5e3 lower edge; A=120 gives 6602). P4: zero hits against null 0.63.
+
+## Addendum 1 (committed before its run): A-law shape test
+Shape only (no scale chosen): for each candidate law f(A), spread = max/min of g_needed(A)/f(A) over the four band centres (T1), against the spread 2.65 of f=1.
+Laws, fixed now: A^-1/3 (1/R, volume-surface), A^-2/3 (1/R^2), A^-1, A^-1/2, and shell: 1/Omega(A) with Omega = size of the major shell holding A (HO closures 2,8,20,40,70,112,168,240; Omega = (upper-lower closure) of the band centre).
+Prediction: no law brings the spread below 1.3; the best is a power law near A^-1/2 only through the two heavy bands, and the shell law, which has no free exponent, does worse than A^-1/3.
+Positive (spread <= 1.3) would be a shape match that still leaves the scale open; not a derivation.
