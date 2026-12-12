@@ -126,3 +126,31 @@ So n = min(C(A,2), floor(3A/2)) is not a random formula. It is the bond-valence 
 3. **V3 vs T3 at odd A >= 5.** Whether the bonds carry a colour label, which forbids the overfull graph, is not decided; it moves 7Li from -24.7 % to -32.3 %.
 
 **Verdict.** Partly derived: the shape (a finite degree cap, the K5 obstruction, the count scaling with A) is corpus-derived; the three premises above are not, and no Lean class carries them as a hypothesis. A Conditional row would need a class such as `OneBondPerQuarkMaximalGraph`; none exists, so the rows stay Unclassified.
+
+## Addendum 8: the Lean class for the three premises, and an attempt to derive each (coordinator relay 2026-12-12 10:50Z)
+
+Scope (a) for the analysis, (b) for the Lean. Nothing wired.
+
+**Lean.** [`QOU/Nuclear/OneBondPerQuarkMaximalGraph.lean`](../../folio/quantum-observable-universe/lean/QOU/Nuclear/OneBondPerQuarkMaximalGraph.lean): class `OneBondPerQuarkMaximalGraph (cap) (labelled) (count)` with fields `cap_eq` (cap = 3), `simple`, `valence`, `coloured`, `maximal`. **No instance.** Under it the count is proved to be `min(C(A,2), cap·A/2)` (`count_eq_min_unlabelled`), the ruled small cases `count 2, 3, 4 = 1, 3, 6` hold, `count 6, 7 = 9, 10` (unlabelled), and `count 7 = 9` with colour labels. `lean-direct` (`-DautoImplicit=false -s 65536`) exit 0, no `sorry`, axioms `[propext, Quot.sound]`; core Lean only, no Mathlib import. A row built on it can be Conditional, never Derived.
+
+**Literature first.** Corpus: `ThreeStrandPortCapDerivation.lean` (P1 from the 6-port density web and K4 saturation), `2026-12-07-bulk-edge-share-derivation.md`, `2026-11-27-nucleus-bond-valence.md`, `2026-11-22-g2-colour-strand-map.md`, `2026-11-22-knots-particles-prior-art-review.md`. No new paper ingested.
+
+### Premise 1: one bond per quark (cap 3) against one per strand end (cap 6)
+
+The density web has 6 ports (`ckm_ket_vs_density_port_cap`, proved). If every bond uses p ports at each end, a nucleon's degree cap is 6/p. `bond_uses_one_pair` derives p = 2 (cap 3) from 3p = 6, i.e. from **K4 saturating all six ports of each nucleon**. The alternative p = 1 (cap 6, the strand-end cap V6) is the W6 reading, under which K4 uses at most half its ports (`BulkEdgeShare.half_share_alpha_half_used`). So the premise reduces to one fact: does K4 (4He) use all of the ports? **Result: derived from that single geometric reading of 4He; the reading is the missing premise.** It is not fitted to AME (4He = K4 is a geometric statement), but the 4He reading is also where the model sits at -37 %, so it should not be taken as confirmed by the binding.
+
+### Premise 2: the maximum count wins when cycles cost binding
+
+Exact numbers from the cycle-term audit give the marginal value of a bond: a bare added bond adds 1 ln[2]_q. The cycle correction, in units of ln[2]_q, is at most 0.031 at A = 3 and 0.097 in total at A = 4 under port rule P1 (L/ln[2]_q = 5.903 against 6; ~1.6 %). So at A = 3, 4 the gain of an added bond (1) is more than 10 times the cycle loss, and the maximum count is the energy minimum. For A >= 5 the cycle term has not been computed under P1 (K5 and up need strand placements). **Result: holds at A = 3, 4 with a margin of at least 10x; open for A >= 5.** The missing premise is a bound `cycle loss per added bond < ln[2]_q` for degree-capped graphs; I did not attempt a proof and no probe covers A >= 5.
+
+### Premise 3: colour label on bonds (V3 against T3)
+
+T3 follows from V3 plus one more fact: a bond joins strands of the same colour. Then each colour class is a matching, giving `|E| <= 3 floor(A/2)`. The corpus has no such fact: the ruled bond e = q - sigma is a Temperley-Lieb operator, colour-blind, and colour is not fixed to a strand position (prior-art review: "colour moves with the strand"). The only equivariant braiding on V7 is the TL braiding of the norm. **Result: not derivable from the corpus.** The missing object is a colour-matching rule for a bond. It changes 7Li from -24.7 % (V3) to -32.3 % (T3) and nothing at A <= 6.
+
+### Summary
+
+| Premise | Result | Missing |
+|---|---|---|
+| 1 cap 3 not 6 | derived from K4 saturating all ports | that reading of 4He itself |
+| 2 maximum count wins | holds at A = 3, 4 (margin over 10x), open at A >= 5 | cycle loss per added bond < ln[2]_q for capped graphs |
+| 3 colour label | not derivable | a colour-matching rule for a bond |
