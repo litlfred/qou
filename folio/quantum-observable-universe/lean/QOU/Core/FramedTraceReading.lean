@@ -214,4 +214,32 @@ theorem framed_not_descending (q qi z h : R) (N : ℕ) (hq : q * qi = 1)
       _ = qi ^ N * z := by rw [hN]; ring
   rw [hr, this]; ring
 
+/-! ### Bridge to the categorical kink lemma (scalar shadow)
+
+PR 13853 (`QOU.PreTranscription.T0KinkLemma`) proves `ptrRight_braiding_eq_twist` and
+`ptrRight_stabilise_twist`: stabilising by the positive braiding multiplies the partial trace by the
+twist `θ_V`.  When `θ_V` acts on `V` by a unit scalar `t` (a hypothesis here, not proved), the
+positive kink multiplies the trace by `t`.  The negative curl `ptr(β⁻¹) = θ⁻¹` is OPEN there (the
+expected value under `pivotalOfRibbon` is `θ⁻²`, scalar `s`); here `s` is a hypothesis.
+The framing weight per positive letter is `t⁻¹` (`t = q^N`), per negative letter `t`. -/
+
+/-- Positive kink: with framing weight `t⁻¹`, a positive curl multiplies the framed trace by 1. -/
+theorem framed_pos_curl_one (t ti P : R) (ht : t * ti = 1) :
+    ti * (t * P) = P := by
+  calc ti * (t * P) = (t * ti) * P := by ring
+    _ = P := by rw [ht, one_mul]
+
+/-- Negative curl with scalar `s` and framing weight `t`: the factor is `t * s`.  It equals 1
+exactly when `s = t⁻¹`.  If `s = t⁻²` (the expected value, unproved), the factor is `t⁻¹`. -/
+theorem framed_neg_curl (t ti s P : R) (ht : t * ti = 1) (hs : s = ti) :
+    t * (s * P) = P := by
+  rw [hs]
+  calc t * (ti * P) = (t * ti) * P := by ring
+    _ = P := by rw [ht, one_mul]
+
+theorem framed_neg_curl_sq (t ti P : R) (ht : t * ti = 1) :
+    t * ((ti * ti) * P) = ti * P := by
+  calc t * ((ti * ti) * P) = (t * ti) * (ti * P) := by ring
+    _ = ti * P := by rw [ht, one_mul]
+
 end QOU.Core.FramedTrace

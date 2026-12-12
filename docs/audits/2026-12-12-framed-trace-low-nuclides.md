@@ -86,3 +86,13 @@ Markov invariance gives μ = q^N / z = [2] at N=2. Multiplying by μ^n (n = 3 st
 ## Addendum 4: the framed binding equals α(A−1) ln μ (observation)
 
 With μ = [2] = 2.01090 (ln μ = 0.69858) and α = 4.2275 MeV, the quantity α(A−1) ln μ is 2.953 (A=2), 5.906 (A=3), 8.860 (A=4) MeV. These equal the framed B_sym column for 2H, 3H/3He and 4He (2.953, 5.906, 5.906, 8.860). So the framed binding of the low nuclides is, to the digits shown, the Markov strand factor and carries no information about the word. That is why 3H and 3He coincide. Consequence: the framed column cannot be read as a prediction until the strand normalisation of the production trace (tr(1)=1 convention, μ^(n−1) versus μ^n) is read from `tr_m_atom_zn`. Scope (a): a statement about this column, not about framing in general.
+
+## Addendum 5: closing items
+
+**Strand normalisation.** Per the finding in PR 13893 the production trace already has tr(1) = 1, so a μⁿ factor is not applied (it would double-count). The column in this PR stays the exponent-sum framing only. Addendum 4's observation (framed binding = α(A−1) ln μ) is kept as an observation about this column, not as a derived normalisation.
+
+**delta_S.** `delta_S_short_normal_form` is a Hecke element with coordinates (h²/2, −h/2, −h/2, 0, 0, 0) on the basis (γ, σ0, σ1, …), monomial exponents (0, 1, 1). Framing each basis monomial (basis-representative framing; not well defined on the Hecke algebra, see `framed_not_descending`): raw trace −0.1062356398 gives 0.48284 MeV (−38.28 % vs CODATA); framed (N=2) trace −0.0821106058 gives 0.37320 MeV (−52.30 %). Output: `framed_trace_deltaS.out.txt`.
+
+**Kink bridge (scalar shadow).** `framed_pos_curl_one`, `framed_neg_curl`, `framed_neg_curl_sq` in `FramedTraceReading.lean`. They take the twist scalar t as a hypothesis (the instantiation of PR 13853's `ptrRight_stabilise_twist` for a simple V is not done, since that PR is not merged here). The positive curl multiplies the framed trace by 1. The negative curl is Conditional: the factor is 1 iff its scalar is t⁻¹; if it is the expected θ⁻² (open in PR 13853) the factor is t⁻¹ ≠ 1, i.e. framing would NOT be curl-blind for negative curls.
+
+**Checks.** KG update check PASS (after mounting layers). Probe float64 guard clean after one annotated line. The full precision-gates run reported RED on ratchets (q0 anchor, import-time dps, never-raises-dps, float64 padding, module-const, raw-float64, reference-literal, CODATA stale-edition, f64-into-mpmath, mpf json, docstring labels, scriptFile provenance, witness-value copy); it regenerated contended witnesses which were reverted. This PR touches none of those ratchet inputs besides two new probe files, but a baseline comparison against main was not run.
