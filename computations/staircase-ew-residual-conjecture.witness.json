@@ -1,8 +1,8 @@
 {
   "engine": "numpy",
   "engineVersion": "numpy 2.5.5",
-  "computedAt": "2026-12-11T22:23:17.704372+00:00",
-  "commitSha": "0040035f740d390d150c6d88d26f8e5fc6af7fe8",
+  "computedAt": "2026-12-12T03:17:14.447478+00:00",
+  "commitSha": "41f0cc37743c1bbd40ad9d07b60048bac05e9e7c",
   "assertions": [
     {
       "name": "k4_split_spectrum_matches_full_matrix",
@@ -48,11 +48,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 108925,
+  "durationMs": 94462,
   "computation": "staircase-ew-residual-conjecture",
   "scriptFile": "staircase_ew_residual_conjecture.py",
-  "scriptHash": "35aee3ef9676",
-  "scriptCommitSha": "0040035f740d390d150c6d88d26f8e5fc6af7fe8",
+  "scriptHash": "2ec73f84c792",
+  "scriptCommitSha": "cf6775858ef688188d6c897614ecf0b8f984ad17",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -79,7 +79,7 @@
   "description": "Test the staircase EW-residual conjecture: q^(1/(2k-1)) appears as the residual factor between raw β_EW spectral ratio and the structurally-meaningful ratio for staircase ρ_k = (k, k-1, …, 1).  Verified for k=3 (q^(1/5) closes the cot θ_W gap to 0.13%).  Tests k=2 (n=3, dim=2), k=3 (n=6, dim=16) for cross-validation, and k=4 (n=10, dim=768) for the prediction, and ρ_5 (dim 292,864) exactly by block split.",
   "contentBlock": "conj:weinberg-angle-categorical",
   "parameters": {
-    "q_0": 1.1099785827513808
+    "q_0": "1.10997858275138080759166909561076887987449912187360000000000"
   },
   "data": {
     "predictions": {
@@ -90,7 +90,7 @@
         ],
         "n": 3,
         "h_corner": 3,
-        "q_pow_inv_hc": 1.0353921461282078
+        "q_pow_inv_hc": "1.03539214612820774017416735824801741766018100918853409380310"
       },
       "k_3": {
         "shape": [
@@ -100,7 +100,7 @@
         ],
         "n": 6,
         "h_corner": 5,
-        "q_pow_inv_hc": 1.021087406325035
+        "q_pow_inv_hc": "1.02108740632503494770008493455845654069348272399021244335573"
       },
       "k_4": {
         "shape": [
@@ -111,7 +111,7 @@
         ],
         "n": 10,
         "h_corner": 7,
-        "q_pow_inv_hc": 1.015017462915395
+        "q_pow_inv_hc": "1.01501746291539504830080015051090117034917070123816571902385"
       },
       "k_5": {
         "shape": [
@@ -123,7 +123,7 @@
         ],
         "n": 15,
         "h_corner": 9,
-        "q_pow_inv_hc": 1.011660877446512
+        "q_pow_inv_hc": "1.01166087744651193169515788296200352184484704151274901645949"
       }
     },
     "k4_block_split": {
@@ -252,7 +252,7 @@
         }
       ],
       "distinct_eigenvalues": 256,
-      "numeric_crosscheck_max_rel_diff": 4.2502083561946805e-15
+      "numeric_crosscheck_float64_max_rel_diff": "0.00000000000000425020835619468052997363887905704938547285292801958256347916"
     },
     "empirical_results": {
       "2": {
@@ -260,33 +260,33 @@
         "spectrum_method": "exact: charpoly over Q at the pin + certified roots",
         "reason": "insufficient positive eigenvalues (1)",
         "n_real_pos_eigs": 1,
-        "predicted_q_power_inv_hc": 1.0353921461282078
+        "predicted_q_power_inv_hc": "1.03539214612820774017416735824801741766018100918853409380310"
       },
       "3": {
         "spectrum_method": "exact: charpoly over Q at the pin + certified roots",
-        "best_ratio_value": 1.0920785798883716,
+        "best_ratio_value": "1.09207857988837189829783176688150475341472497326455880765583",
         "best_ratio_indices": [
           10,
           9
         ],
-        "log_distance": 0.0672146902745771,
-        "relative_error": 0.0695250701591148,
-        "predicted_q_power_inv_hc": 1.021087406325035,
+        "log_distance": "0.0672146902745774105862557392424935238335384532171331367333183",
+        "relative_error": "0.0695250701591151277550220916286378761776555155897116652667182",
+        "predicted_q_power_inv_hc": "1.02108740632503494770008493455845654069348272399021244335573",
         "n_real_pos_eigs": 8,
-        "top_two_ratio": 1.783150714823785
+        "top_two_ratio": "1.78315071482378526396754038448440514417016605227787120130557"
       },
       "4": {
         "spectrum_method": "exact: block split H_6 ⊗ tail generators, charpoly per block over Q + certified roots",
-        "best_ratio_value": 1.0135740205390342,
+        "best_ratio_value": "1.01357402053903428514015123307593625684425060119089189468479",
         "best_ratio_indices": [
           674,
           178
         ],
-        "log_distance": 0.0014230983731714879,
-        "relative_error": 0.0014220862488560485,
-        "predicted_q_power_inv_hc": 1.015017462915395,
+        "log_distance": "0.00142309837317151414079893837421850619020183365813796236948604",
+        "relative_error": "0.00142208624885607381815605457968664857281714083751033230861960",
+        "predicted_q_power_inv_hc": "1.01501746291539504830080015051090117034917070123816571902385",
         "n_real_pos_eigs": 384,
-        "top_two_ratio": 1.0
+        "top_two_ratio": "1.00000000000000000000000000000000000000000000000000000000000"
       }
     },
     "k5_exact_split": {
@@ -638,12 +638,12 @@
           "multiplicity": 216
         }
       ],
-      "target_q_pow_inv_hc": 1.011660877446512,
+      "target_q_pow_inv_hc": "1.01166087744651193169515788296200352184484704151274901645949",
       "best_distinct_ratio_match": {
         "ratio": "1.01134195222466231558810547459",
         "numerator_eigenvalue": "1.10907616715431819393762707155",
         "denominator_eigenvalue": "1.09663814965320941009899063185",
-        "relative_error": 0.0003152491402598925
+        "relative_error": "0.000315249140259926849449285038846687245091155551890090354419855"
       }
     },
     "k2_skipped_due_to_degeneracy": true

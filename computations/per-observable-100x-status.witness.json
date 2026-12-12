@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-05T21:47:41.466840+00:00",
-  "commitSha": "aded60e239ff78870657ab551c4e53b7938a38f9",
+  "computedAt": "2026-12-12T02:48:08.064423+00:00",
+  "commitSha": "5320930969418c471aaec6605ace1f3db4507852",
   "assertions": [
     {
       "name": "summary_total_observables",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 19,
+  "durationMs": 13,
   "computation": "per-observable-100x-status",
   "scriptFile": "per_observable_100x_status.py",
   "scriptHash": "a617eee58392",
-  "scriptCommitSha": "7939e4d5005289d5d27c0a5b39610717b3700d91",
+  "scriptCommitSha": "bcdf30e6a987238a967ecd6a6d738127cc4387eb",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -283,13 +283,13 @@
           "pred_two_term_plain_MeV": "939.132635657",
           "err_two_term_plain_ppb": "4.606e+5",
           "primary_ruled_zD_score_untouched": true,
-          "substrate_identity_m_n_1term_MeV": "939.731432557",
-          "substrate_identity_m_n_1term_err_ppb": "1.767e+5",
-          "substrate_identity_m_n_2term_scored_MeV": "939.731432557",
-          "substrate_identity_m_n_2term_scored_err_ppb": "1.767e+5",
-          "substrate_identity_m_n_2term_derived_adjacent_err_ppb": "1.766e+5",
-          "substrate_identity_m_n_2term_plain_MeV": "939.731100861",
-          "substrate_identity_m_n_2term_plain_err_ppb": "1.763e+5",
+          "substrate_identity_m_n_1term_MeV": "939.548178863",
+          "substrate_identity_m_n_1term_err_ppb": "-1.835e+4",
+          "substrate_identity_m_n_2term_scored_MeV": "939.548178863",
+          "substrate_identity_m_n_2term_scored_err_ppb": "-1.835e+4",
+          "substrate_identity_m_n_2term_derived_adjacent_err_ppb": "-1.849e+4",
+          "substrate_identity_m_n_2term_plain_MeV": "939.547847167",
+          "substrate_identity_m_n_2term_plain_err_ppb": "-1.871e+4",
           "substrate_identity_residual_reduction_pct": "0.0"
         },
         "one_term": {
@@ -695,19 +695,19 @@
     "upstream_witness_hashes": [
       {
         "path": "m-p-substrate-identity-50dps.witness.json",
-        "sha256": "0276cb8aa32efbe77a55c2cfb9666366d34392552b46484303d5a757ac2c22a5",
-        "size_bytes": 12904,
-        "commitSha": "268997fab5027dbc4699592dd19699faadbf6b44",
-        "scriptCommitSha": "3ae35348fe79327877325592c8aef649feb134e1",
-        "computedAt": "2026-12-05T09:12:07.958045+00:00"
+        "sha256": "bd7721d763bf25fa8ebd5d2409fb7f2dbb5eeb7e0a43c9324a444bb466df587c",
+        "size_bytes": 12980,
+        "commitSha": "8cbcdc32cbf3dee8788e7bc054b398699457c2fc",
+        "scriptCommitSha": "23789e92db428dacf2968aed88e2dd190c3b919c",
+        "computedAt": "2026-12-07T21:08:38.519305+00:00"
       },
       {
         "path": "m-p-borromean-verification-50dps.witness.json",
-        "sha256": "aa4550e6b7d4dd99e35434d32b19d2512e01635517f82b9ee9a52d5e3e0cbcfa",
-        "size_bytes": 12316,
-        "commitSha": "1075bfa6d689c02527bc201ec6977363ff234c6d",
-        "scriptCommitSha": "1075bfa6d689c02527bc201ec6977363ff234c6d",
-        "computedAt": "2026-11-24T09:34:49.561308+00:00"
+        "sha256": "37155017c70945c91fa2a0a7d4f85debf05de38c1eaa36edbf12008d58c8851a",
+        "size_bytes": 12261,
+        "commitSha": "504e230968d3f601503b58c65fda9df9fff7ff17",
+        "scriptCommitSha": "4f7006f59413e931ae7cfa5960e0c94d16b994fd",
+        "computedAt": "2026-12-10T19:36:32.140811+00:00"
       },
       {
         "path": "q-beta-operator-valued-N3.witness.json",

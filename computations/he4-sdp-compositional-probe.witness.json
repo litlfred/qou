@@ -1,24 +1,24 @@
 {
   "engine": "scipy",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-23T12:17:43.784335+00:00",
-  "commitSha": "7226bc9c3308d4ddd3ef7eaf98b2cf855443c4a2",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-12T02:54:27.157811+00:00",
+  "commitSha": "aeed421d42acbfafbfe6089e254f097de6b6b281",
   "assertions": [
     {
       "name": "unique_primal_optimum_on_Tp",
-      "computed": 13.19687380754797,
-      "expected": 13.19687380754797,
+      "computed": "13.196873807547969822498471637550955216272050171235599999999999999999999826918395",
+      "expected": "13.1968738075479698224984716375509552162720501712356000000000",
       "passed": true,
-      "tolerance": "1e-08",
+      "tolerance": "1e-8",
       "unit": "MeV",
       "source": "claim 1: x*_{T⊕p} = n_target, all other x*_i = 0 (strict-min cost channel ⇒ unique vertex optimum)"
     },
     {
       "name": "off_Tp_primal_weights_zero",
-      "computed": 1.7404213825561739e-34,
-      "expected": 0.0,
+      "computed": "0.0",
+      "expected": "0",
       "passed": true,
-      "tolerance": "1e-09",
+      "tolerance": "1e-9",
       "source": "claim 1 (complement): x*_{D⊕D} = x*_{³He⊕n} = 0"
     },
     {
@@ -37,16 +37,16 @@
     },
     {
       "name": "strong_duality_gap_zero",
-      "computed": 0.0,
-      "expected": 0.0,
+      "computed": "0.0",
+      "expected": "0",
       "passed": true,
-      "tolerance": "1e-08",
+      "tolerance": "1e-8",
       "source": "primal_obj = dual_obj (strong LP duality)"
     },
     {
       "name": "primal_obj_matches_md",
-      "computed": 268.94883815407894,
-      "expected": 268.949,
+      "computed": "268.94883815407891543364668197925045064130492380107628299037467015583708732056188",
+      "expected": "268.949",
       "passed": true,
       "tolerance": "0.01",
       "unit": "MeV",
@@ -54,8 +54,8 @@
     },
     {
       "name": "y0_star_matches_md",
-      "computed": 20.37973857113442,
-      "expected": 20.38,
+      "computed": "20.379738571134420010011458757739828011557094506501989999999999999999999886365249",
+      "expected": "20.38",
       "passed": true,
       "tolerance": "0.01",
       "unit": "MeV",
@@ -63,11 +63,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 19,
+  "durationMs": 4,
   "computation": "he4-sdp-compositional-probe",
   "scriptFile": "he4_sdp_compositional_probe.py",
-  "scriptHash": "036fbfbd4217",
-  "scriptCommitSha": "f689f12d2d06aee2959002f13b9ac39c1a79e3cf",
+  "scriptHash": "6549fb630eb1",
+  "scriptCommitSha": "bcdf30e6a987238a967ecd6a6d738127cc4387eb",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -75,11 +75,19 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/he4_sdp_compositional_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/he4_sdp_compositional_probe.py"
   },
   "description": "⁴He compositional-channel operator-selection LP (prop:he4-channel-active-set). Channels D⊕D / T⊕p / ³He⊕n with residuals t_i = Δ_cat(⁴He) − ΣΔ_cat(constituents) from the magic-shell empirical anchors; G = I₃, n_target = Δ_coupling(2,2) = Δ_cat(⁴He) − 2·Δ_cat(³He). Solved via the canonical lp_dual_solver.solve_operator_selection_lp; verifies the unique T⊕p primal optimum, the {D⊕D, ³He⊕n} active set, and the dual ordering y*_{D⊕D} > y*_{³He⊕n} > y*_{T⊕p} = 0.",
   "contentBlock": "prop:he4-channel-active-set",
@@ -104,59 +112,45 @@
       ]
     },
     "G": "I_3 (identity Gram — channels orthogonal at leading order)",
-    "n_target_MeV": 13.19687380754797,
-    "lp_backend": "clarabel-mpfr @ 167 bits"
+    "n_target_MeV": "13.1968738075479698224984716375509552162720501712356000000000",
+    "lp_backend": "closed-form simplex_lp_min (exact_lp), mpf @ 236 bits"
   },
   "data": {
     "delta_cat_MeV": {
-      "proton": -0.5443703642391706,
-      "neutron": -0.471771245458695,
-      "deuteron": 2.026152020739914,
-      "tritium": 8.375456953223063,
-      "he3": 7.506975676285171,
-      "he4": 28.21082516011831
+      "proton": "-0.544370364239170582637336891530155079749467112096690000000000",
+      "neutron": "-0.471771245458694966664411052438368180138587715944150000000000",
+      "deuteron": "2.02615202073991380112987123684533335987674833370840000000000",
+      "tritium": "8.37545695322306208103790219396165515731951734716670000000000",
+      "he3": "7.50697567628517084295677621131018643642754728516820000000000",
+      "he4": "28.2108251601183115084120240601713280891271447415720000000000"
     },
     "t_residuals_MeV": {
-      "D+D": 24.158521118638483,
-      "T+p": 20.37973857113442,
-      "3He+n": 21.175620729291836
+      "D+D": "24.1585211186384839061522815864806613693736480741552000000000",
+      "T+p": "20.3797385711344200100114587577398280115570945065019900000000",
+      "3He+n": "21.1756207292918356321196589012995098328381851723479500000000"
     },
     "lp_dual": {
       "x_star": [
-        8.523351794111931e-35,
-        13.19687380754797,
-        8.880862031449807e-35
+        "0.0",
+        "13.196873807547969822498471637550955216272050171235599999999999999999999826918395",
+        "0.0"
       ],
-      "y0_star": 20.37973857113442,
+      "y0_star": "20.379738571134420010011458757739828011557094506501989999999999999999999886365249",
       "y_star": [
-        3.778782547504063,
-        9.691570114000349e-93,
-        0.795882158157416
+        "3.7787825475040638961408228287408333578165535676532100000000000000000000793924787",
+        "0.0",
+        "0.79588215815741562210820014355968182128109066584595999999999999999999989601311485"
       ],
       "active_set": [
         0,
         2
       ],
-      "primal_obj": 268.94883815407894,
-      "dual_obj": 268.94883815407894,
-      "duality_gap": 0.0,
+      "primal_obj": "268.94883815407891543364668197925045064130492380107628299037467015583708732056188",
+      "dual_obj": "268.94883815407891543364668197925045064130492380107628299037467015583708732056188",
+      "duality_gap": "0.0",
       "feasible": true,
-      "backend": "clarabel-mpfr",
-      "precision_bits": 167,
-      "x_star_str": [
-        "8.523351794111931728799107637684572360855000218298613e-35",
-        "13.19687380754796999999999999999999977039034789525454",
-        "8.880862031449806965361830845497736100846585846991185e-35"
-      ],
-      "y0_star_str": "20.37973857113441999999999999999999994394950731339911",
-      "y_star_str": [
-        "3.778782547504063000000000000000000095661212272880714",
-        "9.691570114000348195944243598209856016658699158308656e-93",
-        "7.958821581574160000000000000000000987565207217161221e-1"
-      ],
-      "primal_obj_str": "268.9488381540789189189614681273999992603087211640390",
-      "dual_obj_str": "268.9488381540789189189614681273999992603087211640390",
-      "duality_gap_str": "0"
+      "backend": "closed-form simplex_lp_min (exact_lp), mpf",
+      "certified": true
     },
     "active_set_channels": [
       "D+D",
@@ -174,41 +168,27 @@
     ]
   },
   "caveats": [
-    "Δ_cat anchors loaded from computations/_deprecated/magic-shell-empirical-instantiation.witness.json — the anchor witness was moved to _deprecated/ after the .md was written (the .md still cites the top-level path). Values are the PR #638-closure empirical instantiation table the block was authored against."
+    "Δ_cat anchors loaded from fsh-guts/deprecated/computations/magic-shell-empirical-instantiation.witness.json — the anchor witness was moved to _deprecated/ after the .md was written (the .md still cites the top-level path). Values are the PR #638-closure empirical instantiation table the block was authored against."
   ],
   "x_star": [
-    8.523351794111931e-35,
-    13.19687380754797,
-    8.880862031449807e-35
+    "0.0",
+    "13.196873807547969822498471637550955216272050171235599999999999999999999826918395",
+    "0.0"
   ],
-  "y0_star": 20.37973857113442,
+  "y0_star": "20.379738571134420010011458757739828011557094506501989999999999999999999886365249",
   "y_star": [
-    3.778782547504063,
-    9.691570114000349e-93,
-    0.795882158157416
+    "3.7787825475040638961408228287408333578165535676532100000000000000000000793924787",
+    "0.0",
+    "0.79588215815741562210820014355968182128109066584595999999999999999999989601311485"
   ],
   "active_set": [
     0,
     2
   ],
-  "primal_obj": 268.94883815407894,
-  "dual_obj": 268.94883815407894,
-  "duality_gap": 0.0,
+  "primal_obj": "268.94883815407891543364668197925045064130492380107628299037467015583708732056188",
+  "dual_obj": "268.94883815407891543364668197925045064130492380107628299037467015583708732056188",
+  "duality_gap": "0.0",
   "feasible": true,
-  "backend": "clarabel-mpfr",
-  "precision_bits": 167,
-  "x_star_str": [
-    "8.523351794111931728799107637684572360855000218298613e-35",
-    "13.19687380754796999999999999999999977039034789525454",
-    "8.880862031449806965361830845497736100846585846991185e-35"
-  ],
-  "y0_star_str": "20.37973857113441999999999999999999994394950731339911",
-  "y_star_str": [
-    "3.778782547504063000000000000000000095661212272880714",
-    "9.691570114000348195944243598209856016658699158308656e-93",
-    "7.958821581574160000000000000000000987565207217161221e-1"
-  ],
-  "primal_obj_str": "268.9488381540789189189614681273999992603087211640390",
-  "dual_obj_str": "268.9488381540789189189614681273999992603087211640390",
-  "duality_gap_str": "0"
+  "backend": "closed-form simplex_lp_min (exact_lp), mpf",
+  "certified": true
 }
