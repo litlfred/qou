@@ -99,3 +99,27 @@ A 20-149 band (229 % to 205 %). The baseline alpha Q is already about 100 % wron
 | alpha Q (1477) | 102.0 % | 125.2 % (worse) |
 So R3 is not a uniform improvement; the Casimir shape helps the quantities that depend on the asymmetry level (binding, beta) and hurts alpha Q, which does not.
 ACCURACY.md still quotes the PR 12144 witness median 129.5 % (lines 782, 800, 1001); the current-main figure is 122.1 %. Refreshing that row belongs to the ACCURACY thread; not edited here.
+
+## Amendment 3: pairing, shell term, and the middle beta bands
+**Pairing.** The production table has no pairing column (B_pred = strong - E_C + shell), so "R3 plus the production pairing" cannot be run; a zero-fit
+pairing term would have to be derived, and none is. Not attempted, not fitted.
+
+**Shell off** (median error; shell on is the production column):
+| column | binding | beta Q | beta mean | alpha Q |
+|---|---|---|---|---|
+| baseline, shell on | 4.331 % | 122.08 % | 381.5 % | 102.04 % |
+| baseline, shell off | 4.158 % | 127.19 % | 392.5 % | 101.25 % |
+| R3, shell on | 3.004 % | 113.43 % | 361.8 % | 125.15 % |
+| R3, shell off | 2.918 % | 117.33 % | 367.7 % | 129.11 % |
+Predictions: shell off worsens beta (held, by about 5 points) and barely moves alpha Q (held); shell off worsens binding (FAILED: the folded-Yukawa shell term
+slightly raises the median binding error, 4.16 % off to 4.33 % on; it helps beta only). R3 beats baseline with the shell on or off on binding and beta (held).
+
+**R3 against baseline by parent parity and band, beta median |error|/Q** (baseline then R3):
+| class | A < 60 | A 60-149 | A >= 150 |
+|---|---|---|---|
+| even-even parent | 0.810 to 0.711 | 1.142 to 0.920 | 3.419 to 2.985 |
+| odd-odd parent | 0.760 to 0.774 | 1.086 to 1.089 | 2.493 to 2.208 |
+| odd-A parent | 0.723 to 0.711 | 1.107 to 1.046 | 3.074 to 2.620 |
+Prediction (loss sits in even-A parents, odd-A gain): FAILED. Medians improve in every class except odd-odd parents, which are flat (0.760 to 0.774, 1.086 to 1.089).
+The middle-band loss in the MEAN (20-59: 1.199 to 1.229, 60-149: 2.170 to 2.347) is therefore a tail effect (a few transitions get worse), not a shift of the typical transition;
+the medians improve. Isolating which transitions drive it is the next measurement; nothing is fitted to remove them.
