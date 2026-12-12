@@ -7666,9 +7666,9 @@
      }
     },
     "binding_median": "0.05075",
-    "beta_median": "0.43271",
+    "beta_median": "0.43272",
     "beta_mean": "1.9399",
-    "alphaQ_median": "1.54182",
+    "alphaQ_median": "1.54181",
     "alphaQ_median_A157_198": "2.31093",
     "n_alpha_157_198": 420
    },
@@ -7770,7 +7770,7 @@
      }
     },
     "binding_median": "0.11844",
-    "beta_median": "1.75379",
+    "beta_median": "1.75380",
     "beta_mean": "7.9210",
     "alphaQ_median": "1.06613",
     "alphaQ_median_A157_198": "1.58634",
