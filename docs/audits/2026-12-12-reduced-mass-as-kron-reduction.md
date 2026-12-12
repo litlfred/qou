@@ -122,3 +122,9 @@ The four division-law files are restated over a commutative ring with no divisio
 `probes/reduced_mass/PREREGISTRATION_shell_vs_chain.md`, `shell_vs_chain_probe.py` (mpmath, 50 dps, q0 proton pin, units m_e = 1).
 Shell: m_kin = (q-1)^2 e0 with e0 = 1/(q(q-1)) gives (q-1)/q = 0.0990817. Chain: sqrt(g) = (q-1)/sqrt(q) = 0.1043881.
 Prediction ratio = sqrt(q): PASS to 1e-45. So the two inertias do not agree: they differ by exactly sqrt(q), the same factor as m1 * m*_chain = sqrt(q). They would agree if the energy unit were e0 sqrt(q) rather than m_e/(q(q-1)). A relation, not a derivation; the equivalence with the holonomy mass stays Conditional.
+
+## n strands (preregistered, n = 1..12)
+`probes/reduced_mass/PREREGISTRATION_n_strand.md`, `n_strand_probe.py`, PASS to 1e-45.
+(1) Under the same composition law (additive n x, or series x/n) chain/shell = sqrt(q) for every n.
+(2) The corpus translational reading m_n = [n]_q/hbar_q against n times the one-strand chain mass: m_n/(n sqrt(g)) = [n]_q sqrt(q)/(n g), growing with n (96.7 at n=1 to 123.8 at n=12); and m_n - n m_1 grows (0, 0.110, 0.441, ... 33.9), so m_n is neither additive nor series.
+So the sqrt(q) offset is a one-strand fact that persists under both composition laws; the [n]_q reading is a different object.
