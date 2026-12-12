@@ -14,6 +14,7 @@ Scope (a), nothing wired. No `sorry`.
 -/
 
 set_option autoImplicit false
+set_option linter.unusedSectionVars false
 
 namespace QOU.PreTranscription.T2ColourTwistValue
 
@@ -34,26 +35,26 @@ class ColourTwistValue (T : Twist C) (W W' : C) (t : R) : Prop where
 theorem inv_scaled (T : Twist C) (W : C) (t : R) (h : T.θ.hom.app W = t ^ 8 • 𝟙 W) :
     t ^ 8 • T.θ.inv.app W = 𝟙 W := by
   have := T.θ.hom_inv_id_app W
-  rw [h, Linear.smul_comp, Category.id_comp] at this
-  exact this
+  rw [h] at this
+  simpa [Linear.smul_comp] using this
 
 /-- **Meson singlet reduction (N30), conditional on `ColourTwistValue`.** -/
 theorem meson_singlet_scalar (T : Twist C) (W W' : C) (t : R) [ColourTwistValue T W W' t]
     (f : W ⊗ W' ⟶ 𝟙_ C) : t ^ 16 • (mono W W' ≫ f) = f := by
-  have hW := inv_scaled T W t ColourTwistValue.twist_W
-  have hW' := inv_scaled T W' t ColourTwistValue.twist_W'
+  have hW := inv_scaled T W t (‹ColourTwistValue T W W' t›).1
+  have hW' := inv_scaled T W' t (‹ColourTwistValue T W W' t›).2
   rw [mono_on_singlet T f, tensorHom_def, Category.assoc]
+  simp only [Functor.id_obj]
   have key : t ^ 16 • ((T.θ.inv.app W ▷ W') ≫ (W ◁ T.θ.inv.app W'))
       = (𝟙 (W ⊗ W')) := by
     have e1 : t ^ 8 • (T.θ.inv.app W ▷ W') = 𝟙 (W ⊗ W') := by
       rw [← MonoidalLinear.smul_whiskerRight, hW]; simp
     have e2 : t ^ 8 • (W ◁ T.θ.inv.app W') = 𝟙 (W ⊗ W') := by
       rw [← MonoidalLinear.whiskerLeft_smul, hW']; simp
-    have : t ^ 16 = t ^ 8 * t ^ 8 := by ring
-    rw [this, mul_smul, Linear.comp_smul, Linear.smul_comp, e1, e2]
-    simp
-  calc t ^ 16 • (((T.θ.inv.app W ▷ W') ≫ (W ◁ T.θ.inv.app W')) ≫ f)
-      = (t ^ 16 • ((T.θ.inv.app W ▷ W') ≫ (W ◁ T.θ.inv.app W'))) ≫ f := by rw [Linear.smul_comp]
-    _ = f := by rw [key, Category.id_comp]
+    have h2 : (t ^ 8 • (T.θ.inv.app W ▷ W')) ≫ (t ^ 8 • (W ◁ T.θ.inv.app W'))
+        = t ^ 16 • ((T.θ.inv.app W ▷ W') ≫ (W ◁ T.θ.inv.app W')) := by
+      rw [Linear.comp_smul, Linear.smul_comp, smul_smul, ← pow_add]
+    rw [← h2, e1, e2]; simp
+  rw [← Category.assoc, ← Linear.smul_comp, key, Category.id_comp]
 
 end QOU.PreTranscription.T2ColourTwistValue
