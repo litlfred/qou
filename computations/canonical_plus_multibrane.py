@@ -429,8 +429,8 @@ def binding_canonical_plus_multibrane(
         atom_elem, _ = div.reduce(atom_elem, engine='laurent')
         free_elem, _ = div.reduce(free_elem, engine='laurent')
         try:
-            tr_a_sym = tr_M_element(atom_elem, 3 * A)
-            tr_f_sym = tr_M_element(free_elem, 3 * A)
+            tr_a_sym = tr_M_element(atom_elem, 3 * A, simplify=False)
+            tr_f_sym = tr_M_element(free_elem, 3 * A, simplify=False)
             tr_M_atom = complex(sp.N(tr_a_sym.subs(q_sym, Q0)))
             tr_M_free = complex(sp.N(tr_f_sym.subs(q_sym, Q0)))
             if abs(tr_M_atom.imag) < 1e-9:
@@ -515,8 +515,8 @@ if __name__ == "__main__":
                                    m_pp=m_pp, m_pn=m_pn, m_nn=m_nn)
         ae, _ = div.reduce(ae, engine='laurent')
         fe, _ = div.reduce(fe, engine='laurent')
-        ta = complex(sp.N(tr_M_element(ae, 3 * (Z + N)).subs(q_sym, Q0)))
-        tf = complex(sp.N(tr_M_element(fe, 3 * (Z + N)).subs(q_sym, Q0)))
+        ta = complex(sp.N(tr_M_element(ae, 3 * (Z + N), simplify=False).subs(q_sym, Q0)))
+        tf = complex(sp.N(tr_M_element(fe, 3 * (Z + N), simplify=False).subs(q_sym, Q0)))
         if abs(ta.imag) < 1e-9: ta = ta.real
         if abs(tf.imag) < 1e-9: tf = tf.real
         _CANON_CACHE[key] = (ta, tf)
