@@ -1,9 +1,13 @@
-"""Unit and scale-factor survey. Exact Fractions at q=9/4 for closure, Decimal(50) at the proton pin.
+"""Unit and scale-factor survey. Exact Fractions at q=9/4 for closure, mpmath (substrate dps) at the proton pin.
 Measured constants (CODATA 2022) appear only in comparison lines, never in a derivation."""
 from fractions import Fraction as F
-from decimal import Decimal as D, getcontext
-getcontext().prec = 50
-Q0 = D("1.1099785827513808")  # proton pin (string, no float)
+import sys, os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "tools", "qou-substrate", "python"))
+from mpmath import mp, mpf as D
+from qou_substrate.precision import COMPUTE_DPS
+from qou_substrate.constants import Q_50_DIGIT_STR, M_E_MEV_STR
+mp.workdps(COMPUTE_DPS).__enter__()  # substrate precision for the whole run, not a local choice
+Q0 = D(Q_50_DIGIT_STR)  # proton pin from the constants module
 
 def prims(q, sq):  # sq = sqrt(q), passed in so exact and Decimal share one code path
     h = (q-1)/q; c = 1/(q-1); G = q*q/(q-1)**4
@@ -26,14 +30,14 @@ print("  c*hbar =", p["c"]*p["h"], "= 1/q =", 1/F(9,4))
 print("  E0/m_e = c^2*hbar =", p["c"]**2*p["h"], "= 1/(q(q-1)) =", 1/(F(9,4)*F(5,4)))
 
 print("== U2 scale factors at q0")
-q = Q0; sq = q.sqrt(); p = prims(q, sq)
+q = Q0; sq = mp.sqrt(q); p = prims(q, sq)
 print("  lG/lI =", p["lG"], " (sqrt q)")
 print("  tI/tG =", p["tI"]/p["tG"], " vs sqrt(q)*c^2 =", sq*p["c"]**2)
 print("  EG/EI =", p["EG"]/p["EI"], " vs sqrt(q)*c^2 =", sq*p["c"]**2)
 print("  c / (lI/tI) =", p["c"]/(1/p["tI"]), " vs q/(q-1)^2 =", q/(q-1)**2)
 
 print("== U3 candidate step energies (m_e units) and kelvin  [comparison: m_e c^2=0.51099895069 MeV, k_B=8.617333262e-11 MeV/K]")
-ME = D("0.51099895069"); KB = D("8.617333262e-11"); T = p["h"]
+ME = D(M_E_MEV_STR); KB = D("8.617333262e-11"); T = p["h"]
 cands = {"m_e": D(1), "m_e c^2": p["c"]**2, "E0=m_e c^2 hbar": p["c"]**2*p["h"],
          "m_e c^2 hbar^2": p["c"]**2*p["h"]**2,
          "B3 U-1 unit m_e/f": (q**4+1)/(q*q*(q*q-1)),
@@ -53,7 +57,7 @@ x = ME/mP*p["mG"]
 print(f"  m_e/m_P = {ME/mP:.4e}; m_P^G = {p['mG']:.6f}; m_e = {x:.4e} step masses; step mass = {1/x:.3e} m_e")
 
 print("== U6 Reeb-step thermal energy")
-lnq = q.ln(); eps = p["h"]*lnq
+lnq = mp.log(q); eps = p["h"]*lnq
 print(f"  ln q = {lnq:.8f}; eps = hbar ln q = {eps:.8f}; eps/T = {eps/T:.8f}")
 print(f"  eps vs E_I=hbar^2: ratio {eps/p['EI']:.6f} = ln q / hbar")
 
