@@ -22,7 +22,7 @@
   ],
   "label": "prf:topological-mass-cat-descended",
   "kind": "proof",
-  "title": "Proof that the descended term equals the base-level mass",
+  "title": "Proof of the trace identity for the descended term",
   "uses": [
     "papers/quantum-observable-universe/blocks/lem-topological-mass-cat-descended"
   ],
@@ -61,17 +61,16 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-topological-mass-cat-descended</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:topological-mass-cat-descended">en/quantum-observable-universe/#prf:topological-mass-cat-descended</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof that the descended term equals the base-level mass.</strong> <strong>Proof sketch.</strong> The trace identity <code class="language-math math-inline">\mathrm{tr}(\hat{\tau}_n(\alpha)) = \mathrm{tr}_n(\mathfrak{d}_{n+1}(\alpha))</code> is proved below; the identification <code class="language-math math-inline">\mathfrak{d}_{n+1}(\alpha) = \alpha_0</code> of the descended mass integrand with the mass integrand of the base-level cycle is not proved, and requires that the base-level descent <code class="language-math math-inline">\varrho_0</code> be defined so that compression by <code class="language-math math-inline">r_n</code>, <code class="language-math math-inline">\ell_n</code> commutes with <code class="language-math math-inline">(\int_A \otimes \mathrm{id}) \circ \Delta</code>.</p>
-<p>By definition (<a href="../../../../../en/quantum-observable-universe/#def:descent-involution">descent projection</a>), <code class="language-math math-inline">\hat{\tau}_n(\alpha) = \ell_n \circ \mathfrak{d}_{n+1}(\alpha) \circ r_n</code>, where <code class="language-math math-inline">\mathfrak{d}_{n+1}(\alpha) = r_n \circ \alpha \circ \ell_n</code> and <code class="language-math math-inline">r_n \circ \ell_n = \mathrm{id}_{A_n}</code>. Cyclicity of the categorical trace for the pair of morphisms <code class="language-math math-inline">\ell_n \circ \mathfrak{d}_{n+1}(\alpha) \colon A_n \to A_{n+1}</code> and <code class="language-math math-inline">r_n \colon A_{n+1} \to A_n</code> gives</p>
-<pre><code class="language-math math-display">  \mathrm{tr}(\hat{\tau}_n(\alpha))
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the trace identity for the descended term.</strong> The descent projection goes down to level <code class="language-math math-inline">n</code>, applies the descended integrand there, and comes back up. A trace does not see a change of basepoint along such a round trip: moving the final step <code class="language-math math-inline">r_n</code> round to the front leaves the trace unchanged, and in front it meets <code class="language-math math-inline">\ell_n</code>, which it undoes. So the trace at level <code class="language-math math-inline">n+1</code> collapses to a trace at level <code class="language-math math-inline">n</code>.</p>
+<p>In detail, put <code class="language-math math-inline">f = \ell_n \circ \mathfrak{d}_{n+1}(\alpha) \colon A_n \to A_{n+1}</code>. Then <code class="language-math math-inline">\hat{\tau}_n(\alpha) = f \circ r_n</code>, first <code class="language-math math-inline">r_n \colon A_{n+1} \to A_n</code> and then <code class="language-math math-inline">f</code>. For linear maps between finite free modules over a commutative ring the trace is cyclic, <code class="language-math math-inline">\mathrm{tr}(f \circ r_n) = \mathrm{tr}_n(r_n \circ f)</code>, even though <code class="language-math math-inline">f \circ r_n</code> and <code class="language-math math-inline">r_n \circ f</code> live on different modules. Now <code class="language-math math-inline">r_n \circ f = (r_n \circ \ell_n) \circ \mathfrak{d}_{n+1}(\alpha) = \mathfrak{d}_{n+1}(\alpha)</code>, because <code class="language-math math-inline">r_n \circ \ell_n</code> is the identity. Hence</p>
+<pre><code class="language-math math-display">  \mathrm{tr}\bigl(\hat{\tau}_n(\alpha)\bigr)
   =
   \mathrm{tr}_n\bigl(r_n \circ \ell_n \circ \mathfrak{d}_{n+1}(\alpha)\bigr)
   =
-  \mathrm{tr}_n(\mathfrak{d}_{n+1}(\alpha)).</code></pre>
-<p>If <code class="language-math math-inline">\mathfrak{d}_{n+1}(\alpha) = \alpha_0</code>, where <code class="language-math math-inline">\alpha_0 = (\int_A \otimes \mathrm{id}) \circ \Delta \circ \varrho_0</code> is the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-mass-identity">mass integrand</a> of the base-level cycle, then <code class="language-math math-inline">\lVert \mathrm{tr}(\hat{\tau}_n(\alpha)) \rVert = \lVert \mathrm{tr}_n(\alpha_0) \rVert = \mathfrak{m}(\varrho_0)</code>.
-<code class="language-math math-inline">\square</code></p>
+  \mathrm{tr}_n\bigl(\mathfrak{d}_{n+1}(\alpha)\bigr).</code></pre>
+<p>Nothing about <code class="language-math math-inline">\alpha</code> is used beyond its being an endomorphism of <code class="language-math math-inline">A_{n+1}</code>; in particular the argument needs no order or norm on <code class="language-math math-inline">R</code>. Under hypothesis (D) one substitutes <code class="language-math math-inline">\alpha_0</code> for <code class="language-math math-inline">\mathfrak{d}_{n+1}(\alpha)</code> in the right-hand side, which gives the second claim. Hypothesis (D) asks that compressing by <code class="language-math math-inline">r_n</code> and <code class="language-math math-inline">\ell_n</code> commute with <code class="language-math math-inline">(\int_A \otimes \mathrm{id}) \circ \Delta</code>; it is not derived here. <code class="language-math math-inline">\square</code></p>
 </div>
-<div class="fa-block fa-block-lemma" markdown="1">
+<div class="fa-block fa-block-remark" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/topological-mass-cat-descended-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/topological-mass-cat-descended-proof.md</a>.</p>
@@ -79,7 +78,7 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>prf:topological-mass-cat-descended</dd>
 <dt>kind</dt><dd>proof</dd>
-<dt>title</dt><dd>Proof that the descended term equals the base-level mass</dd>
+<dt>title</dt><dd>Proof of the trace identity for the descended term</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/lem-topological-mass-cat-descended</dd>
 <dt>text</dt><dd>topological-mass-cat-descended-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>

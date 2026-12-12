@@ -368,7 +368,7 @@ addEventListener("DOMContentLoaded", () => {
 <p class="fa-downloads">Download the current version: <a href="../../en/unital-groebner-bases/export/unital-groebner-bases-public-comment-latest.pdf" download type="application/pdf">PDF</a> · <a href="../../en/unital-groebner-bases/export/unital-groebner-bases-public-comment-latest.docx" download type="application/vnd.openxmlformats-officedocument.wordprocessingml.document">Word (.docx)</a> · <a href="../../en/unital-groebner-bases/export/">all formats</a></p>
 <div class="fa-front">
 <p class="fa-authors">Frederick Leitner, Robert Pawloski</p>
-<p class="fa-date">2026-12-12 <span class="fa-date-commit">(commit <a href="https://github.com/litlfred/qou/commit/8213f34052f314300aeb1c2a594ca9ededdef470"><code>8213f34052f</code></a>)</span></p>
+<p class="fa-date">2026-12-12 <span class="fa-date-commit">(commit <a href="https://github.com/litlfred/qou/commit/d6d1a2e09a4a8e8cac53666fa631ec5b03c7a140"><code>d6d1a2e09a4</code></a>)</span></p>
 </div>
 </div>
 <div class="fa-front-side">
@@ -454,8 +454,8 @@ will prove the following:</p>
 <div class="fa-block fa-block-theorem" markdown="1">
 </div>
 <p><a id="thm:ugb-main"></a>
-<a class="fa-block-kind" href="../../en/unital-groebner-bases/assets/#theorem" title="Every 定理 1.3 in this document">定理 1.3</a> <strong><a class="fa-block-title" href="../../v0/papers/unital-groebner-bases/blocks/thm-ugb-main/" title="This block on its own page">Theorem 2.</a></strong> Let <code class="language-math math-inline">R</code> be a commutative algebra with unity. Let <code class="language-math math-inline">A</code> be an <code class="language-math math-inline">R</code>-algebra which is
-free as an <code class="language-math math-inline">R</code>-module and without quasi-zeros. Let <code class="language-math math-inline">(\mathcal{B},&#x3C;)</code> be an
+<a class="fa-block-kind" href="../../en/unital-groebner-bases/assets/#theorem" title="Every 定理 1.3 in this document">定理 1.3</a> <strong><a class="fa-block-title" href="../../v0/papers/unital-groebner-bases/blocks/thm-ugb-main/" title="This block on its own page">Theorem 2.</a></strong> Let <code class="language-math math-inline">R</code> be a commutative algebra with unity. Let <code class="language-math math-inline">A</code> be the free associative
+<code class="language-math math-inline">R</code>-algebra on a set of generators. Let <code class="language-math math-inline">(\mathcal{B},&#x3C;)</code> be an
 <a href="#def:admissible-system">admissible system</a> on <code class="language-math math-inline">A</code> and let <code class="language-math math-inline">I</code> be a two-sided
 ideal of <code class="language-math math-inline">A</code> with a <a href="#def:unital">unital</a> <a href="#def:groebner-basis">Gröbner basis</a>
 <code class="language-math math-inline">\mathcal{G}</code>. Define <code class="language-math math-inline">\tilde{O}(\mathcal{G})</code> to be the free <code class="language-math math-inline">R</code>-module spanned
@@ -466,6 +466,7 @@ by the monomials which do not occur as leading monomials of members of
 free <code class="language-math math-inline">R</code>-modules.</li>
 <li><code class="language-math math-inline">A = I \oplus \tilde{O}(\mathcal{G})</code>.</li>
 </ol>
+<p>The source states the theorem for an arbitrary <code class="language-math math-inline">R</code>-algebra that is free as an <code class="language-math math-inline">R</code>-module and without quasi-zeros; that generality is not proved here.</p>
 <p><em>Editorial notes.</em> (a) The source has "a <code class="language-math math-inline">k</code>-module isomorphism" in (1); no <code class="language-math math-inline">k</code>
 is in scope and the isomorphism is one of free <code class="language-math math-inline">R</code>-modules, so <code class="language-math math-inline">R</code> is written.
 (b) "Let <code class="language-math math-inline">R</code> be a commutative algebra with unity" is kept as printed; the
@@ -880,10 +881,13 @@ one is written. (d) As in the source, <code class="language-math math-inline">g_
 <div class="fa-block fa-block-corollary" markdown="1">
 <p><a id="cor:pbw"></a>
 <a class="fa-block-kind" href="../../en/unital-groebner-bases/assets/#corollary" title="Every 推论 2.19 in this document">推论 2.19</a> <strong><a class="fa-block-title" href="../../v0/papers/unital-groebner-bases/blocks/cor-pbw/" title="This block on its own page">Corollary 9 (PBW).</a></strong> Let <code class="language-math math-inline">\mathfrak{g}</code> be a Lie algebra over <code class="language-math math-inline">R</code>, a commutative ring with unity,
-with Lie bracket <code class="language-math math-inline">[\ ,\ ]_{\mathfrak{g}}</code>. Then:</p>
+with Lie bracket <code class="language-math math-inline">[\ ,\ ]_{\mathfrak{g}}</code>, that is free as an <code class="language-math math-inline">R</code>-module on a
+finite basis of at least two elements. Then:</p>
 <pre><code class="language-math math-display">\mathfrak{U}\mathfrak{g} = T\mathfrak{g}/J \text{ where } J = \left( xy - yx - [x,y]_{\mathfrak{g}} \mid x, y \in \mathfrak{g} \hookrightarrow T\mathfrak{g} \right)</code></pre>
 <p>is isomorphic as an <code class="language-math math-inline">R</code>-module to <code class="language-math math-inline">S\mathfrak{g}</code>, the symmetric algebra on
 <code class="language-math math-inline">\mathfrak{g}</code>.</p>
+<p>The source states the result without the finiteness hypothesis; the infinite-basis
+case is not proved here.</p>
 <p><em>Editorial notes.</em> (a) The source writes "lie algebra" and "lie bracket";
 capitalised.</p>
 <p>(b) <em>Proposed erratum (2026-12-04, not yet settled by the author).</em> As printed

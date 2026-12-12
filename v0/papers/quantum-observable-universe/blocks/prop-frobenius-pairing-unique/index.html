@@ -34,7 +34,7 @@
     "frobenius-pairing",
     "quantum-universe"
   ],
-  "leanRef": "qou:QOU.FrobeniusHopfData.frobeniusForm_unique_of_schur",
+  "leanRef": "qou:QOU.frobenius_pairing_unique",
   "text": "frobenius-pairing-unique.md",
   "leanSource": "frobenius-pairing-unique.lean",
   "provenance": "authored"
@@ -71,11 +71,10 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-frobenius-pairing-unique</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:frobenius-pairing-unique">en/quantum-observable-universe/#prop:frobenius-pairing-unique</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition I.1.27</span> <strong>Uniqueness of the Frobenius pairing.</strong> The Frobenius pairing is canonical up to overall scale. Let <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> be a <a href="../../../../../en/quantum-observable-universe/#def:quantum-universe">quantum universe</a> such that the <code class="language-math math-inline">R</code>-algebra <code class="language-math math-inline">B := \tau(A)</code> is finitely generated projective as an <code class="language-math math-inline">R</code>-module and <strong>central</strong>, <code class="language-math math-inline">Z(B) = R \cdot 1_B</code>. Any two non-degenerate <strong>symmetric</strong> Frobenius forms <code class="language-math math-inline">\int_A^{(1)}, \int_A^{(2)} \colon A \to \mathbf{1}</code> differ by an invertible scalar:</p>
-<pre><code class="language-math math-display">  \int_A^{(2)} \;=\; c  \int_A^{(1)}
-  \qquad\text{for some } c \in \mathrm{Aut}_{\mathbf{C}}(\mathbf{1}) \cong R^{\times}.</code></pre>
-<p>The induced <a href="../../../../../en/quantum-observable-universe/#def:frobenius-pairing">Frobenius pairings</a> <code class="language-math math-inline">\langle \cdot, \cdot \rangle_i = \int_A^{(i)} \circ \mu</code> differ by the same scalar.</p>
-<p>Neither hypothesis can be dropped: for <code class="language-math math-inline">B = M_n(R)</code> the forms <code class="language-math math-inline">x \mapsto \mathrm{tr}(a x)</code> with <code class="language-math math-inline">a</code> invertible and non-scalar are non-degenerate, non-symmetric, and not proportional to <code class="language-math math-inline">\mathrm{tr}</code>; and for <code class="language-math math-inline">B = R \times R</code> with <code class="language-math math-inline">2 \in R^{\times}</code> the symmetric forms <code class="language-math math-inline">(x, y) \mapsto x + y</code> and <code class="language-math math-inline">(x, y) \mapsto x + 2y</code> are not proportional.</p>
+<p><span class="fa-block-kind">Proposition I.1.27</span> <strong>Uniqueness of the Frobenius pairing.</strong> The Frobenius pairing is canonical up to overall scale. Let <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> be a <a href="../../../../../en/quantum-observable-universe/#def:quantum-universe">quantum universe</a> such that the <code class="language-math math-inline">R</code>-algebra <code class="language-math math-inline">B := \tau(A)</code> is finitely generated projective as an <code class="language-math math-inline">R</code>-module and <strong>central</strong>: the structure map <code class="language-math math-inline">R \to Z(B)</code>, <code class="language-math math-inline">r \mapsto r \cdot 1_B</code>, is an isomorphism, so <code class="language-math math-inline">Z(B) = R \cdot 1_B</code>. Call a Frobenius form <code class="language-math math-inline">\int_A \colon A \to \mathbf{1}</code> <strong>non-degenerate</strong> when, for <code class="language-math math-inline">\lambda := \tau(\int_A) \colon B \to R</code>, the map <code class="language-math math-inline">B \to B^{*}</code>, <code class="language-math math-inline">a \mapsto \lambda(a\,\cdot\,)</code>, is an isomorphism, and <strong>symmetric</strong> when <code class="language-math math-inline">\lambda(xy) = \lambda(yx)</code>. Any two non-degenerate symmetric Frobenius forms <code class="language-math math-inline">\int_A^{(1)}, \int_A^{(2)}</code> differ, after <code class="language-math math-inline">\tau</code>, by an invertible scalar:</p>
+<pre><code class="language-math math-display">  \tau\Bigl(\int_A^{(2)}\Bigr) \;=\; c \, \tau\Bigl(\int_A^{(1)}\Bigr)
+  \qquad\text{for some } c \in R^{\times}.</code></pre>
+<p>If moreover <code class="language-math math-inline">\tau</code> is faithful on morphisms <code class="language-math math-inline">A \to \mathbf{1}</code> (as it is on the observable quotient <code class="language-math math-inline">\mathbf{C}_\tau</code>), then <code class="language-math math-inline">\int_A^{(2)} = c \int_A^{(1)}</code> with <code class="language-math math-inline">c \in \mathrm{Aut}_{\mathbf{C}}(\mathbf{1}) \cong R^{\times}</code>, and the induced <a href="../../../../../en/quantum-observable-universe/#def:frobenius-pairing">Frobenius pairings</a> <code class="language-math math-inline">\langle \cdot, \cdot \rangle_i = \int_A^{(i)} \circ \mu</code> differ by the same scalar.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -89,7 +88,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-frobenius-pairing-exists</dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-frobenius-pairing-unique</dd>
 <dt>tags</dt><dd><ul><li>uniqueness</li><li>frobenius-pairing</li><li>quantum-universe</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.FrobeniusHopfData.frobeniusForm_unique_of_schur</dd>
+<dt>leanRef</dt><dd>qou:QOU.frobenius_pairing_unique</dd>
 <dt>text</dt><dd>frobenius-pairing-unique.md</dd>
 <dt>leanSource</dt><dd>frobenius-pairing-unique.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

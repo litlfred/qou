@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-chirality-from-frobenius-self-pairing",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:chirality-from-frobenius-self-pairing",
+  "kind": "conjecture",
+  "title": "Chirality factor from Frobenius self-pairing: $a_K = \\langle \\beta, \\beta^{\\ast} \\rangle_\\tau$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-frobenius-self-pairing-chirality"
+  ],
+  "tags": [
+    "chirality",
+    "frobenius",
+    "self-pairing",
+    "writhe",
+    "amphichiral",
+    "borromean",
+    "categorical"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.ChiralityFrobenius.chirality_amphichiral_via_qInt3",
+  "text": "chirality-from-frobenius-self-pairing.md",
+  "provenance": "authored"
+}

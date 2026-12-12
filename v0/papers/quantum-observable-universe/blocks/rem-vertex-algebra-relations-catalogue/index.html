@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:vertex-algebra-relations-catalogue</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-vertex-algebra-relations-catalogue",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:vertex-algebra-relations-catalogue",
+  "kind": "remark",
+  "title": "The QU and QUO axioms as relations on Hecke generators",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-vertex-algebra-relations",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
+    "papers/quantum-observable-universe/blocks/prop-frobenius-relation",
+    "papers/quantum-observable-universe/blocks/prop-categorical-dq-squared",
+    "papers/quantum-observable-universe/blocks/rem-hodge-laplacian-relation",
+    "papers/quantum-observable-universe/blocks/prop-cohomological-embedding",
+    "papers/quantum-observable-universe/blocks/rem-instanton-on-shell",
+    "papers/quantum-observable-universe/blocks/conj-cosimplicial-crossed-groupoid"
+  ],
+  "cites": [
+    "references/kassel1995",
+    "references/jones1987",
+    "references/yekutieli2010"
+  ],
+  "tags": [
+    "vertex-operator",
+    "hecke-algebra",
+    "knot-coordinates",
+    "relations",
+    "catalogue"
+  ],
+  "text": "vertex-algebra-relations-catalogue.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-vertex-algebra-relations-catalogue/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:vertex-algebra-relations-catalogue</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-vertex-algebra-relations-catalogue</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:vertex-algebra-relations-catalogue">en/quantum-observable-universe/#rem:vertex-algebra-relations-catalogue</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>The QU and QUO axioms as relations on Hecke generators.</strong> Each QU and QUO axiom is a statement about the braided category <code class="language-math math-inline">\mathbf{C}</code>, and two functors carry the category into braid words: the Hecke representation <code class="language-math math-inline">\rho_n\colon B_n \to H_n(R, q)</code> sends each crossing to a Hecke generator, and the fibre functor sends each closed diagram to its Markov trace (<a href="../../../../../en/quantum-observable-universe/#thm:jones-markov-trace">Jones--Markov trace</a>). An axiom that equates two morphisms therefore becomes an identity among Hecke words, and an axiom about closed diagrams becomes an identity under <code class="language-math math-inline">\mathrm{tr}_M</code>. This remark records the resulting relations in <strong>knot coordinates</strong>: braid words in <code class="language-math math-inline">\sigma_i</code>, the affine coordinate <code class="language-math math-inline">z</code> on <code class="language-math math-inline">\mathcal{S}_p</code>, the Markov trace <code class="language-math math-inline">\mathrm{tr}_M</code>, and cup/cap morphisms <code class="language-math math-inline">\cup\colon \mathbf{1} \to V^{\vee} \otimes V</code>, <code class="language-math math-inline">\cap\colon V \otimes V^{\vee} \to \mathbf{1}</code>, coupled with the Hecke--Skein dictionary <code class="language-math math-inline">\sigma_i \leftrightarrow L_+</code>, <code class="language-math math-inline">\sigma_i^{-1} \leftrightarrow L_-</code>, <code class="language-math math-inline">1 \leftrightarrow L_0</code>. There are <strong>25 relations</strong>, 13 structural (the QU/QUO axioms QU-1 through QUO-4) and 12 cohomological (C-1 through C-10), collected in <a href="../../../../../en/quantum-observable-universe/#tbl:vertex-algebra-relations-table2-data">Table 2</a> and <a href="../../../../../en/quantum-observable-universe/#tbl:vertex-algebra-relations-table3-data">Table 3</a>. Two of them are proved here, observability (QUO-2) and the skein balance of a linear trace (QUO-3a), in <a href="../../../../../en/quantum-observable-universe/#prop:vertex-algebra-relations">the proposition</a>; the others are recorded as the translation of the axioms and are not proved here. That the 25 relations present the vertex algebra of a QUO is <a href="../../../../../en/quantum-observable-universe/#conj:vertex-algebra-presentation">a conjecture</a>.</p>
+<p>On the Wedderburn blocks: at generic <code class="language-math math-inline">q</code> the algebra <code class="language-math math-inline">H_n(q)</code> is split semisimple, so a central element, in particular an adjoint invariant, acts on each block <code class="language-math math-inline">\mathrm{End}(V_\lambda)</code> as a scalar, and is a combination <code class="language-math math-inline">\sum_\lambda c_\lambda e_\lambda</code> of the central idempotents.</p>
+<hr>
+<h2>QU Axioms (Quantum Universe)</h2>
+<h3>QOU-1: Rigid braided monoidal structure (rigidity is a quantum-observable-universe condition; a quantum universe is braided but not rigid)</h3>
+<p>The braiding <code class="language-math math-inline">c_{V,V}</code> acts on <code class="language-math math-inline">V^{\otimes n}</code> via the Hecke representation <code class="language-math math-inline">\rho_n\colon B_n \to H_n(R, q)</code>. Write <code class="language-math math-inline">\sigma_i</code> both for the braid generator in <code class="language-math math-inline">B_n</code> and for its image <code class="language-math math-inline">\rho_n(\sigma_i)</code> in <code class="language-math math-inline">H_n(R, q)</code>. Three families of relations encode rigidity and braiding:</p>
+<p><strong>(QU-1a) Hecke relation</strong> (quadratic):</p>
+<pre><code class="language-math math-display">  \sigma_i^2 =  (q - q^{-1})\sigma_i + 1
+  \qquad (1 \leq i \leq n-1).</code></pre>
+<p>Equivalently, <code class="language-math math-inline">(\sigma_i - q)(\sigma_i + q^{-1}) = 0</code>. The eigenvalues <code class="language-math math-inline">q</code> (symmetric/bosonic channel) and <code class="language-math math-inline">-q^{-1}</code> (antisymmetric/fermionic channel) correspond to the two OPE channels of the vertex algebra.</p>
+<p><strong>(QU-1b) Yang--Baxter relation</strong> (braid relation):</p>
+<pre><code class="language-math math-display">  \sigma_i \sigma_{i+1} \sigma_i
+  = 
+  \sigma_{i+1} \sigma_i \sigma_{i+1}
+  \qquad (1 \leq i \leq n-2).</code></pre>
+<p>This is the hexagon axiom of the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-braided-monoidal-category">braided monoidal category</a>, expressed in the Hecke basis.</p>
+<p><strong>(QU-1c) Far-commutativity</strong>:</p>
+<pre><code class="language-math math-display">  \sigma_i \sigma_j =  \sigma_j \sigma_i
+  \qquad (|i - j| \geq 2).</code></pre>
+<p>Strands that do not share a crossing commute. This encodes the locality of the vertex algebra OPE.</p>
+<p><strong>(QU-1d) Snake identities</strong> (rigidity):</p>
+<p>The cup <code class="language-math math-inline">\cup\colon \mathbf{1} \to V^{\vee} \otimes V</code> and cap <code class="language-math math-inline">\cap\colon V \otimes V^{\vee} \to \mathbf{1}</code> satisfy:</p>
+<pre><code class="language-math math-display">  (\cap \otimes \mathrm{id}_V) \circ
+  (\mathrm{id}_V \otimes \cup)
+  =  \mathrm{id}_V,</code></pre>
+<pre><code class="language-math math-display">  (\mathrm{id}_{V^{\vee}} \otimes \cap) \circ
+  (\cup \otimes \mathrm{id}_{V^{\vee}})
+  =  \mathrm{id}_{V^{\vee}}.</code></pre>
+<p>In the graphical calculus, these are the zig-zag straightenings. In knot coordinates, <code class="language-math math-inline">\cup</code> and <code class="language-math math-inline">\cap</code> are the Markov-trace cup/cap insertions: the contour-integral endpoints of <code class="language-math math-inline">Y(a, z)</code> around the Reeb fibre.</p>
+<h3>QU-2: Frobenius--Hopf relations</h3>
+<p>The operations multiplication <code class="language-math math-inline">\mu</code>, comultiplication <code class="language-math math-inline">\Delta</code>, unit <code class="language-math math-inline">\eta</code>, counit <code class="language-math math-inline">\varepsilon</code>, antipode <code class="language-math math-inline">S</code>, and Frobenius form <code class="language-math math-inline">\int_A</code> act on braid closures:</p>
+<p><strong>(QU-2a) Associativity</strong>:</p>
+<pre><code class="language-math math-display">  \mu \circ (\mu \otimes \mathrm{id})
+  = 
+  \mu \circ (\mathrm{id} \otimes \mu)
+  \colon A^{\otimes 3} \to A.</code></pre>
+<p>In knot coordinates: merging three strands is independent of grouping. For braid words <code class="language-math math-inline">\beta_1, \beta_2, \beta_3</code>:</p>
+<pre><code class="language-math math-display">  \mathrm{tr}_M\!\bigl(
+    \rho(\beta_1 \cdot \beta_2) \cdot \rho(\beta_3)
+  \bigr)
+  = 
+  \mathrm{tr}_M\!\bigl(
+    \rho(\beta_1) \cdot \rho(\beta_2 \cdot \beta_3)
+  \bigr).</code></pre>
+<p><strong>(QU-2b) Frobenius relation</strong> (sliding):</p>
+<pre><code class="language-math math-display">  (\mu \otimes \mathrm{id}) \circ
+  (\mathrm{id} \otimes \Delta)
+  = 
+  \Delta \circ \mu
+  = 
+  (\mathrm{id} \otimes \mu) \circ
+  (\Delta \otimes \mathrm{id}).</code></pre>
+<p>In knot coordinates, this constitutes the <strong>saddle-point relation</strong>: a strand merge followed by a split equals a split followed by a merge. Graphically, this is the genus-<code class="language-math math-inline">0</code> cobordism identity: composing a pair of pants either way yields the same surface.</p>
+<p><strong>(QU-2c) Non-degenerate Frobenius pairing</strong> (<code class="language-math math-inline">A \cong A^{\vee}</code>):</p>
+<p>The Frobenius pairing <code class="language-math math-inline">\int_A \circ \mu\colon A \otimes A \to \mathbf{1}</code> defines the <strong>Markov trace of the product</strong>:</p>
+<pre><code class="language-math math-display">  \langle a, b \rangle_F
+  = 
+  \int_A \mu(a \otimes b)
+  = 
+  \mathrm{tr}_M\!\bigl(\rho(\hat{\beta}_a \cdot \hat{\beta}_b)\bigr),</code></pre>
+<p>where <code class="language-math math-inline">\hat{\beta}_a</code> is the braid word representing state <code class="language-math math-inline">a</code>. Non-degeneracy requires that for every nonzero braid word <code class="language-math math-inline">\beta</code>, there exists a <code class="language-math math-inline">\beta'</code> such that <code class="language-math math-inline">\mathrm{tr}_M(\rho(\beta \cdot \beta')) \neq 0</code>.</p>
+<p><strong>(QU-2d) Hopf (antipode) relation</strong>:</p>
+<pre><code class="language-math math-display">  \mu \circ (S \otimes \mathrm{id}) \circ \Delta
+  = 
+  \eta \circ \varepsilon
+  = 
+  \mu \circ (\mathrm{id} \otimes S) \circ \Delta.</code></pre>
+<p>In knot coordinates, the antipode <code class="language-math math-inline">S</code> is the <strong>braid reversal</strong> (orientation reversal of all crossings):</p>
+<pre><code class="language-math math-display">  S(\sigma_i) =  \sigma_i^{-1}
+  =  \sigma_i - (q - q^{-1})
+  \qquad\text{(from the Hecke relation)}.</code></pre>
+<p>The Hopf relation states that closing a braid word against its reverse yields the unknot (vacuum):</p>
+<pre><code class="language-math math-display">  \mathrm{tr}_M\!\bigl(
+    \rho(\beta) \cdot \rho(\beta^{-1})
+  \bigr)
+  = 
+  \mathrm{tr}_M(1)
+  = 
+  J_{0_1}(q).</code></pre>
+<p><strong>(QU-2e) Coassociativity and counit</strong>:</p>
+<pre><code class="language-math math-display">  (\Delta \otimes \mathrm{id}) \circ \Delta
+  = 
+  (\mathrm{id} \otimes \Delta) \circ \Delta,
+  \qquad
+  (\varepsilon \otimes \mathrm{id}) \circ \Delta
+  = 
+  \mathrm{id}
+  = 
+  (\mathrm{id} \otimes \varepsilon) \circ \Delta.</code></pre>
+<p>In knot coordinates: splitting a strand into three is independent of grouping. The counit (trace evaluation at the unknot) acts as the unit for splitting.</p>
+<h3>QU-3: Fibre functor (Markov trace)</h3>
+<p>The fibre functor <code class="language-math math-inline">\tau\colon \mathbf{C} \to R\text{-Mod}</code> realises the Jones--Markov trace (<a href="../../../../../en/quantum-observable-universe/#thm:jones-markov-trace">Jones--Markov trace</a>). Its defining relation on Hecke generators is:</p>
+<p><strong>(QU-3a) Markov property I</strong> (conjugation invariance):</p>
+<pre><code class="language-math math-display">  \mathrm{tr}_M\!\bigl(\sigma_i \cdot w\bigr)
+  = 
+  \mathrm{tr}_M\!\bigl(w \cdot \sigma_i\bigr)
+  \qquad \forall w \in H_n(R, q).</code></pre>
+<p><strong>(QU-3b) Markov property II</strong> (stabilisation):</p>
+<pre><code class="language-math math-display">  \mathrm{tr}_M\!\bigl(w \cdot \sigma_n\bigr)
+  = 
+  z\,\mathrm{tr}_M(w),
+  \qquad
+  \mathrm{tr}_M\!\bigl(w \cdot \sigma_n^{-1}\bigr)
+  = 
+  z_-\,\mathrm{tr}_M(w)
+  \qquad \text{for } w \in H_n(R, q) \subset H_{n+1}(R, q),</code></pre>
+<p>where <code class="language-math math-inline">z = \dfrac{q^3}{q^2 + 1}</code> is the Markov parameter on positive crossings and <code class="language-math math-inline">z_- = z - (q - q^{-1}) = \dfrac{1}{q(q^2 + 1)}</code> is the induced weight on negative crossings.</p>
+<p><strong>(QU-3c) Quotient faithfulness</strong>:</p>
+<pre><code class="language-math math-display">  \mathrm{tr}_M\!\bigl(\rho(\beta) \cdot w'\bigr) = 0
+   \;\;\forall w' \in H_n(R, q)
+  \quad\Longleftrightarrow\quad
+  \rho(\beta) \in \mathrm{rad}\,\mathrm{tr}_M.</code></pre>
+<p>At <code class="language-math math-inline">z = q^3/(q^2 + 1)</code>, the trace radical <code class="language-math math-inline">\mathrm{rad}\,\mathrm{tr}_M \subset H_n(R, q)</code> vanishes for <code class="language-math math-inline">n \leq 2</code> and is spanned for <code class="language-math math-inline">n \geq 3</code> by the Wedderburn blocks of Young diagrams with at least three rows, so <code class="language-math math-inline">\mathrm{tr}_M</code> descends faithfully to the Temperley--Lieb quotient <code class="language-math math-inline">\mathrm{TL}_n(q) \cong H_n(R, q)/\mathrm{rad}\,\mathrm{tr}_M</code> of rank <code class="language-math math-inline">C_n = \frac{1}{n+1}\binom{2n}{n}</code>.</p>
+<h3>QU-4: Differential calculus (translation operator)</h3>
+<p>The Kähler differentials <code class="language-math math-inline">\Omega^1(A)</code> in the vertex algebra are generated by the <strong>translation operator</strong> <code class="language-math math-inline">L_{-1} = j</code> (jet prolongation):</p>
+<p><strong>(QU-4a) Translation relation</strong>:</p>
+<pre><code class="language-math math-display">  [L_{-1}, Y(a, z)]
+  = 
+  \partial_z Y(a, z)
+  = 
+  Y(L_{-1} a, z).</code></pre>
+<p>In Hecke generators, the mode expansion yields:</p>
+<pre><code class="language-math math-display">  [L_{-1}, a_m] =  -m a_{m-1},</code></pre>
+<p>where <code class="language-math math-inline">a_m = \mathrm{tr}_M(\check{R}_{(a)} z^m)</code> is the <code class="language-math math-inline">m</code>-th mode of the vertex operator.</p>
+<p><strong>(QU-4b) Vacuum axiom</strong>:</p>
+<pre><code class="language-math math-display">  Y(|0\rangle, z) =  \mathrm{id}_V, \qquad
+  L_{-1}|0\rangle =  0.</code></pre>
+<p>The unknot (<code class="language-math math-inline">|0\rangle = 1 \in A_0</code>) produces the identity operator; translation annihilates the vacuum.</p>
+<hr>
+<h2>QUO Axioms (Observable Universe)</h2>
+<h3>QUO-1: Non-degenerate integration on the Temperley--Lieb quotient</h3>
+<p>The Frobenius form <code class="language-math math-inline">\int_A</code> induces <code class="language-math math-inline">A \cong A^{\vee}</code>. At <code class="language-math math-inline">z = q^3/(q^2 + 1)</code>, the three-row antisymmetric weight <code class="language-math math-inline">y_{(1^3)}</code> vanishes identically, so on the full Hecke algebra <code class="language-math math-inline">H_n(R, q)</code> the Gram matrix <code class="language-math math-inline">G_{ij} = \mathrm{tr}_M(T_{\beta_i} \cdot T_{\beta_j})</code> satisfies <code class="language-math math-inline">\det G = 0</code> identically for every <code class="language-math math-inline">n \geq 3</code>. Non-degenerate integration holds on the Temperley--Lieb quotient <code class="language-math math-inline">\mathrm{TL}_n(q) := H_n(R, q)/\mathrm{rad}\,\mathrm{tr}_M</code> of dimension <code class="language-math math-inline">C_n</code>:</p>
+<pre><code class="language-math math-display">  \mathrm{tr}_M\!\bigl(\bar{x} \cdot \bar{y}\bigr)
+  =  0
+   \;\;\forall \bar{y} \in \mathrm{TL}_n(q)
+  \quad\Longrightarrow\quad
+  \bar{x} = 0  \text{ in } \mathrm{TL}_n(q),</code></pre>
+<p>equivalently <code class="language-math math-inline">\det G\big|_{\mathrm{TL}_n(q)} \neq 0</code> at generic <code class="language-math math-inline">q</code> (while on <code class="language-math math-inline">H_n(R, q)</code> itself <code class="language-math math-inline">\det G \neq 0</code> holds only for <code class="language-math math-inline">n \leq 2</code>, where <code class="language-math math-inline">\mathrm{rad}\,\mathrm{tr}_M = 0</code>).</p>
+<h3>QUO-2: Observability (adjoint invariants are central)</h3>
+<p>An element fixed by the adjoint (conjugation) action of every generator is central:</p>
+<pre><code class="language-math math-display">  \sigma_i w \sigma_i^{-1} =  w
+  \quad \forall i
+  \quad\Longleftrightarrow\quad
+  w \in Z\bigl(H_n(R, q)\bigr).</code></pre>
+<p>The condition <code class="language-math math-inline">\sigma_i w \sigma_i^{-1} = w</code> is <code class="language-math math-inline">\sigma_i w = w \sigma_i</code>. The generators <code class="language-math math-inline">\sigma_1, \ldots, \sigma_{n-1}</code> generate <code class="language-math math-inline">H_n(R, q)</code> as an algebra, so an element that commutes with each of them commutes with every product of them, and hence with all of <code class="language-math math-inline">H_n(R, q)</code>; the converse is immediate. The centre is not just <code class="language-math math-inline">R \cdot 1</code>. At generic <code class="language-math math-inline">q</code> the algebra <code class="language-math math-inline">H_n(q)</code> is split semisimple, with one Wedderburn block <code class="language-math math-inline">\mathrm{End}(V_\lambda)</code> for each partition <code class="language-math math-inline">\lambda \vdash n</code>, and its centre is spanned by the central idempotents <code class="language-math math-inline">e_\lambda</code>, so <code class="language-math math-inline">\dim Z(H_n(q)) = p(n)</code>. Already for <code class="language-math math-inline">n = 2</code> the generator <code class="language-math math-inline">\sigma_1</code> is central in the commutative algebra <code class="language-math math-inline">H_2(q)</code> and is not a scalar. What observability gives is the block-wise statement: on each block <code class="language-math math-inline">\mathrm{End}(V_\lambda)</code> the images of the <code class="language-math math-inline">\sigma_i</code> generate the whole block, so by Schur's lemma an adjoint invariant acts there as a scalar. An adjoint invariant is therefore a combination <code class="language-math math-inline">\sum_\lambda c_\lambda e_\lambda</code>, one scalar per block.</p>
+<h3>QUO-3: Measurability (anomaly freedom)</h3>
+<p>The second Chern class <code class="language-math math-inline">c_2(\mathrm{Ad}(A)) = 0</code> translates via the fibre functor to the relation QUO-3b below.</p>
+<p><strong>(QUO-3a) First Chern class obstruction.</strong> Representing <code class="language-math math-inline">c_1(\mathrm{Ad}(A)) = 0</code> by the naive antisymmetrised trace <code class="language-math math-inline">\sum_{i=1}^{n-1} \mathrm{tr}_M(\sigma_i - \sigma_i^{-1}) = 0</code> fails for every linear trace with <code class="language-math math-inline">\mathrm{tr}_M(1) \neq 0</code> when <code class="language-math math-inline">q^2 \neq 1</code>. The Hecke relation QU-1a gives <code class="language-math math-inline">\sigma_i^{-1} = \sigma_i - (q - q^{-1})</code>, so</p>
+<pre><code class="language-math math-display">  \sum_{i=1}^{n-1}
+  \mathrm{tr}_M\!\bigl(\sigma_i - \sigma_i^{-1}\bigr)
+  = (n-1)(q - q^{-1})\,\mathrm{tr}_M(1).</code></pre>
+<p>This is the skein relation <code class="language-math math-inline">L_+ - L_- = (q - q^{-1}) L_0</code> under the trace; it holds for every word and carries no information about <code class="language-math math-inline">c_1</code>. A writhe-type functional that could express <code class="language-math math-inline">c_1(\mathrm{Ad}(A))</code> is not known in this framework.</p>
+<p><strong>(QUO-3b) Second Chern class vanishing</strong> (<code class="language-math math-inline">c_2 = 0</code>):</p>
+<pre><code class="language-math math-display">  \sum_{i &#x3C; j}
+  \mathrm{tr}_M\!\bigl(
+    [\sigma_i, \sigma_j][\sigma_i, \sigma_j]^{\dagger}
+  \bigr)
+  =  0,</code></pre>
+<p>where <code class="language-math math-inline">[\sigma_i, \sigma_j] = \sigma_i \sigma_j - \sigma_j \sigma_i</code> and <code class="language-math math-inline">\dagger</code> is the anti-involution <code class="language-math math-inline">\sigma_i^{\dagger} = \sigma_i^{-1}</code>. This prevents topological phases from accumulating under transport around the adjoint bundle.</p>
+<h3>QUO-4: Categorical volume constraint</h3>
+<p>The exterior power <code class="language-math math-inline">\Lambda^2 V</code> maps onto <code class="language-math math-inline">\mathbf{1}</code> via a non-degenerate epimorphism <code class="language-math math-inline">\epsilon</code> preserved by gauge automorphisms. The antisymmetriser in <code class="language-math math-inline">H_2(R, q)</code> is:</p>
+<pre><code class="language-math math-display">  \mathrm{Alt}_2
+  = 
+  \frac{1}{[2]_q}\bigl(\mathrm{id} - q^{-1} \sigma_1\bigr),
+  \qquad
+  [2]_q = q + q^{-1}.</code></pre>
+<p>The volume constraint reads:</p>
+<pre><code class="language-math math-display">  \epsilon \circ \mathrm{Alt}_2
+  = 
+  \epsilon
+  \colon V^{\otimes 2} \to \mathbf{1},</code></pre>
+<p>and for every gauge automorphism <code class="language-math math-inline">g \in \mathrm{Aut}^{\otimes}(\tau)</code>:</p>
+<pre><code class="language-math math-display">  \epsilon \circ (\Lambda^2 g_V) =  \epsilon.</code></pre>
+<p>In Hecke generators, the antisymmetric contraction <code class="language-math math-inline">\epsilon</code> satisfies:</p>
+<pre><code class="language-math math-display">  \epsilon\!\bigl(v \otimes w - q^{-1}(\sigma_1 \cdot v \otimes w)\bigr)
+  = 
+  [2]_q\epsilon(v \otimes w)</code></pre>
+<p>and is gauge-invariant, thereby fixing the <code class="language-math math-inline">q</code>-deformed volume element.</p>
+<hr>
+<h2>Cohomological Constraints in Knot Coordinates</h2>
+<p>The QU/QUO axioms imply a suite of cohomological constraints. Each translates into a relation on braid words, Hecke generators, and the Markov trace.</p>
+<h3>C-1: De Rham complex (<code class="language-math math-inline">d^2 = 0</code> on horizontal forms)</h3>
+<p>The de Rham differential <code class="language-math math-inline">d\colon \Omega^k(A) \to \Omega^{k+1}(A)</code> acts on modes via <code class="language-math math-inline">d(a_m z^{-m-1} dz) = a_{m-1} z^{-m} dz</code>. In knot coordinates, the nilpotence <code class="language-math math-inline">d^2 = 0</code> on the horizontal subcomplex <code class="language-math math-inline">\Omega_H^k(A)</code> becomes:</p>
+<pre><code class="language-math math-display">  \mathrm{tr}_M\!\Bigl(
+    \check{R}_{(a)} z^{m-2}
+  \Bigr)
+  - 
+  2\mathrm{tr}_M\!\Bigl(
+    \check{R}_{(a)} z^{m-1}
+  \Bigr)
+  + 
+  \mathrm{tr}_M\!\Bigl(
+    \check{R}_{(a)} z^{m}
+  \Bigr)
+  =  0</code></pre>
+<p>for all <code class="language-math math-inline">\xi</code>-invariant states <code class="language-math math-inline">a</code>. These are the states annihilated by the weight operator (<code class="language-math math-inline">[\xi, a] = 0</code>), which correspond to braid words in the centre of <code class="language-math math-inline">H_n(R, q)</code>.</p>
+<h3>C-2: <code class="language-math math-inline">q</code>-Deformed obstruction to nilpotence (<code class="language-math math-inline">d_q^2 \neq 0</code>)</h3>
+<p>The <code class="language-math math-inline">q</code>-exterior derivative <code class="language-math math-inline">d_q = q^{-1}d + (1 - q^{-1})\pi_V \circ d</code> satisfies (<a href="../../../../../en/quantum-observable-universe/#prop:categorical-dq-squared">categorical <code class="language-math math-inline">d_q^2</code></a>):</p>
+<pre><code class="language-math math-display">  d_q^2\alpha
+  = 
+  q^{-1}(1 - q^{-1})\omega_V \wedge_q [\xi, \alpha].</code></pre>
+<p>In knot coordinates, the weight operator <code class="language-math math-inline">\xi</code> acts on modes as the writhe grading:</p>
+<pre><code class="language-math math-display">  [\xi, a_m]
+  = 
+  \mathrm{wr}(a) a_m,</code></pre>
+<p>where <code class="language-math math-inline">\mathrm{wr}(a)</code> is the writhe of <code class="language-math math-inline">\hat{\beta}_a</code>: the exponent sum of the braid word <code class="language-math math-inline">\beta_a</code>, i.e. its image under the abelianisation <code class="language-math math-inline">B_n \to \mathbb{Z}</code>, <code class="language-math math-inline">\sigma_i^{\pm 1} \mapsto \pm 1</code>. It is not a trace: the trace of <code class="language-math math-inline">\sum_i (\sigma_i - \sigma_i^{-1})</code> is the constant <code class="language-math math-inline">(n-1)(q - q^{-1})\mathrm{tr}_M(1)</code> for every word.</p>
+<p>The curvature 2-form <code class="language-math math-inline">\omega_V</code> is the Hecke Casimir:</p>
+<pre><code class="language-math math-display">  \omega_V
+  = 
+  \sum_{i &#x3C; j}
+  (\sigma_i \sigma_j - \sigma_j \sigma_i) dz^i \wedge dz^j.</code></pre>
+<p>Thus <code class="language-math math-inline">d_q^2 = 0</code> if and only if <code class="language-math math-inline">q = 1</code> (classical limit) or <code class="language-math math-inline">\mathrm{wr}(\alpha) = 0</code> (horizontal forms). For generic <code class="language-math math-inline">q \neq 1</code> and non-horizontal <code class="language-math math-inline">\alpha</code>, <code class="language-math math-inline">d_q^2 \neq 0</code>: the <code class="language-math math-inline">q</code>-deformed complex is <strong>not</strong> a cochain complex. The obstruction evaluates to writhe <code class="language-math math-inline">\times</code> curvature.</p>
+<h3>C-3: Hodge star and Poincaré duality</h3>
+<p>The categorical Hodge star (<a href="../../../../../en/quantum-observable-universe/#def:categorical-hodge-star">categorical Hodge star</a>) <code class="language-math math-inline">\star\colon \Omega^k(A) \to \Omega^{n-k}(A)</code> satisfies <code class="language-math math-inline">\star^2 = \mathrm{id}</code>. In knot coordinates, <code class="language-math math-inline">\star</code> acts on modes via the antipode:</p>
+<pre><code class="language-math math-display">  \star(a_m)
+  = 
+  S(a_m)^*
+  = 
+  (\sigma_i^{-1})_m^*
+  \qquad\text{where } (\cdot)^* \text{ is Frobenius conjugation.}</code></pre>
+<p><strong>Poincaré duality</strong> in knot coordinates demands that for all braid words <code class="language-math math-inline">\beta, \beta'</code>:</p>
+<pre><code class="language-math math-display">  \mathrm{tr}_M\!\bigl(
+    \rho(\beta) \cdot \star\rho(\beta')
+  \bigr)
+  = 
+  \mathrm{tr}_M\!\bigl(
+    \rho(\beta) \cdot S(\rho(\beta'))^*
+  \bigr)
+  = 
+  \delta_{\beta, \beta'} \mathrm{vol},</code></pre>
+<p>where <code class="language-math math-inline">\mathrm{vol} = \int_A(\mathrm{vol}) = 1</code> normalises the top form. The pairing is non-degenerate by QUO-1.</p>
+<h3>C-4: Euler characteristic constraint</h3>
+<p>The categorical Euler characteristic <code class="language-math math-inline">\chi(A) = \mathrm{tr}(\mathrm{id}_A)</code> provides the rigidity trace. In knot coordinates, this evaluates to the Jones polynomial of the unknot at strand count <code class="language-math math-inline">n</code>:</p>
+<pre><code class="language-math math-display">  \chi(A)
+  = 
+  \mathrm{tr}_M(\mathrm{id}_{H_n(R, q)})
+  = 
+  [n]_q!
+  = 
+  \prod_{k=1}^{n} \frac{q^k - q^{-k}}{q - q^{-1}}.</code></pre>
+<p><strong>Stability under jet prolongation</strong> (C-4a):</p>
+<pre><code class="language-math math-display">  \mathrm{tr}_M\!\bigl(\mathrm{id}_{J^1 H_n(R, q)}\bigr)
+  = 
+  \mathrm{tr}_M\!\bigl(\mathrm{id}_{H_n(R, q)}\bigr).</code></pre>
+<p>The translation operator <code class="language-math math-inline">L_{-1}</code> preserves the Euler characteristic: <code class="language-math math-inline">\chi(A_{n+1}) = \chi(A_n)</code> for all brane levels.</p>
+<p><strong>Descartes constraint</strong> (C-4b): For the physical universe,</p>
+<pre><code class="language-math math-display">  \chi_{\mathrm{eu}}(M_0) =  -6
+  \qquad\Longleftrightarrow\qquad
+  \mathrm{tr}_M(\mathrm{id}) =  -6.</code></pre>
+<p>This forces genus <code class="language-math math-inline">g = 4</code> (Bring's surface), bounding the embeddable torus knots to the 7 generators <code class="language-math math-inline">\mathcal{G}</code>.</p>
+<h3>C-5: obstruction classes</h3>
+<p>The quantum characteristic classes <code class="language-math math-inline">\kappa_n \in H^2(\mathcal{S}, \mathcal{B})</code> (<a href="../../../../../en/quantum-observable-universe/#def:quantum-characteristic-classes">quantum characteristic classes</a>) obstruct lifting from brane level <code class="language-math math-inline">n</code> to <code class="language-math math-inline">n+1</code>. In knot variables, the failure of Markov stabilisation at the jet level detects this obstruction:</p>
+<pre><code class="language-math math-display">  \kappa_n
+  = 
+  \mathrm{tr}_M\!\bigl(
+    \check{R}_{(n+1)} - L_{-1} \check{R}_{(n)}
+  \bigr)
+   \in 
+  H^2(\mathcal{S}_p, \mathcal{B}),</code></pre>
+<p>where <code class="language-math math-inline">\check{R}_{(n)}</code> is the <code class="language-math math-inline">R</code>-matrix at brane level <code class="language-math math-inline">n</code>. The class <code class="language-math math-inline">\kappa_n = 0</code> if and only if jet prolongation determines the level-<code class="language-math math-inline">(n+1)</code> braiding entirely from the level-<code class="language-math math-inline">n</code> braiding.</p>
+<p><strong>Kummer persistence</strong> (C-5a): When <code class="language-math math-inline">\chi_{\mathrm{eu}}(M_0) = -6</code>, item 3 of the <a href="../../../../../en/quantum-observable-universe/#thm:qu-to-qou">QU-to-QOU theorem</a> gives</p>
+<pre><code class="language-math math-display">  \kappa_n = 0 \iff n \mid 6,
+  \qquad n \geq 1,</code></pre>
+<p>for the Kummer obstruction <code class="language-math math-inline">\chi(A) \bmod n</code>. Whether the <code class="language-math math-inline">R</code>-matrix expression defined above coincides with the Kummer obstruction is open, and only in a restricted sense can it hold. The Markov trace takes values in a torsion-free ring, and every additive map from <code class="language-math math-inline">\mathbb{Z}/n</code> into a torsion-free group is zero. So the trace expression cannot be the image of the Kummer class under any homomorphism; at most it can vanish at the same levels <code class="language-math math-inline">n \mid 6</code>. It is also identically zero whenever <code class="language-math math-inline">\check{R}_{(n+1)}</code> is the jet image of <code class="language-math math-inline">\check{R}_{(n)}</code>, as it is for <code class="language-math math-inline">\check{R} = \sigma_i</code> at every level. What does hold at the level of traces is the identity route: by C-4b, <code class="language-math math-inline">\mathrm{tr}_M(\mathrm{id}) = \chi(A) = -6</code>, so the Kummer obstruction at level <code class="language-math math-inline">n</code> is <code class="language-math math-inline">\mathrm{tr}_M(\mathrm{id}) \bmod n</code>.</p>
+<p><em>Scope.</em> Item 3 of <a href="../../../../../en/quantum-observable-universe/#thm:qu-to-qou">QU-to-QOU</a> establishes persistence in the Kummer tower (the obstruction <code class="language-math math-inline">\chi(\mathcal{S}) \bmod n</code> to an <code class="language-math math-inline">n</code>-th root of the Reeb bundle), rather than at every level of the jet tower. On a closed surface such as Bring's surface, no argument placing the jet corrections and the base obstruction in complementary subgroups can give <code class="language-math math-inline">\kappa_n \neq 0</code> at every level, for any of the bands considered here: <code class="language-math math-inline">H^2(\mathcal{S}, \mathcal{O}_{\mathcal{S}}) = 0</code>, so the jet corrections <code class="language-math math-inline">\delta_n</code> vanish; for the band <code class="language-math math-inline">\mathbb{Z}</code>, the group <code class="language-math math-inline">H^2(\mathcal{S}, \mathbb{Z}) \cong \mathbb{Z}</code> has no non-trivial complement; and for <code class="language-math math-inline">\mathcal{O}^{\times}</code> and <code class="language-math math-inline">\mathbb{G}_m</code>, the obstruction group itself is zero. See the scope discussion in the <a href="../../../../../en/quantum-observable-universe/#prf:qu-to-qou">proof of QU-to-QOU</a>.</p>
+<h3>C-6: Betti numbers and spectral sequence</h3>
+<p>The Leray--Serre spectral sequence controls the Betti numbers <code class="language-math math-inline">b_k = \dim H^k(\mathcal{S}_n, \mathbb{R})</code>. In knot variables, <code class="language-math math-inline">b_k</code> counts linearly independent <code class="language-math math-inline">k</code>-fold products of Hecke generators modulo the de Rham relation:</p>
+<pre><code class="language-math math-display">  b_k(\mathcal{S}_n)
+  = 
+  \dim_R
+  \frac{
+    \ker\!\bigl(d\colon \Omega^k_{H_n(R, q)} \to \Omega^{k+1}_{H_n(R, q)}\bigr)
+  }{
+    \mathrm{im}\!\bigl(d\colon \Omega^{k-1}_{H_n(R, q)} \to \Omega^k_{H_n(R, q)}\bigr)
+  },</code></pre>
+<p>where <code class="language-math math-inline">\Omega^k_{H_n(R, q)}</code> is the space of degree-<code class="language-math math-inline">k</code> antisymmetric Hecke words:</p>
+<pre><code class="language-math math-display">  \Omega^k_{H_n(R, q)}
+  = 
+  \mathrm{span}\!\bigl\{
+    T_{i_1} T_{i_2} \cdots T_{i_k}
+     \big| 
+    i_1 &#x3C; i_2 &#x3C; \cdots &#x3C; i_k
+  \bigr\} \cdot \mathrm{Alt}_k,</code></pre>
+<p>with <code class="language-math math-inline">\mathrm{Alt}_k = \sum_{\pi \in S_k} \mathrm{sgn}(\pi) q^{-\ell(\pi)} T_\pi</code> the <code class="language-math math-inline">q</code>-antisymmetriser.</p>
+<p><strong>Euler check</strong>: <code class="language-math math-inline">\chi = \sum_k (-1)^k b_k = -6</code> reproduces C-4b.</p>
+<h3>C-7: Instanton constraint (self-dual curvature)</h3>
+<p>The categorical instanton condition <code class="language-math math-inline">\star_q F_\nabla = F_\nabla</code> (<a href="../../../../../en/quantum-observable-universe/#rem:instanton-on-shell">instanton on-shell</a>) becomes a relation on the curvature 2-form in Hecke generators. The curvature <code class="language-math math-inline">F_\nabla = \nabla^2</code> has components:</p>
+<pre><code class="language-math math-display">  (F_\nabla)_{ij}
+  = 
+  [\sigma_i, \sigma_j]
+  + 
+  \sum_k f^k_{ij} \sigma_k,</code></pre>
+<p>where <code class="language-math math-inline">f^k_{ij}</code> are the structure constants of the Iwahori--Hecke algebra. The self-duality equation reads:</p>
+<pre><code class="language-math math-display">  \star_q (F_\nabla)_{ij}
+  = 
+  (F_\nabla)_{ij}
+  \qquad\Longleftrightarrow\qquad
+  S\!\bigl([\sigma_i, \sigma_j]\bigr)^*
+  = 
+  [\sigma_i, \sigma_j].</code></pre>
+<p>The curvature is invariant under the combined antipode-conjugation. It is <strong>self-adjoint</strong> in the Frobenius inner product.</p>
+<p><strong>Bogomolny bound</strong> (C-7a): The instanton number equals <code class="language-math math-inline">c_2(A)</code>:</p>
+<pre><code class="language-math math-display">  \lVert F_\nabla \rVert^2
+  = 
+  \sum_{i &#x3C; j}
+  \mathrm{tr}_M\!\bigl(
+    [\sigma_i, \sigma_j] \cdot [\sigma_i, \sigma_j]^{\dagger}
+  \bigr)
+  = 
+  c_2(A).</code></pre>
+<p>By QUO-3b this vanishes for the adjoint. The adjoint bundle is flat. For the fundamental representation, <code class="language-math math-inline">c_2(A)</code> supplies the <strong>topological charge</strong> (knot crossing number modulo signs).</p>
+<h3>C-8: Hodge--Laplacian and harmonic braid words</h3>
+<p>The <code class="language-math math-inline">q</code>-Laplacian <code class="language-math math-inline">\Delta_q = d_q \delta_q + \delta_q d_q</code> (<a href="../../../../../en/quantum-observable-universe/#rem:hodge-laplacian-relation">Hodge--Laplacian</a>) is self-adjoint. In knot coordinates:</p>
+<pre><code class="language-math math-display">  \Delta_q
+  = 
+  q^{-2}\Delta
+  + 
+  q^{-1}(1 - q^{-1})\bigl(
+    \omega_V \wedge_q \iota_\xi
+    + 
+    \iota_\xi \omega_V \wedge_q
+  \bigr),</code></pre>
+<p>where <code class="language-math math-inline">\Delta = d\delta + \delta d</code> is the undeformed Laplacian and <code class="language-math math-inline">\iota_\xi</code> is contraction with the weight vector.</p>
+<p><strong>Harmonic states</strong> are braid words <code class="language-math math-inline">\beta</code> satisfying <code class="language-math math-inline">\Delta_q \rho(\beta) = 0</code>. In Hecke generators:</p>
+<pre><code class="language-math math-display">  \Delta_q \sigma_\beta = 0
+  \quad\Longleftrightarrow\quad
+  d_q\sigma_\beta = 0
+   \text{and} 
+  \delta_q \sigma_\beta = 0.</code></pre>
+<p>The space <code class="language-math math-inline">\ker \Delta_q</code> constitutes the <strong>particle state space</strong>. Its dimension equals the number of linearly independent knot-particles at each brane level. Over <code class="language-math math-inline">K = \mathbb{R}</code>, it acquires the Hilbert structure of <code class="language-math math-inline">\ker \Delta_q \subset L^2(A)</code>; over a general field, it is a finite-dimensional vector space.</p>
+<h3>C-9: Cohomological embedding (knot basis for <code class="language-math math-inline">H^*</code>)</h3>
+<p>The cohomology of the moduli surface <code class="language-math math-inline">\Sigma_g</code> (<a href="../../../../../en/quantum-observable-universe/#prop:cohomological-embedding">cohomological embedding</a>) admits a knot basis. In knot coordinates, each cohomology generator corresponds to a specific Hecke word:</p>
+<pre><code class="language-math math-display">  H^*(\Sigma_4)
+  = 
+  \mathrm{span}\!\bigl\{
+    1,
+    T_{(2,3)},
+    T_{(2,5)},
+    T_{(2,7)},
+    T_{(3,5)},
+    T_{(2,9)},
+    T_{(3,4)},
+    T_{(4_1)},
+    T_{(4_1)}^*,
+    \mathrm{vol}
+  \bigr\},</code></pre>
+<p>where <code class="language-math math-inline">T_{(m,n)} = \mathrm{tr}_M(\rho(\sigma^{(m,n)}))</code> evaluates the torus knot braid word <code class="language-math math-inline">\sigma^{(m,n)} \in B_m</code> via the Markov trace.</p>
+<p><strong>Hodge decomposition in Hecke generators</strong>:</p>
+<p>See <a href="../../../../../en/quantum-observable-universe/#tbl:vertex-algebra-relations-table1-data">Table 1</a>.</p>
+<p><strong>Completeness</strong>: the <code class="language-math math-inline">6 \times 5</code> character matrix <code class="language-math math-inline">M_{ij} = \chi_{\lambda_j}(T_{(r_i, s_i)})</code> over irreps <code class="language-math math-inline">\lambda \vdash r</code> of <code class="language-math math-inline">H_2(R, q) \oplus H_3(R, q)</code> has rank <code class="language-math math-inline">5</code>. Every knot observable on <code class="language-math math-inline">\Sigma_4</code> forms a linear combination of evaluations of the <code class="language-math math-inline">6</code> torus-knot Hecke words.</p>
+<h3>C-10: \v{C}ech--Yekutieli <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent">descent</a> cocycle</h3>
+<p>The level-wise \v{C}ech data of the brane tower (the Yekutieli triples at each level <code class="language-math math-inline">n</code>, not the cosimplicial identities between levels, which are <a href="../../../../../en/quantum-observable-universe/#conj:cosimplicial-crossed-groupoid">conjectural</a>) provide a \v{C}ech cocycle condition at each level. In knot variables, the twisted 2-cocycle is:</p>
+<pre><code class="language-math math-display">  d\!\bigl(g^{(n)}_{ijk}\bigr)
+  = 
+  a^{(n)}_{ij} \cdot g^{(n)}_{ijk} \cdot
+  \bigl(a^{(n)}_{jk}\bigr)^{-1},</code></pre>
+<p>where <code class="language-math math-inline">g^{(n)}_{ijk} \in H_n(R, q)</code> is the transition braid word on triple overlaps and <code class="language-math math-inline">a^{(n)}_{ij}</code> are 2-morphism braid words. In Hecke generators, the cocycle condition translates to:</p>
+<pre><code class="language-math math-display">  T_{g_{ijk}} \cdot T_{g_{jkl}}
+  = 
+  T_{a_{ij}} \cdot T_{g_{ikl}} \cdot T_{a_{kl}}^{-1}
+  \qquad\text{(in \(H_n(R, q)\))},</code></pre>
+<p>where <code class="language-math math-inline">T_g = \rho(g)</code> denotes the Hecke image of a braid word. This is the gluing condition for locally defined braid words to patch into a global knot invariant.</p>
+<hr>
+<h2>Summary: the conjectured presentation</h2>
+<p>The conjectured presentation (<a href="../../../../../en/quantum-observable-universe/#conj:vertex-algebra-presentation">Conjecture</a>) takes the quotient of the free algebra on generators <code class="language-math math-inline">\{\sigma_i, \cup, \cap, L_{-1}, \mathrm{tr}_M, d, d_q, \star\}</code> by the following relations:</p>
+<p><strong>Structural relations (QU/QUO axioms)</strong>:</p>
+<p>See <a href="../../../../../en/quantum-observable-universe/#tbl:vertex-algebra-relations-table2-data">Table 2</a>.</p>
+<p><strong>Cohomological relations</strong>:</p>
+<p>See <a href="../../../../../en/quantum-observable-universe/#tbl:vertex-algebra-relations-table3-data">Table 3</a>.</p>
+<p>These <strong>25 relations</strong> (13 structural + 12 cohomological), coupled with the Hecke--Skein dictionary <code class="language-math math-inline">T \leftrightarrow L_+</code>, <code class="language-math math-inline">T^{-1} \leftrightarrow L_-</code>, <code class="language-math math-inline">1 \leftrightarrow L_0</code>, are conjectured to supply a complete presentation of the QOU vertex algebra in knot coordinates (<a href="../../../../../en/quantum-observable-universe/#conj:vertex-algebra-presentation">Conjecture</a>). They encode both algebraic structure and cohomological topology using the single language of braid words and the Markov trace.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/climax-volume-mass/vertex-algebra-relations-catalogue.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/climax-volume-mass/vertex-algebra-relations-catalogue.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:vertex-algebra-relations-catalogue</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>The QU and QUO axioms as relations on Hecke generators</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-vertex-algebra-relations</li><li>papers/quantum-observable-universe/blocks/thm-jones-markov-trace</li><li>papers/quantum-observable-universe/blocks/prop-frobenius-relation</li><li>papers/quantum-observable-universe/blocks/prop-categorical-dq-squared</li><li>papers/quantum-observable-universe/blocks/rem-hodge-laplacian-relation</li><li>papers/quantum-observable-universe/blocks/prop-cohomological-embedding</li><li>papers/quantum-observable-universe/blocks/rem-instanton-on-shell</li><li>papers/quantum-observable-universe/blocks/conj-cosimplicial-crossed-groupoid</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/kassel1995</li><li>references/jones1987</li><li>references/yekutieli2010</li></ul></dd>
+<dt>tags</dt><dd><ul><li>vertex-operator</li><li>hecke-algebra</li><li>knot-coordinates</li><li>relations</li><li>catalogue</li></ul></dd>
+<dt>text</dt><dd>vertex-algebra-relations-catalogue.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

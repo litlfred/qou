@@ -1,0 +1,41 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-canonical-closure-torus-chain",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:canonical-closure-torus-chain",
+  "kind": "conjecture",
+  "title": "The canonical closure is a chain of $(2,\\mathrm{odd})$-torus knots: bridge number $2A+1$ and total curvature $2\\pi(2A+1)$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-atomic-braid",
+    "papers/quantum-observable-universe/blocks/def-canonical-braid-interface-composition",
+    "papers/quantum-observable-universe/blocks/prop-closed-braid-connected-sum",
+    "papers/quantum-observable-universe/blocks/prop-milnor-total-curvature-bridge",
+    "papers/quantum-observable-universe/blocks/prop-torus-knot-seifert-alexander"
+  ],
+  "cites": [
+    "references/milnor1950",
+    "references/birman1974"
+  ],
+  "tags": [
+    "mass-theory",
+    "knot-theory",
+    "torus-knots",
+    "bridge-number",
+    "total-curvature",
+    "fary-milnor",
+    "lean-formalised",
+    "draft"
+  ],
+  "leanRef": "qou:QOU.Mass.TorusKnotPages.curvature_floor",
+  "sorryFree": true,
+  "text": "canonical-closure-torus-chain.md",
+  "provenance": "authored"
+}

@@ -27,7 +27,7 @@
     "papers/quantum-observable-universe/blocks/prop-weak-equiv-invariance",
     "papers/quantum-observable-universe/blocks/prop-vacuum-state",
     "papers/quantum-observable-universe/blocks/lem-descent",
-    "papers/quantum-observable-universe/blocks/prop-cosimplicial-crossed-groupoid",
+    "papers/quantum-observable-universe/blocks/conj-cosimplicial-crossed-groupoid",
     "papers/quantum-observable-universe/blocks/def-direct-limit-algebra"
   ],
   "text": "weak-equiv-invariance-proof.md",
@@ -70,7 +70,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><em>One step.</em> The restriction <code class="language-math math-inline">a|_n</code> of an observable to level <code class="language-math math-inline">n</code> is obtained from its restriction to level <code class="language-math math-inline">n+1</code> by the <a href="../../../../../en/quantum-observable-universe/#lem:descent">descent</a> homomorphism, <code class="language-math math-inline">a|_n = \mathfrak{d}_{n+1}(a|_{n+1})</code>. Then</p>
 <pre><code class="language-math math-display">  \tau\bigl(\iota_n(a|_n)\bigr) = \tau^{(n)}\bigl(\mathfrak{d}_{n+1}(a|_{n+1})\bigr) = \tau^{(n+1)}(a|_{n+1}) = \tau\bigl(\iota_{n+1}(a|_{n+1})\bigr).</code></pre>
 <p>So the expectation value of <code class="language-math math-inline">a</code> does not change when the level is raised or lowered by one.</p>
-<p><em>A zigzag.</em> In the <a href="../../../../../en/quantum-observable-universe/#prop:cosimplicial-crossed-groupoid">cosimplicial crossed groupoid</a> each coface raises the level by one through jet prolongation, and each codegeneracy lowers it by one through descent. Along a zigzag from level <code class="language-math math-inline">n</code> to level <code class="language-math math-inline">m</code> the expectation value is therefore unchanged at every step by the previous paragraph, and induction on the length of the zigzag gives <code class="language-math math-inline">\tau(\iota_n(a|_n)) = \tau(\iota_m(a|_m))</code>.</p>
+<p><em>A zigzag.</em> In the <a href="../../../../../en/quantum-observable-universe/#conj:cosimplicial-crossed-groupoid">cosimplicial crossed groupoid</a> each coface raises the level by one through jet prolongation, and each codegeneracy lowers it by one through descent. Along a zigzag from level <code class="language-math math-inline">n</code> to level <code class="language-math math-inline">m</code> the expectation value is therefore unchanged at every step by the previous paragraph, and induction on the length of the zigzag gives <code class="language-math math-inline">\tau(\iota_n(a|_n)) = \tau(\iota_m(a|_m))</code>.</p>
 <p><em>GNS vectors.</em> The GNS space <code class="language-math math-inline">\mathcal{H}_\tau</code>, the completion of <code class="language-math math-inline">\mathcal{A}_\infty/\{a : \tau(a^*a) = 0\}</code> with inner product <code class="language-math math-inline">\langle [a], [b] \rangle = \tau(a^* b)</code>, and its cyclic vector <code class="language-math math-inline">\Omega = [1]</code>, are built from <code class="language-math math-inline">\tau</code> on the whole direct limit and do not refer to a level. Since every expectation value is the same whichever level it is computed at, the GNS data seen from level <code class="language-math math-inline">n</code> and from level <code class="language-math math-inline">m</code> agree.</p>
 <p>This argument is conditional in two places. It uses the vacuum family constructed for <code class="language-math math-inline">A = \mathcal{O}(G)</code>, where the ascent and restriction maps are Hopf maps, and it uses that the cofaces and codegeneracies act on observables through prolongation and descent, which is the part of the cosimplicial crossed groupoid whose cosimplicial identities remain unverified. <code class="language-math math-inline">\square</code></p>
 </div>
@@ -82,7 +82,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>prf:weak-equiv-invariance</dd>
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof of Weak equivalence invariance of physical states</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-weak-equiv-invariance</li><li>papers/quantum-observable-universe/blocks/prop-vacuum-state</li><li>papers/quantum-observable-universe/blocks/lem-descent</li><li>papers/quantum-observable-universe/blocks/prop-cosimplicial-crossed-groupoid</li><li>papers/quantum-observable-universe/blocks/def-direct-limit-algebra</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-weak-equiv-invariance</li><li>papers/quantum-observable-universe/blocks/prop-vacuum-state</li><li>papers/quantum-observable-universe/blocks/lem-descent</li><li>papers/quantum-observable-universe/blocks/conj-cosimplicial-crossed-groupoid</li><li>papers/quantum-observable-universe/blocks/def-direct-limit-algebra</li></ul></dd>
 <dt>text</dt><dd>weak-equiv-invariance-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

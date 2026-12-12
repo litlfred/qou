@@ -22,13 +22,9 @@
   ],
   "label": "prop:vertex-algebra-relations",
   "kind": "proposition",
-  "title": "QU and QUO axioms as relations on Hecke generators",
+  "title": "Observability and skein balance on Hecke generators",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-frobenius-relation",
-    "papers/quantum-observable-universe/blocks/prop-categorical-dq-squared",
-    "papers/quantum-observable-universe/blocks/rem-hodge-laplacian-relation",
-    "papers/quantum-observable-universe/blocks/prop-cohomological-embedding",
-    "papers/quantum-observable-universe/blocks/rem-instanton-on-shell"
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-vertex-algebra-relations"
@@ -46,7 +42,7 @@
     "relations",
     "generators"
   ],
-  "leanRef": "qou:QOU.VertexAlgebra.descartes_genus",
+  "leanRef": "qou:QOU.VertexAlgebra.vertex_algebra_relations_proved",
   "text": "vertex-algebra-relations.md",
   "leanSource": "vertex-algebra-relations.lean",
   "provenance": "authored"
@@ -83,9 +79,15 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-vertex-algebra-relations</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:vertex-algebra-relations">en/quantum-observable-universe/#prop:vertex-algebra-relations</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition</span> <strong>QU and QUO axioms as relations on Hecke generators.</strong> The <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-vertex-operator">vertex operator algebra</a> <code class="language-math math-inline">(V, Y, |0\rangle)</code> inherits every QU and QUO axiom as a relation on the Hecke generators <code class="language-math math-inline">\sigma_1, \ldots, \sigma_{n-1}</code> of <code class="language-math math-inline">H_n(R, q)</code>, translated into <strong>knot coordinates</strong>: braid words in <code class="language-math math-inline">\sigma_i</code>, the affine coordinate <code class="language-math math-inline">z</code> on <code class="language-math math-inline">\mathcal{S}_p</code>, the Markov trace <code class="language-math math-inline">\mathrm{tr}_M</code>, and cup/cap morphisms <code class="language-math math-inline">\cup\colon \mathbf{1} \to V^{\vee} \otimes V</code>, <code class="language-math math-inline">\cap\colon V \otimes V^{\vee} \to \mathbf{1}</code>. The generators obey the Hecke relation</p>
-<pre><code class="language-math math-display">  \sigma_i^2 = (q - q^{-1})\sigma_i + 1 \qquad (1 \leq i \leq n-1),</code></pre>
-<p>and the vertex algebra of a QUO is the quotient of the free algebra on <code class="language-math math-inline">\{\sigma_i, \cup, \cap, L_{-1}, \mathrm{tr}_M, d, d_q, \star\}</code> by <strong>25 relations</strong> — 13 structural (the QU/QUO axioms QU-1 through QUO-4) and 12 cohomological (C-1 through C-10) — catalogued in <a href="../../../../../en/quantum-observable-universe/#tbl:vertex-algebra-relations-table2-data">Table 2</a> and <a href="../../../../../en/quantum-observable-universe/#tbl:vertex-algebra-relations-table3-data">Table 3</a>, coupled with the Hecke--Skein dictionary <code class="language-math math-inline">\sigma_i \leftrightarrow L_+</code>, <code class="language-math math-inline">\sigma_i^{-1} \leftrightarrow L_-</code>, <code class="language-math math-inline">1 \leftrightarrow L_0</code>. Among the structural relations, observability (QUO-2) states that an element fixed under conjugation by every generator <code class="language-math math-inline">\sigma_i</code> is central in <code class="language-math math-inline">H_n(R, q)</code>; on each Wedderburn block it acts as a scalar.</p>
+<p><span class="fa-block-kind">Proposition</span> <strong>Observability and skein balance on Hecke generators.</strong> <em>Let <code class="language-math math-inline">H_n(R, q)</code> be the Iwahori--Hecke algebra over a commutative ring <code class="language-math math-inline">R</code>, generated as an <code class="language-math math-inline">R</code>-algebra by the units <code class="language-math math-inline">\sigma_1, \ldots, \sigma_{n-1}</code>, which obey the Hecke relation</em></p>
+<pre><code class="language-math math-display">  \sigma_i^2 = (q - q^{-1})\sigma_i + 1 \qquad (1 \leq i \leq n-1).</code></pre>
+<p><em>Two of the QU/QUO axioms, translated into relations on these generators, hold in <code class="language-math math-inline">H_n(R, q)</code>:</em></p>
+<ol>
+<li><em>(QUO-2, observability) an element <code class="language-math math-inline">w \in H_n(R, q)</code> is fixed under conjugation by every generator, <code class="language-math math-inline">\sigma_i w \sigma_i^{-1} = w</code> for all <code class="language-math math-inline">i</code>, if and only if <code class="language-math math-inline">w</code> lies in the centre <code class="language-math math-inline">Z(H_n(R, q))</code>;</em></li>
+<li><em>(QUO-3a, skein balance) every <code class="language-math math-inline">R</code>-linear functional <code class="language-math math-inline">\tau\colon H_n(R, q) \to R</code>, in particular the Markov trace <code class="language-math math-inline">\mathrm{tr}_M</code>, satisfies</em></li>
+</ol>
+<pre><code class="language-math math-display">  \sum_{i=1}^{n-1} \bigl(\tau(\sigma_i) - \tau(\sigma_i^{-1})\bigr) = (n-1)(q - q^{-1})\,\tau(1).</code></pre>
+<p><em>The full list of the QU and QUO axioms as relations on Hecke generators is <a href="../../../../../en/quantum-observable-universe/#rem:vertex-algebra-relations-catalogue">the catalogue</a>, and that the list presents the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-vertex-operator">vertex operator algebra</a> of a QUO is <a href="../../../../../en/quantum-observable-universe/#conj:vertex-algebra-presentation">a conjecture</a>.</em></p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -95,12 +97,12 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>prop:vertex-algebra-relations</dd>
 <dt>kind</dt><dd>proposition</dd>
-<dt>title</dt><dd>QU and QUO axioms as relations on Hecke generators</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-frobenius-relation</li><li>papers/quantum-observable-universe/blocks/prop-categorical-dq-squared</li><li>papers/quantum-observable-universe/blocks/rem-hodge-laplacian-relation</li><li>papers/quantum-observable-universe/blocks/prop-cohomological-embedding</li><li>papers/quantum-observable-universe/blocks/rem-instanton-on-shell</li></ul></dd>
+<dt>title</dt><dd>Observability and skein balance on Hecke generators</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/thm-jones-markov-trace</dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-vertex-algebra-relations</dd>
 <dt>cites</dt><dd><ul><li>references/kassel1995</li><li>references/jones1987</li><li>references/yekutieli2010</li></ul></dd>
 <dt>tags</dt><dd><ul><li>vertex-operator</li><li>hecke-algebra</li><li>knot-coordinates</li><li>quantum-universe</li><li>relations</li><li>generators</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.VertexAlgebra.descartes_genus</dd>
+<dt>leanRef</dt><dd>qou:QOU.VertexAlgebra.vertex_algebra_relations_proved</dd>
 <dt>text</dt><dd>vertex-algebra-relations.md</dd>
 <dt>leanSource</dt><dd>vertex-algebra-relations.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

@@ -22,10 +22,10 @@
   ],
   "label": "prop:vertex-algebra-jet-relations",
   "kind": "proposition",
-  "title": "QU/QUO and cohomological relations on the jet bundle",
+  "title": "Descent idempotence and observability on the jet bundle",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-vertex-algebra-relations",
-    "papers/quantum-observable-universe/blocks/rem-prolongation-categorical"
+    "papers/quantum-observable-universe/blocks/def-recursive-brane-tower"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-vertex-algebra-jet-relations"
@@ -43,7 +43,7 @@
     "knot-coordinates",
     "relations"
   ],
-  "leanRef": "qou:QOU.VertexAlgebra.JetRelations.euler_level_stable",
+  "leanRef": "qou:QOU.VertexAlgebra.JetRelations.vertex_algebra_jet_relations_proved",
   "text": "vertex-algebra-jet-relations.md",
   "leanSource": "vertex-algebra-jet-relations.lean",
   "provenance": "authored"
@@ -80,11 +80,15 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-vertex-algebra-jet-relations</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:vertex-algebra-jet-relations">en/quantum-observable-universe/#prop:vertex-algebra-jet-relations</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition</span> <strong>QU/QUO and cohomological relations on the jet bundle.</strong> Every relation in the QU/QUO presentation (<a href="../../../../../en/quantum-observable-universe/#prop:vertex-algebra-relations">vertex algebra relations</a>) lifts to the jet bundle <code class="language-math math-inline">J^n(A) = A_n</code> via the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-brane">brane</a> tower (<a href="../../../../../en/quantum-observable-universe/#def:recursive-brane-tower">recursive brane tower</a>). The jet prolongation <code class="language-math math-inline">L_{-1}\colon A_n \to A_{n+1}</code> promotes each level-<code class="language-math math-inline">n</code> Iwahori--Hecke algebra <code class="language-math math-inline">H^{(n)}(q)</code> to a level-<code class="language-math math-inline">(n{+}1)</code> Hecke algebra <code class="language-math math-inline">H^{(n+1)}(q)</code>. Write <code class="language-math math-inline">\sigma_i^{(n)}</code> for the Hecke generators, <code class="language-math math-inline">\mathrm{tr}_M^{(n)}</code> for the level-<code class="language-math math-inline">n</code> Markov trace, and <code class="language-math math-inline">\check{R}^{(n)}</code> for the level-<code class="language-math math-inline">n</code> <code class="language-math math-inline">R</code>-matrix; the jet embedding <code class="language-math math-inline">\ell_n</code> and the descent <code class="language-math math-inline">\mathfrak{d}_{n+1}</code> satisfy</p>
+<p><span class="fa-block-kind">Proposition</span> <strong>Descent idempotence and observability on the jet bundle.</strong> <em>Along the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-brane">brane</a> tower (<a href="../../../../../en/quantum-observable-universe/#def:recursive-brane-tower">recursive brane tower</a>), let <code class="language-math math-inline">H^{(n)}(q)</code> be the level-<code class="language-math math-inline">n</code> Iwahori--Hecke algebra, generated over the commutative ring <code class="language-math math-inline">R</code> by the units <code class="language-math math-inline">\sigma_i^{(n)}</code>, and let the jet embedding <code class="language-math math-inline">\ell_n\colon H^{(n)}(q) \to H^{(n+1)}(q)</code> and the descent <code class="language-math math-inline">\mathfrak{d}_{n+1}\colon H^{(n+1)}(q) \to H^{(n)}(q)</code> satisfy</em></p>
 <pre><code class="language-math math-display">  \ell_n(\sigma_i^{(n)}) = \sigma_i^{(n+1)}, \qquad
-  \mathfrak{d}_{n+1}\colon H^{(n+1)}(q) \to H^{(n)}(q), \qquad
   \mathfrak{d}_{n+1} \circ \ell_n = \mathrm{id}.</code></pre>
-<p>The <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent-involution">descent projection</a> <code class="language-math math-inline">\hat{\tau}_n = \ell_n \circ \mathfrak{d}_{n+1}</code> splits the level-<code class="language-math math-inline">(n{+}1)</code> relations into <strong>descended</strong> (inherited from level <code class="language-math math-inline">n</code>) and <strong>transient</strong> (genuinely new at level <code class="language-math math-inline">n{+}1</code>). The presentation on <code class="language-math math-inline">J^n(A)</code> comprises 24 relations — 11 structural (level-<code class="language-math math-inline">n</code> lifts of QU/QUO), 4 <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent">descent</a>, and 9 cohomological, two of the structural eleven (J-3c and J-4a) being the inter-level relations that bind adjacent brane levels — catalogued in <a href="../../../../../en/quantum-observable-universe/#tbl:vertex-algebra-jet-relations-table1-data">Table 1</a>, <a href="../../../../../en/quantum-observable-universe/#tbl:vertex-algebra-jet-relations-table2-data">Table 2</a>, and <a href="../../../../../en/quantum-observable-universe/#tbl:vertex-algebra-jet-relations-table3-data">Table 3</a>. Observability at level <code class="language-math math-inline">n</code> (J-5) states that an element of <code class="language-math math-inline">H^{(n)}(q)</code> fixed under conjugation by every <code class="language-math math-inline">\sigma_i^{(n)}</code> is central in <code class="language-math math-inline">H^{(n)}(q)</code>.</p>
+<p><em>Then:</em></p>
+<ol>
+<li><em>(descent) the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent-involution">descent projection</a> <code class="language-math math-inline">\hat{\tau}_n = \ell_n \circ \mathfrak{d}_{n+1}</code> is idempotent, <code class="language-math math-inline">\hat{\tau}_n \circ \hat{\tau}_n = \hat{\tau}_n</code>, so it splits <code class="language-math math-inline">H^{(n+1)}(q)</code> into <strong>descended</strong> elements (fixed by <code class="language-math math-inline">\hat{\tau}_n</code>) and <strong>transient</strong> ones;</em></li>
+<li><em>(J-5, observability at level <code class="language-math math-inline">n</code>) at every level <code class="language-math math-inline">n</code>, an element of <code class="language-math math-inline">H^{(n)}(q)</code> fixed under conjugation by every <code class="language-math math-inline">\sigma_i^{(n)}</code> is central in <code class="language-math math-inline">H^{(n)}(q)</code>.</em></li>
+</ol>
+<p><em>The full list of relations on the jet bundle <code class="language-math math-inline">J^n(A) = A_n</code> is <a href="../../../../../en/quantum-observable-universe/#rem:vertex-algebra-jet-relations-catalogue">the jet catalogue</a>, and that it presents the level-<code class="language-math math-inline">n</code> vertex algebra is <a href="../../../../../en/quantum-observable-universe/#conj:vertex-algebra-jet-presentation">a conjecture</a>.</em></p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -94,12 +98,12 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>prop:vertex-algebra-jet-relations</dd>
 <dt>kind</dt><dd>proposition</dd>
-<dt>title</dt><dd>QU/QUO and cohomological relations on the jet bundle</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-vertex-algebra-relations</li><li>papers/quantum-observable-universe/blocks/rem-prolongation-categorical</li></ul></dd>
+<dt>title</dt><dd>Descent idempotence and observability on the jet bundle</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-vertex-algebra-relations</li><li>papers/quantum-observable-universe/blocks/def-recursive-brane-tower</li></ul></dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-vertex-algebra-jet-relations</dd>
 <dt>cites</dt><dd><ul><li>references/kassel1995</li><li>references/jones1987</li><li>references/yekutieli2010</li></ul></dd>
 <dt>tags</dt><dd><ul><li>vertex-operator</li><li>jet-prolongation</li><li>brane-tower</li><li>hecke-algebra</li><li>knot-coordinates</li><li>relations</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.VertexAlgebra.JetRelations.euler_level_stable</dd>
+<dt>leanRef</dt><dd>qou:QOU.VertexAlgebra.JetRelations.vertex_algebra_jet_relations_proved</dd>
 <dt>text</dt><dd>vertex-algebra-jet-relations.md</dd>
 <dt>leanSource</dt><dd>vertex-algebra-jet-relations.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

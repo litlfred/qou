@@ -63,14 +63,14 @@ addEventListener("DOMContentLoaded", () => {
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Proof</span> <strong>Proof of uniqueness of the categorical Hodge star.</strong> The defining identity
 <code class="language-math math-inline">\alpha \wedge \star \beta = \int_A(\alpha^* \cdot \beta) \mathrm{vol}</code>
-must hold for <em>every</em> <code class="language-math math-inline">\alpha \in \Omega^k(A)</code>.  By non-degeneracy of
-the wedge pairing
-<code class="language-math math-inline">\Omega^k \otimes \Omega^{n-k} \to \Omega^n \xrightarrow{\int_A} \mathbf{1}</code>,
-<code class="language-math math-inline">\star \beta</code> is uniquely determined as the element of <code class="language-math math-inline">\Omega^{n-k}(A)</code>
-representing the linear functional
-<code class="language-math math-inline">\alpha \mapsto \int_A(\alpha^* \cdot \beta) \mathrm{vol}</code>.  Hence
-any two candidates for <code class="language-math math-inline">\star</code> agree on every <code class="language-math math-inline">\beta</code>, so
-<code class="language-math math-inline">\star_1 = \star_2</code>.</p>
+must hold for <em>every</em> <code class="language-math math-inline">\alpha \in \Omega^k(A)</code>, so it fixes how <code class="language-math math-inline">\star\beta</code> pairs
+with all <code class="language-math math-inline">k</code>-forms, and non-degeneracy says that this pairing determines an
+<code class="language-math math-inline">(n-k)</code>-form. Concretely, let <code class="language-math math-inline">\star_1</code> and <code class="language-math math-inline">\star_2</code> both satisfy the identity
+and fix <code class="language-math math-inline">\beta</code>. For every <code class="language-math math-inline">\alpha</code>, linearity of the wedge pairing in its
+second argument gives
+<code class="language-math math-inline">\alpha \wedge (\star_1 \beta - \star_2 \beta) = \int_A(\alpha^* \cdot \beta) \mathrm{vol} - \int_A(\alpha^* \cdot \beta) \mathrm{vol} = 0</code>.
+By the non-degeneracy hypothesis, <code class="language-math math-inline">\star_1 \beta - \star_2 \beta = 0</code>. As
+<code class="language-math math-inline">\beta</code> was arbitrary, <code class="language-math math-inline">\star_1 = \star_2</code>. <code class="language-math math-inline">\square</code></p>
 </div>
 <div class="fa-block fa-block-definition" markdown="1">
 
