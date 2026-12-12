@@ -1,0 +1,46 @@
+pair | EM Q1Q2 | weak exchange | colour exponents (units ln q, Casimir diff)
+d_L,d_L | 1/9 | - | {'6': Fraction(2, 3), '3b': Fraction(-4, 3)}
+d_L,d_R | 1/9 | - | {'6': Fraction(2, 3), '3b': Fraction(-4, 3)}
+d_L,e_L | 1/3 | - | -
+d_L,e_R | 1/3 | - | -
+d_L,ebar_R | -1/3 | - | -
+d_L,nu_L | 0 | - | -
+d_L,u_L | -2/9 | h | {'6': Fraction(2, 3), '3b': Fraction(-4, 3)}
+d_L,u_R | -2/9 | - | {'6': Fraction(2, 3), '3b': Fraction(-4, 3)}
+d_L,ubar_R | 2/9 | - | {'1': Fraction(-8, 3), '8': Fraction(1, 3)}
+d_R,d_R | 1/9 | - | {'6': Fraction(2, 3), '3b': Fraction(-4, 3)}
+d_R,e_L | 1/3 | - | -
+d_R,e_R | 1/3 | - | -
+d_R,ebar_R | -1/3 | - | -
+d_R,nu_L | 0 | - | -
+d_R,u_L | -2/9 | - | {'6': Fraction(2, 3), '3b': Fraction(-4, 3)}
+d_R,u_R | -2/9 | - | {'6': Fraction(2, 3), '3b': Fraction(-4, 3)}
+d_R,ubar_R | 2/9 | - | {'1': Fraction(-8, 3), '8': Fraction(1, 3)}
+e_L,e_L | 1 | - | -
+e_L,e_R | 1 | - | -
+e_L,ebar_R | -1 | - | -
+e_L,nu_L | 0 | h | -
+e_L,u_L | -2/3 | - | -
+e_L,u_R | -2/3 | - | -
+e_L,ubar_R | 2/3 | - | -
+e_R,e_R | 1 | - | -
+e_R,ebar_R | -1 | - | -
+e_R,nu_L | 0 | - | -
+e_R,u_L | -2/3 | - | -
+e_R,u_R | -2/3 | - | -
+e_R,ubar_R | 2/3 | - | -
+ebar_R,ebar_R | 1 | - | -
+ebar_R,nu_L | 0 | - | -
+ebar_R,u_L | 2/3 | - | -
+ebar_R,u_R | 2/3 | - | -
+ebar_R,ubar_R | -2/3 | - | -
+nu_L,nu_L | 0 | - | -
+nu_L,u_L | 0 | - | -
+nu_L,u_R | 0 | - | -
+nu_L,ubar_R | 0 | - | -
+u_L,u_L | 4/9 | - | {'6': Fraction(2, 3), '3b': Fraction(-4, 3)}
+u_L,u_R | 4/9 | - | {'6': Fraction(2, 3), '3b': Fraction(-4, 3)}
+u_L,ubar_R | -4/9 | - | {'1': Fraction(-8, 3), '8': Fraction(1, 3)}
+u_R,u_R | 4/9 | - | {'6': Fraction(2, 3), '3b': Fraction(-4, 3)}
+u_R,ubar_R | -4/9 | - | {'1': Fraction(-8, 3), '8': Fraction(1, 3)}
+ubar_R,ubar_R | 4/9 | - | {'6': Fraction(2, 3), '3': Fraction(-4, 3)}
