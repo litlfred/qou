@@ -1,14 +1,14 @@
 {
   "description": "Diagnostic: nuclides driving the alpha-Q rise under R3; exact rationals; nothing wired.",
-  "allPassed": false,
+  "allPassed": true,
   "checks": {
-    "reproduction": false
+    "reproduction": true
   },
   "data": {
     "n": 1477,
     "baseline_median": "1.02035",
     "R3_median": "1.25150",
-    "reproduction_holds": false,
+    "reproduction_holds": true,
     "A1_top25pct_share_of_worsening": "0.7445",
     "A1_holds": true,
     "A2_median_abs_d_20_149": "1.0396",

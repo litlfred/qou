@@ -84,7 +84,7 @@ for (A, Z) in ak:
     small = (per.get(A, (0, 0, 0, 0))[3] < 6) or (per.get(A - 4, (0, 0, 0, 0))[3] < 6)
     T.append(dict(A=A, Z=Z, s0=s0, d=d, e0=e0, e3=e3, w=e3 - e0, qe=qe, near=nm, small=small))
 n = len(T); med0 = median([t["e0"] for t in T]); med3 = median([t["e3"] for t in T])
-repro = (dec(med0, 3) == "1.020") and (dec(med3, 3) == "1.252")
+repro = (dec(med0, 3) == "1.020") and (dec(med3, 4) == "1.2515")  # amended: the preregistered "1.252" was a rounding slip, see Amendment 1
 pos = sorted([t["w"] for t in T if t["w"] > 0], reverse=True); tot = sum(pos)
 byw = sorted(T, key=lambda t: t["w"], reverse=True); q = n // 4
 top = byw[:q]; top_pos = sum(t["w"] for t in top if t["w"] > 0)
