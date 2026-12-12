@@ -275,3 +275,26 @@ Carl at 23:06Z: *"update hadover"*. Newer than the 21:45Z section where they dif
 - **Open PRs at 23:10Z:** 91.
 - **Per-thread notes:** 58 threads were asked (47 at 21:45Z, 11 at 22:42Z). The index `/mnt/project-files/handover-2026-12-11/README.md` was regenerated at 23:10Z.
 - **23:25Z check:** no further merges since 23:07Z; 93 open PRs. Index regenerated (73 notes, 36 refreshed tonight). Pushed straight to the beans branch on Carl's "update handover doc and push" (23:26Z), because PR #13700 sat unmerged in the queue.
+
+## Update 2026-12-12 01:10Z (handoff-bean thread took over upkeep at the coordinator's request)
+
+- **Merged since this bean was written:** #13404, #13406, #13407, #13409, #13410, #13413, #13415, #13418, #13428, #13429. (Reported by a sibling thread; not independently verified here. #13404 was a held draft in section 3 above.)
+- **Still open:** the drain stack #13403 to #13419; dN=2 shell mixing (qou-dn2m) now has draft #13543.
+- **Beans completed:** qou-ysqm (3 linprog producers), qou-zxm2 (32 numpy producers), qou-zl0p (atlas finite-difference Jacobians). The references.bib bean already exists as qou-rbib (issue #13427).
+- **Merge delegation is NOT currently active** (a card is pending with the owner).
+
+### Gap, owner, live table (owner threads started 2026-12-12; thread links to be filled in by the coordinator, because this thread has not seen their ids)
+
+| Gap | Beans / PRs | Owner thread | Live? |
+|---|---|---|---|
+| Drain stack review | #13403 to #13419 (open) | drain stack review thread | live |
+| Vol I to VI result-completeness drain | #13646 (round two) | Vol I-VI result-completeness drain thread | live |
+| Exact bond-angle minima | qou-0wma, qou-7k0l | exact bond-angle minima thread | live |
+| dN=2 shell mixing | qou-dn2m, draft #13543 | dN=2 shell mixing thread | live |
+| Lean citation formalisation | qou-pcit, qou-mr0u, qou-rbib | Lean citation formalisation thread | live |
+| Q_beta 1.023 | (no bean named) | Q_beta 1.023 thread | live |
+| g_A / V_ud / moments weight | (no bean named) | g_A/V_ud/moments weight thread | live |
+| Muon pin | (no bean named) | muon pin thread | live |
+| Producers to exact solutions | qou-n72n; qou-ysqm, zxm2, zl0p completed | producers sibling | partly done |
+
+"Live" means a thread was started for it per the coordinator at 01:06Z; it is not a check of thread state.
