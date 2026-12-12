@@ -2,13 +2,14 @@
 import json, random, math
 import mpmath as mp
 from qou_substrate import constants as C
-mp.mp.dps = 30
+from qou_substrate.precision import set_compute_dps
+set_compute_dps()
 q = mp.mpf(str(C.q_at()))
 def qi(n): return (q**n - q**-n) / (q - 1/q)
 S = {
- "X2": dict(r=[1.412, 1.988, 2.281, 2.666], m=[2, 3, 4, 5], Z=[9, 17, 35, 53]),
- "M2": dict(r=[2.673, 3.079, 3.905, 4.17, 4.648], m=[2, 3, 4, 5, 6], Z=[3, 11, 19, 37, 55]),
- "HX": dict(r=[0.917, 1.275, 1.414, 1.609], m=[1.5, 2, 2.5, 3], Z=[5, 9, 18, 27]),
+ "X2": dict(r=[mp.mpf("1.412"), mp.mpf("1.988"), mp.mpf("2.281"), mp.mpf("2.666")], m=[2, 3, 4, 5], Z=[9, 17, 35, 53]),
+ "M2": dict(r=[mp.mpf("2.673"), mp.mpf("3.079"), mp.mpf("3.905"), mp.mpf("4.17"), mp.mpf("4.648")], m=[2, 3, 4, 5, 6], Z=[3, 11, 19, 37, 55]),
+ "HX": dict(r=[mp.mpf("0.917"), mp.mpf("1.275"), mp.mpf("1.414"), mp.mpf("1.609")], m=[1.5, 2, 2.5, 3], Z=[5, 9, 18, 27]),
 }
 cand = {
  "m": lambda m, Z: mp.mpf(m), "m^1/2": lambda m, Z: mp.mpf(m)**0.5, "m^1/3": lambda m, Z: mp.mpf(m)**(mp.mpf(1)/3),
@@ -18,7 +19,7 @@ cand = {
 }
 def err(f, d):
     s = [f(m, Z) for m, Z in zip(d["m"], d["Z"])]
-    return [float((s[i] / s[0]) / (mp.mpf(d["r"][i]) / d["r"][0]) - 1) * 100 for i in range(1, len(s))]
+    return [mp.mpf((s[i] / s[0]) / (mp.mpf(d["r"][i]) / d["r"][0]) - 1) * 100 for i in range(1, len(s))]
 out = {"candidates": {}, "null": {}, "best_power_exponent": {}}
 for name, f in cand.items():
     out["candidates"][name] = {}
@@ -36,5 +37,5 @@ for sn, d in S.items():
     out["null"][sn] = ok / 2000
 out["pass_all3"] = [n for n, v in out["candidates"].items() if all(v[s]["mean_abs"] < 10 for s in S)]
 out["pass_X2"] = [n for n, v in out["candidates"].items() if v["X2"]["mean_abs"] < 10]
-print(json.dumps(out, indent=1))
-json.dump(out, open("docs/audits/length-dimensional/2026-12-12-depth-ratio-output.json", "w"), indent=1)
+print(json.dumps(out, indent=1, default=str))
+json.dump(out, open("docs/audits/length-dimensional/2026-12-12-depth-ratio-output.json", "w"), indent=1, default=str)
