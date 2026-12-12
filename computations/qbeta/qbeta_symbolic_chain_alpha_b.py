@@ -49,6 +49,7 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 del _sys, _Path, _bridge
 
+import json
 import time
 from pathlib import Path
 
@@ -73,6 +74,19 @@ from witness_base import WitnessBuilder  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 
 Q0_MP_PIN = Q_50_DIGIT_STR
+
+# The reference values come from the N=3 witness itself, read at run time.
+# They used to be pasted in as literals, and the alpha literal
+# (-0.0523361...) was the half-argument-z value, so the cross-check failed by
+# exactly alpha_D - alpha_C = 0.01185 once the producer moved to
+# z = q^3/(q^2+1) (bean qou-cds1, 2026-10-10 follow-up review).
+N3_WITNESS = HERE.parent / "q-beta-operator-valued-N3.witness.json"
+
+
+def load_n3_reference() -> dict:
+    """Return the N3 witness's `data` block (alpha, alpha_N1, hoefsmit_b, Q_A)."""
+    with open(N3_WITNESS, encoding="utf-8") as f:
+        return json.load(f)["data"]
 Q_BETA_CODATA_MEV = mp.mpf("0.78233")  # CODATA Q_β = m_n - m_p - m_e
 M_E_MEV = mp.mpf("0.51099895069")  # CODATA m_e
 
@@ -174,16 +188,17 @@ def main() -> int:
     alpha_eff_q0 = sp_to_mp(alpha_eff)
     Q_A_q0 = sp_to_mp(Q_A_over_me_sub) * M_E_MEV
 
+    n3 = load_n3_reference()
     print("  NUMERICAL VERIFICATION at q_0")
     print(f"    α(q_0)      = {mp.nstr(alpha_q0, 15)}")
-    print(f"      witness   = -0.052336120268228838798864526889... (probe_q_beta_operator_valued_N3)")
+    print(f"      witness   = {mp.nstr(mp.mpf(n3['alpha']), 30)} (probe_q_beta_operator_valued_N3)")
     print(f"    b(q_0)      = {mp.nstr(b_q0, 15)}")
-    print(f"      witness   =  0.867584066965251155651162891536...")
+    print(f"      witness   = {mp.nstr(mp.mpf(n3['hoefsmit_b']), 30)}")
     print(f"    ℏ_q²(q_0)   = {mp.nstr(hbar_q_sq_q0, 15)}")
     print(f"    α_eff(q_0)  = {mp.nstr(alpha_eff_q0, 15)}")
-    print(f"      witness   = -0.056594737543306909893492313691... (alpha_N1)")
+    print(f"      witness   = {mp.nstr(mp.mpf(n3['alpha_N1']), 30)} (alpha_N1)")
     print(f"    Q_A(q_0)    = {mp.nstr(Q_A_q0, 15)} MeV")
-    print(f"      witness   =  0.783645827374621213074939751341... MeV")
+    print(f"      witness   = {mp.nstr(mp.mpf(n3['Q_A']), 30)} MeV")
     print(f"    CODATA Q_β  = {mp.nstr(Q_BETA_CODATA_MEV, 15)} MeV")
     print()
 
@@ -291,7 +306,7 @@ def main() -> int:
                 "of the difference is recorded as data for inspection."),
     )
     # Sanity: alpha numerical match against probe_q_beta_operator_valued_N3
-    alpha_witness = mp.mpf("-0.052336120268228838798864526889934170613048317006391339462842709574")
+    alpha_witness = mp.mpf(n3["alpha"])
     builder.add_assertion(
         "alpha_q0_matches_probe_n3_witness",
         computed=abs(alpha_q0 - alpha_witness),

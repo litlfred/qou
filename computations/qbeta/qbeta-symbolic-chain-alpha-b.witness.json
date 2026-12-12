@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy+mpmath",
-  "engineVersion": "python 3.11.17",
-  "computedAt": "2026-10-10T08:14:33.956607+00:00",
-  "commitSha": "56109c8579a2cf9ae1b5875e745352030b869267",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-12T17:17:31.054413+00:00",
+  "commitSha": "79412ef50acabb29162166f072c5bf589e22ec22",
   "assertions": [
     {
       "name": "N2_factor_equals_one_minus_u_squared",
@@ -14,19 +14,19 @@
     },
     {
       "name": "alpha_q0_matches_probe_n3_witness",
-      "computed": "0.011850342927586073880017247824719723324910978752478339462842709574",
+      "computed": "2.8807046306814584339822138407041645750557199107072e-53",
       "expected": 0.0,
-      "passed": false,
+      "passed": true,
       "tolerance": "1e-30",
       "source": "α(q_0) computed from symbolic α = (z-1)·h/2 should match the value stored in q-beta-operator-valued-N3.witness.json (alpha field) to 50+ digits."
     }
   ],
-  "allPassed": false,
-  "durationMs": 263,
+  "allPassed": true,
+  "durationMs": 161,
   "computation": "qbeta-symbolic-chain-alpha-b",
   "scriptFile": "qbeta_symbolic_chain_alpha_b.py",
-  "scriptHash": "084f72ec56c7",
-  "scriptCommitSha": "6ff3254a0f7d56d7961ba93607680644b8d7b07b",
+  "scriptHash": "13267e78967e",
+  "scriptCommitSha": "24cb3553191b9800c868359120fcf56fc3feb97b",
   "precisionMetadata": {
     "compute_dps": 65,
     "output_dps": 50,
@@ -34,14 +34,15 @@
     "truncation_bound": "1e-50"
   },
   "environment": {
-    "python": "3.11.17",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "2986fe4aa825b156"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
