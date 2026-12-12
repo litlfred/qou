@@ -24,7 +24,8 @@ mathematics; the QOU contribution would be the comparison with the catalogue, no
 | Finiteness of the fibre for positive degrees (torus charges in any additive monoid) | **built** | `finite_fiber_of_pos_degree` |
 | Conditional class "catalogue = invariant basis" and its rank consequence | **built** | `CatalogueIsInvariantBasis` (completeness is a hypothesis) |
 | Toy check: neutral degree-2 monomial count for charges +1, -1 | **built** | `toy_neutral_degree_two` |
-| Graded character of `Sym^n` and the Molien series for a finite group | missing | needs `Sym^n` as `FDRep` and `h_n` of eigenvalues |
+| Graded character of `Sym^n` and the Molien series, diagonal elements | **built** | `MolienDiagonal.trace_diagAction_piece`, `sum_antidiag_eq_coeff_prod` (generic over a commutative ring) |
+| Molien series for non-diagonal group elements; `Sym^n` as an `FDRep` | missing | needs eigenvalue extraction or a splitting field |
 | Hilbert series as a `PowerSeries` equal to a product of `1/(1-t^d)` | **built** | `HilbertSeries.ncard_weight_eq_coeff_prod` (monomial count = coefficient of the product of geometric series, positive degrees) |
 | Weyl integration formula and Weyl character formula for SU(2), SU(3) | missing | large; Mathlib has no compact-Lie-group Haar integration of class functions |
 | Gauge-invariant ring of SU(3)xSU(2)xU(1) (non-abelian part) | missing | would follow from the two rows above; torus part is covered by the weight-zero count |
