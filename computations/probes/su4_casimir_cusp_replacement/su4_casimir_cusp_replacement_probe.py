@@ -33,10 +33,22 @@ def isospin_part(chain):
     return c[1], c[2]
 
 
-def proj(m1, m2, tzs):
+def shape5(t):
+    import mpmath as mp
+    mp.mp.dps = 60
+    q = mp.mpf(Q0_STR)
+    qn = lambda x: (q ** x - q ** (-x)) / (q - 1 / q)
+    x = mp.mpf(abs(t).numerator) / mp.mpf(abs(t).denominator)
+    return F(mp.nstr(qn(x) * qn(x + 1), 50))
+
+
+Q0_STR = "1.1099785827513808"
+
+
+def proj(m1, m2, tzs, shape=None):
     num = den = F(0)
     for t in tzs:
-        P = t * t + abs(t); I = m1 * abs(t) + m2 * t * t
+        P = shape(t) if shape else t * t + abs(t); I = m1 * abs(t) + m2 * t * t
         num += I * P; den += P * P
     return num / den
 
@@ -73,7 +85,7 @@ def main():
         mm = isospin_part(ch)
         if mm is None: continue
         m1, m2 = mm; tzs = [t for t, _ in ch.values()]
-        d = {"R0": F(0), "R1": m1, "R2": m2, "R3": proj(m1, m2, tzs)}
+        d = {"R0": F(0), "R1": m1, "R2": m2, "R3": proj(m1, m2, tzs), "R5": proj(m1, m2, tzs, shape5)}
         am = isospin_part(ame_chains.get(A, {}))
         if am: d["ORACLE"] = proj(am[0], am[1], [t for t, _ in ame_chains[A].values()])
         per[A] = (m1, m2, d)
@@ -83,7 +95,7 @@ def main():
         if A not in per or rule is None: return b
         m1, m2, d = per[A]
         if rule not in d: return b
-        tz = F(A - 2 * Z, 2); P = tz * tz + abs(tz)
+        tz = F(A - 2 * Z, 2); P = shape5(tz) if rule == "R5" else tz * tz + abs(tz)
         return b - (m1 * abs(tz) + m2 * tz * tz) + d[rule] * P
 
     qn = rat(json.load(open(os.path.join(ROOT, "computations/probes/tetrahedral-3d-electrical-stokes-binding-table-probe.witness.json")))
@@ -178,6 +190,29 @@ def main():
             row["dDB_" + (rule or "BASELINE") + "_MeV"] = dec(ddb, 8)
         pt.append(row)
     out["per_transition"] = pt
+    a4 = {}
+    xb = [(F(0), F(1, 10)), (F(1, 10), F(1, 5)), (F(1, 5), F(3, 10)), (F(3, 10), F(1))]
+    for rule in [None, "R3", "R5"]:
+        sg = {}
+        for lo, hi in xb:
+            sel = []
+            for (A, Z) in keys:
+                x = F(abs(A - 2 * Z), A)
+                if lo <= x < hi:
+                    ddb = (Bnew(A, Z + 1, rule) - bame[(A, Z + 1)]) - (Bnew(A, Z, rule) - bame[(A, Z)])
+                    sel.append(qn - QN_EXP + ddb)
+            sg[f"x{dec(lo,1)}-{dec(hi,1)}"] = dict(n=len(sel), signed_median_MeV=dec(median(sel), 3))
+        brel = [abs(Bnew(A, Z, rule) - bame[(A, Z)]) / bame[(A, Z)] for (A, Z) in kb]
+        be = [abs(qn - QN_EXP + (Bnew(A, Z + 1, rule) - bame[(A, Z + 1)]) - (Bnew(A, Z, rule) - bame[(A, Z)])) / meas[(A, Z)] for (A, Z) in keys]
+        ae, ae2 = [], []
+        for (A, Z) in ak:
+            qe = bame[(A - 4, Z - 2)] + bame[(4, 2)] - bame[(A, Z)]
+            e = abs(Bnew(A - 4, Z - 2, rule) + bame[(4, 2)] - Bnew(A, Z, rule) - qe) / qe
+            ae.append(e)
+            if 157 <= A <= 198: ae2.append(e)
+        a4[rule or "BASELINE"] = dict(signed_by_x_band=sg, binding_median=dec(median(brel), 5), beta_median=dec(median(be), 5), beta_mean=dec(sum(be) / len(be), 4),
+                                      alphaQ_median=dec(median(ae), 5), alphaQ_median_A157_198=dec(median(ae2), 5), n_alpha_157_198=len(ae2))
+    out["amendment4_q_casimir"] = a4
     # chain diagnostics (model's own cusp and curvature, A>=16, chains with both signs of Tz)
     st = [(A, m1, m2, per[A][2]["R3"]) for A, (m1, m2, _) in per.items() if A >= 16 and min(t for t, _ in chains[A].values()) < 0 < max(t for t, _ in chains[A].values())]
     out["chain_diagnostics"] = dict(n_straddling=len(st), median_m1_cusp=dec(median([x[1] for x in st]), 4),
