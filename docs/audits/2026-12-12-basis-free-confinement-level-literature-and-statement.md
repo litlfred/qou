@@ -272,3 +272,21 @@ Graham–Lehrer (held) is the next thing to read for it.
 
 **Still missing:** Conti–Traverso, Sturmfels, Stanley, Fomin (not on arXiv); the real
 Elias–Williamson *Soergel calculus* PDF.
+
+## 12. Ribbon twist, writhe and jets; operads; orderings (added 2026-12-12; scope (a), nothing wired)
+
+**12.1 Twist jets (ħ-direction, q = e^ħ).** Checked in the corpus: `T0FullTwist.lean` (θ natural automorphism of the identity with balancing θ_{X⊗Y} = (θ_X⊗θ_Y)∘c∘c; full twist acts by θ_D θ_A⁻¹θ_B⁻¹θ_C⁻¹) and new `T0TwistJetOrders.lean` (T0, sorry-free, lean-direct exit 0): `mono_comm_tensorHom` (monodromy commutes with f⊗g), `balance_swap`, `mono_eq_defect` (M_{X,Y} = (θ_X⊗θ_Y)⁻¹ ≫ θ_{X⊗Y}).
+Standard (not corpus-checked) U_q(sl2) values: θ_j = q^{2j(j+1)} = exp(ħC_j), C_j = 2j(j+1). On V_k ⊂ V_{j1}⊗V_{j2}: C_k − C_{j1} − C_{j2} = 4 J₁·J₂ =: Ω.
+| order | content | what it says |
+|---|---|---|
+| 0 | θ_j = 1 | twist trivial; balancing trivial |
+| 1 | ħC | Δ(C) = C⊗1 + 1⊗C + Ω, Ω = 4J₁·J₂ the infinitesimal braiding (Casimir tensor); this is the Lie-level balancing |
+| 2 | ħ²C²/2 | cross term Ω(C₁+C₂): consistent because C is central, equivalently θ and M commute (Lean `mono_comm_tensorHom`); no new datum |
+| 3 | ħ³C³/6 | same: all higher jets of θ are powers of order 1; nothing new from the twist alone |
+So for a central Casimir twist the jets stop producing new data after order 1 (flatness = [C,Ω]=0). New data in ħ appears only from the associator (Φ_KZ: ζ(2)[t₁₂,t₂₃] at order ħ²), not from θ. Open: whether non-Casimir (non-central-exponential) twists occur in QU/QOU; not checked.
+
+**12.2 Writhe.** Corpus block `divided-power-and-q-exponential-tangent-dictionary` says the degree-one quotient I/I² of the augmentation ideal on B₃ recovers the abelianised writhe readout (gh−1) ≡ δ_g+δ_h mod I². So writhe is the order-1 jet in the group/augmentation-ideal direction, while θ's jets above are in the ħ direction; they are different directions. Link between the weak-vertex writhe w and this is not checked.
+
+**12.3 Operads (owner question).** QU/QOU is braided, not symmetric; the symmetric-group-action loss flagged for Dotsenko–Khoroshkin concerns symmetric operads. No braided-operad Gröbner source was read.
+
+**12.4 Orderings (probe `computations/probes/hecke_gs_orders/`, preregistered).** H_3/H_4/H_5, all deglex orders on generators: n! normal words and the Coxeter-length Hilbert series in every order; minimal leading-monomial sets differ (n=4: 7 or 8; n=5: 13..20); intersection over orders is only {σ_i²}. Graded Tor of the nilCoxeter gr (exact mod 32003): N_3 Tor_1..4 = 2,3,4,5; N_4 Tor_1..3 = 3,6,10 (deg ≤ 8); Anick counts are ≥ Tor in every order and never reach Tor_2 = 6 in H_4 (min 7). So Tor of the filtered-graded object is an order-free invariant and a candidate level; leading monomials only bound it. Caveats: own Anick enumerator, internal degree cap, n=5 Tor not run.
