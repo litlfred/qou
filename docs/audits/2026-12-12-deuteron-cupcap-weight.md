@@ -55,3 +55,16 @@ Scope (a). Nothing wired. Arithmetic only, from numbers already in this audit (b
 2. Growth with A. No pair-count law fits: the excess per bond pair is 0.603 and 0.997, so it is not constant. A fixed per-pair, per-triangle or per-tetrahedron coefficient cannot fit both nuclei with zero free parameters. The ratio of excesses, 8.27, is close to 2^3 = 8 = (6/3)^3 (excess ~ n^3 within 3 %). That was seen after the numbers were computed, from two points and one free coefficient, so it is not a pass and is recorded only as an observation.
 
 **Conclusion.** The two gaps are different objects. A=2,3,4 give three data points, which cannot identify a many-body law with one free coefficient. The next honest step is more nuclei (6Li, 7Li) on the ruled bond, which needs the port rule for K5 and up. That rule is not ruled.
+
+## Addendum 5: bond-count candidates for the K5-and-up port rule, 6Li and 7Li (coordinator relay 2026-12-12 10:46Z), backups for a rule card
+
+Scope (a). Nothing wired. Bare cells only: B = n x E0 ln[2]_q (2.9532 MeV, E0 tower), by the exact additivity of result 1 of the cycle-term audit. Cycle and cell terms are NOT included (for K4 the Hopf cycle costs binding), so each row is a bond-count bound, not a model value. AME: 2H 2.2246, 3H 8.4818, 4He 28.2957, 6Li 31.994, 7Li 39.245 MeV. Counting rules were chosen as the four natural readings, listed here before any fit, and the table was computed once.
+
+| Rule (bond count n) | 3H | 4He | 6Li | 7Li |
+|---|---|---|---|---|
+| R1 degree cap, one bond per quark strand, n = floor(3A/2) | n=4, +39 % | 6, -37 % | 9, -17 % | 10, -25 % |
+| R2 complete graph, n = C(A,2) | 3, +4.5 % | 6, -37 % | 15, +39 % | 21, +58 % |
+| R3 alpha core plus small cluster, no inter-cluster bond | 3, +4.5 % | 6, -37 % | 7, -35 % | 9, -32 % |
+| R4 tree, n = A-1 | 2, -30 % | 3, -69 % | 5, -54 % | 6, -55 % |
+
+Reading: no count rule fits all of 3H, 4He, 6Li, 7Li. R2 matches A=3 and A=4 bond counts by construction but overshoots at A>=6 by 39-58 %, so a cap is needed. R1 is the only rule that undershoots both Li nuclei by less than 25 % and is uniform in A, but it is wrong at A=3 (+39 %, it adds a fourth bond that the port rule P1 does not allow for a triangle). AME needs n = 10.8 (6Li) and 13.3 (7Li) bare bonds. A mixed rule (complete graph up to the port limit of three bonds per nucleon, else R1) is the natural candidate, but A=3 and A=4 are then both K_A and the cap first binds at A=5; it was not computed here because that needs the strand-level port placement, not a count.
