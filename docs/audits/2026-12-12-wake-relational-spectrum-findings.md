@@ -26,3 +26,20 @@ In κ-units the filtration has no scale of its own near c_q. To reach a crossove
 
 ## Not shown
 Only two graphs were tried, both chosen by me; "causal filtration" has no corpus definition, so G1 is the fusion-level filtration by choice. Weighted variants (quantum-dimension weights, Dirichlet ends) and larger n were not run.
+
+## Backup: the highest-weight causal cover (PR 13894), preregistered `82f4bf10c`
+The corpus does define the filtration (`T0HighestWeightFiltration`, `T0HighestWeightCausalCover`): PBW exponent vectors m ∈ ℕ^r in the prefix order, lowering step = one causal step, depth = filtration degree. The first section's "no corpus definition" caveat is therefore **superseded**: G1 above is the r = 1 case (a chain), kept as the control. Preregistration: `PREREGISTRATION-causal-cover.md`; probe `probe_causal_cover.py`, output `probe_causal_cover.out.txt`.
+
+Graphs: depth-truncated Hasse diagrams C(r,n) for r = 1..3, n = 1..4, and boxes B(r,n) for r = 2,3, n = 1..4; unit weights (the single κ). Selected values (40-digit numerics; only the r = 1 and the box rows are exact closed forms, since B is a Cartesian product of paths with λ = Σ(2−2cos(jπ/(n+1)))):
+
+| graph | |V| | λ₁ | λ_max |
+|---|---|---|---|
+| C(2,4) | 15 | 0.267949192431 | 6.50399071380 |
+| C(3,2) | 10 | 0.622797146027 | 6.12488541976 |
+| C(3,4) | 35 | 0.310901009916 | 8.79038545909 |
+| B(2,4) | 25 | 0.38196601125 | 7.2360679775 |
+| B(3,4) | 125 | 0.38196601125 | 10.8541019662 |
+
+(all 20 graphs in the output file). **Result, negative, P1–P3 hold:** λ_max ≤ 10.85, so λ/(2c_q²) ≤ 0.0656; every level is sonic, no crossover. Of 200 pair tests, 4 are the λ = 2 identity (r = 1/c_q², not counted) and **0 are non-identity hits** (chance expectation about 0.6). The causal cover's extra rank raises λ_max (max degree 2r) but only by a factor of about 3, far short of the 40 needed. No length falls out; the open unit of κ is untouched.
+
+Not run: the directed Reeb flow (orientation does not change a symmetric Laplacian), q^depth weights, larger n or r, Dirichlet ends.
