@@ -384,6 +384,124 @@
     }
    }
   },
+  "amendment3_shell_off": {
+   "BASELINE_shell_on": {
+    "binding_median": "0.04331",
+    "beta_median": "1.22076",
+    "beta_mean": "3.8148",
+    "alphaQ_median": "1.02035"
+   },
+   "R3_shell_on": {
+    "binding_median": "0.03004",
+    "beta_median": "1.13427",
+    "beta_mean": "3.6176",
+    "alphaQ_median": "1.25150"
+   },
+   "BASELINE_shell_off": {
+    "binding_median": "0.04158",
+    "beta_median": "1.27191",
+    "beta_mean": "3.9253",
+    "alphaQ_median": "1.01254"
+   },
+   "R3_shell_off": {
+    "binding_median": "0.02918",
+    "beta_median": "1.17331",
+    "beta_mean": "3.6766",
+    "alphaQ_median": "1.29106"
+   }
+  },
+  "amendment3_beta_parity_bands": {
+   "even-even parent A1-59": {
+    "BASELINE": {
+     "n": 49,
+     "median": "0.8104"
+    },
+    "R3": {
+     "n": 49,
+     "median": "0.7111"
+    }
+   },
+   "even-even parent A60-149": {
+    "BASELINE": {
+     "n": 92,
+     "median": "1.1417"
+    },
+    "R3": {
+     "n": 92,
+     "median": "0.9202"
+    }
+   },
+   "even-even parent A150-399": {
+    "BASELINE": {
+     "n": 47,
+     "median": "3.4186"
+    },
+    "R3": {
+     "n": 47,
+     "median": "2.9853"
+    }
+   },
+   "odd-odd parent A1-59": {
+    "BASELINE": {
+     "n": 63,
+     "median": "0.7600"
+    },
+    "R3": {
+     "n": 63,
+     "median": "0.7741"
+    }
+   },
+   "odd-odd parent A60-149": {
+    "BASELINE": {
+     "n": 153,
+     "median": "1.0862"
+    },
+    "R3": {
+     "n": 153,
+     "median": "1.0894"
+    }
+   },
+   "odd-odd parent A150-399": {
+    "BASELINE": {
+     "n": 104,
+     "median": "2.4931"
+    },
+    "R3": {
+     "n": 104,
+     "median": "2.2080"
+    }
+   },
+   "odd-A parent A1-59": {
+    "BASELINE": {
+     "n": 105,
+     "median": "0.7232"
+    },
+    "R3": {
+     "n": 105,
+     "median": "0.7109"
+    }
+   },
+   "odd-A parent A60-149": {
+    "BASELINE": {
+     "n": 248,
+     "median": "1.1073"
+    },
+    "R3": {
+     "n": 248,
+     "median": "1.0460"
+    }
+   },
+   "odd-A parent A150-399": {
+    "BASELINE": {
+     "n": 148,
+     "median": "3.0738"
+    },
+    "R3": {
+     "n": 148,
+     "median": "2.6204"
+    }
+   }
+  },
   "chain_diagnostics": {
    "n_straddling": 220,
    "median_m1_cusp": "-5.3319",

@@ -139,6 +139,37 @@ def main():
         qa[rule or "BASELINE"] = dict(n=len(ak), mean_rel=dec(sum(rl) / len(rl), 5), median_rel=dec(median(rl), 5),
                                       mean_sq_MeV2=dec(sum(sq) / len(sq), 4), by_band=bb)
     out["alpha_Q_amendment2"] = qa
+    am3 = {}
+    for shell in (True, False):
+        def Bs(A, Z, rule):
+            b = Bnew(A, Z, rule)
+            return b if shell else b - g(rows[(A, Z)], "B_shell_MeV")
+        for rule in [None, "R3"]:
+            lab = f"{rule or 'BASELINE'}_{'shell_on' if shell else 'shell_off'}"
+            br = [abs(Bs(A, Z, rule) - bame[(A, Z)]) / bame[(A, Z)] for (A, Z) in kb]
+            be = []
+            for (A, Z) in keys:
+                ddb = (Bs(A, Z + 1, rule) - bame[(A, Z + 1)]) - (Bs(A, Z, rule) - bame[(A, Z)])
+                be.append(abs(qn - QN_EXP + ddb) / meas[(A, Z)])
+            ae = []
+            for (A, Z) in ak:
+                qe = bame[(A - 4, Z - 2)] + bame[(4, 2)] - bame[(A, Z)]
+                ae.append(abs(Bs(A - 4, Z - 2, rule) + bame[(4, 2)] - Bs(A, Z, rule) - qe) / qe)
+            am3[lab] = dict(binding_median=dec(median(br), 5), beta_median=dec(median(be), 5), beta_mean=dec(sum(be) / len(be), 4),
+                            alphaQ_median=dec(median(ae), 5))
+    par = {}
+    for rule in [None, "R3"]:
+        for cls, f2 in [("even-even parent", lambda A, Z: Z % 2 == 0 and (A - Z) % 2 == 0), ("odd-odd parent", lambda A, Z: Z % 2 == 1 and (A - Z) % 2 == 1),
+                        ("odd-A parent", lambda A, Z: A % 2 == 1)]:
+            for lo, hi in [(1, 60), (60, 150), (150, 400)]:
+                sel = []
+                for (A, Z) in keys:
+                    if f2(A, Z) and lo <= A < hi:
+                        ddb = (Bnew(A, Z + 1, rule) - bame[(A, Z + 1)]) - (Bnew(A, Z, rule) - bame[(A, Z)])
+                        sel.append(abs(qn - QN_EXP + ddb) / meas[(A, Z)])
+                if sel: par.setdefault(f"{cls} A{lo}-{hi-1}", {})[rule or "BASELINE"] = dict(n=len(sel), median=dec(median(sel), 4))
+    out["amendment3_shell_off"] = am3
+    out["amendment3_beta_parity_bands"] = par
     # chain diagnostics (model's own cusp and curvature, A>=16, chains with both signs of Tz)
     st = [(A, m1, m2, per[A][2]["R3"]) for A, (m1, m2, _) in per.items() if A >= 16 and min(t for t, _ in chains[A].values()) < 0 < max(t for t, _ in chains[A].values())]
     out["chain_diagnostics"] = dict(n_straddling=len(st), median_m1_cusp=dec(median([x[1] for x in st]), 4),
