@@ -29,7 +29,7 @@
     "c5",
     "brings-surface"
   ],
-  "leanRef": "qou:BraidKnotOctonion.lagrange_resolvent_transform",
+  "leanRef": "qou:QOU.BringsSurface.lagrange_resolvent_transform_bring",
   "text": "lagrange-resolvent-transform.md",
   "leanSource": "lagrange-resolvent-transform.lean",
   "provenance": "authored"
