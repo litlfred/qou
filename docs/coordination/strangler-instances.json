@@ -1,0 +1,378 @@
+{
+ "$schema": "strangler-instances/v1",
+ "description": "Registry of qou's strangler instances: each milestone or epic is an instance of Process_CodeStrangulation (cat-harness) specialised by Process_LeanStrangler (folio-assistant-sci). One row per strangler: the technique skill, ratchet, baseline, owner ruling, beans and PRs. Numbers carry their date; re-measure before quoting.",
+ "processes": {
+  "general": "Process_CodeStrangulation",
+  "lean": "Process_LeanStrangler",
+  "generalSkill": "code-strangulation",
+  "leanSkill": "lean-strangler",
+  "rankingSkill": "graph-detanglement"
+ },
+ "gate": "python3 scripts/strangler-ratchet-diff.py (merge base with origin/main); strict rows of scripts/lean-qa.py --fast",
+ "leanStranglers": [
+  {
+   "id": "transcendental-boundary",
+   "skill": "lean-strangler-transcendental-boundary",
+   "ratchet": "scripts/transcendental-boundary-audit.py",
+   "baseline": "docs/audits/transcendental-boundary-baseline.json",
+   "ownerRuling": "2026-11-27",
+   "milestones": [
+    "qou-ifwe",
+    "qou-dk7p"
+   ],
+   "prs": [],
+   "status": "boundary audit 0 outside QOU/Transcendental at 2026-12-03 (memory of coordinator); detector blind spots recorded 2026-12-05 (rpow_*, deriv_*)",
+   "gaps": []
+  },
+  {
+   "id": "transcendental-per-theorem",
+   "skill": "lean-strangler-transcendental-per-theorem",
+   "ratchet": "scripts/transcendental-per-theorem-audit.py",
+   "baseline": "docs/audits/transcendental-per-theorem-baseline.json",
+   "ownerRuling": "2026-12-04; split precedent 2026-12-11",
+   "milestones": [
+    "qou-dk7p"
+   ],
+   "prs": [
+    13564,
+    13845
+   ],
+   "status": "debt 5116 to 5106 in #13845 (umbrella thread, 2026-12-12)",
+   "gaps": []
+  },
+  {
+   "id": "coev-routing",
+   "skill": "lean-strangler-coev-routing",
+   "ratchet": "scripts/coev-routing-audit.py",
+   "baseline": "docs/audits/coev-routing-baseline.json",
+   "ownerRuling": "2026-11-27, 2026-11-30",
+   "milestones": [
+    "qou-dk7p"
+   ],
+   "prs": [
+    11316
+   ],
+   "status": "not re-measured here",
+   "gaps": []
+  },
+  {
+   "id": "divided-powers",
+   "skill": "lean-strangler-divided-powers",
+   "ratchet": "scripts/divided-power-survey.py",
+   "baseline": "(survey --check)",
+   "ownerRuling": "2026-11-29, 2026-12-03, 2026-12-07 'No fractions'",
+   "milestones": [
+    "qou-ifwe"
+   ],
+   "beans": [
+    "qou-w8fg",
+    "qou-gp24",
+    "qou-wka6",
+    "qou-b86f"
+   ],
+   "prs": [],
+   "status": "DP-1..DP-10 beans mostly completed; qou-wka6 (DP-7) in progress",
+   "gaps": []
+  },
+  {
+   "id": "base-ring",
+   "skill": "lean-strangler-base-ring",
+   "ratchet": "scripts/base-ring-audit.py",
+   "baseline": "docs/audits/base-ring-baseline.json",
+   "ownerRuling": "AGENTS.md section 7c; admit rule 2026-12-11",
+   "milestones": [
+    "qou-dk7p"
+   ],
+   "beans": [
+    "qou-w4la",
+    "qou-8318",
+    "qou-6a2z"
+   ],
+   "prs": [
+    13460
+   ],
+   "status": "not re-measured here",
+   "gaps": [
+    "detector counts [Field K] but not R (recorded 2026-12-05)"
+   ]
+  },
+  {
+   "id": "namespace-hygiene",
+   "skill": "lean-strangler-namespace-hygiene",
+   "ratchet": "scripts/mathlibext-namespace-audit.py",
+   "baseline": "docs/audits/mathlibext-namespace-baseline.json",
+   "ownerRuling": "2026-11-29 (issue #10383)",
+   "milestones": [
+    "qou-ifwe"
+   ],
+   "beans": [
+    "qou-g48s"
+   ],
+   "prs": [],
+   "status": "not re-measured here",
+   "gaps": []
+  },
+  {
+   "id": "pre-transcription",
+   "skill": "lean-strangler-pre-transcription",
+   "ratchet": "scripts/pre-transcription-audit.py",
+   "baseline": "docs/audits/pre-transcription-baseline.json",
+   "ownerRuling": "2026-12-08; cited transcription admit 2026-12-11",
+   "milestones": [
+    "qou-5vkl"
+   ],
+   "beans": [
+    "qou-pt00",
+    "qou-pt01"
+   ],
+   "prs": [],
+   "status": "BraidsAndKnots: 200 modules at T3/T4, 36 Matrix-only T4 (umbrella thread, 2026-12-12, heuristic regexes)",
+   "gaps": [
+    "T0-T2 hard ceilings only enforced on files named T0*/T1*/T2*"
+   ]
+  },
+  {
+   "id": "matrix-to-end",
+   "skill": "lean-strangler-matrix-to-end",
+   "ratchet": "scripts/pre-transcription-audit.py (stage T4 to T3)",
+   "baseline": "docs/audits/pre-transcription-baseline.json",
+   "ownerRuling": "2026-12-12 'change all Lean Matrix uses to End() uses where possible'; generality aim 2026-12-12",
+   "milestones": [
+    "qou-5vkl"
+   ],
+   "beans": [
+    "qou-pt00"
+   ],
+   "prs": [],
+   "status": "inventory 2026-12-12 at origin/main 9062f4198: 1023 modules / 27850 occurrences (umbrella thread; see matrixInventory)",
+   "gaps": [
+    "no dedicated bean found in the beans mount; the umbrella thread should open one",
+    "worked example not yet written"
+   ]
+  },
+  {
+   "id": "local-classical",
+   "skill": "lean-strangler-local-classical",
+   "ratchet": "scripts/local-classical-ratchet.py",
+   "baseline": "docs/audits/local-classical-baseline.json",
+   "ownerRuling": "2026-11-29; card 2026-12-05 'Add Decidable hypotheses'",
+   "milestones": [
+    "qou-ifwe"
+   ],
+   "beans": [
+    "qou-4ljd"
+   ],
+   "prs": [
+    10961
+   ],
+   "status": "epic qou-4ljd completed",
+   "gaps": []
+  },
+  {
+   "id": "axiom-strata",
+   "skill": "lean-strangler-axiom-strata",
+   "ratchet": "scripts/lean/axiom-strata/run.py check",
+   "baseline": "scripts/lean/axiom-strata/baseline.json",
+   "ownerRuling": "2026-11-29",
+   "milestones": [
+    "qou-ifwe"
+   ],
+   "beans": [
+    "qou-a4r0",
+    "qou-wb99",
+    "qou-b18u",
+    "qou-8h7w",
+    "qou-zfhp"
+   ],
+   "prs": [
+    10401,
+    10961
+   ],
+   "status": "census output in project files (constructive-strata-2026-12-05), not in the repo",
+   "gaps": [
+    "census CSVs live only in /mnt/project-files, not committed"
+   ]
+  }
+ ],
+ "otherStranglers": [
+  {
+   "id": "result-completeness",
+   "domain": "content (not Lean-source)",
+   "ratchet": "scripts/result-completeness-ratchet.py",
+   "baseline": "docs/audits/result-completeness-baseline.json",
+   "ownerRuling": "2026-12-07 (issue #13032)",
+   "skill": "result-completeness (qou local); no KG technique skill yet"
+  },
+  {
+   "id": "saddle-exactness",
+   "domain": "exact form",
+   "ratchet": "scripts/saddle-exactness-audit.py",
+   "ownerRuling": "2026-12-04",
+   "milestones": [
+    "qou-sdx0"
+   ],
+   "skill": "none in KG yet"
+  },
+  {
+   "id": "nonexact-compute",
+   "domain": "exact form / compute",
+   "ratchet": "scripts/nonexact-compute-audit.py",
+   "ownerRuling": "2026-12-04",
+   "milestones": [
+    "qou-sdx0"
+   ],
+   "skill": "none in KG yet; precision gates: scripts/precision-gates.sh (NO-FLOAT64 family)"
+  },
+  {
+   "id": "named-choices",
+   "domain": "paper register",
+   "ratchet": "scripts/named-choices-ratchet.py",
+   "ownerRuling": "2026-12-04",
+   "milestones": [
+    "qou-nt00"
+   ],
+   "skill": "none in KG yet"
+  },
+  {
+   "id": "kg-jsonld",
+   "domain": "knowledge graph",
+   "ratchet": "scripts/kg-update-check.sh --check",
+   "ownerRuling": "2026-12-04",
+   "skill": "kg-update (qou local)"
+  },
+  {
+   "id": "lean-duplicate-fqn",
+   "domain": "Lean hygiene",
+   "ratchet": "scripts/lean-duplicate-fqn-audit.py --verify --check-baseline",
+   "baseline": "docs/audits/lean-duplicate-fqn-baseline.json",
+   "skill": "none in KG yet"
+  }
+ ],
+ "umbrella": {
+  "milestone": "qou-ifwe",
+  "thread": "cmsg_011bkBLBMGfXd4kzKFRJBWKu6pJfQeBkVvQK33Z7PEtQEg",
+  "costInfraPRs": [
+   11520,
+   11721,
+   11736
+  ],
+  "statusTable": "project files strangler-umbrella/status.md (2026-12-05)"
+ },
+ "matrixInventory": {
+  "measuredAt": "origin/main 9062f4198, 2026-12-12, by the umbrella thread from the pre-transcription audit's comment-stripped scan; a use is a Matrix token or ![ literal, so entry literals inflate occurrences",
+  "rows": [
+   [
+    "Core",
+    94,
+    6108,
+    638
+   ],
+   [
+    "MassTheory",
+    189,
+    4965,
+    883
+   ],
+   [
+    "BraidsAndKnots",
+    113,
+    4470,
+    472
+   ],
+   [
+    "Nuclear",
+    118,
+    4374,
+    553
+   ],
+   [
+    "StandardModel",
+    73,
+    1799,
+    235
+   ],
+   [
+    "Confinement",
+    60,
+    1795,
+    156
+   ],
+   [
+    "Transcendental (T5)",
+    250,
+    1786,
+    3291
+   ],
+   [
+    "BringsSurface",
+    44,
+    828,
+    176
+   ],
+   [
+    "Observations",
+    28,
+    558,
+    171
+   ],
+   [
+    "LiftingDescent",
+    9,
+    480,
+    80
+   ],
+   [
+    "EightfoldWay",
+    16,
+    327,
+    96
+   ],
+   [
+    "other groups",
+    27,
+    345,
+    null
+   ]
+  ],
+  "columns": [
+   "group",
+   "modulesUsingMatrix",
+   "occurrences",
+   "groupSize"
+  ],
+  "totals": {
+   "modules": 1023,
+   "occurrences": 27850
+  }
+ },
+ "shardCandidates": {
+  "source": "umbrella thread 2026-12-12: BraidsAndKnots/BraidKnotOctonion, 737 modules ranked by downstream count (heuristic regex blockers); CSV braided-t3t4-candidates-2026-12-12.csv is in project files, not committed",
+  "method": "downstream count (transitive importers); cut points and cycles not yet computed",
+  "top": [
+   [
+    "FuchsianFormal",
+    145
+   ],
+   [
+    "NucleonWeightSpaceTraces",
+    98
+   ],
+   [
+    "NucleonWeightSpaceSecondOrder",
+    92
+   ],
+   [
+    "NucleonWeightSpaceTwoTerm",
+    83
+   ],
+   [
+    "RationalAssociator.TransportedDK4",
+    59
+   ],
+   [
+    "GLnResidues",
+    47
+   ]
+  ]
+ }
+}
