@@ -8,12 +8,12 @@ def g(arm, b):
     r = qn(3, b)/qn(2, b)**2
     return mp.mpf(5)/3*r if arm == "5/3" else (3 - 4/qn(3, b))*r
 def V2(b): h = b - 1/b; return qn(2, b)**2/(qn(2, b)**2 + 4*h**2)
-tau0 = {"5/3": mp.mpf("895.32887549138312691598718736896682735516353865327997265740"),
-        "sharedG": mp.mpf("878.57580292436212574796873055325405906452725102912931001230")}
-born = {"5/3": mp.mpf("0.0030733210095537893460630194704787423271512804576337038444"),
-        "sharedG": mp.mpf("0.0030134532873549730171180763845673279016513503317503057449")}
-tauR1 = {"5/3": mp.mpf("890.80350475767220857404794369604861246067695857988052336745"),
-         "sharedG": mp.mpf("874.20414207017066490549775178914068874743284299870871236502")}
+_W = json.load(open("/home/user/qou/computations/probes/inner-gamma-w-radiative-box-beta-probe.witness.json"))["data"]
+_M = _W["free_neutron_lifetime_matrix"]; _B = _W["inner_gamma_w_radiative_box"]
+_arm = {"5/3": "sym3_5_over_3_axial_arm", "sharedG": "shared_g_qcg_axial_arm"}
+tau0 = {k: mp.mpf(str(_M[v]["outer_plus_inner_delta_rv"]["tau_n_pred_s"])) for k, v in _arm.items()}
+tauR1 = {k: mp.mpf(str(_M[v]["outer_plus_inner_plus_born_delta_rc_lambda"]["tau_n_pred_s"])) for k, v in _arm.items()}
+born = {"5/3": mp.mpf(str(_B["delta_RC_lambda_born_sym3"])), "sharedG": mp.mpf(str(_B["delta_RC_lambda_born_shared_g"]))}
 def tau(arm, b, read, fscale=1):
     lam = lambda bb: g(arm, bb)*(1 + (born[arm] if read == "R1" else 0))
     t0 = tauR1[arm] if read == "R1" else tau0[arm]
@@ -39,12 +39,21 @@ for k in ("one_sided", "scored"):
 out["T3"]["sanity_fF_over_f0_exp"] = mp.nstr(fF(cells["exp"])/f0(cells["exp"]), 6)
 out["T3"]["sanity_1.6887_over_f0_exp"] = mp.nstr(mp.mpf("1.6887")/f0(cells["exp"]), 6)
 def scan(arm, read, fs):
-    ok = []; N = 2001
-    for i in range(N):
-        b = mp.mpf(1) + mp.mpf(i)/10000 if i else mp.mpf("1.00001")
-        v = mp.sqrt(V2(b)); t = tau(arm, b, read, fs)
-        if abs(v-Vpdg)/Vpdg <= mp.mpf("0.0025") and abs(t-bottle) <= bottle/100: ok.append(b)
-    return (mp.nstr(min(ok), 6), mp.nstr(max(ok), 6), len(ok)) if ok else None
+    inside = lambda b: abs(mp.sqrt(V2(b))-Vpdg)/Vpdg <= mp.mpf("0.0025") and abs(tau(arm, b, read, fs)-bottle) <= bottle/100
+    grid = [mp.mpf("1.00001")] + [mp.mpf(1) + mp.mpf(i)/10000 for i in range(1, 2001)]
+    flags = [inside(b) for b in grid]
+    if not any(flags): return None
+    def edge(lo, hi):  # lo outside, hi inside (or reverse): bisect the boundary to 1e-12
+        in_lo = inside(lo)
+        for _ in range(60):
+            mid = (lo+hi)/2
+            if inside(mid) == in_lo: lo = mid
+            else: hi = mid
+        return (lo+hi)/2
+    i0 = flags.index(True); i1 = len(flags)-1-flags[::-1].index(True)
+    lo = edge(grid[i0-1], grid[i0]) if i0 > 0 else grid[0]
+    hi = edge(grid[i1], grid[i1+1]) if i1 < len(grid)-1 else grid[-1]
+    return (mp.nstr(lo, 8), mp.nstr(hi, 8), sum(flags))
 def bV():
     return mp.findroot(lambda b: mp.sqrt(V2(b)) - Vpdg, mp.mpf("1.11"))
 bv = bV(); out["bV"] = mp.nstr(bv, 8); out["V_at_bV"] = mp.nstr(mp.sqrt(V2(bv)), 8)
