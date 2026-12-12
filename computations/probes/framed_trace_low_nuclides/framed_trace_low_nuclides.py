@@ -55,7 +55,7 @@ def framed(word, N):
         dtag = dp / cp
         scal *= cp
         _EXTRA.append(dtag)
-        new.append((1.0, float(dtag), g))
+        new.append((1.0, float(dtag), g))  # float64-ok: dtag is an integer-valued template tag keying the d-template table, not a computed quantity
     return scal, new
 
 
