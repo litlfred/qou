@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-molecular-spectra-identifiers",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:molecular-spectra-identifiers",
+  "kind": "remark",
+  "title": "Labelling molecular spectra by InChIKey",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-molecular-identifier-map"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/rem-molecular-identifier-map",
+  "tags": [
+    "molecular",
+    "inchi",
+    "spectra",
+    "database-links",
+    "conditional"
+  ],
+  "text": "molecular-spectra-identifiers.md",
+  "provenance": "authored"
+}

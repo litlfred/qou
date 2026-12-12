@@ -1,0 +1,4 @@
+molecules 34 | K1 InChIKey-block1 classes 28 | K2 labelled-graph classes 32 | K3 link-class classes 18
+UFHFLCQGNIYNRP ['[H][H]', '[H][2H]', '[2H][2H]'] K1 class split by K2 (isotopologues expected)
+XLYOFNOQVPJJNP ['O', '[2H]O', '[2H]O[2H]'] K1 class split by K2 (isotopologues expected)
+K3 collisions: [['CCCCO', 'CC(C)CO', 'CCC(C)O', 'CC(C)(C)O', 'CCOCC', 'COCCC', 'COC(C)C'], ['CCCCC', 'CC(C)CC', 'CC(C)(C)C'], ['C=CCC', 'C/C=C/C', 'C/C=C\\C', 'CC(C)=C'], ['CCC=O', 'CC(C)=O', 'C=CCO', 'COC=C', 'OCC=C'], ['CC(=O)O', 'COC=O']]

@@ -1,3 +1,5 @@
 Passing from [tetrahedral methane](#def:ch4-molecular-braid) to water replaces two protonic bonding partners on the central second-row atom by non-bonding lone pairs while keeping four valence electron domains active. Under the [molecular assembly projector](#def:molecular-assembly-projector) on the $28$-strand parabolic subalgebra $H_{(24,2,2)}(q)$, breaking $S_4$ permutation symmetry down to two shared $\mathrm{O{-}H}$ pairs and two localized oxygen lone pairs reduces the molecular point group to $C_{2v}$.
 
 Within that four-domain tetrahedral scaffold, equal-weight geometry starts at the exact tetrahedral cosine $\cos\theta_0 = -1/3$ governing the four hydrogen-bond directions around oxygen. Assigning distinct symmetric-block braid weights to lone-pair trefoils versus two-centre $\sigma$ bonds then perturbs the quadratic angular well and compresses the $\mathrm{H{-}O{-}H}$ bond angle below $109.47^\circ$.
+
+Standard identifier (InChIKey): `XLYOFNOQVPJJNP-UHFFFAOYSA-N`. See [`rem:molecular-identifier-map`](#rem:molecular-identifier-map) for the reading of the InChI layers as a weighted bond graph.
