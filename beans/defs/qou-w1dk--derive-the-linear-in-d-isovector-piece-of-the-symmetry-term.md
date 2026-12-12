@@ -29,3 +29,7 @@ Owner card 2026-12-11 (verbatim): "Label \"Reading (virial)\" now + bean for a r
 2. **Pauli structure on the FCC lattice** in place of equal level spacing: shell degeneracies and the lattice's own level ordering. Does a |D|-linear term appear, at what coefficient, and with no data input?
 
 **Stop rule.** If a step needs data, stop and file a card question.
+
+## 2026-12-12 status (recorded by the handoff-bean thread from the dn2m thread)
+
+Route 2 (Pauli structure on lattice degeneracies, equal spacing) is NEGATIVE: no sustained |D|-linear term. Draft PR #13716, preregistered. Route 1 (odd-L channels beyond the s-wave contact) is being taken next by the dn2m thread; still open. Bean stays open.
