@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-12T17:52:21.854424+00:00",
-  "commitSha": "0a26bed0a978055414d482206a794573cbcaea96",
+  "computedAt": "2026-12-12T17:57:10.162355+00:00",
+  "commitSha": "2859bbce809b0d82fd113549c9bf8beb2406a132",
   "assertions": [
     {
       "name": "ratio_10_of_12",
@@ -27,11 +27,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 4,
   "computation": "diatomic-re-conditional-rows",
   "scriptFile": "diatomic_re_conditional_rows_witness.py",
-  "scriptHash": "5903d0b1183f",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "4246dfbdfb3f",
+  "scriptCommitSha": "2859bbce809b0d82fd113549c9bf8beb2406a132",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -52,13 +52,14 @@
     ],
     "reproduce": "python3 -u computations/probes/diatomic_re_conditional_rows_witness.py"
   },
-  "description": "Conditional diatomic r_e rows from the one-sided shell sum C(p): unit-free ratio r_e(AB)/r_e(H2) (classes ForwardHitResponse + StepRatioRule) and absolute r_e with Reading R-C (QFrameComptonReading). 15% cut; in-sample 10, held-out HBr HI ICl.",
+  "description": "Conditional diatomic r_e rows from the one-sided shell sum C(p): unit-free ratio r_e(AB)/r_e(H2) (classes ForwardHitResponse + StepRatioRule) and absolute r_e = |Q| C(p) L_H with the Hartree length L_H = hbar c/E_h = lambda_C/alpha^2 (Reading R-C, QFrameComptonReading). 15% cut; in-sample 10, held-out HBr HI ICl.",
   "contentBlock": "ReebSpectralTransform (Lean classes ForwardHitResponse, StepRatioRule, QFrameComptonReading; no instance)",
   "auditOnly": "docs/audits/diatomic/2026-12-12-ratio-only-findings.md",
   "parameters": {
     "q0_proton": "1.10997858275",
     "alpha_unit_input": "0.00729735256433",
-    "a0_angstrom_input": "0.529177210903"
+    "a0_angstrom_input": "0.529177210903",
+    "hartree_length_angstrom_unit": "72.5163278378"
   },
   "data": {
     "ratio_rel_err": {
