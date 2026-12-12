@@ -56,3 +56,7 @@ Probe `computations/eightfold/e3_vertex_trace_ratio_probe.py` (candidate set and
 ## E3 backup routes: sl₃ quantum-dimension grammar and euler operator (scope-(a) negative)
 
 Probe `computations/eightfold/e3_sl3_dimq_grammar_probe.py` (grammar fixed in its header before evaluation): 320 forms built from dim_q of seven sl₃ irreps and [2],[3],[4], plus q d/dq applied one to three times (SM-36 row 34 operator). No form equals 2[3][4]−1 as a function of q. Two forms hit 23 at q=1 only (dim_q(24)−1 and dim_q(27)−[4]); with 320 forms and small integer values that is expected by chance, so it is numerology and not credited. Scope: this grammar only; no flavour-changing vertex with correct framing and Markov weighting was tested here. E3 stays Open.
+
+## E3 jet test: order-1 and order-2 twist jets on V₃⊗V₄ (scope-(a) negative)
+
+Probe `computations/eightfold/e3_jet_order12_probe.py` (preregistered). With ω_c = C(n_c)−C(3)−C(4) on the channels n_c = 2, 4, 6, the order-1 trace T1 = Σ[n_c]ω_c and the order-2 trace T2 = Σ[n_c]ω_c². At q=1, T1 = 0 (tracelessness of Ω) and T2 = 480. The grid search over integer combinations of T1, T2, [3][4] and 1 has exactly one exact hit, (0,0,2,−1), which is the target written in the span and uses no jet term. The probe therefore did not need the jets; the grid contains the target by construction, which is a design flaw I record here. Scope: Σ-weighted traces of ω and ω² on sl₂ channels only. E3's 2 and −1 stay unexplained, and the jets supply no coefficient.
