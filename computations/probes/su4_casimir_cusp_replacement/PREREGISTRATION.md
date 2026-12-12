@@ -91,3 +91,6 @@ Replacement versus additive: R7..R9 REPLACE the model's own isospin part I (b - 
 2x2 cells, all corpus-scaled, zero fit: (screen on, full) = R7; (screen on, D^2 only) = R8; (screen off, full) = R9; (screen off, D^2 only) = R10: I' = -4 a_kin/A * Tz^2.
 Reported for each cell and baseline: signed median Q by x band, beta median/mean, binding median, alpha Q median and A 157-198.
 Predictions: (1) screening is the larger lever on beta median (|R7-R9| > |R7-R8|); (2) R10 is worse than R8 on x>=0.3 signed median; (3) R7A (additive) is worse than R7 on beta median, since the model keeps its own isospin term and double counts.
+
+## Amendment 7 (export only, no new hypothesis; beta-thread request 04:58Z)
+The witness gains `per_nuclide_R7`: for every nuclide in the 1009 beta transitions (parents and daughters), the signed change dB_R7 = B_R7 - B_pred (MeV) at a_kin = 11.6732 (read from the corpus witness) and kappa = 9/(4 q0). Comparison column only; nothing else changes.
