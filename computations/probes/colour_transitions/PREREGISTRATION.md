@@ -41,3 +41,6 @@ Diagnostic from the committed witness (references unverified, typed in the scrip
 - Exploratory result, uncommitted at time of writing: E2 reading "t(d) = t1 q^-(d-1)" collapses the polyene gap (N=4: 4338 nm vs reference 304). Scope-(a) negative for that reading only. Remaining E2 readings: overlap-squared prefactor, boundary-only long hops.
 - #13846 gives a one-sided response (1-qX)^-2 with growing coefficients (p+1) q^p; whether it can supply a forward-only (non-decaying) profile for hops is untested and is NOT assumed here.
 - Reading R-C (Compton unit) enters once, in the diatomic length unit; energies here are in E_h.
+
+## 7. Result of E2 readings R1, R2 (run 2026-12-12, float64 diagnostic, `polyene_decay_arm_e2.py`)
+Same-sign long hops, errors vs unverified reference at N=1,2,3,4,11: nn-only +0.9/+12.8/+16.4/+21.4/+30.8 %; R1 t(d)=t1 q^-2(d-1): +0.9/+284/+492/+563/+464 %; R2 t(d)=h q^-(d-1) t1: +0.9/+35/+35/+41/+42 %. Same-sign long hops worsen every chain. Opposite-sign hops (sign chosen after seeing this, so a fit if adopted) give erratic non-monotone errors (R1 +2.4, +159, -9.2, +92 %): the gap closes at some N, so no improvement. Verdict: scope-(a) negative for both readings; "boundary-only hops" was not implemented (no preregistered boundary definition). Float64 here: not usable as a precision claim; any adopted result must be redone in mpmath.
