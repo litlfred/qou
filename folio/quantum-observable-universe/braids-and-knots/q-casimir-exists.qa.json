@@ -1347,6 +1347,24 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "QOU.UqSl2.Uq.casimir_central (braids-and-knots/q-casimir-exists.lean:196) proves C = FE + (q K + q^-1 K')/(q-q^-1)^2 commutes with every element of the presented U_q(sl2) over a Field k with q != 0, q - q^-1 != 0 (genuine, sorry-free, RingQuot of FreeAlgebra; constant shift is a scalar). The .md claims more: 'For any ground ring R in which (q - q^{-1}) is invertible' and 'acts as [j]_q [j+1]_q id on every simple module V_j'. Lean is over a field only, and the eigenvalue on V_j is not formalised (the file says 'The eigenvalue [j]_q[j+1]_q on V_j is not proved here'). Lean proves less (Class B/C).",
         "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      },
+      {
+        "field_hash": {
+          "md": "76df958d36b3",
+          "ts": "554cf502d74f",
+          "lean": "d23907919052",
+          "lean_statement": "06763b345d63"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:braids-knots-final-review-2026-12-12",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-12T16:07:23.615Z",
+        "reviewed_sha": "993ab3fdbebfeb432cfc17cb9443c6cff70c132d",
+        "evidence": "QOU.UqSl2.Uq.casimir_central (q-casimir-exists.lean:196): over a field k with q ≠ 0, q − q⁻¹ ≠ 0, in Uq k q = RingQuot of the free algebra on E,F,K,K' by exactly the statement's relations (KK'=K'K=1, KE=q²EK, KF=q⁻²FK, EF−FE=(K−K')/(q−q⁻¹)), qCasimir commutes with every element (induction over the free algebra). Lean's qCasimir = FE + (qK+q⁻¹K')/(q−q⁻¹)² omits the scalar −(q+q⁻¹)/(q−q⁻¹)² of the .md's C_q; a scalar is central, so the two centrality statements are equivalent. Sorry-free (lean-verify).",
+        "notes": "Independent reviewer (did not author). Minor: the .ts caveat of 2026-11-15 saying the claim is 'open in Lean, bean qou-n2un' is now out of date. Bean qou-kmab."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2570,6 +2588,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T23:52:31.218Z",
+  "updated_at": "2026-12-12T16:07:23.615Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }
