@@ -300,3 +300,14 @@ Carl at 23:06Z: *"update hadover"*. Newer than the 21:45Z section where they dif
 "Live" means a thread was started for it per the coordinator at 01:06Z; it is not a check of thread state.
 
 Other owner threads named by the coordinator (01:06Z): N-table thread [N-table](#cmsg_011bkBLBMGfXd4kzKFRJBWKuPrLjkbkdsKsQrnwTHhThbx); SM [SM](#cmsg_011bkBLBMGfXd4kzKFRJBWKu7qdJFVroLnUB1XzxVSxNZC); eightfold [eightfold](#cmsg_011bkBLBMGfXd4kzKFRJBWKu5dTtqJNoFefYfnCaa8Edz7); accuracy table [accuracy table](#cmsg_011bkBLBMGfXd4kzKFRJBWKuQR6UL8k5PGPweEBh2bcXNF); census [census](#cmsg_011bkBLBMGfXd4kzKFRJBWKuWvnY6FVwRjL4u587j7jKXx); merge steward [merge steward](#cmsg_011bkBLBMGfXd4kzKFRJBWKuQkkT6nSKarbH8ZGCjoc5Q2).
+
+### Update 2026-12-12 01:40Z: new owner threads and bean statuses
+
+| Gap | Beans / PRs | Owner thread | Live? |
+|---|---|---|---|
+| SU(4) Casimir cusp | (no bean named) | [SU(4) Casimir cusp](#cmsg_011bkBLBMGfXd4kzKFRJBWKu9s2hCwShaAte92bYaApiUW) | live |
+| Two-coupling scale g | (no bean named) | [two-coupling scale g](#cmsg_011bkBLBMGfXd4kzKFRJBWKu99VSbz6u3RbyyobTupPZUr) | live |
+| Generations S3 | (no bean named) | [generations S3](#cmsg_011bkBLBMGfXd4kzKFRJBWKuUCRGCjfXrcC8FjM1af2GTx) | live |
+| Kaon / alpha_EM | (no bean named) | [kaon/alpha_EM](#cmsg_011bkBLBMGfXd4kzKFRJBWKuKrFZTUDiuTug7VqYJjrzE2) | live |
+
+- **qou-0wma** completed (global minimum proved on main; Lean build not re-confirmed). **qou-dn2m** status recorded: draft #13543 ran stages 1 to 6, nothing promoted, production stays arm_4. **qou-w1dk**: route 2 negative (draft #13716), route 1 (odd-L channels) next, still open.
