@@ -36,3 +36,8 @@ Addendum 1 outcome: spreads f=1 2.648, A^-1/3 1.708, A^-2/3 1.699, A^-1 2.760, A
 The pair-sum carries 3n^2+12n = 3n(n+4). Shape-only spread of g_needed/f(A), same four bands as Addendum 1, laws fixed now (no shifts chosen by data): 1/(A+4), 1/(A(A+4)), 1/sqrt(A(A+4)), 1/(A-1).
 Prediction: none reaches 1.3 (A^-1 gave 2.76 and the shifts are at most 14 percent at A=28); this closes the 'all-pairs normalisation' family. Positive would be shape only.
 Addendum 2 outcome: spreads 1/(A+4) 2.495, 1/(A(A+4)) 17.20, 1/sqrt(A(A+4)) 2.624, 1/(A-1) 2.838. Prediction held; all-pairs normalisation family closed.
+
+## Addendum 3 (committed before its run): q-deformed Casimir T(T+1) -> [T]_q [T+1]_q
+Owner asked for all options as backups. The q-deformed Wigner/Racah form replaces T(T+1) by [T][T+1], [n] = (q^n - q^-n)/(q - q^-1), q = q0 (proton pin, qou_substrate Q_50_DIGIT_STR). Unlike Addendum 1/2 this deforms the T-dependence, and chains in heavy bands reach larger |Tz|, so it can induce an A dependence.
+Rule (fixed now, no fit): for each AME mass number A with >= 4 members (A >= 16), Tz = (A-2Z)/2, T = |Tz|; m(A) = <[T][T+1], T(T+1)> / <T(T+1), T(T+1)> over the chain's Z values (the projection used by R3 in PR 13722). m_band = median of m(A) over A in the band (16-40, 41-90, 91-150, 151-250). g_needed' = g_needed / m_band, spread over the four bands reported.
+Prediction: m_band grows with A (more |Tz| range), by a few tens of percent at most, lowering the spread from 2.65 but not below 1.3. Positive (<= 1.3) would be a shape match with q0 as the only input, still scale open.
