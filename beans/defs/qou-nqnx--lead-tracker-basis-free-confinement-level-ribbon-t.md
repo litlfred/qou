@@ -5,7 +5,7 @@ status: in-progress
 type: epic
 priority: normal
 created_at: 2026-12-12T16:24:24Z
-updated_at: 2026-12-12T18:05:46Z
+updated_at: 2026-12-12T19:06:05Z
 ---
 
 Tracker for the leads from thread 'Categorify GS confinement level without R'. Table lives in docs/audits/2026-12-12-basis-free-confinement-level-literature-and-statement.md §15. PR https://github.com/litlfred/qou/pull/13853, issue #13852. Update rows as results land.
@@ -25,3 +25,5 @@ Tracker for the leads from thread 'Categorify GS confinement level without R'. T
 N30 weight-formula route: T2WeightFormulaTwist.lean proved reduction; only θ_W=t^8 assumed (audit 15.8).
 
 Jet orders 0-3 of axioms: T3JetOrderAxioms.lean, audit 16. Open: Haar order-by-order, measurability, volume.
+
+N30: eightfold q-Casimir central but eigenvalue != q^(8/3); twist = u-element/ribbon, not discharged (audit 15.8a).
