@@ -49,3 +49,28 @@ Model chains straddling Tz = 0 (A >= 16, 220 chains): median cusp m1 = -5.33, me
 A. Record as scope (a) negative-to-weak and leave the cusp as is (default). Costs nothing; commits to nothing.
 B. Derive k from the two-coupling class (PRs 12085, 12087) and then state a Lean class `kappa T(T+1)` before any Conditional row. Costs a derivation thread; risk: scale g is still an open U-1 premise.
 C. Test R3 on the binding table (not only beta). Cheap, same probe; would show whether the improvement is in binding or only in beta differences.
+
+## Option C result: the same replacement on the binding table (preregistered as Amendment 1)
+3487 AME nuclei, A >= 16, chains fitted. Relative binding error |B - B_AME|/B_AME:
+
+| column | mean | median | median, odd A | mean sq error (MeV^2) |
+|---|---|---|---|---|
+| baseline | 0.04893 | 0.04331 | 0.04308 | 2285.3 |
+| R0 | 0.06106 | 0.05451 | 0.05481 | 8829.4 |
+| R1 | 0.92079 | 0.71761 | 0.71840 | 3666097.9 |
+| R2 | 0.05081 | 0.04510 | 0.04493 | 5292.2 |
+| **R3** | **0.03593** | **0.03004** | **0.02965** | **1496.0** |
+| ORACLE (AME, fit) | 0.05573 | 0.04955 | 0.04927 | 5231.2 |
+
+Median by band, baseline then R3: A 16-59: 9.86 % to 8.39 %; 60-149: 6.18 % to 4.03 %; 150-399: 2.77 % to 1.52 %.
+Prediction (R3 moves the median binding error by under 10 %): FAILED. R3 lowers it by 31 % (4.33 % to 3.00 %) and the mean square error by 35 %.
+So the Casimir replacement acts on the binding level (the model's cusp over-penalises asymmetric nuclei), and only a small part of that
+reaches the beta differences (5 to 7 %). Zero-fit status unchanged: k comes from the model's own chains. The oracle is worse than R3, so a
+data-fitted k is not better than the model's own projection; this is the strongest argument that the shape, not a fitted scale, carries the gain.
+
+## Option B status: not derivable from the corpus today
+The two-coupling class (PRs 12085, 12087) fixes only ratios (mu/kappa = -0.786); its scale g is the open U-1 energy-unit premise with no corpus object
+(bean qou-frso). A Lean class `E_iso = k T(T+1)` with k a hypothesis would assume the quantity R3 reads off the model, so it adds no derivation and
+would be a conditional-class carrier for a value nobody derived. Not written. What would unblock B: a derivation of g (U-1), or of the chain-projection
+coefficient from the cell counting of 2026-12-06-mixed-cell-counting-heavy-asymmetry. Recommendation (judgement): keep this as the record, open B only
+when g has a corpus object.

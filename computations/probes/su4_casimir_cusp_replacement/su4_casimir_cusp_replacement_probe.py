@@ -107,6 +107,21 @@ def main():
             if sel: bands[f"{lo}-{hi-1}"] = dict(n=len(sel), mean_abs_rel=dec(sum(sel) / len(sel), 4))
         ms["by_band"] = bands
         out[rule or "BASELINE"] = ms
+    bind = {}
+    kb = sorted(k for k in rows if k in bame and k[0] >= 16 and k[0] in per)
+    for rule in [None, "R0", "R1", "R2", "R3", "ORACLE"]:
+        rel, res, odd = [], [], []
+        for (A, Z) in kb:
+            b = Bnew(A, Z, rule); e = b - bame[(A, Z)]
+            rel.append(abs(e) / bame[(A, Z)]); res.append(e)
+            if A % 2: odd.append(abs(e) / bame[(A, Z)])
+        bb = {}
+        for lo, hi in [(16, 60), (60, 150), (150, 400)]:
+            sel = [abs(Bnew(A, Z, rule) - bame[(A, Z)]) / bame[(A, Z)] for (A, Z) in kb if lo <= A < hi]
+            bb[f"{lo}-{hi-1}"] = dict(n=len(sel), median_rel=dec(median(sel), 5))
+        bind[rule or "BASELINE"] = dict(n=len(kb), mean_rel=dec(sum(rel) / len(rel), 5), median_rel=dec(median(rel), 5),
+                                        median_rel_odd_A=dec(median(odd), 5), rms_MeV_sq=dec(sum(x * x for x in res) / len(res), 4), by_band=bb)
+    out["binding_option_C"] = bind
     # chain diagnostics (model's own cusp and curvature, A>=16, chains with both signs of Tz)
     st = [(A, m1, m2, per[A][2]["R3"]) for A, (m1, m2, _) in per.items() if A >= 16 and min(t for t, _ in chains[A].values()) < 0 < max(t for t, _ in chains[A].values())]
     out["chain_diagnostics"] = dict(n_straddling=len(st), median_m1_cusp=dec(median([x[1] for x in st]), 4),
