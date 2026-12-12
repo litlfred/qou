@@ -23,3 +23,12 @@ P4 FALSIFIED (scope a): leave-tail-out slope c = 7.71 MeV gives R^2_out = -0.47 
 
 ## Part 3 (run 2026-12-12, after seeing parts 1-2; not preregistered as a prediction, reported as a read-through)
 beta_tail_casimir_probe.py reads the per-transition dDB of PR 13722 (baseline and R3 Casimir) and reports the 16 tail rows: mean relative error 102.2 -> 99.9 (8 of 16 improve), Q<0.5 MeV subset 31.1 -> 30.1, all 1009 mean 4.05 -> 3.87 and median 1.29 -> 1.20 with the probe's own constant dQn = 0.349879 - 0.78233 (the 4.05 baseline mean differs from PR 13722's reported 3.81, so that dQn constant is not identical to theirs; treat the sizes as approximate). The Casimir term does not move the tail: the small-Q rows are limited by the denominator and by binding error that is not an isospin-slope effect.
+
+# Part 4 (preregistered 2026-12-12, before running): pairing shape on the small-Q tail
+Coordination: the pairing thread tests only the AME Delta3 odd-even filter and no beta rows; the shell thread was asked and has not yet replied, so shell is NOT tested here. Pairing form tested: B gains s*P*y/sqrt(A) for even-even, loses it for odd-odd, 0 for odd-A (s = +1 and no other value), P = 1.2785 MeV (corpus pair bonus) and y = y_(2) = [3]_q/[2]_q^2 at the proton-pinned q0. No parameter is fitted; the sign convention is the one in the model's own parity labels. The shift in dDB for Z -> Z+1 is s*P*y*(d(Z+1,N-1) - d(Z,N))/sqrt(A).
+- P6: adding it lowers the rms of dDB on the 16 tail rows by at least 10 %.
+- P7: it does not worsen the all-1009 median relative error by more than 2 %.
+Falsified if rms lowers by less than 10 % or the median worsens by more than 2 %. Diagnostic only, never wired.
+
+## Part 4 result (run 2026-12-12)
+P6 FALSIFIED (scope a): the unfitted pairing shape (s = +1, P = 1.2785 MeV, y_(2) = 0.752702) changes the tail dDB rms by +0.09 % (4.658 -> 4.663 MeV). P7 confirmed: all-1009 median 1.22076 -> 1.21344 (-0.6 %). The pairing step is about 1 MeV at most and the tail errors are 3 to 8 MeV, so pairing cannot carry them; it helps the bulk marginally. Also: this run reproduces the committed baseline median 1.22076 exactly with dQn = model Q_n - 0.78233, so the 4.05 mean in part 3 came from the other thread's per-transition baseline column differing from this one, not from this constant. Shell not tested (shell thread has not replied).
