@@ -43,3 +43,17 @@ Graphs: depth-truncated Hasse diagrams C(r,n) for r = 1..3, n = 1..4, and boxes 
 (all 20 graphs in the output file). **Result, negative, P1–P3 hold:** λ_max ≤ 10.85, so λ/(2c_q²) ≤ 0.0656; every level is sonic, no crossover. Of 200 pair tests, 4 are the λ = 2 identity (r = 1/c_q², not counted) and **0 are non-identity hits** (chance expectation about 0.6). The causal cover's extra rank raises λ_max (max degree 2r) but only by a factor of about 3, far short of the 40 needed. No length falls out; the open unit of κ is untouched.
 
 Not run: the directed Reeb flow (orientation does not change a symmetric Laplacian), q^depth weights, larger n or r, Dirichlet ends.
+
+## Two variants left open: q^depth weights and the directed Reeb operator (preregistered `fd8332c2e`)
+Preregistration: `PREREGISTRATION-variants.md`; probe `probe_variants.py`, output `probe_variants.out.txt`; graphs C(r,n), r = 1..3, n = 1..4; same five comparators, tolerance 1 %. 120 values, 600 pair tests, about 1.8 chance hits expected.
+
+**V1, edge weight q^{±depth}** (symmetric): λ_max ranges up to 11.03 (C(3,4), s = +1) and 7.24 (s = −1), so r = λ/(2c_q²) ≤ 0.0667. Sonic everywhere, no crossover (P3 holds). Positive weights widen the top of the spectrum by about 25 % at n = 4 and shrink λ₁ (0.400 against 0.311 unweighted, slightly higher): not near the factor of about 40 needed.
+
+**V2, directed Reeb-flow operator** L_dir = D_out − A, A the lowering step with weight w = 1 (V2a) and w = q (V2b):
+- P1 confirmed to 40 digits: **eigenvalues equal the weighted out-degrees exactly, all real** (deviation 0, max |Im| 0). The graph is acyclic, so L_dir is triangular in a topological order; orientation changes no eigenvalue. Largest eigenvalue r·w (3.0 and 3.330 at r = 3).
+- Orientation does show in the singular values and non-normality: σ_max = 5.064 (V2a) and 5.621 (V2b) at C(3,4), against λ_max = 3 and 3.330; the departure from normality ‖LLᵀ − LᵀL‖_F grows with n (26.83 and 33.06 at C(3,4)); the smallest nonzero singular value falls with n (1.969 and 2.185). So a transient-growth (pseudospectral) effect exists, which the eigenvalues cannot see. Even σ_max/(2c_q²) ≤ 0.034, so it too is sonic.
+- P2 holds: σ_max < 4rw everywhere.
+
+**Hits:** of 600 pair tests, 8 are the λ = 2 identity (r = 1/c_q²) and **0 are non-identity** (expectation 1.8 by chance). Nothing selects a length. Negative, as preregistered; both stay Conditional on P2′.
+
+Not run: complex or twisted Reeb phase (Wick continuation u = e^{iθ}), non-unit weights other than q^{±depth}, r > 3, n > 4. The pseudospectral reading of σ_min was not analysed beyond the numbers.
