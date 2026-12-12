@@ -1,0 +1,132 @@
+{
+ "results": {
+  "2": {
+   "(0, 0)": {
+    "coeffs": [
+     -2.0,
+     -0.5,
+     -0.5,
+     0.5
+    ],
+    "lstsq_residual": 1.7763568394002505e-15,
+    "exact_snapped_residual": 0.0
+   },
+   "(0, 1)": {
+    "coeffs": [
+     18.0,
+     -1.5,
+     0.5,
+     -0.5
+    ],
+    "lstsq_residual": 1.4210854715202004e-14,
+    "exact_snapped_residual": 0.0
+   },
+   "(1, 0)": {
+    "coeffs": [
+     18.0,
+     0.5,
+     -1.5,
+     -0.5
+    ],
+    "lstsq_residual": 7.993605777301127e-15,
+    "exact_snapped_residual": 0.0
+   },
+   "(1, 1)": {
+    "coeffs": [
+     -18.0,
+     1.5,
+     1.5,
+     0.5
+    ],
+    "lstsq_residual": 2.1316282072803006e-14,
+    "exact_snapped_residual": 0.0
+   }
+  },
+  "3": {
+   "(0, 0)": {
+    "coeffs": [
+     -1.5,
+     -0.5,
+     -0.5,
+     0.5
+    ],
+    "lstsq_residual": 3.552713678800501e-14,
+    "exact_snapped_residual": 0.0
+   },
+   "(0, 1)": {
+    "coeffs": [
+     31.5,
+     -1.5,
+     0.5,
+     -0.5
+    ],
+    "lstsq_residual": 7.105427357601002e-15,
+    "exact_snapped_residual": 0.0
+   },
+   "(1, 0)": {
+    "coeffs": [
+     31.5,
+     0.5,
+     -1.5,
+     -0.5
+    ],
+    "lstsq_residual": 1.5987211554602254e-14,
+    "exact_snapped_residual": 0.0
+   },
+   "(1, 1)": {
+    "coeffs": [
+     -13.5,
+     1.5,
+     1.5,
+     0.5
+    ],
+    "lstsq_residual": 4.263256414560601e-14,
+    "exact_snapped_residual": 0.0
+   }
+  },
+  "4": {
+   "(0, 0)": {
+    "coeffs": [
+     0.0,
+     -0.5,
+     -0.5,
+     0.5
+    ],
+    "lstsq_residual": 1.0658141036401503e-14,
+    "exact_snapped_residual": 0.0
+   },
+   "(0, 1)": {
+    "coeffs": [
+     48.0,
+     -1.5,
+     0.5,
+     -0.5
+    ],
+    "lstsq_residual": 5.684341886080802e-14,
+    "exact_snapped_residual": 0.0
+   },
+   "(1, 0)": {
+    "coeffs": [
+     48.0,
+     0.5,
+     -1.5,
+     -0.5
+    ],
+    "lstsq_residual": 1.9539925233402755e-14,
+    "exact_snapped_residual": 0.0
+   },
+   "(1, 1)": {
+    "coeffs": [
+     0.0,
+     1.5,
+     1.5,
+     0.5
+    ],
+    "lstsq_residual": 8.526512829121202e-14,
+    "exact_snapped_residual": 0.0
+   }
+  }
+ },
+ "worst": 0.0,
+ "selected": "none"
+}
