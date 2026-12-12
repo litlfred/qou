@@ -301,7 +301,7 @@
 
 \title{Geometry of Four-Vector Fields on Quaternionic Flag Manifolds}
 \author{Philip Foth}
-\date{2026-12-12 (commit \href{https://github.com/litlfred/qou/commit/3a61cbdc9309defc39ca18c3264e84164081007d}{\texttt{3a61cbdc9}})}
+\date{2026-12-12 (commit \href{https://github.com/litlfred/qou/commit/291840ed42d45139f63b722f67009495e67351e0}{\texttt{291840ed4}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -320,7 +320,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Geometry of Four-Vector Fields on Quaternionic Flag Manifolds}\\[0.8em]
 {\large Philip Foth}\\[0.4em]
-{\large 2026-12-12 (commit \href{https://github.com/litlfred/qou/commit/3a61cbdc9309defc39ca18c3264e84164081007d}{\texttt{3a61cbdc9}})}
+{\large 2026-12-12 (commit \href{https://github.com/litlfred/qou/commit/291840ed42d45139f63b722f67009495e67351e0}{\texttt{291840ed4}})}
 \end{center}
 
 \vspace{0.8em}
@@ -364,7 +364,7 @@ Here all the matrices are uniquely determined: the matrix $D=\mathrm{diag}(d_1,\
 
 \textbf{Corrected sentence (this edition, erratum E2.1).} This decomposition allows us to define the Dieudonné determinant \cite{dieudonne1943} as the residue of $\mathrm{sgn}(w)\cdot\prod d_i$ in $\mathbb{H}^*/[\mathbb{H}^*,\mathbb{H}^*]\cong\allowbreak{}\mathbb{R}_+\allowbreak{}$.
 
-The existence and uniqueness of the normal form are cited, not proved, in the paper; in Lean they are \texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}bruhat\_\allowbreak{}normal\_\allowbreak{}form\_\allowbreak{}exists} and \texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}bruhat\_\allowbreak{}normal\_\allowbreak{}form\_\allowbreak{}unique}, each a \texttt{sorry} citing \cite{draxl1983}.
+The existence and uniqueness of the normal form are cited, not proved, in the paper. In Lean both are proved. Existence (\texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}bruhat\_\allowbreak{}normal\_\allowbreak{}form\_\allowbreak{}exists}) is by row elimination from the bottom row, using only row operations that add a lower row to a higher one, so the left factor is unitriangular. Uniqueness (\texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}bruhat\_\allowbreak{}normal\_\allowbreak{}form\_\allowbreak{}unique}) is by downward induction on the rows: two such forms agree row by row, because a combination of lower rows cannot cancel the entry in the pivot column of the lowest row involved, and the leading column of a row recovers $w$, $D$ and $V$.
 
 \phantomsection\label{sp-in-sl}
 Denoting conjugate transpose by $(\cdot)^\ast$, we have the Lie group
