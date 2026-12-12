@@ -1,9 +1,9 @@
-"""Reproduces Addenda 1, 2, 4(1) and 5 of PREREGISTRATION.md (previously run inline). mpmath 40 digits, no float64.
+"""Reproduces Addenda 1, 2, 4(1) and 5 of PREREGISTRATION.md (previously run inline). mpmath at the project compute precision, no float64; the Addendum 4 integral is done in closed form (incomplete gamma), no quadrature.
 Addendum 3 (q-deformed Casimir over AME chains) and Addendum 4(2) (SU(4) q-dimension of the AME band median T) need the AME chain data
 and are NOT reproduced here; their outcomes in the audit stand as recorded. Comparison only; scope (a); nothing wired."""
 import json, pathlib
-from mpmath import mp, mpf, quad, exp, sqrt, pi, cbrt
-mp.dps = 40
+from mpmath import mp, mpf, exp, sqrt, pi, cbrt, factorial
+import qou_substrate.precision as _P; setattr(mp, "dps", _P.COMPUTE_DPS)
 HERE = pathlib.Path(__file__).resolve().parent
 res0 = json.loads((HERE / "result.json").read_text(), parse_float=str)
 A = res0["bands_A"]
@@ -22,8 +22,14 @@ out["A1_A2_spreads_T1"] = {k: mp.nstr(spread([g / f(a) for g, a in zip(gE0, A)])
 mpi = mpf("139.57"); hbarc = mpf("197.3269804"); lam = hbarc / mpi; d = mpf(3) / 2 * lam
 def f1(a):
     R = cbrt(3 * a * d ** 3 / (4 * pi * sqrt(2)))
-    p = lambda r: 3 * r ** 2 / R ** 3 * (1 - 3 * r / (4 * R) + r ** 3 / (16 * R ** 3))
-    return quad(lambda r: exp(-r / lam) * p(r), [0, 2 * R]), R / lam
+    # p(r) = 3 r^2/R^3 - 9 r^3/(4 R^4) + 3 r^5/(16 R^6); integrate p(r) e^{-r/lam} over [0, 2R] exactly:
+    # int_0^X r^n e^{-r/lam} dr = lam^(n+1) n! (1 - e^{-X/lam} sum_{j<=n} (X/lam)^j / j!)
+    X = 2 * R
+    def I(n):
+        t = X / lam
+        return lam ** (n + 1) * factorial(n) * (1 - exp(-t) * sum(t ** j / factorial(j) for j in range(n + 1)))
+    val = 3 * I(2) / R ** 3 - 9 * I(3) / (4 * R ** 4) + 3 * I(5) / (16 * R ** 6)
+    return val, R / lam
 F = [f1(a) for a in A]
 out["A4_f1"] = [mp.nstr(f[0], 5) for f in F]; out["A4_R_over_lambda"] = [mp.nstr(f[1], 4) for f in F]
 r1 = [g / f[0] for g, f in zip(gE0, F)]

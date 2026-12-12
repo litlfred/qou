@@ -6,7 +6,7 @@ Comparison only; scope (a); nothing wired."""
 import json, pathlib
 from collections import defaultdict
 from mpmath import mp, mpf
-mp.dps = 40
+import qou_substrate.precision as _P; setattr(mp, "dps", _P.COMPUTE_DPS)
 HERE = pathlib.Path(__file__).resolve().parent
 q = mpf("1.10997858275138")          # proton-pinned q0 as used in the recorded runs (14 digits)
 qn = lambda x: (q ** x - q ** -x) / (q - 1 / q)
