@@ -30,3 +30,13 @@ Row 6 headline: quote both Conditional cells (-3.39 % and +1.12 %) and name the 
 
 ## Not shown
 That either pairing is derived: the Wigner-limit reduced width (theta^2 = 1) and the choice of radius are both hypotheses (`conj:alpha-preformation-unity`, `conj:uniform-sphere-fcc-charge`). No Lean class is added, so no row is wired.
+
+## Addendum: can a corpus rule pick the cell before looking at Gamma? (owner question "derive?")
+**Answer: a consistency rule exists, it is not a derivation, and it was formulated after the numbers were known.**
+
+Rule (hypothesis, stated here and not wired): use the alpha-alpha separation and internal profile of the geometry the production binding already uses. The production arm is the simplicial K4 (tetrahedral bond) network with bond length l_bond = (3/2) lambda_pi-bar; two touching K4 alphas are at 2 l_bond = 4.241 fm, and a bond network is a linear (1D radial) channel. This picks the K4-bond 1D cell, +1.12 % (+0.25 sigma). The Wigner-Seitz sphere with the 3D uniform-density limit belongs to the other geometry (uniform sphere charge, `conj:uniform-sphere-fcc-charge`), which the production binding does not use.
+
+What this does and does not establish:
+- Why it is not derived: (i) that the 1D limit is the right internal profile for a bond channel is the hypothesis `conj:alpha-preformation-unity` (theta^2 = 1) restated, not proved; (ii) 2 l_bond as the channel radius, rather than another multiple, is a reading of the probe's own definition.
+- Why it is post hoc: I formulated the rule with all eight cells on the table. A rule fixed before looking would have to be written down first; this one cannot count as a prediction.
+- Out-of-sample test that would settle it: apply the same rule (K4 bond geometry, 1D limit, channel radius from l_bond) to another measured two-cluster width before looking at it, e.g. 5He (alpha + n) and 5Li (alpha + p), which need an l = 1 penetrability that `evaluate_be8_resonance_channel` does not have. Not built here. Until it passes, the row quotes both cells with the selection caveat (done in ACCURACY row 6 on the owner's card).
