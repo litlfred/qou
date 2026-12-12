@@ -1,0 +1,50 @@
+{
+  "description": "Diagnostic: surface content of the committed edge counts vs the part 13 mismatch; nothing wired.",
+  "allPassed": true,
+  "checks": {
+    "n": true
+  },
+  "data": {
+    "all": {
+      "n": 1285,
+      "edges_per_nucleon_bulk": "5.9375",
+      "edges_per_nucleon_surface": "-7.621",
+      "R2_edges": "0.992",
+      "E_edge_per_nucleon_bulk_MeV": "6.1928",
+      "E_edge_surface_MeV_x_A13": "-7.9066",
+      "R2_energy": "0.99132"
+    },
+    "A 20-90": {
+      "n": 415,
+      "edges_per_nucleon_bulk": "5.8916",
+      "edges_per_nucleon_surface": "-7.4601",
+      "R2_edges": "0.98284",
+      "E_edge_per_nucleon_bulk_MeV": "6.1847",
+      "E_edge_surface_MeV_x_A13": "-7.8851",
+      "R2_energy": "0.98065"
+    },
+    "A 91-150": {
+      "n": 442,
+      "edges_per_nucleon_bulk": "6.2191",
+      "edges_per_nucleon_surface": "-8.9957",
+      "R2_edges": "0.90143",
+      "E_edge_per_nucleon_bulk_MeV": "6.3967",
+      "E_edge_surface_MeV_x_A13": "-8.8741",
+      "R2_energy": "0.88444"
+    },
+    "A 151-max": {
+      "n": 428,
+      "edges_per_nucleon_bulk": "5.7812",
+      "edges_per_nucleon_surface": "-6.7134",
+      "R2_edges": "0.89606",
+      "E_edge_per_nucleon_bulk_MeV": "6.0381",
+      "E_edge_surface_MeV_x_A13": "-7.0385",
+      "R2_energy": "0.8909"
+    },
+    "part13_surface_mismatch_MeV_x_A13": "4.0928",
+    "r_mismatch_over_edge_surface": "0.51764",
+    "P55": true,
+    "P56": false,
+    "P57": false
+  }
+}
