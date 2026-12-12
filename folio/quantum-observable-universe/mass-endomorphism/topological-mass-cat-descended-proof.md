@@ -1,15 +1,13 @@
-The descended term lives at level $n+1$ but is built from level $n$ data, and the trace cannot tell the difference: moving the outer factor $r_n$ of $\hat{\tau}_n(\alpha)$ round to the front collapses $r_n \circ \ell_n$ to the identity.
+The descent projection goes down to level $n$, applies the descended integrand there, and comes back up. A trace does not see a change of basepoint along such a round trip: moving the final step $r_n$ round to the front leaves the trace unchanged, and in front it meets $\ell_n$, which it undoes. So the trace at level $n+1$ collapses to a trace at level $n$.
 
-By definition $\hat{\tau}_n(\alpha) = (\ell_n \circ \mathfrak{d}_{n+1}(\alpha)) \circ r_n$, a composite of $\ell_n \circ \mathfrak{d}_{n+1}(\alpha) \colon A_n \to A_{n+1}$ and $r_n \colon A_{n+1} \to A_n$. For linear maps $f \colon M \to N$ and $g \colon N \to M$ between finite free modules, $\mathrm{tr}_N(f \circ g) = \mathrm{tr}_M(g \circ f)$. With $f = \ell_n \circ \mathfrak{d}_{n+1}(\alpha)$ and $g = r_n$ this gives
+In detail, put $f = \ell_n \circ \mathfrak{d}_{n+1}(\alpha) \colon A_n \to A_{n+1}$. Then $\hat{\tau}_n(\alpha) = f \circ r_n$, first $r_n \colon A_{n+1} \to A_n$ and then $f$. For linear maps between finite free modules over a commutative ring the trace is cyclic, $\mathrm{tr}(f \circ r_n) = \mathrm{tr}_n(r_n \circ f)$, even though $f \circ r_n$ and $r_n \circ f$ live on different modules. Now $r_n \circ f = (r_n \circ \ell_n) \circ \mathfrak{d}_{n+1}(\alpha) = \mathfrak{d}_{n+1}(\alpha)$, because $r_n \circ \ell_n$ is the identity. Hence
 
 $$
-  \mathrm{tr}_{n+1}(\hat{\tau}_n(\alpha))
+  \mathrm{tr}\bigl(\hat{\tau}_n(\alpha)\bigr)
   =
   \mathrm{tr}_n\bigl(r_n \circ \ell_n \circ \mathfrak{d}_{n+1}(\alpha)\bigr)
   =
-  \mathrm{tr}_n(\mathfrak{d}_{n+1}(\alpha)),
+  \mathrm{tr}_n\bigl(\mathfrak{d}_{n+1}(\alpha)\bigr).
 $$
 
-where the last step is $r_n \circ \ell_n = \mathrm{id}_{A_n}$. Both sides are elements of the ground ring $R$; no norm is taken. If $\mathfrak{d}_{n+1}(\alpha) = \alpha_0$, substituting gives $\mathrm{tr}_{n+1}(\hat{\tau}_n(\alpha)) = \mathrm{tr}_n(\alpha_0)$.
-
-The trace $\mathrm{tr}_n(\alpha_0)$ is not the mass $\mathfrak{m}(\varrho_0)$. By [the mass identity](#def:mass-identity), $\mathfrak{m}(\varrho_0) = \int_A (u \cdot \varrho_0)$ takes no trace, while the trace of left multiplication by $u \cdot \varrho_0$ is $\int_A (u \cdot \varrho_0 \cdot c)$ with $c$ the Casimir element of the self-duality. $\square$
+Nothing about $\alpha$ is used beyond its being an endomorphism of $A_{n+1}$; in particular the argument needs no order or norm on $R$. Under hypothesis (D) one substitutes $\alpha_0$ for $\mathfrak{d}_{n+1}(\alpha)$ in the right-hand side, which gives the second claim. Hypothesis (D) asks that compressing by $r_n$ and $\ell_n$ commute with $(\int_A \otimes \mathrm{id}) \circ \Delta$; it is not derived here. $\square$

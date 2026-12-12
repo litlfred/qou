@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-vertex-algebra-jet-relations-catalogue",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:vertex-algebra-jet-relations-catalogue",
+  "kind": "remark",
+  "title": "The QU/QUO and cohomological relations on the jet bundle",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-vertex-algebra-jet-relations",
+    "papers/quantum-observable-universe/blocks/rem-vertex-algebra-relations-catalogue",
+    "papers/quantum-observable-universe/blocks/rem-prolongation-categorical"
+  ],
+  "cites": [
+    "references/kassel1995",
+    "references/jones1987",
+    "references/yekutieli2010"
+  ],
+  "tags": [
+    "vertex-operator",
+    "jet-prolongation",
+    "brane-tower",
+    "hecke-algebra",
+    "relations",
+    "catalogue"
+  ],
+  "text": "vertex-algebra-jet-relations-catalogue.md",
+  "provenance": "authored"
+}

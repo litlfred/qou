@@ -8,6 +8,6 @@ $$
 $$
 So the expectation value of $a$ does not change when the level is raised or lowered by one.
 
-*A zigzag.* In the [cosimplicial crossed groupoid](#prop:cosimplicial-crossed-groupoid) each coface raises the level by one through jet prolongation, and each codegeneracy lowers it by one through descent. Along a zigzag from level $n$ to level $m$ the expectation value is therefore unchanged at every step by the previous paragraph, and induction on the length of the zigzag gives $\tau(\iota_n(a|_n)) = \tau(\iota_m(a|_m))$.
+*A zigzag.* In the [cosimplicial crossed groupoid](#conj:cosimplicial-crossed-groupoid) each coface raises the level by one through jet prolongation, and each codegeneracy lowers it by one through descent. Along a zigzag from level $n$ to level $m$ the expectation value is therefore unchanged at every step by the previous paragraph, and induction on the length of the zigzag gives $\tau(\iota_n(a|_n)) = \tau(\iota_m(a|_m))$.
 
 The argument uses the two hypotheses of the statement and nothing more: (H) makes the level functionals descent compatible, and (C) is the step $a|_n = \mathfrak{d}_{n+1}(a|_{n+1})$. Hypothesis (C) is stated rather than proved because the cosimplicial identities of the crossed groupoid are not verified. $\square$
