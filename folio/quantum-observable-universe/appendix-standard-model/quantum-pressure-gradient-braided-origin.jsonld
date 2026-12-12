@@ -12,9 +12,8 @@
   ],
   "label": "rem:quantum-pressure-gradient-braided-origin",
   "kind": "remark",
-  "title": "Where the quantum-pressure gradient comes from in the braided structure",
+  "title": "Braided origin of the quantum-pressure gradient",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure",
     "papers/quantum-observable-universe/blocks/prop-tetrahedral-drift-sweedler-mean-and-euler-operator"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure",

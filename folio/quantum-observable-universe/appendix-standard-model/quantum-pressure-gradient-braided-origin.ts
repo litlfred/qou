@@ -2,10 +2,9 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   label: "rem:quantum-pressure-gradient-braided-origin",
-  title: "Where the quantum-pressure gradient comes from in the braided structure",
+  title: "Braided origin of the quantum-pressure gradient",
   interprets: "prop:discrete-quantum-pressure",
   uses: [
-    "prop:discrete-quantum-pressure",
     "prop:tetrahedral-drift-sweedler-mean-and-euler-operator",
   ],
   lean: {
