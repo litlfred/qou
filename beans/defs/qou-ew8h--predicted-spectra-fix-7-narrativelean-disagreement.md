@@ -2,7 +2,7 @@
 # qou-ew8h
 $schema: bean/1.0.0
 title: 'predicted-spectra: fix 7 narrative/Lean disagreements'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -22,3 +22,5 @@ Statement changes (owner card first): torus-knot-genus-four-unique header c=(m-1
 Cache note: oleans stale/missing for EmCouplingBringZeroMode, QOU.Core.QStep, ElectroweakBringSchwingerBridge, MurphyProductTwist.
 
 PR #13215 (Lean-only): 10 pass on independent re-review; still short: moduli-symmetry-d4 (Lean-only, octic degree bound), shell-structure-eigenvalues, spectrahedral-phase-collapse, antiparticle-crossing-reversal item 4, knot-operator-selection (i),(ii).
+
+2026-12-12: main (993ab3fdbeb) has no predicted-spectra entries left in the result-completeness baseline; the remaining statement fixes landed through other work while this thread was paused. The interrupted local statement-fix pass was not pushed. PRs from this thread: #13203, #13215.
