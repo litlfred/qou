@@ -12,4 +12,6 @@ This remark separates what is proved about the twist exponent from the one input
 
 **The exponent form.** Write $\theta_a = u^{a(a+2)}$ with $u^2 = q$. Then $\theta_{a+b} = \theta_a \theta_b\, u^{2ab}$ and $\theta_{2j} = q^{2j(j+1)}$, `theta_add`, `theta_even`. That the twist of $U_q(\mathfrak{sl}_2)$-modules is this scalar is a theorem about the explicit $R$-matrix (Kassel \cite{kassel1995}, Chari–Pressley \cite{chari1994guide}) and is carried here as the conditional class `Sl2CasimirTwist`, which has no instance. Under it the monodromy on the top summand of $V_a \otimes V_b$ is $u^{2ab} = q^{ab}$, `top_monodromy`. The quadratic defect is the only place the Cartan pairing enters: $c(\lambda + \mu) = c(\lambda) + c(\mu) + 2(\lambda, \mu)$, `casimir_add_defect`.
 
-Not proved: the exponential as a full series in the deformation parameter, the general-$\mathfrak g$ Casimir, and the identification of weights with Cartan weights; each needs the algebra $U_q(\mathfrak g)$ and is a transcription step.
+Not proved: the general-$\mathfrak g$ Casimir (for $\mathfrak{sl}_2$ only), and the identification of weights with Cartan weights; each needs the algebra $U_q(\mathfrak g)$ and is a transcription step.
+
+As a formal series over any commutative $\mathbb{Q}$-algebra, the twist is $\theta_a=\exp(\hbar\,c(a))$ and the monodromy series is $\exp(\hbar\,ab)$, so its jets are $ab$, $(ab)^2/2$, $(ab)^3/6$ (`thetaSeries_add`, `coeff_thetaSeries`, `defect_coeff_one`, `defect_coeff_two`, `defect_coeff_three`); order one is the spin-spin value above.

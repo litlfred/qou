@@ -42,7 +42,7 @@ All Lean names are in `QOU.PreTranscription.*`.
 | 11 | `Ω` on highest-weight vectors is `ab = 4 j₁ j₂` | **proved** | `omega_highest`; matches `T0TwistJetOrders.sl2_defect_top` |
 | 12 | `Ω` gives a flat connection on `n` strands | **proved earlier**, any Lie algebra | `MassTheory.InfinitesimalPureBraid.casimir_isFlat` |
 | 13 | "The strand's label is a Cartan-subalgebra weight" | restated, see §2; the identification with a Cartan weight is **open** (needs transcription) | `T2TwistScalars.IsWeight.*`, `SchurField.exists_weight` |
-| 14 | "θ = exp(ħ C)" as a series (jets of all orders) | **open** pre-ring: needs a ring with `ħ`; the order-0 and order-1 parts are 6–11 | audit §12 of the basis-free GS audit |
+| 14 | "θ = exp(ħ C)" as a series, jets of every order | **proved for `sl₂`** over any commutative ℚ-algebra: `θ_{a+b} = θ_a θ_b exp(ħ ab)`, jet `n` of `θ_a` is `c(a)^n/n!`, monodromy jets `ab`, `(ab)²/2`, `(ab)³/6`; general `g` open (needs transcription) | `T3ThetaSeries.thetaSeries_add`, `coeff_thetaSeries`, `defect_coeff_one/two/three` |
 
 Scope notes. Row 8's sign and normalisation conventions (`q = e^ħ`, `(α,α) = 2`, `K = q^h`) are fixed by
 the formula `θ_j = q^{2j(j+1)}`; with another convention the exponent is rescaled. The Verma
@@ -95,5 +95,5 @@ category, a torsor under gradings (§2.3), and nothing in the braiding picks the
 ## 4. Open
 
 - Row 8 as a theorem (needs `U_q(sl₂)`, its `R`-matrix; transcription T3+).
-- Rows 4, 14 (general `g`, all jets in `ħ`).
+- Row 4 (general `g`: root datum and PBW); row 14 for general `g`.
 - Fusion-graph = Cartan matrix (§2.5).
