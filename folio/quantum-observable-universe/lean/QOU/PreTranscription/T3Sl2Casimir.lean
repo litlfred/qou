@@ -1,7 +1,8 @@
-import QOU.PreTranscription.T0TwistSchur
+import QOU.PreTranscription.T2TwistScalars
 import Mathlib.LinearAlgebra.TensorProduct.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Abel
+import Mathlib.Tactic.NoncommRing
 
 /-!
 # Stage `T3`: the `sl₂` Casimir, the twist exponent, and the order-1 jet `Ω = 4 J₁·J₂`
@@ -233,11 +234,11 @@ section TopMonodromy
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory BraidedCategory
 open QOU.PreTranscription.T0FullTwist QOU.PreTranscription.T0TwistJetOrders
-open QOU.PreTranscription.T0TwistSchur
+open QOU.PreTranscription.T2TwistScalars
 
 universe v w
 
-variable (k : Type*) [Field k] {C : Type w} [Category.{v} C] [Preadditive C] [Linear k C]
+variable (k : Type*) [CommRing k] {C : Type w} [Category.{v} C] [Preadditive C] [Linear k C]
   [MonoidalCategory C] [BraidedCategory C] [MonoidalPreadditive C] [MonoidalLinear k C]
 
 /-- **Conditional class (no instance).** The twist acts on the object `V a` (the irreducible of
@@ -248,23 +249,24 @@ class Sl2CasimirTwist (T : Twist C) (u : k) (V : ℕ → C) : Prop where
 
 /-- **Top-summand monodromy, conditional on `Sl2CasimirTwist`**: for `ι : V (a+b) ⟶ V a ⊗ V b`,
 `ι ≫ M_{V a, V b} = u^{2ab} • ι = q^{ab} • ι`. -/
-theorem top_monodromy (T : Twist C) (u : k) (hu : u ≠ 0) (V : ℕ → C) [Sl2CasimirTwist k T u V]
+theorem top_monodromy (T : Twist C) (u : k) (hu : IsUnit u) (V : ℕ → C) [Sl2CasimirTwist k T u V]
     (a b : ℕ) (ι : V (a + b) ⟶ V a ⊗ V b) :
     ι ≫ mono (V a) (V b) = (u ^ (2 * (a * b))) • ι := by
   have hX := Sl2CasimirTwist.twist_V (k := k) (T := T) (u := u) (V := V) a
   have hY := Sl2CasimirTwist.twist_V (k := k) (T := T) (u := u) (V := V) b
   have hZ := Sl2CasimirTwist.twist_V (k := k) (T := T) (u := u) (V := V) (a + b)
   have h := mono_on_summand k T _ _ _ ι hX hY hZ
-  have hne : theta u a * theta u b ≠ 0 :=
-    mul_ne_zero (pow_ne_zero _ hu) (pow_ne_zero _ hu)
+  have hθ : IsUnit (theta u a * theta u b) := (hu.pow _).mul (hu.pow _)
+  obtain ⟨c, hc⟩ := hθ.exists_left_inv
   rw [theta_add, mul_comm (theta u a * theta u b), mul_smul] at h
-  have h2 := congrArg (fun f => (theta u a * theta u b)⁻¹ • f) h
+  have h2 := congrArg (fun f => c • f) h
   simp only [smul_smul] at h2
-  rw [inv_mul_cancel₀ hne, one_smul] at h2
+  rw [hc, one_smul] at h2
   rw [h2]
   congr 1
-  field_simp
-  exact div_self hne
+  calc c * (u ^ (2 * (a * b)) * (theta u a * theta u b))
+      = u ^ (2 * (a * b)) * (c * (theta u a * theta u b)) := by ring
+    _ = u ^ (2 * (a * b)) := by rw [hc, mul_one]
 
 end TopMonodromy
 

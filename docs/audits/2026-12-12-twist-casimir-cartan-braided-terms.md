@@ -33,15 +33,15 @@ All Lean names are in `QOU.PreTranscription.*`.
 | 2 | `C` acts on the highest-weight module by `(λ, λ+2ρ)`; for `sl₂`, `a(a+2)/2 = 2j(j+1)` | **proved** for the Verma module of any highest weight `a ∈ R`; the irreducible `V_a` (`a ∈ ℕ`) is a quotient, same scalar | `verma_rel`, `verma_casimir`, `E_v0`, `H_v0` |
 | 3 | Cartan data enter only through the weight | **proved** in the form: the value depends on `a` alone (`verma_casimir`) and, in rank `r`, `c(λ+μ) = c(λ)+c(μ)+2(λ,μ)` for any bilinear form | `casimir_add_defect`, `sl2_doubled_defect` |
 | 4 | General `g`: `C = Σ x_i x^i`, value `(λ,λ+2ρ)` on `V_λ` | **needs transcription (T3+)**: a root datum and PBW; only the rank-`r` quadratic bookkeeping is proved | `casimir_add_defect` |
-| 5 | `θ` on a simple object is a scalar | **proved** (Schur, `End(V)=k` for simple `V`, `k` algebraically closed) | `T0TwistSchur.twist_simple_scalar`, `centre_simple_scalar` |
+| 5 | `θ` on a simple object is a scalar | **proved** (Schur, `End(V)=k` for simple `V`, `k` algebraically closed) | `SchurField.twist_simple_scalar`, `centre_simple_scalar` |
 | 6 | `θ_{X⊗Y} = M_{X,Y} ∘ (θ_X ⊗ θ_Y)` | **proved** (ring-free) | `T0TwistJetOrders.balance_swap`, `mono_eq_defect` |
-| 7 | On scalars: `θ_{X⊗Y} = (cd) · M`; on a summand `Z ⊂ X⊗Y` the monodromy is `θ_Z/(θ_Xθ_Y)` | **proved** | `T0TwistSchur.twist_tensor_scalar`, `mono_on_summand` |
+| 7 | On scalars: `θ_{X⊗Y} = (cd) · M`; on a summand `Z ⊂ X⊗Y` the monodromy is `θ_Z/(θ_Xθ_Y)` | **proved** | `T2TwistScalars.twist_tensor_scalar`, `mono_on_summand` |
 | 8 | `θ` is the exponential of the Casimir: `θ_a = u^{a(a+2)}`, `θ_{a+b} = θ_aθ_b u^{2ab}`, `θ_{2j} = q^{2j(j+1)}` | **proved as exponent arithmetic** (`theta_add`, `theta_even`, `defect_is_q_pow`); that the ribbon twist of `U_q(sl₂)`-modules IS this scalar is **Conditional** (`Sl2CasimirTwist`, no instance) — it is a theorem of Drinfeld/Kassel about the explicit `R`-matrix and needs the algebra `U_q`, i.e. transcription | `T3Sl2Casimir.theta*`, `Sl2CasimirTwist` |
 | 9 | Top summand: monodromy `= u^{2ab} = q^{ab}` | **proved, conditional on 8** | `top_monodromy` |
 | 10 | `sl₂` order-1 jet: `Δ(C) = C⊗1 + 1⊗C + Ω`, `Ω = 2e⊗f + 2f⊗e + h⊗h = 4 J₁·J₂` | **proved** for commuting copies (`J_z = h/2`, `J_± = e, f`) | `casimir_diag` |
 | 11 | `Ω` on highest-weight vectors is `ab = 4 j₁ j₂` | **proved** | `omega_highest`; matches `T0TwistJetOrders.sl2_defect_top` |
 | 12 | `Ω` gives a flat connection on `n` strands | **proved earlier**, any Lie algebra | `MassTheory.InfinitesimalPureBraid.casimir_isFlat` |
-| 13 | "The strand's label is a Cartan-subalgebra weight" | restated, see §2; the identification with a Cartan weight is **open** (needs transcription) | `T0TwistSchur.centreWeight_*` |
+| 13 | "The strand's label is a Cartan-subalgebra weight" | restated, see §2; the identification with a Cartan weight is **open** (needs transcription) | `T2TwistScalars.IsWeight.*`, `SchurField.exists_weight` |
 | 14 | "θ = exp(ħ C)" as a series (jets of all orders) | **open** pre-ring: needs a ring with `ħ`; the order-0 and order-1 parts are 6–11 | audit §12 of the basis-free GS audit |
 
 Scope notes. Row 8's sign and normalisation conventions (`q = e^ħ`, `(α,α) = 2`, `K = q^h`) are fixed by
@@ -60,8 +60,8 @@ What can and cannot be said before choosing a basis, over `End(𝟙)` only:
    `Z(C) → End(𝟙)` has the scalar action as a section (`evalUnit_scalarCentre`); `End(𝟙)` is
    commutative (`endUnit_comm`, Eckmann–Hilton).
 2. **A weight is a ring character of the centre**: for simple `X`, `a ∈ Z(C)` acts by a unique
-   scalar `centreWeight a X`, and `a ↦ centreWeight a X` preserves `1`, `+`, `∘`
-   (`centreWeight_id`, `_add`, `_comp`, `_unique`). This is the pre-transcription form of "the
+   scalar `c` (`IsWeight a X c`, `exists_weight`), and `a ↦ c` preserves `1`, `+`, `∘`
+   (`isWeight_id`, `IsWeight.add`, `.comp`, `.unique`). This is the pre-transcription form of "the
    strand's label": a character of `Z(C)`, with `θ` and the Casimir evaluated on it.
    Post-transcription (Harish-Chandra) the characters of `Z(U_q(g))` are the **`W`-orbits** of
    weights, so the categorical version sees the weight only **up to the Weyl group**.
