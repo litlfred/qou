@@ -2,8 +2,13 @@
 """H2O/D2O Teller-Redlich product-rule probe (issue 13793). Prereg:
 docs/audits/diatomic/2026-12-12-h2o-modes-preregistration.md. Measured data recalled, unverified."""
 import json
+_F = lambda x: __import__("mpmath").mpmathify(x)  # stays mpf; JSON via _J
+_J = lambda x: __import__("mpmath").nstr(x, 15)
 from mpmath import mp, mpf, cos, sin, pi, sqrt, matrix
-mp.dps = 50
+import sys, os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools', 'qou-substrate', 'python'))
+from qou_substrate.precision import set_compute_dps
+set_compute_dps()  # sets mp.dps from the precision module
 mH, mD, mO = mpf("1.00782503"), mpf("2.01410178"), mpf("15.9949146")
 def dets(my, a_deg, r=mpf(1)):
     a = a_deg*pi/180
@@ -19,8 +24,8 @@ A = {}
 for ang in (mpf("107.19"), mpf("104.5")):
     dH, gH = dets(mH, ang); dD, gD = dets(mD, ang)
     pA = sqrt(dH/dD); pB = sqrt(gH/gD)
-    A[float(ang)] = pA
+    A[ang] = pA
     res[f"angle_{ang}"] = dict(A1=mp.nstr(pA, 8), B2=mp.nstr(pB, 8),
         A1_vs_obs_pct=mp.nstr((pA/obsA-1)*100, 4), B2_vs_obs_pct=mp.nstr((pB/obsB-1)*100, 4))
-res["H3_A1_change_pct"] = mp.nstr((A[107.19]/A[104.5]-1)*100, 4)
-print(json.dumps(res, indent=1))
+res["H3_A1_change_pct"] = mp.nstr((A[mpf("107.19")]/A[mpf("104.5")]-1)*100, 4)
+print(json.dumps(res, indent=1, default=_J))

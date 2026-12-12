@@ -1,14 +1,19 @@
 """E0/chain-mass and q-momentum links to diatomic kappa (issue #13793). Preregistered in
 docs/audits/diatomic/2026-12-12-e0-chain-qmomentum-preregistration.md. mpmath only."""
 import json, mpmath as mp
-mp.mp.dps = 50
+_F = lambda x: __import__("mpmath").mpmathify(x)  # stays mpf; JSON via _J
+_J = lambda x: __import__("mpmath").nstr(x, 15)
+import sys, os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools', 'qou-substrate', 'python'))
+from qou_substrate.precision import set_compute_dps
+set_compute_dps()  # sets mp.dps from the precision module
 q = mp.mpf("1.1099785827513808075916690956107688798744991218736")
 u = mp.sqrt(q); hb = 1 - 1/q
 qn = lambda n: (q**n - q**(-n))/(q - 1/q)
 cq = 1/(q-1)
 alpha = mp.mpf(1)/mp.mpf("137.035999177"); Eh_eV = mp.mpf("27.211386245988"); me_eV = mp.mpf("510998.95")
 E0 = me_eV*cq**2
-out = {"a1": {"E0_MeV": float(E0/10**6), "Eh_over_E0": float(Eh_eV/E0), "alpha2_over_cq2": float(alpha**2/cq**2)}}
+out = {"a1": {"E0_MeV": _F(E0/10**6), "Eh_over_E0": _F(Eh_eV/E0), "alpha2_over_cq2": _F(alpha**2/cq**2)}}
 h = mp.mpf("0.01")
 E = lambda a, b, c: (a - 2*b + c)/h**2
 kol = E(mp.mpf("-1.1744517"), mp.mpf("-1.1744744"), mp.mpf("-1.1744599"))*(-1)*(-1)
@@ -23,8 +28,8 @@ for m, (k, mur, n) in S.items():
     J = json.load(open(f"library/nist-webbook-{k}/constants.json")); c = J.get("X_state") or J["X_1Sigma_g_plus"]
     kap[m] = mur*amu*(mp.mpf(str(c["omega_e"]))/Eh)**2
 k0 = kap["H2"]
-out["a2"] = {"kolos_kappa": float(kol), "nist_kappa": float(k0), "nist_vs_kolos_pct": float((k0-kol)/kol*100),
-             "u": float(u), "u_kappa": float(u*k0), "u_kappa_vs_kolos_pct": float((u*k0-kol)/kol*100)}
+out["a2"] = {"kolos_kappa": _F(kol), "nist_kappa": _F(k0), "nist_vs_kolos_pct": _F((k0-kol)/kol*100),
+             "u": _F(u), "u_kappa": _F(u*k0), "u_kappa_vs_kolos_pct": _F((u*k0-kol)/kol*100)}
 Dn = lambda n: (qn(2*n) - 2*qn(n))/hb
 rules = {"n": lambda n: n, "b1_qmom": lambda n: qn(n)/qn(1), "b2_Dnn": lambda n: Dn(n)/Dn(1)}
 out["b"] = {}
@@ -32,7 +37,7 @@ for r, f in rules.items():
     out["b"][r] = {}
     for m, (k, mur, n) in S.items():
         pred = k0*f(n); e = (pred-kap[m])/kap[m]*100
-        out["b"][r][m] = {"pred": float(pred), "err_pct": float(e), "pass15": bool(abs(e) <= 15)}
-json.dump(out, open("docs/audits/diatomic/2026-12-12-e0-chain-qmomentum-output.json", "w"), indent=1)
+        out["b"][r][m] = {"pred": _F(pred), "err_pct": _F(e), "pass15": bool(abs(e) <= 15)}
+json.dump(out, open("docs/audits/diatomic/2026-12-12-e0-chain-qmomentum-output.json", "w"), indent=1, default=_J)
 print(out["a1"]); print(out["a2"])
 for r in out["b"]: print(r, {m: round(v["err_pct"], 1) for m, v in out["b"][r].items()}, sum(v["pass15"] for v in out["b"][r].values()), "/10")

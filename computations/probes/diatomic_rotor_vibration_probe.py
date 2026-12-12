@@ -4,8 +4,13 @@ docs/audits/diatomic/2026-12-12-diatomic-preregistration.md.
 Derived columns use only q0 (proton pin). Measured H2 constants (Huber-Herzberg,
 recalled, unverified in session) appear only in comparison columns."""
 import json, sys
+_F = lambda x: __import__("mpmath").mpmathify(x)  # stays mpf; JSON via _J
+_J = lambda x: __import__("mpmath").nstr(x, 15)
 from mpmath import mp, mpf, sinh, log
-mp.dps = 80
+import sys, os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools', 'qou-substrate', 'python'))
+from qou_substrate.precision import set_compute_dps
+set_compute_dps()  # sets mp.dps from the precision module
 q = mpf("1.1099785827513808075916690956107688798744991218736")
 def br(n): return (q**n - q**-n)/(q - 1/q)
 lam = log(q)
@@ -30,9 +35,9 @@ out["measured_spacings_cm1"] = [mp.nstr(s, 8) for s in meas_sp]
 out["measured_spacing_decreasing"] = all(meas_sp[i+1] < meas_sp[i] for i in range(5))
 out["free_data_needed"] = ["r_e (for B_e)", "k (for omega_e)"]
 P1 = abs(br(3)/br(1) - 3) > 0 and rows[1]["q_rotor"] > rows[1]["classical"]
-P2 = float(rows[1]["q_vs_meas_pct"]) > 4 and float(rows[1]["classical_vs_meas_pct"]) > 0
+P2 = mpf(rows[1]["q_vs_meas_pct"]) > 4 and mpf(rows[1]["classical_vs_meas_pct"]) > 0
 P3 = out["q_ladder_spacing_increasing"] and out["measured_spacing_decreasing"]
 out["predictions"] = dict(P1=bool(P1), P2=bool(P2), P3=bool(P3))
 out["q0"] = mp.nstr(q, 30)
-print(json.dumps(out, indent=1))
+print(json.dumps(out, indent=1, default=_J))
 sys.exit(0)
