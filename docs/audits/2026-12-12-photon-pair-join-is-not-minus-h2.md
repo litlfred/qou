@@ -22,3 +22,17 @@ So with the photon's own chiral vertex the join is not the scalar -h^2: it is -h
 - The extra premise is therefore that the loop vertex is a single generator (a one-crossing insertion), not the full chiral vertex. That premise, plus the ruled minus sign and the one-factor loop measure, is what stands behind the loop factor (1 - h^2 alpha).
 - Not tested: other irreps of H_n for n > 3, the four-term photon gamma = 1 + phi0 s0 + phi1 s1 + phi01 s0 s1^-1 inserted as a whole (cross terms), and any trace/Markov weighting. A [3]_q appears, which is also the theta-graph value; whether that is meaningful is open.
 - No class written, no score moves, nothing wired. The alpha_EM cross-reference sentence planned for after PR 13851 should say the identity holds for the single-generator vertex only.
+
+## Addendum: four-sign test (preregistered in `PREREGISTRATION_four_signs.md`)
+
+Probe `computations/probes/photon_pair_h3/four_signs_probe.py`, output `four_signs_out.txt`, exact sympy, three irreps of H3.
+
+| Prediction | Result |
+|---|---|
+| P1 single-generator odd join = -h² on every irrep, both orders, both positions | PASS |
+| P2 single-generator even join: (4+h²) same position; not a scalar on the 2-dim irrep at cross position | PASS |
+| P3 photon-vertex odd join, cross position: the two orders differ as matrices | **FAIL.** The odd join is a scalar on the 2-dim irrep and identical in both orders (the odd factors are scalars there). Order only shows in the even join: single-generator cross position is not a scalar and the two orders differ. |
+| P4 no photon-vertex combination is a position-blind scalar equal on all three irreps | PASS. Odd join: 0 on both 1-dim irreps, ∓h²[3]_q on the 2-dim irrep. Even join: 4 on the 1-dim irreps, not a scalar (same position) or a different scalar (cross) on the 2-dim irrep. |
+| P5 odd-join sign flips between same and cross position of the photon vertex on the 2-dim irrep | PASS. Same position -h²[3]_q, cross position +h²[3]_q. |
+
+Reading (scope a, this probe only). The handedness-odd join is order-blind here; the order sign is visible only in the handedness-even join. So the owner's two signs act on different parts of the join, and -h² as a universal pair factor holds only for a single-generator vertex. The photon vertex gives -h²[3]_q or +h²[3]_q depending on position. No Lean class written; nothing wired.
