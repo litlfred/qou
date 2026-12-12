@@ -40,3 +40,22 @@ What this does and does not establish:
 - Why it is not derived: (i) that the 1D limit is the right internal profile for a bond channel is the hypothesis `conj:alpha-preformation-unity` (theta^2 = 1) restated, not proved; (ii) 2 l_bond as the channel radius, rather than another multiple, is a reading of the probe's own definition.
 - Why it is post hoc: I formulated the rule with all eight cells on the table. A rule fixed before looking would have to be written down first; this one cannot count as a prediction.
 - Out-of-sample test that would settle it: apply the same rule (K4 bond geometry, 1D limit, channel radius from l_bond) to another measured two-cluster width before looking at it, e.g. 5He (alpha + n) and 5Li (alpha + p), which need an l = 1 penetrability that `evaluate_be8_resonance_channel` does not have. Not built here. Until it passes, the row quotes both cells with the selection caveat (done in ACCURACY row 6 on the owner's card).
+
+## Held-out l = 1 test: 5He and 5Li (preregistered in `PREREGISTRATION_5he_5li.md`, run `a5_held_out.py`)
+
+Result: **the preregistered primary arm FAILS.** Validation V0 passes exactly (the l-general code at l = 0 reproduces the corpus 8Be 1D value, 5.63219250902852 eV, relative difference 0).
+
+| nucleus | reference | primary (1D, R = 3.4567 fm, E = AME Q) | at the evaluation's own energy |
+|---|---|---|---|
+| 5He (alpha+n) | 648 keV (extended R-matrix, 798 keV above threshold) | 603.8 keV, -6.8 % | 683.8 keV, +5.5 % |
+| 5Li (alpha+p) | 1.23 MeV (ENSDF adopted; Q 1.97 MeV) | 1702 keV, +38.4 % | 1710 keV, +39.0 % |
+
+The preregistered criterion was both within 25 %; 5Li misses by 38 %. The secondary arms (bounding-sphere 1D, Wigner-Seitz 3D) give 5He -7.8 % / -4.6 % and 5Li +36.9 % / +47.7 %: none passes. Scope (a) negative: the radius-by-dimension pairing that lands on 8Be does not transfer to alpha+p.
+
+Caveats that cut both ways, and which do not change the verdict: (1) published 5Li widths range 1.23 to 2.6 MeV by reaction and analysis (TUNL A=5 page), and 5He 0.65 to 1.36 MeV, so for widths comparable to the energy the reference is analysis-dependent; 1.70 MeV lies inside that range, but choosing that reference after seeing the result would be the selection this test exists to avoid, so it is not used. (2) The formal single-level width is not the observed pole width at Gamma ~ E. (3) 5He, an uncharged channel, passes within 7 %, so the failure is specific to the Coulomb l = 1 channel (the penetrability P = 0.335 at R = 3.46 fm).
+
+Reading: the rule is not supported out of sample. The Gamma(8Be) row stays Conditional with both cells and the selection caveat; no change to ACCURACY.
+
+## "Derive the rule?" (owner, 10:30Z), attempt without looking at Gamma
+
+Corpus objects: the K4 simplex (alpha) with bond length l_bond = (3/2) lambda_pi-bar, centroid-to-vertex distance sqrt(3/8) l_bond, a bond network as the cluster-cluster link. Deriving the contact distance from these gives the centroid-bond-centroid separation (1 + 2 sqrt(3/8)) l_bond = 2.2247 l_bond = 4.718 fm, which is the "K4 bounding spheres" cell, +23.1 % in 1D and +49.1 % in 3D. That is the geometry the corpus objects give by themselves, and it misses. The 2 l_bond radius (4.241 fm) is not obtained from them: it equals the vertex-to-vertex bond length counted twice, i.e. it treats each alpha as a point on a bond with a unit-length arm. Missing premises: (P-a) why the channel radius is 2 l_bond (a bond diameter) and not the centroid separation 2.2247 l_bond; (P-b) why the internal profile is the 1D limit (theta^2 = 1 for the bond channel, `conj:alpha-preformation-unity`). With the geometrically derived radius there is no preregistrable cell within 1 sigma at all (best +23 %). So the rule is not derivable from the present corpus, and the one derivable radius is disfavoured by the measurement.
