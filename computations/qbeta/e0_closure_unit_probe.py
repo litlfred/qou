@@ -28,10 +28,10 @@ print("C3 K1/K2 limit ratio:", sp.simplify(lim['K1 1/(h z^2)']/lim['K2 1/(h z)']
 assert sp.simplify(lim['K1 1/(h z^2)']/lim['K2 1/(h z)']) == 1/z.subs(q,1)
 assert sp.simplify(lim['K2 1/(h z)']/lim['K3 1/h']) == 1/z.subs(q,1)
 # C4 info only
-mp.mp.dps = 70
-q0 = mp.mpf('1.1099785956427390466817951293800017527')
-mE = mp.mpf('0.51099895069')
-for k, u in units.items():
-    f = sp.lambdify(q, eps*u, 'mpmath')
-    print("C4 (info) %-18s Q_beta = %s MeV" % (k, mp.nstr(abs(f(q0))*mE, 6)))
-print("ok")
+with mp.workdps(70):
+    q0 = mp.mpf('1.1099785956427390466817951293800017527')
+    mE = mp.mpf('0.51099895069')
+    for k, u in units.items():
+        f = sp.lambdify(q, eps*u, 'mpmath')
+        print("C4 (info) %-18s Q_beta = %s MeV" % (k, mp.nstr(abs(f(q0))*mE, 6)))
+    print("ok")
