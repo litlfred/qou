@@ -188,3 +188,11 @@ Every declaration depends only on `[propext, Classical.choice, Quot.sound]`.
   never commuted. Not proved: fullness (needs rank Hom_comod ≤ #TLDiagram via the `OqSU2PBW`
   basis), a functor into a comodule category (Mathlib has none), the link to the corpus
   `coaction` (needs M4b monoidal), M9, M10.
+- **M8 fullness: done.** `HeckeTemperleyLieb/TLRectFibreFull.lean`: `rhoM_full`, `mem_span_rho`,
+  `isComod_iff_exists` (a K-matrix (K²)^{⊗n} → (K²)^{⊗m} is an O_p(SU(2))-comodule map iff it
+  is ρ of a TL morphism), `inv_full` (invariants), over any CommRing with q a unit and
+  [1], …, [n+m] units. Route: two algebra points of O_p(SU(2)) give raising/lowering equations;
+  a cap-killed invariant vanishes (`eq_zero_of_inv`); induction through the Jones–Wenzl
+  projector; bending. Not proved: a free Catalan basis of Hom_comod over a general ring (over a
+  domain it follows with `rhoF_faithful`), the coend/`coaction` form, a Mathlib comodule
+  category, roots of unity, M9, M10.
