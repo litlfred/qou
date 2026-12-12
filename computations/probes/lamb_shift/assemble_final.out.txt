@@ -1,0 +1,4 @@
+Z 6 order4: lit Bethe 183.242  NR loop with lattice lnk0 189.634  NR loop with lit lnk0 186.048
+   plus literature higher orders (same increment): 202.012 ratio to target 1.0307
+Z 8 order4: lit Bethe 493.832  NR loop with lattice lnk0 514.034  NR loop with lit lnk0 502.7
+   plus literature higher orders (same increment): 564.188 ratio to target 1.0333
