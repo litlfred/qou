@@ -171,3 +171,25 @@ All of section 15 and 15a use the corpus nuclear network as it exists: one node 
 ### 15c. Bratteli-tower run (owner card option A), and what it is NOT
 
 Preregistered first (`computations/probes/sm36_tower_pair_conductance/`). Network: two-row shapes at every level n = 1..3A (three-row shapes have weight 0 at D), edge conductance y_lambda/y_mu, root as source, level 3A shorted, exact layer Schur elimination, mpmath 30 dps. P0 held (child weights sum to the parent weight, error 1e-31). Result: Q(A) = 0.3513 (A=2), 0.2339 (4), 0.1717 (8), 0.1478 (12), 0.1319 (17), 0.1191 (24), 0.1120 (30), monotone decreasing (P1 held); S = Q*A = 0.70, 0.94, 1.37, 1.77, 2.24, 2.86, 3.36, max/min over A = 8..30 is 2.45, so P2 (flat within 10 %) fails. So Q falls slower than 1/A (roughly like A^-0.6 in this range). A=56, 150, 300 not run (layer width too large for dense elimination). Scope (a). Caveat from the owner: this is not the corpus q-tower. The Bratteli graph is the representation-theoretic tower; the corpus "q-tower of a particle interaction" is the Tait / checkerboard network of the braid-word closure along the Hecke tower (`2026-12-03-knot-operators-tait-graph-tower.md`: stabilisation adds one edge per crossing; star-triangle = braid relation; Kron reduction keeps terminal response; glued q-spheres `GluedKnotModels.lean`; Kirchhoff determinants `ConductanceComplexity.lean`), with the jet / GS filtration giving the q^k orders (`2026-05-24-derivation-chain-gb-jet-orders-and-pentagon.md`, `2026-06-10-binding-gs-filtration-multiplicative-suppression.md`). The pairing check on THAT network is not yet run; terminals and reduction need a ruling (card).
+
+## 15d. Tait-network pair conductance, with bond average (preregistered, scope a)
+
+Preregistration: `computations/probes/sm36_tait_pair_conductance/PREREGISTRATION.md` (with addendum fixing the letter-to-edge rule, committed before the run). Probe and output: same directory (`probe.py`, `probe.out.txt`). Arithmetic: python-flint arb, 200 bits. Network: Tait graph of the ruled 3A-strand word (reusing `computations/knots/tait_graph_hecke_tower_probe.py`), each Hecke letter read as the mixture (1-t)σ + tσ⁻¹, terminals the shaded slots on either side of bond k. S = Goeritz-signed conductances, U = unit conductances (crossing count). "single" = middle bond, "bondavg" = uniform average over all A-1 bonds.
+
+| A | S single | S bondavg | U single | U bondavg |
+|---|---|---|---|---|
+| 2 | 7.5 | 7.5 | 2.545 | 2.545 |
+| 4 | -0.000688 | 8.666 | 1.0 | 2.030 |
+| 8 | -0.000688 | 7.428 | 1.0 | 1.883 |
+| 17 | -0.000688 | 6.562 | 1.0 | 1.773 |
+| 56 | -0.000688 | 6.618 | 1.0 | 1.787 |
+| 57 | -0.000688 | 6.518 | 1.0 | 1.773 |
+
+Findings (scope a, nothing fitted, nothing wired):
+- The effective conductance is local. Single-bond G is independent of A from A = 4 up, so there is no 1/A to divide out: G·A grows linearly. P2 (G·A flat within 10%) fails: for bondavg G·A at A = 17 vs 56, 57 is 111.6, 370.6, 371.5 (S) and 30.1, 100.1, 101.0 (U), max/min 3.3 in both arms.
+- P3 (averaging matters) fails: the bond average moves the level (S about 6.5–7, U about 1.8) but not the A-dependence; the spread of G·A is 3.3 with or without it.
+- The S single-bond value -0.000688 is a near-cancellation of signed edges (an indefinite Laplacian), not a physical conductance; the S arm should be read as ill-conditioned.
+- Not run: the relabelling-average arm (exact only A ≤ 5, so it cannot reach the A range of the pairing question) and the cable arm; A = 150, 151, 300 (dense solve). So the owner's braid-average point is tested here only as a bond average, not as a relabelling or cable average.
+- Does not test the level dim_q(27), the A 100–150 bump or the bin swing, and no derivation shows G is the pairing coupling.
+
+Read with §15 (FCC cluster, ratio 1.365 for G·A) and §15c (Bratteli tower, ratio 2.45): three networks, three failures of "G ∝ 1/A". What is left untested is the jet / GS-filtration weighting of the Tait edges and the relabelling and cable averages.
