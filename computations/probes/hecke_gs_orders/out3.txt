@@ -1,0 +1,11 @@
+n=3 h=3 order(rank of s1..)=(0, 1) #lead=3 #normal<=D=6 hilbert=[1, 2, 2, 1]
+   lead: ['11', '22', '212']
+n=3 h=3 order(rank of s1..)=(1, 0) #lead=3 #normal<=D=6 hilbert=[1, 2, 2, 1]
+   lead: ['22', '11', '121']
+n=3 h=5 order(rank of s1..)=(0, 1) #lead=3 #normal<=D=6 hilbert=[1, 2, 2, 1]
+   lead: ['11', '22', '212']
+n=3 h=5 order(rank of s1..)=(1, 0) #lead=3 #normal<=D=6 hilbert=[1, 2, 2, 1]
+   lead: ['22', '11', '121']
+intersection: ['11', '22'] union size 4
+h 3 same lead sets across h: True
+h 5 same lead sets across h: True

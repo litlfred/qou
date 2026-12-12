@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "dotsenko-khoroshkin2011-resolutions",
+  "type": "article",
+  "title": "Free resolutions via Gröbner bases",
+  "author": [
+    {
+      "family": "Dotsenko",
+      "given": "Vladimir"
+    },
+    {
+      "family": "Khoroshkin",
+      "given": "Anton"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2011
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/0912.4895",
+  "note": "Light ingest (owner rule 2026-12-04): bibliographic entry only, no full text in public qou. Read in full text on arXiv 2026-12-12 for the basis-free confinement-level audit (docs/audits/2026-12-12-basis-free-confinement-level-literature-and-statement.md). ACCESS: open on arXiv. arXiv:0912.4895v4, 11 May 2011."
+}
