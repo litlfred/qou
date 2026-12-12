@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-xy5l",
+  "dcterms:title": "Result-completeness: narrative proofs for cor:spectral-half-line and prop:cyclotomic-l-value-decomposition (speculative-open-problems)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-12-12T12:13:38Z",
+  "dcterms:modified": "2026-12-12T12:13:38Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-xy5l--result-completeness-narrative-proofs-for-corspectr.md"
+  },
+  "dcterms:description": "Both blocks lack a narrative proof; the second also cites without provedIn."
+}

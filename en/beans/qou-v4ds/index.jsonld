@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-v4ds",
+  "dcterms:title": "Formalise Leitner Ch. 6 propositions in Lean (6.2.5, 6.2.9, 6.3.1-6.3.3)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-12-12T12:07:59Z",
+  "dcterms:modified": "2026-12-12T12:07:59Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-v4ds--formalise-leitner-ch-6-propositions-in-lean-625-62.md"
+  },
+  "dcterms:description": "Blocks classified provedIn leitner2005 (thesis) in the result-completeness drain; narrative proofs exist, no Lean. Tracks the Lean formalisation each citation needs."
+}

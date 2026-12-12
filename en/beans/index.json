@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 2457,
+      "count": 2470,
       "unit": "open beans"
     }
   },
@@ -13841,6 +13841,21 @@
       "page": "qou-274x/"
     },
     {
+      "id": "qou-27xx",
+      "title": "Interaction matrix with weights, full strands",
+      "status": "todo",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-bukc",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T12:10:00Z",
+      "updatedAt": "2026-12-12T12:10:00Z",
+      "preview": "Part of milestone qou-bukc. Missing: Gibbs-weighted block weights, antiparticle monodromy beyond the self-duality shortcut, machine-checked LR table, colour channel, W and neutrino gamma-gamma words. Probes in computations/probes/weak_carrier_link.\n\nOwner thread: cmsg_011bkBLBMGfXd4kzKFRJBWKuP2KymjvFMVbMkdYFwmjtWE (catalogue thread). Status: todo. PR: https://github.com/litlfred/qou/pull/13815. Ta",
+      "file": "beans/defs/qou-27xx--interaction-matrix-with-weights--full-strands.md",
+      "page": "qou-27xx/"
+    },
+    {
       "id": "qou-27ys",
       "title": "RT finding: thm:topological-mass is a `theorem` whose Lean is a self-assuming projection and whose own proof says equality is open",
       "status": "todo",
@@ -18866,6 +18881,21 @@
       "preview": "## Finding\n\nTwo declarations were written as\n\n```lean\ntheorem electron_shell_capacity_2n2 (n : ℕ) : Prop :=\n  ∃ capacity : ℕ → ℕ, capacity n = 2 * n^2\n\ntheorem dispersion_suppression_scale (q : ℝ) (E_QG : ℝ) : Prop :=\n  ∃ fractional_variation : ℝ → ℝ, ∀ E : ℝ, E > 0 → fractional_variation E ≤ E / E_QG\n```\n\nTwo *independent* defects in each:\n\n1. **The declaration proves nothing.** Its *type* is `Pr",
       "file": "beans/defs/qou-4ekg--vacuity-class-3-theorem-returning-prop-a-def-in-di.md",
       "page": "qou-4ekg/"
+    },
+    {
+      "id": "qou-4eki",
+      "title": "EM: derived coupling exponent and fall-off",
+      "status": "todo",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-bukc",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T12:10:00Z",
+      "updatedAt": "2026-12-12T12:10:00Z",
+      "preview": "Part of milestone qou-bukc. Missing: the U(1) exponent a in q^{a Q1 Q2} and the 3D 1/r shape (imported lattice Green function). Route: chain Green function over a commutative ring (PR 13813) plus hypercharge class HyperchargeInputs.\n\nOwner thread: cmsg_011bkBLBMGfXd4kzKFRJBWKuP2KymjvFMVbMkdYFwmjtWE (catalogue thread). Status: todo. PR: https://github.com/litlfred/qou/pull/13815. Table: docs/audits",
+      "file": "beans/defs/qou-4eki--em--derived-coupling-exponent-and-fall-off.md",
+      "page": "qou-4eki/"
     },
     {
       "id": "qou-4els",
@@ -25941,6 +25971,21 @@
       "page": "qou-770a/"
     },
     {
+      "id": "qou-7764",
+      "title": "Lean classes behind the status labels",
+      "status": "todo",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-bukc",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T12:10:00Z",
+      "updatedAt": "2026-12-12T12:10:00Z",
+      "preview": "Part of milestone qou-bukc. Missing: a compiled Lean class per Conditional cell so the labels can be checked; the Reading cells (EM) need a statement before a class. Route: follow the conjecture-class pattern (section 3b).\n\nOwner thread: cmsg_011bkBLBMGfXd4kzKFRJBWKuP2KymjvFMVbMkdYFwmjtWE (catalogue thread). Status: todo. PR: https://github.com/litlfred/qou/pull/13815. Table: docs/audits/2026-12-1",
+      "file": "beans/defs/qou-7764--lean-classes-behind-the-status-labels.md",
+      "page": "qou-7764/"
+    },
+    {
       "id": "qou-78bm",
       "title": "GAP: the qou-mass vendor mirror has RE-DRIFTED (7 modules, 2026-09-26) — qou-hp3g's drain does not hold, because nothing blocks on --check",
       "status": "scrapped",
@@ -26770,6 +26815,21 @@
       "preview": "## What is red\n\n`scripts/precision-gates.sh` exits 1 on the raw-float64 ratchet\n(`computations/witness_raw_float64_audit.py`):\n\n```\nwitnesses carrying raw float64 : 1569\ntotal raw float64 fields       : 534,278\nLP-dual carve-out excused      : 3,702 field(s) in 42 witness(es)\nbaseline files / fields        : 1572 / 536,570\ndrained since baseline         : 9 file(s), +2,292 field(s)\nNEW dirty witne",
       "file": "beans/defs/qou-7kq3--raw-float64-ratchet-is-red-on-main-4-new-dirty-wit.md",
       "page": "qou-7kq3/"
+    },
+    {
+      "id": "qou-7kxf",
+      "title": "Weak: vertex exponent 2 and W/Z contact range",
+      "status": "todo",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-bukc",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T12:10:00Z",
+      "updatedAt": "2026-12-12T12:10:00Z",
+      "preview": "Part of milestone qou-bukc. Missing: why the exponent of (1+o)^-2 is 2 (PR 12419, class TwoVertexOneSided, no instance); no contact range (about 576 strands needed at fixed q0). Route: vertex-count argument; a mass scale input for W/Z.\n\nOwner thread: cmsg_011bkBLBMGfXd4kzKFRJBWKuP2KymjvFMVbMkdYFwmjtWE (catalogue thread). Status: todo. PR: https://github.com/litlfred/qou/pull/13815. Table: docs/aud",
+      "file": "beans/defs/qou-7kxf--weak--vertex-exponent-2-and-w-z-contact-range.md",
+      "page": "qou-7kxf/"
     },
     {
       "id": "qou-7l3e",
@@ -39158,6 +39218,21 @@
       "page": "qou-bnq7/"
     },
     {
+      "id": "qou-bnvr",
+      "title": "Residual nuclear: pion bond range",
+      "status": "todo",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-bukc",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T12:10:00Z",
+      "updatedAt": "2026-12-12T12:10:00Z",
+      "preview": "Part of milestone qou-bukc. Missing: instance of CrossingStrandBondRangeHypothesis and the step length lambda_pi (input). Route: chain Green function (PR 13813), StrandPairBondRange.lean.\n\nOwner thread: cmsg_011bkBLBMGfXd4kzKFRJBWKuP2KymjvFMVbMkdYFwmjtWE (catalogue thread). Status: todo. PR: https://github.com/litlfred/qou/pull/13815. Table: docs/audits/2026-12-12-forces-and-vertex-operators-catal",
+      "file": "beans/defs/qou-bnvr--residual-nuclear--pion-bond-range.md",
+      "page": "qou-bnvr/"
+    },
+    {
       "id": "qou-bo99",
       "title": "Session: log-D q-holonomy test — owner suggestion (log closure class untested by C-negatives)",
       "status": "completed",
@@ -39651,6 +39726,21 @@
       "preview": "## Handoff note (2026-08-15, post-completion)\n\nSlope hardening landed (SnapPy normal_boundary_slopes, exact). The OTHER\nhalf of the cross-knot data — #boundary-parabolic connections (R1's\ncount; 5₂ = 4 literature-recalled, 6₁ = unknown third-knot test point\nfor dtMax = recursionOrder+1) — is NOT hardenable in this sandbox:\nsnappy.ptolemy_variety(2,'all').retrieve_solutions() needs\nptolemy.unhyperb",
       "file": "beans/defs/qou-btvl--d3-cross-knot-dt-data-6-1-harden-5-2-import-tier-p.md",
       "page": "qou-btvl/"
+    },
+    {
+      "id": "qou-bukc",
+      "title": "Forces table complete",
+      "status": "todo",
+      "type": "milestone",
+      "priority": "high",
+      "parent": "qou-s028",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T12:10:00Z",
+      "updatedAt": "2026-12-12T12:10:00Z",
+      "preview": "Owner, 2026-12-12, verbatim: \"add to a milestone to finish / complte the tbale\". Goal: every cell of the forces table (docs/audits/2026-12-12-forces-and-vertex-operators-catalogue.md (section 0 table)) is Derived (compiled Lean, no open hypothesis class) or an honest labelled gap. Table and PR: https://github.com/litlfred/qou/pull/13815. Owner thread: https://claude.ai/code/project/chan_011bkBLBMG",
+      "file": "beans/defs/qou-bukc--forces-table-complete.md",
+      "page": "qou-bukc/"
     },
     {
       "id": "qou-bun3",
@@ -42263,7 +42353,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T15:20:00Z",
-      "updatedAt": "2026-12-12T11:02Z",
+      "updatedAt": "2026-12-12T12:30Z",
       "preview": "User, 2026-12-04 15:04Z, verbatim: \"you sthould be getting ready to stall - update you rhadover doc/bean. have sibligns add current status/PR/branches/beans to their own scetion. give LINK to bean here\".\n\n**HANDOVER 2026-12-06: read section 8 first (what changed in 48 h, sibling table, update instructions).**\n\n**Purpose.** When the QOU project coordinator is recycled, a fresh coordinator reads THI",
       "file": "beans/defs/qou-cohd--handoff-qou-project-coordinator-swarm-state-2026-12-04.md",
       "page": "qou-cohd/"
@@ -47942,6 +48032,21 @@
       "page": "qou-erp1/"
     },
     {
+      "id": "qou-ese5",
+      "title": "Result-completeness: main-equivalence (Leitner Thm 1.0.1) needs the two natural isomorphisms written and formalised",
+      "status": "todo",
+      "type": "task",
+      "priority": "",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T12:13:38Z",
+      "updatedAt": "2026-12-12T12:13:38Z",
+      "preview": "Erratum E1.3: thesis gives no proof. Needs narrative proof of FGL1->SPL1->FGL1 and SPL1->FGL1->SPL1 composites being naturally isomorphic to identities, plus Lean. Owner chose 'add proofs and Lean beans' 2026-12-12.",
+      "file": "beans/defs/qou-ese5--result-completeness-main-equivalence-leitner-thm-1.md",
+      "page": "qou-ese5/"
+    },
+    {
       "id": "qou-esta",
       "title": "Session: deformed 1-loop sinh carrier (post-3622 frontier)",
       "status": "scrapped",
@@ -49430,6 +49535,21 @@
       "preview": "",
       "file": "beans/defs/qou-fdxf--cross-link-the-two-pnp-carriers-conjqou-p-neq-np-c.md",
       "page": "qou-fdxf/"
+    },
+    {
+      "id": "qou-fejz",
+      "title": "Strong: coupling and gluon vertices",
+      "status": "todo",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-bukc",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T12:10:00Z",
+      "updatedAt": "2026-12-12T12:10:00Z",
+      "preview": "Part of milestone qou-bukc. Missing: alpha_s, colour channel from the rank-3 W (N34), gluon vertices ggg and gggg. Route: Borromean core V^3 and colour Casimir from W; SM-36 audit matrix (PR 13817).\n\nOwner thread: cmsg_011bkBLBMGfXd4kzKFRJBWKuP2KymjvFMVbMkdYFwmjtWE (catalogue thread). Status: todo. PR: https://github.com/litlfred/qou/pull/13815. Table: docs/audits/2026-12-12-forces-and-vertex-oper",
+      "file": "beans/defs/qou-fejz--strong--coupling-and-gluon-vertices.md",
+      "page": "qou-fejz/"
     },
     {
       "id": "qou-femd",
@@ -57497,6 +57617,21 @@
       "preview": "Hit while demoting `thm:explicit-formula` → `conj:explicit-formula` (owner\ndecision, 2026-08-29). `content/quantum-observable-universe/index-of-definitions/definition-index.md`\nis a **generated** artifact, committed to the repo, produced by the platform\nscript `folio-assistant/content/pipeline/generate-index.ts`. It cannot be run\nhere:\n\n```\n$ bun run folio-assistant/content/pipeline/generate-index",
       "file": "beans/defs/qou-idxg--definition-index-cannot-be-regenerated-in-a-multi-paper-folio.md",
       "page": "qou-idxg/"
+    },
+    {
+      "id": "qou-iehn",
+      "title": "Result-completeness: Lean for UGB thm:buchberger (S-polynomial criterion) and Leitner prop:integration (SPL1 hypotheses)",
+      "status": "todo",
+      "type": "task",
+      "priority": "",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T12:13:38Z",
+      "updatedAt": "2026-12-12T12:13:38Z",
+      "preview": "Lean refs prove related statements: compositionDiamond_of_unit_lc (GS <-> NF basis) and preprint Thm 3.7 (different hypotheses). Formalise the S-polynomial remainder criterion and the SPL1 integration, or show the hypotheses equivalent. Related: QOU prop:skew-poisson-integration.",
+      "file": "beans/defs/qou-iehn--result-completeness-lean-for-ugb-thmbuchberger-s-p.md",
+      "page": "qou-iehn/"
     },
     {
       "id": "qou-iej1",
@@ -77352,6 +77487,21 @@
       "page": "qou-ploj/"
     },
     {
+      "id": "qou-plxd",
+      "title": "Result-completeness: Lean sibling for UGB prop:s-polynomial-decomposition",
+      "status": "todo",
+      "type": "task",
+      "priority": "",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T12:13:39Z",
+      "updatedAt": "2026-12-12T12:13:39Z",
+      "preview": "Block has no lean.ref resolving; s_polynomial_decomposition.lean exists under UnitalGroebner but is not linked.",
+      "file": "beans/defs/qou-plxd--result-completeness-lean-sibling-for-ugb-props-pol.md",
+      "page": "qou-plxd/"
+    },
+    {
       "id": "qou-pm48",
       "title": "prepare-merge + merge PRs #4873 (uniform spread) and #4876 (Wedderburn algebra rung)",
       "status": "completed",
@@ -87189,6 +87339,21 @@
       "page": "qou-sof3/"
     },
     {
+      "id": "qou-sof5",
+      "title": "Gravity: vertex operator",
+      "status": "todo",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-bukc",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T12:10:00Z",
+      "updatedAt": "2026-12-12T12:10:00Z",
+      "preview": "Part of milestone qou-bukc. Missing: everything; def:graviton is conjectural. Route: kinematic-inertia class, Gibbs vertex state; first decide whether a vertex operator is even expected.\n\nOwner thread: cmsg_011bkBLBMGfXd4kzKFRJBWKuP2KymjvFMVbMkdYFwmjtWE (catalogue thread). Status: todo. PR: https://github.com/litlfred/qou/pull/13815. Table: docs/audits/2026-12-12-forces-and-vertex-operators-catalo",
+      "file": "beans/defs/qou-sof5--gravity--vertex-operator.md",
+      "page": "qou-sof5/"
+    },
+    {
       "id": "qou-sogb",
       "title": "r5-full-canonical-knot-solver: regenerate 637-f64 witness once R5/SDP & gamma-gamma atom-word premise settles (cause=import-cone)",
       "status": "completed",
@@ -94722,6 +94887,21 @@
       "preview": "folio/quantum-observable-universe/quantum-observable-universes/sym2-adjoint-traceless-spin-two.ts — result-completeness finding `agreement|unreviewed` on main dff81ab26. Claimed by thread \"Drain observable-universes proofs, second half\".\n\n## Done when\nThe block leaves the result-completeness findings (baseline entry drained), via an independent agreement review, a tracking bean, a provedIn citatio",
       "file": "beans/defs/qou-v4bq--rc-drain-sym2-adjoint-traceless-spin-two-agreement.md",
       "page": "qou-v4bq/"
+    },
+    {
+      "id": "qou-v4ds",
+      "title": "Formalise Leitner Ch. 6 propositions in Lean (6.2.5, 6.2.9, 6.3.1-6.3.3)",
+      "status": "todo",
+      "type": "task",
+      "priority": "",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T12:07:59Z",
+      "updatedAt": "2026-12-12T12:07:59Z",
+      "preview": "Blocks classified provedIn leitner2005 (thesis) in the result-completeness drain; narrative proofs exist, no Lean. Tracks the Lean formalisation each citation needs.",
+      "file": "beans/defs/qou-v4ds--formalise-leitner-ch-6-propositions-in-lean-625-62.md",
+      "page": "qou-v4ds/"
     },
     {
       "id": "qou-v4ht",
@@ -102650,6 +102830,21 @@
       "preview": "Blocked on qou-eea0 pass 2; closes with it.\n\n`canonical_ordering_dof_probe.py` Part 6 asserts `closed_form_matches_full_trace`.\nIt passes 22/22 on main and fails 1/22 on #4899, deliberately.\n\nPart 6 checks `interface_factors()` against eight decimals hardcoded from two\nindependent full-trace pipelines. The closed form migrated to\nz = q^3/(q^2+1) with the rest of the producer layer; the eight readi",
       "file": "beans/defs/qou-xy5f--canonical-ordering-dof-part-6-eight-c-era-readings.md",
       "page": "qou-xy5f/"
+    },
+    {
+      "id": "qou-xy5l",
+      "title": "Result-completeness: narrative proofs for cor:spectral-half-line and prop:cyclotomic-l-value-decomposition (speculative-open-problems)",
+      "status": "todo",
+      "type": "task",
+      "priority": "",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T12:13:38Z",
+      "updatedAt": "2026-12-12T12:13:38Z",
+      "preview": "Both blocks lack a narrative proof; the second also cites without provedIn.",
+      "file": "beans/defs/qou-xy5l--result-completeness-narrative-proofs-for-corspectr.md",
+      "page": "qou-xy5l/"
     },
     {
       "id": "qou-xy6b",
@@ -113792,6 +113987,22 @@
         "page": "qou-mfx1/"
       },
       {
+        "id": "qou-bukc",
+        "title": "Forces table complete",
+        "file": "beans/defs/qou-bukc--forces-table-complete.md",
+        "status": "todo",
+        "epics": 0,
+        "total": 7,
+        "closed": 0,
+        "open": 7,
+        "inProgress": 0,
+        "todo": 7,
+        "draft": 0,
+        "unclassified": 0,
+        "share": 0,
+        "page": "qou-bukc/"
+      },
+      {
         "id": "qou-rtxm",
         "title": "Lean / Mathlib foundations",
         "file": "beans/defs/qou-rtxm--lean-mathlib-foundations.md",
@@ -113925,14 +114136,14 @@
         "file": "beans/defs/qou-5vkl--platform-tooling-and-hygiene.md",
         "status": "in-progress",
         "epics": 41,
-        "total": 621,
+        "total": 629,
         "closed": 402,
-        "open": 219,
+        "open": 227,
         "inProgress": 40,
-        "todo": 177,
+        "todo": 185,
         "draft": 2,
         "unclassified": 0,
-        "share": 0.6473429951690821,
+        "share": 0.6391096979332274,
         "page": "qou-5vkl/"
       },
       {
@@ -113952,9 +114163,9 @@
         "page": "qou-ufju/"
       }
     ],
-    "orphanOpen": 609,
-    "openTotal": 2457,
-    "coveredOpen": 1835,
+    "orphanOpen": 614,
+    "openTotal": 2470,
+    "coveredOpen": 1843,
     "duplicateIds": 0
   }
 }
