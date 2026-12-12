@@ -1,5 +1,4 @@
 import Mathlib.Algebra.Algebra.Basic
-import Mathlib.Algebra.Module.LinearMap.Defs
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Module
 
@@ -43,7 +42,7 @@ theorem pieri_mvn [PieriLink p pm x y c] (k : ℕ) :
       smul_smul, Units.inv_mul, one_smul]
 
 /-- **Dimension recursion**: for any `K`-linear trace `τ`, `τ(p (k+1)) = τ(p k) - τ(pm k)`. -/
-theorem trace_pieri {M : Type*} [AddCommGroup M] [Module K M] (τ : A →ₗ[K] M)
+theorem trace_pieri {M : Type*} [AddCommGroup M] (τ : A →+ M)
     (hτ : ∀ a b, τ (a * b) = τ (b * a)) [PieriLink p pm x y c] (k : ℕ) :
     τ (p (k + 1)) = τ (p k) - τ (pm k) := by
   obtain ⟨x', h1, h2⟩ := pieri_mvn (p := p) (pm := pm) (x := x) (y := y) (c := c) k
