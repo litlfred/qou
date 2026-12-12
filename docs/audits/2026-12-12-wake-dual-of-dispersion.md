@@ -50,3 +50,7 @@ Owner: "b should be expressed [as a] relational integral of quantum pressure ...
 - Finite consequence: the Landau-type bound becomes a finite statement. A stationary mode needs U²cos²ψ k² = c²λ + λ²/2, and λ ≤ λ_max(F_n) < ∞, so the dispersive ripples have a finite, filtration-level cutoff instead of a continuum k⁴ tail.
 
 **Premise (Conditional) P2′:** the same weight family κ gives both the Q-weight and the mobility, and c² is measured in κ-steps (c² λ with λ in κ units). That single-weight premise is exactly what "relational" means here. Not derived. **What it does not remove:** the unit of κ (the step-to-length map, M1/M3 of the units audit), and the choice of F_n (which causal filtration, which n); neither is fixed by this note, and the Rayleigh values λ_j were not computed here for any QOU graph.
+
+## Lean restatement (strangler ratchets)
+
+`WakeDualConstruction.lean` is restated division-free over `[CommRing R]` (with `[IsDomain R]` only where cancellation is used) and, for the inequalities, `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`, per §7c. Statements are cross-multiplied forms of those above (e.g. `2 ω' k = ω`, `8 s (1−s) ≤ (1+s)²`, `3 s = 1`, `9 t = 1 + t`); no field class or `field_simp`. The probes take their working precision from `qou_substrate.precision.set_compute_dps()` (spectra unchanged).
