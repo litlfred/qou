@@ -35,3 +35,11 @@ is added, so nothing here may be wired to a scorecard row.
 1. Check the comparison column against NIST ASD or CODATA and replace it with sourced values with uncertainties.
 2. Re-run with the unrounded Form C Rydberg value from the witness.
 3. Add the Dirac fine-structure term as a separate arm, labelled out-of-model.
+
+## Addendum 2026-12-12 (v2, written before the v2 script was run; thread owner change)
+Scope: diagnostic, scope (a), Conditional on the Form C Rydberg row only, nothing wired (no compiled Lean class exists).
+- Inputs: unrounded Form C alpha and R_inf from computations/master-atlas-80dps.witness.json (no 9-digit rounding), m_p/m_e calibration ratio, exact SI hc/e. m_e c^2 is taken as 2 Ry/alpha^2 so no extra constant enters.
+- Arm B: Bohr levels with reduced mass (v1). Arm D (OUT-OF-MODEL, standard Dirac theory, not derived by QOU: angular momentum is not re-derived for the electron braid): Dirac levels with m_r in place of m_e, line = degeneracy-weighted centroid (weights 2j+1) of lower and upper levels. Arm L (OUT-OF-MODEL QED stand-in): residual S-level shift scaling as 1/n^3 with one scale fixed from the single sourced 1S-2S frequency; reported only as an order-of-magnitude closure, never as a prediction.
+- Measured values: only values with a citation I can open are used. 1S-2S = 2 466 061 413 187.035(10) Hz (CODATA 2022 input-data table, library/revmodphys97025002pdf sec-033). Balmer: NIST ASD values are sourced in PR 13582 (not re-verified here; physics.nist.gov is blocked in this session). Lyman measured wavelengths: NOT sourced; the v1 typed values are withdrawn.
+- Predictions: (1) arm D moves every Lyman/Balmer line by 1e-6 to 1e-5 relative in the shortening direction; (2) the 1S-2S arm D residual vs experiment is a few 1e-6 (Lamb-scale), 10^3 times the Rydberg row error, so it does not test Form C; (3) after arm L the Balmer residuals of PR 13582 (about 9e-6) fall below 1e-6.
+- Falsified if arm D leaves the Balmer residual of 13582 unchanged within 20 %.
