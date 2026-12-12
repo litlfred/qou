@@ -1,7 +1,7 @@
-"""Scale g of the SU(4) two-coupling class vs measured asymmetry curvature. Preregistration beside this file. Decimal 40 digits, no float64."""
+"""Scale g of the SU(4) two-coupling class vs measured asymmetry curvature. Preregistration beside this file. mpmath at the project compute precision, no float64."""
 import json, pathlib
-from decimal import Decimal as D, getcontext
-getcontext().prec = 40
+from mpmath import mp, mpf as D, log, sqrt, nstr
+import qou_substrate.precision as _P; setattr(mp, "dps", _P.COMPUTE_DPS)
 HERE = pathlib.Path(__file__).resolve().parent
 r = json.loads((HERE.parent / "n14_isospin_gap_size" / "n14-isospin-gap-size.result.json").read_text(), parse_float=str)
 E0 = D("4.22748335562903055"); W = D(r["w0"]) + D(r["w1"]); wbar = D(r["wbar"])
@@ -33,8 +33,8 @@ fac = {"1": D(1), "1/2": D(1) / 2, "1/4": D(1) / 4, "1/8": D(1) / 8, "1/32": D(1
 tgt = sum(G1) / 4
 vals = {f"{u}*{f}": uv * fv for u, uv in units.items() for f, fv in fac.items()}
 hits = {k: str(v) for k, v in vals.items() if abs(v / tgt - 1) <= D("0.10")}
-lg = [v.ln() for v in vals.values()]; sp = max(lg) - min(lg)
-null = len(vals) * (D("1.1").ln() - D("0.9").ln()) / sp
+lg = [log(v) for v in vals.values()]; sp = max(lg) - min(lg)
+null = len(vals) * (log(D("1.1")) - log(D("0.9"))) / sp
 res["P4"] = {"target_G_mean_MeV": str(tgt), "N": len(vals), "hits": hits, "n_hits": len(hits), "null_expected": str(null),
-             "null_2sigma": str(null + 2 * null.sqrt())}
+             "null_2sigma": str(null + 2 * sqrt(null))}
 (HERE / "result.json").write_text(json.dumps(res, indent=1)); print(json.dumps(res, indent=1))
