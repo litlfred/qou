@@ -27,7 +27,7 @@ theorem cell_unit (x : R) (eps : ℕ → R) [UnitWeightJet eps] (N : ℕ) :
     cell x eps N = (∑ n ∈ range N, x ^ n) * eps 0 := by
   unfold cell
   rw [Finset.sum_mul]
-  exact Finset.sum_congr rfl fun n _ => by rw [UnitWeightJet.level_eq n]
+  exact Finset.sum_congr rfl fun n _ => by rw [UnitWeightJet.level_eq (eps := eps) n]
 
 /-- A first-level amplitude `c` with all higher levels zero: the cell is `eps 0 · (1 + c x)`. -/
 theorem cell_first_level (x c e : R) (eps : ℕ → R) (h0 : eps 0 = e) (h1 : eps 1 = c * e)
