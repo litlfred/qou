@@ -1,16 +1,15 @@
 import Mathlib.Algebra.Algebra.Spectrum.Quasispectrum
 import Mathlib.RingTheory.Nilpotent.Basic
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Tactic.LinearCombination
 
 /-!
-# Stage `T3`: axioms of a quantum universe at jet order 0, 1, 2, 3 (scope (a), nothing wired)
+# Stage `T2`: axioms of a quantum universe at jet order 0, 1, 2, 3 (scope (a), nothing wired)
 
 Ground ring: any commutative ring `R` with a nilpotent element `ε` (the jet parameter `ħ`,
 truncated: `ε^m = 0`).  No empirical input.
 
-* `isUnit_add_nilpotent_smul`: a matrix invertible at order 0 stays invertible at every jet order.
+* `isUnit_add_nilpotent_mul`: a matrix invertible at order 0 stays invertible at every jet order.
   Consequences used by the table in the audit: non-degeneracy of the Frobenius form, rigidity
   (a snake-identity pairing) and observability (`Hom(1, Ad A) = 0`, as injectivity) are *decided at
   order 0*; higher jets neither create nor destroy them, and carry no new datum for them.
@@ -23,46 +22,41 @@ No `sorry`.
 
 set_option autoImplicit false
 
-namespace QOU.PreTranscription.T3JetOrderAxioms
+namespace QOU.PreTranscription.T2JetOrderAxioms
 
-open Matrix Finset
+open Finset
 
 section Lifting
 
-variable {n : Type*} [Fintype n] [DecidableEq n] {R : Type*} [CommRing R]
+variable {S : Type*} [Ring S]
 
-/-- Order-0 invertibility lifts to every jet order. -/
-theorem isUnit_add_nilpotent_smul (G₀ N : Matrix n n R) (ε : R) (hε : IsNilpotent ε)
-    (hG : IsUnit G₀) : IsUnit (G₀ + ε • N) := by
+/-- Order-0 invertibility lifts to every jet order: for `ε` central and nilpotent, `G₀ + ε * N` is a
+unit whenever `G₀` is.  (Applies to any ring of endomorphisms, e.g. a Gram operator.) -/
+theorem isUnit_add_nilpotent_mul (G₀ N ε : S) (hε : IsNilpotent ε)
+    (hc : ∀ s : S, Commute ε s) (hG : IsUnit G₀) : IsUnit (G₀ + ε * N) := by
   obtain ⟨u, rfl⟩ := hG
-  have hnil : IsNilpotent ((↑u⁻¹ : Matrix n n R) * (ε • N)) := by
+  have hnil : IsNilpotent ((↑u⁻¹ : S) * (ε * N)) := by
     obtain ⟨k, hk⟩ := hε
     refine ⟨k, ?_⟩
-    have : (↑u⁻¹ : Matrix n n R) * (ε • N) = ε • ((↑u⁻¹ : Matrix n n R) * N) := by
-      rw [Matrix.mul_smul]
-    rw [this, smul_pow, hk, zero_smul]
-  have h1 : IsUnit (1 + (↑u⁻¹ : Matrix n n R) * (ε • N)) := hnil.isUnit_one_add
-  have : (↑u : Matrix n n R) + ε • N
-      = (↑u : Matrix n n R) * (1 + (↑u⁻¹ : Matrix n n R) * (ε • N)) := by
+    have : (↑u⁻¹ : S) * (ε * N) = ε * ((↑u⁻¹ : S) * N) := by
+      rw [← mul_assoc, ← mul_assoc, (hc (↑u⁻¹ : S)).eq]
+    rw [this, (hc _).mul_pow, hk, zero_mul]
+  have h1 : IsUnit (1 + (↑u⁻¹ : S) * (ε * N)) := hnil.isUnit_one_add
+  have : (↑u : S) + ε * N = (↑u : S) * (1 + (↑u⁻¹ : S) * (ε * N)) := by
     rw [mul_add, mul_one, ← mul_assoc]
     simp
   rw [this]
   exact u.isUnit.mul h1
 
-/-- A matrix with a left inverse modulo the jet parameter is injective on column vectors
-(observability: `Hom(1, Ad A) = 0` at order 0 gives it at every order). -/
-theorem injective_of_leftInverse_mod (A B N : Matrix n n R) (ε : R) (hε : IsNilpotent ε)
-    (h : B * A = 1 + ε • N) : Function.Injective A.mulVec := by
+/-- Observability / left-invertibility at order 0 gives it at every order: if `B * A = 1 + ε * N`
+then `A` has a left inverse. -/
+theorem leftInvertible_of_mod (A B N ε : S) (hε : IsNilpotent ε)
+    (hc : ∀ s : S, Commute ε s) (h : B * A = 1 + ε * N) : ∃ C : S, C * A = 1 := by
   have hu : IsUnit (B * A) := by
     rw [h]
-    simpa using isUnit_add_nilpotent_smul (1 : Matrix n n R) N ε hε isUnit_one
-  intro x y hxy
-  have h2 : (B * A).mulVec x = (B * A).mulVec y := by
-    rw [← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec, hxy]
+    simpa using isUnit_add_nilpotent_mul (1 : S) N ε hε hc isUnit_one
   obtain ⟨u, hu'⟩ := hu
-  have := congrArg (fun v => (↑u⁻¹ : Matrix n n R).mulVec v) h2
-  simp only [← hu', Matrix.mulVec_mulVec] at this
-  simpa using this
+  exact ⟨↑u⁻¹ * B, by rw [mul_assoc, ← hu']; simp⟩
 
 end Lifting
 
@@ -110,4 +104,4 @@ theorem qint_three_jet (hx : x ^ 4 = 0) (h2 : 2 * a = 1) :
 
 end QInt
 
-end QOU.PreTranscription.T3JetOrderAxioms
+end QOU.PreTranscription.T2JetOrderAxioms
