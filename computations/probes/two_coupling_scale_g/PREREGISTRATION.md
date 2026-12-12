@@ -1,0 +1,23 @@
+# Scale g of the SU(4) two-coupling class: what the measured asymmetry curvature demands of g (2026-12-12)
+
+Scope (a), diagnostic. Written and committed before the probe runs. Nothing wired, no Conditional row, nothing enters a proof. Owner request: all gaps need an
+active agent; this is the owner of the open scale g (the U-1 premise) that blocks deriving k in PR 13722. Exact Fractions / Decimal, no float64, no fitting.
+
+## Literature first
+Wigner 1937, Franzini-Radicati 1963: the SU(4) coupling is a parameter fixed by data (a_W ~ a_sym); mean-field normalisation of an all-pairs force gives
+g ~ G/A (saturation, Bohr-Mottelson vol. 1). Corpus: 2026-12-05-nucleon-su4-scale-g (g=E0, 122x short, U-1), -two-coupling (kappa=gW/32, mu=-gD/16,
+mu/kappa=-0.786), -bond-energy-unit (eps units), 2026-12-05-asymmetry-term-on-the-contact-budget-base (missing curvature), 2026-12-06-heavy-asymmetry-a-shape
+(leftover after the production Pauli ladder), 2026-12-06-mixed-cell-counting (contact lattice supplies no volume asymmetry), PR 13722 (R3 k from model chains).
+
+## Setup (fixed now)
+S=0 energy from the proved class: E = (kappa-mu) t^2 + ..., t = 2T, so the T^2 coefficient is c2 = 4 kappa (1+rho), rho = 0.7860815798587182 (scale free).
+kappa(g=E0) = 0.001509481167289028 MeV (nucleon_su4_two_coupling result). So g_needed(A) = |c2*A| / (A * 4 (1+rho) kappa_E0 / E0), and G_req = g_needed * A (MeV).
+Targets T1 = missing curvature c2*A = 25.8, 56.2, 71.2, 69.6 MeV; T2 = leftover after production ladder (|.|) 20.9, 9.54, 24.5, 22.9 MeV (signs: +, -, -, -);
+bands A 16-40, 41-90, 91-150, 151-250 at fixed centres A = 28, 65, 120, 200. Target values are measurement-derived comparison data, never inputs to a derivation.
+
+## Predictions
+P1 (structure): if g is an all-pairs mean-field scale g = G/A with one G, G_req is band-independent. I predict it is NOT constant: max/min of G_req over the four bands exceeds 2 for T1.
+P2: T2 is not single-signed, so no single Casimir sign matches it (a derived single-signed class cannot close both ends).
+P3: G_req/E0 for T1 at A >= 91 is ~ 6.5e3 to 1.0e4 (so g is not E0 even after the 1/A normalisation).
+P4: if (P1) fails, the number of corpus (unit x factor) hits in a +-10 % window of the band-mean G_req is at chance (<= null + 2 sigma); candidates: units E0=4.2275, eps = m_pi c^2 139.57, hbar c/d 93.05, 2 m_pi 279.14 (recorded premise values, bond-energy-unit audit); factors 1, 1/2, 1/4, 1/8, 1/32, W, dim_q(27)=29.43, 1/(1+rho), 4(1+rho).
+A positive hit is a comparison, not a derivation (selection hazard stated in the scale-g audit). Negative or partial result is reported as scope (a).
