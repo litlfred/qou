@@ -1,0 +1,38 @@
+import Mathlib.Algebra.BigOperators.Ring.Finset
+
+/-!
+# Nucleon-sector jet Reading J (DRAFT, not compiled in this session)
+
+Conditional class only: no instance is claimed, no measured value appears. Generic commutative ring (§7c).
+`eps n` is the level-`n` term of the n–p functional; the cell is the weighted sum `∑ x^n eps n`.
+Reading J (owner relay 2026-12-12) is the hypothesis that `eps` is given by a stated sector functional; the wired
+tower is the special case of the class `UnitWeightJet` (every level equal to level 0).
+-/
+open Finset
+
+namespace QOU.Nuclear.NucleonSectorJet
+
+variable {R : Type*} [CommRing R]
+
+/-- The jet-level cell: `∑_{n<N} x^n · eps n`. -/
+def cell (x : R) (eps : ℕ → R) (N : ℕ) : R := ∑ n ∈ range N, x ^ n * eps n
+
+/-- The wired reading as a hypothesis: every level carries the level-0 amplitude. -/
+class UnitWeightJet (eps : ℕ → R) : Prop where
+  level_eq : ∀ n, eps n = eps 0
+
+/-- Under the unit-weight hypothesis the cell is the geometric partial sum times the level-0 term
+(this is `1/(1 - x)` as `N → ∞`). -/
+theorem cell_unit (x : R) (eps : ℕ → R) [UnitWeightJet eps] (N : ℕ) :
+    cell x eps N = (∑ n ∈ range N, x ^ n) * eps 0 := by
+  unfold cell
+  rw [Finset.sum_mul]
+  exact Finset.sum_congr rfl fun n _ => by rw [UnitWeightJet.level_eq n]
+
+/-- A first-level amplitude `c` with all higher levels zero: the cell is `eps 0 · (1 + c x)`. -/
+theorem cell_first_level (x c e : R) (eps : ℕ → R) (h0 : eps 0 = e) (h1 : eps 1 = c * e)
+    (hn : ∀ n, 2 ≤ n → eps n = 0) (N : ℕ) (hN : 2 ≤ N) :
+    cell x eps N = e * (1 + c * x) := by
+  sorry -- GAP: finite-sum bookkeeping not compiled in this session; -- Ref: [leitner2026] §tower
+
+end QOU.Nuclear.NucleonSectorJet
