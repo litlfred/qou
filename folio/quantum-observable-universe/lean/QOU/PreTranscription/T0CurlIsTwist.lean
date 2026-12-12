@@ -15,6 +15,16 @@ consequences for the open braid are derived from it:
 * `ptrRight_stabilise_neg`: `ptr_V (stabilise β β_{V,V}⁻¹) = β ≫ (X ◁ θ_V⁻¹)`.
 
 These are the explicit hypotheses N13 (Markov trace) and N8/N2/N29 (framing, writhe) need.
+
+**Status of the proof (2026-12-12).** The Drinfeld isomorphism `MathlibExt.drinfeldIso` and the
+ribbon pivotal structure `QOU.MathlibExt.pivotalOfRibbon` (pivotor `θ ≫ drinfeldIso`, monoidal by
+`twist_drinfeld_monoidal`) already exist, sorry-free.  Under that structure the pivotal trace is the
+twisted braided closure (`qTrRight_eq_qTrWith_twist`).  What does not exist is the **kink lemma**:
+that the Reidemeister-I curl of that closure is `θ_V^{±1}`.  The class below is exactly that
+statement, for a given pivotal structure and twist (it fails for an arbitrary pair: both sets are
+torsors under monoidal automorphisms of `𝟭 C`, `T0PivotalTorsor`).  It is not yet proved for
+`pivotalOfRibbon`, so it stays a hypothesis.
+
 Scope (a); no ring, no `classical`, no `sorry`.
 -/
 
