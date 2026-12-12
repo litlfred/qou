@@ -25,3 +25,14 @@ The y_(2) cell is consistent only if the H₂ Markov shape tracks spin (deuteron
 2. **The sector the bond projects on is (1,1), not (2).** e/[2] is the projector onto the antisymmetric strand pair. If one did weight a sector-resolved log, the natural weight is y_(1,1) (cell W4, −67 %), the wrong one for the near-match.
 3. **Spin and isospin give opposite shapes for the same state.** `spinReading_eq_flavourReading` (Lean, `SpinReadingSWaveIsospin.lean`): on an s-wave pair the deuteron is spin triplet and isospin singlet at once, so the strand-exchange label is (2) if the strands carry spin and (1,1) if they carry isospin. This is the G5 reading, which stays an owner decision ("Keep G5 open", 2026-12-07).
 Conclusion: from the corpus the value is E0 ln[2] = 2.953 MeV (+32.8 %), derived from the ruled bond with nothing added. What is missing is a −24.7 % factor (AME/value = 0.7533), and no corpus object supplies it. Closing it needs a new object, not a weight.
+
+## Addendum 3: objects behind the 0.7533 factor (card answer "A then B, C as backups")
+Preregistered ([`PREREGISTRATION_objects.md`](../../computations/probes/deuteron_cupcap_weight/PREREGISTRATION_objects.md), committed first); probe `objects_probe.py`, output beside it. Scope (a), nothing wired. Needed: U* = AME/ln[2] = 3.18441 MeV, factor 0.75326 on the E0 tower.
+
+| Route | Candidates (declared) | Result |
+|---|---|---|
+| A sector-resolved bond | y₍₂₎ln d (A1); −ln y₍₁,₁₎ (A2); −y₍₁,₁₎ln y₍₁,₁₎ (A3); −y₍₂₎ln y₍₁,₁₎ (A4); entropy of (y₍₂₎, y₍₁,₁₎) (A5) | A1 −0.07 % (the known, underived near-match). A2 +165.5 % (it equals exactly two chain bonds, 5.906 MeV), A3 −34.3 %, A4 +99.9 %, A5 +6.3 %. A sector-resolved log with e on (2) is infinite, so no derivation of A1 exists from the H₂ data alone. |
+| B unit | E0 tower, E0 order 0, m_e/f, E⁺ = m_e[3][4]/3, m_e/(q(q−1)), m_e/ħ_q² | U*/unit = 0.753, 0.761, 0.708, 1.495, 0.761, 0.061. None is 1. (U*/E⁺ = 1.4946 is 0.36 % from 3/2; seen after the run, not declared, so not a pass.) |
+| C edge share | 1/2, z_D, 1/4, 1/q, y₍₂₎ | −33.6 %, −18.7 %, −66.8 %, +19.6 %, −0.07 % (= A1). |
+
+Result: no declared object other than the underived y₍₂₎ reaches 1 %, and no unit in the corpus equals U*. 12 declared cells, 1 pass, and that pass has no derivation. Negative for A, B and C as stated (scope a: these constructions alone, not an exclusion of the ingredients).
