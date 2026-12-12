@@ -84,3 +84,21 @@ force: gravity   | vertex: none (def:graviton conjectural) | file: graviton.md  
 - I read heads of the cited files, not their proofs. Status labels come from the files' own words and the earlier audits; none was re-verified by compiling.
 - "Spin-orbit ≈ 0.1 ħω" and "string tension ≈ 1 GeV/fm" are order-of-magnitude recollections.
 - Not touched: the Lamb-shift thread and the weak and neutron threads' branches. Both were told by message rather than edited.
+
+## 6. Weak force: the word sigma_0^4 versus the knot T(3,5) (owner: "Both, relate them")
+
+Preregistration (written first): `computations/probes/weak_carrier_link/PREREGISTRATION.md`. Probe and output: same directory (sympy, exact; scope (a)). Both readings are kept.
+
+| | W word sigma_0^4 in B_2 | weak carrier T(3,5) = (sigma_0 sigma_1)^5 in B_3 |
+|---|---|---|
+| closure | torus **link** T(2,4), 2 components, linking number 2 | torus **knot**, 1 component |
+| crossings in the braid | 4 | 10 |
+| braid index | 2 | 3 |
+| Seifert genus | 1 | 4 |
+| Alexander polynomial (from the Burau matrix) | proportional to t(t^2+1) up to a unit and a normalisation factor | numerator t^8 - t^7 + t^5 - t^4 + t^3 - t + 1, degree 8 = 2g |
+
+Result (all preregistered predictions held): **the closure of sigma_0^4 is not T(3,5).** The component count (2 versus 1) is invariant under closure, plat closure and Markov moves, so no sequence of those moves identifies them. Decoys T(2,5) and T(3,4) differ from both (different Alexander polynomials). Putting sigma_0^4 into B_3 gives a 3-component link (the third strand is a split unknot), not T(3,5) either.
+
+What relation does hold: both are torus links T(p,q); the first is the boson word of the weak doublet (genus 1), the second is the force-carrier knot of the genus-4 pair (T(2,9), T(3,5)), saturating (m-1)(k-1) = 2g with g = 4. They are different objects at different genus strata, as the particle (boson word) and the force operator (carrier knot). **I found no corpus statement of a map between them**, and this probe found none that is topological. Any link would have to come through the Hecke or Wedderburn side (for instance the shared Plancherel weights of H_3), which is untested here. Not claimed.
+
+Negatives and limits: the Alexander polynomial printed by the probe carries a normalisation artifact (division by a cyclotomic factor); the numerators and the component counts are what the table relies on. The Jones polynomial was not computed. Whether the **Hecke traces** of the two words are related (the QOU-relevant relation) is untested.
