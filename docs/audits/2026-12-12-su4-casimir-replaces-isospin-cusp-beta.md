@@ -1,0 +1,51 @@
+# Replacing the model's isospin cusp by a T(T+1) Casimir: beta before and after
+
+Scope (a) diagnostic. Nothing wired, no Conditional row (none proposed, so no Lean class needed). Preregistration
+(committed before the first run): `computations/probes/su4_casimir_cusp_replacement/PREREGISTRATION.md`.
+Probe and witness in the same directory; exact Fractions, no float64, no fitting in rules R0 to R3. Bean qou-o16c; follows
+`2026-12-05-asymmetry-term-on-the-contact-budget-base.md`.
+
+## Literature first
+Wigner 1937 supermultiplet (symmetry energy as an SU(4) Casimir, equal weight on T^2 and |T|), Franzini-Radicati 1963,
+Satula et al. 1997, Danielewicz-Lee 2009. Corpus: PR 13716 / qou-w1dk (pair-sum as 1, S(S+1), T(T+1), SU(4) Casimir), PRs 12085 and 12087 (scale g not derived).
+
+## Method
+Per mass number A, exact least squares of the model strong part S = B_pred + E_C - B_shell on [1, |Tz|, Tz^2] gives the model's own
+isospin part I = m1|Tz| + m2 Tz^2 (403 chains with >= 4 members). Replace I by k T(T+1), T = |Tz|, with k taken only from the model:
+R1 k = m1, R2 k = m2, R3 k = projection of I on T(T+1) (primary), R0 k = 0. ORACLE projects the AME strong part instead (a fit; comparison only).
+Same 1009 transitions as PR 12144. Measured this session on current main (mass table includes the Richardson shell term, 9aa0b9948).
+
+## Result (mean and median of |error| / Q_exp, Qn as in PR 12144)
+| column | mean | median | mean dDB (MeV) | mean dDB^2 (MeV^2) |
+|---|---|---|---|---|
+| baseline (current main) | 3.815 | 1.221 | -5.825 | 52.76 |
+| R0 remove isospin part | 9.861 | 2.819 | -13.334 | 198.08 |
+| R1 k = cusp m1 | 137.372 | 24.525 | +120.979 | 22051 |
+| R2 k = curvature m2 | 7.609 | 2.310 | -10.981 | 139.69 |
+| **R3 projection (primary)** | **3.618** | **1.134** | -5.189 | 41.84 |
+| ORACLE (AME, a fit) | 4.948 | 0.756 | -3.397 | 36.08 |
+
+By A band (mean), baseline then R3: 1-19: 1.049 to 0.945; 20-59: 1.199 to 1.229; 60-149: 2.170 to 2.347; 150-399: 8.443 to 7.482 (heavy band gains, middle bands lose slightly; read from the witness).
+Model chains straddling Tz = 0 (A >= 16, 220 chains): median cusp m1 = -5.33, median curvature m2 = -0.096, median R3 k = -0.335 per T(T+1).
+
+## Predictions against outcome
+1. "Baseline reproduces 129.5 %": FAILED as written. 129.5 % is the median of the PR 12144 witness (mean 404.96 %). The current main table, after the
+   shell Richardson change, gives mean 381.5 % and median 122.1 %. All comparisons above use the current-main baseline.
+2. R1 worsens, R2 and R3 move the mean by under 25 %: held for R1 (35x worse). R2 is also worse (2x), R3 moves the mean by -5.2 % and the median by -7.1 %.
+3. Not evidence by construction: held.
+4. Beta error stays above 90 % for every non-oracle rule: held (R3 median 113 %, mean 362 %).
+5. Oracle lowers it materially more than R3: MIXED. The oracle gets a lower median (75.6 %) but a worse mean (494.8 %) because it over-corrects the heavy band (13.7 against 7.5).
+
+## What it says
+* Removing the isospin part (R0) or keeping either of its two pieces (R1, R2) makes beta much worse. The Casimir shape with the model's own best-projected scale
+  (R3) is the only variant that improves on baseline, by 5 to 7 percent. That supports "the cusp should be replaced by T(T+1)" as a shape claim, but the gain is small.
+* The dominant beta error is not this shape: it is still 113 % median. The asymmetry shape was not the bottleneck at the beta level, consistent with
+  the 2026-12-06 heavy A-shape audit (the A-shape loss is in cells and Coulomb).
+* The scale k is not derived. R3's k is a property of the model's own cusp-dominated chains, so it is not an independent derivation of a Casimir coefficient;
+  the oracle k (AME) is a different number and does not improve the mean. Neither is adoptable.
+* Zero-fit status: R0 to R3 use no measurement; the chain fit is on the model itself. Caveat: R3 depends on the choice of an unweighted projection over the chain's Z range.
+
+## Options (judgement: A)
+A. Record as scope (a) negative-to-weak and leave the cusp as is (default). Costs nothing; commits to nothing.
+B. Derive k from the two-coupling class (PRs 12085, 12087) and then state a Lean class `kappa T(T+1)` before any Conditional row. Costs a derivation thread; risk: scale g is still an open U-1 premise.
+C. Test R3 on the binding table (not only beta). Cheap, same probe; would show whether the improvement is in binding or only in beta differences.

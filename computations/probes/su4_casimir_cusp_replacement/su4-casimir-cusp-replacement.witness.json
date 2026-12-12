@@ -1,0 +1,168 @@
+{
+ "description": "SU(4)/isospin Casimir replaces the model isospin cusp: beta before/after (diagnostic; PREREGISTRATION.md)",
+ "q0Anchor": "proton",
+ "checks": {
+  "n_is_1009": true
+ },
+ "allPassed": true,
+ "data": {
+  "n_transitions": 1009,
+  "chains_fitted": 403,
+  "BASELINE": {
+   "mean_abs_rel": "3.814828",
+   "median_abs_rel": "1.220763",
+   "mean_dDB_MeV": "-5.825354",
+   "rms_dDB_sq_MeV2": "52.7625",
+   "n_transitions_with_replaced_chain": 0,
+   "by_band": {
+    "1-19": {
+     "n": 37,
+     "mean_abs_rel": "1.0488"
+    },
+    "20-59": {
+     "n": 180,
+     "mean_abs_rel": "1.1994"
+    },
+    "60-149": {
+     "n": 493,
+     "mean_abs_rel": "2.1703"
+    },
+    "150-399": {
+     "n": 299,
+     "mean_abs_rel": "8.4432"
+    }
+   }
+  },
+  "R0": {
+   "mean_abs_rel": "9.861215",
+   "median_abs_rel": "2.818793",
+   "mean_dDB_MeV": "-13.334307",
+   "rms_dDB_sq_MeV2": "198.0788",
+   "n_transitions_with_replaced_chain": 1009,
+   "by_band": {
+    "1-19": {
+     "n": 37,
+     "mean_abs_rel": "1.7385"
+    },
+    "20-59": {
+     "n": 180,
+     "mean_abs_rel": "2.1963"
+    },
+    "60-149": {
+     "n": 493,
+     "mean_abs_rel": "6.3853"
+    },
+    "150-399": {
+     "n": 299,
+     "mean_abs_rel": "21.2119"
+    }
+   }
+  },
+  "R1": {
+   "mean_abs_rel": "137.371859",
+   "median_abs_rel": "24.525158",
+   "mean_dDB_MeV": "120.978896",
+   "rms_dDB_sq_MeV2": "22051.2944",
+   "n_transitions_with_replaced_chain": 1009,
+   "by_band": {
+    "1-19": {
+     "n": 37,
+     "mean_abs_rel": "1.9179"
+    },
+    "20-59": {
+     "n": 180,
+     "mean_abs_rel": "5.5376"
+    },
+    "60-149": {
+     "n": 493,
+     "mean_abs_rel": "48.9430"
+    },
+    "150-399": {
+     "n": 299,
+     "mean_abs_rel": "379.3029"
+    }
+   }
+  },
+  "R2": {
+   "mean_abs_rel": "7.608617",
+   "median_abs_rel": "2.309959",
+   "mean_dDB_MeV": "-10.981286",
+   "rms_dDB_sq_MeV2": "139.6888",
+   "n_transitions_with_replaced_chain": 1009,
+   "by_band": {
+    "1-19": {
+     "n": 37,
+     "mean_abs_rel": "1.2061"
+    },
+    "20-59": {
+     "n": 180,
+     "mean_abs_rel": "1.8526"
+    },
+    "60-149": {
+     "n": 493,
+     "mean_abs_rel": "5.0273"
+    },
+    "150-399": {
+     "n": 299,
+     "mean_abs_rel": "16.1223"
+    }
+   }
+  },
+  "R3": {
+   "mean_abs_rel": "3.617577",
+   "median_abs_rel": "1.134275",
+   "mean_dDB_MeV": "-5.188776",
+   "rms_dDB_sq_MeV2": "41.8364",
+   "n_transitions_with_replaced_chain": 1009,
+   "by_band": {
+    "1-19": {
+     "n": 37,
+     "mean_abs_rel": "0.9447"
+    },
+    "20-59": {
+     "n": 180,
+     "mean_abs_rel": "1.2294"
+    },
+    "60-149": {
+     "n": 493,
+     "mean_abs_rel": "2.3466"
+    },
+    "150-399": {
+     "n": 299,
+     "mean_abs_rel": "7.4817"
+    }
+   }
+  },
+  "ORACLE": {
+   "mean_abs_rel": "4.948290",
+   "median_abs_rel": "0.755865",
+   "mean_dDB_MeV": "-3.397121",
+   "rms_dDB_sq_MeV2": "36.0779",
+   "n_transitions_with_replaced_chain": 1008,
+   "by_band": {
+    "1-19": {
+     "n": 37,
+     "mean_abs_rel": "1.1653"
+    },
+    "20-59": {
+     "n": 180,
+     "mean_abs_rel": "0.9829"
+    },
+    "60-149": {
+     "n": 493,
+     "mean_abs_rel": "1.3568"
+    },
+    "150-399": {
+     "n": 299,
+     "mean_abs_rel": "13.7254"
+    }
+   }
+  },
+  "chain_diagnostics": {
+   "n_straddling": 220,
+   "median_m1_cusp": "-5.3319",
+   "median_m2_curv": "-0.0963",
+   "median_R3_k": "-0.3352"
+  }
+ }
+}
