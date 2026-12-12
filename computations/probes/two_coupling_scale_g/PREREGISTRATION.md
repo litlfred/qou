@@ -21,3 +21,6 @@ P2: T2 is not single-signed, so no single Casimir sign matches it (a derived sin
 P3: G_req/E0 for T1 at A >= 91 is ~ 6.5e3 to 1.0e4 (so g is not E0 even after the 1/A normalisation).
 P4: if (P1) fails, the number of corpus (unit x factor) hits in a +-10 % window of the band-mean G_req is at chance (<= null + 2 sigma); candidates: units E0=4.2275, eps = m_pi c^2 139.57, hbar c/d 93.05, 2 m_pi 279.14 (recorded premise values, bond-energy-unit audit); factors 1, 1/2, 1/4, 1/8, 1/32, W, dim_q(27)=29.43, 1/(1+rho), 4(1+rho).
 A positive hit is a comparison, not a derivation (selection hazard stated in the scale-g audit). Negative or partial result is reported as scope (a).
+
+## Outcome (appended after the run; predictions above unchanged)
+P1 held (T1 spread 2.76). P2 held. P3 failed marginally at A=200 (6454 against the stated 6.5e3 lower edge; A=120 gives 6602). P4: zero hits against null 0.63.

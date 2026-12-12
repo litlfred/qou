@@ -1,0 +1,34 @@
+# What the measured asymmetry curvature demands of the two-coupling scale g (2026-12-12)
+
+Scope (a), comparison only; nothing wired, no Conditional row, no Lean class (nothing new to axiomatise: the compiled class `SU4PlusSpinIsospinSplit` of PR 12085 already holds the scale-free content).
+Preregistration (committed first, outcome appended): `computations/probes/two_coupling_scale_g/PREREGISTRATION.md`. Probe, `out.txt`, `result.json` beside it; Decimal 40 digits, no float64.
+Context: PR 13722 (the SU(4)/isospin Casimir replacing the cusp lowers the median binding error 4.33 % to 3.00 % but k is the model's own chain projection, not derived); PRs 12085/12087 (g open, the U-1 premise).
+
+## Literature first
+Wigner 1937 and Franzini-Radicati 1963 leave the SU(4) coupling as a data-fixed parameter; mean-field saturation (Bohr-Mottelson vol. 1) gives an all-pairs scale g = G/A. No literature value of g exists to import. Corpus: the four audits named in the preregistration; `2026-12-06-mixed-cell-counting-heavy-asymmetry` shows a contact-lattice count gives no volume asymmetry, so any Casimir with this size must be an all-pairs (non-contact) coupling.
+
+## What was computed
+With the proved pair-sum identity, the S=0 quadratic coefficient is c2 = 4 kappa (1 + rho), rho = 0.78608 (scale free), and kappa(g = E0) = 0.00150948 MeV (W = w0 + w1 = 0.0114260). Inverting for the g that reproduces a target curvature (the target is measurement-derived comparison data, never an input to a derivation):
+
+| band (A) | T1 missing c2*A | g needed / E0 | G = g*A (MeV) | G / E0 |
+|---|---|---|---|---|
+| 16-40 (28) | 25.8 | 85.4 | 10114 | 2392 |
+| 41-90 (65) | 56.2 | 80.2 | 22031 | 5211 |
+| 91-150 (120) | 71.2 | 55.0 | 27911 | 6602 |
+| 151-250 (200) | 69.6 | 32.3 | 27284 | 6454 |
+
+T1 is the curvature AME shows beyond the model strong part (2026-12-05 audit). T2, the leftover after the production Pauli ladder (2026-12-06 audit), is +20.9, -9.54, -24.5, -22.9 MeV, so it changes sign.
+
+## Results against the predictions
+* P1 held: neither "g constant" (spread 2.65) nor "g = G/A with one G" (spread 2.76) fits T1. The all-pairs mean-field normalisation does not remove the A dependence. This is the new structural result: even granting the 1/A, the needed scale is not one number.
+* P2 held: T2 is not single-signed, so no one-sign derived Casimir can close both ends of the leftover.
+* P3 failed marginally: G/E0 is 6602 at A = 120 and 6454 at A = 200 (stated lower edge 6500).
+* P4: zero of 40 unit-times-factor candidates within 10 % of the mean G (null 0.63, 2 sigma bound 2.2). Chance level, nothing singled out.
+
+## Reading
+1. Whatever scale replaces E0 must be 30 to 85 times E0 per pair at fixed A (about 136 to 360 MeV), the same size as the deuteron R1 value (66 E0, 2 m_pi) and the bond scale. So the two-coupling g is not a separate premise: it is the U-1 premise (e0-scale-u1) again, now with an A-law that no single corpus unit supplies.
+2. The A-dependence is the new constraint on any derivation: the needed g falls with A from 85 to 32 E0 while G = gA rises 2.7x. A derivation of g has to give both an overall scale and that A law; a single bond unit times a rational factor gives neither.
+3. T1 includes the part of the Pauli ladder's complement that Coulomb radius and Weyl-surface brackets could take (2026-12-06 audit, 22 to 45 %). Taking T2 instead makes the demand smaller (G about 3.7e3 to 9.6e3 MeV) and sign-changing; the conclusion is unchanged.
+
+## Not claimed
+That g is underivable. Only that no corpus object supplies it, that it is not one number under either normalisation, and that the demand is set by comparison data, not by a derivation. Option B of PR 13722 stays closed until g has a corpus object; recommendation (judgement): do not write a `k T(T+1)` Conditional row.
