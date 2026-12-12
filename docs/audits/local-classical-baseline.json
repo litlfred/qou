@@ -3,8 +3,8 @@
  "epic": "qou-4ljd",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "tactic": 1068,
-  "open": 191,
+  "tactic": 1060,
+  "open": 186,
   "constant": 84
  },
  "files": {
@@ -88,9 +88,6 @@
   "lean/BraidKnotOctonion/HeckeProductInjective.lean": {
    "tactic": 1
   },
-  "lean/BraidKnotOctonion/HeckeProductSurjective.lean": {
-   "tactic": 1
-  },
   "lean/BraidKnotOctonion/HeckeSchurOrthogonality.lean": {
    "tactic": 3
   },
@@ -139,9 +136,6 @@
   },
   "lean/BraidKnotOctonion/MarkovPeel.lean": {
    "tactic": 3
-  },
-  "lean/BraidKnotOctonion/MarkovQuotientCounit.lean": {
-   "tactic": 1
   },
   "lean/BraidKnotOctonion/MarkovTraceInstance.lean": {
    "tactic": 2
@@ -746,8 +740,7 @@
    "tactic": 1
   },
   "lean/MathlibExt/DividedPowerSL2Tower.lean": {
-   "tactic": 2,
-   "open": 2
+   "open": 1
   },
   "lean/MathlibExt/Electrical/BraidMoveSpectrum.lean": {
    "tactic": 1
@@ -815,9 +808,6 @@
   },
   "lean/MathlibExt/KhesinHelicityInvariance.lean": {
    "open": 1
-  },
-  "lean/MathlibExt/LagrangeCoeffSum.lean": {
-   "tactic": 1
   },
   "lean/MathlibExt/LagrangeCornerNodeSum.lean": {
    "tactic": 1
@@ -1105,9 +1095,6 @@
    "open": 1,
    "constant": 1
   },
-  "lean/QOU/Core/BracketCut.lean": {
-   "open": 1
-  },
   "lean/QOU/Core/CatalanConstantTermPeriodResidues.lean": {
    "tactic": 4
   },
@@ -1129,9 +1116,6 @@
   },
   "lean/QOU/Core/GrothendieckPeriodConjecture.lean": {
    "constant": 1
-  },
-  "lean/QOU/Core/GrothendieckPeriodDownstreamConjectures.lean": {
-   "tactic": 1
   },
   "lean/QOU/Core/HasseDavenportProduct.lean": {
    "tactic": 1
@@ -1262,10 +1246,6 @@
   "lean/QOU/MassTheory/MobiusEnergy.lean": {
    "tactic": 1
   },
-  "lean/QOU/MassTheory/OcneanuCoherentTower.lean": {
-   "tactic": 1,
-   "open": 1
-  },
   "lean/QOU/MassTheory/PreArchimedeanBloch.lean": {
    "open": 2
   },
@@ -1301,9 +1281,6 @@
   },
   "lean/QOU/Nuclear/IsospinCasimirTwist.lean": {
    "tactic": 2
-  },
-  "lean/QOU/Nuclear/JimboEveryNMinPoly.lean": {
-   "tactic": 1
   },
   "lean/QOU/Nuclear/NucleusFlavourTerm.lean": {
    "tactic": 1
@@ -1366,8 +1343,7 @@
    "tactic": 2
   },
   "lean/QOU/Transcendental/BraidKnotOctonion/CechSphereFine.lean": {
-   "tactic": 2,
-   "open": 2
+   "tactic": 2
   },
   "lean/QOU/Transcendental/BraidKnotOctonion/FiveTwoVolumeConstant.lean": {
    "constant": 2
