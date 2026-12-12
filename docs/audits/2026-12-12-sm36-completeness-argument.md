@@ -104,3 +104,33 @@ The catalogue counts a class as one row, the literature counts independent opera
 | Strand-count bound at fixed tower level | tower lemma | operators needing more strands than the level provides | map each class to a minimum strand count |
 
 **Preregistered tests (not run).** T1: factor each of the eight Warsaw classes through the convention-D block structure; pass if the classes the catalogue omits all vanish there, with exact equality and no fitting. T2: remove B-violating operators from the 84 and report the remainder against the catalogue classes. Report negatives. A selection that works only after tuning which rows to keep is selection against the target and counts as a failure.
+
+## 9. Results: the no-derivative Molien count, T1 and T2 (2026-12-12)
+
+Files: `computations/probes/sm36_completeness/{PREREGISTRATION.md, molien_nod.py, molien_nod.out.txt}`. Scope (a). Exact integer arithmetic, no float, no measured input.
+
+**What was counted.** Gauge-invariant Lorentz scalars built from the corpus field content (Q, u^c, d^c, L, e^c and their conjugates, one Higgs doublet, no nu_R), with **no derivatives and no field strengths**, one generation, by the Weyl alternating sum over SU(3) x SU(2)_L x SL(2)_L x SL(2)_R, hypercharge zero. In this sector there is no equation-of-motion or total-derivative redundancy, so the count is of independent operators. Dimension d = (2d)/2.
+
+| d | count | content |
+|---|---|---|
+| 1 | 0 | H alone |
+| 2 | 1 | H†H |
+| 3 | 0 | no gauge-invariant fermion bilinear |
+| 4 | 7 | (H†H)² (1) + Yukawa-type ψ²H (6) |
+| 5 | 2 | Weinberg and h.c. |
+| 6 | 45 | H⁶ (1) + ψ²H³ (6) + ψ⁴ (38) |
+
+**Preregistration outcome.** The d = 5 prediction (2) held. The d = 4 prediction was **wrong**: I predicted 6 and the count is 7, because I omitted (H†H)² from the prediction. The six Yukawa-type terms are present. Recorded, not edited.
+
+**Cross-check against the literature total.** The d = 6 total of 84 (arXiv:1512.03433, fetched) minus the 45 counted here leaves 39 in the derivative and field-strength classes. Summing the Warsaw one-generation class sizes as I remember them gives 4 (X³) + 2 (H⁴D²) + 8 (X²H²) + 16 (ψ²XH) + 9 (ψ²H²D) = 39. The class sizes are **recalled, not fetched**, so this agreement supports the count but does not prove it.
+
+**T2 (remove baryon-violating terms): result, negative for triality as a selector.** All 8 baryon-violating d = 6 operators are in ψ⁴, so 84 − 8 = 76 baryon-conserving operators remain. The catalogue contains one d = 6 class (Row 31). Triality (Δ(3B) = 0) therefore removes 8 of 84 and leaves 76; it does not select the catalogue. Of the 38 four-fermion operators, 30 conserve baryon number.
+
+**T1 (factor the Warsaw classes through the convention-D block structure): not run.** It needs a map from a Warsaw operator class to a Hecke-algebra block (which isotypic components of H_n(q) a given Lorentz and gauge structure projects onto). That map is not in the corpus, and inventing one would be selection against the target. So no result is claimed, and the candidate "y_(1³) = 0" remains untested.
+
+**What this does and does not show.**
+- It shows the SM-content operator ring is computable from the corpus field content, and that at d ≤ 5 it equals the catalogue's flat slice exactly (7 + 2 terms, the same ones the Lean `exhaustive_matter_higgs_singlets_d4_and_d5` enumerates). That is the first independent check of the catalogue against a Molien count rather than against its own list.
+- At d = 6 the catalogue holds 1 class against 45 counted no-derivative operators (84 with derivatives and field strengths).
+- It does **not** show that QOU has operators outside this ring. The 8 beyond-SM rows are not in the SM-content ring by construction.
+
+**Caution on a related claim in circulation.** An agent log pasted into this thread says that adopting all 36 terms gives "0 new calibrations, 0 fitted parameters" and cites `k_H = 2` "selected by m_b". Selecting the discrete threshold index k_H because it reproduces the b-quark mass is selection against the target under the NO-FITTING rule, whatever the continuous-parameter count. Separately, a better fit with more rows is not evidence that the row list is complete; completeness is the graded-dimension statement of section 5. I have not checked the log's other numbers.
