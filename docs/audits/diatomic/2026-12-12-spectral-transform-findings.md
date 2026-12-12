@@ -1,0 +1,27 @@
+# Spectral transform / duality of the Reeb-lattice backscatter: findings (issue 13844)
+
+Prereg: 2026-12-12-spectral-transform-preregistration.md (commit before scoring). Probe: computations/probes/diatomic_spectral_transform_probe.py; output 2026-12-12-spectral-transform-output.json. Lean: QOU/FluidDynamics/ReebSpectralTransform.lean. Scope (a), Conditional only, nothing wired, no ACCURACY row, no measured value in Lean.
+
+## What is formal (Lean, ring-first)
+Transform T f = sum f(x) X^x with coefficient extraction as inverse. The dilation-lattice second difference has symbol q z^2 - 2z + qi = qi (qz - 1)^2: a double zero at z = qi, value q + qi - 2 (the pressure |Q|) at z = 1. Inverting the weight (q <-> qi, the Tait/Kron inversion of WeightedK4Spectrum.lean) moves the zero to z = q. The unit-hit response is (1 - qX)^-2 with coefficients (p+1) q^p: linear in shell depth once the Reeb weight q^p is stripped. This is why the shell profile is linear (arithmetic) rather than geometric, which matches the earlier step-rule result that every geometric map failed.
+
+## Where m_e enters
+The transform fixes only the dimensionless |Q| and the shell profile. The length in metres is the reduced Compton length hbar/(m_e c) = a0 alpha of CAL-1. The whole m_e <-> length link is one conjecture, class BackscatterLengthIsCompton (unit step = Compton length), open, no instance. Its only evidence is the 13-molecule pass of r_e = |Q| (hbar/m_e c)(1 + c(p-1)), already known.
+
+## Scores (15% cut; 10 in-sample, 3 held-out HBr HI ICl; alkali dimers excluded)
+| profile | in-sample | held-out | rms err % (13) |
+|---|---|---|---|
+| A double pole, c = 1/2 | 8/10 | 3/3 | 10.39 |
+| B dual-symmetric poles q, qi | 8/10 | 3/3 | 9.08 |
+| C one-sided poles q and 1 | 10/10 | 3/3 | 8.63 |
+| D Tait-dual average of C | 8/10 | 3/3 | 9.61 |
+| reference c = 1/r | 10/10 | 3/3 | 8.31 |
+
+## Prereg check
+P1 and P2 were WRONG: A and B pass 8/10, not at most 4 or 6; the 15% cut is too coarse to separate them by pass count (F2, Cl2 fail at -16 and -20%). P3 was wrong in the other direction: C passes 10/10 and 3/3, I predicted at most 7. P4 and P5 hold. Discriminating power is low: a linear c passes all 13 only in [0.57, 0.59], and C is effectively in that window at the shells present, so C is an alternative to 1/r with a spectral origin, not independent evidence.
+
+## Honest reading
+- The spectral transform gives a derived reason for a linear profile and for the unit |Q| (symbol at z = 1), both previously unexplained; it does not derive the slope. C is the one-sided (pole at 1, no mirror) response: it passes 13/13, B (the dual-symmetric one that duality suggests) does not. So duality symmetrisation hurts; the data prefers the one-sided response. That is a reading, not a derivation; no S-matrix pole claim is made.
+- Backscatter peaks are not collider S-matrix poles; here the "spectrum" is the pole structure of a lattice response defined by the corpus, Conditional on a link from the frame action / Dirac operator to that lattice, which does not exist as a class instance yet.
+- Contamination: the molecules and the target window were known; C's pass is in-sample for 10 of 13.
+- Not tested: kappa (needs the transform of the response, not just its pole order); alkali dimers still fail (shell count, not the transform).
