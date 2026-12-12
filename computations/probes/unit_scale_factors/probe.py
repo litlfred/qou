@@ -62,3 +62,13 @@ tC = p["h"]/(p["c"]**2)
 print(f"  t_C = hbar/(m c^2) = {tC:.6e}; t_C/t_I = {tC/p['tI']:.6e}; t_C/t_G = {tC/p['tG']:.6e} (= m_P^G)")
 lam = p["h"]/p["c"]
 print(f"  Compton length hbar/(m c) = {lam:.6e} = (q-1)^2/q ; ratio to lG {lam/p['lG']:.6e}")
+
+print("== C1-C2 clock unification (PREREGISTRATION_CLOCKS.md)")
+lI2 = p["c"]*p["tI"]
+lam = (q-1)**2/sq
+print("  l_I' = c t_I =", lI2, " = q/(q-1)^2:", q/(q-1)**2)
+print("  l_G/l_I' =", p["lG"]/lI2, " t_G/t_I =", p["tG"]/p["tI"], " lam =", lam, " q*m_G =", q*p["mG"])
+print("  T_c = t_G/hbar =", p["tG"]/p["h"], " q^(3/2) =", q*sq, " 1/E_G =", 1/p["EG"])
+# exact check at q=9/4
+qq=F(9,4); s=F(3,2); pp=prims(qq,s)
+print("  exact q=9/4: T_c = q^(3/2):", pp["tG"]/pp["h"]==qq*s, " lam = q m_G:", pp["tG"]/pp["tI"]==qq*pp["mG"])

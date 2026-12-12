@@ -69,3 +69,14 @@ SI 2019 fixes k_B, h and c, so a step-to-kelvin map needs exactly one energy per
 - Missing factors worth a derivation attempt next: M2 (a rule that identifies the circuit phase with c_q fibres would unify the two clocks), and κ.
 
 Nothing here is Derived. All new identities are exact rational-function facts about the corpus's own primitives.
+
+## 5. Addendum: unifying the two Planck clocks (owner "go", 14:17Z)
+Preregistration [`PREREGISTRATION_CLOCKS.md`](../../computations/probes/unit_scale_factors/PREREGISTRATION_CLOCKS.md), committed alone first; not blind (the algebra preceded the probe). Corpus grep for a circuit duration q^(3/2) or a Layer I/triple dilation: none (D1).
+
+- **C1 (holds, exact at q = 9/4 and to 50 digits).** Close Layer I by c: ℓ_I' = c t_I = q/(q−1)². Then both layers satisfy c = ℓ/t and differ by **one dilation** λ = t_G/t_I = ℓ_G/ℓ_I' = (q−1)²/√q = 0.01148 = q·m_G, with c fixed. Equivalent form: one Reeb circuit lasts T_c = t_G/ħ_q = q^{3/2} = 1/E_G triple-time units, i.e. E_G·T_c = 1 (one unit of phase per circuit, ħ_q per iteration).
+- **C2 (as predicted, negative for derivation).** λ = q·m_G needs m_G, which is the gravity-chart content S_cell = cħ³. So the unification is **equivalent to the existing S_cell value**; it derives no new constraint and no independent value of λ from (ħ_q, c_q, q) alone. Conditional on G_q, which the paper does not tie to Newton's G.
+- **C3.** No braid or strand count enters either clock, so the all-strands rule is not engaged.
+
+Net: the two clocks are one clock up to a dilation λ that only the gravity sector fixes. Without G (CAL-4) they stay two independent normalisations; the weak chart (m_e, q₀) uses Layer I (t_I, E₀ = m_e c²ħ) and never needs the triple.
+
+**Backups, results.** B1 Compton clock: t_C/t_G = m_G, so it coincides with the triple only if m_e = m_G (gravity chart). B2 pion range: no new content (2026-12-07). B3 U-1 and B4 class unit: tabulated in section 2, not distinguished. **Charge unit:** a grep of the folio finds no block defining a charge unit as qħ_q², so it stays unchecked and missing. **Step length in metres:** candidates are ℓ_G, the Compton length (q−1)²/q of m_e in step units, and λ̄_π (CAL-3); none is selected by q₀ (section 2, M3).
