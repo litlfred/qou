@@ -87,6 +87,7 @@ QVALUE_D = "computations/spectral_decomposition_qvalue_d.py"
 WEAK_KMS_LEAN = "folio/quantum-observable-universe/lean/QOU/StandardModel/WeakDecayKMSPassivityAndCouplings.lean"
 PAULI_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/PauliLadderFermiSpacing.lean"
 T1_PAIRING_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/T1InterfacePairing.lean"
+INNER_BOX_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/InnerRadiativeBoxAndAtomicBetaShift.lean"
 OUTER_RC_LEAN = "folio/quantum-observable-universe/lean/QOU/Transcendental/StandardModel/NeutronOuterRadiativeCorrection.lean"
 FCC_GT_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/FccGamowTellerSelection.lean"
 TYPE_B_POLE_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/TypeBHiggsPoleSplit.lean"
@@ -108,8 +109,12 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
              "conditional on the lepton relation m_mu/m_e = Vol(4_1)/hbar_q^2 (conj:muon-lepton-relation), "
              "evaluated at the q0 fixed by the proton calibration m_p/m_e = 2(Vol(4_1)/hbar_q^2)F_Bor - 12; "
              "the +211 ppb is the gap between the two pins (the 12 would need to be 11.99955)"),
-    "m_mu_type_b": ("Derived", TYPE_B_MUON_DISCHARGE_LEAN, "theorem type_b_muon_equipartition_discharge_package",
-                    "derived via TypeBMuonEquipartitionDischarge (#13299): pure-(2,1) Borromean core localization "
+    "m_mu_type_b": ("Conditional", TYPE_B_MUON_DISCHARGE_LEAN, "theorem type_b_muon_equipartition_discharge_package",
+                    "conditional (relabelled from Derived 2026-12-12, owner card): the Lean theorem takes as hypotheses the "
+                    "boundary scale Lambda_Bor = 8G m_e with unit coefficient and the replacement 12 -> 12 - delta_k of the "
+                    "fitted proton constant 12 (ruling 2026-11-18); neither is derived. Lambda_Bor=8G is the only hit of 22 "
+                    "preregistered scales (probes/lambda_bor_selection), a 0.47 % match, not a derivation. "
+                    "Via TypeBMuonEquipartitionDischarge (#13299): pure-(2,1) Borromean core localization "
                     "in H_3(R, h), four-strand Type-B reflection defect factorization, Z/3Z color-singlet valence "
                     "equipartition 3 delta_k = -tr_{M,4}(P_1)(8G), and Euler double-pole promotion E_q(hbar_q^-1) = hbar_q^-2 "
                     "move proton-pinned m_mu from +211.206 ppb to -1.0250 ppb (-0.0471 sigma vs CODATA 2022 m_mu)"),
@@ -417,6 +422,10 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                       "free-neutron lifetime tau_n^{f_C} with Behrens-Buhring Dirac Coulomb phase space f_C = 1.6887; "
                       "conditional on ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, and "
                       "NeutronLifetimeWeakBridgeClass"),
+    "tau_n_inner_sym3": ("Conditional", INNER_BOX_LEAN, "class InnerGammaWRadiativeBoxAndAtomicShiftClass",
+                    "free-neutron lifetime with the outer correction and the inner gamma-W box Delta_R^V(q0) from Sirlin's formula evaluated on model inputs (model alpha, Bring-Schwinger M_Z, m_A = m_p + 2 m_pi, 3Y = 6Qbar = 1, A_g = 0), 5/3 axial arm; the premises 3Y = 1 (quark hypercharge is open in the corpus), A_g = 0 and m_A are assumptions; no arm is selected; conditional on InnerGammaWRadiativeBoxAndAtomicShiftClass (no instance) and the tau_n^{f_C} classes"),
+    "tau_n_inner_sharedg": ("Conditional", INNER_BOX_LEAN, "class InnerGammaWRadiativeBoxAndAtomicShiftClass",
+                    "free-neutron lifetime with the outer correction and the inner gamma-W box Delta_R^V(q0) from Sirlin's formula evaluated on model inputs (model alpha, Bring-Schwinger M_Z, m_A = m_p + 2 m_pi, 3Y = 6Qbar = 1, A_g = 0), shared-G axial arm, which carries the unclosed G tension with mu_p/mu_n; the premises 3Y = 1 (quark hypercharge is open in the corpus), A_g = 0 and m_A are assumptions; no arm is selected; conditional on InnerGammaWRadiativeBoxAndAtomicShiftClass (no instance) and the tau_n^{f_C} classes"),
     "tau_n_outer": ("Conditional", OUTER_RC_LEAN, "class OuterRadiativeDressingClass",
                     "free-neutron lifetime tau_n^{f_C} divided by (1 + delta_out), delta_out = (alpha/2pi) gbar the "
                     "spectrum average of Sirlin's outer function with the model alpha and recoil endpoint (owner card "
@@ -515,11 +524,18 @@ CONJECTURES: dict[str, list[str]] = {
     # Owner tap 2026-12-04 ("Relabel both"): the proton assembly is the q0 calibration; the muon
     # row tests the lepton relation.
     "m_mu": ["conj:muon-lepton-relation"],
+    "m_mu_type_b": ["conj:type-b-higgs-pole-split"],
     "delta_m_np_strong_type_b": ["conj:type-b-higgs-pole-split"],
     "m_n_borromean_quadrupole": ["conj:borromean-diquark-quadrupole-split"],
     "delta_m_np_borromean_quadrupole": ["conj:borromean-diquark-quadrupole-split"],
     "q_beta_borromean_quadrupole": ["conj:borromean-diquark-quadrupole-split"],
     "gamma_p_kms": ["conj:baryon-number-superselection"],
+    "tau_n_inner_sym3": ["conj:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
+                    "conj:neutron-lifetime-weak-bridge", "conj:neutron-outer-radiative-dressing",
+                    "conj:inner-gamma-w-radiative-box-beta-shift"],
+    "tau_n_inner_sharedg": ["conj:electroweak-vev-fixed-point", "conj:shared-g-within-large-nc-band",
+                    "conj:neutron-lifetime-weak-bridge", "conj:neutron-outer-radiative-dressing",
+                    "conj:inner-gamma-w-radiative-box-beta-shift"],
     "tau_n_outer": ["conj:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
                     "conj:neutron-lifetime-weak-bridge", "conj:neutron-outer-radiative-dressing"],
     "ruled_trace_2h": ["conj:ruled-trace-deuteron-bond"],
@@ -764,6 +780,9 @@ DEPENDS_ON: dict[str, list[tuple[str, bool, str]]] = {
                    ("v_ud_cayley", True, "Cabibbo matrix element at the base point")],
     "tau_n_coulomb": [("v_weak", True, "Fermi constant from the Bring-Schwinger fixed point"), ("g_a_zero", True, "axial coupling at the base point"),
                       ("v_ud_cayley", True, "Cabibbo matrix element at the base point")],
+    "tau_n_inner_sym3": [("tau_n_outer", True, "the outer-corrected lifetime divided by (1 + Delta_R^V)")],
+    "tau_n_inner_sharedg": [("tau_n_outer", True, "the outer-corrected lifetime divided by (1 + Delta_R^V)"),
+                    ("g_a_shared_g", True, "the shared-G axial coupling")],
     "tau_n_outer": [("tau_n_coulomb", True, "the Coulomb-phase-space lifetime divided by the outer correction"),
                     ("alpha_form_b", False, "the basis says 'the model alpha' without naming the form")],
     "ft_00_superallowed": [("v_weak", True, "Fermi constant from the Bring-Schwinger fixed point"),
@@ -797,8 +816,8 @@ NAMES: dict[str, str] = {
     "rydberg_form_b": "Rydberg energy, Form B", "rydberg_form_c": "Rydberg energy, Form C",
     "be8_wkb_width": "beryllium-8 width", "q_beta_tritium_15_strand": "tritium beta-decay Q-value",
     "coulomb_3h_3he_watson_fcc": "helium-3 to tritium Coulomb split", "coulomb_3h_3he_fcc_poisson": "helium-3 to tritium Coulomb split, FCC discrete Poisson", "v_weak": "electroweak scale",
-    "g_a_zero": "nucleon axial coupling", "v_ud_cayley": "Cabibbo matrix element", "tau_n_bare": "neutron lifetime, bare phase space",
-    "tau_n_coulomb": "neutron lifetime, Coulomb phase space", "tau_n_outer": "neutron lifetime with outer correction",
+    "g_a_zero": "nucleon axial coupling", "g_a_shared_g": "nucleon axial coupling, shared-G form", "v_ud_cayley": "Cabibbo matrix element", "tau_n_bare": "neutron lifetime, bare phase space",
+    "tau_n_coulomb": "neutron lifetime, Coulomb phase space", "tau_n_outer": "neutron lifetime with outer correction", "tau_n_inner_sym3": "neutron lifetime with inner box, 5/3 arm", "tau_n_inner_sharedg": "neutron lifetime with inner box, shared-G arm",
     "mu_p_mu_n": "proton-to-neutron moment ratio", "nuclear_rest_mass_3d": "nuclear rest masses",
 }
 

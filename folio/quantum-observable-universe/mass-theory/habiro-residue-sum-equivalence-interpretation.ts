@@ -1,11 +1,13 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "conj:habiro-residue-sum-equivalence",
+  interprets: "prop:habiro-residue-sum-equivalence",
   label: "rem:habiro-residue-sum-equivalence-interpretation",
-  title: "Constructive vs analytic handles on the same Habiro object",
+  title: "Two integer rewritings of the same cleared numerator",
   uses: [
-    "conj:habiro-residue-sum-equivalence",
+    "prop:habiro-residue-sum-equivalence",
     "cor:habiro-expansion-atomic",
+    "prop:gb-residue-spectral-sum",
+    "prop:full-pole-structure-mass-trace",
   ],
 });

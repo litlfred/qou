@@ -1,5 +1,6 @@
 import QOU.MassTheory.BridgeADeligneGauge
 import QOU.Transcendental.MassTheory.KohnoAssembly
+import QOU.Transcendental.MassTheory.KohnoAssembly.KzConjJimboComplexSigma
 
 /-!
 # Bridge A, route B, on the KZ connection (mass-pipeline gap 3)

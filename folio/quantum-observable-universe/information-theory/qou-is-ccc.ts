@@ -8,12 +8,11 @@ export default proposition({
     "ccc", "aeon", "conformal-cyclic-cosmology",
     "penrose", "jet-horizon", "conformal-invariance",
   ],
-  lean: { ref: "qou:QOU.qou_is_ccc",
-    validation: "leanok",
-  },
+  lean: { ref: "qou:QOU.qou_is_ccc_statement" },
   uses: ["prop:horizon-conformal-invariance"],
   cites: ["penrose2010"],
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Result-completeness drain (standing rule 2026-12-11). The old ref QOU.qou_is_ccc projected three fields of the JetHorizon structure whose fields are its conclusions. New ref QOU.qou_is_ccc_statement (HorizonConformalInvarianceStatement.lean, via the action of the unit group on sections) proves CCC-1 (unit rescaling leaves the degree-0 subgroup and hence the boundary quotient unchanged) and CCC-3 (degree-0 sections vanish in the boundary quotient, and boundary data agree exactly modulo degree-0 sections). Rule 2: the module hypothesis is stated. Rule 1: CCC-2, which the statement already called conjectural, is now the separate conj:aeon-boundary-inheritance with tracking bean qou-e9sy. The trailing reading 'which is exactly the conformal data' was dropped from CCC-3." },
     {
       kind: "refined-framing",
       date: "2026-09-14",

@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:confinement-operator-selection",
-  lean: { ref: "qou:QOU.Confinement.confinement_operator_selection", validation: "leanok" },
+  lean: { ref: "qou:QOU.Knots.TL.borromean_crossing_minimal", validation: "not_checked" },
   title: "Confinement operator selection via topological Brunnian minimality",
   tags: [
     "confinement",

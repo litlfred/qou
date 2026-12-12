@@ -6,8 +6,14 @@ export default proposition({
     ref: "qou:BraidKnotOctonion.QuantumWeylColourSwap.Tw_eps",
     validation: "not_checked",
   },
-  title: "The quantum Weyl colour swap commutes with the braiding and fixes the colour singlet",
+  title: "An explicit colour swap that commutes with the braiding and fixes the colour singlet",
   tags: ["colour", "quantum-group", "braid-group"],
   uses: ["prop:colour-braid-commuting-singlet", "prop:colour-relabel-singlet"],
-  cites: ["lusztig1993"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Narrowed (owner standing rule 2026-12-11; Q4 instruction: state the hand-entered 27-entry table as the result). The statement now defines T by the table that BraidKnotOctonion/QuantumWeylColourSwap.lean enters by hand and proves (1)-(3) about it (Tw_R12, Tw_R23, Tw_eps, Tw_not_swap). The identification of T with Lusztig's quantum Weyl element was checked only by the probe computations/braiding/quantum_weyl_colour_swap_probe.py and is now conj:quantum-weyl-colour-swap-is-lusztig.",
+    },
+  ],
 });

@@ -8,7 +8,7 @@ export default remark({
   uses: [
     "thm:markov-trace-ring-level",
     "thm:weight-decomposition-exists",
-    "prop:cosimplicial-crossed-groupoid",
+    "conj:cosimplicial-crossed-groupoid",
     "def:direct-limit-algebra",
   ],
 });

@@ -5,4 +5,4 @@
 | $T_3 = z^2 \sum_{i<j} \Phi(\lvert\hat V_i \hat V_j\rvert)$ | $\alpha$ (same scale) | [Markov trace factorisation](#thm:markov-trace-factorization) |
 | $T_4 = \tau(C_{\dim_q})$ | $m_e \approx 0.5110$ MeV | [Frobenius universal](#thm:frobenius-codim-universal) |
 | $T_5 = (a_K - 1) \cdot T_1$ | $E_{0,\beta}$ (multiplicative on $T_1$) | [chirality dual-space](#prop:chirality-dual-space-derivation) |
-| $T_6 = \sum_{\ell \geq 2} \mathrm{Res}_{\zeta_\ell}/(q_0 - \zeta_\ell)$ | $1$ (already MeV) | [full pole structure](#conj:full-pole-structure-mass-trace) |
+| $T_6 = \sum_{\ell \geq 2} \mathrm{Res}_{\zeta_\ell}/(q_0 - \zeta_\ell)$ | $1$ (already MeV) | [full pole structure](#prop:full-pole-structure-mass-trace) |

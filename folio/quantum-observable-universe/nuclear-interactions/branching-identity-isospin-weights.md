@@ -26,27 +26,6 @@ two-dimensional, reaches both. Reading the Bratteli diagram off in that order gi
 exactly the two displayed sums, with $y_{(2,1)}$ appearing on each side for the plain
 reason that $\dim(2,1) = 2$.
 
-**Proof.** Writing out the two normalisations $\mathrm{tr}_M(1) = 1$ and
-$\mathrm{tr}_M(\sigma) = z$ against the character values $\chi(1) = (1,2,1)$ and
-$\chi(\sigma) = (q,\, q-q^{-1},\, -q^{-1})$ gives
-$y_{(3)} + 2y_{(2,1)} + y_{(1^3)} = 1$ and
-$q\,y_{(3)} + (q - q^{-1})y_{(2,1)} - q^{-1}y_{(1^3)} = z$. The linear combination
-$-\mathrm{tr}_M(\sigma) - q^{-1}\mathrm{tr}_M(1)$ cancels $y_{(1^3)}$ to yield
-$z + q^{-1} = (q+q^{-1})(y_{(3)} + y_{(2,1)})$, while
-$\mathrm{tr}_M(\sigma) - q\,\mathrm{tr}_M(1)$ cancels $y_{(3)}$ to yield
-$q - z = (q+q^{-1})(y_{(2,1)} + y_{(1^3)})$; dividing both identities by
-$q + q^{-1} \neq 0$ gives $\mu_+ = y_{(3)} + y_{(2,1)}$ and
-$\mu_- = y_{(2,1)} + y_{(1^3)}$ (compare
-[the three-term branching recursion](#prop:markov-branching-three-term)). Adjoining the
-third character equation
-$q^3 y_{(3)} - q^{-3} y_{(1^3)} = \mathrm{tr}_M(e^-) = (q - q^{-1})z^2 + z$ (since
-$\chi^{(2,1)}(e^-) = 0$) and eliminating $y_{(3)}$ and $y_{(2,1)}$ across the three
-equations produces
-$y_{(1^3)}(q^2 + 1)(q^4 + q^2 + 1) = q^2(z - q)\bigl(z(q^2 + 1) - q^3\bigr)$ for
-$q \neq 0$, $q^2 - 1 \neq 0$. When $z(q^2 + 1) = q^3$ and
-$(q^2 + 1)(q^4 + q^2 + 1) \neq 0$, the right-hand side vanishes and cancelling the
-non-zero factor forces $y_{(1^3)} = 0$, whence $\mu_- = y_{(2,1)} + 0 = y_{(2,1)}$. $\square$
-
 A corollary of the same reading is that $\mu_+ + \mu_- = 1$ carries no information
 about isospin. On the $\mu$ side the sum is vacuous --- the $z$ cancels with no
 hypotheses at all --- and on the branch side it is

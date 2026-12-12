@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "eb7198b8ff0b",
+          "ts": "4aaf35a68a27"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T20:11:39.624Z",
+        "reviewed_sha": "0cbd1f8ed21d2b3a72c5c45cdceddbe21257f889",
+        "evidence": "QOU/FluidDynamics/FieldSumPressure.lean (ring-first, lean-verify exit 0, sorry-free, T2): (a) qp_fieldSum, qp_fieldSum_of_source_eq_zero, qp_fieldSum_bulk; (b) rowSum_mul_shunt, screened_nonneg, shunt_mul_abs_le; (c) causal_decay, causal_truncation; (d) walk_eq_zero_of_not_reach, green_causal, heatKernel_mem_span, heatKernel_mem_ideal; (e) block_elimination_with_sources, reduced_system, trace_effCharge; (f) schur_pivot_field, schur_quadratic_field, schur_quadratic_increment",
+        "notes": "Each part of the statement matches its Lean theorem with the hypotheses named in the narrative: walk sums for B^n, corner blocks in one ring for (e) with the trace commuting with the scalar block, involution and commuting symmetric 1x1 corner for the squared increment in (f). The determinant clause was removed from the statement because it is no longer formalised. Proof sketch follows the Lean."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T20:11:39.624Z"
+}

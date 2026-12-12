@@ -1,0 +1,23 @@
+{
+ "source": "NIST Chemistry WebBook, SRD 69: Bromine (79Br2), Constants of diatomic molecules, X 1Sigma_g+ (Huber and Herzberg compilation)",
+ "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7726956&Mask=1000",
+ "accessed": "2026-12-12 (page printed by the owner)",
+ "terms": "Data compilation copyright by the U.S. Secretary of Commerce on behalf of the U.S.A. All rights reserved. Added on the owner's explicit permission, 2026-12-12; the supplied PDF sits beside this file.",
+ "units": {
+  "omega_e": "cm-1",
+  "omega_e_x_e": "cm-1",
+  "B_e": "cm-1",
+  "alpha_e": "cm-1",
+  "D_e_centrifugal": "cm-1",
+  "r_e": "angstrom"
+ },
+ "X_state": {
+  "omega_e": 325.321,
+  "omega_e_x_e": 1.0774,
+  "B_e": 0.082107,
+  "alpha_e": 0.0003187,
+  "D_e_centrifugal": 2.092e-08,
+  "r_e": 2.28105
+ },
+ "note": "Hand-transcribed from a garbled pdftotext layout (values sit on split lines); recheck against the PDF."
+}

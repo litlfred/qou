@@ -11,7 +11,7 @@ which is the ordinary covariant derivative at $q = 1$. Coupled to a state $\psi 
 $$
   \mathcal{L}_q(\nabla, \psi) = \mathcal{D}_\nabla^{2} + \psi^{\ast} \otimes \mathcal{D}_\nabla\psi \in \mathrm{End}_{\mathbf{C}}(A),
 $$
-and its trace is a [categorical action](#def:categorical-action). The [canonical action](#prop:qou-canonical-action) adds one term from the curvature of $\int_A$, which no power of $\mathcal{D}_\nabla$ can supply ([powers of the Dirac operator](#prop:dirac-power-expansion)); reading that term as gravity is a [named choice](#sec:introduction-named-choices) (N28). Varying the action gives a Yang–Mills-type equation and the transport equation $\mathcal{D}_\nabla\psi = 0$ ([variational equations](#prop:variational-equations)).
+and its trace is a [categorical action](#def:categorical-action). The [canonical action](#prop:qou-canonical-action) adds one term from the curvature of $\int_A$, which no power of $\mathcal{D}_\nabla$ can supply ([powers of the Dirac operator](#prop:dirac-power-expansion)); reading that term as gravity is a [named choice](#sec:introduction-named-choices) (N28). Varying in $\psi$ gives the transport equation $\mathcal{D}_\nabla\psi = 0$, and varying in $\nabla$ gives the discrete Ampère law in the abelian finite case ([variational equations](#prop:variational-equations)); the general Yang–Mills-type and Einstein-type equations are [a conjecture](#conj:variational-einstein-yang-mills).
 
 [*Models of QOUs*](#chap:models-qou) shows the axioms realised over the real numbers, over $p$-adic numbers and over finite fields. The real model is the one that meets experiment; the others are arithmetic mirrors of it. The state space is :refterm[Bring's surface]{#brings-surface}, of genus four.
 
