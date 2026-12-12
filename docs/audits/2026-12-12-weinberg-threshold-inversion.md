@@ -39,6 +39,22 @@ Nothing is wired. Any row from this inversion would be Conditional on one-loop L
 The earlier line "closes sin^2 theta_W to 0.0005" (triplet, N_H = 2, k = 14 with Lambda_EWB) is a menu selection; the inversion
 puts the same model at 0.2207 to 0.2214 with M_U 1.1e15 to 1.4e15 GeV, so that closure is not stable under the free inversion.
 
+## Two-loop perturbative inversion (run after the primary, same session)
+`weinberg_threshold_inversion_two_loop_probe.py` re-solves the same linear system with the closed-form Amaldi-de Boer-Furstenau
+leading-log shift evaluated at the previous scales, a perturbative expansion in alpha with no root finder; two steps, changes
+below 2% per step after the first. Primary point (Kashaev alpha_U, dressed midpoint alpha_s):
+
+| model | N_H | M_R 1L -> 2L (GeV) | M_U 2L (GeV) | sin2 1L -> 2L |
+|---|---|---|---|---|
+| bidoublet | 1 | 2.4e14 -> 1.1e14 | 9.5e14 | 0.2104 -> 0.2129 |
+| bidoublet | 2 | 6.5e13 -> 3.1e13 | 9.5e14 | 0.2163 -> 0.2188 |
+| doublet D-parity | 1 | 2.0e14 -> 8.9e13 | 9.5e14 | 0.2108 -> 0.2135 |
+| doublet D-parity | 2 | 4.8e13 -> 2.1e13 | 9.5e14 | 0.2170 -> 0.2196 |
+| triplet seesaw | 1 | 4.9e13 -> 1.3e13 | 9.5e14 | 0.2134 -> 0.2172 |
+| triplet seesaw | 2 | 5.2e12 -> 1.3e12 | 9.5e14 | 0.2209 -> 0.2246 |
+
+Two loops move M_R by a factor 2 to 4 and M_U by about 30%, so the scales are not stable under truncation order, M_U gives
+k_U about 21.2 (not an integer), and the best sin2 theta_W (triplet, N_H = 2) is still 0.0066 below 0.23122. Same verdict: scope-(a) negative.
+
 ## Open options (not run)
- - two-loop leading-log inversion (needs a fixed-point iteration, which the repo's no-root-finder rule excludes unless done in closed form);
  - alpha_U from other derived arms; threshold matching at M_Z (on-shell to MS-bar) is not in the inputs.
