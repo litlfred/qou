@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/leitner2005-formal-groups/blocks/prf-change-of-basis",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:change-of-basis",
+  "kind": "proof",
+  "title": "Proof of Proposition 5.1.3",
+  "uses": [
+    "papers/leitner2005-formal-groups/blocks/prop-change-of-basis",
+    "papers/leitner2005-formal-groups/blocks/def-multiplicative-basis",
+    "papers/leitner2005-formal-groups/blocks/def-additive-basis"
+  ],
+  "cites": [
+    "references/leitner2005",
+    "references/dieudonne1973"
+  ],
+  "text": "change-of-basis-proof.md",
+  "provenance": "authored"
+}

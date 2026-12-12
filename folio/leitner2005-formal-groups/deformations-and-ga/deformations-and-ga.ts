@@ -12,6 +12,7 @@ export default chapter({
         "multiplicative-basis-setup",
         "multiplicative-basis",
         "change-of-basis",
+        "change-of-basis-proof",
         "change-of-basis-remarks",
       ],
     }),
