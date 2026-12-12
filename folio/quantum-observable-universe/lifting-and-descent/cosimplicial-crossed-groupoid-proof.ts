@@ -2,9 +2,9 @@ import { proof } from "../../schema/builders";
 
 export default proof({
   label: "prf:cosimplicial-crossed-groupoid",
-  title: "Proof of Cosimplicial crossed groupoid",
+  title: "Partial argument for the cosimplicial crossed groupoid",
   uses: [
-    "prop:cosimplicial-crossed-groupoid",
+    "conj:cosimplicial-crossed-groupoid",
     "def:ccg-cosimplicial-identities",
     "lem:ccg-crossed-module-structure",
     "def:yekutieli-triple",

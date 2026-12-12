@@ -1241,6 +1241,40 @@
         "severity": "major",
         "evidence": "Lean `CategoricalHodgeStar.unique`: two `CatHodgeInvolution X` with equal `star` field are equal (structure extensionality). The defining identity α∧⋆β = ∫(α*·β)vol never appears. Narrative is the standard representability argument, but it needs non-degeneracy of the wedge pairing Ω^k⊗Ω^{n−k}→𝟙, which is neither a QU axiom nor a hypothesis of the statement",
         "notes": "Hand review 2026-11-15 (statement vs Lean); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "09fcc47b0652",
+          "ts": "f28462ac8cbb",
+          "lean": "41d3cfb9fe51",
+          "lean_statement": "67dceaad56ba"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-r2-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T19:52:20.612Z",
+        "reviewed_sha": "3d9f1eaab854df1b48891d401098580cc790b504",
+        "evidence": "r2 at 3d9f1eaab854: hypothesis mismatch. Statement .md:1 says the non-degeneracy is 'gamma with alpha ^ gamma = 0 for every alpha is zero' (Omega^n-valued) and the proof uses that; unique_of_nondegenerate (categorical-hodge-star-unique.lean:64-75) takes an R-valued pairing eps with (forall alpha, eps alpha y = 0) -> y = 0, which instantiated as int_A o wedge is a STRONGER hypothesis than the stated one, and cannot be instantiated with the Omega^n-valued wedge. Fix: make eps : X ->l Y ->l W for any R-module W (proof unchanged), or restate the hypothesis as int_A(alpha ^ gamma) = 0."
+      },
+      {
+        "field_hash": {
+          "md": "09fcc47b0652",
+          "ts": "6c15e8108819",
+          "lean": "fe873d1e64ab",
+          "lean_statement": "3f6c249a555f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-r5-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T20:07:15.850Z",
+        "reviewed_sha": "e59cb8179b039918fcb362684e2265da39384ab3",
+        "evidence": "categorical-hodge-star-unique.lean:63-75 unique_of_nondegenerate: eps : X ->l Y ->l W with W any R-module, so hε is the .md's Omega^n-valued non-degeneracy (r2 fail resolved); g bilinear matches alpha^*=S(alpha) R-linear (def:categorical-hodge-star); h1,h2 = defining identity for all alpha,beta; conclusion star1=star2. Proof .md (difference, linearity in 2nd arg, non-degeneracy) is exactly the Lean. Compiles exit 0; axioms propext, Quot.sound. Note: module docstring lines 10-28 still describe the old CatHodgeInvolution refactor as open (stale prose, not the lean.ref)."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2518,6 +2552,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-15T21:54:54.814Z",
+  "updated_at": "2026-12-11T20:07:15.850Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

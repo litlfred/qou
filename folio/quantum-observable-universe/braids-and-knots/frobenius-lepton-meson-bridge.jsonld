@@ -29,7 +29,7 @@
     "entanglement",
     "hoefsmit"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.standard_restricts_to_both_leptons",
+  "leanRef": "qou:QOU.BraidsAndKnots.frobenius_lepton_meson_bridge",
   "text": "frobenius-lepton-meson-bridge.md",
   "leanSource": "frobenius-lepton-meson-bridge.lean",
   "provenance": "authored"

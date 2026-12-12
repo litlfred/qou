@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:figure-eight-reeb-rotation",
   title:
     "The figure-eight knot operator acts unitarily on $V_{(2,1)}$",
-  lean: { ref: "qou:QOU.BraidsAndKnots.figureEightOp_eigenvalue_unit_modulus" },
+  lean: { ref: "qou:QOU.BraidsAndKnots.figure_eight_reeb_rotation" },
   uses: [
     "prop:hoefsmit-binding-amplitude",
     "def:categorical-q-reeb-flow",
@@ -25,13 +25,15 @@ export default proposition({
   ],
   authorNotes: [
     {
-      kind: "caveat",
-      date: "2026-12-07",
+      kind: "note",
+      date: "2026-12-10",
       body:
         "The Lean module builds Hoefsmit's seminormal matrices for $\\sigma_1, \\sigma_2$ on $V_{(2,1)}$, " +
         "proves the braid and Hecke relations, $\\det M_{4_1} = 1$ and $\\mathrm{tr}\\,M_{4_1} = q^4 - 2q^2 + 1 - 2q^{-2} + q^{-4}$, " +
         "and concludes that every eigenvalue of $M_{4_1}$ has modulus $1$ on $\\varphi^{-1} < q < \\varphi$ " +
-        "(figureEightOp_eigenvalue_unit_modulus). The real non-unit eigenvalues outside the window are proved in the narrative only.",
+        "(figureEightOp_eigenvalue_unit_modulus). Since 2026-12-10 the lean.ref `figure_eight_reeb_rotation` bundles all three regimes of the statement: " +
+        "unit modulus inside the window, eigenvalue $1$ at $q \\in \\{\\varphi^{-1}, \\varphi\\}$ (figureEightOp_eigenvalue_endpoint), " +
+        "and real eigenvalues of modulus $\\neq 1$ for $q > \\varphi$ or $0 < q < \\varphi^{-1}$ (figureEightOp_eigenvalue_outside, via figureEightTrace_gt_two_outside).",
     },
     {
       kind: "note",

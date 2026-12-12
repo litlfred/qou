@@ -2,7 +2,7 @@ import Mathlib.Algebra.Star.Module
 import Mathlib.Algebra.Algebra.Subalgebra.Lattice
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.Real.Star
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 
@@ -189,11 +189,10 @@ theorem pair_E_le {j k : ℕ} (hnd : T.Nondeg j) (hjk : j ≤ k) (x : A) :
 
 /-- **`1/R = cos² θ`.** `N(E_j x)/N(E_k x) = ⟨E_j x, E_k x⟩² / (N(E_j x) N(E_k x))`. -/
 theorem cos_sq {j k : ℕ} (hnd : T.Nondeg j) (hjk : j ≤ k) (x : A)
-    (hj : T.N (T.E j x) ≠ 0) (hk : T.N (T.E k x) ≠ 0) :
+    (hj : T.N (T.E j x) ≠ 0) (_hk : T.N (T.E k x) ≠ 0) :
     T.N (T.E j x) / T.N (T.E k x)
       = T.P (T.E j x) (T.E k x) ^ 2 / (T.N (T.E j x) * T.N (T.E k x)) := by
-  rw [T.pair_E_le hnd hjk]
-  field_simp
+  rw [T.pair_E_le hnd hjk, pow_two, mul_div_mul_left _ _ hj]
 
 /-- `1/R_k = cos² θ_k` for the telescoping ratio. -/
 theorem inv_ratio_cos_sq (k : ℕ) (hnd : T.Nondeg k) (x : A)
@@ -210,7 +209,7 @@ theorem telescope (f : ℕ → ℝ) (m : ℕ) (hf : ∀ k ≤ m, f k ≠ 0) :
   | succ m ih =>
     rw [Finset.prod_range_succ, ih (fun k hk => hf k (by omega))]
     have := hf m (by omega)
-    field_simp
+    rw [div_mul_div_comm, mul_comm (f m), mul_div_mul_right _ _ this]
 
 /-- **Telescoping.** `∏_{k<n} R_k(x) = τ(x†x)/τ(x)²` when every `N(E_k x)` is nonzero. -/
 theorem telescope_prod (x : A) (hne : ∀ k ≤ n, T.N (T.E k x) ≠ 0) :
@@ -363,10 +362,12 @@ end MarkovTower
 /-- **`δ τ(e) = 1` at convention D.** With `e = q − σ`, `δ = [2] = q + q⁻¹` and
 `τ(σ) = z_D = q³/(q²+1)`: `[2] (q − z_D) = 1`. Same normalisation as `glue_sq`,
 `convD_tl_value` in `f3b_jones_gluing.lean`. -/
-theorem markov_norm_convD {R : Type*} [Field R] (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
-    (q + q⁻¹) * (q - q ^ 3 / (q ^ 2 + 1)) = 1 := by
-  field_simp
-  ring
+theorem markov_norm_convD {R : Type*} [CommRing R] (q : R) (hq : IsUnit q)
+    (h2 : IsUnit (q ^ 2 + 1)) :
+    (q + Ring.inverse q) * (q - q ^ 3 * Ring.inverse (q ^ 2 + 1)) = 1 := by
+  have e := Ring.mul_inverse_cancel _ hq
+  have e2 := Ring.mul_inverse_cancel _ h2
+  linear_combination (1 - q ^ 2 * Ring.inverse (q ^ 2 + 1)) * e - q ^ 2 * e2
 
 /-!
 ## What is discharged, and what stays a hypothesis

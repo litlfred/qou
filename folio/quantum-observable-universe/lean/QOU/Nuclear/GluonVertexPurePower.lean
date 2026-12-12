@@ -50,12 +50,13 @@ Because `det V = 1`, the traces `s_k = tr(Vᵏ)` obey the Chebyshev recursion
 ## Base ring
 
 The algebra (relations, trace, determinant, recursion) is over a generic
-`Field`. The sign statements need an order and use
-`[Field R] [LinearOrder R] [IsStrictOrderedRing R]` (AGENTS.md §7c). No
-numerical value of `q` appears.
+`CommRing`, with `q⁻¹` read as `Ring.inverse q` and `IsUnit q` in place of
+`q ≠ 0`; over a field these are the same statements. The sign statements need
+an order and use `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`
+(AGENTS.md §7c). No numerical value of `q` appears.
 -/
 import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -74,11 +75,13 @@ structure M2 (R : Type*) where
   d : R
 
 section Algebra
-variable [Field R]
+variable [CommRing R]
+
+local notation "ri" => Ring.inverse
 
 namespace M2
 
-omit [Field R] in
+omit [CommRing R] in
 @[ext] theorem ext' {X Y : M2 R} (h1 : X.a = Y.a) (h2 : X.b = Y.b)
     (h3 : X.c = Y.c) (h4 : X.d = Y.d) : X = Y := by
   cases X; cases Y; simp_all
@@ -123,45 +126,67 @@ end M2
 open M2
 
 /-- `σ₀` on the `(2,1)` block. -/
-def sigma0 (q : R) : M2 R := ⟨q, 1, 0, -q⁻¹⟩
+noncomputable def sigma0 (q : R) : M2 R := ⟨q, 1, 0, -ri q⟩
 
 /-- `σ₁` on the `(2,1)` block. -/
-def sigma1 (q : R) : M2 R := ⟨-q⁻¹, 0, 1, q⟩
+noncomputable def sigma1 (q : R) : M2 R := ⟨-ri q, 0, 1, q⟩
 
 /-- `σ₁⁻¹ = σ₁ - (q - q⁻¹)`, from the Hecke relation. -/
-def sigma1Inv (q : R) : M2 R := ⟨-q, 0, 1, q⁻¹⟩
+noncomputable def sigma1Inv (q : R) : M2 R := ⟨-q, 0, 1, ri q⟩
 
-theorem braid_relation {q : R} (hq : q ≠ 0) :
+theorem braid_relation {q : R} (hq : IsUnit q) :
     mul (mul (sigma0 q) (sigma1 q)) (sigma0 q) =
       mul (mul (sigma1 q) (sigma0 q)) (sigma1 q) := by
-  ext <;> simp only [mul, sigma0, sigma1] <;> field_simp <;> ring
+  have e := Ring.mul_inverse_cancel q hq
+  ext <;> simp only [mul, sigma0, sigma1]
+  · linear_combination (-q - Ring.inverse q) * e
+  · linear_combination (-1) * e
+  · linear_combination (1) * e
+  · linear_combination (q + Ring.inverse q) * e
 
-theorem hecke_sigma0 {q : R} (hq : q ≠ 0) :
-    mul (sigma0 q) (sigma0 q) = smulAdd (q - q⁻¹) (sigma0 q) 1 := by
-  ext <;> simp only [mul, smulAdd, sigma0] <;> field_simp <;> ring
+theorem hecke_sigma0 {q : R} (hq : IsUnit q) :
+    mul (sigma0 q) (sigma0 q) = smulAdd (q - ri q) (sigma0 q) 1 := by
+  have e := Ring.mul_inverse_cancel q hq
+  ext <;> simp only [mul, smulAdd, sigma0]
+  · linear_combination (1) * e
+  · ring
+  · ring
+  · linear_combination (1) * e
 
-theorem hecke_sigma1 {q : R} (hq : q ≠ 0) :
-    mul (sigma1 q) (sigma1 q) = smulAdd (q - q⁻¹) (sigma1 q) 1 := by
-  ext <;> simp only [mul, smulAdd, sigma1] <;> field_simp <;> ring
+theorem hecke_sigma1 {q : R} (hq : IsUnit q) :
+    mul (sigma1 q) (sigma1 q) = smulAdd (q - ri q) (sigma1 q) 1 := by
+  have e := Ring.mul_inverse_cancel q hq
+  ext <;> simp only [mul, smulAdd, sigma1]
+  · linear_combination (1) * e
+  · ring
+  · ring
+  · linear_combination (1) * e
 
-theorem sigma1_mul_inv {q : R} (hq : q ≠ 0) :
+theorem sigma1_mul_inv {q : R} (hq : IsUnit q) :
     mul (sigma1 q) (sigma1Inv q) = one := by
-  ext <;> simp only [mul, sigma1, sigma1Inv, one] <;> field_simp <;> ring
+  have e := Ring.mul_inverse_cancel q hq
+  ext <;> simp only [mul, sigma1, sigma1Inv, one]
+  · linear_combination (1) * e
+  · ring
+  · ring
+  · linear_combination (1) * e
 
 /-- The chiral vertex `V = σ₀σ₁⁻¹` on the `(2,1)` block. -/
-def V (q : R) : M2 R := mul (sigma0 q) (sigma1Inv q)
+noncomputable def V (q : R) : M2 R := mul (sigma0 q) (sigma1Inv q)
 
 /-- `t = -(q² - 1 + q⁻²)`, the `(2,1)` character of `V`. -/
-def t (q : R) : R := -(q ^ 2 - 1 + q⁻¹ ^ 2)
+noncomputable def t (q : R) : R := -(q ^ 2 - 1 + ri q ^ 2)
 
-theorem det_V {q : R} (hq : q ≠ 0) : det (V q) = 1 := by
-  simp only [V, mul, det, sigma0, sigma1Inv]; field_simp; ring
+theorem det_V {q : R} (hq : IsUnit q) : det (V q) = 1 := by
+  have e := Ring.mul_inverse_cancel q hq
+  simp only [V, mul, det, sigma0, sigma1Inv]
+  · linear_combination (q*Ring.inverse q + 1) * e
 
 theorem tr_V (q : R) : tr (V q) = t q := by
   simp only [V, mul, tr, sigma0, sigma1Inv, t]; ring
 
 /-- The `(2,1)` characters `s k = χ_(2,1)(Vᵏ)`. -/
-def s (q : R) (k : ℕ) : R := tr (pow (V q) k)
+noncomputable def s (q : R) (k : ℕ) : R := tr (pow (V q) k)
 
 theorem s_zero (q : R) : s q 0 = 2 := by
   simp only [s, pow, tr, one]; norm_num
@@ -171,44 +196,47 @@ theorem s_one (q : R) : s q 1 = t q := by
   show tr (mul one (V q)) = tr (V q)
   simp only [mul, one, tr]; ring
 
-theorem s_succ_succ {q : R} (hq : q ≠ 0) (k : ℕ) :
+theorem s_succ_succ {q : R} (hq : IsUnit q) (k : ℕ) :
     s q (k + 2) = t q * s q (k + 1) - s q k := by
   simp only [s]; rw [tr_pow_succ_succ, tr_V, det_V hq, one_mul]
 
-theorem s_two {q : R} (hq : q ≠ 0) : s q 2 = t q ^ 2 - 2 := by
+theorem s_two {q : R} (hq : IsUnit q) : s q 2 = t q ^ 2 - 2 := by
   rw [s_succ_succ hq 0, s_one, s_zero]; ring
 
-theorem s_three {q : R} (hq : q ≠ 0) : s q 3 = t q * (t q ^ 2 - 3) := by
+theorem s_three {q : R} (hq : IsUnit q) : s q 3 = t q * (t q ^ 2 - 3) := by
   rw [s_succ_succ hq 1, s_two hq, s_one]; ring
 
 /-- On the one-dimensional blocks `V` acts by `1`: on `(3)` the generators act by
 `q` and `σ₁⁻¹` by `q⁻¹`; on `(1³)` by `-q⁻¹` and `-q`. -/
-theorem V_trivial_blocks {q : R} (hq : q ≠ 0) :
-    q * q⁻¹ = 1 ∧ (-q⁻¹) * (-q) = 1 := by
-  constructor <;> field_simp
+theorem V_trivial_blocks {q : R} (hq : IsUnit q) :
+    q * ri q = 1 ∧ (-ri q) * (-q) = 1 := by
+  have e := Ring.mul_inverse_cancel q hq
+  exact ⟨e, by rw [neg_mul_neg, mul_comm]; exact e⟩
 
 end Algebra
 
 section Ordered
-variable [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+
+local notation "ri" => Ring.inverse
 
 /-- `t ≤ -1` for every nonzero `q`, because `q² + q⁻² ≥ 2`. -/
-theorem t_le_neg_one {q : R} (hq : q ≠ 0) : t q ≤ -1 := by
-  have h : 0 ≤ (q - q⁻¹) ^ 2 := sq_nonneg _
-  have hm : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+theorem t_le_neg_one {q : R} (hq : IsUnit q) : t q ≤ -1 := by
+  have h : 0 ≤ (q - ri q) ^ 2 := sq_nonneg _
+  have hm : q * ri q = 1 := Ring.mul_inverse_cancel q hq
   unfold t
   nlinarith [h, hm]
 
 /-- `V` itself is never admissible: its `(2,1)` character is negative. -/
-theorem s_one_neg {q : R} (hq : q ≠ 0) : s q 1 < 0 := by
+theorem s_one_neg {q : R} (hq : IsUnit q) : s q 1 < 0 := by
   rw [s_one]; linarith [t_le_neg_one hq]
 
 /-- In the regime `t² < 2`, `V²` is not admissible. -/
-theorem s_two_neg {q : R} (hq : q ≠ 0) (ht : t q ^ 2 < 2) : s q 2 < 0 := by
+theorem s_two_neg {q : R} (hq : IsUnit q) (ht : t q ^ 2 < 2) : s q 2 < 0 := by
   rw [s_two hq]; linarith
 
 /-- In the regime `t² < 2`, `V³` is admissible, strictly. -/
-theorem s_three_pos {q : R} (hq : q ≠ 0) (ht : t q ^ 2 < 2) : 0 < s q 3 := by
+theorem s_three_pos {q : R} (hq : IsUnit q) (ht : t q ^ 2 < 2) : 0 < s q 3 := by
   rw [s_three hq]
   have h1 : t q < 0 := by linarith [t_le_neg_one hq]
   have h2 : t q ^ 2 - 3 < 0 := by linarith
@@ -218,17 +246,17 @@ theorem s_three_pos {q : R} (hq : q ≠ 0) (ht : t q ^ 2 < 2) : 0 < s q 3 := by
 of the chiral vertex whose `(2,1)` character is non-negative. With the
 one-dimensional blocks acting by `1`, `V³` is the least positive power that is
 admissible under reading 3. -/
-theorem least_admissible_power {q : R} (hq : q ≠ 0) (ht : t q ^ 2 < 2) :
+theorem least_admissible_power {q : R} (hq : IsUnit q) (ht : t q ^ 2 < 2) :
     s q 1 < 0 ∧ s q 2 < 0 ∧ 0 < s q 3 :=
   ⟨s_one_neg hq, s_two_neg hq ht, s_three_pos hq ht⟩
 
 /-- The window is exact at both ends: `0 ≤ s₂ ↔ 2 ≤ t²`, and (since `t < 0`)
 `0 ≤ s₃ ↔ t² ≤ 3`. So the rule `k = 3` holds precisely while `t² < 2`, and
 `V³` stays admissible until `t² = 3`. -/
-theorem s_two_nonneg_iff {q : R} (hq : q ≠ 0) : 0 ≤ s q 2 ↔ 2 ≤ t q ^ 2 := by
+theorem s_two_nonneg_iff {q : R} (hq : IsUnit q) : 0 ≤ s q 2 ↔ 2 ≤ t q ^ 2 := by
   rw [s_two hq]; constructor <;> intro h <;> linarith
 
-theorem s_three_nonneg_iff {q : R} (hq : q ≠ 0) : 0 ≤ s q 3 ↔ t q ^ 2 ≤ 3 := by
+theorem s_three_nonneg_iff {q : R} (hq : IsUnit q) : 0 ≤ s q 3 ↔ t q ^ 2 ≤ 3 := by
   rw [s_three hq]
   have h1 : t q < 0 := by linarith [t_le_neg_one hq]
   constructor
@@ -242,7 +270,7 @@ theorem s_three_nonneg_iff {q : R} (hq : q ≠ 0) : 0 ≤ s q 3 ↔ t q ^ 2 ≤ 
 
 /-- At `q = 1` (the classical point) the regime holds: `t = -1`. -/
 theorem t_at_one : t (1 : R) = -1 := by
-  unfold t; norm_num
+  unfold t; norm_num [Ring.inverse_one]
 
 end Ordered
 

@@ -38,7 +38,7 @@
     "fibre-functor",
     "contact-geometry"
   ],
-  "leanRef": "qou:QOU.categorical_archimedean_bridge",
+  "leanRef": "qou:QOU.categorical_archimedean_bridge_square",
   "text": "categorical-archimedean-bridge.md",
   "leanSource": "categorical-archimedean-bridge.lean",
   "provenance": "authored"

@@ -30,7 +30,8 @@
     "simulator",
     "rotor"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidClosure.lcm_componentLengths",
+  "leanRef": "qou:QOU.BraidsAndKnots.BraidClosure.braid_closure_geometry",
   "text": "braid-closure-geometry.md",
+  "leanSource": "braid-closure-geometry.lean",
   "provenance": "authored"
 }

@@ -1,0 +1,94 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0690",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Aether antipode axiom $S \\circ S = \\mathrm{id}_A$ dropped; the Collins–Duncan two-coproduct split stays a remark",
+  "decides": "Aether antipode axiom $S \\circ S = \\mathrm{id}_A$ dropped; the Collins–Duncan two-coproduct split stays a remark",
+  "statement": "Aether antipode axiom $S \\circ S = \\mathrm{id}_A$ dropped; the Collins–Duncan two-coproduct split stays a remark.",
+  "topics": [
+    "lean",
+    "merge",
+    "decision-cards",
+    "accuracy",
+    "knots",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L805",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L805",
+      "quote": "What about dropping that axiom (after you do a full analysis of the downstream impact).. Instead of making that split, you leave it as a remark for now unless there's something that we actually benefit from it … Merge the drop"
+    },
+    {
+      "kind": "message",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMEFN156HGw4W1dhbNZ5KqYF"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM35yyVrF69JqdNhxCnrUi9b"
+    }
+  ],
+  "decidedAt": "2026-12-05",
+  "raisedAt": "2026-12-05",
+  "history": [
+    {
+      "at": "2026-12-05",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 805"
+    }
+  ],
+  "summary": "Aether antipode axiom $S \\circ S = \\mathrm{id}_A$ dropped; the Collins–Duncan two-coproduct split stays a remark",
+  "createdAt": "2026-12-05",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L805",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

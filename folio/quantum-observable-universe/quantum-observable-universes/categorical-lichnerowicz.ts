@@ -1,13 +1,16 @@
-import { proposition } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-export default proposition({
+export default remark({
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Merged into conj:categorical-lichnerowicz as its reduction (owner card 2026-12-11, \"Merge into the conjecture; reduction as remark (Recommended)\"). As a proposition its conclusion was the substitution of hypothesis 2 into hypothesis 1, so it carried no content of its own; it now records the reduction of the conjecture to the two identities." },
     { kind: "caveat", date: "2026-11-29", body: "(Resolved 2026-12-07: QOU.CategoricalLichnerowicz.categorical_lichnerowicz now takes the two identities as theorem hypotheses, matching the conditional statement, and proves both conclusions.) The Lean declaration qDirac rewrites with the Weitzenböck and Cartan--Clifford identities, which are fields of its input structure; the identity $\\Delta_\\nabla^q = \\mathfrak{D}_\\nabla^2 + \\tfrac14\\mathrm{Sc}_q$ and the vanishing of $\\mathrm{Sc}_q$ on the Bring background are not derived." },
     { kind: "caveat", date: "2026-12-07", body: "Owner ruling 2026-12-07 (issue #12793, Dolbeault--Dirac reading): the earlier claim that $\\mathrm{Sc}_q = 0$ on the Bring background is withdrawn for the hyperbolic metric ($R = -2$). The algebraic steps of the Dolbeault reading (block-diagonal square, Clifford relation, the Kähler identity in complex dimension one, integration by parts from a closed trace) are proved in Lean in QOU.Lichnerowicz.DolbeaultDirac; the Chern-connection and closed-trace inputs are hypotheses." },
   ],
-  label: "prop:categorical-lichnerowicz",
+  label: "rem:categorical-lichnerowicz-reduction",
+  renamedFrom: ["prop:categorical-lichnerowicz"],
+  interprets: "conj:categorical-lichnerowicz",
   title:
-    "Categorical Lichnerowicz identity from a $q$-Weitzenböck identity",
+    "Reduction of the categorical Lichnerowicz conjecture to a $q$-Weitzenböck identity",
   tags: [
     "lichnerowicz",
     "weitzenbock",
@@ -25,7 +28,7 @@ export default proposition({
     "def:categorical-instanton",
     "conj:categorical-reeb-exists",
     "ex:categorical-reeb-brings",
-    "prop:reeb-u1-chart-swap",
+    "conj:reeb-u1-chart-swap",
   ],
   cites: [
     "lichnerowicz1963",

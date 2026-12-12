@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-braid-prime-tests-interpretation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:braid-prime-tests-interpretation",
+  "kind": "remark",
+  "title": "Braid prime tests add no primality criterion",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-braid-prime-tests-are-frobenius-tests"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-braid-prime-tests-are-frobenius-tests",
+  "cites": [
+    "references/bailliewagstaff1980"
+  ],
+  "tags": [
+    "primality",
+    "frobenius-test",
+    "two-bridge-link"
+  ],
+  "text": "braid-prime-tests-interpretation-remark.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,109 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0235",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Cosmological direction of q: the Big Bang is q → ∞ and heat death is q → 1⁺, aligned to conformal cyclic cosmology",
+  "decides": "Adopt bang at q → ∞, heat death at q → 1 (aligned to CCC)?",
+  "statement": "Cosmological direction of q: the Big Bang is q → ∞ and heat death is q → 1⁺, aligned to conformal cyclic cosmology.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "beans",
+    "decision-cards",
+    "mass"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Adopt it, draft edits",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L440",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L440",
+      "quote": "or maybe q direction is backwards? commutativiy is future state = heat death? … align to aeon unless downstream impacts... maybe time direction defintion needs realginment... … time diretion = cauasal pressure.... how does that align to CCC needs? … Adopt it, draft edits"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#10182",
+      "url": "https://github.com/litlfred/qou/pull/10182"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-jocz"
+    }
+  ],
+  "decidedAt": "2026-11-28",
+  "raisedAt": "2026-11-28",
+  "history": [
+    {
+      "at": "2026-11-28",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 440"
+    }
+  ],
+  "summary": "Cosmological direction of q: the Big Bang is q → ∞ and heat death is q → 1⁺, aligned to conformal cyclic cosmology",
+  "createdAt": "2026-11-28",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L440",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "10182",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

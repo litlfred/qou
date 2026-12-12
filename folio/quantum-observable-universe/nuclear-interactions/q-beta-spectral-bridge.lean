@@ -1,4 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic
 
@@ -12,7 +13,7 @@ The free-neutron Q-value admits two equivalent presentations:
   (`prop:neutron-qvalue-symbolic`).
 * **Form B** — `Q_β^B = ln(V_pp / V_nn) · E_0 / z` in the transfer-
   matrix eigenfunction basis (`prop:beta-decay-transfer-matrix`),
-  where `z = 1/(√q + 1/√q)` is the Markov–Jones parameter.
+  where `z = q³/(q² + 1)` is the Markov–Jones parameter (convention D).
 
 This file proves the **polynomial part** of the spectral-bridge
 identity from `conj:q-beta-spectral-bridge`:
@@ -26,11 +27,20 @@ unconditionally via `ring`. The **analytic part** — the bound
 to Mathlib's `Real.log_one_add_lt` family.
 
 LaTeX label: `conj:q-beta-spectral-bridge`
+
+**Refuted as stated (2026-12-11, owner ruling).** The identities in
+`QOU.Interactions` below are about the retired first-column readout,
+under which `V_pp/V_nn = 1 + z h`. With the second-row readout of
+`prop:skein-polynomial-transfer-matrix`, `V_pp/V_nn = q⁴` and the ratio
+Form A / (Form B / z) tends to `1/4` as `q → 1`, while the conjectured
+ratio tends to `1`: see `QOU.Interactions.CorrectedReadout.bridge_refuted`.
+The `QOU.Interactions` identities stay true as algebra; they no longer
+describe Form B.
 -/
 
 namespace QOU.Interactions
 
-/-- The Markov–Jones parameter `z(q) = 1 / (√q + 1/√q)` controls
+/-- The Markov–Jones parameter `z(q) = q³/(q² + 1)` (convention D) controls
     the conversion between the NF-counit basis and the transfer-
     matrix eigenfunction basis. -/
 noncomputable def markovZ (q : ℝ) : ℝ := q ^ 3 / (q ^ 2 + 1)
@@ -43,7 +53,9 @@ noncomputable def deltaNetMagnitude (q : ℝ) : ℝ :=
   let h := heckeH q
   |h * (2 - h) / 2|
 
-/-- Form B's numerator (algebraic leading-order form):
+/-- RETIRED first-column Form B numerator `ln(1 + z h)` (see the module
+    note; the second-row readout gives `4 ln q`).
+    Form B's numerator (algebraic leading-order form):
     `ln(1 + z h)`. At single wrap this equals `ln(V_pp / V_nn)` to
     `O(h²)`. -/
 noncomputable def transferLogRatio (q : ℝ) : ℝ :=
@@ -271,6 +283,148 @@ theorem q_beta_spectral_bridge :
   · exact fun h z hzh => bridge_first_order_remainder h z hzh
 
 end QOU.Interactions
+
+
+/-! ## Second-row readout (2026-12-11): the bridge fails at leading order -/
+
+namespace QOU.Interactions.CorrectedReadout
+
+open Filter Topology
+
+/-- The one-crossing transfer matrix `T(d) = [[h + d, 1], [1, d]]` of the
+    crossing factor `σ + d` (`prop:skein-polynomial-transfer-matrix`). -/
+def crossingT {K : Type*} [CommRing K] (h d : K) : Matrix (Fin 2) (Fin 2) K :=
+  !![h + d, 1; 1, d]
+
+/-- Second-row readout `V̂ = z·M₂₁ + M₂₂` (`SkeinTransfer.chain_readout`). -/
+def readout {K : Type*} [CommRing K] (z : K) (M : Matrix (Fin 2) (Fin 2) K) : K :=
+  z * M 1 0 + M 1 1
+
+/-- One crossing: the traced volume is the Markov trace `z + d` of `σ + d`. -/
+theorem readout_crossingT {K : Type*} [CommRing K] (z h d : K) :
+    readout z (crossingT h d) = z + d := by
+  simp [readout, crossingT]
+
+/-- `V̂(nn) = z − h = 1/(q(q²+1))` at `z = q³/(q²+1)`, `h = q − q⁻¹`. -/
+theorem nn_volume {K : Type*} [Field K] (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
+    q ^ 3 / (q ^ 2 + 1) - (q - q⁻¹) = 1 / (q * (q ^ 2 + 1)) := by
+  field_simp
+  ring
+
+/-- `V̂(mix) = z − h/2` is the mean of `V̂(pp)` and `V̂(nn)`. -/
+theorem mix_volume_mean {K : Type*} [Field K] (z h : K) (h2 : (2 : K) ≠ 0) :
+    z - h / 2 = (z + (z - h)) / 2 := by
+  field_simp
+  ring
+
+/-- **Exact ratio.** `V̂(pp)/V̂(nn) = z/(z − h) = q⁴`. -/
+theorem pp_over_nn {K : Type*} [Field K] (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
+    (q ^ 3 / (q ^ 2 + 1)) / (q ^ 3 / (q ^ 2 + 1) - (q - q⁻¹)) = q ^ 4 := by
+  rw [nn_volume q hq h2]
+  field_simp
+
+/-- Form B's log-ratio is `4 log q`. -/
+theorem formB_log (q : ℝ) (hq : 0 < q) :
+    Real.log ((q ^ 3 / (q ^ 2 + 1)) / (q ^ 3 / (q ^ 2 + 1) - (q - q⁻¹)))
+      = 4 * Real.log q := by
+  rw [pp_over_nn q hq.ne' (by positivity), Real.log_pow]
+  norm_num
+
+/-- The bridge ratio `Form A / (Form B / z)` with the second-row readout. -/
+noncomputable def bridgeRatio (q : ℝ) : ℝ :=
+  let h := q - q⁻¹
+  let z := q ^ 3 / (q ^ 2 + 1)
+  (h * (2 - h) / 2) / (4 * Real.log q / z)
+
+/-- Closed form of the bridge ratio. -/
+theorem bridgeRatio_eq (q : ℝ) (hq : 0 < q) (hl : Real.log q ≠ 0) :
+    bridgeRatio q
+      = (q ^ 3 / (q ^ 2 + 1)) * (q - q⁻¹) * (2 - (q - q⁻¹)) / (8 * Real.log q) := by
+  have h2 : q ^ 2 + 1 ≠ 0 := by positivity
+  unfold bridgeRatio
+  field_simp
+  ring
+
+/-- `(q − q⁻¹)/log q → 2` as `q → 1`. -/
+theorem h_div_log_tendsto :
+    Tendsto (fun q : ℝ => (q - q⁻¹) / Real.log q) (𝓝[≠] 1) (𝓝 2) := by
+  have hd : HasDerivAt (fun q : ℝ => q - q⁻¹) 2 1 := by
+    have := (hasDerivAt_id' (1 : ℝ)).sub (hasDerivAt_inv (one_ne_zero (α := ℝ)))
+    convert this using 1
+    norm_num
+  have hl : HasDerivAt Real.log 1 1 := by
+    simpa using Real.hasDerivAt_log (one_ne_zero (α := ℝ))
+  have h1 := hasDerivAt_iff_tendsto_slope.mp hd
+  have h2 := hasDerivAt_iff_tendsto_slope.mp hl
+  have := h1.div h2 one_ne_zero
+  rw [div_one] at this
+  refine this.congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with q hq
+  have hq' : q - 1 ≠ 0 := sub_ne_zero.mpr hq
+  rw [Pi.div_apply, slope_def_field, slope_def_field]
+  simp only [inv_one, sub_self, Real.log_one, sub_zero]
+  field_simp
+
+/-- **Refutation at leading order.** With the second-row readout the bridge
+    ratio tends to `1/4` as `q → 1`; the conjectured ratio
+    `1 + (z − 1) h / 2` tends to `1`. -/
+theorem bridgeRatio_tendsto :
+    Tendsto bridgeRatio (𝓝[≠] 1) (𝓝 (1 / 4)) := by
+  have hz : Tendsto (fun q : ℝ => q ^ 3 / (q ^ 2 + 1)) (𝓝[≠] 1) (𝓝 (1 / 2)) := by
+    have : Continuous (fun q : ℝ => q ^ 3 / (q ^ 2 + 1)) :=
+      Continuous.div (by fun_prop) (by fun_prop) (fun x => by positivity)
+    have := (this.tendsto 1).mono_left (nhdsWithin_le_nhds (s := {1}ᶜ))
+    norm_num at this
+    exact this
+  have hh : Tendsto (fun q : ℝ => 2 - (q - q⁻¹)) (𝓝[≠] 1) (𝓝 2) := by
+    have : ContinuousAt (fun q : ℝ => 2 - (q - q⁻¹)) 1 := by
+      apply ContinuousAt.sub continuousAt_const
+      exact continuousAt_id.sub (continuousAt_inv₀ one_ne_zero)
+    have := this.tendsto.mono_left (nhdsWithin_le_nhds (s := {1}ᶜ))
+    norm_num at this
+    exact this
+  have hall := (hz.mul h_div_log_tendsto).mul hh
+  have hlim : Tendsto (fun q : ℝ => q ^ 3 / (q ^ 2 + 1) * ((q - q⁻¹) / Real.log q)
+      * (2 - (q - q⁻¹)) / 8) (𝓝[≠] 1) (𝓝 (1 / 4)) := by
+    have := hall.div_const 8
+    norm_num at this ⊢
+    exact this
+  refine hlim.congr' ?_
+  have hpos : ∀ᶠ q in 𝓝[≠] (1 : ℝ), 0 < q :=
+    (eventually_gt_nhds one_pos).filter_mono nhdsWithin_le_nhds
+  filter_upwards [hpos, self_mem_nhdsWithin] with q hq hq1
+  have hl : Real.log q ≠ 0 := by
+    intro h0
+    rcases Real.log_eq_zero.mp h0 with h | h | h
+    · exact (lt_irrefl _ (h ▸ hq))
+    · exact hq1 h
+    · linarith
+  rw [bridgeRatio_eq q hq hl]
+  field_simp
+
+/-- The conjectured ratio tends to `1`, so the two limits differ. -/
+theorem conjectured_ratio_tendsto :
+    Tendsto (fun q : ℝ => 1 + (q ^ 3 / (q ^ 2 + 1) - 1) * (q - q⁻¹) / 2)
+      (𝓝[≠] 1) (𝓝 1) := by
+  have : ContinuousAt (fun q : ℝ => 1 + (q ^ 3 / (q ^ 2 + 1) - 1) * (q - q⁻¹) / 2) 1 := by
+    have h1 : ContinuousAt (fun q : ℝ => q ^ 3 / (q ^ 2 + 1)) 1 :=
+      (Continuous.div (by fun_prop) (by fun_prop) (fun x => by positivity)).continuousAt
+    have h2 : ContinuousAt (fun q : ℝ => q - q⁻¹) 1 :=
+      continuousAt_id.sub (continuousAt_inv₀ one_ne_zero)
+    exact continuousAt_const.add (((h1.sub continuousAt_const).mul h2).div_const 2)
+  have := this.tendsto.mono_left (nhdsWithin_le_nhds (s := {1}ᶜ))
+  norm_num at this
+  exact this
+
+/-- **The bridge is refuted as stated:** the actual and conjectured ratios
+    have different limits at `q = 1`. -/
+theorem bridge_refuted :
+    Tendsto bridgeRatio (𝓝[≠] 1) (𝓝 (1 / 4)) ∧
+    Tendsto (fun q : ℝ => 1 + (q ^ 3 / (q ^ 2 + 1) - 1) * (q - q⁻¹) / 2)
+      (𝓝[≠] 1) (𝓝 1) ∧ (1 / 4 : ℝ) ≠ 1 :=
+  ⟨bridgeRatio_tendsto, conjectured_ratio_tendsto, by norm_num⟩
+
+end QOU.Interactions.CorrectedReadout
 
 
 /-! ## §3b-cond conditional-class hypothesis (audit-visibility stub) -/

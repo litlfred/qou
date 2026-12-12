@@ -1,12 +1,14 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:mi-sw-abelianisation",
+export default conjecture({
+  label: "conj:mi-sw-abelianisation",
+  tracking: ["qou-mgbh"],
   lean: { ref: "qou:QOU.BringsSurface.mi_sw_abelianisation",
     validation: "stub",
   },
   title: "Abelianisation of the MI integral on exceptional divisors under a Cartan hypothesis",
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Restated as a conjecture by the result-completeness drain (owner standing rule 2026-12-11, verbatim \"Yes, standing rule (Recommended)\", rule 1), tracked by qou-mgbh. The proof sketch reduces the claim to the commuting case of the multiplicative integral and a Killing-form norm identity, neither of which is proved; the Lean projects a class field equal to the conclusion." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration mi_sw_abelianisation proves the equality of the two sequences only by projecting the field abelianises of the hypothesis class MISWAbelianisation, so it assumes the conclusion; the abelianisation of the multiplicative integral on the exceptional divisor is not formalised." },
     {
       kind: "note",
@@ -95,7 +97,6 @@ export default proposition({
     "rem:weight-space-decomposition",
     "rem:color-tube-cubic",
   ],
-  proofs: ["prf:mi-sw-abelianisation"],
   rendered: [
     { mime: "image/svg+xml", url: "rendered/mi-sw-abelianisation-0.svg", blockIndex: 0, hash: "af7757ccd6f4" },
   ],

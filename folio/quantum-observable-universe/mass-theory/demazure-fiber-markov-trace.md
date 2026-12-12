@@ -10,6 +10,10 @@ $$
   \;}
 $$
 
-*For the longest element $w_0$, this saturates to the Jones-Markov coefficient $y_\lambda$. For $w < w_0$, it yields the structural resonance width: the $q$-weighted share of $V(\lambda)$ carried by the Demazure sub-crystal cut by $w$. At $q = 1$ this is the dimension ratio $\dim V_w(\lambda) / \dim V(\lambda)$.*
+*Assume $\ell(\lambda) \le n$ and $q > 0$. Then the denominator $D_{w_0}(\lambda)$ is non-zero, so the functional is defined at $w_0$, and at the longest element it saturates to the Jones–Markov coefficient:*
 
-This functional structurally bounds the LP/SDP costs. It maps heuristic cutoffs to explicit Bruhat-prefix Demazure sub-crystals.
+$$
+  T^{\mathrm{Dem}}(\lambda;\, w_0) \;=\; y_\lambda .
+$$
+
+*Its values at $w < w_0$, read as $q$-weighted shares of $V(\lambda)$, are described in [the Demazure-fiber share](#rem:demazure-fiber-share).*

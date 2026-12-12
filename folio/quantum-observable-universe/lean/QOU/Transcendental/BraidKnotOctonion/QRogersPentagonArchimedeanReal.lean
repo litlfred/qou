@@ -31,7 +31,11 @@ theorem rogersLogCorrection_eq_log_sub (u v : ℝ)
     rogersLogCorrection u v
       = (Real.log (1 - u) - Real.log (1 - u * v))
         * (Real.log (1 - v) - Real.log (1 - u * v)) :=
-  rogersLogCorrectionWith_eq_sub Real.log (fun _ _ ha hb => Real.log_div ha hb) u v hu hv huv
+  rogersLogCorrectionWith_eq_sub Real.log
+    (fun _ _ ha hb => by
+      rw [Ring.inverse_eq_inv', ← div_eq_mul_inv]
+      exact Real.log_div ha.ne_zero hb.ne_zero)
+    u v hu.isUnit hv.isUnit huv.isUnit
 
 /-- Vanishing of `rogersLogCorrection` at the degenerate vertex `u = v = 0`. -/
 theorem rogersLogCorrection_at_zero : rogersLogCorrection 0 0 = 0 :=

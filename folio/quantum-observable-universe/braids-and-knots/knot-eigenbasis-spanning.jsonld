@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-knot-eigenbasis-spanning",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:knot-eigenbasis-spanning",
+  "kind": "conjecture",
+  "title": "The tensor-tower summands span the physical state space",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-knot-eigenbasis-complete"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "schur-weyl",
+    "tensor-tower"
+  ],
+  "text": "knot-eigenbasis-spanning.md",
+  "provenance": "authored"
+}

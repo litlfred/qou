@@ -86,10 +86,12 @@ theorem qschur_trivial_inv_eq_fbor_normaliser (q : K) (hq : q ≠ 0) :
       (ySchur3 q)⁻¹ = (1 + 2 * q ^ 2 + 2 * q ^ 4 + q ^ 6) / q ^ 6 := by
   constructor
   · unfold ySchur3
-    field_simp
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · ring
   · unfold ySchur3 qFactThreeBalanced
-    field_simp
-    ring
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (-q⁻¹^3*(q^5*q⁻¹^2 + q^4*q⁻¹ + 2*q^3*q⁻¹^2 + q^3 + 2*q^2*q⁻¹ + 2*q*q⁻¹^2
+        + q + q⁻¹)) * (mul_inv_cancel₀ hq)
 
 /-- **Bar-conjugate duality of the extremal `q`-Schur Plancherel weights.**
 Under `q ↦ q⁻¹`, the trivial block `(3)` and sign block `(1,1,1)` swap, and their
@@ -98,10 +100,12 @@ theorem qschur_bar_conjugate_duality (q : K) (hq : q ≠ 0) :
     ySchur111 q = ySchur3 q⁻¹ ∧ (ySchur111 q)⁻¹ = q ^ 6 * (ySchur3 q)⁻¹ := by
   constructor
   · unfold ySchur111 ySchur3 qFactThreeBalanced
-    field_simp
-    ring
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · ring
   · unfold ySchur111 ySchur3
-    field_simp
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (-q^3*(qFactThreeBalanced q)*(q^2*q⁻¹^2 + q*q⁻¹
+        + 1)) * (mul_inv_cancel₀ hq)
 
 /-- Convention-D Wenzl/Markov weight for `λ = (3)` on `H₃(q)`:
 `y_{(3)}^Wenzl(q) = (q² + q⁻²) / (q + q⁻¹)²`. -/
@@ -120,15 +124,18 @@ theorem wenzl_weights_trace_normalised (q : K) (hq : q ≠ 0) (hq2 : q + q⁻¹ 
   have hq21 : q ^ 2 + 1 ≠ 0 := by
     intro h0
     apply hq2
-    field_simp
-    linear_combination h0
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (-q) * (mul_inv_cancel₀ hq) + (q⁻¹) * h0
   have hden : 1 + q ^ 2 * 2 + q ^ 4 ≠ 0 := by
     have hsq : 1 + q ^ 2 * 2 + q ^ 4 = (q ^ 2 + 1) ^ 2 := by ring
     rw [hsq]
     exact pow_ne_zero 2 hq21
   unfold yWenzl3 yWenzl21 yWenzl111
-  field_simp [hq21, hden]
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q^3*q⁻¹*(q + q⁻¹)⁻¹^2 - 2*q^2*q⁻¹^2*(q + q⁻¹)⁻¹^2 - q^2*(q
+      + q⁻¹)⁻¹^2 - q*q⁻¹^3*(q + q⁻¹)⁻¹^2 - 2*q*q⁻¹*(q + q⁻¹)⁻¹^2 + q*q⁻¹ - q⁻¹^2*(q
+      + q⁻¹)⁻¹^2 - 2*(q + q⁻¹)⁻¹^2 + 1) * (mul_inv_cancel₀ hq) + (q^2*q⁻¹^2*(q*(q + q⁻¹)⁻¹
+      + q⁻¹*(q + q⁻¹)⁻¹ + 1)) * (mul_inv_cancel₀ hq2)
 
 /-- **The inverse Wenzl weight of the standard `(2,1)` block is `[2]_q² = (q + q⁻¹)² = (q - q⁻¹)² + 4`.**
 This collapses the Wenzl standard-block option and the Temperley–Lieb `δ^{n-1}` option
@@ -138,10 +145,10 @@ theorem wenzl_standard_block_inv_eq_two_bracket_sq (q : K) (hq : q ≠ 0) :
       (yWenzl21 q)⁻¹ = (q - q⁻¹) ^ 2 + 4 := by
   constructor
   · unfold yWenzl21
-    field_simp
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
   · unfold yWenzl21
-    field_simp
-    ring
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (4) * (mul_inv_cancel₀ hq)
 
 /-- Phase-1c character `χ^{(2,1)}(β_Bor, q)` on the 3-strand Borromean braid. -/
 def chiBorromean21 (q : K) : K :=
@@ -158,11 +165,15 @@ theorem wenzl_reconstructs_borromean_trM (q : K) (hq : q ≠ 0) (_hq2 : q + q⁻
       trMBorromean q := by
   unfold yWenzl3 yWenzl21 yWenzl111 chiBorromean21 trMBorromean
   have hdenom : (q - q⁻¹) ^ 2 + 4 = (q + q⁻¹) ^ 2 := by
-    field_simp
-    ring
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (-4) * (mul_inv_cancel₀ hq)
   rw [hdenom]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-(q + q⁻¹)⁻¹^2*(q^11*q⁻¹^5 + q^10*q⁻¹^4 - 3*q^9*q⁻¹^5
+      + q^9*q⁻¹^3 - 3*q^8*q⁻¹^4 + q^8*q⁻¹^2 + 3*q^7*q⁻¹^5 - 3*q^7*q⁻¹^3 + q^7*q⁻¹
+      + 3*q^6*q⁻¹^4 - 3*q^6*q⁻¹^2 + q^6 - 4*q^5*q⁻¹^5 + 3*q^5*q⁻¹^3 - 3*q^5*q⁻¹ - 4*q^4*q⁻¹^4
+      + 3*q^4*q⁻¹^2 + 3*q^4 + 3*q^3*q⁻¹^5 - 4*q^3*q⁻¹^3 - 12*q^3*q⁻¹ + 3*q^2*q⁻¹^4
+      + 16*q^2*q⁻¹^2 - 3*q*q⁻¹^5 - 12*q*q⁻¹^3 - 2*q*q⁻¹ + 3*q⁻¹^4 - 4)) * (mul_inv_cancel₀ hq)
 
 /-- **Net bar-asymmetry across `m_μ · F_Bor`.**
 Since `ℏ_sym² := q - 2 + q⁻¹ = q · ℏ_q²` where `ℏ_q = (q - 1)/q`, combining `1/ℏ_q²`
@@ -174,11 +185,12 @@ theorem net_bar_asymmetry_mmu_fbor (q : K)
       (1 / ((q - 1) / q) ^ 2) * (qFactThreeBalanced q / q ^ 3) =
         qFactThreeBalanced q / (q ^ 2 * (q - 2 + q⁻¹)) := by
   have h1 : q - 2 + q⁻¹ = q * ((q - 1) / q) ^ 2 := by
-    field_simp
-    ring
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (-q^2*q⁻¹ + 2*q*q⁻¹ - q - q⁻¹ + 2) * (mul_inv_cancel₀ hq)
   refine ⟨h1, ?_⟩
   rw [h1]
-  field_simp [hq1]
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · ring
 
 /-! ### 2. Bean `qou-r0dn`: Per-Knot Hyperbolic Volume Scaling -/
 
@@ -195,8 +207,18 @@ theorem perKnotMass_ratio_and_rel_err (me V_sub V_true hbar_q trM : K)
         perKnotMass me V_true hbar_q trM = (V_sub - V_true) / V_true := by
   unfold perKnotMass
   constructor
-  · field_simp
-  · field_simp
+  · try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (V_sub*V_true⁻¹) * (mul_inv_cancel₀ hme)
+        + (-me*V_sub*me⁻¹*V_true⁻¹*(hbar_q^2*trM*hbar_q⁻¹^2*trM⁻¹ - 1)) * (mul_inv_cancel₀ hV)
+        + (me*V_true*V_sub*me⁻¹*V_true⁻¹^2*(hbar_q*hbar_q⁻¹ + 1)) * (mul_inv_cancel₀ hh)
+        + (me*V_true*hbar_q^2*V_sub*me⁻¹*V_true⁻¹^2*hbar_q⁻¹^2) * (mul_inv_cancel₀ htr)
+  · try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (-V_true⁻¹*(V_true - V_sub)) * (mul_inv_cancel₀ hme)
+        + (me*me⁻¹*V_true⁻¹*(V_true - V_sub)*(hbar_q^2*trM*hbar_q⁻¹^2*trM⁻¹
+        - 1)) * (mul_inv_cancel₀ hV)
+        + (-me*V_true*me⁻¹*V_true⁻¹^2*(V_true - V_sub)*(hbar_q*hbar_q⁻¹
+        + 1)) * (mul_inv_cancel₀ hh)
+        + (-me*V_true*hbar_q^2*me⁻¹*V_true⁻¹^2*hbar_q⁻¹^2*(V_true - V_sub)) * (mul_inv_cancel₀ htr)
 
 /-! ### 3. Bean `qou-hgm6`: Berezinian Cross-Term & `ρ_binding` Constancy -/
 
@@ -212,12 +234,14 @@ theorem berezinianEvenLift_fit_and_residual (A B C D rStar : K)
       berezinianEvenLift A B C D - rStar = (A * (1 - rStar) - B * D⁻¹ * C) / A := by
   unfold berezinianEvenLift
   refine ⟨?_, ?_, ?_⟩
-  · field_simp
-    ring
-  · field_simp
-    ring
-  · field_simp
-    ring
+  · try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (1) * (mul_inv_cancel₀ hA)
+  · try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (A*C*D*A⁻¹*C⁻¹*D⁻¹ - A*A⁻¹ + rStar) * (mul_inv_cancel₀ hA)
+        + (-A*A⁻¹*(A*A⁻¹ - rStar)) * (mul_inv_cancel₀ hC)
+        + (-A*C*A⁻¹*C⁻¹*(A*A⁻¹ - rStar)) * (mul_inv_cancel₀ hD)
+  · try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (rStar) * (mul_inv_cancel₀ hA)
 
 /-- **Scale-free `ρ_binding` constancy across mirror pairs.**
 If `B_T = α_M · t_T` and `B_He3 = α_M · t_He3` share a single universal calibration `α_M`,
@@ -225,8 +249,9 @@ then their scale-free ratios `B / |tr_M|` agree identically. -/
 theorem rho_binding_mirror_mismatch_zero_of_universal (alphaM tT tHe3 : K)
     (htT : tT ≠ 0) (htHe3 : tHe3 ≠ 0) :
     (alphaM * tT) / tT - (alphaM * tHe3) / tHe3 = 0 := by
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (alphaM*(tT*tHe3*tT⁻¹*tHe3⁻¹ - tT*tT⁻¹
+      + tHe3*tHe3⁻¹)) * (mul_inv_cancel₀ htT) + (-tT^2*alphaM*tT⁻¹^2) * (mul_inv_cancel₀ htHe3)
 
 /-- **Dimensionless mass ratios cancel the `m_e` scale factor identically (`qou-zufe`).** -/
 theorem dimensionless_mass_ratio_cancels_me (me R1 R2 : K) (hme : me ≠ 0) :
@@ -283,17 +308,17 @@ theorem linkingWeightFamilyA_properties (q : ℝ) (hq : 0 < q) (hsq : 0 < (q - 1
   have hq_ne : q ≠ 0 := ne_of_gt hq
   refine ⟨?_, ?_, ?_, by norm_num, ?_⟩
   · unfold linkingWeightFamilyA
-    field_simp
-    ring
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · ring
   · unfold linkingWeightFamilyA
     norm_num
   · unfold linkingWeightFamilyA
-    field_simp
-    ring
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (-3*4⁻¹*(q - 2)) * (mul_inv_cancel₀ hq_ne)
   · have hdiff : linkingWeightFamilyA q - 5 / 2 = 3 * (q - 1) ^ 2 / (4 * q) := by
       unfold linkingWeightFamilyA
-      field_simp
-      ring
+      try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+      · linear_combination (-3*4⁻¹*(q - 2)) * (mul_inv_cancel₀ hq_ne)
     have hpos : 0 < 3 * (q - 1) ^ 2 / (4 * q) := by positivity
     linarith
 

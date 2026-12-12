@@ -1280,6 +1280,40 @@
         "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
         "severity": "major",
         "evidence": "Gap: lean.ref CategoricalProton.exists is Nonempty of a two-real structure witnessed by zeros; it carries no H3(q) element. Needs the structure to carry its Hecke word; not added."
+      },
+      {
+        "field_hash": {
+          "md": "01a29edc6859",
+          "ts": "04615522c032",
+          "lean": "6b847a8436d3",
+          "lean_statement": "5ba0c5c7c176"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rv-vol4b-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:36:56.190Z",
+        "reviewed_sha": "41cc9b43670112ba20fd98288a4c64cacb690640",
+        "evidence": "categorical-proton-exists.lean:53 exists_in_hecke: exists v : Coord R such that in every R-algebra with s1,s2 Hecke (h = q - q^-1) and braid relation, s2(s2-h) = (s2-h)s2 = 1 and eval v = (s1(s2-h))^3. Statement 'Precisely: ...' says exactly this; LP/Frobenius stability explicitly not claimed. Proof .md explains invertibility and the left-multiplication reduction. Compiled with a scratch olean of QOU.MassTheory.BorromeanNormalForm (missing from the restored cache); axioms propext, Quot.sound. Nit for author: proof .md 'The strand weights (\\mathfrak{u}, \\mathfrak{u}, \\mathfrak{d})' is outside math mode; the 'Archimedean specialisation' paragraph says 'What follows' but nothing follows."
+      },
+      {
+        "field_hash": {
+          "md": "01a29edc6859",
+          "ts": "04615522c032",
+          "lean": "6b847a8436d3",
+          "lean_statement": "5ba0c5c7c176"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rr-vol4b-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T16:26:52.261Z",
+        "reviewed_sha": "bab89a6701476f1c2df5e7379eae61d03b76262e",
+        "evidence": "Round 2: only change is math-mode fix of the strand-weight tuple in -proof.md:3. Lean exists_in_hecke recompiled (scratch BorromeanNormalForm olean): exists v, for every Hecke algebra s2 invertible with inverse s2-h and eval v = (s1(s2-h))^3; axioms propext, Quot.sound. Matches statement."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2516,6 +2550,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T18:40:36.019Z",
+  "updated_at": "2026-12-11T16:26:52.261Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

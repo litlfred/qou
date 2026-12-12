@@ -5,14 +5,14 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/leitner2005-formal-groups/blocks/prop-cohomologous",
+  "@id": "papers/leitner2005-formal-groups/blocks/conj-cohomologous",
   "@type": [
-    "folio-assistant-sci:Proposition",
+    "folio-assistant-sci:Conjecture",
     "doco:Section"
   ],
-  "label": "prop:cohomologous",
-  "kind": "proposition",
-  "title": "Proposition 2.2.5",
+  "label": "conj:cohomologous",
+  "kind": "conjecture",
+  "title": "Conjecture 2.2.5",
   "uses": [
     "papers/leitner2005-formal-groups/blocks/lem-skewed-cohomologous",
     "papers/leitner2005-formal-groups/blocks/def-deformation"

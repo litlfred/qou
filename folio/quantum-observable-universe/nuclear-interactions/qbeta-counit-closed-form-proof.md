@@ -1,6 +1,6 @@
 The closed form is the product of two rational functions of $q$: the coordinate sum of the difference element $\Delta$, and the energy scale $\mathfrak{E}_0$. We compute $\Delta$ from the typed crossings, sum its coordinates, and multiply.
 
-**The difference element.** With $h = q - q^{-1}$, the [typed crossing operators](#def:typed-crossing-operator) of the proton $[u,u,d]$ and neutron $[u,d,d]$ give $\mathrm{NF}(p) = \sigma_0(\sigma_1 - \tfrac h2) = \sigma_0\sigma_1 - \tfrac h2\sigma_0$ and $\mathrm{NF}(n) = (\sigma_0 - \tfrac h2)(\sigma_1 - h) = \sigma_0\sigma_1 - h\sigma_0 - \tfrac h2\sigma_1 + \tfrac{h^2}{2}\mathbf{1}$. The shared term $\sigma_0\sigma_1$ cancels in the difference, leaving
+**The difference element.** With $h = q - q^{-1}$, the [typed crossing operators](#def:typed-crossing-operator) of the proton $[u,u,d]$ and neutron $[u,d,d]$ give $\mathrm{NF}(p) = \sigma_0(\sigma_1 - \tfrac h2) = \sigma_0\sigma_1 - \tfrac h2\sigma_0$ and $\mathrm{NF}(n) = (\sigma_0 - \tfrac h2)(\sigma_1 - h) = \sigma_0\sigma_1 - h\sigma_0 - \tfrac h2\sigma_1 + \tfrac{h^2}{2}\mathbf{1}$. Expanding these products uses only distributivity: every word that appears ($1$, $\sigma_0$, $\sigma_1$, $\sigma_0\sigma_1$) is already a normal-form basis word, so no Hecke relation is applied and the coordinates are read off directly. The shared term $\sigma_0\sigma_1$ cancels in the difference, leaving
 
 $$
   \Delta = \tfrac{h^2}{2}\,\mathbf{1} - \tfrac h2\,\sigma_0 - \tfrac h2\,\sigma_1 .

@@ -14,7 +14,11 @@
   "kind": "proposition",
   "title": "Cyclotomic expansion of the cleared mass trace",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-gb-residue-spectral-sum"
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
+    "papers/quantum-observable-universe/blocks/def-habiro-ring"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-full-pole-structure-mass-trace"
   ],
   "cites": [
     "references/habiro2004cyclotomic",
@@ -28,7 +32,7 @@
     "root-of-unity",
     "mass"
   ],
-  "leanRef": "qou:QOU.BraidKnot.HabiroCompletion",
+  "leanRef": "qou:QOU.MassTheory.MarkovTracePoleStructure.full_pole_structure_mass_trace",
   "text": "full-pole-structure-mass-trace.md",
   "leanSource": "full-pole-structure-mass-trace.lean",
   "provenance": "authored"
