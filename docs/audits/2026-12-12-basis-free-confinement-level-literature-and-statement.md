@@ -377,7 +377,7 @@ Statuses: proved / Conditional / negative / open. Threads are named by title; id
 | 14 | Tor / Quillen at n=5 | mine | partial (N3, N4 done) | `probe/tor.py`, f2dfbb8ca | run n=5 |
 | 15 | QU/A and symmetric operads | mine | negative for the obstruction (braided, not symmetric) | audit §12.3 | none |
 | 16 | Reeb pressure remarks | fluid thread (PR 13851) | open | `ReebPressureBraided` (sibling PR) | cross-link after PR 13851 merges |
-| 18 | J^ℓ vs unipotent (I-adic / (q−1)-adic) | mine | negative as posed (§15.1); well-posed variants open | none | run (a) at n=3,4 against the GS-order probe |
+| 18 | J^ℓ vs unipotent (I-adic) | mine | negative: a_k = 1,3,3,3.. (n=3), 1,6,12,12.. (n=4), not the length series (§15.2) | `probes/hecke_gs_orders/iadic.py` | dual-cone test (rows 1, 9) |
 | 17 | Scorecard / SM rows | SM and scorecard threads | open | none | consume #2, #3, #6 |
 
 ### 15.1 Result: J^ℓ versus I^ℓ (n = 3, 4) is ill-posed at generic q (2026-12-12; scope (a))
@@ -393,3 +393,23 @@ What is well posed instead (not run): (a) the `(q−1)`-adic filtration of the l
 localised at `q = 1`, which is the jet order of §12.1 and is basis-free; compared with the NF-length
 filtration of each GS order, at `n = 3, 4`; (b) the I-adic filtration of `ℚ[P_n]` itself (before the Hecke
 quotient), whose associated graded is the Drinfeld–Kohno algebra. Status: open, not tested; tracker row 18.
+
+### 15.2 Results of the two well-posed variants (2026-12-12; scope (a); nothing wired)
+
+**(a) (q−1)-adic filtration of the lattice.** Not a filtration worth comparing: it is scaling by `(q−1)^k`.
+Replaced by the measurable quantity below (preregistered before running, `PREREG.md` addendum 3).
+
+**(a′) I-adic image in `H_n(e^ħ)`, measured** (`computations/probes/hecke_gs_orders/iadic.py`, exact mod
+32003, regular representation): `a_k` = rank of the `ħ^k`-coefficients of length-`k` products of
+`(A_ij − 1)`. n=3: `1,3,3,3,3,3,3` (k ≤ 6). n=4: `1,6,12,12,12,12` (k ≤ 5). The Coxeter-length series are
+`1,2,2,1` and `1,3,5,6,5,3,1`. **No match**: the I-adic graded image stabilises and does not terminate with
+length. So the unipotent (I-adic) filtration is not the NF-length filtration of any GS order, in this measure.
+Caveats in `RESULTS.md`.
+
+**(b) I-adic filtration of `ℚ[P_n]` itself.** *From memory, not computed here:* Quillen/Kohno give
+`gr ℚ[P_n] = U(t_n)`, the universal enveloping algebra of the Drinfeld–Kohno Lie algebra. For n=3,
+`P_3 ≅ F_2 × ℤ`, so the graded dimensions are the coefficients of `1/((1−x)(1−2x))`: `1,3,7,15,…`. The
+image in `H_3` (rank 3 from degree 1 on) is a quotient of that; the Hecke relation kills most of it.
+Consequence for the lead: the unipotent filtration is real on the braid side (it is the jet order) and
+dies in the Hecke quotient; a basis-free definition of the confinement level would have to be built on the
+dual cone (§1-§3), not on `I^ℓ`. Status: negative for `J^ℓ = I^ℓ`; open for a direct dual-cone test.

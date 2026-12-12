@@ -19,3 +19,18 @@ Tor^{N_n}_{i}(k,k), N_n = nilCoxeter algebra = word-length gr of H_n(q), exact m
 - N_3: Tor_1=2, Tor_2=3, Tor_3=4, Tor_4=5 (bidegrees (1,1):2, (2,2):2, (2,3):1, (3,3):2, (3,4):2, (4,4):2, (4,5):2, (4,6):1). Anick chain counts (deg<=9) in both orders: 2,3,5,9.
 - N_4 (internal degree <=8): Tor_1=3, Tor_2=6, Tor_3=10 (the 3 generators, and 6 = 3 squares + 2 braid + 1 commutation relation). Anick counts per order, chains 1,2,3: orders with 7 leading monomials: 3,7,18; with 8: 3,8,24..26.
 Reading: Q1 confirmed (Anick >= Tor, every order). Q3 confirmed (Tor is order independent, Anick counts are not). Q2 fails in the interesting way: for N_4 NO order reaches Tor_2=6 (minimum is 7), so the minimum over these orders of the Anick count is not the Tor degree. Gap is already at the 2-chains: one superfluous leading monomial in every order. Caveats: my Anick chain enumerator is my own implementation of the standard definition, not cross-checked (3-chain counts especially); internal degree capped at 8; n=5 not run; gr A is not H_n(q) (at generic q, Tor_{>0}(H_n)=0). So the faithful statement is: Tor of the filtered-graded object is an order-free invariant and is the candidate "level"; Gröbner leading monomials only bound it.
+
+## Addendum 3 result (iadic.py; exact mod 32003; run after the prereg addendum was committed)
+
+a_k = rank of the ħ^k-coefficients of all length-k products of (A_ij − 1) in the regular representation
+of H_n(e^ħ):
+
+* n = 3 (k ≤ 6): 1, 3, 3, 3, 3, 3, 3
+* n = 4 (k ≤ 5): 1, 6, 12, 12, 12, 12
+
+Neither equals the Coxeter-length series (1,2,2,1 / 1,3,5,6,5,3,1). The I-adic graded image stabilises at
+a constant (3, then 12): it is the (t_ij)-algebra acting on the regular representation, it does not
+terminate with length, and it has the wrong shape for a length filtration. Negative as a match
+(scope (a): the I-adic image, as measured here, is not the NF-length filtration of any GS order).
+Caveats: left-multiplication regular representation only; a_k counts length-k products, not the full
+ħ-valuation filtration of the image algebra; rank mod p; K ≤ 6 (n = 3), 5 (n = 4).
