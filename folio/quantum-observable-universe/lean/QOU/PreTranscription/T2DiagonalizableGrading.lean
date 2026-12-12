@@ -1,6 +1,6 @@
 import Mathlib.Algebra.Group.Units.Hom
 import Mathlib.Algebra.Group.Hom.Basic
-import Mathlib.Algebra.Ring.Hom.Basic
+import Mathlib.Algebra.Ring.Hom.Defs
 import Mathlib.Algebra.Group.Basic
 
 /-!
@@ -103,7 +103,28 @@ theorem twist_torsor {M : L → L → Rˣ} {θ θ' : L → Rˣ} (h : IsTwist M �
     (∀ x, θ' x = θ x * ratio h h' x) ∧ (∀ g : GradingPoint L R, IsTwist M (fun x => θ x * g x)) := by
   refine ⟨fun x => ?_, fun g => mulGrading h g⟩
   show θ' x = θ x * (θ' x * (θ x)⁻¹)
-  simp only [mul_comm, mul_left_comm, mul_inv_cancel_left]
+  rw [mul_comm (θ' x) ((θ x)⁻¹), mul_inv_cancel_left]
+
+
+/-- Monodromy of a twist `θ` on the pair `(x, y)`: `θ(xy) / (θ x · θ y)`. -/
+def mono (θ : L → Rˣ) (x y : L) : Rˣ := θ (x * y) * (θ x * θ y)⁻¹
+
+/-- A twist for `M` has monodromy `M`. -/
+theorem mono_eq {M : L → L → Rˣ} {θ : L → Rˣ} (h : IsTwist M θ) (x y : L) : mono θ x y = M x y := by
+  unfold mono
+  rw [h x y]
+  simp only [mul_assoc, mul_comm, mul_left_comm, mul_inv_cancel_left]
+  simp
+
+/-- **Stabiliser.**  Gradings fix the monodromy: `mono (θ · g) = mono θ`.  So the double braiding
+(a function of the monodromy) is invariant under the diagonalizable grading group, and the grading
+only moves the twist's point in its torsor. -/
+theorem mono_mulGrading (θ : L → Rˣ) (g : GradingPoint L R) (x y : L) :
+    mono (fun z => θ z * g z) x y = mono θ x y := by
+  unfold mono
+  simp only [map_mul]
+  simp only [mul_inv_rev, mul_assoc, mul_comm, mul_left_comm, mul_inv_cancel_left]
+  simp
 
 end Twists
 

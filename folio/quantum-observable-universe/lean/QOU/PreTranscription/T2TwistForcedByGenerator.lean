@@ -1,5 +1,5 @@
 import Mathlib.Algebra.Group.Units.Basic
-import Mathlib.Algebra.GroupPower.Basic
+import Mathlib.Algebra.Ring.Defs
 import Mathlib.Tactic.Ring
 
 /-!
@@ -32,13 +32,13 @@ def IsTwistN (θ : ℕ → Rˣ) : Prop := ∀ a b, θ (a + b) = θ a * θ b * u 
 theorem theta_isTwist : IsTwistN u (fun a => u ^ (a * (a + 2))) := by
   intro a b
   rw [← pow_add, ← pow_add]
-  congr 1
+  refine congrArg (u ^ ·) ?_
   ring
 
 /-- A twist is trivial on the unit label. -/
 theorem twist_zero {θ : ℕ → Rˣ} (h : IsTwistN u θ) : θ 0 = 1 := by
   have h0 := h 0 0
-  simp only [add_zero, mul_zero, zero_mul, pow_zero, mul_one] at h0
+  simp only [add_zero, mul_zero, pow_zero, mul_one] at h0
   have : θ 0 * θ 0 = θ 0 * 1 := by rw [mul_one]; exact h0.symm
   exact mul_left_cancel this
 
@@ -49,7 +49,7 @@ theorem theta_forced {θ : ℕ → Rˣ} (h : IsTwistN u θ) (h1 : θ 1 = u ^ 3) 
   | zero => simpa using twist_zero u h
   | succ n ih =>
     rw [h n 1, ih, h1, ← pow_add, ← pow_add]
-    congr 1
+    refine congrArg (u ^ ·) ?_
     ring
 
 /-- Twice the content of the one-row diagram `(a)`. -/
