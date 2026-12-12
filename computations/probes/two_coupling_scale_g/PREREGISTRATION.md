@@ -35,3 +35,4 @@ Addendum 1 outcome: spreads f=1 2.648, A^-1/3 1.708, A^-2/3 1.699, A^-1 2.760, A
 ## Addendum 2 (committed before its run): normalisations read off the proved identity
 The pair-sum carries 3n^2+12n = 3n(n+4). Shape-only spread of g_needed/f(A), same four bands as Addendum 1, laws fixed now (no shifts chosen by data): 1/(A+4), 1/(A(A+4)), 1/sqrt(A(A+4)), 1/(A-1).
 Prediction: none reaches 1.3 (A^-1 gave 2.76 and the shifts are at most 14 percent at A=28); this closes the 'all-pairs normalisation' family. Positive would be shape only.
+Addendum 2 outcome: spreads 1/(A+4) 2.495, 1/(A(A+4)) 17.20, 1/sqrt(A(A+4)) 2.624, 1/(A-1) 2.838. Prediction held; all-pairs normalisation family closed.
