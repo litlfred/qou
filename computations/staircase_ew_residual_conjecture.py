@@ -41,6 +41,7 @@ import math
 import os
 from pathlib import Path
 
+import mpmath as mp
 import numpy as np
 import sympy as sp
 
@@ -48,14 +49,17 @@ COMP_DIR = Path(__file__).parent
 sys.path.insert(0, str(COMP_DIR))
 
 from witness_base import WitnessBuilder
-from q_parameter import Q_50_DIGIT_STR, Q
+from q_parameter import Q_50_DIGIT_STR
+from _precision import fmt
 from hecke_character_symbolic import _hoefsmit_build
 from hecke_characters import standard_young_tableaux
 from staircase_ew_predictions import beta_ew_word
 
 
-Q0 = float(Q)
-COT_W_CODATA = 1.8230678710355424   # for ρ_3 sanity reference
+mp.mp.dps = max(int(mp.mp.dps), 60)
+Q0 = mp.mpf(Q_50_DIGIT_STR)
+# for the ρ_3 sanity reference (a comparison value, not a derived input)
+COT_W_CODATA = mp.mpf('1.8230678710355424')
 
 
 def staircase(k: int) -> tuple[int, ...]:
@@ -67,22 +71,22 @@ def hook_corner(k: int) -> int:
     return 2 * k - 1
 
 
-def best_ratio_match(eigs: np.ndarray, target: float,
-                     min_eig: float = 1e-9) -> tuple[float, float, int, int]:
+def best_ratio_match(eigs, target, min_eig=mp.mpf(10) ** -9):
     """Find the pair (i, j) such that |log(e_i/e_j) - log(target)| is min.
 
-    Returns (best_ratio, log_distance, i, j).
+    eigs: sequence of mpf / mpc eigenvalues (carried in mpmath end to end).
+    Returns (best_ratio, log_distance, i, j), all mpf.
     """
-    pos = [(i, e.real) for i, e in enumerate(eigs)
-           if e.real > min_eig and abs(e.imag) < 1e-6]
-    log_target = np.log(target)
+    pos = [(i, mp.re(e)) for i, e in enumerate(eigs)
+           if mp.re(e) > min_eig and abs(mp.im(e)) < mp.mpf(10) ** -6]
+    log_target = mp.log(target)
     best = None
     for i, ei in pos:
         for j, ej in pos:
             if i == j:
                 continue
             r = ei / ej
-            d = abs(np.log(r) - log_target)
+            d = abs(mp.log(r) - log_target)
             if best is None or d < best[1]:
                 best = (r, d, i, j)
     return best  # type: ignore[return-value]
@@ -224,11 +228,11 @@ def main() -> int:
             "the prediction, and ρ_5 (dim 292,864) exactly by block split."
         )
         .set_content_block("conj:weinberg-angle-categorical")
-        .add_parameter("q_0", Q0)
+        .add_parameter("q_0", fmt(Q0))
     )
 
     print(f"Staircase EW-residual conjecture test")
-    print(f"q_0 ≈ {Q0:.10f}\n")
+    print(f"q_0 ≈ {mp.nstr(Q0, 12)}\n")
     print(f"{'k':>3}  {'shape':<18}  {'n':>3}  {'h_c':>4}  "
           f"{'q^(1/h_c)':>12}")
     print("-" * 60)
@@ -238,14 +242,14 @@ def main() -> int:
         rho = staircase(k)
         n = sum(rho)
         h_c = hook_corner(k)
-        s_k = Q0 ** (1.0 / h_c)
+        s_k = Q0 ** (mp.mpf(1) / h_c)
         predictions[k] = (rho, n, h_c, s_k)
-        print(f"{k:>3}  {str(rho):<18}  {n:>3}  {h_c:>4}  {s_k:>12.10f}")
+        print(f"{k:>3}  {str(rho):<18}  {n:>3}  {h_c:>4}  {mp.nstr(s_k, 11):>12}")
 
     wb.add_data("predictions",
                 {f"k_{k}": {"shape": list(rho), "n": n,
                             "h_corner": h_c,
-                            "q_pow_inv_hc": float(s_k)}
+                            "q_pow_inv_hc": fmt(s_k)}
                  for k, (rho, n, h_c, s_k) in predictions.items()})
 
     # ── Build q_0 once as sympy Float ──────────────────────────────
@@ -255,11 +259,12 @@ def main() -> int:
     # Empirical test for k = 2, 3, 4
     # ════════════════════════════════════════════════════════════════
     results = {}
+    res_mp = {}   # unserialised mpf values for the assertions
     for k in [2, 3, 4]:
         rho, n, h_c, s_k = predictions[k]
         print(f"\n{'='*64}")
         print(f"k = {k}: ρ_{k} = {rho}, n = {n}, h_corner = {h_c}")
-        print(f"  Predicted residual scale: q^(1/{h_c}) = {s_k:.10f}")
+        print(f"  Predicted residual scale: q^(1/{h_c}) = {mp.nstr(s_k, 11)}")
         print('='*64)
 
         # Build β_EW word
@@ -288,21 +293,20 @@ def main() -> int:
         if k in (2, 3):
             from close_321_weinberg_gap import exact_spectrum
             _roots, _cp = exact_spectrum(rho, word, sp.Rational(Q_50_DIGIT_STR))
-            eigvals = np.array([complex(r) for r in _roots], dtype=np.complex128)
+            eigvals = [mp.mpmathify(r) for r in _roots]
             spectrum_method = "exact: charpoly over Q at the pin + certified roots"
         else:
             # k = 4: exact by splitting V_ρ4 into H_6 ⊗ (σ_7, σ_9) blocks
             # (split_exact_spectrum; bean qou-s53q). The float product M is
             # kept only as a cross-check of the full multiset.
             _spec, _info = split_exact_spectrum(rho, word, sp.Rational(Q_50_DIGIT_STR))
-            eigvals = np.array([complex(float(v)) for v, mlt in _spec.items()
-                                for _ in range(mlt)], dtype=np.complex128)
+            eigvals = [v for v, mlt in _spec.items() for _ in range(mlt)]
             _num = np.sort(np.linalg.eigvals(M).real)
-            _ex = np.sort(eigvals.real)
+            _ex = np.sort(np.array([float(v) for v in eigvals]))  # float64 cross-check only
             _xdiff = float(np.max(np.abs(_num - _ex)) / np.max(np.abs(_ex)))
             wb.add_data(f"k{k}_block_split", {**_info,
                         "distinct_eigenvalues": len(_spec),
-                        "numeric_crosscheck_max_rel_diff": _xdiff})
+                        "numeric_crosscheck_float64_max_rel_diff": fmt(mp.mpf(_xdiff))})
             wb.add_assertion(f"k{k}_split_spectrum_matches_full_matrix",
                              computed=bool(_xdiff < 1e-9), expected=True)
             spectrum_method = ("exact: block split H_6 ⊗ tail generators, "
@@ -310,13 +314,14 @@ def main() -> int:
         print(f"  Eigenvalues:   {time.time()-t0:.1f}s  ({spectrum_method})")
 
         # Filter and sort
-        real_pos = sorted([e.real for e in eigvals
-                           if e.real > 1e-9 and abs(e.imag) < 1e-6],
+        real_pos = sorted([mp.re(e) for e in eigvals
+                           if mp.re(e) > mp.mpf(10) ** -9
+                           and abs(mp.im(e)) < mp.mpf(10) ** -6],
                           reverse=True)
         print(f"\n  Spectrum summary:")
         print(f"    n_real_pos: {len(real_pos)}")
         if len(real_pos) > 0:
-            print(f"    top 5 positive: {[f'{x:.6f}' for x in real_pos[:5]]}")
+            print(f"    top 5 positive: {[mp.nstr(x, 7) for x in real_pos[:5]]}")
 
         # Best pairwise-ratio match to q^(1/h_c)
         best = best_ratio_match(eigvals, s_k)
@@ -327,37 +332,39 @@ def main() -> int:
                 "spectrum_method": spectrum_method,
                 "reason": f"insufficient positive eigenvalues ({len(real_pos)})",
                 "n_real_pos_eigs": len(real_pos),
-                "predicted_q_power_inv_hc": float(s_k),
+                "predicted_q_power_inv_hc": fmt(s_k),
             }
             continue
         r, d, i, j = best
         rel_err = abs(r - s_k) / s_k
         print(f"\n  Best ratio match to q^(1/{h_c}):")
-        print(f"    e[{i}] / e[{j}] = {r:.10f}")
-        print(f"    target          = {s_k:.10f}")
-        print(f"    |log distance|  = {d:.4e}")
-        print(f"    relative error  = {rel_err:.4e}")
+        print(f"    e[{i}] / e[{j}] = {mp.nstr(r, 11)}")
+        print(f"    target          = {mp.nstr(s_k, 11)}")
+        print(f"    |log distance|  = {mp.nstr(d, 5)}")
+        print(f"    relative error  = {mp.nstr(rel_err, 5)}")
 
         # Top-two ratio (for ρ_3 sanity)
         if len(real_pos) >= 2:
             r12 = real_pos[0] / real_pos[1]
-            print(f"\n  Top-two ratio e1/e2 = {r12:.10f}")
+            print(f"\n  Top-two ratio e1/e2 = {mp.nstr(r12, 11)}")
             if k == 3:
                 residual_obs = COT_W_CODATA / r12
-                print(f"    cot θ_W / (e1/e2)  = {residual_obs:.10f}")
-                print(f"    q^(1/5) prediction = {s_k:.10f}")
+                print(f"    cot θ_W / (e1/e2)  = {mp.nstr(residual_obs, 11)}")
+                print(f"    q^(1/5) prediction = {mp.nstr(s_k, 11)}")
                 print(f"    |Δ|                = "
-                      f"{abs(residual_obs - s_k):.4e}")
+                      f"{mp.nstr(abs(residual_obs - s_k), 5)}")
 
+        res_mp[k] = {"rel_err": rel_err,
+                     "r12": real_pos[0] / real_pos[1] if len(real_pos) >= 2 else None}
         results[k] = {
             "spectrum_method": spectrum_method,
-            "best_ratio_value": float(r),
+            "best_ratio_value": fmt(r),
             "best_ratio_indices": [int(i), int(j)],
-            "log_distance": float(d),
-            "relative_error": float(rel_err),
-            "predicted_q_power_inv_hc": float(s_k),
+            "log_distance": fmt(d),
+            "relative_error": fmt(rel_err),
+            "predicted_q_power_inv_hc": fmt(s_k),
             "n_real_pos_eigs": len(real_pos),
-            "top_two_ratio": float(real_pos[0] / real_pos[1])
+            "top_two_ratio": fmt(real_pos[0] / real_pos[1])
                               if len(real_pos) >= 2 else None,
         }
 
@@ -381,7 +388,7 @@ def main() -> int:
     distinct_pos = sorted((v for v in spec5 if v > 0), reverse=True)
     best5 = None
     import mpmath as _mp
-    _log_t = _mp.log(_mp.mpf(s5))
+    _log_t = _mp.log(s5)
     for i, a_ in enumerate(distinct_pos):
         for b_ in distinct_pos[i + 1:]:
             d_ = abs(_mp.log(a_ / b_) - _log_t)
@@ -402,7 +409,7 @@ def main() -> int:
         "leading_eigenvalues_with_multiplicity": [
             {"value": _mp.nstr(v, 30), "multiplicity": spec5[v]}
             for v in distinct_pos[:16]],
-        "target_q_pow_inv_hc": float(s5),
+        "target_q_pow_inv_hc": fmt(s5),
     }
     if best5 is not None:
         r5 = best5[1] / best5[2]
@@ -410,10 +417,10 @@ def main() -> int:
             "ratio": _mp.nstr(r5, 30),
             "numerator_eigenvalue": _mp.nstr(best5[1], 30),
             "denominator_eigenvalue": _mp.nstr(best5[2], 30),
-            "relative_error": float(abs(r5 - s5) / s5),
+            "relative_error": fmt(abs(r5 - s5) / s5),
         }
-        print(f"  best distinct ratio vs q^(1/9): {float(r5):.10f} "
-              f"(rel.err {float(abs(r5 - s5) / s5):.3e})")
+        print(f"  best distinct ratio vs q^(1/9): {mp.nstr(r5, 11)} "
+              f"(rel.err {mp.nstr(abs(r5 - s5) / s5, 4)})")
     wb.add_data("k5_exact_split", k5_exact)
 
 
@@ -425,17 +432,17 @@ def main() -> int:
     print('='*64)
 
     # k=3 sanity: q^(1/5) closes cot θ_W gap (tolerance ≤ 5e-3)
-    r12_k3 = results[3]["top_two_ratio"]
+    r12_k3 = res_mp[3]["r12"]
     s_3 = predictions[3][3]
     residual_k3 = COT_W_CODATA / r12_k3
     delta_k3 = abs(residual_k3 - s_3)
     print(f"\n  k=3 sanity (cot θ_W vs e1/e2 · q^(1/5)):")
-    print(f"    residual = {residual_k3:.6f}")
-    print(f"    q^(1/5)  = {s_3:.6f}")
-    print(f"    |Δ| = {delta_k3:.4e}")
+    print(f"    residual = {mp.nstr(residual_k3, 7)}")
+    print(f"    q^(1/5)  = {mp.nstr(s_3, 7)}")
+    print(f"    |Δ| = {mp.nstr(delta_k3, 5)}")
     wb.add_assertion(
         "k3_residual_matches_q_one_fifth",
-        computed=bool(delta_k3 < 5e-3), expected=True,
+        computed=bool(delta_k3 < mp.mpf("5e-3")), expected=True,
     )
 
     # For k=2 and k=4: assert q^(1/(2k-1)) appears as a pairwise-eigenvalue
@@ -461,10 +468,10 @@ def main() -> int:
             # shape.
             wb.add_data(f"k{k}_skipped_due_to_degeneracy", True)
             continue
-        rel_err = results[k]["relative_error"]
-        match = rel_err < 0.05  # 5% tolerance
+        rel_err = res_mp[k]["rel_err"]
+        match = rel_err < mp.mpf("0.05")  # 5% tolerance
         print(f"\n  k={k} (predicted q^(1/{h_c})):")
-        print(f"    best pairwise ratio match: rel.err = {rel_err:.4e}")
+        print(f"    best pairwise ratio match: rel.err = {mp.nstr(rel_err, 5)}")
         print(f"    within 5% tolerance: {'✓' if match else '✗'}")
         wb.add_assertion(
             f"k{k}_q_pow_inv_hc_present_in_spectrum",
@@ -490,15 +497,15 @@ def main() -> int:
     print(f"  k=2 (ρ_2, n=3, dim=2): SKIPPED — β_EW(n=3) too short, "
           f"only 1 positive eig")
     print(f"  k=3 (ρ_3, n=6, dim=16): "
-          f"rel.err to q^(1/5) = {results[3]['relative_error']:.2e}")
-    print(f"        cot θ_W test |Δ| = {delta_k3:.2e} ✓")
+          f"rel.err to q^(1/5) = {mp.nstr(res_mp[3]['rel_err'], 3)}")
+    print(f"        cot θ_W test |Δ| = {mp.nstr(delta_k3, 3)} ✓")
     print(f"  k=4 (ρ_4, n=10, dim=768): "
-          f"rel.err to q^(1/7) = {results[4]['relative_error']:.2e}  "
+          f"rel.err to q^(1/7) = {mp.nstr(res_mp[4]['rel_err'], 3)}  "
           f"★ generalization confirmed")
     _b5 = k5_exact.get("best_distinct_ratio_match")
     if _b5:
         print(f"  k=5 (ρ_5, n=15, dim={dim5}): exact block split, "
-              f"rel.err to q^(1/9) = {_b5['relative_error']:.2e}")
+              f"rel.err to q^(1/9) = {mp.nstr(abs(r5 - s5) / s5, 3)}")
 
     saved = wb.save()
     summary = wb.build()
