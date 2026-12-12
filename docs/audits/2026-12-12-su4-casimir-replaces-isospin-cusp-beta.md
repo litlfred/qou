@@ -182,3 +182,15 @@ Reconciliation with PR 13772 (shape test, beta thread): its fitted A16 amplitude
 - **a_kin source.** The probe now reads a_kin^FCC from the corpus witness `tf-cg-half-twist-k2-ladder-unification.witness.json` (`a_kin_k1_fcc_mN_MeV`, 50 digits) instead of a typed 11.6732; every table above is unchanged to the printed digits.
 - **Selection risk, stated plainly.** kappa = 9/(4 q0) is a Reading. The screened form was proposed after Amendment 4 showed the unscreened R3/R5 shapes do not repair the beta bias; it is ONE candidate, not swept, but it was chosen after seeing that failure. The 2x2 shows the result is an amplitude coincidence (R7 lands at the zero crossing), so it is not evidence for kappa or for the D(D+4) half separately.
 - **What it does and does not fix.** The 43% is a MEDIAN (mean still 194%). Alpha Q worsens (median 102% -> 154%) and parent binding worsens (4.33% -> 5.08%). The result fixes the |N-Z|/A direction of the beta error only, not absolute binding or alpha Q.
+
+## a_kin: 11.6732 versus 13.1426 (sensitivity, same probe, only the constant changed)
+Two corpus constants share the name. 11.6732 MeV is a_kin^K1 (FCC, at m_N; Lean PauliKineticSymmetryShape.lean and HalfTwistDihedralFramingAndPionSphereLadder: "8.0224 vs 11.6732 vs 13.1324 MeV at m_N"); it is what the 2026-12-11 owner card calls the production isovector prefactor and what R7-R10 use. 13.1426 MeV = (1/6)(3 pi^2/4)^(2/3) m_pi^2/m_p is the conditional a_grid = lambdabar_pi Weyl arm (FccPauliKineticSymReal; ACCURACY.md "13.14"), a different arm. Same probe with a_kin = 13.1426:
+
+| rule | signed median Q by x band (MeV) | beta median / mean | binding median | alpha Q median |
+|---|---|---|---|---|
+| R7 @ 11.6732 | -0.22 / +0.19 / -0.22 / +0.67 | 43.3% / 194.0% | 5.08% | 154.2% |
+| R7 @ 13.1426 | +0.35 / +1.44 / +1.76 / +3.20 | 49.5% / 286.4% | 6.02% | 156.5% |
+| R8 @ 13.1426 | -3.46 / -4.87 / -7.11 / -9.22 | 129.6% / 433.2% | 2.92% | 147.3% |
+| R10 @ 13.1426 | -2.23 / -2.52 / -3.83 / -2.55 | 82.3% / 276.6% | 3.39% | 150.2% |
+
+The 12.6% constant change moves R7 by 6 beta-median points and ~2.5 MeV at x >= 0.3: the qualitative result (screened full form removes the beta bias, binding worsens) holds, and 11.6732 sits closer to the zero crossing. Which constant is the production-arm value for ACCURACY row A16 is the beta thread's call; R7's numbers should be quoted with the constant named.
