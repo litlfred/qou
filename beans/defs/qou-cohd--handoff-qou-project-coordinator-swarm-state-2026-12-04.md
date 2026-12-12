@@ -9,7 +9,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-04T15:20:00Z
-updated_at: 2026-12-06T22:40:00Z
+updated_at: 2026-12-12T01:02Z
 parent: qou-s028
 ---
 
@@ -1053,6 +1053,12 @@ Open for the sibling: derive the scale (a_kin 8.025 vs 11.673 unresolved), Lean 
 - Lean: ExtensivePairWeight class (no instance) + two conditional theorems, exit 0.
 - Record: docs/audits/2026-12-06-binding-term-origins.md, Round 4 section.
 
+#### Milestone 18 (2026-12-06, late): PR 12567 merge blockers cleared
+- FoldLevelLadder.lean and SymmetryContentIdentities.lean restated division-free (unit-based flavourWeight; ExtensivePairWeight A*alpha(A)=c). Strangler ratchet clean vs c602a4d5b8, no rebaseline. lean-direct exit 0 on both.
+- Six probes: Cardano closed form instead of findroot, set_compute_dps, strict mpf json default. Results unchanged.
+- Precision gates: none of my files NEW. Remaining reds are other threads' probes (neutron_*, vertex_average_strong_em, gibbs_two_leg_gap_survey, yd_star_triangle, weyl_surface_size). Merge thread told.
+- U(1)/Bring-SU(2) thread answered: no table row carries a one-sided (1+o)^-2; it is a neutron-Q vertex normalisation, doublet chart-neutral.
+
 <!-- file:section-doppler-folding.md -->
 #### Section: Doppler / folding / heat dispersion (thread "Trace Doppler factor through folding and heat dispersion", session 0151ZZJxm9)
 Updated 2026-12-06. Scope (a) throughout, Conditional, nothing Derived. Probes in qou `computations/probes/doppler_fold/` (findings.md has the full log).
@@ -1375,6 +1381,11 @@ Started 2026-12-06 19:54Z. Issue qou#12574, PR qou#12575 (stacked on 12567), bea
 - Owner chose "One family row, both instances": class LayerSpacingLaw (radius w=0, fixed c0=0), conj:layer-spacing-law, Conditional rows binding_layer_spacing (mean 8.74 %) and q_beta_layer_spacing (median 53.0 %), commit 0a24c41c6 on claude/project-thread-xhmeq9, PR 12575.
 - Shape null: flat coefficient does as well; omega = E0[3]_q selected among four. Never Derived.
 - Open: one base-ring strangler crossing (division by 8), FoldLevelLadder crossings belong to the other open PR; precision gates full run was killed by timeout (run in background before merge).
+
+#### Milestone 3 (eigenline / cross-ratio exploration, commit 24216fe74)
+- Lean `QOU/Nuclear/LayerSpacingCrossRatio.lean`: braid_relation, eigenline_cross_ratio (0 sorry).
+- Negative: cross-ratio -[3]_q is layer-independent (braid relation), so it can only give the constant w, not the shape. Unit (E0, U1, m_e) not selected by data. A5/icosahedral match only at q^2 a primitive 10th root of unity, fails at the pin.
+- Remark added to layer-spacing-law.md, labelled reading, Conditional. Still waiting: PR 12567 must merge before 12575.
 
 <!-- file:section-u1-bring-su2.md -->
 #### Section: U(1) / Bring→SU(2) thread (updated 2026-12-06)
