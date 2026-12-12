@@ -375,6 +375,7 @@ The hypotheses that remain are each a fact about one fixed object:
 
 Nothing here mentions `N`, `r`, or the polynomial. -/
 theorem exists_rothGammaFull_auxiliary [DecidableEq (K →+* ℂ)] {S : Set ℕ}
+    [DecidablePred (· ∈ S)]
     (hS : ∀ N, ∃ q ∈ S, N ≤ q) (p q F k : ℕ) (hp : 0 < p) (hq : 0 < q) (hF : 1 ≤ F)
     (hfloorExp : q * ((m - 1) * m * (2 * m + 1)) ≤ F * p)
     (α : Fin m → 𝓞 K) {ε : ℚ} (hε : 0 < ε)

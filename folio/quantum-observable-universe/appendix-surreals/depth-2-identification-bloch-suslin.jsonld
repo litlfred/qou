@@ -18,7 +18,8 @@
   ],
   "cites": [
     "references/bloch2000",
-    "references/suslin1991"
+    "references/suslin1991",
+    "references/gangl2016-weight4"
   ],
   "tags": [
     "bloch-suslin",

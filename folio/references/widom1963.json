@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "widom1963",
+  "type": "article-journal",
+  "title": "Some topics in the theory of fluids",
+  "author": [
+    {
+      "family": "Widom",
+      "given": "B."
+    }
+  ],
+  "container-title": "The Journal of Chemical Physics",
+  "volume": "39",
+  "page": "2808-2812",
+  "DOI": "10.1063/1.1734110",
+  "issued": {
+    "date-parts": [
+      [
+        1963
+      ]
+    ]
+  },
+  "note": "Metadata (journal, volume, first page, year, DOI) checked 2026-12-07 against bibbase and citedrive listings. Cited for the test-particle insertion formula. Not held."
+}

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-10T20:34:28.814Z",
+  "generated": "2026-12-11T02:01:11.878Z",
   "paper": "quantum-observable-universe",
   "entries": [
     {
@@ -90,7 +90,7 @@
       "section": "Braiding eigenvalues and the aether parameter",
       "block": "def:aether-parameter",
       "kind": "definition",
-      "lean": "qou:QOU.AetherParameter"
+      "lean": "qou:QOU.AetherParameterRing.aether_parameter_ring"
     },
     {
       "slug": "aether-parameter-planck",
@@ -235,6 +235,15 @@
       "block": "def:atomic-valence-open-sites",
       "kind": "definition",
       "lean": "qou:QOU.Molecular.atomicValence"
+    },
+    {
+      "slug": "balanced-writhe-knot-energy",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:intro-sm-completeness-synopsis",
+      "kind": "prose",
+      "lean": null
     },
     {
       "slug": "bar-involution",
@@ -498,13 +507,22 @@
       "lean": "qou:QOU.CategoricalConnection"
     },
     {
+      "slug": "categorical-dimension",
+      "chapter": "quantum-universes",
+      "chapterTitle": "Quantum Universes",
+      "section": "Closed diagrams, traces and observers",
+      "block": "def:categorical-trace",
+      "kind": "definition",
+      "lean": "qou:MathlibExt.qTrRight"
+    },
+    {
       "slug": "categorical-dirac-operator",
       "chapter": "quantum-observable-universes",
       "chapterTitle": "Quantum Observable Universes",
       "section": "Categorical Dirac operator",
       "block": "def:categorical-dirac-operator",
       "kind": "definition",
-      "lean": "qou:QOU.CategoricalDiracOperator"
+      "lean": "qou:QOU.CategoricalDiracOperatorWithContraction"
     },
     {
       "slug": "categorical-fourier",
@@ -678,6 +696,15 @@
       "lean": "qou:QOU.AlgebraicSubstrate.CategoricalReebDerivation"
     },
     {
+      "slug": "categorical-trace",
+      "chapter": "quantum-universes",
+      "chapterTitle": "Quantum Universes",
+      "section": "Closed diagrams, traces and observers",
+      "block": "def:categorical-trace",
+      "kind": "definition",
+      "lean": "qou:MathlibExt.qTrRight"
+    },
+    {
       "slug": "categorical-transfer-matrix",
       "chapter": "mass-theory",
       "chapterTitle": "Mass Analysis",
@@ -757,6 +784,33 @@
       "block": "def:chern-character",
       "kind": "definition",
       "lean": "qou:QOU.GrothendieckChern.chernCharacter"
+    },
+    {
+      "slug": "chiral-quantum-pressure",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:intro-sm-completeness-synopsis",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "chiral-torsion-coupling",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:intro-sm-completeness-synopsis",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "chiral-torsion-energy",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:intro-sm-completeness-synopsis",
+      "kind": "prose",
+      "lean": null
     },
     {
       "slug": "classical-limit-functor",
@@ -910,6 +964,15 @@
       "block": "prop:colour-factor-nucleon-blind",
       "kind": "proposition",
       "lean": "qou:QOU.Confinement.colour_factor_nucleon_blind"
+    },
+    {
+      "slug": "colour-weak-kron-schur-coupling",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:intro-sm-completeness-synopsis",
+      "kind": "prose",
+      "lean": null
     },
     {
       "slug": "colour-weights",
@@ -1665,6 +1728,87 @@
       "section": "Prime-Knot Particle Dictionary and Schur–Weyl Correspondence",
       "block": "tbl:knot-particle-dictionary-table1-data",
       "kind": "table",
+      "lean": null
+    },
+    {
+      "slug": "gqou-index-d",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:intro-sm-completeness-synopsis",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "gqou-index-h",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:intro-sm-completeness-synopsis",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "gqou-index-j",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:intro-sm-completeness-synopsis",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "gqou-index-k",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:intro-sm-completeness-synopsis",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "gqou-index-psi",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:intro-sm-completeness-synopsis",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "gqou-index-y",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:intro-sm-completeness-synopsis",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "gqou-index-ym",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:intro-sm-completeness-synopsis",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "gqou-index-z",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:intro-sm-completeness-synopsis",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "gqou-operator-multi-index",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:intro-sm-completeness-synopsis",
+      "kind": "prose",
       "lean": null
     },
     {
@@ -2946,6 +3090,15 @@
       "lean": null
     },
     {
+      "slug": "neutral-kron-schur-coupling",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:intro-sm-completeness-synopsis",
+      "kind": "prose",
+      "lean": null
+    },
+    {
       "slug": "neutrino-knot",
       "chapter": "predicted-spectra",
       "chapterTitle": "Predicted Particle Spectra",
@@ -3079,6 +3232,24 @@
       "block": "def:octonion-algebra",
       "kind": "definition",
       "lean": "qou:QOU.MathlibExt.OctonionDerivations.octMul"
+    },
+    {
+      "slug": "odd-dirac-operator",
+      "chapter": "quantum-observable-universes",
+      "chapterTitle": "Quantum Observable Universes",
+      "section": "Categorical Dirac operator",
+      "block": "def:odd-dirac-operator",
+      "kind": "definition",
+      "lean": "qou:MathlibExt.OddDirac.oddDirac"
+    },
+    {
+      "slug": "odd-pair",
+      "chapter": "quantum-observable-universes",
+      "chapterTitle": "Quantum Observable Universes",
+      "section": "Categorical Dirac operator",
+      "block": "def:odd-dirac-operator",
+      "kind": "definition",
+      "lean": "qou:MathlibExt.OddDirac.oddDirac"
     },
     {
       "slug": "one-dim-qou-channel",
@@ -3513,6 +3684,15 @@
       "lean": "qou:QStep.stepTwo"
     },
     {
+      "slug": "q-tetrahedral-packing-energy",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:intro-sm-completeness-synopsis",
+      "kind": "prose",
+      "lean": null
+    },
+    {
       "slug": "q-value",
       "chapter": "predicted-spectra",
       "chapterTitle": "Predicted Particle Spectra",
@@ -3628,6 +3808,24 @@
       "block": "def:quantum-pressure",
       "kind": "definition",
       "lean": "qou:QOU.Information.boundaryPressure"
+    },
+    {
+      "slug": "quantum-pressure-gradient",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:intro-sm-completeness-synopsis",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "quantum-star-mesh-coupling",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:intro-sm-completeness-synopsis",
+      "kind": "prose",
+      "lean": null
     },
     {
       "slug": "quantum-su2",
@@ -4708,6 +4906,24 @@
       "block": "def:up-quark",
       "kind": "definition",
       "lean": "qou:QOU.Archimedean.UpQuark"
+    },
+    {
+      "slug": "vacuum-monoid",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of monoidal, rigid, and enriched categorical notions",
+      "block": "rem:glossary-vacuum-monoid",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "vacuum-ring",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of monoidal, rigid, and enriched categorical notions",
+      "block": "rem:glossary-vacuum-monoid",
+      "kind": "remark",
+      "lean": null
     },
     {
       "slug": "valuation",

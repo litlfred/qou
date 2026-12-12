@@ -25,36 +25,6 @@
     "classical-choice"
    ]
   },
-  "BraidKnotOctonion/CechSphereFine.lean": {
-   "Covers": [
-    "classical-choice"
-   ],
-   "Reach": [
-    "classical-choice"
-   ],
-   "coreData": [
-    "classical-choice"
-   ],
-   "fam": [
-    "classical-choice"
-   ],
-   "split0": [
-    "classical-choice"
-   ],
-   "split1": [
-    "classical-choice"
-   ]
-  },
-  "BraidKnotOctonion/FiveTwoVolumeConstant.lean": {
-   "realRoot": [
-    "classical-choice"
-   ]
-  },
-  "BraidKnotOctonion/JonquiereCyclotomicTateRationalityReal.lean": {
-   "polylogSeries": [
-    "limit-existence"
-   ]
-  },
   "BraidKnotOctonion/LinkingWellDefinedReal.lean": {
    "Near": [
     "classical-choice"
@@ -66,11 +36,6 @@
     "classical-choice"
    ],
    "lkConeV": [
-    "classical-choice"
-   ]
-  },
-  "BraidKnotOctonion/PLPush.lean": {
-   "pullTime": [
     "classical-choice"
    ]
   },
@@ -86,29 +51,6 @@
    ],
    "kashaevSigma": [
     "classical-choice"
-   ]
-  },
-  "BraidsAndKnots/FuchsianAnalytic.lean": {
-   "series": [
-    "limit-existence"
-   ]
-  },
-  "BraidsAndKnots/KZComplex.lean": {
-   "cseries": [
-    "limit-existence"
-   ]
-  },
-  "FluidDynamics/q_ns_block_heat_loss.lean": {
-   "blockLoss": [
-    "limit-existence"
-   ]
-  },
-  "FluidDynamics/q_ns_enstrophy_order_parameter.lean": {
-   "omega": [
-    "limit-existence"
-   ],
-   "qnsEnstrophy": [
-    "limit-existence"
    ]
   },
   "HeckeTemperleyLieb/KZHolonomy/BraidRep.lean": {
@@ -132,67 +74,8 @@
     "limit-existence"
    ]
   },
-  "MassTheory/HyperbolicVolumeTranscendence.lean": {
-   "catalan_G": [
-    "limit-existence"
-   ]
-  },
-  "MassTheory/MTower/ColourFidelityReal.lean": {
-   "slotF": [
-    "limit-existence"
-   ],
-   "towerMass": [
-    "limit-existence"
-   ],
-   "towerMassD": [
-    "limit-existence"
-   ],
-   "towerMassS": [
-    "limit-existence"
-   ]
-  },
-  "MassTheory/MTower/SuqHaarReal.lean": {
-   "IsWoronowiczHaarSpectral": [
-    "limit-existence"
-   ],
-   "towerSum": [
-    "limit-existence"
-   ]
-  },
-  "MassTheory/MTower/SuqStatesReal.lean": {
-   "stateApply": [
-    "limit-existence"
-   ]
-  },
   "MassTheory/McSpiritRolenModularResurgence.lean": {
-   "HalfIntegralCuspForm.eichler": [
-    "limit-existence"
-   ],
    "MaassWaveformHalf.periodic": [
-    "limit-existence"
-   ],
-   "type6": [
-    "limit-existence"
-   ]
-  },
-  "MassTheory/MobiusRegulator.lean": {
-   "regEnergy": [
-    "limit-existence"
-   ]
-  },
-  "MathlibExt/BesselAiryReal.lean": {
-   "airyF": [
-    "limit-existence"
-   ],
-   "airyG": [
-    "limit-existence"
-   ],
-   "besselSeries": [
-    "limit-existence"
-   ]
-  },
-  "MathlibExt/BorelLaplace.lean": {
-   "borelSum": [
     "limit-existence"
    ]
   },
@@ -206,43 +89,8 @@
     "classical-choice"
    ]
   },
-  "MathlibExt/MultipleZetaReal.lean": {
-   "compConst": [
-    "limit-existence"
-   ],
-   "mzv": [
-    "limit-existence"
-   ]
-  },
-  "Nuclear/C1ConnectionAnalyticDischarge.lean": {
-   "infSideSeries": [
-    "limit-existence"
-   ],
-   "zeroSideSeries": [
-    "limit-existence"
-   ]
-  },
-  "Nuclear/C1ConnectionPoles.lean": {
-   "qTheta": [
-    "limit-existence"
-   ],
-   "qThetaC": [
-    "limit-existence"
-   ]
-  },
   "Nuclear/PressureRadiusGrowth.lean": {
    "lam0": [
-    "limit-existence"
-   ]
-  },
-  "Nuclear/QHankelOrthogonalityAndInversionReal.lean": {
-   "hahnExtonPhi": [
-    "limit-existence"
-   ],
-   "hahnExtonSeries": [
-    "limit-existence"
-   ],
-   "qExpEuler": [
     "limit-existence"
    ]
   },
@@ -264,33 +112,7 @@
    ]
   },
   "QCalculus/GaroufalidisWheelerFigureEight.lean": {
-   "Bcont": [
-    "limit-existence"
-   ],
-   "Bser": [
-    "limit-existence"
-   ],
-   "E1": [
-    "limit-existence"
-   ],
    "f1": [
-    "limit-existence"
-   ],
-   "fMinus1": [
-    "limit-existence"
-   ],
-   "g00": [
-    "limit-existence"
-   ],
-   "g01": [
-    "limit-existence"
-   ],
-   "thetaPrime": [
-    "limit-existence"
-   ]
-  },
-  "QCalculus/GaroufalidisWheelerHypergeometric.lean": {
-   "phi": [
     "limit-existence"
    ]
   }

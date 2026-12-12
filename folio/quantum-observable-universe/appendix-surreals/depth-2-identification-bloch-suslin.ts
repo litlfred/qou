@@ -11,7 +11,7 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: ["prop:borel-partial-resolution"],
-  cites: ["bloch2000", "suslin1991"],
+  cites: ["bloch2000", "suslin1991", "gangl2016-weight4"],
   tags: [
     "bloch-suslin",
     "k_3-indecomposable",

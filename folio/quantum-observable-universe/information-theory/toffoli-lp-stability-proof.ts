@@ -2,7 +2,7 @@ import { proof } from "../../schema/builders";
 
 export default proof({
   label: "prf:toffoli-lp-stability",
-  title: "Proof of LP-dual stability of the $q$-Toffoli braid and the golden-ratio threshold",
+  title: "Proof of LP-dual stability of the $q$-Toffoli braid and its cone threshold",
   uses: ["prop:toffoli-lp-stability"],
   authorNotes: [
     { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): toffoli_all_eight_orderings_cone_pos_of_one_lt; #tbl:toffoli-lp-stability-table2-data" },

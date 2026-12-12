@@ -19,4 +19,6 @@ $$\chi_{[3,1,1]}(\sigma_i \sigma_j)_{|i-j|\geq 2} = h^2 - 2$$
 $$\chi_{[3,1,1]}(\sigma_i \sigma_{i+1} \sigma_{i+2}) = -h$$
 
 *Computed via seminormal form: $a_\rho = h/(1-q^{-2\rho})$
-summed over standard Young tableaux.* $\square$
+summed over standard Young tableaux.*
+
+The argument towards this statement is in [the character-table argument](#rem:symbolic-character-table-argument).

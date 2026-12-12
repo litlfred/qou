@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-knot-indexed-convolution-grid-hoefsmit",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:knot-indexed-convolution-grid-hoefsmit",
+  "kind": "conjecture",
+  "title": "Placement of the Hoefsmit pairing at depth 0 of the bi-filtration grid",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-knot-indexed-convolution-grid",
+    "papers/quantum-observable-universe/blocks/def-hq-bi-filtration",
+    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
+  ],
+  "cites": [
+    "references/hoefsmit1974"
+  ],
+  "tags": [
+    "bi-filtration",
+    "knot-indexed-convolution",
+    "placement-table",
+    "hoefsmit",
+    "seminormal-form"
+  ],
+  "text": "knot-indexed-convolution-grid-hoefsmit.md",
+  "provenance": "authored"
+}

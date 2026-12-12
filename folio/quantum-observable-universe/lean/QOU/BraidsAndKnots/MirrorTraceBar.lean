@@ -71,7 +71,7 @@ theorem conj_B₂ (q : R) : Jrev * B₂ q⁻¹ * Jrev = NucleonIsospinExclusions
 theorem conj_inv_of_conj (q : R) {X X' : Matrix (Fin 3) (Fin 3) R}
     (h : Jrev * X * Jrev = NucleonIsospinExclusions.inv q X') : Jrev * NucleonIsospinExclusions.inv q⁻¹ X * Jrev = X' := by
   have e : Jrev * NucleonIsospinExclusions.inv q⁻¹ X * Jrev = Jrev * X * Jrev + (q - q⁻¹) • (Jrev * Jrev) := by
-    simp only [NucleonIsospinExclusions.inv, inv_inv, Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_smul, Matrix.smul_mul,
+    simp only [NucleonIsospinExclusions.inv, Ring.inverse_eq_inv', inv_inv, Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_smul, Matrix.smul_mul,
       Matrix.mul_one]
     rw [sub_eq_add_neg, ← neg_smul, neg_sub]
   rw [e, h, J_mul_J]
@@ -107,12 +107,12 @@ theorem trace_J_conj (X : Matrix (Fin 3) (Fin 3) R) : trace (Jrev * X * Jrev) = 
 theorem trace_bar_eq_mirror (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (w : List Letter) :
     trace (sword q⁻¹ (A₁ q⁻¹) (A₂ q⁻¹) w) = trace (sword q (A₁ q) (A₂ q) (w.map mirror)) := by
   rw [← trace_J_conj, conj_sword q (conj_A₁ q) (conj_A₂ q),
-    trace_sword_eq q hq hq2]
+    trace_sword_eq q hq.isUnit hq2.isUnit]
 
 /-- **With the pivot, bar exchanges the sectors.** `T_p(β̄)(q) = T_n(β)(q⁻¹)`. -/
 theorem Tp_mirror_eq_Tn_bar (q : R) (w : List Letter) :
     Tp q (w.map mirror) = Tn q⁻¹ w := by
-  simp only [Tp, Tn, inv_inv]
+  simp only [Tp, Tn, Ring.inverse_eq_inv', inv_inv]
   rw [← trace_J_conj (sword q⁻¹ (B₁ q⁻¹) (B₂ q⁻¹) w),
     conj_sword q (conj_B₁ q) (conj_B₂ q)]
 

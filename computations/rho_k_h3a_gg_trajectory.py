@@ -51,7 +51,7 @@ LP / SDP DUAL INFRASTRUCTURE  (per AGENTS.md § *LP / SDP duals*)
 For each nucleon at the full braid, also runs the canonical LP and SDP
 operator-selection solvers from `lp_dual_solver`:
 
-  - LP via `solve_operator_selection_lp(t, G, n_target)` with
+  - LP: the operator-selection LP (closed form via exact_lp.simplex_lp_min) with
     t = Plancherel weights (1/dim_q(λ)), G = identity (every Δ_λ
     free), n_target = -B_test/m_e.  Reports y0_star, y_star,
     active_set, primal_obj, dual_obj, duality_gap.
@@ -103,8 +103,8 @@ from hoefsmit_mpmath import (BlockCacheMP,  # noqa: E402
                              chi_lambda_of_word_sparse_mp,
                              seminormal_matrices_mp)
 from wedderburn_jones_markov import y_lambda_at  # noqa: E402
+from exact_lp import simplex_lp_min  # noqa: E402
 from lp_dual_solver import (  # noqa: E402
-    solve_operator_selection_lp,
     solve_psd_operator_selection_sdp,
 )
 
@@ -352,34 +352,49 @@ def main() -> int:
         # Σ_λ (1/dim_q) · (|y_λ χ^λ| · |Δ_λ|) = weighted sum of
         # *contribution magnitudes*, NOT of Δ_λ.
         d_lp = len(parts)
-        # Compute |y_λ χ^λ(β_K)| at q_0 for each λ (final-step values).
-        y_chi_abs = [
-            abs(float(y_at_q0[lam] * final_chi[lam])) for lam in parts
-        ]
-        # Build cost t_λ = 1/(dim_q(λ) · |y_λ χ^λ|).  Guard against
-        # near-zero |y_λ χ^λ| (set to a large finite cost so the LP
-        # naturally avoids that channel).
-        _yc_floor = 1e-15
-        t_arr = np.array([
-            float(1.0 / (float(dim_q_at_q0[lam]) * max(yc, _yc_floor)))
-            for lam, yc in zip(parts, y_chi_abs)
-        ], dtype=float)
-        G_arr = np.eye(d_lp, dtype=float)
-        n_target_lp = float(abs(target))  # |target| ≥ 0 for the LP
+        # Compute |y_λ χ^λ(β_K)| at q_0 for each λ (final-step values), at
+        # compute precision (mpf), not float64 (bean qou-wqm3).
+        y_chi_abs = [abs(y_at_q0[lam] * final_chi[lam]) for lam in parts]
+        # Cost t_λ = 1/(dim_q(λ) · |y_λ χ^λ|). A channel with y_λ χ^λ = 0
+        # (below 10^-(dps-10)) gets the same large finite cost as before
+        # (floor 1e-15), so the LP avoids it.
+        _yc_floor = mp.mpf("1e-15")
+        t_mp = [1 / (dim_q_at_q0[lam] * max(yc, _yc_floor))
+                for lam, yc in zip(parts, y_chi_abs)]
+        t_arr = np.array([float(v) for v in t_mp], dtype=float)  # SDP only
+        G_arr = np.eye(d_lp, dtype=float)                         # SDP only
+        n_target_mp = abs(target)  # |target| ≥ 0 for the LP
+        n_target_lp = float(n_target_mp)
+        # The operator-selection LP with G = identity is min t·x, Σx = n,
+        # x ≥ 0: its optimum and dual are closed form (exact_lp.simplex_lp_min,
+        # certificate checked in mpf). This replaces the scipy HiGHS solve,
+        # which was pinned here because clarabel fails on the 1e15 cost range
+        # (bean qou/ftuv); the closed form has no conditioning problem.
         try:
-            # Pinned to scipy, and this is the ONE site in the 2026-08-23
-            # sweep where that is the measured answer rather than an unexamined
-            # default. `t_λ = 1/(dim_q · |y_λ χ^λ|)` with the 1e-15 floor above
-            # spans 1.1 … 1e15 — a cost DYNAMIC RANGE of 15 orders. Clarabel's
-            # interior-point method returns a false `infeasible` on it (every
-            # nucleon came back NaN); HiGHS's simplex solves it. Measured, and
-            # not a precision problem: 167 / 333 / 500 bits all fail
-            # identically. Rescaling cannot fix it either — scaling shifts the
-            # magnitude of `t` but leaves the ratio between its entries
-            # untouched, and the ratio is what conditions the solve.
-            # Bean `qou/ftuv`.
-            lp_result = solve_operator_selection_lp(t_arr, G_arr, n_target_lp, backend="scipy")
-            lp_dict = lp_result.to_dict()
+            _r = simplex_lp_min(t_mp, n_target_mp,
+                                tol=mp.mpf(10) ** (-(mp.mp.dps - 10)) * max(t_mp) * max(n_target_mp, 1))
+            if not _r["certified"]:
+                raise RuntimeError(f"LP certificate failed: {_r['certificate']}")
+            lp_dict = {
+                "x_star": [float(v) for v in _r["x_star"]],
+                "y0_star": float(_r["y0_star"]),
+                "y_star": [float(v) for v in _r["y_star"]],
+                "active_set": _r["active_set"],
+                "primal_obj": float(_r["primal_obj"]),
+                "dual_obj": float(_r["dual_obj"]),
+                "duality_gap": float(_r["duality_gap"]),
+                "feasible": True,
+                "backend": "closed-form (exact_lp.simplex_lp_min, mpf)",
+                "x_star_str": [fmt(v, dps=80) for v in _r["x_star"]],
+                "y0_star_str": fmt(_r["y0_star"], dps=80),
+                "y_star_str": [fmt(v, dps=80) for v in _r["y_star"]],
+                "primal_obj_str": fmt(_r["primal_obj"], dps=80),
+                "dual_obj_str": fmt(_r["dual_obj"], dps=80),
+                "duality_gap_str": fmt(_r["duality_gap"], dps=10),
+                "certificate": _r["certificate"],
+                "selected": _r["selected"],
+                "unique": _r["unique"],
+            }
         except Exception as e:
             lp_dict = {"feasible": False, "error": str(e)}
 
