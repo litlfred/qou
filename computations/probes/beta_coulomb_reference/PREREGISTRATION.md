@@ -17,3 +17,19 @@ P63 Scale: the beta median worsens monotonically with the Coulomb step, because 
 P64 C2 (liquid drop) raises the parent binding error above the committed 5.84 % (it adds 3.9 MeV per Z step more repulsion at fixed strong part).
 P65 C3 (exchange) lowers E_C by 3 to 12 % at A >= 17 and changes the beta median by less than 0.1.
 Scope: a larger radius constant lowers the needed strong step; I will say which way each column moves the 6.07 MeV shortfall (needed step = d B_AME + d E_C), and I do NOT claim a better Coulomb: a Coulomb that reduces the beta error by weakening it would hide the strong deficit.
+
+## Result (probe run after this preregistration commit; nothing wired)
+
+| Column | Mean Z step (MeV) | Beta median | Parent error (all) | Parent error A>=91 |
+|---|---|---|---|---|
+| C0 committed (cell q0^2) | 9.053 | 1.2208 | 5.84% | 4.02% |
+| C1 cell one (r0 = lambda_pi) | 11.153 | 1.5734 | 10.72% | 10.17% |
+| C2 liquid drop 0.711 | 12.971 | 2.0105 | 14.99% | 15.54% |
+| C3 exchange (A>=17) | 8.796 | 1.1935 | 5.14% | 3.26% |
+
+- P62: in substance CONFIRMED. At A>=17 (982 nuclides) corpus/LD = 0.69761, spread 1e-8 (relative), so the committed Coulomb has exactly the liquid-drop shape Z(Z-1)/A^(1/3) with radius constant 1/0.6976 times larger in r0. At 5<=A<=16 the ratio is 0.768 (differs). The coded boolean printed false because of its mean tolerance; the numbers above are the evidence.
+- P63 confirmed: committed has the lowest beta median of C0/C1/C2.
+- P64 confirmed: C2 raises parent error to 14.99% (from 5.84%).
+- P65 FALSIFIED as stated: exchange lowers E_C by 2.6 to 7.8% (not 3 to 12%); the beta median moves by 0.027 (the part of P65 on the median holds).
+
+Reading (scope a): a stronger, literature-sized Coulomb (12.97 per Z step) does not help; it raises the needed strong step (dB_AME + dE_C) and worsens binding and beta. The committed 9.05 vs 12.97 gap is the radius constant (q0^2 cell) and is not the lever for the beta error; it partly masks the strong deficit, so it must not be tuned toward the literature. Whether the radius constant is derived is a separate owner question.
