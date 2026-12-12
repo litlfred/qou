@@ -2,7 +2,7 @@ import sys, json
 sys.path.insert(0, "/home/user/qou/tools/qou-substrate/python")
 import sympy as sp
 import mpmath as mp
-mp.mp.dps = 50
+from qou_substrate.precision import set_compute_dps; set_compute_dps()
 q = sp.symbols("q", positive=True)
 n = lambda k: (q**k - q**-k)/(q - 1/q)
 h2 = (q - 1/q)**2
@@ -16,7 +16,6 @@ u = h2/den
 g53 = 5*n(3)/(3*den); gsg = num/den
 out["I2_k_53"] = str(sp.simplify((g53 - sp.Rational(5, 4))/u)); out["I2_k_sG"] = str(sp.simplify((gsg - sp.Rational(5, 4))/u))
 q0 = mp.mpf("1.1099785827513808")
-V2 = lambda x: (x - 1/x)  # placeholder to keep names local
 nn = lambda k, x: (x**k - x**-k)/(x - 1/x)
 h2n = (q0 - 1/q0)**2; V2n = nn(2, q0)**2/(nn(2, q0)**2 + 4*h2n)
 for name, k, ref in (("53", sp.Rational(5, 12), "1.254504"), ("sG", sp.Rational(7, 4), "1.268915")):
