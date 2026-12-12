@@ -315,3 +315,22 @@ Bold marks the value inside the chamber (0.020137, 0.025560).
 - lighter nuclides: D_F is lower.
 
 Nothing is scored or adopted.
+
+## Stage 6⁗: where the proton l² excess comes from
+
+**Preregistration:** `PREREGISTRATION_dn2m_stage6fourth_proton_l2_decomposition.md` (committed by the previous driver before any run). **Probe:** `dn2m_stage6fourth_proton_l2_decomposition_probe.py` (written by the takeover session from the stage 6‴ probe, committed before the run); **result:** `dn2m-stage6fourth-proton-l2-decomposition.result.json`. Run under `flock heavy.lock`, checkpointed per nuclide and variant. A diagnostic attribution only; nothing is a candidate, nothing is selected, no AME value is read. The neutron reference reproduces stage 6‴ (¹²⁰Sn 0.0279, ²³⁸U 0.0251).
+
+| nuclide | neutron D_F | P0 corpus | P1 Coulomb shape removed | P2 one radius |
+|---|---|---|---|---|
+| ¹²⁰Sn | 0.0279 | 0.0309 | 0.0178 | 0.0358 |
+| ¹⁷⁰Yb | 0.0258 | 0.0392 | 0.0297 | 0.0454 |
+| ²⁰⁸Pb | undefined (3s virtual) | 0.0358 | 0.0206 | 0.0419 |
+| ²³⁸U | 0.0251 | 0.0380 | 0.0256 | 0.0446 |
+
+The chamber is 0.020137 to 0.025560.
+
+- **P1 − P0 (Coulomb shape inside the nucleus):** 0.0131, 0.0095, 0.0152, 0.0124 for Sn, Yb, Pb, U. Removing the shape brings the proton D_F down to the neutron level or below it (¹²⁰Sn P1 0.0178 is below the neutron 0.0279). So the Coulomb shape accounts for essentially all of the proton excess.
+- **P2 − P0 (the two corpus radii differing):** +0.0049, +0.0062, +0.0061, +0.0066. Putting the Coulomb ball at the well radius raises D_F further, so the radius mismatch (R_C 8.6–10.8 fm against well 5.8–7.3 fm) is not the cause; it partly offsets the shape effect.
+- **In the chamber:** P1 lands in it for ²⁰⁸Pb (0.0206) and at its upper edge for ²³⁸U (0.02566, above 0.02556 by 0.0001).
+
+**Reading (scope a, attribution only).** The proton l² strength runs high because of the shape of the corpus Coulomb potential inside the nucleus, not because of the radius choice. This says nothing about whether the corpus Coulomb ball radius (c = q₀², owner ruling) is right. A model change needs the owner's tap, and none is proposed. Limits: float64 finite-difference levels (declared); ¹²⁰Sn and ¹⁷⁰Yb in P1 are not bracketed by the chamber, so no band claim is made.
