@@ -2,13 +2,13 @@
 # qou-sdx15
 $schema: bean/1.0.0
 title: 'CODATA constants depend on the precision active at import'
-status: todo
+status: completed
 type: bug
 priority: low
 tags:
     - nonexact-compute
 created_at: 2026-12-11T20:30:00Z
-updated_at: 2026-12-11T20:30:00Z
+updated_at: 2026-12-12T11:00:00Z
 parent: qou-sdx0
 ---
 
@@ -23,3 +23,5 @@ Fix options:
 - Or move consumers to `src(x)`.
 
 Either one changes some witnesses' last digits, so check them under the P1 rule of docs/audits/2026-12-07-sdx10-interval-cut-design.md.
+
+2026-12-12: PR 13790 merged; marked completed by the handoff-bean thread at the coordinator's request (the exact-forms thread's push to the beans branch failed in its container).
