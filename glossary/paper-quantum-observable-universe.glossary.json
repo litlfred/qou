@@ -3763,7 +3763,7 @@
       "prefLabel": "quantum entropy",
       "definition": "Let $(\\mathbf{C}, A, \\tau)$ be a quantum observable universe with aether parameter $q$, and let $U \\subset M$ be a region. The **quantum entropy** of $U$ is the non-abelian surface integral $$ S_q(U) = -\\,\\mathrm{tr}_{\\mathrm{Ad}} \\!\\oint_{\\partial U} \\omega_{\\mathcal{F}} \\,\\wedge\\, *\\eta_q, $$ where $\\mathcal{F} = \\mathrm{Ad}(A)$ is the adjoint bundle, $\\omega_{\\mathcal{F}}$ is the adjoint connection, $\\eta_q = (2q-1)/q^3$ is the operational entropy density, and $*$ is the Hodge star on $\\partial U$.",
       "notation": "quantum-entropy",
-      "scopeNote": "Defined at def:quantum-entropy (definition) in \"Information-Theoretic Perspectives\", section \"Surface-integral entropy, temperature, pressure, and fibre knot volume\"; Lean: qou:QOU.Information.quantumEntropy.",
+      "scopeNote": "Defined at def:quantum-entropy (definition) in \"Information-Theoretic Perspectives\", section \"Surface-integral entropy, temperature, pressure, and fibre knot volume\"; Lean: qou:QOU.Information.IdealGasSiteCounting.hasDerivAt_freeEnergy_temp.",
       "source": "folio/quantum-observable-universe/information-theory/quantum-entropy.md#def:quantum-entropy",
       "status": "authored"
     },

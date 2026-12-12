@@ -185,8 +185,6 @@ export default chapter({
       label: "sec:stat-mech",
       blocks: [
         "stat-mech-intro",
-        "quantum-entropy",
-        "quantum-entropy-remark",
         "quantum-temperature",
         "quantum-temperature-remark",
         "quantum-temperature-interpretation",
@@ -194,6 +192,7 @@ export default chapter({
         "quantum-pressure-remark",
         "quantum-pressure-boundary-pairing",
         "quantum-pressure-interpretation",
+        "quantum-entropy",
         "quantum-volume",
         "quantum-volume-remark",
         "quantum-volume-interpretation",
