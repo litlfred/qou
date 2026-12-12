@@ -2,7 +2,7 @@
  "$comment": "Drain-only baseline of scripts/result-completeness-ratchet.py (issue #13032). Keys are <tier>|<paper>|<block label>, so a moved block keeps its entry; values the reason when recorded. Shrink with --update; never hand-add an entry.",
  "counts": {
   "structural": 10,
-  "agreement": 16
+  "agreement": 14
  },
  "baseline": {
   "agreement|leitner2005-formal-groups|prop:integration": "unreviewed",
@@ -11,14 +11,12 @@
   "agreement|quantum-observable-universe|prop:frobenius-relation": "disagree",
   "agreement|quantum-observable-universe|prop:knot-eigenbasis-complete": "stale",
   "agreement|quantum-observable-universe|prop:q-casimir-exists": "disagree",
-  "agreement|quantum-observable-universe|prop:q-casimir-unique": "disagree",
   "agreement|quantum-observable-universe|prop:quantum-weyl-colour-swap": "unreviewed",
   "agreement|quantum-observable-universe|prop:skew-poisson-integration": "disagree",
   "agreement|quantum-observable-universe|prop:topological-mass-upper-bound": "stale",
   "agreement|quantum-observable-universe|prop:trace-locality-meets-gs-non-locality": "stale",
   "agreement|quantum-observable-universe|prop:trm-hopf-sigma1-sq-closed-form": "unreviewed",
   "agreement|quantum-observable-universe|prop:vacuum-state": "stale",
-  "agreement|quantum-observable-universe|prop:variational-equations": "stale",
   "agreement|quantum-observable-universe|thm:pontryagin-dual-coxeter-character": "stale",
   "agreement|unital-groebner-bases|thm:buchberger": "unreviewed",
   "structural|leitner2005-formal-groups|prop:change-of-basis": "no-narrative-proof,no-lean,cites-but-no-provedIn",

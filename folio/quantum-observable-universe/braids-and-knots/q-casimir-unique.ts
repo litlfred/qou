@@ -3,23 +3,21 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   authorNotes: [
     {
-      kind: "caveat",
-      date: "2026-11-29",
-      body: "The Lean declaration QCasimir.not_unique_up_to_scalar_unconstrained proves that uniqueness up to a scalar fails for arbitrary central elements, with no constraint on their form or eigenvalue; the constrained uniqueness for central elements of the form $FE + \\phi(K, K^{-1})$ with eigenvalue $[j]_q[j+1]_q$ is not formalised.",
+      kind: "status",
+      date: "2026-12-11",
+      body: "Narrowed to the consistent proved part (owner standing rule 2026-12-11: partly broken → keep the proved part). The earlier text said both that C_q is unique and that any two such elements differ by a scalar; the uniqueness under the eigenvalue prescription is the result, proved in QCasimirUnique.eq_paperCasimir_of_hwValue (and form_unique) over any field with q not a root of unity. The description of the centre and the scalar freedom of central elements without the prescription is cited in rem:q-casimir-normalisation, not proved here. Bean qou-n2un.",
     },
     {
       kind: "caveat",
       date: "2026-11-15",
       body:
-        "The Lean link previously pointed at `QCasimir.unique_up_to_scalar`, a wrapper around an axiom that was false: " +
-        "it claimed every central element of an arbitrary ring is C_q plus a scalar (counterexample: (1,0) in R_q × R_q). " +
-        "Even in U_q(su(2)) the centre is R_q[C_q], so C_q² is central and not C_q + scalar; the prose needs the " +
-        "eigenvalue normalisation as a hypothesis. Axiom and wrapper removed; the link points at the refutation. Bean qou-n2un.",
+        "A former axiom `QCasimir.unique_up_to_scalar` claimed every central element of an arbitrary ring is C_q plus a scalar; it was false " +
+        "(counterexample (1,0) in R_q × R_q, kept as QCasimir.not_unique_up_to_scalar_unconstrained). Bean qou-n2un.",
     },
   ],
   label: "prop:q-casimir-unique",
-  title: "Uniqueness of the $q$-Casimir element up to scalar",
-  lean: { ref: "qou:QOU.QCasimir.not_unique_up_to_scalar_unconstrained",
+  title: "Uniqueness of the $q$-Casimir element among Casimir-type elements",
+  lean: { ref: "qou:QOU.QCasimirUnique.eq_paperCasimir_of_hwValue",
     validation: "not_checked",
   },
   uses: ["prop:q-casimir-exists"],

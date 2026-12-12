@@ -7,7 +7,7 @@ $$
   \mathrm{tr}(\alpha - \hat{\tau}_n(\alpha)).
 $$
 
-By ([descended term equals base mass](#lem:topological-mass-cat-descended)), the first summand is $\mathrm{tr}_{\mathrm{desc}}(\varrho)$, the trace of the base-level cycle $\varrho_0$. By ([transient terms localise to blow-ups](#lem:topological-mass-cat-transient)), the second summand is $\sum_{i=1}^{N} \mathrm{tr}_{\mathrm{trans}}(\varrho, p_i)$. Taking norms, the triangle inequality gives
+The first summand is $\mathrm{tr}_{\mathrm{desc}}(\varrho)$, the trace on the descended subalgebra; by ([the trace of the descended term](#lem:topological-mass-cat-descended)) it equals the level-$n$ trace $\mathrm{tr}_n(\mathfrak{d}_{n+1}(\alpha))$ of the descended integrand. By ([transient terms localise to blow-ups](#lem:topological-mass-cat-transient)), the second summand is $\sum_{i=1}^{N} \mathrm{tr}_{\mathrm{trans}}(\varrho, p_i)$. Taking norms, the triangle inequality gives
 
 $$
   \mathfrak{m}(\varrho)
