@@ -9,7 +9,6 @@
       "given": "J. P."
     }
   ],
-  "container-title": "Proceedings of the Royal Society of London A",
   "issued": {
     "date-parts": [
       [
@@ -17,6 +16,8 @@
       ]
     ]
   },
+  "container-title": "Proceedings of the Royal Society of London A",
   "volume": "218",
-  "page": "345-370"
+  "page": "345-370",
+  "note": "Metadata copied from the committed references.bib entry (bean qou-rbib); DOI not verified here."
 }

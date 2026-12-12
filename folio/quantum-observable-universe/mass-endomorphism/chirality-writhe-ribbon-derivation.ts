@@ -10,6 +10,7 @@ export default proposition({
   },
   uses: [],
   cites: ["mathas1999", "kassel1995", "jones1987"],
+  tracking: ["qou-lpa6"],
   provedIn: {
     cite: "mathas1999",
     locator:

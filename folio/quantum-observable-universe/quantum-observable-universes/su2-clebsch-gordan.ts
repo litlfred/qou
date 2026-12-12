@@ -4,6 +4,7 @@ export default proposition({
   label: "prop:su2-clebsch-gordan",
   title: "The Clebsch--Gordan decomposition for $\\mathrm{SU}(2)$ and its symmetric and alternating parts",
   cites: ["fulton-harris1991"],
+  tracking: ["qou-6fz0"],
   provedIn: { cite: "fulton-harris1991", locator: "Lecture 11, §11.2" },
   tags: ["clebsch-gordan", "su2", "symmetric-square", "classical", "spin"],
   authorNotes: [

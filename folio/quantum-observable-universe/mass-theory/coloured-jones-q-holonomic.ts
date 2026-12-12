@@ -4,6 +4,7 @@ export default proposition({
   label: "prop:coloured-jones-q-holonomic",
   title: "The coloured Jones function of a knot is $q$-holonomic",
   cites: ["garoufalidis-le-2005"],
+  tracking: ["qou-c7bo"],
   provedIn: { cite: "garoufalidis-le-2005", locator: "Thm 1" },
   tags: ["coloured-jones", "q-holonomic", "q-difference", "classical", "knot-invariant"],
   authorNotes: [

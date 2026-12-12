@@ -14,6 +14,7 @@ export default proposition({
     "jones1987",
     "murasugi1996",
   ],
+  tracking: ["qou-cphx"],
   provedIn: {
     cite: "murasugi1996",
     locator:

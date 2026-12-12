@@ -2,7 +2,7 @@
   "$schema": "folio-reference/v1",
   "id": "kauffman-lins1994",
   "type": "book",
-  "title": "Temperley-Lieb Recoupling Theory and Invariants of 3-Manifolds",
+  "title": "Temperley–Lieb Recoupling Theory and Invariants of 3-Manifolds",
   "author": [
     {
       "family": "Kauffman",
@@ -13,15 +13,16 @@
       "given": "Sóstenes L."
     }
   ],
-  "collection-title": "Annals of Mathematics Studies",
-  "collection-number": "134",
-  "publisher": "Princeton University Press",
-  "publisher-place": "Princeton",
   "issued": {
     "date-parts": [
       [
         1994
       ]
     ]
-  }
+  },
+  "collection-title": "Annals of Mathematics Studies",
+  "collection-number": "134",
+  "publisher": "Princeton University Press",
+  "publisher-place": "Princeton",
+  "note": "Metadata copied from the committed references.bib entry (bean qou-rbib); DOI not verified here."
 }

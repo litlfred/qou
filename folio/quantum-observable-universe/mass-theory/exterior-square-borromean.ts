@@ -16,6 +16,7 @@ export default proposition({
     validation: "not_checked",
   },
   cites: ["fulton-harris1991"],
+  tracking: ["qou-oarv"],
   provedIn: {
     cite: "fulton-harris1991",
     locator:

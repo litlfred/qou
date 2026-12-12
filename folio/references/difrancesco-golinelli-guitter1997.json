@@ -2,7 +2,7 @@
   "$schema": "folio-reference/v1",
   "id": "difrancesco-golinelli-guitter1997",
   "type": "article-journal",
-  "title": "Meanders and the Temperley-Lieb algebra",
+  "title": "Meanders and the Temperley–Lieb algebra",
   "author": [
     {
       "family": "Di Francesco",
@@ -17,7 +17,6 @@
       "given": "E."
     }
   ],
-  "container-title": "Communications in Mathematical Physics",
   "issued": {
     "date-parts": [
       [
@@ -25,7 +24,9 @@
       ]
     ]
   },
+  "container-title": "Communications in Mathematical Physics",
   "volume": "186",
   "page": "1-59",
-  "URL": "https://arxiv.org/abs/hep-th/9602025"
+  "URL": "https://arxiv.org/abs/hep-th/9602025",
+  "note": "arXiv:hep-th/9602025. DOI not verified here (arxiv.org and Crossref are not reachable from this container); metadata copied from the committed references.bib entry."
 }

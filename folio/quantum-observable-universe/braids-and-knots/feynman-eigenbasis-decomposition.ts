@@ -36,6 +36,7 @@ export default lemma({
   tags: ["schur-weyl", "eigenbasis", "feynman", "hecke", "decomposition"],
   uses: ["prop:knot-eigenbasis-complete"],
   cites: ["jimbo1986"],
+  tracking: ["qou-4r7w"],
   provedIn: {
     cite: "jimbo1986",
     locator:

@@ -6,6 +6,7 @@ export default proposition({
   title: "Wedderburn-Artin decomposition of $H_3(q)$",
   uses: ["rem:calibration-inputs"],
   cites: ["geckpfeiffer2000"],
+  tracking: ["qou-4pk3"],
   provedIn: {
     cite: "geckpfeiffer2000",
     locator:
