@@ -31,3 +31,7 @@ Laws, fixed now: A^-1/3 (1/R, volume-surface), A^-2/3 (1/R^2), A^-1, A^-1/2, and
 Prediction: no law brings the spread below 1.3; the best is a power law near A^-1/2 only through the two heavy bands, and the shell law, which has no free exponent, does worse than A^-1/3.
 Positive (spread <= 1.3) would be a shape match that still leaves the scale open; not a derivation.
 Addendum 1 outcome: spreads f=1 2.648, A^-1/3 1.708, A^-2/3 1.699, A^-1 2.760, A^-1/2 1.430, 1/Omega 1.803. Predictions held (none <= 1.3; best A^-1/2; shell worse than A^-1/3). Shape-only, Decimal, run inline from the stored g_needed/E0 of result.json.
+
+## Addendum 2 (committed before its run): normalisations read off the proved identity
+The pair-sum carries 3n^2+12n = 3n(n+4). Shape-only spread of g_needed/f(A), same four bands as Addendum 1, laws fixed now (no shifts chosen by data): 1/(A+4), 1/(A(A+4)), 1/sqrt(A(A+4)), 1/(A-1).
+Prediction: none reaches 1.3 (A^-1 gave 2.76 and the shifts are at most 14 percent at A=28); this closes the 'all-pairs normalisation' family. Positive would be shape only.
