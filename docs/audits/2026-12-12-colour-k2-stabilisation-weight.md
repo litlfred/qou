@@ -18,3 +18,9 @@ z_k = θ_k/dim_q(Sym^k) = z^k q^{k(k−1)}/τ_k: k single-strand weights, k(k−
 
 ## Consequence for B2
 Markov-II holds for the k=2 cabled tower with scalars z_2^{±} (no residual), once P1/P2 (bond-angle thread) hold. This matches the k=1 pattern, so no new obstruction to colour k ≥ 2 appears at this level.
+
+## Addendum: symbolic proof, general n and general N
+Preregistered route: `computations/probes/colour_k2_stabilisation_weight/PREREGISTRATION_PROOF.md`. Lean: `folio/quantum-observable-universe/lean/QOU/MassTheory/MTower/CableStabilisationWeight.lean`, lean-direct exit 0 against the restored oleans (`scripts/lean-verify.sh`, `-DautoImplicit=false`), no `sorry`, no `native_decide`; axioms `propext`, `Classical.choice`, `Quot.sound` only (subagent run, re-verified by exit 0 here). Import cone not rebuilt with `-B`, so the check is against the restored snapshot.
+- `tr_cable_stabilisation`: tr(Z·(b a c b)·(c+q⁻¹)) = z² q² (q+q⁻¹) tr Z, Z = y(a+q⁻¹), for any Markov trace tower with BraidedTower, any z, any level m. Dividing by [2]² and the projector weight gives z_2⁺ = z² q²/τ₂, so the exact-rational check is now a theorem, not a sample.
+- `tr_cable_stabilisation_inv`: same with the inverse generators, scalar zinv² q⁻² (q+q⁻¹), via the swapped trace g↔ginv, q↔q⁻¹.
+It is unconditional (hypotheses are the tower relations, no conjecture class), so no Conditional row is created. Scope: the identity holds for the cabled block with a single projector at each end; Markov-I and the cabled braid relations are the bond-angle thread's P1/P2.
