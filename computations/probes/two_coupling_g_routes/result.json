@@ -1,0 +1,20 @@
+{
+ "label": "comparison only; scope (a); nothing wired",
+ "R1_spread_g_times_Aminus1": "2.83805",
+ "R1_spread_g_times_A": "2.75969",
+ "R1_spread_g_over_A_over_2": "18.9127",
+ "R1_pass_bar_1.3": false,
+ "R3": {
+  "G0": "0.112055",
+  "core_ratio": "0.355082",
+  "mean_g_over_E0": "63.2261",
+  "N": 35,
+  "hits": {
+   "1/G0*4(1+rho)": "63.7573"
+  },
+  "n_hits": 1,
+  "null_expected": "0.53158",
+  "null_plus_2sigma": "1.9898"
+ },
+ "R2": "untried, no run (needs a stated weight family)"
+}
