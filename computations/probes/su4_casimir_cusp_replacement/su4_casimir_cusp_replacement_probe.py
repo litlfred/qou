@@ -93,7 +93,7 @@ def main():
         m1, m2 = mm; tzs = [t for t, _ in ch.values()]
         d = {"R0": F(0), "R1": m1, "R2": m2, "R3": proj(m1, m2, tzs), "R5": proj(m1, m2, tzs, shape5)}
         den = A * (1 + KAPPA * A3(A))
-        d["R7"] = -8 * AKIN / den; d["R8"] = -4 * AKIN / den; d["R9"] = -8 * AKIN / A
+        d["R7"] = -8 * AKIN / den; d["R8"] = -4 * AKIN / den; d["R9"] = -8 * AKIN / A; d["R10"] = -4 * AKIN / A
         am = isospin_part(ame_chains.get(A, {}))
         if am: d["ORACLE"] = proj(am[0], am[1], [t for t, _ in ame_chains[A].values()])
         per[A] = (m1, m2, d)
@@ -105,7 +105,7 @@ def main():
         if rule == "R7A": return b + d["R7"] * (F(A - 2 * Z, 2) ** 2 + abs(F(A - 2 * Z, 2)))
         if rule not in d: return b
         tz = F(A - 2 * Z, 2); P = shape5(tz) if rule == "R5" else tz * tz + abs(tz)
-        if rule == "R8": P = tz * tz
+        if rule in ("R8", "R10"): P = tz * tz
         return b - (m1 * abs(tz) + m2 * tz * tz) + d[rule] * P
 
     qn = rat(json.load(open(os.path.join(ROOT, "computations/probes/tetrahedral-3d-electrical-stokes-binding-table-probe.witness.json")))
@@ -202,7 +202,7 @@ def main():
     out["per_transition"] = pt
     a4 = {}
     xb = [(F(0), F(1, 10)), (F(1, 10), F(1, 5)), (F(1, 5), F(3, 10)), (F(3, 10), F(1))]
-    for rule in [None, "R3", "R5", "R7", "R8", "R9", "R7A"]:
+    for rule in [None, "R3", "R5", "R7", "R8", "R9", "R10", "R7A"]:
         sg = {}
         for lo, hi in xb:
             sel = []
