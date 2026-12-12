@@ -1,0 +1,55 @@
+{
+ "rows": [
+  {
+   "series": "L",
+   "n2": 2,
+   "lambda_inf_nm": "121.502273369",
+   "lambda_reduced_nm": "121.568445576",
+   "exp_nm": "121.567",
+   "rel_err_reduced": "1.189e-5"
+  },
+  {
+   "series": "L",
+   "n2": 3,
+   "lambda_inf_nm": "102.517543155",
+   "lambda_reduced_nm": "102.573375954",
+   "exp_nm": "102.5722",
+   "rel_err_reduced": "1.146e-5"
+  },
+  {
+   "series": "L",
+   "n2": 4,
+   "lambda_inf_nm": "97.2018186956",
+   "lambda_reduced_nm": "97.2547564606",
+   "exp_nm": "97.2537",
+   "rel_err_reduced": "1.086e-5"
+  },
+  {
+   "series": "B",
+   "n2": 3,
+   "lambda_inf_nm": "656.112276195",
+   "lambda_reduced_nm": "656.469606109",
+   "exp_nm": "656.4696",
+   "rel_err_reduced": "9.305e-9"
+  },
+  {
+   "series": "B",
+   "n2": 4,
+   "lambda_inf_nm": "486.009093478",
+   "lambda_reduced_nm": "486.273782303",
+   "exp_nm": "486.2721",
+   "rel_err_reduced": "3.46e-6"
+  },
+  {
+   "series": "B",
+   "n2": 5,
+   "lambda_inf_nm": "433.936690605",
+   "lambda_reduced_nm": "434.173019913",
+   "exp_nm": "434.1692",
+   "rel_err_reduced": "8.798e-6"
+  }
+ ],
+ "rydberg_rel_err": "7.35e-11",
+ "pred3_holds": true,
+ "status": "diagnostic, scope (a), nothing wired"
+}
