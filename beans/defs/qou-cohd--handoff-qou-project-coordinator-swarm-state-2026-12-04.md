@@ -1461,3 +1461,7 @@ Thread: https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg
 - Beans: none created. Lean toolchain/cache restored in my container (scripts/setup-lean-toolchain.sh).
 - Open: (1) does folding act as the E_r(2) dilation? (2) lepton six-fold test waits on PR 12499 merge; (3) Koelink Duke 1994 text still not held (bib entry koelink1994 exists).
 - UPDATE 19:50Z: 12553 and 12532 merged. User asked 'is folding a dilation': PR 12572 (issue 12570, branch claude/doppler-fold-dilation-2026-12-06) says NO: Lean determinant obstruction (finite fold word cannot satisfy X C = tau C X unless tau^n=1) plus exact test on H_9 irreps; each fold is an index shift L_(s+1)=sigma_s L_s sigma_s, ratio q^2 only on 25-77% of the space. Open: a Hecke->E_r(2) contraction map sending sigma_s to the shift (none known). Next: user's merge tap on 12572.
+
+
+### Forces table (catalogue thread, 2026-12-12)
+Milestone qou-bukc 'Forces table complete', children qou-4eki, qou-7kxf, qou-fejz, qou-bnvr, qou-sof5, qou-27xx, qou-7764. PR https://github.com/litlfred/qou/pull/13815, doc docs/audits/2026-12-12-forces-and-vertex-operators-catalogue.md. Open decision: none. Next: routes for the top two gap cells.
