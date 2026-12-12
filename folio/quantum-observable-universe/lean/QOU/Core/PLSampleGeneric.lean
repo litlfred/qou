@@ -71,4 +71,54 @@ lemma piece (hS : IsSampleN n σ γ Γ) (k : Fin (m + 1)) :
 
 end IsSampleN
 
+/-- **A separated finite set of times is a sample.** -/
+theorem isSampleN_of_finset (n : ℕ) (S : Finset 𝕜) {m : ℕ} (hcard : S.card = m + 1) {γ Γ : 𝕜}
+    (hγ : 0 < γ) (hS : ∀ x ∈ S, 0 ≤ x ∧ x ≤ 1 - γ) (h0 : (0 : 𝕜) ∈ S)
+    (hV : ∀ i : Fin (n + 1), vtime n i ∈ S) (hsep : ∀ x ∈ S, ∀ y ∈ S, x < y → γ ≤ y - x)
+    (hnext : ∀ x ∈ S, ∃ y, x < y ∧ y ≤ x + Γ ∧ (y ∈ S ∨ y = 1)) :
+    IsSampleN n (fun k => S.orderEmbOfFin hcard k) γ Γ := by
+  set σ : Fin (m + 1) → 𝕜 := fun k => S.orderEmbOfFin hcard k with hσ
+  have hmono : StrictMono σ := (S.orderEmbOfFin hcard).strictMono
+  have hmem : ∀ k, σ k ∈ S := fun k => S.orderEmbOfFin_mem hcard k
+  have hrange : ∀ x ∈ S, ∃ k, σ k = x := fun x hx => by
+    have : x ∈ Set.range (S.orderEmbOfFin hcard) := by
+      rw [S.range_orderEmbOfFin hcard]; exact hx
+    obtain ⟨k, hk⟩ := this
+    exact ⟨k, hk⟩
+  have hz : σ 0 = 0 := by
+    obtain ⟨k, hk⟩ := hrange 0 h0
+    have h1 : σ 0 ≤ σ k := hmono.monotone (Fin.zero_le k)
+    have h2 := (hS _ (hmem 0)).1
+    linarith
+  refine ⟨⟨hmono, (hS _ (hmem 0)).1, ?_, ⟨0, hz⟩⟩, ?_, ?_, ?_⟩
+  · linarith [(hS _ (hmem (Fin.last m))).2]
+  · intro i
+    exact hrange _ (hV i)
+  · intro k
+    by_cases hk : k = Fin.last m
+    · simp only [snext, hk, if_true, finRotate_last, hz]
+      linarith [(hS _ (hmem (Fin.last m))).2]
+    · rw [snext_of_ne hk]
+      refine hsep _ (hmem k) _ (hmem _) (hmono ?_)
+      rw [Fin.lt_iff_val_lt_val, coe_finRotate_of_ne_last hk]; omega
+  · intro k
+    obtain ⟨y, hy1, hy2, hy3⟩ := hnext _ (hmem k)
+    by_cases hk : k = Fin.last m
+    · simp only [snext, hk, if_true, finRotate_last, hz]
+      rcases hy3 with hy | rfl
+      · obtain ⟨j, rfl⟩ := hrange y hy
+        rw [hk] at hy1
+        exact absurd (hmono.lt_iff_lt.mp hy1) (not_lt.mpr (Fin.le_last j))
+      · rw [hk] at hy2; linarith
+    · rw [snext_of_ne hk]
+      have hle : σ (finRotate (m + 1) k) ≤ y := by
+        rcases hy3 with hy | rfl
+        · obtain ⟨j, rfl⟩ := hrange y hy
+          apply hmono.monotone
+          have := hmono.lt_iff_lt.mp hy1
+          rw [Fin.le_iff_val_le_val, coe_finRotate_of_ne_last hk]
+          rw [Fin.lt_iff_val_lt_val] at this; omega
+        · linarith [(hS _ (hmem (finRotate (m + 1) k))).2]
+      linarith
+
 end QOU.MathlibExt.PL
