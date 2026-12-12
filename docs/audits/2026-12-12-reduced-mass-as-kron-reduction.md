@@ -2,9 +2,8 @@
 
 ## Literature first
 - Landau–Lifshitz, *Mechanics* §13: classical reduction of the two-body problem to a
-  one-body problem of mass μ = m₁m₂/(m₁+m₂) (cited from memory, not re-fetched this session).
-- Force–current / mobility analogy (Firestone 1933): mass ↔ capacitance to ground, so
-  1/μ = 1/m₁ + 1/m₂ is the series-capacitance law (cited from memory, not re-fetched).
+  one-body problem of mass μ = m₁m₂/(m₁+m₂) (added as `landau1976mechanics`; §13 "Reduced mass" recalled from memory, not re-checked).
+- Force–current / mobility analogy (Firestone 1933, J. Acoust. Soc. Am. 4, 249–267; citation checked against Wikipedia's *Mobility analogy*, not the paper): a mass is a grounded capacitance. This is a different identification from the one here (masses as edge weights between non-ground nodes), so it is context, not support.
 - No quantum-group / Hecke relative-coordinate reduction was searched for beyond the corpus.
 
 ## Result (Lean, `QOU/Observations/ReducedMassFromNetwork.lean`, lean-direct exit 0, no sorry)
@@ -27,3 +26,19 @@
 
 Classical-formula remark owed (owner rule 2026-12-03): reduced mass recovered as series
 conductance should be highlighted in the relevant chapter intro; not yet added.
+
+## Does the corpus already identify mass with a conductance? (justifying `InertiaIsEdgeWeight`)
+Searched `folio/quantum-observable-universe/**/*.md` for mass/inertia near conductance/edge weight.
+- `braids-and-knots/colour-ladder-massive-kenyon-chain.md` items 5-6: the ladder mass m² = 2t² is the
+  conductance from the middle row to the grounded rows, and "the mass is always supplied by the ground".
+  So the corpus does identify a (mass-gap) mass with a conductance, but to ground, for the colour ladder,
+  not the inertia of a strand pair. Same pattern, different quantity: scope-(a) support at most.
+- `fluid-dynamics/aether-shunt-forced.md` repeats that identification and says it fixes no spatial network.
+- Not found: any block tying E0, dispersion per braid operation or HookSumElasticity to inertia as an edge
+  weight (path 1-3 grep only; the KG corpus_search tool and beans were not searched). So the premise remains unjustified.
+
+## QA run
+- lean-direct exit 0 on the new Lean file; KG JSON-LD check PASS (1 new node committed).
+- `run-validate` could not complete: `folio/schema/references.ts` fails to parse on main itself (5 reference
+  files not listed in ORDER: biedenharn1953, born1978, difrancesco-golinelli-guitter1997, elliott1953,
+  kauffman-lins1994). Not caused by this PR; not fixed here. Render-QA and qa-sweep were not run.
