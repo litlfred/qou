@@ -1,0 +1,5 @@
+C VI order 4 183.242 ratio 0.93491
+C VI order 5 198.059 ratio 1.0105
+C VI order 6 195.62 ratio 0.99806
+O VIII ['493.832', '556.269', '543.986']
+4order check A40: 19/30 form 0.844444 vs 4/3*(19/30-lnk0) -3.13439

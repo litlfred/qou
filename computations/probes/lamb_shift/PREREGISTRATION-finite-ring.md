@@ -1,0 +1,4 @@
+# Finite ring loop, preregistered
+Owner point: a finite edge sum is an integral against counting measure; no limit needed. Define the ring jitter J_N = (1/N) sum_{j=0}^{N-1} 1/(2 w(theta_j)), theta_j = 2 pi j/N, w^2 = [2]_q - 2 cos theta, at q0. Question: does J_N have log-like dependence on N (like the massless Matsubara sum), so that a QOU-fixed N could play ln(1/(Z alpha)^2)?
+Prediction: no. At q0 > 1 the ring has mass m^2 = 0.0109, so J_N converges to J_inf = 0.6902 exponentially with rate ln q per site, and d J_N / d ln N is below 0.01 for N >= 20. A log appears only for N below 1/m about 10 and is small. Hence a finite ring cannot supply a Z-dependent log; Z must enter through a Z-dependent edge weight (Coulomb coupling), which is the owner's point about weights.
+Also: Richardson in h for the radial lattice (three runs h=0.2, 0.1, 0.05).
