@@ -56,3 +56,18 @@ Recommendation (judgement): option 1 until the lift is derived; the result is ne
 * The framed functional does not descend through the Hecke relation: applied to `sigma - sigma^-1 - h` at `b = 1` it leaves `-h` (`framed_not_descending`). So a lift of each Hecke letter to the braid group algebra is needed. The corpus defines the averaged letter `sigma - h/2` and the colour-weighted letter `sigma - h(1/2 - delta/4)` as weight-1 averages over crossing sign (`mass_at_3A_proper.py` docstring, line 617), i.e. convex combinations of `sigma` and `sigma^-1`; that is the lift used, with no identity term. This rests on that corpus definition; a different definition of the letter changes the lift.
 * Categorical counterpart (from PR 13853, not imported): `ptrRight_stabilise_twist` gives the positive kink `ptr(beta_{V,V}) = theta_V`; the negative kink is open there. The bridge from `theta_V` to the scalar `lambda^-1` is not done here.
 * Downstream: 72 files under `computations/` call `tr_m_atom_zn` or the chain writhe shift; none besides the dashboard low group has been rerun with framing.
+
+## Addendum 2: Q_β family and electron rows (framed as a Conditional column, N=2)
+
+Probe: `computations/probes/framed_trace_low_nuclides/framed_trace_rows.py`, output `framed_trace_rows.out.json`. Raw stays default; nothing is wired as Derived.
+
+| row | trace raw | trace framed | Q raw (MeV) | Q framed (MeV) | vs CODATA raw | vs CODATA framed |
+|---|--:|--:|--:|--:|--:|--:|
+| Q_β scored V³ (exponent sum 0) | 0.0769805346 | 0.0769805346 | 0.3498789749 | 0.3498789749 | −55.2775 % | −55.2775 % |
+| m_n, Δ_pn (inherit Q_β) | unchanged | unchanged | | | | |
+| nuc11_interleaved history cell (e=3) | 0.154194885 | 0.08244842677 | 0.7008206503 | 0.3747307185 | −10.4192 % | −52.1009 % |
+| electron σ0σ1σ0 (e=3) | 0.6911664784 | 0.3695686064 | | | | |
+| trefoil σ0³ (e=3) | 0.8485266071 | 0.4537094976 | | | | |
+
+m_μ, α_em⁻¹ and m_K/m_π are not word traces and do not move. delta_S was not computed.
+Caveats: the Markov normalisation μⁿ is not applied; the 72 consumer files were counted, not rerun.
