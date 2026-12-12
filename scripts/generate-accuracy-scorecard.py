@@ -2641,8 +2641,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     _dre_ar = {k: _m(v) for k, v in dre["absolute_rel_err"].items()}
     _dre_aw = max(_dre_ar, key=lambda k: abs(_dre_ar[k]))
     mol_rows.append(
-        f"| Diatomic $r_e$ absolute (one-sided shell sum $C(p)$ with $r_e = \\frac{{(q-1)^2}}{{q\\,\\alpha}} C(p)\\,a_0$) | "
-        f"**[Conditional]({gl_rel})** on {_dre_cls} and Reading R-C (the unit is the q-frame Compton length, not derived; $\\alpha$ and $a_0$ enter as unit inputs); selection caveat: `10` of the `13` are in-sample, held-out HBr, HI, ICl; the pass sits in a narrow window of the slope; alkali dimers fail about $2\\times$ (Li$_2$ `-53 %`, Na$_2$ `-45 %`); not Derived | "
+        f"| Diatomic $r_e$ absolute (one-sided shell sum $C(p)$ with $r_e = |Q|\\,C(p)\\,L_H$, $|Q| = (q-1)^2/q$, $L_H = \\hbar c/E_h = \\lambda_C/\\alpha^2$) | "
+        f"**[Conditional]({gl_rel})** on {_dre_cls} and Reading R-C (the unit $L_H$ is the Hartree length $\\lambda_C/\\alpha^2 = a_0/\\alpha$, not the Compton length $\\lambda_C$, and is not derived; $\\alpha$ and $a_0$ enter as unit inputs); selection caveat: `10` of the `13` are in-sample, held-out HBr, HI, ICl; the pass sits in a narrow window of the slope; alkali dimers fail about $2\\times$ (Li$_2$ `-53 %`, Na$_2$ `-45 %`); not Derived | "
         f"`{dre['absolute_in_sample_within_15']} / {dre['absolute_in_sample_total']}` in-sample, `{dre['absolute_held_out_within_15']} / {dre['absolute_held_out_total']}` held-out within 15 % | "
         f"NIST WebBook $r_e$ | worst `{_dre_aw}` `{_fmt_fixed(_dre_ar[_dre_aw] * HUNDRED, 1, signed=True)}%` | "
         f"`{_fmt_fixed(abs(_dre_ar[_dre_aw]), 4)}` | n/a | n/a |"

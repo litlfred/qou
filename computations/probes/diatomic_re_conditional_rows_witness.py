@@ -3,7 +3,8 @@
 """Witness for the two Conditional diatomic r_e rows (issue 13844, PR 13846 merged).
 
 Ratio row: r_e(AB)/r_e(H2) = C(p_AB)/C(p_H2), unit free (class ForwardHitResponse + StepRatioRule).
-Absolute row: r_e = ((q-1)^2/q/alpha) C(p) a0 (adds Reading R-C, class QFrameComptonReading).
+Absolute row: r_e = |Q| C(p) L_H with |Q| = (q-1)^2/q and the unit L_H = hbar c/E_h = lambda_C/alpha^2 = a0/alpha
+(the Hartree length, NOT the Compton length lambda_C; adds Reading R-C, class QFrameComptonReading).
 C(p) = (q^(p+1)-1)/(q^2-1), p = mean strand-count of the two atoms' periods. Numbers are reproduced from
 computations/probes/diatomic_ratio_only_probe.py and diatomic_spectral_transform_probe.py. The 15 % cut and the
 in-sample / held-out split are the ones preregistered there. Conditional only; alkali dimers fail and are not scored.
@@ -37,16 +38,17 @@ s = lambda x: mp.nstr(x, 12)
 ratio = {m: (C(d[m][0]) / C(d["H2"][0])) / (d[m][1] / d["H2"][1]) - 1 for m in d if m != "H2"}
 series = {f"{a}/{b}": (C(d[a][0]) / C(d[b][0])) / (d[a][1] / d[b][1]) - 1
           for a, b in [("HBr","HCl"),("HI","HCl"),("HI","HBr"),("Cl2","F2"),("Br2","Cl2"),("I2","Cl2"),("I2","Br2")]}
-base = (q - 1)**2 / q / alpha
-absr = {m: base * C(p) * a0 / r - 1 for m, (p, r) in d.items()}
+Q_abs = (q - 1)**2 / q
+L_H = a0 / alpha  # Hartree length hbar c / E_h = lambda_C / alpha^2
+absr = {m: Q_abs * C(p) * L_H / r - 1 for m, (p, r) in d.items()}
 cut = mp.mpf("0.15")
 n = lambda dd, f=lambda m: True: sum(abs(v) <= cut for m, v in dd.items() if f(m))
 w = WitnessBuilder("diatomic-re-conditional-rows", engine="mpmath")
 w.set_description("Conditional diatomic r_e rows from the one-sided shell sum C(p): unit-free ratio r_e(AB)/r_e(H2) "
-    "(classes ForwardHitResponse + StepRatioRule) and absolute r_e with Reading R-C (QFrameComptonReading). 15% cut; in-sample 10, held-out HBr HI ICl.")
+    "(classes ForwardHitResponse + StepRatioRule) and absolute r_e = |Q| C(p) L_H with the Hartree length L_H = hbar c/E_h = lambda_C/alpha^2 (Reading R-C, QFrameComptonReading). 15% cut; in-sample 10, held-out HBr HI ICl.")
 w.set_audit_only("docs/audits/diatomic/2026-12-12-ratio-only-findings.md")
 w.set_content_block("ReebSpectralTransform (Lean classes ForwardHitResponse, StepRatioRule, QFrameComptonReading; no instance)")
-w.add_parameter("q0_proton", s(q)); w.add_parameter("alpha_unit_input", s(alpha)); w.add_parameter("a0_angstrom_input", s(a0))
+w.add_parameter("q0_proton", s(q)); w.add_parameter("alpha_unit_input", s(alpha)); w.add_parameter("a0_angstrom_input", s(a0)); w.add_parameter("hartree_length_angstrom_unit", s(L_H))
 w.add_data("ratio_rel_err", {m: s(v) for m, v in ratio.items()})
 w.add_data("ratio_n_within_15", int(n(ratio))); w.add_data("ratio_n_total", len(ratio))
 w.add_data("series_rel_err", {m: s(v) for m, v in series.items()})
