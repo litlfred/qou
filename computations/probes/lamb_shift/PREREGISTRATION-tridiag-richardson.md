@@ -1,0 +1,3 @@
+# Tridiagonal solver and Richardson, preregistered
+Same radial lattice as `PREREGISTRATION-lattice-loop.md`, now by Sturm-bisection eigenvalues + inverse-iteration eigenvectors in mpmath (O(N^2) per spectrum), h = 0.2, 0.1, 0.05, R = 24. Richardson in h assuming error a1 h + a2 h^2 from the three runs.
+Prediction: contact density, completeness, S1, ln k0 each move monotonically toward 1, 1, 2, 2.984; at h = 0.05 contact density within 5 percent and ln k0 within 8 percent; Richardson (two-term) within 2 percent of continuum for contact density and within 5 percent for ln k0. If the box (R = 24) limits ln k0, Richardson in h will not reach 2.984 and I will report the residual as box error.
