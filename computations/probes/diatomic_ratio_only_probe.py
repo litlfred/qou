@@ -1,10 +1,13 @@
 """Ratio-only test of the one-sided step rule (issue 13844). Prereg: docs/audits/diatomic/2026-12-12-ratio-only-preregistration.md."""
 import json, mpmath as mp
-mp.mp.dps = 40
+import sys, os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools", "qou-substrate", "python"))
+from qou_substrate.precision import set_compute_dps
+set_compute_dps()
 q = mp.mpf("1.1099785827513808075916690956107688798744991218736")
 C = lambda p: (q**(p+1)-1)/(q**2-1)
 per = dict(H=1, C=2, N=2, O=2, F=2, Cl=3, Br=4, I=5)
-mass = dict(H=1.00782503, C=12.0, N=14.003074, O=15.994915, F=18.998403, Cl=34.968853, Br=78.918338, I=126.904473)
+mass = {k: mp.mpf(v) for k, v in dict(H="1.00782503", C="12.0", N="14.003074", O="15.994915", F="18.998403", Cl="34.968853", Br="78.918338", I="126.904473").items()}
 S = {"H2": ("h2","H","H"), "HCl": ("hydrogen-chloride","H","Cl"), "HBr": ("hydrogen-bromide","H","Br"), "HI": ("hydrogen-iodide","H","I"),
      "N2": ("nitrogen","N","N"), "CO": ("carbon-monoxide","C","O"), "O2": ("oxygen","O","O"), "NO": ("nitric-oxide","N","O"),
      "F2": ("fluorine","F","F"), "Cl2": ("chlorine","Cl","Cl"), "Br2": ("bromine","Br","Br"), "I2": ("iodine","I","I"), "ICl": ("iodine-monochloride","I","Cl")}

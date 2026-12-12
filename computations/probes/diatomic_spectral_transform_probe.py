@@ -34,7 +34,7 @@ for nm, f in maps.items():
     print(nm, out[nm]["npass_insample"], "/10  held", out[nm]["npass_heldout"], "/3", {m: mp.nstr(v, 3) for m, v in e.items()})
 json.dump(out, open("docs/audits/diatomic/2026-12-12-spectral-transform-output.json", "w"), indent=1, default=lambda x: mp.nstr(x, 12))
 # discriminating power: linear c scan over all 13 (cut 15%)
-passing = [float(c/100) for c in range(0, 151) if all(abs((base*(1+(c/100)*(p-1))-rho)/rho*100) <= 15 for p, rho in d.values())]
-print("linear c passing 13/13:", min(passing), "to", max(passing))
+passing = [mp.mpf(c)/100 for c in range(0, 151) if all(abs((base*(1+(mp.mpf(c)/100)*(p-1))-rho)/rho*100) <= 15 for p, rho in d.values())]
+print("linear c passing 13/13:", mp.nstr(min(passing), 3), "to", mp.nstr(max(passing), 3))
 rms = {nm: mp.sqrt(sum(v**2 for v in out[nm]["err_pct"].values())/13) for nm in out}
 print("rms err % over 13:", {k: mp.nstr(v, 4) for k, v in rms.items()})

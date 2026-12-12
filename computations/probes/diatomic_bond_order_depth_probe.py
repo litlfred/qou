@@ -1,6 +1,9 @@
 """Bond-order and valence-deficit forms for the one-sided step rule (issue 13844). Prereg: docs/audits/diatomic/2026-12-12-bond-order-depth-preregistration.md."""
 import json, mpmath as mp
-mp.mp.dps = 40
+import sys, os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools", "qou-substrate", "python"))
+from qou_substrate.precision import set_compute_dps
+set_compute_dps()
 q = mp.mpf("1.1099785827513808075916690956107688798744991218736")
 alpha = 1/mp.mpf("137.035999177"); a0 = mp.mpf("0.529177210903"); base = (q-1)**2/q/alpha; hq = (q-1)/q
 C = lambda p: (q**(p+1)-1)/(q**2-1)
