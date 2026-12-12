@@ -158,14 +158,24 @@
           "size": "167 B"
         },
         {
+          "path": "fothleitner2003-quaternionic-flags/lean/FothLeitner2003/Bruhat.lean",
+          "bytes": 23572,
+          "size": "23.0 KB"
+        },
+        {
           "path": "fothleitner2003-quaternionic-flags/lean/FothLeitner2003/Cited.lean",
-          "bytes": 3217,
-          "size": "3.1 KB"
+          "bytes": 3828,
+          "size": "3.7 KB"
         },
         {
           "path": "fothleitner2003-quaternionic-flags/lean/FothLeitner2003/HP1.lean",
           "bytes": 3633,
           "size": "3.5 KB"
+        },
+        {
+          "path": "fothleitner2003-quaternionic-flags/lean/FothLeitner2003/Iwasawa.lean",
+          "bytes": 12811,
+          "size": "12.5 KB"
         },
         {
           "path": "fothleitner2003-quaternionic-flags/lean/FothLeitner2003/QuaternionicMatrices.lean",
@@ -219,8 +229,8 @@
         },
         {
           "path": "fothleitner2003-quaternionic-flags/quaternionic-matrices/strict-bruhat-normal-form.md",
-          "bytes": 1433,
-          "size": "1.4 KB"
+          "bytes": 1803,
+          "size": "1.8 KB"
         },
         {
           "path": "fothleitner2003-quaternionic-flags/quaternionic-matrices/strict-bruhat-normal-form.ts",
@@ -11419,8 +11429,8 @@
         },
         {
           "path": "quantum-observable-universe/braids-and-knots/braids-and-knots.ts",
-          "bytes": 14995,
-          "size": "14.6 KB"
+          "bytes": 15037,
+          "size": "14.7 KB"
         },
         {
           "path": "quantum-observable-universe/braids-and-knots/bring-frobenius-traces-proof.jsonld",
@@ -14034,8 +14044,8 @@
         },
         {
           "path": "quantum-observable-universe/braids-and-knots/pontryagin-dual-coxeter-character.md",
-          "bytes": 516,
-          "size": "516 B"
+          "bytes": 380,
+          "size": "380 B"
         },
         {
           "path": "quantum-observable-universe/braids-and-knots/pontryagin-dual-coxeter-character.qa.json",
@@ -14046,6 +14056,21 @@
           "path": "quantum-observable-universe/braids-and-knots/pontryagin-dual-coxeter-character.ts",
           "bytes": 1253,
           "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/braids-and-knots/pontryagin-sign-bar-involution.jsonld",
+          "bytes": 856,
+          "size": "856 B"
+        },
+        {
+          "path": "quantum-observable-universe/braids-and-knots/pontryagin-sign-bar-involution.md",
+          "bytes": 431,
+          "size": "431 B"
+        },
+        {
+          "path": "quantum-observable-universe/braids-and-knots/pontryagin-sign-bar-involution.ts",
+          "bytes": 627,
+          "size": "627 B"
         },
         {
           "path": "quantum-observable-universe/braids-and-knots/proton-normaliser-kl-coordinate.jsonld",
@@ -56318,6 +56343,11 @@
           "size": "14.1 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/MassTheory/MTower/CableStabilisationWeightGeneral.lean",
+          "bytes": 21183,
+          "size": "20.7 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/MTower/CableStabilisationWeightK3.lean",
           "bytes": 21473,
           "size": "21.0 KB"
@@ -84193,6 +84223,21 @@
           "size": "2.1 KB"
         },
         {
+          "path": "quantum-observable-universe/mass-endomorphism/chirality-chiral-and-borromean.jsonld",
+          "bytes": 828,
+          "size": "828 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-endomorphism/chirality-chiral-and-borromean.md",
+          "bytes": 336,
+          "size": "336 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-endomorphism/chirality-chiral-and-borromean.ts",
+          "bytes": 856,
+          "size": "856 B"
+        },
+        {
           "path": "quantum-observable-universe/mass-endomorphism/chirality-dual-space-derivation-proof.jsonld",
           "bytes": 819,
           "size": "819 B"
@@ -84254,8 +84299,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-endomorphism/chirality-from-frobenius-self-pairing.jsonld",
-          "bytes": 923,
-          "size": "923 B"
+          "bytes": 892,
+          "size": "892 B"
         },
         {
           "path": "quantum-observable-universe/mass-endomorphism/chirality-from-frobenius-self-pairing.md",
@@ -84269,8 +84314,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-endomorphism/chirality-from-frobenius-self-pairing.ts",
-          "bytes": 1826,
-          "size": "1.8 KB"
+          "bytes": 2390,
+          "size": "2.3 KB"
         },
         {
           "path": "quantum-observable-universe/mass-endomorphism/chirality-period-pairing.jsonld",
@@ -86614,7 +86659,7 @@
         },
         {
           "path": "quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts",
-          "bytes": 15446,
+          "bytes": 15488,
           "size": "15.1 KB"
         },
         {
@@ -112534,7 +112579,7 @@
         },
         {
           "path": "quantum-observable-universe/notation/definition-index.md",
-          "bytes": 430366,
+          "bytes": 430373,
           "size": "420.3 KB"
         },
         {
@@ -144234,8 +144279,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/reeb-u1-chart-swap-proof.md",
-          "bytes": 898,
-          "size": "898 B"
+          "bytes": 969,
+          "size": "969 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/reeb-u1-chart-swap-proof.qa.json",
@@ -144249,7 +144294,7 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/reeb-u1-chart-swap.jsonld",
-          "bytes": 1477,
+          "bytes": 1475,
           "size": "1.4 KB"
         },
         {
@@ -144259,8 +144304,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/reeb-u1-chart-swap.md",
-          "bytes": 2060,
-          "size": "2.0 KB"
+          "bytes": 2106,
+          "size": "2.1 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/reeb-u1-chart-swap.qa.json",
@@ -144269,8 +144314,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/reeb-u1-chart-swap.ts",
-          "bytes": 1204,
-          "size": "1.2 KB"
+          "bytes": 1732,
+          "size": "1.7 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/reeb-u1-five-roles.jsonld",
@@ -150238,6 +150283,11 @@
           "size": "699 B"
         },
         {
+          "path": "references/andruskiewitsch-angiono-vay2020-divided-power.json",
+          "bytes": 1526,
+          "size": "1.5 KB"
+        },
+        {
           "path": "references/andruskiewitsch-et-al2012.json",
           "bytes": 1114,
           "size": "1.1 KB"
@@ -150876,6 +150926,11 @@
           "path": "references/belavin-polyakov-schwartz-tyupkin1975.json",
           "bytes": 723,
           "size": "723 B"
+        },
+        {
+          "path": "references/beliakova-blanchet-gainutdinov2021-modified-trace.json",
+          "bytes": 1505,
+          "size": "1.5 KB"
         },
         {
           "path": "references/beliakova-blanchet2000.json",
@@ -156853,6 +156908,11 @@
           "size": "1.1 KB"
         },
         {
+          "path": "references/lentner2014-frobenius-lusztig.json",
+          "bytes": 1383,
+          "size": "1.4 KB"
+        },
+        {
           "path": "references/leray1934.json",
           "bytes": 557,
           "size": "557 B"
@@ -158731,6 +158791,11 @@
           "path": "references/portoles-2007-status.json",
           "bytes": 1006,
           "size": "1006 B"
+        },
+        {
+          "path": "references/poulain-dandecy2023-habilitation.json",
+          "bytes": 1441,
+          "size": "1.4 KB"
         },
         {
           "path": "references/pr1521.json",
@@ -161074,8 +161139,8 @@
         },
         {
           "path": "schema/references.ts",
-          "bytes": 165842,
-          "size": "162.0 KB"
+          "bytes": 166053,
+          "size": "162.2 KB"
         },
         {
           "path": "schema/subject-audiences.ts",

@@ -368,7 +368,7 @@ addEventListener("DOMContentLoaded", () => {
 <p class="fa-downloads">Download the current version: <a href="../../en/fothleitner2003-quaternionic-flags/export/fothleitner2003-quaternionic-flags-public-comment-latest.pdf" download type="application/pdf">PDF</a> · <a href="../../en/fothleitner2003-quaternionic-flags/export/fothleitner2003-quaternionic-flags-public-comment-latest.docx" download type="application/vnd.openxmlformats-officedocument.wordprocessingml.document">Word (.docx)</a> · <a href="../../en/fothleitner2003-quaternionic-flags/export/">all formats</a></p>
 <div class="fa-front">
 <p class="fa-authors">Philip Foth, Frederick Leitner</p>
-<p class="fa-date">2026-12-12 <span class="fa-date-commit">(commit <a href="https://github.com/litlfred/qou/commit/8988a913888614bf637682cbce1cb9bde211d74c"><code>8988a913888</code></a>)</span></p>
+<p class="fa-date">2026-12-12 <span class="fa-date-commit">(commit <a href="https://github.com/litlfred/qou/commit/dbc69f5c1e5c8fa540d8fc92c8a40e95664378ad"><code>dbc69f5c1e5</code></a>)</span></p>
 </div>
 </div>
 <div class="fa-front-side">
@@ -416,7 +416,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><strong>Erratum E2.1.</strong> The quotient is of the multiplicative group: the residue is taken in <code class="language-math math-inline">\mathbb{H}^*/[\mathbb{H}^*,\mathbb{H}^*]</code>, which the reduced norm identifies with <code class="language-math math-inline">\mathbb{R}_+</code>. The additive quotient <code class="language-math math-inline">\mathbb{H}/[\mathbb{H},\mathbb{H}]</code> is <code class="language-math math-inline">\mathbb{R}</code>.</p>
 </blockquote>
 <p><strong>Corrected sentence (this edition, erratum E2.1).</strong> This decomposition allows us to define the Dieudonné determinant <span class="cite" data-keys="dieudonne1943">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/dieudonne1943/">Dieudonné 1943</a>]</span> as the residue of <code class="language-math math-inline">\mathrm{sgn}(w)\cdot\prod d_i</code> in <code class="language-math math-inline">\mathbb{H}^*/[\mathbb{H}^*,\mathbb{H}^*]\cong\mathbb{R}_+</code>.</p>
-<p>The existence and uniqueness of the normal form are cited, not proved, in the paper; in Lean they are <code>FothLeitner2003.bruhat_normal_form_exists</code> and <code>FothLeitner2003.bruhat_normal_form_unique</code>, each a <code>sorry</code> citing <span class="cite" data-keys="draxl1983">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/draxl1983/">Draxl 1983</a>]</span>.</p>
+<p>The existence and uniqueness of the normal form are cited, not proved, in the paper. In Lean both are proved. Existence (<code>FothLeitner2003.bruhat_normal_form_exists</code>) is by row elimination from the bottom row, using only row operations that add a lower row to a higher one, so the left factor is unitriangular. Uniqueness (<code>FothLeitner2003.bruhat_normal_form_unique</code>) is by downward induction on the rows: two such forms agree row by row, because a combination of lower rows cannot cancel the entry in the pivot column of the lowest row involved, and the leading column of a row recovers <code class="language-math math-inline">w</code>, <code class="language-math math-inline">D</code> and <code class="language-math math-inline">V</code>.</p>
 </div>
 <p><a id="sp-in-sl"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">

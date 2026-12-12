@@ -2,9 +2,9 @@
   "$schema": "folio-search-manifest/v1",
   "source": {
     "path": "assets/js/search-data.json",
-    "sha256": "b85a592e2bc6094aa1bc56bc3875f6ffcd644a5544c0ee3f2daa191ddb5e272a",
+    "sha256": "5cef029ecae9c8bd19d1427843d392a672b7780b39f3c80a8fecf3a73b55c468",
     "entries": 11919,
-    "bytes": 90723780
+    "bytes": 90730504
   },
   "scopes": [
     {
@@ -30,7 +30,7 @@
       "kind": "document",
       "path": "assets/js/search/doc-ar-fothleitner2003-quaternionic-flags.json",
       "entries": 7,
-      "bytes": 15601
+      "bytes": 15973
     },
     {
       "id": "doc-ar-leitner2005-formal-groups",
@@ -44,10 +44,10 @@
       "kind": "document",
       "path": "assets/js/search/doc-ar-quantum-observable-universe.json",
       "entries": 424,
-      "bytes": 11196750,
+      "bytes": 11197494,
       "index": {
         "path": "assets/js/search/doc-ar-quantum-observable-universe.idx.json",
-        "bytes": 32936397
+        "bytes": 32938200
       }
     },
     {
@@ -76,7 +76,7 @@
       "kind": "document",
       "path": "assets/js/search/doc-en-fothleitner2003-quaternionic-flags.json",
       "entries": 7,
-      "bytes": 15567
+      "bytes": 15939
     },
     {
       "id": "doc-en-leitner2005-formal-groups",
@@ -90,10 +90,10 @@
       "kind": "document",
       "path": "assets/js/search/doc-en-quantum-observable-universe.json",
       "entries": 414,
-      "bytes": 11263910,
+      "bytes": 11264691,
       "index": {
         "path": "assets/js/search/doc-en-quantum-observable-universe.idx.json",
-        "bytes": 33124626
+        "bytes": 33126169
       }
     },
     {
@@ -122,7 +122,7 @@
       "kind": "document",
       "path": "assets/js/search/doc-es-fothleitner2003-quaternionic-flags.json",
       "entries": 7,
-      "bytes": 15596
+      "bytes": 15968
     },
     {
       "id": "doc-es-leitner2005-formal-groups",
@@ -136,10 +136,10 @@
       "kind": "document",
       "path": "assets/js/search/doc-es-quantum-observable-universe.json",
       "entries": 424,
-      "bytes": 11180285,
+      "bytes": 11181023,
       "index": {
         "path": "assets/js/search/doc-es-quantum-observable-universe.idx.json",
-        "bytes": 33200029
+        "bytes": 33201046
       }
     },
     {
@@ -168,7 +168,7 @@
       "kind": "document",
       "path": "assets/js/search/doc-fr-fothleitner2003-quaternionic-flags.json",
       "entries": 7,
-      "bytes": 15581
+      "bytes": 15953
     },
     {
       "id": "doc-fr-leitner2005-formal-groups",
@@ -182,10 +182,10 @@
       "kind": "document",
       "path": "assets/js/search/doc-fr-quantum-observable-universe.json",
       "entries": 424,
-      "bytes": 11187255,
+      "bytes": 11188007,
       "index": {
         "path": "assets/js/search/doc-fr-quantum-observable-universe.idx.json",
-        "bytes": 33203426
+        "bytes": 33204361
       }
     },
     {
@@ -214,7 +214,7 @@
       "kind": "document",
       "path": "assets/js/search/doc-ru-fothleitner2003-quaternionic-flags.json",
       "entries": 7,
-      "bytes": 15631
+      "bytes": 16003
     },
     {
       "id": "doc-ru-leitner2005-formal-groups",
@@ -228,10 +228,10 @@
       "kind": "document",
       "path": "assets/js/search/doc-ru-quantum-observable-universe.json",
       "entries": 424,
-      "bytes": 11259786,
+      "bytes": 11260534,
       "index": {
         "path": "assets/js/search/doc-ru-quantum-observable-universe.idx.json",
-        "bytes": 32946897
+        "bytes": 32948059
       }
     },
     {
@@ -260,7 +260,7 @@
       "kind": "document",
       "path": "assets/js/search/doc-zh-fothleitner2003-quaternionic-flags.json",
       "entries": 7,
-      "bytes": 15559
+      "bytes": 15931
     },
     {
       "id": "doc-zh-leitner2005-formal-groups",
@@ -274,10 +274,10 @@
       "kind": "document",
       "path": "assets/js/search/doc-zh-quantum-observable-universe.json",
       "entries": 424,
-      "bytes": 11135840,
+      "bytes": 11136569,
       "index": {
         "path": "assets/js/search/doc-zh-quantum-observable-universe.idx.json",
-        "bytes": 32887145
+        "bytes": 32888146
       }
     },
     {
