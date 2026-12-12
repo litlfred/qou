@@ -67,6 +67,16 @@ has `sin α = c / U`. -/
 theorem mach_sin {U c t : R} (hU : U ≠ 0) (ht : t ≠ 0) : (c * t) / (U * t) = c / U := by
   field_simp
 
+/-- Option 1 (healing length, no mass): write `b = c² ℓ²`. Then stationarity reads
+`(ℓ k)² = (v / c)² - 1`: in units of `ℓ` the wake depends only on the ratio `v / c`; `ℓ` sets
+the scale, and no mass enters the shape. -/
+theorem stationary_healing {ω v c ℓ k : R} (hc : c ≠ 0) (hk : k ≠ 0) (hω : ω = v * k)
+    (hdisp : ω ^ 2 = c ^ 2 * k ^ 2 + (c ^ 2 * ℓ ^ 2) * k ^ 4) :
+    (ℓ * k) ^ 2 = (v / c) ^ 2 - 1 := by
+  have h := stationary_bogoliubov hk hω hdisp
+  field_simp
+  linear_combination h
+
 end Generic
 
 section Ordered

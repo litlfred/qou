@@ -29,3 +29,14 @@ In the boat frame a wave with wavevector covector `k` is stationary iff ω(k) = 
 
 ## Not shown
 No claim that the wake shape follows from the action; only that, given P1/P2, the dual construction fixes it. No Lean for the stationary-phase integral or the envelope itself, only its algebraic core. No numeric c_q/U check was done.
+
+## Result of the mass question (options 1 and 2, both Conditional)
+The owner asked "mass of what?" for b = ħ²/(4m²); the answer is the mass in the Madelung term, which QOU does not supply. Both routes were run.
+
+**Option 1, healing length with no mass.** Write b = c²ℓ². Then stationarity reads (ℓk)² = (U cosψ / c)² − 1 (`stationary_healing`, sorry-free). So the **shape** of the wake, in units of ℓ, depends only on the Mach ratio U/c; ℓ sets the scale and no mass enters the shape. Positive result for the shape, and nothing for the scale: ℓ is a free length.
+
+**Option 2, the electron's step mass under U-1.** ℓ = ħ_q/(2 κ c_q) with κ the step mass. At the proton pin (q₀ = 1.1099785827513808, ħ_q = 0.0990817, c_q = 9.09268), exact arithmetic gives for κ = 1 (m = m_e as the unit) ℓ = (q−1)²/(2q) = 0.0054484, half the Compton length of the units audit; for κ = E₀/m_e = 1/(q(q−1)) = 8.19, ℓ = 6.651e-4; for κ = c_q², ℓ = 6.590e-5. This is unit bookkeeping: ℓ = ħ/(2mc) is the reduced Compton length of m up to the pure number 1/2, and κ is exactly the open U-1 choice of the units audit (candidates differ by c², ħ_q, 1/f), not derived here.
+
+**Cross-check from the length thread** (reported by that session, not recomputed here): with the Gross–Pitaevskii convention ξ = ħ/(√2 m c), m_e gives 273.06 fm, m_π 0.9997 fm, the CAL-2 proxy Q_β/c² 178.35 fm and the U-1 step mass 33.33 fm; r_e(H₂)·α/ξ = 1.981 for m_e, 0.93 % from 2, not a hit at 0.1 % and expected by chance with four masses and several α powers. Both conventions (1/2 here, 1/√2 there) differ by a pure number, so the conclusion is the same: **the healing length does not remove the free unit; it needs m.** This ties the wake to the length-unit problem (M1 and M3 of the units audit) rather than solving it.
+
+Selection hazard: no ℓ was compared to a measured length to choose κ; the H₂ number above is the other thread's check and is recorded as a non-hit.
