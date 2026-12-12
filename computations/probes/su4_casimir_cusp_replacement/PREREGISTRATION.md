@@ -73,3 +73,15 @@ Reported, for baseline, R3, R5: signed median e = Q_model - Q_AME (MeV) in the f
 alpha-Q median, and alpha-Q median in A 157-198. Arithmetic: Fractions for the data; the q-number shape is evaluated in mpmath and rounded to a Fraction at 50 digits.
 Predictions: (1) R5 raises the high-x bands toward zero more than R3 (high-x signed median closer to 0 than R3's by at least 30 percent);
 (2) R5 binding median not worse than R3's by more than 10 percent relative; (3) R5 does not repair the alpha-Q A 157-198 worsening (its median stays above the baseline's).
+
+## Amendment 5 (corpus-derived surface part of the asymmetry energy; committed before it runs; coordinator relay 04:46Z)
+Literature context only (no number enters): Myers-Swiatecki and Danielewicz write a_A(A) = a_V/(1 + (a_S/a_V) A^(-1/3)), the surface-symmetry screening of the volume
+symmetry coefficient; the fitted ratio is about 2.3, quoted as context, never as input. Corpus facts (Lean PauliKineticSymmetryShape.lean, owner card 2026-12-11):
+production writes a_kin^FCC/(1 + kappa A^(-1/3)) [D^2 + D(D+4)]/A, D = |N-Z|, a_kin^FCC = 11.6732 MeV (derived, eps_F/3), kappa = 9/(4 q0) (a Reading), D^2 half derived,
+D(D+4) half a Reading. Since D^2 + D(D+4) = 8 T(T+1), it is a T(T+1) Casimir with a corpus scale. Rules (replace the model's own isospin part I, same construction as R3, no data):
+R7: I' = k7_A T(T+1), k7_A = -8 a_kin / (A (1 + kappa A^(-1/3))).   R8: derived half only, I' = k8_A Tz^2, k8_A = -4 a_kin / (A (1 + kappa A^(-1/3))).
+R9: R7 with the surface factor removed (kappa = 0), to isolate the screening. a_kin and kappa are the corpus values (q0 = proton pin); arithmetic in mpmath 60 dps, rounded to Fractions at 50 digits.
+Reported for baseline, R3, R7, R8, R9: signed median Q error by x band (esp. x >= 0.3), binding median and MSE, beta median/mean, alpha-Q median and at A 157-198; and R7's k_A against R3's projected k.
+Predictions: (1) R7's k_A has the sign of R3's projected k and is within a factor 3 of its median; (2) R7 does not beat R3 on binding median (R3 is a per-chain projection, R7 uses no chain information);
+(3) the surface factor matters: R9 is worse than R7 on binding median; (4) R8 (D^2 only) is worse than R7 on x >= 0.3 signed median.
+Nothing is wired; scope (a).
