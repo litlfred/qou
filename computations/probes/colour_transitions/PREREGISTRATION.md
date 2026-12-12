@@ -44,3 +44,8 @@ Diagnostic from the committed witness (references unverified, typed in the scrip
 
 ## 7. Result of E2 readings R1, R2 (run 2026-12-12, float64 diagnostic, `polyene_decay_arm_e2.py`)
 Same-sign long hops, errors vs unverified reference at N=1,2,3,4,11: nn-only +0.9/+12.8/+16.4/+21.4/+30.8 %; R1 t(d)=t1 q^-2(d-1): +0.9/+284/+492/+563/+464 %; R2 t(d)=h q^-(d-1) t1: +0.9/+35/+35/+41/+42 %. Same-sign long hops worsen every chain. Opposite-sign hops (sign chosen after seeing this, so a fit if adopted) give erratic non-monotone errors (R1 +2.4, +159, -9.2, +92 %): the gap closes at some N, so no improvement. Verdict: scope-(a) negative for both readings; "boundary-only hops" was not implemented (no preregistered boundary definition). Float64 here: not usable as a precision claim; any adopted result must be redone in mpmath.
+
+## 8. Arm E1' (written before the run): mass-gap chain, no decay rate
+Source: diatomic thread (Reeb pressure σσ = h², `ReebPressureBraided.lean`; Kenyon chain T = Δ + m², m² = (q-1)²/q = [2]_q - 2). Model: uniform 2N-site Dirichlet chain, mode j has λ_j = m² + 2 - 2cos(jπ/(2N+1)), excitation energy E_j = t1·sqrt(λ_j) (frequency of the pressure operator), gap = E_{N+1} - E_N. The unit t1 is the same as in the existing model; no new parameter.
+Falsifier: |Δλ|/λ > 10 % for any of N=2,3,4 against sourced references, or no saturation (gap → 0 as 1/N). Expected: no saturation, so a negative at large N. Reported either way.
+Result (float64 diagnostic): λ = 456, 755, 1054, 1354, 3457 nm at N=1,2,3,4,11 vs 165, 217, 268, 304, 455 (+177, +248, +293, +346, +660 %). No saturation, as expected. Scope-(a) negative for this reading (mass-gap chain with sqrt dispersion, scale t1). Not an exclusion of the pressure operator in other roles.
