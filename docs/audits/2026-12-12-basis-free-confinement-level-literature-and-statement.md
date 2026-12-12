@@ -426,3 +426,14 @@ of the braiding moves the remaining `θ_V` out. Sign: **θ, not θ⁻¹** (posit
 `ptr_V(stabilise β β_{V,V}) = β ∘ (id_X ⊗ θ_V)` holds unconditionally (`ptrRight_stabilise_twist`),
 which is the positive-crossing hypothesis that N13 and the N8/N2/N29 framing readings used.
 The negative curl (`β⁻¹`, `θ⁻¹`) is not proved; the `CurlIsTwist` class keeps both fields.
+
+### 15.4 Dual-cone candidate: what it is invariant under (2026-12-12)
+
+`QOU/PreTranscription/T2ConeInvariance.lean` (sorry-free, lean-direct exit 0) proves two
+invariances of the integer-point set `F(g)` of the dual cone of rows `g`: positive row rescaling
+(`feasible_rowScale`, i.e. rescaling a Wedderburn block by a positive `y_λ`) and relabelling of the
+lattice generators by a bijection (`feasible_reindex`). So, **for the candidate**, only the rows
+carry content and the generators' labelling does not. Scope (a). Not shown, and still the open
+claim: that the corpus Frobenius-positivity rows are a canonical family independent of the GS
+basis. A non-permutation unimodular change of basis does not preserve nonnegativity of
+coordinates, so no invariance under it is claimed.
