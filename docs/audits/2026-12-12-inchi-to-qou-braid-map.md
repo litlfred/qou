@@ -1,0 +1,46 @@
+# Mapping InChI to QOU objects: what an InChIKey fixes and what it cannot (2026-12-12)
+
+Scope (a), Conditional ansatz. Preregistration `computations/probes/inchi_braid_map/PREREGISTRATION.md` was committed before the run; probe `inchi_braid_probe.py`, output `probe.out.txt`. Exact arithmetic (sympy), no float64, no measured value used. Nothing wired. Owner steer 2026-12-12: the map need not give a unique word per InChIKey; a class is acceptable.
+
+## Literature
+- InChI Trust, "About the InChI standard" (fetched 2026-12-12): InChI is an IUPAC/InChI Trust open standard; layers cover connectivity, tautomerism, isotopes, stereo, charge; InChIKey is a fixed 27-character condensed form (Pletnev, 2008); versions 1.06 (2020), 1.07 approved 2024, code on GitHub. The page gives no hash details.
+- Heller et al., J. Cheminformatics 7:23 (2015), "InChI, the IUPAC International Chemical Identifier": InChIKey is SHA-256 of the InChI string, truncated and base-26 encoded; block 1 (14 characters) hashes the connectivity/formula layers, block 2 (8 characters) the stereo and isotopic layers, then one flag character (standard S), one version character, one protonation character. Quoted from memory of the paper, not re-fetched here; check before citing.
+- Thistlethwaite 1988 / Kauffman: the Kauffman bracket of the alternating link of a plane graph is a Tutte polynomial evaluation (used below for the Tait-graph key; planar graphs only).
+- Corpus: the valence rule "a bond uses one strand at each end, a nucleon has 3 strands" (`2026-12-05-port-cap-is-the-valence-budget.md`); edge = crossing in the Tait dictionary (`2026-12-05-tait-word-triangle-crossing.md`); the corpus builds no per-molecule word.
+
+## Plain answers
+- Is the InChIKey computable? Yes: a deterministic function of the structure (canonical numbering, then InChI string, then SHA-256, truncated). Same molecule in any atom order gives the same key (P1, 50 random orders on 14 molecules, all true).
+- Can it give a braid word? Not directly: the key is a hash and cannot be inverted. The InChI string can be parsed back to the structure, with two losses below. So the route is key (lookup label) and InChI string (parse) to bond graph to word.
+- What class does each layer fix? The map used (ansatz, not derived): atom = one strand of weight 3A (nucleon strands) and Z; a bond of order b = b band-generator crossings between the two atom strands.
+
+| InChI layer | QOU counterpart | Status |
+|---|---|---|
+| formula | strand multiset (element, count) | clean |
+| /i isotopic (incl. D, T) | mass number A, strand weight 3A | clean; verified H2, HD, D2, H2O, HDO, D2O (strand totals 6, 9, 12, 54, 57, 60) |
+| /c connectivity | bond graph, hence a Tait graph / link class | clean up to graph isomorphism |
+| /h hydrogens | leaf strands (explicit H) | clean |
+| bond order | b crossings per bond | GAP: InChI has no bond order (N2 and CO both give /c1-2); inferred from standard valence |
+| /q /p charge | charge weight | not tested, no counterpart built |
+| /b /t /m /s stereo | crossing sign (q versus q^-1 mirror) | not tested; plausible but nothing in the corpus fixes the sign convention |
+
+Class fixed: the InChI connectivity+formula block fixes the labelled bond graph up to isomorphism. The braid word is only fixed after choosing an edge order; different orders give words related by the band-generator moves, and the preregistered conjugacy-type invariants (exponent sum, permutation cycle type) are stable for all tested trees (50 orders each). The coarser, order-free class is the Tait-graph (Tutte) invariant, a quotient that loses information.
+
+## Results (probe.out.txt)
+| Test | Outcome |
+|---|---|
+| P1 InChI/InChIKey relabelling invariance | held for all 14 molecules |
+| P2 InChI-only route equals structure route | held for 11 of 14; failed for CO (valence rule gives order 2, structure carries triple bond with charges; InChI has neither) and for benzene (arbitrary Kekule alternation versus aromatic order 1.5). D2O was a parser miss, fixed before the table, still reported |
+| P3 word invariants over edge orders | held for trees and the diatomics; failed for cyclopropane (cycle type (3,6) not stable), as predicted; benzene held by accident of symmetry, not evidence |
+| P4 key collisions | the (weights + Tutte) key collides on ethanol vs dimethyl ether (both trees, Tutte x^8, same weights). So the link-class alone is too coarse; the labelled graph is needed. InChIKey block 1 is shared by isotopologues (H2, HD, D2; H2O, HDO, D2O) by design |
+| P5 | gaps listed above |
+
+N2 maps to a bond of order 3: Tutte x + y + y^2, the Tait graph of the trefoil closure. This is the ansatz, a reading, not a result about nitrogen. A tree (water, ethanol) gives only an unknot with nugatory crossings; the information is in the weights and the graph, not the link.
+
+## Proposed QOU-native key (Conditional, untested at scale)
+K = (sorted strand weights (Z, A), canonical form of the bond multigraph with orders). Tutte polynomial is a derived invariant of K, not a replacement. InChIKey is a hash of the same data, so tabulating both is cheap; the hash adds nothing the string does not, and the 1-in-collision-rate question is irrelevant to QOU because K is not hashed.
+
+## Open
+1. Bond order and charge: needs either the InChI /q layer plus a rule, or a different source (SMILES/mol file); CO shows the valence heuristic is wrong where charge separation matters.
+2. Edge-order canonicalisation for cyclic graphs (a Hamiltonian-cycle or InChI-numbering rule): P3 fails without one.
+3. Whether stereo corresponds to the sign of a crossing: no corpus statement; would need preregistration.
+4. Molecular beans and forces milestone `qou-bukc`: the beans mount is not available in this session, so no bean was created; links to add: diatomic constants (PR 13794), hydrogen lines (PR 13795), molecular colours, `qou-bukc`.
