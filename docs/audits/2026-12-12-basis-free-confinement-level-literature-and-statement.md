@@ -353,3 +353,28 @@ right trace is the braided closure with `θ` inserted. Found by reading `Mathlib
 (the sign is not settled); `T0CurlIsTwist.CurlIsTwist` states it as a Conditional class (no instance).
 Both sets (pivotal structures, twists) are torsors under monoidal automorphisms of `𝟭 C`, so the
 statement is a compatibility, not a consequence of the ribbon axioms alone.
+
+## 15. Lead tracker (bean `qou-nqnx`; PR 13853, issue 13852)
+
+Statuses: proved / Conditional / negative / open. Threads are named by title; ids are in bean `qou-nqnx`.
+"Mine" = this thread (Categorify GS confinement level without R).
+
+| # | Lead | Owner | Status | Commit / Lean names | Next step |
+|---|------|-------|--------|---------------------|-----------|
+| 1 | Basis-free confinement: dual-cone ILP | mine | Conditional (statement + Lean cone lemmas) | 28972ff63; `ConfinementConeILP` (`Feasible`, `lapForm_nonneg`, `ydelta_not_integral`) | test on a second example beyond the electrical network |
+| 2 | Twist jets, orders 1-2 | mine | proved (T0) | `T0TwistJetOrders` (`mono_on_singlet`, `mono_pair_commute`, `twist_unit`, `sl2_defect_top`) | order 3 is C³/6, nothing new; associator needed |
+| 3 | Kink lemma: ptr β_{V,V} = θ_V^{±1} (`CurlIsTwist`) | mine | Conditional, no instance | 10d6838af; `T0CurlIsTwist` | prove for `pivotalOfRibbon` via balancing + cup naturality + `twist_dual`; sign unsettled |
+| 4 | N13 Markov II | N-table thread | Conditional on #3 | `ptrRight_stabilise_pos/neg` | N-table thread to consume |
+| 5 | N8 / N2 / N29 framing readings | N-table thread | Conditional on #3 | same | same |
+| 6 | N30 meson θ_W = q^(8/3) | N-table thread | Conditional (class `ColourTwistValue`, no instance) | 44dbd4a16; `T2ColourTwistValue.meson_singlet_scalar` | derive θ_W from the Casimir (#12) |
+| 7 | N32 framing normalisation | N-table thread | open, not tested here | none | route via #3 |
+| 8 | N46 Gröbner/Tor bound | N-table thread | open | `computations/probes/hecke_gs_orders` | n=5 Tor, non-deglex orders |
+| 9 | N24 positivity | N-table thread | open, not tested here | none | check against the ILP cone (#1) |
+| 10 | E3 / E4 / E8 jets (eightfold) | eightfold thread | open, not tested here | none | apply jets of θ |
+| 11 | Kim / Grothendieck-Teichmüller | mine | audit section only (§13) | c2d36f517 | ingest Kim 2005/2009 (not held) |
+| 12 | Casimir / Cartan in braided terms | Cartan thread | open | none yet | thread "Prove twist-Casimir and Cartan in braided terms" |
+| 13 | Order-2/3 associator jet | mine | open | none | Φ_KZ term ζ(2)[t12,t23] |
+| 14 | Tor / Quillen at n=5 | mine | partial (N3, N4 done) | `probe/tor.py`, f2dfbb8ca | run n=5 |
+| 15 | QU/A and symmetric operads | mine | negative for the obstruction (braided, not symmetric) | audit §12.3 | none |
+| 16 | Reeb pressure remarks | fluid thread (PR 13851) | open | `ReebPressureBraided` (sibling PR) | cross-link after PR 13851 merges |
+| 17 | Scorecard / SM rows | SM and scorecard threads | open | none | consume #2, #3, #6 |
