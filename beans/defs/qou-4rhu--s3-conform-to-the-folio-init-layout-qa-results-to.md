@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:10:15Z
-updated_at: 2026-12-07T16:40:00Z
+updated_at: 2026-12-12T16:05:00Z
 parent: qou-n4r9
 ---
 
@@ -52,3 +52,6 @@ Session: https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W. Checked agains
 
 ## 2026-12-07 — re-measured; README part re-done (session https://claude.ai/code/session_01Qmmkt4s47BGsjsqQdA34Se, thread "Finish the cat-harness migration")
 Part 1 (QA to qa-reports) landed in #7518. Part 2 had slipped (5 README sections stale); qou#12959 re-syncs them. The PDF column needs litlfred/cat-harness-tools#2649 (gh-pages listing 72 MB > 64 MiB git buffer). Part 4 open: check:layout-norms flags 5 dirs declared inside folio/ (4 lean/ dirs, folio/references) — owner call. Details: /mnt/project-files/cat-harness-migration-2026-12-07/stories-remeasure.md (project files).
+
+## 2026-12-12 progress
+- 2026-12-08: #12959 (README regenerated) merged. README part closes when cat-harness-tools#2649 (git-refs buffer) merges; part 4 layout norms stays an owner call.
