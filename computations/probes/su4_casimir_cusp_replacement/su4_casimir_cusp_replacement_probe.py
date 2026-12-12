@@ -11,7 +11,9 @@ rat = lambda x: F(str(x))
 import mpmath as _mp
 _mp.mp.dps = 60
 from qou_substrate.constants import Q_50_DIGIT_STR as _Q0
-AKIN = rat("11.6732")  # a_kin^FCC, Lean PauliKineticSymmetryShape.lean (derived eps_F/3)
+# a_kin^FCC (derived eps_F/3), read from its corpus witness at full precision
+AKIN = F(json.load(open(os.path.join(ROOT, "computations/probes/tf-cg-half-twist-k2-ladder-unification.witness.json")), parse_float=str)
+         ["data"]["tfcg_ribbon_framing_and_k2_scales"]["a_kin_k1_fcc_mN_MeV"][:50])
 KAPPA = F(str(_mp.nstr(9 / (4 * _mp.mpf(_Q0)), 50)))  # kappa = 9/(4 q0), a Reading
 A3 = lambda A: F(str(_mp.nstr(_mp.mpf(A) ** (-_mp.mpf(1) / 3), 50)))
 QN_EXP = rat("0.78233")
