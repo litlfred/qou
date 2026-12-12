@@ -1,5 +1,17 @@
 # Beta decay: the bond-class and symmetry lever, consolidated table (2026-12-12)
 
+## Summary of parts 1 to 15 (read this first)
+What was tried. Fifteen preregistered, zero-fit comparison probes on one lever: the committed strong contact budget gains 7.73 MeV per Z step against the 13.79 MeV the corpus Coulomb needs (shortfall 6.07 MeV), which leaves the composite beta median at 122 %. Nothing in the model, the committed witnesses or ACCURACY.md changed.
+What each part recovered.
+- Parts 1 to 3 (bond-class shares): no counting-, group-theory or placement-derived unlike/like share recovers the shortfall without breaking parent binding; the best share, 56 %, is not derived. Casimir pair energy withdrawn (erratum).
+- Parts 4 to 6 (derived D^2 symmetry half S2, a_kin 11.6732 MeV, production value; part 11 corrected my earlier 13.1426): adding it recovers 106 % of the shortfall, beta median 0.456, parent binding error 9.9 % un-anchored.
+- Parts 7 and 8 (level): a fitted per-nucleon level constant brings the parent error to 2.03 % (S2) or 3.33 % (committed); a level-neutral anchor gives 5.2 to 6.4 %, population dependent. Part 7 is a labelled one-parameter fit and never a scored column.
+- Parts 9 and 10 (placement): a charge-independent mixed placement does not make the cells track D/A (Spearman 0.10 to 0.18) and lowers the Z step.
+- Part 11: constant correction, no conclusion changed. Part 12 (with PR 13722's screened replacement R7, which swaps instead of adds): beta median 0.433, parent error 7.67 % alone, 3.09 % with a level constant.
+- Parts 13 to 15 (level anatomy): the level is not a constant (R7 residual per nucleon runs from -0.99 at A below 40 to -0.20 above 220), it is a surface-like term, -4.09 A^(-1/3) per nucleon after R7 plus 0.32 MeV volume offset (diagnostic fit). The committed strong budget carries a boundary deficit -14.73 A^(2/3) MeV against a bulk 12.84 A MeV (edges -7.91, faces -4.30, tetrahedra -1.66, hinges -0.86 per nucleon times A^(1/3)); the R7 mismatch is 28 % of that surface term. A single constant worsens A above 220 (0.84 % to 4.95 % for the committed model).
+What stays open. (1) A derivation of the unlike share s_u = 1. (2) A derived surface coefficient for the strong cells: the model's strong surface term looks too large by about a quarter, with the cell-type split and the Z dependence of the mixed-class counts unresolved. (3) A derived volume level. (4) Whether PR 13745's declining strong-part ratio is the same mismatch (its fit R = 0.940 + 0.520 x, R^2 0.37; the match of its slope with my edge ratio 0.518 is a coincidence of different quantities, not corroboration). (5) The owner decision on the model-structure card: option (c) is the default, (d) replacement and (b) with a level anchor are the stated upgrade paths. Quote a_kin = 11.6732 whenever R7 is quoted.
+Falsified predictions on this lever (kept in the per-part results): P27, P29, P31, P45, SH2, P54 (sign), P56, P58.
+
 Scope: one lever, the per-Z-step shortfall of the committed strong contact budget in the composite beta-minus Q (1009 transitions). Every row is a probe in `computations/probes/beta_bond_class_split/` (PR 13738, draft). Preregistrations and results per part are in that directory's `PREREGISTRATION.md`. Model, committed witnesses and ACCURACY.md are untouched; nothing is wired. Scope of every negative below is (a): the construction tested, alone, as stated.
 
 ## Baseline
