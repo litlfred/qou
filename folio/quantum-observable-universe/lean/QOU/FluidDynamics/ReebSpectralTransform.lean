@@ -19,7 +19,7 @@ Generic commutative ring `R` with `q * qi = 1`; no division, no measured value.
   in `p`.
 * **Duality.** Inverting the weight (`q ↔ qi`, Tait/Kron inversion) exchanges the symbols
   (`symbol_dual`).
-* **Conjecture class** `BackscatterLengthIsCompton`: the unit step of the lattice is the reduced
+* **Conjecture class** `BackscatterLengthIsUnitLength`: the unit step of the lattice is the reduced
   Compton length of CAL-1. Open: no instance. Units erratum (2026-12-12, `docs/audits/diatomic/UNITS.md`):
   the scored rule used `ħc/E_h = λ_C/α²`, not `λ_C`; `compton` is data, so no theorem changes.
 -/
@@ -73,21 +73,38 @@ theorem double_pole_response (q : R) :
   · simp [response, coeff_one, coeff_succ_X_mul]
     ring
 
-/-- Conjecture: the unit step of the lattice is the reduced Compton length of CAL-1, so a bond
-length is `|Q| · ƛ_C · profile`. `compton` is carried as data; no value is assumed. -/
-class BackscatterLengthIsCompton (R : Type*) [CommRing R] (q qi : R) where
-  compton : R
+/-- Conjecture: the unit step of the lattice is a unit length `unitLength` carried as data (no value
+assumed), so a bond length is `|Q| · unitLength · profile`. The scored rule used the Hartree-energy
+length `ħc/E_h = ƛ_C/α²`, not the Compton length `ƛ_C` (`docs/audits/diatomic/UNITS.md`). Renamed
+2026-12-12 from `BackscatterLengthIsCompton` (deprecated alias below). -/
+class BackscatterLengthIsUnitLength (R : Type*) [CommRing R] (q qi : R) where
+  unitLength : R
   profile : ℕ → R
   conj : q * qi = 1
   unit_profile : profile 1 = 1
   length : ℕ → R
-  length_eq : ∀ p, length p = (q + qi - 2) * compton * profile p
+  length_eq : ∀ p, length p = (q + qi - 2) * unitLength * profile p
 
-theorem unit_length {q qi : R} [BackscatterLengthIsCompton R q qi] :
-    BackscatterLengthIsCompton.length (q := q) (qi := qi) 1
-      = (q + qi - 2) * BackscatterLengthIsCompton.compton (q := q) (qi := qi) := by
-  rw [BackscatterLengthIsCompton.length_eq, BackscatterLengthIsCompton.unit_profile (q := q) (qi := qi)]
+theorem unit_length {q qi : R} [BackscatterLengthIsUnitLength R q qi] :
+    BackscatterLengthIsUnitLength.length (q := q) (qi := qi) 1
+      = (q + qi - 2) * BackscatterLengthIsUnitLength.unitLength (q := q) (qi := qi) := by
+  rw [BackscatterLengthIsUnitLength.length_eq, BackscatterLengthIsUnitLength.unit_profile (q := q) (qi := qi)]
   ring
+
+@[deprecated BackscatterLengthIsUnitLength (since := "2026-12-12")]
+abbrev BackscatterLengthIsCompton := @BackscatterLengthIsUnitLength
+@[deprecated BackscatterLengthIsUnitLength.unitLength (since := "2026-12-12")]
+abbrev BackscatterLengthIsCompton.compton := @BackscatterLengthIsUnitLength.unitLength
+@[deprecated BackscatterLengthIsUnitLength.profile (since := "2026-12-12")]
+abbrev BackscatterLengthIsCompton.profile := @BackscatterLengthIsUnitLength.profile
+@[deprecated BackscatterLengthIsUnitLength.length (since := "2026-12-12")]
+abbrev BackscatterLengthIsCompton.length := @BackscatterLengthIsUnitLength.length
+@[deprecated BackscatterLengthIsUnitLength.length_eq (since := "2026-12-12")]
+theorem BackscatterLengthIsCompton.length_eq {q qi : R} [BackscatterLengthIsUnitLength R q qi] (p : ℕ) :
+    BackscatterLengthIsUnitLength.length (q := q) (qi := qi) p
+      = (q + qi - 2) * BackscatterLengthIsUnitLength.unitLength (q := q) (qi := qi)
+        * BackscatterLengthIsUnitLength.profile (q := q) (qi := qi) p :=
+  BackscatterLengthIsUnitLength.length_eq p
 
 /-! ### Item 1: one-sided (forward-hit) response -/
 
@@ -153,17 +170,26 @@ theorem qCompton_numerator (q qi : R) (h : q * qi = 1) :
 
 /-- Reading `R-C` (one choice, not derived): the physical `ħ` and `c` are the unit-frame constants,
 and the q-frame constants `ħ_q`, `c_q` multiply them; the lattice unit step is then the q-frame
-reduced Compton length `ħ_q / (m c_q)`, i.e. `|Q|` times the ordinary one `compton0`. -/
-class QFrameComptonReading (R : Type*) [CommRing R] (q qi : R) where
-  compton0 : R
+reduced Compton length `ħ_q / (m c_q)`, i.e. `|Q|` times the ordinary one `unit0`. Renamed 2026-12-12
+from `QFrameComptonReading`; `unit0` is the ordinary unit length (the scored rule used `ħc/E_h`, see
+`UNITS.md`). -/
+class QFrameUnitReading (R : Type*) [CommRing R] (q qi : R) where
+  unit0 : R
   step : R
   conj : q * qi = 1
-  step_eq : step = (1 - qi) * (q - 1) * compton0
+  step_eq : step = (1 - qi) * (q - 1) * unit0
 
-theorem step_eq_pressure {q qi : R} [QFrameComptonReading R q qi] :
-    QFrameComptonReading.step (q := q) (qi := qi)
-      = (q + qi - 2) * QFrameComptonReading.compton0 (q := q) (qi := qi) := by
-  rw [QFrameComptonReading.step_eq, qCompton_numerator q qi (QFrameComptonReading.conj (q := q) (qi := qi))]
+theorem step_eq_pressure {q qi : R} [QFrameUnitReading R q qi] :
+    QFrameUnitReading.step (q := q) (qi := qi)
+      = (q + qi - 2) * QFrameUnitReading.unit0 (q := q) (qi := qi) := by
+  rw [QFrameUnitReading.step_eq, qCompton_numerator q qi (QFrameUnitReading.conj (q := q) (qi := qi))]
+
+@[deprecated QFrameUnitReading (since := "2026-12-12")]
+abbrev QFrameComptonReading := @QFrameUnitReading
+@[deprecated QFrameUnitReading.unit0 (since := "2026-12-12")]
+abbrev QFrameComptonReading.compton0 := @QFrameUnitReading.unit0
+@[deprecated QFrameUnitReading.step (since := "2026-12-12")]
+abbrev QFrameComptonReading.step := @QFrameUnitReading.step
 
 /-! ### Ratio-only form: the unit cancels, so Reading R-C is not needed -/
 
@@ -187,10 +213,10 @@ theorem ratio_to_unit_shell {q : R} [StepRatioRule R q] (p : ℕ) :
 
 /-- Reading R-C sits on top of the ratio rule only for absolute lengths: with it the unit is
 `|Q|` times the ordinary Compton length. Ratios do not use it. -/
-theorem absolute_needs_unit {q qi : R} [StepRatioRule R q] [QFrameComptonReading R q qi]
-    (h : StepRatioRule.U (q := q) = QFrameComptonReading.step (q := q) (qi := qi)) (p : ℕ) :
+theorem absolute_needs_unit {q qi : R} [StepRatioRule R q] [QFrameUnitReading R q qi]
+    (h : StepRatioRule.U (q := q) = QFrameUnitReading.step (q := q) (qi := qi)) (p : ℕ) :
     StepRatioRule.len (q := q) p
-      = (q + qi - 2) * QFrameComptonReading.compton0 (q := q) (qi := qi) * shellSum q p := by
+      = (q + qi - 2) * QFrameUnitReading.unit0 (q := q) (qi := qi) * shellSum q p := by
   rw [StepRatioRule.len_eq, h, step_eq_pressure]
 
 /-! ### Why one-sided: two first-order causal laws, and the mirror pole changes the profile -/
