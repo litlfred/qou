@@ -71,3 +71,14 @@ Probe: `computations/probes/framed_trace_low_nuclides/framed_trace_rows.py`, out
 
 m_μ, α_em⁻¹ and m_K/m_π are not word traces and do not move. delta_S was not computed.
 Caveats: the Markov normalisation μⁿ is not applied; the 72 consumer files were counted, not rerun.
+
+## Addendum 3: Markov normalisation μⁿ (checked, not adopted)
+
+Markov invariance gives μ = q^N / z = [2] at N=2. Multiplying by μ^n (n = 3 strands) on top of the framed trace:
+
+| cell | framed | framed × μ³ | vs CODATA (framed → framed × μ³) |
+|---|--:|--:|--:|
+| scored V³ (e=0) | 0.3499 MeV | 2.845 MeV | −55.28 % → +263.7 % |
+| nuc11_interleaved (e=3) | 0.3747 MeV | 3.047 MeV | −52.10 % → +289.5 % |
+
+μⁿ changes the scored V³ row too, which has e=0, so it is not a framing effect. The scored trace already carries its own [2]-type normalisation, so applying μⁿ on top double-counts it. The worse nuc11 cell is the factor q^(−6) = 0.5347 from e=3; nothing here shows it is physical. Not adopted. delta_S_short_normal_form (raw trace 0.106236, word not yet extracted) is not framed: its exponent sum is needed first.
