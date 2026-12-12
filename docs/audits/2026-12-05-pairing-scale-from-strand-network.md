@@ -237,3 +237,17 @@ P54 (t = 1 spread < 25 %) failed; P55 (t = 1 median r in [0.67, 1.5]) failed; P5
 - Next on this route, if wanted: t = 3 and more through the Richardson–Gaudin equations, which are algebraic, so a certified polynomial root isolation would replace the dimension cap without a numeric solver.
 
 Scope (a). Nothing wired, no Lean class, no measured value in any proof.
+
+## Addendum 21 — held-out stress test of the omega(A)/A shape (prereg 21, scope (a))
+
+Prereg [PREREGISTRATION_ASHAPE_HELDOUT.md](../../computations/probes/pairing_strand_scale/PREREGISTRATION_ASHAPE_HELDOUT.md) before [ashape_heldout_probe.py](../../computations/probes/pairing_strand_scale/ashape_heldout_probe.py). 8 equal-log bins over A 17-400; the last (A > 270) has no AME points, so 7 are scored (bin median A = 21, 32, 47, 70, 103, 152, 210; observed Delta3 1.414, 1.068, 1.006, 0.994, 0.974, 0.855, 0.689 MeV). One scale per candidate (median of obs/f).
+
+| trial | result | pass |
+|---|---|---|
+| H1 absolute level 13.21*omega/(2A) vs observed | pred/obs 1.33, 1.16, 1.40, 0.95, 0.99, 1.07, 0.96 | no (bins 1-3 off by 16-40 %) |
+| H2 step omega: CV of obs/f | 14.1 % (A^(-1/2) 20.7 %, flat 20.5 %, **A^(-1/3) 10.1 %**) | no: does not beat the A^(-1/3) control |
+| H3 smooth omega_s: CV | 14.8 % | no |
+| H5 slope inside HO shell intervals (positive Delta3 only; deviation from prereg, negatives cannot be logged) | 16-40: -0.34, 40-80: +0.26, 80-140: 0.00, 140-224: -0.47, 224-336: -2.5 (noise-dominated), predicted -1 | no |
+| H6 bump at A 100-150 (bin A=103) | normalised obs/pred 1.08 step, 1.15 smooth | step within 15 %; no drop visible in the A 181-270 bin (1.11); nothing above 270 in the data |
+
+Result (prediction held in direction): the three-band match of Addendum 20 does not survive the held-out bins. omega(A)/A (CV 14 %) is no better than the plain A^(-1/3) law (CV 10 %), the smooth variant does not help, and the absolute level misses the lightest bins by 16-40 %. The shell-interval slopes do not follow -1, mostly because within one shell the Delta3 values are dominated by noise and by the step in omega between closed shells. So the shape is not established; Addendum 20 should be read as a coincidence of two ratios, not as a derivation. The +25 % bump at 100-150 appears here only as 1.08-1.15, depending on the omega form, and the drop above 220 cannot be tested (no points above 270 pass the 15-point rule). The ΔN = 2 shell thread and PR 13743 were not available as machine-readable inputs for this probe; the cross-check with them is left open. Nothing wired; no Lean class.
