@@ -3,8 +3,8 @@
  "owner": "2026-12-12 Matrix to End",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "type": 33503,
-  "literal": 1986
+  "type": 33380,
+  "literal": 1968
  },
  "files": {
   "appendix-standard-model/sm-gauge-truncation.lean": {
@@ -3705,22 +3705,6 @@
   },
   "lean/QOU/Transcendental/CompactQuantumMetrics/SDPStrongDuality.lean": {
    "type": 11
-  },
-  "lean/QOU/Transcendental/EightfoldWay/Sl3QuadraticCasimir.lean": {
-   "type": 16,
-   "literal": 8
-  },
-  "lean/QOU/Transcendental/EightfoldWay/UqSl3CasimirFundamental.lean": {
-   "type": 24,
-   "literal": 2
-  },
-  "lean/QOU/Transcendental/EightfoldWay/UqSl3DrinfeldU.lean": {
-   "type": 56,
-   "literal": 1
-  },
-  "lean/QOU/Transcendental/EightfoldWay/UqSl3FundamentalGenerators.lean": {
-   "type": 27,
-   "literal": 7
   },
   "lean/QOU/Transcendental/FluidDynamics/BeltramiSteadyEuler.lean": {
    "type": 6,
