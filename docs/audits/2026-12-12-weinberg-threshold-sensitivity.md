@@ -46,3 +46,21 @@ Koide quotient already use, so a rule fixed there would fix `t` here. That is a 
 
 Next: preregister a test of whether the corpus's existing fibre-counting rule (which blocks use `[n]_q` for a count and
 which use the integer) assigns the genus a unique reading, before any value is compared with data.
+
+## Addendum: what corpus rule stands behind each candidate (measured by grep, 2026-12-12)
+
+The only corpus rule that carries Bring's genus into a q-integer is `QOU.EightfoldWay.TorusGenusIndexReading`
+(`genusIndex_reading`, `torusGenus_four_iff`): the 2-strand torus knot of genus `g` is `T(2, 2g+1)`, so genus enters
+as the **index** `N = 2g + 1` of `[N]_q[N+1]_q`, giving `P_9` for the electromagnetic tree and `P_3` for the kaon/pion
+core. That block calls itself a Reading, found with both targets known, so post hoc.
+
+- No rule in the corpus sends genus 4 to `[4]_q` or to `[2]_q²`. Those two candidates are dressings with no stated
+  counting rule behind them; neither follows from the `N = 2g + 1` reading, which would give `[9]_q[10]_q`-type products.
+- `t = 4` reads the genus as the bare integer. It is the only candidate that uses the genus as the corpus states it,
+  but the corpus never says the running period is a genus.
+- So the integer-versus-q-integer question of point 3 has **no corpus rule on either side**; the rule that exists
+  indexes by `2g + 1`. This ranks the candidates by derivational support only. It does not select `t = 4`: its
+  sin²θ_W is 6534 ppm above the comparison value, and a candidate with no rule behind it is not thereby ruled out (scope a).
+
+Blocked on: a stated rule for what the running period counts (strand pairs, genus handles, or Sweedler hops). That
+is a modelling choice for the owner, not a computation.
