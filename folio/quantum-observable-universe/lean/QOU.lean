@@ -3261,6 +3261,12 @@ import QOU.Transcendental.MassTheory.SWGaussianLogNormalMoments
 import QOU.Transcendental.MassTheory.SaddleOffsetZeroCut
 import QOU.Transcendental.MassTheory.SchwingerMeasureShape
 import QOU.Transcendental.MassTheory.SegmentCollisionDatum
+import QOU.Transcendental.MassTheory.SegmentCollisionDatum.ChiralOfResidueOdd
+import QOU.Transcendental.MassTheory.SegmentCollisionDatum.MinimiserEqPiDivTwo
+import QOU.Transcendental.MassTheory.SegmentCollisionDatum.MirrorSymmetricIffResidueEven
+import QOU.Transcendental.MassTheory.SegmentCollisionDatum.SegEnergyNegD
+import QOU.Transcendental.MassTheory.SegmentCollisionDatum.SegEnergyReflect
+import QOU.Transcendental.MassTheory.SegmentCollisionDatum.ΘstarEqPiDivTwoOfAchiral
 import QOU.Transcendental.MassTheory.SlotRealEvaluation
 import QOU.Transcendental.MassTheory.SlotRealEvaluation.SlotEConvergesTo
 import QOU.Transcendental.MassTheory.SlotSinhHornSplit
