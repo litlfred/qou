@@ -1,15 +1,3 @@
-Let $K$ be a knot with $g(K) \leq 4$. Every knot has a finite
-unknotting number $u(K)$: some diagram of $K$ becomes a diagram of the
-unknot $0_1 = T_{1,0}$ after $u(K)$ crossing changes. A crossing change
-is an involution on diagrams, so performing the same $u(K)$ crossing
-changes on that diagram of $T_{1,0}$ returns the diagram of $K$. Since
-$T_{1,0} \in \mathcal{G}$
-([torus-knot generators](#prop:torus-knot-generators)), the knot $K$ is
-reachable from $\mathcal{G}$ by a sequence of $u(K)$ Skein crossing
-changes. This proves the first two sentences of the statement.
+**Proof.** The idea is that a crossing change can be undone, so a route from $K$ down to the unknot, read backwards, is a route from the unknot up to $K$. Every diagram of a knot becomes a diagram of the unknot after changing some of its crossings, so every knot $K$ has a finite unknotting number $u(K)$ \cite{lickorish1997}: some diagram of $K$ becomes a diagram of the unknot $0_1 = T_{1,0}$ after $u(K)$ crossing changes. A crossing change is an involution on diagrams, so performing the same $u(K)$ crossing changes on that diagram of $T_{1,0}$ returns the diagram of $K$. Since $T_{1,0} \in \mathcal{G}$ ([torus-knot generators](#prop:torus-knot-generators)), $K$ is reachable from $\mathcal{G}$ by $u(K)$ Skein crossing changes.
 
-The argument uses neither the genus bound nor the remaining six
-generators: crossing changes applied to $T_{1,0}$ reach every knot type.
-In particular they reach every knot type that admits a
-:refterm[localized knot]{#localized-knot} structure in the Descartes
-universe, which is the last sentence of the statement. $\square$
+The argument uses neither the genus bound nor the remaining six generators, so the two "in particular" clauses are special cases: knots of genus at most $4$, and knot types admitting a :refterm[localized knot]{#localized-knot} structure, are knots. Intermediate diagrams along the route may have any genus; the genus bound of [embeddability closure](#thm:embeddability-closure) concerns the linking moves and the two named Skein descendants, not arbitrary crossing changes. $\square$

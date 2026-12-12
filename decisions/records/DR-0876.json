@@ -1,0 +1,135 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0876",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Group B narrative proofs: apply all the suggested statement fixes (restate false statements, name hidden hypotheses, reclassify data-only or unproved propositions as remark…",
+  "decides": "Apply the 45 suggested statement fixes from group B's decisions file?",
+  "statement": "Group B narrative proofs: apply all the suggested statement fixes (restate false statements, name hidden hypotheses, reclassify data-only or unproved propositions as remark, definition or conjecture) as draft PRs; merge needs the owner's tap.",
+  "topics": [
+    "merge",
+    "pull-requests",
+    "decision-cards",
+    "paper",
+    "conjectures"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Apply all as draft PRs",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L941",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L941",
+      "quote": "Apply all as draft PRs"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgPuM9uXqd5Z5J24u8LeqCmp"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#12919",
+      "url": "https://github.com/litlfred/qou/pull/12919"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#12920",
+      "url": "https://github.com/litlfred/qou/pull/12920"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#12924",
+      "url": "https://github.com/litlfred/qou/pull/12924"
+    },
+    {
+      "kind": "file",
+      "ref": "issue #12919; PRs #12920–#12924; list in the thread file `narrative-proofs-2026-12-07/groupB/owner-decisions.md`"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 941"
+    }
+  ],
+  "summary": "Group B narrative proofs: apply all the suggested statement fixes (restate false statements, name hidden hypotheses, reclassify data-only or unproved propositions as remark…",
+  "createdAt": "2026-12-07",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L941",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "12919",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "12920",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "12924",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

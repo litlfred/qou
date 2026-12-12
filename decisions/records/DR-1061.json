@@ -1,0 +1,66 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1061",
+  "status": "recommended",
+  "kind": "change-set",
+  "title": "Prove the VSEPR symmetric geometries are global minima (qou-0wma)",
+  "decides": "Should PR #13487 land: Prove the VSEPR symmetric geometries are global minima (qou-0wma)?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "litlfred",
+      "kind": "person",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#13487",
+      "url": "https://github.com/litlfred/qou/pull/13487"
+    }
+  ],
+  "raisedAt": "2026-12-11T15:29:08Z",
+  "history": [
+    {
+      "at": "2026-12-11T15:29:08Z",
+      "transition": "raise",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "PR opened"
+    }
+  ],
+  "summary": "Prove the VSEPR symmetric geometries are global minima (qou-0wma)",
+  "createdAt": "2026-12-11T15:29:08Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13487",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13487",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

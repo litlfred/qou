@@ -17,10 +17,11 @@
 
     · tree term  q·[9]_q·[10]_q   — prop:em-coupling-projection /
       prop:alpha-em-categorical-trace-ratio (Lean-proved bare form).
-    · zero-mode  2/(3π) = 2g/(4π(g−1))|_{g=4} — prop:photon-ir-zero-mode-
-      bring / prop:em-coupling-bring-zero-mode; imported here as the
-      sorry-free `QOU.Archimedean.bringZeroModeValue` with the proved
-      identity `hodgeRatio_at_g4` (PR #2114).
+    · zero-mode  2/(3π) = 2g/(4π(g−1))|_{g=4} — the arithmetic identity is
+      imported here as the sorry-free `QOU.Archimedean.bringZeroModeValue`
+      with the proved identity `hodgeRatio_at_g4` (PR #2114); its
+      identification as the photon zero-mode shift of 1/α is conjectural
+      (conj:photon-ir-zero-mode-bring / conj:em-coupling-bring-zero-mode).
     · 8π = π·b₁ = π·dim H¹(M_Bring)  — PR #1552.
     · loop factor (1 − h²α), h = q − q⁻¹ the convention-D Hecke skein
       parameter: the vertex-pair scalar −h² is `barOdd_eq`, and its use as
@@ -44,8 +45,8 @@
 
   -- Ref: [leitner2026] prop:em-coupling-fixed-point
   -- Ref: [leitner2026] prop:em-coupling-projection (tree q[9]_q[10]_q)
-  -- Ref: [leitner2026] prop:em-coupling-bring-zero-mode (2/(3π))
-  -- Ref: [leitner2026] prop:photon-ir-zero-mode-bring (8π = π·b₁)
+  -- Ref: [leitner2026] conj:em-coupling-bring-zero-mode (2/(3π), conjectural identification)
+  -- Ref: [leitner2026] conj:photon-ir-zero-mode-bring (8π = π·b₁, conjectural identification)
   -- Ref: [leitner2026] 2026-11-28 bar-odd ruling (vertex-pair scalar −h², `barOdd_eq`)
 -/
 
@@ -71,8 +72,9 @@ noncomputable def treeInverse (q : ℝ) : ℝ :=
   q * qIntReal 9 q * qIntReal 10 q
 
 /-- The constant part `T = q·[9]_q·[10]_q + 2/(3π)` of the
-    self-consistency relation: the proved tree term plus the proved
-    Bring zero-mode shift `2/(3π) = bringZeroModeValue` reused from
+    self-consistency relation: the proved tree term plus the constant
+    `2/(3π) = bringZeroModeValue` (conjecturally the Bring zero-mode shift,
+    conj:photon-ir-zero-mode-bring) reused from
     `QOU.Archimedean.EmCouplingBringZeroMode`. -/
 noncomputable def alphaInvConst (q : ℝ) : ℝ :=
   treeInverse q + bringZeroModeValue
@@ -80,7 +82,8 @@ noncomputable def alphaInvConst (q : ℝ) : ℝ :=
 /-- Fixed-point normalization coefficient `H = [2]_q/(8π)`. The `8π = π·b₁`
     is the proved harmonic-1-form count on Bring's surface (PR #1552);
     the identification of the exact O(α²) correction to `H` with a
-    `B₃(ℂ)` Bloch class is the sole open input (the class field below). -/
+    `B₃(ℂ)` Bloch class is the open input carried by the class field below
+    (the zero-mode identification of `2/(3π)` is a separate conjecture). -/
 noncomputable def habiroNorm (q : ℝ) : ℝ :=
   qIntReal 2 q / (8 * Real.pi)
 
@@ -125,13 +128,17 @@ theorem fixedPoint_iff_cubic (q α : ℝ) (hα : α ≠ 0) :
 
     · `alpha_pos` — the candidate coupling is positive (so the cubic ⇔
       fixed-point clearing of `1/α` is valid);
-    · `b3_normalization` — the **only** conjectural ingredient: the exact
+    · `b3_normalization` — the only conjectural ingredient that enters as a
+      Lean hypothesis: the exact
       O(α²) self-energy normalization of the fixed point is
       `H·(1 − h²α)` with `H = [2]_q/(8π)` the archimedean image of a
       class in the Bloch group `B₃(ℂ)`; equivalently, `α` solves the
       self-consistency relation `IsAlphaEmFixedPoint q α`. The tree term
-      `q[9]_q[10]_q` and the zero-mode `2/(3π)` are proved sorry-free
-      upstream — they are NOT part of this hypothesis.
+      `q[9]_q[10]_q` and the constant `2/(3π) = 2g/(4π(g−1))|_{g=4}` are
+      proved sorry-free upstream as identities — they are NOT part of this
+      hypothesis. That `2/(3π)` is the photon zero-mode shift is the separate
+      conjecture conj:photon-ir-zero-mode-bring; this file uses only the
+      constant.
 
     No measured value appears here (owner ruling 2026-11-27: no empirical
     predictions in formal statements). The comparison of the root with
@@ -160,7 +167,8 @@ class AlphaEmFixedPointNormalization (q α : ℝ) : Prop where
     Under `AlphaEmFixedPointNormalization q α`, the physical fine-structure
     constant `α` is a root of the characteristic cubic
     `P(α) = −h²H·α³ + H·α² + T·α − 1` built from the proved tree term
-    `q[9]_q[10]_q`, the proved zero-mode `2/(3π)`, and the
+    `q[9]_q[10]_q`, the zero-mode constant `2/(3π)` (its identification as
+    the photon zero-mode shift is the conjecture photon-ir-zero-mode-bring), and the
     `H = [2]_q/(8π)` normalization.
 
     The root characterization `alphaCubic q α = 0` is DERIVED from the

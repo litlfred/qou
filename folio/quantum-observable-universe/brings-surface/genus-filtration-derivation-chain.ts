@@ -13,6 +13,7 @@ export default remark({
   ],
   uses: ["conj:fibre-rank-naturality", "conj:fibre-polynomial-growth", "prop:genus-filtration-ideal", "rem:torus-evaluation-block-rank"],
   authorNotes: [
+    { kind: "status", date: "2026-12-07", body: "Owner card tap 22:10:21Z 2026-12-07, verbatim \"All fixes, rely on the N46 link\" on \"Apply the rank-two fixes now that Lean derives rank two from N46?\". Step 1: dim V = 2 is given by named choice N46; the volume axiom with the dagger condition and det = 1 then gives G ⊆ SU(2). Record: docs/audits/2026-12-07-qou-ihvf-rank-two-status.md §4, fix R7." },
     { kind: "status", date: "2026-12-07", body: "**Derived given named choice N46** (`conj:fibre-polynomial-growth`, owner card 2026-12-07). Polynomial growth of the fibre ranks gives `n = 2`; at `n = 2`, with the rank-one antisymmetric channel of the volume axiom, the rank-naturality condition holds (Lean `QOU.BraidsAndKnots.FibreRankGrowth.rankNaturality_of_polyBounded`), so the argument here, stated under rank-naturality, applies. Supersedes the 2026-12-06 Conditional note." },
     { kind: "status", date: "2026-12-06", body: "**Conditional on `conj:fibre-rank-naturality`.** Step 1 (`dim V = 2` from the volume axiom) uses the classical count of the antisymmetric channel, so it is conditional on rank-naturality. Nothing here is Derived; no instance of the rank-naturality class is asserted for the framework. See litlfred/qou#12554." },
     {

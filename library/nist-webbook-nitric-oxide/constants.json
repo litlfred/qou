@@ -1,0 +1,20 @@
+{
+ "source": "NIST Chemistry WebBook, SRD 69: Nitric oxide (14N16O), Constants of diatomic molecules, X 2Pi_r; two spin components listed (1904.040/14.100 and 1904.204/14.075); B_e columns ambiguous in the layout so omitted (Huber and Herzberg compilation)",
+ "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C10102439&Mask=1000",
+ "accessed": "2026-12-12 (page printed by the owner)",
+ "terms": "Data compilation copyright by the U.S. Secretary of Commerce on behalf of the U.S.A. All rights reserved. Added on the owner's explicit permission, 2026-12-12 ('can add NIST data to litlfred/qou'); the supplied PDF sits beside this file.",
+ "units": {
+  "omega_e": "cm-1",
+  "omega_e_x_e": "cm-1",
+  "B_e": "cm-1",
+  "alpha_e": "cm-1",
+  "D_e_centrifugal": "cm-1",
+  "r_e": "angstrom"
+ },
+ "X_state": {
+  "omega_e": 1904.204,
+  "omega_e_x_e": 14.075,
+  "r_e": 1.15077
+ },
+ "note": "Hand-transcribed from a garbled pdftotext layout; recheck against the PDF."
+}

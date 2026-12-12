@@ -15,8 +15,7 @@
   "title": "Borromean $h^4 = -3/4$ derived as $(-3) \\cdot (1/4)$ via R-matrix + Markov normalisation",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-borromean-markov-trace-closed-form",
-    "papers/quantum-observable-universe/blocks/prop-h3-markov-wenzl-weights",
-    "papers/quantum-observable-universe/blocks/prop-habiro-residue-sum-equivalence"
+    "papers/quantum-observable-universe/blocks/prop-h3-markov-wenzl-weights"
   ],
   "cites": [
     "references/jones1987"

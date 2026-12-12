@@ -19,8 +19,24 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "QOU.AlgebraicSubstrate.bring_hasse_table (QOU/BringsSurface/BringFrobeniusTraces.lean:52): '∀ x ∈ bringFrobeniusTraces, 0 < x.1 ∧ x.2 ^ 2 < 4 * x.1 := by decide' — a check on a hard-coded literal list, which by itself says nothing about the curve. The narrative asserts three things: (1) the point counts of 50a1 determine the listed a_p; (2) a_p^2 < 4p; (3) under J(B) ~ E^4, (1 - a_pT + pT^2)^4 has complex-conjugate reciprocal roots of modulus p^{1/2}. lean.ref covers only (2). (1) is the separate decl ec50a1Trace_table (line 45) and (3) is in QOU/Transcendental/BringsSurface/BringHasseLocalZeta.lean (hasseLocalZeta_norm, stated under a ≤ hypothesis); neither is named by lean.ref. No narrative proof in the block.",
         "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      },
+      {
+        "field_hash": {
+          "md": "0447f3d10e79",
+          "ts": "99fd83d2fd58",
+          "lean": "c3dfb1a80432"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-3-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T14:27:20.198Z",
+        "reviewed_sha": "a4cee9961463bc4b1372fb411714270e36c0656d",
+        "evidence": "bring_frobenius_traces = (1) ec50a1Trace_table point counts give the listed a_p; (2) bring_hasse_table 0 < p and a_p^2 < 4p; (3) charPoly of hasseLocalZeta is (X^2 - a_p X + p)^4, IsWeilZeta (alpha -> p/alpha pairing) and every eigenvalue has norm p^(1/2). The narrative proof gives the complex-conjugate/product-p argument and the fourth-power step; the isogeny J(B) ~ E^4 is cited in both, as the statement says. Lives under QOU/Transcendental imports (archimedean step). Compiled rc=0, standard axioms."
       }
     ]
   },
-  "updated_at": "2026-12-07T23:52:37.494Z"
+  "updated_at": "2026-12-11T14:27:20.198Z"
 }

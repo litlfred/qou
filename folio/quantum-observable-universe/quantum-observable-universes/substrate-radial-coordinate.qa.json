@@ -1284,6 +1284,40 @@
         "severity": "major",
         "evidence": "QOU/Core/substrate_radial_coordinate.lean:60-63: theorem aether_radial_coordinate [ctx : SubstrateRadialContext] (Z) : ctx.lieXi Z = ctx.J (ctx.smul (quantumPlanck ctx.q) Z) := ctx.claim_reeb_rotation Z -- projection of a class field.",
         "notes": "Self-assuming: the ref proves only the rotation law, which is itself a stated hypothesis, by projecting class field claim_reeb_rotation; the geometric part (Z=0 iff vertical, |Z|->infinity as iota_xi alpha->0) and the two q-limits are not formalised. Sibling substrate-radial-coordinate.lean is R-only, mentions measured q0 ~ 1.1098 in its docstring and models J as a real 'angular momentum', contradicting the statement's complex structure. Proposed fix: formalise the geometric part and the conditional limits over the chart coordinate (ratio of two components, Filter.Tendsto with the stated hypotheses), point lean.ref there, and remove the q0 mention."
+      },
+      {
+        "field_hash": {
+          "md": "3fdb830b0dc7",
+          "ts": "64613d8a556f",
+          "lean": "5a827983fafb",
+          "lean_statement": "5cf043c0dd7b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-r3-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T19:53:13.133Z",
+        "reviewed_sha": "41cbba6f0dcd37da4c397e8414cb34ab34827ce8",
+        "evidence": "substrate-radial-coordinate.lean: QOU.AetherRadial.aether_radial_coordinate compiled (axioms propext, Classical.choice, Quot.sound). Conjunct 1 affineCoord_eq_zero_iff = geometric fact Z=0 iff alpha_H=0 (r!=0); conjuncts 2-3 via aether_radial_limits = the two limits under the .md hypotheses (h->0, |r|>=c as q->inf; r->0 through nonzero, |h|>=d as q->1, q!=1), proved by the bounds |Z|<=|h|/c and |Z|>=d/|r| exactly as proof.md 'The two limits'; conjunct 4 rotation_stops_at_classical_boundary takes the rotation law as hypothesis hlaw and derives gen->0 from hbar_q->0, matching .md (law assumed, stopping derived). No hidden hypotheses, not vacuous, no measured values; q a unit of R (def:aether-parameter) so the two-sided punctured limit at 1 is the right reading."
+      },
+      {
+        "field_hash": {
+          "md": "ff868a85da0b",
+          "ts": "1ddc7713cb38",
+          "lean": "5a827983fafb",
+          "lean_statement": "5cf043c0dd7b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-12-drain",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-12T12:02:59.298Z",
+        "reviewed_sha": "bba69a4f1653b9338f8818be311385800edf01fa",
+        "evidence": "Re-read after the drain's one-sentence change (undeformed Reeb rotation now stated as an assumption citing conj:reeb-u1-chart-swap). Lean theorems aether_radial_limits / rotation_stops_at_classical_boundary / aether_radial_coordinate take exactly the narrative's limit hypotheses and the q-deformed rotation law hlaw; the added undeformed-rotation assumption is context and is not used by the Lean, so the Lean proves no more than the narrative states."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2536,6 +2570,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T23:46:37.281Z",
+  "updated_at": "2026-12-12T12:02:59.298Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

@@ -2,7 +2,7 @@ import { proof } from "../../schema/builders";
 
 export default proof({
   label: "prf:habiro-residue-sum-equivalence",
-  title: "Proof of the Habiro / residue-sum equivalence (Mittag-Leffler form)",
+  title: "Proof: the Habiro / residue-sum equivalence (Mittag-Leffler form)",
   uses: [
     "prop:habiro-residue-sum-equivalence",
     "prop:full-pole-structure-mass-trace",

@@ -29,6 +29,7 @@
     "first-order-deformation",
     "skewed-poisson"
   ],
+  "leanRef": "leitner2005:PoissonAlgebra.ordSym_mul",
   "text": "ug-first-order.md",
   "provenance": "authored"
 }

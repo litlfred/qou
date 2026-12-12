@@ -1,0 +1,89 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0531",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Every Lean audit is a published QA record and the strict ones run before commit; the per-block agent reviews are published and shown on the paper site",
+  "decides": "Every Lean audit is a published QA record and the strict ones run before commit; the per-block agent reviews are published and shown on the paper site",
+  "statement": "Every Lean audit is a published QA record and the strict ones run before commit; the per-block agent reviews are published and shown on the paper site.",
+  "topics": [
+    "lean",
+    "paper",
+    "site"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L139",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L139",
+      "quote": "three should be LOTS of lean audits... vacuity, axioms, etc. … add QA checsks these to skills/process tools for atuthoring and QA on publish. also review these tools for incpopration and QA sidecars/usage as MCP skills/tools … make sure the QA report shows the agentic reviews (e.g. narrative proof <--> lean rountripd, narrative stmt and narratiove proof roundtrip), one voice, not exposition, etc.... also on interactive site for paper, make sure QA report for content blocks are abaialbe"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "thread \"Explain PV = NT with quantum pressure\""
+    }
+  ],
+  "decidedAt": "2026-12-03",
+  "raisedAt": "2026-12-03",
+  "history": [
+    {
+      "at": "2026-12-03",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 139"
+    }
+  ],
+  "summary": "Every Lean audit is a published QA record and the strict ones run before commit; the per-block agent reviews are published and shown on the paper site",
+  "createdAt": "2026-12-03",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L139",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

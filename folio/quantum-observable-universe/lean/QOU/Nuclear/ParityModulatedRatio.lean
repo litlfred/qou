@@ -60,7 +60,12 @@ information about singularity count.
 
 namespace QOU.QBeta.ParityRatio
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
+
+local notation "ri" => Ring.inverse
+
+private theorem pow_mul_inverse_pow {γ : R} (hγ : IsUnit γ) (m : ℕ) : γ ^ m * ri γ ^ m = 1 := by
+  rw [← mul_pow, Ring.mul_inverse_cancel γ hγ, one_pow]
 
 /-- A geometric sequence whose amplitude alternates with the parity of the
 index: `α` on even indices, `β` on odd. The two-step decoupling of a recurrence
@@ -83,37 +88,43 @@ No hypothesis relates `α` and `β`: the branch datum cancels identically, at
 every `m`, for both parities. This is the exact statement behind
 "the parity-free radius is branch-independent" — and it is an identity, not a
 limit. -/
-theorem twoStepRatio_eq (γ α β : R) (hγ : γ ≠ 0) (hα : α ≠ 0) (hβ : β ≠ 0)
+theorem twoStepRatio_eq (γ α β : R) (hγ : IsUnit γ) (hα : IsUnit α) (hβ : IsUnit β)
     (m : ℕ) :
-    parityGeom γ α β (m + 2) / parityGeom γ α β m = γ ^ 2 := by
+    parityGeom γ α β (m + 2) * ri (parityGeom γ α β m) = γ ^ 2 := by
   have key : Even (m + 2) ↔ Even m := by simp [Nat.even_add]
+  have em := pow_mul_inverse_pow hγ m
+  have eα := Ring.mul_inverse_cancel α hα
+  have eβ := Ring.mul_inverse_cancel β hβ
   unfold parityGeom
   by_cases hm : Even m
-  · rw [if_pos hm, if_pos (key.mpr hm), pow_add]
-    field_simp
-  · rw [if_neg hm, if_neg (fun hc => hm (key.mp hc)), pow_add]
-    field_simp
+  · rw [if_pos hm, if_pos (key.mpr hm), pow_add, Ring.mul_inverse_rev, ← Ring.inverse_pow]
+    linear_combination (γ ^ 2 * α * ri α) * em + γ ^ 2 * eα
+  · rw [if_neg hm, if_neg (fun hc => hm (key.mp hc)), pow_add, Ring.mul_inverse_rev,
+      ← Ring.inverse_pow]
+    linear_combination (γ ^ 2 * β * ri β) * em + γ ^ 2 * eβ
 
 /-- At **even** `m` the one-step ratio is `γ * (β/α)` — it carries the branch
 datum. -/
-theorem oneStepRatio_even (γ α β : R) (hγ : γ ≠ 0) (hα : α ≠ 0)
+theorem oneStepRatio_even (γ α β : R) (hγ : IsUnit γ) (hα : IsUnit α)
     {m : ℕ} (hm : Even m) :
-    parityGeom γ α β (m + 1) / parityGeom γ α β m = γ * (β / α) := by
+    parityGeom γ α β (m + 1) * ri (parityGeom γ α β m) = γ * (β * ri α) := by
   have h1 : ¬ Even (m + 1) := by simp [Nat.even_add_one, hm]
+  have em := pow_mul_inverse_pow hγ m
   unfold parityGeom
-  rw [if_pos hm, if_neg h1, pow_succ]
-  field_simp
+  rw [if_pos hm, if_neg h1, pow_succ, Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  linear_combination (γ * β * ri α) * em
 
 /-- At **odd** `m` the one-step ratio is `γ * (α/β)` — the same branch datum,
 inverted. Together with `oneStepRatio_even` this is the 2-cycle. -/
-theorem oneStepRatio_odd (γ α β : R) (hγ : γ ≠ 0) (hβ : β ≠ 0)
+theorem oneStepRatio_odd (γ α β : R) (hγ : IsUnit γ) (hβ : IsUnit β)
     {m : ℕ} (hm : ¬ Even m) :
-    parityGeom γ α β (m + 1) / parityGeom γ α β m = γ * (α / β) := by
+    parityGeom γ α β (m + 1) * ri (parityGeom γ α β m) = γ * (α * ri β) := by
   have h1 : Even (m + 1) := by
     simpa [Nat.even_add_one] using hm
+  have em := pow_mul_inverse_pow hγ m
   unfold parityGeom
-  rw [if_neg hm, if_pos h1, pow_succ]
-  field_simp
+  rw [if_neg hm, if_pos h1, pow_succ, Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  linear_combination (γ * α * ri β) * em
 
 /-- **The punchline.** The two phases of the one-step ratio multiply to `γ ^ 2`:
 the branch datum enters one as `β/α` and the other as `α/β`, and cancels.
@@ -122,28 +133,29 @@ So the geometric mean of the two phases recovers `γ` exactly, for every branch.
 That is why averaging the parities is the *canonical* repair of the estimator
 rather than an ad-hoc patch — and why a single-parity sample cannot be fixed by
 going to larger `m`. -/
-theorem oneStepRatio_mul_eq (γ α β : R) (hα : α ≠ 0) (hβ : β ≠ 0) :
-    (γ * (β / α)) * (γ * (α / β)) = γ ^ 2 := by
-  field_simp
+theorem oneStepRatio_mul_eq (γ α β : R) (hα : IsUnit α) (hβ : IsUnit β) :
+    (γ * (β * ri α)) * (γ * (α * ri β)) = γ ^ 2 := by
+  linear_combination γ ^ 2 * β * ri β * Ring.mul_inverse_cancel α hα
+    + γ ^ 2 * Ring.mul_inverse_cancel β hβ
 
 /-- The 2-cycle is **visible exactly when `α ^ 2 ≠ β ^ 2`.** At `α = ±β` the
 modulation is invisible to the one-step ratio and no spurious branch-dependence
 appears at all — the estimator is only misleading off that balance. -/
-theorem oneStepRatio_eq_iff (γ α β : R) (hγ : γ ≠ 0) (hα : α ≠ 0) (hβ : β ≠ 0) :
-    γ * (β / α) = γ * (α / β) ↔ α ^ 2 = β ^ 2 := by
+theorem oneStepRatio_eq_iff (γ α β : R) (hγ : IsUnit γ) (hα : IsUnit α) (hβ : IsUnit β) :
+    γ * (β * ri α) = γ * (α * ri β) ↔ α ^ 2 = β ^ 2 := by
+  have eα := Ring.mul_inverse_cancel α hα
+  have eβ := Ring.mul_inverse_cancel β hβ
   constructor
   · intro h
-    have h1 : β / α = α / β := mul_left_cancel₀ hγ h
-    field_simp at h1
-    linear_combination -h1
+    have h1 : β * ri α = α * ri β := hγ.mul_left_cancel h
+    linear_combination (-α * β) * h1 + (-α ^ 2) * eβ + β ^ 2 * eα
   · intro h
-    have h1 : β / α = α / β := by
-      field_simp
-      linear_combination -h
+    have h1 : β * ri α = α * ri β := by
+      linear_combination (-(ri α * ri β)) * h - (β * ri α) * eβ + (α * ri β) * eα
     rw [h1]
 
-theorem oneStepRatio_ne_iff (γ α β : R) (hγ : γ ≠ 0) (hα : α ≠ 0) (hβ : β ≠ 0) :
-    γ * (β / α) ≠ γ * (α / β) ↔ α ^ 2 ≠ β ^ 2 :=
+theorem oneStepRatio_ne_iff (γ α β : R) (hγ : IsUnit γ) (hα : IsUnit α) (hβ : IsUnit β) :
+    γ * (β * ri α) ≠ γ * (α * ri β) ↔ α ^ 2 ≠ β ^ 2 :=
   not_congr (oneStepRatio_eq_iff γ α β hγ hα hβ)
 
 /-- **A one-step ratio that is constant in `m` forces the modulation away.**
@@ -153,8 +165,8 @@ the one-step ratio really had settled to a single branch-independent limit,
 the parity amplitude would have to be trivial. Observing a stable 2-cycle is
 therefore incompatible with "the estimator converged", however stable
 consecutive same-parity samples look. -/
-theorem oneStepRatio_const_imp (γ α β : R) (hγ : γ ≠ 0) (hα : α ≠ 0) (hβ : β ≠ 0)
-    (h : γ * (β / α) = γ * (α / β)) : α ^ 2 = β ^ 2 := by
+theorem oneStepRatio_const_imp (γ α β : R) (hγ : IsUnit γ) (hα : IsUnit α) (hβ : IsUnit β)
+    (h : γ * (β * ri α) = γ * (α * ri β)) : α ^ 2 = β ^ 2 := by
   by_contra hne
   exact (oneStepRatio_ne_iff γ α β hγ hα hβ).mpr hne h
 
