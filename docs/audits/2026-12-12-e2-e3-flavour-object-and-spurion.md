@@ -24,3 +24,9 @@ No construction gives the spurion coefficient rather than its form. Open.
 
 ## Status
 Conditional or negative only. Row stays Selected where it is Selected.
+
+## E3 backup construction: Casimir trace on the fusion V_a (x) V_b (run 2026-12-12)
+`computations/eightfold/e3_casimir_trace_fusion_probe.py`, exact. Construction (target not used): ratio = Tr(Casimir on V_a (x) V_b) / dim V_a, channels summed by Clebsch-Gordan. The target form 2[a][b]-1 is the comparison only.
+- q = 1: the ratio equals 2ab-1 for (a,b) = (3,4) and fails for (3,3), (2,3), (2,4), (4,5). Algebraically Tr = ab(a^2+b^2-2)/4, so the ratio b(a^2+b^2-2)/4 meets 2ab-1 only at isolated pairs.
+- generic q (symmetric q-Casimir, checked at q = 2, exact): fails for all five pairs, including (3,4).
+Verdict, scope (a): the q = 1 agreement at (3,4) is an isolated coincidence at the pair that was chosen elsewhere, not a derivation; it does not survive deformation, so it gives no value-blind mu_s/mu_d. Recorded as numerology to avoid re-finding. E3 stays Open; Selected row unchanged.
