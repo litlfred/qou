@@ -1,0 +1,165 @@
+# Confinement level of a GS basis without a ground ring: literature map and candidate statement
+
+**Date:** 2026-12-12 · **Scope:** (a) analysis only. Nothing is wired, no Lean class is added,
+nothing in `computations/` or `content/` changes. Everything marked **Candidate** is a
+proposal for the owner, not a result. Measured values play no role.
+
+Prompted by the owner: the confinement level of a Gröbner–Shirshov (GS) basis is defined after
+the fibre functor τ (in `H_n(q)` over a ground ring), but should have a meaning in the braided
+monoidal setting; the corpus already has an ILP in the quantum-pressure material; the sibling
+thread has just made the Reeb pressure categorical (PR #13851, `ReebPressureBraided.lean`).
+
+## 0. Literature-first status
+
+Searched: the corpus (docs, content, Lean), `library/INDEX.md`, and the web (standard search;
+only titles and URLs came back, so **every citation below is from memory plus those hits and
+must be checked against the source before anyone quotes it**). `arxiv.org` is blocked in this
+container, so no abstract was read. The "JWST little red dots" bond analogy is not in the
+corpus and was not searched; it is treated as the owner's motivating picture only.
+
+## 1. What the corpus means by "confinement level" (read, not derived)
+
+* `ilp-solution-count-unwrap` (`knots-particles-confinement/`): the confinement level ℓ indexes
+  the filtration `J^ℓ(q)` of `H_n(q)`. `N_ℓ(K,q)` is the number of integer solutions
+  `x ∈ ℤ_{≥0}^M` of the Frobenius positivity ILP `G(q) x ≥ 0` inside `J^ℓ(q)`. NF-depth is the
+  coarsest ℓ with `N_ℓ = 1`.
+* The word "GS filtration" names **three inequivalent objects, all excluded as bridges to
+  partition depth**: `2026-08-16-three-gb-filtrations-one-name`,
+  `2026-08-26-no-shift-rescues-the-word-partition-bridge`,
+  `2026-08-26-the-unit-coefficient-excludes-gs-definable-filtrations` (the unit has
+  `τ(e_λ) ≠ 0` for every central idempotent, so any filtration spanned by normal forms drags
+  `1` to the bottom).
+* `graded-markov-trace-from-gs-filtration`: the Markov trace descends to `J^ℓ/J^{ℓ+1}` only
+  where `J^{ℓ+1} ⊆ rad tr_M`. At `z = q³/(q²+1)` the radical is the blocks with three or more
+  rows.
+
+So the monomial-order dependence is not a presentation nuisance: it is the reason the existing
+levels do not match the Wedderburn (partition) structure. That is the strongest internal
+argument for a basis-free definition.
+
+## 2. Ranked literature map
+
+Held = present in `library/` (checked against `INDEX.md`). Nothing below the first two rows is
+held. "Upload" = the owner would need to add it under `uploads/`.
+
+| # | Source | Why it applies | Held? |
+|---|---|---|---|
+| 1 | Conti–Traverso 1991, *Gröbner bases and integer programming* (AAECC-9); Sturmfels, *Gröbner Bases and Convex Polytopes*, AMS 1996 (ch. 4 test sets, state polytope, Gröbner fan) | **Closest match to the owner's ILP-vs-GS link.** An integer program is solved by a Gröbner basis of a toric ideal; the choice of term order is a vertex of the state polytope; the Gröbner fan and universal Gröbner basis are the order-independent objects. The corpus pairs a GS filtration with an ILP without citing this. | no, upload |
+| 2 | Ostrik 2005 (slq2, non-semisimple) and Lusztig 2003 | Negligible tensor ideal and semisimplification: the canonical, basis-free level structure at roots of unity. | **held** |
+| 3 | Lusztig 1984/1985, two-sided cells and the a-function; Kazhdan–Lusztig 1979 | The filtration of `H_n` by two-sided cell ideals is canonical (no monomial order) and for `S_n` is the dominance/row-count order. The only filtration in the literature that matches the partition grading. | partly (Lusztig 2003 only) |
+| 4 | Elias–Khovanov 2010; Elias–Williamson 2016 (Soergel calculus); Libedinsky; Rouquier (2-braid group) | Categorification of Hecke algebra whose Hom spaces have a basis-free (light leaves) and a positivity statement; cell ideals appear as thick tensor ideals. | no, upload |
+| 5 | Dotsenko–Khoroshkin 2010 (*Gröbner bases for operads*, Duke 153); Bremner–Dotsenko (*Algebraic operads: an algorithmic companion*, 2016); Loday–Vallette, *Algebraic Operads* (ch. 8); Hoffbeck 2010 (properads) | Gröbner bases beyond associative algebras: shuffle operads, with the diamond lemma stated for tree monomials. Bridge from "monomial basis of an algebra" to "basis of a Hom-set in a symmetric monoidal presentation". | no, upload |
+| 6 | Guiraud–Malbos 2009 (TAC 22), 2012 *Coherence in monoidal track categories*; Burroni 1993; Lafont 1995, 2003; Gaussent–Guiraud–Malbos 2015 (*Coherent presentations of Artin monoids*, Compositio); Alleaume 2016 (linear rewriting, oriented Brauer) | Rewriting directly in (linear) monoidal categories via polygraphs; critical branchings give the coherence cells; Artin monoids are the braid case. This is the correct home of "GS basis without a ground ring". | no, upload |
+| 7 | Bokut–Chen 2014 (*Gröbner–Shirshov bases and their calculation*); Bokut–Shiao 2001 (Coxeter groups) | Already cited in `HeckeGSThree.lean` / `HeckeCompletion.lean` (Bokut–Shiao family). Source of the basis-dependent definition being replaced. | cited in Lean; not found in `INDEX.md` |
+| 8 | Stanley 1988 (differential posets); Fomin 1994 (dual graded graphs); Lam (q-deformed / Hecke versions, to verify) | The **up/down operators on a graded graph** with `DU − UD = 1`; Young's lattice. The q-tower of the owner's remark is the Bratteli/Young graph with `D U − q U D`-type relations. Discrete Laplacian `U D + D U` appears naturally. | no, upload |
+| 9 | Etingof–Nikshych–Ostrik 2005 (*On fusion categories*), FP dimension | Perron–Frobenius dimension as the unique positive eigenvector of the fusion matrix: the LP/cone statement at the level of `K_0`. | no, upload |
+| 10 | Joyal–Street 1993 (braided tensor categories) | Free braided category on one object is the braid groupoid; supplies the braided side without a ring. | already on the survey's target list (`strand-tracking-survey`) |
+
+Priority uploads: rows 1, 6, 4, 5 in that order.
+
+## 3. Problem statement
+
+**Basis-dependent (corpus).** Fix `A = H_n(q)` with a monomial order. A GS basis gives normal
+forms; `J^ℓ` is a chosen filtration; the confinement level of a normal form is its index.
+Different orders give different `J^•` (Gröbner fan), and none of the three readings matches the
+idempotent grading (§1).
+
+**What should be invariant.** Under change of term order the quantities that survive are those
+of the **Gröbner fan**: the set of initial ideals and their common refinement, the universal
+Gröbner basis, and the ILP optimum value. The level as presently defined is not among them.
+
+## 4. Candidate basis-free definition (Candidate, unverified)
+
+Let `(𝒞, ⊗, σ)` be a braided monoidal category generated by one object `V` with
+`(σ−q)(σ+q⁻¹)=0` in `End(V⊗V)`, and `𝒦 = Kar(𝒞)` its idempotent completion (Krull–Schmidt,
+canonical up to isomorphism; this is the categorical replacement for "choose primitive
+idempotents", and uses no ground-ring basis).
+
+1. **Level filtration.** Let `𝓘_ℓ ⊂ 𝒦` be the tensor ideals (thick, closed under ⊗ with any
+   object) generated by an object `X`; order them by inclusion. At generic `q` these are
+   indexed by upper sets of the fusion/Bratteli poset (partitions under dominance). Define
+   `lvl(X) := min{ℓ : id_X factors through an object of 𝓘_ℓ}`. At roots of unity the same
+   definition gives the negligible-ideal filtration (Ostrik, held).
+2. **Basis-free ILP.** Let `K_0^+(𝒦) ≅ ℤ_{≥0}^{Irr}` be the positive cone of the Grothendieck
+   semiring and `ℓ_λ` the linear functionals `x ↦ (multiplicity pairing with L_λ)` weighted by
+   the categorical trace. The constraint `G x ≥ 0` is membership of `[X]` in the dual cone.
+   `N_ℓ` is the number of lattice points of that cone supported on `𝓘_ℓ` with fixed image under
+   the quantum-dimension functional. Gröbner/Conti–Traverso is then the statement that any
+   ordering choice used to *compute* `N_ℓ` is a vertex of the state polytope, while `N_ℓ`
+   itself is order-independent.
+3. **Relation to the existing definition.** If the candidate is right, the corpus `J^ℓ` should
+   be replaced by `𝓘_ℓ`'s image in `H_n(q)`, which is the cell-ideal filtration (row 3). This
+   would explain why all three GS-defined filtrations fail (§1): they are order-dependent
+   proxies for an order-independent filtration that is not monomial.
+
+**Not shown:** that `𝓘_ℓ` coincides with `J^ℓ` for any order (§1 says it does not), that
+`N_ℓ` reproduces the corpus counts (the 84 proton solutions), or that the construction
+survives the convention-D degeneracy `y_(1³)=0`. Each is a testable follow-up. The candidate
+also presupposes semisimplicity at generic `q`.
+
+## 5. Does `σ² = hσ + 1` as a critical pair give it?
+
+Short answer: **no, not by itself.** With one generator the rule `σσ → hσ+1` has a single
+overlap `σσσ`, and both reductions end at `(h²+1)σ + h`. It is confluent. The level structure
+comes from the **two-generator overlaps**: `σ_iσ_iσ_{i+1}`-type compositions. For three strands
+the defining relations are already a GS basis (`HeckeGSThree`, six irreducible words); from
+`H_4(q)` on, the Bokut–Shiao family is needed (`hecke_not_gs_basis_of_three_le`). So the first
+level structure that is not trivial is the S-polynomial table (PR #11281), not the quadratic
+relation.
+
+What the quadratic relation does contribute is the **number `h`**: it is the absorption
+coefficient of the rule, and the sibling's `reebOp_sq_hecke` shows it is also the pressure at
+the monodromy: `reebOp (σ²) = (σ − σ⁻¹)² = h²`, a ring identity, no basis. So `h` is already
+basis-free data attached to the critical pair; the level is not.
+
+## 6. The up/down q-tower reading (owner's remark), stated carefully
+
+`reebOp u = u + u⁻¹ − 2` is the discrete second difference acting on the weight grading
+(`u^x ↦ (u + u⁻¹ − 2)u^x`). On the Bratteli graph of `H_•(q)` (add or remove a box, `n → n±1`)
+the corresponding operator is the graph Laplacian built from the up and down operators
+`U, D`. **Candidate:** an "adiabatic cable" is a connected subgraph of the Bratteli graph on
+which the Laplacian acts with a constant eigenvalue (one pressure regime), i.e. a union of
+cells where the level `lvl` is constant and the ILP count `N_ℓ` is unchanged by `U` and `D`.
+Locking to a local regime then means invariance of `N_ℓ` under moves inside the cable. This is
+precisely a statement in the language of differential posets (row 8). **No claim is made that
+the Laplacian eigenvalue equals the Reeb pressure on the graph**; that is the content of the
+open class `BondLengthIsPressure` and of this candidate.
+
+## 7. Verdict and next steps
+
+1. Literature supports the direction: the order-free ILP (Conti–Traverso, Sturmfels), the
+   order-free filtration (Lusztig cells / thick tensor ideals) and the rewriting-in-monoidal-
+   categories framework (Guiraud–Malbos, Dotsenko–Khoroshkin) all exist; the corpus uses none
+   of them yet.
+2. The existing GS filtrations are provably not the right object (three audits), which is the
+   reason to adopt §4.
+3. Suggested tests before any Lean: (i) at `n ≤ 5` compare `𝓘_ℓ` with the three `J^•`
+   readings; (ii) recompute `N_ℓ` for the proton word via cone lattice points and compare with
+   the stored count; (iii) check Laplacian-constancy on Young's lattice for `n ≤ 6`.
+4. Owner uploads needed: Sturmfels 1996 (or Conti–Traverso), Guiraud–Malbos 2009/2012,
+   Gaussent–Guiraud–Malbos 2015, Elias–Williamson 2016, Dotsenko–Khoroshkin 2010, Stanley 1988,
+   Fomin 1994.
+
+## 8. The ground ring is `End(1)`, and `[[q]]` versus `[[h]]` (owner question)
+
+In a braided monoidal category the only ring one is allowed to use is `k := End(1)`, which is
+commutative (Eckmann–Hilton). The Hecke relation `(σ−q)(σ+q⁻¹)=0` then says `q` and
+`h = q − q⁻¹` are elements of `End(1)`; "without reference to `R`" means "over `End(1)`".
+
+* `[[q−1]]`, `[[ħ]]` (`q = e^ħ`) and `[[h]]` are the **same complete local ring** in characteristic
+  0: `h = 2 sinh ħ = 2ħ + O(ħ³)` has an invertible leading term, so `k[[h]] = k[[ħ]] = k[[q−1]]`.
+  They differ only in coordinates; `h` is the coordinate in which `σ² = hσ + 1` and the monodromy
+  pressure `h²` are polynomial, so it is the natural one here. The non-complete version is the
+  Laurent ring `k[q^{±1}]`, which is where roots of unity (non-semisimple points) live; the
+  completion at `h = 0` sees only the classical point `q = 1`.
+* So the candidate setting is **`𝒞` linear over `End(1) ⊇ k[[h]]`, deformation of the symmetric
+  (`q = 1`) category**. The `h`-adic filtration of `End(1)` then gives a grading by `h`-order. The
+  Reeb pressure at the monodromy is `h²`, i.e. it has `h`-order 2.
+* **Candidate (not shown):** the confinement level is the `h`-adic order at which an ILP
+  solution or a normal-form coefficient first becomes non-trivial. This is plausible because
+  the Drinfeld `D_ℏ` category is in the corpus (KZ associator), but it conflicts with the
+  fact that the Wedderburn splitting needs `q` generic, not formal: an `h`-adic filtration
+  sees `H_n` as a deformation of `k[S_n]`, the idempotent grading sees the generic fibre.
+  Whether the two filtrations agree is a test (compare for `n ≤ 5`), not an assumption.
+* The unit-coefficient obstruction (§1) is stated in `End(1)`-linear terms: `τ(e_λ) ≠ 0` is a
+  unit statement in `k((h))`, which is why it survives this move.
