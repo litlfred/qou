@@ -1,0 +1,22 @@
+Q1 table written: molecule_table.json 9 molecules
+Q2 H2            word identical over 50 relabellings: 50/50 (no aux order: 0) | InChI-graph == structure-graph (orders ignored): True
+Q2 HD            word identical over 50 relabellings: 50/50 (no aux order: 0) | InChI-graph == structure-graph (orders ignored): True
+Q2 D2            word identical over 50 relabellings: 50/50 (no aux order: 0) | InChI-graph == structure-graph (orders ignored): True
+Q2 H2O           word identical over 50 relabellings: 50/50 (no aux order: 0) | InChI-graph == structure-graph (orders ignored): True
+Q2 HDO           word identical over 50 relabellings: 50/50 (no aux order: 0) | InChI-graph == structure-graph (orders ignored): True
+Q2 D2O           word identical over 50 relabellings: 50/50 (no aux order: 0) | InChI-graph == structure-graph (orders ignored): True
+Q2 N2            word identical over 50 relabellings: 50/50 (no aux order: 0) | InChI-graph == structure-graph (orders ignored): True
+Q2 CO            word identical over 50 relabellings: 50/50 (no aux order: 0) | InChI-graph == structure-graph (orders ignored): True
+Q2 HCl           word identical over 50 relabellings: 50/50 (no aux order: 0) | InChI-graph == structure-graph (orders ignored): True
+Q2 cyclopropane  word identical over 50 relabellings: 50/50 (no aux order: 0) | InChI-graph == structure-graph (orders ignored): True
+Q2 benzene       word identical over 50 relabellings: 23/50 (no aux order: 0) | InChI-graph == structure-graph (orders ignored): True
+Q2 ethanol       word identical over 50 relabellings: 50/50 (no aux order: 0) | InChI-graph == structure-graph (orders ignored): True
+Q3 InChI=1S/C4H10O/c1-3-4(2)5/h4-5H,3H2,1-2H3/t4-/m0/s1 | InChI=1S/C4H10O/c1-3-4(2)5/h4-5H,3H2,1-2H3/t4-/m1/s1 | same connectivity+h block: True | InChIKey block1 equal: True | block2 differs: True
+   unsigned words equal (graph cannot tell enantiomers): True
+   /m flags: 0 1 -> mirror = invert signs of stereocentre letters; defined from the label, so circular (no independent content)
+Q3 InChI=1S/C3H7NO2/c1-2(4)3(5)6/h2H,4H2,1H3,(H,5,6)/t2-/m0/s1 | InChI=1S/C3H7NO2/c1-2(4)3(5)6/h2H,4H2,1H3,(H,5,6)/t2-/m1/s1 | same connectivity+h block: True | InChIKey block1 equal: True | block2 differs: True
+   unsigned words equal (graph cannot tell enantiomers): True
+   /m flags: 0 1 -> mirror = invert signs of stereocentre letters; defined from the label, so circular (no independent content)
+Q4 bond order 1: bracket = -A**3  terms=1
+Q4 bond order 2: bracket = -A**4 - 1/A**4  terms=2
+Q4 bond order 3: bracket = -A**5 - 1/A**3 + A**(-7)  terms=3
