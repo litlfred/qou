@@ -1,0 +1,15 @@
+E0_tower      W1_one             B=  2.9532388098  err=32.7557%
+E0_tower      W2_half            B=  1.4766194049  err=-33.6221%
+E0_tower      W3_y2=[3]/[2]^2    B= 2.22290909308  err=-0.0744925%
+E0_tower      W4_y11=1/[2]^2     B=0.730329716726  err=-67.1698%
+E0_order0     W1_one             B= 2.92424631376  err=31.4524%
+E0_order0     W2_half            B= 1.46212315688  err=-34.2738%
+E0_order0     W3_y2=[3]/[2]^2    B= 2.20108638004  err=-1.05548%
+E0_order0     W4_y11=1/[2]^2     B=0.723159933724  err=-67.4921%
+U1_me_over_f  W1_one             B=  3.1439017643  err=41.3265%
+U1_me_over_f  W2_half            B= 1.57195088215  err=-29.3367%
+U1_me_over_f  W3_y2=[3]/[2]^2    B= 2.36642150184  err=6.37676%
+U1_me_over_f  W4_y11=1/[2]^2     B=0.777480262454  err=-65.0503%
+{'model_B3_over_B2': 2, 'model_B4_over_B2': 3, 'AME_B3_over_B2': '3.81279', 'AME_B4_over_B2': '12.7196'}
+{'production_2H_share_half_MeV': '1.139', 'production_2H_share_one_MeV': '2.278', 'err_share_one_pct': '2.4146'}
+{'W1_one': '1.0', 'W2_half': '0.5', 'W3_y2=[3]/[2]^2': '0.752702113252', 'W4_y11=1/[2]^2': '0.247297886748'}
