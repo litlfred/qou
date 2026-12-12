@@ -125,8 +125,8 @@ Notation as in PR #13863: `a = 2j`, `θ_a = u^{a(a+2)}`, `K(a) = a(a+2)`.
   eigenvalues `q, −q⁻¹` select it only once the sign convention is fixed. Not formalised here.
 - Not tested: general `g` (needs a root datum), roots of unity (non-semisimple), and any `T3+`
   proof that `Z(U_q(g))` is `S(h)^W`-valued.
-- No Lean was written or checked for this audit; every "proved" in §2–§3 refers to a named
-  corpus declaration I did not re-run. Re-run `lean`-direct before wiring.
+- The corpus "proved" entries in §2–§3 refer to named declarations I did not re-run. The four new
+  files in §7 were written and checked in this PR.
 
 ## 6. Recommended next step (judgement, not a finding)
 
@@ -135,3 +135,20 @@ one-row partition `(a)`, `K(a) = 4c((a)) + 4a − a² = a(a+2)` via `casimir_eq_
 twist-on-`λ` identification as an explicit Conditional class (no instance). That removes the
 Verma module, the rank-`r` bilinear form and the tensor product from the theorem, and states
 honestly what is dropped (generic real weights).
+
+## 7. Lean added in this PR (lean-direct clean, `-DautoImplicit=false -s 65536`)
+
+All under `folio/quantum-observable-universe/lean/QOU/PreTranscription/`, none wired into `QOU.lean`.
+Pre-transcription audit: 0 zone violations, 0 new, 0 grown.
+
+| File | Stage | Proved | Axioms |
+|---|---|---|---|
+| `T2DiagonalizableGrading` | T2 | gradings `L →* Rˣ` as `R`-points (commutative group, functorial in `R`); `twist_torsor`: twists for fixed monodromy form a torsor under them; `mono_eq`; `mono_mulGrading`: gradings fix the monodromy | `propext` |
+| `T2TwistForcedByGenerator` | T2 | `theta_isTwist`: `u^(a(a+2))` balances with monodromy `u^(2ab)`; `theta_forced`: any twist on `ℕ` with `θ 1 = u^3` equals it; `K_eq_content`: `a(a+2) = 2(2c + 2a) − a²` with `2c = a(a−1)` | `propext`, `Quot.sound` |
+| `T0HighestWeightFiltration` | T0 | lowering depth, strict causal-prefix order, weight shift `−α i`, depth 0 = generator, `reachable`: every PBW exponent vector is `depth`-many lowering steps from the generator | `propext`, `Classical.choice`, `Quot.sound` |
+| `T0BraidFixedByGrading` | T0 | in any Mathlib `BraidedCategory`: gradings commute; `braid_fixed`; `mono_fixed` | `propext`, `Quot.sound` |
+
+What these do **not** prove: that the ribbon twist of `U_q`-modules is `u^(a(a+2))` (still the one
+Conditional input), the Hecke ring / Karoubi fusion wiring (R-F, R-S), or any relation between the
+filtration and the Casimir value. `theta_forced` makes the dependence explicit: the whole value is
+fixed by the single input `θ 1 = u^3`.
