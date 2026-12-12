@@ -80,3 +80,13 @@ E3 stays Open; nothing wired.
 
 Earlier sections of this audit, and my chat statement, said nothing in the corpus explains the 2 and the −1. That was wrong. `docs/audits/2026-12-05-mk-mpi-fusion-and-gmor-routes.md` §2 and `MesonThreeByFourCharacterization.gmor_isospin_quark_ratio_iff` show that at leading order GMOR, m_K²/m_π² = (1 + m_s/m̂)/2, gives m_s/m̂ = 2(m_K²/m_π²) − 1. So μ_s/μ_d = 2[3][4] − 1 is the same statement as m_K²/m_π² = [3][4] (Selected, N40; 12.5087 at the proton pin against 12.5113 from measured masses, which is a comparison only). The probes above therefore all tested the kaon selection under another name, and E3 is the kaon ratio problem plus the GMOR import of a chiral-perturbation relation. Contamination: the "2 and −1 have no derivation" line in the E3 target note and in my 2026-12-12 chat replies; the negative results themselves stand, with the scope stated per probe.
 Literature (not re-read in full here): Gell-Mann, Oakes, Renner, Phys. Rev. 175 (1968) 2195; Weinberg, Trans. NY Acad. Sci. 38 (1977) 185 (quark-mass ratios); Okubo, Prog. Theor. Phys. 27 (1962) 949.
+
+## Addendum: E1 colour routes, status (2026-12-12, corpus-grep of beans and audits)
+
+Searched: docs/audits, eightfold-way content, computations, beans qou-8p1x/8pl3/ni4b and 8p1b/f/g/h/i/j (read in full), hit counts only for library. Not run: corpus_search CLI, library ocr/ tier.
+
+- Colour U_q(sl3) action and dim V = 3 are different targets (8p1x corrections supersede its top table).
+- Multi-fibre groupoid: nothing built; live carrier qou-y7vg. Bruhat GL3(F_q): arithmetic only (qou-8p1h), q=2 is numerology without a derivation. G2 stabiliser: instance exists on O but is tautological by its own header; imported fundamental. Klein, 4-form to Spin(7), tetraplectic: excluded scope-(b).
+- qou-ni4b (framework-native action on the 3-strand Hecke space) open; negatives inside: Wedderburn dimension obstruction, K0-K4, full tower (invariant twist gives z_3, not z_D; D puts colour singlets in the radical). Untested lead: (gl6, gl3+gl3) coideal.
+- Update to that survey: explicit U_q(sl3) fundamental generators and relations now exist in Lean (PR 13751, EightfoldWay/UqSl3FundamentalGenerators), as does the ribbon twist t^8 = q^(8/3) (conditional on a supplied trace functional). Both act on the colour fundamental W; neither derives W's action from the braid substrate.
+- A search for Chevalley operators commuting with the Hecke image on the Burau module is ill-posed: the Weyl group acts on root operators by conjugation, so they cannot commute with it; H2b already settled that the Burau module carries only S3 structure.
