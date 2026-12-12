@@ -1,6 +1,5 @@
 ---
 # qou-ni4b
-$schema: bean/1.0.0
 title: 'GAP: SU(3) colour action on the QOU three-strand Hecke state space — abstract module exists, framework-native action open'
 status: todo
 type: task
@@ -9,7 +8,7 @@ tags:
     - reorg-2026-10-04
     - 8f-colour
 created_at: 2026-07-31T19:56:30Z
-updated_at: 2026-12-04T16:40:00Z
+updated_at: 2026-12-12T21:24:44Z
 parent: qou-8lxd
 ---
 
@@ -140,3 +139,5 @@ Prereg a27c2a012, exact over Q(q,t), computations/probes/colour_w_a2_spider/RESU
 N34 not discharged. Bean stays open.
 
 2026-12-07 follow-ups (PR #12772, prereg 5e6e1e85e, computations/probes/colour_w_a2_followups/RESULT.md): the z₃ pivotal on the Levi W restricts to convention D on V^⊗n (same normalised trace, z_D), so the trace is not the obstruction. The aether braiding on W⊗W has ≤ 2 eigenvalues only at q² = 1 (any U(1) bicharacter), so W is not a Hecke strand of the aether; H_n reaches W^⊗n only via the gl₃ Jimbo braiding. Bean stays open; N34 restatement on an owner card.
+
+2026-12-12: the (gl6, gl3+gl3) coideal is NOT untested: computations/probes/qcd_coideal_gl6_colour/ (PR 9059) holds it; independent exact re-check in computations/eightfold/e1_coideal_gl6_probe.py (9/9) agrees: fails test (d), singlet sector is the flavour model; scope (b) argued, not in Lean. Stays open (owner decision on test (d)).
