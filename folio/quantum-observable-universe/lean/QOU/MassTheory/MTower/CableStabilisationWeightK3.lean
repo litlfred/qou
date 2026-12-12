@@ -42,8 +42,7 @@ commutation and the braid relation), by `g4` (level `m+3`), leaves
 `Z g2 = q Z` give `q⁴ Z g3 g2 g1` (`absorb_chain`), and one more stabilisation by `g3` (level
 `m+2`) with `Z g2 g1 = q² Z` gives `z q² tr Z`.  Total `z · z · q⁴ · z q² = z³ q⁶`.
 
-**Not covered here:** the inverse (negative-sign) cable, i.e. the analogue of
-`tr_cable_stabilisation_inv`; see the report accompanying this file.
+**Not covered here:** the inverse (negative-sign) cable; it is in `CableStabilisationWeightK3Neg.lean`.
 
 ## Literature
 
