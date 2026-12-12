@@ -31,6 +31,7 @@ Archimedean (ℝ): `‖·‖`, `dist`, ordering — §7c.
 -/
 
 import QOU.Transcendental.MassTheory.HyperbolicMetric
+import QOU.Transcendental.MassTheory.HyperbolicMetric.DHEqZeroHeight
 import Mathlib.Geometry.Euclidean.Inversion.Calculus
 
 namespace QOU.Archimedean
