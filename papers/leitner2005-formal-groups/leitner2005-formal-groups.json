@@ -1,10 +1,10 @@
 {
   "$schema": "folio-paper-pdf/v1",
   "paper": "leitner2005-formal-groups",
-  "commit": "9062f4198cf29a8f4ec922e0803502d7d1e3ec29",
-  "commitDate": "2026-12-12T15:34:05+01:00",
+  "commit": "5255dc00400e771125dcc9d0382b9fa6d1dd95c1",
+  "commitDate": "2026-12-12T16:32:44+01:00",
   "pages": 47,
-  "bytes": 933173,
+  "bytes": 932774,
   "latexErrors": 0,
   "undefinedCitations": 0,
   "undefinedReferences": 0,
