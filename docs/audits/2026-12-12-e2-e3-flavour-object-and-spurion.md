@@ -30,3 +30,10 @@ Conditional or negative only. Row stays Selected where it is Selected.
 - q = 1: the ratio equals 2ab-1 for (a,b) = (3,4) and fails for (3,3), (2,3), (2,4), (4,5). Algebraically Tr = ab(a^2+b^2-2)/4, so the ratio b(a^2+b^2-2)/4 meets 2ab-1 only at isolated pairs.
 - generic q (symmetric q-Casimir, checked at q = 2, exact): fails for all five pairs, including (3,4).
 Verdict, scope (a): the q = 1 agreement at (3,4) is an isolated coincidence at the pair that was chosen elsewhere, not a derivation; it does not survive deformation, so it gives no value-blind mu_s/mu_d. Recorded as numerology to avoid re-finding. E3 stays Open; Selected row unchanged.
+
+## Re-check (owner, 2026-12-12: "why share one label. sl3 -- check again")
+Read from docstrings and the 2026-12-05 audit, not re-verified by a Lean build this session.
+- **Where sl_3 exists.** On the colour fundamental W (axiom datum, N34; owner ruling B 2026-12-05): U_q(sl_3) via the Jimbo/Hecke R-matrix on W^{(x)n}, q = t^3 (LabelledMassTrace, N30; BaryonOctetDiquarkGmoDerivation). So sl_3 root operators exist abstractly on W.
+- **Why s and d share a label.** Labels live in the Deligne product C_colour (x) C_weak (LabelledMassTrace). u, d are weights of V; s is the generation-two down strand (ruling B). All three quarks carry W (x) V; generation is not a Deligne factor. The labelled trace is multiplicative over the factors, so it cannot tell s from d. This is why m_s/m_hat is not supplied by the labelled trace.
+- **Consequence for E2/E3.** The flavour triple {u, d, s} is derived, not W, so the colour sl_3 does not act on it. A flavour sl_3 would need operators changing generation (d <-> s). Those are what H2a/H2b failed to supply; none exists in the corpus.
+- **Options (not adopted, no data used):** (i) a third Deligne factor C_gen of rank 3 with its own U_q(sl_3) (one more axiom datum, the owner's option A of 12-05 in a new place); (ii) a generation-changing vertex between words of different T(2,2g) rung (the owner's missing-vertex-operator idea; vertex operators never assumed to commute). Neither is derived.
