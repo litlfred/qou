@@ -58,6 +58,7 @@ export default chapter({
         "self-dual-loop-sign-proof",
         "full-twist-twists",
         "full-twist-twists-proof",
+        "ribbon-twist-jets-from-braiding",
         "coend-ribbon-functional",
         "frame-vs-framing",
       ],

@@ -2865,6 +2865,10 @@ import QOU.Transcendental.InformationTheory.HeckeLogDecompositionReal
 import QOU.Transcendental.InformationTheory.QCollatz
 import QOU.Transcendental.LiftingDescent.MultiplicativeIntegralCurvature
 import QOU.Transcendental.LiftingDescent.tm_dilogarithm_evaluation
+import QOU.Transcendental.MassTheory.ComplexDilogReflectionExt.AnalyticOnNhdReflCombo
+import QOU.Transcendental.MassTheory.ComplexDilogReflectionExt.BallHalfSubsetReflDomain
+import QOU.Transcendental.MassTheory.ComplexDilogReflectionExt.CLiTwoExtReflection
+import QOU.Transcendental.MassTheory.ComplexDilogReflectionExt.IsOpenReflDomain
 import QOU.Transcendental.MassTheory.A4InterfaceMagnitude
 import QOU.Transcendental.MassTheory.AndersenMistegardBorel
 import QOU.Transcendental.MassTheory.ArchimedeanLimitAboveOne
@@ -3087,6 +3091,12 @@ import QOU.Transcendental.MassTheory.KZHolonomy.LocalMonodromy.KzFormGenPathZero
 import QOU.Transcendental.MassTheory.KZHolonomy.LocalMonodromy.MonodromyRelation
 import QOU.Transcendental.MassTheory.KZHolonomy.LocalMonodromy.NormEArc
 import QOU.Transcendental.MassTheory.KZHolonomy.ArtinGeneration
+import QOU.Transcendental.MassTheory.KZHolonomy.ArtinGeneration.Anchor2BasePt₁Mem
+import QOU.Transcendental.MassTheory.KZHolonomy.ArtinGeneration.ArtinGeneration
+import QOU.Transcendental.MassTheory.KZHolonomy.ArtinGeneration.HatPtMemBall
+import QOU.Transcendental.MassTheory.KZHolonomy.ArtinGeneration.HatPtOfGeneric
+import QOU.Transcendental.MassTheory.KZHolonomy.ArtinGeneration.HatPtSpec
+import QOU.Transcendental.MassTheory.KZHolonomy.ArtinGeneration.KzGaugeOfBraidConjPrime
 import QOU.Transcendental.MassTheory.KZHolonomy.BraidGauge
 import QOU.Transcendental.MassTheory.KZHolonomy.ConfConnected
 import QOU.Transcendental.MassTheory.KZHolonomy.ConfGeneric
