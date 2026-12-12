@@ -5,7 +5,6 @@ import Mathlib.Tactic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FinCases
 import QOU.Core.BraidWordIntertwine
-import QOU.Core.BraidWordTrace
 
 /-!
 # The proton and neutron weight spaces carry isomorphic braid actions
@@ -94,12 +93,8 @@ theorem trace_word_eq (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) (w : Li
     rw [det_P q hq]
     exact (hq2.neg.mul (hq.ringInverse.pow 4))
   have hP : IsUnit (P q) := (Matrix.isUnit_iff_isUnit_det _).2 hdet
-  have hT := QOU.Core.BraidWordTrace.trace_map_wordM_eq (R := R) (M := Fin 3 → R)
-    (Matrix.toLinAlgEquiv' : _ ≃ₐ[R] _).toAlgHom.toMonoidHom hP (intertwine₁ q hq)
-    (intertwine₂ q hq) w
-  have h1 : ∀ A, LinearMap.trace R (Fin 3 → R) (Matrix.toLinAlgEquiv' A) = A.trace :=
-    fun A => Matrix.trace_toLin'_eq A
   rw [word_eq_wordM, word_eq_wordM]
-  exact (h1 _).symm.trans (hT.trans (h1 _))
+  exact QOU.Core.BraidWordIntertwine.trace_wordM_eq Matrix.trace Matrix.trace_mul_comm hP
+    (intertwine₁ q hq) (intertwine₂ q hq) w
 
 end QOU.BraidsAndKnots.NucleonWeightSpaceTraces
