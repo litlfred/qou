@@ -114,3 +114,12 @@ Setup. The 2-row irreps of H_n(q) are built in seminormal form for all of (6), (
 - Reeb pressure at sigma^2 (diatomic thread): h^2 = |Q(q^2)|, while S = |Q(q)|/q^2; h^2/S = q(q+1)^2, not a power of q. No hit in the word search either.
 
 Verdict: S_cell is not singled out by the Markov trace on 3 or 6 strands, and a pair-power law for the gravitational couplings is not supported. The class GravitySectorValue stays without an instance.
+
+## 9. Wake free length versus the unit table (M1, M3, U-1)
+
+Source: PR 13929 (`2026-12-12-wake-dual-of-dispersion.md`): the wake shape is mass-free and fixed by U/c; the scale is one free length l = hbar_q/(2 kappa c_q), with kappa the edge/step weight; b = (1/2) lambda_j^2 is the relational Rayleigh-quotient square (Conditional premise P2', single weight family). Probe `wake_length_probe.py` (mpmath, proton pin; scope (a), Conditional; no measured value).
+
+- Same datum as M1, not a new one. l depends on kappa alone and l is the reduced Compton length of the step mass up to the pure number 1/2, so kappa is exactly the U-1 step energy choice (candidates differ by c^2, hbar_q, 1/f): l = 0.00545 (kappa = m_e), 6.65e-4 (E_0/m_e), 6.19e-4 (U-1 unit m_e/f), 6.59e-5 (c^2), 0.0164 (class unit q^3/[4]), in step units.
+- M3 follows from M1 here. Because hbar_q and c_q are fixed numbers in the q-units, a step energy fixes a Compton-type step length, so M1 and M3 are one choice under this reading (the metre value of the q-length unit remains the separate chart factor of section 2).
+- No candidate lands on a corpus length. The kappa needed for l to equal l_I = 1, l_I' = q/(q-1)^2, l_G = sqrt(q) or hbar_q is 0.00545, 5.94e-5, 0.00517, 0.0550 (m_e units), none within a simple factor of any of the five candidates (smallest ratios 6.3e-4 to 0.17, none near 1). Negative; the wake does not select kappa.
+- So the wake neither removes nor adds a free unit: its scale is the U-1 datum, and the Rayleigh-quotient form makes b dimensionless in kappa units. Nothing wired; GravitySectorValue and the U-1 Reading are unchanged.
