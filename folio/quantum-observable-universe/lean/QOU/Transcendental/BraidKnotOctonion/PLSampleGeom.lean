@@ -2,6 +2,7 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
+import QOU.Core.PLSampleTimes
 import QOU.Transcendental.BraidKnotOctonion.PLParamBiLip
 import BraidKnotOctonion.PLInscribed
 
@@ -47,15 +48,9 @@ noncomputable def sampled (Q : Polygon ℝ E) {m : ℕ} (hm : 2 ≤ m) (σ : Fin
   two_le := hm
   v k := Q.param (σ k)
 
-/-- The time of the next sample, lifted by `1` at the last vertex. -/
-def snext {m : ℕ} (σ : Fin (m + 1) → ℝ) (k : Fin (m + 1)) : ℝ :=
-  σ (finRotate (m + 1) k) + if k = Fin.last m then 1 else 0
-
 /-- The sampling hypotheses. -/
-structure IsSample (Q : Polygon ℝ E) {m : ℕ} (σ : Fin (m + 1) → ℝ) (γ Γ : ℝ) : Prop where
-  mono : StrictMono σ
-  nonneg : 0 ≤ σ 0
-  lt_one : σ (Fin.last m) < 1
+structure IsSample (Q : Polygon ℝ E) {m : ℕ} (σ : Fin (m + 1) → ℝ) (γ Γ : ℝ) : Prop
+    extends SampleTimes σ where
   vert : ∀ i, ∃ k, σ k = Q.vtime i
   gap_ge : ∀ k, γ ≤ snext σ k - σ k
   gap_le : ∀ k, snext σ k - σ k ≤ Γ
@@ -64,38 +59,6 @@ namespace IsSample
 
 variable {Q : Polygon ℝ E} {m : ℕ} {σ : Fin (m + 1) → ℝ} {γ Γ : ℝ} (hS : Q.IsSample σ γ Γ)
 include hS
-
-lemma zero_eq : σ 0 = 0 := by
-  obtain ⟨k, hk⟩ := hS.vert 0
-  have h1 : σ 0 ≤ σ k := hS.mono.monotone (Fin.zero_le k)
-  have hv : Q.vtime 0 = 0 := by simp [vtime]
-  rw [hv] at hk
-  linarith [hS.nonneg]
-
-lemma mem (k : Fin (m + 1)) : 0 ≤ σ k ∧ σ k < 1 :=
-  ⟨hS.nonneg.trans (hS.mono.monotone (Fin.zero_le k)),
-    (hS.mono.monotone (Fin.le_last k)).trans_lt hS.lt_one⟩
-
-omit hS in
-lemma snext_of_ne {k : Fin (m + 1)} (hk : k ≠ Fin.last m) :
-    snext σ k = σ (finRotate (m + 1) k) := by
-  simp [snext, hk]
-
-lemma snext_last : snext σ (Fin.last m) = 1 := by
-  simp [snext, hS.zero_eq]
-
-lemma lt_snext (k : Fin (m + 1)) : σ k < snext σ k := by
-  by_cases hk : k = Fin.last m
-  · rw [hk, hS.snext_last]; exact hS.lt_one
-  · rw [snext_of_ne hk]
-    apply hS.mono
-    rw [Fin.lt_iff_val_lt_val, coe_finRotate_of_ne_last hk]
-    omega
-
-lemma snext_le_one (k : Fin (m + 1)) : snext σ k ≤ 1 := by
-  by_cases hk : k = Fin.last m
-  · rw [hk, hS.snext_last]
-  · rw [snext_of_ne hk]; exact (hS.mem _).2.le
 
 omit hS in
 lemma param_snext (k : Fin (m + 1)) : Q.param (snext σ k) = Q.param (σ (finRotate (m + 1) k)) := by

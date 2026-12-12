@@ -1137,6 +1137,7 @@ import QOU.Core.PL.LinkShape
 import QOU.Core.PL.PlaneCollinear
 import QOU.Core.PL.PolygonIndex
 import QOU.Core.PL.VertexFunction
+import QOU.Core.PLSampleTimes
 import QOU.Core.PadicNatDensity
 import QOU.Core.PeriodConjectureCuts
 import QOU.Core.PeriodPhaseAlgebra
