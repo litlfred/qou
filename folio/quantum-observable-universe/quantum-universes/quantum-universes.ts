@@ -53,6 +53,7 @@ export default chapter({
         "markov-moves-trace-identities-proof",
         "markov-curl-twist",
         "universal-temperley-lieb-vacuum-ring",
+        "vacuum-ring-sqrt-q",
         "self-dual-loop-sign",
         "self-dual-loop-sign-proof",
         "full-twist-twists",
