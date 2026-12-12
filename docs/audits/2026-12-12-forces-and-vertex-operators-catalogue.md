@@ -5,6 +5,22 @@ Owner, verbatim (2026-12-12): *"vertex operators <--> forces (e.g. weak vertex).
 Scope (a): a survey. Nothing is wired, no row changes, no Derived claim, no measured value enters any proof.
 The owner is a mathematician, so physics terms are explained in plain words in section 1.
 
+## 0. The forces, derived in one table
+
+Status labels are strict. **Derived** means a compiled sorry-free Lean statement with no open hypothesis class. Nothing below earns it as a *force*; the Lean pieces that exist are listed. **Conditional** means a Lean class with no instance. **Reading** is an interpretation. **Imported** is taken from standard physics. **Gap** is missing. Physics values are recalled from memory, not re-fetched.
+
+Plain-language key result: *in this model a force is a way two braided strands push on each other when one winds around the other. Every particle is a braid on three strands, so every pair winds three strands around three. Which way they push is set by the labels on the strands (charge, doublet, colour), and how far the push reaches is set by how many strands carry the bond.*
+
+| Force | Mathematical definition (channel of the double braid) | Vertex word, true strand count | Pairs that interact | Coupling / weight | Range law and fall-off (κ = ln q₀ = 0.1043) | Status, PR, file | Physics value |
+|---|---|---|---|---|---|---|---|
+| **EM** | diagonal channel of the U(1) (Cartan) part: scalar q^{a·Q₁Q₂}, like repels, unlike attracts | photon γ = 1+φ₀σ₀+φ₁σ₁+φ₀₁σ₀σ₁⁻¹, **3 strands** (H₃) | every pair with Q₁Q₂ ≠ 0 (e, p, u, d; not ν) | tree prefactor q equals p₊ × dim product (PR 12534); exponent a **not fixed** | massless, r→1: infinite range; the 3D 1/r shape is imported from the classical lattice Green function | **Reading** for the force; photon word Lean-defined; coupling Conditional. [§6d](#6d), [QOU/StandardModel/LeptonPhotonResponse.lean](../../folio/quantum-observable-universe/lean/QOU/StandardModel/LeptonPhotonResponse.lean) | α ≈ 1/137, range ∞, 1/r² force |
+| **Weak** | exchange channel: off-diagonal h = q − q⁻¹ between the two T3 states of the rank-2 self-dual doublet, left-handed only | W: σ₀⁴ ∈ B₂ (2 strands); carrier T(3,5) (3 strands); vertex factor (1+o)⁻², o = tanh ln q | left-handed doublet partners (u_L d_L, ν_L e_L) | exchange h = 0.209 at q₀; vertex factor Conditional | **no contact range produced**: reaching m_W needs ~576 strands at fixed q₀ (negative) | **Conditional**: doublet [WeakDoubletTLBraid.lean](../../folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/WeakDoubletTLBraid.lean) (PR 12550, sorry-free, rank 2 premise), vertex PR 12419 (no instance). Range: **Gap** | G_F ≈ 1.17×10⁻⁵ GeV⁻², range ≈ 2×10⁻³ fm |
+| **Strong** | colour channel of the rank-3 W: Casimir differences, q q̄ singlet −8/3, octet +1/3 | V = σ₀σ₁⁻¹; core V³ (6 letters, γγ-selected), gluon pair σ₀σ₀; proton/neutron 11 letters, **3 strands** | coloured pairs only | Casimir ratio −8:1 standard, imported; α_s **missing** | confinement; no 1/r from dispersion; Conditional k-strand bond λ̄_π/k | **Gap/Reading**: colour W is N34, not derived; core V³ [§6g](#6g) | α_s ≈ 0.1–0.3, confined |
+| **Residual nuclear (pion exchange)** | bond of k crossing strands, each decaying e^{−r/λ̄_π}: g(x) = r^{−|x|}/(r−r⁻¹) | bond of k strands over the 3-strand nucleons | nucleon pairs | step length λ̄_π is an input | range λ̄_π/k; k=2 gives λ̄_π/2 ≈ 0.53 fm, matching two-pion exchange (coincidence, not proved) | **Conditional**: [StrandPairBondRange.lean](../../folio/quantum-observable-universe/lean/QOU/Nuclear/StrandPairBondRange.lean), class `CrossingStrandBondRangeHypothesis` no instance; Green function PR 13813 (not merged) | pion range ≈ 1.4 fm |
+| **Gravity** | none: `def:graviton` is conjectural | none | all | missing | missing | **Gap** | G, range ∞ |
+
+*Residual rows for completeness:* Coulomb between nuclei and the spin-orbit force are Conditional or open in the corpus (shell and l·s tests negative, PR 12145); not rows here.
+
 ## Answer first
 
 1. **Is there an explicit catalogue mapping forces to vertex operators? No.** Three partial catalogues exist, none is a force-by-force table.
@@ -196,3 +212,7 @@ The proton (1³) value −0.7392 agrees with the figure already recorded for `nu
 - Channel exponents 2(c(ν)−c(λ)−c(μ)) per block pair: (3)(3): {−6, −2, 6, 18}; (3)(2,1): {−6, 0, 4, 12}; (3)(1³): {−6, 6}; (2,1)(2,1): {−10, −6, 0, 6, 10}; (2,1)(1³): {−12, −4, 0, 6}; (1³)(1³): {−18, −6, 2, 6}.
 
 **Limits.** The Littlewood–Richardson table in the probe is typed by hand and its dimensions were not machine-checked. The photon φ-coefficients were set to 1 (no physical meaning). The y-weight of (1³) is 0 under convention D, so the (1³) amplitudes drop out of any Markov-weighted quantity. Words for the W boson and neutrino are not γγ-selected in the corpus (only the core, quark letters and gluon pair are), so they are not included. Only the 6-letter core is ruled by γγ; the other five letters are census-derived (owner ruling, bean qou-99qc, open).
+
+## 6h. The full-strand matrix, summarised under the table
+
+All particle words are 3-strand H₃ elements, so every pair is (3,3) with the block-pair exponents of §6g. Particle and antiparticle swap the (3) and (1³) amplitudes; proton and neutron differ on every block. The three-way split into EM, weak and strong classes (§6d) is a labelling on top of this and is **input, not output**.
