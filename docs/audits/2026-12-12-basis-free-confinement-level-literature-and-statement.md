@@ -483,3 +483,11 @@ parameter is σ₃ "at degree 4"; by the table it is degree 3 in the `x₀, x₁
 quoted came from counting the modification of `Φ` one order up). The freeness of the σ's is a theorem
 of Brown (resting on Deligne/Goncharov); relations of Ihara–Takao type appear only in the depth-graded
 object. Whether our braided `QU` realises these parameters is not shown.
+
+### 15.8 N30 weight-formula route (scope (a), Conditional)
+
+`QOU/PreTranscription/T2WeightFormulaTwist.lean` (lean-direct clean, axioms propext/Classical.choice/Quot.sound, no sorry).
+
+- **Proved:** the sl₃ weight arithmetic `weight3 a b = 3(λ,λ+2ρ)` on the Dynkin labels: 8, 8, 18, 20 for 3, 3̄, 8, 6 (`decide`); and the reduction `WeightTwist T W t 8 ∧ WeightTwist T W' t 8 ⇒ ColourTwistValue T W W' t`.
+- **Assumed (Conditional class `WeightTwist`, no instance):** `θ_W = t⁸ • 𝟙` and `θ_{W'} = t⁸ • 𝟙` with `t³ = q`. This is the whole remaining content; it needs the q-Casimir of U_q(sl₃) acting by `q^{(λ,λ+2ρ)}`.
+- **Cited, not re-proved:** the classical sl₃ Casimir value 3C = 8 on the fundamental (PR 13751, `Sl3QuadraticCasimir.lean`). Eightfold thread is retrying the q-Casimir with K_{ω_i} adjoined; N30 stays open until then.
