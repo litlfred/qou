@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-12T10:09:25.150650+00:00",
-  "commitSha": "946758e925c6aaea8e34941ac3056d6b16719eb0",
+  "computedAt": "2026-12-12T16:07:33.935309+00:00",
+  "commitSha": "c1260355f94f2277e18a8f4e1e1db7d9655d7812",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -17,8 +17,8 @@
   "durationMs": 3,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "f0d5b5968d12",
-  "scriptCommitSha": "56405cb206a270a45ffa190569b6f82e682a40b5",
+  "scriptHash": "5caa8f04e909",
+  "scriptCommitSha": "c1260355f94f2277e18a8f4e1e1db7d9655d7812",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -31,8 +31,7 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.9.4"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -813,6 +812,12 @@
             "title": "A nuclear bond keeps the bulk share at every contact"
           },
           {
+            "label": "conj:bond-uses-one-fundamental-port",
+            "md": "folio/quantum-observable-universe/observations/bond-uses-one-fundamental-port.md",
+            "lean_ref": "qou:QOU.Nuclear.BondFundamentalPortConjecture.BondUsesOneFundamentalPort",
+            "title": "Backup (retired 2026-12-04): W6, a nuclear bond uses one fundamental port"
+          },
+          {
             "label": "conj:strong-charge-symmetric",
             "md": "folio/quantum-observable-universe/observations/strong-charge-symmetric.md",
             "lean_ref": "qou:QOU.Nuclear.MirrorPlacement.StrongChargeSymmetric",
@@ -872,6 +877,12 @@
             "title": "A nuclear bond keeps the bulk share at every contact"
           },
           {
+            "label": "conj:bond-uses-one-fundamental-port",
+            "md": "folio/quantum-observable-universe/observations/bond-uses-one-fundamental-port.md",
+            "lean_ref": "qou:QOU.Nuclear.BondFundamentalPortConjecture.BondUsesOneFundamentalPort",
+            "title": "Backup (retired 2026-12-04): W6, a nuclear bond uses one fundamental port"
+          },
+          {
             "label": "conj:strong-charge-symmetric",
             "md": "folio/quantum-observable-universe/observations/strong-charge-symmetric.md",
             "lean_ref": "qou:QOU.Nuclear.MirrorPlacement.StrongChargeSymmetric",
@@ -920,6 +931,12 @@
             "md": "folio/quantum-observable-universe/observations/bond-share-is-contact-count.md",
             "lean_ref": "qou:QOU.Nuclear.ContactDependentBudgetConjecture.BondShareIsContactCount",
             "title": "A nuclear bond keeps the bulk share at every contact"
+          },
+          {
+            "label": "conj:bond-uses-one-fundamental-port",
+            "md": "folio/quantum-observable-universe/observations/bond-uses-one-fundamental-port.md",
+            "lean_ref": "qou:QOU.Nuclear.BondFundamentalPortConjecture.BondUsesOneFundamentalPort",
+            "title": "Backup (retired 2026-12-04): W6, a nuclear bond uses one fundamental port"
           },
           {
             "label": "conj:strong-charge-symmetric",

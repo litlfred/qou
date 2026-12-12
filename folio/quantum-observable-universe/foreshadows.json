@@ -919,7 +919,7 @@
         "rem:brane-boundary-chirality-interface"
       ]
     },
-    "prop:bring-residue-resolvent": {
+    "conj:bring-residue-resolvent": {
       "derived": [
         "rem:bring-residue-resolvent-context"
       ],
