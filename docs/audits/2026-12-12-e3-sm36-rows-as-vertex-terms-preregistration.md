@@ -22,3 +22,12 @@ Target (algebraic, value-blind): P(q) = 2[3][4] − 1, a polynomial in t = q + q
 **Verdict (scope (a)):** none of the nine rows, as defined in the catalogue, can derive μ_s/μ_d = 2[3][4] − 1; the scalar rows are vacuous as discriminators and the operator rows lack a strange label. Not refuted structurally: a row with an explicit generation index (E1/E2 object) could be re-tested. 1 of 9 multiplicity stated; no hit, so no multiplicity penalty arises.
 
 **What would change this:** an sl₃ flavour root operator from the eightfold thread (E1), fixed in advance. Status stays Selected (N40).
+
+## Addendum: the tower-graph conjecture as vertex source (`conj:vertex-operator-tower-graph`, bean `qou-vtg1`)
+
+Literature: audit [2026-12-10-vertex-operator-tower-graph.md](2026-12-10-vertex-operator-tower-graph.md) (Goodman-de la Harpe-Jones, Foda-Jimbo-Miwa et al.). Mechanism: for n ≥ 2 the new-strand vertex σ_n does not commute with H_n, so its effect on a Bratteli edge depends on the cell d; the edge weights are w₊(d) = [d+1]/([2][d]) and w₋(d) = [d−1]/([2][d]). A non-commuting strange vertex would be the kaon sitting at cell d = 4 against the pion at d = 3 (half-sums from `StrangeFusionPairSelectionAndDashenShift`).
+
+Preregistered rules (fixed before running, in the probe's docstring): the four single edge-weight ratios w±(4)/w±(3), target 2[3][4] − 1.
+Result (`computations/probes/e3_tower_edge_weight_vertex_probe.py`, exact Fractions, q = 1 and q = 2): at q = 1 the four rules give 15/16, 9/8, 15/8, 9/16 against the target 23; at q = 2 they give 0.991, 1.038, 4.212, 0.244 against 110.56. None matches.
+Structural bound at q = 1: every edge weight lies in [1/4, 3/4] (d ≥ 2), so any ratio of two edge weights is at most 3, below 23. Scope (b) for single edge-weight ratios; invariant = the bound. It does not exclude products over many edges (a path), whose length would be a free choice, nor a non-edge-weight use of the conjecture.
+Multiplicity: 4 rules, no hit. Status unchanged: Selected (N40); the conjecture stays a conjecture.
