@@ -32,3 +32,6 @@ T1 is the curvature AME shows beyond the model strong part (2026-12-05 audit). T
 
 ## Not claimed
 That g is underivable. Only that no corpus object supplies it, that it is not one number under either normalisation, and that the demand is set by comparison data, not by a derivation. Option B of PR 13722 stays closed until g has a corpus object; recommendation (judgement): do not write a `k T(T+1)` Conditional row.
+
+## Addendum: A-law shape test (preregistered, Addendum 1 of the preregistration)
+Spread (max/min over the four bands) of g_needed / f(A): 1: 2.65; A^-1/3: 1.71; A^-2/3: 1.70; A^-1: 2.76; A^-1/2: 1.43; 1/Omega (HO major-shell size): 1.80. No law reaches 1.3, so no volume, surface or shell-capacity A-law makes g a single scale; the best is A^-1/2, a shape near-match with no corpus origin. The pairing route G*A = dim_q(27)*eps (qou-r6r0) is the A^-1 row here (spread 2.76), so the two scales are not the same object on this data; both still need eps (U-1). Scope (a).
