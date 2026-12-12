@@ -100,10 +100,8 @@ lemma injective (hQ : Q.IsSimple) (hm : 2 ≤ m) : Function.Injective (Q.sampled
   exact hS.mono.injective (sub_eq_zero.mp (abs_nonpos_iff.mp h0))
 
 lemma mem_edge_time (hm : 2 ≤ m) {k : Fin (m + 1)} {a : E} (ha : a ∈ (Q.sampled hm σ).edge k) :
-    ∃ x, σ k ≤ x ∧ x ≤ snext σ k ∧ a = Q.param x := by
-  obtain ⟨r, ⟨hr0, hr1⟩, rfl⟩ := ((Q.sampled hm σ).mem_edge_iff).mp ha
-  have hg : 0 ≤ snext σ k - σ k := (sub_pos.mpr (hS.lt_snext k)).le
-  refine ⟨σ k + r * (snext σ k - σ k), by nlinarith, by nlinarith, edge_param Q hS hm k hr0 hr1⟩
+    ∃ x, σ k ≤ x ∧ x ≤ snext σ k ∧ a = Q.param x :=
+  QOU.Core.PLParamGeneric.mem_edge_time Q hS hm ha
 
 /-- **Non-adjacent sampled edges are separated.** -/
 lemma sep (hm : 2 ≤ m) {c : ℝ}

@@ -1140,6 +1140,7 @@ import QOU.Core.PL.VertexFunction
 import QOU.Core.PLSampleTimes
 import QOU.Core.PLParamGeneric
 import QOU.Core.PLSampleGeneric
+import QOU.Core.BraidWordIntertwine
 import QOU.Core.PadicNatDensity
 import QOU.Core.PeriodConjectureCuts
 import QOU.Core.PeriodPhaseAlgebra
