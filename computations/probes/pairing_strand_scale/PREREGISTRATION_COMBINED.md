@@ -1,4 +1,4 @@
-# Preregistration 7: combined test, corpus pair bonus P plus the Omega/A seniority gap (qou-r6r0; coordinator 2026-12-12 01:25Z)
+# Preregistration 11: combined test, corpus pair bonus P plus the Omega/A seniority gap (qou-r6r0; coordinator 2026-12-12 01:25Z)
 
 Committed before running. Conditional only; nothing wired; the two routes stay recorded separately in the audit.
 Inputs (no staggering fitting): P = -U1 ln mu_plus = 1.2785 MeV (computations/pauli_ladder_conditional.py, Reading, conj:t1-interface-pairing, recomputed at q0);

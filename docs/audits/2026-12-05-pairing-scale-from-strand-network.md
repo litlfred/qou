@@ -238,7 +238,7 @@ P54 (t = 1 spread < 25 %) failed; P55 (t = 1 median r in [0.67, 1.5]) failed; P5
 
 Scope (a). Nothing wired, no Lean class, no measured value in any proof.
 
-## Addendum: combined test, corpus pair bonus P plus the Omega/A gap (preregistration 7, 3 trials)
+## Addendum 10: combined test, corpus pair bonus P plus the Omega/A gap (preregistration 11, 3 trials)
 `PREREGISTRATION_COMBINED.md`, `combined_probe.py`, `combined.witness.json`. The two routes stay separate records: (i) the corpus T=1 interface bonus
 P = −U1 ln μ₊ = 1.2785 MeV per completed like pair (`pauli_ladder_conditional.py`, Reading on `conj:t1-interface-pairing`, A-independent); (ii) this audit's
 seniority gap with G·A = dim_q(27)·ε (Reading, Lean hypothesis class `PairClosure27`, falls as Ω/A). No common scale: P/ε = 2.85, P/b_pair = 0.561.
