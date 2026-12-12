@@ -153,6 +153,54 @@ theorem sl2_vacuum_green (q t c : K) (hqt : q * t = 1) (hc : c * (q - 1) = 1) :
 /-- The decay per colour step of the vacuum Green function is `t = q⁻¹`. -/
 theorem sl2_vacuum_green_step (t c : K) (n : ℕ) : c * t ^ (n + 1) = t * (c * t ^ n) := by ring
 
+/-! ### Particle sources: the pairing with the quantum dimensions -/
+
+/-- **Green's identity on the half-line.** For any two profiles, the pairing of each with the
+other's image under `L + m²`, summed over `V₀, …, V_N`, is the Casoratian at the cut. -/
+theorem halfLine_green_identity (m2 : K) (u v : ℕ → K) (N : ℕ) :
+    ∑ n ∈ Finset.range (N + 1), (u n * halfLineOp m2 v n - v n * halfLineOp m2 u n) =
+      v N * u (N + 1) - u N * v (N + 1) := by
+  induction N with
+  | zero => simp [halfLineOp]; ring
+  | succ N ih =>
+    rw [Finset.sum_range_succ, ih]
+    simp only [halfLineOp]
+    ring
+
+/-- The quantum dimensions satisfy `d_{n+1} − t d_n = q^{n+1}`. -/
+theorem quantumDim_casoratian_step (q t : K) (hqt : q * t = 1) (d : ℕ → K)
+    (h0 : d 0 = 1) (h1 : d 1 = q + t)
+    (hrec : ∀ n, d (n + 2) = (q + t) * d (n + 1) - d n) (n : ℕ) :
+    d (n + 1) - t * d n = q ^ (n + 1) := by
+  induction n with
+  | zero => rw [h1, h0]; ring
+  | succ n ih =>
+    rw [hrec n, pow_succ]
+    linear_combination q * ih + d n * hqt
+
+/-- **The trace pairing is read from the field outside.** Let `P` be a field-sum pressure on the
+half-line with the forced shunt `[2] − 2` and sources `J`, and suppose that from the colour `N`
+on it is the decaying profile `C tⁿ`. Then the pairing of the sources with the quantum
+dimensions is `q C − P₀`: `Σ_{n ≤ N} d_n J_n + P_0 = q C`. -/
+theorem source_pairing_far_field (q t C : K) (hqt : q * t = 1) (d P J : ℕ → K)
+    (h0 : d 0 = 1) (h1 : d 1 = q + t)
+    (hrec : ∀ n, d (n + 2) = (q + t) * d (n + 1) - d n)
+    (hP : ∀ n, halfLineOp ((q + t) - 2) P n = J n) (N : ℕ)
+    (hN : P N = C * t ^ N) (hN1 : P (N + 1) = C * t ^ (N + 1)) :
+    ∑ n ∈ Finset.range (N + 1), d n * J n + P 0 = q * C := by
+  have hg := halfLine_green_identity ((q + t) - 2) d P N
+  obtain ⟨hd0, hdn⟩ := sl2_quantumDim_source q t d h0 h1 hrec
+  have hsum : ∑ n ∈ Finset.range (N + 1), (d n * halfLineOp ((q + t) - 2) P n -
+      P n * halfLineOp ((q + t) - 2) d n) =
+      ∑ n ∈ Finset.range (N + 1), d n * J n + P 0 := by
+    rw [Finset.sum_sub_distrib, Finset.sum_range_succ' (fun n => P n * _)]
+    simp only [hdn, hd0, hP, mul_zero, Finset.sum_const_zero, zero_add]
+    ring
+  rw [← hsum, hg, hN, hN1]
+  have hc := quantumDim_casoratian_step q t hqt d h0 h1 hrec N
+  have htq : t ^ N * q ^ N = 1 := by rw [← mul_pow, mul_comm, hqt, one_pow]
+  linear_combination (C * t ^ N) * hc + (C * q) * htq
+
 end HalfLine
 
 end QOU.FluidDynamics.AetherNetworkShunt

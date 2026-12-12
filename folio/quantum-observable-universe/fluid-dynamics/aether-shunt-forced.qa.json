@@ -19,8 +19,59 @@
         "reviewed_sha": "b8b15cab05a47881dedb119ec0e1efd2bbd4e6eb",
         "evidence": "Read the .md statement and proof against QOU/FluidDynamics/AetherNetworkShunt.lean part by part. (a) = fieldSum_fusion_defect (Fintype V, CommRing, fusion rule as hypothesis). (b) = shunt_unique (non-zero-divisor hypothesis as forall x, x*d_A=0 -> x=0) and shunt_not_uniform (same degree). (c) = sl2_shunt (t(q-1)^2 with qt=1), sl2_halfLine_defect + sl2_shunt_unique (forced at every V_{n+1}), sl2_quantumDim_source ((L+m^2)d = -delta_{V0} under d0=1, d1=q+t and the three-term rule). (d) = sl2_vacuum_green (g_n = c t^n, c(q-1)=1; row 0 gives 1, rows n+1 give 0) and sl2_vacuum_green_step. Hypotheses match; the prose claims nothing stronger. The sl3 wall sources and the spatial-scope paragraph sit outside the proposition and are marked as not in Lean (probe).",
         "notes": "Added sl2_halfLine_defect and sl2_shunt_unique so the uniqueness claim of (c) is proved on the half-line itself, not only via the Fintype statement (b)."
+      },
+      {
+        "field_hash": {
+          "md": "a8df46bd5f0e",
+          "ts": "e3b4c0b2dddb",
+          "lean": "954bf61a58dc",
+          "lean_statement": "b5cca90c6b86"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T21:20:48.522Z",
+        "reviewed_sha": "4635e1446bb2b28950ec79a7a87a470bec0eabe7",
+        "evidence": "Re-reviewed after parts (e) and (f) and the discussion were added. (a)-(d) unchanged: fieldSum_fusion_defect, shunt_unique, shunt_not_uniform, sl2_shunt, sl2_halfLine_defect, sl2_shunt_unique, sl2_quantumDim_source, sl2_vacuum_green(_step). (e) = AetherNetworkShunt.source_pairing_far_field (hypotheses: (L+m^2)P = J at every n, P_N = C t^N, P_{N+1} = C t^{N+1}); its proof prose follows halfLine_green_identity and quantumDim_casoratian_step step for step. (f) = AetherFusionCited.qd_clebschGordan (the dimension identity, proof by the splitting qd_add as stated), vk_defect, vk_shunt_unique (n >= k, non-zero-divisor), vk_wall_sources (charge -(k - min n k)[n+1]), vk_shunt_classical. Discussion: the sl3 fundamental sentence = AetherFusionSl3.sl3_fund_fusion / sl3_fund_defect / sl3_fund_wall_sources (shunt q^2-2+t^2 = (q-t)^2, walls -D, corner -2D); the Jones-weights sentence = AetherJonesTrace.compatible_iff / markov_weights_unique (branching rule as hypothesis, stated as such); the x = 1 walk identity = markov_paths. All over CommRing with only qt = 1; no claim stronger than the Lean."
+      },
+      {
+        "field_hash": {
+          "md": "45f38fc4628c",
+          "ts": "9a5c3a2ffbbe",
+          "lean": "954bf61a58dc",
+          "lean_statement": "b5cca90c6b86"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T22:01:57.798Z",
+        "reviewed_sha": "6612eb3267dee03c4117f14981dace995929e49f",
+        "evidence": "Re-reviewed after the Jones paragraph became a statement. The branching sentence (link-state cell modules W_j, restriction filtration with quotients W_{j-1}, W_{j+1}, chi_{M+1,j} = chi_{M,j-1} + chi_{M,j+1}) = AetherTLCellTower.cellChar_incl (via inclShape, rep_incl_diag); the compatibility/uniqueness sentence = AetherJonesTrace.compatible_iff and AetherTLCellTower.tl_trace_incl. Parts (a)-(f) unchanged and matched as in the previous entry. No claim beyond the Lean; the Jones-Wenzl indicator is not claimed in prose."
+      },
+      {
+        "field_hash": {
+          "md": "6eb249b8e6ad",
+          "ts": "3c5927e5ae5c",
+          "lean": "954bf61a58dc",
+          "lean_statement": "b5cca90c6b86"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:32:14.592Z",
+        "reviewed_sha": "e4298d4899ef08f7d866268afed2aa53e7e71225",
+        "evidence": "Re-reviewed after the Markov/uniqueness sentence was added. Markov property (value on x e_M equals value on x, delta = [2]) = AetherTLCellMarkov.tl_markov (unnormalised form; hypotheses qt = 1, delta = q + t). Uniqueness up to c_0 given [1]..[j] units, via Jones-Wenzl characters = AetherTLCellMarkovJW.tlTower_indicator and tl_weights_unique' (hypothesis: all qd units, stated as 'when [1]..[j] are units'). Branching sentence = cellChar_incl; parts (a)-(f) unchanged as in the previous entries. No claim beyond the Lean."
       }
     ]
   },
-  "updated_at": "2026-12-07T20:10:59.483Z"
+  "updated_at": "2026-12-07T23:32:14.592Z"
 }
