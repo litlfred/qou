@@ -33,3 +33,7 @@ Not in the corpus (grep of folio, docs, beans): any electron self-energy, a Beth
 
 ## 5. Candidate (not a result)
 The natural QOU object for the log is a closed Skein/Hecke loop on the electron strand with a q-deformed cutoff, where ln(1/(Z alpha)^2) would be a ratio of two energy scales m_e and (Z alpha)^2 m_e set by E0 and the Coulomb edge weight. That is a conjecture; no Lean class exists, so nothing is wired. First falsifiable step: whether the corpus Coulomb edge weight reproduces |psi(0)|^2 (Z alpha)^3 scaling, which the Welton prefactor needs.
+
+## 6. Higher orders (preregistered in `PREREGISTRATION-higher-order.md`, probe `lamb_higher.py`)
+LITERATURE INPUTS, not QOU: A50 = 4pi(139/128 - ln2/2) + 5pi/48; A62 = -1; A61 = 28/3 ln2 - 21/20; A60 = -30.924 (recalled from Eides et al. and Jentschura-Pachucki, not re-ingested; the Z-dependent remainder G_SE(Z alpha) is omitted). C VI 1s vs 196 cm^-1: order (Z alpha)^4: 183.2 (0.935); with A50: 198.1 (1.011); with (Z alpha)^6: 195.6 (0.998). O VIII: 493.8, 556.3, 544.0 cm^-1. H unchanged. Prediction (within 3 percent) held. The 0.2 percent at order 6 is partly luck, since G_SE at Z=6 differs from A60 and the 196 is itself rounded.
+Negative result on "derive from QOU": no QOU object yields the self-energy log, ln k0, A50 or A60. The skein-loop candidate of section 5 is untested: it needs (a) a loop weight with a scale ratio, (b) the Coulomb edge weight giving |psi(0)|^2 ~ (Z alpha)^3. Neither exists in the corpus as a statement, so nothing is wired and no Conditional class is proposed.
