@@ -1,86 +1,61 @@
-import Mathlib.RingTheory.PowerSeries.WellKnown
+import Mathlib.Data.Nat.Choose.Sum
+import Mathlib.Algebra.Ring.Nat
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Push
 
 /-!
-# Stage `T3`: `θ = exp(ħ C)` as a formal series, jets of every order for `sl₂`
-(candidate, scope (a), nothing wired; no `sorry`)
+# Stage `T3`: the exponent calculus of `θ = exp(ħ C)` for `sl₂`, jets by binomials
+(candidate, scope (a), nothing wired; no `sorry`; ring-first: no division, no factorial inverse)
 
-Over a commutative `ℚ`-algebra `A`, with `ħ` the series variable, the twist on the irreducible of
-highest weight `a` is the series `θ_a = exp(ħ c(a))`, `c(a) = a(a+2)/2` (the Casimir value of
-`T3Sl2Casimir.verma_casimir`, halved).  Proved here:
+With `K(a) = a(a+2)` the doubled Casimir value (`T3Sl2Casimir.verma_casimir`), the twist is
+`θ_a = exp(ħ K(a)/2)`.  Its jets of every order are the powers of the exponent divided by
+`n!`; to stay over a commutative ring we state them without the division, as the binomial
+identity that the exponential's multiplicativity `exp(x+y) = exp(x) exp(y)` encodes:
 
-* `thetaSeries_add` — `θ_{a+b} = θ_a θ_b exp(ħ ab)`: the monodromy series is `exp(ħ ab)`;
-* `coeff_thetaSeries` — the order-`n` jet of `θ_a` is `c(a)^n / n!`;
-* `defect_coeff_one/two/three` — the monodromy series has jets `ab`, `(ab)²/2`, `(ab)³/6`, so
-  order 1 is the spin–spin value `Ω = ab` (`T3Sl2Casimir.omega_highest`) and orders 2 and 3 are
-  its powers divided by `2!`, `3!`.
-
-That the ribbon twist of `U_q(sl₂)`-modules IS this series is the conditional input
-(`Sl2CasimirTwist`); nothing here assumes it.
+* `K_add` — `K(a+b) = K(a) + K(b) + 2ab`;
+* `jet_add` — for every `n`, `K(a+b)^n = Σ_k (2ab)^k (K a + K b)^{n-k} C(n,k)`;
+* `jet_one/two/three` — the orders 1, 2, 3 written out; order 1 is the spin–spin value
+  `Ω = ab` (twice it, `2ab`, with the doubled Casimir; `T3Sl2Casimir.omega_highest`).
 -/
 
 set_option autoImplicit false
 
 namespace QOU.PreTranscription.T3ThetaSeries
 
-open PowerSeries
+open Finset
 
-variable (A : Type*) [CommRing A] [Algebra ℚ A]
+/-- The doubled Casimir value of the weight `a`. -/
+def K (a : ℕ) : ℕ := a * (a + 2)
 
-/-- The Casimir value `c(a) = a(a+2)/2` of the weight `a`. -/
-noncomputable def cas (a : ℕ) : A := algebraMap ℚ A ((a * (a + 2) : ℚ) / 2)
+theorem K_add (a b : ℕ) : K (a + b) = K a + K b + 2 * (a * b) := by
+  unfold K; ring
 
-/-- `θ_a = exp(ħ c(a))`. -/
-noncomputable def thetaSeries (a : ℕ) : A⟦X⟧ := rescale (cas A a) (exp A)
+/-- Every order at once: the jet identity of `exp(x + y) = exp(x) exp(y)`, division free. -/
+theorem jet_add (R : Type*) [CommRing R] (a b n : ℕ) :
+    ((K (a + b) : ℕ) : R) ^ n
+      = ∑ k ∈ range (n + 1), ((2 * (a * b) : ℕ) : R) ^ k * ((K a + K b : ℕ) : R) ^ (n - k)
+          * (n.choose k : R) := by
+  have h : ((K (a + b) : ℕ) : R) = ((K a + K b : ℕ) : R) + ((2 * (a * b) : ℕ) : R) := by
+    rw [K_add]; push_cast; ring
+  rw [h, add_comm, add_pow]
 
-/-- The monodromy series `exp(ħ ab)`. -/
-noncomputable def defectSeries (a b : ℕ) : A⟦X⟧ := rescale ((a * b : ℕ) : A) (exp A)
+theorem jet_one (R : Type*) [CommRing R] (a b : ℕ) :
+    ((K (a + b) : ℕ) : R) = ((K a : ℕ) : R) + ((K b : ℕ) : R) + 2 * ((a * b : ℕ) : R) := by
+  rw [K_add]; push_cast; ring
 
-theorem cas_add (a b : ℕ) : cas A (a + b) = cas A a + cas A b + ((a * b : ℕ) : A) := by
-  unfold cas
-  have h : (((a + b : ℕ) : ℚ) * (((a + b : ℕ) : ℚ) + 2)) / 2
-      = ((a : ℚ) * ((a : ℚ) + 2)) / 2 + ((b : ℚ) * ((b : ℚ) + 2)) / 2 + ((a * b : ℕ) : ℚ) := by
-    push_cast; ring
-  rw [h, map_add, map_add, map_natCast]
+theorem jet_two (R : Type*) [CommRing R] (a b : ℕ) :
+    ((K (a + b) : ℕ) : R) ^ 2
+      = (((K a : ℕ) : R) + ((K b : ℕ) : R)) ^ 2
+        + 2 * (((K a : ℕ) : R) + ((K b : ℕ) : R)) * (2 * ((a * b : ℕ) : R))
+        + (2 * ((a * b : ℕ) : R)) ^ 2 := by
+  rw [K_add]; push_cast; ring
 
-/-- **`θ_{a+b} = θ_a θ_b · exp(ħ ab)`.** -/
-theorem thetaSeries_add (a b : ℕ) :
-    thetaSeries A (a + b) = thetaSeries A a * thetaSeries A b * defectSeries A a b := by
-  unfold thetaSeries defectSeries
-  rw [cas_add, ← exp_mul_exp_eq_exp_add, ← exp_mul_exp_eq_exp_add]
-
-/-- The order-`n` jet of `θ_a` is `c(a)^n / n!`. -/
-theorem coeff_thetaSeries (a n : ℕ) :
-    coeff n (thetaSeries A a) = cas A a ^ n * algebraMap ℚ A (1 / n.factorial) := by
-  unfold thetaSeries
-  rw [coeff_rescale, coeff_exp]
-
-theorem defect_coeff (a b n : ℕ) :
-    coeff n (defectSeries A a b) = ((a * b : ℕ) : A) ^ n * algebraMap ℚ A (1 / n.factorial) := by
-  unfold defectSeries
-  rw [coeff_rescale, coeff_exp]
-
-/-- Order 1: the spin–spin value `ab`. -/
-theorem defect_coeff_one (a b : ℕ) : coeff 1 (defectSeries A a b) = ((a * b : ℕ) : A) := by
-  rw [defect_coeff]; simp
-
-/-- Order 2: `(ab)²/2`. -/
-theorem defect_coeff_two (a b : ℕ) :
-    2 * coeff 2 (defectSeries A a b) = ((a * b : ℕ) : A) ^ 2 := by
-  rw [defect_coeff]
-  have : (2 : A) * algebraMap ℚ A (1 / (Nat.factorial 2 : ℕ)) = 1 := by
-    rw [← map_ofNat (algebraMap ℚ A) 2, ← map_mul]; norm_num
-  calc 2 * (((a * b : ℕ) : A) ^ 2 * algebraMap ℚ A (1 / (Nat.factorial 2 : ℕ)))
-      = ((a * b : ℕ) : A) ^ 2 * (2 * algebraMap ℚ A (1 / (Nat.factorial 2 : ℕ))) := by ring
-    _ = _ := by rw [this, mul_one]
-
-/-- Order 3: `(ab)³/6`. -/
-theorem defect_coeff_three (a b : ℕ) :
-    6 * coeff 3 (defectSeries A a b) = ((a * b : ℕ) : A) ^ 3 := by
-  rw [defect_coeff]
-  have : (6 : A) * algebraMap ℚ A (1 / (Nat.factorial 3 : ℕ)) = 1 := by
-    rw [← map_ofNat (algebraMap ℚ A) 6, ← map_mul]; norm_num [Nat.factorial]
-  calc 6 * (((a * b : ℕ) : A) ^ 3 * algebraMap ℚ A (1 / (Nat.factorial 3 : ℕ)))
-      = ((a * b : ℕ) : A) ^ 3 * (6 * algebraMap ℚ A (1 / (Nat.factorial 3 : ℕ))) := by ring
-    _ = _ := by rw [this, mul_one]
+theorem jet_three (R : Type*) [CommRing R] (a b : ℕ) :
+    ((K (a + b) : ℕ) : R) ^ 3
+      = (((K a : ℕ) : R) + ((K b : ℕ) : R)) ^ 3
+        + 3 * (((K a : ℕ) : R) + ((K b : ℕ) : R)) ^ 2 * (2 * ((a * b : ℕ) : R))
+        + 3 * (((K a : ℕ) : R) + ((K b : ℕ) : R)) * (2 * ((a * b : ℕ) : R)) ^ 2
+        + (2 * ((a * b : ℕ) : R)) ^ 3 := by
+  rw [K_add]; push_cast; ring
 
 end QOU.PreTranscription.T3ThetaSeries

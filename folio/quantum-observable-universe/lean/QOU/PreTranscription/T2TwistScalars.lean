@@ -64,9 +64,30 @@ end Twisted
 
 /-! ### Weights as characters of the categorical centre -/
 
+/-- **Scalar-simple object** (the content of Schur's lemma): every endomorphism of `X` is a scalar.
+Over an algebraically closed field this holds for every simple `X` with finite-dimensional
+endomorphisms (Mathlib `CategoryTheory.endomorphism_simple_eq_smul_id`); here it is a hypothesis,
+so the file stays over a commutative ring. -/
+def ScalarSimple (X : C) : Prop := ∀ f : X ⟶ X, ∃ c : k, f = c • 𝟙 X
+
+/-- **Schur form of the twist**: on a scalar-simple object the twist is a scalar. -/
+theorem twist_scalar_of_scalarSimple [MonoidalCategory C] [BraidedCategory C] (T : Twist C)
+    {X : C} (h : ScalarSimple k X) : ∃ c : k, T.θ.hom.app X = c • 𝟙 X :=
+  h (T.θ.hom.app X)
+
 /-- `c` is the weight of `a ∈ End(𝟭)` on `X`: `a` acts on `X` as the scalar `c`.
 A relation, not a function, so no choice is needed. -/
 def IsWeight (a : Centre C) (X : C) (c : k) : Prop := a.app X = c • 𝟙 X
+
+theorem exists_weight {X : C} (h : ScalarSimple k X) (a : Centre C) : ∃ c : k, IsWeight k a X c :=
+  h (a.app X)
+
+/-- The weight is unique when scalars act faithfully on `X` (`c • 𝟙 = d • 𝟙 → c = d`; true for a
+nonzero simple object over a field). -/
+theorem IsWeight.unique {a : Centre C} {X : C} {c d : k}
+    (hfaith : ∀ c d : k, c • 𝟙 X = d • 𝟙 X → c = d)
+    (hc : IsWeight k a X c) (hd : IsWeight k a X d) : c = d :=
+  hfaith c d (hc.symm.trans hd)
 
 theorem IsWeight.comp {a b : Centre C} {X : C} {c d : k}
     (hc : IsWeight k a X c) (hd : IsWeight k b X d) : IsWeight k (a ≫ b) X (c * d) := by

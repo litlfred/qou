@@ -2,7 +2,7 @@ This remark separates what is proved about the twist exponent from the one input
 
 **Pre-transcription (no basis, no ring but the endomorphisms of the unit).** A twist $\theta$ on a braided monoidal category is a natural automorphism of the identity functor with $\theta_{X \otimes Y} = M_{X,Y} \circ (\theta_X \otimes \theta_Y)$, where $M_{X,Y} = \beta_{Y,X} \circ \beta_{X,Y}$ is the monodromy. Proved from this alone (Lean, `QOU.PreTranscription`):
 
-- on a simple object over an algebraically closed field the twist is a scalar, `SchurField.twist_simple_scalar`;
+- on a simple object over an algebraically closed field the twist is a scalar, `twist_scalar_of_scalarSimple` (Schur is the hypothesis `ScalarSimple`, supplied by Mathlib over an algebraically closed field);
 - if $\theta_X = c\,\mathrm{id}$ and $\theta_Y = d\,\mathrm{id}$ then $\theta_{X \otimes Y} = cd\, M_{X,Y}$, `twist_tensor_scalar`, and on a summand $\iota \colon Z \to X \otimes Y$ with $\theta_Z = e\,\mathrm{id}$ one has $cd\,(M_{X,Y} \circ \iota) = e\,\iota$, `mono_on_summand`; the monodromy on a summand is the ratio $e/(cd)$ of twists;
 - any two twists differ by a **grading**, a natural automorphism $g$ of the identity with $g_{X \otimes Y} = g_X \otimes g_Y$, `T0CentreWeights.Twist.ratio` and `Twist.mulGrading`; the twist itself is extra data, not forced by the braiding.
 
@@ -14,4 +14,4 @@ This remark separates what is proved about the twist exponent from the one input
 
 Not proved: the general-$\mathfrak g$ Casimir (for $\mathfrak{sl}_2$ only), and the identification of weights with Cartan weights; each needs the algebra $U_q(\mathfrak g)$ and is a transcription step.
 
-As a formal series over any commutative $\mathbb{Q}$-algebra, the twist is $\theta_a=\exp(\hbar\,c(a))$ and the monodromy series is $\exp(\hbar\,ab)$, so its jets are $ab$, $(ab)^2/2$, $(ab)^3/6$ (`thetaSeries_add`, `coeff_thetaSeries`, `defect_coeff_one`, `defect_coeff_two`, `defect_coeff_three`); order one is the spin-spin value above.
+To every order, with $K(a)=a(a+2)$ the doubled Casimir value, $K(a+b)^n=\sum_k (2ab)^k\,(K(a)+K(b))^{n-k}\binom nk$, which is the multiplicativity of the exponential $\theta_a=\exp(\hbar K(a)/2)$ stated without division (`K_add`, `jet_add`, `jet_one`, `jet_two`, `jet_three`); order one is the spin-spin value above.

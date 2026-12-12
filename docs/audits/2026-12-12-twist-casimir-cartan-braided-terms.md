@@ -33,7 +33,7 @@ All Lean names are in `QOU.PreTranscription.*`.
 | 2 | `C` acts on the highest-weight module by `(λ, λ+2ρ)`; for `sl₂`, `a(a+2)/2 = 2j(j+1)` | **proved** for the Verma module of any highest weight `a ∈ R`; the irreducible `V_a` (`a ∈ ℕ`) is a quotient, same scalar | `verma_rel`, `verma_casimir`, `E_v0`, `H_v0` |
 | 3 | Cartan data enter only through the weight | **proved** in the form: the value depends on `a` alone (`verma_casimir`) and, in rank `r`, `c(λ+μ) = c(λ)+c(μ)+2(λ,μ)` for any bilinear form | `casimir_add_defect`, `sl2_doubled_defect` |
 | 4 | General `g`: `C = Σ x_i x^i`, value `(λ,λ+2ρ)` on `V_λ` | **needs transcription (T3+)**: a root datum and PBW; only the rank-`r` quadratic bookkeeping is proved | `casimir_add_defect` |
-| 5 | `θ` on a simple object is a scalar | **proved** (Schur, `End(V)=k` for simple `V`, `k` algebraically closed) | `SchurField.twist_simple_scalar`, `centre_simple_scalar` |
+| 5 | `θ` on a simple object is a scalar | **proved** (Schur, `End(V)=k` for simple `V`, `k` algebraically closed) | `T2TwistScalars.twist_scalar_of_scalarSimple` (Schur is the hypothesis `ScalarSimple`; Mathlib `endomorphism_simple_eq_smul_id` supplies it over an algebraically closed field) |
 | 6 | `θ_{X⊗Y} = M_{X,Y} ∘ (θ_X ⊗ θ_Y)` | **proved** (ring-free) | `T0TwistJetOrders.balance_swap`, `mono_eq_defect` |
 | 7 | On scalars: `θ_{X⊗Y} = (cd) · M`; on a summand `Z ⊂ X⊗Y` the monodromy is `θ_Z/(θ_Xθ_Y)` | **proved** | `T2TwistScalars.twist_tensor_scalar`, `mono_on_summand` |
 | 8 | `θ` is the exponential of the Casimir: `θ_a = u^{a(a+2)}`, `θ_{a+b} = θ_aθ_b u^{2ab}`, `θ_{2j} = q^{2j(j+1)}` | **proved as exponent arithmetic** (`theta_add`, `theta_even`, `defect_is_q_pow`); that the ribbon twist of `U_q(sl₂)`-modules IS this scalar is **Conditional** (`Sl2CasimirTwist`, no instance) — it is a theorem of Drinfeld/Kassel about the explicit `R`-matrix and needs the algebra `U_q`, i.e. transcription | `T3Sl2Casimir.theta*`, `Sl2CasimirTwist` |
@@ -41,8 +41,8 @@ All Lean names are in `QOU.PreTranscription.*`.
 | 10 | `sl₂` order-1 jet: `Δ(C) = C⊗1 + 1⊗C + Ω`, `Ω = 2e⊗f + 2f⊗e + h⊗h = 4 J₁·J₂` | **proved** for commuting copies (`J_z = h/2`, `J_± = e, f`) | `casimir_diag` |
 | 11 | `Ω` on highest-weight vectors is `ab = 4 j₁ j₂` | **proved** | `omega_highest`; matches `T0TwistJetOrders.sl2_defect_top` |
 | 12 | `Ω` gives a flat connection on `n` strands | **proved earlier**, any Lie algebra | `MassTheory.InfinitesimalPureBraid.casimir_isFlat` |
-| 13 | "The strand's label is a Cartan-subalgebra weight" | restated, see §2; the identification with a Cartan weight is **open** (needs transcription) | `T2TwistScalars.IsWeight.*`, `SchurField.exists_weight` |
-| 14 | "θ = exp(ħ C)" as a series, jets of every order | **proved for `sl₂`** over any commutative ℚ-algebra: `θ_{a+b} = θ_a θ_b exp(ħ ab)`, jet `n` of `θ_a` is `c(a)^n/n!`, monodromy jets `ab`, `(ab)²/2`, `(ab)³/6`; general `g` open (needs transcription) | `T3ThetaSeries.thetaSeries_add`, `coeff_thetaSeries`, `defect_coeff_one/two/three` |
+| 13 | "The strand's label is a Cartan-subalgebra weight" | restated, see §2; the identification with a Cartan weight is **open** (needs transcription) | `T2TwistScalars.IsWeight.*`, `exists_weight` |
+| 14 | "θ = exp(ħ C)", jets of every order (division free) | **proved for `sl₂`** over any commutative ring: with `K(a) = a(a+2)`, `K(a+b) = K a + K b + 2ab` and `K(a+b)^n = Σ_k (2ab)^k (K a + K b)^{n-k} C(n,k)` for every `n`; orders 1, 2, 3 written out; general `g` open (needs transcription) | `T3ThetaSeries.K_add`, `jet_add`, `jet_one/two/three` |
 
 Scope notes. Row 8's sign and normalisation conventions (`q = e^ħ`, `(α,α) = 2`, `K = q^h`) are fixed by
 the formula `θ_j = q^{2j(j+1)}`; with another convention the exponent is rescaled. The Verma
