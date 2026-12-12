@@ -41,7 +41,17 @@ def main() -> int:
 
     def solve(idx, target):
         f = lambda R: g(R)[idx] - target
-        return mp.findroot(f, mp.mpf("4"), tol=mp.mpf(10) ** -20)
+        # interval halving at working precision on [2, 6] fm (Gamma is monotone in R there, preregistered P1)
+        lo, hi = mp.mpf(2), mp.mpf(6)
+        flo = f(lo)
+        for _ in range(40):
+            mid = (lo + hi) / 2
+            fm = f(mid)
+            if (fm > 0) == (flo > 0):
+                lo, flo = mid, fm
+            else:
+                hi = mid
+        return (lo + hi) / 2
 
     cands = {
         "collapsed R8 = 2 r0": two * r0,
