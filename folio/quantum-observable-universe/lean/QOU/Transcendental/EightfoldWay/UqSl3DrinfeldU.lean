@@ -1,4 +1,4 @@
-import QOU.EightfoldWay.UqSl3FundamentalGenerators
+import QOU.Transcendental.EightfoldWay.UqSl3FundamentalGenerators
 import Mathlib.LinearAlgebra.Matrix.Kronecker
 import Mathlib.Tactic.Module
 

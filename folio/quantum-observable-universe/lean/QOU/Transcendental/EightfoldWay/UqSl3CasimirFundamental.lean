@@ -1,4 +1,4 @@
-import QOU.EightfoldWay.UqSl3FundamentalGenerators
+import QOU.Transcendental.EightfoldWay.UqSl3FundamentalGenerators
 import QOU.EightfoldWay.UqSl3QuantumCasimir
 
 /-!
