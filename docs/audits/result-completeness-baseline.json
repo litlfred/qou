@@ -2,11 +2,10 @@
  "$comment": "Drain-only baseline of scripts/result-completeness-ratchet.py (issue #13032). Keys are <tier>|<paper>|<block label>, so a moved block keeps its entry; values the reason when recorded. Shrink with --update; never hand-add an entry.",
  "counts": {
   "structural": 10,
-  "agreement": 17
+  "agreement": 16
  },
  "baseline": {
   "agreement|leitner2005-formal-groups|prop:integration": "unreviewed",
-  "agreement|quantum-observable-universe|prop:categorical-lichnerowicz": "stale",
   "agreement|quantum-observable-universe|prop:frobenius-lepton-meson-bridge": "disagree",
   "agreement|quantum-observable-universe|prop:frobenius-pairing-exists": "disagree",
   "agreement|quantum-observable-universe|prop:frobenius-relation": "disagree",
