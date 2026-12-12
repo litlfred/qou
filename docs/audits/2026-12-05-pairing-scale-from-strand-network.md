@@ -238,6 +238,21 @@ P54 (t = 1 spread < 25 %) failed; P55 (t = 1 median r in [0.67, 1.5]) failed; P5
 
 Scope (a). Nothing wired, no Lean class, no measured value in any proof.
 
+## Addendum: combined test, corpus pair bonus P plus the Omega/A gap (preregistration 7, 3 trials)
+`PREREGISTRATION_COMBINED.md`, `combined_probe.py`, `combined.witness.json`. The two routes stay separate records: (i) the corpus T=1 interface bonus
+P = −U1 ln μ₊ = 1.2785 MeV per completed like pair (`pauli_ladder_conditional.py`, Reading on `conj:t1-interface-pairing`, A-independent); (ii) this audit's
+seniority gap with G·A = dim_q(27)·ε (Reading, Lean hypothesis class `PairClosure27`, falls as Ω/A). No common scale: P/ε = 2.85, P/b_pair = 0.561.
+Against the Delta3 band medians 1.0511 / 0.94303 / 0.72129 MeV (slope −0.233):
+| trial | ratio model/target (A 17–56 / 57–150 / 151–400) | slope | pass |
+|---|---|---|---|
+| C1 P/2 + dim_q(27)·T1 | 1.60 / 1.65 / 1.89 | −0.131 | no |
+| C2 P + dim_q(27)·T1 | 2.21 / 2.33 / 2.77 | −0.092 | no |
+| C3 P/2 alone | 0.61 / 0.68 / 0.89 | 0.000 | no |
+As preregistered, the sum overshoots because both terms are the closure of one like pair (double counting); P/2 alone is within 40 % to 11 % but flat, so it
+misses the fall with A. Disclosure: the normalisation of P against the Delta3 filter (P/2 vs P) is not verified, so both are scored; the other thread's quoted
+AME values (1.51/1.15/0.85) are on its own filter and are not used here. Scope (a) negatives for these constructions; no Conditional row is justified
+(would need Lean classes for both terms and an owner call). The A-shape remains unexplained.
+
 ## Addendum 11: the 27 channel is selected by the like pair's quantum numbers (exact group theory; Reading)
 `like_pair_channel_check.py`, `like_pair_channel.witness.json`. Literature (comparison only, not verified from text here): de Swart 1963 for 8⊗8 = 1+8s+27+8a+10+10̄;
 Oka–Yazaki / Stoks–Rijken for the NN ¹S₀ channel in the 27 and the deuteron in the 10̄.
