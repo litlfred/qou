@@ -32,7 +32,7 @@ set_option autoImplicit false
 
 namespace QOU.FluidDynamics.HeckeGibbsVolumeFactor
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- Hecke trace of `sigma^k` in two channels with eigenvalues `q` and `r`. -/
 def W (a b q r : R) (k : ℕ) : R := a * q ^ k + b * r ^ k
@@ -69,7 +69,7 @@ theorem single_channel_no_bound_state (a q r N : R) (ha : 0 < a) (hq : 1 < q) (h
 two-channel Hecke trace of `sigma^k`, with Frobenius-pairing weights `a, b >= 0`, `a + b = 1`,
 channel eigenvalues `q > 1` and `r` with `r q = -1`, and the system has a zero-pressure bound
 state at some crossing number `k` and strand count `N > 0`. -/
-class TwoChannelGibbsFactor (R : Type*) [Field R] [LinearOrder R] [IsStrictOrderedRing R] where
+class TwoChannelGibbsFactor (R : Type*) [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] where
   a : R
   b : R
   q : R

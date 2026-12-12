@@ -4,7 +4,8 @@ from mpmath import mp, mpf
 sys.path.insert(0, 'computations')
 from y_lambda_su_n import y_lambda_su_n
 from qou_substrate.constants import q_at
-mp.dps = 50
+from qou_substrate.precision import set_compute_dps
+set_compute_dps()
 q = q_at()
 def hook_dim(lam):
     n = sum(lam); conj = [sum(1 for r in lam if r > j) for j in range(lam[0])]
