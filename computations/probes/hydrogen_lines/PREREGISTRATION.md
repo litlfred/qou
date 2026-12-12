@@ -115,3 +115,7 @@ Level list: 2p1/2 2 963 878.2865, 2p3/2 2 964 353.25787 cm^-1 (theory). Degenera
 - Dirac 2p splitting Ry*rm*alpha^2*Z^4/16 = 473.315 vs 474.971 listed: -3.5e-3 (remainder is Lamb/QED and higher order, scaling estimate only).
 - Dirac 1s-2p centroid: 2 964 390.80, higher than theory by 195.87 cm^-1 (6.6e-5). Sign and size are what the Z^4-scaled 1s Lamb shift predicts (hydrogen 1S-2S gave +0.24 cm^-1; 196/0.24 = 826 against Z^4 = 1296, reduced by the slowly falling log). Scaling estimate only, not a QED calculation.
 Out-of-model arm (Dirac, Lamb) as before. No scorecard row.
+
+## Addendum 8 (O VIII, range test, run after seeing the line list)
+Bohr, Z=8, 16O reduced mass (16u minus 8 electrons, mass defect ignored): n=2-6 and n=2-5 vacuum wavelengths compared with the listed O VIII fine-structure spread (6.40005-6.40643 nm and 6.77219-6.77894 nm). Levels are NIST theory. No Lyman-alpha, so no 1s Lamb test at Z=8.
+Result: Bohr gives 6.40757 nm (2-6) and 6.78049 nm (2-5). Both lie OUTSIDE the listed spread, by 1.8e-4 and 2.3e-4 relative above its upper edge (about 6e-4 and 8e-4 above the spread midpoint). The sign and size (about alpha^2 Z^2 scale at Z=8, 1e-3 order) are what unmodelled fine-structure and Lamb shifts give, but the Dirac arm was not run on this file, so that attribution is a scale guess only.

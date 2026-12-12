@@ -19,3 +19,6 @@ All retrieved 2026-12-12 from NIST ASD v5.12; Kramida, A., Ralchenko, Yu., Reade
 
 ## C VI and C V, 2-20000 nm, retrieved 2026-12-12
 `NIST_ASD_C_VI_lines_2-20000nm.pdf` (C VI, 137 lines, includes 1s-2p at 3.37 nm) and `NIST_ASD_C_V_lines_2-20000nm.pdf` (C V, He-like, 148 lines; two-electron, outside the hydrogenic model, kept as data only). Same citation (doi:10.18434/T4W30F). C VI levels are THEORY (Yerokhin and Shabaev 2015), so the comparison is model vs QED theory.
+
+## Oxygen (file uploaded as "Ca", header says "O (all spectra)"), retrieved 2026-12-12
+`NIST_ASD_O_lines_2-20000nm.txt`: text extract of NIST ASD v5.12, O all spectra, 5870 lines, 2-20000 nm (Kramida, Ralchenko, Reader, NIST ASD Team 2024, doi:10.18434/T4W30F). It is oxygen, not calcium. The 41 MB PDF stays in project files. O VIII (hydrogen-like) is present but only lines from 6.4 nm; Lyman-alpha (about 1.9 nm) is below the 2 nm range limit. Calcium is not in the file.
