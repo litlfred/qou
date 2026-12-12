@@ -30,3 +30,7 @@ Lean (`tr_cable_stabilisation`, `tr_cable_stabilisation_inv`) proves the traced 
 
 ## Addendum 3: k = 3
 Preregistered in `PREREGISTRATION_K3.md` before the run. P = Sym₃/[3]!, cable block of 9 crossings, β ∈ B_n for n = 1, 2. At q=2, N=2: z_3⁺ = 32768/85 = q¹²/[4] = θ_3/dim_q Sym³, z_3⁻ = 1/43520; generic u likewise (6328125/10166 and 295245/41639936). All 12 runs equal the prediction exactly and are β-independent. tr P = [4]/[2]³ = 17/25 at N=2 confirms the projector normalisation.
+
+## Addendum 4: k=3 in Lean (positive sign)
+`folio/quantum-observable-universe/lean/QOU/MassTheory/MTower/CableStabilisationWeightK3.lean`: lean-direct exit 0 (re-run here with `scripts/lean-verify.sh`), no sorry, no native_decide, axioms `propext`, `Classical.choice`, `Quot.sound` only (subagent `#print axioms`; negative controls q⁶→q⁵ and dropping the +1 of [3] both fail to compile). Theorem `tr_cable3_stabilisation`: tr(y·S_A·C·S_B) = z³ q⁶ [2][3] tr(y·S_A), y ∈ H(m+2), S = symm3 (= S₂·F₂, absorbs both generators as q, S² = [3]!·S), C = (g3g2g1)(g4g3g2)(g5g4g3), naturality C·S_B = S_A·C proved. Matches the numerical constant z³q⁶[3]!/ (normalised z_3⁺ = z³q⁶/τ₃).
+Not proved: the negative-sign analogue (needs the 9-letter braid identity between the ascending and descending forms and a `ginv` Braid5), the argument that the descending word equals the probe's word as a braid (argued, not formalised), and general k. Compiled against the restored olean snapshot, not a rebuilt cone; the merge steward should rerun it on a rebuilt cone.
