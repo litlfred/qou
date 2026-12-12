@@ -59,3 +59,20 @@ Scope: diagnostic, scope (a), Conditional on the Form C Rydberg row only, nothin
 Source: NIST ASD v5.12, H I, output PDF uploaded by the owner (Kramida, Ralchenko, Reader and NIST ASD Team 2024, doi:10.18434/T4W30F), retrieved 2026-12-12. Convention in that file: wavelengths are VACUUM below 200 nm, AIR between 200 and 2000 nm, vacuum above 2000 nm. So the Lyman lines are vacuum as given, and the Balmer and Paschen air values are NOT compared directly: the comparison uses the vacuum wavelength 1e7/(E_upper - E_lower) from the file's own unresolved-level centres (n=2 82259.158, n=3 97492.304, n=4 102823.904, n=5 105291.657, n=6 106632.1681 cm^-1, n=1 0), which reproduces the Ritz vacuum values quoted in PR 13582. Uncertainty: the file's Ritz wavelength uncertainty, taken as the same relative uncertainty on the vacuum wavelength. Lyman: the unresolved Ritz vacuum values 121.56701(15), 102.57220(3), 97.253650(11) nm.
 Predictions: (1) arm B (Bohr + reduced mass) is high by 8e-6 to 1.2e-5 on all lines, outside the file's uncertainty; (2) arm D lands within 3e-6 of every sourced line, so the residual is at the level of the unresolved-centre convention and QED; (3) the measured Lyman-alpha to H-alpha energy ratio differs from 27/5 by order 1e-5 (fine structure), and arm D reproduces it within the quoted uncertainty. Falsified if arm D leaves any line more than 5e-6 off.
 Handling: the PDF is kept outside the public repo (project files); only the numbers above, with citation, enter qou.
+
+## Result v3 (run 2026-12-12, hydrogen_lines_v3.py, witness hydrogen-lines-v3.witness.json; addendum 3 not edited)
+Relative residual (model/measured - 1) against the sourced vacuum wavelengths, with the file's relative uncertainty:
+| line | unc | arm B | arm D | arm L |
+|---|---|---|---|---|
+| Lyα | 1.2e-6 | +1.18e-5 | -2.6e-6 | +5.7e-7 |
+| Lyβ | 2.9e-7 | +1.15e-5 | -2.8e-6 | -5.7e-8 |
+| Lyγ | 1.1e-7 | +1.14e-5 | -2.6e-6 | +2.7e-8 |
+| Hα | 1.1e-6 | +9.7e-6 | -3.9e-6 | -3.4e-6 |
+| Hβ | 6.2e-7 | +9.7e-6 | -2.5e-6 | -2.1e-6 |
+| Hγ | 6.9e-7 | +9.0e-6 | -2.5e-6 | -2.1e-6 |
+| Hδ | 5.9e-7 | +8.8e-6 | -2.3e-6 | -1.9e-6 |
+- Prediction 1 held (arm B high by 0.9e-5 to 1.2e-5, well outside the uncertainties).
+- Prediction 2 held at its falsifier (every arm D line within 5e-6; largest 3.9e-6 at Hα) but not at the stated 3e-6 for Hα. Arm D is still 2 to 25 times outside the quoted uncertainties, so it does not reproduce the sourced centres.
+- Prediction 3: the measured Lyα/Hα energy ratio is 5.40001113, which is 2.06e-6 above 27/5 (smaller than the 1e-5 predicted); arm D gives 5.40000426 (+7.9e-7), 1.3e-6 below measured, within the combined uncertainty (about 1.6e-6).
+- Arm L (one S-shift scale fixed from 1S-2S, out-of-model) closes the three Lyman lines to 6e-7 or better but leaves the Balmer lines at -1.9e-6 to -3.4e-6. The centre-of-gravity convention of the unresolved Balmer lines (Boltzmann-weighted in NIST, degeneracy-weighted here) is a candidate cause and was not tested.
+- 1S-2S: arm D is 7.1e9 Hz (2.88e-6) above CODATA, Lamb scale, 10^4 times the Rydberg row error.
