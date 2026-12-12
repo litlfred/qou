@@ -190,8 +190,10 @@ theorem C6ℂ_eq (z : ℂ) : C6ℂ z = (C6core.map (Int.castRingHom ℂ)).eval z
 theorem C6_reciprocal (z : ℂ) (hz : z ≠ 0) :
     C6ℂ z = z ^ 4 * Ctilℂ (z + z⁻¹) := by
   simp only [C6ℂ, Ctilℂ]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-4*z^6 - 6*z^5*z⁻¹ - 12*z^5 - 4*z^4*z⁻¹^2 - 12*z^4*z⁻¹ - 10*z^4
+      - z^3*z⁻¹^3 - 4*z^3*z⁻¹^2 - 6*z^3*z⁻¹ - 2*z^3 - z^2*z⁻¹^2 - 4*z^2*z⁻¹ - 6*z^2 - z*z⁻¹ - 4*z
+      - 1) * (mul_inv_cancel₀ hz)
 
 /-- If `‖z‖ = 1` then `z + z⁻¹` is real (its imaginary part vanishes, since
     `z⁻¹ = conj z`).  Fully proved. -/

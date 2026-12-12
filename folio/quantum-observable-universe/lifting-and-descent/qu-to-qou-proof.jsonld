@@ -15,7 +15,8 @@
   "title": "Proof of QU with observability and categorical lifting is a QOU",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-qu-to-qou",
-    "papers/quantum-observable-universe/blocks/prop-fiber-adjoint-involution",
+    "papers/quantum-observable-universe/blocks/lem-unit-tangent-euler-number",
+    "papers/quantum-observable-universe/blocks/lem-riemann-hurwitz",
     "papers/quantum-observable-universe/blocks/def-yekutieli-lifting-condition"
   ],
   "text": "qu-to-qou-proof.md",

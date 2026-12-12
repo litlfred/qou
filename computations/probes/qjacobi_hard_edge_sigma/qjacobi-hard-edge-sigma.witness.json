@@ -1,0 +1,24 @@
+{
+ "id": "qjacobi-hard-edge-sigma",
+ "prereg": "PREREGISTRATION.md",
+ "data": {
+  "Q": "0.811653754365758",
+  "A_volume": {
+   "kappa4": "1.18856947438",
+   "s": null,
+   "sigma_over_R0": null,
+   "sigma_ratio_to_lawH_A40": null,
+   "f": "0.465037685747"
+  },
+  "B_area": {
+   "kappa4": "1.32854682137",
+   "s": "0.0373476944925",
+   "sigma_over_R0": "0.193255516073",
+   "sigma_ratio_to_lawH_A40": "0.9319769236"
+  }
+ },
+ "checks": {
+  "J1_A_within_15pct": false,
+  "J2_sigma_A_independent": false
+ }
+}

@@ -33,8 +33,24 @@
         "reviewed_at": "2026-12-10T00:08:22.964Z",
         "reviewed_sha": "099ecc71461b8cb11de70cfffe34fc35edc9d217",
         "notes": "Verified 1-to-1 equivalence between all 4 items of thm:surface-symmetry-skin-and-alpha-quartet / prf:surface-symmetry-skin-and-alpha-quartet and Stage-T2 declarations in QOU/Nuclear/SurfaceSymmetrySkinAndAlphaQuartet.lean (0 sorry, 0 custom axioms, 0 Matrix, 0 [Field], 0 R/C)."
+      },
+      {
+        "field_hash": {
+          "md": "a1c20833132c",
+          "ts": "0582180c642d",
+          "lean": "09b5b84a83df"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-3-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T14:52:18.362Z",
+        "reviewed_sha": "08d87679a99d34e1cb09957a2ae2c3ea04149b29",
+        "evidence": "Re-review after #13415's label-only edit: the statement now calls W_pot(D) = D(D+2) a Reading (virial), not derived (4T(T+1), not the SU(4) Casimir T(T+4)). The definition of W_pot and every item 1-4 are unchanged, so surface_symmetry_skin_and_alpha_quartet_package still proves exactly the four items (W_pot step 4D, lump-minus-2ch step 4, Fock-Slater excess, skin volume balance, Strutinsky endpoints and midpoint cancellation, u(f) envelope bounds); the label is a status remark the Lean does not need. Arithmetic D(D+2) = 4T(T+1) at D = 2T checked. Sibling compiled lean-direct after building the module, standard axioms."
       }
     ]
   },
-  "updated_at": "2026-12-10T00:08:22.964Z"
+  "updated_at": "2026-12-11T14:52:18.362Z"
 }
