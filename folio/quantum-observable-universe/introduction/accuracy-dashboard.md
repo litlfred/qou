@@ -3,7 +3,7 @@ The model takes three measured inputs: the electron mass, the proton-to-electron
 | Quantity | Model | Experiment | Difference | How it was made | Agreement |
 |---|---|---|---|---|---|
 | Muon mass (MeV) | $105.6583978$ | $105.6583755$ \cite{codata2022} | $+211$ ppb ($9.7\sigma$) | :refterm[conditional]{#estimate-status-conditional} on [muon-lepton-relation](#conj:muon-lepton-relation); depends on rows :refterm[proton-to-electron mass ratio]{#row-m-p} | :refterm[discrepant]{#estimate-status-discrepant} |
-| Muon mass, Type-B boundary pole (MeV) | $105.6583754$ | $105.6583755$ \cite{codata2022} | $-1.025$ ppb ($0.047\sigma$) | :refterm[derived]{#estimate-status-derived}; depends on rows :refterm[proton-to-electron mass ratio]{#row-m-p}, :refterm[electron mass]{#row-m-e} | :refterm[within 1σ]{#estimate-status-within-1-sigma} |
+| Muon mass, Type-B boundary pole (MeV) | $105.6583754$ | $105.6583755$ \cite{codata2022} | $-1.025$ ppb ($0.047\sigma$) | :refterm[conditional]{#estimate-status-conditional} on [type-b-higgs-pole-split](#conj:type-b-higgs-pole-split); depends on rows :refterm[proton-to-electron mass ratio]{#row-m-p}, :refterm[electron mass]{#row-m-e} | :refterm[within 1σ]{#estimate-status-within-1-sigma} |
 | Tau-to-electron mass ratio | $3477.44$ | $3477.23$ \cite{codata2022} | $+61$ ppm ($0.9\sigma$) | :refterm[derived]{#estimate-status-derived}; depends on rows :refterm[electron mass]{#row-m-e}, :refterm[muon mass]{#row-m-mu} | :refterm[within 1σ]{#estimate-status-within-1-sigma} |
 | Kaon-to-pion mass ratio | $3.5371186$ | $3.5371184$ \cite{pdg2024} | $+51$ ppb | :refterm[selected]{#estimate-status-selected} | :refterm[within 1σ]{#estimate-status-within-1-sigma} |
 | Inverse fine-structure constant | $137.035999127$ | $137.035999177$ \cite{codata2022} | $-0.37$ ppb ($2.4\sigma$) | :refterm[conditional]{#estimate-status-conditional} on [alpha-em-two-loop-bloch-schwinger](#conj:alpha-em-two-loop-bloch-schwinger); depends on rows :refterm[fine-structure constant, Form C]{#row-alpha-form-c} | :refterm[within 3σ]{#estimate-status-within-3-sigma} |
@@ -51,7 +51,7 @@ A row can be built on another row: an inherited value, a pin, or a product of tw
 |---|---|---|---|
 | :defterm[muon mass]{#row-m-mu} | `m_mu` | Conditional | :refterm[proton-to-electron mass ratio]{#row-m-p} (the proton calibration fixes the base point q0) |
 | :defterm[proton-to-electron mass ratio]{#row-m-p} | `m_p` | Calibration | no other row |
-| :defterm[muon mass with Type-B boundary pole]{#row-m-mu-type-b} | `m_mu_type_b` | Derived | :refterm[proton-to-electron mass ratio]{#row-m-p} (the Type-B pole-corrected proton calibration fixes q0^TypeB); :refterm[electron mass]{#row-m-e} (electron mass sets the overall MeV scale) |
+| :defterm[muon mass with Type-B boundary pole]{#row-m-mu-type-b} | `m_mu_type_b` | Conditional | :refterm[proton-to-electron mass ratio]{#row-m-p} (the Type-B pole-corrected proton calibration fixes q0^TypeB); :refterm[electron mass]{#row-m-e} (electron mass sets the overall MeV scale) |
 | :defterm[electron mass]{#row-m-e} | `m_e` | Calibration | no other row |
 | :defterm[tau-to-electron mass ratio]{#row-m-tau-over-m-e} | `m_tau_over_m_e` | Derived | :refterm[electron mass]{#row-m-e} (welded to the electron mass); :refterm[muon mass]{#row-m-mu} (welded to the model muon mass) |
 | :defterm[charged-kaon mass]{#row-m-k} | `m_k` | Selected | :refterm[kaon-to-pion mass ratio]{#row-mk-over-mpi} (kaon mass is the kaon-to-pion ratio times the pion mass); :refterm[charged-pion mass]{#row-m-pi} (the pion mass is the multiplier) |
