@@ -3,8 +3,11 @@
 title: 'Result-completeness scope mismatches left: buchberger, skewed-biderivation, integration, cohomologous, rank-divisible-by-four, q-gl-obstruction-calc, q-hecke-eigenvalue'
 status: todo
 type: task
+priority: normal
 created_at: 2026-12-12T02:44:18Z
-updated_at: 2026-12-12T02:44:18Z
+updated_at: 2026-12-12T02:53:22Z
 ---
 
 Owner chose narrow-and-track 2026-12-12. Evidence and fix options in PR 13708 body and .qa.json entries.
+
+Status after PR 13708 (2026-12-12): narrowed jacobi-gs, pbw, pbw-corollary, ugb-main-theorem-statement, q-gl-obstruction-calc, q-hecke-eigenvalue; Lemma 3.6 retired to remark; Prop 2.2.5 demoted to conj:cohomologous (bean qou-1fyi); skewed-biderivation fixed Lean-side. STILL OPEN: thm:buchberger (Lean proves GS<->NF-basis, not the S-polynomial criterion) and prop:integration (Lean is preprint Thm 3.7, different hypotheses; many dependents so relabelling needs care). Vol III-VI: all 41 QOU findings are touched by open PRs 13403-13419 and 13646 and drain when those merge and are reviewed.
