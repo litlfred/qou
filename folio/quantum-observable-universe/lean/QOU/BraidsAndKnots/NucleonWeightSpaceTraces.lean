@@ -52,8 +52,15 @@ noncomputable def P (q : R) : Matrix (Fin 3) (Fin 3) R :=
   !![Ring.inverse q ^ 2, Ring.inverse q, 0; Ring.inverse q, 0, Ring.inverse q; 0, Ring.inverse q, 1]
 
 /-- A braid word in `σ₁, σ₂` (`true` = `σ₁`), evaluated in any monoid. -/
-abbrev word {A : Type*} [Monoid A] (X Y : A) : List Bool → A :=
-  QOU.Core.BraidWordIntertwine.wordM X Y
+def word {A : Type*} [Monoid A] (X Y : A) : List Bool → A
+  | [] => 1
+  | b :: w => (if b then X else Y) * word X Y w
+
+theorem word_eq_wordM {A : Type*} [Monoid A] (X Y : A) (w : List Bool) :
+    word X Y w = QOU.Core.BraidWordIntertwine.wordM X Y w := by
+  induction w with
+  | nil => rfl
+  | cons b w ih => simp only [word, QOU.Core.BraidWordIntertwine.wordM, ih]
 
 end Defs
 
@@ -76,6 +83,7 @@ theorem det_P (q : R) (hq : IsUnit q) :
 
 theorem intertwine_word (q : R) (hq : IsUnit q) (w : List Bool) :
     P q * word (A₁ q) (A₂ q) w = word (B₁ q) (B₂ q) w * P q := by
+  rw [word_eq_wordM, word_eq_wordM]
   exact QOU.Core.BraidWordIntertwine.intertwine_wordM (intertwine₁ q hq) (intertwine₂ q hq) w
 
 /-- **Equal plain traces.** For `q` and `q² + 1` units, every braid word has the same
@@ -91,6 +99,7 @@ theorem trace_word_eq (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) (w : Li
     (intertwine₂ q hq) w
   have h1 : ∀ A, LinearMap.trace R (Fin 3 → R) (Matrix.toLinAlgEquiv' A) = A.trace :=
     fun A => Matrix.trace_toLin'_eq A
+  rw [word_eq_wordM, word_eq_wordM]
   exact (h1 _).symm.trans (hT.trans (h1 _))
 
 end QOU.BraidsAndKnots.NucleonWeightSpaceTraces
