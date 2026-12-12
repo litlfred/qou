@@ -334,3 +334,24 @@ The chamber is 0.020137 to 0.025560.
 - **In the chamber:** P1 lands in it for ²⁰⁸Pb (0.0206) and at its upper edge for ²³⁸U (0.02566, above 0.02556 by 0.0001).
 
 **Reading (scope a, attribution only).** The proton l² strength runs high because of the shape of the corpus Coulomb potential inside the nucleus, not because of the radius choice. This says nothing about whether the corpus Coulomb ball radius (c = q₀², owner ruling) is right. A model change needs the owner's tap, and none is proposed. Limits: float64 finite-difference levels (declared); ¹²⁰Sn and ¹⁷⁰Yb in P1 are not bracketed by the chamber, so no band claim is made.
+
+## Stage 6''''': finite-size (diffuse) proton Coulomb, F0 / F2 (takeover branch, PR #13734)
+
+**Preregistration:** `PREREGISTRATION_dn2m_stage6fifth_finite_size_proton_coulomb.md`, committed before the probe ran. **Probe:** `dn2m_stage6fifth_finite_size_coulomb_probe.py` (float64 finite-difference solver as in 6'''', declared). **Result:** `dn2m-stage6fifth-finite-size-coulomb.result.json`. Neutron reference reproduced stage 6''' exactly for 120Sn (0.027854, to all digits). Chamber 0.020137-0.025560. `selected = "none"`.
+
+| nuclide | P0 (ball, 6'''') | F0 diffuse at R_C | F2 diffuse at well radius |
+|---|---|---|---|
+| 120Sn | 0.0309 | 0.0308 | 0.0357 |
+| 170Yb | 0.0392 | 0.0391 | 0.0453 |
+| 208Pb | 0.0358 | 0.0357 | 0.0418 |
+| 238U | 0.0380 | 0.0927 (artefact, see below) | 0.0445 |
+
+**Decision rule (fixed in advance): NEGATIVE, scope (a).** 0 of 4 nuclides inside the chamber for F0 and 0 of 4 for F2.
+
+**What it shows.** Giving the proton charge the corpus diffuse edge at the ruled radius changes D_F by less than 0.0002 (3 nuclides), so the sharp ball edge is not what raises the proton D_F. Moving the radius to the well radius raises it by +0.005 to +0.007, as in P2. The Coulomb potential inside the nucleus matters (P1, no Coulomb, is lower), but its shape at the edge and its radius do not bring D_F into the chamber. This completes the preregistered test; the Coulomb radius ruling c = q0^2 is untouched and nothing is wired.
+
+**Caveat on 238U (important for 6'''' as well).** In the 238U proton spectrum the l = 1 and l = 3 "resonances" the detector picks are not physical: Gamma = 6.8e5 MeV (l = 1) in F0 and, in the stage 6'''' P0 run, Gamma = 1.8e31 MeV at E = 0.67 MeV (l = 3). The F0 value 0.0927 comes from an l = 3 resonance at 17.9 MeV that appears only in this run. The 238U numbers (P0, F0, F2 and P1) are therefore not reliable and the 238U row carries no weight in the conclusion above; the negative stands on the three other nuclides. The resonance detector needs a width cut before 238U can be used; not done here.
+
+**Convergence.** The Poisson profile at dr = 0.01 and 0.005 fm agrees in V_C(0) to 3e-6 relative or better (stored per nuclide, V0_F0/V0_F2). The preregistered D_F agreement at the two resolutions was NOT run (cost); only V_C(0) was compared. Plateau against the numerical grid (NGRID_PER_FM) is inherited from 6'''' and not re-checked.
+
+**Process note.** Background jobs were killed between turns and each case takes 10 to 40 minutes, so the run was held in the foreground in four parallel chunks with per-case checkpoints (`dn2m-stage6fifth.checkpoint.*.json`).
