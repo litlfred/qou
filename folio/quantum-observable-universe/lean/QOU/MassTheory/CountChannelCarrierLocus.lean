@@ -25,7 +25,7 @@ The canonical carriers satisfy it exactly. The deuteron is a Hopf clasp, `n₊ =
 `μ_pair = 1`. The `A = 3` carrier is the Borromean `L6a4`, `n₊ = n₋ = 3`, so `μ_triple = 3`. And
 `3 = 3 · 1`. Hence `canonical_carriers_b3_eq_zero`: **the count channel predicts `b₃ = 0` on the
 framework's own carriers**, against the measured `b₃ = +1.4262225`
-(`QOU.MassTheory.AmeBindingNotPairwise.ame_b3_eq`).
+(`computations/ame_binding_not_pairwise_check.py`).
 
 `b3_over_b2_eq` shows **the scale cancels**: `b₃/b₂ = μ_triple/μ_pair − 3`, so this is a
 zero-parameter statement — no choice of `s` or `q` rescues it. `BrunnianBindingChannel`'s

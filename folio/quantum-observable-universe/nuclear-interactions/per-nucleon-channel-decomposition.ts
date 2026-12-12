@@ -18,7 +18,7 @@ export default definition({
     "torus-knot",
   ],
   lean: { ref: "qou:QOU.Confinement.PerNucleonChannelDecomposition",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: ["def:typed-crossing-operator", "thm:markov-trace-ring-level"],
 });

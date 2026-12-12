@@ -9,7 +9,7 @@ export default definition({
     "big-bang-state", "aeon", "degree-one",
   ],
   lean: { ref: "qou:QOU.CMBBoundaryDatum",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: ["def:aeon", "def:big-bang-state"],
 });

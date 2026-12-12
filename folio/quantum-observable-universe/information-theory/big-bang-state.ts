@@ -9,7 +9,7 @@ export default definition({
     "degree-zero", "deep-quantum",
   ],
   lean: { ref: "qou:QOU.BigBangState",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: [],
 });

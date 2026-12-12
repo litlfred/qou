@@ -25,7 +25,7 @@ export default conjecture({
     "quantum-dilogarithm",
   ],
   lean: { ref: "qou:QOU.Confinement.mass_categorical_descent",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: ["thm:wedderburn-mass-formula", "thm:centre-cocentre-descent", "def:descent-involution"],
   authorNotes: [

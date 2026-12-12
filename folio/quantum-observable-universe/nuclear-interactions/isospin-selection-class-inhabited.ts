@@ -7,7 +7,7 @@ export default remark({
   interprets: "def:nucleon-pair-isospin-channel",
   lean: {
     ref: "qou:QOU.BraidsAndKnots.ColorFlavorIsospinSelection.trivially_inhabited",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: ["def:nucleon-pair-isospin-channel"],
   tags: ["conditional-class", "vacuity", "isospin", "colour-system"],

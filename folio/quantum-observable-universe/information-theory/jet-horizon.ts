@@ -9,7 +9,7 @@ export default definition({
     "vanishing-ideal", "information-barrier",
   ],
   lean: { ref: "qou:QOU.InformationTheory.JetHorizon",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: ["rem:jet-planck-steps"],
 });

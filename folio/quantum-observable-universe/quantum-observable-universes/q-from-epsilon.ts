@@ -6,7 +6,7 @@ export default definition({
   title: "The aether parameter $q$ as $1 + \\varepsilon$",
   lean: {
     ref: "qou:QOU.BringsSurface.QFromEpsilon",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: ["def:reeb-epsilon", "def:aether-parameter"],
   tags: [

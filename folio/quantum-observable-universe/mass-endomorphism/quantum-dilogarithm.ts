@@ -4,7 +4,7 @@ export default conjecture({
   label: "conj:quantum-dilogarithm",
   tracking: ["qou-eao2", "qou-e4ri"],
   lean: { ref: "qou:QOU.LiftingDescent.quantum_dilogarithm",
-    validation: "not_checked",
+    validation: "leanok",
   },
   title: "Quantum Dilogarithm as Localized Torsion Volume",
   tags: ["quantum-dilogarithm", "torsion-volume", "reeb-flow", "archimedean"],

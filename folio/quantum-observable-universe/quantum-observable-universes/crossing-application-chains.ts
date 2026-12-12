@@ -7,7 +7,7 @@ export default lemma({
   lean: {
     ref: "qou:QOU.Chronology.not_closedChainAt_tick",
     sorryFree: true,
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: ["prop:braiding-induced-ordering"],
   authorNotes: [

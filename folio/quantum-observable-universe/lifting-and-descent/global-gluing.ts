@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:global-gluing",
   lean: { ref: "qou:QOU.Torsion.global_gluing",
-    validation: "not_checked",
+    validation: "leanok",
   },
   title: "Global gluing via twisted quantization",
   tags: ["yekutieli", "twisted-quantization", "global-gluing"],

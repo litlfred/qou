@@ -19,7 +19,7 @@ export default remark({
     "color-superconductivity",
   ],
   lean: { ref: "qou:QOU.MassTheory.borromean_hopf_energy_crossover",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: ["def:hopf-diquark", "def:hadron"],
 });

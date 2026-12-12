@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:colour-braid-commuting-singlet",
   lean: {
     ref: "qou:QOU.Braiding.ColourRelabel.braid_commuting_fixes_singlet",
-    validation: "not_checked",
+    validation: "leanok",
   },
   title: "A linear map commuting with the colour braiding keeps the singlet line",
   tags: ["colour", "quantum-group", "braid-group"],

@@ -6,7 +6,7 @@ export default proposition({
     "Ribbon-framed chirality factor $1 + w \\langle c\\rangle_\\beta \\cdot h$ from ribbon-twist framing (writhe $w$)",
   lean: {
     ref: "qou:QOU.BraidKnot.ChiralityWritheRibbon.chirality_writhe_ribbon",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: [],
   cites: ["mathas1999", "kassel1995", "jones1987"],

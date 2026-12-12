@@ -12,7 +12,7 @@ export default proposition({
     "branching",
   ],
   lean: { ref: "qou:QOU.ParticleInteractions.branching_qvalue_factorization",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: ["def:spectator-normalization"],
 });

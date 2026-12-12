@@ -11,7 +11,7 @@ export default simulator({
   label: "sim:ring-mesh-stepper",
   title: "Ring Mesh Stepper",
   html: "simulators/qou_ring_mesh.html",
-  uses: ["prop:kron-reduction"],
+  uses: ["quantum-observable-universe:prop:kron-reduction"],
   tags: ["visualizer", "ring-mesh", "electrical-network", "finite-ring", "simulation"],
   defaultView: {
     name: "default",

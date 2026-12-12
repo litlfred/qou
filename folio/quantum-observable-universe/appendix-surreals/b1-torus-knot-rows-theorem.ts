@@ -8,7 +8,7 @@ export default conjecture({
     "The depth correspondence at the torus-knot rows (Bloch--Suslin + Kashaev--Tirkkonen)",
   lean: {
     ref: "qou:QOU.AppendixSurreals.B1TorusKnotRowsTheorem.b1_torus_knot_rows",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: ["conj:b1-figure-8-row-theorem"],
   cites: ["bloch2000", "suslin1991", "kashaev-tirkkonen2014"],

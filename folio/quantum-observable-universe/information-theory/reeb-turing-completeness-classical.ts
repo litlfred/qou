@@ -6,7 +6,7 @@ export default proposition({
     "Classical Turing-completeness of steady Euler / Reeb flows (Cardona–Miranda–Peralta-Salas–Presas)",
   lean: {
     ref: "qou:QOU.Information.ReebTuringClassical",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: [],
   cites: ["cardona2021", "cardona2023"],

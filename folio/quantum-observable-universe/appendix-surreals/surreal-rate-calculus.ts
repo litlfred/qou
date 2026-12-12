@@ -5,7 +5,7 @@ export default proposition({
   title: "Surreal rate calculus for the classical-limit scaling laws",
   lean: {
     ref: "qou:QOU.AlgebraicSubstrate.surreal_rate_asymptotic_calculus",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: [
     "lem:surreal-squeeze",

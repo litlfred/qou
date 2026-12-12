@@ -7,7 +7,7 @@ export default proposition({
   ],
   label: "prop:frobenius-relation",
   lean: { ref: "qou:QOU.frobenius_relation",
-    validation: "not_checked",
+    validation: "leanok",
   },
   title: "Frobenius relation",
   uses: ["def:frobenius-pairing"],

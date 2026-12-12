@@ -5,7 +5,7 @@ export default definition({
   defines: ["surreal-blowup-calculus"],
   lean: {
     ref: "qou:QOU.Observations.BlowupCalculus",
-    validation: "not_checked",
+    validation: "leanok",
   },
   title:
     "Surreal blow-up calculus: named infinite surreals for renormalisation",

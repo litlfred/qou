@@ -14,7 +14,7 @@ export default definition({
     "colored-photon",
   ],
   lean: { ref: "qou:QOU.MassTheory.QuarkAntiquarkProduction",
-    validation: "not_checked",
+    validation: "leanok",
   },
   // Detangler forward-ref demote (bean foxn): def:breit-wheeler-pair-production
   // (predicted-spectra, a later chapter) is referenced only as a parenthetical

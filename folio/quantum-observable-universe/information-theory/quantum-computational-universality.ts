@@ -24,7 +24,7 @@ export default conjecture({
   ],
   lean: {
     ref: "qou:QOU.InformationTheory.QuantumComputationalUniversality",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: [
     "prop:reeb-turing-completeness-classical",

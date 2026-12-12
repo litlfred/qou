@@ -7,7 +7,7 @@ export default remark({
     "Bound $\\leftrightarrow$ free as a character-variety path: the deformation reading of $\\mathfrak{V}$",
   lean: {
     ref: "qou:QOU.MassTheory.AWDeformationPath",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: [
     "conj:binding-qbeta-complex-volume",

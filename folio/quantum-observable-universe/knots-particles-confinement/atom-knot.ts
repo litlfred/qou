@@ -5,7 +5,7 @@ export default definition({
   defines: ["atom-knot", "atom"],
   title: "Atom as a knot via Gröbner normal form",
   lean: { ref: "qou:QOU.BraidKnot.AtomKnot",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: ["def:confinement-level"],
   cites: [],

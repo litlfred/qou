@@ -12,7 +12,7 @@ export default proposition({
   ],
   lean: {
     ref: "qou:QOU.Braiding.hecke_gen_poly_reduction",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: ["def:hecke-normal-form"],
 });

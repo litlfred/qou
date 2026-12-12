@@ -7,7 +7,7 @@ export default conjecture({
   lean: {
     ref:
       "qou:QCalculus.HabiroResidueSumEquivalence.archimedean_agreement",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: [
     "prop:habiro-residue-sum-equivalence",

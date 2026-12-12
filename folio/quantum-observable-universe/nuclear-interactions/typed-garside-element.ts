@@ -18,7 +18,7 @@ export default definition({
     "staircase",
   ],
   lean: { ref: "qou:QOU.MassTheory.TypedGarsideElement",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: [
     "def:typed-crossing-operator",

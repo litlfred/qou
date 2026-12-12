@@ -17,7 +17,7 @@ export default proposition({
     "partition",
   ],
   lean: { ref: "qou:QOU.BraidsAndKnots.PlancherelViaRecipe.plancherel_via_recipe",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: ["prop:three-parameters-wedderburn"],
   cites: ["wenzl1988", "jones1987"],

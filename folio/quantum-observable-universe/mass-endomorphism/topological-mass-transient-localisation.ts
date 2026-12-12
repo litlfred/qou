@@ -3,7 +3,7 @@ import { lemma } from "../../schema/builders";
 export default lemma({
   label: "lem:topological-mass-transient-localisation",
   lean: { ref: "qou:QOU.LiftingDescent.tm_transient_localisation",
-    validation: "not_checked",
+    validation: "leanok",
   },
   title: "Transient terms are bounded by exceptional-divisor contributions",
   tags: ["transient", "exceptional-divisor", "blow-up", "central-extension"],
