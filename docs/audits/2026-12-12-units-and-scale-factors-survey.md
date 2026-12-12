@@ -101,3 +101,16 @@ Preregistration: `computations/probes/unit_scale_factors/PREREGISTRATION_TRACE.m
 - T3 negative: 160 reduced words of length <= 4, 0 hits at both q.
 - T4: S = -e(1+e)^2 (e = -1/q) equals the sign-character value, not the Markov trace. The Markov trace of that element differs.
 Verdict: the convention-D Markov trace does not single out S_cell. Value stays a Conditional class (GravitySectorValue, no instance).
+
+## 8. All-strands rerun and the mass-pair test (A1-A3, scope (a))
+
+Preregistration: `PREREGISTRATION_ALLSTRANDS.md`. Probes: `allstrands_probe.py` (exact Fractions, q = 9/4 and 7/3) and `masspair_probe.py` (mpmath at the proton pin). Strand counts: the clocks and the unit table carry none; section 7 used 3 strands; this section uses 3 and 6 (A = 1, 2).
+
+Setup. The 2-row irreps of H_n(q) are built in seminormal form for all of (6), (5,1), (4,2), (3,3), with braid, Hecke and far-commutation relations checked exactly. Convention D weights y_(n-k,k) = [n-2k+1]_q / d^n (d = q + 1/q) reproduce the n = 3 weights of section 7 and satisfy sum f y = 1 and the Markov property tr(w sigma_5) = z tr(w) at n = 6.
+
+- A1 negative: 8200 freely-reduced words of length <= 4 on sigma_1..sigma_5^(+-1) at n = 6 (and 160 at n = 3): 0 hits against S, S/2, 2S, h^2, h^2/q, |Q|/q^2, at both q.
+- A2 confirmed: traces of two-body words equal the one-body values. tr(sigma_1 sigma_2^-1) = tr(sigma_3 sigma_4^-1) = tr(sigma_1 sigma_4^-1) = y_(21)-type value (1296/9409 at q = 9/4), and the inter-nucleon tr(sigma_3) = z. No new weight appears at 6 strands. The near miss of section 7 (ratio 1.0041) persists unchanged and stays unexplained.
+- A3 negative: with alpha_G = (m/m_P)^2 (CODATA 2022, comparison only) and S = (q-1)^2/q^3 at the proton pin (0.0088445), N = ln alpha_G / ln S is 21.80 (electron), 18.62 (proton), 18.62 (neutron). None is an integer, and the electron and nucleon exponents differ by 3.18, so no common power of S gives the three couplings. Neutrino: no numeric mass row in the corpus, not tested.
+- Reeb pressure at sigma^2 (diatomic thread): h^2 = |Q(q^2)|, while S = |Q(q)|/q^2; h^2/S = q(q+1)^2, not a power of q. No hit in the word search either.
+
+Verdict: S_cell is not singled out by the Markov trace on 3 or 6 strands, and a pair-power law for the gravitational couplings is not supported. The class GravitySectorValue stays without an instance.
