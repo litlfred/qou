@@ -88,3 +88,29 @@ single-stage form, not about any candidate's period (scope a): the corpus's two-
 Consequence for the plan: `qou-mr0u` and the `M_R(q₀)` half of `conj:two-stage-weinberg-chiral-threshold-rg` are one
 derivation problem with two unknown scales. The next preregistered step is to state, before any comparison, which
 quantity fixes `M_R` (the bar-chiral parity threshold) and test whether it shares a counting rule with `M_U`.
+
+## Addendum 3: Sweedler-hop units, and why an integer hop count cannot close the row (scope a)
+
+The two-stage witness (`computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json`, bean `qou-w5e5`)
+already states its scales as Sweedler hops: `M = M_Z (q₀² − 1)^(−k)` with integer `k` (`M_R^{(k=12)}`, `M_R^{(k=14)}`,
+the `NeutrinoUnknotSweedlerMassLift` exponents). In those units `ln(1/(q₀²−1)) = 1.46110`, and `k = 2π t / 1.46110`:
+
+| candidate | t | k (hop units) |
+|---|---|---|
+| Sweedler 4-hop | 0.92997 | 4 (exact, by construction) |
+| genus 4 | 4 | 17.205 |
+| `[2]_q²` | 4.04371 | 17.393 |
+| `[4]_q` | 4.10968 | 17.677 |
+
+Only the first is an integer. The nearest integers `k = 17, 18` give `t = 3.952, 4.185` and, on the local slope of
+Result 1, `sin²θ_W(M_Z) ≈ 0.2344, 0.2261` (linear estimate, not a witness value). Adjacent integer hop counts are
+`0.0083` apart in `sin²θ_W`, about 200 times the `4×10⁻⁵` comparison tolerance. So **a rule that counts whole hops
+cannot reach the comparison tolerance at one loop**, whatever integer it picks; the comparison value sits at a
+non-integer `k ≈ 17.4` (between the `[2]_q²` and `[4]_q` rows). This is a granularity argument and uses the comparison
+boundary only to place the target; it excludes the integer-hop rule for the single-stage period, not the genus
+candidates, and not the two-stage form where `M_R` and `M_U` can both carry integer hops.
+
+Ranking by support (not selection), after all three addenda: (1) `t = 4` has the only genus reading, but the corpus never
+says the period is a genus; (2) `[2]_q²` and `[4]_q` have no counting rule; (3) integer-hop rules have a corpus rule
+(the `M_R` exponents) and are excluded by granularity for the single period; (4) the two-stage form is the only
+structure in which integer hops can combine, and its pair `(k_R, k_U)` is the open object.
