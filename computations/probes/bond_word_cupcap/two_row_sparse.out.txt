@@ -1,0 +1,8 @@
+validation vs dense arb (python-flint, 340 bits), cup-cap word 'e', 4-core container
+6 over 23 dense 0.00s sparse 0.00s absdiff 3.65e-90
+6 under 23 dense 0.00s sparse 0.00s absdiff 3.65e-90
+9 over 42 dense 0.02s sparse 0.02s absdiff 1.02e-90
+9 under 42 dense 0.02s sparse 0.01s absdiff 1.01e-90
+12 over 74 dense 27.34s sparse 1.19s absdiff 9.75e-91
+12 under 74 dense 28.14s sparse 1.19s absdiff 1.00e-90
+A=5 (15 strands, blocks to dim 2002, 55-59 letters): free 22 s, chain 22 s
