@@ -14,9 +14,10 @@
   "kind": "remark",
   "title": "Predicted vs observed masses, $Z = 1$--$20$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/rem-kashaev-volume-density"
+    "papers/quantum-observable-universe/blocks/rem-kashaev-volume-density",
+    "papers/quantum-observable-universe/blocks/rem-wedderburn-functional-atomic-reading"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/thm-wedderburn-mass-formula",
+  "interprets": "papers/quantum-observable-universe/blocks/rem-wedderburn-functional-atomic-reading",
   "text": "mass-table-z1-20.md",
   "provenance": "authored"
 }

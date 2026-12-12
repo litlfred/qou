@@ -15,8 +15,7 @@
   "title": "Proof of Shell filling minimises $\\Phi_1$: the LP dual of the electron assignment",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-shell-filling-rule",
-    "papers/quantum-observable-universe/blocks/def-electron-shell-braid-capacity",
-    "papers/quantum-observable-universe/blocks/prop-shell-capacity-self-square"
+    "papers/quantum-observable-universe/blocks/rem-shell-filling-rule-aufbau-hund"
   ],
   "cites": [
     "references/bertsimas1997"

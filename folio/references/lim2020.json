@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lim2020",
+  "type": "article-journal",
+  "title": "Hodge Laplacians on graphs",
+  "author": [
+    {
+      "family": "Lim",
+      "given": "Lek-Heng"
+    }
+  ],
+  "container-title": "SIAM Review",
+  "volume": "62",
+  "issue": "3",
+  "page": "685-715",
+  "issued": {
+    "date-parts": [
+      [
+        2020
+      ]
+    ]
+  },
+  "DOI": "10.1137/18M1223101",
+  "URL": "https://arxiv.org/abs/1507.05379",
+  "note": "arXiv:1507.05379. Title, author, arXiv id and DOI verified via search results (2026-12-10). UNVERIFIED: volume, issue and pages. Survey of graph and simplicial Hodge Laplacians; cited by thm:odd-dirac-square-laplacian and prop:cellular-dirac-bridge."
+}

@@ -97,6 +97,40 @@
         "severity": "critical",
         "evidence": "Lean proves `Summable` over ℝ for q > 1 only; the statement is over an abstract char-0 ring (\"convergent\" is undefined there) and its content, \"represents the abstract grouplike\", is not encoded. Proof: the recursion a_{m+1} = a_m/[m+1] ✓. False step: \"[n]_q! → ∞ faster than geometrically when \\|q\\|< 1\". For 0<q<1, [n]_q → 1/(1−q), so [n]_q! = (q;q)_n/(1−q)^n grows only geometrically and the radius of convergence is 1/(1−q). Counterexample q = 1/2: term ratio x/[n+1] → x/2, divergent for \\|x\\|> 2. The table's \"0<q<1: … n! … radius ∞\" is wrong for the same reason. The \\|q\\|= 1 \"Diophantine\" claim is unproved (\\|[n]_q\\|≤ 2/\\|1−q\\|bounds the radius)",
         "notes": "Hand review 2026-11-15 (statement vs Lean); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "ead346b3513b",
+          "ts": "1134a9677d71",
+          "lean": "e5ee999fb27e",
+          "lean_statement": "1e79fafd5cf7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-backlog",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:49:33.781Z",
+        "reviewed_sha": "c225f16096f509bfaf74e38fb46aa7f35d437791",
+        "notes": "Narrative proof rewritten to follow the lean.ref declaration step by step; Lean verified sorry-free (PR #13059)."
+      },
+      {
+        "field_hash": {
+          "md": "453a2e8f1f55",
+          "ts": "4f58d1d8da26",
+          "lean": "2d4a2ae7dbd3",
+          "lean_statement": "98901cfa459e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rv-vol56-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:36:48.759Z",
+        "reviewed_sha": "d5a90fb1ac3b0faa02ee9f77199ebc1284b137e1",
+        "evidence": "q_exponential_formal_taylor + q_exponential_taylor_statement (q-exponential-taylor.lean:150-235): existence/uniqueness of formal solution of D_q f = f, f(0)=1 when all [n]_q units; real q>1 summability via qExponentialTaylor. Matches statement and recursion proof. Regimes in remark. Axioms standard. Minor: qIntRing duplicates canonical HeckeTemperleyLieb qIntGeo."
       }
     ],
     "proof-statement-integrity": [
@@ -2148,6 +2182,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-15T21:55:09.736Z",
+  "updated_at": "2026-12-11T15:36:48.759Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

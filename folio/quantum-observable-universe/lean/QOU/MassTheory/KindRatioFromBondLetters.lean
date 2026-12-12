@@ -128,7 +128,8 @@ theorem rhoPP_eq (q : R) (hq0 : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
     bPP q / bPN q = 12 * q ^ 8 / bondPoly q := by
   rw [bPN_eq q hq0 hq2]
   unfold bPP zD
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (12*q^8*(bondPoly q)⁻¹) * (mul_inv_cancel₀ hq2)
 
 /-- **`ρ_nn = 12 q⁴ / P q`.** -/
 theorem rhoNN_eq (q : R) (hq0 : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)

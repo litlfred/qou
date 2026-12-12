@@ -18,6 +18,8 @@ export default theorem({
     "prop:kirchhoff-tellegen-ckm-light-binding",
     "prop:q-tetrahedron-algebra-leonard-hinge-bridge",
     "prop:even-strand-generation",
+    "prop:two-port-transfer-channel-calculus",
+    "prop:tetrahedral-drift-sweedler-mean-and-euler-operator",
   ],
   cites: [
     "madelung1927",

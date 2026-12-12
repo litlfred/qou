@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-annulus-index-generation-count",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:annulus-index-generation-count",
+  "kind": "conjecture",
+  "title": "Candidate identification: a charged-lepton generation is an orientation-annulus index class",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-orientation-annulus-index",
+    "papers/quantum-observable-universe/blocks/prop-annulus-index-classification",
+    "papers/quantum-observable-universe/blocks/prop-lepton-ladder-annulus-index",
+    "papers/quantum-observable-universe/blocks/rem-knot-particle-dictionary"
+  ],
+  "tags": [
+    "generation",
+    "leptons",
+    "annulus",
+    "conjectural-framing",
+    "three-generations"
+  ],
+  "text": "annulus-index-generation-count.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,132 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0869",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Information-theory statements: apply all four recommended fixes",
+  "decides": "Apply the recommended fixes to 4 information-theory statements?",
+  "statement": "Information-theory statements: apply all four recommended fixes.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "paper",
+    "mass",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "All recommended",
+      "chosen": true
+    },
+    {
+      "label": "Only q-Game-of-Life and bandwidth",
+      "chosen": false
+    },
+    {
+      "label": "Leave all statements",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L934",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L934",
+      "quote": "All recommended"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgQsS7Bfq8iSj3pXzzCgKArG"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#12917",
+      "url": "https://github.com/litlfred/qou/pull/12917"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#12896",
+      "url": "https://github.com/litlfred/qou/pull/12896"
+    },
+    {
+      "kind": "file",
+      "ref": "PR #12917; issue #12896"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 934"
+    }
+  ],
+  "summary": "Information-theory statements: apply all four recommended fixes",
+  "createdAt": "2026-12-07",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L934",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "12917",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "12896",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

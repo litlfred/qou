@@ -9,4 +9,4 @@ $$
 
 *so that the character of an arbitrarily large atom is the deuteron ($A = 2$) base case accumulated through the LR-weight tower.*
 
-This proposition provides the convergence content of the operator-valued Wenzl branching combiner. The atomic Markov trace need not be recomputed at full strand count $3A$ for each isotope. Instead, it peels one nucleon at a time. The recursion bottoms out at the deuteron, which is computed directly at $\mathbf{H}_6$. The product form exhibits the per-isotope binding tower as a telescoping accumulation.
+This conjecture would provide the convergence content of the operator-valued Wenzl branching combiner. The atomic Markov trace need not be recomputed at full strand count $3A$ for each isotope. Instead, it peels one nucleon at a time. The recursion bottoms out at the deuteron, which is computed directly at $\mathbf{H}_6$. The product form exhibits the per-isotope binding tower as a telescoping accumulation.

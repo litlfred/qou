@@ -522,6 +522,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "webster-williamson2008-hh-soergel" },
   { id: "elias-williamson2016-soergel-calculus" },
   { id: "ginot-tradler-zeinalian2014-higher-hochschild" },
+  { id: "ben-zvi-brochier-jordan2018-integrating" },
+  { id: "ben-zvi-brochier-jordan2018-character-varieties" },
   { id: "ben-zvi-nadler2009-character-theory" },
   { id: "baez-hoffnung-walker2010-groupoidification" },
   { id: "ayala-francis-tanaka2017-stratified" },
@@ -1769,6 +1771,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "perdew-parr-levy-balduz1982" },
   { id: "haxel-jensen-suess1949" },
   { id: "bohr-mottelson-pines1958" },
+  { id: "racah1943" },
+  { id: "kerman1961" },
   { id: "strutinsky1967" },
   { id: "bohr-wheeler1939" },
   { id: "nilsson1955" },
@@ -3969,6 +3973,12 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "flag2021" },
   { id: "freyd-etal1985" },
   { id: "kaad-senior2011" },
+  // Ring-level Dirac operator (owner 2026-12-10, "fix categorical durac issues")
+  { id: "kraehmer2004" },
+  { id: "heckenberger-kolb2003" },
+  { id: "kustermans-murphy-tuset2001" },
+  { id: "lim2020" },
+  { id: "beggs-majid2020" },
   { id: "kazhdan-lusztig1993-tensor-ii" },
   { id: "kazhdan-lusztig1994-tensor-iv" },
   { id: "maes-vandaele1998" },
@@ -4000,6 +4010,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "drinfeld1991-gal-qbar" },
   { id: "huybrechts2005-complex-geometry" },
   { id: "yang-yau1980" },
+  { id: "widom1963" },
   // 2026-12-07: Fefferman fibre obstruction to the gravitational-coupling conjecture (bean qou-5fdx).
   { id: "graham1987" },
   { id: "cap-gover2006" },
@@ -4177,8 +4188,26 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "baeyer1885" },
   { id: "huckel1931" },
   { id: "woodward-hoffmann1969" },
+  { id: "kashaev1996-heisenberg-double" },
+  { id: "gangl2016-weight4" },
+  { id: "ohtsuki-yokota2018" },
+  { id: "ohtsuki2017-seven-crossings" },
+  { id: "chen-zhu-twist-knots-ii-2023" },
+  // 2026-12-10: trace monoids, prefix lattices and the causal site (prop:trace-prefix-causal-site, rem:trace-monoid-braid-words).
+  { id: "cartier-foata1969" },
+  { id: "mazurkiewicz1977" },
+  { id: "diekert-rozenberg1995" },
+  { id: "elrifai-morton1994" },
+  { id: "diekert1990" },
+  { id: "birkhoff1937" },
+  { id: "nielsen-plotkin-winskel1981" },
+  { id: "johnstone2002" },
   // 2026-12-10: classical energy-momentum relation, cited by prop:energy-momentum-relation.
   { id: "landau1975" },
+  // 2026-12-11: Lucas-type probable-prime tests, cited by rem:braid-prime-tests-interpretation.
+  { id: "bailliewagstaff1980" },
+  // 2026-12-11: Euler number of the tangent bundle = Euler characteristic (Cor. 11.12), cited by lem:unit-tangent-euler-number.
+  { id: "milnor-stasheff1974" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

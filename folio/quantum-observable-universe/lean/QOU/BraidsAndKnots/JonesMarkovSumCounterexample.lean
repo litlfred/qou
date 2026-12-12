@@ -63,8 +63,8 @@ theorem qInteger_one_eq_zero (k : ℕ) : qInteger k (1 : ℝ) = 0 := by
 
 /-- Once a row accumulator is `0` it stays `0`, over any list of columns. -/
 theorem foldl_zero {n : ℕ} (lam : Nat.Partition n) (i : ℕ) (l : List ℕ) :
-    l.foldl (fun a j => a * (qInteger (cellHookLength lam i j) (1 : ℝ))⁻¹
-        * (1 : ℝ) ^ (2 * (n : ℤ) * cellContent lam i j)) 0 = 0 := by
+    l.foldl (fun a j => a * Ring.inverse (qInteger (cellHookLength lam i j) (1 : ℝ))
+        * QOU.QInteger.ringZpow (1 : ℝ) (2 * (n : ℤ) * cellContent lam i j)) 0 = 0 := by
   induction l with
   | nil => rfl
   | cons hd tl ih => simpa using ih
@@ -72,8 +72,8 @@ theorem foldl_zero {n : ℕ} (lam : Nat.Partition n) (i : ℕ) (l : List ℕ) :
 /-- A nonempty row folds to `0` at `q = 1`. -/
 theorem inner_fold_zero {n : ℕ} (lam : Nat.Partition n) (i L : ℕ) (hL : L ≠ 0) :
     (List.range L).foldl
-      (fun a j => a * (qInteger (cellHookLength lam i j) (1 : ℝ))⁻¹
-        * (1 : ℝ) ^ (2 * (n : ℤ) * cellContent lam i j)) 1 = 0 := by
+      (fun a j => a * Ring.inverse (qInteger (cellHookLength lam i j) (1 : ℝ))
+        * QOU.QInteger.ringZpow (1 : ℝ) (2 * (n : ℤ) * cellContent lam i j)) 1 = 0 := by
   obtain ⟨L', rfl⟩ : ∃ m, L = m + 1 := ⟨L - 1, by omega⟩
   rw [List.range_succ_eq_map, List.foldl_cons]
   simpa [qInteger_one_eq_zero] using foldl_zero lam i ((List.range L').map Nat.succ)
@@ -114,8 +114,8 @@ theorem partsList_length_ne_zero {n : ℕ} (lam : Nat.Partition n) (hn : n ≠ 0
 
 theorem outer_foldl_zero {n : ℕ} (lam : Nat.Partition n) (l : List ℕ) :
     l.foldl (fun acc i => acc * (List.range (rowLen lam i)).foldl
-      (fun a j => a * (qInteger (cellHookLength lam i j) (1 : ℝ))⁻¹
-        * (1 : ℝ) ^ (2 * (n : ℤ) * cellContent lam i j)) 1) 0 = 0 := by
+      (fun a j => a * Ring.inverse (qInteger (cellHookLength lam i j) (1 : ℝ))
+        * QOU.QInteger.ringZpow (1 : ℝ) (2 * (n : ℤ) * cellContent lam i j)) 1) 0 = 0 := by
   induction l with
   | nil => rfl
   | cons hd tl ih => simpa using ih
