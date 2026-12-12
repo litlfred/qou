@@ -13,8 +13,8 @@ Least-squares fit of rho = (|Q|/alpha)(1 + c (pbar-1)) on relative error, 10 NIS
 | 1/sqrt([3]_q) | 0.5764 (0.8 percent from c*) |
 
 - P1 held: c* is within 5 percent of 1/sqrt([3]_q).
-- **P2 failed (prediction wrong, recorded).** I expected the interval to contain at least 3 of the 8 menu constants. It contains exactly one, 1/sqrt([3]_q). The others (1/[3] = 0.3, 1/[2] = 0.49, q-1 = 0.11, 1/q = 0.90, 1/sqrt([2]) = 0.70, 1/2 = 0.5 only just outside, 1/3) all fall outside. So within this menu the data single out 1/sqrt([3]_q).
-- Caveats that keep this a Conditional reading: the menu was fixed by me, and 1/2 sits at the interval edge (0.5012 vs 0.5); n = 10 with a one-parameter fit; the coefficient of this rule was already known to fit in-sample, so this is a precision statement about c, not a held-out test. No derivation of why a shell adds 1/sqrt(d) is given. The Temperley-Lieb cap-cup normalisation is a pointer, not a proof.
+- **P2 failed (prediction wrong, recorded).** I expected the interval to contain at least 3 of the 8 menu constants. It contains exactly one, 1/sqrt([3]_q). The others (1/[3] = 0.33, 1/[2] = 0.49, q-1 = 0.11, 1/q = 0.90, 1/sqrt([2]) = 0.70, 1/2 = 0.5 and 1/[2] = 0.497 only just outside, 1/3) all fall outside. So within this menu the data single out 1/sqrt([3]_q).
+- Caveats that keep this a Conditional reading: the menu was fixed by me, and 1/2 and 1/[2] sit just below the interval edge (0.5012); n = 10 with a one-parameter fit; the coefficient of this rule was already known to fit in-sample, so this is a precision statement about c, not a held-out test. No derivation of why a shell adds 1/sqrt(d) is given. The Temperley-Lieb cap-cup normalisation is a pointer, not a proof.
 
 ## Part B: signed channel weights in the Gibbs factor (qou-m6pc)
 N*(k) = -k (W(k+1)-W(k))/W(k), W = a q^k + b (-1/q)^k.
