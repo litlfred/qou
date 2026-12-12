@@ -21,3 +21,6 @@ At fixed A, Q_A(D) = S/D². A pure D² law makes Q_A constant in D. A D(D+c) law
 
 ## Stop rule
 If a further step needs data (AME, a fitted spacing), stop and ask the owner.
+
+## Amendment A1 (before any output was read)
+The first run crashed on a zero intercept (division by zero) at A = 40, a closed-shell case where S is gap-dominated and Q ∝ 1/D exactly. No numbers were printed. Per-A fits are therefore ill-conditioned. Replacement: for each window of 20 in A (even A, step 2), pool all points, average Q over A at each D, then fit mean Q against 1/D over D = 2..10 (even D common to the whole window). c = slope/intercept of that pooled fit; also report slope and intercept separately. The std for the decision rule is the std of c across 4 sub-windows of 5 consecutive even A. Decision rule otherwise unchanged.
