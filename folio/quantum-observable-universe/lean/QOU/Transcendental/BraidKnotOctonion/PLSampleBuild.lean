@@ -23,7 +23,7 @@ vertex times, and each is followed within `Γ` by another point or by `1`.
 
 namespace QOU.MathlibExt.PL
 
-open Set
+open Set QOU.Core.PLParamGeneric
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
@@ -53,6 +53,9 @@ theorem isSample_of_finset (S : Finset ℝ) {m : ℕ} (hcard : S.card = m + 1) {
   refine ⟨⟨hmono, (hS _ (hmem 0)).1, ?_, ⟨0, hz⟩⟩, ?_, ?_, ?_⟩
   · linarith [(hS _ (hmem (Fin.last m))).2]
   · intro i
+    have hv : QOU.Core.PLParamGeneric.vtime Q.n i = Q.vtime i := by
+      simp [Polygon.vtime, QOU.Core.PLParamGeneric.vtime, invN, div_eq_mul_inv]
+    rw [hv]
     exact hrange _ (hV (Finset.mem_image_of_mem _ (Finset.mem_univ i)))
   · intro k
     by_cases hk : k = Fin.last m
@@ -88,7 +91,7 @@ theorem ofFn_sampled (S : Finset ℝ) {m : ℕ} (hcard : S.card = m + 1) (hm : 2
   · simp [sampleVerts, sampled, sampledG, hcard]
   · intro n h1 h2
     rw [List.getElem_ofFn]
-    simp only [sampleVerts, sampled, sampledG, Finset.orderEmbOfFin_apply, List.getElem_map]
+    simp only [sampleVerts, sampledG, Finset.orderEmbOfFin_apply, List.getElem_map]
     rfl
 
 /-- **Filling a separated set of times with a grid.** A finite `R ⊆ [0, 1 - 2/p]` containing
