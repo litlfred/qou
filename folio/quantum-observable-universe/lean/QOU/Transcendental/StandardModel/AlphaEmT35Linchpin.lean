@@ -23,10 +23,13 @@ declaration names). This file keeps what needs the real place.
 The ring-level `[10]_q` / Alexander / Burau / Rosso–Jones identities live in Core over a commutative
 ring (`q⁻¹` as `Ring.inverse q`, quotients as `* Ring.inverse`, nonvanishing as `IsUnit`; the
 `(2,1)` block of `σ₀σ₁` as `heckeM21`). Over a field each specialises by `isUnit_iff_ne_zero`
-and `Ring.inverse_eq_inv'`. This file keeps the statements about the field objects of
-`QOU.QBeta.WeakVertexTwoTerm` (`nrm`, `P3`, `Econn`, `kappa`, `twoTerm`, defined over a
-characteristic-zero field), and the real place: `weakVertex_shift_invariance` and the hadron-line
-bridge `t = exp(-α/2)`.
+and `Ring.inverse_eq_inv'`. The objects of `QOU.QBeta.WeakVertexTwoTerm` (`nrm`, `P3`, `Econn`,
+`kappa`, `twoTerm`) are defined over a commutative ring as well, and the gauge-scaling covariance
+`twoTerm_gauge_scale_invariance` and the Hilbert–Schmidt variance identity
+`innerDeriv_P3_hilbert_schmidt_variance` are in Core. This file keeps the statements over a field
+of characteristic zero or an ordered field (the shift invariance, the Wedderburn form of `E(Q)^conn`
+and the positivity criterion), and the real place: `weakVertex_shift_invariance` and the
+hadron-line bridge `t = exp(-α/2)`.
 
 Archimedean step: T2 weakVertex_shift_invariance
 -/
@@ -65,77 +68,29 @@ theorem weakVertex_shift_invariance {K : Type*} [Field K] [CharZero K]
     kappa q (fun i => Qp i + cp) = kappa q Qp ∧
     Econn q (fun i => Qp i + cp) = Econn q Qp ∧
     twoTerm q c_em (fun i => Qp i + cp) (fun i => Qm i + cm) = twoTerm q c_em Qp Qm := by
+  have hn' : IsUnit (nrm q) := isUnit_iff_ne_zero.mpr hn
+  have h2 : IsUnit (2 : K) := isUnit_iff_ne_zero.mpr two_ne_zero
+  have h3 : IsUnit (3 : K) := isUnit_iff_ne_zero.mpr (by norm_num)
   have hkp : kappa q (fun i => Qp i + cp) = kappa q Qp := by
-    rw [QOU.QBeta.WeakVertexTwoTerm.kappa_eq q _ hn, QOU.QBeta.WeakVertexTwoTerm.kappa_eq q Qp hn]
+    rw [QOU.QBeta.WeakVertexTwoTerm.kappa_eq q _ hn', QOU.QBeta.WeakVertexTwoTerm.kappa_eq q Qp hn']
+    simp only [Ring.inverse_eq_inv']
     unfold nrm at hn ⊢
     field_simp
     ring
   have hkm : kappa q (fun i => Qm i + cm) = kappa q Qm := by
-    rw [QOU.QBeta.WeakVertexTwoTerm.kappa_eq q _ hn, QOU.QBeta.WeakVertexTwoTerm.kappa_eq q Qm hn]
+    rw [QOU.QBeta.WeakVertexTwoTerm.kappa_eq q _ hn', QOU.QBeta.WeakVertexTwoTerm.kappa_eq q Qm hn']
+    simp only [Ring.inverse_eq_inv']
     unfold nrm at hn ⊢
     field_simp
     ring
   have hec_p : Econn q (fun i => Qp i + cp) = Econn q Qp := by
-    rw [QOU.QBeta.WeakVertexTwoTerm.Econn_eq, QOU.QBeta.WeakVertexTwoTerm.Econn_eq, hkp]
+    rw [QOU.QBeta.WeakVertexTwoTerm.Econn_eq _ _ h2 h3, QOU.QBeta.WeakVertexTwoTerm.Econn_eq _ _ h2 h3,
+      hkp]
   have hec_m : Econn q (fun i => Qm i + cm) = Econn q Qm := by
-    rw [QOU.QBeta.WeakVertexTwoTerm.Econn_eq, QOU.QBeta.WeakVertexTwoTerm.Econn_eq, hkm]
+    rw [QOU.QBeta.WeakVertexTwoTerm.Econn_eq _ _ h2 h3, QOU.QBeta.WeakVertexTwoTerm.Econn_eq _ _ h2 h3,
+      hkm]
   refine ⟨hkp, hec_p, ?_⟩
   simp only [twoTerm, QOU.QBeta.WeakVertexTwoTerm.tTwo, hec_p, hec_m]
-
-/-- **Gauge Charge-Scaling Covariance of `twoTerm`:**
-Under charge-unit rescaling `Qp ↦ s • Qp`, `Qm ↦ s • Qm` (`s ≠ 0`), `twoTerm` is strictly
-scale-invariant under `c_em ↦ s⁻¹ * c_em`:
-`twoTerm q (s⁻¹ * c_em) (s • Qp) (s • Qm) = twoTerm q c_em Qp Qm`. -/
-theorem twoTerm_gauge_scale_invariance {K : Type*} [Field K] [CharZero K]
-    (q c_em s : K) (hs : s ≠ 0) (Qp Qm : Fin 3 → K) :
-    twoTerm q (s⁻¹ * c_em) (fun i => s * Qp i) (fun i => s * Qm i) =
-      twoTerm q c_em Qp Qm := by
-  have hkp : kappa q (fun i => s * Qp i) = s * kappa q Qp := by
-    simp [kappa, Matrix.trace_fin_three, Matrix.mul_apply, diagonal]
-    ring
-  have hkm : kappa q (fun i => s * Qm i) = s * kappa q Qm := by
-    simp [kappa, Matrix.trace_fin_three, Matrix.mul_apply, diagonal]
-    ring
-  have hec_p : Econn q (fun i => s * Qp i) = s • Econn q Qp := by
-    rw [QOU.QBeta.WeakVertexTwoTerm.Econn_eq, QOU.QBeta.WeakVertexTwoTerm.Econn_eq, hkp, smul_smul]
-  have hec_m : Econn q (fun i => s * Qm i) = s • Econn q Qm := by
-    rw [QOU.QBeta.WeakVertexTwoTerm.Econn_eq, QOU.QBeta.WeakVertexTwoTerm.Econn_eq, hkm, smul_smul]
-  simp only [twoTerm, QOU.QBeta.WeakVertexTwoTerm.tTwo, hec_p, hec_m,
-    Matrix.smul_mul, Matrix.trace_smul, smul_eq_mul]
-  field_simp [hs]
-
-/-- **Cartan Inner-Derivation Hilbert–Schmidt Variance Identity on `P₃`:**
-`-(1/2) Tr([diag(Q), P₃]²) = (1/2) ∑_{i,j} ([diag(Q), P₃]_{i,j})² = Tr(diag(Q²) P₃) - (Tr(diag(Q) P₃))²`. -/
-theorem innerDeriv_P3_hilbert_schmidt_variance {K : Type*} [Field K] [CharZero K]
-    (q : K) (Q : Fin 3 → K) (hn : nrm q ≠ 0) :
-    -(1 / 2 : K) * (innerDeriv (diagonal Q) (P3 q) * innerDeriv (diagonal Q) (P3 q)).trace =
-      (1 / 2 : K) * ∑ i : Fin 3, ∑ j : Fin 3, (innerDeriv (diagonal Q) (P3 q) i j) ^ 2 ∧
-    -(1 / 2 : K) * (innerDeriv (diagonal Q) (P3 q) * innerDeriv (diagonal Q) (P3 q)).trace =
-      (diagonal (fun i => (Q i) ^ 2) * P3 q).trace - (diagonal Q * P3 q).trace ^ 2 := by
-  have hp3_entry : ∀ i j : Fin 3, P3 q i j = (nrm q)⁻¹ * vvT q i j := fun _ _ => rfl
-  have hd_entry : ∀ i j : Fin 3, innerDeriv (diagonal Q) (P3 q) i j =
-      (Q i - Q j) * ((nrm q)⁻¹ * vvT q i j) := by
-    intro i j
-    rw [innerDeriv_diagonal_apply, hp3_entry]
-  have hlhs :
-      (innerDeriv (diagonal Q) (P3 q) * innerDeriv (diagonal Q) (P3 q)).trace =
-        -∑ i : Fin 3, ∑ j : Fin 3, ((Q i - Q j) * ((nrm q)⁻¹ * vvT q i j)) ^ 2 := by
-    simp only [Matrix.trace_fin_three, Matrix.mul_apply, Fin.sum_univ_three, hd_entry, vvT,
-      Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-      Matrix.head_cons, Matrix.tail_cons]
-    ring
-  have hrhs1 :
-      ∑ i : Fin 3, ∑ j : Fin 3, (innerDeriv (diagonal Q) (P3 q) i j) ^ 2 =
-        ∑ i : Fin 3, ∑ j : Fin 3, ((Q i - Q j) * ((nrm q)⁻¹ * vvT q i j)) ^ 2 := by
-    simp only [hd_entry]
-  refine ⟨by rw [hlhs, hrhs1]; ring, ?_⟩
-  rw [hlhs]
-  unfold nrm at hn
-  simp only [Fin.sum_univ_three, Matrix.trace_fin_three, Matrix.diagonal_mul, hp3_entry, vvT, nrm]
-  simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-    Matrix.head_cons, Matrix.tail_cons]
-  field_simp [hn]
-  ring
 
 /-- **Gatermann–Parrilo Wedderburn Isotypic Decomposition & Frobenius Norm of `E(Q)^conn`:**
 `E(Q)^conn = κ(Q) • P₃ + (-κ(Q)/2) • (1 - P₃)` and `Tr((E(Q)^conn)²) = (3/2) κ(Q)²`. -/
@@ -143,14 +98,19 @@ theorem Econn_wedderburn_and_trace_sq {K : Type*} [Field K] [CharZero K]
     (q : K) (Q : Fin 3 → K) (hn : nrm q ≠ 0) :
     Econn q Q = kappa q Q • P3 q + (-kappa q Q / 2) • (1 - P3 q) ∧
     (Econn q Q * Econn q Q).trace = (3 / 2 : K) * (kappa q Q) ^ 2 := by
+  have h2 : IsUnit (2 : K) := isUnit_iff_ne_zero.mpr two_ne_zero
+  have h3 : IsUnit (3 : K) := isUnit_iff_ne_zero.mpr (by norm_num)
+  have hn' : IsUnit (nrm q) := isUnit_iff_ne_zero.mpr hn
+  have h32 : (3 * Ring.inverse 2 : K) = 3 / 2 := by rw [Ring.inverse_eq_inv]; ring
+  have h12 : (Ring.inverse 2 : K) = 1 / 2 := by rw [Ring.inverse_eq_inv]; ring
   refine ⟨?_, ?_⟩
-  · rw [QOU.QBeta.WeakVertexTwoTerm.Econn_eq]
+  · rw [QOU.QBeta.WeakVertexTwoTerm.Econn_eq q Q h2 h3, h32, h12]
     ext i j
     simp only [Matrix.sub_apply, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
     ring
-  · rw [QOU.QBeta.WeakVertexTwoTerm.Econn_eq]
-    have hP3_idem := QOU.QBeta.WeakVertexTwoTerm.P3_idem q hn
-    have htrP3 := QOU.QBeta.WeakVertexTwoTerm.trace_P3 q hn
+  · rw [QOU.QBeta.WeakVertexTwoTerm.Econn_eq q Q h2 h3, h32, h12]
+    have hP3_idem := QOU.QBeta.WeakVertexTwoTerm.P3_idem q hn'
+    have htrP3 := QOU.QBeta.WeakVertexTwoTerm.trace_P3 q hn'
     have hsq :
         ((3 / 2 : K) • P3 q - (1 / 2 : K) • (1 : Matrix (Fin 3) (Fin 3) K)) *
           ((3 / 2 : K) • P3 q - (1 / 2 : K) • (1 : Matrix (Fin 3) (Fin 3) K)) =
@@ -182,6 +142,10 @@ theorem dressedKernel_posSemidef_iff {F : Type*} [Field F] [LinearOrder F] [IsSt
   have hn : nrm q ≠ 0 := ne_of_gt hn_pos
   have hn_expanded : 1 + q ^ 2 + q ^ 4 ≠ 0 := hn
   have hq2_pos : 0 < q ^ 2 + 1 := by positivity
+  have h2 : IsUnit (2 : F) := isUnit_iff_ne_zero.mpr two_ne_zero
+  have h3 : IsUnit (3 : F) := isUnit_iff_ne_zero.mpr (by norm_num)
+  have h32 : (3 * Ring.inverse 2 : F) = 3 / 2 := by rw [Ring.inverse_eq_inv]; ring
+  have h12 : (Ring.inverse 2 : F) = 1 / 2 := by rw [Ring.inverse_eq_inv]; ring
   constructor
   · intro hpsd
     have hv := hpsd ![1, q, q ^ 2]
@@ -189,17 +153,17 @@ theorem dressedKernel_posSemidef_iff {F : Type*} [Field F] [LinearOrder F] [IsSt
     have hv_eq :
         quadForm (1 + c_em • Econn q Q) ![1, q, q ^ 2] =
           (1 + c_em * kappa q Q) * nrm q := by
-      rw [QOU.QBeta.WeakVertexTwoTerm.Econn_eq]
+      rw [QOU.QBeta.WeakVertexTwoTerm.Econn_eq q Q h2 h3, h32, h12]
       unfold quadForm P3 vvT nrm
-      simp [Fin.sum_univ_three]
+      simp [Fin.sum_univ_three, Ring.inverse_eq_inv]
       field_simp [hn_expanded]
       ring
     have hw_eq :
         quadForm (1 + c_em • Econn q Q) ![q, -1, 0] =
           (1 - c_em * kappa q Q / 2) * (q ^ 2 + 1) := by
-      rw [QOU.QBeta.WeakVertexTwoTerm.Econn_eq]
+      rw [QOU.QBeta.WeakVertexTwoTerm.Econn_eq q Q h2 h3, h32, h12]
       unfold quadForm P3 vvT nrm
-      simp [Fin.sum_univ_three]
+      simp [Fin.sum_univ_three, Ring.inverse_eq_inv]
       field_simp [hn_expanded]
       ring
     rw [hv_eq] at hv
@@ -214,9 +178,9 @@ theorem dressedKernel_posSemidef_iff {F : Type*} [Field F] [LinearOrder F] [IsSt
             (1 - c_em * kappa q Q / 2) *
               ((q * x 0 - x 1) ^ 2 + (q ^ 2 * x 0 - x 2) ^ 2 + (q ^ 2 * x 1 - q * x 2) ^ 2)) /
             nrm q := by
-      rw [QOU.QBeta.WeakVertexTwoTerm.Econn_eq]
+      rw [QOU.QBeta.WeakVertexTwoTerm.Econn_eq q Q h2 h3, h32, h12]
       unfold quadForm P3 vvT nrm
-      simp [Fin.sum_univ_three]
+      simp [Fin.sum_univ_three, Ring.inverse_eq_inv]
       field_simp [hn_expanded]
       ring
     rw [hexpand]
