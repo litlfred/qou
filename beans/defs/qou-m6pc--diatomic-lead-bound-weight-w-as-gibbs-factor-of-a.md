@@ -15,3 +15,6 @@ Channel-only W gives one length per strand count (Lean proved); atom-dependent W
 
 ## 2026-12-12 — depth-ratio route (PR #13879, bean qou-ln7q)
 Measured unit-free ratios in X2, M2 and HX series: no shell-depth profile s(p) among 10 candidates passes all three; q-spiral q^(p-1) is among the worst; Z^(1/3) passes halogens only. A derived W(V) is still the missing piece. Scope (a).
+
+## 2026-12-12 — Hecke-trace construction (PR #13879)
+Lean `HeckeGibbsVolumeFactor.lean`: W k = a q^k + b (-q^-1)^k; single positive channel has no bound state; second channel needed. Diatomic thread asked to review. Scope (a).

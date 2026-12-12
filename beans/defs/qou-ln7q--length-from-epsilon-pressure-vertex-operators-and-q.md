@@ -17,3 +17,6 @@ Result (negative plus structure). Every length is a unit (lambda_C alpha^-k, lam
 Correction: the causal-distance probe's "lambda_C" unit is lambda_C/alpha^2 = hbar c/E_h.
 
 Open (the real gap): the Gibbs volume factor W(V) is unconstructed, so V W' = -N W cannot say what N is (see qou-m6pc, qou-f6am). Docs: docs/audits/length-dimensional/.
+
+## 2026-12-12 (later)
+Z^(1/3) retired: fails held-out chalcogen (13.6 %) and pnictogen (18.8 %) series. Lean HeckeGibbsVolumeFactor: a single positive Hecke channel cannot give a zero-pressure bound state; W needs the antisymmetric channel (class TwoChannelGibbsFactor, no instance). Open: crossing number to volume map, weights a, b for a real network. Diatomic thread asked to review (PR #13879).
