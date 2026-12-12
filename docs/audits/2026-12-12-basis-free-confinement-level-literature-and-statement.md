@@ -496,16 +496,16 @@ object. Whether our braided `QU` realises these parameters is not shown.
 
 **Literature first.** Read in the corpus (not re-derived): `quantum-universes/haar-integral-hypotheses.md` (finite-dim Hopf: nonzero integral, unique up to scalar, Larson–Sweedler 1969; normalised integral iff cosemisimple, Sweedler 1969; O_q(G) generic q cosemisimple, Klimyk–Schmüdgen; fails at roots of unity), `quantum-universes/frobenius-pairing.md` (pairing = ∫∘μ, non-degenerate ⇔ snake identities), `qou-axioms-physical-reading.md` (rigidity; non-degenerate integration; observability Hom(1,Ad A)=0; measurability c₁=c₂=0; volume constraint). The held-library INDEX grep for Haar/Larson/Sweedler returned nothing; those three are cited from the corpus block, not read here. "Jet order" is the ħ-expansion, q = e^ħ, as in §12.1.
 
-**Lean (T3, lean-direct clean, axioms propext/Classical.choice/Quot.sound, no sorry): `QOU/PreTranscription/T3JetOrderAxioms.lean`.**
-- `isUnit_add_nilpotent_smul`: G₀ invertible ⇒ G₀ + ε•N invertible for nilpotent ε (any jet truncation).
-- `injective_of_leftInverse_mod`: B·A = 1 + ε•N ⇒ A injective on column vectors.
+**Lean (T2, lean-direct clean, axioms propext/Classical.choice/Quot.sound, no sorry): `QOU/PreTranscription/T2JetOrderAxioms.lean`.**
+- `isUnit_add_nilpotent_mul`: G₀ invertible ⇒ G₀ + ε·N invertible for central nilpotent ε in any ring (any jet truncation).
+- `leftInvertible_of_mod`: B·A = 1 + ε·N ⇒ A has a left inverse (so is injective).
 - `qint_symm`: [n] is invariant under q ↔ q̄. `qint_two_jet`: [2] = 2 + ħ²; `qint_three_jet`: [3] = 3 + 4ħ² (q = e^ħ truncated at order 3; orders 1 and 3 vanish; order 2 = (n³−n)/6).
 
 | axiom | order 0 | order 1 | order 2 | order 3 |
 |---|---|---|---|---|
-| **Frobenius duality** (non-degenerate ∫∘μ; snake identities) | Gram invertible: the whole content | forced (lifts uniquely up to the nilpotent correction; Lean: `isUnit_add_nilpotent_smul`); for O_q(SU(2)) the Haar weight 1/[2j+1] has **no** order-1 term (`qint_symm`) | forced: weight 1/[n] = 1/n − (n²−1)ħ²/(6n)… no free parameter (checked n=2,3 by `qint_two_jet`, `qint_three_jet`) | forced and again **zero** (bar-even) |
+| **Frobenius duality** (non-degenerate ∫∘μ; snake identities) | Gram invertible: the whole content | forced (lifts uniquely up to the nilpotent correction; Lean: `isUnit_add_nilpotent_mul`); for O_q(SU(2)) the Haar weight 1/[2j+1] has **no** order-1 term (`qint_symm`) | forced: weight 1/[n] = 1/n − (n²−1)ħ²/(6n)… no free parameter (checked n=2,3 by `qint_two_jet`, `qint_three_jet`) | forced and again **zero** (bar-even) |
 | **Rigidity** (ev, coev, snake) | existence of duals | no obstruction (same lemma: snake composite = 1 + nilpotent) | same | same |
-| **Observability** Hom(1,Ad A)=0 | the condition | stays zero: `injective_of_leftInverse_mod` (kernel cannot appear in a nilpotent thickening) | same | same; carries **no** ħ-datum |
+| **Observability** Hom(1,Ad A)=0 | the condition | stays zero: `leftInvertible_of_mod` (kernel cannot appear in a nilpotent thickening) | same | same; carries **no** ħ-datum |
 | **Haar invariance** | ∫ unique up to scalar, normalised iff cosemisimple (cited, not Lean-proved here) | not proved here | not proved here | not proved here; fails at roots of unity (ħ-expansion of q = root of unity not formal) |
 | **Measurability** c₁ = c₂ = 0 | topological | not proved here; expected deformation-invariant (discrete class) but unchecked | — | — |
 | **Volume constraint** (q-det = 1) | det = 1 | not proved here | — | — |
