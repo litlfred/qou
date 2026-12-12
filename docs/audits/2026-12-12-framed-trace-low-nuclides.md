@@ -82,3 +82,7 @@ Markov invariance gives μ = q^N / z = [2] at N=2. Multiplying by μ^n (n = 3 st
 | nuc11_interleaved (e=3) | 0.3747 MeV | 3.047 MeV | −52.10 % → +289.5 % |
 
 μⁿ changes the scored V³ row too, which has e=0, so it is not a framing effect. The scored trace already carries its own [2]-type normalisation, so applying μⁿ on top double-counts it. The worse nuc11 cell is the factor q^(−6) = 0.5347 from e=3; nothing here shows it is physical. Not adopted. delta_S_short_normal_form (raw trace 0.106236, word not yet extracted) is not framed: its exponent sum is needed first.
+
+## Addendum 4: the framed binding equals α(A−1) ln μ (observation)
+
+With μ = [2] = 2.01090 (ln μ = 0.69858) and α = 4.2275 MeV, the quantity α(A−1) ln μ is 2.953 (A=2), 5.906 (A=3), 8.860 (A=4) MeV. These equal the framed B_sym column for 2H, 3H/3He and 4He (2.953, 5.906, 5.906, 8.860). So the framed binding of the low nuclides is, to the digits shown, the Markov strand factor and carries no information about the word. That is why 3H and 3He coincide. Consequence: the framed column cannot be read as a prediction until the strand normalisation of the production trace (tr(1)=1 convention, μ^(n−1) versus μ^n) is read from `tr_m_atom_zn`. Scope (a): a statement about this column, not about framing in general.
