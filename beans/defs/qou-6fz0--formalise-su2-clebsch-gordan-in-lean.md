@@ -20,3 +20,5 @@ The block has no lean.ref yet.
 ## Done when
 
 A ring-first Lean theorem (generic commutative ring where the statement allows, §7c; no sorryAx; lean-direct exit 0 with `-DautoImplicit=false`) states the cited result as the block states it, and the block's lean.ref points at it. Or: the owner rules the citation sufficient for this block and the bean is closed with that ruling quoted.
+
+2026-12-12 partial result: QOU/Braiding/Sl2CharacterClebschGordan.lean (sorry-free; axioms propext, Classical.choice, Quot.sound; lean-direct exit 0): Weyl numerator and `clebsch_gordan`, χ_m χ_{m+d} = Σ_{j≤m} χ_{2m+d-2j} over LaurentPolynomial ℤ. Still open: the representation isomorphism and the Sym²/Λ² parity placement; bean stays todo.
