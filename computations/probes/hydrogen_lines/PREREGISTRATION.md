@@ -125,3 +125,7 @@ Degeneracy centroids of np1/2, np3/2 levels (theory) vs the model, Z=6, 12C redu
 Bohr minus theory: -1422.9, -1582.1, -1642.3, -1667.7, -1680.0 cm^-1 (n=2..6; -4.8e-4 to -4.4e-4).
 Dirac (reduced mass) minus theory: +195.87, +195.98, +196.02, +196.04, +196.04 cm^-1 (5-7e-5).
 The Dirac residual is constant in n to 0.2 cm^-1. A Lamb shift that sits on the 1s level alone would act exactly this way (upper levels' shifts are far smaller), so the whole Dirac residual is consistent with the 1s QED shift. This is an attribution by n-independence, not a QED calculation, and the NIST levels are theory.
+
+## Addendum 10 (O VIII Lyman series, Z=8, 16O reduced mass; diagnostic written after seeing levels, repeats Addendum 9)
+Dirac minus theory (cm^-1): +545.68, +546.08, +546.21, +546.26, +546.28 for n=2..6 (1.0e-4 to 8.0e-5). Constant in n to 0.6 cm^-1, as at Z=6. Bohr minus theory: -4574 to -5388 cm^-1 (-8.7e-4 to -7.9e-4).
+Scaling of the constant: O VIII/C VI = 2.786 against pure Z^4 = 3.160. A leading-order 1s Lamb form Z^4*(4/3 ln((Z alpha)^-2) - 4/3 ln k0 + 10/9) with ln k0(1s)=2.984 predicts 2.72; the observed ratio is 2.5% above that. Scaling estimate only; higher-order terms and the 16O/12C nuclear mass difference are not included.

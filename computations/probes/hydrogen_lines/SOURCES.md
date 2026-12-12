@@ -25,3 +25,6 @@ All retrieved 2026-12-12 from NIST ASD v5.12; Kramida, A., Ralchenko, Yu., Reade
 
 ## Carbon, all spectra, 0-20000 nm, retrieved 2026-12-12
 `NIST_ASD_C_all_spectra_0-20000nm.txt`: NIST ASD v5.12, C I-C VI, 5109 lines (Kramida, Ralchenko, Reader, NIST ASD Team 2024, doi:10.18434/T4W30F). Includes the full C VI Lyman series (1s-np, n=2-6, 2.60-3.37 nm). Levels are theory (Yerokhin and Shabaev 2015).
+
+## Oxygen, all spectra, 0-20000 nm, retrieved 2026-12-12
+`NIST_ASD_O_all_spectra_0-20000nm.txt`: text extract of NIST ASD v5.12, O all spectra, 5884 lines (Kramida, Ralchenko, Reader, NIST ASD Team 2024, doi:10.18434/T4W30F). Includes the O VIII Lyman series 1s-np (n=2-6, 1.46-1.90 nm). 35 MB PDF stays in project files. Levels are theory. Supersedes the 2-20000 nm oxygen extract for O VIII use (that file lacks the Lyman lines).
