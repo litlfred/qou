@@ -39,3 +39,19 @@ Residual e = B_AME - B_C2, route C2 = z_D^(n_t/n_e)*edge + cells - Cc + shell. M
 Spearman of e/A with listed terms (shell, cells, Cc, I^2, edge): heavy bands 91-150: I^2 -0.70, cells +0.49, Cc +0.42; 151-250: edge -0.76, I^2 -0.50, shell -0.31.
 * P1 holds (C2 beats production in the first three bands, loses only in 151-250, as allowed).
 * P2 (exactly one carrier, same sign in both heavy bands) **fails as stated**: I^2 is negative and above 0.5 in magnitude in both bands, but in 151-250 edge_unc/A (-0.76) carries equally, and the two are collinear in heavy nuclei. Reading: the heavy-band overbinding of C2 grows with neutron excess (more negative with larger I^2); the shell term is not the carrier (|rho| <= 0.31), cells only weakly (0.49 in one band). C2 is a Reading, not a model; no factor adopted, nothing wired.
+
+## Addendum 3: do the beta thread's corpus bond-class shares close the heavy-A isospin residual? (`PREREGISTRATION_ISOSPIN.md`, scope a)
+Data: beta thread's per-nuclide counts (PR 13738 commit 0af18081a81; verified edge_unc = b_u*n_pn + b_l*n_like), 870 nuclides with A >= 91 (442 in 91-150, 417 in 151-250 after the table join; 11 outside the counted set dropped). Mean |error| % / median e/A (MeV) / Spearman(e/A, I^2):
+| arm | 91-150 | 151-250 |
+|---|---|---|
+| M0 (1/2,1/2) | 5.42 / +0.46 / -0.84 | 2.89 / +0.23 / -0.60 |
+| M1 (1,1/2) | 31.1 / -2.63 / -0.50 | 37.5 / -2.97 / -0.45 |
+| M2 (1,1) | 49.2 / -4.16 / -0.64 | 58.3 / -4.59 / -0.54 |
+| M3 (1/2,1) | 12.6 / -1.07 / -0.86 | 18.0 / -1.40 / -0.72 |
+| M4 (1/2,0) | 23.5 / +1.98 / -0.63 | 23.7 / +1.85 / -0.44 |
+| M5 (0,1/2) | 41.9 / +3.55 / -0.97 | 43.1 / +3.41 / -0.87 |
+| C2 z_D^(n_t/n_e) | 2.61 / -0.20 / -0.87 | 5.00 / -0.39 / -0.61 |
+* P1 holds: no constant share pair brings |rho(e/A, I^2)| below 0.3; the lowest is M4/M1 at 0.44 to 0.50. The isospin residual survives every corpus share choice.
+* P2 fails: M1 does not lower the absolute error, it raises it from 5.4 / 2.9 % to 31 / 37 %. Raising the unlike share to 1 overbinds every nucleus by 2.6 to 3.0 MeV per nucleon; it only helps in a Z-step difference (beta thread), where the common overbinding cancels. So the lever is not an absolute-binding correction.
+* P3 half holds: C2 is the lowest-error arm in 91-150, but in 151-250 M0 (2.89 %) beats C2 (5.00 %), and M1 is far worse.
+Reading: the heavy-A isospin residual is not closed by any corpus bond-class share; the beta lever fixes a difference and breaks the level. The heavy-A isospin piece (symmetry-energy order, sign: model overbinds neutron-rich heavy nuclei under C2) stays open. Nothing wired.
