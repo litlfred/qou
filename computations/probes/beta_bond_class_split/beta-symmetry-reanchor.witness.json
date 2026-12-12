@@ -1,0 +1,54 @@
+{
+  "description": "Comparison column: bond-class split of the strong edge budget vs the beta per-Z-step shortfall; model untouched, nothing wired.",
+  "allPassed": true,
+  "checks": {
+    "n": true
+  },
+  "data": {
+    "n": 1009,
+    "b_unlike_MeV": "2.2782802",
+    "b_like_MeV": "1.7955068",
+    "shortfall_MeV": "6.07",
+    "candidates": {
+      "S0 none": {
+        "n": 1009,
+        "mean_d_strong_shift_MeV": "0.0",
+        "recovered_fraction": "0.0",
+        "composite_beta_median": "1.22076",
+        "composite_beta_mean": "3.81483",
+        "parent_binding_mean_rel_err": "0.0583853"
+      }
+    },
+    "symmetry": {
+      "lambda=0.0": {
+        "level_constant_MeV_per_nucleon": "-0.418883",
+        "parent_err_reanchored": "0.0333179",
+        "parent_err_A_ge_91_reanchored": "0.0201956"
+      },
+      "lambda=0.25": {
+        "level_constant_MeV_per_nucleon": "-0.527441",
+        "parent_err_reanchored": "0.0291222",
+        "parent_err_A_ge_91_reanchored": "0.0180823"
+      },
+      "lambda=0.5": {
+        "level_constant_MeV_per_nucleon": "-0.635999",
+        "parent_err_reanchored": "0.025142",
+        "parent_err_A_ge_91_reanchored": "0.0162065"
+      },
+      "lambda=0.75": {
+        "level_constant_MeV_per_nucleon": "-0.744557",
+        "parent_err_reanchored": "0.0217155",
+        "parent_err_A_ge_91_reanchored": "0.0148879"
+      },
+      "lambda=1.0": {
+        "level_constant_MeV_per_nucleon": "-0.853115",
+        "parent_err_reanchored": "0.0193786",
+        "parent_err_A_ge_91_reanchored": "0.0142346"
+      },
+      "committed_signed_mean_MeV_per_nucleon": "-0.418883"
+    },
+    "a_kin_MeV": "13.142577",
+    "kappa_ss": "2.0270661",
+    "P21_note": "see table"
+  }
+}
