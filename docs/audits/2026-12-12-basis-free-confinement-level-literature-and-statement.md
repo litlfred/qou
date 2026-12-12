@@ -353,3 +353,164 @@ right trace is the braided closure with `θ` inserted. Found by reading `Mathlib
 (the sign is not settled); `T0CurlIsTwist.CurlIsTwist` states it as a Conditional class (no instance).
 Both sets (pivotal structures, twists) are torsors under monoidal automorphisms of `𝟭 C`, so the
 statement is a compatibility, not a consequence of the ribbon axioms alone.
+
+## 15. Lead tracker (bean `qou-nqnx`; PR 13853, issue 13852)
+
+Statuses: proved / Conditional / negative / open. Threads are named by title; ids are in bean `qou-nqnx`.
+"Mine" = this thread (Categorify GS confinement level without R).
+
+| # | Lead | Owner | Status | Commit / Lean names | Next step |
+|---|------|-------|--------|---------------------|-----------|
+| 1 | Basis-free confinement: dual-cone ILP | mine | Conditional (statement + Lean cone lemmas) | 28972ff63; `ConfinementConeILP` (`Feasible`, `lapForm_nonneg`, `ydelta_not_integral`) | test on a second example beyond the electrical network |
+| 2 | Twist jets, orders 1-2 | mine | proved (T0) | `T0TwistJetOrders` (`mono_on_singlet`, `mono_pair_commute`, `twist_unit`, `sl2_defect_top`) | order 3 is C³/6, nothing new; associator needed |
+| 3 | Kink lemma: ptr β_{V,V} = θ_V^{±1} (`CurlIsTwist`) | mine | **positive half proved** (sorry-free, lean-direct exit 0, axioms propext/choice/Quot.sound); negative half open | `T0KinkLemma`: `ptrRight_braiding_eq_twist`, `ptrRight_stabilise_twist`; convention: positive twist, pivotor `θ ≫ drinfeldIso`, trace inserts θ | negative curl `ptr β⁻¹ = θ⁻¹`: needs balancing + `twist_dual` |
+| 4 | N13 Markov II | N-table thread | Conditional on #3 | `ptrRight_stabilise_pos/neg` | N-table thread to consume |
+| 5 | N8 / N2 / N29 framing readings | N-table thread | Conditional on #3 | same | same |
+| 6 | N30 meson θ_W = q^(8/3) | N-table thread | Conditional (class `ColourTwistValue`, no instance) | 44dbd4a16; `T2ColourTwistValue.meson_singlet_scalar` | derive θ_W from the Casimir (#12) |
+| 7 | N32 framing normalisation | N-table thread | open, not tested here | none | route via #3 |
+| 8 | N46 Gröbner/Tor bound | N-table thread | open | `computations/probes/hecke_gs_orders` | n=5 Tor, non-deglex orders |
+| 9 | N24 positivity | N-table thread | open, not tested here | none | check against the ILP cone (#1) |
+| 10 | E3 / E4 / E8 jets (eightfold) | eightfold thread | open, not tested here | none | apply jets of θ |
+| 11 | Kim / Grothendieck-Teichmüller | mine | audit section only (§13) | c2d36f517 | ingest Kim 2005/2009 (not held) |
+| 12 | Casimir / Cartan in braided terms | Cartan thread | open | none yet | thread "Prove twist-Casimir and Cartan in braided terms" |
+| 13 | Order-2/3 associator jet | mine | open | none | Φ_KZ term ζ(2)[t12,t23] |
+| 14 | Tor / Quillen at n=5 | mine | partial (N3, N4 done) | `probe/tor.py`, f2dfbb8ca | run n=5 |
+| 15 | QU/A and symmetric operads | mine | negative for the obstruction (braided, not symmetric) | audit §12.3 | none |
+| 16 | Reeb pressure remarks | fluid thread (PR 13851) | open | `ReebPressureBraided` (sibling PR) | cross-link after PR 13851 merges |
+| 18 | J^ℓ vs unipotent (I-adic) | mine | negative: a_k = 1,3,3,3.. (n=3), 1,6,12,12.. (n=4), not the length series (§15.2) | `probes/hecke_gs_orders/iadic.py` | dual-cone test (rows 1, 9) |
+| 17 | Scorecard / SM rows | SM and scorecard threads | open | none | consume #2, #3, #6 |
+
+### 15.1 Result: J^ℓ versus I^ℓ (n = 3, 4) is ill-posed at generic q (2026-12-12; scope (a))
+
+Asked: is the corpus filtration `J^ℓ` the image of the I-adic filtration `I^ℓ` (augmentation ideal of the
+pure braid group algebra), the unipotent-dual filtration of §12? **Argued, not computed:** at generic `q`,
+`H_n(q)` is semisimple, so every two-sided ideal `I` satisfies `I² = I` and the I-adic filtration of
+`H_n(q)` is constant after one step. There is nothing to compare `J^ℓ` with. Two further reasons the
+literal comparison cannot be run: `J^ℓ` is not a canonical object (it depends on the GS order, §12.4), and
+it is a length / NF-depth filtration, whereas `I^ℓ` is a nilpotence filtration.
+
+What is well posed instead (not run): (a) the `(q−1)`-adic filtration of the lattice `H_n` over `ℤ[q^{±1}]`
+localised at `q = 1`, which is the jet order of §12.1 and is basis-free; compared with the NF-length
+filtration of each GS order, at `n = 3, 4`; (b) the I-adic filtration of `ℚ[P_n]` itself (before the Hecke
+quotient), whose associated graded is the Drinfeld–Kohno algebra. Status: open, not tested; tracker row 18.
+
+### 15.2 Results of the two well-posed variants (2026-12-12; scope (a); nothing wired)
+
+**(a) (q−1)-adic filtration of the lattice.** Not a filtration worth comparing: it is scaling by `(q−1)^k`.
+Replaced by the measurable quantity below (preregistered before running, `PREREG.md` addendum 3).
+
+**(a′) I-adic image in `H_n(e^ħ)`, measured** (`computations/probes/hecke_gs_orders/iadic.py`, exact mod
+32003, regular representation): `a_k` = rank of the `ħ^k`-coefficients of length-`k` products of
+`(A_ij − 1)`. n=3: `1,3,3,3,3,3,3` (k ≤ 6). n=4: `1,6,12,12,12,12` (k ≤ 5). The Coxeter-length series are
+`1,2,2,1` and `1,3,5,6,5,3,1`. **No match**: the I-adic graded image stabilises and does not terminate with
+length. So the unipotent (I-adic) filtration is not the NF-length filtration of any GS order, in this measure.
+Caveats in `RESULTS.md`.
+
+**(b) I-adic filtration of `ℚ[P_n]` itself.** *From memory, not computed here:* Quillen/Kohno give
+`gr ℚ[P_n] = U(t_n)`, the universal enveloping algebra of the Drinfeld–Kohno Lie algebra. For n=3,
+`P_3 ≅ F_2 × ℤ`, so the graded dimensions are the coefficients of `1/((1−x)(1−2x))`: `1,3,7,15,…`. The
+image in `H_3` (rank 3 from degree 1 on) is a quotient of that; the Hecke relation kills most of it.
+Consequence for the lead: the unipotent filtration is real on the braid side (it is the jet order) and
+dies in the Hecke quotient; a basis-free definition of the confinement level would have to be built on the
+dual cone (§1-§3), not on `I^ℓ`. Status: negative for `J^ℓ = I^ℓ`; open for a direct dual-cone test.
+
+
+### 15.3 Kink lemma, positive half (2026-12-12)
+
+`QOU/PreTranscription/T0KinkLemma.lean` proves `ptr_V (β_{V,V}) = θ_V` for `pivotalOfRibbon`
+with no hypothesis. Proof: the pivotor is `θ ≫ drinfeldIso`; `rightDualIso_hom_evaluation` turns
+the Drinfeld evaluation into `β_{V,V^*} ≫ ε_V`; the hexagon, naturality of the braiding against
+`η`, and the snake identity show the kink with that evaluation is `id_V`; naturality of `θ` and
+of the braiding moves the remaining `θ_V` out. Sign: **θ, not θ⁻¹** (positive twist, balancing
+`θ_{X⊗Y} = M_{X,Y} ∘ (θ_X ⊗ θ_Y)`). Consequence: Markov II with framing
+`ptr_V(stabilise β β_{V,V}) = β ∘ (id_X ⊗ θ_V)` holds unconditionally (`ptrRight_stabilise_twist`),
+which is the positive-crossing hypothesis that N13 and the N8/N2/N29 framing readings used.
+The negative curl (`β⁻¹`, `θ⁻¹`) is not proved; the `CurlIsTwist` class keeps both fields.
+
+### 15.4 Dual-cone candidate: what it is invariant under (2026-12-12)
+
+`QOU/PreTranscription/T2ConeInvariance.lean` (sorry-free, lean-direct exit 0) proves two
+invariances of the integer-point set `F(g)` of the dual cone of rows `g`: positive row rescaling
+(`feasible_rowScale`, i.e. rescaling a Wedderburn block by a positive `y_λ`) and relabelling of the
+lattice generators by a bijection (`feasible_reindex`). So, **for the candidate**, only the rows
+carry content and the generators' labelling does not. Scope (a). Not shown, and still the open
+claim: that the corpus Frobenius-positivity rows are a canonical family independent of the GS
+basis. A non-permutation unimodular change of basis does not preserve nonnegativity of
+coordinates, so no invariance under it is claimed.
+
+### 15.5 Frobenius-positivity rows are order-independent (n = 3, 4) — result (2026-12-12)
+
+Probe `computations/probes/hecke_gs_orders/frows.py` (PREREG addendum 4 written first; exact in ℚ at
+q = 2, Markov parameter z = q³/(q²+1), convention D; trace checked: `tr(ab) = tr(ba)` on all 576 pairs
+at n = 4, `tr(σ₁) = z`, `tr(σ₁σ₂) = z²`). For every ranking of the generators (2 at n = 3, 6 at n = 4)
+the GS normal forms (actual NF: a word is kept iff its image is independent of the images of smaller
+words) are 6 resp. 24 words, **every image is a single `T_w`** (0 non-reduced), the NF depths are the
+Coxeter lengths (`0,1,1,2,2,3` and `0,1,1,1,2,2,2,2,2,3×6,4×5,5×3,6`), and the sorted Gram matrices
+`G_ij = tr_M(b_i b_j)` are **identical across all orders** (equal up to simultaneous row/column
+permutation).
+
+Reading (scope (a): q = 2 only, n ≤ 4, deglex orders from generator rankings only, no other monomial
+orders): the corpus ILP rows are not an artefact of the GS order, and the NF-depth filtration is the
+Coxeter-length filtration for every such order. What does vary with the order is the set of leading
+monomials (earlier probe: 7 vs 8 at n = 4), not the normal-form basis. This weakens the "chosen
+filtration" reading of the confinement level: the length filtration is canonical given the crossing
+generators. It does **not** show it is basis-free in the braided-category sense (it uses the generating
+crossings), nor that it equals any cell filtration.
+
+### 15.6 Tor for n = 5 (nilCoxeter N₅) — result
+
+PREREG addendum 5 predicted Tor₁ = 4 and Tor₂ = 10 (internal degree ≤ 4). Measured (`tor.py`, mod 32003):
+`Tor_{1,1} = 4`, `Tor_{2,2} = 7` (4 squares + 3 commutations), `Tor_{2,3} = 3` (braid relations):
+total 10 as predicted. Consistent with the Coxeter presentation being minimal at n = 5. Higher Tor and
+Anick counts at n = 5 not run.
+
+### 15.7 Free parameters of the associator per degree (from the held source, marked)
+
+Source: Brown, *Motivic periods and P¹∖{0,1,∞}* (`library/motivicperiodsandp1minus3pointsv3`, §5):
+the elements `σ_{2n+1} = ad(x₀)^{2n}(x₁) + (higher depth)` freely generate a graded Lie subalgebra
+`g ⊂ Lie(₀Π₁)(ℚ)` (Thm 1.2), e.g. `σ₃ = [x₀,[x₀,x₁]] + [x₁,[x₁,x₀]]`; rational associators form a
+torsor under the corresponding group. Degree counted in the letters `x₀, x₁`. Dimensions of `g` per
+degree (computed here as the free Lie algebra on generators of degrees 3, 5, 7, …, from
+`1/(1 − Σ t^{2k+1}) = ∏ (1 − tⁿ)^{−gₙ}`):
+
+| degree | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| free parameters `dim gₙ` | 0 (scale μ only) | 1 (σ₃) | 0 | 1 (σ₅) | 0 | 1 (σ₇) | 1 ([σ₃,σ₅]) | 1 (σ₉) | 1 ([σ₃,σ₇]) | 2 | 2 |
+
+So at order 2 the associator has no free parameter beyond the scale; at order 3 exactly one (σ₃);
+order 4 none. **Correction:** an earlier note in this audit/chat said the first free associator
+parameter is σ₃ "at degree 4"; by the table it is degree 3 in the `x₀, x₁` word length (the shift I
+quoted came from counting the modification of `Φ` one order up). The freeness of the σ's is a theorem
+of Brown (resting on Deligne/Goncharov); relations of Ihara–Takao type appear only in the depth-graded
+object. Whether our braided `QU` realises these parameters is not shown.
+
+### 15.8 N30 weight-formula route (scope (a), Conditional)
+
+`QOU/PreTranscription/T2WeightFormulaTwist.lean` (lean-direct clean, axioms propext/Classical.choice/Quot.sound, no sorry).
+
+- **Proved:** the sl₃ weight arithmetic `weight3 a b = 3(λ,λ+2ρ)` on the Dynkin labels: 8, 8, 18, 20 for 3, 3̄, 8, 6 (`decide`); and the reduction `WeightTwist T W t 8 ∧ WeightTwist T W' t 8 ⇒ ColourTwistValue T W W' t`.
+- **Assumed (Conditional class `WeightTwist`, no instance):** `θ_W = t⁸ • 𝟙` and `θ_{W'} = t⁸ • 𝟙` with `t³ = q`. This is the whole remaining content; it needs the q-Casimir of U_q(sl₃) acting by `q^{(λ,λ+2ρ)}`.
+- **Cited, not re-proved:** the classical sl₃ Casimir value 3C = 8 on the fundamental (PR 13751, `Sl3QuadraticCasimir.lean`). Eightfold thread is retrying the q-Casimir with K_{ω_i} adjoined; N30 stays open until then.
+
+## 16. Jet orders 0–3 of Frobenius duality, Haar invariance and the observability axioms (owner question 18:02Z; scope (a), nothing wired)
+
+**Literature first.** Read in the corpus (not re-derived): `quantum-universes/haar-integral-hypotheses.md` (finite-dim Hopf: nonzero integral, unique up to scalar, Larson–Sweedler 1969; normalised integral iff cosemisimple, Sweedler 1969; O_q(G) generic q cosemisimple, Klimyk–Schmüdgen; fails at roots of unity), `quantum-universes/frobenius-pairing.md` (pairing = ∫∘μ, non-degenerate ⇔ snake identities), `qou-axioms-physical-reading.md` (rigidity; non-degenerate integration; observability Hom(1,Ad A)=0; measurability c₁=c₂=0; volume constraint). The held-library INDEX grep for Haar/Larson/Sweedler returned nothing; those three are cited from the corpus block, not read here. "Jet order" is the ħ-expansion, q = e^ħ, as in §12.1.
+
+**Lean (T2, lean-direct clean, axioms propext/Classical.choice/Quot.sound, no sorry): `QOU/PreTranscription/T2JetOrderAxioms.lean`.**
+- `isUnit_add_nilpotent_mul`: G₀ invertible ⇒ G₀ + ε·N invertible for central nilpotent ε in any ring (any jet truncation).
+- `leftInvertible_of_mod`: B·A = 1 + ε·N ⇒ A has a left inverse (so is injective).
+- `qint_symm`: [n] is invariant under q ↔ q̄. `qint_two_jet`: [2] = 2 + ħ²; `qint_three_jet`: [3] = 3 + 4ħ² (q = e^ħ truncated at order 3; orders 1 and 3 vanish; order 2 = (n³−n)/6).
+
+| axiom | order 0 | order 1 | order 2 | order 3 |
+|---|---|---|---|---|
+| **Frobenius duality** (non-degenerate ∫∘μ; snake identities) | Gram invertible: the whole content | forced (lifts uniquely up to the nilpotent correction; Lean: `isUnit_add_nilpotent_mul`); for O_q(SU(2)) the Haar weight 1/[2j+1] has **no** order-1 term (`qint_symm`) | forced: weight 1/[n] = 1/n − (n²−1)ħ²/(6n)… no free parameter (checked n=2,3 by `qint_two_jet`, `qint_three_jet`) | forced and again **zero** (bar-even) |
+| **Rigidity** (ev, coev, snake) | existence of duals | no obstruction (same lemma: snake composite = 1 + nilpotent) | same | same |
+| **Observability** Hom(1,Ad A)=0 | the condition | stays zero: `leftInvertible_of_mod` (kernel cannot appear in a nilpotent thickening) | same | same; carries **no** ħ-datum |
+| **Haar invariance** | ∫ unique up to scalar, normalised iff cosemisimple (cited, not Lean-proved here) | not proved here | not proved here | not proved here; fails at roots of unity (ħ-expansion of q = root of unity not formal) |
+| **Measurability** c₁ = c₂ = 0 | topological | not proved here; expected deformation-invariant (discrete class) but unchecked | — | — |
+| **Volume constraint** (q-det = 1) | det = 1 | not proved here | — | — |
+
+**Reading.** The three axioms that are *open conditions* (non-degenerate form, rigidity, observability) are decided at order 0; jets add no free datum to them. Where jets are visible (the Haar-pairing weights in the SU(2) model) they are bar-even, so odd orders vanish and order 2 is fixed by n. This matches §12.1: the new ħ-data in QOU come from the associator, not from these axioms.
+**Negatives and gaps (honest).** (1) Haar invariance order by order, measurability and the volume constraint are **not** Lean-proved here; they are listed as open rows. (2) The `qint` jets are the SU(2) model, not a general QOU. (3) Order-2/3 associator data (ζ(2), ζ(3), §15.7) enter the *pairing of A with itself* only via the associator, not tested here.
+
+**15.8a Update from the eightfold thread (PR 13751, relayed 19:05Z; not re-checked here).** The q-Casimir of U_q(sl₃) is reported proved central in Lean (`UqSl3QuantumCasimir.lean`, `UqSl3CasimirFundamental.lean`; lean-direct exit 0, no sorry) as C = X·M with M = K_{2ε₁} adjoined, given a `TwistCompanion` M. On the fundamental C = m(q²+q⁻²+q⁻⁴)·1, a sum of q^{2(ω₁+ρ,ε_i)} terms, **not** q^{8/3}. Consequence for `WeightTwist`: the twist eigenvalue q^{(λ,λ+2ρ)} is the eigenvalue of the Drinfeld u-element / ribbon element, a different central element, so this Casimir does not discharge θ_W = t⁸. N30 stays Conditional; `WeightTwist` has no instance. The cube-root normalisation and the twist value are unproved. Source of the shape: recall (RFT/Drinfeld–Jimbo); the held library has no quantum-group text.
