@@ -118,3 +118,26 @@ with no match. [Das et al., Phys. Rev. Lett. 18 (1967) 759.]
 | α_EM index N = 9 | selected | Reading `N = 2g+1` with g = 4, open: why the 2-strand knot |
 | meson index N = 3 | selected | Reading `N = 2g+1` with g = 1 (trefoil = light-quark label), open: why g = 1 |
 | meson EM endpoint `1 + ℏ_q` | selected | selected; the quantum-dimension-ratio route is closed (scope a) |
+
+## 8. Follow-up 2026-12-11: the meson sector as a Bring quotient (Readings, no instances)
+
+`QOU/EightfoldWay/MesonQuotientGenusReading.lean`. Carl's card 2026-12-11 15:04Z: "Open Lean PR, readings only". Nothing is wired into compute and no number changes.
+
+**8a. Genus 1.** Read the meson's charge conjugation `q ↔ q̄` as an order-2 element of `S₅ = Aut(Bring)`, and the meson sector as `Bring/H`. Chevalley–Weil (`BringSymmetryQuotientGenus.quotient_genus_table`) gives:
+
+- **Derived:** `g(Bring/1) = 4`, `g(Bring/⟨(01)⟩) = 1` (a torus), and `g(Bring/⟨(01)(23)⟩) = 2`. These are `trivial_quotient_genus_four`, `transposition_quotient_genus_one` and `doubleTransposition_quotient_genus_two`. All three are rows of the 19-class table (`candidates_in_table`).
+- **Derived:** with `N = 2g + 1` these give `N = 9, 3, 5` (`quotient_index_values`). Of the two order-2 classes, the meson index 3 holds **iff** the swap is a transposition (`mesonIndex_three_iff_transposition`).
+- **Reading (named hypothesis, no instance):** `MesonSwapIsTransposition`. Under it the meson sector is a torus with index 3 (`meson_genus_one_index_three`).
+- **Open:** why the swap is a transposition and not a double transposition. On the torus, the trefoil is the only torus knot of genus 1 (`torusGenus_one_iff`), so the "why 2 strands" ambiguity that appears at genus 4 does not arise.
+
+**8b. The scale α/π.** Provenance: α/π is only the premise `meson_ratio_sq_closure` of `MesonKaonPionGMOREmBridgeClass`, which has zero instances. In `computations/meson_em_residual_alpha_em.py` the factor `(α/π)·m_π²` was picked from a list of `(α/π)·Λ²` candidates by comparing each with the measured residual. So the 1/π scale was selected, not derived. The 2026-08-22 red-team audit does not list it among the knobs.
+
+- **Derived:** the Habiro norm on a genus-g surface, `(q + q⁻¹)/(p·2g)`, is `habiroNormP` at g = 4 (`quotientHabiroNorm_four`). On the torus it is `(q + q⁻¹)/(2p)` (`quotientHabiroNorm_one`). At q = 1 that equals exactly `1/p` (`quotientHabiroNorm_one_at_one`), which is `2·μ₁(T²)` on the Betti route (`inv_p_eq_two_torus_measure`). At general q it is `([2]_q/2)·(1/p)` (`quotientHabiroNorm_one_factor`).
+- **Reading (named hypothesis, no instance):** `MesonEmScaleReading p q s classical`. The scale is the torus Habiro norm at q = 1 (classical reading, `s = 1/p`, the shipped `1/π`; `mesonEmScale_classical`) or at the substrate q (`s = ([2]_q/2)/p`; `mesonEmScale_q`). Which one is meant is open. No comparison with data is made, and production keeps `α/π`.
+
+So one surface, `Bring/⟨transposition⟩`, would account for both the meson index 3 and the 1/π scale, given the two named hypotheses. Everything is over a field of characteristic zero with the period symbol `p`. No `ℝ`, no measured value.
+
+| premise | before | after |
+|---|---|---|
+| meson genus 1 | open | Reading: `Bring/⟨transposition⟩` (genus derived); open: why a transposition |
+| meson EM scale `α/π` | premise, selected against data | Reading: torus Habiro norm at q = 1; the q-reading differs by `[2]_q/2`; open which |
