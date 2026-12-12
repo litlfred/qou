@@ -41,3 +41,11 @@ Same rules R0-R3 and ORACLE applied to the binding table itself: every row with 
 Reported: mean and median |B_new - B_AME|/B_AME, rms of B_new - B_AME (MeV), by A band, and the odd-A subset.
 Prediction: R3 changes the median relative binding error by less than 10 % relative (the isospin part is a small part of B), and the
 beta gain therefore comes from the difference Z to Z+1, not from the binding level.
+
+## Amendment 2 (alpha-decay Q, committed before it runs)
+Rules R0-R3 and ORACLE unchanged. Object: alpha transitions (A,Z) -> (A-4,Z-2) + 4He with both daughters and parent in the
+model table with AME binding, A >= 20, and Q_alpha(AME) = B(A-4,Z-2) + B(4He) - B(A,Z) > 1 MeV. Model Q uses the model B for all three
+nuclides in the same column (4He is not changed by any rule: its chain has < 4 members). Reported: mean and median |Q_model - Q_AME|/Q_AME,
+mean square error in MeV^2, by band. Prediction: Tz is unchanged by an alpha step (N-Z fixed) and T(T+1) changes only through the
+fitted chain constants, so R3 moves the median Q_alpha error by under 10 % relative; any larger move is reported as a surprise.
+ACCURACY.md: the 129.5 % there is the PR 12144 witness median; a refresh of that row is the owner's/ACCURACY thread's call, not done here.
