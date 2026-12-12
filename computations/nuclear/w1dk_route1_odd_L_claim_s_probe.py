@@ -1,54 +1,93 @@
-"""w1dk route 1, Claim S (see PREREGISTRATION_w1dk_route1_odd_L_channels.md).
-All matrices carry integer entries (scaled by 4 per projector factor); products stay exact integers in
-float64 (< 2**53), so the residual test is an exact-zero test, not a tolerance test."""
-import numpy as np, itertools, json
-s0=np.eye(2,dtype=complex); sx=np.array([[0,1],[1,0]],complex); sy=np.array([[0,-1j],[1j,0]]); sz=np.array([[1,0],[0,-1]],complex)
-PA=[sx,sy,sz]
+"""w1dk route 1, Claim S (see PREREGISTRATION_w1dk_route1_odd_L_channels.md), exact version.
+
+Claim S: for n = 2, 3, 4 nucleons, 16 * sum_pairs P_{S,T} lies in span{1, S2, T2, G2} (S2 = 4S(S+1) etc.).
+Exact method (replaces the float64 residual version): every operator is a Gaussian-integer matrix, stored as
+a pair (Re, Im) of int64 arrays and multiplied exactly in integer arithmetic (overflow asserted absent).
+A candidate coefficient vector is PROPOSED by a float solve (a hint only, never evidence) and then CERTIFIED by
+the exact integer identity  2*M == sum_k (2 c_k) * basis_k  with integer 2c_k. The certificate has no tolerance.
+"""
+import json
+from pathlib import Path
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+LIM = 2 ** 62
+
+
+class G:
+    """Gaussian-integer matrix (re, im int64)."""
+    def __init__(self, re, im=None):
+        self.re = np.asarray(re, dtype=np.int64)
+        self.im = np.zeros_like(self.re) if im is None else np.asarray(im, dtype=np.int64)
+    def __add__(s, o): return G(s.re + o.re, s.im + o.im)
+    def __sub__(s, o): return G(s.re - o.re, s.im - o.im)
+    def __rmul__(s, k): return G(k * s.re, k * s.im)
+    def __matmul__(s, o):
+        a = s.re @ o.re - s.im @ o.im
+        b = s.re @ o.im + s.im @ o.re
+        assert max(np.abs(a).max(), np.abs(b).max()) < LIM
+        return G(a, b)
+    def kron(s, o):
+        return G(np.kron(s.re, o.re) - np.kron(s.im, o.im), np.kron(s.re, o.im) + np.kron(s.im, o.re))
+
+
+s0 = G([[1, 0], [0, 1]]); sx = G([[0, 1], [1, 0]]); sy = G([[0, 0], [0, 0]], [[0, -1], [1, 0]]); sz = G([[1, 0], [0, -1]])
+PA = [sx, sy, sz]
+
+
 def op(n, i, spin=None, iso=None):
-    # nucleon i: spin factor x isospin factor; 4 dims per nucleon
-    m=np.array([[1]],complex)
+    m = G([[1]])
     for k in range(n):
-        a = spin if (k==i and spin is not None) else s0
-        b = iso if (k==i and iso is not None) else s0
-        m=np.kron(m,np.kron(a,b))
+        a = spin if (k == i and spin is not None) else s0
+        b = iso if (k == i and iso is not None) else s0
+        m = m.kron(a.kron(b))
     return m
+
+
+def zero(d): return G(np.zeros((d, d), dtype=np.int64))
+
+
+def total(terms, d):
+    t = zero(d)
+    for x in terms: t = t + x
+    return t
+
+
 def run(n):
-    D=4**n
-    I=np.eye(D,dtype=complex)
-    def two(i,j,sp,io):  # sigma_a(i)sigma_a(j) etc summed over a / b
-        pass
-    ss={}; tt={}
-    pairs=[(i,j) for i in range(n) for j in range(i+1,n)]
-    sig=lambda i,a: op(n,i,spin=PA[a]); tau=lambda i,b: op(n,i,iso=PA[b])
-    SS={ (i,j): sum(sig(i,a)@sig(j,a) for a in range(3)) for i,j in pairs}
-    TT={ (i,j): sum(tau(i,a)@tau(j,a) for a in range(3)) for i,j in pairs}
-    # channel projectors times 16 to stay integer: P_{S=1}=(3+ss)/4, P_{S=0}=(1-ss)/4
-    chan={}
-    for (i,j) in pairs:
-        ps={1:(3*I+SS[(i,j)]), 0:(I-SS[(i,j)])}; pt={1:(3*I+TT[(i,j)]), 0:(I-TT[(i,j)])}
-        for S in (0,1):
-            for T in (0,1):
-                chan.setdefault((S,T),0); chan[(S,T)]=chan[(S,T)]+ps[S]@pt[T]   # times 16
-    # total Casimirs
-    Sg=[sum(sig(i,a) for i in range(n)) for a in range(3)]
-    Tg=[sum(tau(i,a) for i in range(n)) for a in range(3)]
-    S2=sum(g@g for g in Sg)   # = 4 S(S+1)
-    T2=sum(g@g for g in Tg)   # = 4 T(T+1)
-    G2=sum((sum(sig(i,a)@tau(i,b) for i in range(n)))@(sum(sig(i,a)@tau(i,b) for i in range(n))) for a in range(3) for b in range(3))
-    # claim: 16*Sum P_ST = alpha_ST*(n(n-1)/2*...)... solve least squares on basis {I, S2, T2, G2}
-    basis=[I, S2, T2, G2]
-    B=np.stack([b.reshape(-1) for b in basis],1)
-    out={}
-    for key,M in chan.items():
-        c,res,_,_=np.linalg.lstsq(B, M.reshape(-1), rcond=None)
-        resid=np.abs(B@c - M.reshape(-1)).max()
-        cr=[round(float(x.real)*2)/2 for x in c]   # coefficients are half-integers; snap, then exact test
-        exact=np.abs(sum(ci*b for ci,b in zip(cr,basis))-M).max()
-        out[str(key)]=dict(coeffs=cr, lstsq_residual=float(resid), exact_snapped_residual=float(exact))
+    d = 4 ** n
+    I = G(np.eye(d, dtype=np.int64))
+    sig = lambda i, a: op(n, i, spin=PA[a]); tau = lambda i, b: op(n, i, iso=PA[b])
+    pairs = [(i, j) for i in range(n) for j in range(i + 1, n)]
+    SS = {p: total([sig(p[0], a) @ sig(p[1], a) for a in range(3)], d) for p in pairs}
+    TT = {p: total([tau(p[0], a) @ tau(p[1], a) for a in range(3)], d) for p in pairs}
+    chan = {(S, T): zero(d) for S in (0, 1) for T in (0, 1)}
+    for p in pairs:
+        ps = {1: 3 * I + SS[p], 0: I - SS[p]}; pt = {1: 3 * I + TT[p], 0: I - TT[p]}   # 4 P_S, 4 P_T
+        for S in (0, 1):
+            for T in (0, 1):
+                chan[(S, T)] = chan[(S, T)] + ps[S] @ pt[T]                              # 16 P_S P_T
+    Sg = [total([sig(i, a) for i in range(n)], d) for a in range(3)]
+    Tg = [total([tau(i, b) for i in range(n)], d) for b in range(3)]
+    S2 = total([g @ g for g in Sg], d); T2 = total([g @ g for g in Tg], d)
+    Gab = [[total([sig(i, a) @ tau(i, b) for i in range(n)], d) for b in range(3)] for a in range(3)]
+    G2 = total([Gab[a][b] @ Gab[a][b] for a in range(3) for b in range(3)], d)
+    basis = [I, S2, T2, G2]
+    assert all(not b.im.any() for b in basis)
+    Bm = np.stack([b.re.reshape(-1) for b in basis], 1).astype(float)
+    out = {}
+    for key, M in chan.items():
+        assert not M.im.any()
+        c = np.linalg.lstsq(Bm, M.re.reshape(-1).astype(float), rcond=None)[0]   # HINT only
+        c2 = [int(round(2 * x)) for x in c]                                       # candidate 2c_k, integers
+        diff = 2 * M.re - sum(k * b.re for k, b in zip(c2, basis))
+        exact_zero = bool(not diff.any())                                          # exact integer certificate
+        out[str(key)] = dict(twice_coeffs=c2, coeffs=[k / 2 for k in c2], exact_integer_identity=exact_zero)
     return out
-res={n:run(n) for n in (2,3,4)}
-for n,r in res.items():
-    for k,v in r.items(): print(n,k,v)
-worst=max(v['exact_snapped_residual'] for r in res.values() for v in r.values())
-print("worst residual",worst, "-> Claim S", "holds" if worst==0.0 or worst<1e-9 else "FAILS")
-json.dump(dict(results=res,worst=worst,selected="none"),open("computations/nuclear/w1dk-route1-odd-L-claim-s.result.json","w"),indent=1,default=str)
+
+
+res = {n: run(n) for n in (2, 3, 4)}
+for n, r in res.items():
+    for k, v in r.items(): print(n, k, v)
+holds = all(v["exact_integer_identity"] for r in res.values() for v in r.values())
+print("Claim S", "holds (exact integer certificates)" if holds else "FAILS")
+(HERE / "w1dk-route1-odd-L-claim-s.result.json").write_text(json.dumps(dict(results=res, claim_S_holds=holds, method="exact Gaussian-integer arithmetic; float solve is a hint only", selected="none"), indent=1))
