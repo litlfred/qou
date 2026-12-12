@@ -28,7 +28,7 @@ export default remark({
     "def:categorical-transfer-matrix",
     "thm:feynman-history-vs-spectral-collapse",
     "conj:feynman-classical-limit",
-    "prop:photon-threading-mass",
+    "conj:photon-threading-mass",
   ],
   cites: [
     "yekutieli2015",

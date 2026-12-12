@@ -1175,6 +1175,40 @@
         "severity": "major",
         "evidence": "disagree: narrative concludes Sigma_4 determines a QOU for general q; brings-is-qou.lean:362-376 fixes q=1 ('qCasimir (1 : R) 1 0', :368), builds rank 3 into WoronowiczCotangent := Fin 3 -> R (:212) and takes Kummer as a hypothesis.",
         "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
+      },
+      {
+        "field_hash": {
+          "md": "1ab8c09834ab",
+          "ts": "99065fd32044",
+          "lean": "b36382cfde4b",
+          "lean_statement": "e5675fb4cf3a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rv-vol3-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:39:03.806Z",
+        "reviewed_sha": "6c67db3ea0d6beb4392fcf5277155c1d2d74570b",
+        "evidence": "md items 1-5 vs brings-is-qou.lean brings_qou_data (general q, q+qinv unit): units from 30, Casimir intertwiner V0->W vanishes (gap qCasimir 1 - 0 = q+qinv), Kummer reading n in {1,2,3,6}, adjunction g=4/chi=-6, RH total ramification 14. Lean is more general (W arbitrary, q not required invertible). Note: md:1 writes q in R with q^{-1}; q in R^x would be cleaner. QOU construction moved to rem:brings-is-qou-passage. Axioms standard."
+      },
+      {
+        "field_hash": {
+          "md": "0ee4c26822a0",
+          "ts": "99065fd32044",
+          "lean": "b36382cfde4b",
+          "lean_statement": "e5675fb4cf3a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-r3-vol3-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T17:00:31.201Z",
+        "reviewed_sha": "b462e9a06c5e30276d7fcb7d3c9f761ff2254280",
+        "evidence": "brings-is-qou.md:1 now q in R^x (needed for q^{-1}); Lean brings-is-qou.lean:471-488 brings_qou_data takes q, qinv free with IsUnit (q+qinv), so it specialises to qinv = q^{-1} and is at least as general; items 1-5 match conjuncts (units; CasimirIntertwiner c1 f r = f(c0 r) at :222-224 matches proof item 2; genus/chi by adjunction formula :335-342; RH ram 14 :345; Kummer reading as hypothesis). Extra Lean conjunct finrank=3 and hypothesis [Nontrivial R] are harmless (narrative items hold trivially over the zero ring). Compiled; #print axioms = propext, Classical.choice, Quot.sound."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -2157,6 +2191,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T23:35:51.361Z",
+  "updated_at": "2026-12-11T17:00:31.201Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

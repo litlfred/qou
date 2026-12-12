@@ -19,7 +19,7 @@ this content.
 
 Ground ring: `R_q = ℤ[q, q⁻¹]` (Laurent polynomials over ℤ).
 
-LaTeX label: `prop:cosimplicial-crossed-groupoid`
+LaTeX label: `conj:cosimplicial-crossed-groupoid`
 
 ## References
 

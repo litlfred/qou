@@ -14,10 +14,10 @@
   "kind": "remark",
   "title": "Scope, structural value, and open ribbon-closure derivation of the chirality factor",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-chirality-from-frobenius-self-pairing",
+    "papers/quantum-observable-universe/blocks/conj-chirality-from-frobenius-self-pairing",
     "papers/quantum-observable-universe/blocks/thm-frobenius-codim-universal"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-chirality-from-frobenius-self-pairing",
+  "interprets": "papers/quantum-observable-universe/blocks/conj-chirality-from-frobenius-self-pairing",
   "tags": [
     "chirality",
     "frobenius",

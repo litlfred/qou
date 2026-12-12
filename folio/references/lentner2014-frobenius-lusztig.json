@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lentner2014-frobenius-lusztig",
+  "type": "article",
+  "title": "A Frobenius homomorphism for Lusztig's quantum groups for arbitrary roots of unity",
+  "author": [
+    {
+      "family": "Lentner",
+      "given": "Simon"
+    }
+  ],
+  "container-title": "arXiv",
+  "issued": {
+    "date-parts": [
+      [
+        2014
+      ]
+    ]
+  },
+  "number": "arXiv:1406.0865",
+  "URL": "https://arxiv.org/abs/1406.0865",
+  "note": "ACCESS: arXiv open page; licence of the arXiv copy not checked (arxiv.org blocked from this container, and the uploaded copy prints no licence). PDF read for this ingest 2026-12-12 from an owner-supplied copy, not placed in library/ or redistributed (light ingest, owner 2026-12-04). UNVERIFIED: journal venue, volume, pages and DOI (authors, title, year and arXiv number are from the PDF itself). Depth: abstract, introduction and contents read (42 pp, v4 of 22 Sep 2019); proofs not read. Verdict: for every root of unity, including 2 or 3 dividing the order, gives a Frobenius homomorphism from Lusztig's divided-power quantum group onto U of a possibly different Lie algebra (even in a symmetric braided category), with finite-dimensional Hopf kernel; uses Nichols algebras. Offers the root-of-unity case split behind the divided-power ring in the Lean divided-powers ratchet. Not used by QOU; nothing wired."
+}

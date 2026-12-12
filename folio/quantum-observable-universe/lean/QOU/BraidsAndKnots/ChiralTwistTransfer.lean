@@ -34,7 +34,9 @@ theorem d_mirror (q : ℝ) : q⁻¹ + q⁻¹⁻¹ = q + q⁻¹ := by rw [inv_inv
 theorem vacuum_odd_pos (q : ℝ) (hq : 1 < q) : 0 < T00 q - T00 q⁻¹ := by
   have hq0 : 0 < q := by linarith
   have hd : 2 < q + q⁻¹ := by
-    have : q + q⁻¹ - 2 = (q - 1) ^ 2 / q := by field_simp; ring
+    have : q + q⁻¹ - 2 = (q - 1) ^ 2 / q := by
+      have e : q * q⁻¹ = 1 := mul_inv_cancel₀ hq0.ne'
+      rw [div_eq_mul_inv]; linear_combination (2 - q) * e
     have : 0 < (q - 1) ^ 2 / q := div_pos (pow_pos (by linarith) 2) hq0
     linarith
   set d := q + q⁻¹ with hdd
@@ -55,7 +57,7 @@ theorem vacuum_odd_pos (q : ℝ) (hq : 1 < q) : 0 < T00 q - T00 q⁻¹ := by
   have key : 1 / (d ^ 2 - 1) * (1 / (d ^ 2 - 1) + q ^ 4 + q ^ 12 * (d ^ 4 - 3 * d ^ 2 + 1) / (d ^ 2 - 1)) -
       1 / (d ^ 2 - 1) * (1 / (d ^ 2 - 1) + q⁻¹ ^ 4 + q⁻¹ ^ 12 * (d ^ 4 - 3 * d ^ 2 + 1) / (d ^ 2 - 1)) =
       ((q ^ 4 - q⁻¹ ^ 4) + (q ^ 12 - q⁻¹ ^ 12) * (d ^ 4 - 3 * d ^ 2 + 1) / (d ^ 2 - 1)) / (d ^ 2 - 1) := by
-    field_simp; ring
+    simp only [div_eq_mul_inv]; ring
   simp only at key ⊢
   rw [key]
   apply div_pos _ hD2

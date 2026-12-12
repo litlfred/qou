@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-operator-selection-lp-degeneracy",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:operator-selection-lp-degeneracy",
+  "kind": "remark",
+  "title": "The operator-selection program: degeneracy, strong duality and complementary slackness",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-operator-selection-lp"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-operator-selection-lp",
+  "cites": [
+    "references/schrijver1986theory"
+  ],
+  "tags": [
+    "linear-programming",
+    "lp-duality",
+    "degeneracy"
+  ],
+  "text": "operator-selection-lp-degeneracy.md",
+  "provenance": "authored"
+}

@@ -41,21 +41,30 @@ section Quotient
 open QOU.Core.HornAlgebraicRepack
 
 /-- **Area × volume in a `ℚ`-algebra.** `∏ (q^j − q'^j) = ((q − q')ᵏ k!) · ∏ (⟨j⟩ / j)`;
-the volume factor is `1` at `δ = 2`. -/
-theorem prod_sub_inv_pow_eq_area_mul_volume {K : Type*} [Field K] [CharZero K]
+the volume factor is `1` at `δ = 2`. Over a commutative `ℚ`-algebra each `j` is a unit and
+`⟨j⟩ / j` is `⟨j⟩ · Ring.inverse j` (`= ⟨j⟩ / j` over a field of characteristic zero). -/
+theorem prod_sub_inv_pow_eq_area_mul_volume {K : Type*} [CommRing K] [Algebra ℚ K]
     (q q' : K) (hq : q * q' = 1) (k : ℕ) :
     ∏ i ∈ range k, (q ^ (i + 1) - q' ^ (i + 1)) =
-      ((q - q') ^ k * (k.factorial : K)) * ∏ i ∈ range k, (qsym q q' i / ((i + 1 : ℕ) : K)) := by
-  rw [QOU.Core.HornAlgebraicRepack.prod_sub_inv_pow_eq q q' hq, prod_div_distrib, ← Nat.cast_prod,
-    prod_range_add_one_eq_factorial]
-  have : (k.factorial : K) ≠ 0 := by exact_mod_cast Nat.factorial_ne_zero k
-  field_simp
+      ((q - q') ^ k * (k.factorial : K)) *
+        ∏ i ∈ range k, (qsym q q' i * Ring.inverse ((i + 1 : ℕ) : K)) := by
+  have hu : ∀ i : ℕ, IsUnit ((i + 1 : ℕ) : K) := fun i => by
+    have h := (isUnit_iff_ne_zero.mpr
+      (Nat.cast_ne_zero.mpr (Nat.succ_ne_zero i) : ((i + 1 : ℕ) : ℚ) ≠ 0)).map (algebraMap ℚ K)
+    simpa using h
+  have h1 : (k.factorial : K) * ∏ i ∈ range k, Ring.inverse ((i + 1 : ℕ) : K) = 1 := by
+    rw [← prod_range_add_one_eq_factorial, Nat.cast_prod, ← prod_mul_distrib]
+    exact prod_eq_one fun i _ => Ring.mul_inverse_cancel _ (hu i)
+  rw [QOU.Core.HornAlgebraicRepack.prod_sub_inv_pow_eq q q' hq, prod_mul_distrib]
+  linear_combination (-(q - q') ^ k * ∏ i ∈ range k, qsym q q' i) * h1
 
-/-- **Slot coefficient = area × volume.** In a field, with `p = q⁻¹`, `h = q − p`:
-`e_n = p^{n²} / (p²;p²)_n = p^{n² − Σ_{j≤n} j} / (hⁿ ∏_{j≤n} ⟨j⟩)`. -/
-theorem slotCoeff_eq_area_volume {K : Type*} [Field K] (q p : K) (hq : q * p = 1) (n : ℕ) :
+/-- **Slot coefficient = area × volume.** In a commutative ring, with `q p = 1`, `h = q − p`:
+`e_n = p^{n²} / (p²;p²)_n = p^{n² − Σ_{j≤n} j} / (hⁿ ∏_{j≤n} ⟨j⟩)`, the division being
+multiplication by `Ring.inverse` (over a field, `/`). -/
+theorem slotCoeff_eq_area_volume {K : Type*} [CommRing K] (q p : K) (hq : q * p = 1) (n : ℕ) :
     QOU.Core.QPochhammerHornSplit.slotCoeff p n =
-      p ^ (n ^ 2) / (p ^ (∑ i ∈ range n, (i + 1)) * ((q - p) ^ n * ∏ i ∈ range n, qsym q p i)) := by
+      p ^ (n ^ 2) * Ring.inverse
+        (p ^ (∑ i ∈ range n, (i + 1)) * ((q - p) ^ n * ∏ i ∈ range n, qsym q p i)) := by
   unfold QOU.Core.QPochhammerHornSplit.slotCoeff
   rw [QOU.Core.HornAlgebraicRepack.qPochSelf_sq_eq q p hq]
 

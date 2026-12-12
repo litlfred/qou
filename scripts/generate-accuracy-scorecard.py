@@ -86,6 +86,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/binding-qhamiltonian-rotational-scale.witness.json", "§3.2a (deuteron on the counit skein, conditional)"),
     ("computations/mtower-diagnostics.witness.json", "§3.2a diagnostic routes (unscored)"),
     ("computations/obs/collision_and_network_predictions_scorecard.witness.json", "§2, §3.7a–c"),
+    ("computations/probes/weinberg-rg-running-and-kaon-pion-channel.witness.json", "§3.7c (sin²θ_W candidate RG periods)"),
     ("computations/probes/high-energy-folding-rebound.witness.json", "§2, §3.7b"),
     ("computations/probes/tetrahedral-3d-electrical-stokes-binding-table-probe.witness.json", "§2, §3.2c, §3.4b, §3.5b, §3.7a, §4, §5.1"),
     ("computations/probes/extensive_term_contact/w6-reading.witness.json", "§3.2c (W6 row, backup)"),
@@ -102,6 +103,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/probes/alpha_seniority_preformation/alpha_seniority_preformation_probe.witness.json", "§3.5a, §4"),
     ("computations/probes/weak-kms-passivity-couplings-and-tau-n-probe.witness.json", "§2, §3.4a"),
     ("computations/probes/neutron-outer-rc-and-ft-ratio-probe.witness.json", "§3.4a (tau_n outer-correction row, conditional)"),
+    ("computations/probes/inner-gamma-w-radiative-box-beta-probe.witness.json", "§3.4a (tau_n inner-box rows, conditional)"),
     ("computations/probes/fcc-gamow-teller-halflife-selection-probe.witness.json", "§3.4a, §4 (superallowed Ft and Lambda_FCC nuclear beta half-life rows, conditional)"),
     ("computations/probes/magnetic_moment_definition/magnetic-moment-definition.witness.json", "§3.4a (mu_p/mu_n row, conditional)"),
     ("computations/probes/watson-cserti-fcc-greens-coulomb-probe.witness.json", "§2, §3.3a, §3.7a, §4"),
@@ -504,7 +506,14 @@ PRODUCTION_NUCLEAR_ARM = (
     "arm_4_combined_ln_shared_hf_pauli_y1",
 )
 _PROD_WITNESS_LINK = f"[witness]({PRODUCTION_NUCLEAR_ARM[0]})"
-_PROD_ROW_LABEL = "**Production arm** (owner ruling 2026-12-10; combined Lipkin–Nogami + shared-$A$-core shape relaxation + Pauli $4N$ blocking, single-Yukawa Coulomb, `0` fit; " + _PROD_WITNESS_LINK + " `arm_4`):"
+# Pairing label (owner card 2026-12-11, "A: relabel arm_4 row honestly (Recommended)"): the arm's
+# pairing gap (3/2) w_tet(q0) / sqrt(A) has a derived shape on one shell (prop:quasi-spin-pairing-gap,
+# Delta = G Omega / 2) but a strength that is not derived (empirical 1/sqrt(A) form, model w_tet scale).
+_PROD_PAIRING_NOTE = (
+    "pairing: shape theorem ([quasi-spin seniority, $\\Delta = G\\Omega/2$](folio/quantum-observable-universe/nuclear-interactions/quasi-spin-pairing-gap.md)); "
+    "strength $G$: a labelled reading, not derived (empirical $1/\\sqrt{A}$ form with the model $w_{\\mathrm{tet}}$ scale)"
+)
+_PROD_ROW_LABEL = "**Production arm** (owner ruling 2026-12-10; combined Lipkin–Nogami + shared-$A$-core shape relaxation + Pauli $4N$ blocking, single-Yukawa Coulomb, `0` fit, selected constants N50–N54 (owner card 2026-12-11); " + _PROD_PAIRING_NOTE + "; " + _PROD_WITNESS_LINK + " `arm_4`):"
 _KEY_AGG = [  # (table, first-cell prefix, label, error column start, status fallback)
     ("Table 3.1b", "**Production arm", f"Nuclear rest masses, 2548 nuclei (median; production arm, {_PROD_WITNESS_LINK})", "Median", "§2d"),
     ("Table 3.2b", "**Production arm", f"Nuclear binding energy, 2548 nuclei (median; production arm, {_PROD_WITNESS_LINK})", "Median", "§2d"),
@@ -2864,6 +2873,10 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     taun_out_s = _m(orc["tau_n_with_outer"]["tau_n_fC_outer_s"])
     taun_out_rel = _m(orc["tau_n_with_outer"]["rel_err_after"])
     taun_out_pull = _m(orc["tau_n_with_outer"]["z_pull_after"])
+    ibx = loaded["computations/probes/inner-gamma-w-radiative-box-beta-probe.witness.json"]["data"]
+    ibx_drv = _m(ibx["inner_gamma_w_radiative_box"]["Delta_R_V_qou_pred"])
+    ibx_sym = ibx["free_neutron_lifetime_matrix"]["sym3_5_over_3_axial_arm"]["outer_plus_inner_delta_rv"]
+    ibx_shg = ibx["free_neutron_lifetime_matrix"]["shared_g_qcg_axial_arm"]["outer_plus_inner_delta_rv"]
     mmw = loaded["computations/probes/magnetic_moment_definition/magnetic-moment-definition.witness.json"]["data"]["mu_ratio"]
     mu_pred = _m(mmw["mu_ratio_pred"])
     mu_exp = _m(mmw["mu_ratio_codata2022"])
@@ -2947,6 +2960,20 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`{_fmt_fixed(taun_out_s, 2)} s` | `{_fmt_fixed(taun_exp_s, 1)} ± {_fmt_fixed(taun_unc_s, 1)} s` | "
             f"`{_fmt_rel_human(taun_out_rel)}` | `{_fmt_ppq(taun_out_rel)}` | `{_fmt_fixed(taun_out_pull, 1, signed=True)}σ` | "
             f"{_st('tau_n_outer')}: outer radiative correction only (`OuterRadiativeDressingClass`, no instance); inner $\\Delta_R^V$ and $\\delta_{{\\mathrm{{RC}}}}^{{\\lambda}}$ not included |"
+        ),
+        (
+            f"| Free-neutron lifetime $\\tau_n^{{f_C,\\mathrm{{out}}}}$ with inner box, $5/3$ axial arm | "
+            f"$\\tau_n^{{f_C,\\mathrm{{out}}}} / (1 + \\Delta_R^V)$, $\\Delta_R^V = {_fmt_fixed(ibx_drv, 6)}$ (Sirlin box on model inputs; $3Y = 6\\bar Q = 1$ is open, $A_g = 0$ is assumed) | "
+            f"`{_fmt_fixed(_m(ibx_sym['tau_n_pred_s']), 2)} s` | `{_fmt_fixed(taun_exp_s, 1)} ± {_fmt_fixed(taun_unc_s, 1)} s` | "
+            f"`{_fmt_rel_human(_m(ibx_sym['rel_err']))}` | `{_fmt_ppq(_m(ibx_sym['rel_err']))}` | `{_fmt_fixed(_m(ibx_sym['pull_exp_sigma']), 1, signed=True)}σ` | "
+            f"{_st('tau_n_inner_sym3')}: inner box added to the outer-corrected lifetime (`InnerGammaWRadiativeBoxAndAtomicShiftClass`, no instance); no arm is selected |"
+        ),
+        (
+            f"| Free-neutron lifetime $\\tau_n^{{f_C,\\mathrm{{out}}}}$ with inner box, shared-$G$ axial arm | "
+            f"$\\tau_n^{{f_C,\\mathrm{{out}}}} / (1 + \\Delta_R^V)$, $\\Delta_R^V = {_fmt_fixed(ibx_drv, 6)}$ (Sirlin box on model inputs; $3Y = 6\\bar Q = 1$ is open, $A_g = 0$ is assumed) | "
+            f"`{_fmt_fixed(_m(ibx_shg['tau_n_pred_s']), 2)} s` | `{_fmt_fixed(taun_exp_s, 1)} ± {_fmt_fixed(taun_unc_s, 1)} s` | "
+            f"`{_fmt_rel_human(_m(ibx_shg['rel_err']))}` | `{_fmt_ppq(_m(ibx_shg['rel_err']))}` | `{_fmt_fixed(_m(ibx_shg['pull_exp_sigma']), 1, signed=True)}σ` | "
+            f"{_st('tau_n_inner_sharedg')}: inner box added to the outer-corrected lifetime (`InnerGammaWRadiativeBoxAndAtomicShiftClass`, no instance); no arm is selected |"
         ),
     ])
     gtw = loaded["computations/probes/fcc-gamow-teller-halflife-selection-probe.witness.json"]["data"]
@@ -3317,7 +3344,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "[`conj:isobaric-qbeta-wigner-tfs`](folio/quantum-observable-universe/nuclear-interactions/isobaric-qbeta-wigner-tfs-conjecture.md)"
     )
     beta_band_rows.append(
-        f"| **Shared-$A$ Hellmann–Feynman Nilsson + Inelastic Cottingham $Q_n(q_0)$ + Virial Wigner $\\mathrm{{SU}}(4)$ + Lipkin–Nogami + Single-Yukawa $F_{{\\mathrm{{Y1}}}}(\\xi)$ + Thomas–Fermi–Scott $\\Delta B_e(Z)$ ($A \\ge 2$, `0` fit)** | `{int(iq_a10['qbeta_total_count'])}` | "
+        f"| **Shared-$A$ Hellmann–Feynman Nilsson + Inelastic Cottingham $Q_n(q_0)$ + Virial $I^2$ / $4T(T+2)$ (Reading) + Lipkin–Nogami + Single-Yukawa $F_{{\\mathrm{{Y1}}}}(\\xi)$ + Thomas–Fermi–Scott $\\Delta B_e(Z)$ ($A \\ge 2$, `0` fit)** | `{int(iq_a10['qbeta_total_count'])}` | "
         f"**`{int(iq_a10['qbeta_exothermic_count'])}/{int(iq_a10['qbeta_total_count'])}`** | `{_fmt_fixed(_m(iq_a10['qbeta_1009_mean_pct']), 1)}%` | "
         f"**`{_fmt_fixed(_m(iq_a10['qbeta_1009_median_pct']), 3)}%`** | `{_fmt_ppq(_m(iq_a10['qbeta_1009_median_pct']) / HUNDRED)}` | "
         f"{iq_cond_link}: [`thm:isobaric-perturbation-wigner-and-atomic-rearrangement`](folio/quantum-observable-universe/nuclear-interactions/isobaric-perturbation-wigner-and-atomic-rearrangement.md) breaks the `10%` composite $Q_{{\\beta^-}}$ ceiling at **`{_fmt_fixed(_m(iq_a10['qbeta_1009_median_pct']), 3)}%` median** (`{_fmt_fixed(_m(iq_a10['qbeta_1009_mean_abs_keV']), 1)} keV` mean / `{_fmt_fixed(_m(iq_a10['qbeta_1009_median_abs_keV']), 1)} keV` med $\\lvert\\Delta Q\\rvert$; odd-$A$ `{_fmt_fixed(_m(iq_a10['qbeta_odd_A_median_pct']), 2)}%`, $\\mathrm{{ee}}\\to\\mathrm{{oo}}$ `{_fmt_fixed(_m(iq_a10['qbeta_ee_to_oo_median_pct']), 2)}%`, $\\mathrm{{oo}}\\to\\mathrm{{ee}}$ **`{_fmt_fixed(_m(iq_a10['qbeta_oo_to_ee_median_pct']), 2)}%`**; **`{_fmt_fixed(_m(iq_a11['qbeta_1009_mean_abs_keV']), 1)} keV` mean $\\lvert\\Delta Q\\rvert$** / `{_fmt_fixed(_m(iq_a11['qbeta_1009_median_pct']), 2)}%` med with cutoff-free $A\\le 16$ topological splice; pure $(N-Z)^2$ no-Wigner control `{_fmt_fixed(_m(iq_a3['qbeta_1009_median_pct']), 2)}%`, `{_fmt_fixed(_m(iq_a3['qbeta_1009_mean_abs_keV']), 1)} keV`), preserving **`{_fmt_fixed(_m(iq_a10['binding_2542_median_pct']), 2)}%`** `2,542`-nuclide binding median, exact `0.0` $Q_\\alpha$ perturbation across `1,051` emitters, and ${{}}^{{208}}\\mathrm{{Pb}}$ $\\alpha$-stability (`{_fmt_fixed(_m(iq_a10['Q_alpha_208Pb_derived_MeV']), 2, signed=True)} MeV`, no arm selected) |"
@@ -3950,6 +3977,22 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     s2w_mz = _m(ewc["sin2_theta_W_MZ_PDG2024"])
     s2w_unc = _m(ewc["sin2_theta_W_MZ_unc"])
     s2w_shift = _m(ewc["rg_running_shift_to_MZ"])
+    # sin²θ_W(M_Z) from 3/8 under one-loop GQW running, one value per candidate
+    # log-period ln(M_U/M_Z)/(2π). None of the four is derived as THE threshold
+    # (owner card 2026-12-10: "Keep open; list 4 candidates, none selected"), so
+    # the row lists all four and selects none.
+    _wrg = loaded["computations/probes/weinberg-rg-running-and-kaon-pion-channel.witness.json"]["data"]
+    _wrg_traj = _wrg["proton_anchor_evaluation"]["georgi_quinn_weinberg_1loop_trajectories_side_by_side"]
+    s2w_candidates = [
+        (lbl, _m(_wrg_traj[key]["baryonic_mp_q0"]["sin2_thetaW_MZ"]))
+        for key, lbl in (
+            ("sweedler_4hop_inv_q2_sub_1_pow4", "Sweedler 4-hop $(q_0^2-1)^{-4}$"),
+            ("bring_bare_genus_g4_ln_8pi", "Bring genus $g = 4$"),
+            ("bring_fibre_dressed_genus_qInt2_sq", "fibre-dressed genus $[2]^2$"),
+            ("bring_quantum_genus_qInt4", "quantum genus $[4]$"),
+        )
+    ]
+    s2w_cand_txt = "; ".join(f"{lbl} `{_fmt_fixed(v, 4)}`" for lbl, v in s2w_candidates)
 
     k3_g_over = next(
         r for r in k4w["slot_and_tower_results"]
@@ -3993,7 +4036,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"$\\sin^2\\theta_W(0) = 3/8 = {_fmt_fixed(s2w_0, 5)}$ on post-$\\tau$ module trace $\\operatorname{{tr}}_R$ | "
             f"$\\sin^2\\theta_W(M_Z)_{{\\overline{{\\mathrm{{MS}}}}}} = {_fmt_fixed(s2w_mz, 5)} ± {_fmt_fixed(s2w_unc, 5)}$ (PDG 2024) | "
             f"Unification boundary `0.375` vs $M_Z$ `0.23122` (RG shift $-{_fmt_fixed(s2w_shift, 5)}$) | "
-            f"{_st('ew_cartan_sin2tw_boundary')} ($\\sin^2\\theta_W(0)=3/8$ boundary), continuous pull {_ag('ew_cartan_sin2tw_boundary', None)}; **Potential Prediction (Open network RG running to $M_Z$)** |"
+            f"{_st('ew_cartan_sin2tw_boundary')} ($\\sin^2\\theta_W(0)=3/8$ boundary), continuous pull {_ag('ew_cartan_sin2tw_boundary', None)}; **Potential Prediction (Open: the threshold $M_R$/$M_U$ is not derived)**. One-loop running from $3/8$ at each candidate period gives $\\sin^2\\theta_W(M_Z)$: {s2w_cand_txt}; `selected = none` |"
         ),
     ]
     jw_p = jlrd["proton_anchor_evaluation"]
@@ -4167,7 +4210,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         ),
         (
             f"| **6. Collisions, Fusion & Networks** | BBN $A=5,8$ gaps, `12` fusion rxns, $d+d$ split, $NN$ rebound/$\\Delta_q^3$ fold/polariz., $\\Gamma({{}}^8\\mathrm{{Be}})$, $[2]_q^{{\\beta_1}}$, $q_N$ | `13` (11 structural, 2 quant.) | "
-            f"`{_fmt_fixed(abs(wf_dd_cont_rel) * HUNDRED, 2)}%` ($d+d$ Watson–FCC; `{_fmt_fixed(abs(dq_dd_rel) * HUNDRED, 1)}%` sphere), `{_fmt_fixed(g8_dex, 2, signed=True)} dex` ($\\Gamma({{}}^8\\mathrm{{Be}})$) | "
+            f"`{_fmt_fixed(abs(wf_dd_cont_rel) * HUNDRED, 2)}%` ($d+d$ Watson–FCC; `{_fmt_fixed(abs(dq_dd_rel) * HUNDRED, 1)}%` sphere), $\\Gamma({{}}^8\\mathrm{{Be}})$ (Conditional, two cells; the radius-by-dimension choice is not derived): `{_fmt_fixed(be8_ws_rel, 2, signed=True)}%` (WS pair, 3D) and `{_fmt_fixed(_m(be8_k4['Gamma_Rmatrix_1D_rel_err_pct']), 2, signed=True)}%` ($K_4$ bond, 1D); the collapsed single-sphere arm (`{_fmt_fixed(g8_dex, 2, signed=True)} dex`) is superseded and kept as history | "
             f"`0` ($A=5,8$ gaps & `2:1` ratio); `9/12` rxn signs | `{_fmt_ppq(wf_dd_cont_rel)}` ($d+d$ Watson–FCC) | "
             f"`0 / 2` quant. (`2/2` BBN gaps & `9/12` signs exact) | `0 / 2` quant. | "
             f"**Exact** $A=5,8$ BBN gaps, `9/12` fusion signs (`0` false pos.), $a_t > 0 > a_s$, ${{}}^1S_0$ flip, $\\Delta_q^3$ na-Stokes fold (`3/2x`–`4/3x`), $\\alpha_E,\\beta_M > 0$, $[2]_{{q_0}}^3 > 8$, $q_N = {_fmt_fixed(qn_dec, 4)}$; cond. $d+d$ Watson–FCC (`{_fmt_fixed(wf_dd_cont_rel * HUNDRED, 2, signed=True)}%`) | "
@@ -4517,6 +4560,14 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"| Free-neutron lifetime $\\tau_n^{{f_C,\\mathrm{{out}}}}$ (s) | ${_fmt_fixed(taun_out_s, 2)}$ | ${_fmt_fixed(taun_exp_s, 1)}${_src('pdg2024')} | "
             f"{_rel(taun_out_rel)}{_sig(taun_out_pull)} | {_made('tau_n_outer')} | {_agree('tau_n_outer', taun_out_pull)} |"
         ),
+        (
+            f"| Free-neutron lifetime $\\tau_n^{{f_C,\\mathrm{{out}}}}$ with inner box, $5/3$ axial arm (s) | ${_fmt_fixed(_m(ibx_sym['tau_n_pred_s']), 2)}$ | ${_fmt_fixed(taun_exp_s, 1)}${_src('pdg2024')} | "
+            f"{_rel(_m(ibx_sym['rel_err']))}{_sig(_m(ibx_sym['pull_exp_sigma']))} | {_made('tau_n_inner_sym3')} | {_agree('tau_n_inner_sym3', _m(ibx_sym['pull_exp_sigma']))} |"
+        ),
+        (
+            f"| Free-neutron lifetime $\\tau_n^{{f_C,\\mathrm{{out}}}}$ with inner box, shared-$G$ axial arm (s) | ${_fmt_fixed(_m(ibx_shg['tau_n_pred_s']), 2)}$ | ${_fmt_fixed(taun_exp_s, 1)}${_src('pdg2024')} | "
+            f"{_rel(_m(ibx_shg['rel_err']))}{_sig(_m(ibx_shg['pull_exp_sigma']))} | {_made('tau_n_inner_sharedg')} | {_agree('tau_n_inner_sharedg', _m(ibx_shg['pull_exp_sigma']))} |"
+        ),
         _obs_row("Neutron mass (MeV)", "m_n_MeV", 4, "m_n", with_pull=False),
         (
             f"| Neutron mass, Borromean diquark–quadrupole split (MeV) | ${_fmt_fixed(bq_mn_pred, 4)}$ | "
@@ -4613,25 +4664,27 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         # (Recommended)", "Add Qα 18.44% column", "Production arm only (Recommended)": "One β⁻ row at
         # 9.63%, with its conditions; legacy arms leave the dashboard"). Every number reads
         # PRODUCTION_NUCLEAR_ARM (#13354 arm_4); the legacy arms stay in the ACCURACY §3 tables.
+        # Owner card 2026-12-11 ("Named choices, no number change"): the arm's typed constants are
+        # registered as named choices N50–N54 and every row says so.
         (
             f"| Binding, all $2{{,}}548$ measured nuclides, production arm | Lipkin--Nogami + shared-$A$-core + Pauli $4N$ | "
             f"AME2020{_src('ame2020')} | median ${_fmt_fixed(_m(prod_arm['binding_2548_median_pct']), 3)}\\%$ (${_fmt_fixed(_m(prod_arm['binding_2548_mean_pct']), 3)}\\%$ mean) | "
-            f"{_ref('conditional', 'conditional')} on [lipkin-nogami-shared-core-qbeta-qalpha](#conj:lipkin-nogami-shared-core-qbeta-qalpha) | {_ref('not compared', 'not-compared')} |"
+            f"{_ref('conditional', 'conditional')} on [lipkin-nogami-shared-core-qbeta-qalpha](#conj:lipkin-nogami-shared-core-qbeta-qalpha), selected constants [N50](#named-choice-n50)–[N54](#named-choice-n54) | {_ref('not compared', 'not-compared')} |"
         ),
         (
             f"| Nuclear rest masses, all $2{{,}}548$ measured nuclides, production arm | $Z m_p + N m_n - B$ | "
             f"AME2020{_src('ame2020')} | median ${_fmt_fixed(_m(prod_arm['rest_mass_2548_median_pct']), 4)}\\%$ (${_fmt_fixed(_m(prod_arm['rest_mass_2548_mean_pct']), 4)}\\%$ mean) | "
-            f"{_ref('conditional', 'conditional')} on [lipkin-nogami-shared-core-qbeta-qalpha](#conj:lipkin-nogami-shared-core-qbeta-qalpha) | {_ref('not compared', 'not-compared')} |"
+            f"{_ref('conditional', 'conditional')} on [lipkin-nogami-shared-core-qbeta-qalpha](#conj:lipkin-nogami-shared-core-qbeta-qalpha), selected constants [N50](#named-choice-n50)–[N54](#named-choice-n54) | {_ref('not compared', 'not-compared')} |"
         ),
         (
             f"| $\\beta^-$ decays of nuclei, production arm | ${int(prod_arm['qbeta_1013_exothermic_count'])}$ of $1{{,}}013$ exothermic | "
             f"$1{{,}}009$ $Q_{{\\beta^-}}${_src('ame2020')} | median ${_fmt_fixed(_m(prod_arm['qbeta_1009_canonical_median_pct']), 2)}\\%$ in $Q$ (${_fmt_fixed(_m(prod_arm['qbeta_1009_canonical_median_abs_keV']), 0)}\\;\\mathrm{{keV}}$ median) | "
-            f"{_ref('conditional', 'conditional')} on [lipkin-nogami-shared-core-qbeta-qalpha](#conj:lipkin-nogami-shared-core-qbeta-qalpha) | {_ref('not compared', 'not-compared')} |"
+            f"{_ref('conditional', 'conditional')} on [lipkin-nogami-shared-core-qbeta-qalpha](#conj:lipkin-nogami-shared-core-qbeta-qalpha), selected constants [N50](#named-choice-n50)–[N54](#named-choice-n54) | {_ref('not compared', 'not-compared')} |"
         ),
         (
             f"| $\\alpha$-decays of $1{{,}}051$ nuclei & $6$-emitter WKB half-lives, production arm | $^{{208}}\\mathrm{{Pb}}$ stable (${_fmt_fixed(_m(prod_arm['Q_alpha_208Pb_neutral_MeV']), 3, signed=True)}\\;\\mathrm{{MeV}}$) | "
             f"AME2020{_src('ame2020')} | median ${_fmt_fixed(_m(prod_arm['qalpha_1051_median_pct']), 2)}\\%$ in $Q_\\alpha$ (${_fmt_fixed(_m(prod_arm['wkb_6_emitter_median_abs_dex']), 3)}\\;\\mathrm{{dex}}$ $6$-emitter WKB) | "
-            f"{_ref('conditional', 'conditional')} on [lipkin-nogami-shared-core-qbeta-qalpha](#conj:lipkin-nogami-shared-core-qbeta-qalpha) | {_ref('not compared', 'not-compared')} |"
+            f"{_ref('conditional', 'conditional')} on [lipkin-nogami-shared-core-qbeta-qalpha](#conj:lipkin-nogami-shared-core-qbeta-qalpha), selected constants [N50](#named-choice-n50)–[N54](#named-choice-n54) | {_ref('not compared', 'not-compared')} |"
         ),
     ]
     dash_replacements: dict[str, str] = {

@@ -168,6 +168,7 @@ theorem ratio_eq (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (i j : Fin 3) :
     ratio q i j = q ^ 2 * braidPart q i j := by
   have hD : qd2 q ^ 3 ≠ 0 := pow_ne_zero 3 (qd2_ne_zero q hq hq2)
   unfold ratio tauP tauN braidPart
+  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv]
   rw [div_div_div_cancel_right₀ hD, div_eq_mul_inv, div_eq_mul_inv, mul_inv, inv_inv]
   ring
 
@@ -177,13 +178,13 @@ def den1 (q : R) : R := (q ^ 4 - q ^ 2 + 1) * (q ^ 8 - 3 * q ^ 6 + 3 * q ^ 4 - 3
 def den2 (q : R) : R := q ^ 6 - 3 * q ^ 4 + 2 * q ^ 2 - 1
 
 theorem diagB_zero' (q : R) (hq : q ≠ 0) : borromeanV3B q 0 0 = den0 q / q ^ 4 := by
-  rw [borromeanV3B_diag_zero q hq, den0]
+  rw [borromeanV3B_diag_zero_field q hq, den0]
 
 theorem diagB_one' (q : R) (hq : q ≠ 0) : borromeanV3B q 1 1 = -den1 q / q ^ 6 := by
-  rw [borromeanV3B_diag_one q hq, den1]; ring
+  rw [borromeanV3B_diag_one_field q hq, den1]; ring
 
 theorem diagB_two' (q : R) (hq : q ≠ 0) : borromeanV3B q 2 2 = -den2 q / q ^ 2 := by
-  rw [borromeanV3B_diag_two q hq, den2]
+  rw [borromeanV3B_diag_two_field q hq, den2]
 
 section closed
 variable (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
@@ -191,45 +192,45 @@ include hq hq2
 
 theorem ratio_00 (h : den0 q ≠ 0) :
     ratio q 0 0 = -q ^ 6 * (q ^ 2 - 2) * (q ^ 4 - q ^ 2 + 1) / den0 q := by
-  rw [ratio_eq q hq hq2, braidPart, borromeanV3A_diag_zero q hq, diagB_zero' q hq]
+  rw [ratio_eq q hq hq2, braidPart, borromeanV3A_diag_zero q hq.isUnit, diagB_zero' q hq]
   field_simp
 
 theorem ratio_01 (h : den1 q ≠ 0) :
     ratio q 0 1 = q ^ 8 * (q ^ 2 - 2) * (q ^ 4 - q ^ 2 + 1) / den1 q := by
-  rw [ratio_eq q hq hq2, braidPart, borromeanV3A_diag_zero q hq, diagB_one' q hq]
+  rw [ratio_eq q hq hq2, braidPart, borromeanV3A_diag_zero q hq.isUnit, diagB_one' q hq]
   field_simp
 
 theorem ratio_02 (h : den2 q ≠ 0) :
     ratio q 0 2 = q ^ 4 * (q ^ 2 - 2) * (q ^ 4 - q ^ 2 + 1) / den2 q := by
-  rw [ratio_eq q hq hq2, braidPart, borromeanV3A_diag_zero q hq, diagB_two' q hq]
+  rw [ratio_eq q hq hq2, braidPart, borromeanV3A_diag_zero q hq.isUnit, diagB_two' q hq]
   field_simp
 
 theorem ratio_10 (h : den0 q ≠ 0) : ratio q 1 0 = q ^ 6 / den0 q := by
-  rw [ratio_eq q hq hq2, braidPart, borromeanV3A_diag_one q hq, diagB_zero' q hq]
+  rw [ratio_eq q hq hq2, braidPart, borromeanV3A_diag_one q hq.isUnit, diagB_zero' q hq]
   field_simp
 
 /-- **The middle (structurally selected) pairing `udu ↔ dud`.** -/
 theorem ratio_11 (h : den1 q ≠ 0) : ratio q 1 1 = -q ^ 8 / den1 q := by
-  rw [ratio_eq q hq hq2, braidPart, borromeanV3A_diag_one q hq, diagB_one' q hq]
+  rw [ratio_eq q hq hq2, braidPart, borromeanV3A_diag_one q hq.isUnit, diagB_one' q hq]
   field_simp
 
 theorem ratio_12 (h : den2 q ≠ 0) : ratio q 1 2 = -q ^ 4 / den2 q := by
-  rw [ratio_eq q hq hq2, braidPart, borromeanV3A_diag_one q hq, diagB_two' q hq]
+  rw [ratio_eq q hq hq2, braidPart, borromeanV3A_diag_one q hq.isUnit, diagB_two' q hq]
   field_simp
 
 theorem ratio_20 (h : den0 q ≠ 0) :
     ratio q 2 0 = (2 * q ^ 2 - 1) * (q ^ 4 - q ^ 2 + 1) / den0 q := by
-  rw [ratio_eq q hq hq2, braidPart, borromeanV3A_diag_two q hq, diagB_zero' q hq]
+  rw [ratio_eq q hq hq2, braidPart, borromeanV3A_diag_two_field q hq, diagB_zero' q hq]
   field_simp
 
 theorem ratio_21 (h : den1 q ≠ 0) :
     ratio q 2 1 = -q ^ 2 * (2 * q ^ 2 - 1) * (q ^ 4 - q ^ 2 + 1) / den1 q := by
-  rw [ratio_eq q hq hq2, braidPart, borromeanV3A_diag_two q hq, diagB_one' q hq]
+  rw [ratio_eq q hq hq2, braidPart, borromeanV3A_diag_two_field q hq, diagB_one' q hq]
   field_simp
 
 theorem ratio_22 (h : den2 q ≠ 0) :
     ratio q 2 2 = -(2 * q ^ 2 - 1) * (q ^ 4 - q ^ 2 + 1) / (q ^ 2 * den2 q) := by
-  rw [ratio_eq q hq hq2, braidPart, borromeanV3A_diag_two q hq, diagB_two' q hq]
+  rw [ratio_eq q hq hq2, braidPart, borromeanV3A_diag_two_field q hq, diagB_two' q hq]
   field_simp
 
 /-- The product over the same-position matching (`duu↔udd`, `udu↔dud`, `uud↔ddu`). Every perfect
