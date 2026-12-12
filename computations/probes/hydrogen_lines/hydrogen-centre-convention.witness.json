@@ -1,0 +1,24 @@
+[
+ {
+  "line": "H-alpha",
+  "unresolved_NIST": "15233.146",
+  "degeneracy_centroid": "15233.197753",
+  "line_weighted_photon": "15233.2017959",
+  "line_weighted_energy": "15233.2017975",
+  "deg_minus_unres_rel": "3.397e-6",
+  "photon_minus_unres_rel": "3.663e-6",
+  "energy_minus_unres_rel": "3.663e-6",
+  "deg_minus_photon_rel": "-2.654e-7"
+ },
+ {
+  "line": "H-beta (n=4 centroid lacks 4f; 2p3/2->4s omitted)",
+  "unresolved_NIST": "20564.746",
+  "degeneracy_centroid": "20564.77881",
+  "line_weighted_photon": "20564.781805",
+  "line_weighted_energy": "20564.7818064",
+  "deg_minus_unres_rel": "1.595e-6",
+  "photon_minus_unres_rel": "1.741e-6",
+  "energy_minus_unres_rel": "1.741e-6",
+  "deg_minus_photon_rel": "-1.456e-7"
+ }
+]
