@@ -124,3 +124,7 @@ All over generic `[CommRing R]`, `autoImplicit false`, lean-direct exit 0 with f
 | 34-35 | SmRowsEulerBridge | (first tranche) row 34 = `euler`, row 35 hbar under `euler` | |
 
 Still labels only: rows 1-27 families, row 29 field content, Z[ker G_SM] for the actual SM gauge group.
+
+## 12. Rank-1 lead (K[2] x y3, Kron star) closes negative on existing theorems
+
+Scope (a). The star formula (`VertexOperatorTowerStar.star_formula`) has conductances `w lambda` with `w lambda * y_mu = y_lambda` (`edge_weight_mul_markov`), so every conductance is a Markov weight, not a free parameter. Under convention D the weight of every shape with three rows is zero (`ocneanuWeight_conventionD_eq_zero_of_three_rows`), so the leaf `(1^3)` has conductance 0 and drops out of the Kron reduction. The Schur complement of the star therefore cannot fix y3; it reproduces route 2 of `2026-12-03-y3-four-routes.md` (`y3 = y111 = 0`, Q_beta = 0 on the isospin-1/2 block). No new compute was needed; no row changes. The only way the star would move y3 is a pivot or conductance not equal to a Markov weight, which is a new input and would need a ruling. Cell K[2] x G4 is now marked tried, negative.
