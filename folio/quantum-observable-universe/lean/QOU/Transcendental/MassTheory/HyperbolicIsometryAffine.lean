@@ -50,6 +50,7 @@ Archimedean (ℝ): `‖·‖`, inner product, ordering `0 < s` — §7c.
 -/
 
 import QOU.Transcendental.MassTheory.HyperbolicMetric
+import QOU.Transcendental.MassTheory.HyperbolicMetric.DHEqZeroHeight
 import Mathlib.Analysis.Calculus.FDeriv.Add
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 

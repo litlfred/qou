@@ -1,4 +1,5 @@
 import QOU.Transcendental.MassTheory.HyperbolicMetric
+import QOU.Transcendental.MassTheory.HyperbolicMetric.DHEqZeroHeight
 
 /-!
 # `HyperbolicMetricSeparation`, step 1 of 10: `speedFn_nonneg`
