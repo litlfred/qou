@@ -117,3 +117,8 @@ these definitions, and stays attached to `InertiaIsEdgeWeight` (Conditional).
 
 ## Ring-first restatement (strangler)
 The four division-law files are restated over a commutative ring with no division: reduced mass is `μ = m₁ m₂ s` with `s (m₁+m₂) = 1`, the defining relation is `μ (m₁+m₂) = m₁ m₂`, the series law is `μ (i₁+i₂) = 1` for inverses `i`, and the noncommutative version is over any `Ring`. `strangler-ratchet-diff.py` reports clean against main. Lean files compile lean-direct, no sorry.
+
+## One-strand comparison: shell inertia vs chain mass (preregistered)
+`probes/reduced_mass/PREREGISTRATION_shell_vs_chain.md`, `shell_vs_chain_probe.py` (mpmath, 50 dps, q0 proton pin, units m_e = 1).
+Shell: m_kin = (q-1)^2 e0 with e0 = 1/(q(q-1)) gives (q-1)/q = 0.0990817. Chain: sqrt(g) = (q-1)/sqrt(q) = 0.1043881.
+Prediction ratio = sqrt(q): PASS to 1e-45. So the two inertias do not agree: they differ by exactly sqrt(q), the same factor as m1 * m*_chain = sqrt(q). They would agree if the energy unit were e0 sqrt(q) rather than m_e/(q(q-1)). A relation, not a derivation; the equivalence with the holonomy mass stays Conditional.
