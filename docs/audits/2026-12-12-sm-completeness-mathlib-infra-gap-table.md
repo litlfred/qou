@@ -1,0 +1,39 @@
+# Mathlib infrastructure for a Standard-Model operator-completeness count: gap table (2026-12-12)
+
+Owner ask (2026-12-12): "add in needed mathlib infra for SM completeness." Context: the SM-36
+completeness thread (PR 13829) found no completeness theorem for the 36 operators. The shape of a
+real argument is a Hilbert-series count of gauge-invariant operators by dimension, compared with the
+catalogue. Scope here is Tier A (`QOU/MathlibExt`, zero `QOU.*` imports), Conditional only.
+
+## Literature first
+Molien (1897) series for finite groups; Weyl integration formula for compact connected Lie groups;
+Stanley, *Invariants of finite groups and their applications to combinatorics* (1979); Henning, Lu,
+Melia, Murayama, arXiv:1512.03433 (Hilbert series and operator bases; one generation d=2:1, d=4:7,
+d=5:2, d=6:45 without derivatives). The Hilbert-series method is therefore known external
+mathematics; the QOU contribution would be the comparison with the catalogue, not the count.
+
+## Gap table (Mathlib checked in the restored tree, toolchain v4.24.0)
+
+| Piece | Status | Where |
+|---|---|---|
+| Averaging projector onto invariants of a finite group, `IsProj` | exists | `Representation.averageMap`, `isProj_averageMap` |
+| Ungraded Molien core: dim of invariants = average character | exists | `FDRep.average_char_eq_finrank_invariants` |
+| Characters, tensor and dual characters, orthogonality | exists | `RepresentationTheory/Character.lean` |
+| Weighted-graded polynomial ring, weight pieces = supported finsupps | exists | `MvPolynomial.weightedHomogeneousSubmodule`, `..._eq_finsupp_supported` |
+| Rank of a weight piece = number of monomials of that weight | **built** | `finrank_weightedHomogeneousSubmodule_eq_ncard` |
+| Finiteness of the fibre for positive degrees (torus charges in any additive monoid) | **built** | `finite_fiber_of_pos_degree` |
+| Conditional class "catalogue = invariant basis" and its rank consequence | **built** | `CatalogueIsInvariantBasis` (completeness is a hypothesis) |
+| Toy check: neutral degree-2 monomial count for charges +1, -1 | **built** | `toy_neutral_degree_two` |
+| Graded character of `Sym^n` and the Molien series, diagonal elements | **built** | `MolienDiagonal.trace_diagAction_piece`, `sum_antidiag_eq_coeff_prod` (generic over a commutative ring) |
+| Molien series for non-diagonal group elements; `Sym^n` as an `FDRep` | missing | needs eigenvalue extraction or a splitting field |
+| Hilbert series as a `PowerSeries` equal to a product of `1/(1-t^d)` | **built** | `HilbertSeries.ncard_weight_eq_coeff_prod` (monomial count = coefficient of the product of geometric series, positive degrees) |
+| Weyl integration for SU(2), then SU(3) | **SU(2) built, SU(3) next** | no analytic integration: the Haar functional on class functions is stated algebraically as a constant term of `f·Δ` on Laurent polynomials over any commutative ring. Files: `WeylSU2.lean` (characters, telescoping, orthonormality `haar_chi_mul_chi`, built); SU(3) after it. Mathlib has no compact-Lie-group Haar integration of class functions. |
+| Gauge-invariant ring of SU(3)xSU(2)xU(1) (non-abelian part) | missing | would follow from the two rows above; torus part is covered by the weight-zero count |
+| Operators with derivatives (Lorentz and equations-of-motion quotient) | missing | outside this pass |
+
+What the built part gives: the abelian (torus, maximal-torus) slice of the count. The U(1)_Y neutral
+monomials of a field-content family have an exact rank theorem. The non-abelian projection (Weyl
+group averaging) is the open piece.
+
+Nothing here is Derived: no statement says the 36 operators are complete; the class carries that as
+a hypothesis.
