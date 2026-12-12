@@ -8,7 +8,7 @@ priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-26T23:21:11Z
-updated_at: 2026-10-10T10:40:00Z
+updated_at: 2026-12-12T19:10:00Z
 parent: qou-avtq
 ---
 
@@ -654,3 +654,7 @@ Checked against qou `main` at `77695711d2`. Probes were re-run only where cheap 
 **Open code step (needs owner OK):** make the extractor refuse D-frame input and compute its comparison column instead of printing literals.
 
 Checked read-only against qou `main` at `aa914b606a`, mpmath 1.3.0. Full write-up: `qou-review/avtq-reopened-beans-2026-10-10.md` (project files). Status unchanged.
+
+## 2026-12-12 — the −1.2229 sentences dropped from the paper (owner decision card 2026-12-12 (thread "Resolve reopened AVTQ beans"): "Retire to fsh-guts")
+
+`q-beta-categorical-precision-ladder-context.md` no longer says "the SDP extraction gives c_5 = −1.2229" or that c_5 is "2.4 % from the SDP extraction". That figure was a hard-coded string, never computed (2026-10-10 entries above). The extractor has refused to run since #7574. Branch `claude/project-thread-97ddf2`, issue litlfred/qou#13899. `conj-qbeta-c-k-closed-forms-derivation.md` already lists −1.2229 as "recorded, not verified".

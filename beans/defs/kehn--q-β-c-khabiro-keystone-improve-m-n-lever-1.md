@@ -2,14 +2,14 @@
 # kehn
 $schema: bean/1.0.0
 title: Q_β c_k/Habiro keystone — improve m_n (lever 1)
-status: todo
+status: scrapped
 type: feature
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-06-24T03:18:40Z
-updated_at: 2026-11-27T14:18:13Z
+updated_at: 2026-12-12T19:10:00Z
 parent: qou-avtq
 blocked_by:
     - qou-cds1
@@ -82,3 +82,7 @@ The headline `m_n: −1759 → +1.04 ppb` (via `m_p_substrate_identity_50dps.py`
 The 1.04 ppb and 139–164× figures are from the **retired z = 1 base, convention C**. The `m-p-substrate-identity-50dps` witness fails at 501 ppb, and the dashboard gives m_n at 1.389e5 ppb with no ladder on the ruled base. These figures should be read as superseded (see `qou-khue`). Whether to rescope this bean or fold it into `qou-iagg`/`qou-cds1` is the owner's call.
 
 Checked read-only against qou `main` at `aa914b606a`, mpmath 1.3.0. Full write-up: `qou-review/avtq-reopened-beans-2026-10-10.md` (project files). Status unchanged.
+
+## 2026-12-12 — folded into `qou-iagg` (owner decision card 2026-12-12 (thread "Resolve reopened AVTQ beans"): "Retire to fsh-guts")
+
+The owner's choice on the card includes "kehn folds into iagg". This bean's figures were already marked superseded (2026-10-10 entries above): 1.04 ppb and 139–164× come from the retired z = 1 base under convention C. What survives is the lever itself, re-scoring m_n once a ladder exists on an admissible base, and `qou-iagg` already owns that. Status `todo` → `scrapped` (folded, not done). Issue litlfred/qou#13899.

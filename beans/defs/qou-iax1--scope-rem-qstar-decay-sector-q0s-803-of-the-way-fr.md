@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-23T16:55:28Z
-updated_at: 2026-10-10T10:40:00Z
+updated_at: 2026-12-12T19:10:00Z
 parent: qou-avtq
 ---
 
@@ -94,3 +94,7 @@ Re-run gives q* = 1.109978593031523 at 79.744 %. `rem-qstar-decay-sector-q0.md` 
 **Open steps:** fix the block values; refresh the muon literal (code, needs owner OK).
 
 Checked read-only against qou `main` at `aa914b606a`, mpmath 1.3.0. Full write-up: `qou-review/avtq-reopened-beans-2026-10-10.md` (project files). Status unchanged.
+
+## 2026-12-12 — `rem:qstar-decay-sector-q0` retired to fsh-guts (owner decision card 2026-12-12 (thread "Resolve reopened AVTQ beans"): "Retire to fsh-guts")
+
+The block contradicted itself. Paragraph 1 stated q* ≈ 1.10997859303 at 80.3 %, while paragraph 4 withdrew those figures and said that on CODATA 2022 the root is not between the anchors. Its z-table was convention C / CODATA 2018. The block moved to `fsh-guts/retired-blocks/mass-theory` (branch `claude/project-thread-97ddf2`, issue litlfred/qou#13899, audit event `ae-2026-12-12-001`). The ladder-amplification probe's CODATA-2022 refresh landed in #7574. Nothing is left for this bean.
