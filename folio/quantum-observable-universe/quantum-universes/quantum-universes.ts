@@ -71,6 +71,7 @@ export default chapter({
         "quantum-universe-intro",
         "frobenius-hopf-substrate",
         "quantum-universe",
+        "qu-axioms-as-diagrams",
         "trace-prefix-causal-site",
         "trace-prefix-causal-site-proof",
         "trace-monoid-braid-words",
