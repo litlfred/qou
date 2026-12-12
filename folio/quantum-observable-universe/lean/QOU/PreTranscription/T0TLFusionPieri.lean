@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Algebra.Module.LinearMap.Defs
 import Mathlib.Tactic.Abel
+import Mathlib.Tactic.Module
 
 /-!
 # Pieri step for the Jones–Wenzl tower (register row N46, Conditional)
@@ -52,5 +53,23 @@ theorem trace_pieri {M : Type*} [AddCommGroup M] [Module K M] (τ : A →ₗ[K] 
   rw [← h]; abel
 
 end Pieri
+
+section CupCap
+variable {K A : Type*} [CommRing K] [Ring A] [Algebra K A]
+/-- Hecke relation `σ² = (q - q⁻¹)σ + 1` with `q·q⁻¹ = 1` gives `e² = [2] e` for `e = q - σ`. -/
+theorem hecke_cupcap_sq (q qi : K) (σ : A) (hq : q * qi = 1)
+    (hσ : σ * σ = (q - qi) • σ + 1) :
+    (q • (1 : A) - σ) * (q • (1 : A) - σ) = (q + qi) • (q • (1 : A) - σ) := by
+  have h1 : (q • (1:A)) * (q • (1:A)) = (q*q) • (1:A) := by
+    rw [smul_mul_smul_comm, one_mul]
+  have h2 : (q • (1:A)) * σ = q • σ := by rw [smul_mul_assoc, one_mul]
+  have h3 : σ * (q • (1:A)) = q • σ := by rw [mul_smul_comm, mul_one]
+  have hqq : qi * q = 1 := by rw [mul_comm]; exact hq
+  rw [mul_sub, sub_mul, sub_mul, h1, h2, h3, hσ]
+  have h5 : (q + qi) • (q • (1:A) - σ) = (q*q + qi*q) • (1:A) - (q+qi) • σ := by
+    rw [smul_sub, smul_smul, add_mul, add_smul]
+  rw [h5, hqq]
+  module
+end CupCap
 
 end QOU.PreTranscription
