@@ -49,3 +49,5 @@ nuclides in the same column (4He is not changed by any rule: its chain has < 4 m
 mean square error in MeV^2, by band. Prediction: Tz is unchanged by an alpha step (N-Z fixed) and T(T+1) changes only through the
 fitted chain constants, so R3 moves the median Q_alpha error by under 10 % relative; any larger move is reported as a surprise.
 ACCURACY.md: the 129.5 % there is the PR 12144 witness median; a refresh of that row is the owner's/ACCURACY thread's call, not done here.
+
+Amendment 2 deviation (found at run time, recorded): the production mass table has no A = 4 row, so 4He enters both the model and the AME Q with its AME binding; the Q error is then the error of B(A-4,Z-2) - B(A,Z) only.
