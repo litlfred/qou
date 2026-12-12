@@ -1,6 +1,6 @@
 # H2 bond length and force constant: classical baseline (preregistration, 2026-12-12, issue 13793)
 
-Written before `computations/probes/h2_bohr_ring_baseline_probe.py` was run (the numbers were seen once in a scratch float64 run, so the prediction below is stated as an expectation of the order of magnitude only).
+Written before `fsh-guts/retired-probes/diatomic/computations/probes/h2_bohr_ring_baseline_probe.py (retired 2026-12-12, branch cat/cat-harness/fsh-guts)` was run (the numbers were seen once in a scratch float64 run, so the prediction below is stated as an expectation of the order of magnitude only).
 
 ## Dimensional frame (units tracked)
 CAL-1 m_e and the conventions hbar, c fix mass and the action and speed scales; alpha (derived in the corpus) gives
