@@ -17,3 +17,10 @@ Haar invariance order by order, measurability (c₁=c₂=0) and the volume const
 
 ## Options and recommendation (judgement)
 1. Lean `qint` product evenness for SU(3) (small, ring-first, closes the P2 proof gap). 2. Probe SU(4) and a general-n GT census. 3. Test Haar invariance jet by jet via the SU(2) Cartan reduction. Recommendation: 1 then 3; default if nothing is said: the beans stay open with this census attached.
+
+## Verification actually run, and what could not be
+- Probe re-run: `python3 -I computations/probes/qpw_haar/qpw_haar.py` exits 0, ALL PASS. A grep for `float(`, numpy and mpmath in it is empty (`math.factorial` only, integer).
+- `scripts/precision-gates.sh --changed`: skipped, `origin/main` unresolved in this container (fetch exceeds the timeout), so it examined nothing. Not a pass.
+- `scripts/kg-update-check.sh --check`: FAIL exit 3, platform clone absent (`bash .github/mount-from-lock.sh && bun install` needed). This PR adds no content block, so no `.jsonld` node is affected, but the check was not run to green.
+- Lean lemma for SU(3) evenness: not written, no Lean toolchain in this container; an unchecked Lean file would be worse than none.
+- Beans qou-gq26, qou-kdh5, qou-9obv: mount unavailable; PR link to be appended: https://github.com/litlfred/qou/pull/13901
