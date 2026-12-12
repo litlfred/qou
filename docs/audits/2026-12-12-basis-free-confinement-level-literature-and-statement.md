@@ -182,3 +182,23 @@ of basis-freedom:
 
 Any module that must say `Module.End` or `Matrix` belongs in an existing tracked T3/T4 home or
 needs a `Strangler-admit:` line in the PR body.
+
+## 10. Electrical-network test of the dual-cone ILP (from the SM-36 thread, PR 13817)
+
+Checked by that thread against its three probes, not against the dual-cone ILP itself. Scope (a).
+
+| Network | Fits the cone shape (Laplacian `Σ c_e (e_i−e_j)(e_i−e_j)ᵀ`, `c_e ≥ 0`)? | Integer lattice points? |
+|---|---|---|
+| FCC unit-conductance | yes | yes (`c_e` integer) |
+| Bratteli tower | yes | no: conductances are real Markov ratios |
+| Tait, unit-conductance arm | yes | yes |
+| Tait, Goeritz-signed arm | **no**: negative `c_e`, indefinite Laplacian | — |
+
+* Y–Δ, `c_ab = c_a c_b/(c_a+c_b+c_c)`, preserves the cone but **not** integer lattice points; neither does
+  Kron reduction. So "integer conductances as lattice points" needs divided-power or
+  cleared-denominator conductances. This matches the corpus rule "Lean is ring-first, with divided
+  powers, no fractions" and is a constraint on the candidate, not a refutation.
+* The network's terminal condition shorts a whole slot. That is a different constraint from the
+  per-pair dual cone, so the candidate must keep the two apart.
+* Consequence for §4: the ILP count `N_ℓ` is a lattice-point count only in the integer-conductance
+  fragment (FCC, Tait unit arm). For the Bratteli tower it is a polytope volume, not a count.
