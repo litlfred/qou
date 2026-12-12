@@ -3550,6 +3550,8 @@ import QOU.MassTheory.MuonQuantumVolume
 import QOU.MassTheory.BraidedChargeInsertion
 import QOU.MassTheory.AssociatorChargeReflection
 import QOU.MassTheory.BridgeAClusterFactorization
+import QOU.MassTheory.BridgeAAssembly
+import QOU.MassTheory.BridgeAAssemblyModel
 import QOU.StandardModel.Particles.DictionaryChecks
 import QOU.Nuclear.OneDensityOneLength
 import QOU.Nuclear.BulkEdgeShare
