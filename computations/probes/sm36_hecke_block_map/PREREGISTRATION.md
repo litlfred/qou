@@ -19,3 +19,6 @@ Inference rule under test (T1): an operator is "excluded" if every colour single
 - P3. Neither map selects the catalogue (one d=6 class). No tuning; no third map is added after seeing results.
 Method: adapt `sm36_completeness/molien_nod.py` with extra gradings n3+n3b and n3-n3b; exact integer counts.
 Pass criterion: P1, P2 hold exactly. Report negatives.
+
+## Result (appended after the run; predictions above unedited)
+Output `hecke_block_map.out.txt`. P1 holds: M1 excludes 4 of the 7 no-derivative d<=4 terms, the four quark Yukawa terms, which are rows of the catalogue's own flat slice. P2 holds: M2 excludes 8 of the 45 d=6 no-derivative operators, exactly the baryon-violating (3,0) and (0,3) ones, so 76 of 84 remain with the derivative classes. M1 excludes 39 of 45 at 2d=12 (every operator with a coloured field), leaving H^6 (1), lepton psi^2H^3 (2) and lepton psi^4 (3). P3 holds: neither map selects the catalogue's single d=6 class.
