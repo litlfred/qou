@@ -1,0 +1,121 @@
+# SM-36 operator audit against open gaps, compute and Lean
+
+**Date:** 2026-12-12. Scope (a). Nothing wired, nothing Derived, no scorecard change, no Lean added. No measured value enters any identity. Raw inventories (per-row, with file:line): `docs/audits/2026-12-12-sm36-inventories/lean-inventory.md` and `compute-inventory.md`, read at qou HEAD 6e215011a. No Lean build and no probe other than the one named below was run.
+Literature: nothing external was consulted; this is an inventory of the corpus (corpus-grep path 1, 2, 3 and the thread notes), so read it as a map and not as a literature claim.
+
+## 1. What the 36 are
+
+Enumeration: `QOU/StandardModel/StandardModelCompletenessAndObstructions.lean` (`QouOperatorClass` :124, `operatorMultiIndex` :1026, injective :1121). Ten operator families:
+
+| Family (multi-index) | Rows | Physical reading |
+|---|---|---|
+| YM | 1-4 | gauge kinetic terms and theta |
+| psi[p,r] | 5-10 | chiral fermion kinetic |
+| J[k;p,r] | 11-20 | gauge currents |
+| H[(3);d] | 21-23 | Higgs kinetic, mass, quartic |
+| Y[pR,rR] | 24-27 | Yukawas and the nu_R seesaw pair |
+| H[(2,1);0/mix] | 28-29 | second doublet, equipartition portal |
+| K[2;..] | 30-31 | arity-2 Kron-Schur (Weinberg d=5, Pati-Salam d=6) |
+| K[3;A3] | 32 | Moebius/Milnor 3-body cumulant, Miyazawa |
+| D[2,+;A3] | 33 | simplicial Regge deficit, cell entropy |
+| D[1,+;h_q] | 34 | Euler derivation q d/dq, quantum-pressure gradient |
+| D[1,-;hbar_q] | 35 | Reeb KMS dissipation |
+| Z[ker G_SM] | 36 | neutral kernel, non-Markov centre |
+
+## 2. Headline findings (what the table actually is)
+
+1. **The table is a labelling, not an operator algebra.** In Lean, rows 1-27 are constructors plus counting (27/25/8 filters, a decidable singlet classification, anomaly sums by `decide`). Rows 28-35 carry a few cleared ring identities. No row is an operator definition acting on anything, with one exception below. Code `sorry` and `axiom` count under the paper tree is 0 (comment-stripped, with a positive control); open content lives in 25 `@conjecture` files and zero-instance `class ... : Prop` carriers.
+2. **The one real operator is `euler` (q d/dq on R[T;T^-1])**, `TransferChannelAndQuantumPressureCalculus.lean:181`, with Leibniz and the quantum-pressure identities. The Completeness file does not import it, so row 34's theorem restates `q*1 - qInv*(-1) = q+qInv` as a bare ring identity.
+3. **Kron/Schur and vertex-operator infrastructure is real and disconnected.** `MathlibExt/Electrical/Kron*.lean`, `MarkovKron*.lean`, `VertexOperator*.lean` are used by the mass-tower Kenyon-chain files and the vertex-operator audit (2026-12-10), but no SM row imports them. Rust `aether.rs` does only the abelian Kron shadow; non-commuting block Schur is pending (PR 13145 per its header).
+4. **Compute: one witness reads rows 28-36 as a catalogue** (`standard_model/sm-completeness-and-obstructions.witness.json`, current, 16/16 assertions, fitted parameters 0), and exactly one scorecard row (ACCURACY.md line 959, Conditional) reads it. The Sweedler scales M_H2, M_R, M_4C are re-derived independently in four other probes with no cross-import (consistency by construction, not enforced).
+5. **The production binding arm uses none of rows 30-35** (Lipkin-Nogami with Pauli blocking, 0.556 % median on 2548 nuclides). Row 34 in binding is a recorded negative (mass-chart binding 368x short for 2H, 1358x for 4He). Row 29 is the only beyond-SM row that reaches a scorecard number (m_mu Type-B counterterm, Conditional).
+6. **No compute of their own:** rows 5-20 (counts only), 33 (two closed-form numbers, no consumer), 35 (four constants, none quoted), 36 (counts, ker and centre never evaluated).
+7. Flags: (a) the Lean cleared beta slopes (40, 220, 330; 126, -90, -210) are SM-literature constants embedded as ring literals in defs (C:363-366); not measured inputs of this repo, but external data inside a definition. (b) The W36 witness records compute/output dps 70/60 in `precisionMetadata` and 95/85 in `parameters`; ACCURACY provenance hash 3189d4c85e9b differs from the witness `scriptHash` b5f22c052faf. Both unresolved, not verified here.
+
+## 3. Per-row table (Lean and compute)
+
+| Rows | Lean: operator def? | Lean: used by | Compute that exercises it | Reaches scorecard |
+|---|---|---|---|---|
+| 1-4 YM | label | enumeration theorems | alpha_s, sin2 theta_W, theta-bar probes | ACCURACY 3.3a (Cond.) |
+| 5-20 psi, J | label, integer tables | enumeration, anomaly `decide` | counts only | no |
+| 21-23 H(3) | label | enumeration | Higgs quartic Plancherel RG probe | 3.1a (Cond.) |
+| 24-27 Y | label | enumeration | heavy-quark RG, CKM, seesaw-PMNS probes | 3.1a, 3.4a (Cond./Sel.) |
+| 28 | label + cleared slope arithmetic | C:375 | W36; coupled 3-stage RG probe | line 959 |
+| 29 | label + residual linear form | C:395 | W36; `muon_type_b_discharge_verify` | m_mu_type_b (Cond., -1.025 ppb) |
+| 30-31 | label + `(u^7)^2=u^14`, `-1+0+0+1=0` by decide; Sweedler mean only a sqrt-uniqueness lemma (T:164) | C:421, C:433 | W36 symbolic Kron checks; 4 RG probes | line 959 |
+| 32 | `mobiusThreeBodyCumulant` is an 8-variable formula (C:441), not a subset-function cumulant | C:459 | many binding probes (Brunnian, Milnor, Moebius); Miyazawa mu_p/mu_n -1.93 %/-2.26 % | mu rows; binding diagnostics |
+| 33 | cleared numerators (q-1)^2, (2q-1)^2 | C:484, C:585 | W36 only (S_cell 0.008844, d_H 1.0883) | line 959 |
+| 34 | **`euler` exists (T:181), not wired to C** | T only | ring_binding, energy_scale_bridge, gg_binding_mass_chart (negative) | none (JWST kappa independent) |
+| 35 | none (related defs `kmsDensity`, `kmsEnergy` unconnected) | C:511, C:628 | W36 constants; weak-KMS passivity probe | none |
+| 36 | label + zero-instance carrier whose only field is a Nat equation (C:718) | C:749, C:832 | counts only | line 959 (no error) |
+
+## 4. Gap list (G1-G16)
+
+Source: ACCURACY.md 5.1 (P1-P8), the project-memory blocker list, thread notes. Counts: ACCURACY section 3 has 179 status rows (Conditional 143, Derived 13, Selected 13, Unclassified 7, Calibration 3).
+
+G1 n-p strong unit x2 · G2 G5 isospin state / exchange sign · G3 Coulomb shape A>=5 · G4 y3 for the Q_beta epsilon · G5 pairing · G6 shell closures N=50, 82, 126 · G7 strange breaking m_s/m-hat, kaon mu_s/mu_d · G8 g_A, V_ud, tau_n · G9 E0 scale (choice U-1) · G10 deuteron on the ruled trace (-99.7 %) · G11 hydrogen, Lamb shift · G12 diatomic · G13 edge-share exponent and one-cell jump · G14 symmetry energy (half missing) · G15 muon-proton residual (m_mu +9.70 sigma, pin on hold) · G16 extensive strong deficit (bean qou-brng, P1).
+
+## 5. Matrix: operator family x gap
+
+Codes: **N(pr)** tried, negative, per project thread notes (PR numbers from those notes; I did not re-open each PR). **P** plausible and untried by my corpus check. **w** weak (no mechanism I can state). **.** no relation seen. A "P" is a lead, not a result.
+
+| Family | G1 | G2 | G3 | G4 | G5 | G6 | G7 | G8 | G9 | G10 | G11 | G12 | G13 | G14 | G15 | G16 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| YM, psi, J (1-20) | . | . | . | . | . | . | . | . | . | . | . | . | . | . | . | . |
+| H(3) (21-23) | . | . | . | . | . | . | w | w | . | . | . | . | . | . | . | . |
+| Y (24-27) | . | . | . | . | . | . | P | . | . | . | . | . | . | . | N(12550 doublet rank) | . |
+| H(2,1) (28-29) | w | w | . | . | . | . | w | . | . | . | . | . | . | . | N(counterterm, Cond.) | . |
+| K[2] Kron-Schur (30-31) | P | . | w | **P** | P | . | . | w | . | . | P(loop = Schur complement) | N(circuit notes) | N(Y-Delta, 11113, yd notes) | . | . | w |
+| K[3] cumulant (32) | w | w | . | . | w | . | . | N(shared-G ledger 11875) | . | . | . | . | . | N(b3<0, Ursell) | . | N(b3 sign, qou-brng) |
+| D[2,+] Regge (33) | . | . | w | . | . | . | . | . | . | w | . | . | N(11087, 11133 cell deficit) | . | . | w |
+| **D[1,+] Euler (34)** | w | . | N(11303 stability) | . | . | . | . | . | N(heat 11039) | N(binding negative) | . | . | **N(this audit, elasticity)** | . | . | N(binding negative) |
+| D[1,-] Reeb KMS (35) | . | . | . | w | . | . | . | N(12546, 12419, KMS passivity) | . | . | . | . | N(12539, 12494) | . | . | . |
+| Z[ker G_SM] (36) | . | w | . | . | w | . | . | . | . | w | . | . | . | . | . | . |
+
+Reading the matrix: rows 1-27 are inert against every gap, as expected for labels of the flat SM. The live structure is in K[2], D[1,+], D[1,-], and in Lean-wiring gaps. Most cells in D and K[3] are already tried and negative; the untried cells that carry a stateable mechanism are the K[2] column (G1, G4, G5, G11).
+
+## 6. Untried cells ranked
+
+Scoring: plausibility (a mechanism I can state in one line) over cost; free choices counted; selection hazard marked.
+
+| Rank | Cell | Mechanism | Cost | Free choices | Selection hazard | Notes |
+|---|---|---|---|---|---|---|
+| 1 | K[2] x G4 (y3 for Q_beta epsilon) | Join conjecture `conj:vertex-operator-tower-graph` (bean qou-vtg1): E_n(e_mu alpha^-1) is the Kron reduction of the Bratteli star with conductances y_lambda/y_mu. A positive Markov trace needs y3; the Schur complement of the star at the third level would fix the weight ratio instead of leaving y3 free. | Medium; needs PR 13145 (block Schur) and the Lean star file | 0 if the star is the ruled one; 1 if pivot order is chosen | Low, since the target (positive weights) is a constraint, not a measured value | Prior notes: positive Markov traces give tau(J)=1 or <= y_D, symmetric point gives epsilon = 0; none used the Kron star. |
+| 2 | K[2] x G11 (Lamb shift) | Loop as Schur complement of the interaction tower: the self-energy is the eliminated port. | Medium; belongs to the Lamb thread | per its thread | n/a | Already the owner's stated direction; listed for completeness. |
+| 3 | K[2] x G5 (pairing) | Schur complement of the pair-bond port onto the shared (A-4) core gives a pair conductance with a quantum-dimension ratio. Pairing scale already carries a Reading dim_q(27)=29.43, shape unexplained. | Medium | 1 (which ports are eliminated) | Medium: scale was identified by a near-match | Check against the existing dim_q(27) Reading before trusting any new number. |
+| 4 | K[2] x G1 (n-p strong unit x2) | Eliminating the exchange strand from the n-p 2-port may produce a factor 2 as a series/parallel Schur ratio. | Low-medium | 1 | Medium: target is known (x2) | A factor of 2 is cheap to hit by accident; require an exact symbolic derivation before any number. |
+| 5 | Lean wiring, rows 34-35 | Add `euler R (hL R) = dL R` bridge (T:237 likely supplies it) and express row 35 on `hbarL`. Makes two rows genuine operators. | Low | 0 | none | Statement below. Does not close any physics gap. |
+| 6 | Z[ker G_SM] x G10/G5 | Neutral, zero-net-writhe knot sector as extra states in the deuteron or pairing sector. | High; Z is undefined in Lean | unknown | High | Define first; no test possible now. |
+| 7 | D[2,+] x G16 | Regge-deficit weight as the extensive strong-term coefficient. | Medium | at least 1 | **High**: P1 needs a x1.29 factor and S_cell, d_H, (2q-1) give many numbers near 1.29 only by choice | Not run. Would need a preregistration with a fixed family of candidates and a null count; I recommend not doing it unless the mechanism is stated first. |
+
+## 7. Test run now: Euler elasticity on named exponents (cell D[1,+] x G13/G8)
+
+Preregistration (committed with this audit, written before the run): `computations/probes/sm36_operator_audit/PREREGISTRATION.md`; probe `elasticity_probe.py`; output `probe.out.txt`. mpmath at 50 dps, proton-pinned q0, no float arithmetic.
+
+Question: is a named exponent (edge-share x(q0)=1.414877, the one-sided vertex exponent 2) the elasticity q f'/f of one of 12 natural base functions at q0?
+
+Result: **negative, scope (a).** 12 candidates, 2 targets, null expectation about 0.04 hits. One hit, and it is a tautology: f=(1+o)/(1-o) equals q^2, so its elasticity is exactly 2 for every q, which says only that q^2 has exponent 2. The edge-share exponent is not an elasticity of any candidate. One side observation, not a result: the elasticity of z_D=q^3/(q^2+1) is (q^2+3)/(q^2+1), equal to 2 at q=1 and 1.896 at q0, so "exponent 2" is the classical-limit elasticity of z_D and fails by 5.2 % at q0. That is no derivation of the exponent; it shows only that an elasticity reading of 2 would be a q=1 statement.
+
+Counts: free choices 0 beyond the fixed candidate list (12) and tolerance (1e-3, fixed before the run). Selection hazard: the candidate list is mine. Empirical input: none.
+
+## 8. Lean statements to add (not compiled here)
+
+```lean
+-- proposed, uncompiled: wire row 34 to the real operator (T = TransferChannelAndQuantumPressureCalculus)
+theorem row34_euler_is_pressure_derivation (R) [CommRing R] :
+    euler R (hL R) = dL R   -- check against T:237 before committing
+```
+This is a bridge, not a derivation of any physics; the lean-verifier route (restore cache, lean-direct with `-DautoImplicit=false`) is needed before it can go into a PR.
+
+## 9. Leads to route
+
+| Lead | Owner thread |
+|---|---|
+| K[2] Kron star on y3 (rank 1) | Q_beta / y3 thread; vertex-operator catalogue thread (PR 13815 area) |
+| K[2] loop as Schur complement (rank 2) | Lamb-shift thread cmsg_011bkBLBMGfXd4kzKFRJBWKu79RmKiHcKzTVzCVng3ky2u |
+| Lean bridge rows 34-35, Z[ker] definition, general Moebius cumulant over Finset | Close-the-SM-derivations thread cmsg_011bkBLBMGfXd4kzKFRJBWKu7qdJFVroLnUB1XzxVSxNZC |
+| W36 witness hygiene (dps metadata, provenance hash) | compute / precision owner via the merge steward |
+
+## 10. Honest scoring
+
+Free choices introduced by this audit: 0 in the test, 1 in the candidate list. Selection hazards named in section 6. No Conditional row proposed and none wired. Negatives reported: elasticity test (section 7); the matrix cells marked N are other threads' results, cited from their notes and not re-verified. Not done: no Lean build, no probe other than the elasticity one executed, rows 1-27 probe-to-row mapping is inferred from ACCURACY labels, KMS/Reeb probes were counted and not read.
