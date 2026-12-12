@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """H2 Bohr-1913 ring baseline (issue 13793). Atomic units. Prereg:
 docs/audits/diatomic/2026-12-12-bohr-ring-baseline-preregistration.md.
-Measured (NIST WebBook, Huber-Herzberg) in comparison columns only."""
+Measured (NIST WebBook, Huber-Herzberg; library/nist-webbook-h2/constants.json) in comparison columns only."""
 import json
 from mpmath import mp, mpf, sqrt, findroot, diff
 mp.dps = 40
