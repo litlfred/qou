@@ -1,0 +1,113 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-12T17:57:10.162355+00:00",
+  "commitSha": "2859bbce809b0d82fd113549c9bf8beb2406a132",
+  "assertions": [
+    {
+      "name": "ratio_10_of_12",
+      "computed": 10,
+      "expected": 10,
+      "passed": true,
+      "source": "diatomic_ratio_only_probe"
+    },
+    {
+      "name": "series_5_of_7",
+      "computed": 5,
+      "expected": 5,
+      "passed": true,
+      "source": "diatomic_ratio_only_probe"
+    },
+    {
+      "name": "absolute_13_of_13",
+      "computed": 13,
+      "expected": 13,
+      "passed": true,
+      "source": "diatomic_spectral_transform_probe"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 4,
+  "computation": "diatomic-re-conditional-rows",
+  "scriptFile": "diatomic_re_conditional_rows_witness.py",
+  "scriptHash": "4246dfbdfb3f",
+  "scriptCommitSha": "2859bbce809b0d82fd113549c9bf8beb2406a132",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/diatomic_re_conditional_rows_witness.py"
+    ],
+    "reproduce": "python3 -u computations/probes/diatomic_re_conditional_rows_witness.py"
+  },
+  "description": "Conditional diatomic r_e rows from the one-sided shell sum C(p): unit-free ratio r_e(AB)/r_e(H2) (classes ForwardHitResponse + StepRatioRule) and absolute r_e = |Q| C(p) L_H with the Hartree length L_H = hbar c/E_h = lambda_C/alpha^2 (Reading R-C, QFrameComptonReading). 15% cut; in-sample 10, held-out HBr HI ICl.",
+  "contentBlock": "ReebSpectralTransform (Lean classes ForwardHitResponse, StepRatioRule, QFrameComptonReading; no instance)",
+  "auditOnly": "docs/audits/diatomic/2026-12-12-ratio-only-findings.md",
+  "parameters": {
+    "q0_proton": "1.10997858275",
+    "alpha_unit_input": "0.00729735256433",
+    "a0_angstrom_input": "0.529177210903",
+    "hartree_length_angstrom_unit": "72.5163278378"
+  },
+  "data": {
+    "ratio_rel_err": {
+      "HCl": "-0.0785943201002",
+      "HBr": "-0.00427381214328",
+      "HI": "0.0284452581579",
+      "N2": "0.0698692722663",
+      "CO": "0.0408184997803",
+      "O2": "-0.0274451337223",
+      "NO": "0.0205162214236",
+      "F2": "-0.168245272692",
+      "Cl2": "-0.167496870256",
+      "Br2": "-0.0406448407019",
+      "I2": "0.0427949702444",
+      "ICl": "-0.0571080918011"
+    },
+    "ratio_n_within_15": 10,
+    "ratio_n_total": 12,
+    "series_rel_err": {
+      "HBr/HCl": "0.0806599194885",
+      "HI/HCl": "0.116169870225",
+      "HI/HBr": "0.0328595056555",
+      "Cl2/F2": "0.00089978741489",
+      "Br2/Cl2": "0.152374237432",
+      "I2/Cl2": "0.252601861768",
+      "I2/Br2": "0.0869748915588"
+    },
+    "series_n_within_15": 5,
+    "series_n_total": 7,
+    "absolute_rel_err": {
+      "H2": "0.0657649419216",
+      "HCl": "-0.0179981290753",
+      "HBr": "0.061210062771",
+      "HI": "0.0960809008303",
+      "N2": "0.140229162821",
+      "CO": "0.109267867969",
+      "O2": "0.036514880574",
+      "NO": "0.0876304114556",
+      "F2": "-0.113544971358",
+      "Cl2": "-0.112747350279",
+      "Br2": "0.0224470956315",
+      "I2": "0.111374320899",
+      "ICl": "0.00490113978"
+    },
+    "absolute_in_sample_within_15": 10,
+    "absolute_in_sample_total": 10,
+    "absolute_held_out_within_15": 3,
+    "absolute_held_out_total": 3,
+    "worst_ratio": "F2"
+  }
+}
