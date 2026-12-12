@@ -5,7 +5,7 @@ status: in-progress
 type: epic
 priority: normal
 created_at: 2026-12-12T16:24:24Z
-updated_at: 2026-12-12T19:06:05Z
+updated_at: 2026-12-12T19:36:39Z
 ---
 
 Tracker for the leads from thread 'Categorify GS confinement level without R'. Table lives in docs/audits/2026-12-12-basis-free-confinement-level-literature-and-statement.md §15. PR https://github.com/litlfred/qou/pull/13853, issue #13852. Update rows as results land.
@@ -27,3 +27,5 @@ N30 weight-formula route: T2WeightFormulaTwist.lean proved reduction; only θ_W=
 Jet orders 0-3 of axioms: T3JetOrderAxioms.lean, audit 16. Open: Haar order-by-order, measurability, volume.
 
 N30: eightfold q-Casimir central but eigenvalue != q^(8/3); twist = u-element/ribbon, not discharged (audit 15.8a).
+
+N30: eightfold PR 13751 UqSl3DrinfeldU.lean reports quantum partial trace of normalised Jimbo braiding on W⊗W = t^8 = q^(8/3) (t^3=q), explicit ribbon scalar, convention-dependent. Not yet verified or wired by this thread; WeightTwist can cite it once 13751 merges.
