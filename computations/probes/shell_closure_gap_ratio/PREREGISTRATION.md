@@ -22,3 +22,9 @@ Decision rule (stated now): if G3 holds, the open item is closure-dependent (a s
 
 ## Scope
 Diagnostic only; rho values are never fed back. No Lean, no Conditional row, no number moves.
+
+## Outcome (appended after the run; the rules above were not changed)
+Run: `PYTHONPATH=computations:computations/substrate:tools/qou-substrate/python python3 closure_gap_probe.py` (needs python-flint). Result `closure-gap-ratio.result.json`, log `run.out.txt`.
+rho (mean AME gain / mean model gain), n in brackets: N=28 -2.73 [5, unscored]; N=50 1.32 [17]; N=82 3.61 [19]; N=126 4.87 [9]; Z=28 -7.25 [17]; Z=50 -2.94 [27]; Z=82 3.11 [33]; Z=126 none.
+G1 failed (rho_50 = 1.32, rho_82 = 3.61, both above 0.9: the term UNDERshoots the gains, not overshoots). G2 failed (rho_126 > rho_82). G3 as implemented is False only because N=28 is unscored (n=5 < 8) and the rule required all four; on the three scored N closures the spread is 4.87/1.32 = 3.7, above 1.3, so the substance of G3 holds (no single scale). Reported as implemented, not redefined. G4 failed (Z=82 3.11 vs N=82 3.61 is within 30 %, but Z=28 and Z=50 have opposite sign to the model or to N, and Z=126 is empty).
+Caveat on the target: it is the residual B_AME - B0 detrended on off-magic rows only, so it contains everything the shell-free model misses at those rows (pairing, deformation, Coulomb shape), not shell alone. The ratio is therefore an upper bound on what a shell correction would have to supply.
