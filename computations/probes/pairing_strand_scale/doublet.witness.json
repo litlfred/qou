@@ -1,0 +1,11 @@
+{
+ "y11": "0.2472978867",
+ "y2": "0.7527021133",
+ "T1_isospin_deuteron_rel": "0.671729",
+ "T2_spin_deuteron_rel": "0.000840897",
+ "count_like_pair_vs_y2_rel": "0.0105",
+ "count_like_pair_vs_y11_rel": "2.076",
+ "isospin_passes_both": false,
+ "spin_passes_both": false,
+ "T3_exactly_one": false
+}
