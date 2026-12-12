@@ -1,0 +1,30 @@
+{
+  "description": "Comparison column: strong budget with a charge-independent mixed proton placement vs the committed clustered one (Coulomb and shell unchanged); model untouched, nothing wired.",
+  "allPassed": true,
+  "checks": {
+    "n": true
+  },
+  "data": {
+    "mode": "equi",
+    "n": 1009,
+    "shortfall_MeV": "6.07",
+    "clustered": {
+      "mean_strong_Z_step_MeV": "7.72678",
+      "share_of_shortfall": "1.2729",
+      "beta_median": "1.22076",
+      "beta_mean": "3.81483",
+      "parent_err": "0.0583853",
+      "parent_err_A_ge_91": "0.0402239",
+      "spearman_step_vs_D2_step": "0.14015"
+    },
+    "mixed": {
+      "mean_strong_Z_step_MeV": "5.05344",
+      "share_of_shortfall": "0.83253",
+      "beta_median": "4.84372",
+      "beta_mean": "27.327",
+      "parent_err": "0.22211",
+      "parent_err_A_ge_91": "0.227093",
+      "spearman_step_vs_D2_step": "0.10431"
+    }
+  }
+}

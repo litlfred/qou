@@ -1,0 +1,56 @@
+{
+  "description": "Comparison column: bond-class split of the strong edge budget vs the beta per-Z-step shortfall; model untouched, nothing wired.",
+  "allPassed": true,
+  "checks": {
+    "n": true
+  },
+  "data": {
+    "n": 1009,
+    "b_unlike_MeV": "2.2782802",
+    "b_like_MeV": "1.7955068",
+    "shortfall_MeV": "6.07",
+    "candidates": {
+      "a1 ordered all (1,1)": {
+        "n": 1009,
+        "mean_d_strong_shift_MeV": "0.722725",
+        "recovered_fraction": "0.11907",
+        "composite_beta_median": "1.11215",
+        "composite_beta_mean": "3.60225",
+        "parent_binding_mean_rel_err": "0.498066"
+      },
+      "a2/b ordered pn only, channels (1,1/2)": {
+        "n": 1009,
+        "mean_d_strong_shift_MeV": "3.41065",
+        "recovered_fraction": "0.56189",
+        "composite_beta_median": "1.0139",
+        "composite_beta_mean": "3.45758",
+        "parent_binding_mean_rel_err": "0.311561"
+      },
+      "c1 SU4 6 fractions (2/3,1/6)": {
+        "n": 1009,
+        "mean_d_strong_shift_MeV": "2.92883",
+        "recovered_fraction": "0.48251",
+        "composite_beta_median": "1.06326",
+        "composite_beta_mean": "3.40914",
+        "parent_binding_mean_rel_err": "0.0594666"
+      },
+      "c2 SU4 6 x 1/2 (2,1/2)": {
+        "n": 1009,
+        "mean_d_strong_shift_MeV": "10.2319",
+        "recovered_fraction": "1.6857",
+        "composite_beta_median": "1.01181",
+        "composite_beta_mean": "6.5974",
+        "parent_binding_mean_rel_err": "1.03028"
+      },
+      "M0 committed (1/2,1/2)": {
+        "n": 1009,
+        "mean_d_strong_shift_MeV": "0.0",
+        "recovered_fraction": "0.0",
+        "composite_beta_median": "1.22076",
+        "composite_beta_mean": "3.81483",
+        "parent_binding_mean_rel_err": "0.0583853"
+      }
+    },
+    "P21_note": "see table"
+  }
+}

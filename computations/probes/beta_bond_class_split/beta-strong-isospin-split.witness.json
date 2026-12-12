@@ -1,0 +1,35 @@
+{
+  "description": "Diagnostic: committed strong budget Z-step gain split into edge and cells vs the corpus D^2-half symmetry step; model untouched, nothing wired.",
+  "allPassed": true,
+  "checks": {
+    "n": true
+  },
+  "data": {
+    "n": 1009,
+    "mean_x_S2_step": "7.22389",
+    "total": {
+      "mean": "7.72678",
+      "spearman_vs_S2_step": "0.13994",
+      "slope_through_origin": "1.0245"
+    },
+    "edge": {
+      "mean": "0.722725",
+      "spearman_vs_S2_step": "0.16637",
+      "slope_through_origin": "0.096347"
+    },
+    "cells": {
+      "mean": "7.00406",
+      "spearman_vs_S2_step": "0.13093",
+      "slope_through_origin": "0.92816"
+    },
+    "edge_share_of_total": "0.093535",
+    "f_double_count": "1.0",
+    "candidate_B_pred_plus_(1-f)S2": {
+      "composite_beta_median": "1.22076",
+      "parent_binding_mean_rel_err": "0.0583853"
+    },
+    "P29": false,
+    "P30": true,
+    "P31": false
+  }
+}
