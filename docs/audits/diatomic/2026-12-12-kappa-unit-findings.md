@@ -18,3 +18,6 @@ Error of prediction against measured kappa (E_h/a0^2), pass line 30 percent:
 - P4 FAILED: I predicted the n factor would make N2 worse. It makes it better (-54 percent with n, -85 percent without), because the n = 3 factor is what C1 lacks. Prediction wrong; recorded.
 
 Meaning: neither corpus-derived reading gives the unit. Coulomb with measured r_e is the closer one by a factor 2 either side, and its failure pattern (H2 high, heavier low) says the pair-charge reading ignores screening and the electron count; Kron has no length or charge in it, so no dimensional route to E_h/a0^2 exists, which is the unit free choice made visible. Open: the n = 2 held-out molecules (O2, F2, NO, Cl2) are not available from the owner now.
+
+## Addendum: post-hoc diagnostic (NOT preregistered, not a test)
+Written after seeing the scores. Define the effective charge product zeta = kappa rho^3 / (2 n), which is 1 for the bare Coulomb reading C1. Measured: H2, HD, D2 0.508; N2 2.19; CO 1.97; HCl 2.32. So the heavier molecules sit near 2 to 2.3 and the hydrogen molecules near 0.5, a factor of about 4.3 apart. No corpus quantity is claimed to give 0.5 or 2.2; any rule built from these numbers would be a fit. A real test would need a screening or valence-count rule fixed in advance and scored on held-out molecules (O2, F2, NO, Cl2, still not supplied).
