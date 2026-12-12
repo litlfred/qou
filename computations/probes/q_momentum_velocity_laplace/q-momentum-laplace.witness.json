@@ -1,0 +1,23 @@
+{
+ "P1_max_abs_err": "1.2446e-60",
+ "P1_v_over_p_is_h2": true,
+ "P2_dilation_covariance": true,
+ "P2_comm_value_over_f": "1.0",
+ "P2_R_scale_invariant": true,
+ "P3_lattice_ratio_equals_q": true,
+ "P3_R_pole_ratio_q2": "1.2320524541667639144",
+ "P5_p_is_imag": true,
+ "P5_first_zero_kappa": "30.108979926239601011",
+ "P6_pi": [
+  "53.765734",
+  "0.2343"
+ ],
+ "P6_mu(circular)": [
+  "51.097968",
+  "0.09797"
+ ],
+ "P6_p(circular)": [
+  "72.027754",
+  "0.02775"
+ ]
+}
