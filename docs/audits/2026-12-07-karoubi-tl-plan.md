@@ -176,7 +176,15 @@ Every declaration depends only on `[propext, Classical.choice, Quot.sound]`.
   δ = −(q + q⁻¹); proved over ℤ[T, T⁻¹] and specialised by `eval₂`), `rhoF : TLCat K δ ⥤ ModuleCat K`
   (additive, K-linear), `rhoF_faithful` (over a domain), `rhoM_addStrand` (ρ(f ⊔ |) = ρ(f) ⊗ 1).
   Not proved: the full monoidal structure of ρ, fullness.
-- **M8 route (not started):** the corpus `qForm p` in `OqSU2FRTCoend.lean` equals `capE q` at p = q⁻¹,
+- **M8 route (first part now done, see below):** the corpus `qForm p` in `OqSU2FRTCoend.lean` equals `capE q` at p = q⁻¹,
   so the statement is O_{q⁻¹}(SU(2))-equivariance of ρ at q. Close the comodule-map property under
   products and sums, prove it for Cap/Cup via `intertwines_fund_iff`, then extend to all diagrams
   by the same induction as `rho_comp`.
+
+- **M8 first part: done.** `HeckeTemperleyLieb/TLRectFibreComodule.lean`: `isComod_rho_oqSU2`
+  (every TL diagram is an O_p(SU(2))-comodule map, p = q⁻¹), `isComod_rho_coend` (same for the
+  coend), `isComod_rhoM_of_intertwines`, `coact_natural`, `rhoF_map_comodule` (every morphism of
+  TLCat intertwines the coactions). No hypothesis on δ beyond δ = −(q + q⁻¹); matrix entries are
+  never commuted. Not proved: fullness (needs rank Hom_comod ≤ #TLDiagram via the `OqSU2PBW`
+  basis), a functor into a comodule category (Mathlib has none), the link to the corpus
+  `coaction` (needs M4b monoidal), M9, M10.
