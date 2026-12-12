@@ -1,0 +1,19 @@
+---
+# qou-ln7q
+$schema: bean/1.0.0
+title: 'Length from epsilon, pressure, vertex operators and q-roots: unit plus pure number, depth-ratio route'
+status: in-progress
+type: task
+priority: normal
+created_at: 2026-12-12T17:55:00Z
+updated_at: 2026-12-12T17:55:00Z
+parent: qou-mib7
+---
+
+Owner question 2026-12-12, issue litlfred/qou#13878, PR #13879. Scope (a); nothing wired.
+
+Result (negative plus structure). Every length is a unit (lambda_C alpha^-k, lambda-bar_pi) times a pure number: hbar, c, m_e fix the length uniquely, epsilon (U-1 Reading, E0 = m_e/(q(q-1))) is m_e c^2 times a pure number, the Reeb pressure P = q hbar_q^2 and vertex operators are dimensionless. Lean `QOU/FluidDynamics/LengthDimensionalAnalysis.lean` (lean-direct exit 0, no sorry). Preregistered search, 18,828 formulas from 28 atoms including q-norms, q-Casimirs, q-dimensions of sl2 modules and fractional q-roots: at chance for H2 and the nuclear d; control (alpha) at chance; every H2 hit fails N2. Depth-ratio route (unit-free): no candidate profile passes X2, M2 and HX; Z^(1/3) passes X2 and HX, fails alkali dimers by 40 %; q-spiral profiles are worst.
+
+Correction: the causal-distance probe's "lambda_C" unit is lambda_C/alpha^2 = hbar c/E_h.
+
+Open (the real gap): the Gibbs volume factor W(V) is unconstructed, so V W' = -N W cannot say what N is (see qou-m6pc, qou-f6am). Docs: docs/audits/length-dimensional/.

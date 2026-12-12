@@ -14,3 +14,6 @@ Bond-length rule r_e = a0(|Q|/alpha)(1+(pbar-1)/r) fits 10/10 in-sample; why 1/r
 Valence-module quantum dimension [p]_q slope ~1 per period vs 1/r=0.576; negative as period factor (PR 13868).
 
 q-Bessel/lattice dispersion: half-wave 30.08 steps = pi/ln q, no period factor; negative (PR 13868).
+
+## 2026-12-12 — depth-ratio route (PR #13879, bean qou-ln7q)
+Measured unit-free ratios in X2, M2 and HX series: no shell-depth profile s(p) among 10 candidates passes all three; q-spiral q^(p-1) is among the worst; Z^(1/3) passes halogens only. A derived W(V) is still the missing piece. Scope (a).
