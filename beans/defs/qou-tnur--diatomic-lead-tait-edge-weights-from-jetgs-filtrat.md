@@ -1,0 +1,11 @@
+---
+# qou-tnur
+title: 'Diatomic lead: Tait edge weights from jet/GS filtration, relabelling and cable averages'
+status: todo
+type: task
+created_at: 2026-12-12T17:13:56Z
+updated_at: 2026-12-12T17:13:56Z
+parent: qou-mib7
+---
+
+Pressure, weak-vertex and interface/intra edge weights negative for G*A flatness (docs/audits/diatomic/2026-12-12-tait-pressure-weight-findings.md). Untested: jet/GS filtration weights, relabelling and cable averages on the Tait network.

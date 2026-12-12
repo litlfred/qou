@@ -1,0 +1,11 @@
+---
+# qou-8sx5
+title: 'Diatomic lead: follow-on paper remark for fusion-graph Laplacian'
+status: todo
+type: task
+created_at: 2026-12-12T17:13:57Z
+updated_at: 2026-12-12T17:13:57Z
+parent: qou-mib7
+---
+
+After PR 13851 merges: remark citing ReebPressureFusionGraph.qint_lap, qint_reeb; recovers classical second-difference Laplacian; narrows where a bond length can live, does not fix it. Owner 2026-12-12.
