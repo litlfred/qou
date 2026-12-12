@@ -296,3 +296,42 @@ So for a central Casimir twist the jets stop producing new data after order 1 (f
 - **N13 Markov / quantum trace (not reached).** The Markov II move is the ribbon identity "partial trace of the braiding = twist", which needs duals and a pivotal trace. The T0 lemmas have neither; `mono_pair_commute` does not supply it. Missing lemma: ptr(β_{X,V}) = θ_X, on top of `T0PivotalTorsor`.
 - **N8 / N2 / N29 writhe and framing (not reached, same missing lemma).** Framing ±1 of the closed σ^{±1} is the twist exponent only through that same partial-trace identity. The N8 antiparticle inconsistency (Route A vs mirror word) is not affected by any twist lemma.
 - **SM rows 28-29, compute, eightfold:** no corpus row found that uses twist jets; nothing tested.
+
+## 13. Monodromy `M_{X,Y}`, `P¹∖{0,1,∞}`, Kim and Grothendieck–Teichmüller (scope (a); nothing wired)
+
+**Question (owner, 2026-12-12).** How does `M_{X,Y} = β_{X,Y} ≫ β_{Y,X}` relate to Kim's work on the étale
+`π₁` of `P¹∖{0,1,∞}`?
+
+**Corpus search (run 2026-12-12).** Bibliography, `library/`, `docs/audits/`, and `folio/quantum-observable-universe/`
+for Kim, Selmer, Chabauty, Belyi and Grothendieck–Teichmüller. Held and relevant:
+`drinfeld1991-gal-qbar`, `furusho2010`, `brown-motivic-p1-three-points`, `kim2020-arith-cs1` (bibliography),
+and the ingested `drinfeld1991-quasitriangular`, `arxiv-math-0702128v3` (Pentagon and hexagon equations),
+`motivicperiodsandp1minus3pointsv3`. Prior in-repo work:
+`docs/audits/2026-11-27-grt-action-pentagon-derivation.md` (GRT acts on associators; `GRTAction.lean`),
+`docs/audits/2026-12-05-rational-associator-adelic-poles-variety.md`. **Not held:** any of Kim's
+unipotent-Albanese / Selmer-variety papers; no Kim Selmer text was found in `library/`.
+
+**The relation.**
+
+* *Checked in the corpus* (Drinfeld 1991, `library/drinfeld1991-quasitriangular`; Furusho 2010): the
+  associator `Φ` is a group-like element satisfying pentagon and hexagon, and `GT`/`GRT` act on the set of
+  associators (`GRTAction.lean`, `pentagon_act`, sorry-free).
+* *Proved here, `T0FullTwist.cyclic_braid_cube`:* the full twist equals `(M_{A,B} ⊗ id_C) ≫ M_{A⊗B,C}`. In
+  `π₁(M₀,₄) = π₁(P¹∖{0,1,∞})` (free on two generators = pure braids `P₃` modulo centre) this is the product
+  relation: two generators are `M_{A,B}` and `M_{B,C}`, the third loop is `M_{A⊗B,C}`, and `θ` is the central
+  part.
+* *From memory, not checked against a text held here:* (i) Belyi's theorem and the Galois action
+  `Gal(Q̄/Q) → GT` on the profinite `π₁` of `P¹∖{0,1,∞}` (Drinfeld 1991 states the embedding; the
+  library copy was read only for the `GRT` formula); (ii) Kim's use of the unipotent completion of this `π₁`
+  with its Galois action to cut out rational/integral points by Selmer varieties (M. Kim, *The motivic
+  fundamental group of P¹∖{0,1,∞} and the theorem of Siegel*, Invent. Math. 2005; *The unipotent Albanese map
+  and Selmer varieties for curves*, Publ. RIMS 2009; both unverified against the papers); (iii) that the
+  lowest term of the unipotent `Φ_KZ` is `ζ(2)[t₁₂,t₂₃]`, the jet in §12.1 (Brown's motivic paper, held, is the
+  place to check).
+
+**What this does and does not give.** The braided-side statement (`M` as a pure-braid loop; twist as the central
+loop) is Lean-proved with no ring. The arithmetic side (Galois action, Selmer varieties) is not formalised
+and nothing in this repository uses it. No claim is made that Kim's `π₁`-level constraints bear on the
+confinement level; that is an untested question, not a result. Open follow-up if wanted: read Brown
+(`motivicperiodsandp1minus3pointsv3`) for the `π₁^{dR}` / unipotent statement and Kim 2005/2009 once ingested
+(not held; needs the owner to upload or to allow the fetch).
