@@ -7724,6 +7724,32 @@
     "alphaQ_median_A157_198": "2.40578",
     "n_alpha_157_198": 420
    },
+   "R10": {
+    "signed_by_x_band": {
+     "x0.0-0.1": {
+      "n": 15,
+      "signed_median_MeV": "-2.585"
+     },
+     "x0.1-0.2": {
+      "n": 328,
+      "signed_median_MeV": "-3.407"
+     },
+     "x0.2-0.3": {
+      "n": 619,
+      "signed_median_MeV": "-5.086"
+     },
+     "x0.3-1.0": {
+      "n": 47,
+      "signed_median_MeV": "-4.058"
+     }
+    },
+    "binding_median": "0.03182",
+    "beta_median": "1.00971",
+    "beta_mean": "3.3566",
+    "alphaQ_median": "1.48532",
+    "alphaQ_median_A157_198": "2.23746",
+    "n_alpha_157_198": 420
+   },
    "R7A": {
     "signed_by_x_band": {
      "x0.0-0.1": {

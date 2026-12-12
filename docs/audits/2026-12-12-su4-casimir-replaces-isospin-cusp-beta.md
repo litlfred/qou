@@ -161,3 +161,19 @@ Reading. (i) The corpus form removes the beta bias in |N-Z|/A entirely (signed m
 (iii) R7's k_A has the sign of R3's projected k in 98.0% of chains with median ratio 1.64 (R7 -0.330, R3 -0.193 MeV per T(T+1)): the Reading is the right size and sign.
 (iv) Cost: parent binding median 4.33% -> 5.08% (R3 gets 3.00%), and alpha Q worsens further. So the form fixes the beta/isospin direction and not the absolute binding level; the two are different objects (binding includes the volume/Coulomb budget it was never tuned against).
 (v) Status unchanged: kappa and the D(D+4) half are Readings, so this is a comparison, not a derivation of the surface term. Whether the Readings hold is owner/Lean-class business (beta thread owns the symmetry-model card).
+
+## Amendment 6: replacement versus additive, and the 2x2 (screening x D(D+4) half), scope (a)
+Replacement (R7: b - I + k P, the model's own isospin part I removed) versus additive (R7A: b + k P, I kept). Same corpus k; the difference is whether I is removed.
+
+| cell | screening | D(D+4) half | signed median Q by x band (MeV) | beta median / mean | binding median | alpha Q median (A 157-198) |
+|---|---|---|---|---|---|---|
+| baseline | | | +0.26 / -3.24 / -7.21 / -13.34 | 122.1% / 381.5% | 4.33% | 102.0% (143.8%) |
+| R7 | on | on | -0.22 / +0.19 / -0.22 / +0.67 | 43.3% / 194.0% | 5.08% | 154.2% (231.1%) |
+| R8 | on | off | -3.68 / -5.45 / -8.03 / -10.39 | 143.9% / 485.1% | 3.07% | 148.0% (222.0%) |
+| R9 | off | on | +2.20 / +4.96 / +6.01 / +15.99 | 129.6% / 552.0% | 7.75% | 161.7% (240.6%) |
+| R10 | off | off | -2.59 / -3.41 / -5.09 / -4.06 | 101.0% / 335.7% | 3.18% | 148.5% (223.7%) |
+| R7A additive | on | on | +4.73 / +7.01 / +7.87 / +7.58 | 175.4% / 792.1% | 11.84% | 106.6% (158.6%) |
+
+Predictions: (1) screening the larger lever: FAILED (beta-median shifts: screening 0.86, D(D+4) half 1.01, near equal); (2) R10 worse than R8 at x >= 0.3: FAILED (R10 -4.06 vs R8 -10.39); (3) additive worse than replacement: HELD.
+Reading. Neither factor alone carries the gain; it is the amplitude. Net amplitude per T(T+1) at A~100 runs R8 (screened, D^2) smallest, then R10, R7, R9 largest, and the beta bias flips sign between R10 and R7/R9: the signed error is monotone in total amplitude, and R7 sits at the zero crossing. So the gain is the product of screening and the D(D+4) amplitude landing on the right size, not either one. R7 is a zero-fit hit of the cancellation, not evidence for either Reading separately.
+Reconciliation with PR 13772 (shape test, beta thread): its fitted A16 amplitude is 2.5x below corpus because it ADDS to the model, which keeps its own isospin term I (R7A shows the additive form overshoots by +7.6 MeV, i.e. double counting). Replacement removes I (R7), so the same corpus amplitude is the right size. Its quadratic-in-D correlation (D^2/A 0.61, A16 0.59) is consistent: on the residual after the model's own I, D^2-like structure is what remains; the replacement/additive choice, not the amplitude, explains the 2.5x gap.
