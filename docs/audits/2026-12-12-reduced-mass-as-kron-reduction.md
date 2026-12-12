@@ -42,3 +42,21 @@ Searched `folio/quantum-observable-universe/**/*.md` for mass/inertia near condu
 - `run-validate` could not complete: `folio/schema/references.ts` fails to parse on main itself (5 reference
   files not listed in ORDER: biedenharn1953, born1978, difrancesco-golinelli-guitter1997, elliott1953,
   kauffman-lins1994). Not caused by this PR; not fixed here. Render-QA and qa-sweep were not run.
+
+## Where inertia comes from: effective mass on the strand chain (owner question 2026-12-12)
+Classical origins: Newton's second law as definition; Mach's relational inertia; the Lagrangian kinetic term;
+effective mass as inverse band curvature, 1/m* = d²E/dp²; inductance as inertia (LC analogue); field origin
+(electromagnetic self-energy, Higgs). QOU counterpart tested here: band curvature on the strand chain.
+
+Result (`QOU/Observations/EffectiveMassFromChain.lean`, lean-direct exit 0, no sorry; probe in `probes/reduced_mass/`):
+- chain ω² = g + (2 − 2cosθ) with g = [2]_q − 2 = (q^½ − q^−½)² the conductance to ground;
+  m* = (ω'')⁻¹ = ω₀ = √g, so inertia is a property of the chain: the square root of its ground conductance.
+- Conditional input: the small-angle step s = 2 − 2cosθ ≈ θ² is not formalised in Lean.
+- Negative for the earlier premise: this makes the mass √g, NOT an edge weight. The series law proved earlier then
+  applies to the masses (1/μ = 1/ω₁ + 1/ω₂, `reduced_of_chain`), not to the ground conductances
+  (`mu_sq_ne_series_g`). So `InertiaIsEdgeWeight` is not derived: the dispersion route replaces it by
+  "mass = √(ground conductance)" and the reduced-mass law then needs the masses as edge weights between the
+  two strands, which nothing here supplies.
+- The gap g equals the magnon gap W = (q−1)²/q of the electron-mass-origin note (same expression); that note already
+  records that inertial mass has no independent definition (bean qou-2k68) and that L·W = 1/(2q²) is a requirement, not a derivation.
+- Probe: preregistered threshold 1e-40 relative was missed by finite-difference error (see PREREGISTRATION.md Outcome); exact result is the Lean one.
