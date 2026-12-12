@@ -20,7 +20,7 @@ Corpus already had: `MassTheory/InfinitesimalPureBraid` (`casimir_isFlat`: an in
 flat log connection, any Lie algebra), `PreTranscription/T0FullTwist`, `T0TwistJetOrders`,
 `T0CurlIsTwist`, `T2ColourTwistValue` (conditional class, `θ_W = t^8`), `StandardModel/ComponentFraming`
 (a scalar twist cannot give a non-constant per-strand multiset). Grepped `Casimir` over the Lean
-tree: no earlier proof that the `sl₂` Casimir is central, nor its value on a Verma module.
+tree: no earlier proof that the `sl₂` Casimir is central, nor its value on a Verma module (that part is now in the bin, see §1).
 
 ## 1. The assertions, one by one
 
@@ -29,17 +29,17 @@ All Lean names are in `QOU.PreTranscription.*`.
 
 | # | Assertion | Status | Lean |
 |---|---|---|---|
-| 1 | `C` is central | **proved** (any ring with the `sl₂` relations) | `T3Sl2Casimir.casimir_commutes_e/_f/_h` |
-| 2 | `C` acts on the highest-weight module by `(λ, λ+2ρ)`; for `sl₂`, `a(a+2)/2 = 2j(j+1)` | **proved** for the Verma module of any highest weight `a ∈ R`; the irreducible `V_a` (`a ∈ ℕ`) is a quotient, same scalar | `verma_rel`, `verma_casimir`, `E_v0`, `H_v0` |
-| 3 | Cartan data enter only through the weight | **proved** in the form: the value depends on `a` alone (`verma_casimir`) and, in rank `r`, `c(λ+μ) = c(λ)+c(μ)+2(λ,μ)` for any bilinear form | `casimir_add_defect`, `sl2_doubled_defect` |
+| 1 | `C` is central | **proved** (any ring with the `sl₂` relations) | `T2Sl2Casimir.casimir_commutes_e/_f/_h` |
+| 2 | `C` acts by `(λ, λ+2ρ)`; for `sl₂`, `a(a+2)/2 = 2j(j+1)` | **proved for natural `a`** by the Schur–Weyl content sum: the one-row diagram `(a)` has `2·Cas_su = a(a+2)`; two-row `(λ₁,λ₂)` gives `d(d+2)`, `d = λ₁−λ₂`. **Not proved for generic weights**: the Verma-module computation (`K = a(a+2)` on `ℕ → R`) was moved to the fsh-guts bin because a module is T3 | `T2SchurWeylK.suTwo_one_row`, `suTwo_two_rows`, `suTwo_content` |
+| 3 | Cartan data enter only through the weight | **proved in the form**: the two-row Casimir depends on `d = λ₁ − λ₂` alone (`suTwo_two_rows`); the rank-`r` bilinear form version (`casimir_add_defect`) moved to the bin with the Verma file; the sl2 defect identity stays | `T2SchurWeylK.suTwo_two_rows`, `T3ThetaSeries.K_add` |
 | 4 | General `g`: `C = Σ x_i x^i`, value `(λ,λ+2ρ)` on `V_λ` | **needs transcription (T3+)**: a root datum and PBW; only the rank-`r` quadratic bookkeeping is proved | `casimir_add_defect` |
 | 5 | `θ` on a simple object is a scalar | **proved** (Schur, `End(V)=k` for simple `V`, `k` algebraically closed) | `T2TwistScalars.twist_scalar_of_scalarSimple` (Schur is the hypothesis `ScalarSimple`; Mathlib `endomorphism_simple_eq_smul_id` supplies it over an algebraically closed field) |
 | 6 | `θ_{X⊗Y} = M_{X,Y} ∘ (θ_X ⊗ θ_Y)` | **proved** (ring-free) | `T0TwistJetOrders.balance_swap`, `mono_eq_defect` |
 | 7 | On scalars: `θ_{X⊗Y} = (cd) · M`; on a summand `Z ⊂ X⊗Y` the monodromy is `θ_Z/(θ_Xθ_Y)` | **proved** | `T2TwistScalars.twist_tensor_scalar`, `mono_on_summand` |
-| 8 | `θ` is the exponential of the Casimir: `θ_a = u^{a(a+2)}`, `θ_{a+b} = θ_aθ_b u^{2ab}`, `θ_{2j} = q^{2j(j+1)}` | **proved as exponent arithmetic** (`theta_add`, `theta_even`, `defect_is_q_pow`); that the ribbon twist of `U_q(sl₂)`-modules IS this scalar is **Conditional** (`Sl2CasimirTwist`, no instance) — it is a theorem of Drinfeld/Kassel about the explicit `R`-matrix and needs the algebra `U_q`, i.e. transcription | `T3Sl2Casimir.theta*`, `Sl2CasimirTwist` |
+| 8 | `θ` is the exponential of the Casimir: `θ_a = u^{a(a+2)}`, `θ_{a+b} = θ_aθ_b u^{2ab}`, `θ_{2j} = q^{2j(j+1)}` | **proved as exponent arithmetic** (`theta_add`, `theta_even`, `defect_is_q_pow`); that the ribbon twist of `U_q(sl₂)`-modules IS this scalar is **Conditional** (`Sl2CasimirTwist`, no instance) — it is a theorem of Drinfeld/Kassel about the explicit `R`-matrix and needs the algebra `U_q`, i.e. transcription | `T2Sl2Casimir.theta*`, `Sl2CasimirTwist` |
 | 9 | Top summand: monodromy `= u^{2ab} = q^{ab}` | **proved, conditional on 8** | `top_monodromy` |
 | 10 | `sl₂` order-1 jet: `Δ(C) = C⊗1 + 1⊗C + Ω`, `Ω = 2e⊗f + 2f⊗e + h⊗h = 4 J₁·J₂` | **proved** for commuting copies (`J_z = h/2`, `J_± = e, f`) | `casimir_diag` |
-| 11 | `Ω` on highest-weight vectors is `ab = 4 j₁ j₂` | **proved** | `omega_highest`; matches `T0TwistJetOrders.sl2_defect_top` |
+| 11 | `Ω` on highest-weight vectors is `ab` | the module form (`omega_highest` on `v ⊗ w`) moved to the bin (T3); the numerical content is `T3ThetaSeries.jet_one` (`K(a+b) = K a + K b + 2ab`) and `T0TwistJetOrders.sl2_defect_top` | `jet_one` |
 | 12 | `Ω` gives a flat connection on `n` strands | **proved earlier**, any Lie algebra | `MassTheory.InfinitesimalPureBraid.casimir_isFlat` |
 | 13 | "The strand's label is a Cartan-subalgebra weight" | restated, see §2; the identification with a Cartan weight is **open** (needs transcription) | `T2TwistScalars.IsWeight.*`, `exists_weight` |
 | 14 | "θ = exp(ħ C)", jets of every order (division free) | **proved for `sl₂`** over any commutative ring: with `K(a) = a(a+2)`, `K(a+b) = K a + K b + 2ab` and `K(a+b)^n = Σ_k (2ab)^k (K a + K b)^{n-k} C(n,k)` for every `n`; orders 1, 2, 3 written out; general `g` open (needs transcription) | `T3ThetaSeries.K_add`, `jet_add`, `jet_one/two/three` |
@@ -48,6 +48,8 @@ Scope notes. Row 8's sign and normalisation conventions (`q = e^ħ`, `(α,α) = 
 the formula `θ_j = q^{2j(j+1)}`; with another convention the exponent is rescaled. The Verma
 module is not the finite-dimensional `V_a`; its Casimir scalar is the same, which is all that is
 used. Nothing here fixes a physical value of `q`.
+
+Retired to fsh-guts (`retired-lean/twist-casimir`, byte-identical, recoverable): the former `T3Sl2Casimir` Verma, rank-`r` and tensor sections (`verma_casimir`, `casimir_add_defect`, `omega_highest`).
 
 ## 2. "Cartan subalgebra" in braided monoidal terms
 
