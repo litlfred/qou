@@ -23,3 +23,10 @@ Volume and surface terms of the liquid drop (Weizsacker 1935; Bethe and Bacher 1
 
 ## Not done
 Applying PR 13734's proton Coulomb shape: no corpus map from its D_F shift to MeV exists, so any map would be a fit. Part 3 depends on a per-transition column from PR 13722 whose baseline mean differs from this probe's.
+
+## Part 8: where the constant offset sits (decomposition, model untouched)
+Exact frame, means over 1009 transitions, MeV per Z step: dDB = d(strong) - d(E_C) + d(shell) - d(B_AME) = 7.727 - 9.053 + 0.242 - 4.741 = -5.825, where strong = B_pred + E_C - B_shell is read from the committed witness.
+- The committed strong budget is not charge-symmetric: it gains 7.73 MeV per Z step (prediction P14 falsified).
+- Against the corpus Coulomb step the charge-corrected AME step d(B_AME) + d(E_C) is +13.79 MeV. The strong budget supplies 7.73: a shortfall of 6.07 MeV, shell adds 0.24.
+- Candidate C2 (wrong Coulomb reference) does not explain it: the literature liquid-drop step (a_C = 0.711 MeV, comparison only) is 12.97 MeV against the corpus 9.05, which raises the required strong gain to 17.71 MeV and the shortfall to 9.98 MeV.
+- Reading: the offset is in the strong budget's isospin gain per n to p conversion, about 44 % short of the needed 13.79 MeV on the corpus Coulomb reference. The unlike-bond (p-n) share is the candidate inside that budget; this decomposition does not test it separately, because the budget is not split by bond class in the witness. Needs a comparison column built from the contact budget by bond class (a model-side change, owner call).
