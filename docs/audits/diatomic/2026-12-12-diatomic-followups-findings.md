@@ -17,4 +17,4 @@ Reading: c is the displacement in units of a0, k = 4 (ln q)^2 E_unit/a0^2, mu = 
 The stiffness is 8.5 to 34 times too small, and the unit choice is itself undetermined, so no reading is selected. No coincidence search was run for the missing factor.
 
 ## Net
-Two scope-(a) negatives. B_e and omega_e of H2 remain underived: the corpus lacks r_e and k. No ACCURACY row. Measured constants are still unverified because the NIST webbook host is blocked in this session (proxy 403); it needs to be allowed under Network access before citing.
+Two scope-(a) negatives. B_e and omega_e of H2 remain underived: the corpus lacks r_e and k. No ACCURACY row. Verified 2026-12-12 against the owner-supplied NIST WebBook H2 page (Huber and Herzberg, X 1Sigma_g+): omega_e 4401.213, omega_e x_e 121.336, B_e 60.8530, alpha_e 3.0622, D_e 0.0471 cm^-1, r_e 0.74144 A. The probes use 4401.21 and 121.34 (rounded); all ratios and conclusions unchanged.
