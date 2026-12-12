@@ -100,7 +100,7 @@ Each element displays:
 - **:refterm[Electron knot]{#electron-knot}**: the level word $e_n = \sigma_0\sigma_1\sigma_0\sigma_2\cdots\sigma_n$
   of the outermost occupied shell, whose writhe $n + 2$ gives the shell $n$
 - **Transfer matrix data**: $\binom{A}{2}$ steps,
-  $\deg P_{\mathcal{N}} \leq A^2 - 1$
+  numerator span of $P_{\mathcal{N}}$ at most $(A-1)(A+3)$, denominator dividing $(q^2+1)^{A-1}$
 - **Shell eigenvalues**: dominant $\lambda_+^n$ and Chebyshev
   index at the element's outermost shell
 - **$N_{\mathrm{pred}}$ vs $N_{\mathrm{obs}}$**: predicted

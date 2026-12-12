@@ -1,14 +1,20 @@
 /-
-  Closed-form theorem for χ_sym(β_atom) · χ_alt(β_atom).
+  SUPERSEDED (2026-12-11). This file is NOT the Lean of prop:chi-sym-alt-closed-form.
+  The block's lean.ref is
+    QOU.MassTheory.Backing.ChiSymAltClosedForm.chi_sym_alt_closed_form
+  in lean/QOU/MassTheory/Backing/ChiSymAltClosedForm.lean, which proves the statement over a
+  commutative ring with q · qi = 1, for the Iwahori–Hecke algebra of any symmetric Coxeter
+  matrix, with χ_sym and χ_alt the algebra maps of the index and sign characters.
 
-  For any atom (Z, N) with Z ≥ 1, N ≥ 1, and braid word β_{Z,N}
-  produced by `atom_braid_word_3A`, the product of symmetric and
-  alternating Wedderburn characters satisfies the exact identity
-
-        χ_sym(β) · χ_alt(β) = (-1)^{#β} · (1 + H_A^2 / 4)^{2A+1}
-
-  where #β is the total length of the braid word (n_σ + n_σ⁻¹ + n_ud),
-  A = Z + N, and H_A = q - q⁻¹.
+  The declarations below (namespace QOU.ChiSymAlt, among them a different
+  `chi_sym_alt_closed_form`) are an older real-valued model: a braid word is a list of factor
+  types, and the per-factor value χ_sym · χ_alt is defined by a table rather than computed from
+  the Hecke algebra. They are kept because docs/chi-sym-alt-theorem.md cites
+  `perFactorOfD_sub_udHalf` and `chiPairProductC_eq`. Its `chi_sym_alt_closed_form` only
+  asserts that SOME word w with nUd w = 2A + 1 (A = Z + N) satisfies
+        chiPairProduct H_A w = (-1)^{#w} · (1 + H_A^2 / 4)^{2A+1}
+  in that tabulated model; it does not identify w with the word built by the compute code
+  `atom_braid_word_3A`.
 
   Ref: [leitner2026] docs/chi-sym-alt-theorem.md.
 -/

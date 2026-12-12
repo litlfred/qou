@@ -1,0 +1,107 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0270",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Earlier τ candidates stay illustrated, each with why it was ruled out",
+  "decides": "Earlier τ candidates stay illustrated, each with why it was ruled out",
+  "statement": "Earlier τ candidates stay illustrated, each with why it was ruled out.",
+  "topics": [
+    "pull-requests",
+    "knots"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L457",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L457",
+      "quote": "keep old candiates to (and why ruled out)"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#10328",
+      "url": "https://github.com/litlfred/qou/pull/10328"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#10336",
+      "url": "https://github.com/litlfred/qou/pull/10336"
+    }
+  ],
+  "decidedAt": "2026-11-29",
+  "raisedAt": "2026-11-29",
+  "history": [
+    {
+      "at": "2026-11-29",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 457"
+    }
+  ],
+  "summary": "Earlier τ candidates stay illustrated, each with why it was ruled out",
+  "createdAt": "2026-11-29",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L457",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "10328",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "10336",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

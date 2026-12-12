@@ -4,4 +4,4 @@ $$
   \Phi_q(z) \;=\; \prod_{k \geq 1} \bigl(1 - q^{-k} z\bigr)^{-1}
 $$
 
-*is multipliable: the infinite product converges to a well-defined, non-zero real number.*
+*is multipliable, and its value is non-zero: the infinite product converges to a well-defined, non-zero real number.*

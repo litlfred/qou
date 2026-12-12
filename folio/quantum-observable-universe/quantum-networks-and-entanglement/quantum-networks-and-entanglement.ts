@@ -22,6 +22,8 @@ export default chapter({
         "quantum-networks-intro",
         "electrical-networks-kron-intro",
         "electrical-network",
+        "cellular-dirac-bridge",
+        "cellular-dirac-bridge-proof",
         "kron-reduction",
         "kron-reduction-proof",
         "kennelly-stellar-exact",
@@ -39,6 +41,7 @@ export default chapter({
         "vertex-operator-kron-tower",
         "vertex-operator-kron-tower-proof",
         "vertex-operator-tower-graph",
+        "vertex-operator-tower-graph-proof",
       ],
     }),
     section({

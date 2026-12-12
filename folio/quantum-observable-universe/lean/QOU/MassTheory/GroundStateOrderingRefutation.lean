@@ -128,7 +128,8 @@ conjunct of that proposition that survives; the two ordering conjuncts are
 refuted by `sorted_lt_prescribed_A5`. -/
 theorem transferEigen_vieta (q : R) (hq : q ≠ 0) :
     q * -q⁻¹ = -1 := by
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-1) * (mul_inv_cancel₀ hq)
 
 end Vieta
 
@@ -162,8 +163,9 @@ theorem cPlus_add_cMinus {q : ℝ} (hq : 0 < q) (z : ℝ) :
     cPlus q z + cMinus q z = 1 := by
   have h : q + q⁻¹ ≠ 0 := ne_of_gt (denom_pos hq)
   unfold cPlus cMinus
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q*(q + q⁻¹)⁻¹ - q⁻¹*(q + q⁻¹)⁻¹ + 1) * (mul_inv_cancel₀ hq.ne')
+      + (q*q⁻¹) * (mul_inv_cancel₀ h)
 
 /-- The weight product, cleared: `4c₊c₋ = 4q(q - z)(qz + 1)/(q² + 1)²`.
 Its sign is that of `(q - z)(qz + 1)`, so **both weights are positive
@@ -175,7 +177,17 @@ theorem weight_prod {q : ℝ} (hq : 0 < q) (z : ℝ) :
   have h : q + q⁻¹ ≠ 0 := ne_of_gt (denom_pos hq)
   have h2 : q ^ 2 + 1 ≠ 0 := by positivity
   unfold cPlus cMinus
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (4*(q - z)*(q^4*q⁻¹*(q + q⁻¹)⁻¹^2*(q ^ 2 + 1)⁻¹^2 - 2*q^3*z*q⁻¹*(q
+      + q⁻¹)⁻¹^2*(q ^ 2 + 1)⁻¹^2 - q^2*z*q⁻¹^2*(q + q⁻¹)⁻¹^2*(q ^ 2 + 1)⁻¹^2 + q^2*z*(q ^ 2
+      + 1)⁻¹^2 - q*z*q⁻¹*(q + q⁻¹)⁻¹^2*(q ^ 2 + 1)⁻¹^2 - q*q⁻¹^2*(q + q⁻¹)⁻¹^2*(q ^ 2 + 1)⁻¹^2
+      + q*(q ^ 2 + 1)⁻¹^2 - z*(q + q⁻¹)⁻¹^2 - q⁻¹*(q + q⁻¹)⁻¹^2)) * (mul_inv_cancel₀ hq0)
+      + (4*q*q⁻¹*(q - z)*(q*(q + q⁻¹)⁻¹ + q⁻¹*(q + q⁻¹)⁻¹ + 1)*(q^4*z*(q + q⁻¹)⁻¹^2*(q ^ 2
+      + 1)⁻¹^2 + q^4*q⁻¹*(q + q⁻¹)⁻¹^2*(q ^ 2 + 1)⁻¹^2 + 2*q^2*z*(q + q⁻¹)⁻¹^2*(q ^ 2 + 1)⁻¹^2
+      + q^2*z*(q ^ 2 + 1)⁻¹^2 + 2*q^2*q⁻¹*(q + q⁻¹)⁻¹^2*(q ^ 2 + 1)⁻¹^2 + q*(q ^ 2 + 1)⁻¹^2
+      + z*(q + q⁻¹)⁻¹^2*(q ^ 2 + 1)⁻¹^2 - z*(q + q⁻¹)⁻¹^2 + q⁻¹*(q + q⁻¹)⁻¹^2*(q ^ 2
+      + 1)⁻¹^2 - q⁻¹*(q + q⁻¹)⁻¹^2)) * (mul_inv_cancel₀ h) + (-4*q*q⁻¹*(q + q⁻¹)⁻¹^4*(q - z)*(q
+      + q⁻¹)^2*(z + q⁻¹)*(q^2*(q ^ 2 + 1)⁻¹ + (q ^ 2 + 1)⁻¹ + 1)) * (mul_inv_cancel₀ h2)
 
 theorem cPlus_pos {q z : ℝ} (hq : 0 < q) (hz : -q⁻¹ < z) : 0 < cPlus q z := by
   unfold cPlus
@@ -242,8 +254,9 @@ theorem readout_gap {q : ℝ} (hq : 0 < q) (z : ℝ) :
   have hq0 : q ≠ 0 := ne_of_gt hq
   have h : q + q⁻¹ ≠ 0 := ne_of_gt (denom_pos hq)
   unfold prescribedV0 prescribedV1 sortedV0 sortedV1 vhat cPlus cMinus cMix
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-2*q^3*(q + q⁻¹)⁻¹^2*2⁻¹^4*(q - z)*(q + q⁻¹)^4*(z + q⁻¹)*(q^2*q⁻¹^2
+      + q*q⁻¹ + 1)) * (mul_inv_cancel₀ hq0)
 
 /-! ### The refutation -/
 
@@ -341,8 +354,24 @@ theorem sortedV1_zD_eq {q : ℝ} (hq : 0 < q) :
   have h : q + q⁻¹ ≠ 0 := ne_of_gt (denom_pos hq)
   have h2 : q ^ 2 + 1 ≠ 0 := by positivity
   unfold sortedV1 vhat cPlus cMinus zD
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^10*q⁻¹^6*(q + q⁻¹)⁻¹*(q ^ 2 + 1)⁻¹ + q^9*q⁻¹^7*(q + q⁻¹)⁻¹*(q ^ 2
+      + 1)⁻¹ - q^9*q⁻¹^6*(q ^ 2 + 1)⁻¹ + q^9*q⁻¹^5*(q + q⁻¹)⁻¹*(q ^ 2 + 1)⁻¹ - q^9*q⁻¹^3*(q
+      + q⁻¹)⁻¹*(q ^ 2 + 1)⁻¹ - q^8*q⁻¹^5*(q ^ 2 + 1)⁻¹ + q^8*q⁻¹^4*(q + q⁻¹)⁻¹*(q ^ 2
+      + 1)⁻¹ - q^8*q⁻¹^2*(q + q⁻¹)⁻¹*(q ^ 2 + 1)⁻¹ - q^7*q⁻¹^7*(q + q⁻¹)⁻¹*(q ^ 2 + 1)⁻¹
+      + q^7*q⁻¹^6*(q ^ 2 + 1)⁻¹ - q^7*q⁻¹^4*(q ^ 2 + 1)⁻¹ + q^7*q⁻¹^3*(q + q⁻¹)⁻¹ - q^7*q⁻¹*(q
+      + q⁻¹)⁻¹*(q ^ 2 + 1)⁻¹ - q^6*q⁻¹^6*(q + q⁻¹)⁻¹*(q ^ 2 + 1)⁻¹ + q^6*q⁻¹^5*(q ^ 2
+      + 1)⁻¹ - q^6*q⁻¹^3*(q ^ 2 + 1)⁻¹ + q^6*q⁻¹^2*(q + q⁻¹)⁻¹ - q^6*(q + q⁻¹)⁻¹*(q ^ 2 + 1)⁻¹
+      + q^5*q⁻¹^7*(q + q⁻¹)⁻¹*(q ^ 2 + 1)⁻¹ - q^5*q⁻¹^5*(q + q⁻¹)⁻¹*(q ^ 2 + 1)⁻¹
+      + q^5*q⁻¹^4*(q ^ 2 + 1)⁻¹ + q^5*q⁻¹*(q + q⁻¹)⁻¹ - q^4*q⁻¹^4*(q + q⁻¹)⁻¹*(q ^ 2 + 1)⁻¹
+      + q^4*q⁻¹^3*(q ^ 2 + 1)⁻¹ + q^4*(q + q⁻¹)⁻¹ - q^3*q⁻¹^7*(q + q⁻¹)⁻¹ + q^3*q⁻¹^6*(q ^ 2
+      + 1)⁻¹ - q^3*q⁻¹^3*(q + q⁻¹)⁻¹*(q ^ 2 + 1)⁻¹ - q^2*q⁻¹^6*(q + q⁻¹)⁻¹ + q^2*q⁻¹^5*(q ^ 2
+      + 1)⁻¹ - q*q⁻¹^5*(q + q⁻¹)⁻¹ + q*q⁻¹^4*(q ^ 2 + 1)⁻¹ - q⁻¹^4*(q + q⁻¹)⁻¹ + q⁻¹^3*(q ^ 2
+      + 1)⁻¹) * (mul_inv_cancel₀ hq0) + (-q^4*q⁻¹^4*(q^6*q⁻¹^3*(q ^ 2 + 1)⁻¹ + q^6*(q
+      + q⁻¹)⁻¹*(q ^ 2 + 1)⁻¹ - q^4*q⁻¹^3*(q ^ 2 + 1)⁻¹ + q^4*(q + q⁻¹)⁻¹*(q ^ 2 + 1)⁻¹ - q^4*(q
+      + q⁻¹)⁻¹ - q^2*q⁻¹^4*(q + q⁻¹)⁻¹*(q ^ 2 + 1)⁻¹ - q⁻¹^4*(q + q⁻¹)⁻¹*(q ^ 2 + 1)⁻¹ + q⁻¹^4*(q
+      + q⁻¹)⁻¹ - q⁻¹^3*(q ^ 2 + 1)⁻¹)) * (mul_inv_cancel₀ h) + (q^4*q⁻¹^4*(q
+      + q⁻¹)⁻¹^2*(q - q⁻¹)*(q + q⁻¹)^2*(q^2 + q⁻¹^2)) * (mul_inv_cancel₀ h2)
 
 /-- The sign hypothesis `hU`, discharged for convention D on `1 < q ≤ 6/5`
 — an interval that contains the substrate anchor `q₀ ≈ 1.10998` (the exact
@@ -365,8 +394,20 @@ theorem sharedV2_zD_pos {q : ℝ} (hq : 0 < q) : 0 < sharedV2 q (zD q) := by
   have h2 : q ^ 2 + 1 ≠ 0 := by positivity
   have he : sharedV2 q (zD q) = (q ^ 4 + 1) / (q ^ 2 * (q ^ 2 + 1)) := by
     unfold sharedV2 vhat cPlus cMinus zD
-    field_simp
-    ring
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (-q^7*q⁻¹^4*(q + q⁻¹)⁻¹*(q ^ 2 + 1)⁻¹ + q^7*q⁻¹^2*(q + q⁻¹)⁻¹*(q ^ 2
+        + 1)⁻¹ - q^6*q⁻¹^5*(q + q⁻¹)⁻¹*(q ^ 2 + 1)⁻¹ + q^6*q⁻¹^4*(q ^ 2 + 1)⁻¹ - q^6*q⁻¹^3*(q
+        + q⁻¹)⁻¹*(q ^ 2 + 1)⁻¹ + q^6*q⁻¹*(q + q⁻¹)⁻¹*(q ^ 2 + 1)⁻¹ - q^5*q⁻¹^4*(q + q⁻¹)⁻¹*(q ^ 2
+        + 1)⁻¹ + q^5*q⁻¹^3*(q ^ 2 + 1)⁻¹ - q^5*q⁻¹^2*(q + q⁻¹)⁻¹ + q^5*(q + q⁻¹)⁻¹*(q ^ 2 + 1)⁻¹
+        + q^4*q⁻¹^5*(q + q⁻¹)⁻¹*(q ^ 2 + 1)⁻¹ - q^4*q⁻¹^3*(q + q⁻¹)⁻¹*(q ^ 2 + 1)⁻¹
+        + q^4*q⁻¹^2*(q ^ 2 + 1)⁻¹ - q^4*q⁻¹*(q + q⁻¹)⁻¹ - q^3*q⁻¹^2*(q + q⁻¹)⁻¹*(q ^ 2
+        + 1)⁻¹ - q^3*(q + q⁻¹)⁻¹ - q^2*q⁻¹^5*(q + q⁻¹)⁻¹ + q^2*q⁻¹^4*(q ^ 2 + 1)⁻¹ - q*q⁻¹^4*(q
+        + q⁻¹)⁻¹ + q*q⁻¹^3*(q ^ 2 + 1)⁻¹ - q⁻¹^3*(q + q⁻¹)⁻¹ + q⁻¹^2*(q ^ 2
+        + 1)⁻¹) * (mul_inv_cancel₀ hq0) + (q^3*q⁻¹^3*(q^5*(q + q⁻¹)⁻¹*(q ^ 2 + 1)⁻¹
+        + q^4*q⁻¹^2*(q ^ 2 + 1)⁻¹ + q^3*(q + q⁻¹)⁻¹*(q ^ 2 + 1)⁻¹ - q^3*(q + q⁻¹)⁻¹
+        + q^2*q⁻¹^3*(q + q⁻¹)⁻¹*(q ^ 2 + 1)⁻¹ + q⁻¹^3*(q + q⁻¹)⁻¹*(q ^ 2 + 1)⁻¹ - q⁻¹^3*(q
+        + q⁻¹)⁻¹ + q⁻¹^2*(q ^ 2 + 1)⁻¹)) * (mul_inv_cancel₀ h) + (-q^3*q⁻¹^3*(q + q⁻¹)⁻¹^2*(q
+        + q⁻¹)^2*(q^2 - q*q⁻¹ + q⁻¹^2)) * (mul_inv_cancel₀ h2)
   rw [he]; positivity
 
 /-- Under convention D the shared position-`3` readout collapses to
@@ -378,8 +419,15 @@ theorem sharedV3_zD_pos {q : ℝ} (hq : 0 < q) : 0 < sharedV3 q (zD q) := by
   have h2 : q ^ 2 + 1 ≠ 0 := by positivity
   have he : sharedV3 q (zD q) = 1 / (q * (q ^ 2 + 1)) := by
     unfold sharedV3 vhat cPlus cMinus zD
-    field_simp
-    ring
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (-q^5*q⁻¹*(q + q⁻¹)⁻¹*(q ^ 2 + 1)⁻¹ - q^4*(q + q⁻¹)⁻¹*(q ^ 2 + 1)⁻¹
+        + q^3*q⁻¹^3*(q + q⁻¹)⁻¹*(q ^ 2 + 1)⁻¹ - q^3*q⁻¹*(q + q⁻¹)⁻¹*(q ^ 2 + 1)⁻¹ + q^3*q⁻¹*(q
+        + q⁻¹)⁻¹ + q^2*(q + q⁻¹)⁻¹ - q*q⁻¹^3*(q + q⁻¹)⁻¹ + q*q⁻¹^2*(q ^ 2 + 1)⁻¹ - q⁻¹^2*(q
+        + q⁻¹)⁻¹ + q⁻¹*(q ^ 2 + 1)⁻¹) * (mul_inv_cancel₀ hq0) + (-q^2*q⁻¹^2*(q^4*(q
+        + q⁻¹)⁻¹*(q ^ 2 + 1)⁻¹ - q^2*q⁻¹^2*(q + q⁻¹)⁻¹*(q ^ 2 + 1)⁻¹ + q^2*(q + q⁻¹)⁻¹*(q ^ 2
+        + 1)⁻¹ - q^2*(q + q⁻¹)⁻¹ - q⁻¹^2*(q + q⁻¹)⁻¹*(q ^ 2 + 1)⁻¹ + q⁻¹^2*(q
+        + q⁻¹)⁻¹ - q⁻¹*(q ^ 2 + 1)⁻¹)) * (mul_inv_cancel₀ h) + (q^2*q⁻¹^2*(q
+        + q⁻¹)⁻¹^2*(q - q⁻¹)*(q + q⁻¹)^2) * (mul_inv_cancel₀ h2)
   rw [he]; positivity
 
 /-- **The refutation under the canonical convention D**, with every

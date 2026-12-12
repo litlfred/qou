@@ -26,4 +26,4 @@ $$
   \frac{1}{\alpha_{EM}} \;=\; q\,[9]_q[10]_q + \frac{2}{3\pi} + \mathcal{O}(\alpha).
 $$
 
-The argument controls the two displayed terms exactly. It says nothing about the size of the $\mathcal{O}(\alpha)$ remainder beyond what the first assumption asserts. $\square$
+The argument controls the two displayed terms exactly. It says nothing about the size of the $\mathcal{O}(\alpha)$ remainder beyond what the first assumption asserts.

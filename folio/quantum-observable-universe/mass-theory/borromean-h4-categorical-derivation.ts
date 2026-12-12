@@ -8,7 +8,6 @@ export default proposition({
   uses: [
     "prop:borromean-markov-trace-closed-form",
     "prop:h3-markov-wenzl-weights",
-    "prop:habiro-residue-sum-equivalence",
   ],
   cites: [
     "jones1987",

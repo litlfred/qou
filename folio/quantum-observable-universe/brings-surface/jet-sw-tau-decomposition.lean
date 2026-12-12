@@ -52,7 +52,7 @@ structure JetSWArchDecomposition where
   tauValue : ℂ
   /-- Additivity / exhaustiveness of `τ` across the associated graded jet tower. -/
   tau_additive : tauValue = ∑ n ∈ Finset.range maxOrder, tauGraded n
-  /-- Levelwise MI-to-SW abelianisation (`prop:mi-sw-abelianisation`). -/
+  /-- Levelwise MI-to-SW abelianisation (`conj:mi-sw-abelianisation`). -/
   graded_eq_period : ∀ n, tauGraded n = period n
 
 /-- **L2 (`prop:jet-sw-tau-decomposition`).** The `τ`-image of the MI integral equals

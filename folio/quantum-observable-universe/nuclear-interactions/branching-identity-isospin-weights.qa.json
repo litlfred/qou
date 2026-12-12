@@ -1638,6 +1638,39 @@
         "reviewed_at": "2026-11-24T09:17:42.955Z",
         "reviewed_tree": "56ed367f0de87ab064bc798e7ff0147e3d938bb8",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "21f8fd494d92",
+          "ts": "7e88159fc06e",
+          "lean": "309ae81bccf7",
+          "lean_statement": "49e5c2023b19"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-backlog",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:50:14.148Z",
+        "reviewed_sha": "bac44736cb40de00ededaa1672cd7faef4bcc800",
+        "notes": "Proof block added with verified lean.ref (PR #13037)."
+      },
+      {
+        "field_hash": {
+          "md": "80a125f41796",
+          "ts": "9040187ab0c8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T19:05:07.911Z",
+        "reviewed_sha": "14b428b4b00ed8003b14a3ac69a14d9eb53ca85e",
+        "evidence": "Statement unchanged; the inline proof moved to the prf block. branching_identity_isospin_weights_package proves μ₊ = y₃ + y₂₁ and μ₋ = y₂₁ + y₁₃ from the two normalisations (q + q⁻¹ ≠ 0), and, with the third character equation, z(q²+1) = q³ and the nonvanishing factors, y₁₃ = 0 and μ₋ = y₂₁ — the same elimination the narrative describes.",
+        "notes": "Re-review for PR #13037 (one proof per block), 2026-12-11."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2268,5 +2301,5 @@
       }
     ]
   },
-  "updated_at": "2026-11-24T09:17:42.955Z"
+  "updated_at": "2026-12-11T19:05:07.911Z"
 }

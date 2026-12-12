@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-lepton-ladder-annulus-index",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:lepton-ladder-annulus-index",
+  "kind": "proposition",
+  "title": "The charged-lepton ladder takes the three values of the orientation-annulus index",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-orientation-annulus-index",
+    "papers/quantum-observable-universe/blocks/prop-annulus-index-classification",
+    "papers/quantum-observable-universe/blocks/rem-knot-particle-dictionary"
+  ],
+  "cites": [
+    "references/rolfsen"
+  ],
+  "tags": [
+    "generation",
+    "leptons",
+    "annulus",
+    "two-component-link",
+    "three-braid",
+    "alexander-polynomial"
+  ],
+  "leanRef": "qou:QOU.BringsSurface.LinkAnnulusGenerationIndex.ladder_genIndex_of_span",
+  "text": "lepton-ladder-annulus-index.md",
+  "provenance": "authored"
+}

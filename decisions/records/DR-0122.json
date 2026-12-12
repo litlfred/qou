@@ -1,0 +1,103 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0122",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "`library/` is migrated to the platform's entry layout, and qou's block kinds are registered in folio-assistant-sci",
+  "decides": "`library/` is migrated to the platform's entry layout, and qou's block kinds are registered in folio-assistant-sci",
+  "statement": "`library/` is migrated to the platform's entry layout, and qou's block kinds are registered in folio-assistant-sci.",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "paper"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "C1 migrate",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L366",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L366",
+      "quote": "C1 migrate"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#9396",
+      "url": "https://github.com/litlfred/qou/pull/9396"
+    }
+  ],
+  "decidedAt": "2026-11-24",
+  "raisedAt": "2026-11-24",
+  "history": [
+    {
+      "at": "2026-11-24",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 366"
+    }
+  ],
+  "summary": "`library/` is migrated to the platform's entry layout, and qou's block kinds are registered in folio-assistant-sci",
+  "createdAt": "2026-11-24",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L366",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "9396",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

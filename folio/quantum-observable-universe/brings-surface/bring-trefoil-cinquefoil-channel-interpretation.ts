@@ -8,6 +8,9 @@ export default remark({
     "prop:bring-trefoil-cinquefoil-channel",
     "rem:color-tube-cubic",
     "def:hyperelliptic-quintic",
+    "prop:lagrange-resolvent-transform",
+    "prop:x5-z5-automorphism",
   ],
+  cites: ["washington1997"],
   tags: ["brings-surface", "trefoil", "cinquefoil", "chirality", "sqrt5"],
 });

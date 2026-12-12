@@ -1559,10 +1559,25 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "Lean (old ref K61.edge_0 is one edge identity; partial Backing file HyperbolicKnotShapeFields proves all edge equations of 4_1, 5_2, 6_1, 7_2 at every root and both 4_1 cusp equations in product form) does not prove that the tabulated polynomials are irreducible over Q (the minimal-polynomial / field-degree column) nor the discriminants."
+      },
+      {
+        "field_hash": {
+          "md": "8842034da540",
+          "ts": "5fb1ec01ad81"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rv-vol4a-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:34:12.379Z",
+        "reviewed_sha": "51955dbf0c73e5d987b56e22501174a8d663541e",
+        "evidence": "Statement (every complex root t of P; shapes avoid 0,1; all edge equations; 4_1 both cusp equations) = lean/QOU/MassTheory/Backing/HyperbolicKnotShapeFields.lean hyperbolic_knot_shape_fields (GeneratedGluing minpolys match the table; triangulation ht carries ≠0,1; fig8_cusp gives both 4_1 cusp rows); compiled, axioms standard. Proof explains clearing denominators, divisibility by P at every root, 4_1 worked in full. Minimality/discriminants moved to rem:hyperbolic-knot-shape-field-degrees (I rechecked the mod-p irreducibility claims there)."
       }
     ]
   },
-  "updated_at": "2026-12-07T19:13:01.188Z",
+  "updated_at": "2026-12-11T15:34:12.379Z",
   "label": "prop:hyperbolic-knot-shape-fields",
   "kind": "proposition",
   "paths": {

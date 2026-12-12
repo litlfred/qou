@@ -1,0 +1,129 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-11T15:20:42.209871+00:00",
+  "commitSha": "10141cf6da8880cd42e1a4f3e091c06d4bc5ab58",
+  "assertions": [
+    {
+      "name": "prediction_P-W1",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md"
+    },
+    {
+      "name": "prediction_P-W2",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md"
+    },
+    {
+      "name": "prediction_P-W3",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md"
+    },
+    {
+      "name": "prediction_machinery_7of7",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 13,
+  "computation": "weitzenbock-orbit-term",
+  "scriptFile": "weitzenbock_orbit_term_probe.py",
+  "scriptHash": "b4d534369195",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/weitzenbock_orbit_term/weitzenbock_orbit_term_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/weitzenbock_orbit_term/weitzenbock_orbit_term_probe.py"
+  },
+  "description": "qou-nk50: degree-zero part of the q-Dirac square on 0-forms (R-fib, R-rad), C_K l.s, crude gap test; nothing wired.",
+  "data": {
+    "C_K": "0.06710737577110122308",
+    "gap_production": {
+      "closures": [
+        2,
+        8,
+        20,
+        28,
+        50,
+        82,
+        126
+      ],
+      "hits": 7,
+      "false_pos": 0
+    },
+    "gap_R-fib": {
+      "closures": [
+        2,
+        8,
+        16,
+        20,
+        40,
+        58,
+        70
+      ],
+      "hits": 3,
+      "false_pos": 4
+    },
+    "gap_R-rad": {
+      "closures": [
+        2,
+        8,
+        14,
+        20,
+        40,
+        56,
+        70
+      ],
+      "hits": 3,
+      "false_pos": 4
+    },
+    "shape_R-fib": {
+      "1": "0.107414605533192",
+      "2": "0.107219535824405",
+      "3": "0.107166037542586",
+      "4": "0.107144052390244",
+      "5": "0.107132930331211",
+      "6": "0.107126535567066"
+    },
+    "spread_N6_R-fib": "0.346101114908981",
+    "shape_R-rad": {
+      "1": "-0.101365019878705",
+      "2": "-0.101557035599395",
+      "3": "-0.101610197403365",
+      "4": "-0.101632107468581",
+      "5": "-0.101643205609526",
+      "6": "-0.101649590907762"
+    },
+    "spread_N6_R-rad": "-0.328406370625076"
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}
