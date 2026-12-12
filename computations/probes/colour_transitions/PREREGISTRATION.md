@@ -29,3 +29,9 @@ Hückel 1931; Mulliken (valence-state and H2 B-X, Rydberg assignments); Herzberg
 ## 4. Count table (to be filled by the probe, reported in the PR body)
 | Arm | molecules | fitted inputs | Conditional class | derived | error |
 Filled at run time. Starting state: 1 molecule scored (C=O), 0 fitted identified (unverified), 1 Conditional class (conj:organic-gb-confinement-toolbox-hypothesis).
+
+## 5. Amendment (2026-12-12, before any run): chain-length arm E
+Diagnostic from the committed witness (references unverified, typed in the script): ref/pred gap ratio = 0.991, 0.886, 0.859, 0.824, 0.765 at N=1,2,3,4,11. The model gap is too small by a growing factor. Candidate causes, not yet separated: (i) the Peierls floor 2(t1-t2)=2 t1 h sets the N→∞ colour (about 630 nm) with no input from length; (ii) hops beyond nearest neighbour are exactly zero; (iii) correlation/excitonic shifts that single-particle gaps ignore.
+- **E1 (floor test):** plot gap(N) minus floor against 1/N. If the residual is the problem, (i) is exonerated; if the floor itself is too small, (i) is the cause.
+- **E2 (distance-decaying hops, parameter-free only):** add hops t(d) between sites at braid distance d with decay forced by q0 (candidates: t(d) = t1 q^{-d(d-1)/2}-type q-Gaussian, or a Hahn–Exton/q-Bessel single heat mode, using QBesselHeatTraceSingleMode). Any decay rate chosen after seeing a comparison is a fit and is reported as such. Falsifier: if no q0-forced decay brings N=2,3,4 within 10 % of sourced references, report scope-(a) negative for distance-decay as the sole mechanism (not a structural exclusion).
+- Literature caveat: no source maps a knot or braid type to a dispersion family (survey, PR 11065), so E2 is exploratory.
