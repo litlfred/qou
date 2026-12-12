@@ -102,3 +102,22 @@ Result (all preregistered predictions held): **the closure of sigma_0^4 is not T
 What relation does hold: both are torus links T(p,q); the first is the boson word of the weak doublet (genus 1), the second is the force-carrier knot of the genus-4 pair (T(2,9), T(3,5)), saturating (m-1)(k-1) = 2g with g = 4. They are different objects at different genus strata, as the particle (boson word) and the force operator (carrier knot). **I found no corpus statement of a map between them**, and this probe found none that is topological. Any link would have to come through the Hecke or Wedderburn side (for instance the shared Plancherel weights of H_3), which is untested here. Not claimed.
 
 Negatives and limits: the Alexander polynomial printed by the probe carries a normalisation artifact (division by a cyclotomic factor); the numerators and the component counts are what the table relies on. The Jones polynomial was not computed. Whether the **Hecke traces** of the two words are related (the QOU-relevant relation) is untested.
+
+### 6b. The Hecke / Wedderburn side (owner via coordinator: try the remaining route)
+
+Preregistration: `computations/probes/weak_carrier_link/PREREGISTRATION_HECKE.md` (written first). Probe `probe_hecke.py`, output `probe_hecke.out.txt` (sympy, exact). Representation: the three irreps of H_3(q), (3), (2,1), (1^3), with the (2,1) block built from the Hecke and braid relations (the solver returns the real symmetric form). The convention-D Markov weights come out of the three Markov conditions: y_(1^3) = 0, y_(2,1) = q^2/(q^2+1)^2, y_(3) = (q^4+1)/(q^2+1)^2, consistent with z_D = q^3/(q^2+1).
+
+| word | chi_(3) | chi_(2,1) | chi_(1^3) | tr_M (convention D) | value at q0 = 1.10997858 |
+|---|---|---|---|---|---|
+| sigma_0^4 (W word, T(2,4)) | q^4 | q^4 + q^-4 | q^-4 | (q^8+q^4-q^2+1) / (q^2(q^2+1)) | 1.30548 |
+| (sigma_0 sigma_1)^5 (T(3,5)) | q^10 | **-1** | q^-10 | q^2(q^12+q^8-1) / (q^2+1)^2 | 1.18748 |
+| decoy T(2,5) | q^5 | rational in q | -q^-5 | (q^10+q^6-q^4+q^2-1) / (q^3(q^2+1)) | 1.12145 |
+| decoy T(3,4) | q^8 | -1 | q^-8 | q^2(q^10+q^6-1) / (q^2+1)^2 | 0.91725 |
+
+Results against the predictions:
+- **H1 held.** The characters differ in every irrep. Structure: Delta^2 = (sigma_0 sigma_1)^3 is central, equal to q^6, 1, q^-6 on (3), (2,1), (1^3) (proved in the output). So (sigma_0 sigma_1)^5 = Delta^2 (sigma_0 sigma_1)^2 acts on the (2,1) block as an order-3 element with eigenvalues the primitive cube roots of unity, trace -1, **independent of q**. The W word has trace q^4 + q^-4 there. No shared character.
+- **H2 held.** tr_M differs as a rational function: the difference is -(q^2-q+1)(q^2+q+1)(q^12-q^10+q^8-q^6-q^4+q^2-1) / (q^2 (q^2+1)^2). No identity.
+- **H3 (null coincidence).** The difference has exactly one real root above 1, q = 1.121498. It is **not** q0 (q0 = 1.109979, 1.04 % away). Nothing derives that root and nothing is wired to it.
+- **Plancherel weights (the shared structure).** Both words are evaluated against the **same** weights (y_(3), y_(2,1), 0). The (1^3) block carries zero weight in both, so only the symmetric and the mixed block matter. In those blocks the W word has the nonconstant trace q^4+q^-4 and the T(3,5) word the constant -1.
+
+Conclusion on the owner's "both, relate them": there is **no identity** (topological or through the H_3 characters or Markov trace) between the W word and the T(3,5) carrier. The only structural relation found is that they are two torus words, in B_2 and B_3, that live over the same H_3 irreps and the same convention-D weights, one acting as a quartic power in the (2,1) block and the other as an order-3 element there. Whether the corpus intends T(3,5) as the carrier of the force and sigma_0^4 as the boson is a statement of role, not of equality; the catalogue keeps both. Not done: the colored Jones polynomial (needs the higher irreps of H_n, n > 3), and Hecke traces in H_n for n > 3.
