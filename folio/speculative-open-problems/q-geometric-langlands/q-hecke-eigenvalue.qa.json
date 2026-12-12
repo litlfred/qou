@@ -1228,6 +1228,40 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b6031afdb883",
+          "ts": "c244535fe8ea"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:drain-narrative-lean-2026-12-12",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-12T01:11:52.209Z",
+        "reviewed_sha": "b0b87560ef53e9f7686efd80a5369d657d8fd5d1",
+        "severity": "major",
+        "evidence": "Class B scope mismatch (first review), recorded by the block's 2026-11-29 caveat. lean.ref QOU.QGeometricLanglands.q_hecke_eigenvalue proves only that two eigensheaves with the same specialisation and holonomy residues have equal eigenvalues, by projecting the field eigenvalue_unique of the hypothesis class FibreFunctorRigidity. The md states that L_q is uniquely determined by the Aut^⊗(τ)-equivariantisation of the Hecke eigenvalue data {V_λ(L_q)_x}, i.e. a reconstruction statement; the equivariantisation is not formalised, and uniqueness is assumed via the class field rather than derived from fibre-functor rigidity as the md says.",
+        "notes": "Fix options for the owner: narrow the md to the uniqueness statement conditional on FibreFunctorRigidity, with the equivariantisation reconstruction a tracked conjecture; or formalise the reconstruction."
+      },
+      {
+        "field_hash": {
+          "md": "56b4392de3af",
+          "ts": "c244535fe8ea",
+          "lean": "b3d6146f9c27",
+          "lean_statement": "34ce052eb2ed"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:drain-2026-12-12-narrow",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-12T02:49:49.034Z",
+        "reviewed_sha": "ddfbbaf1b04620a69e01383e3363cb22adaabe5f",
+        "evidence": "Statement narrowed to uniqueness of the eigenvalue under the FibreFunctorRigidity hypothesis, as proved by q_hecke_eigenvalue (QGeometricLanglands) by projecting eigenvalue_unique. The equivariantisation reconstruction is stated as not proved here. Read-only check; not compiled."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2465,6 +2499,6 @@
       }
     ]
   },
-  "updated_at": "2026-08-22T06:35:51.370Z",
+  "updated_at": "2026-12-12T02:49:49.034Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

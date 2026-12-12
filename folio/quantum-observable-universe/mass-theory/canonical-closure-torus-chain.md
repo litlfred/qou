@@ -38,7 +38,9 @@ sublinks of consecutive pairs are *not* $(2, 2\,\mathrm{lk})$-torus links, and
 the components are not unknots -- which is a second, independent reason the
 Borromean (Brunnian) picture does not describe this closure.
 
-## Proof
+## Argument
+
+The argument below is complete except for its inputs: the chain form, the component count and the bridge-number bound are argued but not formalised, and the two topological facts it uses are cited to sources whose exact locators have not been checked (bean qou-72du).
 
 *Chain form.* Each nucleon block uses generator $3k$ seven times and generator
 $3k+1$ four times, in that order, and the interface to the next block is the
@@ -65,21 +67,21 @@ serpenoid picture that prompted this result becomes exact.)
 
 ## What is proved, what is checked, what is cited
 
-The algebra is proved: the Seifert form
-of $T(2,n)$ is unimodular for every odd $n$; the continuant of $V - X V^{\mathsf T}$
-satisfies $(X+1) D_{2g} = X^{2g+1} + 1$, so the Alexander polynomial is
-$(X^n+1)/(X+1)$ and divides $X^{2n}-1$; the floor $2A+1 \le b \le 3A$ is
-bookkeeping from $\mu = A+1$ and $A$ knotted components.
+The algebra is proved in [the Seifert and Alexander algebra of $T(2,n)$](#prop:torus-knot-seifert-alexander): the Seifert form
+of $T(2,n)$ is unimodular for every odd $n$, and the continuant $D_{2g}$
+satisfies $(X+1) D_{2g} = X^{2g+1} + 1$ and divides $X^{2n}-1$. The floor
+$2A+1 \le b$ is arithmetic once $\mu = A+1$ and the $A$ knotted components are granted.
 The chain form and its exponents are verified exactly for $A \le 12$, and the
 symbolic predictions -- components, knot types, linking, and that $W'_A$ closes
 to the same link (Jones polynomial and per-component Jones) -- for $A \le 4$,
 by symbolic computation; a computational instance at $A \le 6$ is obtained
 via Reidemeister simplification and Vogel's algorithm. The two topological
 facts above are the
-[shared-strand decomposition](#prop:closed-braid-connected-sum), the curvature
-value is [Milnor's theorem](#prop:milnor-total-curvature-bridge), and the
+[shared-strand decomposition](#prop:closed-braid-connected-sum) and
+[Milnor's theorem](#prop:milnor-total-curvature-bridge); both are cited, and
+the exact theorem numbers in the cited sources are still to be checked. The
 identification of the components from their Jones polynomials is
-computational.
+computational. That is why the whole statement is recorded as a conjecture.
 
 ## Scope
 

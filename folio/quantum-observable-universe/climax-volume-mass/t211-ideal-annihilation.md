@@ -6,14 +6,14 @@ This remark maps the **consequences** of that algebraic annihilation across the 
 
 ## 1. Algebraic survival, physical death
 
-The torus knot $T_{2,11}$ validates every structural relation; it behaves as a perfectly sound element of the Iwahori--Hecke algebra:
+The structural relations J-1, J-2 and J-4 below are relations of [the jet catalogue](#rem:vertex-algebra-jet-relations-catalogue), which are part of the [conjectured jet presentation](#conj:vertex-algebra-jet-presentation) and are not among the relations proved in [the proposition](#prop:vertex-algebra-jet-relations). Conditional on those relations holding at every level, the torus knot $T_{2,11}$ satisfies each of them; it behaves as a perfectly sound element of the Iwahori--Hecke algebra:
 
-| Relation          | Status   | Detail                                               |
-| ----------------- | -------- | ---------------------------------------------------- |
-| Hecke (J-1)       | Survives | $T_1^{11} = a_{11}(u) T_1 + a_{10}(u) \in H_2(R, q)$ |
-| Frobenius (J-2)   | Survives | $\mathrm{tr}_M(T_1^{11} \cdot T_\beta) \neq 0$       |
-| Jones polynomial  | Survives | $J_{T_{2,11}}(q) \neq 0$                             |
-| Translation (J-4) | Survives | Lifts to all brane levels                            |
+| Relation (catalogue) | Status   | Detail                                               |
+| -------------------- | -------- | ---------------------------------------------------- |
+| Hecke (J-1)          | Survives | $T_1^{11} = a_{11}(u) T_1 + a_{10}(u) \in H_2(R, q)$ |
+| Frobenius (J-2)      | Survives | $\mathrm{tr}_M(T_1^{11} \cdot T_\beta) \neq 0$       |
+| Jones polynomial     | Survives | $J_{T_{2,11}}(q) \neq 0$                             |
+| Translation (J-4)    | Survives | Lifts to all brane levels                            |
 
 Yet the cohomological constraints annihilate it:
 

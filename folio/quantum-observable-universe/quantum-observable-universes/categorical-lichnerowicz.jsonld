@@ -5,14 +5,14 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-categorical-lichnerowicz",
+  "@id": "papers/quantum-observable-universe/blocks/rem-categorical-lichnerowicz-reduction",
   "@type": [
-    "folio-assistant-sci:Proposition",
+    "folio-assistant-core:Remark",
     "doco:Section"
   ],
-  "label": "prop:categorical-lichnerowicz",
-  "kind": "proposition",
-  "title": "Categorical Lichnerowicz identity from a $q$-Weitzenböck identity",
+  "label": "rem:categorical-lichnerowicz-reduction",
+  "kind": "remark",
+  "title": "Reduction of the categorical Lichnerowicz conjecture to a $q$-Weitzenböck identity",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-categorical-dirac-operator",
     "papers/quantum-observable-universe/blocks/rem-hodge-laplacian-relation",
@@ -21,8 +21,9 @@
     "papers/quantum-observable-universe/blocks/def-categorical-instanton",
     "papers/quantum-observable-universe/blocks/conj-categorical-reeb-exists",
     "papers/quantum-observable-universe/blocks/ex-categorical-reeb-brings",
-    "papers/quantum-observable-universe/blocks/prop-reeb-u1-chart-swap"
+    "papers/quantum-observable-universe/blocks/conj-reeb-u1-chart-swap"
   ],
+  "interprets": "papers/quantum-observable-universe/blocks/conj-categorical-lichnerowicz",
   "cites": [
     "references/lichnerowicz1963",
     "references/woronowicz1989"

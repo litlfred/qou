@@ -1,0 +1,21 @@
+{
+  "description": "Diagnostic shell ablation on the beta small-Q tail; nothing wired.",
+  "allPassed": true,
+  "checks": {
+    "n": true
+  },
+  "data": {
+    "n": 1009,
+    "n_tail": 16,
+    "tail_median_abs_shell_step": "0.44743",
+    "tail_max_abs_shell_step": "2.0293",
+    "tail_rms_shell_on": "4.65836",
+    "tail_rms_shell_off": "4.91128",
+    "all_median_on": "1.22076",
+    "all_median_off": "1.27191",
+    "all_median_change": "0.041894",
+    "tail_rows_with_nonzero_shell_step": 16,
+    "P8_confirmed": true,
+    "P9_confirmed": false
+  }
+}

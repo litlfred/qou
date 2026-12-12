@@ -1251,6 +1251,23 @@
         "severity": "major",
         "evidence": "Lean proves items 1 and 4 only, over ℝ and only as q → 1⁺ (ℏ → 0, \\|Ω\\|→ ∞). Items 2 (d_q → d), 3 (R(q) → id⊗id), the claim 𝓛(A_q) = 𝒪(B_cl), and the Serre-duality descent are not encoded (docstring defers to a `braiding_trivializes` field). No `prf:` block",
         "notes": "Hand review 2026-11-15 (statement vs Lean); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "b475880362b1",
+          "ts": "96cb71ed8af9",
+          "lean": "c0411b519e9c",
+          "lean_statement": "ac6192b377ea"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-r3-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T19:53:13.158Z",
+        "reviewed_sha": "41cbba6f0dcd37da4c397e8414cb34ab34827ce8",
+        "evidence": "quantum-gap-collapse.lean:177 quantum_gap_collapse compiled (std axioms): item 1 planck->0 and item 4 reebPeriod->atTop on nhdsWithin 1 (Ioi 1), item 2 jacksonDeriv of every real polynomial at z!=0 on 𝓝[≠]1; matches the new .md directions (1,4 from above, 2 punctured). Item 3 = braiding_monodromy_collapse (axioms propext, Quot.sound) from clause 3 of the classical limit functor, as proof.md Item 3 explains. Proof.md steps (continuity of hbar, inverse through positives, slope of f between z and qz, [n]_q) are the Lean steps. Serre-duality identification excluded from the theorem and in the remark."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2492,6 +2509,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-15T21:55:08.422Z",
+  "updated_at": "2026-12-11T19:53:13.158Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

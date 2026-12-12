@@ -1,4 +1,4 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
 /**
  * The canonical atomic word, once its averaged letters are resolved to a
@@ -7,14 +7,16 @@ import { proposition } from "../../schema/builders";
  * with one unknot, of bridge number exactly 2A+1, and Milnor's infimum of
  * total curvature over its isotopy class is 2π(2A+1).
  *
- * Exponent bookkeeping and the Seifert-form algebra are in
+ * Restated as a conjecture 2026-12-11 (bean qou-72du); the Seifert-form algebra is
+ * prop:torus-knot-seifert-alexander. Exponent bookkeeping and the Seifert-form algebra are in
  * `lean/QOU/Mass/TorusKnotPages.lean` (sorry-free). The two topological
  * facts — composite closed braids, and removing a T(2,±1) band — and Milnor's
  * theorem are classical and cited; the chain form itself is verified exactly
  * for A ≤ 12 by `the_canonical_closure_is_a_chain_of_torus_links_probe.py`.
  */
-export default proposition({
-  label: "prop:canonical-closure-torus-chain",
+export default conjecture({
+  label: "conj:canonical-closure-torus-chain",
+  tracking: ["qou-72du"],
   title:
     "The canonical closure is a chain of $(2,\\mathrm{odd})$-torus knots: bridge number $2A+1$ and total curvature $2\\pi(2A+1)$",
   lean: {
@@ -27,8 +29,8 @@ export default proposition({
     "def:canonical-braid-interface-composition",
     "prop:closed-braid-connected-sum",
     "prop:milnor-total-curvature-bridge",
+    "prop:torus-knot-seifert-alexander",
   ],
-  proofs: ["prf:canonical-closure-torus-chain"],
   cites: ["milnor1950", "birman1974"],
   tags: [
     "mass-theory",
@@ -41,6 +43,7 @@ export default proposition({
     "draft",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Restated as a conjecture by the result-completeness drain (owner standing rule 2026-12-11, verbatim \"Yes, standing rule (Recommended)\", rules 1 and 4), tracked by qou-72du. The Lean-proved part, the unimodular Seifert form and the continuant of $T(2, 2g+1)$, is kept as prop:torus-knot-seifert-alexander. What remains open here: the chain form and exponent table (argued block by block, checked for $A \\le 12$, not formalised), and the topological steps, which rest on prop:closed-braid-connected-sum and prop:milnor-total-curvature-bridge, whose locators in birman1974 and milnor1950 could not be checked against the sources in two drain rounds. `curvature_floor` is the arithmetic step from $\\mu = A+1$ and $A$ knotted components to $b \\ge 2A+1$ only." },
     {
       kind: "note",
       date: "2026-11-24",

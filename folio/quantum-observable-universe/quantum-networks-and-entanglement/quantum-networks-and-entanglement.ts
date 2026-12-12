@@ -22,6 +22,7 @@ export default chapter({
         "quantum-networks-intro",
         "electrical-networks-kron-intro",
         "electrical-network",
+        "reduced-mass-series-conductance-remark",
         "cellular-dirac-bridge",
         "cellular-dirac-bridge-proof",
         "kron-reduction",

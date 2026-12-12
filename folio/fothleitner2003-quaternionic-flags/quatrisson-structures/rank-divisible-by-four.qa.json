@@ -1,0 +1,42 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "cd6fdfd5662f",
+          "ts": "02de84e9ad62"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:drain-narrative-lean-2026-12-12",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-12T01:11:39.295Z",
+        "reviewed_sha": "b0b87560ef53e9f7686efd80a5369d657d8fd5d1",
+        "severity": "major",
+        "evidence": "Class B, the statement is false (first review). The md is Lemma 3.6 as printed ('the rank of ξ is divisible by 4'); its own erratum E3.1 (author-adjudicated 2026-12-04) gives the counterexample ξ = e0∧e1∧e2∧e3 + e2∧e3∧e4∧e5 on R^8, rank 6, and withdraws the lemma. lean.ref lemma_3_6_as_printed is the printed statement kept with sorry; rank_xi_not_dvd_four is the refutation. A result block whose statement is withdrawn as false cannot be proved here and cannot agree with a Lean that has no proof.",
+        "notes": "Fix: retire the result block to a remark recording the withdrawn lemma and the erratum (the Lean refutation stays as the formal record); needs the owner's confirmation since it changes a block's kind."
+      },
+      {
+        "field_hash": {
+          "md": "80465d3e5a84",
+          "ts": "cd1de6fda7fa",
+          "lean": "7c4d38725f95",
+          "lean_statement": "d714b417bf9b"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:drain-2026-12-12-narrow",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-12T02:47:59.519Z",
+        "reviewed_sha": "61ddcca452e32827487771bfed79d1540b20681d",
+        "evidence": "Retired from a lemma to a remark; it no longer claims a result. Its counterexample matches RankErratum.lemma_3_6_false / rank_xi / rank_xi_not_dvd_four."
+      }
+    ]
+  },
+  "updated_at": "2026-12-12T02:47:59.519Z"
+}

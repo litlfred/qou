@@ -1345,6 +1345,23 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "lean.ref QOU.Observations.TraceLocalityMeetsGsNonLocality.HasReconciliation (lean/QOU/Observations/TraceLocalityMeetsGsNonLocality.lean:35) is a class, not a theorem: it carries trM, markovParameter, generator as data and the conclusion as a field 'markovLocality : ∀ x n, trM (x * generator n) = markovParameter * trM x'. No instance exists in the Lean tree, it is not tied to H_n(q) or σ_n, and it has no σ_n^{-1} / z_- = z - (q - q^-1) clause. The .ts caveat (2026-11-29) already records that the proposition is not formalised.",
         "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      },
+      {
+        "field_hash": {
+          "md": "e096f2a01c24",
+          "ts": "9d75b49a80c4",
+          "lean": "d857751d0fd6",
+          "lean_statement": "71a1b7a62f4c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-3-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T14:31:50.411Z",
+        "reviewed_sha": "5af65be7e3c17e2328f039e2f7436039a8c3fd1e",
+        "evidence": "markov_locality_single_crossing: from the Hecke relation sigma^2 = (q - q^-1) sigma + 1, sigma^-1 sigma = 1 and tr(x sigma) = z tr(x), tr(x sigma^-1) = (z - (q - q^-1)) tr(x); hecke_inv_eq gives sigma^-1 = sigma - (q - q^-1). This is exactly the narrative (positive clause = Markov property, negative clause by the quadratic relation and linearity). Ring-first, K-linear tr. Reviewer dropped a stale 'Part (1)' label. Compiled rc=0, axioms propext, Quot.sound."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2543,6 +2560,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T23:52:35.891Z",
+  "updated_at": "2026-12-11T14:31:50.411Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

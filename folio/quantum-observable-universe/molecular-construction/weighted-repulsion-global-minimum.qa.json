@@ -18,8 +18,25 @@
         "reviewed_at": "2026-12-11T15:37:27.555Z",
         "reviewed_sha": "338ac49242b6786645e1c967253331530c779d66",
         "evidence": "Lean compiles sorry-free (scripts/lean-verify.sh). Constants match: Lean pairEnergy is the ordered sum (=2E), pairEnergy_sub_eq gives ordered gap sum + mu|sum v p|^2; halving gives the statement's sum_{i<j} gap + (mu/2)|sum v p|^2 (md:10). Certificate (md:4) = hcert (lean:95, symmetric so ordered pairs equivalent). Hypotheses match: unit norms (hp, hp0), distinct points (hsep, hsep0), mu>=0, w>=0 for minimality (weaker than md:1 positive) and w>0 for uniqueness (pairEnergy_eq_imp_dist_eq). Independently verified with sympy: one-pair identity; NH3 balance -3c, distances sqrt3 sin(theta), sqrt(2-2c), squared ratio = 9(1-c)^3[3q^4(1+c)^3-8c^2]; C2H4 balance, distances 2cos(psi/4), 2sin(psi/2), ratio <=> 4q sin^3 t = cos 2t; H2O: certificate ratios are exactly dE/da=dE/db=0 (residual 0). Rank-one Lagrange-matrix paragraph (proof.md:25) correct incl. N>=3 sign argument. Per-molecule certificates and v_i>0 are narrative algebra plus producer check (witness C_global_certificate_PROOF, all passed, spread<1e-100); not in Lean, attributed in lean docstring:32-33. No empirical value enters: the theorem is q-free; NH3 c<0 and C2H4 psi<pi hold for every q>0; only H2O's choice of root (a,b<90 deg, true critical point) uses the producer's numeric gradient assert at the pinned q. Notes (non-blocking): uniqueness in Lean stops at equal pairwise distances, the isometry step is narrative (proof.md:23); .ts:8 lean.validation still 'not_checked' and lean ref omits pairEnergy_eq_imp_dist_eq; lean docstring:31 says Lagrange matrix 'equals mu v v^T' while proof.md:25 has the factor 1/2 (M=1/2 w w/d^3)."
+      },
+      {
+        "field_hash": {
+          "md": "ddd23eb956df",
+          "ts": "c6ccf41819d6",
+          "lean": "15a3b27dc651",
+          "lean_statement": "6033a03103c0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-12-drain",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-12T03:08:50.668Z",
+        "reviewed_sha": "05ec9c874b1312393b1d20c42e3c773c97adee42",
+        "evidence": "Re-review against lean hash 15a3b27dc651 (was c5e9af220ffe). Diff of the .lean since the reviewed sha 338ac49242 is a docstring-only change (rank-one Lagrange matrix wording); md/ts unchanged; no statement changed. Re-derived by hand: one-pair identity (d=2,e=1 check), summation to E(p)-E(p0)=sum gap + (mu/2)|sum v p|^2, NH3 cubic 3q^4(1+c)^3=8c^2, C2H4 4q sin^3 t = cos 2t, v for all four. Lean pairEnergy_global_min (w>=0) and pairEnergy_eq_imp_dist_eq (w>0) match the narrative hypotheses (unit norms, distinct points, mu>=0, certificate, sum v p0=0). Per-molecule certificates and v_i>0 are narrative algebra plus producer, not in Lean (attributed in lean docstring). Lean compile not re-run by me; coordinator reports lean-direct clean, axioms propext/Classical.choice/Quot.sound."
       }
     ]
   },
-  "updated_at": "2026-12-11T15:37:27.555Z"
+  "updated_at": "2026-12-12T03:08:50.668Z"
 }

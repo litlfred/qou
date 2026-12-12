@@ -119,6 +119,15 @@ compares against an origin/main that is ahead of HEAD.
   `ModuleCat` (`T3`) and `Matrix`/`[Field]` (`T4`) in post-transcription modules.
   After uplifting an existing module to a lower stage, lock in the gain with
   `python3 scripts/pre-transcription-audit.py --shrink`.
+- **matrix-use** (owner 2026-12-12, *"change all lean Matrix uses to End() uses
+  where possible"*): restate structural statements over a `Monoid` / `Module.End`
+  and keep entry literals in a thin concrete file. Technique, applicability test,
+  shard procedure and inventory: [`matrix-to-end`](matrix-to-end.md). After a
+  drop, lower the baseline with `scripts/matrix-use-ratchet.py --shrink`.
+- **Choosing where to strangle** (owner 2026-12-12): rank shards with
+  `scripts/strangler-rank.py <ratchet>` (the graph-detangle skills: downstream
+  counts over modules reachable from `QOU.lean`, import-cycle check, directory
+  cut points), not by hand. Report the ranking method in the PR body.
 - **baseline grew:** never absorb growth. The only legitimate growth is a
   designed admit (`base-ring-audit.py --shrink` admitting a module that left the
   transcendental baseline, `coev-routing-audit.py --admit-moved` on a git
@@ -161,3 +170,23 @@ merges.
    baseline. Closing does not end the work: this guard is what keeps it closed.
 3. When a ratchet goes red on main, find the PR that crossed (the diff tool on
    each recent merge), tell its thread, and fix forward.
+
+## Where the technique lives now (2026-12-12)
+
+The general process, the Lean specialisation and one technique skill per
+strangler are in the knowledge graph, not here: `code-strangulation`
+(cat-harness `sdlc-core`, process `Process_CodeStrangulation`),
+`lean-strangler` (folio-assistant-sci, process `Process_LeanStrangler`) and
+`lean-strangler-<id>` for each ratchet above, including `matrix-to-end`.
+qou's milestones are instances, recorded with their beans and PRs in
+[`docs/coordination/strangler-instances.json`](../../docs/coordination/strangler-instances.json).
+This file stays the qou preflight; where it and a KG skill disagree, the KG
+skill wins.
+
+Rules added 2026-12-12: choose the next shard by ranking with the
+`graph-detanglement` skill (downstream count, cut points, cycles), not by hand;
+state Matrix uses as `Module.End` statements over a commutative ring with
+freeness only where needed (owner: generality, not shorter proofs); one git
+worktree per agent; after a rebase-merge, merge main into stacked branches
+instead of rebasing them; run `strangler-ratchet-diff.py` in the background
+(about 5 minutes).

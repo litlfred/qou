@@ -63,7 +63,7 @@ theorem delta_neg_nat (n m : ℕ) :
       (HasseNewton.d n m : ℂ) =
         (-1 : ℂ) ^ n * (n.factorial : ℂ) * (Nat.stirlingSecond (m + 1) (n + 1) : ℂ) := by
   constructor
-  · rw [delta, HasseNewton.d]
+  · rw [delta_def, HasseNewton.d]
     push_cast
     refine Finset.sum_congr rfl fun k _ => ?_
     beta_reduce
@@ -95,7 +95,7 @@ theorem delta_one (n : ℕ) : delta n 1 = 1 / ((n : ℂ) + 1) := by
   have h1 := congrArg (fun q : ℚ => (q : ℂ)) h.1
   simp only [HasseDividedPower.hasseTermOne] at h1
   push_cast at h1
-  rw [delta, ← h1]
+  rw [delta_def, ← h1]
   refine Finset.sum_congr rfl fun k _ => ?_
   have hk : ((k : ℂ) + 1) ≠ 0 := by norm_cast
   beta_reduce
