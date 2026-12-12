@@ -15,3 +15,17 @@ Predictions (exact thresholds, fixed before the run):
 - A5 Shell: the worsened set is enriched near magic by a factor above 1.3 against the base rate of near-magic transitions in all 1477.
 - A6 Chain fit: the share of the worsening carried by transitions whose parent or daughter chain has fewer than 6 members exceeds that group's share of transitions by a factor above 1.5 (unstable per-chain fits, not physics).
 Falsified: "a corpus object explains the sign" is falsified if A3, A4 and A5 all fail (no trend with A, no systematic sign, no shell enrichment); then the rise is scatter from per-chain coefficient noise and the Casimir replacement is simply not an alpha-Q quantity. A level constant is not applied anywhere. Part A5 and A6 report counts so a reader can recompute the factors.
+
+## Result (run 2026-12-12 after the preregistration commit 74fac23; witness alpha-q-casimir-drivers.witness.json, exact rationals)
+Reproduction: baseline median 1.02035 and R3 median 1.25150 on the same 1477 transitions, which agree with the Casimir thread's 102.04 % and 125.15 %. My preregistered check string "1.252" was a rounding slip (1.2515 rounds to 1.252 or 1.251 at three digits depending on the next digit), so the programmatic check reports False; the agreement with the thread's own 4-digit figures holds, and I treat the run as valid and say so here rather than rewrite the preregistration.
+| Prediction | Measured | Verdict |
+|---|---|---|
+| A1 top 25 % of transitions carry more than 60 % of the worsening | 74.5 % | confirmed |
+| A2 median abs d larger at A 150-399 than at 20-149 | 2.89 vs 1.04 MeV | confirmed |
+| A3 abs Spearman(d, A) above 0.3 | -0.193 | falsified |
+| A4 same-sign systematic overshoot (both shares above 60 %) | s0 > 0 in 43.6 %; d > 0 in 29.9 % (so d < 0 in 70.1 %) | falsified as stated (s0 is mixed-sign) |
+| A5 worsened set enriched near magic by a factor above 1.3 | 25.3 % vs base 30.7 %, factor 0.82 | falsified (slightly depleted) |
+| A6 small-chain enrichment | no chain with fewer than 6 members exists at A >= 16 | not testable |
+Falsification rule: A3, A4 and A5 all fail, so "a corpus object explains the sign" is falsified for the objects tested (A trend, systematic overshoot, shell proximity).
+Structure of the rise (scope a, what is measured, not an explanation): R3 shifts alpha Q downward in 70 % of transitions (median d negative in every band: -0.82, -0.47, -2.30, -3.21 MeV for A 100-149, 150-199, 200-249, 250-399). It worsens where the baseline Q is already too low (A 150-199 median s0 -2.62 MeV, 75 % of transitions worsened, summed worsening +359; A 250-399 median s0 -1.33, 88 % worsened, +118) and improves or is neutral where the baseline is near zero or too high (A 100-149 summed -29, A 200-249 summed -19, median s0 +0.14). The d is the A-slope of the per-chain Casimir correction at fixed Tz (Tz cancels between parent and daughter), so the sign of the rise is set by whether the per-chain coefficients grow with A, not by any shell or isospin object tested here. The 15 largest individual worsenings are all at A 157-198 (Z 66-80, N 91-118), i.e. the deformed rare-earth to Pt-Hg region, where the baseline error is already 3-9 MeV.
+Open (not tested, no corpus object proposed): whether the per-chain k_A trend with A has a closed form; the deformed region would then need its own term. Nothing wired.
