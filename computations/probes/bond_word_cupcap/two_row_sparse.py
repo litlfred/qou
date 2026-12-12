@@ -100,26 +100,49 @@ class TwoRowSparse:
             raise ValueError(kind)
         return _to_fix(c, P), d
 
-    def trace(self, word):
+    @staticmethod
+    def _block_rows(dim, gens, word, letters, rows):
+        """Diagonal entries (i, i) of W = product of the word, for i in rows.
+
+        Row i of W is e_i^T L_1 ... L_m and rows never mix, so a chunk of rows
+        is processed independently; memory is len(rows) * dim, not dim^2."""
+        P = PREC_BITS
+        acc = np.zeros((len(rows), dim), dtype=object)
+        for a, i in enumerate(rows):
+            acc[a, i] = 1 << P
+        ar = np.arange(dim)
+        for kind, g in word:
+            c, d = letters[kind]
+            diag, off, perm = gens[g]
+            dcoef = c + d * diag
+            new = acc * dcoef[None, :]
+            ks = np.nonzero(perm != ar)[0]
+            if len(ks):
+                new[:, ks] = new[:, ks] + acc[:, perm[ks]] * (d * off[ks])[None, :]
+            acc = new >> P
+        return sum(int(acc[a, i]) for a, i in enumerate(rows))
+
+    def trace(self, word, chunk=1500, processes=1):
         P = PREC_BITS
         tot = arb(0)
         letters = {k: self._letter(k) for k in "SIAE"}
         for dim, gens, weight in self.blocks:
-            acc = np.zeros((dim, dim), dtype=object)
-            for i in range(dim):
-                acc[i, i] = 1 << P
-            one = 1 << P
-            for kind, g in word:
-                c, d = letters[kind]
-                diag, off, perm = gens[g]
-                dcoef = c + d * diag  # at scale 2^P (c is scale 2^P, diag scale 2^P)
-                # acc*(c*1 + d*s): column k gets acc[:,k]*(c + d*diag[k]) + acc[:,perm[k]]*d*off[k]
-                moved = perm != np.arange(dim)
-                new = acc * dcoef[None, :]
-                if moved.any():
-                    ks = np.nonzero(moved)[0]
-                    new[:, ks] = new[:, ks] + acc[:, perm[ks]] * (d * off[ks])[None, :]
-                acc = new >> P
-            t = sum(int(acc[i, i]) for i in range(dim))
-            tot += weight * (arb(t) / arb(2) ** P)
+            chunks = [range(s, min(s + chunk, dim)) for s in range(0, dim, chunk)]
+            if processes > 1 and len(chunks) > 1:
+                import multiprocessing as mpr
+                global _JOB
+                _JOB = (dim, gens, word, letters)
+                with mpr.get_context("fork").Pool(processes) as pool:
+                    parts = pool.map(_run_chunk, [list(c) for c in chunks])
+            else:
+                parts = [self._block_rows(dim, gens, word, letters, list(c)) for c in chunks]
+            tot += weight * (arb(sum(parts)) / arb(2) ** P)
         return tot
+
+
+_JOB = None
+
+
+def _run_chunk(rows):
+    dim, gens, word, letters = _JOB
+    return TwoRowSparse._block_rows(dim, gens, word, letters, rows)
