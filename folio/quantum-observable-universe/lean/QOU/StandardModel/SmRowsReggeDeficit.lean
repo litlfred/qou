@@ -4,7 +4,6 @@ Released under CC BY 4.0 license as described in the file LICENSE.
 -/
 import QOU.StandardModel.StandardModelCompletenessAndObstructions
 import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Module.LinearMap.Defs
 import Mathlib.Algebra.Module.Pi
 
 set_option autoImplicit false
@@ -70,18 +69,6 @@ theorem reggeDeficit_smul_left (c : R) (w δ : ι → R) (S : Finset ι) :
   unfold reggeDeficit
   rw [Finset.mul_sum]
   exact Finset.sum_congr rfl fun i _ => by simp [mul_assoc]
-
-/-- The deficit functional as an `R`-linear map in the deficits. -/
-def reggeDeficitLin (w : ι → R) (S : Finset ι) : (ι → R) →ₗ[R] R where
-  toFun δ := reggeDeficit w δ S
-  map_add' a b := reggeDeficit_add_right w a b S
-  map_smul' c δ := by simpa using reggeDeficit_smul_right c w δ S
-
-/-- The deficit functional as an `R`-linear map in the weights. -/
-def reggeDeficitLinW (δ : ι → R) (S : Finset ι) : (ι → R) →ₗ[R] R where
-  toFun w := reggeDeficit w δ S
-  map_add' a b := reggeDeficit_add_left a b δ S
-  map_smul' c w := by simpa using reggeDeficit_smul_left c w δ S
 
 /-- Empty hinge set contributes zero. -/
 theorem reggeDeficit_empty (w δ : ι → R) : reggeDeficit w δ (∅ : Finset ι) = 0 := by
