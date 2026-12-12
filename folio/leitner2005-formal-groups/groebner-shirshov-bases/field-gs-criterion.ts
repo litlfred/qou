@@ -9,6 +9,7 @@ export default proposition({
   ],
   tags: ["groebner-shirshov"],
   uses: ["def:admissible-system"],
+  tracking: ["qou-abi9"],
   provedIn: { cite: "li2002", locator: "Ch. 2, §2.4, Prop. 4.2" },
   cites: ["leitner2005", "li2002"],
 });

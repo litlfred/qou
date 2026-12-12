@@ -6,6 +6,7 @@ export default proposition({
   lean: { ref: "qou:QOU.LinkCarrier.MarkovTheorem", validation: "not_checked" },
   uses: ["def:polygonal-link-type", "prop:alexander-theorem"],
   cites: ["markov1936", "birman1974"],
+  tracking: ["qou-9aj2"],
   provedIn: { cite: "birman1974", locator: "Ch. 2 (Markov's theorem, first complete proof)" },
   tags: ["markov-theorem", "markov-moves", "braid-closure", "classical", "link-type"],
   authorNotes: [

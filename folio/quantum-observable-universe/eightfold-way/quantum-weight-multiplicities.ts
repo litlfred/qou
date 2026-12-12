@@ -4,6 +4,7 @@ export default proposition({
   label: "prop:quantum-weight-multiplicities",
   title: "Highest-weight modules of $\\mathcal{U}_q(\\mathfrak{g})$ have the weight multiplicities of $\\mathfrak{g}$",
   cites: ["rosso1988", "chari1994guide"],
+  tracking: ["qou-bfmq"],
   provedIn: { cite: "chari1994guide", locator: "Ch. 10, §10.1 (generic q; after Lusztig and Rosso 1988, Thm 2)" },
   tags: ["drinfeld-jimbo", "highest-weight", "weight-multiplicity", "classical", "quantum-group"],
   authorNotes: [

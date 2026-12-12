@@ -40,6 +40,7 @@ export default proposition({
   proofs: ["prf:skein-generation"],
   tags: ["skein", "generation", "homflypt"],
   cites: ["lickorish1997"],
+  tracking: ["qou-erc1"],
   provedIn: {
     cite: "lickorish1997",
     locator:

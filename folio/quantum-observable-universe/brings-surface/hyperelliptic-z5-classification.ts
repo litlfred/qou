@@ -9,6 +9,7 @@ export default theorem({
     "def:hyperelliptic-quintic",
   ],
   cites: ["bolza1887"],
+  tracking: ["qou-vzfb"],
   provedIn: {
     cite: "bolza1887",
     locator:

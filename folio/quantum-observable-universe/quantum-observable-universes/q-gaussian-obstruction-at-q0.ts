@@ -26,6 +26,7 @@ export default proposition({
     validation: "not_checked",
   },
   cites: ["bozejko-speicher1991", "simon1998"],
+  tracking: ["qou-i8u9"],
   provedIn: {
     cite: "bozejko-speicher1991",
     locator:

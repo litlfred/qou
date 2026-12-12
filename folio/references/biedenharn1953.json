@@ -9,7 +9,6 @@
       "given": "L. C."
     }
   ],
-  "container-title": "Journal of Mathematics and Physics",
   "issued": {
     "date-parts": [
       [
@@ -17,6 +16,8 @@
       ]
     ]
   },
+  "container-title": "Journal of Mathematics and Physics",
   "volume": "31",
-  "page": "287-293"
+  "page": "287-293",
+  "note": "Metadata copied from the committed references.bib entry (bean qou-rbib); DOI not verified here."
 }

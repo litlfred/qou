@@ -22,6 +22,7 @@ export default proposition({
     "rutherford1948",
     "young1901",
   ],
+  tracking: ["qou-jyax"],
   provedIn: {
     cite: "hoefsmit1974",
     locator:

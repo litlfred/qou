@@ -4208,6 +4208,12 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "bailliewagstaff1980" },
   // 2026-12-11: Euler number of the tangent bundle = Euler characteristic (Cor. 11.12), cited by lem:unit-tangent-euler-number.
   { id: "milnor-stasheff1974" },
+  // 2026-12-12 (bean qou-rbib): cited entries that had a references.bib line but no source JSON.
+  { id: "born1978" },
+  { id: "biedenharn1953" },
+  { id: "elliott1953" },
+  { id: "kauffman-lins1994" },
+  { id: "difrancesco-golinelli-guitter1997" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

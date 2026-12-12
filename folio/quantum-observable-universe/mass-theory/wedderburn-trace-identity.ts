@@ -21,6 +21,7 @@ export default proposition({
   },
   uses: ["prop:three-parameters-wedderburn"],
   cites: ["wenzl1988", "jones1987"],
+  tracking: ["qou-hqpv"],
   provedIn: {
     cite: "wenzl1988",
     locator:

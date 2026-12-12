@@ -9,6 +9,7 @@ export default proposition({
   ],
   tags: ["cartier-duality", "divided-powers"],
   uses: ["def:dvps", "def:co-group-object"],
+  tracking: ["qou-7645"],
   provedIn: { cite: "dieudonne1973", locator: "Ch. I, §2, no. 13 (I.2.13)" },
   cites: ["leitner2005", "dieudonne1973"],
 });

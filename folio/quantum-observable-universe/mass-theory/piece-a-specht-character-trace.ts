@@ -19,6 +19,7 @@ export default lemma({
   },
   uses: ["prop:jucys-murphy-central-elements-qou"],
   cites: ["macdonald1995", "jucys1974", "murphy1992", "sagan2001", "serre1977"],
+  tracking: ["qou-wxyt"],
   provedIn: {
     cite: "jucys1974",
     locator:

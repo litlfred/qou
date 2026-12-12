@@ -5,6 +5,7 @@ export default proposition({
   title:
     "Littlewood-Richardson coefficient $c^\\lambda_{\\mu\\nu}$ for Iwahori-Hecke branching",
   cites: ["wenzl1988", "ariki1996", "ram1991", "macdonald1995", "geckpfeiffer2000", "stanley1999"],
+  tracking: ["qou-g9ol"],
   provedIn: {
     cite: "macdonald1995",
     locator:

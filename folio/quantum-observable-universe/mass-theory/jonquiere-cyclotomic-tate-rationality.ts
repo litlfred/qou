@@ -15,6 +15,7 @@ export default proposition({
       "computations/jonquiere-cyclotomic-general.witness.json",
     status: "verified",
   },
+  tracking: ["qou-r5wd"],
   provedIn: { cite: "lewin1981", locator: "Jonquière's inversion relation for Li_n(z), evaluated at z = ζ_K" },
   cites: ["lewin1981", "bloch2000", "zagier1986"],
   tags: [

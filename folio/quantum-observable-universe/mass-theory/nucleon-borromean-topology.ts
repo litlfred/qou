@@ -13,6 +13,7 @@ export default lemma({
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
   ],
   label: "lem:nucleon-borromean-topology",
+  tracking: ["qou-xx66"],
   provedIn: { cite: "thurston1978", locator: "Ch. 6: the Gromov norm, hence the hyperbolic volume, of a Seifert-fibred link complement such as the Hopf link's is 0" },
   cites: ["thurston1978"],
   lean: { ref: "qou:QOU.MassTheory.nucleon_borromean_topology",
