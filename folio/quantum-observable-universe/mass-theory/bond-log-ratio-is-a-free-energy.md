@@ -88,7 +88,7 @@ difference; only the identification of that difference with the binding energy
 is open. The all-pairs extension is a separate
 matter and is retired for a separate reason: its bond multiset does not
 determine a braid word at all
-([the ordering ambiguity](#prop:canonical-closure-torus-chain)).
+([the ordering ambiguity](#conj:canonical-closure-torus-chain)).
 
 ## Why the reading cannot supply the identification — prior to all three misses
 

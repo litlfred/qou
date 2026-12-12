@@ -115,6 +115,22 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "lean.ref QOU.BraidsAndKnots.pontryagin_dual_coxeter_character_structural (pontryagin-dual-coxeter-character.lean:98) proves only '(∀ (φ ψ : ZMod 2 →+ ZMod 2), φ 1 = ψ 1 → φ = ψ) ∧ Equiv.Perm.sign (Equiv.swap 0 1 : Fin n) = -1'. The narrative claims S_n^ab ≅ Z/2 and Hom(Z/2, C^×) ≅ Z/2 canonically via the sign character, plus the identification with the bar-involution Z/2. None of these is stated: no abelianisation, no C^×-valued character group (endomorphisms of ZMod 2 are used instead), no isomorphism, no bar involution; sign(swap 0 1) = -1 is only surjectivity of sign, not that it is the abelianisation. Stub weakening (Class A): true, sorry-free facts that do not carry the theorem. The .ts caveat already admits this. Fix: prove Abelianization (Perm (Fin n)) ≃* Multiplicative (ZMod 2) for n ≥ 2 (via sign and Mathlib's closure of swaps), and (ZMod 2 →* ℂˣ) ≃ ZMod 2 (or Multiplicative (ZMod 2) →* ℂˣ), bundled; drop or separately formalise the bar-involution sentence.",
         "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      },
+      {
+        "field_hash": {
+          "md": "11a1c4841a18",
+          "ts": "1ecd4fe99627",
+          "lean": "bfb3913ca3c3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-3-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T14:27:20.308Z",
+        "reviewed_sha": "a4cee9961463bc4b1372fb411714270e36c0656d",
+        "evidence": "pontryagin_dual_coxeter_character for n >= 2: S_n^ab = Z^x via sign (abelianizationPermEquivSign, from commutator_perm_eq_alternatingGroup, proved for every n via 3-cycles conjugate to their squares), every character S_n^ab -> C^x is 1 or sign, and sign is non-trivial. Narrative Steps 1-3 are exactly these three Lean steps. Compiled rc=0, standard axioms."
       }
     ],
     "proof-statement-integrity": [
@@ -2177,6 +2193,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T23:53:08.489Z",
+  "updated_at": "2026-12-11T14:27:20.308Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }
