@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-qu-to-qou-terminal-fibre",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:qu-to-qou-terminal-fibre",
+  "kind": "remark",
+  "title": "Terminal fibre data at the end of descent",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-qu-to-qou",
+    "papers/quantum-observable-universe/blocks/prop-fiber-adjoint-involution"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/thm-qu-to-qou",
+  "tags": [
+    "descent",
+    "fibre-functor",
+    "involution",
+    "branch-points"
+  ],
+  "text": "qu-to-qou-terminal-fibre.md",
+  "provenance": "authored"
+}

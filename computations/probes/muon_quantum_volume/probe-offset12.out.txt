@@ -1,0 +1,5 @@
+production q0 = 1.1099785827513808076  F(q0) = 4.46913873577
+G_cl: c_eff = -543.772736752  derives-12 bar fail
+   energy-pin q0' = 1.12690727152355 (shift 1.52514e+7 ppb); muon residual -0.225912  gap bar fail
+G_q: c_eff = -544.804141416  derives-12 bar fail
+(G_q second step stopped by hand: its effective offset already fails the bar.)

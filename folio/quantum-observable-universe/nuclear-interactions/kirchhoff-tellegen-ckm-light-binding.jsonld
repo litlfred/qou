@@ -13,17 +13,13 @@
   "label": "prop:kirchhoff-tellegen-ckm-light-binding",
   "kind": "proposition",
   "title": "Kirchhoff--Tellegen port determinants for $A \\in \\{2, 3, 4\\}$: dineutron unbinding, deuteron gyrator boost, $P_3$ versus $K_3$ three-body residual dichotomy, and FCC Gershgorin positivity",
-  "uses": [
-    "papers/quantum-observable-universe/blocks/conj-kirchhoff-tellegen-port-reduction-hypothesis"
-  ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-kirchhoff-tellegen-ckm-light-binding"
   ],
   "cites": [
     "references/foster1924",
     "references/weyl1923",
-    "references/cautis-kamnitzer-morrison2014",
-    "references/ame2020"
+    "references/cautis-kamnitzer-morrison2014"
   ],
   "tags": [
     "kirchhoff-networks",
@@ -34,7 +30,7 @@
     "three-body-force",
     "nuclear-binding"
   ],
-  "leanRef": "qou:QOU.Nuclear.KirchhoffTellegenLightBinding.kirchhoff_tellegen_conditional_light_signs",
+  "leanRef": "qou:QOU.Nuclear.KirchhoffTellegenLightBinding.kirchhoff_tellegen_light_binding_items",
   "text": "kirchhoff-tellegen-ckm-light-binding.md",
   "leanSource": "kirchhoff-tellegen-ckm-light-binding.lean",
   "provenance": "authored"

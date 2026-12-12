@@ -16,11 +16,6 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-q-heat-kernel-peter-weyl"
   ],
-  "cites": [
-    "references/fulton-harris1991",
-    "references/drinfeld1990",
-    "references/kohno1987"
-  ],
   "text": "q-heat-kernel-peter-weyl-proof.md",
   "provenance": "authored"
 }

@@ -164,4 +164,46 @@ theorem golden_ratio_degeneration :
   rw [p3, p4, p5, p6, hs5]
   ring
 
+/-! ## The statement of `prop:descartes-elliptic-curve` -/
+
+/-- The colour cubic `X³ + (z+1)X² + (z²+z+1)X + (z³+z²+z+1)` of `prop:color-elliptic`. -/
+def colourCubic (X z : ℝ) : ℝ :=
+  X ^ 3 + (z + 1) * X ^ 2 + (z ^ 2 + z + 1) * X + (z ^ 3 + z ^ 2 + z + 1)
+
+/-- The shift `X = x - (z+1)/3` removes the quadratic term of the colour cubic. -/
+theorem colourCubic_shift (x z : ℝ) :
+    colourCubic (x - (z + 1) / 3) z =
+      x ^ 3 + (2/3 * z ^ 2 + 1/3 * z + 2/3) * x +
+        (20/27 * z ^ 3 + 5/9 * z ^ 2 + 5/9 * z + 20/27) := by
+  unfold colourCubic; ring
+
+/-- The `s`-forms of the coefficients at `z = s - s⁻¹`, `s ≠ 0`, with the factor `s² + s - 1`
+of `s³ r`. -/
+theorem coefficients_s_form (s : ℝ) (hs : s ≠ 0) :
+    2/3 * (s - s⁻¹) ^ 2 + 1/3 * (s - s⁻¹) + 2/3 =
+      (2 * s ^ 4 + s ^ 3 - 2 * s ^ 2 - s + 2) / (3 * s ^ 2) ∧
+    20/27 * (s - s⁻¹) ^ 3 + 5/9 * (s - s⁻¹) ^ 2 + 5/9 * (s - s⁻¹) + 20/27 =
+      5 * (s ^ 2 + s - 1) * (4 * s ^ 4 - s ^ 3 - 4 * s ^ 2 + s + 4) / (27 * s ^ 3) := by
+  constructor <;> field_simp <;> ring
+
+/-- **`prop:descartes-elliptic-curve`, as stated.** For `q > 0` and `s = √q`, the shift
+`X = x - (z+1)/3` carries the colour cubic at `z = s - s⁻¹` to `x³ + p x + r`, with `p`, `r`
+given by the `s`-forms and equal to `weierstrass_p q`, `weierstrass_r q`. -/
+theorem descartes_elliptic_curve_statement (q : ℝ) (hq : 0 < q) :
+    let s := q ^ (1/2 : ℝ)
+    let z := s - s⁻¹
+    (∀ x : ℝ, colourCubic (x - (z + 1) / 3) z =
+      x ^ 3 + weierstrass_p q * x + weierstrass_r q) ∧
+    weierstrass_p q = (2 * s ^ 4 + s ^ 3 - 2 * s ^ 2 - s + 2) / (3 * s ^ 2) ∧
+    weierstrass_r q =
+      5 * (s ^ 2 + s - 1) * (4 * s ^ 4 - s ^ 3 - 4 * s ^ 2 + s + 4) / (27 * s ^ 3) := by
+  intro s z
+  have hs : s ≠ 0 := ne_of_gt (Real.rpow_pos_of_pos hq _)
+  obtain ⟨hp, hr⟩ := descartes_elliptic_curve q hq
+  obtain ⟨sp, sr⟩ := coefficients_s_form s hs
+  refine ⟨fun x => ?_, ?_, ?_⟩
+  · rw [colourCubic_shift, ← hp, ← hr]
+  · rw [← hp]; exact sp
+  · rw [← hr]; exact sr
+
 end QOU.Archimedean

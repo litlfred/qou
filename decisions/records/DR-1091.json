@@ -1,0 +1,66 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1091",
+  "status": "recommended",
+  "kind": "change-set",
+  "title": "strangle-coev: route the three colour-fidelity tower masses by rate (65 -> 62)",
+  "decides": "Should PR #13517 land: strangle-coev: route the three colour-fidelity tower masses by rate (65 -> 62)?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "litlfred",
+      "kind": "person",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#13517",
+      "url": "https://github.com/litlfred/qou/pull/13517"
+    }
+  ],
+  "raisedAt": "2026-12-11T16:03:44Z",
+  "history": [
+    {
+      "at": "2026-12-11T16:03:44Z",
+      "transition": "raise",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "PR opened"
+    }
+  ],
+  "summary": "strangle-coev: route the three colour-fidelity tower masses by rate (65 -> 62)",
+  "createdAt": "2026-12-11T16:03:44Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13517",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13517",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

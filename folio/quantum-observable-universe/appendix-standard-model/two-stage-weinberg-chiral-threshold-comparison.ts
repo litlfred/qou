@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:two-stage-weinberg-chiral-threshold-comparison",
   title:
-    "Two-stage Left--Right chiral and Type-B threshold resolution of the minimal-SM $\\alpha_s(M_Z)$ desert offset and locked bottle-vs-beam free-neutron lifetime $\\tau_n^\\star$ discriminator",
+    "Two-stage Left--Right chiral and hook-doublet threshold resolution of the minimal-SM $\\alpha_s(M_Z)$ desert offset and locked bottle-vs-beam free-neutron lifetime $\\tau_n^\\star$ discriminator",
   interprets: "thm:two-stage-weinberg-chiral-threshold-rg",
   uses: [
     "thm:two-stage-weinberg-chiral-threshold-rg",

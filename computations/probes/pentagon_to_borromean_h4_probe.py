@@ -50,6 +50,7 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from _li_2_q_util import li_2_q as _li_2_q_cert  # noqa: E402 — certified Li_2^q (sums to working precision)
 del _sys, _Path, _bridge
 
 import json
@@ -87,12 +88,8 @@ def li2_q(z: mpf, q: mpf, n_terms: int = 80) -> mpf:
     if abs(h) < mpf("1e-30"):
         # Classical limit: Li_2^q → Li_2 (Spence's function)
         return mp.polylog(2, z)
-    result = mpf(0)
-    for n in range(1, n_terms + 1):
-        bracket_n = (q ** n - q ** (-n)) / h
-        term = z ** n / (n * bracket_n)
-        result += term
-    return result
+    # Was a fixed n_terms-term partial sum; now the certified series.
+    return _li_2_q_cert(z, q)
 
 
 def log_q(x: mpf, q: mpf) -> mpf:

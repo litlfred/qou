@@ -117,7 +117,7 @@ noncomputable def treeK (q : ℝ) (k : ℕ) : ℝ := ewBareCrossingComplexity q 
 
 theorem treeK_one (q : ℝ) : treeK q 1 = ewDressedTreeComplexity q := by
   unfold treeK ewDressedTreeComplexity
-  rw [pow_one]
+  rw [pow_one, Ring.inverse_eq_inv', ← div_eq_mul_inv]
 
 /-- For `q > 1`, `([2]_q/2) > 1`, written with `[2]_q = q + q⁻¹`. -/
 theorem dressing_gt_one (q : ℝ) (hq : 1 < q) : 1 < (q + q⁻¹) / 2 := by

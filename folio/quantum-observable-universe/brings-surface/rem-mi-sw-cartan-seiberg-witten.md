@@ -1,0 +1,13 @@
+This remark accompanies [Cartan reduction](#lem:mi-sw-abelianisation-cartan).
+
+*Triviality of the bundle.* Principal $G$-bundles over $S^2$ are classified by clutching functions along the equator, that is by $\pi_1(G)$. For $G = \mathrm{SU}(2) \cong S^3$ this group is trivial, so every principal $\mathrm{SU}(2)$-bundle over $\mathcal{S}_c \cong \mathbb{P}^1(\mathbb{C}) \cong S^2$ is trivial. This standard fact is the reason the lemma may assume a trivialisation; it is not proved in this paper.
+
+*The Seiberg--Witten differential.* The identification below cannot be made for the $\mathfrak{su}(2)$-valued form $A$ of the lemma itself. The lemma proves that its Cartan coefficient $A^0$ is purely imaginary, while a holomorphic $1$-form $f\,dz$ is purely imaginary on every real tangent vector only when $f = 0$: its values on $\partial_x$ and $\partial_y$ are $f$ and $if$, and both are imaginary only if $f$ is both imaginary and real. The identification is therefore made for a complexified connection, an $\mathfrak{sl}_2(\mathbb{C})$-valued $1$-form $\mathcal{A}$ on $\mathcal{S}_c$ (for instance $A$ plus a Higgs field, as in Hitchin's flat connection), which splits as $\mathcal{A}^0 \otimes H + \mathcal{A}^+ \otimes E_+ + \mathcal{A}^- \otimes E_-$ by the same pointwise argument, without the reality constraints. Suppose that, in the trivialising gauge of the lemma, its off-diagonal components vanish, $\mathcal{A}^\pm = 0$, and its Cartan component is given by the Higgs-field eigenvalue $X$ on one chosen sheet of the colour cubic over $\mathcal{S}_c$ (a relation between $\nabla_A$ and the Higgs field, such as a Hitchin-type equation, which the lemma does not derive). Then the Cartan component provides the Seiberg--Witten differential:
+
+$$
+  \mathcal{A}^0 = X\, dz = \lambda_{\mathrm{SW}}.
+$$
+
+Here $X$ is the color coordinate cut out as the Higgs-field eigenvalue on the chosen sheet of the spectral curve ([color bundles](#rem:color-bundles)); the cubic has three sheets over $\mathcal{S}_c$, and the choice is part of the hypothesis. The identity holds only in that gauge; the Cartan component of a connection form is not gauge-invariant.
+
+Under that hypothesis the complexified decomposition collapses to one term, $\mathcal{A} = (X\,dz) \otimes H$. The hypothesis is the identification itself: nothing in the lemma relates a coefficient of the connection to the eigenvalue $X$ of a Higgs field on a sheet of the spectral curve, so this is a reading, not a derivation, and the real form $A$ of the lemma keeps its purely imaginary Cartan coefficient. The [multiplicative integral abelianisation](#conj:mi-sw-abelianisation) assumes it as part of its abelianisation hypothesis.

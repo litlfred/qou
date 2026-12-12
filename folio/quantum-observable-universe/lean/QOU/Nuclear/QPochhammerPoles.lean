@@ -26,14 +26,14 @@ Base ring: a generic `[Field K]` (the negative powers `q^{-k}` need inverses;
 namespace QOU.QBeta
 
 /-- q-Pochhammer partial denominator `(x; q)_n = ∏_{k=0}^{n-1}(1 − x qᵏ)`. -/
-def qPochDenom {K : Type*} [Field K] (q x : K) : ℕ → K
+def qPochDenom {K : Type*} [CommRing K] (q x : K) : ℕ → K
   | 0 => 1
   | n + 1 => (1 - x * q ^ n) * qPochDenom q x n
 
-@[simp] theorem qPochDenom_zero {K : Type*} [Field K] (q x : K) :
+@[simp] theorem qPochDenom_zero {K : Type*} [CommRing K] (q x : K) :
     qPochDenom q x 0 = 1 := Eq.refl _
 
-theorem qPochDenom_succ {K : Type*} [Field K] (q x : K) (n : ℕ) :
+theorem qPochDenom_succ {K : Type*} [CommRing K] (q x : K) (n : ℕ) :
     qPochDenom q x (n + 1) = (1 - x * q ^ n) * qPochDenom q x n := Eq.refl _
 
 /-- **The pole vanishing.** `(x; q)_n` vanishes at each pole `x = q^{-j}`,
