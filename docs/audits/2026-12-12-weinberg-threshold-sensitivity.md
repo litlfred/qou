@@ -64,3 +64,27 @@ core. That block calls itself a Reading, found with both targets known, so post 
 
 Blocked on: a stated rule for what the running period counts (strand pairs, genus handles, or Sweedler hops). That
 is a modelling choice for the owner, not a computation.
+
+## Addendum 2: all candidates as backups, third-coupling test (comparison boundary, scope a)
+
+Each candidate fixes `α_U` and `t`; the one-loop strong coupling then follows with `b₃ = −7`:
+`1/α_s(M_Z) = 1/α_U + b₃ t`, using the witness `1/α_U` (mesonic low end). Computed from the witness strings; not
+written to a witness, no new producer.
+
+| candidate | t | `1/α_s(M_Z)` | `α_s(M_Z)` | `M_U` (GeV, `M_Z = 91.19`) |
+|---|---|---|---|---|
+| Sweedler 4-hop | 0.92997 | 40.16 | 0.0249 | 3.1×10⁴ |
+| genus 4 (`t = 4`) | 4 | 14.39 | 0.0695 | 7.5×10¹² |
+| `[2]_q²` | 4.04371 | 14.02 | 0.0713 | 9.9×10¹² |
+| `[4]_q` | 4.10968 | 13.46 | 0.0743 | 1.5×10¹³ |
+
+Reading. All four candidates miss the measured `α_s ≈ 0.118` by the same large amount, as in the minimal non-SUSY
+desert (Amaldi et al. 1991), and the three genus-like ones give `M_U ~ 10¹³ GeV`, below the scale usually required by
+gauge-mediated proton decay in a one-step unification. So the third coupling does not discriminate among the three
+backups; it excludes the **single-threshold** structure for all of them equally. That is a statement about the one-loop
+single-stage form, not about any candidate's period (scope a): the corpus's two-stage form (`conj:two-stage-weinberg-chiral-threshold-rg`,
+`qou-w5e5`) adds a second threshold `M_R`, and the weak-angle row cannot be closed independently of it.
+
+Consequence for the plan: `qou-mr0u` and the `M_R(q₀)` half of `conj:two-stage-weinberg-chiral-threshold-rg` are one
+derivation problem with two unknown scales. The next preregistered step is to state, before any comparison, which
+quantity fixes `M_R` (the bar-chiral parity threshold) and test whether it shares a counting rule with `M_U`.
