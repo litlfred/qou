@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-frobenius-pairing-unique-hypotheses",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:frobenius-pairing-unique-hypotheses",
+  "kind": "remark",
+  "title": "Both hypotheses of Frobenius-pairing uniqueness are needed",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-frobenius-pairing-unique"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-frobenius-pairing-unique",
+  "tags": [
+    "uniqueness",
+    "frobenius-pairing",
+    "counterexample"
+  ],
+  "text": "frobenius-pairing-unique-hypotheses.md",
+  "provenance": "authored"
+}
