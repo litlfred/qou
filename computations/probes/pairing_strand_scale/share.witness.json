@@ -1,0 +1,20 @@
+{
+ "a_unlike": "6.8213",
+ "a_like": "5.37584",
+ "y2": "0.7527021",
+ "E1": {
+  "shift_MeV": "0.365270",
+  "fraction": "0.06017",
+  "passes": false
+ },
+ "E2": {
+  "shift_MeV": "1.723756",
+  "fraction": "0.28397",
+  "passes": false
+ },
+ "E3": {
+  "shift_MeV": "-1.35848",
+  "fraction": "-0.2238",
+  "passes": false
+ }
+}
