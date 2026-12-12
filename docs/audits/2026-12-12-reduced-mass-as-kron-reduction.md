@@ -80,3 +80,13 @@ Preregistered test (`probes/reduced_mass/PREREGISTRATION_q_momentum.md`, all hel
 - Chiral holonomy note (`/mnt/project-files/chiral-holonomy/findings.md`): ground nuclear blocks carry no chiral holonomy
   energy (holonomies are roots of unity); chiral energy appears in higher isospin blocks only.
 Verdict: gyroscopic inertia is not derived. Labels: Conditional only.
+
+## Is the ground conductance g an integral? (owner 2026-12-12)
+No: g is a finite edge sum. The chain operator is T = [2]_q·1 − A (A = nearest-neighbour adjacency, unit edges), so the row sum
+at any site is g = [2]_q − (1 + 1) = diagonal minus the conductances of the two edges (equivalently the conductance from the
+site to the grounded complement after Kron reduction). g = q + q⁻¹ − 2 = (q^½ − q^−½)² = 4 sinh²(ln q /2).
+The integral appears for the inverse: G(x) = ∫₀^{2π} dθ/(2π) e^{iθx}/([2]_q − 2cosθ) = q^{−|x|}/(q − q⁻¹) (q > 1), poles at θ = ±i ln q.
+Same object: the symbol ω²(θ) = [2]_q − 2cosθ has ω²(0) = g (the mass²), and the propagator's decay rate κ = ln q satisfies
+g = 4 sinh²(κ/2), i.e. m* = 2 sinh(κ/2) (lattice Yukawa: mass ↔ inverse correlation length). Also Σ_x G(x) = Ĝ(0) = 1/g.
+Checked numerically (`probes/reduced_mass/green_mass_probe.py`, 40 dps quadrature, agreement ≤ 2.2e-39, quadrature-limited):
+G(0), G(1), G(3), Σ_x G·g = 1, g = 4 sinh²(ln q/2). Standard algebra; written after the run, not preregistered.
