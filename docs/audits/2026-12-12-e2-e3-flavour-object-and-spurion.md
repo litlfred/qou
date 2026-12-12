@@ -48,3 +48,7 @@ Corpus: the Hecke/Jimbo R-matrix reading on W (N30) and Weyl q-dimension identit
 Preregistered before the run, no mass and no measured value: P1, the photon vertex V = sigma_0 sigma_1^{-1} (N1; N5 says the generation connectors conjugate to it) does not commute with the rung words sigma_0^{2g}, g = 1, 2, 3 (N26/N5), on the 3-dimensional Hecke (Burau) module.
 Result (`computations/eightfold/e3_vertex_noncommute_probe.py`, exact in t): all three commutators are nonzero. P1 holds, consistent with the 2026-12-07 ruling that vertex operators are not assumed to commute.
 Scope (a) and weak: this is only a precondition. It does not show V changes a d-type word into an s-type word, since the Burau module carries no label for generation; it supplies no coefficient, so E3 stays Open. The next preregistration would fix a candidate d<->s operator set before any trace is evaluated; none is derived yet.
+
+## E3 route 1 result: vertex trace ratio (scope-(a) negative)
+
+Probe `computations/eightfold/e3_vertex_trace_ratio_probe.py` (candidate set and criterion fixed in its header before evaluation). On the 3-dim Burau module (t=q²), for nine candidate vertices G (V, V⁻¹, σ₀^±1, σ₁^±1, σ₀σ₁, σ₁σ₀, σ₀σ₁σ₀) the ratios tr(σ₀⁴G)/tr(σ₀²G) and tr(σ₀⁶G)/tr(σ₀²G) never equal 2[3][4]−1 (23 at q=1); at q=1 they give 1, 3/2, 2 or 3. Scope: these candidates on the unreduced Burau module only; the generation-factor route and other functionals remain untried. E3 stays Open.
