@@ -54,3 +54,9 @@ Reading (scope a, words of length ≤ 3 in H3). The condition is equivalent to u
 - J(v,v) = −[3]_q (h² − 1) = [3]_q (1 − h²) and J(v,w) = −J(v,v). Both are scalars (identity matrices). [3]_q = q² + 1 + q⁻², so (q²−q−1)(q²+q−1) = q²(h² − 1).
 - The letterwise-bar join of Addendum 1 gave ∓h²[3]_q. So the true-inverse sum differs by h² → h² − 1.
 - Scope (a): H₃ 2-dim irrep only, a computation, not a proof, no Lean class. It does not show the loop carries −h² (that would need J = −h² on the photon vertex, which fails), but the factor (1 − h²) with [3]_q is the same shape as the α_EM loop factor (1 − h²α) at α = 1, an observation and not a derivation.
+
+## Addendum 4: is (1 − h²) the α_EM loop factor at α = 1? (preregistered, `PREREGISTRATION_one_minus_h2.md`; probe `one_minus_h2_probe.py`)
+
+R1 PASS (D = (v − v⁻¹)² = −[3]_q(1 − h²) exactly, scalar, 2-dim irrep). R2 PASS (D = 0 on both 1-dim irreps, so the factor is irrep-specific). R3 PASS (the iterate's step is c = D, never −h² on (1, 1.5]: min |D + h²| = 0.434; c carries [3]_q = h² + 3). R4 PASS (scaling the vertex by g gives a product of two quadratics in g², not 1 − αh²).
+
+Result: a shape coincidence only. The "1" and the "h²" in (1 − h²) come from the eigenstructure of one vertex's inverse and sit together in a fixed ratio, while in (1 − h²α) α weights the h² step alone. No relation, no Lean class, no Conditional row; the α_EM loop-factor cross-reference stays identity-only.
