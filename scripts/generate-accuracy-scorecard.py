@@ -1247,9 +1247,9 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     qbeta_gap = _m(_qb["exp"]) / _m(_qb["pred"])
     qbeta_gap_str = _fmt_fixed(qbeta_gap, 3)
     qbeta_rel_pct = (_m(_qb["pred"]) / _m(_qb["exp"]) - 1) * HUNDRED
-    # Per-state classical value is 2 m_e (QBetaGapClassicalLocalization.classical_value_sector_normalised;
-    # owner 2026-12-05 "Per-state, divide by 3"). The Markov [2]^3 reading had 3/4 m_e.
-    qbeta_classical = _m(_qb["exp"]) / (mpf(2) * _m(anc["m_e_MeV"]))
+    # Gap on the model's m_n - m_p (= Q + m_e, reading R2): the second-order audit's F_need.
+    # Q itself is the reading-R2 difference, so its classical value is m_e, not 2 m_e.
+    delta_np_gap = (_m(_qb["exp"]) + _m(anc["m_e_MeV"])) / (_m(_qb["pred"]) + _m(anc["m_e_MeV"]))
     po_by_obs = {r["obs"]: r for r in po["rows"]}
 
     # ── Section 1: Calibration baseline & precision floors ────────────────────
@@ -4351,8 +4351,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "QBETA_BASE_MEV": _fmt_fixed(qbeta_base, 6),
         "QBETA_BASE_REL_PCT": _fmt_fixed(qbeta_rel_pct, 2, signed=True),
         "QBETA_BASE_GAP": qbeta_gap_str,
-        "QBETA_GAP_CLASSICAL": _fmt_fixed(qbeta_classical, 4),
-        "QBETA_GAP_FLOW": _fmt_fixed(qbeta_gap / qbeta_classical, 4),
+        "DELTA_NP_GAP": _fmt_fixed(delta_np_gap, 4),
         "BETA_PROD_MED_PCT": _fmt_fixed(_m(cbeta_prod["scored"]["median_abs_rel_err"]) * HUNDRED, 1),
         "BETA_PROD_EXO": f"{int(cbeta_prod['scored']['exothermic']):,}",
         "L3A_AKIN_MEV": _fmt_fixed(l3a_akin, 2),
