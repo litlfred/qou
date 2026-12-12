@@ -72,3 +72,12 @@ print("  T_c = t_G/hbar =", p["tG"]/p["h"], " q^(3/2) =", q*sq, " 1/E_G =", 1/p[
 # exact check at q=9/4
 qq=F(9,4); s=F(3,2); pp=prims(qq,s)
 print("  exact q=9/4: T_c = q^(3/2):", pp["tG"]/pp["h"]==qq*s, " lam = q m_G:", pp["tG"]/pp["tI"]==qq*pp["mG"])
+
+print("== G1-G3 gravity reduction (PREREGISTRATION_GRAVITY.md), exact at q=9/4 and q=7/3")
+for qq in (F(9,4), F(7,3)):
+    h = (qq-1)/qq; eta = (2*qq-1)/qq**3
+    S = eta*h*h/(1-h*h)
+    e = -1/qq
+    print(f"  q={qq}: S=h^2/q: {S==h*h/qq}  S=(q-1)^2/q^3: {S==(qq-1)**2/qq**3}  eta=(1-h^2)/q: {eta==(1-h*h)/qq}  S=-e(1+e)^2: {S==-e*(1+e)**2}")
+    G = qq**2/(qq-1)**4
+    print(f"     G=q c^3/hbar: {G==qq*(1/(qq-1))**3/h}   l_G^2=hbar G/c^3 = q: {h*G*(qq-1)**3==qq}")
