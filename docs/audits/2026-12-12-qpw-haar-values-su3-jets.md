@@ -1,0 +1,19 @@
+# Quantum Peter–Weyl Haar values for O_q(SU(3)): exact ħ-jets (beans qou-gq26, qou-kdh5, qou-9obv)
+
+Date 2026-12-12. Scope (a), Conditional; nothing wired. Preregistration: `computations/probes/qpw_haar/PREREG.md` (written before the first run). Probe and output: `computations/probes/qpw_haar/qpw_haar.py`, `out.txt`. Exact `Fraction` series in ħ, q = e^ħ, no float64.
+
+**Literature first.** Corpus statements used, not re-derived: Haar integral on cosemisimple Hopf algebras (Sweedler 1969, Larson–Sweedler 1969), Woronowicz and Klimyk–Schmüdgen for O_q(G): the Haar state on the λ block is K_λ / dim_q(λ) with K_λ = q^{2ρ} acting on the block (see audit 2026-12-12-basis-free-confinement §16 and `quantum-universes/haar-integral-hypotheses.md`). The held-library INDEX grep for Haar, Woronowicz, Klimyk, Koornwinder returned no hits, so those sources are cited from the corpus blocks and not read here.
+
+## Result
+For all 28 irreps (a,b), a+b ≤ 6, jets 0..8:
+- P1: Σ over GT weights of q^{2(μ₁−μ₃)} equals [a+1][b+1][a+b+2]/[2] exactly (an independent check of the weight set against the Weyl formula).
+- P2, P3: dim_q(λ) and 1/dim_q(λ) have all odd jets exactly 0. Example jets of 1/dim_q: (1,0)… (5,0): 1/21 − (40/63)ħ² + (328/63)ħ⁴; (3,3): 1/64 − (15/64)ħ² + (69/32)ħ⁴.
+- P4: each single diagonal weight q^{2(μ₁−μ₃)}/dim_q with μ₁≠μ₃ has nonzero odd jets. So bar-evenness belongs to the block trace and the Haar normalisation, not to the individual modular weights.
+- P5: [2]=2+ħ², [3]=3+4ħ² (matches `qint_two_jet`, `qint_three_jet`).
+So the §16 statement "Haar weights have only even jets, no free datum at order 2" extends from SU(2) to SU(3), with the precise qualifier of P4. This is a finite census, not a proof for all λ; for general λ evenness of dim_q follows from the product formula being a product of symmetric q-integers, which is a one-line argument (qint_symm) but is not formalised for SU(3).
+
+## Not done (open rows, unchanged)
+Haar invariance order by order, measurability (c₁=c₂=0) and the volume constraint are not tested here. Lean covers SU(2) only (`q_ns_peter_weyl_haar_complete.lean`); no SU(3) Lean. Roots of unity are outside the formal ħ-expansion.
+
+## Options and recommendation (judgement)
+1. Lean `qint` product evenness for SU(3) (small, ring-first, closes the P2 proof gap). 2. Probe SU(4) and a general-n GT census. 3. Test Haar invariance jet by jet via the SU(2) Cartan reduction. Recommendation: 1 then 3; default if nothing is said: the beans stay open with this census attached.
