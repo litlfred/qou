@@ -142,3 +142,12 @@ Scope (a) throughout; no number was produced, and that is deliberate.
 | 7 | D[2,+] x strong deficit | Not run (recommendation stands). | Highest selection hazard; mechanism not stated. |
 
 What would unblock 3 and 4: the owner or the owning threads naming the port network (nodes, conductances) before the computation, so a preregistration can fix it.
+
+## 14. Ranks 3-4 on the ruled braid-word network (owner chose option A, 2026-12-12)
+
+Scope (a), derivation level; no free parameter, no measured value in the argument. Network: the ruled word (`atom_braid_word_3A`; 14C record `QOU/Nuclear/RuledAtomWord14C.lean`) is a chain: A nodes, A-1 bond interfaces in a line, equal bond conductance g (Markov weight at convention D).
+
+- **Pairing (rank 3).** Eliminating the interior nodes of a series chain of A-1 equal conductances gives end-to-end conductance g/(A-1) (exact Schur/series reduction, `kronSchur2` pattern). So the network fixes a shape ~ 1/(A-1), never the level: g stays the bond conductance. The needed shape is G ~ 1/A (flat G*A over three wide bands, level dim_q(27)*eps Reading, PR 13717 negative). The ratio A/(A-1) at A = 17, 56, 57, 150, 151, 300 is 1.0625, 1.0182, 1.0175, 1.0067, 1.0066, 1.0033: a few percent across the bands, so it does not separate from flat. The unexplained part (c(A) 18 -> 34 -> 22 in finer bins, +25 % bump at A 100-150) is far larger and is not reached by a pure series reduction. Result: shape consistent with 1/A, level not derived, bump not explained. Non-discriminating.
+- **n-p x2 (rank 4).** p and n are the same braid word (14C = 14N as words, `ruled-14c-word` no-go), so the ruled network has no node or conductance that distinguishes them. A factor 2 between n-p and like pairs cannot arise from this network; it needs a flavour label (isospin) as extra input, which is a new input (G5). Result: negative on the ruled network, scope (a).
+
+Nothing wired; no row changes.
