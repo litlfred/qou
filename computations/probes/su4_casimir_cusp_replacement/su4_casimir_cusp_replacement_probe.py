@@ -202,6 +202,10 @@ def main():
             row["dDB_" + (rule or "BASELINE") + "_MeV"] = dec(ddb, 8)
         pt.append(row)
     out["per_transition"] = pt
+    nucl = sorted({(A, Z) for (A, Z) in keys} | {(A, Z + 1) for (A, Z) in keys})
+    out["per_nuclide_R7"] = dict(a_kin_MeV=dec(AKIN, 6), kappa=dec(KAPPA, 6),
+        note="dB_R7 = B_R7 - B_pred (MeV), replacement of the model isospin part by the corpus screened 8T(T+1) term; comparison only",
+        rows=[dict(A=A, Z=Z, B_pred_MeV=dec(rat(rows[(A, Z)]["B_pred_MeV"]), 6), dB_R7_MeV=dec(Bnew(A, Z, "R7") - rat(rows[(A, Z)]["B_pred_MeV"]), 6)) for (A, Z) in nucl])
     a4 = {}
     xb = [(F(0), F(1, 10)), (F(1, 10), F(1, 5)), (F(1, 5), F(3, 10)), (F(3, 10), F(1))]
     for rule in [None, "R3", "R5", "R7", "R8", "R9", "R10", "R7A"]:
