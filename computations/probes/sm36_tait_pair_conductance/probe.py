@@ -18,7 +18,7 @@ def letters(A):
     for c,d,g in W:
         assert abs(mp.mpf(c)-1) < mp.mpf('1e-20')
         t = -mp.mpf(d)/h
-        out.append((int(g), arb(str(1-2*t))))   # net weight factor on sigma
+        out.append((int(g), arb(mp.nstr(1-2*t, 50))))   # net weight factor on sigma
     return out
 
 def graph(word, n, mode):
