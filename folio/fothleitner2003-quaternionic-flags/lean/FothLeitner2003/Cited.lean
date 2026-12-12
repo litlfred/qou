@@ -13,7 +13,7 @@ each kept beside its proved correction (process `paper-erratum-formalisation`).
 | declaration | source |
 |---|---|
 | `bruhat_normal_form_exists` | proved in `Bruhat.lean` (was cited from [draxl1983]) |
-| `bruhat_normal_form_unique` | [draxl1983], strict Bruhat normal form |
+| `bruhat_normal_form_unique` | proved in `Bruhat.lean` (was cited from [draxl1983]) |
 | `iwasawa_exists` | none: stated in [fothleitner2003, §7] without proof or citation |
 
 Not stated here, recorded as gaps on issue #11246: the Dieudonné determinant
@@ -40,16 +40,16 @@ theorem bruhat_normal_form_exists (G : Matrix n n K) (hG : IsUnit G) :
   bruhat_exists G hG
 
 /-- **Strict Bruhat normal form, uniqueness** [fothleitner2003, §2]: "all the matrices are
-uniquely determined". -/
+uniquely determined". Proved in `FothLeitner2003.Bruhat` (downward induction on the rows,
+comparing leading columns). -/
 theorem bruhat_normal_form_unique {U D V U' D' V' : Matrix n n K} {w w' : Equiv.Perm n}
     (hU : U ∈ (UU : Set (Matrix n n K))) (hD : D ∈ (DD : Set (Matrix n n K)))
     (hV : V ∈ (VV w : Set (Matrix n n K)))
     (hU' : U' ∈ (UU : Set (Matrix n n K))) (hD' : D' ∈ (DD : Set (Matrix n n K)))
     (hV' : V' ∈ (VV w' : Set (Matrix n n K)))
     (h : U * D * paperPerm w * V = U' * D' * paperPerm w' * V') :
-    U = U' ∧ D = D' ∧ w = w' ∧ V = V' := by
-  -- Ref: [draxl1983] P. K. Draxl, Skew Fields, LMS Lecture Note Ser. 81 (1983), strict Bruhat normal form; section not checked here
-  sorry
+    U = U' ∧ D = D' ∧ w = w' ∧ V = V' :=
+  bruhat_unique hU hD hV hU' hD' hV' h
 
 /-- **Iwasawa decomposition** `GL_n(ℍ) = ℛ 𝒰 Sp(n)` [fothleitner2003, §7], with `ℛ` the
 positive real diagonal matrices. The paper states this without proof or citation. -/
