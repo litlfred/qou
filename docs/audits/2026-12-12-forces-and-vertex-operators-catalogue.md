@@ -1,0 +1,86 @@
+# Forces and vertex operators: a catalogue, with gaps (2026-12-12)
+
+Owner, verbatim (2026-12-12): *"vertex operators <--> forces (e.g. weak vertex). do we have explicit catalogue? which are 'forces' in physics?"*
+
+Scope (a): a survey. Nothing is wired, no row changes, no Derived claim, no measured value enters any proof.
+The owner is a mathematician, so physics terms are explained in plain words in section 1.
+
+## Answer first
+
+1. **Is there an explicit catalogue mapping forces to vertex operators? No.** Three partial catalogues exist, none is a force-by-force table.
+   - `vertex-algebra-relations-catalogue.md` lists 25 *axiom* relations (QU-1 to QUO-4, C-1 to C-10). It is about the algebra, not about forces.
+   - `predicted-spectra/force-knot-identification.md` and `brings-surface/cohomological-embedding.md` assign a **knot** to each force: identity (unknot), T(2,3) mass and EM, T(2,5) second generation, T(2,7) third generation, T(3,4) Hopf-squared and top, T(2,9) strong, T(3,5) weak. This is the nearest thing to a force catalogue. It is a table of knots, not of vertex operators with fall-off laws.
+   - `2026-12-10-vertex-operator-tower-graph.md` (and `vertex-operator-path-action.ts`, `vertex-operator-kron-tower.ts`) show how a vertex operator acts on the Bratteli/Kron tower. They do not say which force a given mode is.
+2. **Which are "forces" in physics?** Four fundamental interactions: gravity, electromagnetism (QED), the weak force, the strong force (QCD). The Higgs–Yukawa vertex is a coupling that gives mass, not a force in the usual sense (its exchange is a very weak force). Coulomb, nuclear pion exchange and spin-orbit are **effective** forces: they are derived from the four, not additional ones. Section 1.
+3. **QOU coverage (section 2).** One force has an explicit vertex word (electromagnetism: the photon word). The weak force has a conditional one-sided vertex factor but no fall-off law. The strong force has a vertex word (σ₀σ₁⁻¹) but no gluon vertex catalogue. The residual nuclear force has a conditional Yukawa-type bond. Gravity has **no** vertex operator.
+
+## 1. The physics table (what a physicist calls forces)
+
+Plain words first. A **vertex** is one point where particles meet in a Feynman diagram: say, an electron emitting a photon. It corresponds to one term (a monomial of degree three or four) in the equations of motion. A **force** between two particles arises when one emits and the other absorbs a **mediator**; the mediator's mass fixes the range. A massless mediator gives a potential 1/r (force 1/r²); a mediator of mass m gives the **Yukawa potential** e^(−r/λ)/r with range λ = ħ/(mc). Confinement is the exceptional case: the mediators (gluons) are massless but interact with each other, and the potential between a quark and an antiquark grows linearly at large r.
+
+Numbers below are recalled from the Particle Data Group review and standard textbooks (Peskin and Schroeder; Griffiths, *Introduction to Elementary Particles*). They were **not re-fetched** in this session; treat them as order-of-magnitude orientation, not as inputs to anything.
+
+| Interaction | Vertex (what it looks like) | Mediator | Range | Coupling strength | Fall-off |
+|---|---|---|---|---|---|
+| QED | electron–electron–photon (e e γ), charge-weighted | photon, massless | infinite | α ≈ 1/137 at low energy, ≈ 1/128 at the Z mass | Coulomb 1/r (force 1/r²) |
+| QCD | quark–quark–gluon (q q g); gluon triple (g g g); gluon quartic (g g g g) | 8 gluons, massless but confined | short in practice (confinement scale about 1 fm) | α_s ≈ 0.118 at the Z mass, large at about 1 GeV | roughly 1/r at short distance (asymptotic freedom), **linear** (string tension about 1 GeV/fm) at large r |
+| Weak charged current | fermion–fermion'–W (left-handed only, V−A; CKM mixing between quark generations) | W⁺, W⁻, mass about 80.4 GeV | about 2.5×10⁻³ fm | g ≈ 0.65, α_W ≈ 1/30; at low energy the contact constant G_F ≈ 1.17×10⁻⁵ GeV⁻² | Yukawa with tiny range; at nuclear energies effectively a contact (delta-function) interaction |
+| Weak neutral current | fermion–fermion–Z, vector and axial parts | Z, mass about 91.2 GeV | about 2.2×10⁻³ fm | g/cos θ_W, sin²θ_W ≈ 0.231 | same as charged current |
+| Higgs–Yukawa | fermion–fermion–Higgs, strength y_f = √2 m_f / v | Higgs, mass about 125 GeV, v ≈ 246 GeV | about 1.6×10⁻³ fm | y_e ≈ 3×10⁻⁶, y_top ≈ 1; proportional to the fermion mass | Yukawa; spin-independent; negligible as a force |
+| Gravity | effective graviton–matter vertex (spin 2) | graviton, massless, **not observed** | infinite | G_N; Gm_p²/(ħc) ≈ 6×10⁻³⁹ for two protons | Newton 1/r; not renormalisable, so only an effective theory |
+| Effective: nuclear (residual strong) | nucleon–nucleon–pion (pion exchange); also σ, ω exchange | pion, mass about 139.6 MeV | λ̄_π = ħ/(m_π c) ≈ 1.41 fm; two-pion exchange about λ̄_π/2 | g_πNN²/4π ≈ 14 | Yukawa e^(−r/λ̄_π)/r, plus a repulsive core at about 0.5 fm |
+| Effective: Coulomb in a nucleus | the QED vertex summed over proton pairs | photon | infinite | Z(Z−1) pairs times α | 1/r, folded with the charge distribution |
+| Effective: spin-orbit | not a vertex: the relativistic mean-field shift of a nucleon in the nuclear potential | none (mean field) | nuclear size | about 0.1 of the oscillator spacing ħω, sign fixed to put the higher-j level lower | surface-peaked, derivative of the potential |
+
+What is and is not a force: gravity, EM, weak and strong are fundamental. The rest of the table are consequences or couplings. The Higgs–Yukawa vertex matters for *mass* (it is how the muon differs from the electron in the Standard Model), not for forces between nucleons.
+
+## 2. Mapping each force to a QOU vertex operator
+
+Vertex operator in QOU: `def:vertex-operator`, modes a_m of Y(a,z), re-typed through the conditional expectation E_n (PR 13373, `QOU/QuantumObservableUniverses/VertexOperatorModes.lean`). Proved: `prop:vertex-operator-path-action` (modes act on every Bratteli path) and `prop:vertex-operator-kron-tower` (zero mode commutes with Kron elimination). Conjectured: `conj:vertex-operator-tower-graph`, tracking bean `qou-vtg1`. Status words: **Derived** (proved from the axioms, no input), **Conditional** (Lean class with no instance, or premise ruled by the owner), **Free** (a premise or an input, no derivation), **Gap** (nothing in the corpus).
+
+| Force | QOU vertex object | Where | Status | Fall-off the corpus gives | Against the physical fall-off |
+|---|---|---|---|---|---|
+| QED electron–photon | Photon word γ = 1 + φ₀σ₀ + φ₁σ₁ + φ₀₁·σ₀σ₁⁻¹ in H₃(R,q); the chiral vertex is σ₀σ₁⁻¹; lepton response tr(e·γ(φ)) with electron e = σ₀σ₁σ₀ | `def:photon`, `QOU/Photon.lean`, `QOU/StandardModel/LeptonPhotonResponse.lean` (defines the response only; no g-factor identification, the normalising channel is open) | Derived as a definition; coupling α_EM Conditional (1/α = q[9]_q[10]_q tree plus Bloch–Schwinger term, `alpha-em-two-loop-bloch-schwinger`, conditional on an open Lean `sorry` for the Witten-κ Gram determinant) | No fall-off law stated for the photon vertex itself. 1/r enters only through the imported Maxwell kernel (Davies–Nix) | No derivation of 1/r from the vertex word. **Gap** |
+| QED handed weight | The Form B/C tree prefactor q is exactly W_R, so the EM tree already carries one right-handed weight (k = 1) | `docs/audits/2026-12-06-vertex-average-strong-em-and-consumers.md` (PR 12534) | Conditional reading; the prefactor q is chosen in the corpus, not derived | n/a | n/a |
+| Coulomb in a nucleus | Cell radius c = q₀², one γγ vertex V = σᵢσᵢ₊₁⁻¹ of two letters; Coulomb energy scales as 1/c (proved); pair count Z(Z−1) | `observations/coulomb-cell-fibre-steps`, `QOU/Nuclear/CoulombCellFibreSteps.lean`, `CoulombCellVertexNorm.lean`, `CoulombHeckePairWeight.lean` | Conditional (step count two is the hypothesis; value q₀² owner-ruled 2026-12-04) | 1/c scaling; 1/r from the Davies–Nix Maxwell comparison, imported | Matches the physical 1/r by construction of the comparison, not by derivation |
+| Weak charged current | One-sided vertex W_R = qJ, W_L = q⁻¹J, o = h/[2] = tanh(ln q); scored factor (1+o)⁻² on Q; Gibbs state as vertex state (H_G); W⁺ = σ₀⁴ ∈ B₂ (closure T(2,4)) as the boson | `observations/one-sided-vertex-normalisation`, `QOU/Nuclear/OneSidedVertexNormalisation.lean` (class `TwoVertexOneSided`, no instance), `QOU/Nuclear/GibbsVertexState.lean`, `knots-particles-confinement/w-boson.md`; PR 12419 | Conditional. The exponent 2 is **not derived** (it reads as the number of doublet legs, hypothesis D1/D2/D3 of `2026-12-06-gibbs-state-as-vertex-state.md`); (1+o)⁻² worsens τ_n by about 2.1 % | None. No Yukawa range, no contact law | **Gap**: the corpus has a normalisation factor for the weak vertex, not a propagator. The physical range 1/m_W is not represented |
+| Weak neutral current (Z) | Z = T(2,6) in the electroweak triplet (W T(2,4), Z T(2,6), H T(2,8)) from Hoefsmit multiplicities | `knots-particles-confinement/electroweak-higgs-torus-link-triplet*`, `ElectroweakBringSchwingerBridge.lean`, `ElectroweakTriangleAndWeinbergRG.lean` | Conditional (`conj:electroweak-higgs-torus-link-triplet`) | None | **Gap**: no separate neutral-current vertex word and no V/A split for the Z found |
+| Higgs–Yukawa | Higgs = T(2,8) link; Higgs field = 4₁; muon/electron = Vol(4₁)/ħ_q²; Higgs vacuum idempotent e⊗e | `appendix-standard-model/cal2-higgs-knot-coupling`, `HiggsPlancherelAndSpectralTrace.lean`, `OqSU2HaarYukawaAndPodlesHiggs.lean` | Conditional on the q₀ pin; +211 ppb forward on m_μ at the proton pin | None | The Yukawa coupling is replaced by a volume, so it is a mass relation, not a vertex with a range. **Gap** as a vertex operator |
+| QCD quark–gluon | Strong vertex V = σ₀σ₁⁻¹; Borromean core V³ = (σ₀σ₁⁻¹)³ has writhe 0 so the handed factor is exactly 1; gluon content read from the L₊, L₋ coefficients of the normal form of B₃ (+0.998·1 − 0.010σ₀ + 0.009σ₁ + 0.046L₊ − 0.044L₋); the model takes **no explicit gluon factors** (model A of `gluon-model-comparison`) | `appendix-knot-periodic-table/borromean-gluon-content`, `gluon-model-comparison`, vertex-average audit | Derived as words; role of L± unfixed (signed sum +0.002, no tolerance) | None for the vertex | **Gap**: no separate g g g or g g g g operators. Triple and quartic gluon vertices have no QOU object found |
+| QCD coupling | `QOU/StandardModel/StrongCouplingBetaCascade.lean`: cleared two-loop β coefficients, asymptotic freedom for N_f = 0..8; α_s(M_Z) via m_p/[3]_{q₀} is the stated goal | Wave-6 sector 2 | Algebraic core only (the Lean states the β-function arithmetic; I did not confirm that α_s(M_Z) itself is derived) | n/a | Asymptotic freedom matches physics. Linear confinement: not checked, `observations/confinement-curvature-rank.md` and the confinement SDP exist but I did not read them |
+| Residual strong (nuclear bond) | Bond carried by k crossing strands has amplitude (amp r)^k and range λ̄_π/k; production k = 2, range λ̄_π/2 = 0.707 fm; Gibbs vertex state (one bond per quark) | `QOU/Nuclear/StrandPairBondRange.lean`, `CrossingStrandBondRange`, `BondStrandDecay.lean` | Conditional on `CrossingStrandBondRangeHypothesis` (owner-ruled 2026-12-04, no instance); that a bond **is** two strands is production's rule (reading W6 says one port) | e^(−r/λ̄_π) per strand, so e^(−kr/λ̄_π) for k strands: **more strands, shorter range** | Single-strand range λ̄_π matches one-pion exchange; the two-strand range λ̄_π/2 equals the physical two-pion exchange range. This is a labelled coincidence of values, outside any proof. The Yukawa **shape** is a premise (the hypothesis class), not derived. The repulsive core: no object found |
+| Spin-orbit | Shell term with ℓ·s coefficient C = −(q₀ − 1) in a folded-Yukawa well | `observations/folded-yukawa-shell-term`, `FoldedYukawaShellTerm.lean` | Conjecture, premise. The factor 2 relating (q₀−1)/2 to the corpus κ = q − 1 is underived (PR 12145) | None | Not a vertex in physics either; no gap in the sense of a missing operator |
+| Gravity | `def:graviton`: an idempotent g in End(X⊗X) under P₊(r⊗r), orthogonal to the Higgs vacuum e⊗e. **Existence is a conjecture; no g is constructed.** G_q = α/(8 m_e) conditional on Catalan's constant; no Newton-constant comparison; the field equation Ric = T^(q) is postulated, not derived | `knots-particles-confinement/graviton.md`, `observations/gravity-emergent`, `gravity-spectral-prefactor`, `conj:gravitational-coupling-fefferman` | Conjecture / Gap | None | **No vertex operator.** The numerical value G cannot be compared at all |
+
+## 3. Gaps, ranked
+
+1. **Gravity**: no vertex operator and no coupling. Existence of the graviton idempotent is itself a conjecture.
+2. **Weak force fall-off**: the corpus has the handed normalisation (1+o)⁻² and the Gibbs state, but no propagator. There is no statement that the weak vertex has range 1/m_W or becomes a contact interaction at nuclear energies. This is the single most relevant gap for the neutron and weak threads.
+3. **QCD gluon self-couplings**: no triple or quartic gluon vertex. The nucleon word deliberately omits explicit gluon factors.
+4. **Z (neutral current) and Higgs vertex** as vertex operators: they exist as knots, not as vertex words with a coupling.
+5. **Electromagnetic 1/r**: not derived from the photon vertex; imported from Maxwell.
+6. **Confinement (linear potential)**: not checked in this survey; the confinement SDP exists. Unverified here.
+7. **Two weak objects**: `cohomological-embedding` assigns the *weak force* to T(3,5) and `w-boson` assigns the W *boson* to T(2,4). They may be different things (carrier knot of the force versus boson word), but no block says how they are related. Needs an owner or author sentence.
+8. **Common law across forces**: the one general fall-off statement in the corpus is `StrandPairBondRange`: range λ/k for k strands. The owner's earlier remark (different vertex operators, different fall-offs, "we need all strands") is consistent with this and with the vertex-average rule (N legs give (1+o)⁻ᴺ), but nothing states the two together as a table of strand count versus force.
+
+## 4. Corpus, KG-style list (one line per force, machine-readable)
+
+```
+force: EM        | vertex: photon word sigma0*sigma1^-1 | file: QOU/Photon.lean, LeptonPhotonResponse.lean | status: Derived(word), Conditional(alpha) | falloff: none stated
+force: Coulomb   | vertex: gamma-gamma cell, c = q0^2    | file: CoulombCellFibreSteps.lean               | status: Conditional | falloff: 1/c scaling proved; 1/r imported
+force: weak-CC   | vertex: one-sided W_R=qJ, (1+o)^-2    | file: OneSidedVertexNormalisation.lean         | status: Conditional | falloff: none
+force: weak-NC   | vertex: Z = T(2,6)                    | file: electroweak-higgs-torus-link-triplet     | status: Conditional | falloff: none
+force: Higgs     | vertex: H = T(2,8), 4_1 volume        | file: cal2-higgs-knot-coupling                 | status: Conditional | falloff: none
+force: strong    | vertex: sigma0*sigma1^-1, V^3 writhe 0 | file: borromean-gluon-content, GibbsVertexState.lean | status: Derived(word) | falloff: none; no g-g-g
+force: nuclear   | vertex: k-strand bond                 | file: StrandPairBondRange.lean                 | status: Conditional | falloff: e^(-k r/lambda_pi)
+force: spin-orbit| not a vertex: C = -(q0-1)             | file: FoldedYukawaShellTerm.lean               | status: Conjecture | falloff: none
+force: gravity   | vertex: none (def:graviton conjectural) | file: graviton.md                            | status: Gap | falloff: none
+```
+
+## 5. Negatives and limits
+
+- The search was by grep over `docs/audits`, `folio/quantum-observable-universe` (content and `lean/QOU`) for vertex, force, graviton, Yukawa, gluon, Higgs, W/Z terms. `corpus_search` (MCP or CLI) was **not run**, so a vertex object written in other words may exist. The beans mount was not available, so beans were not searched.
+- The physics table is from memory of the PDG and textbooks, not re-fetched. No external paper was ingested.
+- I read heads of the cited files, not their proofs. Status labels come from the files' own words and the earlier audits; none was re-verified by compiling.
+- "Spin-orbit ≈ 0.1 ħω" and "string tension ≈ 1 GeV/fm" are order-of-magnitude recollections.
+- Not touched: the Lamb-shift thread and the weak and neutron threads' branches. Both were told by message rather than edited.
