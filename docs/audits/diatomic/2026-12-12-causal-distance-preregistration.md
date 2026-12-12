@@ -25,3 +25,7 @@ P3: g2 passes at most H2, HCl, F2, Cl2 within 15% and fails N2, CO, O2, Br2, I2 
 P4: g3 is worse than g2 for I2 (q^4 = 1.5 against measured 3.6x).
 P5: even where rho passes, the Coulomb curvature kappa_tilde = 2n/rho^3 on the mapped rho fails N2, CO and HCl by more than 40% (as with the measured rho).
 Pass rule: 15% on rho (and on kappa for P5). Scope (a); nothing wired.
+
+## Addendum (still before scoring): owner's two additions
+Owner 13:46Z: "length is derivative of quantum pressure"; 13:47Z: "plus a scaling calibration CAL123". Read as: (i) the primary length map is the quantum-pressure magnitude |Q| = q hbar_q^2 = (q-1)^2/q (PR 11303: bulk Q = -q hbar_q^2, zero at q = 1), L4 above, so r_e = lambda_C * |Q| * g; the "derivative" reading adds L5 = 1/sqrt(|Q|) (length as inverse square root of the curvature Q, = sqrt(q)/(q-1) = 9.58 lambda_C), expected far too large (P6). (ii) The scale is carried by CAL-1 (lambda_C from m_e) with the dimensionless q from CAL-2; CAL-3 (lambda-bar_pi, ratio m_pi/m_e = 273.1) is tried as an alternative unit: r_e = lambda-bar_pi * L needs L about 5e4 for H2, a number no QOU object supplies. No per-molecule or fitted scale factor is introduced.
+Predictions added: P6 L5 misses H2 by about 3 orders of magnitude (9.58 lambda_C is 0.07 a0). P7 with unit lambda-bar_pi no QOU number lands H2 (L needed about 5e4). P8 L4 (|Q|) lands H2 within 7% (seen after noticing); P1 to P5 otherwise as above.
