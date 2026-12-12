@@ -171,3 +171,24 @@ Scope (a). Nothing wired. **Declared before reading any number below**, in this 
 |---|---|---|
 | 2 maximum count wins | bare part exact; cell part not run | open, needs a sparse trace |
 | 1 backup (W6, cap 6) | count +38.5 %, +58.0 % for 6Li, 7Li; no bond operator exists | not derivable |
+
+## Addendum 10: premise 2 at A = 5 on the ruled cup-cap bond (preregistered, scope a)
+
+Probe: `computations/probes/cupcap_cycle_a56/` (preregistration committed first), Rust evaluator
+`crates/qou-gg-eval/examples/cupcap_cycle_a56.rs` with a new `Cap` letter. Graph g5 (7 bonds), cells `ppnnn`.
+
+| prediction | result |
+|---|---|
+| V1 K4 bare 6.0000000000000, pnpn over 5.8559204528535 | pass |
+| P1 bare cells read L = 7 exactly | pass in all four variants (over/under, S1/S2) |
+| P2 every bond gain dL_e > 0.5 | pass for over/S1: gains 1.011, 1.005, 1.001, 1.319, 1.309, 1.307, 1.001 |
+| P3 total cell loss <= 0.3 | read as |7 - L| = 0.314 for over/S1 (L = 7.314, the cells ADD binding): fails by 0.014 |
+| P4 loss independent of strand assignment (0.05) | FAILS: over/S2, under/S1, under/S2 give a negative total trace, so ln of the ratio is undefined |
+
+Reading, scope (a): for one transport and one slot assignment the cycle terms do not destroy binding
+(each bond still gains about 1 ln[2]_q, premise 2 holds there). But the result is not stable under the
+assignment of strand slots or the over/under choice: three of four variants give a negative trace, so the
+readout is undefined. The cell term is therefore not a small local correction independent of how bonds
+attach, and premise 2 is NOT established at A = 5. Nothing wired, no row changes.
+Not run: A = 6 (K3,3), which needs the compute thread's sparse trace (PR 13807, 330-364 s per word).
+`kg-update-check.sh` and `precision-gates.sh` were not run (platform mount missing).
