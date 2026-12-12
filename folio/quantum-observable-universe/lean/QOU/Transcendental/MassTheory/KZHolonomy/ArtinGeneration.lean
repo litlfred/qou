@@ -1,4 +1,5 @@
 import QOU.Transcendental.MassTheory.KZHolonomy.ConfRegions
+import QOU.Transcendental.MassTheory.KZHolonomy.ConfRegions.LexSortedOfMemRegion
 import QOU.Transcendental.MassTheory.KZHolonomy.ConfGeneric
 import QOU.Core.KZConfRegionsOrder
 
