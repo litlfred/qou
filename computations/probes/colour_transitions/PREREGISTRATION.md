@@ -35,3 +35,9 @@ Diagnostic from the committed witness (references unverified, typed in the scrip
 - **E1 (floor test):** plot gap(N) minus floor against 1/N. If the residual is the problem, (i) is exonerated; if the floor itself is too small, (i) is the cause.
 - **E2 (distance-decaying hops, parameter-free only):** add hops t(d) between sites at braid distance d with decay forced by q0 (candidates: t(d) = t1 q^{-d(d-1)/2}-type q-Gaussian, or a Hahn–Exton/q-Bessel single heat mode, using QBesselHeatTraceSingleMode). Any decay rate chosen after seeing a comparison is a fit and is reported as such. Falsifier: if no q0-forced decay brings N=2,3,4 within 10 % of sourced references, report scope-(a) negative for distance-decay as the sole mechanism (not a structural exclusion).
 - Literature caveat: no source maps a knot or braid type to a dispersion family (survey, PR 11065), so E2 is exploratory.
+
+## 6. Sibling coordination (2026-12-12)
+- Diatomic thread tests Morse width a = ln q per q-spiral step (same ln q as the quantum-pressure evanescent rate q^-1 per edge, `discrete-quantum-pressure` (d)/(f), Lean `QuantumPressureStability`). Arm C of this file does not run Morse or vibrational constants; it consumes their verdict.
+- Exploratory result, uncommitted at time of writing: E2 reading "t(d) = t1 q^-(d-1)" collapses the polyene gap (N=4: 4338 nm vs reference 304). Scope-(a) negative for that reading only. Remaining E2 readings: overlap-squared prefactor, boundary-only long hops.
+- #13846 gives a one-sided response (1-qX)^-2 with growing coefficients (p+1) q^p; whether it can supply a forward-only (non-decaying) profile for hops is untested and is NOT assumed here.
+- Reading R-C (Compton unit) enters once, in the diatomic length unit; energies here are in E_h.
