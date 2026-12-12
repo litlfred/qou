@@ -19,6 +19,7 @@ theorem lambdaSym_eq_rpow (q : ℝ) (_hq : 0 < q) (Z N : ℕ) :
       = q ^ (((Z : ℝ) - N) * (((Z : ℝ) + N) - 1) / 2)
         * (qInt2 q / 2) ^ (Z * N) := by
   unfold lambdaSym
+  simp only [QOU.QInteger.ringZpow_eq_zpow, Ring.inverse_eq_inv', ← div_eq_mul_inv]
   have hexp : ((halfCrossingExp Z N : ℤ) : ℝ)
       = ((Z : ℝ) - N) * (((Z : ℝ) + N) - 1) / 2 := by
     have hZ := congrArg (Int.cast : ℤ → ℝ) (two_mul_halfCrossingExp Z N)
@@ -36,18 +37,21 @@ theorem log_lambdaSym_expansion (q : ℝ) (hq : 0 < q) (Z N : ℕ) :
       = Real.log (qInt2 q / 2) * A ^ 2 / 4 + Real.log q * T * A
           - Real.log q * T - Real.log (qInt2 q / 2) * T ^ 2 := by
   intro A T
-  have h2 : 0 < qInt2 q / 2 := by unfold qInt2; positivity
+  have h2 : 0 < qInt2 q / 2 := by unfold qInt2; rw [Ring.inverse_eq_inv']; positivity
   have hpos : 0 < lambdaSym q Z N := by
     unfold lambdaSym
+    simp only [QOU.QInteger.ringZpow_eq_zpow, Ring.inverse_eq_inv', ← div_eq_mul_inv]
     exact mul_pos (zpow_pos hq _) (pow_pos h2 _)
   rw [abs_of_pos hpos]
   unfold lambdaSym
+  simp only [QOU.QInteger.ringZpow_eq_zpow, Ring.inverse_eq_inv', ← div_eq_mul_inv]
   rw [Real.log_mul (zpow_pos hq _).ne' (pow_pos h2 _).ne',
       Real.log_zpow, Real.log_pow]
   have h := log_lambdaSym_expansion_alg (Real.log q) (Real.log (qInt2 q / 2)) Z N
   dsimp only at h
+  rw [invOf_eq_inv] at h
   simp only [A, T]
-  rw [mul_comm _ (Real.log q), mul_comm _ (Real.log (qInt2 q / 2))]
-  exact h
+  rw [mul_comm _ (Real.log q), mul_comm _ (Real.log (qInt2 q / 2)), h]
+  ring
 
 end QOU.BraidKnot

@@ -1,4 +1,4 @@
-**Remark (the averaging rung).** Let $\sigma_{\mathrm{avg}} = \tfrac{1}{2}(\sigma + \sigma^{-1})$ be the bar-symmetric averaged-crossing operator on $H_{n_{\mathrm{total}}}(R, q)$ and $P_{\mathrm{avg}} = (1 + \overline{\,\cdot\,})/2$ the bar-invariant averaging projection. For a canonical typed-$\mathbf{B}_3$ braid with $n_{\mathrm{total}}$ strands, the *averaging rung* is defined as
+**Conjecture (the averaging rung).** Let $\sigma_{\mathrm{avg}} = \tfrac{1}{2}(\sigma + \sigma^{-1})$ be the bar-symmetric averaged-crossing operator on $H_{n_{\mathrm{total}}}(R, q)$ and $P_{\mathrm{avg}} = (1 + \overline{\,\cdot\,})/2$ the bar-invariant averaging projection. For a canonical typed-$\mathbf{B}_3$ braid with $n_{\mathrm{total}}$ strands, the *averaging rung* is defined as
 $$
   k_{\mathrm{res}}
   \;=\;

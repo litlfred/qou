@@ -1,0 +1,37 @@
+{
+  "description": "Diagnostic A-dependence of the beta binding-difference error; nothing wired.",
+  "allPassed": true,
+  "checks": {
+    "n": true
+  },
+  "data": {
+    "n": 1009,
+    "spearman_A_ddb_all": "0.010667",
+    "n_under_tail": 12,
+    "spearman_A_ddb_underbound_tail": "-0.74825",
+    "bands": {
+      "1-19": {
+        "n": 37,
+        "mean_ddb": "-9.6836",
+        "frac_negative": "0.9189"
+      },
+      "20-59": {
+        "n": 180,
+        "mean_ddb": "-6.2932",
+        "frac_negative": "0.8278"
+      },
+      "60-149": {
+        "n": 493,
+        "mean_ddb": "-5.5697",
+        "frac_negative": "0.929"
+      },
+      "150-399": {
+        "n": 299,
+        "mean_ddb": "-5.4878",
+        "frac_negative": "0.8562"
+      }
+    },
+    "P12_confirmed": true,
+    "P13_confirmed": true
+  }
+}

@@ -287,17 +287,18 @@ theorem pairwise_distinct :
     vol_4_1 ≠ vol_5_2 ∧ vol_4_1 ≠ vol_B3 ∧ vol_5_2 ≠ vol_B3 :=
   ⟨vol_4_1_ne_vol_5_2, vol_4_1_ne_vol_B3, vol_5_2_ne_vol_B3⟩
 
-/-! ## §5  Tower-level volume decomposition (Proposition)
+/-! ## §5  Tower-level volume decomposition (Conjecture, bean qou-12ge)
 
-Vol(K) decomposes as a convergent series over tower levels, each
-controlled by a Yekutieli triple.  This is the structural proposition
-that connects the cosimplicial tower to the volume. -/
+Conjecturally, Vol(K) decomposes as a convergent series over tower levels, each
+controlled by a Yekutieli triple.  This is the structural statement
+that would connect the cosimplicial tower to the volume. The structure
+below carries the decomposition as data; it does not prove it. -/
 
 /-- **Tower-level volume decomposition.**
     The hyperbolic volume of a knot K decomposes as a convergent sum
     of Chern–Simons period integrals, one per tower level.
 
-    LaTeX: `\label{rem:volume-tower-decomposition}` -/
+    LaTeX: `\label{conj:volume-tower-decomposition}` -/
 structure VolumeTowerDecomposition where
   /-- The brane tower providing the cosimplicial structure. -/
   tower : QOU.Torsion.RecursiveBraneTower

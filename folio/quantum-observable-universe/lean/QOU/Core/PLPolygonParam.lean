@@ -1,5 +1,7 @@
 import BraidKnotOctonion.PLPolygonalLink
 import Mathlib.Algebra.Order.Floor.Ring
+import QOU.Core.PLParamGeneric
+import QOU.Core.PLSampleGeneric
 
 set_option autoImplicit false
 
@@ -243,3 +245,157 @@ theorem param_rotateBy (r : ℕ) (t : ℝ) :
     ring_nf
 
 end QOU.Core.PLPolygonParam
+
+/-! ### The vector-valued parametrization over an ordered ring
+
+The same parametrization over a commutative ordered ring with a `ℚ`-algebra structure and a
+floor: no field is assumed (`invN`, the `ℚ`-image of `1/(n+1)`, replaces division). The scalar
+side is `QOU.Core.PLParamGeneric`; on `ℝ`, `paramG = Polygon.param` holds by `rfl`. -/
+
+set_option linter.unusedSectionVars false
+
+namespace QOU.Core.PLParamGeneric
+
+open Set Int QOU.MathlibExt.PL
+
+variable {𝕜 : Type*} [CommRing 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+  {E : Type*} [AddCommGroup E] [Module 𝕜 E]
+
+/-- The closed vertex list `v 0, …, v n, v 0`. -/
+def closedV (P : Polygon 𝕜 E) : Fin (P.n + 2) → E := Fin.snoc (α := fun _ => E) P.v (P.v 0)
+
+/-- The path on `[0, 1]`, extended to `𝕜` by the same formula. -/
+def pathRaw (P : Polygon 𝕜 E) (s : 𝕜) : E :=
+  ∑ k : Fin (P.n + 2), hatG (((P.n : 𝕜) + 1) * s - k) • closedV P k
+
+section Param
+variable [FloorRing 𝕜] [Algebra ℚ 𝕜]
+
+/-- **The standard parametrization**, of period `1`. -/
+def paramG (P : Polygon 𝕜 E) (t : 𝕜) : E := pathRaw P (fract t)
+
+variable (P : Polygon 𝕜 E)
+
+lemma pathRaw_zero : pathRaw P (0 : 𝕜) = P.v 0 := by
+  simp only [pathRaw, mul_zero, zero_sub]
+  rw [Finset.sum_eq_single (0 : Fin (P.n + 2))]
+  · simp [hatG_zero, closedV]
+  · intro k _ hk
+    have hk1 : (1 : 𝕜) ≤ k := by
+      have : (1 : ℕ) ≤ k.val := Nat.one_le_iff_ne_zero.mpr fun h => hk (Fin.ext h)
+      exact_mod_cast this
+    rw [hatG_of_one_le_abs (by rw [abs_neg, abs_of_nonneg (by linarith)]; exact hk1), zero_smul]
+  · simp
+
+lemma pathRaw_one : pathRaw P (1 : 𝕜) = P.v 0 := by
+  simp only [pathRaw, mul_one]
+  rw [Finset.sum_eq_single (Fin.last (P.n + 1))]
+  · simp [hatG_zero, closedV]
+  · intro k _ hk
+    have hk1 : (k : 𝕜) + 1 ≤ P.n + 1 := by
+      have : k.val + 1 ≤ P.n + 1 := by
+        have := k.isLt
+        have : k.val ≠ P.n + 1 := fun h => hk (Fin.ext h)
+        omega
+      exact_mod_cast this
+    rw [hatG_of_one_le_abs (by rw [abs_of_nonneg (by linarith)]; linarith), zero_smul]
+  · simp
+
+theorem paramG_add_one (t : 𝕜) : paramG P (t + 1) = paramG P t := by
+  simp [paramG]
+
+lemma closedV_castSucc (i : Fin (P.n + 1)) : closedV P i.castSucc = P.v i := by
+  simp [closedV]
+
+lemma closedV_succ (i : Fin (P.n + 1)) : closedV P i.succ = P.v (P.next i) := by
+  rcases Fin.eq_castSucc_or_eq_last i with ⟨k, rfl⟩ | rfl
+  · rw [P.next_castSucc_lt k, closedV, Fin.succ_castSucc, Fin.snoc_castSucc]
+  · rw [P.next_last, Fin.succ_last]
+    simp [closedV]
+
+/-- **On its `i`-th piece the path is the straight segment from `v i` to `v (i+1)`.** -/
+theorem pathRaw_piece (i : Fin (P.n + 1)) {u : 𝕜} (h0 : 0 ≤ u) (h1 : u ≤ 1) :
+    pathRaw P (((i : 𝕜) + u) * invN P.n) = (1 - u) • P.v i + u • P.v (P.next i) := by
+  have hs : ∀ k : Fin (P.n + 2),
+      ((P.n : 𝕜) + 1) * (((i : 𝕜) + u) * invN P.n) - k = (i : 𝕜) + u - k := by
+    intro k; rw [N_mul_div]
+  simp only [pathRaw, hs]
+  rw [Finset.sum_eq_add (i.castSucc) (i.succ)]
+  · rw [closedV_castSucc, closedV_succ]
+    simp only [Fin.coe_castSucc, Fin.val_succ, Nat.cast_add, Nat.cast_one]
+    rw [show (i : 𝕜) + u - i = u by ring, show (i : 𝕜) + u - (i + 1) = u - 1 by ring,
+      hatG_of_mem_Icc h0 h1, hatG_sub_one_of_mem_Icc h0 h1]
+  · exact fun h => by simpa [Fin.ext_iff] using congrArg Fin.val h
+  · intro c _ ⟨hc1, hc2⟩
+    have hv1 : c.val ≠ i.val := fun h => hc1 (Fin.ext (by simpa using h))
+    have hv2 : c.val ≠ i.val + 1 := fun h => hc2 (Fin.ext (by simpa using h))
+    rw [hatG_of_one_le_abs, zero_smul]
+    rcases Nat.lt_or_gt_of_ne hv1 with h | h
+    · have : (c.val : 𝕜) + 1 ≤ i.val := by exact_mod_cast h
+      exact le_abs.mpr (Or.inl (by linarith))
+    · have : (i.val : 𝕜) + 2 ≤ c.val := by exact_mod_cast (by omega : i.val + 2 ≤ c.val)
+      exact le_abs.mpr (Or.inr (by linarith))
+  · simp
+  · simp
+
+lemma paramG_eq_pathRaw {x : 𝕜} (h0 : 0 ≤ x) (h1 : x ≤ 1) : paramG P x = pathRaw P x := by
+  rcases h1.lt_or_eq with h | rfl
+  · rw [paramG, Int.fract_eq_self.mpr ⟨h0, h⟩]
+  · rw [paramG, Int.fract_one, pathRaw_zero, pathRaw_one]
+
+/-- **The parametrization at local coordinate `a` on piece `i`.** -/
+lemma paramG_local (i : Fin (P.n + 1)) {a : 𝕜} (ha0 : 0 ≤ a) (ha1 : a ≤ 1) :
+    paramG P (((i : 𝕜) + a) * invN P.n) = P.v i + a • (P.v (P.next i) - P.v i) := by
+  have hi : (i : 𝕜) ≤ P.n := by exact_mod_cast Nat.lt_succ_iff.mp i.isLt
+  have hv := invN_pos (𝕜 := 𝕜) P.n
+  have hx0 : 0 ≤ ((i : 𝕜) + a) * invN P.n := by positivity
+  have hx1 : ((i : 𝕜) + a) * invN P.n ≤ 1 := by
+    have : ((i : 𝕜) + a) * invN P.n ≤ ((P.n : 𝕜) + 1) * invN P.n :=
+      mul_le_mul_of_nonneg_right (by linarith) hv.le
+    rwa [mul_invN] at this
+  rw [paramG_eq_pathRaw P hx0 hx1, pathRaw_piece P i ha0 ha1]
+  module
+
+lemma paramG_vtime (i : Fin (P.n + 1)) : paramG P (vtime P.n i) = P.v i := by
+  have := paramG_local P i (le_refl (0 : 𝕜)) zero_le_one
+  simpa [vtime] using this
+
+end Param
+
+section Sampled
+variable [FloorRing 𝕜] [Algebra ℚ 𝕜]
+
+/-- The polygon through `paramG` at the sampled times `σ`. -/
+def sampledG (Q : Polygon 𝕜 E) {m : ℕ} (hm : 2 ≤ m) (σ : Fin (m + 1) → 𝕜) : Polygon 𝕜 E where
+  n := m
+  two_le := hm
+  v k := paramG Q (σ k)
+
+lemma param_snext (Q : Polygon 𝕜 E) {m : ℕ} (σ : Fin (m + 1) → 𝕜) (k : Fin (m + 1)) :
+    paramG Q (snext σ k) = paramG Q (σ (finRotate (m + 1) k)) := by
+  by_cases hk : k = Fin.last m
+  · simp only [snext, hk, if_true]; exact paramG_add_one Q _
+  · rw [snext_of_ne hk]
+
+/-- **Points of a sampled edge are `paramG` of the matching times.** -/
+lemma edge_param (Q : Polygon 𝕜 E) {m : ℕ} {σ : Fin (m + 1) → 𝕜} {γ Γ : 𝕜}
+    (hS : IsSampleN Q.n σ γ Γ) (hm : 2 ≤ m) (k : Fin (m + 1)) {r : 𝕜}
+    (hr0 : 0 ≤ r) (hr1 : r ≤ 1) :
+    (sampledG Q hm σ).v k + r • ((sampledG Q hm σ).v ((sampledG Q hm σ).next k) -
+      (sampledG Q hm σ).v k) = paramG Q (σ k + r * (snext σ k - σ k)) := by
+  obtain ⟨i, a, b, ha0, hab, hb1, hk, hk'⟩ := hS.piece k
+  have hvk : (sampledG Q hm σ).v k = Q.v i + a • (Q.v (Q.next i) - Q.v i) := by
+    show paramG Q (σ k) = _; rw [hk]; exact paramG_local Q i ha0 (hab.trans hb1)
+  have hvk' : (sampledG Q hm σ).v ((sampledG Q hm σ).next k) =
+      Q.v i + b • (Q.v (Q.next i) - Q.v i) := by
+    show paramG Q (σ (finRotate (m + 1) k)) = _
+    rw [← param_snext Q σ k, hk']; exact paramG_local Q i (ha0.trans hab) hb1
+  have ht : σ k + r * (snext σ k - σ k) = ((i : 𝕜) + (a + r * (b - a))) * invN Q.n := by
+    rw [hk, hk']; ring
+  rw [hvk, hvk', ht, paramG_local Q i (by nlinarith [mul_nonneg hr0 (sub_nonneg.mpr hab)])
+    (by nlinarith [mul_le_mul_of_nonneg_right hr1 (sub_nonneg.mpr hab)])]
+  module
+
+end Sampled
+
+end QOU.Core.PLParamGeneric

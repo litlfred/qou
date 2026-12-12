@@ -66,6 +66,12 @@ compares against an origin/main that is ahead of HEAD.
   convenience proofs algebraically, keep one `Archimedean step: T1|T2|T3 <decl>`
   per module; a bridge-leak means a non-bridge imports `Transcendental/Bridges/`.
   See `qou-lean-rules` §7e.
+  Grown modules (owner 2026-12-11, card "Core moves, then split per
+  precedent"): after the Core moves, the leftover archimedean statements may be
+  split one per module as in c32c2d784 (chain under `<File>/`, names unchanged,
+  defs/private/classical items and algebra stay in the main file, importers keep
+  the main import beside the chain end). Check `lean-duplicate-fqn-audit.py`
+  and `strangler-ratchet-diff.py` before handing over. Example: #13564.
 - **coev-routing** (once PR #11316 merges): route the non-constructive step
   through `Located` / `WithinResolution` / `AdicCut` / a named `[Coev]`
   conjecture.
@@ -116,7 +122,9 @@ compares against an origin/main that is ahead of HEAD.
 - **baseline grew:** never absorb growth. The only legitimate growth is a
   designed admit (`base-ring-audit.py --shrink` admitting a module that left the
   transcendental baseline, `coev-routing-audit.py --admit-moved` on a git
-  rename). Say so in the PR body with a line `Strangler-admit: <ratchet> <n> —
+  rename), or a new file whose types come from a stack already excepted as
+  field-bound, with the exception naming that stack's bean (owner card
+  2026-12-11, first case #13460 tied to hkmt). Say so in the PR body with a line `Strangler-admit: <ratchet> <n> —
   <reason>` so the merging agent can accept it.
 
 Never weaken a statement, add `sorry`, an `axiom`, a trivial `True` or
@@ -153,3 +161,23 @@ merges.
    baseline. Closing does not end the work: this guard is what keeps it closed.
 3. When a ratchet goes red on main, find the PR that crossed (the diff tool on
    each recent merge), tell its thread, and fix forward.
+
+## Where the technique lives now (2026-12-12)
+
+The general process, the Lean specialisation and one technique skill per
+strangler are in the knowledge graph, not here: `code-strangulation`
+(cat-harness `sdlc-core`, process `Process_CodeStrangulation`),
+`lean-strangler` (folio-assistant-sci, process `Process_LeanStrangler`) and
+`lean-strangler-<id>` for each ratchet above, including `matrix-to-end`.
+qou's milestones are instances, recorded with their beans and PRs in
+[`docs/coordination/strangler-instances.json`](../../docs/coordination/strangler-instances.json).
+This file stays the qou preflight; where it and a KG skill disagree, the KG
+skill wins.
+
+Rules added 2026-12-12: choose the next shard by ranking with the
+`graph-detanglement` skill (downstream count, cut points, cycles), not by hand;
+state Matrix uses as `Module.End` statements over a commutative ring with
+freeness only where needed (owner: generality, not shorter proofs); one git
+worktree per agent; after a rebase-merge, merge main into stacked branches
+instead of rebasing them; run `strangler-ratchet-diff.py` in the background
+(about 5 minutes).

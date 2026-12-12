@@ -1,0 +1,66 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0956",
+  "status": "raised",
+  "kind": "change-set",
+  "title": "Lean upgrade v4.24.0 → v4.35.0 (Mathlib v4.35.0) for Verso Blueprint",
+  "decides": "Should PR #9400 land: Lean upgrade v4.24.0 → v4.35.0 (Mathlib v4.35.0) for Verso Blueprint?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "agent:claude-code",
+      "name": "Claude Code (for litlfred)",
+      "kind": "agent",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#9400",
+      "url": "https://github.com/litlfred/qou/pull/9400"
+    }
+  ],
+  "raisedAt": "2026-11-24T21:12:38Z",
+  "history": [
+    {
+      "at": "2026-11-24T21:12:38Z",
+      "transition": "raise",
+      "by": "agent:claude-code",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "draft PR"
+    }
+  ],
+  "summary": "Lean upgrade v4.24.0 → v4.35.0 (Mathlib v4.35.0) for Verso Blueprint",
+  "createdAt": "2026-11-24T21:12:38Z",
+  "priority": "medium",
+  "origin": "agent",
+  "targetLabel": "#9400",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "agent",
+        "id": "claude-code",
+        "displayName": "Claude Code (for litlfred)"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "9400",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

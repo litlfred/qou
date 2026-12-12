@@ -3,7 +3,9 @@ import { proof } from "../../schema/builders";
 export default proof({
   label: "prf:brane-tower-q-laplacian-decay",
   title: "Proof of the brane-tower convergence bound",
+  of: "prop:brane-tower-q-laplacian-decay",
   uses: ["prop:brane-tower-q-laplacian-decay", "def:q-resolvent"],
+  lean: { ref: "qou:QOU.Observations.BraneTowerResolvent.resolventMode_sub_le" },
   authorNotes: [
     { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): QOU.Observations.BraneTowerResolvent: resolventMode_lt_one, resolventMode_sub_le, alternatingTower_hasSum, plusTower_not_summable" },
     { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): (`QOU.Observations.BraneTowerResolvent`)" },

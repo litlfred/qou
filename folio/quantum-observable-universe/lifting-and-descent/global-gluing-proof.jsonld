@@ -19,8 +19,6 @@
     "papers/quantum-observable-universe/blocks/def-direct-limit-algebra"
   ],
   "cites": [
-    "references/yekutieli2008",
-    "references/yekutieli2009",
     "references/yekutieli2015-twisted-dq"
   ],
   "text": "global-gluing-proof.md",

@@ -1,6 +1,6 @@
 {
   "$schema": "block-qa/v1",
-  "label": "rem:averaging-resonance-rule",
+  "label": "thm:averaging-resonance-rule",
   "kind": "theorem",
   "paths": {
     "ts": "folio/quantum-observable-universe/mass-theory/averaging-resonance-rule.ts",
@@ -861,7 +861,7 @@
         "reviewed_at": "2026-08-09T13:01:04.690Z",
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c",
         "severity": "major",
-        "evidence": "folio/quantum-observable-universe/mass-theory/averaging-resonance-rule.ts:0: uses[] dependency cycle: rem:averaging-resonance-rule -> prop:pn-averaging-uniqueness -> rem:averaging-resonance-rule"
+        "evidence": "folio/quantum-observable-universe/mass-theory/averaging-resonance-rule.ts:0: uses[] dependency cycle: thm:averaging-resonance-rule -> prop:pn-averaging-uniqueness -> thm:averaging-resonance-rule"
       }
     ],
     "bib-cite-resolves": [

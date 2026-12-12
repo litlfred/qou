@@ -1,7 +1,9 @@
-import { remark } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default remark({
+export default conjecture({
+  tracking: ["qou-12ge"],
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Restated as a conjecture by the result-completeness drain (owner standing rule 2026-12-11, verbatim \"Yes, standing rule (Recommended)\", rule 1), tracked by qou-12ge. The block had no proof, and `QOU.Archimedean.VolumeTowerDecomposition` is a structure whose fields are the absolute summability and the `HasSum` to `Vol(K)` themselves, so it assumes the decomposition rather than proving it; no $\\Phi_n(K)$ is ever defined from the Chern--Simons form." },
     {
       kind: "note",
       date: "2026-08-09",
@@ -40,7 +42,7 @@ export default remark({
       see: "folio/quantum-observable-universe/lean/QOU/Archimedean/HyperbolicVolumeTranscendence.lean",
     },
   ],
-  label: "rem:volume-tower-decomposition",
+  label: "conj:volume-tower-decomposition",
   title:
     "Tower-level decomposition of hyperbolic volume",
   tags: [
@@ -51,13 +53,13 @@ export default remark({
     "spectral-sequence",
   ],
   uses: [
-    "prop:cosimplicial-crossed-groupoid",
+    "conj:cosimplicial-crossed-groupoid",
     // conj:topological-mass-formula dropped 2026-11-20 (owner, option 2 of
     // the W11b ask on #8526; bean qou-tm3c). The statement decomposes the
     // volume Vol(K) and never mentions mass, Vol(K)/hbar_q^2, or the formula;
     // the edge was not used by the text.
   ],
   lean: { ref: "qou:QOU.Archimedean.VolumeTowerDecomposition",
-    validation: "not_checked",
+    validation: "stub",
   },
 });

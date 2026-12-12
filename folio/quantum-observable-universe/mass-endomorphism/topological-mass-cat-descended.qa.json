@@ -1300,6 +1300,21 @@
         "severity": "major",
         "evidence": "topological-mass-cat-descended-proof.md: 'the identification d_{n+1}(α) = α_0 ... is not proved'; lean/QOU/MassTheory/cat_descended_is_base_mass.lean: alpha, tauHat, trFrob, mnorm, baseTrace, baseMass are opaque reals and both steps are fields of CatDescendedInputs (vacuous).",
         "notes": "lean.ref repointed to QOU.TopologicalMass.CatDescended.cat_descended_trace_eq_of_descent (new, generic CommRing, finite free modules, sorry-free). Proved: tr(ℓ∘d(α)∘r) = tr_n(d(α)) when r∘ℓ = id (cat_descended_trace_eq). Not proved: d(α) = α_0 (explicit hypothesis hdesc) and ‖tr_n(α_0)‖ = m(ϱ_0); the latter is not well-typed against def:mass-identity (mass is ∫∘Ψ∘ϱ_0 ∈ R, no trace, no norm; α = Ψ∘ϱ is not an endomorphism). Gap tracked in bean tmdsc; statement restatement is an owner decision."
+      },
+      {
+        "field_hash": {
+          "md": "90955c097ee4",
+          "ts": "f317f27009ae"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-r4-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T19:51:05.714Z",
+        "reviewed_sha": "aa0eb40caed406793a6b78821f5f89e4ded05ce2",
+        "evidence": "lean/QOU/MassTheory/cat_descended_is_base_mass.lean: cat_descended_trace_eq (l.~185) proves trace R An1 (l ∘ descend l r α ∘ r) = trace R An (r ∘ α ∘ l) for finite free R-modules over a CommRing R with hypothesis r ∘ l = id, exactly the .md's first claim with the .md's stated hypotheses; cat_descended_trace_eq_of_descent (lean.ref) adds hdesc : descend l r α = α₀, which is hypothesis (D) of the .md, and concludes trace = trace α₀, the second claim. Not vacuous: content is trace cyclicity (trace_comp_comm') plus r∘l = id; hdesc is the stated hypothesis (D), not the conclusion. Proof .md explains exactly this (f = l ∘ d(α), tr(f ∘ r) = tr(r ∘ f), r ∘ l = id). The dropped norm/mass reading is in rem:topological-mass-cat-descended-mass-reading (bean qou-y6b1 exists). The old opaque-real CatDescendedInputs declarations in the same file are no longer the lean.ref. Compiled exit 0; #print axioms both: propext, Classical.choice, Quot.sound."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2644,6 +2659,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T19:00:55.310Z",
+  "updated_at": "2026-12-11T19:51:05.714Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

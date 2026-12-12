@@ -107,10 +107,15 @@ theorem pos_quad (x y : ℝ) (hy : 0 < y) (v : V → ℝ) (hv : v ≠ 0) :
           + (v (0,3) + x * v (1,3))) ^ 2)
       + y ^ 2 * ((v (1,0) ^ 2 + v (1,1) ^ 2 + v (1,2) ^ 2 + v (1,3) ^ 2)
         + (v (1,0) + v (1,1) + v (1,2) + v (1,3)) ^ 2) := by
+    have e := mul_inv_cancel₀ hy.ne'
     simp [dotProduct, mulVec, Fintype.sum_prod_type, Fin.sum_univ_two, Fin.sum_univ_four,
-      gmat, gram]
-    field_simp
-    ring
+      gmat, gram, div_eq_mul_inv]
+    linear_combination (((v (0,0) + x * v (1,0)) ^ 2 + (v (0,1) + x * v (1,1)) ^ 2
+        + (v (0,2) + x * v (1,2)) ^ 2 + (v (0,3) + x * v (1,3)) ^ 2
+        + ((v (0,0) + x * v (1,0)) + (v (0,1) + x * v (1,1)) + (v (0,2) + x * v (1,2))
+          + (v (0,3) + x * v (1,3))) ^ 2)
+      + y ^ 2 * ((v (1,0) ^ 2 + v (1,1) ^ 2 + v (1,2) ^ 2 + v (1,3) ^ 2)
+        + (v (1,0) + v (1,1) + v (1,2) + v (1,3)) ^ 2)) * e
   by_contra hle
   push_neg at hle
   have hS : y * (v ⬝ᵥ ((gmat x y ⊗ₖ gram) *ᵥ v)) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hy.le hle
@@ -193,18 +198,29 @@ noncomputable def jmat (τ : ℍ) : Matrix (Fin 2) (Fin 2) ℝ :=
 
 /-- `jmat τ` is a complex structure. -/
 theorem jmat_sq (τ : ℍ) : jmat τ * jmat τ = -1 := by
-  have := τ.im_pos.ne'
-  ext i j; fin_cases i <;> fin_cases j <;> simp [jmat, mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+  have e : τ.im * τ.im⁻¹ = 1 := mul_inv_cancel₀ τ.im_pos.ne'
+  ext i j; fin_cases i <;> fin_cases j <;> simp [jmat, mul_apply, Fin.sum_univ_two, div_eq_mul_inv]
+  · linear_combination (-τ.im*τ.im⁻¹ - 1) * e
+  · ring
+  · ring
+  · linear_combination (-τ.im*τ.im⁻¹ - 1) * e
 
 /-- `jmat τ` preserves the area form. -/
 theorem jmat_symp (τ : ℍ) : (jmat τ)ᵀ * eps * jmat τ = eps := by
-  have := τ.im_pos.ne'
-  ext i j; fin_cases i <;> fin_cases j <;> simp [jmat, eps, mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+  have e : τ.im * τ.im⁻¹ = 1 := mul_inv_cancel₀ τ.im_pos.ne'
+  ext i j; fin_cases i <;> fin_cases j <;> simp [jmat, eps, mul_apply, Fin.sum_univ_two,
+    div_eq_mul_inv]
+  · ring
+  · linear_combination (τ.im*τ.im⁻¹ + 1) * e
+  · linear_combination (-τ.im*τ.im⁻¹ - 1) * e
+  · ring
 
 /-- `eps * jmat τ` is the positive-definite matrix `gmat`. -/
 theorem eps_jmat (τ : ℍ) : eps * jmat τ = gmat τ.re τ.im := by
-  have := τ.im_pos.ne'
-  ext i j; fin_cases i <;> fin_cases j <;> simp [jmat, eps, gmat, mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+  have e : τ.im * τ.im⁻¹ = 1 := mul_inv_cancel₀ τ.im_pos.ne'
+  ext i j; fin_cases i <;> fin_cases j <;> simp [jmat, eps, gmat, mul_apply,
+    Fin.sum_univ_two, div_eq_mul_inv]
+  · ring
 
 /-- The sign of a nonzero real number. -/
 noncomputable def sgn (l : ℝˣ) : ℝ := if 0 < (l : ℝ) then 1 else -1
@@ -354,6 +370,7 @@ theorem param_surjective : Function.Surjective param := by
     rcases mul_eq_zero.mp this with h | h
     · exact absurd h hc
     · linarith
+  have e := mul_inv_cancel₀ hc
   ext1
   · -- the complex structure
     simp only [param]
@@ -363,7 +380,11 @@ theorem param_surjective : Function.Surjective param := by
     rcases sgn_cases l with hs | hs <;>
       fin_cases p <;> fin_cases r <;>
       simp [jmat, hs, UpperHalfPlane.mk_re, UpperHalfPlane.mk_im] <;>
-      field_simp <;> nlinarith [q11, htr]
+      simp only [div_eq_mul_inv, inv_neg, inv_inv, inv_pow, mul_pow, neg_neg, one_mul] <;>
+      first
+        | linear_combination j 1 1 * e
+        | linear_combination -j 1 1 * e - htr
+        | linear_combination -((j 1 0)⁻¹ ^ 2 * j 1 0) * q11 + j 0 1 * (j 1 0 * (j 1 0)⁻¹ + 1) * e
   · -- the polarisation
     simp only [param]
     rw [hQ]
@@ -416,7 +437,11 @@ theorem real_iff (p : ℝˣ × ℍ) : (param p).J * conjR = -(conjR * (param p).
   · intro h
     have := congrFun (congrFun h (0, 0)) (0, 0)
     simp [jmat] at this
-    rcases sgn_cases p.1 with hs | hs <;> rw [hs] at this <;> field_simp at this <;> linarith
+    have e := mul_inv_cancel₀ hy
+    have h0 : p.2.re * p.2.im⁻¹ = 0 := by
+      rcases sgn_cases p.1 with hs | hs <;> rw [hs] at this <;> simp only [div_eq_mul_inv] at this <;>
+        linarith
+    linear_combination p.2.im * h0 - p.2.re * e
   · intro h
     congr 1
     ext i k; fin_cases i <;> fin_cases k <;> simp [jmat, mul_apply, Fin.sum_univ_two, h]

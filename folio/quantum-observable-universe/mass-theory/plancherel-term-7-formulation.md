@@ -15,17 +15,20 @@ $$
   w_\lambda(q) \cdot \log\Bigl|\!\int_{A_\lambda}\! \rho(\beta_\mathcal{K}) \cdot \mathcal{T}\Bigr|.
 $$
 
-*The universal residue extracts the high-tower contribution as:*
+*Here $\mathrm{depth}$ is the curvature-rank grading of the Wedderburn blocks. By [the Molien-weight proposition](#prop:molien-weight-probability) the weights $w_\lambda(q)$ are positive and sum to one for $q > 1$, so each $\Phi_k$ is a weighted average over its stratum, and the $\Phi_k$ add up over $k$ to the full Molien average of $\log|\int_{A_\lambda}\rho(\beta_\mathcal{K})\cdot\mathcal{T}|$.*
+
+*Conjecture (extraction of the high tower). There is a constant $\alpha$, independent of the knot $\mathcal{K}$ and of $\mathcal{T}$, such that the high-tower part of the mass functional, $\mathfrak{m}^{\geq 4}_{q,\mathcal{K}}(\mathcal{T})$ (the mass functional minus its contributions from the strata $k \leq 3$), is*
 
 $$
   \mathfrak{m}^{\geq 4}_{q,\mathcal{K}}(\mathcal{T})
-  \;=\; \alpha \cdot \!\!\sum_{k \geq 4}\!\Phi_k(\mathcal{K}, \mathcal{T}),
-  \qquad \alpha \;=\; m_e \cdot 8G.
+  \;=\; \alpha \cdot \!\!\sum_{k \geq 4}\!\Phi_k(\mathcal{K}, \mathcal{T}).
 $$
+
+The proposed value of the constant is $\alpha = m_e \cdot 8G$. It is a physical normalisation and is not part of the conjecture's formal content.
 
 At low strata ($k \leq 3$), the restricted Frobenius integral routes through distinct hyperbolic-knot ideals. At deep strata ($k \geq 4$), specific knot identities evaporate. The surviving residue isolates the universal Frobenius co-Casimir tail, dependent solely on the block weight topology.
 
-**On the choice of weight family.** The functional was formerly defined against $\dim_q^2 V_\lambda/[n]_q!$. The replacement is not a change of normalisation: the two weights differ by up to a factor $1831$ per partition at $n = 9$, which is $A = 3$. Three properties distinguish the Molien weight.
+**On the choice of weight family.** The Molien weight is not a renormalisation of $\dim_q^2 V_\lambda/[n]_q!$: the two weights differ by up to a factor $1831$ per partition at $n = 9$, which is $A = 3$. Three properties distinguish the Molien weight.
 
 **Three distinct objects carry the name "Molien", and only the first two enter here.** (i) The *fake-degree identity* $\sum_\lambda f^\lambda q^{-\kappa_\lambda}\dim_q(\lambda) = [n]_q!$. (ii) The *Molien weight* $f^\lambda q^{-\kappa_\lambda}\dim_q(\lambda)/[n]_q!$, the measure that identity normalises. (iii) The two-variable *Molien series* $M_\nu(u,t)$ attached to the Jones–Markov traces at $n = 3$ and $n = 4$, a generating function and not a weight on partitions.
 

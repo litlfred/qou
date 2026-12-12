@@ -1,0 +1,32 @@
+"""Part 5: ablation of the committed shell term on the small-Q tail. Diagnostic only."""
+import json, os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "composite_beta_error_split"))
+from mpmath import mp, mpf, nstr, sqrt
+import composite_beta_error_split_probe as P
+from qou_substrate.witness import atomic_write_json
+import qou_substrate.precision as _P; setattr(mp, "dps", _P.COMPUTE_DPS)
+rows, qn = P.load(); meas, bame = P.measured_set()
+dqn = qn - P.QN_EXP
+S = lambda r: mpf(r["B_shell_MeV"]) if r.get("B_shell_MeV") is not None else mpf(0)
+T = []
+for (A, Z), r in rows.items():
+    s = rows.get((A, Z + 1))
+    if s is None or (A, Z) not in meas or (A, Z) not in bame or (A, Z + 1) not in bame: continue
+    ddb = (mpf(s["B_pred_MeV"]) - bame[(A, Z + 1)]) - (mpf(r["B_pred_MeV"]) - bame[(A, Z)])
+    step = S(s) - S(r); qq = meas[(A, Z)]
+    T.append(dict(A=A, Z=Z, q=qq, ddb=ddb, off=ddb - step, step=step,
+                  tail=(qq < mpf("0.1")) or (100 <= A <= 107 and qq < mpf("0.5"))))
+tail = [t for t in T if t["tail"]]
+med = lambda L, k: P.median([abs(dqn + t[k]) / t["q"] for t in L])
+rms = lambda L, k: sqrt(sum(t[k] ** 2 for t in L) / len(L))
+out = dict(n=len(T), n_tail=len(tail), tail_median_abs_shell_step=nstr(P.median([abs(t["step"]) for t in tail]), 5),
+           tail_max_abs_shell_step=nstr(max(abs(t["step"]) for t in tail), 5),
+           tail_rms_shell_on=nstr(rms(tail, "ddb"), 6), tail_rms_shell_off=nstr(rms(tail, "off"), 6),
+           all_median_on=nstr(med(T, "ddb"), 6), all_median_off=nstr(med(T, "off"), 6),
+           all_median_change=nstr(med(T, "off") / med(T, "ddb") - 1, 5),
+           tail_rows_with_nonzero_shell_step=sum(1 for t in tail if t["step"] != 0))
+out["P8_confirmed"] = bool(P.median([abs(t["step"]) for t in tail]) < 1)
+out["P9_confirmed"] = bool(abs(med(T, "off") / med(T, "ddb") - 1) < mpf("0.03"))
+print(json.dumps(out, indent=1))
+atomic_write_json(os.path.join(os.path.dirname(os.path.abspath(__file__)), "beta-tail-shell.witness.json"),
+    dict(description="Diagnostic shell ablation on the beta small-Q tail; nothing wired.", allPassed=True, checks=dict(n=len(T) == 1009), data=out))

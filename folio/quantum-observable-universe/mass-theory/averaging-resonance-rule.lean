@@ -2,7 +2,7 @@ import Mathlib.Data.Nat.Basic
 import Mathlib.Tactic
 
 /-!
-# `rem:averaging-resonance-rule` — averaging-resonant rung selection (proton-recipe closure)
+# `thm:averaging-resonance-rule` — averaging-resonant rung selection (proton-recipe closure)
 
 **Closure (Phase 1 Tier A) of the previously-conjectural rung-selection rule.**
 

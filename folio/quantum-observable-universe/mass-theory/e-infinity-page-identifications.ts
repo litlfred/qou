@@ -11,7 +11,7 @@ export default conjecture({
   },
   uses: [
     "conj:jet-prefix-gb-filtration",
-    "rem:chirality-from-frobenius-self-pairing",
+    "conj:chirality-from-frobenius-self-pairing",
     "prop:gb-spectral-sequence",
   ],
   tags: [
@@ -23,11 +23,10 @@ export default conjecture({
   ],
   computation: {
     engine: "python",
-    script: "computations/atom_level_wedderburn_tower.py",
-    witness:
-      "computations/atom-level-wedderburn-tower.witness.json",
+    script: "computations/tr_m_atom_via_transfer.py",
+    witness: "computations/tr-m-atom-via-transfer.witness.json",
     status: "verified",
-    requires: ["mpmath", "numpy", "scipy"],
+    requires: ["mpmath"],
   },
   authorNotes: [
     { kind: "status", date: "2026-12-01", body: "Demoted from proposition to conjecture: uses `conj:jet-prefix-gb-filtration` (owner: propagation runs both ways). Flip back when `conj:jet-prefix-gb-filtration` is proved." },

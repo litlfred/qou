@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "Faithfulness of the Chern--Simons evaluation on the brane tower",
   "uses": [
-    "papers/quantum-observable-universe/blocks/rem-volume-tower-decomposition",
+    "papers/quantum-observable-universe/blocks/conj-volume-tower-decomposition",
     "papers/quantum-observable-universe/blocks/prop-yekutieli-lifting"
   ],
   "tags": [

@@ -147,12 +147,28 @@ def build_gram():
 
 
 G = build_gram()
+
+# Exact over Q(q) (bean qou-vhbw): this is the same Convention-D H_3 Gram as
+# computations/exact_gram_h3.py. Its spectrum is closed-form (checked against
+# the characteristic polynomial there): 0, W (x3), -W, (q^8+q^6+2q^4+q^2+1)/(q^2+1),
+# W = (q^4+q^2+1)/(q^2+1)^2. The float G above is kept for the bond search
+# below and is checked against the exact one here.
+import exact_gram_h3 as _egh  # noqa: E402
+_G_EX = _egh.gram()
+with mp.workdps(40):
+    _gdrift = max(abs(_egh.at_pin(_G_EX[i, j], 30) - mp.mpf(G[i, j]))
+                  for i in range(6) for j in range(6))
+assert _gdrift < 1e-12, f"float Gram drifted from the exact Gram: {_gdrift}"
+GRAM_SPECTRUM_EXACT = _egh.spectrum()
+with mp.workdps(40):
+    GRAM_EIGENVALUES = sorted(
+        _egh.at_pin(lam, 30) for lam, m in GRAM_SPECTRUM_EXACT for _ in range(m))
 print("=" * 70)
 print("MOLECULAR COVALENT BOND FROM FROBENIUS LP DUAL")
 print("=" * 70)
 print(f"q = {q0:.10f}, h = {h:.10f}, z = {z:.10f}")
 print(f"E_mol = {E_mol:.4f} eV")
-print(f"Gram matrix eigenvalues: {sorted(np.linalg.eigvals(G).real)}")
+print(f"Gram matrix eigenvalues: {[mp.nstr(e, 16) for e in GRAM_EIGENVALUES]}  (exact over Q(q))")
 print()
 
 
@@ -164,14 +180,13 @@ print()
 # shadow prices.  The active set {i : y_star[i] > 0} are the saturated
 # Frobenius/Wedderburn channels — the "most receptive sub-braids" — and
 # their cardinality is the categorical signature of bond order.
-from lp_dual_solver import solve_operator_selection_lp  # noqa: E402
-
-# Pinned, not `auto`: `auto` picks clarabel-MPFR or scipy-f64 by
-# whether the Rust binary happens to be built, so the same script
-# yields different numbers on different boxes. QOU_REQUIRE_CLARABEL=1
-# makes a missing binary an error rather than a changed answer.
-# Bean `qou/ftuv`.
-_lp = solve_operator_selection_lp(np.asarray(TR_M, dtype=float), G, n_target=1.0, backend="clarabel")
+# Solved EXACTLY by certificate, not by a solver (bean qou-wqm3): t = G e_0,
+# so y* = e_0, y0* = 0 and x* = v/(1.v) (v the sign radical) are optimal with
+# zero gap identically in q, and the dual optimum is unique, so A* = {0}.
+# Proof and checks: exact_gram_h3.operator_selection_certificate.
+_cert = _egh.operator_selection_certificate(1, 10 ** 6)
+_lp_dict = _egh.certificate_as_lp_dict(_cert)
+_lp = __import__("types").SimpleNamespace(**_lp_dict)
 print("--- Operator-selection LP dual (unit net) ---")
 print(f"  primal_obj  = {_lp.primal_obj:.6f}   dual_obj = {_lp.dual_obj:.6f}")
 print(f"  duality_gap = {_lp.duality_gap:.2e}   (strong duality)")
@@ -430,18 +445,21 @@ w.set_content_block("def:molecular-braid")
 
 w.add_parameter("q", q0)
 w.add_parameter("E_mol_eV", E_mol)
-w.add_parameter("gram_eigenvalues", sorted(np.linalg.eigvals(G).real.tolist()))
+w.add_parameter("gram_eigenvalues", GRAM_EIGENVALUES)
+w.add_data("gram_spectrum_exact",
+           [{"eigenvalue": str(lam), "multiplicity": m} for lam, m in GRAM_SPECTRUM_EXACT])
 
 # Canonical operator-selection LP dual: primal coefficients + shadow prices.
-w.add_data("operator_selection_lp_dual", _lp.to_dict())
+w.add_data("operator_selection_lp_dual", _lp_dict)
 w.add_data("convolution", CONVOLUTION)
 w.add_data("operator_selection_active_channels",
            [NF_NAMES[i] for i in _lp.active_set])
 w.add_assertion(
     "operator-selection LP strong duality (gap ~ 0)",
-    computed=bool(_lp.duality_gap < 1e-6),
-    expected=True,
-    source="solve_operator_selection_lp (lp_dual_solver / pyhecke)",
+    computed=str(_cert["gap"]),
+    expected="0",
+    tolerance=0,
+    source="exact_gram_h3.operator_selection_certificate (exact over Q(q))",
 )
 
 for name in ["H-H", "C-H", "C-O", "C-C", "O-H"]:

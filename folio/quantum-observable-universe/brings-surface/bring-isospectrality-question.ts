@@ -3,7 +3,7 @@ import { conjecture } from "../../schema/builders";
 export default conjecture({
   label: "conj:bring-isospectrality-question",
   title: "Spectral rigidity of Bring's surface (open)",
-  uses: ["prop:photon-response-determines-q", "def:photon", "def:categorical-dirac-operator", "prop:photon-filtration-depth-bounds"],
+  uses: ["prop:photon-response-determines-q", "def:photon", "def:categorical-dirac-operator", "prop:photon-filtration-depth-bounds", "rem:photon-filtration-depth-upper-bound"],
   cites: ["kac1966", "sunada1985", "cook2021"],
   tags: ["bring-surface", "isospectral", "spectral-geometry", "open-problem", "conjectural-framing"],
   authorNotes: [

@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/rem-averaging-resonance-rule",
+  "@id": "papers/quantum-observable-universe/blocks/conj-averaging-resonance-rule",
   "@type": [
-    "folio-assistant-core:Remark",
+    "folio-assistant-sci:Conjecture",
     "doco:Section"
   ],
-  "label": "rem:averaging-resonance-rule",
-  "kind": "remark",
+  "label": "conj:averaging-resonance-rule",
+  "kind": "conjecture",
   "title": "Averaging-resonant rung selection: $k_{\\mathrm{res}}(n_{\\mathrm{total}}) = \\lfloor n_{\\mathrm{total}}/2 \\rfloor + \\mathbb{1}_{\\mathrm{wrap}}$",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-bar-involution",

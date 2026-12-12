@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:trace-locality-meets-gs-non-locality",
   title: "Markov locality of single Hecke crossings",
   lean: {
-    ref: "qou:QOU.Observations.TraceLocalityMeetsGsNonLocality.HasReconciliation",
+    ref: "qou:QOU.Braiding.markov_locality_single_crossing",
     validation: "not_checked",
   },
   uses: [
@@ -20,6 +20,7 @@ export default proposition({
   ],
   proofs: ["prf:trace-locality-meets-gs-non-locality"],
   authorNotes: [
+    { kind: "note", date: "2026-12-11", body: "Hypothesis stated (owner standing rule 2026-12-11, rule 2): tr_M is the Jones–Markov trace, whose Markov property is the positive clause. New Lean sibling trace-locality-meets-gs-nonlocality.lean proves σ⁻¹ = σ − (q − q⁻¹) from the quadratic relation (hecke_inv_eq) and the negative clause from the Markov property (markov_locality_single_crossing); axioms propext, Quot.sound. The class HasReconciliation, which assumed the conclusion, is no longer the ref." },
     { kind: "caveat", date: "2026-11-29", body: "The lean.ref names the class HasReconciliation, which carries a Markov trace, a parameter and a generator family as data; no declaration states or proves the identities $\\mathrm{tr}_{M,n+1}(x\\sigma_n^{\\pm 1}) = z_{\\pm}\\,\\mathrm{tr}_{M,n}(x)$ for $H_n(q)$, so the proposition is not formalised." },
     {
       kind: "refined-framing",

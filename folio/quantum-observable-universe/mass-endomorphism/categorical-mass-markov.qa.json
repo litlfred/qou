@@ -1233,6 +1233,40 @@
         "severity": "minor",
         "evidence": "lean.ref categorical_mass_markov (BraidKnotOctonion/CategoricalMassMarkovStatement.lean) proves: descended pairing non-degenerate on A = H_n/rad; no algebra hom A → K equals ∫_A for n ≥ 2 (CharZero); pairing degenerate on H_n(q) for n ≥ 3 (wtrace_degenerate_of_three_strands, any field). The mass is a definition (singleLevelMass). Not on this carrier: the framing-corrected invariance (proved on the Jimbo braid carrier, JonesNormalisation.jonesFn_conj/peel/peel_neg) and ρ(β) from the braid group to the Hecke carrier.",
         "notes": "Sorry-free, axioms propext/Classical.choice/Quot.sound (lean-direct against freshly rebuilt cone)."
+      },
+      {
+        "field_hash": {
+          "md": "1791aba31e7c",
+          "ts": "dbb6756cacaa",
+          "lean": "3e2c51ca7a9a",
+          "lean_statement": "8c594cff95ee"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-11-b8",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:11:41.966Z",
+        "reviewed_sha": "e48d33dc1507d1c1ab010c17d8e77f413c134b75",
+        "evidence": "Statement items 1-3 match lean.ref categorical_mass_markov (lean/BraidKnotOctonion/CategoricalMassMarkovStatement.lean:82-92: CharZero field, q!=0, NotRootOfUnity; Hecke K q q^-1 (m+1) = H_{m+2} so n>=2 for items 1-2, Hecke (m+2)=H_{m+3} for item 3; witness W.symm (Pi.single lam0 1) = central idempotent of (n-2,1,1)); not vacuous (item 3 and no_algHom via wtrace_not_multiplicative are real). Warn: (i) proof .md derives the three-row weight vanishing and two-row non-vanishing via the Jimbo state sum on V^{tensor n} and Schur-Weyl, but the Lean cone uses the Ocneanu content-product formula (HeckeTemperleyLieb/OcneanuWeight.lean:158-169, cell (2,0) of content -2 kills a factor); the Jimbo route is not in the Lean. (ii) The block sibling mass-endomorphism/categorical-mass-markov.lean (orphan, QOU.BraidKnot.MarkovAlgebra) still says 'LaTeX label: prop:categorical-mass-markov' and 'Since this quotient is one-dimensional', contradicting item 2; the .ts 'archimedean' authorNote describes that stale file. (iii) 'quotient by the trace radical, which coincides with the Temperley-Lieb algebra' is ambiguous (the quotient, not the radical, is TL)."
+      },
+      {
+        "field_hash": {
+          "md": "1791aba31e7c",
+          "ts": "211561548f8e",
+          "lean": "c873aa6af212",
+          "lean_statement": "8c594cff95ee"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-11-b8",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:22:19.354Z",
+        "reviewed_sha": "e48d33dc1507d1c1ab010c17d8e77f413c134b75",
+        "evidence": "lean.ref QOU.SchurWeyl.CategoricalMassMarkovStatement.categorical_mass_markov (lean/BraidKnotOctonion/CategoricalMassMarkovStatement.lean:82-92): Field K, CharZero, q != 0, NotRootOfUnity q. Hecke K q q^-1 k has k+1 strands (wtrace sums over diagrams of k+1 cells, BraidKnotOctonion/MarkovTraceInstance.lean:79-82), so items 1-2 at Hecke (m+1) are n>=2 and item 3 at Hecke (m+2) with witness W.symm(Pi.single (m+1,1,1) 1) is n>=3 with shape (n-2,1,1), as stated. TraceQuot is the quotient by traceRadicalIdeal {a | forall b, tau(ab)=0} (HeckeTemperleyLieb/MarkovTraceQuotient.lean:84-119), matching the statement's rad. Item 2 is no_algHom_eq_quotTrace -> wtrace_not_multiplicative (MarkovQuotientCounit.lean:118-164), whose argument (e - tau(e)1 in rad, two-row blocks (n),(n-1,1) give tau(e)=1 and 0) is the one the narrative gives. Ocneanu cell factor in the narrative matches ocneanuWeight (HeckeTemperleyLieb/OcneanuWeight.lean:100-102); checked by hand: q^2-1-qz = -1/(q^2+1) at z=q^3/(q^2+1), so factor = q^{2i}(q^{2(c+2)}-1)/(q^2+1). Non-vacuous. Nits: the identification of wtrace with 'the Jones-Markov trace' is eq_wtrace_of_markov (MarkovTraceInstance.lean:194), outside the bundle -- cite it (thm:markov-trace-instance) in the proof's first paragraph; 'which is the Temperley-Lieb algebra' and 'rad is exactly the three-row part' rest on thm:hecke-radical-is-tl-kernel / traceRadicalIdeal_eq_ker -- add that link; the statement reuses A both for H_n/rad and for the QOU object in (C, A, tau), and writes varrho vs rho."
       }
     ],
     "proof-statement-integrity": [
@@ -2695,6 +2729,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T19:13:49.491Z",
+  "updated_at": "2026-12-11T15:22:19.354Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }
