@@ -21,6 +21,10 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(HERE))
 from nucleus_bond_valence_probe import PREMISES, bound  # noqa: E402
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[3] / "tools" / "qou-substrate" / "python"))
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 mp.mp.dps = 40
 
@@ -46,9 +50,7 @@ def main():
                                     "mean_ratio_A_ge_16": mp.nstr(mean16, 6), "sd_ratio_A_ge_16": mp.nstr(sd16, 6),
                                     "min_ratio": mp.nstr(min(r_all), 6), "max_ratio": mp.nstr(max(r_all), 6)}
 
-    named = [(1, 1, "2H"), (1, 2, "3H"), (2, 1, "3He"), (2, 2, "4He"), (3, 3, "6Li"), (3, 4, "7Li"),
-             (6, 6, "12C"), (8, 8, "16O"), (20, 20, "40Ca"), (26, 30, "56Fe"), (50, 70, "120Sn"),
-             (82, 126, "208Pb")]
+    named = [(*_nuclide(_lab).zn, _lab) for _lab in ("2H", "3H", "3He", "4He", "6Li", "7Li", "12C", "16O", "40Ca", "56Fe", "120Sn", "208Pb")]
     idx = {(int(e["Z"]), int(e["N"])): e for e in rows}
     light = []
     for Z, N, name in named:

@@ -46,6 +46,7 @@ Audit:   docs/audits/2026-05-16-compound-shift-nf-impl.md
 from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import json
 import sys
 from dataclasses import dataclass
@@ -115,14 +116,7 @@ def shift_nf_atomic_via_crystal(Z: int, N: int) -> int:
     return habiro_shift_via_crystal(Z, N)
 
 
-ATOMS_TO_VERIFY: list[tuple[int, int, str]] = [
-    (1, 1, "D"),
-    (1, 2, "T"),
-    (2, 1, "3He"),
-    (2, 2, "4He"),
-    (3, 2, "5Li"),
-    (3, 3, "6Li"),
-]
+ATOMS_TO_VERIFY: list[tuple[int, int, str]] = [(*_nuclide(_lab).zn, _lab) for _lab in ("D", "T", "3He", "4He", "5Li", "6Li")]
 
 # Per-nucleon NF shifts at H_3 level (from
 # shift-from-nf-basis.witness.json; integer values, exact).

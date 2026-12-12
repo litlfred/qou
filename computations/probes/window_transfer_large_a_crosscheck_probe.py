@@ -51,6 +51,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 
 import _path_bridge  # noqa: F401, E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 import mpmath as mp  # noqa: E402
 
@@ -69,7 +70,7 @@ from wedderburn_jones_markov import y_lambda_at  # noqa: E402
 CHI_TOL = {12: mp.mpf("1e-45"), 18: mp.mpf("1e-44"), 21: mp.mpf("1e-43")}
 TR_TOL = mp.mpf("1e-48")
 
-CASES = [(2, 2, "4He"), (3, 3, "6Li"), (3, 4, "7Li")]
+CASES = [(*_nuclide(_lab).zn, _lab) for _lab in ("4He", "6Li", "7Li")]
 
 
 def main() -> int:

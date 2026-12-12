@@ -439,7 +439,8 @@
       "defaultFeatures": [],
       "features": [
         "codata-2018",
-        "codata-2022"
+        "codata-2022",
+        "mpfr"
       ]
     },
     {
@@ -529,6 +530,36 @@
       "path": "crates/qou-modular",
       "manifestPath": "crates/qou-modular/Cargo.toml",
       "description": "Skeleton: residues modulo 31-bit primes, Chinese remaindering, rational reconstruction and the multi-modular driver (GPU proposes, exact CPU path checks), plus an f64 interval for CPU-side readings. Pure Rust, builds to wasm32.",
+      "workspaceMember": true,
+      "libCrateTypes": [],
+      "bins": [],
+      "defaultFeatures": [],
+      "features": []
+    },
+    {
+      "id": "crate-qou-named-inputs",
+      "name": "qou-named-inputs",
+      "version": "0.1.0",
+      "edition": "2021",
+      "license": "CC-BY-4.0",
+      "path": "crates/qou-named-inputs",
+      "manifestPath": "crates/qou-named-inputs/Cargo.toml",
+      "description": "Named inputs for QOU compute (milestone qou-sdx0, bean sdx7): constants generated from computations/named_inputs.json",
+      "workspaceMember": true,
+      "libCrateTypes": [],
+      "bins": [],
+      "defaultFeatures": [],
+      "features": []
+    },
+    {
+      "id": "crate-qou-particles",
+      "name": "qou-particles",
+      "version": "0.1.0",
+      "edition": "2021",
+      "license": "MIT",
+      "path": "crates/qou-particles",
+      "manifestPath": "crates/qou-particles/Cargo.toml",
+      "description": "The particles, nuclei, atoms and molecules of the QOU paper as data: each definition's content block, Lean declaration, braid word, charge, quark content and (Z, N). Generated from crates/qou-particles/catalogue.json. Measured masses only as labelled comparison data from qou-constants.",
       "workspaceMember": true,
       "libCrateTypes": [],
       "bins": [],

@@ -85,6 +85,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import _path_bridge  # noqa: F401,E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 from witness_base import WitnessBuilder  # noqa: E402
 from canonical_braid_crossings import atom_canonical_crossings  # noqa: E402
 
@@ -95,8 +96,7 @@ _spec.loader.exec_module(_mubar_mod)
 analyse = _mubar_mod.analyse
 eps = _mubar_mod.eps
 
-ISOTOPES = [(1, 1, "2H"), (1, 2, "3H"), (2, 1, "3He"), (2, 2, "4He"),
-            (3, 3, "6Li"), (4, 4, "8Be"), (6, 6, "12C")]
+ISOTOPES = [(*_nuclide(_lab).zn, _lab) for _lab in ("2H", "3H", "3He", "4He", "6Li", "8Be", "12C")]
 BRANCHES = [(+1, "sigma"), (-1, "sigma^-1")]
 SEED = 20260904
 TRIALS = 300

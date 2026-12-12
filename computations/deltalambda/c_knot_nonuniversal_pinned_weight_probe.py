@@ -84,6 +84,7 @@ COMP = ROOT / "computations"
 sys.path.insert(0, str(COMP))
 
 import _path_bridge  # noqa: F401,E402 — substrate path bridge
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 from mpmath import mp, mpf, fabs, sqrt  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
@@ -294,7 +295,7 @@ def main() -> int:
     framing = {}
     try:
         from canonical_braid_crossings import atom_canonical_crossings  # noqa: E402
-        zn = {"D": (1, 1), "T": (1, 2), "3He": (2, 1), "4He": (2, 2)}
+        zn = {_lab: _nuclide(_lab).zn for _lab in ("D", "T", "3He", "4He")}
         lnq = mp.log(q0)
         for name in per:
             Z, N = zn[name]

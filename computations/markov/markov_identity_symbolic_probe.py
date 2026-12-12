@@ -65,6 +65,10 @@ for _p in ("computations", "computations/markov", "computations/hecke",
     sys.path.insert(0, str(REPO / _p))
 
 import sympy as sp  # noqa: E402
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2] / "tools" / "qou-substrate" / "python"))
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 #: Two atoms, deliberately, and the cheap one runs FIRST.
 #:
@@ -78,7 +82,7 @@ import sympy as sp  # noqa: E402
 #: with a p-n interface, hence the smallest word whose χ the pinned-δ defect
 #: touched, and the smallest test the normalisation result does not already
 #: cover (that one evaluates at the identity braid).
-ATOMS = [("proton", 1, 0), ("deuteron", 1, 1)]
+ATOMS = [(_lab, *_nuclide(_lab).zn) for _lab in ("proton", "deuteron")]
 
 
 def _partitions(n):

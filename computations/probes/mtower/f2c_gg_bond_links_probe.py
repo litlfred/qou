@@ -30,6 +30,10 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import f6b_colour_tower_probe as T  # noqa: E402  (F6b engine; sets COMPUTE_DPS)
 import f6b_colored_trace_probe as C  # noqa: E402
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[3] / "tools" / "qou-substrate" / "python"))
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 mp, X, M = T.mp, T.X, T.M
 q, h = T.q, T.h
@@ -167,7 +171,7 @@ def main():
     print("\n== P2b: colour-tower binding (free - atom)/A, F6b conventions, gg bonds V(s)^3 ==")
     print("  atom = gg-bonded word; S_K = Sum_{k<=K} f(J_k/J_{k-1}); free = split union (Prod J_k) for"
           " 'gg' and '1x', free = separate nucleon towers for 'gg,sep'")
-    rows = [("2H", 1, 1), ("3H", 1, 2), ("3He", 2, 1), ("4He", 2, 2)]
+    rows = [(_lab, *_nuclide(_lab).zn) for _lab in ("2H", "3H", "3He", "4He")]
     for nm, Z, N in rows:
         A = Z + N
         order = flavours(Z, N)

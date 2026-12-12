@@ -6,5 +6,5 @@ export default definition({
   tags: ["helion", "nucleus", "borromean"],
   defines: ["helion"],
   lean: { ref: "qou:QOU.StandardModel.Particles.helion", validation: "not_checked" },
-  uses: ["def:deuteron"],
+  uses: ["def:nuclide"],
 });

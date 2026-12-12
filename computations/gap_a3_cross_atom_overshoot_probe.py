@@ -29,6 +29,7 @@ from chi_general_word import chi_all_lambda_any
 from mass_at_3A_proper import atom_braid_word_3A
 from lr_coefficients import partitions_of
 import _path_bridge  # noqa: F401, E402 — flat-namespace bridge
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 from _precision import set_compute_dps  # noqa: E402
 
 # --- muon anchor: READ, never retyped ---------------------------------------
@@ -48,7 +49,7 @@ set_compute_dps()
 Q0 = mp.mpf(_q0_for("muon"))
 VOL = {"D": mp.mpf("12.776"), "3He": mp.mpf("12.554"), "4He": mp.mpf("12.554")}
 B_OVER_ME = {"D": mp.mpf("4.353"), "3He": mp.mpf("15.10"), "4He": mp.mpf("55.37")}
-ATOMS = [("D", 1, 1), ("3He", 2, 1), ("4He", 2, 2)]
+ATOMS = [(_lab, *_nuclide(_lab).zn) for _lab in ("D", "3He", "4He")]
 
 
 def qint(m):

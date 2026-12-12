@@ -65,6 +65,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import _path_bridge  # noqa: F401, E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 import mpmath as mp  # noqa: E402
 
@@ -508,9 +509,7 @@ def part5_production_size(exposed, results: dict, assertions: dict) -> None:
     #: (label, Z, N). 3He and 4He are listed deliberately: they are ABSENT from
     #: mass-table-comprehensive.witness.json (a separate gap, not this bean's),
     #: and their spread is still computable from the closed form.
-    named = [("T", 1, 2), ("3He", 2, 1), ("4He", 2, 2), ("6Li", 3, 3),
-             ("7Li", 3, 4), ("9Be", 4, 5), ("12C", 6, 6), ("16O", 8, 8),
-             ("40Ca", 20, 20), ("56Fe", 26, 30)]
+    named = [(_lab, *_nuclide(_lab).zn) for _lab in ("T", "3He", "4He", "6Li", "7Li", "9Be", "12C", "16O", "40Ca", "56Fe")]
     table = []
     print(f"\n  {'atom':6s} {'Z':>3s} {'N':>3s} {'B_pred':>10s} {'B_AME':>10s} "
           f"{'dB_min':>9s} {'dB_max':>9s} {'spread':>9s} {'%B_AME':>8s}")

@@ -1,0 +1,10 @@
+[package]
+name = "qou-particles"
+version = "0.1.0"
+edition = "2021"
+description = "The particles, nuclei, atoms and molecules of the QOU paper as data: each definition's content block, Lean declaration, braid word, charge, quark content and (Z, N). Generated from crates/qou-particles/catalogue.json. Measured masses only as labelled comparison data from qou-constants."
+license = "MIT"
+repository = "https://github.com/litlfred/qou"
+
+[dependencies]
+qou-constants = { path = "../qou-constants" }

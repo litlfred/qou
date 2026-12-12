@@ -62,6 +62,7 @@ _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE.parent))
 
 import _path_bridge  # noqa: F401,E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 from mpmath import mp, mpf  # noqa: E402
 
 mp.dps = 50
@@ -476,7 +477,7 @@ def main() -> int:
           f"({_fmt((Z_D / Z_C - 1) * 100)} % larger)")
     print()
 
-    atoms = [(1, 0, "proton"), (0, 1, "neutron"), (1, 1, "deuteron")]
+    atoms = [(*_nuclide(_lab).zn, _lab) for _lab in ("proton", "neutron", "deuteron")]
     results = []
     for (Zn, Nn, lab) in atoms:
         r = analyse(Zn, Nn, lab)

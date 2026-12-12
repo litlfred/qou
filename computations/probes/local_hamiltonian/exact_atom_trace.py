@@ -37,6 +37,10 @@ set_compute_dps()
 import mpmath as mp  # noqa: E402
 from q_parameter import Q_MP  # noqa: E402
 import mass_at_3A_proper as M  # noqa: E402
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[3] / "tools" / "qou-substrate" / "python"))
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 q = Q_MP
 h = q - 1 / q
@@ -220,9 +224,7 @@ def direct_check(Z, N):
     return abs(tr - d_tr), abs(trp - d_trp), worst
 
 
-NUCLEI = [("2H", 1, 1), ("3H", 1, 2), ("3He", 2, 1), ("4He", 2, 2), ("6Li", 3, 3),
-          ("7Li", 3, 4), ("8Be", 4, 4), ("9Be", 4, 5), ("10B", 5, 5), ("11B", 5, 6),
-          ("12C", 6, 6)]
+NUCLEI = [(_lab, *_nuclide(_lab).zn) for _lab in ("2H", "3H", "3He", "4He", "6Li", "7Li", "8Be", "9Be", "10B", "11B", "12C")]
 
 
 def row(Z, N):

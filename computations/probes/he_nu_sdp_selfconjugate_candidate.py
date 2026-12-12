@@ -55,6 +55,10 @@ from __future__ import annotations
 import json
 from functools import lru_cache
 from pathlib import Path
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2] / "tools" / "qou-substrate" / "python"))
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 HERE = Path(__file__).resolve().parent
 
@@ -75,8 +79,7 @@ def self_conjugate_count(n: int) -> int:
 
 
 # Confirmed ν_SDP (manual-historical-volume-match; kashaev block).
-ATOMS = [("D", 1, 1), ("T", 1, 2), ("3He", 2, 1), ("4He", 2, 2),
-         ("6Li", 3, 3), ("7Li", 3, 4)]
+ATOMS = [(_lab, *_nuclide(_lab).zn) for _lab in ("D", "T", "3He", "4He", "6Li", "7Li")]
 NU_CONFIRMED = {"D": 1, "T": 2, "3He": 2}
 
 

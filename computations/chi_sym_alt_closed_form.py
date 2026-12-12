@@ -42,6 +42,7 @@ character product (computed from seminormal matrices) across D/T/³He/⁴He.
 from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import sys
 import warnings
 from pathlib import Path
@@ -89,13 +90,7 @@ Q0 = Q_MP
 HA_VAL = Q0 - 1 / Q0
 
 
-ATOMS = [
-    # (name, Z, N)
-    ("D",   1, 1),
-    ("T",   1, 2),
-    ("3He", 2, 1),
-    ("4He", 2, 2),
-]
+ATOMS = [(_lab, *_nuclide(_lab).zn) for _lab in ("D", "T", "3He", "4He")]
 
 
 def classify_factor(c: float, d: float) -> str:

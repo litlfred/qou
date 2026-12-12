@@ -97,6 +97,7 @@ for _p in (str(_COMP), str(_COMP / "substrate")):
         sys.path.insert(0, _p)
 
 import _path_bridge as _bridge  # noqa: E402, F401
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 from mpmath import mp, mpf  # noqa: E402
 
 from _precision import set_compute_dps  # noqa: E402
@@ -108,11 +109,7 @@ set_compute_dps()
 
 EPS = mpf(10) ** (-40)
 
-NUCLEI = [
-    ("2H", 1, 1), ("3H", 1, 2), ("3He", 2, 1), ("4He", 2, 2),
-    ("7Li", 3, 4), ("7Be", 4, 3), ("11B", 5, 6), ("11C", 6, 5),
-    ("15N", 7, 8), ("15O", 8, 7), ("39K", 19, 20), ("39Ca", 20, 19),
-]
+NUCLEI = [(_lab, *_nuclide(_lab).zn) for _lab in ("2H", "3H", "3He", "4He", "7Li", "7Be", "11B", "11C", "15N", "15O", "39K", "39Ca")]
 
 
 def crossing_counts(Z, N, h):

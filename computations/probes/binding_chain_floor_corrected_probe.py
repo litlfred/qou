@@ -118,6 +118,7 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 del _sys, _Path, _bridge
 
 import sys
@@ -147,7 +148,7 @@ E0_B = mp.mpf("0.78233340931")      # convention B, what binding_canonical uses
 BOND_ZN = {"pp": (2, 0), "pn": (1, 1), "nn": (0, 2)}
 CHAIN = {"D": ["pn"], "T": ["pn", "nn"], "3He": ["pp", "pn"],
          "4He": ["pp", "pn", "nn"]}
-ATOM_ZN = {"D": (1, 1), "T": (1, 2), "3He": (2, 1), "4He": (2, 2)}
+ATOM_ZN = {_lab: _nuclide(_lab).zn for _lab in ("D", "T", "3He", "4He")}
 AME_B = {"D": AME_B_DEUTERON_MEV_VALIDATION, "T": AME_B_TRITIUM_MEV_VALIDATION,
          "3He": mp.mpf("7.71799"), "4He": AME_B_HE4_MEV_VALIDATION}
 

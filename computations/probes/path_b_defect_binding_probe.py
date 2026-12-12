@@ -64,6 +64,7 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 del _sys, _Path, _bridge
 
 import json
@@ -206,14 +207,7 @@ def main() -> int:
     print(f"  q_0 = {float(Q0):.10f}")
     print("=" * 90)
 
-    atoms = [
-        ("p",   1, 0),
-        ("n",   0, 1),
-        ("D",   1, 1),
-        ("T",   1, 2),
-        ("3He", 2, 1),
-        ("4He", 2, 2),
-    ]
+    atoms = [(_lab, *_nuclide(_lab).zn) for _lab in ("p", "n", "D", "T", "3He", "4He")]
 
     # Compute defect for each atom
     print(f"\n  {'atom':<6} {'A':>3}  {'tr_M_free':>12} {'tr_M_atomic':>12}  "

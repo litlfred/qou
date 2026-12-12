@@ -145,6 +145,7 @@ export default chapter({
             "w-boson",
             "z-boson",
             "higgs-boson",
+            "nuclide",
             "deuteron",
             "triton",
             "helion",

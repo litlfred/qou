@@ -25,6 +25,7 @@ Audit-only; no production wiring. E₀ = m_e/(q₀(q₀−1)) (CAL-1 + CAL-2).
 from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import json
 import sys
 from datetime import datetime, timezone
@@ -45,7 +46,7 @@ from experimental_constants import Q_NEUTRON_MEV  # noqa: E402
 from tr_m_atom_via_transfer import tr_m_atom_zn  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 
-ISOTOPES = [("2H", 1, 1), ("3H", 1, 2), ("3He", 2, 1), ("4He", 2, 2)]
+ISOTOPES = [(_lab, *_nuclide(_lab).zn) for _lab in ("2H", "3H", "3He", "4He")]
 B_AME = {
     "2H": float(AME_B_DEUTERON_MEV_VALIDATION),
     "3H": float(AME_B_TRITIUM_MEV_VALIDATION),

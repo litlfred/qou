@@ -59,6 +59,7 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 del _sys, _Path, _bridge
 
 import argparse  # noqa: E402
@@ -83,7 +84,7 @@ from q_parameter import Q_50_DIGIT_STR as Q_50_STR  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 
-ISOTOPES = [("2H", 1, 1), ("3H", 1, 2), ("3He", 2, 1)]
+ISOTOPES = [(_lab, *_nuclide(_lab).zn) for _lab in ("2H", "3H", "3He")]
 ISO_4HE = ("4He", 2, 2)
 
 

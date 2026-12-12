@@ -40,6 +40,7 @@ small (~10⁻¹⁶ in PR #801's data) for atoms with mixed-flavor interfaces.
 from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import sys
 from pathlib import Path
 
@@ -56,12 +57,7 @@ from closed_form_tau_M import markov_z  # noqa: E402 — canonical convention-D 
 
 # (Z, N, label, expected_interface_generators) — interface gens are at
 # positions 3Z-1 (between Z-th and Z+1-th nucleon block) etc.
-ATOMS = [
-    ("D",   1, 1),   # H_6: gen 2 (σ_3) is p-n interface
-    ("T",   1, 2),   # H_9: gen 2 (σ_3) is p-n; gen 5 (σ_6⁻¹) is n-n
-    ("3He", 2, 1),   # H_9: gen 2 (σ_3) is p-p; gen 5 (σ_6) is p-n
-    # ⁴He H_12 skipped — slow without further infra
-]
+ATOMS = [(_lab, *_nuclide(_lab).zn) for _lab in ("D", "T", "3He")]
 
 
 def main() -> int:

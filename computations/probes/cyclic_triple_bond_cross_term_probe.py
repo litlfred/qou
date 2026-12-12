@@ -64,6 +64,7 @@ import mpmath as mp
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import _path_bridge  # noqa: E402, F401
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from mass_at_3A_proper import atom_braid_word_3A  # noqa: E402
@@ -80,7 +81,7 @@ DEFECT = Z_D ** 2 - H * Z_D - 1          # the convention-D Markov defect
 Q_BETA = mp.mpf(str(Q_NEUTRON_MEV))
 TOL = mp.mpf("1e-40")
 
-NUCLEI = [("2H", 1, 1), ("3H", 1, 2), ("3He", 2, 1), ("4He", 2, 2)]
+NUCLEI = [(_lab, *_nuclide(_lab).zn) for _lab in ("2H", "3H", "3He", "4He")]
 
 
 # ── affine-letter algebra (a·1 + b·g at one generator) ─────────────────────

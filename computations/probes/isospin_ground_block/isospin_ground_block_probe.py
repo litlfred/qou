@@ -24,6 +24,10 @@ sys.path.insert(0, str(COMP / "substrate"))
 sys.path.insert(0, str(COMP))
 from _precision import set_compute_dps  # noqa: E402
 from q_parameter import q_at  # noqa: E402
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[3] / "tools" / "qou-substrate" / "python"))
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 try:
     from witness_base import WitnessBuilder  # noqa: E402
@@ -32,12 +36,7 @@ except ImportError:  # pragma: no cover
 
 set_compute_dps()
 
-NUCLEI = {  # name: (Z, N)
-    "2H": (1, 1), "3H": (1, 2), "3He": (2, 1), "4He": (2, 2), "6He": (2, 4), "6Li": (3, 3),
-    "12C": (6, 6), "14C": (6, 8), "14N": (7, 7), "16O": (8, 8), "34Cl": (17, 17),
-    "40Ca": (20, 20), "42Sc": (21, 21), "48Ca": (20, 28), "56Fe": (26, 30),
-    "120Sn": (50, 70), "208Pb": (82, 126), "238U": (92, 146),
-}
+NUCLEI = {_lab: _nuclide(_lab).zn for _lab in ("2H", "3H", "3He", "4He", "6He", "6Li", "12C", "14C", "14N", "16O", "34Cl", "40Ca", "42Sc", "48Ca", "56Fe", "120Sn", "208Pb", "238U")}
 
 
 def blocks(n: int, t0: int):

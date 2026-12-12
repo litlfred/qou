@@ -48,15 +48,16 @@ import mpmath as mp  # noqa: E402
 import hecke_flint as F  # noqa: E402
 import hecke_tl as T  # noqa: E402
 from qou_substrate.constants import Q_50_DIGIT_STR  # noqa: E402
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[3] / "tools" / "qou-substrate" / "python"))
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 PREC = 768
 mp.mp.dps = 60
 T0 = time.time()
 E0_STR = "4.227483355629030550268056026587211153615"  # he4-gg-all-pairs.witness.json (scale only)
-NUCLEI = [  # (name, Z, N), ground-state isotopes A = 2..12
-    ("2H", 1, 1), ("3H", 1, 2), ("3He", 2, 1), ("4He", 2, 2), ("5He", 2, 3), ("6Li", 3, 3),
-    ("7Li", 3, 4), ("8Be", 4, 4), ("9Be", 4, 5), ("10B", 5, 5), ("11B", 5, 6), ("12C", 6, 6),
-]
+NUCLEI = [(_lab, *_nuclide(_lab).zn) for _lab in ("2H", "3H", "3He", "4He", "5He", "6Li", "7Li", "8Be", "9Be", "10B", "11B", "12C")]
 HE4_ROUTES = {  # ../he4_all_pairs_formation (copied in he4_all_pairs_exact_probe.py)
     "gg chain": [(0, 1), (1, 2), (2, 3)],
     "D+D pairing a": [(0, 2), (1, 3), (0, 1), (2, 3), (1, 2), (0, 3)],

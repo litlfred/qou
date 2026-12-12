@@ -31,12 +31,16 @@ import mtower_fusion_engine as E  # noqa: E402
 from flint import arb  # noqa: E402
 from _divided_power_commring import colour_weight_ladder_mpf, qi_ladder_mpf, slot_f_commring_mpf  # noqa: E402
 from _li_2_q_util import load_q_50dps  # noqa: E402
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[4] / "tools" / "qou-substrate" / "python"))
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 WORK_DPS = 90
 set_compute_dps(WORK_DPS)  # canonical precision setter (qou_substrate.precision)
 K = int(sys.argv[1]) if len(sys.argv) > 1 else 6
 X = F2C.X
-NUCLEI = (("2H", 1, 1), ("3H", 1, 2), ("3He", 2, 1), ("4He", 2, 2))
+NUCLEI = tuple((_lab, *_nuclide(_lab).zn) for _lab in ("2H", "3H", "3He", "4He"))
 
 
 def to_mp(a):

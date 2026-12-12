@@ -137,6 +137,7 @@ from pathlib import Path as _Path
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 _sys.path.insert(0, str(_Path(__file__).resolve().parent))
 import _path_bridge as _bridge  # noqa: F401,E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 import json
 import math
@@ -355,11 +356,7 @@ def _f64_as_repr_strings(obj):
 
 def build_witness() -> dict:
     c_S = fit_c_s_to_4he()
-    nuclei = [
-        ("4He", 2, 2),
-        ("12C", 6, 6),
-        ("40Ca", 20, 20),
-    ]
+    nuclei = [(_lab, *_nuclide(_lab).zn) for _lab in ("4He", "12C", "40Ca")]
     rows = []
     for name, Z, N in nuclei:
         rec = predict_b_over_a(Z, N, c_S)

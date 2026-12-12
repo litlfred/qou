@@ -30,6 +30,7 @@ _ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().paren
 from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import math
 import statistics as st
 import sys
@@ -156,7 +157,7 @@ def _test_option_e_delta_lambda(me: float) -> None:
     from mass_at_3A_proper import atom_braid_word_3A
     from q_parameter import Q as Q0
 
-    iso = [("2H", 1, 1), ("3H", 1, 2), ("3He", 2, 1), ("4He", 2, 2)]
+    iso = [(_lab, *_nuclide(_lab).zn) for _lab in ("2H", "3H", "3He", "4He")]
     b_ame = {"2H": AME_B_DEUTERON_MEV_VALIDATION, "3H": _NI.AME2020_B_H3_MEV, "3He": _NI.AME2020_B_He3_MEV, "4He": AME_B_HE4_MEV_VALIDATION}
 
     print("\n### option-e Δ_λ = sgn(w0^{S_λ'})·dim(V_λ) — does it recover A=3,4?")

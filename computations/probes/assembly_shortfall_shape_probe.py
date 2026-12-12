@@ -91,6 +91,7 @@ for _p in (str(_COMP), str(_COMP / "substrate")):
         sys.path.insert(0, _p)
 
 import _path_bridge as _bridge  # noqa: E402, F401
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 from mpmath import mp, mpf  # noqa: E402
 
 from _li_2_q_util import flavor_split_leading  # noqa: E402
@@ -102,11 +103,7 @@ set_compute_dps()
 
 # The same 12 nuclei the dashboard probe uses, so the two are directly
 # comparable, plus the heavy end where B/A has turned over.
-NUCLEI = [("2H", 1, 1), ("3H", 1, 2), ("3He", 2, 1), ("4He", 2, 2),
-          ("6Li", 3, 3), ("7Li", 3, 4), ("7Be", 4, 3), ("9Be", 4, 5),
-          ("12C", 6, 6), ("16O", 8, 8), ("40Ca", 20, 20), ("56Fe", 26, 30),
-          ("62Ni", 28, 34), ("90Zr", 40, 50), ("120Sn", 50, 70),
-          ("208Pb", 82, 126), ("238U", 92, 146)]
+NUCLEI = [(_lab, *_nuclide(_lab).zn) for _lab in ("2H", "3H", "3He", "4He", "6Li", "7Li", "7Be", "9Be", "12C", "16O", "40Ca", "56Fe", "62Ni", "90Zr", "120Sn", "208Pb", "238U")]
 
 # The isobaric symmetric line, where the closed form is exact. Even A only.
 SYMMETRIC_A = [4, 8, 12, 16, 20, 40, 60, 100, 200, 1000, 10000]

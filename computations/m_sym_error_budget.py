@@ -39,6 +39,10 @@ import sys
 from pathlib import Path
 
 import mpmath as mp
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[1] / "tools" / "qou-substrate" / "python"))
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -50,8 +54,7 @@ PPQ = mp.mpf(10) ** 15                       # 1 = 1e-15 relative
 U_TO_MEV = mp.mpf("931.49410372")            # CODATA 2022 atomic mass unit
 U_TO_MEV_REL_ERR = mp.mpf("2.9e-10")         # rel. unc. of the eV-per-u conv.
 
-LOW = [("2H", 1, 1), ("3H", 1, 2), ("3He", 2, 1),
-       ("4He", 2, 2), ("6Li", 3, 3), ("7Li", 3, 4)]
+LOW = [(_lab, *_nuclide(_lab).zn) for _lab in ("2H", "3H", "3He", "4He", "6Li", "7Li")]
 
 
 def _load_codata():

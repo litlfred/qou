@@ -136,6 +136,7 @@ sys.path.insert(0, str(ROOT / "tools" / "pyhecke" / "python"))
 sys.path.insert(0, str(COMP / "substrate"))
 sys.path.insert(0, str(COMP))
 import _path_bridge  # noqa: F401,E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 import numpy as np  # noqa: E402
 import sympy as sp  # noqa: E402
@@ -158,7 +159,7 @@ GM = np.asarray(G3, dtype=float)
 TM = np.asarray(TR_M, dtype=float)
 BASIS = [(), (0,), (1,), (0, 1), (1, 0), (0, 1, 0)]
 ONE = [1.0, 0, 0, 0, 0, 0]
-NUCLEI = (("D", 1, 1), ("T", 1, 2), ("He3", 2, 1), ("He4", 2, 2), ("Li6", 3, 3))
+NUCLEI = tuple((_lab, *_nuclide(_lab).zn) for _lab in ("D", "T", "He3", "He4", "Li6"))
 
 
 def _apply(nf, letters):

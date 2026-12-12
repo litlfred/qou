@@ -62,6 +62,7 @@ _UPSTREAM_RECORDS: list = []
 from q_parameter import Q_MP  # noqa: E402
 from codata_constants import M_E_MEV  # noqa: E402
 import _path_bridge  # noqa: F401, E402 — flat-namespace bridge
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 from _precision import set_compute_dps  # noqa: E402
 
 set_compute_dps()
@@ -73,7 +74,7 @@ set_compute_dps()
 Q_BETA_MEV = mp.mpf(str(__import__("codata_constants").Q_BETA_MEV))
 E0_MEV = _qbeta_e0.order_zero_scaled(M_E_MEV, Q_MP)
 
-ISO = [("D", 1, 1), ("T", 1, 2), ("3He", 2, 1), ("4He", 2, 2)]
+ISO = [(_lab, *_nuclide(_lab).zn) for _lab in ("D", "T", "3He", "4He")]
 
 
 def _partitions(n, mx=None):

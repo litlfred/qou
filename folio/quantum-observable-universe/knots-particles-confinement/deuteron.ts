@@ -6,5 +6,5 @@ export default definition({
   tags: ["deuteron", "nucleus", "borromean"],
   defines: ["deuteron"],
   lean: { ref: "qou:QOU.StandardModel.Particles.deuteron", validation: "not_checked" },
-  uses: ["def:categorical-proton", "def:categorical-neutron"],
+  uses: ["def:nuclide"],
 });

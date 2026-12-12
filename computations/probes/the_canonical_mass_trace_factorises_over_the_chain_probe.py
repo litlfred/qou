@@ -116,6 +116,7 @@ COMP = HERE.parent
 sys.path.insert(0, str(COMP))
 sys.path.insert(0, str(COMP / "substrate"))
 import _path_bridge  # noqa: F401,E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 import gmpy2  # noqa: E402
 from gmpy2 import mpfr  # noqa: E402
@@ -133,7 +134,7 @@ _spec.loader.exec_module(tc)
 
 DVAL = {"sigma": E.ZERO, "sigma_inv": -E.H, "averaged": -E.H / 2,
         "averaged_weighted": E.D_PN}
-ISOTOPES = [(1, 1, "2H"), (1, 2, "3H"), (2, 1, "3He"), (2, 2, "4He")]
+ISOTOPES = [(*_nuclide(_lab).zn, _lab) for _lab in ("2H", "3H", "3He", "4He")]
 # the arc's exact bond constants (200-bit, the_binding_arc_was_measured_in_float64_probe)
 ARC = {
     "pp": "0.48989938425513485140655016749462194823043396786058",

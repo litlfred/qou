@@ -62,6 +62,7 @@ import sys as _sys
 from pathlib import Path as _Path
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 del _Path, _bridge
 
 import math
@@ -76,9 +77,7 @@ SEMF_A_V_LIT = _NI.SEMF_A_V_MEV_LIT   # MeV, volume
 SEMF_A_S_LIT = 17.8    # MeV, surface
 
 # (name, Z, N) - the light band plus enough mid-mass reach to see a trend.
-ISOTOPES = [("2H", 1, 1), ("3H", 1, 2), ("3He", 2, 1), ("4He", 2, 2),
-            ("6Li", 3, 3), ("7Li", 3, 4), ("9Be", 4, 5), ("12C", 6, 6),
-            ("16O", 8, 8), ("24Mg", 12, 12), ("40Ca", 20, 20), ("56Fe", 26, 30)]
+ISOTOPES = [(_lab, *_nuclide(_lab).zn) for _lab in ("2H", "3H", "3He", "4He", "6Li", "7Li", "9Be", "12C", "16O", "24Mg", "40Ca", "56Fe")]
 
 
 def main() -> int:

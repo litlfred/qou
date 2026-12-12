@@ -84,6 +84,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import _path_bridge  # noqa: F401,E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 from mpmath import mp  # noqa: E402
 
@@ -133,7 +134,7 @@ def mu_mp(partition) -> "mp.mpf":
 
 
 KEXACT = 4          # cheapest level that carries the whole phenomenon
-ATOMS = [(1, 1, "2H"), (2, 2, "4He")]
+ATOMS = [(*_nuclide(_lab).zn, _lab) for _lab in ("2H", "4He")]
 
 
 def final_traces(entry, ordering):

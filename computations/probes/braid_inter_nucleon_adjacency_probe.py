@@ -123,6 +123,7 @@ if str(_COMP) not in sys.path:
     sys.path.insert(0, str(_COMP))
 
 import _path_bridge  # noqa: F401,E402  (after the bootstrap — AGENTS.md qou-0e1t)
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import mpmath as mp  # noqa: E402
 
 from mass_at_3A_proper import atom_braid_word_3A  # noqa: E402
@@ -229,8 +230,7 @@ def k_complete_edges(A: int) -> int:
 def main() -> int:
     mp.mp.dps = 65
     # N = Z self-conjugate, plus the two A = 3 mirror nuclei the block uses.
-    cases = [(1, 1, "2H"), (1, 2, "3H"), (2, 1, "3He"), (2, 2, "4He"),
-             (3, 3, "6Li"), (4, 4, "8Be"), (6, 6, "12C"), (8, 8, "16O")]
+    cases = [(*_nuclide(_lab).zn, _lab) for _lab in ("2H", "3H", "3He", "4He", "6Li", "8Be", "12C", "16O")]
 
     print(f"{'atom':>5} {'A':>3} {'letters':>8} {'bonds':>6} {'A-1':>5} "
           f"{'degrees':>16} {'maxdeg':>7} {'z=A-1':>6} {'C(A,2)':>7}")

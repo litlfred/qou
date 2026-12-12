@@ -51,6 +51,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 
 import _path_bridge  # noqa: F401,E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 import hecke_core_legacy as H  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
@@ -76,13 +77,7 @@ def check(name: str, ok: bool, detail: str = "") -> None:
 # records six hand-typed entries disagreeing with the publication table by up to
 # 63 eV, against an AME uncertainty on B(4He) of 0.8 eV.  A first draft of this
 # probe hardcoded seven values and EVERY ONE was wrong -- 5He by 158.7 keV.
-ATOMS = [
-    (1, 2, "3H"),
-    (2, 1, "3He"),
-    (2, 2, "4He"),
-    (2, 3, "5He"),
-    (3, 2, "5Li"),
-]
+ATOMS = [(*_nuclide(_lab).zn, _lab) for _lab in ("3H", "3He", "4He", "5He", "5Li")]
 
 # Measured earlier this session, kernel-live, by the same call.  Carried so the
 # emitted series is complete; flagged so a reader can tell them from this run.

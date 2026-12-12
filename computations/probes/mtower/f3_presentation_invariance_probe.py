@@ -42,10 +42,14 @@ import mpmath as mp  # noqa: E402
 import exact_atom_trace as X  # noqa: E402  (H_n permutation basis, Ocneanu tau, conv. D)
 import mass_at_3A_proper as M  # noqa: E402
 from pyhecke.atom import nucleon_word_letters  # noqa: E402
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[3] / "tools" / "qou-substrate" / "python"))
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 q, h, z = X.q, X.h, X.z
 f = M.tower_term_li2q
-NUCLEI = {"p": (1, 0), "n": (0, 1), "2H": (1, 1), "4He": (2, 2)}
+NUCLEI = {_lab: _nuclide(_lab).zn for _lab in ("p", "n", "2H", "4He")}
 
 
 def e(v):

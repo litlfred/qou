@@ -45,6 +45,7 @@ with the statement it carried and the command to recover its content.
 from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import _path_bridge as _pb  # noqa: E402 — cross-cluster witness lookup
 import json
 import sys
@@ -96,12 +97,7 @@ def _serialise(obj):
     return obj
 
 # Per-(Z, N) atoms to test
-ATOMS = [
-    ("D",   1, 1),   # H_6
-    ("T",   1, 2),   # H_9
-    ("3He", 2, 1),   # H_9
-    ("4He", 2, 2),   # H_12  — slowest; still feasible with Rust kernel
-]
+ATOMS = [(_lab, *_nuclide(_lab).zn) for _lab in ("D", "T", "3He", "4He")]
 
 
 def load_y_lambda_at_q0() -> dict[int, dict[tuple, mp.mpf]]:

@@ -50,6 +50,7 @@ _ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().paren
 from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import _path_bridge as _pb  # noqa: E402 — cross-cluster witness lookup
 from _precision import set_compute_dps  # noqa: E402 — raise dps before any mpmath value
 import json
@@ -368,12 +369,7 @@ def main():
     # 2. Layer 1 — canonical B per isotope, picking the right tier
     # ─────────────────────────────────────────────────────────────────
     SYMBOLS = ["1H", "D", "T", "3He", "4He", "6Li", "7Li", "9Be", "11B", "12C", "16O"]
-    Z_N = {
-        "1H": (1, 0),
-        "D": (1, 1), "T": (1, 2), "3He": (2, 1), "4He": (2, 2),
-        "6Li": (3, 3), "7Li": (3, 4), "9Be": (4, 5), "11B": (5, 6),
-        "12C": (6, 6), "16O": (8, 8),
-    }
+    Z_N = {_lab: _nuclide(_lab).zn for _lab in ("1H", "D", "T", "3He", "4He", "6Li", "7Li", "9Be", "11B", "12C", "16O")}
     B_AME = {
         "1H": 0.0,                          # convention: single nucleon ⇒ B = 0
         "D": float(AME_B_DEUTERON_MEV_VALIDATION), "T": float(AME_B_TRITIUM_MEV_VALIDATION), "3He": float(AME_B_HE3_MEV_VALIDATION), "4He": float(AME_B_HE4_MEV_VALIDATION),

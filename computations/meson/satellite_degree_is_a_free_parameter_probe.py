@@ -44,6 +44,7 @@ from pathlib import Path
 _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 import mpmath as mp  # noqa: E402
 
@@ -59,7 +60,7 @@ Q = Q_MP
 
 # (AME_BINDING key, Z, N).  A = Z + N; the word has 3A strands.  The table keys
 # deuterium and tritium as "D"/"T", not "2H"/"3H".
-CHAIN = [("D", 1, 1), ("T", 1, 2), ("3He", 2, 1), ("4He", 2, 2)]
+CHAIN = [(_lab, *_nuclide(_lab).zn) for _lab in ("D", "T", "3He", "4He")]
 
 # Addendum 28, measured at ²H: uncabled vs 2-cabled at the atom's own convex
 # weights.  Used below as a RATIO and labelled as an extrapolation.

@@ -70,11 +70,11 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 
 import _path_bridge  # noqa: F401,E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 from mass_at_3A_proper import atom_braid_word_3A  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
-ISOTOPES = [("proton", 1, 0), ("neutron", 0, 1), ("deuteron", 1, 1),
-            ("3He", 2, 1), ("4He", 2, 2), ("6Li", 3, 3)]
+ISOTOPES = [(_lab, *_nuclide(_lab).zn) for _lab in ("proton", "neutron", "deuteron", "3He", "4He", "6Li")]
 
 
 def analyse(Z, N):
