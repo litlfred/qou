@@ -1,17 +1,18 @@
 import FothLeitner2003.QuaternionicMatrices
+import FothLeitner2003.Bruhat
 
 /-!
 # Results [fothleitner2003] cites rather than proves
 
 Each statement here is used in [fothleitner2003, §2, §7] and is proved in the cited
-source, not in the paper. Each carries `sorry` with its `-- Ref:`. The only other
+source, not in the paper. Each carries `sorry` with its `-- Ref:` (existence of the Bruhat normal form is now proved). The only other
 `sorry`s in the `FothLeitner2003` library are the errata's statements as printed
 (`lemma_3_6_as_printed`, `comm_S_E_as_printed`, `comm_S_H_as_printed`, `g_as_printed`),
 each kept beside its proved correction (process `paper-erratum-formalisation`).
 
 | declaration | source |
 |---|---|
-| `bruhat_normal_form_exists` | [draxl1983], strict Bruhat normal form |
+| `bruhat_normal_form_exists` | proved in `Bruhat.lean` (was cited from [draxl1983]) |
 | `bruhat_normal_form_unique` | [draxl1983], strict Bruhat normal form |
 | `iwasawa_exists` | none: stated in [fothleitner2003, §7] without proof or citation |
 
@@ -29,13 +30,14 @@ variable {n : Type*} [DecidableEq n] [Fintype n] [LinearOrder n]
 variable {K : Type*} [DivisionRing K]
 
 /-- **Strict Bruhat normal form, existence** [fothleitner2003, §2]: every invertible
-matrix over a division ring is `U D P_w V` with `U ∈ 𝒰`, `D ∈ 𝒟`, `V ∈ 𝒱_w`. -/
+matrix over a division ring is `U D P_w V` with `U ∈ 𝒰`, `D ∈ 𝒟`, `V ∈ 𝒱_w`.
+Proved (not merely cited) in `FothLeitner2003.Bruhat` by row elimination from the bottom row
+[draxl1983]. -/
 theorem bruhat_normal_form_exists (G : Matrix n n K) (hG : IsUnit G) :
     ∃ (U D : Matrix n n K) (w : Equiv.Perm n) (V : Matrix n n K),
       U ∈ (UU : Set (Matrix n n K)) ∧ D ∈ (DD : Set (Matrix n n K)) ∧
-      V ∈ (VV w : Set (Matrix n n K)) ∧ G = U * D * paperPerm w * V := by
-  -- Ref: [draxl1983] P. K. Draxl, Skew Fields, LMS Lecture Note Ser. 81 (1983), strict Bruhat normal form; section not checked here
-  sorry
+      V ∈ (VV w : Set (Matrix n n K)) ∧ G = U * D * paperPerm w * V :=
+  bruhat_exists G hG
 
 /-- **Strict Bruhat normal form, uniqueness** [fothleitner2003, §2]: "all the matrices are
 uniquely determined". -/

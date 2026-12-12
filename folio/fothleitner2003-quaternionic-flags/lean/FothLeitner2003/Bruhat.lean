@@ -282,6 +282,78 @@ theorem core : ∀ (m : ℕ) (G : Matrix (Fin m) (Fin m) K), RowInd G →
           rw [hH2 i' j']
     · rw [hGeq, hG1eq, Matrix.mul_assoc]
 
+/-- Transfer of the elimination from `Fin (card n)` to a general finite linear order. -/
+theorem exists_echelon {n : Type*} [Fintype n] [LinearOrder n] (G : Matrix n n K)
+    (hG : RowInd G) :
+    ∃ U ∈ (UU : Set (Matrix n n K)), ∃ H, Echelon H ∧ G = U * H := by
+  classical
+  let e : n ≃o Fin (Fintype.card n) := (Fintype.orderIsoFinOfCardEq n rfl).symm
+  let e0 : n ≃ Fin (Fintype.card n) := e.toEquiv
+  have hind : RowInd (G.submatrix e.symm e.symm) := by
+    intro x hx
+    have : (fun i => x (e i)) = 0 := by
+      apply hG
+      funext j
+      have := congrFun hx (e j)
+      simp only [Matrix.vecMul, dotProduct, Matrix.submatrix_apply, Pi.zero_apply] at this ⊢
+      rw [← this]
+      exact Fintype.sum_equiv e0 _ _ (fun i => by simp [e0])
+    funext i
+    have := congrFun this (e.symm i)
+    simpa using this
+  obtain ⟨U', hU', H', ⟨d', w', V', hd', hV', hV's, hH'⟩, hGH⟩ := core _ _ hind
+  refine ⟨U'.submatrix e e, ⟨fun i => hU'.1 _, fun i j h => hU'.2 _ _ (e.lt_iff_lt.mpr h)⟩,
+    H'.submatrix e e, ⟨fun i => d' (e i), e0.trans (w'.trans e0.symm), V'.submatrix e e,
+      fun i => hd' _, ⟨fun i => hV'.1 _, fun i j h => hV'.2 _ _ (e.lt_iff_lt.mpr h)⟩, ?_, ?_⟩, ?_⟩
+  · intro a b hab hw
+    simp only [Matrix.submatrix_apply]
+    apply hV's _ _ (e.lt_iff_lt.mpr hab)
+    simpa [e0] using hw
+  · intro i j
+    simp only [Matrix.submatrix_apply]
+    rw [hH']
+    have hwinv : (e0.trans (w'.trans e0.symm))⁻¹ i = e0.symm (w'⁻¹ (e0 i)) := by
+      simp [Equiv.Perm.inv_def, Equiv.symm_trans_apply]
+    rw [hwinv]
+    have : e (e0.symm (w'⁻¹ (e0 i))) = w'⁻¹ (e i) := by simp [e0]
+    rw [this]
+  · have : G = (G.submatrix e.symm e.symm).submatrix e e := by ext i j; simp
+    rw [this, hGH]
+    exact (Matrix.submatrix_mul_equiv U' H' e0 e0 e0).symm
+
+/-- `(P_w V) i j = V (w⁻¹ i) j`. -/
+lemma paperPerm_mul_apply {n : Type*} [Fintype n] [DecidableEq n] (w : Equiv.Perm n)
+    (V : Matrix n n K) (i j : n) : ((paperPerm w : Matrix n n K) * V) i j = V (w⁻¹ i) j := by
+  rw [Matrix.mul_apply, Finset.sum_eq_single (w⁻¹ i)]
+  · simp
+  · intro b _ hb
+    rw [paperPerm_apply, if_neg, zero_mul]
+    rintro rfl
+    exact hb (by simp)
+  · simp
+
+/-- **Strict Bruhat normal form, existence** (over a finite linear order, division ring). -/
+theorem bruhat_exists {n : Type*} [Fintype n] [DecidableEq n] [LinearOrder n]
+    (G : Matrix n n K) (hG : IsUnit G) :
+    ∃ (U D : Matrix n n K) (w : Equiv.Perm n) (V : Matrix n n K),
+      U ∈ (UU : Set (Matrix n n K)) ∧ D ∈ (DD : Set (Matrix n n K)) ∧
+      V ∈ (VV w : Set (Matrix n n K)) ∧ G = U * D * paperPerm w * V := by
+  obtain ⟨u, rfl⟩ := hG
+  have hind : RowInd (u : Matrix n n K) := by
+    intro x hx
+    have h1 : x = x ᵥ* ((u : Matrix n n K) * (↑u⁻¹ : Matrix n n K)) := by
+      rw [Units.mul_inv, Matrix.vecMul_one]
+    rw [← Matrix.vecMul_vecMul, hx, Matrix.zero_vecMul] at h1
+    exact h1
+  obtain ⟨U, hU, H, ⟨d, w, V, hd, hV, hVs, hH⟩, hGH⟩ := exists_echelon _ hind
+  refine ⟨U, Matrix.diagonal d, w, V, hU, ⟨fun i j hij => Matrix.diagonal_apply_ne _ hij,
+    fun i => by simpa using (isUnit_iff_ne_zero.mpr (hd i))⟩,
+    (mem_VV_iff w V).mpr ⟨hV, hVs⟩, ?_⟩
+  rw [hGH, Matrix.mul_assoc, Matrix.mul_assoc]
+  congr 1
+  ext i j
+  rw [hH, Matrix.diagonal_mul, paperPerm_mul_apply]
+
 end Core
 
 end FothLeitner2003
