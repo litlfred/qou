@@ -1,0 +1,34 @@
+"""Reproduces Addenda 1, 2, 4(1) and 5 of PREREGISTRATION.md (previously run inline). mpmath 40 digits, no float64.
+Addendum 3 (q-deformed Casimir over AME chains) and Addendum 4(2) (SU(4) q-dimension of the AME band median T) need the AME chain data
+and are NOT reproduced here; their outcomes in the audit stand as recorded. Comparison only; scope (a); nothing wired."""
+import json, pathlib
+from mpmath import mp, mpf, quad, exp, sqrt, pi, cbrt
+mp.dps = 40
+HERE = pathlib.Path(__file__).resolve().parent
+res0 = json.loads((HERE / "result.json").read_text(), parse_float=str)
+A = res0["bands_A"]
+gE0 = [mpf(x) for x in res0["T1_g_needed_over_E0_at_band"]]     # g_needed/E0 at A = 28, 65, 120, 200 (T1)
+G2 = [mpf(x) for x in res0["T2_G_req_MeV"]]; E0 = mpf("4.22748335562903055")
+gE0_T2 = [abs(G) / a / E0 for G, a in zip(G2, A)]               # T2 g_needed/E0
+spread = lambda v: max(v) / min(v)
+out = {"label": "comparison only; scope (a); nothing wired"}
+laws = {"1": lambda a: mpf(1), "A^-1/3": lambda a: mpf(a) ** (-mpf(1) / 3), "A^-2/3": lambda a: mpf(a) ** (-mpf(2) / 3),
+        "A^-1": lambda a: mpf(1) / a, "A^-1/2": lambda a: mpf(a) ** (-mpf(1) / 2),
+        "1/Omega": lambda a: mpf(1) / {28: 20, 65: 30, 120: 56, 200: 72}[a],
+        "1/(A+4)": lambda a: mpf(1) / (a + 4), "1/(A(A+4))": lambda a: mpf(1) / (a * (a + 4)),
+        "1/sqrt(A(A+4))": lambda a: 1 / sqrt(mpf(a) * (a + 4)), "1/(A-1)": lambda a: mpf(1) / (a - 1)}
+out["A1_A2_spreads_T1"] = {k: mp.nstr(spread([g / f(a) for g, a in zip(gE0, A)]), 6) for k, f in laws.items()}
+# Addendum 4(1): finite-range all-pairs weight, d = 3/2 lambda, ball volume A d^3/sqrt2, p(r) = (3r^2/R^3)(1 - 3r/4R + r^3/16R^3)
+mpi = mpf("139.57"); hbarc = mpf("197.3269804"); lam = hbarc / mpi; d = mpf(3) / 2 * lam
+def f1(a):
+    R = cbrt(3 * a * d ** 3 / (4 * pi * sqrt(2)))
+    p = lambda r: 3 * r ** 2 / R ** 3 * (1 - 3 * r / (4 * R) + r ** 3 / (16 * R ** 3))
+    return quad(lambda r: exp(-r / lam) * p(r), [0, 2 * R]), R / lam
+F = [f1(a) for a in A]
+out["A4_f1"] = [mp.nstr(f[0], 5) for f in F]; out["A4_R_over_lambda"] = [mp.nstr(f[1], 4) for f in F]
+r1 = [g / f[0] for g, f in zip(gE0, F)]
+out["A4_g_over_f1_E0_T1"] = [mp.nstr(x, 5) for x in r1]; out["A4_spread_T1_all"] = mp.nstr(spread(r1), 5)
+out["A4_spread_T1_bands2to4_POSTHOC"] = mp.nstr(spread(r1[1:]), 5)
+r2 = [g / f[0] for g, f in zip(gE0_T2[1:], F[1:])]
+out["A5_g_over_f1_E0_T2_bands2to4"] = [mp.nstr(x, 5) for x in r2]; out["A5_spread_T2_heldout"] = mp.nstr(spread(r2), 5)
+(HERE / "addenda.result.json").write_text(json.dumps(out, indent=1)); print(json.dumps(out, indent=1))
