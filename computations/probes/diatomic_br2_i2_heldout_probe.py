@@ -1,7 +1,12 @@
 """Br2/I2 held-out for halogen rules S0-S4 (issue #13793). Preregistered in
 docs/audits/diatomic/2026-12-12-halogen-split-preregistration.md. mpmath only."""
 import json, mpmath as mp
-mp.mp.dps = 50
+_F = lambda x: __import__("mpmath").mpmathify(x)  # stays mpf; JSON via _J
+_J = lambda x: __import__("mpmath").nstr(x, 15)
+import sys, os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools', 'qou-substrate', 'python'))
+from qou_substrate.precision import set_compute_dps
+set_compute_dps()  # sets mp.dps from the precision module
 M = dict(H="1.00782503", N="14.0030740", C="12.0", O="15.9949146", F="18.99840316", Cl="34.96885268", Br="78.9183376", I="126.904473")
 M = {k: mp.mpf(v) for k, v in M.items()}
 mu = lambda a, b: a*b/(a+b)
@@ -23,6 +28,6 @@ for r, (anc, p) in rules.items():
         if anc is None: pred = n*d["H2"][0]
         else: pred = n*d[anc][0]/n_a*(d[anc][1]/rho)**p if False else n*d[anc][0]/d[anc][2]*(d[anc][1]/rho)**p
         e = (pred-kap)/kap*100
-        res[r][m] = {"kappa": float(kap), "pred": float(pred), "err_pct": float(e), "pass15": bool(abs(e) <= 15)}
-json.dump(res, open("docs/audits/diatomic/2026-12-12-halogen-split-br2-i2-output.json", "w"), indent=1)
+        res[r][m] = {"kappa": _F(kap), "pred": _F(pred), "err_pct": _F(e), "pass15": bool(abs(e) <= 15)}
+json.dump(res, open("docs/audits/diatomic/2026-12-12-halogen-split-br2-i2-output.json", "w"), indent=1, default=_J)
 for r in res: print(r, {m: round(v["err_pct"], 1) for m, v in res[r].items()}, sum(v["pass15"] for v in res[r].values()), "/8")

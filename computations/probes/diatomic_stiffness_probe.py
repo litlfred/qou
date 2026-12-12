@@ -3,8 +3,12 @@
 Preregistration: docs/audits/diatomic/2026-12-12-diatomic-followups-preregistration.md.
 Measured omega_e (Huber-Herzberg, recalled, unverified) only in comparison."""
 import json
+_J = lambda x: __import__("mpmath").nstr(x, 15)
 from mpmath import mp, mpf, log, sqrt
-mp.dps = 80
+import sys, os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools', 'qou-substrate', 'python'))
+from qou_substrate.precision import set_compute_dps
+set_compute_dps()  # sets mp.dps from the precision module
 q = mpf("1.1099785827513808075916690956107688798744991218736")
 mpe = mpf("1836.15267343")  # proton pin ratio m_p/m_e (input)
 mu = mpe/2
@@ -21,4 +25,4 @@ for name, e in (("E_h", mpf(1)), ("E_mol=E_h/[2]^2", 1/two**2)):
 kmeas = mu*(mpf("4401.21")/E_h_cm)**2
 res["k_measured_Eh_a0sq"] = mp.nstr(kmeas, 8)
 res["F2a_holds"] = all(abs(res[n]["ratio_to_measured"] and mpf(res[n]["ratio_to_measured"])-1) > 0 and (mpf(res[n]["ratio_to_measured"]) < 0.5 or mpf(res[n]["ratio_to_measured"]) > 2) for n in ("E_h", "E_mol=E_h/[2]^2"))
-print(json.dumps(res, indent=1))
+print(json.dumps(res, indent=1, default=_J))

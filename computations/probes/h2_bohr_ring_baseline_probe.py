@@ -3,8 +3,12 @@
 docs/audits/diatomic/2026-12-12-bohr-ring-baseline-preregistration.md.
 Measured (NIST WebBook, Huber-Herzberg; library/nist-webbook-h2/constants.json) in comparison columns only."""
 import json
+_J = lambda x: __import__("mpmath").nstr(x, 15)
 from mpmath import mp, mpf, sqrt, findroot, diff
-mp.dps = 40
+import sys, os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools', 'qou-substrate', 'python'))
+from qou_substrate.precision import set_compute_dps
+set_compute_dps()  # sets mp.dps from the precision module
 E = lambda r, z: 1/r**2 - 4/sqrt(r**2+z**2) + 1/(2*z) + 1/(2*r)
 g = lambda r, z: (diff(E, (r, z), (1, 0)), diff(E, (r, z), (0, 1)))
 r0, z0 = findroot(lambda r, z: g(r, z), (mpf("0.95"), mpf("0.55")))
@@ -22,4 +26,4 @@ out = dict(rho_ring=mp.nstr(r0, 8), re_a0=mp.nstr(re, 8), re_vs_obs_pct=cmp(re, 
   omega_cm1=mp.nstr(w, 8), omega_vs_obs_pct=cmp(w, obs["omega"]), Be_cm1=mp.nstr(B, 8), Be_vs_obs_pct=cmp(B, obs["Be"]),
   obs_rho=mp.nstr(obs["re"], 6), obs_kappa=mp.nstr(obs["k"], 6),
   note="D_e(obs)=38297 cm^-1 recalled, NOT verified (not on supplied page)")
-print(json.dumps(out, indent=1))
+print(json.dumps(out, indent=1, default=_J))

@@ -2,7 +2,12 @@
 Preregistered in docs/audits/diatomic/2026-12-12-isotope-multimolecule-preregistration.md.
 mpmath throughout. Inputs: library/nist-webbook-*/constants.json (NIST, owner-permitted)."""
 import json, mpmath as mp
-mp.mp.dps = 50
+_F = lambda x: __import__("mpmath").mpmathify(x)  # stays mpf; JSON via _J
+_J = lambda x: __import__("mpmath").nstr(x, 15)
+import sys, os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools', 'qou-substrate', 'python'))
+from qou_substrate.precision import set_compute_dps
+set_compute_dps()  # sets mp.dps from the precision module
 Q = mp.mpf("1.1099785827513808075916690956107688798744991218736")
 def qn(n): return (Q**n - Q**-n)/(Q - 1/Q)
 def load(k):
@@ -15,20 +20,20 @@ MOL = {"H2":("h2",mu(M["H"],M["H"])),"HD":("deuterium-hydride",mu(M["H"],M["D"])
        "N2":("nitrogen",mu(M["N"],M["N"])),"CO":("carbon-monoxide",mu(M["C"],M["O"])),"HCl":("hydrogen-chloride",mu(M["H"],M["Cl"]))}
 C = {n: load(k) for n, (k, _) in MOL.items()}
 out = {}
-pct = lambda p, m: float((p-m)/m*100)
+pct = lambda p, m: _F((p-m)/m*100)
 # Test I
 H = C["H2"]; out["I"] = {}
 for n in ("HD", "D2"):
     r = mp.sqrt(MOL["H2"][1]/MOL[n][1]); m = C[n]
     pred = {"omega_e":H["omega_e"]*r, "omega_e_x_e":H["omega_e_x_e"]*r**2, "B_e":H["B_e"]*r**2,
             "alpha_e":H["alpha_e"]*r**3, "D_e_centrifugal":H["D_e_centrifugal"]*r**4, "r_e":H["r_e"]}
-    out["I"][n] = {k: {"pred": float(pred[k]), "nist": float(m[k]), "err_pct": pct(pred[k], m[k])} for k in pred}
+    out["I"][n] = {k: {"pred": _F(pred[k]), "nist": _F(m[k]), "err_pct": pct(pred[k], m[k])} for k in pred}
 # Test II
-qr = qn(3)*qn(4)/(qn(1)*qn(2)); out["II"] = {"q_rotor_E3_over_E1": float(qr)}
+qr = qn(3)*qn(4)/(qn(1)*qn(2)); out["II"] = {"q_rotor_E3_over_E1": _F(qr)}
 for n, m in C.items():
     E = lambda J: m["B_e"]*J*(J+1) - m["D_e_centrifugal"]*(J*(J+1))**2
     r = E(3)/E(1)
-    out["II"][n] = {"measured_E3_E1": float(r), "q_rotor_miss_pct": pct(qr, r), "omega_e_x_e_positive": bool(m["omega_e_x_e"] > 0)}
+    out["II"][n] = {"measured_E3_E1": _F(r), "q_rotor_miss_pct": pct(qr, r), "omega_e_x_e_positive": bool(m["omega_e_x_e"] > 0)}
 # Test III
 hc = mp.mpf("1.986445857e-23")  # placeholder replaced below
 out["III"] = {}
@@ -42,7 +47,7 @@ for n, m in C.items():
     # omega_e (hartree) = sqrt(kappa/mur); kappa = mur*(omega_e/Eh)^2
     kappa = mur*(m["omega_e"]/Eh_cm)**2
     kratzer = 2*mp.sqrt(m["B_e"]**3/m["D_e_centrifugal"])  # = omega_e if omega^2 = 4B^3/D
-    out["III"][n] = {"rho": float(rho), "kappa": float(kappa), "kappa_over_4ln2q": float(kappa/(4*mp.log(Q)**2)),
-                     "kratzer_omega": float(kratzer), "omega_e": float(m["omega_e"]), "kratzer_err_pct": pct(kratzer, m["omega_e"])}
-json.dump(out, open("docs/audits/diatomic/2026-12-12-isotope-multimolecule-output.json", "w"), indent=1)
-print(json.dumps(out, indent=1))
+    out["III"][n] = {"rho": _F(rho), "kappa": _F(kappa), "kappa_over_4ln2q": _F(kappa/(4*mp.log(Q)**2)),
+                     "kratzer_omega": _F(kratzer), "omega_e": _F(m["omega_e"]), "kratzer_err_pct": pct(kratzer, m["omega_e"])}
+json.dump(out, open("docs/audits/diatomic/2026-12-12-isotope-multimolecule-output.json", "w"), indent=1, default=_J)
+print(json.dumps(out, indent=1, default=_J))
