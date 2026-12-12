@@ -1,0 +1,18 @@
+h,R=0.25 25
+time 18.911950826644897 N 100
+E1 -0.4924225 (-0.5)  E2,E3 -0.124515 -0.0545726
+N5 pi|psi(0)|^2 = 0.59141031
+N4 completeness sum dE^2 r^2 (1) = 0.94172
+sum rule S1 (2) = 1.30345
+lattice ln k0 = 1.7324  lit 2.984129
+Z 6 assembled NR loop (Z a)^4 order cm^-1 159.521
+Z 8 assembled NR loop (Z a)^4 order cm^-1 448.572
+h,R=0.15 24
+time 79.57928037643433 N 160
+E1 -0.4972187 (-0.5)  E2,E3 -0.124824 -0.0541966
+N5 pi|psi(0)|^2 = 0.73343849
+N4 completeness sum dE^2 r^2 (1) = 0.978086
+sum rule S1 (2) = 1.58746
+lattice ln k0 = 2.11099  lit 2.984129
+Z 6 assembled NR loop (Z a)^4 order cm^-1 180.183
+Z 8 assembled NR loop (Z a)^4 order cm^-1 501.758
