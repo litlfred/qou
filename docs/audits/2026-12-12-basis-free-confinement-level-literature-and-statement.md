@@ -377,4 +377,19 @@ Statuses: proved / Conditional / negative / open. Threads are named by title; id
 | 14 | Tor / Quillen at n=5 | mine | partial (N3, N4 done) | `probe/tor.py`, f2dfbb8ca | run n=5 |
 | 15 | QU/A and symmetric operads | mine | negative for the obstruction (braided, not symmetric) | audit §12.3 | none |
 | 16 | Reeb pressure remarks | fluid thread (PR 13851) | open | `ReebPressureBraided` (sibling PR) | cross-link after PR 13851 merges |
+| 18 | J^ℓ vs unipotent (I-adic / (q−1)-adic) | mine | negative as posed (§15.1); well-posed variants open | none | run (a) at n=3,4 against the GS-order probe |
 | 17 | Scorecard / SM rows | SM and scorecard threads | open | none | consume #2, #3, #6 |
+
+### 15.1 Result: J^ℓ versus I^ℓ (n = 3, 4) is ill-posed at generic q (2026-12-12; scope (a))
+
+Asked: is the corpus filtration `J^ℓ` the image of the I-adic filtration `I^ℓ` (augmentation ideal of the
+pure braid group algebra), the unipotent-dual filtration of §12? **Argued, not computed:** at generic `q`,
+`H_n(q)` is semisimple, so every two-sided ideal `I` satisfies `I² = I` and the I-adic filtration of
+`H_n(q)` is constant after one step. There is nothing to compare `J^ℓ` with. Two further reasons the
+literal comparison cannot be run: `J^ℓ` is not a canonical object (it depends on the GS order, §12.4), and
+it is a length / NF-depth filtration, whereas `I^ℓ` is a nilpotence filtration.
+
+What is well posed instead (not run): (a) the `(q−1)`-adic filtration of the lattice `H_n` over `ℤ[q^{±1}]`
+localised at `q = 1`, which is the jet order of §12.1 and is basis-free; compared with the NF-length
+filtration of each GS order, at `n = 3, 4`; (b) the I-adic filtration of `ℚ[P_n]` itself (before the Hecke
+quotient), whose associated graded is the Drinfeld–Kohno algebra. Status: open, not tested; tracker row 18.
