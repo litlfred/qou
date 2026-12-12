@@ -12,9 +12,9 @@
   ],
   "label": "prf:cosimplicial-crossed-groupoid",
   "kind": "proof",
-  "title": "Proof of Cosimplicial crossed groupoid",
+  "title": "Partial argument for the cosimplicial crossed groupoid",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-cosimplicial-crossed-groupoid",
+    "papers/quantum-observable-universe/blocks/conj-cosimplicial-crossed-groupoid",
     "papers/quantum-observable-universe/blocks/def-ccg-cosimplicial-identities",
     "papers/quantum-observable-universe/blocks/lem-ccg-crossed-module-structure",
     "papers/quantum-observable-universe/blocks/def-yekutieli-triple",

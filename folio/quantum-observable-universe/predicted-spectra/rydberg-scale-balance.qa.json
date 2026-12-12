@@ -38,8 +38,26 @@
         "reviewed_sha": "a535903b36b72697ba864c73eb0ed5b20fc15ce2",
         "evidence": "rydberg_scale_balance_statement (lean/QOU/Observations/RydbergContentLadder.lean:456; lean-verify exit 0, sorry-free; axioms propext, Classical.choice, Quot.sound). For J:Fin 3->R in a k-algebra with sum J_a^2 = j(j+1) and 2j+1=n, with A=mulLeft, B=mulRight: L.M=0; L^2+M^2+1=(n^2).1; 4j(j+1)+1=n^2; for tau>0, K=tau n^2 and every s>0, scaleEnergy K kappa s >= -kappa^2/(4 tau n^2); equality at s=2K/kappa. Covers every claim of md:1-15 (both operator identities, minimum and its attainment, all n>=1). Abstracting End(V_j) to any algebra whose Casimir is scalar is a generalisation; kappa>0 is weakened to kappa a unit. Narrative proof argues the same expansion and the completed square.",
         "notes": "Minor: K'=ordered CommRing only where the minimum needs order; k, R generic. Earlier gap (ref named only the evaluation) is fixed."
+      },
+      {
+        "field_hash": {
+          "md": "1a6fa7fd8c7e",
+          "ts": "a43686d2fa29",
+          "lean": "3d49548b6e09",
+          "lean_statement": "556b84e8f6dd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vertex-dispersion-thread-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T21:40:50.236Z",
+        "reviewed_sha": "c3c608fcfeedd5b1d108a7c3ab33662aca09b2e0",
+        "evidence": "Statement (md:1-15) unchanged since the 2026-12-08 pass; lean.ref rydberg_scale_balance_statement (RydbergContentLadder.lean:455) still states both Pauli identities on End over any k-algebra with scalar Casimir, 4j(j+1)+1=n^2, the lower bound for every s>0 and attainment at s=2K/kappa. The added 'Both degrees from one Laplacian' paragraph is commentary after the proof; each claim in it is proved in QOU/Observations/RydbergPressureGreen.lean (lean-direct, sorry-free: laplacian_smul, pressure_cleared_smul, greenPotential_scale, complete_square, doubled_degree_iff_dim_three, fcc_first_moment, fcc_second_moment) or cited (lattice Green decay: watson1939-triple, joyce1998) or stated as not derived (why A3, tau).",
+        "notes": "Reviewer is the authoring thread; independent re-review welcome."
       }
     ]
   },
-  "updated_at": "2026-12-08T00:17:36.850Z"
+  "updated_at": "2026-12-11T21:40:50.236Z"
 }
