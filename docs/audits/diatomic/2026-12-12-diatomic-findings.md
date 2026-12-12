@@ -23,7 +23,7 @@ Scope (a): these readings of the fibre rotor and oscillator do not reproduce mol
 ## What is not done
 - No ACCURACY.md row: a Conditional row needs a compiled Lean class for the reading, and the comparison is a disagreement. Offered as follow-up if wanted.
 - No r_e or k derivation, and no coincidence search (preregistration P4).
-- Measured constants are recalled from Huber and Herzberg (1979), not re-fetched. Verify before citing.
+- Verified 2026-12-12 against the owner-supplied NIST WebBook H2 page (Huber and Herzberg, X 1Sigma_g+): omega_e 4401.213, omega_e x_e 121.336, B_e 60.8530, alpha_e 3.0622, D_e 0.0471 cm^-1, r_e 0.74144 A. The probes use 4401.21 and 121.34 (rounded); all ratios and conclusions unchanged.
 
 ## Open directions (for the owner)
 1. Derive r_e from the H4(q) interleaved braid (the equilibrium condition in h2-bond-length-interpretation.md), which would give B_e with no free datum.
