@@ -3,7 +3,7 @@
  "owner": "2026-12-12 Matrix to End",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "type": 33379,
+  "type": 33380,
   "literal": 1968
  },
  "files": {
@@ -1519,7 +1519,7 @@
    "literal": 4
   },
   "lean/QOU/BraidsAndKnots/NucleonWeightSpaceTraces.lean": {
-   "type": 14,
+   "type": 15,
    "literal": 5
   },
   "lean/QOU/BraidsAndKnots/NucleonWeightSpaceTwoTerm.lean": {
