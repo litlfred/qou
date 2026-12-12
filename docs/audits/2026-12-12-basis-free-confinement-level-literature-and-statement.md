@@ -335,3 +335,21 @@ and nothing in this repository uses it. No claim is made that Kim's `π₁`-leve
 confinement level; that is an untested question, not a result. Open follow-up if wanted: read Brown
 (`motivicperiodsandp1minus3pointsv3`) for the `π₁^{dR}` / unipotent statement and Kim 2005/2009 once ingested
 (not held; needs the owner to upload or to allow the fetch).
+
+## 14. Correction: the Drinfeld isomorphism and ribbon pivotal structure already exist (2026-12-12)
+
+An earlier statement in this thread said the Drinfeld isomorphism `u_V`, the pivotal structure
+`u∘θ` and its monoidality were missing and would need building. **That was wrong.** All three are in
+the repository, sorry-free: `MathlibExt.drinfeldIso` and `drinfeldIso_naturality`
+(`MathlibExt/PivotalCategory.lean`), `QOU.MathlibExt.twist_drinfeld_monoidal` and the instance
+`pivotalOfRibbon` (pivotor `θ ≫ drinfeldIso`; `BraidKnotOctonion/BraidedTensorDual.lean`), and
+`qTrRight_eq_qTrWith_twist` (`BraidKnotOctonion/CategoricalSMatrix.lean`): under `pivotalOfRibbon` the
+right trace is the braided closure with `θ` inserted. Found by reading `MathlibExt/` before building.
+
+**Convention (`MathlibExt/Ribbon.lean`, `BalancedCategory`):** balancing is
+`θ_{X⊗Y} = β_{X,Y} ≫ β_{Y,X} ≫ (θ_X ⊗ θ_Y)` (diagrammatic order); the trace inserts `θ`, not `θ⁻¹`.
+
+**What is still missing** is only the kink lemma, `ptrRight β_{V,V} = θ_V^{±1}` for `pivotalOfRibbon`
+(the sign is not settled); `T0CurlIsTwist.CurlIsTwist` states it as a Conditional class (no instance).
+Both sets (pivotal structures, twists) are torsors under monoidal automorphisms of `𝟭 C`, so the
+statement is a compatibility, not a consequence of the ribbon axioms alone.
