@@ -2960,6 +2960,11 @@ import QOU.Transcendental.MassTheory.CyclicFaddeevZeta4PartnerBridge
 import QOU.Transcendental.MassTheory.DeltaB3DilogIntegral
 import QOU.Transcendental.MassTheory.DilogNaStokesOrdering
 import QOU.Transcendental.MassTheory.DilogPartBAEAssembly
+import QOU.Transcendental.MassTheory.DilogPartBAEAssembly.EpsBCSummable
+import QOU.Transcendental.MassTheory.DilogPartBAEAssembly.TendstoBoundaryMajorant
+import QOU.Transcendental.MassTheory.DilogPartBAEAssembly.TendstoQSeqBCOne
+import QOU.Transcendental.MassTheory.DilogPartBAEAssembly.TendstoQSeqBCSubOne
+import QOU.Transcendental.MassTheory.DilogPartBAEAssembly.TendstoQSeqBCSubOneNhdsGT
 import QOU.Transcendental.MassTheory.DilogPartBAECapstone
 import QOU.Transcendental.MassTheory.DilogPartBAEFinal
 import QOU.Transcendental.MassTheory.DilogPartBBorelCantelli
