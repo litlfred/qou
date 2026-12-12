@@ -67,3 +67,7 @@ Probe `computations/eightfold/e3_jet_order12_probe.py` (preregistered). With ω_
 2. `computations/eightfold/e3_vertex_markov_probe.py` (preregistered). Markov trace on H₃(q) with y_(111)=0; the Markov property itself returns z = q³/(q²+1), convention D (the other root is z=q), consistent with the ruling, not assumed. Nine candidate vertices, rungs σ₀^{4,6}/σ₀², framing factors q^{−1,0,+1} per writhe difference: 54 forms, no exact match. Scope: those vertices on the (3)+(2,1) module only.
 
 E3 stays Open; nothing wired.
+
+## E3: all-strands vertex (scope-(a) negative)
+
+`computations/eightfold/e3_allstrand_vertex_probe.py` (preregistered; target outside the search space). 174 words of length 1 to 3 in σ₀, σ₁, σ₂ and inverses that involve σ₂, on the 4-strand Burau module (the (4)+(3,1) block), rungs σ₀⁴/σ₀², framing factors q^{−2,0,+2}: 522 forms, no exact match to 2[3][4]−1. Limitation: the (2,2) block of H₄ is not in this module, so the trace is unweighted, not a Markov trace. The strand-count test with a full H₄ Markov trace is untried. E3 stays Open.
