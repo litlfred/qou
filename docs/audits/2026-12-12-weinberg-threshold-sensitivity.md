@@ -114,3 +114,17 @@ Ranking by support (not selection), after all three addenda: (1) `t = 4` has the
 says the period is a genus; (2) `[2]_q²` and `[4]_q` have no counting rule; (3) integer-hop rules have a corpus rule
 (the `M_R` exponents) and are excluded by granularity for the single period; (4) the two-stage form is the only
 structure in which integer hops can combine, and its pair `(k_R, k_U)` is the open object.
+
+## Addendum 4: preregistration for M_R, and the look-elsewhere count of the existing pair menu
+
+**Preregistered before any comparison, scope (a), `selected = none`.**
+
+*Question.* What fixes M_R(q₀), and does it share a counting rule with M_U?
+
+*Admissible answers (stated before looking at sin²θ_W).* A rule counts only if it (i) names a corpus object that produces an integer or a closed-form scale, and (ii) is stated for M_R and M_U together, with k_R < k_U. The rule may not mention the measured sin²θ_W, α_s or any threshold-RG output. Existing corpus candidates for k_R: Type-B boundary pole squared Markov trace; k = 12 (`NeutrinoUnknotSweedlerMassLift`, 6 hops); k = 14 (7 hops); k = 15 (N_c·5 colour–Bring step). For k_U: k = 20 (lcm(4,5)), k = 21, the dim-5 seesaw scale. None of these is derived as a pair.
+
+*Look-elsewhere count (read from `weinberg-two-stage-chiral-threshold.witness.json`, no re-run).* The witness holds 96 pre-existing (model, N_H, M_R, M_U) combinations. Their one-loop sin²θ_W at M_Z spans 0.22372 to 0.25310, a width of 0.0294. Of the 96, 19 lie within 0.003 of the comparison value, which is 19.8 %. A uniform spread over that range would put a window of width 0.006 at 20.4 %. The hit rate therefore equals chance, and landing near the comparison value is no evidence for any of the pairs. The α_s column spans 0.0701 to 0.1292 over the same menu.
+
+*Consequence.* A pair (k_R, k_U) can only be supported by a derivation that fixes both integers (or both closed forms) from the Hecke structure. Choosing the pair by its sin²θ_W is selection against the target. The nearest pair in the menu (triplet seesaw, N_H = 2, k_R = 14, Λ_EWB) gives 0.231142, but the witness itself lists 18 other menu entries within 0.003.
+
+*What would count as progress.* A statement that two of the existing scales (for example the k = 12 and k = 14 hop counts of the neutrino lift) are the same construction at two levels of a single tower, derived without reference to the threshold running. Nothing in the corpus states that today.
