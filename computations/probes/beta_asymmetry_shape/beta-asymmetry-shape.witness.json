@@ -1,0 +1,139 @@
+{
+  "description": "Diagnostic: shape of the beta Q error against asymmetry; nothing wired.",
+  "allPassed": true,
+  "checks": {
+    "n": true
+  },
+  "data": {
+    "all": {
+      "n": 1009,
+      "shapes": {
+        "lin": {
+          "pearson": "0.1581",
+          "spearman": "0.007895",
+          "R2_through_origin": "0.359",
+          "amplitude": "100.3",
+          "ratio_to_corpus": null
+        },
+        "ratio2": {
+          "pearson": "0.3235",
+          "spearman": "0.2211",
+          "R2_through_origin": "0.3454",
+          "amplitude": "191.57",
+          "ratio_to_corpus": null
+        },
+        "quad": {
+          "pearson": "0.606",
+          "spearman": "0.6146",
+          "R2_through_origin": "0.7548",
+          "amplitude": "7.6889",
+          "ratio_to_corpus": "0.585"
+        },
+        "S2": {
+          "pearson": "0.5364",
+          "spearman": "0.5429",
+          "R2_through_origin": "0.7348",
+          "amplitude": "10.991",
+          "ratio_to_corpus": "0.8363"
+        },
+        "A16": {
+          "pearson": "0.5879",
+          "spearman": "0.5857",
+          "R2_through_origin": "0.7428",
+          "amplitude": "10.415",
+          "ratio_to_corpus": "0.3962"
+        }
+      }
+    },
+    "A_ge_91": {
+      "n": 643,
+      "shapes": {
+        "lin": {
+          "pearson": "-0.03995",
+          "spearman": "-0.04957",
+          "R2_through_origin": "0.6633",
+          "amplitude": "381.7",
+          "ratio_to_corpus": null
+        },
+        "ratio2": {
+          "pearson": "0.224",
+          "spearman": "0.1998",
+          "R2_through_origin": "0.727",
+          "amplitude": "996.09",
+          "ratio_to_corpus": null
+        },
+        "quad": {
+          "pearson": "0.4382",
+          "spearman": "0.521",
+          "R2_through_origin": "0.7671",
+          "amplitude": "7.2321",
+          "ratio_to_corpus": "0.5503"
+        },
+        "S2": {
+          "pearson": "0.4074",
+          "spearman": "0.4852",
+          "R2_through_origin": "0.7646",
+          "amplitude": "9.958",
+          "ratio_to_corpus": "0.7577"
+        },
+        "A16": {
+          "pearson": "0.4179",
+          "spearman": "0.4969",
+          "R2_through_origin": "0.7646",
+          "amplitude": "9.6441",
+          "ratio_to_corpus": "0.3669"
+        }
+      }
+    },
+    "A_lt_91": {
+      "n": 366,
+      "shapes": {
+        "lin": {
+          "pearson": "0.2561",
+          "spearman": "0.2892",
+          "R2_through_origin": "0.4656",
+          "amplitude": "78.674",
+          "ratio_to_corpus": null
+        },
+        "ratio2": {
+          "pearson": "0.4561",
+          "spearman": "0.6406",
+          "R2_through_origin": "0.4905",
+          "amplitude": "154.94",
+          "ratio_to_corpus": null
+        },
+        "quad": {
+          "pearson": "0.7194",
+          "spearman": "0.7237",
+          "R2_through_origin": "0.7501",
+          "amplitude": "8.5105",
+          "ratio_to_corpus": "0.6476"
+        },
+        "S2": {
+          "pearson": "0.7018",
+          "spearman": "0.694",
+          "R2_through_origin": "0.7328",
+          "amplitude": "13.513",
+          "ratio_to_corpus": "1.028"
+        },
+        "A16": {
+          "pearson": "0.7251",
+          "spearman": "0.7233",
+          "R2_through_origin": "0.7339",
+          "amplitude": "11.991",
+          "ratio_to_corpus": "0.4562"
+        }
+      }
+    },
+    "SH1_quad_over_lin": true,
+    "SH2_S2_over_quad": false,
+    "SH3_A16_over_S2": true,
+    "best_shape": "quad",
+    "SH4_best_pearson_above_0_6": true,
+    "best_with_corpus_amplitude": "quad",
+    "SH5_ratio": "0.585",
+    "SH5_holds": true,
+    "a_kin_MeV": "13.142577",
+    "kappa": "2.0270661"
+  }
+}
