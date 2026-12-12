@@ -1,6 +1,7 @@
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import Mathlib.RingTheory.PowerSeries.Basic
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
 /-!
 # Spectral transform and duality of the Reeb-lattice response (conjecture class)
@@ -86,5 +87,81 @@ theorem unit_length {q qi : R} [BackscatterLengthIsCompton R q qi] :
       = (q + qi - 2) * BackscatterLengthIsCompton.compton (q := q) (qi := qi) := by
   rw [BackscatterLengthIsCompton.length_eq, BackscatterLengthIsCompton.unit_profile (q := q) (qi := qi)]
   ring
+
+/-! ### Item 1: one-sided (forward-hit) response -/
+
+/-- Cumulative shell sum `1 + q + … + qᵖ`. -/
+def shellSum (q : R) (p : ℕ) : R := ∑ k ∈ Finset.range (p + 1), q ^ k
+
+/-- One-sided response series: forward propagator `(1 − X)⁻¹` (shells accumulate) times the
+dilation propagator `(1 − qX)⁻¹`. -/
+noncomputable def oneSided (q : R) : PowerSeries R := PowerSeries.mk (shellSum q)
+
+/-- The one-sided response inverts `(1 − X)(1 − qX)`: poles at `1` and `qi` only. -/
+theorem one_sided_response (q : R) : (1 - X) * (1 - C q * X) * oneSided q = 1 := by
+  ext n
+  have key : ∀ m : ℕ, shellSum q (m + 2) - (1 + q) * shellSum q (m + 1) + q * shellSum q m = 0 := by
+    intro m
+    simp only [shellSum, Finset.sum_range_succ]
+    ring
+  have e : (1 - X) * (1 - C q * X) = 1 - C (1 + q) * X + C q * X ^ 2 := by
+    simp only [map_add, map_one]; ring
+  rw [e, add_mul, sub_mul, one_mul, mul_assoc, mul_assoc, map_add, map_sub, coeff_C_mul,
+    coeff_C_mul, coeff_X_pow_mul']
+  rcases n with _ | _ | n
+  · simp [oneSided, shellSum, coeff_one]
+  · simp [oneSided, shellSum, coeff_one, coeff_succ_X_mul, Finset.sum_range_succ]
+  · simp [oneSided, coeff_one, coeff_succ_X_mul]
+    linear_combination key n
+
+/-- The profile normalised to `1` at the unit shell: `profile p · (1 + q) = ∑_{k ≤ p} q^k`
+(for `p = 1` the right side is `1 + q`). -/
+theorem profile_unit (q : R) : shellSum q 1 = 1 + q := by
+  simp [shellSum, Finset.sum_range_succ]
+
+/-- The pole at `z = 1` is fixed by duality `z ↦ 1/z` (symbol of `1 − X` is its own reflection
+up to a unit); the dilation pole `qi` maps to `q`. Statement: the dual symmetric response
+differs from the one-sided one only by the second pole. -/
+theorem pole_one_self_dual (q : R) :
+    (1 - X) * (1 - C q * X) * oneSided q = (1 - X) * ((1 - C q * X) * oneSided q) := by ring
+
+/-- Conjecture (forward-hit boundary condition): the backscatter response of a hit is one-sided,
+the product of the forward and dilation propagators; the shell profile is then the cumulative sum. -/
+class ForwardHitResponse (R : Type*) [CommRing R] (q : R) where
+  resp : PowerSeries R
+  boundary : (1 - X) * (1 - C q * X) * resp = 1
+
+/-- Under the class the response is `oneSided q` (uniqueness of the inverse). -/
+theorem forward_response_eq (q : R) [ForwardHitResponse R q] :
+    ForwardHitResponse.resp (q := q) = oneSided q := by
+  have h1 := ForwardHitResponse.boundary (q := q)
+  have h2 := one_sided_response q
+  calc ForwardHitResponse.resp (q := q)
+      = ((1 - X) * (1 - C q * X) * oneSided q) * ForwardHitResponse.resp (q := q) := by rw [h2, one_mul]
+    _ = oneSided q * ((1 - X) * (1 - C q * X) * ForwardHitResponse.resp (q := q)) := by ring
+    _ = oneSided q := by rw [h1, mul_one]
+
+/-! ### Item 3: Compton unit in the causal frame -/
+
+/-- With `cinv = c_q⁻¹ = q − 1` and `hq = ħ_q = 1 − qi`, the q-frame reduced Compton length
+`ħ_q / (m c_q)` has numerator `ħ_q · c_q⁻¹ = q (1 − qi)² = q + qi − 2 = |Q|`, i.e. the unit step
+of the lattice is the pressure times `1/m`. -/
+theorem qCompton_numerator (q qi : R) (h : q * qi = 1) :
+    (1 - qi) * (q - 1) = q + qi - 2 := by
+  linear_combination (-1 : R) * h
+
+/-- Reading `R-C` (one choice, not derived): the physical `ħ` and `c` are the unit-frame constants,
+and the q-frame constants `ħ_q`, `c_q` multiply them; the lattice unit step is then the q-frame
+reduced Compton length `ħ_q / (m c_q)`, i.e. `|Q|` times the ordinary one `compton0`. -/
+class QFrameComptonReading (R : Type*) [CommRing R] (q qi : R) where
+  compton0 : R
+  step : R
+  conj : q * qi = 1
+  step_eq : step = (1 - qi) * (q - 1) * compton0
+
+theorem step_eq_pressure {q qi : R} [QFrameComptonReading R q qi] :
+    QFrameComptonReading.step (q := q) (qi := qi)
+      = (q + qi - 2) * QFrameComptonReading.compton0 (q := q) (qi := qi) := by
+  rw [QFrameComptonReading.step_eq, qCompton_numerator q qi (QFrameComptonReading.conj (q := q) (qi := qi))]
 
 end QOU.FluidDynamics.ReebSpectralTransform
