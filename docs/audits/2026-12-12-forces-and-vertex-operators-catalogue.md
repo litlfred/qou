@@ -170,3 +170,29 @@ Per-strand ratio r gives g(x) = r^{−|x|}/(r−r⁻¹) (PR 13813, reduced-mass 
 ## 6f. Open: full γγ braid words in the tower
 
 The owner asked for the full braid words in the tower from γγ production. The matrix above still uses strand-count shortcuts (1, 2, 3). Next: take the γγ-selected words (bean qou-ales; `gammaGamma_length_even`) and redo the matrix with their true strand counts. Not done yet.
+
+## 6g. Full γγ words in the tower (replaces the strand-count shortcuts of §6c)
+
+Preregistered in `PREREGISTRATION_FULLWORDS.md`; probe `probe_fullwords.py`, output `probe_fullwords.out.txt`. Words from `qbeta_one_sided_weak_vertex_probe.py`: core V³ = [σ₀,σ₁⁻¹]×3 (the γγ core, 6 letters), quark letters u = σ_g, d = σ_g⁻¹, mixed σ_g − h/2, gluon pair σ₀σ₀. Proton and neutron are 11 letters; the electron is σ₀σ₁σ₀; positron its inverse; photon 1+σ₀+σ₁+σ₀σ₁⁻¹.
+
+**F1 held, and it changes the picture.** Every particle word lives on **3 strands (H₃)**. A quark or neutrino is a *letter inside* a 3-strand word, not a strand of its own. So the earlier (1,1), (1,2) rows have no full-word counterpart; every pair is (3,3). (Corrects the 1/2/3 strand counts of §6c, which are marked superseded.)
+
+Block traces at q₀ on the irreps (3), (2,1), (1³):
+
+| word | (3) | (2,1) | (1³) |
+|---|---|---|---|
+| core V³ | 1.0000 | 1.9942 | 1.0000 |
+| electron | 1.3676 | 0 | −0.7312 |
+| positron (inverse) | 0.7312 | 0 | −1.3676 |
+| photon | 4.2200 | 1.3744 | 0.1982 |
+| proton | 1.3825 | −0.2806 | −0.7392 |
+| neutron | 1.1221 | −0.3720 | −0.9108 |
+
+The proton (1³) value −0.7392 agrees with the figure already recorded for `nuc11_interleaved`.
+
+**Findings.**
+- Particle and antiparticle (electron and positron) swap the (3) and (1³) amplitudes (1.3676 against 0.7312). That is the mirror q ↔ q⁻¹ seen block by block. The (2,1) trace is 0 for both, but the block is not empty (Frobenius norm √2).
+- Proton and neutron differ on every block (differences 0.260, 0.091, 0.172), so flavour *is* visible in block amplitudes, even though the block-pair channel exponents are the same for both words (F5: the exponents depend only on which block pairs are populated). The earlier "charge-blind" negative therefore splits: blind in the exponents, not blind in the amplitudes.
+- Channel exponents 2(c(ν)−c(λ)−c(μ)) per block pair: (3)(3): {−6, −2, 6, 18}; (3)(2,1): {−6, 0, 4, 12}; (3)(1³): {−6, 6}; (2,1)(2,1): {−10, −6, 0, 6, 10}; (2,1)(1³): {−12, −4, 0, 6}; (1³)(1³): {−18, −6, 2, 6}.
+
+**Limits.** The Littlewood–Richardson table in the probe is typed by hand and its dimensions were not machine-checked. The photon φ-coefficients were set to 1 (no physical meaning). The y-weight of (1³) is 0 under convention D, so the (1³) amplitudes drop out of any Markov-weighted quantity. Words for the W boson and neutrino are not γγ-selected in the corpus (only the core, quark letters and gluon pair are), so they are not included. Only the 6-letter core is ruled by γγ; the other five letters are census-derived (owner ruling, bean qou-99qc, open).
