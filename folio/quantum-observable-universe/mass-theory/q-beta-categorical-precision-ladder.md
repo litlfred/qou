@@ -20,7 +20,7 @@ where:
   is the single-wrap Form A baseline;
 - $\alpha = (z-1)h/2$ is the single-wrap eigenphase on $V_{(2,1)}$;
 - $b = \sqrt{q^4+q^2+1}/(q^2+1)$ is the Hoefsmit off-diagonal coupling
-  on $V_{(2,1)}$ (per [Hoefsmit seminormal matrix for $V_{(2,1)}$ + Markov-symmetrized cos character](#prop:hoefsmit-V21-cos-symmetrization));
+  on $V_{(2,1)}$ (per [the cosine ansatz on $V_{(2,1)}$](#rem:hoefsmit-V21-cos-ansatz), on the [Hoefsmit matrices](#prop:hoefsmit-V21-cos-symmetrization));
 - $\hbar_q = (q-1)/q$ is the aether :refterm[quantum Planck constant]{#quantum-planck-constant}.
 
 The per-rung categorical sources, the truncation-order and error

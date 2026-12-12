@@ -1,0 +1,4 @@
+[
+  { "name": "QOU", "src": "index.json" },
+  { "name": "SMART-RA change-sets", "src": "https://raw.githubusercontent.com/litlfred/smart-ra/main/review/public-comment/decision-log.json" }
+]

@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-categorical-connection-exists-braided",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:categorical-connection-exists-braided",
+  "kind": "conjecture",
+  "title": "Existence of the universal categorical connection in a braided abelian setting",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-categorical-connection",
+    "papers/quantum-observable-universe/blocks/prop-categorical-connection-exists"
+  ],
+  "cites": [
+    "references/beggs-majid2020"
+  ],
+  "tags": [
+    "existence",
+    "connection",
+    "universal-calculus",
+    "braided-monoidal-category"
+  ],
+  "text": "categorical-connection-exists-braided.md",
+  "provenance": "authored"
+}

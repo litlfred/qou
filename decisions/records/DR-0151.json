@@ -1,0 +1,130 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0151",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Four owner cards (deuteron / LP dual / E₀)",
+  "decides": "Four owner cards (deuteron / LP dual / E₀)",
+  "statement": "Four owner cards (deuteron / LP dual / E₀).",
+  "topics": [
+    "beans",
+    "decision-cards",
+    "site",
+    "nuclear",
+    "mass",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L389",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L389",
+      "quote": "C decide after table … A match net(p), net(n), B n = bar(p), D report all pairs … 1 intervals … A ruled tower"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#9426",
+      "url": "https://github.com/litlfred/qou/pull/9426"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#9420",
+      "url": "https://github.com/litlfred/qou/pull/9420"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#9424",
+      "url": "https://github.com/litlfred/qou/pull/9424"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-fu8c"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-of4i"
+    }
+  ],
+  "decidedAt": "2026-11-25",
+  "raisedAt": "2026-11-25",
+  "history": [
+    {
+      "at": "2026-11-25",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 389"
+    }
+  ],
+  "summary": "Four owner cards (deuteron / LP dual / E₀)",
+  "createdAt": "2026-11-25",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L389",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "9426",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "9420",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "9424",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

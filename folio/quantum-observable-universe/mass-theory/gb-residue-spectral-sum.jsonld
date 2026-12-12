@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "Gröbner–Shirshov residue spectral sum for the mass trace",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-full-pole-structure-mass-trace",
     "papers/quantum-observable-universe/blocks/def-cyclotomic-principal-part",
     "papers/quantum-observable-universe/blocks/def-hecke-normal-form",
     "papers/quantum-observable-universe/blocks/prop-categorical-mass-markov"
@@ -31,7 +32,7 @@
     "cohomology",
     "partial-fractions"
   ],
-  "leanRef": "qou:QOU.BraidKnot.gb_residue_spectral_sum",
+  "leanRef": "qou:QOU.MassTheory.MarkovTracePoleStructure.gb_residue_spectral_sum_decomposition",
   "text": "gb-residue-spectral-sum.md",
   "leanSource": "gb-residue-spectral-sum.lean",
   "provenance": "authored"
