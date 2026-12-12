@@ -134,3 +134,6 @@ Over a commutative ring with u ui = 1 (`QOU/Observations/ShellChainInertiaU.lean
 shell_1 = (u^2-1) ui^2 = (u^2-1)/u^2; chain_1 = (u^2-1) ui = u - ui; chain = u * shell (so the ratio is u, `chain_eq_u_mul_shell`).
 n strands: additive n*shell, n*chain; series shell/n, chain/n (n ni = 1); ratio u for every n (`additive_ratio`, `series_ratio`).
 Corpus reading: m_n = [n]_q/hbar_q = u^(4-2n) (u^(4n)-1) / ((u^4-1)(u^2-1)) (not additive, not series, as before).
+
+## Over the vacuum ring (owner: "work over vacuum ring, prove from there")
+Vacuum ring = End(1_C) of a preadditive monoidal category with additive tensor, a commutative ring (`MathlibExt.endUnitCommRing`, stage T2, glossary `vacuum-ring`). `ShellChainInertiaVacuumRing.lean` instantiates the u-form at R = End(1_C): chain = u * shell and the additive and series ratios u hold for closed-diagram scalars u with an inverse ui. No square root, field or ordering; lean-direct clean, no sorry.
