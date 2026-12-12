@@ -10,8 +10,8 @@ Issue #13793, preregistration
 Everything is over a generic commutative ring `R` with `q * qi = 1` (no division, ring-first).
 No measured value enters; the numeric `q` and `1/r` appear nowhere here.
 
-The rule scored in `2026-12-12-qspiral-step-findings.md` reads, in units of the CAL-1 reduced
-Compton length, `r_e = |Q| (1 + (pbar - 1) / r)` with `|Q| = (q-1)^2/q = q + qi - 2` (the bulk
+The rule scored in `2026-12-12-qspiral-step-findings.md` reads, in units of the Hartree length
+`ħc/E_h = λ_C/α²` (not the Compton length `λ_C`; erratum, owner 2026-12-12), `r_e = |Q| (1 + (pbar - 1) / r)` with `|Q| = (q-1)^2/q = q + qi - 2` (the bulk
 quantum pressure of `QOU.FluidDynamics.BondLengthFromPressure.reebPressure`), `r^2 = q + 1 + qi`
 (the facet q-triangle number) and `pbar` the mean period of the two atoms. It is an *arithmetic*
 profile in the shell depth (one offset `1/r` per period), not the cumulative shell sum
@@ -32,7 +32,7 @@ namespace QOU.FluidDynamics.QSpiralBondLength
 
 variable {R : Type*} [CommRing R]
 
-/-- Conjecture: a diatomic bond length (in CAL-1 Compton units) is the pressure times one unit
+/-- Conjecture: a diatomic bond length (in Hartree-length units `λ_C/α²`) is the pressure times one unit
 plus one offset `ri = 1/r` per period above the first, depth being the mean period `s/2`. -/
 class QSpiralLengthRule (R : Type*) [CommRing R] (q qi ri : R) where
   conj : q * qi = 1
