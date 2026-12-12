@@ -55,3 +55,18 @@ Data: beta thread's per-nuclide counts (PR 13738 commit 0af18081a81; verified ed
 * P2 fails: M1 does not lower the absolute error, it raises it from 5.4 / 2.9 % to 31 / 37 %. Raising the unlike share to 1 overbinds every nucleus by 2.6 to 3.0 MeV per nucleon; it only helps in a Z-step difference (beta thread), where the common overbinding cancels. So the lever is not an absolute-binding correction.
 * P3 half holds: C2 is the lowest-error arm in 91-150, but in 151-250 M0 (2.89 %) beats C2 (5.00 %), and M1 is far worse.
 Reading: the heavy-A isospin residual is not closed by any corpus bond-class share; the beta lever fixes a difference and breaks the level. The heavy-A isospin piece (symmetry-energy order, sign: model overbinds neutron-rich heavy nuclei under C2) stays open. Nothing wired.
+
+## Addendum 4: is the heavy-A isospin residual the symmetry-energy order? (`PREREGISTRATION_SYM.md`, scope a)
+Constants exactly as in the beta thread's witness (a_kin 13.142577 MeV, kappa 2.0270661; D^2 half S2 derived, kappa a Reading). All 1762 rows with A >= 91. Mean |error| % / median e/A (MeV) / Spearman(e/A, I^2):
+| arm | 91-150 | 151-250 |
+|---|---|---|
+| M0 (production) | 5.98 / +0.52 / -0.69 | 3.32 / +0.28 / -0.51 |
+| M0 + S2 | 9.00 / +0.76 / +0.66 | 7.31 / +0.58 / +0.58 |
+| M0 + S1 | 12.6 / +1.05 / +0.95 | 11.8 / +0.94 / +0.91 |
+| C2 | 2.13 / -0.15 / -0.70 | 4.61 / -0.35 / -0.50 |
+| C2 + S2 | **1.44** / +0.10 / +0.75 | **1.34** / -0.04 / +0.64 |
+| C2 + S1 | 4.77 / +0.38 / +0.97 | 4.27 / +0.32 / +0.92 |
+* P1 fails as stated: with S2 the I^2 correlation does not vanish; it flips sign (-0.70 to +0.75, -0.50 to +0.64), so S2 overcorrects the isospin trend even though the median residual goes to about zero.
+* P2 holds: S2 added to production raises mean error in both bands (5.98 to 9.00, 3.32 to 7.31). This is the beta thread's double counting seen in absolute binding: with the committed 1/2 share the edge budget already carries the isospin gain, so S2 overbinds the loss.
+* P3 holds: C2 + S2 gives 1.34 % in 151-250.
+Reading (comparison only, nothing wired): the heavy-A isospin residual of the C2 route is of symmetry-energy order and sign: C2 overbinds neutron-rich heavy nuclei and the derived D^2 kinetic half removes about 0.3 MeV per nucleon of it, taking the A >= 91 mean error to 1.44 / 1.34 %. It is the lowest-error arm in the table. Cautions: (i) the C2 exponent n_t/n_e is a count choice (Reading), kappa in S2 is a Reading, so a two-Reading composite cannot be adopted on its score (selection against the target, AGENTS.md ranking rule); (ii) the sign flip of the I^2 correlation shows the shape is not matched; (iii) the production share 1/2 plus S2 is worse, so the beta thread's double count is real for the committed edge budget and absent for C2 only because C2's own isospin trend has the opposite sign. This agrees with the beta thread that the heavy-A isospin piece is the symmetry-energy order, and says its sign relative to the edge budget depends on the edge-share rule. Not derived.
