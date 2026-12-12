@@ -19,8 +19,9 @@ Generic commutative ring `R` with `q * qi = 1`; no division, no measured value.
   in `p`.
 * **Duality.** Inverting the weight (`q ↔ qi`, Tait/Kron inversion) exchanges the symbols
   (`symbol_dual`).
-* **Conjecture class** `BackscatterLengthIsCompton`: the unit step of the lattice is the reduced
-  Compton length of CAL-1. Open: no instance.
+* **Conjecture class** `BackscatterLengthIsCompton`: the unit step of the lattice is the Hartree
+  length `ħc/E_h = ƛ_C/α²` (the name predates the 2026-12-12 unit correction; the field `compton`
+  carries that unit as data). Open: no instance.
 -/
 
 set_option autoImplicit false
@@ -72,8 +73,9 @@ theorem double_pole_response (q : R) :
   · simp [response, coeff_one, coeff_succ_X_mul]
     ring
 
-/-- Conjecture: the unit step of the lattice is the reduced Compton length of CAL-1, so a bond
-length is `|Q| · ƛ_C · profile`. `compton` is carried as data; no value is assumed. -/
+/-- Conjecture: the unit step of the lattice is the Hartree length `ħc/E_h = ƛ_C/α²`, so a bond
+length is `|Q| · ℓ_H · profile`. The field `compton` carries that unit as data; no value is
+assumed. -/
 class BackscatterLengthIsCompton (R : Type*) [CommRing R] (q qi : R) where
   compton : R
   profile : ℕ → R
@@ -141,7 +143,7 @@ theorem forward_response_eq (q : R) [ForwardHitResponse R q] :
     _ = oneSided q * ((1 - X) * (1 - C q * X) * ForwardHitResponse.resp (q := q)) := by ring
     _ = oneSided q := by rw [h1, mul_one]
 
-/-! ### Item 3: Compton unit in the causal frame -/
+/-! ### Item 3: length unit in the causal frame (Hartree length; the `Compton` names are historical) -/
 
 /-- With `cinv = c_q⁻¹ = q − 1` and `hq = ħ_q = 1 − qi`, the q-frame reduced Compton length
 `ħ_q / (m c_q)` has numerator `ħ_q · c_q⁻¹ = q (1 − qi)² = q + qi − 2 = |Q|`, i.e. the unit step
@@ -152,7 +154,9 @@ theorem qCompton_numerator (q qi : R) (h : q * qi = 1) :
 
 /-- Reading `R-C` (one choice, not derived): the physical `ħ` and `c` are the unit-frame constants,
 and the q-frame constants `ħ_q`, `c_q` multiply them; the lattice unit step is then the q-frame
-reduced Compton length `ħ_q / (m c_q)`, i.e. `|Q|` times the ordinary one `compton0`. -/
+factor `ħ_q / c_q = |Q|` times the ordinary unit `compton0`. In the physical reading `compton0` is the
+Hartree length `ħc/E_h = ƛ_C/α²` (not the Compton length `ƛ_C`); the field is carried as data and no
+value is assumed. -/
 class QFrameComptonReading (R : Type*) [CommRing R] (q qi : R) where
   compton0 : R
   step : R
@@ -166,8 +170,8 @@ theorem step_eq_pressure {q qi : R} [QFrameComptonReading R q qi] :
 
 /-! ### Ratio-only form: the unit cancels, so Reading R-C is not needed -/
 
-/-- Ratio rule: a bond length at shell depth `p` is an arbitrary unit `U` (no value assumed, no
-Compton length) times the one-sided shell sum. Only the forward-hit response enters. -/
+/-- Ratio rule: a bond length at shell depth `p` is an arbitrary unit `U` (no value assumed; in the
+physical reading the Hartree length) times the one-sided shell sum. Only the forward-hit response enters. -/
 class StepRatioRule (R : Type*) [CommRing R] (q : R) where
   U : R
   len : ℕ → R
@@ -185,7 +189,7 @@ theorem ratio_to_unit_shell {q : R} [StepRatioRule R q] (p : ℕ) :
   rwa [profile_unit] at this
 
 /-- Reading R-C sits on top of the ratio rule only for absolute lengths: with it the unit is
-`|Q|` times the ordinary Compton length. Ratios do not use it. -/
+`|Q|` times the ordinary unit (the Hartree length, not the Compton length). Ratios do not use it. -/
 theorem absolute_needs_unit {q qi : R} [StepRatioRule R q] [QFrameComptonReading R q qi]
     (h : StepRatioRule.U (q := q) = QFrameComptonReading.step (q := q) (qi := qi)) (p : ℕ) :
     StepRatioRule.len (q := q) p
