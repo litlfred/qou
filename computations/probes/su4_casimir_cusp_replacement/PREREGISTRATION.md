@@ -85,3 +85,9 @@ Reported for baseline, R3, R7, R8, R9: signed median Q error by x band (esp. x >
 Predictions: (1) R7's k_A has the sign of R3's projected k and is within a factor 3 of its median; (2) R7 does not beat R3 on binding median (R3 is a per-chain projection, R7 uses no chain information);
 (3) the surface factor matters: R9 is worse than R7 on binding median; (4) R8 (D^2 only) is worse than R7 on x >= 0.3 signed median.
 Nothing is wired; scope (a).
+
+## Amendment 6 (2x2: screening x D(D+4) half; committed before it runs; coordinator relay 04:49Z)
+Replacement versus additive: R7..R9 REPLACE the model's own isospin part I (b - I + k P). R7A is the additive control (b + k7 P, I kept), added with this amendment.
+2x2 cells, all corpus-scaled, zero fit: (screen on, full) = R7; (screen on, D^2 only) = R8; (screen off, full) = R9; (screen off, D^2 only) = R10: I' = -4 a_kin/A * Tz^2.
+Reported for each cell and baseline: signed median Q by x band, beta median/mean, binding median, alpha Q median and A 157-198.
+Predictions: (1) screening is the larger lever on beta median (|R7-R9| > |R7-R8|); (2) R10 is worse than R8 on x>=0.3 signed median; (3) R7A (additive) is worse than R7 on beta median, since the model keeps its own isospin term and double counts.

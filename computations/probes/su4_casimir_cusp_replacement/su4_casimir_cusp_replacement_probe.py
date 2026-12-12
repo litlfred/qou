@@ -102,6 +102,7 @@ def main():
         r = rows[(A, Z)]; b = rat(r["B_pred_MeV"])
         if A not in per or rule is None: return b
         m1, m2, d = per[A]
+        if rule == "R7A": return b + d["R7"] * (F(A - 2 * Z, 2) ** 2 + abs(F(A - 2 * Z, 2)))
         if rule not in d: return b
         tz = F(A - 2 * Z, 2); P = shape5(tz) if rule == "R5" else tz * tz + abs(tz)
         if rule == "R8": P = tz * tz
@@ -201,7 +202,7 @@ def main():
     out["per_transition"] = pt
     a4 = {}
     xb = [(F(0), F(1, 10)), (F(1, 10), F(1, 5)), (F(1, 5), F(3, 10)), (F(3, 10), F(1))]
-    for rule in [None, "R3", "R5", "R7", "R8", "R9"]:
+    for rule in [None, "R3", "R5", "R7", "R8", "R9", "R7A"]:
         sg = {}
         for lo, hi in xb:
             sel = []
