@@ -90,3 +90,14 @@ Same object: the symbol ω²(θ) = [2]_q − 2cosθ has ω²(0) = g (the mass²)
 g = 4 sinh²(κ/2), i.e. m* = 2 sinh(κ/2) (lattice Yukawa: mass ↔ inverse correlation length). Also Σ_x G(x) = Ĝ(0) = 1/g.
 Checked numerically (`probes/reduced_mass/green_mass_probe.py`, 40 dps quadrature, agreement ≤ 2.2e-39, quadrature-limited):
 G(0), G(1), G(3), Σ_x G·g = 1, g = 4 sinh²(ln q/2). Standard algebra; written after the run, not preregistered.
+
+## Ring-first Green function and inertia readings (Lean, lean-direct exit 0, no sorry)
+- `QOU/Observations/ChainGreenFunctionFiltered.lean` (CommRing, no field, no ordering): partial sums Σ_{k<N} ri^(1+x+2k) satisfy
+  (1 − ri²)·Σ = ri^(1+x)(1 − ri^(2N)) exactly (the closed form q^(−|x|)/(q − q⁻¹) modulo the ri-adic filtration);
+  the infinite chain and the periodic chain on Z/(M+2) solve (r+ri)g(x) − g(x+1) − g(x−1) = δ_x with no integral, limit or roots of
+  unity. The θ-integral is the constant-term functional on z = e^{iθ}. Different strands/vertex operators = different r (different fall-off).
+  Divided powers are not needed here (the exponential is the monomial z^x); the corpus's divided-powers use is Mathlib `DividedPowers` on ideals
+  (BringSelbergZetaFormal); not checked beyond that grep.
+- `QOU/Observations/InertiaFromQEnergy.lean`: readings m_n = [n]_q/ħ_q, I_rot = 1/(2ħ_q) off the corpus q-energy (Conditional, not derivations);
+  m_2 − 2m_1 = q − 1; m_1 = 2 I_rot (same ħ_q, not independent evidence); I_rot is not extensive. Emergent inductance L_eff = γ(q)² C already
+  exists (`Suq2NetworkElectrodynamics.emergentInductance`). Angular velocity and flux/current as a categorical ratio are NOT yet defined or tested.
