@@ -46,3 +46,11 @@ Probe `position_blind_probe.py`, output `position_blind_out.txt`; all words of l
 - Q3 FAIL as stated, same reason; no length-2 word qualifies (that part holds).
 
 Reading (scope a, words of length ≤ 3 in H3). The condition is equivalent to u² = hu + 1, the Hecke relation itself, since u − u⁻¹ = h·I there. So a join is a position-blind −h² exactly for vertices that satisfy the Hecke quadratic: generators and their conjugates. The ruled photon vertex σ0σ1⁻¹ does not. No Lean class is added: the implication is the one-line algebra already proved in `EmPhotonJoinRules.barOdd_eq`, and the open point is whether the photon vertex is such a conjugate, which it is not.
+
+## Addendum 3: full four-topology sum with the true inverse, photon vertex (2-dim irrep, exact sympy)
+
+Σ over ε₁,ε₂ = ±1 of (−ε₁ε₂) x^{ε₁} y^{ε₂} = −(x − x⁻¹)(y − y⁻¹), with x⁻¹ the whole-word inverse. For v = σ₀σ₁⁻¹, w = σ₁σ₀⁻¹ on the 2-dim irrep of H₃:
+
+- J(v,v) = −[3]_q (h² − 1) = [3]_q (1 − h²) and J(v,w) = −J(v,v). Both are scalars (identity matrices). [3]_q = q² + 1 + q⁻², so (q²−q−1)(q²+q−1) = q²(h² − 1).
+- The letterwise-bar join of Addendum 1 gave ∓h²[3]_q. So the true-inverse sum differs by h² → h² − 1.
+- Scope (a): H₃ 2-dim irrep only, a computation, not a proof, no Lean class. It does not show the loop carries −h² (that would need J = −h² on the photon vertex, which fails), but the factor (1 − h²) with [3]_q is the same shape as the α_EM loop factor (1 − h²α) at α = 1, an observation and not a derivation.
