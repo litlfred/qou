@@ -1,0 +1,85 @@
+{
+  "description": "Diagnostic: beta Q error in A<40; nothing wired.",
+  "allPassed": true,
+  "checks": {
+    "n": true
+  },
+  "data": {
+    "n_light": 127,
+    "total_sq_err_MeV2": "12443.2",
+    "median_dqn_MeV": "-0.0172395",
+    "median_e_light": "-8.503",
+    "LB1_A_le_12_share": "0.1223",
+    "LB1_holds": false,
+    "LB2_spearman_e_vs_asym": "-0.7869",
+    "LB2_holds": true,
+    "LB3_pearson_dP_dD": "0.9479",
+    "LB3_holds": true,
+    "LB4_median_abs_dP_per_A_light": "0.6084",
+    "LB4_median_abs_dP_per_A_40_99": "0.6741",
+    "LB4_holds": false,
+    "LB5_median_e_diff_near_vs_far_MeV": "6.756",
+    "LB5_holds": false,
+    "n_near_NZ": 11,
+    "n_far": 116,
+    "bands": {
+      "<=12": {
+        "n": 14,
+        "median_e_MeV": "-9.818",
+        "sq_err_share": "0.1223"
+      },
+      "13-24": {
+        "n": 43,
+        "median_e_MeV": "-8.126",
+        "sq_err_share": "0.4051"
+      },
+      "25-39": {
+        "n": 70,
+        "median_e_MeV": "-8.393",
+        "sq_err_share": "0.4726"
+      }
+    },
+    "top5": [
+      {
+        "A": 20,
+        "Z": 5,
+        "N": 15,
+        "e_MeV": "-20.61",
+        "dP_MeV": "28.16",
+        "dD_MeV": "7.572"
+      },
+      {
+        "A": 29,
+        "Z": 9,
+        "N": 20,
+        "e_MeV": "-19.53",
+        "dP_MeV": "19.15",
+        "dD_MeV": "-0.3607"
+      },
+      {
+        "A": 28,
+        "Z": 9,
+        "N": 19,
+        "e_MeV": "-19.27",
+        "dP_MeV": "11.01",
+        "dD_MeV": "-8.247"
+      },
+      {
+        "A": 15,
+        "Z": 4,
+        "N": 11,
+        "e_MeV": "-18.37",
+        "dP_MeV": "19.75",
+        "dD_MeV": "1.406"
+      },
+      {
+        "A": 13,
+        "Z": 4,
+        "N": 9,
+        "e_MeV": "-18.18",
+        "dP_MeV": "10.31",
+        "dD_MeV": "-7.851"
+      }
+    ]
+  }
+}
