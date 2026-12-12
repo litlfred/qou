@@ -31,3 +31,13 @@ Preregistered rules (fixed before running, in the probe's docstring): the four s
 Result (`computations/probes/e3_tower_edge_weight_vertex_probe.py`, exact Fractions, q = 1 and q = 2): at q = 1 the four rules give 15/16, 9/8, 15/8, 9/16 against the target 23; at q = 2 they give 0.991, 1.038, 4.212, 0.244 against 110.56. None matches.
 Structural bound at q = 1: every edge weight lies in [1/4, 3/4] (d ≥ 2), so any ratio of two edge weights is at most 3, below 23. Scope (b) for single edge-weight ratios; invariant = the bound. It does not exclude products over many edges (a path), whose length would be a free choice, nor a non-edge-weight use of the conjecture.
 Multiplicity: 4 rules, no hit. Status unchanged: Selected (N40); the conjecture stays a conjecture.
+
+## Addendum 2026-12-12: sl₃ weight-line and root-vertex checks (scope (a)/(b), nothing wired)
+
+Probe `computations/probes/e3_sl3_weight_line_label_probe.py` (exact `Fraction`, preregistration in its docstring, written before evaluation).
+
+- **Weight-line label (flavour Cartan weight on each strand).** The sector mass is multiplicity times `q^{(μ,2ρ)}`. Against `[3][4]`: 8 K–π pairs at q = 1 and q = 2, no hit. At q = 1 every ratio is 1, and the largest weight-space multiplicity ratio in W⊗W* is 3, below 12. Scope (b) for any weight-line label, by that bound.
+- **Route 2, E₂-type vertex, operator fixed in advance.** A single d↔s root vertex has zero trace against a Cartan-commuting word (weight conservation), so it cannot carry the ratio. The weight-zero pair E₂F₂ gives `1/[3]` against the plain trace (1/3 at q = 1), not `[3][4]`. Scope (a): the vertex has to sit between non-Cartan-commuting braid words, which is the eightfold thread's d↔s probe, not this one.
+- **Route 1 (backup), rank-3 generation factor.** With invertible generation lines it is the weight-line case again (monomial, ratio 1 at q = 1). With a non-invertible rank-3 object the label assignment per strand is a free choice, so it needs a new axiom datum and is not tested here.
+
+Conditional class only; no instance. The sl₃ action exists in the corpus on the colour W only, not on the flavour triple.
