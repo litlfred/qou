@@ -1,0 +1,129 @@
+{
+  "description": "Diagnostic: Coulomb-step change needed to remove the beta tail error; nothing wired.",
+  "allPassed": true,
+  "checks": {
+    "n": true
+  },
+  "data": {
+    "n_tail": 16,
+    "neg_ddb": 12,
+    "min_abs_required_fraction": "0.0086782",
+    "median_abs_required_fraction": "0.3465",
+    "rows": [
+      {
+        "A": 63,
+        "Z": 28,
+        "ddb": "0.80785",
+        "dEc": "6.9805",
+        "required_fraction": "-0.1157"
+      },
+      {
+        "A": 93,
+        "Z": 40,
+        "ddb": "-1.4229",
+        "dEc": "8.7581",
+        "required_fraction": "0.1625"
+      },
+      {
+        "A": 106,
+        "Z": 44,
+        "ddb": "-3.3299",
+        "dEc": "9.2228",
+        "required_fraction": "0.361"
+      },
+      {
+        "A": 107,
+        "Z": 46,
+        "ddb": "-2.9127",
+        "dEc": "9.6119",
+        "required_fraction": "0.303"
+      },
+      {
+        "A": 106,
+        "Z": 47,
+        "ddb": "-5.3067",
+        "dEc": "9.8516",
+        "required_fraction": "0.5387"
+      },
+      {
+        "A": 151,
+        "Z": 62,
+        "ddb": "-4.127",
+        "dEc": "11.55",
+        "required_fraction": "0.3573"
+      },
+      {
+        "A": 171,
+        "Z": 69,
+        "ddb": "0.10702",
+        "dEc": "12.332",
+        "required_fraction": "-0.008678"
+      },
+      {
+        "A": 184,
+        "Z": 75,
+        "ddb": "-2.984",
+        "dEc": "13.081",
+        "required_fraction": "0.2281"
+      },
+      {
+        "A": 194,
+        "Z": 76,
+        "ddb": "-4.3718",
+        "dEc": "13.023",
+        "required_fraction": "0.3357"
+      },
+      {
+        "A": 210,
+        "Z": 82,
+        "ddb": "-7.4631",
+        "dEc": "13.685",
+        "required_fraction": "0.5453"
+      },
+      {
+        "A": 212,
+        "Z": 85,
+        "ddb": "-7.1944",
+        "dEc": "14.141",
+        "required_fraction": "0.5088"
+      },
+      {
+        "A": 228,
+        "Z": 88,
+        "ddb": "3.0619",
+        "dEc": "14.289",
+        "required_fraction": "-0.2143"
+      },
+      {
+        "A": 227,
+        "Z": 89,
+        "ddb": "2.652",
+        "dEc": "14.473",
+        "required_fraction": "-0.1832"
+      },
+      {
+        "A": 241,
+        "Z": 94,
+        "ddb": "-6.9925",
+        "dEc": "14.984",
+        "required_fraction": "0.4667"
+      },
+      {
+        "A": 247,
+        "Z": 96,
+        "ddb": "-6.1547",
+        "dEc": "15.178",
+        "required_fraction": "0.4055"
+      },
+      {
+        "A": 250,
+        "Z": 96,
+        "ddb": "-6.4105",
+        "dEc": "15.117",
+        "required_fraction": "0.4241"
+      }
+    ],
+    "P10_confirmed": false,
+    "P11_confirmed": true
+  }
+}
