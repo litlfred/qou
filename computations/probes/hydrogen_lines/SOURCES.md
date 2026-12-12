@@ -28,3 +28,6 @@ All retrieved 2026-12-12 from NIST ASD v5.12; Kramida, A., Ralchenko, Yu., Reade
 
 ## Oxygen, all spectra, 0-20000 nm, retrieved 2026-12-12
 `NIST_ASD_O_all_spectra_0-20000nm.txt`: text extract of NIST ASD v5.12, O all spectra, 5884 lines (Kramida, Ralchenko, Reader, NIST ASD Team 2024, doi:10.18434/T4W30F). Includes the O VIII Lyman series 1s-np (n=2-6, 1.46-1.90 nm). 35 MB PDF stays in project files. Levels are theory. Supersedes the 2-20000 nm oxygen extract for O VIII use (that file lacks the Lyman lines).
+
+## Attribution of the Dirac residuals (from the Lamb shift thread, PR 13809)
+The C VI Dirac residual (196 cm^-1, constant in n) and the H 1S-2S residual (7.1e9 Hz) are reproduced by the Bethe leading-order alpha(Z alpha)^4 ln-term to 0.935 and 0.998 (probe `computations/probes/lamb_shift/`, PR 13809). They are the standard 1s radiative (Lamb) shift, not a QOU discrepancy. The Lamb term is outside the QOU model and is not derived here.
