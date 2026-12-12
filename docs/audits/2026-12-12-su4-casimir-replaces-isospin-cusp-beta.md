@@ -123,3 +123,22 @@ slightly raises the median binding error, 4.16 % off to 4.33 % on; it helps beta
 Prediction (loss sits in even-A parents, odd-A gain): FAILED. Medians improve in every class except odd-odd parents, which are flat (0.760 to 0.774, 1.086 to 1.089).
 The middle-band loss in the MEAN (20-59: 1.199 to 1.229, 60-149: 2.170 to 2.347) is therefore a tail effect (a few transitions get worse), not a shift of the typical transition;
 the medians improve. Isolating which transitions drive it is the next measurement; nothing is fitted to remove them.
+
+## Amendment 4: full-twist form, q-deformed curvature, and the |N-Z|/A sign pattern
+**Derivation (exact).** For the two-row isospin shape (A/2+T, A/2-T) the content sum is c = A^2/4 - A + T(T+1). The full-twist eigenvalue q^(2c) of
+`UqSU4CasimirOfFullTwist` is therefore q^(2T(T+1)) times a factor depending on A only: its logarithm is linear in T(T+1), i.e. **the full-twist Casimir has exactly the R3 shape**,
+and q enters only as the overall coefficient 2 ln q. A q-dependent curvature in T cannot come from the full twist. The candidate with one is the U_q(su2) Casimir [T]_q [T+1]_q (R5; q = q0 proton pin, 60 dps, scale k5 projected from the model's own chain, no data).
+
+**Signed median Q error (MeV, model minus AME) by x = |N-Z|/A** (baseline reproduces the beta-driver probe: +0.26 / -3.2 / -7.2 / -13.3):
+| column | x < 0.1 (15) | 0.1-0.2 (328) | 0.2-0.3 (619) | >= 0.3 (47) | binding median | beta median / mean | alpha Q median, A 157-198 |
+|---|---|---|---|---|---|---|---|
+| baseline | +0.259 | -3.235 | -7.207 | -13.344 | 4.331 % | 122.1 % / 381.5 % | 143.8 % |
+| R3 (T(T+1), the full-twist shape) | -3.058 | -3.906 | -5.919 | -10.497 | 3.004 % | 113.4 % / 361.8 % | 203.5 % |
+| R5 (q-Casimir [T][T+1]) | -3.488 | -7.730 | -11.749 | -10.056 | 4.850 % | 210.2 % / 841.7 % | 219.6 % |
+
+Predictions: (1) R5 brings the x >= 0.3 band closer to zero than R3 by 30 %: FAILED (-10.06 against -10.50, 4 %). (2) R5 binding within 10 % of R3: FAILED (4.85 % against 3.00 %).
+(3) R5 does not repair alpha Q at A 157-198: held (and R3 does not either; both are worse than baseline there).
+
+Reading: R3 flattens the sign pattern's growth (spread between the x 0.1-0.2 and >= 0.3 bands falls from 10.1 MeV to 6.6 MeV) but over-penalises the near-symmetric bands (x < 0.1 moves from +0.26 to -3.06),
+so a slope-shape change alone cannot remove an underestimate that grows with x; a convex q-curvature makes the middle bands much worse. Neither shape reproduces a sign-flipping repair; the remaining
+x-dependent shortfall is not the isospin Casimir shape. Scope (a); nothing wired; no Lean class added (the full-twist class already exists and yields the R3 shape).
