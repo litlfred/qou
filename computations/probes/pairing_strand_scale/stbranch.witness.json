@@ -1,0 +1,15 @@
+{
+ "B1_share": "1/2",
+ "B1_cell_rel": "0.33629",
+ "B2_share_deuteron": "0.5",
+ "B2_share_like": "0.5",
+ "B2_cell_rel": "0.33629",
+ "B3_w10": "0.186141642",
+ "B3_w01": "0.186141642",
+ "B3_w11": "0.5665604713",
+ "B3_w00": "0.06115624479",
+ "B3_cell_rel": "0.75291",
+ "B3_like_vs_y2_rel": "0.7527",
+ "symmetric_under_S_T": true,
+ "any_pass": false
+}

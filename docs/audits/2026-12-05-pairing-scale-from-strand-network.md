@@ -237,3 +237,19 @@ P54 (t = 1 spread < 25 %) failed; P55 (t = 1 median r in [0.67, 1.5]) failed; P5
 - Next on this route, if wanted: t = 3 and more through the Richardson–Gaudin equations, which are algebraic, so a certified polynomial root isolation would replace the dimension cap without a numeric solver.
 
 Scope (a). Nothing wired, no Lean class, no measured value in any proof.
+
+## Addendum 18 — (S,T) branching split, and the full negative table for the pair weight (prereg 18, scope (a))
+
+Prereg [PREREGISTRATION_STBRANCH.md](../../computations/probes/pairing_strand_scale/PREREGISTRATION_STBRANCH.md) before [stbranch_probe.py](../../computations/probes/pairing_strand_scale/stbranch_probe.py). Corpus verified on main: `NucleonSU4Characters.lean` (SU(4) to SU(2)_S x SU(2)_T branching), `UqSU4CasimirFromFullTwist.lean`.
+
+The two-nucleon s-wave state is the column [1^2], the 6, branching to (S,T) = (1,0) + (0,1). Deuteron = (1,0), like pair = (0,1).
+
+| trial | deuteron weight | like-pair weight | cell 2.953*w vs 2.2246 |
+|---|---|---|---|
+| B1 classical branching dims 3,3 | 1/2 | 1/2 | 33.6 % off |
+| B2 q-branching [3][1] vs [1][3] | 0.5 | 0.5 | 33.6 % off |
+| B3 product of per-doublet Hecke shares | 0.18614 | 0.18614 | 75.3 % off; like pair 75.3 % from y_(2) |
+
+All three are exactly symmetric under S<->T (prediction held): any S<->T-symmetric construction gives the deuteron and the like pair equal weight, so it cannot reproduce the deuteron cell (needs y_(2)-type weight) and the like-pair count (needs y_(2)) differently from the isospin-only or spin-only readings, and cannot separate the two states. Separation needs something that breaks S<->T (the Hecke strand being one doublet only, Coulomb, or a non-symmetric pair-exchange term; cf. `pairClass_even_in_t` and the linear t term needing a pair-exchange operator).
+
+Full negative table for the pair weight (prereg 13, 16, 17, 18): isospin-only deuteron 67 % (fail); spin-only like pair 208 % (fail); sl4 shares 16 %/49 % (fail); sl4 q-branching 2.2 % (fail); classical (S,T) branching 33.6 % (fail); q-branching 33.6 % (fail); product shares 75 % (fail). Only the sl2 identity y_(2) = [3]/[2]^2 (exact, either doublet) and the spin-reading deuteron cell (0.084 %) are positive, and they are not jointly consistent. No Lean class; nothing wired.
