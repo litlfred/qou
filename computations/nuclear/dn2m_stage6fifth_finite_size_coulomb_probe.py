@@ -53,7 +53,12 @@ st = nst.ShellTerm(m_p, q)
 _PC = {}
 
 
-def diffuse_coulomb(zq, rd, dr=0.01):
+DR = float(os.environ.get('S6_DR', '0.01'))
+XI = {'S1': 1.5, 'S2': 2.0}
+
+
+def diffuse_coulomb(zq, rd, dr=None):
+    dr = DR if dr is None else dr
     """Exact Poisson potential of rho ~ fold_shape(r, rd, RANGE), total charge zq; returns (r, V) on a grid."""
     key = (round(zq, 9), round(rd, 9), dr)
     if key in _PC:
@@ -70,7 +75,9 @@ def diffuse_coulomb(zq, rd, dr=0.01):
 
 
 def coul_term(coul, r):
-    zq, rc, kind = coul
+    zq, rc, kind = coul[:3]
+    if kind == "screened":
+        return np.where(r <= rc, zq * (3 - (r / rc) ** 2) / (2 * rc), zq / r) * np.exp(-r / (coul[3] * float(lam)))
     if kind == "ball":
         return np.where(r <= rc, zq * (3 - (r / rc) ** 2) / (2 * rc), zq / r)
     rg, vg, rmax = diffuse_coulomb(zq, rc)
@@ -88,8 +95,8 @@ def well_potential(a, r0, depth, coul, r):
 def phase_shifts(a, r0, depth, l, coul, energies, extra=0.0):
     """delta_l(E) by Numerov outward integration matched to Coulomb F_l, G_l (eta = 0 for neutrons)."""
     rr = float(r0) * a ** (1 / 3)
-    rc = (coul[1] + (14 * float(lam) if coul[2] == 'diffuse' else 0.0)) if coul is not None else 0.0
-    zq = coul[0] if coul is not None else 0.0
+    rc = (coul[1] + (14 * float(lam) if coul[2] == 'diffuse' else 12 * coul[3] * float(lam) if coul[2] == 'screened' else 0.0)) if coul is not None else 0.0
+    zq = coul[0] if (coul is not None and coul[2] != 'screened') else 0.0
     r_m = max(rr + 12 * float(lam), rc) + 2.0 + extra
     h = 1.0 / nst.NGRID_PER_FM
     r = h * np.arange(1, int(r_m / h) + 3)
@@ -185,11 +192,13 @@ def shell_projection(a, r0, depth, n_sh, hw, coul=None):
     return -slope / hw, ok, det
 
 
-CK = HERE / ("dn2m-stage6fifth.checkpoint.json" if os.environ.get("S6_IDX") is None else f"dn2m-stage6fifth.checkpoint.{os.environ['S6_IDX']}.json")
+CK = HERE / ("dn2m-stage6fifth.checkpoint.json" if os.environ.get("S6_IDX") is None else f"dn2m-stage6fifth.checkpoint.{os.environ['S6_IDX']}{('' if os.environ.get('S6_MODE','main')=='main' else '.S')}{('' if float(os.environ.get('S6_DR','0.01'))==0.01 else '.dr'+os.environ['S6_DR'])}.json")
 ck = json.loads(CK.read_text()) if CK.exists() else {}
 out = {"r0_fcc_fm": mp.nstr(r0_fcc, 12), "nuclides": {}}
 import os
 IDX = os.environ.get('S6_IDX')
+MODE = os.environ.get('S6_MODE', 'main')
+TAG = ('' if MODE == 'main' else '.S') + ('' if DR == 0.01 else f'.dr{DR}')
 for z, n in (TEST if IDX is None else [TEST[int(IDX)]]):
     a = z + n
     bpa = float((te.strong_contact_budget_mev(z, n) - ce.coulomb_energy_mev(z, a)) / a)
@@ -199,15 +208,21 @@ for z, n in (TEST if IDX is None else [TEST[int(IDX)]]):
     zq = float((z - 1) * ce.alpha_em_hbar_c_mev_fm())
     row = {"B_pre_over_A_MeV": bpa, "hw_MeV": hw, "R_C_fm": rc, "R_well_fm": rw}
     for sp, m in (("N", n), ("Z", z)):
+        if sp == 'N' and (MODE == 'S' or DR != 0.01):
+            continue
         nf = fermi_shell(m)
         ef_t = fermi_energy(r0_fcc, mp.mpf(m) / a)
         if sp == "N":
             variants = {"ref": (ef_t + bpa, None)}
         else:
             variants = {}
-            for vn, rd in (("F0", rc), ("F2", rw)):
+            if MODE == "S":
+                for vn in ("S1", "S2"):
+                    variants[vn] = (ef_t + bpa + 1.5 * zq / rc, (zq, rc, "screened", XI[vn]))
+            else:
+              for vn, rd in (("F0", rc), ("F2", rw)):
                 rg, vg, _ = diffuse_coulomb(zq, rd)
-                rg2, vg2, _ = diffuse_coulomb(zq, rd, 0.005)
+                rg2, vg2, _ = diffuse_coulomb(zq, rd, DR / 2)
                 v0, v02 = float(np.interp(0.0, rg, vg)), float(np.interp(0.0, rg2, vg2))
                 row[f"V0_{vn}"] = [v0, v02, abs(v0 - v02) / v0]
                 variants[vn] = (ef_t + bpa + v0, (zq, rd, "diffuse"))
@@ -221,4 +236,4 @@ for z, n in (TEST if IDX is None else [TEST[int(IDX)]]):
             row[f"{sp}_{vn}"] = r
             print(key, "D_F=", r["D_F"], {l: (v["kind"][0], None if v["E"] is None else round(v["E"], 3)) for l, v in r["levels"].items()}, flush=True)
     out["nuclides"][f"{z}_{n}"] = row
-(HERE / ("dn2m-stage6fifth-finite-size-coulomb.result.json" if IDX is None else f"dn2m-stage6fifth.part{IDX}.json")).write_text(json.dumps(out, indent=1, default=str))
+(HERE / ("dn2m-stage6fifth-finite-size-coulomb.result.json" if IDX is None else f"dn2m-stage6fifth.part{IDX}{TAG}.json")).write_text(json.dumps(out, indent=1, default=str))
