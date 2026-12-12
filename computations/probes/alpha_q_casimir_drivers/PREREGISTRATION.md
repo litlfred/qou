@@ -39,3 +39,6 @@ O1: the share of the total alpha-Q worsening carried by mixed transitions exceed
 O2: among the 15 largest individual worsenings, at least 10 are mixed.
 O3: |Spearman(X_parent, w)| above 0.3 over the transitions with X available.
 Verdict rule: overlap confirmed if O1 and O2 hold; no overlap if O1 and O3 both fail. If no per-nuclide X exists in their witness the test is not run and that is reported. If there is no overlap, the next-largest beta-table driver is picked by the same top-quartile-concentration method on the beta transitions (separate preregistration).
+
+### Amendment 2 result (2026-12-12): test NOT RUN
+The DeltaN=2 thread (session reply, PR 13734) has no per-nuclide mixing or deformation amplitude: stage 1 was run for a few reference cases and its arms refuted; stages 6'-6''''' give a phase-shift l^2 strength D_F for four nuclides only (120Sn, 170Yb, 208Pb, 238U), a spherical-well quantity, in computations/nuclear/dn2m-stage6fourth-proton-l2-decomposition.result.json. Four points cannot support O1-O3, so per the verdict rule the overlap question is OPEN, not answered: there is no existing witness to test the A 157-198 region against, and a mixing amplitude would be a new computation. Per the verdict rule the next-largest beta-table driver is picked (own preregistration, PREREGISTRATION in computations/probes/beta_error_drivers/).
