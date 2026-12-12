@@ -1,0 +1,10 @@
+Gamma_exp = 5.57 +- 0.25 eV
+radius_fm  Gamma_3D_eV  rel3D%   sig3D   Gamma_1D_eV  rel1D%  sig1D   (candidate)
+  2.34412     2.73588  -50.882  -11.34     2.35199 -57.774  -12.87  collapsed R8 = 2 r0
+  3.72106      5.3814   -3.386 -0.7544     4.50235 -19.168  -4.271  WS alpha-alpha 2^(5/3) r0
+  4.24145     6.78238   21.766    4.85     5.63219  1.1166  0.2488  K4 bond diameter 2 l_bond (= 2d)
+  4.71807     8.30573   49.115   10.94     6.85617  23.091   5.145  K4 bounding spheres
+cells within 1 sigma: [('WS alpha-alpha 2^(5/3) r0', '3D'), ('K4 bond diameter 2 l_bond (= 2d)', '1D')]
+3D: R(-1s)=3.69591  R(0)=3.79693  R(+1s)=3.89444 fm
+1D: R(-1s)=4.10667  R(0)=4.21509  R(+1s)=4.31967 fm
+3D monotone increasing on 2..6 fm: True

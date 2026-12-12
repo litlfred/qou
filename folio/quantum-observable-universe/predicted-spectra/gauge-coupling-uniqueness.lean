@@ -45,7 +45,7 @@ Setting. `E = End(A ⊗ A)` is an `R`-algebra, and `e₊, e₋ ∈ E` span `E` o
 `thm:em-spectral-completeness`, proved as `TwoStrand.coords` in that block's
 Lean (`QOU.Archimedean.EmSpectral`); it enters here as the hypothesis
 `span`. A scalar coupling is an `R`-linear map `φ : E → R`. The coupling
-**vanishes on `V₊`**: `φ e₊ = 0` (this is what `Hom_C(V₊, 𝟙) = 0` gives).
+**vanishes on `V₊`**: `φ e₊ = 0`, an explicit hypothesis.
 The reference coupling `ψ` also vanishes on `V₊`, and `ψ e₋ = tr_τ(e₋)` is a
 unit.
 
