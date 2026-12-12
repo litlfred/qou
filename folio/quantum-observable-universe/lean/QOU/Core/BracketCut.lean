@@ -105,7 +105,7 @@ def seriesCut (S T : ℕ → K) (hT : ∀ n, 0 ≤ T n)
 /-! ## The divided-power tail bracket -/
 
 /-- Every element lies in the unit ideal, so membership is decidable, with no `Classical`. -/
-instance decTop (K : Type*) [Field K] : DecidablePred (· ∈ (⊤ : Ideal K)) :=
+instance decTop (K : Type*) [Semiring K] : DecidablePred (· ∈ (⊤ : Ideal K)) :=
   fun _ => Decidable.isTrue Submodule.mem_top
 
 variable (K) in
