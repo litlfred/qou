@@ -119,3 +119,9 @@ Out-of-model arm (Dirac, Lamb) as before. No scorecard row.
 ## Addendum 8 (O VIII, range test, run after seeing the line list)
 Bohr, Z=8, 16O reduced mass (16u minus 8 electrons, mass defect ignored): n=2-6 and n=2-5 vacuum wavelengths compared with the listed O VIII fine-structure spread (6.40005-6.40643 nm and 6.77219-6.77894 nm). Levels are NIST theory. No Lyman-alpha, so no 1s Lamb test at Z=8.
 Result: Bohr gives 6.40757 nm (2-6) and 6.78049 nm (2-5). Both lie OUTSIDE the listed spread, by 1.8e-4 and 2.3e-4 relative above its upper edge (about 6e-4 and 8e-4 above the spread midpoint). The sign and size (about alpha^2 Z^2 scale at Z=8, 1e-3 order) are what unmodelled fine-structure and Lamb shifts give, but the Dirac arm was not run on this file, so that attribution is a scale guess only.
+
+## Addendum 9 (C VI Lyman series n=2-6, written after seeing the levels, run after; diagnostic)
+Degeneracy centroids of np1/2, np3/2 levels (theory) vs the model, Z=6, 12C reduced mass.
+Bohr minus theory: -1422.9, -1582.1, -1642.3, -1667.7, -1680.0 cm^-1 (n=2..6; -4.8e-4 to -4.4e-4).
+Dirac (reduced mass) minus theory: +195.87, +195.98, +196.02, +196.04, +196.04 cm^-1 (5-7e-5).
+The Dirac residual is constant in n to 0.2 cm^-1. A Lamb shift that sits on the 1s level alone would act exactly this way (upper levels' shifts are far smaller), so the whole Dirac residual is consistent with the 1s QED shift. This is an attribution by n-independence, not a QED calculation, and the NIST levels are theory.

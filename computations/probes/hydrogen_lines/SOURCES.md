@@ -22,3 +22,6 @@ All retrieved 2026-12-12 from NIST ASD v5.12; Kramida, A., Ralchenko, Yu., Reade
 
 ## Oxygen (file uploaded as "Ca", header says "O (all spectra)"), retrieved 2026-12-12
 `NIST_ASD_O_lines_2-20000nm.txt`: text extract of NIST ASD v5.12, O all spectra, 5870 lines, 2-20000 nm (Kramida, Ralchenko, Reader, NIST ASD Team 2024, doi:10.18434/T4W30F). It is oxygen, not calcium. The 41 MB PDF stays in project files. O VIII (hydrogen-like) is present but only lines from 6.4 nm; Lyman-alpha (about 1.9 nm) is below the 2 nm range limit. Calcium is not in the file.
+
+## Carbon, all spectra, 0-20000 nm, retrieved 2026-12-12
+`NIST_ASD_C_all_spectra_0-20000nm.txt`: NIST ASD v5.12, C I-C VI, 5109 lines (Kramida, Ralchenko, Reader, NIST ASD Team 2024, doi:10.18434/T4W30F). Includes the full C VI Lyman series (1s-np, n=2-6, 2.60-3.37 nm). Levels are theory (Yerokhin and Shabaev 2015).
