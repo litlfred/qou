@@ -437,3 +437,49 @@ carry content and the generators' labelling does not. Scope (a). Not shown, and 
 claim: that the corpus Frobenius-positivity rows are a canonical family independent of the GS
 basis. A non-permutation unimodular change of basis does not preserve nonnegativity of
 coordinates, so no invariance under it is claimed.
+
+### 15.5 Frobenius-positivity rows are order-independent (n = 3, 4) — result (2026-12-12)
+
+Probe `computations/probes/hecke_gs_orders/frows.py` (PREREG addendum 4 written first; exact in ℚ at
+q = 2, Markov parameter z = q³/(q²+1), convention D; trace checked: `tr(ab) = tr(ba)` on all 576 pairs
+at n = 4, `tr(σ₁) = z`, `tr(σ₁σ₂) = z²`). For every ranking of the generators (2 at n = 3, 6 at n = 4)
+the GS normal forms (actual NF: a word is kept iff its image is independent of the images of smaller
+words) are 6 resp. 24 words, **every image is a single `T_w`** (0 non-reduced), the NF depths are the
+Coxeter lengths (`0,1,1,2,2,3` and `0,1,1,1,2,2,2,2,2,3×6,4×5,5×3,6`), and the sorted Gram matrices
+`G_ij = tr_M(b_i b_j)` are **identical across all orders** (equal up to simultaneous row/column
+permutation).
+
+Reading (scope (a): q = 2 only, n ≤ 4, deglex orders from generator rankings only, no other monomial
+orders): the corpus ILP rows are not an artefact of the GS order, and the NF-depth filtration is the
+Coxeter-length filtration for every such order. What does vary with the order is the set of leading
+monomials (earlier probe: 7 vs 8 at n = 4), not the normal-form basis. This weakens the "chosen
+filtration" reading of the confinement level: the length filtration is canonical given the crossing
+generators. It does **not** show it is basis-free in the braided-category sense (it uses the generating
+crossings), nor that it equals any cell filtration.
+
+### 15.6 Tor for n = 5 (nilCoxeter N₅) — result
+
+PREREG addendum 5 predicted Tor₁ = 4 and Tor₂ = 10 (internal degree ≤ 4). Measured (`tor.py`, mod 32003):
+`Tor_{1,1} = 4`, `Tor_{2,2} = 7` (4 squares + 3 commutations), `Tor_{2,3} = 3` (braid relations):
+total 10 as predicted. Consistent with the Coxeter presentation being minimal at n = 5. Higher Tor and
+Anick counts at n = 5 not run.
+
+### 15.7 Free parameters of the associator per degree (from the held source, marked)
+
+Source: Brown, *Motivic periods and P¹∖{0,1,∞}* (`library/motivicperiodsandp1minus3pointsv3`, §5):
+the elements `σ_{2n+1} = ad(x₀)^{2n}(x₁) + (higher depth)` freely generate a graded Lie subalgebra
+`g ⊂ Lie(₀Π₁)(ℚ)` (Thm 1.2), e.g. `σ₃ = [x₀,[x₀,x₁]] + [x₁,[x₁,x₀]]`; rational associators form a
+torsor under the corresponding group. Degree counted in the letters `x₀, x₁`. Dimensions of `g` per
+degree (computed here as the free Lie algebra on generators of degrees 3, 5, 7, …, from
+`1/(1 − Σ t^{2k+1}) = ∏ (1 − tⁿ)^{−gₙ}`):
+
+| degree | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| free parameters `dim gₙ` | 0 (scale μ only) | 1 (σ₃) | 0 | 1 (σ₅) | 0 | 1 (σ₇) | 1 ([σ₃,σ₅]) | 1 (σ₉) | 1 ([σ₃,σ₇]) | 2 | 2 |
+
+So at order 2 the associator has no free parameter beyond the scale; at order 3 exactly one (σ₃);
+order 4 none. **Correction:** an earlier note in this audit/chat said the first free associator
+parameter is σ₃ "at degree 4"; by the table it is degree 3 in the `x₀, x₁` word length (the shift I
+quoted came from counting the modification of `Φ` one order up). The freeness of the σ's is a theorem
+of Brown (resting on Deligne/Goncharov); relations of Ihara–Takao type appear only in the depth-graded
+object. Whether our braided `QU` realises these parameters is not shown.

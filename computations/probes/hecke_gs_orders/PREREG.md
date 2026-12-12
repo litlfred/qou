@@ -31,3 +31,27 @@ representation of H_n (basis T_w, T_s T_w = T_{sw} if length goes up, else h T_w
 Prediction: none. Criterion for "agrees with a GS order": the series (a_k)_k equals the Coxeter-length
 Hilbert series (1,2,2,1 for n=3; 1,3,5,6,5,3,1 for n=4) of `RESULTS.md`. Any other outcome is reported as
 disagreement. Scope (a); degree cap K = 6 for n = 3, 5 for n = 4; rank mod p only.
+
+## Addendum 4 (2026-12-12, before `frows.py` is run): are the Frobenius-positivity rows order-independent?
+
+Question (coordinator item 3, PR 13853). The corpus ILP rows are the Gram `G_ij = tr_M(b_i b_j)` on the
+GS normal-form words `b_i`. Recompute `G` under every deglex order given by a ranking of the generators
+(n=3: 2 rankings; n=4: 6 rankings), at q=2 exactly (`h = q - 1/q`, Markov parameter `z = q^3/(q^2+1)`,
+convention D, `tr(a s b) = z tr(ab)`, `tr(1)=1`).
+
+NF words are taken as the actual GS normal forms: scan words in deglex order and keep a word iff its
+image in `H_n(2)` is linearly independent of the images of the kept (smaller) words.
+
+Prediction (stated before running): every kept word is a reduced word, so its image is `T_w` for one `w`
+per element of `S_n`; hence the NF image set `{T_w}` and the Gram matrix `G` are the same for every order up
+to a simultaneous permutation of rows and columns, and the NF depth of `T_w` is the Coxeter length
+`l(w)`, independent of the order.
+
+Falsifier: any order whose kept set includes a non-reduced word, or whose sorted Gram differs.
+Scope (a): `q=2`, one value; n=3,4 only. Nothing wired.
+
+## Addendum 5 (before the n=5 Tor run)
+Prediction: N_5 (nilCoxeter, S_5 Coxeter presentation) has Tor_1 = 4 (generators, degree 1) and Tor_2 = 10
+(4 squares s_i^2=0 in degree 2, 3 braid relations in degree 3, 3 commutations in degree 2), by the
+Coxeter presentation being minimal. Run: internal degree <= 4, i <= 2 (Tor_2 braid relations are degree 3).
+Falsifier: any other value. Scope (a).

@@ -34,3 +34,7 @@ terminate with length, and it has the wrong shape for a length filtration. Negat
 (scope (a): the I-adic image, as measured here, is not the NF-length filtration of any GS order).
 Caveats: left-multiplication regular representation only; a_k counts length-k products, not the full
 ħ-valuation filtration of the image algebra; rank mod p; K ≤ 6 (n = 3), 5 (n = 4).
+
+## Addendum 4 result (frows.py): Frobenius-positivity rows are order-independent, n=3,4
+All rankings of the generators: NF kept = n! words, every image a single T_w, depths = Coxeter lengths, sorted Gram identical. See audit 15.5. Caveats: q=2 only; deglex-by-ranking only; n<=4.
+## Addendum 5 result (tor.py 5 2 4): Tor_{1,1}=4, Tor_{2,2}=7, Tor_{2,3}=3 (total Tor_2=10), as predicted.
