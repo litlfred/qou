@@ -1,0 +1,23 @@
+strand counts {'quark/antiquark/neutrino (unknot strand)': 1, 'W (sigma0^4)': 2, 'electron/positron (B3 word)': 3, 'photon (H3 element)': 3, 'proton/neutron (Borromean B3)': 3}
+quark/antiquark/neutrino (unknot strand) x quark/antiquark/neutrino (unknot strand): (m,k)=(1,1) channel exponents of q: [-2, 2] -> handed (both signs)
+quark/antiquark/neutrino (unknot strand) x W (sigma0^4): (m,k)=(1,2) channel exponents of q: [-4, -2, 2, 4] -> handed (both signs)
+quark/antiquark/neutrino (unknot strand) x electron/positron (B3 word): (m,k)=(1,3) channel exponents of q: [-6, -4, -2, 0, 2, 4, 6] -> handed (both signs)
+quark/antiquark/neutrino (unknot strand) x photon (H3 element): (m,k)=(1,3) channel exponents of q: [-6, -4, -2, 0, 2, 4, 6] -> handed (both signs)
+quark/antiquark/neutrino (unknot strand) x proton/neutron (Borromean B3): (m,k)=(1,3) channel exponents of q: [-6, -4, -2, 0, 2, 4, 6] -> handed (both signs)
+W (sigma0^4) x W (sigma0^4): (m,k)=(2,2) channel exponents of q: [-8, -4, 0, 4, 8] -> handed (both signs)
+W (sigma0^4) x electron/positron (B3 word): (m,k)=(2,3) channel exponents of q: [-12, -8, -6, -4, -2, 2, 4, 6, 8, 12] -> handed (both signs)
+W (sigma0^4) x photon (H3 element): (m,k)=(2,3) channel exponents of q: [-12, -8, -6, -4, -2, 2, 4, 6, 8, 12] -> handed (both signs)
+W (sigma0^4) x proton/neutron (Borromean B3): (m,k)=(2,3) channel exponents of q: [-12, -8, -6, -4, -2, 2, 4, 6, 8, 12] -> handed (both signs)
+electron/positron (B3 word) x electron/positron (B3 word): (m,k)=(3,3) channel exponents of q: [-18, -12, -10, -6, -4, -2, 0, 2, 4, 6, 10, 12, 18] -> handed (both signs)
+electron/positron (B3 word) x photon (H3 element): (m,k)=(3,3) channel exponents of q: [-18, -12, -10, -6, -4, -2, 0, 2, 4, 6, 10, 12, 18] -> handed (both signs)
+electron/positron (B3 word) x proton/neutron (Borromean B3): (m,k)=(3,3) channel exponents of q: [-18, -12, -10, -6, -4, -2, 0, 2, 4, 6, 10, 12, 18] -> handed (both signs)
+photon (H3 element) x photon (H3 element): (m,k)=(3,3) channel exponents of q: [-18, -12, -10, -6, -4, -2, 0, 2, 4, 6, 10, 12, 18] -> handed (both signs)
+photon (H3 element) x proton/neutron (Borromean B3): (m,k)=(3,3) channel exponents of q: [-18, -12, -10, -6, -4, -2, 0, 2, 4, 6, 10, 12, 18] -> handed (both signs)
+proton/neutron (Borromean B3) x proton/neutron (Borromean B3): (m,k)=(3,3) channel exponents of q: [-18, -12, -10, -6, -4, -2, 0, 2, 4, 6, 10, 12, 18] -> handed (both signs)
+
+channel detail (1,1): [((1,), (1,), (2,), 1, 2), ((1,), (1,), (1, 1), 1, -2)]
+(1,2): [((1,), (2,), (3,), 1, 4), ((1,), (2,), (2, 1), 1, -2), ((1,), (1, 1), (2, 1), 1, 2), ((1,), (1, 1), (1, 1, 1), 1, -4)]
+sigma^2 on uu,ud,du,dd: Matrix([[q**2, 0, 0, 0], [0, 1, q - 1/q, 0], [0, q - 1/q, q**2 - 1 + q**(-2), 0], [0, 0, 0, q**2]])
+diag <ud|s^2|ud> = 1   <ud|s^2|du> = q - 1/q
+Hecke check Matrix([[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]])
+at q0: q^2 1.2320524541636986 h 0.2090602987931377
