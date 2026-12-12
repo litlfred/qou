@@ -11,3 +11,12 @@ Reported: tail share, tail Q_exp distribution, rms dDB tail vs rest, the 15 wors
 
 ## Result (run 2026-12-12)
 P1 confirmed: top 50 (5 %) carry 54.7 % of the sum. P2 confirmed: 41 of 50 have Q_exp below 0.5 MeV (median 0.265 vs 4.55 MeV for the rest); rms dDB tail 5.49 vs 7.34 MeV rest, so the tail is a small-denominator effect, not larger binding error. P3 partly: mean A 20-59 1.20 -> 0.87, A 60-149 2.17 -> 1.38 with Q_exp<0.5 MeV excluded; the 15 transitions with Q_exp<0.1 MeV have mean 101. Heavy emitters (A 184-250) and ~100 Pd/Ru/Ag lead the worst-15. Sensitivity mean over Q_exp>=0.5 MeV (934 transitions): 177.7 %. Not a score, nothing removed or wired.
+
+# Part 2 (preregistered 2026-12-12, before running): does the isospin slope alone explain the Q<0.1 MeV heavy emitters?
+Tail set T = transitions with Q_exp < 0.1 MeV (15) plus A 100-107 with Q_exp < 0.5 MeV. Diagnostic regression only (comparison, never wired): dDB = c * d[(N-Z)^2/A] on the complement of T (leave-tail-out), then predict T.
+- P4: the leave-tail-out asymmetry slope explains more than 50 % of the variance of dDB on T (R^2_out > 0.5).
+- P5: the residual of T is not larger than the residual of the complement (rms ratio < 1.3), i.e. T are not special beyond the slope.
+Falsified if R^2_out <= 0.5 or rms ratio >= 1.3. No coefficient is used in any prediction.
+
+## Part 2 result (run 2026-12-12)
+P4 FALSIFIED (scope a): leave-tail-out slope c = 7.71 MeV gives R^2_out = -0.47 on the 16 tail transitions; it over-predicts the mean dDB (-5.54 vs actual -3.25 MeV). P5 confirmed: residual rms 4.05 (tail) vs 3.60 (rest), ratio 1.13, so the tail is not special beyond the slope; the slope as a single linear term simply does not carry these nuclei (they sit at the heavy/near-closure ends where the cusp is weakest). Diagnostic only; the coefficient is not used anywhere.
