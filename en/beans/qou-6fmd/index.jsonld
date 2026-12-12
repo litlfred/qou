@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-6fmd",
+  "dcterms:title": "Vacuum ring contains a unit square root of q (conj:vacuum-ring-sqrt-q)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-12-12T13:51:15Z",
+  "dcterms:modified": "2026-12-12T13:51:15Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-6fmd--vacuum-ring-contains-a-unit-square-root-of-q-conjv.md"
+  },
+  "dcterms:description": "Tracks the conjecture block quantum-universes/vacuum-ring-sqrt-q (Lean class VacuumRingSqrtQ, no instance). Proves, refutes or supersedes: a derivation of u with u*u = q from the categorical axioms of End(unit), or a counterexample category. Needed by ChainSymbolPremise in KinematicInertiaEquivalence.lean (PR 13827, issue 13826). Owner 2026-12-12: inertia equivalence recorded as a negative at U-1, offset exactly u."
+}

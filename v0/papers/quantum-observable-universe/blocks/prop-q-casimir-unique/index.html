@@ -22,7 +22,7 @@
   ],
   "label": "prop:q-casimir-unique",
   "kind": "proposition",
-  "title": "Uniqueness of the $q$-Casimir element up to scalar",
+  "title": "Uniqueness of the $q$-Casimir element among Casimir-type elements",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-q-casimir-exists"
   ],
@@ -34,7 +34,7 @@
     "casimir",
     "central-element"
   ],
-  "leanRef": "qou:QOU.QCasimir.not_unique_up_to_scalar_unconstrained",
+  "leanRef": "qou:QOU.QCasimirUnique.eq_paperCasimir_of_hwValue",
   "text": "q-casimir-unique.md",
   "leanSource": "q-casimir-unique.lean",
   "provenance": "authored"
@@ -71,8 +71,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-q-casimir-unique</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:q-casimir-unique">en/quantum-observable-universe/#prop:q-casimir-unique</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition</span> <strong>Uniqueness of the <code class="language-math math-inline">q</code>-Casimir element up to scalar.</strong> The <code class="language-math math-inline">q</code>-Casimir element <code class="language-math math-inline">C_q</code> is the unique central element of <code class="language-math math-inline">\mathcal{U}_q(\mathfrak{su}(2))</code> of the form <code class="language-math math-inline">FE + \phi(K, K^{-1})</code> whose eigenvalue on the spin-<code class="language-math math-inline">j</code> irrep is <code class="language-math math-inline">[j]_q [j+1]_q</code>. Any two such central elements differ by a scalar multiple of the identity.</p>
-<p>This uniqueness result regarding the Joseph--Letzter centre is standard.</p>
+<p><span class="fa-block-kind">Proposition</span> <strong>Uniqueness of the <code class="language-math math-inline">q</code>-Casimir element among Casimir-type elements.</strong> Let <code class="language-math math-inline">k</code> be a field and let <code class="language-math math-inline">q \in k</code> be nonzero and not a root of unity. Call an element of <code class="language-math math-inline">\mathcal{U}_q(\mathfrak{su}(2))</code> of the form <code class="language-math math-inline">FE + \phi(K, K^{-1})</code>, with <code class="language-math math-inline">\phi</code> a Laurent polynomial over <code class="language-math math-inline">k</code>, a <em>Casimir-type element</em>. On the highest-weight vector <code class="language-math math-inline">v</code> of the simple module <code class="language-math math-inline">V_j</code> (<code class="language-math math-inline">Ev = 0</code>, <code class="language-math math-inline">Kv = q^{2j} v</code>) it acts by the scalar <code class="language-math math-inline">\phi(q^{2j}, q^{-2j})</code>. Then the <code class="language-math math-inline">q</code>-Casimir element <code class="language-math math-inline">C_q</code> of <a href="../../../../../en/quantum-observable-universe/#prop:q-casimir-exists">existence of the <code class="language-math math-inline">q</code>-Casimir</a> is the only Casimir-type element that acts on the highest-weight vector of every <code class="language-math math-inline">V_j</code> by <code class="language-math math-inline">[j]_q [j+1]_q</code>. More generally, two Casimir-type elements with the same highest-weight values on every <code class="language-math math-inline">V_j</code> are equal, and so are their Laurent polynomials.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -82,11 +81,11 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>prop:q-casimir-unique</dd>
 <dt>kind</dt><dd>proposition</dd>
-<dt>title</dt><dd>Uniqueness of the $q$-Casimir element up to scalar</dd>
+<dt>title</dt><dd>Uniqueness of the $q$-Casimir element among Casimir-type elements</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-q-casimir-exists</dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-q-casimir-unique</dd>
 <dt>tags</dt><dd><ul><li>uniqueness</li><li>casimir</li><li>central-element</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.QCasimir.not_unique_up_to_scalar_unconstrained</dd>
+<dt>leanRef</dt><dd>qou:QOU.QCasimirUnique.eq_paperCasimir_of_hwValue</dd>
 <dt>text</dt><dd>q-casimir-unique.md</dd>
 <dt>leanSource</dt><dd>q-casimir-unique.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

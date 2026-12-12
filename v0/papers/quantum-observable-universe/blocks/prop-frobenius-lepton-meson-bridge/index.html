@@ -39,7 +39,7 @@
     "entanglement",
     "hoefsmit"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.standard_restricts_to_both_leptons",
+  "leanRef": "qou:QOU.BraidsAndKnots.frobenius_lepton_meson_bridge",
   "text": "frobenius-lepton-meson-bridge.md",
   "leanSource": "frobenius-lepton-meson-bridge.lean",
   "provenance": "authored"
@@ -76,7 +76,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-frobenius-lepton-meson-bridge</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:frobenius-lepton-meson-bridge">en/quantum-observable-universe/#prop:frobenius-lepton-meson-bridge</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition</span> <strong>Frobenius restriction: <code class="language-math math-inline">V_{(2,1)} \!\downarrow_{H_2} = V_{(2)} \oplus V_{(1,1)}</code>.</strong> The standard representation <code class="language-math math-inline">V_{(2,1)}</code> of <code class="language-math math-inline">H_3(q)</code> restricts to <code class="language-math math-inline">H_2(q)</code> as the direct sum of its two one-dimensional irreducible representations:</p>
+<p><span class="fa-block-kind">Proposition</span> <strong>Frobenius restriction: <code class="language-math math-inline">V_{(2,1)} \!\downarrow_{H_2} = V_{(2)} \oplus V_{(1,1)}</code>.</strong> Let the ground ring be an integral domain in which <code class="language-math math-inline">[2]_q = q + q^{-1} \neq 0</code>. The standard representation <code class="language-math math-inline">V_{(2,1)}</code> of <code class="language-math math-inline">H_3(q)</code> restricts to <code class="language-math math-inline">H_2(q)</code> as the direct sum of its two one-dimensional irreducible representations:</p>
 <pre><code class="language-math math-display">  V_{(2,1)} \big\downarrow_{H_2}
   = V_{(2)} \oplus V_{(1,1)}.</code></pre>
 <p>At <code class="language-math math-inline">H_2</code>, the irreps <code class="language-math math-inline">V_{(2)}</code> and <code class="language-math math-inline">V_{(1,1)}</code> are separate. At <code class="language-math math-inline">H_3</code>, they are coupled inside the <code class="language-math math-inline">2 \times 2</code> Hoefsmit block of <code class="language-math math-inline">V_{(2,1)}</code>. The off-diagonal element</p>
@@ -85,10 +85,10 @@ addEventListener("DOMContentLoaded", () => {
   a_\rho = \frac{h}{1 - q^{-2\rho}},</code></pre>
 <p>couples the two channels; they decouple exactly when <code class="language-math math-inline">b = 0</code>.</p>
 <p>By Frobenius reciprocity:</p>
-<pre><code class="language-math math-display">  \langle \mathrm{Res}(V_{(2,1)}), V_{(2)} \rangle_{H_2}
-  = \langle V_{(2,1)}, \mathrm{Ind}(V_{(2)}) \rangle_{H_3}
-  = 1.</code></pre>
-<p>Each one-dimensional irreducible representation of <code class="language-math math-inline">H_2(q)</code> appears exactly once in the restriction.</p>
+<pre><code class="language-math math-display">  \dim \mathrm{Hom}_{H_2}\bigl(\mathrm{Res}(V_{(2,1)}), V_{(2)}\bigr)
+  = \dim \mathrm{Hom}_{H_3}\bigl(V_{(2,1)}, \mathrm{Coind}(V_{(2)})\bigr)
+  = 1,</code></pre>
+<p>and likewise for <code class="language-math math-inline">V_{(1,1)}</code>. Each one-dimensional irreducible representation of <code class="language-math math-inline">H_2(q)</code> appears exactly once in the restriction.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -102,7 +102,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-c-equals-bar-iff-all-1dim</dd>
 <dt>cites</dt><dd><ul><li>references/wenzl1988c</li><li>references/jones1987</li></ul></dd>
 <dt>tags</dt><dd><ul><li>frobenius-reciprocity</li><li>branching</li><li>lepton</li><li>meson</li><li>standard-representation</li><li>entanglement</li><li>hoefsmit</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.BraidsAndKnots.standard_restricts_to_both_leptons</dd>
+<dt>leanRef</dt><dd>qou:QOU.BraidsAndKnots.frobenius_lepton_meson_bridge</dd>
 <dt>text</dt><dd>frobenius-lepton-meson-bridge.md</dd>
 <dt>leanSource</dt><dd>frobenius-lepton-meson-bridge.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

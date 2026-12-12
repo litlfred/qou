@@ -25,7 +25,7 @@
   "title": "Variational equations of the categorical action",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-categorical-action",
-    "papers/quantum-observable-universe/blocks/prop-palatini-trace-reversal"
+    "papers/quantum-observable-universe/blocks/prop-positive-definite-dagger"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-variational-equations"
@@ -72,23 +72,19 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-variational-equations</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:variational-equations">en/quantum-observable-universe/#prop:variational-equations</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition I.2.127</span> <strong>Variational equations of the categorical action.</strong> Let <code class="language-math math-inline">\mathfrak{S}_q</code> be the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-action">categorical action</a>. The three variational equations are:</p>
+<p><span class="fa-block-kind">Proposition I.2.127</span> <strong>Variational equations of the categorical action.</strong> Let <code class="language-math math-inline">\mathfrak{S}_q</code> be the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-action">categorical action</a>, and assume that the pairing <code class="language-math math-inline">(x, y) \mapsto \int_A (x^* \cdot y)</code> is non-degenerate and that, through the <a href="../../../../../en/quantum-observable-universe/#prop:positive-definite-dagger">positive definite dagger</a>, the variations <code class="language-math math-inline">(\delta\psi)^*</code> range over all covectors. Two of the variational equations of <code class="language-math math-inline">\mathfrak{S}_q</code> are then the following.</p>
 <ol>
 <li>
-<p><strong>Vary <code class="language-math math-inline">\int_A</code> (gravity reading, named choice N28)</strong>: <code class="language-math math-inline">\delta\mathfrak{S}_q / \delta\!\int_A = 0</code> is postulated to yield the <em>categorical Einstein equation</em> (treated here as an independent hypothesis rather than derived by an explicit variation):</p>
-<pre><code class="language-math math-display">  R_{\int} - \tfrac{1}{2}\mathrm{tr}(R_{\int})\mathrm{id}_A =  T_q[\nabla, \psi],</code></pre>
-<p>where <code class="language-math math-inline">T_q</code> is the stress-energy endomorphism constructed from the gauge and matter terms. The equation remains a hypothesis; its trace coefficient <code class="language-math math-inline">-\tfrac12</code> is derived, given that the gravity term is the Palatini four-form, in <a href="../../../../../en/quantum-observable-universe/#prop:palatini-trace-reversal">the trace-reversal contraction</a>. That follows from named choice N28, which identifies the categorical gravity term <code class="language-math math-inline">\mathrm{tr}(q \cdot R_{\int})</code> with that four-form; then the left-hand side is the variation of the gravity term in the frame rather than in <code class="language-math math-inline">\int_A</code>; the source <code class="language-math math-inline">T_q</code> is not yet defined as a variation of the gauge and matter terms.</p>
-</li>
-<li>
-<p><strong>Vary <code class="language-math math-inline">\nabla</code> (gauge reading)</strong>: assume that <code class="language-math math-inline">\int_A \circ \mathrm{tr}_A</code> vanishes on covariantly exact forms (the Stokes property). Then <code class="language-math math-inline">\delta\mathfrak{S}_q / \delta\nabla = 0</code> yields the <em>categorical Yang--Mills equation</em>:</p>
-<pre><code class="language-math math-display">  d_\nabla \star_q F_\nabla =  \star_q J_\psi,</code></pre>
-<p>an equation between <code class="language-math math-inline">\mathrm{End}(A)</code>-valued <code class="language-math math-inline">(n-1)</code>-forms (it needs a term quadratic in <code class="language-math math-inline">F_\nabla</code>; the <a href="../../../../../en/quantum-observable-universe/#prop:qou-canonical-action">canonical action</a> carries none at order two, and the first such term is in <code class="language-math math-inline">\mathrm{tr}(\mathcal{D}_\nabla^{4})</code>, so this equation is for the action extended by that term), where <code class="language-math math-inline">d_\nabla</code> is the covariant exterior derivative and the matter current <code class="language-math math-inline">J_\psi \in \Omega^1(A)</code> is defined by <code class="language-math math-inline">\delta_\nabla \int_A(\psi^* \cdot D_\nabla\psi) = \int_A \mathrm{tr}_A(\delta\nabla \wedge \star_q J_\psi)</code>. In the abelian case it is <code class="language-math math-inline">d \star F = \star J</code>, the Ampère--Maxwell law.</p>
-</li>
-<li>
-<p><strong>Vary <code class="language-math math-inline">\psi</code> (matter reading)</strong>: <code class="language-math math-inline">\delta\mathfrak{S}_q / \delta\psi = 0</code> yields the <em><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-transport">categorical transport equation</a></em>:</p>
+<p><strong>Vary <code class="language-math math-inline">\psi</code> (matter reading).</strong> Varying <code class="language-math math-inline">\psi</code> and <code class="language-math math-inline">\psi^*</code> independently, <code class="language-math math-inline">\delta\mathfrak{S}_q / \delta\psi^* = 0</code> in every direction yields the <em><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-transport">categorical transport equation</a></em>:</p>
 <pre><code class="language-math math-display">  D_\nabla\psi =  0.</code></pre>
 </li>
+<li>
+<p><strong>Vary <code class="language-math math-inline">\nabla</code>, abelian finite case (gauge reading).</strong> On a finite cochain complex with coboundary <code class="language-math math-inline">d_1</code> from <code class="language-math math-inline">1</code>-cochains to <code class="language-math math-inline">2</code>-cochains and the standard pairing, twice the abelian gauge action is <code class="language-math math-inline">S(A) = \lVert d_1 A \rVert^2 - 2\langle A, J\rangle</code> for a potential <code class="language-math math-inline">A</code> and current <code class="language-math math-inline">J</code>. Its change under <code class="language-math math-inline">A \mapsto A + t\,a</code> is</p>
+<pre><code class="language-math math-display">  S(A + t\,a) = S(A) + 2t\,\bigl\langle d_1^{\mathsf T} d_1 A - J,\, a\bigr\rangle + t^{2} \lVert d_1 a \rVert^{2},</code></pre>
+<p>so the first variation vanishes in every direction exactly when <code class="language-math math-inline">d_1^{\mathsf T} d_1 A = J</code>, the discrete Ampère law (<code class="language-math math-inline">d \star F = \star J</code> at <code class="language-math math-inline">q = 1</code>).</p>
+</li>
 </ol>
+<p>The Einstein equation from varying <code class="language-math math-inline">\int_A</code> and the Yang–Mills equation from varying <code class="language-math math-inline">\nabla</code> in the general categorical setting are <a href="../../../../../en/quantum-observable-universe/#conj:variational-einstein-yang-mills">a conjecture</a>.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -99,7 +95,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>prop:variational-equations</dd>
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>Variational equations of the categorical action</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-categorical-action</li><li>papers/quantum-observable-universe/blocks/prop-palatini-trace-reversal</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-categorical-action</li><li>papers/quantum-observable-universe/blocks/prop-positive-definite-dagger</li></ul></dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-variational-equations</dd>
 <dt>tags</dt><dd><ul><li>variational</li><li>yang-mills</li><li>einstein</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.VariationalEquations.variational_equations</dd>

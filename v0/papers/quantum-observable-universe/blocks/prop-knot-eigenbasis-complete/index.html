@@ -29,13 +29,18 @@
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-knot-eigenbasis-complete"
   ],
+  "cites": [
+    "references/jimbo1986",
+    "references/wenzl1988",
+    "references/geckpfeiffer2000"
+  ],
   "tags": [
     "braid-group",
     "hecke-algebra",
     "knot-invariant",
     "schur-weyl"
   ],
-  "leanRef": "qou:QOU.Braiding.knot_eigenbasis_complete",
+  "leanRef": "qou:QOU.Braiding.two_strand_decomposition",
   "text": "knot-eigenbasis-complete.md",
   "leanSource": "knot-eigenbasis-complete.lean",
   "provenance": "authored"
@@ -73,22 +78,13 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:knot-eigenbasis-complete">en/quantum-observable-universe/#prop:knot-eigenbasis-complete</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Proposition</span> <strong>Complete decomposition of the tensor tower.</strong> Let <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> be a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-observable-universe">quantum observable universe</a> with <code class="language-math math-inline">\mathbf{C} = \mathrm{Rep}(\mathrm{SU}_q(2))</code> and <code class="language-math math-inline">V</code> the fundamental representation. Assume <code class="language-math math-inline">q</code> is not a root of unity.</p>
-<ol>
-<li>
 <p><strong>Semisimplicity.</strong> The Iwahori--Hecke algebra <code class="language-math math-inline">H_n(R, q)</code> is semisimple. It acts on <code class="language-math math-inline">V^{\otimes n}</code> through its Temperley--Lieb quotient, <code class="language-math math-inline">H_n(R, q) \twoheadrightarrow \mathrm{TL}_n(q) \cong \mathrm{End}_{\mathrm{SU}_q(2)}(V^{\otimes n})</code>, and <code class="language-math math-inline">V^{\otimes n}</code> decomposes completely into irreducible <code class="language-math math-inline">H_n(R, q)</code>-modules:</p>
 <pre><code class="language-math math-display">  V^{\otimes n}
    \cong 
   \bigoplus_{\lambda \vdash n}
   V_\lambda \otimes S_\lambda.</code></pre>
 <p>Here, <code class="language-math math-inline">\lambda</code> ranges over partitions of <code class="language-math math-inline">n</code> with at most two parts. <code class="language-math math-inline">V_\lambda</code> is the irreducible <code class="language-math math-inline">\mathrm{SU}_q(2)</code>-module of spin <code class="language-math math-inline">j = (\lambda_1 - \lambda_2)/2</code>, and <code class="language-math math-inline">S_\lambda</code> is the irreducible <code class="language-math math-inline">H_n(R, q)</code>-module labelled by <code class="language-math math-inline">\lambda</code>.</p>
-</li>
-<li>
-<p><strong>Alexander surjectivity.</strong> By Alexander's theorem, every oriented link <code class="language-math math-inline">L</code> in <code class="language-math math-inline">S^3</code> is the closure <code class="language-math math-inline">\hat{\beta}</code> of some braid <code class="language-math math-inline">\beta \in B_n</code>. The Markov trace assigns the value <code class="language-math math-inline">\mathrm{tr}_M(\rho_n(\beta))</code> to each braid closure, recovering the Jones polynomial <code class="language-math math-inline">J_L(q)</code> up to framing. Every irreducible summand <code class="language-math math-inline">S_\lambda</code> (<code class="language-math math-inline">\ell(\lambda) \leq 2</code>) is detected by some braid closure: its component <code class="language-math math-inline">y_\lambda \chi_\lambda(\rho_n(\beta))</code> in <code class="language-math math-inline">\mathrm{tr}_M(\rho_n(\beta))</code> is non-zero for some <code class="language-math math-inline">\beta \in B_n</code>. The summands are labelled by partitions, not by knot types: many knots give the same summand, and one closure generally meets several summands.</p>
-</li>
-<li>
-<p><strong>Algebraic spanning.</strong> The physical state space is the algebraic direct limit <code class="language-math math-inline">V_{\mathrm{phys}} := \varinjlim V^{\otimes n}</code> under the inclusions <code class="language-math math-inline">\iota_n \colon V^{\otimes n} \to V^{\otimes (n+1)}</code>, <code class="language-math math-inline">x \mapsto x \otimes v_0</code>, for a fixed nonzero <code class="language-math math-inline">v_0 \in V</code>. Each <code class="language-math math-inline">\iota_n</code> intertwines the action of <code class="language-math math-inline">H_n(R, q)</code> with its restriction from <code class="language-math math-inline">H_{n+1}(R, q)</code> along <code class="language-math math-inline">H_n \subset H_{n+1}</code>; it is not <code class="language-math math-inline">\mathrm{SU}_q(2)</code>-equivariant, and no equivariant inclusion exists because <code class="language-math math-inline">\mathrm{Hom}(\mathbf{1}, V) = 0</code>. Because each <code class="language-math math-inline">V^{\otimes n}</code> is completely decomposed, the set of irreducible summands, labelled by the partitions <code class="language-math math-inline">\lambda</code> with <code class="language-math math-inline">\ell(\lambda) \leq 2</code>, spans <code class="language-math math-inline">V_{\mathrm{phys}}</code> without requiring metric completion.</p>
-</li>
-</ol>
+<p>That every summand is detected by a braid closure is <a href="../../../../../en/quantum-observable-universe/#conj:knot-eigenbasis-detection">the detection conjecture</a>, and that the summands span the direct limit of the tower is <a href="../../../../../en/quantum-observable-universe/#conj:knot-eigenbasis-spanning">the spanning conjecture</a>.</p>
 <p>A reading of this decomposition as a knot-type eigenbasis is given in <a href="../../../../../en/quantum-observable-universe/#rem:knot-eigenbasis-complete-reading">the knot-type tensor-tower basis remark</a>.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
@@ -102,8 +98,9 @@ addEventListener("DOMContentLoaded", () => {
 <dt>title</dt><dd>Complete decomposition of the tensor tower</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-braid-action-tensor</dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-knot-eigenbasis-complete</dd>
+<dt>cites</dt><dd><ul><li>references/jimbo1986</li><li>references/wenzl1988</li><li>references/geckpfeiffer2000</li></ul></dd>
 <dt>tags</dt><dd><ul><li>braid-group</li><li>hecke-algebra</li><li>knot-invariant</li><li>schur-weyl</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.Braiding.knot_eigenbasis_complete</dd>
+<dt>leanRef</dt><dd>qou:QOU.Braiding.two_strand_decomposition</dd>
 <dt>text</dt><dd>knot-eigenbasis-complete.md</dd>
 <dt>leanSource</dt><dd>knot-eigenbasis-complete.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

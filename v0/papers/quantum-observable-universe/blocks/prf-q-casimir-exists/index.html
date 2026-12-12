@@ -69,15 +69,9 @@ Centrality is verified directly using the defining relations of
 <code class="language-math math-inline">[E, F] = (K - K^{-1})/(q - q^{-1})</code> and the <code class="language-math math-inline">K</code>-relations
 <code class="language-math math-inline">KEK^{-1} = q^2 E</code>, <code class="language-math math-inline">KFK^{-1} = q^{-2} F</code>; the computation is
 standard (Kassel VI.4).</p>
-<p>The eigenvalue on the spin-<code class="language-math math-inline">j</code> irrep is computed by evaluating
-<code class="language-math math-inline">C_q</code> on the highest-weight vector: <code class="language-math math-inline">K v_j = q^{2j} v_j</code> and
-<code class="language-math math-inline">E v_j = 0</code> give <code class="language-math math-inline">C_q v_j = [j]_q[j+1]_q v_j</code> after simplifying
-the <code class="language-math math-inline">K + K^{-1}</code> term.  Hence <code class="language-math math-inline">C_q|_{V_j} = [j]_q[j+1]_q \cdot \mathrm{id}</code>.</p>
-<p>Over <code class="language-math math-inline">\mathbb{F}_p, \mathbb{Q}_p, \mathbb{C}_p</code> the same formula
-holds whenever <code class="language-math math-inline">(q - q^{-1})</code> is invertible in the base ring — a
-generic hypothesis excluding roots of unity of small order.</p>
+<p>The constant term <code class="language-math math-inline">-(q + q^{-1})/(q - q^{-1})^2</code> is a scalar and is central, so centrality of <code class="language-math math-inline">C_q</code> is centrality of <code class="language-math math-inline">FE + (qK + q^{-1}K^{-1})/(q - q^{-1})^2</code>. It suffices to check commutation with the four generators, since an element commuting with the generators commutes with every product and sum of them. <code class="language-math math-inline">\square</code></p>
 </div>
-<div class="fa-block fa-block-proposition" markdown="1">
+<div class="fa-block fa-block-remark" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/q-casimir-exists-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/q-casimir-exists-proof.md</a>.</p>

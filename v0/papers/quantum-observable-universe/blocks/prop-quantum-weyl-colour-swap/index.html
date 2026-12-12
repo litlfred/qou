@@ -22,13 +22,10 @@
   ],
   "label": "prop:quantum-weyl-colour-swap",
   "kind": "proposition",
-  "title": "The quantum Weyl colour swap commutes with the braiding and fixes the colour singlet",
+  "title": "An explicit colour swap that commutes with the braiding and fixes the colour singlet",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-colour-braid-commuting-singlet",
     "papers/quantum-observable-universe/blocks/prop-colour-relabel-singlet"
-  ],
-  "cites": [
-    "references/lusztig1993"
   ],
   "tags": [
     "colour",
@@ -71,12 +68,100 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-quantum-weyl-colour-swap</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:quantum-weyl-colour-swap">en/quantum-observable-universe/#prop:quantum-weyl-colour-swap</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition II.1.6</span> <strong>The quantum Weyl colour swap commutes with the braiding and fixes the colour singlet.</strong> <em>Let <code class="language-math math-inline">K</code> be a field and <code class="language-math math-inline">q \in K^\times</code>. Let <code class="language-math math-inline">T</code> be the linear map of <code class="language-math math-inline">(K^3)^{\otimes 3}</code> given by Lusztig's quantum Weyl element for the simple root exchanging colours <code class="language-math math-inline">0</code> and <code class="language-math math-inline">1</code> <span class="cite" data-keys="lusztig1993">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/lusztig1993/">Lusztig 1993</a>]</span>, acting through the iterated coproduct of <code class="language-math math-inline">U_q(\mathfrak{gl}_3)</code>. On <code class="language-math math-inline">K^3</code> itself <code class="language-math math-inline">T</code> sends <code class="language-math math-inline">e_0 \mapsto -q\,e_1</code>, <code class="language-math math-inline">e_1 \mapsto e_0</code> and <code class="language-math math-inline">e_2 \mapsto e_2</code>. Then:</em></p>
+<p><span class="fa-block-kind">Proposition II.1.6</span> <strong>An explicit colour swap that commutes with the braiding and fixes the colour singlet.</strong> <em>Let <code class="language-math math-inline">K</code> be a field and <code class="language-math math-inline">q \in K^\times</code>, let <code class="language-math math-inline">V = K^3</code> with basis <code class="language-math math-inline">e_0, e_1, e_2</code>, and write a tensor <code class="language-math math-inline">w \in V^{\otimes 3}</code> by its coordinates <code class="language-math math-inline">w_{abc}</code> in the basis <code class="language-math math-inline">e_a \otimes e_b \otimes e_c</code>. Let <code class="language-math math-inline">T</code> be the linear map of <code class="language-math math-inline">V^{\otimes 3}</code> whose coordinates are given by the following table.</em></p>
+<table>
+<thead>
+<tr>
+<th><code class="language-math math-inline">(a,b,c)</code></th>
+<th><code class="language-math math-inline">(T w)_{abc}</code></th>
+<th><code class="language-math math-inline">(a,b,c)</code></th>
+<th><code class="language-math math-inline">(T w)_{abc}</code></th>
+<th><code class="language-math math-inline">(a,b,c)</code></th>
+<th><code class="language-math math-inline">(T w)_{abc}</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="language-math math-inline">(0,0,0)</code></td>
+<td><code class="language-math math-inline">w_{111}</code></td>
+<td><code class="language-math math-inline">(1,0,0)</code></td>
+<td><code class="language-math math-inline">-q \, w_{011} + (1 - q^{2}) \, w_{101} + (q - q^{3}) \, w_{110}</code></td>
+<td><code class="language-math math-inline">(2,0,0)</code></td>
+<td><code class="language-math math-inline">w_{211}</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">(0,0,1)</code></td>
+<td><code class="language-math math-inline">-q \, w_{110}</code></td>
+<td><code class="language-math math-inline">(1,0,1)</code></td>
+<td><code class="language-math math-inline">q^{2} \, w_{010} + (q^{3} - q) \, w_{100}</code></td>
+<td><code class="language-math math-inline">(2,0,1)</code></td>
+<td><code class="language-math math-inline">-q \, w_{210}</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">(0,0,2)</code></td>
+<td><code class="language-math math-inline">w_{112}</code></td>
+<td><code class="language-math math-inline">(1,0,2)</code></td>
+<td><code class="language-math math-inline">-q \, w_{012} + (1 - q^{2}) \, w_{102}</code></td>
+<td><code class="language-math math-inline">(2,0,2)</code></td>
+<td><code class="language-math math-inline">w_{212}</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">(0,1,0)</code></td>
+<td><code class="language-math math-inline">-q \, w_{101} + (1 - q^{2}) \, w_{110}</code></td>
+<td><code class="language-math math-inline">(1,1,0)</code></td>
+<td><code class="language-math math-inline">q^{2} \, w_{001} + (q^{3} - q) \, w_{010} + (q^{4} - q^{2}) \, w_{100}</code></td>
+<td><code class="language-math math-inline">(2,1,0)</code></td>
+<td><code class="language-math math-inline">-q \, w_{201} + (1 - q^{2}) \, w_{210}</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">(0,1,1)</code></td>
+<td><code class="language-math math-inline">q^{2} \, w_{100}</code></td>
+<td><code class="language-math math-inline">(1,1,1)</code></td>
+<td><code class="language-math math-inline">-q^{3} \, w_{000}</code></td>
+<td><code class="language-math math-inline">(2,1,1)</code></td>
+<td><code class="language-math math-inline">q^{2} \, w_{200}</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">(0,1,2)</code></td>
+<td><code class="language-math math-inline">-q \, w_{102}</code></td>
+<td><code class="language-math math-inline">(1,1,2)</code></td>
+<td><code class="language-math math-inline">q^{2} \, w_{002}</code></td>
+<td><code class="language-math math-inline">(2,1,2)</code></td>
+<td><code class="language-math math-inline">-q \, w_{202}</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">(0,2,0)</code></td>
+<td><code class="language-math math-inline">w_{121}</code></td>
+<td><code class="language-math math-inline">(1,2,0)</code></td>
+<td><code class="language-math math-inline">-q \, w_{021} + (1 - q^{2}) \, w_{120}</code></td>
+<td><code class="language-math math-inline">(2,2,0)</code></td>
+<td><code class="language-math math-inline">w_{221}</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">(0,2,1)</code></td>
+<td><code class="language-math math-inline">-q \, w_{120}</code></td>
+<td><code class="language-math math-inline">(1,2,1)</code></td>
+<td><code class="language-math math-inline">q^{2} \, w_{020}</code></td>
+<td><code class="language-math math-inline">(2,2,1)</code></td>
+<td><code class="language-math math-inline">-q \, w_{220}</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">(0,2,2)</code></td>
+<td><code class="language-math math-inline">w_{122}</code></td>
+<td><code class="language-math math-inline">(1,2,2)</code></td>
+<td><code class="language-math math-inline">-q \, w_{022}</code></td>
+<td><code class="language-math math-inline">(2,2,2)</code></td>
+<td><code class="language-math math-inline">w_{222}</code></td>
+</tr>
+</tbody>
+</table>
+<p><em>Then:</em></p>
 <ol>
 <li><em><code class="language-math math-inline">T</code> commutes with both Jimbo braidings <code class="language-math math-inline">\check R_{12}</code> and <code class="language-math math-inline">\check R_{23}</code>;</em></li>
 <li><em><code class="language-math math-inline">T\,\varepsilon_q = \varepsilon_q</code>;</em></li>
 <li><em><code class="language-math math-inline">T</code> is a scalar multiple of the bare colour relabelling <code class="language-math math-inline">s</code> only if <code class="language-math math-inline">q^2 = 1</code>.</em></li>
 </ol>
+<p><em>The map <code class="language-math math-inline">T</code> is the candidate for the action of Lusztig's quantum Weyl element exchanging colours <code class="language-math math-inline">0</code> and <code class="language-math math-inline">1</code>; that identification is <a href="../../../../../en/quantum-observable-universe/#conj:quantum-weyl-colour-swap-is-lusztig">a conjecture</a>.</em></p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -86,9 +171,8 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>prop:quantum-weyl-colour-swap</dd>
 <dt>kind</dt><dd>proposition</dd>
-<dt>title</dt><dd>The quantum Weyl colour swap commutes with the braiding and fixes the colour singlet</dd>
+<dt>title</dt><dd>An explicit colour swap that commutes with the braiding and fixes the colour singlet</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-colour-braid-commuting-singlet</li><li>papers/quantum-observable-universe/blocks/prop-colour-relabel-singlet</li></ul></dd>
-<dt>cites</dt><dd>references/lusztig1993</dd>
 <dt>tags</dt><dd><ul><li>colour</li><li>quantum-group</li><li>braid-group</li></ul></dd>
 <dt>leanRef</dt><dd>qou:BraidKnotOctonion.QuantumWeylColourSwap.Tw_eps</dd>
 <dt>text</dt><dd>quantum-weyl-colour-swap.md</dd>
