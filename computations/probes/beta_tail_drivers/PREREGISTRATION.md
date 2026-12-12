@@ -32,3 +32,12 @@ Falsified if rms lowers by less than 10 % or the median worsens by more than 2 %
 
 ## Part 4 result (run 2026-12-12)
 P6 FALSIFIED (scope a): the unfitted pairing shape (s = +1, P = 1.2785 MeV, y_(2) = 0.752702) changes the tail dDB rms by +0.09 % (4.658 -> 4.663 MeV). P7 confirmed: all-1009 median 1.22076 -> 1.21344 (-0.6 %). The pairing step is about 1 MeV at most and the tail errors are 3 to 8 MeV, so pairing cannot carry them; it helps the bulk marginally. Also: this run reproduces the committed baseline median 1.22076 exactly with dQn = model Q_n - 0.78233, so the 4.05 mean in part 3 came from the other thread's per-transition baseline column differing from this one, not from this constant. Shell not tested (shell thread has not replied).
+
+# Part 5 (preregistered 2026-12-12, before running): the committed shell term on the tail rows
+Coordination: the shell thread (PR 13734) tests a screened or finite-size proton Coulomb potential, not the committed shell term; I use the committed term B_shell_MeV as is and test only its ablation. The committed shell term enters B_pred additively. Shift in dDB when it is removed: -(S(Z+1) - S(Z)) with S = B_shell_MeV (0 where None).
+- P8: on the 16 tail rows the median absolute shell step |S(Z+1) - S(Z)| is below 1 MeV, i.e. below a third of their dDB scale (3 to 8 MeV).
+- P9: removing the shell changes the all-1009 median relative error by less than 3 %.
+Falsified otherwise. Diagnostic only.
+
+## Part 5 result (run 2026-12-12)
+P8 confirmed: median |shell step| on the 16 tail rows is 0.447 MeV (max 2.03). P9 FALSIFIED the other way: removing the committed shell worsens the all-1009 median by 4.2 % (1.2208 -> 1.2719), so the shell term is doing real work in the bulk (it was predicted to be below 3 %). On the tail the shell lowers the dDB rms 4.911 -> 4.658 (5 %). The shell helps but its step (0.4 MeV median) is an order of magnitude below the 3 to 8 MeV tail errors, so shell alone cannot close those rows. Diagnostic only.
