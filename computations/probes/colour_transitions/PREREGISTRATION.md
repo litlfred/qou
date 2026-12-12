@@ -1,0 +1,31 @@
+# Preregistration: electronic transition energies and molecular colours (scope a, Conditional only)
+
+Committed before any new probe in this directory runs. Thread: "Derive electronic transitions and molecular colours".
+
+## 0. What already exists (corpus grep, 2026-12-12, main e59b02596)
+- `computations/chemistry/organic_toolbox_95dps.py` already computes (a) the carbonyl n→π* wavelength 297.055 nm and (b) a linear-polyene Hückel–Peierls λ_max series N=1..11 (166.5, 244.8, 312.0, 369.1, ... 595.0 nm). Only the n→π* number is in ACCURACY.md (Table 3.3b). **The polyene series is computed but not scored anywhere.**
+- Inputs there: E_h(q0), t1 = E_CC(2)/2, t2 = t1(1-h), t_pi = E_pi1/2, JM shifts δ_O = 2h. Reference wavelengths in that script (165, 217, 268, 304, 455 nm) were typed in the script; they are **unverified** and are re-sourced below before anything is scored.
+- Lean: `carbonyl_polarization_and_n_pi_star` proves only the qualitative statement (lone pair inside the π–π* gap). The 297.1 nm figure is compute, not Lean.
+- Open PRs touching nearby ground: #13582/#13792/#13795 (hydrogen lines), #13846 (q-spiral bond-length rule, spectral transform), #13794 (merged, negative on q-rotor). No PR or issue owns molecular colour.
+
+## 1. Literature first (to be recorded in the audit doc before scoring)
+Hückel 1931; Mulliken (valence-state and H2 B-X, Rydberg assignments); Herzberg, *Spectra of Diatomic Molecules* (Te, ωe, re tables); Woodward–Fieser rules (empirical, **not** an input); NIST WebBook diatomic electronic-state sheets (library ingestion). Fieser/Woodward increments are empirical fits and are used only as comparison.
+
+## 2. Arms (each preregistered, each reports even if negative)
+- **A. Linear polyene HOMO–LUMO series, N=1..8.** Model: existing alternating Hückel with t1, t2 above. Zero new parameters. Comparison: gas-phase λ_max from sourced literature values.
+  - Falsifier: any arm with |Δλ|/λ > 10 % at N ≥ 2, or a relative error that grows monotonically with N (this is the expected failure: constant t1,t2 cannot saturate the red shift).
+  - Prediction recorded now: ethylene within ~1 %, error growing to >20 % by N=4 (already visible in the committed witness).
+- **B. Carbonyl n→π* across the C=O family** (formaldehyde 290, acetaldehyde, acetone ~279, held out). Model: same δ_O, t_pi, no re-tuning. Falsifier: the family spread of the prediction is 0 while the measured spread is ≥ 10 nm (the model has no substituent input); report as scope-limited negative if so.
+- **C. Diatomic electronic bands** (H2 B–X, CO A–X, NO A–X, halogens X–B), energy in E_h units so the length unit enters at most once. Geometry from the q-spiral step rule (PR 13846) only where a length is needed. Held-out: fit nothing to any of these; the 13/13 bond-length set of #13846 is the training-free comparison. Falsifier: ratio of predicted to measured Te outside [0.8,1.25] for more than half the list.
+- **D. Hückel π gap for aromatics** (benzene 4.9 eV 1B2u / 6.2 eV, naphthalene, azulene colour): reported as ratios only.
+
+## 3. Hard constraints
+- Conditional only; no row is wired to ACCURACY.md without a compiled Lean class naming the hypothesis.
+- No measured value enters any Lean statement or proof.
+- Fitted inputs: none permitted. Any quantity chosen after seeing a comparison is labelled a fit and reported separately.
+- Selection against the target (choosing a molecule, band, or basis because it matches) is a fit. The molecule list above is fixed now.
+- New ACCURACY section only; do not touch existing rows.
+
+## 4. Count table (to be filled by the probe, reported in the PR body)
+| Arm | molecules | fitted inputs | Conditional class | derived | error |
+Filled at run time. Starting state: 1 molecule scored (C=O), 0 fitted identified (unverified), 1 Conditional class (conj:organic-gb-confinement-toolbox-hypothesis).
