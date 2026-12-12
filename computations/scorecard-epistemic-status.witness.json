@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-12T10:09:25.150650+00:00",
-  "commitSha": "946758e925c6aaea8e34941ac3056d6b16719eb0",
+  "computedAt": "2026-12-12T16:09:00.785074+00:00",
+  "commitSha": "00bd0ea50ec86fe1619b8fdb20000f2f5426f6aa",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 8,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "f0d5b5968d12",
-  "scriptCommitSha": "56405cb206a270a45ffa190569b6f82e682a40b5",
+  "scriptHash": "e90efaa33cf4",
+  "scriptCommitSha": "00bd0ea50ec86fe1619b8fdb20000f2f5426f6aa",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -30,9 +30,11 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "40f22203f532b1f1"
   },
   "invocation": {
     "argv": [
@@ -2314,7 +2316,7 @@
         "D3": {
           "item": "One-sided vertex `OneSidedVertexNormalised` / `TwoVertexOneSided`",
           "where": "`QOU/Nuclear/OneSidedVertexNormalisation.lean`",
-          "status": "Open (labelled comparison column)."
+          "status": "Retired on Q (owner card 2026-12-07): premise R forces exponent 0 (`QOU/Nuclear/WeakAmplitudeWeightTrace.lean`, `premiseR_forces_exponent_zero`); kept as a candidate rate factor (tau_n) only."
         },
         "D4": {
           "item": "`EMInsertionAddsToQ`: all-pairs charge insertion adds to Q_β",
