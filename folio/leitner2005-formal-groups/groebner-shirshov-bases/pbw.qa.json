@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c81ef13de1f6",
+          "ts": "2653ff97954b"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:drain-narrative-lean-2026-12-12",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-12T01:11:16.101Z",
+        "reviewed_sha": "b0b87560ef53e9f7686efd80a5369d657d8fd5d1",
+        "severity": "major",
+        "evidence": "Class B scope mismatch (first review). The md states Cor 3.2.2 for an ordered k-basis {x_α}_{α∈A} with arbitrary index set A, and adds 'in particular U𝔤 ≅ S𝔤 as k-module'. lean.ref cor_3_2_2_pbw aliases GroebnerShirshov.lie_normalFormBasis_sorted (RingTheory/GroebnerShirshov/LiePBW.lean:63-69): finite basis (Fintype G), rank injection into N, hypothesis hne (some descent, so >= 2 elements), conclusion NormalFormBasis for the splay system, i.e. the non-decreasing words are a basis of k⟨G⟩/(xy-yx-[x,y]). The file header records that this quotient is not identified with Mathlib's UniversalEnvelopingAlgebra. The infinite-A case and the U𝔤 ≅ S𝔤 corollary are not stated in Lean.",
+        "notes": "Fix options for the owner: narrow the md to a finite basis and the presented algebra, with the infinite case a tracked conjecture; or formalise the infinite case and U𝔤 ≅ S𝔤."
+      }
+    ]
+  },
+  "updated_at": "2026-12-12T01:11:16.101Z"
+}
