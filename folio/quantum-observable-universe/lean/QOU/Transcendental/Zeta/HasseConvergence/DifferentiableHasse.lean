@@ -83,7 +83,7 @@ theorem differentiable_hasse :
         have : (0 : ℝ) ≤ i := Nat.cast_nonneg i; linarith) (by rw [hc]; linarith))
         (by positivity) (prod_nonneg fun _ _ => by positivity)
     have hd : delta (j + k) w = QOU.Core.NewtonDifference.fwdDiff j (tailTerm k w) := by
-      rw [delta, QOU.Core.NewtonDifference.fwdDiff_add]
+      rw [delta_def, QOU.Core.NewtonDifference.fwdDiff_add]
       refine congrArg (QOU.Core.NewtonDifference.fwdDiff (R := ℂ) j) (funext fun i => ?_)
       simp only [tailTerm]
       refine congrArg (QOU.Core.NewtonDifference.fwdDiff (R := ℂ) k) (funext fun l => ?_)
