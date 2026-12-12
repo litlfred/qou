@@ -14,9 +14,7 @@
   "kind": "lemma",
   "title": "Trace of the descended term",
   "uses": [
-    "papers/quantum-observable-universe/blocks/lem-topological-mass-cat-eigenspace",
-    "papers/quantum-observable-universe/blocks/def-descent-involution",
-    "papers/quantum-observable-universe/blocks/def-mass-identity"
+    "papers/quantum-observable-universe/blocks/lem-topological-mass-cat-eigenspace"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-topological-mass-cat-descended"
@@ -27,7 +25,7 @@
     "ascent-embedding",
     "mass"
   ],
-  "leanRef": "qou:QOU.TopologicalMass.CatDescended.cat_descended_trace_eq",
+  "leanRef": "qou:QOU.TopologicalMass.CatDescended.cat_descended_trace_eq_of_descent",
   "text": "topological-mass-cat-descended.md",
   "provenance": "authored"
 }
