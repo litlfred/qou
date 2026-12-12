@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 2458,
+      "count": 2457,
       "unit": "open beans"
     }
   },
@@ -42263,7 +42263,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T15:20:00Z",
-      "updatedAt": "2026-12-12T02:03:00Z",
+      "updatedAt": "2026-12-12T11:02Z",
       "preview": "User, 2026-12-04 15:04Z, verbatim: \"you sthould be getting ready to stall - update you rhadover doc/bean. have sibligns add current status/PR/branches/beans to their own scetion. give LINK to bean here\".\n\n**HANDOVER 2026-12-06: read section 8 first (what changed in 48 h, sibling table, update instructions).**\n\n**Purpose.** When the QOU project coordinator is recycled, a fresh coordinator reads THI",
       "file": "beans/defs/qou-cohd--handoff-qou-project-coordinator-swarm-state-2026-12-04.md",
       "page": "qou-cohd/"
@@ -86000,14 +86000,14 @@
     {
       "id": "qou-sdx15",
       "title": "CODATA constants depend on the precision active at import",
-      "status": "todo",
+      "status": "completed",
       "type": "bug",
       "priority": "low",
       "parent": "qou-sdx0",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-11T20:30:00Z",
-      "updatedAt": "2026-12-11T20:30:00Z",
+      "updatedAt": "2026-12-12T11:00:00Z",
       "preview": "Found in qou-sdx10 (PR #13593). `codata_2022_source._load_mpf`, `codata_constants._load_mpf`, `_mpf50` and `_ame_binding_mev` parse their decimals at `max(50, mp.dps)` at IMPORT time. So `M_E_MEV`, the validation masses and the AME bindings carry different binary values, about 1e-51 relative apart, depending on which module set `mp.dps` first.\n\nExample: the deuteron ledger's 50-digit error fields ",
       "file": "beans/defs/qou-sdx15--codata-constants-depend-on-import-time-precision.md",
       "page": "qou-sdx15/"
@@ -113814,13 +113814,13 @@
         "status": "todo",
         "epics": 0,
         "total": 20,
-        "closed": 7,
-        "open": 13,
+        "closed": 8,
+        "open": 12,
         "inProgress": 7,
-        "todo": 6,
+        "todo": 5,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.35,
+        "share": 0.4,
         "page": "qou-sdx0/"
       },
       {
@@ -113953,8 +113953,8 @@
       }
     ],
     "orphanOpen": 609,
-    "openTotal": 2458,
-    "coveredOpen": 1836,
+    "openTotal": 2457,
+    "coveredOpen": 1835,
     "duplicateIds": 0
   }
 }

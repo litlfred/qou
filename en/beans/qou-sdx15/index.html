@@ -18,10 +18,10 @@
   "dcterms:identifier": "qou-sdx15",
   "dcterms:title": "CODATA constants depend on the precision active at import",
   "schema:additionalType": "bug",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:low",
   "dcterms:created": "2026-12-11T20:30:00Z",
-  "dcterms:modified": "2026-12-11T20:30:00Z",
+  "dcterms:modified": "2026-12-12T11:00:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-sdx0/",
     "dcterms:identifier": "qou-sdx0",
@@ -30,7 +30,7 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-sdx15--codata-constants-depend-on-import-time-precision.md"
   },
-  "dcterms:description": "Found in qou-sdx10 (PR #13593). `codata_2022_source._load_mpf`, `codata_constants._load_mpf`, `_mpf50` and `_ame_binding_mev` parse their decimals at `max(50, mp.dps)` at IMPORT time. So `M_E_MEV`, the validation masses and the AME bindings carry different binary values, about 1e-51 relative apart, depending on which module set `mp.dps` first.\n\nExample: the deuteron ledger's 50-digit error fields moved in their last digits when its own `mp.dps = 60` line was removed.\n\nPR #13593 records each constant's published decimal (`codata_2022_source.SOURCE_DECIMALS`), and `certified_cut.src(x)` reads it; the ball paths use that. The mpf consumers are still order-dependent.\n\nFix options:\n- Parse at a fixed width that is independent of the ambient precision.\n- Or move consumers to `src(x)`.\n\nEither one changes some witnesses' last digits, so check them under the P1 rule of docs/audits/2026-12-07-sdx10-interval-cut-design.md."
+  "dcterms:description": "Found in qou-sdx10 (PR #13593). `codata_2022_source._load_mpf`, `codata_constants._load_mpf`, `_mpf50` and `_ame_binding_mev` parse their decimals at `max(50, mp.dps)` at IMPORT time. So `M_E_MEV`, the validation masses and the AME bindings carry different binary values, about 1e-51 relative apart, depending on which module set `mp.dps` first.\n\nExample: the deuteron ledger's 50-digit error fields moved in their last digits when its own `mp.dps = 60` line was removed.\n\nPR #13593 records each constant's published decimal (`codata_2022_source.SOURCE_DECIMALS`), and `certified_cut.src(x)` reads it; the ball paths use that. The mpf consumers are still order-dependent.\n\nFix options:\n- Parse at a fixed width that is independent of the ambient precision.\n- Or move consumers to `src(x)`.\n\nEither one changes some witnesses' last digits, so check them under the P1 rule of docs/audits/2026-12-07-sdx10-interval-cut-design.md.\n\n2026-12-12: PR 13790 merged; marked completed by the handoff-bean thread at the coordinator's request (the exact-forms thread's push to the beans branch failed in its container)."
 }
 </script>
 <style>
@@ -1184,14 +1184,14 @@ details.bb-more > .bb-log-list {
   <div class="bb-badges">
     <span class="bb-pill is-id">qou-sdx15</span>
     <span class="bb-pill is-type is-bug">bug</span>
-    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-status is-completed">completed</span>
     <span class="bb-pill is-priority is-prio-low">priority: low</span>
   </div>
   <h1>CODATA constants depend on the precision active at import</h1>
   <div class="bb-toolbar">
     <div class="bb-stamps">
       <span>Created <time datetime="2026-12-11T20:30:00Z">2026-12-11 20:30 UTC</time></span>
-      <span>Updated <time datetime="2026-12-11T20:30:00Z">2026-12-11 20:30 UTC</time></span>
+      <span>Updated <time datetime="2026-12-12T11:00:00Z">2026-12-12 11:00 UTC</time></span>
     </div>
     <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-sdx15--codata-constants-depend-on-import-time-precision.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-sdx15--codata-constants-depend-on-import-time-precision.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
   </div>
@@ -1201,12 +1201,12 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Details</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Id</th><td><code>qou-sdx15</code></td></tr>
-      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>low</td></tr>
       <tr><th scope="row">Part of</th><td><a href="../qou-sdx0/">Milestone: exact forms everywhere — strangle non-exact saddle locations and all non-exact compute</a> <a href="../qou-sdx0/"><code>qou-sdx0</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-12-11T20:30:00Z">2026-12-11 20:30 UTC</time></td></tr>
-      <tr><th scope="row">Updated</th><td><time datetime="2026-12-11T20:30:00Z">2026-12-11 20:30 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-12T11:00:00Z">2026-12-12 11:00 UTC</time></td></tr>
     </tbody></table>
   </section>
   <section class="fa-workplan-panel" aria-label="Dependencies">
@@ -1229,6 +1229,7 @@ details.bb-more > .bb-log-list {
 <li>Or move consumers to <code>src(x)</code>.</li>
 </ul>
 <p>Either one changes some witnesses' last digits, so check them under the P1 rule of docs/audits/2026-12-07-sdx10-interval-cut-design.md.</p>
+<p>2026-12-12: <a href="https://github.com/litlfred/qou/pull/13790">PR 13790</a> merged; marked completed by the handoff-bean thread at the coordinator's request (the exact-forms thread's push to the beans branch failed in its container).</p>
 
 
 </section>
