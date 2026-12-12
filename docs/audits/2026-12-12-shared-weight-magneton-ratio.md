@@ -30,3 +30,10 @@ The route was already run (preregistration I, `computations/probes/magnetic_mome
 - The all-orders conjugation shift of the vector current by one chiral crossing, branch-free, is 0.11739 (the same as kappa = 1 times <E>). It overshoots the needed 0.08805 by 33% and leaves mu_p/mu_n at -0.43%. The axial row is untouched only by premise (the vector current is conserved, the axial is not); that premise is not a theorem here.
 - The needed kappa is 0.750093 and is not derived; the g_A tolerance makes 3/4 non-special.
 So the backup yields one Reading (kappa = 1, premise: only the vector current is conjugated), not a derivation of the missing weight. A Conditional row would need a Lean class stating that premise; none exists, and I have not added one without your call.
+
+## Addendum 2: the second weight is the isoscalar spin sum (preregistered reduction, owner "go" 2026-12-12)
+Write the constituent moment as mu ∝ (S/6) + (1/2) G tau_3 with S = <sum sigma_z> and G the axial element (charge Q = 1/6 + tau_3/2). At S = 1, G = 5/3 this gives mu_p/mu_n = -3/2. Solving for the measured ratio -1.459898 (comparison only): S = 0.935 (G = 5/3), 0.941 (G from FLAG g_A), 0.946 (model G = 3 - 4/[3]), 0.950 (G from PDG g_A). So the second weight is equivalent to an isoscalar spin sum, or isoscalar magneton, 5 to 6.5% below its charge-proportional value.
+
+Lemma (scope (b), proof sketch, not Lean-checked): J_z is primitive in the U_q(sl_2) coproduct, so sum sigma_z = 2 J_z = 1 exactly on every J_z = 1/2 state, for any q-Clebsch-Gordan coefficients. A deformed spin sum inside the quantum-group state cannot supply S < 1.
+
+Literature (from memory, not re-fetched): in the large-N_c expansion the isoscalar and isovector moment operators carry independent coefficients at order 1/N_c^2 (Dashen-Jenkins-Manohar; Jenkins-Manohar), so no relation to g_A is predicted. The corpus has no derived quark magneton, so the isoscalar coefficient is the open object. No Lean class and no row: owner declined the vector-only conjugation class and nothing else is formalisable here.
