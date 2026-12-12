@@ -3059,6 +3059,12 @@ import QOU.Transcendental.MassTheory.IntegerStability
 import QOU.Transcendental.MassTheory.IntraOrderingInvariance
 import QOU.Transcendental.MassTheory.JetOrderColumnExtensionAndAlgDep
 import QOU.Transcendental.MassTheory.KZHolonomy.ArtinGeneration
+import QOU.Transcendental.MassTheory.KZHolonomy.ArtinGeneration.Anchor2BasePt₁Mem
+import QOU.Transcendental.MassTheory.KZHolonomy.ArtinGeneration.ArtinGeneration
+import QOU.Transcendental.MassTheory.KZHolonomy.ArtinGeneration.HatPtMemBall
+import QOU.Transcendental.MassTheory.KZHolonomy.ArtinGeneration.HatPtOfGeneric
+import QOU.Transcendental.MassTheory.KZHolonomy.ArtinGeneration.HatPtSpec
+import QOU.Transcendental.MassTheory.KZHolonomy.ArtinGeneration.KzGaugeOfBraidConjPrime
 import QOU.Transcendental.MassTheory.KZHolonomy.BraidGauge
 import QOU.Transcendental.MassTheory.KZHolonomy.ConfConnected
 import QOU.Transcendental.MassTheory.KZHolonomy.ConfGeneric
