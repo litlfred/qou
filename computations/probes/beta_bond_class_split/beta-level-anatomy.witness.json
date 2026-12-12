@@ -1,0 +1,84 @@
+{
+  "description": "Diagnostic: A-band table of the part-12 columns and the level anatomy; nothing wired.",
+  "allPassed": true,
+  "checks": {
+    "identity": true
+  },
+  "data": {
+    "level_constant": {
+      "committed": "-0.418883",
+      "R7": "-0.59994"
+    },
+    "identity_R7_const_minus_committed_const": "-0.18105719",
+    "identity_mean_dB_over_A": "-0.18105719",
+    "identity_holds": true,
+    "bands": [
+      {
+        "band": "0-39",
+        "n": 127,
+        "committed_err": "0.09678",
+        "committed_+const_err": "0.09065",
+        "committed_signed_per_nucleon": "-0.2554",
+        "R7_err": "0.1571",
+        "R7_+const_err": "0.06884",
+        "R7_signed_per_nucleon": "-0.9881"
+      },
+      {
+        "band": "40-90",
+        "n": 239,
+        "committed_err": "0.08684",
+        "committed_+const_err": "0.03815",
+        "committed_signed_per_nucleon": "-0.7421",
+        "R7_err": "0.0988",
+        "R7_+const_err": "0.03032",
+        "R7_signed_per_nucleon": "-0.8401"
+      },
+      {
+        "band": "91-150",
+        "n": 350,
+        "committed_err": "0.05097",
+        "committed_+const_err": "0.0137",
+        "committed_signed_per_nucleon": "-0.4296",
+        "R7_err": "0.065",
+        "R7_+const_err": "0.0113",
+        "R7_signed_per_nucleon": "-0.5463"
+      },
+      {
+        "band": "151-220",
+        "n": 204,
+        "committed_err": "0.03565",
+        "committed_+const_err": "0.01856",
+        "committed_signed_per_nucleon": "-0.2874",
+        "R7_err": "0.04288",
+        "R7_+const_err": "0.03201",
+        "R7_signed_per_nucleon": "-0.3437"
+      },
+      {
+        "band": ">220",
+        "n": 89,
+        "committed_err": "0.008441",
+        "committed_+const_err": "0.04952",
+        "committed_signed_per_nucleon": "-0.04349",
+        "R7_err": "0.02615",
+        "R7_+const_err": "0.05288",
+        "R7_signed_per_nucleon": "-0.1992"
+      }
+    ],
+    "diagnostic_two_term": {
+      "committed": {
+        "alpha_MeV_per_nucleon": "-0.34971",
+        "beta_MeV_per_nucleon_x_A13": "-0.30769",
+        "parent_err_two_term": "0.032865"
+      },
+      "R7": {
+        "alpha_MeV_per_nucleon": "0.32021",
+        "beta_MeV_per_nucleon_x_A13": "-4.0928",
+        "parent_err_two_term": "0.016354"
+      }
+    },
+    "P52_R7_band_spread_MeV": "0.7889",
+    "P52": true,
+    "P53": true,
+    "P54": false
+  }
+}
