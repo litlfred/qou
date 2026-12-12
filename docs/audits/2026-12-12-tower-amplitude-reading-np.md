@@ -35,3 +35,21 @@ The only measured level amplitudes in the corpus are `computations/jet-tower-del
 * Caveats. (i) The object is the binding functional of atoms, not the nucleon-sector mass difference the n–p cell uses; the corpus defines no jet levels `Δ^(n)` of a single nucleon sector, and I did not invent one. (ii) The witness values are float64 (16 digits): the ratio 0.5 is a coarse fact and is safe at that precision, but nothing finer should be read from it (precision rule). (iii) `conj:jet-tower-uniform-delta-max` is a conjecture; the bound holds, equality does not.
 
 So the "level-1 jet of the proton and neutron" is not computable from existing modules: it needs a definition of the sector jet functional (a new reading, owner call), not a run of the certified tower.
+
+## Part 2: nucleon-sector jet Reading J (owner relay 2026-12-12, "define it as a stated Reading, Lean class first")
+
+Preregistration `computations/probes/nucleon_sector_jet/PREREGISTRATION.md` (commit before any number); probe `probe.py`, `result.json`. Scope (a), Conditional, nothing wired.
+
+**Reading J (not derived).** Level k of the n–p functional is the difference of the level-k increments of the colour-fidelity tower between the neutron and the proton words (`mtower-colour-fidelity` witness, `M_by_K`, K = 20), jet level n identified with colour level k = n + 1. The identification is the Reading; no corpus block states it. The Lean class is `computations/probes/nucleon_sector_jet/NucleonSectorJetReading.lean.draft` (`UnitWeightJet`, `cell_unit`): **not compiled** (no Lean toolchain or Mathlib cache in this container) and one lemma carries a cited `sorry`, so it sits beside the probe and is not in `QOU`. It must be lean-direct checked before it moves into the library.
+
+| reading | w₁ | w₂ | tower T | T / wired |
+|---|---|---|---|---|
+| J: k = n + 1 | −0.936 | −1.777 | 0.99064 | 0.9809 |
+| backup: k = n + 2 | +1.899 | −1.860 | 1.01846 | 1.0085 |
+| backup: k = 2n + 1 | −1.777 | +1.351 | 0.98268 | 0.9730 |
+
+Level increments `ε_k` (k = 1…8): −0.0285, +0.0266, +0.0506, −0.0496, −0.0384, −0.0232, −0.0132, −0.0071.
+
+P1–P3 held: |w₁| < 1 for J, the tower falls below the wired one (wrong direction), no reading has w₁ ≈ 2.4. The increments change sign and are not geometric, so there is no level-independent weight: the wired unit-weight tower is not a feature of the colour tower. The k = n + 2 backup has w₁ = 1.90 and reaches only +0.85 % on the tower against the +1.35 % needed; with three identifications tried, a hit would have been selection and it is not one. Not derived, not wired.
+
+**Standing.** The jet functional of a nucleon sector is still undefined in the corpus; Reading J is one candidate and does not close the 1.023. Combined with the decaying atom amplitudes (addendum above), no measured or sector-defined level weight supports `w_n = 1`, and none supplies `w₁ ≈ 2.4`.
