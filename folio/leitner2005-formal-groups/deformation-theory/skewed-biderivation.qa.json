@@ -18,8 +18,23 @@
         "severity": "major",
         "evidence": "Class B, minor scope mismatch (first review). The md states Prop 2.2.3: π_< is a bi-derivation on Sg (both slots). lean.ref prop_2_2_3_left aliases skewedBracket_mul_left (Leitner2005/Algebra/Lie/SkewedPoisson.lean:46-52), the first slot only. The second slot is proved in the same file (skewedBracket_mul_right, :55-60, same proof) but is not named by the ref, and no single declaration states bi-derivation. Both halves are proved; the defect is only that the ref names half the statement.",
         "notes": "Fix (Lean-only, no math change): add a bundled lemma skewedBracket_biderivation := ⟨mul_left, mul_right⟩ and point lean.ref at it."
+      },
+      {
+        "field_hash": {
+          "md": "a1da9a90abdd",
+          "ts": "291d4c2a11d2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:drain-2026-12-12-narrow",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-12T02:52:32.180Z",
+        "reviewed_sha": "21dbb65dfc8c183f0d4f5295bededde653df23f2",
+        "evidence": "lean.ref now prop_2_2_3 = PoissonAlgebra.skewedBracket_biderivation, the conjunction of skewedBracket_mul_left and skewedBracket_mul_right (SkewedPoisson.lean, generic k, no sorry). SkewedPoisson.lean compiled lean-direct exit 0; the one-line alias in Thesis/Items.lean was not compiled (Leitner2005 oleans absent from the cache)."
       }
     ]
   },
-  "updated_at": "2026-12-12T01:11:39.238Z"
+  "updated_at": "2026-12-12T02:52:32.180Z"
 }
