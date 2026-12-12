@@ -23,3 +23,10 @@ Closing mu_p/mu_n with flavour-diagonal magnetons on any state in the g_A-compat
 
 ## Not done
 No derived mu_d/mu_u exists in the corpus; the magneton is still underived. Closing it needs a derivation of the constituent magneton itself.
+
+## Addendum: the kappa (exchange-current) backup, read from PR #11004
+The route was already run (preregistration I, `computations/probes/magnetic_moment_definition/`, 50-digit probe, 6/6 checks). Results, quoted not re-run here:
+- The second-order BCH term (kappa = 1/2 of one crossing) gives Re<E_L> = -26.1 at q0, about 297 times off the shift of 0.08805 that closing mu_p/mu_n needs, and it is nonzero at q = 1 (-26.32), where classical SU(6) has none. Scope (a) negative.
+- The all-orders conjugation shift of the vector current by one chiral crossing, branch-free, is 0.11739 (the same as kappa = 1 times <E>). It overshoots the needed 0.08805 by 33% and leaves mu_p/mu_n at -0.43%. The axial row is untouched only by premise (the vector current is conserved, the axial is not); that premise is not a theorem here.
+- The needed kappa is 0.750093 and is not derived; the g_A tolerance makes 3/4 non-special.
+So the backup yields one Reading (kappa = 1, premise: only the vector current is conjugated), not a derivation of the missing weight. A Conditional row would need a Lean class stating that premise; none exists, and I have not added one without your call.
