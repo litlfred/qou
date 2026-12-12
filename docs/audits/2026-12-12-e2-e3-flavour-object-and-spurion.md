@@ -52,3 +52,7 @@ Scope (a) and weak: this is only a precondition. It does not show V changes a d-
 ## E3 route 1 result: vertex trace ratio (scope-(a) negative)
 
 Probe `computations/eightfold/e3_vertex_trace_ratio_probe.py` (candidate set and criterion fixed in its header before evaluation). On the 3-dim Burau module (t=q²), for nine candidate vertices G (V, V⁻¹, σ₀^±1, σ₁^±1, σ₀σ₁, σ₁σ₀, σ₀σ₁σ₀) the ratios tr(σ₀⁴G)/tr(σ₀²G) and tr(σ₀⁶G)/tr(σ₀²G) never equal 2[3][4]−1 (23 at q=1); at q=1 they give 1, 3/2, 2 or 3. Scope: these candidates on the unreduced Burau module only; the generation-factor route and other functionals remain untried. E3 stays Open.
+
+## E3 backup routes: sl₃ quantum-dimension grammar and euler operator (scope-(a) negative)
+
+Probe `computations/eightfold/e3_sl3_dimq_grammar_probe.py` (grammar fixed in its header before evaluation): 320 forms built from dim_q of seven sl₃ irreps and [2],[3],[4], plus q d/dq applied one to three times (SM-36 row 34 operator). No form equals 2[3][4]−1 as a function of q. Two forms hit 23 at q=1 only (dim_q(24)−1 and dim_q(27)−[4]); with 320 forms and small integer values that is expected by chance, so it is numerology and not credited. Scope: this grammar only; no flavour-changing vertex with correct framing and Markov weighting was tested here. E3 stays Open.
