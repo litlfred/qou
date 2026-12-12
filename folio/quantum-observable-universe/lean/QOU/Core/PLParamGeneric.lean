@@ -110,7 +110,7 @@ def invN : 𝕜 := algebraMap ℚ 𝕜 (1 / ((P.n : ℚ) + 1))
 
 lemma mul_invN : ((P.n : 𝕜) + 1) * invN P = 1 := by
   have h : ((P.n : ℚ) + 1) * (1 / ((P.n : ℚ) + 1)) = 1 := by
-    field_simp
+    exact mul_one_div_cancel (by positivity)
   have := congrArg (algebraMap ℚ 𝕜) h
   simpa [invN, map_mul, map_add, map_natCast] using this
 
