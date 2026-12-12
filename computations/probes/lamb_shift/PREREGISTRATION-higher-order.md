@@ -1,0 +1,3 @@
+# Higher orders, preregistered before run
+Literature inputs (Eides-Grotch-Shelyuto 2001; Jentschura-Pachucki; recalled, not re-ingested): A50 = 4pi(139/128 - ln2/2) (SE) + 5pi/48 (VP); A62 = -1; A61(1s,SE) = 28/3 ln2 - 21/20; A60(1s) = -30.924 used as the whole alpha(Z alpha)^6 constant (the Z-dependent remainder G_SE(Z alpha) is NOT included; at Z=6 it differs from A60).
+Prediction: A50 raises C VI from 0.935 toward 1 (A50 is positive, size ~ Z alpha * 9.6 / 3.9 ~ 10 percent); the Z alpha^6 terms net negative a few percent. Expect C VI within 3 percent, H unchanged. Any closure is by literature constants, not QOU.
