@@ -104,8 +104,11 @@ def seriesCut (S T : ℕ → K) (hT : ∀ n, 0 ≤ T n)
 
 /-! ## The divided-power tail bracket -/
 
+/-- Every element lies in the unit ideal, so membership is decidable, with no `Classical`. -/
+instance decTop (K : Type*) [Field K] : DecidablePred (· ∈ (⊤ : Ideal K)) :=
+  fun _ => Decidable.isTrue Submodule.mem_top
+
 variable (K) in
-open Classical in
 /-- The divided-power structure on the ordered field `K` (a `ℚ`-algebra): Mathlib's
 `RatAlgebra.dividedPowers` on the unit ideal, `x^{[n]}` with `n! · x^{[n]} = xⁿ`. -/
 noncomputable def dpK : DividedPowers (⊤ : Ideal K) := DividedPowers.RatAlgebra.dividedPowers ⊤
