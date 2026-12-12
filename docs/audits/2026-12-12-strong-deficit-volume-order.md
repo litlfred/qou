@@ -23,3 +23,13 @@ The deficit is a roughly constant fraction (2.6 to 9.3 %) of the strong part, dr
 
 ## What this does and does not say
 Open object: a derivation of one dimensionless per-contact factor near 1.04 with a slow A decline (derives bond weight and shell weight, row 1). No corpus object supplies it; this probe does not either. Nothing here uses the factor in the model. Caveats: the corpus Coulomb column is itself 0.71 of liquid-drop and enters R; deficit includes pairing, asymmetry and shell remainders; the I^2 slopes are descriptive OLS, not predictions.
+
+## Addendum: corpus origin of the scalar, one or two (preregistered in `PREREGISTRATION_ORIGIN.md`, scope a)
+Implied edge share s_b (production 1/2) by band: 0.6068, 0.5889, 0.5554, 0.5285 (declines with A). Candidates fixed before the run, relative deviation from s_b per band (16-40, 41-90, 91-150, 151-250):
+| candidate | value | deviations | verdict |
+|---|---|---|---|
+| C1 z_D constant | 0.6127 | +1.0, +4.0, +10.3, +15.9 % | fails (no decline) |
+| C2 z_D^(n_t/n_e) per row | 0.6127 to 0.564 | +1.0, -1.0, +2.8, +6.8 % | matches two bands within 2 %, drifts high on heavy |
+| C3 1/2 + (1/2)(2NZ/A^2) (beta unlike-share lever) | ~0.745 | +23 to +40 % | fails |
+| C4 [3]/[2]^2 (pairing weight) | 0.7527 | +24 to +42 % | fails |
+The unlike-pair fraction 2NZ/A^2 is flat in A (0.490, 0.493, 0.488, 0.484), so the beta thread's lever cannot supply the A decline, and both it and [3]/[2]^2 overshoot the level. The only candidate with the right decline is the triangle-to-edge count exponent (C2), which is the already-known count choice (n_t/n_e not derived, PR 12136 family). Reading: **two objects**, not one: an A-independent isospin/unlike-bond part (beta and pairing threads) and an A-declining cell-count part (exponent n_t/n_e). Neither is derived; C2 is a Reading, not a result, and the heavy-band 6.8 % residual stays open.
