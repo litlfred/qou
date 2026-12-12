@@ -1,0 +1,28 @@
+== 2dim
+A same(s0,s0)    odd  V1V2: scalar -(q - 1)**2*(q + 1)**2/q**2 | V2V1: scalar -(q - 1)**2*(q + 1)**2/q**2 | orders equal: True
+A same(s0,s0)    even V1V2: scalar (q**2 + 1)**2/q**2 | V2V1: scalar (q**2 + 1)**2/q**2 | orders equal: True
+A cross(s0,s1)   odd  V1V2: scalar -(q - 1)**2*(q + 1)**2/q**2 | V2V1: scalar -(q - 1)**2*(q + 1)**2/q**2 | orders equal: True
+A cross(s0,s1)   even V1V2: NOT scalar [[-q**2 + 2 - 1/q**2, 2*q + 2/q], [-2*q - 2/q, -(q**2 + 1)**2/q**2]] | V2V1: NOT scalar [[-(q**2 + 1)**2/q**2, -2*q - 2/q], [2*q + 2/q, -q**2 + 2 - 1/q**2]] | orders equal: False
+B same(v,v)      odd  V1V2: scalar -(q - 1)**2*(q + 1)**2*(q**2 - q + 1)*(q**2 + q + 1)/q**4 | V2V1: scalar -(q - 1)**2*(q + 1)**2*(q**2 - q + 1)*(q**2 + q + 1)/q**4 | orders equal: True
+B same(v,v)      even V1V2: NOT scalar [[q**4 - 5*q**2 + 4 - 5/q**2 + q**(-4), 2*(-q**6 - 1)/q**3], [2*(q**6 + 1)/q**3, (q**8 - q**6 - q**2 + 1)/q**4]] | V2V1: NOT scalar [[q**4 - 5*q**2 + 4 - 5/q**2 + q**(-4), 2*(-q**6 - 1)/q**3], [2*(q**6 + 1)/q**3, (q**8 - q**6 - q**2 + 1)/q**4]] | orders equal: True
+B cross(v,w)     odd  V1V2: scalar (q - 1)**2*(q + 1)**2*(q**2 - q + 1)*(q**2 + q + 1)/q**4 | V2V1: scalar (q - 1)**2*(q + 1)**2*(q**2 - q + 1)*(q**2 + q + 1)/q**4 | orders equal: True
+B cross(v,w)     even V1V2: scalar (q**4 - q**3 + q + 1)*(q**4 + q**3 - q + 1)/q**4 | V2V1: scalar (q**4 - q**3 + q + 1)*(q**4 + q**3 - q + 1)/q**4 | orders equal: True
+== 1dim(q)
+A same(s0,s0)    odd  V1V2: scalar -(q - 1)**2*(q + 1)**2/q**2 | V2V1: scalar -(q - 1)**2*(q + 1)**2/q**2 | orders equal: True
+A same(s0,s0)    even V1V2: scalar (q**2 + 1)**2/q**2 | V2V1: scalar (q**2 + 1)**2/q**2 | orders equal: True
+A cross(s0,s1)   odd  V1V2: scalar -(q - 1)**2*(q + 1)**2/q**2 | V2V1: scalar -(q - 1)**2*(q + 1)**2/q**2 | orders equal: True
+A cross(s0,s1)   even V1V2: scalar (q**2 + 1)**2/q**2 | V2V1: scalar (q**2 + 1)**2/q**2 | orders equal: True
+B same(v,v)      odd  V1V2: 0 | V2V1: 0 | orders equal: True
+B same(v,v)      even V1V2: scalar 4 | V2V1: scalar 4 | orders equal: True
+B cross(v,w)     odd  V1V2: 0 | V2V1: 0 | orders equal: True
+B cross(v,w)     even V1V2: scalar 4 | V2V1: scalar 4 | orders equal: True
+== 1dim(-1/q)
+A same(s0,s0)    odd  V1V2: scalar -(q - 1)**2*(q + 1)**2/q**2 | V2V1: scalar -(q - 1)**2*(q + 1)**2/q**2 | orders equal: True
+A same(s0,s0)    even V1V2: scalar (q**2 + 1)**2/q**2 | V2V1: scalar (q**2 + 1)**2/q**2 | orders equal: True
+A cross(s0,s1)   odd  V1V2: scalar -(q - 1)**2*(q + 1)**2/q**2 | V2V1: scalar -(q - 1)**2*(q + 1)**2/q**2 | orders equal: True
+A cross(s0,s1)   even V1V2: scalar (q**2 + 1)**2/q**2 | V2V1: scalar (q**2 + 1)**2/q**2 | orders equal: True
+B same(v,v)      odd  V1V2: 0 | V2V1: 0 | orders equal: True
+B same(v,v)      even V1V2: scalar 4 | V2V1: scalar 4 | orders equal: True
+B cross(v,w)     odd  V1V2: 0 | V2V1: 0 | orders equal: True
+B cross(v,w)     even V1V2: scalar 4 | V2V1: scalar 4 | orders equal: True
+-h^2 = -(q - 1)**2*(q + 1)**2/q**2   4+h^2 = (q**2 + 1)**2/q**2
