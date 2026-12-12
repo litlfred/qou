@@ -138,3 +138,35 @@ Results (all four preregistered predictions held):
 - **M3 held: the weights matter and separate two kinds of pair.** On V⊗V with weights ↑ and ↓ (σ with eigenvalues q, −1/q): σ² acts on ↑↑ and ↓↓ by q² (a pure phase); on ↑↓ the diagonal element is **1** and the off-diagonal element is **h = q − q⁻¹** (0.2091 at q₀), which swaps ↑↓ with ↓↑. So a like-weight pair interacts by a phase, an unlike pair interacts by an exchange amplitude. This is the first place a weight-dependent distinction appears (an exchange between unlike weights, as in charge exchange). Reading it as the weak or the pion exchange channel is a hypothesis; it is not shown here.
 
 What this gives for the owner's question. A mathematical definition of a force as a non-trivial channel of the bundle monodromy is well-posed and computable. It gives a classification by strand counts, which is **too coarse** to separate EM from strong from weak. The next refinement is to carry the weights: an interaction matrix indexed by (particle, weight state), using the Gibbs state (`GibbsVertexState.lean`) for the weight of each block. Not done here. Also not done: the monodromy between a particle and its **antiparticle** (mirror word, dual strands): the mirrored crossings enter with the opposite sign, and I did not compute it; a sign flip q² ↔ q⁻² is the natural guess and is untested.
+
+## 6d. Why charge, flavour and chirality were not in the interaction matrix, and where they are
+
+**Why not.** The §6c matrix is the double braid on the Hecke algebra H_{m+k}. A Hecke element acts the same on weight spaces T3 = μ and −μ (Jimbo–Schur–Weyl; chiral-holonomy audit 2026-12-03, E1, 0 failures in 600 words). So the matrix cannot see charge or flavour by construction, and handedness only flips q to q⁻¹. This is a theorem about the matrix, not an oversight in the code.
+
+**Where the labels live.**
+
+| label | where | status |
+|---|---|---|
+| T3 (flavour inside a doublet) | weight of the rank-2 self-dual doublet V (PR 12550) | Conditional |
+| charge Q = T3 + Y/2 | hypercharge, class `HyperchargeInputs` (2026-12-05-hypercharge-inputs), N42 chosen | Conditional, no instance |
+| Cartan phase q^{4μ} | abelian, word-independent, the only mirror-odd and T3-odd quantity (chiral holonomy E2) | proved as weight-space fact |
+| colour | rank-3 W (N34), not in the sl₂ monodromy | gap |
+| chirality | handed vertex factor (1+o)⁻² (PR 12419, `TwoVertexOneSided`, no instance) | Conditional |
+
+**Splice rule (hypothesis H, normalisation of the U(1) exponent not fixed):** pair scalar = Hecke weak part × q^{a·Q₁Q₂} × q^{(Casimir difference)}. Preregistered in `PREREGISTRATION_SPLICE.md`; output `probe_splice.out.txt`.
+
+**Result (all preregistered expectations held).**
+- EM-like (diagonal, long range) iff Q₁Q₂ ≠ 0, like repel and unlike attract. Neutrino pairs are EM-trivial.
+- Weak-like (exchange h) only inside a left-handed doublet: u_L d_L and ν_L e_L. Right-handed pairs have none.
+- Strong-like only for coloured pairs. Colour Casimir exponents: q q̄ singlet −8/3, octet +1/3 (ratio −8:1, the standard one-gluon ratio, imported); q q: sextet +2/3, antitriplet −4/3.
+- Pairs split into the three classes as expected, so the classification works once the labels are put in by hand.
+
+**Negatives.** (1) The split is *input*, not output: the labels were supplied, the braiding did not generate them. (2) The U(1) exponent a is undetermined. (3) The colour part uses standard SU(3) Casimirs, imported, because the colour monodromy is not derived from W (N34). (4) Antiparticles use the sign-flipped T3 and Q, Conditional on the self-duality of V. (5) Gibbs vertex-state weights not yet included.
+
+## 6e. Range column from the dispersion table
+
+Per-strand ratio r gives g(x) = r^{−|x|}/(r−r⁻¹) (PR 13813, reduced-mass thread, not merged); range = 1/ln r lattice steps. At q₀: ln q₀ = 0.10434, so k strands give 9.58/k steps (k=1: 9.58, 2: 4.79, 3: 3.20, 4: 2.40). The strong residual range λ̄_π/k is Conditional (`StrandPairBondRange.lean`). Photon: r→1, infinite range; the 3D 1/r shape is imported from the classical lattice Green function. Weak W/Z contact: **not produced**. Reaching the W/Z to pion mass ratio (~576) would take about 576 strands at fixed q₀, so the dispersion gives no contact range without a new input. The physical step length is also an input. See `probe_weights_range.out.txt`.
+
+## 6f. Open: full γγ braid words in the tower
+
+The owner asked for the full braid words in the tower from γγ production. The matrix above still uses strand-count shortcuts (1, 2, 3). Next: take the γγ-selected words (bean qou-ales; `gammaGamma_length_even`) and redo the matrix with their true strand counts. Not done yet.
