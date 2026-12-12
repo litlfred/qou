@@ -1,0 +1,2 @@
+# Tower-count log, preregistered before run
+Hypothesis (owner's conjecture, made testable): the Welton log L = ln(1/(Z alpha)^2) equals N * (2 ln q0) or N * ln q0 for an INTEGER tower-level count N, for Z = 1, 6, 8, with q0 the proton-pin value 1.1099785827513808 (corpus). Pass only if N is within 0.05 of an integer for all three Z with one fixed spacing. Prediction: fail (the Z-dependence of L is ln Z, and ln Z / ln q0 is not integer for Z=6,8).
