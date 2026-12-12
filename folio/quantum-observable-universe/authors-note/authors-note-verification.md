@@ -2,7 +2,7 @@ Every proof in this paper is accompanied by a formal, machine-verified counterpa
 
 The source of this paper, the formal proofs, and the Rust and Python implementations reside at [https://github.com/litlfred/qou](https://github.com/litlfred/qou), released under the Creative Commons Attribution 4.0 International License.
 
-Large language models assisted the drafting and the formal verification, necessitated by a physical disability preventing sustained typing. This effort differs from the current practice of pointing an agent at a hard problem and asking it to verify a formal proof. The process was driven by the author: the approach, the strategy and the ideas are the author's, and the language models were used to formalise them. Human adjudication remains incomplete.
+Large language models assisted the drafting and the formal verification, necessitated by a physical disability preventing sustained typing. This effort differs from the current practice of pointing an agent at a hard problem and asking it to verify a formal proof. The process was driven by the author: the approach, the strategy and the ideas are the author's, and the language models were used to formalise them. Because the approach is the author's, the result is a proof that a human can follow and understand, not only a formal verification of a statement. Human adjudication remains incomplete.
 
 > *Je n'ai fait celle-ci plus longue que parce que je n'ai pas eu le loisir de la faire plus courte.*
 > — Blaise Pascal, *Lettres provinciales* (XVI, 1657)
