@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 2416,
+      "count": 2458,
       "unit": "open beans"
     }
   },
@@ -10559,14 +10559,14 @@
     {
       "id": "qou-0wma",
       "title": "Molecular angles: prove the symmetric critical points are global minima (CH₄, NH₃, H₂O, C₂H₄) and give each angle's minimal polynomial over ℚ(q)",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-n72n",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-11T05:08:17Z",
-      "updatedAt": "2026-12-11T12:28:27Z",
+      "updatedAt": "2026-12-12T01:15:00Z",
       "preview": "Producer: `computations/molecular_angle_master_table.py` (PR #13420). Energy E = Σ_{i<j} w_i w_j/|p_i − p_j| on (S²)^N, weights q (bond), q² (double), q³ (lone pair).\n\nState as of #13420: an analytic Riemannian Hessian at 100 dps shows each symmetric point is a strict local minimum modulo rotations (proved). Global minimality is only SUPPORTED by an exploratory deterministic coarse search (96/96 H",
       "file": "beans/defs/qou-0wma--molecular-angles-prove-global-minimum-and-give-minimal-polyn.md",
       "page": "qou-0wma/"
@@ -11114,6 +11114,21 @@
       "page": "qou-12ge/"
     },
     {
+      "id": "qou-12h1",
+      "title": "Formalise in Lean the cited result prop:toffoli-hadamard-universality (provedIn shi2002)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-pcit",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T01:15:00Z",
+      "updatedAt": "2026-12-12T01:15:00Z",
+      "preview": "Block `prop:toffoli-hadamard-universality` (folio/quantum-observable-universe/information-theory/toffoli-hadamard-universality.ts) is provedIn `shi2002` (Thm. 1.2 (see also aharonov2003, Thm. 1)). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". Filed under epic qou-pcit; the block now carries `tracking: [\"qou-12h1\"]`.\n\nThe block has n",
+      "file": "beans/defs/qou-12h1--formalise-toffoli-hadamard-universality-in-lean.md",
+      "page": "qou-12h1/"
+    },
+    {
       "id": "qou-12hq",
       "title": "Content block: per-amplitude tail collapse in the q-shell hierarchy (prop + scope remark, sec:ns-approaches) (epic qou-a3n3)",
       "status": "completed",
@@ -11219,6 +11234,21 @@
       "preview": "**Measured 2026-09-26.** Four beans carry types outside the CLI's vocabulary\n(`milestone, epic, bug, feature, task`):\n\n| id | type | status | what it is |\n|---|---|---|---|\n| `qou-rsrg` | `research` | todo | \"SEPARATE LANE (not a dependency): resurgence / Stokes…\" |\n| `miga` | `parent` | completed | Folio-Assistant Infrastructure Migration (Parent) |\n| `mig1` | `child` | completed | Package Refere",
       "file": "beans/defs/qou-144c--four-beans-carry-off-vocabulary-types-research-par.md",
       "page": "qou-144c/"
+    },
+    {
+      "id": "qou-1504",
+      "title": "Result-completeness scope mismatches left: buchberger, skewed-biderivation, integration, cohomologous, rank-divisible-by-four, q-gl-obstruction-calc, q-hecke-eigenvalue",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T02:44:18Z",
+      "updatedAt": "2026-12-12T02:53:22Z",
+      "preview": "Owner chose narrow-and-track 2026-12-12. Evidence and fix options in PR 13708 body and .qa.json entries.\n\nStatus after PR 13708 (2026-12-12): narrowed jacobi-gs, pbw, pbw-corollary, ugb-main-theorem-statement, q-gl-obstruction-calc, q-hecke-eigenvalue; Lemma 3.6 retired to remark; Prop 2.2.5 demoted to conj:cohomologous (bean qou-1fyi); skewed-biderivation fixed Lean-side. STILL OPEN: thm:buchberg",
+      "file": "beans/defs/qou-1504--result-completeness-scope-mismatches-left-buchberg.md",
+      "page": "qou-1504/"
     },
     {
       "id": "qou-151z",
@@ -11853,6 +11883,21 @@
       "page": "qou-1cgk/"
     },
     {
+      "id": "qou-1cyn",
+      "title": "Formalise in Lean the cited result prop:plancherel-weight-boundedness (provedIn geckpfeiffer2000)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-pcit",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T01:15:00Z",
+      "updatedAt": "2026-12-12T01:15:00Z",
+      "preview": "Block `prop:plancherel-weight-boundedness` (folio/quantum-observable-universe/mass-theory/plancherel-weight-boundedness.ts) is provedIn `geckpfeiffer2000` (Tits deformation theorem: split semisimple H_n has irreducibles V_λ with Σ_λ (dim V_λ)² = dim H_n = n!). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". Filed under epic qou-pcit; ",
+      "file": "beans/defs/qou-1cyn--formalise-plancherel-weight-boundedness-in-lean.md",
+      "page": "qou-1cyn/"
+    },
+    {
       "id": "qou-1d7d",
       "title": "R2-core opt 4: information/nat-per-step derivation (contingent on entropy hook from exploration)",
       "status": "scrapped",
@@ -11971,6 +12016,21 @@
       "preview": "",
       "file": "beans/defs/qou-1fv0--rename-bare-mass-topological-mass-in-borromeanquar.md",
       "page": "qou-1fv0/"
+    },
+    {
+      "id": "qou-1fyi",
+      "title": "Prove Leitner Prop 2.2.5 in Lean (prop_2_2_5, transport along f = id - lambda*phi)",
+      "status": "todo",
+      "type": "task",
+      "priority": "",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T02:50:02Z",
+      "updatedAt": "2026-12-12T02:50:02Z",
+      "preview": "Demoted to conj:cohomologous in PR 13708 because the Lean proof is sorry (Pending.lean:28-33). Needs inverse of f mod lambda^(n+1) and transported coefficient maps. Narrative proof (erratum E2.9) is standard.",
+      "file": "beans/defs/qou-1fyi--prove-leitner-prop-225-in-lean-prop-2-2-5-transpor.md",
+      "page": "qou-1fyi/"
     },
     {
       "id": "qou-1g6q",
@@ -14801,6 +14861,21 @@
       "preview": "",
       "file": "beans/defs/qou-2s8t--decaybinding-route-s-as-lpsdp-dual-shadow-price-on.md",
       "page": "qou-2s8t/"
+    },
+    {
+      "id": "qou-2scr",
+      "title": "Formalise in Lean the cited result thm:buchberger-criterion (provedIn leitnerpawloski2004)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-pcit",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T01:15:00Z",
+      "updatedAt": "2026-12-12T01:15:00Z",
+      "preview": "Block `thm:buchberger-criterion` (folio/leitner2005-formal-groups/groebner-shirshov-bases/buchberger.ts) is provedIn `leitnerpawloski2004` (§2, Thm. 8). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". Filed under epic qou-pcit; the block now carries `tracking: [\"qou-2scr\"]`.\n\nThe block's lean.ref today is `leitner2005:Leitner2005.Dist",
+      "file": "beans/defs/qou-2scr--formalise-buchberger-criterion-in-lean.md",
+      "page": "qou-2scr/"
     },
     {
       "id": "qou-2sde",
@@ -18176,6 +18251,21 @@
       "page": "qou-44wb/"
     },
     {
+      "id": "qou-44y8",
+      "title": "Formalise in Lean the cited result prop:coend-ribbon-functional (provedIn majid1995)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-pcit",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T01:15:00Z",
+      "updatedAt": "2026-12-12T01:15:00Z",
+      "preview": "Block `prop:coend-ribbon-functional` (folio/quantum-observable-universe/quantum-universes/coend-ribbon-functional.ts) is provedIn `majid1995` (Ch. 9 (Representation theory, pp. 436-526: reconstruction of a dual-quasitriangular Hopf algebra from a braided fibre functor); Ch. 10 (braided groups, the coend in the category itself). Section numbers unverified.). Owner 2026-12-11, verbatim: \"external ci",
+      "file": "beans/defs/qou-44y8--formalise-coend-ribbon-functional-in-lean.md",
+      "page": "qou-44y8/"
+    },
+    {
       "id": "qou-455w",
       "title": "T2c: extend hypercharge battery to second/third generation",
       "status": "completed",
@@ -19412,6 +19502,21 @@
       "page": "qou-4pdh/"
     },
     {
+      "id": "qou-4pk3",
+      "title": "Formalise in Lean the cited result prop:three-parameters-wedderburn (provedIn geckpfeiffer2000)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-pcit",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T01:15:00Z",
+      "updatedAt": "2026-12-12T01:15:00Z",
+      "preview": "Block `prop:three-parameters-wedderburn` (folio/quantum-observable-universe/mass-theory/three-parameters-wedderburn.ts) is provedIn `geckpfeiffer2000` (Ch. 7–8 (Tits's deformation theorem and Wedderburn–Artin decomposition H_n(q) ≅ ⊕_{λ⊢n} M_{f^λ}(K) of split semisimple Iwahori–Hecke algebras, specialised to n = 3: K ⊕ M_2(K) ⊕ K of dimension 1² + 2² + 1² = 6 with dim Z(H_3(q)) = 3)). Owner 2026-1",
+      "file": "beans/defs/qou-4pk3--formalise-three-parameters-wedderburn-in-lean.md",
+      "page": "qou-4pk3/"
+    },
+    {
       "id": "qou-4pmk",
       "title": "REGRESSION on main: fcc65c1380 doubled raw float64 in he-nu-sdp-saturation-obstruction (5->11) and the ratchet cannot see it",
       "status": "completed",
@@ -19532,6 +19637,21 @@
       "page": "qou-4qxj/"
     },
     {
+      "id": "qou-4r3o",
+      "title": "Formalise in Lean the cited result prop:connected-sum-multiplicativity (provedIn lickorish1997)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-pcit",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T01:15:00Z",
+      "updatedAt": "2026-12-12T01:15:00Z",
+      "preview": "Block `prop:connected-sum-multiplicativity` (folio/quantum-observable-universe/braids-and-knots/connected-sum-multiplicativity.ts) is provedIn `lickorish1997` (Ch. 15, Prop. 15.3 (and Ch. 3 for the Jones specialisation)). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". Filed under epic qou-pcit; the block now carries `tracking: [\"qou-",
+      "file": "beans/defs/qou-4r3o--formalise-connected-sum-multiplicativity-in-lean.md",
+      "page": "qou-4r3o/"
+    },
+    {
       "id": "qou-4r5m",
       "title": "[TOOLS T2] qou: declare computations/ witnesses and fsh-guts/ in qou.json",
       "status": "completed",
@@ -19560,6 +19680,21 @@
       "preview": "## 2026-08-07 — a THIRD break found; raise the priority\n\nPR #4698 repaired two known breaks (`SYTEnumerationFintype` `ext_toSsyt`,\n`DeltaLambdaSignRule` 9 × `Partition.`) and, once the second was fixed,\nimmediately surfaced a **third** in `PartitionNatBridge.lean:52`: a call to\n`Partition.ext'`, a declaration that exists nowhere in the file's history.\n\nThe pattern to note for this audit: **breaks ",
       "file": "beans/defs/qou-4r5y--audit-lwc-2-namespace-sweep-22728b8801-touched-20.md",
       "page": "qou-4r5y/"
+    },
+    {
+      "id": "qou-4r7w",
+      "title": "Formalise in Lean the cited result lem:feynman-eigenbasis-decomposition (provedIn jimbo1986)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-pcit",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T01:15:00Z",
+      "updatedAt": "2026-12-12T01:15:00Z",
+      "preview": "Block `lem:feynman-eigenbasis-decomposition` (folio/quantum-observable-universe/braids-and-knots/feynman-eigenbasis-decomposition.ts) is provedIn `jimbo1986` (main theorem specialised to N = 2: U_q(sl_2) and H_n(q) double-centralise on V^{⊗n} (dim V = 2), decomposing V^{⊗n} over two-row partitions λ ⊢ n (ℓ(λ) ≤ 2)). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then need",
+      "file": "beans/defs/qou-4r7w--formalise-feynman-eigenbasis-decomposition-in-lean.md",
+      "page": "qou-4r7w/"
     },
     {
       "id": "qou-4r7y",
@@ -23224,6 +23359,21 @@
       "page": "qou-63n2/"
     },
     {
+      "id": "qou-63xn",
+      "title": "Formalise in Lean the cited result prop:milnor-total-curvature-bridge (provedIn milnor1950)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-pcit",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T01:15:00Z",
+      "updatedAt": "2026-12-12T01:15:00Z",
+      "preview": "Block `prop:milnor-total-curvature-bridge` (folio/quantum-observable-universe/mass-theory/milnor-total-curvature-bridge.ts) is provedIn `milnor1950` (§3–§4, Thm. 3.3 and Cor.). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". Filed under epic qou-pcit; the block now carries `tracking: [\"qou-63xn\"]`.\n\nThe block has no lean.ref yet.\n\n## ",
+      "file": "beans/defs/qou-63xn--formalise-milnor-total-curvature-bridge-in-lean.md",
+      "page": "qou-63xn/"
+    },
+    {
       "id": "qou-64jx",
       "title": "GAP: identify the 3.7e-4 branch splitting in the C1 q-Borel singularity",
       "status": "completed",
@@ -24002,6 +24152,21 @@
       "preview": "",
       "file": "beans/defs/qou-6fn6--session-dilog-part-b-lean-formalization-cusp-ζ2-p.md",
       "page": "qou-6fn6/"
+    },
+    {
+      "id": "qou-6fz0",
+      "title": "Formalise in Lean the cited result prop:su2-clebsch-gordan (provedIn fulton-harris1991)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-pcit",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T01:15:00Z",
+      "updatedAt": "2026-12-12T01:15:00Z",
+      "preview": "Block `prop:su2-clebsch-gordan` (folio/quantum-observable-universe/quantum-observable-universes/su2-clebsch-gordan.ts) is provedIn `fulton-harris1991` (Lecture 11, §11.2). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". Filed under epic qou-pcit; the block now carries `tracking: [\"qou-6fz0\"]`.\n\nThe block has no lean.ref yet.\n\n## Done ",
+      "file": "beans/defs/qou-6fz0--formalise-su2-clebsch-gordan-in-lean.md",
+      "page": "qou-6fz0/"
     },
     {
       "id": "qou-6g7j",
@@ -25684,6 +25849,21 @@
       "preview": "`prop:mass-element-nf` (folio/quantum-observable-universe/mass-theory) has no narrative proof because its statement cannot be proved as written. Owner card 2026-12-07 (\"Reclassify 12, bean the other 11\", thread \"Write mass-theory narrative proofs\"): bean each of these; a statement change still needs the owner's OK on a card.\n\n## Problem\n\n(a) a_0 = 0 is shown only for the transient part (it lies in",
       "file": "beans/defs/qou-7501--restate-mass-element-nf-to-the-transient-part.md",
       "page": "qou-7501/"
+    },
+    {
+      "id": "qou-7645",
+      "title": "Formalise in Lean the cited result prop:cartier-duality (provedIn dieudonne1973)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-pcit",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T01:15:00Z",
+      "updatedAt": "2026-12-12T01:15:00Z",
+      "preview": "Block `prop:cartier-duality` (folio/leitner2005-formal-groups/formal-groups/cartier-duality.ts) is provedIn `dieudonne1973` (Ch. I, §2, no. 13 (I.2.13)). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". Filed under epic qou-pcit; the block now carries `tracking: [\"qou-7645\"]`.\n\nThe block's lean.ref today is `qou:QOU.FormalGroups.cartie",
+      "file": "beans/defs/qou-7645--formalise-cartier-duality-in-lean.md",
+      "page": "qou-7645/"
     },
     {
       "id": "qou-768r",
@@ -28177,6 +28357,21 @@
       "preview": "Step 1 (auxiliary polynomial) is done in qou-qi0t. Step 2: if P has large index at (alpha,...,alpha) and p_h/q_h approximate alpha very well, then P has a substantial index at the rational point too. Mechanism: the Taylor coefficients of P at (p_1/q_1,...,p_m/q_m) have denominators dividing prod q_h^r_h, and are small because the index at alpha is large; small plus bounded denominator forces zero.",
       "file": "beans/defs/qou-86j4--roths-theorem-step-2-the-index-lower-bound-at-the.md",
       "page": "qou-86j4/"
+    },
+    {
+      "id": "qou-86jb",
+      "title": "Formalise in Lean the cited result prop:drinfeld-kohno-theorem (provedIn kassel1995)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-pcit",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T01:15:00Z",
+      "updatedAt": "2026-12-12T01:15:00Z",
+      "preview": "Block `prop:drinfeld-kohno-theorem` (folio/quantum-observable-universe/mass-endomorphism/drinfeld-kohno-theorem.ts) is provedIn `kassel1995` (Thm. XIX.4.2 (after Kohno 1987 and Drinfeld 1990)). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". Filed under epic qou-pcit; the block now carries `tracking: [\"qou-86jb\"]`.\n\nThe block has no l",
+      "file": "beans/defs/qou-86jb--formalise-drinfeld-kohno-theorem-in-lean.md",
+      "page": "qou-86jb/"
     },
     {
       "id": "qou-86p5",
@@ -31069,6 +31264,21 @@
       "page": "qou-9ag4/"
     },
     {
+      "id": "qou-9aj2",
+      "title": "Formalise in Lean the cited result prop:markov-theorem (provedIn birman1974)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-pcit",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T01:15:00Z",
+      "updatedAt": "2026-12-12T01:15:00Z",
+      "preview": "Block `prop:markov-theorem` (folio/quantum-observable-universe/braids-and-knots/markov-theorem.ts) is provedIn `birman1974` (Ch. 2 (Markov's theorem, first complete proof)). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". Filed under epic qou-pcit; the block now carries `tracking: [\"qou-9aj2\"]`.\n\nThe block's lean.ref today is `qou:QOU",
+      "file": "beans/defs/qou-9aj2--formalise-markov-theorem-in-lean.md",
+      "page": "qou-9aj2/"
+    },
+    {
       "id": "qou-9aor",
       "title": "Issue #10300: Bond rule for any number of particles: what holds, and why the three-particle rule stops at N=3",
       "status": "todo",
@@ -32950,6 +33160,21 @@
       "page": "qou-9xla/"
     },
     {
+      "id": "qou-9xlm",
+      "title": "Formalise in Lean the cited result prop:thurston-volume-additivity (provedIn thurston1978)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-pcit",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T01:15:00Z",
+      "updatedAt": "2026-12-12T01:15:00Z",
+      "preview": "Block `prop:thurston-volume-additivity` (folio/quantum-observable-universe/mass-theory/thurston-volume-additivity.ts) is provedIn `thurston1978` (Ch. 4 and Ch. 7 (Milnor's appendix: ideal-tetrahedron hyperbolic volume via the Lobachevsky/Bloch–Wigner function, unique maximum at regular shape e^{iπ/3}, and Vol(S³ \\\\ 4_1) = 2 v_3); triangulation-independence via Gromov simplicial volume in francavig",
+      "file": "beans/defs/qou-9xlm--formalise-thurston-volume-additivity-in-lean.md",
+      "page": "qou-9xlm/"
+    },
+    {
       "id": "qou-9y2q",
       "title": "RC drain: emergence-to-quantum-flat (agreement stale)",
       "status": "in-progress",
@@ -34118,6 +34343,21 @@
       "preview": "## Why this bean exists\n\n`qou-rhyp` closed eleven of the twelve hypotheses\n`FiveTwoLevelSevenLadder.numerators_original_form` takes. **This is the twelfth**,\nand it now carries the whole branch on its own, so it gets its own bean rather\nthan staying a bullet inside a bean about something else.\n\n## The statement\n\nFor `x, y ∈ (0,1)` with the Rogers `L`:\n\n    L x + L y - L (x·y) - L (x(1-y)/(1-x·y)) ",
       "file": "beans/defs/qou-abel--prove-abels-five-term-relation-on-0-1-the-last-input-to-the-numerators.md",
       "page": "qou-abel/"
+    },
+    {
+      "id": "qou-abi9",
+      "title": "Formalise in Lean the cited result prop:field-gs-criterion (provedIn li2002)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-pcit",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T01:15:00Z",
+      "updatedAt": "2026-12-12T01:15:00Z",
+      "preview": "Block `prop:field-gs-criterion` (folio/leitner2005-formal-groups/groebner-shirshov-bases/field-gs-criterion.ts) is provedIn `li2002` (Ch. 2, §2.4, Prop. 4.2). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". Filed under epic qou-pcit; the block now carries `tracking: [\"qou-abi9\"]`.\n\nThe block's lean.ref today is `leitner2005:GroebnerSh",
+      "file": "beans/defs/qou-abi9--formalise-field-gs-criterion-in-lean.md",
+      "page": "qou-abi9/"
     },
     {
       "id": "qou-abke",
@@ -38286,6 +38526,21 @@
       "page": "qou-bffz/"
     },
     {
+      "id": "qou-bfmq",
+      "title": "Formalise in Lean the cited result prop:quantum-weight-multiplicities (provedIn chari1994guide)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-pcit",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T01:15:00Z",
+      "updatedAt": "2026-12-12T01:15:00Z",
+      "preview": "Block `prop:quantum-weight-multiplicities` (folio/quantum-observable-universe/eightfold-way/quantum-weight-multiplicities.ts) is provedIn `chari1994guide` (Ch. 10, §10.1 (generic q; after Lusztig and Rosso 1988, Thm 2)). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". Filed under epic qou-pcit; the block now carries `tracking: [\"qou-b",
+      "file": "beans/defs/qou-bfmq--formalise-quantum-weight-multiplicities-in-lean.md",
+      "page": "qou-bfmq/"
+    },
+    {
       "id": "qou-bfrr",
       "title": "Navbar shut: chapters leave an empty band — condense the shut rail (owner choice)",
       "status": "completed",
@@ -40298,6 +40553,21 @@
       "page": "qou-c74x/"
     },
     {
+      "id": "qou-c7bo",
+      "title": "Formalise in Lean the cited result prop:coloured-jones-q-holonomic (provedIn garoufalidis-le-2005)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-pcit",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T01:15:00Z",
+      "updatedAt": "2026-12-12T01:15:00Z",
+      "preview": "Block `prop:coloured-jones-q-holonomic` (folio/quantum-observable-universe/mass-theory/coloured-jones-q-holonomic.ts) is provedIn `garoufalidis-le-2005` (Thm 1). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". Filed under epic qou-pcit; the block now carries `tracking: [\"qou-c7bo\"]`.\n\nThe block has no lean.ref yet.\n\n## Done when\n\nA ri",
+      "file": "beans/defs/qou-c7bo--formalise-coloured-jones-q-holonomic-in-lean.md",
+      "page": "qou-c7bo/"
+    },
+    {
       "id": "qou-c7e3",
       "title": "A3-s1 (parent qou-ulrx): Gram matrix of trM on H3A basis + nondegeneracy at generic q",
       "status": "completed",
@@ -41993,7 +42263,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T15:20:00Z",
-      "updatedAt": "2026-12-06T22:40:00Z",
+      "updatedAt": "2026-12-12T02:03:00Z",
       "preview": "User, 2026-12-04 15:04Z, verbatim: \"you sthould be getting ready to stall - update you rhadover doc/bean. have sibligns add current status/PR/branches/beans to their own scetion. give LINK to bean here\".\n\n**HANDOVER 2026-12-06: read section 8 first (what changed in 48 h, sibling table, update instructions).**\n\n**Purpose.** When the QOU project coordinator is recycled, a fresh coordinator reads THI",
       "file": "beans/defs/qou-cohd--handoff-qou-project-coordinator-swarm-state-2026-12-04.md",
       "page": "qou-cohd/"
@@ -42117,6 +42387,21 @@
       "preview": "Source: owner evening paste 2026-11-30, claim register docs/external/2026-11-30-owner-paste-triage-steps-photon-charp.md (branch claude/mtower-paste-triage-2026-11-30), rows P4, P5, P10. Verified: at (Z/13, q=4) q, q-1, q^2+1 are units but [3]_q = 0, so 1/[k+1] is not in the base ring; at (Z/7, q=4) 1 - hbar_q^2 = (2q-1)/q^2 has 2q-1 = 0, so the ruled tower factor 1/(1-hbar_q^2) (#10309) needs (2q",
       "file": "beans/defs/qou-cpgt--charp-denominator-gate.md",
       "page": "qou-cpgt/"
+    },
+    {
+      "id": "qou-cphx",
+      "title": "Formalise in Lean the cited result prop:borromean-markov-trace-closed-form (provedIn murasugi1996)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-pcit",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T01:15:00Z",
+      "updatedAt": "2026-12-12T01:15:00Z",
+      "preview": "Block `prop:borromean-markov-trace-closed-form` (folio/quantum-observable-universe/mass-endomorphism/borromean-markov-trace-closed-form.ts) is provedIn `murasugi1996` (Ch. 10 (Jones polynomial V(B_3, t) = −t⁻³ + 3t⁻² − 2t⁻¹ + 4 − 2t + 3t² − t³ of the Borromean rings; 3-component Markov-trace closure normalisation tr_M = V/[2]_q² in jones1987, §11)). Owner 2026-12-11, verbatim: \"external citation c",
+      "file": "beans/defs/qou-cphx--formalise-borromean-markov-trace-closed-form-in-lean.md",
+      "page": "qou-cphx/"
     },
     {
       "id": "qou-cq2n",
@@ -43349,6 +43634,21 @@
       "preview": "## Closed 2026-11-15 (owner tap, E1 bean triage)\n\nProved: `syt_content_tuple_injective` at `QOU/BraidKnot/JucysMurphyOV.lean:765`. lean-direct exits 0 with no sorry on main 0d4e4a005e.",
       "file": "beans/defs/qou-d6ns--prove-jucysmurphysyt-content-tuple-injective.md",
       "page": "qou-d6ns/"
+    },
+    {
+      "id": "qou-d6of",
+      "title": "Formalise in Lean the cited result prop:bn-mtc-action (provedIn kassel1995)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-pcit",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T01:15:00Z",
+      "updatedAt": "2026-12-12T01:15:00Z",
+      "preview": "Block `prop:bn-mtc-action` (folio/quantum-observable-universe/fluid-dynamics/bn-mtc-action.ts) is provedIn `kassel1995` (Ch. XIII, §XIII.2, Prop. XIII.2.2 (braid-group representation on V^{⊗n} in a braided monoidal category; factors through S_n iff c_{V,V}² = id)). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". Filed under epic qou-p",
+      "file": "beans/defs/qou-d6of--formalise-bn-mtc-action-in-lean.md",
+      "page": "qou-d6of/"
     },
     {
       "id": "qou-d6zx",
@@ -44647,6 +44947,21 @@
       "preview": "rem:st-is-median-resummation asserts st = L^med as an identity of two selection rules for a transseries, justified by one-series uniqueness (Watson/Nevanlinna-Sokal) on the analytic side. A remark should record that for a transseries the identification additionally needs the sum over sectors to converge, cite the partial-series criterion, and note the 4_1 case where that convergence is argued (rad",
       "file": "beans/defs/qou-dmar--remark-interpreting-230208363v2pdf-at-remst-is-med.md",
       "page": "qou-dmar/"
+    },
+    {
+      "id": "qou-dme6",
+      "title": "Formalise in Lean the cited result prop:closed-braid-connected-sum (provedIn birman1974)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-pcit",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T01:15:00Z",
+      "updatedAt": "2026-12-12T01:15:00Z",
+      "preview": "Block `prop:closed-braid-connected-sum` (folio/quantum-observable-universe/braids-and-knots/closed-braid-connected-sum.ts) is provedIn `birman1974` (Ch. 2 (closed-braid connected sum along a shared strand)). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". Filed under epic qou-pcit; the block now carries `tracking: [\"qou-dme6\"]`.\n\nThe ",
+      "file": "beans/defs/qou-dme6--formalise-closed-braid-connected-sum-in-lean.md",
+      "page": "qou-dme6/"
     },
     {
       "id": "qou-dmkk",
@@ -47332,7 +47647,7 @@
       "status": "todo",
       "type": "task",
       "priority": "normal",
-      "parent": "",
+      "parent": "qou-pcit",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-11T05:06:06Z",
@@ -47595,6 +47910,21 @@
       "preview": "folio/quantum-observable-universe/quantum-observable-universes/q-logarithm-unique.ts — result-completeness finding `agreement|stale` on main dff81ab26. Claimed by thread \"Drain observable-universes proofs, second half\".\n\n## Done when\nThe block leaves the result-completeness findings (baseline entry drained), via an independent agreement review, a tracking bean, a provedIn citation, or an owner-app",
       "file": "beans/defs/qou-er8p--rc-drain-q-logarithm-unique-agreement-stale.md",
       "page": "qou-er8p/"
+    },
+    {
+      "id": "qou-erc1",
+      "title": "Formalise in Lean the cited result prop:skein-generation (provedIn lickorish1997)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-pcit",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T01:15:00Z",
+      "updatedAt": "2026-12-12T01:15:00Z",
+      "preview": "Block `prop:skein-generation` (folio/quantum-observable-universe/mass-theory/skein-generation.ts) is provedIn `lickorish1997` (Ch. 15, Thm. 15.2 (existence and uniqueness of the two-variable HOMFLYPT polynomial on oriented links in S³, giving freeness of Sk(S³) of rank one on the unknot)). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean",
+      "file": "beans/defs/qou-erc1--formalise-skein-generation-in-lean.md",
+      "page": "qou-erc1/"
     },
     {
       "id": "qou-erp1",
@@ -51452,6 +51782,21 @@
       "preview": "From the graph-theory analysis of 2026-11-29 (project file graph-theory-bring-2026-11-29/report.md). Option C, deferred. Define the medial graph M as the canonical alternating diagram on the map, Gamma and Gamma* as its Tait graphs, cite Thistlethwaite 1987, Kauffman 1989, Bollobas-Riordan 2002, Chmutov-Pak 2007, Dasbach et al 2008. CAVEAT (Gemini critique forwarded by owner): the text must distin",
       "file": "beans/defs/qou-g9bi--exposition-knots-through-the-bring-map-medial-link.md",
       "page": "qou-g9bi/"
+    },
+    {
+      "id": "qou-g9ol",
+      "title": "Formalise in Lean the cited result prop:lr-coefficient-hecke (provedIn macdonald1995)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-pcit",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T01:15:00Z",
+      "updatedAt": "2026-12-12T01:15:00Z",
+      "preview": "Block `prop:lr-coefficient-hecke` (folio/quantum-observable-universe/mass-theory/lr-coefficient-hecke.ts) is provedIn `macdonald1995` (Ch. I, §9 (Littlewood–Richardson rule and Yamanouchi skew-tableau count); q-invariance of parabolic restriction multiplicities for semisimple H_n(q) via Tits's deformation theorem in geckpfeiffer2000, Ch. 7). Owner 2026-12-11, verbatim: \"external citation counts as",
+      "file": "beans/defs/qou-g9ol--formalise-lr-coefficient-hecke-in-lean.md",
+      "page": "qou-g9ol/"
     },
     {
       "id": "qou-g9u8",
@@ -55318,6 +55663,21 @@
       "page": "qou-hqo3/"
     },
     {
+      "id": "qou-hqpv",
+      "title": "Formalise in Lean the cited result prop:wedderburn-trace-identity (provedIn wenzl1988)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-pcit",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T01:15:00Z",
+      "updatedAt": "2026-12-12T01:15:00Z",
+      "preview": "Block `prop:wedderburn-trace-identity` (folio/quantum-observable-universe/mass-theory/wedderburn-trace-identity.ts) is provedIn `wenzl1988` (§2–§3, Thm. 3.4 (Wedderburn decomposition tr_M = Σ_{λ⊢n} y_λ χ^λ of the normalised Markov trace on semisimple H_n(q), giving 1 = tr_M(1) = Σ_{λ⊢n} d_λ y_λ(q); see also jones1987, §5)). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but t",
+      "file": "beans/defs/qou-hqpv--formalise-wedderburn-trace-identity-in-lean.md",
+      "page": "qou-hqpv/"
+    },
+    {
       "id": "qou-hqzr",
       "title": "H4-2: Fubini reduction — hypVolume(chimney) = base lintegral of the fibre mass",
       "status": "completed",
@@ -56593,6 +56953,21 @@
       "preview": "## Summary of Changes\n\nSession log closed 2026-10-04 (owner decision 2): open children were reparented to programme epics and prose follow-ups extracted as their own beans. Kept as a record, not deleted.",
       "file": "beans/defs/qou-i8tb--session-thread2-lean-certify-s3s4-fake-degree-delt.md",
       "page": "qou-i8tb/"
+    },
+    {
+      "id": "qou-i8u9",
+      "title": "Formalise in Lean the cited result prop:q-gaussian-obstruction-at-q0 (provedIn bozejko-speicher1991)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-pcit",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T01:15:00Z",
+      "updatedAt": "2026-12-12T01:15:00Z",
+      "preview": "Block `prop:q-gaussian-obstruction-at-q0` (folio/quantum-observable-universe/quantum-observable-universes/q-gaussian-obstruction-at-q0.ts) is provedIn `bozejko-speicher1991` (Thm. 1–2 (Fock-space positivity of the q-commutation relations holds iff −1 ≤ q ≤ 1; Touchard crossing moments and q-Hermite three-term Jacobi coefficients [k]_q; Hamburger Hankel criterion in simon1998)). Owner 2026-12-11, v",
+      "file": "beans/defs/qou-i8u9--formalise-q-gaussian-obstruction-at-q0-in-lean.md",
+      "page": "qou-i8u9/"
     },
     {
       "id": "qou-i912",
@@ -61292,6 +61667,21 @@
       "page": "qou-jy1r/"
     },
     {
+      "id": "qou-jyax",
+      "title": "Formalise in Lean the cited result prop:hoefsmit-seminormal-form (provedIn hoefsmit1974)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-pcit",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T01:15:00Z",
+      "updatedAt": "2026-12-12T01:15:00Z",
+      "preview": "Block `prop:hoefsmit-seminormal-form` (folio/quantum-observable-universe/braids-and-knots/hoefsmit-seminormal-form.ts) is provedIn `hoefsmit1974` (Ch. 2, Thm. 2.2.14 (seminormal matrix representation of Iwahori–Hecke algebras of type A on standard Young tableaux; see also wenzl1988, §2)). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\"",
+      "file": "beans/defs/qou-jyax--formalise-hoefsmit-seminormal-form-in-lean.md",
+      "page": "qou-jyax/"
+    },
+    {
       "id": "qou-jyqd",
       "title": "convention-C audit skips _deprecated, but two deprecated producers are still named by content",
       "status": "todo",
@@ -62451,6 +62841,21 @@
       "preview": "Extract to library/<doc>/candidates.json with locators; FormalBridgeA.DrinfeldJimboConj cites Thm A'' p.3.\n\nDone 2026-11-29: 4 claims added (Drinfeld A''; Le-Murakami Thm 8, rationality corollary, Phi_KZ MZV proposition). Findings: (1) FormalBridgeA.DrinfeldJimboConj is not Thm A'' nor a special case: needs Drinfeld 1990 Quasi-Hopf (Drinfeld-Kohno twist equivalence, not held), Thm B over Q, Thm A ",
       "file": "beans/defs/qou-kcm3--library-claims-drinfeld-1991-thm-a-le-murakami-rat.md",
       "page": "qou-kcm3/"
+    },
+    {
+      "id": "qou-kd9k",
+      "title": "Formalise in Lean the cited result prop:spin-labels (provedIn kassel1995)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-pcit",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T01:15:00Z",
+      "updatedAt": "2026-12-12T01:15:00Z",
+      "preview": "Block `prop:spin-labels` (folio/quantum-observable-universe/quantum-observable-universes/spin-labels.ts) is provedIn `kassel1995` (Ch. VI (simple U_q(sl(2))-modules, q not a root of unity); Ch. V for q = 1). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". Filed under epic qou-pcit; the block now carries `tracking: [\"qou-kd9k\"]`.\n\nThe ",
+      "file": "beans/defs/qou-kd9k--formalise-spin-labels-in-lean.md",
+      "page": "qou-kd9k/"
     },
     {
       "id": "qou-kdh5",
@@ -64731,6 +65136,21 @@
       "page": "qou-lbth/"
     },
     {
+      "id": "qou-lby1",
+      "title": "Formalise in Lean the cited result prop:y-lambda-recipe-from-partition (provedIn wenzl1988)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-pcit",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T01:15:00Z",
+      "updatedAt": "2026-12-12T01:15:00Z",
+      "preview": "Block `prop:y-lambda-recipe-from-partition` (folio/quantum-observable-universe/mass-theory/y-lambda-recipe-from-partition.ts) is provedIn `wenzl1988` (Thm. 3.4 and Cor. 3.6 (closed-form Markov trace weights y_λ on H_n(q) at level r via Schur principal specialisation s_λ(1,…,Q^{r-1})/[r]_Q^n; hook-content product in macdonald1995, Ch. I, §3, Ex. 1)). Owner 2026-12-11, verbatim: \"external citation c",
+      "file": "beans/defs/qou-lby1--formalise-y-lambda-recipe-from-partition-in-lean.md",
+      "page": "qou-lby1/"
+    },
+    {
       "id": "qou-lc07",
       "title": "Refresh the warm Lean paper cache (newest seed is 2026-11-25)",
       "status": "completed",
@@ -65631,6 +66051,21 @@
       "page": "qou-lp5d/"
     },
     {
+      "id": "qou-lpa6",
+      "title": "Formalise in Lean the cited result prop:chirality-writhe-ribbon-derivation (provedIn mathas1999)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-pcit",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T01:15:00Z",
+      "updatedAt": "2026-12-12T01:15:00Z",
+      "preview": "Block `prop:chirality-writhe-ribbon-derivation` (folio/quantum-observable-universe/mass-endomorphism/chirality-writhe-ribbon-derivation.ts) is provedIn `mathas1999` (Ch. 3, Cor. 3.29 (central full twist Δ_n² = J_2⋯J_n acts on V_λ by q^{2κ_λ}, giving ribbon-twist eigenvalue q^{2κ_λ/n}); ribbon-category framing twist under writhe w in kassel1995, Ch. XIV). Owner 2026-12-11, verbatim: \"external citat",
+      "file": "beans/defs/qou-lpa6--formalise-chirality-writhe-ribbon-derivation-in-lean.md",
+      "page": "qou-lpa6/"
+    },
+    {
       "id": "qou-lpdr",
       "title": "Drain the float LP/SDP solves the widened nonexact-compute ratchet exposed",
       "status": "in-progress",
@@ -66412,7 +66847,7 @@
       "status": "todo",
       "type": "task",
       "priority": "normal",
-      "parent": "",
+      "parent": "qou-pcit",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-11T05:06:06Z",
@@ -70054,7 +70489,7 @@
       "status": "todo",
       "type": "task",
       "priority": "normal",
-      "parent": "",
+      "parent": "qou-pcit",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-11T05:06:06Z",
@@ -70647,6 +71082,21 @@
       "preview": "lifting-and-descent/motivic-perpetual-obstruction.lean: genuinely open conjecture.\n\n\n## Closed 2026-08-22 — the file was right, the conclusion was not\n\nThis bean reads: *\"lifting-and-descent/motivic-perpetual-obstruction.lean:\ngenuinely open conjecture.\"* The file did contain a `sorry`. But the block's\n`lean.ref` was meant for\n`lean/QOU/LiftingDescent/MotivicPerpetualObstruction.lean`, which prove",
       "file": "beans/defs/qou-ngac--conjecture-motivic-perpetual-obstruction.md",
       "page": "qou-ngac/"
+    },
+    {
+      "id": "qou-ngcs",
+      "title": "Formalise UGB Theorem 2 beyond free algebras",
+      "status": "todo",
+      "type": "task",
+      "priority": "",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T02:44:18Z",
+      "updatedAt": "2026-12-12T02:44:18Z",
+      "preview": "PR 13708 narrowed ugb-main-theorem-statement to the free associative algebra (theorem2_free). Open: general R-algebra free as module without quasi-zeros.",
+      "file": "beans/defs/qou-ngcs--formalise-ugb-theorem-2-beyond-free-algebras.md",
+      "page": "qou-ngcs/"
     },
     {
       "id": "qou-ngf9",
@@ -73332,6 +73782,21 @@
       "preview": "**For agy.** Owner request 2026-11-28: \"What do we need from the on how quantum resonance happens?\" then \"Bean it up for anti-gravity retrieve and ingest\". List supplied by the thread \"Prove coherent q-tower structure survives collisions\", plus the coordinator's topics (resonances as poles / Gamow states, Fermi golden rule, Floquet-Bloch, photon-lattice coupling). Open access only.\n\n## Papers\n- [x",
       "file": "beans/defs/qou-oars--agy-ingest-oa-quantum-resonance-sources.md",
       "page": "qou-oars/"
+    },
+    {
+      "id": "qou-oarv",
+      "title": "Formalise in Lean the cited result prop:exterior-square-borromean (provedIn fulton-harris1991)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-pcit",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T01:15:00Z",
+      "updatedAt": "2026-12-12T01:15:00Z",
+      "preview": "Block `prop:exterior-square-borromean` (folio/quantum-observable-universe/mass-theory/exterior-square-borromean.ts) is provedIn `fulton-harris1991` (Lecture 4, §4.1, Prop. 4.12 and Ex. 4.6 (exterior powers Λ^k V_{(n-1,1)} of the standard representation of S_n are the hook Specht modules V_{(n-k,1^k)}, giving Λ²(1 ⊕ V_{(9,1)}) ≅ V_{(9,1)} ⊕ V_{(8,1,1)} of dimension 9 + 36 = 45)). Owner 2026-12-11, ",
+      "file": "beans/defs/qou-oarv--formalise-exterior-square-borromean-in-lean.md",
+      "page": "qou-oarv/"
     },
     {
       "id": "qou-oatr",
@@ -76070,6 +76535,21 @@
       "preview": "## LANDED (PR #7284) — the prune, and it is sorry-free\n\nThe mutual O'Hara channel is integrable WITHOUT O'Hara's theorem.\n\nWHY IT LOOKED EXPENSIVE: the DIAGONAL. On one component, as s -> t the ambient\ndistance goes to zero and 1/|gamma(s)-gamma(t)|^2 blows up; that the intrinsic\nsubtraction still leaves something finite IS O'Hara's theorem -- analysis, not\ninfrastructure.\n\nWHY IT IS NOT: qou-o6ml",
       "file": "beans/defs/qou-pc85--em-linking-route-2-the-mutual-ohara-channel-is-int.md",
       "page": "qou-pc85/"
+    },
+    {
+      "id": "qou-pcit",
+      "title": "Epic: formalise in Lean every result proved by citation (provedIn)",
+      "status": "in-progress",
+      "type": "epic",
+      "priority": "high",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T01:10:00Z",
+      "updatedAt": "2026-12-12T01:10:00Z",
+      "preview": "Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". Every block with `provedIn` carries a bean (`tracking: [\"qou-xxxx\"]`) that formalises the cited result in Lean, ring-first, no sorry.\n\nChildren: qou-vaxh, qou-eocf, qou-lxvm, qou-n7c8, and one bean per provedIn block that named none (filed 2026-12-12). Related: qou-mr0u, qou-rbib, qou-qy",
+      "file": "beans/defs/qou-pcit--formalise-every-cited-proof-in-lean.md",
+      "page": "qou-pcit/"
     },
     {
       "id": "qou-pco9",
@@ -81968,6 +82448,21 @@
       "page": "qou-r5up/"
     },
     {
+      "id": "qou-r5wd",
+      "title": "Formalise in Lean the cited result prop:jonquiere-cyclotomic-tate-rationality (provedIn lewin1981)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-pcit",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T01:15:00Z",
+      "updatedAt": "2026-12-12T01:15:00Z",
+      "preview": "Block `prop:jonquiere-cyclotomic-tate-rationality` (folio/quantum-observable-universe/mass-theory/jonquiere-cyclotomic-tate-rationality.ts) is provedIn `lewin1981` (Jonquière's inversion relation for Li_n(z), evaluated at z = ζ_K). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". Filed under epic qou-pcit; the block now carries `tracki",
+      "file": "beans/defs/qou-r5wd--formalise-jonquiere-cyclotomic-tate-rationality-in-lean.md",
+      "page": "qou-r5wd/"
+    },
+    {
       "id": "qou-r64l",
       "title": "PI-3: consume PI-1+PI-2 → prove Φ₁/Φ₂ is entire (zeros of two FaddeevPhi solutions coincide) ⇒ discharge PentagonRigidity.uniqueUpToScalar (currently §3b-cond open); the Faddeev-Kashaev growth/Hadamard selection of phiBProd",
       "status": "scrapped",
@@ -82423,7 +82918,7 @@
       "status": "todo",
       "type": "task",
       "priority": "normal",
-      "parent": "",
+      "parent": "qou-pcit",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-11T14:10:00Z",
@@ -84946,6 +85441,21 @@
       "page": "qou-s7ld/"
     },
     {
+      "id": "qou-s7qb",
+      "title": "Formalise in Lean the cited result thm:division (provedIn leitnerpawloski2004)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-pcit",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T01:15:00Z",
+      "updatedAt": "2026-12-12T01:15:00Z",
+      "preview": "Block `thm:division` (folio/leitner2005-formal-groups/groebner-shirshov-bases/division-theorem.ts) is provedIn `leitnerpawloski2004` (§2, Thm. 2). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". Filed under epic qou-pcit; the block now carries `tracking: [\"qou-s7qb\"]`.\n\nThe block's lean.ref today is `ugb:UGB.UnitalGroebner.MainTheorem",
+      "file": "beans/defs/qou-s7qb--formalise-division-in-lean.md",
+      "page": "qou-s7qb/"
+    },
+    {
       "id": "qou-s7z2",
       "title": "WenzlTowerStep at the Markov trace over the TL_n quotient (successor to the refuted qou-vndn)",
       "status": "todo",
@@ -85773,6 +86283,21 @@
       "preview": "folio/quantum-observable-universe/quantum-observable-universes/q-resolvent-unique.ts — result-completeness finding `agreement|disagree` on main dff81ab26. Claimed by thread \"Drain observable-universes proofs, second half\".\n\n## Done when\nThe block leaves the result-completeness findings (baseline entry drained), via an independent agreement review, a tracking bean, a provedIn citation, or an owner-",
       "file": "beans/defs/qou-sfgu--rc-drain-q-resolvent-unique-agreement-disagree.md",
       "page": "qou-sfgu/"
+    },
+    {
+      "id": "qou-sfpq",
+      "title": "Formalise Leitner GS Jacobi converse and infinite-basis PBW",
+      "status": "todo",
+      "type": "task",
+      "priority": "",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T02:44:18Z",
+      "updatedAt": "2026-12-12T02:44:18Z",
+      "preview": "PR 13708 narrowed jacobi-gs, pbw, pbw-corollary to finite basis (>=2) and the Jacobi=>GS direction. Open: converse (thesis proof gap, erratum E3.7) and infinite basis. Lean: LiePBW.lean prop_3_2_1_of_jacobi, cor_3_2_2_pbw.",
+      "file": "beans/defs/qou-sfpq--formalise-leitner-gs-jacobi-converse-and-infinite.md",
+      "page": "qou-sfpq/"
     },
     {
       "id": "qou-sfuo",
@@ -93293,6 +93818,21 @@
       "page": "qou-urh2/"
     },
     {
+      "id": "qou-urho",
+      "title": "Formalise in Lean the cited result prop:universal-braid-branching (provedIn wenzl1988)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-pcit",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T01:15:00Z",
+      "updatedAt": "2026-12-12T01:15:00Z",
+      "preview": "Block `prop:universal-braid-branching` (folio/quantum-observable-universe/mass-endomorphism/universal-braid-branching.ts) is provedIn `wenzl1988` (§2, Cor. 2.3 (iterated single-step Young-lattice branching V_λ↓_{H_m(q)} = ⊕_{μ⊢m} f^{λ/μ} V_μ for semisimple Iwahori–Hecke algebras, after hoefsmit1974, §2.3)). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to",
+      "file": "beans/defs/qou-urho--formalise-universal-braid-branching-in-lean.md",
+      "page": "qou-urho/"
+    },
+    {
       "id": "qou-urqb",
       "title": "kappa-tilde rungs at both anchors -> KC19 fit-free bridge test",
       "status": "completed",
@@ -94364,6 +94904,21 @@
       "page": "qou-v5sr/"
     },
     {
+      "id": "qou-v62n",
+      "title": "Formalise in Lean the cited result lem:generator-choice (provedIn madlenerreinert1993)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-pcit",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T01:15:00Z",
+      "updatedAt": "2026-12-12T01:15:00Z",
+      "preview": "Block `lem:generator-choice` (folio/unital-groebner-bases/unital-groebner-bases-chapter/generator-choice-lemma.ts) is provedIn `madlenerreinert1993` (§3 (reduction by unital Gröbner generators)). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". Filed under epic qou-pcit; the block now carries `tracking: [\"qou-v62n\"]`.\n\nThe block has no",
+      "file": "beans/defs/qou-v62n--formalise-generator-choice-in-lean.md",
+      "page": "qou-v62n/"
+    },
+    {
       "id": "qou-v6oz",
       "title": "Task5: close m_K/m_π EM-factor truncation-honesty gap — derive (3q²−1)/2q² or re-scope 47 ppb as truncation-dependent",
       "status": "completed",
@@ -94626,7 +95181,7 @@
       "status": "todo",
       "type": "task",
       "priority": "normal",
-      "parent": "",
+      "parent": "qou-pcit",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-11T05:06:06Z",
@@ -95885,6 +96440,21 @@
       "page": "qou-vs2i/"
     },
     {
+      "id": "qou-vs34",
+      "title": "Formalise in Lean the cited result prop:macdonald-hook-telescope (provedIn wenzl1988)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-pcit",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T01:15:00Z",
+      "updatedAt": "2026-12-12T01:15:00Z",
+      "preview": "Block `prop:macdonald-hook-telescope` (folio/quantum-observable-universe/mass-theory/macdonald-hook-telescope.ts) is provedIn `wenzl1988` (Thm. 3.4 and Cor. 3.5 (two-variable hook-content closed form for Ocneanu–Markov trace weights y_λ(q,z); Schur principal specialisation and Frobenius identity p_1^n = Σ f^μ s_μ in macdonald1995, Ch. I, §3, Ex. 1–3 and stanley1999, Ch. 7)). Owner 2026-12-11, verb",
+      "file": "beans/defs/qou-vs34--formalise-macdonald-hook-telescope-in-lean.md",
+      "page": "qou-vs34/"
+    },
+    {
       "id": "qou-vs6y",
       "title": "RC drain: categorical-fourier-transform-exists (agreement stale)",
       "status": "in-progress",
@@ -96500,6 +97070,21 @@
       "preview": "Formalized and wired into `QOU.lean` (`0 sorry`, `0 axiom`):\n- `QOU.MassEndomorphism.MurphyLagrangeCentralIdempotents`\n- `QOU.BraidKnot.BorromeanBrunnianStrandDeletion`\n- `QOU.Nuclear.BraneTowerExponentialDecayAndCPTClosure` (with upgraded 80-dps `computations/c_k_beta_decay_witness.py` & `c-k-beta-decay-bound.witness.json`, `scriptHash: 8a4da07e7001`).",
       "file": "beans/defs/qou-vz5i--checkpoint-4-conjecture-discharge-lean-4-modules-m.md",
       "page": "qou-vz5i/"
+    },
+    {
+      "id": "qou-vzfb",
+      "title": "Formalise in Lean the cited result thm:hyperelliptic-z5-classification (provedIn bolza1887)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-pcit",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T01:15:00Z",
+      "updatedAt": "2026-12-12T01:15:00Z",
+      "preview": "Block `thm:hyperelliptic-z5-classification` (folio/quantum-observable-universe/brings-surface/hyperelliptic-z5-classification.ts) is provedIn `bolza1887` (§6, pp. 66–69 (classification of genus-2 hyperelliptic Riemann surfaces admitting an order-5 automorphism commuting with the hyperelliptic involution: unique isomorphism class y^2 = x^5 - 1, minimal genus g = 2 since hyperellipticity requires g ",
+      "file": "beans/defs/qou-vzfb--formalise-hyperelliptic-z5-classification-in-lean.md",
+      "page": "qou-vzfb/"
     },
     {
       "id": "qou-w02s",
@@ -98867,6 +99452,21 @@
       "page": "qou-wpyh/"
     },
     {
+      "id": "qou-wq2k",
+      "title": "Formalise in Lean the cited result prop:field-normal-forms (provedIn li2002)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-pcit",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T01:15:00Z",
+      "updatedAt": "2026-12-12T01:15:00Z",
+      "preview": "Block `prop:field-normal-forms` (folio/leitner2005-formal-groups/groebner-shirshov-bases/field-normal-forms.ts) is provedIn `li2002` (Ch. 2, §2.3, Thm. 3.1). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". Filed under epic qou-pcit; the block now carries `tracking: [\"qou-wq2k\"]`.\n\nThe block's lean.ref today is `leitner2005:GroebnerShi",
+      "file": "beans/defs/qou-wq2k--formalise-field-normal-forms-in-lean.md",
+      "page": "qou-wq2k/"
+    },
+    {
       "id": "qou-wqm3",
       "title": "Exact LP inputs and backend for 4 pyhecke lp_dual_solver producers (rho_k_h3a_gg_trajectory, borromean-axial-coupling, lp_confinement_nf_forcing, hbond_vdw_sdp)",
       "status": "completed",
@@ -99411,6 +100011,21 @@
       "preview": "Blocks: operator_selection_lp, atomic_lp_stability (2), shell_filling_rule (3), lp_dual_stability, confinement_frobenius_reciprocity. Need Mathlib LP strong-duality theorem (no duality gap for bounded LP). Ref: [bertsimas1997]\n\n- Round 82 (`lane-e667`): Formalized `qou-71ma`, `qou-n226`, `qou-oilr`, `qou-omuz`, `qou-wxmm` in `QOU.Foundations.ValuationGradeSelectionUpperHalfPlaneNonDegeneracyTwiste",
       "file": "beans/defs/qou-wxmm--infra-lp-strong-duality-sdp-feasibility-bertsimas.md",
       "page": "qou-wxmm/"
+    },
+    {
+      "id": "qou-wxyt",
+      "title": "Formalise in Lean the cited result lem:piece-a-specht-character-trace (provedIn jucys1974)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-pcit",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T01:15:00Z",
+      "updatedAt": "2026-12-12T01:15:00Z",
+      "preview": "Block `lem:piece-a-specht-character-trace` (folio/quantum-observable-universe/mass-theory/piece-a-specht-character-trace.ts) is provedIn `jucys1974` (symmetric polynomials in Jucys–Murphy elements act on S^μ by content symmetric functions (giving Tr_{S^μ}(Σ L_i²) = dim S^μ · Σ_{□∈μ} c(□)²); regular-representation trace via Artin–Wedderburn in sagan2001, Ch. 1–2). Owner 2026-12-11, verbatim: \"exter",
+      "file": "beans/defs/qou-wxyt--formalise-piece-a-specht-character-trace-in-lean.md",
+      "page": "qou-wxyt/"
     },
     {
       "id": "qou-wy2h",
@@ -101086,6 +101701,21 @@
       "page": "qou-xksw/"
     },
     {
+      "id": "qou-xkvn",
+      "title": "Formalise in Lean the cited result prop:alexander-theorem (provedIn alexander1923)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-pcit",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T01:15:00Z",
+      "updatedAt": "2026-12-12T01:15:00Z",
+      "preview": "Block `prop:alexander-theorem` (folio/quantum-observable-universe/braids-and-knots/alexander-theorem.ts) is provedIn `alexander1923` (the lemma of the paper; modern account in birman1974, Ch. 2). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". Filed under epic qou-pcit; the block now carries `tracking: [\"qou-xkvn\"]`.\n\nThe block's lean",
+      "file": "beans/defs/qou-xkvn--formalise-alexander-theorem-in-lean.md",
+      "page": "qou-xkvn/"
+    },
+    {
       "id": "qou-xl24",
       "title": "Settle conj:weyl-balanced-finite-qdilog-scale: C9-Λ (Weyl-balanced): the nine-strand release scale",
       "status": "todo",
@@ -101930,6 +102560,21 @@
       "preview": "Opened 2026-09-04 from the `qou-mu1h` / `qou-bygw` post-mortem. **Has results\nalready** — this is not a speculative bean.\n\n## The correction that makes it work\n\nLast turn I recommended this direction on the grounds that `prop:wigner-np-pairing`\nties the np preference to the SELF-CONJUGATE `(2,2) |- 4` partition. **That reason\nis false as a general mechanism.** Self-conjugate partitions surviving c",
       "file": "beans/defs/qou-xwur--isospin-lives-in-the-two-row-partition-channel-not.md",
       "page": "qou-xwur/"
+    },
+    {
+      "id": "qou-xx66",
+      "title": "Formalise in Lean the cited result lem:nucleon-borromean-topology (provedIn thurston1978)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-pcit",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-12T01:15:00Z",
+      "updatedAt": "2026-12-12T01:15:00Z",
+      "preview": "Block `lem:nucleon-borromean-topology` (folio/quantum-observable-universe/mass-theory/nucleon-borromean-topology.ts) is provedIn `thurston1978` (Ch. 6: the Gromov norm, hence the hyperbolic volume, of a Seifert-fibred link complement such as the Hopf link's is 0). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". Filed under epic qou-pc",
+      "file": "beans/defs/qou-xx66--formalise-nucleon-borromean-topology-in-lean.md",
+      "page": "qou-xx66/"
     },
     {
       "id": "qou-xx9f",
@@ -113307,8 +113952,8 @@
         "page": "qou-ufju/"
       }
     ],
-    "orphanOpen": 567,
-    "openTotal": 2416,
+    "orphanOpen": 609,
+    "openTotal": 2458,
     "coveredOpen": 1836,
     "duplicateIds": 0
   }

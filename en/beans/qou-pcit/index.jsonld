@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-pcit",
+  "dcterms:title": "Epic: formalise in Lean every result proved by citation (provedIn)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-12T01:10:00Z",
+  "dcterms:modified": "2026-12-12T01:10:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-pcit--formalise-every-cited-proof-in-lean.md"
+  },
+  "dcterms:description": "Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". Every block with `provedIn` carries a bean (`tracking: [\"qou-xxxx\"]`) that formalises the cited result in Lean, ring-first, no sorry.\n\nChildren: qou-vaxh, qou-eocf, qou-lxvm, qou-n7c8, and one bean per provedIn block that named none (filed 2026-12-12). Related: qou-mr0u, qou-rbib, qou-qy9v."
+}

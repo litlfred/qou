@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-4pk3",
+  "dcterms:title": "Formalise in Lean the cited result prop:three-parameters-wedderburn (provedIn geckpfeiffer2000)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-12T01:15:00Z",
+  "dcterms:modified": "2026-12-12T01:15:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pcit/",
+    "dcterms:identifier": "qou-pcit",
+    "dcterms:title": "Epic: formalise in Lean every result proved by citation (provedIn)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4pk3--formalise-three-parameters-wedderburn-in-lean.md"
+  },
+  "dcterms:description": "Block `prop:three-parameters-wedderburn` (folio/quantum-observable-universe/mass-theory/three-parameters-wedderburn.ts) is provedIn `geckpfeiffer2000` (Ch. 7–8 (Tits's deformation theorem and Wedderburn–Artin decomposition H_n(q) ≅ ⊕_{λ⊢n} M_{f^λ}(K) of split semisimple Iwahori–Hecke algebras, specialised to n = 3: K ⊕ M_2(K) ⊕ K of dimension 1² + 2² + 1² = 6 with dim Z(H_3(q)) = 3)). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". Filed under epic qou-pcit; the block now carries `tracking: [\"qou-4pk3\"]`.\n\nThe block's lean.ref today is `qou:HeckeTemperleyLieb.three_parameters_wedderburn`; check whether it states the cited result or is a partial model/wrapper.\n\n## Done when\n\nA ring-first Lean theorem (generic commutative ring where the statement allows, §7c; no sorryAx; lean-direct exit 0 with `-DautoImplicit=false`) states the cited result as the block states it, and the block's lean.ref points at it. Or: the owner rules the citation sufficient for this block and the bean is closed with that ruling quoted."
+}

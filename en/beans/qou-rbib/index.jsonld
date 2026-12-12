@@ -12,6 +12,11 @@
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-11T14:10:00Z",
   "dcterms:modified": "2026-12-11T14:10:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pcit/",
+    "dcterms:identifier": "qou-pcit",
+    "dcterms:title": "Epic: formalise in Lean every result proved by citation (provedIn)"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rbib--references-bib-cited-entries-without-source-json.md"
   },

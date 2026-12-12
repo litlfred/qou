@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-vs34",
+  "dcterms:title": "Formalise in Lean the cited result prop:macdonald-hook-telescope (provedIn wenzl1988)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-12T01:15:00Z",
+  "dcterms:modified": "2026-12-12T01:15:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pcit/",
+    "dcterms:identifier": "qou-pcit",
+    "dcterms:title": "Epic: formalise in Lean every result proved by citation (provedIn)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-vs34--formalise-macdonald-hook-telescope-in-lean.md"
+  },
+  "dcterms:description": "Block `prop:macdonald-hook-telescope` (folio/quantum-observable-universe/mass-theory/macdonald-hook-telescope.ts) is provedIn `wenzl1988` (Thm. 3.4 and Cor. 3.5 (two-variable hook-content closed form for Ocneanu–Markov trace weights y_λ(q,z); Schur principal specialisation and Frobenius identity p_1^n = Σ f^μ s_μ in macdonald1995, Ch. I, §3, Ex. 1–3 and stanley1999, Ch. 7)). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". Filed under epic qou-pcit; the block now carries `tracking: [\"qou-vs34\"]`.\n\nThe block's lean.ref today is `qou:QOU.BraidsAndKnots.macdonald_hook_telescope`; check whether it states the cited result or is a partial model/wrapper.\n\n## Done when\n\nA ring-first Lean theorem (generic commutative ring where the statement allows, §7c; no sorryAx; lean-direct exit 0 with `-DautoImplicit=false`) states the cited result as the block states it, and the block's lean.ref points at it. Or: the owner rules the citation sufficient for this block and the bean is closed with that ruling quoted."
+}

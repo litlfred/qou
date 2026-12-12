@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ngcs",
+  "dcterms:title": "Formalise UGB Theorem 2 beyond free algebras",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-12-12T02:44:18Z",
+  "dcterms:modified": "2026-12-12T02:44:18Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ngcs--formalise-ugb-theorem-2-beyond-free-algebras.md"
+  },
+  "dcterms:description": "PR 13708 narrowed ugb-main-theorem-statement to the free associative algebra (theorem2_free). Open: general R-algebra free as module without quasi-zeros."
+}

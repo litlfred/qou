@@ -30569,8 +30569,8 @@
         },
         {
           "path": "quantum-observable-universe/introduction/intro-named-choices.md",
-          "bytes": 39304,
-          "size": "38.4 KB"
+          "bytes": 41264,
+          "size": "40.3 KB"
         },
         {
           "path": "quantum-observable-universe/introduction/intro-named-choices.ts",
@@ -42929,8 +42929,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/DividedPowerSL2Tower.lean",
-          "bytes": 55687,
-          "size": "54.4 KB"
+          "bytes": 55849,
+          "size": "54.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/DoublyPeriodicLiouville.lean",
@@ -43294,7 +43294,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/HasseDavenportTwo.lean",
-          "bytes": 8510,
+          "bytes": 8498,
           "size": "8.3 KB"
         },
         {
@@ -49179,8 +49179,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/BracketCut.lean",
-          "bytes": 11060,
-          "size": "10.8 KB"
+          "bytes": 11268,
+          "size": "11.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/Braid/Eigenpair.lean",
