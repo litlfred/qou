@@ -36,3 +36,22 @@ Preregistered ([`PREREGISTRATION_objects.md`](../../computations/probes/deuteron
 | C edge share | 1/2, z_D, 1/4, 1/q, y₍₂₎ | −33.6 %, −18.7 %, −66.8 %, +19.6 %, −0.07 % (= A1). |
 
 Result: no declared object other than the underived y₍₂₎ reaches 1 %, and no unit in the corpus equals U*. 12 declared cells, 1 pass, and that pass has no derivation. Negative for A, B and C as stated (scope a: these constructions alone, not an exclusion of the ingredients).
+
+## Addendum 4: the two gaps separated, spin and isospin readings (owner cards 2026-12-12, "Both, in that order" and "Spin first, isospin backup")
+
+Scope (a). Nothing wired. Arithmetic only, from numbers already in this audit (b = E0 ln[2]_q = 2.9532 MeV, deuteron-anchored unit 2.2246 MeV). No new probe file; the numbers are reproduced by the one-line script in this section's last paragraph.
+
+**Literature first.** The corpus already holds the nearest statements: `2026-11-27-strand-end-merge-ceiling.md` (inter-nucleon bonds give about half of AME, the rest is a per-nucleon medium term s = 2.8787 MeV, which over-binds 2H x4.1) and `2026-12-04-binding-error-anatomy.md` (pairing, shell and half the asymmetry missing). Neither supplies a per-bond factor. The external comparison is the SEMF volume/surface split (comparison only, anti-fit).
+
+**Two separate gaps.**
+
+| Nucleus | Bonds n | AME B | AME / (n b) | Excess over n x 2.2246 | Excess per bond pair C(n,2) |
+|---|---|---|---|---|---|
+| 2H | 1 | 2.2246 | 0.7533 | 0 | - |
+| 3H | 3 | 8.4818 | 0.9573 | 1.808 | 0.603 |
+| 4He | 6 | 28.2957 | 1.5969 | 14.948 | 0.997 |
+
+1. Per-bond factor 0.7533. The y_(2) = [3]/[2]^2 weight reproduces it in the E0 tower unit only (earlier sections). Under the spin reading the strand label is (2) and the weight is y_(2); under the isospin reading it is (1,1) and y_(1,1) gives 0.730 MeV (-67 %). So the isospin backup fails for the deuteron at once; the spin reading survives as a Reading with no derivation of the weight.
+2. Growth with A. No pair-count law fits: the excess per bond pair is 0.603 and 0.997, so it is not constant. A fixed per-pair, per-triangle or per-tetrahedron coefficient cannot fit both nuclei with zero free parameters. The ratio of excesses, 8.27, is close to 2^3 = 8 = (6/3)^3 (excess ~ n^3 within 3 %). That was seen after the numbers were computed, from two points and one free coefficient, so it is not a pass and is recorded only as an observation.
+
+**Conclusion.** The two gaps are different objects. A=2,3,4 give three data points, which cannot identify a many-body law with one free coefficient. The next honest step is more nuclei (6Li, 7Li) on the ruled bond, which needs the port rule for K5 and up. That rule is not ruled.
