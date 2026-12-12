@@ -114,8 +114,9 @@ theorem heckeH_skewHowe_invariant (q : R) :
 `X12 q B` acts on the flavour factor by `(-q⁻¹) • B f`. -/
 theorem skewHowe_singlet_scalar_twist (q : R) (hq : q ≠ 0)
     {M : Type*} [AddCommGroup M] [Module R M] (B : M →ₗ[R] M) (f : M) :
-    X12 q B (pure (eps q) f) = pure (eps q) ((-q⁻¹) • B f) :=
-  X12_singlet q hq B f
+    X12 q B (pure (eps q) f) = pure (eps q) ((-q⁻¹) • B f) := by
+  have h := X12_singlet q (isUnit_iff_ne_zero.mpr hq) B f
+  rwa [Ring.inverse_eq_inv] at h
 
 /-- `polyP` is even, so `polyP (-q) = polyP q`. -/
 theorem polyP_neg_arg (q : R) : polyP (-q) = polyP q := by
