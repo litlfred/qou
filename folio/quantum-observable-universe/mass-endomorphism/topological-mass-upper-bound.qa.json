@@ -19,8 +19,25 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "minor",
         "evidence": "[first review 2026-11-21] The statement bounds m(rho) by norm tr_desc + sum_i norm tr_trans(rho, p_i). lean.ref QOU.Torsion.mass_upper_bound_localised resolves to the sibling. It proves, over any seminormed additive commutative group, that hsplit : total = descended + sum transient implies norm total <= norm descended + sum norm transient (norm_add_le, norm_sum_le); it is sorry-free. This is the inequality the statement asserts, with the split as a hypothesis. Not encoded: the split itself (tr(alpha) = tr_desc + sum tr_trans, supplied by the cat-eigenspace and cat-transient lemmas), and the identification m(rho) = norm of tr(alpha). Both are disclosed in the ts scope note, so this is an honest partial formalisation rather than a mismatch. The extra lemma transient_trace_eq_zero_of_global_compat is correct and relevant: under global trace compatibility every transient term vanishes. The module docstring calls the descent map an idempotent, a small slip; it is an involution whose +1 projection is idempotent."
+      },
+      {
+        "field_hash": {
+          "md": "e4aa7493e295",
+          "ts": "2868437bc2be",
+          "lean": "693cfd99f06f",
+          "lean_statement": "a092c8d6f6b0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-3-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T14:31:50.488Z",
+        "reviewed_sha": "5af65be7e3c17e2328f039e2f7436039a8c3fd1e",
+        "evidence": "TopologicalMassBoundData.mass_le: hypotheses (N) transcription R ->+* K into a seminormed ring, (T) mass = tr alpha, (K) alpha - descent alpha = sum_i x_i are the structure fields, exactly the statement's three named hypotheses; mass_split proves the ring identity by linearity of tr, and mass_upper_bound_localised applies the triangle inequality after phi. Narrative is the same two steps (split in R, norm after phi). Compiled rc=0, standard axioms."
       }
     ]
   },
-  "updated_at": "2026-11-21T08:05:24.096Z"
+  "updated_at": "2026-12-11T14:31:50.488Z"
 }

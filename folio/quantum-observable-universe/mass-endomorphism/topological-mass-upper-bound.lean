@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Normed.Group.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Module.LinearMap.Defs
+import Mathlib.Analysis.Normed.Ring.Basic
 
 /-!
 # QOU.Torsion.mass_upper_bound_localised — the proved half of the topological mass decomposition
@@ -54,6 +55,84 @@ theorem mass_upper_bound_localised {ι : Type*} (s : Finset ι)
     _ ≤ ‖descended‖ + ∑ i ∈ s, ‖transient i‖ := by
         gcongr
         exact norm_sum_le _ _
+
+section Transcribed
+
+/-! ### The bound with its hypotheses stated (2026-12-11)
+
+The mass `𝔪(ϱ)` lies in the ground ring `R`, which carries no order and no
+norm, so `𝔪(ϱ) ≤ …` has no meaning in `R` itself. The proposition is read after
+an archimedean transcription: a ring homomorphism `φ : R →+* K` into a
+seminormed ring `K` (for example evaluation of `ℚ(q)` at a point followed by an
+embedding into a normed field). `TopologicalMassBoundData` bundles the three
+hypotheses of `prop:topological-mass-upper-bound`:
+
+* (N) the transcription `φ`;
+* (T) the mass is the trace value of its integrand, `mass = tr α`;
+* (K) the transient component splits over the blow-up centres,
+  `α - τ̂ α = ∑ i ∈ centres, x i`.
+
+The split of the trace value is then proved, by linearity of `tr`, not assumed,
+and the bound follows from `mass_upper_bound_localised`. -/
+
+/-- The hypotheses of `prop:topological-mass-upper-bound`. `E` stands for
+`End(A_{n+1})` as an `R`-module, `tr` for the categorical trace, `descent` for
+the descent projection `τ̂_n`, `α` for the mass integrand and `x i` for the
+component of the transient part localised at the `i`-th blow-up centre. -/
+structure TopologicalMassBoundData (R E K ι : Type*) [CommRing R] [AddCommGroup E]
+    [Module R E] [SeminormedRing K] where
+  /-- (N) the archimedean transcription of the ground ring. -/
+  transcription : R →+* K
+  /-- The categorical trace on `End(A_{n+1})`. -/
+  tr : E →ₗ[R] R
+  /-- The descent projection `τ̂_n`. -/
+  descent : E →ₗ[R] E
+  /-- The mass integrand `α`. -/
+  α : E
+  /-- The mass `𝔪(ϱ)`, an element of the ground ring. -/
+  mass : R
+  /-- The blow-up centres. -/
+  centres : Finset ι
+  /-- The transient component localised at each centre. -/
+  x : ι → E
+  /-- (T) the mass is the trace value of its integrand. -/
+  mass_eq_trace : mass = tr α
+  /-- (K) the transient component is the sum of its localised components. -/
+  transient_split : α - descent α = ∑ i ∈ centres, x i
+
+namespace TopologicalMassBoundData
+
+variable {R E K ι : Type*} [CommRing R] [AddCommGroup E] [Module R E] [SeminormedRing K]
+
+/-- The descended trace value `tr_desc(ϱ) = tr(τ̂_n α)`. -/
+def trDesc (D : TopologicalMassBoundData R E K ι) : R := D.tr (D.descent D.α)
+
+/-- The transient trace value at the `i`-th centre, `tr_trans(ϱ, p_i) = tr(x_i)`. -/
+def trTrans (D : TopologicalMassBoundData R E K ι) (i : ι) : R := D.tr (D.x i)
+
+/-- The trace split, in the ground ring: `𝔪(ϱ) = tr_desc(ϱ) + ∑ᵢ tr_trans(ϱ, p_i)`.
+It is an identity in `R`, before any norm. -/
+theorem mass_split (D : TopologicalMassBoundData R E K ι) :
+    D.mass = D.trDesc + ∑ i ∈ D.centres, D.trTrans i := by
+  have h : D.α = D.descent D.α + ∑ i ∈ D.centres, D.x i := by
+    rw [← D.transient_split, add_sub_cancel]
+  rw [D.mass_eq_trace, trDesc, h, map_add, map_sum]
+  simp only [trTrans]
+  congr 1
+  rw [← h]
+
+/-- **`prop:topological-mass-upper-bound`.** After the transcription `φ`,
+`‖φ 𝔪(ϱ)‖ ≤ ‖φ tr_desc(ϱ)‖ + ∑ᵢ ‖φ tr_trans(ϱ, p_i)‖`. -/
+theorem mass_le (D : TopologicalMassBoundData R E K ι) :
+    ‖D.transcription D.mass‖ ≤
+      ‖D.transcription D.trDesc‖ +
+        ∑ i ∈ D.centres, ‖D.transcription (D.trTrans i)‖ := by
+  apply mass_upper_bound_localised D.centres
+  rw [D.mass_split, map_add, map_sum]
+
+end TopologicalMassBoundData
+
+end Transcribed
 
 section GlobalCompatibility
 

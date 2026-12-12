@@ -19,13 +19,18 @@
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-knot-eigenbasis-complete"
   ],
+  "cites": [
+    "references/jimbo1986",
+    "references/wenzl1988",
+    "references/geckpfeiffer2000"
+  ],
   "tags": [
     "braid-group",
     "hecke-algebra",
     "knot-invariant",
     "schur-weyl"
   ],
-  "leanRef": "qou:QOU.Braiding.knot_eigenbasis_complete",
+  "leanRef": "qou:QOU.Braiding.two_strand_decomposition",
   "text": "knot-eigenbasis-complete.md",
   "leanSource": "knot-eigenbasis-complete.lean",
   "provenance": "authored"
