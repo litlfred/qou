@@ -2,12 +2,12 @@
 # qou-np2o
 $schema: bean/1.0.0
 title: 'Derive the second-order n–p remainder (−1.33 % after K2)'
-status: in-progress
+status: completed
 type: task
 priority: high
 parent: qou-mfx1
 created_at: 2026-12-08T00:40:00Z
-updated_at: 2026-12-08T00:40:00Z
+updated_at: 2026-12-12T16:05:00Z
 ---
 
 Issue #13022. After K2 the scored m_n − m_p is −1.333 % (F_need = 1.013512, second order in q − 1).
@@ -32,3 +32,8 @@ electron none); shunts negative. Remaining second-order homes: t/3, [2]/2, the t
 coefficient exactly 3/2 ([2]/2 + tower), data ≈ 2.73. Charge vertex (#13044) wrong order; associator zero on traces
 (Lean trace_twist_invariant). Lean QOU/Nuclear/NPSecondOrderBudget.lean sorry-free. Remainder = a second-order piece the
 cell does not yet contain; no corpus candidate supplies it.
+
+2026-12-12: PR #13224 merged 2026-12-11. Done per "recorded as open": the remainder is a second-order piece (≈1.23 ℓ²)
+the cell does not contain; t/3, the tower, shunts, charge vertex and associator are excluded. Accounting page:
+https://claude.ai/artifact/JWca1WA8z2pHBvAnoh4ahf. Sibling candidates since: PR #13260 (type-B Higgs pole), #13268
+(Borromean diquark quadrupole, conditional +0.62 %).
