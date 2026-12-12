@@ -60,3 +60,16 @@ a zero-fit pairing term would have to be derived, not read off, and none is. Wha
 Predictions: (a) shell off worsens binding and beta in every rule and R3 still beats baseline-without-shell on binding; shell off changes alpha Q little.
 (b) the middle-band loss sits in even-A parents (the model has no pairing, and the R3 chain fit absorbs the even/odd alternation into |Tz| and Tz^2),
 and odd-A parents gain under R3.
+
+## Amendment 4 (q-deformed isospin Casimir shape, and the sign pattern in |N-Z|/A; committed before it runs)
+Inputs from the beta and alpha driver probes (PRs 13770, 13772, read as data): the beta Q error is a broad underestimate growing with |N-Z|/A
+(median signed error -3.2, -7.2, -13.3 MeV for x = |N-Z|/A in 0.1-0.2, 0.2-0.3, >= 0.3); the R3 alpha-Q worsening is concentrated at A 157-198.
+Derivation first (exact): for the two-row isospin shape lam = (A/2+T, A/2-T) the content sum is c = A^2/4 - A + T(T+1), so the full-twist eigenvalue
+q^(2c) of UqSU4CasimirOfFullTwist is q^(2 T(T+1)) times an A-only factor. Its logarithm is LINEAR in T(T+1): the full-twist Casimir has exactly the R3 shape,
+and q enters only as the overall coefficient 2 ln q. A q-dependent CURVATURE in T therefore cannot come from the full twist; the candidate that has one is the
+U_q(su2) Casimir [T]_q [T+1]_q (q-numbers with real index, q = q0 proton pin, mpmath 60 dps; reduces to T(T+1) at q = 1, convex for q > 1).
+Rule R5: I' = k5 [T]_q [T+1]_q with k5 the projection of the model's own I onto that shape per chain (same construction as R3; no data).
+Reported, for baseline, R3, R5: signed median e = Q_model - Q_AME (MeV) in the four x bands (<0.1, 0.1-0.2, 0.2-0.3, >= 0.3), binding median relative error, beta median/mean,
+alpha-Q median, and alpha-Q median in A 157-198. Arithmetic: Fractions for the data; the q-number shape is evaluated in mpmath and rounded to a Fraction at 50 digits.
+Predictions: (1) R5 raises the high-x bands toward zero more than R3 (high-x signed median closer to 0 than R3's by at least 30 percent);
+(2) R5 binding median not worse than R3's by more than 10 percent relative; (3) R5 does not repair the alpha-Q A 157-198 worsening (its median stays above the baseline's).
