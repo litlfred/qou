@@ -10,7 +10,7 @@ Scope (a), Conditional only, nothing wired, no ACCURACY row, never Derived. Comm
 ## 2. What the rule predicts with no new inputs
 - r_e depends on `pbar` alone. Bond order, charge and electronegativity do not enter. So every molecule with equal mean period gets one length: 0.7902 / 1.0179 / 1.2456 / 1.4733 / 1.7010 / 1.9287 / 2.1564 / 2.3841 / 2.6118 Å at pbar = 1, 1.5, … 5.
 - Exact consequences: length steps are equal per period (0.2277 Å per period; ratio of step to unit shell = 1/r = 0.5763), so r_e(pbar+1) − r_e(pbar) is the same for every row of the periodic table, and r_e(XY) vs H2 is `1 + (pbar−1)/r`.
-- Heteronuclear versus homonuclear: r_e(XY) is the mean of r_e(X2) and r_e(Y2) up to nothing (affine rule), a second testable prediction.
+- Heteronuclear versus homonuclear: r_e(XY) is the mean of r_e(X2) and r_e(Y2) exactly (affine rule), a second testable prediction.
 - B_e: `B_e = ħ/(4π c μ r_e²)` is a definition, so the rule predicts B_e only through r_e and a reduced mass μ. Atomic masses are measured inputs (absolute mass is excised), so B_e is a derived column, not an independent test; ratios B_e(XY)/B_e(H2) need μ ratios only.
 - The rule gives nothing for ω_e, κ or ω_e x_e (the Coulomb-curvature route on any mapped ρ failed earlier, 66 to 89 %).
 
@@ -39,9 +39,9 @@ Predicted r_e in Å (generator `computations/probes/diatomic_qspiral_catalogue_p
 
 Stratum B is defined from the Li2/Na2 failure already on record (an electropositive atom's valence shell is not its period count), before any B-row is opened.
 
-**Contamination, stated.** I recall textbook r_e for most of these. From memory the expected outcome is: stratum A passes about 14 of 15 distinct molecules (possible miss: HF about +11 %, CH about −9 % are inside 15 %; no A failure expected), stratum B fails for LiH, NaH, NaCl, KCl, KBr, LiF, B2, BH, Si2 (errors 17 to 36 %) and passes SiO, BF. These recalled numbers are not used to fix any prediction; the predictions come from the generator alone. Because recall exists, a pass is weak evidence, a miss in stratum A is strong evidence against.
+**Contamination, stated.** I recall textbook r_e for most of these. From memory the expected outcome is: stratum A passes about 16 of 16 molecules (HF about +11 %, CH about −9 % are inside 15 %; no A failure expected), stratum B fails for LiH, NaH, NaCl, KCl, KBr, LiF, B2, BH, Si2 (errors 17 to 36 %) and passes SiO, BF. These recalled numbers are not used to fix any prediction; the predictions come from the generator alone. Because recall exists, a pass is weak evidence, a miss in stratum A is strong evidence against.
 
-**Success criteria (fixed now).** P1: stratum A at least 12 of 15 within 15 % (a rule with c = 1/r chosen from 5 candidates against 10 molecules would give about the in-sample rate by chance only if the window is as narrow as 0.027). P2: stratum B at most half pass. P3: the arithmetic-mean law r_e(XY) ≈ ½(r_e(X2)+r_e(Y2)) within 10 % wherever both homonuclear rows exist. Failing P1 retires the rule as a pattern for p-block; passing it still leaves the step 1/r and the mean-period depth underived.
+**Success criteria (fixed now).** P1: stratum A at least 13 of 16 within 15 % (a rule with c = 1/r chosen from 5 candidates against 10 molecules would give about the in-sample rate by chance only if the window is as narrow as 0.027). P2: stratum B at most half pass. P3: the arithmetic-mean law r_e(XY) ≈ ½(r_e(X2)+r_e(Y2)) within 10 % wherever both homonuclear rows exist. Failing P1 retires the rule as a pattern for p-block; passing it still leaves the step 1/r and the mean-period depth underived.
 
 **Already used, do not reuse as blind.** In sample: H2, HCl, N2, CO, O2, NO, F2, Cl2, Br2, I2. Held-out already scored: HBr, HI, ICl (pass), Li2, Na2 (fail, as predicted); K2 untested. The 27 above are reserved as the blind set.
 
