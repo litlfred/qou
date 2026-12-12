@@ -23,3 +23,5 @@ Children: qou-sdx1 (5_2 saddle-offset zero), qou-sdx2 (5_2 saddle-pair collision
 Widened 2026-12-04 18:59Z by the owner (msg cmsg_01CLiYvjTLE97k3bqmy2GDQMHCkk8SU6y6hK5v4w3iqgBm), verbatim: "strangle on non0exact is not just saddles, all comptue". Second ratchet scripts/nonexact-compute-audit.py --check (strict lean-qa row `nonexact-compute`; baseline scripts/nonexact-compute-baseline.json): python 2505 files / 5810 hits, rust 88 / 1534, lean Float 2 / 12. Cluster children: qou-sdx6 (production qou-mass + hecke-engine), qou-sdx7 (typed-in literals), qou-sdx8 (root finders, fits, PSLQ), qou-sdx9 (quadrature, truncation), qou-sdx10 (mp.dps precision), qou-sdx11 (Lean Float).
 
 2026-12-04: qou-sdx2 done on PR 11456 (cos φ₀ = (3 − (5+4√2)√(8√2−11))/4, FiveTwoCollisionExact.lean).
+
+2026-12-11 count (main 08df7223c55): nonexact-compute python 2371 files / 4682 hits, rust 85 / 1314, lean 0 (green, 3 drained, rebaseline due); saddle-exactness lean 6 files, compute 82 and paper 8 (warn). Parent umbrella: qou-stm0.
