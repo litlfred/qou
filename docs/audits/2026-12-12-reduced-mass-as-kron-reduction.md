@@ -137,3 +137,18 @@ Corpus reading: m_n = [n]_q/hbar_q = u^(4-2n) (u^(4n)-1) / ((u^4-1)(u^2-1)) (not
 
 ## Over the vacuum ring (owner: "work over vacuum ring, prove from there")
 Vacuum ring = End(1_C) of a preadditive monoidal category with additive tensor, a commutative ring (`MathlibExt.endUnitCommRing`, stage T2, glossary `vacuum-ring`). `ShellChainInertiaVacuumRing.lean` instantiates the u-form at R = End(1_C): chain = u * shell and the additive and series ratios u hold for closed-diagram scalars u with an inverse ui. No square root, field or ordering; lean-direct clean, no sorry.
+
+## Inverse audit (vacuum ring; owner: no unnecessary inversion of q or q-1)
+`DivisionFreeInertiaRelations.lean` (lean-direct clean) gives the division-free forms.
+| witness | file | needed? | division-free form |
+|---|---|---|---|
+| s (inverse of m1+m2) | ReducedMass | only to define mu | `lagrange_split`: (m1+m2)(m1 a^2+m2 b^2) = m1 m2 (a+b)^2 + (m1 a - m2 b)^2 |
+| i1, i2 (inverses of m1, m2) | ReducedMass | no | series law as `mu (m1+m2) = m1 m2` |
+| t (inverse of omega+omega0) | EffectiveMass | no | `omega_sq_sub`: (w - w0)(w + w0) = s |
+| ri (inverse of r) | EffectiveMass g_eq | yes if g is q + 1/q - 2; no if g is the diagonal minus 2 | `ground_conductance`: q g = (q-1)^2 with q d = q^2+1 |
+| c with c(2 w0) = 1 | EffectiveMass | yes: effective mass is an inverse curvature (one witness) | none |
+| w (inverse of q - qi) in [n]_q | InertiaFromQEnergy | no: [n]_q is a Laurent polynomial | write [n] = sum q^(n-1-2k) |
+| hi (inverse of hbar), half | InertiaFromQEnergy | hi yes: the pole at q = 1 is real (m_n diverges); half no | `mTrans_relation`: (q-1) m = q [n] |
+| ni, Ti | Ribbon | no | omega n = T, Imom T = L n |
+| ui | ShellChainU | one witness; qi = ui^2, so not independent | `shell_chain_relations`: u^2 shell = u^2 - 1, u chain = u^2 - 1 |
+So the genuinely needed inverses are: inverse curvature (effective mass), the hbar pole, and u. The rest are notation.
