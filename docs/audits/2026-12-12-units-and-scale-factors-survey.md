@@ -91,3 +91,13 @@ Net: the two clocks are one clock up to a dilation λ that only the gravity sect
 - **G4 (all strands).** Neither the area ansatz nor the reduction depends on the strand count. A vertex trace on the 3-strand γγ words could change the count, but it would be a new choice. Not computed.
 
 **Verdict (scope a).** The vertex-operator picture does not fix λ: the corpus has no gravity vertex word, and the best reading, two Reeb vertices and one link, restates the area ansatz instead of deriving it. Next derivation target: show a vertex word's trace weight is ħ_q², which needs the gravity row of the forces catalogue (`qou-sof5`).
+
+## 7. Markov-trace test of S_cell (T1-T4, scope (a))
+
+Preregistration: `computations/probes/unit_scale_factors/PREREGISTRATION_TRACE.md`; probe `trace_probe.py`, output `trace_probe.out.txt` (exact Fractions, q = 9/4 and 7/3). H_3(q) 2-dim irrep with sigma1 = diag(q, -1/q) and sigma2 = qP - (1/q)(1-P), P entry a = q^2/(q^2+1)^2 (braid relation verified exactly).
+
+- T1 holds: tr(sigma1 sigma2) = z_D^2 with y_(111) = 0 (convention D, reading 3).
+- T2 negative: no named vertex word (sigma, sigma^2, sigma^4, sigma1 sigma2, sigma1 sigma2^-1, its square, sigma^-1) has trace hbar^2/q. Closest: tr(sigma1 sigma2^-1) = y_(21) = 1296/9409 vs S = 100/729 at q = 9/4, ratio 1.0041. Not equal; recorded as a near miss with no derivation behind it (selection hazard).
+- T3 negative: 160 reduced words of length <= 4, 0 hits at both q.
+- T4: S = -e(1+e)^2 (e = -1/q) equals the sign-character value, not the Markov trace. The Markov trace of that element differs.
+Verdict: the convention-D Markov trace does not single out S_cell. Value stays a Conditional class (GravitySectorValue, no instance).
