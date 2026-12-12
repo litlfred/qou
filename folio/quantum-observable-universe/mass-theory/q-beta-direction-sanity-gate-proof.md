@@ -72,8 +72,7 @@ $\mathfrak{Q}_\beta^{\text{CODATA}}$ and on the infinite ladder
 bound, whose convergence is not proved, so rejection is conditional,
 not definitive. Passage is only
 necessary — a passing candidate still faces the exact $\S 4(c)$
-integer shadows and the $\S 4(a)$ pole-location test, which is
-conditional on the [radius-of-convergence conjecture](q-beta-radius-of-convergence-gate.md).
+integer shadows.
 
 **Step 3 — calibration of the $10\times$ threshold.** Two constraints
 bound the admissible threshold window.

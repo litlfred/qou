@@ -21,7 +21,7 @@ The categorical primitives are **two**:
 - $c_4$: multiplicative Jones $\times$ Kashiwara mixing ($c_3 \cdot b^4$).
 - $c_5$: Kashiwara $b^2$ plus a half-Hopf offset, mixed intra/inter block ($-(b^2 + 1/2)$).
 
-Two supersessions, in order. The earlier $c_4 = b^2 + 1/2$ form is superseded: it is 9.5% off the empirical value, while $c_3 \cdot b^4$ matches to 0.9%. The expression $b^2 + 1/2$ was then reassigned to the $c_5$ slot, carrying its categorical reading with it. The earlier $c_5 = c_3^2 \cdot 3 + b = +12.87$ form is in turn superseded: the SDP extraction gives $c_5 = -1.2229$, from which $-(b^2 + 1/2) = -1.2527$ is 2.4% away while $+12.87$ is an order of magnitude away and of the opposite sign.
+The earlier $c_4 = b^2 + 1/2$ form is superseded: it is 9.5% off the empirical value, while $c_3 \cdot b^4$ matches to 0.9%. The expression $b^2 + 1/2$ was then reassigned to the $c_5$ slot, carrying its categorical reading with it.
 
 The KL decategorification governs the appearance of
 classical-limit Jones values: the mass observable lives in the KL
@@ -144,9 +144,7 @@ sub-percent empirical match. The remaining open questions:
    cohomology of $H_n(q)$.
 
 2. **Why $c_5 = -(b^2 + 1/2)$?** The Kashiwara $b^2$ plus half-Hopf
-   offset is suggestive but not derived, and it is 2.4% from the SDP
-   extraction $-1.2229$. The earlier $c_3^2 \cdot 3 + b$ reading of this
-   slot is superseded.
+   offset is suggestive but not derived.
 
 3. **Inductive closure for $k \geq 6$.** No closed forms proposed.
    The pattern of growing Jones-Kashiwara mixing complexity suggests
