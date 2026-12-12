@@ -1,7 +1,7 @@
 """Part 3: do the Casimir-replacement (R3) per-transition errors move the small-Q tail? Reads PR 13722's witness copy; diagnostic only."""
 import json, sys
 from mpmath import mp, mpf, nstr
-mp.dps = 50
+import qou_substrate.precision as _P; setattr(mp, "dps", _P.COMPUTE_DPS)
 src = sys.argv[1]
 dqn = mpf("0.349879") - mpf("0.78233")
 p = json.load(open(src))["data"]["per_transition"]
