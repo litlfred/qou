@@ -51,3 +51,12 @@ fitted chain constants, so R3 moves the median Q_alpha error by under 10 % relat
 ACCURACY.md: the 129.5 % there is the PR 12144 witness median; a refresh of that row is the owner's/ACCURACY thread's call, not done here.
 
 Amendment 2 deviation (found at run time, recorded): the production mass table has no A = 4 row, so 4He enters both the model and the AME Q with its AME binding; the Q error is then the error of B(A-4,Z-2) - B(A,Z) only.
+
+## Amendment 3 (shell term and the middle beta bands, committed before it runs)
+Finding before running: the production table has NO pairing column (B_pred = strong - E_C + shell only), so "R3 plus production pairing" does not exist;
+a zero-fit pairing term would have to be derived, not read off, and none is. What can be tested zero-fit:
+(a) shell off: for each rule, B_pred minus B_shell_MeV, on binding, beta Q (1009) and alpha Q (1477): does the shell term carry the middle-band loss?
+(b) R3 against baseline by parent parity class (even-even, odd-odd, odd A) and by band for beta: where does the R3 loss in A 20-149 sit?
+Predictions: (a) shell off worsens binding and beta in every rule and R3 still beats baseline-without-shell on binding; shell off changes alpha Q little.
+(b) the middle-band loss sits in even-A parents (the model has no pairing, and the R3 chain fit absorbs the even/odd alternation into |Tz| and Tz^2),
+and odd-A parents gain under R3.
