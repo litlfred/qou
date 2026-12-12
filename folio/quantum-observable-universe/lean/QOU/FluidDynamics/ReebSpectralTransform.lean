@@ -20,7 +20,8 @@ Generic commutative ring `R` with `q * qi = 1`; no division, no measured value.
 * **Duality.** Inverting the weight (`q ↔ qi`, Tait/Kron inversion) exchanges the symbols
   (`symbol_dual`).
 * **Conjecture class** `BackscatterLengthIsCompton`: the unit step of the lattice is the reduced
-  Compton length of CAL-1. Open: no instance.
+  Compton length of CAL-1. Open: no instance. Units erratum (2026-12-12, `docs/audits/diatomic/UNITS.md`):
+  the scored rule used `ħc/E_h = λ_C/α²`, not `λ_C`; `compton` is data, so no theorem changes.
 -/
 
 set_option autoImplicit false
