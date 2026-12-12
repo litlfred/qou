@@ -46,50 +46,37 @@ namespace Polygon
 noncomputable abbrev sampled (Q : Polygon ℝ E) {m : ℕ} (hm : 2 ≤ m) (σ : Fin (m + 1) → ℝ) :
     Polygon ℝ E := sampledG Q hm σ
 
-/-- The sampling hypotheses. -/
-structure IsSample (Q : Polygon ℝ E) {m : ℕ} (σ : Fin (m + 1) → ℝ) (γ Γ : ℝ) : Prop
-    extends SampleTimes σ where
-  vert : ∀ i, ∃ k, σ k = Q.vtime i
-  gap_ge : ∀ k, γ ≤ snext σ k - σ k
-  gap_le : ∀ k, snext σ k - σ k ≤ Γ
+/-- The sampling hypotheses (the generic `IsSampleN`, at the polygon's vertex count). -/
+abbrev IsSample (Q : Polygon ℝ E) {m : ℕ} (σ : Fin (m + 1) → ℝ) (γ Γ : ℝ) : Prop :=
+  IsSampleN Q.n σ γ Γ
 
 namespace IsSample
 
 variable {Q : Polygon ℝ E} {m : ℕ} {σ : Fin (m + 1) → ℝ} {γ Γ : ℝ} (hS : Q.IsSample σ γ Γ)
 include hS
 
-/-- The real-line sampling hypotheses imply the generic ones (`IsSampleG`). -/
-lemma toG : IsSampleG Q σ γ Γ where
-  toSampleTimes := hS.toSampleTimes
-  vert i := by
-    obtain ⟨k, hk⟩ := hS.vert i
-    exact ⟨k, by rw [hk]; simp [vtime, QOU.Core.PLParamGeneric.vtime, QOU.Core.PLParamGeneric.invN,
-      div_eq_mul_inv]⟩
-  gap_ge := hS.gap_ge
-  gap_le := hS.gap_le
-
 /-- **Sampled edges are short.** -/
 lemma edge_len (hm : 2 ≤ m) {Lm : ℝ} (hL : ∀ i, ‖Q.v (Q.next i) - Q.v i‖ ≤ Lm)
     (k : Fin (m + 1)) :
     ‖(Q.sampled hm σ).v ((Q.sampled hm σ).next k) - (Q.sampled hm σ).v k‖ ≤
       (Q.n + 1) * Lm * (snext σ k - σ k) := by
-  obtain ⟨i, a, b, ha0, hab, hb1, hk, hk'⟩ := hS.toG.piece k
+  obtain ⟨i, a, b, ha0, hab, hb1, hk, hk'⟩ := hS.piece k
   have hN : (0 : ℝ) < Q.n + 1 := by positivity
   have hvk : (Q.sampled hm σ).v k = Q.v i + a • (Q.v (Q.next i) - Q.v i) := by
     show Q.param (σ k) = _; rw [hk]; exact paramG_local Q i ha0 (hab.trans hb1)
   have hvk' : (Q.sampled hm σ).v ((Q.sampled hm σ).next k) =
       Q.v i + b • (Q.v (Q.next i) - Q.v i) := by
     show paramG Q (σ (finRotate (m + 1) k)) = _
-    rw [← IsSampleG.param_snext (Q := Q) (σ := σ) k, hk']
+    rw [← param_snext Q σ k, hk']
     exact paramG_local Q i (ha0.trans hab) hb1
-  have hg : snext σ k - σ k = (b - a) * invN Q := by rw [hk, hk']; ring
+  have hg : snext σ k - σ k = (b - a) * invN Q.n := by rw [hk, hk']; ring
   rw [hvk, hvk', show Q.v i + b • (Q.v (Q.next i) - Q.v i) - (Q.v i + a • (Q.v (Q.next i) - Q.v i))
     = (b - a) • (Q.v (Q.next i) - Q.v i) by module, norm_smul, Real.norm_eq_abs,
     abs_of_nonneg (sub_nonneg.mpr hab), hg]
   calc (b - a) * ‖Q.v (Q.next i) - Q.v i‖ ≤ (b - a) * Lm :=
         mul_le_mul_of_nonneg_left (hL i) (sub_nonneg.mpr hab)
-    _ = (Q.n + 1) * Lm * ((b - a) * invN Q) := by
-        linear_combination (-(b - a) * Lm) * mul_invN Q
+    _ = (Q.n + 1) * Lm * ((b - a) * invN Q.n) := by
+        linear_combination (-(b - a) * Lm) * mul_invN (𝕜 := ℝ) Q.n
 
 /-- **The sampled vertices are distinct.** -/
 lemma injective (hQ : Q.IsSimple) (hm : 2 ≤ m) : Function.Injective (Q.sampled hm σ).v := by
@@ -116,7 +103,7 @@ lemma mem_edge_time (hm : 2 ≤ m) {k : Fin (m + 1)} {a : E} (ha : a ∈ (Q.samp
     ∃ x, σ k ≤ x ∧ x ≤ snext σ k ∧ a = Q.param x := by
   obtain ⟨r, ⟨hr0, hr1⟩, rfl⟩ := ((Q.sampled hm σ).mem_edge_iff).mp ha
   have hg : 0 ≤ snext σ k - σ k := (sub_pos.mpr (hS.lt_snext k)).le
-  refine ⟨σ k + r * (snext σ k - σ k), by nlinarith, by nlinarith, hS.toG.edge_param hm k hr0 hr1⟩
+  refine ⟨σ k + r * (snext σ k - σ k), by nlinarith, by nlinarith, edge_param Q hS hm k hr0 hr1⟩
 
 /-- **Non-adjacent sampled edges are separated.** -/
 lemma sep (hm : 2 ≤ m) {c : ℝ}
@@ -175,10 +162,10 @@ lemma angle (hm : 2 ≤ m) {c Lm : ℝ} (hc0 : 0 < c) (hLm : 0 < Lm)
   have hβe : β = lam * β' := by simp only [β']; field_simp
   have hp : P.v k + (1 - α') • (P.v (P.next k) - P.v k) =
       Q.param (σ k + (1 - α') * (snext σ k - σ k)) :=
-    hS.toG.edge_param hm k (r := 1 - α') (by linarith) (by linarith)
+    edge_param Q hS hm k (r := 1 - α') (by linarith) (by linarith)
   have hq : P.v k' + β' • (P.v (P.next k') - P.v k') =
       Q.param (σ k' + β' * (snext σ k' - σ k')) :=
-    hS.toG.edge_param hm k' (r := β') hβ'0 hβ'1
+    edge_param Q hS hm k' (r := β') hβ'0 hβ'1
   set x := σ k + (1 - α') * g
   set y := σ k' + β' * g'
   set j : ℝ := if k = Fin.last m then 1 else 0 with hj
