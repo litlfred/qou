@@ -27,7 +27,7 @@ mathematics; the QOU contribution would be the comparison with the catalogue, no
 | Graded character of `Sym^n` and the Molien series, diagonal elements | **built** | `MolienDiagonal.trace_diagAction_piece`, `sum_antidiag_eq_coeff_prod` (generic over a commutative ring) |
 | Molien series for non-diagonal group elements; `Sym^n` as an `FDRep` | missing | needs eigenvalue extraction or a splitting field |
 | Hilbert series as a `PowerSeries` equal to a product of `1/(1-t^d)` | **built** | `HilbertSeries.ncard_weight_eq_coeff_prod` (monomial count = coefficient of the product of geometric series, positive degrees) |
-| Weyl integration formula and Weyl character formula for SU(2), SU(3) | missing | large; Mathlib has no compact-Lie-group Haar integration of class functions |
+| Weyl integration for SU(2), then SU(3) | **SU(2) built, SU(3) next** | no analytic integration: the Haar functional on class functions is stated algebraically as a constant term of `f·Δ` on Laurent polynomials over any commutative ring. Files: `WeylSU2.lean` (characters, telescoping, orthonormality `haar_chi_mul_chi`, built); SU(3) after it. Mathlib has no compact-Lie-group Haar integration of class functions. |
 | Gauge-invariant ring of SU(3)xSU(2)xU(1) (non-abelian part) | missing | would follow from the two rows above; torus part is covered by the weight-zero count |
 | Operators with derivatives (Lorentz and equations-of-motion quotient) | missing | outside this pass |
 
