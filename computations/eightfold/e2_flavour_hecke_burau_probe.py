@@ -3,8 +3,8 @@ from sympy import Matrix, symbols, simplify, eye, zeros, Rational, factor
 t=symbols('t')
 s1=Matrix([[1-t,t,0],[1,0,0],[0,0,1]]); s2=Matrix([[1,0,0],[0,1-t,t],[0,1,0]])
 I=eye(3)
-quad=lambda s:(s-I)*(s+t*I)
-print("Hecke quadratic (s-1)(s+t)=0:", quad(s1).applyfunc(simplify)==zeros(3,3), quad(s2).applyfunc(simplify)==zeros(3,3))
+hecke_rel=lambda s:(s-I)*(s+t*I)
+print("Hecke quadratic (s-1)(s+t)=0:", hecke_rel(s1).applyfunc(simplify)==zeros(3,3), hecke_rel(s2).applyfunc(simplify)==zeros(3,3))
 print("braid s1s2s1=s2s1s2:", (s1*s2*s1-s2*s1*s2).applyfunc(simplify)==zeros(3,3))
 # associative algebra dimension generated at generic t (sample rational t, several values)
 def algdim(tv):
