@@ -151,3 +151,7 @@ Scope (a), derivation level; no free parameter, no measured value in the argumen
 - **n-p x2 (rank 4).** p and n are the same braid word (14C = 14N as words, `ruled-14c-word` no-go), so the ruled network has no node or conductance that distinguishes them. A factor 2 between n-p and like pairs cannot arise from this network; it needs a flavour label (isospin) as extra input, which is a new input (G5). Result: negative on the ruled network, scope (a).
 
 Nothing wired; no row changes.
+
+### 14a. Correction of scope (owner question: "are you using all strands?")
+
+No. Section 14 collapsed each nucleon to one node (A nodes, A-1 bonds). The ruled word has 3 strands per nucleon (3A strands; for 14C, 42), a Borromean-type block V(3k)^3 inside each nucleon and V(3k+2)^3 between nucleons. So section 14 tested a coarse-grained chain, not the ruled network. Its two negatives are therefore weaker than stated: (i) pairing: a 3A-node network adds nucleon-internal conductances; a pure series reduction would give 1/(2A r_in + (A-1) r_b) with the ratio r_in/r_b taken from the letters, still a 1/A shape, but the internal block is a cycle (three mutually linked strands), not a path, so the series form is itself not justified; (ii) n-p: p and n are the same braid word at the strand level too (14C = 14N, `ruled-14c-word`), so the no-go on distinguishing them does not depend on the coarse-graining. The pairing result must be redone on the full 3A-strand network (cycle blocks plus bond letters) before it counts. Not yet done.
