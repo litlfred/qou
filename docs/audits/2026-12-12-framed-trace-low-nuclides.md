@@ -97,3 +97,11 @@ Probe: `computations/probes/framed_trace_low_nuclides/framed_bond_factor_check.p
 * Consequence: the framed column is a statement about the strand count, not a prediction, and no rerun of consumers with `q^(-N e)` can improve a tree-network binding row. The 3H/3He coincidence and the neutral mass-error verdict follow.
 * Consumer triage (grep heuristic, not a rerun): of the 72 files calling `tr_m_atom_zn` or `_chain_writhe_shift`, 25 use only ratio or log forms, 3 only absolute differences (`per_braid_tower.py`, `deuteron_from_scratch_ledger.py`, `hbar_q_order_of_binding_observables_probe.py`), 7 both (`binding_canonical.py`, `mass_binding_dashboard.py`, two he4 probes, `h6_wedderburn_block_unbinding_probe.py`, `binding_chain_floor_corrected_probe.py`, `z_resolved_b3_mirror_split_probe.py`), 37 neither pattern. Per-file list: `consumer_triage.txt`. The Q_β, Δ_pn, m_n rows are word traces with exponent sum 0 (unchanged, Addendum 2) or inherit Q_β.
 * Still open: framing on a bond graph with cycles (A >= 8 clusters, 3D simplex), and the negative-kink categorical bridge (`theta_V` to `lambda^-1`).
+
+## Addendum 6: a bond-graph cycle makes the framed trace word-sensitive; kink status
+
+Probe: `computations/probes/framed_trace_low_nuclides/framed_cycle_check.py` (output `.out.txt`). Scope (a), one small word, not a nuclide.
+
+* Path `sigma1 sigma2` (tree, e = 2): framed trace 0.247297886748 = `1/[2]^2` exactly, as Addendum 5 predicts.
+* Triangle `sigma1 sigma2 sigma1` (the electron-word shape, cycle, e = 3): framed trace 0.369568606358, which is 1.4944 times the tree value. So the framed trace first sees the word once the bond graph has a cycle. This does not say a nuclide at A >= 8 has such a cycle or what its binding is; that needs the real word at n = 24 strands, not run.
+* Negative kink (from the thread owning PR 13853, as of 19:13Z): only the positive kink `ptr(beta_{V,V}) = theta_V` is proved (`T0KinkLemma.lean`). The negative curl is a Conditional class `CurlIsTwist.curl_neg`. The expectation there is that the Drinfeld kink of `beta^-1` is `theta^-2`, not `theta^-1`, so `lambda^-1 = q^2` is not to be assumed from it. No Lean source gives `theta_V` as the scalar for N = 2; `WeightTwist` (sl3, no instance) and the sl2 values `q^(2j(j+1))` are the only related statements.
