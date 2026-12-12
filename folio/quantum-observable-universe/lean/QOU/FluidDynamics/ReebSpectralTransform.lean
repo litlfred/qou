@@ -60,16 +60,15 @@ noncomputable def response (q : R) : PowerSeries R := PowerSeries.mk fun p => ((
 /-- It is the inverse of `(1 − qX)²`. -/
 theorem double_pole_response (q : R) :
     (1 - C q * X) ^ 2 * response q = 1 := by
+  have this : (1 - C q * X) ^ 2 = 1 - C (2 * q) * X + C (q ^ 2) * X ^ 2 := by
+    simp only [map_mul, map_ofNat, map_pow]; ring
+  rw [this, add_mul, sub_mul, one_mul, mul_assoc, mul_assoc]
   ext n
+  rw [map_add, map_sub, coeff_C_mul, coeff_C_mul, coeff_X_pow_mul']
   rcases n with _ | _ | n
-  · simp [response, sq, mul_sub, sub_mul, coeff_one]
-  · simp [response, sq, mul_sub, sub_mul, coeff_one, coeff_succ_X_mul, coeff_C_mul]
-    ring
-  · have : (1 - C q * X) ^ 2 = 1 - C (2 * q) * X + C (q ^ 2) * X ^ 2 := by
-      simp only [map_mul, map_ofNat, map_pow]; ring
-    rw [this]
-    simp [sub_mul, add_mul, mul_assoc, coeff_C_mul, coeff_succ_X_mul, coeff_X_pow_mul', response]
-    push_cast
+  · simp [response, coeff_one]
+  · simp [response, coeff_one, coeff_succ_X_mul]; ring
+  · simp [response, coeff_one, coeff_succ_X_mul]
     ring
 
 /-- Conjecture: the unit step of the lattice is the reduced Compton length of CAL-1, so a bond
