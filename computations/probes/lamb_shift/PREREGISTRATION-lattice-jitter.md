@@ -1,0 +1,4 @@
+# Lattice-jitter Welton loop from the colour-ladder dispersion, preregistered
+Construction (all corpus pieces): the massive Kenyon chain T = Delta + m^2, m^2 = [2]_q - 2, dispersion w^2(theta) = [2] - 2 cos theta on the Brillouin zone [-pi, pi]. Zero-point jitter <x^2>_q = int dtheta/(2 pi) 1/(2 w(theta)) (lattice units). Welton: dE = (1/6) <dr^2> <laplacian V>, <laplacian V> ~ (Z alpha)^4 scaling, spacing a fixed (no log, because the lattice cutoff is fixed, not Z-dependent).
+Tests: (1) compute <x^2>_q at q0 and the IR/UV ratio ([2]+2)/([2]-2). (2) Pure Z^4 scaling: O VIII/C VI = (8/6)^4 = 3.160 vs data 2.786; C VI/H(1S) = 1296 vs data 196 / (7.106e9 Hz/(7/8) in cm^-1).
+Prediction: fixed-cutoff lattice jitter FAILS both ratios, because the physical log ln(1/(Z alpha)^2) varies with Z (6.26 to 5.68 to 9.84) and a fixed lattice cutoff cannot produce that.
