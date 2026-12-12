@@ -2452,6 +2452,10 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "bettin-drappeau2019" },
   { id: "gresnigt-marciano-zappala2021" },
   { id: "lentner-mombelli2023" },
+  { id: "lentner2014-frobenius-lusztig" },
+  { id: "andruskiewitsch-angiono-vay2020-divided-power" },
+  { id: "poulain-dandecy2023-habilitation" },
+  { id: "beliakova-blanchet-gainutdinov2021-modified-trace" },
   { id: "zhao2024markov" },
   { id: "jing-liu2025" },
   { id: "tolmachov-zhylinskyi2025" },
@@ -3426,6 +3430,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "garoufalidis2018" },
   { id: "huygens1673" },
   { id: "huygens1690" },
+  { id: "landau1976mechanics" },
+  { id: "firestone1933" },
   { id: "abel1823" },
   { id: "beem-dimofte-pasquetti2014" },
   { id: "garoufalidis-kashaev2017" },
@@ -4208,6 +4214,12 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "bailliewagstaff1980" },
   // 2026-12-11: Euler number of the tangent bundle = Euler characteristic (Cor. 11.12), cited by lem:unit-tangent-euler-number.
   { id: "milnor-stasheff1974" },
+  // 2026-12-12: five entries on disk that ORDER did not list (main failed to load references.ts).
+  { id: "biedenharn1953" },
+  { id: "born1978" },
+  { id: "difrancesco-golinelli-guitter1997" },
+  { id: "elliott1953" },
+  { id: "kauffman-lins1994" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

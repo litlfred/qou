@@ -263,6 +263,7 @@ export default chapter({
         "dt-spectrum-bar-eigenspace-proof",
         "frobenius-self-pairing-chirality",
         "chirality-from-frobenius-self-pairing",
+        "chirality-chiral-and-borromean",
         "chirality-writhe-ribbon-derivation",
         "chirality-writhe-ribbon-derivation-proof",
         "chirality-dual-space-derivation",

@@ -1,4 +1,4 @@
-The standard representation $V_{(2,1)}$ of $H_3(q)$ restricts to $H_2(q)$ as the direct sum of its two one-dimensional irreducible representations:
+Let the ground ring be an integral domain in which $[2]_q = q + q^{-1} \neq 0$. The standard representation $V_{(2,1)}$ of $H_3(q)$ restricts to $H_2(q)$ as the direct sum of its two one-dimensional irreducible representations:
 $$
   V_{(2,1)} \big\downarrow_{H_2}
   = V_{(2)} \oplus V_{(1,1)}.
@@ -13,8 +13,8 @@ couples the two channels; they decouple exactly when $b = 0$.
 
 By Frobenius reciprocity:
 $$
-  \langle \mathrm{Res}(V_{(2,1)}), V_{(2)} \rangle_{H_2}
-  = \langle V_{(2,1)}, \mathrm{Ind}(V_{(2)}) \rangle_{H_3}
-  = 1.
+  \dim \mathrm{Hom}_{H_2}\bigl(\mathrm{Res}(V_{(2,1)}), V_{(2)}\bigr)
+  = \dim \mathrm{Hom}_{H_3}\bigl(V_{(2,1)}, \mathrm{Coind}(V_{(2)})\bigr)
+  = 1,
 $$
-Each one-dimensional irreducible representation of $H_2(q)$ appears exactly once in the restriction.
+and likewise for $V_{(1,1)}$. Each one-dimensional irreducible representation of $H_2(q)$ appears exactly once in the restriction.

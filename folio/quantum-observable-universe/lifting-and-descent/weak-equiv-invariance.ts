@@ -3,6 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:weak-equiv-invariance",
   authorNotes: [
+    { kind: "note", date: "2026-12-11", body: "Hypotheses stated (owner standing rule 2026-12-11, rule 2): the statement now names (H), through prop:vacuum-state, and (C), restriction through descent; the Lean weak_equiv_invariance_of_descent takes them as hτ and ha. The vacuum state is R-valued, as in prop:vacuum-state. The GNS sentence, which needs positivity of τ, moved to rem:weak-equiv-gns-vectors (rule 3)." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration weak_equiv_invariance returns the invariance $\\tau_n = \\tau_m$ under weak equivalence from fields of the context class WeakEquivInvarianceContext, so it assumes the conclusion; a derivation from the cosimplicial crossed groupoid structure is not formalised." },
   ],
   lean: { ref: "qou:QOU.Torsion.WeakEquiv.weak_equiv_invariance_of_descent",
