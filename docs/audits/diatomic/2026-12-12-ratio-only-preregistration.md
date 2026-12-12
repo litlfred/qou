@@ -8,3 +8,7 @@ Tests:
 - R3: B_e(AB)/B_e(H2) = (mu_H2/mu_AB)(r_H2/r_AB)^2 with standard main-isotope masses (mass input is data, not a prediction).
 - R4: omega_e ratios: the step rule has no kappa, so not testable; recorded as untested.
 Predictions: R1 passes 10 of 12; F2 and Cl2 fail (their -11% against H2's +6.6% bias gives about -17%). R2 passes all 7 (errors partly cancel). R3 passes at most 8 of 12 (the error in r doubles in B_e). The ratio test is not more discriminating than the absolute one, since H2 sets the same bias.
+
+
+## Units erratum (2026-12-12, PR 13879)
+The unit written "lambda_C" here, with r_e/lambda_C = rho alpha = 0.0102, is l_E = hbar c/E_h = lambda_C/alpha^2 (r_e/lambda_C = rho/alpha = 192). Numbers and rankings are unchanged; see `UNITS.md`.

@@ -25,3 +25,7 @@ P4 No candidate is claimed to derive 1/r. If one passes 10 of 10 and the 3 held-
 P5 Length itself: the transform fixes only the dimensionless |Q| and the shell profile. The unit of length in metres is the reduced Compton length of CAL-1, a0 alpha = hbar/(m_e c); r_e = |Q| (hbar/(m_e c)) (1 + c (p - 1)) is the already-tested rule rewritten. So the m_e <-> length link is exactly one conjecture: the unit step of the lattice is the reduced Compton length of CAL-1. The transform cannot test that factor; the 13-molecule pass is its only evidence.
 
 Data: library/nist-webbook-*/constants.json (10 in-sample, HBr/HI/ICl held out). Alkali dimers excluded (known failure, shell count).
+
+
+## Units erratum (2026-12-12, PR 13879)
+The unit written "lambda_C" here, with r_e/lambda_C = rho alpha = 0.0102, is l_E = hbar c/E_h = lambda_C/alpha^2 (r_e/lambda_C = rho/alpha = 192). Numbers and rankings are unchanged; see `UNITS.md`.
