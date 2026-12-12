@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-12T01:21:30.082580+00:00",
-  "commitSha": "982e9595a9ba3fbbf61e623c3ddce66e228e1650",
+  "computedAt": "2026-12-12T10:09:25.150650+00:00",
+  "commitSha": "946758e925c6aaea8e34941ac3056d6b16719eb0",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 2,
+  "durationMs": 3,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "8c653dcb804a",
-  "scriptCommitSha": "967fb01f555e1e2b8849c817657cccd7801863ff",
+  "scriptHash": "f0d5b5968d12",
+  "scriptCommitSha": "56405cb206a270a45ffa190569b6f82e682a40b5",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -1574,7 +1574,8 @@
             "lean_ref": "qou:QOU.StandardModel.NucleonMagneticMoment.SharedGWithinLargeNcBand",
             "title": "The axial and magnetic spin-isospin elements agree within the large-$N_c$ band"
           }
-        ]
+        ],
+        "name": "nucleon axial coupling, shared-G form"
       },
       "mu_p_mu_n": {
         "status": "Conditional",
@@ -1724,6 +1725,107 @@
           }
         ],
         "name": "neutron lifetime, Coulomb phase space"
+      },
+      "tau_n_inner_sym3": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/InnerRadiativeBoxAndAtomicBetaShift.lean",
+        "basis_excerpt": "class InnerGammaWRadiativeBoxAndAtomicShiftClass",
+        "gloss": "free-neutron lifetime with the outer correction and the inner gamma-W box Delta_R^V(q0) from Sirlin's formula evaluated on model inputs (model alpha, Bring-Schwinger M_Z, m_A = m_p + 2 m_pi, 3Y = 6Qbar = 1, A_g = 0), 5/3 axial arm; the premises 3Y = 1 (quark hypercharge is open in the corpus), A_g = 0 and m_A are assumptions; no arm is selected; conditional on InnerGammaWRadiativeBoxAndAtomicShiftClass (no instance) and the tau_n^{f_C} classes",
+        "conjectures": [
+          {
+            "label": "conj:electroweak-vev-fixed-point",
+            "md": "folio/quantum-observable-universe/observations/electroweak-vev-fixed-point.md",
+            "lean_ref": "qou:QOU.StandardModel.ElectroweakVevFixedPointClassP",
+            "title": "The electroweak scale is the Bring–Schwinger fixed point"
+          },
+          {
+            "label": "conj:weak-axial-cabibbo-cayley",
+            "md": "folio/quantum-observable-universe/observations/weak-axial-cabibbo-cayley.md",
+            "lean_ref": "qou:QOU.StandardModel.WeakAxialAndCabibboCayleyClass",
+            "title": "Reflection-depleted axial coupling and the Cayley Cabibbo weight"
+          },
+          {
+            "label": "conj:neutron-lifetime-weak-bridge",
+            "md": "folio/quantum-observable-universe/observations/neutron-lifetime-weak-bridge.md",
+            "lean_ref": "qou:QOU.StandardModel.NeutronLifetimeWeakBridgeClass",
+            "title": "Free-neutron lifetime from the Fermi golden rule on the model couplings"
+          },
+          {
+            "label": "conj:neutron-outer-radiative-dressing",
+            "md": "folio/quantum-observable-universe/observations/neutron-outer-radiative-dressing.md",
+            "lean_ref": "qou:QOU.StandardModel.NeutronOuterRadiativeCorrection.OuterRadiativeDressingClass",
+            "title": "Outer radiative dressing of the neutron-decay electron"
+          },
+          {
+            "label": "conj:inner-gamma-w-radiative-box-beta-shift",
+            "md": "folio/quantum-observable-universe/observations/inner-gamma-w-radiative-box-beta-shift-conjecture.md",
+            "lean_ref": "qou:QOU.Nuclear.InnerRadiativeBoxAndAtomicBetaShift.InnerGammaWRadiativeBoxAndAtomicShiftClass",
+            "title": "Bring--Schwinger Plancherel inner $\\gamma W$ radiative box, $\\mathrm{SU}(6)$ constituent Born axial dressing, and neutral-atom electron-binding boundary shifts in weak beta decay"
+          }
+        ],
+        "depends_on": [
+          {
+            "row": "tau_n_outer",
+            "verified": true,
+            "note": "the outer-corrected lifetime divided by (1 + Delta_R^V)"
+          }
+        ],
+        "name": "neutron lifetime with inner box, 5/3 arm"
+      },
+      "tau_n_inner_sharedg": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/InnerRadiativeBoxAndAtomicBetaShift.lean",
+        "basis_excerpt": "class InnerGammaWRadiativeBoxAndAtomicShiftClass",
+        "gloss": "free-neutron lifetime with the outer correction and the inner gamma-W box Delta_R^V(q0) from Sirlin's formula evaluated on model inputs (model alpha, Bring-Schwinger M_Z, m_A = m_p + 2 m_pi, 3Y = 6Qbar = 1, A_g = 0), shared-G axial arm, which carries the unclosed G tension with mu_p/mu_n; the premises 3Y = 1 (quark hypercharge is open in the corpus), A_g = 0 and m_A are assumptions; no arm is selected; conditional on InnerGammaWRadiativeBoxAndAtomicShiftClass (no instance) and the tau_n^{f_C} classes",
+        "conjectures": [
+          {
+            "label": "conj:electroweak-vev-fixed-point",
+            "md": "folio/quantum-observable-universe/observations/electroweak-vev-fixed-point.md",
+            "lean_ref": "qou:QOU.StandardModel.ElectroweakVevFixedPointClassP",
+            "title": "The electroweak scale is the Bring–Schwinger fixed point"
+          },
+          {
+            "label": "conj:shared-g-within-large-nc-band",
+            "md": "folio/quantum-observable-universe/eightfold-way/shared-g-within-large-nc-band.md",
+            "lean_ref": "qou:QOU.StandardModel.NucleonMagneticMoment.SharedGWithinLargeNcBand",
+            "title": "The axial and magnetic spin-isospin elements agree within the large-$N_c$ band"
+          },
+          {
+            "label": "conj:neutron-lifetime-weak-bridge",
+            "md": "folio/quantum-observable-universe/observations/neutron-lifetime-weak-bridge.md",
+            "lean_ref": "qou:QOU.StandardModel.NeutronLifetimeWeakBridgeClass",
+            "title": "Free-neutron lifetime from the Fermi golden rule on the model couplings"
+          },
+          {
+            "label": "conj:neutron-outer-radiative-dressing",
+            "md": "folio/quantum-observable-universe/observations/neutron-outer-radiative-dressing.md",
+            "lean_ref": "qou:QOU.StandardModel.NeutronOuterRadiativeCorrection.OuterRadiativeDressingClass",
+            "title": "Outer radiative dressing of the neutron-decay electron"
+          },
+          {
+            "label": "conj:inner-gamma-w-radiative-box-beta-shift",
+            "md": "folio/quantum-observable-universe/observations/inner-gamma-w-radiative-box-beta-shift-conjecture.md",
+            "lean_ref": "qou:QOU.Nuclear.InnerRadiativeBoxAndAtomicBetaShift.InnerGammaWRadiativeBoxAndAtomicShiftClass",
+            "title": "Bring--Schwinger Plancherel inner $\\gamma W$ radiative box, $\\mathrm{SU}(6)$ constituent Born axial dressing, and neutral-atom electron-binding boundary shifts in weak beta decay"
+          }
+        ],
+        "depends_on": [
+          {
+            "row": "tau_n_outer",
+            "verified": true,
+            "note": "the outer-corrected lifetime divided by (1 + Delta_R^V)"
+          },
+          {
+            "row": "g_a_shared_g",
+            "verified": true,
+            "note": "the shared-G axial coupling"
+          }
+        ],
+        "name": "neutron lifetime with inner box, shared-G arm"
       },
       "tau_n_outer": {
         "status": "Conditional",
@@ -2067,7 +2169,7 @@
       "Calibration": 3,
       "Derived": 13,
       "Selected": 5,
-      "Conditional": 56,
+      "Conditional": 58,
       "Unclassified": 8
     },
     "conditional_without_paper_conjecture": [],

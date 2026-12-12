@@ -1,0 +1,20 @@
+{
+  "description": "Diagnostic unfitted pairing shape on the beta small-Q tail; nothing wired.",
+  "allPassed": true,
+  "checks": {
+    "n": true
+  },
+  "data": {
+    "y2": "0.75270211",
+    "n": 1009,
+    "n_tail": 16,
+    "tail_rms_before": "4.65836",
+    "tail_rms_after": "4.66278",
+    "tail_rms_change": "0.00094734",
+    "all_median_before": "1.22076",
+    "all_median_after": "1.21344",
+    "all_median_change": "-0.006001",
+    "P6_confirmed": false,
+    "P7_confirmed": true
+  }
+}
