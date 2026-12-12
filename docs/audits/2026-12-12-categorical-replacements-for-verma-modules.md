@@ -162,3 +162,7 @@ fixed by the single input `θ 1 = u^3`.
 | bridge `T0GradingBridge` (not committed here) | `T0CentreWeights.Grading` forgets to my `Grading`, so the braid and monodromy fixed-point lemmas apply to it | depends on PR 13863's `T0CentreWeights`; compiled against that branch, kept in `/mnt/project-files/verma-categorical/` for that thread to fold in |
 
 PR 13863's `T0CentreWeights` already proves that gradings commute with the braiding, so `T0BraidFixedByGrading.braid_fixed` is redundant with it once that PR lands; the bridge shows the two agree.
+
+## 9. Fusion labelling step
+
+`T2FusionEigenvalueSplit` (lean-direct clean, no `sorry`): with twist exponent `K c = c(c+2)`, the monodromy exponent of a summand `V_c` of `V_1 ⊗ V_a` is `K c − K a − K 1`. It is `2a` for `c = a+1` and `−2a−4` for `c = a−1`, these differ for every natural `a`, and a natural label with exponent `2a` (resp. `−2a−4`) is forced to be `a+1` (resp. `a−1`). Not proved: that `V_1 ⊗ V_a` is semisimple with exactly these two summands. That is the Karoubi/Hecke wiring owned by the twist-Casimir thread.
