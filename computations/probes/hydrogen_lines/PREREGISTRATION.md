@@ -88,3 +88,12 @@ Result (assignments from level energies and Aki; the PDF text carries no J colum
 ## Addendum 4 (2026-12-12, before the deuterium run): H-D isotope shift as a reduced-mass test
 Source: NIST ASD v5.12 D (all spectra), owner upload, same DOI. Inputs: the reduced-mass factor needs m_d/m_e = 3670.482 967 655(63) (CODATA 2022, library sec-067), a second nuclear-mass calibration like m_p/m_e, NOT derived by qou; so this is "no new physics input" but one more mass ratio. Method: compare the ratio of resolved fine-structure centroid wavenumbers (degeneracy weighted, n=1 at 0) sigma_D/sigma_H for Lyα (n=2), Lyβ (n=3) and Hα (n=2 to 3) with the model ratio rm_D/rm_H = (1+m_e/m_p)/(1+m_e/m_d) = Bohr arm, and with the Dirac arm (centroids with D reduced mass). Resolved levels are used for both isotopes because the H file's unresolved n-centres are corona-derived while the D file's are degeneracy-weighted (not the same convention).
 Predictions: (1) Bohr arm matches the measured ratio to within 5e-7 (isotope shift is a leading-order reduced-mass effect; fine structure and Lamb enter at relative alpha^2 times the 2.7e-4 mass-ratio change, below 1e-8); (2) the measured Hα ratio and the Lyα ratio agree with each other to 5e-7. Falsified if Bohr misses by more than 2e-6.
+
+## Result v4: H-D isotope shift (2026-12-12, hydrogen_deuterium_shift.py; addendum 4 not edited)
+Resolved-centroid wavenumber ratio sigma_D/sigma_H against the reduced-mass factor rm_D/rm_H = 1.00027209918 (m_p/m_e and CODATA 2022 m_d/m_e):
+| line | measured | model - measured (rel) |
+|---|---|---|
+| Lyα | 1.00027209111 | +8.1e-9 |
+| Lyβ | 1.00027209192 | +7.3e-9 |
+| Hα | 1.00027209632 | +2.9e-9 |
+Prediction 1 held (Bohr arm within 5e-7: the actual miss is below 1e-8) and prediction 2 held (the three lines agree to 5e-9). The residuals are comparable to the NIST level uncertainties (3 to 23 in the last decimal place, i.e. 1e-8 to 3e-8 in relative terms for Lyα) and carry no fine-structure or Lamb contribution at this order, so the test shows the reduced-mass factor is right to better than 1e-8 for a deuteron/proton mass-ratio change of 2.7e-4. Scope: this tests the standard reduced-mass factor given m_p/m_e and m_d/m_e; QOU supplies neither ratio, and the ladder it conditions on is the Conditional Bohr class. It is not a test of the Rydberg Form C row.
