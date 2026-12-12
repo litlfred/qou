@@ -9,7 +9,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-04T15:20:00Z
-updated_at: 2026-12-12T01:02Z
+updated_at: 2026-12-12T02:03Z
 parent: qou-s028
 ---
 
@@ -1242,6 +1242,9 @@ Source: /mnt/user-data/uploads/ae43e2eb-S0002-9939-1994-1172954-7.pdf (Proc. AMS
 - Convergence everywhere then needs NO polynomial growth in n of Δ_n(s). Fix k with σ+k>1. Σ_n (-1)^{n-1} Δ^k n^{-s} is dominated by Σ M_n, M_n = max|(s)_k|/n^{σ+k} (summable). The Euler transform (Σ_j 2^{-j-1} Δ^j of the series) of a series dominated by a positive summable series is dominated by the Euler transform of the majorant, and Σ_j 2^{-j-1} Σ_i C(j,i) M_{i+1} = Σ_i M_{i+1} (Fubini on positive terms; Σ_{j≥i} C(j,i)2^{-j-1} = 1). Δ^jΔ^k = Δ^{j+k} gives the tail of the Hasse series; the first k terms are finite.
 - So the restatement is: ONE archimedean statement (the Sondow bound, real-analytic, cpow derivative) + generic Core (Euler-transform domination, Δ^jΔ^k = Δ^{j+k}, positive-term double series). This replaces the Mellin/Gamma chain (mellin_kernel, norm_Gamma_mul_delta_le, norm_delta_le, hasSum_mellin_*, eta kernels) for convergence; the identification with (1-2^{1-s})ζ(s) still needs the Re s>1 identity or the adelic thread's eta cut.
 - Caveat: Sondow proves convergence and entire-ness (uniform on compacts) but not the uniform-in-n Γ bound; PolyGrowth/HasseControl stays valid but is no longer on the critical path.
+
+#### Handover received 2026-12-12 (from the 4ljd thread, PR 11832)
+`QOU/Core/HasseDavenportProduct` has a `classical` tactic that could not be verified (missing Mathlib oleans). When next touching that file: replace it with an explicit Decidable instance and run `scripts/local-classical-ratchet.py --check`; never raise the baseline. Not started.
 
 <!-- file:section-ingest-17.md -->
 #### Section: "Ingest 17 more uploaded papers" (literature light-ingest)
