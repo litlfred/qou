@@ -164,4 +164,32 @@ theorem step_eq_pressure {q qi : R} [QFrameComptonReading R q qi] :
       = (q + qi - 2) * QFrameComptonReading.compton0 (q := q) (qi := qi) := by
   rw [QFrameComptonReading.step_eq, qCompton_numerator q qi (QFrameComptonReading.conj (q := q) (qi := qi))]
 
+/-! ### Ratio-only form: the unit cancels, so Reading R-C is not needed -/
+
+/-- Ratio rule: a bond length at shell depth `p` is an arbitrary unit `U` (no value assumed, no
+Compton length) times the one-sided shell sum. Only the forward-hit response enters. -/
+class StepRatioRule (R : Type*) [CommRing R] (q : R) where
+  U : R
+  len : ℕ → R
+  len_eq : ∀ p, len p = U * shellSum q p
+
+/-- Length ratios are unit-free (cross-multiplied, division-free): `len p · S p' = len p' · S p`. -/
+theorem ratio_unit_free {q : R} [StepRatioRule R q] (p p' : ℕ) :
+    StepRatioRule.len (q := q) p * shellSum q p' = StepRatioRule.len (q := q) p' * shellSum q p := by
+  rw [StepRatioRule.len_eq, StepRatioRule.len_eq]; ring
+
+/-- Ratio to the unit shell: `len p · (1 + q) = len 1 · S p` (the `H2`-referenced ratio). -/
+theorem ratio_to_unit_shell {q : R} [StepRatioRule R q] (p : ℕ) :
+    StepRatioRule.len (q := q) p * (1 + q) = StepRatioRule.len (q := q) 1 * shellSum q p := by
+  have := ratio_unit_free (q := q) p 1
+  rwa [profile_unit] at this
+
+/-- Reading R-C sits on top of the ratio rule only for absolute lengths: with it the unit is
+`|Q|` times the ordinary Compton length. Ratios do not use it. -/
+theorem absolute_needs_unit {q qi : R} [StepRatioRule R q] [QFrameComptonReading R q qi]
+    (h : StepRatioRule.U (q := q) = QFrameComptonReading.step (q := q) (qi := qi)) (p : ℕ) :
+    StepRatioRule.len (q := q) p
+      = (q + qi - 2) * QFrameComptonReading.compton0 (q := q) (qi := qi) * shellSum q p := by
+  rw [StepRatioRule.len_eq, h, step_eq_pressure]
+
 end QOU.FluidDynamics.ReebSpectralTransform
