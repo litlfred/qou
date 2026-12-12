@@ -363,7 +363,7 @@ Statuses: proved / Conditional / negative / open. Threads are named by title; id
 |---|------|-------|--------|---------------------|-----------|
 | 1 | Basis-free confinement: dual-cone ILP | mine | Conditional (statement + Lean cone lemmas) | 28972ff63; `ConfinementConeILP` (`Feasible`, `lapForm_nonneg`, `ydelta_not_integral`) | test on a second example beyond the electrical network |
 | 2 | Twist jets, orders 1-2 | mine | proved (T0) | `T0TwistJetOrders` (`mono_on_singlet`, `mono_pair_commute`, `twist_unit`, `sl2_defect_top`) | order 3 is C³/6, nothing new; associator needed |
-| 3 | Kink lemma: ptr β_{V,V} = θ_V^{±1} (`CurlIsTwist`) | mine | Conditional, no instance | 10d6838af; `T0CurlIsTwist` | prove for `pivotalOfRibbon` via balancing + cup naturality + `twist_dual`; sign unsettled |
+| 3 | Kink lemma: ptr β_{V,V} = θ_V^{±1} (`CurlIsTwist`) | mine | **positive half proved** (sorry-free, lean-direct exit 0, axioms propext/choice/Quot.sound); negative half open | `T0KinkLemma`: `ptrRight_braiding_eq_twist`, `ptrRight_stabilise_twist`; convention: positive twist, pivotor `θ ≫ drinfeldIso`, trace inserts θ | negative curl `ptr β⁻¹ = θ⁻¹`: needs balancing + `twist_dual` |
 | 4 | N13 Markov II | N-table thread | Conditional on #3 | `ptrRight_stabilise_pos/neg` | N-table thread to consume |
 | 5 | N8 / N2 / N29 framing readings | N-table thread | Conditional on #3 | same | same |
 | 6 | N30 meson θ_W = q^(8/3) | N-table thread | Conditional (class `ColourTwistValue`, no instance) | 44dbd4a16; `T2ColourTwistValue.meson_singlet_scalar` | derive θ_W from the Casimir (#12) |
@@ -413,3 +413,16 @@ image in `H_3` (rank 3 from degree 1 on) is a quotient of that; the Hecke relati
 Consequence for the lead: the unipotent filtration is real on the braid side (it is the jet order) and
 dies in the Hecke quotient; a basis-free definition of the confinement level would have to be built on the
 dual cone (§1-§3), not on `I^ℓ`. Status: negative for `J^ℓ = I^ℓ`; open for a direct dual-cone test.
+
+
+### 15.3 Kink lemma, positive half (2026-12-12)
+
+`QOU/PreTranscription/T0KinkLemma.lean` proves `ptr_V (β_{V,V}) = θ_V` for `pivotalOfRibbon`
+with no hypothesis. Proof: the pivotor is `θ ≫ drinfeldIso`; `rightDualIso_hom_evaluation` turns
+the Drinfeld evaluation into `β_{V,V^*} ≫ ε_V`; the hexagon, naturality of the braiding against
+`η`, and the snake identity show the kink with that evaluation is `id_V`; naturality of `θ` and
+of the braiding moves the remaining `θ_V` out. Sign: **θ, not θ⁻¹** (positive twist, balancing
+`θ_{X⊗Y} = M_{X,Y} ∘ (θ_X ⊗ θ_Y)`). Consequence: Markov II with framing
+`ptr_V(stabilise β β_{V,V}) = β ∘ (id_X ⊗ θ_V)` holds unconditionally (`ptrRight_stabilise_twist`),
+which is the positive-crossing hypothesis that N13 and the N8/N2/N29 framing readings used.
+The negative curl (`β⁻¹`, `θ⁻¹`) is not proved; the `CurlIsTwist` class keeps both fields.
