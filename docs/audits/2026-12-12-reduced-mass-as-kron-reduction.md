@@ -101,3 +101,16 @@ G(0), G(1), G(3), Σ_x G·g = 1, g = 4 sinh²(ln q/2). Standard algebra; written
 - `QOU/Observations/InertiaFromQEnergy.lean`: readings m_n = [n]_q/ħ_q, I_rot = 1/(2ħ_q) off the corpus q-energy (Conditional, not derivations);
   m_2 − 2m_1 = q − 1; m_1 = 2 I_rot (same ħ_q, not independent evidence); I_rot is not extensive. Emergent inductance L_eff = γ(q)² C already
   exists (`Suq2NetworkElectrodynamics.emergentInductance`). Angular velocity and flux/current as a categorical ratio are NOT yet defined or tested.
+
+## Ribbon definitions of angular velocity and moment of inertia (Conditional)
+
+`QOU/Observations/RibbonInertiaDefinitions.lean` (lean-direct exit 0, no sorry, generic field).
+Definitions: `omega T n = T/n` (twist per braid step, from the additive total twist of
+`FramedBraidWord`), `Imom L T n = L/omega T n` (response; `L` an input such as a Casimir value).
+Preregistered expectation, stated before the check: `T`, `n`, `L` add under composition, so
+`omega` is a mediant and `Imom` is not additive and has no series law.
+Result: confirmed. Rational witness (L,T,n) = (1,1,1)+(1,2,1): `Imom` of the composite is 4/3, the sum is 3/2,
+and the reciprocal sum is 3 against 3/4. `Imom` is additive only at a common rate.
+Not done: flux and current as categorical ratios, and a value of `L` from q-momentum.
+Readings only; nothing here derives a mass. Series law for inertia is therefore NOT inherited from
+these definitions, and stays attached to `InertiaIsEdgeWeight` (Conditional).
