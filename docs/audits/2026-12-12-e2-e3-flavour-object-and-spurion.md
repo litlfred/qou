@@ -60,3 +60,10 @@ Probe `computations/eightfold/e3_sl3_dimq_grammar_probe.py` (grammar fixed in it
 ## E3 jet test: order-1 and order-2 twist jets on V₃⊗V₄ (scope-(a) negative)
 
 Probe `computations/eightfold/e3_jet_order12_probe.py` (preregistered). With ω_c = C(n_c)−C(3)−C(4) on the channels n_c = 2, 4, 6, the order-1 trace T1 = Σ[n_c]ω_c and the order-2 trace T2 = Σ[n_c]ω_c². At q=1, T1 = 0 (tracelessness of Ω) and T2 = 480. The grid search over integer combinations of T1, T2, [3][4] and 1 has exactly one exact hit, (0,0,2,−1), which is the target written in the span and uses no jet term. The probe therefore did not need the jets; the grid contains the target by construction, which is a design flaw I record here. Scope: Σ-weighted traces of ω and ω² on sl₂ channels only. E3's 2 and −1 stay unexplained, and the jets supply no coefficient.
+
+## E3: forces-catalogue matrix and Markov-weighted vertex (scope-(a) negatives)
+
+1. `computations/eightfold/e3_forces_matrix_probe.py` (preregistered; search space excludes the target). Pair monodromy scalars q^{2(c(λ)−c(μ)−c(ν))} and normalised traces for four sl₃ pairs (Pieri channels): 21 quantities, 1281 forms (x, x/y, x−y, x·y). No form equals 2[3][4]−1, and none equals 23 at q=1. Scope: those four pairs and colour N=3 dims only.
+2. `computations/eightfold/e3_vertex_markov_probe.py` (preregistered). Markov trace on H₃(q) with y_(111)=0; the Markov property itself returns z = q³/(q²+1), convention D (the other root is z=q), consistent with the ruling, not assumed. Nine candidate vertices, rungs σ₀^{4,6}/σ₀², framing factors q^{−1,0,+1} per writhe difference: 54 forms, no exact match. Scope: those vertices on the (3)+(2,1) module only.
+
+E3 stays Open; nothing wired.
