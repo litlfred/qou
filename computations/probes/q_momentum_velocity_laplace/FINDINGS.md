@@ -12,3 +12,6 @@ Probe: `probe.py` (60 dps, proton-pin q0 as data-free input); witness `q-momentu
 **Answer to the question:** quantum momentum does not force a length through vertex operators in the Laplace view. It forces a geometric length lattice with ratio q (poles at q^n), and homogeneity leaves the overall scale free. The scale needs a sector calibration (m, eps), consistent with PR 13879.
 
 **Open / next (not done):** a Lean statement of P1 and P2 (Conditional only; no toolchain used here), and the backups: a Hahn-Exton (a = -q, PR 11065) version of the transform, where the Bessel zeros j_n replace the pole lattice and could give non-geometric ratios; untested.
+
+## Hahn-Exton backup (a = -q; PREREGISTRATION_HAHN_EXTON.md, probe_hahn_exton.py)
+H1 held: zero ratios t_{n+1}/t_n (t = x^2, q = 1/q0) are non-geometric and drift toward q0 slowly: nu=0: 2.449, 1.848, 1.593, ... 1.257 at n=7 (13.2% above q0); nu=1/2: 2.242 ... 1.247; nu=1: 2.094 ... 1.238. H2 held: t2/t1 depends on nu (2.449, 2.242, 2.094), so each ratio needs an index input and x -> lam x relabels all zeros: ratios, not a length. H3 held: none is within 0.5% of q0^2..q0^4 (1.232, 1.368, 1.518). Selection hazard noted, not scored: nu=1 t2/t1 = 2.0942 is 0.7% from q0^7 = 2.0795. Disposition: non-geometric ratios exist, no length; negative on "forces a length".
