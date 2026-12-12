@@ -36,3 +36,13 @@ Probe `computations/probes/photon_pair_h3/four_signs_probe.py`, output `four_sig
 | P5 odd-join sign flips between same and cross position of the photon vertex on the 2-dim irrep | PASS. Same position -h²[3]_q, cross position +h²[3]_q. |
 
 Reading (scope a, this probe only). The handedness-odd join is order-blind here; the order sign is visible only in the handedness-even join. So the owner's two signs act on different parts of the join, and -h² as a universal pair factor holds only for a single-generator vertex. The photon vertex gives -h²[3]_q or +h²[3]_q depending on position. No Lean class written; nothing wired.
+
+## Addendum 2: which vertex gives a position-blind -h² (preregistered in `PREREGISTRATION_position_blind.md`)
+
+Probe `position_blind_probe.py`, output `position_blind_out.txt`; all words of length ≤ 3, true (whole-word) inverse.
+
+- Q1 PASS: for the photon vertex v = σ0σ1⁻¹ with w = σ1σ0⁻¹, J(v,v) and J(v,w) are not -h²·I on the 2-dim irrep (they are ± the same non-h² scalar).
+- Q2 FAIL as stated: besides the four single generators, 36 length-3 words satisfy u − u⁻¹ = ±h·I on all three irreps. They are not new vertices. They are conjugates of a generator (for example σ0σ1σ0⁻¹ = σ1⁻¹σ0σ1) or unreduced spellings of one.
+- Q3 FAIL as stated, same reason; no length-2 word qualifies (that part holds).
+
+Reading (scope a, words of length ≤ 3 in H3). The condition is equivalent to u² = hu + 1, the Hecke relation itself, since u − u⁻¹ = h·I there. So a join is a position-blind −h² exactly for vertices that satisfy the Hecke quadratic: generators and their conjugates. The ruled photon vertex σ0σ1⁻¹ does not. No Lean class is added: the implication is the one-line algebra already proved in `EmPhotonJoinRules.barOdd_eq`, and the open point is whether the photon vertex is such a conjugate, which it is not.
