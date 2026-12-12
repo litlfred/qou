@@ -1,9 +1,11 @@
-"""Relational spectrum probe (see PREREGISTRATION.md). Pure Fraction/Decimal; no measured values."""
+"""Relational spectrum probe (see PREREGISTRATION.md). Exact Fraction charpoly; mpmath at the package compute precision; no measured values."""
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "tools", "qou-substrate", "python"))
 from fractions import Fraction
-from decimal import Decimal, getcontext
-import math
-getcontext().prec = 40
-q = Decimal("1.1099785827513808")  # proton pin (package constant), used as a given number
+from mpmath import mp, mpf
+from qou_substrate.precision import set_compute_dps
+set_compute_dps()
+q = mpf("1.1099785827513808")  # proton pin (package constant), used as a given number
 cq = 1 / (q - 1)
 two_c2 = 2 * cq * cq
 comps = {"hbar_q": (q - 1) / q, "hbar_q^2": ((q - 1) / q) ** 2, "q-1": q - 1,
@@ -18,12 +20,6 @@ def charpoly(M):  # Faddeev-LeVerrier over Fractions -> integer-or-rational coef
         c.append(-sum(AM[i][i] for i in range(n)) / k)
     return c
 
-def cos_dec(x):  # Taylor, 40 digits
-    s = Decimal(0); t = Decimal(1); k = 0
-    while abs(t) > Decimal(10) ** -45:
-        s += t; k += 2; t = -t * x * x / (k * (k - 1))
-    return s
-PI = Decimal("3.14159265358979323846264338327950288419716939937510")
 rows = []
 for n in range(1, 7):
     N = n + 1
@@ -31,11 +27,11 @@ for n in range(1, 7):
     for i in range(N - 1):
         L[i][i] += 1; L[i + 1][i + 1] += 1; L[i][i + 1] -= 1; L[i + 1][i] -= 1
     cp = charpoly(L)
-    lam = [2 - 2 * cos_dec(PI * j / N) for j in range(N)]
-    print(f"G1 n={n} charpoly(l)={[str(c) for c in cp]} lambda={[str(l.quantize(Decimal('1e-12'))) for l in lam]}")
+    lam = [2 - 2 * mp.cos(mp.pi * j / N) for j in range(N)]
+    print(f"G1 n={n} charpoly(l)={[str(c) for c in cp]} lambda={[mp.nstr(l, 14) for l in lam]}")
     rows.append((f"G1 n={n} lam_1", lam[1])); rows.append((f"G1 n={n} lam_max", lam[-1]))
 S = 2 * (1 + q + 1 / q); T = 3 * (q + 1 + 1 / q)
-disc = (S * S - 4 * T).sqrt(); l1 = (S - disc) / 2; l2 = (S + disc) / 2
+disc = mp.sqrt(S * S - 4 * T); l1 = (S - disc) / 2; l2 = (S + disc) / 2
 print(f"G2 lambda^2 - S lambda + T, S=2(1+q+1/q), T=3(q+1+1/q): lambda_1={l1}, lambda_max={l2}")
 rows.append(("G2 lam_1", l1)); rows.append(("G2 lam_max", l2))
 print(f"2 c_q^2 = {two_c2}")
@@ -43,6 +39,6 @@ hits = 0; mx = 0
 for name, lam in rows:
     r = lam / two_c2; mx = max(mx, r)
     for cn, cv in comps.items():
-        if abs(r / cv - 1) < Decimal("0.01"): hits += 1; print("HIT", name, cn, r, cv)
+        if abs(r / cv - 1) < mpf("0.01"): hits += 1; print("HIT", name, cn, r, cv)
     print(f"{name}: lambda={lam:.10f} r={r:.6e}")
 print("pair tests", len(rows) * len(comps), "hits", hits, "max r", mx)

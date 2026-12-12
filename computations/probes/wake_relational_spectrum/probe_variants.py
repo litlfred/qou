@@ -1,7 +1,10 @@
-"""Variants V1 (q^depth weights) and V2 (directed Reeb operator); see PREREGISTRATION-variants.md. mpmath 40 dps."""
+"""Variants V1 (q^depth weights) and V2 (directed Reeb operator); see PREREGISTRATION-variants.md. mpmath, package compute dps."""
 import itertools
 from mpmath import mp, mpf, matrix, eigsy, eig, svd_r, norm
-mp.dps = 40
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "tools", "qou-substrate", "python"))
+from qou_substrate.precision import set_compute_dps
+set_compute_dps()
 q = mpf("1.1099785827513808"); cq = 1/(q-1); two_c2 = 2*cq*cq
 comps = {"hbar_q": (q-1)/q, "hbar_q^2": ((q-1)/q)**2, "q-1": q-1, "|Q|": (q-1)**2/q, "1/c_q^2": (q-1)**2}
 def cover(r, n):
