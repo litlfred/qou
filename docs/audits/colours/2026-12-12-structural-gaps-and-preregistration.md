@@ -1,0 +1,25 @@
+# Structural gaps between the corpus and a molecular colour (preregistration)
+
+Status: preregistered 2026-12-12 before any run. Scope-(a) throughout. No value here is wired to a scorecard.
+
+## Ranked structural gaps (my reading of main at e59b02596; sibling branches not re-read)
+
+| # | Missing object | Blocks | Nearest corpus piece | To close | Cost | Owner thread |
+|---|---|---|---|---|---|---|
+| 1 | Electronic-state ladder with term symbols (Lambda, S, g/u) and a many-electron level structure beyond one bond | ALL colours except the single carbonyl row | Jucys-Murphy gaps (carbonyl row); Rydberg Form C (atomic only) | a Conditional class assigning symmetry labels to JM levels | high | electronic-transitions |
+| 2 | Transition operator and selection rules (allowed vs forbidden, g<->u, Delta Lambda) | all intensity and "which band is visible" claims | none found | preregistered search for a label object (Attack B below) | medium | this thread, then electronic-transitions |
+| 3 | Stiffness or force-constant rule k with a unit | absolute vibrational structure; vibronic band shapes | kappa readings (Coulomb, Kron) fail 50-98% | not mine | high | diatomic |
+| 4 | Line-intensity and band-shape rule (Franck-Condon, oscillator strength) | colour saturation and hue shift, not band position | none found | needs 1 and 3 first | high | later |
+| 5 | Excitation-to-colour map via the spectrum (absorbed band to perceived colour) | ALL colours, as a reading step | none in the corpus | Attack A below; pure colour science, no QOU content | low | this thread |
+| 6 | Unit chain to nm with one entry of Reading R-C | ALL numeric rows | carbonyl 297.1 nm chain; hydrogen probe | check that E -> lambda = hc/E uses only calibrated inputs | low | shared |
+
+Gaps 1, 2, 5 block all molecular colours. 3, 4 block only some (vibronic detail, saturation).
+
+## Attack A: excitation-to-colour map (gap 5, 6)
+Prediction, written first: for a visible absorption band centre lambda_abs, the perceived colour is the complement on the standard colour wheel. Held-out test set, band centres typed from memory and NOT yet sourced: I2 vapour (about 520 nm, violet), Br2 (about 415 nm, red-brown), Cl2 (about 330 nm, pale yellow-green), NO2 (about 400 nm, brown). Pass: all four colour classes correct. Falsifier: any wrong class. This tests the map only; band positions come from the colours thread, never fitted here. Sourcing against NIST/Herzberg is a precondition to counting the result.
+
+## Attack B: symmetry labels on the JM ladder (gap 2)
+Preregistered corpus search (docs, content, computations, library, beans) for any object assigning g/u, sigma/pi or term-symbol labels to Jucys-Murphy levels or Reeb-lattice states. Prediction: none exists. Falsifier: one exists. A confirmed absence is recorded as a gap, scope-(a) (absence of search hits, not a proved impossibility), and the missing object is named for the electronic-transitions thread.
+
+## Coordination
+Electronic-transitions thread owns gap 1 and band positions; diatomic owns gap 3. Reading R-C must enter once.
