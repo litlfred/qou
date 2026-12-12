@@ -49,3 +49,10 @@ Yes. Over any commutative ring R with q a unit the reading needs only: the Hecke
 1. Keep raw (default). Cost none; framed stays a Conditional column.
 2. Adopt framing as a register convention row (like N37/N45). Cost: all trace-route columns move; the existing writhe shift in `_chain_writhe_shift` would be retired in favour of `q^(-N e)`. Risk: removes the 3H/3He trace asymmetry. Commits to the lift in assumption 1.
 Recommendation (judgement): option 1 until the lift is derived; the result is neutral on mass error (3 of 6).
+
+## Addendum: the lift derived from diagram independence (owner request 17:05Z)
+* Markov invariance of `f(b) = mu^n lambda^e tr(b)` needs `lambda mu z = 1` and `mu (z - h) = lambda`. With `z - h = q^(-2N) z` these force `lambda^2 = q^(-2N)` (`markov_forces_lambda`) and are solved by `lambda = q^(-N)`, `mu z = q^N` (`markov_solution`). So the framing factor `q^(-N e)` is derived from diagram independence, not chosen. Sign `lambda = -q^(-N)` is the only other solution in a domain.
+* The framed generator `s = q^(-N) sigma` satisfies `s - q^(-2N) s^-1 = q^(-N) h` (`framed_generator_relation`).
+* The framed functional does not descend through the Hecke relation: applied to `sigma - sigma^-1 - h` at `b = 1` it leaves `-h` (`framed_not_descending`). So a lift of each Hecke letter to the braid group algebra is needed. The corpus defines the averaged letter `sigma - h/2` and the colour-weighted letter `sigma - h(1/2 - delta/4)` as weight-1 averages over crossing sign (`mass_at_3A_proper.py` docstring, line 617), i.e. convex combinations of `sigma` and `sigma^-1`; that is the lift used, with no identity term. This rests on that corpus definition; a different definition of the letter changes the lift.
+* Categorical counterpart (from PR 13853, not imported): `ptrRight_stabilise_twist` gives the positive kink `ptr(beta_{V,V}) = theta_V`; the negative kink is open there. The bridge from `theta_V` to the scalar `lambda^-1` is not done here.
+* Downstream: 72 files under `computations/` call `tr_m_atom_zn` or the chain writhe shift; none besides the dashboard low group has been rerun with framing.

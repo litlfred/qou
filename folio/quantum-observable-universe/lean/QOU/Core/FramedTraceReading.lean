@@ -154,4 +154,64 @@ theorem framed_curl_blind [inst : FramedTraceReading R q N]
     rw [← frameFactor_add]; norm_num
   rw [← mul_assoc, h2]
 
+
+/-! ### Derivation of the framing factor from diagram independence (Markov invariance)
+
+Normalise a trace by `f(b) = μ^n λ^e tr(b)` (strand count `n`, exponent sum `e`).  Invariance under
+both Markov moves means a new positive letter and a new negative letter each multiply `f` by 1:
+`λ μ z = 1` and `λ⁻¹ μ (z − h) = 1`.  `markov_forces_lambda` shows this pins `λ² = q^(−2N)` when
+`z − h = q^(−2N) z`, so `λ = ± q^(−N)`: the framing factor is derived, not chosen.  Categorical
+counterpart (not imported here; PR 13853, `QOU/PreTranscription/T0KinkLemma.lean`):
+`ptrRight_stabilise_twist` gives the positive kink `ptr_V(β_{V,V}) = θ_V` unconditionally; the
+negative kink `ptr(β⁻¹) = θ⁻¹` is open there.  Bridging `θ_V` to the scalar `λ⁻¹` is not done here.
+-/
+
+/-- Markov invariance forces `λ² = qi^(2N)`; no unit hypothesis is needed (the
+relation is read off from `λ μ z = 1`). -/
+theorem markov_forces_lambda (z h lam mu qi2N : R)
+    (hr : z - h = qi2N * z)
+    (h1 : lam * mu * z = 1) (h2 : mu * (z - h) = lam) :
+    lam ^ 2 = qi2N := by
+  have h3 : mu * (qi2N * z) = lam := by rw [← hr]; exact h2
+  have h4 : lam * lam = qi2N * (lam * mu * z) := by
+    calc lam * lam = lam * (mu * (qi2N * z)) := by rw [h3]
+      _ = qi2N * (lam * mu * z) := by ring
+  rw [h1, mul_one] at h4
+  rw [sq]; exact h4
+
+/-- Converse: `λ = qi^N`, `μ·z = q^N` satisfy both Markov conditions. -/
+theorem markov_solution (q qi z h mu : R) (N : ℕ) (hq : q * qi = 1)
+    (hr : z - h = qi ^ (2 * N) * z) (hmu : mu * z = q ^ N) :
+    qi ^ N * mu * z = 1 ∧ mu * (z - h) = qi ^ N := by
+  have hN : q ^ N * qi ^ N = 1 := by rw [← mul_pow, hq, one_pow]
+  constructor
+  · calc qi ^ N * mu * z = qi ^ N * (mu * z) := by ring
+      _ = 1 := by rw [hmu, mul_comm]; exact hN
+  · calc mu * (z - h) = mu * (qi ^ (2 * N) * z) := by rw [hr]
+      _ = qi ^ (2 * N) * (mu * z) := by ring
+      _ = qi ^ N * (qi ^ N * q ^ N) := by rw [hmu, two_mul, pow_add]; ring
+      _ = qi ^ N := by rw [mul_comm (qi ^ N) (q ^ N), hN, mul_one]
+
+/-- The framed generator `s = qi^N σ` satisfies `s − qi^(2N) s⁻¹ = qi^N h`
+(`s⁻¹ = q^N σ⁻¹`, `σ − σ⁻¹ = h`). -/
+theorem framed_generator_relation (q qi σ σi h : R) (N : ℕ) (hq : q * qi = 1)
+    (hs : σ - σi = h) :
+    qi ^ N * σ - qi ^ (2 * N) * (q ^ N * σi) = qi ^ N * h := by
+  have hN : q ^ N * qi ^ N = 1 := by rw [← mul_pow, hq, one_pow]
+  have : qi ^ (2 * N) * (q ^ N * σi) = qi ^ N * σi := by
+    calc qi ^ (2 * N) * (q ^ N * σi) = qi ^ N * (qi ^ N * q ^ N) * σi := by rw [two_mul, pow_add]; ring
+      _ = qi ^ N * σi := by rw [mul_comm (qi ^ N) (q ^ N), hN]; ring
+  rw [this, ← hs]; ring
+
+/-- The framed functional does not descend through the Hecke relation: applying it to
+`σ − σ⁻¹ − h` at `b = 1`, with `z − h = qi^(2N) z`, leaves `−h`, nonzero whenever `h ≠ 0`. -/
+theorem framed_not_descending (q qi z h : R) (N : ℕ) (hq : q * qi = 1)
+    (hr : z - h = qi ^ (2 * N) * z) :
+    qi ^ N * z - q ^ N * (z - h) - h = -h := by
+  have hN : q ^ N * qi ^ N = 1 := by rw [← mul_pow, hq, one_pow]
+  have : q ^ N * (qi ^ (2 * N) * z) = qi ^ N * z := by
+    calc q ^ N * (qi ^ (2 * N) * z) = (q ^ N * qi ^ N) * qi ^ N * z := by rw [two_mul, pow_add]; ring
+      _ = qi ^ N * z := by rw [hN]; ring
+  rw [hr, this]; ring
+
 end QOU.Core.FramedTrace
