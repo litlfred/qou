@@ -1,6 +1,6 @@
 {
   "pdf": "main.pdf",
-  "total_pages": 43,
+  "total_pages": 44,
   "outputs": [
     {
       "slug": "introduction",
@@ -61,7 +61,7 @@
       "title": "q-Geometric Langlands Correspondence",
       "pages": [
         18,
-        35
+        36
       ],
       "path": "q-geometric-langlands.pdf"
     },
@@ -69,8 +69,8 @@
       "slug": "vol41-transcendence-framing",
       "title": "Transcendence of the Figure-Eight Volume",
       "pages": [
-        36,
-        36
+        37,
+        37
       ],
       "path": "vol41-transcendence-framing.pdf"
     },
@@ -78,8 +78,8 @@
       "slug": "cross-problem-unification",
       "title": "Cross-Problem Speculative Tables and Analogies",
       "pages": [
-        37,
-        38
+        38,
+        39
       ],
       "path": "cross-problem-unification.pdf"
     },
@@ -87,8 +87,8 @@
       "slug": "glossary",
       "title": "Glossary of Definitions",
       "pages": [
-        39,
-        43
+        40,
+        44
       ],
       "path": "glossary.pdf"
     },

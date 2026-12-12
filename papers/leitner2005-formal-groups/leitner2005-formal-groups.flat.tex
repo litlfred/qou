@@ -301,7 +301,7 @@
 
 \title{Deformation Theory of Non-Commutative Formal Groups in Positive Characteristic}
 \author{Frederick Carl Leitner}
-\date{2026-12-12 (commit \href{https://github.com/litlfred/qou/commit/c5da237e80681b9a7a44033a709e5e2a2eee1f7f}{\texttt{c5da237e8}})}
+\date{2026-12-12 (commit \href{https://github.com/litlfred/qou/commit/abd599676032082eb149ca294a08154dec9cdc1c}{\texttt{abd599676}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -324,7 +324,7 @@
 \else
   {\large Frederick Carl Leitner}\\[0.4em]
 \fi
-{\large 2026-12-12 (commit \href{https://github.com/litlfred/qou/commit/c5da237e80681b9a7a44033a709e5e2a2eee1f7f}{\texttt{c5da237e8}})}
+{\large 2026-12-12 (commit \href{https://github.com/litlfred/qou/commit/abd599676032082eb149ca294a08154dec9cdc1c}{\texttt{abd599676}})}
 \end{center}
 
 \vspace{0.8em}
@@ -466,7 +466,7 @@ so that, for multi-indices $I = (I_1,\dots,I_n)$ and $J = (J_1,\dots,J_n)$, and 
 \pi_<(x^I, x^J) = \sum_{i>j} I_i J_j\, x^{I-\epsilon_i}\cdot x^{J-\epsilon_j}\cdot [x_i, x_j].
 \]
 
-We will refer to $\pi_<$ as the skewed version of $\frac12\{\ ,\ \}$ with respect to the ordered basis $x$. For comparison, $\frac{12}{\{}x^I, x^J\} =\allowbreak{} \frac{12}{\sum}_{i,j} I_i J_j\, x^{I-\epsilon_i}\cdot x^{J-\epsilon_j}\cdot [x_i, x_j]$. In the zero characteristic setting, one can check directly (Ch. 2) that $\pi_<$ and $\frac12\{\ ,\ \}$ are co-homologous in the sense of Hochschild cohomology (\hyperref[prop:cohomologous]{Proposition 2.2.5}), and thus may be thought of as equivalent. Here $\pi_<$ and $\frac12\{\ ,\ \}$ measure the non-commutativity of the generators $\mathfrak{g}$ of $U\mathfrak{g}$. In the positive characteristic setting, there will be an analogous measurement $\pi_<$ of the non-commutativity.
+We will refer to $\pi_<$ as the skewed version of $\frac12\{\ ,\ \}$ with respect to the ordered basis $x$. For comparison, $\frac{12}{\{}x^I, x^J\} =\allowbreak{} \frac{12}{\sum}_{i,j} I_i J_j\, x^{I-\epsilon_i}\cdot x^{J-\epsilon_j}\cdot [x_i, x_j]$. In the zero characteristic setting, one can check directly (Ch. 2) that $\pi_<$ and $\frac12\{\ ,\ \}$ are co-homologous in the sense of Hochschild cohomology (\hyperref[conj:cohomologous]{Proposition 2.2.5}), and thus may be thought of as equivalent. Here $\pi_<$ and $\frac12\{\ ,\ \}$ measure the non-commutativity of the generators $\mathfrak{g}$ of $U\mathfrak{g}$. In the positive characteristic setting, there will be an analogous measurement $\pi_<$ of the non-commutativity.
 
 \begin{quote}
 \textbf{Erratum E1.4.} Typographical: the thesis writes the tensor algebra as "$TG$" in the symmetrization map; it is $T\mathfrak{g}$.
@@ -603,7 +603,7 @@ where $\epsilon_\alpha$ is the multi-index with zeros everywhere except a $1$ in
 
 \begin{proposition}[{Proposition 2.2.3}]
   \label{prop:skewed-biderivation}
-  \blockannot[compiled]{prop:skewed-biderivation}{Leitner2005.Thesis.prop_2_2_3_left}{leitner2005-formal-groups/deformation-theory/skewed-biderivation.md}
+  \blockannot[compiled]{prop:skewed-biderivation}{Leitner2005.Thesis.prop_2_2_3}{leitner2005-formal-groups/deformation-theory/skewed-biderivation.md}
   \uses{skewed-bracket-formula}
 \textbf{Proposition 2.2.3.} Let $k$ be a $\mathbb{Q}$-algebra. Let $\mathfrak{g}$ be a finite-dimensional Lie algebra over $k$. Let $\pi_<$ be as in (2.2.2) for the choice of an ordered basis $\mathfrak{g} =\allowbreak{} k\langle x_1 <\allowbreak{} \dots <\allowbreak{} x_n\rangle$. Then $\pi_<$ is a bi-derivation on $S\mathfrak{g}$.
 \end{proposition}
@@ -657,13 +657,13 @@ We leave it to the reader to check, whenever $2$ is invertible, the difference o
 \end{quote}
 \end{proof}
 
-\begin{proposition}[{Proposition 2.2.5}]
-  \label{prop:cohomologous}
-  \blockannot[stubbed]{prop:cohomologous}{Leitner2005.Thesis.prop_2_2_5}{leitner2005-formal-groups/deformation-theory/cohomologous.md}
+\begin{conjecture}[{Conjecture 2.2.5}]
+  \label{conj:cohomologous}
+  \blockannot[stubbed]{conj:cohomologous}{Leitner2005.Thesis.prop_2_2_5}{leitner2005-formal-groups/deformation-theory/cohomologous.md}
   \uses{lem:skewed-cohomologous, def:deformation}
 In particular we have the following.
 
-\textbf{Proposition 2.2.5.} Let $\mathfrak{g}$ be a finite dimensional Lie algebra over a $\mathbb{Q}$-algebra $k$. Then the KKS-bracket $\frac12\{\ ,\ \}$ on $S\mathfrak{g}$ can be integrated if and only if we can integrate $\pi_<$.
+\textbf{Conjecture 2.2.5.} Let $\mathfrak{g}$ be a finite dimensional Lie algebra over a $\mathbb{Q}$-algebra $k$. Then the KKS-bracket $\frac12\{\ ,\ \}$ on $S\mathfrak{g}$ can be integrated if and only if we can integrate $\pi_<$.
 
 We will obtain the integration of $\pi_<$ in the following chapter using Gröbner–Shirshov basis techniques (\hyperref[cor:pbw]{Corollary 3.2.2}).
 
@@ -671,8 +671,8 @@ We will obtain the integration of $\pi_<$ in the following chapter using Gröbne
 \textbf{Erratum E2.9.} Gap: no proof is given. The standard argument: by \hyperref[lem:skewed-cohomologous]{Lemma 2.2.4}, $\pi_<\allowbreak{} = \frac{12}{\{}\ ,\ \} -\allowbreak{} \delta_\cdot\varphi$, so $f = \mathrm{id} + \lambda\varphi$ is an equivalence between the infinitesimal deformations $\cdot + \lambda\pi_<$ and $\cdot + \lambda\frac12\{\ ,\ \}$ (2.1.3.4), and transporting a deformation $\star_\lambda$ along $f$, $a\,\hat\star_\lambda\, b :=\allowbreak{} f(f^{-1}(a)\star_\lambda f^{-1}(b))$, turns an integration of either into an integration of the other. Here $f$ is invertible over $k[[\lambda]]$ because $f_0 = \mathrm{id}$.
 \end{quote}
 
-\textbf{Proof (this edition, erratum E2.9).} By \hyperref[lem:skewed-cohomologous]{Lemma 2.2.4} there is a $k$-linear $\varphi\colon S\mathfrak{g}\to\allowbreak{} S\mathfrak{g}$ with $\pi_<\allowbreak{} = \frac{12}{\{}\ ,\ \} -\allowbreak{} \delta_\cdot\varphi$. Put $f := \mathrm{id} - \lambda\varphi$; it is invertible over $k[[\lambda]]$ because $f_0 = \mathrm{id}$. If $\star_\lambda$ is a deformation (of order $n$) with $\star_1 = \pi_<$, then $a\,\hat\star_\lambda\,b :=\allowbreak{} f(f^{-1}(a)\star_\lambda f^{-1}(b))$ is associative modulo $\lambda^{n+1}$ with unit $1$, and, with $f^{-1}\equiv\allowbreak{}\mathrm{id} +\allowbreak{} \lambda\varphi$, its $\lambda$-coefficient is $\pi_<\allowbreak{}(a,b) +\allowbreak{} a\varphi(b) -\allowbreak{} \varphi(ab) +\allowbreak{} \varphi(a)b =\allowbreak{} \pi_<\allowbreak{} + \delta_\cdot\varphi =\allowbreak{} \frac{12}{\{}\ ,\ \}$ (2.1.3.4). With the sign convention of \hyperref[rem:hochschild]{Remark 2.1.3} the map is $\mathrm{id} - \lambda\varphi$; erratum E2.9 writes $\mathrm{id} + \lambda\varphi$, which is the inverse to first order and gives the same argument read in the other direction. Transporting along $f^{-1}$ gives the converse. $\square$ (Lean: \texttt{Leitner2005.\allowbreak{}Thesis.\allowbreak{}prop\_\allowbreak{}2\_\allowbreak{}2\_\allowbreak{}5} states the proposition; its proof is not yet written in Lean.)
-\end{proposition}
+\textbf{Proof sketch (this edition, erratum E2.9).} By \hyperref[lem:skewed-cohomologous]{Lemma 2.2.4} there is a $k$-linear $\varphi\colon S\mathfrak{g}\to\allowbreak{} S\mathfrak{g}$ with $\pi_<\allowbreak{} = \frac{12}{\{}\ ,\ \} -\allowbreak{} \delta_\cdot\varphi$. Put $f := \mathrm{id} - \lambda\varphi$; it is invertible over $k[[\lambda]]$ because $f_0 = \mathrm{id}$. If $\star_\lambda$ is a deformation (of order $n$) with $\star_1 = \pi_<$, then $a\,\hat\star_\lambda\,b :=\allowbreak{} f(f^{-1}(a)\star_\lambda f^{-1}(b))$ is associative modulo $\lambda^{n+1}$ with unit $1$, and, with $f^{-1}\equiv\allowbreak{}\mathrm{id} +\allowbreak{} \lambda\varphi$, its $\lambda$-coefficient is $\pi_<\allowbreak{}(a,b) +\allowbreak{} a\varphi(b) -\allowbreak{} \varphi(ab) +\allowbreak{} \varphi(a)b =\allowbreak{} \pi_<\allowbreak{} + \delta_\cdot\varphi =\allowbreak{} \frac{12}{\{}\ ,\ \}$ (2.1.3.4). With the sign convention of \hyperref[rem:hochschild]{Remark 2.1.3} the map is $\mathrm{id} - \lambda\varphi$; erratum E2.9 writes $\mathrm{id} + \lambda\varphi$, which is the inverse to first order and gives the same argument read in the other direction. Transporting along $f^{-1}$ gives the converse. $\square$ (Lean: \texttt{Leitner2005.\allowbreak{}Thesis.\allowbreak{}prop\_\allowbreak{}2\_\allowbreak{}2\_\allowbreak{}5} states the proposition; its proof is not yet written in Lean.)
+\end{conjecture}
  \clearpage
 \chapter{Gröbner–Shirshov Bases}
 \label{chap:groebner-shirshov-bases}
@@ -784,7 +784,7 @@ We now illustrate the connection between Gröbner–Shirshov bases and the Jacob
   \label{prop:jacobi-gs}
   \blockannot[compiled]{prop:jacobi-gs}{Leitner2005.Thesis.prop_3_2_1_of_jacobi}{leitner2005-formal-groups/groebner-shirshov-bases/jacobi-gs.md}
   \uses{thm:buchberger-criterion, rem:free-algebras}
-\textbf{Proposition 3.2.1.} Let $\mathfrak{g}$ be a free module over $k$, a commutative ring with unity, and assume that $\mathfrak{g}$ has a skew-symmetric pairing $[\ ,\ ]\colon\mathfrak{g}\otimes\mathfrak{g}\to\allowbreak{}\mathfrak{g}$. Choose a basis $\mathfrak{g} =\allowbreak{} k\langle x_\alpha\rangle_{\alpha\in A}$ and suppose that $A$ is well ordered by $<$. Let $J$ be the two sided-ideal of $T\mathfrak{g}$
+\textbf{Proposition 3.2.1.} Let $\mathfrak{g}$ be a free module over $k$, a commutative ring with unity, and assume that $\mathfrak{g}$ has a skew-symmetric pairing $[\ ,\ ]\colon\mathfrak{g}\otimes\mathfrak{g}\to\allowbreak{}\mathfrak{g}$. Choose a basis $\mathfrak{g} =\allowbreak{} k\langle x_\alpha\rangle_{\alpha\in A}$ and suppose that $A$ is finite with at least two elements and is well ordered by $<$. Let $J$ be the two sided-ideal of $T\mathfrak{g}$
 
 \[
 J := (xy - yx - [x, y] \mid x, y\in\mathfrak{g})
@@ -794,7 +794,9 @@ and impose a graded lexicographic ordering on $T\mathfrak{g}$ via $<$ with $\deg
 \[
 G := \{g_{\alpha,\beta} := x_\alpha x_\beta - x_\beta x_\alpha - [x_\alpha, x_\beta] \mid \alpha, \beta\in A,\ \alpha > \beta\}
 \]
-is a Gröbner–Shirshov basis for $J$ if and only if $[\ ,\ ]$ satisfies the Jacobi identity.
+is a Gröbner–Shirshov basis for $J$ whenever $[\ ,\ ]$ satisfies the Jacobi identity.
+
+The converse (a Gröbner–Shirshov basis forces the Jacobi identity) and the case of an infinite basis are stated in the source but are not proved here.
 
 \begin{quote}
 \textbf{Erratum E3.5.} The section assumes "$k$ is a field of zero characteristic", while the proposition (and its proof, "if $k$ is not a field") is over a commutative ring with unity. The proposition holds as stated over any commutative ring, so the section's assumption should be read as not applying to it.
@@ -832,7 +834,9 @@ which is the Jacobi identity. $\square$
   \label{cor:pbw}
   \blockannot[compiled]{cor:pbw}{Leitner2005.Thesis.cor_3_2_2_pbw}{leitner2005-formal-groups/groebner-shirshov-bases/pbw.md}
   \uses{prop:jacobi-gs, thm:division}
-\textbf{Corollary 3.2.2} [PBW]. Let $\mathfrak{g}$ be a free module over a commutative ring with unity $k$ equipped with a $k$-linear Lie bracket $[\ ,\ ]$. Let $\{x_\alpha\}_{\alpha\in A}$ be an ordered $k$-basis for $\mathfrak{g}$. Then the universal enveloping algebra $U\mathfrak{g}$ has a $k$-basis of finite length words $w = w_1w_2\cdots w_n$ with $w_i \le w_{i+1}$ and $w_i\in\{x_\alpha\}_{\alpha\in A}$. In particular, $U\mathfrak{g}$ is isomorphic as a $k$-module to $S\mathfrak{g}$.
+\textbf{Corollary 3.2.2} [PBW]. Let $\mathfrak{g}$ be a free module over a commutative ring with unity $k$ with a finite basis of at least two elements, equipped with a $k$-linear Lie bracket $[\ ,\ ]$. Let $\{x_\alpha\}_{\alpha\in A}$ be an ordered $k$-basis for $\mathfrak{g}$. Then the universal enveloping algebra $U\mathfrak{g}$ has a $k$-basis of finite length words $w = w_1w_2\cdots w_n$ with $w_i \le w_{i+1}$ and $w_i\in\{x_\alpha\}_{\alpha\in A}$. In particular, $U\mathfrak{g}$ is isomorphic as a $k$-module to $S\mathfrak{g}$.
+
+The case of an infinite basis is stated in the source but is not proved here.
 \end{corollary}
 
 \begin{proof}[{Proof of Corollary 3.2.2}]
@@ -1769,7 +1773,7 @@ E2.7. \hyperref[rem:kks-natural]{Remark 2.2.1 (Why a Poisson bracket)}: In 2.2.1
 
 E2.8. \hyperref[prf:skewed-cohomologous]{Proof of Lemma 2.2.4}: Gap: the check is left to the reader. The editor's check: $D := \pi_< - \frac12\{\ ,\ \}$ is a bi-derivation with $D(x_i, x_j) =\allowbreak{} -\frac{12}{[}x_{\min(i,j)}, x_{\max(i,j)}]$ for $i\ne j$ and $D(x_i,x_i) = 0$, so $D$ is symmetric, $D(a,b) =\allowbreak{} \sum_{i,j} d_{ij}\,\partial_i a\,\partial_j b$ with $d_{ij} = D(x_i,x_j)$. For $\varphi =\allowbreak{} \frac{12}{\sum}_{i,j} d_{ij}\partial_i\partial_j$ one has $\varphi(ab) =\allowbreak{} a\varphi(b) +\allowbreak{} \varphi(a)b +\allowbreak{} D(a,b)$, hence $\delta_\cdot\varphi =\allowbreak{} -D =\allowbreak{} \frac{12}{\{}\ ,\ \} -\allowbreak{} \pi_<\allowbreak{}$ with the sign convention of \hyperref[rem:hochschild]{Remark 2.1.3}, and $\varphi$ is exactly the map displayed above. So the claim holds, with "the difference" read as $\frac12\{\ ,\ \} - \pi_<$. Also, $\varphi$ is a map $S\mathfrak{g} \to S\mathfrak{g}$ (the thesis writes $A \to A$), and "$\mathbb{Q}$-algebra" in the statement can be weakened to "$2$ invertible", as the proof says.
 
-E2.9. \hyperref[prop:cohomologous]{Proposition 2.2.5}: Gap: no proof is given. The standard argument: by \hyperref[lem:skewed-cohomologous]{Lemma 2.2.4}, $\pi_<\allowbreak{} = \frac{12}{\{}\ ,\ \} -\allowbreak{} \delta_\cdot\varphi$, so $f = \mathrm{id} + \lambda\varphi$ is an equivalence between the infinitesimal deformations $\cdot + \lambda\pi_<$ and $\cdot + \lambda\frac12\{\ ,\ \}$ (2.1.3.4), and transporting a deformation $\star_\lambda$ along $f$, $a\,\hat\star_\lambda\, b :=\allowbreak{} f(f^{-1}(a)\star_\lambda f^{-1}(b))$, turns an integration of either into an integration of the other. Here $f$ is invertible over $k[[\lambda]]$ because $f_0 = \mathrm{id}$.
+E2.9. \hyperref[conj:cohomologous]{Proposition 2.2.5}: Gap: no proof is given. The standard argument: by \hyperref[lem:skewed-cohomologous]{Lemma 2.2.4}, $\pi_<\allowbreak{} = \frac{12}{\{}\ ,\ \} -\allowbreak{} \delta_\cdot\varphi$, so $f = \mathrm{id} + \lambda\varphi$ is an equivalence between the infinitesimal deformations $\cdot + \lambda\pi_<$ and $\cdot + \lambda\frac12\{\ ,\ \}$ (2.1.3.4), and transporting a deformation $\star_\lambda$ along $f$, $a\,\hat\star_\lambda\, b :=\allowbreak{} f(f^{-1}(a)\star_\lambda f^{-1}(b))$, turns an integration of either into an integration of the other. Here $f$ is invertible over $k[[\lambda]]$ because $f_0 = \mathrm{id}$.
 
 \textbf{Gröbner–Shirshov Bases}
 

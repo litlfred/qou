@@ -303,7 +303,7 @@
 
 \title{Unital Gröbner Bases over Arbitrary Commutative Ground Rings}
 \author{Frederick Leitner}
-\date{2026-12-12 (commit \href{https://github.com/litlfred/qou/commit/c5da237e80681b9a7a44033a709e5e2a2eee1f7f}{\texttt{c5da237e8}})}
+\date{2026-12-12 (commit \href{https://github.com/litlfred/qou/commit/abd599676032082eb149ca294a08154dec9cdc1c}{\texttt{abd599676}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -326,7 +326,7 @@
 \else
   {\large Frederick Leitner}\\[0.4em]
 \fi
-{\large 2026-12-12 (commit \href{https://github.com/litlfred/qou/commit/c5da237e80681b9a7a44033a709e5e2a2eee1f7f}{\texttt{c5da237e8}})}
+{\large 2026-12-12 (commit \href{https://github.com/litlfred/qou/commit/abd599676032082eb149ca294a08154dec9cdc1c}{\texttt{abd599676}})}
 \end{center}
 
 \vspace{0.8em}
@@ -385,8 +385,8 @@ will prove the following:
   \label{thm:ugb-main}
   \blockannot[compiled]{thm:ugb-main}{UGB.UnitalGroebner.MainTheorem.theorem2_free}{unital-groebner-bases/introduction/ugb-main-theorem-statement.md}
   \uses{def:admissible-system, def:groebner-basis, def:unital}
-Let $R$ be a commutative algebra with unity. Let $A$ be an $R$-algebra which is
-free as an $R$-module and without quasi-zeros. Let $(\mathcal{B},<)$ be an
+Let $R$ be a commutative algebra with unity. Let $A$ be the free associative
+$R$-algebra on a set of generators. Let $(\mathcal{B},<)$ be an
 \hyperref[def:admissible-system]{admissible system} on $A$ and let $I$ be a two-sided
 ideal of $A$ with a \hyperref[def:unital]{unital} \hyperref[def:groebner-basis]{Gröbner basis}
 $\mathcal{G}$. Define $\tilde{O}(\mathcal{G})$ to be the free $R$-module spanned
@@ -398,6 +398,8 @@ $\mathcal{G}$. Then:
 free $R$-modules.
   \item $A = I \oplus \tilde{O}(\mathcal{G})$.
 \end{enumerate}
+
+The source states the theorem for an arbitrary $R$-algebra that is free as an $R$-module and without quasi-zeros; that generality is not proved here.
 
 \emph{Editorial notes.} (a) The source has "a $k$-module isomorphism" in (1); no $k$
 is in scope and the isomorphism is one of free $R$-modules, so $R$ is written.
@@ -952,13 +954,17 @@ one is written. (d) As in the source, $g_i$ abbreviates $g_{\gamma_i}$.
   \blockannot[compiled]{cor:pbw}{Leitner2005.Thesis.cor_3_2_2_pbw}{unital-groebner-bases/unital-groebner-bases-chapter/pbw-corollary.md}
   \uses{thm:ugb-main, thm:buchberger}
 Let $\mathfrak{g}$ be a Lie algebra over $R$, a commutative ring with unity,
-with Lie bracket $[\ ,\ ]_{\mathfrak{g}}$. Then:
+with Lie bracket $[\ ,\ ]_{\mathfrak{g}}$, that is free as an $R$-module on a
+finite basis of at least two elements. Then:
 
 \[
 \mathfrak{U}\mathfrak{g} = T\mathfrak{g}/J \text{ where } J = \left( xy - yx - [x,y]_{\mathfrak{g}} \mid x, y \in \mathfrak{g} \hookrightarrow T\mathfrak{g} \right)
 \]
 is isomorphic as an $R$-module to $S\mathfrak{g}$, the symmetric algebra on
 $\mathfrak{g}$.
+
+The source states the result without the finiteness hypothesis; the infinite-basis
+case is not proved here.
 
 \emph{Editorial notes.} (a) The source writes "lie algebra" and "lie bracket";
 capitalised.

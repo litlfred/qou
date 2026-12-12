@@ -303,7 +303,7 @@
 
 \title{Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}
 \author{Frederick Carl Leitner}
-\date{2026-12-12 (commit \href{https://github.com/litlfred/qou/commit/c5da237e80681b9a7a44033a709e5e2a2eee1f7f}{\texttt{c5da237e8}})}
+\date{2026-12-12 (commit \href{https://github.com/litlfred/qou/commit/abd599676032082eb149ca294a08154dec9cdc1c}{\texttt{abd599676}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -322,7 +322,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}\\[0.8em]
 {\large Frederick Carl Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-12 (commit \href{https://github.com/litlfred/qou/commit/c5da237e80681b9a7a44033a709e5e2a2eee1f7f}{\texttt{c5da237e8}})}
+{\large 2026-12-12 (commit \href{https://github.com/litlfred/qou/commit/abd599676032082eb149ca294a08154dec9cdc1c}{\texttt{abd599676}})}
 \end{center}
 
 \vspace{0.8em}
@@ -966,15 +966,9 @@ These isomorphisms must be compatible with:
   \label{prop:q-hecke-eigenvalue}
   \blockannot[drafted]{prop:q-hecke-eigenvalue}{QOU.QGeometricLanglands.q_hecke_eigenvalue}{speculative-open-problems/q-geometric-langlands/q-hecke-eigenvalue.md}
   \uses{def:q-hecke-eigensheaf, quantum-observable-universe:rem:fibre-functor-rigidity}
-Let $(\mathbf{C}, A, \tau)$ be a \href{quantum-observable-universe:def:quantum-observable-universe}{quantum observable universe} with \href{quantum-observable-universe:def:aether-parameter}{aether parameter} $q$. Let $\mathcal{M}$ be a $q$-Hecke eigensheaf on $\mathrm{Bun}_{G_q}(X)$ (\hyperref[def:q-hecke-eigensheaf]{q-Hecke eigensheaf}). Its eigenvalue $\mathcal{L}_q \in \mathrm{LocSys}_{\check{G}_q}(X)$ is uniquely determined by the action of $\tau$ on the Hecke eigenvalue data:
+Let $(\mathbf{C}, A, \tau)$ be a \href{quantum-observable-universe:def:quantum-observable-universe}{quantum observable universe} with \href{quantum-observable-universe:def:aether-parameter}{aether parameter} $q$. Let $\mathcal{M}$ be a $q$-Hecke eigensheaf on $\mathrm{Bun}_{G_q}(X)$ (\hyperref[def:q-hecke-eigensheaf]{q-Hecke eigensheaf}). Assume the fibre functor $\tau$ is rigid (\href{quantum-observable-universe:rem:fibre-functor-rigidity}{fibre-functor rigidity}), in the sense that the Hecke eigenvalue of a $q$-Hecke eigensheaf is determined by its specialisation and holonomy residues. Then two $q$-Hecke eigensheaves with the same specialisation and holonomy residues have the same eigenvalue $\mathcal{L}_q \in \mathrm{LocSys}_{\check{G}_q}(X)$.
 
-\[
-  \mathcal{L}_q \simeq
-  \mathrm{Aut}^\otimes(\tau)\text{-}\mathrm{equivariantisation of }
-  \big\{ V_\lambda^{(q)}(\mathcal{L}_q)_x \big\}_{\lambda, x}.
-\]
-
-The rigidity of the fibre functor (\href{quantum-observable-universe:rem:fibre-functor-rigidity}{fibre-functor rigidity}) implies that this collection of Hecke eigenvalues determines $\mathcal{L}_q$ up to unique isomorphism.
+The source further states that $\mathcal{L}_q$ is the $\mathrm{Aut}^\otimes(\tau)$-equivariantisation of the Hecke eigenvalue data $\{V_\lambda^{(q)}(\mathcal{L}_q)_x\}_{\lambda, x}$, and that rigidity of the fibre functor implies this; that reconstruction is not proved here.
 \end{proposition}
 
 \begin{proof}[{Proof of $q$-Hecke eigenvalue determination}]
@@ -1150,10 +1144,12 @@ Then:
 
 \begin{enumerate}
   \item The \textbf{intrinsic $q$-curvature} $\mathcal{F}_q^{\mathrm{intr}} =\allowbreak{} \Theta^{-1}(\kappa_0) \in HH^2(\mathcal{U}_q, \mathrm{Ad})$ is non-zero whenever $\kappa_0 \neq 0$.
-  \item A $q$-connection $\nabla_q$ is $q$-flat (\hyperref[def:q-flat-connection]{q-flat connection}) when its connection-dependent curvature $\mathcal{F}_q^{\mathrm{conn}}$ vanishes. This condition does not involve $\kappa_0$, so $q$-flat connections can exist when $\kappa_0 \neq 0$; they then carry the intrinsic curvature of item 1. Lifting a $q$-flat connection through the \href{quantum-observable-universe:rem:glossary-brane}{brane} tower to level $n$ requires $\kappa_0 \equiv 0 \pmod n$, that is, $\kappa_0 \in n\,H^2(\mathcal{S}, \mathbb{G}_m)$.
+  \item A $q$-connection $\nabla_q$ is $q$-flat (\hyperref[def:q-flat-connection]{q-flat connection}) when its connection-dependent curvature $\mathcal{F}_q^{\mathrm{conn}}$ vanishes. This condition does not involve $\kappa_0$, so $q$-flat connections can exist when $\kappa_0 \neq 0$; they then carry the intrinsic curvature of item 1.
   \item At Kummer level $n$, the class $\kappa_0 \bmod n \in H^2(\mathcal{S}, \mathbb{G}_m)/n$ vanishes if and only if $n \mid \chi(A)$. Thus $q$-flat $G_q$-connections lift to level $n$ only when $n$ divides $\vert \chi(A)\vert $.
-  \item For $\chi(A) \neq 0$, the condition $\kappa_0 \not\equiv 0 \pmod n$ holds at a density-$1$ set of Kummer levels $n \in \mathbb{Z}_{>0}$; this is the perpetual obstruction. The $q$-local systems exist as objects with intrinsic curvature, but their brane tower lifts are obstructed at cofinitely many levels.
+  \item For $\chi(A) \neq 0$ and every $N$, there is a Kummer level $n > N$ with $n \nmid \chi(A)$ and $\kappa_0 \not\equiv 0 \pmod n$; this is the perpetual obstruction.
 \end{enumerate}
+
+The source also states that lifting a $q$-flat connection through the \href{quantum-observable-universe:rem:glossary-brane}{brane} tower to level $n$ requires $\kappa_0 \in n\,H^2(\mathcal{S}, \mathbb{G}_m)$, and that the obstruction holds at a density-$1$ set (cofinitely many) of levels; neither is proved here.
 
 The reduction is taken in $H^2(\mathcal{S}, \mathbb{G}_m)/n$, not in $H^2(\mathcal{S}, \mu_n)$: the Kummer sequence embeds $H^2(\mathcal{S}, \mathbb{G}_m)/n$ in $H^3(\mathcal{S}, \mu_n)$.
 \end{proposition}
