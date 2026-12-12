@@ -15,8 +15,8 @@ export default conjecture({
   // — item 2 of this block. The Fricke identity feeding it is
   // `chirality_figure_eight_character` in the same module.
   //
-  // Items 1 (chiral, `a_K = 1 + w(K)·h + O(h²)`) and 3 (Borromean product over
-  // amphichiral sublinks) are NOT formalised.
+  // Items 1 (chiral) and 3 (Borromean) moved to conj:chirality-chiral-and-borromean
+  // (owner card 2026-12-11, Q1).
   lean: {
     ref: "qou:QOU.BraidKnot.ChiralityFrobenius.chirality_amphichiral_via_qInt3",
     validation: "stub",
@@ -31,9 +31,7 @@ export default conjecture({
     "chirality",
     "frobenius",
     "self-pairing",
-    "writhe",
     "amphichiral",
-    "borromean",
     "categorical",
   ],
 });
