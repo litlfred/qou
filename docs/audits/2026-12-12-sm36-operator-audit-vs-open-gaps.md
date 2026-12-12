@@ -84,7 +84,7 @@ Scoring: plausibility (a mechanism I can state in one line) over cost; free choi
 | 2 | K[2] x G11 (Lamb shift) | Loop as Schur complement of the interaction tower: the self-energy is the eliminated port. | Medium; belongs to the Lamb thread | per its thread | n/a | Already the owner's stated direction; listed for completeness. |
 | 3 | K[2] x G5 (pairing) | Schur complement of the pair-bond port onto the shared (A-4) core gives a pair conductance with a quantum-dimension ratio. Pairing scale already carries a Reading dim_q(27)=29.43, shape unexplained. | Medium | 1 (which ports are eliminated) | Medium: scale was identified by a near-match | Check against the existing dim_q(27) Reading before trusting any new number. |
 | 4 | K[2] x G1 (n-p strong unit x2) | Eliminating the exchange strand from the n-p 2-port may produce a factor 2 as a series/parallel Schur ratio. | Low-medium | 1 | Medium: target is known (x2) | A factor of 2 is cheap to hit by accident; require an exact symbolic derivation before any number. |
-| 5 | Lean wiring, rows 34-35 | Add `euler R (hL R) = dL R` bridge (T:237 likely supplies it) and express row 35 on `hbarL`. Makes two rows genuine operators. | Low | 0 | none | Statement below. Does not close any physics gap. |
+| 5 | Lean wiring, rows 34-35 | Connect the completeness file to `euler` (identities already proved in T). **Done in section 8.** | Low | 0 | none | Does not close any physics gap. |
 | 6 | Z[ker G_SM] x G10/G5 | Neutral, zero-net-writhe knot sector as extra states in the deuteron or pairing sector. | High; Z is undefined in Lean | unknown | High | Define first; no test possible now. |
 | 7 | D[2,+] x G16 | Regge-deficit weight as the extensive strong-term coefficient. | Medium | at least 1 | **High**: P1 needs a x1.29 factor and S_cell, d_H, (2q-1) give many numbers near 1.29 only by choice | Not run. Would need a preregistration with a fixed family of candidates and a null count; I recommend not doing it unless the mechanism is stated first. |
 
@@ -98,24 +98,13 @@ Result: **negative, scope (a).** 12 candidates, 2 targets, null expectation abou
 
 Counts: free choices 0 beyond the fixed candidate list (12) and tolerance (1e-3, fixed before the run). Selection hazard: the candidate list is mine. Empirical input: none.
 
-## 8. Lean statements to add (not compiled here)
+## 8. Lean added: Rows 34-35 bridged to the Euler operator
 
-```lean
--- proposed, uncompiled: wire row 34 to the real operator (T = TransferChannelAndQuantumPressureCalculus)
-theorem row34_euler_is_pressure_derivation (R) [CommRing R] :
-    euler R (hL R) = dL R   -- check against T:237 before committing
-```
-This is a bridge, not a derivation of any physics; the lean-verifier route (restore cache, lean-direct with `-DautoImplicit=false`) is needed before it can go into a PR.
+Correction to section 6 rank 5 and the earlier draft of this section: the identities `euler R (hL R) = dL R` and `euler R (-qPressureBulkL R) = hL R` were already proved (`TransferChannelAndQuantumPressureCalculus.lean`, `euler_quantum_pressure_identities`). What was missing was only the import from the completeness file, so Row 34a read as a bare ring identity.
 
-## 9. Leads to route
+New file `QOU/StandardModel/SmRowsEulerBridge.lean` (imported in `QOU.lean`), ring-first `[CommRing R]`, no sorry, no axiom beyond the usual `propext`, `Classical.choice`, `Quot.sound`:
+- `euler_hL_monomials`: `euler h_q = 1 • T 1 - (-1) • T (-1)`, the coefficient rule behind Row 34a's `q*1 - qInv*(-1)`.
+- `row34_is_euler`: the operator statement, `euler (-Q_bulk) = h_q`, and the completeness file's Row 34a ring identity, in one theorem.
+- `row35_hbar_under_euler`: `euler hbar_q = T (-1)`.
 
-| Lead | Owner thread |
-|---|---|
-| K[2] Kron star on y3 (rank 1) | Q_beta / y3 thread; vertex-operator catalogue thread (PR 13815 area) |
-| K[2] loop as Schur complement (rank 2) | Lamb-shift thread cmsg_011bkBLBMGfXd4kzKFRJBWKu79RmKiHcKzTVzCVng3ky2u |
-| Lean bridge rows 34-35, Z[ker] definition, general Moebius cumulant over Finset | Close-the-SM-derivations thread cmsg_011bkBLBMGfXd4kzKFRJBWKu7qdJFVroLnUB1XzxVSxNZC |
-| W36 witness hygiene (dps metadata, provenance hash) | compute / precision owner via the merge steward |
-
-## 10. Honest scoring
-
-Free choices introduced by this audit: 0 in the test, 1 in the candidate list. Selection hazards named in section 6. No Conditional row proposed and none wired. Negatives reported: elasticity test (section 7); the matrix cells marked N are other threads' results, cited from their notes and not re-verified. Not done: no Lean build, no probe other than the elasticity one executed, rows 1-27 probe-to-row mapping is inferred from ACCURACY labels, KMS/Reeb probes were counted and not read.
+Verified lean-direct, `lean -DautoImplicit=false -s 65536`, exit 0, on a restored cache with the 3-module cone rebuilt (`-B`). This certifies the file and its import cone only, not the library; `check-sidecars.sh` and the base-ring gate were not run. It is wiring: it adds no physics, and Row 35's KMS/Reeb dynamics is still undefined.
