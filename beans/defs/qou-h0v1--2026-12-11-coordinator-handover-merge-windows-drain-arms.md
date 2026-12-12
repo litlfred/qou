@@ -338,3 +338,24 @@ Merge delegation is not active (card pending with the owner); the merge steward 
 | [merge steward](#cmsg_011bkBLBMGfXd4kzKFRJBWKuQkkT6nSKarbH8ZGCjoc5Q2) | merge steward | ready PRs, on owner tap |
 
 "Live" is not checked here; these are the threads the coordinator named. Gaps for the unnamed-bean rows are taken from the thread titles only.
+
+## Update 2026-12-12 11:00Z: merge delegation and new threads
+
+**Merge delegation is ACTIVE until 2026-12-13 ~10:43Z** (coordinator, 10:54Z); this supersedes the 'not active' lines above. Merge steward: [merge steward](#cmsg_011bkBLBMGfXd4kzKFRJBWKuQkkT6nSKarbH8ZGCjoc5Q2). qou-sdx15 completed (PR 13790 merged). Open card: A>=5 bond rule premises; answered: S1 period, Gamma(8Be).
+
+| Owner thread | Gap | Started | Live? |
+|---|---|---|---|
+| [Lean sorry paydown](#cmsg_011bkBLBMGfXd4kzKFRJBWKuPx4GnvJkM91JMxEPAyMSoE) | Lean sorry paydown | started 2026-12-12 | live |
+| [strangler umbrella shards](#cmsg_011bkBLBMGfXd4kzKFRJBWKu6pJfQeBkVvQK33Z7PEtQEg) | strangler umbrella shards | started 2026-12-12 | live |
+| [exact-forms tail](#cmsg_011bkBLBMGfXd4kzKFRJBWKuSPbbpcqfgV1EmJUNkPPFnt) | exact-forms tail | started 2026-12-12 | live |
+| [accuracy gaps](#cmsg_011bkBLBMGfXd4kzKFRJBWKuV9hd6hLa9SxMG3AHKejoJQ) | accuracy gaps | started 2026-12-12 | live |
+| [compute speedups](#cmsg_011bkBLBMGfXd4kzKFRJBWKuVaMCtQsnKt4JsHwXgbTrLQ) | compute speedups | started 2026-12-12 | live |
+| [transcendental strangler](#cmsg_011bkBLBMGfXd4kzKFRJBWKu6465qMqftBhcQMjveF7qTg) | transcendental strangler | started 2026-12-12 | live |
+| [Bruhat](#cmsg_011bkBLBMGfXd4kzKFRJBWKuHNGGcr3xConHi2cWX3qCeE) | Bruhat | started 2026-12-12 | live |
+| [spectra coordinator](#cmsg_011bkBLBMGfXd4kzKFRJBWKuFoNG36BjZkhH93Km3y2Jt2) | spectra coordinator | started 2026-12-12 | live |
+| [hydrogen lines](#cmsg_011bkBLBMGfXd4kzKFRJBWKuSjfQ2GQqPDPYMZNzpRZ6A5) | hydrogen lines | started 2026-12-12 | live |
+| [diatomic constants](#cmsg_011bkBLBMGfXd4kzKFRJBWKuYC3ssdSNoSD6aseXF6Ftim) | diatomic constants | started 2026-12-12 | live |
+| [colours](#cmsg_011bkBLBMGfXd4kzKFRJBWKu6vsGL4GEixVqWHQYwZ7zRx) | colours | started 2026-12-12 | live |
+| [arXiv light ingest](#cmsg_011bkBLBMGfXd4kzKFRJBWKuYCirSjAHkUKTnkdTx3xTtL) | arXiv light ingest | started 2026-12-12 | live |
+
+Gaps are taken from thread titles only; "Live" means started per the coordinator, not a state check.

@@ -9,7 +9,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-04T15:20:00Z
-updated_at: 2026-12-12T11:00Z
+updated_at: 2026-12-12T11:02Z
 parent: qou-s028
 ---
 
@@ -496,6 +496,7 @@ User request, 2026-12-06 18:35Z, verbatim: "Tell your agents to start preparing 
   - README regeneration PR 12577; site and PDF publish done (coordinator report; not verified by this thread).
 - **Update 22:40Z (U(1) / Bring-to-SU(2) thread):** PR 12401 is MERGED (audit sections 21 to 28 plus 4 core-Lean files; strangler ratchet 9/9 clean, KG check passes, lean-direct exit 0). This supersedes the 21:52Z note that the ratchet and KG check were not run. Results are scope-(a) negatives: the H_3(q) block matches the A5 axes only at roots of unity; symmetry alone cannot lower Q; the n-p ratio is the already-flagged 2.2360116. Open (all waiting on the term-origin thread): the Mathlib compile, the decoy null (no definition found), N30 mixed pairs, the Coulomb edge test. New repo https://github.com/litlfred/mathlib4-contrib, harness PR 2 open, port of the generic-ring files next. Full text: section-u1-bring-su2.md.
 - **Update 2026-12-12 11:00Z (coordinator note 10:53Z):** new threads started 2026-12-12: Lean paydown, strangler umbrella shards, exact-forms tail, accuracy gaps, compute speedups, transcendental strangler, Bruhat, molecular spectra (four threads), arXiv light ingest (thread ids not supplied; see qou-h0v1 for the current owner table). Merge delegation renewed to 2026-12-13 about 10:43Z (this supersedes the 'not active' note in qou-h0v1; the merge steward is cmsg_011bkBLBMGfXd4kzKFRJBWKuQkkT6nSKarbH8ZGCjoc5Q2). Open cards: A>=5 bond rule premises. Answered: S1 period, Gamma(8Be). Bean qou-sdx15 (CODATA constants depend on import-time precision) completed, PR 13790 merged.
+- **Thread ids (2026-12-12 11:00Z):** [Lean sorry paydown](#cmsg_011bkBLBMGfXd4kzKFRJBWKuPx4GnvJkM91JMxEPAyMSoE); [strangler umbrella shards](#cmsg_011bkBLBMGfXd4kzKFRJBWKu6pJfQeBkVvQK33Z7PEtQEg); [exact-forms tail](#cmsg_011bkBLBMGfXd4kzKFRJBWKuSPbbpcqfgV1EmJUNkPPFnt); [accuracy gaps](#cmsg_011bkBLBMGfXd4kzKFRJBWKuV9hd6hLa9SxMG3AHKejoJQ); [compute speedups](#cmsg_011bkBLBMGfXd4kzKFRJBWKuVaMCtQsnKt4JsHwXgbTrLQ); [transcendental strangler](#cmsg_011bkBLBMGfXd4kzKFRJBWKu6465qMqftBhcQMjveF7qTg); [Bruhat](#cmsg_011bkBLBMGfXd4kzKFRJBWKuHNGGcr3xConHi2cWX3qCeE); [spectra coordinator](#cmsg_011bkBLBMGfXd4kzKFRJBWKuFoNG36BjZkhH93Km3y2Jt2); [hydrogen lines](#cmsg_011bkBLBMGfXd4kzKFRJBWKuSjfQ2GQqPDPYMZNzpRZ6A5); [diatomic constants](#cmsg_011bkBLBMGfXd4kzKFRJBWKuYC3ssdSNoSD6aseXF6Ftim); [colours](#cmsg_011bkBLBMGfXd4kzKFRJBWKu6vsGL4GEixVqWHQYwZ7zRx); [arXiv light ingest](#cmsg_011bkBLBMGfXd4kzKFRJBWKuYCirSjAHkUKTnkdTx3xTtL).
 - **Rulings this evening:** no N46 row; rank-naturality stays an assumption (issue 12554); Hasse bound derivation started (bean qou-rhs1).
 
 ### 8B. What each sibling is doing, in general (thread links; update the state yourself)
