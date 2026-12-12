@@ -3,7 +3,7 @@ import { conjecture } from "../../schema/builders";
 export default conjecture({
   label: "conj:chirality-from-frobenius-self-pairing",
   renamedFrom: ["prop:chirality-from-frobenius-self-pairing"],
-  tracking: ["qou-s8r4", "qou-2uhe"],
+  tracking: ["qou-s8r4", "qou-2uhe", "qou-kmnk"],
   authorNotes: [
     { kind: "status", date: "2026-12-11", body: "Reclassified from a proposition to a conjecture (owner card 2026-12-11, \"Whole prop → conjecture; bean to fix def via mirror (Recommended)\"). With $\\beta^*$ the antipode image of a braid word, $\\beta\\beta^* = 1$ and $a_K \\equiv 1$, so the stated amphichiral form cannot follow from the definition as written. Bean qou-s8r4: redefine $\\beta^*$ as the mirror (letters inverted, order kept) and test whether $a_{4_1} = 1 - h^2$ follows." },
   ],
@@ -23,10 +23,13 @@ export default conjecture({
   // (owner card 2026-12-11, Q1).
   lean: {
     ref: "qou:QOU.BraidKnot.ChiralityFrobenius.chirality_amphichiral_via_qInt3",
-    validation: "not_checked",
+    validation: "stub",
   },
   uses: [
     "def:frobenius-self-pairing-chirality",
+  ],
+  authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Restated as a conjecture by the result-completeness drain (owner standing rule 2026-12-11, verbatim \"Yes, standing rule (Recommended)\", rule 1), tracked by qou-kmnk. The block had no proof. The Lean behind it proves two Laurent-polynomial identities, $2 - [3]_q = -1 - h^2$ and $1 - h^2 = 4 - [3]_q$ over any commutative ring with $q$ a unit; neither evaluates the self-pairing $a_K(\\beta)$ of def:frobenius-self-pairing-chirality on any braid, and items 1 and 3 have no derivation at all." },
   ],
   tags: [
     "chirality",
