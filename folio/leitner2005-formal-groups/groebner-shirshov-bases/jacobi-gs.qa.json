@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "da20eb5c6aba",
+          "ts": "ab2535f7c593"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:drain-narrative-lean-2026-12-12",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-12T01:11:16.080Z",
+        "reviewed_sha": "b0b87560ef53e9f7686efd80a5369d657d8fd5d1",
+        "severity": "major",
+        "evidence": "Class B scope mismatch (first review). The md states Prop 3.2.1 as an iff ('G is a Gröbner–Shirshov basis iff [ , ] satisfies Jacobi') over a free module with an arbitrary well-ordered basis A. lean.ref prop_3_2_1_of_jacobi is an alias (Thesis/Items.lean:32) of GroebnerShirshov.lie_isGrobnerShirshovBasis (RingTheory/GroebnerShirshov/LiePBW.lean:44-50), which proves only the 'if' direction (Jacobi => GS), for a FINITE basis (Fintype G) with a rank injection into N and at least one descent (hne). The file header (LiePBW.lean:12-22) and the .ts note say so. The 'only if' direction (md erratum E3.7) and infinite well-ordered A are not formalised. The 'if' half agrees with the md's S-polynomial computation.",
+        "notes": "Fix options for the owner: (a) split the statement into the proved 'if' (finite basis) and a tracked conjecture or provedIn for 'only if' / infinite A; (b) formalise 'only if' (the remainder is the Jacobiator, degree <= 1, hence already in normal form) and the infinite case."
+      }
+    ]
+  },
+  "updated_at": "2026-12-12T01:11:16.080Z"
+}
