@@ -1,0 +1,43 @@
+{
+  "description": "Diagnostic: surface content of the pieces of the committed strong budget; nothing wired.",
+  "allPassed": true,
+  "checks": {
+    "n": true
+  },
+  "data": {
+    "n": 1285,
+    "reproduction_max_diff": "1.98e-22",
+    "fits": {
+      "edges": {
+        "bulk_MeV_per_nucleon": "6.1928",
+        "surface_MeV_x_A13": "-7.9066",
+        "R2": "0.99132"
+      },
+      "faces": {
+        "bulk_MeV_per_nucleon": "4.9471",
+        "surface_MeV_x_A13": "-4.3045",
+        "R2": "0.74591"
+      },
+      "tets": {
+        "bulk_MeV_per_nucleon": "1.3083",
+        "surface_MeV_x_A13": "-1.6603",
+        "R2": "0.59834"
+      },
+      "hinges": {
+        "bulk_MeV_per_nucleon": "0.38928",
+        "surface_MeV_x_A13": "-0.86068",
+        "R2": "0.8802"
+      },
+      "total": {
+        "bulk_MeV_per_nucleon": "12.838",
+        "surface_MeV_x_A13": "-14.732",
+        "R2": "0.92096"
+      }
+    },
+    "r_part13_over_total_surface": "0.27782",
+    "P58": false,
+    "P59": true,
+    "P60": true,
+    "P61": true
+  }
+}

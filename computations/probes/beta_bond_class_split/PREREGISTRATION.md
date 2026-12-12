@@ -242,3 +242,16 @@ Emission (dump_cell_counts.py, cell-counts-per-nuclide.json): cap sums of the co
 Analysis (diagnostic regressions, no scored column): over the 1285 nuclides with A >= 20, ordinary least squares of each piece of the strong budget per nucleon, edges (share 1/2), faces, tetrahedra, hinges, and their sum, on [1, A^(-1/3)], reporting bulk x0 and surface x1 (MeV per nucleon times A^(1/3)); then r = 4.0928 / |x1_total| with the part 13 residual surface coefficient.
 Predictions (stated before any value is seen): P58 each of the four pieces and the total follows bulk plus surface with R^2 above 0.95. P59 the total strong surface coefficient |x1_total| lies within a factor 2 of a_S = 18.3 MeV (9.15 to 36.6), now that the cells are included. P60 r = 4.09 / |x1_total| is below 0.3, i.e. the part 13 mismatch is a minor fraction of the full strong surface term (the edges alone gave 0.52). P61 the cells' surface coefficients are negative like the edges' (a boundary deficit), and the sign of the sum is negative.
 Scope: counts are of the committed complex; no model change. A closed form for the surface mismatch is not claimed; this only decides whether the boundary counts of all four cell types carry the A^(-1/3) form and how large it is.
+
+### Part 15 result (run 2026-12-12 after preregistration commit dc5389e; emission cc08379; probe beta_cell_surface_probe.py, witness beta-cell-surface.witness.json)
+The probe reproduces strong_contact_budget_mev from edges plus the emitted cells (max difference 2e-22 MeV, asserted at six nuclides). 1285 nuclides with A >= 20. Strong budget per nucleon, bulk + surface x A^(-1/3), with R^2:
+| Piece | bulk (MeV per nucleon) | surface (MeV x A^(1/3)) | R^2 |
+|---|---|---|---|
+| edges (share 1/2) | 6.193 | -7.907 | 0.991 |
+| faces (mixed) | 4.947 | -4.305 | 0.746 |
+| tetrahedra (2 protons) | 1.308 | -1.660 | 0.598 |
+| hinges | 0.389 | -0.861 | 0.880 |
+| total strong | 12.838 | -14.732 | 0.921 |
+r = 4.0928 / 14.732 = 0.278.
+P58 FALSIFIED (R^2 0.75, 0.60, 0.88 for faces, tetrahedra, hinges; total 0.92): the mixed-class cell counts depend on Z through the proton placement, not only on A, so a one-variable A^(-1/3) form leaves composition scatter. P59 confirmed (|x1| 14.73 inside 9.15 to 36.6). P60 confirmed (0.278 below 0.3, marginal). P61 confirmed (all four surface coefficients and the total are negative).
+Reading (scope a; diagnostic regressions, no derivation): the full strong budget carries a boundary deficit of -14.7 A^(2/3) MeV against a bulk of 12.8 A MeV, ratio 1.15, the same ratio as the liquid-drop a_S / a_V = 18.3 / 15.8 = 1.16. That is a descriptive coincidence of two numbers, not evidence of a derivation (the strong part excludes Coulomb and the asymmetry, and the fit form has R^2 0.92). The part 13 residual surface mismatch is about 28 % of this surface term (52 % of the edge part alone), so the committed strong surface term is plausibly too large by a quarter to a half, with the exact fraction unsettled because the cells' Z dependence blurs the A form. Which cell type carries the excess is not separable here: the pieces' surface coefficients are -7.9, -4.3, -1.7, -0.9 and the mismatch 4.1 is below the edge term alone. Nothing wired.
