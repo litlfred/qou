@@ -134,3 +134,21 @@ Files: `computations/probes/sm36_completeness/{PREREGISTRATION.md, molien_nod.py
 - It does **not** show that QOU has operators outside this ring. The 8 beyond-SM rows are not in the SM-content ring by construction.
 
 **Caution on a related claim in circulation.** An agent log pasted into this thread says that adopting all 36 terms gives "0 new calibrations, 0 fitted parameters" and cites `k_H = 2` "selected by m_b". Selecting the discrete threshold index k_H because it reproduces the b-quark mass is selection against the target under the NO-FITTING rule, whatever the continuous-parameter count. Separately, a better fit with more rows is not evidence that the row list is complete; completeness is the graded-dimension statement of section 5. I have not checked the log's other numbers.
+
+## 10. T1 again: can the corpus supply a Hecke-block map without a free choice? (2026-12-12)
+
+Scope (a). Preregistered here, before scoring: the map from an operator's gauge structure to a Hecke block is to be taken only from a corpus statement; if none exists the result is "needs a free choice", and no score is computed.
+
+**What the corpus supplies.**
+- Weak doublet V: rank 2, self-dual, axiom 5; End(V ⊗ V) is two-dimensional, so V-lines live in the two-row (Temperley-Lieb) quotient, and rank 2 is equivalent to convention D, y_(1³) = 0 (`2026-12-06-weak-doublet-rank-derivation.md`, T10, T14).
+- Colour W: a separate rank-3, non-self-dual datum, N34, **not derived**, with Λ³W = 1 and Hom(1, W ⊗ W) = 0 (same audit, "What the axiom is").
+- Particle words: every particle word lives on 3 strands in H₃ (forces catalogue section 6g), and the pair matrix cannot see charge, flavour or colour (section 6d: "the split is input, not output").
+
+**What follows (an argument, not a computation).**
+1. *Weak lines add no selection.* Every SU(2)-invariant built from doublet lines is already spanned by the two-row blocks (Schur-Weyl for SU(2)), so "y_(1³) = 0 / rank 2" removes **no** SU(2)-invariant operator. T1 for the weak doublet is vacuous: it cannot exclude any Warsaw class.
+2. *Colour is where a three-row block would matter.* A colour singlet with 3B ≠ 0 (the ε_{ijk} contraction, the 8 baryon-violating d = 6 operators) needs the antisymmetric three-row block of the colour fundamental. Whether that block is present in QOU is the question of whether colour W is a Hecke fundamental of H_n(q) with y_(1³) ≠ 0, or sits in the two-row truncation. The corpus's convention D concerns the **Markov-trace weights of the decay channel**, and N34 is the colour datum. Identifying the two towers is an **unforced choice**; the corpus does not make it.
+3. *Consequence.* The only operators T1 could exclude are the 8 baryon-violating ones, and T2 already shows that removing those leaves 76 of 84.
+
+**Result: T1 cannot be run without a free choice, and where it could be run it is vacuous or reduces to T2.** No score was computed. The honest status of "convention D selects the catalogue" is: not supported (weak sector), undetermined (colour sector, pending N34).
+
+**What would change this.** A derivation of the colour W rank and its block structure from the axioms (N34), or an owner ruling on which tower carries colour. Either would let a map be fixed and T1 preregistered on it. I have not proposed one, because choosing it by what makes the catalogue come out is selection against the target.
