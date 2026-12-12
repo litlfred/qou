@@ -50,7 +50,7 @@ theorem isSample_of_finset (S : Finset ℝ) {m : ℕ} (hcard : S.card = m + 1) {
     have h1 : σ 0 ≤ σ k := hmono.monotone (Fin.zero_le k)
     have h2 := (hS _ (hmem 0)).1
     linarith
-  refine ⟨hmono, (hS _ (hmem 0)).1, ?_, ?_, ?_, ?_⟩
+  refine ⟨⟨hmono, (hS _ (hmem 0)).1, ?_, ⟨0, hz⟩⟩, ?_, ?_, ?_⟩
   · linarith [(hS _ (hmem (Fin.last m))).2]
   · intro i
     exact hrange _ (hV (Finset.mem_image_of_mem _ (Finset.mem_univ i)))
@@ -58,7 +58,7 @@ theorem isSample_of_finset (S : Finset ℝ) {m : ℕ} (hcard : S.card = m + 1) {
     by_cases hk : k = Fin.last m
     · simp only [snext, hk, if_true, finRotate_last, hz]
       linarith [(hS _ (hmem (Fin.last m))).2]
-    · rw [IsSample.snext_of_ne hk]
+    · rw [snext_of_ne hk]
       refine hsep _ (hmem k) _ (hmem _) (hmono ?_)
       rw [Fin.lt_iff_val_lt_val, coe_finRotate_of_ne_last hk]; omega
   · intro k
@@ -70,7 +70,7 @@ theorem isSample_of_finset (S : Finset ℝ) {m : ℕ} (hcard : S.card = m + 1) {
         rw [hk] at hy1
         exact absurd (hmono.lt_iff_lt.mp hy1) (not_lt.mpr (Fin.le_last j))
       · rw [hk] at hy2; linarith
-    · rw [IsSample.snext_of_ne hk]
+    · rw [snext_of_ne hk]
       have hle : σ (finRotate (m + 1) k) ≤ y := by
         rcases hy3 with hy | rfl
         · obtain ⟨j, rfl⟩ := hrange y hy
