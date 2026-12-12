@@ -311,3 +311,30 @@ Other owner threads named by the coordinator (01:06Z): N-table thread [N-table](
 | Kaon / alpha_EM | (no bean named) | [kaon/alpha_EM](#cmsg_011bkBLBMGfXd4kzKFRJBWKuKrFZTUDiuTug7VqYJjrzE2) | live |
 
 - **qou-0wma** completed (global minimum proved on main; Lean build not re-confirmed). **qou-dn2m** status recorded: draft #13543 ran stages 1 to 6, nothing promoted, production stays arm_4. **qou-w1dk**: route 2 negative (draft #13716), route 1 (odd-L channels) next, still open.
+
+## Swarm (2026-12-12 02:45Z, after the owner's "continue, keep draining, all milestones, close derivations and improve accuracy")
+
+Merge delegation is not active (card pending with the owner); the merge steward lands ready PRs only on the owner's tap.
+
+| Owner thread | Gap handed to it | Beans / PRs |
+|---|---|---|
+| [drain stack review](#cmsg_011bkBLBMGfXd4kzKFRJBWKu2Exsgz3xmxTsRnyAfeSrav) | review the drain stack | #13403 to #13419 (open) |
+| [Vol I-VI drain](#cmsg_011bkBLBMGfXd4kzKFRJBWKu3yX7RRv2otZiMDKNopR9R6) | Vol I to VI result-completeness drain | #13646 |
+| [exact bond-angle minima](#cmsg_011bkBLBMGfXd4kzKFRJBWKuHGGM8jUTLFhEE96eW5iBrh) | exact bond-angle minima; qou-0wma done, qou-7k0l open | qou-0wma, qou-7k0l |
+| [dN=2 shell mixing](#cmsg_011bkBLBMGfXd4kzKFRJBWKu6QQSAjxeTZHN55qhVJzyi9) | dN=2 shell mixing; Wigner review; qou-w1dk (route 2 negative #13716, route 1 odd-L next) | qou-dn2m (#13543), qou-w1dk |
+| [Lean citations](#cmsg_011bkBLBMGfXd4kzKFRJBWKuPRbro5ePMBhemG8j8Zq6zk) | Lean citation formalisation | qou-pcit, qou-mr0u, qou-rbib |
+| [Q_beta 1.023](#cmsg_011bkBLBMGfXd4kzKFRJBWKu7g2gVm1ifydsnUipBafu3o) | Q_beta 1.023 | none named |
+| [g_A/V_ud/moments](#cmsg_011bkBLBMGfXd4kzKFRJBWKuUiFMKpXETKA5GFaMneDpfs) | g_A / V_ud / moments weight | none named |
+| [muon pin](#cmsg_011bkBLBMGfXd4kzKFRJBWKuJ6Mp37oYY4a2K2buhbn3i1) | muon pin | none named |
+| [SU(4) Casimir cusp](#cmsg_011bkBLBMGfXd4kzKFRJBWKu9s2hCwShaAte92bYaApiUW) | SU(4) Casimir cusp | none named |
+| [two-coupling scale g](#cmsg_011bkBLBMGfXd4kzKFRJBWKu99VSbz6u3RbyyobTupPZUr) | two-coupling scale g | none named |
+| [generations S3](#cmsg_011bkBLBMGfXd4kzKFRJBWKuUCRGCjfXrcC8FjM1af2GTx) | generations S3 | none named |
+| [kaon/alpha_EM](#cmsg_011bkBLBMGfXd4kzKFRJBWKuKrFZTUDiuTug7VqYJjrzE2) | kaon / alpha_EM | none named |
+| [N-table](#cmsg_011bkBLBMGfXd4kzKFRJBWKuPrLjkbkdsKsQrnwTHhThbx) | N-table | none named |
+| [SM](#cmsg_011bkBLBMGfXd4kzKFRJBWKu7qdJFVroLnUB1XzxVSxNZC) | SM | none named |
+| [eightfold](#cmsg_011bkBLBMGfXd4kzKFRJBWKu5dTtqJNoFefYfnCaa8Edz7) | eightfold | none named |
+| [accuracy table](#cmsg_011bkBLBMGfXd4kzKFRJBWKuQR6UL8k5PGPweEBh2bcXNF) | accuracy table | none named |
+| [census](#cmsg_011bkBLBMGfXd4kzKFRJBWKuWvnY6FVwRjL4u587j7jKXx) | census | none named |
+| [merge steward](#cmsg_011bkBLBMGfXd4kzKFRJBWKuQkkT6nSKarbH8ZGCjoc5Q2) | merge steward | ready PRs, on owner tap |
+
+"Live" is not checked here; these are the threads the coordinator named. Gaps for the unnamed-bean rows are taken from the thread titles only.
