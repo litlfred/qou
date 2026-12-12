@@ -1,0 +1,14 @@
+{
+  "description": "Diagnostic: committed cells Z-step vs a random-mixing (charge-independent) form cref*4p(1-p); model untouched.",
+  "allPassed": true,
+  "checks": {
+    "n": true
+  },
+  "data": {
+    "n": 508,
+    "mean_obs_cells_step": "6.97127",
+    "mean_randommix_cells_step": "4.44377",
+    "spearman": "0.18314",
+    "slope": "1.4988"
+  }
+}
