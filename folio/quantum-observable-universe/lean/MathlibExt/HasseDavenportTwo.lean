@@ -99,7 +99,6 @@ omit [IsDomain R] in
 /-- **Counting square roots.** `∑_y f(y²) = ∑_s f(s) (1 + ρ(s))` for the quadratic character. -/
 theorem sum_sq_eq (hF : ringChar F ≠ 2) (f : F → R) :
     ∑ y : F, f (y ^ 2) = ∑ s : F, f s * (1 + quadR F R s) := by
-  classical
   rw [← Finset.sum_fiberwise Finset.univ (fun y : F => y ^ 2) (fun y => f (y ^ 2))]
   refine Finset.sum_congr rfl fun s _ => ?_
   have hc : (({x : F | x ^ 2 = s}.toFinset.card : ℤ) : R) = 1 + quadR F R s := by
