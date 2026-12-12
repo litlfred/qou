@@ -13,6 +13,11 @@ Consequently the scale `Ry∞ · μ/m_e` of a two-body Coulomb ladder carries th
 Scope: this proves only the algebra. That the electron-nucleus system is governed by the
 two-body quadratic kinetic form with these masses is NOT derived here (it is the premise of
 `HydrogenBohrLadderClass`). Masses are arguments; none is derived.
+
+See also PR 13813 (`QOU.Observations.ReducedMassFromNetwork`): it proves mu is the series
+conductance of two edge weights and states the premise that inertia is an edge weight as the
+Conditional class `InertiaIsEdgeWeight` (no instance). That is the candidate source of the
+two-body kinetic form assumed here; it is not imported because it is not on this branch.
 -/
 
 namespace QOU.Observations.TwoBodyReducedMass
