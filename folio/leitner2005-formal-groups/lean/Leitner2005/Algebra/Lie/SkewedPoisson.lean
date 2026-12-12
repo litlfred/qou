@@ -60,6 +60,15 @@ theorem skewedBracket_mul_right (br : σ → σ → MvPolynomial σ k) (a b b' :
   · rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul]; ring
   · simp
 
+/-- **Proposition 2.2.3**: `π_<` is a bi-derivation on `S𝔤`, that is, it is a derivation in each
+argument. -/
+theorem skewedBracket_biderivation (br : σ → σ → MvPolynomial σ k) :
+    (∀ a a' b : MvPolynomial σ k,
+      skewedBracket br (a * a') b = a * skewedBracket br a' b + skewedBracket br a b * a') ∧
+    (∀ a b b' : MvPolynomial σ k,
+      skewedBracket br a (b * b') = b * skewedBracket br a b' + skewedBracket br a b * b') :=
+  ⟨skewedBracket_mul_left br, skewedBracket_mul_right br⟩
+
 /-- The symmetric coefficients `d_{αβ} = ½[x_{max}, x_{min}]` of `π_< − ½{ , }`. -/
 noncomputable def skewedDefect [Invertible (2 : k)] (br : σ → σ → MvPolynomial σ k) (α β : σ) :
     MvPolynomial σ k :=

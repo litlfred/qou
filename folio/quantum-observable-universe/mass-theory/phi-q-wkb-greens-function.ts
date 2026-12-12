@@ -19,7 +19,7 @@ export default conjecture({
     "def:adelic-base-ring",
     "rem:chern-simons-as-knot-invariant",
     "def:phi-q-piece",
-    "prop:reeb-u1-chart-swap",
+    "conj:reeb-u1-chart-swap",
     "speculative-open-problems:rem:yang-mills-surreal-bound",
   ],
   cites: [

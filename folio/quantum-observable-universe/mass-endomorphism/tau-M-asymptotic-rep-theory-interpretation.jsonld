@@ -15,7 +15,7 @@
   "title": "Four complementary rep-theory anchors for the rung coefficients and their synthesis",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-tau-M-asymptotic-rep-theory",
-    "papers/quantum-observable-universe/blocks/conj-habiro-residue-sum-equivalence",
+    "papers/quantum-observable-universe/blocks/prop-habiro-residue-sum-equivalence",
     "papers/quantum-observable-universe/blocks/conj-q-beta-c-k-recursion-from-habiro-q-difference"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/conj-tau-M-asymptotic-rep-theory",

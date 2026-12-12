@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-toffoli-lp-stability-spectrum",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:toffoli-lp-stability-spectrum",
+  "kind": "remark",
+  "title": "The spectrum of the Toffoli Gram matrix and the numerical cone margins",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-toffoli-lp-stability",
+    "papers/quantum-observable-universe/blocks/tbl-toffoli-lp-stability-table2-data"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-toffoli-lp-stability",
+  "tags": [
+    "toffoli",
+    "gram-matrix",
+    "lp-duality"
+  ],
+  "text": "toffoli-lp-stability-spectrum.md",
+  "provenance": "authored"
+}

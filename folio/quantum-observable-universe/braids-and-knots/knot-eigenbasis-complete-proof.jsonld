@@ -19,11 +19,10 @@
   "cites": [
     "references/geckpfeiffer2000",
     "references/jimbo1986",
-    "references/chari1994guide",
-    "references/alexander1923",
-    "references/jones1987"
+    "references/wenzl1988",
+    "references/chari1994guide"
   ],
-  "leanRef": "qou:QOU.Braiding.knot_eigenbasis_complete",
+  "leanRef": "qou:QOU.Braiding.two_strand_decomposition",
   "text": "knot-eigenbasis-complete-proof.md",
   "leanSource": "knot-eigenbasis-complete-proof.lean",
   "provenance": "authored"

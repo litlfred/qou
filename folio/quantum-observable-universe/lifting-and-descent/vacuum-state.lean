@@ -1,5 +1,6 @@
 import Mathlib.Algebra.Module.LinearMap.Defs
 import Mathlib.Algebra.Module.LinearMap.Basic
+import Mathlib.Algebra.Module.LinearMap.End
 import Mathlib.CategoryTheory.Monoidal.Category
 
 
@@ -116,5 +117,88 @@ theorem vacuum_functional_unique
   induction n with
   | zero => intro x; rw [schur_of_spanned_by T ft u hspan hu (ψ 0) x, hnorm, one_mul]
   | succ k ih => intro x; rw [← ψ_compat k x, ih, ft.compatible k x]
+
+/-! ## Existence from units and counits (2026-12-11)
+
+The existence half of `prop:vacuum-state`, under the hypothesis (H) the
+statement now names: the ascent maps preserve units and the retractions
+preserve counits, as they do for `A = 𝒪(G)` (`lem:descent`). Level `n` of the
+direct system is `End_R(M n)`, the vacuum functional is `α ↦ ε_n (α η_n)`, and
+(H) makes it descent compatible. -/
+
+/-- A tower of `R`-modules `M n` with ascent `ℓ n`, retraction `r n`, units
+`η n` and counits `ε n`, satisfying hypothesis (H). -/
+structure UnitCounitTower (R : Type*) [CommRing R] where
+  /-- The module at level `n`. -/
+  M : ℕ → Type*
+  addCommGroup : ∀ n, AddCommGroup (M n)
+  module : ∀ n, Module R (M n)
+  /-- Ascent `ℓ_{n+1} : M n → M (n+1)`. -/
+  ℓ : ∀ n, M n →ₗ[R] M (n + 1)
+  /-- Retraction `r_{n+1} : M (n+1) → M n`. -/
+  r : ∀ n, M (n + 1) →ₗ[R] M n
+  retraction : ∀ n x, r n (ℓ n x) = x
+  /-- The unit `η_n ∈ M n`. -/
+  η : ∀ n, M n
+  /-- The counit `ε_n : M n → R`. -/
+  ε : ∀ n, M n →ₗ[R] R
+  /-- (H) ascent preserves units. -/
+  unit_ascent : ∀ n, ℓ n (η n) = η (n + 1)
+  /-- (H) retraction preserves counits. -/
+  counit_retraction : ∀ n x, ε n (r n x) = ε (n + 1) x
+  /-- The counit sends the unit to `1`. -/
+  counit_unit : ε 0 (η 0) = 1
+
+attribute [instance] UnitCounitTower.addCommGroup UnitCounitTower.module
+
+namespace UnitCounitTower
+
+variable (U : UnitCounitTower R)
+
+/-- The endomorphism tower `End_R(M n)`, with ascent `α ↦ ℓ ∘ α ∘ r` and
+descent `α ↦ r ∘ α ∘ ℓ`. -/
+abbrev endTower : AlgebraTower R where
+  levelMod n := Module.End R (U.M n)
+  addCommGroup _ := inferInstance
+  module _ := inferInstance
+  ascent n :=
+    { toFun := fun α => U.ℓ n ∘ₗ α ∘ₗ U.r n
+      map_add' := fun _ _ => by ext; simp
+      map_smul' := fun _ _ => by ext; simp }
+  descent n :=
+    { toFun := fun α => U.r n ∘ₗ α ∘ₗ U.ℓ n
+      map_add' := fun _ _ => by ext; simp
+      map_smul' := fun _ _ => by ext; simp }
+  retraction n := by
+    ext α x
+    simp [U.retraction]
+
+/-- The vacuum functional `φ_n(α) = ε_n (α η_n)`, a descent-compatible family. -/
+def vacuum : FrobeniusTraceSystem (R := R) U.endTower where
+  trace n :=
+    { toFun := fun (α : Module.End R (U.M n)) => U.ε n (α (U.η n))
+      map_add' := fun _ _ => by simp
+      map_smul' := fun _ _ => by simp }
+  compatible n α := by
+    change U.ε n (U.r n ((α : Module.End R (U.M (n + 1))) (U.ℓ n (U.η n)))) =
+      U.ε (n + 1) ((α : Module.End R (U.M (n + 1))) (U.η (n + 1)))
+    rw [U.unit_ascent, U.counit_retraction]
+
+/-- **`prop:vacuum-state`, existence and uniqueness.** Under (H), and with
+`End_R(M 0)` spanned by the identity, the vacuum functional is normalised and
+descent compatible, and every normalised descent-compatible family equals it. -/
+theorem vacuum_state_exists_unique
+    (hspan : ∀ x : Module.End R (U.M 0), ∃ c : R, x = c • LinearMap.id) :
+    U.vacuum.trace 0 LinearMap.id = 1 ∧
+      ∀ (ψ : ∀ n, U.endTower.levelMod n →ₗ[R] R),
+        (∀ n x, ψ n ((U.endTower.descent n) x) = ψ (n + 1) x) →
+        ψ 0 LinearMap.id = 1 → ∀ n x, ψ n x = U.vacuum.trace n x := by
+  have h1 : U.vacuum.trace 0 LinearMap.id = 1 := by
+    change U.ε 0 (U.η 0) = 1
+    exact U.counit_unit
+  exact ⟨h1, fun ψ hc hn => vacuum_functional_unique U.endTower U.vacuum
+    LinearMap.id hspan h1 ψ hc hn⟩
+
+end UnitCounitTower
 
 end QOU.Torsion

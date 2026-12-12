@@ -1,0 +1,23 @@
+{
+ "source": "NIST Chemistry WebBook, SRD 69: Carbon monoxide (CO, isotopologue 12C16O), Constants of diatomic molecules, ground state X 1Sigma (Huber and Herzberg compilation)",
+ "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C630080&Mask=1000",
+ "accessed": "2026-12-12 (page printed by the owner)",
+ "terms": "Data compilation copyright by the U.S. Secretary of Commerce on behalf of the U.S.A. All rights reserved. Added on the owner's explicit permission, 2026-12-12 ('can add NIST data to litlfred/qou'); the supplied PDF sits beside this file.",
+ "units": {
+  "omega_e": "cm-1",
+  "omega_e_x_e": "cm-1",
+  "B_e": "cm-1",
+  "alpha_e": "cm-1",
+  "D_e_centrifugal": "cm-1",
+  "r_e": "angstrom"
+ },
+ "X_state": {
+  "omega_e": 2169.81358,
+  "omega_e_x_e": 13.28831,
+  "B_e": 1.93128087,
+  "alpha_e": 0.01750441,
+  "D_e_centrifugal": 6.12147e-06,
+  "r_e": 1.128323
+ },
+ "note": "Transcribed by hand from a pdftotext layout of the supplied PDF, whose columns are interleaved; re-check against the PDF before relying on a digit. Gamma_e and omega_e y_e omitted."
+}

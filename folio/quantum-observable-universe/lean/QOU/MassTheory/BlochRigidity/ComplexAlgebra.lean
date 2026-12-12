@@ -136,9 +136,13 @@ theorem mixed_eq_mul_im {β : ℂ → ℝ}
   have hx0 : x ≠ 0 := div_ne_zero h1b hab'
   have hy0 : y ≠ 0 := mul_ne_zero ha0 hx0
   have h1x : 1 - x = b * (1 - a) / (1 - a * b) := by
-    rw [hxdef, eq_div_iff hab']; field_simp; ring
+    rw [hxdef, eq_div_iff hab']
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (b - 1) * (mul_inv_cancel₀ hba)
   have h1y : 1 - y = (1 - a) / (1 - a * b) := by
-    rw [hydef, hxdef]; field_simp; ring
+    rw [hydef, hxdef]
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (-1) * (mul_inv_cancel₀ hba)
   have hx1 : x ≠ 1 := fun e => by
     have : 1 - x = 0 := by rw [e]; ring
     rw [h1x] at this; exact div_ne_zero (mul_ne_zero hb0 h1a) hab' this
