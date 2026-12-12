@@ -1,4 +1,4 @@
-import QOU.PreTranscription.T0TLFusionPieri
+import QOU.PreTranscription.T2TLFusionPieri
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.NormNum
@@ -36,7 +36,7 @@ theorem TLRigid.loop [h : TLRigid q qi σ p pm x y c] :
 
 /-- Pieri trace step from `TLRigid`. -/
 theorem TLRigid.trace_step [h : TLRigid q qi σ p pm x y c]
-    {M : Type*} [AddCommGroup M] [Module K M] (τ : A →ₗ[K] M)
+    {M : Type*} [AddCommGroup M] (τ : A →+ M)
     (hτ : ∀ a b, τ (a * b) = τ (b * a)) (k : ℕ) :
     τ (p (k + 1)) = τ (p k) - τ (pm k) := by
   haveI := h.pieri
