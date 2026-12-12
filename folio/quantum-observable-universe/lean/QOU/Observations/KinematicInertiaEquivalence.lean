@@ -78,4 +78,21 @@ theorem chain_eq_u_mul_shell {R : Type*} [CommRing R] {q : R}
   rw [key]
   ring
 
+
+/-! ### Inverse audit: relational forms with no inverse of `q` or `q - 1`
+
+`e0` is only ever needed through `q * (q - 1) * e0 = 1`; `qi` and `ci` are derived, not
+premises. -/
+
+/-- Shell inertia of one strand, relational form: `q * ((q-1)^2 * e0) = q - 1`. -/
+theorem shell_one_rel {R : Type*} [CommRing R] {q e0 : R}
+    (h : q * (q - 1) * e0 = 1) : q * ((q - 1) ^ 2 * e0) = q - 1 := by
+  linear_combination (q - 1) * h
+
+/-- Chain mass of one strand, relational form: `u * chainOne = q - 1`. -/
+theorem chain_one_rel {R : Type*} [CommRing R] {q : R} (C : ChainSymbolPremise R q) :
+    C.u * C.chainOne = q - 1 := by
+  rw [C.chainOne_def]
+  linear_combination (q - 1) * C.u_mul
+
 end QOU.Observations
