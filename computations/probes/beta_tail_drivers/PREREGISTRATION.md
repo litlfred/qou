@@ -20,3 +20,6 @@ Falsified if R^2_out <= 0.5 or rms ratio >= 1.3. No coefficient is used in any p
 
 ## Part 2 result (run 2026-12-12)
 P4 FALSIFIED (scope a): leave-tail-out slope c = 7.71 MeV gives R^2_out = -0.47 on the 16 tail transitions; it over-predicts the mean dDB (-5.54 vs actual -3.25 MeV). P5 confirmed: residual rms 4.05 (tail) vs 3.60 (rest), ratio 1.13, so the tail is not special beyond the slope; the slope as a single linear term simply does not carry these nuclei (they sit at the heavy/near-closure ends where the cusp is weakest). Diagnostic only; the coefficient is not used anywhere.
+
+## Part 3 (run 2026-12-12, after seeing parts 1-2; not preregistered as a prediction, reported as a read-through)
+beta_tail_casimir_probe.py reads the per-transition dDB of PR 13722 (baseline and R3 Casimir) and reports the 16 tail rows: mean relative error 102.2 -> 99.9 (8 of 16 improve), Q<0.5 MeV subset 31.1 -> 30.1, all 1009 mean 4.05 -> 3.87 and median 1.29 -> 1.20 with the probe's own constant dQn = 0.349879 - 0.78233 (the 4.05 baseline mean differs from PR 13722's reported 3.81, so that dQn constant is not identical to theirs; treat the sizes as approximate). The Casimir term does not move the tail: the small-Q rows are limited by the denominator and by binding error that is not an isospin-slope effect.
