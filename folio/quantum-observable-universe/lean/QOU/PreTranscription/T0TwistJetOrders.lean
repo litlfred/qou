@@ -1,5 +1,6 @@
 import QOU.PreTranscription.T0FullTwist
 import Mathlib.Tactic.Ring
+import Mathlib.CategoryTheory.Monoidal.CoherenceLemmas
 
 /-!
 # Stage `T0`: the ribbon twist, order by order (candidate, scope (a), nothing wired)
@@ -45,6 +46,41 @@ theorem mono_eq_defect (T : Twist C) (X Y : C) :
   rw [T.balance X Y]
   simp only [← Category.assoc, tensorHom_comp_tensorHom, Iso.inv_hom_id_app]
   simp [mono, tensorHom_id]
+
+
+/-- The braiding of the unit with itself is the identity. -/
+theorem braiding_unit_unit : (β_ (𝟙_ C) (𝟙_ C)).hom = 𝟙 _ := by
+  have h := braiding_leftUnitor (𝟙_ C)
+  rw [← unitors_equal] at h
+  exact (cancel_mono (λ_ (𝟙_ C)).hom).1 (by simpa using h)
+
+/-- **A twist is trivial on the unit** (the singlet carries no twist): `θ_𝟙 = 𝟙`, from balancing. -/
+theorem twist_unit (T : Twist C) : T.θ.hom.app (𝟙_ C) = 𝟙 _ := by
+  have hb := T.balance (𝟙_ C) (𝟙_ C)
+  have hn := T.θ.hom.naturality (λ_ (𝟙_ C)).hom
+  simp only [Functor.id_map, Functor.id_obj] at hn
+  rw [hb, braiding_unit_unit] at hn
+  simp only [Category.comp_id, Functor.id_obj] at hn
+  rw [tensorHom_def, Category.assoc, leftUnitor_naturality, unitors_equal,
+    rightUnitor_naturality_assoc] at hn
+  have h2 : (ρ_ (𝟙_ C)).hom ≫ 𝟙 _ ≫ T.θ.hom.app (𝟙_ C)
+      = (ρ_ (𝟙_ C)).hom ≫ T.θ.hom.app (𝟙_ C) ≫ T.θ.hom.app (𝟙_ C) := by
+    simpa using hn
+  have h3 := (cancel_epi (ρ_ (𝟙_ C)).hom).1 h2
+  have h4 : 𝟙 _ ≫ T.θ.hom.app (𝟙_ C) = T.θ.hom.app (𝟙_ C) ≫ T.θ.hom.app (𝟙_ C) := h3
+  exact (cancel_mono (T.θ.hom.app (𝟙_ C))).1 h4.symm
+
+/-- **Singlet-channel twist (N30 meson reading, ring-free).** For any map `f : X ⊗ Y ⟶ 𝟙` into the
+unit (a singlet channel), the monodromy acts on it as the inverse product of the twists:
+`M_{X,Y} ≫ f = (θ_X⁻¹ ⊗ θ_Y⁻¹) ≫ f`.  In a ring-linear setting this is the scalar
+`θ_𝟙 / (θ_X θ_Y)`; here it is stated with no scalar. -/
+theorem mono_on_singlet (T : Twist C) {X Y : C} (f : X ⊗ Y ⟶ 𝟙_ C) :
+    mono X Y ≫ f = (T.θ.inv.app X ⊗ₘ T.θ.inv.app Y) ≫ f := by
+  have hn := T.θ.hom.naturality f
+  simp only [Functor.id_map, Functor.id_obj] at hn
+  simp only [twist_unit T] at hn
+  rw [mono_eq_defect T X Y, Category.assoc, ← hn]
+  exact congrArg _ (Category.comp_id f)
 
 /-- **Order 2 (flatness, ring-free).** On a triple, the monodromy of `X` with `Y` and the monodromy of
 `X ⊗ Y` with `Z` commute: the two pure-braid generators of the 3-strand full twist commute. -/
