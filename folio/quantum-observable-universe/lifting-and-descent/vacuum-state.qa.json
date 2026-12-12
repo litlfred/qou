@@ -1288,6 +1288,23 @@
         "reviewed_at": "2026-12-08T00:06:06.162Z",
         "reviewed_sha": "57e6581303dbe0058fbddc7315963de74147d313",
         "evidence": "Statement lifting-and-descent/vacuum-state.md:1 asserts existence for every QOU with End(A_0) spanned by id, but the existence step vacuum-state-proof.md:5 uses that l_{n+1}, r_{n+1} are Hopf maps (unit/counit preserving) only 'for A = O(G)' (lem:descent; for general A, levels n>=1 carry no counit); undisclosed scope restriction (Class B/C). Also vacuum-state-proof.md:9 says the Lean takes 'schur_at_zero', but the linked QOU.Torsion.vacuum_functional_unique (vacuum-state.lean, exit 0 sorry-free) takes hspan + hu and derives it via schur_of_spanned_by. Uniqueness clause otherwise matches vacuum_functional_unique (hnorm = phi(id)=1)."
+      },
+      {
+        "field_hash": {
+          "md": "76adcf559192",
+          "ts": "2fa7770b0227",
+          "lean": "4b2f851c826a",
+          "lean_statement": "e4a489ee8d5d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-3-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T14:31:50.463Z",
+        "reviewed_sha": "5af65be7e3c17e2328f039e2f7436039a8c3fd1e",
+        "evidence": "UnitCounitTower.vacuum_state_exists_unique: with hypothesis (H) as fields (unit_ascent, counit_retraction) and End_R(M 0) spanned by id, the functional alpha -> eps_n(alpha eta_n) is normalised and descent compatible, and every normalised descent-compatible family equals it. The Lean models each level End_C(A_n) by End_R(M n); the existence and uniqueness arguments in the narrative use only composition with l, r, eta, eps and so carry over. G_q-invariance is in the narrative only (naturality makes G_q act trivially), as the .ts note says. Compiled rc=0, axioms propext, Quot.sound."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2703,6 +2720,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-08T00:06:06.162Z",
+  "updated_at": "2026-12-11T14:31:50.463Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

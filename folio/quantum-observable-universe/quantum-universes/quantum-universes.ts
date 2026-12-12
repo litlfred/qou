@@ -89,6 +89,7 @@ export default chapter({
         "quantum-universe-frobenius-pairing-unique-intro",
         "frobenius-pairing-unique",
         "frobenius-pairing-unique-proof",
+        "frobenius-pairing-unique-hypotheses",
         "frobenius-pairing-su2",
         "quantum-universe-su2",
         "quantum-universe-su2-table1-data",

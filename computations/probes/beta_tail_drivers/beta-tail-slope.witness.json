@@ -1,0 +1,20 @@
+{
+  "description": "Diagnostic leave-tail-out isospin slope vs the beta small-Q tail; nothing wired.",
+  "allPassed": true,
+  "checks": {
+    "n": true
+  },
+  "data": {
+    "n_tail": 16,
+    "n_rest": 993,
+    "slope_c_MeV": "7.70991",
+    "R2_out_tail": "-0.474428",
+    "rms_resid_tail": "4.0493",
+    "rms_resid_rest": "3.5975",
+    "rms_ratio": "1.1256",
+    "mean_ddb_tail": "-3.2526",
+    "mean_pred_tail": "-5.5405",
+    "P4_confirmed": false,
+    "P5_confirmed": true
+  }
+}
