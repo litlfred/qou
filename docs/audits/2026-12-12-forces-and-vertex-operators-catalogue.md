@@ -21,6 +21,20 @@ Plain-language key result: *in this model a force is a way two braided strands p
 
 *Residual rows for completeness:* Coulomb between nuclei and the spin-orbit force are Conditional or open in the corpus (shell and l·s tests negative, PR 12145); not rows here.
 
+## 0b. What is missing, and the route to derive it
+
+Beans: milestone qou-bukc "Forces table complete", children qou-4eki, qou-7kxf, qou-fejz, qou-bnvr, qou-sof5, qou-27xx, qou-7764. "New free choices" counts inputs I would have to add; the goal is zero. Routes are proposals, not results.
+
+| Cell | What is missing (one sentence) | Cheapest QOU object that could supply it | New free choices | First test |
+|---|---|---|---|---|
+| EM coupling and fall-off | The exponent a in q^{a·Q₁Q₂} is not fixed and 1/r is imported. | Chain Green function g(x) = r^{−|x|}/(r−r⁻¹) (PR 13813) with the hypercharge class; tree prefactor q = p₊ × dim product (PR 12534) | 1 (a), possibly 0 if the tree prefactor fixes it | Compare a from the tree prefactor with the hypercharge-weighted phase at q₀. Not run. |
+| Weak vertex exponent and W/Z range | Why exponent 2, and no contact range from the dispersion. | Count of dimension-2 doublet lines per charged-current vertex (PR 12419 reading); a mass-scale input for the W | 1 for the exponent; the range needs a new scale (1 free choice) | Score a process with a different line count (2νββ, N=4), as noted in the vertex-average audit. Not run. |
+| Strong coupling and gluon vertices | α_s and the colour monodromy are not derived from the rank-3 W (N34). | SM-36 audit matrix (PR 13817); Borromean core V³; colour Casimirs | 0 if the Casimirs follow from W, else 1 | Derive the q q̄ singlet/octet ratio −8:1 from W directly. Not run. |
+| Pion/residual range | No instance of the bond-range hypothesis, and the step length λ̄_π is an input. | Chain Green function; `StrandPairBondRange.lean` | 1 (the step length) | Check that the k = 2 range λ̄_π/2 follows from the Green function, with k as strand count. Partly done in §6e. |
+| Gravity | No vertex operator exists. | Kinematic-inertia class; Gibbs vertex state | unknown | Decide first whether a vertex operator is expected at all. |
+
+**Preregistered first tests (not yet run, so no result is claimed):** (T1) the EM exponent a from the tree prefactor against the hypercharge phase; (T2) the colour singlet/octet ratio from W. Pass criterion for each: exact rational agreement, no fitting. Report negatives.
+
 ## Answer first
 
 1. **Is there an explicit catalogue mapping forces to vertex operators? No.** Three partial catalogues exist, none is a force-by-force table.
