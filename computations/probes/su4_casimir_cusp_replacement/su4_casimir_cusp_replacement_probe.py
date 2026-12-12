@@ -170,6 +170,14 @@ def main():
                 if sel: par.setdefault(f"{cls} A{lo}-{hi-1}", {})[rule or "BASELINE"] = dict(n=len(sel), median=dec(median(sel), 4))
     out["amendment3_shell_off"] = am3
     out["amendment3_beta_parity_bands"] = par
+    pt = []
+    for (A, Z) in keys:
+        row = dict(A=A, Z=Z, Q_exp_MeV=dec(meas[(A, Z)], 6))
+        for rule in (None, "R3"):
+            ddb = (Bnew(A, Z + 1, rule) - bame[(A, Z + 1)]) - (Bnew(A, Z, rule) - bame[(A, Z)])
+            row["dDB_" + (rule or "BASELINE") + "_MeV"] = dec(ddb, 8)
+        pt.append(row)
+    out["per_transition"] = pt
     # chain diagnostics (model's own cusp and curvature, A>=16, chains with both signs of Tz)
     st = [(A, m1, m2, per[A][2]["R3"]) for A, (m1, m2, _) in per.items() if A >= 16 and min(t for t, _ in chains[A].values()) < 0 < max(t for t, _ in chains[A].values())]
     out["chain_diagnostics"] = dict(n_straddling=len(st), median_m1_cusp=dec(median([x[1] for x in st]), 4),
