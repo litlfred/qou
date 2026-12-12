@@ -2226,6 +2226,18 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         b2_gg = -e0_ruled * mp.log(_m(r2_t3[0]["ratio"]))
         b3_gg = -e0_ruled * mp.log(_m(r3_t3[0]["ratio"]))
         b4_gg = -e0_ruled * mp.log(_m(r4_t3[0]["ratio"]))
+    # Same pipeline on the ruled cup-cap bond e = q - sigma (owner ruling 2026-12-07; issue #13740): B = -E_0 ln(ratio_e),
+    # read from the committed probe output computations/probes/bond_word_cupcap/bond_word_cupcap.out.json.
+    _cc = json.loads((REPO_ROOT / "computations/probes/bond_word_cupcap/bond_word_cupcap.out.json").read_text())["rows"]
+    def _cc_pick(nuc, cell, route, transport):
+        m = [r for r in _cc if r["nuclide"] == nuc and r["cell"] == cell and r["route"].startswith(route) and r["transport"] == transport]
+        if len(m) != 1:
+            errors.append(f"bond_word_cupcap: row {nuc}/{cell}/{route}/{transport} not unique")
+            return mpf(0)
+        return _m(m[0]["B_e_tower_MeV"])
+    e_b2 = _cc_pick("2H", "vv", "K2", "-")
+    e_b3 = _cc_pick("3H", "vvv", "K3 all pairs", "over")
+    e_b4 = _cc_pick("4He", "vvvv", "K4 (D+D", "over")
     # Deuteron on the counit skein (conj:deuteron-counit-skein-binding; owner 2026-12-04 "Lean proven wire up").
     b2_skein = _m(loaded["computations/binding-qhamiltonian-rotational-scale.witness.json"]["data"]
                   ["deuteron_counit_skein"]["B_skein_MeV"])
@@ -2283,11 +2295,18 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`—` (omitted) | {_fb_cell(b4_3d_cas, b4_ame)} | `{_fmt_fixed(b3_3d_mt / b2_3d_mt, 3)}` | `{_fmt_fixed(b4_3d_cas / b2_3d_mt, 3)}` |"
         ),
         (
-            f"| Ruled trace pipeline ($K_A$ γγ $V^3$ bonds, tower $E_0$ in convention U-1, $p=n$ cell) | "
+            f"| Ruled trace pipeline ($K_A$ γγ $V^3$ bonds, tower $E_0$ in convention U-1, $p=n$ cell; **superseded 2026-12-07 by the cup–cap bond $e$ below, kept as history**) | "
             f"{_fb_cell(b2_gg, b2_ame)} | {_fb_cell(b3_gg, b3h_ame)} | "
             f"{_fb_cell(b3_gg, b3he_ame)} | {_fb_cell(b4_gg, b4_ame)} | "
             f"`{_fmt_fixed(ruled_r3, 3)}` (`{_fmt_fixed((ruled_r3 - ame_r3h) / ame_r3h * HUNDRED, 2, signed=True)}%`, `3H`) | "
             f"`{_fmt_fixed(ruled_r4, 3)}` (`{_fmt_fixed((ruled_r4 - ame_r4) / ame_r4 * HUNDRED, 2, signed=True)}%`) |"
+        ),
+        (
+            f"| Ruled trace pipeline on the ruled cup–cap bond $e = q - \\sigma$ (owner ruling 2026-12-07; tower $E_0$, bare $V^3$ cells; ${{}}^3\\mathrm{{He}}$ shares the $p = n$ cell; ${{}}^3\\mathrm{{H}}$: $K_3$ all pairs, over; ${{}}^4\\mathrm{{He}}$: $K_4$ D+D pairing, over, port rule not ruled, `docs/audits/2026-12-11-cupcap-cycle-term.md`) | "
+            f"{_fb_cell(e_b2, b2_ame)} | {_fb_cell(e_b3, b3h_ame)} | "
+            f"{_fb_cell(e_b3, b3he_ame)} | {_fb_cell(e_b4, b4_ame)} | "
+            f"`{_fmt_fixed(e_b3 / e_b2, 3)}` (`{_fmt_fixed((e_b3 / e_b2 - ame_r3h) / ame_r3h * HUNDRED, 2, signed=True)}%`, `3H`) | "
+            f"`{_fmt_fixed(e_b4 / e_b2, 3)}` (`{_fmt_fixed((e_b4 / e_b2 - ame_r4) / ame_r4 * HUNDRED, 2, signed=True)}%`) |"
         ),
         (
             f"| Derived colour-fidelity tower (**backup**, retired 2026-12-04; not scored; γγ $V^3$ bonds, $p=n$ cell) | "
@@ -2326,8 +2345,9 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         _st("hecke_1d_chain"),
         _st("tetrahedral_3d_simplicial"),
         _st("ruled_trace_2h"),
+        "**[Unclassified](folio/quantum-observable-universe/notation/glossary-estimate-status.md)**",
         _st("colour_fidelity_tower"),
-    ] + [_st("ka_rows")] * (len(fewbody_rows) - 5)
+    ] + [_st("ka_rows")] * (len(fewbody_rows) - 6)
     fewbody_rows = [row + f" {st} |" for row, st in zip(fewbody_rows, _fb_status)]
     dt_reeb = dtct["zero_fit_dipole_deuteron_and_hall_post_arms"]["reeb_unimodular_dipole_hbar_q_coester_core"]
     dt_q9 = dtct["zero_fit_dipole_deuteron_and_hall_post_arms"]["bare_dipole_q9_coester_core"]
