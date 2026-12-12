@@ -630,10 +630,11 @@ end BernoulliValues
 
 /-! ## The Eisenstein period function -/
 
-open Classical in
 /-- The divided-power structure on `ℚ` (Mathlib `RatAlgebra.dividedPowers` on the unit ideal):
 `γ_n(1)` is the divided power `1^{[n]}`, the number with `n! · γ_n(1) = 1`. -/
-noncomputable def dpQ : DividedPowers (⊤ : Ideal ℚ) := DividedPowers.RatAlgebra.dividedPowers ⊤
+noncomputable def dpQ : DividedPowers (⊤ : Ideal ℚ) :=
+  haveI : DecidablePred (· ∈ (⊤ : Ideal ℚ)) := fun _ => isTrue Submodule.mem_top
+  DividedPowers.RatAlgebra.dividedPowers ⊤
 
 lemma mem_top_rat (a : ℚ) : a ∈ (⊤ : Ideal ℚ) := Submodule.mem_top
 
