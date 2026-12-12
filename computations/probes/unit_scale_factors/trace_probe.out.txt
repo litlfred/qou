@@ -1,0 +1,22 @@
+== q=9/4: z_D=729/388, y3=6817/9409, y21=1296/9409, y111=0; check tr(s1 s2)-z^2 = 0  (T1 holds)
+   target S_cell = hbar^2/q = 100/729
+   tr(s1                ) = 729/388                      ratio to S = 531441/38800
+   tr(s1 s2^-1          ) = 1296/9409                    ratio to S = 236196/235225
+   tr(s1^2              ) = 6817/1552                    ratio to S = 4969593/155200
+   tr(s1^4              ) = 44460097/2011392             ratio to S = 400140873/2483200
+   tr(s1 s2             ) = 531441/150544                ratio to S = 387420489/15054400
+   tr(s1 s2^-1 s1 s2^-1 ) = 35957041/12194064            ratio to S = 323613369/15054400
+   tr(s1^-1             ) = 64/873                       ratio to S = 1296/2425
+   tr(-s1(1+s1)^2) Markov = -1143881/55872  (ratio to S -92654361/620800);  sign character value = 100/729  == S: True
+   T3 search: 160 reduced words of length<=4, 0 hits: []
+== q=7/3: z_D=343/174, y3=1241/1682, y21=441/3364, y111=0; check tr(s1 s2)-z^2 = 0  (T1 holds)
+   target S_cell = hbar^2/q = 48/343
+   tr(s1                ) = 343/174                      ratio to S = 117649/8352
+   tr(s1 s2^-1          ) = 441/3364                     ratio to S = 50421/53824
+   tr(s1^2              ) = 1241/261                     ratio to S = 425663/12528
+   tr(s1^4              ) = 2965061/115101               ratio to S = 20755427/112752
+   tr(s1 s2             ) = 117649/30276                 ratio to S = 40353607/1453248
+   tr(s1 s2^-1 s1 s2^-1 ) = 4871281/1483524              ratio to S = 34098967/1453248
+   tr(s1^-1             ) = 27/406                       ratio to S = 441/928
+   tr(-s1(1+s1)^2) Markov = -123371/5481  (ratio to S -6045179/37584);  sign character value = 48/343  == S: True
+   T3 search: 160 reduced words of length<=4, 0 hits: []

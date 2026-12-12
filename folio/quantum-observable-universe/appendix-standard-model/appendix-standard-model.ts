@@ -166,6 +166,7 @@ export default chapter({
         "gqou-multiindex-transfer-and-quantum-pressure-unification",
         "gqou-multiindex-transfer-and-quantum-pressure-unification-proof",
         "gqou-row-channel-dictionary",
+        "quantum-pressure-gradient-braided-origin",
         "physics-sm-completeness-against-qou-question",
         "physics-sm-infrared-completeness-branch",
         "physics-sm-infrared-incompleteness-branch",

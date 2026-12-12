@@ -25,6 +25,7 @@ export default chapter({
         "discrete-quantum-pressure",
         "discrete-quantum-pressure-madelung-factor",
         "reeb-pressure-braided-monodromy",
+        "fusion-graph-reeb-laplacian",
         "tower-quantum-pressure",
         "field-sum-quantum-pressure",
         "interacting-quantum-pressure",
