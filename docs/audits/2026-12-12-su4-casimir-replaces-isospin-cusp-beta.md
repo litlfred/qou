@@ -74,3 +74,28 @@ The two-coupling class (PRs 12085, 12087) fixes only ratios (mu/kappa = -0.786);
 would be a conditional-class carrier for a value nobody derived. Not written. What would unblock B: a derivation of g (U-1), or of the chain-projection
 coefficient from the cell counting of 2026-12-06-mixed-cell-counting-heavy-asymmetry. Recommendation (judgement): keep this as the record, open B only
 when g has a corpus object.
+
+## Alpha-decay Q (preregistered Amendment 2)
+1477 AME alpha transitions, A >= 20, Q_alpha(AME) > 1 MeV. The production table has no A = 4 row, so 4He enters both sides with its AME binding;
+the error is that of B(A-4,Z-2) - B(A,Z) only. Relative error |Q_model - Q_AME|/Q_AME:
+
+| column | mean | median | mean sq (MeV^2) | median A 20-149 | median A 150-399 |
+|---|---|---|---|---|---|
+| baseline | 1.578 | 1.020 | 59.43 | 2.292 | 0.905 |
+| R0 | 2.154 | 1.456 | 124.12 | 2.203 | 1.358 |
+| R1 | 27.484 | 13.905 | 42740.6 | 3.639 | 17.602 |
+| R2 | 2.343 | 1.560 | 161.65 | 2.164 | 1.501 |
+| **R3** | **1.868** | **1.252** | **91.87** | 2.045 | 1.168 |
+| ORACLE | 3.544 | 2.394 | 1042.6 | 2.148 | 2.488 |
+
+Prediction (R3 moves the median under 10 %): FAILED. R3 makes alpha Q worse overall (median 102 % to 125 %, mean square 59 to 92 MeV^2), better only in the
+A 20-149 band (229 % to 205 %). The baseline alpha Q is already about 100 % wrong, so alpha Q is dominated by shell, pairing and cluster structure, not the isospin shape.
+
+## Summary across observables (R3 against current-main baseline, zero fit)
+| observable | median error before | after |
+|---|---|---|
+| binding (3487) | 4.33 % | 3.00 % (better) |
+| beta Q (1009) | 122.1 % | 113.4 % (better) |
+| alpha Q (1477) | 102.0 % | 125.2 % (worse) |
+So R3 is not a uniform improvement; the Casimir shape helps the quantities that depend on the asymmetry level (binding, beta) and hurts alpha Q, which does not.
+ACCURACY.md still quotes the PR 12144 witness median 129.5 % (lines 782, 800, 1001); the current-main figure is 122.1 %. Refreshing that row belongs to the ACCURACY thread; not edited here.

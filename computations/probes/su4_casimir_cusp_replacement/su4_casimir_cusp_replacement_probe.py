@@ -122,6 +122,23 @@ def main():
         bind[rule or "BASELINE"] = dict(n=len(kb), mean_rel=dec(sum(rel) / len(rel), 5), median_rel=dec(median(rel), 5),
                                         median_rel_odd_A=dec(median(odd), 5), rms_MeV_sq=dec(sum(x * x for x in res) / len(res), 4), by_band=bb)
     out["binding_option_C"] = bind
+    qa = {}
+    ak = sorted(k for k in rows if k[0] >= 20 and k in bame and (k[0] - 4, k[1] - 2) in rows and (k[0] - 4, k[1] - 2) in bame
+                and (4, 2) in bame
+                and bame[(k[0] - 4, k[1] - 2)] + bame[(4, 2)] - bame[k] > 1)
+    for rule in [None, "R0", "R1", "R2", "R3", "ORACLE"]:
+        rl, sq = [], []
+        for (A, Z) in ak:
+            qe = bame[(A - 4, Z - 2)] + bame[(4, 2)] - bame[(A, Z)]
+            qm = Bnew(A - 4, Z - 2, rule) + bame[(4, 2)] - Bnew(A, Z, rule)
+            rl.append(abs(qm - qe) / qe); sq.append((qm - qe) ** 2)
+        bb = {}
+        for lo, hi in [(20, 150), (150, 400)]:
+            sel = [e for (A, Z), e in zip(ak, rl) if lo <= A < hi]
+            if sel: bb[f"{lo}-{hi-1}"] = dict(n=len(sel), median_rel=dec(median(sel), 5))
+        qa[rule or "BASELINE"] = dict(n=len(ak), mean_rel=dec(sum(rl) / len(rl), 5), median_rel=dec(median(rl), 5),
+                                      mean_sq_MeV2=dec(sum(sq) / len(sq), 4), by_band=bb)
+    out["alpha_Q_amendment2"] = qa
     # chain diagnostics (model's own cusp and curvature, A>=16, chains with both signs of Tz)
     st = [(A, m1, m2, per[A][2]["R3"]) for A, (m1, m2, _) in per.items() if A >= 16 and min(t for t, _ in chains[A].values()) < 0 < max(t for t, _ in chains[A].values())]
     out["chain_diagnostics"] = dict(n_straddling=len(st), median_m1_cusp=dec(median([x[1] for x in st]), 4),
