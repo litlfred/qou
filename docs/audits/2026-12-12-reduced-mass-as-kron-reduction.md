@@ -60,3 +60,23 @@ Result (`QOU/Observations/EffectiveMassFromChain.lean`, lean-direct exit 0, no s
 - The gap g equals the magnon gap W = (q−1)²/q of the electron-mass-origin note (same expression); that note already
   records that inertial mass has no independent definition (bean qou-2k68) and that L·W = 1/(2q²) is a requirement, not a derivation.
 - Probe: preregistered threshold 1e-40 relative was missed by finite-difference error (see PREREGISTRATION.md Outcome); exact result is the Lean one.
+
+## Spinning-body picture and q-momentum (owner 2026-12-12)
+Corpus-grep found (after I had built the chain test, so the corpus-first rule was not followed): `climax-volume-mass/q-momentum.md`
+(p_q = sum [eps_j]_q, which equals the exponent sum, an integer), `q-energy.md` (rotational J_q² ħ_q + translational
+p_q² ħ_q /(2[n]_q) + rest action), `q-angular-momentum*.md` (U_q(sl2) Casimir), and
+`kinematic-inertia-dispersion-equivalence.md` (inertia := ∂²E/∂v² at rest, already stated; equivalence with holonomy mass
+only conditional). So "inertia as inverse curvature" and a q-momentum already exist; the corpus inertia for translation
+is m_n = [n]_q/ħ_q (read off the q-energy term).
+Preregistered test (`probes/reduced_mass/PREREGISTRATION_q_momentum.md`, all held to 1e-48):
+- m_1 · m*_chain = √q: the q-energy inertia diverges as q→1 (m_1 = q/(q−1)) while the chain mass √g→0.
+  Opposite q→1 limits, so the two inertias are different objects, not one.
+- Not additive: m_{n1+n2} − m_{n1} − m_{n2} = D, with D(1,1) = q−1 (0.10998 at q0). The centre-of-mass split behind the
+  series law needs M = m1+m2; with the corpus inertia the composite differs by D, so the reduced-mass derivation here does
+  not apply to it unchanged. At q = 1 it does (D→0).
+- Not tested (no corpus definition): an angular velocity ω or moment of inertia I = L/ω for the network; inductance as
+  flux/current with flux = chiral holonomy; whether p_q gives L·W = 1/(2q²). p_q is an integer exponent sum, so a dispersion
+  E(p_q) has no continuous momentum to differentiate against; the corpus uses a velocity jet instead.
+- Chiral holonomy note (`/mnt/project-files/chiral-holonomy/findings.md`): ground nuclear blocks carry no chiral holonomy
+  energy (holonomies are roots of unity); chiral energy appears in higher isospin blocks only.
+Verdict: gyroscopic inertia is not derived. Labels: Conditional only.
