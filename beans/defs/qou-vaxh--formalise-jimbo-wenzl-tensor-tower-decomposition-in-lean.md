@@ -5,6 +5,7 @@ title: Formalise in Lean the cited decomposition of the tensor tower (prop:knot-
 status: todo
 type: task
 priority: normal
+parent: qou-pcit
 tags:
     - result-completeness
     - lean-formalisation

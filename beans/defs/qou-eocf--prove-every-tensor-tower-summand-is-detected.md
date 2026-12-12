@@ -5,6 +5,7 @@ title: 'Prove or refute that every tensor-tower summand is detected by a braid c
 status: todo
 type: task
 priority: normal
+parent: qou-pcit
 tags:
     - result-completeness
     - tracking

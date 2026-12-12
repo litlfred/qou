@@ -1,0 +1,22 @@
+---
+# qou-oarv
+$schema: bean/1.0.0
+title: 'Formalise in Lean the cited result prop:exterior-square-borromean (provedIn fulton-harris1991)'
+status: todo
+type: task
+priority: normal
+tags:
+    - result-completeness
+    - lean-formalisation
+parent: qou-pcit
+created_at: 2026-12-12T01:15:00Z
+updated_at: 2026-12-12T01:15:00Z
+---
+
+Block `prop:exterior-square-borromean` (folio/quantum-observable-universe/mass-theory/exterior-square-borromean.ts) is provedIn `fulton-harris1991` (Lecture 4, §4.1, Prop. 4.12 and Ex. 4.6 (exterior powers Λ^k V_{(n-1,1)} of the standard representation of S_n are the hook Specht modules V_{(n-k,1^k)}, giving Λ²(1 ⊕ V_{(9,1)}) ≅ V_{(9,1)} ⊕ V_{(8,1,1)} of dimension 9 + 36 = 45)). Owner 2026-12-11, verbatim: "external citation counts as a proof.... but then needs bean to formalize in lean". Filed under epic qou-pcit; the block now carries `tracking: ["qou-oarv"]`.
+
+The block's lean.ref today is `qou:QOU.MassTheory.exterior_square_borromean`; check whether it states the cited result or is a partial model/wrapper.
+
+## Done when
+
+A ring-first Lean theorem (generic commutative ring where the statement allows, §7c; no sorryAx; lean-direct exit 0 with `-DautoImplicit=false`) states the cited result as the block states it, and the block's lean.ref points at it. Or: the owner rules the citation sufficient for this block and the bean is closed with that ruling quoted.
