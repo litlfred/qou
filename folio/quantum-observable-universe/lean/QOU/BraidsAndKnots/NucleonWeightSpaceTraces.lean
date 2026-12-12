@@ -4,6 +4,7 @@ import Mathlib.Data.Matrix.Mul
 import Mathlib.Tactic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FinCases
+import QOU.Core.BraidWordIntertwine
 
 /-!
 # The proton and neutron weight spaces carry isomorphic braid actions
@@ -75,14 +76,13 @@ theorem det_P (q : R) (hq : IsUnit q) :
 
 theorem intertwine_word (q : R) (hq : IsUnit q) (w : List Bool) :
     P q * word (A₁ q) (A₂ q) w = word (B₁ q) (B₂ q) w * P q := by
-  induction w with
-  | nil => simp [word]
-  | cons b w ih =>
-    cases b
-    · simp only [word, Bool.false_eq_true, if_false]
-      rw [← mul_assoc, intertwine₂ q hq, mul_assoc, ih, mul_assoc]
-    · simp only [word, if_true]
-      rw [← mul_assoc, intertwine₁ q hq, mul_assoc, ih, mul_assoc]
+  have h : ∀ (X Y : Matrix (Fin 3) (Fin 3) R) (w : List Bool),
+      word X Y w = QOU.Core.BraidWordIntertwine.wordM X Y w := by
+    intro X Y w; induction w with
+    | nil => rfl
+    | cons b w ih => simp only [word, QOU.Core.BraidWordIntertwine.wordM, ih]
+  rw [h, h]
+  exact QOU.Core.BraidWordIntertwine.intertwine_wordM (intertwine₁ q hq) (intertwine₂ q hq) w
 
 /-- **Equal plain traces.** For `q` and `q² + 1` units, every braid word has the same
 trace on the proton-type `(2,1)` and the neutron-type `(1,2)` weight spaces. -/
