@@ -337,7 +337,7 @@
 
 \title{The Mechanics and Elements of Quantum Observable Universes}
 \author{Frederick Carl Leitner}
-\date{2026-12-12 (commit \href{https://github.com/litlfred/qou/commit/291840ed42d45139f63b722f67009495e67351e0}{\texttt{291840ed4}})}
+\date{2026-12-12 (commit \href{https://github.com/litlfred/qou/commit/9062f4198cf29a8f4ec922e0803502d7d1e3ec29}{\texttt{9062f4198}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -356,7 +356,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics and Elements of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Carl Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-12 (commit \href{https://github.com/litlfred/qou/commit/291840ed42d45139f63b722f67009495e67351e0}{\texttt{291840ed4}})}
+{\large 2026-12-12 (commit \href{https://github.com/litlfred/qou/commit/9062f4198cf29a8f4ec922e0803502d7d1e3ec29}{\texttt{9062f4198}})}
 \end{center}
 
 \vspace{0.8em}
@@ -2312,7 +2312,16 @@ Both Markov moves say what can be pulled around a closed loop, so both reduce to
 \emph{No crossing.} This is multiplicativity, $\operatorname{tr}(\beta \otimes \mathrm{id}_V) =\allowbreak{} \operatorname{tr}(\beta)\operatorname{tr}(\mathrm{id}_V)$.
 \end{proof}
 
-\phantomsection\label{rem:markov-curl-twist}\phantomsection\label{ex:universal-temperley-lieb-vacuum-ring}\begin{proposition}[{The loop of a rank-two self-duality: rescaling invariance and the snake sign}]
+\phantomsection\label{rem:markov-curl-twist}\phantomsection\label{ex:universal-temperley-lieb-vacuum-ring}\begin{conjecture}[{The vacuum ring contains a unit square root of $q$}]
+  \label{conj:vacuum-ring-sqrt-q}
+  \blockannot[spec]{conj:vacuum-ring-sqrt-q}{QOU.Observations.VacuumRingSqrtQ}{quantum-observable-universe/quantum-universes/vacuum-ring-sqrt-q.md}
+  \uses{cor:vacuum-ring}
+\textbf{Conjecture.} Let $\mathbb{1}$ be the unit of the monoidal category and $q \in \mathrm{End}(\mathbb{1})$ the scalar of the braiding. Then $\mathrm{End}(\mathbb{1})$ contains a unit $u$ with $u^2 = q$.
+
+The vacuum ring $\mathrm{End}(\mathbb{1})$ is a commutative ring, and nothing in the categorical axioms supplies such a $u$. If it exists, the chain mass $(q-1)u^{-1}$ of one strand equals $u$ times the shell inertia $(q-1)q^{-1}$ of one strand, so the two inertia forms differ by exactly $u$; no square root is taken outside the ring.
+\end{conjecture}
+
+\begin{proposition}[{The loop of a rank-two self-duality: rescaling invariance and the snake sign}]
   \label{prop:self-dual-loop-sign}
   \blockannot[compiled]{prop:self-dual-loop-sign}{QOU.PreTranscription.T2SelfDualLoopSign.self_dual_loop_sign}{quantum-observable-universe/quantum-universes/self-dual-loop-sign.md}
   \uses{def:snake-identity, def:categorical-trace, ex:universal-temperley-lieb-vacuum-ring}
@@ -15468,7 +15477,7 @@ For Item 4, right-multiplying $q_a q_b q_c = q$ by $(q_a q_b)^{-1}$ in $R^\times
 \label{sec:electrical-networks-kron}
 \sectionannot{sec:electrical-networks-kron}
 \phantomsection\label{sec:quantum-networks-intro}
-This chapter treats finite networks: a finite set of vertices with symmetric conductances, over an ordered field. Its first section develops the classical electrical layer exactly, and no limit is taken unless one is stated. The section covers Kirchhoff's laws and effective resistance, Kron reduction (the Schur complement that eliminates interior vertices), refinements that Kron reduction undoes exactly, and towers of networks with their free and wired limits. It closes by linking this layer to the colour tower of the braids chapter and to Bring's graph.
+This chapter treats finite networks: a finite set of vertices with symmetric conductances, over an ordered field. Its first section develops the classical electrical layer exactly, and no limit is taken unless one is stated. The section covers Kirchhoff's laws and effective resistance, Kron reduction (the Schur complement that eliminates interior vertices), refinements that Kron reduction undoes exactly, and towers of networks with their free and wired limits. It closes by linking this layer to the colour tower of the braids chapter and to Bring's graph. One key result recovers a classical formula: the \hyperref[rem:reduced-mass-series-conductance]{reduced mass of two bodies} is the series combination of two conductances, so $1/\mu = 1/m_1 + 1/m_2$ (the resistor-in-series rule), with the premise that inertia is an edge weight left as a conditional hypothesis.
 
 \phantomsection\label{prose:electrical-networks-kron-intro}
 A finite graph carrying symmetric edge conductances over an ordered field already supports a complete potential theory without analytical completion. Fixing potentials on a chosen terminal subset turns Kirchhoff current conservation at interior vertices into a linear Dirichlet system whose quadratic energy functional measures total dissipation across the network.
@@ -15503,7 +15512,7 @@ which on a Liouville network does not depend on the solution $\varphi$ chosen. I
 Two classical identities hold exactly over $K$. \emph{Thomson's principle:} among antisymmetric flows $\theta$ supported on the edges with $\sum_y \theta(x,y) =\allowbreak{} \mathbf{1_a}(x) -\allowbreak{} \mathbf{1_b}(x)$, the current $I_\varphi$ has the least energy $\tfrac12 \sum_{x,y} \theta(x,y)^2 / c(x,y)$, it is the only flow with that energy, and this least energy is $R(a,b)$. \emph{Foster's theorem:} $\sum_{x,y} c(x,y)\,R(x,y) =\allowbreak{} 2\,(\vert V\vert -\allowbreak{} 1)$.
 \end{definition}
 
-\begin{proposition}[{The odd Dirac operator of a cell complex}]
+\phantomsection\label{rem:reduced-mass-series-conductance}\begin{proposition}[{The odd Dirac operator of a cell complex}]
   \label{prop:cellular-dirac-bridge}
   \blockannot[compiled]{prop:cellular-dirac-bridge}{MathlibExt.Electrical.CellDiracBridge.cell_dirac_bridge}{quantum-observable-universe/quantum-networks-and-entanglement/cellular-dirac-bridge.md}
   \uses{def:odd-dirac-operator, thm:odd-dirac-square-laplacian, def:electrical-network}
