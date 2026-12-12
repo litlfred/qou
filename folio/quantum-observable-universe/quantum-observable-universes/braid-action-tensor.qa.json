@@ -1282,18 +1282,17 @@
         "field_hash": {
           "md": "5df3230e072f",
           "ts": "87e5670f1e75",
-          "lean": "8710600e2bfd",
-          "lean_statement": "0ec0e42369fd"
+          "lean": "8710600e2bfd"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:rc-review-oth3-2026-12-11",
+          "id": "agent:drain-narrative-lean-2026-12-12",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-11T19:27:05.680Z",
-        "reviewed_sha": "69e4eb55b277abb6fe33906b203b1e50659f1255",
-        "evidence": "Line-by-line: statement braid-action-tensor.md:1-21 (rho_n: B_n -> Aut(V^{⊗n}) for every n>=2, rho_n(sigma_i)= id^{i-1}⊗c⊗id^{n-i-1}) matches braid-action-tensor.lean:403 braid_action_tensor V m : BraidGroup m →* Aut (tensorPow V (m+1)) (BraidGroup m = Artin presentation on m+1 strands, HeckeTemperleyLieb/BraidGroup.lean:59-68) with braid_action_tensor_σ (:408) sending σ_i to gen V (m+1) i, the braiding on factors i,i+1 (0-based, gen :273, topGen :269). Relators: far_comm (:345) and braid_rel (:366) discharge both relator families (gen_relators :385). YBE sentence: braid_rel reduces via topGen_braid (:328, conj1/conj2 associator iso) to yang_baxter_braiding (:196), which is the braid relation at n=3, as the proof (braid-action-tensor-proof.md) explains in its 'Braid relation' paragraph. Proof narrative is explanatory (Artin presentation -> three checks, recursion, hexagon + naturality). Compiled lean-direct single-threaded 2026-12-11: no sorry; axioms propext, Classical.choice, Quot.sound."
+        "reviewed_at": "2026-12-12T01:09:14.449Z",
+        "reviewed_sha": "982e9595a9ba3fbbf61e623c3ddce66e228e1650",
+        "evidence": "Re-review of the current general-n Lean (md unchanged since the 2026-12-07 and 2026-12-10 fails, which were about the old n=3-only file). lean.ref QOU.Braiding.braid_action_tensor (quantum-observable-universes/braid-action-tensor.lean:403-405) is braid_action_tensor V m : BraidGroup m →* Aut (tensorPow V (m+1)), for every m, i.e. B_n -> Aut(V^{⊗n}) for every n=m+1>=2 (BraidGroup m = Artin group on m+1 strands, HeckeTemperleyLieb/BraidGroup.lean:19,68). It is built by PresentedGroup.toGroup from gen_relators (:385-400), which discharges both Artin relator families from far_comm (:345) and braid_rel (:366), the md's far-commutation and braid-relation steps; invertibility is Aut by construction. Generators: gen V n i (:273-277), with gen_top (:280) and gen_of_ne (:285), is the md's id⊗c⊗id on factors i,i+1 (0-indexed, left-nested bracketing, which the md's coherence paragraph covers); braid_action_tensor_σ (:408) states rho(σ_i)=gen. The md remark that the braid relation is equivalent to Yang-Baxter is topGen_braid (:328) over yang_baxter_braiding (:196). The Kassel citation is a remark, not a claim. Read from source; compile not re-run by this reviewer (author note records a 2026-12-10 single-threaded compile, standard axioms)."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2514,6 +2513,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-11T19:27:05.680Z",
+  "updated_at": "2026-12-12T01:09:14.449Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }
