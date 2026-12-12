@@ -6,7 +6,7 @@ export default remark({
   title: "Reduced mass is series addition of conductances",
   uses: ["prop:kron-reduction"],
   cites: ["landau1976mechanics", "firestone1933"],
-  tags: ["reduced-mass", "series-conductance", "classical-limit"],
+  tags: ["reduced-mass", "series-conductance", "classical-recovery", "key-result"],
   authorNotes: [
     {
       kind: "status",

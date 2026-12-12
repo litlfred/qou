@@ -1,7 +1,8 @@
-import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Field.Basic
+import Mathlib.Data.Rat.Defs
+import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
 
 /-
 Copyright (c) 2026 QOU contributors. All rights reserved.

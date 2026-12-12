@@ -24,7 +24,8 @@
   "tags": [
     "reduced-mass",
     "series-conductance",
-    "classical-limit"
+    "classical-recovery",
+    "key-result"
   ],
   "text": "reduced-mass-series-conductance-remark.md",
   "provenance": "authored"
