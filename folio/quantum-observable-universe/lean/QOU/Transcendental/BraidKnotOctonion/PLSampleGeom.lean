@@ -155,47 +155,6 @@ lemma injective (hQ : Q.IsSimple) (hm : 2 ≤ m) : Function.Injective (Q.sampled
     · linarith
   exact hS.mono.injective (sub_eq_zero.mp (abs_nonpos_iff.mp h0))
 
-/-- Times on two non-adjacent sampled edges, in order, differ by an amount in `[γ, 1 - γ]`. -/
-lemma time_sep (hm : 2 ≤ m) {k l : Fin (m + 1)} (hkl : k < l)
-    (h1 : l ≠ finRotate (m + 1) k) (h2 : k ≠ finRotate (m + 1) l) {x y : ℝ}
-    (hx0 : σ k ≤ x) (hx1 : x ≤ snext σ k) (hy0 : σ l ≤ y) (hy1 : y ≤ snext σ l) :
-    γ ≤ y - x ∧ y - x ≤ 1 - γ := by
-  have hk : k ≠ Fin.last m := fun h => by
-    rw [h] at hkl; exact absurd hkl (not_lt.mpr (Fin.le_last _))
-  have hk1v : ((finRotate (m + 1) k : Fin (m + 1)) : ℕ) = k + 1 := coe_finRotate_of_ne_last hk
-  have hlv : (k : ℕ) < l := hkl
-  have hne : (l : ℕ) ≠ k + 1 := fun h => h1 (Fin.ext (by rw [hk1v]; exact h))
-  have hk1l : finRotate (m + 1) k < l := by rw [Fin.lt_iff_val_lt_val, hk1v]; omega
-  have hk1' : finRotate (m + 1) k ≠ Fin.last m := fun h => by
-    rw [h] at hk1l; exact absurd hk1l (not_lt.mpr (Fin.le_last _))
-  have hk2v : ((finRotate (m + 1) (finRotate (m + 1) k) : Fin (m + 1)) : ℕ) = k + 2 := by
-    rw [coe_finRotate_of_ne_last hk1', hk1v]
-  have hg1 := hS.gap_ge (finRotate (m + 1) k)
-  rw [snext_of_ne hk1'] at hg1
-  have hσ2 : σ (finRotate (m + 1) (finRotate (m + 1) k)) ≤ σ l :=
-    hS.mono.monotone (by rw [Fin.le_iff_val_le_val, hk2v]; omega)
-  rw [snext_of_ne hk] at hx1
-  constructor
-  · linarith
-  · by_cases hl : l = Fin.last m
-    · have hl0 : finRotate (m + 1) l = 0 := by rw [hl]; exact finRotate_last
-      have hk0 : (k : ℕ) ≠ 0 := fun h => h2 (by rw [hl0]; exact Fin.ext (by simpa using h))
-      have h0 : (0 : Fin (m + 1)) ≠ Fin.last m := fun h => by
-        have := congrArg Fin.val h; simp at this; omega
-      have hg0 := hS.gap_ge 0
-      rw [snext_of_ne h0, hS.zero_eq] at hg0
-      have h3 : σ (finRotate (m + 1) 0) ≤ σ k := hS.mono.monotone (by
-        rw [Fin.le_iff_val_le_val, coe_finRotate_of_ne_last h0]; simp only [Fin.val_zero]; omega)
-      rw [hl, hS.snext_last] at hy1
-      linarith
-    · have hgl := hS.gap_ge (Fin.last m)
-      rw [hS.snext_last] at hgl
-      rw [snext_of_ne hl] at hy1
-      have h3 : σ (finRotate (m + 1) l) ≤ σ (Fin.last m) := hS.mono.monotone (Fin.le_last _)
-      have h4 : σ 0 ≤ σ k := hS.mono.monotone (Fin.zero_le _)
-      rw [hS.zero_eq] at h4
-      linarith
-
 lemma mem_edge_time (hm : 2 ≤ m) {k : Fin (m + 1)} {a : E} (ha : a ∈ (Q.sampled hm σ).edge k) :
     ∃ x, σ k ≤ x ∧ x ≤ snext σ k ∧ a = Q.param x := by
   obtain ⟨r, ⟨hr0, hr1⟩, rfl⟩ := ((Q.sampled hm σ).mem_edge_iff).mp ha
@@ -212,9 +171,9 @@ lemma sep (hm : 2 ≤ m) {c : ℝ}
   obtain ⟨x, hx0, hx1, rfl⟩ := hS.mem_edge_time hm ha
   obtain ⟨y, hy0, hy1, rfl⟩ := hS.mem_edge_time hm hb
   rcases lt_or_gt_of_ne hkl with h | h
-  · obtain ⟨h3, h4⟩ := hS.time_sep hm h h1 h2 hx0 hx1 hy0 hy1
+  · obtain ⟨h3, h4⟩ := hS.time_sep hS.gap_ge h h1 h2 hx0 hx1 hy0 hy1
     exact hc γ x y hγ h3 h4
-  · obtain ⟨h3, h4⟩ := hS.time_sep hm h h2 h1 hy0 hy1 hx0 hx1
+  · obtain ⟨h3, h4⟩ := hS.time_sep hS.gap_ge h h2 h1 hy0 hy1 hx0 hx1
     rw [norm_sub_rev]; exact hc γ y x hγ h3 h4
 
 /-- **A uniform angle bound at every sampled vertex.** -/
