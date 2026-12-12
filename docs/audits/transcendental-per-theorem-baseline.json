@@ -652,9 +652,6 @@
   "QOU/Transcendental/StieltjesCompactDeterminacy.lean": 8,
   "QOU/Transcendental/StochasticMechanics/MacroscopicStabilityEquivalence.lean": 2,
   "QOU/Transcendental/ToricConicOpt/LagrangianCollisionFlowReal.lean": 2,
-  "QOU/Transcendental/Zeta/IntegerFunctionalEquation.lean": 3,
-  "QOU/Transcendental/Zeta/MertensForm.lean": 1,
-  "QOU/Transcendental/Zeta/NegativeIntegerAlgebraic.lean": 3,
-  "QOU/Transcendental/Zeta/ZeroSymmetry.lean": 4
+  "QOU/Transcendental/Zeta/MertensForm.lean": 1
  }
 }
