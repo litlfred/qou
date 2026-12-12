@@ -1,8 +1,7 @@
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Data.Rat.Defs
-import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.NormNum
+import Mathlib.Data.Rat.Defs
 
 /-
 Copyright (c) 2026 QOU contributors. All rights reserved.
@@ -15,49 +14,50 @@ set_option autoImplicit false
 # Angular velocity and moment of inertia on a graded ribbon (Conditional)
 
 A framed braid word carries an additive total twist `T` (`FramedBraidWord.totalTwist_mul`)
-and an additive step count `n` (word length). This file states, over a generic field, the
-definitions the spinning-body picture needs and checks which of them are extensive.
+and an additive step count `n` (word length). Over a commutative ring `R` (no division; inverses are
+arguments with hypotheses) this file states the definitions the spinning-body picture needs and checks
+which are extensive.
 
-* `omega T n = T / n`: twist per braid step (a reading, Conditional).
-* `Imom L T n = L / omega T n`: moment of inertia as response, for an angular momentum `L`.
+* `omega T ni = T ni`: twist per braid step, `ni` inverting the step count (a reading, Conditional).
+* `Imom L n Ti = L n Ti`: moment of inertia as the response `L/ω = L n / T`, `Ti` inverting `T`.
 
 Results: `T`, `n`, `L` add under composition, so `omega` is a mediant (intensive); `Imom` is NOT
-additive and does not obey the series law in general (explicit rational witness).
-Nothing here is a derivation of a mass; `L` is an input (e.g. a Casimir value).
+additive and does not obey the series law in general (explicit rational witnesses).
+Nothing here derives a mass; `L` is an input (e.g. a Casimir value).
 -/
 
 namespace QOU.Observations.RibbonInertiaDefinitions
 
-variable {K : Type*} [Field K]
+variable {R : Type*} [CommRing R]
 
-/-- Twist per braid step. -/
-def omega (T n : K) : K := T / n
+def omega (T ni : R) : R := T * ni
 
-/-- Moment of inertia as the response `L / ω`. -/
-def Imom (L T n : K) : K := L / omega T n
+def Imom (L n Ti : R) : R := L * n * Ti
 
-theorem omega_compose (T₁ T₂ n₁ n₂ : K) (h₁ : n₁ ≠ 0) (h₂ : n₂ ≠ 0) (h : n₁ + n₂ ≠ 0) :
-    omega (T₁ + T₂) (n₁ + n₂) * (n₁ + n₂) = omega T₁ n₁ * n₁ + omega T₂ n₂ * n₂ := by
+/-- `omega` times the step count recovers the twist, so `omega` is the mediant of the pieces. -/
+theorem omega_mul_steps (T n ni : R) (h : n * ni = 1) : omega T ni * n = T := by
   unfold omega
-  field_simp
+  linear_combination T * h
 
-theorem Imom_eq (L T n : K) : Imom L T n = L * n / T := by
-  unfold Imom omega
-  by_cases hT : T = 0 <;> by_cases hn : n = 0 <;> simp [hT, hn, div_div_eq_mul_div]
+theorem omega_compose (T₁ T₂ n₁ n₂ ni : R) (h : (n₁ + n₂) * ni = 1) :
+    omega (T₁ + T₂) ni * (n₁ + n₂) = T₁ + T₂ :=
+  omega_mul_steps _ _ _ h
 
 /-- At a common angular velocity, `Imom` is additive in `L`. -/
-theorem Imom_add_common_rate (L₁ L₂ ω : K) (hω : ω ≠ 0) :
-    L₁ / ω + L₂ / ω = (L₁ + L₂) / ω := by
-  field_simp
+theorem Imom_add_common (L₁ L₂ n Ti : R) :
+    Imom L₁ n Ti + Imom L₂ n Ti = Imom (L₁ + L₂) n Ti := by
+  unfold Imom; ring
 
-/-- Negative witness: with all of `L, T, n` additive under composition, `Imom` is not additive. -/
+/-- Negative witness: with `L, T, n` additive under composition, `Imom` is not additive.
+(L,T,n) = (1,1,1) and (1,2,1) compose to (2,3,2): 4/3 against 1 + 1/2. -/
 theorem Imom_not_additive :
-    Imom ((1:ℚ) + 1) (1 + 2) (1 + 1) ≠ Imom 1 1 1 + Imom 1 2 1 := by
-  simp only [Imom_eq]; norm_num
+    Imom ((1:ℚ) + 1) (1 + 1) (1 / 3) ≠ Imom 1 1 1 + Imom 1 1 (1 / 2) := by
+  unfold Imom; norm_num
 
-/-- Negative witness: reciprocal series law `1/I = 1/I₁ + 1/I₂` also fails. -/
+/-- Negative witness: the series law `I = I₁ I₂ s`, `s` inverting `I₁ + I₂`, also fails. -/
 theorem Imom_not_series :
-    1 / Imom ((1:ℚ) + 1) (1 + 2) (1 + 1) ≠ 1 / Imom 1 1 1 + 1 / Imom 1 2 1 := by
-  simp only [Imom_eq]; norm_num
+    Imom ((1:ℚ) + 1) (1 + 1) (1 / 3)
+      ≠ Imom 1 1 1 * Imom 1 1 (1 / 2) * (2 / 3) := by
+  unfold Imom; norm_num
 
 end QOU.Observations.RibbonInertiaDefinitions

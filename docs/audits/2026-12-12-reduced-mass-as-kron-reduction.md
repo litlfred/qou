@@ -114,3 +114,6 @@ and the reciprocal sum is 3 against 3/4. `Imom` is additive only at a common rat
 Not done: flux and current as categorical ratios, and a value of `L` from q-momentum.
 Readings only; nothing here derives a mass. Series law for inertia is therefore NOT inherited from
 these definitions, and stays attached to `InertiaIsEdgeWeight` (Conditional).
+
+## Ring-first restatement (strangler)
+The four division-law files are restated over a commutative ring with no division: reduced mass is `μ = m₁ m₂ s` with `s (m₁+m₂) = 1`, the defining relation is `μ (m₁+m₂) = m₁ m₂`, the series law is `μ (i₁+i₂) = 1` for inverses `i`, and the noncommutative version is over any `Ring`. `strangler-ratchet-diff.py` reports clean against main. Lean files compile lean-direct, no sorry.
