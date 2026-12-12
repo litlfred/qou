@@ -119,6 +119,15 @@ compares against an origin/main that is ahead of HEAD.
   `ModuleCat` (`T3`) and `Matrix`/`[Field]` (`T4`) in post-transcription modules.
   After uplifting an existing module to a lower stage, lock in the gain with
   `python3 scripts/pre-transcription-audit.py --shrink`.
+- **matrix-use** (owner 2026-12-12, *"change all lean Matrix uses to End() uses
+  where possible"*): restate structural statements over a `Monoid` / `Module.End`
+  and keep entry literals in a thin concrete file. Technique, applicability test,
+  shard procedure and inventory: [`matrix-to-end`](matrix-to-end.md). After a
+  drop, lower the baseline with `scripts/matrix-use-ratchet.py --shrink`.
+- **Choosing where to strangle** (owner 2026-12-12): rank shards with
+  `scripts/strangler-rank.py <ratchet>` (the graph-detangle skills: downstream
+  counts over modules reachable from `QOU.lean`, import-cycle check, directory
+  cut points), not by hand. Report the ranking method in the PR body.
 - **baseline grew:** never absorb growth. The only legitimate growth is a
   designed admit (`base-ring-audit.py --shrink` admitting a module that left the
   transcendental baseline, `coev-routing-audit.py --admit-moved` on a git
