@@ -5,7 +5,7 @@ status: in-progress
 type: epic
 priority: normal
 created_at: 2026-12-12T16:24:24Z
-updated_at: 2026-12-12T17:27:18Z
+updated_at: 2026-12-12T17:29:35Z
 ---
 
 Tracker for the leads from thread 'Categorify GS confinement level without R'. Table lives in docs/audits/2026-12-12-basis-free-confinement-level-literature-and-statement.md §15. PR https://github.com/litlfred/qou/pull/13853, issue #13852. Update rows as results land.
@@ -17,3 +17,5 @@ Tracker for the leads from thread 'Categorify GS confinement level without R'. T
 2026-12-12: row 3 kink lemma, positive half PROVED (T0KinkLemma, f8c457016, sorry-free). Negative curl open. Row 1/N30: Schur gives scalar twist only; value q^(8/3) for sl3 colour fundamental needs sl3 Casimir (PR 13751 has generators only).
 
 2026-12-12: dual-cone candidate invariances proved (T2ConeInvariance, audit 15.4). Canonicity of Frobenius rows still open.
+
+2026-12-12: rows order-independent n=3,4 (audit 15.5); Tor n=5 as predicted (15.6); associator parameter table from Brown (15.7), correction degree 3 not 4.
