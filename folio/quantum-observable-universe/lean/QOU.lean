@@ -3545,6 +3545,7 @@ import TwistedFrobeniusHopf.PairingGaugeFluctuation
 import TwistedFrobeniusHopf.TwistedAmbidextrousAdjunction
 import TwistedFrobeniusHopf.frobenius_dagger_positive_definite
 import TwistedFrobeniusHopf.frobenius_relation
+import QOU.FluidDynamics.NuQWhichHalf
 import QOU.QuantumGroup.PodlesSpinorQReeb
 import QOU.MassTheory.MuonQuantumVolume
 import QOU.MassTheory.BraidedChargeInsertion
