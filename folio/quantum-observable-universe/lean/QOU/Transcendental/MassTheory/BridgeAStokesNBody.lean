@@ -58,8 +58,9 @@ named analytic assumption, and proves the rest.
 No empirical number enters. `q` is a free complex parameter, constrained only to not be a root
 of unity.
 
-The pair residue `pairResid` and `quad_of_conj` live in `QOU.Core.BridgeAStokesNBody`, same
-namespace, same names, over any commutative ring.
+The pair residue `pairResid`, `quad_of_conj` and the colour-singlet quadratic (`pure_add`,
+`pure_smul`, `singlet_sq_aux`, `singlet_quadratic_12`, `singlet_quadratic_23`) live in
+`QOU.Core.BridgeAStokesNBody`, same namespace, same names, over any commutative ring.
 
 -- Ref: [kohno1987] Kohno, Ann. Inst. Fourier 37 (1987).
 -- Ref: [drinfeld1990] Drinfeld, Quasi-Hopf algebras, Leningrad Math. J. 1 (1990).
@@ -82,34 +83,7 @@ section Singlet
 
 open QOU.Braiding.ColourFlavourMirror QOU.Braiding.JimboGl3Singlet
 
-variable {K : Type*} [Field K] {M : Type*} [AddCommGroup M] [Module K M]
-
-theorem pure_add (e : T3 K) (f g : M) : Braiding.ColourFlavourMirror.pure e (f + g) = Braiding.ColourFlavourMirror.pure e f + Braiding.ColourFlavourMirror.pure e g := by
-  funext a b c; simp [Braiding.ColourFlavourMirror.pure, smul_add]
-
-theorem pure_smul (e : T3 K) (r : K) (f : M) : Braiding.ColourFlavourMirror.pure e (r • f) = r • Braiding.ColourFlavourMirror.pure e f := by
-  funext a b c; simp [Braiding.ColourFlavourMirror.pure, smul_comm (e a b c) r f]
-
-theorem singlet_sq_aux (q : K) (hq : q ≠ 0) (B : M →ₗ[K] M) (hB : FlavourHecke q B) (f : M) :
-    (-q⁻¹) • B ((-q⁻¹) • B f) = (-(1 - q⁻¹ ^ 2)) • ((-q⁻¹) • B f) + (q⁻¹ ^ 2) • f := by
-  rw [map_smul, hB f, Ring.inverse_eq_inv']
-  match_scalars <;> field_simp
-
-/-- **On the colour singlet, `X₁₂` satisfies `(X + 1)(X − q⁻²) = 0`** once the flavour
-operator satisfies the Hecke quadratic. -/
-theorem singlet_quadratic_12 (q : K) (hq : q ≠ 0) (B : M →ₗ[K] M) (hB : FlavourHecke q B)
-    (f : M) :
-    X12 q B (X12 q B (Braiding.ColourFlavourMirror.pure (eps q) f)) =
-      (-(1 - q⁻¹ ^ 2)) • X12 q B (Braiding.ColourFlavourMirror.pure (eps q) f) + (q⁻¹ ^ 2) • Braiding.ColourFlavourMirror.pure (eps q) f := by
-  rw [X12_singlet q hq, X12_singlet q hq, ← pure_smul, ← pure_smul, ← pure_add,
-    singlet_sq_aux q hq B hB f]
-
-theorem singlet_quadratic_23 (q : K) (hq : q ≠ 0) (B : M →ₗ[K] M) (hB : FlavourHecke q B)
-    (f : M) :
-    X23 q B (X23 q B (Braiding.ColourFlavourMirror.pure (eps q) f)) =
-      (-(1 - q⁻¹ ^ 2)) • X23 q B (Braiding.ColourFlavourMirror.pure (eps q) f) + (q⁻¹ ^ 2) • Braiding.ColourFlavourMirror.pure (eps q) f := by
-  rw [X23_singlet q hq, X23_singlet q hq, ← pure_smul, ← pure_smul, ← pure_add,
-    singlet_sq_aux q hq B hB f]
+variable {K : Type*} [CommRing K] {M : Type*} [AddCommGroup M] [Module K M]
 
 /-- **Named assumption: the colour tube is braided.** The strand monodromies `T₁, T₂` on
 colour ⊗ flavour are `Ř_colour ⊗ B₁` and `Ř_colour ⊗ B₂`, with `B_i` the flavour monodromy
@@ -158,8 +132,11 @@ theorem lagrangian_singlet_bridge (hβ : β ≠ 0)
   have H : ∀ j : Fin 2, FlavourHecke (qC (β / 2))
       (flav (jimboNormalised α β (genMonodromy permRep (U j) j))) := fun j =>
     flavourHecke_of_matrix (by rw [Ring.inverse_eq_inv']; exact nbody_monodromy_hecke hβ hκ U hU j)
-  exact ⟨singlet_quadratic_12 _ hq _ (H 0) f, singlet_quadratic_23 _ hq _ (H 1) f,
-    singlet_exterior_iff _ hq _ _ f⟩
+  have hq' : IsUnit (qC (β / 2)) := isUnit_iff_ne_zero.mpr hq
+  have h12 := singlet_quadratic_12 _ hq' _ (H 0) f
+  have h23 := singlet_quadratic_23 _ hq' _ (H 1) f
+  rw [Ring.inverse_eq_inv'] at h12 h23
+  exact ⟨h12, h23, singlet_exterior_iff _ hq' _ _ f⟩
 
 end SingletBridge
 
