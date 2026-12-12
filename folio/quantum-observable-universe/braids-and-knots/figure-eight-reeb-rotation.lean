@@ -315,4 +315,100 @@ theorem figureEightOp_eigenvalue_unit_modulus {q b : ℝ} (hq : 0 < q)
   push_cast at hdetC
   linear_combination hev - hdetC
 
+/-- Every eigenvalue of the seminormal `M_{4₁}` is a root of `λ² − tλ + 1`,
+`t = figureEightTrace q`. -/
+theorem figureEightOp_charpoly {q b : ℝ} (hq : 0 < q) (hb : BindingSq q b) (lam : ℂ)
+    (hev : ((figureEightOp q b).map (fun x : ℝ => (x : ℂ)) - lam • 1).det = 0) :
+    lam ^ 2 - ((figureEightTrace q : ℝ) : ℂ) * lam + 1 = 0 := by
+  have hdet := figureEightOp_det hq hb
+  have htr := figureEightOp_trace hq hb
+  rw [Matrix.det_fin_two] at hev hdet
+  rw [Matrix.trace_fin_two] at htr
+  simp only [Matrix.sub_apply, Matrix.map_apply, Matrix.smul_apply, Matrix.one_apply,
+    smul_eq_mul] at hev
+  simp at hev
+  rw [← htr]
+  push_cast
+  have hdetC : ((figureEightOp q b 0 0 * figureEightOp q b 1 1
+      - figureEightOp q b 0 1 * figureEightOp q b 1 0 : ℝ) : ℂ) = 1 := by
+    rw [hdet]; simp
+  push_cast at hdetC
+  linear_combination hev - hdetC
+
+/-- A root of `λ² − tλ + 1` with real `t > 2` is real and not of unit modulus. -/
+theorem real_off_circle_of_trace_gt_two {t : ℝ} (ht : 2 < t) (lam : ℂ)
+    (h : lam ^ 2 - (t : ℂ) * lam + 1 = 0) : lam.im = 0 ∧ ‖lam‖ ≠ 1 := by
+  have hre := congrArg Complex.re h
+  have him := congrArg Complex.im h
+  simp only [sq, Complex.sub_re, Complex.add_re, Complex.mul_re, Complex.ofReal_re,
+    Complex.ofReal_im, Complex.one_re, Complex.zero_re, Complex.sub_im, Complex.add_im,
+    Complex.mul_im, Complex.one_im, Complex.zero_im] at hre him
+  have hy : lam.im = 0 := by
+    by_contra hy
+    have hx : 2 * lam.re = t := by
+      have : lam.im * (2 * lam.re - t) = 0 := by linear_combination him
+      rcases mul_eq_zero.1 this with h0 | h0
+      · exact absurd h0 hy
+      · linarith
+    nlinarith [sq_nonneg lam.im, sq_pos_of_ne_zero hy]
+  refine ⟨hy, fun hn => ?_⟩
+  rw [hy] at hre
+  have hn2 : lam.re ^ 2 = 1 := by
+    have h1 : ‖lam‖ ^ 2 = lam.re ^ 2 + lam.im ^ 2 := by
+      rw [Complex.sq_norm, Complex.normSq_apply]; ring
+    rw [hn, hy] at h1; linarith
+  have : lam.re = 1 ∨ lam.re = -1 := by
+    have hm : (lam.re - 1) * (lam.re + 1) = 0 := by linear_combination hn2
+    rcases mul_eq_zero.1 hm with h1 | h1
+    · left; linarith
+    · right; linarith
+  rcases this with h1 | h1 <;> rw [h1] at hre <;> nlinarith
+
+/-- **`prop:figure-eight-reeb-rotation`, all three regimes.** For real `q > 0` and the
+seminormal `M_{4₁}` on `V_(2,1)`: inside the golden window `φ⁻¹ < q < φ` every eigenvalue has
+modulus `1`; at the endpoints `q² = q + 1` (`q = φ`) and `q² + q = 1` (`q = φ⁻¹`) every
+eigenvalue is `1`; and for `q > φ` or `q < φ⁻¹` every eigenvalue is real and off the unit
+circle. -/
+theorem figure_eight_reeb_rotation {q b : ℝ} (hq : 0 < q) (hb : BindingSq q b) (lam : ℂ)
+    (hev : ((figureEightOp q b).map (fun x : ℝ => (x : ℂ)) - lam • 1).det = 0) :
+    (q ^ 2 < q + 1 → 1 < q ^ 2 + q → ‖lam‖ = 1) ∧
+    (q ^ 2 = q + 1 ∨ q ^ 2 + q = 1 → lam = 1) ∧
+    (q + 1 < q ^ 2 ∨ q ^ 2 + q < 1 → lam.im = 0 ∧ ‖lam‖ ≠ 1) := by
+  have hq0 : q ≠ 0 := hq.ne'
+  have hc := figureEightOp_charpoly hq hb lam hev
+  have hfac := figureEightTrace_sub_two_factored hq0
+  have hq4 : 0 < q ^ 4 := by positivity
+  have c : 0 < q ^ 2 - q + 1 := by nlinarith [sq_nonneg (q - 1 / 2)]
+  have d : 0 < q ^ 2 + q + 1 := by positivity
+  refine ⟨fun h1 h2 => figureEightOp_eigenvalue_unit_modulus hq hb h1 h2 lam hev, ?_, ?_⟩
+  · intro hend
+    have ht : figureEightTrace q = 2 := by
+      have hz : (q ^ 2 - q - 1) * (q ^ 2 + q - 1) = 0 := by
+        rcases hend with h | h
+        · rw [show q ^ 2 - q - 1 = 0 by linarith, zero_mul]
+        · rw [show q ^ 2 + q - 1 = 0 by linarith, mul_zero]
+      have : figureEightTrace q - 2 = 0 := by
+        rw [hfac]
+        have : (q ^ 2 - q - 1) * ((q ^ 2 + q - 1) * (q ^ 2 - q + 1) * (q ^ 2 + q + 1))
+            = (q ^ 2 - q - 1) * (q ^ 2 + q - 1) * ((q ^ 2 - q + 1) * (q ^ 2 + q + 1)) := by ring
+        rw [this, hz, zero_mul, zero_div]
+      linarith
+    rw [ht] at hc
+    push_cast at hc
+    have : (lam - 1) ^ 2 = 0 := by linear_combination hc
+    exact sub_eq_zero.1 (pow_eq_zero_iff (n := 2) (by norm_num) |>.1 this)
+  · intro hout
+    apply real_off_circle_of_trace_gt_two _ lam hc
+    have hpos : 0 < (q ^ 2 - q - 1) * (q ^ 2 + q - 1) := by
+      rcases hout with h | h
+      · exact mul_pos (by linarith) (by nlinarith)
+      · exact mul_pos_of_neg_of_neg (by nlinarith) (by linarith)
+    have : 0 < figureEightTrace q - 2 := by
+      rw [hfac]
+      apply div_pos _ hq4
+      have : (q ^ 2 - q - 1) * ((q ^ 2 + q - 1) * (q ^ 2 - q + 1) * (q ^ 2 + q + 1))
+          = (q ^ 2 - q - 1) * (q ^ 2 + q - 1) * ((q ^ 2 - q + 1) * (q ^ 2 + q + 1)) := by ring
+      rw [this]; positivity
+    linarith
+
 end QOU.BraidsAndKnots

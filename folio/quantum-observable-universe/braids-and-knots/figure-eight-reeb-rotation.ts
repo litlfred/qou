@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:figure-eight-reeb-rotation",
   title:
     "The figure-eight knot operator acts unitarily on $V_{(2,1)}$",
-  lean: { ref: "qou:QOU.BraidsAndKnots.figureEightOp_eigenvalue_unit_modulus" },
+  lean: { ref: "qou:QOU.BraidsAndKnots.figure_eight_reeb_rotation" },
   uses: [
     "prop:hoefsmit-binding-amplitude",
     "def:categorical-q-reeb-flow",
