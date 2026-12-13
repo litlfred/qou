@@ -76,5 +76,14 @@ Same file, lean-direct exit 0, sorry-free, standard axioms only.
   `colour_not_selfDual` (Hom(𝟙, W⊗W) = 0, Hom(𝟙, W⊗W̄) = 1), `colour_volume`
   (Hom(𝟙, W^{⊗3}) = 1), `adjoint_trivalent_two` (from W⊗W̄ ≅ 𝟙 ⊕ 8: h₁ = 0, h₂ = 1, h₃ = 2).
   B5 is now proved, not cited: the colour sector is outside the MPS hypotheses.
-- **Still hypotheses:** the (G₂)_q counts; the fusion and Pieri rules (taken as definitions);
+- **(G₂)_q, proved (22:45Z, "do it").** `g2Nbrs` is the fusion graph of the 7-dimensional object
+  (V_(a,b) ⊗ V₇ = Σ over the seven weights ±(1,0), ±(2,−1), ±(1,−1), 0 that stay dominant, the
+  zero weight only when a ≥ 1). `g2Hom_values` checks 1, 0, 1, 1, 4, 10. `nb7_g2Dim`: the Weyl
+  dimension (times 120) is a 7-eigenvector of the graph; `g2Sum_eq` turns it into the dimension
+  identity; `g2_exists_large` is the pigeonhole (7^k ≤ (k+1)⁸·mult); `g2Walk_symm` and
+  `g2Walk_concat` square it. Result: `fortynine_pow_le` (49^k ≤ (k+1)^16·dim Hom(𝟙, V₇^{⊗2k})),
+  `g2_FPdim` (FPdim V₇ = 7) and `g2_coamenable_iff`: co-amenable on V₇ ⇔ n = 7, for n ≥ 7, no
+  hypothesis on the counts. So the second MPS survivor's forced rank is now proved, not cited.
+  One lemma (`mem_g2Nbrs`, a 112-way case split) runs with a raised heartbeat budget.
+- **Still hypotheses:** the fusion rules of SO(3)_q and (G₂)_q and the Pieri rule (taken as definitions);
   W⊗W̄ ≅ 𝟙 ⊕ 8 and additivity of Hom(𝟙, –); co-amenability itself.

@@ -41,11 +41,15 @@
   * `so3Hom`: `dim Hom(𝟙, V₂^{⊗k})` from the spin fusion rule (Riordan numbers), with
     `so3Hom k ≤ 3^k` and `9^k ≤ 4(k+1)⁴·so3Hom (2k)` proved (`so3_FPdim`), so
     `adjoint_coamenable_iff_two` (co-amenable on `V₂` ⇔ `n = 2`) has no hypothesis on the counts;
+  * `g2Hom`: `dim Hom(𝟙, V₇^{⊗k})` for the 7-dimensional `(G₂)_q` object, from its fusion graph
+    (`g2Nbrs`), with `g2Hom (2k) ≤ 49^k` and `49^k ≤ (k+1)^16·g2Hom (2k)` proved (`g2_FPdim`,
+    via the Weyl dimension `g2Dim` as a 7-eigenvector of the graph), so `g2_coamenable_iff`
+    (co-amenable on `V₇` ⇔ `n = 7`) has no hypothesis on the counts;
   * `pieriCount`: sl₃ invariant counts from the Pieri rule; `colour_not_selfDual`,
     `colour_volume`, `adjoint_trivalent_two` (the adjoint has `dim Hom(𝟙, 8^{⊗3}) = 2`).
 
   Status: co-amenability is a premise (no instance), as in PR 14108. Still hypotheses, cited:
-  the `(G₂)_q` counts (growth `7^k`), the fusion and Pieri rules themselves (taken as
+  the fusion rules of `SO(3)_q` and `(G₂)_q` and the sl₃ Pieri rule themselves (taken as
   definitions), and `W ⊗ W̄ ≅ 𝟙 ⊕ 8` with additivity of `Hom(𝟙, –)`.
   -- Ref: [kyed2008-l2-betti-coamenable] https://arxiv.org/abs/0704.1582 Thm 4.3, 4.4.
   -- Ref: [neshveyev-tuset2014-cqg] Compact quantum groups and their representation categories,
@@ -457,6 +461,388 @@ theorem adjoint_coamenable_iff_two {n : ℕ} (hn : 2 ≤ n) :
   have hfit : InvariantsFit 2 (n ^ 2 - 1) (fun k => so3Hom (2 * k)) := fun k =>
     (so3_FPdim.upper k).trans (Nat.pow_le_pow_left h3 _)
   rw [coamenable_iff_eq_FPdim (by norm_num) so3_FPdim hfit, sq_sub_one_eq_three_iff]
+
+/-! ## `(G₂)_q` formalised: the counts of the 7-dimensional object
+
+`V_{(a,b)} ⊗ V₇` is the sum of `V_{(a,b)+μ}` over the seven weights `μ` of `V₇`
+(`±(1,0)`, `±(2,−1)`, `±(1,−1)`, `0`) that stay dominant, the zero weight counting only when
+`a ≥ 1` (Brauer–Klimyk for `G₂`, generic `q`). `g2Walk k j i` counts walks of length `k` on this
+fusion graph, so `g2Hom k = dim Hom(𝟙, V₇^{⊗k})` (1, 0, 1, 1, 4, 10, 35, 120, …). The proof of
+`FPdim V₇ = 7` repeats the `SO(3)_q` argument on a two-dimensional graph: the Weyl dimension
+`g2Dim` (times 120) is a 7-eigenvector of the graph, pigeonhole gives one large multiplicity, and
+walk concatenation with the symmetry of the graph squares it into `Hom(𝟙, V₇^{⊗2k})`. -/
+
+section ListSums
+
+variable {α : Type*}
+
+theorem lsum_congr {L : List α} {f g : α → ℕ} (h : ∀ x ∈ L, f x = g x) :
+    (L.map f).sum = (L.map g).sum := by
+  induction L with
+  | nil => rfl
+  | cons x L ih =>
+    simp only [List.map_cons, List.sum_cons]
+    rw [h x (by simp), ih fun y hy => h y (by simp [hy])]
+
+theorem lsum_mono {L : List α} {f g : α → ℕ} (h : ∀ x, f x ≤ g x) :
+    (L.map f).sum ≤ (L.map g).sum := by
+  induction L with
+  | nil => exact le_rfl
+  | cons x L ih =>
+    simp only [List.map_cons, List.sum_cons]
+    exact Nat.add_le_add (h x) ih
+
+theorem lsum_zero (L : List α) : (L.map fun _ => (0 : ℕ)).sum = 0 := by
+  induction L with
+  | nil => rfl
+  | cons x L ih => simp only [List.map_cons, List.sum_cons, ih]
+
+theorem lsum_add (L : List α) (f g : α → ℕ) :
+    (L.map fun x => f x + g x).sum = (L.map f).sum + (L.map g).sum := by
+  induction L with
+  | nil => rfl
+  | cons x L ih => simp only [List.map_cons, List.sum_cons, ih]; ring
+
+theorem lsum_mul_left (L : List α) (c : ℕ) (f : α → ℕ) :
+    (L.map fun x => c * f x).sum = c * (L.map f).sum := by
+  induction L with
+  | nil => simp
+  | cons x L ih => simp only [List.map_cons, List.sum_cons, ih]; ring
+
+theorem lsum_mul_right (L : List α) (c : ℕ) (f : α → ℕ) :
+    (L.map fun x => f x * c).sum = (L.map f).sum * c := by
+  induction L with
+  | nil => simp
+  | cons x L ih => simp only [List.map_cons, List.sum_cons, ih]; ring
+
+theorem lsum_finset {ι : Type*} (L : List α) (s : Finset ι) (F : α → ι → ℕ) :
+    (L.map fun x => ∑ i ∈ s, F x i).sum = ∑ i ∈ s, (L.map fun x => F x i).sum := by
+  induction L with
+  | nil => simp
+  | cons x L ih => simp only [List.map_cons, List.sum_cons, ih, Finset.sum_add_distrib]
+
+theorem lsum_comm (L M : List α) (F : α → α → ℕ) :
+    (L.map fun x => (M.map fun y => F x y).sum).sum =
+      (M.map fun y => (L.map fun x => F x y).sum).sum := by
+  induction L with
+  | nil => simp only [List.map_nil, List.sum_nil]; exact (lsum_zero M).symm
+  | cons x L ih =>
+    simp only [List.map_cons, List.sum_cons]
+    rw [ih, lsum_add]
+
+theorem lsum_indicator [DecidableEq α] {L : List α} (hL : L.Nodup) (i : α) :
+    (L.map fun v => if v = i then 1 else 0).sum = if i ∈ L then 1 else 0 := by
+  induction L with
+  | nil => simp
+  | cons x L ih =>
+    rw [List.nodup_cons] at hL
+    simp only [List.map_cons, List.sum_cons, ih hL.2]
+    by_cases hx : x = i
+    · subst hx; simp [hL.1]
+    · have : i ≠ x := fun h => hx h.symm
+      simp [hx, this]
+
+theorem lsum_le_length {L : List α} {f : α → ℕ} {B : ℕ} (h : ∀ x, f x ≤ B) :
+    (L.map f).sum ≤ L.length * B := by
+  induction L with
+  | nil => simp
+  | cons x L ih =>
+    simp only [List.map_cons, List.sum_cons, List.length_cons, Nat.succ_mul]
+    have := h x
+    omega
+
+end ListSums
+
+/-- The level `a + 2b`; one step on the `V₇` graph changes it by at most 1. -/
+def lev (p : ℕ × ℕ) : ℕ := p.1 + 2 * p.2
+
+/-- The neighbours of `V_{(a,b)}` in the `V₇` fusion graph. -/
+def g2Nbrs (p : ℕ × ℕ) : List (ℕ × ℕ) :=
+  (p.1 + 1, p.2) :: ((if 1 ≤ p.1 then [(p.1 - 1, p.2), (p.1 - 1, p.2 + 1), p] else []) ++
+    (if 1 ≤ p.2 then [(p.1 + 2, p.2 - 1), (p.1 + 1, p.2 - 1)] else []) ++
+    (if 2 ≤ p.1 then [(p.1 - 2, p.2 + 1)] else []))
+
+/-- The neighbour sum of `V₇`. -/
+def nb7 (f : ℕ × ℕ → ℕ) (p : ℕ × ℕ) : ℕ := ((g2Nbrs p).map f).sum
+
+/-- `120 · dim V_{(a,b)}` (Weyl dimension formula for `G₂`). -/
+def g2Dim (p : ℕ × ℕ) : ℕ :=
+  (p.1 + 1) * (p.2 + 1) * (p.1 + p.2 + 2) * (p.1 + 2 * p.2 + 3) * (p.1 + 3 * p.2 + 4) *
+    (2 * p.1 + 3 * p.2 + 5)
+
+theorem g2Nbrs_lev {p q : ℕ × ℕ} (hq : q ∈ g2Nbrs p) : lev q ≤ lev p + 1 := by
+  obtain ⟨a, b⟩ := p
+  obtain ⟨c, d⟩ := q
+  unfold g2Nbrs at hq
+  simp only [lev]
+  split_ifs at hq <;> simp [Prod.ext_iff] at hq <;> omega
+
+theorem g2Nbrs_length (p : ℕ × ℕ) : (g2Nbrs p).length ≤ 7 := by
+  unfold g2Nbrs; split_ifs <;> simp
+
+theorem g2Nbrs_nodup (p : ℕ × ℕ) : (g2Nbrs p).Nodup := by
+  obtain ⟨a, b⟩ := p
+  unfold g2Nbrs
+  split_ifs <;> simp [Prod.ext_iff] <;> omega
+
+/-- Adjacency in the `V₇` graph, as linear arithmetic. -/
+def g2Adj (p q : ℕ × ℕ) : Prop :=
+  (q.1 = p.1 + 1 ∧ q.2 = p.2) ∨ (q.1 + 1 = p.1 ∧ q.2 = p.2) ∨
+    (q.1 + 1 = p.1 ∧ q.2 = p.2 + 1) ∨ (1 ≤ p.1 ∧ q.1 = p.1 ∧ q.2 = p.2) ∨
+    (q.1 = p.1 + 2 ∧ q.2 + 1 = p.2) ∨ (q.1 = p.1 + 1 ∧ q.2 + 1 = p.2) ∨
+    (q.1 + 2 = p.1 ∧ q.2 = p.2 + 1)
+
+set_option maxHeartbeats 4000000 in
+/-- Membership in `g2Nbrs` is `g2Adj`. The case split is large, hence the heartbeat budget. -/
+theorem mem_g2Nbrs {p q : ℕ × ℕ} : q ∈ g2Nbrs p ↔ g2Adj p q := by
+  obtain ⟨a, b⟩ := p
+  obtain ⟨c, d⟩ := q
+  unfold g2Nbrs g2Adj
+  split_ifs with h1 h2 h3 <;> dsimp only at * <;>
+    simp only [List.mem_cons, List.mem_append, List.not_mem_nil, Prod.ext_iff, or_false,
+      false_or, or_assoc] at * <;>
+    constructor <;> intro h <;>
+    rcases h with h | h | h | h | h | h | h <;>
+    first | (left; omega) | (right; left; omega) | (iterate 2 right; left; omega) | (iterate 3 right; left; omega) | (iterate 4 right; left; omega) | (iterate 5 right; left; omega) | (iterate 6 right; omega) | (iterate 5 right; omega) | (iterate 4 right; omega) | (iterate 3 right; omega) | (iterate 2 right; omega) | (right; omega) | omega
+/-- The `V₇` graph is undirected (every `G₂` irreducible is self-dual). -/
+theorem g2Nbrs_symm {i j : ℕ × ℕ} : i ∈ g2Nbrs j ↔ j ∈ g2Nbrs i := by
+  rw [mem_g2Nbrs, mem_g2Nbrs]
+  obtain ⟨a, b⟩ := j
+  obtain ⟨c, d⟩ := i
+  unfold g2Adj
+  constructor <;> intro h <;> rcases h with h | h | h | h | h | h | h <;>
+    first | (left; omega) | (right; left; omega) | (iterate 2 right; left; omega) | (iterate 3 right; left; omega) | (iterate 4 right; left; omega) | (iterate 5 right; left; omega) | (iterate 6 right; omega) | (iterate 5 right; omega) | (iterate 4 right; omega) | (iterate 3 right; omega) | (iterate 2 right; omega) | (right; omega)
+
+/-- **`g2Dim` is a 7-eigenvector of the graph** (`dim (V_λ ⊗ V₇) = 7 dim V_λ`). -/
+theorem nb7_g2Dim (p : ℕ × ℕ) : nb7 g2Dim p = 7 * g2Dim p := by
+  obtain ⟨a, b⟩ := p
+  rcases a with _ | _ | a <;> rcases b with _ | b <;>
+    simp [nb7, g2Nbrs, g2Dim] <;> ring
+
+theorem nb7_congr {f g : ℕ × ℕ → ℕ} {p : ℕ × ℕ} (h : ∀ q ∈ g2Nbrs p, f q = g q) :
+    nb7 f p = nb7 g p := lsum_congr h
+
+theorem nb7_mono {f g : ℕ × ℕ → ℕ} {p : ℕ × ℕ} (h : ∀ q, f q ≤ g q) : nb7 f p ≤ nb7 g p :=
+  lsum_mono h
+
+theorem nb7_le {f : ℕ × ℕ → ℕ} {B : ℕ} (p : ℕ × ℕ) (h : ∀ q, f q ≤ B) : nb7 f p ≤ 7 * B :=
+  (lsum_le_length h).trans (Nat.mul_le_mul_right _ (g2Nbrs_length p))
+
+theorem nb7_mul_left (c : ℕ) (f : ℕ × ℕ → ℕ) (p : ℕ × ℕ) :
+    nb7 (fun q => c * f q) p = c * nb7 f p := lsum_mul_left _ _ _
+
+theorem nb7_mul_right (f : ℕ × ℕ → ℕ) (c : ℕ) (p : ℕ × ℕ) :
+    nb7 (fun q => f q * c) p = nb7 f p * c := lsum_mul_right _ _ _
+
+theorem nb7_comm (Q : ℕ × ℕ → ℕ × ℕ → ℕ) (i j : ℕ × ℕ) :
+    nb7 (fun v => nb7 (fun w => Q v w) i) j = nb7 (fun w => nb7 (fun v => Q v w) j) i :=
+  lsum_comm (g2Nbrs j) (g2Nbrs i) Q
+
+/-- Walks on the `V₇` graph, by first step: `g2Walk k j i` paths from `V_j` to `V_i`. -/
+def g2Walk : ℕ → ℕ × ℕ → ℕ × ℕ → ℕ
+  | 0, j, i => if j = i then 1 else 0
+  | k + 1, j, i => nb7 (fun v => g2Walk k v i) j
+
+/-- `dim Hom(𝟙, V₇^{⊗k})`. -/
+def g2Hom (k : ℕ) : ℕ := g2Walk k (0, 0) (0, 0)
+
+/-- The first values. -/
+theorem g2Hom_values : [g2Hom 0, g2Hom 1, g2Hom 2, g2Hom 3, g2Hom 4, g2Hom 5] =
+    [1, 0, 1, 1, 4, 10] := by decide
+
+/-- The upper half of `FPdim V₇ = 7`: every walk count is at most `7^k`. -/
+theorem g2Walk_le : ∀ k j i, g2Walk k j i ≤ 7 ^ k := by
+  intro k
+  induction k with
+  | zero => intro j i; simp only [g2Walk]; split_ifs <;> simp
+  | succ k ih =>
+    intro j i
+    show nb7 (fun v => g2Walk k v i) j ≤ 7 ^ (k + 1)
+    rw [pow_succ, mul_comm]
+    exact nb7_le j fun v => ih v i
+
+theorem g2Walk_eq_zero : ∀ k j i, lev j + k < lev i → g2Walk k j i = 0 := by
+  intro k
+  induction k with
+  | zero =>
+    intro j i h
+    simp only [g2Walk]
+    rw [if_neg]
+    rintro rfl
+    omega
+  | succ k ih =>
+    intro j i h
+    show nb7 (fun v => g2Walk k v i) j = 0
+    rw [nb7_congr (g := fun _ => 0)]
+    · exact lsum_zero _
+    · intro q hq
+      exact ih q i (by have := g2Nbrs_lev hq; omega)
+
+/-- The box `[0,N]²`, which holds every vertex of level at most `N`. -/
+def g2Box (N : ℕ) : Finset (ℕ × ℕ) := Finset.range (N + 1) ×ˢ Finset.range (N + 1)
+
+/-- Dimension-weighted walk sums over the box. -/
+def g2Sum (N k : ℕ) (p : ℕ × ℕ) : ℕ := ∑ ν ∈ g2Box N, g2Walk k p ν * g2Dim ν
+
+/-- **Dimension identity:** `Σ_ν g2Walk k p ν · g2Dim ν = 7^k · g2Dim p` once the box holds
+every endpoint (`dim (V_p ⊗ V₇^{⊗k}) = 7^k dim V_p`). -/
+theorem g2Sum_eq (N : ℕ) : ∀ k p, lev p + k ≤ N → g2Sum N k p = 7 ^ k * g2Dim p := by
+  intro k
+  induction k with
+  | zero =>
+    intro p hp
+    simp only [g2Sum, g2Walk, ite_mul, one_mul, zero_mul, pow_zero]
+    rw [Finset.sum_ite_eq, if_pos]
+    obtain ⟨a, b⟩ := p
+    simp only [g2Box, Finset.mem_product, Finset.mem_range]
+    simp only [lev] at hp
+    omega
+  | succ k ih =>
+    intro p hp
+    have e1 : g2Sum N (k + 1) p = nb7 (fun v => g2Sum N k v) p := by
+      simp only [g2Sum, g2Walk]
+      unfold nb7
+      rw [lsum_finset]
+      apply Finset.sum_congr rfl
+      intro ν _
+      exact (lsum_mul_right (g2Nbrs p) (g2Dim ν) (fun v => g2Walk k v ν)).symm
+    rw [e1, nb7_congr (g := fun v => 7 ^ k * g2Dim v), nb7_mul_left (7 ^ k) g2Dim p,
+      nb7_g2Dim, pow_succ]
+    · ring
+    · intro q hq
+      exact ih q (by have := g2Nbrs_lev hq; omega)
+
+theorem g2Dim_le {k : ℕ} {ν : ℕ × ℕ} (h : ν ∈ g2Box k) : g2Dim ν ≤ 120 * (k + 1) ^ 6 := by
+  obtain ⟨a, b⟩ := ν
+  simp only [g2Box, Finset.mem_product, Finset.mem_range] at h
+  obtain ⟨ha, hb⟩ := h
+  have h1 : a + 1 ≤ k + 1 := by omega
+  have h2 : b + 1 ≤ k + 1 := by omega
+  have h3 : a + b + 2 ≤ 2 * (k + 1) := by omega
+  have h4 : a + 2 * b + 3 ≤ 3 * (k + 1) := by omega
+  have h5 : a + 3 * b + 4 ≤ 4 * (k + 1) := by omega
+  have h6 : 2 * a + 3 * b + 5 ≤ 5 * (k + 1) := by omega
+  calc g2Dim (a, b) =
+        (a + 1) * (b + 1) * (a + b + 2) * (a + 2 * b + 3) * (a + 3 * b + 4) *
+          (2 * a + 3 * b + 5) := rfl
+    _ ≤ (k + 1) * (k + 1) * (2 * (k + 1)) * (3 * (k + 1)) * (4 * (k + 1)) * (5 * (k + 1)) := by
+        gcongr
+    _ = 120 * (k + 1) ^ 6 := by ring
+
+/-- **Pigeonhole:** some `V_ν` in the box has `7^k ≤ (k+1)⁸ · mult(V_ν, V₇^{⊗k})`. -/
+theorem g2_exists_large (k : ℕ) :
+    ∃ ν ∈ g2Box k, 7 ^ k ≤ (k + 1) ^ 8 * g2Walk k (0, 0) ν := by
+  have hS := g2Sum_eq k k (0, 0) (by simp [lev])
+  have hD0 : g2Dim (0, 0) = 120 := by rfl
+  have hc : (g2Box k).card = (k + 1) ^ 2 := by simp [g2Box, Finset.card_product, sq]
+  have hsum : ∑ _ν ∈ g2Box k, 7 ^ k * 120 ≤
+      ∑ ν ∈ g2Box k, (k + 1) ^ 2 * (g2Walk k (0, 0) ν * g2Dim ν) := by
+    apply le_of_eq
+    rw [Finset.sum_const, smul_eq_mul, hc, ← Finset.mul_sum]
+    unfold g2Sum at hS
+    rw [hS, hD0]
+  obtain ⟨ν, hν, h⟩ := Finset.exists_le_of_sum_le ⟨(0, 0), by simp [g2Box]⟩ hsum
+  refine ⟨ν, hν, ?_⟩
+  have hb := g2Dim_le hν
+  have : 7 ^ k * 120 ≤ ((k + 1) ^ 8 * g2Walk k (0, 0) ν) * 120 :=
+    calc 7 ^ k * 120 ≤ (k + 1) ^ 2 * (g2Walk k (0, 0) ν * g2Dim ν) := h
+      _ ≤ (k + 1) ^ 2 * (g2Walk k (0, 0) ν * (120 * (k + 1) ^ 6)) :=
+        Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ hb)
+      _ = ((k + 1) ^ 8 * g2Walk k (0, 0) ν) * 120 := by ring
+  exact Nat.le_of_mul_le_mul_right this (by norm_num)
+
+/-- **Concatenation:** `g2Walk (a+b) j i ≥ g2Walk a j l · g2Walk b l i`. -/
+theorem g2Walk_concat (b : ℕ) (l i : ℕ × ℕ) :
+    ∀ a j, g2Walk a j l * g2Walk b l i ≤ g2Walk (a + b) j i := by
+  intro a
+  induction a with
+  | zero =>
+    intro j
+    simp only [g2Walk, Nat.zero_add]
+    split_ifs with h
+    · subst h; simp
+    · simp
+  | succ a ih =>
+    intro j
+    rw [show a + 1 + b = (a + b) + 1 by omega]
+    show nb7 (fun v => g2Walk a v l) j * g2Walk b l i ≤ nb7 (fun v => g2Walk (a + b) v i) j
+    rw [← nb7_mul_right]
+    exact nb7_mono fun v => ih v
+
+theorem g2Walk_one (j i : ℕ × ℕ) : g2Walk 1 j i = if i ∈ g2Nbrs j then 1 else 0 := by
+  show ((g2Nbrs j).map fun v => if v = i then 1 else 0).sum = _
+  convert lsum_indicator (g2Nbrs_nodup j) i
+
+/-- Last-step recursion. -/
+theorem g2Walk_succ_last : ∀ k j i, g2Walk (k + 1) j i = nb7 (fun v => g2Walk k j v) i := by
+  intro k
+  induction k with
+  | zero =>
+    intro j i
+    rw [g2Walk_one]
+    show _ = ((g2Nbrs i).map fun v => if j = v then 1 else 0).sum
+    have : (fun v => if j = v then (1 : ℕ) else 0) = fun v => if v = j then 1 else 0 := by
+      funext v; by_cases h : v = j
+      · simp [h]
+      · simp [h, Ne.symm h]
+    rw [this, lsum_indicator (g2Nbrs_nodup i) j]
+    by_cases h : i ∈ g2Nbrs j
+    · rw [if_pos h, if_pos (g2Nbrs_symm.1 h)]
+    · rw [if_neg h, if_neg (fun h' => h (g2Nbrs_symm.1 h'))]
+  | succ k ih =>
+    intro j i
+    show nb7 (fun v => g2Walk (k + 1) v i) j = nb7 (fun v => g2Walk (k + 1) j v) i
+    have h1 : (fun v => g2Walk (k + 1) v i) = fun v => nb7 (fun w => g2Walk k v w) i :=
+      funext fun v => ih v i
+    have h2 : (fun v => g2Walk (k + 1) j v) = fun w => nb7 (fun v => g2Walk k v w) j := rfl
+    rw [h1, h2]
+    exact nb7_comm (g2Walk k) i j
+
+/-- **Symmetry:** `g2Walk k j i = g2Walk k i j`. -/
+theorem g2Walk_symm : ∀ k j i, g2Walk k j i = g2Walk k i j := by
+  intro k
+  induction k with
+  | zero =>
+    intro j i
+    simp only [g2Walk]
+    by_cases h : j = i
+    · subst h; rfl
+    · rw [if_neg h, if_neg (fun h' => h h'.symm)]
+  | succ k ih =>
+    intro j i
+    rw [g2Walk_succ_last k i j]
+    show nb7 (fun v => g2Walk k v i) j = nb7 (fun v => g2Walk k i v) j
+    congr 1
+    funext v
+    exact ih v i
+
+theorem g2_mult_sq_le (k : ℕ) (ν : ℕ × ℕ) : g2Walk k (0, 0) ν ^ 2 ≤ g2Hom (2 * k) := by
+  have h := g2Walk_concat k ν (0, 0) k (0, 0)
+  rw [g2Walk_symm k ν (0, 0), ← two_mul] at h
+  rw [sq]
+  exact h
+
+/-- **Lower bound:** `49^k ≤ (k+1)^16 · dim Hom(𝟙, V₇^{⊗2k})`. -/
+theorem fortynine_pow_le (k : ℕ) : 49 ^ k ≤ (k + 1) ^ 16 * g2Hom (2 * k) := by
+  obtain ⟨ν, -, h⟩ := g2_exists_large k
+  calc 49 ^ k = (7 ^ k) ^ 2 := by rw [← pow_mul, mul_comm, pow_mul]; norm_num
+    _ ≤ ((k + 1) ^ 8 * g2Walk k (0, 0) ν) ^ 2 := Nat.pow_le_pow_left h 2
+    _ = (k + 1) ^ 16 * g2Walk k (0, 0) ν ^ 2 := by ring
+    _ ≤ (k + 1) ^ 16 * g2Hom (2 * k) := Nat.mul_le_mul_left _ (g2_mult_sq_le k ν)
+
+/-- **FPdim `V₇ = 7`, proved.** -/
+theorem g2_FPdim : FPdimData 2 7 (fun k => g2Hom (2 * k)) where
+  upper k := g2Walk_le (2 * k) (0, 0) (0, 0)
+  lower := ⟨1, 16, fun k => by
+    rw [pow_mul, one_mul]; norm_num; exact fortynine_pow_le k⟩
+
+/-- **Co-amenability on `(G₂)_q` ⇔ rank 7, with no hypothesis on the counts.** A fibre functor
+of rank `n ≥ 7` on the 7-dimensional generator is co-amenable iff `n = 7`. -/
+theorem g2_coamenable_iff {n : ℕ} (hn : 7 ≤ n) :
+    Coamenable 2 n (fun k => g2Hom (2 * k)) ↔ n = 7 := by
+  have hfit : InvariantsFit 2 n (fun k => g2Hom (2 * k)) := fun k =>
+    (g2_FPdim.upper k).trans (Nat.pow_le_pow_left hn _)
+  rw [coamenable_iff_eq_FPdim (by norm_num) g2_FPdim hfit]
 
 /-! ## Colour (B5) formalised: sl₃ invariant counts from the Pieri rule
 
