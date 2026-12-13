@@ -20,6 +20,7 @@ ARGV, sys.argv = sys.argv[1:], sys.argv[:1]   # the imported probe chain reads s
 import mtower_colour_fidelity as T  # noqa: E402
 import mpmath as mp  # noqa: E402
 from flint import arb  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 E = T.E
 WIT = json.loads((COMP / "mtower-colour-fidelity.witness.json").read_text())["data"]
@@ -130,7 +131,7 @@ def main():
         r = res[g]
         print(f"{g[:12]:>12s} " + " ".join(f"{r['g'][a][:12]:>12s}" for a in target)
               + f" {r['delta_np'][:12]:>12s} {r['tail']:>9s}")
-    json.dump({"K": K, "rows": res}, open(HERE / f"scan_K{K}.json", "w"), indent=1)
+    json.dump({"K": K, "rows": res}, open(HERE / f"scan_K{K}.json", "w"), indent=1, default=_mpf_strict_json_default)
     # roots by sign change + bisection
     pins = {}
     for A, t in target.items():

@@ -9,6 +9,7 @@ from q_parameter import Q_MP
 from meson_em_sinh_closed_form import _alpha_em_inv_derived
 import coulomb_energy as ce
 from codata_constants import M_E_MEV  # canonical CODATA m_e (was a truncated literal)
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 src = open(os.path.join(H, "diatomic_spectral_transform_probe.py")).read().split("out = {}")[0]
 src = src.replace("__file__", repr(os.path.abspath(__file__)))
 exec(src)
@@ -31,4 +32,4 @@ for k, v in R.items():
     hits[k] = h; print("T2", k, "R/U", mp.nstr(r/U, 4), "hit p:", h)
 x = U/ce.LAMBDA_BAR_PI_FM; kk = mp.log(x)/mp.log(q)
 print("T3 U/lambda_pi", mp.nstr(x, 6), "log_q", mp.nstr(kk, 6), "rel resid to q^round", mp.nstr(abs(x/q**int(mp.nint(kk))-1), 3))
-json.dump(dict(T1=res, T2=hits, U_fm=mp.nstr(U, 8), T3=mp.nstr(x, 8)), open(os.path.join(H, "..", "..", "docs/audits/diatomic/2026-12-12-absolute-half-output.json"), "w"), indent=1)
+json.dump(dict(T1=res, T2=hits, U_fm=mp.nstr(U, 8), T3=mp.nstr(x, 8)), open(os.path.join(H, "..", "..", "docs/audits/diatomic/2026-12-12-absolute-half-output.json"), "w"), indent=1, default=_mpf_strict_json_default)

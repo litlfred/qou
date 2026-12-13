@@ -7,6 +7,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "bond_word_cupcap"))
 import flint, bond_word_cupcap_probe as B
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "substrate")); import codata_constants as _cc  # canonical AME2020 accessor
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 flint.ctx.prec = 200
 q = B.q; two = q + 1/q; E0 = B.E0T
 def tbond(a, b, var):
@@ -47,4 +48,4 @@ print("per-order detail (over, strand-averaged L/ln[2]):")
 for order in ("ppn", "pnp", "npp", "pnn", "npn", "nnp"):
     rs = sum((ratio(order, a, b, "over") for a, b in itertools.product((0, 1), (7, 8))), flint.arb(0)) / 4
     print(" ", order, B.fmt(-rs.log()/two.log(), 10))
-(HERE / "k3_port_rule.out.json").write_text(json.dumps(out, indent=1) + "\n")
+(HERE / "k3_port_rule.out.json").write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default) + "\n")
