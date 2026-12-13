@@ -89,6 +89,30 @@ appears to be. This is a Reading.
   - `full_twist_three_central` proves that on three strands the full twist is
     the square of the half twist and commutes with both generators, using the
     braid relation only.
-- Still not done: centrality and the q^{2c(λ)} scalar on the mixed channels for
-  general n (checked exactly for n ≤ 4 only), and a check that Yekutieli's
-  surface-ordered correction reduces to this Casimir term.
+- Mixed channels, general n (added 2026-12-13, owner "work closable" and
+  "try to work on braided monoidal for many, it is clearer/cleaner"):
+  - `HeckeTemperleyLieb/MurphyProductScalar.lean`,
+    `seminormalRepOf_murphyProduct` (commutative ring, `q` a unit, poles
+    invertible) and `seminormalRep_murphyProduct` (field): the ordered Murphy
+    product `L₀L₁⋯L_n` acts on the seminormal representation of EVERY shape μ
+    as the scalar `q^{2c(μ)}`. It composes Ram's Theorem 4.1
+    (`seminormalRepOf_qJM`, already proved) with `sum_cellOf_range`. Axioms:
+    propext, Classical.choice, Quot.sound; lean-direct rc 0 after a lean-direct
+    build of the 31-module cone.
+  - `MathlibExt/BalancedFullTwist.lean`, the braided monoidal form: in any
+    balanced braided category, `fullTwist_comp_twistPow` proves
+    `Δ²_n ≫ θ_X^{⊗n} = θ_{X^{⊗n}}` for every n, and `fullTwist_comm` proves that
+    `Δ²_n` commutes with every endomorphism of `X^{⊗n}` that commutes with the
+    strandwise twist. When `θ_X` is a scalar, that is every endomorphism, and
+    on a summand V the full twist is `θ_V` times the inverse strandwise twist,
+    which in the Hecke setting is the `q^{2c(λ)}` above. Axioms: propext,
+    Classical.choice, Quot.sound (the main identity uses propext and
+    Quot.sound only).
+- Still not done:
+  - In `H_n(q)`, the identity "Murphy product = full twist Δ²" is proved at
+    three strands only (`jmH3_prod_eq_fullTwist`); for general n it is the
+    standard Jucys–Murphy identity, not yet formalised here.
+  - A Lean instance that realises the Hecke channels as a balanced category,
+    so that the two results above are formally the same statement.
+  - A check that Yekutieli's surface-ordered correction reduces to this
+    Casimir term.
