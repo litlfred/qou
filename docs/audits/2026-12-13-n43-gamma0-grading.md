@@ -134,3 +134,46 @@ a well. This completes PR 14181's F1–F2 (static and constant framing) with the
 well needs a time component that is not the time derivative of any phase, i.e. an independent field.
 The corpus defines none. N43 stays counted, and no corpus carrier for the vector half remains among
 C1, C3 and F3.
+
+## Try: the central U(1) (baryon-number) twist as the vector carrier
+
+Owner, 2026-12-13 22:06Z: "try". Read as: build the missing vector field.
+Preregistration (pushed before the run):
+`computations/probes/n43_central_u1_vector/PREREGISTRATION.md`; probe and witness
+beside it. Exact sympy over `Q(q^{1/2})`, no measured value.
+
+**Literature and corpus first.** `coulomb-charge.md` ("What a Coulomb pair term
+requires") already shows that a pair term needs the central `gl(1)` part of
+`gl(2)`: the strand number `N`, with baryon number `B = N/3`. An ω-type vector
+carrier is the same central generator coupled isoscalar. Serot–Walecka (ω couples
+to the baryon current) is used only for the sign.
+
+| claim | result |
+|---|---|
+| U1: `N` commutes with `U_q(sl2)` and `Γ`; on each `S_l` supertrace 0, trace ≠ 0 (vector channel, scalar part 0) | holds, `2l = 1, 2, 3` |
+| U2: C-odd (`ev: V*⊗V → 𝟙` is equivariant only with `N_{V*} = -N_V`) | holds |
+| U3: Hecke generator over the `sl2` R-matrix on `V_{1/2}⊗V_{1/2}` is the single scalar `q^{1/2}` (eigenvalues `q, -q^{-1}` against `q^{1/2}, -q^{-3/2}`) and equals the central twist `q^{N⊗N/2}` | holds |
+| U4: on two 3-strand blocks the twist is `q^{9/2}` in every sector `(a, b)`: isoscalar, `κ = 0` | holds |
+| U5: the twist on a braid word is `q^{w/2} = exp(t·w)`, `t = ½ ln q`, a writhe phase, covered by F3 (W2, `E = 0`) | holds |
+
+Harness note: the first run reported U3 as failing because the probe paired the
+R-matrix with the wrong coproduct (`Δ(E) = E⊗1 + K⊗E`). With the matching
+coproduct `Δ(E) = E⊗K + 1⊗E`, `Δ(F) = F⊗1 + K⁻¹⊗F` the R-matrix commutes with the
+action. The eigenvalues were the same in both runs.
+
+**Result.** The corpus has a vector carrier of the right shape: central `gl(1)`,
+C-odd, in the trace channel (`V·1`), and isoscalar, as the ω is. But the braid
+and Hecke data realise it in only one way. The gap between the Hecke
+normalisation and the `sl2` R-matrix is `q^{1/2}` per crossing, and that is the
+writhe phase F3 already excludes. A real vector half therefore needs a new field
+with its own coupling and radial profile. That is an added input, the same kind
+as `g'` for the Coulomb term in `coulomb-charge.md`. Scope (a): this is about the
+corpus as it stands. It does not say such a field cannot exist. N43 stays
+counted.
+
+**What would change this.** A corpus construction that gives `N` a spatially
+varying time component without the matching spatial gradient (a non-exact `A_0`)
+from something other than the braid word. Examples are a baryon-density source
+on the Podleś sphere or a second gauge `gl(1)` in the brane data. Neither is
+present in the blocks searched (`coulomb-charge`, `baryon-number-superselection`,
+`photon`).
