@@ -64,6 +64,77 @@ Counts: Calibration 1; Derived given N-choices 2 (m_tau, m_nu1); Open unconditio
 
 Not among the 26 but carried as Selected/Fit: m_K/m_pi, pair (3,4) selected against the measured value (51 ppb, 0.002 sigma; ex-N40, bean qou-mk34, S9, no live owner); proton constant 12 (a fit, mass thread).
 
+## 3b. Exact conditionality of each Conditional term (added 2026-12-13, answering the owner's "Exactly what is the conditionality for each?")
+
+Read from main (`ACCURACY.md` §2b, the intro tables, and the Lean tree under `folio/quantum-observable-universe/lean/QOU/`). **Instance check:** `grep -rn "^instance"` over every class below returns nothing, so the answer to "does an instance exist" is **no** for every row. Each class is a zero-instance `class ... : Prop` carrier; granting it is the whole conditionality. "Errors" are as printed in `ACCURACY.md` (comparison boundary only). Path prefix for Lean: `folio/quantum-observable-universe/lean/QOU/`.
+
+### 3b.1 The SM parameters
+
+| Term | Class / conjecture (file : name) | What it assumes, in one sentence | Named choices / conventions | Instance? | Error vs comparison |
+|---|---|---|---|---|---|
+| m_mu | `conj:muon-lepton-relation`; `MassTheory/MuonLeptonRelation.lean : MuonLeptonRelation` | The muon-to-electron ratio equals Vol(4_1)/hbar_q^2 with the (2,1)-hook counterterm taken as the equipartition value. | N5; proton pin (C: D, CODATA 2022 muon) | no | +2.11e-5 % (+9.70 sigma). **Label disagrees:** intro row 24 says "derived"; scorecard says Conditional |
+| m_mu, Type-B variant | `conj:type-b-higgs-pole-split`; `Nuclear/TypeBHiggsPoleSplit.lean : TypeBHiggsPoleSplitClass` | The Type-B Hecke boundary pole supplies the proton-muon pin counterterm. | N5; Type-B pin | no | -1.0e-7 % (-0.05 sigma), a discharge variant, not independent |
+| m_tau/m_e | none (Derived) | Quadratic Koide trace from dim tau(V) = 2. | N5, N46 | n/a | 61 ppm, measurement-limited. Row 24 says "2 derived", but the ratio is welded to the Conditional model muon |
+| m_u, m_d (m_d - m_u) | row 25/26: `thm:weinberg-dim5-rg-and-chiral-ckm-alpha`; no class named in `ACCURACY.md` §2b | The Kaplan-Manohar ellipse with an EM coupling E_EM that is not derived. | N40 is cited on row 26; N34 | **not stated as a conjecture** | scored only through Delta m_np (-1.33 %) |
+| m_s, m_b, m_d | row 26: `thm:weinberg-rg-and-strange-meson-channel`; `StandardModel/HeavyQuarkGeorgiJarlskogClebsch.lean : HeavyQuarkGeorgiJarlskogBridgeClass` | Pati-Salam 5-bar relations y_b = y_tau and the Georgi-Jarlskog Clebsch hold across the Sweedler thresholds. | N40 (m_K/m_pi pair, relabelled fit) | no | not scored as a row; **no named conjecture**, label "Conditional" rests on a theorem in the intro |
+| m_c, m_t | row 25: `HeavyQuarkGeorgiJarlskogBridgeClass`, `thm:weinberg-dim5-rg-and-chiral-ckm-alpha` | Quasi-infrared focusing from y_t(M_R) = g_U, plus the quadratic Clebsch step 9 y_tau^2 y_c = [3]^2 y_mu^2 y_t. | N12 (M_R threshold) | no | m_t -0.19 sigma (Pendleton-Ross). Not a §2b row |
+| CKM x4 | `conj:common-scale-skew-cayley-ckm-texture`; `StandardModel/ComplexSkewCayleyJarlskog.lean : ComplexSkewCayleyJarlskogClass` | The CKM matrix is a nearest-neighbour complex skew-Cayley rotation with one common scale. | N34; N40 cited | no | scored; V_ud via `WeakAxialAndCabibboCayleyClass` below |
+| m_nu1 | none (Derived) | Unknot carrier gives 0. | N5, N8 (merged into N5/N12 per census; check) | n/a | 0 at leading order |
+| m_nu2, m_nu3 | `conj:bring-a4-seesaw-pmns-weinberg-lock`; `StandardModel/BringA4SeesawPMNS.lean : BringA4SeesawPMNSClass` | A Type-I seesaw with M_R pinned to the B-L Weinberg threshold reproduces the splittings. | N8, N12 | no | +0.80 %, +1.92 sigma |
+| PMNS x4 | same class | The Bring-A4 flavour basis fixes the PMNS angles and phase. | N8 | no | scored via the same class |
+| alpha_EM | `conj:alpha-em-two-loop-bloch-schwinger`; `StandardModel/AlphaEmConditionalReduction.lean : FormCPinned` (ACCURACY names it under `Archimedean.AlphaEmFormCConditionalContent`, a module that does not exist) | The two-loop Bloch-Schwinger term closes the Bring-Schwinger fixed point for 1/alpha. | proton pin; none of N | no | Form C -2.4e-9 % (-0.16 sigma); Form B -2.38 sigma |
+| sin^2 theta_W (M_Z) | `conj:two-stage-weinberg-chiral-threshold-rg`; `StandardModel/TwoStageWeinbergThresholdRG.lean : TwoStageWeinbergThresholdRGClass` | Two chiral-threshold stages (M_R and Lambda_EWB) run 3/8 down to M_Z. | N12, N34, N42 | no | -3.36e-2 % (-1.94 sigma). 3/8 at the boundary is Derived |
+| alpha_s | `conj:sm-colour-stabilizer-action`; `StandardModel/ColourBridge.lean : ColourBridge`; `prop:exact-two-loop-qcd-upward-compression` | The stabiliser of the 3-strand colour submodule acts as SU(3) with N_c = 3, and the upward two-loop flow from Lambda^(3)(q0) is the physical one. | N34 | no | alpha_s(M_Z) 0.11795 midpoint; no sigma recorded in §2b |
+| theta_QCD | `conj:strong-cp-nearest-neighbor-su3-coupling`; `StandardModel/StrongCPNearestNeighborSU3.lean : StrongCPNearestNeighborSU3Class` | The skew-Cayley SU(3) rotations force theta-bar_tree = 0 and loop corrections stay below 1e-10. | N34 | no | tree 0 (< 1e-10 bound); loop term unproved |
+| v_weak | `conj:electroweak-vev-fixed-point`; `StandardModel/ElectroweakBringSchwingerBridge.lean : ElectroweakVevFixedPointClassP` | v_weak = N_v m_p is the Bring-Schwinger fixed point of the Higgs torus-link triplet. | N12, N15; CAL-2 | no | 29 ppb |
+| m_H | `thm:higgs-plancherel-and-spectral-quartic`; `StandardModel/HiggsPlancherelAndSpectralTrace.lean : HiggsPlancherelAndCriticalityClass` | The spin-1 Plancherel ratio gives 6 m_H^(0) = [3]_q v, and lambda(M_R) = h_A^2/24 at the chiral boundary. | N12 | no | -0.237 % (Plancherel), +0.43 sigma (1-loop midpoint). The prefactor is Open per the 12-05 report |
+| electroweak triplet (rows 2, 21) | `conj:electroweak-higgs-torus-link-triplet`; ref `ParticleInteractions.EWHiggsTorusLinkTriplet` (**does not resolve in grep of `lean/`**) | The weak and Higgs carriers are T(2,4), T(2,6), T(2,8). | N12, N15 | no | M_W -0.16 %, M_Z -0.14 % |
+| gauge truncation (row 1) | `conj:sm-gauge-truncation`; ref `StandardModel.StandardModelTruncation` (**does not resolve in grep of `lean/`**) | The gauge content is exactly U(1) x SU(2) x SU(3) from the genus-4 carriers. | N34 | no | n/a |
+
+### 3b.2 Conditional operator and nuclear rows that carry their own classes
+
+| Term (scorecard key) | Class / conjecture | What it assumes | Choices / conventions | Instance? | Error |
+|---|---|---|---|---|---|
+| m_n, Delta m_np, Q_beta (`m_n`, `delta_m_np`, `q_beta_free_neutron`) | `conj:decay-energy-scale`; `Nuclear/NucleonSplitScale.lean : NucleonSplitScale` (reading R2, owner 2026-12-07) | The nucleon mass split is the absolute decay-functional amplitude; ACCURACY also lists the unstated reading that the weak amplitude is the weight-trace functional on V^3. | D1 C3; D2 neutron offset; D5 n above p; D7 proton identity; N12, N32 | no | m_n -1.835e-3 %; Delta m_np -1.33 %; Q_beta -2.20 % |
+| m_n_em_insertion | adds `conj:em-insertion-adds-to-qbeta` (`EMInsertionNeutronMass`) | The raw all-pairs charge insertion adds to Q_beta. | D4 | no | Conditional comparison column |
+| Borromean quadrupole split (3 rows) | `conj:borromean-diquark-quadrupole-split`; `Nuclear/BorromeanDiquarkQuadrupoleSplit.lean : ...SplitClass` | A pre-fibre diquark polarisation with a q^{-1/2} quadrupole framing scale gives the n-p split. | D7 | no | alternative to the row above |
+| alpha_form_b/c, rydberg_form_b/c | same as alpha_EM | Form B is the one-loop truncation of Form C; the Rydberg rows reuse alpha. | proton pin | no | see alpha_EM |
+| g_a_zero, v_ud_cayley | `conj:weak-axial-cabibbo-cayley`; `StandardModel/WeakDecayKMSPassivityAndCouplings.lean : WeakAxialAndCabibboCayleyClass` | The axial coupling is reflection-depleted and V_ud is a Cayley weight at the base point. | N12 | no | in tau_n rows |
+| g_a_shared_g / mu_p_mu_n | `conj:shared-g-within-large-nc-band`, `conj:shared-spin-isospin-element`; `StandardModel/NucleonMagneticMoment.lean` | The axial and magnetic channels use one spin-isospin element within the large-N_c band. | shared G | no | see ACCURACY §3 |
+| tau_n_* (6 rows), ft_00, t_half_* | `conj:electroweak-vev-fixed-point` + `conj:weak-axial-cabibbo-cayley` + `conj:neutron-lifetime-weak-bridge` (outer rows add `conj:neutron-outer-radiative-dressing`; nuclear rows add `conj:fcc-gamow-teller-halflife-selection`) | The Fermi golden rule with the three conditional inputs above gives the lifetime. | inherits N12, N15 | no | scored in ACCURACY §3 |
+| binding rows (~20) | A1 `ThreeStrandPortCap`, A2 `LinearSpectralMeasure`, A3 `BondShareIsContactCount`, A4 `ShellTerm` (with `CrossingStrandBondRangeHypothesis`, `RadialSpinOrbitReductionHypothesis`), A11 Fermi spacing | The production binding reads the port cap, the linear spectral weight, and the contact-count bulk share. | N26, N28, N43, N44, N47 | no | binding median 0.556 %; 5.43 % production arm in 1c |
+| kashaev_hbar_readout | `conj:hbar-derivative-reading`; `Transcendental/MassTheory/HbarCarrier.lean : HbarDerivativeCarrier` | The hbar-derivative of the stripped log mass reads as Vol/hbar^2. | D8 | no | comparison column |
+| q_beta_nine_strand | `conj:nine-strand-saddle-factorises`, `-hopf-quantum`, `-electron-anchor` | The nine-strand saddle factorises and the electron anchors the release temperature. | N-weak carrier (T(2,4) vs T(3,5) disagree, §7 C6) | no | see ACCURACY §3 |
+| Coulomb rows (watson FCC, FCC Poisson, cell fibre steps, site sum, one-density) | `conj:watson-fcc-thomson-blob-coulomb`, `conj:fcc-discrete-poisson-coulomb`, `conj:coulomb-cell-fibre-steps`, `conj:site-packed-charge`, `conj:one-nuclear-density` | Nuclear charge sits on packed FCC sites one bond apart, uniformly. | N24 | no | 3He-3H 0.7578 vs 0.7638 MeV (-0.78 %) |
+| operator row 36 (`Z[ker G_SM]`) | `PhysicsSmCompletenessAgainstQouQuestion` (`StandardModel/StandardModelCompletenessAndObstructions.lean`) | Physics SM completeness against the QOU question is open dichotomy. | none | no | n/a |
+
+### 3b.3 Grouping: how many distinct hypotheses stand behind the 23
+
+Counting classes, not rows, the SM parameters rest on **ten** zero-instance classes. This is the consolidation target.
+
+| Group | Class | Rows it carries |
+|---|---|---|
+| G-flavour | `HeavyQuarkGeorgiJarlskogBridgeClass` + `ComplexSkewCayleyJarlskogClass` + `BringA4SeesawPMNSClass` | m_c, m_t, m_b, m_s, m_d, CKM x4, m_nu2,3, PMNS x4 |
+| G-running | `TwoStageWeinbergThresholdRGClass` (shares M_R with the seesaw class) | sin^2 theta_W, m_nu, m_t focusing, m_H starting point |
+| G-Higgs | `HiggsPlancherelAndCriticalityClass`, `ElectroweakVevFixedPointClassP`, `EWHiggsTorusLinkTriplet` | v_weak, m_H, M_W, M_Z |
+| G-strong | `ColourBridge`, `StrongCPNearestNeighborSU3Class` | alpha_s, theta_QCD |
+| G-EM | `FormCPinned` | alpha_EM (and Rydberg) |
+| G-muon | `MuonLeptonRelation` (+ Type-B variant) | m_mu |
+| G-nucleon | `NucleonSplitScale`, `WeakAxialAndCabibboCayleyClass` | m_n, Delta m_np, Q_beta, g_A, V_ud, tau_n |
+
+M_R^(k=14) is the common input of G-flavour, G-running and G-Higgs, so deriving it once (selected from structure, not from the measured value) would discharge the shared threshold in three groups at the same time.
+
+### 3b.4 Rows where the prose label disagrees
+
+1. **m_mu:** intro row 24 and the 29-row text say "derived"; scorecard and Lean say Conditional. (C3)
+2. **m_u, m_d, m_s, m_b, m_c:** intro labels them Conditional but `ACCURACY.md` §2b names no conjecture for them; "Not yet stated as a conjecture" is the honest label. (C4)
+3. **alpha_EM:** `ACCURACY.md` §2b names module `Archimedean.AlphaEmFormCConditionalContent`; the class `FormCPinned` is defined in `StandardModel/AlphaEmConditionalReduction.lean`.
+4. **electroweak triplet and gauge truncation:** the `.ts` refs `ParticleInteractions.EWHiggsTorusLinkTriplet` and `StandardModel.StandardModelTruncation` are not found by a `grep` of `lean/`. Not verified further; a QA owner should check that the `lean.ref` resolves.
+5. **m_tau/m_e:** labelled Derived but welded to the Conditional model muon in `ACCURACY.md` §2c.
+6. **m_nu1:** Derived = 0 relies on N8, which the census merged into other choices.
+
+Limits: I did not build Lean; instance absence is a grep result. Error figures are copied from `ACCURACY.md` and the intro tables, not recomputed.
+
 ## 4. The 36 operator rows
 
 Rows 1-27 are the flat massive-neutrino SM Lagrangian (27 terms: 25 minimal + 2 nu_R/seesaw); rows 28-35 are the beyond-SM active classes of the full tower; row 36 is the formal open dichotomy. "Lean" and "Compute" are from the 2026-12-12 SM-36 inventories (`sm36-audit/`), checked only for recency against `main`: the one commit touching `StandardModelCompletenessAndObstructions.lean` since 2026-12-12 is `558bf07e9` (a float64-padding commit by its message); I did not diff it, so treat the inventory as current to 2026-12-12.
