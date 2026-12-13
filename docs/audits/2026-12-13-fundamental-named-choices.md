@@ -192,3 +192,57 @@ section numbers not checked against the text). Temperley–Lieb at generic `q` h
 many simples, the uniqueness fails (Bichon's ranks `n ≥ 2` are all positive characters), and
 the principle is the extra premise that singles out the FPdim one. So N46 reads: "the infinite
 TL category behaves like a fusion category in this one respect".
+
+## Particle up to conjugacy (owner 13:09Z: "maybe define photon up to these conjugations? what is impact downstream")
+
+Proposal: a particle is a braid word up to conjugacy in `B_n` (its Markov class without
+stabilisation), not a fixed word. Lean: `QOU/StandardModel/ParticleUpToConjugacy.lean` (generic
+ring, sorry-free) and two theorems added to `QOU/StandardModel/HeckeH3Model.lean`.
+
+### Unaffected (class functions)
+
+- Anything read through a trace: `trace_conj` (any `τ` with `τ(xy) = τ(yx)` is constant on
+  conjugacy classes). Masses via `tr_M` on a fixed `H_n`, characters `χ_λ`, link invariants of
+  the closure.
+- Writhe and every homomorphism to an abelian group (`hom_eq_of_isConj`, existing). So charge
+  conjugation (inversion / mirror) stays a non-trivial involution on classes of nonzero writhe:
+  the electron is not conjugate to its mirror (`electron_not_isConj_mirror`, existing). For the
+  photon the class is self-conjugate (`vertex_isConj_inv`, existing): photon = antiphoton,
+  which is the right statement.
+
+### Affected (reads the open word, a frame)
+
+- **The photon's support `F₁ = span{1, σ₀, σ₁, V}`.** Not conjugation-stable:
+  `conj_vertex_not_mem_F1` (`σ₁Vσ₁⁻¹ = (1+h²)T₁₀ − hT₀₁₀ ∉ F₁`, over any nontrivial ring). The
+  four-term photon is attached to a representative; under conjugation the whole element
+  `γ ↦ gγg⁻¹` moves with its support (`PhotonSupportFromVertex` is covariant). So "photon up to
+  conjugacy" means the orbit `{gγg⁻¹}`, and the weights `φ` are frame data.
+- **Composites.** `conj_relation`: conjugating all factors by one unit keeps every product
+  identity. `independent_conjugation_breaks_cube`: conjugating one of three vertex factors
+  alone changes `V³`, so the Borromean factorisation `V³ = γ₊γ₋` and two-photon exchange hold
+  only in one frame. A nucleus or hadron built from particle words is therefore defined up to
+  SIMULTANEOUS conjugation, not factor by factor.
+- **Chirality sandwich `Π_L X Π_R`, Yukawa / D words, gauge brackets, vertex placement
+  (chain placement N59, tower placement).** All are products of several words placed on given
+  strands. They are well defined on the class of the whole product under simultaneous
+  conjugation; they are not functions of each factor's class. Where a single factor is replaced
+  by another representative (e.g. `σ₀σ₁⁻¹` by `σ₁⁻¹σ₀`) inside a fixed product, the product can
+  change class. Not re-checked file by file here.
+
+### Stabilisation (particle = link) is too coarse
+
+With Markov stabilisation the photon `σ₀σ₁⁻¹ ∈ B₃` destabilises to `σ₀ ∈ B₂` and then to the
+empty braid on one strand: its closure is the unknot, the same as a single strand (the up-quark
+reading). The electron becomes the Hopf link and the positive meson `σ₀²` the same Hopf link
+(`electron_isConj_stabilised_meson`, existing). So "particle = link" identifies the photon with
+a bare strand and the electron with the meson. Conjugacy without stabilisation keeps them apart
+(different `n`, and for the electron/meson different strand counts). Also `tr_M` on `H_n`
+changes under stabilisation by the Markov normalisation, so masses are not link invariants
+without a writhe correction. (Markov moves: Kassel–Turaev §2.5; not formalised here.)
+
+### Recommendation for the owner card
+
+Define a particle as a conjugacy class in `B_n` (fixed `n`, no stabilisation); define a
+composite as a word up to simultaneous conjugation; keep the four-term photon `γ` as the
+element at the representative `V = σ₀σ₁⁻¹`, transported by conjugation. Nothing numeric moves
+(all scored quantities are traces). Paper edits wait for the card.
