@@ -256,3 +256,18 @@ Question (coordinator): does `def:higgs-bidoublet-vacuum` (PR 14105: X_H = A ⊗
 - **T3, Yukawas: partial positive.** Among the six odd-degree scalars on Λ^odd(colour ⊕ weak*), only the weak strand (1,2,+1/2) has D = 4 Yukawas with all of u, d, e, ν (Q u^c S, Q d^c S†, L e^c S†, L ν^c S). The colour strand couples Q Q, Q L, u^c d^c, u^c e^c, d^c ν^c (baryon-number violating); the others couple to at most two pairs.
 
 Verdict: the bidoublet definition does not force one doublet. The minimal extra condition found is: "a single scalar on Λ^odd whose Yukawas give every charged fermion and the neutrino a Dirac mass". That selects the weak strand uniquely (T3) and, being a minimality clause, sets the count to one. It is a premise, not a theorem; it should go on the register beside PowerCountingCut.
+
+## 12. Relaxing P3: two doublets at D = 4 (QOU variant, row 28)
+
+Run: `NH=2 python3 decorated_enumeration.py …` (second doublet with the same labels as H), results `decorated_enumeration_2hdm_results.json`. The 27 rows are unchanged (0 misses). **13 new classes** appear, against 2 corpus rows (28 kinetic + mass of H₂; 29 portal):
+
+| class | count | corpus row |
+|---|---|---|
+| H₂†D²H₂, H₂†H₂ | 1, 1 | 28 |
+| H†H H₂†H₂ (two contractions), H H H₂† H₂† (+h.c.) | 2, 1 | 29 (portal) |
+| (H₂†H₂)² | 1 | none |
+| H†H₂ (mass mixing), H†D²H₂ (kinetic mixing) | 1, 1 | none |
+| H H H† H₂†, H H₂ H₂† H₂† (odd in H₂) | 1, 1 | none |
+| H₂ Yukawas: Q u^c H₂, Q d^c H₂†, L e^c H₂†, L ν^c H₂ | 4 | none (flavour-changing neutral currents if present) |
+
+A symmetry H₂ → −H₂ would remove the last seven and keep six: rows 28 and 29 plus the H₂ self-quartic, which no row lists. Whether the corpus's Type-B reflection acts this way is not checked here.
