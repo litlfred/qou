@@ -81,3 +81,14 @@ P1 found that if the generation strand is in V, the split-preserving stabiliser 
 3. Its value at q₀, reported and not selected. The comparison column, PDG sin²θ₁₃ ≈ 0.022, is filled in after the verdict and plays no part in it.
 
 **Outcome rules.** If question 1 fails, the lift dependence stays and N57 stays. If the readout is single-valued and $q$-dependent, report a candidate that stays Conditional on the GT-chain premise; it needs a Lean statement before any further status.
+
+## P5 — does the symmetry left after the premises single out the charged-lepton Z₃? (added 2026-12-13 17:55Z, before any run)
+
+Setting as in P4: strands 1,2,3 are colour, 4 is weak, and G_ν = ⟨(12)⟩. The symmetry that survives these choices is the centraliser of (12) inside the colour S₃, which is {e, (12)}. A data-free choice of G_e must be invariant under it. The frame coaction offers no further constraint here: its antipode sends g to g⁻¹ and so fixes subgroups, not generators.
+
+**Questions, fixed in advance.**
+1. Among the Z₃ subgroups of S₄, which are invariant under conjugation by (12)? Is exactly one of them a subgroup that mixes colour and weak strands?
+2. If exactly one, do its two Hecke generator lifts, $T_w(g)$ and $T_w(g^{-1})$, give the same reactor entry at q₀?
+3. Report both values. The PDG comparison is filled in only after the verdict.
+
+**Outcome rules.** If question 1 yields a unique mixing subgroup, the subgroup choice in N57 is derived from the premises. If question 2 then fails, what remains is the orientation of the generator, which is recorded as a named premise. If question 1 fails, N57 stays as it is.
