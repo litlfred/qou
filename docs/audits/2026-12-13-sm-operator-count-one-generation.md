@@ -1,0 +1,50 @@
+# One-generation Standard Model operator count without derivatives (2026-12-13)
+
+Refs #13834, PR #14083. Thread: Count SM operators by Hilbert series.
+
+## Literature first
+Henning, Lu, Melia, Murayama, arXiv:1512.03433 (Hilbert series, one generation: d=2: 1,
+d=4: 7, d=5: 2, d=6: 84 including derivative operators). Grzadkowski, Iskrzynski, Misiak,
+Rosiek, arXiv:1008.4884 (Warsaw basis, class by class). The method and the numbers are known
+external results; this is a reproduction on QOU's own Lean weight-list machinery, as a check
+of that machinery before it is pointed at the 36-row catalogue.
+
+## Expected values (written from the Warsaw basis before the dimension-6 run)
+One generation, operator and conjugate counted separately, no derivatives:
+X³ 4, φ⁶ 1, ψ²φ³ 3+3 = 6, X²φ² 8, ψ²Xφ 8+8 = 16, ψ⁴ 5+7+8+(5+5)+(4+4) = 38
+(the last two brackets: (L̄R)(R̄L)/(L̄R)(L̄R) and B-violating, with conjugates).
+Total 73; without field strengths 45. Adding the derivative classes φ⁴D² (2) and ψ²φ²D (9)
+gives Henning's 84.
+
+## Result
+Script `computations/standard_model/sm_operator_count_eval.lean` (Lean evaluation, exact
+integers): weights (2j_l, 2j_r, 2t₃, 6Y, SU(3) exponents), fermions by exterior powers,
+bosons by symmetric powers, Weyl functional of SU(3)×SU(2)_W×SU(2)_l×SU(2)_r×U(1) (48 signed
+multiplicities; general form `Alternant.ct_weyl_eq_signed_sum`).
+
+| Dimension / class | computed | literature |
+|---|---|---|
+| d=2 (H†H) | 1 | 1 |
+| d=4 (Yukawas + conjugates, quartic) | 7 | 7 |
+| d=5 | 2 | 2 (Weinberg + conjugate) |
+| d=6 ψ⁴ | 38 | 38 |
+| d=6 ψ²φ³ | 6 | 6 |
+| d=6 φ⁶ | 1 | 1 |
+| d=6 ψ²Xφ | 16 | 16 |
+| d=6 X²φ² | 8 | 8 |
+| d=6 X³ | 4 | 4 |
+| d=6 Xφ⁴ | 0 | 0 |
+
+All agree. d=6 without derivatives: 73 (45 without field strengths).
+
+## Status of each number
+- Kernel-checked in Lean (`QOU/MathlibExt/FermionWeights.lean`): the {L, L̄, H, H̄} sector at
+  d=5 (= 2) and the Weinberg invariant (= 1).
+- Evaluated, not kernel-checked: the full table. `decide +kernel` on the full lists runs out of
+  memory (ψ²φ² alone has 17,700 weights; ψ⁴ about 487,000). `native_decide` is not used.
+- The general theorem behind the functional is proved (`WeylAlternant.lean`).
+
+## What this does not do
+Derivative operators (needs conformal characters and the equations-of-motion quotient), more
+than one generation, and the comparison with the 36-row catalogue. Completeness of the catalogue
+stays a hypothesis (`CatalogueIsInvariantBasis`); nothing here is Derived.
