@@ -471,3 +471,18 @@ Preregistered; all three predictions held.
 - **What would move N43:** C1 (the chiral vertex as a vector exchange) or a
   radial writhe density, either of which supplies a trace part. C1 moves from
   backup to the next attack.
+
+### C1 — chiral vertex as vector exchange (PR 14212, commit 5a141f6bc): negative
+
+Preregistered at 76927e8a5. On the spin-½ multiplicity space of V⊗V⊗V (the
+(2,1) Hecke block, the same shape as the spinor object):
+
+- The trace (vector) part of σ₀σ₁⁻¹ is −(1 + h²)/2, which is nonzero but
+  mirror-even and bar-even, so C-even.
+- The C-odd piece, ∓h[3]/(2[2]), lies entirely in the Γ (scalar) channel and
+  vanishes at q = 1.
+- So the chiral vertex pairs channel and parity the opposite way from a C-odd
+  ω-type vector exchange. A radial profile would be needed in any case,
+  because the braid algebra has no position variable.
+- Remaining route for N43: a radial writhe density (F3 of PR 14181), now
+  being attempted.
