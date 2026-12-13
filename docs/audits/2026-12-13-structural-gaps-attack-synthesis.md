@@ -587,3 +587,11 @@ generator with its inverse (Lean). M is an involution with 32 fixed triples
 and commutes with α, so on triples the mirror is the complex-conjugate
 (anticonformal) dessin up to inner conjugation. The H¹ walk class is still not
 equivariant; linking the orientation bit needs a new equivariant class map.
+
+Second addendum (PR 14207, commit 7a2b562f5; post hoc). The dart-walk H¹
+class is not a braid invariant: one Hurwitz move changes the class set on
+628 of 720 triples; Δ, Φ and conjugation also break it, since the walk is
+based at the identity dart. Only α acts exactly (720/720). The mirror question
+is therefore ill-posed for this class. Carrying Bring's orientation bit would
+need a braid-invariant class, for example one on the Hurwitz cover itself, a
+new construction that waits on the owner (asked in the torsor thread).
