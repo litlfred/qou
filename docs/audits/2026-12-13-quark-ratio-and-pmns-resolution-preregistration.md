@@ -176,3 +176,11 @@ K is complex conjugation. The real angle θ is not fixed by the residual symmetr
 3. sin²θ₁₂ at each grid point, i.e. the q₀-deformed sum rule, with the q → 1 control reproducing the classical TM₁/TM₂ rule.
 
 **What would count.** Items 1–2 are structural checks of the twist. Item 3 is the only data-free prediction: a correlation between θ₁₂ and θ₁₃, not a value of θ₁₃. θ₁₃ itself stays a named angle (N57 becomes "one real angle; δ and θ₂₃ derived"). Comparison with PDG (sin²θ₁₂ ≈ 0.307, sin²θ₁₃ ≈ 0.022, δ) is made only after the run, and no arm is preferred by it.
+
+## P10b — CP twist consistent with G_e (preregistered after P10 ran, before P10b ran)
+
+**Why a second test.** P10's twist X = t₃ (or t₁) does not satisfy the generalised-CP consistency condition X ρ(g)* X⁻¹ ∈ G_e for the charged-lepton generator (Feruglio–Hagedorn–Ziegler, JHEP 07 (2013) 027, arXiv:1211.5560; Holthausen–Lindner–Schmidt, JHEP 04 (2013) 122, arXiv:1211.6953). Here the G_e lifts are real matrices, so the consistent choice is X = 1: the CP is plain complex conjugation K. K maps the ω-eigenvector of M to the ω̄-eigenvector, i.e. it swaps the μ and τ rows. Same literature caveat: none of these papers is in `library/`.
+
+**Setup.** G_ν = Z₂ × CP with the plain generator t₁ (arm A′) or t₃ (arm B′) and CP = K. CP-invariant ν columns are real, so the freedom is a real rotation cos θ·e + sin θ·e′ inside the plain generator's +1 eigenspace; the third column is its −1 vector. Same G_e lifts, same grid and same reported quantities as P10, at q₀ and q → 1.
+
+**Predictions (from the literature, to be checked):** ||U_μi|² − |U_τi|²| at the arithmetic floor; |sin δ| = 1; at q → 1 the classical TM sum rule. The q₀ sum rule is the data-free output. PDG comparison only after the run.
