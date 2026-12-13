@@ -37,6 +37,8 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Abel
+import Mathlib.Tactic.NoncommRing
+import Mathlib.Algebra.Group.Units.Basic
 
 namespace QOU.MassTheory.SpinOrbitLorentzChannel
 
@@ -67,6 +69,53 @@ theorem reebLift_sq_of_comm (hΓ : Γ * Γ = 1) (hD : D * Γ = -(Γ * D)) (hM : 
     (hDM : D * M = M * D) (a : R) :
     (a • D + M * Γ) * (a • D + M * Γ) = (a * a) • (D * D) + M * M := by
   rw [reebLift_sq hΓ hD hM a, hDM, sub_self, zero_mul, smul_zero, add_zero]
+
+/-! ### Framing phase as a candidate vector channel (preregistered
+`computations/probes/n43_framing_phase/PREREGISTRATION.md`)
+
+The framing/writhe phase is a unit `u` that commutes with `Γ` and with the well `M`. Acting as a
+(possibly position-dependent) gauge factor, it conjugates the operator, and the Reeb cross term
+becomes the conjugate of the old one (`framingGauge_cross`). So the spin-orbit spectrum is unchanged
+(`framingGauge_sq`). A constant central rate `V` leaves the cross term untouched
+(`centralShift_sq`). Neither form supplies a vector channel. -/
+
+/-- A unit commuting with `Γ` and `M` conjugates the square: `(u X u⁻¹)² = u X² u⁻¹`. -/
+theorem framingGauge_sq (u : Eˣ) (X : E) :
+    ((u : E) * X * (u⁻¹ : Eˣ)) * ((u : E) * X * (u⁻¹ : Eˣ)) = (u : E) * (X * X) * (u⁻¹ : Eˣ) := by
+  simp only [mul_assoc, Units.inv_mul_cancel_left]
+
+/-- The gauge-transformed Reeb cross term is the conjugate of the original one. -/
+theorem framingGauge_cross (u : Eˣ) (huM : (u : E) * M = M * u) (huΓ : (u : E) * Γ = Γ * u) :
+    (((u : E) * D * (u⁻¹ : Eˣ)) * M - M * ((u : E) * D * (u⁻¹ : Eˣ))) * Γ =
+      (u : E) * ((D * M - M * D) * Γ) * (u⁻¹ : Eˣ) := by
+  have hMu : M * ((u⁻¹ : Eˣ) : E) = ((u⁻¹ : Eˣ) : E) * M := by
+    calc M * ((u⁻¹ : Eˣ) : E) = ((u⁻¹ : Eˣ) : E) * ((u : E) * M) * ((u⁻¹ : Eˣ) : E) := by
+          simp
+      _ = ((u⁻¹ : Eˣ) : E) * M := by rw [huM]; simp [mul_assoc]
+  have hΓu : Γ * ((u⁻¹ : Eˣ) : E) = ((u⁻¹ : Eˣ) : E) * Γ := by
+    calc Γ * ((u⁻¹ : Eˣ) : E) = ((u⁻¹ : Eˣ) : E) * ((u : E) * Γ) * ((u⁻¹ : Eˣ) : E) := by
+          simp
+      _ = ((u⁻¹ : Eˣ) : E) * Γ := by rw [huΓ]; simp [mul_assoc]
+  calc (((u : E) * D * (u⁻¹ : Eˣ)) * M - M * ((u : E) * D * (u⁻¹ : Eˣ))) * Γ
+      = (u : E) * D * (((u⁻¹ : Eˣ) : E) * M) * Γ - (M * u) * D * ((u⁻¹ : Eˣ) : E) * Γ := by
+        simp only [sub_mul, mul_assoc]
+    _ = (u : E) * ((D * M - M * D) * Γ) * (u⁻¹ : Eˣ) := by
+        rw [← hMu, ← huM]
+        simp only [mul_sub, sub_mul, mul_assoc, hΓu]
+
+/-- A central constant shift `V` leaves the Reeb cross term unchanged:
+`(X + V)² = X² + 2VX + V²` with `X = a D + M Γ`, so the only `[D, ·]` term is still `a [D, M] Γ`. -/
+theorem centralShift_sq (hΓ : Γ * Γ = 1) (hD : D * Γ = -(Γ * D)) (hM : M * Γ = Γ * M) (a : R)
+    (V : E) (hV : ∀ Y : E, V * Y = Y * V) :
+    (a • D + M * Γ + V) * (a • D + M * Γ + V) =
+      (a * a) • (D * D) + a • ((D * M - M * D) * Γ) + M * M
+        + (2 : E) * (V * (a • D + M * Γ)) + V * V := by
+  have hX := reebLift_sq hΓ hD hM a
+  have hc := hV (a • D + M * Γ)
+  rw [← hX]
+  generalize a • D + M * Γ = X at hc ⊢
+  rw [add_mul, mul_add, mul_add, ← hc, two_mul]
+  abel
 
 end ReebLift
 
