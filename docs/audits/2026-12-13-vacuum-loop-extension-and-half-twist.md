@@ -164,3 +164,13 @@ Prior art (all in `folio/references`, except Christensen–Crane):
 | Johnstone 2002 (*Elephant*, C2.1) | coverages and the sheaf condition |
 
 The Christensen–Crane arXiv id was checked against arxiv.org. Its journal reference is recalled, not checked, and it has no `folio/references` entry yet.
+
+## 7. Is "the vacuum ring is a sheaf" an extra axiom? (owner question 2026-12-13 18:48Z)
+
+**Finding: it is not derivable from skein locality; locality gives the other direction.**
+
+- Skein and picture locality is a colimit statement: the skein module or category of a union is a relative tensor product (coequalizer) of the pieces. References: Morrison–Walker blob complex \cite{morrison-walker2011-blob}; excision for factorization homology \cite{ben-zvi-brochier-jordan2018-integrating}. That is a cosheaf of modules or categories, covariant in the prefix. It says nothing about `End(1)` as a ring, and gives no restriction maps.
+- In the covariant direction, unital ring maps `End(1_a) → End(1_b)` cannot merge components: a ring map from `A₁ × A₂` to a domain kills one factor (`ComponentChirality.ringHom_prod_kills_factor`, sorry-free). So "components that are disconnected now and connect later" cannot be modelled by the inclusions alone.
+- It needs restriction maps `End(1_b) → End(1_a)` for `a ≤ b` (a presheaf), which the corpus does not supply yet. Given those, the gluing rule for chirality is a theorem (`mixed_chirality_obstruction`), and the full sheaf property of the ring implies the sheaf property of the roots (`roots_isJoinSheaf`).
+- Minimal new statement, if the owner wants one: (R) a presheaf of commutative rings on the prefix site with restriction maps preserving `δ`; (G) roots glue: roots on `a` and `b` that agree on `a ∧ b` come from a unique root on `a ∨ b`. (G) is weaker than the ring being a sheaf. No axiom is added here; it is the owner's call.
+- Caveat: the Freedman–Nayak–Walker–Wang paper (0806.1926) is not in `library/` under that id; not checked.
