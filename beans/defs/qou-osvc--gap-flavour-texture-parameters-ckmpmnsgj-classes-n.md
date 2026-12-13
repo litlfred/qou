@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-13T12:35:57Z
-updated_at: 2026-12-13T17:24:47Z
+updated_at: 2026-12-13T18:21:58Z
 parent: qou-4iop
 ---
 
@@ -45,3 +45,9 @@ Conjectures remain open, so this bean stays in-progress.
 - Corpus CP image = bar involution; q-hyperbolic lift is bar-invariant (t(1/q) = t(q)), so P10b's twist X = 1 is derived from it. The antilinear part (complex conjugation on mixing coefficients at real q0) is an identification.
 - Lean: hecke_inverse, qHyperbolic_bar_invariant (sorry-free, T2).
 - Remaining named: plain generator t3, charged-lepton lift kind, angle θ13.
+
+
+## 2026-12-13 P12 (commit 86f1ff584)
+- σ₃ is the only generator that moves the weak strand (Lean, by decide).
+- The P5 equivariance premise with G_ν=⟨(34)⟩ forces G_e to fix strand 1 or 2, and that gives θ₁₃=0. With A′, this makes the premise incompatible with θ₁₃≠0, so the premise is dropped.
+- Still open: the strand-3/4 lift choice (named), the size of θ₁₃ (untested, no mechanism), and the antilinear part of CP (identification). The bean stays in-progress.
