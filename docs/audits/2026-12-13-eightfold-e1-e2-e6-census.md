@@ -47,3 +47,27 @@ E6 braid-side test. A *generation* is a set of left-handed (LH) Weyl fields; its
 E1 restatement. In the type-A Hecke family at generic real `q > 1`:
 
 - P-E1b: `dim_q Λ²V = [N][N-1]/[2]` equals `dim_q V* = [N]` iff `N = 3`; equivalently `Λ²V ≅ V*` (diquark = antiquark) holds only at `N = 3`. Prediction: true for all integer `N >= 2` checked symbolically, so E1 is equivalent to deriving "the antisymmetric two-quark channel is the antiquark" on the braid side. This restates E1; it does not close it.
+
+## Round 2 results (exact, run 2026-12-13 after the preregistration commit)
+
+Probe `computations/probes/eightfold_e1_e2_e6/e6_twist_mirror_e1_diquark_probe.py`, output beside it. All five predictions held.
+
+| prediction | result |
+|---|---|
+| P-E6c | 15 no-mixed-sign twist patterns per handedness; their `Q = T/3` multiset equals the LH charge multiset of one SM generation exactly |
+| P-E6d | both multisets are invariant under `Q -> -Q`; the mirror generation's LH charges equal the generation's |
+| P-E6e | one neutral pattern per handedness; generation + mirror needs 2, generation + vector-like `5 + 5bar` needs 3 |
+| P-E6f | `<lambda, lambda + 2 rho>` equal on dual pairs: 3/3bar 8/3, 6/6bar 20/3, adjoint 6 |
+| P-E1b | among `N = 2..12`, `[N][N-1]/[2] = [N]` only at `N = 3`, symbolically and at `q = 11/10` |
+
+### What E6 now is (scope stated per the refuted/open discipline)
+
+- **Charge cannot do it.** Electric charge, read as strand twist, is blind to the difference between a generation and its mirror (P-E6d), and so is the module twist (P-E6f). This is a structural fact about the SM charge content, not about the braid model: QED is vector-like, so the LH charge multiset is symmetric.
+- **Counting excludes sharing a level, scope (b) with a named invariant.** Under the twist reading with the no-mixed-sign rule, a crossing level holds exactly 15 LH states with exactly one neutral pattern (P-E6c, P-E6e). So no level can hold a generation together with its mirror, or a generation together with a vector-like `5 + 5bar`. The invariant is the count of neutral patterns, 1. This is conditional on the twist reading and the no-mixed-sign rule, both premises of `TwistChargeAnomalyReduction.lean` and of Bilson-Thompson et al., not derived.
+- **What counting does not exclude, scope (a).** A whole mirror generation, or vector-like matter, on a level of its own, above the three generation levels. Whether a level carries generation or mirror labels is fixed only by the `T3` strand weight, which the two-marker ruling imports as a module datum. So E6 reduces to one premise: the `T3` assignment is the same on every crossing level, and no level beyond the third hosts fermions. Neither is derived. E6 stays open, now narrowed to that premise.
+
+### What E1 now is
+
+`Λ²V ≅ V*` (the antisymmetric two-quark channel is the antiquark) forces `N = 3`: an isomorphism equates quantum dimensions, `[N][N-1]/[2] = [N]` gives `[N-1] = [2]`, and `[n]_q` is strictly increasing in `n` for `q > 1` (`[n+1] = q[n] + q^(-n) > [n]`). Conversely at `N = 3` the isomorphism holds up to the determinant twist (`Λ^(N-1)V ≅ V* ⊗ det` in Rep `U_q(gl_N)`; Kazhdan-Wenzl, not held in `library/`, cited by name only). This replaces "why N = 3" with "why is the diquark channel the antiquark", which the braid side might reach through the crossing-reversal antiparticle and the `-q^{-1}` Fermi channel of the bond word (`BondWordFermiChannel`). It is a restatement, not a derivation; the minimal-`N` reading ("smallest `N` whose fundamental is not self-dual", with PR 12550's self-duality forcing `N = 2` for the weak doublet) would be a selection rule and is not adopted. No Lean was written for this round; the one inequality used is elementary and the probe checks it exactly.
+
+Next steps (judgement): (1) test on the braid side whether the 2-strand `-q^{-1}` channel of a quark strand matches the mirrored single strand under the corpus trace (a falsifiable `Λ²V ≅ V*` check), preregistered first; (2) formalise P-E1b in Lean over an ordered field; (3) E8 and E9 from the census, not started.
