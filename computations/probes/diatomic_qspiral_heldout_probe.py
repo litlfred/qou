@@ -9,7 +9,7 @@ per = dict(H=1, Li=2, Na=3, Cl=3, Br=4, I=5)
 S = {"HBr": ("hydrogen-bromide","H","Br"), "HI": ("hydrogen-iodide","H","I"), "ICl": ("iodine-monochloride","I","Cl"),
      "Li2": ("lithium-dimer","Li","Li"), "Na2": ("disodium","Na","Na")}
 for m, (k, A, B) in S.items():
-    c = json.load(open(f"library/nist-webbook-{k}/constants.json"))["X_state"]
+    c = json.load(open(f"computations/data/nist-webbook-{k}/constants.json"))["X_state"]
     p = mp.mpf(per[A]+per[B])/2; pred = a0*base*(1+(p-1)/r); obs = mp.mpf(c["r_e"])
     e = (pred-obs)/obs*100
     print(m, "pred", mp.nstr(pred, 5), "obs", c["r_e"], "err_pct", mp.nstr(e, 4), "pass15", abs(e) <= 15)

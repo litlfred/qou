@@ -25,7 +25,7 @@ S = {"H2": ("h2", mu(M["H"], M["H"]), 1), "HCl": ("hydrogen-chloride", mu(M["H"]
      "F2": ("fluorine", mu(M["F"], M["F"]), 1), "Cl2": ("chlorine", mu(M["Cl"], M["Cl"]), 1), "Br2": ("bromine", mu(M["Br"], M["Br"]), 1), "I2": ("iodine", mu(M["I"], M["I"]), 1)}
 kap = {}
 for m, (k, mur, n) in S.items():
-    J = json.load(open(f"library/nist-webbook-{k}/constants.json")); c = J.get("X_state") or J["X_1Sigma_g_plus"]
+    J = json.load(open(f"computations/data/nist-webbook-{k}/constants.json")); c = J.get("X_state") or J["X_1Sigma_g_plus"]
     kap[m] = mur*amu*(mp.mpf(str(c["omega_e"]))/Eh)**2
 k0 = kap["H2"]
 out["a2"] = {"kolos_kappa": _F(kol), "nist_kappa": _F(k0), "nist_vs_kolos_pct": _F((k0-kol)/kol*100),

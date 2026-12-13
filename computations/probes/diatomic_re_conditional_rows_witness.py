@@ -32,7 +32,7 @@ HELD = {"HBr", "HI", "ICl"}
 C = lambda p: (q**(p + 1) - 1) / (q**2 - 1)
 d = {}
 for m, (k, A, B) in S.items():
-    J = json.load(open(ROOT / f"library/nist-webbook-{k}/constants.json")); c = J.get("X_state") or J["X_1Sigma_g_plus"]
+    J = json.load(open(ROOT / f"computations/data/nist-webbook-{k}/constants.json")); c = J.get("X_state") or J["X_1Sigma_g_plus"]
     d[m] = (mp.mpf(per[A] + per[B]) / 2, mp.mpf(str(c["r_e"])))
 s = lambda x: mp.nstr(x, 12)
 ratio = {m: (C(d[m][0]) / C(d["H2"][0])) / (d[m][1] / d["H2"][1]) - 1 for m in d if m != "H2"}
