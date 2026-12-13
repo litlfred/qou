@@ -55,4 +55,18 @@ theorem sameLevel_pair_ne_zero [Nontrivial K] [IsDomain K] (q : K) {c : K} (hc :
     gradePair (fun _ : Fin 2 => c) (wedge q) 0 1 ≠ 0 := by
   simp [gradePair, wedge, hc]
 
+/-- **A polarisation restores exclusion.** If both strands at a level are in one fixed weight state
+`e_i` of `V` (the pair state is supported on `(i, i)` only), the `−q⁻¹` channel is zero there:
+one quantum per level. Which state is fixed is the polarisation; the mirror `q ↦ q⁻¹` swaps the two
+states (`HeckeSignChannelIsFermi.sign_mirror_iff_rev`), so a uniform polarisation is one bit. -/
+theorem polarised_sign_eq_zero {n : ℕ} {q : K} (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1))
+    (i : Fin n) {f : Fin n → Fin n → K} (hsupp : ∀ k l, ¬(k = i ∧ l = i) → f k l = 0)
+    (hf : IsSignState q f) : f = 0 := by
+  funext k l
+  by_cases h : k = i ∧ l = i
+  · obtain ⟨hk, hl⟩ := h
+    rw [hk, hl]
+    exact ((sign_iff hq h2 f).1 hf).1 i
+  · exact hsupp k l h
+
 end QOU.MTower.FramingLevelNotExclusive

@@ -104,6 +104,14 @@ Result (scope (a), negative for one-per-level). Reading framing as vertical make
 
 What the split does give: the horizontal/vertical separation is the reason the Verma weights and Jimbo's braiding commute (`braid_gradePair`: vertical grading, horizontal braiding). To get one quantum per level from it, the strand's internal state must also be fixed (one state of `V` per level, a polarisation). That is a further choice, not a consequence of the split. lean-direct exit 0; axioms standard.
 
+## Follow-up 3: polarisation from the sign or photon choices (owner question 2026-12-13 20:03Z)
+
+Lean: `FramingLevelNotExclusive.polarised_sign_eq_zero`: if both strands at a level are in one fixed weight state of `V`, the `−q⁻¹` channel is zero there, so polarisation plus the cited exclusion principle gives one quantum per level. lean-direct exit 0, standard axioms.
+
+- **Sign (orientation) bit: yes, for a uniform polarisation.** The mirror `q ↦ q⁻¹` acts on strand labels as index reversal (`HeckeSignChannelIsFermi.sign_mirror_iff_rev`), i.e. it swaps the two weight states `q`, `q⁻¹` of rank-two `V`. A polarisation that is the same at every level is therefore one bit, the same kind of bit as the existing `q`-versus-`q⁻¹` orientation bit (N5, N24). Which state matches the slot: the offset `−1` in `q^{−(2m+1)}` is `−ρ` (`prop:mtower-radial-trace-log`, item 2), and for `sl₂` `ρ` is the fundamental weight, so `q^{−1}` is the lower weight state of `V`; reading `K_m = q^{−1}·q^{−2m}` (lower state times the framing step) reproduces the slot. That factorisation is a reading, checked here only at the level of weights.
+- **Not shown:** that the orientation bit and the polarisation bit are one bit (tied by a theorem) rather than two bits that happen to have the same shape; and that the polarisation is the same at every level (a level-dependent polarisation is not excluded by anything here).
+- **Photon basis choice: no direct route.** The photon weights `±q^{±1}h` are coefficients of an element of `H₃`; they act on strand pairs and do not pick a weight state of `V`. The photon reaches the polarisation only through the orientation bit (its chiral vertex `σ₀σ₁⁻¹` flips under the mirror).
+
 ## Not shown
 
 The `t`-adic Gentile statement in Lean; a derivation of I1 on any module; a proof that the cost is a
