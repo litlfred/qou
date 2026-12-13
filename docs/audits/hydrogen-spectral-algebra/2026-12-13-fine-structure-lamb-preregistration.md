@@ -18,3 +18,11 @@ NIST ASD H I Lyman upper levels (relation A data). Ratios R(n,l,j) = [E(nlj) - E
 
 ## Fail rule
 Each item reported held or failed as written; errata appended below, never edited above.
+
+## Amendment 1 (2026-12-13, before any run of the F probe)
+The owner uploaded the NIST ASD H I Levels output with term labels (`computations/data/nist-asd-h-i/levels-labelled.json`, 66 levels n = 1..12). The ordering rule above is wrong for n = 3 (the true ascending order is 3P1/2, 3S1/2, 3D3/2, 3P3/2, 3D5/2), so the labelling rule is REPLACED: every level takes its NIST label. Nothing has been computed with the old rule.
+- Tested set is now every labelled level with n = 2..12, including the F, G and H terms (about 65 levels). The predictions F1-F4 keep their thresholds unchanged.
+- Each residual is also reported in units of the NIST uncertainty, propagated into the ratio.
+- Bethe logarithms for l >= 3 are taken as the l >= 3 asymptotic form; their effect is reported separately. They are not tuned.
+- F5 (new; T2 is THEORY input: Cashion 1966 from the Kolos-Wolniewicz potential, per the NIST note): for Z in {B_e, omega_e^2, omega_e x_e}, the ratio R_Z = (Z_H2 - Z_D2)/(Z_D2 - Z_T2) lies within 2% of 3. That is the integer 1:2:3 mass value; the atomic-mass value is 3.00556 and the nuclear-mass value 3.00665. Whether the data prefer 3.0056 over 3 is reported without a prediction, since a 1e-3 non-BO correction on each B_e already moves R_Z by about 0.3%.
+- HT and DT have no NIST data, so no mixed-isotopologue tritium test is possible.
