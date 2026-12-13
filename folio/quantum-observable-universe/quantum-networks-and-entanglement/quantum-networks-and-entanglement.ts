@@ -30,6 +30,7 @@ export default chapter({
         "incoherent-transmission-composition",
         "incoherent-transmission-composition-proof",
         "incoherent-transmission-premise",
+        "transport-material-boundary",
         "kennelly-stellar-exact",
         "kennelly-stellar-exact-proof",
         "facet-stellar-area-split",
