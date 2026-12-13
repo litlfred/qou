@@ -66,3 +66,18 @@ The owner asked whether vertex operators or the R-matrix could fix θ₁₃ ("ke
 3. If it is single-valued and nonzero, what is its value at the proton $q_0$? It is reported, not compared for selection.
 
 **Outcome rules.** If question 1 fails, the R-matrix lift does not resolve the lift dependence, and N57 stays. If it passes but does not depend on $q$, then the R-matrix lift carries no $q$-information about θ₁₃, and N57 stays. Only a single-valued, $q$-dependent, nonzero value is reported as a candidate, and even that stays Conditional until it has a Lean statement. sin θ₁₃ = λ_C/√2 remains banned.
+
+## P4 — the trimaximal angle when the generation strand is weak (added 2026-12-13 17:40Z, before any run)
+
+P1 found that if the generation strand is in V, the split-preserving stabiliser is the colour S₃ (order 6), not a Klein group. A Majorana residual group must be abelian and made of involutions, so inside S₃ the choice is G_ν = Z₂, a colour transposition. The literature calls this trimaximal mixing (TM₁/TM₂; Albright–Rodejohann 2009, King–Luhn 2013 review). There one column of TBM survives and θ₁₃ is a free angle inside the doubly degenerate eigenspace of the Z₂ generator.
+
+**Structural expectation (stated before the run).** The Hecke lift $\sigma_1$ satisfies $(\sigma_1-q)(\sigma_1+q^{-1})=0$. On the 3-dim generation module its eigenvalue multiplicities are (2,1) for every $q$: the trace is continuous and the eigenvalues can only be $q$ and $-q^{-1}$. So **the Hecke eigenvalues alone cannot fix the trimaximal angle.**
+
+**The only data-free way to resolve the degeneracy.** The colour/weak split fixes the strand order 1,2,3 = colour and 4 = weak. With G_ν = ⟨(12)⟩ it then fixes the full Gelfand–Tsetlin chain S₁ ⊂ S₂ ⊂ S₃ ⊂ S₄. The Gelfand–Tsetlin basis is Young's seminormal basis, which diagonalises $\sigma_1$ and every Jucys–Murphy element. So take U_ν = the seminormal basis, and lift G_e = Z₃ by $T_w$ along its reduced word, as in P2. The readout is the same as P2; the reactor entry is the smallest entry at $q\to1$.
+
+**Questions, fixed in advance.**
+1. Is the reactor entry single-valued over the eight Z₃ lifts?
+2. Is it nonzero at q₀, and does it depend on $q$?
+3. Its value at q₀, reported and not selected. The comparison column, PDG sin²θ₁₃ ≈ 0.022, is filled in after the verdict and plays no part in it.
+
+**Outcome rules.** If question 1 fails, the lift dependence stays and N57 stays. If the readout is single-valued and $q$-dependent, report a candidate that stays Conditional on the GT-chain premise; it needs a Lean statement before any further status.
