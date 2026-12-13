@@ -552,3 +552,18 @@ Preregistered at b987006c1; exact over every word via a pair search on the
 - So the identification lives on triples, but the atlas-dependent walk class
   does not carry it. This route does not link the √−1 lift torsor to Bring's
   orientation bit.
+
+### Müger follow-ups (PR 14208, commit 6b9e5ce9c; all preregistered)
+
+- **F2 per labelling fails, as forecast.** Max |δ| = 0.129 (α to nucleon);
+  α to α stays ≤ 0.032 in all 18 labellings. α is nearly transparent to itself,
+  not to a nucleon.
+- **q scan.** δ(α,α) grows like ln²q up to q₀ (0.00028 at q₀^{1/2}, 0.00141 at
+  q₀) and breaks at q₀² (0.99). The near-transparency is a small-ln q effect,
+  not a structural identity.
+- **F1, computed exactly.** b₃ = 0 for disjoint strands, −1 for a path, −2 for
+  a triangle. There is no positive three-bond term, so the Mayer sign wall
+  stands for strand sharing too.
+- **Lean, sorry-free.** Tensor closure of the centralizer; trace-monoid erasure
+  as a homomorphism (E1-d).
+- E1 unchanged; the vacuum (Haag-type) route is the live one for the presheaf.
