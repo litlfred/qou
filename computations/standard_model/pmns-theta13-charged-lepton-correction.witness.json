@@ -1,0 +1,21 @@
+{
+ "arms": {
+  "a_gj": {
+   "sin2_theta13": "0.00233123425458254",
+   "theta12e": "0.0683354431194008"
+  },
+  "b_lepton_mass": {
+   "closed_form_small_angle": "0.00241816533884232",
+   "sin2_theta13": "0.00241816533884232",
+   "theta12e": "0.0695999105544394"
+  }
+ },
+ "inputs": {
+  "Vol41": "2.02988321281930725",
+  "hbar_q": "0.099081716044258507839",
+  "s_C_model": "0.20357335672837351166",
+  "s_C_source": "computations/probes/weak-kms-passivity-couplings-and-tau-n-probe.witness.json"
+ },
+ "preregistration": "docs/audits/2026-12-13-quark-ratio-and-pmns-resolution-preregistration.md#P7",
+ "q0": "1.10997858275138080759166909561"
+}

@@ -148,3 +148,18 @@ Probe: `computations/standard_model/pmns_z3_orientation_photon_sign_probe.py`. W
 Comparison, after the verdict: PDG sin²θ₁₃ ≈ 0.022. Neither orientation matches; one is about 10x too small and the other about 20x too large.
 
 **What could still orient it.** Reading A has a second ruled bit: the side, i.e. right-hand closure, under which a bond enters the newer strand. If that bit is restated as a rule on γγ words (for example "the last vertex touches the newest strand"), it could separate $V_1V_2V_2$ (last vertex $V_2$, which touches strand 4) from $V_2V_1V_1$ (last vertex $V_1$, which does not). That restatement is a reading, not yet on record, so it was not tested here. It is the natural next test if the owner confirms the reading.
+
+## P7 — θ₁₃ from a charged-lepton correction (preregistered 18:35Z)
+
+Probe: `computations/standard_model/pmns_theta13_charged_lepton_correction_probe.py`. Witness: `pmns-theta13-charged-lepton-correction.witness.json`. All inputs come from the model.
+
+| arm | θ₁₂ᵉ | sin²θ₁₃ |
+|---|---|---|
+| (a) GJ: s_C/3, model Cabibbo 0.20357 | 0.06834 | **0.00233123** |
+| (b) lepton masses: √(m_e/m_μ) = ℏ_q/√Vol(4₁) | 0.06960 | **0.00241817** = ℏ_q²/(2 Vol(4₁)) |
+
+Comparison, after the verdict: PDG sin²θ₁₃ ≈ 0.0220. Both arms are about 9× short, as the literature recorded before the run predicts: GJ-type charged-lepton corrections give θ₁₃ ≈ 3°. **This is a scope-(a) negative for the correction route on its own.** Arm (b) is the cleanest closed form in this audit, since it depends only on CAL-2.
+
+**A near-coincidence, flagged and not promoted.** The P6 γγ lift (0.00232846) and arm (a) (0.00233123) agree to 0.1 %. They come from unrelated constructions, a Hecke eigenbasis and the Cayley Cabibbo weight, and nothing on record links them. Read it as a coincidence until a mechanism is written down. Even if the two contributions added coherently, the combined sin²θ₁₃ ≈ 4 × 0.0023 ≈ 0.0093 would still be 2.4× short. That combination is not run as a test, because choosing how to combine them would be selection.
+
+**Where P2–P7 leave θ₁₃.** Every data-free source tried gives sin²θ₁₃ of order 0.002–0.004: the q-deformation, the γγ orientation and the charged-lepton corrections. The measured value is about 10× larger. In the flavour literature this gap is closed by giving up exact TBM, through TM₁/TM₂ with a free angle or a modular τ near, not at, a fixed point. In this model the free-angle version corresponds to N57 as an angle premise. That is where the derivation stops.
