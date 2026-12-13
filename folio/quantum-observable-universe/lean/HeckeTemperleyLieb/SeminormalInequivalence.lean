@@ -124,7 +124,6 @@ theorem seminormalRepOf_jmPowSum {μ : YoungDiagram} (q qi : R) (hqi : q * qi = 
     seminormalRepOf q qi hqi hq2 n hN (∑ k ∈ Finset.range (n + 1), (qJM R q qi n k) ^ m)
       = (∑ c ∈ μ.cells, (GenericParameter.rzpow q (2 * cellContent c)) ^ m)
           • (1 : Matrix (StandardYoungTableau μ) (StandardYoungTableau μ) R) := by
-  classical
   rw [map_sum]
   have hterm : ∀ k ∈ Finset.range (n + 1),
       seminormalRepOf q qi hqi hq2 n hN ((qJM R q qi n k) ^ m)
@@ -198,7 +197,6 @@ theorem coeff_sum_X_pow {ι : Type*} {K : Type*} [Field K]
     (s : Finset ι) (f : ι → ℕ) (d : ℕ) :
     (∑ i ∈ s, (Polynomial.X : Polynomial K) ^ (f i)).coeff d
       = ((s.filter (fun i => f i = d)).card : K) := by
-  classical
   rw [Polynomial.finset_sum_coeff]
   simp only [Polynomial.coeff_X_pow]
   have hflip : ∀ i ∈ s, (if d = f i then (1 : K) else 0) = (if f i = d then (1 : K) else 0) := by
@@ -213,7 +211,6 @@ theorem card_filter_eq_of_powSum_eq {ι κ : Type*} {sμ : Finset ι} {sν : Fin
     {f : ι → ℕ} {g : κ → ℕ} {K : Type*} [Field K] [CharZero K] {t : K} (ht0 : t ≠ 0) (ht1 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity t)
     (h : ∀ m : ℕ, ∑ i ∈ sμ, (t ^ f i) ^ m = ∑ j ∈ sν, (t ^ g j) ^ m) (d : ℕ) :
     (sμ.filter (fun i => f i = d)).card = (sν.filter (fun j => g j = d)).card := by
-  classical
   set p : Polynomial K :=
     (∑ i ∈ sμ, (Polynomial.X : Polynomial K) ^ (f i))
       - (∑ j ∈ sν, (Polynomial.X : Polynomial K) ^ (g j)) with hpdef
@@ -239,7 +236,6 @@ theorem card_filter_eq_of_powSum_eq {ι κ : Type*} {sμ : Finset ι} {sν : Fin
 by up-left closure and are distinct, so there are at least `i + 1` of them.  This is what bounds
 the contents from below and lets them be shifted into `ℕ`. -/
 theorem row_lt_card {μ : YoungDiagram} {i j : ℕ} (h : (i, j) ∈ μ) : i < μ.cells.card := by
-  classical
   have hsub : ((Finset.range (i + 1)).image (fun k => (k, j))) ⊆ μ.cells := by
     intro c hc
     simp only [Finset.mem_image, Finset.mem_range] at hc
@@ -305,7 +301,6 @@ theorem contentCount_eq_of_contentPowSum_eq {μ ν : YoungDiagram}
       = ∑ c ∈ μ.cells, (q ^ (2 * cellContent c)) ^ m) (d : ℤ) :
     (ν.cells.filter (fun c => cellContent c = d)).card
       = (μ.cells.filter (fun c => cellContent c = d)).card := by
-  classical
   have ht0 : (q ^ 2 : K) ≠ 0 := pow_ne_zero 2 hq0
   have ht1 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity (q ^ 2) :=
     QOU.SchurWeyl.GenericParameter.pow_notRootOfUnity hq2 (by norm_num)
@@ -403,19 +398,16 @@ theorem cell_eq_of_content_of_diagIndex {c c' : ℕ × ℕ}
 /-- The `d`-diagonal of `μ` — the cells of content `d`.  Its cardinality is the multiplicity of
 `d` in the content multiset. -/
 noncomputable def diagOf (μ : YoungDiagram) (d : ℤ) : Finset (ℕ × ℕ) := by
-  classical
   exact μ.cells.filter (fun c => cellContent c = d)
 
 theorem mem_diagOf {μ : YoungDiagram} {d : ℤ} {c : ℕ × ℕ} :
     c ∈ diagOf μ d ↔ c ∈ μ.cells ∧ cellContent c = d := by
-  classical
   simp [diagOf]
 
 /-- **Diagonals are downward-closed.**  Stepping one cell up-and-left along a diagonal stays in
 the diagram (up-left closure), keeps the content, and drops the diagonal index by one. -/
 theorem diagIndex_image_downward (μ : YoungDiagram) (d : ℤ) :
     ∀ m ∈ (diagOf μ d).image diagIndex, ∀ k, k ≤ m → k ∈ (diagOf μ d).image diagIndex := by
-  classical
   intro m hm k hk
   simp only [Finset.mem_image] at hm ⊢
   obtain ⟨c, hc, rfl⟩ := hm
@@ -437,7 +429,6 @@ theorem diagIndex_image_downward (μ : YoungDiagram) (d : ℤ) :
 diagonal index is below the number of cells of its content. -/
 theorem mem_iff_diagIndex_lt (μ : YoungDiagram) (i j : ℕ) :
     ((i, j) ∈ μ) ↔ diagIndex (i, j) < (diagOf μ (cellContent (i, j))).card := by
-  classical
   set d : ℤ := cellContent (i, j) with hd
   have hinj : Set.InjOn diagIndex (diagOf μ d) := by
     intro a ha b hb hab
@@ -488,7 +479,6 @@ theorem seminormalRep_not_matRepEquiv_of_ne {μ ν : YoungDiagram}
     {K : Type*} [Field K] [CharZero K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
     (hμ : μ.cells.card = n + 1) (hν : ν.cells.card = n + 1) (hne : μ ≠ ν) :
     ¬ MatRepEquiv (seminormalRep q hq0 hq2 n hμ) (seminormalRep q hq0 hq2 n hν) := by
-  classical
   intro h
   refine hne (youngDiagram_eq_of_contentCount_eq (fun d => ?_))
   have hc := contentCount_eq_of_matRepEquiv q hq0 hq2 n hμ hν h d
@@ -507,7 +497,6 @@ theorem youngDiagram_eq_of_contentPowSum_eq {μ ν : YoungDiagram}
     (hpow : ∀ m : ℕ, (∑ c ∈ ν.cells, (q ^ (2 * cellContent c)) ^ m)
       = ∑ c ∈ μ.cells, (q ^ (2 * cellContent c)) ^ m) :
     μ = ν := by
-  classical
   refine youngDiagram_eq_of_contentCount_eq (fun d => ?_)
   have hc := contentCount_eq_of_contentPowSum_eq q hq0 hq2 n hμ hν hpow d
   simpa [diagOf] using hc.symm
@@ -536,7 +525,6 @@ strictly *coarser than the partition itself*. -/
 theorem coshSum_transpose {K : Type*} [Field K] (q : K) (μ : YoungDiagram) :
     ∑ c ∈ μ.transpose.cells, (q ^ (2 * cellContent c) + q ^ (-(2 * cellContent c)))
       = ∑ c ∈ μ.cells, (q ^ (2 * cellContent c) + q ^ (-(2 * cellContent c))) := by
-  classical
   refine Finset.sum_nbij' Prod.swap Prod.swap (fun c hc => ?_) (fun c hc => ?_)
     (fun c _ => Prod.swap_swap c) (fun c _ => Prod.swap_swap c) (fun c _ => ?_)
   · rw [YoungDiagram.mem_cells] at hc ⊢

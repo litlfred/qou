@@ -3,7 +3,7 @@
  "epic": "qou-4ljd",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "tactic": 931,
+  "tactic": 905,
   "open": 185,
   "constant": 81
  },
@@ -82,9 +82,6 @@
   "lean/BraidKnotOctonion/HeckeMurphyYoung.lean": {
    "tactic": 5
   },
-  "lean/BraidKnotOctonion/HeckeProductInjective.lean": {
-   "tactic": 1
-  },
   "lean/BraidKnotOctonion/HeckeSchurOrthogonality.lean": {
    "tactic": 3
   },
@@ -94,9 +91,6 @@
   },
   "lean/BraidKnotOctonion/HeckeWedderburnAnyChar.lean": {
    "tactic": 5
-  },
-  "lean/BraidKnotOctonion/HeckeWedderburnGeneral.lean": {
-   "tactic": 4
   },
   "lean/BraidKnotOctonion/IdentityBWedderburn.lean": {
    "open": 1
@@ -420,7 +414,6 @@
    "open": 1
   },
   "lean/HeckeTemperleyLieb/DiagonalSeparation.lean": {
-   "tactic": 1,
    "constant": 1
   },
   "lean/HeckeTemperleyLieb/ExplicitCentralIdempotentHecke.lean": {
@@ -533,7 +526,6 @@
    "tactic": 1
   },
   "lean/HeckeTemperleyLieb/PiBlockSeparation.lean": {
-   "tactic": 2,
    "constant": 1
   },
   "lean/HeckeTemperleyLieb/QHookDimensionDiagram.lean": {
@@ -568,23 +560,11 @@
   "lean/HeckeTemperleyLieb/SchurElementQFactorialProduct.lean": {
    "tactic": 1
   },
-  "lean/HeckeTemperleyLieb/SeminormalBlockEquality.lean": {
-   "tactic": 2
-  },
-  "lean/HeckeTemperleyLieb/SeminormalBlockTrace.lean": {
-   "tactic": 3
-  },
   "lean/HeckeTemperleyLieb/SeminormalCharBranching.lean": {
    "tactic": 1
   },
   "lean/HeckeTemperleyLieb/SeminormalCharacterConnector.lean": {
    "open": 1
-  },
-  "lean/HeckeTemperleyLieb/SeminormalCornerTrace.lean": {
-   "tactic": 1
-  },
-  "lean/HeckeTemperleyLieb/SeminormalInequivalence.lean": {
-   "tactic": 12
   },
   "lean/HeckeTemperleyLieb/SeminormalRep.lean": {
    "constant": 1
