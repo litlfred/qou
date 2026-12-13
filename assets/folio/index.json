@@ -44200,6 +44200,11 @@
           "size": "12.7 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/MathlibExt/QuadraticRootTorsor.lean",
+          "bytes": 8900,
+          "size": "8.7 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/MathlibExt/QuantumModularCech.lean",
           "bytes": 6624,
           "size": "6.5 KB"
@@ -44628,6 +44633,11 @@
           "path": "quantum-observable-universe/lean/MathlibExt/TiltDerivativeCovariance.lean",
           "bytes": 5443,
           "size": "5.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/MathlibExt/TorsorClassification.lean",
+          "bytes": 15183,
+          "size": "14.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/TorsorDescent.lean",
@@ -52586,8 +52596,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/EightfoldWay/FureyIdealTowerTest.lean",
-          "bytes": 54929,
-          "size": "53.6 KB"
+          "bytes": 58206,
+          "size": "56.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/EightfoldWay/FureyMinimalLeftIdeal.lean",
@@ -60845,6 +60855,11 @@
           "size": "2.1 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Nuclear/PortRuleBondCountBound.lean",
+          "bytes": 2959,
+          "size": "2.9 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/PressureCoulombNoAmplification.lean",
           "bytes": 4171,
           "size": "4.1 KB"
@@ -63086,8 +63101,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/ColourBridge.lean",
-          "bytes": 24765,
-          "size": "24.2 KB"
+          "bytes": 26317,
+          "size": "25.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/ColourBridgeObstructions.lean",
@@ -63413,6 +63428,16 @@
           "path": "quantum-observable-universe/lean/QOU/StandardModel/IotaOddTrace.lean",
           "bytes": 5681,
           "size": "5.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/JucysMurphyClassical.lean",
+          "bytes": 1858,
+          "size": "1.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/JucysMurphyDeparture.lean",
+          "bytes": 2407,
+          "size": "2.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/KoideFibreDimension.lean",
@@ -64040,6 +64065,11 @@
           "size": "49.7 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/WZMassLaurent.lean",
+          "bytes": 5515,
+          "size": "5.4 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/WZSlotFromMixing.lean",
           "bytes": 4291,
           "size": "4.2 KB"
@@ -64098,6 +64128,11 @@
           "path": "quantum-observable-universe/lean/QOU/StandardModel/YoungTraceNoSuperDimension.lean",
           "bytes": 2268,
           "size": "2.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/YukawaDeparture.lean",
+          "bytes": 2066,
+          "size": "2.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/markov_identification.lean",
@@ -152285,6 +152320,11 @@
           "size": "728 B"
         },
         {
+          "path": "references/banica-vergnioux2008-growth-estimates.json",
+          "bytes": 745,
+          "size": "745 B"
+        },
+        {
           "path": "references/banks-seiberg2011.json",
           "bytes": 566,
           "size": "566 B"
@@ -156595,6 +156635,11 @@
           "size": "1.6 KB"
         },
         {
+          "path": "references/gurevich-saponov2012-braided-algebras.json",
+          "bytes": 758,
+          "size": "758 B"
+        },
+        {
           "path": "references/guttmann2010.json",
           "bytes": 4661,
           "size": "4.6 KB"
@@ -158253,6 +158298,11 @@
           "path": "references/kwiat2024.json",
           "bytes": 1099,
           "size": "1.1 KB"
+        },
+        {
+          "path": "references/kyed2008-l2-betti-coamenable.json",
+          "bytes": 659,
+          "size": "659 B"
         },
         {
           "path": "references/lachowska2001.json",
@@ -160353,6 +160403,11 @@
           "path": "references/phillipsonrojas2010.json",
           "bytes": 428,
           "size": "428 B"
+        },
+        {
+          "path": "references/phung-ho-hai2003-homological-determinant.json",
+          "bytes": 696,
+          "size": "696 B"
         },
         {
           "path": "references/pich-1995.json",
@@ -162841,8 +162896,8 @@
         },
         {
           "path": "schema/references.ts",
-          "bytes": 167187,
-          "size": "163.3 KB"
+          "bytes": 167385,
+          "size": "163.5 KB"
         },
         {
           "path": "schema/subject-audiences.ts",

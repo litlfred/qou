@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 2504,
+      "count": 2505,
       "unit": "open beans"
     }
   },
@@ -27277,6 +27277,21 @@
       "preview": "Found 2026-08-08 while triaging `qou-efcv` (PR #4822 follow-on). **Not a prose\ndefect — a live compute-wiring one**, and it survives every existing guard.\n\n## The chain\n\n`canonical_mass_table_extended.py::lookup_nucleon_mass_borromean` (lines\n331–376) reads the free-nucleon rows out of a witness file:\n\n```\nm-p-borromean-verification-50dps.witness.json   # computedAt 2026-07-02, q0Anchor: muon\n  da",
       "file": "beans/defs/qou-7loj--canonical-mass-tables-nucleon-rows-come-from-the-d.md",
       "page": "qou-7loj/"
+    },
+    {
+      "id": "qou-7lyl",
+      "title": "GAP: Lean proof that the HOMFLY trace degree equals word length on every homogeneous braid (MFW sharpness)",
+      "status": "todo",
+      "type": "task",
+      "priority": "",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-13T20:19:55Z",
+      "updatedAt": "2026-12-13T20:19:55Z",
+      "preview": "Owner 2026-12-13 adopted def:crossing-energy with sinh channel d(beta) = max deg_z P + n - 1 (card 'Adopt, citing MFW'), then said 'lean prove'. Proved in Lean (PR 14190): every particle word by kernel decide (QOU/StandardModel/CrossingEnergyTraceDegree.lean) and d(sigma0^m) = m for all m (TwoStrandLadderTraceDegree.lean). OPEN: the general statements (1) d <= p+m for every word (Morton 1986, Fran",
+      "file": "beans/defs/qou-7lyl--gap-lean-proof-that-the-homfly-trace-degree-equals.md",
+      "page": "qou-7lyl/"
     },
     {
       "id": "qou-7mhu",
@@ -107596,7 +107611,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-13T12:29:44Z",
-      "updatedAt": "2026-12-13T18:00:01Z",
+      "updatedAt": "2026-12-13T20:47:02Z",
       "preview": "Ledger PR 14055 §3b found two class defects. (1) StrongCPNearestNeighborSU3Class carried the measured neutron-EDM limit (thetaNeutronEdmBound) as a class field: replaced by Jarlskog suppression |dtheta_loop| <= loopFactor*|J_CP| with loopFactor abstract; derived |J_CP|<=1 (jarlskogPlaquette12Cleared_sq_le) and theta_eff^2 <= loopFactor^2. EDM comparison stays in strong_cp_su3_audit.py. (2) ColourB",
       "file": "beans/defs/qou-z4wf--strong-cp-and-colour-bridge-classes-drop-edm-input.md",
       "page": "qou-z4wf/"
@@ -116172,8 +116187,8 @@
         "page": "qou-ufju/"
       }
     ],
-    "orphanOpen": 582,
-    "openTotal": 2504,
+    "orphanOpen": 583,
+    "openTotal": 2505,
     "coveredOpen": 1908,
     "duplicateIds": 0
   }
