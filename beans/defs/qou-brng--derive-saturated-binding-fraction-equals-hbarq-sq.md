@@ -2,14 +2,14 @@
 # qou-brng
 $schema: bean/1.0.0
 title: 'OPEN KERNEL: derive that the saturated nuclear binding fraction = ℏ_q² (mass/binding rung)'
-status: completed
+status: todo
 type: task
 priority: normal
 tags:
     - compute-accuracy
     - reorg-2026-10-04
 created_at: 2026-08-21T15:05:00Z
-updated_at: 2026-12-11T15:40:00Z
+updated_at: 2026-12-13T12:45:00Z
 parent: qou-v2om
 ---
 
@@ -3656,3 +3656,6 @@ Under the ruled bond e = q − σ (`docs/audits/2026-12-11-cupcap-cycle-term.md`
   - ⁴He is −38 %;
   - the cycle and cell corrections are ≤ 0.1 ln[2]_q.
 **Answer: the bond network supplies no positive many-body term.** About 10.6 MeV at ⁴He (AME B(⁴He)/B(³H) = 3.34 against 2 from bonds) must come from outside the pair bonds; see qou-h1e0 and the M1 four-body coupler. The title kernel (saturated fraction = ℏ_q²) is not derived here and stays with qou-h1e0. The bean is closed on owner card "Check 4He, then close bean".
+
+## 2026-12-13 — REOPENED (rule 13a, bean qou-03xy)
+Reopened by thread "Fix SM bookkeeping beans" under AGENTS.md rule 13a (owner, 2026-09-06: *"Don't close beans with open conjectures!!!"*). The 2026-12-11 close settled the cup–cap cycle term (PR #13472) and itself says *"The title kernel (saturated fraction = ℏ_q²) is not derived here and stays with qou-h1e0."* The title kernel is an open conjecture (refuted at the pin for every derived form on file, PR #11613; no mechanism), so this bean cannot be completed while it stands. Discharge: derive the kernel, name it, or re-scope the title to the scope-(a) negative and close on an owner card. The cycle-term result stands.

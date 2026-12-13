@@ -1,13 +1,13 @@
 ---
 # qou-03xy
 title: 'SM gap (ledger C7): beans qou-h1e0 and qou-brng are completed while the strong deficit and saturated-fraction kernel stay open'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - sm-closure
 created_at: 2026-12-13T12:23:39Z
-updated_at: 2026-12-13T12:23:39Z
+updated_at: 2026-12-13T12:45:00Z
 parent: qou-4iop
 ---
 
@@ -25,3 +25,6 @@ unowned
 
 ## Source
 PR 14055 §7 C7. Epic qou-4iop, milestone qou-htfv.
+
+## 2026-12-13 — done (thread "Fix SM bookkeeping beans")
+qou-h1e0 and qou-brng reopened to `todo` with rule-13a notes; both conjectures remain tracked there. This bean's task (bookkeeping) is mechanical, so closing it does not close any conjecture.

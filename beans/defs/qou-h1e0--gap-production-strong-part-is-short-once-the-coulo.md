@@ -2,11 +2,11 @@
 # qou-h1e0
 $schema: bean/1.0.0
 title: 'GAP: production strong part is short once the Coulomb is right (Pb208 needs ~2504 MeV, has 1769)'
-status: completed
+status: todo
 type: task
 priority: normal
 created_at: 2026-12-04T06:50:21Z
-updated_at: 2026-12-09T14:24:20Z
+updated_at: 2026-12-13T12:45:00Z
 ---
 
 Opened from docs/audits/2026-12-04-binding-error-anatomy.md (owner card 2026-12-04, option B: open derivation work). Production B_pred now uses the corpus Coulomb (coulomb_energy_mev), so the residual is visible. Derive from the corpus; textbook coefficients are comparison only and must not be wired. Probe: computations/probes/binding_error_anatomy/. Related: qou-nvoq (A4 pairing = Delta_lambda chirality sign), qou-mgq3 (magic numbers).
@@ -23,3 +23,6 @@ Above A=40 the residual is 0.567–0.573 MeV per uncapped FCC contact (2484 rows
 Bonds on one fundamental port of the 6-port density web (cap min(1,6/deg) on edges; cells keep the strand-pair cap): mean 30.1% → 8.1%, median 6.0%, 2218/2548 within 10%. Light +49% (|N−Z|≥2 +66%, N≈Z +12%), heavy +5.3%. Lean: QOU/Nuclear/BondFundamentalPortConjecture.lean (class BondUsesOneFundamentalPort, no instance) + StrandPairCapHalfBudget.lean (strand-pair rule ≤ 3A/2 = half the density-web budget), both sorry-free. Open: derive which port count a bond uses (do not close on the reading).
 
 Closed post-merge: landed on origin/main in PR #13281 (5e04a8b474d).
+
+## 2026-12-13 — REOPENED (rule 13a, bean qou-03xy)
+Reopened by thread "Fix SM bookkeeping beans" under AGENTS.md rule 13a (owner, 2026-09-06: *"Don't close beans with open conjectures!!!"*). This bean's subject, the strong-part deficit (Pb208 needs ~2504 MeV, has 1769; ACCURACY.md §5.1 P1), is still open: the W6 bond-port reading is a Conditional row (`QOU/Nuclear/BondFundamentalPortConjecture.lean`, class `BondUsesOneFundamentalPort`, no instance), and the qou-brng close (PR #13472) found the bond network supplies no positive many-body term, leaving ~10.6 MeV at ⁴He to be found here. The 2026-12-09 "closed post-merge" line recorded that PR #13281 landed, not that the deficit was derived. Stays open until derived (compiled sorry-free Lean, no measured value in the proof), named as a premise (N-table row), or recorded as an honest scope-(a) negative.
