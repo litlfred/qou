@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-13T12:29:44Z
-updated_at: 2026-12-13T20:08:53Z
+updated_at: 2026-12-13T20:23:40Z
 parent: qou-4iop
 ---
 
@@ -57,3 +57,6 @@ Claims to attempt (Lean, sorry-free):
 - T3: the triplets for i and -i (complex structures +L_e and -L_e) are inequivalent: any A with A psi_i(D) = psi_{-i}(D) A for D = octDer 7, octDer 10 is 0.
 Expected outcome: exactly one bit (3 vs 3bar, the sign of i) remains for the identification. If T3 fails, the bit vanishes and the identification is canonical up to scalar.
 Literature: Furey 2016 arXiv:1611.09182 §6; Schur's lemma for sl3 standard rep (Humphreys, Intro to Lie algebras §6, §21); 3 vs 3bar weights distinct (Fulton–Harris §12-13).
+
+
+2026-12-13: option B result. T1, T2 and T3 all proved as preregistered (eq_smul_one_of_commute_chev, eq_smul_one_of_commute_psi, intertwine_conj_eq_zero), PR #14194. The matching is unique up to a scalar, and 3 and 3bar are inequivalent. Remaining: one identification bit, the sign of i, to be chosen by the owner.
