@@ -79,3 +79,5 @@ becomes a wrong citation with a confident commit message behind it.
 2026-12-04 triage (thread "Fix repo hygiene beans from watch batch 1"): Option 2 done on PR branch claude/repo-hygiene-batch1: key -> jones1987 at 23 sites whose subject is Hecke / TL / Markov trace on H_n (all 10 HeckeTemperleyLieb/, markov-trace-inductive-limit, two-row-projection, mass-coefficient-shadow-price, wedderburn-weight-canonical, TwoRowStratum, BraidGroupNStrand:270, categorical-chain-convergence x2, q-beta-spectral-bridge, q-beta-cos-resummation x2, chi-v3, chi-v21). 29 left: Jones-polynomial value sites (Hopf/trefoil/Borromean at q=1, T(2,n)) and untagged ladder refs, where either paper fits. Bean stays open for those.
 
 2026-12-04: PR #11422 (the 23-site key fix) merged into main e47663fe1. The bean stays open for the 29 ambiguous sites and for ingesting jones1987, which needs the PDF.
+
+2026-12-13: owner chose "Agent proposes, you review". Proposal PR 14035 (docs/audits/2026-12-13-jones-key-proposals-qou-a9lv.md): 30 sites, 22 proposed jones1987, 8 UNDECIDED. Bean stays open until the owner approves and an edit PR lands.
