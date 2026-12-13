@@ -57,6 +57,18 @@ theorem weightedHomogeneousComponent_mul_homogeneous [IsRightCancelAdd M] (w : �
   | add p q hp hq => rw [add_mul, map_add, map_add, hp, hq, add_mul]
 
 omit [IsDomain K] in
+/-- A weight `n` that is not of the form `m + e` gets nothing from multiplication by `f`. -/
+theorem weightedHomogeneousComponent_mul_of_ne (w : σ → M) {f : MvPolynomial σ K} {e : M}
+    (hf : IsWeightedHomogeneous w f e) {n : M} (hn : ∀ m, m + e ≠ n) (h : MvPolynomial σ K) :
+    weightedHomogeneousComponent w n (h * f) = 0 := by
+  induction h using MvPolynomial.induction_on' with
+  | monomial d a =>
+    have hm : IsWeightedHomogeneous w (monomial d a : MvPolynomial σ K) (Finsupp.weight w d) :=
+      isWeightedHomogeneous_monomial w d a rfl
+    exact (hm.mul hf).weightedHomogeneousComponent_ne _ (fun h' => hn _ h'.symm)
+  | add p q hp hq => rw [add_mul, map_add, hp, hq, add_zero]
+
+omit [IsDomain K] in
 /-- A weight-`(m + e)` multiple of a homogeneous `f` of weight `e` is `f` times a weight-`m`
 polynomial: the weight-`(m + e)` part of the ideal `(f)` is `f` times the weight-`m` part. -/
 theorem exists_homogeneous_cofactor [IsRightCancelAdd M] (w : σ → M) {f : MvPolynomial σ K}
