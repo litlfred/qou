@@ -119,6 +119,13 @@ theorem stdRep_noTorsion (δ c : R) (h : c • (std₁ δ - std₂ δ) = 0) : c 
   have := congrFun (LinearMap.congr_fun h (Pi.single 1 1)) 0
   simpa [std₁, std₂] using this
 
+/-- The standard representation is faithful on scalars: `R → End(R²)` is injective. -/
+theorem stdRep_faithful :
+    Function.Injective (algebraMap R (Module.End R (Fin 2 → R))) := by
+  intro a b h
+  have := congrFun (LinearMap.congr_fun h (Pi.single 0 1)) 0
+  simpa [Algebra.algebraMap_eq_smul_one] using this
+
 /-- **Gap A, unconditional form.** In the standard representation, over any commutative
 ring, with `β` a unit: R-III holds iff `α² + δαβ + β² = 0`. -/
 theorem stdRep_braid_iff (δ α : R) {β : R} (hβ : IsUnit β) :
