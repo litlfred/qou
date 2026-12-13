@@ -170,10 +170,10 @@ theorem rows_of_eraseCorner_eq_twoRow (μ lam : YoungDiagram) (hlam : lam.rowLen
     `μ` is `λ + □ = (λ₁ + 1, λ₂)` or `λ − □ = (λ₁, λ₂ + 1)`.
 
     The restriction to two-row `μ` is the hypothesis `μ.rowLen 2 = 0`. That the
-    three-row component acts by zero on `V_{1/2}^{⊗(n+1)}` is Jimbo's q-Schur–Weyl
-    duality: the image of `H_n(q)` in `End(V^{⊗n})`, `dim V = 2`, is the sum of
-    the blocks with at most two rows; it is used in `photon_pieri_tensor` below. -/
--- Ref: [jimbo1986] q-Schur–Weyl duality for U_q(gl_N) and H_n(q)
+    three-row component acts by zero on `V_{1/2}^{⊗(n+1)}` is proved, not cited:
+    `JimboActionKernel.jimbo_eq_zero_iff_twoRow_blocks_vanish`, used in
+    `photon_pieri_tensor` below. -/
+-- Ref: [fulton1997] Young Tableaux, Ch. 2
 theorem photon_pieri_twoRow {q : ℝ} (hq0 : q ≠ 0)
     (hq2 : GenericParameter.NotRootOfUnity q) (m : ℕ) (lam : YoungDiagram)
     (hlam : lam.rowLen 2 = 0)
@@ -233,7 +233,7 @@ theorem photon_pieri_threeRow {q : ℝ} (hq0 : q ≠ 0)
     block with three or more rows (`JimboActionKernel.jimbo_eq_zero_iff_twoRow_blocks_vanish`,
     from the `Ř`-matrix on generators and the positivity of the weighted trace
     form). Every other two-row block vanishes by `photon_pieri_twoRow`. -/
--- Ref: [jimbo1986]; [ram1997]
+-- Ref: [ram1997]; the Ř action is Jimbo's [jimbo1986], its kernel is proved in JimboActionKernel
 theorem photon_pieri_tensor {q : ℝ} (hq0 : q ≠ 0)
     (hq2 : GenericParameter.NotRootOfUnity q) (m : ℕ) (lam : YoungDiagram)
     (hlam : lam.rowLen 2 = 0)
