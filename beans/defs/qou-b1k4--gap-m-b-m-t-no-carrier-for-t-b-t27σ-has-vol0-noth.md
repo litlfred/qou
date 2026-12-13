@@ -1,7 +1,7 @@
 ---
 # qou-b1k4
 title: 'GAP: m_b, m_t — no carrier for t; b = T(2,7)^σ has Vol=0; nothing derived at any order'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - 8f-mass
 created_at: 2026-09-03T08:31:18Z
-updated_at: 2026-12-13T12:28:26Z
+updated_at: 2026-12-13T12:33:55Z
 parent: qou-8lxd
 blocked_by:
     - qou-qpj9
@@ -35,3 +35,5 @@ Tower status [reading: qou-ggdk]: no attack of either kind exists; by constructi
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8232, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
 
 2026-12-13 (qou-zjf8, PR #14074): the row this bean tracks is now scored Conditional in the scorecard witness; read the bean's 'Derived' wording as superseded. Status left unchanged.
+
+2026-12-13 (session_0151ZZJwABRqvAvZrzDH2Ufz, PR #14081): ScaleLadderCoverage.lean proves any geometric ladder with step at most W^2 has a rung within factor W of any target. Sweedler single step 4.31 gives W=2.08, so k=14 near-matches are expected by coverage. k=14 first appears in the two-stage probe (bb585ff3c4); the 7-hop Lean file only has k=8,12. Scale stays a comparison, not a derivation. Next: derive hop count structurally.
