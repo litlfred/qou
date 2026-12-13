@@ -1,6 +1,9 @@
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Tactic.NoncommRing
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Module
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # Candidate vertex words for the Yukawa vertex and the covariant derivative
@@ -185,5 +188,163 @@ theorem psi2H2D_dvd : ∃ x : A,
   exact ⟨_, triple _ covD_eq_smul hc hv⟩
 
 end YukawaCovariantReading
+
+/-! ## Both premises from the tower itself (owner, 2026-12-13: "work all tractable")
+
+**Covariance of `D` from the tower.** `fullTwist_three`: the full twist of three strands is the full twist of
+two strands times the tower element, `Δ₃² = Δ₂² · J₂`. `fullTwist_comm_a`: `Δ₃²` commutes with `s₀` (braid
+relation only; with `s₁` by the mirror computation). So `J₂ = Δ₂⁻² Δ₃²` is the ratio of the full twists of
+two consecutive tower levels, each central in its own level, and its commuting with the old strand is a
+consequence, not a premise (`jucysMurphy_two_comm` above is the direct check).
+
+**The chirality split from one crossing.** `lineL_eigen`, `lineR_eigen`: `Π_L = s + q⁻¹` and `Π_R = q − s`
+are the eigen-projectors of the crossing for its two eigenvalues `q` and `−q⁻¹`. `lineIdempotent_classify`:
+over a field, with `1, s` independent and `2 ≠ 0`, `q + q⁻¹ ≠ 0`, the only idempotents `a + b s` with
+`b ≠ 0` are `Π_L/[2]` and `Π_R/[2]`. So the grading is forced by the crossing; only which eigenvalue is
+called "left" is a label.
+
+**Okounkov–Vershik count for `H₂ ⊂ H₃`.** `centraliser_H2_in_H3`: given that the six reduced words form a
+basis, every element commuting with `s₀` lies in the span of `1, s₀, J₂, s₀J₂` (needs `h ≠ 0`). -/
+
+section TowerPremises
+
+
+/-- Full twist of three strands is the twist of two strands times the tower element. -/
+theorem fullTwist_three (a b : A) (hb : a * b * a = b * a * b) :
+    (a * b * a) * (a * b * a) = (a * a) * (b * a * a * b) := by
+  calc (a * b * a) * (a * b * a) = (a * b * a) * (b * a * b) := by rw [hb]
+    _ = a * (b * a * b) * a * b := by noncomm_ring
+    _ = a * (a * b * a) * a * b := by rw [hb]
+    _ = (a * a) * (b * a * a * b) := by noncomm_ring
+
+theorem fullTwist_comm_a (a b : A) (hb : a * b * a = b * a * b) :
+    (a * b * a) * (a * b * a) * a = a * ((a * b * a) * (a * b * a)) := by
+  have e : (a * b * a) * a = b * ((a * b * a)) := by
+    calc (a * b * a) * a = (a * b) * (a * a) := by noncomm_ring
+      _ = a * b * a * a := by noncomm_ring
+      _ = b * a * b * a := by rw [hb]
+      _ = b * (a * b * a) := by noncomm_ring
+  have e2 : (a * b * a) * b = a * (a * b * a) := by
+    calc (a * b * a) * b = a * (b * a * b) := by noncomm_ring
+      _ = a * (a * b * a) := by rw [hb]
+  calc (a * b * a) * (a * b * a) * a = (a * b * a) * ((a * b * a) * a) := by noncomm_ring
+    _ = (a * b * a) * (b * (a * b * a)) := by rw [e]
+    _ = ((a * b * a) * b) * (a * b * a) := by noncomm_ring
+    _ = (a * (a * b * a)) * (a * b * a) := by rw [e2]
+    _ = a * ((a * b * a) * (a * b * a)) := by noncomm_ring
+
+/-- Eigen-relations of the two line projectors. -/
+theorem lineL_eigen (q qi : S) (s : A) (hq : qi * q = 1) (hs : s * s = 1 + (q - qi) • s) :
+    s * (s + qi • (1 : A)) = q • (s + qi • (1 : A)) := by
+  rw [mul_add, hs, mul_smul_comm, mul_one, smul_add, smul_smul, mul_comm q qi, hq, one_smul, sub_smul]
+  abel
+
+theorem lineR_eigen (q qi : S) (s : A) (hq : qi * q = 1) (hs : s * s = 1 + (q - qi) • s) :
+    s * (q • (1 : A) - s) = -(qi • (q • (1 : A) - s)) := by
+  rw [mul_sub, hs, mul_smul_comm, mul_one, smul_sub, smul_smul, hq, one_smul, sub_smul]
+  abel
+
+/-- Uniqueness: a nontrivial idempotent in the span of `1, s` is one of the two line projectors. -/
+theorem lineIdempotent_classify {K : Type*} [Field K] [Algebra K A] (q : K) (s : A) (hq0 : q ≠ 0)
+    (h2 : q + q⁻¹ ≠ 0) (htwo : (2 : K) ≠ 0)
+    (hs : s * s = 1 + (q - q⁻¹) • s)
+    (hind : ∀ x y : K, x • (1 : A) + y • s = 0 → x = 0 ∧ y = 0)
+    (a b : K) (hb0 : b ≠ 0) (he : (a • (1 : A) + b • s) * (a • (1 : A) + b • s) = a • (1 : A) + b • s) :
+    (a = q⁻¹ / (q + q⁻¹) ∧ b = 1 / (q + q⁻¹)) ∨ (a = q / (q + q⁻¹) ∧ b = -1 / (q + q⁻¹)) := by
+  have key : (a * a + b * b - a) • (1 : A) + (2 * a * b + b * b * (q - q⁻¹) - b) • s = 0 := by
+    have : (a • (1 : A) + b • s) * (a • (1 : A) + b • s)
+        = (a * a + b * b) • (1 : A) + (2 * a * b + b * b * (q - q⁻¹)) • s := by
+      simp only [add_mul, mul_add, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, hs, smul_add,
+        smul_smul]
+      module
+    rw [this] at he
+    rw [← sub_eq_zero] at he
+    rw [← he]; module
+  obtain ⟨e1, e2⟩ := hind _ _ key
+  have h2a : 2 * a = 1 - b * (q - q⁻¹) := by
+    have : b * (2 * a + b * (q - q⁻¹) - 1) = 0 := by linear_combination e2
+    rcases mul_eq_zero.mp this with h | h
+    · exact absurd h hb0
+    · linear_combination h
+  have hsq : (b * (q + q⁻¹) - 1) * (b * (q + q⁻¹) + 1) = 0 := by
+    have hqq : q * q⁻¹ = 1 := mul_inv_cancel₀ hq0
+    linear_combination (4 : K) * e1 - (2 * a - 1 - b * (q - q⁻¹)) * h2a + 4 * b * b * hqq
+  rcases mul_eq_zero.mp hsq with h | h
+  · left
+    have hb : b = 1 / (q + q⁻¹) := eq_div_of_mul_eq h2 (by linear_combination h)
+    refine ⟨?_, hb⟩
+    apply eq_div_of_mul_eq h2
+    have h0 : 2 * (a * (q + q⁻¹) - q⁻¹) = 0 := by
+      linear_combination (q + q⁻¹) * h2a - (q - q⁻¹) * h
+    rcases mul_eq_zero.mp h0 with h' | h'
+    · exact absurd h' htwo
+    · linear_combination h'
+  · right
+    have hb : b = -1 / (q + q⁻¹) := eq_div_of_mul_eq h2 (by linear_combination h)
+    refine ⟨?_, hb⟩
+    apply eq_div_of_mul_eq h2
+    have h0 : 2 * (a * (q + q⁻¹) - q) = 0 := by
+      linear_combination (q + q⁻¹) * h2a - (q - q⁻¹) * h
+    rcases mul_eq_zero.mp h0 with h' | h'
+    · exact absurd h' htwo
+    · linear_combination h'
+
+variable {K : Type*} [Field K] [Algebra K A]
+
+/-- Centraliser of `a` in `H₃`, given the six-word basis: spanned by `1, a, J₂, a J₂`. -/
+theorem centraliser_H2_in_H3 (h : K) (hh : h ≠ 0) (a b : A)
+    (ha : a * a = 1 + h • a) (hb : b * b = 1 + h • b) (hbr : a * b * a = b * a * b)
+    (hind : ∀ k0 k1 k2 k3 k4 k5 : K,
+      k0 • (1 : A) + k1 • a + k2 • b + k3 • (a * b) + k4 • (b * a) + k5 • (a * b * a) = 0 →
+        k0 = 0 ∧ k1 = 0 ∧ k2 = 0 ∧ k3 = 0 ∧ k4 = 0 ∧ k5 = 0)
+    (c0 c1 c2 c3 c4 c5 : K)
+    (hc : (c0 • (1 : A) + c1 • a + c2 • b + c3 • (a * b) + c4 • (b * a) + c5 • (a * b * a)) * a
+        = a * (c0 • (1 : A) + c1 • a + c2 • b + c3 • (a * b) + c4 • (b * a) + c5 • (a * b * a))) :
+    ∃ α β γ δ : K,
+      c0 • (1 : A) + c1 • a + c2 • b + c3 • (a * b) + c4 • (b * a) + c5 • (a * b * a)
+        = α • (1 : A) + β • a + γ • (b * a * a * b) + δ • (a * (b * a * a * b)) := by
+  -- commutator in normal form
+  have key : (0 : K) • (1 : A) + (0 : K) • a + (c4 - c3) • b + (c5 - c2 - h * c3) • (a * b)
+      + (c2 + h * c4 - c5) • (b * a) + (c3 - c4) • (a * b * a) = 0 := by
+    have e1 : b * a * a = b + h • (b * a) := by
+      rw [mul_assoc, ha, mul_add, mul_one, mul_smul_comm]
+    have e2 : a * b * a * a = a * b + h • (a * b * a) := by
+      rw [mul_assoc (a * b), ha, mul_add, mul_one, mul_smul_comm]
+    have e3 : a * (a * b) = b + h • (a * b) := by
+      rw [← mul_assoc, ha, add_mul, one_mul, smul_mul_assoc]
+    have e4 : a * (a * b * a) = b * a + h • (a * b * a) := by
+      rw [show a * (a * b * a) = (a * a) * (b * a) by noncomm_ring, ha, add_mul, one_mul,
+        smul_mul_assoc, ← mul_assoc]
+    have L : (c0 • (1 : A) + c1 • a + c2 • b + c3 • (a * b) + c4 • (b * a) + c5 • (a * b * a)) * a
+        = c0 • a + c1 • (1 + h • a) + c2 • (b * a) + c3 • (a * b * a) + c4 • (b + h • (b * a))
+          + c5 • (a * b + h • (a * b * a)) := by
+      rw [← ha, ← e1, ← e2]; simp only [add_mul, smul_mul_assoc, one_mul]
+    have R : a * (c0 • (1 : A) + c1 • a + c2 • b + c3 • (a * b) + c4 • (b * a) + c5 • (a * b * a))
+        = c0 • a + c1 • (1 + h • a) + c2 • (a * b) + c3 • (b + h • (a * b)) + c4 • (a * b * a)
+          + c5 • (b * a + h • (a * b * a)) := by
+      rw [← ha, ← e3, ← e4]; simp only [mul_add, mul_smul_comm, mul_one, mul_assoc]
+    rw [L, R] at hc
+    rw [← sub_eq_zero] at hc
+    rw [← hc]; module
+  obtain ⟨-, -, k2, k3, k4, k5⟩ := hind _ _ _ _ _ _ key
+  have J : b * a * a * b = 1 + h • b + h • (a * b * a) := by
+    rw [mul_assoc b a a, ha, mul_add, mul_one, mul_smul_comm, add_mul, hb, smul_mul_assoc, hbr]
+  have aJ : a * (b * a * a * b) = a + h • (a * b) + h • (b * a) + (h * h) • (a * b * a) := by
+    rw [J, mul_add, mul_add, mul_one, mul_smul_comm, mul_smul_comm,
+      show a * (a * b * a) = (a * a) * (b * a) by noncomm_ring, ha, add_mul, one_mul,
+      smul_mul_assoc, ← mul_assoc]
+    module
+  refine ⟨c0 - c2 / h, c1 - c3 / h, c2 / h, c3 / h, ?_⟩
+  rw [aJ, J]
+  have hc4 : c4 = c3 := by linear_combination k2
+  have hc5 : c5 = c2 + h * c3 := by linear_combination k3
+  rw [hc4, hc5]
+  have u2 : h * (c2 / h) = c2 := mul_div_cancel₀ c2 hh
+  have u3 : h * (c3 / h) = c3 := mul_div_cancel₀ c3 hh
+  set g := c2 / h; set d := c3 / h
+  rw [← u2, ← u3]
+  module
+
+end TowerPremises
 
 end QOU.StandardModel.YukawaCovariantVertexWords

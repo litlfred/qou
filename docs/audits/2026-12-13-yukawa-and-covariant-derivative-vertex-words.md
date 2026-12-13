@@ -148,3 +148,30 @@ Yukawa block maps L to R and back.
 Net: both words move from "chosen" to "forced by a cited premise". The four dim-6 rows stay Conditional.
 Derived would need the premises themselves to come from the corpus: covariance from the brane gauge action,
 and the grading from the electron/photon chirality letter.
+
+## Both premises from the tower (owner, 2026-12-13: "work all tractable")
+
+All in `YukawaCovariantVertexWords.lean`, section `TowerPremises`. lean-direct exit 0, sorry-free. Axioms are
+the standard Mathlib ones (`propext`, `Classical.choice`, `Quot.sound`).
+
+* **Covariance is a consequence, not a premise.**
+  * `fullTwist_three`: Δ₃² = Δ₂²·J₂.
+  * `fullTwist_comm_a`: Δ₃² commutes with s₀; this uses only the braid relation.
+  * So J₂ is the ratio of the full twists of two consecutive tower levels. Its commuting with the old strand
+    follows from the centrality of the full twist.
+* **Okounkov–Vershik count in Lean.** `centraliser_H2_in_H3`: given that the six reduced words form a basis
+  and h ≠ 0, every element commuting with s₀ is α + β s₀ + γ J₂ + δ s₀J₂. With
+  `centraliser_classical_zero_form`, the classically vanishing ones are (c + d s₀)(J₂ − 1). The "six words
+  are a basis" input is a hypothesis; it is standard for H₃ and is not built here.
+* **The chirality split is forced by one crossing.**
+  * `lineL_eigen` and `lineR_eigen`: Π_L and Π_R are the q and −q⁻¹ eigenprojectors of the crossing.
+  * `lineIdempotent_classify`: over a field, with 1 and s independent and 2 ≠ 0, the only idempotents
+    a + b s with b ≠ 0 are Π_L/[2] and Π_R/[2].
+  * So the grading needs no NCG input. Only the label "left" for the q-eigenspace is a convention, and so is
+    the choice of which crossing.
+* **What still keeps the rows Conditional.**
+  * The identification "this element is the Yukawa vertex / covariant derivative" is an ansatz, by the owner
+    framing of 2026-11-18, and is never a theorem. What is now derived is uniqueness inside that ansatz:
+    D = (old-level central coefficient)·(J₂ − 1), and Yukawa = the grading-odd part of the Higgs word.
+  * The Higgs word T(2,8) and the vertex counts remain choices.
+  * Only k = 3 is done; general k needs the Δ_k² = Δ_{k−1}²·J_k induction and the general centraliser.
