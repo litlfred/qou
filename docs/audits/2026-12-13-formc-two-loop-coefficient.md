@@ -330,3 +330,58 @@ premise class itself was found. It stays inside `DiracZeroModeLine`.
 
 **Status.** `DiracZeroModeLine` and `c₂` stay **Conditional**. The premise is now down to the Bose
 statistics of one zero-mode line; its weight is derived.
+
+## Addendum 6 — the `1/n` and the `(2π)⁻¹` (2026-12-13)
+
+Owner, 2026-12-13: "keep working".
+
+**Lean** (`ModularSlotRealisation.lean`, sorry-free):
+- `fock_trace_modular`: `Σₖ (λ e^{−E})ᵏ = (1 − λ e^{−E})⁻¹`, the Fock trace of `Δᴺ e^{−EN}` for one
+  Bose mode (`λ = 1`: the plain partition function).
+- `bose_logZ_modular`: `Σₙ n⁻¹ (e^{−nE} − λⁿ e^{−nE}) = log(1 − λ e^{−E}) − log(1 − e^{−E})
+  = log Z₁(E) − log Z_λ(E)`.
+
+So, once the slot is a Bose line, the `1/n` is not a choice: it is the expansion of the log of the
+Fock trace, and each mode's slot integrand is `log Tr(e^{−EN}) − log Tr(Δᴺ e^{−EN})`. The `(2π)⁻¹`
+divides out the angle of the plane: `∫ e^{−n w|p|} w² d²p = 2π/n²` (`bosePlane_weighted_term`), so
+`(2π)⁻¹ w² ∫` is the radial measure and the result is `w`-independent.
+
+**Not done:** exchanging the sum over `n` with the plane integral, which would state the slot as
+`(2π)⁻¹ w² ∫ (log Z₁ − log Z_λ)(E(p)) d²p` directly.
+
+**Updated premise status.** Of the four slot questions: (2) `q⁻²` per winding is derived (Markov =
+modular eigenvalue); (3) `1/n` is the Bose log-trace and `(2π)⁻¹` the angular measure, given a Bose
+line; (4) `w²` is a Jacobian. Open: (1) why the slot is a thermal Bose line at all. `DiracZeroModeLine`
+and `c₂` stay Conditional on that one premise.
+
+## Addendum 7 — q-exact version: the q-oscillator Fock trace and the q-polylogs (2026-12-13)
+
+Owner, 2026-12-13: "can we do q-exact version? relation to dilogs/polylogs?", then card "Which q-exact
+version of the slot should we build?" → **A, q-oscillator Fock trace**.
+
+**Lean (sorry-free):**
+- Core `ModularSlotWeight`: `one_sub_modular_pow` (`1 − q⁻²ⁿ = (q − q⁻¹) q⁻ⁿ [n]_q`, so
+  `δ = (q − q⁻¹) Σₙ q⁻ⁿ [n]_q / n³`); `modular_pow_eq_qInt` (`qⁿ (1 − λⁿ) = (q − q⁻¹) [n]_q`).
+- Realisation `ModularSlotRealisation`:
+  - `qOscillator_logTrace`: for `0 ≤ x, p < 1`, `Σₙ xⁿ/(n(1 − pⁿ)) = Σₖ −log(1 − x pᵏ) = log 1/(x;p)_∞`.
+    This is the log Fock trace of a q-oscillator (Euler / Faddeev–Kashaev compact q-dilogarithm).
+    At `p = λ = q⁻²` the coefficients are `qⁿ/((q − q⁻¹) n [n]_q)`, the corpus Li₂^q coefficients
+    (`li2qCoeff = 1/(n[n]_q)`) up to the factor `qⁿ/(q − q⁻¹)`.
+  - `deltaB3_eq_second_difference`: `δ = Λ(1) − 2Λ(λ) + Λ(λ²)` with the q-trilogarithm
+    `Λ(t) = Σₙ tⁿ/(n³(1 − λⁿ))`. Termwise `(1 − 2λⁿ + λ²ⁿ)/(1 − λⁿ) = 1 − λⁿ`.
+
+**Relations.**
+- Classical: `δ = Li₃(1) − Li₃(λ)` (first difference of Li₃); its germ's linear term is `ζ(2) = Li₂(1)`.
+- q-exact: `δ` is the **second** modular difference of the q-oscillator trilog `Λ`. The extra `1/n²` over
+  the q-dilog is the plane integral `∫ e^{−nw|p|} w² d²p/(2π) = 1/n²`. Per mode, the q-oscillator log
+  trace `L(x) = log 1/(x;λ)_∞` satisfies `L(x) − L(λx) = −log(1 − x) = log Z₁` (shift `k ↦ k+1`), so
+  the classical per-mode slot `log Z₁(x) − log Z₁(λx)` is `L(x) − 2L(λx) + L(λ²x)`. (This per-mode
+  shift is stated, not yet in Lean.)
+- Nothing new is fitted: `λ` is the modular eigenvalue already derived.
+
+**Backups.** B (q-integer plane measure `1/[n]_q²`): under A the coefficient is
+`qⁿ/((q − q⁻¹) n² [n]_q)`, not `1/[n]_q³`; B would be a separate Reading and is not adopted.
+C (Faddeev `Φ_b`): not attempted; it lives at `|q| = 1`.
+
+**Status.** This rewrites `δ` exactly in q-polylog form. It does not derive the premise (why a Bose
+line); `DiracZeroModeLine` and `c₂` stay **Conditional**.

@@ -43,4 +43,21 @@ theorem winding_pow {q qi a b : R} (hq : q * qi = 1) (hab : a = q ^ 2 * b) (n : 
 theorem quantumK_modular {q qi : R} (hq : q * qi = 1) : qi = qi ^ 2 * q :=
   modular_eigen hq (by linear_combination (-q) * hq)
 
+/-- **The modular weight in q-integers.** If `(q - qi) N = qⁿ - qiⁿ` (so `N = [n]_q`), then
+`1 - (qi²)ⁿ = (q - qi) qiⁿ N`. So `δ = (q − q⁻¹) Σₙ q⁻ⁿ [n]_q / n³`. -/
+theorem one_sub_modular_pow {q qi N : R} (hq : q * qi = 1) (n : ℕ)
+    (hN : (q - qi) * N = q ^ n - qi ^ n) : 1 - (qi ^ 2) ^ n = (q - qi) * qi ^ n * N := by
+  have h1 : q ^ n * qi ^ n = 1 := by rw [← mul_pow, hq, one_pow]
+  have h2 : (qi ^ 2) ^ n = qi ^ n * qi ^ n := by rw [← pow_mul, ← pow_add]; ring_nf
+  rw [h2]
+  linear_combination (-1) * h1 + (-qi ^ n) * hN
+
+/-- **The q-oscillator coefficient is the Li₂^q coefficient.** With `λ = qi²` and `N = [n]_q`,
+`qⁿ (1 - λⁿ) = (q - qi) N`, so `xⁿ / (n (1 - λⁿ)) = qⁿ xⁿ / ((q - qi) n [n]_q)`. -/
+theorem modular_pow_eq_qInt {q qi N : R} (hq : q * qi = 1) (n : ℕ)
+    (hN : (q - qi) * N = q ^ n - qi ^ n) : q ^ n * (1 - (qi ^ 2) ^ n) = (q - qi) * N := by
+  have h1 : q ^ n * qi ^ n = 1 := by rw [← mul_pow, hq, one_pow]
+  rw [one_sub_modular_pow hq n hN]
+  linear_combination ((q - qi) * N) * h1
+
 end QOU.Core.ModularSlotWeight
