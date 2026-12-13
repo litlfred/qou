@@ -26,3 +26,9 @@ Closed post-merge: landed on origin/main in PR #13281 (5e04a8b474d).
 
 ## 2026-12-13 — REOPENED (rule 13a, bean qou-03xy)
 Reopened by thread "Fix SM bookkeeping beans" under AGENTS.md rule 13a (owner, 2026-09-06: *"Don't close beans with open conjectures!!!"*). This bean's subject, the strong-part deficit (Pb208 needs ~2504 MeV, has 1769; ACCURACY.md §5.1 P1), is still open: the W6 bond-port reading is a Conditional row (`QOU/Nuclear/BondFundamentalPortConjecture.lean`, class `BondUsesOneFundamentalPort`, no instance), and the qou-brng close (PR #13472) found the bond network supplies no positive many-body term, leaving ~10.6 MeV at ⁴He to be found here. The 2026-12-09 "closed post-merge" line recorded that PR #13281 landed, not that the deficit was derived. Stays open until derived (compiled sorry-free Lean, no measured value in the proof), named as a premise (N-table row), or recorded as an honest scope-(a) negative.
+
+## 2026-12-13 — #14125 attacks 1 and 2 (PR #14137, issue #14136), scope (a)
+- Attack 1 negative: clique cluster coefficients of the cup-cap network under P1 (c3bar +0.014/+0.029, c4bar -0.159/-0.137 bond, over/under) give R-1 <= +0.016 and negative once tets count, vs observed +0.093..+0.026, wrong A-shape. The deficit is not a bond-network cluster term.
+- Lean (PortRuleBondCountBound.lean): P1 graphs have 2|E| <= 3A; a K4 alpha is saturated. Bonds give <= 4.43 MeV/A, so the missing half must come from cells. 6Li <= 9 bonds (26.58 MeV, -16.9 %), alpha+d 7 bonds.
+- Caution: nucleon-cell terms depend on the strand route (one P1 route gives a negative trace ratio for 4He ppnn). Next: Haar average over strand routes for K4 cells.
+Still open; do not close (rule 13a).
