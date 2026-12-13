@@ -119,3 +119,44 @@ incoherence, Fermi-sea isotropy, `n_e`, `τ` or `m*`. Those are where textbook p
 Open questions recorded for the owner (not acted on): whether the rank-two strand space is spin
 or weak isospin (D3), and whether to add D1 as a comparison remark beside the fine-structure
 observation.
+
+## 6. Item D3 attacked: where can the spin factor 2 come from? (2026-12-13, after the owner's "how resolve... need other lit?")
+
+Literature check: none of Kähler 1962, Becher–Joos 1982, Rabin 1982, Fröhlich–Gabbiani 1990
+or Wen 1992 is in `library/INDEX.md`. arxiv.org is still blocked, so the statements below lean
+on standard results and are marked where they do.
+
+**6a. No internal invariant of the strand category separates spin from isospin (scope b,
+given the category).** The ribbon twist and the Frobenius–Schur indicator are the invariants
+that encode statistics. For the self-dual U_q(sl₂) fundamental (the rank-two strand space
+under convention D, see the 2026-12-06 weak-doublet audit) the indicator is −1, so the
+fundamental is pseudoreal, and this holds for *every* SU(2) doublet. Spin-½ and weak isospin
+are both SU(2) doublets, so no computation inside this category can tell them apart.
+Which SU(2) rotates space is information external to the category. This is the same
+separation the Coleman–Mandula theorem enforces between internal and spacetime symmetry.
+So the twist test proposed in the thread cannot settle D3, and it was not run.
+
+**6b. The weak doublet cannot supply the conductance factor 2 (scope b, conditional on the
+Standard Model charge assignment).** Landauer's factor 2 needs two degenerate states that
+*both carry charge e*. The weak doublet's states are (ν_L, e_L), with charges Q = T₃ + Y/2 =
+(0, −1) for Y = −1. Only one of them conducts, so the weak doublet gives a factor 1 to the
+charge conductance, never 2. If the rank-two strand space is the weak doublet (the N46
+reading), then spin degeneracy needs a **second**, independent doublet. The charges
+themselves are imported, since QOU has no derived electric charge (row D2).
+
+**6c. A candidate second doublet already sits in the corpus, untested.** The odd Dirac
+operator of `thm:cellular-dirac-bridge` is the Kähler–Dirac operator d + δ on cochains. On a
+d-dimensional complex the 2^d cochain components of a cell decompose as
+2^⌊d/2⌋ spinor × 2^⌈d/2⌉ "tastes" (Kähler 1962; Becher–Joos 1982; Rabin 1982). For d = 3
+this is 8 = **2 spin** × 4 tastes. The 2 would then be a spin-½ doublet acted on by lattice
+rotations, independent of the weak doublet. The cost is the 4 tastes. This is
+Nielsen–Ninomiya doubling, and it is the same obstruction the N-table premise **P-chiral**
+(owner ruling 2026-12-13, PR #14091) already names. A spin route through Kähler–Dirac
+therefore inherits P-chiral rather than adding a new premise. Not yet done: the
+corpus's complex is 2-dimensional in that theorem, and the d = 3 decomposition has not been
+written or checked in Lean.
+
+**Net.** D3 now splits cleanly. The rank-two strand space cannot be the conductance spin
+(6b), and nothing internal can make it spin (6a). The live candidate is the Kähler–Dirac
+spinor (6c), at the price of P-chiral. Literature to ingest for 6c: Kähler 1962, Becher and
+Joos 1982, Rabin 1982. For item D1 (charge quantum per strand): Wen 1992, Fröhlich and Zee 1991.
