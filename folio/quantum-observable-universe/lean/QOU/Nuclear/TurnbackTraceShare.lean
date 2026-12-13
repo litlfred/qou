@@ -1,5 +1,4 @@
 import Mathlib.Algebra.Algebra.Basic
-import Mathlib.Algebra.Module.LinearMap.Defs
 import Mathlib.Tactic.NoncommRing
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
@@ -14,7 +13,8 @@ Thread "Derive deuteron unlike-share from spin-isospin" (owner, 2026-12-13: "try
 `computations/probes/bulk_share_turnback_trace/PREREGISTRATION.md`.
 
 Let `σ` be a Hecke generator in an `R`-algebra `A`, with `σ² = (q − u)·σ + 1` and `q·u = 1`, and let
-`tr : A →ₗ[R] R` be a Markov trace with `tr 1 = 1` and `tr σ = z`, where `z` is the convention-D
+`tr : A → R` be a Markov trace, recorded only through `tr (x − y) = tr x − tr y`,
+`tr (algebraMap r) = r` (so `tr 1 = 1`) and `tr σ = z`, where `z` is the convention-D
 weight, `z·(q² + 1) = q³`. The turnback is `E = q − σ`. Proved here, with no measured value and over a
 generic commutative ring:
 
@@ -61,22 +61,24 @@ theorem turnback_sq {q u : R} {σ : A} (hqu : q * u = 1)
     _ = (algebraMap R A q + algebraMap R A u) * (algebraMap R A q - σ) := by
         rw [hc, hH, h1, map_add]; noncomm_ring
 
-variable (tr : A →ₗ[R] R)
+variable (tr : A → R)
 
 /-- The trace of the turnback is `q − tr σ`. -/
-theorem trace_turnback {q : R} {σ : A} (h1 : tr 1 = 1) : tr (turnback q σ) = q - tr σ := by
+theorem trace_turnback {q : R} {σ : A} (hsub : ∀ x y : A, tr (x - y) = tr x - tr y)
+    (halg : ∀ r : R, tr (algebraMap R A r) = r) : tr (turnback q σ) = q - tr σ := by
   unfold turnback
-  rw [map_sub, Algebra.algebraMap_eq_smul_one, map_smul, h1, smul_eq_mul, mul_one]
+  rw [hsub, halg]
 
 /-- Open plus closed: `tr σ + tr E = q`. -/
-theorem trace_open_add_closed {q : R} {σ : A} (h1 : tr 1 = 1) :
-    tr σ + tr (turnback q σ) = q := by
-  rw [trace_turnback tr h1]; ring
+theorem trace_open_add_closed {q : R} {σ : A} (hsub : ∀ x y : A, tr (x - y) = tr x - tr y)
+    (halg : ∀ r : R, tr (algebraMap R A r) = r) : tr σ + tr (turnback q σ) = q := by
+  rw [trace_turnback tr hsub halg]; ring
 
 /-- Convention D: `tr E · (q² + 1) = q`, i.e. `tr E = q/(q² + 1) = 1/[2]`. -/
-theorem trace_turnback_mul {q z : R} {σ : A} (h1 : tr 1 = 1) (hz : tr σ = z)
+theorem trace_turnback_mul {q z : R} {σ : A} (hsub : ∀ x y : A, tr (x - y) = tr x - tr y)
+    (halg : ∀ r : R, tr (algebraMap R A r) = r) (hz : tr σ = z)
     (hD : z * (q ^ 2 + 1) = q ^ 3) : tr (turnback q σ) * (q ^ 2 + 1) = q := by
-  rw [trace_turnback tr h1, hz]
+  rw [trace_turnback tr hsub halg, hz]
   linear_combination -hD
 
 end Algebra
@@ -141,15 +143,16 @@ variable {A : Type*} [Ring A] [Algebra R A]
 /-- **Primary conjecture (no instance).** A closed (bulk) edge carries the turnback `E = q − σ`:
 its share is `tr E`. An open edge carries `σ`, with share `tr σ = z_D` (`OneCellEdgeShareRule`).
 This is the reading; it is not derived. -/
-class ClosedEdgeCarriesTurnback (tr : A →ₗ[R] R) (q : R) (σ : A) (s : R) : Prop where
+class ClosedEdgeCarriesTurnback (tr : A → R) (q : R) (σ : A) (s : R) : Prop where
   closed : s = tr (turnback q σ)
 
 /-- Under the reading, the closed share is `1/[2]` (convention D) and satisfies A7. -/
-theorem closedLinkMirror_of_turnback (tr : A →ₗ[R] R) {q u z w s : R} {σ : A}
-    (h1 : tr 1 = 1) (hz : tr σ = z) (hD : z * (q ^ 2 + 1) = q ^ 3)
+theorem closedLinkMirror_of_turnback (tr : A → R) {q u z w s : R} {σ : A}
+    (hsub : ∀ x y : A, tr (x - y) = tr x - tr y)
+    (halg : ∀ r : R, tr (algebraMap R A r) = r) (hz : tr σ = z) (hD : z * (q ^ 2 + 1) = q ^ 3)
     (hw : w * (q ^ 2 + 1) = q) [h : ClosedEdgeCarriesTurnback tr q σ s] :
     ClosedLinkMirrorShare.ClosedLinkShareIsFramedAndMirrorInvariant s q u w := by
-  have hs : s * (q ^ 2 + 1) = q := by rw [h.closed]; exact trace_turnback_mul tr h1 hz hD
+  have hs : s * (q ^ 2 + 1) = q := by rw [h.closed]; exact trace_turnback_mul tr hsub halg hz hD
   exact closedLinkMirror_of_value hs hw
 
 end Ordered
