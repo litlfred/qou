@@ -5,10 +5,20 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-13T12:35:57Z
-updated_at: 2026-12-13T13:05:28Z
+updated_at: 2026-12-13T17:11:40Z
 parent: qou-4iop
 ---
 
 Thread 'Derive CKM and PMNS texture parameters'. Issue #14087, PR #14089. Results (exact probe, preregistered): H0(K) of Bring = V4 x sign of S5; 3-dim generation space needs a point stabiliser S4 (premise). In S4 on 3': four PMNS residual patterns (TBM, democratic, BM, one-zero), TBM not unique => G_e=Z3 premise; theta13=0 => (t1,t2) free. No hierarchical CKM from residual pairs (scope a). GJ factor 3 leading order only (m_mu/m_s = 3 - 8eps^2/3); y_d=3y_e redundant given texture det. Scorecard CKM row mixes arms per observable (owner call). Open: Lean consolidation of GJ class (drop redundant field, exact trace/det fields), N-table rows N-flavour-1..4, scorecard arm fix — all need owner OK. Stays open: underlying conjectures open.
 
 2026-12-13 13:2xZ: owner card 'Also fix scorecard CKM arm' applied on PR #14089 (single unframed CKM arm, GJ determinant reciprocity, N55-N58 admitted). Strangler diff clean (13 ratchets), lean-direct exit 0, KG PASS. Identification vs choice + conditional->derived tables in docs/audits/2026-12-13-flavour-texture-derivation-results.md: v_ud_cayley and g_A are identifications (trivial instance); CKM, PMNS, heavy-quark rows cannot be Derived by proof, they rest on N55-N58 and other premises. Stays open: premises are named, not derived.
+
+
+2026-12-13 17:50Z (PR 14089). Preregistered probes, all run:
+- P2: Hecke T_w lift. theta13 depends on the Z3 lift (0 / 0.0026 / 0.0039).
+- P2b: R-matrix / vertex-operator lift with the Jucys-Murphy spectral parameter. R_1 = 0 on (3,1) and every order-3 lift is nilpotent, so there is no table.
+- P4: weak generation strand gives G_nu = Z2. The trimaximal angle is fixed only by the Gelfand-Tsetlin basis, and the readout still depends on the lift (6 values). The split-respecting Z3 gives theta13 = 0.
+- Conclusion: the open datum is the charged-lepton residual Z3 generator. N57 stays.
+- Also: P3 (M_R) and Q2 (quantum pressure) are not posable; Q1 m_s/mhat = 2[3][4]-1 = 24.02 is Selected via N40.
+- T2/T4 Lean is over CommRing; the strangler check is clean.
+Conjectures remain open, so this bean stays in-progress.
