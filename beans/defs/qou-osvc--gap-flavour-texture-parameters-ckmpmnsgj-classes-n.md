@@ -28,3 +28,9 @@ Conjectures remain open, so this bean stays in-progress.
 2026-12-13 18:40Z P6: the photon sign rule gives mirror γγ words of equal length, so the orientation is not fixed; values 0.0023 / 0.446. P7: charged-lepton corrections give 0.00233 (GJ) / 0.00242 (hbar_q^2/2Vol41), about 9x short. All data-free sources give O(0.002-0.004); theta13 stays N57 (an angle premise). Stays in-progress.
 
 2026-12-13 18:55Z P8 (owner q-hyperbolic question): the involutive lift t_i=(sigma_i - sinh l)/cosh l gives theta13 = 0 EXACTLY for all Z3 lifts, and the orientation ambiguity disappears. P2-P6 nonzero values were artefacts of the sigma normalisation. mu-tau stays exact; theta12 deforms (0.338/0.329). N57 = mu-tau breaking premise. Next formal step: Lean lemma that an involutive Klein lift forces the reactor entry to 0. Stays in-progress.
+
+## 2026-12-13 17:5xZ — P9 + Lean coverage (commit 50025c71e)
+- Lean (sorry-free, T2): QHyperbolicKleinReactorZero.lean (involution + reactor-zero lemma), FlavourMuTauStructural.lean (6 structural assertions of P2b–P9).
+- P9: separate weak braid parameter (N30 arms) keeps μ–τ exact; scope-(a) negative. μ–τ breaking needs H1 (non-involutive ν generator), H2 (non-self-adjoint, e.g. CP-twisted) or H3 (charged-lepton lift moves the common vector).
+- Not proved in Lean: the q₀ numbers (need interval arithmetic) and the P2b nilpotency / P9 H3 checks (need the √-entry seminormal matrices; archimedean).
+- Open: N57 = μ–τ breaking premise. Bean stays in-progress.
