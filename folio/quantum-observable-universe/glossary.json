@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-11T02:01:11.878Z",
+  "generated": "2026-12-13T12:31:40.290Z",
   "paper": "quantum-observable-universe",
   "entries": [
     {
@@ -361,6 +361,15 @@
       "block": "def:fermion-boson-decomposition",
       "kind": "definition",
       "lean": "qou:QOU.Fermion"
+    },
+    {
+      "slug": "braid-closure",
+      "chapter": "quantum-universes",
+      "chapterTitle": "Quantum Universes",
+      "section": "Closed diagrams, traces and observers",
+      "block": "def:braid-closure",
+      "kind": "definition",
+      "lean": "qou:QOU.PreTranscription.T0BraidClosureMarkov.braidClosure"
     },
     {
       "slug": "braid-group",
@@ -1713,6 +1722,15 @@
       "lean": "qou:QOU.StandardModel.GaugeActionGroupoid"
     },
     {
+      "slug": "gibbs-weight",
+      "chapter": "observations",
+      "chapterTitle": "Physical Observations",
+      "section": "Conditional hypotheses: port budgets, weak $\\beta$-functionals, and lepton relations",
+      "block": "def:gibbs-weight",
+      "kind": "definition",
+      "lean": "qou:QOU.Nuclear.GibbsVertexState.gibbsUp"
+    },
+    {
       "slug": "gluon",
       "chapter": "knots-particles-confinement",
       "chapterTitle": "Knots, Particles, and Confinement",
@@ -2634,7 +2652,7 @@
       "slug": "named-choice-n1",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2643,7 +2661,7 @@
       "slug": "named-choice-n10",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2652,7 +2670,7 @@
       "slug": "named-choice-n11",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2661,7 +2679,7 @@
       "slug": "named-choice-n12",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2670,7 +2688,7 @@
       "slug": "named-choice-n13",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2679,7 +2697,7 @@
       "slug": "named-choice-n14",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2688,7 +2706,7 @@
       "slug": "named-choice-n15",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2697,7 +2715,7 @@
       "slug": "named-choice-n16",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2706,7 +2724,7 @@
       "slug": "named-choice-n17",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2715,7 +2733,7 @@
       "slug": "named-choice-n18",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2724,7 +2742,7 @@
       "slug": "named-choice-n19",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2733,7 +2751,7 @@
       "slug": "named-choice-n2",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2742,7 +2760,7 @@
       "slug": "named-choice-n20",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2751,7 +2769,7 @@
       "slug": "named-choice-n21",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2760,7 +2778,7 @@
       "slug": "named-choice-n22",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2769,7 +2787,7 @@
       "slug": "named-choice-n23",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2778,7 +2796,7 @@
       "slug": "named-choice-n24",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2787,7 +2805,7 @@
       "slug": "named-choice-n25",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2796,7 +2814,7 @@
       "slug": "named-choice-n26",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2805,7 +2823,7 @@
       "slug": "named-choice-n27",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2814,7 +2832,7 @@
       "slug": "named-choice-n28",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2823,7 +2841,7 @@
       "slug": "named-choice-n29",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2832,7 +2850,7 @@
       "slug": "named-choice-n3",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2841,7 +2859,7 @@
       "slug": "named-choice-n30",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2850,7 +2868,7 @@
       "slug": "named-choice-n31",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2859,7 +2877,7 @@
       "slug": "named-choice-n32",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2868,7 +2886,7 @@
       "slug": "named-choice-n33",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2877,7 +2895,7 @@
       "slug": "named-choice-n34",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2886,7 +2904,7 @@
       "slug": "named-choice-n35",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2895,7 +2913,7 @@
       "slug": "named-choice-n36",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2904,7 +2922,7 @@
       "slug": "named-choice-n37",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2913,7 +2931,7 @@
       "slug": "named-choice-n38",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2922,7 +2940,7 @@
       "slug": "named-choice-n39",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2931,7 +2949,7 @@
       "slug": "named-choice-n4",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2940,7 +2958,7 @@
       "slug": "named-choice-n40",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2949,7 +2967,7 @@
       "slug": "named-choice-n41",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2958,7 +2976,7 @@
       "slug": "named-choice-n42",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2967,7 +2985,7 @@
       "slug": "named-choice-n43",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2976,7 +2994,7 @@
       "slug": "named-choice-n44",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2985,7 +3003,7 @@
       "slug": "named-choice-n45",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2994,7 +3012,7 @@
       "slug": "named-choice-n46",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -3003,7 +3021,7 @@
       "slug": "named-choice-n47",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -3012,7 +3030,7 @@
       "slug": "named-choice-n48",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -3021,7 +3039,7 @@
       "slug": "named-choice-n49",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -3030,7 +3048,52 @@
       "slug": "named-choice-n5",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n50",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n51",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n52",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n53",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n54",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -3039,7 +3102,7 @@
       "slug": "named-choice-n6",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -3048,7 +3111,7 @@
       "slug": "named-choice-n7",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -3057,7 +3120,7 @@
       "slug": "named-choice-n8",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -3066,7 +3129,7 @@
       "slug": "named-choice-n9",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -3286,6 +3349,15 @@
       "block": "rem:glossary-ordinal",
       "kind": "remark",
       "lean": null
+    },
+    {
+      "slug": "orientation-annulus-index",
+      "chapter": "brings-surface",
+      "chapterTitle": "Bring's Surface",
+      "section": "The genus-ideal filtration",
+      "block": "def:orientation-annulus-index",
+      "kind": "definition",
+      "lean": "qou:QOU.BringsSurface.LinkAnnulusGenerationIndex.genIndex"
     },
     {
       "slug": "parabolic-hecke-subalgebra",
@@ -3807,7 +3879,7 @@
       "section": "Surface-integral entropy, temperature, pressure, and fibre knot volume",
       "block": "def:quantum-pressure",
       "kind": "definition",
-      "lean": "qou:QOU.Information.boundaryPressure"
+      "lean": "qou:QOU.Information.QuantumPressureWellFormed.partitionZ"
     },
     {
       "slug": "quantum-pressure-gradient",
@@ -4188,6 +4260,15 @@
       "lean": null
     },
     {
+      "slug": "row-g-a-shared-g",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
       "slug": "row-g-a-zero",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
@@ -4396,6 +4477,33 @@
     },
     {
       "slug": "row-tau-n-coulomb",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-tau-n-inner-sharedg",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-tau-n-inner-sym3",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-tau-n-outer",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
       "section": "For physicists",
@@ -4962,6 +5070,15 @@
       "lean": null
     },
     {
+      "slug": "vertex-factor",
+      "chapter": "observations",
+      "chapterTitle": "Physical Observations",
+      "section": "Conditional hypotheses: port budgets, weak $\\beta$-functionals, and lepton relations",
+      "block": "def:vertex-factor",
+      "kind": "definition",
+      "lean": "qou:QOU.Nuclear.GibbsVertexState.legWeight"
+    },
+    {
       "slug": "vertex-operator",
       "chapter": "quantum-observable-universes",
       "chapterTitle": "Quantum Observable Universes",
@@ -5108,6 +5225,10 @@
   ],
   "duplicates": {
     "row-delta-m-np-borromean-quadrupole": [
+      "prose:accuracy-dashboard",
+      "prose:accuracy-dashboard"
+    ],
+    "row-tau-n-outer": [
       "prose:accuracy-dashboard",
       "prose:accuracy-dashboard"
     ]
