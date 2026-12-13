@@ -13,11 +13,7 @@ S = {"H2":("h2","H","H"),"HD":("deuterium-hydride","H","D"),"D2":("deuterium","D
      "Br2":("bromine","Br","Br"),"I2":("iodine","I","I"),"CO":("carbon-monoxide","C","O"),"NO":("nitric-oxide","N","O")}
 rows = {}
 for k,(d,A,B) in S.items():
-<<<<<<< HEAD
-    c = json.load(open(f"library/nist-webbook-{d}/constants.json")); c = c.get("X_1Sigma_g_plus", c.get("X_state", c))
-=======
     c = json.load(open(f"computations/data/nist-webbook-{d}/constants.json")); c = c.get("X_1Sigma_g_plus", c.get("X_state", c))
->>>>>>> 289fb826a40c4761de95cf3255e892cb618ce4a1
     mu = m[A]*m[B]/(m[A]+m[B])*amu
     rows[k] = (mp.mpf(c["r_e"]), mu, mp.mpf(c["omega_e_x_e"]))
 def wx(a_inv_A, mu):  # a in 1/Angstrom

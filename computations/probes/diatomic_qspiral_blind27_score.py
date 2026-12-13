@@ -18,9 +18,9 @@ for s in "AB":
 for r in rows: print(r)
 json.dump(rows, open(os.path.join(root, "docs/audits/diatomic/2026-12-12-qspiral-blind27-output.json"), "w"), indent=1)
 
-# P3: r_e(XY) vs 1/2 (r_e(X2) + r_e(Y2)), homonuclear rows from library/nist-webbook-*/constants.json or this blind set
+# P3: r_e(XY) vs 1/2 (r_e(X2) + r_e(Y2)), homonuclear rows from computations/data/nist-webbook-*/constants.json or this blind set
 homo = {"H": None, "N": 1.097685, "O": 1.20752, "F": 1.41193, "Cl": 1.9879, "Br": 2.28105, "I": 2.6663}
-hj = json.load(open(os.path.join(root, "library/nist-webbook-h2/constants.json")))
+hj = json.load(open(os.path.join(root, "computations/data/nist-webbook-h2/constants.json")))
 homo["H"] = float(hj["X_1Sigma_g_plus"]["r_e"])
 obs = {r["mol"]: r["obs"] for r in rows if r["obs"]}
 homo["C"] = obs.get("C2"); homo["S"] = obs.get("S2")
