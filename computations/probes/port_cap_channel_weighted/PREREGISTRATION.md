@@ -214,3 +214,19 @@ real part of `L` is exactly `r ln d`, so the cycle phases cancel between the two
 as the chirality-symmetric answer (and keeps failing at the deuteron). If P fails, the actual trace is reported
 and its `L/ln d` at `q₀` is compared with model F's `r`. No AME number enters beyond the Addendum C ratio test,
 which is rerun on whatever `L` comes out, with the same no-wiring rule.
+
+### Addendum D result (recorded after the run)
+
+`all_bonds_test.py`, witness `all-bonds-deuteron.witness.json`. D1, exact:
+
+- positive band: `T = q³ + q⁵ + q⁷ + q⁹ + 2q¹¹ + 2q¹³ = q³(q²+1)(2q⁸+q⁴+1)`, so `tr = d^{−5} · (2q¹² + q⁸ + q⁴)`;
+- negative band: the mirror, `tr = d^{−5} · (2q^{−12} + q^{−8} + q^{−4})`.
+
+**Prediction P fails.** The forest factor `d^{−r} = d^{−5}` survives exactly, but the four cycle bonds give a
+positive Laurent polynomial in `q^{±4}`, not a monomial `±q^{∓12}`. Its two chiral values do not cancel:
+`(2q¹²+q⁸+q⁴)(2q^{−12}+q^{−8}+q^{−4}) > 1`, so the cycles **reduce** the binding. At `q₀`, `L/ln d` = 1.5914
+(positive) and 4.2706 (negative), mean 2.931, against model F's `r = 5`.
+
+D2 (⁴He, 54 bonds) was not run: a real-valued evaluation at `q₀` with standard modules of dimension up to 297 and
+~1000 generators is beyond this session's exact-arithmetic budget. The Addendum C ratio test therefore cannot be
+rerun yet (it needs ⁴He and heavier nuclei); nothing is wired.
