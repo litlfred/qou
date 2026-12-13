@@ -82,6 +82,7 @@ from q_parameter import (
     TWO_Q as TWO_Q0, TWO_Q_ERR,
     Q_INV as Q_INV0, Q_INV_ERR,
     HBAR_Q_SQ_MP, VOL_4_1_MP, MASS_RATIO_MU_E_STR,
+    HBAR_Q_MP, HA_MP, E_CROSS_MP, S_SKEIN_MP,
 )
 from closed_form_tau_M import markov_z  # noqa: E402 — canonical convention-D z
 from q_parameter import Q_MP as Q0_MP  # noqa: E402 — mpf pin, not the f64 cast
@@ -222,41 +223,38 @@ def fmt_sym(expr):
     """Format a sympy expression for display, simplifying."""
     return simplify(expr)
 
+# Evaluate at q₀ in mpmath (the sympy expressions are exact rational functions
+# of q; lambdify to mpmath keeps the evaluation at the working precision rather
+# than collapsing to a binary64 `float(...)`).
+# δq is a 53-bit uncertainty: take its shortest decimal, not its binary expansion.
+_Q_ERR_MP = mpf(repr(Q_ERR))
+
+
+def _ev(expr, at):
+    return sp.lambdify(q, expr, "mpmath")(at)
+
+
+def _propagated_err(expr):
+    """|d expr / dq| · δq at q₀, with the derivative taken exactly in sympy
+    (was a finite difference of float64 evaluations)."""
+    return abs(_ev(sp.diff(expr, q), Q0_MP)) * _Q_ERR_MP
+
+
 # Evaluate Skein polynomials at q₀
-P_p_num = float(P_proton.subs(q, Q0))
-P_n_num = float(P_neutron.subs(q, Q0))
+P_p_num = _ev(P_proton, Q0_MP)
+P_n_num = _ev(P_neutron, Q0_MP)
 
 # Per-generator volumes at q₀
-proton_vol_nums = [float(V.subs(q, Q0)) for V in proton_vols]
-neutron_vol_nums = [float(V.subs(q, Q0)) for V in neutron_vols]
+proton_vol_nums = [_ev(V, Q0_MP) for V in proton_vols]
+neutron_vol_nums = [_ev(V, Q0_MP) for V in neutron_vols]
 
 # ── Error propagation for Skein polynomials ──────────────────────
-# Use numerical differentiation: dP/dq ≈ (P(q+h) - P(q-h)) / (2h)
-_h = Q_ERR * 100  # step size for numerical derivative
-_P_p_plus = float(P_proton.subs(q, Q0 + _h))
-_P_p_minus = float(P_proton.subs(q, Q0 - _h))
-_dP_p_dq = (_P_p_plus - _P_p_minus) / (2 * _h)
-P_p_err = abs(_dP_p_dq) * Q_ERR
-
-_P_n_plus = float(P_neutron.subs(q, Q0 + _h))
-_P_n_minus = float(P_neutron.subs(q, Q0 - _h))
-_dP_n_dq = (_P_n_plus - _P_n_minus) / (2 * _h)
-P_n_err = abs(_dP_n_dq) * Q_ERR
+P_p_err = _propagated_err(P_proton)
+P_n_err = _propagated_err(P_neutron)
 
 # Per-generator volume errors
-proton_vol_errs = []
-for V in proton_vols:
-    V_plus = float(V.subs(q, Q0 + _h))
-    V_minus = float(V.subs(q, Q0 - _h))
-    dV_dq = (V_plus - V_minus) / (2 * _h)
-    proton_vol_errs.append(abs(dV_dq) * Q_ERR)
-
-neutron_vol_errs = []
-for V in neutron_vols:
-    V_plus = float(V.subs(q, Q0 + _h))
-    V_minus = float(V.subs(q, Q0 - _h))
-    dV_dq = (V_plus - V_minus) / (2 * _h)
-    neutron_vol_errs.append(abs(dV_dq) * Q_ERR)
+proton_vol_errs = [_propagated_err(V) for V in proton_vols]
+neutron_vol_errs = [_propagated_err(V) for V in neutron_vols]
 
 # ── Topological mass formula: 𝔪(K) = Vol(K) / ℏ_q² ─────────────
 # Applied to the Borromean link for the nucleon mass scale.
@@ -284,12 +282,12 @@ borromean_mass_MeV_err = mp.sqrt(
 # ── Skein polynomial ratio (for Q-value usage) ──────────────────
 skein_ratio_n_p = abs(P_n_num) / abs(P_p_num)
 # Error: δ(n/p) = (n/p) × sqrt((δn/n)² + (δp/p)²)
-skein_ratio_err = skein_ratio_n_p * float(mp.sqrt(
+skein_ratio_err = skein_ratio_n_p * mp.sqrt(
     (P_n_err / abs(P_n_num))**2 + (P_p_err / abs(P_p_num))**2
-))
+)
 
 # Log ratio (used in Q-value spectral decomposition)
-log_q_ratio = float(mp.log(skein_ratio_n_p) / mp.log(Q0))
+log_q_ratio = mp.log(skein_ratio_n_p) / mp.log(Q0_MP)
 
 # CODATA mass ratio
 codata_ratio_n_p = M_N_MEV_VALIDATION / M_P_MEV_VALIDATION
@@ -343,22 +341,22 @@ print()
 
 print("  PROTON (uud):  ordering = [u, u, d]")
 for i, (V_num, V_err) in enumerate(zip(proton_vol_nums, proton_vol_errs)):
-    print(f"    V̂_{i}(q₀) ≈ {V_num:.10f} ± {V_err:.2e}")
+    print(f"    V̂_{i}(q₀) ≈ {mp.nstr(V_num, 13)} ± {mp.nstr(V_err, 4)}")
 
 print()
 print("  NEUTRON (udd):  ordering = [u, d, d]")
 for i, (V_num, V_err) in enumerate(zip(neutron_vol_nums, neutron_vol_errs)):
-    print(f"    V̂_{i}(q₀) ≈ {V_num:.10f} ± {V_err:.2e}")
+    print(f"    V̂_{i}(q₀) ≈ {mp.nstr(V_num, 13)} ± {mp.nstr(V_err, 4)}")
 
 # ── Step 4: Skein polynomials ─────────────────────────────────────
 
 print()
 print("─── Step 4: Skein polynomials P(q₀) = ∏ V̂_i(q₀) ───")
 print()
-print(f"  P_proton(q₀)  ≈ {P_p_num:.10f} ± {P_p_err:.2e}")
-print(f"  P_neutron(q₀) ≈ {P_n_num:.10f} ± {P_n_err:.2e}")
-print(f"  P_n/P_p       ≈ {skein_ratio_n_p:.10f} ± {skein_ratio_err:.2e}")
-print(f"  log_q(P_n/P_p) ≈ {log_q_ratio:.10f}")
+print(f"  P_proton(q₀)  ≈ {mp.nstr(P_p_num, 13)} ± {mp.nstr(P_p_err, 4)}")
+print(f"  P_neutron(q₀) ≈ {mp.nstr(P_n_num, 13)} ± {mp.nstr(P_n_err, 4)}")
+print(f"  P_n/P_p       ≈ {mp.nstr(skein_ratio_n_p, 13)} ± {mp.nstr(skein_ratio_err, 4)}")
+print(f"  log_q(P_n/P_p) ≈ {mp.nstr(log_q_ratio, 13)}")
 
 # ── Step 5: Topological mass formula ──────────────────────────────
 
@@ -388,7 +386,7 @@ print("MASS RATIOS AND Q-VALUE INPUTS")
 print("=" * 72)
 print()
 print(f"  Skein ratio P_n/P_p:")
-print(f"    P_n/P_p        ≈ {skein_ratio_n_p:.10f} ± {skein_ratio_err:.2e}")
+print(f"    P_n/P_p        ≈ {mp.nstr(skein_ratio_n_p, 13)} ± {mp.nstr(skein_ratio_err, 4)}")
 # `mp.nstr`, not a `:.10f` format spec: both CODATA masses are mpmath.mpf,
 # so the ratio is mpf and `mpf.__format__` rejects a float format spec.
 # This raised TypeError and aborted the producer BEFORE it wrote its
@@ -399,7 +397,7 @@ print(f"    Note: P_n/P_p is a combinatorial ratio from the transfer matrix,")
 print(f"    not a mass ratio. The two agree qualitatively (neutron is heavier)")
 print(f"    but differ quantitatively.")
 print()
-print(f"  log_q(P_n/P_p) = {log_q_ratio:.10f}")
+print(f"  log_q(P_n/P_p) = {mp.nstr(log_q_ratio, 13)}")
 print(f"  (This enters the Q-value spectral decomposition directly)")
 
 # ── Step 7: LaTeX-ready symbolic expressions ──────────────────────
@@ -443,15 +441,15 @@ w.set_description(
 w.set_content_block("thm:topological-mass")
 
 # ── Parameters ───────────────────────────────────────────────────
-w.add_parameter("q₀", Q0)
-w.add_parameter("q₀_err", Q_ERR)
-w.add_parameter("ℏ_q", HBAR_Q0)
-w.add_parameter("ℏ_q²", HBAR_Q_SQ0)
-w.add_parameter("Vol(4_1)", VOL_FIGURE_EIGHT)
-w.add_parameter("m_μ/m_e", MASS_RATIO_MU_E)
-w.add_parameter("HA", HA0)
-w.add_parameter("E_×", E_CROSS0)
-w.add_parameter("s_skein", S_SKEIN0)
+w.add_parameter("q₀", Q0_MP)
+w.add_parameter("q₀_err", _Q_ERR_MP)
+w.add_parameter("ℏ_q", HBAR_Q_MP)
+w.add_parameter("ℏ_q²", HBAR_Q_SQ_MP)
+w.add_parameter("Vol(4_1)", VOL_4_1_MP)
+w.add_parameter("m_μ/m_e", _MU_E_MP)
+w.add_parameter("HA", HA_MP)
+w.add_parameter("E_×", E_CROSS_MP)
+w.add_parameter("s_skein", S_SKEIN_MP)
 # Convention D via the canonical helper, carried as mpmath.mpf.
 # Was `1.0 / (Q0**0.5 + Q_INV0**0.5)` — convention C AND float64, written
 # straight into the witness.  Calling `markov_z` rather than re-spelling z
@@ -486,8 +484,8 @@ _mu_p_tension_ppb = (mu_e_from_vol - _MU_E_MP) / _MU_E_MP * mpf(10) ** 9
 w.add_assertion(
     "μ–p substrate tension in band (PREDICTION at the proton pin, not an identity)",
     computed=abs(_mu_p_tension_ppb),
-    expected=211.2,
-    tolerance=5.0,
+    expected=mpf("211.2"),
+    tolerance=mpf(5),
     unit="ppb",
     source=(
         "Vol(4_1)/ℏ_q²(proton) vs CODATA m_μ/m_e. Falsifiable: a drift outside "
@@ -498,8 +496,8 @@ w.add_assertion(
 
 w.add_assertion(
     "q₀ = 1 / (1 - ℏ_q)",
-    computed=Q0,
-    expected=1.0 / (1.0 - HBAR_Q0),
+    computed=Q0_MP,
+    expected=1 / (1 - HBAR_Q_MP),
     tolerance=1e-15,
     source="Definitional (q_parameter.py)",
 )
@@ -517,13 +515,13 @@ _qm = _json.loads(
     (_Path(__file__).resolve().parent / "q-pinning-50-digit.witness.json")
     .read_text(encoding="utf-8")
 )["q0Value"]
-_hbar_mu_sq = (1.0 - 1.0 / float(_qm)) ** 2
+_hbar_mu_sq = (1 - 1 / mpf(_qm)) ** 2
 
 w.add_assertion(
     "Vol(4_1)/ℏ_q² is definitional AT THE MUON PIN (the ideal CAL-2 layer)",
-    computed=VOL_FIGURE_EIGHT / _hbar_mu_sq,
-    expected=MASS_RATIO_MU_E,
-    tolerance=1e-5,
+    computed=VOL_4_1_MP / _hbar_mu_sq,
+    expected=_MU_E_MP,
+    tolerance=mpf("1e-5"),
     unit="dimensionless",
     source=(
         "Ideal-layer check. Tolerance 1e-5 absolute (~48 ppb) because the muon "
@@ -681,9 +679,9 @@ w.add_data("skein_ratio", {
 })
 
 w.add_data("error_budget", {
-    "q_relative_error": Q_ERR / Q0,
+    "q_relative_error": _Q_ERR_MP / Q0_MP,
     "CODATA_mass_ratio_rel_err": mpf(MASS_RATIO_MU_E_ERR) / _MU_E_MP,
-    "SnapPy_vol_rel_err": VOL_FIGURE_EIGHT_ERR / VOL_FIGURE_EIGHT,
+    "SnapPy_vol_rel_err": mpf(VOL_FIGURE_EIGHT_ERR) / VOL_4_1_MP,
     "dominant_uncertainty": "CODATA m_μ/m_e (2.2e-8 relative)",
     "P_p_rel_err": P_p_err / abs(P_p_num),
     "P_n_rel_err": P_n_err / abs(P_n_num),
