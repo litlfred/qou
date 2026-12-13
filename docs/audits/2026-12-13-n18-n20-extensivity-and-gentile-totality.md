@@ -94,6 +94,16 @@ All four: lean-direct exit 0 with `-DautoImplicit=false`; `#print axioms` = `pro
 
 **Reading.** The two structures are compatible: the Verma weights are a symmetry of Jimbo's pair channels, so the exclusion slot with the Verma weights follows from the cited exclusion principle once the slot levels are a weight basis of a matter strand's space (I1′). Only the Verma module's `K`-weights are used, not its `E`, `F` action or its own `R`-matrix; those do not align (finite `gl_n` fundamental against an infinite Verma). I1′ remains an identification, so the count is unchanged; if adopted, N20's fugacity half is a theorem and N20 narrows to its `q` half (the orientation). Finitely many levels; the infinite slot is the `t`-adic limit (not in Lean).
 
+## Follow-up 2: slot levels from the horizontal/vertical split of the frame coaction (owner question 2026-12-13 19:53Z)
+
+Lean: [`QOU/MassTheory/MTower/FramingLevelNotExclusive.lean`](../../folio/quantum-observable-universe/lean/QOU/MassTheory/MTower/FramingLevelNotExclusive.lean).
+
+Corpus: `prop:mtower-verma-origin` derives the weights `K_m = q^{−(2m+1)}` as the de-framing of a one-strand framing `m`; `rem:dirac-operator-origin` splits the frame coaction into a vertical part (fibre, Jackson dilation, framing) and a horizontal part (`T_q = q^{−1}π_H + π_V`). The question: does that split make slot levels into strand states, so that the exclusion principle gives one quantum per level?
+
+Result (scope (a), negative for one-per-level). Reading framing as vertical makes it a **central grading** on a strand's space `V`, not a label of `V`'s basis. Two strands at the same framing level carry one common scalar, and the braiding still acts on `V`'s own labels. For the derived rank two, the `−q⁻¹` channel of `V ⊗ V` is one-dimensional and nonzero (`wedge_isSign`, `wedge_ne_zero`), and grading both strands by the same level weight keeps it there (`sameLevel_pair_isSign`, `sameLevel_pair_ne_zero`). So two strands may share a framing level: the vertical reading gives up to `rank V = 2` quanta per level, a spin-doubled exclusion slot (classical character `(1 + xK_m)²`), not the one-quantum factor `1 + xK_m` of the current chart.
+
+What the split does give: the horizontal/vertical separation is the reason the Verma weights and Jimbo's braiding commute (`braid_gradePair`: vertical grading, horizontal braiding). To get one quantum per level from it, the strand's internal state must also be fixed (one state of `V` per level, a polarisation). That is a further choice, not a consequence of the split. lean-direct exit 0; axioms standard.
+
 ## Not shown
 
 The `t`-adic Gentile statement in Lean; a derivation of I1 on any module; a proof that the cost is a
