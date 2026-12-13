@@ -308,3 +308,14 @@ Owner 2026-12-13: "Still open: that End(1_a) is generated freely, as a commutati
 | `evalPresheaf_binaryGluing` | if `M` is a group (all values invertible) it glues along binary unions |
 
 Two caveats, both stated in the file. Gluing needs cancellation (uniqueness) and division (existence), so for scalars that are not units the scalar part need not glue; this matches the earlier result that the units of the vacuum presheaf glue. And the sections over `∅` are the scalars `M`, not a point, so the empty-cover condition of a join sheaf fails by design: the empty stage still carries the base scalars. The model takes commuting events; that is no loss for End(1) by §8f.
+
+## 8i. Relations that survive restriction (Lean: `T0RelationQuotientPresheaf.lean`)
+
+The other way to keep relations is to impose them on the event monoid and ask that restriction respect them. A relation on multisets of events is *deletion-stable* if, whenever two multisets are related, they stay related after deleting every event outside any stage `a`.
+
+| Lean | Statement |
+|---|---|
+| `quotientPresheaf` | for a deletion-stable congruence, the quotients of the stages form a presheaf of monoids |
+| `deletionStable_loop_forces_trivial` | if a deletion-stable congruence relates a loop event `ℓ` to a distinct event `d`, it also relates the empty multiset to `d` |
+
+Read with `d` the scalar event δ: the relation "loop = δ" can only be deletion-stable if δ = 1. Deleting the loop from a stage that keeps δ leaves "nothing = δ". So the QOU loop relation is not something restriction can respect by deletion. Restriction has to evaluate removed events to scalars, which is §8h. All proofs are sorry-free; axioms are `propext`, `Classical.choice`, `Quot.sound`.
