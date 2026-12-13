@@ -114,3 +114,13 @@ Standard Model and structural results in the window (#14078 vertex graph, #14083
 ## 5. Recommendation
 
 Rank 1 and Rank 2 together (one preregistration, two probes) are the best use of the next thread: they use only existing engines, they attack the largest error (the strong deficit), and they give the first many-body test on a light nucleus. Rank 3 is the best attack on β-decay. Ranks 4 and 5 are smaller and carry a known selection hazard. This is a judgement, not a finding.
+
+## Addendum (2026-12-13, 21:47Z): alpha-word transparency, from PR #14208
+
+Relayed by the Müger-centre thread. I have not re-run it; the figures are as reported in `docs/audits/2026-12-13-muger-centre-restriction-and-alpha-transparency.md` on PR #14208.
+
+- The bonded closed alpha word is nearly transparent: delta(alpha, alpha) = 0.001-0.009 and delta(alpha, N) = 0.022-0.056.
+- The preregistered |delta| < 0.05 test fails only in the negative-lift arm, at 0.052 and 0.056.
+- Spin 0 is not the mechanism (p0 = 0.816 with no lift), and the free alpha word is far from transparent.
+
+**Attack row (binding, inter-alpha term).** This is a partial structural reason why the inter-alpha binding term is small. Next step: F1, strand sharing as an independence polynomial, whose Mayer sign wall is preregistered in #14208 and has not been run. Scope (a) until F1 or a proved invariant settles it.
