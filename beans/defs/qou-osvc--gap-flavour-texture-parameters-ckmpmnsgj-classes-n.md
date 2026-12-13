@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-13T12:35:57Z
-updated_at: 2026-12-13T17:12:56Z
+updated_at: 2026-12-13T17:21:33Z
 parent: qou-4iop
 ---
 
@@ -24,3 +24,5 @@ Thread 'Derive CKM and PMNS texture parameters'. Issue #14087, PR #14089. Result
 Conjectures remain open, so this bean stays in-progress.
 
 2026-12-13 18:00Z P5: (12)-equivariance forces G_e = <(124)> (fixes colour strand 3). The orientation of the generator is not forced: 0.00260 / 0.00394 at q0, both 6-8x below theta13. N57 = orientation premise, and q-deformation is not the main source of theta13. Stays in-progress.
+
+2026-12-13 18:40Z P6: the photon sign rule gives mirror γγ words of equal length, so the orientation is not fixed; values 0.0023 / 0.446. P7: charged-lepton corrections give 0.00233 (GJ) / 0.00242 (hbar_q^2/2Vol41), about 9x short. All data-free sources give O(0.002-0.004); theta13 stays N57 (an angle premise). Stays in-progress.
