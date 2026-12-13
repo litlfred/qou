@@ -55,6 +55,27 @@ Each named choice below is adopted rather than derived; its full statement is in
 | | :defterm[N8]{#named-choice-n8} | Merged into :refterm[N5]{#named-choice-n5}: the neutrino is the first, non-pure rung of the lepton ladder, the framed unknot closure of $\sigma_0$; its statement and its helicity tie now sit in the N5 row (owner card 2026-12-12). A restatement, not a derivation. | :refterm[N5]{#named-choice-n5} |
 | | :defterm[N15]{#named-choice-n15} | Merged into :refterm[N18]{#named-choice-n18}: the scale $1/\dim V_1$ of the electroweak trace is the premise that the trace is linear on the Grothendieck ring, which selects the arithmetic mean $[2]_q/2$ among power means of $\{q, q^{-1}\}$ (owner card 2026-12-12). A restatement, not a derivation; the register's earlier wording "root-mean-square" is corrected to the arithmetic mean. | :refterm[N18]{#named-choice-n18} |
 
+**Free factors and open gaps (tracked, not counted).** These are factors, exponents, counts and scales that the Standard-Model and accuracy blocks carry without a derivation. They are not numbered choices and do not enter the count above; each is listed so that no free factor goes untracked. Status is one of **Open** (a conditional class or hypothesis with no instance), **Selected** (chosen among alternatives) or **Fit** (chosen against a measured value, which the no-fitting rule forbids outside the three calibrations). Rows marked *PR only* are in an open pull request and not yet on the main branch. Each row is to be linked to its bean in the Standard-Model gap epic.
+
+| ID | Free factor | Where it sits | Status |
+|---|---|---|---|
+| F1 | Vacuum-expectation complexity $N_v^{\mathrm{tree}}(q) = q\,([2]_q/2)\,[4]_q[6]_q[8]_q$ and the fixed-point equation $T_{\mathrm{EW}} = N_v^{\mathrm{tree}} + p^{-1}$ | `ElectroweakVevFixedPointClassP` (Lean, no instance) | Open |
+| F2 | Seesaw exponent $k = 14$ in $M_R^{(k)} = M_Z(q_0^2-1)^{-k}$, which also brackets $m_t$; the value $k = 12$ is excluded by the cosmological mass bound | `bring-a4-seesaw-pmns-comparison` | Fit (selected against a measured bound) |
+| F3 | The factor $4$ in $m_{\nu_2}/m_{\nu_3} = 4h_0^2$ (balanced Hecke four-hop generation step) | same block | Open |
+| F4 | Higgs prefactor $1/6$ in $m_H = [3]_q v/6$ (conditional identification $6m_H^{(0)} = [3]_{q_0}v$) | `sm-params-higgs-mass` | Open |
+| F5 | Weinberg period coefficient $c \in \{0, 1, 5/2\}$ and the Sweedler backup | PR 14065, *PR only* | Open |
+| F6 | Log-lengths $L_{\mathrm{UV}}, L_{\mathrm{IR}}$ and multiplet counts $N_\Phi, N_\chi, N_\Delta$ | `TwoStageWeinbergThresholdRGClass` (Lean, no instance) | Open |
+| F7 | Two-loop coefficient $\delta$ of the fine-structure ladder | `FormCPinned`; the name is from the coordinator and I did not locate this exact coefficient on main | Open (to locate) |
+| F8 | Exponent $a$ in the electromagnetic factor $q^{a\,Q_1Q_2}$ | PR 14062, *PR only* | Open |
+| F9 | Skew-Cayley texture parameters $a_u, a_d, c_d, w_{23}$ of the CKM matrix | `common-scale-skew-cayley-ckm-texture`, `ComplexSkewCayleyJarlskog` | Open |
+| F10 | PMNS generator pair $(t_1, t_2)$, Dirac masses $m_{D,i}$ and the tri-bimaximal pattern | not located on main by name; the seesaw block carries the $m_{D,3}$ lock | Open (to locate) |
+| F11 | Coefficient $c_{10}$ in the Georgi–Jarlskog bridge | `heavy-quark-pendleton-ross-georgi-jarlskog-*` | Open |
+| F12 | Electron-vertex tower-stability criterion C2 ($g = 2$ stable) | PR 14046, *PR only* | Open |
+| F13 | Strand bound $N$ for the vertex graph | PR 14058, *PR only* | Open |
+| F14 | Gravity cell value $S_{\mathrm{cell}} = (q-1)^2/q^3$ and the dilation $\lambda$ between the two Planck clocks, which the units survey identifies as one datum, together with the wake free length and the step energy of the $E_0$ scale (the single choice U-1 of the energy-scale audit) | PR 13891, scope (a), Conditional; identified with $\lvert Q\rvert/q^2$, not derived (no braid word of weight $S_{\mathrm{cell}}$ in a 3- and 6-strand search) | Open |
+
+**Flagged, not tabled.** The strong-CP nearest-neighbour class is reported to carry a measured neutron electric-dipole bound inside its hypothesis. A measured value does not belong in a hypothesis of a formal statement; I did not locate that bound by grep on main, so the flag stands for the Standard-Model gap thread to confirm and remove.
+
 **Derived given named choices.** Each result below is proved once the listed choices are granted. None of them is a further choice.
 
 | Result | Derived from |
