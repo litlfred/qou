@@ -1261,6 +1261,7 @@ import QOU.PreTranscription.T0CausalChiralitySheaf
 import QOU.PreTranscription.T0ChiralityPullback
 import QOU.Core.QUModelCausalChirality
 import QOU.PreTranscription.T0EventMultisetPresheaf
+import QOU.PreTranscription.T0TraceGluing
 import QOU.BringsSurface.BringQuadric
 import QOU.Core.VirtualProjection
 import QOU.Core.VolumeConjectureCuts
