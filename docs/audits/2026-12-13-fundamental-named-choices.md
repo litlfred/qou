@@ -47,3 +47,58 @@ No new attack. As worded now (one strand per constituent; shortest pure braid wi
 ## What changes
 
 Nothing in the register, blocks or numbers. New file: `FibreRankMinimality.lean`. Verification is stated in the PR.
+
+## G9 `charge_Q`: identification or choice (added 2026-12-13 13:20Z)
+
+Preregistered in the addendum to
+`2026-12-13-fundamental-named-choices-preregistration.md` (claims 7 to 9).
+
+### What the scorecard says, and what is true
+
+`computations/scorecard_epistemic_status.py` labels `charge_Q` Derived with the
+text "Q = writhe/2 with the fixed coupling c = 1/2". The witness
+`computations/u1-hypercharge-assignment.witness.json` gives nucleon writhes
+p = +1, n = −1. Half of these is ±1/2, which is the third isospin component
+T₃, not the electric charge (+1, 0). The witness itself records this:
+`match_Q` false, `match_I3` true. So the formula "Q = writhe/2" does not give
+the scored values; it gives T₃.
+
+### What does give (+1, 0)
+
+The Gell-Mann–Nishijima relation 2Q = 2T₃ + Y with 2T₃ := w and the baryon
+hypercharge Y_B = 3·Y_Q = 1. In the corpus Y_B comes from two conditions:
+
+- photon stabiliser on the doublet vacuum: −1 + Y_V = 0, so Y_V = 1;
+- determinant (anomaly) condition 2Y_V + 3Y_W = 0, so 3Y_W = −2;
+- hence 3(Y_W + Y_V) = 1.
+
+Lean: `QOU/StandardModel/NucleonChargeFromStabiliser.lean` (sorry-free;
+lean-direct exit 0; axioms propext, Classical.choice, Quot.sound):
+`hypercharges_of_stabiliser`, `nucleon_charges` (Qp = 1, Qn = 0 over any
+commutative ring where 2 is cancellable), `writhe_half_is_not_charge`, and
+`hypotheses_satisfiable` (in ZMod 5, so the hypotheses are consistent).
+
+### Sorting the inputs (owner's distinction, 12:48Z)
+
+| Input | Kind | Why |
+|---|---|---|
+| 2T₃ := writhe of the inter-nucleon channel | identification | a term definition naming a topological count; nothing to prove |
+| electric charge := stabiliser generator T₃ + Y/2 | identification | the standard definition of Q in an SU(2)×U(1) model |
+| vacuum is the doublet's lower component | choice N12 | another vacuum gives another stabiliser |
+| rank-2 fibre (doublet) | choice N46 | reduced to a least-rank principle (`FibreRankMinimality.lean`) but still chosen |
+| determinant condition 2Y_V + 3Y_W = 0 | choice N34 | the shared W and the det = 1 reading |
+| sign of the writhe | convention N37 | flips p ↔ n labelling only |
+
+### Status
+
+`charge_Q` is **Conditional** on N12, N34, N46 (N37 a sign convention), with
+two identifications. It is not Derived: the Lean proves the implication, not
+the premises. The words "Q = writhe/2" should read "T₃ = writhe/2, and
+Q = T₃ + Y/2 with Y from the stabiliser and determinant conditions", and
+`def:coulomb-charge` names T₃ as "charge". Both changes are content changes and
+go to the owner on a card; this audit edits neither. PR 14074 owns the
+scorecard file, so the relabel is passed to that thread.
+
+The input "writhe of the nucleon" is itself read off the inter-nucleon linked
+channel (pp +2, nn −2), not off the Borromean word, whose writhe is 0. That
+reading is part of the first identification.
