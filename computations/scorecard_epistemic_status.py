@@ -494,7 +494,7 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                                  "derived; thermal q_eff(T) thermometer scale open; conditional on hypotheses in Category6Cal3PionScaleMap.lean:296 [relabelled from Derived 2026-12-13, owner card; audit docs/audits/2026-12-13-derived-vs-conditional-audit.md]"),
     "ew_cartan_sin2tw_boundary": ("Conditional", COLLISION_NET, "electroweak_cartan_projection",
                                   "unification-boundary Cartan/hypercharge trace ratio sin^2(theta_W) = 3/8 "
-                                  "derived on post-tau module trace tr_R; network RG running to M_Z open; conditional on the unification hypothesis alpha_1 = alpha_2 and named choices N34, N46 [relabelled from Derived 2026-12-13, owner card; audit docs/audits/2026-12-13-derived-vs-conditional-audit.md]"),
+                                  "derived on post-tau module trace tr_R; network RG running to M_Z open; conditional on named choices N34, N46; alpha_1 = alpha_2 is an identification that defines M_U (owner ruling, PR 14065), so 3/8 holds at a defined scale; the sin^2(theta_W) comparison at M_Z stays open [relabelled from Derived 2026-12-13, owner card; audit docs/audits/2026-12-13-derived-vs-conditional-audit.md]"),
 }
 
 
@@ -602,7 +602,7 @@ NOT_YET: dict[str, str] = {
     "proton_polarizability_signs": "the hypotheses of the Category-6 polarizability statement",
     "network_cycle_rank_jump": "the TL cycle-rank amplification step (the passive no-go is proved)",
     "deconfinement_thresholds": "the hypotheses of the Category-6 deconfinement statement",
-    "ew_cartan_sin2tw_boundary": "the unification hypothesis alpha_1 = alpha_2 and named choices N34, N46",
+    "ew_cartan_sin2tw_boundary": "named choices N34, N46 (alpha_1 = alpha_2 is an identification defining M_U)",
 }
 
 # Mass and binding conditionals inventory (owner, 2026-12-07 07:51Z: "update accuracy.md w' all

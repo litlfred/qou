@@ -47,7 +47,7 @@ None passes the rule above.
 | `proton_polarizability_signs` | hypotheses (Category6…:226) |
 | `network_cycle_rank_jump` | the no-go is derived; the amplification is conditional |
 | `deconfinement_thresholds` | hypotheses (Category6…:296) |
-| `ew_cartan_sin2tw_boundary` | needs `α₁ = α₂` plus N34, N46 |
+| `ew_cartan_sin2tw_boundary` | needs N34, N46 (`α₁ = α₂` is an identification defining M_U, owner ruling on PR 14065) |
 
 Seven of these cite a Lean theorem that does not state the scored claim. Relabelling them is a
 claim change and goes to the owner on a card.
@@ -134,7 +134,7 @@ turns the group Derived. Owner thread is where the work is routed.
 | G6 α_EM | alpha_form_b, alpha_form_c, rydberg_form_b, rydberg_form_c | the two-loop Bloch–Schwinger coefficient | Derive two-loop alpha coefficient |
 | G7 Weak scale | v_weak, and through it tau_n_*, ft_00, t_half_* | the Bring–Schwinger fixed point v = N_v m_p (the integer N_v) | Derive Higgs prefactor and weak-scale integer |
 | G8 Weak axial | g_a_zero, g_a_shared_g, mu_p_mu_n, v_ud_cayley, tau_n_* (5), ft_00_superallowed, t_half_3h_mirror, t_half_137cs_1u | the Cayley parametrisation of g_A and V_ud, the shared G, the outer/inner radiative dressing, FCC Gamow–Teller selection | Derive CKM and PMNS texture parameters (V_ud); rest unowned, this thread |
-| G9 Charge and EW boundary | charge_Q, ew_cartan_sin2tw_boundary | the charge reading Q = writhe/2 and named choices N34, N46, N37; α₁ = α₂ at the boundary | Close fundamental named choices; Derive weak-mixing running period |
+| G9 Charge and EW boundary | charge_Q, ew_cartan_sin2tw_boundary | the charge reading Q = writhe/2 and named choices N34, N46, N37 (α₁ = α₂ is now an identification that defines M_U; 3/8 at M_U holds at a defined scale and is Derived only once the Lean bar is met; the sin²θ_W comparison at M_Z stays open) | Close fundamental named choices; Derive weak-mixing running period |
 | G10 Baryon number | gamma_p_kms | the Borromean split (G1) and the baryon spectral bounds; superselection itself is proved from them (`baryonNumberModSuperselection_three_and_proton_stability`) | Fix strong-CP and colour-bridge classes |
 | G11 Collision and network | bbn_mass5_gap, bbn_mass8_gap, fusion_li6_sign, fusion_12rxn_signs, nn_scatt_sign_dichotomy, nn_1s0_rebound_sign, high_energy_folding_rebound, proton_polarizability_signs, network_cycle_rank_jump, deconfinement_thresholds | Tait-cap bond count nTait = min(C(A,2), 3⌊A/2⌋); a_t > 0; saddle ansatz; fold choices; Category-6 hypotheses; TL cycle-rank step | this thread |
 
@@ -184,3 +184,9 @@ fields split as follows:
 `baryonNumberModSuperselection_three_and_proton_stability` already proves the
 superselection class from these inputs, so `gamma_p_kms` stays Conditional only through the
 last two rows.
+
+**Weak-mixing boundary (owner ruling on PR 14065).** `α₁ = α₂ at M_U` is an
+**identification**: it defines the scale M_U. That clears this blocker for
+`ew_cartan_sin2tw_boundary`, so the 3/8 Cartan ratio holds at a defined scale. The row stays
+Conditional on N34 and N46, which belong to other threads. It becomes Derived only once the
+Lean bar is met. The sin²θ_W comparison at M_Z remains open.
