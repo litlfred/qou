@@ -372,3 +372,50 @@ from corpus structure before any code. No code is written.
 **Where the route stands.** The q-families supply the lattice and the edges. They do not supply F/Λ.
 In this construction, the one number they could supply reduces to a free power of q₀. F/Λ stays open
 in bean qou-jpyb.
+
+### 12c. Options A and C (owner "A B C", 2026-12-13 17:35Z)
+
+**C, the scale-free zero ratio: a scope-(a) negative.** Preregistered in
+[`hahn_exton_zero_ratio/PREREGISTRATION.md`](../../computations/probes/hahn_exton_zero_ratio/PREREGISTRATION.md)
+(commit 855e01d37) before any code, and scored once (183b9241c). At `Q = q₀⁻²`, `ν = 1/2`:
+- j₂/j₁ = 1.99104, against ρ(1450)/ρ(770) = 1.890 ± 0.032. The miss is 3.2σ, so Z1 fails.
+- It beats the Bessel null of 2 by only 0.009 (Z2 is nominal).
+- The q-deformation at this base is a 0.5% correction to the bag ratio.
+
+A ratio of zeros removes the free power of q₀, but what is left carries almost no q₀ content at the
+first zeros.
+
+**A, a derived integer for the hard edge: none found, so no test runs.** The corpus has three
+integer-indexed objects near this route. None of them fixes the lattice index `n` of §12a.
+- On the Cartan block of `O_q(SU(2))`, the little q-Jacobi polynomials are indexed by harmonic
+  degree (`OqSU2LittleQJacobiBasis.lean`, `jacobiPoly n`). Every `n` is an eigenfunction, and
+  nothing selects one for the strong sector.
+- The colour tower's Hahn–Exton contiguity (`mtower-nucleon-colour-recurrence-and-jtp`, item 1)
+  indexes the colour `k` by the Bessel **order** (`F_k(X) = Σ c_{k,m} X^{k+2m}`), not by the
+  lattice position. So colour fixes `ν`, not `n`.
+- `pair-determines-dispersion-lit` states that the compact pair has a hard edge and the flat
+  contraction fixes no length. It assigns the edge no index.
+
+Integers such as N_c = 3, b₀ = 7, b₁ = 26, or 9 strands have theorems of their own, but no theorem
+ties any of them to `n`. Computing F/Λ at each of them would be a small `n`-scan: steps of 11%
+over a handful of candidates, a selection hazard. So it is not run. This is an absence in the
+corpus as searched (the six paths for "hard edge", "Mehler", "zonal" and "Cartan block"), not a
+proof that no such integer exists.
+
+### 12d. Option B scoped: a gap equation from the tower star formula
+
+The nearest corpus object to a self-energy is
+[`prop:vertex-operator-tower-graph`](../../folio/quantum-observable-universe/quantum-networks-and-entanglement/vertex-operator-tower-graph.md)
+(Lean `VertexOperatorTowerStar.star_formula`). The traced inverse of the pivot on a μ-block is the
+Kron reduction `Σ_{λ=μ+□} (y_λ/y_μ) Δ_{μλ}⁻¹` over the Bratteli star. Making it self-consistent,
+with the outer pivot shifted by the inner traced inverse, gives a Stieltjes continued fraction along
+the tower. That is the shape of a ladder Schwinger–Dyson equation.
+
+Lean-first plan:
+1. State the fixed-point map `Σ ↦ Σ_λ w_λ (Δ_λ − Σ)⁻¹` over a field.
+2. Prove existence and uniqueness of the positive branch over an ordered field.
+3. Only then ask whether the fixed point is a dimensionless number that could be compared with Λ/f_π.
+
+**Hazard named now.** If the continued fraction must be truncated at a finite level `n`, that `n`
+is the same free integer as in §12a. The route is worth running only if the fixed point exists for
+the untruncated tower. Tracked as GAP bean `qou-377n`; this is multi-session.
