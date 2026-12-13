@@ -7,7 +7,7 @@ priority: high
 tags:
     - sm-closure
 created_at: 2026-12-13T12:23:32Z
-updated_at: 2026-12-13T12:40:53Z
+updated_at: 2026-12-13T12:43:44Z
 parent: qou-4iop
 ---
 
@@ -28,3 +28,6 @@ PR 14055 §3b, §7 C6; PR 14062 §3c. Epic qou-4iop, milestone qou-htfv.
 
 ## Note 2026-12-13T12:40:53Z (thread "Derive Higgs prefactor", issue #14072)
 Already claimed by thread "Settle weak carrier and EM exponent"; not double-claimed. Input for it: the EW tree N_v^tree = q*([2]/2)*[4][6][8] is symmetric in the three exponents, so the W/Z/H assignment of T(2,4), T(2,6), T(2,8) does not enter v_weak; {4,6,8} is forced given N12; only the leading q^1 is a selected integer (computations/standard_model/higgs_prefactor_ew_tree/). No instance of EWHiggsTorusLinkTriplet can be extracted from v_weak.
+
+## 2026-12-13T12:43:44Z result (PR 14098, issue 14097)
+Reduced to one premise: the weak label on T(3,5) is a role, not a carrier. Lean WeakCarrierComponents.lean (sorry-free): sigma_0^4 closes to 2 components, (sigma_0 sigma_1)^5 to 1, so T(3,5) is not an EW particle under N12's two-component rule; W = T(2,4). No ACCURACY line reads T(3,5); its only number-bearing use is [10]_q in alpha_EM. Label clash: 45 blocks "weak", electroweak-higgs-torus-link-triplet says "EM/strong sector" (owner wording decision). Still open: selection principle C1, instance of EWHiggsTorusLinkTriplet. Audit docs/audits/2026-12-13-weak-carrier-and-em-exponent.md.
