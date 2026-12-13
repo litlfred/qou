@@ -27,7 +27,7 @@ PR 14108 (`FibreCoamenability.lean`, TL Kesten ⇔ n = 2), PR 14188 (`FibreGrowt
 | P2 | TL instance gives N46 | **Confirmed.** `tl_FPdim` (Catalan bounds proved), `tl_coamenable_iff_eq_two`, `tl_three_not_coamenable`. |
 | P3 | Rank-3 survivor is the adjoint shadow of rank 2 | **Confirmed.** `adjoint_coamenable_iff`: a rank-n TL fibre has rank n² − 1 on V₂; co-amenable there (FPdim V₂ = 3) iff n = 2. |
 | P4 | MPS does not narrow the TL rank | **Confirmed.** `survivor_rank`: in any category with generator FPdim d, co-amenability forces rank d (3 for SO(3)_q, 7 for (G₂)_q). It never chooses the category. Agrees with the N46 thread's 21:26Z finding. |
-| P5 | Colour sector is outside MPS | **Confirmed for the classical sl₃ case (cited, not formalised).** W is not self-dual (3 ⊗ 3 = 3̄ ⊕ 6 has no invariant), and the self-dual adjoint 8 has two invariant trivalent tensors (f and d), above the MPS bound of 1. So MPS does not narrow the colour rank to {3, 7}. For a general Hecke symmetry with Λ³W ≅ 𝟙, self-duality of W is not settled here. |
+| P5 | Colour sector is outside MPS | **Confirmed for sl₃, now formalised (see addendum).** W is not self-dual (3 ⊗ 3 = 3̄ ⊕ 6 has no invariant), and the self-dual adjoint 8 has two invariant trivalent tensors (f and d), above the MPS bound of 1. So MPS does not narrow the colour rank to {3, 7}. For a general Hecke symmetry with Λ³W ≅ 𝟙, self-duality of W is not settled here. |
 
 ## What this changes
 
@@ -57,3 +57,19 @@ PR 14108 (`FibreCoamenability.lean`, TL Kesten ⇔ n = 2), PR 14188 (`FibreGrowt
 
 Scope (a) throughout: a restatement and a narrowing of where the question lives. Nothing here
 derives N46, and no register row changes without the N-table thread.
+
+## Addendum: inputs formalised (owner, 22:06Z, "formalize and elan prove")
+
+Same file, lean-direct exit 0, sorry-free, standard axioms only.
+
+- **SO(3)_q counts.** `adjMult` / `so3Hom` define dim Hom(𝟙, V₂^{⊗k}) from the spin fusion
+  rule; `so3Hom_values` checks the Riordan numbers 1, 0, 1, 1, 3, 6, 15, 36; `so3Hom_le` proves
+  ≤ 3^k. Hence `adjoint_coamenable_forces_two`: co-amenability on V₂ forces n = 2 with **no**
+  hypothesis on the counts (only n ≥ 2). The converse direction still takes the lower bound
+  3^k ≤ P(k)·so3Hom k as a hypothesis.
+- **Colour (B5).** `pieriCount` counts sl₃ invariants from the Pieri rule.
+  `colour_not_selfDual` (Hom(𝟙, W⊗W) = 0, Hom(𝟙, W⊗W̄) = 1), `colour_volume`
+  (Hom(𝟙, W^{⊗3}) = 1), `adjoint_trivalent_two` (from W⊗W̄ ≅ 𝟙 ⊕ 8: h₁ = 0, h₂ = 1, h₃ = 2).
+  B5 is now proved, not cited: the colour sector is outside the MPS hypotheses.
+- **Still hypotheses:** the (G₂)_q counts; the fusion and Pieri rules (taken as definitions);
+  W⊗W̄ ≅ 𝟙 ⊕ 8 and additivity of Hom(𝟙, –); co-amenability itself.

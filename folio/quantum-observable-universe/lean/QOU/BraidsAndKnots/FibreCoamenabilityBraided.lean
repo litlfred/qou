@@ -37,9 +37,16 @@
   Morrison–Peters–Snyder list does not narrow the TL rank: each of its categories has its own
   forced rank.
 
-  Status: co-amenability is a premise (no instance), as in PR 14108. The FPdim data of `SO(3)_q`
-  and `(G₂)_q` (Riordan-type counts with growth `3^k`, and growth `7^k`) are hypotheses, cited,
-  not formalised; the Catalan data of TL are proved here.
+  Formalised inputs (owner, 2026-12-13: "formalize and elan prove"):
+  * `so3Hom`: `dim Hom(𝟙, V₂^{⊗k})` from the spin fusion rule (Riordan numbers), with
+    `so3Hom k ≤ 3^k` proved, so `adjoint_coamenable_forces_two` needs no hypothesis on the counts;
+  * `pieriCount`: sl₃ invariant counts from the Pieri rule; `colour_not_selfDual`,
+    `colour_volume`, `adjoint_trivalent_two` (the adjoint has `dim Hom(𝟙, 8^{⊗3}) = 2`).
+
+  Status: co-amenability is a premise (no instance), as in PR 14108. Still hypotheses, cited:
+  the lower bound `3^k ≤ P(k)·so3Hom k` (used only for the converse `n = 2 ⇒ co-amenable` on
+  `V₂`), the `(G₂)_q` counts (growth `7^k`), the fusion and Pieri rules themselves (taken as
+  definitions), and `W ⊗ W̄ ≅ 𝟙 ⊕ 8` with additivity of `Hom(𝟙, –)`.
   -- Ref: [kyed2008-l2-betti-coamenable] https://arxiv.org/abs/0704.1582 Thm 4.3, 4.4.
   -- Ref: [neshveyev-tuset2014-cqg] Compact quantum groups and their representation categories,
   --   §2.7 (co-amenability and the dimension function).
@@ -229,6 +236,112 @@ Co-amenability fixes the rank inside a category and never chooses the category. 
 theorem survivor_rank {d n : ℕ} {g : ℕ → ℕ} (hd : FPdimData 1 d g) (hfit : InvariantsFit 1 n g)
     (hc : Coamenable 1 n g) : n = d :=
   (coamenable_iff_eq_FPdim le_rfl hd hfit).mp hc
+
+
+/-! ## `SO(3)_q` formalised: the counts of `V₂` from the spin fusion rule
+
+`V_{2i} ⊗ V₂ ≅ V_{2i−2} ⊕ V_{2i} ⊕ V_{2i+2}` for `i ≥ 1`, and `V₀ ⊗ V₂ ≅ V₂` (Clebsch–Gordan,
+valid in TL at generic `q`). `adjMult k i` is the multiplicity of `V_{2i}` in `V₂^{⊗k}`, and
+`so3Hom k = adjMult k 0 = dim Hom(𝟙, V₂^{⊗k})` (the Riordan numbers 1, 0, 1, 1, 3, 6, 15, 36, …). -/
+
+/-- Multiplicity of `V_{2i}` in `V₂^{⊗k}`, from the fusion rule. -/
+def adjMult : ℕ → ℕ → ℕ
+  | 0, i => if i = 0 then 1 else 0
+  | k + 1, 0 => adjMult k 1
+  | k + 1, i + 1 => adjMult k i + adjMult k (i + 1) + adjMult k (i + 2)
+
+/-- `dim Hom(𝟙, V₂^{⊗k})`. -/
+def so3Hom (k : ℕ) : ℕ := adjMult k 0
+
+/-- The first values are the Riordan numbers. -/
+theorem so3Hom_values :
+    [so3Hom 0, so3Hom 1, so3Hom 2, so3Hom 3, so3Hom 4, so3Hom 5, so3Hom 6, so3Hom 7] =
+      [1, 0, 1, 1, 3, 6, 15, 36] := by rfl
+
+/-- Every multiplicity in `V₂^{⊗k}` is at most `3^k`. -/
+theorem adjMult_le_three_pow (k : ℕ) : ∀ i, adjMult k i ≤ 3 ^ k := by
+  induction k with
+  | zero => intro i; unfold adjMult; split <;> simp
+  | succ k ih =>
+    intro i
+    cases i with
+    | zero =>
+      show adjMult k 1 ≤ 3 ^ (k + 1)
+      calc adjMult k 1 ≤ 3 ^ k := ih 1
+        _ ≤ 3 ^ (k + 1) := Nat.pow_le_pow_right (by norm_num) (Nat.le_succ k)
+    | succ i =>
+      show adjMult k i + adjMult k (i + 1) + adjMult k (i + 2) ≤ 3 ^ (k + 1)
+      have := ih i; have := ih (i + 1); have := ih (i + 2)
+      rw [pow_succ]; omega
+
+/-- The upper half of `FPdim V₂ = 3`, proved: `dim Hom(𝟙, V₂^{⊗k}) ≤ 3^k`. -/
+theorem so3Hom_le (k : ℕ) : so3Hom k ≤ 3 ^ (1 * k) := by
+  rw [one_mul]; exact adjMult_le_three_pow k 0
+
+/-- **Co-amenability on `SO(3)_q` forces rank 2, with no hypothesis on the counts.** A rank-`n`
+TL fibre functor (`n ≥ 2`) has rank `n² − 1` on `V₂`; if it is co-amenable there against the
+formalised counts `so3Hom`, then `n = 2`. -/
+theorem adjoint_coamenable_forces_two {n : ℕ} (hn : 2 ≤ n)
+    (h : Coamenable 1 (n ^ 2 - 1) so3Hom) : n = 2 := by
+  obtain ⟨C, e, hC⟩ := h
+  have hle : n ^ 2 - 1 ≤ 3 := by
+    by_contra hlt
+    push_neg at hlt
+    exact not_pow_le_poly_mul_pow hlt le_rfl C e fun k =>
+      (hC k).trans (Nat.mul_le_mul_left _ (so3Hom_le k))
+  have : n ^ 2 ≤ 4 := by omega
+  have : n ≤ 2 := by nlinarith
+  omega
+
+/-! ## Colour (B5) formalised: sl₃ invariant counts from the Pieri rule
+
+Highest weights `(a, b)`; `W = (1,0)`, `W̄ = (0,1)`. Pieri rule (classical, and at generic `q`):
+`V_{(a,b)} ⊗ W = V_{(a+1,b)} ⊕ V_{(a−1,b+1)} ⊕ V_{(a,b−1)}` (terms with a negative entry
+dropped), and the dual rule for `W̄`. `pieriCount s p` counts the paths that a word `s` in
+`W` (`true`) and `W̄` (`false`) takes from `p` back to `(0,0)`; from `(0,0)` it is
+`dim Hom(𝟙, ⊗ s)`. -/
+
+/-- One Pieri step by `W` (`true`) or `W̄` (`false`). -/
+def pieriStep : Bool → ℕ × ℕ → List (ℕ × ℕ)
+  | true, (a, b) =>
+      [(a + 1, b)] ++ (if 0 < a then [(a - 1, b + 1)] else []) ++
+        (if 0 < b then [(a, b - 1)] else [])
+  | false, (a, b) =>
+      [(a, b + 1)] ++ (if 0 < b then [(a + 1, b - 1)] else []) ++
+        (if 0 < a then [(a - 1, b)] else [])
+
+/-- Number of Pieri paths along the word `s` from `p` back to the trivial weight. -/
+def pieriCount : List Bool → ℕ × ℕ → ℕ
+  | [], p => if p = (0, 0) then 1 else 0
+  | c :: s, p => ((pieriStep c p).map (pieriCount s)).sum
+
+/-- `dim Hom(𝟙, W ⊗ W) = 0` while `dim Hom(𝟙, W ⊗ W̄) = 1`: `W` is not self-dual. -/
+theorem colour_not_selfDual :
+    pieriCount [true, true] (0, 0) = 0 ∧ pieriCount [true, false] (0, 0) = 1 := by
+  constructor <;> rfl
+
+/-- `dim Hom(𝟙, W^{⊗3}) = 1` (the volume form `Λ³W ≅ 𝟙`). -/
+theorem colour_volume : pieriCount [true, true, true] (0, 0) = 1 := by rfl
+
+/-- The walk counts of `(W ⊗ W̄)^{⊗j}` for `j = 1, 2, 3`. -/
+theorem colour_adjoint_walks :
+    pieriCount [true, false] (0, 0) = 1 ∧
+    pieriCount [true, false, true, false] (0, 0) = 2 ∧
+    pieriCount [true, false, true, false, true, false] (0, 0) = 6 := by
+  refine ⟨rfl, rfl, rfl⟩
+
+/-- **The adjoint `8` has a two-dimensional trivalent space.** With `W ⊗ W̄ ≅ 𝟙 ⊕ 8`, so that
+`dim Hom(𝟙, (𝟙 ⊕ 8)^{⊗j}) = Σ_i C(j,i)·h_i` with `h_i = dim Hom(𝟙, 8^{⊗i})`, the walk counts
+1, 2, 6 force `h₁ = 0`, `h₂ = 1` (self-dual) and `h₃ = 2`, above the Morrison–Peters–Snyder bound
+`dim Hom(𝟙, X^{⊗3}) = 1`. So neither `W` (not self-dual) nor `8` meets their hypotheses. -/
+theorem adjoint_trivalent_two {h₁ h₂ h₃ : ℕ}
+    (e1 : pieriCount [true, false] (0, 0) = 1 + h₁)
+    (e2 : pieriCount [true, false, true, false] (0, 0) = 1 + 2 * h₁ + h₂)
+    (e3 : pieriCount [true, false, true, false, true, false] (0, 0) =
+      1 + 3 * h₁ + 3 * h₂ + h₃) :
+    h₁ = 0 ∧ h₂ = 1 ∧ h₃ = 2 := by
+  obtain ⟨w1, w2, w3⟩ := colour_adjoint_walks
+  omega
 
 /-- Non-vacuity of the general theorem: the TL data satisfy every hypothesis at `n = 2`. -/
 theorem tl_hypotheses_satisfiable :
