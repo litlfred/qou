@@ -1,0 +1,84 @@
+# Paper preflight: on a PR that touches the paper or its bibliography, check
+# that references.bib matches folio/references and that every \cite key and
+# \ref/\hyperref target in the built LaTeX resolves (issue #14147).
+#
+#     scripts/paper-preflight.sh --base <PR base sha>
+#
+# No TeX Live: the LaTeX sources are built as the Paper PDF job builds them,
+# stopping before latexmk (scripts/build-paper-pdf.sh --tex-only), and the keys
+# are looked up in text. A few minutes, against the ~90 of a full build. With
+# --base it fails only what the PR ADDS: drift or undefined keys main already
+# has are listed as carried, and the base is built only when the head fails.
+#
+# What it cannot see: a fatal TeX error (only latexmk finds those). The
+# Publish health workflow opens an issue when the full build fails on main.
+#
+# Why: on 2026-12-13 the default paper failed in Paper PDF every hour for two
+# days (1959 undefined citations, 680 undefined references) and no PR showed
+# anything.
+#
+# A pull_request trigger, against the 2026-06-30 dispatch-only directive and
+# the 2026-12-05 CI ruling (QA after merge): adding it is the owner's call
+# (issue #14147). Whether a red run blocks a merge is a separate call; until
+# the owner makes it, the merge steward reads it as a report.
+name: Paper preflight
+
+on:
+  pull_request:
+    paths:
+      - "folio/**"
+      - "references.bib"
+      - "scripts/build-paper-pdf.sh"
+      - "scripts/paper-preflight.sh"
+      - "scripts/paper-key-coverage.py"
+      - "scripts/check-references-bib.ts"
+      - "scripts/lib/**"
+      - ".folio-assistant-pin"
+      - ".github/workflows/paper-preflight.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: paper-preflight-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - uses: oven-sh/setup-bun@735343b667d3e6f658f44d0eca948eb6282f2b76 # v2.0.2
+
+      - name: Platform checkout (at .folio-assistant-pin)
+        run: bash scripts/setup-folio-assistant.sh
+
+      - name: Fetch the PR base
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: git fetch --no-tags --depth=1 origin "$BASE_SHA"
+
+      - name: Preflight
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set +e -o pipefail
+          bash scripts/paper-preflight.sh ${BASE_SHA:+--base "$BASE_SHA"} 2>&1 \
+            | grep -v '\[undefined-macro\]' | tee preflight.log
+          rc=${PIPESTATUS[0]}
+          { echo '```'; tail -40 preflight.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit "$rc"
+
+      - name: Upload the key report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: paper-preflight-${{ github.sha }}
+          path: |
+            build/paper-preflight/key-coverage*.json
+            build/paper-preflight/content-build.log
+          if-no-files-found: warn
