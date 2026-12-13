@@ -1,4 +1,5 @@
 import Mathlib.Algebra.Algebra.Basic
+import Mathlib.Algebra.Polynomial.Laurent
 import Mathlib.Tactic.Ring
 import Mathlib.Algebra.Order.Ring.Defs
 
@@ -632,5 +633,95 @@ theorem positive_word_sharp {m : ℕ} (ω : List ℕ) (hω : ∀ i ∈ ω, i < m
   exact lt_irrefl _ h
 
 end Sharp
+
+
+/-! ### The `z`-degree filtration on Laurent polynomials
+
+The concrete filtration for HOMFLY: `R = K[z, z⁻¹]`, `D j` = Laurent polynomials with no
+term above `z ^ j`, and `ρ j` = the coefficient of `z ^ j`. With `a = C α` and
+`δ = C β · z⁻¹` (Ocneanu: `β = α − α⁻¹`), `ρ a = α` and `ρ δ = β`, so the hypotheses of
+`positive_word_sharp` hold whenever `α, β > 0`, e.g. `α > 1`. -/
+
+section Laurent
+
+variable (K : Type*) [CommRing K]
+
+/-- `D j`: no term above `z ^ j`. -/
+def laurentFiltration : ZFiltration (LaurentPolynomial K) where
+  D j := {p | ∀ n, j < n → p n = 0}
+  zero_mem _ _ _ := rfl
+  one_mem n hn := by
+    show (Finsupp.single (0 : ℤ) (1 : K)) n = 0
+    rw [Finsupp.single_apply, if_neg (by omega)]
+  add_mem {_ _ _} hx hy n hn := by
+    show _ + _ = (0 : K); rw [hx n hn, hy n hn, add_zero]
+  neg_mem {_ _} hx n hn := by
+    show -_ = (0 : K); rw [hx n hn, neg_zero]
+  mono {_ _} h _ hx n hn := hx n (by omega)
+  mul_mem {j j' x y} hx hy n hn := by
+    by_contra hne
+    have hmem : n ∈ (x * y).support := Finsupp.mem_support_iff.mpr hne
+    obtain ⟨u, hu, v, hv, huv⟩ := Finset.mem_add.mp (AddMonoidAlgebra.support_mul x y hmem)
+    have h1 : u ≤ j := by
+      by_contra h; exact Finsupp.mem_support_iff.mp hu (hx u (by omega))
+    have h2 : v ≤ j' := by
+      by_contra h; exact Finsupp.mem_support_iff.mp hv (hy v (by omega))
+    omega
+
+theorem laurent_mul_top {i j : ℤ} {x y : LaurentPolynomial K}
+    (hx : x ∈ (laurentFiltration K).D i) (hy : y ∈ (laurentFiltration K).D j) :
+    (x * y) (i + j) = x i * y j := by
+  rw [AddMonoidAlgebra.mul_apply, Finsupp.sum]
+  rw [Finset.sum_eq_single i]
+  · rw [Finsupp.sum, Finset.sum_eq_single j]
+    · rw [if_pos rfl]
+    · intro v _ hv
+      rw [if_neg (by omega)]
+    · intro hj; rw [Finsupp.notMem_support_iff.mp hj, mul_zero, ite_self]
+  · intro u hu hui
+    rw [Finsupp.sum]
+    refine Finset.sum_eq_zero fun v hv => ?_
+    have h1 : u ≤ i := by
+      by_contra h; exact Finsupp.mem_support_iff.mp hu (hx u (by omega))
+    have h2 : v ≤ j := by
+      by_contra h; exact Finsupp.mem_support_iff.mp hv (hy v (by omega))
+    rw [if_neg (by omega)]
+  · intro hi
+    rw [Finsupp.notMem_support_iff.mp hi]
+    simp
+
+/-- `ρ j p` = the coefficient of `z ^ j`. -/
+def laurentSymbol : Symbol (laurentFiltration K) K where
+  ρ j p := p j
+  map_add _ _ _ _ _ := rfl
+  map_mul _ _ _ _ hr hs := laurent_mul_top K hr hs
+  vanish j r hr := hr j (by omega)
+  map_one := by
+    show (Finsupp.single (0 : ℤ) (1 : K)) 0 = 1
+    rw [Finsupp.single_apply, if_pos rfl]
+
+theorem laurent_T_mem (n : ℤ) : (LaurentPolynomial.T n : LaurentPolynomial K) ∈
+    (laurentFiltration K).D n := by
+  intro m hm
+  show (Finsupp.single n (1 : K)) m = 0
+  rw [Finsupp.single_apply, if_neg (by omega)]
+
+theorem laurent_C_mul_T_mem (c : K) (n : ℤ) :
+    (LaurentPolynomial.C c * LaurentPolynomial.T n : LaurentPolynomial K) ∈
+      (laurentFiltration K).D n := by
+  have := (laurentFiltration K).mul_mem (j := 0) (j' := n) (x := LaurentPolynomial.C c)
+    (fun m hm => by
+      show (Finsupp.single (0 : ℤ) c) m = 0
+      rw [Finsupp.single_apply, if_neg (by omega)]) (laurent_T_mem K n)
+  simpa using this
+
+theorem laurent_rho_C_mul_T (c : K) (n : ℤ) :
+    (laurentSymbol K).ρ n (LaurentPolynomial.C c * LaurentPolynomial.T n) = c := by
+  show (LaurentPolynomial.C c * LaurentPolynomial.T n : LaurentPolynomial K) n = c
+  rw [← LaurentPolynomial.single_eq_C_mul_T]
+  show (Finsupp.single n c) n = c
+  rw [Finsupp.single_apply, if_pos rfl]
+
+end Laurent
 
 end QOU.StandardModel.MFWBraidedTraceDegree
