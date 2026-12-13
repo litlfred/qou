@@ -7268,9 +7268,6 @@
 "computations/y_lambda_at_q0_cache.py": {
 "precision": 4
 },
-"computations/y_lambda_su_n.py": {
-"precision": 4
-},
 "computations/y_lambda_wenzl_bridge.py": {
 "precision": 8
 },
