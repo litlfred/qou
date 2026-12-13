@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-09-12T19:04:21Z
-updated_at: 2026-12-13T16:11:13Z
+updated_at: 2026-12-13T16:48:40Z
 parent: qou-avtq
 ---
 
@@ -183,3 +183,6 @@ Parent set to `qou-avtq`: no parent (fell into roadmap Miscellaneous). No change
 - The n-p cell would need w_1 ~ 2.40 (comparison only, F_need = 1.013512). Natural counts: one-flip 4/3 (-1.01 %), Bratteli paths from (2,1) in the two-row lattice 2 (-0.355 %), [2]^n 2.011 (-0.334 %), TL dims 14/5 (+0.47 %), Hecke dims 4 (+1.73 %). 0 hits in 42 cells.
 - Discriminator: only the exploratory charge-symmetric 3H/3He pair resolves a 1.5 % factor; it counts mildly against 14/5 (sum |err| 2.27 % -> 4.01 %).
 - Open: a non-Markov functional on the tower whose level weight is derived, not chosen. None is adopted.
+
+
+**2026-12-13 later (PR #14153).** Literature first: Habiro-type cyclotomic towers keep w_1 = 1 (level-1 factor is exactly hbar_q^2), excluded by order. Habiro 2008 eq. (6.2) level weights [n+i+1 choose 2i+1]/[n+1]: n=1 -1.825 %, n=3 +0.203 % (closest of all readings; premises underived), 0 hits.
