@@ -92,3 +92,30 @@ Three layers are kept apart:
 
 None of these is a statement change to an existing block. Whether to add the salvaged algebra
 as a paper block is an owner question (thread card).
+
+## 5. "Try derive all": what QOU gives for each imported item (owner, 2026-12-13 15:40Z)
+
+Owner asked, verbatim: *"try derive all"* and *"can we salvage and get the textbook physics
+from QOU?"*. Each item below was attacked from the corpus first (corpus grep over `folio/`,
+`docs/audits/`), then by a derivation attempt. Scope labels follow the (a)/(b) rule.
+
+| # | Textbook item | Result | Status |
+|---|---|---|---|
+| D1 | `e²/h` per open channel | The exact SI identity `e²/h = 2α/Z₀` (so `R_K = h/e² = Z₀/(2α)`) turns the conductance quantum into the fine-structure constant, which QOU does compute: `α⁻¹(q₀)/2 = 68.51796755` against `R_K/Z₀ = 68.51799959` (CODATA), **−0.468 ppm**, i.e. `R_K = 25812.7954 Ω` vs `25812.80745 Ω`. | **Reduction, not a derivation.** The identity is textbook; the ppm figure is the existing α comparison (`observations/fine-structure-observation`, conditional on three unproved classes) restated in ohms. That **one strand carries one `e²/h`** is still the Landauer premise. A comparison-layer remark only, never a proof input. |
+| D2 | elementary charge `e` on a strand | Corpus already says the half-writhe is **not** electric charge (`knots-particles-confinement/half-writhe-not-electric-charge`, `coulomb-charge`). | Not derivable on the current charge definition; scope (a). |
+| D3 | spin factor 2 | Under convention D the strands carry the two-row (U_q(sl₂) fundamental) truncation, so a strand's state space has **dimension 2**. That 2 is the same rank-two space N46 reads as **weak isospin**; `thm:ew-triplet-charge-spin-from-involution` says its "spin" label is a sector label, not Lorentz spin. If the channel weight were the quantum dimension `[2]_q = 2.010897` instead, plateaux would sit **+0.545 %** high, which the ν = 2 quantum-Hall plateau (both spin levels of the lowest Landau level filled, `R_K/2` reproduced to parts in 10⁹) excludes. | The count 2 is available as a **dimension**; its identification with **spin** is not derived. Scope (a). Landauer counts dimensions, not quantum dimensions. |
+| D4 | Sharvin mode count `N ≈ k_F²A/4π` | Pure mathematics: Weyl's law for the cross-section's Dirichlet Laplacian. `k_F` needs `n_e`, a material input. QOU's Reeb Laplacian is anisotropic (`∂x²+∂y²+q²∂z²`), so if it governed the carriers the count would carry a `q` factor; nothing places a metal's Fermi sea on that operator. | Counting step is math (cite Weyl); `n_e` stays measured. Not a QOU derivation. |
+| D5 | incoherent series composition | Corpus has decoherence only as the archimedean projection collapsing `q`-phases (`stochastic-mechanics/classical-limit-adelic-assembly`) and a fringe-visibility reading (`observations/q-deformed-double-slit`). Neither yields phase-randomised composition between scatterers. | Premise stays cited physics (Büttiker 1986). The algebra once assumed is proved (§3). |
+| D6 | `4/3` in `λ = (4/3)v_Fτ` | **Proved**: `QOU.Transcendental.Electrical.FluxAverage.drude_landauer_factor` (`QOU/Transcendental/Electrical/FluxAverage.lean`, behind the transcendental boundary because it integrates over ℝ), `2·(∫₀¹μ²)/(∫₀¹μ) = 4/3`, lean-direct exit 0, axioms `propext, Classical.choice, Quot.sound`. | The number is now a theorem; the **isotropic-hemisphere premise** is the physics and is not derived. |
+| D7 | `m*` | 2026-12-12 negative at U-1 (kinematic inertia ≠ band mass) stands. | Not derived; scope (a). |
+| D8 | single channel for noble metals | Rested on the 2n² shell route, retired FALSE 2026-11-28. | Not derived. |
+
+**Net answer to the owner's question.** QOU supplies, today: the transmission algebra (§3, proved),
+the 4/3 as a theorem under a stated isotropy premise (D6), the dimension 2 of a strand's state
+space (D3), and `e²/h` reduced to its `α`, which QOU computes to −0.468 ppm conditionally (D1).
+It does **not** supply: electric charge on a strand, that the dimension-2 space is spin,
+incoherence, Fermi-sea isotropy, `n_e`, `τ` or `m*`. Those are where textbook physics enters.
+
+Open questions recorded for the owner (not acted on): whether the rank-two strand space is spin
+or weak isospin (D3), and whether to add D1 as a comparison remark beside the fine-structure
+observation.
