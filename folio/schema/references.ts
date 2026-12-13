@@ -2788,6 +2788,12 @@ const ORDER: Array<FileSlot | Reference> = [
   // first surname, so a split surname aims the key at the wrong author
   // (Bruguières -> 'res2008', Künzer -> 'nzer2003', both caught here).
   { id: "graham-lehrer2004" },
+  { id: "dotsenko-khoroshkin2010" },
+  { id: "dotsenko-khoroshkin2011-resolutions" },
+  { id: "dotsenko-khoroshkin2013-quillen" },
+  { id: "guiraud-malbos2009-finite-derivation-type" },
+  { id: "ara-et-al2025-polygraphs" },
+  { id: "elias-khovanov2010-soergel-diagrammatics" },
   { id: "owr-2018-52" },
   { id: "dazagarcia-elduque-sayin2024" },
   { id: "buffenoir-roche1999" },
