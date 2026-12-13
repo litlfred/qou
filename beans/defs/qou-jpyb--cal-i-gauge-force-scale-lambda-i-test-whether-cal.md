@@ -3,8 +3,11 @@
 title: 'CAL_i <-> gauge force scale Lambda_i: test whether CAL-3 (m_pi) sets alpha_s'
 status: in-progress
 type: task
+priority: normal
 created_at: 2026-12-13T13:59:56Z
-updated_at: 2026-12-13T13:59:56Z
+updated_at: 2026-12-13T14:00:57Z
 ---
 
 Owner 2026-12-13 13:58Z, thread 'Derive weak-mixing running period': 'CAL 123 should be pretty directly associated to alpha_i's...'; 13:59Z 'go'. Corpus today: alpha_EM (Bring-Schwinger at q0), sin2 via 3/8 at M_U, alpha_s via Lambda_QCD=(q0^2+2)m_p/[3]^2 all ride on CAL-2; m_pi (CAL-3) not used for alpha_s. CAL-1 is a unit and couplings are dimensionless, so map via dimensional-transmutation scales Lambda_i. Plan: literature first, preregister, test an m_pi route to alpha_s with no fitting, report every arm. Intuition seed, not a premise. Related: qou-mr0u.
+
+2026-12-13: literature-first audit docs/audits/2026-12-13-cal-to-force-scale-map.md (PR 14065). Lattice QCD sets alpha_s from f_pi (Bruno et al. PRL 119 102001); m_pi alone excluded by GMOR. Missing: a framework-derived Lambda/f_pi; no probe run (would be selection). Stays open.
