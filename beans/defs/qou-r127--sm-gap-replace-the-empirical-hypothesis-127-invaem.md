@@ -1,13 +1,13 @@
 ---
 # qou-r127
 title: 'SM gap: replace the empirical hypothesis 127 < invAEM in sm_orderedRing_rg_threshold_obstructions'
-status: in-progress
+status: completed
 type: task
 priority: high
 tags:
     - sm-closure
 created_at: 2026-12-13T12:23:37Z
-updated_at: 2026-12-13T12:51:19Z
+updated_at: 2026-12-13T15:26:41Z
 parent: qou-4iop
 ---
 
@@ -34,3 +34,6 @@ PR 14065 audit, item 4. Epic qou-4iop, milestone qou-htfv.
 
 
 2026-12-13: owner chose option B (card 12:43Z). Done on PR 14076 commit 0278c67625 (issue 14110): four theorems rewritten to derived thresholds (incl. gqw_minimal_sm_desert_undershoot), two parametric theorems added; lean exit 0 strict flags; standard axioms. Open until merged.
+
+
+2026-12-13: PR 14076 merged 15:26Z.
