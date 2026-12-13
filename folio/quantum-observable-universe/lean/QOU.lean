@@ -2310,6 +2310,7 @@ import QOU.Observations.H2RuledElectronBond
 import QOU.Observations.InhomogeneousLeptonLoopResolvent
 import QOU.Observations.KnotConvolutedTensor
 import QOU.Observations.L2_100x_SharedRoot
+import QOU.Observations.LambPrefactorFromLadder
 import QOU.Observations.LeptonChargeClassTrace
 import QOU.Observations.LeptonColouredBurau
 import QOU.Observations.LeptonFareyWords
@@ -2330,6 +2331,7 @@ import QOU.Observations.QBirchSwinnertonDyer
 import QOU.Observations.QCltMarkovFourthMoment
 import QOU.Observations.QCltMarkovSecondMoment
 import QOU.Observations.QCltTouchardRiordanMarkovTower
+import QOU.Observations.RitzCombinationGroupoid
 import QOU.Observations.RydbergContentLadder
 import QOU.Observations.RydbergScaleDegrees
 import QOU.Observations.RydbergPressureGreen
