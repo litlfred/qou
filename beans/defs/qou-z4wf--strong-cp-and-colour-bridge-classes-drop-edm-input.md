@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-13T12:29:44Z
-updated_at: 2026-12-13T20:47:02Z
+updated_at: 2026-12-13T21:18:23Z
 parent: qou-4iop
 ---
 
@@ -74,3 +74,11 @@ Expected: both hold.
 
 
 2026-12-13 20:50Z: owner chose A (up-quark triplet) at 20:38Z. Recorded: rem:sm-colour-triplet-identification, owner-rulings row, commit 28c601213, PR #14194. The naming bit is closed. Still open, so this bean stays open: the braid-compatible colour action on the full Hecke state space (conj:sm-colour-stabilizer-action).
+
+
+## 2026-12-13 21:20Z — owner 'work it' (21:14Z): the braid-compatible colour action on the three-strand state space. PREREGISTERED before Lean.
+Literature: Jimbo 1986 (Lett. Math. Phys. 11) — U_q(gl_N) acting on V^{⊗n} via the iterated coproduct commutes with the Hecke action of the R-matrices (quantum Schur–Weyl duality); Kassel, Quantum Groups §VIII, §XVII. Corpus: TensorEmbeddingGL already gives the Hecke H_3(q) action on V^{⊗3} (rc1N, rc2N; Hecke relation, Yang-Baxter, d = 3).
+Claims (Lean, generic CommRing, sorry-free, only input q*qi = 1):
+- T6: the iterated Jimbo coproducts Δ²E_i = E⊗1⊗1 + K⊗E⊗1 + K⊗K⊗E, Δ²F_i = F⊗K⁻¹⊗K⁻¹ + 1⊗F⊗K⁻¹ + 1⊗1⊗F, Δ²K_i = K⊗K⊗K on (K³)^{⊗3} commute with rc1N and rc2N (both strand crossings), for i = 0, 1.
+- T7: at q = qi = 1 these are the primitive (Lie) coproducts, so the colour Lie algebra (the octonion su3 ⊗ K, = sl3 by colourSpan_eq_slEnd) acts on the three-strand space commuting with the strand permutations; that action is faithful.
+Expected: T6, T7 hold. What this does NOT show: that the Lie algebra itself (rather than U_q) commutes with the crossing at generic q — known false (q_eq_one_of_e01_mem); whether this closes conj:sm-colour-stabilizer-action is an owner reading.
