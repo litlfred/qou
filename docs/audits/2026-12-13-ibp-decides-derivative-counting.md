@@ -60,3 +60,28 @@ keep IBP at order h.
 - `computations/probes/dim6_ibp/` (preregistration, probe, results)
 - `folio/quantum-observable-universe/lean/QOU/StandardModel/TotalDerivativeIBP.lean`
   (sorry-free; axioms propext, Classical.choice, Quot.sound)
+
+## Exact form, and the link to non-abelian Stokes (owner question 2026-12-13)
+
+The owner asked whether this IBP defect is the non-abelian Stokes defect. It
+appears to be. This is a Reading.
+
+- **Exact scalar.** Δₙ² is central in Hₙ(q) and acts on the irreducible λ by
+  the exact scalar q^{2c(λ)}. Check: `computations/probes/dim6_ibp/exact_twist_scalar.py`
+  computes the characteristic polynomial of left multiplication by Δ² on Hₙ as
+  ∏_λ (x − q^{2c(λ)})^{(dim λ)²}, exactly, for n = 2, 3, 4. Literature: Jones
+  (1987) and Wenzl (1988) on the full twist in the Hecke algebra.
+- So the exact IBP defect is **q^{2c(λ)} − 1 = h·c(λ) + O(h²)**. Classically,
+  a total derivative integrates to a boundary term that vanishes. Here the
+  boundary is the full twist, the holonomy around the whole vertex, and it
+  leaves a central curvature factor that is the exponential of the Casimir.
+- That factor is the term abelian Stokes drops and non-abelian Stokes keeps.
+  The Drinfeld–Kohno theorem says the same thing: the monodromy of the full
+  twist under the KZ connection is q to the Casimir. In our derivation chain
+  this is the Yekutieli non-abelian Stokes step (`yekutieli2010`), and
+  `braids-and-knots/shaped-tetrahedra-qsc-and-nonabelian-stokes` is the
+  nearest content block.
+- Not done: a Lean proof that Δ² is central with this eigenvalue for general n
+  (Lean has n = 3 `full_twist_three` and the classical symbols only), and a
+  check that Yekutieli's surface-ordered correction reduces to this Casimir
+  term in the braid setting.
