@@ -246,3 +246,37 @@ Define a particle as a conjugacy class in `B_n` (fixed `n`, no stabilisation); d
 composite as a word up to simultaneous conjugation; keep the four-term photon `γ` as the
 element at the representative `V = σ₀σ₁⁻¹`, transported by conjugation. Nothing numeric moves
 (all scored quantities are traces). Paper edits wait for the card.
+
+## The FPdim principle on other rows (13:45Z)
+
+Owner question, 13:22Z: *"how can we use to close other N table"*.
+
+**Literature.** Etingof–Gelaki–Nikshych–Ostrik, *Tensor Categories*, §3.3 (FPdim). Gurevich 1991 (Hecke symmetries): non-standard Hecke symmetries exist whose underlying space is larger than the length of their exterior algebra. So, without a principle, the fibre rank of a type-`A_{N-1}` object is not fixed by its categorical type. This is the "free `N`" noted earlier for non-self-dual Hecke fundamentals. Section numbers are not checked against the source, and neither paper is ingested yet.
+
+**Lean.** `QOU/BraidsAndKnots/FibreFPdimTypeA.lean` is lean-direct, sorry-free, with axioms `propext`, `Classical.choice`, `Quot.sound`. Contents:
+- `rank_le_of_fp`: if `n^{2k} ≤ C(k+1)^e N^{2k}` for all `k`, then `n ≤ N`. The proof uses the Bernoulli bound `2(M+1)^{M+1} ≤ (M+2)^{M+1}`.
+- Class `FibrePreservesFPdimTypeA N n m`, with no instance. Its fields:
+  - `rank_ge`: `N ≤ n`, because the fibre carries `Λ^N W ≅ 𝟙`.
+  - `homs_le`: `dim End(W^{⊗k}) ≤ N^{2k}`. This is the categorical input: pairs of standard tableaux with at most `N` rows.
+  - `fp`: the principle in Kesten form.
+- `rank_eq_of_FPdim`: `n = N`.
+- `colour_rank_three`.
+- `colour_gauge_channels`: `n² − 1 = 8`.
+- `strand_count_five`: `n_W + n_V = 5`.
+- `hypotheses_satisfiable`.
+
+At `N = 2` it reproduces `rank_eq_two_of_FPdim`, which uses the exact Catalan counts.
+
+| Row | What the principle fixes | What stays | Status |
+|---|---|---|---|
+| N34, colour rank 3 | The rank: once `W` has type `A₂` (`Λ³W ≅ 𝟙`, `Λ⁴W = 0`), its fibre rank is 3. The free `N` of non-standard Hecke symmetries is removed. | The type datum: why `A₂`, the volume form, non-self-duality, read as colour. | Rank: Conditional on the principle. Type: stays a choice. |
+| N35 (folded into N34), count 5 | `5 = 3 + 2` follows from the two types `A₂ ⊕ A₁` (`strand_count_five`). | Why there is one colour object and one weak object. The `ℤ/16` minimality (`isLeast_five`) and Bring `S₅` remain the alternative reasons. | Conditional |
+| Gauge channel counts | `8 = 3² − 1` and `3 = 2² − 1` | none | Conditional |
+| `sin²θ_W(0) = 3/8` | The `Fin 5 = 3 + 2` setting of `NeutralLeptonFixesCharges.neutral_lepton_iff_three_eighths` is now justified by the ranks. | The neutral-lepton line (N42) and the sign (N37). | Conditional on the principle, N34 type, N42, N37 |
+| F8 trace domain | Given the domain `5 = V ⊕ W*`, the value `a = 3/4` uses only the ranks. | The domain choice (owner Reading). | Number Conditional; domain unchanged |
+| F6 multiplet counts | Dimensions once the multiplet types are named. | The types and the log-lengths. | Partial |
+| N30 (colour singlet reading) | nothing: it is a choice of channel, not a rank | all | Unchanged |
+| N12, N37 | nothing: sign and convention | all | Unchanged |
+| F1–F5, F7, F9–F16 | nothing: these are coefficients, exponents and words, not ranks | all | Unchanged |
+
+The named-choice count does not change. The principle replaces N46, and the rank halves of N34 and N35 had already been merged into one count premise. What changes is that one principle now carries every rank, at both `N = 2` and `N = 3`, instead of a separate rank datum per object.
