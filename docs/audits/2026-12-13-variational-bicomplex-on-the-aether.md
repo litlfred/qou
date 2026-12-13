@@ -247,7 +247,13 @@ algebraic core is **Lean**).
   aether (the Lie algebra as tangent vectors at the counit, the standard
   definition for coordinate Hopf algebras), and (b) the group-equivariant maps
   in the Weyl step are comodule maps. Neither is stated in the core today.
-* **Open**: deriving `hbicomm` (`ad`-equivariance from comodule-naturality),
+  Now in Lean (`CoactionBicommutant.lean`): `comodule_map_comm_actBy` (a comodule
+  map commutes with the action `(φ ⊗ id) ∘ δ` of every functional),
+  `hbicomm_of_coaction`, and `h2_vanishes_of_weyl_coaction`, which states H² = 0
+  with `hbicomm` replaced by (a) and (b). (b) is the cited identification of
+  rational `G`-modules with `O(G)`-comodules; (a) is the definition of the Lie
+  algebra as tangent vectors at the counit. Neither is stated in the core.
+* **Open**: stating (a) and (b) in the core (or deriving them),
   and the braided `q ≠ 1` version of the derivation statements. At a root of unity there is no normalised
   Haar integral and this route does not apply.
 * **Measurability.** `c₁ = c₂ = 0` are classes of a bundle, not of the
