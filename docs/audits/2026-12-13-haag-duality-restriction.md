@@ -1,0 +1,49 @@
+# Presheaf restriction from Haag duality (attack E2, gap E)
+
+Issue #14213. Synthesis: PR #14200 §6 (E2), §11. Preregistration:
+`computations/probes/haag_duality_restriction/PREREGISTRATION.md` (commit 1e13c2a36,
+written before compiling). Lean: `MathlibExt/HaagDualityRestriction.lean`, sorry-free,
+`lean -DautoImplicit=false` exit 0; `#print axioms` shows only propext, Classical.choice,
+Quot.sound.
+
+## Literature
+
+- Haag, *Local Quantum Physics* (1996), III.4: Haag duality, A(O′) = A(O)′.
+- Vasselli, arXiv:1211.1812 §3 (held, `library/arxiv-1211.1812v5`): punctured Haag duality
+  for nets on curved spacetimes, R_a = ∩{R_o′ : o ⊥ a, …}; restricted nets may fail it.
+- Doplicher–Haag–Roberts 1971 (bib `doplicher-haag-roberts1971`).
+- PR #14208 (Müger centre): `comm_of_restriction` no-go; vacuum expectation multiplicative on
+  the vacuum stabiliser.
+- PR #14117 (aether thread, `T0TraceGluing.lean`, audit §8f): histories form a presheaf but
+  not a sheaf for non-commuting events; End(𝟙) is commutative, so the vacuum presheaf is the
+  commuting case. This note concerns open objects End(X ⊗ Y), where that commutativity fails.
+
+## Statement
+
+In a monoidal category, with region X and causal complement Y:
+`HaagDual X Y` := every F ∈ End(X ⊗ Y) commuting with all X ◁ g equals f ▷ Y for some f.
+
+## Results against the predictions
+
+| Prediction | Result | Lean |
+|---|---|---|
+| P1 locality is free | held | `whiskerRight_commutesWithComplement` |
+| P2 restriction on A(Y)′: exists, unique, unital, multiplicative, retracts whiskering | held (needs faithfulness) | `restrict_*`, `restrict_unique` |
+| P3 equals the vacuum expectation; HD ⇔ expectation reconstructs A(Y)′ | held (split vacuum) | `restrict_eq_vacuumRestrict`, `haagDual_iff_vacuumRestrict` |
+| P4 the #14208 no-go does not apply | held: restriction lives on A(Y)′ only | prose |
+| P5 presheaf law (X ⊂ X⊗Y ⊂ (X⊗Y)⊗Z) | held, up to the associator | `restrict_trans`, `restrict_trans_eq` |
+| P6 braided invariance (over and under crossing) | held, no symmetry assumed | `haagDual_iff_left_over`, `haagDual_iff_left_under` |
+| P7 empty complement | held | `haagDual_unit` |
+
+## What this changes, and what it does not
+
+- The presheaf axiom on open objects can be replaced by the standard named axiom "Haag
+  duality" plus a split vacuum. Restriction is then derived, unique, and is the vacuum
+  conditional expectation of #14208. This **restates** the axiom in standard form; it does
+  not derive Haag duality itself, which stays an assumption.
+- Only P6 uses the braiding. P1–P5 hold in any monoidal category. So the braided-versus-
+  symmetric gap of Earnshaw–Sobociński does not sit in restriction; it sits in gluing (aether
+  thread, Diekert–Métivier Projection Lemma).
+- Not shown: that the QU models satisfy Haag duality. Natural next check: Vect / Hilbert
+  spaces, where it is the double commutant theorem for End X ⊗ 1 in End X ⊗ End Y.
+- No content block, number or witness changes. No measured value enters.
