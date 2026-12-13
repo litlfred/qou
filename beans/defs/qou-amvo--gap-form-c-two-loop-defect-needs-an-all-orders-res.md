@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-12-13T12:36:01Z
-updated_at: 2026-12-13T15:29:51Z
+updated_at: 2026-12-13T15:57:51Z
 parent: qou-sm8w
 ---
 
@@ -30,3 +30,5 @@ Do not close while the conjecture is open (rule 13a).
 2026-12-13 14:50Z (owner 'work tractable', N-table item F7): non-graph source recorded in audit Addendum 4 (commit 6c540969e42). Delta_B3's x^2 log x is the Bose-Einstein integral log term (Robinson 1951; DLMF 25.12), from the double pole of Gamma(s) zeta(s+3) at s=-2, which exists only for the infinite Bose sum. The corpus source is the massless Bose line (FormCMasslessBoseLine, conditional on DiracZeroModeLine). Status: no-finite-graph proved; source identified; Delta_B3 Conditional on premises (1) slot identification, (2) Bose statistics. Bean stays open.
 
 2026-12-13: f90e09773fa. Slot written as a KMS trace (slot_kms_trace); the winding weight q^-2 is forced by the Markov condition and equals the modular eigenvalue of K on F (options A and B agree). delta = Li3(1) - Li3(q^-2), a spectral sum, not an eigenvalue. Option C open. Still Conditional: why a thermal Bose line at all (premise 1) and the 1/n, (2pi)^-1.
+
+2026-12-13 71baf2a1e68: 1/n = Bose log-trace; q-exact (owner option A): q-oscillator Fock trace = q-dilog with Li2^q coefficients; delta = second modular difference of the q-trilog. Remaining premise: why a thermal Bose line. Still Conditional.
