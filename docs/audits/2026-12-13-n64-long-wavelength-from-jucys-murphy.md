@@ -46,7 +46,8 @@ The register therefore keeps N64 as one row, with a narrower text, unless the re
 
 ## 4. Not done
 
-- T5 covers `n ≤ 5` by computation; the all-`n` algebra identity is not in Lean (the per-block statement is, via `bracket_departure_dvd` and the corpus eigenvalue theorem).
+- ~~T5 covers `n ≤ 5` by computation; the all-`n` algebra identity is not in Lean.~~ Closed in §6: proved for every `m`.
+- The general closed form `(c/k)·C(c+k−1, 2k−1)` of the error coefficients is checked by the probe for `c ≤ 20` only; Lean proves the `u` and `u²` coefficients (`eigen_expand`, `B_closed`) for every `c`.
 - No four-dimensional action was built, and the reading of content as momentum (N65) was not derived.
 - A side observation for N66, not a claim: the bar-odd symbol `q^{2c} − q^{−2c}` vanishes only at `c = 0` for real `q > 1`, because content is an unbounded integer rather than a periodic momentum. Whether that bypasses the Nielsen–Ninomiya counting is untested and is passed to the N-table thread.
 
@@ -61,3 +62,16 @@ Owner, 2026-12-13: "try. and also try exact form for error term?" Preregistered 
 So the error term is exactly the tail `Σ_{k≥2}`, not a series. Lean `eigen_expand` gives `c² u + B_c u² + u³ r` with `12 B_c = c²(c² − 1)` (`B_closed`); the probe checks the closed form and integrality for `c ≤ 20` (rows `1`; `4, 1`; `9, 6, 1`; `16, 20, 8, 1`; …). The relative error is exactly `(c² − 1) u/12 + O(u²)`. In lattice terms, with `u ≈ (2a/ξ)²`, this is the `(a/ξ)²` of N64 with its coefficient fixed, and every higher coefficient is a fixed integer.
 
 **T8, doublers: held (negative for the side note).** The bar-odd symbol `q^{2c} − q^{−2c}` vanishes only at `c = 0` on the real line `0 < q ≠ 1` (Lean `odd_symbol_eq_zero_iff`). It vanishes again wherever `q^{4c} = 1` (Lean `odd_symbol_zero_of_root`). At `q = e^{iπ/N}` the zeros are the multiples of `N/2` (probe, `N = 2, 3, 4, 6, 12`). Under N65, real `q > 1` is imaginary (Euclidean) momentum; propagating momentum puts `q` on the unit circle, where the zeros recur. So this construction alone does not bypass Nielsen–Ninomiya (scope (a)), and N66 stays as it is.
+
+## 6. Addendum: the T5 identity for every strand count (Lean)
+
+`folio/quantum-observable-universe/lean/QOU/Units/JucysMurphyLaplacianAllN.lean`, sorry-free, lean-direct exit 0 with `-DautoImplicit=false`; `#print axioms laplacian_eq` gives `propext, Classical.choice, Quot.sound`.
+
+Setting: any ring `A`, a central `h`, generators with `s k · s k = 1 + h · s k` (the Hecke relation) and `s' k = s k − h` (the inverse). With `J 0 = 1`, `J (m+1) = s m · J m · s m`:
+
+- `J_sub_one`: `J m − 1 = h · D m`, where `D (m+1) = s m · D m · s m + s m` is the deformed additive Jucys–Murphy element (at `h = 0` it is `Σ_{i≤m} (i, m+1)`).
+- `J_mul_J'`: `J m · J' m = 1`.
+- `D_add_D'`: `D + D' = h · E`, with `E` explicit.
+- `laplacian_eq`: **`J m + J m⁻¹ − 2 = h² · D m² − h³ · D m · E m`** for every `m`.
+
+So the T5 statement (divisible by `h²`, leading term the square of the additive Jucys–Murphy element) holds for every strand count, not only `n ≤ 5`. No measured value enters.
