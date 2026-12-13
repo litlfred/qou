@@ -34,3 +34,6 @@ Claim released. The D redo and its producer landed (#7562, #7618, #7631 merged).
 
 ## 2026-12-13 — table rescope check (thread "Run gap backups braid-word and CM theory")
 `observations/qvalue-observation-table-data.ts` on main already carries the convention-C relabel (title "q-weighted method (z = q^{1/2}/(q+1))") and a 2026-11-20 authorNote pointing to spectral-decomposition-qvalue-d.witness.json; the C rows in the .md are kept as labelled records. So item (3) of the 2026-11-20 survey is done; this bean did not record it. Still open and NOT closeable: no Pauli-branch replacement (y_(1^3)=0 under D) and no D producer for the q-weighted stage.
+
+## 2026-12-13 — q-weighted stage in D (scope-(a), PR #13906)
+Probe computations/spectral_qwt_stage_d_probe.py ports Stage 1 at z_D: errors +99%..-98.5% over the six decays (14C -7.4%, 210Bi -22%, 137Cs -27%, 3H +99%, 60Co -98.5%, 90Sr -87%); consistent with the D witness via the hbar_q/ln q factor. Pauli branch: no number attempted (no derived replacement weight; choosing one by Q-fit is forbidden). Audit docs/audits/2026-12-13-qvalue-q-weighted-stage-convention-d-prereg.md. Still open, not closeable.
