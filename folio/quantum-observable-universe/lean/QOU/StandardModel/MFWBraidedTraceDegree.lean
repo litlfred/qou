@@ -1,5 +1,6 @@
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Tactic.Ring
+import Mathlib.Algebra.Order.Ring.Defs
 
 /-!
 # The Morton–Franks–Williams `z`-degree bound for any Markov trace on a Hecke-type braid tower
@@ -33,8 +34,14 @@ subgroups with `D j · D j' ⊆ D (j + j')`, `1 ∈ D 0`, `z ∈ D 1`, `a ∈ D 
 `G m (word) ∈ D (k − m)`. On `n = m + 1` strands this says `max deg_z ≤ (p + m') − (n − 1)`, i.e.
 `d(β) ≤ p + m'`, the Morton–Franks–Williams inequality (Morton 1986, `morton1986`;
 Franks–Williams 1987, `franks1987`). The proof uses Jones's normal form: every level-`(m+1)`
-monomial is `u · σ_m σ_{m−1} ⋯ σ_{m+1−d}` with `u` of level `m`. Equality on homogeneous words
-is not proved here.
+monomial is `u · σ_m σ_{m−1} ⋯ σ_{m+1−d}` with `u` of level `m`.
+
+`positive_word_sharp`: for a word in the `σᵢ` alone, given a leading-coefficient map `ρ`
+(`Symbol`) with `ρ z = 1`, `ρ a > 0` and `ρ δ > 0`, the trace has positive leading coefficient,
+so its `z`-degree is exactly `k − m`, i.e. `d(β) = p`. For the Ocneanu trace take `ρ j` to be
+the coefficient of `z ^ j` evaluated at a real `a > 1`; then `ρ a = a` and `ρ δ = a − a⁻¹`. This
+is the positivity argument of Cromwell and Morton for positive links. Equality on homogeneous
+words with both signs (Cromwell 1989) is not proved here.
 -/
 
 namespace QOU.StandardModel.MFWBraidedTraceDegree
@@ -362,5 +369,268 @@ theorem trace_word_mem (T : MarkovTrace H) (hz : H.z ∈ F.D 1) (ha : T.a ∈ F.
     (hδ : T.δ ∈ F.D (-1)) {m : ℕ} (ω : List (ℕ × Bool)) (hω : ∀ l ∈ ω, l.1 < m) :
     T.G m (wordElem H ω) ∈ F.D (ω.length - m) :=
   trace_mem T hz ha hδ m (wordElem_mem hz ω hω)
+
+
+/-! ### Equality on positive words
+
+For a word in the `σᵢ` alone (no inverses) the bound is attained. The rewriting of
+`nw_mul_sigma` never subtracts: the commuting, extending and shifting steps keep one monomial of
+full weight with coefficient `1`, and the quadratic tail gives `z • (monomial of full weight)`
+plus a term two weights lower. So the full-weight part of a positive word is a nonempty sum of
+`z ^ j • w`. Its trace is a sum of products of `a` and `δ` with nonnegative integer
+coefficients and no cancellation, once `a` and `δ` have positive leading coefficients. This is
+the leading-coefficient argument of Cromwell and Morton for positive links. -/
+
+variable (H F) in
+/-- Full-weight leading terms: nonempty sums of `z ^ j • w`, `w` normal of length `ℓ`,
+`j + ℓ = k`. -/
+inductive Lead (m : ℕ) (k : ℤ) : A → Prop
+  | mon (j ℓ : ℕ) (w : A) (hw : NW H m w ℓ) (hk : (j : ℤ) + ℓ = k) : Lead m k (H.z ^ j • w)
+  | add {x y : A} : Lead m k x → Lead m k y → Lead m k (x + y)
+
+variable (H F) in
+/-- `x` is a leading part plus an element of strictly smaller weight. -/
+def Pos (m : ℕ) (k : ℤ) (x : A) : Prop :=
+  ∃ t y, Lead H m k t ∧ S H F m (k - 1) y ∧ x = t + y
+
+theorem pow_z_mem (hz : H.z ∈ F.D 1) : ∀ j : ℕ, H.z ^ j ∈ F.D j
+  | 0 => by simpa using F.one_mem
+  | j + 1 => by
+    rw [pow_succ]
+    have := F.mul_mem (pow_z_mem hz j) hz
+    simpa using this
+
+theorem Lead.toS (hz : H.z ∈ F.D 1) {m : ℕ} {k : ℤ} {t : A} (ht : Lead H m k t) :
+    S H F m k t := by
+  induction ht with
+  | mon j ℓ w hw hk =>
+    have := S.smul (pow_z_mem hz j) (S.of_nw (F := F) hw)
+    exact this.mono (by omega)
+  | add _ _ ihx ihy => exact S.add ihx ihy
+
+theorem Pos.toS (hz : H.z ∈ F.D 1) {m : ℕ} {k : ℤ} {x : A} (hx : Pos H F m k x) :
+    S H F m k x := by
+  obtain ⟨t, y, ht, hy, rfl⟩ := hx
+  exact S.add (ht.toS hz) (hy.mono (by omega))
+
+theorem Pos.cast {m : ℕ} {k k' : ℤ} (h : k = k') {x : A} (hx : Pos H F m k x) :
+    Pos H F m k' x := h ▸ hx
+
+theorem Pos.of_nw {m : ℕ} {w : A} {ℓ : ℕ} (hw : NW H m w ℓ) : Pos H F m ℓ w :=
+  ⟨w, 0, by simpa using Lead.mon (H := H) 0 ℓ w hw (by simp), S.zero, by simp⟩
+
+theorem Pos.add {m : ℕ} {k : ℤ} {x x' : A} (hx : Pos H F m k x) (hx' : Pos H F m k x') :
+    Pos H F m k (x + x') := by
+  obtain ⟨t, y, ht, hy, rfl⟩ := hx
+  obtain ⟨t', y', ht', hy', rfl⟩ := hx'
+  exact ⟨t + t', y + y', Lead.add ht ht', S.add hy hy', add_add_add_comm _ _ _ _⟩
+
+theorem Pos.add_S {m : ℕ} {k : ℤ} {x y : A} (hx : Pos H F m k x) (hy : S H F m (k - 1) y) :
+    Pos H F m k (x + y) := by
+  obtain ⟨t, y', ht, hy', rfl⟩ := hx
+  exact ⟨t, y' + y, ht, S.add hy' hy, add_assoc _ _ _⟩
+
+theorem Lead.zpow (j : ℕ) {m : ℕ} {k : ℤ} {t : A} (ht : Lead H m k t) :
+    Lead H m (j + k) (H.z ^ j • t) := by
+  induction ht with
+  | mon j' ℓ w hw hk =>
+    rw [smul_smul, ← pow_add]
+    exact Lead.mon _ ℓ w hw (by push_cast; omega)
+  | add _ _ ihx ihy => rw [smul_add]; exact Lead.add ihx ihy
+
+theorem Pos.zpow (hz : H.z ∈ F.D 1) (j : ℕ) {m : ℕ} {k : ℤ} {x : A} (hx : Pos H F m k x) :
+    Pos H F m (j + k) (H.z ^ j • x) := by
+  obtain ⟨t, y, ht, hy, rfl⟩ := hx
+  refine ⟨_, _, ht.zpow j, ?_, smul_add _ _ _⟩
+  exact (S.smul (pow_z_mem hz j) hy).mono (by omega)
+
+theorem Lead.mul_seg {m : ℕ} {k : ℤ} {t : A} (ht : Lead H m k t) {d : ℕ} (hd : d ≤ m + 1) :
+    Lead H (m + 1) (k + d) (t * seg H m d) := by
+  induction ht with
+  | mon j ℓ w hw hk =>
+    rw [smul_mul_assoc]
+    exact Lead.mon j (ℓ + d) _ (NW.ext d hd hw) (by push_cast; omega)
+  | add _ _ ihx ihy => rw [add_mul]; exact Lead.add ihx ihy
+
+theorem Pos.mul_seg {m : ℕ} {k : ℤ} {x : A} (hx : Pos H F m k x) {d : ℕ} (hd : d ≤ m + 1) :
+    Pos H F (m + 1) (k + d) (x * seg H m d) := by
+  obtain ⟨t, y, ht, hy, rfl⟩ := hx
+  refine ⟨_, _, ht.mul_seg hd, ?_, add_mul _ _ _⟩
+  exact (hy.mul_seg hd).mono (by omega)
+
+/-- The positive rewriting: a normal monomial times `σᵢ` has a nonempty full-weight part. -/
+theorem nw_mul_sigma_pos (hz : H.z ∈ F.D 1) {m : ℕ} {w : A} {ℓ : ℕ} (hw : NW H m w ℓ) :
+    ∀ i, i < m → Pos H F m (ℓ + 1) (w * H.σ i) := by
+  induction hw with
+  | one => intro i hi; omega
+  | @ext m u ℓu d hd hu ih =>
+    intro i hi
+    rcases Nat.eq_zero_or_pos d with rfl | hdpos
+    · simp only [seg, mul_one]
+      by_cases him : i < m
+      · have := (ih i him).mul_seg (d := 0) (by omega)
+        simpa [seg] using this
+      · have hieq : i = m := by omega
+        subst hieq
+        have := Pos.of_nw (F := F) (NW.ext 1 (by omega) hu)
+        exact Pos.cast (k := ((ℓu + 1 : ℕ) : ℤ)) (by push_cast; omega) (by simpa [seg] using this)
+    · obtain ⟨e, rfl⟩ : ∃ e, d = e + 1 := ⟨d - 1, by omega⟩
+      by_cases h1 : i + 2 + (e + 1) ≤ m + 1
+      · rw [mul_assoc, seg_comm H m i (e + 1) h1, ← mul_assoc]
+        exact Pos.cast (by push_cast; omega) ((ih i (by omega)).mul_seg (d := e + 1) hd)
+      · by_cases h2 : i + 1 + (e + 1) = m + 1
+        · have hseg : seg H m (e + 1) * H.σ i = seg H m (e + 2) := by
+            show _ = seg H m (e + 1) * H.σ (m - (e + 1)); congr 2; omega
+          rw [mul_assoc, hseg]
+          exact Pos.cast (by push_cast; omega) (Pos.of_nw (F := F) (NW.ext (e + 2) (by omega) hu))
+        · by_cases h3 : i + e = m
+          · have hi' : i = m - e := by omega
+            subst hi'
+            rw [mul_assoc, seg_quad H m e, mul_add, mul_smul_comm]
+            refine Pos.add_S ?_ ?_
+            · have := (Pos.of_nw (F := F) (NW.ext (e + 1) hd hu)).zpow hz 1
+              rw [pow_one] at this
+              exact Pos.cast (by push_cast; omega) this
+            · exact (S.of_nw (F := F) (NW.ext e (by omega) hu)).mono (by push_cast; omega)
+          · rw [mul_assoc, seg_shift H m (e + 1) i hd (by omega) (by omega), ← mul_assoc]
+            exact Pos.cast (by push_cast; omega)
+              ((ih (i - 1) (by omega)).mul_seg (d := e + 1) hd)
+
+theorem Lead.mul_sigma (hz : H.z ∈ F.D 1) {m : ℕ} {k : ℤ} {t : A} (ht : Lead H m k t) {i : ℕ}
+    (hi : i < m) : Pos H F m (k + 1) (t * H.σ i) := by
+  induction ht with
+  | mon j ℓ w hw hk =>
+    rw [smul_mul_assoc]
+    exact Pos.cast (by omega) ((nw_mul_sigma_pos hz hw i hi).zpow hz j)
+  | add _ _ ihx ihy => rw [add_mul]; exact Pos.add ihx ihy
+
+theorem Pos.mul_sigma (hz : H.z ∈ F.D 1) {m : ℕ} {k : ℤ} {x : A} (hx : Pos H F m k x) {i : ℕ}
+    (hi : i < m) : Pos H F m (k + 1) (x * H.σ i) := by
+  obtain ⟨t, y, ht, hy, rfl⟩ := hx
+  rw [add_mul]
+  exact Pos.add_S (ht.mul_sigma hz hi) (by simpa using hy.mul_sigma hz hi)
+
+theorem Pos.mul_seg' (hz : H.z ∈ F.D 1) {m : ℕ} {k : ℤ} {x : A} (hx : Pos H F m k x) :
+    ∀ d, d ≤ m → Pos H F m (k + d) (x * seg H (m - 1) d)
+  | 0 => by intro _; simpa [seg] using hx
+  | d + 1 => by
+    intro h
+    have ih := Pos.mul_seg' hz hx d (by omega)
+    have := ih.mul_sigma hz (i := m - 1 - d) (by omega)
+    show Pos H F m (k + (d + 1 : ℕ)) (x * (seg H (m - 1) d * H.σ (m - 1 - d)))
+    rw [← mul_assoc]
+    exact Pos.cast (by push_cast; omega) this
+
+/-- A leading-coefficient map for the filtration, valued in an ordered ring `B`: `ρ j` reads the
+coefficient of `z ^ j` (evaluated at a point) and kills `D (j − 1)`. -/
+structure Symbol (F : ZFiltration R) (B : Type*) [CommRing B] where
+  ρ : ℤ → R → B
+  map_add : ∀ j r s, r ∈ F.D j → s ∈ F.D j → ρ j (r + s) = ρ j r + ρ j s
+  map_mul : ∀ i j r s, r ∈ F.D i → s ∈ F.D j → ρ (i + j) (r * s) = ρ i r * ρ j s
+  vanish : ∀ j r, r ∈ F.D (j - 1) → ρ j r = 0
+  map_one : ρ 0 1 = 1
+
+section Sharp
+
+variable {B : Type*} [CommRing B] [LinearOrder B] [IsStrictOrderedRing B]
+variable (T : MarkovTrace H) (Φ : Symbol F B)
+variable (hz : H.z ∈ F.D 1) (ha : T.a ∈ F.D 0) (hδ : T.δ ∈ F.D (-1))
+variable (hρz : Φ.ρ 1 H.z = 1) (hρa : 0 < Φ.ρ 0 T.a) (hρδ : 0 < Φ.ρ (-1) T.δ)
+
+omit [LinearOrder B] [IsStrictOrderedRing B] in
+include hz hρz in
+theorem rho_pow_z : ∀ j : ℕ, Φ.ρ j (H.z ^ j) = 1
+  | 0 => by simpa using Φ.map_one
+  | j + 1 => by
+    rw [pow_succ]
+    have := Φ.map_mul j 1 _ _ (pow_z_mem hz j) hz
+    push_cast
+    rw [this, rho_pow_z j, hρz, one_mul]
+
+include hz ha hδ hρz in
+theorem lead_pos (m : ℕ)
+    (hnw : ∀ w ℓ, NW H m w ℓ → 0 < Φ.ρ ((ℓ : ℤ) - m) (T.G m w)) {k : ℤ} {t : A}
+    (ht : Lead H m k t) : 0 < Φ.ρ (k - m) (T.G m t) := by
+  induction ht with
+  | mon j ℓ w hw hk =>
+    rw [T.map_smul]
+    have hk' : k - m = (j : ℤ) + ((ℓ : ℤ) - m) := by omega
+    rw [hk', Φ.map_mul _ _ _ _ (pow_z_mem hz j)
+      (by simpa using trace_mem T hz ha hδ m (S.of_nw (F := F) hw)), rho_pow_z Φ hz hρz,
+      one_mul]
+    exact hnw w ℓ hw
+  | add hx hy ihx ihy =>
+    rw [T.map_add, Φ.map_add _ _ _ (trace_mem T hz ha hδ m (hx.toS hz))
+      (trace_mem T hz ha hδ m (hy.toS hz))]
+    exact add_pos ihx ihy
+
+include hz ha hδ hρz in
+theorem pos_pos (m : ℕ)
+    (hnw : ∀ w ℓ, NW H m w ℓ → 0 < Φ.ρ ((ℓ : ℤ) - m) (T.G m w)) {k : ℤ} {x : A}
+    (hx : Pos H F m k x) : 0 < Φ.ρ (k - m) (T.G m x) := by
+  obtain ⟨t, y, ht, hy, rfl⟩ := hx
+  have hty := trace_mem T hz ha hδ m (ht.toS hz)
+  have hyy := trace_mem T hz ha hδ m hy
+  rw [T.map_add, Φ.map_add _ _ _ hty (F.mono (by omega) hyy),
+    Φ.vanish (k - m) (T.G m y) (by rw [show k - m - 1 = k - 1 - m by ring]; exact hyy),
+    add_zero]
+  exact lead_pos T Φ hz ha hδ hρz m hnw ht
+
+include hz ha hδ hρz hρa hρδ in
+/-- Every normal monomial has a trace with positive leading coefficient. -/
+theorem nw_pos : ∀ (m : ℕ) (w : A) (ℓ : ℕ), NW H m w ℓ → 0 < Φ.ρ ((ℓ : ℤ) - m) (T.G m w)
+  | 0, w, ℓ, hw => by
+    cases hw
+    simpa [T.map_one] using (zero_lt_one.trans_eq Φ.map_one.symm)
+  | m + 1, w, ℓ, hw => by
+    cases hw with
+    | ext d hd hu =>
+      rename_i u ℓu
+      rcases Nat.eq_zero_or_pos d with rfl | hdpos
+      · simp only [seg, mul_one]
+        rw [T.close_id m u (nw_lvl hu)]
+        have hm := trace_mem T hz ha hδ m (S.of_nw (F := F) hu)
+        have e : ((ℓu + 0 : ℕ) : ℤ) - ((m + 1 : ℕ) : ℤ) = -1 + ((ℓu : ℤ) - m) := by
+          push_cast; ring
+        rw [e, Φ.map_mul _ _ _ _ hδ hm]
+        exact mul_pos hρδ (nw_pos m u ℓu hu)
+      · obtain ⟨e, rfl⟩ : ∃ e, d = e + 1 := ⟨d - 1, by omega⟩
+        rw [seg_succ_eq H m e (by omega), ← mul_assoc,
+          T.close_sigma m u _ (nw_lvl hu) (seg_lvl' m e (by omega))]
+        have hs := (Pos.of_nw (F := F) hu).mul_seg' hz e (by omega)
+        have hm := trace_mem T hz ha hδ m (hs.toS hz)
+        have e' : ((ℓu + (e + 1) : ℕ) : ℤ) - ((m + 1 : ℕ) : ℤ) = 0 + (((ℓu : ℤ) + e) - m) := by
+          push_cast; ring
+        rw [e', Φ.map_mul _ _ _ _ ha hm]
+        exact mul_pos hρa (pos_pos T Φ hz ha hδ hρz m (nw_pos m) hs)
+
+omit [LinearOrder B] [IsStrictOrderedRing B] in
+include hz in
+/-- The image of a positive word lies in `Pos`. -/
+theorem wordElem_pos {m : ℕ} :
+    ∀ (ω : List ℕ) {k : ℤ} {x : A}, (∀ i ∈ ω, i < m) → Pos H F m k x →
+      Pos H F m (k + ω.length) (ω.foldl (fun x i => x * H.σ i) x)
+  | [], k, x, _, hx => by simpa using hx
+  | i :: ω, k, x, hω, hx => by
+    have h1 := hx.mul_sigma hz (hω i (by simp))
+    have := wordElem_pos ω (fun i' hi' => hω i' (by simp [hi'])) h1
+    simp only [List.foldl_cons, List.length_cons]
+    exact Pos.cast (by push_cast; ring) this
+
+include hz ha hδ hρz hρa hρδ in
+/-- **Equality on positive words.** For a word of length `k` in `σ₀, …, σ_{m−1}` (no inverses)
+the trace has leading coefficient `ρ (k − m) > 0`, so it does not lie in `D (k − m − 1)`: the
+`z`-degree is exactly `k − m`, i.e. `d(β) = p` on `m + 1` strands. -/
+theorem positive_word_sharp {m : ℕ} (ω : List ℕ) (hω : ∀ i ∈ ω, i < m) :
+    0 < Φ.ρ ((ω.length : ℤ) - m) (T.G m (ω.foldl (fun x i => x * H.σ i) 1)) ∧
+      T.G m (ω.foldl (fun x i => x * H.σ i) 1) ∉ F.D ((ω.length : ℤ) - m - 1) := by
+  have hp := wordElem_pos hz ω hω (Pos.of_nw (F := F) (nw_one m))
+  have h := pos_pos T Φ hz ha hδ hρz m (nw_pos T Φ hz ha hδ hρz hρa hρδ m)
+    (Pos.cast (by push_cast; ring) hp)
+  refine ⟨h, fun hmem => ?_⟩
+  rw [Φ.vanish _ _ hmem] at h
+  exact lt_irrefl _ h
+
+end Sharp
 
 end QOU.StandardModel.MFWBraidedTraceDegree
