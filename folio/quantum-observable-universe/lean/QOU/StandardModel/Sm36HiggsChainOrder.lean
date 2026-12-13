@@ -1,6 +1,7 @@
 import QOU.StandardModel.StandardModelCompletenessAndObstructions
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Tactic.Module
+import Mathlib.Tactic.NoncommRing
 
 /-!
 # SM-36 rows 22-23: Higgs monomials as h-order entries (chain Reading)
@@ -11,8 +12,7 @@ on consecutive crossings (PR #14095; chain placement approved as an N-table row 
 instance. Only the **h-order** is derived: the connected part (product of the leg departures
 `σ⁸ − 1`) of `k` legs starts at `h^k` with leading coefficient `4^k · σ₀σ₁⋯σ_{k-1}`.
 Coefficients and couplings are NOT derived here; they stay on the Higgs class (premises of
-PR #14095). Row 21 (`higgsSym 0`, covariant kinetic) is not wired: the `D·H` word is not
-computed. No measured value is used.
+PR #14095). Row 21 (`higgsSym 0`) is wired Conditionally via the covariant-derivative Reading below. No measured value is used.
 -/
 
 namespace QOU.StandardModel.Sm36HiggsChainOrder
@@ -78,5 +78,63 @@ def rowDegree (c : QouOperatorClass) : Option ℕ :=
 theorem row22_degree : rowDegree .higgsQuadraticMass = some 2 := rfl
 theorem row23_degree : rowDegree .higgsQuarticPotential = some 4 := rfl
 theorem row21_unwired : rowDegree .higgsCovariantKinetic = none := rfl
+
+/-! ## Row 21: the covariant kinetic term `|DH|²` (Conditional on a covariant-derivative Reading)
+
+`CovariantHiggsReading` mirrors the part of `YukawaCovariantReading` (PR #14082) that is used here:
+Hecke generators and the covariant derivative `D = J₂ − 1` (`J₂ = s₁ s₀ s₀ s₁`). The word of `D·H`
+is `D` composed with the Higgs leg `s₀⁸ − 1` (choice of the crossing carrying the leg: `s₀`, as in
+`H4D2` of #14082), and `|DH|²` is `(D·H)(D·H)`. Reading only; no instance. The coupling in front of
+`D` is not carried (a scalar factor does not change divisibility). -/
+
+class CovariantHiggsReading (S A : Type*) [CommRing S] [Ring A] [Algebra S A] where
+  h : S
+  s₀ : A
+  s₁ : A
+  rel₀ : s₀ * s₀ = 1 + h • s₀
+  rel₁ : s₁ * s₁ = 1 + h • s₁
+  covD : A
+  covD_eq : covD = s₁ * s₀ * s₀ * s₁ - 1
+
+/-- The word of `D·H`. -/
+def dhWord [R : CovariantHiggsReading S A] : A := R.covD * (R.s₀ ^ 8 - 1)
+
+/-- The word of `|DH|²`. -/
+def dhSquaredWord [R : CovariantHiggsReading S A] : A := dhWord (R := R) * dhWord (R := R)
+
+theorem dhWord_dvd [R : CovariantHiggsReading S A] :
+    ∃ x : A, dhWord (R := R) = R.h ^ 2 • x := by
+  have hD : R.covD = R.h • (R.s₁ + R.s₁ * R.s₀ * R.s₁) := by
+    rw [R.covD_eq]
+    calc R.s₁ * R.s₀ * R.s₀ * R.s₁ - 1
+        = R.s₁ * (R.s₀ * R.s₀) * R.s₁ - 1 := by noncomm_ring
+      _ = R.s₁ * (1 + R.h • R.s₀) * R.s₁ - 1 := by rw [R.rel₀]
+      _ = R.h • (R.s₁ * R.s₀ * R.s₁) + (R.s₁ * R.s₁ - 1) := by
+          simp only [mul_add, add_mul, mul_one, mul_smul_comm, smul_mul_assoc]; abel
+      _ = R.h • (R.s₁ + R.s₁ * R.s₀ * R.s₁) := by
+          rw [R.rel₁, smul_add]; abel
+  obtain ⟨c, hc⟩ := leg_departure R.h R.s₀ R.rel₀
+  refine ⟨(R.s₁ + R.s₁ * R.s₀ * R.s₁) * ((4 : S) • R.s₀ + R.h • c), ?_⟩
+  unfold dhWord
+  rw [hD, hc]
+  simp only [smul_mul_assoc, mul_smul_comm, smul_smul, pow_two]
+
+/-- `|DH|²` is divisible by `h⁴`: lower bound on the h-order of row 21. -/
+theorem dhSquared_dvd [R : CovariantHiggsReading S A] :
+    ∃ x : A, dhSquaredWord (R := R) = R.h ^ 4 • x := by
+  obtain ⟨x, hx⟩ := dhWord_dvd (R := R)
+  refine ⟨x * x, ?_⟩
+  unfold dhSquaredWord
+  rw [hx]
+  simp only [smul_mul_assoc, mul_smul_comm, smul_smul]
+  congr 1; ring
+
+def row21Word [R : CovariantHiggsReading S A] (c : QouOperatorClass) : Option A :=
+  match operatorMultiIndex c with
+  | .higgsSym 0 => some (dhSquaredWord (R := R))
+  | _ => none
+
+theorem row21_word [R : CovariantHiggsReading S A] :
+    row21Word (R := R) .higgsCovariantKinetic = some (dhSquaredWord (R := R)) := rfl
 
 end QOU.StandardModel.Sm36HiggsChainOrder
