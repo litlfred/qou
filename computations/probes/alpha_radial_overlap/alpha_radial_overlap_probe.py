@@ -2,6 +2,7 @@
 """Radial ratio of α formation, particle 2g9/2 vs hole 3p1/2. See PREREGISTRATION.md."""
 from __future__ import annotations
 import json
+from qou_substrate.witness import q0_stamped  # noqa: E402  (q0-anchor refill ratchet)
 import sys
 from pathlib import Path
 
@@ -50,8 +51,8 @@ def main() -> int:
               "K3_touching_rho_larger": rhot > rho0}
     out["checks"] = checks
     print(json.dumps(checks, indent=1))
-    (_HERE / "alpha-radial-overlap.witness.json").write_text(json.dumps({"id": "alpha-radial-overlap",
-        "prereg": "PREREGISTRATION.md", "data": out}, indent=1) + "\n")
+    (_HERE / "alpha-radial-overlap.witness.json").write_text(json.dumps(q0_stamped({"id": "alpha-radial-overlap",
+        "prereg": "PREREGISTRATION.md", "data": out}, "proton"), indent=1) + "\n")
     return 0
 
 

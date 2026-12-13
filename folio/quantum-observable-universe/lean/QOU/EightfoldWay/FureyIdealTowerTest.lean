@@ -1175,6 +1175,90 @@ theorem psi_basis_linearIndependent (hi : i * i = -1) {ι : Type*} [Fintype ι]
   rw [linearIndependent_iff_card_eq_finrank_span, Set.finrank, ← hP, hPeq, finrank_slEnd,
     ← Module.finrank_eq_card_basis b, h8]
 
+/-- **The matching with the tower triplet is unique up to a scalar.** An endomorphism of `K³`
+commuting with the whole colour action `psi i` is a scalar: the centraliser of the action is a Lie
+subalgebra containing `colourSpan i`, hence the Chevalley vectors, so Schur's lemma
+(`eq_smul_one_of_commute_chev`) applies. -/
+theorem eq_smul_one_of_commute_psi (hi : i * i = -1) (A : Module.End K (Fin 3 → K))
+    (h : ∀ D, A ∘ₗ psi i D = psi i D ∘ₗ A) : A = A (Pi.single 0 1) 0 • 1 := by
+  let S : LieSubalgebra K (Module.End K (Fin 3 → K)) :=
+    { carrier := {x | A ∘ₗ x = x ∘ₗ A}
+      add_mem' := fun {x y} hx hy => by
+        simp only [Set.mem_setOf_eq] at *
+        rw [LinearMap.comp_add, LinearMap.add_comp, hx, hy]
+      zero_mem' := by simp
+      smul_mem' := fun c x hx => by
+        simp only [Set.mem_setOf_eq] at *
+        rw [LinearMap.comp_smul, LinearMap.smul_comp, hx]
+      lie_mem' := fun {x y} hx hy => by
+        simp only [Set.mem_setOf_eq] at *
+        have hxy : A ∘ₗ (x ∘ₗ y) = (x ∘ₗ y) ∘ₗ A := by
+          rw [← LinearMap.comp_assoc, hx, LinearMap.comp_assoc, hy, LinearMap.comp_assoc]
+        have hyx : A ∘ₗ (y ∘ₗ x) = (y ∘ₗ x) ∘ₗ A := by
+          rw [← LinearMap.comp_assoc, hy, LinearMap.comp_assoc, hx, LinearMap.comp_assoc]
+        rw [Ring.lie_def, Module.End.mul_eq_comp, Module.End.mul_eq_comp, LinearMap.comp_sub,
+          LinearMap.sub_comp, hxy, hyx] }
+  have hle : colourSpan i ≤ S := by
+    rw [colourSpan, LieSubalgebra.lieSpan_le]
+    rintro _ ⟨D, rfl⟩
+    exact h D
+  refine eq_smul_one_of_commute_chev A (fun j => ?_) (fun j => ?_)
+  · exact hle (by fin_cases j; exacts [chevE0_mem hi, chevE1_mem hi])
+  · exact hle (by fin_cases j; exacts [chevF0_mem hi, chevF1_mem hi])
+
+/-- **The triplets for `i` and `-i` are inequivalent (3 versus 3̄).** A linear map intertwining the
+actions `psi i` and `psi (-i)` on the two Cartan derivations `octDer 7`, `octDer 10` is zero: their
+joint eigenvalues `(i,0), (-i,-i), (0,i)` and `(-i,0), (i,i), (0,-i)` never agree. -/
+theorem intertwine_conj_eq_zero (hi : i * i = -1) (A : Module.End K (Fin 3 → K))
+    (h7 : A ∘ₗ psi i ⟨octDer 7, octDer7_mem⟩ = psi (-i) ⟨octDer 7, octDer7_mem⟩ ∘ₗ A)
+    (h10 : A ∘ₗ psi i ⟨octDer 10, octDer10_mem⟩ = psi (-i) ⟨octDer 10, octDer10_mem⟩ ∘ₗ A) :
+    A = 0 := by
+  have hi' : -i * -i = -1 := by rw [neg_mul_neg]; exact hi
+  have hi0 : i ≠ 0 := by rintro rfl; simp at hi
+  have hneg : -i - i ≠ 0 := fun h => hi0 (by linear_combination -h / 2)
+  have hA := eq_kerEnd_self A
+  set k : Fin 3 → Fin 3 → K := fun a b => A (Pi.single b 1) a with hk
+  have key : ∀ l m : Fin 3 → Fin 3 → K, A ∘ₗ kerEnd l = kerEnd m ∘ₗ A →
+      ∀ a b, kerMul k l a b = kerMul m k a b := by
+    intro l m hlm a b
+    rw [hA, kerEnd_comp, kerEnd_comp] at hlm
+    exact congrFun (congrFun (kerEnd_injective hlm) a) b
+  have e7 := key _ _ (by have := h7; simp only [psi, tripK7 hi, tripK7 hi'] at this; exact this)
+  have e10 := key _ _ (by have := h10; simp only [psi, tripK10 hi, tripK10 hi'] at this; exact this)
+  have hz : ∀ a b, k a b = 0 := by
+    intro a b
+    have u := e7 a b
+    have v := e10 a b
+    simp [kerMul, dgK] at u v
+    have u' : k a b * (![i, -i, 0] b - ![-i, i, 0] a) = 0 := by rw [mul_sub, u]; ring
+    have v' : k a b * (![0, -i, i] b - ![0, i, -i] a) = 0 := by rw [mul_sub, v]; ring
+    fin_cases a <;> fin_cases b <;> simp [hi0, hneg] at u' v' ⊢ <;> first | exact u' | exact v'
+  rw [hA]; ext v c; simp [kerEnd_apply, hz]
+/-- Furey's level-2 Fock indices `4, 5, 6`: the up-quark triplet (charge `2/3`), arXiv:1611.09182 §6.8. -/
+def t2Idx : Fin 3 → Fin 8 := ![4, 5, 6]
+
+/-- **The `-i` level-1 triplet is the `+i` level-2 triplet.** Each level-1 Fock vector built
+with `-i` is `-i/2` times the level-2 Fock vector built with `i`. -/
+theorem fock_neg_tIdx (hi : i * i = -1) (b : Fin 3) :
+    (fock (-i) (tIdx b) : Fin 8 → K) = (-i / 2) • fock i (t2Idx b) := by
+  funext m
+  fin_cases b <;> fin_cases m <;> simp [fock, tIdx, t2Idx] <;> ring_nf <;> simp [sq, hi]
+
+/-- **`psi (-i)` is the colour action on Furey's up-quark triplet.** In the basis
+`fock i 4, fock i 5, fock i 6` of level 2, `su3 e₁` acts by the kernel `tripK (-i)`. With
+`intertwine_conj_eq_zero`, the level-1 (anti-down) and level-2 (up) triplets are inequivalent:
+3̄ versus 3. -/
+theorem extD_level2_expand (hi : i * i = -1) {D : Der𝕆} (hD : D ∈ su3 stdIm) (b : Fin 3) :
+    extD D.1 (fock i (t2Idx b) : Fin 8 → K) =
+      ∑ a, tripK (-i) D.1 a b • fock i (t2Idx a) := by
+  have hi' : -i * -i = -1 := by rw [neg_mul_neg]; exact hi
+  have hc : (-i / 2 : K) ≠ 0 := by
+    have : i ≠ 0 := by rintro rfl; simp at hi
+    simpa [neg_div, div_eq_zero_iff] using this
+  have h := extD_fock_expand (i := -i) hi' hD b
+  simp only [fock_neg_tIdx hi, map_smul, smul_comm (tripK (-i) D.1 _ b) (-i / 2 : K),
+    ← Finset.smul_sum] at h
+  exact smul_right_injective _ hc h
 end Field
 
 end QOU.Eightfold.FureyIdeal

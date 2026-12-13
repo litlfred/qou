@@ -54,6 +54,7 @@ for _rel in (
 import _path_bridge  # noqa: E402, F401
 import coulomb_energy as ce  # noqa: E402
 import mpmath as mp  # noqa: E402
+from nubase2020 import half_life_seconds as _nubase_t_half  # noqa: E402
 
 from _precision import fmt, set_compute_dps  # noqa: E402
 from bcs_alpha_preformation_probe import solve_bcs_fermi_pair_amplitude  # noqa: E402
@@ -980,12 +981,12 @@ def main() -> int:
     p_levels_c1 = [(zero, 4), ((mp.mpf(27) / mp.mpf(26)) * e_td_mev, 5)]
     n_levels_c1 = [(zero, 5), ((mp.mpf(33) / mp.mpf(26)) * e_td_mev, 6)]
     canon6_alpha_benchmarks: list[tuple[str, int, int, mp.mpf]] = [
-        ("210Po", 84, 126, mp.mpf(1195571232) / hundred),
-        ("212Po", 84, 128, mp.mpf(2944) / (ten ** 10)),
-        ("214Po", 84, 130, mp.mpf(1636) / (ten ** 7)),
-        ("222Rn", 86, 136, mp.mpf(3301776) / ten),
-        ("226Ra", 88, 138, mp.mpf(50492160000)),
-        ("238U", 92, 146, mp.mpf(1409993568) * (ten ** 8)),
+        ("210Po", 84, 126, _nubase_t_half(210, 84)),
+        ("212Po", 84, 128, _nubase_t_half(212, 84)),
+        ("214Po", 84, 130, _nubase_t_half(214, 84)),
+        ("222Rn", 86, 136, _nubase_t_half(222, 86)),
+        ("226Ra", 88, 138, _nubase_t_half(226, 88)),
+        ("238U", 92, 146, _nubase_t_half(238, 92)),
     ]
 
     # (arm_name, sym_mode, coul_mode, table_sh_mode, beta_sh_mode, use_hf_alpha_peel, use_k4_quartet)
