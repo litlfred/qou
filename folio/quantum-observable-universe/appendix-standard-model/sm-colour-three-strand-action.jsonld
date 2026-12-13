@@ -12,7 +12,7 @@
   ],
   "label": "prop:sm-colour-three-strand-action",
   "kind": "proposition",
-  "title": "The colour action on the three-strand state space commutes with the crossings",
+  "title": "The colour action on the tensor cube of the colour triplet commutes with the crossings",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-skew-primitive-braid-commutation"
   ],

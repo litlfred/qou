@@ -46,6 +46,7 @@ export default chapter({
         "sm-colour-triplet-identification",
         "skew-primitive-braid-commutation",
         "sm-colour-three-strand-action",
+        "sm-colour-schur-weyl-commutant",
         "su5-hypercharge-n3-gate",
         "neutral-lepton-fixes-charges",
         "fermi-pair-wedge",
