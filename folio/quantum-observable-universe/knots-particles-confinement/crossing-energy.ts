@@ -5,7 +5,7 @@ export default definition({
   defines: ["crossing-energy"],
   title: "Crossing energy of a knot composite",
   tags: ["crossing", "energy", "skein", "r-matrix", "stability", "homfly"],
-  cites: ["jones1987", "morton1986", "franks1987"],
+  cites: ["jones1987", "morton1986", "franks1987", "cromwell1989"],
   lean: { ref: "qou:QOU.Braiding.CrossingEnergy",
     validation: "not_checked",
   },

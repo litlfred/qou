@@ -13,7 +13,7 @@ $$
 
 is the trace degree. Here $P_{\hat\beta}$ is the HOMFLY polynomial of the closure, the normalised Ocneanu trace on the Hecke algebra with $T_i^2 = z T_i + 1$, in which $z$ plays the part of $h = q - q^{-1} = 2\sinh\lambda$ (Jones 1987, \cite{jones1987}). Both $w$ and $d$ are class functions on $B_n$. They do not change under conjugation, and they do not change when a cancelling pair $\sigma_i\sigma_i^{-1}$ is inserted, so $\mathfrak{E}_{\mathrm{cross}}$ depends only on the braid, not on the word chosen to write it.
 
-**Relation to the crossing sum.** For every word, $d(\beta) \le p + m$ by the Morton–Franks–Williams inequality (Morton 1986, \cite{morton1986}; Franks–Williams 1987, \cite{franks1987}). Equality holds when the word is homogeneous, meaning each generator $\sigma_i$ occurs with one sign only. On a homogeneous word the definition is therefore the sum over crossings
+**Relation to the crossing sum.** For every word, $d(\beta) \le p + m$ by the Morton–Franks–Williams inequality (Morton 1986, \cite{morton1986}; Franks–Williams 1987, \cite{franks1987}). Equality holds when the word is homogeneous, meaning each generator $\sigma_i$ occurs with one sign only (Cromwell 1989, \cite{cromwell1989}). The inequality, and the equality for words in the $\sigma_i$ alone, are proved in Lean for any Markov trace on a Hecke-type braid tower (`QOU.StandardModel.MFWBraidedTraceDegree`); the equality for homogeneous words with both signs is cited. On a homogeneous word the definition is therefore the sum over crossings
 
 $$
   \mathfrak{E}_{\mathrm{cross}}(\mathfrak{H})
