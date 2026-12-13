@@ -208,3 +208,38 @@ What it does not give:
 
 The `exp` in `Λ = μ·exp(−F)` is left in log form. Lifting it to a ring-first divided-power statement is
 not attempted here.
+
+## 11. The values of b₀ and b₁ from the corpus colour group (2026-12-13)
+
+Owner request: work the two open items of §10. File:
+`QOU/StandardModel/StrongBetaCoefficients.lean`, lean-direct exit 0, axioms `propext, Classical.choice,
+Quot.sound`, no `sorry`.
+
+**Literature first.** The coefficients are the Gross–Wilczek one-loop value [grosswilczek1973] and the
+Caswell two-loop value [caswell1974]:
+`b₀ = (11/3)C_A − (4/3)T_F n_f`, `b₁ = (34/3)C_A² − 4C_F T_F n_f − (20/3)C_A T_F n_f`.
+These are standard results and are cited, not re-derived.
+
+**What the corpus supplies.** `N = 3` is from `prop:color-su3-from-g2` (the colour triple is of complex
+type). The SU(N) Casimirs `C_A = N`, `C_F = (N²−1)/(2N)`, `T_F = 1/2` are group theory. The flavour count
+`n_f = 6` is three generations times two quarks; the generation count is from
+`annulus-index-generation-count`, an identification conditional on H1–H4, so `n_f = 6` carries that tier.
+
+| theorem | content |
+|---|---|
+| `b0x3_casimir`, `b1x3N_casimir` | over any `CommRing`, with the Casimir relations as hypotheses, the cleared forms `3b₀ = 11N − 2n_f` and `3N·b₁ = 34N³ − 3(N²−1)n_f − 10N²n_f` |
+| `b0_corpus`, `b1_corpus` | at `N = 3, n_f = 6`: `b₀ = 7`, `b₁ = 26` |
+| `af_iff` | at `N = 3`, asymptotic freedom (`b₀ > 0`) iff `n_f ≤ 16` |
+| `b1_neg_iff` | at `N = 3`, `b₁ < 0` iff `n_f ≥ 9` |
+| `corpus_below_conformal_window` | `n_f = 6` is asymptotically free and has `b₁ > 0`: no Banks–Zaks fixed point |
+
+So b₀ and b₁ now follow from the corpus colour group and generation count, with the generation count
+at identification tier. The six-flavour values are the full-flavour coefficients; below a quark
+threshold the active `n_f` drops (the two-stage threshold question, gap S2), and that choice is not
+made here.
+
+**Λ/f_π.** Not attempted. In the chiral limit of QCD with `N = 3`, Λ/f_π is a pure number of the
+theory with no free parameter, but it is fixed by nonperturbative dynamics (lattice QCD computes it).
+The two-loop invariant of §10 fixes how Λ runs, not its ratio to f_π. Closing it needs new corpus
+structure, such as a derivation of the chiral condensate scale. Any probe toward it will be
+preregistered first.

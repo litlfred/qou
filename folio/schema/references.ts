@@ -4151,6 +4151,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "cusachs1965" },
   // 2026-12-09: Two-loop QCD beta function & MS-bar heavy-quark flavor-threshold decoupling (qou-w6s2).
   { id: "caswell1974" },
+  { id: "grosswilczek1973" },
   { id: "chetyrkin-kniehl-steinhauser1997" },
   // 2026-12-09: Otsuka monopole tensor shell evolution & spin-saturation sum rule (qou-w5n3).
   { id: "otsuka2005" },
