@@ -75,3 +75,20 @@ the centre of `H₄` is not the centre of `H₃`, and the split moves with n eve
 traces themselves do not (Markov). So this criterion does not decide which channel is the
 charge, and no assignment is made. A criterion that could decide it must be defined on the
 whole tower (owner ruling 2026-09-03, full tower), not at one level.
+
+## Follow-up C: a tower-stable criterion C2 (2026-12-13, `PREREGISTRATION_C_tower_criterion.md`)
+
+Producer `lepton_charge_channel_tower_probe.py`, output `result_C.txt`, witness
+`lepton-charge-channel-tower.witness.json`, 4/4 checks. Charge part = centre projection in
+`H_3` (the algebra of the electron word) of the Markov conditional expectation `E: H_n -> H_3`.
+Results, exact in `Q(q)`, n = 3, 4, 5:
+
+- Vertex on `(σ₀,σ₁)`: `F2 = 0`, `F1 = q³(q⁴+1)/(q²+1)²` at every n. The Dirac `g = 2` is
+  tower-stable under C2 (the n = 4 value `a(1) = 3/5` of Follow-up B is an artefact of using the
+  centre of `H_4`).
+- Vertex on `(σ₁,σ₂)` (touches a strand outside the electron): `F2 = -q/(q²+1)³` at n = 4 and 5
+  (equal), `a(1) = -1/2`, the same value as the single letters.
+
+Scope (a): C2 is chosen so that stability holds for photons inside `H_3`; it is not derived from
+any principle and the `(σ₁,σ₂)` value is a property of the criterion. No `a = α/2π`-type
+anomaly arises: `a(1) ≠ 0` for the outside vertex is a spin-like Pauli piece at the classical point.
