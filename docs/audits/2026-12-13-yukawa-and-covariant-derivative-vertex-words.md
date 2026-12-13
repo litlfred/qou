@@ -115,3 +115,36 @@ These are Readings I chose, each a candidate N-table row, not a derivation:
 * Its tower map is a different placement; J₂ (a new strand wound round the old ones) is a third one.
 * Under the Markov expectation, E₂(J₂) = (1 + 2hz)·1 + h²z·σ₀: it stays mixed, as their overlap case does.
 * Their reading: what blocks the individual SM rows is the decoration labels (N30, N34–N37), not the words.
+
+## Routes from Conditional to Derived (owner, 2026-12-13: "pursue threads to close conditional->derived")
+
+Preregistered in the PREREGISTRATION addendum before the run; exact, `derivation_probe.py` at q = 2 over Q.
+All predictions passed.
+
+**D (covariant derivative): reduced to one cited premise plus one cited theorem.**
+* Premise (gauge covariance): a derivative on the new strand commutes with the old algebra H_{k−1}.
+* `jucysMurphy_two_comm` (Lean, braid relation only): J₂ commutes with s₀.
+* Cited theorem (Jucys 1974, Murphy 1981, Okounkov–Vershik 1996; q-version Isaev–Ogievetsky; also the
+  Jucys–Murphy chapter of `library/hecke-alg`): the centraliser of H₂ in H₃ is spanned by 1, s₀, J₂, s₀J₂.
+  Checked exactly: centraliser dimension 4, equal to that span.
+* `centraliser_classical_zero_form` (Lean): a centraliser element that vanishes classically is
+  (c + d s₀)(J₂ − 1).
+* So covariance plus classical vanishing forces D = (central coefficient)·(J₂ − 1). The leftover coefficient
+  c + d s₀ lies in the centre of the old algebra: it is the coupling, not a choice of word.
+* Still open for Derived: (i) the centraliser theorem is cited, not in Lean; (ii) the covariance premise is
+  a premise, so this is a Reading backed by a cited premise; (iii) only H₂ ⊂ H₃ is checked, not general k.
+
+**Yukawa: the sandwich is the grading-odd part (Chamseddine–Connes 2007, arXiv:0706.3688 §3, held at
+`library/arxiv-0706.3688v1`).** In NCG the finite Dirac operator is odd for the chirality grading, so its
+Yukawa block maps L to R and back.
+* With e_L = Π_L/[2] and e_R = Π_R/[2], exact: e_L + e_R = 1, e_L² = e_L, e_L e_R = 0.
+* Y3 = [2]²·e_L X e_R for the Higgs word X = σ₁⁸.
+* The mirror block e_R X e_L is also nonzero.
+* So the grading-odd principle forces the pair (Y3, its mirror), the analogue of (Y, Y†) in the
+  Connes–Chamseddine D_F. That removes the choice "sandwich versus Y1/Y2" in favour of a cited premise.
+* Still choices: which crossing carries the grading (s₀), and the Higgs word.
+* Not done: the Lean statement of the Peirce identity, and the mirror block in the dim-6 rows.
+
+Net: both words move from "chosen" to "forced by a cited premise". The four dim-6 rows stay Conditional.
+Derived would need the premises themselves to come from the corpus: covariance from the brane gauge action,
+and the grading from the electron/photon chirality letter.

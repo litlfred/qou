@@ -75,6 +75,34 @@ theorem yukawaSandwich_eq_smul (q qi : S) (s₀ s₁ : A) (hq : qi * q = 1)
     rw [← pow_eight_sub_one (q - qi) s₁ h₁]; abel
   rw [h8, mul_add, mul_one, add_mul, hz, zero_add, mul_smul_comm, smul_mul_assoc]
 
+/-! ## Toward Derived: the covariance route for `D`
+
+Premise (gauge covariance): a derivative on the new strand commutes with the old algebra. The tower element
+commutes with `s₀` from the braid relation alone (no quadratic relation needed). With the cited
+centraliser theorem (Jucys 1974, Murphy 1981, Okounkov–Vershik 1996: the centraliser of `H₂` in `H₃` is
+spanned by `1, s₀, J₂, s₀J₂`; checked exactly at `q = 2` in `derivation_probe.py`), an element of the
+centraliser that vanishes classically has the form `(c + d s₀)(J₂ − 1)`; `centraliser_classical_zero_form`
+is that last algebra step. -/
+
+theorem jucysMurphy_two_comm (s₀ s₁ : A) (hb : s₀ * s₁ * s₀ = s₁ * s₀ * s₁) :
+    (s₁ * s₀ * s₀ * s₁) * s₀ = s₀ * (s₁ * s₀ * s₀ * s₁) := by
+  calc (s₁ * s₀ * s₀ * s₁) * s₀ = s₁ * s₀ * (s₀ * s₁ * s₀) := by noncomm_ring
+    _ = s₁ * s₀ * (s₁ * s₀ * s₁) := by rw [hb]
+    _ = (s₁ * s₀ * s₁) * s₀ * s₁ := by noncomm_ring
+    _ = (s₀ * s₁ * s₀) * s₀ * s₁ := by rw [hb]
+    _ = s₀ * (s₁ * s₀ * s₀ * s₁) := by noncomm_ring
+
+/-- A centraliser element `a + b s₀ + c J + d s₀ J` whose classical image `(a + c) + (b + d) s₀`
+vanishes is `(c + d s₀)(J − 1)`. -/
+theorem centraliser_classical_zero_form (a b c d : S) (s₀ J : A) (hac : a + c = 0)
+    (hbd : b + d = 0) :
+    a • (1 : A) + b • s₀ + c • J + d • (s₀ * J) = (c • (1 : A) + d • s₀) * (J - 1) := by
+  have ha : a = -c := eq_neg_of_add_eq_zero_left hac
+  have hb : b = -d := eq_neg_of_add_eq_zero_left hbd
+  subst ha hb
+  simp only [add_mul, smul_mul_assoc, one_mul, mul_sub, mul_one, neg_smul]
+  abel
+
 /-! ## The owner's Reading as a Conditional class (owner card 2026-12-13, "Y3 sandwich + JM element")
 
 `YukawaCovariantReading` carries the identification as hypotheses: which element of the Hecke
