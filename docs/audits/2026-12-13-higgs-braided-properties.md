@@ -170,3 +170,21 @@ electroweak radiative correction (Δr, the top-quark ρ term). A tree-shaped for
 170 ppm must therefore either contain those corrections in `([2]/2)^2` or be a coincidence at the
 1 % level; which one is not settled. Second, the sharpest live discriminator is the W-mass dispute:
 the identification sides with LEP/ATLAS/CMS and is 8σ from CDF.
+
+### Error budget for m_Z/m_W (owner question 18:16Z)
+
+Residual of `(P_3/P_2)([2]/2)^2` against PDG 2024 pole masses: **+170.3 ppm**. Sources, exact
+arithmetic (mpmath, 30 dps):
+
+| Source | Size | Verdict |
+|---|---|---|
+| Measurement (m_W ± 13.3 MeV, m_Z ± 2.0 MeV) | 166.9 ppm (1σ) | dominant; the residual is 1.02σ |
+| q₀ pin (proton vs CODATA-2022 muon) | 0.025 ppm | negligible |
+| q₀ itself | `d ln R / d ln q = 2.18`; exact agreement needs q shifted by −78 ppm (1.109892) | not a source: both pins are 10⁴× closer than that |
+| Next powers of h | h⁴ = 1910 ppm, h⁶ = 83 ppm | any undiscovered h⁴ term would be 11× the residual, so the formula has no room for one; an h⁶ term would fit, but adding one would be fitting |
+| Radiative corrections | top-loop Δρ = 0.0093 moves m_W/m_Z by ≈ 6500 ppm | the formula matches the pole ratio, and misses the tree ratio from MS-bar sin²θ_W (0.23122) by −5000 ppm; so it behaves like a pole relation with Δρ included, though nothing in it supplies the top quark |
+
+Reading: at present precision the residual is pure measurement error; no model source can be
+isolated below ~170 ppm until m_W improves. The open question is not the 170 ppm but the ~0.5 %
+radiative-correction gap: either `([2]/2)^2` carries Δρ (to be derived) or the agreement with
+the pole ratio is a coincidence at the 0.5 % level.
