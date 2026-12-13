@@ -26,3 +26,15 @@ All Lean is sorry-free and was checked with lean-direct, `-DautoImplicit=false`.
 
 - **N12's two-component rule** is now a consequence of the carriers being full-twist powers. It is no longer a separate condition.
 - **The sector assignment** stays a named choice. The braided restatement shows why: chirality, i.e. mirror-oddness, holds for every carrier. The singlet `H` has to come from symmetrising one carrier, and nothing in the braiding says which one.
+
+## Addendum: the W/Z mass map read through the vacuum loop
+
+`QOU/StandardModel/WZMassFromLoop.lean` (sorry-free; axioms `propext`, `Classical.choice`, `Quot.sound`) uses the chiral-root picture of `q` (`rem:q-chiral-root-of-vacuum-loop`, `T2ChiralLoopRoot`).
+
+- `twoP_neg`, `twoP_mirror`: the mass polynomial `2P_m(h)` is even in `h = q - q⁻¹`, so both roots of `t² + d t + 1` give the same masses.
+- `h_sq_of_loop`, `twoP_of_loop`: `h² = d² - 4`, so `2P_m = Σ C(m+j, 2j)(d² - 4)^j` is a polynomial in the loop value `d` alone.
+- `charged_slot_forced_either_root`: the step `2P_m < 2P_{m+1}` holds at both roots whenever `d² ≠ 4`.
+
+What this changes. The W/Z premise in the table above reads "mass increases with the twist eigenvalue". That reading depends on the chirality: for the mirror root `q^{2f}` decreases in `f`. The mass map itself does not depend on it. So the premise is restated as "the physical mass is the block's map `2P_m`, a polynomial in the loop value `d`". It needs no choice of root and no `1 < q`, only `d² ≠ 4`. At the branch points `d = ±2` (`q = ±1`), `h = 0` and the two vector masses coincide, so the slot is not decided there. This is the same branch point as `prop:loop-parameter-lift`.
+
+What it does not change. The sector assignment stays a named choice. The mirror-even part of a carrier's twist, `q^{2f} + q^{-2f}`, is also a polynomial in `d`, for every `f`, so the loop value alone does not single out the singlet.
