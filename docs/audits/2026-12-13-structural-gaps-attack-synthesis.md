@@ -623,9 +623,12 @@ closed as a negative on every route tried.**
 
 - **E2, Haag duality (PR 14220).** Restriction follows from Haag duality.
   Haag duality holds in sets and in vector spaces but fails for non-factor
-  complements (graded spaces). The axiom to adopt for the causal presheaf is
-  "Haag duality for factor complements". Writing it into the paper waits on an
-  owner card.
+  complements (graded spaces). **Correction (commit 731a47c36):** the QU
+  models fail Haag duality on open objects (the aether complement is not a
+  factor and the braiding does not split), so "Haag duality for factor
+  complements" is not satisfied by the QU models. Restriction on End(𝟙_a)
+  holds through evaluation; on open objects it would need a chosen centre,
+  which would be a new named choice.
 - **E4, Bring theta functions (PR 14219): negative.** A mod-5 signed dart label
   survives; the orbifold route is closed.
 - **E3 (PR 14207, summary).** The √−1 torsor lives only in the linear / Hecke
@@ -640,5 +643,5 @@ closed as a negative on every route tried.**
 | B. Colour | dim W = 3 follows from the same theorem given FPdim W = 3; MPS does not narrow the rank (negative). sl₃ action: Jimbo Schur–Weyl route passed to the colour thread. |
 | C. N43 | No corpus field carries a vector half (C3, C1, F3, central gl(1), every U(1)). Owner ruling: leave N43 counted. |
 | D. Vev sign | Unchanged; waits on the q-order thread (D2), then D1. |
-| E. Presheaf; Bring | Presheaf: adopt Haag duality for factor complements (PR 14220); the Müger-centre route is a no-go (PR 14208). Bring: the three one-bit choices are independent, and Bring's surface does not carry the √−1 torsor (PRs 14207, 14219). |
+| E. Presheaf; Bring | Presheaf: restriction holds on End(𝟙_a) by evaluation; on open objects the QU models fail Haag duality, so restriction there needs a chosen centre, a new named choice (PR 14220). The Müger-centre route is a no-go (PR 14208). Bring: the three one-bit choices are independent, and Bring's surface does not carry the √−1 torsor (PRs 14207, 14219). |
 | F. Strong deficit | α–α near-transparency is a small-ln q effect; strand sharing gives no positive three-bond term; the Mayer wall stands (PR 14208). |
