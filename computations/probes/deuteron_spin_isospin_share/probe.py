@@ -75,3 +75,26 @@ for row in rows:
     print(f"{row['nuclide']:4s} n_t={row['n_triplet_pairs']:4s} prod B={s(row['B_pred_production_MeV'])} AME={s(row['B_AME_MeV'])}")
     for k, v in row["readings"].items():
         print(f"   {k:32s} edge={s(v['edge_part_MeV']):>12s} B={s(v['B_MeV']):>12s} err={mp.nstr(v['err_pct'], 5):>9s} %")
+
+# Conditional comparison column (owner card 2026-12-13 "Conditional column, unpolarised"): bond share 1 on
+# every A <= 4 edge, the cap3Strand occupancy min(1, 3/d) at degree <= 3
+# (QOU.Nuclear.ThreeStrandPortCapDerivation.occupancy_eq_cap3Strand), on the unpolarised pair weight.
+# Recomputed independently through strong_contact_budget_mev(bond_share=1) and checked against R3.
+from qou_substrate.witness import q0_stamped
+lfb = []
+for row, (name, (Z, N, _S2)) in zip(rows, nuclei.items()):
+    B = ev.strong_contact_budget_mev(Z, N, bond_share=1) - coulomb_energy_mev(Z, Z + N)
+    assert abs(B - row["readings"]["R3_share_one_unpolarised"]["B_MeV"]) < mp.mpf(10) ** -40, name
+    Ba = row["B_AME_MeV"]
+    lfb.append({"nuclide": name, "Z": Z, "N": N, "B_pred_MeV": B, "B_AME_MeV": Ba,
+                "err_pct": (B - Ba) / Ba * 100, "err_pct_production": row["readings"]["R0_production"]["err_pct"]})
+mean = lambda k: mp.fsum(abs(x[k]) for x in lfb) / len(lfb)
+wit = {"description": "Conditional comparison column: production binding with bond share 1 on every A<=4 edge "
+                      "(cap3Strand occupancy at degree <= 3, unpolarised pair weight); scored rows and the bulk 1/2 unchanged",
+       "row_id": "binding_light_full_bond_share", "prereg": "PREREGISTRATION.md",
+       "conditional_on": ["conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:strong-charge-symmetric"],
+       "coulomb": "coulomb_energy_mev default cell", "n": len(lfb), "rows": lfb,
+       "mean_abs_pct": mean("err_pct"), "mean_abs_pct_production": mean("err_pct_production")}
+json.dump(q0_stamped(wit, "proton"), open(os.path.join(HERE, "light-full-bond-share.witness.json"), "w"),
+          indent=1, default=_mpf_strict_json_default)
+print("light full-bond share (cap3Strand): mean |err|", mp.nstr(wit["mean_abs_pct"], 5), "% vs production", mp.nstr(wit["mean_abs_pct_production"], 5), "%")
