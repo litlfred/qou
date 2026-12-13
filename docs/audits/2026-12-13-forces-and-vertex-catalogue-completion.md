@@ -86,6 +86,29 @@ Vertex types are the standard list for the Standard Model in unitary gauge (no g
 | **Gravity** (rows 33–35) | `def:graviton` is conjectural: an idempotent g in End(X⊗X) under P₊(r⊗r), orthogonal to e⊗e; rows 33–35 are the Regge hinge deficit, quantum-pressure gradient and chiral quantum pressure | **none**; no g constructed | all | missing; G_q = α/(8 m_e) conditional on Catalan's constant; no Newton-constant comparison | missing | **Gap** (rows 33–35: positivity and identities proved, continuum Open) | `StandardModel/TransferChannelAndQuantumPressureCalculus.lean` (calculus only) | G, range ∞ |
 | **Balanced-writhe neutral knots** (row 36) | closed zero-net-writhe braids in ker ρ_{G_SM} | e.g. 4₁ = (1,−1,1,−1) | gauge-silent; couple only to rows 33, 34 | open dichotomy | n/a | **Gap** | zero-instance `PhysicsSmCompletenessAgainstQouQuestion` | |
 
+### 1f. What exists on main for each vertex row (static check, 2026-12-13)
+
+Method: `git grep` over `origin/main` for each row, then per file the counts of `sorry` (docstring mentions excluded by reading each hit), `axiom`, `class`, `instance`, `theorem`. **Compilation was not re-run here** (no Lean cache in this container); "working" below means sorry-free and axiom-free by reading, not a fresh `lean` exit 0. "Scored" means the file name appears in `ACCURACY.md`.
+
+| Vertex row | What exists (Lean under `QOU/`) | Class, instance | Working? |
+|---|---|---|---|
+| f f γ | photon word σ₀σ₁⁻¹; `StandardModel/PhotonVertexConjugacyGauge` (14 theorems, one conjugacy class); `TwoPhotonExchange` | 1 class (`exchange_forces_neutral` hypothesis), no instance | **Yes**, sorry-free; not named in ACCURACY.md |
+| f f′ W | `BraidsAndKnots/WeakDoubletTLBraid`, `WeakDoubletFlatRank`, `WeakDoubletChannelRankConstant`; weak vertex factor `Nuclear/OneSidedVertexNormalisation` | `OneSidedVertexNormalised`, **no instance** (Conditional) | Doublet files **yes**, sorry-free; the factor is a conditional comparison column, exponent 2 underived |
+| f f Z | `wBosonWord`-style knot `zBosonWord` T(2,6) in `Particles/Words`; `WeakDecayKMSPassivityAndCouplings` | 2 classes, no instance | Knot **yes** (writhe 6, `decide`); no vertex word |
+| q q g | gluon pair σ₀σ₀, V³ core; `Su3StructureConstants` (11 theorems) ; `StrongCouplingBetaCascade` | none | **Yes** for the tensor, no fused word |
+| W W γ, W W Z | only the knots `wBosonWord` T(2,4), `zBosonWord`; weak-triplet file `knots-particles-confinement/electroweak-triplet-far-commuting-minimal` not yet read | none | **No vertex** |
+| g g g, g g g g | `Su3StructureConstants` (tensor only) | none | Tensor yes, no word |
+| W W W W, W W γ γ, W W γ Z, W W Z Z | nothing | none | **No** |
+| f f H | `BringGenerationSplitAndCKMTexture` (3 classes, 9 instances, sorry-free); Yukawa bridge in `appendix-standard-model/heavy-quark-pendleton-ross-georgi-jarlskog` | classes with instances | Texture **yes**; no vertex word |
+| H H H, H H H H | `StandardModel/HiggsPlancherelAndSpectralTrace` (1 class), `HiggsSelfConjugacyTest` (6 theorems, sorry-free), `higgsBosonWord` T(2,8) | 1 class, no instance | Test **yes**; class unproved; no vertex word |
+| H W W, H Z Z, H H W W, H H Z Z | `ElectroweakVevFixedPointDecomposition` (1 class, 13 theorems, cited 9 times in ACCURACY.md), `ElectroweakConditionalDischarge` (3 classes) | no instance | Statements **conditional**; no vertex word |
+| γ–Z mixing | `Core/ElectroweakBosonThresholdsAndWeinberg` (Weinberg angle as a number) | none | Number only, no vertex |
+| FCNC | CKM texture in `BringGenerationSplitAndCKMTexture` | with instances | Texture yes, no flavour-changing vertex |
+| ν ν Z, Dirac/Majorana | `BringA4SeesawPMNS` (3 classes), `NeutrinoUnknotSweedlerLift` (1 class) | none instantiated | Conditional; not working as a vertex |
+
+So the working, unconditional objects are the **photon word and its conjugacy class, the su(3) structure tensor, the weak doublet braid and rank files, the W, Z and Higgs knots, the CKM texture and the Higgs self-conjugacy test**. Everything that would turn a knot or tensor into a *vertex* is either a class with no instance or absent.
+
+
 ## 2. Range law, the only general fall-off statement
 
 One statement in the corpus covers more than one force: a bond carried by k crossing strands has amplitude (amp r)^k and range λ/k (`StrandPairBondRange`). At q₀, ln q₀ = 0.10434, so
