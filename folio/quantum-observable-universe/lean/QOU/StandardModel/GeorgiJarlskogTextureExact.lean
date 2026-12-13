@@ -23,17 +23,16 @@ theorem gj_vieta {R : Type*} [CommRing R] (A B x₁ x₂ y₁ y₂ : R)
   · rw [hys, hxs]
 
 /-- An exact heavy-generation ratio `y₁ = -3 x₁` forces the light down-type eigenvalue
-to vanish, over a field of characteristic zero: the factor `3` between the second-generation
+to vanish, over an integral domain in which `8 ≠ 0`: the factor `3` between the second-generation
 masses is leading order only. -/
-theorem gj_exact_ratio_forces_massless {K : Type*} [Field K] [CharZero K]
-    (x₁ x₂ y₁ y₂ : K) (hx₁ : x₁ ≠ 0)
+theorem gj_exact_ratio_forces_massless {K : Type*} [CommRing K] [IsDomain K]
+    (x₁ x₂ y₁ y₂ : K) (h8 : (8 : K) ≠ 0) (hx₁ : x₁ ≠ 0)
     (hprod : y₁ * y₂ = x₁ * x₂) (hsum : y₁ + y₂ = -3 * (x₁ + x₂))
     (hexact : y₁ = -3 * x₁) : x₂ = 0 := by
   subst hexact
   have h2 : y₂ = -3 * x₂ := by linear_combination hsum
   rw [h2] at hprod
   have h3 : (8 : K) * x₁ * x₂ = 0 := by linear_combination hprod
-  have h8 : (8 : K) ≠ 0 := by norm_num
   rcases mul_eq_zero.mp h3 with h | h
   · rcases mul_eq_zero.mp h with h | h
     · exact absurd h h8
