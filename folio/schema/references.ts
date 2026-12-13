@@ -2514,6 +2514,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "sambataro-sandulescu2015-four-body" },
   { id: "xu-et-al2015-po212" },
   { id: "qi2016-alpha-probe" },
+  { id: "bruno2017-qcd-lambda3" },
   { id: "riane-david2017-sierpinski" },
   { id: "yang-et-al2019-alpha-doubly-magic" },
   { id: "qi-liotta-wyss2020-single-particle-unit" },
