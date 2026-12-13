@@ -109,3 +109,28 @@ left alone because a re-run of the dashboard is the scorecard owner's call.
 
 A full `generate-accuracy-scorecard.py --write` on current main also moves unrelated binding-energy rows, for
 example `¹⁶O` predicted 14904.8628 → 14904.8767. That drift predates this audit and is not included.
+
+## Addendum: can H-resum be derived? (owner ask 2026-12-13, "close conditional → derived")
+
+No. The search below reduces H-resum to a single named choice. No new Lean was needed.
+
+- **The fugacity half is corpus.** `def:reeb-thermal-circle` defines `σ_q = φ_{q⁻²}`, which multiplies the
+  Reeb weight-`n` part by `q^{−2n}` (`FormCThermalCharge`). That is a multiplicative KMS weight, so the
+  Reeb gap `x = 2 log q` enters the energy additively. So assumptions (a2) and (b2) of
+  [`2026-12-04-formc-mellin-order.md`](2026-12-04-formc-mellin-order.md) are corpus facts, not choices.
+- **What remains is one choice, about how the summed line sees its plane.** Exactly one of these is needed:
+  - (b1) the line's plane energy is **first order** in the momentum (a massless line, `E = |p|`). The corpus
+    has the first-order operator (`D_∇`, `DiracHorizontalVerticalWeights`) but uses only its square on the plane.
+  - (a1) the thermal circle is **transverse** to the plane (D = 3).
+  - (c1)+(c2) one Bose index covers both loops, and there is none at one loop.
+  Given (b1), `deltaB3_eq_plane_linear` gives `δ = Δ_B₃` exactly, with **no** polynomial part. So the
+  "polynomial part" choice in the N-table section above is not independent: routes (a) and (b) force Form C,
+  and only the planar-CS reading gives B1.
+- **Literature for (b1).** A massless Bose gas in two spatial dimensions has grand potential ∝ `Li₃(z)`
+  (Kapusta–Gale ch. 2; arXiv:1502.01360, order `d/σ + 1`). A Fermi gas with the same dispersion gives
+  `−Li₃(−z)`, so (b1) also needs Bose statistics on the line. The QED two-loop vacuum polarization has a
+  massless internal photon line, which is the physical reading of (b1). Corpus fact: the photon
+  `γ = 1 + φ₀σ₀ + φ₁σ₁ + φ₀₁σ₀σ₁⁻¹` is algebraic and carries no dispersion, so "the line is the photon, with
+  `E = |p|`" is an identification.
+
+Status unchanged: `c₂` stays Conditional, and the choice goes to the owner.
