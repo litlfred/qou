@@ -147,3 +147,40 @@ Pass if the spike mean |error| (He4, B11, C12, N14) drops at least 5 points belo
 within 5 %, and no heavy primary (Sn120, Pb208, U238) is worse by more than 2 points. Also reported:
 Li7 and the flat band. Forecast: Q6s fails narrowly on Li6 (about +7 %); Q6s+ may pass Li6 but lose
 the spike gain at C12/N14.
+
+---
+
+# Addendum C (2026-12-13, the remaining card options run as backups; committed before any number)
+
+## C2o: C2's heavy end, restricted to complete octahedra
+
+C2 counted every pair at squared distance 4. In this FCC lattice every such pair is a diagonal
+(offset ±2 on one axis) of the octahedron centred at its midpoint. The cell-pair reading of the
+2026-12-07 audit says a diagonal pair acts because the two nucleons *share a cell*; a cell exists
+only when all six of its sites are occupied. C2o therefore counts a diagonal only if its octahedron
+is complete. Same y₂ and share 1/2 as C2. This is the only restriction the reading itself supplies;
+no fall-off with A is put in.
+
+Forecast: complete octahedra grow with the volume, so C2o is still extensive and removes mainly
+surface diagonals. U238 stays over-bound (about +3 to +4 %); fail on U238 likely.
+
+## C2+Q6 and C2o+Q6: combined
+
+The two terms act on disjoint objects (diagonal pairs; promoted quartet edges), so they add. Bar:
+the C2 bar (flat band −3 points, no heavy primary worse by > 2) **and** the Q6 bar (spikes −5
+points, Li6 within 5 %). Forecast: fails on Li6 (Q6) and U238 (C2).
+
+## D: load-conserving quartets (the non-quartet sharing)
+
+Q6 raised a quartet member's load without paying for it; Q6s paid with all of its outside bonds.
+D conserves load: a promoted quartet member keeps load ℓ = max(deg/2, 3) (its production load, or
+its 3 ports if that is more), puts 3 into its quartet bonds at share 1, and spreads ℓ − 3 evenly over
+its deg − 3 outside edges: share (ℓ − 3)/(deg − 3) (0 when deg ≤ 6). An edge between two nucleons
+offering different shares takes the smaller (an edge needs both ends). Non-quartet nucleons offer
+1/2. Quartet selection as Q6. Cells unchanged.
+
+Predictions: He4 −6.3 % (deg 3); Li6 like Q6s (its quartet members have deg ≤ 6); C12 to Ar36 gain
+less than Q6, roughly zero where members have deg near 9; nothing moves from Fe56 up. Bar as Q6.
+Forecast: Li6 still near +9 %, fail.
+
+The α–d separation (AME 1.47 MeV) is a measured value and appears only as comparison context.
