@@ -595,3 +595,15 @@ based at the identity dart. Only α acts exactly (720/720). The mirror question
 is therefore ill-posed for this class. Carrying Bring's orientation bit would
 need a braid-invariant class, for example one on the Hurwitz cover itself, a
 new construction that waits on the owner (asked in the torsor thread).
+
+Third addendum (PR 14207, commit 544f8cbb2; preregistered at 0314d289c).
+Braid monodromy of the stabiliser on H¹(Bring) is trivial over F₂ and F₇, so
+"mirror = conjugation by the reflection" holds only vacuously, and the
+identity control holds as well. This is forced. With three branch points the
+Hurwitz space is rigid, and the pure mapping class group of the thrice-
+punctured sphere is trivial (Farb–Margalit Prop 2.3), so each stabiliser braid
+acts by an inner automorphism, which is trivial on H¹. Braids fixing τ_B are
+automatically even and pure. On even words the walk class still fails (26 of
+360 pairs). **Conclusion for E3:** the orientation link can come only from the
+finite orbit, where the mirror is conj(flipA·c₀)∘Δ∘Φ, or from a four-point
+Hurwitz space, which would change the object.
