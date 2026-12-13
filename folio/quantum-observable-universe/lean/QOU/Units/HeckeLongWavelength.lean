@@ -29,6 +29,11 @@ vector `J` acts by `q^{2c}`, `c` the content of the box (Ram 1997, Thm 4.1; corp
   `c ≥ 2`. The second-order claim therefore rests on bar symmetry, not on the Hecke
   relation alone.
 
+* `lap_eq`, `B_closed`, `eigen_expand`: the exact error term. The eigenvalue is an integer
+  polynomial in `u = (q − q⁻¹)²`, `c² u + B_c u² + u³ r`, with `12 B_c = c²(c² − 1)`.
+* `odd_symbol_eq_zero_iff` (over `ℝ`, archimedean) and `odd_symbol_zero_of_root`: the
+  bar-odd symbol has one zero on the real line but recurs at roots of unity.
+
 No measured value enters. Probe: `computations/probes/n64_long_wavelength/`.
 -/
 
@@ -130,5 +135,101 @@ theorem unsymQ_at_one_ne_zero {c : ℕ} (hc : 2 ≤ c) : unsymQ (1 : ℤ) c ≠ 
   rw [unsymQ_at_one]
   have : 0 < c * (c - 1) := Nat.mul_pos (by omega) (by omega)
   exact_mod_cast this.ne'
+
+/-! ## Exact form of the error term (T7)
+
+With `u = (a − b)²` and `a b = 1`, the Laplacian eigenvalue `(a^c − b^c)²` is the integer
+polynomial `lap u c`, defined by the Chebyshev-type recursion below. Its `u`-coefficient is
+`c²` (the long-wavelength term) and its `u²`-coefficient is `B c` with `12 B c = c²(c² − 1)`;
+the whole error term is the finite tail `B c · u² + u³ · r`. The probe lists the closed form
+`Σ_{k=1}^{c} (c/k) binom(c+k−1, 2k−1) u^k` for `c ≤ 20`. -/
+
+/-- `lap u c`: `0, u, …`, with `lap u (c+2) = (u + 2) lap u (c+1) − lap u c + 2u`. -/
+def lap (u : R) : ℕ → R
+  | 0 => 0
+  | 1 => u
+  | (c + 2) => (u + 2) * lap u (c + 1) - lap u c + 2 * u
+
+theorem lap_eq_aux (a b : R) (hab : a * b = 1) :
+    ∀ c : ℕ, (a ^ c - b ^ c) ^ 2 = lap ((a - b) ^ 2) c ∧
+      (a ^ (c + 1) - b ^ (c + 1)) ^ 2 = lap ((a - b) ^ 2) (c + 1)
+  | 0 => ⟨by simp [lap], by simp [lap]⟩
+  | (c + 1) => by
+    obtain ⟨h0, h1⟩ := lap_eq_aux a b hab c
+    refine ⟨h1, ?_⟩
+    have hAB : a ^ c * b ^ c = 1 := by rw [← mul_pow, hab, one_pow]
+    show _ = (((a - b) ^ 2) + 2) * lap ((a - b) ^ 2) (c + 1) - lap ((a - b) ^ 2) c
+      + 2 * (a - b) ^ 2
+    rw [← h0, ← h1]
+    linear_combination
+      (2 * (a ^ c) ^ 2 * a ^ 2 - (a ^ c) ^ 2 * a * b - (a ^ c) ^ 2 + 2 * a ^ c * b ^ c * a ^ 2
+        - 6 * a ^ c * b ^ c * a * b + 2 * a ^ c * b ^ c * b ^ 2 - 2 * a ^ c * b ^ c
+        - (b ^ c) ^ 2 * a * b + 2 * (b ^ c) ^ 2 * b ^ 2 - (b ^ c) ^ 2 + 4) * hab
+      + (2 * a ^ 2 + 2 * b ^ 2 - 4) * hAB
+
+/-- **The eigenvalue is an integer polynomial in `u = h²`.** -/
+theorem lap_eq (a b : R) (hab : a * b = 1) (c : ℕ) :
+    (a ^ c - b ^ c) ^ 2 = lap ((a - b) ^ 2) c := (lap_eq_aux a b hab c).1
+
+/-- The `u²`-coefficient: `B 0 = B 1 = 0`, `B (c+2) = 2 B (c+1) − B c + (c+1)²`. -/
+def B : ℕ → ℤ
+  | 0 => 0
+  | 1 => 0
+  | (c + 2) => 2 * B (c + 1) - B c + ((c : ℤ) + 1) ^ 2
+
+theorem B_closed_aux : ∀ c : ℕ, 12 * B c = (c : ℤ) ^ 2 * ((c : ℤ) ^ 2 - 1) ∧
+    12 * B (c + 1) = ((c : ℤ) + 1) ^ 2 * (((c : ℤ) + 1) ^ 2 - 1)
+  | 0 => ⟨by simp [B], by simp [B]⟩
+  | (c + 1) => by
+    obtain ⟨h0, h1⟩ := B_closed_aux c
+    refine ⟨by push_cast; exact h1, ?_⟩
+    show 12 * (2 * B (c + 1) - B c + ((c : ℤ) + 1) ^ 2) = _
+    push_cast
+    linear_combination 2 * h1 - h0
+
+/-- **Leading error coefficient:** `12 B c = c² (c² − 1)`. -/
+theorem B_closed (c : ℕ) : 12 * B c = (c : ℤ) ^ 2 * ((c : ℤ) ^ 2 - 1) := (B_closed_aux c).1
+
+theorem lap_expand_aux (u : R) : ∀ c : ℕ,
+    (∃ r, lap u c = (c : R) ^ 2 * u + (B c : R) * u ^ 2 + u ^ 3 * r) ∧
+    (∃ r, lap u (c + 1) = ((c : R) + 1) ^ 2 * u + (B (c + 1) : R) * u ^ 2 + u ^ 3 * r)
+  | 0 => ⟨⟨0, by simp [lap, B]⟩, ⟨0, by simp [lap, B]⟩⟩
+  | (c + 1) => by
+    obtain ⟨⟨r0, h0⟩, ⟨r1, h1⟩⟩ := lap_expand_aux u c
+    refine ⟨⟨r1, by push_cast; exact h1⟩, ⟨(B (c + 1) : R) + (u + 2) * r1 - r0, ?_⟩⟩
+    show (u + 2) * lap u (c + 1) - lap u c + 2 * u = _
+    rw [h0, h1]
+    simp only [B]
+    push_cast
+    ring
+
+/-- **Exact error term.** The eigenvalue of the Jucys–Murphy Laplacian is
+`c² u + B c · u² + u³ r` with `u = (q − q⁻¹)²` and `12 B c = c²(c² − 1)`. -/
+theorem eigen_expand (a b : R) (hab : a * b = 1) (c : ℕ) :
+    ∃ r, (a ^ c - b ^ c) ^ 2
+      = (c : R) ^ 2 * (a - b) ^ 2 + (B c : R) * ((a - b) ^ 2) ^ 2 + ((a - b) ^ 2) ^ 3 * r := by
+  rw [lap_eq a b hab]; exact (lap_expand_aux _ c).1
+
+/-! ## Doublers in the content picture (T8)
+
+The bar-odd first-derivative symbol `q^{2c} − q^{−2c}` has a single zero on the real line
+`0 < q ≠ 1`, but on the unit circle its zeros recur: at any `q` with `q^{4c} = 1`. Under the
+N65 Reading real `q` is imaginary (Euclidean) momentum, so for propagating momentum the zeros
+repeat and the Nielsen–Ninomiya counting is not bypassed by this construction alone. -/
+
+/-- On the real line the odd symbol vanishes only at content `0`. -/
+theorem odd_symbol_eq_zero_iff {q : ℝ} (h0 : 0 < q) (h1 : q ≠ 1) (c : ℤ) :
+    q ^ (2 * c) - q ^ (-(2 * c)) = 0 ↔ c = 0 := by
+  constructor
+  · intro h
+    have := zpow_right_injective₀ h0 h1 (sub_eq_zero.mp h)
+    omega
+  · rintro rfl; simp
+
+/-- At a root of unity with `q^{4c} = 1` the odd symbol vanishes again (a doubler). -/
+theorem odd_symbol_zero_of_root (q qi : R) (hq : q * qi = 1) (c : ℕ) (h4 : q ^ (4 * c) = 1) :
+    q ^ (2 * c) - qi ^ (2 * c) = 0 := by
+  have h1 : (q * qi) ^ (2 * c) = 1 := by rw [hq, one_pow]
+  linear_combination qi ^ (2 * c) * h4 - q ^ (2 * c) * h1
 
 end QOU.Units.HeckeLongWavelength

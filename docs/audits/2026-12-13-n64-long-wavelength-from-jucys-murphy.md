@@ -49,3 +49,15 @@ The register therefore keeps N64 as one row, with a narrower text, unless the re
 - T5 covers `n ≤ 5` by computation; the all-`n` algebra identity is not in Lean (the per-block statement is, via `bracket_departure_dvd` and the corpus eigenvalue theorem).
 - No four-dimensional action was built, and the reading of content as momentum (N65) was not derived.
 - A side observation for N66, not a claim: the bar-odd symbol `q^{2c} − q^{−2c}` vanishes only at `c = 0` for real `q > 1`, because content is an unbounded integer rather than a periodic momentum. Whether that bypasses the Nielsen–Ninomiya counting is untested and is passed to the N-table thread.
+
+## 5. Addendum: exact error term (T7) and doublers (T8)
+
+Owner, 2026-12-13: "try. and also try exact form for error term?" Preregistered in [`PREREGISTRATION-2.md`](../../computations/probes/n64_long_wavelength/PREREGISTRATION-2.md), committed alone first (`f83d8b54b`). Probe `exact_error_probe.py` (+ `.out.txt`); Lean additions in the same file, lean-direct exit 0, no `sorry`.
+
+**T7, exact error term: held.** With `u = h² = (q − q⁻¹)²`, the Laplacian eigenvalue is a finite integer polynomial in `u` (Lean `lap_eq`, from the recursion `e_{c+2} = (u + 2) e_{c+1} − e_c + 2u`):
+
+    (q^c − q^{−c})² = Σ_{k=1}^{c} (c/k) binom(c+k−1, 2k−1) u^k = c² u + c²(c²−1)/12 · u² + O(u³).
+
+So the error term is exactly the tail `Σ_{k≥2}`, not a series. Lean `eigen_expand` gives `c² u + B_c u² + u³ r` with `12 B_c = c²(c² − 1)` (`B_closed`); the probe checks the closed form and integrality for `c ≤ 20` (rows `1`; `4, 1`; `9, 6, 1`; `16, 20, 8, 1`; …). The relative error is exactly `(c² − 1) u/12 + O(u²)`. In lattice terms, with `u ≈ (2a/ξ)²`, this is the `(a/ξ)²` of N64 with its coefficient fixed, and every higher coefficient is a fixed integer.
+
+**T8, doublers: held (negative for the side note).** The bar-odd symbol `q^{2c} − q^{−2c}` vanishes only at `c = 0` on the real line `0 < q ≠ 1` (Lean `odd_symbol_eq_zero_iff`). It vanishes again wherever `q^{4c} = 1` (Lean `odd_symbol_zero_of_root`). At `q = e^{iπ/N}` the zeros are the multiples of `N/2` (probe, `N = 2, 3, 4, 6, 12`). Under N65, real `q > 1` is imaginary (Euclidean) momentum; propagating momentum puts `q` on the unit circle, where the zeros recur. So this construction alone does not bypass Nielsen–Ninomiya (scope (a)), and N66 stays as it is.
