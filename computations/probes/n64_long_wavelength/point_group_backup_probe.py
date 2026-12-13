@@ -56,10 +56,11 @@ def s5_on_a4(with_minus):
     return out
 
 
-res = {}
-for name, mats in [("A_hypercubic", hypercubic()), ("B_S5_on_A4", s5_on_a4(False)),
-                   ("Bprime_S5xZ2_on_A4", s5_on_a4(True))]:
-    res[name] = {"order": len(mats), "deg2_dim": invariant_dim(mats, 2),
-                 "deg4_dim": invariant_dim(mats, 4)}
-    print(name, res[name], flush=True)
-json.dump(res, open("point_group_backup_results.json", "w"), indent=1)
+if __name__ == "__main__":
+    res = {}
+    for name, mats in [("A_hypercubic", hypercubic()), ("B_S5_on_A4", s5_on_a4(False)),
+                       ("Bprime_S5xZ2_on_A4", s5_on_a4(True))]:
+        res[name] = {"order": len(mats), "deg2_dim": invariant_dim(mats, 2),
+                     "deg4_dim": invariant_dim(mats, 4)}
+        print(name, res[name], flush=True)
+    json.dump(res, open("point_group_backup_results.json", "w"), indent=1)

@@ -134,3 +134,20 @@ So each gives an isotropic `k²` term and breaks rotation symmetry first at `k�
 - Error order and the whole error polynomial: derived (§1–7), using positivity only (§8).
 - Isotropy: follows from the ruled hypercubic group (§9).
 - The one conditional input: the per-axis reflection, that is, `conj:os-reflection-positivity-from-reeb`.
+
+## 11. Addendum: every rank-4 Weyl group (T16, preregistered in `PREREGISTRATION-6.md`)
+
+Probe `rank4_weyl_probe.py` (exact Reynolds averaging). Lean additions in `IsotropyFromPointGroup.lean`: `even_signed_perm_inv_scalar` and `prod_quartic_flip`, sorry-free.
+
+| Weyl group | order | quadratic invariants | quartic invariants | predicted (Chevalley degrees) |
+|---|---|---|---|---|
+| A₄ (`S₅`) | 120 | 1 | 2 | 2 |
+| B₄ (hypercubic, ruled) | 384 | 1 | 2 | 2 |
+| D₄ (even sign changes) | 192 | 1 | **3** | 3 |
+| F₄ (24-cell group) | 1152 | 1 | **1** | 1 |
+
+All four give an isotropic `k²` term. They differ at `k⁴`:
+- D₄ has one extra quartic, `k₀k₁k₂k₃` (Lean `prod_quartic_flip`), so it is more anisotropic than the hypercubic group.
+- **F₄ has only `(k²)²`, so it is rotation-invariant through `k⁴`, first broken at `k⁶`.**
+
+F₄ contains the ruled hypercubic group, adding the reflection in `(1,1,1,1)/2`. This is the body-centred hypercubic lattice that Celmaster (1982) proposed for exactly this reason. Choosing F₄ would extend the ruling rather than replace it. It would push the first rotation-breaking artefact from `a²k⁴` to `a⁴k⁶`.

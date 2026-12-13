@@ -14,6 +14,8 @@ the identity (on the relevant subspace).
 * `signed_perm_inv_scalar` (T13): adding the sign flips `k_i ↦ −k_i` forces `g = g 0 0 · I`.
 * `perm_inv_on_sum_zero` (T14): on the sum-zero subspace (the `A_{n−1}` hyperplane, `S₅` for
   four dimensions) every permutation-invariant form is `(g 0 0 − g 0 1)` times the dot product.
+* `even_signed_perm_inv_scalar`, `prod_quartic_flip` (T16): D₄ (even sign changes) already forces
+  isotropy, and carries the extra quartic `k₀k₁k₂k₃` that the hypercubic group excludes.
 
 Generic: a field of characteristic zero. No measured value enters.
 Preregistration: `computations/probes/n64_long_wavelength/PREREGISTRATION-4.md`.
@@ -98,5 +100,33 @@ theorem perm_inv_on_sum_zero (hn : 2 ≤ n) (g : Fin n → Fin n → R) (hg : Pe
     simp [ite_mul]
   rw [sum_congr rfl fun i _ => hrow i, mul_sum]
   exact sum_congr rfl fun i _ => by ring
+
+
+/-- **T16 (D₄).** Even sign changes suffice: a form invariant under permutations and under
+every sign pattern with an even number of flips is scalar, for `n ≥ 3`. -/
+theorem even_signed_perm_inv_scalar [CharZero R] (hn : 3 ≤ n) (g : Fin n → Fin n → R)
+    (hg : PermInv g) (hsign : ∀ a b : Fin n, a ≠ b →
+      ∀ i j, (if i = a ∨ i = b then -1 else 1) * (if j = a ∨ j = b then -1 else 1) * g i j
+        = g i j) (i j : Fin n) :
+    g i j = if i = j then g ⟨0, by omega⟩ ⟨0, by omega⟩ else 0 := by
+  rw [perm_inv_eq (by omega) g hg i j]
+  split_ifs with hij
+  · rfl
+  · set o : Fin n := ⟨0, by omega⟩
+    set l : Fin n := ⟨1, by omega⟩
+    set m : Fin n := ⟨2, by omega⟩
+    have hom : o ≠ m := by simp [o, m, Fin.ext_iff]
+    have hlo : l ≠ o := by simp [o, l, Fin.ext_iff]
+    have hlm : l ≠ m := by simp [l, m, Fin.ext_iff]
+    have := hsign o m hom o l
+    simp only [true_or, if_true, hlo, hlm, or_self, if_false, mul_one, neg_mul, one_mul] at this
+    have h2 : (2 : R) * g o l = 0 := by linear_combination -this
+    exact (mul_eq_zero.mp h2).resolve_left two_ne_zero
+
+/-- **T16 (D₄ versus B₄ at `k⁴`).** The product `k₀k₁k₂k₃` is unchanged by flipping two signs
+and changes sign under one flip: it is a D₄ quartic invariant that the hypercubic group kills. -/
+theorem prod_quartic_flip (k : Fin 4 → R) :
+    (-k 0) * (-k 1) * k 2 * k 3 = k 0 * k 1 * k 2 * k 3 ∧
+      (-k 0) * k 1 * k 2 * k 3 = -(k 0 * k 1 * k 2 * k 3) := ⟨by ring, by ring⟩
 
 end QOU.Units.IsotropyFromPointGroup
