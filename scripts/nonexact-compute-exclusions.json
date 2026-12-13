@@ -173,6 +173,9 @@
   },
   "computations/audits/truncating_open_import_audit.py": {
    "*": "QA tool that audits truncating open() calls; names the pattern, computes nothing"
+  },
+  "computations/probes/continuum_and_scales/kl_mue_probe.py": {
+   "*": "comparison-only estimate of BR(K_L -> mu e) against the measured E871 limit; the measured-inverse root find computes no value used in the paper (owner card 2026-12-13, 'Exclude it, comparison only')"
   }
  },
  "rust": {
