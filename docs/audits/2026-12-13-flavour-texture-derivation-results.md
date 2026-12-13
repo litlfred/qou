@@ -95,7 +95,18 @@ enumeration here is recomputed, not quoted.
 
 ## Proposed N-table rows (not applied)
 
-- **N-flavour-1** choice of point stabiliser S₄ ⊂ Aut(Bring) (generation 3′).
-- **N-flavour-2** charged-lepton residual subgroup G_e = Z₃ (TBM) vs Z₄ (BM).
-- **N-flavour-3** reactor correction (t₁, t₂), free.
-- **N-flavour-4** CKM nearest-neighbour steps and φ₁ = π/2 (maximal-J principle).
+- **N55** (was N-flavour-1) choice of point stabiliser S₄ ⊂ Aut(Bring) (generation 3′).
+- **N56** (was N-flavour-2) charged-lepton residual subgroup G_e = Z₃ (TBM) vs Z₄ (BM).
+- **N57** (was N-flavour-3) reactor correction (t₁, t₂), free.
+- **N58** (was N-flavour-4) CKM nearest-neighbour steps and φ₁ = π/2 (maximal-J principle).
+
+## Applied on owner card 2026-12-13 ("Also fix scorecard CKM arm")
+
+- N-table rows admitted as N55-N58 (`intro-named-choices`), counted 16 -> 20.
+- `HeavyQuarkGeorgiJarlskogBridgeClass`: field `down_three_electron_eq` replaced by the exact
+  texture fact `determinant_reciprocity : y_mu y_e = y_s y_d`; `y_d = 3 y_e` is now the theorem
+  `HeavyQuarkGeorgiJarlskogBridgeClass.down_three_electron` (domain, `y_s != 0`). The
+  `muon_three_strange_eq` docstring states it is leading order.
+- `bringA4SeesawPMNS_consistent` docstring cleaned (no change to the witness values).
+- Scorecard: every scored CKM observable from arm 1 `common_2gev_tbm_unframed` (Addendum A of the
+  preregistration). `|V_ub|` -0.15 -> -3.41 sigma, `J_CP` +0.18 -> -1.65 sigma.
