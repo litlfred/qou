@@ -97,3 +97,22 @@ independence polynomial of the bond-conflict graph. The corpus already proves
 two-bond chain needs exactly one bond above 1 (`b3corpus_chain_pos_iff`). **Forecast:** F1 meets
 the same sign wall; picking an attractive bond to get the sign would be selection against the
 target. F1 is not run in this PR.
+
+## Follow-ups (owner "go", 2026-12-13 22:07Z; written before any of them ran)
+
+- **F2b (per labelling).** Compute `δ(α,α)` and `δ(α,N)` for each of the six ppnn labellings
+  separately (three lift arms). *Pass (structural transparency):* `|δ| < 0.05` in every
+  labelling and arm. *Forecast:* fails; the uniform average hides cancellation.
+- **F2c (q dependence, a mathematical scan, not physics).** Recompute `δ(α,α)` for the bonded
+  no-lift α word at `q = q₀^{1/2}, q₀, q₀^{2}`. *Forecast:* `|δ|` grows with `ln q` (roughly
+  quadratically), i.e. the near-transparency at `q₀` is a small-`ln q` effect, not an identity.
+- **F1.** Under port rule P1 every strand carries at most one bond, so the strand-conflict graph
+  of the bonds has **no edges**: the trace-monoid Möbius correction is identically zero. The only
+  non-trivial variant is nucleon sharing (bonds conflict when they share a nucleon), whose
+  conflict graph is the line graph of the bond graph and whose independence polynomial is the
+  matching polynomial. *Forecast:* its connected three-bond cluster coefficient is negative for
+  every positive activity (the hard-core sign wall), so F1 cannot give a positive many-body term.
+- **Lean.** (i) The centralizer is closed under `⊗`: `Transparent X Y → Transparent X Z →
+  Transparent X (Y ⊗ Z)` (hexagons). (ii) Erasing the letters outside a set `Γ` descends to a
+  monoid endomorphism of the trace monoid `FreeMonoid α / ⟨ab = ba, (a,b) ∈ I⟩`. *Forecast:*
+  both hold.
