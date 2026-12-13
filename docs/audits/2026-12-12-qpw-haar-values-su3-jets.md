@@ -68,3 +68,8 @@ Preregistered in `computations/probes/qpw_haar/mixed_PREREG.md` before running (
 - q=2, N=6 (rank 5005 of 5005): c = u_11 S(u_33), h(c S(c)) = 1/425 = q⁻⁴/dim_q(1,1) with dim_q(1,1)=[2][4]=425/16. Matches the preregistered prediction.
 
 Not done: measurability, k=3 (N=9), non-extremal weights, other mixed blocks, symbolic q, ħ-jets of SL3 solves. Precision gates and KG check were not run in this container (origin/main unfetchable).
+
+## Non-extremal (1,0) weights; (2,1) block not run (fixed q=2, exact, mod-p rank)
+
+Preregistered in `nonextremal_PREREG.md`. All 81 pairs h(u_ij S(u_kl)) at q=2, N=4 (rank 715 of 715) equal δ_il δ_jk q^{2(j-1)}/(q⁴+q²+1); 0 mismatches (`su3_nonext.py`).
+The (2,1) highest-weight coefficient u_11² S(u_33) has degree 4, S of it degree 5, so h(cS(c)) needs N=9, not N=7 (~1e5 unknowns); infeasible in this Python solver, not run. Hand prediction if run: 1/7161 at q=2. (2,0) non-extremal deferred.
