@@ -158,6 +158,7 @@ export default chapter({
         "hilbert-series-vertex-weight",
         "fibre-rank-naturality",
         "fibre-polynomial-growth",
+        "fibre-preserves-fpdim",
         "q-generic-ground-ring",
         "loop-parameter-lift",
         "loop-parameter-lift-proof",
