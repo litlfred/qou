@@ -78,4 +78,74 @@ theorem inner_of_observable_of_complement
   have h0 := derivation_in_complement_eq_zero W hobs hstable hdisj hW hw
   exact ⟨z, fun y => by rw [hD y, h0, LinearMap.zero_apply, add_zero]⟩
 
+/-! ## An averaging projection supplies the complement
+
+A normalised Haar integral acts on any representation by averaging, and the
+average is a projection onto the invariant part that commutes with the action
+(the Reynolds operator). On the derivations this is the hypothesis below: an
+`R`-linear projection `π` onto the inner derivations that commutes with
+`[ad x, ·]`. Its kernel is the complement `W`. -/
+
+/-- `[ad x, w]` as a linear map. -/
+def adActL (x : L) (w : L →ₗ[R] L) : L →ₗ[R] L where
+  toFun := adAct x w
+  map_add' a b := by simp only [adAct, map_add, lie_add]; abel
+  map_smul' c a := by simp only [adAct, map_smul, lie_smul, RingHom.id_apply, smul_sub]
+
+lemma adActL_apply (x : L) (w : L →ₗ[R] L) (y : L) : adActL x w y = adAct x w y := rfl
+
+lemma adActL_zero (x : L) : adActL x (0 : L →ₗ[R] L) = 0 := by
+  ext y; simp [adActL_apply, adAct]
+
+/-- An inner derivation is a derivation (Jacobi). -/
+lemma isLieDerivation_of_inner {v : L →ₗ[R] L} (h : IsInnerDerivation v) :
+    IsLieDerivation v := by
+  obtain ⟨z, hz⟩ := h
+  intro x y
+  rw [hz, hz, hz, leibniz_lie]
+
+/-- An averaging operator on derivations: an `R`-linear map onto the inner
+derivations that fixes them and commutes with the adjoint action. -/
+structure InnerAveraging (R L : Type*) [CommRing R] [LieRing L] [LieAlgebra R L] where
+  π : (L →ₗ[R] L) →ₗ[R] (L →ₗ[R] L)
+  inner : ∀ w, IsInnerDerivation (π w)
+  fix : ∀ w, IsInnerDerivation w → π w = w
+  equiv : ∀ x w, π (adActL x w) = adActL x (π w)
+
+/-- **Observability plus an averaging projection onto the inner derivations
+makes every derivation inner.** -/
+theorem every_derivation_inner_of_averaging (P : InnerAveraging R L)
+    (hobs : AdObservable L) {D : L →ₗ[R] L} (hD : IsLieDerivation D) :
+    IsInnerDerivation D := by
+  let W : (L →ₗ[R] L) → Prop := fun w => P.π w = 0
+  have hstable : ∀ w x, W w → ∃ v, W v ∧ ∀ y, v y = adAct x w y := by
+    intro w x hw
+    refine ⟨adActL x w, ?_, fun y => rfl⟩
+    show P.π (adActL x w) = 0
+    rw [P.equiv, show P.π w = 0 from hw, adActL_zero]
+  have hdisj : ∀ v, W v → IsInnerDerivation v → v = 0 := by
+    intro v hv hinn
+    rw [← P.fix v hinn]; exact hv
+  obtain ⟨z, hz⟩ := P.inner D
+  have hWw : W (D - P.π D) := by
+    show P.π (D - P.π D) = 0
+    rw [map_sub, P.fix _ (P.inner D), sub_self]
+  have hwder : IsLieDerivation (D - P.π D) := by
+    have hp := isLieDerivation_of_inner (P.inner D)
+    intro x y
+    simp only [LinearMap.sub_apply, hD x y, hp x y, sub_lie, lie_sub]
+    abel
+  exact inner_of_observable_of_complement W hobs hstable hdisj z hWw hwder
+    (fun y => by rw [LinearMap.sub_apply, hz y]; abel)
+
+/-- **Helmholtz from averaging.** For a symmetric invariant non-degenerate
+pairing `B`, observability plus an averaging projection onto the inner
+derivations make every alternating 2-cocycle a coboundary. -/
+theorem h2_vanishes_of_averaging (B : L ≃ₗ[R] Module.Dual R L)
+    (hinv : IsAdInvariant (B : L →ₗ[R] Module.Dual R L)) (hsym : ∀ x y, B x y = B y x)
+    (P : InnerAveraging R L) (hobs : AdObservable L) :
+    ∀ ω : L →ₗ[R] Module.Dual R L, IsAltCocycle2 ω → IsCoboundary2 ω :=
+  (h2_vanishes_iff_skew_derivations_inner B hinv hsym).2
+    fun _ hD _ => every_derivation_inner_of_averaging P hobs hD
+
 end QOU.VariationalBicomplex

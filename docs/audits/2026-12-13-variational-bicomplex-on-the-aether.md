@@ -167,8 +167,18 @@ algebraic core is **Lean**).
   a reductive Lie algebra; with trivial centre it is semisimple, so every
   derivation is inner (Zassenhaus, **cited**) and `H² = 0` (Whitehead). The
   corpus truncations are Peter–Weyl subcoalgebras, so they sit in this setting.
-  **Open**: deriving the complement `W` in Lean from the QOU Haar axiom itself,
-  and the braided `q ≠ 1` version. At a root of unity there is no normalised
+  **Reduced to averaging (proved).** `h2_vanishes_of_averaging` (same file)
+  proves the following. Suppose there is an `R`-linear map `π` from all linear
+  endomorphisms onto the inner derivations, fixing the inner derivations and
+  commuting with `[ad x, ·]` (a Reynolds operator, `InnerAveraging`). Then
+  observability makes every derivation inner, and for a symmetric invariant
+  non-degenerate `B` every alternating 2-cocycle is a coboundary. `π` must be
+  defined on all endomorphisms, not only on derivations, so the hypothesis is not
+  equivalent to the conclusion. The counterexample above therefore has no such
+  `π`. Averaging against a normalised Haar integral is the standard source of a
+  Reynolds operator (**cited**).
+  **Open**: constructing `π` in Lean from the QOU Haar axiom, and the braided
+  `q ≠ 1` version. At a root of unity there is no normalised
   Haar integral and this route does not apply.
 * **Measurability.** `c₁ = c₂ = 0` are classes of a bundle, not of the
   Chevalley–Eilenberg complex. I found no route from them to `H²` or `H⁴` of
