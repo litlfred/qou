@@ -1,0 +1,131 @@
+/-
+Copyright (c) 2026 Carl Leitner. Released under CC BY 4.0.
+
+# N43: the Lorentz channel of the well and the spin-orbit factor 2
+
+Thread "Derive N43 spin-orbit normalisation" (2026-12-13); audit
+`docs/audits/2026-12-13-n43-lorentz-channel.md`, probe
+`computations/probes/n43_lorentz_channel/`.
+
+Two pieces, both over a generic ring. No measured value enters.
+
+**§1 Position-dependent Reeb lift.** On an even spinor module (grading `Γ`, `Γ² = 1`, `D` odd)
+the corpus operator with a Reeb lift `M` that commutes with `Γ` but not necessarily with `D`
+squares to `a² D² + a [D, M] Γ + M²` (`reebLift_sq`). The cross term `a [D, M] Γ` is the only
+spin-orbit source, and it vanishes when the lift is constant (`reebLift_sq_of_comm`): a constant
+Reeb mass, as in `PodlesSpinorModule.corpus_sq`, gives a pure mass shift and no `l·s`.
+
+**§2 Channel arithmetic.** In the Dirac reduction (Ginocchio, arXiv nucl-th/9710019; exact
+check in the probe) the well enters the `σ·L` coefficient only through `k − s`, the gradient of
+`V_V − V_S`. Writing that leading coefficient as `wellLS s k = k − s` (common factor `1/(4m²)`
+dropped):
+* `wellLS_balanced_eq_two_mul_iff`: the value is twice the vector-only value iff `s = −k`
+  (balanced scalar and vector channels, the Walecka shape);
+* `wellLS_eq_zero_iff`: it vanishes iff `s = k` (spin symmetry);
+* `wellLS_scalar_eq_vector_neg`: scalar only equals vector only with the opposite sign.
+So an exact factor 2 in a well-borne spin-orbit strength is the same statement as channel
+balance. This reduces, and does not derive, the factor 1/2 of N43: the corpus operator has no
+identity-coupled (vector) term, so it does not fix the balance.
+
+**§3 Clause (b) of N43.** With `ℏ = 1 − q⁻¹`, the raw cross weight `q⁻¹ ℏ` is `q⁻² (q − 1)`
+and after dividing by the kinetic weight `q⁻²` it is `q − 1` (`raw_cross_weight`,
+`kinetic_cross_weight`). The two readings of clause (b) differ by the normalisation of the square
+by its kinetic coefficient, a factor `q⁻²`, never by 2 (`kinetic_ne_two_mul_raw`).
+-/
+import Mathlib.Algebra.Algebra.Basic
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Abel
+
+namespace QOU.MassTheory.SpinOrbitLorentzChannel
+
+section ReebLift
+
+variable {R E : Type*} [CommRing R] [Ring E] [Algebra R E]
+variable {D Γ M : E}
+
+/-- **Position-dependent Reeb lift.** `(a D + M Γ)² = a² D² + a [D, M] Γ + M²` when `Γ² = 1`,
+`D` is odd and `M` is even. -/
+theorem reebLift_sq (hΓ : Γ * Γ = 1) (hD : D * Γ = -(Γ * D)) (hM : M * Γ = Γ * M) (a : R) :
+    (a • D + M * Γ) * (a • D + M * Γ) =
+      (a * a) • (D * D) + a • ((D * M - M * D) * Γ) + M * M := by
+  have hGD : Γ * D = -(D * Γ) := by rw [hD, neg_neg]
+  have h1 : M * Γ * (a • D) = -(a • (M * D * Γ)) := by
+    rw [Algebra.mul_smul_comm, mul_assoc, hGD, mul_neg, smul_neg, mul_assoc]
+  have h2 : M * Γ * (M * Γ) = M * M := by
+    calc M * Γ * (M * Γ) = M * (Γ * M) * Γ := by simp only [mul_assoc]
+      _ = M * (M * Γ) * Γ := by rw [hM]
+      _ = M * M * (Γ * Γ) := by simp only [mul_assoc]
+      _ = M * M := by rw [hΓ, mul_one]
+  rw [add_mul, mul_add, mul_add, h1, h2, smul_mul_smul_comm, Algebra.smul_mul_assoc,
+    sub_mul, smul_sub, mul_assoc D M Γ]
+  abel
+
+/-- A constant (commuting) Reeb lift gives no cross term: no spin-orbit source. -/
+theorem reebLift_sq_of_comm (hΓ : Γ * Γ = 1) (hD : D * Γ = -(Γ * D)) (hM : M * Γ = Γ * M)
+    (hDM : D * M = M * D) (a : R) :
+    (a • D + M * Γ) * (a • D + M * Γ) = (a * a) • (D * D) + M * M := by
+  rw [reebLift_sq hΓ hD hM a, hDM, sub_self, zero_mul, smul_zero, add_zero]
+
+end ReebLift
+
+section Channel
+
+variable {R : Type*} [CommRing R]
+
+/-- Leading well-borne `σ·L` coefficient (times `4m²`) for scalar slope `s`, vector slope `k`. -/
+def wellLS (s k : R) : R := k - s
+
+/-- Balanced channels double the vector-only value, and only they do. -/
+theorem wellLS_balanced_eq_two_mul_iff (s k : R) :
+    wellLS s k = 2 * wellLS 0 k ↔ s = -k := by
+  unfold wellLS
+  constructor
+  · intro h; linear_combination -h
+  · intro h; rw [h]; ring
+
+/-- The balanced well (`s = −k`) is exactly twice the vector-only well. -/
+theorem wellLS_balanced (k : R) : wellLS (-k) k = 2 * wellLS 0 k := by
+  unfold wellLS; ring
+
+/-- Spin symmetry: the well carries no `l·s` iff the channels are equal. -/
+theorem wellLS_eq_zero_iff (s k : R) : wellLS s k = 0 ↔ s = k := by
+  unfold wellLS; rw [sub_eq_zero, eq_comm]
+
+/-- Scalar only equals vector only with the opposite sign. -/
+theorem wellLS_scalar_eq_vector_neg (s : R) : wellLS s 0 = wellLS 0 (-s) := by
+  unfold wellLS; ring
+
+end Channel
+
+section ClauseB
+
+variable {K : Type*} [Field K]
+
+/-- Raw cross weight `q⁻¹ (1 − q⁻¹) = q⁻² (q − 1)`. -/
+theorem raw_cross_weight (q : K) (hq : q ≠ 0) :
+    q⁻¹ * (1 - q⁻¹) = (q⁻¹ * q⁻¹) * (q - 1) := by
+  field_simp
+
+/-- Kinetic-normalised cross weight `q⁻¹ (1 − q⁻¹) / q⁻² = q − 1`. -/
+theorem kinetic_cross_weight (q : K) (hq : q ≠ 0) :
+    q⁻¹ * (1 - q⁻¹) / (q⁻¹ * q⁻¹) = q - 1 := by
+  field_simp
+
+/-- The two clause-(b) readings differ by a factor 2 only if `q² = 2`; in particular the kinetic
+value is not twice the raw one at any `q` with `q² ≠ 2` and `q ≠ 1`. -/
+theorem kinetic_ne_two_mul_raw (q : K) (hq : q ≠ 0) (h1 : q ≠ 1) (h2 : q * q ≠ 2) :
+    q - 1 ≠ 2 * ((q⁻¹ * q⁻¹) * (q - 1)) := by
+  intro h
+  have hq1 : q - 1 ≠ 0 := sub_ne_zero.mpr h1
+  apply h2
+  have : (q - 1) * (q * q) = (q - 1) * 2 := by
+    have := congrArg (fun t => t * (q * q)) h
+    simp only at this
+    rw [this]; field_simp
+  exact mul_left_cancel₀ hq1 this
+
+end ClauseB
+
+end QOU.MassTheory.SpinOrbitLorentzChannel
