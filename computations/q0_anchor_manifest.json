@@ -11,6 +11,7 @@
   ],
   "physical_proton": [
     "dirac_point_probe",
+    "mtower_witness_emitter",
     "folded_yukawa_probe",
     "kruppa_radius_probe",
     "two_strand_range_probe",
