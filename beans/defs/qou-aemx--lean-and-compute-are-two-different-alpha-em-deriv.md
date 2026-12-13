@@ -1,6 +1,5 @@
 ---
 # qou-aemx
-$schema: bean/1.0.0
 title: The alpha_em Lean file holds TWO rival conjectures and the block cites only one; the 470 ppb figure compares the .md to the UNCITED one (corrected 2026-08-29)
 status: todo
 type: task
@@ -9,7 +8,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-28T16:32:49Z
-updated_at: 2026-11-29T10:24:33Z
+updated_at: 2026-12-13T12:36:02Z
 parent: qou-3l2l
 ---
 
@@ -433,3 +432,5 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 - Canonical form: settled by owner card 2026-12-04 16:53Z (Form C is the conjecture, Form B its one-loop truncation; Seifert and Witten CS arms retired to labelled backups). The uncited `AlphaEmGluonOctetConjecture` class is gone from main. For qou-aemx: recommend completion once #11619 merges.
 - The m_K/m_π row uses the Form B cubic (not the Witten tower its text claimed); Form C would move it by −3.5e-5 ppb. Its +51.43 ppb is entirely the (3,4) pair and the EM addend (qou-mk34, qou-mkem).
 - New Lean `QOU/EightfoldWay/ParabolicPairFamily.lean`: α tree and meson core are P_N = [N]_q[N+1]_q at N = 9 and N = 3; all-N Clebsch–Gordan count and parabolic index proved over a comm ring; each selection is one integer. Audit `docs/audits/2026-12-04-alpha-em-chain-and-meson-leg.md`.
+
+2026-12-13 (thread Derive two-loop alpha coefficient, PR #14088): Lean proves Delta_B3 has no second-order germ at q = 1 (FormCDefectGerm.no_second_order_germ_log), so no finite-graph route to c2. A derivation needs an all-orders resummation (H-resum). c2 stays Conditional. Audit docs/audits/2026-12-13-formc-two-loop-coefficient.md.
