@@ -21,6 +21,7 @@ import mtower_colour_fidelity as T  # noqa: E402
 import mpmath as mp  # noqa: E402
 from flint import arb  # noqa: E402
 from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
+from qou_substrate.codata import value_str as _codata_value  # noqa: E402  (CODATA 2022 table)
 
 E = T.E
 WIT = json.loads((COMP / "mtower-colour-fidelity.witness.json").read_text())["data"]
@@ -166,8 +167,8 @@ def main():
         for x in roots:
             hb = 1 - 1 / x
             print(f"   q_A = {mp.nstr(x, 10)}: (q_A - 1)/(q0 - 1) = {mp.nstr((x - 1) / (Q0 - 1), 8)};"
-                  f" muon relation Vol/hbar^2 = {mp.nstr(VOL / hb ** 2, 8)} (CODATA 206.7682830);"
-                  f" proton identity = {mp.nstr(identity(x), 8)} (CODATA 1836.152673)")
+                  f" muon relation Vol/hbar^2 = {mp.nstr(VOL / hb ** 2, 8)} (CODATA {_codata_value('muon-electron mass ratio')});"
+                  f" proton identity = {mp.nstr(identity(x), 8)} (CODATA {_codata_value('proton-electron mass ratio')})")
     print("\nT2 sign of M(n) - M(p) on scan:", sorted({mp.sign(mp.mpf(res[g]['delta_np'])) for g in grid}))
     return pins
 
