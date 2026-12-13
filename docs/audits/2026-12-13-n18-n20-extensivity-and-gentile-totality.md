@@ -112,6 +112,28 @@ Lean: `FramingLevelNotExclusive.polarised_sign_eq_zero`: if both strands at a le
 - **Not shown:** that the orientation bit and the polarisation bit are one bit (tied by a theorem) rather than two bits that happen to have the same shape; and that the polarisation is the same at every level (a level-dependent polarisation is not excluded by anything here).
 - **Photon basis choice: no direct route.** The photon weights `±q^{±1}h` are coefficients of an element of `H₃`; they act on strand pairs and do not pick a weight state of `V`. The photon reaches the polarisation only through the orientation bit (its chiral vertex `σ₀σ₁⁻¹` flips under the mirror).
 
+## Follow-up 4: the polarisation is forced, uniform, and is the orientation bit (owner request 2026-12-13, "lean prove")
+
+`QOU/MassTheory/MTower/PolarisationFromVermaWeights.lean`, over any field with `q² ≠ 1`, sorry-free,
+axioms `propext, Classical.choice, Quot.sound` only, lean-direct exit 0 with `-DautoImplicit=false`.
+
+Reading, stated as a hypothesis in the file: a slot level `m` is one strand of the rank-two space `V` in
+a weight state `s m` (weight `q` or `q⁻¹`) at framing step `m`, so its weight is
+`stateWeight q (s m) · q^(−2m)`.
+
+| Theorem | Statement |
+|---|---|
+| `polarisation_forced` | the slot weights equal the derived `M(−ρ)` weights `q^(−(2m+1))` at every level iff every level is in the lower state `q⁻¹` |
+| `mirror_polarisation_forced` | for the mirror tower (`q ↦ q⁻¹`) every level is forced into the upper state `q` |
+| `polarisation_eq_orientation` | no polarisation fits both towers, so the polarisation bit is the orientation bit |
+
+So, given the reading, the polarisation is not a choice per level and not a separate bit: the derived
+level weights fix it, the same at every level, and the mirror flips it. With
+`FramingLevelNotExclusive.polarised_sign_eq_zero` and the cited exclusion principle this gives one
+quantum per level. What stays assumed: the reading itself (slot level = strand state × framing step).
+The count of named choices does not change; the reading replaces "slot level = strand label" (I1), which
+failed for the Verma module.
+
 ## Not shown
 
 The `t`-adic Gentile statement in Lean; a derivation of I1 on any module; a proof that the cost is a
