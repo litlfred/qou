@@ -49,7 +49,9 @@ Status of the block is unchanged pending an owner call on how to record this.
 
 P2 and P3 assume every placed pair binds with the same energy `−c` on every bond. The Dec 3 edge
 computation gives per-bond log binding by pair isospin, with `w₀ ≠ w₁` for every letter. For the
-ruled letter `V(2)³`, `w₀ = 0.003468`, `w₁ = 0.007958` (ratio about 2.3). Within `T = 1` the bond is
+ruled bond word, the Temperley–Lieb cup–cap `e = q − σ` (owner ruling 2026-12-07, which replaced
+`V(2)³`), `w₀ = 0.40383`, `w₁ = 0.81807` (ratio about 2.0). The superseded `V(2)³` gives
+`0.003468` / `0.007958` (ratio about 2.3); the conclusion is the same for both. Within `T = 1` the bond is
 charge independent (`pp = nn = np`), so bonds are equivalent only when all bonds share one pair
 isospin.
 

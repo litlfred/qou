@@ -54,3 +54,54 @@ half-integers and checked feasible in exact arithmetic, the objective is evaluat
 and the duality gap is checked with the duals recovered in exact form. If certification fails for a
 nuclide, that row is reported as uncertified, not as a value. LP duals (vertex prices `y_v`, edge prices
 `z_e`, active sets) are emitted in the witness.
+
+---
+
+## Addendum A (2026-12-13, before any code exists or runs): rework in the braided monoidal / vacuum-ring picture
+
+Owner, same thread: *"rework from braided monoidal perspecive and vacuum ring"*. The LP model above is a
+classical placement with a selection rule (P2). This addendum replaces it as the **primary** test and keeps
+the LP arms only as a classical comparison.
+
+Correction to arm C above: the ruled bond word is the Temperley–Lieb cup–cap `e = q − σ` (owner ruling
+2026-12-07), not `V(2)³`. Its channel weights are `w₀ = 0.40383`, `w₁ = 0.81807`.
+
+### Setting (corpus, no new choice)
+
+- Vacuum ring `End(𝟏)`; universal Temperley–Lieb category with loop value `d` (`cor:vacuum-ring`,
+  `universal-temperley-lieb-vacuum-ring`). In `H_n(q)` the bond word satisfies `e² = [2]_q e`, so `d = [2]_q`.
+- Under convention D the Markov trace factors through TL and is `tr(D) = d^{loops(D̂) − n}` on a TL
+  diagram `D` with closure `D̂` (checked: `tr(x e_n) = (q − z_D) tr(x) = tr(x)/[2]_q`). A single bond gives
+  `L = ln [2]_q`, the corpus value (`BondWordOptions`).
+- Braiding: `σ = q·1 − e`, `σ⁻¹ = q⁻¹·1 − e`. A bond between non-adjacent strands is the cup–cap conjugated
+  by the braiding that carries one strand next to the other (the band construction of
+  `all_pairs_bonds_and_saturation_probe.py`). Everything is a `ℤ[q, q⁻¹]`-combination of TL diagrams:
+  exact arithmetic, no float.
+
+### Question
+
+A nucleon is three strands. Does the closed-diagram binding of one nucleon with `k` bonds saturate at
+`k = 3` (the port cap) or fall off gradually? The TL relation `e_i e_{i±1} e_i = e_i` is the algebraic
+reason a second cup–cap on an already-capped strand adds no loop.
+
+### Probe
+
+Star: a centre nucleon (3 strands) and `k = 1, …, 5` neighbour nucleons (3 strands each), `n = 3(k+1)`.
+Bond `j` joins centre strand `j mod 3` to the first strand of neighbour `j`, carried by a band
+conjugation. Nucleon internal words are the identity (pure vacuum-ring test; the free nucleon factor cancels
+in `L`). `L(k) = −ln tr(bonds)`, marginal `ΔL(k) = L(k) − L(k−1)`.
+
+Two arms, both reported, neither preferred: positive band (over-crossings) and negative band.
+Fixed layout above; no other layout is tried before reporting.
+
+### Expectations (stated now)
+
+- A1 `L(1) = ln [2]_q` exactly.
+- A2 For `k ≤ 3` (distinct centre strands) the bonds commute up to conjugation; port-cap prediction:
+  `ΔL(k) ≈ ΔL(1)`. Not certain: bands overlap other strands.
+- A3 Port cap predicts `ΔL(4)`, `ΔL(5)` near 0 (a reused centre strand). The prior all-pairs probe
+  (single-crossing letters, superseded) saw a gradual suppression ≈ 0.65 instead. Either outcome is reported.
+- A4 Everything exact in `ℤ[q, q⁻¹]` then `ℚ(q)`; numbers at the proton `q₀` in mpmath 50 dps for display.
+
+Comparison with the classical arms (G, LP, ILP, M) is reported for the same star graphs. No AME number
+enters this addendum's test.
