@@ -7,9 +7,10 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "bond_word_cupcap"))
 import flint, bond_word_cupcap_probe as B
 from flint import arb, arb_mat
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "substrate")); import codata_constants as _cc  # canonical AME2020 accessor
 flint.ctx.prec = 200
 q = B.q; d = q + 1/q; h = q - 1/q; E0 = B.E0T
-AME = {2: Fraction("2.224566229"), 3: Fraction("8.481796284"), 4: Fraction("28.295662378")}  # AME2020, comparison only
+AME = {2: Fraction(str(_cc.AME_B_DEUTERON_MEV_VALIDATION)), 3: Fraction(str(_cc.AME_B_TRITIUM_MEV_VALIDATION)), 4: Fraction(str(_cc.AME_B_HE4_MEV_VALIDATION))}  # AME2020, comparison only
 def tbond(a, b, var):
     over = var == "over"; gs = list(range(a, b - 1))
     return [("S" if over else "I", g) for g in gs] + [("E", b - 1)] + [("I" if over else "S", g) for g in reversed(gs)]

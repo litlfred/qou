@@ -3,9 +3,10 @@ import json, mpmath as mp
 import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools", "qou-substrate", "python"))
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table
 set_compute_dps()
 q = mp.mpf("1.1099785827513808075916690956107688798744991218736")
-alpha = 1/mp.mpf("137.035999177"); a0 = mp.mpf("0.529177210903"); base = (q-1)**2/q/alpha
+alpha = 1/mp.mpf("137.035999177"); a0 = (mp.mpf(_codata_value("Bohr radius")) * 10**10); base = (q-1)**2/q/alpha
 C = lambda p: (q**(p+1)-1)/(q**2-1)
 D = {"D0_period": dict(H=1, Li=2, Na=3, C=2, N=2, O=2, F=2, Cl=3, Br=4, I=5),
      "D1_madelung_rank": dict(H=1, Li=2, Na=4, C=3, N=3, O=3, F=3, Cl=5, Br=8, I=11),

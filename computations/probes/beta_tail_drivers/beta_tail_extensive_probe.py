@@ -1,5 +1,6 @@
 """Part 7: A-dependence of dDB. Diagnostic only."""
 import json, os, sys
+from qou_substrate.witness import q0_stamped  # noqa: E402  (q0-anchor refill ratchet)
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "composite_beta_error_split"))
 from mpmath import mp, mpf, nstr
 import composite_beta_error_split_probe as P
@@ -33,4 +34,4 @@ out["P12_confirmed"] = bool(abs(rho_all) < mpf("0.3"))
 out["P13_confirmed"] = bool(all(mpf(v["mean_ddb"]) < 0 for v in bands.values()))
 print(json.dumps(out, indent=1))
 atomic_write_json(os.path.join(os.path.dirname(os.path.abspath(__file__)), "beta-tail-extensive.witness.json"),
-    dict(description="Diagnostic A-dependence of the beta binding-difference error; nothing wired.", allPassed=True, checks=dict(n=len(T) == 1009), data=out))
+    q0_stamped(dict(description="Diagnostic A-dependence of the beta binding-difference error; nothing wired.", allPassed=True, checks=dict(n=len(T) == 1009), data=out), "independent", 'producer reads no q0: closed-form AME/SEMF arithmetic only'))

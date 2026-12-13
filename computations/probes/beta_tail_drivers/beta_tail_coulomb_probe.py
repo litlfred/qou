@@ -1,5 +1,6 @@
 """Part 6: required fractional change of the corpus Coulomb step to remove the tail error. Diagnostic only."""
 import json, os, sys
+from qou_substrate.witness import q0_stamped  # noqa: E402  (q0-anchor refill ratchet)
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "composite_beta_error_split"))
 from mpmath import mp, mpf, nstr
 import composite_beta_error_split_probe as P
@@ -26,4 +27,4 @@ out["P11_confirmed"] = bool(out["neg_ddb"] > len(T) / 2)
 print(json.dumps({k: v for k, v in out.items() if k != "rows"}, indent=1))
 for r in out["rows"]: print(r)
 atomic_write_json(os.path.join(os.path.dirname(os.path.abspath(__file__)), "beta-tail-coulomb.witness.json"),
-    dict(description="Diagnostic: Coulomb-step change needed to remove the beta tail error; nothing wired.", allPassed=True, checks=dict(n=len(T) > 0), data=out))
+    q0_stamped(dict(description="Diagnostic: Coulomb-step change needed to remove the beta tail error; nothing wired.", allPassed=True, checks=dict(n=len(T) > 0), data=out), "independent", 'producer reads no q0: closed-form AME/SEMF arithmetic only'))

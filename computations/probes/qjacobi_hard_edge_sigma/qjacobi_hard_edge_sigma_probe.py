@@ -3,6 +3,7 @@ Preregistered in PREREGISTRATION.md. Closed forms only; mpmath evaluation. Nothi
 from __future__ import annotations
 
 import json
+from qou_substrate.witness import q0_stamped  # noqa: E402  (q0-anchor refill ratchet)
 import sys
 from pathlib import Path
 
@@ -52,7 +53,7 @@ def main():
               "J2_sigma_A_independent": False}
     print(json.dumps(checks))
     (HERE / "qjacobi-hard-edge-sigma.witness.json").write_text(json.dumps(
-        {"id": "qjacobi-hard-edge-sigma", "prereg": "PREREGISTRATION.md", "data": out, "checks": checks}, indent=1) + "\n")
+        q0_stamped({"id": "qjacobi-hard-edge-sigma", "prereg": "PREREGISTRATION.md", "data": out, "checks": checks}, "proton"), indent=1) + "\n")
 
 
 if __name__ == "__main__":

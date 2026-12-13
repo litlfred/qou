@@ -6,11 +6,12 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
 from tl_exact import TL
 import sympy as sp
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "substrate")); import codata_constants as _cc  # canonical AME2020 accessor
 REPO = HERE.parents[2]
 W = json.loads((REPO / "computations" / "gg-hadron-datum-table.witness.json").read_text())["data"]["q0_summary"]
 q0 = sp.Float(W["q0"], 40); E0 = sp.Float(W["e0_tower_mev"], 40); d0 = q0 + 1/q0
 q = sp.symbols("q", positive=True)
-AME = {2: Fraction("2.224566229"), 3: Fraction("8.481796284"), 4: Fraction("28.295662378")}  # AME2020, comparison only
+AME = {2: Fraction(str(_cc.AME_B_DEUTERON_MEV_VALIDATION)), 3: Fraction(str(_cc.AME_B_TRITIUM_MEV_VALIDATION)), 4: Fraction(str(_cc.AME_B_HE4_MEV_VALIDATION))}  # AME2020, comparison only
 ROUTES = {2: [(1, 2, 3)], 3: [(1, 2, 3), (2, 5, 6), (2, 1, 7)],
           4: [(1, 2, 3), (2, 5, 6), (2, 1, 7), (3, 8, 9), (3, 4, 10), (3, 0, 11)]}
 def tbond(a, b, var):

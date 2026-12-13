@@ -8,7 +8,8 @@ from collections import defaultdict
 from mpmath import mp, mpf
 import qou_substrate.precision as _P; setattr(mp, "dps", _P.COMPUTE_DPS)
 HERE = pathlib.Path(__file__).resolve().parent
-q = mpf("1.10997858275138")          # proton-pinned q0 as used in the recorded runs (14 digits)
+from qou_substrate.constants import q_at
+q = q_at()  # proton pin, full precision (was a truncated literal)
 qn = lambda x: (q ** x - q ** -x) / (q - 1 / q)
 med = lambda v: (lambda s: s[len(s) // 2] if len(s) % 2 else (s[len(s) // 2 - 1] + s[len(s) // 2]) / 2)(sorted(v))
 e = json.loads((HERE.parent.parent / "data" / "ame2020.json").read_text(), parse_float=str)["entries"]
