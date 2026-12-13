@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 2498,
+      "count": 2504,
       "unit": "open beans"
     }
   },
@@ -58938,7 +58938,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-10T15:00:00Z",
-      "updatedAt": "2026-12-13T18:10:00Z",
+      "updatedAt": "2026-12-13T19:30:00Z",
       "preview": "Opened 2026-12-10 by the accuracy-headline rewire thread (branch `claude/accuracy-headline-rewire-2026-12-10`) from the owner's 2026-12-09 discussion (\"anything outstaning on accuract? Q_alpha bad still\") and the 2026-12-10 instruction to analyse that discussion and pick up the work. Tracking only: no thread is working this yet. Zero-fit rule applies (NO FITTING, EXCEPT CAL-1/2/3; pre-register arm",
       "file": "beans/defs/qou-ik28--q-beta-odd-a-odd-odd-nilsson-spin-blocking-state-s.md",
       "page": "qou-ik28/"
@@ -72474,7 +72474,7 @@
       "status": "todo",
       "type": "task",
       "priority": "normal",
-      "parent": "qou-nt00",
+      "parent": "qou-nr46",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-11T14:45:00Z",
@@ -73112,6 +73112,96 @@
       "preview": "",
       "file": "beans/defs/qou-nqvy--t3-lean-prove-bond-count-m-nan-1-sorry-free.md",
       "page": "qou-nqvy/"
+    },
+    {
+      "id": "qou-nr18",
+      "title": "N-table root N18 and N20: Mass-tower extensivity",
+      "status": "todo",
+      "type": "epic",
+      "priority": "high",
+      "parent": "qou-nt00",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-13T19:00:00Z",
+      "updatedAt": "2026-12-13T19:00:00Z",
+      "preview": "Top-level open question of the register of named choices (owner ruling 2026-12-13, verbatim: \"I though open questions = hierarchy, so we should report then only top level seven\"). The seven roots are N26, N46, N18 with N20, N43, N64 and N67; the other 12 of 19 choices are dependents nested under them. Register view: `folio/quantum-observable-universe/introduction/intro-named-choices.md`, section \"",
+      "file": "beans/defs/qou-nr18--epic-n-table-root-n18-and-n20.md",
+      "page": "qou-nr18/"
+    },
+    {
+      "id": "qou-nr26",
+      "title": "N-table root N26: One strand per constituent (resting only on the photon identification N1, now a Reading)",
+      "status": "todo",
+      "type": "epic",
+      "priority": "high",
+      "parent": "qou-nt00",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-13T19:00:00Z",
+      "updatedAt": "2026-12-13T19:00:00Z",
+      "preview": "Top-level open question of the register of named choices (owner ruling 2026-12-13, verbatim: \"I though open questions = hierarchy, so we should report then only top level seven\"). The seven roots are N26, N46, N18 with N20, N43, N64 and N67; the other 12 of 19 choices are dependents nested under them. Register view: `folio/quantum-observable-universe/introduction/intro-named-choices.md`, section \"",
+      "file": "beans/defs/qou-nr26--epic-n-table-root-n26.md",
+      "page": "qou-nr26/"
+    },
+    {
+      "id": "qou-nr43",
+      "title": "N-table root N43: Spin-orbit radial-normalisation premise",
+      "status": "todo",
+      "type": "epic",
+      "priority": "high",
+      "parent": "qou-nt00",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-13T19:00:00Z",
+      "updatedAt": "2026-12-13T19:00:00Z",
+      "preview": "Top-level open question of the register of named choices (owner ruling 2026-12-13, verbatim: \"I though open questions = hierarchy, so we should report then only top level seven\"). The seven roots are N26, N46, N18 with N20, N43, N64 and N67; the other 12 of 19 choices are dependents nested under them. Register view: `folio/quantum-observable-universe/introduction/intro-named-choices.md`, section \"",
+      "file": "beans/defs/qou-nr43--epic-n-table-root-n43.md",
+      "page": "qou-nr43/"
+    },
+    {
+      "id": "qou-nr46",
+      "title": "N-table root N46: Polynomial growth of the fibre",
+      "status": "todo",
+      "type": "epic",
+      "priority": "high",
+      "parent": "qou-nt00",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-13T19:00:00Z",
+      "updatedAt": "2026-12-13T19:00:00Z",
+      "preview": "Top-level open question of the register of named choices (owner ruling 2026-12-13, verbatim: \"I though open questions = hierarchy, so we should report then only top level seven\"). The seven roots are N26, N46, N18 with N20, N43, N64 and N67; the other 12 of 19 choices are dependents nested under them. Register view: `folio/quantum-observable-universe/introduction/intro-named-choices.md`, section \"",
+      "file": "beans/defs/qou-nr46--epic-n-table-root-n46.md",
+      "page": "qou-nr46/"
+    },
+    {
+      "id": "qou-nr64",
+      "title": "N-table root N64: Long-wavelength effective action (no a -> 0 limit at fixed q0)",
+      "status": "todo",
+      "type": "epic",
+      "priority": "high",
+      "parent": "qou-nt00",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-13T19:00:00Z",
+      "updatedAt": "2026-12-13T19:00:00Z",
+      "preview": "Top-level open question of the register of named choices (owner ruling 2026-12-13, verbatim: \"I though open questions = hierarchy, so we should report then only top level seven\"). The seven roots are N26, N46, N18 with N20, N43, N64 and N67; the other 12 of 19 choices are dependents nested under them. Register view: `folio/quantum-observable-universe/introduction/intro-named-choices.md`, section \"",
+      "file": "beans/defs/qou-nr64--epic-n-table-root-n64.md",
+      "page": "qou-nr64/"
+    },
+    {
+      "id": "qou-nr67",
+      "title": "N-table root N67: Uniformly fat cell complex",
+      "status": "todo",
+      "type": "epic",
+      "priority": "high",
+      "parent": "qou-nt00",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-13T19:00:00Z",
+      "updatedAt": "2026-12-13T19:00:00Z",
+      "preview": "Top-level open question of the register of named choices (owner ruling 2026-12-13, verbatim: \"I though open questions = hierarchy, so we should report then only top level seven\"). The seven roots are N26, N46, N18 with N20, N43, N64 and N67; the other 12 of 19 choices are dependents nested under them. Register view: `folio/quantum-observable-universe/introduction/intro-named-choices.md`, section \"",
+      "file": "beans/defs/qou-nr67--epic-n-table-root-n67.md",
+      "page": "qou-nr67/"
     },
     {
       "id": "qou-nr6r",
@@ -115942,15 +116032,15 @@
         "title": "Milestone: N-table to zero — strangle the named-choice register",
         "file": "beans/defs/qou-nt00--milestone-n-table-to-zero-strangle-the-named-choi.md",
         "status": "todo",
-        "epics": 7,
-        "total": 18,
+        "epics": 13,
+        "total": 24,
         "closed": 2,
-        "open": 16,
+        "open": 22,
         "inProgress": 1,
-        "todo": 15,
+        "todo": 21,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.1111111111111111,
+        "share": 0.08333333333333333,
         "page": "qou-nt00/"
       },
       {
@@ -116083,8 +116173,8 @@
       }
     ],
     "orphanOpen": 582,
-    "openTotal": 2498,
-    "coveredOpen": 1902,
+    "openTotal": 2504,
+    "coveredOpen": 1908,
     "duplicateIds": 0
   }
 }

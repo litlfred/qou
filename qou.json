@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/d3cfd4e11f3e3a17c20926501106fd3e046a4102",
-  "sourceCommitSha": "d3cfd4e11f3e3a17c20926501106fd3e046a4102",
-  "sourceTree": "4cfd08288211a8ade67cba708ebb863d0af8666d",
-  "sourceCommitAt": "2026-12-13T13:16:54-05:00",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/10decfafb84fcd79e331baf49ec8571194dda37c",
+  "sourceCommitSha": "10decfafb84fcd79e331baf49ec8571194dda37c",
+  "sourceTree": "a855e2ea1f37e05231019eff162e6a8a9715baea",
+  "sourceCommitAt": "2026-12-13T14:05:12-05:00",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -15877,7 +15877,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 33209,
+      "fileCount": 33220,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -15909,7 +15909,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/references"
       ],
       "description": "The bibliography: one CSL-JSON entry per file, `<key>.json`, each a `folio-reference/v1` Reference node; folio/schema/references.ts loads them in its ORDER list and references.bib is generated from them (bean qou-l7pj).",
-      "fileCount": 2245,
+      "fileCount": 2256,
       "inSubgraph": "https://litlfred.github.io/qou/directory/references"
     },
     {

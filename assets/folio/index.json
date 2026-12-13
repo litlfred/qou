@@ -151600,6 +151600,11 @@
           "size": "741 B"
         },
         {
+          "path": "references/abramsky2009-temperley-lieb.json",
+          "bytes": 758,
+          "size": "758 B"
+        },
+        {
           "path": "references/adams-balazs-jay2026.json",
           "bytes": 1226,
           "size": "1.2 KB"
@@ -151733,6 +151738,11 @@
           "path": "references/alonso2025.json",
           "bytes": 1008,
           "size": "1008 B"
+        },
+        {
+          "path": "references/alqady2026-drinfeld-center-tl.json",
+          "bytes": 745,
+          "size": "745 B"
         },
         {
           "path": "references/altarelli-feruglio2006.json",
@@ -152488,6 +152498,11 @@
           "path": "references/belavin-polyakov-schwartz-tyupkin1975.json",
           "bytes": 723,
           "size": "723 B"
+        },
+        {
+          "path": "references/beliakova-blanchet-contreras2014-spin-modular.json",
+          "bytes": 872,
+          "size": "872 B"
         },
         {
           "path": "references/beliakova-blanchet-gainutdinov2021-modified-trace.json",
@@ -153413,6 +153428,11 @@
           "path": "references/bruguieres2000.json",
           "bytes": 540,
           "size": "540 B"
+        },
+        {
+          "path": "references/bruillard2017-fermionic-modular-16-fold.json",
+          "bytes": 1148,
+          "size": "1.1 KB"
         },
         {
           "path": "references/brundan2017.json",
@@ -155570,6 +155590,11 @@
           "size": "1.7 KB"
         },
         {
+          "path": "references/freedman-nayak-walker-wang2008-picture-tqft.json",
+          "bytes": 859,
+          "size": "859 B"
+        },
+        {
           "path": "references/freedman1994.json",
           "bytes": 553,
           "size": "553 B"
@@ -155823,6 +155848,11 @@
           "path": "references/gannon-morrison2016.json",
           "bytes": 1067,
           "size": "1.0 KB"
+        },
+        {
+          "path": "references/gannon-negron2021-quantum-sl2-log-voa.json",
+          "bytes": 833,
+          "size": "833 B"
         },
         {
           "path": "references/gao-jing2024.json",
@@ -156260,6 +156290,11 @@
           "size": "1.0 KB"
         },
         {
+          "path": "references/goertz2025-surface-skein-tqft.json",
+          "bytes": 742,
+          "size": "742 B"
+        },
+        {
           "path": "references/goncharov-kenyon2013.json",
           "bytes": 1182,
           "size": "1.2 KB"
@@ -156618,6 +156653,11 @@
           "path": "references/habiro2004cyclotomic.json",
           "bytes": 1512,
           "size": "1.5 KB"
+        },
+        {
+          "path": "references/habiro2006-integral-form-sl2.json",
+          "bytes": 799,
+          "size": "799 B"
         },
         {
           "path": "references/habiro2008.json",
@@ -158410,6 +158450,11 @@
           "size": "1.2 KB"
         },
         {
+          "path": "references/le2000-integrality-splitting.json",
+          "bytes": 822,
+          "size": "822 B"
+        },
+        {
           "path": "references/le2000.json",
           "bytes": 593,
           "size": "593 B"
@@ -158798,6 +158843,16 @@
           "path": "references/lusztig2003.json",
           "bytes": 790,
           "size": "790 B"
+        },
+        {
+          "path": "references/lusztig2025-canonical-bases-total-positivity.json",
+          "bytes": 783,
+          "size": "783 B"
+        },
+        {
+          "path": "references/lusztig2025-history-canonical-basis.json",
+          "bytes": 738,
+          "size": "738 B"
         },
         {
           "path": "references/luweinstein1990.json",
@@ -162786,8 +162841,8 @@
         },
         {
           "path": "schema/references.ts",
-          "bytes": 166649,
-          "size": "162.7 KB"
+          "bytes": 167187,
+          "size": "163.3 KB"
         },
         {
           "path": "schema/subject-audiences.ts",

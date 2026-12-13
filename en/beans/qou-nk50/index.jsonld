@@ -13,9 +13,9 @@
   "dcterms:created": "2026-12-11T14:45:00Z",
   "dcterms:modified": "2026-12-11T14:45:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-nt00/",
-    "dcterms:identifier": "qou-nt00",
-    "dcterms:title": "Milestone: N-table to zero — strangle the named-choice register"
+    "@id": "../qou-nr46/",
+    "dcterms:identifier": "qou-nr46",
+    "dcterms:title": "N-table root N46: Polynomial growth of the fibre"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nk50--derive-nilsson-l2-coefficient-n50.md"
