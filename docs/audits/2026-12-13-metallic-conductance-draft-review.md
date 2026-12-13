@@ -241,3 +241,53 @@ resistivities, but not for Na. Poncé et al. 2016 (EPW) and Giustino 2017: the f
 Giustino §II notes Bloch's model drops Umklapp. Two uploads (cond-mat/9512004, astro-ph
 1601.03542) are off-topic. Verdict: no route gives QOU a role beyond `α, m_e, m_p/m_e`; the
 cheapest honest chain is pseudopotential → DFT → DFPT → EPW, which tests DFT, not QOU.
+
+## 11. Gaps B and C from the owner's review (2026-12-13 18:27Z) — preregistration
+
+Written before any Lean was compiled for these items. The predictions below are fixed;
+the results section (§12) reports against them.
+
+**Literature, read first.**
+- Büttiker, *Role of quantum coherence in series resistors*, PRB 33 (1986) 3020, and
+  Bandopadhyay–Chaudhuri–Jayannavar, arXiv:0712.3922, §II: full dephasing of two barriers by
+  absorbing and reinjecting electrons gives Ohm's law in the form `1/G = 1/T₁ + 1/T₂`
+  (each barrier keeps its own contact). Random-phase averaging gives instead
+  `1/G = 1/T₁ + 1/T₂ − 1`, which is the `IsIncoh` law of PR #14135. The two are different
+  limits and the paper says so.
+- Büttiker, *Four-terminal phase-coherent conductance*, PRL 57 (1986) 1761 (held as
+  `buttiker1986`): a single scatterer's four-terminal resistance is `(h/e²)·R/T`, the
+  two-terminal one `(h/e²)·1/T`; the difference is one Sharvin contact `h/e²`.
+- Beliakova–Blanchet–Contreras, *Spin modular categories*, arXiv:1411.4232: a spin
+  refinement needs an **invertible** object `t` with twist `θ_t = −1` (their Lemma 5.2). It
+  is a dimension ±1 object, not a doublet.
+- Snyder–Tingley, *The half-twist for U_q(g) representations*, arXiv:0810.0084 (held as
+  `snyder-tingley-2009-half-twist`): for `U_q(sl₂)` only the non-standard ribbon element is
+  the square of a half-twist; under it the fundamental has twist `−q^{3/2}` and dimension
+  `−[2]_q`, so `−1` and `−2` at `q = 1` (the fermionic sign).
+
+**Gap C, predictions.**
+- C1. Eliminating a fully coupled zero-current probe (Kron / Schur complement of the probe
+  node in the three-terminal conductance Laplacian) gives `T_p(T₁+T₂) = T₁T₂`, and this is
+  strictly below the `IsIncoh` value whenever `0 < T₁, T₂`. So the review's target,
+  "recover reflection-ratio addition from probe elimination", is predicted to **fail** for a
+  single fully coupled probe: the probe adds one contact.
+- C2. Reflection-ratio addition **is** Kron elimination of the internal zero-current nodes of
+  a series network built from one Sharvin contact (resistance 1 in units `h/e²`) and each
+  scatterer's four-terminal resistance `(1−Tᵢ)/Tᵢ`. Predicted to prove in Lean with no
+  hypothesis beyond `Tᵢ ≠ 0`, current `≠ 0`.
+- C3. A general three-node Kron lemma (direct edge `c` plus edges `a`, `b` through the
+  eliminated node) gives effective conductance `c + ab/(a+b)`; C1 is its `c = 0` case.
+
+**Gap B, predictions.**
+- B1. Landauer's factor is the charge-weighted channel count `tr(Q²)` over the internal
+  doublet. For a doublet carrying an `sl₂` action, `Q` commutes with `E` and `F` iff `Q` is a
+  scalar `c`, and then `tr(Q²) = 2c²`: the factor 2. Predicted to prove over any commutative
+  ring.
+- B2. For the weak-isospin doublet `Q = T₃ + Y`, `Q` does not commute with `E`, and
+  `tr(Q²) = ½ + 2Y²`; at the lepton value `Y = −½` this is `1`, not `2`. So the weak doublet
+  cannot supply the factor 2 (its second component, the neutrino, carries no charge).
+- B3. The twist `−1` (Snyder–Tingley non-standard ribbon; BBC spin object) fixes Fermi–Dirac
+  statistics, which Landauer's `f_L − f_R` needs, but not the count 2: BBC's spin object is
+  invertible. Predicted verdict: the factor 2 is the spin doublet, a charge-commuting
+  multiplicity, with `θ = −1` as its statistics; not weak isospin. Charge on a strand stays
+  imported.
