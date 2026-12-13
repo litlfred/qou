@@ -5,6 +5,20 @@ Owner: "work vev conjecture" (2026-12-13). Preregistered in
 measured G_F and m_p enter only the comparison column. N_v is compared with
 v_exp/m_p^exp, which keeps the fitted 12 of the proton chain out of the test.
 
+## Prior work: most of this was already in the corpus
+
+I missed this in the first corpus search. The Scope note of
+`conj:electroweak-higgs-torus-link-triplet` (knots-particles-confinement,
+item on the fixed point) already records the sensitivity:
+- changing any one choice moves N_v by 4.4σ to 4×10⁴σ;
+- the electromagnetic loop sign misses by +2294 ppb;
+- h² in place of ℏ_q² moves the result by 0.15 ppb.
+
+It also names a fourth choice: the loop coupling α_v = m_p/v is not an
+electroweak gauge coupling. This probe confirms those numbers independently.
+What it adds is the look-elsewhere estimate below, and the observation that
+the ℏ² cubic term is invisible at 0.04 ppb.
+
 ## Result
 
 | | ppb | σ (257 ppb) |
@@ -42,3 +56,26 @@ So the next derivation target is the sign of the Bring harmonic-form loop term.
 The ℏ² term should be recorded as unconstrained rather than claimed.
 
 Status: the conjecture stays **Conditional**; this probe is a Reading.
+
+## A candidate rule for the loop sign (Reading, weak evidence)
+
+The corpus has exactly two Bring–Schwinger fixed points:
+- EM (`prop:em-coupling-fixed-point`): 1/α = T + αH − h²Hα², so the loop term
+  enters with **+**.
+- Electroweak vev: 1/α_v = T − α_vH(1 − ℏ²α_v), so the loop term enters
+  with **−**.
+
+That is the sign pattern of the one-loop β coefficient: U(1) screens
+(b > 0) and SU(2)_L antiscreens (b < 0, the gauge self-interaction wins).
+The candidate rule is **loop sign = sign of b₀ of the sector's gauge group**.
+Literature: Gross–Wilczek and Politzer (1973) for non-abelian asymptotic
+freedom; the SM coefficients b = (41/10, −19/6, −7) are standard.
+
+Why this is weak:
+- Two data points give one bit, so a coincidence has probability 1/2.
+- The triplet block notes that α_v is not the SU(2) gauge coupling, so "the
+  SU(2) β function" may not be the right object.
+- No derivation in the model yet connects the Bring harmonic-form loop term to
+  the Casimir C_A that drives the non-abelian sign. The IBP result in this
+  same PR gives one candidate link: the non-abelian Stokes defect is the
+  exponential of a Casimir.
