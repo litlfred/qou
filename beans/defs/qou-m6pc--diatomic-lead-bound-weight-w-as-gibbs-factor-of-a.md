@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-12-12T17:13:56Z
-updated_at: 2026-12-12T17:22:24Z
+updated_at: 2026-12-13T02:42:30Z
 parent: qou-mib7
 ---
 
@@ -18,3 +18,5 @@ Measured unit-free ratios in X2, M2 and HX series: no shell-depth profile s(p) a
 
 ## 2026-12-12 — Hecke-trace construction (PR #13879)
 Lean `HeckeGibbsVolumeFactor.lean`: W k = a q^k + b (-q^-1)^k; single positive channel has no bound state; second channel needed. Diatomic thread asked to review. Scope (a).
+
+Two-channel W, Markov weights at z_D: a=1.5136, b=0.4973, no zero-pressure state. docs/audits/diatomic/2026-12-12-bound-weight-two-channel-findings.md (PR 13868).

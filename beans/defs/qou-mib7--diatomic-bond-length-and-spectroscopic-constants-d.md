@@ -5,9 +5,11 @@ status: todo
 type: epic
 priority: normal
 created_at: 2026-12-12T17:13:49Z
-updated_at: 2026-12-12T17:44:33Z
+updated_at: 2026-12-13T02:42:31Z
 ---
 
 Epic for issue #13793 / #13867. PRs 13794 (merged), 13851, 13868. Scope (a), Conditional at most. Open class BondLengthIsPressure (BondLengthFromPressure.lean), BoundStateZeroPressure, DiatomicWeightIsChannelSum. Audits: docs/audits/diatomic/.
 
 Unit erratum: bond rule unit is lambda_C/alpha^2 = hbar c/E_h (Hartree length), not lambda_C. No conclusion changes. docs/audits/diatomic/2026-12-12-unit-label-erratum.md
+
+Unit erratum: rule unit is lambda_C/alpha^2 = hbar c/E_h; no conclusion changes. See docs/audits/diatomic/.
