@@ -20,3 +20,14 @@ Date 2026-12-13. Beans `qou-0qdl`, `qou-50aa` (epic `qou-4iop`). Issue #14077. C
 
 ## Success / failure
 A test that fails its prediction is reported as such. Nothing is wired. A result is Derived only with lean-direct (`-DautoImplicit=false -s 65536`) exit 0, no `sorry`, standard axioms only.
+
+## Addendum, 2026-12-13 (before running): T7, exact dispersion and isotropy
+
+Owner question: can the long-distance premise (rows 2, 3, 33) be made exact?
+- T7a. The 1D kinetic symbol 2 - z - 1/z at z = e^{ika} equals 4 sin^2(ka/2)
+  = sum_n (-1)^{n+1} 2 (ka)^{2n}/(2n)! exactly (sympy series vs closed form).
+- T7b. For each nearest-neighbour lattice (hypercubic d=3, d=4; A3/FCC, 12
+  vectors; D4 roots, 24 vectors) expand sum_v (1 - cos(k.v)) to order k^6 and
+  test whether the k^4 and k^6 parts are functions of |k|^2 alone.
+  Prediction: hypercubic and A3 anisotropic at k^4; D4 isotropic at k^4 and
+  anisotropic at k^6. Any other outcome is reported as is.
