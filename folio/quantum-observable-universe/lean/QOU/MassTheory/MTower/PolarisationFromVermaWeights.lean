@@ -88,4 +88,52 @@ theorem polarisation_eq_orientation {q : K} (h2 : q ^ 2 ≠ 1) (s : ℕ → Fin 
   rw [a] at b
   exact absurd b (by decide)
 
+/-! ### The strong form: one bit, mirror-equivariant
+
+An orientation `o : Fin 2` selects the tower (`0`: weights `q^(−(2m+1))`, `1`: the mirror,
+`q^(2m+1)`). The mirror `q ↦ q⁻¹` acts on states as the swap `Fin.rev`. -/
+
+/-- The slot weight of level `m` in state `s`, framing step oriented by `o`. -/
+def slotWeight (o : Fin 2) (q : K) (s : Fin 2) (m : ℕ) : K :=
+  if o = 0 then stateWeight q s * (q ^ (2 * m))⁻¹ else stateWeight q s * q ^ (2 * m)
+
+/-- The derived level weight in orientation `o`. -/
+def levelWeight (o : Fin 2) (q : K) (m : ℕ) : K :=
+  if o = 0 then (q ^ (2 * m + 1))⁻¹ else q ^ (2 * m + 1)
+
+/-- A polarisation `s` fits the tower of orientation `o`. -/
+def Fits (o : Fin 2) (q : K) (s : ℕ → Fin 2) : Prop := ∀ m, slotWeight o q (s m) m = levelWeight o q m
+
+/-- **The polarisation is a function of the orientation**: in orientation `o` the only fitting
+polarisation is the constant `Fin.rev o`. -/
+theorem fits_iff (o : Fin 2) {q : K} (h2 : q ^ 2 ≠ 1) (s : ℕ → Fin 2) :
+    Fits o q s ↔ ∀ m, s m = Fin.rev o := by
+  fin_cases o
+  · exact polarisation_forced h2 s
+  · exact mirror_polarisation_forced h2 s
+
+/-- Every orientation has a fitting polarisation. -/
+theorem fits_rev (o : Fin 2) {q : K} (h2 : q ^ 2 ≠ 1) : Fits o q (fun _ => Fin.rev o) :=
+  (fits_iff o h2 _).2 fun _ => rfl
+
+/-- **One bit, not two**: a polarisation fits at most one orientation, and the map from the
+orientation to its forced polarisation (`Fin.rev`) is a bijection of `Fin 2`. -/
+theorem fits_unique_orientation {q : K} (h2 : q ^ 2 ≠ 1) (s : ℕ → Fin 2) {o o' : Fin 2}
+    (h : Fits o q s) (h' : Fits o' q s) : o = o' := by
+  have a := (fits_iff o h2 s).1 h 0
+  have b := (fits_iff o' h2 s).1 h' 0
+  exact Fin.rev_injective (a.symm.trans b)
+
+/-- The mirror acts on states as the swap. -/
+theorem stateWeight_inv (q : K) (s : Fin 2) : stateWeight q⁻¹ s = stateWeight q (Fin.rev s) := by
+  fin_cases s <;> simp [stateWeight]
+
+/-- **Mirror equivariance**: the tower at `q⁻¹` in orientation `o` is the tower at `q` in the
+opposite orientation, with every state swapped. -/
+theorem fits_mirror (o : Fin 2) (q : K) (s : ℕ → Fin 2) :
+    Fits o q⁻¹ s ↔ Fits (Fin.rev o) q (Fin.rev ∘ s) := by
+  refine forall_congr' fun m => ?_
+  fin_cases o <;>
+    simp [slotWeight, levelWeight, stateWeight_inv, inv_pow]
+
 end QOU.MTower.PolarisationFromVermaWeights

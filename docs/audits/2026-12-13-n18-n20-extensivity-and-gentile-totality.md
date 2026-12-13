@@ -134,6 +134,41 @@ quantum per level. What stays assumed: the reading itself (slot level = strand s
 The count of named choices does not change; the reading replaces "slot level = strand label" (I1), which
 failed for the Verma module.
 
+## Follow-up 5: strong form of the polarisation result, and the mixed-cable factorisation (owner "work closable", 2026-12-13 21:19Z)
+
+**Polarisation, strong form.** `PolarisationFromVermaWeights.lean` (commutative group, pre-transcription
+stage T0) adds an orientation `o : Fin 2` and proves: `fits_iff` (in orientation `o` the only fitting
+polarisation is the constant `Fin.rev o`), `fits_unique_orientation` (a polarisation fits at most one
+orientation), `fits_mirror` (the tower at `q⁻¹` in orientation `o` is the tower at `q` in orientation
+`Fin.rev o` with every state swapped). So the polarisation is a mirror-equivariant bijective function
+of the orientation bit: one bit, tied by a theorem. Still under the reading "slot level = strand state ×
+framing step".
+
+**Mixed-cable factorisation.** Preregistered as Q5 (`/mnt/project-files/n18-n20-extensivity/
+preregistration.md`) before the Lean. Setting: two pieces glued along a cable that splits into simple
+channels `i` with weights `w_i`, each piece acting in channel `i` by the scalar `a_i` (resp. `b_i`), so
+the glued trace is `Σ w_i a_i b_i`. `MixedCableCovariance.lean` (sorry-free, standard axioms):
+
+| Theorem | Statement |
+|---|---|
+| `two_mul_defect_eq` | `2·[(Σw)(Σwab) − (Σwa)(Σwb)] = Σ_{i,j} w_i w_j (a_i − a_j)(b_i − b_j)` over any commutative ring (Lagrange's identity) |
+| `defect_eq_zero_iff` | the gluing is multiplicative iff that weighted covariance vanishes |
+| `glued_mul_of_const` | a piece constant across the channels glues multiplicatively; the simple cable is the one-channel case |
+| `two_channel_counterexample` | two equal-weight channels with `a = b = (1, 0)`: not multiplicative (the Lean counterexample the 2026-12-12 audit listed as not shown) |
+| `glued_ge_of_similarly_ordered` | nonnegative weights and similarly ordered profiles: glued trace ≥ product (Chebyshev's sum inequality), so the log cost is superadditive across such a cable |
+
+Literature: Chebyshev's sum inequality (Hardy–Littlewood–Pólya, *Inequalities*, §2.17).
+
+Verdict, scope (a) for the general clause. Mixed-cable additivity is exactly the vanishing of the
+channel covariance of the two pieces. It holds automatically only when one piece is channel-constant
+(which includes the simple cable already proved). Otherwise it fails, and for similarly ordered pieces
+it fails in a fixed direction: gluing binds (glued trace above the product). So the mixed-shape clause of
+N18 is not derivable from the trace. With PR #13647 (a gluing-multiplicative cost is a function of
+`det`), the clause now reads: *the form of a multiplicative cost is a theorem; whether the trace is
+multiplicative across a mixed cable is the covariance condition above, a choice when it is nonzero.*
+Count unchanged. Scope limit: the channel-scalar case. A piece acting by a matrix on a channel
+multiplicity space is not covered.
+
 ## Not shown
 
 The `t`-adic Gentile statement in Lean; a derivation of I1 on any module; a proof that the cost is a
