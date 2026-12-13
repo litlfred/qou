@@ -48,6 +48,7 @@ export default chapter({
         "sm-colour-three-strand-action",
         "sm-colour-schur-weyl-commutant",
         "sm-colour-homfly-level-three",
+        "sm-colour-product-crossing-not-hecke",
         "su5-hypercharge-n3-gate",
         "neutral-lepton-fixes-charges",
         "fermi-pair-wedge",
