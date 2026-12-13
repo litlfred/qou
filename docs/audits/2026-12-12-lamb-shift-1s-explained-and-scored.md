@@ -109,3 +109,21 @@ Is the radial lattice a QOU network? Only partly: its off-diagonal 1/(2h^2) stru
 3 Spacing. `observations/site-packed-charge.md` (conjecture): fcc ball, nn spacing d = (3/2) lambdabar_pi = 2.121 fm. With a_B = 52918 fm the continuum-limit error d / (a_B / Z) is 4.0e-5 (H), 2.4e-4 (C VI), 3.2e-4 (O VIII), so the h -> 0 result of section 13 (contact density 0.9998) applies at that precision: the spacing needs no further fixing for the loop's low-energy part (this is a consequence of the corpus conjecture, not an extra choice). But the chain mass in these units is 0.10439 d^-1 = 9.71 MeV and the lattice UV scale pi/d = 292 MeV; neither equals m_e = 0.511 MeV. So the corpus nuclear lattice does NOT supply the electron-photon cutoff.
 4 Cutoff. K = m_e c^2 is the electron mass (CAL-1 input, not derived here); the constant that converts the NR cutoff to the full-theory value (ln 2 -> 5/6 - 1/5 including vacuum polarisation) needs a relativistic electron propagator, absent from the corpus. Not derived.
 Reading: five free choices become three: (i) p.A coupling normalisation (charge channel), (ii) relativistic matching constant, (iii) vertex count (second-order perturbation theory, standard but not stated). Prediction held: numbers for C VI and O VIII do not change, because deriving the weights fixes the lattice but not the QED constants. Note from the reduced-mass thread: the chain propagator has an exact filtered form G(x) = sum ri^(1+|x|+2k), finite ring g_N(x) = D'(ri^x + ri^(N-x)), no limit and no roots of unity (PR 13813, `QOU/Observations/ChainGreenFunctionFiltered.lean`, not examined here); it supports the finite-sum definition of section 13.
+
+## 15. Radial (Oh-orbit) reduction of the fcc Laplacian, ring statement, and the Schur-complement reading
+
+Probe `computations/probes/lamb_shift/fcc_radial.py`, preregistered in `PREREGISTRATION-fcc-radial.md` before the runs.
+
+**Ring statement.** Group fcc sites into Oh orbits o. The orbit-summed operator has integer entries A(o,o') = #{e in E : x+e in o'} (E the 12 nearest-neighbour vectors), so L_rad = 12 - A is defined over Z, hence over any commutative ring R. On a finite ball the Coulomb weight g = L_rad^-1 delta_0 exists in R exactly when det L_rad is a unit of R. No field, order or R is used. Caveat: the Oh-invariant sector contains l = 4, 6, ... harmonics, so this is the s-wave reduction only up to those.
+
+**Result (Dirichlet ball, mpmath, dps 20).** Target g(0) = W_fcc/12 = 0.112055 (Watson integral, a literature input, Joyce 1998).
+
+| rho | orbits | g(0) | g(0) + 1/(16 pi rho) | off target |
+|---|---|---|---|---|
+| 6 | 22 | 0.105873 | 0.109188 | 2.6% |
+| 8 | 41 | 0.107325 | 0.109812 | 2.0% |
+| 10 | 73 | 0.108260 | 0.110249 | 1.6% |
+
+Preregistered: within 3% at rho = 8 and 10 (held). Preregistered band 0.85 to 1.15 for 16 pi r g at 3 < r < rho/2: at rho = 10, r = 4 gives 1.219, outside the band (FAIL). At r = 6 (beyond rho/2) it gives 0.85, as expected from the Dirichlet wall. So the 1/(16 pi r) tail is not clean at this box size, and the core value converges slowly (about 1/rho). This is a scope-(a) negative on the tail clause only.
+
+**Schur-complement reading (candidate, nothing wired).** SM-36 rows 30-32 (arity-2 and arity-3 Kron-Schur couplings) are Schur complements of an eliminated block, and row 34 (quantum-pressure gradient, the Euler operator q^n -> n q^n) is a derivation of R[q, q^-1]. The self-energy sequence (emit, recoil into a Coulomb state, reabsorb) is the Schur complement of the Coulomb Hamiltonian over the intermediate block, a finite sum over R with no continuum limit. No Dirac propagator is used (owner: the quantum/relativistic split does not arise in QOU). Whether the log is supplied by the Euler operator is untested; the earlier tower-count log test failed. Free choices remaining: the p.A normalisation and the vertex count. The Lean Kron/Schur files (MathlibExt/Electrical/Kron*.lean) are used by no SM row; rows 30-31 are labels only (SM-36 audit, PR 13817).
