@@ -33,3 +33,7 @@ No new mathematics. Established by earlier work (beans qou-hlx7, qou-h0zz): the 
 3. Leave as is: this audit stays a record.
 
 Default if unanswered: option 3.
+
+## Addendum: input from the flavour-texture thread (PR 14089, bean qou-osvc), reported, not re-run here
+
+S5 acts on H^0(K) of Bring's curve as V4 tensor sign. Restricted to A5 it stays irreducible of dimension 4, so there is no 3-dimensional generation summand and no golden-ratio route. A 3-dimensional summand (the octahedral 3') appears only after choosing a point stabiliser S4, where H^0(K) = sign + 3'. Probe on their branch: `computations/standard_model/flavour_residual_symmetry_bring_probe.py`. With the S3 finding above, any generation basis (S4, bean qou-pj82) needs a named premise choosing that S4. This note was meant for the qou-pj82 bean; the beans push conflicted repeatedly, so it is recorded here.
