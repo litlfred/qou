@@ -84,3 +84,131 @@ on a shortest representative, which is exactly the proposed convention.
 
 N26 is therefore narrowed, not retired. The electron row (N5) needs a decision before this wording
 is adopted.
+
+## Owner principle and the electron migration inventory
+
+Owner, 2026-12-13 (19:14Z), on the representative-dependent rows of the table above: *"should not depend on using shortest weught words... means computing in wrong place"*. So the crossing energy `p q − m q⁻¹` (through `p + m`), letter-level binding data and the letter-by-letter γγ construction are not fixed by the shortest-word convention; each is a quantity computed on a word where it should be computed on the class or the link, and is to be rebuilt from an invariant.
+
+Owner card (19:14Z): the electron is the class of `σ₀²` in `B₂` with lepton labels. Blocks writing `σ₀σ₁σ₀` within 300 characters of *electron*, *lepton* or *positron*: **119**. Groups are a keyword sort (A: naming only, same Hopf closure; B: uses a crossing or letter count of the written word; C: uses the three-strand Hecke algebra or the six-word basis; D: builds the word letter by letter); the sort is approximate and each block is re-read before it is edited.
+
+| Group | Block |
+|---|---|
+| A naming only | `appendix-knot-periodic-table/knot-atom-diagrams-sim.md` |
+| A naming only | `appendix-knot-periodic-table/knot-atom-diagrams.md` |
+| A naming only | `appendix-knot-periodic-table/knot-centric-table-intro.md` |
+| A naming only | `appendix-knot-periodic-table/knot-operator-basis-table-table2-data.md` |
+| A naming only | `appendix-knot-periodic-table/knot-operator-basis-table.md` |
+| A naming only | `appendix-knot-periodic-table/knot-periodic-table-sim.md` |
+| A naming only | `appendix-knot-periodic-table/master-atlas-particles.md` |
+| A naming only | `appendix-mass-binding-algorithms/tm-knot-pairs.md` |
+| A naming only | `appendix-mass-binding-algorithms/tm-notation-table3-data.md` |
+| A naming only | `appendix-standard-model/lepton-word-gauge-ledger.md` |
+| A naming only | `brings-surface/lepton-ladder-confinement-chirality.md` |
+| A naming only | `brings-surface/orbital-fourier-decomposition.md` |
+| A naming only | `brings-surface/orbital-space-normal-bundle.md` |
+| A naming only | `brings-surface/torus-knot-generators-interpretation.md` |
+| A naming only | `information-theory/jet-planck-steps-table1-data.md` |
+| A naming only | `introduction/intro-gg-hadron-highlights.md` |
+| A naming only | `introduction/intro-named-choices.md` |
+| A naming only | `knots-particles-confinement/binding-knots-visual-inventory-table1-data.md` |
+| A naming only | `knots-particles-confinement/fermion-boson-knot-link-table-data.md` |
+| A naming only | `knots-particles-confinement/knot-particle-dictionary.md` |
+| A naming only | `knots-particles-confinement/lepton.md` |
+| A naming only | `knots-particles-confinement/pion-mass-hyperbolic-threshold.md` |
+| A naming only | `knots-particles-confinement/unmapped-torus-knots.md` |
+| A naming only | `mass-endomorphism/categorical-mass-markov-comparison.md` |
+| A naming only | `mass-theory/mass-tower-colour-fidelity.md` |
+| A naming only | `mass-theory/muon-n5-connector-and-frechet.md` |
+| A naming only | `mass-theory/rem-vol41-from-connector.md` |
+| A naming only | `mass-theory/skein-generation-hadron-reading.md` |
+| A naming only | `molecular-construction/domain-weight-vsepr-angles.md` |
+| A naming only | `nuclear-interactions/energy-scale-planck.md` |
+| A naming only | `nuclear-interactions/parity-regime-dispatch.md` |
+| A naming only | `observations/building-block-knots.md` |
+| A naming only | `observations/hydrogen-knot-structure-table1-data.md` |
+| A naming only | `observations/symmetry-preserving-leptons.md` |
+| A naming only | `observations/terminal-resolution-cz.md` |
+| A naming only | `observations/time-reversal-energy-barrier.md` |
+| A naming only | `organic-chemistry/covalent-bond-types.md` |
+| A naming only | `predicted-spectra/antiparticle-mirror-volume.md` |
+| A naming only | `predicted-spectra/borromean-quark-table-data.md` |
+| A naming only | `predicted-spectra/electron-braid-closure-figure.md` |
+| A naming only | `predicted-spectra/electron-shells-hopf.md` |
+| A naming only | `predicted-spectra/fundamental-particles-intro.md` |
+| A naming only | `predicted-spectra/helium-hopf-diagram.md` |
+| A naming only | `predicted-spectra/hydrogen-orbitals.md` |
+| A naming only | `predicted-spectra/hydrogen-shell-writhe.md` |
+| A naming only | `predicted-spectra/knot-formula-table-table2-data.md` |
+| A naming only | `predicted-spectra/lepton-continuant-recurrence-proof.md` |
+| A naming only | `predicted-spectra/shell-structure-eigenvalues.md` |
+| A naming only | `predicted-spectra/skein-finiteness-bound-interpretation.md` |
+| A naming only | `predicted-spectra/topology-geometry-boundary-table-data.md` |
+| A naming only | `predicted-spectra/torus-knot-prime-powers.md` |
+| A naming only | `predicted-spectra/two-component-seifert-orbital-and-spin-stats-proof.md` |
+| A naming only | `predicted-spectra/two-component-seifert-orbital-and-spin-stats.md` |
+| B letter-level count | `appendix-knot-periodic-table/gluon-model-comparison.md` |
+| B letter-level count | `appendix-knot-periodic-table/intro-hecke-operations.md` |
+| B letter-level count | `appendix-knot-periodic-table/knot-centric-table.md` |
+| B letter-level count | `appendix-knot-periodic-table/knot-periodic-table.md` |
+| B letter-level count | `appendix-mass-binding-algorithms/tm-interactions.md` |
+| B letter-level count | `appendix-standard-model/sm-params-lepton-masses.md` |
+| B letter-level count | `braids-and-knots/knot-notation-convention.md` |
+| B letter-level count | `brings-surface/lepton-ladder-annulus-index.md` |
+| B letter-level count | `brings-surface/trivial-knot-photon-interpretation-table4-data.md` |
+| B letter-level count | `information-theory/jet-planck-particle-spectrum.md` |
+| B letter-level count | `introduction/chapter-overview.md` |
+| B letter-level count | `introduction/intro-particles-as-knots.md` |
+| B letter-level count | `knots-particles-confinement/binding-knots-visual-inventory.md` |
+| B letter-level count | `knots-particles-confinement/categorical-neutron-properties.md` |
+| B letter-level count | `knots-particles-confinement/categorical-proton-properties.md` |
+| B letter-level count | `knots-particles-confinement/fermion-boson-weight.md` |
+| B letter-level count | `knots-particles-confinement/lepton-meson-torus-knot-dictionary.md` |
+| B letter-level count | `knots-particles-confinement/nucleon-hecke-element-normal-form.md` |
+| B letter-level count | `knots-particles-confinement/quark-antiquark-production-reduction.md` |
+| B letter-level count | `mass-theory/knot-operator-transition-closures.md` |
+| B letter-level count | `mass-theory/qbeta-odd-carrier-hopf-cubic.md` |
+| B letter-level count | `mass-theory/topological-field-ansatz-table-data.md` |
+| B letter-level count | `molecular-construction/symmetric-block-domain-weight.md` |
+| B letter-level count | `nuclear-interactions/box-braid-irreducibility-interpretation.md` |
+| B letter-level count | `nuclear-interactions/helium4-derived-nf.md` |
+| B letter-level count | `nuclear-interactions/hydrogen-derived-nf.md` |
+| B letter-level count | `nuclear-interactions/intro-pair-production-anyon.md` |
+| B letter-level count | `nuclear-interactions/li6-derived-nf.md` |
+| B letter-level count | `nuclear-interactions/nucleon-nf-observability.md` |
+| B letter-level count | `nuclear-interactions/p-from-braid-mirror.md` |
+| B letter-level count | `observations/electron-immortality.md` |
+| B letter-level count | `observations/pair-creation-energy.md` |
+| B letter-level count | `predicted-spectra/antineutrino-knot.md` |
+| B letter-level count | `predicted-spectra/antiparticle-crossing-reversal-proof.md` |
+| B letter-level count | `predicted-spectra/antiparticle-crossing-reversal.md` |
+| B letter-level count | `predicted-spectra/beta-decay-skein-properties.md` |
+| B letter-level count | `predicted-spectra/beta-decay-skein.md` |
+| B letter-level count | `predicted-spectra/breit-wheeler-pair-production.md` |
+| B letter-level count | `predicted-spectra/chirality-trefoil-electron-positron.md` |
+| B letter-level count | `predicted-spectra/electron-knot-example.md` |
+| B letter-level count | `predicted-spectra/hadron-half-life-proof.md` |
+| B letter-level count | `predicted-spectra/hydrogen-orbital-tables.md` |
+| B letter-level count | `predicted-spectra/knot-operator-selection-multichannel.md` |
+| B letter-level count | `predicted-spectra/lepton-number-categorical-properties.md` |
+| B letter-level count | `predicted-spectra/noble-gas-characterization-interpretation.md` |
+| B letter-level count | `predicted-spectra/parity-violation-skein-interpretation.md` |
+| B letter-level count | `predicted-spectra/spectral-decomposition-qvalue-table3-data.md` |
+| B letter-level count | `predicted-spectra/spectral-decomposition-qvalue.md` |
+| C three-strand algebra | `appendix-knot-periodic-table/recursive-atom-knot-atlas-registry.md` |
+| C three-strand algebra | `braids-and-knots/fundamental-knots-operator-basis.md` |
+| C three-strand algebra | `brings-surface/photon-lie-closure.md` |
+| C three-strand algebra | `knots-particles-confinement/confined-particle-examples.md` |
+| C three-strand algebra | `knots-particles-confinement/confined-particle.md` |
+| C three-strand algebra | `knots-particles-confinement/electron-higgs-conjugation.md` |
+| C three-strand algebra | `knots-particles-confinement/gamma-gamma-endpoint-selection.md` |
+| C three-strand algebra | `knots-particles-confinement/gluon-stabiliser-ledger.md` |
+| C three-strand algebra | `knots-particles-confinement/knot-particle-dictionary-table1-data.md` |
+| C three-strand algebra | `knots-particles-confinement/lepton-ladder-relation.md` |
+| C three-strand algebra | `mass-theory/breit-wheeler-vertex.md` |
+| C three-strand algebra | `mass-theory/transfer-matrix-operator-properties.md` |
+| C three-strand algebra | `molecular-construction/covalent-bond-shared-trefoil.md` |
+| C three-strand algebra | `molecular-construction/electron-shell-braid-capacity.md` |
+| C three-strand algebra | `nuclear-interactions/confinement-operator-selection-interpretation.md` |
+| C three-strand algebra | `predicted-spectra/electron-knot.md` |
+| D γγ construction | `molecular-construction/ilp-covalent-bond.md` |
+| D γγ construction | `nuclear-interactions/two-photon-pair-production.md` |
