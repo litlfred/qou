@@ -94,3 +94,27 @@ Furstenau 1991; Langacker and Luo 1991). So a single-stage period cannot serve b
 couplings with SM matter alone. A second threshold (the two-stage class of S2) or extra
 coloured matter is needed, and the S1 candidates should be read as candidates for the
 electroweak period only. Nothing is selected or wired.
+
+## Follow-up 3 (2026-12-13): the Sweedler premise F5, attacked in Lean
+
+The re-sweep listed F5 as the premise that settles the Sweedler candidate S: "the period has a
+finite classical limit as q → 1". That premise is replaced here by a weaker, named one, and the
+rest is proved.
+
+File: `QOU/StandardModel/WeinbergPeriodFiniteLimit.lean` (lean-direct exit 0, axioms
+`propext, Classical.choice, Quot.sound`, no `sorryAx`).
+
+| theorem | what it proves |
+|---|---|
+| `sin2_neg_of_period_large` | over any ordered field, `24·A·s = 9·A − 109·t` with `A > 0` and `9·A < 109·t` gives `s < 0` |
+| `sweedler_unbounded` | `t_S(Q) = 2·log(1/(Q−1))/π` exceeds every bound on every interval `(1, Q₀)` |
+| `sweedler_excluded_on_family` | if the one-loop form holds on all of `(1, Q₀)` with `0 < α⁻¹ ≤ B`, the Sweedler period gives `sin²θ_W < 0` somewhere on the family |
+
+**Named premise that remains (U-fam):** the one-loop cleared form holds uniformly on the q-family
+near q = 1, with α⁻¹ bounded there. This is weaker than "finite classical limit": it asks only that
+the formula is a family statement, not a single-point identity at q₀. If the formula is read as a
+statement at q₀ only, nothing here excludes S.
+
+**Scope.** This excludes S under U-fam (scope (b) relative to U-fam: the invariant is sin² ≥ 0).
+It does not choose among the finite-limit candidates c ∈ {0, 1, 5/2}; that selection stays open.
+No measured value enters the Lean.
