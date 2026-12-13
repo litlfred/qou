@@ -32,3 +32,15 @@ Scope (a). The spin–isospin channel split alone does not derive the deuteron's
 ## Open (for a later card, not raised here)
 * R2 generalises to "share = probability the pair sits in the spatially even sector". For A ≥ 5 that needs the per-nucleus spatial symmetry (Wigner supermultiplet), i.e. the G5 isospin-state reading, which stays an owner decision.
 * R1 is a correct, small fix to the deuteron weight that changes no other light nucleus. Wiring it would need a compiled Lean class and an owner call; it moves ²H by 3.6 points only.
+
+## Addendum (owner, 2026-12-13 15:24Z, "can we derived?"): share 1 on A ≤ 4 is already a proved occupancy
+
+No new compute; this reads existing Lean and the evaluator.
+
+* `QOU.Nuclear.ThreeStrandPortCapDerivation.occupancy_eq_cap3Strand` (sorry-free) proves that a nucleon of degree d places its strand pairs with per-bond occupancy `min(1, 3/d)`, from three premises: P1 one strand pair per bond (`bond_uses_one_pair`, from the 6-port density web plus the reading that ⁴He = K₄ uses all ports), P2 saturation (energy minimisation, owner ruling 2026-11-22), P3 bond symmetry (derived from P2).
+* Every nucleon of ²H, ³H, ³He and ⁴He has degree ≤ 3, so every edge there has occupancy **1**. The evaluator's capped rule (`evaluate()["b_strong_MeV"]`) does exactly this: ²H 2.2783 MeV, ³H 9.1324, ⁴He 27.2186 (all edge caps 1.0, checked).
+* The scored model instead uses R-b (`strong_contact_budget_mev`, `conj:bond-share-is-contact-count`, no instance): a uniform 1/2 on every edge. On A ≤ 4 that **contradicts** P1, whose own derivation assumes the K₄ bonds are fully occupied.
+
+So the deuteron's share 1 is derived, conditional on the same K₄-saturation reading that gives the port cap; it is not a new choice. Combined with the R1 channel weight (also conditional, on the "unpolarised mean" reading of #13407, owner question 2 there still open): ²H **+9.65 %**, ³H +7.67 %, ³He +8.35 %, ⁴He −6.28 %. With the unpolarised weight kept: ²H +2.41 %, the rest unchanged.
+
+**What is not derived is the bulk.** The same theorem gives 3/12 = 1/4 at degree 12 (`bulk_share_eq_quarter`), and the scored 1/2 there needs `BulkBondPortHalving` (no instance). A rule "cap3Strand for small degree, 1/2 in bulk" has an underived jump, the same finding as the one-cell-edge share rule (PR 12425). Re-scoring A ≤ 4 on cap3Strand is an owner call because it changes scored rows.
