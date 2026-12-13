@@ -2,7 +2,7 @@
   "computation": "koide-central-entropy-quark-probe",
   "description": "Koide quotient Q for quark triples (comparison) vs the 2/3 that maximum central entropy would force",
   "scriptFile": "computations/probes/sm_closure/koide_central_entropy_quark_probe.py",
-  "scriptHash": "8d2698ad2a00",
+  "scriptHash": "ef51d721ba79",
   "comparison_boundary_inputs": {
     "quark_sets": {
       "pdg2024_mixed": {

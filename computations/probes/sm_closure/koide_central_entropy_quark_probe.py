@@ -11,7 +11,7 @@ from mpmath import mp, mpf, sqrt
 mp.dps = 50
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "tools", "qou-substrate", "python"))
-from qou_substrate.witness import q0_stamped  # noqa: E402
+from qou_substrate.witness import atomic_write_json, q0_stamped  # noqa: E402
 from qou_substrate.precision import fmt  # noqa: E402
 
 # comparison_boundary_inputs: masses in MeV, strings, with sources
@@ -53,6 +53,5 @@ out = {
              "sets_with_both_within_2pct_of_two_thirds": within2},
 }
 path = os.path.join(HERE, "koide-central-entropy-quark.witness.json")
-with open(path, "w") as f:
-    json.dump(q0_stamped(out, "proton"), f, indent=2, default=str)
+atomic_write_json(path, q0_stamped(out, "proton"), indent=2)
 print(json.dumps(out["data"], indent=2))
