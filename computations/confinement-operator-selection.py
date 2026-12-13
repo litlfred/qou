@@ -702,7 +702,8 @@ else:
     if _lost:
         print(f"\n\nWitness DOWNGRADE forced: dropping {', '.join(_lost)}")
     with open(out_path, 'w') as f:
-        json.dump(witness, f, indent=2)
+        from qou_substrate.precision import f64_repr_strings  # float64 by construction
+        json.dump(f64_repr_strings(witness), f, indent=2)
         f.write("\n")
     print(f"\n\nWitness written to: {out_path.name}")
     print("Done.")
