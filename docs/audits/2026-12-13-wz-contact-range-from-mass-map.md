@@ -13,7 +13,7 @@ contact range without one new input.
   range it needs k ≈ m_W/m_π ≈ **576** strands. That is the catalogue's negative, unchanged.
 * **The electroweak mass map** 2P_m(h) (W at slot m = 2, Z at 3, H at 4) is *exponential* in the slot
   index. The identity `[2]_q · 2P_m(q − q⁻¹) = q^{2m+1} + q^{−(2m+1)}` was checked exactly for m = 0..40.
-  So an exponential law would need a slot gap of about **34** from m = 0 (≈ ln R / 2 ln q₀ ≈ 30.5),
+  So an exponential law would need a slot gap of about **34** from m = 0 (the Lean bound `slot_ratio_le` already forces at least 28),
   far fewer than 576 but still not the block's m = 2. The block's own span is small: 2P_4/2P_0 =
   **1.466** at q₀, so its slots fix W:Z:H ratios, not the W scale.
 
@@ -22,17 +22,18 @@ Picking the pion slot so the gap matches m_W/m_π would be selection against the
 done. The contact range stays a **Gap**. What changed is that the "576" figure is now known to be
 specific to the linear law. An exponential law turns the hierarchy into a count of about 30 slot steps.
 
-## Numbers (proton-pinned q₀ = 1.10997858275…, 60 dps)
+## Numbers (proton-pinned q₀ = 1.10997858275…, exact rational arithmetic)
 
 | quantity | value |
 |---|---|
 | 2P₀…2P₅ at q₀ | 1, 1.04371, 1.13303, 1.27187, 1.46630, 1.72482 |
 | span 2P₄/2P₀ | 1.4663036475 |
+| Laurent identity at q₀, m = 0..79 (exact Fractions) | holds |
 | 2P₃/2P₂ (Z/W step, undressed) | 1.1225414907 |
 | *comparison only:* R = m_W/m_π (PDG 2024) | 575.83 |
 | linear law: strands needed | 575.8 |
 | exponential law: smallest slot gap from m = 0 with 2P ratio ≥ R | 34 |
-| ln R / (2 ln q₀) | 30.46 |
+| smallest s with 2 q₀^{2s} ≥ R (the Lean bound) | 28 |
 
 The measured R appears only in the comparison rows and in no claim's premise.
 Data: [`wz_contact_range_results.json`](../../computations/probes/wz_contact_range/wz_contact_range_results.json),

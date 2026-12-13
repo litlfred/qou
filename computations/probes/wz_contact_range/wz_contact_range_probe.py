@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
 """Can the electroweak mass map 2P_m supply the W/Z contact range? (bean qou-7kxf)
 
-Exact sympy check of the Laurent identity, then 60-dps mpmath at the proton-pinned q0.
-Measured values (PDG 2024 m_W, m_pi+-) enter ONLY the comparison column.
+Exact throughout: sympy for the symbolic Laurent identity, fractions.Fraction for every value at
+the proton-pinned q0 (taken as the exact rational of its published 50-digit string). No floating
+point, no precision setting. Measured values (PDG 2024 m_W, m_pi+-) enter ONLY the comparison column.
 Preregistration: PREREGISTRATION.md.
 """
 import json
 import os
+from fractions import Fraction
+from math import comb
 
-import mpmath as mp
 import sympy as sp
 from qou_substrate.constants import Q_50_DIGIT_STR
 
-mp.mp.dps = 60
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -21,7 +22,16 @@ def twoP_sym(m, h):
 
 
 def twoP(m, h):
-    return mp.fsum(mp.binomial(m + j, 2 * j) * h ** (2 * j) for j in range(m + 1))
+    return sum(comb(m + j, 2 * j) * h ** (2 * j) for j in range(m + 1))
+
+
+def dec(x, digits=20):
+    """Exact Fraction -> decimal string by integer arithmetic (display only)."""
+    sign = "-" if x < 0 else ""
+    x = abs(x)
+    ip = x.numerator // x.denominator
+    frac = (x - ip) * 10 ** digits
+    return f"{sign}{ip}.{frac.numerator // frac.denominator:0{digits}d}"
 
 
 def main():
@@ -30,29 +40,32 @@ def main():
         sp.expand((q + 1 / q) * twoP_sym(m, q - 1 / q) - (q ** (2 * m + 1) + q ** (-(2 * m + 1)))) == 0
         for m in range(41))
 
-    q0 = mp.mpf(Q_50_DIGIT_STR)
+    q0 = Fraction(Q_50_DIGIT_STR)
     h0 = q0 - 1 / q0
     vals = {m: twoP(m, h0) for m in range(0, 80)}
-    span = vals[4] / vals[0]
-    zw = vals[3] / vals[2]
+    laurent_exact_at_q0 = all((q0 + 1 / q0) * vals[m] == q0 ** (2 * m + 1) + q0 ** (-(2 * m + 1))
+                              for m in range(0, 80))
 
     # comparison only (PDG 2024): m_W = 80.3692 GeV, m_pi+- = 139.57039 MeV
-    R = mp.mpf("80369.2") / mp.mpf("139.57039")
+    R = Fraction("80369.2") / Fraction("139.57039")
     dm = next(s for s in range(1, 80) if vals[s] / vals[0] >= R)
-    approx = mp.log(R) / (2 * mp.log(q0))
+    # Lean bound slot_ratio_le: ratio over s slots <= 2 q^{2s}; smallest s it allows.
+    s_bound = next(s for s in range(1, 80) if 2 * q0 ** (2 * s) >= R)
 
     res = {
         "bean": "qou-7kxf",
         "q0_proton_pin": Q_50_DIGIT_STR,
+        "arithmetic": "exact (sympy symbolic; Fraction at q0)",
         "claim1_laurent_identity_m0_to_40": ident_ok,
-        "twoP_m_at_q0": {m: mp.nstr(vals[m], 20) for m in range(0, 6)},
-        "claim2_span_2P4_over_2P0": mp.nstr(span, 20),
-        "ratio_2P3_over_2P2": mp.nstr(zw, 20),
+        "laurent_identity_exact_at_q0_m0_to_79": laurent_exact_at_q0,
+        "twoP_m_at_q0": {m: dec(vals[m]) for m in range(0, 6)},
+        "claim2_span_2P4_over_2P0": dec(vals[4] / vals[0]),
+        "ratio_2P3_over_2P2": dec(vals[3] / vals[2]),
         "comparison_only": {
-            "R_mW_over_mpi_PDG2024": mp.nstr(R, 12),
-            "linear_strand_law_k": mp.nstr(R, 6),
+            "R_mW_over_mpi_PDG2024": dec(R, 9),
+            "linear_strand_law_k": dec(R, 3),
             "exponential_slot_law_min_gap_from_m0": dm,
-            "ln_R_over_2ln_q0": mp.nstr(approx, 12),
+            "smallest_s_allowed_by_lean_bound_2q^2s_ge_R": s_bound,
             "electroweak_W_slot": 2,
         },
     }
