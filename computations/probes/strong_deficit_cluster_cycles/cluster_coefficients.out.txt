@@ -1,0 +1,32 @@
+P0 K3 a=0 b=7 over 3.000000000000000
+P0 K3 a=0 b=7 under 3.000000000000000
+P0 K3 a=0 b=8 over 3.000000000000000
+P0 K3 a=0 b=8 under 3.000000000000000
+P0 K3 a=1 b=7 over 3.000000000000000
+P0 K3 a=1 b=7 under 3.000000000000000
+P0 K3 a=1 b=8 over 3.000000000000000
+P0 K3 a=1 b=8 under 3.000000000000000
+P0 K4 over 6.000000000000000
+P0 K4 under 6.000000000000000
+c3 ppp over {'uniform': 0.026075, 'primary': 0.026075}
+c3 ppn over {'uniform': 0.017808, 'primary': 0.018888}
+c3 pnn over {'uniform': 0.010358, 'primary': 0.01056}
+c3 nnn over {'uniform': 0.004962, 'primary': 0.004962}
+L4-6 pppp over {'uniform': 0.017693, 'primary': 0.017693}
+L4-6 pppn over {'uniform': -0.038326, 'primary': -0.036435}
+L4-6 ppnn over {'uniform': -0.099469, 'primary': -0.096953}
+L4-6 pnnn over {'uniform': -0.163356, 'primary': -0.161416}
+L4-6 nnnn over {'uniform': -0.226903, 'primary': -0.226903}
+c3 ppp under {'uniform': 0.035618, 'primary': 0.035618}
+c3 ppn under {'uniform': 0.031299, 'primary': 0.032433}
+c3 pnn under {'uniform': 0.02658, 'primary': 0.02727}
+c3 nnn under {'uniform': 0.022005, 'primary': 0.022005}
+L4-6 pppp under {'uniform': 0.062712, 'primary': 0.062712}
+L4-6 pppn under {'uniform': 0.023715, 'primary': 0.021715}
+L4-6 ppnn under {'uniform': -0.019789, 'primary': -0.022359}
+L4-6 pnnn under {'uniform': -0.066208, 'primary': -0.068314}
+L4-6 nnnn under {'uniform': -0.113502, 'primary': -0.113502}
+SUMMARY over uniform c3bar=+0.014442 c4bar=-0.158565
+SUMMARY over primary c3bar=+0.014923 c4bar=-0.158586
+SUMMARY under uniform c3bar=+0.028907 c4bar=-0.136849
+SUMMARY under primary c3bar=+0.029592 c4bar=-0.141575
