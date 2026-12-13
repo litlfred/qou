@@ -91,4 +91,121 @@ so items are cited from standard references, flagged where an id was not checked
 
 ## 2. Results
 
-*(to be filled after the tests run)*
+All three preregistered predictions held. **H0 fails: at generic q the three bits
+are independent.** Probe: `computations/probes/one_bit_torsors_e3/one_bit_torsors_probe.py`
+(exact; output `one_bit_torsors_probe.out.json`, runs in under a second).
+
+| | (a) chiral root | (b) colour 3 / 3̄ | (c2) Bring rulings |
+|---|---|---|---|
+| set | roots of t² + d t + 1 | roots of x² + 1 | two rulings of the quadric I + J |
+| Kummer class over ℚ(d) | [d² − 4] | [−1] | [5] |
+| moved by mirror M (c ↦ c⁻¹) | yes | no | no (complex conjugation fixes them) |
+| moved by duality D (W ↦ W*) | no | yes | — |
+| moved by odd permutations of S₅ | — | — | yes (A₅ fixes each) |
+
+### T1 — Kummer classes (held; Lean)
+
+No non-empty product of d² − 4, −1, 5 is a square in ℚ(d), so the Galois group
+of ℚ(d)(√(d² − 4), i, √5) over ℚ(d) is (ℤ/2)³ and no two of the three torsors are
+isomorphic. Lean: `MathlibExt/QuadraticClassIndependence.lean`,
+`quadraticClasses_independent` (sorry-free; axioms propext, Classical.choice,
+Quot.sound). The core lemma `sq_ne_C_mul_quadratic_mul_sq` works over any field:
+the root multiplicity at a simple root of the discriminant is even on one side and
+odd on the other.
+
+**Where they would merge (reported, never used in a proof).** Two classes coincide
+only after specialising d. Among integers: d = 0 (q = i, a primitive 4th root of
+unity) merges (a) with (b), since d² − 4 = −4; d = ±3 (q + q⁻¹ = ∓3, q = φ² or
+its negatives, φ the golden ratio) merges (a) with (c2), since d² − 4 = 5. Both
+are far from generic q, and the second ties the root bit to √5, the field of A₅'s
+characters. Neither is a value the model uses.
+
+### T2 — braided-monoidal form (held)
+
+On the U_q(sl₃) fundamental R-matrix (9 × 9, generic q, exact): the braiding on
+W ⊗ W and the braiding on W* ⊗ W* satisfy the same Hecke quadratic
+(Ř − q)(Ř + q⁻¹) = 0, and the dual braiding satisfies the braid relation; the
+mirror braiding Ř⁻¹ satisfies (Ř − q⁻¹)(Ř + q) = 0. So:
+
+- **M moves (a) and fixes (b):** it inverts the braiding spectrum and leaves the
+  object W (weights εᵢ) alone. (Lean, already in the corpus:
+  `BringChiralityBits.hecke_mirror`.)
+- **D fixes (a) and moves (b):** W* has weights −εᵢ, inequivalent to W at generic
+  q, and its braiding spectrum is unchanged (also true in any ribbon category:
+  θ_{X*} = θ_X*, c_{X*,Y*} = (c_{Y,X})*).
+
+Since some group element fixes one bit pointwise and moves the other, neither bit
+is an equivariant image of the other (`no_equivariant_surjective_of_fixes`,
+`QOU/BringsSurface/OneBitTorsorsE3.lean`). This holds at every q with q² ≠ 1 and
+W ≇ W*, including d = 0, where the Kummer classes over ℚ do merge. So the
+braided-monoidal separation is stronger than the field-theoretic one: **M and D
+are different operations on any ribbon category, and the corpus already has a
+name for each (mirror = crossing sign, duality = antiparticle / 3̄).**
+
+### T3 — reading (c1): a single class in H¹(Bring; ℤ/2) (held)
+
+Orbit sizes on the 255 non-zero classes of H₁(X; F₂) (Poincaré duality makes these
+the orbits on H¹(X; ℤ/2)):
+
+| group | orbit sizes |
+|---|---|
+| A₅ | 5, 5, 5, 10, 10, 10, 20, 20, 20, 30, 30, 30, 60 |
+| S₅ | the same as A₅ |
+| S₅ × ⟨reflection⟩ | 5, 10, 10, 20, 20, 30, 40, 60, 60 |
+
+- No orbit has size 1 under A₅: **H¹(X; ℤ/2)^{A₅} = 0 is now confirmed by
+  exact computation**, not only by the hand argument of the vacuum-loop audit §8.
+- No orbit has size 2 under any of the three groups. So **a single A₅-breaking
+  class is never a two-element orbit of a symmetry**, and reading (c1) is not a
+  ℤ/2-torsor at all. Choosing such a class is a choice among at least five.
+- The S₅- and A₅-orbits coincide, so odd permutations never exchange two orbits.
+  The S₅/A₅ sign acts on H¹ only inside orbits; the A₅-breaking ℤ/2 lives in the
+  rulings (c2), not in H¹.
+- **New bit found (c3), not preregistered.** The anticonformal reflection (complex
+  conjugation; it is the unique anticonformal automorphism commuting with S₅)
+  exchanges two of the three size-5 orbits and fixes the third. The pair
+  {O₊, O₋} is a genuine ℤ/2-torsor, moved by orientation reversal. Each class in
+  O± is fixed by a point stabiliser S₄. Its class under Gal(ℂ/ℝ) is the
+  non-trivial one, [−1] ∈ ℝ×/ℝ×², the same as the colour bit's class over ℝ. That
+  coincidence is forced (ℝ has only one non-trivial class) and does not give a
+  canonical identification: when two ℤ/2-torsors have equal class, the
+  isomorphisms between them form a trivial torsor with two rational points, so a
+  further rule is still needed to pick one.
+
+### A link that does exist: lifts of the mirror are the √−1 torsor
+
+`mirror_lift_iff` (Lean, generic `CommRing`): on the image of B₃ in SL(2), the
+elements of SL(2, R) conjugating S ↦ S⁻¹ and T ↦ T⁻¹ are exactly λ·J with
+λ² = −1. So the set of lifts of the mirror to SL(2) *is* the set of square roots of
+−1, the colour bit's torsor (class [−1]), equivariantly for the ±1 action. This
+sharpens `BringChiralityBits.mirror_is_J` and its mod-5 remark (the mirror becomes
+inner exactly when √−1 is chosen). It does **not** merge (a) and (b): the mirror's
+action on the Hecke root has class [d² − 4], its lifts have class [−1]. The mirror
+carries two different torsors.
+
+## 3. What this changes, and what it does not
+
+- **Named choices.** The three bits stay three choices at generic q. No named
+  choice merges. The synthesis's E3 hope ("two or three named choices merge into
+  one") is a scope-(b) negative for (a) versus (b) versus (c2), with a proved
+  invariant (distinct Kummer classes, and distinct stabilisers under ⟨M, D⟩), and a
+  scope-(a) negative for (c1), which is not a ℤ/2-torsor under Bring's symmetries.
+- **Bring map.** The Bring map is not defined up to a single bit by this route.
+  The only orientation-type bit on Bring's H¹ is the orbit pair (c3). Whether the
+  braid mirror induces the Bring reflection through the Hurwitz dart walk, which
+  would tie (c3) to the mirror, is **not** established here.
+- **Braided-monoidal axis.** The clean statement is T2: in any ribbon category the
+  mirror (C ↦ C^rev) and duality (X ↦ X*) are different ℤ/2 operations; one moves
+  the braiding spectrum, the other moves the object. Galois action at generic q
+  realises the mirror as q ↦ q⁻¹ (Gal(k(q)/k(d))), and the colour sign as i ↦ −i.
+- **No measured value** enters any statement. The merge values d = 0, ±3 are
+  reported as specialisations only.
+
+## 4. Open follow-ups (beans)
+
+- Does the braid mirror act on the Hurwitz dart walk as the Bring reflection? If
+  so, (c3) is the mirror's image on Bring and the orbit pair carries the root bit
+  (or the √−1 lift torsor) geometrically.
+- Inv(C) for the generic Hecke / TL category: its group of invertible objects, so
+  that the Beliakova–Blanchet–Contreras H¹(M; Inv(C)) labelling can be stated at
+  generic q (synthesis §8b, row E).
