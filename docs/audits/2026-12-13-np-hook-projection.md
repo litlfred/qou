@@ -75,3 +75,11 @@ Readings: **I1** connected insertion `3·tr(V³X)/(tr V³·tr X)`; **I2** bare i
 * RM5 spectral dressing `σ ↦ σ + d`: the first-order coefficient is `−18d³(d² + 2)/((d² − 1)(d⁶ + 6d⁴ + 3d² − 1))`, nonzero for every `d ≠ 0`, so any constant spectral shift breaks the first order that is already right. Only `d = 0` (the wired cell) survives. `d` is not fixed by the corpus for this cell; tuning it would be a fit.
 
 **Standing after both parts.** Every central projection, every particle-word insertion and every R-matrix gauge or normalisation leaves the cell's second order at exactly `3/2 ℓ²`. The missing `≈ 1.23 ℓ²` is not a vertex operator or R-matrix effect in either reading. What remains is a non-unit tower level weight (bean `qou-y3bm`) or a piece outside the trace-on-weight-space form of the cell.
+
+## Part 3: W⁺W⁻ pairs (owner 15:39Z *"try"*)
+
+Preregistration `PREREGISTRATION-ww-pair.md` (commit `5b0f1c392`); probe `probe_ww_pair.py`, output `result_ww_pair.json`.
+`σ_i^k σ_j^{−k}` on the two strand pairs, both orders, for W (`k = 4`), with π (`k = 2`) and Z (`k = 6`) as controls: 24 readings, **0 hits**.
+* Connected I1: `ℓ, ℓ², ℓ³` coefficients all zero (classical permutation is the identity, part-2 argument); cells −3.8 % to +1.0 % from fourth order on.
+* Bare I2: first order zero (writhe 0), `ℓ²` coefficient `k²` exactly (4, 16, 36): far above the 1.23 needed; cells +2.4 % to +46 %.
+So a W pair cannot supply the remainder either: it is second order with the right sign, but 13× too large, and no derived reading scales it down.
