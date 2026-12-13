@@ -9,6 +9,12 @@ import framed_trace_low_nuclides as F
 from mass_at_3A_proper import atom_braid_word_3A
 import mass_binding_dashboard as D
 h = F.h
+import chi_general_word as _cgw
+_orig = _cgw.chi_all_lambda_any
+def _fast(word, n, **kw):
+    kw['fast'] = (n >= 12)
+    return _orig(word, n, **kw)
+F.cgw.chi_all_lambda_any = _fast
 
 def complete_word(Z, N_):
     chain = atom_braid_word_3A(Z, N_, include_inter=True)
