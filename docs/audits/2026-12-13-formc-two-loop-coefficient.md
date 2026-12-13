@@ -288,3 +288,45 @@ indices of a massless plane with `E = w|k|`, conditional on the class `DiracZero
 So the route is not open in the sense "no candidate". It has one candidate, and that candidate is
 forced by Result 1: whatever produces `Δ_B₃` must sum infinitely many modes, and the massless
 Bose line does. What stays open is the two premises above. No measured value enters.
+
+## Addendum 5 — the slot as a KMS trace, and its modular eigenvalue (2026-12-13)
+
+Owner, 2026-12-13 (card "How should we attack δ = ω_KMS(log Z(0) − log Z(2 log q))?", option A; then
+"try all options. write the slot as a KMS trace in Lean, and then check whether it is a modular
+eigenvalue").
+
+**Lean (sorry-free, axioms propext / Classical.choice / Quot.sound only):**
+
+- `QOU/Core/ModularSlotWeight.lean` (generic commutative ring, `q * qi = 1`; weights `a` on `e₁`, `b` on `e₂`):
+  - `markov_forces_modular_eigen`: if the partial trace `Tr₂[(1⊗D)Ř]` is scalar, then `b = qi² a`.
+  - `winding_pow`: `n` windings carry `(qi²)ⁿ`.
+  - `quantumK_modular` (option B): `K = diag(q, qi)` has the same ratio. A and B agree.
+- `QOU/Transcendental/Realisation/ModularSlotRealisation.lean`:
+  - Over a generic ring, on `Module.End R (R × R)` (no `Matrix`, per the matrix-use ratchet), with the
+    winding `W: e₁ ↦ e₂` and `ω(x) = tr(D x)`:
+    `markov_modular_eigen_end` (`D W = qi² (W D)`: `W` is a modular eigenvector with eigenvalue `q⁻²`),
+    `markov_kms_winding` (`ω(W W*) = qi² ω(W* W)`, the KMS condition), `quantumK_modular_end`
+    (`K F = q⁻² F K`).
+  - Over ℝ, under `DiracZeroModeLine`: `kms_shift_eq_modular` (`exp(−N(E + 2 log q)) = λᴺ exp(−N E)`,
+    `λ = q⁻²`); `slot_kms_trace` (`δ = (2π)⁻¹ Σₙ n⁻¹ (1 − λⁿ) · w² ∫ exp(−n E)`, the Gibbs weight of each
+    winding sector times `1 − λⁿ`); `slot_modular_spectral` (`δ = Σₙ (1 − λⁿ)/n³ = Li₃(1) − Li₃(λ)`, with
+    `λ` the modular eigenvalue of `K` on `F`).
+
+**Answer.** The per-winding weight `q⁻²` is a modular eigenvalue; the `n`-winding weight is its `n`-th
+power. `δ` itself is not an eigenvalue: it is a spectral sum over the winding eigenvalues, `Li₃` at the
+diagonal eigenvalue 1 minus `Li₃` at `λ`.
+
+**What this closes and what it does not.** Premise question 2 of the slot ("why `q⁻²` per winding") is
+now answered algebraically: it is forced by the Markov condition (`markov_weight_ratio`) and equals the
+`U_q` relation `K F K⁻¹ = q⁻² F`. Question 4 ("why `w² d²k`") is already answered by
+`deltaB3_eq_diracLine`: `w²` is the Jacobian of `k ↦ w k`, and `δ` does not depend on `w`. Still open:
+question 1 (which object is the slot, i.e. why a thermal Bose sum at all) and question 3 (why `1/n` and
+`(2π)⁻¹`). The `1/n` is the Bose `log Z = Σ e^{−nE}/n` once a Bose line is granted.
+
+**Option C (two-loop reduction to one plane), tried as a backup.** Not formalised. The reduction would
+have to show that the two-loop integrand of Form C localises on one zero-mode plane of the Dirac
+operator. No held source states this for the q-deformed case, and no Lean statement short of the
+premise class itself was found. It stays inside `DiracZeroModeLine`.
+
+**Status.** `DiracZeroModeLine` and `c₂` stay **Conditional**. The premise is now down to the Bose
+statistics of one zero-mode line; its weight is derived.

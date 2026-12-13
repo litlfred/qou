@@ -1128,6 +1128,7 @@ import QOU.Core.OddModulus
 import QOU.Core.OddPowerStep
 import QOU.Core.OhtsukiKappaDependence
 import QOU.Core.OneHandedVertexRate
+import QOU.Core.ModularSlotWeight
 import QOU.Core.OntologicalTranscriptionAndCountingTower
 import QOU.Core.OpenProblemChecks
 import QOU.Core.OpenProblemQSeries
@@ -3619,6 +3620,7 @@ import QOU.Transcendental.Realisation.CutArithmeticSignedRealisation
 import QOU.Transcendental.Realisation.CutOrderRealisation
 import QOU.Transcendental.Realisation.CutRealisation
 import QOU.Transcendental.Realisation.KestenNormRealisation
+import QOU.Transcendental.Realisation.ModularSlotRealisation
 import QOU.Transcendental.Realisation.MonomialAlgebraicRealisation
 import QOU.Transcendental.Realisation.PolynomialCutRealisation
 import QOU.Transcendental.Realisation.RealSqrt
