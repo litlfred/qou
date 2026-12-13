@@ -1,5 +1,6 @@
 import Mathlib.RingTheory.Adjoin.Basic
 import Mathlib.LinearAlgebra.Span.Basic
+import QOU.StandardModel.CompositeT29ThresholdInstability
 
 /-!
 # The vertex graph at three strands: braid relations generate the higher actions
@@ -176,5 +177,39 @@ appearing as the strand count grows (audit §5b). -/
 class VertexGraphTermsBelow (VertexType : ℕ → Type*) (Term : Type*)
     (vt : ∀ n, VertexType n → Term) (N : ℕ) : Prop where
   surj_below : ∀ τ : Term, ∃ n ≤ N, ∃ v : VertexType n, vt n v = τ
+
+/-! ## Owner idea A: a boson knot passing through a fermion along the tower
+
+A two-strand boson `b = s^(n+1)` (W: `s⁴`, Z: `s⁶`, H: `s⁸`) "goes through" a fermion element
+`x` in one of two placements (`computations/probes/vertex_graph_enumeration/PREREGISTRATION_TOWER.md`).
+
+* **New strand** (`tower_expect_pow`): `x` is included one level up the tower, `b` sits on the new
+  strand, and the Markov conditional expectation `E` (a left `x`-module map with `E 1 = 1`,
+  `E s = z`) returns it. The result is a scalar multiple of `x`: the vertex is diagonal, and the
+  knot exponent only changes the scalar `f_{n+1}(h) z + f_n(h)`.
+* **Overlap** (`overlap_pow`): `b` sits on strands `x` already uses. The result is
+  `f_{n+1}(h)·(x s) + f_n(h)·x`: one class-changing term and one diagonal term, for every exponent.
+
+So in neither placement does the exponent (W versus Z versus H) decide whether the vertex changes
+class: that is decided by the placement. Scope (a), a statement about the algebra only.
+-/
+
+open QOU.StandardModel.CompositeT29ThresholdInstability in
+theorem tower_expect_pow (h z : R) (s x : A) (hs : s ^ 2 = algebraMap R A h * s + 1)
+    (E : A →ₗ[R] A) (hx : ∀ y, E (x * y) = x * E y) (hE1 : E 1 = 1)
+    (hEs : E s = algebraMap R A z) (n : ℕ) :
+    E (x * s ^ (n + 1)) =
+      algebraMap R A (heckeCont h (n + 1) * z + heckeCont h n) * x := by
+  rw [hx, hecke_pow_succ_eq_continuant h s hs n, map_add, ← Algebra.smul_def, map_smul, hEs,
+    ← mul_one (algebraMap R A (heckeCont h n)), ← Algebra.smul_def, map_smul, hE1,
+    Algebra.smul_def, Algebra.smul_def, mul_one, ← map_mul, ← map_add]
+  exact (Algebra.commutes _ _).symm
+
+open QOU.StandardModel.CompositeT29ThresholdInstability in
+theorem overlap_pow (h : R) (s x : A) (hs : s ^ 2 = algebraMap R A h * s + 1) (n : ℕ) :
+    x * s ^ (n + 1) =
+      algebraMap R A (heckeCont h (n + 1)) * (x * s) + algebraMap R A (heckeCont h n) * x := by
+  rw [hecke_pow_succ_eq_continuant h s hs n, mul_add, ← mul_assoc, ← Algebra.commutes,
+    mul_assoc, ← Algebra.commutes]
 
 end QOU.StandardModel.VertexGraph
