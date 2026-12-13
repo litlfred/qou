@@ -418,6 +418,32 @@ desc['P2_pairs_alpha'] = stats(PO, a_star_raw)
 bestp3 = max(((stats(pair_orbit(tauB, tp, MIRROR), r_star_raw)['sets_equal'], tp) for tp in cands))
 desc['P3_best_r'] = {'sets_equal': bestp3[0], 'tau_prime': bestp3[1],
                      'pairs': len(pair_orbit(tauB, bestp3[1], MIRROR))}
+# triple level (post hoc, 2026-12-13 follow-up): which structured map equals M?
+Mperm = {u: v for u, v in PO}
+assert len(Mperm) == 720
+DELTA = ['s0', 's1', 's0']
+
+
+def deltaPhi(t):
+    t = Phi(t)
+    for s in DELTA:
+        t = hstep(s, t)
+    return t
+
+
+fam = {}
+for h in D:
+    fam[('conj', h)] = lambda t, h=h: conj_t(h, t)
+    fam[('conj_alpha', h)] = lambda t, h=h: conj_t(h, alpha_t(t))
+    fam[('conj_Phi', h)] = lambda t, h=h: conj_t(h, Phi(t))
+    fam[('conj_DeltaPhi', h)] = lambda t, h=h: conj_t(h, deltaPhi(t))
+    fam[('conj_Delta_alpha', h)] = lambda t, h=h, w=DELTA: conj_t(h, deltaPhi(Phi(alpha_t(t))))
+hits = [k for k, f in fam.items() if all(f(t) == Mperm[t] for t in OrbB)]
+desc['triple_level_maps_equal_to_mirror'] = hits
+desc['flipA_c0'] = mul(flipA, c0)
+desc['mirror_perm_involution'] = all(Mperm[Mperm[t]] == t for t in OrbB)
+desc['mirror_perm_fixed_points'] = sum(Mperm[t] == t for t in OrbB)
+desc['mirror_commutes_with_alpha'] = all(Mperm[alpha_t(t)] == alpha_t(Mperm[t]) for t in OrbB)
 # does the mirror pair orbit equal the full product orbit?
 desc['orbit_sq'] = len(OrbB) ** 2
 out['descriptive_posthoc'] = desc

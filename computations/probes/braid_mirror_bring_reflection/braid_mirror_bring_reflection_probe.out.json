@@ -111,6 +111,28 @@
    ],
    "pairs": 720
   },
+  "triple_level_maps_equal_to_mirror": [
+   [
+    "conj_DeltaPhi",
+    [
+     1,
+     0,
+     4,
+     3,
+     2
+    ]
+   ]
+  ],
+  "flipA_c0": [
+   1,
+   0,
+   4,
+   3,
+   2
+  ],
+  "mirror_perm_involution": true,
+  "mirror_perm_fixed_points": 32,
+  "mirror_commutes_with_alpha": true,
   "orbit_sq": 518400
  }
 }
