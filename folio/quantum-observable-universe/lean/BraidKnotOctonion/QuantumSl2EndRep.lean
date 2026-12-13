@@ -1,5 +1,7 @@
 import Mathlib.LinearAlgebra.TensorProduct.Basic
 import Mathlib.Algebra.Module.LinearMap.End
+import Mathlib.LinearAlgebra.TensorPower.Basic
+import Mathlib.LinearAlgebra.Prod
 
 /-!
 # `U_q(sl₂)` representations on a module, as endomorphisms
@@ -17,6 +19,9 @@ for any module over any commutative ring.
   `Δ(K^{±1}) = K^{±1} ⊗ K^{±1}` gives a representation on `M ⊗ N` whenever `q · qi = 1`.
 * `EndRep.isEndo_tensor_one`, `EndRep.isEndo_one_tensor`: an operator commuting with one
   factor's action commutes with the tensor product's action after tensoring with `1`.
+* `EndRep.transport`: a representation moves along a linear equivalence.
+* `EndRep.fund`: the fundamental on `R × R`, with no division.
+* `EndRep.powRep`: the `n`-fold tensor power of the fundamental on `⨂[R]^n (R × R)`.
 -/
 
 namespace QOU.Mass.QuantumSl2
@@ -120,6 +125,69 @@ theorem isEndo_one_tensor (hqi : q * qi = 1) (ρ : EndRep q qi M) (σ : EndRep q
     simp only [Commute, SemiconjBy, tensor, mul_add, add_mul, ← TensorProduct.map_mul,
       mul_one, one_mul] <;>
     simp only [hE.eq, hF.eq, hP.eq, hM.eq]
+
+/-- **The trivial representation on the ring itself**: `E = F = 0`, `K^{±1} = 1`. -/
+def trivial (q qi : R) : EndRep q qi R where
+  E := 0
+  F := 0
+  Kp := 1
+  Km := 1
+  Kp_Km := mul_one 1
+  Km_Kp := mul_one 1
+  KE := by simp
+  KF := by simp
+  EF := by simp
+
+/-- **Transport along a linear equivalence** `e : M ≃ₗ N`: conjugate each generator. -/
+def transport (ρ : EndRep q qi M) (e : M ≃ₗ[R] N) : EndRep q qi N where
+  E := e.conj ρ.E
+  F := e.conj ρ.F
+  Kp := e.conj ρ.Kp
+  Km := e.conj ρ.Km
+  Kp_Km := by
+    rw [Module.End.mul_eq_comp, ← LinearEquiv.conj_comp, ← Module.End.mul_eq_comp, ρ.Kp_Km,
+      Module.End.one_eq_id, LinearEquiv.conj_id]; rfl
+  Km_Kp := by
+    rw [Module.End.mul_eq_comp, ← LinearEquiv.conj_comp, ← Module.End.mul_eq_comp, ρ.Km_Kp,
+      Module.End.one_eq_id, LinearEquiv.conj_id]; rfl
+  KE := by
+    simp only [Module.End.mul_eq_comp, ← LinearEquiv.conj_comp]
+    rw [← Module.End.mul_eq_comp, ← Module.End.mul_eq_comp, ρ.KE, LinearEquiv.map_smul]
+  KF := by
+    simp only [Module.End.mul_eq_comp, ← LinearEquiv.conj_comp]
+    rw [← Module.End.mul_eq_comp, ← Module.End.mul_eq_comp, ρ.KF, LinearEquiv.map_smul]
+  EF := by
+    simp only [Module.End.mul_eq_comp, ← LinearEquiv.conj_comp]
+    rw [← Module.End.mul_eq_comp, ← Module.End.mul_eq_comp, ← map_sub, ← map_smul, ρ.EF,
+      map_sub]
+
+/-- **The fundamental on `R × R`, highest weight on the second coordinate** (the convention of
+`QuantumSl2Fundamental.fund`): `K(a, b) = (qi a, q b)`, `E(a, b) = (0, a)`, `F(a, b) = (b, 0)`.
+No division is needed: `(q − qi)[E, F] = K − K⁻¹` holds on the nose. -/
+def fund (hqi : q * qi = 1) : EndRep q qi (R × R) where
+  E := LinearMap.inr R R R ∘ₗ LinearMap.fst R R R
+  F := LinearMap.inl R R R ∘ₗ LinearMap.snd R R R
+  Kp := LinearMap.prodMap (qi • LinearMap.id) (q • LinearMap.id)
+  Km := LinearMap.prodMap (q • LinearMap.id) (qi • LinearMap.id)
+  Kp_Km := by
+    ext <;> simp [mul_comm qi q, hqi]
+  Km_Kp := by
+    ext <;> simp [mul_comm qi q, hqi]
+  KE := by
+    ext <;> simp; ring
+  KF := by
+    ext <;> simp; ring
+  EF := by
+    ext <;> simp
+
+/-- **The `n`-fold tensor power of the fundamental**, on `⨂[R]^n (R × R)`, built by
+`V^{⊗(n+1)} = V^{⊗n} ⊗ V` through `TensorPower.mulEquiv`. -/
+noncomputable def powRep (hqi : q * qi = 1) : (n : ℕ) → EndRep q qi (⨂[R]^n (R × R))
+  | 0 => (trivial q qi).transport (PiTensorProduct.isEmptyEquiv (Fin 0)).symm
+  | n + 1 => ((powRep hqi n).tensor hqi (fund hqi)).transport
+      ((TensorProduct.congr (LinearEquiv.refl R _)
+        (PiTensorProduct.subsingletonEquiv (R := R) (M := R × R) (0 : Fin 1)).symm).trans
+        TensorPower.mulEquiv)
 
 end EndRep
 
