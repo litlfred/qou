@@ -190,3 +190,54 @@ spin-½ irreducible. That last step is standard and is not formalised.
 
 Next steps, not started: extend `thm:cellular-dirac-bridge` to 3-dimensional complexes; ingest
 Kähler 1962, Becher–Joos 1982 and Rabin 1982 (needs arxiv.org or journal access).
+
+## 8. The Kähler–Dirac operator on the cubical lattice ℤ³ (owner, 2026-12-13 16:41Z, "do so")
+
+`MathlibExt/Electrical/KahlerDiracLattice.lean`, sorry-free, axioms `propext`,
+`Classical.choice`, `Quot.sound`, strangler clean on 13 ratchets. Stated over any commutative
+ring `A` acting on a module `M`, with the forward and backward differences `a i = s_i − 1`,
+`b i = 1 − s_i⁻¹` left as arbitrary elements of `A` (commutativity of `A` is the commutativity
+of lattice translations; nothing else about them is used). No matrices.
+
+| Theorem | Statement |
+|---|---|
+| `dOp_dOp`, `δOp_δOp` | `d ∘ d = 0`, `δ ∘ δ = 0` |
+| `dOp_transpose` | `δ` is the transpose of `d` with `a ↦ −a`; with the `ℓ²` adjoint `(s−1)† = −(1−s⁻¹)` this is `δ = d†` (summation by parts not formalised) |
+| `kd_sq` | `D² = −Σᵢ aᵢbᵢ` on all eight components, i.e. `D² = −Δ` (lattice Laplacian) |
+| `kd_split` | `2D = Σᵢ Gᵢ(aᵢ+bᵢ) + Σᵢ Lᵢ(aᵢ−bᵢ)`: central-difference spin Dirac term plus a second-difference taste-breaking term (Becher–Joos 1982) |
+| `Gop_clifford`, `Top_clifford`, `Gop_Top_comm` | spin `Gᵢ` and taste `Tᵢ` actions each satisfy `γᵢγⱼ+γⱼγᵢ = −2δᵢⱼ` and commute |
+
+Correction found while proving: the plain right action `R` does **not** commute with `G`;
+the taste action that does is `R` twisted by the grade sign in its own direction (`σT`).
+Nothing here identifies the four tastes with generations; that stays the N-table premise
+P-chiral.
+
+## 9. Two pasted reviews (owner, 2026-12-13 16:53Z), assessed
+
+- **A (ribbon twist cannot separate spin from weak isospin): agreed**, already §6a. The
+  factor 2 is taken from the spatial Kähler–Dirac spinor (§7, §8).
+- **B (no Chern–Simons edge in a non-chiral wire): agreed.** `e²/h` per mode follows from
+  the 1D identity velocity × density of states = 1/h for any dispersion. The `h` there is
+  Planck's constant, not QOU's `ℏ_q`; the identity is imported kinematics.
+- **C (Büttiker zero-current probe = Kron elimination): the strong form is false.** A fully
+  coupled probe gives `1/T = 1/T₁ + 1/T₂` (one extra contact resistance). Proved instead,
+  `Transmission.probe_eq_incoh_half`: the probe composite equals the incoherent composite of
+  `T₁`, an extra scatterer of transmission `1/2`, and `T₂`. Checked exactly at
+  `(1,1)`, `(1/3,3/4)`, `(2/5,1/7)`.
+- **D (many channels): agreed.** The composition law is per channel or for the ensemble
+  mean; individual transmission eigenvalues are bimodal (DMPK; Beenakker 1997). Scope note
+  for the remark.
+- **Sodium critique: agreed on all points** ((1+λ) cancels in DC resistivity, so the band
+  mass; Umklapp dominates; point-ion Ziman fails by about 10×; the pseudopotential node at
+  `2k_F`; Bohm–Staver gives longitudinal sound only). Owner chose "Remark only" (16:56Z): the
+  stage-1 probe is withdrawn before it ran (preregistration kept as the record).
+
+## 10. Uploaded papers as hints for sodium (owner, 2026-12-13 16:57Z)
+
+Trachenko et al. (Sci. Adv., abc8662): `v_u/c = α √(m_e/2m_p)`, the one material bound set by
+QOU's two dimensionless constants alone. Willand et al. 1212.6011: pseudopotentials from
+all-electron atomic theory, no solid-state fit. Savrasov & Savrasov 1996: about 10 %
+resistivities, but not for Na. Poncé et al. 2016 (EPW) and Giustino 2017: the full chain;
+Giustino §II notes Bloch's model drops Umklapp. Two uploads (cond-mat/9512004, astro-ph
+1601.03542) are off-topic. Verdict: no route gives QOU a role beyond `α, m_e, m_p/m_e`; the
+cheapest honest chain is pseudopotential → DFT → DFPT → EPW, which tests DFT, not QOU.

@@ -29,6 +29,10 @@ the reflection ratios `ρ` with `ρ T = 1 - T`. Kron series reduction adds whole
   `chain_succ_incoh`, `chain_pos`, `chain_le_one`, `chain_antitone`.
 * `channel_sum_bounds`: transmissions in `[0, 1]` over `N` channels sum into `[0, N]`.
 * `series_le_left`: the two-link Kron series conductance lies in `(0, c₁]`.
+* `probe_eq_incoh_half`: a fully coupled zero-current voltage probe between two scatterers
+  (Büttiker 1988), Kron-eliminated, gives the series conductance `T₁ T₂/(T₁ + T₂)`. That is
+  **not** the incoherent composite of `T₁` and `T₂`: it is the incoherent composite of `T₁`,
+  an extra scatterer of transmission `1/2`, and `T₂`. The probe adds one contact resistance.
 -/
 
 namespace MathlibExt.Electrical.Transmission
@@ -162,5 +166,20 @@ theorem series_le_left {c₁ c₂ c₁₂ : R} (h₁ : 0 < c₁) (h₂ : 0 < c�
   push_neg at hcon
   have : c₁ * (c₁ + c₂) < c₁₂ * (c₁ + c₂) := mul_lt_mul_of_pos_right hcon hs
   nlinarith
+
+/-- A fully coupled zero-current probe between two scatterers adds one unit of reflection
+ratio. Kron elimination of the probe node gives `Tp (T₁ + T₂) = T₁ T₂`; `U (T₁ + 1) = T₁` is
+the cleared incoherent composite of `T₁` with a scatterer of transmission `1/2`
+(`IsIncoh T₁ (1/2) U`, multiplied by 2). Then `Tp` is the incoherent composite of `U` and
+`T₂`. -/
+theorem probe_eq_incoh_half {T₁ T₂ U Tp : R} (h₁ : 0 < T₁)
+    (hU : U * (T₁ + 1) = T₁) (hp : Tp * (T₁ + T₂) = T₁ * T₂) : IsIncoh U T₂ Tp := by
+  unfold IsIncoh
+  have hne : T₁ + 1 ≠ 0 := by positivity
+  have key : (T₁ + 1) * (Tp * (U + T₂ - U * T₂) - U * T₂) = 0 := by
+    linear_combination (Tp * (1 - T₂) - T₂) * hU + hp
+  rcases mul_eq_zero.mp key with h | h
+  · exact absurd h hne
+  · linear_combination h
 
 end MathlibExt.Electrical.Transmission
