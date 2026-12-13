@@ -114,7 +114,7 @@ Lean: `FramingLevelNotExclusive.polarised_sign_eq_zero`: if both strands at a le
 
 ## Follow-up 4: the polarisation is forced, uniform, and is the orientation bit (owner request 2026-12-13, "lean prove")
 
-`QOU/MassTheory/MTower/PolarisationFromVermaWeights.lean`, over any field with `q² ≠ 1`, sorry-free,
+`QOU/MassTheory/MTower/PolarisationFromVermaWeights.lean`, in any commutative group (the units of the base ring) with `q² ≠ 1`, sorry-free,
 axioms `propext, Classical.choice, Quot.sound` only, lean-direct exit 0 with `-DautoImplicit=false`.
 
 Reading, stated as a hypothesis in the file: a slot level `m` is one strand of the rank-two space `V` in
