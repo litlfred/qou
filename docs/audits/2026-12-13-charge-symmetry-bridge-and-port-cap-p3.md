@@ -82,6 +82,22 @@ Owner asked to redo the occupancy question in the braided monoidal picture: bond
 - Reading, not proved: the trace counts a spanning forest of the strand graph. Any saturation comes from strand
   cycles. Nothing is wired and no binding number changes.
 
+## 2c. Later port-cap results (all scope (a), nothing wired)
+
+Probes and witnesses are in `computations/probes/port_cap_channel_weighted/`. Each was preregistered in its `PREREGISTRATION.md` addendum before it ran.
+
+- **All bonds in the vacuum ring (Addendum D).** Deuteron: tr = d^-5(2q^12+q^8+q^4). ⁴He with all 54 bonds: tr(⁴He) = q^54 · tr(²H)^2. The binding ratio is 2.0, against 12.7 in AME.
+- **Isospin weights (Addendum E).** Whenever the unlike-pair weight is at least the like-pair weight, the max-weight strand forest in ⁴He uses only unlike bonds (11, against 5 in the deuteron). The ratio stays at 2.2, so isospin weights alone cannot fix it.
+- **Classical LP occupancy (3-port b-matching).** Compared with live contact-budget production, which is the right baseline (the first comparison wrongly used the retired capped rule):
+  - better for A ≤ 16 (⁴He −28.7 → −6.3 %);
+  - worse by about 20 points for A ≥ 40.
+- **Hybrid low-coordination cap (Addendum F, owner card 2026-12-13).** Mean |error| % with shell, light / heavy:
+  - production: 17.8 / 5.8;
+  - F1 (full occupancy only where both ends have degree ≤ 3): 13.3 / 5.8. It reaches only ⁴He.
+  - F2 (max(1/2, LP)): 6.5 / 13.9. It overbinds every A ≥ 16.
+  - Both fail the preregistered criterion.
+- **What these negatives show.** The occupancy correction the data need falls from about +20 points at A = 12 to about 0 at A ≥ 40. None of the degree-local rules tried produces that fall.
+
 ## 3. Linear spectral measure: unchanged
 
 The argument `q⁻¹` is derived; the prefactor needs the unit `I₀² = q⁴·E₀`
