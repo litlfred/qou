@@ -179,3 +179,15 @@ Checks at q₀: t_i² = 1 (defect 3e-51); t₁ and t₃ commute exactly; the lif
 Comparison, after the verdict: PDG sin²θ₁₂ ≈ 0.307, sin²θ₁₃ ≈ 0.022. Neither solar value matches, and θ₁₃ = 0 is the clean prediction of this lift.
 
 **What this means for θ₁₃ (a reading).** With the q-hyperbolic normalisation, the residual Klein group stays exact and keeps μ–τ symmetry. Exact μ–τ symmetry forces θ₁₃ = 0 and θ₂₃ = 45°, whatever q. So q-deformation of the residual symmetry *cannot* produce θ₁₃ when it is done with involutions; θ₁₃ ≠ 0 needs μ–τ breaking. This sharpens N57 from "an angle premise" to "a μ–τ breaking premise". It also explains why every earlier nonzero value was small: each came from a normalisation artefact, not from physics. A sorry-free Lean statement of "involutive Klein lift ⇒ reactor entry 0" is the natural next formal step.
+
+## P9 — a separate weak braid parameter does not break μ–τ (preregistered, commit 51e36aad4)
+
+Probe: `computations/standard_model/pmns_mutau_weak_parameter_probe.py`. Witness: `pmns-mutau-weak-parameter.witness.json`. mpmath 50 dps, proton q₀.
+
+Checks: in all three arms t_i² = 1 (defect ≤ 3e-51) and t₁, t₃ commute exactly. The commutation is structural: σ₁ is a scalar on the span that σ₃ mixes, so any pair of parameters keeps the Klein pair.
+
+**Result: the reactor entry stays at the arithmetic floor (≤ 7e-102) and the μ–τ asymmetry stays ≤ 5e-51 in every arm**, for the Klein setting (i) and for the admissible lifts of setting (ii). Admissible means the lifts whose q → 1 reactor is 0: G_e fixing strand 3 (the P5 group) and the two colour-only lifts fixing strand 4. Arm W (weak = q₀^{1/3}) and arm C (colour = q₀³) both give 0, like the control. For every one of these lifts H3 holds (the eigenvalue-1 vector of M is a t₁-eigenvector to 5e-51), so the Lean lemma `reactor_entry_vanishes` applies and explains the zero.
+
+**Reading.** Splitting the colour and weak braid parameters (N30) cannot produce θ₁₃ while the lifts stay involutive and self-adjoint. This is a scope-(a) negative for this source. Per the lemma, μ–τ breaking needs one of: a non-involutive ν generator (H1), a ν generator that is not self-adjoint for the form, i.e. a complex or CP-twisted lift (H2), or a charged-lepton lift that moves the common vector (H3). The data-free H3 arms of P7 fall about 9× short.
+
+**Correction to P8 wording.** P8 says the reactor entry is 0 "for all eight Z₃ lifts". That is true in setting (i). In setting (ii) the four lifts fixing strand 1 or 2 have reactor 1/9 already at q = 1 (0.10794 at q₀); P5 had already excluded them, because (12)-invariance forces G_e to fix strand 3. All lifts that are admissible stay at 0. Nothing downstream used the four excluded rows.

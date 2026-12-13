@@ -1,0 +1,957 @@
+{
+ "arms": {
+  "C": {
+   "checks": {
+    "t1t3_commutator": "0.0",
+    "t_sq_minus_1": "3.3004e-51"
+   },
+   "qc": "1.367551836951385188",
+   "qw": "1.1099785827513808076",
+   "settings": {
+    "i_klein": {
+     "distinct_reactor_q0": [
+      "0.0",
+      "1.51905523913687e-102",
+      "2.42305446775213e-102",
+      "6.65158003091282e-103"
+     ],
+     "rows": [
+      {
+       "H3_eig1_gap": "2.6797e-51",
+       "H3_t1_eigvec_defect": "1.1033",
+       "fixed_strand": 1,
+       "g": [
+        1,
+        3,
+        4,
+        2
+       ],
+       "mutau_asym_q0": "-1.3363823550461e-51",
+       "reactor_q0": "1.51905523913687e-102",
+       "word": [
+        2,
+        3
+       ]
+      },
+      {
+       "H3_eig1_gap": "1.3364e-51",
+       "H3_t1_eigvec_defect": "1.1033",
+       "fixed_strand": 1,
+       "g": [
+        1,
+        4,
+        2,
+        3
+       ],
+       "mutau_asym_q0": "0.0",
+       "reactor_q0": "6.65158003091282e-103",
+       "word": [
+        3,
+        2
+       ]
+      },
+      {
+       "H3_eig1_gap": "0.0",
+       "H3_t1_eigvec_defect": "0.0",
+       "fixed_strand": 4,
+       "g": [
+        2,
+        3,
+        1,
+        4
+       ],
+       "mutau_asym_q0": "0.0",
+       "reactor_q0": "0.0",
+       "word": [
+        1,
+        2
+       ]
+      },
+      {
+       "H3_eig1_gap": "2.6728e-51",
+       "H3_t1_eigvec_defect": "3.1132e-51",
+       "fixed_strand": 3,
+       "g": [
+        2,
+        4,
+        3,
+        1
+       ],
+       "mutau_asym_q0": "0.0",
+       "reactor_q0": "2.42305446775213e-102",
+       "word": [
+        1,
+        2,
+        3,
+        2
+       ]
+      },
+      {
+       "H3_eig1_gap": "0.0",
+       "H3_t1_eigvec_defect": "0.0",
+       "fixed_strand": 4,
+       "g": [
+        3,
+        1,
+        2,
+        4
+       ],
+       "mutau_asym_q0": "0.0",
+       "reactor_q0": "0.0",
+       "word": [
+        2,
+        1
+       ]
+      },
+      {
+       "H3_eig1_gap": "2.6797e-51",
+       "H3_t1_eigvec_defect": "1.1033",
+       "fixed_strand": 2,
+       "g": [
+        3,
+        2,
+        4,
+        1
+       ],
+       "mutau_asym_q0": "-1.3363823550461e-51",
+       "reactor_q0": "1.51905523913687e-102",
+       "word": [
+        1,
+        2,
+        3,
+        1
+       ]
+      },
+      {
+       "H3_eig1_gap": "2.6728e-51",
+       "H3_t1_eigvec_defect": "3.1132e-51",
+       "fixed_strand": 3,
+       "g": [
+        4,
+        1,
+        3,
+        2
+       ],
+       "mutau_asym_q0": "0.0",
+       "reactor_q0": "2.42305446775213e-102",
+       "word": [
+        2,
+        3,
+        2,
+        1
+       ]
+      },
+      {
+       "H3_eig1_gap": "1.3364e-51",
+       "H3_t1_eigvec_defect": "1.1033",
+       "fixed_strand": 2,
+       "g": [
+        4,
+        2,
+        1,
+        3
+       ],
+       "mutau_asym_q0": "0.0",
+       "reactor_q0": "6.65158003091282e-103",
+       "word": [
+        1,
+        3,
+        2,
+        1
+       ]
+      }
+     ]
+    },
+    "ii_gt": {
+     "distinct_reactor_q0": [
+      "0.0",
+      "0.0999767750465203",
+      "2.42305446775213e-102"
+     ],
+     "rows": [
+      {
+       "H3_eig1_gap": "2.6797e-51",
+       "H3_t1_eigvec_defect": "1.1033",
+       "fixed_strand": 1,
+       "g": [
+        1,
+        3,
+        4,
+        2
+       ],
+       "mutau_asym_q0": "0.0",
+       "reactor_q0": "0.0999767750465203",
+       "word": [
+        2,
+        3
+       ]
+      },
+      {
+       "H3_eig1_gap": "1.3364e-51",
+       "H3_t1_eigvec_defect": "1.1033",
+       "fixed_strand": 1,
+       "g": [
+        1,
+        4,
+        2,
+        3
+       ],
+       "mutau_asym_q0": "6.68191177523049e-52",
+       "reactor_q0": "0.0999767750465203",
+       "word": [
+        3,
+        2
+       ]
+      },
+      {
+       "H3_eig1_gap": "0.0",
+       "H3_t1_eigvec_defect": "0.0",
+       "fixed_strand": 4,
+       "g": [
+        2,
+        3,
+        1,
+        4
+       ],
+       "mutau_asym_q0": "-1.0",
+       "reactor_q0": "0.0",
+       "word": [
+        1,
+        2
+       ]
+      },
+      {
+       "H3_eig1_gap": "2.6728e-51",
+       "H3_t1_eigvec_defect": "3.1132e-51",
+       "fixed_strand": 3,
+       "g": [
+        2,
+        4,
+        3,
+        1
+       ],
+       "mutau_asym_q0": "0.0",
+       "reactor_q0": "2.42305446775213e-102",
+       "word": [
+        1,
+        2,
+        3,
+        2
+       ]
+      },
+      {
+       "H3_eig1_gap": "0.0",
+       "H3_t1_eigvec_defect": "0.0",
+       "fixed_strand": 4,
+       "g": [
+        3,
+        1,
+        2,
+        4
+       ],
+       "mutau_asym_q0": "-1.0",
+       "reactor_q0": "0.0",
+       "word": [
+        2,
+        1
+       ]
+      },
+      {
+       "H3_eig1_gap": "2.6797e-51",
+       "H3_t1_eigvec_defect": "1.1033",
+       "fixed_strand": 2,
+       "g": [
+        3,
+        2,
+        4,
+        1
+       ],
+       "mutau_asym_q0": "0.0",
+       "reactor_q0": "0.0999767750465203",
+       "word": [
+        1,
+        2,
+        3,
+        1
+       ]
+      },
+      {
+       "H3_eig1_gap": "2.6728e-51",
+       "H3_t1_eigvec_defect": "3.1132e-51",
+       "fixed_strand": 3,
+       "g": [
+        4,
+        1,
+        3,
+        2
+       ],
+       "mutau_asym_q0": "0.0",
+       "reactor_q0": "2.42305446775213e-102",
+       "word": [
+        2,
+        3,
+        2,
+        1
+       ]
+      },
+      {
+       "H3_eig1_gap": "1.3364e-51",
+       "H3_t1_eigvec_defect": "1.1033",
+       "fixed_strand": 2,
+       "g": [
+        4,
+        2,
+        1,
+        3
+       ],
+       "mutau_asym_q0": "6.68191177523049e-52",
+       "reactor_q0": "0.0999767750465203",
+       "word": [
+        1,
+        3,
+        2,
+        1
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "W": {
+   "checks": {
+    "t1t3_commutator": "0.0",
+    "t_sq_minus_1": "2.6728e-51"
+   },
+   "qc": "1.1099785827513808076",
+   "qw": "1.0353921461282077402",
+   "settings": {
+    "i_klein": {
+     "distinct_reactor_q0": [
+      "0.0",
+      "3.78189766418408e-103",
+      "6.98454739448792e-102",
+      "9.04276422953877e-103"
+     ],
+     "rows": [
+      {
+       "H3_eig1_gap": "5.4126e-51",
+       "H3_t1_eigvec_defect": "1.1488",
+       "fixed_strand": 1,
+       "g": [
+        1,
+        3,
+        4,
+        2
+       ],
+       "mutau_asym_q0": "-3.34095588761524e-51",
+       "reactor_q0": "3.78189766418408e-103",
+       "word": [
+        2,
+        3
+       ]
+      },
+      {
+       "H3_eig1_gap": "1.3364e-51",
+       "H3_t1_eigvec_defect": "1.1488",
+       "fixed_strand": 1,
+       "g": [
+        1,
+        4,
+        2,
+        3
+       ],
+       "mutau_asym_q0": "-4.67733824266134e-51",
+       "reactor_q0": "9.04276422953877e-103",
+       "word": [
+        3,
+        2
+       ]
+      },
+      {
+       "H3_eig1_gap": "0.0",
+       "H3_t1_eigvec_defect": "0.0",
+       "fixed_strand": 4,
+       "g": [
+        2,
+        3,
+        1,
+        4
+       ],
+       "mutau_asym_q0": "0.0",
+       "reactor_q0": "0.0",
+       "word": [
+        1,
+        2
+       ]
+      },
+      {
+       "H3_eig1_gap": "5.7952e-52",
+       "H3_t1_eigvec_defect": "5.2857e-51",
+       "fixed_strand": 3,
+       "g": [
+        2,
+        4,
+        3,
+        1
+       ],
+       "mutau_asym_q0": "4.00914706513829e-51",
+       "reactor_q0": "6.98454739448792e-102",
+       "word": [
+        1,
+        2,
+        3,
+        2
+       ]
+      },
+      {
+       "H3_eig1_gap": "0.0",
+       "H3_t1_eigvec_defect": "0.0",
+       "fixed_strand": 4,
+       "g": [
+        3,
+        1,
+        2,
+        4
+       ],
+       "mutau_asym_q0": "0.0",
+       "reactor_q0": "0.0",
+       "word": [
+        2,
+        1
+       ]
+      },
+      {
+       "H3_eig1_gap": "5.4126e-51",
+       "H3_t1_eigvec_defect": "1.1488",
+       "fixed_strand": 2,
+       "g": [
+        3,
+        2,
+        4,
+        1
+       ],
+       "mutau_asym_q0": "-3.34095588761524e-51",
+       "reactor_q0": "3.78189766418408e-103",
+       "word": [
+        1,
+        2,
+        3,
+        1
+       ]
+      },
+      {
+       "H3_eig1_gap": "5.7952e-52",
+       "H3_t1_eigvec_defect": "5.2857e-51",
+       "fixed_strand": 3,
+       "g": [
+        4,
+        1,
+        3,
+        2
+       ],
+       "mutau_asym_q0": "4.00914706513829e-51",
+       "reactor_q0": "6.98454739448792e-102",
+       "word": [
+        2,
+        3,
+        2,
+        1
+       ]
+      },
+      {
+       "H3_eig1_gap": "1.3364e-51",
+       "H3_t1_eigvec_defect": "1.1488",
+       "fixed_strand": 2,
+       "g": [
+        4,
+        2,
+        1,
+        3
+       ],
+       "mutau_asym_q0": "-4.67733824266134e-51",
+       "reactor_q0": "9.04276422953877e-103",
+       "word": [
+        1,
+        3,
+        2,
+        1
+       ]
+      }
+     ]
+    },
+    "ii_gt": {
+     "distinct_reactor_q0": [
+      "0.0",
+      "0.109805807640253",
+      "6.98454739448792e-102"
+     ],
+     "rows": [
+      {
+       "H3_eig1_gap": "5.4126e-51",
+       "H3_t1_eigvec_defect": "1.1488",
+       "fixed_strand": 1,
+       "g": [
+        1,
+        3,
+        4,
+        2
+       ],
+       "mutau_asym_q0": "-4.00914706513829e-51",
+       "reactor_q0": "0.109805807640253",
+       "word": [
+        2,
+        3
+       ]
+      },
+      {
+       "H3_eig1_gap": "1.3364e-51",
+       "H3_t1_eigvec_defect": "1.1488",
+       "fixed_strand": 1,
+       "g": [
+        1,
+        4,
+        2,
+        3
+       ],
+       "mutau_asym_q0": "-2.00457353256915e-51",
+       "reactor_q0": "0.109805807640253",
+       "word": [
+        3,
+        2
+       ]
+      },
+      {
+       "H3_eig1_gap": "0.0",
+       "H3_t1_eigvec_defect": "0.0",
+       "fixed_strand": 4,
+       "g": [
+        2,
+        3,
+        1,
+        4
+       ],
+       "mutau_asym_q0": "-1.0",
+       "reactor_q0": "0.0",
+       "word": [
+        1,
+        2
+       ]
+      },
+      {
+       "H3_eig1_gap": "5.7952e-52",
+       "H3_t1_eigvec_defect": "5.2857e-51",
+       "fixed_strand": 3,
+       "g": [
+        2,
+        4,
+        3,
+        1
+       ],
+       "mutau_asym_q0": "4.00914706513829e-51",
+       "reactor_q0": "6.98454739448792e-102",
+       "word": [
+        1,
+        2,
+        3,
+        2
+       ]
+      },
+      {
+       "H3_eig1_gap": "0.0",
+       "H3_t1_eigvec_defect": "0.0",
+       "fixed_strand": 4,
+       "g": [
+        3,
+        1,
+        2,
+        4
+       ],
+       "mutau_asym_q0": "-1.0",
+       "reactor_q0": "0.0",
+       "word": [
+        2,
+        1
+       ]
+      },
+      {
+       "H3_eig1_gap": "5.4126e-51",
+       "H3_t1_eigvec_defect": "1.1488",
+       "fixed_strand": 2,
+       "g": [
+        3,
+        2,
+        4,
+        1
+       ],
+       "mutau_asym_q0": "-4.00914706513829e-51",
+       "reactor_q0": "0.109805807640253",
+       "word": [
+        1,
+        2,
+        3,
+        1
+       ]
+      },
+      {
+       "H3_eig1_gap": "5.7952e-52",
+       "H3_t1_eigvec_defect": "5.2857e-51",
+       "fixed_strand": 3,
+       "g": [
+        4,
+        1,
+        3,
+        2
+       ],
+       "mutau_asym_q0": "4.00914706513829e-51",
+       "reactor_q0": "6.98454739448792e-102",
+       "word": [
+        2,
+        3,
+        2,
+        1
+       ]
+      },
+      {
+       "H3_eig1_gap": "1.3364e-51",
+       "H3_t1_eigvec_defect": "1.1488",
+       "fixed_strand": 2,
+       "g": [
+        4,
+        2,
+        1,
+        3
+       ],
+       "mutau_asym_q0": "-2.00457353256915e-51",
+       "reactor_q0": "0.109805807640253",
+       "word": [
+        1,
+        3,
+        2,
+        1
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "control": {
+   "checks": {
+    "t1t3_commutator": "0.0",
+    "t_sq_minus_1": "3.3004e-51"
+   },
+   "qc": "1.1099785827513808076",
+   "qw": "1.1099785827513808076",
+   "settings": {
+    "i_klein": {
+     "distinct_reactor_q0": [
+      "0.0",
+      "3.95458846487921e-102",
+      "5.55307054349424e-102",
+      "9.0889488259131e-102"
+     ],
+     "rows": [
+      {
+       "H3_eig1_gap": "2.6781e-51",
+       "H3_t1_eigvec_defect": "1.1464",
+       "fixed_strand": 1,
+       "g": [
+        1,
+        3,
+        4,
+        2
+       ],
+       "mutau_asym_q0": "0.0",
+       "reactor_q0": "9.0889488259131e-102",
+       "word": [
+        2,
+        3
+       ]
+      },
+      {
+       "H3_eig1_gap": "8.1254e-51",
+       "H3_t1_eigvec_defect": "1.1464",
+       "fixed_strand": 1,
+       "g": [
+        1,
+        4,
+        2,
+        3
+       ],
+       "mutau_asym_q0": "-2.6727647100922e-51",
+       "reactor_q0": "3.95458846487921e-102",
+       "word": [
+        3,
+        2
+       ]
+      },
+      {
+       "H3_eig1_gap": "0.0",
+       "H3_t1_eigvec_defect": "0.0",
+       "fixed_strand": 4,
+       "g": [
+        2,
+        3,
+        1,
+        4
+       ],
+       "mutau_asym_q0": "0.0",
+       "reactor_q0": "0.0",
+       "word": [
+        1,
+        2
+       ]
+      },
+      {
+       "H3_eig1_gap": "3.235e-51",
+       "H3_t1_eigvec_defect": "4.713e-51",
+       "fixed_strand": 3,
+       "g": [
+        2,
+        4,
+        3,
+        1
+       ],
+       "mutau_asym_q0": "-1.3363823550461e-51",
+       "reactor_q0": "5.55307054349424e-102",
+       "word": [
+        1,
+        2,
+        3,
+        2
+       ]
+      },
+      {
+       "H3_eig1_gap": "0.0",
+       "H3_t1_eigvec_defect": "0.0",
+       "fixed_strand": 4,
+       "g": [
+        3,
+        1,
+        2,
+        4
+       ],
+       "mutau_asym_q0": "0.0",
+       "reactor_q0": "0.0",
+       "word": [
+        2,
+        1
+       ]
+      },
+      {
+       "H3_eig1_gap": "2.6781e-51",
+       "H3_t1_eigvec_defect": "1.1464",
+       "fixed_strand": 2,
+       "g": [
+        3,
+        2,
+        4,
+        1
+       ],
+       "mutau_asym_q0": "0.0",
+       "reactor_q0": "9.0889488259131e-102",
+       "word": [
+        1,
+        2,
+        3,
+        1
+       ]
+      },
+      {
+       "H3_eig1_gap": "3.235e-51",
+       "H3_t1_eigvec_defect": "4.713e-51",
+       "fixed_strand": 3,
+       "g": [
+        4,
+        1,
+        3,
+        2
+       ],
+       "mutau_asym_q0": "-1.3363823550461e-51",
+       "reactor_q0": "5.55307054349424e-102",
+       "word": [
+        2,
+        3,
+        2,
+        1
+       ]
+      },
+      {
+       "H3_eig1_gap": "8.1254e-51",
+       "H3_t1_eigvec_defect": "1.1464",
+       "fixed_strand": 2,
+       "g": [
+        4,
+        2,
+        1,
+        3
+       ],
+       "mutau_asym_q0": "-2.6727647100922e-51",
+       "reactor_q0": "3.95458846487921e-102",
+       "word": [
+        1,
+        3,
+        2,
+        1
+       ]
+      }
+     ]
+    },
+    "ii_gt": {
+     "distinct_reactor_q0": [
+      "0.0",
+      "0.107943013832872",
+      "5.55307054349424e-102"
+     ],
+     "rows": [
+      {
+       "H3_eig1_gap": "2.6781e-51",
+       "H3_t1_eigvec_defect": "1.1464",
+       "fixed_strand": 1,
+       "g": [
+        1,
+        3,
+        4,
+        2
+       ],
+       "mutau_asym_q0": "1.3363823550461e-51",
+       "reactor_q0": "0.107943013832872",
+       "word": [
+        2,
+        3
+       ]
+      },
+      {
+       "H3_eig1_gap": "8.1254e-51",
+       "H3_t1_eigvec_defect": "1.1464",
+       "fixed_strand": 1,
+       "g": [
+        1,
+        4,
+        2,
+        3
+       ],
+       "mutau_asym_q0": "-2.00457353256915e-51",
+       "reactor_q0": "0.107943013832872",
+       "word": [
+        3,
+        2
+       ]
+      },
+      {
+       "H3_eig1_gap": "0.0",
+       "H3_t1_eigvec_defect": "0.0",
+       "fixed_strand": 4,
+       "g": [
+        2,
+        3,
+        1,
+        4
+       ],
+       "mutau_asym_q0": "-1.0",
+       "reactor_q0": "0.0",
+       "word": [
+        1,
+        2
+       ]
+      },
+      {
+       "H3_eig1_gap": "3.235e-51",
+       "H3_t1_eigvec_defect": "4.713e-51",
+       "fixed_strand": 3,
+       "g": [
+        2,
+        4,
+        3,
+        1
+       ],
+       "mutau_asym_q0": "-1.3363823550461e-51",
+       "reactor_q0": "5.55307054349424e-102",
+       "word": [
+        1,
+        2,
+        3,
+        2
+       ]
+      },
+      {
+       "H3_eig1_gap": "0.0",
+       "H3_t1_eigvec_defect": "0.0",
+       "fixed_strand": 4,
+       "g": [
+        3,
+        1,
+        2,
+        4
+       ],
+       "mutau_asym_q0": "-1.0",
+       "reactor_q0": "0.0",
+       "word": [
+        2,
+        1
+       ]
+      },
+      {
+       "H3_eig1_gap": "2.6781e-51",
+       "H3_t1_eigvec_defect": "1.1464",
+       "fixed_strand": 2,
+       "g": [
+        3,
+        2,
+        4,
+        1
+       ],
+       "mutau_asym_q0": "1.3363823550461e-51",
+       "reactor_q0": "0.107943013832872",
+       "word": [
+        1,
+        2,
+        3,
+        1
+       ]
+      },
+      {
+       "H3_eig1_gap": "3.235e-51",
+       "H3_t1_eigvec_defect": "4.713e-51",
+       "fixed_strand": 3,
+       "g": [
+        4,
+        1,
+        3,
+        2
+       ],
+       "mutau_asym_q0": "-1.3363823550461e-51",
+       "reactor_q0": "5.55307054349424e-102",
+       "word": [
+        2,
+        3,
+        2,
+        1
+       ]
+      },
+      {
+       "H3_eig1_gap": "8.1254e-51",
+       "H3_t1_eigvec_defect": "1.1464",
+       "fixed_strand": 2,
+       "g": [
+        4,
+        2,
+        1,
+        3
+       ],
+       "mutau_asym_q0": "-2.00457353256915e-51",
+       "reactor_q0": "0.107943013832872",
+       "word": [
+        1,
+        3,
+        2,
+        1
+       ]
+      }
+     ]
+    }
+   }
+  }
+ },
+ "preregistration": "docs/audits/2026-12-13-quark-ratio-and-pmns-resolution-preregistration.md#P9",
+ "q0": "1.10997858275138080759166909561"
+}
