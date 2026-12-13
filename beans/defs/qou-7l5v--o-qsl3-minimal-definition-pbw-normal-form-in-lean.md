@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-12-13T04:16:27Z
-updated_at: 2026-12-13T16:44:48Z
+updated_at: 2026-12-13T17:44:08Z
 ---
 
 2026-12-13: step 1 done: OqMatDefs.lean (O_q(M_n) FRT quotient, relations, lift). Next: qdet for n=3, O_q(SL3), spanning by ordered monomials, then independence via a representation.
@@ -19,3 +19,5 @@ Step 3: SU3FundamentalWeights Conditional class pushed (PR 14012). Open: qdet3 c
 Step 4: OqMatCoprod.lean (PR 14140): cop_isFRT3 — coproduct matrix satisfies FRT for n=3 over a field (36 instances by one tactic). Next: Δ(qdet3)=qdet3⊗qdet3, centrality, quotient O_q(SL3).
 
 PREREG 2026-12-13 (ratio gap): Literature (not in held library; Woronowicz 1987 Thm 5.7 orthogonality, Klimyk-Schmuedgen 11.4): h(u_ij S(u_kl)) = delta_il delta_jk * F_jj / tr F with F = diag(q^{2 rho}) the S^2-modular matrix of the fundamental. Claim to test: S^2(u_ij) = q^{2(i-j)} u_ij (convention-fixed) and modularity h(ab)=h(b sigma(a)) force w_{j+1}/w_j = q^2. Falsifier: any convention in which S^2 diagonal weights are not geometric with ratio q^2. Attack: after Delta(qdet3) and antipode on O_q(SL3); conditional step possible earlier: derive ratio from S^2 + modularity abstractly (class with S^2 and sigma fields).
+
+Step 5: qdet3_central (OqMatQdetCentral.lean, stacked on PR 14140). Next: Delta(qdet3)=qdet3⊗qdet3, quotient O_q(SL3), antipode.
