@@ -191,3 +191,20 @@ Checks: in all three arms t_i² = 1 (defect ≤ 3e-51) and t₁, t₃ commute ex
 **Reading.** Splitting the colour and weak braid parameters (N30) cannot produce θ₁₃ while the lifts stay involutive and self-adjoint. This is a scope-(a) negative for this source. Per the lemma, μ–τ breaking needs one of: a non-involutive ν generator (H1), a ν generator that is not self-adjoint for the form, i.e. a complex or CP-twisted lift (H2), or a charged-lepton lift that moves the common vector (H3). The data-free H3 arms of P7 fall about 9× short.
 
 **Correction to P8 wording.** P8 says the reactor entry is 0 "for all eight Z₃ lifts". That is true in setting (i). In setting (ii) the four lifts fixing strand 1 or 2 have reactor 1/9 already at q = 1 (0.10794 at q₀); P5 had already excluded them, because (12)-invariance forces G_e to fix strand 3. All lifts that are admissible stay at 0. Nothing downstream used the four excluded rows.
+
+## Lean coverage of the assertions above (owner: "lean prove all assertions")
+
+All sorry-free, lean-direct exit 0, standard axioms only (two of them use no axioms at all).
+
+| assertion | where | Lean |
+|---|---|---|
+| vertex-operator modes satisfy a_{m+2} = h a_{m+1} + a_m | P2b | `QOU.StandardModel.FlavourMuTau.hecke_mode_recursion` |
+| at u = q^{-2d} the Baxterised R-matrix is σ minus its seminormal diagonal | P2b | `…FlavourMuTau.baxter_diagonal_vanishes` |
+| (12)-invariance plus moving the weak strand forces G_e to fix colour strand 3 | P5 | `…FlavourMuTau.forced_charged_lepton_subgroup` (finite check in S₄) |
+| the q-hyperbolic lift is an involution | P8 | `QOU.StandardModel.QHyperbolicKlein.qHyperbolic_sq` |
+| g and g⁻¹ give the same table: the reversed word of involutions is the inverse | P8 | `…FlavourMuTau.reverse_word_inverse` |
+| involutive, self-adjoint Klein lift + fixed common vector ⇒ reactor entry 0 | P8/P9 | `…QHyperbolicKlein.reactor_entry_vanishes` |
+| a μ–τ-odd vector has zero electron entry | P8/P9 | `…FlavourMuTau.mutau_odd_first_entry_zero` |
+| t₁, t₃ commute for any colour and weak parameters | P9 | `…FlavourMuTau.commute_of_scalar_on_blocks` |
+
+**Not restated in Lean, and why.** (1) The numbers sin²θ₁₃ ≈ 0.0023–0.0039 (P2–P7) and the deformed solar entries (P8) are values of specific 3×3 matrices at q₀; proving them would need certified interval arithmetic, which this corpus does not have. (2) "Every order-3 R-matrix lift is nilpotent" (P2b) and "H3 holds for the admissible lifts" (P9) are checked exactly in the witnesses but not proved symbolically. Both would need the explicit seminormal (3,1) matrices, which use square roots; that is an archimedean statement (§7c) and is left for a follow-up. (3) The readings marked "a reading" stay readings.
