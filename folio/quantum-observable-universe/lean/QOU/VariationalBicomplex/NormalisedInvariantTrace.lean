@@ -24,7 +24,7 @@ namespace QOU.VariationalBicomplex
 
 open Matrix
 
-variable {K n : Type*} [Field K] [Fintype n] [DecidableEq n]
+variable {K n : Type*} [CommRing K] [Fintype n] [DecidableEq n]
 
 theorem phi_single_off (φ : Matrix n n K →ₗ[K] K) (hc : ∀ A B, φ (A * B) = φ (B * A))
     {i j : n} (h : i ≠ j) : φ (single i j 1) = 0 := by

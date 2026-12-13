@@ -21,7 +21,8 @@ invertible, and the rescaled integral is normalised: `avg_rescaled_idem`).
 Proved here, with no ordering and no value of `q`:
 * `weylProj_comp_p0`, `p0_comp_weylProj`: `π` fixes the range of `p₀` and maps into it.
 * `weylProj_equivariant`: `π` commutes with every `ρ g`.
-* `exists_inner_projection`: over a field a projection `p₀` exists (any dimension).
+* `exists_inner_projection`: a projection `p₀` exists whenever the inner derivations have a
+  complement, over any commutative ring (always, over a field; any dimension).
 * `hstab_of_preserves`: the stability premise holds when each `ρ g` preserves the
   inner derivations (true for conjugation by Lie automorphisms).
 * `innerAveraging_of_weyl`: these give an `InnerAveraging`, hence `H² = 0`
@@ -152,9 +153,9 @@ theorem hstab_of_preserves {R L G : Type*} [CommRing R] [LieRing L] [LieAlgebra 
   simp only [Module.End.mul_apply]
   exact hfix _ (hpres g _ (hrange w))
 
-section Field
+section Complement
 
-variable {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
+variable {K L : Type*} [CommRing K] [LieRing L] [LieAlgebra K L]
 
 /-- The adjoint map `z ↦ ⁅z, ·⁆`, as a linear map. -/
 def adLin : L →ₗ[K] (L →ₗ[K] L) :=
@@ -171,19 +172,21 @@ lemma mem_innerDerivations_iff (w : L →ₗ[K] L) :
   · rintro ⟨z, rfl⟩; exact ⟨z, fun x => by simp [adLin]⟩
   · rintro ⟨z, hz⟩; exact ⟨z, by ext x; simp [adLin, hz]⟩
 
-/-- **Over a field the projection `p₀` exists.** Some linear projection of
-`End(L)` onto the inner derivations has range in them and fixes them; no
-dimension hypothesis is needed. -/
-theorem exists_inner_projection :
+/-- **The projection `p₀` exists once the inner derivations have a complement.**
+Over any commutative ring, a complementary submodule `Q` of the inner derivations in
+`End(L)` gives a linear projection onto them that fixes them; no dimension hypothesis
+is needed. Over a field a complement always exists (`Submodule.exists_isCompl`). -/
+theorem exists_inner_projection
+    (hc : ∃ Q : Submodule K (L →ₗ[K] L), IsCompl (innerDerivations (K := K) (L := L)) Q) :
     ∃ p₀ : Module.End K (L →ₗ[K] L), (∀ w, IsInnerDerivation (p₀ w)) ∧
       ∀ w, IsInnerDerivation w → p₀ w = w := by
-  obtain ⟨Q, hQ⟩ := Submodule.exists_isCompl (innerDerivations (K := K) (L := L))
+  obtain ⟨Q, hQ⟩ := hc
   refine ⟨(innerDerivations (K := K) (L := L)).subtype ∘ₗ
       Submodule.linearProjOfIsCompl _ Q hQ, fun w => ?_, fun w hw => ?_⟩
   · exact (mem_innerDerivations_iff _).1 (Submodule.coe_mem _)
   · have hw' := (mem_innerDerivations_iff w).2 hw
     simp [Submodule.linearProjOfIsCompl_apply_left hQ ⟨w, hw'⟩]
 
-end Field
+end Complement
 
 end QOU.VariationalBicomplex

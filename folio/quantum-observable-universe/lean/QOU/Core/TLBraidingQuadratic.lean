@@ -1,6 +1,6 @@
 import Mathlib.Algebra.Algebra.Basic
-import Mathlib.Data.Matrix.Basic
-import Mathlib.LinearAlgebra.Matrix.Notation
+import Mathlib.LinearAlgebra.Pi
+import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NoncommRing
@@ -98,19 +98,25 @@ theorem inverse_of_quadratic {δ u : R} {e : E} (he : e * e = δ • e)
 
 /-! ### The standard two-dimensional representation -/
 
-/-- `e₁ = [[δ,1],[0,0]]`. -/
-def std₁ (δ : R) : Matrix (Fin 2) (Fin 2) R := !![δ, 1; 0, 0]
-/-- `e₂ = [[0,0],[1,δ]]`. -/
-def std₂ (δ : R) : Matrix (Fin 2) (Fin 2) R := !![0, 0; 1, δ]
+/-- `e₁ = [[δ,1],[0,0]]`, as an endomorphism of `R²`: `(x, y) ↦ (δx + y, 0)`. -/
+def std₁ (δ : R) : Module.End R (Fin 2 → R) :=
+  LinearMap.pi ![δ • LinearMap.proj 0 + LinearMap.proj 1, 0]
+/-- `e₂ = [[0,0],[1,δ]]`, as an endomorphism of `R²`: `(x, y) ↦ (0, x + δy)`. -/
+def std₂ (δ : R) : Module.End R (Fin 2 → R) :=
+  LinearMap.pi ![0, LinearMap.proj 0 + δ • LinearMap.proj 1]
 
 theorem stdRep (δ : R) : TLPair δ (std₁ δ) (std₂ δ) where
-  sq₁ := by ext i j; fin_cases i <;> fin_cases j <;> simp [std₁, Matrix.mul_apply, Fin.sum_univ_two]
-  sq₂ := by ext i j; fin_cases i <;> fin_cases j <;> simp [std₂, Matrix.mul_apply, Fin.sum_univ_two]
-  braid₁ := by ext i j; fin_cases i <;> fin_cases j <;> simp [std₁, std₂, Matrix.mul_apply, Fin.sum_univ_two]
-  braid₂ := by ext i j; fin_cases i <;> fin_cases j <;> simp [std₁, std₂, Matrix.mul_apply, Fin.sum_univ_two]
+  sq₁ := LinearMap.ext fun v => funext fun i => by
+    fin_cases i <;> simp [std₁]
+  sq₂ := LinearMap.ext fun v => funext fun i => by
+    fin_cases i <;> simp [std₂]
+  braid₁ := LinearMap.ext fun v => funext fun i => by
+    fin_cases i <;> simp [std₁, std₂]
+  braid₂ := LinearMap.ext fun v => funext fun i => by
+    fin_cases i <;> simp [std₁, std₂]
 
 theorem stdRep_noTorsion (δ c : R) (h : c • (std₁ δ - std₂ δ) = 0) : c = 0 := by
-  have := congrFun (congrFun h 0) 1
+  have := congrFun (LinearMap.congr_fun h (Pi.single 1 1)) 0
   simpa [std₁, std₂] using this
 
 /-- **Gap A, unconditional form.** In the standard representation, over any commutative
