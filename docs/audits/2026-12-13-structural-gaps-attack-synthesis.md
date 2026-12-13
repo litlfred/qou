@@ -409,3 +409,29 @@ where it computes, and PR.
 - Consequence for §9: item 1 is answered. E2 (Haag duality wording) moves up
   for the presheaf gap. F2's near-transparency of the bonded alpha word is a
   partial positive to carry into the accuracy-gap audit (PR 14125).
+
+### E3 — one-bit torsors (PR 14207, issue 14203): negative
+
+Preregistered; all three predictions held.
+
+- **Kummer classes over ℚ(d) are independent.** Chiral root [d² − 4], colour
+  3/3̄ [−1], Bring rulings [5]; no product of two is a square
+  (`MathlibExt/QuadraticClassIndependence.lean`). The bits merge only at
+  special d: d = 0 (q = i) identifies root with colour, d = ±3 root with the
+  Bring rulings.
+- **Braided form.** On U_q(sl₃), duality keeps the Hecke spectrum and swaps
+  W/W*; the mirror inverts the spectrum and keeps W. Neither bit is an
+  equivariant image of the other, even at d = 0.
+- **Bring.** Exact orbits on H¹(X; F₂) under A₅, S₅ and S₅ × reflection have no
+  size ≤ 2, so H¹^{A₅} = 0 is now computed, and a single A₅-breaking class is
+  not a ℤ/2 torsor at all.
+- **New.** Complex conjugation swaps two of three size-5 orbits (an
+  orientation bit on Bring). Lifts of the B₃ mirror to SL(2,ℝ) are exactly
+  λJ with λ² = −1 (`mirror_lift_iff`), so the mirror's lifts form the √−1
+  torsor while its action on the root is the d² − 4 torsor.
+- **Open.** Whether the braid mirror acts on the Hurwitz dart walk as Bring's
+  reflection.
+- Consequence: the three named choices stay three. §8's "one-bit torsor"
+  row is a negative; the surviving link is the mirror's two torsors (√−1 and
+  d² − 4), which ties colour to the chiral root through the mirror's lifts,
+  not through an isomorphism.
