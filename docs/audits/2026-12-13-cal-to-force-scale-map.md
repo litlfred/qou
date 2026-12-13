@@ -166,3 +166,21 @@ of these expressions. That is an identification or a conditional premise. What L
 that the *structure* of running (a group law) and the *coordinates* (braid eigenvalues) are
 ring-level facts, so a future identification "coupling = braid-coordinate expression" would
 transport the running law with it.
+
+## 9. Reverse assignment: hbar_q m_p as the physical f_pi (preregistered after contamination)
+
+Preregistration: `computations/probes/PREREGISTRATION_fpi_physical_hbar_reading.md`; probe
+`fpi_physical_hbar_reading_probe.py`. Chiral limit from CAL-3 m_pi with lattice l4bar.
+
+| c | F_pi = m_p c | F at l4bar 4.1 / 4.4 / 4.7 | F vs FLAG 86.2 | F_pi/F | verdict |
+|---|---|---|---|---|---|
+| hbar_q | 92.97 (+0.83 %) | 87.16 / 86.71 / 86.24 | +0.59 % | 1.072 | near-match (reading) |
+| o | 97.55 | 92.05 / 91.62 / 91.19 | +6.3 % | 1.065 | negative |
+| ln q | 97.90 | 92.43 / 92.00 / 91.57 | +6.7 % | 1.064 | negative |
+| s | 176.7 | 173.6 | +101 % | 1.018 | negative |
+| h | 196.2 | 193.3 | +124 % | 1.015 | negative |
+
+The hbar_q row passes both tests, best of five, and its F_pi/F = 1.072 sits inside the
+lattice range 1.062-1.077. It was seen before preregistration and uses the external l4bar,
+so it is a near-match of a reading, not Derived. To promote it would need: a proof or
+identification of F_pi/m_p = hbar_q, and a framework l4bar.
