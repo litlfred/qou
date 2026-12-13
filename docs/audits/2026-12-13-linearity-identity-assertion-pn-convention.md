@@ -38,8 +38,8 @@ lambda=[9] is that same number, 7.190163e-05.
 - The assertion is a test of the colour-blind convention, so under the canonical convention it
   reports a difference that is the colour weighting itself, not an extraction defect.
 - `all_interfaces_extract_below_1e-12` still passes (22 of 22), so the reduced-basis extraction is sound.
-- The committed witness is stale relative to the current script (script hash differs from the
-  recorded `3ae7bfa7af21`).
+- The committed witness (`computedAt` 2026-08-23) is older than the `pn_interface_offset_from_h` import in the
+  probe (owner ruling reaffirmed 2026-08-26). I did not verify the script hash.
 - The `pyhecke_native` hypothesis from the mass-producer thread is not supported.
 
 ## Proposed fix (not applied; needs the owner)
