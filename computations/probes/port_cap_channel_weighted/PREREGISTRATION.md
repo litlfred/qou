@@ -312,3 +312,30 @@ replacing the budget's edge term `½·Σ w_e` by the certified LP value (`live_p
 So the LP occupancy (at most 3 bonds per nucleon) binds light nuclei better and heavy nuclei far worse: in the
 bulk it allows 1.5 bonds per nucleon against the budget rule's 3 pair-weights. It is **not** wired. The earlier
 "6.95 % → 5.04 %" is a comparison with a retired rule and must not be quoted as an improvement over production.
+
+## Addendum F — hybrid "cap only where coordination is low" (preregistered 2026-12-13 ~23:05Z, before any run)
+
+Owner card 2026-12-13 22:56Z: "Go: preregister, then build".
+
+Baseline: live production `strong_contact_budget_mev`, whose pair term is `s * Σ_e w_e` with `s = 1/2`
+(uncapped sum over every edge of the evaluator's complex). Cell terms, Coulomb and shell are unchanged in every arm.
+
+Only the pair term is replaced by `Σ_e x_e w_e`. The crossover comes from the three-strand port count
+(each nucleon has 3 strand ports), fixed here and not tuned:
+
+- **F1 (primary).** `x_e = 1` if both endpoints of `e` have degree ≤ 3 in the complex (the 3-port cap can never
+  bind at either end, so every bond is fully occupied); otherwise `x_e = 1/2` (production).
+  The threshold 3 is the strand count; no other value is tried.
+- **F2 (secondary, reported whatever it shows).** `x_e = max(1/2, x_e^LP)`, with `x^LP` the certified
+  half-integral LP b-matching optimum (cap 3) already in `classical-arms.witness.json`.
+
+Nuclide set: the ten rows of `classical-arms.witness.json` (He4, C12, O16, Ca40, Fe56, Sn120, Pb208, U238, C13, N13).
+Frame: pre-shell and with production's shell term, both reported.
+
+Success, stated in advance: an arm counts as an improvement only if its mean |error| beats production on BOTH
+the light group (A ≤ 16) and the heavy group (A ≥ 40), with no nuclide worse than production by more than
+2 percentage points. Anything else is a scope-(a) negative. Not wired in either case; a positive would need a
+Lean class and an owner call before any Conditional row.
+
+Expectation recorded before running (degree census only, no binding computed): in this complex only He4 (all
+degree 3) and three isolated vertices (Fe56 ×2, Pb208 ×1) have degree ≤ 3, so F1 can move essentially only He4.
