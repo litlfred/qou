@@ -109,9 +109,13 @@ appears to be. This is a Reading.
     Classical.choice, Quot.sound (the main identity uses propext and
     Quot.sound only).
 - Still not done:
-  - In `H_n(q)`, the identity "Murphy product = full twist Δ²" is proved at
-    three strands only (`jmH3_prod_eq_fullTwist`); for general n it is the
-    standard Jucys–Murphy identity, not yet formalised here.
+  - DONE 2026-12-13 (owner "add in missing"): `HeckeTemperleyLieb/FullTwistMurphy.lean`.
+    In any monoid with braid and far-commutation relations (no quadratic
+    relation, no inverses), `halfTwist_sq_eq_murphy` proves Δ_n² = L₀ L₁ ⋯ L_{n−1}
+    for every n. `hecke_halfTwist_sq_eq_murphyProduct` specialises it to
+    `H_{n+1}(q)`, and `seminormalRep_halfTwist_sq` concludes that the full twist
+    Δ² acts on every shape μ as `q^{2c(μ)}`. Axioms: propext, Classical.choice,
+    Quot.sound; lean-direct rc 0.
   - A Lean instance that realises the Hecke channels as a balanced category,
     so that the two results above are formally the same statement.
   - A check that Yekutieli's surface-ordered correction reduces to this
