@@ -100,3 +100,24 @@ zero divisor modulo the earlier ones, or a failure at n = 1, 2 different from th
 
 Not claimed. Completeness of the SM operator basis stays a hypothesis class; nothing
 here is a Derived row.
+
+### Result of the preregistered test (numerical, run after the preregistration)
+
+Probe: `computations/probes/sm_operator_count/total_momentum_regularity_probe.py`.
+It compares the Hilbert function of A_n/(P_μ) with the coefficients of H_{A_n}(t)(1−t)⁴,
+which is what a regular sequence of four degree-1 elements gives. Exact integer
+arithmetic, ranks modulo the prime 32003.
+
+| n | degrees | A_n/(P) | H_{A_n}(1−t)⁴ | verdict |
+|---|---|---|---|---|
+| 1 | 0–4 | 1, 0, 0, 0, 0 | 1, 0, −1, 0, 0 | fails (preregistered) |
+| 2 | 0–4 | 1, 4, 9, 16, 25 | 1, 4, 8, 12, 16 | fails (preregistered) |
+| 3 | 0–6 | 1, 8, 33, 96, 225, 456, 833 | same | match |
+| 4 | 0–4 | 1, 12, 74, 316, 1059 | same | match |
+| 5 | 0–3 | 1, 16, 131, 736 | same | match |
+
+The exception set is exactly the preregistered one, {1, 2}. Scope: finitely many degrees,
+and a rank mod p bounds the rational rank only from above, so this is evidence for the
+claim, not a proof of it. The proof route (A_n is a normal toric ring, hence
+Cohen–Macaulay by Hochster 1972, so a dimension drop of 4 forces regularity) needs
+Cohen–Macaulayness, which Mathlib does not have.
