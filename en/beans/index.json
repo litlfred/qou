@@ -27168,7 +27168,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-13T04:16:27Z",
-      "updatedAt": "2026-12-13T11:13:00Z",
+      "updatedAt": "2026-12-13T15:47:10Z",
       "preview": "2026-12-13: step 1 done: OqMatDefs.lean (O_q(M_n) FRT quotient, relations, lift). Next: qdet for n=3, O_q(SL3), spanning by ordered monomials, then independence via a representation.\n\n2026-12-13 queued from Peter-Weyl thread: class SU3FundamentalWeights (w_{j+1}/w_j = q^2, h(u_ij S(u_kl)) = delta_il delta_jk w_j) as a named Conditional hypothesis; derive ratio from S^2(u_ij)=q^{2(i-j)}u_ij plus mo",
       "file": "beans/defs/qou-7l5v--o-qsl3-minimal-definition-pbw-normal-form-in-lean.md",
       "page": "qou-7l5v/"
@@ -36302,7 +36302,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-13T12:36:01Z",
-      "updatedAt": "2026-12-13T15:29:51Z",
+      "updatedAt": "2026-12-13T15:57:51Z",
       "preview": "GAP, open. The Form C two-loop defect delta = zeta(3) - Li3(q^-2) (FormCPinned) needs an all-orders resummation premise (H-resum).\n\nProved (Lean, unconditional, PR #14088): QOU.Archimedean.FormCDefectGerm.no_second_order_germ_log. delta has no second-order germ at q = 1, so no finite sum of terms analytic at q = 1 (finite graph, Habiro evaluation) equals it.\n\nOpen: which infinite sum produces delt",
       "file": "beans/defs/qou-amvo--gap-form-c-two-loop-defect-needs-an-all-orders-res.md",
       "page": "qou-amvo/"
@@ -39997,7 +39997,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-21T15:05:00Z",
-      "updatedAt": "2026-12-13T12:45:00Z",
+      "updatedAt": "2026-12-13T16:34:07Z",
       "preview": "Arc bk-crossing-coordination, item 3b→1 crux (PR #5346). The mass/binding ℏ_q-rung split was\nattacked in `computations/binding_mass_rung_derivation_probe.py` /\n`docs/audits/2026-08-21-binding-mass-rung-derivation.md`. What CLOSED:\n\n- **Traced** — the mass multiplier's `1/ℏ_q²` is the CAL-2 muon-anchor cusp factor\n  (`m_μ/m_e = Vol(4₁)/ℏ_q²`), not a free choice; the binding ansatz `B = m_e·Vol·M` d",
       "file": "beans/defs/qou-brng--derive-saturated-binding-fraction-equals-hbarq-sq.md",
       "page": "qou-brng/"
@@ -54543,7 +54543,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T06:50:21Z",
-      "updatedAt": "2026-12-13T12:45:00Z",
+      "updatedAt": "2026-12-13T16:34:07Z",
       "preview": "Opened from docs/audits/2026-12-04-binding-error-anatomy.md (owner card 2026-12-04, option B: open derivation work). Production B_pred now uses the corpus Coulomb (coulomb_energy_mev), so the residual is visible. Derive from the corpus; textbook coefficients are comparison only and must not be wired. Probe: computations/probes/binding_error_anatomy/. Related: qou-nvoq (A4 pairing = Delta_lambda ch",
       "file": "beans/defs/qou-h1e0--gap-production-strong-part-is-short-once-the-coulo.md",
       "page": "qou-h1e0/"
@@ -61960,7 +61960,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-13T13:59:56Z",
-      "updatedAt": "2026-12-13T14:39:56Z",
+      "updatedAt": "2026-12-13T16:09:04Z",
       "preview": "Owner 2026-12-13 13:58Z, thread 'Derive weak-mixing running period': 'CAL 123 should be pretty directly associated to alpha_i's...'; 13:59Z 'go'. Corpus today: alpha_EM (Bring-Schwinger at q0), sin2 via 3/8 at M_U, alpha_s via Lambda_QCD=(q0^2+2)m_p/[3]^2 all ride on CAL-2; m_pi (CAL-3) not used for alpha_s. CAL-1 is a unit and couplings are dimensionless, so map via dimensional-transmutation scal",
       "file": "beans/defs/qou-jpyb--cal-i-gauge-force-scale-lambda-i-test-whether-cal.md",
       "page": "qou-jpyb/"
@@ -104590,7 +104590,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-12T19:04:21Z",
-      "updatedAt": "2026-12-05T00:55:00Z",
+      "updatedAt": "2026-12-13T16:11:13Z",
       "preview": "**What is wrong.** `E₀`, the Q_β energy scale, had **two live forms** in\n`computations/qbeta/`, differing by `1/(1 − ℏ_q²) = 1.00991452` (**+0.9915 %**),\nwith no signal at either call site:\n\n| form | value | where |\n|---|---|---|\n| order-zero `m_e/(q(q−1))` | 4.18598136 MeV | most call sites, incl. the dashboard |\n| tower-summed `… /(1 − ℏ_q²)` | 4.22748336 MeV | `qbeta_bar_branch_refuted_probe.py",
       "file": "beans/defs/qou-y3bm--open-derivation-the-e-0-tower-sum-11-hbar-q2-is-ca.md",
       "page": "qou-y3bm/"

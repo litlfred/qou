@@ -877,7 +877,7 @@
 </tbody></table></div>
 <p><em>Dependent rows in the counts.</em> \(R_\infty h c\) (Form B and Form C) is \(\tfrac{1}{2}m_e c^2\alpha^2\), so its error is \(-2\times\) the \(\alpha_{\mathrm{EM}}^{-1}\) error. \(m_K\) is \((m_K/m_\pi)\times m_\pi\), so its error is the \(m_K/m_\pi\) error. The within-\(1\sigma\) and within-\(3\sigma\) counts of Categories 1 and 3 include these as dependent rows, not as independent tests. The \(\mathrm{CH_4}\) and \(\mathrm{CO_2}\) hits in Category 3 are fixed angles with no \(q\) (Table 3.3b).</p>
 <h3 id="2b-conditional-rows-and-the-conjectures-they-rest-on">2b. Conditional rows and the conjectures they rest on</h3>
-<p>A <strong>Conditional</strong> row is computed with no fitted parameter, but its derivation passes through a hypothesis that is not proved. Each such hypothesis is stated as a conjecture in the paper (section <em>Hypotheses behind the conditional predictions</em> of the Observations chapter, and elsewhere where it already existed) and formalised as a Lean class with no instance. A proof of the conjecture would make the row Derived; a refutation would remove it. Rows whose hypothesis is not yet stated as a paper conjecture are listed too, so the gap stays visible: 0 of 58 Conditional rows.</p>
+<p>A <strong>Conditional</strong> row is computed with no fitted parameter, but its derivation passes through a hypothesis that is not proved. Each such hypothesis is stated as a conjecture in the paper (section <em>Hypotheses behind the conditional predictions</em> of the Observations chapter, and elsewhere where it already existed) and formalised as a Lean class with no instance. A proof of the conjecture would make the row Derived; a refutation would remove it. Rows whose hypothesis is not yet stated as a paper conjecture are listed too, so the gap stays visible: 0 of 59 Conditional rows.</p>
 <div class="table-wrap"><table><thead><tr>
 <th style="text-align:left">Row</th>
 <th style="text-align:left">Paper conjecture(s)</th>
@@ -954,6 +954,12 @@
 <td style="text-align:left"><code>binding_one_cell_edge_share</code></td>
 <td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/one-cell-edge-share-rule.md">One-cell-edge share rule</a> (<code>conj:one-cell-edge-share-rule</code>); <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/three-strand-port-cap.md">Three-strand port cap of the production binding</a> (<code>conj:three-strand-port-cap</code>); <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/linear-spectral-measure.md">Linear spectral measure of the production pair weight</a> (<code>conj:linear-spectral-measure</code>)</td>
 <td style="text-align:left"><code>QOU.Core.OneCellEdgeShareRule</code>, <code>QOU.Nuclear.ProductionBindingHypotheses.ThreeStrandPortCap</code>, <code>QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure</code></td>
+<td style="text-align:left">—</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>binding_light_full_bond_share</code></td>
+<td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/three-strand-port-cap.md">Three-strand port cap of the production binding</a> (<code>conj:three-strand-port-cap</code>); <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/linear-spectral-measure.md">Linear spectral measure of the production pair weight</a> (<code>conj:linear-spectral-measure</code>); <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/strong-charge-symmetric.md">The strong part of the binding is charge symmetric</a> (<code>conj:strong-charge-symmetric</code>)</td>
+<td style="text-align:left"><code>QOU.Nuclear.ProductionBindingHypotheses.ThreeStrandPortCap</code>, <code>QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure</code>, <code>QOU.Nuclear.MirrorPlacement.StrongChargeSymmetric</code></td>
 <td style="text-align:left">—</td>
 </tr>
 <tr>
@@ -1356,6 +1362,12 @@
 <td style="text-align:left">3D tetrahedral production binding (production binding with bond share the Markov parameter on edges in at most one tetrahedron and 1/2 on the others)</td>
 </tr>
 <tr>
+<td style="text-align:left">binding with full bond share on A&lt;=4</td>
+<td style="text-align:left"><code>binding_light_full_bond_share</code></td>
+<td style="text-align:left">Conditional</td>
+<td style="text-align:left">3D tetrahedral production binding (production binding with bond share 1 (the cap3Strand occupancy) on every A&lt;=4 edge)</td>
+</tr>
+<tr>
 <td style="text-align:left">binding with unknown-mechanism bulk share</td>
 <td style="text-align:left"><code>binding_edge_share_unknown_mechanism</code></td>
 <td style="text-align:left">Conditional</td>
@@ -1635,6 +1647,12 @@
 <td style="text-align:left">A1 <code>ThreeStrandPortCap</code>; A2 <code>LinearSpectralMeasure</code>; A14 Edge-share alternatives</td>
 </tr>
 <tr>
+<td style="text-align:left"><code>binding_light_full_bond_share</code></td>
+<td style="text-align:left">Conditional</td>
+<td style="text-align:left"><code>conj:three-strand-port-cap</code>, <code>conj:linear-spectral-measure</code>, <code>conj:strong-charge-symmetric</code></td>
+<td style="text-align:left">A1 <code>ThreeStrandPortCap</code>; A2 <code>LinearSpectralMeasure</code></td>
+</tr>
+<tr>
 <td style="text-align:left"><code>binding_edge_share_unknown_mechanism</code></td>
 <td style="text-align:left">Conditional</td>
 <td style="text-align:left"><code>conj:edge-share-unknown-mechanism</code>, <code>conj:three-strand-port-cap</code>, <code>conj:linear-spectral-measure</code></td>
@@ -1732,14 +1750,14 @@
 <td style="text-align:left"><code>ThreeStrandPortCap</code>: bond share cap3Strand d = min(1, 3/d)</td>
 <td style="text-align:left"><code>QOU/Nuclear/ProductionBindingHypotheses.lean</code></td>
 <td style="text-align:left">PR #12800 (merged): derived from three placement premises, P1 one strand pair per bond, P2 saturation (min(3, d) pairs), P3 permutation invariance (premise class <code>SymmetricSaturatedStrandPlacement</code>, no instance). The production geometric-mean edge rule is not a joint occupancy when the end caps differ (<code>geomean_not_joint</code>).</td>
-<td style="text-align:left"><code>tetrahedral_3d_simplicial</code>, <code>nuclear_rest_mass_3d</code>, <code>binding_contact_budget</code>, <code>binding_one_cell_edge_share</code>, <code>binding_edge_share_unknown_mechanism</code>, <code>binding_pauli_ladder</code>, <code>binding_pauli_ladder_edge_share</code>, <code>q_beta_pauli_ladder</code>, <code>q_beta_pauli_pairing</code>, <code>binding_one_density</code>, <code>binding_one_density_octahedral</code>, <code>binding_one_density_octahedral_tf</code>, <code>binding_one_density_octahedral_tf_ladder</code></td>
+<td style="text-align:left"><code>tetrahedral_3d_simplicial</code>, <code>nuclear_rest_mass_3d</code>, <code>binding_contact_budget</code>, <code>binding_one_cell_edge_share</code>, <code>binding_light_full_bond_share</code>, <code>binding_edge_share_unknown_mechanism</code>, <code>binding_pauli_ladder</code>, <code>binding_pauli_ladder_edge_share</code>, <code>q_beta_pauli_ladder</code>, <code>q_beta_pauli_pairing</code>, <code>binding_one_density</code>, <code>binding_one_density_octahedral</code>, <code>binding_one_density_octahedral_tf</code>, <code>binding_one_density_octahedral_tf_ladder</code></td>
 </tr>
 <tr>
 <td style="text-align:left">A2</td>
 <td style="text-align:left"><code>LinearSpectralMeasure</code>: pair weight m_e·q·M₁(q⁻¹)·b₁</td>
 <td style="text-align:left"><code>QOU/Nuclear/ProductionBindingHypotheses.lean</code></td>
 <td style="text-align:left">PR #12800 (merged): holds exactly when the per-strand weight is q⁻¹ (<code>linearSpectralMeasure_rayleigh_iff</code>); one first-order 𝒟 step derives it, one 𝒟² step refutes it. The 1/ħ_q³ pole is proved.</td>
-<td style="text-align:left"><code>tetrahedral_3d_simplicial</code>, <code>nuclear_rest_mass_3d</code>, <code>binding_contact_budget</code>, <code>binding_min_port_budget</code>, <code>binding_one_cell_edge_share</code>, <code>binding_edge_share_unknown_mechanism</code>, <code>binding_pauli_ladder</code>, <code>binding_pauli_ladder_edge_share</code>, <code>q_beta_pauli_ladder</code>, <code>q_beta_pauli_pairing</code>, <code>binding_one_density</code>, <code>binding_one_density_octahedral</code>, <code>binding_one_density_octahedral_tf</code>, <code>binding_one_density_octahedral_tf_ladder</code></td>
+<td style="text-align:left"><code>tetrahedral_3d_simplicial</code>, <code>nuclear_rest_mass_3d</code>, <code>binding_contact_budget</code>, <code>binding_min_port_budget</code>, <code>binding_one_cell_edge_share</code>, <code>binding_light_full_bond_share</code>, <code>binding_edge_share_unknown_mechanism</code>, <code>binding_pauli_ladder</code>, <code>binding_pauli_ladder_edge_share</code>, <code>q_beta_pauli_ladder</code>, <code>q_beta_pauli_pairing</code>, <code>binding_one_density</code>, <code>binding_one_density_octahedral</code>, <code>binding_one_density_octahedral_tf</code>, <code>binding_one_density_octahedral_tf_ladder</code></td>
 </tr>
 <tr>
 <td style="text-align:left">A3</td>
@@ -2922,6 +2940,14 @@
 <td style="text-align:right">—</td>
 <td style="text-align:right"><code>2.91 %</code> mean, <code>2.14 %</code> weighted (light \(A \le 20\) <code>13.7 %</code> from <code>15.8 %</code>; with the Pauli ladder added the same share gives <code>5.84 %</code>)</td>
 <td style="text-align:right"><strong><a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">Conditional</a></strong> on <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/one-cell-edge-share-rule.md"><code>conj:one-cell-edge-share-rule</code></a>, <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/three-strand-port-cap.md"><code>conj:three-strand-port-cap</code></a>, <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/linear-spectral-measure.md"><code>conj:linear-spectral-measure</code></a>; depends on rows: 3D tetrahedral production binding</td>
+</tr>
+<tr>
+<td style="text-align:left">Full bond share on \(A \le 4\) (comparison column): bond share \(1\) on every edge, the proved three-strand occupancy \(\min(1, 3/d)\) at degree \(\le 3\), unpolarised pair weight; the scored rows and the bulk \(1/2\) are unchanged (²H <code>+2.41%</code>, ³H <code>+7.67%</code>, ³He <code>+8.35%</code>, ⁴He <code>-6.28%</code>; production on the same four <code>35.02%</code>)</td>
+<td style="text-align:right"><code>4</code></td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right"><code>6.18 %</code> mean</td>
+<td style="text-align:right"><strong><a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">Conditional</a></strong> on <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/three-strand-port-cap.md"><code>conj:three-strand-port-cap</code></a>, <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/linear-spectral-measure.md"><code>conj:linear-spectral-measure</code></a>, <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/strong-charge-symmetric.md"><code>conj:strong-charge-symmetric</code></a>; depends on rows: 3D tetrahedral production binding</td>
 </tr>
 <tr>
 <td style="text-align:left">Unknown-mechanism bulk share: bond share the Markov parameter on edges in at most one tetrahedron and the Markov parameter to the power \(\sqrt{2}\) on the others (equal to \(1/2\) to <code>0.032%</code>), no ladder (all \(A \ge 2\); same set and conventions as the one-cell row, which gives <code>2.91%</code>)</td>
@@ -5151,7 +5177,7 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard</code></pre>
 </tr>
 <tr>
 <td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/computations/scorecard-epistemic-status.witness.json"><code>computations/scorecard-epistemic-status.witness.json</code></a></td>
-<td style="text-align:right"><code>95ee8c58263c</code></td>
+<td style="text-align:right"><code>58c8cc9ee2df</code></td>
 <td style="text-align:left"><code>allPassed: true</code></td>
 <td style="text-align:left">§2, §3.1a, §3.2a, §3.3a, §3.4a, §3.7a–c (row labels)</td>
 </tr>
@@ -5238,6 +5264,12 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard</code></pre>
 <td style="text-align:right"><code>ec0f313ddac2</code></td>
 <td style="text-align:left">Audit witness (<code>verified</code>)</td>
 <td style="text-align:left">§3.2c (one-cell edge share row, conditional)</td>
+</tr>
+<tr>
+<td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/computations/probes/deuteron_spin_isospin_share/light-full-bond-share.witness.json"><code>computations/probes/deuteron_spin_isospin_share/light-full-bond-share.witness.json</code></a></td>
+<td style="text-align:right"><code>45c927cb96f3</code></td>
+<td style="text-align:left">Audit witness (<code>verified</code>)</td>
+<td style="text-align:left">§3.2c (full bond share on A&lt;=4 row, conditional)</td>
 </tr>
 <tr>
 <td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/computations/probes/edge_share_unknown_mechanism/edge-share-unknown-mechanism.witness.json"><code>computations/probes/edge_share_unknown_mechanism/edge-share-unknown-mechanism.witness.json</code></a></td>
