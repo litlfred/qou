@@ -135,3 +135,21 @@ Only the D2 ³H / ³He pair is informative (wired error below 1.49 %). The pair'
 1. The available data cannot separate the tower weights, except for the one exploratory D2 pair, which counts mildly against the TL weight 14/5.
 2. The two counts read off the hook block itself (paths and quantum dimension) both give `w₁ ≈ 2` and leave −0.35 %. Of everything tried in parts 1 to 5, they are the closest derived readings. They still need a functional that is not the Markov trace: part 4 showed the Markov trace forces `w_n = 1`. The gap `w₁ = 2.0` against the needed 2.4 is open (bean `qou-y3bm`, appended 2026-12-13).
 3. No new exact identity was used, so no Lean file was added for this part.
+
+## Part 6: literature first, and Habiro's level weights (owner 16:44Z *"Literature first"*, 16:46Z *"go"*)
+
+**Literature checked.** Held in full text: Masbaum 2003 (`agt-v3-n1-p17-p`), Wenzl 1988 (`wenzl1988`), Pimsner–Popa 1986 (`asens-1986-4-19-1-57-0`), Erlijman–Wenzl (`erlijman-wenzl-pjm-231-2`). Reference only (`folio/references/`): Habiro 2008 (`habiro2008`, open access at [arXiv math/0605314](https://arxiv.org/abs/math/0605314)), Jones 1983 (`jones1983`, scan at [EuDML](https://eudml.org/doc/143011), served from GDZ, which this container cannot reach), Goodman–de la Harpe–Jones 1989 (no open copy). Habiro was fetched once arXiv was allowed, and the owner uploaded the same paper; it is light-ingested (reference plus the one equation used below), per the light-ingest rule.
+
+**Order counting on the cyclotomic form.** Habiro's cyclotomic products have the form `Π_k (1 − q^{−k})²`, whose level-1 factor is `(1 − q⁻¹)² = x` exactly. A tower in that form keeps `w₁ = 1`, the Markov value. Levels 2 and up are `O(x²)` (level 2 is about `0.04·x`, against the `1.4·x` needed). This is a scope-(b) exclusion by order, the same invariant as part 1.
+
+**Habiro's level basis.** Preregistration `PREREGISTRATION-habiro-level-weights.md` (commit `dd18b2c45`); probe `probe_habiro_level_weights.py`, output `result_habiro_level_weights.json`. Source: Habiro 2008, Lemma 6.1, eq. (6.2): `V_n = Σ_{i=0}^{n} [n+i+1 choose 2i+1]_q P_i`, the colour-`n` module in the cyclotomic level basis `P_i`. Reading: `w_i(n) = [n+i+1 choose 2i+1]/[n+1]`.
+
+| reading | `n` | weights `w₀ … w_n` | cell vs target |
+|---|---|---|---|
+| H1 (nucleon block (2,1) is spin 1/2) | 1 | 1, 0.497 | **−1.825 %** |
+| H2 (three strands, top colour spin 3/2) | 3 | 1, 2.596, 1.554, 0.243 | **+0.203 %** |
+| control | 2 | 1, 1.350, 0.329 | −1.004 % |
+| control | 4 | 1, 4.289, 4.640, 1.714, 0.192 | +1.856 % |
+| control | 5 | 1, 6.504, 11.145, 7.217, 1.862, 0.157 | +4.042 % |
+
+**Hits: 0 of 2 readings.** Both land as preregistered: H1 below, H2 just above. H2 is the closest reading of all six parts (+0.20 %, from `w₁ = [5]/[2] = 2.596` against the 2.40 needed). It still fails the 0.1 % rule, and its two premises are underived: that a jet-tower level is Habiro's cyclotomic level, and that the nucleon reads as the top colour `n = 3` rather than its own block's spin 1/2 (H1, which is worse). It is not adopted. The `n = 2` control lands next to the one-flip count of part 4 (`[4]/[3] ≈ 1.35`), which is the same number.
