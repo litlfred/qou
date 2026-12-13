@@ -280,3 +280,30 @@ Gap: in End(V) = V ⊗ V* the adjoint pieces carry W⁺, W³, W⁻ (charges +1, 
 - Nothing in the model fixes that splitting. Choosing Δm to hit the measured ratio is a fit, so it is not used.
 - The gap is also 1.02σ against PDG 2024, 0.7σ against ATLAS and 0.5σ against CMS. It is therefore not yet evidence of a missing term.
 - The useful outcome is a target for a derived splitting. If the second doublet is adopted and its mass ratios ever come from traces, the test is whether they give Δm ≈ 70 GeV. That is a prediction, not a fit.
+
+## Correction: what Furey–Hughes actually supply (read in full, 2026-12-13)
+
+**What I claimed earlier.** In the second-doublet section above, in the thread, and in the owner card, I wrote that Furey–Hughes (arXiv 2210.10126) give two SM doublets: a left-right bidoublet from quaternionic triality, "dropping the reality condition".
+
+**What the paper says.** It is now held in full in `library/furey-hughes-2022-plb-831-137186/` (CC BY 4.0).
+- §3.2 recasts the SM Higgs as **one quaternion** h. Eq. (19) gives h in terms of φ⁰ and φ⁺, which is real dimension 4, so exactly one complex doublet.
+- Under tri(H) = su(2)_L ⊕ su(2)_R ⊕ su(2)_spin, this h transforms as a (2,2,1) bidoublet.
+- The su(2)_R is the **custodial** symmetry. It is restored when the isospin-pair Yukawas are set equal (f = b, g = d, §3.3). Breaking it gives the SM (2,1,1) doublet.
+- The fermions are taken in ℂ⊗ℍ, but the Higgs stays in ℍ. The paper never complexifies h.
+
+**So the earlier claim was wrong.** Furey–Hughes supply a custodial bidoublet made of **one** doublet, not a second doublet.
+
+**What still holds.**
+- The Lean result is unaffected. A = h·1 is a twist-fixed, mirror-odd direction (`SecondDoubletOddDirection.lean`).
+- The owner's choice to adopt a second doublet as a Reading is unaffected as a choice. Only its cited reason changes.
+- The nearest reason the paper suggests is ours, not theirs: put h in ℂ⊗ℍ, as the paper already does for the fermions. That gives 8 real components, which is two doublets. It is an analogy, not a result of the paper.
+
+**What may be contaminated.** These statements of the claim need fixing:
+- the second-doublet section above;
+- the owner-rulings row of 2026-12-13 22:00Z (corrected in the same commit);
+- the messages sent to the SM-36 and N-table threads (corrected by message);
+- my thread replies.
+
+**A side finding for the Δρ work.**
+- In Furey–Hughes, custodial breaking is exactly unequal isospin Yukawas, f ≠ b. That is the source of the SM's Δρ_top.
+- This fits the Δρ section above: the model's ([2]/2)² dressing is custodial-blind, so it cannot play the role of Δρ.

@@ -3116,6 +3116,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "chamseddine-connes-2008-why-sm" },
   { id: "chamseddine-connes-marcolli-2007" },
   { id: "furey2018" },
+  { id: "furey-hughes2022" },
   { id: "li-zhou-zhou-2019" },
   { id: "zhao-tang-wan-2021" },
   { id: "zhao-wu-ababekri-2023" },
