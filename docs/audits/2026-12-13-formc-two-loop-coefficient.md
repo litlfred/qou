@@ -242,3 +242,49 @@ order zero. Barnich–Brandt–Henneaux (hep-th/0002245, Phys. Rep. 338, 2000) u
 framework for local BRST cohomology. It is held as background for the slot question (premise 1)
 and is not used above. None of the three papers addresses premise 2 (statistics) or premise 3
 (continuum).
+
+## Addendum 4 (2026-12-13, 14:45Z): where Δ_B₃ comes from, if not from a finite graph
+
+Owner, relayed: *"work tractable"*. Question: Result 1 proves that `Δ_B₃ = ζ(3) − Li₃(q⁻²)` has no
+second-order germ at `q = 1`, so no finite set of graph values can produce it. What is the
+non-graph source?
+
+**Literature first.**
+
+- The non-analytic term is classical. It is the logarithmic term of the Bose–Einstein integral
+  `g₃(e^{−x}) = Li₃(e^{−x})` at small `x`: `Li₃(e^{−x}) = ζ(3) − ζ(2)x + (x²/2)(3/2 − log x) + O(x³)`.
+  J. E. Robinson, "Note on the Bose-Einstein integral functions", Phys. Rev. 83 (1951) 678;
+  NIST DLMF §25.12 (polylogarithm near `z = 1`). So `Δ_B₃ = ζ(2)x − (x²/2)(3/2 − log x) + O(x³)`,
+  which is the `x² log x` term in Result 1.
+- Where the logarithm comes from: in the Mellin form `Li₃(e^{−x}) = (2πi)⁻¹ ∫ Γ(s) ζ(s+3) x^{−s} ds`,
+  the pole of `Γ` at `s = −2` meets the pole of `ζ(s+3)` at the same point. A double pole gives
+  `x² log x`. Flajolet, Gourdon, Dumas, "Mellin transforms and asymptotics: harmonic sums",
+  Theoret. Comput. Sci. 144 (1995) 3–58, [hal inria-00074307](https://hal.archives-ouvertes.fr/inria-00074307).
+  The pole of `ζ(s+3)` exists only because the sum over `n` is infinite. Any truncation
+  `Σ_{n≤N} (1 − e^{−nx})/n³` is entire in `x` and has a germ of every order.
+  This matches the Lean proof of Result 1, where the obstruction is the unbounded harmonic sum `H_N`,
+  which is the tail of that series.
+- Physically, this is the infrared tail of a massless Bose gas. A massless boson in a plane has a
+  grand potential `∝ Li₃(z)`. The polylog order is dimension over dispersion order, `2/1 + 1`
+  (arXiv:1502.01360; Kapusta–Gale ch. 2–3). These were already cited in
+  `docs/audits/2026-12-04-formc-mellin-order.md`.
+
+**Corpus.** The corpus already holds this source and does not need a new premise.
+`QOU/Transcendental/MassTheory/FormCMasslessBoseLine.lean` derives `Δ_B₃` as the sum over all Bose
+indices of a massless plane with `E = w|k|`, conditional on the class `DiracZeroModeLine`
+(`deltaB3_eq_diracLine`, `delta_eq_deltaB3`). Two things come from earlier addenda:
+- the dispersion `E = w|k|` comes from the frame coaction (jet order 1, Addendum 2);
+- `Core/ZeroModeFirstOrder.lean` proves the step from `E² = w²k²` to `E = w k`.
+
+**Status of the item (F7 in the N-table re-sweep).**
+
+| | Status |
+|---|---|
+| No finite graph gives `Δ_B₃` | **Proved** (Result 1, Lean, unconditional) |
+| Source: an infinite sum over Bose indices (the `ζ(s+3)` pole, the infrared tail of a massless plane) | **Identified**, literature above |
+| `Δ_B₃` from the massless Bose line | **Conditional** on `DiracZeroModeLine`. Two premises remain: (1) the per-loop plane is the slot the two-loop term reads, (2) Bose statistics on it. Premise (3) (continuum plane, linear dispersion) is the choice of first-order calculus (A, I) from the frame coaction. |
+| `c₂ = habiroNorm q · Δ_B₃ / (π b₁)` | **Conditional** (unchanged) |
+
+So the route is not open in the sense "no candidate". It has one candidate, and that candidate is
+forced by Result 1: whatever produces `Δ_B₃` must sum infinitely many modes, and the massless
+Bose line does. What stays open is the two premises above. No measured value enters.
