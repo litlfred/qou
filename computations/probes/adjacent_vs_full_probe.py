@@ -428,5 +428,7 @@ if __name__ == "__main__":
     from witness_base import WitnessBuilder  # noqa: E402
     WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="python")
     witness["scriptFile"] = _os.path.basename(__file__)
-    out.write_text(json.dumps(witness, indent=2, default=str))
+    from qou_substrate.precision import f64_repr_strings  # noqa: E402
+    # float64 by construction (this probe's kernel is float): record at 53 bits
+    out.write_text(json.dumps(f64_repr_strings(witness), indent=2, default=str))
     print(f"\nWitness: {out}")
