@@ -40,16 +40,16 @@ theorem singlet_adjoint_channels {A : Type*} [Ring A] {R : Type*} [CommRing R] [
 /-- `prop:higgs-frobenius-nakayama`. -/
 theorem frobenius_nakayama {R : Type*} [CommRing R] [IsDomain R] (q qi : R) (hq : q * qi = 1)
     (hgen : q ^ 4 ≠ 1) :
-    (∀ x y, HiggsFrobeniusNakayama.tau q qi (x * y)
-        = HiggsFrobeniusNakayama.tau q qi (HiggsFrobeniusNakayama.nu q qi y * x)) ∧
-    (∀ y, (HiggsFrobeniusNakayama.nu q qi y) 0 1 = qi ^ 2 * y 0 1) ∧
-    (∀ y, (HiggsFrobeniusNakayama.nu q qi y) 1 0 = q ^ 2 * y 1 0) ∧
-    (∀ y, HiggsFrobeniusNakayama.nu q qi y = y ↔ y 0 1 = 0 ∧ y 1 0 = 0) ∧
-    HiggsFrobeniusNakayama.nu q qi 1 = 1 ∧
+    (∀ x y, HiggsFrobeniusNakayama.tau q qi (HiggsFrobeniusNakayama.E2.mul x y)
+        = HiggsFrobeniusNakayama.tau q qi (HiggsFrobeniusNakayama.E2.mul (HiggsFrobeniusNakayama.nu q qi y) x)) ∧
+    (∀ y, (HiggsFrobeniusNakayama.nu q qi y).b = qi ^ 2 * y.b) ∧
+    (∀ y, (HiggsFrobeniusNakayama.nu q qi y).c = q ^ 2 * y.c) ∧
+    (∀ y, HiggsFrobeniusNakayama.nu q qi y = y ↔ y.b = 0 ∧ y.c = 0) ∧
+    HiggsFrobeniusNakayama.nu q qi HiggsFrobeniusNakayama.E2.one = HiggsFrobeniusNakayama.E2.one ∧
     (∀ y, HiggsFrobeniusNakayama.tau q qi (HiggsFrobeniusNakayama.nu q qi y)
         = HiggsFrobeniusNakayama.tau q qi y) ∧
-    HiggsFrobeniusNakayama.tau q qi 1 = q + qi ∧
-    HiggsFrobeniusNakayama.tau q qi !![qi, 0; 0, -q] = 0 :=
+    HiggsFrobeniusNakayama.tau q qi HiggsFrobeniusNakayama.E2.one = q + qi ∧
+    HiggsFrobeniusNakayama.tau q qi (HiggsFrobeniusNakayama.E2.diag qi (-q)) = 0 :=
   ⟨HiggsFrobeniusNakayama.frobenius_twisted q qi hq,
    HiggsFrobeniusNakayama.nakayama_01 q qi,
    HiggsFrobeniusNakayama.nakayama_10 q qi,
