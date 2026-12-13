@@ -1257,6 +1257,7 @@ import QOU.Core.VacuumLoopExtension
 import QOU.Core.HeckeTranspose
 import QOU.Core.TLBraidingQuadratic
 import QOU.Core.ComponentChirality
+import QOU.PreTranscription.T0CausalChiralitySheaf
 import QOU.Core.VirtualProjection
 import QOU.Core.VolumeConjectureCuts
 import QOU.Core.WeakSpectralCompleteness

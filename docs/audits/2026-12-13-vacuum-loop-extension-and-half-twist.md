@@ -131,3 +131,36 @@ Literature, checked against the PDFs:
   - It is a statement about compatible root choices. It does not compute the limit of End(1).
 
 Not yet done: the corpus does not compute its own filtration-limit End(1), so whether it is connected is open. A standard observation, not formalised here: a braiding forces `C_{ij} = 0` for `i ≠ j`. For `X ∈ C_{ij}` we have `1_i ⊗ X = X` but `X ⊗ 1_i = 0`. So a braided multi-fusion category is a direct sum over its unit components.
+
+## 6. Chirality along the causality filtration
+
+`QOU/PreTranscription/T0CausalChiralitySheaf.lean` (sorry-free) builds on the corpus's causal prefix site, `prop:trace-prefix-causal-site` (`T0PrefixCausalSite.lean`). That site is a distributive lattice of causal histories with `⊥`, and it is covered by finite joins.
+
+Definitions:
+
+- A *vacuum presheaf* assigns a commutative ring `A a` to each stage, with ring maps restricting along `a ≤ b`, and a loop value `δ` that is stable under restriction.
+- A chirality choice at stage `a` is a root of `u² + δu + 1` in `A a`.
+
+Results:
+
+- `roots_binaryGluing`: suppose the vacuum rings glue over binary joins, i.e. `A(a ⊔ b) = A a ×_{A(a⊓b)} A b`. Then two choices that agree on the overlap glue to exactly one choice on the union.
+- `roots_isJoinSheaf`: if the vacuum rings form a sheaf for the finite-join coverage, then the chirality choices form a sheaf too.
+
+This puts the owner's compatibility requirement in precise form. Pieces that are separate at one stage and joined later must agree on their overlap. When the overlap ring is a domain, the only choices are `u` and `−u − δ` (§5), so agreement amounts to one sign per overlap. This is descent for the ℤ/2-torsor of roots, restricted to the finite-join coverage.
+
+What is assumed and not proved:
+
+- That the corpus's vacuum rings actually glue (the fibre-product condition) is a hypothesis here. The corpus has not computed `End(1)` stage by stage.
+
+Prior art (all in `folio/references`, except Christensen–Crane):
+
+| Source | What it gives |
+|---|---|
+| Birkhoff 1937 | finite distributive lattices are lattices of down-sets |
+| Nielsen–Plotkin–Winskel 1981 | event structures; configurations ordered by prefix |
+| Diekert 1990 | trace monoids and their prefix order |
+| Bombelli–Lee–Meyer–Sorkin 1987 | causal sets |
+| Christensen–Crane, *Causal sites as quantum geometry* (J. Math. Phys. 46, 2005; gr-qc/0410104) | sites built from causal order |
+| Johnstone 2002 (*Elephant*, C2.1) | coverages and the sheaf condition |
+
+The Christensen–Crane arXiv id was checked against arxiv.org. Its journal reference is recalled, not checked, and it has no `folio/references` entry yet.
