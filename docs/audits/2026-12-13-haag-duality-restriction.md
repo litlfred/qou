@@ -44,6 +44,10 @@ In a monoidal category, with region X and causal complement Y:
 - Only P6 uses the braiding. P1–P5 hold in any monoidal category. So the braided-versus-
   symmetric gap of Earnshaw–Sobociński does not sit in restriction; it sits in gluing (aether
   thread, Diekert–Métivier Projection Lemma).
-- Not shown: that the QU models satisfy Haag duality. Natural next check: Vect / Hilbert
-  spaces, where it is the double commutant theorem for End X ⊗ 1 in End X ⊗ End Y.
+- The axiom is satisfiable and not degenerate (follow-up, `MathlibExt/HaagDualityModels.lean`,
+  sorry-free): it holds for every pair of objects in sets (`haagDual_types`, using only constant
+  maps) and in vector spaces over a field with no finiteness (`haagDual_moduleCat`, via
+  `commutant_lTensor_eq_rTensor`: a map commuting with every `1 ⊗ g` is `f ⊗ 1`, using only
+  rank-one `g`; the tensor-factor case of the double commutant theorem). Both models are
+  symmetric. Not shown: Haag duality in a non-symmetric braided model, or in the QU models.
 - No content block, number or witness changes. No measured value enters.
