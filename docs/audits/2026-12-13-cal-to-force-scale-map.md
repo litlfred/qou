@@ -184,3 +184,27 @@ The hbar_q row passes both tests, best of five, and its F_pi/F = 1.072 sits insi
 lattice range 1.062-1.077. It was seen before preregistration and uses the external l4bar,
 so it is a near-match of a reading, not Derived. To promote it would need: a proof or
 identification of F_pi/m_p = hbar_q, and a framework l4bar.
+
+## 10. Two-loop running and the Λ invariant (Lean, 2026-12-13)
+
+File: `QOU/StandardModel/TwoLoopRunningInvariant.lean` (lean-direct exit 0, axioms
+`propext, Classical.choice, Quot.sound`). With `u = α⁻¹`, `t = ln μ`, and running
+`du/dt = b₀ + b₁/u`:
+
+| theorem | content |
+|---|---|
+| `hasDerivAt_F` | `F(u) = u/b₀ − (b₁/b₀²)·log(b₀u + b₁)` has `F' = u/(b₀u + b₁)` |
+| `F_straightens` | `F'·(b₀ + b₁/u) = 1`, so `F` turns the flow into a translation |
+| `lambda_invariant` | along any solution, `F(u(t)) − t` is constant: the two-loop Λ |
+| `F_one_loop` | at `b₁ = 0`, `F = u/b₀`, which is the one-loop additive law of `CouplingGroupLaws` |
+
+What this establishes is structural: at two loops, Λ is exactly the conserved coordinate of a flow
+that is additive in `u`, corrected by the `G_m` logarithm. That is the 2-dim (additive × multiplicative)
+law asked about in §8.
+
+What it does not give:
+- the values of `b₀` and `b₁`, which are standard SM group theory and are not derived from the corpus here;
+- a value of Λ, or of Λ/f_π, which is what the strong leg of the CAL reading still needs.
+
+The `exp` in `Λ = μ·exp(−F)` is left in log form. Lifting it to a ring-first divided-power statement is
+not attempted here.
