@@ -1,6 +1,5 @@
 ---
 # qou-cohd
-$schema: bean/1.0.0
 title: 'Handoff: QOU project coordinator, swarm state (2026-12-04; every thread keeps its own section)'
 status: in-progress
 type: task
@@ -9,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-04T15:20:00Z
-updated_at: 2026-12-12T12:30:00Z
+updated_at: 2026-12-13T12:22:47Z
 parent: qou-s028
 ---
 
@@ -1470,3 +1469,8 @@ Milestone qou-bukc 'Forces table complete', children qou-4eki, qou-7kxf, qou-fej
 
 ### SM term ledger (thread "Build SM term ledger with status", 2026-12-13)
 Claimed 2026-12-13 12:10Z. Goal: ONE ledger of every QOU standard-model term (26 params, 36 operator rows, N-register, E/S gap items) with status Derived/Conditional/Selected/Fit/Open, owner, bean, PR, missing step, plus what "exhausted" would require. Doc: docs/audits/2026-12-13-sm-term-ledger.md (PR in the thread). Scope: audit only, no claims changed, no measured value in any proof.
+
+
+
+### Derived-vs-Conditional audit (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuPeBmdRBni5JZUVQRXh3EgR, 2026-12-13)
+Bean qou-zjf8 (in-progress). Branch claude/project-thread-xwrzr2. Findings: none of the 13 Derived scorecard rows passes the strict rule (sorry-free, no uninstantiated class, no choice); muon bare row (+211 ppb, Conditional) present since 2026-11-24; Type-B muon (-1.025 ppb) Conditional, stale Derived wording in 5 places; wording PR + owner cards to follow.
