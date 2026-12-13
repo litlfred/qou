@@ -79,3 +79,42 @@ Why this is weak:
   the Casimir C_A that drives the non-abelian sign. The IBP result in this
   same PR gives one candidate link: the non-abelian Stokes defect is the
   exponential of a Casimir.
+
+## Can the Casimir fix the loop sign? (owner card 2026-12-13, "Derive the sign from Casimir")
+
+**Answer first: no, not on its own.** This is a scope (a) negative: no
+corpus-fixed Casimir channel gives both observed signs, so the β-sign rule
+above stays a Reading.
+
+The full twist acts on a channel by `q^(2k)`, with `k` the Casimir exponent
+(the content sum for a Hecke channel, `e1*e2` for a U(1) pair). Lean already
+proves this scalar on the symmetric and antisymmetric channels for every `n`
+(`FullTwistScalar.full_twist_sym`, `full_twist_antisym`). Its departure from
+classical is `q^(2k) - 1 = k*h + O(h^2)`, so its sign is the sign of `k`.
+Three rules were fixed in a preregistration before the probe ran
+(`computations/probes/vev_loop_sign_casimir/PREREGISTRATION.md`, commit
+`209c34782`). A wording fix to the h-expansion line was made after that commit
+and before the run; the rules and the pass criterion did not change.
+
+| rule | EM (observed +) | vev (observed −) | both? |
+|---|---|---|---|
+| C1: channel of the two lines that close the loop | − (fermion loop: `e·(−e)`) | − (`Λ²V`, content sum −1) | no |
+| C2: adjoint Casimir only, sign `−C_A` | none (`C_A = 0`) | − | no |
+| C3: sign of `−b₀` with Standard Model matter | + | − | yes, but excluded |
+
+- **C1** gets the vev right and the EM sign wrong. The corpus one-loop EM term
+  is a fermion loop (`em-coupling-form-b-additive`), a particle and an
+  antiparticle, whose twist exponent is negative. Choosing a same-sign pair
+  would flip it, but nothing in the corpus selects that pair, so it would be a
+  selection.
+- **C2** cannot decide the EM sign, because the U(1) adjoint Casimir is zero.
+- **C3** matches, but only because it imports the matter content (`n_f`,
+  `n_H`), which a Casimir alone does not supply. It is the β-sign Reading
+  restated.
+
+**What this tells us.** The sign difference between the two fixed points is
+not a property of one twist channel. If the β-sign rule is right, the sign
+comes from the balance between the gauge self-interaction (`C_A`) and the
+matter loops, and that balance needs the matter content as an input. Exact
+probe: `loop_sign_probe.py`, results in `loop_sign_results.json` (sympy,
+no floats).

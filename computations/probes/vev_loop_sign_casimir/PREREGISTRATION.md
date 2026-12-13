@@ -10,8 +10,7 @@ full-twist scalar on some channel fixed by the corpus, with no reference to data
 
 The full twist acts on a channel by `q^(2k)`, where `k` is the Casimir exponent
 (content sum for Hecke channels, `e1*e2` for a U(1) pair). Its departure from
-classical is `q^(2k) - 1 = 2k*h + O(h^2)` (with `h = q - 1/q`, leading order
-`q^(2k)-1 ~ k*h`). So the sign of the departure is the sign of `k`.
+classical is `q^(2k) - 1 = k*h + O(h^2)`, with `h = q - 1/q`. So the sign of the departure is the sign of `k`.
 Lean already proves the scalar on the symmetric and antisymmetric channels
 (`QOU.StandardModel.FullTwistScalar.full_twist_sym` / `full_twist_antisym`).
 
