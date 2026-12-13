@@ -654,6 +654,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "atiyah1978" },
 
   { id: "jimbo1986" },
+  { id: "crampe-poulain-dandecy2020" },
+  { id: "ariki-terasoma-yamada1993" },
 
   { id: "gellmann1962" },
 
@@ -2462,6 +2464,11 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "hikami-kirillov2003" },
   { id: "murakami2000yokota" },
   { id: "etingof-nikshych-ostrik2002" },
+  { id: "kim2005-motivic-siegel" },
+  { id: "serot-walecka1997-qhd" },
+  { id: "morrison-peters-snyder2010-d2n" },
+  { id: "etingof-kazhdan1996-quantization-i" },
+  { id: "hitchin1997-special-lagrangian" },
 
   // ── Johansson 2001 (discrete OPE ensembles / Plancherel edge + Bessel bounds) ──
   { id: "johansson2001" },
@@ -3519,6 +3526,9 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "cottingham1963" },
   { id: "foot1994" },
   { id: "franks1987" },
+  // 2026-12-13: MFW equality case and Morton-inequality application (upload light ingest).
+  { id: "gonzalez-meneses-manchon2013" },
+  { id: "brittenham-jensen2006" },
   { id: "geck2000" },
   { id: "harrison2002" },
   { id: "joyal1993" },
@@ -4211,6 +4221,10 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "diekert-rozenberg1995" },
   { id: "elrifai-morton1994" },
   { id: "diekert1990" },
+  // 2026-12-13: trace-monoid gluing, string diagrams, measures (upload light ingest).
+  { id: "diekert-metivier1997" },
+  { id: "earnshaw-sobocinski2023" },
+  { id: "abbes2022" },
   { id: "birkhoff1937" },
   { id: "nielsen-plotkin-winskel1981" },
   { id: "johnstone2002" },

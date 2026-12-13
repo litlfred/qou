@@ -169,11 +169,27 @@ Proved in `ThricePuncturedLineHalf.lean` (sorry-free; axioms at most `propext`, 
   framed weight q⁻²z_D equals q·(1 + q²)⁻¹, i.e. q times the S₃-image (1 − u)⁻¹ of u = −q². At q = 1 this
   is the point ½.
 - K5 (cited): the local KZ monodromy at 0 on V_l ⊗ V_½ is R₂₁R₁₂ (Drinfeld–Kohno), which we computed as
-  exactly q^(4L·S). Over ℤ the integral object is the R-matrix over ℤ[q^(±1/2)]. The KZ associator Φ_KZ
-  needs ℚ (ζ(2) and higher MZVs), so it has no integral form to use here.
+  exactly q^(4L·S). Over ℤ the integral object is the R-matrix over ℤ[q^(±1/2)]. Associators exist over
+  ℚ (Drinfeld; restated as Etingof–Kazhdan q-alg/9506005 Thm 1.1), so ζ(2) is not the obstruction. The
+  obstruction to a ℤ-form is denominators: the degree-2 term is ±(1/24)[t₁₂, t₂₃]
+  (ζ(2)/(2πi)² = −1/24). There is no integral associator to use here. (Corrected 2026-12-13 after a relay
+  from the uploads-literature thread, PR 14197. The earlier wording blamed ζ(2); the conclusion is
+  unchanged.)
 
 Limit (what is possible). Over ℤ there are no points, and the ½ does not exist. Over any R the ½ exists
 exactly when X has the point −1 (equivalently 2, or ½), and its q-deformation 1/[2] exists exactly when
 X has the point −q². This locates N43's ½ arithmetically. It does not derive it: Kim's method decides
 which points exist, not which weight a physical term carries, and the braid monodromy (the Betti/étale
 local monodromy) carries no ½. Scope (a).
+
+## Literature addendum (2026-12-13, from the uploads-literature thread, PR 14197)
+
+- Serot–Walecka, QHD review (nucl-th/9701058, ref `serot-walecka1997-qhd`, §§2–3). The Lorentz scalar
+  self-energy (attractive, couples to ρ_s) and the vector self-energy (repulsive, couples to ρ_B) are each
+  several hundred MeV. They cancel in the central potential and add in the spin-orbit potential. This is
+  the balanced case S = −V of `wellLS_balanced`, the factor 2 over vector-only. A corpus vector carrier
+  would need the opposite sign to the scalar in the central term and the same sign in the spin-orbit
+  term. The couplings there are fitted to saturation, so this is a template only and enters no proof.
+- Kim 2005 (math/0409456, ref `kim2005-motivic-siegel`) has now been read in full. It proves finiteness of
+  S-integral points only and does not compute X(ℤ[½]). That set is taken from Dan-Cohen–Wewers
+  (1209.0276), as cited above.
