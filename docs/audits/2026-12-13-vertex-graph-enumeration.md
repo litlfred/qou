@@ -271,3 +271,7 @@ Run: `NH=2 python3 decorated_enumeration.py …` (second doublet with the same l
 | H₂ Yukawas: Q u^c H₂, Q d^c H₂†, L e^c H₂†, L ν^c H₂ | 4 | none (flavour-changing neutral currents if present) |
 
 A symmetry H₂ → −H₂ would remove the last seven and keep six: rows 28 and 29 plus the H₂ self-quartic, which no row lists. Whether the corpus's Type-B reflection acts this way is not checked here.
+
+## 13. Does H_3(q) give the second doublet a sign flip? (preregistered, negative)
+
+Preregistration `computations/probes/h2_sign/PREREGISTRATION.md` (committed before the run); probe `h2_sign.py`, results `h2_sign_results.json`; exact arithmetic at q = 2. H sits on the (3) block and H₂ on the (2,1) block (rows 21, 28). The central involution u = 1 − 2e_(2,1) of H_3(q) (checked idempotent, central, u² = 1) is the natural candidate for H₂ → −H₂. In H_6(q) the product u ⊗ u on two field slots does **not** commute with the joining crossing T_3 (42 nonzero terms in the commutator), nor with the block-swap word T_3T_2T_4T_3. So the block sign is not conserved when two slots interact; H_3(q) alone gives no Z₂ forbidding the seven H₂-odd classes of §12 (mass and kinetic mixing, two odd quartics, four H₂ Yukawas). Scope (a): this concerns the block sign under a bare crossing. A symmetry that removes these terms would be a new premise, or would have to come from structure not tested here (for example, a specific choice of which vertex words are allowed).
