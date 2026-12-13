@@ -11,10 +11,18 @@ Run: python3 -I n64_probe.py   (sympy, mpmath; no floats in T2-T5)
 """
 import json
 import sys
+from pathlib import Path
 from itertools import permutations
 
 import sympy as sp
-import mpmath as mp
+_ROOT = Path(__file__).resolve().parents[3]
+for _p in (_ROOT / "tools" / "qou-substrate" / "python", _ROOT / "computations"):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
+
+import mpmath as mp  # noqa: E402
+from qou_substrate.constants import q_at  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 
 q = sp.symbols("q")
 H = q - 1 / q
@@ -149,8 +157,8 @@ def t2_t3_t4(cmax=8):
 
 
 def t6():
-    mp.mp.dps = 40
-    qq = mp.mpf("1.1099785827513808")  # proton pin string (comparison layer only)
+    set_compute_dps()
+    qq = mp.mpf(q_at())  # proton pin, live package constant (comparison layer only)
     lam = mp.log(qq)
     rows = []
     for c in range(1, 5):
