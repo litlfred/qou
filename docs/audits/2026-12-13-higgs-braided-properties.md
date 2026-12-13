@@ -144,3 +144,29 @@ The P1/P2 disagreement is not a contradiction: `[2] + h = 2q`, `[2] − h = 2q�
 `q` (`2 cosh λ`, `2 sinh λ`, `q = e^λ`). Reading: even part = mass condensate (survives
 `q = 1`), odd part = chirality-flipping connection (vanishes at `q = 1`). Added as item 5 of
 `prop:higgs-chiral-difference`; the paper remark is updated.
+
+## Observable checks of the carrier identifications (2026-12-13, owner question 18:07Z)
+
+Owner asked which observables can pin down the carriers and check that the model matches its
+identifications. Literature and corpus first: the corpus already states the W/Z ratio
+(`electroweak-higgs-torus-link-triplet.md` item, +174.7 ppm) and the Higgs mass formula
+(`observations/higgs-t28.md`). Nothing below is new compute except the sensitivity table, which
+re-evaluates that recorded formula; it is a sensitivity of a recorded number, not a new probe, so
+no preregistration gate was needed, and it changes no row.
+
+| Observable | Identification it tests | Status |
+|---|---|---|
+| `m_Z/m_W = (P_3/P_2)·([2]/2)^k`, `k = 2` | W = σ⁴, Z = σ⁶ slots, the step `P_3/P_2`, dressing exponent `k` | +170 ppm vs PDG 2024 (1.0σ), +137 ppm vs ATLAS 2024 (0.7σ), +58 ppm vs CMS 2024 (0.5σ), +971 ppm vs CDF 2022 (8.3σ) |
+| same, `k = 0, 1, 3` | the dressing exponent | −64σ, −32σ, +34σ (PDG). The data select `k = 2`, but choosing `k` because it fits is selection against the target; `k` is still underived (the corpus `N_v` uses `k = 1`) |
+| `m_W < m_Z < m_H` | ladder slots 4 < 6 < 8 | bare ladder order proved (`EWCarrierLadder.ladder_order_either_root`); consistent |
+| Higgs `J^{PC} = 0^{++}` (ATLAS/CMS) | H in the spin-involution singlet; only the mirror-even part of σ⁸ is self-conjugate | consistent; CP-odd admixture would contradict `boson_even_part_mirror` reading |
+| charges ±1, 0 and three longitudinal W/Z modes | Goldstone charge grading (`GoldstoneChargeGrading`) | consistent (counting only) |
+| `m_H` absolute | `6/5` and `C_loop` | 125.03–125.23 GeV across the three `C_loop` candidates vs 125.20 ± 0.11; not discriminating until `C_loop` is derived |
+| `cot θ_W` from the categorical Weinberg block | σ⁸ slot read as the pre-mixing B | `q⁻⁴ = 0.659` vs 1.823: fails as stated (recorded in the block) |
+| Higgs couplings ∝ mass (κ ≈ 1), h→γγ, h→Zγ, self-coupling κ_λ | Yukawa split `(v+h)·1` | no model number yet; not a test today |
+
+Two cautions. First, the measured W and Z masses are pole masses that carry about 1 % of
+electroweak radiative correction (Δr, the top-quark ρ term). A tree-shaped formula that agrees to
+170 ppm must therefore either contain those corrections in `([2]/2)^2` or be a coincidence at the
+1 % level; which one is not settled. Second, the sharpest live discriminator is the W-mass dispute:
+the identification sides with LEP/ATLAS/CMS and is 8σ from CDF.
