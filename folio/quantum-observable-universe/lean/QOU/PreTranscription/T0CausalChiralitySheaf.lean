@@ -115,6 +115,60 @@ theorem roots_isJoinSheaf (hV : V.toPresheaf.IsJoinSheaf) :
   rw [PrefixPresheaf.isJoinSheaf_iff] at hV ⊢
   exact ⟨V.roots_uniqueInitial hV.1, V.roots_binaryGluing hV.2⟩
 
+/-! ## Axiom (G): chirality descent, and the ℤ/2-torsor structure
+
+Owner ruling 2026-12-13 (small QOU axiom change): (R) the vacuum rings on causal prefixes form a
+presheaf of commutative rings keeping `δ` (the structure `VacuumPresheaf`), and (G) chirality
+roots that agree on an overlap glue to a unique root on the union (`ChiralityDescent`). (G) is
+weaker than binary gluing for the rings themselves (`chiralityDescent_of_ring_gluing`).
+
+The roots carry the involution `u ↦ −u − δ` (the partner root, `u⁻¹`), natural in restriction.
+Where `δ² − 4` is a unit it has no fixed point, and over a domain it is transitive: there the
+roots are a torsor under `ℤ/2`, the étale double cover `R[q]/(q² + δq + 1)` (cited: SGA 1 Exp. I;
+Milne, *Étale Cohomology*, III.4). (G) is the descent (sheaf) property of that torsor.
+-/
+
+/-- **Axiom (G).** Chirality roots that agree on the overlap of two causal prefixes glue to a
+unique root on their join. -/
+class ChiralityDescent : Prop where
+  glue : V.roots.BinaryGluing
+
+/-- Gluing of the vacuum rings implies (G). -/
+theorem chiralityDescent_of_ring_gluing (hG : V.toPresheaf.BinaryGluing) : V.ChiralityDescent :=
+  ⟨V.roots_binaryGluing hG⟩
+
+/-- The partner root `−u − δ`. -/
+def partner {a : α} (x : V.Root a) : V.Root a :=
+  ⟨-x.1 - V.δ a, by linear_combination x.2⟩
+
+theorem partner_partner {a : α} (x : V.Root a) : V.partner (V.partner x) = x :=
+  Subtype.ext (by simp [partner])
+
+/-- The partner involution commutes with restriction. -/
+theorem partner_res {a b : α} (h : a ≤ b) (x : V.Root b) :
+    V.roots.res h (V.partner x) = V.partner (V.roots.res h x) :=
+  Subtype.ext (by simp [roots, partner, map_sub, map_neg, V.res_δ])
+
+/-- Where `δ² − 4` is a unit (and the ring is nontrivial) the partner involution is free. -/
+theorem partner_ne {a : α} [Nontrivial (V.ring a)] (hu : IsUnit (V.δ a ^ 2 - 4))
+    (x : V.Root a) : V.partner x ≠ x := by
+  intro hx
+  have h0 : 2 * x.1 + V.δ a = 0 := by
+    have := congrArg Subtype.val hx
+    simp only [partner] at this
+    linear_combination -this
+  have hsq : V.δ a ^ 2 - 4 = (2 * x.1 + V.δ a) ^ 2 := by linear_combination -4 * x.2
+  rw [hsq, h0] at hu
+  simp at hu
+
+/-- Over a domain the partner involution is transitive: any two roots are equal or partners. -/
+theorem eq_or_partner {a : α} [IsDomain (V.ring a)] (x y : V.Root a) :
+    y = x ∨ y = V.partner x := by
+  have hm : (y.1 - x.1) * (y.1 - (-x.1 - V.δ a)) = 0 := by linear_combination y.2 - x.2
+  rcases mul_eq_zero.mp hm with h | h
+  · exact Or.inl (Subtype.ext (sub_eq_zero.mp h))
+  · exact Or.inr (Subtype.ext (sub_eq_zero.mp h))
+
 end VacuumPresheaf
 
 end QOU.PreTranscription.T0CausalChiralitySheaf

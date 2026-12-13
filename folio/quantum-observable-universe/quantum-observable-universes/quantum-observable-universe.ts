@@ -18,13 +18,19 @@ export default definition({
     "def:snake-identity",
     "unital-groebner-bases:def:admissible-system",
   ],
-  cites: ["reshetikhin-turaev1990"],
+  cites: ["reshetikhin-turaev1990", "johnstone2002", "milne2013"],
   examples: ["ex:qou-su2", "ex:c-quantum-observable-universe", "ex:c-quantum-universe", "rem:yekutieli-stokes"],
   rendered: [
     { mime: "image/svg+xml", url: "rendered/quantum-observable-universe-0.svg", blockIndex: 0, hash: "6d717475f32e" },
     { mime: "image/svg+xml", url: "rendered/quantum-observable-universe-1.svg", blockIndex: 1, hash: "198957633587" },
   ],
   authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-13",
+      body:
+        "Condition 6 (causal chirality descent) added on the owner's instruction 2026-12-13 18:54Z, verbatim: \"do small QOU axiom change...  presheaf and roots on overlap\". Lean: (R) is the structure `QOU.PreTranscription.T0CausalChiralitySheaf.VacuumPresheaf`, (G) the class `VacuumPresheaf.ChiralityDescent`; the torsor facts are `partner_ne`, `eq_or_partner`, `partner_res`. The core structure `QuantumObservableUniverse` carries no prefix lattice, so condition 6 is stated over a chosen vacuum presheaf and is not yet a field of that structure. PR 14117.",
+    },
     {
       kind: "note",
       date: "2026-11-20",
