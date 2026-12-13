@@ -127,3 +127,12 @@ Probe: `computations/standard_model/pmns_trimaximal_gt_basis_probe.py`. Witness:
 Comparison only, after the verdict: PDG sin²θ₁₃ ≈ 0.022 matches no row. **N57 stays.**
 
 **What P2, P2b and P4 localise.** The ambiguity sits in the **charged-lepton Z₃ lift**, not in the neutrino group. The rows that fix strand 3 reproduce P2's two values exactly, even though the neutrino side changed from a Hecke Klein pair to a GT basis. The only Z₃ that respects the colour/weak split is the colour 3-cycle that fixes the weak strand, and it gives θ₁₃ = 0 at every q. So the split cannot be the extra ingredient. Any nonzero θ₁₃ from this machinery needs a Z₃ that mixes colour and weak strands, and nothing in Bring or A₄ data picks one; picking one is a named premise. This sharpens N57: what remains to derive is now the charged-lepton residual generator, not "θ₁₃" in general.
+
+## P5 — residual-symmetry equivariance for the charged-lepton Z₃ (preregistered 17:55Z)
+
+Probe: `computations/standard_model/pmns_charged_lepton_z3_equivariance_probe.py`. Witness: `pmns-charged-lepton-z3-equivariance.witness.json`. The permutation arithmetic is exact.
+
+- **Question 1 passes. The subgroup is derived from the premises.** Of the four Z₃ subgroups of S₄, two are invariant under (12): the colour 3-cycle that fixes the weak strand, and ⟨(1 2 4)⟩ = ⟨(1 4 2)⟩, which fixes colour strand 3. Exactly one of the two mixes colour and weak strands, and it is the one that fixes the colour strand not moved by G_ν. Given the colour/weak split, a weak generation strand and G_ν = ⟨(12)⟩, the charged-lepton subgroup is forced.
+- **Question 2 fails. The orientation of the generator is left open.** The two generators lift along different reduced words, [1,2,3,2] and [2,3,2,1], and give sin²θ₁₃ = 0.00259780717170629 and 0.00393805102301673 at q₀. Both values come from the q-deformation alone: at q → 1 the entry is exactly 0, and the pattern there is (0, 8/9, 1/9) in the first row, which is not TBM. The orientation is a named premise. Chirality may be the place to derive it, since the corpus fixes one braid orientation for the photon, but that is not tested here.
+
+Comparison only, after the verdict: PDG sin²θ₁₃ ≈ 0.0220. Both orientations fall short, by a factor of 8.5 and of 5.6. **N57 narrows to the orientation of the charged-lepton generator, and neither orientation reaches the measured size.** So the q-deformation is not the main source of θ₁₃ in this setting. Any premise that fixes the orientation still leaves the size unexplained.
