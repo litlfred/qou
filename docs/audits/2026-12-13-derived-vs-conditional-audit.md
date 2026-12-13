@@ -117,3 +117,26 @@ q₀-dependent rows or none.
 More strands give larger "atoms" but no new relation: the S-polynomial table showed more strands
 add no new relation, and none of the Conditional classes above is discharged by a larger braid.
 The classes are discharged by deriving their choice fields, not by more strands.
+
+## 6. Per-row blocking choice and owner (owner cards 2026-12-13: relabel all 13; split identification from choice)
+
+After the relabel the scorecard reads Calibration 3, Derived 0, Selected 5, Conditional 71,
+Unclassified 8. Rows are grouped by the choice that blocks them; deriving that choice is what
+turns the group Derived. Owner thread is where the work is routed.
+
+| Group | Rows | Blocking choice (what must be derived) | Owner thread |
+|---|---|---|---|
+| G1 Lepton pin | m_mu, m_mu_type_b, delta_m_np_strong_type_b, m_n_borromean_quadrupole, delta_m_np_borromean_quadrupole, q_beta_borromean_quadrupole | D7: the fitted 12 in m_p/m_e = 2(Vol/ħ²)F_Bor − 12 (and for Type-B the scale Λ_Bor = 8G m_e and shift 12 → 12 − δk) | Close mass-tower and nuclear named choices |
+| G2 Koide | m_tau_over_m_e | the Koide balance hbal (UntwistedYukawaProjectorBridge, no instance) | Derive quark and neutrino masses |
+| G3 Decay functional | q_beta_free_neutron, m_n, delta_m_np, m_n_em_insertion, kashaev_hbar_readout, beta_tm_rows, q_beta_nine_strand, q_beta_tritium_15_strand, rank_two_fermi_hop_qbeta, sylvester_blob_qbeta_qalpha | D1/D2/D5: the reading that the weak amplitude is the weight-trace functional on the selected V³ elements; D8 ħ-derivative reading; nine-strand and tritium closures | Close mass-tower and nuclear named choices |
+| G4 Production binding | binding_pauli_ladder(+_edge_share), binding_one_cell_edge_share, binding_edge_share_unknown_mechanism, q_beta_pauli_ladder, q_beta_pauli_pairing, binding_min_port_budget, binding_contact_budget, tetrahedral_3d_simplicial, nuclear_rest_mass_3d, binding_one_density(+3 octahedral variants), deuteron_counit_skein, ruled_trace_2h | A1 ThreeStrandPortCap (premise SymmetricSaturatedStrandPlacement), A2 LinearSpectralMeasure, the bond/edge-share rule (six classes, consolidation C2), shell term A15, StrongChargeSymmetric | Close mass-tower and nuclear named choices |
+| G5 Coulomb | coulomb_3h_3he_watson_fcc, coulomb_3h_3he_fcc_poisson, mirror_coulomb_cell_q0sq, mirror_coulomb_site_sum, mirror_coulomb_watson_fcc, dd_mirror_split_fcc, dd_mirror_split_watson_fcc, be8_wkb_width | the charge-geometry choice: uniform sphere r₀^FCC vs Watson blob with d_Bor = 8G_q ħc/m_p (consolidation C6) vs site packing; α-preformation unity | this thread |
+| G6 α_EM | alpha_form_b, alpha_form_c, rydberg_form_b, rydberg_form_c | the two-loop Bloch–Schwinger coefficient | Derive two-loop alpha coefficient |
+| G7 Weak scale | v_weak, and through it tau_n_*, ft_00, t_half_* | the Bring–Schwinger fixed point v = N_v m_p (the integer N_v) | Derive Higgs prefactor and weak-scale integer |
+| G8 Weak axial | g_a_zero, g_a_shared_g, mu_p_mu_n, v_ud_cayley, tau_n_* (5), ft_00_superallowed, t_half_3h_mirror, t_half_137cs_1u | the Cayley parametrisation of g_A and V_ud, the shared G, the outer/inner radiative dressing, FCC Gamow–Teller selection | Derive CKM and PMNS texture parameters (V_ud); rest unowned, this thread |
+| G9 Charge and EW boundary | charge_Q, ew_cartan_sin2tw_boundary | the charge reading Q = writhe/2 and named choices N34, N46, N37; α₁ = α₂ at the boundary | Close fundamental named choices; Derive weak-mixing running period |
+| G10 Baryon number | gamma_p_kms | baryon-number superselection | Fix strong-CP and colour-bridge classes |
+| G11 Collision and network | bbn_mass5_gap, bbn_mass8_gap, fusion_li6_sign, fusion_12rxn_signs, nn_scatt_sign_dichotomy, nn_1s0_rebound_sign, high_energy_folding_rebound, proton_polarizability_signs, network_cycle_rank_jump, deconfinement_thresholds | Tait-cap bond count nTait = min(C(A,2), 3⌊A/2⌋); a_t > 0; saddle ansatz; fold choices; Category-6 hypotheses; TL cycle-rank step | this thread |
+
+The field-level split (identification field versus choice field, class by class) is the next
+step; this table names the choice each group is waiting on.
