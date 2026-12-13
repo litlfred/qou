@@ -159,3 +159,41 @@ alone, does not supply the non-quartet correction. The Li6 over-binding (product
 He4 is −28.7 %) needs a different source; candidates not tested here: the deuteron-pair share
 (production 2H is exactly half the unbudgeted pair, `2026-12-05-light-nuclei-twist-test.md`) and the
 alpha–d separation, which AME puts at 1.47 MeV.
+
+---
+
+## Addendum C: C2 on complete octahedra, C2 + Q6 combined, load-conserving quartets D. All fail
+
+Run as backups of the card's other options. Preregistered in Addendum C (commit `bb9f186eb`) before
+any number. Probe `addendum_c_probe.py`, output `addendum_c.out.txt`, witness `addendum-c.witness.json`.
+
+| mean \|error\| % | spikes | flat 17–58 | primary A ≤ 16 | primary A ≥ 40 | Li6 | U238 | bar |
+|---|---|---|---|---|---|---|---|
+| production | 22.13 | 11.11 | 17.79 | 5.76 | +1.6 | −0.04 | — |
+| C2 | 20.84 | 8.28 | 16.38 | 4.62 | +2.8 | +5.09 | fail (U238, flat −2.83) |
+| C2o (complete octahedra only) | 21.07 | 9.17 | 16.46 | 4.51 | +1.6 | +4.26 | fail (U238, flat −1.94) |
+| Q6 | 11.19 | 8.75 | 8.33 | 4.98 | +21.5 | −0.04 | fail (Li6) |
+| C2 + Q6 | **9.91** | **6.88** | **7.67** | 4.89 | +22.6 | +5.09 | fail (Li6, U238) |
+| C2o + Q6 | 10.14 | 7.66 | 7.75 | 4.77 | +21.5 | +4.26 | fail (Li6, U238) |
+| D (load-conserving quartets) | 20.28 | 12.89 | 16.98 | 6.90 | +8.8 | −0.04 | fail (Li6, spikes) |
+
+All forecasts held. Readings:
+
+1. **Restricting C2 to complete octahedra does not fix its heavy end.** It removes 15 % of the U238
+   diagonals (414 of 488 survive) and moves U238 only +5.09 → +4.26 %. Complete octahedra grow with the
+   volume, so the cell-pair reading stays extensive; the fall-off production gets right at U238 is
+   not a surface effect of C2.
+2. **C2 + Q6 is the best combination found in this arc and still fails.** It brings the spikes to
+   9.9 %, the flat band to 6.9 % and the light primaries to 7.7 %, from 22.1, 11.1 and 17.8. The two
+   failures are the same as its parts: Li6 (+22.6 %) from Q6 and U238 (+5.1 %) from C2.
+3. **D (Q6's gain paid for by conserving each quartet member's load) loses the gain.** Li6 moves
+   +21.5 → +8.8 % (identical to Q6s, as predicted: its members have degree ≤ 6, so outside share 0),
+   but C12 to Ar36 end below production (C12 −24.9 %, Ca40 −13.4 %). With load conserved, a quartet
+   only re-weights bonds that are nearly equal in weight, so there is no net gain except where degree
+   is below 6.
+
+Scope (a) for all six arms. Nothing wired, no Lean class. With Addenda A to C, every derived
+correction for Li6 (Q6s, Q6s+, D) also removes the spike gain, because each one is tied to the
+quartet's own bonds. The Li6 excess looks like it belongs to the two nucleons outside the quartet
+(production's α–d binding, compared with AME's measured 1.47 MeV separation, comparison only), and
+no rule here acts on them alone.
