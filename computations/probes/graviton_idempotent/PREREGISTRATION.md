@@ -26,3 +26,10 @@ Written before any Lean or probe is run. Not blind: the algebra (G1 below) was s
 - No Conditional row, no number in the paper moves. No measured value in any proof.
 - Literature comparison (S_cell vs a cosmological constant in Planck units, Dupuis-Girelli
   q = exp(-hbar G sqrt(Lambda)/c)) is a comparison line only.
+
+## Addendum, post hoc (not preregistered): bidoublet probe
+
+`bidoublet_probe.py` was written and run after the hypotheses above, so it is a post-hoc check, not a preregistered test.
+Setup: X = M_2 over Q, vacuum id, copoint tr, s = P_+(r (x) r) on the residual sl(2).
+Outcome: rank r = 3, d = 3, all `def:graviton` equations hold, rank g = 5, g commutes with two generic conjugations,
+[2]^2 - 1 = [3] and [3]^2 = [5] + [3] + 1 symbolically. Lean counterpart: `bidoublet_graviton_ne_zero`.
