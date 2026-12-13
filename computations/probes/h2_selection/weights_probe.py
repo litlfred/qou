@@ -1,9 +1,11 @@
 """Closed-diagram weights of H2 term types; formula vs exact chain trace (k=2,3) at q=2."""
 import json
 from fractions import Fraction as F
-from decimal import Decimal, getcontext
-getcontext().prec = 30
-def nstr(f, n=12): return f'{Decimal(f.numerator)/Decimal(f.denominator):.{n}g}'
+def nstr(f, n=12):
+    # exact integer decimal expansion (no float, no precision context)
+    scaled = (f.numerator * 10 ** n) // f.denominator
+    s = str(scaled).rjust(n + 1, '0')
+    return s[:-n] + '.' + s[-n:]
 def w3(q): return (q**4 + 1) / (q**2 + 1)**2
 def w21(q): return 2 * q**2 / (q**2 + 1)**2
 def z(q): return q**3 / (q**2 + 1)
