@@ -180,6 +180,49 @@ theorem mirror_splitIdem (r u : R) (hu : u * (2 * r) = 1) :
   rw [map_mul, map_add, mirror_of, mirror_of, mirror_h]
   linear_combination hu'
 
+/-! ### The Kauffman step: adjoin `A` with `A² = −q`
+
+Kauffman (1987, Prop. 2.5) uses the loop value `−A² − A⁻²` and the curl
+factor `−A³`. With `A² = −q` (the normalisation of Morrison–Peters–Snyder,
+where the crossing is `i q^{1/2}·id − i q^{−1/2}·(cup–cap)`), that loop value is
+`q + q⁻¹ = −d`. This gives the tower `R ⊂ S ⊂ S[A]/(A² + q)`, each step free
+of rank 2. -/
+
+/-- The polynomial `X² + q` over `S`. -/
+noncomputable def kauffmanPoly : (Ext d)[X] := X ^ 2 + C (q d)
+
+/-- `S[A]/(A² + q)`. -/
+abbrev KExt := AdjoinRoot (kauffmanPoly d)
+
+/-- The Kauffman variable `A`. -/
+noncomputable def kA : KExt d := AdjoinRoot.root (kauffmanPoly d)
+
+/-- The image of an element of `S` in `S[A]`. -/
+noncomputable abbrev ι : Ext d →+* KExt d := AdjoinRoot.of (kauffmanPoly d)
+
+theorem kA_sq : kA d ^ 2 = -ι d (q d) := by
+  have := AdjoinRoot.eval₂_root (kauffmanPoly d)
+  simp only [kauffmanPoly, Polynomial.eval₂_add, Polynomial.eval₂_X_pow,
+    Polynomial.eval₂_C] at this
+  unfold kA ι kauffmanPoly at *; linear_combination this
+
+/-- The inverse of `A` is `−A q⁻¹`. -/
+noncomputable def kAInv : KExt d := -(kA d * ι d (qInv d))
+
+theorem kA_mul_kAInv : kA d * kAInv d = 1 := by
+  have h1 : ι d (q d) * ι d (qInv d) = 1 := by rw [← map_mul, q_mul_qInv, map_one]
+  unfold kAInv
+  linear_combination -ι d (qInv d) * kA_sq d + h1
+
+/-- Kauffman's loop value `−A² − A⁻²` equals `q + q⁻¹ = −d`. -/
+theorem kauffman_loop :
+    -(kA d ^ 2) - kAInv d ^ 2 = -ι d (AdjoinRoot.of (loopPoly d) d) := by
+  have h1 : ι d (q d) * ι d (qInv d) = 1 := by rw [← map_mul, q_mul_qInv, map_one]
+  have h2 : ι d (q d) + ι d (qInv d) = -ι d (AdjoinRoot.of (loopPoly d) d) := by
+    rw [← map_add, q_add_qInv, map_neg]
+  unfold kAInv
+  linear_combination (-1 - ι d (qInv d) ^ 2) * kA_sq d + h2 + ι d (qInv d) * h1
+
 variable [Nontrivial R]
 
 /-- `S` is free over `R` with basis `{1, q}`. -/
