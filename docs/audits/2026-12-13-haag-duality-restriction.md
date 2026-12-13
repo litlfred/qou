@@ -51,3 +51,23 @@ In a monoidal category, with region X and causal complement Y:
   rank-one `g`; the tensor-factor case of the double commutant theorem). Both models are
   symmetric. Not shown: Haag duality in a non-symmetric braided model, or in the QU models.
 - No content block, number or witness changes. No measured value enters.
+
+## Braided-model test: the factor condition (negative for graded spaces)
+
+Lean (`HaagDualityRestriction.lean`, section Factor, sorry-free): under Haag duality every
+central `z ∈ End Y` gives `X ◁ z = f ▷ Y` (`haagDual_central`); with a split vacuum,
+`X ◁ z = (X ◁ c) ▷ Y` up to unitors, where `c = η ≫ z ≫ ε ∈ End 𝟙` is the vacuum scalar of `z`
+(`haagDual_factor`). So the complement must act like a factor: a central element that is not a
+vacuum scalar on `X ⊗ Y` breaks Haag duality.
+
+Instance (hand argument, NOT Lean-checked; the general theorem above is): graded vector spaces
+(`Z/n`-graded, any braiding, including the anyonic non-symmetric ones; Haag duality does not use
+the braiding). Take `X = W = k₀ ⊕ k₁`. Degree-preserving endomorphisms of `W` are diagonal, so the
+degree projection `p₁` is central. With `η : k₀ → W`, `ε : W → k₀` the split vacuum,
+`c = η ≫ p₁ ≫ ε = 0`, so Haag duality would force `X ◁ p₁ = 0`, but `X ⊗ k₁ ≠ 0`. Haag duality
+fails. Scope (a): this excludes complements with several inequivalent simple summands, not
+braided models as such; Haag duality can still hold for a simple (or isotypic) complement.
+
+Consequence for the QU presheaf: on open objects, the axiom to adopt is "Haag duality for
+complements whose endomorphism algebra is a factor", matching algebraic QFT, where local algebras
+are factors. Whether the QU complements are factors is not checked.

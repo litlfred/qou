@@ -178,6 +178,43 @@ theorem haagDual_iff_vacuumRestrict (hv : η ≫ ε = 𝟙 _) :
 
 end Vacuum
 
+/-! ## Factor condition: what Haag duality forces on the complement -/
+
+section Factor
+
+variable {X Y : C}
+
+/-- A central element of `End Y`, whiskered onto `X`, commutes with the complement's algebra. -/
+theorem whiskerLeft_central_commutes {z : Y ⟶ Y} (hz : ∀ g : Y ⟶ Y, z ≫ g = g ≫ z) :
+    CommutesWithComplement (X ◁ z) := by
+  intro g
+  rw [← whiskerLeft_comp, ← whiskerLeft_comp, hz g]
+
+/-- Under Haag duality every central element of `End Y` acts on `X ⊗ Y` as an operator on `X`. -/
+theorem haagDual_central (hH : HaagDual X Y) {z : Y ⟶ Y}
+    (hz : ∀ g : Y ⟶ Y, z ≫ g = g ≫ z) : ∃ f : X ⟶ X, X ◁ z = f ▷ Y :=
+  hH _ (whiskerLeft_central_commutes hz)
+
+/-- The vacuum expectation of `X ◁ z` is `X` whiskered with the vacuum scalar `η ≫ z ≫ ε`. -/
+theorem vacuumRestrict_whiskerLeft (η : 𝟙_ C ⟶ Y) (ε : Y ⟶ 𝟙_ C) (z : Y ⟶ Y) :
+    vacuumRestrict η ε (X ◁ z) = (ρ_ X).inv ≫ X ◁ (η ≫ z ≫ ε) ≫ (ρ_ X).hom := by
+  unfold vacuumRestrict vacIn vacOut
+  simp only [Category.assoc, whiskerLeft_comp]
+
+/-- **Factor condition.** Under Haag duality with a split vacuum, every central `z ∈ End Y` acts
+on `X ⊗ Y` as the vacuum scalar `η ≫ z ≫ ε ∈ End 𝟙`, whiskered onto `X`. So a complement whose
+endomorphism algebra has a central element that is not a vacuum scalar on `X ⊗ Y` (for example
+a degree projection on a graded object with two inequivalent summands) violates Haag duality:
+the complement must be a factor, as local algebras are in algebraic QFT. -/
+theorem haagDual_factor {η : 𝟙_ C ⟶ Y} {ε : Y ⟶ 𝟙_ C} (hv : η ≫ ε = 𝟙 _) (hH : HaagDual X Y)
+    {z : Y ⟶ Y} (hz : ∀ g : Y ⟶ Y, z ≫ g = g ≫ z) :
+    X ◁ z = ((ρ_ X).inv ≫ X ◁ (η ≫ z ≫ ε) ≫ (ρ_ X).hom) ▷ Y := by
+  have h := (haagDual_iff_vacuumRestrict hv).mp hH (X ◁ z) (whiskerLeft_central_commutes hz)
+  rw [vacuumRestrict_whiskerLeft] at h
+  exact h.symm
+
+end Factor
+
 /-! ## P5: the presheaf law -/
 
 /-- Restricting `(X ⊗ Y) ⊗ Z → X ⊗ Y → X` in two steps gives a restriction to `X` with complement
