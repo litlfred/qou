@@ -70,6 +70,51 @@ theorem ratio_tensor (B B' : BalancedCategory C) (X Y : C) :
     (B'.twist Y ≫ inv (B.twist Y))), tensorHom_comp_tensorHom]
   simp
 
+/-! ### The mirror is a change of braiding, not a change of twist
+
+The mirror `q ↦ q⁻¹` inverts the twist. `inv_twist_tensor_rev`: `θ⁻¹` is a balancing twist for the
+**reversed** braiding `β_{Y,X}⁻¹`. `doubleBraiding_sq_of_inv_balanced`: if `θ⁻¹` were also balancing for
+the **same** braiding, every double braiding would square to the identity. So in a category whose double
+braiding is not an involution (`U_q(sl₂)` at `q` not a root of unity, on `V ⊗ V`), the mirror is not a
+ratio of two twists: the orientation bit chooses the braiding, the ribbon bit chooses the twist, and the
+two are independent. -/
+
+/-- The inverse twist is balancing for the reversed braiding. -/
+theorem inv_twist_tensor_rev (B : BalancedCategory C) (X Y : C) :
+    haveI := B.twist_isIso X; haveI := B.twist_isIso Y; haveI := B.twist_isIso (X ⊗ Y)
+    inv (B.twist (X ⊗ Y)) =
+      (β_ Y X).inv ≫ (β_ X Y).inv ≫ (inv (B.twist X) ⊗ₘ inv (B.twist Y)) := by
+  haveI := B.twist_isIso X; haveI := B.twist_isIso Y; haveI := B.twist_isIso (X ⊗ Y)
+  rw [IsIso.inv_eq_of_hom_inv_id]
+  rw [B.twist_tensor]
+  have h : (B.twist X ⊗ₘ B.twist Y) ≫ (β_ Y X).inv ≫ (β_ X Y).inv =
+      (β_ Y X).inv ≫ (β_ X Y).inv ≫ (B.twist X ⊗ₘ B.twist Y) := by
+    have n := doubleBraiding_naturality (B.twist X) (B.twist Y)
+    rw [← cancel_epi ((β_ X Y).hom ≫ (β_ Y X).hom)]
+    simp only [Category.assoc] at n ⊢
+    rw [reassoc_of% n.symm]
+    simp
+  simp only [Category.assoc]
+  rw [reassoc_of% h]
+  simp [tensorHom_comp_tensorHom]
+
+/-- **If `θ⁻¹` is balancing for the same braiding, the double braiding is an involution.** -/
+theorem doubleBraiding_sq_of_inv_balanced (B : BalancedCategory C)
+    (h : ∀ X Y : C, haveI := B.twist_isIso X; haveI := B.twist_isIso Y;
+      haveI := B.twist_isIso (X ⊗ Y)
+      inv (B.twist (X ⊗ Y)) = (β_ X Y).hom ≫ (β_ Y X).hom ≫ (inv (B.twist X) ⊗ₘ inv (B.twist Y)))
+    (X Y : C) :
+    ((β_ X Y).hom ≫ (β_ Y X).hom) ≫ ((β_ X Y).hom ≫ (β_ Y X).hom) = 𝟙 _ := by
+  haveI := B.twist_isIso X; haveI := B.twist_isIso Y; haveI := B.twist_isIso (X ⊗ Y)
+  have e := (inv_twist_tensor_rev B X Y).symm.trans (h X Y)
+  -- e : β⁻¹β⁻¹ T = β β T with T an isomorphism; cancel T, then compose with ββ.
+  have e' : (β_ Y X).inv ≫ (β_ X Y).inv = (β_ X Y).hom ≫ (β_ Y X).hom := by
+    have := congrArg (· ≫ (B.twist X ⊗ₘ B.twist Y)) e
+    simpa [Category.assoc, tensorHom_comp_tensorHom] using this
+  calc ((β_ X Y).hom ≫ (β_ Y X).hom) ≫ ((β_ X Y).hom ≫ (β_ Y X).hom)
+      = ((β_ X Y).hom ≫ (β_ Y X).hom) ≫ ((β_ Y X).inv ≫ (β_ X Y).inv) := by rw [e']
+    _ = 𝟙 _ := by simp
+
 section Ribbon
 
 variable [RightRigidCategory C]
