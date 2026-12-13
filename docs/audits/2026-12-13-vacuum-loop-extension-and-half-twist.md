@@ -188,3 +188,14 @@ Bring's curve X: genus 4, Aut = S₅, X/S₅ = ℙ¹ with signature (2,4,5) (6 =
 **3+2 split, −χ = 6, spin factor.** −χ(X) = 2g − 2 = 6 is the Riemann–Hurwitz count above; if the q-ILP capacity is defined as −χ(Bring) the agreement is tautological. No derived tie to the 3+2 split or the conductance spin factor was found. Speculative.
 
 **Vertex operators in terms of H¹(Bring, −).** In the free boson on a genus-g surface, vertex operators e^{ipφ} carry momenta and windings in a lattice and the sectors are indexed by H¹(Σ, ℤ) (Alvarez-Gaumé–Moore–Vafa 1986; Verlinde–Verlinde 1987); fermion sectors are indexed by spin structures, i.e. the theta-characteristic torsor over H¹(Σ, ℤ/2). The corpus vertex words (weak vertex, Yukawa word) are braid-group / Hecke elements; to index them by H¹ classes one needs a homomorphism from π₁(Bring) (or its abelianisation) to the group the words live in, which the corpus does not supply. Reading only; not pursued as a claim.
+
+### 8a. Revised: braid words do reach Bring (owner, 18:58Z: "brings loops - braid words. wsa mapping other way on saddle points then geodesics")
+
+Two corpus constructions go from braid words to geodesics:
+
+- **Saddle → cusp-torus geodesics** (`prop:fivetwo-saddle-sum-rule`, `prop:winding-lattice-norm-form`): a braid word's knot complement, its saddle (tetrahedron shapes), and closed geodesics on the **cusp torus** of that complement, classes (m, ℓ) ∈ ℤ². This lands in H₁ of the cusp torus, not of Bring.
+- **Hurwitz dart walk → Bring** (`prop` in `brings-surface/hurwitz-dart-walk-and-chevalley-weil-a5`, Lean `HurwitzDartWalkAndChevalleyWeilA5`): a 3-strand braid word β and a Hurwitz triple τ ∈ S₅³ give a closed cellular walk W(β; τ) on Bring's {5,4} map, built from straight geodesic steps G = AS² and facial turns. A closed cellular walk is a 1-cycle, so it has a class [W(β; τ)] ∈ H₁(Bring, ℤ) ≅ ℤ⁸.
+
+**What this gives.** Every H¹ class φ ∈ H¹(Bring, ℤ/2) (or ℤ) evaluates on a vertex word: β ↦ φ([W(β; τ)]). So vertex words can be *labelled* by H¹ through this pairing, and §8's "the corpus supplies no map" is withdrawn.
+
+**What it does not give.** The map is not a homomorphism of B₃: W depends on β only through the image triple β·τ (a finite Hurwitz orbit), and on the base dart and the optimal-walk atlas. It also breaks S₅ (base dart, τ), as it must: by §8 no non-zero class is S₅-invariant. Writing vertex *operators* as elements of H¹ still needs more; the pairing is a reading until the classes are computed. Next step if wanted: compute [W(β; τ)] mod 2 for the corpus vertex words from the cellular chain complex of the map (30 vertices, 60 edges, 24 faces).
