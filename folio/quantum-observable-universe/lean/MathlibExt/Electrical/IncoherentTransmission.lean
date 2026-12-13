@@ -33,6 +33,12 @@ the reflection ratios `ρ` with `ρ T = 1 - T`. Kron series reduction adds whole
   (Büttiker 1988), Kron-eliminated, gives the series conductance `T₁ T₂/(T₁ + T₂)`. That is
   **not** the incoherent composite of `T₁` and `T₂`: it is the incoherent composite of `T₁`,
   an extra scatterer of transmission `1/2`, and `T₂`. The probe adds one contact resistance.
+* `kron_three`, `probe_kron`: the probe value is derived as Kron elimination of the
+  zero-current probe node; `probe_lt_incoh`: it is strictly below the incoherent composite.
+* `incoh_of_series_network`: reflection-ratio addition is Kron elimination of the internal
+  nodes of one Sharvin contact in series with the four-terminal resistances `(1 - Tᵢ)/Tᵢ`
+  (Büttiker 1986). Full dephasing with absorbing probes gives `1/T₁ + 1/T₂` instead
+  (Büttiker, PRB 33, 3020 (1986); Bandopadhyay et al., arXiv:0712.3922).
 -/
 
 namespace MathlibExt.Electrical.Transmission
@@ -181,5 +187,54 @@ theorem probe_eq_incoh_half {T₁ T₂ U Tp : R} (h₁ : 0 < T₁)
   rcases mul_eq_zero.mp key with h | h
   · exact absurd h hne
   · linear_combination h
+
+/-! ### Probe elimination and the series network (owner review, 2026-12-13, gap C)
+
+Node equations in units of `e²/h`. A node carrying zero net current is eliminated (Kron /
+Schur complement of that node). -/
+
+omit [LinearOrder R] [IsStrictOrderedRing R] in
+/-- Three-node Kron elimination. Node 1 draws zero current; edges `a` (0–1), `b` (1–2) and a
+direct edge `c` (0–2). The current out of node 0 obeys `I (a + b) = (c (a + b) + a b)(V₀ - V₂)`:
+the effective conductance is `c + a b / (a + b)`. -/
+theorem kron_three {a b c V₀ V₁ V₂ I : R}
+    (h₁ : a * (V₁ - V₀) + b * (V₁ - V₂) = 0) (hI : I = a * (V₀ - V₁) + c * (V₀ - V₂)) :
+    I * (a + b) = (c * (a + b) + a * b) * (V₀ - V₂) := by
+  subst hI; linear_combination (-a) * h₁
+
+/-- A fully coupled zero-current probe between two scatterers (no direct path), Kron-eliminated:
+the two-terminal conductance `Tp` obeys `Tp (T₁ + T₂) = T₁ T₂`. -/
+theorem probe_kron {T₁ T₂ Tp V₀ V₁ V₂ : R} (hV : V₀ ≠ V₂)
+    (h₁ : T₁ * (V₁ - V₀) + T₂ * (V₁ - V₂) = 0) (hI : Tp * (V₀ - V₂) = T₁ * (V₀ - V₁)) :
+    Tp * (T₁ + T₂) = T₁ * T₂ := by
+  have k := kron_three (c := 0) h₁ (I := T₁ * (V₀ - V₁)) (by ring)
+  have hne : V₀ - V₂ ≠ 0 := sub_ne_zero.mpr hV
+  apply mul_right_cancel₀ hne
+  linear_combination (T₁ + T₂) * hI + k
+
+/-- The probe value lies strictly below the incoherent composite: a fully coupled probe does
+**not** reproduce reflection-ratio addition. -/
+theorem probe_lt_incoh {T₁ T₂ Tp T₁₂ : R} (h₁ : 0 < T₁) (h₂ : 0 < T₂) (h₂' : T₂ ≤ 1)
+    (hp : Tp * (T₁ + T₂) = T₁ * T₂) (h : IsIncoh T₁ T₂ T₁₂) : Tp < T₁₂ := by
+  have hd := denom_pos h₁ h₂ h₂'
+  have hs : 0 < T₁ + T₂ := by linarith
+  have h12 := incoh_pos h₁ h₂ h₂' h
+  unfold IsIncoh at h
+  -- `T₁₂ (T₁ + T₂) = T₁ T₂ + T₁₂ T₁ T₂ > T₁ T₂ = Tp (T₁ + T₂)`
+  have hm : 0 < T₁₂ * (T₁ * T₂) := mul_pos h12 (mul_pos h₁ h₂)
+  have key : Tp * (T₁ + T₂) < T₁₂ * (T₁ + T₂) := by nlinarith
+  exact lt_of_mul_lt_mul_right key hs.le
+
+/-- Reflection-ratio addition **is** Kron elimination of the internal zero-current nodes of a
+series network: one Sharvin contact (resistance `1`) and each scatterer's four-terminal
+resistance `(1 - Tᵢ)/Tᵢ` (Büttiker 1986), carried in cleared form. The same current `I`
+crosses every edge because the internal nodes draw none. -/
+theorem incoh_of_series_network {T₁ T₂ T I V₀ V₁ V₂ V₃ : R} (hI : I ≠ 0)
+    (hc : V₀ - V₁ = I) (hs₁ : T₁ * (V₁ - V₂) = I * (1 - T₁))
+    (hs₂ : T₂ * (V₂ - V₃) = I * (1 - T₂)) (hT : T * (V₀ - V₃) = I) : IsIncoh T₁ T₂ T := by
+  unfold IsIncoh
+  apply mul_right_cancel₀ hI
+  linear_combination (-(T * T₂)) * hs₁ + (-(T * T₁)) * hs₂ + (-(T * T₁ * T₂)) * hc
+    + (T₁ * T₂) * hT
 
 end MathlibExt.Electrical.Transmission

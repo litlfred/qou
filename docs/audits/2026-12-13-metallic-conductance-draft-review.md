@@ -291,3 +291,30 @@ the results section (§12) reports against them.
   invertible. Predicted verdict: the factor 2 is the spin doublet, a charge-commuting
   multiplicity, with `θ = −1` as its statistics; not weak isospin. Charge on a strand stays
   imported.
+
+## 12. Gaps B and C — results against the §11 preregistration
+
+All Lean below: lean-direct exit 0 (`-DautoImplicit=false -s 65536`), axioms only `propext`,
+`Classical.choice`, `Quot.sound`, no `sorry`, no measured value.
+
+| Prediction | Result | Lean |
+|---|---|---|
+| C3 three-node Kron gives `c + ab/(a+b)` | holds (cleared: `I(a+b) = (c(a+b)+ab)(V₀−V₂)`) | `Transmission.kron_three` |
+| C1 probe gives `T_p(T₁+T₂) = T₁T₂`, strictly below `IsIncoh` | holds; the review's target fails as predicted | `probe_kron`, `probe_lt_incoh` |
+| C2 reflection-ratio addition = Kron of internal nodes of contact + four-terminal resistances | holds, hypotheses only `I ≠ 0` | `incoh_of_series_network` |
+| B1 `Q` commuting with `sl₂` is scalar, `tr(Q²) = 2c²` | holds over any commutative ring | `DoubletCharge.charge_scalar_of_commute` |
+| B2 weak doublet: `4 tr(Q²) = 2 + 2y²`, `= 4` at `y = −1`; `Q` does not commute | holds (commuting would force `2 = 0`) | `weak_charge_trace`, `weak_charge_trace_lepton`, `weak_not_commute` |
+| B3 twist `−1` fixes statistics, not the count | literature (BBC spin object is invertible) | — |
+
+**Gap C verdict.** The incoherent law is derived as Kron elimination, but of the right
+network: one Sharvin contact in series with each scatterer's four-terminal resistance
+`(1−Tᵢ)/Tᵢ`. A single fully coupled Büttiker probe gives `1/T₁ + 1/T₂` instead, one contact
+too many, which is the "Ohm's law" limit of Büttiker 1986 and Bandopadhyay et al. 2007. What is
+still imported: the four-terminal resistance `R/T` of a scatterer (Büttiker 1986 PRL) and the
+claim that dephasing produces this network rather than the probe one.
+
+**Gap B verdict.** The factor 2 is a charge-commuting doublet, i.e. spin, not weak isospin:
+the weak doublet gives `tr(Q²) = 1`. The `θ = −1` twist (Snyder–Tingley non-standard ribbon,
+dimension `−[2]_q`) supplies the fermionic sign that Landauer's `f_L − f_R` needs; BBC's spin
+refinement uses an invertible `θ = −1` object, so it does not by itself give a doublet. Still
+imported: that `tr(Q²)` is the Landauer weight (Kubo/Landauer), and charge on a strand.
