@@ -2,6 +2,7 @@ import Mathlib.Combinatorics.Enumerative.Catalan
 import Mathlib.Data.Nat.Choose.Vandermonde
 import Mathlib.Algebra.BigOperators.Group.List.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.List
+import Mathlib.Algebra.Algebra.Basic
 
 /-!
 # Completeness of the vertex-graph enumeration: where a strand bound can and cannot come from
@@ -111,5 +112,68 @@ theorem strands_le_of_powerCounting {Term : Type*} {fields : Term → List Field
     omega
   refine ⟨hl, ?_⟩
   exact (strand_sum_le (fields t) s (hc.strands_le t)).trans (Nat.mul_le_mul_right s hl)
+
+/-! ## 4. An h-order cut also bounds the strands (a cut the corpus already uses)
+
+PR 14068: the connected part of a product of vertex words `g₁ ⋯ g_k` is the product of the
+departures `D(gⱼ) = gⱼ − T_{π(gⱼ)}`, and each departure is divisible by `h`. Then the connected
+part is divisible by `h^k` (`prod_mem_hpow`). So keeping only terms whose connected part survives
+modulo `h^{K+1}` keeps at most `K` vertex words (`length_le_of_hcut`), hence at most `K · s` strands.
+
+This does NOT make the h-order cut a mass-dimension cut: with the same vertex words the
+dimension-4 term `|DH|²` (two covariant-derivative words) and the dimension-6 term `ψ⁴` both have
+connected order 2, and the dimension-6 classes sit at orders 2 and 3
+(`computations/probes/h_order_dimension`). The h-order counts vertex words (coupling order). -/
+
+section HCut
+
+variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A]
+
+/-- If each factor is `h` times something, the product is `h^k` times something. -/
+theorem prod_mem_hpow (h : R) (L : List A) (hL : ∀ x ∈ L, ∃ y, x = algebraMap R A h * y) :
+    ∃ y, L.prod = algebraMap R A h ^ L.length * y := by
+  induction L with
+  | nil => exact ⟨1, by simp⟩
+  | cons x L ih =>
+    obtain ⟨y, rfl⟩ := hL x (by simp)
+    obtain ⟨y', hy'⟩ := ih (fun z hz => hL z (by simp [hz]))
+    refine ⟨y * y', ?_⟩
+    rw [List.prod_cons, hy', List.length_cons, pow_succ']
+    have hc : y * algebraMap R A h ^ L.length = algebraMap R A h ^ L.length * y := by
+      rw [← map_pow]; exact (Algebra.commutes _ _).symm
+    rw [mul_assoc, ← mul_assoc y, hc]; simp only [mul_assoc]
+
+/-- **h-order cut ⇒ vertex bound.** If every departure is divisible by `h` and the connected part
+is not divisible by `h^{K+1}`, there are at most `K` vertex words. -/
+theorem length_le_of_hcut (h : R) (K : ℕ) (L : List A)
+    (hL : ∀ x ∈ L, ∃ y, x = algebraMap R A h * y)
+    (hsurv : ¬ ∃ y, L.prod = algebraMap R A h ^ (K + 1) * y) : L.length ≤ K := by
+  by_contra hlt
+  push_neg at hlt
+  obtain ⟨y, hy⟩ := prod_mem_hpow h L hL
+  apply hsurv
+  refine ⟨algebraMap R A h ^ (L.length - (K + 1)) * y, ?_⟩
+  rw [hy, ← mul_assoc, ← pow_add]
+  congr 2
+  omega
+
+/-- With each vertex word on at most `s` strands, the surviving term uses at most `K * s` strands. -/
+theorem strands_le_of_hcut (h : R) (K s : ℕ) (L : List A) (st : List ℕ)
+    (hlen : st.length = L.length) (hs : ∀ n ∈ st, n ≤ s)
+    (hL : ∀ x ∈ L, ∃ y, x = algebraMap R A h * y)
+    (hsurv : ¬ ∃ y, L.prod = algebraMap R A h ^ (K + 1) * y) : st.sum ≤ K * s := by
+  have hK := length_le_of_hcut h K L hL hsurv
+  have : st.sum ≤ st.length * s := by
+    clear hlen hK
+    induction st with
+    | nil => simp
+    | cons n st ih =>
+      simp only [List.sum_cons, List.length_cons, Nat.succ_mul]
+      have h1 := hs n (by simp)
+      have h2 := ih (fun m hm => hs m (by simp [hm]))
+      omega
+  exact this.trans (Nat.mul_le_mul_right s (hlen ▸ hK))
+
+end HCut
 
 end QOU.StandardModel.VertexGraph
