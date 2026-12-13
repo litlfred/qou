@@ -3,7 +3,7 @@
  "epic": "qou-4ljd",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "tactic": 1011,
+  "tactic": 988,
   "open": 185,
   "constant": 81
  },
@@ -641,19 +641,10 @@
   "lean/HeckeTemperleyLieb/SpechtCrossKappa.lean": {
    "tactic": 2
   },
-  "lean/HeckeTemperleyLieb/SpechtDominanceCore.lean": {
-   "tactic": 12
-  },
-  "lean/HeckeTemperleyLieb/SpechtIrreducible.lean": {
-   "tactic": 10
-  },
   "lean/HeckeTemperleyLieb/SpechtSchurDiagonal.lean": {
    "tactic": 1
   },
   "lean/HeckeTemperleyLieb/SpechtStandardBasisCore.lean": {
-   "tactic": 1
-  },
-  "lean/HeckeTemperleyLieb/SpechtTriangularCore.lean": {
    "tactic": 1
   },
   "lean/HeckeTemperleyLieb/SymmetricGroupTowerWitness.lean": {
