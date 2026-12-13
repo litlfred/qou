@@ -227,3 +227,18 @@ makes the linear symbol exact; the Kesten gap measures how far the lattice is fr
 
 Status: `c₂` stays Conditional. Premises 1 and 2 are unchanged; premise 3 is now the named choice
 of `(A, I)`.
+
+**Literature for addendum 3 (owner uploads, 13:35Z).** The corpus splits the differential as
+`d_q = q⁻¹π_H∘d + π_V∘d`. This is the horizontal/vertical splitting of the variational bicomplex.
+On the infinite jet bundle `J^∞(E)`, `d = d_H + d_V`. Here `d_H` is total differentiation and `d_V`
+is the "infinitesimal field variation" (Anderson, *Introduction to the Variational Bicomplex*,
+Contemp. Math. 132, 1992, §2, around eq. (2.3)). Giachetta–Mangiarotti–Sardanashvily
+(arXiv:math/0006074) compute the cohomology of `d_V`, `d_H` and `δ` on `J^∞Y`, in the class of
+forms of finite jet order. One caution from Anderson, quoted: *"this decomposition is not possible
+on any finite dimensional jet bundle"*. So the coaction truncated at jet order 1 gives the
+connection, but the `H/V` weights of `d_q` live on the whole jet tower. That is consistent with the
+owner ruling of 2026-09-03: derivations are carried on the full tower, and only the observable is
+order zero. Barnich–Brandt–Henneaux (hep-th/0002245, Phys. Rep. 338, 2000) use the same local-jet
+framework for local BRST cohomology. It is held as background for the slot question (premise 1)
+and is not used above. None of the three papers addresses premise 2 (statistics) or premise 3
+(continuum).
