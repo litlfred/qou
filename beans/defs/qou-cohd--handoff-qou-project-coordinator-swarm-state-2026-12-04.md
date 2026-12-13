@@ -1467,3 +1467,6 @@ Thread: https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg
 
 ### Forces table (catalogue thread, 2026-12-12)
 Milestone qou-bukc 'Forces table complete', children qou-4eki, qou-7kxf, qou-fejz, qou-bnvr, qou-sof5, qou-27xx, qou-7764. PR https://github.com/litlfred/qou/pull/13815, doc docs/audits/2026-12-12-forces-and-vertex-operators-catalogue.md. Open decision: none. Next: routes for the top two gap cells.
+
+### SM term ledger (thread "Build SM term ledger with status", 2026-12-13)
+Claimed 2026-12-13 12:10Z. Goal: ONE ledger of every QOU standard-model term (26 params, 36 operator rows, N-register, E/S gap items) with status Derived/Conditional/Selected/Fit/Open, owner, bean, PR, missing step, plus what "exhausted" would require. Doc: docs/audits/2026-12-13-sm-term-ledger.md (PR in the thread). Scope: audit only, no claims changed, no measured value in any proof.
