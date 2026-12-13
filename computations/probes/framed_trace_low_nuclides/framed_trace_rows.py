@@ -8,7 +8,8 @@ import mpmath as mp
 from q_parameter import Q_50_DIGIT_STR
 from per_observable_100x_status import Q_BETA_MEV
 
-mp.mp.dps = 30
+from _precision import set_compute_dps
+set_compute_dps(30)
 q = mp.mpf(str(Q_50_DIGIT_STR)); h = q - 1 / q; z = q ** 3 / (q ** 2 + 1); N = 2
 d = json.load(open('per-observable-100x-status.witness.json'))['data']
 E0 = mp.mpf(d['qbeta_ruled_base']['E0_MeV'])
