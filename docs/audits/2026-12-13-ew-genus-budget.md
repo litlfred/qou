@@ -32,3 +32,15 @@ Can either be derived, or can the two be reduced to fewer premises?
 This is a reduction, not a derivation. C1 and C2 together become one named premise, the genus budget, so the selection lattice goes from two primary/dependent premises to one. The budget is not Derived. It is a choice that ties the carrier genera to Bring's Euler characteristic. The block already uses this identity for the zero-mode shift, but there it is used in the forward direction.
 
 Not changed: the triplet block and its Lean classes. Rewiring `EWSelectionPrinciple` to carry the budget is a math content change and waits on the owner. Also still open: C_sector, and the W/Z charged-slot label. The ruled EM trace form does not settle the slot label. The Cartan factor `q^{a Q₁Q₂}` depends on the component charges, not on the twist `k`, so it gives the same answer on `σ₁⁴` and `σ₃⁶`. This is a scope-(a) negative: that tool cannot select the neutral slot.
+
+## W/Z charged slot from Weinberg mixing (added 2026-12-13 17:15Z)
+
+Literature: Weinberg 1967 and the tree relation `m_W = m_Z cos θ_W`, which follows from a single Higgs doublet (ρ = 1).
+
+`QOU/StandardModel/WZSlotFromMixing.lean` (sorry-free) proves three things.
+
+- `charged_lighter_of_mixing` and `charged_lighter_tree`: if `sin²θ_W > 0`, the charged boson is strictly lighter. At the ruled tree value 3/8 this is `8 m_W² = 5 m_Z²`.
+- `twoP_strictMono_step`: the block's trace polynomials `2P_m(h)` increase strictly in `m` for `h ≠ 0`. So the block's mass map increases with twist.
+- `charged_slot_forced` and `mirror_excluded`: with exactly one charged slot, a mass map increasing in crossings, and the charged boson lighter, the charged slot is `σ₁⁴`.
+
+So the free label of `which_slot_is_W_free` is no longer free once the block's mass map is accepted. The remaining premise is that this mass map, increasing with twist, is the physical mass. The block already uses that map for `m_Z/m_W`, so it is the same choice rather than a new one. `which_slot_is_W_free` remains true as stated, because it uses no mass data.
