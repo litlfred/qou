@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "matrix-use",
+  "title": "Lean Matrix use only shrinks (restate over Module.End; see skills/local/matrix-to-end.md)",
+  "mode": "strict",
+  "because": "owner 2026-12-12: \"change all lean Matrix uses to End() uses where possible\", \"do properly, systematically; part of general strangulation guidance\"",
+  "command": "python3 scripts/matrix-use-ratchet.py --check",
+  "verdict": "fail",
+  "reason": "ratchet exited 1",
+  "exit_code": 1,
+  "seconds": 9.7,
+  "output_sha256": "c4754f2f6444856cea9f7f1299b8997be3e1f56c95881a2d1a2d7a8c4b48ddf9",
+  "output_head": "NEW  lean/QOU/Transcendental/MassTheory/KohnoAssembly/KzHeckeSigma.lean  type: 0 -> 4  (restate over Module.End, see skills/local/matrix-to-end.md)\nNEW  lean/QOU/Transcendental/MassTheory/KohnoAssembly/KzHeckeZeroSigma.lean  type: 0 -> 2  (restate over Module.End, see skills/local/matrix-to-end.md)\nNEW  lean/QOU/Transcendental/MassTheory/KohnoAssembly/KzQuadC.lean  type: 0 -> 5  (restate over Module.End, see skills/local/matrix-to-end.md)\nNEW  lean/QOU/Transcendental/MassTheory/KohnoAssembly/KzQuadHolds.lean  type: 0 -> 3  (restate over Module.End, see skills/local/matrix-to-end.md)\nNEW  lean/QOU/Transcendental/MassTheory/KohnoAssembly/QCNeZero.lean  type: 0 -> 2  (restate over Module.End, see skills/local/matrix-to-end.md)\nNEW  lean/QOU/Transcendental/MassTheory/KohnoAssembly/QCZero.lean  type: 0 -> 2  (restate over Module.End, see skills/local/matrix-to-end.md)\nNEW  lean/QOU/Transcendental/MassTheory/KohnoAssembly/QOfEq.lean  type: 0 -> 2  (restate over Module.End, see skills/local/matrix-to-end.md)\nNEW  lean/QOU/Transcendental/MassTheory/KohnoAssembly/QOfLog.lean  type: 0 -> 2  (restate over Module.End, see skills/local/matrix-to-end.md)\nNEW  lean/QOU/Transcendental/MassTheory/KohnoAssembly/QOfMem.lean  type: 0 -> 2  (restate over Module.End, see skills/local/matrix-to-end.md)\nNEW  lean/QOU/Transcendental/MassTheory/KohnoAssembly/QOfNeOne.lean  type: 0 -> 2  (restate over Module.End, see skills/local/matrix-to-end.md)\nNEW  lean/QOU/Transcendental/MassTheory/KohnoAssembly/QOfNeZero.lean  type: 0 -> 2  (restate over Module.End, see skills/local/matrix-to-end.md)\nNEW  lean/QOU/Transcendental/MassTheory/KohnoAssembly/QOfZero.lean  type: 0 -> 2  (restate over Module.End, see skills/local/matrix-to-end.md)\nNEW  lean/QOU/Transcendental/MassTheory/KohnoAssembly/TwoKappa.lean  type: 0 -> 2  (restate over Module.End, see skills/local/matrix-to-end.md)\nmatrix uses: 35423 in 1391 files (baseline 35284 in 1351); new/grew 40, shrank 0",
+  "counts": {
+    "fail": 1
+  }
+}

@@ -1,0 +1,13 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "proof-no-empty-prop-carrier",
+ "family": "proof-integrity",
+ "commit": "3c7ed1e385d3d465cfd92a3c3853c11a02286598",
+ "counts": {
+  "pass": 1
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "agent:pass": 1
+ }
+}

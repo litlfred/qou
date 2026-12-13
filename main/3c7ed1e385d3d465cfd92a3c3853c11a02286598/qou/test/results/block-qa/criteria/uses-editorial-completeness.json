@@ -1,0 +1,16 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "uses-editorial-completeness",
+ "family": "other",
+ "commit": "3c7ed1e385d3d465cfd92a3c3853c11a02286598",
+ "counts": {
+  "pass": 17,
+  "warn": 3
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "agent:pass": 17,
+  "agent:n/a": 1,
+  "agent:warn": 3
+ }
+}

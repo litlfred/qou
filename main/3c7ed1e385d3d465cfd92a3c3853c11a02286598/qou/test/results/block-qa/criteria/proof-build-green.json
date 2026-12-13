@@ -1,0 +1,11 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "proof-build-green",
+ "family": "proof-integrity",
+ "commit": "3c7ed1e385d3d465cfd92a3c3853c11a02286598",
+ "counts": {},
+ "stale": 0,
+ "by_reviewer": {
+  "script:n/a": 1013
+ }
+}

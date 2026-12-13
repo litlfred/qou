@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "cited-not-proved",
+  "title": "Cited results stated as hypotheses, not proved",
+  "mode": "census",
+  "because": "",
+  "command": "python3 scripts/lean-cited-not-proved-audit.py",
+  "verdict": "warn",
+  "reason": "census: read the findings",
+  "exit_code": 0,
+  "seconds": 58.2,
+  "output_sha256": "24f93a9cc9c6fdaf43e04c7a2f9e99d14b6669aa2106057f43f1fa521bcc53ce",
+  "output_head": "scanned 10276 .lean files at <working tree>\nREAL `sorry` TERMS: 5   (5 cited, 0 uncited)\n  (a raw grep also matches 4485 occurrences in comments/strings)\n  cited   folio/fothleitner2003-quaternionic-flags/lean/FothLeitner2003/HP1.lean:61  theorem g_as_printed\n          Ref: [fothleitner2003] §4, the sentence before Proposition 4.2\n  cited   folio/fothleitner2003-quaternionic-flags/lean/FothLeitner2003/RankErratum.lean:187  theorem lemma_3_6_as_printed\n          Ref: [fothleitner2003] Lemma 3.6\n  cited   folio/fothleitner2003-quaternionic-flags/lean/FothLeitner2003/Sp2Basis.lean:160  theorem comm_S_E_as_printed\n          Ref: [fothleitner2003] §4, table of commutators\n  cited   folio/fothleitner2003-quaternionic-flags/lean/FothLeitner2003/Sp2Basis.lean:175  theorem comm_S_H_as_printed\n          Ref: [fothleitner2003] §4, table of commutators\n  cited   folio/leitner2005-formal-groups/lean/Leitner2005/Thesis/Pending.lean:33  theorem prop_2_2_5\n          Ref: [leitner2005] F. C. Leitner, PhD thesis, U. Arizona 2005, Prop. 2.2.5 (no proof printed; erratum E2.\nREAL `axiom` DECLARATIONS: 0   (0 cited)",
+  "counts": {
+    "warn": 1
+  }
+}
