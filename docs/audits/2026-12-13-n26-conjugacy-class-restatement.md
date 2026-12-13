@@ -212,3 +212,14 @@ Owner card (19:14Z): the electron is the class of `σ₀²` in `B₂` with lepto
 | C three-strand algebra | `predicted-spectra/electron-knot.md` |
 | D γγ construction | `molecular-construction/ilp-covalent-bond.md` |
 | D γγ construction | `nuclear-interactions/two-photon-pair-production.md` |
+
+## The crossing energy is a word functional (Lean)
+
+[`CrossingEnergyWordDependence.lean`](../../folio/quantum-observable-universe/lean/QOU/StandardModel/CrossingEnergyWordDependence.lean)
+(lean-direct exit 0, sorry-free, over a generic commutative ring). A crossing-additive functional
+with weights `a`, `b` is unchanged by every cancelling pair `σᵢσᵢ^{∓1}` iff `a + b = 0`, i.e. iff it
+is a multiple of the writhe. For `𝔈_cross` (`a = q`, `b = −q⁻¹`) each cancelling pair, and so each
+conjugation by a letter, adds `q − q⁻¹ = h`; it is a braid functional only where `q = q⁻¹`. Its
+writhe channel `(p − m) cosh λ` is a conjugacy invariant; its `(p + m) sinh λ` channel is a
+property of the written word. `σ₀σ₁σ₀` and `σ₀²` (both closing to the Hopf link) have crossing
+energies `3q` and `2q`. About 110 content blocks link `def:crossing-energy`.
