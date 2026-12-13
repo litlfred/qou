@@ -244,4 +244,164 @@ theorem weyl_quotient_count (k : ℕ) (x y : ℤ) :
     K wt _ (wt_fibre_finite _)] at h
   exact h
 
+/-! ### The field-strength operator, counted
+
+Weights at total `(k, x, y)`: field components `F₁₁, F₁₂, F₂₂` at `wE₁₁, wE₁₂, wE₂₂`
+(degree `k + 2`), relation components `r₁₁, r₁₂, r₂₁, r₂₂` at degree `k + 1`, and the
+divergence syzygy at `wS = (k, (x, y))`. -/
+
+/-- Weight of the field component `F₁₁`. -/
+def wE₁₁ (k : ℕ) (x y : ℤ) : ℕ × (ℤ × ℤ) := (k + 2, (x + 2, y))
+/-- Weight of the field component `F₁₂`. -/
+def wE₁₂ (k : ℕ) (x y : ℤ) : ℕ × (ℤ × ℤ) := (k + 2, (x, y))
+/-- Weight of the field component `F₂₂`. -/
+def wE₂₂ (k : ℕ) (x y : ℤ) : ℕ × (ℤ × ℤ) := (k + 2, (x - 2, y))
+/-- Weight of the relation component `r₁₁`. -/
+def wR₁₁ (k : ℕ) (x y : ℤ) : ℕ × (ℤ × ℤ) := (k + 1, (x + 1, y - 1))
+/-- Weight of the relation component `r₁₂`. -/
+def wR₁₂ (k : ℕ) (x y : ℤ) : ℕ × (ℤ × ℤ) := (k + 1, (x + 1, y + 1))
+/-- Weight of the relation component `r₂₁`. -/
+def wR₂₁ (k : ℕ) (x y : ℤ) : ℕ × (ℤ × ℤ) := (k + 1, (x - 1, y - 1))
+/-- Weight of the relation component `r₂₂`. -/
+def wR₂₂ (k : ℕ) (x y : ℤ) : ℕ × (ℤ × ℤ) := (k + 1, (x - 1, y + 1))
+/-- Weight of the divergence syzygy. -/
+def wS (k : ℕ) (x y : ℤ) : ℕ × (ℤ × ℤ) := (k, (x, y))
+
+omit [IsDomain K] in
+/-- Multiplying by a momentum variable shifts the weight by `wt i`. -/
+theorem X_mul_mem (i : Fin 4) {p : MvPolynomial (Fin 4) K} {m m' : ℕ × (ℤ × ℤ)}
+    (h : IsWeightedHomogeneous wt p m) (e : wt i + m = m') :
+    IsWeightedHomogeneous wt (X i * p) m' :=
+  isWeightedHomogeneous_cast ((isWeightedHomogeneous_X K wt i).mul h) e
+
+omit [IsDomain K] in
+theorem isWeightedHomogeneous_neg {w : σ → M} {p : MvPolynomial σ K} {m : M}
+    (h : IsWeightedHomogeneous w p m) : IsWeightedHomogeneous w (-p) m :=
+  fun d hd => h (by simpa [coeff_neg] using hd)
+
+/-- Close a weight equation `wt i + w = w'` between the weights above. -/
+local macro "wt_eq" : tactic =>
+  `(tactic| (refine Prod.ext ?_ (Prod.ext ?_ ?_) <;>
+    simp [wt, lorentz, wE₁₁, wE₁₂, wE₂₂, wR₁₁, wR₁₂, wR₂₁, wR₂₂, wS] <;> omega))
+
+/-- Shorthand for a weighted piece of the momentum ring. -/
+local notation "Pc" m => weightedHomogeneousSubmodule K wt m
+
+/-- The field-strength relation map between weighted pieces. -/
+noncomputable def maxwellMap (k : ℕ) (x y : ℤ) :
+    (((Pc wR₁₁ k x y) × (Pc wR₁₂ k x y)) × ((Pc wR₂₁ k x y) × (Pc wR₂₂ k x y))) →ₗ[K]
+      ((Pc wE₁₁ k x y) × (Pc wE₁₂ k x y) × (Pc wE₂₂ k x y)) where
+  toFun r :=
+    (⟨X 0 * (r.1.1 : MvPolynomial (Fin 4) K) + X 1 * (r.1.2 : MvPolynomial (Fin 4) K),
+      (X_mul_mem 0 r.1.1.2 (by wt_eq)).add (X_mul_mem 1 r.1.2.2 (by wt_eq))⟩,
+     ⟨X 2 * (r.1.1 : MvPolynomial (Fin 4) K) + X 3 * (r.1.2 : MvPolynomial (Fin 4) K) +
+        X 0 * (r.2.1 : MvPolynomial (Fin 4) K) + X 1 * (r.2.2 : MvPolynomial (Fin 4) K),
+      (((X_mul_mem 2 r.1.1.2 (by wt_eq)).add (X_mul_mem 3 r.1.2.2 (by wt_eq))).add
+        (X_mul_mem 0 r.2.1.2 (by wt_eq))).add (X_mul_mem 1 r.2.2.2 (by wt_eq))⟩,
+     ⟨X 2 * (r.2.1 : MvPolynomial (Fin 4) K) + X 3 * (r.2.2 : MvPolynomial (Fin 4) K),
+      (X_mul_mem 2 r.2.1.2 (by wt_eq)).add (X_mul_mem 3 r.2.2.2 (by wt_eq))⟩)
+  map_add' r r' := by
+    refine Prod.ext (Subtype.ext ?_) (Prod.ext (Subtype.ext ?_) (Subtype.ext ?_)) <;>
+      simp only [Prod.fst_add, Prod.snd_add, Submodule.coe_add, Prod.mk_add_mk] <;> ring
+  map_smul' c r := by
+    refine Prod.ext (Subtype.ext ?_) (Prod.ext (Subtype.ext ?_) (Subtype.ext ?_)) <;>
+      simp only [Prod.smul_fst, Prod.smul_snd, Submodule.coe_smul, RingHom.id_apply,
+        Prod.smul_mk, smul_eq_C_mul] <;> ring
+
+/-- The divergence syzygy between weighted pieces. -/
+noncomputable def maxwellSyzMap (k : ℕ) (x y : ℤ) :
+    (Pc wS k x y) →ₗ[K]
+      (((Pc wR₁₁ k x y) × (Pc wR₁₂ k x y)) × ((Pc wR₂₁ k x y) × (Pc wR₂₂ k x y))) where
+  toFun s :=
+    ((⟨X 1 * (s : MvPolynomial (Fin 4) K), X_mul_mem 1 s.2 (by wt_eq)⟩,
+      ⟨-(X 0 * (s : MvPolynomial (Fin 4) K)),
+        isWeightedHomogeneous_neg (X_mul_mem 0 s.2 (m' := wR₁₂ k x y) (by wt_eq))⟩),
+     (⟨X 3 * (s : MvPolynomial (Fin 4) K), X_mul_mem 3 s.2 (by wt_eq)⟩,
+      ⟨-(X 2 * (s : MvPolynomial (Fin 4) K)),
+        isWeightedHomogeneous_neg (X_mul_mem 2 s.2 (m' := wR₂₂ k x y) (by wt_eq))⟩))
+  map_add' s s' := by
+    refine Prod.ext (Prod.ext (Subtype.ext ?_) (Subtype.ext ?_))
+      (Prod.ext (Subtype.ext ?_) (Subtype.ext ?_)) <;>
+      simp only [Submodule.coe_add, Prod.fst_add, Prod.snd_add] <;> ring
+  map_smul' c s := by
+    refine Prod.ext (Prod.ext (Subtype.ext ?_) (Subtype.ext ?_))
+      (Prod.ext (Subtype.ext ?_) (Subtype.ext ?_)) <;>
+      simp only [Submodule.coe_smul, RingHom.id_apply, Prod.smul_fst, Prod.smul_snd,
+        smul_eq_C_mul] <;> ring
+
+theorem maxwellSyzMap_injective (k : ℕ) (x y : ℤ) :
+    Function.Injective (maxwellSyzMap (K := K) k x y) := by
+  intro s s' h
+  have h1 := congrArg (fun r => (r.1.1 : MvPolynomial (Fin 4) K)) h
+  exact Subtype.ext (mul_left_cancel₀ (X_ne_zero 1) h1)
+
+/-- Exactness on weighted pieces: the kernel of the relation map is the divergence syzygy. -/
+theorem ker_maxwellMap (k : ℕ) (x y : ℤ) :
+    LinearMap.ker (maxwellMap (K := K) k x y) = LinearMap.range (maxwellSyzMap k x y) := by
+  ext r
+  rw [LinearMap.mem_ker, LinearMap.mem_range]
+  constructor
+  · intro h
+    have h0 : maxwell (r.1.1 : MvPolynomial (Fin 4) K) r.1.2 r.2.1 r.2.2 = 0 := by
+      have e1 := congrArg (fun r => (r.1 : MvPolynomial (Fin 4) K)) h
+      have e2 := congrArg (fun r => (r.2.1 : MvPolynomial (Fin 4) K)) h
+      have e3 := congrArg (fun r => (r.2.2 : MvPolynomial (Fin 4) K)) h
+      exact Prod.ext e1 (Prod.ext e2 e3)
+    obtain ⟨s, h11, h12, h21, h22⟩ := maxwell_eq_zero_iff.1 h0
+    -- the cofactor `s` is homogeneous of weight `wS`
+    obtain ⟨t, ht, hts⟩ := exists_homogeneous_cofactor wt (isWeightedHomogeneous_X K wt 1)
+      (wS k x y) (isWeightedHomogeneous_cast r.1.1.2 (by wt_eq)) ⟨s, h11⟩
+    have hst : s = t := mul_left_cancel₀ (X_ne_zero 1) (by rw [← h11, hts, mul_comm])
+    subst hst
+    refine ⟨⟨s, ht⟩, ?_⟩
+    exact Prod.ext (Prod.ext (Subtype.ext h11.symm) (Subtype.ext h12.symm))
+      (Prod.ext (Subtype.ext h21.symm) (Subtype.ext h22.symm))
+  · rintro ⟨s, rfl⟩
+    have h0 := maxwell_syz (s : MvPolynomial (Fin 4) K)
+    simp only [maxwell, Prod.mk_eq_zero] at h0
+    exact Prod.ext (Subtype.ext h0.1) (Prod.ext (Subtype.ext h0.2.1) (Subtype.ext h0.2.2))
+
+/-- **Field-strength equation of motion, counted.** At each weight, the derivatives of a
+self-dual field strength modulo the derivatives of Maxwell's equation and the Bianchi identity
+have rank `N(E) − N(R) + N(S)`, written additively: the three field components, minus the four
+relation components, plus the one divergence syzygy.  This is the alternating sum of the
+conformal character of the `(1, 0)` field; the anti-self-dual case is the mirror. -/
+theorem maxwell_quotient_count (k : ℕ) (x y : ℤ) :
+    Module.finrank K (((Pc wE₁₁ k x y) × (Pc wE₁₂ k x y) × (Pc wE₂₂ k x y)) ⧸
+        LinearMap.range (maxwellMap (K := K) k x y)) +
+      (({d : Fin 4 →₀ ℕ | Finsupp.weight wt d = wR₁₁ k x y}.ncard +
+          {d : Fin 4 →₀ ℕ | Finsupp.weight wt d = wR₁₂ k x y}.ncard) +
+        ({d : Fin 4 →₀ ℕ | Finsupp.weight wt d = wR₂₁ k x y}.ncard +
+          {d : Fin 4 →₀ ℕ | Finsupp.weight wt d = wR₂₂ k x y}.ncard)) =
+      ({d : Fin 4 →₀ ℕ | Finsupp.weight wt d = wE₁₁ k x y}.ncard +
+        ({d : Fin 4 →₀ ℕ | Finsupp.weight wt d = wE₁₂ k x y}.ncard +
+          {d : Fin 4 →₀ ℕ | Finsupp.weight wt d = wE₂₂ k x y}.ncard)) +
+      {d : Fin 4 →₀ ℕ | Finsupp.weight wt d = wS k x y}.ncard := by
+  haveI := finite_of_fibre (K := K) wt (wE₁₁ k x y) (wt_fibre_finite _)
+  haveI := finite_of_fibre (K := K) wt (wE₁₂ k x y) (wt_fibre_finite _)
+  haveI := finite_of_fibre (K := K) wt (wE₂₂ k x y) (wt_fibre_finite _)
+  haveI := finite_of_fibre (K := K) wt (wR₁₁ k x y) (wt_fibre_finite _)
+  haveI := finite_of_fibre (K := K) wt (wR₁₂ k x y) (wt_fibre_finite _)
+  haveI := finite_of_fibre (K := K) wt (wR₂₁ k x y) (wt_fibre_finite _)
+  haveI := finite_of_fibre (K := K) wt (wR₂₂ k x y) (wt_fibre_finite _)
+  haveI := finite_of_fibre (K := K) wt (wS k x y) (wt_fibre_finite _)
+  haveI := free_of_fibre (K := K) wt (wE₁₁ k x y)
+  haveI := free_of_fibre (K := K) wt (wE₁₂ k x y)
+  haveI := free_of_fibre (K := K) wt (wE₂₂ k x y)
+  haveI := free_of_fibre (K := K) wt (wR₁₁ k x y)
+  haveI := free_of_fibre (K := K) wt (wR₁₂ k x y)
+  haveI := free_of_fibre (K := K) wt (wR₂₁ k x y)
+  haveI := free_of_fibre (K := K) wt (wR₂₂ k x y)
+  haveI := free_of_fibre (K := K) wt (wS k x y)
+  have hq := Submodule.finrank_quotient_add_finrank (LinearMap.range (maxwellMap (K := K) k x y))
+  have hrn := Submodule.finrank_quotient_add_finrank (LinearMap.ker (maxwellMap (K := K) k x y))
+  rw [(LinearMap.quotKerEquivRange (maxwellMap (K := K) k x y)).finrank_eq] at hrn
+  have hk : Module.finrank K (LinearMap.ker (maxwellMap (K := K) k x y)) =
+      Module.finrank K (Pc wS k x y) := by
+    rw [ker_maxwellMap, LinearMap.finrank_range_of_inj (maxwellSyzMap_injective k x y)]
+  simp only [Module.finrank_prod] at hq hrn
+  simp only [QOU.MathlibExt.WeightedMonomialInvariants.finrank_weightedHomogeneousSubmodule_eq_ncard
+    K wt _ (wt_fibre_finite _)] at hq hrn hk
+  omega
+
 end ConformalEOM

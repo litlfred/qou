@@ -4,6 +4,7 @@ Released under CC BY 4.0 license as described in the file LICENSE.
 -/
 import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
 import Mathlib.Algebra.MvPolynomial.CommRing
+import Mathlib.Algebra.MvPolynomial.Division
 import QOU.MathlibExt.WeightedMonomialInvariants
 
 /-!
@@ -150,5 +151,86 @@ theorem weyl_injective {a b a' b' : MvPolynomial (Fin 4) K} (h : weyl a b = weyl
     a = a' ∧ b = b' := by
   have := weyl_eq_zero (a := a - a') (b := b - b') (by rw [weyl_sub, h, sub_self])
   exact ⟨sub_eq_zero.1 this.1, sub_eq_zero.1 this.2⟩
+
+/-! ### The field-strength operator
+
+A self-dual field strength `F_{αβ}` (Lorentz `(1,0)`) satisfies Maxwell's equation and the
+Bianchi identity together as `∂^{α α̇} F_{αβ} = 0`, a relation `r_{β α̇}` with four components.
+Its derivatives are a quadruple `(r₁₁, r₁₂, r₂₁, r₂₂)`, mapped into the derivatives of the
+three components `(F₁₁, F₁₂, F₂₂)` by `maxwell`.  Unlike the Weyl operator this map is not
+injective: the divergence `∂^{β α̇} r_{β α̇}` vanishes identically, which is the syzygy
+`maxwellSyz`.  The sequence `R → R⁴ → R³` is exact in the middle (`maxwell_eq_zero_iff`).
+The anti-self-dual field strength `(0,1)` is the mirror case. -/
+
+omit [IsDomain K] in
+/-- If `X i` divides `p * X j` with `i ≠ j`, then `X i` divides `p`. -/
+theorem X_dvd_of_dvd_mul_X {i j : σ} (hij : i ≠ j) {p : MvPolynomial σ K}
+    (h : X i ∣ p * X j) : X i ∣ p := by
+  rw [X_dvd_iff_modMonomial_eq_zero] at h ⊢
+  ext d
+  rw [coeff_zero]
+  by_cases hd : Finsupp.single i 1 ≤ d
+  · exact coeff_modMonomial_of_le _ hd
+  · have hd' : ¬ Finsupp.single i 1 ≤ d + Finsupp.single j 1 := by
+      intro hle
+      apply hd
+      intro k
+      have := hle k
+      by_cases hk : k = i
+      · subst hk
+        simpa [Finsupp.single_apply, hij, Ne.symm hij] using this
+      · simp [Ne.symm hk]
+    rw [coeff_modMonomial_of_not_le _ hd, ← coeff_mul_X d j p,
+      ← coeff_modMonomial_of_not_le _ hd', h, coeff_zero]
+
+/-- The field-strength relation map: relation components `(r₁₁, r₁₂, r₂₁, r₂₂)` to field
+components `(F₁₁, F₁₂, F₂₂)`. -/
+noncomputable def maxwell (r₁₁ r₁₂ r₂₁ r₂₂ : MvPolynomial (Fin 4) K) :
+    MvPolynomial (Fin 4) K × MvPolynomial (Fin 4) K × MvPolynomial (Fin 4) K :=
+  (X 0 * r₁₁ + X 1 * r₁₂, X 2 * r₁₁ + X 3 * r₁₂ + X 0 * r₂₁ + X 1 * r₂₂, X 2 * r₂₁ + X 3 * r₂₂)
+
+omit [IsDomain K] in
+/-- The divergence of the relation vanishes: `maxwell` kills `s · (P₁, −P₀, P₃, −P₂)`. -/
+theorem maxwell_syz (s : MvPolynomial (Fin 4) K) :
+    maxwell (X 1 * s) (-(X 0 * s)) (X 3 * s) (-(X 2 * s)) = 0 := by
+  simp only [maxwell, Prod.mk_eq_zero]
+  refine ⟨by ring, by ring, by ring⟩
+
+/-- Exactness in the middle: every relation among the field-strength relations is a multiple
+of the divergence syzygy. -/
+theorem maxwell_eq_zero_iff {r₁₁ r₁₂ r₂₁ r₂₂ : MvPolynomial (Fin 4) K} :
+    maxwell r₁₁ r₁₂ r₂₁ r₂₂ = 0 ↔
+      ∃ s, r₁₁ = X 1 * s ∧ r₁₂ = -(X 0 * s) ∧ r₂₁ = X 3 * s ∧ r₂₂ = -(X 2 * s) := by
+  constructor
+  · intro h
+    simp only [maxwell, Prod.mk_eq_zero] at h
+    obtain ⟨h1, h2, h3⟩ := h
+    have hX : ∀ i : Fin 4, (X i : MvPolynomial (Fin 4) K) ≠ 0 := fun i => X_ne_zero i
+    -- first component: `P₀ r₁₁ = −P₁ r₁₂`
+    obtain ⟨c, hc⟩ := X_dvd_of_dvd_mul_X (K := K) (i := (0 : Fin 4)) (j := 1) (by decide)
+      (p := r₁₂) ⟨-r₁₁, by linear_combination h1⟩
+    have hr₁₁ : r₁₁ = X 1 * (-c) := by
+      apply mul_left_cancel₀ (hX 0)
+      linear_combination h1 - X 1 * hc
+    -- third component: `P₂ r₂₁ = −P₃ r₂₂`
+    obtain ⟨c', hc'⟩ := X_dvd_of_dvd_mul_X (K := K) (i := (2 : Fin 4)) (j := 3) (by decide)
+      (p := r₂₂) ⟨-r₂₁, by linear_combination h3⟩
+    have hr₂₁ : r₂₁ = X 3 * (-c') := by
+      apply mul_left_cancel₀ (hX 2)
+      linear_combination h3 - X 3 * hc'
+    -- middle component: `(c − c') □ = 0`
+    have hbox : box * (c - c') = 0 := by
+      simp only [box]
+      linear_combination h2 - X 2 * hr₁₁ - X 3 * hc - X 0 * hr₂₁ - X 1 * hc'
+    have hcc : c' = c := (sub_eq_zero.1 ((mul_eq_zero.1 hbox).resolve_left box_ne_zero)).symm
+    refine ⟨-c, hr₁₁, by rw [hc]; ring, by rw [hr₂₁, hcc], by rw [hc', hcc]; ring⟩
+  · rintro ⟨s, rfl, rfl, rfl, rfl⟩
+    exact maxwell_syz s
+
+omit [IsDomain K] in
+theorem maxwell_sub (r₁₁ r₁₂ r₂₁ r₂₂ r₁₁' r₁₂' r₂₁' r₂₂' : MvPolynomial (Fin 4) K) :
+    maxwell (r₁₁ - r₁₁') (r₁₂ - r₁₂') (r₂₁ - r₂₁') (r₂₂ - r₂₂') =
+      maxwell r₁₁ r₁₂ r₂₁ r₂₂ - maxwell r₁₁' r₁₂' r₂₁' r₂₂' := by
+  simp only [maxwell, Prod.mk_sub_mk]; congr 1 <;> [ring; congr 1 <;> ring]
 
 end ConformalEOM
