@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 2498,
+      "count": 2497,
       "unit": "open beans"
     }
   },
@@ -36302,7 +36302,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-13T12:36:01Z",
-      "updatedAt": "2026-12-13T14:28:50Z",
+      "updatedAt": "2026-12-13T15:29:51Z",
       "preview": "GAP, open. The Form C two-loop defect delta = zeta(3) - Li3(q^-2) (FormCPinned) needs an all-orders resummation premise (H-resum).\n\nProved (Lean, unconditional, PR #14088): QOU.Archimedean.FormCDefectGerm.no_second_order_germ_log. delta has no second-order germ at q = 1, so no finite sum of terms analytic at q = 1 (finite graph, Habiro evaluation) equals it.\n\nOpen: which infinite sum produces delt",
       "file": "beans/defs/qou-amvo--gap-form-c-two-loop-defect-needs-an-all-orders-res.md",
       "page": "qou-amvo/"
@@ -61960,7 +61960,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-13T13:59:56Z",
-      "updatedAt": "2026-12-13T14:09:53Z",
+      "updatedAt": "2026-12-13T14:39:56Z",
       "preview": "Owner 2026-12-13 13:58Z, thread 'Derive weak-mixing running period': 'CAL 123 should be pretty directly associated to alpha_i's...'; 13:59Z 'go'. Corpus today: alpha_EM (Bring-Schwinger at q0), sin2 via 3/8 at M_U, alpha_s via Lambda_QCD=(q0^2+2)m_p/[3]^2 all ride on CAL-2; m_pi (CAL-3) not used for alpha_s. CAL-1 is a unit and couplings are dimensionless, so map via dimensional-transmutation scal",
       "file": "beans/defs/qou-jpyb--cal-i-gauge-force-scale-lambda-i-test-whether-cal.md",
       "page": "qou-jpyb/"
@@ -70352,7 +70352,7 @@
       ],
       "blockedBy": [],
       "createdAt": "2026-12-11T00:30:00Z",
-      "updatedAt": "2026-12-13T12:23:20Z",
+      "updatedAt": "2026-12-13T14:38:29Z",
       "preview": "Opened 2026-12-11 by the producers/B4/C5 sibling on the owner card 2026-12-10 (verbatim): \"Keep open; list 4 candidates, none selected (Recommended)\". Linked: qou-d69e (sin^2 theta_W row), qou-ac0w, qou-w5e5.\n\n**Gap.** Table 3.7c sin^2 theta_W row runs from sin^2 theta_W(M_U) = 3/8 to M_Z, but the log-period ln(M_U/M_Z) (and, for the two-stage form, M_R(q0)) is not derived. The corpus has four can",
       "file": "beans/defs/qou-mr0u--derive-the-weinberg-threshold-m-r-m-u-from-the-corpus.md",
       "page": "qou-mr0u/"
@@ -82253,14 +82253,14 @@
     {
       "id": "qou-qqgo",
       "title": "SM gap (L5): tabulate every zero-instance conjecture class behind the SM rows",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-4iop",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-13T12:23:51Z",
-      "updatedAt": "2026-12-13T12:28:36Z",
+      "updatedAt": "2026-12-13T15:26:41Z",
       "preview": "## Gap\nThe true size of the open surface is the count of zero-instance classes; it is not tabulated in one place.\n\n## Lean class / file\nlean tree under QOU/\n\n## What would discharge it\nGenerate the table by script (grep for class ... : Prop with no instance) and keep it current. Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named premise (N-table row) ",
       "file": "beans/defs/qou-qqgo--sm-gap-l5-tabulate-every-zero-instance-conjecture.md",
       "page": "qou-qqgo/"
@@ -83328,14 +83328,14 @@
     {
       "id": "qou-r127",
       "title": "SM gap: replace the empirical hypothesis 127 < invAEM in sm_orderedRing_rg_threshold_obstructions",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-4iop",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-13T12:23:37Z",
-      "updatedAt": "2026-12-13T12:51:19Z",
+      "updatedAt": "2026-12-13T15:26:41Z",
       "preview": "## Gap\nThe lemma carries 127 < 1/alpha_EM as a hypothesis, a bound taken from the measured value, inside a proof statement.\n\n## Lean class / file\nlemma sm_orderedRing_rg_threshold_obstructions (StandardModel/)\n\n## What would discharge it\nReplace it with a structural hypothesis or derive the bound; keep the measured comparison out of the proof. Derived only with compiled, sorry-free Lean and no mea",
       "file": "beans/defs/qou-r127--sm-gap-replace-the-empirical-hypothesis-127-invaem.md",
       "page": "qou-r127/"
@@ -85277,6 +85277,21 @@
       "preview": "folio/quantum-observable-universe/braids-and-knots/trm-hopf-sigma1-sq-closed-form.ts — result-completeness finding `agreement|unreviewed` on main dff81ab26. Claimed by thread \"Drain braids-and-knots proofs\".\n\n## Done when\nThe block leaves the result-completeness findings (baseline entry drained), via an independent agreement review, a tracking bean, a provedIn citation, or an owner-approved restat",
       "file": "beans/defs/qou-rngn--rc-drain-trm-hopf-sigma1-sq-closed-form-agreement.md",
       "page": "qou-rngn/"
+    },
+    {
+      "id": "qou-rnv9",
+      "title": "GAP: deuteron unlike share 1 not derived by the spin-isospin split (PR 14128)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-13T15:21:59Z",
+      "updatedAt": "2026-12-13T15:22:03Z",
+      "preview": "PR #14128, issue #14126, audit docs/audits/2026-12-13-deuteron-unlike-share-from-spin-isospin.md. Prereg committed first (b0d479853).\n\nResult (scope a): the Lean channel split (#13407) gives V10 = (4 w_pn - w_like)/3; the deuteron pair is pure (1,0), so its weight rises by (4-r)/3 = 1.0706, 2H -48.8 -> -45.2 %. A = 3, 4 unchanged by identity. Share 1 (+2.4 %) is NOT derived; the missing ~1.87 is t",
+      "file": "beans/defs/qou-rnv9--gap-deuteron-unlike-share-1-not-derived-by-the-spi.md",
+      "page": "qou-rnv9/"
     },
     {
       "id": "qou-rohl",
@@ -115979,13 +115994,13 @@
         "status": "todo",
         "epics": 1,
         "total": 63,
-        "closed": 1,
-        "open": 62,
-        "inProgress": 20,
+        "closed": 3,
+        "open": 60,
+        "inProgress": 18,
         "todo": 42,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.015873015873015872,
+        "share": 0.047619047619047616,
         "page": "qou-htfv/"
       },
       {
@@ -116037,9 +116052,9 @@
         "page": "qou-ufju/"
       }
     ],
-    "orphanOpen": 579,
-    "openTotal": 2498,
-    "coveredOpen": 1905,
+    "orphanOpen": 580,
+    "openTotal": 2497,
+    "coveredOpen": 1903,
     "duplicateIds": 0
   }
 }

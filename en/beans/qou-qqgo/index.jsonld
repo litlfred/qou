@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-qqgo",
   "dcterms:title": "SM gap (L5): tabulate every zero-instance conjecture class behind the SM rows",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "in-progress",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-13T12:23:51Z",
-  "dcterms:modified": "2026-12-13T12:28:36Z",
+  "dcterms:modified": "2026-12-13T15:26:41Z",
   "dcterms:isPartOf": {
     "@id": "../qou-4iop/",
     "dcterms:identifier": "qou-4iop",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qqgo--sm-gap-l5-tabulate-every-zero-instance-conjecture.md"
   },
-  "dcterms:description": "## Gap\nThe true size of the open surface is the count of zero-instance classes; it is not tabulated in one place.\n\n## Lean class / file\nlean tree under QOU/\n\n## What would discharge it\nGenerate the table by script (grep for class ... : Prop with no instance) and keep it current. Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named premise (N-table row) or an honest scope-(a) negative.\n\n## Owner thread\nunowned\n\n## Source\nPR 14055 §8 L5. Epic qou-4iop, milestone qou-htfv.\n\n\n2026-12-13: done as PR 14076 (issue 14075). Script computations/audits/sm_zero_instance_classes.py, table docs/audits/2026-12-13-sm-zero-instance-classes.md. 40 classes in SM scope, 37 zero-instance; TwoVertexOneSided and FormCPinned are Prop predicates, not classes; CrystalGraphRealization declared 3x. Bean stays open until the PR merges."
+  "dcterms:description": "## Gap\nThe true size of the open surface is the count of zero-instance classes; it is not tabulated in one place.\n\n## Lean class / file\nlean tree under QOU/\n\n## What would discharge it\nGenerate the table by script (grep for class ... : Prop with no instance) and keep it current. Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named premise (N-table row) or an honest scope-(a) negative.\n\n## Owner thread\nunowned\n\n## Source\nPR 14055 §8 L5. Epic qou-4iop, milestone qou-htfv.\n\n\n2026-12-13: done as PR 14076 (issue 14075). Script computations/audits/sm_zero_instance_classes.py, table docs/audits/2026-12-13-sm-zero-instance-classes.md. 40 classes in SM scope, 37 zero-instance; TwoVertexOneSided and FormCPinned are Prop predicates, not classes; CrystalGraphRealization declared 3x. Bean stays open until the PR merges.\n\n\n2026-12-13: PR 14076 merged 15:26Z."
 }

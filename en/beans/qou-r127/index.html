@@ -18,10 +18,10 @@
   "dcterms:identifier": "qou-r127",
   "dcterms:title": "SM gap: replace the empirical hypothesis 127 < invAEM in sm_orderedRing_rg_threshold_obstructions",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "in-progress",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:high",
   "dcterms:created": "2026-12-13T12:23:37Z",
-  "dcterms:modified": "2026-12-13T12:51:19Z",
+  "dcterms:modified": "2026-12-13T15:26:41Z",
   "dcterms:isPartOf": {
     "@id": "../qou-4iop/",
     "dcterms:identifier": "qou-4iop",
@@ -30,7 +30,7 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-r127--sm-gap-replace-the-empirical-hypothesis-127-invaem.md"
   },
-  "dcterms:description": "## Gap\nThe lemma carries 127 < 1/alpha_EM as a hypothesis, a bound taken from the measured value, inside a proof statement.\n\n## Lean class / file\nlemma sm_orderedRing_rg_threshold_obstructions (StandardModel/)\n\n## What would discharge it\nReplace it with a structural hypothesis or derive the bound; keep the measured comparison out of the proof. Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named premise (N-table row) or an honest scope-(a) negative.\n\n## Owner thread\nunowned\n\n## Source\nPR 14065 audit, item 4. Epic qou-4iop, milestone qou-htfv.\n\n\n2026-12-13: re-id'd from qou-ar4v, which collided with an existing bean (W1 route 3). The old qou-ar4v is restored to todo.\n\n\n2026-12-13: parametric replacements written and verified (lean -DautoImplicit=false exit 0, axioms propext/Classical.choice/Quot.sound): rg_unification_invA3_gt_of_window, rg_weinberg_sinSq_gt_of_window, sm_orderedRing_rg_threshold_obstructions_derived. Derived thresholds: alpha_EM^-1 > 2834000/23862 (alpha_s<1/13) and >= 10900/108 (sin^2 > 33/100, 0<t<1). Patch parked at /mnt/project-files/sm-closure/qou-r127-parametric-rg-bounds.patch pending owner card (add-alongside vs rewrite-in-place incl. two Sweedler theorems vs leave).\n\n\n2026-12-13: owner chose option B (card 12:43Z). Done on PR 14076 commit 0278c67625 (issue 14110): four theorems rewritten to derived thresholds (incl. gqw_minimal_sm_desert_undershoot), two parametric theorems added; lean exit 0 strict flags; standard axioms. Open until merged."
+  "dcterms:description": "## Gap\nThe lemma carries 127 < 1/alpha_EM as a hypothesis, a bound taken from the measured value, inside a proof statement.\n\n## Lean class / file\nlemma sm_orderedRing_rg_threshold_obstructions (StandardModel/)\n\n## What would discharge it\nReplace it with a structural hypothesis or derive the bound; keep the measured comparison out of the proof. Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named premise (N-table row) or an honest scope-(a) negative.\n\n## Owner thread\nunowned\n\n## Source\nPR 14065 audit, item 4. Epic qou-4iop, milestone qou-htfv.\n\n\n2026-12-13: re-id'd from qou-ar4v, which collided with an existing bean (W1 route 3). The old qou-ar4v is restored to todo.\n\n\n2026-12-13: parametric replacements written and verified (lean -DautoImplicit=false exit 0, axioms propext/Classical.choice/Quot.sound): rg_unification_invA3_gt_of_window, rg_weinberg_sinSq_gt_of_window, sm_orderedRing_rg_threshold_obstructions_derived. Derived thresholds: alpha_EM^-1 > 2834000/23862 (alpha_s<1/13) and >= 10900/108 (sin^2 > 33/100, 0<t<1). Patch parked at /mnt/project-files/sm-closure/qou-r127-parametric-rg-bounds.patch pending owner card (add-alongside vs rewrite-in-place incl. two Sweedler theorems vs leave).\n\n\n2026-12-13: owner chose option B (card 12:43Z). Done on PR 14076 commit 0278c67625 (issue 14110): four theorems rewritten to derived thresholds (incl. gqw_minimal_sm_desert_undershoot), two parametric theorems added; lean exit 0 strict flags; standard axioms. Open until merged.\n\n\n2026-12-13: PR 14076 merged 15:26Z."
 }
 </script>
 <style>
@@ -1184,14 +1184,14 @@ details.bb-more > .bb-log-list {
   <div class="bb-badges">
     <span class="bb-pill is-id">qou-r127</span>
     <span class="bb-pill is-type is-task">story</span>
-    <span class="bb-pill is-status is-in-progress">in progress</span>
+    <span class="bb-pill is-status is-completed">completed</span>
     <span class="bb-pill is-priority is-prio-high">priority: high</span>
   </div>
   <h1>SM gap: replace the empirical hypothesis 127 &lt; invAEM in sm_orderedRing_rg_threshold_obstructions</h1>
   <div class="bb-toolbar">
     <div class="bb-stamps">
       <span>Created <time datetime="2026-12-13T12:23:37Z">2026-12-13 12:23 UTC</time></span>
-      <span>Updated <time datetime="2026-12-13T12:51:19Z">2026-12-13 12:51 UTC</time></span>
+      <span>Updated <time datetime="2026-12-13T15:26:41Z">2026-12-13 15:26 UTC</time></span>
     </div>
     <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-r127--sm-gap-replace-the-empirical-hypothesis-127-invaem.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-r127--sm-gap-replace-the-empirical-hypothesis-127-invaem.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
   </div>
@@ -1201,12 +1201,12 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Details</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Id</th><td><code>qou-r127</code></td></tr>
-      <tr><th scope="row">Status</th><td>in progress</td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
       <tr><th scope="row">Part of</th><td><a href="../qou-4iop/">EPIC: SM closure, every gap derived, instantiated or named</a> <a href="../qou-4iop/"><code>qou-4iop</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-12-13T12:23:37Z">2026-12-13 12:23 UTC</time></td></tr>
-      <tr><th scope="row">Updated</th><td><time datetime="2026-12-13T12:51:19Z">2026-12-13 12:51 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-13T15:26:41Z">2026-12-13 15:26 UTC</time></td></tr>
     </tbody></table>
   </section>
   <section class="fa-workplan-panel" aria-label="Dependencies">
@@ -1233,6 +1233,7 @@ details.bb-more > .bb-log-list {
 <p>2026-12-13: re-id'd from <a href="../qou-ar4v/">qou-ar4v</a>, which collided with an existing bean (W1 route 3). The old <a href="../qou-ar4v/">qou-ar4v</a> is restored to todo.</p>
 <p>2026-12-13: parametric replacements written and verified (lean -DautoImplicit=false exit 0, axioms propext/Classical.choice/Quot.sound): rg_unification_invA3_gt_of_window, rg_weinberg_sinSq_gt_of_window, sm_orderedRing_rg_threshold_obstructions_derived. Derived thresholds: alpha_EM^-1 > 2834000/23862 (alpha_s&#x3C;1/13) and >= 10900/108 (sin^2 > 33/100, 0&#x3C;t&#x3C;1). Patch parked at /mnt/project-files/sm-closure/<a href="./">qou-r127</a>-parametric-rg-bounds.patch pending owner card (add-alongside vs rewrite-in-place incl. two Sweedler theorems vs leave).</p>
 <p>2026-12-13: owner chose option B (card 12:43Z). Done on <a href="https://github.com/litlfred/qou/pull/14076">PR 14076</a> commit 0278c67625 (<a href="https://github.com/litlfred/qou/issues/14110">issue 14110</a>): four theorems rewritten to derived thresholds (incl. gqw_minimal_sm_desert_undershoot), two parametric theorems added; lean exit 0 strict flags; standard axioms. Open until merged.</p>
+<p>2026-12-13: <a href="https://github.com/litlfred/qou/pull/14076">PR 14076</a> merged 15:26Z.</p>
 
 
 </section>
