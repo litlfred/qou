@@ -53,3 +53,16 @@ posable and the level k = 14 stays a choice.
 
 Heavy quarks (Georgi–Jarlskog and Pendleton–Ross, handled in PR 14089). No scorecard rescore
 without an owner card.
+
+## P2b — the R-matrix / vertex-operator lift (added 2026-12-13 17:10Z, before any run)
+
+The owner asked whether vertex operators or the R-matrix could fix θ₁₃ ("keep pushing this direction", "can we check on vertex operators? or R matrix?"). In the corpus, the vertex operator is defined as an R-matrix insertion: `def:vertex-operator` gives the modes $a_m(x) = E_n(a\,\sigma_n^m\,\iota(x))$, and `vertex-operator-dictionary-table-data` reads $Y(a,z)$ as "$R$-matrix insertion at $z$". So both questions become one test: lift the S₄ residual generators by the spectral-parameter (Baxterised) R-matrix in place of the bare $\sigma_i$ used in P2.
+
+**Lift.** $\check R_i(u) = \sigma_i - \dfrac{q-q^{-1}}{1-u}$, which is the affine-Hecke (Cherednik) intertwiner. The spectral parameter is the only data-free choice available: the Jucys–Murphy eigenvalue ratio $u = q^{-2(c_{i+1}-c_i)}$, read off from each standard tableau of shape (3,1). A single constant $u$ would be a free knob, and is **excluded**. The intertwiner is applied once with no normalisation (arm U) and once divided by its off-diagonal scalar (arm N). The Klein pair is lifted as $(\check R_1,\check R_3)$; each order-3 element is lifted along its reduced word, as in P2. The readout is the same as P2.
+
+**Questions, fixed in advance.**
+1. Is the reactor entry the same for all eight order-3 lifts? (P2 failed this.)
+2. Does it depend on $q$?
+3. If it is single-valued and nonzero, what is its value at the proton $q_0$? It is reported, not compared for selection.
+
+**Outcome rules.** If question 1 fails, the R-matrix lift does not resolve the lift dependence, and N57 stays. If it passes but does not depend on $q$, then the R-matrix lift carries no $q$-information about θ₁₃, and N57 stays. Only a single-valued, $q$-dependent, nonzero value is reported as a candidate, and even that stays Conditional until it has a Lean statement. sin θ₁₃ = λ_C/√2 remains banned.
