@@ -1,0 +1,18 @@
+Let $\mathbf{C}$ be a $K$-linear monoidal category, let $A^{(H)}$ be the Higgs object of [the $G$-action conjecture](#conj:g-action-on-aether), and let $A^{(H)*}$ be a two-sided dual, with coevaluation $\eta \colon \mathbf{1} \to A^{(H)} \otimes A^{(H)*}$ and evaluation $\varepsilon \colon A^{(H)} \otimes A^{(H)*} \to \mathbf{1}$ such that $\varepsilon \circ \eta = t \cdot \mathrm{id}_{\mathbf{1}}$ with $t \in K^{\times}$.
+
+The :defterm[Higgs bidoublet vacuum]{#higgs-bidoublet-vacuum} is the point / copoint pair
+
+$$
+  X_H \;:=\; A^{(H)} \otimes A^{(H)*}, \qquad
+  \varrho_H \;:=\; \eta \colon \mathbf{1} \to X_H, \qquad
+  \varrho_H^{*} \;:=\; \varepsilon \colon X_H \to \mathbf{1},
+$$
+
+with pairing scalar $t$. When the trace is the pivotal trace, $t = \dim_q A^{(H)} = [2]_q$.
+
+The choice of $X_H$ rather than $A^{(H)}$ is forced by two facts, both checked in Lean (`QOU.Gravity.HiggsBidoublet`).
+
+1. If $\mathbf{1}$ and $A^{(H)}$ are simple and $A^{(H)} \not\cong \mathbf{1}$, every morphism $\mathbf{1} \to A^{(H)}$ is zero (Schur's lemma, `no_vacuum_point_on_simple`). So a nonzero vacuum point that is a morphism of $\mathbf{C}$ cannot live on $A^{(H)}$.
+2. The coevaluation $\eta$ is nonzero whenever $\mathrm{id}_{A^{(H)}} \neq 0$ (the zig-zag identity, `coevaluation_ne_zero`). So $X_H$ does carry one.
+
+The pair $(\varrho_H, \varrho_H^{*})$ is an instance of the point / copoint datum of [the vacuum-idempotent proposition](#prop:higgs-vacuum-residual-idempotent). Its vacuum idempotent is $e_H = t^{-1}\,\eta\,\varepsilon$, and its residual is the traceless part of $\mathrm{End}\,A^{(H)}$, of trace $[2]_q^2 - 1 = [3]_q$.
