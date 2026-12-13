@@ -140,3 +140,29 @@ turns the group Derived. Owner thread is where the work is routed.
 
 The field-level split (identification field versus choice field, class by class) is the next
 step; this table names the choice each group is waiting on.
+
+## 7. Identification versus Conditional (owner 2026-12-13; N46 ruled a conjecture)
+
+A field is an **identification** when it names a physics term as a model object ("the photon is
+1 + φ₀σ₀ + φ₁σ₁ + φ₀₁σ₀σ₁⁻¹", "the muon is 4₁", "the weak amplitude is the weight-trace
+functional") and carries no number, scale, integer, selection against data, or claim Lean
+could prove or refute. A row is Identification only if every open field is one. Applied to the
+71 Conditional rows, none qualifies: each carries a non-definitional field as well (the fitted 12,
+a scale Λ, selected V³ elements, saturation of the Tait cap, B-superselection of decays, N46,
+a share/geometry/coefficient choice). Identification is therefore recorded as a field-level tag.
+The Tait cap splits into the identification "a bond joins equal-colour ports, one port per colour
+per nucleon" and the choice "the ground state saturates the bond count".
+
+**Further identification tags (flavour thread, PR 14089, 2026-12-13).** Four fields are
+identifications: each class only defines the quantity, so an instance exists trivially.
+
+| Field | Row | Note |
+|---|---|---|
+| `\|V_ud\|` as the Cayley entry (`v_ud_cayley`) | v_ud | misses the data by +17σ; the identification is a definition, the comparison is the physics claim |
+| `g_A^(0)` | g_A | defines the bare axial coupling; the dressing to the measured g_A is a separate choice |
+| `y_b = y_τ` | flavour textures | GUT-style unification read as a definition of the Yukawa pairing |
+| the seesaw formula | neutrino masses | defines the light-neutrino mass from the heavy scale; the scale itself is a choice |
+
+These tags do not move any row out of Conditional: each row still carries a non-definitional
+field (a scale, a dressing, a texture choice). A pure identification that misses the data, as
+`|V_ud|` does, is a falsified identification, recorded as a negative and not as a fit to repair.
