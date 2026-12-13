@@ -1,4 +1,5 @@
 import QOU.Core.NewtonDifference
+import QOU.Core.NewtonDifferencePower
 import QOU.Transcendental.Core.EulerTransform
 import QOU.Transcendental.Zeta.SondowBound
 import QOU.Transcendental.Core.HasseControl
@@ -56,9 +57,24 @@ The other archimedean statements of this file are one per module in the `HasseCo
 namespace QOU.Transcendental.Zeta.HasseConvergence
 open Finset MeasureTheory Set Filter
 
+/-- The complex power sequences `k ↦ (k+1)^{−s}`: the realisation of
+`QOU.Core.NewtonDifferencePower.PowerSequence` over `ℂ`. -/
+noncomputable instance powerSequence : QOU.Core.NewtonDifferencePower.PowerSequence ℂ where
+  seq s k := ((k : ℂ) + 1) ^ (-s)
+  seq_zero s := by simp
+  seq_shift s k := by
+    have hx : ((k : ℂ) + 1) ≠ 0 := by norm_cast
+    show ((k : ℂ) + 1) ^ (-(s - 1)) = ((k : ℂ) + 1) * ((k : ℂ) + 1) ^ (-s)
+    rw [show -(s - 1) = 1 + -s by ring, Complex.cpow_add _ _ hx, Complex.cpow_one]
+
 /-- The `n`-th forward difference of `k ↦ (k+1)^{−s}` at `0`. -/
-noncomputable def delta (n : ℕ) (s : ℂ) : ℂ :=
-  QOU.Core.NewtonDifference.fwdDiff n fun k : ℕ => ((k : ℂ) + 1) ^ (-s)
+noncomputable abbrev delta (n : ℕ) (s : ℂ) : ℂ := QOU.Core.NewtonDifferencePower.delta n s
+
+/-- **Realisation lemma**: `Δ_n(s)` is the forward difference of `k ↦ (k+1)^{−s}`. -/
+theorem delta_def (n : ℕ) (s : ℂ) :
+    delta n s = QOU.Core.NewtonDifference.fwdDiff n fun k : ℕ => ((k : ℂ) + 1) ^ (-s) := rfl
+
+export QOU.Core.NewtonDifferencePower (delta_zero delta_succ_sub_one)
 
 /-- The Newton kernel `e^{−t}(1 − e^{−t})^n`. -/
 noncomputable def kernel (n : ℕ) (t : ℝ) : ℝ := Real.exp (-t) * (1 - Real.exp (-t)) ^ n
@@ -89,7 +105,7 @@ theorem mellin_kernel (n : ℕ) {s : ℂ} (hs : 0 < s.re) :
   have hsum : Summable fun k : ℕ => ‖(-1 : ℂ) ^ k * (n.choose k : ℂ)‖ / ((k : ℝ) + 1) ^ s.re :=
     summable_of_ne_finset_zero (s := range (n + 1)) fun k hk => by simp [hz k hk]
   have H := hasSum_mellin hp hs hF hsum
-  rw [← H.tsum_eq, tsum_eq_sum (s := range (n + 1)), delta,
+  rw [← H.tsum_eq, tsum_eq_sum (s := range (n + 1)), delta_def,
     QOU.Core.NewtonDifference.fwdDiff, Finset.mul_sum]
   · refine Finset.sum_congr rfl fun k _ => ?_
     push_cast
@@ -101,7 +117,7 @@ theorem mellin_kernel (n : ℕ) {s : ℂ} (hs : 0 < s.re) :
 open HasseNewton in
 /-- At `s = −m` the forward difference is the rational `d(n, m)` of `MathlibExt.HasseNewtonZeta`. -/
 theorem delta_neg_nat (n m : ℕ) : delta n (-(m : ℂ)) = (d n m : ℂ) := by
-  rw [delta, QOU.Core.NewtonDifference.fwdDiff, d]; push_cast
+  rw [delta_def, QOU.Core.NewtonDifference.fwdDiff, d]; push_cast
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [neg_neg, Complex.cpow_natCast]
 
@@ -134,7 +150,7 @@ theorem norm_term_le (k : ℕ) {w : ℂ} {M : ℕ → ℝ} (hb : ∀ i, ‖tailT
       ≤ (1 / 2 : ℝ) ^ k * ((1 / 2 : ℝ) ^ (j + 1) *
         ∑ i ∈ Finset.range (j + 1), (j.choose i : ℝ) * M i) := by
   have hd : delta (j + k) w = QOU.Core.NewtonDifference.fwdDiff j (tailTerm k w) := by
-    rw [delta, QOU.Core.NewtonDifference.fwdDiff_add]
+    rw [delta_def, QOU.Core.NewtonDifference.fwdDiff_add]
     refine congrArg (QOU.Core.NewtonDifference.fwdDiff (R := ℂ) j) (funext fun i => ?_)
     simp only [tailTerm]
     refine congrArg (QOU.Core.NewtonDifference.fwdDiff (R := ℂ) k) (funext fun l => ?_)
@@ -160,17 +176,5 @@ def HasseZetaIdentity : Prop :=
     ((1 - 2 ^ (1 - s)) * riemannZeta s)
 
 /-! ## Convergence for every `s` -/
-
-theorem delta_zero (s : ℂ) : delta 0 s = 1 := by
-  simp [delta, QOU.Core.NewtonDifference.fwdDiff_zero]
-
-/-- **The shift recurrence**: `Δ_{m+1}(s − 1) = (m+2) Δ_{m+1}(s) − (m+1) Δ_m(s)`. -/
-theorem delta_succ_sub_one (m : ℕ) (s : ℂ) :
-    delta (m + 1) (s - 1) = (m + 2 : ℂ) * delta (m + 1) s - (m + 1 : ℂ) * delta m s := by
-  have hp : ∀ k : ℕ, ((k : ℂ) + 1) ^ (-(s - 1)) = ((k : ℂ) + 1) * ((k : ℂ) + 1) ^ (-s) := fun k => by
-    have hx : ((k : ℂ) + 1) ≠ 0 := by norm_cast
-    rw [show -(s - 1) = 1 + -s by ring, Complex.cpow_add _ _ hx, Complex.cpow_one]
-  have := QOU.Core.NewtonDifference.fwdDiff_shift_mul (R := ℂ) m fun k : ℕ => ((k : ℂ) + 1) ^ (-s)
-  simpa only [delta, hp, show ((m : ℂ) + 2) = (m + 2 : ℂ) from rfl] using this
 
 end QOU.Transcendental.Zeta.HasseConvergence

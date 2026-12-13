@@ -81,6 +81,8 @@ def main() -> int:
     print(json.dumps(res, indent=1), "F1", f1, flush=True)
 
     import coulomb_alpha_one_radius_probe as P  # noqa: E402
+    from qou_substrate.precision import set_compute_dps  # noqa: E402
+    set_compute_dps(P.WORK_DPS)  # explicit: do not rely on the imported module having raised dps
     mp = P.mp
     one, two, three, four = (mp.mpf(k) for k in (1, 2, 3, 4))
     cf = mp.cbrt(three / (four * mp.pi * mp.sqrt(two))) * three / 2

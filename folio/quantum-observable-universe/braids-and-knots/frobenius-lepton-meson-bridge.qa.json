@@ -172,6 +172,23 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "lean.ref QOU.BraidsAndKnots.standard_restricts_to_both_leptons (braids-and-knots/frobenius-lepton-meson-bridge.lean:501) is '(branchingH3H2 1 0 = 1 ∧ branchingH3H2 1 1 = 1) ∧ (∀ a b c : ℤ, (σ2-invariance of both axes for mesonSigma2Lin a b c) ↔ b = 0)', proved by '⟨⟨rfl, rfl⟩, ...⟩'. The restriction/multiplicity claim is read off a hand-written lookup table branchingH3H2 (definitional laundering), and the decoupling conjunct is a generic fact about any symmetric 2x2 integer matrix, not about the Hoefsmit block with b = sqrt(a_ρ a_-ρ + 1). The substantive content (mesonStandard_restrict_equiv :315, hom_restrict_leptonSym/Anti_equiv) exists in the file but is not the referenced declaration.",
         "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      },
+      {
+        "field_hash": {
+          "md": "1b831a32b30b",
+          "ts": "242c952039b5",
+          "lean": "7200d97d690d",
+          "lean_statement": "fe9465732265"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-3-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T14:31:50.384Z",
+        "reviewed_sha": "5af65be7e3c17e2328f039e2f7436039a8c3fd1e",
+        "evidence": "frobenius_lepton_meson_bridge over an integral domain with StrongRankCondition and [2]_q != 0, Hoefsmit parameters with b^2 = 1 + a c: (1) Res V_(2,1) = V_(2) + V_(1,1) (mesonStandard_restrict_equiv); (2) sigma_2 preserves both H2 lines iff b = 0; (3) both Frobenius intertwiner spaces Hom_H3(V_(2,1), Coind V_mu) and Hom_H2(Res V_(2,1), V_mu) have rank 1 for each mu. Narrative: branching rule, seminormal basis with sigma_1 diagonal, trace/det of the sigma_2 block giving b^2 = a c + 1, stability of a line iff its off-diagonal entry vanishes, and Frobenius reciprocity. Compiled rc=0, standard axioms."
       }
     ],
     "proof-statement-integrity": [
@@ -3635,6 +3652,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T23:52:30.957Z",
+  "updated_at": "2026-12-11T14:31:50.384Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

@@ -1,0 +1,20 @@
+{
+  "description": "Decomposition of the constant per-Z-step offset in the beta binding difference; model untouched.",
+  "allPassed": true,
+  "checks": {
+    "n": true
+  },
+  "data": {
+    "n": 1009,
+    "mean_ddb": "-5.82535",
+    "mean_d_strong": "7.72678",
+    "mean_d_Ec": "9.05275",
+    "mean_d_shell": "0.24192",
+    "mean_d_B_AME": "4.74131",
+    "mean_AME_charge_corrected_step": "13.7941",
+    "ratio_Ec_AME_to_ddb": "2.3679",
+    "P14_confirmed": false,
+    "P15_confirmed": false,
+    "P16_confirmed": true
+  }
+}

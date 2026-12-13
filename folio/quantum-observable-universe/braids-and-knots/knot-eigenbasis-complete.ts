@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Owner card 2026-12-11, verbatim: \"Cite item 1, conj 2–3 (Recommended)\". Item 1 (semisimplicity and the decomposition of V^{⊗n}) is proved in jimbo1986 and wenzl1988 (provedIn); bean qou-vaxh formalises it in Lean (owner 2026-12-11: \"external citation counts as a proof.... but then needs bean to formalize in lean\"). Item 2 (detection) is conj:knot-eigenbasis-detection (bean qou-eocf); item 3 (spanning) is conj:knot-eigenbasis-spanning (bean qou-lxvm). lean.ref moved from knot_eigenbasis_complete, whose input structure assumed its conclusion, to two_strand_decomposition, the genuine n = 2 case." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration knot_eigenbasis_complete takes the decomposition of $V^{\\otimes n}$, Alexander's theorem and the detection of each summand as fields of its input structure and concludes that every vector lies in a detected summand; semisimplicity, the Temperley--Lieb factorisation and summand detection are not derived." },
     {
       kind: "refined-framing",
@@ -16,7 +17,9 @@ export default proposition({
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
   ],
   label: "prop:knot-eigenbasis-complete",
-  lean: { ref: "qou:QOU.Braiding.knot_eigenbasis_complete",
+  provedIn: { cite: "jimbo1986", locator: "q-Schur–Weyl duality; semisimplicity and seminormal basis at generic q: wenzl1988" },
+  cites: ["jimbo1986", "wenzl1988", "geckpfeiffer2000"],
+  lean: { ref: "qou:QOU.Braiding.two_strand_decomposition",
     validation: "not_checked",
   },
   title: "Complete decomposition of the tensor tower",

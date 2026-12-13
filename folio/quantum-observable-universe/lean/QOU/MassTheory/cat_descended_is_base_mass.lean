@@ -2,46 +2,36 @@ import Mathlib.Tactic
 import Mathlib.LinearAlgebra.Trace
 
 /-!
-# QOU.TopologicalMass.cat_descended_is_base_mass — descended term equals base mass
+# QOU.TopologicalMass.cat_descended_is_base_mass — the trace identity of the descended term
 
 **Lemma** ([`lem:topological-mass-cat-descended`](../../../quantum-observable-universe/mass-endomorphism/topological-mass-cat-descended.md)).
 
-Let `α = (∫_A ⊗ id) ∘ Δ ∘ ϱ` be the categorical mass integrand of a
-closed cycle `ϱ` at level `n + 1`, and `ϱ₀` its base-level descent.
-Then
+What this module proves is the trace identity of the lemma, over a generic
+commutative ring `R` (§7c), with the operators as linear maps of finite free
+`R`-modules (see the section "The trace identity of the proof" below):
 
-    ‖tr(τ̂ₙ(α))‖ = 𝔪(ϱ₀).
+* `CatDescended.cat_descended_trace_eq` — if `rₙ ∘ ℓₙ = id`, then
+  `tr(τ̂ₙ(α)) = trₙ(𝔡_{n+1}(α))`, by cyclicity of the trace;
+* `CatDescended.cat_descended_trace_eq_of_descent` — the lemma's `lean.ref`:
+  under the stated hypothesis (D) `𝔡_{n+1}(α) = α₀`, `tr(τ̂ₙ(α)) = trₙ(α₀)`.
 
-## Structure (hypotheses vs. derivation)
+## What is not proved here
 
-The proof narrative has two genuine sub-claims, each stated as its own
-named proposition (honest `sorry` + citation per AGENTS.md §1, §1a
-item 2), and the main theorem *derives* the .md identity by composing
-them (`congrArg` + `trans`) — it does not assume its conclusion:
+The reading `‖tr(τ̂ₙ(α))‖ = 𝔪(ϱ₀)` ("the descended term is the base-level
+mass") is **not** a result of this module. It is the remark
+[`rem:topological-mass-cat-descended-mass-reading`](../../../quantum-observable-universe/mass-endomorphism/topological-mass-cat-descended-mass-reading.md),
+tracked by bean `qou-y6b1`: it needs hypothesis (D) to be derived and a
+comparison of `𝔪(ϱ₀) = ∫_A ∘ Ψ ∘ ϱ₀ ∈ R` (no trace, no norm) with a norm of
+a trace, which `R` does not carry.
 
-1. `descended_trace_is_base_trace` — descent compatibility of the
-   Frobenius trace: the trace of the descended integrand `τ̂ₙ(α)` at
-   level `n + 1` equals the base-level trace `tr₀(α₀)` of the descent
-   of the cycle.
-2. `base_mass_is_norm_of_base_trace` — the base-level mass is the mass
-   norm of the base-level trace: `‖tr₀(α₀)‖ = 𝔪(ϱ₀)`.
+## Legacy declarations
 
-The intermediate object `tr₀(α₀)` (the base-level trace) is a genuine
-quantity of the proof narrative, not a laundering device: both steps
-are *visible* sorried gaps, and the conclusion is obtained only by
-composing them — per the lean-proof-vacuity-audit fix recipe and
-AGENTS.md §3b-cond item 5.  (An earlier revision carried both halves
-as fields of a data-only context class and universally quantified over
-arbitrary contexts, which made the statement false as stated; that
-carrier is removed.)
-
-## Model / base ring (§7c)
-
-The operators of the claim — the integrand `α`, the descent projection
-`τ̂ₙ`, the Frobenius trace `tr`, and the mass norm `‖·‖` — are carried
-as named `opaque` constants on `ℝ` (an `opaque` constant needs a
-concrete inhabited carrier; the mass norm is an archimedean real norm,
-so `ℝ` is the honest carrier here).
+The first section (`alpha`, `tauHat`, `trFrob`, `mnorm`, `baseTrace`,
+`baseMass` as `opaque` reals, the class `CatDescendedInputs` and the theorem
+`cat_descended_is_base_mass`) is the older encoding of that reading. Its two
+steps are fields of `CatDescendedInputs`, so it proves nothing about the mass;
+it is no longer any block's `lean.ref` and is kept only until it is retired
+(bean `qou-y6b1`).
 -/
 
 namespace QOU.TopologicalMass

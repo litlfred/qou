@@ -1269,6 +1269,22 @@
         "reviewed_at": "2026-11-15T22:00:14.783Z",
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "[sidecar review 2026-11-15, issue #8030] Lean `hasse_weil_bound` derives \\ | α\\ | = √q from `IsWeilZeta` (functional-equation permutation and Castelnuovo–Severi bound): faithful to the conditional statement. prf is Weil's argument. I checked the intersection numbers, the C–S expansion (2rs(N−q^n−1) ≤ 2g(r²+s²q^n)), the minimisation at x = q^{n/2}, the residue −m/α, and FE ⇒ equality. Notes: the prf proves the two hypotheses outright, so \"conditional\" undersells it. The statement says \"a curve\" but \"eight\" requires g = 4. The prf specialises to Bring's curve without stating the characteristic restriction for smoothness."
+      },
+      {
+        "field_hash": {
+          "md": "597ec0b5ab5d",
+          "ts": "c0b7c26164ae",
+          "lean": "9593a7d43ffe"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:drain-narrative-lean-2026-12-12",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-12T01:09:56.932Z",
+        "reviewed_sha": "982e9595a9ba3fbbf61e623c3ddce66e228e1650",
+        "evidence": "lean.ref QOU.AlgebraicSubstrate.hasse_weil_bound is the theorem at QOU/Transcendental/BringsSurface/WeilZeta.lean:147-161: for any LocalQZetaFunction Z with [IsWeilZeta Z] and i : Fin 8, ‖Z.eigenvalues i‖ = Z.q^(1/2). The md states exactly this, conditionally: its two hypotheses are the two fields of IsWeilZeta (WeilZeta.lean:64-80): functional_equation (a permutation σ of Fin 8 with α_{σ i} = q/α_i, the md's 'pairs each α_i with q/α_i') and castelnuovo_severi (‖α_i‖^2 ≤ q, the md's |α_i|^2 ≤ q); the conclusion for all eight eigenvalues is the md's displayed equality, derived (not assumed) as the md says: equality from the pair of hypotheses via eigenvalue_norm_sq, then sqrt. The md's closing caveat, that the zeta datum alone does not say it comes from a curve, matches the class-not-axiom design recorded in the Lean header (the unconditional axioms proved False, bean qou-hwax); the class is inhabited by weilZetaExample (:169-185). The 2026-11-15 pass was against an older md; this re-reads the current one. Not re-compiled by this reviewer."
       }
     ],
     "proof-statement-integrity": [
@@ -2744,6 +2760,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-24T10:27:17.589Z",
+  "updated_at": "2026-12-12T01:09:56.932Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

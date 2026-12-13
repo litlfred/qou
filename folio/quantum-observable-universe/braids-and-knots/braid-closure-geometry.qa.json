@@ -19,8 +19,24 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "lean.ref QOU.BraidsAndKnots.BraidClosure.lcm_componentLengths (lean/QOU/BraidsAndKnots/BraidClosureGeometry.lean:63) states only '(componentLengths W).lcm = orderOf (strandPerm W)', a fragment of item 1. Items 1 (sum, period_iff), 2 (rotor_pair_dist, spectator_clear), 3 (seifert_genus) and 4 (three_strand_period, odd_word_two_components) live in sibling declarations not named by lean.ref; the general genus (L-3)/2 for odd L is never stated (only g=4 at L=11). Also: closure components = cycles of π_W is taken as the definition of componentLengths, and seifert_genus assumes χ = n − L as a hypothesis (linarith), so items 1 (identification) and 3 rest on cited facts. Sorry-free. Fix: bundle items 1-4 (with the general (L-3)/2 genus) into the referenced theorem or point lean.ref at the module, and state in the narrative that the component/cycle identification and χ = n − L are cited, not proved.",
         "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      },
+      {
+        "field_hash": {
+          "md": "054c58a75727",
+          "ts": "b840eb4eeb9f",
+          "lean": "a4f3109837b2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-3-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T14:27:20.172Z",
+        "reviewed_sha": "a4cee9961463bc4b1372fb411714270e36c0656d",
+        "evidence": "braid_closure_geometry bundles items 1-4: component lengths sum to n, lcm = ord(pi_W), period iff, strandPerm_setSigns (signs do not enter pi_W); rotor distance 2h and spectator bound at |d| >= 3h (= 3/2 a0); Seifert count 2g = L - n - C + 2 from chi = n - L as hypothesis, which the narrative takes from seifert1935 as the statement says; B3 period 1/2/3, odd words two components, odd_word_genus 2g = L - 3. Narrative items 1, 3, 4 now explain each of these. Sibling compiled lean-direct rc=0, standard axioms."
       }
     ]
   },
-  "updated_at": "2026-12-07T23:52:16.972Z"
+  "updated_at": "2026-12-11T14:27:20.172Z"
 }

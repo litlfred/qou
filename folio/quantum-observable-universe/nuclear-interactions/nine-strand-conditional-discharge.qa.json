@@ -51,9 +51,25 @@
         "reviewed_at": "2026-12-11T15:36:55.327Z",
         "reviewed_sha": "d5a90fb1ac3b0faa02ee9f77199ebc1284b137e1",
         "evidence": "Energy balance C9-H now stated (Lean class NineStrandEnergyBalance, NineStrandConditionalDischarge.lean:1685); items 1-7 in nine_strand_conditional_discharge_full_package; item 5 window moved to rem. Axioms standard. Note: rem:nine-strand-scale-window says 'no Lean proof' but c9_lambda_scale_hierarchy_rat (:1207) proves that window."
+      },
+      {
+        "field_hash": {
+          "md": "61f88c0b2de0",
+          "ts": "023c504c0e7c",
+          "lean": "ff0952e485b8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:drain-narrative-lean-2026-12-12",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-12T01:09:29.305Z",
+        "reviewed_sha": "982e9595a9ba3fbbf61e623c3ddce66e228e1650",
+        "evidence": "Re-record after the merge with main. Between the reviewed head (md 41678907c00e, d21152884a) and now the only change to the statement md is the closing pointer, from the retired rem:nine-strand-scale-window to rem:nine-strand-conditional-discharge-comparison (git diff d21152884a f3b983cde8: one line); the Lean is unchanged (hash ff0952e485b8). The pointer target exists and its remark is backed by c9_lambda_scale_hierarchy_rat, which also closes the earlier reviewer's note that the retired remark said no Lean proof. The 2026-12-11 pass's conjunct mapping (items 1-7 to nine_strand_conditional_discharge_full_package, C9-H as the hypothesis class NineStrandEnergyBalance) therefore stands for the current text. Not re-compiled by this reviewer."
       }
     ]
   },
-  "updated_at": "2026-12-11T15:36:55.327Z",
+  "updated_at": "2026-12-12T01:09:29.305Z",
   "source_hashes": null
 }
