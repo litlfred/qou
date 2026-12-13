@@ -1,0 +1,106 @@
+{
+ "q0": "1.10997858275138080759166909561",
+ "h0": "0.209060298796",
+ "adjacent_even_k_factor": "18.570674",
+ "k_within_factor_3": [
+  14
+ ],
+ "c_within_5pct": [
+  4
+ ],
+ "P1_holds": true,
+ "P2_holds": true,
+ "rows_k": [
+  {
+   "k": 6,
+   "M_R_GeV": "583168.62",
+   "m_nu3_eV": "6009.34",
+   "ratio_to_measured": "119828.0"
+  },
+  {
+   "k": 8,
+   "M_R_GeV": "10829834.0",
+   "m_nu3_eV": "323.593",
+   "ratio_to_measured": "6452.53"
+  },
+  {
+   "k": 10,
+   "M_R_GeV": "2.0111733e+8",
+   "m_nu3_eV": "17.4249",
+   "ratio_to_measured": "347.458"
+  },
+  {
+   "k": 12,
+   "M_R_GeV": "3.7348843e+9",
+   "m_nu3_eV": "0.938305",
+   "ratio_to_measured": "18.71"
+  },
+  {
+   "k": 14,
+   "M_R_GeV": "6.9359319e+10",
+   "m_nu3_eV": "0.0505261",
+   "ratio_to_measured": "1.0075"
+  },
+  {
+   "k": 16,
+   "M_R_GeV": "1.2880493e+12",
+   "m_nu3_eV": "0.00272075",
+   "ratio_to_measured": "0.0542525"
+  },
+  {
+   "k": 18,
+   "M_R_GeV": "2.3919944e+13",
+   "m_nu3_eV": "0.000146508",
+   "ratio_to_measured": "0.00292141"
+  },
+  {
+   "k": 20,
+   "M_R_GeV": "4.4420948e+14",
+   "m_nu3_eV": "7.8892e-6",
+   "ratio_to_measured": "0.000157313"
+  }
+ ],
+ "rows_c": [
+  {
+   "c": 1,
+   "c_h0_sq": "0.043706209",
+   "rel_to_measured": "-0.745545"
+  },
+  {
+   "c": 2,
+   "c_h0_sq": "0.087412417",
+   "rel_to_measured": "-0.491091"
+  },
+  {
+   "c": 3,
+   "c_h0_sq": "0.13111863",
+   "rel_to_measured": "-0.236636"
+  },
+  {
+   "c": 4,
+   "c_h0_sq": "0.17482483",
+   "rel_to_measured": "0.0178181"
+  },
+  {
+   "c": 5,
+   "c_h0_sq": "0.21853104",
+   "rel_to_measured": "0.272273"
+  },
+  {
+   "c": 6,
+   "c_h0_sq": "0.26223725",
+   "rel_to_measured": "0.526727"
+  },
+  {
+   "c": 7,
+   "c_h0_sq": "0.30594346",
+   "rel_to_measured": "0.781182"
+  },
+  {
+   "c": 8,
+   "c_h0_sq": "0.34964967",
+   "rel_to_measured": "1.03564"
+  }
+ ],
+ "note": "comparison columns only; scope-(a); nothing wired"
+}
