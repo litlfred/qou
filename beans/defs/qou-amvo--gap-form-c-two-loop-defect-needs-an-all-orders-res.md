@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-12-13T12:36:01Z
-updated_at: 2026-12-13T13:02:02Z
+updated_at: 2026-12-13T14:02:24Z
 parent: qou-sm8w
 ---
 
@@ -22,3 +22,5 @@ Do not close while the conjecture is open (rule 13a).
 
 
 2026-12-13 (owner ruling, card tap 12:48Z): the linear dispersion is DERIVED from the corpus Dirac zero modes (FormCMasslessBoseLine.lean, sorry-free). The DiracZeroModeLine class is inhabited at w = q^-1, and it is equivalent to FormCPinned. c2 stays Conditional. Open: (1) the slot identification, (2) Bose statistics, (3) the continuum plane (the lattice fails exactly, by doubling; row 34/PR 14091). No corpus statement for backscatter/frame coaction was found. PR 14088.
+
+2026-12-13 (later): frame coaction found in the QU axioms (dirac-operator-origin-remark: connection = first-order jet of the coaction via Woronowicz Λ¹ = A⁺/I); jet order 1 makes D first order, so E = w|k|. Premises: (1) slot identification and (2) Bose statistics remain; (3) continuum plane sharpened to the choice of (A, I). New block prop:kesten-fusion-gap (Lean QOU.FluidDynamics.KestenFusionGap, sorry-free): Schur bound, sharp half-line bound, gap [2]_q − 2 = (q−1)²/q > 0, equal to −Q_n (cited, part f of discrete quantum pressure); blind review pass. Form C Lean split one archimedean step per module; all 13 strangler ratchets clean. PR 14088 merges after 14108. c₂ stays Conditional.
