@@ -119,3 +119,125 @@ incoherence, Fermi-sea isotropy, `n_e`, `τ` or `m*`. Those are where textbook p
 Open questions recorded for the owner (not acted on): whether the rank-two strand space is spin
 or weak isospin (D3), and whether to add D1 as a comparison remark beside the fine-structure
 observation.
+
+## 6. Item D3 attacked: where can the spin factor 2 come from? (2026-12-13, after the owner's "how resolve... need other lit?")
+
+Literature check: none of Kähler 1962, Becher–Joos 1982, Rabin 1982, Fröhlich–Gabbiani 1990
+or Wen 1992 is in `library/INDEX.md`. arxiv.org is still blocked, so the statements below lean
+on standard results and are marked where they do.
+
+**6a. No internal invariant of the strand category separates spin from isospin (scope b,
+given the category).** The ribbon twist and the Frobenius–Schur indicator are the invariants
+that encode statistics. For the self-dual U_q(sl₂) fundamental (the rank-two strand space
+under convention D, see the 2026-12-06 weak-doublet audit) the indicator is −1, so the
+fundamental is pseudoreal, and this holds for *every* SU(2) doublet. Spin-½ and weak isospin
+are both SU(2) doublets, so no computation inside this category can tell them apart.
+Which SU(2) rotates space is information external to the category. This is the same
+separation the Coleman–Mandula theorem enforces between internal and spacetime symmetry.
+So the twist test proposed in the thread cannot settle D3, and it was not run.
+
+**6b. The weak doublet cannot supply the conductance factor 2 (scope b, conditional on the
+Standard Model charge assignment).** Landauer's factor 2 needs two degenerate states that
+*both carry charge e*. The weak doublet's states are (ν_L, e_L), with charges Q = T₃ + Y/2 =
+(0, −1) for Y = −1. Only one of them conducts, so the weak doublet gives a factor 1 to the
+charge conductance, never 2. If the rank-two strand space is the weak doublet (the N46
+reading), then spin degeneracy needs a **second**, independent doublet. The charges
+themselves are imported, since QOU has no derived electric charge (row D2).
+
+**6c. A candidate second doublet already sits in the corpus, untested.** The odd Dirac
+operator of `thm:cellular-dirac-bridge` is the Kähler–Dirac operator d + δ on cochains. On a
+d-dimensional complex the 2^d cochain components of a cell decompose as
+2^⌊d/2⌋ spinor × 2^⌈d/2⌉ "tastes" (Kähler 1962; Becher–Joos 1982; Rabin 1982). For d = 3
+this is 8 = **2 spin** × 4 tastes. The 2 would then be a spin-½ doublet acted on by lattice
+rotations, independent of the weak doublet. The cost is the 4 tastes. This is
+Nielsen–Ninomiya doubling, and it is the same obstruction the N-table premise **P-chiral**
+(owner ruling 2026-12-13, PR #14091) already names. A spin route through Kähler–Dirac
+therefore inherits P-chiral rather than adding a new premise. Not yet done: the
+corpus's complex is 2-dimensional in that theorem, and the d = 3 decomposition has not been
+written or checked in Lean.
+
+**Net.** D3 now splits cleanly. The rank-two strand space cannot be the conductance spin
+(6b), and nothing internal can make it spin (6a). The live candidate is the Kähler–Dirac
+spinor (6c), at the price of P-chiral. Literature to ingest for 6c: Kähler 1962, Becher and
+Joos 1982, Rabin 1982. For item D1 (charge quantum per strand): Wen 1992, Fröhlich and Zee 1991.
+
+## 7. The 3D Kähler–Dirac split, proved (owner card tap 2026-12-13 16:21Z, "Prove the 3D split in Lean")
+
+Lean: `MathlibExt/Electrical/KahlerDiracSpin.lean`, lean-direct exit 0, axioms `propext,
+Classical.choice, Quot.sound`. It contains no matrices (the matrix-use ratchet). Each operator
+is a signed bit-flip on cochains `c : Fin 8 → A`, over any commutative ring `A`.
+
+| Statement | Lean | Meaning |
+|---|---|---|
+| `Lᵢ Lⱼ + Lⱼ Lᵢ = 2δᵢⱼ` | `Lop_clifford` | left Kähler product by `e_i` (the spin action) is a Clifford action |
+| `Rᵢ Rⱼ + Rⱼ Rᵢ = 2δᵢⱼ` | `Rop_clifford` | right product (the taste action) is too |
+| `Lᵢ Rⱼ = Rⱼ Lᵢ` | `Lop_Rop_comm` | spin and taste commute |
+| `(Lᵢ Lⱼ)² = −1`, `i ≠ j` | `σL_pair_sq` (sign form) | rotation Casimir `S² = −¼ Σ (LᵢLⱼ)² = 3/4` on every component |
+
+So all eight cochain components of a 3-cube are spin one-half under the left action. The count
+8 = 2 × 4 (four copies of the 2-dimensional irreducible) follows from the dimension of the
+spin-½ irreducible. That last step is standard and is not formalised.
+
+**What this does and does not establish.**
+- It establishes a spin-½ doublet built from cochains alone, **independent of the weak
+  doublet**. This is the second doublet that §6b says conductance needs.
+- It does **not** show that the corpus's odd Dirac operator on a 3-dimensional complex
+  factors as `Σᵢ Lᵢ ∂ᵢ`. `thm:cellular-dirac-bridge` is stated for 2-dimensional complexes,
+  and on a lattice the identification holds only up to the taste-mixing terms of Becher–Joos.
+- The four tastes are the doubling the premise P-chiral names, and they are not removed here.
+- Whether the left action is the **spatial** rotation group is still a reading. It is the
+  rotation group of the cube's own coordinate axes, which is the natural candidate.
+
+Next steps, not started: extend `thm:cellular-dirac-bridge` to 3-dimensional complexes; ingest
+Kähler 1962, Becher–Joos 1982 and Rabin 1982 (needs arxiv.org or journal access).
+
+## 8. The Kähler–Dirac operator on the cubical lattice ℤ³ (owner, 2026-12-13 16:41Z, "do so")
+
+`MathlibExt/Electrical/KahlerDiracLattice.lean`, sorry-free, axioms `propext`,
+`Classical.choice`, `Quot.sound`, strangler clean on 13 ratchets. Stated over any commutative
+ring `A` acting on a module `M`, with the forward and backward differences `a i = s_i − 1`,
+`b i = 1 − s_i⁻¹` left as arbitrary elements of `A` (commutativity of `A` is the commutativity
+of lattice translations; nothing else about them is used). No matrices.
+
+| Theorem | Statement |
+|---|---|
+| `dOp_dOp`, `δOp_δOp` | `d ∘ d = 0`, `δ ∘ δ = 0` |
+| `dOp_transpose` | `δ` is the transpose of `d` with `a ↦ −a`; with the `ℓ²` adjoint `(s−1)† = −(1−s⁻¹)` this is `δ = d†` (summation by parts not formalised) |
+| `kd_sq` | `D² = −Σᵢ aᵢbᵢ` on all eight components, i.e. `D² = −Δ` (lattice Laplacian) |
+| `kd_split` | `2D = Σᵢ Gᵢ(aᵢ+bᵢ) + Σᵢ Lᵢ(aᵢ−bᵢ)`: central-difference spin Dirac term plus a second-difference taste-breaking term (Becher–Joos 1982) |
+| `Gop_clifford`, `Top_clifford`, `Gop_Top_comm` | spin `Gᵢ` and taste `Tᵢ` actions each satisfy `γᵢγⱼ+γⱼγᵢ = −2δᵢⱼ` and commute |
+
+Correction found while proving: the plain right action `R` does **not** commute with `G`;
+the taste action that does is `R` twisted by the grade sign in its own direction (`σT`).
+Nothing here identifies the four tastes with generations; that stays the N-table premise
+P-chiral.
+
+## 9. Two pasted reviews (owner, 2026-12-13 16:53Z), assessed
+
+- **A (ribbon twist cannot separate spin from weak isospin): agreed**, already §6a. The
+  factor 2 is taken from the spatial Kähler–Dirac spinor (§7, §8).
+- **B (no Chern–Simons edge in a non-chiral wire): agreed.** `e²/h` per mode follows from
+  the 1D identity velocity × density of states = 1/h for any dispersion. The `h` there is
+  Planck's constant, not QOU's `ℏ_q`; the identity is imported kinematics.
+- **C (Büttiker zero-current probe = Kron elimination): the strong form is false.** A fully
+  coupled probe gives `1/T = 1/T₁ + 1/T₂` (one extra contact resistance). Proved instead,
+  `Transmission.probe_eq_incoh_half`: the probe composite equals the incoherent composite of
+  `T₁`, an extra scatterer of transmission `1/2`, and `T₂`. Checked exactly at
+  `(1,1)`, `(1/3,3/4)`, `(2/5,1/7)`.
+- **D (many channels): agreed.** The composition law is per channel or for the ensemble
+  mean; individual transmission eigenvalues are bimodal (DMPK; Beenakker 1997). Scope note
+  for the remark.
+- **Sodium critique: agreed on all points** ((1+λ) cancels in DC resistivity, so the band
+  mass; Umklapp dominates; point-ion Ziman fails by about 10×; the pseudopotential node at
+  `2k_F`; Bohm–Staver gives longitudinal sound only). Owner chose "Remark only" (16:56Z): the
+  stage-1 probe is withdrawn before it ran (preregistration kept as the record).
+
+## 10. Uploaded papers as hints for sodium (owner, 2026-12-13 16:57Z)
+
+Trachenko et al. (Sci. Adv., abc8662): `v_u/c = α √(m_e/2m_p)`, the one material bound set by
+QOU's two dimensionless constants alone. Willand et al. 1212.6011: pseudopotentials from
+all-electron atomic theory, no solid-state fit. Savrasov & Savrasov 1996: about 10 %
+resistivities, but not for Na. Poncé et al. 2016 (EPW) and Giustino 2017: the full chain;
+Giustino §II notes Bloch's model drops Umklapp. Two uploads (cond-mat/9512004, astro-ph
+1601.03542) are off-topic. Verdict: no route gives QOU a role beyond `α, m_e, m_p/m_e`; the
+cheapest honest chain is pseudopotential → DFT → DFPT → EPW, which tests DFT, not QOU.
