@@ -30,7 +30,7 @@
     "octonion",
     "open-problem"
   ],
-  "leanRef": "qou:QOU.StandardModel.ColourBridge",
+  "leanRef": "qou:QOU.StandardModel.JimboColour.ColourBridgeQ",
   "text": "sm-colour-stabilizer-action.md",
   "provenance": "authored"
 }
