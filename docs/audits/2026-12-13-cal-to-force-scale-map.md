@@ -99,3 +99,28 @@ Reading, all scope (a):
   coordinate of a deformation parameter that we found.
 
 Nothing selected or wired.
+
+## 6. Two-dimensional reading: strong x chiral (owner 14:07Z, card 14:09Z, preregistered)
+
+Lean: `QOU/StandardModel/ChiralTwoDimFormalGroup.lean` (law multiplicative x additive;
+associativity, commutativity, unit, chiral-limit subgroup; sorry-free, lean-direct exit 0).
+Preregistration: `computations/probes/PREREGISTRATION_chiral_two_dim_fpi.md`. Probe:
+`computations/probes/chiral_two_dim_fpi_probe.py`. Reading: F (chiral limit) = m_p c(q0);
+y = m_pi^2/(4 pi F)^2 from CAL-3; F_pi = F(1 + y l4bar) (Gasser-Leutwyler, one loop).
+
+| c | F (MeV) | y | l4bar needed for F_pi = 92.2 | F_pi at lattice l4bar 4.4 | verdict |
+|---|---|---|---|---|---|
+| hbar_q | 92.97 | 0.01427 | -0.58 | 98.80 (+7.2 %) | negative |
+| o | 97.55 | 0.01296 | -4.23 | 103.11 (+11.8 %) | negative |
+| ln q | 97.90 | 0.01287 | -4.52 | 103.44 (+12.2 %) | negative |
+| s | 176.7 | 0.00395 | -121 | 179.8 | negative |
+| h | 196.2 | 0.00321 | -165 | 198.9 | negative |
+
+All five rows are scope-(a) negatives: with F read off a q-coordinate, the chiral log
+(l4bar > 0) pushes F_pi further above data. The 1-dim near-match of section 5 therefore
+does not survive as a chiral-limit reading.
+
+**Not preregistered, recorded as an observation only:** the opposite assignment (q-coordinate
+= the physical point, F_pi = m_p hbar_q, then F = F_pi/(1 + y l4bar) with lattice l4bar)
+gives F about 86.7 MeV against FLAG's F about 86.2 MeV. That uses the lattice l4bar and was
+seen after the run, so it is a hypothesis for a new preregistration, not a result.
