@@ -136,3 +136,15 @@ Probe: `computations/standard_model/pmns_charged_lepton_z3_equivariance_probe.py
 - **Question 2 fails. The orientation of the generator is left open.** The two generators lift along different reduced words, [1,2,3,2] and [2,3,2,1], and give sin²θ₁₃ = 0.00259780717170629 and 0.00393805102301673 at q₀. Both values come from the q-deformation alone: at q → 1 the entry is exactly 0, and the pattern there is (0, 8/9, 1/9) in the first row, which is not TBM. The orientation is a named premise. Chirality may be the place to derive it, since the corpus fixes one braid orientation for the photon, but that is not tested here.
 
 Comparison only, after the verdict: PDG sin²θ₁₃ ≈ 0.0220. Both orientations fall short, by a factor of 8.5 and of 5.6. **N57 narrows to the orientation of the charged-lepton generator, and neither orientation reaches the measured size.** So the q-deformation is not the main source of θ₁₃ in this setting. Any premise that fixes the orientation still leaves the size unexplained.
+
+## P6 — the photon sign rule and the orientation of the generator (preregistered 18:20Z)
+
+Probe: `computations/standard_model/pmns_z3_orientation_photon_sign_probe.py`. Witness: `pmns-z3-orientation-photon-sign.witness.json`. A convention check confirms that the word-to-permutation map agrees with P2's `reduced_word` on all 24 permutations. The first run failed that check, and its numbers were discarded.
+
+- **Question 1 fails.** Both generators of ⟨(1 2 4)⟩ have shortest γγ words of the same length, three vertices each: $g=(2,4,3,1)$ is $V_1V_2V_2$ and $g^{-1}$ is $V_2V_1V_1$. Each word is the mirror of the other, so the photon sign rule with minimal length does not pick an orientation. **N57 stays an orientation premise.**
+- **Question 2 passes.** Each generator has a unique shortest γγ word, so its Hecke lift is well defined.
+- **Values (reported, not selected).** sin²θ₁₃ at q₀ is 0.00232845513265001 for $V_1V_2V_2$ and 0.445641069247143 for $V_2V_1V_1$. Both are exactly 0 at q → 1, with the same (0, 8/9, 1/9) pattern as P5. The γγ lift changes the value but not the zero at q = 1.
+
+Comparison, after the verdict: PDG sin²θ₁₃ ≈ 0.022. Neither orientation matches; one is about 10x too small and the other about 20x too large.
+
+**What could still orient it.** Reading A has a second ruled bit: the side, i.e. right-hand closure, under which a bond enters the newer strand. If that bit is restated as a rule on γγ words (for example "the last vertex touches the newest strand"), it could separate $V_1V_2V_2$ (last vertex $V_2$, which touches strand 4) from $V_2V_1V_1$ (last vertex $V_1$, which does not). That restatement is a reading, not yet on record, so it was not tested here. It is the natural next test if the owner confirms the reading.
