@@ -213,3 +213,29 @@ is that `([2]/2)^2` renormalises the ratio itself (a pivotal trace normalisation
 agreement with pole masses at 170 ppm stays unexplained. What would change this: a model tree
 value for cos θ_W lying below P₃/P₂·([2]/2)², or a doublet-splitting source (second doublet
 H±/A splitting, or the t–b splitting) entering the W and Z traces differently.
+
+## Second doublet: Furey octonion justification and the mirror-odd neutral (owner 21:46Z)
+
+**Literature first.**
+- Held: Furey 1611.09182 (thesis), Furey EPJC 78 (2018) 375, Dubois-Violette–Todorov 1806.09450. They give one SM doublet inside the SU(5) `5`, and they do not derive a second doublet.
+- Not held, found by search: Furey–Hughes, "Division algebraic symmetry breaking", arXiv:2210.10126 (PLB 2022). There the Higgs of the left-right symmetric stage comes from quaternionic triality tri(ℍ) as a left-right *bidoublet*, which "reduces to the familiar standard model Higgs" when su(2)_R breaks.
+- Standard fact (e.g. the left-right symmetric model literature, and the 2HDM review Branco et al., Phys. Rept. 516 (2012) 1): a complex bidoublet `Φ ∈ V_L ⊗ V_R*` has 8 real components, i.e. two SM doublets. A single doublet is the quaternionic (real) 2×2 form `Φ = σ·1 + i π^a τ^a` with 4 real components. The extra 4 are `i·1` (CP-odd A), and the real `τ^a` directions (charged H± and a second CP-even H).
+- Woronowicz (Commun. Math. Phys. 111 (1987) 613): the modular (Nakayama) automorphism of a compact quantum group satisfies `ν(x)* = ν⁻¹(x*)`, so it is not a *-automorphism for real q.
+
+**Reading to test.** The octonionic route supplies the second doublet as "drop the reality condition on End(V)". In the braided language the reality condition is the mirror, and the substitute for `i` is the mirror-odd scalar `h = q − q⁻¹`: on the unit circle `q = e^{iθ}` it is literally `h = 2i sin θ`. So the candidate CP-odd neutral A is the direction `h·1`.
+
+**Preregistered (before any Lean):**
+- D1. `h·1` is ν-fixed (neutral, charge 0) and its counit value is `τ(h·1) = q² − q⁻²`. This value is odd under the mirror `q ↔ q⁻¹`, whereas `τ(1) = [2]` is even.
+- D2. `(h·1)² = (d² − 4)·1`: the odd direction squares to a mirror-even multiple of the unit, the way `i² = −1` does. Equality with `−1` would need `d² = 3`, i.e. `q` a primitive 12th root of unity. That is not a property of the generic case.
+- D3, negative expectation. ν does not preserve the paired condition `c = −λ·b̄` linking the two charged entries unless `q² = (q̄⁻¹)²`. That holds on the unit circle and fails for real `q` with `q⁴ ≠ 1`. If confirmed, ν alone does not force a second doublet; it is the known modular non-*-compatibility, not new structure.
+
+**Results** (`QOU/StandardModel/SecondDoubletOddDirection.lean`, sorry-free, standard axioms):
+- D1 confirmed: `odd_fixed`, `odd_counit` (τ(h·1) = q² − q⁻²), `odd_counit_mirror` (sign flips under q ↔ q⁻¹), `unit_counit_mirror` ([2] does not flip).
+- D2 confirmed: `odd_sq`, (h·1)² = (d² − 4)·1.
+- D3 confirmed (negative, as expected): `paired_preserved_iff`, `paired_not_preserved_real`, `paired_preserved_circle`. For real q the twist does not preserve the pairing of the charged entries; on the unit circle it does. This is Woronowicz's ν(x)* = ν⁻¹(x*), not a new constraint.
+
+**Reading.**
+- A mirror-odd neutral direction exists, is twist-fixed, and squares to a mirror-even multiple of the unit: the right slot for a CP-odd A.
+- So a second doublet is *consistent* with the braided structure, and Furey–Hughes's bidoublet gives a reason for one: drop the reality condition.
+- But nothing in End(V) *forces* it. The second doublet stays a premise (an identification with an owner card), not a derivation.
+- Scope (a): this concerns this construction only; the octonionic triality route itself is not formalised here.
