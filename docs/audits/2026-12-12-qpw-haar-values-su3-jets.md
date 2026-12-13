@@ -84,3 +84,6 @@ Assume the Haar state is unique and satisfies the modular property h(xy) = h(y·
 
 ## Block (3,0), q=2, N=9
 Preregistered in `k3_PREREG.md`: c = u_11³, h(cS(c)) = 1/5797 = q⁻⁶/dim_q(3,0). Weight-0 solver, rank 1760 of 1760: result 1/5797, match (`su3_w0_30_out.txt`). Fixed q only.
+
+## Block (2,1) at q=3, N=9
+Preregistered in `q3_PREREG.md`; result 1/671671 = q⁻⁶/([3][5]), match, rank 1760 of 1760 (`su3_w0_21_q3_out.txt`). Fixed q only.
