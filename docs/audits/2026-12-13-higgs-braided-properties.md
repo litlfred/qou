@@ -188,3 +188,28 @@ Reading: at present precision the residual is pure measurement error; no model s
 isolated below ~170 ppm until m_W improves. The open question is not the 170 ppm but the ~0.5 %
 radiative-correction gap: either `([2]/2)^2` carries Δρ (to be derived) or the agreement with
 the pole ratio is a coincidence at the 0.5 % level.
+
+### Can `([2]/2)^2` be read as a Δρ-type self-energy? (owner request 21:32Z)
+
+Literature: Veltman (1977) Δρ = 3 G_F (m_t² − m_b²)/(8√2 π²) + …, from the custodial-breaking
+part of the W and Z vacuum polarisations; PDG electroweak review. This is a reasoning check on
+recorded numbers, not a new probe.
+
+Three tests, each a necessary property of a Δρ correction:
+
+1. **Sign.** Δρ > 0 makes the W heavier relative to the Z, so it LOWERS m_Z/m_W below the tree
+   value. Numbers: pole ratio 1.13461 sits 5170 ppm below the tree ratio from MS-bar sin²θ_W =
+   0.23122 (1.14051). The dressing `1 + h²/4 = 1.01093` per power RAISES the bare ratio
+   P₃/P₂ = 1.12254. As a correction to a tree value it has the opposite sign. **Fails**, unless
+   P₃/P₂ is itself something below tree, which nothing in the corpus says.
+2. **Custodial structure.** Δρ exists only because the two members of a doublet differ (m_t ≠ m_b,
+   or m_{H±} ≠ m_A with a second doublet). The dressing is a quantum dimension, mirror-even and
+   equal on both members of `V`; it cannot see a doublet splitting. **Fails.**
+3. **Size.** Δρ_top = 0.00933; h²/4 = 0.01093 (17 % apart); squared dressing 0.0219. No match
+   without a further factor. **Inconclusive at best.**
+
+Verdict, scope (a): the dressing is not a Δρ-type self-energy in this reading. The honest reading
+is that `([2]/2)^2` renormalises the ratio itself (a pivotal trace normalisation), and the
+agreement with pole masses at 170 ppm stays unexplained. What would change this: a model tree
+value for cos θ_W lying below P₃/P₂·([2]/2)², or a doublet-splitting source (second doublet
+H±/A splitting, or the t–b splitting) entering the W and Z traces differently.
