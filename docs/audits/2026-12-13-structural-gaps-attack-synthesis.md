@@ -385,3 +385,27 @@ Cartier–Foata / Diekert (E1, F2), AGMV (E4).
 It proves nothing new, wires nothing, and changes no N-table row. The rankings
 are judgements. Each attack that runs gets its own issue, preregistered probe
 where it computes, and PR.
+
+## 11. Results from the attack threads (updated as they land)
+
+### E1 + F2 — Müger centre (PR 14208, issue 14206)
+
+- **E1 fails as targeted (scope (b)).** `comm_of_restriction`: a
+  multiplicative restriction End(X⊗X) → End X that retracts whiskering forces
+  End X commutative, with no transparency hypothesis. So the Müger centre
+  cannot supply restriction (every object of a symmetric category is
+  transparent). End(1_a) is commutative, so the no-go does not hit the QU
+  presheaf itself; the route for the presheaf is Haag-type (E2), not E1.
+- **What holds** (sorry-free, general braided monoidal category,
+  `MathlibExt/MugerCentre.lean`): transparency means the over and under
+  isomorphisms agree; operator transport is path independent for all objects;
+  with a split vacuum the expectation is multiplicative on the vacuum
+  stabiliser, and the double braiding restricts to the identity there.
+- **F2 is split.** The bonded closed alpha word has δ(α,α) 0.001–0.009 and
+  δ(α,N) 0.022–0.056. The preregistered |δ| < 0.05 fails only in the
+  negative-lift arm (0.052, 0.056). Spin 0 is not the mechanism (p₀ = 0.816
+  with no lift). The free alpha word is far from transparent.
+- **F1** not run; the Mayer sign wall is preregistered.
+- Consequence for §9: item 1 is answered. E2 (Haag duality wording) moves up
+  for the presheaf gap. F2's near-transparency of the bonded alpha word is a
+  partial positive to carry into the accuracy-gap audit (PR 14125).
