@@ -45,11 +45,20 @@ Its connected h-order is 2, which is the exponent 2 of PR #14068. So the couplin
 G_F ∝ g²/M_W² has an h-order reading. The 1/M_W² side does not: no word in the corpus carries the W
 scale. That is the same gap, seen from the operator side.
 
+## Lean (added on owner "lean prove all")
+
+[`QOU/StandardModel/WZMassLaurent.lean`](../../folio/quantum-observable-universe/lean/QOU/StandardModel/WZMassLaurent.lean)
+is sorry-free, depends only on the standard axioms, and was checked with lean-direct with exit 0. It proves the following for every m:
+
+* `twoP_rec`: `2P_{m+2} = (h² + 2)·2P_{m+1} − 2P_m`, using two Pascal steps.
+* `twoP_laurent`: `(q + q⁻¹)·2P_m(q − q⁻¹) = q^{2m+1} + q^{−(2m+1)}`, from `q q⁻¹ = 1` alone.
+* `slot_ratio_le`: for `0 ≤ q⁻¹ ≤ 1 ≤ q`, slots s apart differ in mass by at most `2 q^{2s}`. So a
+  ratio R between two slots needs `2 q^{2s} ≥ R`, and the step count grows like log R, never like R.
+
+The numbers at q₀ in the table are computed, not proved, because they depend on the pinned q₀.
+
 ## Not done
 
-* Lean: the general-m Laurent identity is stated in the electroweak block's narrative and checked here
-  exactly for m ≤ 40. It is not formalised for all m in this PR. It would be the recurrence
-  `2P_{m+1} = (h² + 2)·2P_m − 2P_{m−1}` via Pascal's rule (follow-up, bean `qou-7kxf`).
 * No pion slot is assigned, and no step length is introduced.
 
 ## Literature
