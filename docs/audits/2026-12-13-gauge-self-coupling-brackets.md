@@ -19,8 +19,10 @@ Under **Reading B** (a gauge word `X` acts by its bracket `[X, −]`; the triple
    `f_k = (qᵏ − (−q⁻¹)ᵏ)/(q + q⁻¹)`, so `[σ₀ᵃ, σ₁ᵇ] = f_a f_b [σ₀, σ₁]` (Lean `bracket_pow`, generic ring).
    The one non-abelian direction is `[σ₀, σ₁] = σ₀σ₁ − σ₁σ₀ = L₊ − L₋`, the difference of the two photon
    twists of the γγ alphabet. `f₂ = h` (gluon pair), `f₄ = h(q² + q⁻²)` (W), `f₆ = h(q⁴ + 1 + q⁻⁴)` (Z).
-2. **W W γ is nonzero.** `τ(V[σ₀⁴, σ₁⁴]) = −f₄²(q² + 1 + q⁻²)` in the (2,1) block (Lean `wwgamma_triple`,
-   `burau_triple_ne_zero` for `q⁴ + q² + 1 ≠ 0`). The vertex is `φ₀₁` times that. Order `h²` at `q = 1`
+2. **W W γ is nonzero.** `τ(V[σ₀⁴, σ₁⁴]) = −f₄²(q² + 1 + q⁻²)` in the (2,1) block (exact compute;
+   Lean `wwgamma_reduces` proves `τ(x[s⁴,t⁴]) = f₄²·τ(x[s,t])` for any trace that is
+   linear over the ring, so the value reduces to the generator triple `−(q² + 1 + q⁻²)`,
+   which is computed, not yet in Lean). The vertex is `φ₀₁` times that. Order `h²` at `q = 1`
    (prediction P7 held). Mirror W words `σ⁻⁴` give the same value; one W and one mirror flip the sign.
 3. **W W Z vanishes for the knot word `Z = σᵢ⁶`, for every cyclic trace** (Lean `wwz_vanish`,
    `trace_mul_comm_vanish`). On three strands every Z word sits on a pair already used by a W, and words on
@@ -69,3 +71,26 @@ proved in Lean, not inferred from the json.
 * M. Jimbo, Lett. Math. Phys. 11 (1986) 247 (Hecke–`U_q(gl_N)` duality).
 * Not re-fetched (arxiv.org blocked; none in `library/`). Details from memory; check before any citation
   enters content.
+
+## Addendum A: chirality sandwiches are the charged W directions
+
+Input from the Yukawa/D thread (PR #14082): the sandwich `Π_L(s) X Π_R(s)`, `Π_L = s + q⁻¹`,
+`Π_R = q − s`, has a component along `[σ₀, σ₁]`. Preregistered as P8–P10 (addendum to the
+preregistration, committed before `sandwich_probe.py` ran). All three held.
+
+* **P8 (Lean, generic ring):** `Π_R(s)Π_L(s) = 0` by the Hecke relation, so every sandwich squares to zero
+  (`sandwich_sq`) and is an `ad s` eigenvector with eigenvalue `q + q⁻¹` (`sandwich_ad`); the mirror
+  sandwich `Π_R X Π_L` has `−(q + q⁻¹)`. So the sandwiches are exactly the nilpotent charged directions
+  that item 4 says W± must be, taken with respect to the Cartan `σ₀`.
+* **P9:** with `E = Π_L(σ₀)σ₁⁴Π_R(σ₀)`, `F = Π_R(σ₀)σ₁⁴Π_L(σ₀)` and `Z = σ₀⁶`:
+  `τ(Z[E, F]) = h³(q² + q⁻²)³ f₄² … ≠ 0` (exact value in `sandwich_results.json`; order `h³` at `q = 1`).
+  So W W Z is **nonzero** once W± are sandwiches and Z sits on the sandwich pair. Item 3 and P9 together say:
+  the Z knot word works as the neutral partner only if the W's are chiral sandwiches, not bare `σᵢ⁴`.
+* **P10:** `τ(V[E, F]) ≠ 0` (order `h³`), but the neutral photon `V` is **not** along the `σ₀` Cartan, so
+  under this choice photon and Z do not share a Cartan direction (`ad V` does not preserve the charges of
+  E, F). In the SM γ and Z both lie in the Cartan span{W³, B}; the `sl₂` block has a one-dimensional
+  Cartan, so the second neutral direction (hypercharge) has to come from outside the block (the centre,
+  invisible to brackets). Recorded as a mismatch; it is the γ–Z mixing gap `qou-4b84`.
+
+Reading note: the chirality factors build in "left only" for the charged current, which is the V−A gap
+`qou-hlx7`. That is a suggestive match, not a derivation; nothing adopted.

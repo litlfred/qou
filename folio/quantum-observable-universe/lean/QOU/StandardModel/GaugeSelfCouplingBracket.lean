@@ -1,8 +1,5 @@
 import Mathlib.Algebra.Algebra.Basic
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic.Module
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
 /-!
@@ -28,10 +25,15 @@ What is proved here, all over a generic commutative ring `R` (§7c) except the l
   placed on a pair already used by a `W` gives no W W Z vertex under Reading B, for every cyclic
   trace. This is a scope-(b) exclusion inside Reading B, by cyclicity; it says nothing about a Z
   vertex object that is not a single-pair word.
-* Last section, the two-dimensional (reflection) representation of `H₃(q)` over a field:
-  `burau_triple`: `tr (V * [σ₀, σ₁]) = −(q² + 1 + q⁻²)`, with `V = σ₀ σ₁⁻¹`. Nonzero whenever
-  `q⁴ + q² + 1 ≠ 0`, so the W W γ triple is nonzero under Reading B (coefficient `φ₀₁` of the
-  neutral photon times `coeffF h 4 ^ 2`).
+* Section `Sandwich` (Addendum A, from the Yukawa/D thread): `Π_R(s) Π_L(s) = 0`, so every
+  chirality sandwich `Π_L(s) X Π_R(s)` squares to zero (`sandwich_sq`) and satisfies
+  `[s, Π_L X Π_R] = (q + q⁻¹) • Π_L X Π_R` (`sandwich_ad`): sandwiches are the charged root
+  directions with respect to the Cartan `s`. Generic ring with a unit `q`.
+* `wwgamma_reduces`: `τ (x * [s⁴, t⁴]) = f₄² · τ (x * [s, t])` for every linear `τ`. The nonzero
+  value of the generator factor in the two-dimensional block is an exact computation in
+  `computations/probes/gauge_self_coupling/`, not restated in Lean here (a concrete matrix
+  representation over a field would be a new strangler crossing; a ring-first endomorphism version
+  is future work).
 
 No measured value enters. Nothing here is wired.
 -/
@@ -75,91 +77,100 @@ theorem bracket_pow (h : R) (s t : A) (hs : s * s = h • s + 1) (ht : t * t = h
   rw [pow_succ_eq h s hs m, pow_succ_eq h t ht n]
   exact comm_affine s t _ _ _ _
 
-/-- For any cyclic trace, the triple `τ (z * [x, y])` vanishes when `z` commutes with `x`. -/
-theorem trace_mul_comm_vanish (τ : A →ₗ[R] R) (hτ : ∀ x y : A, τ (x * y) = τ (y * x))
+omit [Algebra R A] in
+/-- For any additive cyclic trace (a function `τ : A → R` with `τ (x − y) = τ x − τ y` and
+`τ (x y) = τ (y x)`), the triple `τ (z * [x, y])` vanishes when `z` commutes with `x`. -/
+theorem trace_mul_comm_vanish (τ : A → R) (hsub : ∀ x y : A, τ (x - y) = τ x - τ y)
+    (hτ : ∀ x y : A, τ (x * y) = τ (y * x))
     (z x y : A) (hzx : Commute z x) : τ (z * (x * y - y * x)) = 0 := by
   have key : τ (z * x * y) = τ (z * y * x) := by
     rw [hzx.eq, mul_assoc, hτ]
-  rw [mul_sub, map_sub, ← mul_assoc, ← mul_assoc, key, sub_self]
+  rw [mul_sub, hsub, ← mul_assoc, ← mul_assoc, key, sub_self]
 
+omit [Algebra R A] in
 /-- **W W Z vanishes for the single-pair Z word.** `τ (σ₀⁶ * [σ₀⁴, y]) = 0` for every `y` and every
 cyclic trace. -/
-theorem wwz_vanish (τ : A →ₗ[R] R) (hτ : ∀ x y : A, τ (x * y) = τ (y * x)) (s y : A) :
+theorem wwz_vanish (τ : A → R) (hsub : ∀ x y : A, τ (x - y) = τ x - τ y)
+    (hτ : ∀ x y : A, τ (x * y) = τ (y * x)) (s y : A) :
     τ (s ^ 6 * (s ^ 4 * y - y * s ^ 4)) = 0 :=
-  trace_mul_comm_vanish τ hτ _ _ _ ((Commute.refl s).pow_pow 6 4)
+  trace_mul_comm_vanish τ hsub hτ _ _ _ ((Commute.refl s).pow_pow 6 4)
 
 end Generic
 
-section Reflection
+section Sandwich
 
-variable {K : Type*} [Field K]
+variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
 
-open Matrix
+/-! ### Chirality sandwiches are charged root vectors (Addendum A, P8)
 
-/-- `σ₀` in the two-dimensional reflection (reduced Burau) representation of `H₃(q)`. -/
-def sig0 (q : K) : Matrix (Fin 2) (Fin 2) K := !![-q⁻¹, q; 0, q]
+`Π_L(s) = s + q⁻¹`, `Π_R(s) = q − s`. From the Hecke relation `Π_R Π_L = 0`, `s Π_L = q Π_L`,
+`Π_R s = −q⁻¹ Π_R`, so every sandwich `Π_L X Π_R` squares to zero and is an eigenvector of
+`ad s` with eigenvalue `q + q⁻¹`: a charged direction with respect to the Cartan `s`. -/
 
-/-- `σ₁` in the two-dimensional reflection (reduced Burau) representation of `H₃(q)`. -/
-def sig1 (q : K) : Matrix (Fin 2) (Fin 2) K := !![q, 0; q⁻¹, -q⁻¹]
+/-- Left chirality factor `s + q⁻¹`. -/
+def piL (qi : R) (s : A) : A := s + qi • 1
 
-theorem sig0_quadratic (q : K) (hq : q ≠ 0) :
-    sig0 q * sig0 q = (q - q⁻¹) • sig0 q + 1 := by
-  rw [Matrix.one_fin_two]
-  simp only [sig0, Matrix.mul_fin_two, Matrix.smul_of, Matrix.smul_cons, Matrix.smul_empty,
-    smul_eq_mul, Matrix.of_add_of, Matrix.cons_add_cons, Matrix.empty_add_empty]
-  congr 1
-  ext i j; fin_cases i <;> fin_cases j <;> simp <;> field_simp <;> ring
+/-- Right chirality factor `q − s`. -/
+def piR (q : R) (s : A) : A := q • 1 - s
 
-theorem sig1_quadratic (q : K) (hq : q ≠ 0) :
-    sig1 q * sig1 q = (q - q⁻¹) • sig1 q + 1 := by
-  rw [Matrix.one_fin_two]
-  simp only [sig1, Matrix.mul_fin_two, Matrix.smul_of, Matrix.smul_cons, Matrix.smul_empty,
-    smul_eq_mul, Matrix.of_add_of, Matrix.cons_add_cons, Matrix.empty_add_empty]
-  congr 1
-  ext i j; fin_cases i <;> fin_cases j <;> simp <;> field_simp <;> ring
+variable (q qi : R) (hqq : q * qi = 1) (s : A) (hs : s * s = (q - qi) • s + 1)
+include hqq hs
 
-theorem sig_braid (q : K) (hq : q ≠ 0) :
-    sig0 q * sig1 q * sig0 q = sig1 q * sig0 q * sig1 q := by
-  simp only [sig0, sig1, Matrix.mul_fin_two]
-  congr 1
-  ext i j; fin_cases i <;> fin_cases j <;> simp <;> field_simp <;> first | ring1 | simp
+theorem piR_mul_piL : piR q s * piL qi s = 0 := by
+  have hu : (q * qi) • (1 : A) = 1 := by rw [hqq, one_smul]
+  simp only [piR, piL, sub_mul, mul_add, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, hs]
+  calc _ = (q * qi) • (1 : A) - 1 := by module
+    _ = 0 := by rw [hu, sub_self]
 
-/-- The chiral vertex `V = σ₀ σ₁⁻¹ = σ₀ (σ₁ − h)`. -/
-def chiralV (q : K) : Matrix (Fin 2) (Fin 2) K := sig0 q * (sig1 q - (q - q⁻¹) • 1)
+theorem s_mul_piL : s * piL qi s = q • piL qi s := by
+  simp only [piL, mul_add, mul_smul_comm, mul_one, hs, smul_add, smul_smul, hqq]
+  module
 
-theorem sig1_mul_inv (q : K) (hq : q ≠ 0) : sig1 q * (sig1 q - (q - q⁻¹) • 1) = 1 := by
-  rw [mul_sub, sig1_quadratic q hq, mul_smul_comm, mul_one]
-  exact add_sub_cancel_left _ _
+theorem piR_mul_s : piR q s * s = -qi • piR q s := by
+  have hu : (q * qi) • (1 : A) = 1 := by rw [hqq, one_smul]
+  simp only [piR, sub_mul, smul_mul_assoc, one_mul, hs, smul_sub, smul_smul]
+  rw [← sub_eq_zero]
+  calc _ = (q * qi) • (1 : A) - 1 := by module
+    _ = 0 := by rw [hu, sub_self]
 
-/-- **Generator triple.** `tr (V * [σ₀, σ₁]) = −(q² + 1 + q⁻²)`. -/
-theorem burau_triple (q : K) (hq : q ≠ 0) :
-    trace (chiralV q * (sig0 q * sig1 q - sig1 q * sig0 q)) = -(q ^ 2 + 1 + q⁻¹ ^ 2) := by
-  rw [chiralV, Matrix.one_fin_two]
-  simp only [sig0, sig1, Matrix.mul_fin_two, Matrix.smul_of, Matrix.smul_cons, Matrix.smul_empty,
-    smul_eq_mul, Matrix.of_sub_of, Matrix.cons_sub_cons, Matrix.empty_sub_empty,
-    Matrix.trace_fin_two_of]
-  field_simp
-  ring
+/-- **Sandwiches are nilpotent.** -/
+theorem sandwich_sq (X : A) :
+    (piL qi s * X * piR q s) * (piL qi s * X * piR q s) = 0 := by
+  have := piR_mul_piL q qi hqq s hs
+  calc (piL qi s * X * piR q s) * (piL qi s * X * piR q s)
+      = piL qi s * X * (piR q s * piL qi s) * X * piR q s := by simp only [mul_assoc]
+    _ = 0 := by rw [this]; simp
 
-/-- **W W γ under Reading B.** With `W₀₁ = σ₀⁴`, `W₁₂ = σ₁⁴`:
-`tr (V * [σ₀⁴, σ₁⁴]) = − f₄² (q² + 1 + q⁻²)`, `f₄ = coeffF h 4`. -/
-theorem wwgamma_triple (q : K) (hq : q ≠ 0) :
-    trace (chiralV q * (sig0 q ^ 4 * sig1 q ^ 4 - sig1 q ^ 4 * sig0 q ^ 4))
-      = -(coeffF (q - q⁻¹) 4 * coeffF (q - q⁻¹) 4) * (q ^ 2 + 1 + q⁻¹ ^ 2) := by
-  rw [bracket_pow (q - q⁻¹) (sig0 q) (sig1 q) (sig0_quadratic q hq) (sig1_quadratic q hq) 3 3,
-    mul_smul_comm, trace_smul, burau_triple q hq, smul_eq_mul]
-  ring
+/-- **Sandwiches are `ad s`-eigenvectors with eigenvalue `q + q⁻¹`.** -/
+theorem sandwich_ad (X : A) :
+    s * (piL qi s * X * piR q s) - (piL qi s * X * piR q s) * s
+      = (q + qi) • (piL qi s * X * piR q s) := by
+  have hL := s_mul_piL q qi hqq s hs
+  have hR := piR_mul_s q qi hqq s hs
+  have e1 : s * (piL qi s * X * piR q s) = q • (piL qi s * X * piR q s) := by
+    rw [← mul_assoc, ← mul_assoc, hL, smul_mul_assoc, smul_mul_assoc]
+  have e2 : (piL qi s * X * piR q s) * s = -qi • (piL qi s * X * piR q s) := by
+    rw [mul_assoc, hR, mul_smul_comm]
+  rw [e1, e2]
+  module
 
-/-- The generator triple is nonzero away from the primitive 3rd and 6th roots of unity. -/
-theorem burau_triple_ne_zero (q : K) (hq : q ≠ 0) (h3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    trace (chiralV q * (sig0 q * sig1 q - sig1 q * sig0 q)) ≠ 0 := by
-  rw [burau_triple q hq]
-  intro h0
-  apply h3
-  have hq2 : q ^ 2 ≠ 0 := pow_ne_zero 2 hq
-  have : q ^ 2 * (q ^ 2 + 1 + q⁻¹ ^ 2) = q ^ 4 + q ^ 2 + 1 := by field_simp
-  rw [← this, neg_eq_zero.mp h0, mul_zero]
+end Sandwich
 
-end Reflection
+section Triple
+
+variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
+
+/-- **W W γ reduces to the generator triple.** For any `R`-linear `τ` (cyclic or not) and any `x`,
+`τ (x * [s⁴, t⁴]) = f₄² · τ (x * [s, t])`. With `x = V = σ₀σ₁⁻¹` this is the W W γ vertex
+(coefficient `φ₀₁`); its generator factor `τ (V * [σ₀, σ₁])` equals `−(q² + 1 + q⁻²)` in the
+two-dimensional block trace (exact computation, `gauge_self_coupling_probe.py`; not restated here,
+because a concrete 2×2 representation would add a strangler crossing). -/
+theorem wwgamma_reduces (τ : A → R) (hsmul : ∀ (c : R) (x : A), τ (c • x) = c * τ x) (h : R) (s t x : A) (hs : s * s = h • s + 1)
+    (ht : t * t = h • t + 1) :
+    τ (x * (s ^ 4 * t ^ 4 - t ^ 4 * s ^ 4))
+      = (coeffF h 4 * coeffF h 4) * τ (x * (s * t - t * s)) := by
+  rw [bracket_pow h s t hs ht 3 3, mul_smul_comm, hsmul]
+
+end Triple
 
 end QOU.StandardModel.GaugeSelfCouplingBracket
