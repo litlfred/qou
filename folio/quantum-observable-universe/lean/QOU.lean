@@ -2964,6 +2964,7 @@ import QOU.Transcendental.MassTheory.FiveTwoOffset.Tower
 import QOU.Transcendental.MassTheory.FiveTwoOffset.Zero
 import QOU.Transcendental.MassTheory.FormBMeasureBettiBridge
 import QOU.Transcendental.MassTheory.FormCDefectNoSecondOrderGerm
+import QOU.Transcendental.MassTheory.FormCMasslessBoseLine
 import QOU.Transcendental.MassTheory.FormCMellinOrder
 import QOU.Transcendental.MassTheory.FormCQWalkLocatedCuts
 import QOU.Transcendental.MassTheory.FormCThermalCharge

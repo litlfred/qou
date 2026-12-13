@@ -134,3 +134,41 @@ No. The search below reduces H-resum to a single named choice. No new Lean was n
   `E = |p|`" is an identification.
 
 Status unchanged: `c₂` stays Conditional, and the choice goes to the owner.
+
+## Addendum 2: the dispersion is derived from the Dirac operator (owner ruling and lead, 2026-12-13)
+
+The owner ruled on the massless Bose line (card 12:48Z), then asked (12:50Z) why a dispersion
+needs to be assumed at all, given that the corpus is a pilot-wave theory: *"photon is the tangent of
+the wave"*. It does not. Lean `QOU/Transcendental/MassTheory/FormCMasslessBoseLine.lean`, namespace
+`QOU.Archimedean.FormCMasslessBoseLine`, compiled with lean-direct `-DautoImplicit=false`, exit 0,
+standard axioms only.
+
+- **First order because `D` is first order.** The corpus Dirac operator is
+  `D_∇ = q⁻¹∇_H + 1·∇_V` (`QOU.Core.DiracHorizontalVerticalWeights`). A plane mode `e^{ik·x}e^{−Eτ}`
+  in Reeb (thermal) time is in the kernel of `D²` iff `E² = w²|k|²`. A mode that decays in thermal
+  time has `E ≥ 0`, so `E = w|k|` (`energy_eq_of_zero_mode`). This is the "tangent of the wave": the
+  massless line runs along the characteristic direction of `D`. Literature: the characteristics of a
+  first-order hyperbolic system, and the eikonal limit of the relativistic de Broglie–Bohm guidance
+  equation `(∂_τS)² − w²|∇S|² = Q`. For a single plane-wave mode the amplitude is constant, so the
+  quantum pressure `Q = □√ρ/√ρ` vanishes and the eikonal relation is exact mode by mode.
+- **The weight drops out.** If the plane is integrated with its own invariant measure `w² d²k`, the
+  KMS-shifted Bose sum is `2π·Δ_B₃(q)` for every `w > 0` (`bosePlane_weighted_term`,
+  `deltaB3_eq_diracLine`). So no normalisation is chosen. Mixing `E = w|k|` with the unweighted
+  measure `d²k` would give `q²Δ_B₃` instead. The invariant measure is the coordinate-free choice.
+- **What is derived and what is still a premise.** `delta_eq_deltaB3` derives
+  `δ = ζ(3) − Li₃(q⁻²)` from the class `DiracZeroModeLine`. That class says the slot is the thermal
+  Bose sum of a zero-mode line of `D`. `diracZeroModeLine_corpus` shows the class is inhabited at the
+  corpus weight `w = q⁻¹`. So the dispersion, the Mellin order (H-mellin) and the value of `δ` are now
+  derived from corpus objects. **Three things are still premises:**
+  1. that Form C's two-loop slot **is** this line's sum (the H-rate / H-fact identification);
+  2. that the line carries Bose statistics (a Fermi line gives `−Li₃(−z)`);
+  3. that the plane is the continuum plane.
+  So `c₂` stays Conditional, but on a narrower premise.
+- **Where the lead fails or is untested.**
+  - Lattice: on the discrete aether, the zero mode of a lattice first-order operator has a periodic
+    symbol (`E = w|sin k|`-type), which is not linear at large `k` and doubles the zero modes. The
+    Bose sum is then not `Li₃` beyond the continuum limit. The corpus row-34 statement (`|Q|` as the
+    lattice Laplacian at imaginary momentum, PR 14091) is a statement of this lattice kind, so the
+    exact `Li₃` needs the continuum plane. This is untested numerically here.
+  - Backscatter / frame coaction: no corpus statement was found that fixes the line's statistics or
+    its plane. Not used.
