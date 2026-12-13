@@ -247,7 +247,7 @@ On the walk class (`even_words_walk_probe.py`):
    One example is adding a fourth branch point of order 1, which is not part of the (2,4,5)
    structure. That changes the object and needs the owner's call.
 
-## 3. What this does not exclude
+## 6. What this does not exclude
 
 - A different walk construction, for instance one that symmetrises over the turn
   orientation, or the homology of the monodromy loop itself rather than of an atlas walk,
