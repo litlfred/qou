@@ -95,3 +95,22 @@ trace condition.
 | (K-a) generation weight = trace on open-strand operators | m_tau_over_m_e | candidate term definition (owner to confirm) |
 | (K-b) equipartition of u | m_tau_over_m_e | conditional premise |
 | k = 14, c = 4 seesaw exponents | neutrino scale | selections (PR 14081) |
+
+## Addendum: K-b as maximum entropy on the sector centre (same day)
+
+Preregistration: `docs/preregistrations/2026-12-13-koide-equipartition-central-entropy.md`.
+
+- **P1 held (Lean, ring-first).** `QOU.MassTheory.Backing.KoideCentralBalance.koide_iff_equal_sector_weight`:
+  `3‖u‖² = 2S²` iff the singlet and doublet sectors carry equal weight.
+- **P2 held (Lean).** `QOU.Transcendental.MassTheory.KoideCentralEntropy.binEntropy_eq_log_two_iff_koide`:
+  the singlet/doublet distribution of the generation state has maximal entropy `log 2` iff Q = 2/3.
+  Both are sorry-free (axioms `propext`, `Classical.choice`, `Quot.sound`).
+- **P3 held (comparison only).** `computations/probes/sm_closure/koide_central_entropy_quark_probe.py`:
+  Q_up = 0.8488 and Q_down = 0.7313 (PDG 2024, mixed schemes); Q_up = 0.8876 and Q_down = 0.7481
+  (running at M_Z, Huang–Zhou 2021); leptons give 0.6666645. A universal maximum-entropy principle
+  would force 2/3 for the quarks too, and it fails in both sets.
+
+**Reading.** K-b is exactly maximum entropy of the generation state on the Schur–Weyl centre. That
+turns the premise into an extremum principle, but not into a derivation. It cannot hold for every
+charged triple, so it would need a reason that singles out leptons (no colour, for instance), and none
+is derived. K-b stays a conditional premise; the τ row stays Conditional.

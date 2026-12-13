@@ -3022,6 +3022,7 @@ import QOU.Transcendental.MassTheory.HadronicMassData
 import QOU.Transcendental.MassTheory.HadronicMassData.SkeinPndIdentityFalse
 import QOU.MassTheory.SkeinPndQuartic
 import QOU.Transcendental.MassTheory.HbarDerivativeCarrier
+import QOU.Transcendental.MassTheory.KoideCentralEntropy
 import QOU.Transcendental.MassTheory.HeatKernelLeadingCoeffGaussian
 import QOU.Transcendental.MassTheory.HeatKernelQDeformations
 import QOU.Transcendental.MassTheory.HeckePairTracesReal
