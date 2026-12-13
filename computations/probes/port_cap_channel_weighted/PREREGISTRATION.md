@@ -124,3 +124,36 @@ Test of that reading. Three nucleons (9 strands), three bonds, both chiralities:
   need not be exactly neutral. Either outcome is reported.
 - **T-repeat** the same bond twice (0–3, 0–3): `e² = d·e`, so `L = ln d − ln d + ln d`; exact prediction
   `tr(e e) = d·tr(e)`, i.e. `L = 0`.
+
+---
+
+## Results (2026-12-13; recorded after both addenda ran, nothing above edited)
+
+All exact in `ℤ[q, q⁻¹]` (TL diagram algebra, `tl_star_saturation_probe.py`, `tl_strand_graph_test.py`),
+except star `k = 4`, which is standard modules mod two primes with 12 random-point identity checks
+(`tl_star_modular_check.py`). Witnesses: `tl-star-saturation.witness.json`, `tl-star-modular.witness.json`,
+`tl-strand-graph.witness.json`. `d = [2]_q`, `tr = T / d^n` with `T` the closure loop polynomial.
+
+**Addendum A (star).** `tr = d^{-k}`, so `L(k) = k ln[2]_q`, for `k = 1, 2, 3, 4`, both chiralities.
+A1 and A2 hold; **A3 fails**: the fourth bond reuses a centre strand and is not suppressed at all.
+The vacuum-ring trace does not reproduce a per-nucleon port cap of 3.
+
+**Addendum B (strand graph), n = 9.**
+
+| case | `T` | `tr` | `L` |
+|---|---|---|---|
+| T-tree (0–3, 4–6, 1–7) | `d^6` | `d^{-3}` | `3 ln d` exactly |
+| T-repeat (0–3 twice) | `d^9` | `1` | `0` exactly |
+| T-cycle, positive band | `−q^{-3} d^7` | `−q^{-3} d^{-2}` | `2 ln d + 3 ln q + iπ` |
+| T-cycle, negative band | `−q^{3} d^7` | `−q^{3} d^{-2}` | `2 ln d − 3 ln q + iπ` |
+
+(The cycle numerators are `−q^{∓3}` times the binomial row of `d^7`: coefficients 1, 7, 21, 35, 35, 21, 7, 1.)
+At the proton `q₀` the real part of `L/ln d` is 2.4481 and 1.5519; they average exactly 2.
+
+Reading (not proved): the trace counts bonds in a spanning forest of the **strand** graph, `|tr| = d^{-rank}`
+up to a factor `q^{∓3}`; a bond that closes a strand cycle contributes no `1/d` and a sign-and-twist factor
+`−q^{∓3}` instead (it looks like a framing curl). Saturation in this picture comes from strand cycles, not
+from a cap of 3 per nucleon. The tree prediction and the repeat prediction hold exactly; the rank prediction
+for the cycle holds for `|tr|` only after removing `q^{∓3}`, which was not predicted.
+
+No AME number entered. Nothing is wired. The classical arms G/LP/ILP/M on the eight nuclides were **not run**.
