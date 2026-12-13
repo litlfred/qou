@@ -1,14 +1,14 @@
 ---
 # qou-huev
 title: 'SM gap: Higgs-gauge vertex words H W W, H Z Z, H H W W, H H Z Z and the custodial relation rho = 1'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - sm-closure
     - forces-table
 created_at: 2026-12-13T12:23:43Z
-updated_at: 2026-12-13T12:23:43Z
+updated_at: 2026-12-13T12:26:17Z
 parent: qou-4iop
 blocking:
     - qou-bukc
@@ -28,3 +28,8 @@ Build the covariant-derivative words and prove rho = 1 from them. Derived only w
 
 ## Source
 PR 14062 §1c, §3c. Epic qou-4iop, milestone qou-htfv.
+
+
+## 2026-12-13 claimed (thread Build Yukawa and covariant-derivative vertex words)
+Done when also: dim-6 classes H^4D^2 and psi^2H^2D (PR 14068 gaps) have a candidate realisation with exact h-order.
+Candidate D word = Jucys-Murphy element of the tower step (owner idea: tower map where the braid passes through): J2 = s1 s0^2 s1 = 1 + h(s1 + s1 s0 s1) exactly (also J3 on H4), classical shadow of (J-1)/h is the classical JM element (KZ / Drinfeld-Kohno infinitesimal). rho = 1 NOT addressed yet.
