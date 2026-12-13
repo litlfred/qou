@@ -110,3 +110,22 @@ enumeration here is recomputed, not quoted.
 - `bringA4SeesawPMNS_consistent` docstring cleaned (no change to the witness values).
 - Scorecard: every scored CKM observable from arm 1 `common_2gev_tbm_unframed` (Addendum A of the
   preregistration). `|V_ub|` -0.15 -> -3.41 sigma, `J_CP` +0.18 -> -1.65 sigma.
+
+## Identification versus choice (owner note 2026-12-13; audit PR #14074 §6, group G8)
+
+The owner separates an **identification** (a term definition such as "the photon is the four-term
+element", which is not a Lean-provable claim and is not Conditional on anything) from a **choice** (a
+premise that could have been otherwise and that a derivation could remove). Applied to the rows this
+thread owns:
+
+| Row / class field | Kind | Why |
+|---|---|---|
+| `v_ud_cayley`: `cabibbo_ud_cayley`, `cabibbo_us_cayley` (`WeakAxialAndCabibboCayleyClass`) | **identification**, and a falsified one | The two fields only define `|V_ud|^2 := [2]^2/([2]^2+4h^2)`. Over a field with nonzero denominator an instance exists by setting the value to that ratio, so "Derived" here would be a definition, not a result. The content is the claim that the physical Cabibbo weight *is* this ratio, and that claim disagrees with superallowed data at +17.2 sigma (`+0.55 %`; `|V_us|` `-9.3 %`). It cannot become Derived by proof; it can be relabelled as an identification and scored as one. The coefficient `4` on `h^2` (the collision-channel weight) is a **choice** with no derivation in the block. |
+| `v_ud_cayley`: `axial_num_depletion`, `axial_den_sq` (same class, used by `g_a_*`) | identification + choice | "g_A is the `(2,1)` reflection-block depletion" is an identification; the `5/3` normalisation is the SU(6) quark-model value, a cited premise. |
+| `ComplexSkewCayleyJarlskogClass` (CKM, N58) | choice | Nearest-neighbour steps, `z13 = 0` and `phi1 = pi/2` could be otherwise; T3 shows no residual symmetry selects them. |
+| `BringA4SeesawPMNSClass`: `seesaw_i` | identification (standard result) | `M_R m_nu = m_D^2` is the leading-order type-I seesaw, a theorem of the heavy-Majorana setup; the scale `M_R` is a choice. |
+| `BringA4SeesawPMNSClass`: `pmns_*` with `(t1, t2)` | choice (N56, N57) | Tribimaximal needs `G_e = Z_3`; the reactor generator is free. |
+| `HeavyQuarkGeorgiJarlskogBridgeClass`: `bottom_tau_eq` | identification | `y_b = y_tau` is what it means for `b` and `tau` to sit in one SU(5) `5-bar`. |
+| same: `muon_three_strange_eq` | choice | The `-3` Clebsch needs the `45` Higgs coupling to the second generation (Georgi–Jarlskog); and it is leading order only (T4). |
+| same: `determinant_reciprocity` | consequence of the texture | Exact given the `1-2` texture zero, which is itself a choice. |
+| same: `top_gauge_yukawa_eq`, `charm_quadratic_step` | choice | Gauge–Yukawa unification and the `c10` step are premises with no derivation here. |
