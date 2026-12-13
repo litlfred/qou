@@ -2,7 +2,7 @@
 # qou-frso
 $schema: bean/1.0.0
 title: 'Framing spin-orbit: the 2l+1 shape is derived, the scale is not'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
@@ -139,3 +139,6 @@ Reading f = (q-1) omega (Reeb cross term as a Moshinsky tensor at the well frequ
 
 ## 2026-12-13 - claimed
 Claimed by the kaon-selection thread (session https://claude.ai/code/session_0151ZZJzrha2Ts1fFu2jHdmK) after the N40 backups. Starting from the 12-07 Dirac tensor mapping: preregister a test of the factor 2 (f = (q-1)omega/2) before any run.
+
+## 2026-12-13 - released
+Released by the kaon-selection thread: the memory-migration thread has claimed this bean (collision noted by the coordinator).
