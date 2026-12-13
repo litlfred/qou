@@ -578,3 +578,12 @@ is an identity-coupled, C-odd field with a non-exact time component. **N43 is
 now a modelling choice for the owner:** a vector half needs a new field, for
 example a gauged strand gl(1) with a dynamical time component, with its own
 coupling.
+
+Addendum (PR 14207, commit 5b487ab3c; post hoc, not preregistered). On
+triples the mirror's permutation is M = conj(flipA·c₀)∘Δ∘Φ exactly (Φ
+inversion-reversal, Δ the half twist, flipA·c₀ = (1,0,4,3,2)); it is the only
+match among 600 structured maps. In any group, Δ∘Φ intertwines each Hurwitz
+generator with its inverse (Lean). M is an involution with 32 fixed triples
+and commutes with α, so on triples the mirror is the complex-conjugate
+(anticonformal) dessin up to inner conjugation. The H¹ walk class is still not
+equivariant; linking the orientation bit needs a new equivariant class map.
