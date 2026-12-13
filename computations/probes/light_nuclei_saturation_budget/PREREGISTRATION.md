@@ -107,3 +107,43 @@ surface-sized term (quartets only where deg ≤ 9) and overbind Pb208/U238 by 2 
 
 Bar Q6: pass if the spike mean |error| (He4, B11, C12, N14) drops by at least 5 points, Li6 stays
 within 5 %, and no heavy primary gets worse by more than 2 points. Forecast: fails on Li6 or U238.
+
+---
+
+# Addendum B (2026-12-13, owner card 23:53Z "Q6 plus non-quartet correction"; committed before any number)
+
+Q6 failed only on Li6 (+21.5 %) and Li7 (+10.6 %): it adds 6.35 MeV per quartet while production
+already binds the non-quartet pair in Li6 too strongly. The correction must come from the same
+saturation picture, not from a new constant.
+
+## Derivation of the correction (no new parameter)
+
+Wigner saturation, as used for Q6: a promoted quartet member puts its 3 ports into the 3 quartet
+bonds at share 1. Under the port rule a nucleon has 3 ports, and a four-clique of degree-≤3
+nucleons has no outside neighbour (corpus Lean lemma `mem_of_adj_of_clique_four`,
+`docs/audits/2026-12-13-strong-deficit-cluster-term-and-first-cycles.md`). So a saturated quartet
+member has no port left for any bond to a nucleon outside its quartet: those edges go from share 1/2
+to 0. Q6's own limit (load ≤ 6) was a bound; this replaces it by the port count it rests on, only on
+promoted quartets.
+
+## Rules
+
+- **Q6s (primary):** Q6's quartet selection unchanged (vertex-disjoint pnpn tetrahedra, members
+  deg ≤ 9, maximum set by exact ILP). Promoted quartet edges 1/2 → 1. Every edge with exactly one end
+  in a promoted quartet, or with ends in two different promoted quartets, 1/2 → 0. Cells unchanged.
+- **Q6s+ (secondary):** as Q6s, and every face, tetrahedron and hinge cell that contains a member of
+  a promoted quartet and any vertex outside that quartet is removed (the same port argument applied
+  to cells).
+
+## Predictions
+
+P-B1 He4 unchanged from Q6 (−6.3 %; no outside neighbour). P-B2 Li6 moves down from +21.5 % to
+within ±8 % under Q6s; Q6s+ lower still. P-B3 Ca40, Ar36, S32 (several promoted quartets) lose
+binding against Q6 and may end below production. P-B4 nuclei from Fe56 up are unchanged.
+
+## Bar (same as Q6)
+
+Pass if the spike mean |error| (He4, B11, C12, N14) drops at least 5 points below production, Li6 is
+within 5 %, and no heavy primary (Sn120, Pb208, U238) is worse by more than 2 points. Also reported:
+Li7 and the flat band. Forecast: Q6s fails narrowly on Li6 (about +7 %); Q6s+ may pass Li6 but lose
+the spike gain at C12/N14.
