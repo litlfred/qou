@@ -294,3 +294,17 @@ The Projection Lemma and the clique condition are now proved: see §8g.
 | `traceUniqueGlue_iff` | **dependence condition**: traces over `a ∪ b` glue uniquely along `a, b` iff no event of `a \ b` depends on an event of `b \ a` |
 
 So a cover glues uniquely exactly when it cuts no dependency. The two ends are the earlier files: `I` total off the diagonal (commuting) gives every cover (§8e); `I` empty gives nested covers only (§8f). The causal reading: a filtration piece may be glued from two earlier pieces without ambiguity exactly when nothing on one side must be ordered against something on the other. This is the compatibility condition the owner asked for on 2026-12-13 ("components disconnected may connect later in filtrtration, need compatavility requirement"). The Projection Lemma is proved here from scratch (no Mathlib trace monoids).
+
+## 8h. Restriction by evaluation (Lean)
+
+Owner 2026-12-13: "Still open: that End(1_a) is generated freely, as a commutative monoid, by the events in a - do we get from QOU axioms?" Answer: no. The QOU axioms impose relations on closed diagrams (a loop is δ, the Hecke quadratic, the Markov trace), so End(1_a) is a quotient, and deleting an event breaks the relation "loop = δ". Restriction is evaluation instead: keep the events in `a` and replace each other event by its scalar value. Owner: "go".
+
+`QOU/PreTranscription/T0EvaluationPresheaf.lean`, sorry-free (axioms propext, Classical.choice, Quot.sound). Events take values `ev : E → M` in a commutative monoid; a section over `a` is (open events in `a`, accumulated scalar).
+
+| Declaration | Statement |
+|---|---|
+| `evalPresheaf` | restriction by evaluation is a presheaf of commutative monoids, with no assumption on `M` |
+| `total_res` | the total scalar is unchanged by restriction (a map to the constant presheaf `M`) |
+| `evalPresheaf_binaryGluing` | if `M` is a group (all values invertible) it glues along binary unions |
+
+Two caveats, both stated in the file. Gluing needs cancellation (uniqueness) and division (existence), so for scalars that are not units the scalar part need not glue; this matches the earlier result that the units of the vacuum presheaf glue. And the sections over `∅` are the scalars `M`, not a point, so the empty-cover condition of a join sheaf fails by design: the empty stage still carries the base scalars. The model takes commuting events; that is no loss for End(1) by §8f.
