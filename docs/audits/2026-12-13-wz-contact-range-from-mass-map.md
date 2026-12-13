@@ -1,0 +1,59 @@
+# W/Z contact range: can the electroweak mass map supply it?
+
+Date 2026-12-13. Bean `qou-7kxf` (contact-range half; the exponent half was closed in PR #14068).
+Owner card "All three, in that order", third item. Scope (a) negative. Preregistration:
+[`PREREGISTRATION.md`](../../computations/probes/wz_contact_range/PREREGISTRATION.md), committed before the probe ran.
+
+## Answer first
+
+**No.** The corpus has two candidate laws for how a range shrinks, and neither produces the W/Z
+contact range without one new input.
+
+* **The linear strand law** (`StrandPairBondRange`, Conditional) gives range λ̄_π / k. To reach the W
+  range it needs k ≈ m_W/m_π ≈ **576** strands. That is the catalogue's negative, unchanged.
+* **The electroweak mass map** 2P_m(h) (W at slot m = 2, Z at 3, H at 4) is *exponential* in the slot
+  index. The identity `[2]_q · 2P_m(q − q⁻¹) = q^{2m+1} + q^{−(2m+1)}` was checked exactly for m = 0..40.
+  So an exponential law would need a slot gap of about **34** from m = 0 (≈ ln R / 2 ln q₀ ≈ 30.5),
+  far fewer than 576 but still not the block's m = 2. The block's own span is small: 2P_4/2P_0 =
+  **1.466** at q₀, so its slots fix W:Z:H ratios, not the W scale.
+
+Under either law the range needs one new input: an absolute step length, or a slot for the pion.
+Picking the pion slot so the gap matches m_W/m_π would be selection against the target, and is not
+done. The contact range stays a **Gap**. What changed is that the "576" figure is now known to be
+specific to the linear law. An exponential law turns the hierarchy into a count of about 30 slot steps.
+
+## Numbers (proton-pinned q₀ = 1.10997858275…, 60 dps)
+
+| quantity | value |
+|---|---|
+| 2P₀…2P₅ at q₀ | 1, 1.04371, 1.13303, 1.27187, 1.46630, 1.72482 |
+| span 2P₄/2P₀ | 1.4663036475 |
+| 2P₃/2P₂ (Z/W step, undressed) | 1.1225414907 |
+| *comparison only:* R = m_W/m_π (PDG 2024) | 575.83 |
+| linear law: strands needed | 575.8 |
+| exponential law: smallest slot gap from m = 0 with 2P ratio ≥ R | 34 |
+| ln R / (2 ln q₀) | 30.46 |
+
+The measured R appears only in the comparison rows and in no claim's premise.
+Data: [`wz_contact_range_results.json`](../../computations/probes/wz_contact_range/wz_contact_range_results.json),
+script [`wz_contact_range_probe.py`](../../computations/probes/wz_contact_range/wz_contact_range_probe.py).
+
+## Link to the h-order work in this thread
+
+In the contact (Fermi) limit, W exchange between two weak vertices becomes one four-fermion vertex.
+Its connected h-order is 2, which is the exponent 2 of PR #14068. So the coupling side of
+G_F ∝ g²/M_W² has an h-order reading. The 1/M_W² side does not: no word in the corpus carries the W
+scale. That is the same gap, seen from the operator side.
+
+## Not done
+
+* Lean: the general-m Laurent identity is stated in the electroweak block's narrative and checked here
+  exactly for m ≤ 40. It is not formalised for all m in this PR. It would be the recurrence
+  `2P_{m+1} = (h² + 2)·2P_m − 2P_{m−1}` via Pascal's rule (follow-up, bean `qou-7kxf`).
+* No pion slot is assigned, and no step length is introduced.
+
+## Literature
+
+* Fermi, Z. Phys. 88 (1934) 161; Peskin–Schroeder ch. 20–21 (W exchange → Fermi contact, G_F/√2 = g²/8M_W²).
+* Yukawa, Proc. Phys.-Math. Soc. Japan 17 (1935) 48 (range ħ/Mc).
+* PDG 2024 (m_W = 80.3692 GeV, m_π± = 139.57039 MeV), comparison only.
