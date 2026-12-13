@@ -199,3 +199,27 @@ Two corpus constructions go from braid words to geodesics:
 **What this gives.** Every H¹ class φ ∈ H¹(Bring, ℤ/2) (or ℤ) evaluates on a vertex word: β ↦ φ([W(β; τ)]). So vertex words can be *labelled* by H¹ through this pairing, and §8's "the corpus supplies no map" is withdrawn.
 
 **What it does not give.** The map is not a homomorphism of B₃: W depends on β only through the image triple β·τ (a finite Hurwitz orbit), and on the base dart and the optimal-walk atlas. It also breaks S₅ (base dart, τ), as it must: by §8 no non-zero class is S₅-invariant. Writing vertex *operators* as elements of H¹ still needs more; the pairing is a reading until the classes are computed. Next step if wanted: compute [W(β; τ)] mod 2 for the corpus vertex words from the cellular chain complex of the map (30 vertices, 60 edges, 24 faces).
+
+## 8b. H₁(Bring, ℤ/2) classes of corpus words, and the canonical pairing (2026-12-13)
+
+Owner card "Compute the classes mod 2". Probe: `computations/probes/bring_h1_mod2_word_classes_probe.py`
+(exact mod-2 bitmasks on the {5,4} complex: 30 vertices, 60 edges, 24 faces; dim H₁ = 8 confirmed).
+Not preregistered; it was run at the owner's request.
+
+**Result (scope (a), a negative for an intrinsic class).** The class of `fullClosedWalk β tauBring` is
+not an invariant of the vertex word:
+- the empty word gets a nonzero class;
+- the class depends only on the Hurwitz-image triple (Δ² gives the empty word's class);
+- 25 of the 120 darts have minimal-cost walks that are not homologous mod 2, so the class of
+  nuc9Pos, nuc11PosA, wDoubleHopf and signedCore8B depends on the choice of walk table (3 possible classes each).
+
+Choice-free words: photon V, V³ (= signedCore6), electron σ₀σ₁σ₀, wTrefoil4, nuc11PosB and signedCore8A.
+Their classes are pairwise distinct, apart from electron = wOpenA = wTrefoil4 and V³ = signedCore6.
+wOpenB and σ₁ get class 0.
+
+**Canonical pairing (owner question 19:02Z).** The intrinsic home of a closed braid word is H₀:
+the cocentre HH₀(Hₙ(q)) = Hₙ/[Hₙ,Hₙ], which is the skein module of the solid torus
+(Turaev 1988; Hoste–Kidwell 1990). The Markov trace is a functional on HH₀. The Frobenius pairing
+tr_M(xy) pairs HH₀ with the centre HH⁰ = Z(Hₙ), split by partitions with weights y_λ.
+Knot convolution (stack, then close) is the product read through this pairing. Bring's H¹ enters only
+through the S₅ monodromy, not as a home for single words. This revises §8a's suggestion.
