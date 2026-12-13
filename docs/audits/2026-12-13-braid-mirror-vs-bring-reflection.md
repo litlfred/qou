@@ -203,6 +203,50 @@ anticonformal map L_k R₀ gives the same conjugation.
 holds, P7 fails, and P8 is nontrivial. Then the mirror's action on H₁(X; F₂) is
 conjugation by R₀, which swaps the two size-5 S₅-orbits (the orientation bit, E3 §2).
 
+## 5. Results II: the Hurwitz cover gives no class at all
+
+Probes: `hurwitz_cover_monodromy_probe.py` (F₂) and `hurwitz_cover_monodromy_modp_probe.py`
+(F₇; 7 is prime to |S₅|, so signs are visible). Both are exact.
+
+| Test | Prediction | Result |
+|---|---|---|
+| P5: dim H₁ = 8 (χ = −6), ρ commutes with the deck group | holds | holds, over F₂ and F₇ |
+| P6: ρ(m γ) = R₀ ρ(γ) R₀⁻¹ | holds | holds on all 721 Schreier generators, **but vacuously** |
+| P7 (control): ρ(m γ) = ρ(γ) | fails | **holds**, also vacuously |
+| P8: size of ρ(S) | report | **1, over F₂ and over F₇** |
+| R₀ | — | an involution on H₁, rank(R₀ + 1) = 4 over F₂; it does not commute with deck maps |
+
+**Answer by the rule in §4: no, and vacuous.** ρ is trivial, so the Hurwitz cover carries no
+braid-invariant class that the mirror could act on.
+
+**Why it is forced, not an accident of τ_B.** With three branch points on P¹ the Hurwitz space
+has dimension 0: triangle covers are rigid (Belyi). The pure mapping class group of the
+thrice-punctured sphere is trivial (Farb–Margalit, *A Primer on Mapping Class Groups*, 2012,
+Prop. 2.3). So every β ∈ S acts on π₁(P¹ − 3 points) as an inner automorphism, by some h with
+τ_B(h) central in S₅, hence τ_B(h) = 1. Conjugation by a loop of the cover acts trivially on
+H₁(X°), and so also on H₁(X). This holds over any coefficients and for any triple.
+
+The braid group therefore acts on triangle covers only through the finite set of triples:
+the 720-triple orbit, on which §2b shows the mirror is conj(flipA·c₀)∘Δ∘Φ. For a homology
+action one needs at least four branch points.
+
+**Even braids (owner's question).** Every braid fixing τ_B is even and pure: the states
+(triple, parity) and (triple, permutation) each number 720, so the triple determines both.
+So restricting to even or pure braids changes nothing in ρ, which stays trivial.
+
+On the walk class (`even_words_walk_probe.py`):
+- Even words reach 360 of the 720 triples.
+- No two-letter word preserves the class set: the best, σ₀⁻¹σ₁⁻¹ and σ₁σ₀, do so on 136 of
+  the 720 triples.
+- The mirror-versus-reflection test on even braids holds on 26 of 360 pairs with r, and 54
+  with α.
+
+**Where the orientation link could still live:**
+1. On the finite orbit itself, where the mirror is already identified (§2b).
+2. On a four-point Hurwitz space, where braid monodromy on H₁ is genuinely nontrivial.
+   One example is adding a fourth branch point of order 1, which is not part of the (2,4,5)
+   structure. That changes the object and needs the owner's call.
+
 ## 3. What this does not exclude
 
 - A different walk construction, for instance one that symmetrises over the turn
