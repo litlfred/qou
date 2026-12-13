@@ -271,6 +271,40 @@ cell gain; it is further from AME than E, not closer.
 
 Scope (a): these are readouts of single constructions; none excludes a bond type from a closure.
 
+## Strands with two bonds: K5 layouts and two alpha clusters (added after the preregistered runs)
+
+Probe: [`two_bond_strands.py`](../../computations/probes/strong_deficit_cluster_cycles/two_bond_strands.py),
+output `two_bond_strands.out.{txt,json}` (142 s). Cup-cap bonds, route-averaged positive-lift cells.
+
+**K5, 40 random port layouts** (each nucleon's four neighbours on three strands, at most two per
+strand). Bare is 10.0 bonds for every layout. With pnpnp cells, 20 of 40 layouts give a negative
+trace ratio (no readout). The other 20 spread from 5.16 to 14.32 bonds. So on two-bond strands the
+cell term is set by the layout, not by the graph, and no layout rule is in sight.
+
+Trap, for the record: opt_einsum's RandomGreedy draws from Python's global `random`. A layout loop
+seeded through the global generator repeats one layout over and over, which once looked like 119
+of 120 layouts agreeing. The probe uses its own `random.Random`.
+
+**8Be as two K4 alpha clusters plus k bonds between them** (each inter-cluster bond on a strand
+that already carries one bond):
+
+| k | no cells | ppnn ppnn | pnpn pnpn |
+|---|---|---|---|
+| 0 | 12.0 | 17.254 (50.95 MeV) | 17.151 |
+| 1 | 13.0 | 18.254 (53.91 MeV) | 18.151 |
+| 2 | 14.0 | negative ratio | negative ratio |
+| 3 | 15.0 | 19.939 (58.89 MeV) | 20.011 |
+| 4 | 16.0 | 17.283 | 17.227 |
+
+- k = 0 is exactly twice the alpha readout.
+- One bridge adds exactly 1.000 bond with any cells, as a single bond does.
+- Beyond one bridge the cell term again depends on the layout and changes sign.
+
+Comparison point: observed 8Be sits 0.092 MeV *above* two alphas (AME2020). In this model a
+bridge binds the two alphas by 2.95 MeV, so it goes the wrong way for the 8Be − 2α difference. The
+closer total for k = 1 (53.9 MeV vs AME 56.5) only reflects each alpha being 2.8 MeV short.
+Scope (a).
+
 ## Strand-route dependence of cell terms (new caution)
 
 With a different P1 strand assignment for K₄ (bonds to earlier partners on a nucleon's lowest
@@ -292,4 +326,4 @@ and the average (they are Readings now); (ii) the bulk overshoot of the averaged
 against the few hundredths the bands allow), which says the averaged cell coupling is too strong
 once a nucleon sits in many triangles; (iii) the bulk cap: with averaged cells P1 stops near 7 MeV per nucleon, so the next
 question is how a nucleon carries more than three bonds (relaxing P1, e.g. a quark strand with
-two bonds, or bonds between whole alpha clusters), which the new evaluator makes cheap to test. Tested since (section on other bond types): no other bond type and no q-ILP average helps; a strand with two bonds stays additive bare, but K5 with cells has no readout. Open: a layout rule for strands with two bonds that keeps the cell ratio positive, and bonds between whole alpha clusters.
+two bonds, or bonds between whole alpha clusters), which the new evaluator makes cheap to test. Tested since (section on other bond types): no other bond type and no q-ILP average helps; a strand with two bonds stays additive bare, but K5 with cells has no readout. Then (two-bond strands section): K5 cells are layout-dominated (half the layouts negative); a bond between alpha clusters adds exactly one bond, which overbinds 8Be relative to two alphas. Open: a derived layout rule for two-bond strands, and why the inter-alpha term should be near zero.
