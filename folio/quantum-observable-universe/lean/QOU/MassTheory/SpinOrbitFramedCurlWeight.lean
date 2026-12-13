@@ -29,7 +29,6 @@ monodromy, not just `1/[2]`; it holds beyond first order in `log q` (the two agr
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
@@ -114,14 +113,11 @@ order in `log q` the two rungs agree, so a constant weight survives only as a le
 statement. The argument never uses `w = q⁻²·z` beyond `w ≠ 0`, so it refutes ANY `l`-independent
 spin-orbit weight read off the monodromy, the curl factor included. -/
 
-theorem rung_identity (q qi : ℝ) (hq : q * qi = 1) :
+theorem rung_identity {R : Type*} [CommRing R] (q qi : R) (hq : q * qi = 1) :
     5 * (q ^ 2 - qi ^ 4) - 3 * (q ^ 4 - qi ^ 6)
       = -qi * (q - qi) ^ 3 * (3 * (q ^ 2 + qi ^ 2) + 4) := by
-  have hq0 : q ≠ 0 := left_ne_zero_of_mul_eq_one hq
-  have hqi : qi = q⁻¹ := eq_inv_of_mul_eq_one_right hq
-  subst hqi
-  field_simp
-  ring
+  linear_combination (3 * q ^ 4 - 9 * q ^ 3 * qi + 12 * q ^ 2 * qi ^ 2 - 5 * q ^ 2
+    - 12 * q * qi ^ 3 + 9 * qi ^ 4) * hq
 
 theorem no_instance_of_one_lt (inst : SpinOrbitCurlWeightReading ℝ) (hq1 : 1 < inst.q) : False := by
   have hq := inst.unit

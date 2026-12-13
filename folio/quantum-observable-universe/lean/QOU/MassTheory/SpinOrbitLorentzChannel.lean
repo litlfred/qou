@@ -7,7 +7,7 @@ Thread "Derive N43 spin-orbit normalisation" (2026-12-13); audit
 `docs/audits/2026-12-13-n43-lorentz-channel.md`, probe
 `computations/probes/n43_lorentz_channel/`.
 
-Two pieces, both over a generic ring. No measured value enters.
+All pieces over a generic ring. No measured value enters.
 
 **§1 Position-dependent Reeb lift.** On an even spinor module (grading `Γ`, `Γ² = 1`, `D` odd)
 the corpus operator with a Reeb lift `M` that commutes with `Γ` but not necessarily with `D`
@@ -34,7 +34,6 @@ by its kinetic coefficient, a factor `q⁻²`, never by 2 (`kinetic_ne_two_mul_r
 -/
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.NoncommRing
@@ -150,30 +149,31 @@ end Channel
 
 section ClauseB
 
-variable {K : Type*} [Field K]
+variable {R : Type*} [CommRing R]
 
-/-- Raw cross weight `q⁻¹ (1 − q⁻¹) = q⁻² (q − 1)`. -/
-theorem raw_cross_weight (q : K) (hq : q ≠ 0) :
-    q⁻¹ * (1 - q⁻¹) = (q⁻¹ * q⁻¹) * (q - 1) := by
-  field_simp
+/-- Raw cross weight `q⁻¹ (1 − q⁻¹) = q⁻² (q − 1)`, with `qi` the inverse of `q`. -/
+theorem raw_cross_weight (q qi : R) (hq : q * qi = 1) :
+    qi * (1 - qi) = (qi * qi) * (q - 1) := by
+  linear_combination (-qi) * hq
 
-/-- Kinetic-normalised cross weight `q⁻¹ (1 − q⁻¹) / q⁻² = q − 1`. -/
-theorem kinetic_cross_weight (q : K) (hq : q ≠ 0) :
-    q⁻¹ * (1 - q⁻¹) / (q⁻¹ * q⁻¹) = q - 1 := by
-  field_simp
+/-- Kinetic-normalised cross weight: `q⁻¹ (1 − q⁻¹)` divided by the kinetic weight `q⁻²` is `q − 1`
+(stated division-free: times `q²`). -/
+theorem kinetic_cross_weight (q qi : R) (hq : q * qi = 1) :
+    (qi * (1 - qi)) * (q * q) = q - 1 := by
+  linear_combination (q - (q * qi + 1)) * hq
 
 /-- The two clause-(b) readings differ by a factor 2 only if `q² = 2`; in particular the kinetic
 value is not twice the raw one at any `q` with `q² ≠ 2` and `q ≠ 1`. -/
-theorem kinetic_ne_two_mul_raw (q : K) (hq : q ≠ 0) (h1 : q ≠ 1) (h2 : q * q ≠ 2) :
-    q - 1 ≠ 2 * ((q⁻¹ * q⁻¹) * (q - 1)) := by
+theorem kinetic_ne_two_mul_raw [IsDomain R] (q qi : R) (hq : q * qi = 1) (h1 : q ≠ 1)
+    (h2 : q * q ≠ 2) : q - 1 ≠ 2 * ((qi * qi) * (q - 1)) := by
   intro h
   have hq1 : q - 1 ≠ 0 := sub_ne_zero.mpr h1
   apply h2
-  have : (q - 1) * (q * q) = (q - 1) * 2 := by
-    have := congrArg (fun t => t * (q * q)) h
-    simp only at this
-    rw [this]; field_simp
-  exact mul_left_cancel₀ hq1 this
+  have key : (q - 1) * (q * q - 2) = 0 := by
+    linear_combination (q * q) * h + (2 * (q - 1) * (q * qi + 1)) * hq
+  rcases mul_eq_zero.mp key with h' | h'
+  · exact absurd h' hq1
+  · exact sub_eq_zero.mp h'
 
 end ClauseB
 
