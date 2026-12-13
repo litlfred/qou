@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-60re",
+  "dcterms:title": "O'Hara route 1 on the SIGNED nucleon terms, per term, no combining (issue #10885 part 2) — topology done, energies unfinished",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-05T09:30:00Z",
+  "dcterms:modified": "2026-12-05T09:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-v2om/",
+    "dcterms:identifier": "qou-v2om",
+    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-60re--ohara-route-1-on-the-signed-nucleon-terms-per-t.md"
+  },
+  "dcterms:description": "Owner, 2026-12-02: \"correct, then redo\". The correction is done: PR #10886, merged, withdrew route 1's sign-erased candidate rows and its conjugacy claim. This bean is the **redo**: route 1's link Möbius energy (`computations/probes/ohara_link_energy/`), run on the four signed braid terms of each nucleon (`pyhecke.atom.build_nucleon_nf`). Results are reported **per term with no combining**, because owner default B4 defines no energy for a sum.\n\n## State: the run stopped at a usage limit on 2026-12-02\n\nAll saved on branch `claude/ohara-route1-signed-terms-wip-2026-12-05` (`05e0c82c28`) under `computations/probes/ohara_link_energy/signed_wip/`. Read `WIP-STATUS.md` there first.\n\n**Done, exact (`topology.json`; pre-registered before any energy was computed):**\n- **Builder check:** the four terms, each weighted ¼, sum to `build_nucleon_nf_mp` within 1.3e-51 (proton) and 2.7e-51 (neutron).\n- **8 terms, 5 distinct braids:**\n  - P+− = N++ (verbatim);\n  - P−−, N+− and N−+ are equal once freely reduced;\n  - distinct: P++, P+−, P−+, P−−, N−−.\n- **All five are 2-component links whose two components are each unknotted.** Linking numbers: P++ 2, P+− 2, P−+ 1, P−− 1, N−− 0.\n- **The five are pairwise different links:** Jones polynomials differ, even up to mirror image, and so do Alexander polynomials.\n\n## Done when\n- [ ] Stage-1 and stage-2 flows completed (`queue.sh`). 56 stage-1 runs exist, not yet analysed.\n- [ ] Calibration controls (Hopf → 2π² mutual; trefoil) re-run in the same batch.\n- [ ] Analysis written in the style of `../multistart/ms_analyse.py`: per distinct link, the best upper bound ± error, the number of distinct minima, and pairwise separation under the pre-registered rule.\n- [ ] `results.md`: per term, nothing combined; states that the nucleon itself has no energy under B4.\n- [ ] Float64 lines annotated `# float64-ok:`, and absolute `/tmp/...` scratch paths in the scripts made relative.\n- [ ] Merged by PR with the owner's \"merge it\"; issue #10885 then closed by the owner.\n\n## Rules\n- No Q_β, CODATA or mass number anywhere.\n- Every value is a float64 upper bound from flow.\n- Whether minimisers exist for links is open (FHW Theorem B covers prime knots only).\n- An embedding energy is a link-type quantity, so it cannot see the ½ coefficients.\n\n## Open questions (owner)\n- **\"No gluon\" and the γγ letters.** Does the 2026-08-30 \"no gluon\" ruling cover the gluon letters in the γγ nucleon words? Owner answer on 2026-10-10: \"don't think so\", tentative, with the implications wanted both ways. That is recorded on `qou-cds1` / `qou-99qc`. It does not block this bean.\n- **B4.** Is a sum of braids ever to be given an energy? If so, by what rule? Until the owner rules otherwise, per-term reporting is the most this route can say about the nucleon."
+}

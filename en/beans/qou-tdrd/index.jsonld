@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-tdrd",
+  "dcterms:title": "Derive the weak-isospin T3 grading: an up/down-type invariant orthogonal to the T(2,n) generation winding. Sources: writhe->I3 map (G2 #4561), the weak generator T(3,5)/force-knot-identification, GMN Q=I3+Y/2. Formalize-first (Lean structure). Root of the convergence.",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-02T19:10:31Z",
+  "dcterms:modified": "2026-09-03T15:40:10Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tdrd--derive-the-weak-isospin-t3-grading-an-updown-type.md"
+  },
+  "dcterms:description": "2026-09-03 (qou-bsu0): done per #4618 (WeakIsospinT3Grading.lean, sorry-free). Closure left to the owner.\n\nCompleted 2026-09-03 on owner decision (session qou-ggdk): done since #4618 (WeakIsospinT3Grading.lean, sorry-free, T₃ = sign(κ)/2 orthogonal to the generation winding).\n\nClosed 2026-09-03 on owner authorisation (session qou-ggdk, PR #6519): done in #4618 (WeakIsospinT3Grading.lean, sorry-free)."
+}

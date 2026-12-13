@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-8kbo",
+  "dcterms:title": "Construct a surreal QOU (a QOU over a surreal field with standard part) so the surreal-appendix conjectures can be stated on real objects",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T20:30:00Z",
+  "dcterms:modified": "2026-12-11T20:30:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-8kbo--construct-a-surreal-qou-a-qou-over-a-surreal-field.md"
+  },
+  "dcterms:description": "The owner card of 2026-12-11 on conjectures with empty Lean (docs/coordination/owner-rulings.md): the Lean of these conjectures had free fields (a real formula stored as a class field, constant or arbitrary functions, a residual equal to zero) and is now in fsh-guts at `retired-lean/empty-conjecture-lean-2026-12-11/`. The conjectures stay.\n\nBlocks: `conj:vacuum-epsilon`, `conj:casimir-epsilon-vacuum`, `conj:classical-limit-stpart` (appendix-surreals).\n\nMissing objects: a QOU (C, Theta, G, S) over a surreal field K, its geometric energy Geom(L) for links (so Geom(unknot) = epsilon can be stated), the evaluation of the aether parameter at q = 1 + epsilon with the standard-part map, the classical-limit functor, and the plate mode count N_odot(A, d) for the Casimir statement. See also qou-ffwk (the old VacuumEpsilon placeholder, now retired).\n\nDone when: the three conjectures are stated as named Props on these objects."
+}

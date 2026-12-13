@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ybpk",
+  "dcterms:title": "W-link b=1 scaffold: complex carrier + majorant bound + vdV-Lemma-4 conditional class",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-08-02T09:05:43Z",
+  "dcterms:modified": "2026-08-02T11:00:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ybpk--w-link-b1-scaffold-complex-carrier-majorant-bound.md"
+  },
+  "dcterms:description": "DONE (PR #4400): WhiteheadLinkScaffold.lean — whiteheadLinkKashaev (complex, faithful Lemma-1 b=1 transcription), whiteheadLinkMajorant + positivity, sorry-free triangle bound, VdVWhiteheadLemma4 primary-conjecture class (phase_cost hypothesis, NO instance — honest open state), conditional theorem deriving the W-link volume limit from class + majorant rate (open W6 = qou-oiv6). lean-direct exit 0."
+}

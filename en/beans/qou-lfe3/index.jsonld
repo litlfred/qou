@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-lfe3",
+  "dcterms:title": "Drain Bring's surface result-completeness: agreement reviews (46 blocks)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-07T23:30:03Z",
+  "dcterms:modified": "2026-12-08T00:24:04Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-lfe3--drain-brings-surface-result-completeness-agreement.md"
+  },
+  "dcterms:description": "Claimed by claude/bring-surface-drain-2026-12-07 (thread 'Drain Bring's surface proofs', 2026-12-07). Independent proof-narrative-lean-equiv review of each block below (none authored by this claimant), verdicts recorded with qa-agent-entry.ts, baseline shrunk with result-completeness-ratchet.py --update. Excluded while open PRs touch them: descartes-braid-structure (#13187), photon-response-determines-q (#11106).\n\n- borromean-photon-factorisations (unreviewed)\n- bring-cone-2i-action (unreviewed)\n- bring-cone-reeb-quaternionic-twist (unreviewed)\n- bring-discrete-sunset (unreviewed)\n- bring-harmonic-types (unreviewed)\n- bring-map-euler-characteristic (unreviewed)\n- bring-orbifold-signatures (unreviewed)\n- bring-reflection-parity (unreviewed)\n- bring-spectral-sunset-selection (unreviewed)\n- bring-trefoil-cinquefoil-channel (stale)\n- brings-euler-characteristic (unreviewed)\n- brings-is-qou (stale)\n- brings-riemann-hurwitz (unreviewed)\n- brings-smoothness-resolution (stale)\n- chebyshev-degree-genus (unreviewed)\n- cohomological-embedding (stale)\n- color-elliptic (stale)\n- colour-ratio-mobius-matrix (unreviewed)\n- complexified-cartan-modular-double-hitchin (unreviewed)\n- descartes (stale)\n- descartes-braid-structure (stale)\n- descartes-elliptic-curve (stale)\n- descartes-knot-eigenbasis (stale)\n- embeddability-closure (stale)\n- generation-completeness (stale)\n- genus-filtration-ideal (stale)\n- genus-from-hecke-completeness (unreviewed)\n- genus-ideal-characterisation (unreviewed)\n- genus-maximal-descent (stale)\n- hopf-trace-formula (unreviewed)\n- jet-sw-tau-decomposition (stale)\n- kirillov-ostrik-ade-bring (unreviewed)\n- mi-sw-abelianisation (unreviewed)\n- mi-sw-abelianisation-cartan (stale)\n- photon-augmentation-jet (unreviewed)\n- photon-cartan-split (unreviewed)\n- photon-filtration-depth-bounds (unreviewed)\n- photon-lie-closure (unreviewed)\n- photon-response-determines-q (unreviewed)\n- quaternion-conjugation-orientation (unreviewed)\n- sw-classical-jet-exactness (disagree)\n- sw-period-residue-sum (stale)\n- torus-embeddable-complete (stale)\n- x5-bring-weight-identification (stale)\n- x5-z5-automorphism (stale)\n- yekutieli-leading-coefficient (unreviewed)\n\n2026-12-08: math PR on claude/bring-surface-math-2026-12-08 fixes 4 agreement items + 3 structural (owner card 2026-12-08)."
+}

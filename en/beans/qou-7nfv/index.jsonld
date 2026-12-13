@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-7nfv",
+  "dcterms:title": "Restate Babai's character formula for Schreier-graph spectra behind the typed Bring spectrum",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2026-11-29T16:10:09Z",
+  "dcterms:modified": "2026-11-29T16:10:09Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-tpzf/",
+    "dcterms:identifier": "qou-tpzf",
+    "dcterms:title": "Graph theory on the Bring map: missed connections (2026-11-29)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7nfv--restate-babais-character-formula-for-schreier-grap.md"
+  },
+  "dcterms:description": "From the graph-theory analysis of 2026-11-29 (project file graph-theory-bring-2026-11-29/report.md). R2. Babai, JCTB 27 (1979) 180-189. Explains why spec is indexed by S5 x C2 types; transfers to dual, medial and Hashimoto operators."
+}

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "mo5p",
+  "dcterms:title": "m_p 437× regression triage: corpus-wide consistency sweep after the 2026-07-04 de-fit ruling (stale 3/7 or m_p-MET claims)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-06T17:30:48Z",
+  "dcterms:modified": "2026-07-06T17:45:27Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/mo5p--m-p-437x-regression-triage-corpus-wide-consistency.md"
+  },
+  "dcterms:description": ""
+}

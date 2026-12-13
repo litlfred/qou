@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-hinv",
+  "dcterms:title": "GAP-5: Purcell cone-deformation rigidity of the cusp shape omega — does omega move with q0? backstop on the sign mechanism's q0-independence; paper in library/arxiv-math-0410233v4/0410233v4.pdf (parent qou-xu6t)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-27T19:17:41Z",
+  "dcterms:modified": "2026-07-27T19:50:39Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hinv--gap-5-purcell-cone-deformation-rigidity-of-the-cus.md"
+  },
+  "dcterms:description": ""
+}

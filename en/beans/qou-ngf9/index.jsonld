@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ngf9",
+  "dcterms:title": "Stalled-agent pickup: disposition of #7420/#7421/#7422/#7423 and the #7424 open items",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-15T18:29:41Z",
+  "dcterms:modified": "2026-09-15T20:47:53Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-dgce/",
+    "dcterms:identifier": "qou-dgce",
+    "dcterms:title": "Session: chi-as-term-of-ch + HH/HKR/trace exposition arc (claude/tender-pasteur-cpgkor)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ngf9--stalled-agent-pickup-disposition-of-74207421742274.md"
+  },
+  "dcterms:description": "Merge needs explicit owner permission; qou-k4zx item 1 (anti_comul => anti_mul) is formalize-first work.\n\n2026-09-15: #7420, #7421, #7422, #7423 all merged after real verification (#7422 needed the braided binders #7420 introduced); #7424 open question answered in analysis §6."
+}

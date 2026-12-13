@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-8nat",
+  "dcterms:title": "SM gap: PMNS generator pair (t1, t2), Dirac masses m_D,i and the tri-bimaximal pattern (N-table F10)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-13T12:23:36Z",
+  "dcterms:modified": "2026-12-13T12:23:36Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-4iop/",
+    "dcterms:identifier": "qou-4iop",
+    "dcterms:title": "EPIC: SM closure, every gap derived, instantiated or named"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-8nat--sm-gap-pmns-generator-pair-t1-t2-dirac-masses-m-di.md"
+  },
+  "dcterms:description": "## Gap\nThe PMNS rows use a generator pair, Dirac masses and a tri-bimaximal pattern that are not located by name on main.\n\n## Lean class / file\nnot located; seesaw block carries the m_D,3 lock\n\n## What would discharge it\nLocate each parameter in Lean, then derive or name it. Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named premise (N-table row) or an honest scope-(a) negative.\n\n## Owner thread\n[Derive CKM and PMNS texture parameters](https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuCcZ739hBRBozRPVB7VWyad)\n\n## Source\nPR 14071 F10. Epic qou-4iop, milestone qou-htfv."
+}

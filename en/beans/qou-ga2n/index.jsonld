@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ga2n",
+  "dcterms:title": "Prove the braiding acts by scalars and satisfies the Hecke relation (braiding-eigenvalue-extraction)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-12-08T00:26:44Z",
+  "dcterms:modified": "2026-12-08T00:26:44Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-u3jb/",
+    "dcterms:identifier": "qou-u3jb",
+    "dcterms:title": "Drain quantum-observable-universes result-completeness, blocks a–m"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ga2n--prove-the-braiding-acts-by-scalars-and-satisfies-t.md"
+  },
+  "dcterms:description": "Conjecture conj:braiding-eigenvalue-extraction-conjecture (block braiding-eigenvalue-extraction-conjecture, split from prop:braiding-eigenvalue-extraction). Would be proved by Lean that connects the braiding c_{V,V} of a braided category to its eigenvalues: in a semisimple setting where End(V⊗V) is two-dimensional, c acts by scalars λ₊ on S²V and λ₋ on Λ²V ≅ 1, the operator T = τ(c) satisfies (T − q)(qT + 1) = 0 with q = λ₊ in the Hecke normalisation λ₊λ₋ = −1, and c² = id forces q = 1 (deriving it, not assuming λ₊ = 1). Build on QOU.spectral_decomposition_of_braiding in braiding-eigenvalue-extraction.lean."
+}

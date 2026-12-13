@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-yar0",
+  "dcterms:title": "Lean phiBProd: tprod def + Multipliable + shift eqs + FaddeevPhi instance (Im b^2 > 0)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-11T18:05:22Z",
+  "dcterms:modified": "2026-07-11T22:03:46Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-yar0--lean-phibprod-tprod-def-multipliable-shift-eqs-fad.md"
+  },
+  "dcterms:description": ""
+}

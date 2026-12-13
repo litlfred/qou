@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-zpgk",
+  "dcterms:title": "Session: golden-window UV exhaustion — q=1−ε in the classical band + uniform damping + exhaustion-from-tail",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-24T20:58:32Z",
+  "dcterms:modified": "2026-07-24T21:03:43Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zpgk--session-golden-window-uv-exhaustion-q1%CE%B5-in-the-cl.md"
+  },
+  "dcterms:description": ""
+}

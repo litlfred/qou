@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-bivd",
+  "dcterms:title": "Remark interpreting [habiro2008] at folio/quantum-observable-universe/lean/QOU/BraidKnot/Keysto…",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T23:34:57Z",
+  "dcterms:modified": "2026-11-24T13:03:46Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-vva9/",
+    "dcterms:identifier": "qou-vva9",
+    "dcterms:title": "Remark-interpreting queue (P5.CITE)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bivd--remark-interpreting-habiro2008-at-contentquantum-o.md"
+  },
+  "dcterms:description": "Record the paraphrase gap: the file cites determination by values at all roots of unity where the source proves determination by a Taylor expansion at any one root and by infinitely many prime-power-order roots, over complex roots rather than the real fold values the Lean interpolates. Scope-(a): the Lean theorems are unaffected — they are self-contained interpolation facts — only the cited antecedent is looser than the source.\n\n**From the source**\n- Abstract / Thm 1.1 — J_M in Zhat[q] unifies the SU(2) WRT invariants: evaluation at each root of unity zeta recovers tau_zeta(M), and tau_zeta(M) for all roots of unity is determined by the values at infinitely many roots of unity of prime power order.\n  Use here: The precise rigidity statement the Keystone files gesture at; using the prime-power-order form would make the cited antecedent match the source.\n\nSource: `library/arxiv-math-0605314v1/0605314v1.pdf` (`habiro2008`)\nRelevance: **supporting** — agent assessment, not yet adjudicated.\n\nRaised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-verifications.json`.\n\n## 2026-11-22 — fixed in PR #9116: KeystoneHabiroInfiniteRigidity: the docstring now states Habiro rigidity correctly and says the Lean mirrors it rather than using it.\n\nSession: https://claude.ai/code/session_01Qmmkt5c8TSSh1GGk4PoPDu\n\n\n\n## 2026-11-24 — Tranche 3 origin/main reconciliation\n\nVerified on origin/main (acb646cc6fe): KeystoneHabiroInfiniteRigidity docstring updated to state Habiro rigidity accurately in merged PR #9116 (910439abbeb / 3885f1e31ec)."
+}

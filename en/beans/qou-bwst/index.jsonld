@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-bwst",
+  "dcterms:title": "Reshetikhin-Turaev Categorical 2pi-Ribbon Twist (-1)^{2j} Spin-Statistics Readout on Braid Words (Closing Issue #8822)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-28T18:00:01Z",
+  "dcterms:modified": "2026-11-28T21:20:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-s028/",
+    "dcterms:identifier": "qou-s028",
+    "dcterms:title": "Stability: Swarm & Merge-Manager Continuity Handover"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bwst--ribbon-twist-spin-statistics-resolution-8822.md"
+  },
+  "dcterms:description": "Staged together with `qou-bwor` in `/Users/litlfred/space_cats/qou-wt/ws7-braid-readout` on branch `claude/braid-word-orbital-seifert-and-spin-stats-20261128`.\n\n## Merge Resolution (2026-11-28)\n- Closed on `origin/main` via PR #10160 (`07896cd286382442d5304e47ba1bcb976647d97d`)."
+}

@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-r43g",
+  "dcterms:title": "Hyperbolic surface-code literature for the Bring {5,4} code [[60,8]]",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-11-25T15:52:43Z",
+  "dcterms:modified": "2026-11-25T15:52:43Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-qrrb/",
+    "dcterms:identifier": "qou-qrrb",
+    "dcterms:title": "Session: holography / q-NS essay review (PR #9428)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-r43g--hyperbolic-surface-code-literature-for-the-bring-5.md"
+  },
+  "dcterms:description": "Probe C8: homological Z2 code on Bring {5,4}: n=60, k=8, vertex-graph systole 6, dual-graph systole 4. Before any paper remark, ingest the hyperbolic-surface-code literature (e.g. Breuckmann-Terhal) and check whether this code is already listed; then decide whether a remark beside the HaPPY citation is worth it. HaPPY (library/arxiv-1503.06237v2) lives on the {5,4} disc; a compact quotient has no asymptotic boundary."
+}

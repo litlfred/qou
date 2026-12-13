@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "6q0o",
+  "dcterms:title": "Session: C(y) knot-invariant + n=15 isospin per-lambda mechanism + Δ_λ magnitude",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-04T18:51:03Z",
+  "dcterms:modified": "2026-07-04T19:08:05Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/6q0o--session-cy-knot-invariant-n15-isospin-per-lambda-m.md"
+  },
+  "dcterms:description": ""
+}

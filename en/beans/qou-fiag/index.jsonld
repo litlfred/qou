@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-fiag",
+  "dcterms:title": "Session: A_ω Route C M2 + O2 mechanism + conditional O1-remove",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-14T22:05:39Z",
+  "dcterms:modified": "2026-08-15T00:14:55Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-fiag--session-a-%CF%89-route-c-m2-o2-mechanism-conditional-o.md"
+  },
+  "dcterms:description": ""
+}

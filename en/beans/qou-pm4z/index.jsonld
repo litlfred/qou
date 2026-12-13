@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-pm4z",
+  "dcterms:title": "Permutohedron of S4 inside the Bring map: prove the S4 x C2 symmetry and the hexagon structure in Lean",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-29T18:40:00Z",
+  "dcterms:modified": "2026-11-29T18:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-tpzf/",
+    "dcterms:identifier": "qou-tpzf",
+    "dcterms:title": "Graph theory on the Bring map: missed connections (2026-11-29)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-pm4z--permutohedron-in-bring-map.md"
+  },
+  "dcterms:description": "Options doc 5d. On the branch: BringPermutohedron.lean proves the edges and squares. Not yet in Lean: the 45 placements and their 30/10/5 orbits, the order-48 stabilizer of the symmetric copy, and that the 8 hexagons are 6-rings around no vertex (probe bring_permutohedron.py)."
+}

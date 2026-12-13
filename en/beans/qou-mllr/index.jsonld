@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-mllr",
+  "dcterms:title": "Cite 2509.02354v2.pdf at prop:dilog-pentagon-is-associator",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T23:35:04Z",
+  "dcterms:modified": "2026-11-21T13:32:29Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-ysb7/",
+    "dcterms:identifier": "qou-ysb7",
+    "dcterms:title": "Cite queue (P5.CITE)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mllr--cite-250902354v2pdf-at-propdilog-pentagon-is-assoc.md"
+  },
+  "dcterms:description": "The dilogarithm-pentagon-associator block states the dilogarithm-braiding relation abstractly and would be strengthened by the explicit four-dilogarithm factorization of the holonomy R-matrix at a root of unity.\n\n**From the source**\n- §4.3 (factorization of the R-matrix) and §4.4 — The normalized holonomy R-matrix of quantum sl2 at a root of unity factorizes as a product of four quantum dilogarithms and satisfies a holonomy Yang-Baxter equation.\n  Use here: A concrete realisation of the quantum-dilogarithm-to-braiding relation that prop:dilog-pentagon-is-associator asserts abstractly, in the root-of-unity regime the QBeta pentagon files work in.\n\nSource: `library/arxiv-2509.02354v2/2509.02354v2.pdf` — no `references.ts` entry yet\nRelevance: **supporting** — agent assessment, not yet adjudicated.\n\nRaised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-verifications.json`.\n\nSTALE LINE 2026-08-21 (bean qou-kqbk, PR #5384). The body above says 'no `references.ts` entry yet'. There is one:\n\n  library/arxiv-2509.02354v2/  ->  [mcphail-snyder-reshetikhin2025]\n  The holonomy braiding for U_xi(sl2) in terms of geometric quantum dilogarithms\n\nThe library registration backlog is drained to zero. NOT closing this bean — the entry existing is necessary for the task in the title and not sufficient. Use [mcphail-snyder-reshetikhin2025] as the citation key when you do it.\n\n## Progress (2026-11-18, PR #8380)\n- [x] Non-vacuous Lean 4.24.0 theorems proved (`0` `sorry`, `0` `axiom`, `0` directory-mode audit advisories)\n- [x] 80-dps `mpmath` probe and 2-commit witness stamped (`35b03645ad735c533bdb60a9a19a56165e5833fa`, `scriptHash: 197841ead85d03085a06e8bf1a078fa708f1da7e60c96d98a12ad24512b472a1`)\n- [ ] Awaiting Merge Manager merge of `litlfred/qou#8380`\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8380, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n## 2026-11-21 — cite-remarks bean drain (thread \"Interpret citation remarks\", issue litlfred/qou#8806)\n\nprop:dilog-pentagon-is-associator now cites mcphail-snyder-reshetikhin2025 §4.3 Thm 4.5 eq. (4.19), §4.4 Thm 4.7.\n\nDone on branch `claude/cite-remarks-2026-11-21` at 3b2491716; status stays in-progress until that branch merges.\nOwner-ruling check (docs/coordination/owner-rulings.md, main 2ae54ab40): no superseded premise found; this is a citation item and touches none of the photon, electron, trace, convention, chi or T(2,n_s) rulings.\n\nPR #8828 merged 2026-11-21 (rebased onto main as a8b394e108). Completed."
+}

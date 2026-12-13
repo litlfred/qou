@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-c3k0",
+  "dcterms:title": "Strengthen Lean: categorical-action-exists — basis-free categorical trace on finite-rank fibres",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-12-08T00:29:35Z",
+  "dcterms:modified": "2026-12-08T00:29:35Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-u3jb/",
+    "dcterms:identifier": "qou-u3jb",
+    "dcterms:title": "Drain quantum-observable-universes result-completeness, blocks a–m"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-c3k0--strengthen-lean-categorical-action-exists-basis-fr.md"
+  },
+  "dcterms:description": "QOU.CategoricalActionExists.categorical_action_exists proves ev ∘ swap ∘ (Phi ⊗ id) ∘ coev = LinearMap.trace for a finite free module using a chosen basis. Follow-up: state it for Module.Free + Module.Finite with Mathlib's canonical coevaluation (contractLeft / dualTensorHom) so no basis appears, and, if wanted, the version in a rigid symmetric monoidal category (Mathlib CategoryTheory.Monoidal.Rigid) on the transcribed fibre category."
+}

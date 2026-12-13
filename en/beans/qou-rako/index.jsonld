@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-rako",
+  "dcterms:title": "GAP: UGB Theorem 2 and Buchberger for a general free R-algebra (not only k<G>)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-04T07:07:21Z",
+  "dcterms:modified": "2026-12-04T08:26:20Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rako--gap-ugb-theorem-2-and-buchberger-for-a-general-fre.md"
+  },
+  "dcterms:description": "From the 2026-12-04 backfill. Proved: UGB.UnitalGroebner.MainTheorem.theorem2_free (free algebra, S-polynomial hypothesis) and Leitner2005.DistPresentation.compositionDiamond_of_unit_lc. Stated: UGB.UnitalGroebner.Defs (Defs 3.4-5.3 in the paper's generality, incl. IsGroebnerBasis = Def 5.1). Open: (1) Def 5.1 (representation) <=> normal forms are a basis, in k<G>; (2) Theorem 2 and Theorem 8 for an arbitrary free R-algebra with an admissible system; (3) Lemma 6 and Prop 7 in full (only their algebra is in UGB.UnitalGroebner.Errata).\n\n\n2026-12-04: part (1) done over a field (277a54226): GroebnerShirshov.isGroebnerBasis_iff_isCompl (Def 5.1 ⇔ span of normal words is a complement of (G)), sorry-free. Open: (1) over a general ring R; (2) Theorems 2 and 8 for an arbitrary free R-algebra; (3) Lemma 6 and Prop 7 in full."
+}

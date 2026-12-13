@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-z2xz",
+  "dcterms:title": "EM observable-level parity: derive alpha and alpha^2 bar decompositions (conjugate exponential e^-2lam), prove NOT-pure-parity under nondegeneracy, extend Lean+probe+taxonomy",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T07:41:12Z",
+  "dcterms:modified": "2026-08-30T07:52:02Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-z2xz--em-observable-level-parity-derive-alpha-and-alpha2.md"
+  },
+  "dcterms:description": ""
+}

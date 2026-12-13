@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-zol3",
+  "dcterms:title": "z(q₀) eval map (OPEN gap): Newton on gluing eqns / phase φ(q₀) sign-flip",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-11T14:42:20Z",
+  "dcterms:modified": "2026-10-10T08:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-avtq/",
+    "dcterms:identifier": "qou-avtq",
+    "dcterms:title": "MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zol3--zq-eval-map-open-gap-newton-on-gluing-eqns-phase.md"
+  },
+  "dcterms:description": "## 2026-10-10 — evidence re-check (verification sweep of `qou-avtq`)\n\n**Verdict: DUPLICATE.** Duplicate of qou-82w7 (z(q0) argument map). The φ(q0) phase route is shut by ArgUPhaseBranchSelection (phase frozen and stationary on the real ray).\n\nEvidence: Empty body, no commits. qou-82w7 \"c3 carrier S=c3+Vol(4_1) — z(q0) argument map is transcendental\" is the live z(q0) bean, with ledger qou-gbuz rows A1–A4. Its phase-sign-flip half is answered by ArgUPhaseBranchSelection (arg u = 0 at real anchors; phase stationary).\n\nStatus: `todo` → `scrapped`.\nChecked against qou `main` at `77695711d2`. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims."
+}

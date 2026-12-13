@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-hnhg",
+  "dcterms:title": "EPIC: Hecke-semisimplicity Mathlib infra — discharge WenzlCriterion (genericity⇒semisimple) end-to-end",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-24T16:21:37Z",
+  "dcterms:modified": "2026-10-04T15:11:17Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hnhg--epic-hecke-semisimplicity-mathlib-infra-discharge.md"
+  },
+  "dcterms:description": "PROGRESS 2026-07-24 (session): TRACK 3 COMPLETE + verified sorry-free.\n- B1 (qou-6566): QIntegerFactorial.lean — q-integers/factorial/genericity iff/positivity. DONE.\n- B3c (qou-ubz8): TraceNilpotent.lean — regTraceForm, trace kills nilpotents. DONE.\n- B3a/B3b/B3d (dwxh/vh5o/u181): TraceFormSemisimple.lean — the KEYSTONE proven:\n    isSemisimpleRing_of_regTraceForm_nondegenerate : nondegenerate regular trace form\n    ⟹ IsSemisimpleRing A (fin-dim K-algebra). Trace-cyclicity sidesteps two-sided ideal.\n  DONE. Abstract half of Wenzl's criterion is now a THEOREM, not a citation.\nREMAINING: Track 5 arithmetic feeders (B5a-d, tractable) + Track 2 the big lift —\ndefine H_n(q) (B2a-e; no Hecke algebra in Mathlib) then B2f instantiate track3 at the\nMarkov trace form ⟺ [n]_q!≠0. Track 2 is a genuine multi-session build; best as a\nfresh focused effort. WenzlCriterion discharge = B2f (blocked only on track 2 now).\n\n\n\n## Reasons for Scrapping\n\nDuplicate of `qou-59vq` (work-plan reorganisation 2026-10-04). Evidence: [M] SchurWeyl/HeckeSemisimpleReal.wenzlCriterion_of_one_lt + semisimple_of_one_lt_unconditional discharge WenzlCriterion sorry-free; [B] hnhg body only tracks Track 2/B2f = this. close-evidence after \nContent is untouched; only this work item is closed."
+}

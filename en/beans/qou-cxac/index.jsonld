@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-cxac",
+  "dcterms:title": "Define the rigid dualizing evaluation Geom(K) on knot complements for conj:geom-yekutieli-alignment",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-12-11T20:47:32Z",
+  "dcterms:modified": "2026-12-11T20:47:32Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cxac--define-the-rigid-dualizing-evaluation-geomk-on-kno.md"
+  },
+  "dcterms:description": "Owner card 2026-12-11 (\"Apply all\"). The placeholder class GeomYekutieliAlignmentContext (fields assumed the conclusion, namespace mismatch QOU.BraidKnot in QOU/BraidsAndKnots) was retired to fsh-guts; the block has no Lean ref and reads as a conjecture with a heuristic argument. Missing: the pairing <omega_A, S^3 \\ K>_Frob, the algebraic Vol_q and CS_q of a braid, and a derivation of Geom = Vol_q/hbar^2 + CS_q hbar^2. Done when these are defined and the identity is proved or refuted."
+}

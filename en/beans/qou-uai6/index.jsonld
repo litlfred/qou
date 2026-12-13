@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-uai6",
+  "dcterms:title": "Make rem:cl3-zeta5-geometric-realization precise enough to state as a conjecture",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-12-11T20:47:32Z",
+  "dcterms:modified": "2026-12-11T20:47:32Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-uai6--make-remcl3-zeta5-geometric-realization-precise-en.md"
+  },
+  "dcterms:description": "Owner card 2026-12-11 (\"Apply all\"). conj:cl3-zeta5-geometric-realization was recast as a remark (open question with three candidate answers) and its Lean carrier Cl3Zeta5GeometricRealization (free invariant type with free evaluation, satisfied by the reals) was retired to fsh-guts. Done when one candidate (hyperbolic 4-manifold volume, Bloch-group regulator, or Chern-Simons invariant) is stated precisely as a conjecture with its objects defined, or the question is closed."
+}

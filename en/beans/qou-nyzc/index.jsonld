@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-nyzc",
+  "dcterms:title": "Artin-Ihara L-function factorisation of the Bring graph zeta over S5 irreps",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2026-11-29T16:10:07Z",
+  "dcterms:modified": "2026-11-29T16:10:07Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-tpzf/",
+    "dcterms:identifier": "qou-tpzf",
+    "dcterms:title": "Graph theory on the Bring map: missed connections (2026-11-29)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nyzc--artin-ihara-l-function-factorisation-of-the-bring.md"
+  },
+  "dcterms:description": "From the graph-theory analysis of 2026-11-29 (project file graph-theory-bring-2026-11-29/report.md). Rank 6. Darts = S5 elements (regular map), Hashimoto operator lives in Q[S5]; zeta factors over the 7 irreps (Stark-Terras, Adv. Math. 121 (1996)). Closed-form counts of non-backtracking closed edge paths for knot/cycle tallies."
+}

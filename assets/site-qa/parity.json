@@ -2,7 +2,6 @@
  "$schema": "site-parity-report/v1",
  "outcome": "published-with-shortfall",
  "shortfall": [
-  "directories the current root serves and the candidate does not: lean/",
   "directories the current root serves and the candidate does not: accuracy/, bach2013-double-slit/, code/, content/, drafts/, folio-assistant-core/, fred2005-formal-groups/, lean/, papers/, payload/, python-api/, rust-api/, schema-docs/, slices/ (against the last clean publish)"
  ],
  "droppedByRuling": [
@@ -12,13 +11,13 @@
   }
  ],
  "current": {
-  "pages": 81760,
+  "pages": 69174,
   "counts": {
    "siteNav": 0,
-   "search": 74003,
-   "navbarRow": 74003,
-   "rail": 76691,
-   "translationMeta": 2505
+   "search": 61417,
+   "navbarRow": 61417,
+   "rail": 64105,
+   "translationMeta": 2504
   },
   "dirs": [
    "about",
@@ -38,7 +37,6 @@
    "fothleitner2003-quaternionic-flags",
    "fr",
    "id-lookup",
-   "lean",
    "leitner2005-formal-groups",
    "ns",
    "process",
@@ -64,12 +62,12 @@
   ]
  },
  "candidate": {
-  "pages": 81753,
+  "pages": 81754,
   "counts": {
    "siteNav": 0,
-   "search": 73996,
-   "navbarRow": 73996,
-   "rail": 76684,
+   "search": 73997,
+   "navbarRow": 73997,
+   "rail": 76685,
    "translationMeta": 2499
   },
   "dirs": [

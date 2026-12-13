@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "vq05",
+  "dcterms:title": "Vacuity fix: lean/ArchimedeanUniverse (4 defects)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-28T00:00:00Z",
+  "dcterms:modified": "2026-06-28T00:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../vqep/",
+    "dcterms:identifier": "vqep",
+    "dcterms:title": "EPIC fix 95 genuine Lean vacuity defects"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/vq05--vacuity-fix-lean-archimedeanuniverse-4-d.md"
+  },
+  "dcterms:description": "Fix the genuine vacuity defects in **lean/ArchimedeanUniverse**. Follow `docs/audits/vacuity-fix-playbook.md` (env, the 3 verified fix patterns, mandatory verify loop). Categories: self-assuming-projection.\n\nPattern guide: self-assuming-projection -> try **B** (genuine-formalize via Mathlib) else **C** (name `def : Prop`); trivial-true -> **A** (derive the real computable prop) else **C**; placeholder-stub -> real formalisation/ref else A/C.\n\nFiles (file:line - category - decl):\n- `lean/QOU/ArchimedeanUniverse/brings_euler_characteristic.lean:51` - self-assuming-projection - `brings_euler_characteristic`\n- `lean/QOU/ArchimedeanUniverse/brings_riemann_hurwitz.lean:53` - self-assuming-projection - `brings_riemann_hurwitz`\n- `lean/QOU/ArchimedeanUniverse/heisenberg_commutator.lean:63` - self-assuming-projection - `heisenberg_commutator`\n- `lean/QOU/ArchimedeanUniverse/mi_sw_cartan_reduction.lean:49` - self-assuming-projection - `mi_sw_cartan_reduction`\n\n**Done when:** every file `lake build <Module>` green AND vacuity audit 0 flags; commit + push to `claude/ree-epsilon-lean-explain-knl2p0`."
+}

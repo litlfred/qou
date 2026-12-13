@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-plxd",
+  "dcterms:title": "Result-completeness: Lean sibling for UGB prop:s-polynomial-decomposition",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-12-12T12:13:39Z",
+  "dcterms:modified": "2026-12-12T12:13:39Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-plxd--result-completeness-lean-sibling-for-ugb-props-pol.md"
+  },
+  "dcterms:description": "Block has no lean.ref resolving; s_polynomial_decomposition.lean exists under UnitalGroebner but is not linked."
+}

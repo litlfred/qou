@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-mzmk",
+  "dcterms:title": "Remark interpreting [lurie2009] at folio/quantum-observable-universe/lean/QOU/Glossary.lean",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T23:34:24Z",
+  "dcterms:modified": "2026-10-04T15:23:53Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-aqfj/",
+    "dcterms:identifier": "qou-aqfj",
+    "dcterms:title": "Remark-interpreting queue (P5.EXPO)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mzmk--remark-interpreting-lurie2009-at-contentquantum-ob.md"
+  },
+  "dcterms:description": "The Glossary DescentData entry is annotated with a cobordism-hypothesis reference while describing ordinary descent in a fibered category. Either point it at a descent reference or say which part of this document it is meant to gloss.\n\nSource: `lurie2009` (bib key; PDF not committed to this repo)\nRelevance: **supporting** — agent assessment, not yet adjudicated.\n\nRaised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-verifications.json`."
+}

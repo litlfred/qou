@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-84in",
+  "dcterms:title": "DONE: SubstrateRegime.lean — golden-ratio window 1<q<φ (φ=(1+√5)/2, φ²=φ+1, =S₅/Bring resonance) ⟹ QGeneric + [n]_q!≠0. Ties substrate q₀≈1.10998 into Hecke genericity. Sorry-free",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-25T03:06:03Z",
+  "dcterms:modified": "2026-08-03T15:15:21Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-84in--done-substrateregimelean-golden-ratio-window-1q%CF%86.md"
+  },
+  "dcterms:description": ""
+}

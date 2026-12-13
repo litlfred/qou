@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-rep6",
+  "dcterms:title": "GUARD: warn when a commit deletes adjudicated vacuity-ledger verdicts",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T09:38:38Z",
+  "dcterms:modified": "2026-08-30T10:13:21Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rep6--guard-warn-when-a-commit-deletes-adjudicated-vacui.md"
+  },
+  "dcterms:description": "## What happened\n\nOn 2026-08-30, `main` silently lost **83 adjudicated verdicts** from\n`docs/audits/lean-vacuity-review-ledger.json` (368 -> 285 entries) in a sibling\nbranch's rebase-conflict resolution. It sat on `main` roughly two hours and was\nfound only because I happened to re-count.\n\nNothing could have caught it:\n\n- the foreign-entries test guards `--review-ledger`'s delete loop, not a\n  conflict resolution that drops entries wholesale;\n- `--check-ledger` PASSES on a shrunken ledger — deleting a verdict does not\n  make the survivors stale.\n\n`scripts/resolve-vacuity-ledger-conflict.py` (merged) is the repair and only\nhelps someone who already knows to run it. This bean is the detection.\n\n## What landed\n\nPR #6162, branch `claude/ledger-shrink-guard-2026-08-30`:\n\n- `scripts/lib/ledger_shrink_check.py` — HEAD's ledger vs staged/worktree,\n  keyed `<file>::<decl>::<category>`\n- `scripts/lib/test_ledger_shrink_check.py` — 5 cases; case 2 replays the real\n  event from git objects `6282b3dc5` -> `aaccccac3`\n- `scripts/precommit-ledger-shrink-warn.sh` — `--check` mode + hook mode\n- `.claude/settings.json` — third `PreToolUse` Bash hook\n\n## TRAP recorded in the process\n\nThe first version passed both ledgers through the environment, hit `E2BIG`\n(\"Argument list too long\"), and **still exited 0 with an empty result** — i.e.\nreported clean on a real shrink. Fixed via temp files, and an empty result is\nnow `exit 2` / \"DID NOT RUN\" rather than OK. A guard that reports OK when it\ndid not run is worse than no guard.\n\n\n\nMerged 2026-08-30 as `790dc4a04` + `8801e697d` (PR #6162, rebase). The guard is\nlive on main as a third `PreToolUse` Bash hook; verified post-merge with\n`ledger_shrink_check selftest OK (5 cases)` and `--check` returning\n`OK 385 -> 385`."
+}

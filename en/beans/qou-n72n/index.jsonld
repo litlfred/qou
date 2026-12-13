@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-n72n",
+  "dcterms:title": "Epic: exact solutions — replace every numerical search behind a paper-cited value with an exact solution",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T05:08:17Z",
+  "dcterms:modified": "2026-12-11T05:08:17Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-n72n--exact-solutions-replace-every-numerical-search-behind-cited-v.md"
+  },
+  "dcterms:description": "Owner, 2026-12-11, verbatim: \"bean to find exact solutions\".\n\nReplace every numerical search (optimiser, random restarts, finite-difference derivative, float LP) behind a paper-cited value with an EXACT solution: a closed form, or an algebraic number given as a specific root of an explicit polynomial over ℚ(q), evaluated in mpmath (≥ 80 dps, no float64).\n\nContext: PR #13420 did this for `computations/molecular_angle_master_table.py` (closed-form stationarity equations, NH₃ cubic 3q⁴(1+c)³ = 8c², mpmath findroot at 100 dps) and moved `master_atlas_jacobian_80dps.py`'s VSEPR angles onto the same routine. Its follow-up list is the children of this epic.\n\nChildren: qou-0wma (molecular angles: global minimum + minimal polynomials), qou-7k0l (the other 4 cited angle producers using scipy.optimize.minimize), qou-ysqm (3 linprog producers), qou-zxm2 (triage of the 32 remaining cited numpy producers), qou-zl0p (atlas finite-difference Jacobians).\n\n## Done when\n\nEvery child is completed; no paper-cited witness is produced by a numerical search."
+}

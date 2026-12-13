@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-pf1r",
+  "dcterms:title": "Cite / compute-check actions from the eight owner-uploaded PDFs (check sibling #6962 first)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-10-04T15:10:23Z",
+  "dcterms:modified": "2026-10-04T15:10:23Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-1qhv/",
+    "dcterms:identifier": "qou-1qhv",
+    "dcterms:title": "Citation and library-intake backlog"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-pf1r--cite-compute-check-actions-from-the-eight-owner-up.md"
+  },
+  "dcterms:description": "Extracted 2026-10-04 from the prose of session log `qou-m6sp` (work had no bean)."
+}

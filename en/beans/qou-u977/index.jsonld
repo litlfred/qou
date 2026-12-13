@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-u977",
+  "dcterms:title": "Prove the photon IR zero-mode / Bring mechanism (conj:photon-ir-zero-mode-bring)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T14:42:54Z",
+  "dcterms:modified": "2026-12-11T14:42:54Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-u977--prove-photon-ir-zero-mode-bring.md"
+  },
+  "dcterms:description": "Restated from prop:photon-ir-zero-mode-bring under the result-completeness standing rule (1) (owner 2026-12-11): the statement had no proof that derives it (no Lean bundle checking the claimed zero-mode identification; the narrative argument is heuristic). Argument kept as rem:photon-ir-zero-mode-bring-argument. Dependents were renamed to the conj: label and the em-coupling blocks note they use it only conditionally.\n\n## Done when\n\nA proof of the statement (narrative plus Lean, no measured values) or a checked citation with a Lean-formalisation bean; otherwise a refutation and retirement with the owner's consent."
+}

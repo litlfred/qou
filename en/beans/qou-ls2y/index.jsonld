@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ls2y",
+  "dcterms:title": "A2: bar-odd projection of 5_2 GGM Stokes/index q-series at q0^-1",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-18T14:22:55Z",
+  "dcterms:modified": "2026-07-18T14:59:21Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ls2y--a2-bar-odd-projection-of-5-2-ggm-stokesindex-q-ser.md"
+  },
+  "dcterms:description": ""
+}

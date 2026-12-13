@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "p3sh",
+  "dcterms:title": "Patch cheat-sheet 9a rows to 2026-06-24 muon-anchor ruling (canonical_mass facade)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-02T11:55:59Z",
+  "dcterms:modified": "2026-07-02T12:00:46Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/p3sh--patch-cheat-sheet-9a-rows-to-2026-06-24-muon-ancho.md"
+  },
+  "dcterms:description": ""
+}

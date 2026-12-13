@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-j5jq",
+  "dcterms:title": "Session: subagent persistent memory for qou + folio-assistant",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-29T10:24:23Z",
+  "dcterms:modified": "2026-08-29T10:25:12Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-j5jq--session-subagent-persistent-memory-for-qou-folio-a.md"
+  },
+  "dcterms:description": "Landed as two PRs, both markdown-only:\n\n- litlfred/qou#5997 — `.claude/agents/` with `lean-verifier`, `corpus-grepper`,\n  `compute-precision-auditor`, `convention-auditor`, `merge-coordinator`.\n- litlfred/folio-assistant#149 — `platform-boundary-guard`,\n  `ci-health-watcher`, `content-pipeline-navigator`.\n\nEach agent carries `memory: project`, so it gets `.claude/agent-memory/<name>/`\nwhose MEMORY.md (first 200 lines / 25 KB) is injected into that subagent's\nsystem prompt at start.\n\n**The design call.** AGENTS.md is largely a record of its own stale figures\nbeing corrected, so a memory holding *answers* would become the next entry in\nthat list. Every entry is therefore labelled exactly one of STABLE (path,\ncommand, ruling) / TRAP (a failure mode with its evidence) / BASELINE (a number\nstored with its command and date, never quoted as current).\n\n**Verification** (no Lean, no content blocks, no computations/ touched; this\nrepo's workflows are dispatch-only so no run exists): all five qou agents\nregistered as available agent types as their commits landed; every MEMORY.md is\ninside the injection cap, largest 200 lines / 10.7 KB (convention-auditor);\nevery agent name has a matching memory directory.\n\nUpkeep is `qou-rpgi`."
+}

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-znwq",
+  "dcterms:title": "Reconcile 2026-08-01 reeb-tetraplectic scope doc with qou-8p1g (tetraplectic vacuous at m=1, SU(2) double-booked) + H1 downgrade (-Vol(4_1) is a defined residual, solved -> motivated)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-14T21:59:17Z",
+  "dcterms:modified": "2026-08-15T00:08:37Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-znwq--reconcile-2026-08-01-reeb-tetraplectic-scope-doc-w.md"
+  },
+  "dcterms:description": ""
+}

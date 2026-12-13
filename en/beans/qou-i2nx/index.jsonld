@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-i2nx",
+  "dcterms:title": "Formalise c(T_{3,5}) = 10 and braid index 3 in Lean (prop:box-braid-irreducibility, provedIn murasugi1996)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-12-11T20:16:45Z",
+  "dcterms:modified": "2026-12-11T20:16:45Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-i2nx--formalise-ct-35-10-and-braid-index-3-in-lean-propb.md"
+  },
+  "dcterms:description": "prop:box-braid-irreducibility is case (c): provedIn murasugi1996 Thm 7.5.2 (torus-knot crossing number) and the Morton–Franks–Williams inequality (franks1987 Cor 2.4, morton1986) for the braid index. Its lean.ref QOU.Archimedean.photon_neutrino_requires_T35 checks the recorded numbers (10, 10, 3) of a T35 record; it is a wrapper and proves no lower bound.\n\nOwner card 2026-12-11, verbatim option: \"Cite + Lean bean (Recommended)\" (docs/coordination/owner-rulings.md). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". Block: folio/quantum-observable-universe/nuclear-interactions/box-braid-irreducibility.\n\n## Done when\n\nLean proves the lower bounds (crossing number ≥ 10 from a span/degree argument, braid index ≥ 3 from MFW) for T_{3,5} on a knot-invariant model; lean.ref points at it."
+}

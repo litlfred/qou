@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-sfpq",
+  "dcterms:title": "Formalise Leitner GS Jacobi converse and infinite-basis PBW",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-12-12T02:44:18Z",
+  "dcterms:modified": "2026-12-12T02:44:18Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-sfpq--formalise-leitner-gs-jacobi-converse-and-infinite.md"
+  },
+  "dcterms:description": "PR 13708 narrowed jacobi-gs, pbw, pbw-corollary to finite basis (>=2) and the Jacobi=>GS direction. Open: converse (thesis proof gap, erratum E3.7) and infinite basis. Lean: LiePBW.lean prop_3_2_1_of_jacobi, cor_3_2_2_pbw."
+}

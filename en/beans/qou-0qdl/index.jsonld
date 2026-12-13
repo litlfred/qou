@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-0qdl",
+  "dcterms:title": "SM gap (rows 2, 3, 5-10, 33): 4D continuum limit of the gauge and fermion kinetic actions",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-13T12:23:48Z",
+  "dcterms:modified": "2026-12-13T12:23:48Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-4iop/",
+    "dcterms:identifier": "qou-4iop",
+    "dcterms:title": "EPIC: SM closure, every gap derived, instantiated or named"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0qdl--sm-gap-rows-2-3-5-10-33-4d-continuum-limit-of-the.md"
+  },
+  "dcterms:description": "## Gap\nFibre ranks are Derived; the continuum actions are Conditional or Open.\n\n## Lean class / file\nnone\n\n## What would discharge it\nState a continuum-limit conjecture class per row; then work it. Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named premise (N-table row) or an honest scope-(a) negative.\n\n## Owner thread\nunowned\n\n## Source\nPR 14055 §4. Epic qou-4iop, milestone qou-htfv."
+}

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-j3gu",
+  "dcterms:title": "B2a: CoxeterSystem/length review + T_w basis scaffolding over Mathlib GroupTheory.Coxeter. [track2]",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-24T16:34:39Z",
+  "dcterms:modified": "2026-10-04T15:16:33Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-j3gu--b2a-coxetersystemlength-review-t-w-basis-scaffoldi.md"
+  },
+  "dcterms:description": "## Reasons for Scrapping\n\nDuplicate of `qou-phir` (work-plan reorganisation 2026-10-04). Evidence: B2a CoxeterSystem T_w scaffolding = phir/B2 scope; Matsumoto qou-06h7 completed [index]\nContent is untouched; only this work item is closed."
+}

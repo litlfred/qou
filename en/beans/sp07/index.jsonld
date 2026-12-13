@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "sp07",
+  "dcterms:title": "C [capstone]: sn_rational_specht_split (SnWedderburnPartitionBridge.lean:232,427)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2026-07-05T16:30:00Z",
+  "dcterms:modified": "2026-09-26T11:03:23Z",
+  "dcterms:isPartOf": {
+    "@id": "../sp00/",
+    "dcterms:identifier": "sp00",
+    "dcterms:title": "EPIC: Specht/S_n Lean formalization program (workplan, phase-ordered)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/sp07--c-capstone-sn-rational-specht-split-snwedderburnpa.md"
+  },
+  "dcterms:description": "Rational OV-labelled Wedderburn: Q S_n = prod Matrix indexed by partitions. Needs A+B+C + Q-splitness. Capstone.\n\nParent: sp00.\n\n## MEASURED COMPLETE 2026-09-06 (audit under `qou-1knw` follow-up)\n\nRe-measured with `#print axioms` against freshly-rebuilt oleans. This bean was\n`todo`; the declaration it tracks is proved.\n\n`SnWedderburnPartitionBridge.sn_rational_specht_split` —\n`[propext, Classical.choice, Quot.sound]`.\n\n\\*\\*This one needed the closest reading, and nearly read the other way.\\*\\* It carries\n`[SnIsotypicSpechtSplit R]`, and its proof is `⟨(sn_isotypic_specht_split n).choose⟩`\nwhich just unpacks that class's single field. Taken alone that is `X ⊢ X` — the\n§3b-cond pattern, and the class docstring even says it exists because \"Mathlib\nlacks char-0 rationality (Maschke) for S_n\".\n\nIt is nonetheless \\*\\*established\\*\\*, because `SnIsotypicSpechtSplitInstance`\n\\*\\*inhabits the class\\*\\* — `instSnIsotypicSpechtSplit`, itself axiom-clean, built\nfrom `SpechtWedderburnGeneral.spechtEquiv` (enabled by `QOU.Mathlib.rskBurnsideHolds`),\n`algEquivMatrix` for the matrix form, and `SpechtCentralC2Scalar.spechtProduct_centralC2`\nfor the C₂ clause. Its header states the consequence directly: \"until now\n\\*\\*nothing inhabited it\\*\\* … the results carrying it are unconditional.\"\n\nSo: conditional in \\*form\\*, established in \\*fact\\*. Anyone re-auditing this should\ncheck the instance before concluding either way."
+}

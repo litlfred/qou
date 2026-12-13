@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ulrx",
+  "dcterms:title": "vndn-A3 (parent qou-vndn): Schur-trace bridge — Markov trace Gram nondegeneracy <-> semisimplicity at ranks 2,3 (trM exists on main)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-19T13:12:50Z",
+  "dcterms:modified": "2026-07-19T14:02:36Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ulrx--vndn-a3-parent-qou-vndn-schur-trace-bridge-markov.md"
+  },
+  "dcterms:description": ""
+}

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-kqbk",
+  "dcterms:title": "Register the 37 remaining library documents and split the bound Inventiones volume",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-21T14:46:45Z",
+  "dcterms:modified": "2026-08-21T16:06:17Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-kqbk--register-the-37-remaining-library-documents-and-sp.md"
+  },
+  "dcterms:description": "DONE 2026-08-21 — PR #5384 (qou) + folio-assistant #130.\n\nRegistration backlog: 0 unregistered library documents. 712 -> 739 entries,\n318 -> 351 naming a library copy.\n\nThe 'bound Inventiones volume' this bean's title says to split does NOT need\nsplitting: it is one 35-page offprint, T.A. Springer, 'Trigonometric Sums,\nGreen Functions of Finite Groups and Representations of Weyl Groups'\n(Invent. math. 36, 1976). The earlier demotion was inferred from the\nGoettingen banner on page 1 without reading on; corrected in\ndocs/audits/library-title-overrides.json.\n\nBigger find along the way: 201 of 318 registered documents had a\nstructure.json title disagreeing with their own reference entry, and 174 had\nsection front matter disagreeing with structure.json — so roughly half the\nlibrary's corpus-grep hits were labelled with mastheads and bylines. 204\ntitles corrected, 4,569 section files re-emitted.\n\nFiled rather than fixed: qou-ghy5 (68 dangling citation keys)."
+}

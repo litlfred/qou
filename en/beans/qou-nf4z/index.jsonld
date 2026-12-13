@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-nf4z",
+  "dcterms:title": "M0: cheat-sheet currency — magnitude gate re-localised to the assembly (supersedes alpha_k / per-rep theta_lambda framing)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T04:17:55Z",
+  "dcterms:modified": "2026-08-30T04:50:54Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nf4z--m0-cheat-sheet-currency-magnitude-gate-re-localise.md"
+  },
+  "dcterms:description": ""
+}
