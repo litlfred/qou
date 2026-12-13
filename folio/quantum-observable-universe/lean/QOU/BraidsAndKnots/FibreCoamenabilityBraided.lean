@@ -39,13 +39,13 @@
 
   Formalised inputs (owner, 2026-12-13: "formalize and elan prove"):
   * `so3Hom`: `dim Hom(𝟙, V₂^{⊗k})` from the spin fusion rule (Riordan numbers), with
-    `so3Hom k ≤ 3^k` proved, so `adjoint_coamenable_forces_two` needs no hypothesis on the counts;
+    `so3Hom k ≤ 3^k` and `9^k ≤ 4(k+1)⁴·so3Hom (2k)` proved (`so3_FPdim`), so
+    `adjoint_coamenable_iff_two` (co-amenable on `V₂` ⇔ `n = 2`) has no hypothesis on the counts;
   * `pieriCount`: sl₃ invariant counts from the Pieri rule; `colour_not_selfDual`,
     `colour_volume`, `adjoint_trivalent_two` (the adjoint has `dim Hom(𝟙, 8^{⊗3}) = 2`).
 
   Status: co-amenability is a premise (no instance), as in PR 14108. Still hypotheses, cited:
-  the lower bound `3^k ≤ P(k)·so3Hom k` (used only for the converse `n = 2 ⇒ co-amenable` on
-  `V₂`), the `(G₂)_q` counts (growth `7^k`), the fusion and Pieri rules themselves (taken as
+  the `(G₂)_q` counts (growth `7^k`), the fusion and Pieri rules themselves (taken as
   definitions), and `W ⊗ W̄ ≅ 𝟙 ⊕ 8` with additivity of `Hom(𝟙, –)`.
   -- Ref: [kyed2008-l2-betti-coamenable] https://arxiv.org/abs/0704.1582 Thm 4.3, 4.4.
   -- Ref: [neshveyev-tuset2014-cqg] Compact quantum groups and their representation categories,
@@ -292,6 +292,171 @@ theorem adjoint_coamenable_forces_two {n : ℕ} (hn : 2 ≤ n)
   have : n ^ 2 ≤ 4 := by omega
   have : n ≤ 2 := by nlinarith
   omega
+
+
+/-! ### The lower bound: `dim Hom(𝟙, V₂^{⊗2k}) ≥ 9^k / 4(k+1)⁴`
+
+Three steps, all over `ℕ`: the dimension identity `Σ_i (2i+1)·adjMult k i = 3^k`
+(`V₂^{⊗k}` has dimension `3^k`); pigeonhole to one summand `V_{2i}` of multiplicity at least
+`3^k/((k+1)(2k+1))`; and `Hom(𝟙, V₂^{⊗2k}) ⊇ Hom(V_{2i}, V₂^{⊗k})^{⊗2}`, i.e. walk
+concatenation with the symmetry of the fusion graph (`V_{2i}` is self-dual). -/
+
+/-- The fusion-graph neighbour sum of `V₂`: `(nb f) i = Σ_{j ~ i} f j`. -/
+def nb (f : ℕ → ℕ) : ℕ → ℕ
+  | 0 => f 1
+  | i + 1 => f i + f (i + 1) + f (i + 2)
+
+theorem adjMult_succ (k i : ℕ) : adjMult (k + 1) i = nb (adjMult k) i := by
+  cases i <;> rfl
+
+/-- `adjMult k i = 0` for `i > k`. -/
+theorem adjMult_eq_zero (k : ℕ) : ∀ i, k < i → adjMult k i = 0 := by
+  induction k with
+  | zero => intro i hi; simp [adjMult, Nat.pos_iff_ne_zero.mp hi]
+  | succ k ih =>
+    intro i hi
+    obtain ⟨j, rfl⟩ : ∃ j, i = j + 1 := ⟨i - 1, by omega⟩
+    show adjMult k j + adjMult k (j + 1) + adjMult k (j + 2) = 0
+    rw [ih j (by omega), ih (j + 1) (by omega), ih (j + 2) (by omega)]
+
+/-- Weighted neighbour sum with boundary terms (dimensions `2i+1` of `V_{2i}`). -/
+theorem weighted_nb (f : ℕ → ℕ) (m : ℕ) :
+    ∑ i ∈ Finset.range (m + 2), (2 * i + 1) * nb f i =
+      3 * ∑ i ∈ Finset.range (m + 1), (2 * i + 1) * f i +
+        ((2 * m + 1) + (2 * m + 3)) * f (m + 1) + (2 * m + 3) * f (m + 2) := by
+  induction m with
+  | zero => simp [Finset.sum_range_succ, nb]; ring
+  | succ m ih =>
+    rw [Finset.sum_range_succ, ih, Finset.sum_range_succ (n := m + 1)]
+    simp only [nb]
+    ring
+
+/-- **Dimension identity:** `Σ_{i ≤ k} (2i+1)·adjMult k i = 3^k`. -/
+theorem dim_identity (k : ℕ) :
+    ∑ i ∈ Finset.range (k + 1), (2 * i + 1) * adjMult k i = 3 ^ k := by
+  induction k with
+  | zero => simp [adjMult]
+  | succ k ih =>
+    have h := weighted_nb (adjMult k) k
+    rw [adjMult_eq_zero k (k + 1) (by omega), adjMult_eq_zero k (k + 2) (by omega)] at h
+    simp only [mul_zero, add_zero] at h
+    rw [show ∑ i ∈ Finset.range (k + 1 + 1), (2 * i + 1) * adjMult (k + 1) i =
+        ∑ i ∈ Finset.range (k + 2), (2 * i + 1) * nb (adjMult k) i from
+        Finset.sum_congr rfl fun i _ => by rw [adjMult_succ], h, ih, pow_succ]
+    ring
+
+/-- **Pigeonhole:** some `V_{2i}` with `i ≤ k` has `3^k ≤ (k+1)(2k+1)·adjMult k i`. -/
+theorem exists_large_mult (k : ℕ) :
+    ∃ i, i < k + 1 ∧ 3 ^ k ≤ (k + 1) * (2 * k + 1) * adjMult k i := by
+  have hsum : ∑ _i ∈ Finset.range (k + 1), 3 ^ k ≤
+      ∑ i ∈ Finset.range (k + 1), (k + 1) * ((2 * i + 1) * adjMult k i) := by
+    rw [← Finset.mul_sum, dim_identity, Finset.sum_const, Finset.card_range, smul_eq_mul]
+  obtain ⟨i, hi, h⟩ := Finset.exists_le_of_sum_le ⟨0, by simp⟩ hsum
+  rw [Finset.mem_range] at hi
+  refine ⟨i, hi, h.trans ?_⟩
+  have : 2 * i + 1 ≤ 2 * k + 1 := by omega
+  calc (k + 1) * ((2 * i + 1) * adjMult k i) = (k + 1) * (2 * i + 1) * adjMult k i := by ring
+    _ ≤ (k + 1) * (2 * k + 1) * adjMult k i :=
+      Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ this)
+
+/-- Walks on the `V₂` fusion graph: `walk a j i` paths from `V_{2j}` to `V_{2i}` in `a` steps. -/
+def walk : ℕ → ℕ → ℕ → ℕ
+  | 0, j, i => if i = j then 1 else 0
+  | a + 1, j, i => nb (walk a j) i
+
+theorem walk_zero_start (a i : ℕ) : walk a 0 i = adjMult a i := by
+  induction a generalizing i with
+  | zero => simp [walk, adjMult]
+  | succ a ih =>
+    show nb (walk a 0) i = adjMult (a + 1) i
+    rw [adjMult_succ]; cases i <;> simp [nb, ih]
+
+/-- The two neighbour sums commute (the fusion graph is undirected). -/
+theorem nb_comm (Q : ℕ → ℕ → ℕ) (j i : ℕ) :
+    nb (fun i' => nb (fun j' => Q j' i') j) i = nb (fun j' => nb (fun i' => Q j' i') i) j := by
+  cases j <;> cases i <;> simp only [nb] <;> ring
+
+/-- First-step recursion. -/
+theorem walk_succ_first (a j i : ℕ) : walk (a + 1) j i = nb (fun j' => walk a j' i) j := by
+  induction a generalizing i with
+  | zero =>
+    show nb (walk 0 j) i = nb (fun j' => walk 0 j' i) j
+    cases j <;> cases i <;> simp only [nb, walk] <;> split_ifs <;> simp_all <;> omega
+  | succ a ih =>
+    show nb (walk (a + 1) j) i = nb (fun j' => walk (a + 1) j' i) j
+    have : walk (a + 1) j = fun i' => nb (fun j' => walk a j' i') j := funext ih
+    rw [this, nb_comm]
+    rfl
+
+/-- **Symmetry:** `walk a j i = walk a i j` (each `V_{2i}` is self-dual). -/
+theorem walk_symm (a : ℕ) : ∀ j i, walk a j i = walk a i j := by
+  induction a with
+  | zero => intro j i; simp only [walk]; split_ifs <;> omega
+  | succ a ih =>
+    intro j i
+    rw [walk_succ_first]
+    show nb (fun j' => walk a j' i) j = nb (walk a i) j
+    congr 1; funext j'; exact ih j' i
+
+/-- **Concatenation:** `walk (a+b) j i ≥ walk a j l · walk b l i`. -/
+theorem walk_concat (a l : ℕ) : ∀ b j i, walk a j l * walk b l i ≤ walk (a + b) j i := by
+  intro b
+  induction b with
+  | zero =>
+    intro j i
+    simp only [walk, Nat.add_zero]
+    split_ifs with h
+    · subst h; simp
+    · simp
+  | succ b ih =>
+    intro j i
+    show walk a j l * nb (walk b l) i ≤ nb (walk (a + b) j) i
+    cases i with
+    | zero => exact ih j 1
+    | succ i =>
+      simp only [nb, Nat.mul_add]
+      have := ih j i; have := ih j (i + 1); have := ih j (i + 2)
+      omega
+
+/-- `adjMult k i ^ 2 ≤ dim Hom(𝟙, V₂^{⊗2k})`. -/
+theorem mult_sq_le (k i : ℕ) : adjMult k i ^ 2 ≤ so3Hom (2 * k) := by
+  have h := walk_concat k i k 0 0
+  rw [walk_symm k i 0, walk_zero_start, ← two_mul] at h
+  unfold so3Hom
+  rw [sq, ← walk_zero_start (2 * k) 0]
+  exact h
+
+/-- **Lower bound:** `9^k ≤ 4(k+1)⁴ · dim Hom(𝟙, V₂^{⊗2k})`. -/
+theorem nine_pow_le (k : ℕ) : 9 ^ k ≤ 4 * (k + 1) ^ 4 * so3Hom (2 * k) := by
+  obtain ⟨i, -, hi⟩ := exists_large_mult k
+  have h2 : (3 ^ k) ^ 2 ≤ ((k + 1) * (2 * k + 1)) ^ 2 * adjMult k i ^ 2 := by
+    rw [← mul_pow]; exact Nat.pow_le_pow_left hi 2
+  have h3 : ((k + 1) * (2 * k + 1)) ^ 2 ≤ 4 * (k + 1) ^ 4 := by
+    have : 2 * k + 1 ≤ 2 * (k + 1) := by omega
+    calc ((k + 1) * (2 * k + 1)) ^ 2 ≤ ((k + 1) * (2 * (k + 1))) ^ 2 :=
+          Nat.pow_le_pow_left (Nat.mul_le_mul_left _ this) 2
+      _ = 4 * (k + 1) ^ 4 := by ring
+  calc 9 ^ k = (3 ^ k) ^ 2 := by rw [← pow_mul, mul_comm, pow_mul]; norm_num
+    _ ≤ ((k + 1) * (2 * k + 1)) ^ 2 * adjMult k i ^ 2 := h2
+    _ ≤ 4 * (k + 1) ^ 4 * so3Hom (2 * k) :=
+      Nat.mul_le_mul h3 (mult_sq_le k i)
+
+/-- **FPdim `V₂ = 3`, proved:** the even counts lie between `9^k / 4(k+1)⁴` and `9^k`. -/
+theorem so3_FPdim : FPdimData 2 3 (fun k => so3Hom (2 * k)) where
+  upper k := by have := so3Hom_le (2 * k); rwa [one_mul] at this
+  lower := ⟨4, 4, fun k => by
+    rw [pow_mul]; norm_num; exact nine_pow_le k⟩
+
+/-- **Co-amenability on `SO(3)_q` ⇔ rank 2, with no hypothesis.** A rank-`n` TL fibre functor
+(`n ≥ 2`) has rank `n² − 1` on `V₂`; it is co-amenable there (against the formalised counts of
+`V₂^{⊗2k}`) iff `n = 2`. -/
+theorem adjoint_coamenable_iff_two {n : ℕ} (hn : 2 ≤ n) :
+    Coamenable 2 (n ^ 2 - 1) (fun k => so3Hom (2 * k)) ↔ n = 2 := by
+  have h3 : 3 ≤ n ^ 2 - 1 := by have : 4 ≤ n ^ 2 := by nlinarith
+                                omega
+  have hfit : InvariantsFit 2 (n ^ 2 - 1) (fun k => so3Hom (2 * k)) := fun k =>
+    (so3_FPdim.upper k).trans (Nat.pow_le_pow_left h3 _)
+  rw [coamenable_iff_eq_FPdim (by norm_num) so3_FPdim hfit, sq_sub_one_eq_three_iff]
 
 /-! ## Colour (B5) formalised: sl₃ invariant counts from the Pieri rule
 

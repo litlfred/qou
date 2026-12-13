@@ -65,8 +65,13 @@ Same file, lean-direct exit 0, sorry-free, standard axioms only.
 - **SO(3)_q counts.** `adjMult` / `so3Hom` define dim Hom(𝟙, V₂^{⊗k}) from the spin fusion
   rule; `so3Hom_values` checks the Riordan numbers 1, 0, 1, 1, 3, 6, 15, 36; `so3Hom_le` proves
   ≤ 3^k. Hence `adjoint_coamenable_forces_two`: co-amenability on V₂ forces n = 2 with **no**
-  hypothesis on the counts (only n ≥ 2). The converse direction still takes the lower bound
-  3^k ≤ P(k)·so3Hom k as a hypothesis.
+  hypothesis on the counts (only n ≥ 2).
+- **Lower bound, proved (22:20Z, "contune").** `dim_identity` (Σ_{i≤k} (2i+1)·mult = 3^k),
+  `exists_large_mult` (pigeonhole), `walk_symm` and `walk_concat` (self-dual summands, walk
+  concatenation) give `nine_pow_le`: 9^k ≤ 4(k+1)⁴·dim Hom(𝟙, V₂^{⊗2k}). With the upper bound this
+  is `so3_FPdim` (FPdim V₂ = 3), and `adjoint_coamenable_iff_two`: co-amenable on V₂ ⇔ n = 2,
+  both directions, no hypothesis on the counts. This is the Banica–Vergnioux Cauchy–Schwarz step
+  done on the fusion graph.
 - **Colour (B5).** `pieriCount` counts sl₃ invariants from the Pieri rule.
   `colour_not_selfDual` (Hom(𝟙, W⊗W) = 0, Hom(𝟙, W⊗W̄) = 1), `colour_volume`
   (Hom(𝟙, W^{⊗3}) = 1), `adjoint_trivalent_two` (from W⊗W̄ ≅ 𝟙 ⊕ 8: h₁ = 0, h₂ = 1, h₃ = 2).
