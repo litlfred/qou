@@ -206,3 +206,22 @@ Lean: `QOU/StandardModel/VertexGraphCompleteness.lean`, `lean -DautoImplicit=fal
 2. Decorated graph for n = 3 (one generation, 3 strands): carry the charge/doublet/colour labels of the slot map (`slot_forced`) on the edges, and compare vertex types with rows 1 to 27 of the catalogue.
 3. Compare with the Hilbert-series count at the same decoration (sibling thread).
 4. Class count of the unquotiented γγ words (Q1 counted words, not classes): does it stabilise?
+
+## 9. Is mass dimension a function of h-order? (preregistered, negative)
+
+Preregistration: `computations/probes/h_order_dimension/PREREGISTRATION.md`, committed before the run. Probe: `h_order_dimension.py`, results in `h_order_dimension_results.json`. The connected h-order of a word is computed as in PR 14068 (the connected part is a product of D-factors, so its h-order counts vertex words).
+
+| class (reading) | dim | strands | connected h-order |
+|---|---|---|---|
+| f f γ: V | 4 | 3 | 1 |
+| ψ̄Dψ: D = J2 − 1 | 4 | 3 | 1 |
+| abs(DH)²: D·D same site | 4 | 3 | 2 |
+| abs(DH)²: D·D two sites | 4 | 4 | 2 |
+| WWWW: two cubic V | 4 | 4 | 2 |
+| ψ⁴: V·V (PR 14068) | 6 | 4 | 2 |
+| H⁶: s0⁸ s1⁸ (PR 14068) | 6 | 3 | 2 |
+| X³: V·V·V (PR 14068) | 6 | 3 | 3 |
+
+Verdict. H1 (dim = 4 + (order − base)) fails; H2 (some order cut separates dim ≤ 4 from dim 6) fails, since the largest order at dimension 4 is 2 and the smallest at dimension 6 is 2. The same element V·V is read as dimension-6 ψ⁴ in PR 14068 and as dimension-4 WWWW here, so dimension is a property of the reading (decoration), not of the word. h-order counts vertex words, i.e. coupling order. Scope (a): this concerns these readings; a decoration that fixes one reading per word could change it.
+
+What does survive, proved in Lean (`VertexGraphCompleteness.lean`, section HCut, sorry-free, axioms ⊆ propext, Quot.sound): if a product of h-multiples is not divisible by h^(K+1), it has at most K factors (`length_le_of_hcut`), and with at most s strands per factor the total strand count is at most K·s (`strands_le_of_hcut`). So "truncate at fixed h-order" is a valid finiteness cut, and it is one the corpus already uses, but its list is ordered by coupling order and mixes mass dimensions. It is not the renormalisable (dim ≤ 4) list, so `PowerCountingCut` is not replaced by it.
