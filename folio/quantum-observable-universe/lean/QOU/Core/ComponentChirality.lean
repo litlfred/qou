@@ -20,6 +20,7 @@ root is `u' = −u − δ`, and `h = u − u' = 2u + δ`.
   `u` on one component and to the partner `u'` on the other, then `h` vanishes on one of the two
   components. Away from the ramified locus `h = 0`, the two components must carry matching
   choices: the relative sign is fixed by `B`.
+* `mixed_chirality_obstruction_delta_sq`: so `δ² = 4` on that component.
 
 No `sorry`; no division.
 -/
@@ -70,5 +71,24 @@ theorem mixed_chirality_obstruction {A₁ A₂ B : Type*} [CommRing A₁] [CommR
   · left
     have : g₁ (u - (-u - δ)) = 0 := by rw [map_sub, ← h₁, sub_self]
     rw [← this]; congr 1; ring
+
+/-- **The gluing obstruction lands on a branch point.** Under the hypotheses of
+`mixed_chirality_obstruction`, `δ² = 4` on one of the two components: since
+`(2u + δ)² = δ² − 4` for a root `u`, the vanishing of `h = 2u + δ` there forces it. -/
+theorem mixed_chirality_obstruction_delta_sq {A₁ A₂ B : Type*} [CommRing A₁] [CommRing A₂]
+    [CommRing B] [IsDomain B] (g₁ : B →+* A₁) (g₂ : B →+* A₂) {δ u v : B} (hu : IsRoot δ u)
+    (hv : IsRoot δ v) (h₁ : g₁ v = g₁ u) (h₂ : g₂ v = g₂ (-u - δ)) :
+    g₁ δ ^ 2 = 4 ∨ g₂ δ ^ 2 = 4 := by
+  have key : (2 * u + δ) ^ 2 = δ ^ 2 - 4 := by
+    unfold IsRoot at hu; linear_combination 4 * hu
+  rcases mixed_chirality_obstruction g₁ g₂ hu hv h₁ h₂ with h | h
+  · left
+    have := congrArg g₁ key
+    rw [map_pow, h, map_sub, map_pow, map_ofNat] at this
+    linear_combination -this
+  · right
+    have := congrArg g₂ key
+    rw [map_pow, h, map_sub, map_pow, map_ofNat] at this
+    linear_combination -this
 
 end QOU.Core.ComponentChirality

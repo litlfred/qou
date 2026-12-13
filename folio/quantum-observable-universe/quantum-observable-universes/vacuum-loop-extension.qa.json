@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "9b885445b2e1",
+          "ts": "d3d4673351c9",
+          "lean": "7f51778a0163",
+          "lean_statement": "4eb4252cdd2f"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-2026-12-13",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-13T23:23:48.371Z",
+        "reviewed_sha": "175428e04193e76d90a09d2b4b3951fbc9d3938e",
+        "severity": "minor",
+        "evidence": "Classes C and D. Item 6 claims S is isomorphic to R x R with the mirror swapping factors; Lean proves only splitIdem_sq, splitIdem_mul_one_sub, mirror_splitIdem, not the isomorphism. basis and q_mem_span_one_h_iff carry [Nontrivial R], which the .md does not state. Other items match (basis, q_mul_qInv, h_sq, mirror_hbar_eq, kauffman_loop, ...). Fix: formalise the splitting or narrow item 6; state R nontrivial (owner card)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-13T23:23:48.371Z"
+}
