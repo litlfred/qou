@@ -124,11 +124,11 @@ theorem actBy_end_eq_adActL (δL : L →ₗ[K] A ⊗[K] L)
 
 end EndAction
 
-/-! ### The same statements for comodules (`QOU.MathlibExt.Comodule`) -/
+/-! ### The same statements for comodules (`Coalgebra.Comodule`) -/
 
 section Classes
 
-open QOU.MathlibExt
+open Coalgebra
 
 /-- **A tangent vector at the counit acts as a derivation on a tensor product of
 comodules.** For `x` in the tangent Lie algebra `tangentLie K A`, the action on

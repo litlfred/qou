@@ -6,7 +6,7 @@ import QOU.MathlibExt.EndComodule
 
 `Comodule.act_end_eq_adActL` (in `PointDerivationLeibniz`) assumes that the
 coaction on `End(L)` makes evaluation a comodule map. For a Hopf algebra `A` and
-a comodule `L` that is free of finite rank, `QOU.MathlibExt.EndComodule` builds
+a comodule `L` that is free of finite rank, `HopfAlgebra.EndComodule` builds
 that coaction (`endComodule`) and proves the evaluation property
 (`EndComodule.eval_comm`), with evaluation written `L ⊗ End(L) → L`.
 
@@ -26,7 +26,7 @@ Every proof is complete and uses no axiom beyond Mathlib's.
 
 namespace QOU.VariationalBicomplex
 
-open TensorProduct QOU.MathlibExt
+open TensorProduct Coalgebra HopfAlgebra
 
 variable {K A L : Type*} [CommRing K] [Ring A] [Bialgebra K A] [LieRing L] [LieAlgebra K L]
 
