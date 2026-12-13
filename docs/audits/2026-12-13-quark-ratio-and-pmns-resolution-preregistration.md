@@ -105,3 +105,15 @@ Owner, 17:13Z, on the orientation left open by P5: *"the allowed choices of sign
 3. What is the reactor entry at q₀ for that lift? The comparison with PDG comes after the verdict.
 
 **Outcome rules.** If question 1 shows the lengths equal, the sign rule does not orient the generator and N57 stays. If question 2 fails, report the spread. A single value is reported as a candidate, Conditional on the premises listed in P5 plus the minimal-length reading.
+
+## P7 — θ₁₃ from a charged-lepton correction (added 2026-12-13 18:35Z, before any run)
+
+Owner, 17:20Z: *"keep exploring"*. P2–P6 show that neither the q-deformation nor the sign rules give θ₁₃ its size. The standard second source in the literature is a **charged-lepton correction** to a tri-bimaximal neutrino matrix. If the charged-lepton matrix has a small 1–2 angle θ₁₂ᵉ, then sin θ₁₃ ≈ θ₁₂ᵉ/√2 (King 2005, hep-ph/0506297; Antusch–King 2005, hep-ph/0508044; Masina 2005, hep-ph/0508031). With a Georgi–Jarlskog texture, θ₁₂ᵉ ≈ θ₁₂ᵈ/3 ≈ θ_C/3, and that literature already notes the result is θ₁₃ ≈ 3°. Since Daya Bay this is known to be too small. That expectation is recorded here before the run.
+
+**Arms. Every input comes from the model; no measured value enters.**
+- **(a) GJ arm.** θ₁₂ᵉ = s_C/3, using the model Cabibbo s_C = |V_us|_pred = 0.20357… (Cayley weight, row `v_ud_cayley`, Conditional), so sin²θ₁₃ = s_C²/18.
+- **(b) Lepton-mass arm** (Gatto–Sartori–Tonin form for leptons). θ₁₂ᵉ = √(m_e/m_μ), and the CAL-2 relation gives m_μ/m_e = Vol(4₁)/ℏ_q². So sin²θ₁₃ = ℏ_q²/(2 Vol(4₁)) at the proton q₀.
+
+**Outcome rule.** Report both values. The PDG comparison comes after the verdict. A match within 10 % would be reported as a Conditional candidate. Otherwise the correction route is recorded as a scope-(a) negative.
+
+**Banned, as before:** sin θ₁₃ = λ_C/√2 with the measured λ_C.
