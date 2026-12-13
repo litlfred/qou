@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-13T12:29:44Z
-updated_at: 2026-12-13T21:18:23Z
+updated_at: 2026-12-13T22:02:39Z
 parent: qou-4iop
 ---
 
@@ -82,3 +82,9 @@ Claims (Lean, generic CommRing, sorry-free, only input q*qi = 1):
 - T6: the iterated Jimbo coproducts Δ²E_i = E⊗1⊗1 + K⊗E⊗1 + K⊗K⊗E, Δ²F_i = F⊗K⁻¹⊗K⁻¹ + 1⊗F⊗K⁻¹ + 1⊗1⊗F, Δ²K_i = K⊗K⊗K on (K³)^{⊗3} commute with rc1N and rc2N (both strand crossings), for i = 0, 1.
 - T7: at q = qi = 1 these are the primitive (Lie) coproducts, so the colour Lie algebra (the octonion su3 ⊗ K, = sl3 by colourSpan_eq_slEnd) acts on the three-strand space commuting with the strand permutations; that action is faithful.
 Expected: T6, T7 hold. What this does NOT show: that the Lie algebra itself (rather than U_q) commutes with the crossing at generic q — known false (q_eq_one_of_e01_mem); whether this closes conj:sm-colour-stabilizer-action is an owner reading.
+
+
+## 2026-12-13 results (PR 14214)
+- T6 PROVED: Jimbo coproducts of E_i,F_i,K_i commute with both crossings on V^{⊗3}, all nonzero q (jimbo_three_strand_commutes); at q=1 su(3) via Furey acts injectively, bracket-preserving, commuting (colour_three_strand).
+- T7 PROVED (general): braided monoidal, n strands, skew-primitive (sig_comm_skewPow[_braided]).
+- Still OPEN: V^{⊗3} = three-strand Hecke state space (owner reading); commutant half (Jimbo Schur–Weyl). Bean stays open.
