@@ -10,7 +10,8 @@ import sys
 sys.path.insert(0, "tools/qou-substrate/python")
 from qou_substrate.constants import Q_50_DIGIT_STR
 
-mp.mp.dps = 50
+from qou_substrate.precision import set_compute_dps
+set_compute_dps(50)
 out = []
 p = out.append
 

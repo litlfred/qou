@@ -12,7 +12,8 @@ import sys
 sys.path.insert(0, "tools/qou-substrate/python")
 import mpmath as mp
 from qou_substrate.constants import Q_50_DIGIT_STR
-mp.mp.dps = 30
+from qou_substrate.precision import set_compute_dps
+set_compute_dps(30)
 M = lambda s: mp.mpf(s)
 q = M(Q_50_DIGIT_STR)
 MZ, aSMZ, mt, mb = M("91.1880"), M("0.1180"), M("172.57"), M("4.183")
@@ -64,7 +65,7 @@ print(f"M_4C = {mp.nstr(M4C, 6)} GeV; alpha_s(M_4C) = {mp.nstr(a, 5)}; m(2GeV)/m
 print(f"BR(K_L -> mu e) at M_4C: {mp.nstr(b1, 4)} (axial +) / {mp.nstr(b2, 4)} (axial -);  E871 limit {BRlim}")
 print(f"ratio to limit: {mp.nstr(b1/BRlim, 4)} / {mp.nstr(b2/BRlim, 4)}")
 for sgn_idx in (0, 1):
-    Mb = mp.findroot(lambda x: br(x)[0][sgn_idx] - BRlim, M4C)
+    Mb = mp.findroot(lambda x: br(x)[0][sgn_idx] - BRlim, M4C)  # measured-inverse: M at which BR equals the measured E871 limit (comparison only)
     print(f"lower bound on M (axial {'+' if sgn_idx == 0 else '-'}): {mp.nstr(Mb, 5)} GeV")
 for k in (6, 8):
     Mk = MZ * (q ** 2 - 1) ** -k
