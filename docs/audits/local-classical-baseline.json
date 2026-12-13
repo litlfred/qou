@@ -3,7 +3,7 @@
  "epic": "qou-4ljd",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "tactic": 1058,
+  "tactic": 1011,
   "open": 185,
   "constant": 81
  },
@@ -651,7 +651,7 @@
    "tactic": 1
   },
   "lean/HeckeTemperleyLieb/SpechtStandardBasisCore.lean": {
-   "tactic": 48
+   "tactic": 1
   },
   "lean/HeckeTemperleyLieb/SpechtTriangularCore.lean": {
    "tactic": 1
