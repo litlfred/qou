@@ -81,3 +81,22 @@ subtracts and ΔH adds back. They are not a defect of the count.
 Status: evaluated, not kernel-checked. The equations-of-motion quotient and the
 integration-by-parts factor are used as stated in Henning et al. (a cited external result);
 QOU has no Lean proof of either.
+
+## Preregistration: total-momentum regularity (2026-12-13, before any attempt)
+
+Claim to attack. For n particles, let A_n be the image of the spinor-helicity map
+P_{i,αα̇} ↦ λ_{i,α} λ̃_{i,α̇} (equivalently, the ring of momentum polynomials modulo
+P_1², …, P_n², by `segre_eq_zero_iff` and its n-particle extension). The four total
+momenta P_μ = Σ_i P_{i,μ} form a regular sequence on A_n for n ≥ 3, and fail to for
+n ∈ {1, 2}. The failures are the ΔH corrections of Henning–Lu–Melia–Murayama §4.
+
+Route. Order the ideal as total momenta first. Each step is the kernel of a map into a
+domain, so regularity reduces to the image being nonzero; the order is free because
+the codimension depends only on the final ideal.
+
+What would count as a negative. Any n ≥ 3 at which a total momentum component is a
+zero divisor modulo the earlier ones, or a failure at n = 1, 2 different from the
+ΔH terms. Either is reported as found; the exception set is not adjusted afterwards.
+
+Not claimed. Completeness of the SM operator basis stays a hypothesis class; nothing
+here is a Derived row.
