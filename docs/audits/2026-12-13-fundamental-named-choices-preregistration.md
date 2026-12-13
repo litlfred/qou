@@ -19,3 +19,13 @@ Thread "Close fundamental named choices", epic `qou-4iop`, beans `qou-pe7z` (N1)
 6. **N26.** No new attack planned beyond a status line; the pure-braid rule has no outside source (2026-12-05 dependency audit).
 
 No register row is edited in this thread; wording changes go to the thread "Close the N-table choices" through the coordinator, and any change to a row is put to the owner on a card.
+
+## Addendum 12:55Z, before any work on it: G9 `charge_Q` (identification versus choice)
+
+Assigned from the Derived-versus-Conditional audit (PR #14074 §6, group G9). The scorecard row claims `Q(p), Q(n) = +1, 0` from "`Q = writhe/2` with `c = 1/2`", labelled Derived; the basis witness `u1-hypercharge-assignment` itself records `match_Q: false`, `match_I3: true` (nucleon writhes `+1, −1`).
+
+Claims to test:
+
+7. **"`Q = writhe/2`" is not the electric charge.** With the witness's nucleon writhes it gives `±½`, which is `T₃`, not `(1, 0)`. Expected: confirmed by arithmetic; the row's text is wrong, not just its label.
+8. **What `(1, 0)` actually rests on.** Prediction: `2Q = w + Y` (Gell-Mann–Nishijima with `2T₃ := w`), with the baryon hypercharge `Y = 1` coming from the photon-stabiliser condition on a doublet vacuum (`Y_V = 1`) and the determinant condition `2Y_V + 3Y_W = 0`, i.e. from N12 (vacuum in `V`), N46 (rank two), N34 (rank three, volume form), with N37 fixing the sign. Success: a sorry-free Lean theorem over a commutative ring, no field, no measured value. Then the row is Conditional on N12, N34, N46, not Derived.
+9. **Identification versus choice (owner note 12:48Z).** Sort each input into (i) term definitions / identifications (not Lean-provable, not conditions), (ii) named choices, (iii) proved steps. Expected identifications: `2T₃ := w`, and "electric charge := the generator `T₃ + Y/2` of the photon stabiliser". Expected choices: N12, N34, N46. If any identification is in fact carrying content that could be false within the model, call it a choice instead.
