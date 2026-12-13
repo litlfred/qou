@@ -182,4 +182,9 @@ theorem kuhn_face_fat {d : ℕ} (s : ℕ → ℕ) (hs : StrictMono s) (k : ℕ) 
     omega
 
 
+/-- Contrast for the negative half: a square cell (the cell of a lattice periodic in the measuring
+coordinate) has the constant fatness quotient `1/4`, cleared: `4 (a a)² = (a² + a²)²`. -/
+theorem uniform_square_fat {R : Type*} [CommRing R] (a : R) :
+    4 * (a * a) ^ 2 = (a ^ 2 + a ^ 2) ^ 2 := by ring
+
 end QOU.Units.FatKuhnLattice

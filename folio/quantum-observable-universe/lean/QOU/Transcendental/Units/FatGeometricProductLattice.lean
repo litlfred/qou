@@ -12,8 +12,10 @@ with sides `a = q^n (q - 1)` and `b = q - 1`, triangulated by one diagonal (no a
 fatness² `(ab)² / (4 (a² + b²)²)`. Whatever `c > 0`, some `n` gives `(ab)² < c (a² + b²)²`
 (`geometric_product_not_fat`): the complex is not uniformly fat. By contrast a square cell, the
 cell of a lattice periodic in the measuring coordinate, has the constant quotient `1/4`
-(`uniform_square_fat`). Fatness is therefore a property of which coordinates the cells are periodic
+(`QOU.Units.FatKuhnLattice.uniform_square_fat`, algebraic). Fatness is therefore a property of which coordinates the cells are periodic
 in, not of being a lattice.
+
+Archimedean step: T2 geometric_product_not_fat (the tower `q^n`, `q > 1`, is unbounded).
 -/
 
 namespace QOU.Transcendental.Units.FatGeometricProductLattice
@@ -46,11 +48,6 @@ theorem geometric_product_not_fat {q c : F} (hq : 1 < q) (hc : 0 < c) :
     ring
   rw [lhs, rhs]
   exact mul_lt_mul_of_pos_right key he
-
-omit [LinearOrder F] [IsStrictOrderedRing F] [Archimedean F] in
-/-- Contrast: with uniform cells (squares, the lattice periodic in the measuring coordinate)
-the quotient is the constant `1/4`, cleared: `4 (aa)² = (a² + a²)²`. -/
-theorem uniform_square_fat (a : F) : 4 * (a * a) ^ 2 = (a ^ 2 + a ^ 2) ^ 2 := by ring
 
 end Archimedean
 
