@@ -156,6 +156,8 @@ structure HopfHaarData (C : Type u) [Category.{v} C] [MonoidalCategory C] [Braid
   /-- Right Haar invariance: `(∫_A ▷ A) ∘ Δ = η ∘ ∫_A` (modulo `λ_A`). -/
   haar_right_invariant :
     comul ≫ (haarIntegral ▷ obj) ≫ (λ_ obj).hom = haarIntegral ≫ unit
+  /-- Normalisation: the Haar integral of the unit is one, `∫_A ∘ η = 𝟙`. -/
+  haar_normalised : unit ≫ haarIntegral = 𝟙 (𝟙_ C)
 
 namespace HopfHaarData
 
@@ -212,6 +214,7 @@ def unitHopfHaarDataOfUnitBraidingId (C : Type u) [Category.{v} C] [MonoidalCate
   antipode_haarIntegral := Category.id_comp _
   haar_left_invariant := by coherence
   haar_right_invariant := by coherence
+  haar_normalised := Category.id_comp _
 
 /-- **Ring-Free Quantum Universe (`RingFreeQuantumUniverse`):**
 An ontological pair `(C, A)` consisting of a balanced braided monoidal category `C` (assuming **no**
@@ -231,6 +234,12 @@ structure RingFreeQuantumUniverse where
   aetherCoaction :
     @NatTrans C catInst C catInst (𝟭 C)
       (@MonoidalCategory.tensorLeft C catInst monInst hopfHaar.obj)
+  /-- Coassociativity of the frame coaction, `(Δ ⊗ X) ∘ δ_X = (A ⊗ δ_X) ∘ δ_X`. -/
+  coaction_coassoc : ∀ X : C, aetherCoaction.app X ≫ (hopfHaar.obj ◁ aetherCoaction.app X) =
+    aetherCoaction.app X ≫ (hopfHaar.comul ▷ X) ≫ (α_ hopfHaar.obj hopfHaar.obj X).hom
+  /-- Counit law of the frame coaction, `λ_X ∘ (ε ⊗ X) ∘ δ_X = 𝟙`. -/
+  coaction_counit : ∀ X : C,
+    aetherCoaction.app X ≫ (hopfHaar.counit ▷ X) ≫ (λ_ X).hom = 𝟙 X
 
 namespace RingFreeQuantumUniverse
 
@@ -324,7 +333,15 @@ noncomputable def moduleCatUnitRingFreeQU (R : Type w) [CommRing R] :
   { C := ModuleCat.{w} R
     hopfHaar := unitHopfHaarDataOfUnitBraidingId (ModuleCat.{w} R)
       (moduleCat_braiding_tensorUnit_self_eq_id R)
-    aetherCoaction := RingFreeQuantumUniverse.unitCoaction (𝟙_ (ModuleCat.{w} R)) (𝟙 _) }
+    aetherCoaction := RingFreeQuantumUniverse.unitCoaction (𝟙_ (ModuleCat.{w} R)) (𝟙 _)
+    coaction_coassoc := fun X => by
+      simp only [RingFreeQuantumUniverse.unitCoaction, unitHopfHaarDataOfUnitBraidingId,
+        MonoidalCategory.id_whiskerRight, Category.comp_id]
+      erw [← MonoidalCategory.leftUnitor_inv_naturality, MonoidalCategory.leftUnitor_tensor_inv]
+    coaction_counit := fun X => by
+      simp only [RingFreeQuantumUniverse.unitCoaction, unitHopfHaarDataOfUnitBraidingId,
+        MonoidalCategory.id_whiskerRight, Category.comp_id]
+      exact (λ_ X).inv_hom_id }
 
 /-! ## §2 Observable Quotient `C ↠ C_τ ↪ E`, Symmetric-Braided No-Go, & Clean `QUModel R` -/
 
@@ -572,8 +589,11 @@ abbrev toStageT0Base : QOU.PreTranscription.T0RingFree.RingFreeQuantumUniverse.{
       antipode_counit := M.base.hopfHaar.antipode_counit
       antipode_haarIntegral := M.base.hopfHaar.antipode_haarIntegral
       haar_left_invariant := M.base.hopfHaar.haar_left_invariant
-      haar_right_invariant := M.base.hopfHaar.haar_right_invariant }
+      haar_right_invariant := M.base.hopfHaar.haar_right_invariant
+      haar_normalised := M.base.hopfHaar.haar_normalised }
   aetherCoaction := M.base.aetherCoaction
+  coaction_coassoc := M.base.coaction_coassoc
+  coaction_counit := M.base.coaction_counit
 
 /-- Extracts the Stage `T2` pre-fibre `R`-linear braided target category `D_R` of `M : QUModel R`. -/
 abbrev toBraidedPreFibreCategory :
@@ -599,7 +619,8 @@ abbrev toBraidedPreFibreCategory :
       antipode_counit := M.transcribedHopfHaar.antipode_counit
       antipode_haarIntegral := M.transcribedHopfHaar.antipode_haarIntegral
       haar_left_invariant := M.transcribedHopfHaar.haar_left_invariant
-      haar_right_invariant := M.transcribedHopfHaar.haar_right_invariant }
+      haar_right_invariant := M.transcribedHopfHaar.haar_right_invariant
+      haar_normalised := M.transcribedHopfHaar.haar_normalised }
   unitEndEquiv := M.unitEndEquiv
   differentialForms := M.differentialForms
   differentialForms_isLimit := M.differentialForms_isLimit
@@ -661,9 +682,19 @@ def toQUModelFromLegacy {R : Type w} [CommRing R]
       letI := QU.catInst; letI := QU.monInst; letI := QU.braidedInst
       QU.frobHopf.comul ≫ (QU.frobHopf.frobeniusForm ▷ QU.frobHopf.obj) ≫ (λ_ QU.frobHopf.obj).hom =
         QU.frobHopf.frobeniusForm ≫ QU.frobHopf.unit)
+    (hHaarNorm :
+      letI := QU.catInst; letI := QU.monInst; letI := QU.braidedInst
+      QU.frobHopf.unit ≫ QU.frobHopf.frobeniusForm = 𝟙 (𝟙_ QU.C))
     (coact :
       letI := QU.catInst; letI := QU.monInst; letI := QU.braidedInst
-      (𝟭 QU.C) ⟶ MonoidalCategory.tensorLeft QU.frobHopf.obj) :
+      (𝟭 QU.C) ⟶ MonoidalCategory.tensorLeft QU.frobHopf.obj)
+    (hCoassoc :
+      letI := QU.catInst; letI := QU.monInst; letI := QU.braidedInst
+      ∀ X : QU.C, coact.app X ≫ (QU.frobHopf.obj ◁ coact.app X) =
+        coact.app X ≫ (QU.frobHopf.comul ▷ X) ≫ (α_ QU.frobHopf.obj QU.frobHopf.obj X).hom)
+    (hCounit :
+      letI := QU.catInst; letI := QU.monInst; letI := QU.braidedInst
+      ∀ X : QU.C, coact.app X ≫ (QU.frobHopf.counit ▷ X) ≫ (λ_ X).hom = 𝟙 X) :
     QUModel.{u, v, u, v, w} R :=
   letI := QU.catInst
   letI := QU.monInst
@@ -695,11 +726,14 @@ def toQUModelFromLegacy {R : Type w} [CommRing R]
       antipode_counit := QU.frobHopf.antipode_counit
       antipode_haarIntegral := QU.frobHopf.antipode_frobeniusForm
       haar_left_invariant := hHaarLeft
-      haar_right_invariant := hHaarRight }
+      haar_right_invariant := hHaarRight
+      haar_normalised := hHaarNorm }
   { base :=
       { C := QU.C
         hopfHaar := hh
-        aetherCoaction := coact }
+        aetherCoaction := coact
+        coaction_coassoc := hCoassoc
+        coaction_counit := hCounit }
     D := QU.C
     transcribe := 𝟭 QU.C
     fibre := QU.fibreFunctor

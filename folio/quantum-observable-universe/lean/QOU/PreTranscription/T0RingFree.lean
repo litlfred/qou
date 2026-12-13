@@ -80,6 +80,8 @@ structure HopfHaarData (C : Type u) [Category.{v} C] [MonoidalCategory C] [Braid
   /-- Right Haar invariance `Δ ≫ (∫_A ▷ A) ≫ λ_A = ∫_A ≫ η`. -/
   haar_right_invariant :
     comul ≫ (haarIntegral ▷ obj) ≫ (λ_ obj).hom = haarIntegral ≫ unit
+  /-- Normalisation: the Haar integral of the unit is one, `∫_A ∘ η = 𝟙`. -/
+  haar_normalised : unit ≫ haarIntegral = 𝟙 (𝟙_ C)
 
 namespace HopfHaarData
 
@@ -215,6 +217,7 @@ def unitHopfHaarDataOfUnitBraidingId (C : Type u) [Category.{v} C] [MonoidalCate
   antipode_haarIntegral := Category.id_comp _
   haar_left_invariant := by coherence
   haar_right_invariant := by coherence
+  haar_normalised := Category.id_comp _
 
 /-- Stage `T0` finite-rank self-dual Frobenius object datum `(A_J, μ_J, λ_J, coev_J)` with left and
 right snake identities, requiring zero ground-ring or module structure. -/
@@ -283,6 +286,12 @@ structure RingFreeQuantumUniverse where
   aetherCoaction :
     @NatTrans C catInst C catInst (𝟭 C)
       (@MonoidalCategory.tensorLeft C catInst monInst hopfHaar.obj)
+  /-- Coassociativity of the frame coaction, `(Δ ⊗ X) ∘ δ_X = (A ⊗ δ_X) ∘ δ_X`. -/
+  coaction_coassoc : ∀ X : C, aetherCoaction.app X ≫ (hopfHaar.obj ◁ aetherCoaction.app X) =
+    aetherCoaction.app X ≫ (hopfHaar.comul ▷ X) ≫ (α_ hopfHaar.obj hopfHaar.obj X).hom
+  /-- Counit law of the frame coaction, `λ_X ∘ (ε ⊗ X) ∘ δ_X = 𝟙`. -/
+  coaction_counit : ∀ X : C,
+    aetherCoaction.app X ≫ (hopfHaar.counit ▷ X) ≫ (λ_ X).hom = 𝟙 X
 
 namespace RingFreeQuantumUniverse
 

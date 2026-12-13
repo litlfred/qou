@@ -181,16 +181,24 @@ algebraic core is **Lean**).
   `avg_idem` and `avg_natural` (`QOU/VariationalBicomplex/HaarAveraging.lean`,
   any monoidal category, no braiding, no ring, no value of `q`; standard axioms
   only). For a left-invariant, normalised integral `∫` and a coassociative
-  coaction `δ`, the averaging `E = δ ≫ (∫ ▷ X) ≫ λ` is idempotent and commutes
+  coaction `δ`, the averaging `E = λ ∘ (∫ ⊗ X) ∘ δ` is idempotent and commutes
   with every comodule map. This is the Reynolds operator at the categorical
   level.
-* **Gap in the corpus definition (finding).** `HopfHaarData`
-  (`quantum-universes/quantum-universe.lean`) has a left- and right-invariant
-  integral but **no normalisation** `η ≫ ∫ = 𝟙`, and the frame coaction of
-  `RingFreeQuantumUniverse` is a natural transformation with **no
-  coassociativity or counit axiom**. Both are what `avg_idem` uses. The prose
-  (`haar-integral-hypotheses`) states normalisation; the Lean does not. Adding
-  them changes a core definition, so it goes to the owner.
+* **Core definition completed (owner card 2026-12-13, "Add both to the core").**
+  `HopfHaarData` had an invariant integral but no normalisation, and the frame
+  coaction had no coassociativity or counit axiom, although the prose
+  (`haar-integral-hypotheses`) states normalisation. Added in all three copies
+  (`quantum-universes/quantum-universe.lean`, `PreTranscription/T0RingFree.lean`,
+  `Core/FunctorialQOUModelsAndNaturality.lean`): `haar_normalised : ∫ ∘ η = 𝟙`,
+  `coaction_coassoc`, `coaction_counit`. The one inhabitant on `ModuleCat R`
+  satisfies all three (proved), and `toQUModelFromLegacy` now takes them as
+  hypotheses. The Woronowicz copy already had normalisation. All touched files
+  compile under lean-direct.
+* **Without normalisation (proved).** `avg_comp_avg`: for a left-invariant
+  integral with `c = ∫ ∘ η` free, `E ∘ E = c · E`. So relaxing normalisation
+  keeps a projection up to the scalar `c` when `c` is invertible; only `c = 0`
+  (no normalisable integral, the root-of-unity case) loses it, and there
+  `E ∘ E = 0`.
 * **Open**: identifying the averaging on `End(L)` with an `InnerAveraging`
   (image the inner derivations, `ad`-equivariance from comodule-naturality),
   and the braided `q ≠ 1` version of the derivation statements. At a root of unity there is no normalised
