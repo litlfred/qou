@@ -26,3 +26,5 @@ The thread that claimed this milestone ('Drain the N-table to zero') has finishe
 Released 2026-12-07 16:20Z by thread "Drain the N-table to zero": PRs #12869 and #12910 merged; register at 20 (N3, N40, N32, N11 off). Left open: N15 layer call (−0.54 % electroweak), N2 exchange restatement, N24 sign, N44 few-cell end, N26 minimality.
 
 - 2026-12-09T08:17Z (merge-steward): Landed Domain 1 N-Table Post-Landing Mega-Closure (counted named choices `19 -> 15` [`-4`], active IDs `23 -> 17` [`-6`]: `N2<=N1, N8, N15, N30->N34, N33->N13, N42->N12+N34, N48, N49->N47` retired; `12/12` strangler ratchets clean) and landed on `origin/main` via PR #13288 (`d1042911073955ddbc33ea21a8fc04e22c7d3377` -> `0ad6682ac1f3b172cf5533c1b91f0bebd33cf679`).
+
+- 2026-12-13T19:00Z (thread "Close the N-table choices"): regrouped by root on the owner's "y" (cmsg_011bkBLBMGfXd4kzKFRJBWKuNesaQUmEBvf5awDyzjwLL5). Six root epics added: qou-nr26, qou-nr46, qou-nr18 (N18 and N20), qou-nr43, qou-nr64, qou-nr67; qou-nk50 moved under qou-nr46. The older group epics qou-nt01 to nt07 stay as history and are not deleted; count is 19 (N1 a Reading, N51 a selected constant), seven roots.

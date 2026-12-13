@@ -10,7 +10,7 @@ tags:
     - nuclear
     - named-choice
     - unstaffed
-parent: qou-nt00
+parent: qou-nr46
 related: [qou-dn2m]
 created_at: 2026-12-11T14:45:00Z
 updated_at: 2026-12-11T14:45:00Z
