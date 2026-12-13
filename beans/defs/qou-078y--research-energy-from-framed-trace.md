@@ -153,3 +153,8 @@ Recorded 2026-11-17 from the stale-sibling-session sweep (table: /mnt/project-fi
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-13 update (framed-trace thread)
+- PR 13873: framed column on 2H..7Li, Conditional, raw default. PR 13893: production trace is tr(1)=1; framed bond letter = 1/[2] exactly, so framed binding on tree bond graphs is alpha(A-1)ln[2], word-blind (derived). 3-strand triangle framed trace is 1.4944x the tree value (cycles are word-sensitive).
+- PR 13972 (exploration, scope a): cyclic A=3 word, framed 3H 8.364 / 3He 8.153 MeV vs AME 8.482 / 7.718; confounded with bond count, word constructed not derived.
+- Open: derived rule for which bond graph a nucleus has; negative kink (theta^-2 expected, owned by the 13853 thread). Do not close.
