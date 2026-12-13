@@ -11,11 +11,9 @@ Two facts behind the Higgs table (rows 2 and 7 of the audit).
   polynomial family). The mirror alone therefore cannot single out one carrier's even part.
 * `exchange_even`, `exchange_odd`: if a coupling `g` is mirror-even (`μ g = g`) the
   particle-antiparticle exchange product `g · μ g` equals the particle-particle one `g · g`;
-  if it is mirror-odd (`μ g = -g`) the sign flips. Over an ordered field with `g ≠ 0`
-  (`exchange_even_pos`) the even exchange has the same sign for every pairing: a scalar
-  mediator acts the same way on matter and antimatter, a vector one does not.
+  if it is mirror-odd (`μ g = -g`) the sign flips.
 
-Ring-first where possible, no `sorry`.
+Ring-first over a generic commutative ring, no `sorry`.
 -/
 
 set_option autoImplicit false
@@ -58,14 +56,5 @@ theorem exchange_odd (μ : R → R) {g : R} (h : μ g = -g) : g * μ g = -(g * g
   rw [h, mul_neg]
 
 end Ring
-
-/-- Over an ordered field, a nonzero mirror-even coupling gives a positive product for
-    both pairings, and a mirror-odd one gives opposite signs. -/
-theorem exchange_even_pos {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
-    (μ : F → F) {g : F} (hg : g ≠ 0) :
-    (μ g = g → 0 < g * μ g ∧ 0 < g * g) ∧ (μ g = -g → g * μ g < 0 ∧ 0 < g * g) := by
-  have hpos : 0 < g * g := mul_self_pos.mpr hg
-  refine ⟨fun h => ⟨by rw [h]; exact hpos, hpos⟩, fun h => ⟨?_, hpos⟩⟩
-  rw [h, mul_neg]; linarith
 
 end QOU.StandardModel.HiggsExchangeSign

@@ -1,4 +1,4 @@
-Let $V$ be two-dimensional over a commutative ring, with $q\,q^{-1} = 1$, and identify $V \otimes V^{*}$ with the $2 \times 2$ matrices. The cup is the unit $1$, and the cap is the quantum trace
+Let $V$ be two-dimensional over a commutative ring, with $q\,q^{-1} = 1$, and identify $V \otimes V^{*}$ with the $2 \times 2$ matrices, each written by its four entries. The cup is the unit $1$, and the cap is the quantum trace
 $$
   \tau(x) = \operatorname{tr}(K x), \qquad K = \operatorname{diag}(q, q^{-1}),
 $$
