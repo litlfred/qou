@@ -177,3 +177,46 @@ from something other than the braid word. Examples are a baryon-density source
 on the Podleś sphere or a second gauge `gl(1)` in the brane data. Neither is
 present in the blocks searched (`coulomb-charge`, `baryon-number-superselection`,
 `photon`).
+
+## Continue: the brane's own U(1)s
+
+Owner, 22:16Z: "contue". The strand `gl(1)` has the right shape but is the
+writhe phase. The other corpus sources of a `U(1)` are on the brane. This checks
+which channel each one feeds. Preregistration:
+`computations/probes/n43_brane_u1_channels/PREREGISTRATION.md` (pushed first);
+probe and witness beside it.
+
+H1–H3 are bookkeeping on weights the corpus already proves in Lean
+(`PodlesSpinorModule.lean`: `torus_F`, `torus_spinor_plus/minus`,
+`spinor_total_weight_zero`). The probe only reads off their channel parts. H4 is
+new computation.
+
+| claim | result |
+|---|---|
+| H1: the right (Hopf/Reeb) torus generator on `S = F1 ⊕ F(−1)` is `Γ`; vector part 0 | holds |
+| H2: the total torus (orbital plus spin weight) acts trivially; vector and scalar parts both 0 | holds |
+| H3: every character in the lattice spanned by those two weights has vector part 0. Only an added global phase `c` gives a vector part, and that part is `c` | holds |
+| H4: the left `U_q(su2)` Casimir is a scalar on each `S_l` (trace channel, supertrace 0) and takes the same value on the dual `V_l*` (C-even), for `2l = 1, 2, 3` | holds |
+
+**Result.** Every `U(1)` on the brane feeds either the scalar channel `Γ` or
+nothing. The Hopf/monopole charge on the spinor bundles is `Γ` itself, which
+fits the corpus fact that the Reeb derivation is the chirality grading. The
+left Casimir does sit in the trace channel. But it is C-even, and it is a
+function of the angular momentum `l` (a kinetic, centrifugal quantity), not the
+time component of a field. It fails for the same reason C1 failed.
+
+Together with the previous step, this covers every `U(1)` the corpus provides on
+the spinor module:
+
+| source | channel | C-odd | status |
+|---|---|---|---|
+| Hopf / Reeb torus | scalar (`Γ`) | — | not vector |
+| total torus | none | — | trivial |
+| left Casimir | vector | no | excluded (C-even) |
+| strand `gl(1)` (baryon number) | vector | yes | only the writhe phase; F3 |
+
+So the corpus as it stands has no identity-coupled, C-odd field with a non-exact
+time component. The vector half of the N43 well needs a field the corpus does
+not yet contain, with its own coupling. Scope (a), and N43 stays counted. Making
+such a field, for example a gauge field for the strand `gl(1)` with a dynamical
+time component, would be a new modelling choice and needs the owner's decision.
