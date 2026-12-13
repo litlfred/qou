@@ -17,6 +17,12 @@
     "papers/quantum-observable-universe/blocks/prop-higgs-vacuum-residual-idempotent",
     "papers/quantum-observable-universe/blocks/conj-g-action-on-aether"
   ],
+  "cites": [
+    "references/sikivie-susskind-voloshin-zakharov1980",
+    "references/logan2014-tasi-higgs",
+    "references/plantey-solberg2024-custodial",
+    "references/etingof-gelaki-nikshych-ostrik2015-tensor-categories"
+  ],
   "tags": [
     "categorical-higgs",
     "bidoublet",
