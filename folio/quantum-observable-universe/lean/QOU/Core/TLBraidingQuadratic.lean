@@ -81,6 +81,21 @@ theorem root_of_quadratic {δ α : R} (β : Rˣ) (hq : α ^ 2 + δ * α * β + �
   have hb : (β : R) * ↑β⁻¹ = 1 := β.mul_inv
   linear_combination (↑β⁻¹ : R) ^ 2 * hq - (δ * α * ↑β⁻¹ + 1 + (β : R) * ↑β⁻¹) * hb
 
+/-- Converse of `root_of_quadratic`: if `u = α/β` is a root of the loop quadratic, then
+`α² + δαβ + β² = 0`. -/
+theorem quadratic_of_root {δ α : R} (β : Rˣ) (hu : (α * ↑β⁻¹) ^ 2 + δ * (α * ↑β⁻¹) + 1 = 0) :
+    α ^ 2 + δ * α * β + β ^ 2 = 0 := by
+  have hb : (β : R) * ↑β⁻¹ = 1 := β.mul_inv
+  linear_combination (β : R) ^ 2 * hu
+    + (-(α ^ 2) * (β : R) * ↑β⁻¹ - α ^ 2 - δ * α * β) * hb
+
+/-- Over a domain, `δ² = 4` means `δ = 2` or `δ = −2`: the two branch points. -/
+theorem branch_points [IsDomain R] {δ : R} (h : δ ^ 2 = 4) : δ = 2 ∨ δ = -2 := by
+  have : (δ - 2) * (δ + 2) = 0 := by linear_combination h
+  rcases mul_eq_zero.1 this with h1 | h1
+  · exact Or.inl (by linear_combination h1)
+  · exact Or.inr (by linear_combination h1)
+
 theorem inverse_of_quadratic {δ u : R} {e : E} (he : e * e = δ • e)
     (hq : u ^ 2 + δ * u + 1 = 0) :
     cross u 1 e * cross (-u - δ) 1 e = 1 ∧ cross (-u - δ) 1 e * cross u 1 e = 1 ∧

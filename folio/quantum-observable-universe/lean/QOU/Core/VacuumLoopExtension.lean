@@ -153,8 +153,8 @@ theorem mirror_hbar_eq : mirror d (hbar d) = -(q d * hbar d) := by
   linear_combination -(q_mul_qInv d)
 
 /-- **Splitting idempotent.** When `d² − 4 = r²` and `2r` has an inverse `u` in `R`, the element
-`e = u·(r + h)` is idempotent, and the mirror exchanges `e` and `1 − e`. So `S` splits as `R × R`
-exactly over a base where the discriminant is a square and `2r` is a unit. -/
+`e = u·(r + h)` is idempotent, and the mirror exchanges `e` and `1 − e`. These are the
+idempotents of a splitting `S ≅ R × R`; the isomorphism itself is not formalised here. -/
 noncomputable def splitIdem (r u : R) : Ext d :=
   AdjoinRoot.of (loopPoly d) u * (AdjoinRoot.of (loopPoly d) r + h d)
 

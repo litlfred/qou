@@ -10,4 +10,4 @@ For the idempotent, $e^2 = (r^2 + 2rh + h^2)/(4r^2)$, and $h^2 = \delta^2 - 4 = 
 
 Finally, with $A^2 = -q$, the element $-A q^{-1}$ is an inverse of $A$ because $A \cdot (-A q^{-1}) = q q^{-1} = 1$. Then $A^{-2} = A^2 q^{-2} = -q^{-1}$, so $-A^2 - A^{-2} = q + q^{-1} = -\delta$.
 
-Each step is a ring identity, checked in Lean by `linear_combination` from the defining relation; no step uses an ordering, a square root in $\mathbb{R}$, or a measured value.
+The identities are ring identities, checked in Lean (mostly by `linear_combination` from the defining relation; the basis comes from the power basis of a monic quadratic); no step uses an ordering, a square root in $\mathbb{R}$, or a measured value.
