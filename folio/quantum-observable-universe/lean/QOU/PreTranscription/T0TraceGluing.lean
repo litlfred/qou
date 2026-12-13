@@ -14,7 +14,8 @@ with empty independence; Diekert–Métivier 1997, §2), restricting a word to a
 (keeping those letters) is a presheaf, and restriction respects concatenation. It is not a
 sheaf: for a cover `a, b`, a section over `a ∪ b` is determined by its restrictions to `a` and
 `b` exactly when `a ⊆ b` or `b ⊆ a` (`wordUniqueGlue_iff`). With `x ∈ a \ b`, `y ∈ b \ a`,
-the words `xy` and `yx` restrict to the same pair. In a general trace monoid the two words stay
+the words `xy` and `yx` restrict to the same pair. A glue always exists (`glue_exists`, a
+shuffle), so only uniqueness fails. In a general trace monoid the two words stay
 distinct whenever `x, y` are dependent; by the Projection Lemma (Diekert–Métivier Prop. 2.1)
 uniqueness reduces to each clique of the dependence graph, which is cited here, not proved.
 
@@ -121,6 +122,91 @@ theorem wordPresheaf_not_binaryGluing (x y : E) (hxy : x ≠ y) :
   rcases (wordUniqueGlue_iff _ _).mp hu with h | h
   · exact hxy (h rfl)
   · exact hxy (h rfl).symm
+
+theorem keep_cons_mem {a : Set E} {x : E} (hx : x ∈ a) (l : List E) :
+    keep a (x :: l) = x :: keep a l := by
+  simp [keep, hx]
+
+theorem keep_cons_not_mem {a : Set E} {x : E} (hx : x ∉ a) (l : List E) :
+    keep a (x :: l) = keep a l := by
+  simp [keep, hx]
+
+/-- If every event of `l` lies in `b`, keeping `a` is keeping `a ⊓ b`. -/
+theorem keep_inf_of_subset {a b : Set E} {l : List E} (hl : ∀ x ∈ l, x ∈ b) :
+    keep (a ⊓ b) l = keep a l := by
+  unfold keep
+  apply List.filter_congr
+  intro x hx
+  have := hl x hx
+  by_cases hxa : x ∈ a <;> simp [hxa, this]
+
+/-- **Histories always have a glue.** If `l₁` (events in `a`) and `l₂` (events in `b`) agree on
+`a ⊓ b`, some history over `a ⊔ b` restricts to both. (A shuffle of the two words.) -/
+theorem glue_exists {a b : Set E} : ∀ (l₁ l₂ : List E), (∀ x ∈ l₁, x ∈ a) →
+    (∀ x ∈ l₂, x ∈ b) → keep (a ⊓ b) l₁ = keep (a ⊓ b) l₂ →
+    ∃ l : List E, (∀ x ∈ l, x ∈ a ⊔ b) ∧ keep a l = l₁ ∧ keep b l = l₂ := by
+  intro l₁
+  induction l₁ with
+  | nil =>
+    intro l₂ _ h₂ hc
+    refine ⟨l₂, fun x hx => Or.inr (h₂ x hx), ?_, keep_self h₂⟩
+    rw [← keep_inf_of_subset h₂, ← hc]
+    simp [keep]
+  | cons x t₁ ih =>
+    intro l₂
+    induction l₂ with
+    | nil =>
+      intro h₁ _ hc
+      refine ⟨x :: t₁, fun z hz => Or.inl (h₁ z hz), keep_self h₁, ?_⟩
+      have e : keep (b ⊓ a) (x :: t₁) = keep b (x :: t₁) := keep_inf_of_subset h₁
+      rw [← e, inf_comm, hc]
+      simp [keep]
+    | cons y t₂ ih₂ =>
+      intro h₁ h₂ hc
+      have hxa : x ∈ a := h₁ x (by simp)
+      have hyb : y ∈ b := h₂ y (by simp)
+      by_cases hxb : x ∈ b
+      · by_cases hya : y ∈ a
+        · have hxab : x ∈ a ⊓ b := ⟨hxa, hxb⟩
+          have hyab : y ∈ a ⊓ b := ⟨hya, hyb⟩
+          rw [keep_cons_mem hxab, keep_cons_mem hyab] at hc
+          obtain ⟨rfl, hc'⟩ := List.cons.inj hc
+          obtain ⟨l, hl, hla, hlb⟩ := ih t₂ (fun z hz => h₁ z (by simp [hz]))
+            (fun z hz => h₂ z (by simp [hz])) hc'
+          refine ⟨x :: l, ?_, ?_, ?_⟩
+          · intro z hz
+            rcases List.mem_cons.mp hz with rfl | hz
+            · exact Or.inl hxa
+            · exact hl z hz
+          · rw [keep_cons_mem hxa, hla]
+          · rw [keep_cons_mem hxb, hlb]
+        · have hyab : y ∉ a ⊓ b := fun h => hya h.1
+          rw [keep_cons_not_mem hyab] at hc
+          obtain ⟨l, hl, hla, hlb⟩ := ih₂ h₁ (fun z hz => h₂ z (by simp [hz])) hc
+          refine ⟨y :: l, ?_, ?_, ?_⟩
+          · intro z hz
+            rcases List.mem_cons.mp hz with rfl | hz
+            · exact Or.inr hyb
+            · exact hl z hz
+          · rw [keep_cons_not_mem hya, hla]
+          · rw [keep_cons_mem hyb, hlb]
+      · have hxab : x ∉ a ⊓ b := fun h => hxb h.2
+        rw [keep_cons_not_mem hxab] at hc
+        obtain ⟨l, hl, hla, hlb⟩ := ih (y :: t₂) (fun z hz => h₁ z (by simp [hz])) h₂ hc
+        refine ⟨x :: l, ?_, ?_, ?_⟩
+        · intro z hz
+          rcases List.mem_cons.mp hz with rfl | hz
+          · exact Or.inl hxa
+          · exact hl z hz
+        · rw [keep_cons_mem hxa, hla]
+        · rw [keep_cons_not_mem hxb, hlb]
+
+/-- Histories satisfy the existence half of binary gluing; only uniqueness fails. -/
+theorem wordPresheaf_glue_exists (a b : Set E) (xa : Words a) (xb : Words b)
+    (h : keep (a ⊓ b) xa.1 = keep (a ⊓ b) xb.1) :
+    ∃ y : Words (a ⊔ b), keep a y.1 = xa.1 ∧ keep b y.1 = xb.1 := by
+  obtain ⟨l, hl, hla, hlb⟩ := glue_exists xa.1 xb.1 xa.2 xb.2 h
+  exact ⟨⟨l, hl⟩, hla, hlb⟩
 
 /-! ### Scalars cannot see the order of events -/
 
