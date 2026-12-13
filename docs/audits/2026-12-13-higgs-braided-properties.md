@@ -239,3 +239,25 @@ H±/A splitting, or the t–b splitting) entering the W and Z traces differently
 - So a second doublet is *consistent* with the braided structure, and Furey–Hughes's bidoublet gives a reason for one: drop the reality condition.
 - But nothing in End(V) *forces* it. The second doublet stays a premise (an identification with an owner card), not a derivation.
 - Scope (a): this concerns this construction only; the octonionic triality route itself is not formalised here.
+
+## Particle identifications where lacking: the B (hypercharge) slot and Z/γ mixing (preregistered)
+
+Gap: in End(V) = V ⊗ V* the adjoint pieces carry W⁺, W³, W⁻ (charges +1, 0, −1), but no block identifies the hypercharge boson B. The categorical Weinberg block reads B on σ⁸, and it fails (cot θ = q⁻⁴). Classical fact: gl(2) = u(1) ⊕ su(2), and the electroweak group is U(2) = (SU(2) × U(1))/ℤ₂, with the u(1) the trace part. Literature: textbook U(2) electroweak; with one coupling for both factors the tree angle is sin²θ_W = 1/2.
+
+**Candidate identification.** B ↔ the unit (trace) direction 1; W³ ↔ the counit-traceless neutral n = diag(q⁻¹, −q). The photon is the charge-0 element that fixes the vacuum component. Its idempotent is diag(1,0) or diag(0,1), depending on which component carries the vev.
+
+**Preregistered:**
+- M1. Under the Frobenius pairing ⟨x,y⟩ = τ(xy): ⟨1,n⟩ = 0, and ⟨1,1⟩ = ⟨n,n⟩ = [2].
+- M2. [2]·diag(1,0) = q·1 + n and [2]·diag(0,1) = q⁻¹·1 − n.
+- M3. The tree mixing angle read off M1–M2 is tan θ = 1/q or q, giving sin²θ = 1/(1+q²) or q²/(1+q²), swapped by the mirror. Expected: about 0.45 or 0.55 at q₀, against 0.231. Expected to fail as a low-energy value; at q = 1 it is the classical equal-coupling 1/2.
+
+**Results** (`QOU/StandardModel/EWNeutralMixing.lean`, sorry-free):
+- M1 confirmed: `pair_unit_neutral` (the two directions are orthogonal), plus `pair_unit_unit` and `pair_neutral_neutral` (both have norm [2]).
+- M2 confirmed: `photon_upper`, `photon_lower`.
+- M3, as expected, fails as a low-energy angle: sin²θ = 1/(1+q₀²) = 0.4480 or q₀²/(1+q₀²) = 0.5520, against 0.231.
+
+**Reading.**
+- The identification B = unit, W³ = n, γ = vacuum-fixing idempotent is consistent and natural; it is the q-form of U(2).
+- With one pairing for both factors it gives the equal-coupling angle, deformed by q. The measured angle therefore needs a separate hypercharge normalisation, a second coupling.
+- That normalisation is a named choice, not derived. The mirror swaps the two vev orientations, so which component carries the vev is a mirror choice.
+- Scope (a), this construction only.

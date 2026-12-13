@@ -87,7 +87,7 @@ for name, X in words.items():
         Fv = sp.lambdify(q, F, "mpmath")(q0)
         cell = wired * Fv
         rel = (cell / TARGET - 1) * 100
-        hit = c[0] == 0 and abs(float(c[1]) - 1.233) < 0.05 and abs(rel) < 0.1
+        hit = c[0] == 0 and bool(abs(c[1] - sp.Rational(1233, 1000)) < sp.Rational(1, 20)) and abs(rel) < mp.mpf("0.1")
         if hit:
             hits.append(f"{name}/{r}")
         res[r] = {"c1": str(c[0]), "c2": str(c[1]), "c3": str(c[2]),
