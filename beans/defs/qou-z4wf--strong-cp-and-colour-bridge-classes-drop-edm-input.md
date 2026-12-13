@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-13T12:29:44Z
-updated_at: 2026-12-13T22:20:51Z
+updated_at: 2026-12-13T22:31:34Z
 parent: qou-4iop
 ---
 
@@ -97,3 +97,6 @@ Expected: T6, T7 hold. What this does NOT show: that the Lie algebra itself (rat
 
 ## 2026-12-13 22:2xZ preregistration (pending owner card on aether category)
 Card cmsg_011bkBLBMGfXd4kzKFRJBWKuU89pRqNsy7Yi5Bx1une5Es: options 3 full tower HOMFLY skein (rec), 1 sl2⊠gl3, 2 gl6, 4 sl2 only. If 3: claim T8 = Ocneanu weight at the a=q^N (N=3) Markov point vanishes on every shape with >=4 rows, generic ring, general n (analogue of ocneanuWeight_conventionD_eq_zero_of_three_rows), and is nonzero on (1,1,1) at n=3. Literature: Ocneanu/Wenzl Markov weights; Crampé–Poulain d'Andecy Thm 4.4. Library: arxiv-2001.11372v1, arxiv-hep-th-9310078v1 ingested (sections stage; INDEX.md regeneration left out because summarize-library rewrote unrelated files).
+
+
+2026-12-13 T8 RESULT (preregistered above): HELD. lean/HeckeTemperleyLieb/OcneanuWeightLevelR.lean, sorry-free, generic field, axioms propext/choice/Quot.sound. ocneanuWeight q (q^(2N+1)/[N+1]_{q^2}) mu = wenzlWeight (N+1) (q^2) mu for every N, mu (q≠0, bracket≠0); row-cap iff under genericity; at N=3 (z3 = q^5/(1+q^2+q^4)) shapes with ≥4 rows vanish (no genericity) and (1,1,1) is nonzero (q^2 not a root of unity). Block prop:sm-colour-homfly-level-three (blind review pass). Local commit on local/homfly-level-r; follow-up PR after #14214 merges (steward asked us to freeze 14214). The level-N = U_q(gl_N) quotient reading stays cited (Wenzl 1988, Orellana, Crampé–Poulain d'Andecy Thm 4.4). conj:sm-colour-stabilizer-action stays OPEN. Next: backups 1, 2, 4 of card cmsg_011bkBLBMGfXd4kzKFRJBWKuU89pRqNsy7Yi5Bx1une5Es.
