@@ -31,3 +31,6 @@ Was in-progress with no bean update since October 2026. Reset to todo by the own
 ## 2026-11-20 — W1 survey (session_01VQDpPcT9hCf4RF1bQwk66r, epic PR #8534)
 
 Claim released. The D redo and its producer landed (#7562, #7618, #7631 merged). Open: no replacement for the Pauli branch (y_(1³) = 0 under D), no D producer for the q-weighted method, and `tbl:qvalue-observation-table-data` still carries C-era rows. The last is a scoping edit and can be done from the witness `spectral-decomposition-qvalue-d.witness.json`. Not done here.
+
+## 2026-12-13 — table rescope check (thread "Run gap backups braid-word and CM theory")
+`observations/qvalue-observation-table-data.ts` on main already carries the convention-C relabel (title "q-weighted method (z = q^{1/2}/(q+1))") and a 2026-11-20 authorNote pointing to spectral-decomposition-qvalue-d.witness.json; the C rows in the .md are kept as labelled records. So item (3) of the 2026-11-20 survey is done; this bean did not record it. Still open and NOT closeable: no Pauli-branch replacement (y_(1^3)=0 under D) and no D producer for the q-weighted stage.
