@@ -94,6 +94,10 @@ for ab, (c, w, y) in MATTER.items():
 # P3: one scalar doublet on one weak strand, 6Y = 3
 BLOCKS["H"] = (rep(W="f", y6=3), 2, False, "H+", "H")
 BLOCKS["H+"] = (rep(W="fb", y6=-3), 2, False, "H", "H")
+import os
+if os.environ.get("NH") == "2":  # relaxed P3: second doublet with the same labels (corpus row 28)
+    BLOCKS["H2"] = (rep(W="f", y6=3), 2, False, "H2+", "H")
+    BLOCKS["H2+"] = (rep(W="fb", y6=-3), 2, False, "H2", "H")
 # P2: field strengths
 for g, (C, W) in {"G": ("adj", "1"), "Wb": ("1", "adj"), "B": ("1", "1")}.items():
     BLOCKS["FL_" + g] = (rep(LL="sym2", C=C, W=W), 4, False, "FR_" + g, "F")
