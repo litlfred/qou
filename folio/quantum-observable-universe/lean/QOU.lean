@@ -2278,6 +2278,7 @@ import QOU.Observations.AppendixSurreals
 import QOU.Observations.AxisConvolutionOperator
 import QOU.Observations.AxisKashaevReading
 import QOU.Observations.BarParityRankOne
+import QOU.Observations.BetheLogSpectralChart
 import QOU.Observations.BirthdayAxiomAuditAlgebraic
 import QOU.Observations.BirthdayFaithful
 import QOU.Observations.BlowupCalculus
