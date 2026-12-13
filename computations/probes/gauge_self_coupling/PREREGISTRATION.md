@@ -55,3 +55,18 @@ P7. The order of vanishing at q = 1 of T(V, W01, W12) is exactly 2 (the commutat
 
 A failed prediction is reported as failed, with the exact value. No parameter is tuned; no word is chosen
 after seeing a value. The assignments word -> boson are Readings (particle-word ansatz), never theorems.
+
+## Addendum A (2026-12-13, before running `sandwich_probe.py`)
+
+Input from the Yukawa/D thread (PR #14082): the chirality sandwich Pi_L(s) X Pi_R(s), Pi_L(s) = s + q^-1,
+Pi_R(s) = q - s, has a component along [s0, s1]. Pi_L and Pi_R are (q + q^-1) times the eigenprojectors
+of s onto its q and -q^-1 eigenspaces, so in the (2,1) block a sandwich is an off-diagonal piece.
+Candidate charged words: E = Pi_L(s0) s1^4 Pi_R(s0), F = Pi_R(s0) s1^4 Pi_L(s0). Predictions:
+
+P8. For every X, Pi_L(s0) X Pi_R(s0) is nilpotent in the block and an eigenvector of ad(s0) with eigenvalue
+    +(q + q^-1) (and Pi_R X Pi_L with -(q + q^-1)): sandwiches are the charged directions of item P4,
+    taken with respect to the s0 Cartan.
+P9. T(Z01, E, F) != 0 with Z01 = s0^6 (W W Z nonzero once W+- are sandwiches and Z is the single-pair word
+    on the sandwich pair).
+P10. T(V, E, F) != 0 (W W gamma with sandwich W's), and V is not proportional to the s0 Cartan, so photon
+    and Z do not share a Cartan direction under this choice (recorded as a mismatch if it holds).
