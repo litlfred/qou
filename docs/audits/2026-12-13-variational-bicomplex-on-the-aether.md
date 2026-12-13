@@ -177,8 +177,23 @@ algebraic core is **Lean**).
   equivalent to the conclusion. The counterexample above therefore has no such
   `π`. Averaging against a normalised Haar integral is the standard source of a
   Reynolds operator (**cited**).
-  **Open**: constructing `π` in Lean from the QOU Haar axiom, and the braided
-  `q ≠ 1` version. At a root of unity there is no normalised
+* **The Haar integral gives the averaging, categorically (proved).**
+  `avg_idem` and `avg_natural` (`QOU/VariationalBicomplex/HaarAveraging.lean`,
+  any monoidal category, no braiding, no ring, no value of `q`; standard axioms
+  only). For a left-invariant, normalised integral `∫` and a coassociative
+  coaction `δ`, the averaging `E = δ ≫ (∫ ▷ X) ≫ λ` is idempotent and commutes
+  with every comodule map. This is the Reynolds operator at the categorical
+  level.
+* **Gap in the corpus definition (finding).** `HopfHaarData`
+  (`quantum-universes/quantum-universe.lean`) has a left- and right-invariant
+  integral but **no normalisation** `η ≫ ∫ = 𝟙`, and the frame coaction of
+  `RingFreeQuantumUniverse` is a natural transformation with **no
+  coassociativity or counit axiom**. Both are what `avg_idem` uses. The prose
+  (`haar-integral-hypotheses`) states normalisation; the Lean does not. Adding
+  them changes a core definition, so it goes to the owner.
+* **Open**: identifying the averaging on `End(L)` with an `InnerAveraging`
+  (image the inner derivations, `ad`-equivariance from comodule-naturality),
+  and the braided `q ≠ 1` version of the derivation statements. At a root of unity there is no normalised
   Haar integral and this route does not apply.
 * **Measurability.** `c₁ = c₂ = 0` are classes of a bundle, not of the
   Chevalley–Eilenberg complex. I found no route from them to `H²` or `H⁴` of

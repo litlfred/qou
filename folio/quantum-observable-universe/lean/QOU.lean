@@ -3684,6 +3684,7 @@ import QOU.Nuclear.OneDensityOneLength
 import QOU.Nuclear.BulkEdgeShare
 import QOU.Nuclear.OneStateBAndQ
 import QOU.VariationalBicomplex.CentralCharge
+import QOU.VariationalBicomplex.HaarAveraging
 import QOU.VariationalBicomplex.HelmholtzDegreeTwo
 import QOU.VariationalBicomplex.HelmholtzFromComplement
 import QOU.VariationalBicomplex.HelmholtzSkewDerivations
