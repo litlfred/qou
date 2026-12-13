@@ -402,6 +402,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Nature: Guo et al. 2025 ───────────────────────────────────
   { id: "guo2025" },
+  { id: "giachetta-mangiarotti-sardanashvily2000" },
 
   // ── Science: Luo et al. 2023 ──────────────────────────────────
   { id: "luo2023" },

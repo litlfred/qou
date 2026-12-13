@@ -23,6 +23,7 @@ export default chapter({
       blocks: [
         "qou-definition-intro",
         "quantum-observable-universe",
+        "observability-duality-degree-one-remark",
         "braiding-induced-ordering",
         "braiding-induced-ordering-proof",
         "crossing-application-chains",

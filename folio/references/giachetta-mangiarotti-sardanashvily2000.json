@@ -1,0 +1,15 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "giachetta-mangiarotti-sardanashvily2000",
+  "type": "article",
+  "title": "Cohomology of the variational bicomplex on the infinite order jet space",
+  "author": [
+    { "family": "Giachetta", "given": "Giovanni" },
+    { "family": "Mangiarotti", "given": "Luigi" },
+    { "family": "Sardanashvily", "given": "Gennadi" }
+  ],
+  "issued": { "date-parts": [[2000]] },
+  "container-title": "arXiv preprint",
+  "number": "math/0006074",
+  "URL": "https://arxiv.org/abs/math/0006074"
+}
