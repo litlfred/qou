@@ -52,6 +52,13 @@ ord = (q−1)-valuation (= h-valuation) of x − cl(x), cl = classical image on 
 
 ## Dimension-6 classes (Readings from tree/loop topology; vertex count is built in)
 
+**Status after the owner ruling of 2026-12-13 ("Y3 sandwich + JM element"): all four rows are Conditional,
+never Derived.** They are conditional on the class `YukawaCovariantReading` in
+`QOU/StandardModel/YukawaCovariantVertexWords.lean` (sorry-free; axioms `propext`, `Quot.sound`), which
+carries the Reading (Yukawa = Π_L(s₀)·s₁⁸·Π_R(s₀), D = J₂ − 1) as fields. From it Lean derives that each
+connected part is divisible by h³ (`psi2H3_dvd`, `psi2XH_dvd`, `H4D2_dvd`, `psi2H2D_dvd`). That the order is
+exactly 3 (no zero divisor) is the probe's exact result, not yet in Lean.
+
 | class | Reading | factor orders | connected order | zero divisor? |
 |---|---|---|---|---|
 | ψ²H³ | Y · σ₁⁸ · σ₀⁸ (Y = Y1, Y2, Y3) | 1,1,1 | 3 | no |
@@ -94,12 +101,12 @@ These are Readings I chose, each a candidate N-table row, not a derivation:
 
 ## Open items
 
-* Which candidate is THE Yukawa word is not decided here (owner call; recommendation: Y3, because it is the
-  only one whose classical limit vanishes and it uses only corpus objects).
+* Decided 2026-12-13 by owner card: Y3 and the JM element (row in `docs/coordination/owner-rulings.md`).
+  Open: a derivation of the identification, so the four rows can move from Conditional to Derived.
 * Flavour (three families) and the Yukawa strengths are untouched; `YukawaTypeStrength.lean` already shows
   type-blind constructions give no quark/lepton split.
 * ρ = 1 (bean `qou-huev`) is not addressed: D1 gives a derivative word, not the custodial relation.
-* No Conditional class is written because nothing is wired. Wiring any row needs one first.
+* Conditional class written: `YukawaCovariantReading` (see the status note above the dim-6 table).
 * The non-vanishing of the leading symbols (no zero divisor) is computed, not yet in Lean.
 
 ## Cross-check from the vertex-graph thread (PR #14078, its audit §5c, §5d, §7)

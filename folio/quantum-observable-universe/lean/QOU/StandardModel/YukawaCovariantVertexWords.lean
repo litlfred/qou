@@ -1,5 +1,6 @@
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Tactic.NoncommRing
+import Mathlib.Tactic.Ring
 
 /-!
 # Candidate vertex words for the Yukawa vertex and the covariant derivative
@@ -73,5 +74,88 @@ theorem yukawaSandwich_eq_smul (q qi : S) (s₀ s₁ : A) (hq : qi * q = 1)
   have h8 : s₁ ^ 8 = 1 + (q - qi) • (s₁ * (s₁ ^ 6 + s₁ ^ 4 + s₁ ^ 2 + 1)) := by
     rw [← pow_eight_sub_one (q - qi) s₁ h₁]; abel
   rw [h8, mul_add, mul_one, add_mul, hz, zero_add, mul_smul_comm, smul_mul_assoc]
+
+/-! ## The owner's Reading as a Conditional class (owner card 2026-12-13, "Y3 sandwich + JM element")
+
+`YukawaCovariantReading` carries the identification as hypotheses: which element of the Hecke
+algebra the paper reads as the Yukawa vertex and which as the covariant derivative. That these
+ARE the physical vertices is an ansatz (N-table Readings); the class has no instance asserting
+physics. The theorems below derive, from the Reading plus the quadratic relation alone, that the
+connected part of each of the four SM dimension-six class words is divisible by `h³`. They give a
+lower bound on the order in `h`; that the bound is attained (nonzero leading symbol) is measured
+exactly in the probe and is not proved here. -/
+
+/-- The Reading: Yukawa vertex = `Π_L(s₀) s₁⁸ Π_R(s₀)`, covariant derivative = `J₂ − 1`. -/
+class YukawaCovariantReading (S A : Type*) [CommRing S] [Ring A] [Algebra S A] where
+  q : S
+  qi : S
+  s₀ : A
+  s₁ : A
+  hq : qi * q = 1
+  hecke₀ : s₀ * s₀ = 1 + (q - qi) • s₀
+  hecke₁ : s₁ * s₁ = 1 + (q - qi) • s₁
+  /-- The element read as the Yukawa vertex `f f H`. -/
+  yukawa : A
+  /-- The element read as the covariant derivative `D`. -/
+  covD : A
+  yukawa_eq : yukawa = (s₀ + qi • (1 : A)) * s₁ ^ 8 * (q • (1 : A) - s₀)
+  covD_eq : covD = s₁ * s₀ * s₀ * s₁ - 1
+
+namespace YukawaCovariantReading
+
+variable {S A : Type*} [CommRing S] [Ring A] [Algebra S A] [R : YukawaCovariantReading S A]
+
+/-- Departure of a Higgs leg `s⁸` from its classical value `1`. -/
+def higgsLeg (s : A) : A := s ^ 8 - 1
+
+/-- Departure of the chiral photon letter `V = s₀ s₁⁻¹ = s₀ (s₁ − h)` from `s₀ s₁`. -/
+def photonLeg : A := -((R.q - R.qi) • R.s₀)
+
+theorem yukawa_dvd : ∃ x : A, R.yukawa = (R.q - R.qi) • x :=
+  ⟨_, by rw [R.yukawa_eq]; exact yukawaSandwich_eq_smul R.q R.qi R.s₀ R.s₁ R.hq R.hecke₀ R.hecke₁⟩
+
+theorem covD_eq_smul : R.covD = (R.q - R.qi) • (R.s₁ + R.s₁ * R.s₀ * R.s₁) := by
+  rw [R.covD_eq, jucysMurphy_two (R.q - R.qi) R.s₀ R.s₁ R.hecke₀ R.hecke₁]; abel
+
+theorem higgsLeg_dvd (s : A) (hs : s * s = 1 + (R.q - R.qi) • s) :
+    ∃ x : A, higgsLeg s = (R.q - R.qi) • x :=
+  ⟨_, pow_eight_sub_one _ s hs⟩
+
+omit R in
+private theorem triple {a b c x y z : A} (k : S) (ha : a = k • x) (hb : b = k • y)
+    (hc : c = k • z) : a * b * c = (k ^ 3) • (x * y * z) := by
+  rw [ha, hb, hc]
+  simp only [smul_mul_assoc, mul_smul_comm, smul_smul, mul_assoc]
+  congr 1; ring
+
+/-- `ψ²H³`: Yukawa vertex with two further Higgs legs; connected part divisible by `h³`. -/
+theorem psi2H3_dvd : ∃ x : A,
+    R.yukawa * higgsLeg R.s₁ * higgsLeg R.s₀ = ((R.q - R.qi) ^ 3) • x := by
+  obtain ⟨a, ha⟩ := yukawa_dvd (R := R)
+  obtain ⟨b, hb⟩ := higgsLeg_dvd R.s₁ R.hecke₁
+  obtain ⟨c, hc⟩ := higgsLeg_dvd R.s₀ R.hecke₀
+  exact ⟨_, triple _ ha hb hc⟩
+
+/-- `ψ²XH`: Yukawa vertex with two photon legs; connected part divisible by `h³`. -/
+theorem psi2XH_dvd : ∃ x : A,
+    R.yukawa * (photonLeg (S := S) : A) * (photonLeg (S := S) : A) = ((R.q - R.qi) ^ 3) • x := by
+  obtain ⟨a, ha⟩ := yukawa_dvd (R := R)
+  have hv : (photonLeg (S := S) : A) = (R.q - R.qi) • (-R.s₀) := by simp [photonLeg]
+  exact ⟨_, triple _ ha hv hv⟩
+
+/-- `H⁴D²`: two covariant derivatives and a Higgs leg; connected part divisible by `h³`. -/
+theorem H4D2_dvd : ∃ x : A,
+    R.covD * R.covD * higgsLeg R.s₀ = ((R.q - R.qi) ^ 3) • x := by
+  obtain ⟨c, hc⟩ := higgsLeg_dvd R.s₀ R.hecke₀
+  exact ⟨_, triple _ covD_eq_smul covD_eq_smul hc⟩
+
+/-- `ψ²H²D`: covariant derivative, Higgs leg, photon leg; connected part divisible by `h³`. -/
+theorem psi2H2D_dvd : ∃ x : A,
+    R.covD * higgsLeg R.s₀ * (photonLeg (S := S) : A) = ((R.q - R.qi) ^ 3) • x := by
+  obtain ⟨c, hc⟩ := higgsLeg_dvd R.s₀ R.hecke₀
+  have hv : (photonLeg (S := S) : A) = (R.q - R.qi) • (-R.s₀) := by simp [photonLeg]
+  exact ⟨_, triple _ covD_eq_smul hc hv⟩
+
+end YukawaCovariantReading
 
 end QOU.StandardModel.YukawaCovariantVertexWords
