@@ -49,3 +49,19 @@ That the asymmetry is underivable, or that the per-path weighting is wrong. Whic
 2026-12-11 reading means at the braid level was never stated; this run shows the two readings differ by ×3.3
 in κ_W, which is worth knowing whichever is meant. Recommendation (judgement): close attack 3; keep `qou-o16c`
 open (the gap is still open), and point the asymmetry work at an A-dependent object, not an edge weight.
+
+## Follow-up: nucleus-level quantum averages (preregistration 2, commit `ab13dc0f97`)
+`computations/probes/qhaar_nucleus_asymmetry/` (PREREGISTRATION.md, jm_probe.py, out.txt, result.json; mpmath 50 digits).
+
+* **Structural (stated before running).** The q-Haar invariant state averages a central operator to its
+  eigenvalue on each irrep, so averaging over the isobaric multiplet adds nothing; the only freedom at nucleus
+  level is which central element stands for the isospin energy.
+* **C1, the Hecke Jucys–Murphy sum** Σ_boxes q^c[c]_q on the two-row isospin shape (A/2+T, A/2−T), the
+  corpus-algebra q-analogue of Dirac's pair sum (check: its q → 1 difference is T(T+1) to 4e-49).
+  Coupling factor f = 15.6, 785, 3.1e5, 3.0e9 at A = 28, 65, 120, 200. Spread of g_needed/f is 5.1e8 against
+  the 1.3 bar. **Negative, as predicted (P1 held)**: the factor grows like q^{A/2}.
+
+So the two families of quantum average bracket the demand from both sides: edge-level averages change by
+order (ln q₀)² and are A-independent; nucleus-level ones grow exponentially in A (this run; also the q-Casimir,
+spread 11.2, and dim_q, spread 1962). The demand moves by only a factor 2.6 between A = 28 and A = 200, which
+neither family can produce without a fractional power of q chosen to fit, which would be selection.
