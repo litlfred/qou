@@ -103,6 +103,19 @@ theorem gqw_shift_genus_to_quantum (q : Rˣ) (A xG xQ : R)
     24 * A * (xG - xQ) = 109 * ((q4 q) - 4) := by
   linear_combination hG - hQ
 
+/-- **The boundary `α₁ = α₂` picks at most one scale.** At one loop `α₁⁻¹ - α₂⁻¹` is affine in the
+scaled log `t` with slope `b₁ - b₂` (`= 109/15` in the minimal SM, never zero). So "the scale where
+hypercharge and `SU(2)_L` come from one trace form" is well defined: two such `t` coincide. This is what
+lets `sin²θ_W(M_U) = 3/8` be read as the definition of `M_U` (an identification) rather than as a
+further premise; where `M_U` lies is then the whole content, carried by the period. -/
+theorem boundary_crossing_unique {R : Type*} [CommRing R] [IsDomain R]
+    (d0 b12 t t' : R) (hb : b12 ≠ 0)
+    (ht : d0 + b12 * t = 0) (ht' : d0 + b12 * t' = 0) : t = t' := by
+  have : b12 * (t - t') = 0 := by linear_combination ht - ht'
+  rcases mul_eq_zero.mp this with h | h
+  · exact absurd h hb
+  · exact sub_eq_zero.mp h
+
 section Ordered
 variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
