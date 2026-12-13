@@ -74,5 +74,10 @@
    "rank_frobenius": 0
   }
  },
- "T3_matches_T2": true
+ "T3_matches_T2": true,
+ "T8": {
+  "A5_norm_kills_H1": true,
+  "H1_A5_inner_product_with_itself": "4",
+  "trivial_multiplicity_H1_restricted_A5": "0"
+ }
 }
