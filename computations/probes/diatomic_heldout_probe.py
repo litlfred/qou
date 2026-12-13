@@ -16,7 +16,7 @@ S = {"O2": ("oxygen", mu(M["O"], M["O"]), 2), "F2": ("fluorine", mu(M["F"], M["F
      "Cl2": ("chlorine", mu(M["Cl"], M["Cl"]), 1), "NO": ("nitric-oxide", mu(M["N"], M["O"]), mp.mpf("2.5"))}
 res = {}
 for m, (k, mur, n) in S.items():
-    c = json.load(open(f"library/nist-webbook-{k}/constants.json"))["X_state"]
+    c = json.load(open(f"computations/data/nist-webbook-{k}/constants.json"))["X_state"]
     kap = mur*amu*(mp.mpf(str(c["omega_e"]))/Eh)**2; rho = mp.mpf(str(c["r_e"]))/a0
     ratio = kap/k0
     res[m] = {"n": _F(n), "kappa": _F(kap), "ratio": _F(ratio), "pred": _F(n), "err_pct": _F((n-ratio)/ratio*100),

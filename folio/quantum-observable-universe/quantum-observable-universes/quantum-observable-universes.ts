@@ -711,6 +711,7 @@ export default chapter({
         "categorical-dirac-operator-remark",
         "braiding-dirac-transcription-remark",
         "dirac-operator-origin-remark",
+        "twist-casimir-origin-remark",
         "categorical-lagrangian-remark",
         "categorical-action-remark",
         "dirac-power-expansion-action-terms",

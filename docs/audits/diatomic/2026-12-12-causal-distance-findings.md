@@ -20,3 +20,7 @@ Preregistered predictions: P1 held (L1, L4 land H2 within 15% at -4.0%, +6.6%; L
 Reading: the quantum-pressure length |Q| = q hbar_q^2, and the near relative hbar_q^2, land the H2 bond length at -4% and +6.6% with no free parameter, in units of the CAL-1 length lambda_C (r_e/lambda_C = 0.0102 against hbar_q^2 = 0.0098 and |Q| = 0.0109). Both were noticed before writing the maps (contaminated, one coincidence to 4 to 7%), and the measured r_e/lambda_C varies 3.6x across the nine molecules while |Q| is one number. A shell-depth factor g2 (mean period) takes L1 to 4/9, but fails N2, CO, O2 (the second row with bond order above 1), Br2 and I2, so r_e is not a function of q and the period alone; bond order shrinks r_e and none of the maps carries it. The Coulomb curvature on the mapped length still fails by 70 to 90%, so a length scale does not repair kappa.
 
 Net: causal distance gives a plausible order of magnitude for H2 only (a numerical coincidence at the 4 to 7% level, not a derivation; the map from a causal distance to Angstroms needs alpha), and does not turn the molecular spectrum into a prediction. Open: the factor g(period, bond order); a nuclear-length route (lambda-bar_pi, the strand-pair range) is 3.7e4 times too small for molecules without alpha.
+
+
+## Units erratum (2026-12-12, PR 13879)
+The unit written "lambda_C" here, with r_e/lambda_C = rho alpha = 0.0102, is l_E = hbar c/E_h = lambda_C/alpha^2 (r_e/lambda_C = rho/alpha = 192). Numbers and rankings are unchanged; see `UNITS.md`.

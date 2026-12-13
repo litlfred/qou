@@ -1,4 +1,5 @@
 import QOU.Transcendental.MassTheory.GrothendieckPeriodDischarge
+import QOU.Transcendental.MassTheory.GrothendieckPeriodDischarge.GpcDischargesProtonPinQ0TranscendentalAndCds1
 import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence
 import QOU.MassTheory.SingleVolumeIrrationality
 import QOU.MassTheory.BorelZagierQouVolumes
