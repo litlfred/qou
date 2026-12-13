@@ -73,3 +73,48 @@ N34: replace "The volume form fixes the rank of `W` at three, since
 `C(k,3) = 1` exactly when `k = 3`" with: "The volume form is equivalent to Hecke
 rank three (`Λ⁴W = 0`, `Λ³W` of rank one); it gives `dim W ≥ 3`, and
 `dim W = 3` under polynomial growth of the fibre (N46)."
+
+## Follow-up 2026-12-13: "try to fix"
+
+The owner asked to reword N34 and to keep trying to derive the selection of
+Hecke rank three.
+
+### N34 reworded
+
+`introduction/intro-named-choices.md`, N34 row. The sentence "The volume form
+fixes the rank of $W$ at three, since $\binom k3 = 1$ exactly when $k = 3$" was
+a classical count. It now says that, over $\mathbf R[q]$, the volume form is
+equivalent to Hecke rank three, which gives $\operatorname{rank} W \ge 3$; that
+$\operatorname{rank} W = 3$ follows once the fibre of $W$ grows polynomially,
+as for $V$ under N46; and that nothing in the axioms selects Hecke rank three
+over higher ranks, so three is the datum. No number, Lean declaration or
+compute changes.
+
+### New Lean: equal ranks give the classical exterior algebra
+
+`Factored.choose_of_one_eq` in `ColourRankThreeHecke.lean`: if a factored
+exterior series has $a_1 = m$ (the dimension of the fibre equals the Hecke
+rank $m$), then $a_k = \binom mk$ for every $k$, so the series is $(1+t)^m$.
+The proof forces $c = 2$ in every quadratic factor. lean-direct exit 0, no
+warnings; axioms `propext`, `Classical.choice`, `Quot.sound`.
+
+Consequence: once the fibre dimension equals the Hecke rank, the classical
+counts used elsewhere in the corpus (the $\binom k3$ count of
+`ColourVolumeFormStrandCount.lean`, the state counts $2^{n-1}$ of
+`ColourRankZ16Chirality.lean`) apply at the Hecke level and not only at
+$q = 1$.
+
+### Selection leads, each tested against the corpus
+
+| Lead | What it gives | Selects three? |
+|---|---|---|
+| Chirality and the $\mathbb Z/16$ anomaly (`ColourRankZ16Chirality.lean`, already proved) | colour rank odd and $\ge 3$; rank four excluded (six strands is even) in the $\oplus$ reading | No. Seven is also admissible; three needs minimality (`isLeast_five`) |
+| Bring's $S_5$ surface, $4 = 3 + 1$ | the split is stated for $n = 5$ strands | No. It assumes $n = 5$, so it is downstream of the rank |
+| q-ILP period three at $q = 1$ ($\theta = 2\pi/3$) | a period three in the classical limit | No. Classical limit plus a minimality choice |
+| Polynomial growth (H4 of the preregistration) | $\dim W$ = Hecke rank | No. It ties the two ranks; it does not fix their value |
+
+Result: negative. With the new lemma, every lead reduces to a minimality
+choice ("least admissible odd rank") or to assuming $n = 5$. Hecke rank three
+stays the N34 datum. The one honest strengthening is that "least chiral,
+anomaly-free" is now a statement about Hecke rank, through
+`choose_of_one_eq`, rather than about the classical limit only.
