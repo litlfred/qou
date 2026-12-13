@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-tl-braiding-quadratic",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:tl-braiding-quadratic",
+  "kind": "proposition",
+  "title": "Braidings on Temperley–Lieb as roots of the loop quadratic",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-vacuum-loop-extension",
+    "papers/quantum-observable-universe/blocks/def-categorical-trace"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-tl-braiding-quadratic"
+  ],
+  "tags": [
+    "temperley-lieb",
+    "braiding",
+    "chirality",
+    "ground-ring"
+  ],
+  "leanRef": "qou:QOU.Core.TLBraidingQuadratic.stdRep_braid_iff",
+  "text": "tl-braiding-quadratic.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-vacuum-loop-extension",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:vacuum-loop-extension",
+  "kind": "proposition",
+  "title": "The vacuum extension of a loop value",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-loop-parameter-lift",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-vacuum-loop-extension"
+  ],
+  "tags": [
+    "aether-parameter",
+    "ground-ring",
+    "vacuum-ring",
+    "chirality"
+  ],
+  "leanRef": "qou:QOU.Core.VacuumLoopExtension.q_mem_span_one_h_iff",
+  "text": "vacuum-loop-extension.md",
+  "provenance": "authored"
+}
