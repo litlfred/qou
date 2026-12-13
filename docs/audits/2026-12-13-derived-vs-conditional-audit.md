@@ -135,7 +135,7 @@ turns the group Derived. Owner thread is where the work is routed.
 | G7 Weak scale | v_weak, and through it tau_n_*, ft_00, t_half_* | the Bring–Schwinger fixed point v = N_v m_p (the integer N_v) | Derive Higgs prefactor and weak-scale integer |
 | G8 Weak axial | g_a_zero, g_a_shared_g, mu_p_mu_n, v_ud_cayley, tau_n_* (5), ft_00_superallowed, t_half_3h_mirror, t_half_137cs_1u | the Cayley parametrisation of g_A and V_ud, the shared G, the outer/inner radiative dressing, FCC Gamow–Teller selection | Derive CKM and PMNS texture parameters (V_ud); rest unowned, this thread |
 | G9 Charge and EW boundary | charge_Q, ew_cartan_sin2tw_boundary | the charge reading Q = writhe/2 and named choices N34, N46, N37; α₁ = α₂ at the boundary | Close fundamental named choices; Derive weak-mixing running period |
-| G10 Baryon number | gamma_p_kms | baryon-number superselection | Fix strong-CP and colour-bridge classes |
+| G10 Baryon number | gamma_p_kms | the Borromean split (G1) and the baryon spectral bounds; superselection itself is proved from them (`baryonNumberModSuperselection_three_and_proton_stability`) | Fix strong-CP and colour-bridge classes |
 | G11 Collision and network | bbn_mass5_gap, bbn_mass8_gap, fusion_li6_sign, fusion_12rxn_signs, nn_scatt_sign_dichotomy, nn_1s0_rebound_sign, high_energy_folding_rebound, proton_polarizability_signs, network_cycle_rank_jump, deconfinement_thresholds | Tait-cap bond count nTait = min(C(A,2), 3⌊A/2⌋); a_t > 0; saddle ansatz; fold choices; Category-6 hypotheses; TL cycle-rank step | this thread |
 
 The field-level split (identification field versus choice field, class by class) is the next
@@ -166,3 +166,21 @@ identifications: each class only defines the quantity, so an instance exists tri
 These tags do not move any row out of Conditional: each row still carries a non-definitional
 field (a scale, a dressing, a texture choice). A pure identification that misses the data, as
 `|V_ud|` does, is a falsified identification, recorded as a negative and not as a fit to repair.
+
+**Citation tag, and the strong-CP split (owner card 2026-12-13 13:21Z, "Split the labels";
+recorded in owner-rulings.md on PR 14115).** A field is a **citation** when it rests on an
+external published result rather than on a choice made here. The strong-CP and baryon-number
+fields split as follows:
+
+| Field | Tag |
+|---|---|
+| colour = the octonion stabiliser su(3) | Identification |
+| allowed processes = SM processes | Identification |
+| Ellis–Gaillard loop estimate of the induced θ | Citation |
+| 't Hooft's ΔB ∈ 3ℤ | Citation |
+| the Borromean split (G1) | Conditional |
+| the baryon spectral bounds (G10, `gamma_p_kms`) | Conditional |
+
+`baryonNumberModSuperselection_three_and_proton_stability` already proves the
+superselection class from these inputs, so `gamma_p_kms` stays Conditional only through the
+last two rows.

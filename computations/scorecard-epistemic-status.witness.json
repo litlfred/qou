@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-13T12:46:13.383140+00:00",
-  "commitSha": "5138cc61c6e481635d94554e924121a2010b3bf2",
+  "computedAt": "2026-12-13T13:26:50.137762+00:00",
+  "commitSha": "ea4fdba04a2fb9c0747f1a4956a6bcccb1cf21ec",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 5,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "d444780d964d",
-  "scriptCommitSha": "450545b11b0107118d6c9ba46681fc320f9d376f",
+  "scriptHash": "17c44cce5dae",
+  "scriptCommitSha": "811c6d141c6bfc690cf484d0e7166fb520f33e06",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -1628,7 +1628,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "folio/quantum-observable-universe/lean/QOU/StandardModel/WeakDecayKMSPassivityAndCouplings.lean",
         "basis_excerpt": "proton_groundState_exact_stability",
-        "gloss": "exact Gamma_p = 0 on superselected B = 1 baryon ground state via Pusz-Woronowicz KMS passivity; conditional on B = 1 baryon-number superselection",
+        "gloss": "exact Gamma_p = 0 on superselected B = 1 baryon ground state via Pusz-Woronowicz KMS passivity; conditional on B = 1 baryon-number superselection, which baryonNumberModSuperselection_three_and_proton_stability (PostLandingSmClassDischarges.lean) proves from its inputs; still conditional: the Borromean split and the baryon spectral bounds; identifications: colour = the octonion stabiliser su(3), allowed processes = SM processes; citations: Ellis-Gaillard loop estimate, 't Hooft Delta B in 3Z [field tags per owner card 2026-12-13 13:21Z]",
         "conjectures": [
           {
             "label": "conj:baryon-number-superselection",

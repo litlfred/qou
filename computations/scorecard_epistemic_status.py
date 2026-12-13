@@ -413,7 +413,11 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                     "no fitted parameter, conditional on WeakAxialAndCabibboCayleyClass"),
     "gamma_p_kms": ("Conditional", WEAK_KMS_LEAN, "proton_groundState_exact_stability",
                     "exact Gamma_p = 0 on superselected B = 1 baryon ground state via Pusz-Woronowicz KMS passivity; "
-                    "conditional on B = 1 baryon-number superselection"),
+                    "conditional on B = 1 baryon-number superselection, which "
+                    "baryonNumberModSuperselection_three_and_proton_stability (PostLandingSmClassDischarges.lean) proves "
+                    "from its inputs; still conditional: the Borromean split and the baryon spectral bounds; "
+                    "identifications: colour = the octonion stabiliser su(3), allowed processes = SM processes; "
+                    "citations: Ellis-Gaillard loop estimate, 't Hooft Delta B in 3Z [field tags per owner card 2026-12-13 13:21Z]"),
     "tau_n_bare": ("Conditional", WEAK_KMS_LEAN, "NeutronLifetimeWeakBridgeClass",
                    "free-neutron lifetime tau_n^bare from Bring-Schwinger G_F, g_A^(0)(q_0), |V_ud(q_0)|, and bare "
                    "phase space f_0(W_0); conditional on ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, "
