@@ -8,3 +8,4 @@ Keep the notation of [the singlet and adjoint channels](#prop:higgs-singlet-adjo
    and the cofactor is unchanged when $x$ and $y$ are exchanged.
 3. **The gap closes exactly at $q^2 = 1$.** If $q\,q^{-1} = 1$, then $q - q^{-1} = 0$ if and only if $q^{2} = 1$.
 4. **Exchange sign.** Let $\mu$ be any map. If $\mu(g) = g$, then $g\,\mu(g) = g^{2}$; if $\mu(g) = -g$, then $g\,\mu(g) = -g^{2}$. With $\mu$ the mirror, a mirror-even coupling enters a particle–antiparticle pair with the same sign, and a mirror-odd coupling with opposite signs.
+5. **Two mirror parts of one scalar.** $(q + q^{-1}) + (q - q^{-1}) = 2q$, $(q + q^{-1}) - (q - q^{-1}) = 2q^{-1}$, and $(q + q^{-1})^{2} - (q - q^{-1})^{2} = 4$. The loop value $[2]$ and the gap $h$ are twice the mirror-even and mirror-odd parts of $q$; writing $q = e^{\lambda}$, they are $2\cosh\lambda$ and $2\sinh\lambda$.

@@ -136,3 +136,11 @@ versus ripple, which matches the Standard Model's radial mode. The three eaten G
 are the counit-traceless directions: two charged, which `ν` twists by `q^{±2}`, and one
 neutral, which `ν` fixes. No knot came out. 4₁ is not forced by this structure, and neither
 is `σ⁸`.
+
+## Vacuum scalars reconciled (2026-12-13 ~18:15Z, Lean `HiggsChiralConnection`)
+
+The P1/P2 disagreement is not a contradiction: `[2] + h = 2q`, `[2] − h = 2q⁻¹`,
+`[2]² − h² = 4`. The loop value and the gap are twice the mirror-even and mirror-odd parts of
+`q` (`2 cosh λ`, `2 sinh λ`, `q = e^λ`). Reading: even part = mass condensate (survives
+`q = 1`), odd part = chirality-flipping connection (vanishes at `q = 1`). Added as item 5 of
+`prop:higgs-chiral-difference`; the paper remark is updated.

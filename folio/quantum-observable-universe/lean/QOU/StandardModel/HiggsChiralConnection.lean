@@ -73,4 +73,20 @@ theorem clasp {A : Type*} [Ring A] (σ q qi : A) (hq : q * qi = 1)
     (q - σ) * (q - σ) = (q + qi) * (q - σ) :=
   QOU.StandardModel.HiggsCupCapChannel.cupcap_sq σ q qi hq hqc hqic hecke
 
+/-! ### The two vacuum scalars are the two mirror parts of `q` -/
+
+/-- `[2] + h = 2q`: the condensate scalar and the gap scalar are the mirror-even and
+    mirror-odd parts of the same `q`. -/
+theorem even_add_odd {R : Type*} [CommRing R] (q qi : R) : (q + qi) + (q - qi) = 2 * q := by
+  ring
+
+/-- `[2] - h = 2qi`. -/
+theorem even_sub_odd {R : Type*} [CommRing R] (q qi : R) : (q + qi) - (q - qi) = 2 * qi := by
+  ring
+
+/-- `[2]² - h² = 4`: the two scalars lie on one hyperbola (`2 cosh`, `2 sinh` of `ln q`). -/
+theorem even_sq_sub_odd_sq {R : Type*} [CommRing R] (q qi : R) (hq : q * qi = 1) :
+    (q + qi) ^ 2 - (q - qi) ^ 2 = 4 := by
+  linear_combination 4 * hq
+
 end QOU.StandardModel.HiggsChiralConnection

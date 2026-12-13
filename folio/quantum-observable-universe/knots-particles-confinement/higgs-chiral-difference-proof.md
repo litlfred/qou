@@ -4,4 +4,6 @@
 
 *Item 3.* If $q = q^{-1}$, then $q^{2} = q\,q^{-1} = 1$. Conversely, if $q^{2} = 1$, then $q = q\,(q\,q^{-1}) = q^{2} q^{-1} = q^{-1}$.
 
-*Item 4.* Substitute $\mu(g) = \pm g$ into $g\,\mu(g)$. $\square$
+*Item 4.* Substitute $\mu(g) = \pm g$ into $g\,\mu(g)$.
+
+*Item 5.* The first two identities are addition. For the third, the difference of squares is $(q + q^{-1})^{2} - (q - q^{-1})^{2} = 4\,q\,q^{-1} = 4$: the cross terms are the only ones that differ, and $q\,q^{-1} = 1$. $\square$

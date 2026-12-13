@@ -69,12 +69,17 @@ theorem chiral_difference {A : Type*} [Ring A] {R : Type*} [CommRing R]
         = ∑ i ∈ Finset.range n, x ^ i * y ^ (n - 1 - i)) ∧
     (r - ri = 0 ↔ r ^ 2 = 1) ∧
     (∀ (μ : R → R) (g : R), μ g = g → g * μ g = g * g) ∧
-    (∀ (μ : R → R) (g : R), μ g = -g → g * μ g = -(g * g)) :=
+    (∀ (μ : R → R) (g : R), μ g = -g → g * μ g = -(g * g)) ∧
+    ((r + ri) + (r - ri) = 2 * r) ∧ ((r + ri) - (r - ri) = 2 * ri) ∧
+    ((r + ri) ^ 2 - (r - ri) ^ 2 = 4) :=
   ⟨HiggsChiralConnection.skein_difference σ σi q qi hinv,
    HiggsChiralConnection.chiral_difference_factor,
    HiggsChiralConnection.chiral_cofactor_mirror,
    HiggsChiralConnection.gap_vanishes_iff r ri hr,
    fun μ _ h => HiggsExchangeSign.exchange_even μ h,
-   fun μ _ h => HiggsExchangeSign.exchange_odd μ h⟩
+   fun μ _ h => HiggsExchangeSign.exchange_odd μ h,
+   HiggsChiralConnection.even_add_odd r ri,
+   HiggsChiralConnection.even_sub_odd r ri,
+   HiggsChiralConnection.even_sq_sub_odd_sq r ri hr⟩
 
 end QOU.StandardModel.HiggsBraidedBundles
