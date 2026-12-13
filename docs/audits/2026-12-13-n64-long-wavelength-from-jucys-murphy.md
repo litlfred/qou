@@ -88,7 +88,7 @@ The T7 exact error term is therefore proved in full; nothing in it is probe-only
 
 ## 8. Addendum: is P-bar forced? (T9–T11, preregistered in `PREREGISTRATION-3.md`)
 
-Lean: `folio/quantum-observable-universe/lean/QOU/Units/HeckeKineticPositivity.lean`, sorry-free (lean-direct exit 0; axioms `propext, Classical.choice, Quot.sound`). Archimedean by necessity, since positivity is an order statement.
+Lean: `folio/quantum-observable-universe/lean/QOU/Transcendental/Units/HeckeKineticPositivity.lean`, sorry-free (lean-direct exit 0; axioms `propext, Classical.choice, Quot.sound`). Archimedean by necessity, since positivity is an order statement.
 
 | Test | Prediction | Result |
 |---|---|---|
