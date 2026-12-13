@@ -224,6 +224,53 @@ the corpus already records (`qou-kj4v`); and the cap would need a Lean count of 
 
 **K₃,₃ (the other cubic 6-vertex graph).** Bare cells read exactly 9.0 on the new evaluator (160 s; it is not planar, about 3e8 operations in 60-digit mpmath). The route-averaged cell run needs 40 such traces with heavier cells, so it was not run here. The prism is the P1 graph with the α + d shape (two triangles joined), so it is the one reported.
 
+## Other bond types and the q-ILP choice (added after the preregistered runs)
+
+Probe: [`bond_types_qilp.py`](../../computations/probes/strong_deficit_cluster_cycles/bond_types_qilp.py),
+output `bond_types_qilp.out.{txt,json}` (35 s). Unit E0 ln[2]_q = 2.9532388 MeV.
+
+**Which bonds the geometry allows.** In the two-row quotient every two-strand bond operator is
+alpha + beta e. So the bond types (cup-cap E = e, crossings S = q - e and I = q^-1 - e, S^2, the
+symmetric projector F = [2] - e) are one family, fixed up to scale by beta/alpha. The scale is not
+fixed by the quotient, so a readout from a non-projector type depends on a normalisation choice.
+That is why only E and the crossings are read here as candidates; S^2 and F are shown for contrast.
+
+| bond, all six K4 edges | bare L | ppnn cells | pnpn cells | one bond |
+|---|---|---|---|---|
+| E (cup-cap, ruled) | 6.0 | 8.627 | 8.576 | 1.0 |
+| S (positive crossing) | 4.208 | 3.196 | 3.195 | 0.701 |
+| I (negative crossing) | 7.792 | 5.472 | 5.469 | 1.299 |
+| S^2 | -1.035 | -1.037 | -1.037 | -0.173 |
+| F = [2] - e | -3.560 | -3.641 | -3.641 | -0.593 |
+
+Only E gains from the cells. The crossings lose about a third of their bare value, and S^2 and F
+anti-bind.
+
+**q-ILP choice.** The corpus rule ([q-ILP audit](2026-12-04-q-ilp-partition-function.md)) weights a
+state by q^(-cost), cost = crossings. Under ruling A the minimum-cost state is the ground state,
+which is E (cost 0), the bond already ruled. Nothing changes.
+
+The Z-average over {E 0, S 1, I 1} (probe B, labelled comparison only) is the bond
+0.6466 - 0.2862 e. One such bond reads 0.980. On K4 it reads 5.880 bare and 5.829 with uniformly
+averaged cells (17.22 MeV for 4He, against 25.37 MeV for E). On the prism it reads 8.820 bare and
+8.793 with cells (25.97 MeV for 6Li, against 30.11 MeV for E). So the averaged bond loses the whole
+cell gain; it is further from AME than E, not closer.
+
+**Port rule P1 relaxed (E bonds).**
+
+- A strand carrying two bonds to different neighbours reads 2.0 bare, the same as two bonds on
+  separate strands. Bare binding stays additive.
+- Two bonds on the same strand pair read 0 (e^2 = [2] e, so the second bond adds nothing and the
+  first is cancelled by the normalisation). A double bond is not a stronger bond.
+- K4 with the i mod 3 port layout reads 6.0 bare and 7.414 with pnpn cells, against 8.576 for the
+  P1 layout. The cell term depends on the layout, as noted in the caution below.
+- K5 (two bonds per strand allowed) reads 10.0 bare, but with pnpnp cells the trace ratio is
+  negative (-0.00154), so there is no readout. K6 and K7 bare did not finish in 20 minutes.
+- With at most two bonds per strand the bare ceiling is 3 bonds per nucleon, 8.86 MeV/A, about the
+  bulk value. Whether cells keep a positive ratio there is open; K5 says not on this layout.
+
+Scope (a): these are readouts of single constructions; none excludes a bond type from a closure.
+
 ## Strand-route dependence of cell terms (new caution)
 
 With a different P1 strand assignment for K₄ (bonds to earlier partners on a nucleon's lowest
@@ -245,4 +292,4 @@ and the average (they are Readings now); (ii) the bulk overshoot of the averaged
 against the few hundredths the bands allow), which says the averaged cell coupling is too strong
 once a nucleon sits in many triangles; (iii) the bulk cap: with averaged cells P1 stops near 7 MeV per nucleon, so the next
 question is how a nucleon carries more than three bonds (relaxing P1, e.g. a quark strand with
-two bonds, or bonds between whole alpha clusters), which the new evaluator makes cheap to test.
+two bonds, or bonds between whole alpha clusters), which the new evaluator makes cheap to test. Tested since (section on other bond types): no other bond type and no q-ILP average helps; a strand with two bonds stays additive bare, but K5 with cells has no readout. Open: a layout rule for strands with two bonds that keeps the cell ratio positive, and bonds between whole alpha clusters.
