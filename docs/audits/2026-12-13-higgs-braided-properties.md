@@ -80,3 +80,12 @@ Pass: proved in Lean. Note in advance: P1 and P2 give different vacuum scalars (
 they cannot both be "the" vev, and I will report that rather than pick one.
 
 Neither test identifies a particle; both are readings.
+
+## Results of the preregistered tests (`HiggsChiralConnection`, sorry-free)
+
+- **P1 passes.** `σ − σ⁻¹ = h·1` (skein), and every `σⁿ − σ⁻ⁿ` is `(σ − σ⁻¹)` times a
+  mirror-even cofactor. The gap scalar `h` vanishes iff `q² = 1`. So in this reading the
+  off-diagonal L/R connection is `h`, and chiral symmetry is restored exactly at `q² = 1`.
+- **P2 passes.** The closed loop `[2]` is mirror-even and equals 2 at `q = 1`.
+- **The two readings disagree** about the vacuum scalar: P1 gives `h` (zero at `q = 1`),
+  P2 gives `[2]` (2 at `q = 1`). Not resolved; neither is chosen.
