@@ -5,7 +5,7 @@ export default proposition({
   title:
     "Multiplication by a degree-one Hecke element is a non-commutative Fourier shift (Pieri rule)",
   lean: {
-    ref: "qou:QOU.Photon.photon_pieri_twoRow",
+    ref: "qou:QOU.Photon.photon_pieri_tensor",
     validation: "not_checked",
   },
   uses: ["lem:degree-one-braid-trivial-volume", "def:photon", "prop:wedderburn-as-noncomm-fourier"],
@@ -30,7 +30,8 @@ export default proposition({
         "case 1 had no support theorem, and the two-row containment was narrative only. Now: `photon_supportedOn_same_level` (case 1), " +
         "`photon_pieri_support` (case 2, $\\mu \\supset \\lambda$), `photon_pieri_twoRow` (two-row $\\mu$ is $\\lambda \\pm \\square$) and " +
         "`photon_pieri_threeRow` (the only three-row shape is $(\\lambda_1, \\lambda_2, 1)$), all for the photon `heckePhoton` built from Hecke generators. " +
-        "The Schur–Weyl step (three-row block acts by zero on $V_{1/2}^{\\otimes(n+1)}$) is cited to Jimbo, not formalised.",
+        "The Schur–Weyl step is formal too: `photon_pieri_tensor` says that on $V_{1/2}^{\\otimes(n+1)}$, through Jimbo's R-matrix action, " +
+        "$\\gamma\\beta_m$ acts by zero iff its $\\lambda \\pm \\square$ blocks vanish, using `JimboActionKernel.jimbo_eq_zero_iff_twoRow_blocks_vanish`.",
     },
   ],
   tags: [

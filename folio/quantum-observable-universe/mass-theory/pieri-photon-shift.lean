@@ -2,6 +2,7 @@ import Mathlib.Data.Finset.Basic
 import QOU.StandardModel.Photon
 import BraidKnotOctonion.PieriSupport
 import HeckeTemperleyLieb.YoungLatticeUpOperator
+import BraidKnotOctonion.JimboActionKernel
 
 
 /-!
@@ -22,6 +23,10 @@ Step 1 of the narrative proof, for the four-term photon, is
 its vertex term `σ₀σ₁⁻¹`. The `λ ± □` part (a photon reaching one further
 strand) is `pieri_one_box_shift`, proved for every `m` and every partition
 from the seminormal branching in `QOU.SchurWeyl.PieriSupport` (no `sorry`).
+
+The headline containment on `V_{1/2}^{⊗(n+1)}` is `photon_pieri_tensor`; the
+three-row vanishing there comes from Jimbo's `Ř`-matrix action
+(`JimboActionKernel.jimbo_eq_zero_iff_twoRow_blocks_vanish`).
 
 LaTeX label: `prop:pieri-photon-shift`
 
@@ -166,7 +171,7 @@ theorem rows_of_eraseCorner_eq_twoRow (μ lam : YoungDiagram) (hlam : lam.rowLen
     The restriction to two-row `μ` is the hypothesis `μ.rowLen 2 = 0`. That the
     three-row component acts by zero on `V_{1/2}^{⊗(n+1)}` is Jimbo's q-Schur–Weyl
     duality: the image of `H_n(q)` in `End(V^{⊗n})`, `dim V = 2`, is the sum of
-    the blocks with at most two rows. It is cited, not formalised here. -/
+    the blocks with at most two rows; it is used in `photon_pieri_tensor` below. -/
 -- Ref: [jimbo1986] q-Schur–Weyl duality for U_q(gl_N) and H_n(q)
 theorem photon_pieri_twoRow {q : ℝ} (hq0 : q ≠ 0)
     (hq2 : GenericParameter.NotRootOfUnity q) (m : ℕ) (lam : YoungDiagram)
@@ -212,5 +217,40 @@ theorem photon_pieri_threeRow {q : ℝ} (hq0 : q ≠ 0)
     exact hμ2 (by rw [hrest 2 (Ne.symm h)]; exact hlam)
   subst ha2
   exact ⟨hrest 0 (by omega), hrest 1 (by omega), by omega⟩
+
+/-- **The main claim on `V_{1/2}^{⊗(m+2)}`: the photon moves the support only to
+    `λ ± □`.** Let `λ` have at most two rows, `β ∈ H_{m+1}(q)` be supported on
+    `λ`, and `γ` be a photon whose generators reach the new strand. On
+    `V^{⊗(m+2)}`, `dim V = 2`, through Jimbo's `Ř`-matrix action, `γ · β` acts by
+    zero exactly when its two blocks `λ + □ = (λ₁ + 1, λ₂)` and
+    `λ − □ = (λ₁, λ₂ + 1)` vanish. So its action on the tensor space is carried by
+    `λ ± □` alone.
+
+    The three-row block needs no separate argument: Jimbo's action kills every
+    block with three or more rows (`JimboActionKernel.jimbo_eq_zero_iff_twoRow_blocks_vanish`,
+    from the `Ř`-matrix on generators and the positivity of the weighted trace
+    form). Every other two-row block vanishes by `photon_pieri_twoRow`. -/
+-- Ref: [jimbo1986]; [ram1997]
+theorem photon_pieri_tensor {q : ℝ} (hq0 : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q)
+    (hgen : ∀ i : ℕ, 0 < i → (q ^ 2 : ℝ) ^ i ≠ 1) (m : ℕ) (lam : YoungDiagram)
+    (hlam : lam.rowLen 2 = 0)
+    (β : Hecke ℝ q q⁻¹ m) (hβ : SeminormalRep.SupportedOn hq0 hq2 m lam β)
+    (i : ℕ) (hi : i + 1 < m + 1) (c : Colour ℝ) :
+    JimboActionKernel.jimbo q hq0 (m + 1)
+        (heckePhoton hq0 (m + 1) i hi c * HeckeInclusion.heckeIncl ℝ q q⁻¹ m β) = 0 ↔
+      ∀ (d : YoungDiagram) (hd : d.cells.card = m + 2), d.rowLen 2 = 0 →
+        ((d.rowLen 0 = lam.rowLen 0 + 1 ∧ d.rowLen 1 = lam.rowLen 1) ∨
+          (d.rowLen 0 = lam.rowLen 0 ∧ d.rowLen 1 = lam.rowLen 1 + 1)) →
+        SeminormalRep.seminormalRep q hq0 hq2 (m + 1) hd
+          (heckePhoton hq0 (m + 1) i hi c * HeckeInclusion.heckeIncl ℝ q q⁻¹ m β) = 0 := by
+  rw [JimboActionKernel.jimbo_eq_zero_iff_twoRow_blocks_vanish q hq0 hq2 hgen]
+  constructor
+  · intro h d hd hd2 _
+    exact h d hd hd2
+  · intro h d hd hd2
+    by_contra hne
+    exact hne (h d hd hd2
+      (photon_pieri_twoRow hq0 hq2 m lam hlam β hβ i hi c d hd hd2 hne))
 
 end QOU.Photon
