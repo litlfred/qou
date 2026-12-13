@@ -6,6 +6,9 @@ Coefficients come from cluster_coefficients.out.json (exact cup-cap traces); AME
 R_obs. Preregistered arm: binomial c3bar, c4bar and n_tet in {0, n_t/4}. Secondary arms (not
 preregistered, reported as extra): the production complex's own tetrahedron count, and
 composition-resolved c3/c4 on each actual triangle and tetrahedron.
+
+Usage: band_comparison.py [coefficient json] [output json]; defaults are the preregistered files.
+route_average_coefficients.out.json gives the route-averaged rerun (not preregistered).
 """
 from __future__ import annotations
 
@@ -29,7 +32,9 @@ import mass_table_comprehensive as M  # noqa: E402
 
 F = lambda x: mp.mpf(str(x))  # noqa: E731
 rows = json.load(open(os.path.join(COMP, "probes", "binding_error_budget", "rows_cache.json")))["rows"]
-coef = json.load(open(os.path.join(HERE, "cluster_coefficients.out.json")))["summary"]
+COEF = sys.argv[1] if len(sys.argv) > 1 else "cluster_coefficients.out.json"
+OUT = sys.argv[2] if len(sys.argv) > 2 else "band_comparison.out.json"
+coef = json.load(open(os.path.join(HERE, COEF)))["summary"]
 q = q_at(30)
 mpp = M.borromean_mass_prediction(q, 1, 0)["m_p_pred_MeV"]
 ev = TetrahedralSimplicialEvaluator(q, F(M_E_MEV), mpp, max_a=430)
@@ -82,4 +87,4 @@ for arm_name, cf in coef.items():
     print(f"  {'band':8s} {'n':>5s} {'observed':>9s} {'pre n_tet=0':>12s} {'pre n_t/4':>10s} {'tet count':>10s} {'resolved':>9s}")
     for bk, v in out.items():
         print(f"  {bk:8s} {v['n']:5d} {v['obs']:+9.4f} {v['pre0']:+12.4f} {v['pre4']:+10.4f} {v['tetcount']:+10.4f} {v['resolved']:+9.4f}")
-json.dump(res, open(os.path.join(HERE, "band_comparison.out.json"), "w"), indent=1)
+json.dump(res, open(os.path.join(HERE, OUT), "w"), indent=1)
