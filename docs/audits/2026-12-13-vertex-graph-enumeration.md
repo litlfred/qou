@@ -275,3 +275,20 @@ A symmetry H₂ → −H₂ would remove the last seven and keep six: rows 28 an
 ## 13. Does H_3(q) give the second doublet a sign flip? (preregistered, negative)
 
 Preregistration `computations/probes/h2_sign/PREREGISTRATION.md` (committed before the run); probe `h2_sign.py`, results `h2_sign_results.json`; exact arithmetic at q = 2. H sits on the (3) block and H₂ on the (2,1) block (rows 21, 28). The central involution u = 1 − 2e_(2,1) of H_3(q) (checked idempotent, central, u² = 1) is the natural candidate for H₂ → −H₂. In H_6(q) the product u ⊗ u on two field slots does **not** commute with the joining crossing T_3 (42 nonzero terms in the commutator), nor with the block-swap word T_3T_2T_4T_3. So the block sign is not conserved when two slots interact; H_3(q) alone gives no Z₂ forbidding the seven H₂-odd classes of §12 (mass and kinetic mixing, two odd quartics, four H₂ Yukawas). Scope (a): this concerns the block sign under a bare crossing. A symmetry that removes these terms would be a new premise, or would have to come from structure not tested here (for example, a specific choice of which vertex words are allowed).
+
+## 14. Adding q(x) and the metric (preregistered; rows 33 and 34 found, 32 and 35 outside, as predicted)
+
+Preregistration `computations/probes/qx_gravity_enumeration/PREREGISTRATION.md` (74cfc159c, before the run). Probe `qx_gravity_enumeration.py`, results `qx_gravity_results.json`. Added blocks: φ = δq(x), a real singlet of mass dimension 0, cut at φ-power ≤ K = 2 (power counting alone does not bound a dimensionless field, so an h-order cut is required); curvature R, traceless Ricci, Weyl C_L, C_R (dim 2). D = 4, one doublet.
+
+| result | value |
+|---|---|
+| classes in total | 75 (h.c. paired) |
+| the 18 SM classes | unchanged |
+| classes containing φ | 52 (every SM class with room × φ, φ²; potential φ, φ²) |
+| row 34 (local q(x) skein) | ↔ (∂φ)², produced once |
+| row 33 (Regge gravity) | ↔ Einstein–Hilbert R, produced once (Regge calculus is its discretisation) |
+| further gravity classes | R², Ric₀², C_L² (+h.c.: Weyl² and Pontryagin), R H†H, R φ^k, and φ-dressings; 19 in all |
+| row 35 (Reeb KMS dissipation) | not produced: dissipation is not a Hermitian Lagrangian monomial; needs doubled (closed-time-path) fields |
+| row 32 (three-nucleon force) | not produced: nucleons are not in the field list (at quark level it is a dimension-18 contact) |
+
+Reading. With q(x) and the metric added, rows 33 and 34 are members of a 75-class list, not the whole of it. The corpus's beyond-SM rows are therefore a selection from the allowed terms; the count alone does not say why these and not, for example, R H†H (non-minimal Higgs–curvature coupling) or φ F² (a q(x)-dependent gauge coupling). Derivatives acting on curvature are handled covariantly and their commutators (higher curvature) ignored at this order.
