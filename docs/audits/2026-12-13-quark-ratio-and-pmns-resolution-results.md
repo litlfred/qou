@@ -87,3 +87,26 @@ read off for a quark without a choice made after the fact. Scope (a); nothing wa
 | P3 M_R | not posable | k = 14 stays |
 | Q1 m_s/m̂ | 2[3]_q[4]_q − 1 = 24.02, Selected via N40 | N40 |
 | Q2 pressure | not posable | — |
+
+## P2b — the R-matrix / vertex-operator lift (preregistered 17:10Z, run afterwards)
+
+Probe: `computations/standard_model/pmns_theta13_rmatrix_lift_probe.py`. Witness: `pmns-theta13-rmatrix-lift.witness.json`.
+
+**Result. The lift degenerates, so it cannot produce θ₁₃.** With the only data-free spectral parameter, the Jucys–Murphy ratio $u = q^{-2(c_{i+1}-c_i)}$, the Baxterised R-matrix $\check R_i(u) = \sigma_i - (q-q^{-1})/(1-u)$ is $\sigma_i$ minus its diagonal in Young's seminormal form. This is the affine-Hecke intertwiner. On the generation module (3,1) two things follow:
+
+- **$\check R_1 = 0$ exactly.** Strands 1 and 2 always sit in the first row, so $s_1$ never takes a standard tableau to a standard one. Both the diagonal and the off-diagonal part vanish.
+- **Every order-3 lift is nilpotent.** The witness checks this exactly: $L^3 = 0$ for all eight, with no eigenvalue solve. A nilpotent lift has no eigenbasis, so there is no mixing table to read. The "smallest entries" tabulated in the witness are eigenvectors of zero matrices, which is rounding noise and carries no information.
+
+Normalising the intertwiner (arm N) changes none of this. The outcome rule for question 1 fails for a structural reason, so **N57 stays**.
+
+**The vertex-operator form adds nothing beyond this.** By `def:vertex-operator`, $Y(a,z)$ is an R-matrix insertion followed by the conditional expectation $E_n$. Its modes satisfy $a_{m+2} = (q-q^{-1})a_{m+1} + a_m$, so they are spanned by $a_0$ and $a_1$, which carry the same $\sigma_n$ already tested here and in P2. The formal variable $z$ would supply a spectral parameter only if a point of $\mathcal S_p$ were chosen, and no Bring or A₄ datum fixes that point. Choosing one would be a knob, so it was excluded in the preregistration.
+
+**Pattern across P2 and P2b (a reading, not proved).** Three ways to carry the S₄ residual group into $H_4(q)$ have now been seen:
+
+| lift | outcome |
+|---|---|
+| bare $T_w$ (P2) | breaks the group law; θ₁₃ depends on the lift: 0, 0.0026 or 0.0039 |
+| R-matrix / intertwiner (P2b) | degenerate (nilpotent), no table at all |
+| an abstract isomorphism $H_4(q)\cong\mathbb C S_4$ at generic $q$ (Lusztig) | not run: it would reproduce the $q=1$ tables, so θ₁₃ = 0 by construction |
+
+If this trichotomy holds, a residual-symmetry θ₁₃ cannot come from the $q$-deformation alone. It would need a second ingredient, for example an explicitly broken residual group, as in the TM₁/TM₂ literature on trimaximal mixing. Stating and proving the trichotomy in Lean is open.
