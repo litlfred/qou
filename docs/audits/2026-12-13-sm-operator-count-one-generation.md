@@ -127,19 +127,24 @@ Cohen–Macaulayness, which Mathlib does not have.
 | step | Lean | status |
 |---|---|---|
 | mass-shell quadrics `P_1², …, P_n²` regular, every `n` | `isRegularSeq_pSqSeq` (MassShellRegular.lean) | proved |
-| total momenta regular on the mass shell, `n ≥ 3` | `TotalMomentumRegular` (TotalMomentum.lean) | named hypothesis, no instance; Hochster 1972 / Hochster–Roberts 1974, HLMM §5.4.1 |
+| total momenta regular on the mass shell, `n ≥ 3` | `totalMomentumRegular`, instance `TotalMomentumRegular K (k + 3)` (TotalMomentumProof.lean) | proved (2026-12-13); replaces the cited Hochster 1972 / Hochster–Roberts 1974 step |
 | exceptions `n = 1, 2` | `not_isRegularSeq_one`, `not_isRegularSeq_two` | proved |
 | mass shell `(P_1², …, P_n²)` is prime, every `n` | `massShell_isPrime` (MassShellPrime.lean) | proved: kernel of the spinor-helicity map, one particle at a time |
-| on-shell count with IBP, `(1 − t²)ⁿ ∏(1 − P_μ)` | `codim_onShell_ibp` | proved, conditional on `TotalMomentumRegular` |
+| on-shell count with IBP, `(1 − t²)ⁿ ∏(1 − P_μ)` | `codim_onShell_ibp`, `codim_onShell_ibp_of_three_le` | proved; unconditional for `n ≥ 3` |
 
-So integration by parts for massless scalars now rests on field content plus one named, cited
-theorem (Cohen–Macaulayness of the on-shell ring), instead of two cited steps. The two
+So integration by parts for massless scalars rests on field content (see the update below). The two
 exceptions in the preregistration are machine-checked. Completeness of the SM basis stays a
 hypothesis class; nothing here is a Derived row.
 
-Route to replace the Hochster citation by a proof (no Buchberger criterion in Mathlib, so not
-the Gröbner route): (1) the mass shell is prime, done above; (2) solve the last particle's
-momentum for the total momentum and show the four components are nonzerodivisors one at a time.
-That needs three quantities to be nonzero in the domain `R/massShell(n − 1)`; the last one, the
-invariant mass `Q(s) = s₀s₃ − s₁s₂` of the other particles, is nonzero only when `n − 1 ≥ 2`,
-which is where `n ≥ 3` comes from.
+**Update (2026-12-13): the Hochster citation is replaced by a proof.** Mathlib has no
+Buchberger criterion and no Cohen–Macaulay theory, so the proof is direct. (1) The mass shell is
+prime, as the kernel of the spinor-helicity map (`massShell_isPrime`). (2) Solve particle `0`'s
+momentum for the total momentum `y`; its quadric becomes `F = (y₀ − s₀)(y₃ − s₃) − (y₁ − s₁)(y₂ − s₂)`
+over the domain `T = A/massShell(n − 1)`, with `s` the other particles' total momentum. Over a
+domain, a variable is a nonzerodivisor modulo `F` and the earlier variables as soon as `F` with
+those variables set to zero is nonzero (`mem_span_of_mul_X_mem`). The four steps need `s₀ ≠ 0`
+and `s₀s₃ − s₁s₂ ≠ 0` in `T`; both hold at one on-shell point with null momenta `(1,0,0,0)` and
+`(0,0,0,1)` on two other particles. The second needs two other particles, which is where `n ≥ 3`
+comes from. Integration by parts for massless scalars now rests on field content alone. The
+Hochster papers stay cited in `TotalMomentum.lean` as the classical route, not as a premise.
+Completeness of the SM basis is still a hypothesis class; nothing here is a Derived row.

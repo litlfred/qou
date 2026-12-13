@@ -16,9 +16,9 @@ lexicographic order, so it is a nonzerodivisor in `S[P₀, …, P₃]` for every
 (`mem_map_C_of_mul_transSq_mem`).  Splitting the variables by particle, `P_k²` is a
 nonzerodivisor modulo any ideal generated without particle `k` (`mem_span_of_mul_pSq_mem`), so
 the `n` quadrics form a regular sequence (`isRegularSeq_pSqSeq`): the equations of motion of
-`n` massless scalars cost exactly one factor `1 − t²` each.  Together with the named hypothesis
-`TotalMomentumRegular`, this gives the full on-shell count with integration by parts
-(`codim_onShell_ibp`).
+`n` massless scalars cost exactly one factor `1 − t²` each.  Together with
+`TotalMomentumRegular` (proved for `n ≥ 3` in `TotalMomentumProof.lean`), this gives the full
+on-shell count with integration by parts (`codim_onShell_ibp`).
 
 Tier A (`MathlibExt`) staging file; no `QOU.*` physics import and no physical input.
 -/
