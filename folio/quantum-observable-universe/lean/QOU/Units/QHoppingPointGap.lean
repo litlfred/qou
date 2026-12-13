@@ -83,4 +83,17 @@ theorem qSymbol_trig (q qi c s : ℂ) :
   unfold qSymbol
   linear_combination (-(q + qi) * s) * Complex.I_sq
 
+/-- The mirror root is the particle-hole map `H(k) ↦ -H(-k)` of the hopping:
+    swapping the roots equals swapping `z ↔ z⁻¹` (`k ↦ -k`) and negating. -/
+theorem qSymbol_mirror_eq_neg_swap {R : Type*} [CommRing R] (q qi z zi : R) :
+    qSymbol qi q z zi = -qSymbol q qi zi z := by
+  unfold qSymbol; ring
+
+/-- On the circle: `E_{q⁻¹}(k) = -E_q(-k)`, with `k ↦ -k` written as `s ↦ -s`. -/
+theorem qSymbol_trig_mirror (q qi c s : ℂ) :
+    -Complex.I * qSymbol qi q (c + s * Complex.I) (c - s * Complex.I) =
+      -(-Complex.I * qSymbol q qi (c + (-s) * Complex.I) (c - (-s) * Complex.I)) := by
+  rw [qSymbol_mirror_eq_neg_swap]
+  unfold qSymbol; ring
+
 end QOU.Units.QHoppingPointGap
