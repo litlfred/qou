@@ -31,3 +31,6 @@ C2 (charge part = centre projection in H_3 of the Markov conditional expectation
 
 ## 2026-12-13 12:44Z — owner ruling: name it
 Owner tapped "Add N54 after 14046 merges" (card cmsg_011bkBLBMGfXd4kzKFRJBWKuXWj9dEfEoJc4r8ZV3rpuJo). N54 is taken (relabelled fit, ruling 2026-12-12), so the row is **N55**. Recorded in docs/coordination/owner-rulings.md (PR #14085). Next: after PR #14046 merges, add N55 to intro-named-choices.md (and move F12 in PR #14071's table to the N-row), then close this bean.
+
+## 2026-12-13 12:53Z — number is N62
+The register thread allocated N62 (N55–N58 to PR #14089, N59–N61 to PR #14095). Use N62, not N55.
