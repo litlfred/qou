@@ -215,4 +215,44 @@ theorem ct_weyl_eq_signed_sum (χ : Lau R n) (hχ : WeylInvariant χ) (δ : Fin 
   rw [Finset.sum_const, Finset.card_univ, Fintype.card_perm, nsmul_eq_mul, coeff_mul_alt,
     Fintype.card_fin]
 
+/-! ### Restriction to `SU(n)`
+
+An `SU(n)` invariant is a `U(n)` invariant up to a power of the determinant, so the `SU(n)`
+integral of a Laurent polynomial reads its coefficients on the diagonal `c · (1, …, 1)`, not
+only at `0`. The next theorem gives each such coefficient of `χ · a_δ · ā_δ` as the same
+signed sum, shifted by the diagonal weight. -/
+
+/-- The diagonal weight `c · (1, …, 1)`, the exponent of `det^c`. -/
+def diag (c : ℤ) : Fin n → ℤ := fun _ => c
+
+lemma ct_mono_neg_mul (w : Fin n → ℤ) (f : Lau R n) : ct R (mono R (-w) * f) = f w := by
+  unfold ct mono
+  rw [AddMonoidAlgebra.single_mul_apply, neg_neg, add_zero, one_mul]
+
+lemma weylInvariant_mono_diag_mul (χ : Lau R n) (hχ : WeylInvariant χ) (c : ℤ) :
+    WeylInvariant (mono R (-diag c) * χ) := by
+  intro σ β
+  unfold mono
+  rw [AddMonoidAlgebra.single_mul_apply, AddMonoidAlgebra.single_mul_apply, neg_neg]
+  have : diag c + β ∘ σ = (diag c + β) ∘ σ := by
+    funext k
+    rfl
+  rw [this, hχ]
+
+/-- **Weyl integration for `SU(n)`, weight-list form.** For a Weyl-invariant `χ`, the
+coefficient of `χ · a_δ · ā_δ` at the diagonal weight `c · (1, …, 1)` is
+`n! · ∑_τ sgn τ · χ(δ - δ ∘ τ⁻¹ + c · (1, …, 1))`. Summing over `c` gives the `SU(n)`
+integral; `c = 0` is `ct_weyl_eq_signed_sum`. -/
+theorem coeff_diag_weyl_eq_signed_sum (χ : Lau R n) (hχ : WeylInvariant χ) (δ : Fin n → ℤ)
+    (c : ℤ) :
+    (χ * (alt R δ * altConj R δ)) (diag c) =
+      (n.factorial : R) *
+        ∑ τ : Perm (Fin n), ((Perm.sign τ : ℤ) : R) * χ (δ - δ ∘ τ.symm + diag c) := by
+  rw [← ct_mono_neg_mul, ← mul_assoc,
+    ct_weyl_eq_signed_sum _ (weylInvariant_mono_diag_mul χ hχ c)]
+  congr 1
+  refine Finset.sum_congr rfl fun τ _ => ?_
+  unfold mono
+  rw [AddMonoidAlgebra.single_mul_apply, neg_neg, one_mul, add_comm]
+
 end Alternant

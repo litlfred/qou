@@ -1,18 +1,21 @@
 /-
 Copyright (c) 2026. Released under CC BY 4.0.
 -/
-import Mathlib.LinearAlgebra.Vandermonde
+import Mathlib.GroupTheory.Perm.Sign
+import Mathlib.Data.Fintype.Perm
 import Mathlib.RingTheory.Ideal.Quotient.Operations
 import Mathlib.RingTheory.Ideal.Maximal
 import Mathlib.Algebra.BigOperators.Associated
 import Mathlib.Algebra.MvPolynomial.Rename
+import Mathlib.Algebra.MvPolynomial.CommRing
+import Mathlib.Order.Interval.Finset.Fin
 
 /-!
 # The Vandermonde determinant divides every alternant
 
-For `α : Fin n → ℕ` the polynomial alternant is `alt α = det (X_j ^ α_i)`. We prove that the
-Vandermonde determinant `det (vandermonde X) = ∏_{i<j} (X_j - X_i)` divides every `alt α`
-over a characteristic-zero domain. This is the divisibility half of the Weyl character formula
+For `α : Fin n → ℕ` the polynomial alternant is `alt α = ∑_σ sgn σ ∏_i X_{σ i} ^ α_i`. We
+prove that the Vandermonde product `∏_{i<j} (X_j - X_i)` divides every `alt α` over a
+characteristic-zero domain. This is the divisibility half of the Weyl character formula
 for `U(n)`: the quotient `alt (λ + δ) / alt δ` is a polynomial (the Schur polynomial), and
 `AddMonoidAlgebra` versions of it feed `Alternant.ct_orthonormal_of_weyl`.
 
@@ -138,29 +141,32 @@ lemma prod_dvd_of_prime {ι M : Type*} [CommMonoidWithZero M] [DecidableEq ι]
     · obtain ⟨t, rfl⟩ := h
       exact ⟨t, by rw [hr, mul_left_comm, mul_assoc]⟩
 
-/-- The polynomial alternant `det (X_j ^ α_i)`. -/
+/-- The polynomial alternant `∑_σ sgn σ ∏_i X_{σ i} ^ α_i`. -/
 noncomputable def alt (α : Fin n → ℕ) : MvPolynomial (Fin n) R :=
-  Matrix.det (Matrix.of fun (i j : Fin n) => (X j : MvPolynomial (Fin n) R) ^ α i)
+  ∑ σ : Equiv.Perm (Fin n),
+    ((Equiv.Perm.sign σ : ℤ) : MvPolynomial (Fin n) R) * ∏ i, (X (σ i)) ^ α i
 
-lemma rename_alt (σ : Equiv.Perm (Fin n)) (α : Fin n → ℕ) :
-    rename σ (alt (R := R) α) = ((Equiv.Perm.sign σ : ℤ) : MvPolynomial (Fin n) R) * alt α := by
+lemma sign_cast_mul_self (σ : Equiv.Perm (Fin n)) :
+    ((Equiv.Perm.sign σ : ℤ) : MvPolynomial (Fin n) R) *
+      ((Equiv.Perm.sign σ : ℤ) : MvPolynomial (Fin n) R) = 1 := by
+  rw [← Int.cast_mul, ← Units.val_mul, Int.units_mul_self]
+  simp
+
+lemma rename_alt (τ : Equiv.Perm (Fin n)) (α : Fin n → ℕ) :
+    rename τ (alt (R := R) α) = ((Equiv.Perm.sign τ : ℤ) : MvPolynomial (Fin n) R) * alt α := by
   unfold alt
-  have h := RingHom.map_det (rename (R := R) σ).toRingHom
-    (Matrix.of fun (i j : Fin n) => (X j : MvPolynomial (Fin n) R) ^ α i)
-  rw [AlgHom.toRingHom_eq_coe, RingHom.coe_coe] at h
-  rw [h]
-  have hm : ((rename (R := R) σ : MvPolynomial (Fin n) R →+* MvPolynomial (Fin n) R)).mapMatrix
-      (Matrix.of fun (i j : Fin n) => (X j : MvPolynomial (Fin n) R) ^ α i) =
-      (Matrix.of fun (i j : Fin n) => (X j : MvPolynomial (Fin n) R) ^ α i).submatrix id σ := by
-    ext i j
-    simp
-  rw [hm, Matrix.det_permute']
+  rw [map_sum, Finset.mul_sum]
+  conv_rhs => rw [← Equiv.sum_comp (Equiv.mulLeft τ)]
+  refine Finset.sum_congr rfl fun σ _ => ?_
+  rw [map_mul, map_intCast, map_prod]
+  simp only [map_pow, rename_X, Equiv.coe_mulLeft, Equiv.Perm.mul_apply, Equiv.Perm.sign_mul,
+    Units.val_mul, Int.cast_mul]
+  rw [← mul_assoc, ← mul_assoc, sign_cast_mul_self, one_mul]
 
-/-- **Divisibility half of the Weyl character formula for `U(n)`.** The Vandermonde
-determinant divides every polynomial alternant. -/
+/-- **Divisibility half of the Weyl character formula for `U(n)`.** The Vandermonde product
+`∏_{i<j} (X_j - X_i)` (Mathlib's `det_vandermonde`) divides every polynomial alternant. -/
 theorem vandermonde_dvd_alt [IsDomain R] [CharZero R] (α : Fin n → ℕ) :
-    (Matrix.vandermonde (X : Fin n → MvPolynomial (Fin n) R)).det ∣ alt α := by
-  rw [Matrix.det_vandermonde]
+    (∏ i : Fin n, ∏ j ∈ Finset.Ioi i, (X j - X i : MvPolynomial (Fin n) R)) ∣ alt α := by
   set s := (Finset.univ ×ˢ Finset.univ).filter (fun q : Fin n × Fin n => q.1 < q.2)
   have hprod : (∏ i : Fin n, ∏ j ∈ Finset.Ioi i, (X j - X i : MvPolynomial (Fin n) R)) =
       ∏ q ∈ s, (X q.2 - X q.1 : MvPolynomial (Fin n) R) := by
