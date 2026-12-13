@@ -57,3 +57,45 @@ A test of "CAL-3 sets alpha_s" with no fitting needs:
 So no probe is run yet: the deciding input (item 2) does not exist, and a run now could
 only select. Next honest step: derive Lambda/f_pi (or f_pi/m_p) in the framework, then
 preregister the comparison against the current m_p route, reporting both arms.
+
+## 5. Formal-group-law reading of f_pi and Lambda_QCD (owner 14:02Z, preregistered)
+
+Preregistration: `computations/probes/PREREGISTRATION_fgl_fpi_lambda_qcd.md`. Probe:
+`computations/probes/fgl_fpi_lambda_qcd_probe.py`. Reading R-fpi: f_pi = unit x c(q0),
+c a formal-group coordinate of q0. Five coordinates x two units = 10 rows; comparison
+f_pi ~ 92.2 MeV (physical), F ~ 86 MeV (chiral limit).
+
+| c(q0) | value | unit m_p: f_pi (gap vs 92.2) | unit m_pi | Lambda3_corpus/f_pi |
+|---|---|---|---|---|
+| hbar_q = 1 - 1/q (multiplicative law) | 0.099080 | 92.97 MeV (+0.83 %) | 13.8 MeV (-85 %) | 3.521 |
+| o = tanh ln q (hyperbolic law) | 0.103963 | 97.55 MeV (+5.8 %) | 14.5 MeV | 3.356 |
+| ln q (common logarithm) | 0.104340 | 97.90 MeV (+6.2 %) | 14.6 MeV | 3.344 |
+| s = 1 - 1/q^2 | 0.188345 | 176.7 MeV (+92 %) | 26.3 MeV | 1.852 |
+| h = q - 1/q (not a group coordinate) | 0.209060 | 196.2 MeV (+113 %) | 29.2 MeV | 1.669 |
+
+Lattice comparison: Lambda^(3) (ALPHA, about 341 MeV) / 92.2 = 3.70; corpus
+Lambda^(3) = 327.34 MeV.
+
+Reading, all scope (a):
+- **f_pi / m_p = hbar_q** (the multiplicative formal-group coordinate of q0) lands
+  within 0.83 % of the physical f_pi. It is the best of 10 rows, so a look-elsewhere
+  factor of about 10 applies, and the corpus already used this value as a menu arm. It is
+  a **near-match of a reading, not Derived**. One more caution: a parameter-free q0
+  quantity has no reason to track the physical f_pi (with quark-mass effects) rather
+  than the chiral-limit F, which it misses by 8 %.
+- With the m_pi unit every coordinate misses by more than 60 %, consistent with GMOR
+  (m_pi is not a QCD scale).
+- **Lambda/f_pi:** corpus Lambda^(3) over the hbar_q m_p row is 3.52, against about 3.70
+  from lattice: 5 % low, mostly because the corpus Lambda^(3) is 4 % below ALPHA.
+- **What it would mean for the CAL map.** If f_pi = hbar_q m_p, f_pi is fixed by CAL-2
+  (m_p and q0). The pion width D_pi = G_F^2 |V_ud|^2 f_pi^2 m_pi m_mu^2 (...)/8pi would
+  then carry its strong scale from CAL-2, and CAL-3's independent content would sit in
+  m_pi (the quark-mass / chiral-breaking scale) and G_F, not in f_pi. This cuts against a
+  clean "CAL-3 <-> alpha_3" pairing; reported as found.
+- Literature for the group-law view of running: Bogoliubov and Shirkov (1955-56), where
+  the renormalization group is the functional equation of a one-parameter group on the
+  invariant charge; its logarithm is integral dg/beta(g) = ln mu. One-loop running is the
+  law 1/F = 1/x + 1/y on the coupling. No literature identifies f_pi with a formal-group
+  coordinate of a deformation parameter that we found.
+
+Nothing selected or wired.
