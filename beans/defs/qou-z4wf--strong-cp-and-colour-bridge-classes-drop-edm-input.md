@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-13T12:29:44Z
-updated_at: 2026-12-13T20:37:36Z
+updated_at: 2026-12-13T20:47:02Z
 parent: qou-4iop
 ---
 
@@ -71,3 +71,6 @@ Expected: both hold.
 
 
 2026-12-13 20:45Z: T4 (fock_neg_tIdx) and T5 (extD_level2_expand) both proved as preregistered, commit 171bd4c91, PR #14194. The -i triplet IS Furey's level-2 up-quark triplet. The remaining naming choice is up-quark triplet (3) versus anti-down triplet (3bar); owner card next.
+
+
+2026-12-13 20:50Z: owner chose A (up-quark triplet) at 20:38Z. Recorded: rem:sm-colour-triplet-identification, owner-rulings row, commit 28c601213, PR #14194. The naming bit is closed. Still open, so this bean stays open: the braid-compatible colour action on the full Hecke state space (conj:sm-colour-stabilizer-action).
