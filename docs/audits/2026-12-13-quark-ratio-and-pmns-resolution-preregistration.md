@@ -154,3 +154,25 @@ Same eight order-3 G_e lifts as P8. Lifts t_i built with each generator's own pa
 **Reported for every arm and lift:** reactor entry |U_e3|², the μ–τ asymmetry |U_μ3|² − |U_τ3|², whether t₁t₃ commute, whether H3 holds (‖M u − u‖).
 
 **No pass/fail against data.** Nothing is selected by agreement with PDG; all arms and lifts are reported. If W or C gives a nonzero reactor, it is a candidate source conditional on N30 (a named choice), not a derivation. mpmath 50 dps, proton q₀.
+
+## P10 — CP-twisted Klein lift (μ–τ reflection) (preregistered 2026-12-13, before any run)
+
+**Owner:** "go" on route 2 (a ν generator that is not self-adjoint, i.e. CP-twisted).
+
+**Literature first.** μ–τ reflection symmetry, a residual Z₂ combined with complex conjugation: Harrison & Scott, Phys. Lett. B 547 (2002) 219; Grimus & Lavoura, Phys. Lett. B 579 (2004) 113; review Xing & Zhou, arXiv:1512.04207. Known consequences: |U_μi| = |U_τi| for every i, so θ₂₃ = 45° and δ = ±90°, while θ₁₃ is free. With one Klein generator plain and the other CP-twisted, the result is trimaximal mixing (TM₁ or TM₂) with δ = ±90°, and with the classical sum rule sin²θ₁₂ = 1/(3cos²θ₁₃) (TM₂) or 1 − 2/(3cos²θ₁₃) (TM₁). None of these papers is in `library/` (grepped INDEX.md and sections).
+
+**Setup.** Setting (i) of P8: q-hyperbolic Klein pair t₁, t₃ (q₀, proton pin) and their common eigenbasis e_{±±}. In the (3,1) module t₁ and t₃ each have a 2-dimensional +1 eigenspace. Two arms:
+
+| arm | plain generator | CP-twisted generator | ν columns |
+|---|---|---|---|
+| A | t₁ | t₃·K | the t₁-odd vector, plus cos θ·e + i sin θ·e′ rotations inside the t₁ +1 eigenspace |
+| B | t₃ | t₁·K | same with t₁ ↔ t₃ |
+
+K is complex conjugation. The real angle θ is not fixed by the residual symmetry; that is the content of the twist, and it is reported, not chosen. G_e lifts: the P8 admissible lifts (fixed strand 3, both orientations; fixed strand 4).
+
+**Measured, for a fixed grid sin²θ₁₃ ∈ {0.005, 0.010, 0.015, 0.020, 0.025, 0.030} (grid set here, not tuned):**
+1. max_i ||U_μi|² − |U_τi|²| (prediction: arithmetic floor at every θ);
+2. sin δ from the Jarlskog invariant (prediction: ±1);
+3. sin²θ₁₂ at each grid point, i.e. the q₀-deformed sum rule, with the q → 1 control reproducing the classical TM₁/TM₂ rule.
+
+**What would count.** Items 1–2 are structural checks of the twist. Item 3 is the only data-free prediction: a correlation between θ₁₂ and θ₁₃, not a value of θ₁₃. θ₁₃ itself stays a named angle (N57 becomes "one real angle; δ and θ₂₃ derived"). Comparison with PDG (sin²θ₁₂ ≈ 0.307, sin²θ₁₃ ≈ 0.022, δ) is made only after the run, and no arm is preferred by it.
