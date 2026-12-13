@@ -85,3 +85,19 @@ So the T5 statement (divisible by `h²`, leading term the square of the additive
 - `coeff_form`: `(k+1)·[C(c+k+2, 2k+2) + C(c+k+1, 2k+2)] = (c+1)·C(c+k+1, 2k+1)`, so the coefficient of `u^{k}` at content `c` is `(c/k)·C(c+k−1, 2k−1)`, the T7b form, now for every `c` and `k`.
 
 The T7 exact error term is therefore proved in full; nothing in it is probe-only.
+
+## 8. Addendum: is P-bar forced? (T9–T11, preregistered in `PREREGISTRATION-3.md`)
+
+Lean: `folio/quantum-observable-universe/lean/QOU/Units/HeckeKineticPositivity.lean`, sorry-free (lean-direct exit 0; axioms `propext, Classical.choice, Quot.sound`). Archimedean by necessity, since positivity is an order statement.
+
+| Test | Prediction | Result |
+|---|---|---|
+| T9 positivity forces second order (`sq_dvd_of_nonneg`) | holds | holds: a polynomial rate `g ≥ 0` on `z > 0` with `g(1) = 0` has `(X − 1)² ∣ g` |
+| T10 bar symmetry not forced (`unsym_example`) | holds | holds: `(J − 1)²` is positive, vanishes at the vacuum, is not bar-symmetric |
+| T11 reflection gives bar symmetry's conclusion (`deriv_eq_zero_of_bar_invariant`) | holds | holds: a `z ↦ z⁻¹`-invariant rate has zero derivative at 1 |
+
+**What this changes.** The `(a/ξ)²` error clause of N64 does not need P-bar. It needs only that the kinetic rate be nonnegative for every content and every `q > 0` (a contractive heat semigroup, which the corpus generator satisfies, `bracket_sq_nonneg`), with rate zero at the vacuum. So the error clause is derived from positivity; P-bar is one sufficient route, not a premise of it.
+
+**What stays open.** P-bar itself is not forced by positivity (T10). It follows from invariance under an involution acting as `J ↦ J⁻¹`; the corpus candidate for that involution is the Reeb/chart-swap reflection of `conj:os-reflection-positivity-from-reeb`, still a conjecture. So P-bar reduces to that conjecture, or stays a stated choice.
+
+**Scope caution.** T9 quantifies over all `q > 0`, i.e. over lattice spacings, with `f` independent of `q`. At one fixed `q₀` the contents give a discrete set of `z`, and positivity there does not force anything. The error clause is a statement about the family in `a`, which is where T9 applies.
