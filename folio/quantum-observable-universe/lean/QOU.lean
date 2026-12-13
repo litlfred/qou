@@ -3692,3 +3692,4 @@ import QOU.VariationalBicomplex.HelmholtzFromComplement
 import QOU.VariationalBicomplex.HelmholtzSkewDerivations
 import QOU.VariationalBicomplex.ObservabilityDualityH1
 import QOU.VariationalBicomplex.UniversalCalculusContraction
+import QOU.VariationalBicomplex.WeylAveraging

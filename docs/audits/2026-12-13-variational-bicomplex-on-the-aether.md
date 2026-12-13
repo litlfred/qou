@@ -226,8 +226,21 @@ algebraic core is **Lean**).
   input of `DiscreteQuantumPressure`. Classical cited fact, not formalised: an
   integral with `∫(1)` invertible exists exactly for cosemisimple Hopf algebras
   (Larson–Sweedler / Maschke type).
-* **Open**: identifying the averaging on `End(L)` with an `InnerAveraging`
-  (image the inner derivations, `ad`-equivariance from comodule-naturality),
+* **Weyl's trick builds the inner-derivation averaging (bean `qou-pylz`,
+  `WeylAveraging.lean`, proved, conditional).** Literature: Weyl's unitary trick;
+  Hochschild–Mostow. The Haar averaging projects onto *invariants*, so it is not
+  itself an `InnerAveraging`. Averaging any linear projection `p₀` onto the inner
+  derivations, `π = ∫ g ↦ g ∘ p₀ ∘ g⁻¹`, is one: `π` lands in and fixes the inner
+  derivations and is `G`-equivariant (`weylProj_comp_p0`, `p0_comp_weylProj`,
+  `weylProj_equivariant`; idempotence of `p₀` is not needed). Over a field `p₀`
+  exists in any dimension (`exists_inner_projection`), and stability holds when
+  `G` preserves inner derivations (`hstab_of_preserves`). Hence
+  `h2_vanishes_of_weyl`. Premises left: a normalised, left-invariant integral
+  over `G` compatible with composition (the core's invertible `c`, rescaled), and
+  `hbicomm`: every `G`-equivariant endomorphism of `End(L)` commutes with the
+  adjoint action of `L`, i.e. the Lie action is the infinitesimal group action.
+  `hbicomm` is NOT derived; it is what remains of the gap.
+* **Open**: deriving `hbicomm` (`ad`-equivariance from comodule-naturality),
   and the braided `q ≠ 1` version of the derivation statements. At a root of unity there is no normalised
   Haar integral and this route does not apply.
 * **Measurability.** `c₁ = c₂ = 0` are classes of a bundle, not of the
