@@ -66,7 +66,7 @@ Each named choice below is adopted rather than derived; its full statement is in
 | F5 | Weinberg period coefficient $c \in \{0, 1, 5/2\}$ and the Sweedler backup | PR 14065, *PR only* | Open |
 | F6 | Log-lengths $L_{\mathrm{UV}}, L_{\mathrm{IR}}$ and multiplet counts $N_\Phi, N_\chi, N_\Delta$ | `TwoStageWeinbergThresholdRGClass` (Lean, no instance) | Open |
 | F7 | Two-loop coefficient $\delta$ of the fine-structure ladder | `FormCPinned`; the name is from the coordinator and I did not locate this exact coefficient on main | Open (to locate) |
-| F8 | Exponent $a$ in the electromagnetic factor $q^{a\,Q_1Q_2}$ | PR 14062, *PR only* | Open |
+| F8 | Trace domain that normalises the Cartan factor of $q^{a\,Q_1Q_2}$: $a = 1/\mathrm{tr}_{\mathrm{rep}}(Q^2)$ per crossing (the three readings $1, 8, 2$ collapse: $8$ and $2$ are one reading in two units, and $1$ is the $q$ of $p_+[2] = q$, which carries no charges); $a = 3/4$ on $\mathbf 5 = V \oplus W^*$, $1$ on $V$ alone, $3/16$ for one generation | PR 14098 (Lean `EmExponentTraceForm`, sorry-free, relayed, *PR only*); earlier PR 14062 | Open |
 | F9 | Skew-Cayley texture parameters $a_u, a_d, c_d, w_{23}$ of the CKM matrix | `common-scale-skew-cayley-ckm-texture`, `ComplexSkewCayleyJarlskog` | Open |
 | F10 | PMNS generator pair $(t_1, t_2)$, Dirac masses $m_{D,i}$ and the tri-bimaximal pattern | not located on main by name; the seesaw block carries the $m_{D,3}$ lock | Open (to locate) |
 | F11 | Coefficient $c_{10}$ in the Georgi–Jarlskog bridge | `heavy-quark-pendleton-ross-georgi-jarlskog-*` | Open |
