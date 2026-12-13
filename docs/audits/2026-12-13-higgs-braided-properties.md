@@ -53,3 +53,30 @@ boson word, not for the word itself. The dictionary already places H in the bar-
 - The matching of channels to physical particles (longitudinal W±, Z; H as the singlet).
 - That the Higgs is the highest carrier without the shared-slot postulate.
 - Any statement about the Higgs mass or self-coupling λ (free).
+
+## Preregistration (written before the Lean below), 2026-12-13 ~17:55Z
+
+Source: owner's PBS Space Time notes (pop-science; checked against primary sources).
+
+**Primary-source check.** Chamseddine–Connes, *The spectral action principle*
+(hep-th/9606001, CMP 186, 1997), §3, Eq. (3.8): the inner fluctuation `A = Σ aᵢ[D, bᵢ]` of
+the product Dirac operator yields the gauge fields on the diagonal blocks and the Higgs
+doublet `H` on the off-diagonal blocks `γ5 ⊗ k ⊗ H` linking the L and R fermion sectors.
+So "the Higgs is the connection across the discrete L/R gap" is a primary-source statement
+(also Connes–Lott 1990). Leinaas–Myrheim (Nuovo Cimento B 37, 1977) concerns exchange
+statistics, not the Higgs; it is not used.
+
+**P1 (connection across the chiral gap).** Take the two chiral crossings `σ` (`L₊`) and
+`σ⁻¹` (`L₋`) as the two sheets. Prediction: the difference across them is a scalar times
+the smoothing, `σ − σ⁻¹ = h·1`, `h = q − q⁻¹`; more generally every chiral difference
+`σⁿ − σ⁻ⁿ` is `h` times a mirror-even element. Pass: both proved in Lean. Consequence to
+report either way: the off-diagonal "vev" in this reading is proportional to `h`, so it
+vanishes exactly when `q² = 1`. Fail: a chiral difference with no factor `h`.
+
+**P2 (Yukawa split as a clasp).** In `e² = [2]e` read the closed loop `[2] = q + q⁻¹`
+as the condensate (mass part, a vacuum scalar) and the open cup–cap `e` as the force vertex.
+Prediction: the closed part is mirror-even and nonzero at `q = 1` (equal to 2).
+Pass: proved in Lean. Note in advance: P1 and P2 give different vacuum scalars (`h` vs `[2]`);
+they cannot both be "the" vev, and I will report that rather than pick one.
+
+Neither test identifies a particle; both are readings.
