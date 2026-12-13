@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "crampe-poulain-dandecy2020",
+  "library": {
+    "docId": "arxiv-2001.11372v1",
+    "dir": "library/arxiv-2001.11372v1",
+    "pdf": "library/arxiv-2001.11372v1/2001.11372v1.pdf",
+    "stage": "sections",
+    "pages": 52,
+    "sections": 12
+  },
+  "type": "article",
+  "title": "Fused braids and centralisers of tensor representations of $U_q(gl_N)$",
+  "author": [
+    {
+      "family": "Crampé",
+      "given": "Nicolas"
+    },
+    {
+      "family": "Poulain d'Andecy",
+      "given": "Loïc"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2020
+      ]
+    ]
+  },
+  "number": "arXiv:2001.11372",
+  "URL": "https://arxiv.org/abs/2001.11372"
+}
