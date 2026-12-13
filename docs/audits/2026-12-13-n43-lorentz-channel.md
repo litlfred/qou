@@ -63,3 +63,21 @@ is a Reading. The corpus premise parameters were not mapped to $f$, $k$, $s$.
 N43 stays counted. Add to its statement: "The factor 1/2 between the premise and $\kappa = q-1$ is, in the Dirac
 reduction, equivalent to the Lorentz split of the well (balanced $V_S = -V_V$ versus one channel); the corpus
 operator does not fix that split. Clause (b) differs by $q^{-2}$, never 2." Sent to "Close the N-table choices".
+
+## The weight 1/[2] (owner question 2026-12-13 19:08Z: "does 1/[2] work? derivable?")
+Preregistration (pushed before the work): `computations/probes/n43_qdim_half/PREREGISTRATION.md`.
+Value: $1/[2]_q = 1/(q+q^{-1}) = 0.497290546$ at $q_0$, 0.54 % below 1/2; $\kappa = (q-1)/[2] = 0.0546913$ against the
+premise 0.0549893. It tends to 1/2 as $q \to 1$. Not chosen by any comparison.
+
+* **R1, doublet average** (divide by the quantum dimension $[2]$ of the spin-1/2 doublet): fails as a derivation for the
+  same reason as the classical 1/2; it needs an equal weight per state, which the projector algebra does not supply (PR 12216).
+* **R2, framed curl factor**: derived identity (Lean `QOU/MassTheory/SpinOrbitFramedCurlWeight.lean`, sorry-free,
+  axioms propext, Quot.sound). With the corpus two-row fibre value $z\,[2] = q^2$ (FramedTraceReading), the framed
+  curl factor at $N = 2$ is exactly $1/[2]$ for both signs: $(q^{-2}z)[2] = 1$, $(q^{2}(z-h))[2] = 1$
+  (`framed_pos_curl_weight`, `framed_neg_curl_weight`, `framed_curl_weight_sign_blind`). So $1/[2]$ is a corpus
+  object, the writhe-blind framed curl factor on the spin doublet, and $\kappa\,[2] = q-1$ is the q-analogue of the
+  premise $\kappa\cdot 2 = q-1$ (`kappa_qdim`).
+* **Not derived:** that the N43 spin-orbit weight equals that curl factor. This link is a Reading. It is the
+  natural one (spin-orbit is the twist of the spin ribbon, PR 11272), but nothing in the corpus forces it.
+
+Verdict: 1/[2] is a named candidate with a corpus meaning, $w = q^{-2}z_D$ on the two-row fibre; scope (a), N43 stays counted.
