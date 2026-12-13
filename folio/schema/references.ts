@@ -4236,6 +4236,12 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "ponce2016" },
   { id: "savrasov1996" },
   { id: "giustino2017" },
+  { id: "lusztig2025-canonical-bases-total-positivity" },
+  { id: "lusztig2025-history-canonical-basis" },
+  { id: "bruillard2017-fermionic-modular-16-fold" },
+  { id: "beliakova-blanchet-contreras2014-spin-modular" },
+  { id: "le2000-integrality-splitting" },
+  { id: "habiro2006-integral-form-sl2" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
