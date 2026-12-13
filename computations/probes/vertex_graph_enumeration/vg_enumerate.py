@@ -53,5 +53,5 @@ for n in range(2,8):
     if n<=7 and n>=2:
         pass
 res['Q2_Q3']=Q2
-print(json.dumps(res,indent=1))
-json.dump(res,open('results.json','w'),indent=1)
+if __name__=='__main__': print(json.dumps(res,indent=1))
+if __name__=='__main__': json.dump(res,open('results.json','w'),indent=1)

@@ -105,6 +105,18 @@ class VertexGraphComplete (R : Type*) [CommRing R] (n N : ℕ)
 
 with the counting theorems (nodes = n!, edges = n!(n−1), up = down) to be proved separately; they need no hypotheses. Lean work is the follow-up.
 
+## 5b. Owner scoping (12:04Z): "we just need the braid relations; these generate the higher actions"
+
+Relations used, nothing else: **R1** braid relation σ_iσ_{i+1}σ_i = σ_{i+1}σ_iσ_{i+1} and far commutation; **R2** Hecke quadratic σ_i² = hσ_i + 1, h = q − q⁻¹; **M1** Markov conjugation (classes = conjugacy); **M2** Markov stabilisation (add a strand with σ_n^±). Optional **R3** Temperley–Lieb quotient (convention D, the three-row weight y_(1³)=0), which at n=3 removes the sign block.
+
+Probes (exact, `higher_actions.py`, `markov_reduce.py`; scope (a)):
+
+- **Higher actions do not make new classes at fixed strand count.** At n=3, the products γ^k of the photon monomials (alphabet A1) have support on 4 of the 6 basis classes T_w at k=1 and on **all 6 from k=2 on**; none appear after. What grows is the coefficient: maximal h-degree 1, 3, 5, 7, 9, 11 for k=1..6, i.e. 2k−1. Powers of one generator obey T^k = a_k T + a_{k−1}, a_{k+1} = h a_k + a_{k−1} (verified exactly k ≤ 8). So under R1+R2 the "higher actions" are the same 6 vertex classes dressed with higher powers of h. This confirms the owner's claim in the finite form: **a finite generating set (σ_0, σ_1, with R1, R2) accounts for every higher term at n=3, as polynomial coefficients on a fixed finite basis.**
+- **Independent vertex classes after M1 and M2.** Class-level types (cycle-type pair, direction) that are not obtained by adding a fixed point from n−1: n=2: 2, n=3: 4, n=4: 10, n=5: 14, n=6: 28, n=7: 40 (total 2, 6, 16, 30, 58, 98). **They do not stop appearing**, so M2 alone does not give a finite generating set of vertex classes: each new strand adds new types. A finiteness statement needs the strand bound N (premise P3/P5) from outside the braid relations.
+- Wedderburn blocks with at most two parts (what R3 leaves): 2, 2, 3, 3, 4, 4 for n=2..7 (⌊n/2⌋+1). Cycle type and Wedderburn block are both labelled by partitions but are different labellings; I did not map vertex edges to block-level edges.
+
+**Conditional class (statement, not compiled):** `HigherActionsFinitelyGenerated N`: every γγ-generated word in B_n, n ≤ N, equals in H_n(q) a Z[h]-combination of the n! basis elements. This part is a theorem, not a hypothesis (it is the Hecke basis theorem); the hypothesis that remains is P3: all Lagrangian terms live at n ≤ N.
+
 ## 6. Next steps (proposals, not done)
 
 1. Compile and add the counting theorems and the class (needs the olean cache restore).
