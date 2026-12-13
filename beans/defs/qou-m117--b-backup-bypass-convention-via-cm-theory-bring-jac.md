@@ -38,3 +38,7 @@ Was in-progress with no bean update since 2026-07-25 and no main commit naming i
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+## 2026-12-13 — isogeny-degree set tested (scope-(a))
+Route-C ratio under the four entry-[j,j]=1 normalisations: 24.9997 (j=0), 25.0875, 25.1769, 25.2676; only j=0 is within 1e-4 of 25=5^2. All four sit near 8 pi=25.13 because the r_i spread is ~1%. Near-match is normalisation-specific; discrete set {5^m} stays support only. Prereg + result: docs/audits/2026-12-13-alpha-em-b2-isogeny-degree-set-prereg.md. Not closed.
