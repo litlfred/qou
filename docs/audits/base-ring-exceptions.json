@@ -241,17 +241,6 @@
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (15 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
-  "HeckeTemperleyLieb/QHeatKernelModeSet.lean": {
-   "field-class": 1,
-   "pr": "#11896 (base-ring sweep batch 3)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (7 errors; first: failed to synthesize HPow K ℤ ?m.12). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
-  },
-  "HeckeTemperleyLieb/QHeatKernelRecursion.lean": {
-   "field-class": 1,
-   "field-tactic": 1,
-   "pr": "#11896 (base-ring sweep batch 3)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (8 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
-  },
   "HeckeTemperleyLieb/SpringerCorrespondenceGLn.lean": {
    "field-class": 4,
    "pr": "#11438",
