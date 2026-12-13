@@ -92,7 +92,7 @@ trace condition.
 |---|---|---|
 | Lepton braid words (μ, e) | m_mu, m_tau_over_m_e | term definition |
 | Readout `U/ħ²` | m_mu | named choice (the textbook readout gives −Vol) |
-| (K-a) generation weight = trace on open-strand operators | m_tau_over_m_e | candidate term definition (owner to confirm) |
+| (K-a) generation weight = trace on open-strand operators | m_tau_over_m_e | term definition (owner card 2026-12-13 14:02Z) |
 | (K-b) equipartition of u | m_tau_over_m_e | conditional premise |
 | k = 14, c = 4 seesaw exponents | neutrino scale | selections (PR 14081) |
 
