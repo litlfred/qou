@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-13T12:29:44Z
-updated_at: 2026-12-13T22:10:37Z
+updated_at: 2026-12-13T22:20:51Z
 parent: qou-4iop
 ---
 
@@ -93,3 +93,7 @@ Expected: T6, T7 hold. What this does NOT show: that the Lie algebra itself (rat
 ## 2026-12-13 22:04Z owner card: Keep open, cite Jimbo bridge
 - Lean Part 5: class SchurWeylCommutant (no instance) + commutant_iff_mem_adjoin (derived iff). Block prop:sm-colour-schur-weyl-commutant (case c, Fulton–Harris L6 §6.1). Formalisation bean qou-apwi.
 - Owner asked which state space: V=K^3 is U_q(gl3) vector rep; framework fibre is U_q(sl2) K^2; convention D kills the (1,1,1) = colour-singlet Λ^3 channel, so (K^3)^{⊗3} is not the observable (GNS, two-row) state space. Tension offered to owner as a possible question block.
+
+
+## 2026-12-13 22:2xZ preregistration (pending owner card on aether category)
+Card cmsg_011bkBLBMGfXd4kzKFRJBWKuU89pRqNsy7Yi5Bx1une5Es: options 3 full tower HOMFLY skein (rec), 1 sl2⊠gl3, 2 gl6, 4 sl2 only. If 3: claim T8 = Ocneanu weight at the a=q^N (N=3) Markov point vanishes on every shape with >=4 rows, generic ring, general n (analogue of ocneanuWeight_conventionD_eq_zero_of_three_rows), and is nonzero on (1,1,1) at n=3. Literature: Ocneanu/Wenzl Markov weights; Crampé–Poulain d'Andecy Thm 4.4. Library: arxiv-2001.11372v1, arxiv-hep-th-9310078v1 ingested (sections stage; INDEX.md regeneration left out because summarize-library rewrote unrelated files).
