@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-13T12:29:44Z
-updated_at: 2026-12-13T20:23:40Z
+updated_at: 2026-12-13T20:30:39Z
 parent: qou-4iop
 ---
 
@@ -60,3 +60,11 @@ Literature: Furey 2016 arXiv:1611.09182 §6; Schur's lemma for sl3 standard rep 
 
 
 2026-12-13: option B result. T1, T2 and T3 all proved as preregistered (eq_smul_one_of_commute_chev, eq_smul_one_of_commute_psi, intertwine_conj_eq_zero), PR #14194. The matching is unique up to a scalar, and 3 and 3bar are inequivalent. Remaining: one identification bit, the sign of i, to be chosen by the owner.
+
+
+## 2026-12-13 20:32Z — owner tap B ('Prove what -i is, then choose'). PREREGISTERED before Lean.
+Hand check: fock(-i)(k) = (-i/2) * fock(i)(k+3) for k = 1,2,3. If that holds:
+- T4: fock (-i) (tIdx b) = (-i/2) • fock i (![4,5,6] b).
+- T5: extD D (fock i (![4,5,6] b)) = sum_a tripK (-i) D a b • fock i (![4,5,6] a). So psi(-i) is exactly the su3 action on Furey's level-2 (up-quark, charge 2/3) triplet in the basis fock 4,5,6.
+- Together with T3: Furey's level-1 (anti-down) and level-2 (up) triplets are inequivalent, i.e. 3bar vs 3.
+Expected: both hold.
