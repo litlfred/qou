@@ -11,9 +11,9 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-13T04:16:27Z",
-  "dcterms:modified": "2026-12-13T04:30:47Z",
+  "dcterms:modified": "2026-12-13T05:06:11Z",
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7l5v--o-qsl3-minimal-definition-pbw-normal-form-in-lean.md"
   },
-  "dcterms:description": "2026-12-13: step 1 done: OqMatDefs.lean (O_q(M_n) FRT quotient, relations, lift). Next: qdet for n=3, O_q(SL3), spanning by ordered monomials, then independence via a representation.\n\n2026-12-13 queued from Peter-Weyl thread: class SU3FundamentalWeights (w_{j+1}/w_j = q^2, h(u_ij S(u_kl)) = delta_il delta_jk w_j) as a named Conditional hypothesis; derive ratio from S^2(u_ij)=q^{2(i-j)}u_ij plus modularity. Needs first: qdet n=3, coproduct, antipode on O_q(SL3) (none exist yet in OqMatDefs)."
+  "dcterms:description": "2026-12-13: step 1 done: OqMatDefs.lean (O_q(M_n) FRT quotient, relations, lift). Next: qdet for n=3, O_q(SL3), spanning by ordered monomials, then independence via a representation.\n\n2026-12-13 queued from Peter-Weyl thread: class SU3FundamentalWeights (w_{j+1}/w_j = q^2, h(u_ij S(u_kl)) = delta_il delta_jk w_j) as a named Conditional hypothesis; derive ratio from S^2(u_ij)=q^{2(i-j)}u_ij plus modularity. Needs first: qdet n=3, coproduct, antipode on O_q(SL3) (none exist yet in OqMatDefs).\n\nStep 2: OqMatQdet.lean (qdet2, qdet3, qdet2_comm) pushed on PR 14012. Next: qdet3 centrality, coproduct, SU3FundamentalWeights."
 }

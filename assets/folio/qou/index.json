@@ -39763,6 +39763,16 @@
           "size": "12.3 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/CompactQuantumMetrics/OqSU2HaarDiagonal.lean",
+          "bytes": 9165,
+          "size": "9.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/CompactQuantumMetrics/OqSU2HaarDiagonalField.lean",
+          "bytes": 953,
+          "size": "953 B"
+        },
+        {
           "path": "quantum-observable-universe/lean/CompactQuantumMetrics/OqSU2HaarHankel.lean",
           "bytes": 2667,
           "size": "2.6 KB"
@@ -39801,6 +39811,11 @@
           "path": "quantum-observable-universe/lean/CompactQuantumMetrics/OqSU2PBW.lean",
           "bytes": 16205,
           "size": "15.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/CompactQuantumMetrics/OqSU2QuantumDimension.lean",
+          "bytes": 1619,
+          "size": "1.6 KB"
         },
         {
           "path": "quantum-observable-universe/lean/CompactQuantumMetrics/OqSU2RForm.lean",
