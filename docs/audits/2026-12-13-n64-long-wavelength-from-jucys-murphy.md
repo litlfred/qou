@@ -115,3 +115,22 @@ Lean: `folio/quantum-observable-universe/lean/QOU/Units/IsotropyFromPointGroup.l
 **What this does to N64.** The braid group's natural action on four directions is by permutations, and that alone leaves an anisotropic `b·(Σ k)²` term free. P-iso holds once the lattice point group acts irreducibly on vectors: the hypercubic group (permutations plus one reflection per axis) or `S₅` on the `A₄` hyperplane. So P-iso reduces to the choice of 4D point group, which the corpus does not yet fix. The per-axis reflection in the hypercubic case is the per-direction form of the bar reflection, so if the bar reflection is adopted per direction (§8), permutation symmetry plus that reflection gives P-iso.
 
 **Literature.** This is Schur's lemma applied to the vector representation, and the standard lattice-gauge statement that hypercubic symmetry restores rotation invariance at order `k²` (first broken at `k⁴` by `Σ k_μ⁴`). New here is only the check that permutations alone are not enough.
+
+## 10. Owner ruling and backups (T15, preregistered in `PREREGISTRATION-5.md`)
+
+**Ruling (2026-12-13, card tap "A: hypercubic"):** the 4D lattice point group is the hypercubic group. It is recorded in `docs/coordination/owner-rulings.md`.
+
+**Backups (T15, exact Reynolds averaging, `point_group_backup_probe.py`).** All three candidates behave the same at the orders N64 uses:
+
+| Group | order | invariant quadratics | invariant quartics |
+|---|---|---|---|
+| A hypercubic | 384 | 1 | 2 |
+| B `S₅` on the A₄ hyperplane | 120 | 1 | 2 |
+| B′ `S₅ × {±1}` (full A₄ lattice group) | 240 | 1 | 2 |
+
+So each gives an isotropic `k²` term and breaks rotation symmetry first at `k⁴`, by one extra quartic. The choice does not change the N64 error order. It decides only which reflection the corpus must supply: A needs the per-axis reflection, B needs none.
+
+**N64 after this thread:**
+- Error order and the whole error polynomial: derived (§1–7), using positivity only (§8).
+- Isotropy: follows from the ruled hypercubic group (§9).
+- The one conditional input: the per-axis reflection, that is, `conj:os-reflection-positivity-from-reeb`.
