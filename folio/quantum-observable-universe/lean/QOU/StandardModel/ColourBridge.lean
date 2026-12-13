@@ -4,7 +4,6 @@ import BraidKnotOctonion.TensorEmbeddingGL
 import Mathlib.Algebra.Lie.OfAssociative
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
-import QOU.EightfoldWay.FureyIdealTowerTest
 
 /-!
 # QOU.StandardModel.ColourBridge — the strengthened colour-action conjecture (option A)
@@ -31,7 +30,7 @@ Complexification of `su3 e` is not formalised in the corpus, so the classes are 
 abstract `g`.
 
 The `q`-free form `ColourBridgeQ` **is** instantiated by the octonion colour algebra
-(`FureyIdeal.colourBridgeQ_octonion`, last section). Over any field `K ∋ i` with `i² = −1`
+(`FureyIdeal.colourBridgeQ_octonion`, in `QOU.EightfoldWay.FureyIdealTowerTest`). Over any field `K ∋ i` with `i² = −1`
 (characteristic zero), `su3 e₁` acts on the Furey level-1 triplet `span_K(f₁, f₂, f₃) ≅ K³`
 (`FureyIdeal.psi`). The action is `ℚ`-linear, bracket-preserving and injective
 (`psi_bracket`, `psi_add`, `psi_smul`, `psi_injective`); its image is traceless
@@ -390,288 +389,56 @@ instance colourBridgeQ_sl3 (K : Type*) [CommRing K] : ColourBridgeQ K (slEnd K) 
   ⟨⟨(slEnd K).incl, fun _ _ h => Subtype.ext h,
     fun i => ⟨⟨⟨chevE i, chevE_mem_slEnd i⟩, rfl⟩, ⟨⟨chevF i, chevF_mem_slEnd i⟩, rfl⟩⟩⟩⟩
 
-end QOU.StandardModel.JimboColour
+/-! ## Kernel calculus for the octonion bridge
 
-/-! ## The octonion colour stabilizer is a colour bridge (bean `qou-z4wf`)
-
-The triplet kernel `tripK` of a derivation in `su3 e₁` is its matrix on the Furey level-1
-basis `f₁, f₂, f₃` (`FureyIdealTowerTest`). It defines `psi`, the action on `K³`. -/
-
-
-namespace QOU.Eightfold.FureyIdeal
-open QOU.MathlibExt.OctonionDerivations QOU.MathlibExt.DerivationRankNullity
-
-variable {K : Type*} [Field K] [CharZero K] {i : K}
-
-theorem extD_comp (A B : (Fin 8 → ℚ) →ₗ[ℚ] (Fin 8 → ℚ)) :
-    extD (K := K) (A ∘ₗ B) = extD A ∘ₗ extD B := by
-  apply LinearMap.pi_ext'
-  intro j
-  apply LinearMap.ext_ring
-  simp only [LinearMap.comp_apply, LinearMap.coe_single]
-  rw [← map_single (K := K) j, extD_map, extD_map, extD_map]
-  rfl
-
-theorem extD_add (A B : (Fin 8 → ℚ) →ₗ[ℚ] (Fin 8 → ℚ)) :
-    extD (K := K) (A + B) = extD A + extD B := by
-  apply LinearMap.pi_ext'
-  intro j
-  apply LinearMap.ext_ring
-  simp only [LinearMap.comp_apply, LinearMap.coe_single, LinearMap.add_apply]
-  rw [← map_single (K := K) j, extD_map, extD_map, extD_map]
-  funext k; simp
-
-theorem extD_smul (r : ℚ) (A : (Fin 8 → ℚ) →ₗ[ℚ] (Fin 8 → ℚ)) :
-    extD (K := K) (r • A) = (r : K) • extD A := by
-  apply LinearMap.pi_ext'
-  intro j
-  apply LinearMap.ext_ring
-  simp only [LinearMap.comp_apply, LinearMap.coe_single, LinearMap.smul_apply]
-  rw [← map_single (K := K) j, extD_map, extD_map]
-  funext k; simp
-
-
-/-- The colour triplet's Fock indices `1, 2, 3` (level 1). -/
-def tIdx : Fin 3 → Fin 8 := ![1, 2, 3]
-
-/-- Coordinates on level 1 in the basis `fock 1, fock 2, fock 3` (`level1_decomp`). -/
-def tCoord (x : Fin 8 → K) : Fin 3 → K := ![x 6 / 2, x 4 / 2, x 7 / 2]
-
-variable (i) in
-/-- The triplet kernel of a ℚ-linear endomorphism: column `b` is the level-1 coordinate
-vector of `extD A (fock (b+1))`. -/
-noncomputable def tripK (A : (Fin 8 → ℚ) →ₗ[ℚ] (Fin 8 → ℚ)) (a b : Fin 3) : K :=
-  tCoord (extD A (fock i (tIdx b))) a
-
-theorem tCoord_fock (a b : Fin 3) :
-    tCoord (fock i (tIdx b) : Fin 8 → K) a = if a = b then 1 else 0 := by
-  fin_cases a <;> fin_cases b <;> simp [tCoord, fock, tIdx]
-
-theorem extD_fock_expand (hi : i * i = -1) {D : Der𝕆} (hD : D ∈ su3 stdIm) (b : Fin 3) :
-    extD D.1 (fock i (tIdx b) : Fin 8 → K) = ∑ a, tripK i D.1 a b • fock i (tIdx a) := by
-  have hmem := extD_su3_mem_levelSpace (K := K) hD i
-    (fock_mem_level1 hi (tIdx b) (by fin_cases b <;> simp [tIdx]))
-  rw [level1_decomp hi hmem]
-  simp [Fin.sum_univ_three, tripK, tCoord, tIdx]
-
-theorem tripK_comp (hi : i * i = -1) (A : (Fin 8 → ℚ) →ₗ[ℚ] (Fin 8 → ℚ)) {D : Der𝕆}
-    (hD : D ∈ su3 stdIm) (a b : Fin 3) :
-    tripK i (A ∘ₗ D.1) a b = ∑ c, tripK i A a c * tripK i D.1 c b := by
-  unfold tripK
-  rw [extD_comp, LinearMap.comp_apply, extD_fock_expand hi hD b]
-  simp only [map_sum, map_smul]
-  simp only [tCoord, Fin.sum_univ_three]
-  fin_cases a <;> simp [tripK, tCoord, tIdx, fock] <;> ring
-
-/-- Real and imaginary partners in the triplet: `L(e₁) e_{pP b} = e_{pQ b}`. -/
-def pP : Fin 3 → Fin 8 := ![5, 2, 3]
-def pQ : Fin 3 → Fin 8 := ![6, 4, 7]
-
-omit [CharZero K] in
-theorem fock_tIdx_eq (b : Fin 3) :
-    (fock i (tIdx b) : Fin 8 → K) =
-      (2 * i) • (Pi.single (pP b) (1 : K) : Fin 8 → K) + (2 : K) • (Pi.single (pQ b) (1 : K) : Fin 8 → K) := by
-  funext k; fin_cases b <;> fin_cases k <;> simp [fock, tIdx, pP, pQ]
-
-/-- **The triplet kernel in ℚ-coordinates**: `tripK A a b = i·A_{pQ a, pP b} + A_{pQ a, pQ b}`. -/
-theorem tripK_eq (A : (Fin 8 → ℚ) →ₗ[ℚ] (Fin 8 → ℚ)) (a b : Fin 3) :
-    tripK i A a b =
-      i * (A (Pi.single (pP b) 1) (pQ a) : K) + (A (Pi.single (pQ b) 1) (pQ a) : K) := by
-  unfold tripK
-  rw [fock_tIdx_eq, map_add, map_smul, map_smul, ← map_single (K := K) (pP b),
-    ← map_single (K := K) (pQ b), extD_map, extD_map]
-  fin_cases a <;> simp [tCoord, pQ] <;> ring
-
-theorem tripK_add (A B : (Fin 8 → ℚ) →ₗ[ℚ] (Fin 8 → ℚ)) (a b : Fin 3) :
-    tripK i (A + B) a b = tripK i A a b + tripK i B a b := by
-  simp only [tripK_eq, LinearMap.add_apply, Pi.add_apply, Rat.cast_add]; ring
-
-theorem tripK_sub (A B : (Fin 8 → ℚ) →ₗ[ℚ] (Fin 8 → ℚ)) (a b : Fin 3) :
-    tripK i (A - B) a b = tripK i A a b - tripK i B a b := by
-  simp only [tripK_eq, LinearMap.sub_apply, Pi.sub_apply, Rat.cast_sub]; ring
-
-theorem tripK_smul (r : ℚ) (A : (Fin 8 → ℚ) →ₗ[ℚ] (Fin 8 → ℚ)) (a b : Fin 3) :
-    tripK i (r • A) a b = (r : K) * tripK i A a b := by
-  simp only [tripK_eq, LinearMap.smul_apply, Pi.smul_apply, smul_eq_mul, Rat.cast_mul]; ring
-
-/-- **The triplet kernel is a Lie homomorphism** on the colour algebra. -/
-theorem tripK_bracket (hi : i * i = -1) {D D' : Der𝕆} (hD : D ∈ su3 stdIm)
-    (hD' : D' ∈ su3 stdIm) (a b : Fin 3) :
-    tripK i (bracketDer D D').1 a b =
-      ∑ c, tripK i D.1 a c * tripK i D'.1 c b - ∑ c, tripK i D'.1 a c * tripK i D.1 c b := by
-  rw [bracketDer_coe, tripK_sub, tripK_comp hi _ hD', tripK_comp hi _ hD]
-
-/-- `1` and `i` are independent over `ℚ`. -/
-theorem rat_pair_eq_zero (hi : i * i = -1) (r s : ℚ) (h : i * (r : K) + (s : K) = 0) :
-    r = 0 ∧ s = 0 := by
-  by_cases hr : r = 0
-  · subst hr; simp at h; exact ⟨rfl, h⟩
-  · exfalso
-    have hrK : (r : K) ≠ 0 := by exact_mod_cast hr
-    have hiq : i = ((-s / r : ℚ) : K) := by
-      push_cast; field_simp; linear_combination h
-    have hsq : ((-s / r) * (-s / r) : ℚ) = -1 := by
-      have : (((-s / r) * (-s / r) : ℚ) : K) = ((-1 : ℚ) : K) := by
-        rw [Rat.cast_mul, ← hiq, hi]; simp
-      exact_mod_cast this
-    nlinarith [mul_self_nonneg (-s / r)]
-
-/-- A derivation has no `e_m`-component on `e_m`, `m ≠ 0` (ℚ-side). -/
-theorem der_compSelf {D : (Fin 8 → ℚ) →ₗ[ℚ] (Fin 8 → ℚ)} (hD : D ∈ Der𝕆) (m : Fin 8)
-    (hm : m ≠ 0) : D (Pi.single m 1) m = 0 := by
-  have hleib := mem_ker_leibnizDefect_iff.mp hD (Pi.single m 1) (Pi.single m 1)
-  simp only [octMulₗ_apply] at hleib
-  have h1 := derivation_annihilates_one hD
-  have hsq : octMul (Pi.single m 1) (Pi.single m 1) = -(Pi.single 0 1 : Fin 8 → ℚ) := by
-    funext k; fin_cases m <;> fin_cases k <;> simp [octMul] <;> exact absurd rfl hm
-  rw [hsq, map_neg, h1, neg_zero] at hleib
-  have hc := congrFun hleib 0
-  set y := D (Pi.single m 1) with hy
-  clear_value y
-  fin_cases m
-  · exact absurd rfl hm
-  all_goals (simp [octMul] at hc; first | exact (show y 1 = 0 by linarith) | exact (show y 2 = 0 by linarith) | exact (show y 3 = 0 by linarith) | exact (show y 4 = 0 by linarith) | exact (show y 5 = 0 by linarith) | exact (show y 6 = 0 by linarith) | exact (show y 7 = 0 by linarith))
-
-/-- **The colour algebra is unimodular on the triplet** (ℚ-side): the Leibniz rule on
-`e₂ · e₃ = e₅`, read in the `e₆` component, gives `D_{42} + D_{73} + D_{65} = 0`. -/
-theorem der_su3_trace {D : Der𝕆} (hD : D ∈ su3 stdIm) :
-    D.1 (Pi.single 2 1) 4 + D.1 (Pi.single 3 1) 7 + D.1 (Pi.single 5 1) 6 = 0 := by
-  have hl := mem_ker_leibnizDefect_iff.mp D.2 (Pi.single 2 1) (Pi.single 3 1)
-  simp only [octMulₗ_apply] at hl
-  have he : octMul (Pi.single 2 1) (Pi.single 3 1) = (Pi.single 5 1 : Fin 8 → ℚ) := by
-    funext k; fin_cases k <;> simp [octMul]
-  rw [he] at hl
-  have hc := congrFun hl 6
-  have a0 := der_comp0 D.2 2 (by decide); have b0 := der_comp0 D.2 3 (by decide)
-  have a1 := der_comp1 hD 2 (by decide) (by decide)
-  have b1 := der_comp1 hD 3 (by decide) (by decide)
-  simp [octMul] at hc
-  linarith
-
-/-- **The triplet kernel of a colour derivation is traceless.** -/
-theorem tripK_trace {D : Der𝕆} (hD : D ∈ su3 stdIm) : ∑ a, tripK i D.1 a a = 0 := by
-  simp only [Fin.sum_univ_three, tripK_eq]
-  have ht := der_su3_trace hD
-  have h4 := der_compSelf D.2 4 (by decide)
-  have h6 := der_compSelf D.2 6 (by decide)
-  have h7 := der_compSelf D.2 7 (by decide)
-  show i * (D.1 (Pi.single 5 1) 6 : K) + (D.1 (Pi.single 6 1) 6 : K) +
-      (i * (D.1 (Pi.single 2 1) 4 : K) + (D.1 (Pi.single 4 1) 4 : K)) +
-      (i * (D.1 (Pi.single 3 1) 7 : K) + (D.1 (Pi.single 7 1) 7 : K)) = 0
-  rw [h4, h6, h7]
-  have htK : ((D.1 (Pi.single 2 1) 4 + D.1 (Pi.single 3 1) 7 + D.1 (Pi.single 5 1) 6 : ℚ) : K)
-      = 0 := by rw [ht]; simp
-  push_cast at htK
-  linear_combination i * htK
-
-theorem Le_single_pP (b : Fin 3) : Le (Pi.single (pP b) 1) = Pi.single (pQ b) 1 := by
-  funext k; fin_cases b <;> fin_cases k <;> simp [Le, stdIm, octMul, pP, pQ]
-
-theorem Le_apply_pQ (z : Fin 8 → ℚ) (a : Fin 3) : Le z (pQ a) = z (pP a) := by
-  fin_cases a <;> simp [Le, stdIm, octMul, pP, pQ]
-
-theorem Le_apply_pP (z : Fin 8 → ℚ) (a : Fin 3) : Le z (pP a) = -z (pQ a) := by
-  fin_cases a <;> simp [Le, stdIm, octMul, pP, pQ]
-
-theorem vec_eq_zero_of {y : Fin 8 → ℚ} (h0 : y 0 = 0) (h1 : y 1 = 0)
-    (hP : ∀ a, y (pP a) = 0) (hQ : ∀ a, y (pQ a) = 0) : y = 0 := by
-  funext k
-  fin_cases k
-  · exact h0
-  · exact h1
-  · exact hP 1
-  · exact hP 2
-  · exact hQ 1
-  · exact hP 0
-  · exact hQ 0
-  · exact hQ 2
-
-/-- **Faithfulness**: a colour derivation with vanishing triplet kernel is zero. -/
-theorem eq_zero_of_tripK (hi : i * i = -1) {D : Der𝕆} (hD : D ∈ su3 stdIm)
-    (h : ∀ a b, tripK i D.1 a b = 0) : D = 0 := by
-  have hPQ : ∀ a b, D.1 (Pi.single (pP b) 1) (pQ a) = 0 ∧
-      D.1 (Pi.single (pQ b) 1) (pQ a) = 0 := fun a b =>
-    rat_pair_eq_zero hi _ _ (by rw [← tripK_eq]; exact h a b)
-  have hcomm : ∀ b, D.1 (Pi.single (pQ b) 1) = Le (D.1 (Pi.single (pP b) 1)) := fun b => by
-    rw [← Le_single_pP]
-    exact LinearMap.congr_fun (su3_comp_Le_eq_Le_comp hD) _
-  have hne0 : ∀ a, pP a ≠ 0 ∧ pP a ≠ 1 := fun a => by fin_cases a <;> decide
-  have hP : ∀ b, D.1 (Pi.single (pP b) 1) = 0 := fun b =>
-    vec_eq_zero_of (der_comp0 D.2 _ (hne0 b).1) (der_comp1 hD _ (hne0 b).1 (hne0 b).2)
-      (fun a => by rw [← Le_apply_pQ (D.1 (Pi.single (pP b) 1)) a, ← hcomm]; exact (hPQ a b).2) (fun a => (hPQ a b).1)
-  have hQ : ∀ b, D.1 (Pi.single (pQ b) 1) = 0 := fun b => by rw [hcomm, hP, map_zero]
-  have hone : D.1 (Pi.single 1 1) = 0 := by
-    have : (Pi.single 1 1 : Fin 8 → ℚ) = stdIm := by funext k; fin_cases k <;> simp [stdIm]
-    rw [this]; exact mem_su3_iff.mp hD
-  apply Subtype.ext
-  show D.1 = 0
-  apply LinearMap.pi_ext'
-  intro j
-  apply LinearMap.ext_ring
-  simp only [LinearMap.comp_apply, LinearMap.coe_single, LinearMap.zero_comp,
-    LinearMap.zero_apply]
-  fin_cases j
-  · exact derivation_annihilates_one D.2
-  · exact hone
-  · exact hP 1
-  · exact hP 2
-  · exact hQ 1
-  · exact hP 0
-  · exact hQ 0
-  · exact hQ 2
-
-end QOU.Eightfold.FureyIdeal
-
-namespace QOU.StandardModel.JimboColour
-
-variable {K : Type*} [Field K]
-
-theorem kerEnd_apply {ι : Type*} [Fintype ι] (k : ι → ι → K) (v : ι → K) (a : ι) :
+Brackets, sums, scalars and traces of kernel endomorphisms, and the root projection
+`kerEnd_poly_mem` used by `FureyIdeal.colourBridgeQ_octonion`. -/
+theorem kerEnd_apply {ι : Type*} [Fintype ι] (k : ι → ι → R) (v : ι → R) (a : ι) :
     kerEnd k v a = ∑ b, k a b * v b := rfl
 
-theorem kerEnd_injective {ι : Type*} [Fintype ι] [DecidableEq ι] {k l : ι → ι → K}
+theorem kerEnd_injective {ι : Type*} [Fintype ι] [DecidableEq ι] {k l : ι → ι → R}
     (h : kerEnd k = kerEnd l) : k = l := by
   funext a b
   have := congrFun (LinearMap.congr_fun h (Pi.single b 1)) a
   simpa [kerEnd_apply, Pi.single_apply] using this
 
-theorem kerEnd_lie (k l : Fin 3 → Fin 3 → K) :
+theorem kerEnd_lie (k l : Fin 3 → Fin 3 → R) :
     ⁅kerEnd k, kerEnd l⁆ = kerEnd (fun a b => kerMul k l a b - kerMul l k a b) := by
   rw [Ring.lie_def, Module.End.mul_eq_comp, Module.End.mul_eq_comp, kerEnd_comp, kerEnd_comp]
   ext v a
   simp [kerEnd_apply, sub_mul, Finset.sum_sub_distrib]
 
-theorem kerEnd_add (k l : Fin 3 → Fin 3 → K) :
+theorem kerEnd_add (k l : Fin 3 → Fin 3 → R) :
     kerEnd k + kerEnd l = kerEnd (fun a b => k a b + l a b) := by
   ext v a
   simp [kerEnd_apply, add_mul, Finset.sum_add_distrib]
 
-theorem kerEnd_smul (c : K) (k : Fin 3 → Fin 3 → K) :
+theorem kerEnd_smul (c : R) (k : Fin 3 → Fin 3 → R) :
     c • kerEnd k = kerEnd (fun a b => c * k a b) := by
   ext v a
   simp [kerEnd_apply, Finset.mul_sum, mul_assoc]
 
-theorem trace_kerEnd (k : Fin 3 → Fin 3 → K) :
-    LinearMap.trace K (Fin 3 → K) (kerEnd k) = ∑ a, k a a := by
+theorem trace_kerEnd (k : Fin 3 → Fin 3 → R) :
+    LinearMap.trace R (Fin 3 → R) (kerEnd k) = ∑ a, k a a := by
   have h : kerEnd k = ∑ a, ∑ b, k a b •
-      (LinearMap.proj (R := K) (φ := fun _ : Fin 3 => K) b).smulRight (Pi.single a (1 : K)) := by
+      (LinearMap.proj (R := R) (φ := fun _ : Fin 3 => R) b).smulRight (Pi.single a (1 : R)) := by
     ext v c
     fin_cases v <;> fin_cases c <;> simp [kerEnd_apply, Pi.single_apply, Fin.sum_univ_three]
   rw [h]
   simp [LinearMap.trace_smulRight, Fin.sum_univ_three]
 
 /-- Diagonal kernel. -/
-def dgK (d : Fin 3 → K) : Fin 3 → Fin 3 → K := fun a b => if a = b then d a else 0
+def dgK (d : Fin 3 → R) : Fin 3 → Fin 3 → R := fun a b => if a = b then d a else 0
 
-theorem kerEnd_lie_dgK (d : Fin 3 → K) (Y : Fin 3 → Fin 3 → K) :
+theorem kerEnd_lie_dgK (d : Fin 3 → R) (Y : Fin 3 → Fin 3 → R) :
     ⁅kerEnd (dgK d), kerEnd Y⁆ = kerEnd (fun a b => (d a - d b) * Y a b) := by
   rw [kerEnd_lie]
   congr 1
   funext a b
   fin_cases a <;> fin_cases b <;> simp [kerMul, dgK, Fin.sum_univ_three] <;> ring
 
-theorem kerEnd_poly_mem (S : LieSubalgebra K (Module.End K (Fin 3 → K))) (d : Fin 3 → K)
-    (Y : Fin 3 → Fin 3 → K) (hA : kerEnd (dgK d) ∈ S) (hY : kerEnd Y ∈ S) (c₁ c₂ c₃ c₄ : K) :
+theorem kerEnd_poly_mem (S : LieSubalgebra R (Module.End R (Fin 3 → R))) (d : Fin 3 → R)
+    (Y : Fin 3 → Fin 3 → R) (hA : kerEnd (dgK d) ∈ S) (hY : kerEnd Y ∈ S) (c₁ c₂ c₃ c₄ : R) :
     kerEnd (fun a b => (c₁ * (d a - d b) + c₂ * (d a - d b) ^ 2 + c₃ * (d a - d b) ^ 3 +
       c₄ * (d a - d b) ^ 4) * Y a b) ∈ S := by
   have h1 := S.lie_mem hA hY
@@ -686,191 +453,3 @@ theorem kerEnd_poly_mem (S : LieSubalgebra K (Module.End K (Fin 3 → K))) (d : 
   ring
 
 end QOU.StandardModel.JimboColour
-
-namespace QOU.Eightfold.FureyIdeal
-open QOU.MathlibExt.OctonionDerivations QOU.MathlibExt.DerivationRankNullity
-open QOU.StandardModel.JimboColour
-
-variable {K : Type*} [Field K] [CharZero K] {i : K}
-
-variable (i) in
-/-- The triplet action of the colour stabilizer on `K³`. -/
-noncomputable def psi (D : ↥(su3 stdIm)) : Module.End K (Fin 3 → K) := kerEnd (tripK i D.1.1)
-
-theorem psi_bracket (hi : i * i = -1) (D D' : ↥(su3 stdIm)) :
-    psi i ⟨bracketDer D.1 D'.1, bracketDer_mem_su3 D.2 D'.2⟩ = ⁅psi i D, psi i D'⁆ := by
-  unfold psi
-  rw [kerEnd_lie]
-  congr 1
-  funext a b
-  exact tripK_bracket hi D.2 D'.2 a b
-
-theorem psi_add (D D' : ↥(su3 stdIm)) : psi i (D + D') = psi i D + psi i D' := by
-  unfold psi
-  rw [kerEnd_add]
-  congr 1
-  funext a b
-  exact tripK_add _ _ a b
-
-theorem psi_smul (r : ℚ) (D : ↥(su3 stdIm)) : psi i (r • D) = (r : K) • psi i D := by
-  unfold psi
-  rw [kerEnd_smul]
-  congr 1
-  funext a b
-  exact tripK_smul r _ a b
-
-theorem psi_injective (hi : i * i = -1) : Function.Injective (psi i) := by
-  intro D D' h
-  have hk := kerEnd_injective h
-  have h0 := eq_zero_of_tripK hi (D - D').2 (fun a b => by
-    show tripK i (D.1.1 - D'.1.1) a b = 0
-    rw [tripK_sub, congrFun (congrFun hk a) b, sub_self])
-  exact sub_eq_zero.mp (Subtype.ext h0)
-
-theorem psi_mem_slEnd (D : ↥(su3 stdIm)) : psi i D ∈ slEnd K := by
-  show LinearMap.trace K (Fin 3 → K) (kerEnd (tripK i D.1.1)) = 0
-  rw [trace_kerEnd]
-  exact tripK_trace D.2
-
-variable (i) in
-/-- The `K`-Lie span of the triplet action. -/
-noncomputable def colourSpan : LieSubalgebra K (Module.End K (Fin 3 → K)) :=
-  LieSubalgebra.lieSpan K _ (Set.range (psi i))
-
-theorem psi_mem_colourSpan (D : ↥(su3 stdIm)) : psi i D ∈ colourSpan i :=
-  LieSubalgebra.subset_lieSpan ⟨D, rfl⟩
-
-theorem colourSpan_le_slEnd : colourSpan i ≤ slEnd K := by
-  rw [colourSpan, LieSubalgebra.lieSpan_le]
-  rintro _ ⟨D, rfl⟩
-  exact psi_mem_slEnd D
-
-theorem tripK7 (hi : i * i = -1) : tripK i (octDer 7).1 = dgK ![i, -i, 0] := by
-  obtain ⟨h1, h2, h3, -⟩ := octDer_fock_action (K := K) hi
-  funext a b
-  fin_cases b
-  · show tCoord (extD (octDer 7).1 (fock i 1)) a = _
-    rw [h1]; fin_cases a <;> simp [tCoord, fock, dgK] <;> ring
-  · show tCoord (extD (octDer 7).1 (fock i 2)) a = _
-    rw [h2]; fin_cases a <;> simp [tCoord, fock, dgK] <;> ring
-  · show tCoord (extD (octDer 7).1 (fock i 3)) a = _
-    rw [h3]; fin_cases a <;> simp [tCoord, dgK]
-
-theorem tripK10 (hi : i * i = -1) : tripK i (octDer 10).1 = dgK ![0, -i, i] := by
-  obtain ⟨-, -, -, h1, h2, h3, -⟩ := octDer_fock_action (K := K) hi
-  funext a b
-  fin_cases b
-  · show tCoord (extD (octDer 10).1 (fock i 1)) a = _
-    rw [h1]; fin_cases a <;> simp [tCoord, dgK]
-  · show tCoord (extD (octDer 10).1 (fock i 2)) a = _
-    rw [h2]; fin_cases a <;> simp [tCoord, fock, dgK] <;> ring
-  · show tCoord (extD (octDer 10).1 (fock i 3)) a = _
-    rw [h3]; fin_cases a <;> simp [tCoord, fock, dgK] <;> ring
-
-theorem tripK6_col (hi : i * i = -1) (a : Fin 3) :
-    tripK i (octDer 6).1 a 0 = ![0, -1, 0] a ∧ tripK i (octDer 6).1 a 1 = ![1, 0, 0] a := by
-  obtain ⟨-, -, -, -, -, -, h1, h2, -⟩ := octDer_fock_action (K := K) hi
-  constructor
-  · show tCoord (extD (octDer 6).1 (fock i 1)) a = _
-    rw [h1]; fin_cases a <;> simp [tCoord, fock]
-  · show tCoord (extD (octDer 6).1 (fock i 2)) a = _
-    rw [h2]; fin_cases a <;> simp [tCoord, fock]
-
-theorem tripK11_col (hi : i * i = -1) (a : Fin 3) :
-    tripK i (octDer 11).1 a 1 = ![0, 0, 1] a ∧ tripK i (octDer 11).1 a 2 = ![0, -1, 0] a := by
-  obtain ⟨-, -, -, -, -, -, -, -, h1, h2, -⟩ := octDer_fock_action (K := K) hi
-  constructor
-  · show tCoord (extD (octDer 11).1 (fock i 2)) a = _
-    rw [h1]; fin_cases a <;> simp [tCoord, fock]
-  · show tCoord (extD (octDer 11).1 (fock i 3)) a = _
-    rw [h2]; fin_cases a <;> simp [tCoord, fock]
-
-theorem i_pow (hi : i * i = -1) : i ^ 2 = -1 ∧ i ^ 3 = -i ∧ i ^ 4 = 1 ∧ i ^ 5 = i := by
-  have h2 : i ^ 2 = -1 := by rw [sq]; exact hi
-  refine ⟨h2, ?_, ?_, ?_⟩
-  · rw [pow_succ, h2]; ring
-  · rw [show (4 : ℕ) = 2 * 2 from rfl, pow_mul, h2]; ring
-  · rw [show (5 : ℕ) = 2 * 2 + 1 from rfl, pow_succ, pow_mul, h2]; ring
-
-theorem chevE0_mem (hi : i * i = -1) : chevE 0 ∈ colourSpan i := by
-  obtain ⟨h2, h3, h4, h5⟩ := i_pow hi
-  have hA : kerEnd (dgK ![i, -i, 0]) ∈ colourSpan i := by
-    rw [← tripK7 hi]; exact psi_mem_colourSpan ⟨octDer 7, octDer7_mem⟩
-  have hY : kerEnd (tripK i (octDer 6).1) ∈ colourSpan i :=
-    psi_mem_colourSpan ⟨octDer 6, octDer6_mem⟩
-  have := kerEnd_poly_mem _ _ _ hA hY (2 * i / 24) (1 / 24) (2 * i / 24) (1 / 24)
-  show kerEnd (eK 0) ∈ _
-  convert this using 2
-  funext a b
-  have hc := tripK6_col (K := K) hi a
-  obtain ⟨hc0, hc1⟩ := hc
-  fin_cases a <;> fin_cases b <;> (try simp at hc0 hc1) <;>
-    first
-    | (simp [eK, hc0, hc1]; done)
-    | (simp [eK, hc0, hc1]; ring_nf; done)
-    | (simp [eK, hc0, hc1]; ring_nf; simp [h2, h3, h4, h5]; done)
-    | (simp [eK, hc0, hc1]; ring_nf; simp [h2, h3, h4, h5]; ring_nf; done)
-
-theorem chevF0_mem (hi : i * i = -1) : chevF 0 ∈ colourSpan i := by
-  obtain ⟨h2, h3, h4, h5⟩ := i_pow hi
-  have hA : kerEnd (dgK ![i, -i, 0]) ∈ colourSpan i := by
-    rw [← tripK7 hi]; exact psi_mem_colourSpan ⟨octDer 7, octDer7_mem⟩
-  have hY : kerEnd (tripK i (octDer 6).1) ∈ colourSpan i :=
-    psi_mem_colourSpan ⟨octDer 6, octDer6_mem⟩
-  have := kerEnd_poly_mem _ _ _ hA hY (2 * i / 24) (-1 / 24) (2 * i / 24) (-1 / 24)
-  show kerEnd (fK 0) ∈ _
-  convert this using 2
-  funext a b
-  obtain ⟨hc0, hc1⟩ := tripK6_col (K := K) hi a
-  fin_cases a <;> fin_cases b <;> (try simp at hc0 hc1) <;>
-    first
-    | (simp [eK, fK, hc0, hc1]; done)
-    | (simp [eK, fK, hc0, hc1]; ring_nf; done)
-    | (simp [eK, fK, hc0, hc1]; ring_nf; simp [h2, h3, h4, h5]; done)
-    | (simp [eK, fK, hc0, hc1]; ring_nf; simp [h2, h3, h4, h5]; ring_nf; done)
-
-theorem chevE1_mem (hi : i * i = -1) : chevE 1 ∈ colourSpan i := by
-  obtain ⟨h2, h3, h4, h5⟩ := i_pow hi
-  have hA : kerEnd (dgK ![0, -i, i]) ∈ colourSpan i := by
-    rw [← tripK10 hi]; exact psi_mem_colourSpan ⟨octDer 10, octDer10_mem⟩
-  have hY : kerEnd (tripK i (octDer 11).1) ∈ colourSpan i :=
-    psi_mem_colourSpan ⟨octDer 11, octDer11_mem⟩
-  have := kerEnd_poly_mem _ _ _ hA hY (2 * i / 24) (-1 / 24) (2 * i / 24) (-1 / 24)
-  show kerEnd (eK 1) ∈ _
-  convert this using 2
-  funext a b
-  obtain ⟨hc0, hc1⟩ := tripK11_col (K := K) hi a
-  fin_cases a <;> fin_cases b <;> (try simp at hc0 hc1) <;>
-    first
-    | (simp [eK, fK, hc0, hc1]; done)
-    | (simp [eK, fK, hc0, hc1]; ring_nf; done)
-    | (simp [eK, fK, hc0, hc1]; ring_nf; simp [h2, h3, h4, h5]; done)
-    | (simp [eK, fK, hc0, hc1]; ring_nf; simp [h2, h3, h4, h5]; ring_nf; done)
-
-theorem chevF1_mem (hi : i * i = -1) : chevF 1 ∈ colourSpan i := by
-  obtain ⟨h2, h3, h4, h5⟩ := i_pow hi
-  have hA : kerEnd (dgK ![0, -i, i]) ∈ colourSpan i := by
-    rw [← tripK10 hi]; exact psi_mem_colourSpan ⟨octDer 10, octDer10_mem⟩
-  have hY : kerEnd (tripK i (octDer 11).1) ∈ colourSpan i :=
-    psi_mem_colourSpan ⟨octDer 11, octDer11_mem⟩
-  have := kerEnd_poly_mem _ _ _ hA hY (2 * i / 24) (1 / 24) (2 * i / 24) (1 / 24)
-  show kerEnd (fK 1) ∈ _
-  convert this using 2
-  funext a b
-  obtain ⟨hc0, hc1⟩ := tripK11_col (K := K) hi a
-  fin_cases a <;> fin_cases b <;> (try simp at hc0 hc1) <;>
-    first
-    | (simp [eK, fK, hc0, hc1]; done)
-    | (simp [eK, fK, hc0, hc1]; ring_nf; done)
-    | (simp [eK, fK, hc0, hc1]; ring_nf; simp [h2, h3, h4, h5]; done)
-    | (simp [eK, fK, hc0, hc1]; ring_nf; simp [h2, h3, h4, h5]; ring_nf; done)
-
-/-- The octonion colour triplet is a colour bridge. -/
-instance colourBridgeQ_octonion [Fact (i * i = -1)] : ColourBridgeQ K (colourSpan i) :=
-  ⟨⟨(colourSpan i).incl, fun _ _ h => Subtype.ext h, fun j => by
-    have hi : i * i = -1 := Fact.out
-    fin_cases j
-    · exact ⟨⟨⟨_, chevE0_mem hi⟩, rfl⟩, ⟨⟨_, chevF0_mem hi⟩, rfl⟩⟩
-    · exact ⟨⟨⟨_, chevE1_mem hi⟩, rfl⟩, ⟨⟨_, chevF1_mem hi⟩, rfl⟩⟩⟩⟩
-
-end QOU.Eightfold.FureyIdeal
