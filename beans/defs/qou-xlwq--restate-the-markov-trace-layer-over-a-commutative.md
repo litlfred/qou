@@ -2,7 +2,7 @@
 # qou-xlwq
 $schema: bean/1.0.0
 title: Restate the Markov-trace layer over a commutative ring
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -23,3 +23,7 @@ Field-only layer to restate over [CommRing R] (units where it divides; ring firs
 - QOU/BraidsAndKnots/JonesMarkovWenzl wenzlClosedForm (inverse hook q-integers)
 
 Exceptions tied to this work item (2026-12-11): MarkovQuotientCounit, OcneanuWeightRowColumn (wenzlWeight_row), QHeatKernelRate, QOU/BraidsAndKnots/MarkovTrace, HeckeRadicalIsTlKernel, KnotFactorSpectralDerivation, WenzlQmnSynergy, YLambdaClosedFormWenzlBridge. Done when the layer is over a ring and these entries shrink away (python3 scripts/base-ring-audit.py --shrink).
+
+
+## 2026-12-13 claim
+Claimed by the framed-trace thread (session 0151ZZJwte43x8L1kFZma3fr). Plan: one file per PR, JonesMarkovWenzl first, lean-direct verified.
