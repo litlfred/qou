@@ -8,7 +8,7 @@ tags:
     - sm-closure
     - forces-table
 created_at: 2026-12-13T12:23:42Z
-updated_at: 2026-12-13T12:51:11Z
+updated_at: 2026-12-13T12:59:12Z
 parent: qou-4iop
 blocking:
     - qou-bukc
@@ -37,3 +37,5 @@ Candidates preregistered on branch claude/project-thread-pi9k4k (computations/pr
 PR #14082, issue #14080 (2026-12-13).
 
 2026-12-13: owner card 'Y3 sandwich + JM element'. Conditional class YukawaCovariantReading (f6d178ed32). Conditional->Derived routes (2a83c10994): D forced by covariance + classical vanishing up to a central coefficient (centraliser cited, dim checked exactly); Yukawa = grading-odd part (Chamseddine-Connes 2007). Rows stay Conditional; Derived needs the covariance and grading premises from the corpus.
+
+2026-12-13 (9b5658ca45): tower premises in Lean: Δ3²=Δ2²J2 + centrality (covariance derived), OV centraliser count H2⊂H3 (basis hypothesis), chirality split = unique crossing idempotents. Open: general k; Higgs word and vertex counts; identification stays an ansatz.
