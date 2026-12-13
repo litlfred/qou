@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-13T12:29:44Z
-updated_at: 2026-12-13T18:00:01Z
+updated_at: 2026-12-13T20:08:53Z
 parent: qou-4iop
 ---
 
@@ -48,3 +48,12 @@ Still NOT shown (named choice, not a theorem): that this K^3 is the tower's 3-st
 - colourSpan_eq_slEnd: colourSpan i = slEnd K (via slEnd_le_of_chev, CommRing).
 - psi_basis_linearIndependent: images of any Q-basis of su3 e1 are K-linearly independent (finrank_slEnd = 8, finrank_su3_e1 = 8), i.e. K (x) su3 e1 = sl3(K).
 Remaining: only the identification of this K^3 with the tower's 3-strand colour space (a naming choice).
+
+
+## 2026-12-13 20:15Z — option B (owner tap 20:06Z): matching before identification. PREREGISTERED before any Lean is run.
+Claims to attempt (Lean, sorry-free):
+- T1 (generic CommRing, ColourBridge.lean): an endomorphism of R^3 commuting with chevE j, chevF j (j = 0,1) is a scalar.
+- T2 (FureyIdealTowerTest): any K-endomorphism of the triplet K^3 commuting with every psi i D is a scalar. So the coordinatisation tCoord of Furey's level-1 triplet, which carries the action onto the tower's Chevalley vectors, is unique up to a scalar.
+- T3: the triplets for i and -i (complex structures +L_e and -L_e) are inequivalent: any A with A psi_i(D) = psi_{-i}(D) A for D = octDer 7, octDer 10 is 0.
+Expected outcome: exactly one bit (3 vs 3bar, the sign of i) remains for the identification. If T3 fails, the bit vanishes and the identification is canonical up to scalar.
+Literature: Furey 2016 arXiv:1611.09182 §6; Schur's lemma for sl3 standard rep (Humphreys, Intro to Lie algebras §6, §21); 3 vs 3bar weights distinct (Fulton–Harris §12-13).
