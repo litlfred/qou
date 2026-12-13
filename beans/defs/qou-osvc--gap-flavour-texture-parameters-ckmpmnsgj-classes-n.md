@@ -34,3 +34,9 @@ Conjectures remain open, so this bean stays in-progress.
 - P9: separate weak braid parameter (N30 arms) keeps μ–τ exact; scope-(a) negative. μ–τ breaking needs H1 (non-involutive ν generator), H2 (non-self-adjoint, e.g. CP-twisted) or H3 (charged-lepton lift moves the common vector).
 - Not proved in Lean: the q₀ numbers (need interval arithmetic) and the P2b nilpotency / P9 H3 checks (need the √-entry seminormal matrices; archimedean).
 - Open: N57 = μ–τ breaking premise. Bean stays in-progress.
+
+## 2026-12-13 ~18:15Z — P10/P10b (commit f898dc69b)
+- P10: twist X = t1/t3 is inconsistent with G_e; breaks μ–τ, δ = 0 (scope-a negative).
+- P10b: CP = plain conjugation with plain t3 gives exact μ–τ reflection (θ23 = 45°, |sin δ| = 1) and a q0-deformed TM1 sum rule (±0.0049 shift by G_e lift kind). N57 narrows to one real angle; plain-generator choice (t3) and G_e lift kind stay named.
+- Lean MuTauReflectionRows.lean (sorry-free, T2).
+- Open: θ13 size; which G_e lift (strand 3 vs 4) in the Klein setting; θ23 = 45° vs upper octant ~2σ.
