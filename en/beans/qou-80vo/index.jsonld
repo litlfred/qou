@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-80vo",
+  "dcterms:title": "Diatomic lead: GS absorption count per molecule",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-12T17:13:57Z",
+  "dcterms:modified": "2026-12-13T02:42:30Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-mib7/",
+    "dcterms:identifier": "qou-mib7",
+    "dcterms:title": "Diatomic bond length and spectroscopic constants: derivation leads (issue 13793)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-80vo--diatomic-lead-gs-absorption-count-per-molecule.md"
+  },
+  "dcterms:description": "Bond order n alone does not separate bond lengths (bond-order findings). Needs a word per molecule beyond crossing count (InChI map PR 13822); blind set reserved for catalogue thread (PR 13854).\n\nNot runnable in-sample: word per molecule depends only on bond order. PR 13868."
+}

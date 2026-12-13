@@ -367,14 +367,14 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/8d84b36867f7a3357be01ca89a7cf206f654b5cd",
-  "sourceCommitSha": "8d84b36867f7a3357be01ca89a7cf206f654b5cd",
-  "sourceTree": "f53ffc52bab1cd11f1377b3c01c0306fdcf87f55",
-  "sourceCommitAt": "2026-12-12T15:10:25+01:00",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/8beac5f9eb267fe0c7312c4eef40e0ed3503d630",
+  "sourceCommitSha": "8beac5f9eb267fe0c7312c4eef40e0ed3503d630",
+  "sourceTree": "b66431b5bee96881b8d05462b78ed8bb561cbbe7",
+  "sourceCommitAt": "2026-12-13T02:53:29+01:00",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
-    "Skill": 130,
+    "Skill": 131,
     "Process": 6,
     "SequenceFlow": 65,
     "Lane": 11,
@@ -1491,6 +1491,18 @@
       "ambiguous": true
     },
     {
+      "@id": "https://litlfred.github.io/qou/skill/matrix-to-end",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "matrix-to-end",
+      "title": "Matrix to End",
+      "description": "Strangler technique (owner 2026-12-12): restate Lean Matrix statements over Module.End / LinearMap.trace / LinearMap.det, keep entry literals in a thin concrete file; applicability test, shard procedure, ranking.",
+      "instructionsPath": "skills/local/matrix-to-end.md",
+      "instructionLines": 137,
+      "hasInstructions": true,
+      "hasIOContract": false,
+      "ambiguous": true
+    },
+    {
       "@id": "https://litlfred.github.io/qou/skill/lean-proof-vacuity-audit",
       "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
       "name": "lean-proof-vacuity-audit",
@@ -1799,7 +1811,7 @@
       "title": "Strangler guard",
       "description": "Keep a finished strangler finished. Use when a commit or PR touches Lean or a ratchet baseline, when merging a qou PR, when a lean-qa ratchet goes red on main, or when starting or closing a strangler migration (transcendental boundary, per-theorem transcendental, generic base ring, MathlibExt namespace, divided powers, Coev routing, local classical use, pre-transcription functor boundaries T0..T5). Runs every strict lean-qa ratchet diff-scoped, so only crossings the change itself adds are reported, and refuses baseline growth.",
       "instructionsPath": "skills/local/strangler-guard.md",
-      "instructionLines": 164,
+      "instructionLines": 193,
       "hasInstructions": true,
       "hasIOContract": false,
       "ambiguous": true
@@ -15865,7 +15877,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 32931,
+      "fileCount": 33162,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -15897,7 +15909,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/references"
       ],
       "description": "The bibliography: one CSL-JSON entry per file, `<key>.json`, each a `folio-reference/v1` Reference node; folio/schema/references.ts loads them in its ORDER list and references.bib is generated from them (bean qou-l7pj).",
-      "fileCount": 2229,
+      "fileCount": 2235,
       "inSubgraph": "https://litlfred.github.io/qou/directory/references"
     },
     {
@@ -15931,7 +15943,7 @@
       ],
       "description": "Python computations and the witnesses they write (<name>.witness.json). A witness value is addressable in prose as {{ qou.computations.<witness>.<json path> }}, resolved once for the PDF, the blueprint and the site.",
       "readmePath": "computations/README.md",
-      "fileCount": 15108,
+      "fileCount": 15221,
       "inSubgraph": "https://litlfred.github.io/qou/directory/computations"
     },
     {
@@ -16218,7 +16230,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/lean"
       ],
       "description": "Lean sub-KG of the qou Lake package (libraries QOU, QOUBlocks and the chapter libraries in its lakefile). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route en/lean/qou/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
-      "fileCount": 8946,
+      "fileCount": 9150,
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean"
     },
     {

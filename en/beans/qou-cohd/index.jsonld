@@ -11,7 +11,7 @@
   "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:high",
   "dcterms:created": "2026-12-04T15:20:00Z",
-  "dcterms:modified": "2026-12-12T12:30Z",
+  "dcterms:modified": "2026-12-12T12:30:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-s028/",
     "dcterms:identifier": "qou-s028",
