@@ -37,6 +37,7 @@ import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.NoncommRing
 import QOU.MassTheory.SpinOrbitLorentzChannel
 
 namespace QOU.MassTheory.SpinOrbitGammaZeroGrading
@@ -153,5 +154,25 @@ theorem balanced_trace (V : R) : Matrix.trace (well V (-V)) = Matrix.trace (well
 /-- ... and the balanced lower value is twice the vector-only one. -/
 theorem balanced_lower (V : R) : well V (-V) 1 1 = 2 * well V 0 1 1 := by
   simp [well, Γ]; ring
+
+section NaturalShift
+
+/-! **F3: a natural (twist-built) term gives no spin-orbit source.** On an operator algebra `E`, an
+element `X` that commutes with the odd `D`, the well `M` and `Γ` (any function of the ribbon twist,
+which is natural, hence commutes with every equivariant morphism) commutes with the whole operator
+`a • D + M * Γ`, and adding it only adds `2 X Y + X²`: the Reeb cross term `a [D, M] Γ` inside `Y²`
+is unchanged and no new commutator appears. -/
+
+variable {E : Type*} [Ring E] [Algebra R E]
+
+theorem natural_commutes_operator {D M Γ' X : E} (a : R) (hD : X * D = D * X) (hM : X * M = M * X)
+    (hΓ : X * Γ' = Γ' * X) : X * (a • D + M * Γ') = (a • D + M * Γ') * X := by
+  rw [mul_add, add_mul, mul_smul_comm, smul_mul_assoc, hD, ← mul_assoc, hM, mul_assoc, hΓ, mul_assoc]
+
+theorem natural_shift_sq {Y X : E} (h : X * Y = Y * X) :
+    (Y + X) * (Y + X) = Y * Y + 2 * (X * Y) + X * X := by
+  rw [two_mul]; noncomm_ring; rw [h]; abel
+
+end NaturalShift
 
 end QOU.MassTheory.SpinOrbitGammaZeroGrading

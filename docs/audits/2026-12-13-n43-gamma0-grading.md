@@ -110,3 +110,27 @@ identity-coupled part, `−(1 + h²)/2`. That part is C-even, while a vector (ω
 vector exchange. It does not supply the vector half of the well. Even a positive here would still have
 needed a radial profile from outside the braid algebra. The next alternative named by the synthesis is a
 radial writhe density (F3 of PR 14181).
+
+## F3: a radial writhe density as the vector carrier
+
+Requested by the synthesis thread ("attack all"); the N43 thread was told, so the work does not run
+twice. Preregistration pushed before the run (commit 1facbefd0):
+[`computations/probes/n43_writhe_density/PREREGISTRATION.md`](../../computations/probes/n43_writhe_density/PREREGISTRATION.md).
+Exact sympy probe and witness are in that directory. Lean: `natural_commutes_operator` and
+`natural_shift_sq` in the same Lean file.
+
+| claim | outcome |
+|---|---|
+| W1: any function of the ribbon twist is `f(θ_{V_l})·1` on each spin block. It commutes with the equivariant `D` (Dąbrowski–Sitarz, `l = 1/2, 3/2`) and with `Γ`, so it adds no commutator and no spin-orbit source | holds (sympy; Lean `natural_commutes_operator`, `natural_shift_sq`) |
+| W2: a phase `χ(t, x)` gives `V⁰ = ∂_t χ` and `A = −∇χ` with `E = −∇V⁰ − ∂_t A = 0`, both for general `χ` and for `χ = t·w(r)` | holds (sympy) |
+| W3: no non-gauge `V⁰` with a gradient comes from the twist or from a writhe phase | holds |
+| W4 (side record): the twist on block `l` is `q^{2l(l+1)}·1`, a vector-channel term of `l(l+1)` type, not `l·s` | recorded |
+
+**Verdict (scope b, invariants: naturality and exactness).** The framing/writhe structure cannot carry
+the vector half of the well, in any of its forms. The twist is natural, so it is constant on each spin
+block and commutes with `D`. A radial writhe rate `w(r)` enters only together with the compensating
+vector potential `A = −t∇w`, and the pair has zero field strength, so it is a gauge transformation, not
+a well. This completes PR 14181's F1–F2 (static and constant framing) with the radial case. A vector
+well needs a time component that is not the time derivative of any phase, i.e. an independent field.
+The corpus defines none. N43 stays counted, and no corpus carrier for the vector half remains among
+C1, C3 and F3.
