@@ -25,3 +25,9 @@ Hecke generator σ with (σ − q)(σ + q⁻¹) = 0; turnback E := q − σ (so 
 
 ## Pass / interpretation
 No score promotes anything. A derivation counts only through D1–D4; the reading stays a conjecture. Scores are a comparison. If TL1 is within 0.2 points of L1 mean it is reported as "no accuracy cost"; otherwise the cost is reported. Nothing is wired without an owner card.
+
+## Addendum, 15:45Z (before any further computation): backup options, analytic only
+Requested by the owner (15:42Z "attack options?", "try.... and 1/4 => photon conjugates?"). No new score is computed for these; each is decided by an identity or by an existing result. Honesty note: the B3 Lean identity was compiled a few minutes before this addendum was written.
+- B1 (¼ and the photon wirings): test whether ¼ is "one wiring of four" or the degree ratio 3/12. Prediction: it is the degree ratio (proved port count); the wiring reading can only restate `BulkBondPortHalving` (K₄ bond = 4 wirings, bulk bond = a conjugate pair), it cannot derive it.
+- B2 (Gibbs / KMS, PR 12539): prediction: classical limit 3/8, so it cannot be the q-version of ½; tr(E) → ½. Scores cannot separate them (expect TL1 = the D1 decoy row of 12539 exactly).
+- B3 (Jones–Wenzl): prediction: tr(E/[2]) = 1/[2]² (→ ¼ at q = 1), so the port-count ¼ and the bulk ½ differ by exactly the loop value [2]. Lean, ring-level.
