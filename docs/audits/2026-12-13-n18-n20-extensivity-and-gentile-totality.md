@@ -188,6 +188,16 @@ two for `sl₂`, one for `sl₃` (cited, not re-proved). **Not shown:** that the
 follow-ups 4–5 is this ribbon bit. The ribbon bit acts by a sign on odd weights; the orientation bit is the
 mirror `q ↦ q⁻¹`. These are different operations, and identifying them would need an argument not given here.
 
+**Resolved the same day (owner "go", 22:07Z): they are different bits.** `TwistTorsor.inv_twist_tensor_rev`:
+the inverse twist `θ⁻¹` (what the mirror produces) is a balancing twist for the *reversed* braiding
+`β_{Y,X}⁻¹`. `doubleBraiding_sq_of_inv_balanced`: if `θ⁻¹` were balancing for the *same* braiding, every
+double braiding would square to the identity. For `U_q(sl₂)` at `q` not a root of unity the double braiding
+on `V ⊗ V` has eigenvalues `q²`, `q⁻⁶` up to normalisation, not an involution, so the mirror is not a ratio
+of twists. Verdict: the orientation bit chooses the braiding (`β` or its reverse); the ribbon bit
+(Snyder–Tingley's `ℤ/2`) chooses the twist for a fixed braiding. They are independent, giving four
+combinations, and the polarisation of follow-ups 4–5 is tied to the orientation (braiding) bit, not to the
+ribbon bit. The count of named choices does not change.
+
 All three files: lean-direct exit 0 with `-DautoImplicit=false`; axioms `propext, Classical.choice,
 Quot.sound`; strangler ratchet diff clean.
 
