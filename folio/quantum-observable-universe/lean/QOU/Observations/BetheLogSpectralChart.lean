@@ -77,6 +77,13 @@ theorem lerch_stage (z a : K) (N : ℕ) :
   congr 1
   refine sum_congr rfl fun k _ => ?_
   ring
+/-- The second equation of the Lerch system, at every stage: applying `(k + a)` termwise
+(the action of `z d/dz + a` on `z^k`) turns the stage into the geometric stage,
+`Σ_{k<N} (k+a) · z^k/(k+a) = Σ_{k<N} z^k`, whenever no `k + a` vanishes. -/
+theorem lerch_euler_stage (z a : K) (N : ℕ) (ha : ∀ k : ℕ, (k : K) + a ≠ 0) :
+    ∑ k ∈ range N, ((k : K) + a) * (z ^ k / (k + a)) = ∑ k ∈ range N, z ^ k := by
+  refine sum_congr rfl fun k _ => ?_
+  field_simp [ha k]
 end Lerch
 
 /-- Lerch functional equation for the sums: if `Σ z^k/(k+1+a)` has sum `S`,

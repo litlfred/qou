@@ -22,3 +22,8 @@ Date 2026-12-13. Owner card: "Literature: period, transcendence". Scope (a). Lit
 ## Not proved (stated as reading or sketch)
 - The Bethe-log integral itself lives at real t in (0,1) (below threshold), i.e. on the tanh side. That the continuum Coulomb density's arctan factor is the circular side of the same chart variable is a reading by analytic continuation across threshold, not checked against a source.
 - Bound-state share of the measure (6.8% of mass, -0.077 of a log-moment of about 15.9), computed at 30 digits from the exact Lyman oscillator strengths; the f-formula is quoted, not derived.
+
+## Phi and the corpus functional-equation infrastructure (owner pointer, 14:58Z)
+- Phi(n,t)/(-nt) = L(x^2, -nt) with L(z,a) = sum_k z^k/(k+a) satisfies a holonomic pair: the shift L(z,a) = 1/a + z L(z,a+1) (lerch_stage, lerch_shift) and the Euler equation (z d/dz + a) L = 1/(1-z) (lerch_euler_stage, at every stage). These are the two commuting equations that QOU.ShiftCocycle (cocycle_of_solution) is written for, but the shift is affine (inhomogeneous), so the cocycle theorem there, stated for multiplicative equations f(sigma x) = A x * f x, does not apply as is; the matching form is the additive (digamma-type) telescoping g(a) - g(a+1) = z^a/a for g(a) = z^a L(z,a). Not formalised.
+- At z = 1 the regularised series is the digamma function, sum_k (1/(k+a) - 1/(k+1)) = -psi(a) - gamma, whose shift psi(a+1) = psi(a) + 1/a is the same telescoping. The corpus Gamma located-cut layer (Core/GammaStep, Core/GammaAtlas, Zeta/* of PR 12569) is the natural home for that limit. Not connected here.
+- The stage-wise statements match the corpus located-cut style (Transcendental/Bridges/Periods/Arctan): each finite stage is an exact identity over any field.
