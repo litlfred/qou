@@ -25,9 +25,17 @@ export default definition({
     "lack2004",
     "cooper-long1997",
     "bigelow1999",
+    "birkhoff1937",
+    "johnstone2002",
+    "milne2013",
   ],
   examples: ["ex:quantum-universe-su2"],
   authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-13",
+      body: "Axiom (4) causal vacuum presheaf and model condition (3) causal chirality descent added on the owner's card \"QU site, QU-model axioms\" and instruction \"pullback as far as you can on each.  lean prove all\" (2026-12-13). Lean: `QOU.PreTranscription.T0ChiralityPullback.MonoidPresheaf` (QU level), `QOU.PreTranscription.T0CausalChiralitySheaf.VacuumPresheaf` with `ChiralityDescent` (model level), linked by `toMonoidPresheaf`, `rootUnit`, `descent_both_levels`. Neither is yet a field of the Lean QU structures. PR 14117.",
+    },
     {
       kind: "status",
       date: "2026-12-01",

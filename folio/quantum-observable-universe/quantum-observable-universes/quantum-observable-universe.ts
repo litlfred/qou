@@ -18,13 +18,19 @@ export default definition({
     "def:snake-identity",
     "unital-groebner-bases:def:admissible-system",
   ],
-  cites: ["reshetikhin-turaev1990", "johnstone2002", "milne2013"],
+  cites: ["reshetikhin-turaev1990"],
   examples: ["ex:qou-su2", "ex:c-quantum-observable-universe", "ex:c-quantum-universe", "rem:yekutieli-stokes"],
   rendered: [
     { mime: "image/svg+xml", url: "rendered/quantum-observable-universe-0.svg", blockIndex: 0, hash: "6d717475f32e" },
     { mime: "image/svg+xml", url: "rendered/quantum-observable-universe-1.svg", blockIndex: 1, hash: "198957633587" },
   ],
   authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-13",
+      body:
+        "Condition 6 moved off this definition the same day (owner card \"QU site, QU-model axioms\"; owner 19:03Z \"pullback as far as you can on each.  lean prove all\"): the causal vacuum presheaf is axiom (4) of def:quantum-universe and chirality descent is condition (3) on its models; this definition inherits both. Lean: QOU/PreTranscription/T0ChiralityPullback.lean. PR 14117.",
+    },
     {
       kind: "note",
       date: "2026-12-13",

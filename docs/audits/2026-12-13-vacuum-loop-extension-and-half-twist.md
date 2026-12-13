@@ -223,3 +223,20 @@ the cocentre HH₀(Hₙ(q)) = Hₙ/[Hₙ,Hₙ], which is the skein module of the
 tr_M(xy) pairs HH₀ with the centre HH⁰ = Z(Hₙ), split by partitions with weights y_λ.
 Knot convolution (stack, then close) is the product read through this pairing. Bring's H¹ enters only
 through the S₅ monodromy, not as a home for single words. This revises §8a's suggestion.
+
+## 8c. Pulling chirality descent back to QU (2026-12-13)
+
+Owner card "QU site, QU-model axioms", then "pullback as far as you can on each. lean prove all".
+A QU has no addition, so End(1) is a commutative monoid; the furthest pullback of each piece is:
+
+| piece | level | Lean (`T0ChiralityPullback.lean`) |
+|---|---|---|
+| causal prefix site | QU (temporal order) | `T0PrefixCausalSite` |
+| presheaf of End(1) | QU, as monoids (axiom 4) | `MonoidPresheaf` |
+| units and inversion, natural | QU | `units`, `units_res_inv` |
+| unit gluing from monoid gluing | QU | `units_binaryGluing` |
+| ring presheaf keeping δ (R) | QU model over R (condition 3) | `VacuumPresheaf`, `toMonoidPresheaf` (same presheaf of sets, `rfl`) |
+| roots and their gluing (G) | QU model | `ChiralityDescent`, `roots_binaryGluing` |
+| root ↦ unit, partner ↦ inverse | links the levels | `rootUnit`, `rootUnit_partner`, `rootUnit_res`, `rootUnit_injective` |
+
+All sorry-free (axioms propext, Quot.sound). Not yet fields of the Lean QU / QUModel structures.

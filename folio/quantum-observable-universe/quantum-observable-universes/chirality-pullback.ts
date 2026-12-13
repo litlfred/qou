@@ -1,0 +1,17 @@
+import { proposition } from "../../schema/builders";
+
+export default proposition({
+  label: "prop:chirality-pullback",
+  title: "Chirality descent pulled back to the quantum universe",
+  tags: ["chirality", "causal-filtration", "sheaf", "pre-transcription"],
+  lean: {
+    ref: "qou:QOU.PreTranscription.T0CausalChiralitySheaf.VacuumPresheaf.descent_both_levels",
+    validation: "not_checked",
+  },
+  uses: ["prop:causal-chirality-sheaf"],
+  cites: ["johnstone2002", "milne2013"],
+  proofs: ["prf:chirality-pullback"],
+  authorNotes: [
+    { kind: "note", date: "2026-12-13", body: "Owner 2026-12-13: card \"QU site, QU-model axioms\" and \"pullback as far as you can on each.  lean prove all\". Lean: QOU/PreTranscription/T0ChiralityPullback.lean, sorry-free, axioms propext and Quot.sound. PR 14117." },
+  ],
+});

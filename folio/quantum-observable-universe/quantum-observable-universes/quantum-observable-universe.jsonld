@@ -26,9 +26,7 @@
     "papers/quantum-observable-universe/blocks/rem-yekutieli-stokes"
   ],
   "cites": [
-    "references/reshetikhin-turaev1990",
-    "references/johnstone2002",
-    "references/milne2013"
+    "references/reshetikhin-turaev1990"
   ],
   "tags": [
     "quantum",

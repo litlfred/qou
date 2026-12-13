@@ -170,6 +170,8 @@ export default chapter({
         "component-chirality-gluing-proof",
         "causal-chirality-sheaf",
         "causal-chirality-sheaf-proof",
+        "chirality-pullback",
+        "chirality-pullback-proof",
         "q-gaussian-obstruction-at-q0",
         "q-gaussian-obstruction-at-q0-proof",
         "substrate-line-bundle",

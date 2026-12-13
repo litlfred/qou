@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-chirality-pullback",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:chirality-pullback",
+  "kind": "proposition",
+  "title": "Chirality descent pulled back to the quantum universe",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-causal-chirality-sheaf"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-chirality-pullback"
+  ],
+  "cites": [
+    "references/johnstone2002",
+    "references/milne2013"
+  ],
+  "tags": [
+    "chirality",
+    "causal-filtration",
+    "sheaf",
+    "pre-transcription"
+  ],
+  "leanRef": "qou:QOU.PreTranscription.T0CausalChiralitySheaf.VacuumPresheaf.descent_both_levels",
+  "text": "chirality-pullback.md",
+  "provenance": "authored"
+}
