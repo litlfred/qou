@@ -225,3 +225,24 @@ Preregistration: `computations/probes/h_order_dimension/PREREGISTRATION.md`, com
 Verdict. H1 (dim = 4 + (order − base)) fails; H2 (some order cut separates dim ≤ 4 from dim 6) fails, since the largest order at dimension 4 is 2 and the smallest at dimension 6 is 2. The same element V·V is read as dimension-6 ψ⁴ in PR 14068 and as dimension-4 WWWW here, so dimension is a property of the reading (decoration), not of the word. h-order counts vertex words, i.e. coupling order. Scope (a): this concerns these readings; a decoration that fixes one reading per word could change it.
 
 What does survive, proved in Lean (`VertexGraphCompleteness.lean`, section HCut, sorry-free, axioms ⊆ propext, Quot.sound): if a product of h-multiples is not divisible by h^(K+1), it has at most K factors (`length_le_of_hcut`), and with at most s strands per factor the total strand count is at most K·s (`strands_le_of_hcut`). So "truncate at fixed h-order" is a valid finiteness cut, and it is one the corpus already uses, but its list is ordered by coupling order and mixes mass dimensions. It is not the renormalisable (dim ≤ 4) list, so `PowerCountingCut` is not replaced by it.
+
+## 10. Decorated finite enumeration at D = 4 against the 27 rows (preregistered, passes)
+
+Preregistration: `computations/probes/decorated_enumeration/PREREGISTRATION.md` (committed a916d9f2a, before the run). Probe: `decorated_enumeration.py`; results `decorated_enumeration_results.json` (D = 4) and `decorated_enumeration_d5_control.json` (D = 5). Exact integer arithmetic; invariants counted by the Weyl-group formula on weight multisets of Lorentz × SU(3) × SU(2), hypercharge summed to zero. Runtime under 1 s.
+
+Premises: P1 matter Λ^even(colour ⊕ weak*) with Y = b/2 − a/3 (N35/N36, N37 sign, `window_complete`); P2 SU(3) × SU(2) × U(1)_Y with the colour ε invariant (N34); P3 one scalar doublet on one weak strand (1,2,+1/2), the single-doublet premise of rows 21–23, not forced by P1; P4 PowerCountingCut D = 4; P5 h.c. counted once, IBP, no equations of motion.
+
+| result | value |
+|---|---|
+| distinct classes (h.c. paired) | 18 |
+| rows 1–27 produced | all 27, **0 misses** |
+| rows 11–20 (gauge currents) | 10 pairs (field, group): Q×3, u^c×2, d^c×2, L×2, e^c×1, ν^c none |
+| invariant multiplicity of every class | 1 |
+| extras | exactly the three predicted: the constant (dimension 0), θ for SU(2), θ for U(1) |
+| unmapped classes | none |
+
+The extras are dropped in the SM for reasons outside the enumeration (the constant is not a vertex; the U(1) θ is a total derivative with no topological charge on R⁴; the SU(2) θ is removable with the B+L anomaly). No other class appears.
+
+Control at D = 5: the only new non-derivative classes are L L H H (the Weinberg operator, once, agreeing with the corpus's `exhaustive_matter_higgs_singlets_d4_and_d5`) and ν^c ν^c H†H; the derivative classes H L ν^c† D (×2) and ν^c ν^c D² are equation-of-motion redundant, which P5 does not remove.
+
+**What this shows, and what it does not.** Given P1–P5, the 27 rows are the complete list of renormalisable terms, and the list is produced, not declared (in `StandardModelCompletenessAndObstructions.lean` it is declared by hand as `QouOperatorClass`). The selection comes entirely from the labels (P1–P3) and the cut (P4). **The braid relations and the Hecke structure play no role in this count at D = 4**: every class has multiplicity 1, and no vertex-graph fact entered. So "enumerate the Lagrangian from the vertex graph" reduces, at D = 4, to "enumerate from the decoration plus power counting". The vertex graph would matter only for what the corpus adds beyond these premises (couplings, the h-order structure of §9). Premises not derived here: P3 (why one doublet, and why on a weak strand) and P4 (the cut, a new row for the N-table). No Lean was added for the count: it is a character computation, and the Yukawa part is already a `decide` exhaustion in the corpus file named above.
