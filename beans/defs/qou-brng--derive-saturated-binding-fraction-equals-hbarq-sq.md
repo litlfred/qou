@@ -8,7 +8,7 @@ tags:
     - compute-accuracy
     - reorg-2026-10-04
 created_at: 2026-08-21T15:05:00Z
-updated_at: 2026-12-13T16:34:07Z
+updated_at: 2026-12-13T23:52:00Z
 parent: qou-v2om
 ---
 
@@ -3667,3 +3667,8 @@ Still open; do not close (rule 13a).
 
 
 2026-12-13 (later, PR #14137 a282bdd0d): exact route average over all 6^A strand assignments (cells conjugated by S3 permutation braids; a Reading). 4He -10.3/-12.6 %, 6Li prism -5.9/-6.1 % vs AME (lift +/-). Attack 1 on averaged cells: c3bar ~ +0.64 bond, band R-1 +0.29..+0.37 vs observed +0.09..+0.03, rising with A: still negative. Open: derive the lift/average; bulk overshoot of the triangle term.
+
+## 2026-12-13T23:52:00Z: F1/F2 negatives from the Müger-centre thread (PR 14208, merged 2026-12-13T23:51Z, merge 9d3f4a6917)
+- **F1 (scope a):** the third-order cluster term b3 is 0 when the strands are disjoint and negative otherwise. The Mayer wall stands; this route does not give b3 > 0.
+- **F2 (scope a):** α is nearly transparent to α (|δ| ≤ 0.032 in every labelling) but not to a nucleon (up to 0.129); the effect scales like ln²q. Transparency does not supply the missing binding term.
+- Paper: prop:vacuum-restriction-braided and rem:transparency-does-not-give-restriction. Thread: "Prove restriction via the Müger centre" (cmsg_011bkBLBMGfXd4kzKFRJBWKuG9VKoMM4GHDqjjhge95g75). Open conjecture work stays open; this bean is not closed.
