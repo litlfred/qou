@@ -18,10 +18,13 @@ Reading: the +0.83 % at a = 1/2 is not explained by a closed form on this menu; 
 * **Not changed here** (listed for the owner of each): `coulomb_alpha_one_radius_probe.py:75`, `skin_probe.py:35`, `one_radius_law_probe.py:103,120`. Their recorded medians (law H 4.85 %) should be re-checked; I did not rerun them.
 * Cause (which commit flipped the default) not isolated: `git log -S` shows only the latest commit touching the file.
 
-## 3. Recheck of the other three probes (coordinator request)
-| probe | old committed witness | after `cell="one"` | verdict |
+## 3. Recheck of the other three probes
+Convention check: the published table in `2026-12-04-coulomb-alpha-one-radius-and-quasispin-preformation.md` (c = 1: ³H/³He +24.2 %, ⁷Li/⁷Be +27.8 %, c_req 1.242 and 1.278) is reproduced exactly by `cell="one"` (0.9482 MeV at ³H/³He), and **not** by the default `q0sq` (0.7696 MeV). So every probe that divides by its own c needs `cell="one"`, and the committed witnesses of the three probes below had been regenerated with the wrong numerator (the default had become `q0sq`). The audit text was right; the committed witnesses were not.
+
+| probe | committed witness (drifted) | after `cell="one"` | matches the original audit? |
 |---|---|---|---|
-| `one_radius_law_probe` (law H) | H 14.90 %, L2 12.52 %, H1 false | **H 4.848 %**, L2 7.784 %, H1 true | drift in the witness only; the bean's 4.85 % was right and is reproduced |
-| `skin_probe` | L2 12.52 %, T1 7.45 %, T3 6.52 %, K1 true, K4 false | L2 7.784 %, T1 16.27 %, T3 17.80 %, **K1 false, K4 true** | the recorded skin result flips: T3 is worse than L2, so the FCC-core + skin lead fails on the mirror median |
-| `coulomb_alpha_one_radius_probe` | dEC_c1 0.7696, err +0.76 %, c_req 1.0076 | not changed | **unresolved**: `cell="one"` now gives 0.9482 there, so the old "c = 1" number matches today's `q0sq` cell, not `one`. The probe's meaning of "production c = 1" needs the owner; I left its code and witness as committed. |
-Fixed here: law H and skin (code + witnesses). The c_req = 1.0076 and the α-touching claims built on that witness are unverified until the third is settled.
+| `one_radius_law_probe` (law H) | H 14.90 %, L2 12.52 %, H1 false | **H 4.848 %**, L2 7.784 %, H1 true | yes (4.85 %, 7.8 %) |
+| `skin_probe` | L2 12.52 %, T1 7.45 %, T3 6.52 %, K1 true, K4 false | L2 7.784 %, T1 16.27 %, **T3 17.80 %**, K1 false, K4 true | yes (addendum 2: K1, K2, K3 fail, K4 holds) |
+| `coulomb_alpha_one_radius_probe` | dEC_c1 0.7696, err +0.76 %, c_req 1.0076 (³H/³He) | dEC_c1 0.9482, c=1 err +24.15 %, c=q0² err +0.763 %, c_req 1.2415 | yes (+24.2 %, +0.76 %, 1.242) |
+
+Conclusions. (a) The "T3 6.5 % beats L2" lead existed only in the drifted witness; the audit's recorded negative stands. No content block, bean or audit quotes the 6.5 % or the c_req 1.0076 (grep of `folio/`, `docs/`, `beans/`). (b) The α-WKB columns do not use the mirror numerator and did not move. (c) Headline numbers that change in the committed witnesses: law H 14.90 % to 4.848 %, skin T3 6.52 % to 17.80 %, ³H/³He c_req 1.0076 to 1.2415. No number in prose changes.
