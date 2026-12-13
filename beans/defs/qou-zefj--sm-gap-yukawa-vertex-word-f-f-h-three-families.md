@@ -8,7 +8,7 @@ tags:
     - sm-closure
     - forces-table
 created_at: 2026-12-13T12:23:42Z
-updated_at: 2026-12-13T12:31:08Z
+updated_at: 2026-12-13T12:51:11Z
 parent: qou-4iop
 blocking:
     - qou-bukc
@@ -35,3 +35,5 @@ Done when also: dim-6 classes psi^2H^3 and psi^2XH (PR 14068 gaps) have a candid
 Candidates preregistered on branch claude/project-thread-pi9k4k (computations/probes/yukawa_covariant_vertex/). Key exact result: Y3 = Pi_L(s0) s1^8 Pi_R(s0) = h * Pi_L(s0) s1 (s1^6+s1^4+s1^2+1) Pi_R(s0), so the chirality flip through the Higgs word vanishes classically. Not Higgs-specific: any even power (pure braid) gives the same; odd power does not. Reading only, nothing wired.
 
 PR #14082, issue #14080 (2026-12-13).
+
+2026-12-13: owner card 'Y3 sandwich + JM element'. Conditional class YukawaCovariantReading (f6d178ed32). Conditional->Derived routes (2a83c10994): D forced by covariance + classical vanishing up to a central coefficient (centraliser cited, dim checked exactly); Yukawa = grading-odd part (Chamseddine-Connes 2007). Rows stay Conditional; Derived needs the covariance and grading premises from the corpus.

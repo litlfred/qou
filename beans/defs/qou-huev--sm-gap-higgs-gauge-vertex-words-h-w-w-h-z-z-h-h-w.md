@@ -8,7 +8,7 @@ tags:
     - sm-closure
     - forces-table
 created_at: 2026-12-13T12:23:43Z
-updated_at: 2026-12-13T12:31:09Z
+updated_at: 2026-12-13T12:51:11Z
 parent: qou-4iop
 blocking:
     - qou-bukc
@@ -35,3 +35,5 @@ Done when also: dim-6 classes H^4D^2 and psi^2H^2D (PR 14068 gaps) have a candid
 Candidate D word = Jucys-Murphy element of the tower step (owner idea: tower map where the braid passes through): J2 = s1 s0^2 s1 = 1 + h(s1 + s1 s0 s1) exactly (also J3 on H4), classical shadow of (J-1)/h is the classical JM element (KZ / Drinfeld-Kohno infinitesimal). rho = 1 NOT addressed yet.
 
 PR #14082, issue #14080 (2026-12-13).
+
+2026-12-13: owner card 'Y3 sandwich + JM element'. Conditional class YukawaCovariantReading (f6d178ed32). Conditional->Derived routes (2a83c10994): D forced by covariance + classical vanishing up to a central coefficient (centraliser cited, dim checked exactly); Yukawa = grading-odd part (Chamseddine-Connes 2007). Rows stay Conditional; Derived needs the covariance and grading premises from the corpus.
