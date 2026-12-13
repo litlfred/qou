@@ -27,12 +27,10 @@
   Status: the identification of the moments with `Cat_k` and Kesten's criterion are cited
   inputs, not formalised here. Coamenability itself is a PRINCIPLE (a premise on the symmetry),
   not a theorem; this file proves that the principle forces rank 2, not that it holds.
-  -- Ref: [banica1996] Banica, Théorie des représentations du groupe quantique compact libre
-  --   O(n), C. R. Acad. Sci. Paris 322 (1996) 241–244.
-  -- Ref: [banica1999] Banica, Representations of compact quantum groups and subfactors,
-  --   J. reine angew. Math. 509 (1999) 167–198.
-  -- Ref: [kyed2008] https://arxiv.org/abs/0704.1582 Thm 4.3, 4.4, §7.
+  -- Ref: [kyed2008] https://arxiv.org/abs/0704.1582 Thm 4.3, 4.4, §7 (Banica's fusion rules
+  --   and Banica's proof of the Kesten–Skandalis criterion are cited there).
   -- Ref: [banicavergnioux2009] https://arxiv.org/abs/math/0611232 Prop 2.1, Thm 4.1.
+  -- Ref: [egno2015] Tensor categories, §3.3 (Frobenius–Perron dimension).
 -/
 import QOU.BraidsAndKnots.FibreRankMinimality
 import Mathlib.Combinatorics.Enumerative.Catalan
