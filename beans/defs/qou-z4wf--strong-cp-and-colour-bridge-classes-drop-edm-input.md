@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-13T12:29:44Z
-updated_at: 2026-12-13T20:30:39Z
+updated_at: 2026-12-13T20:37:36Z
 parent: qou-4iop
 ---
 
@@ -68,3 +68,6 @@ Hand check: fock(-i)(k) = (-i/2) * fock(i)(k+3) for k = 1,2,3. If that holds:
 - T5: extD D (fock i (![4,5,6] b)) = sum_a tripK (-i) D a b • fock i (![4,5,6] a). So psi(-i) is exactly the su3 action on Furey's level-2 (up-quark, charge 2/3) triplet in the basis fock 4,5,6.
 - Together with T3: Furey's level-1 (anti-down) and level-2 (up) triplets are inequivalent, i.e. 3bar vs 3.
 Expected: both hold.
+
+
+2026-12-13 20:45Z: T4 (fock_neg_tIdx) and T5 (extD_level2_expand) both proved as preregistered, commit 171bd4c91, PR #14194. The -i triplet IS Furey's level-2 up-quark triplet. The remaining naming choice is up-quark triplet (3) versus anti-down triplet (3bar); owner card next.
