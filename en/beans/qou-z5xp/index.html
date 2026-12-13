@@ -18,14 +18,14 @@
   "dcterms:identifier": "qou-z5xp",
   "dcterms:title": "GAP: HeckeMonodromy class carries no geometric content",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:high",
   "dcterms:created": "2026-12-04T07:53:54Z",
-  "dcterms:modified": "2026-12-04T18:30:00Z",
+  "dcterms:modified": "2026-12-13T03:20:00Z",
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-z5xp--gap-heckemonodromy-class-carries-no-geometric-cont.md"
   },
-  "dcterms:description": "lean/HeckeTemperleyLieb/HeckeMonodromy.lean:74 fields = Hecke presentation + eps(q)=1; instance shadow is trivial character; docstring overclaims Picard-Lefschetz. Real open statement KZPullbackGeneratorsKZ (qou-d0qq). kz_conj_jimbo now kernel-checked (257f1b446), so docstring l.33 and qou-9634 are stale. Report A.\nSource: docs/audits/2026-12-04-gg-derivation-chain-red-team.md (red team 2026-12-04, PR 11213).\n\n\n2026-12-04 (26aa450ca, PR #11213): KZMonodromyTower class (geometric fields) => HeckeMonodromy, Derived; no instance. Negative (b): scalar/trivial monodromy connections cannot satisfy KZPullbackGeneratorsKZ (kzGen3_not_scalar). OPEN: aether connection is KZ (P1-P3 / n=3 instance, qou-d0qq); instance of KZMonodromyTower (Hecke colimit at generic coupling); geometric shadow needs a family over kappa. Audit docs/audits/2026-12-04-gg-gap-geometry-hecke.md. Note: kz_conj_jimbo is standard-axiom; qou-9634 and HeckeMonodromy.lean:33 are stale on that.\n\n2026-12-04 triage (thread \"Fix repo hygiene beans from watch batch 1\"): Not closable yet: the fixes cited above (26aa450ca KZMonodromyTower, 34813797f docstring, 257f1b446 kz_conj_jimbo) are on PR #11213, which is still OPEN and has merge conflicts (mergeable_state dirty, last push 08:33Z). KZMonodromyTower is not on main. Close when #11213 lands; the research remainder is qou-d0qq."
+  "dcterms:description": "lean/HeckeTemperleyLieb/HeckeMonodromy.lean:74 fields = Hecke presentation + eps(q)=1; instance shadow is trivial character; docstring overclaims Picard-Lefschetz. Real open statement KZPullbackGeneratorsKZ (qou-d0qq). kz_conj_jimbo now kernel-checked (257f1b446), so docstring l.33 and qou-9634 are stale. Report A.\nSource: docs/audits/2026-12-04-gg-derivation-chain-red-team.md (red team 2026-12-04, PR 11213).\n\n\n2026-12-04 (26aa450ca, PR #11213): KZMonodromyTower class (geometric fields) => HeckeMonodromy, Derived; no instance. Negative (b): scalar/trivial monodromy connections cannot satisfy KZPullbackGeneratorsKZ (kzGen3_not_scalar). OPEN: aether connection is KZ (P1-P3 / n=3 instance, qou-d0qq); instance of KZMonodromyTower (Hecke colimit at generic coupling); geometric shadow needs a family over kappa. Audit docs/audits/2026-12-04-gg-gap-geometry-hecke.md. Note: kz_conj_jimbo is standard-axiom; qou-9634 and HeckeMonodromy.lean:33 are stale on that.\n\n2026-12-04 triage (thread \"Fix repo hygiene beans from watch batch 1\"): Not closable yet: the fixes cited above (26aa450ca KZMonodromyTower, 34813797f docstring, 257f1b446 kz_conj_jimbo) are on PR #11213, which is still OPEN and has merge conflicts (mergeable_state dirty, last push 08:33Z). KZMonodromyTower is not on main. Close when #11213 lands; the research remainder is qou-d0qq.\n\n2026-12-13 (framed-trace thread): checked on main. PR 11213 merged; `KZGeom.KZMonodromyTower` (class with geometric fields, implies HeckeMonodromy) is in QOU/Transcendental/MassTheory/KZMonodromyTower.lean; the HeckeMonodromy.lean docstring is restated (base ring not field, KZ model case derived, `kz_conj_jimbo` cited as sorry-free standard axioms, \"open that the substrate connection is KZ\"). The overclaim this bean named is fixed; completing this hygiene bean per the 2026-12-04 triage. The real open statement (aether connection is KZ, KZPullbackGeneratorsKZ at n=3) stays on qou-d0qq, which remains open."
 }
 </script>
 <style>
@@ -1179,14 +1179,14 @@ details.bb-more > .bb-log-list {
   <div class="bb-badges">
     <span class="bb-pill is-id">qou-z5xp</span>
     <span class="bb-pill is-type is-task">story</span>
-    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-status is-completed">completed</span>
     <span class="bb-pill is-priority is-prio-high">priority: high</span>
   </div>
   <h1>GAP: HeckeMonodromy class carries no geometric content</h1>
   <div class="bb-toolbar">
     <div class="bb-stamps">
       <span>Created <time datetime="2026-12-04T07:53:54Z">2026-12-04 07:53 UTC</time></span>
-      <span>Updated <time datetime="2026-12-04T18:30:00Z">2026-12-04 18:30 UTC</time></span>
+      <span>Updated <time datetime="2026-12-13T03:20:00Z">2026-12-13 03:20 UTC</time></span>
     </div>
     <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-z5xp--gap-heckemonodromy-class-carries-no-geometric-cont.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-z5xp--gap-heckemonodromy-class-carries-no-geometric-cont.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
   </div>
@@ -1196,12 +1196,12 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Details</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Id</th><td><code>qou-z5xp</code></td></tr>
-      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
       <tr><th scope="row">Part of</th><td>—</td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-12-04T07:53:54Z">2026-12-04 07:53 UTC</time></td></tr>
-      <tr><th scope="row">Updated</th><td><time datetime="2026-12-04T18:30:00Z">2026-12-04 18:30 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-13T03:20:00Z">2026-12-13 03:20 UTC</time></td></tr>
     </tbody></table>
   </section>
   <section class="fa-workplan-panel" aria-label="Dependencies">
@@ -1219,6 +1219,7 @@ details.bb-more > .bb-log-list {
 Source: docs/audits/2026-12-04-gg-derivation-chain-red-team.md (red team 2026-12-04, <a href="https://github.com/litlfred/qou/pull/11213">PR 11213</a>).</p>
 <p>2026-12-04 (26aa450ca, <a href="https://github.com/litlfred/qou/pull/11213">PR #11213</a>): KZMonodromyTower class (geometric fields) => HeckeMonodromy, Derived; no instance. Negative (b): scalar/trivial monodromy connections cannot satisfy KZPullbackGeneratorsKZ (kzGen3_not_scalar). OPEN: aether connection is KZ (P1-P3 / n=3 instance, <a href="../qou-d0qq/">qou-d0qq</a>); instance of KZMonodromyTower (Hecke colimit at generic coupling); geometric shadow needs a family over kappa. Audit docs/audits/2026-12-04-gg-gap-geometry-hecke.md. Note: kz_conj_jimbo is standard-axiom; <a href="../qou-9634/">qou-9634</a> and HeckeMonodromy.lean:33 are stale on that.</p>
 <p>2026-12-04 triage (thread "Fix repo hygiene beans from watch batch 1"): Not closable yet: the fixes cited above (26aa450ca KZMonodromyTower, 34813797f docstring, 257f1b446 kz_conj_jimbo) are on <a href="https://github.com/litlfred/qou/pull/11213">PR #11213</a>, which is still OPEN and has merge conflicts (mergeable_state dirty, last push 08:33Z). KZMonodromyTower is not on main. Close when <a href="https://github.com/litlfred/qou/issues/11213">#11213</a> lands; the research remainder is <a href="../qou-d0qq/">qou-d0qq</a>.</p>
+<p>2026-12-13 (framed-trace thread): checked on main. <a href="https://github.com/litlfred/qou/pull/11213">PR 11213</a> merged; <code>KZGeom.KZMonodromyTower</code> (class with geometric fields, implies HeckeMonodromy) is in QOU/Transcendental/MassTheory/KZMonodromyTower.lean; the HeckeMonodromy.lean docstring is restated (base ring not field, KZ model case derived, <code>kz_conj_jimbo</code> cited as sorry-free standard axioms, "open that the substrate connection is KZ"). The overclaim this bean named is fixed; completing this hygiene bean per the 2026-12-04 triage. The real open statement (aether connection is KZ, KZPullbackGeneratorsKZ at n=3) stays on <a href="../qou-d0qq/">qou-d0qq</a>, which remains open.</p>
 
 
 </section>
