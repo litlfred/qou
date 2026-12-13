@@ -77,3 +77,26 @@ Method, leading order: vector-like SU(4) current, Fierz to the chirally enhanced
 Lower bound on M at this order: 2.29e6 to 2.31e6 GeV, consistent in order with the literature figure (Valencia-Willenbrock, order 10^3 TeV, from memory).
 
 Reading: k = 6, the lower end of the corpus's quark-mass bracket, is excluded by K_L -> mu e; k = 7 passes with a factor 1.4 to spare and predicts a rate just below the present limit. This is a test independent of the quark masses that selected k, so it is a genuine comparison, but at leading order: the QCD running, the unknown lepton-quark mixing (which can suppress the rate) and the axial sign each move the rate at the factor-2 level, so "just below the limit" means within a factor of a few. Nothing is wired; k stays a selected integer.
+
+## 6. Addendum: can the long-distance step be exact? (T7, owner question 2026-12-13)
+
+**Result.** Along one lattice axis, yes. In four dimensions, the isotropy part cannot be exact; on the D4 root lattice it fails first at order k^6.
+
+- **T7a (exact, sympy).** 2 − e^{ika} − e^{−ika} = 4 sin²(ka/2) = Σ_{n≥1} (−1)^{n+1} 2(ka)^{2n}/(2n)!, checked symbolically through k^10.
+  - In the q-picture the shift is e^{λθ}, with θ the dilation operator and λ = ln q. The symbol is then 4 sinh²(λθ/2), an entire function whose leading term is the local kinetic term.
+  - By the sampling theorem, lattice fields are the samples of band-limited fields. On those fields the lattice action equals a continuum action with this entire dispersion. So the 1D statement is an identity, not an approximation.
+- **T7b (exact, sympy).** Isotropy order of the nearest-neighbour symbol Σ_v (1 − cos k·v):
+
+| lattice | vectors | k² | k⁴ | k⁶ |
+|---|---|---|---|---|
+| cubic Z³ | 6 | isotropic | anisotropic | anisotropic |
+| hypercubic Z⁴ | 8 | isotropic | anisotropic | anisotropic |
+| FCC A₃ | 12 | isotropic | anisotropic | anisotropic |
+| D₄ roots (24-cell) | 24 | isotropic | **isotropic** | anisotropic |
+
+All four outcomes match the preregistered prediction. No periodic symbol can be exactly rotation invariant, so N64 stays a premise. What T7 changes is the reading of N64:
+- the dispersion along each axis is exact;
+- the premise is only about rotation invariance;
+- its error starts at order a²k⁴ on the hypercubic and FCC lattices, and at a⁴k⁶ on D₄.
+
+Which lattice the strands live on is not fixed by the braid relations; that is recorded here, not adopted. Probe: `computations/probes/continuum_and_scales/isotropy_probe.py` (+ `.out.txt`).
