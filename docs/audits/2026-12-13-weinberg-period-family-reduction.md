@@ -21,3 +21,50 @@ q0 (proton) = 1.10997858275138...; t values: S 0.929969, G 4, F 4.043706, Q 4.10
 3. Exhaustion count: whether the candidate list is complete is the ledger thread's question ("Find total number of SM terms"); here only the structure above is claimed.
 4. Existing lemma `sm_orderedRing_rg_threshold_obstructions` carries the hypothesis `127 < invAEM` (an empirical-looking bound) inside a proof statement; worth replacing with a structural hypothesis (not changed here).
 5. Lean verified lean-direct exit 0, no sorryAx (one import fixed: Mathlib.Tactic.Linarith).
+
+## Follow-up (same day): which q-invariant fixes c — conditional answer c = 5/2
+
+Preregistration `computations/probes/PREREGISTRATION_weinberg_period_s5_qdim.md` (written before the run);
+probe `computations/probes/weinberg_period_s5_qdim_probe.py` (exact sympy), output `.out.json`.
+Lean: `fibre_ne_dim4_s5_qdims`, `bar_even_monomial_shift` in `WeinbergPeriodFamilyReduction.lean`.
+
+**Input already proved in the corpus.** H^1(Bring; R) = 2 (W (x) sgn) as a real S_5-module
+(`rem:equivariant-hodge-moduli-calibration-reading`). So H^{1,0} is the 4-dimensional irreducible Specht
+module S^(2,1,1,1); its classical dimension is the genus 4.
+
+**Result.** With the corpus's q-hook dimension (`young_qdim.dim_q`):
+- the S_5 irreps (5), (4,1), (3,2), (3,1,1), (2,2,1), (2,1,1,1), (1^5) have dim_q 1, [4], [5], [3][4]/[2], [5], [4], 1;
+  the two 4-dimensional ones, S^(4,1) and S^(2,1,1,1), both have dim_q = [4]_q;
+- every 4-dimensional S_5-module therefore has q-dimension 4 (four 1-dimensional summands) or [4]_q;
+- [2]_q^2 is the q-dimension of NO 4-dimensional S_5-module (Lean `fibre_ne_dim4_s5_qdims`, q > 1);
+- the fake-degree and generic-degree versions differ from [4]_q by a monomial q^k, and only k = 0 is
+  bar-even (Lean `bar_even_monomial_shift`).
+
+So, **conditional on three premises** (P-gen: the period is the q-dimension of H^{1,0}(Bring);
+P-dim: q-dimension = sum of q-hook dimensions; P-bar: the period is bar-even), the period is
+t = [4]_q, c = 5/2. G is its q = 1 shadow; F is excluded under these premises. P-dim and P-bar are
+corpus conventions; **P-gen is not derived** — nothing in the corpus shows why ln(M_U/M_Z)/(2 pi)
+should be a dimension of H^{1,0}(Bring) at all. So the row stays `selected = none`; at most a
+Conditional row on P-gen, and none is wired here.
+
+**Comparison column (read after the verdict, from the existing witness; PDG 0.23122(4)):**
+
+| candidate | t at q0 | sin^2 theta_W(M_Z), mesonic arm | baryonic arm |
+|---|---|---|---|
+| S Sweedler 4-hop | 0.92997 | 0.34197 | 0.34221 |
+| G genus | 4 | 0.23273 | 0.23378 |
+| F [2]^2 | 4.04371 | 0.23117 | 0.23224 |
+| Q [4] (survivor under P-gen) | 4.10968 | 0.22882 | 0.22990 |
+
+The structurally selected candidate is **not** the closest one: on the mesonic arm F is 0.0002 from
+PDG and Q is 0.0024 below (about 1 %). Under the anti-fit rule that is reported as is, and it is a
+point against P-gen (or against one-loop running with the two arms as inputs), not a reason to
+prefer F.
+
+**What would settle P-gen.** A derivation that the GQW log-period is an index or trace on H^1(Bring)
+(for example a Lefschetz / equivariant-index formula whose trace over H^{1,0} is the running length).
+Not attempted here; recorded as the open step on bean qou-mr0u.
+
+**Side note (not changed).** `sm_orderedRing_rg_threshold_obstructions` takes `127 < invAEM` as an
+explicit hypothesis of an implication, so no measured value is inside the proof; part 2 only needs
+the weaker structural bound `10900 < 108 invAEM`. Tightening it is cosmetic and left for the owner.

@@ -7,6 +7,8 @@ import Mathlib.Algebra.Ring.Units
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Algebra.Order.GroupWithZero.Unbundled.Basic
 
 /-!
 # Reduction of the Weinberg running-period candidates to one q-correction coefficient
@@ -115,6 +117,39 @@ theorem strict_order (q : Kˣ) (hs : 2 < (s q : K)) :
     have : 0 < s q - 2 := by linarith
     have : 0 < s q + 1 := by linarith
     positivity
+  linarith
+
+/-- **`[2]_q²` is the q-dimension of no 4-dimensional `S₅`-module (prune of the fibre-dressed period).**
+By the q-hook formula `dim_q λ = [5]_q! / ∏ [h_c]_q` (`computations/substrate/young_qdim.py`), the only
+irreducible `S₅`-modules of classical dimension `≤ 4` are the trivial and sign modules (`dim_q = 1`) and
+the hook Specht modules `S^(4,1)`, `S^(2,1,1,1)` (`dim_q = [4]_q`; exact check in
+`computations/probes/weinberg_period_s5_qdim_probe.py`). So a 4-dimensional `S₅`-module has
+q-dimension `4` or `[4]_q`. For `s > 2` neither equals `[2]_q²`. -/
+theorem fibre_ne_dim4_s5_qdims (q : Kˣ) (hs : 2 < (s q : K)) :
+    (s q) ^ 2 ≠ 4 ∧ (s q) ^ 2 ≠ q4 q := by
+  obtain ⟨h1, h2⟩ := strict_order q hs
+  exact ⟨ne_of_gt h1, ne_of_lt h2⟩
+
+/-- **Bar normalisation.** For `1 < q`, a monomial shift `q^k [4]_q` is bar-even only for `k = 0`:
+`q^k · [4]_q = (q⁻¹)^k · [4]_q` forces `k = 0`. This pins the balanced q-dimension `[4]_q` among the
+fake-degree / generic-degree normalisations of the hook Specht module, which differ by `q^k`. -/
+theorem bar_even_monomial_shift (q : Kˣ) (hq : 1 < (q : K)) (k : ℕ)
+    (hbar : (q : K) ^ k * q4 q = ((q⁻¹ : Kˣ) : K) ^ k * q4 q) : k = 0 := by
+  have hqi : (q : K) * ((q⁻¹ : Kˣ) : K) = 1 := mul_inv_val (R := K) q
+  have hq0 : (0 : K) < q := by linarith
+  have hqi0 : (0 : K) < ((q⁻¹ : Kˣ) : K) := by
+    by_contra hneg
+    push_neg at hneg
+    have : (q : K) * ((q⁻¹ : Kˣ) : K) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hq0.le hneg
+    linarith
+  have hqi1 : ((q⁻¹ : Kˣ) : K) < 1 := by nlinarith
+  have hq4 : (0 : K) < q4 q := by
+    unfold q4; positivity
+  have hpow : (q : K) ^ k = ((q⁻¹ : Kˣ) : K) ^ k := mul_right_cancel₀ hq4.ne' hbar
+  by_contra hk
+  have hk' : k ≠ 0 := hk
+  have a : (1 : K) < (q : K) ^ k := one_lt_pow₀ hq hk'
+  have b : ((q⁻¹ : Kˣ) : K) ^ k < 1 := pow_lt_one₀ hqi0.le hqi1 hk'
   linarith
 
 end Ordered
