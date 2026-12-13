@@ -1,0 +1,147 @@
+# The variational bicomplex on the aether, at finite order
+
+Thread: *Solve global inverse problem on aether filtrations* (owner request
+2026-12-13: apply Giachetta–Mangiarotti–Sardanashvily, arXiv math/0006074, with
+the corpus's filtrations and categorical Lagrangian, at finite jet order; do as
+much as possible braided-monoidally; use the QOU axioms for the lemmas; say what
+gaps it closes and whether it improves the duality infrastructure).
+
+No measured value enters anything below. Every claim is labelled **Lean**
+(sorry-free, compiled), **cited** (a published theorem, with the reference), or
+**open**.
+
+## 1. Literature first
+
+| Source | What it gives | Held? |
+|---|---|---|
+| Giachetta, Mangiarotti, Sardanashvily, *Cohomology of the variational bicomplex on the infinite order jet space*, arXiv math/0006074 (2000) | Thm 18: `d_H`- and `δ`-cohomology of finite-order forms equals that of locally-finite-order forms; Thm 20: `δL = 0 ⇔ L = h₀φ + d_H ξ`, `φ` closed `n`-form on `Y`; Thm 21: Helmholtz `δE = 0 ⇔ E = δL + τ(φ)`, `φ` closed `(n+1)`-form on `Y`. Method: algebraic Poincaré lemma on contractible charts (Lemma 2), fine sheaves (Lemma 3), abstract de Rham theorem, then *finite exactness* (bounded homotopy order) glued by Mayer–Vietoris | uploaded (project files) |
+| Anderson, *Introduction to the variational bicomplex*, Contemp. Math. 132 (1992) | The bicomplex, homotopy operators, the algebraic Poincaré lemma | uploaded |
+| Barnich, Brandt, Henneaux, hep-th/0002245 | Local BRST cohomology; the algebraic Poincaré lemma with constants (`H^n(d_H)` = functionals) used for operator counting | uploaded |
+| Connes (1985); Cuntz–Quillen (1995) | The universal differential calculus `Ωⁿ ≅ A ⊗ Āⁿ` of a unital algebra is contractible when the unit splits | standard |
+| Chevalley–Eilenberg (1948) | `H*_dR(G) ≅ H*(𝔤)` for compact connected `G`; `H¹(𝔤) = (𝔤/[𝔤,𝔤])*` | standard |
+| Woronowicz (1989), Beggs–Majid (2020) | First-order calculi on Hopf algebras are quotients `Λ¹ = A⁺/I` of the universal one | in references |
+
+Corpus check: no block, audit or bean treats the variational bicomplex, the
+inverse problem or the Helmholtz condition. Related corpus pieces: the
+[jet object](../../folio/quantum-observable-universe/quantum-universes/categorical-jet.md)
+`J¹(A) = (A⊗A)/I²`; the
+[Dirac-operator origin remark](../../folio/quantum-observable-universe/quantum-observable-universes/dirac-operator-origin-remark.md)
+(connection = first-order jet of the frame coaction; `π_H`, `π_V` splitting;
+Woronowicz calculi); the filtration by truncation depth `N` of the counting
+ring `R_N` (the
+[filtered dynamical slice](../../folio/quantum-observable-universe/quantum-observable-universes/filtered-dynamical-slice.md)),
+with `R_1 = R_0[ε]/ε²` the first-jet ring; and the gap bean `qou-h0ou` (the
+action `HasAction` takes a scalar, so there is no field space to vary).
+
+## 2. Dictionary: GMS on the aether
+
+| GMS | QOU | Status |
+|---|---|---|
+| fibre bundle `Y → X`, `n = dim X` | the aether `A` with frame coaction; one base direction, the braid time of the temporal-braiding axiom, so `n = 1` | reading |
+| jet order `r`, `J^r Y` | truncation depth `N` of `R_N`, and the `I`-adic jets `(A⊗A)/I^{r+1}`; the Peter–Weyl truncations `A_{≤J}` | reading |
+| `d = d_H + d_V` | `d_q = T_q ∘ d`, `T_q = q⁻¹π_H + π_V` (Dirac origin remark) | corpus |
+| contractible chart, algebraic Poincaré lemma | the counit splits `A ≅ 𝟙 ⊕ A⁺` globally | **Lean** (§3) |
+| obstruction `H^n(Y)` to "variationally trivial ⇒ total derivative" | for `n = 1`, invariant part = `H¹(𝔤)` | **Lean** at the Lie point (§4) |
+| obstruction `H^{n+1}(Y)` to Helmholtz ⇒ Lagrangian | for `n = 1`, `H²` | **open** (§5) |
+| Lagrangian `L ∈ Q^{0,n}` | categorical Lagrangian `𝓛_q = 𝒟² + ψ*⊗𝒟ψ ∈ End(A)` | not yet a horizontal density; §6 |
+
+## 3. Result A (Lean): the aether's universal calculus is globally contractible at finite order
+
+File: `lean/QOU/VariationalBicomplex/UniversalCalculusContraction.lean`.
+
+In any preadditive monoidal category (braiding never used), let `A` carry a
+unit `η`, counit `ε` with `ε∘η = id`, and a complement `Ā` with
+`A ≅ 𝟙 ⊕ Ā` (for a Hopf aether, `Ā = A⁺ = ker ε`). On `A ⊗ X` (`X` standing for
+`Āⁿ`) the universal differential `a₀da₁⋯daₙ ↦ da₀da₁⋯daₙ` and the homotopy
+`k(a₀ ⊗ ā ⊗ x) = ε(a₀)s(ā) ⊗ x` satisfy
+
+* `bar_d_comp_d`: `d ∘ d = 0`;
+* `bar_d_comp_k_add`: in degree 0, `d≫k + (ε≫η)▷X = 𝟙`, so closed degree-0
+  elements are exactly the image of the unit;
+* `bar_homotopy`: in degree ≥ 1, `k≫d + d≫k = 𝟙`, so there is no cohomology.
+
+Meaning for the owner's question. GMS need three steps: local exactness on
+contractible charts, bounded homotopy order, and a Mayer–Vietoris gluing whose
+failure is `H*(Y)`. For the aether's universal calculus the counit is a
+**global** datum, so the first and third steps collapse into one: there is no
+gluing and no obstruction, and the homotopy has order `−1`, so the
+finite-order class is preserved at every filtration step. This is the global
+inverse problem solved for the universal calculus.
+
+What it does **not** say. The universal calculus is too fine to have
+interesting cohomology. GMS's obstruction reappears for a quotient calculus
+`Λ¹ = A⁺/I` (Woronowicz): the classical one, `I = (A⁺)²`, on `𝒪(G)` recovers
+de Rham cohomology of `G`, which for `SU(2)` has `H³ ≠ 0`. So the obstruction
+lives in the choice of calculus, not in the aether. §4 computes what the
+axioms say about it.
+
+## 4. Result B (Lean): observability plus duality kill exactly the degree-1 obstruction
+
+File: `lean/QOU/VariationalBicomplex/ObservabilityDualityH1.lean`.
+
+GMS Thm 20 with `n = 1`: a Lagrangian with vanishing Euler–Lagrange form is a
+total derivative up to `h₀φ`, `φ` a closed 1-form on `Y`. On a group fibre,
+invariant closed 1-forms modulo exact ones are `H¹(𝔤) = {f : f⁅x,y⁆ = 0}`
+(Chevalley–Eilenberg, **cited**), the invariant functionals on the adjoint.
+
+1. `homUnitEquivOfSelfDual` (**Lean**, any monoidal category, braided or not):
+   an exact pairing `Ad ⊣ Ad^∨` and `Ad ≅ Ad^∨` give `(Ad ⟶ 𝟙) ≃ (𝟙 ⟶ Ad)`.
+   `hom_unit_eq_zero_of_observable`: if every invariant state is zero
+   (observability), every invariant functional is zero. In a category of
+   comodules this is "no invariant 1-cochain".
+2. `lie_h1_eq_zero_iff_center_trivial` (**Lean**, any commutative ring): for a
+   Lie algebra with a perfect Ad-invariant pairing `L ≃ L*`,
+   `H¹(L; R) = 0 ⇔` trivial centre (= observability of the adjoint, as the
+   existence proof for `𝒪_q(SU(2))` reads it).
+
+Which axiom does what:
+
+| Axiom | Role |
+|---|---|
+| Rigidity (QOU 1) | supplies `Ad^∨` and the exact pairing |
+| Non-degenerate Haar integration (QOU 2) | `Ad ≅ Ad^∨`; it is an isomorphism only on each **finite** truncation `A_{≤J}`, which is why the statement holds per filtration step and not on full `A` |
+| Observability (QOU 3) | `Hom(𝟙, Ad) = 0` |
+| Measurability (QOU 4) | not used; see §5 |
+
+Because item 2 is an **iff**, the axioms supply precisely the degree-1
+condition: on each truncation, in the invariant sector and at `n = 1`, every
+variationally trivial Lagrangian is a total derivative (GMS Thm 20 + CE,
+**cited** for the passage from `H¹(𝔤)` to the variational statement; the
+algebraic core is **Lean**).
+
+## 5. What the axioms do not give (open)
+
+* **Helmholtz, degree 2.** GMS Thm 21 at `n = 1` needs `H²(Y) = 0` (in the
+  invariant sector, `H²(𝔤) = 0`). Whitehead's second lemma gives this for
+  semisimple `𝔤` in characteristic 0. The axioms as stated give trivial centre
+  plus a non-degenerate invariant form, which does not imply semisimplicity
+  over a general ring, so `H² = 0` is not derived. It holds in the `SU(2)`
+  model. **Open.**
+* **Measurability.** `c₁ = c₂ = 0` are classes of a bundle, not of the
+  Chevalley–Eilenberg complex. I found no route from them to `H²` or `H⁴` of
+  the bicomplex. A plausible link (Gysin / Serre for `Y` a principal bundle)
+  is a direction, not a result. **Open.**
+* **`q ≠ 1`.** Item 1 of §4 is braided and holds at any `q`. Item 2 is the
+  classical point. The quantum analogue (braided Lie algebra, quantum Killing
+  form, `H¹` of the left-invariant complex of a bicovariant calculus) is
+  **open**.
+* **The non-invariant sector.** Theorem 20's obstruction is all of `H¹(Y)`;
+  the axioms only see its invariant part. For compact connected `G` invariant
+  and full cohomology agree (CE, **cited**), but the aether is not assumed to
+  be a compact group.
+
+## 6. Gaps this can close, and how
+
+| Gap | How this helps | State |
+|---|---|---|
+| `qou-h0ou`: the action `HasAction` takes a scalar, so there is no field space | GMS place the action in `H^n(d_H)` on the jet algebra (Remark 22: `H^n(d_H)/H^n(Y) = δ(Q^{0,n})`). The field space is the horizontal-density class, and the duality equivalence of §4 is the tool that turns its variation (a functional) into a state | design, not done |
+| Uniqueness of the categorical Lagrangian is currently "by its formula" | §4 gives the real statement: on each truncation, the Lagrangian is determined by its Euler–Lagrange operator up to a total derivative | needs `𝓛_q` written as a horizontal density; open |
+| Operator-count completeness (Hilbert-series thread) needs exactness of the total-derivative complex | §3 is exactness for the universal calculus; the polynomial jet algebra with one total derivative (the IBP complex) is a separate, classical algebraic Poincaré lemma (Anderson, BBH) not formalised here | that thread needs Koszul exactness for an M-regular sequence, not jet-space IBP; it owns that piece on PR 14083 |
+| Duality infrastructure | `homUnitEquivOfSelfDual` is a reusable bridge from statements about states to statements about functionals, valid in any rigid monoidal category | **Lean**, done |
+
+## 7. Paper wording
+
+No content block is changed by this PR. Any wording (for instance a remark
+after the QOU axioms saying that observability with self-duality is exactly the
+vanishing of the degree-1 variational obstruction on each truncation) goes to
+the owner as a decision card first.
