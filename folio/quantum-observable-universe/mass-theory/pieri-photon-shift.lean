@@ -120,8 +120,9 @@ theorem photon_supportedOn_same_level {q : ℝ} (hq0 : q ≠ 0)
   SeminormalRep.supportedOn_mul_left hq0 hq2 m lam β hβ _
 
 /-- **Case 2 for the photon (gap 3 of #14121).** Read `β ∈ H_{m+1}(q)` in
-    `H_{m+2}(q)` and multiply by a photon whose generators reach the new strand.
-    The seminormal matrix of `γ · β` vanishes on every `μ ⊢ m + 2` that is not
+    `H_{m+2}(q)` and multiply by a photon on any adjacent generator pair of
+    `H_{m+2}(q)` (the case of interest is the pair reaching the new strand; the
+    statement holds for every pair). The seminormal matrix of `γ · β` vanishes on every `μ ⊢ m + 2` that is not
     `λ` plus one box. -/
 -- Ref: [ram1997] Hecke algebra branching rule
 theorem photon_pieri_support {q : ℝ} (hq0 : q ≠ 0)
@@ -224,7 +225,9 @@ theorem photon_pieri_threeRow {q : ℝ} (hq0 : q ≠ 0)
     `V^{⊗(m+2)}`, `dim V = 2`, through Jimbo's `Ř`-matrix action, `γ · β` acts by
     zero exactly when its two blocks `λ + □ = (λ₁ + 1, λ₂)` and
     `λ − □ = (λ₁, λ₂ + 1)` vanish. So its action on the tensor space is carried by
-    `λ ± □` alone.
+    `λ ± □` alone: read as a support statement, the `Ř`-image of `γ · β` is
+    determined by those two blocks, so its support on the tensor space is
+    contained in `{λ + □, λ − □}`.
 
     The three-row block needs no separate argument: Jimbo's action kills every
     block with three or more rows (`JimboActionKernel.jimbo_eq_zero_iff_twoRow_blocks_vanish`,
@@ -232,8 +235,7 @@ theorem photon_pieri_threeRow {q : ℝ} (hq0 : q ≠ 0)
     form). Every other two-row block vanishes by `photon_pieri_twoRow`. -/
 -- Ref: [jimbo1986]; [ram1997]
 theorem photon_pieri_tensor {q : ℝ} (hq0 : q ≠ 0)
-    (hq2 : GenericParameter.NotRootOfUnity q)
-    (hgen : ∀ i : ℕ, 0 < i → (q ^ 2 : ℝ) ^ i ≠ 1) (m : ℕ) (lam : YoungDiagram)
+    (hq2 : GenericParameter.NotRootOfUnity q) (m : ℕ) (lam : YoungDiagram)
     (hlam : lam.rowLen 2 = 0)
     (β : Hecke ℝ q q⁻¹ m) (hβ : SeminormalRep.SupportedOn hq0 hq2 m lam β)
     (i : ℕ) (hi : i + 1 < m + 1) (c : Colour ℝ) :
@@ -244,6 +246,8 @@ theorem photon_pieri_tensor {q : ℝ} (hq0 : q ≠ 0)
           (d.rowLen 0 = lam.rowLen 0 ∧ d.rowLen 1 = lam.rowLen 1 + 1)) →
         SeminormalRep.seminormalRep q hq0 hq2 (m + 1) hd
           (heckePhoton hq0 (m + 1) i hi c * HeckeInclusion.heckeIncl ℝ q q⁻¹ m β) = 0 := by
+  have hgen : ∀ k : ℕ, 0 < k → (q ^ 2 : ℝ) ^ k ≠ 1 := fun k hk => by
+    rw [← pow_mul]; exact hq2 (2 * k) (by omega)
   rw [JimboActionKernel.jimbo_eq_zero_iff_twoRow_blocks_vanish q hq0 hq2 hgen]
   constructor
   · intro h d hd hd2 _

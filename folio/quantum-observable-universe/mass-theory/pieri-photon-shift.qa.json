@@ -3475,6 +3475,23 @@
         "reviewed_sha": "4d8b48e9b39f12991a5b8f64897bb340f550043b",
         "evidence": "The Lean proves pieces of the argument, not the proposition. (1) The headline containment supp(γβ_m) ⊆ {λ+□} ∪ {λ−□} (pieri-photon-shift.md:7-11) is not stated anywhere in pieri-photon-shift.lean. pieri_one_box_shift (lean:52-62) proves vanishing off {μ ⊃ λ, |μ|=|λ|+1} with the three-row shape included, and its own docstring says it is the statement 'before the restriction to V_{1/2}^{⊗(n+1)}' (lean:42-43). The step that kills the three-row component (proof.md:27, Schur–Weyl for SU_q(2)) has no Lean counterpart, and nothing restricts λ to at most two rows (md:2). (2) Case 1, supp(γβ_m) ⊆ {λ} for b ≤ n−1 (md:4, proof.md:19), is not proved. commute_photon_of_commute (lean:69-78) is an abstract lemma: for any e commuting with σ₀ and the unit σ₁, e commutes with photon σ₀ σ₁ c. It is never instantiated with a central idempotent of H_n(q) or with Hecke generators σ_a, σ_{a+1}, and no support conclusion is derived from it. (3) pieri_one_box_shift takes an arbitrary a ∈ H_{m+2} (lean:56), so it covers the photon only implicitly; no theorem mentions photon on consecutive generators with b = n. What does match: the containment μ ⊃ λ in case 2 (proof.md:21-27) is pieri_one_box_shift, a re-export of SeminormalRep.pieri_support (BraidKnotOctonion/PieriSupport.lean:75-81). The support notion is seminormalRep vanishing rather than central idempotents, which is equivalent at generic q. The photon form is correct: Photon.lean:40-41 is 1 + φ₀σ₀ + φ₁σ₁ + φ₀₁σ₀σ₁⁻¹. lean-direct (-DautoImplicit=false -s 65536) exit 0, no sorry.",
         "notes": "To pass: add a theorem in the seminormal framework (two-row μ, or the image on V_{1/2}^{⊗(n+1)}) that gives the displayed two-row containment, and a case-1 theorem that seminormalRep_ν(γ·y)=0 for ν≠λ with γ the photon on generators inside H_n. The second follows directly because seminormalRep is an algebra hom. Otherwise narrow the statement to the general Pieri containment and mark the three-row step as cited."
+      },
+      {
+        "field_hash": {
+          "md": "5dd0ae25e682",
+          "ts": "f19e7a1e85b2",
+          "lean": "32c19f7cd27c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:blind-rereview-2026-12-13",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-13T15:11:47.000Z",
+        "reviewed_sha": "af55b632785cb2dc12743cecf0b762203b40a903",
+        "evidence": "Fresh blind re-review (separate agent, not the author) of PR 14123. Each claim matched: photon form 1+φ₀σ₀+φ₁σ₁+φ₀₁σ₀σ₁⁻¹ (Photon.lean:40, heckePhoton); case 1 = photon_supportedOn_same_level; case 2 μ⊃λ = photon_pieri_support; two-row λ±□ = photon_pieri_twoRow; third shape (λ₁,λ₂,1) = photon_pieri_threeRow; displayed containment on V_{1/2}^{⊗(n+1)} = photon_pieri_tensor via JimboActionKernel.jimbo_eq_zero_iff_twoRow_blocks_vanish (sorry-free). Indexing n=m+1 checked. lean-direct (-DautoImplicit=false -s 65536) exit 0, axioms propext/choice/Quot.sound; lean-library-sweep reports 0 dirty modules for the cone.",
+        "notes": "Minor findings addressed in the follow-up commit: q hypotheses added to the statement; redundant hgen derived from NotRootOfUnity; tensor theorem docstring states the support reading; proof names the case-1 theorem; ram1997 cited for the idempotent/seminormal identification and the branching rule; photon_pieri_support docstring reworded."
       }
     ],
     "proof-rater-strategy-clarity": [
