@@ -87,3 +87,7 @@ Preregistered in `k3_PREREG.md`: c = u_11³, h(cS(c)) = 1/5797 = q⁻⁶/dim_q(3
 
 ## Block (2,1) at q=3, N=9
 Preregistered in `q3_PREREG.md`; result 1/671671 = q⁻⁶/([3][5]), match, rank 1760 of 1760 (`su3_w0_21_q3_out.txt`). Fixed q only.
+
+## First ħ-jet of the SL3 fundamental weights, and (2,2)/(3,1) feasibility
+Preregistered in `jets_PREREG.md`. Exact N=4 solves at q=101/100 and 1001/1000 (`su3_jets.py`, prime 2^127−1, rank full) give h(u_ii S(u_ii)) equal to q^{2(i-1)}/(1+q²+q⁴) exactly. Divided differences (w_j−1/3)/ln q = (−0.6644, −0.0044, 0.6688) and (−0.66644, −0.00044, 0.66689) tend to (−2/3, 0, 2/3): first jet w = (1/3−(2/3)ħ, 1/3, 1/3+(2/3)ħ)+O(ħ²). This is the expansion of the closed form that the exact data match, a candidate, not a symbolic proof. The ħ² coefficient is even-jet in the block sum, not tested here.
+(2,2) and (3,1) need N=12 (c deg 6/5, S(c) deg 6/7); estimated ~400× the N=9 cost in the current Python builder, not run. SU(4) not started: the solver is hard-coded for 3×3 and needs a generalised relation builder.

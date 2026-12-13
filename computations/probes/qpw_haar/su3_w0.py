@@ -3,7 +3,7 @@ from fractions import Fraction as F
 from sympy import Rational
 from sympy.polys.matrices import DomainMatrix
 from sympy import QQ
-q = F(int(sys.argv[1]) if len(sys.argv) > 1 else 2); qi = 1 / q
+q = F(sys.argv[1] if len(sys.argv) > 1 else 2); qi = 1 / q
 N = int(sys.argv[2]) if len(sys.argv) > 2 else 4
 L = [(i, j) for i in range(3) for j in range(3)]  # lexicographic order
 def key(x): return x[0] * 3 + x[1]
