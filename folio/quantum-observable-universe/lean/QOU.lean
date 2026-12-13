@@ -2079,6 +2079,7 @@ import QOU.Nuclear.NPCurrentLoopUnit
 import QOU.Nuclear.NPFramingFreeUnit
 import QOU.Nuclear.NPSplitR2Structure
 import QOU.Nuclear.NPU1UnitCovariance
+import QOU.Nuclear.NPHookProjection
 import QOU.Nuclear.NeumannZagierCuspParity
 import QOU.Nuclear.NeutronAntineutrinoFraming
 import QOU.Nuclear.NeutronCellHandedness
@@ -2509,6 +2510,7 @@ import QOU.StandardModel.SpinFlavourAxialCharge
 import QOU.StandardModel.SpinorMinkowski
 import QOU.StandardModel.StandardModelCompletenessAndObstructions
 import QOU.StandardModel.Sm36HiggsChainOrder
+import QOU.StandardModel.Sm36YukawaVertex
 import QOU.StandardModel.StrandChargesAreHolomorphicDifferentials
 import QOU.StandardModel.StrandComponentLedger
 import QOU.StandardModel.StrandCountFromBring

@@ -4,7 +4,7 @@ export default conjecture({
   label: "conj:sm-colour-stabilizer-action",
   title: "Colour stabilizer action on the state space",
   lean: {
-    ref: "qou:QOU.StandardModel.ColourBridge",
+    ref: "qou:QOU.StandardModel.JimboColour.ColourBridgeQ",
     validation: "not_checked",
   },
   uses: ["def:gauge-action-groupoid", "conj:sm-gauge-truncation"],
@@ -22,6 +22,9 @@ export default conjecture({
     "open-problem",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-13", body: "Braid-compatible action proved on V^{⊗3}, V = the colour triplet (prop:sm-colour-three-strand-action): Jimbo's iterated coproducts commute with both strand crossings at every q, and at q = 1 the octonion su3 acts faithfully on V^{⊗3}, commuting with both crossings. The n-strand form in a monoidal preadditive category is prop:skew-primitive-braid-commutation. Open: whether V^{⊗3} is the framework's three-strand Hecke state space (a reading, owner decision), and the commutant (double-centralizer) half of quantum Schur-Weyl duality. Bean qou-z4wf." },
+    { kind: "status", date: "2026-12-13", body: "The octonion colour algebra instantiates `ColourBridgeQ` (`FureyIdeal.colourBridgeQ_octonion`); its span is all of `sl₃(K)` and its `K`-extension is faithful (PRs #14161, #14169). The matching with the tower triplet is unique up to a scalar, with one 3 vs 3̄ bit, named by owner ruling 2026-12-13 as the up-quark triplet (`rem:sm-colour-triplet-identification`, PR #14194). The braid-compatible action on the full Hecke state space stays open.", see: "https://github.com/litlfred/qou/pull/14194" },
+    { kind: "status", date: "2026-12-13", body: "Owner card 2026-12-13 (Adopt both): the reference class is now `ColourBridgeQ` (`QOU/StandardModel/ColourBridge.lean`, namespace `JimboColour`). Its coproduct is Jimbo's, which commutes with the tower crossing at every q (`jimbo_coproduct_commutes_rCheck`); `sl₃(K)` is a proved instance (`colourBridgeQ_sl3`). Identifying colour with the octonion stabilizer is an Identification (owner card, Split the labels); the isomorphism su3 e ⊗ ℚ(i) ≅ sl₃ is provable and still open (bean `qou-z4wf`). The old q = 1 class `ColourBridge` is kept as the recorded negative.", see: "https://github.com/litlfred/qou/pull/14115" },
     { kind: "status", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: VACUOUS-LEAN (self-documented). Class asks only for an injective linear map g → End V; true whenever dim g ≤ (dim V)² (`colourStabilizerAction_of_finrank_le`). Braiding-compatible reading is false on the single-fibre space (Lean). Intended multi-fibre state space is not defined.", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
     {
       kind: "status",

@@ -5,7 +5,8 @@ from fractions import Fraction
 from mpmath import mp, mpf
 from qou_substrate.precision import set_compute_dps
 set_compute_dps()
-q = mpf("1.1099785827513808")  # proton pin (package constant), used as a given number
+from qou_substrate.constants import q_at
+q = q_at()  # proton pin, full precision (was a truncated literal)
 cq = 1 / (q - 1)
 two_c2 = 2 * cq * cq
 comps = {"hbar_q": (q - 1) / q, "hbar_q^2": ((q - 1) / q) ** 2, "q-1": q - 1,
@@ -40,5 +41,5 @@ for name, lam in rows:
     r = lam / two_c2; mx = max(mx, r)
     for cn, cv in comps.items():
         if abs(r / cv - 1) < mpf("0.01"): hits += 1; print("HIT", name, cn, r, cv)
-    print(f"{name}: lambda={lam:.10f} r={r:.6e}")
+    print(f"{name}: lambda={mp.nstr(lam, 11)} r={mp.nstr(r, 7)}")
 print("pair tests", len(rows) * len(comps), "hits", hits, "max r", mx)
