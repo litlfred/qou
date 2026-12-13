@@ -230,3 +230,20 @@ positive Laurent polynomial in `q^{±4}`, not a monomial `±q^{∓12}`. Its two 
 D2 (⁴He, 54 bonds) was not run: a real-valued evaluation at `q₀` with standard modules of dimension up to 297 and
 ~1000 generators is beyond this session's exact-arithmetic budget. The Addendum C ratio test therefore cannot be
 rerun yet (it needs ⁴He and heavier nuclei); nothing is wired.
+
+### Addendum D2 result (⁴He, recorded after the run)
+
+`he4_all_bonds_modular.py` (exact residues mod two primes at 249 nodes, Newton interpolation of `q^K T`,
+four random-residue checks per prime, CRT; the negative band checked to be the mirror `q → 1/q`), witness
+`he4-all-bonds-T.witness.json`. Positive band:
+
+`T = q⁶⁰ (q²+1)² (2q⁸+q⁴+1)²`, so `tr(⁴He) = q⁵⁴ · tr(²H)²` exactly, with `tr(²H) = d^{−5} q⁴(2q⁸+q⁴+1)`.
+
+Only `d^{−10}` appears although the strand rank is 11, and a framing factor `q^{±54}` (one per bond) appears.
+At `q₀`, `L/ln d` = −4.883 (positive band, i.e. unbound) and 16.607 (negative band). The chirality average
+is 5.862 = exactly twice the deuteron's 2.931, because `±54 ln q` cancels.
+
+Ratio test (Addendum C rule, chirality average): `B(⁴He)/B(²H) = 2.000` against AME 12.72, worse than model
+F's 2.2. Heavier nuclei are out of reach of this route, so the full ratio table is not rerun. Scope (a): the
+all-bond lexicographic word, alone, does not give the light-end binding. Nothing wired. Bond order was fixed
+in advance as lexicographic; other orders are untested.
