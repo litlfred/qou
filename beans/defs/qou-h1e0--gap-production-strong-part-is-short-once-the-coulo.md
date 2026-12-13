@@ -1,12 +1,11 @@
 ---
 # qou-h1e0
-$schema: bean/1.0.0
 title: 'GAP: production strong part is short once the Coulomb is right (Pb208 needs ~2504 MeV, has 1769)'
 status: todo
 type: task
 priority: normal
 created_at: 2026-12-04T06:50:21Z
-updated_at: 2026-12-13T12:45:00Z
+updated_at: 2026-12-13T16:34:07Z
 ---
 
 Opened from docs/audits/2026-12-04-binding-error-anatomy.md (owner card 2026-12-04, option B: open derivation work). Production B_pred now uses the corpus Coulomb (coulomb_energy_mev), so the residual is visible. Derive from the corpus; textbook coefficients are comparison only and must not be wired. Probe: computations/probes/binding_error_anatomy/. Related: qou-nvoq (A4 pairing = Delta_lambda chirality sign), qou-mgq3 (magic numbers).
@@ -32,3 +31,6 @@ Reopened by thread "Fix SM bookkeeping beans" under AGENTS.md rule 13a (owner, 2
 - Lean (PortRuleBondCountBound.lean): P1 graphs have 2|E| <= 3A; a K4 alpha is saturated. Bonds give <= 4.43 MeV/A, so the missing half must come from cells. 6Li <= 9 bonds (26.58 MeV, -16.9 %), alpha+d 7 bonds.
 - Caution: nucleon-cell terms depend on the strand route (one P1 route gives a negative trace ratio for 4He ppnn). Next: Haar average over strand routes for K4 cells.
 Still open; do not close (rule 13a).
+
+
+2026-12-13 (later, PR #14137 a282bdd0d): exact route average over all 6^A strand assignments (cells conjugated by S3 permutation braids; a Reading). 4He -10.3/-12.6 %, 6Li prism -5.9/-6.1 % vs AME (lift +/-). Attack 1 on averaged cells: c3bar ~ +0.64 bond, band R-1 +0.29..+0.37 vs observed +0.09..+0.03, rising with A: still negative. Open: derive the lift/average; bulk overshoot of the triangle term.
