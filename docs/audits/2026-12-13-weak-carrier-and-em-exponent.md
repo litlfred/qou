@@ -99,3 +99,7 @@ catalogue test T2 (computed on `W` of rank 3) therefore do not move under the ru
 which spans both blocks, sees the domain (`charge_norm_domain_dependent`). So the ruling adds no tension
 with the 2026-12-12 "each channel at its own fundamental" reading: the EM channel's own fundamental is the
 `5`, the smallest representation on which `Q` acts with the corpus charges.
+
+## Owner ruling (2026-12-13 13:54Z): T(3,5) label
+
+Owner chose "Keep 'weak' as a role label" (card `cmsg_011bkBLBMGfXd4kzKFRJBWKuFRgnoc9X7uBW2UJeEFBFj9`). T(3,5) stays the saturating weak-vertex carrier as a role; it is not an electroweak gauge boson, since its closure has one component and N12 requires two. The only content change is the triplet block's hypothesis wording, "EM/strong sector" to "saturating force carriers". The ~45 blocks that call T(3,5) weak are unchanged.
