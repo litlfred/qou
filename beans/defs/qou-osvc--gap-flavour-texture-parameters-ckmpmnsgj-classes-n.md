@@ -40,3 +40,8 @@ Conjectures remain open, so this bean stays in-progress.
 - P10b: CP = plain conjugation with plain t3 gives exact μ–τ reflection (θ23 = 45°, |sin δ| = 1) and a q0-deformed TM1 sum rule (±0.0049 shift by G_e lift kind). N57 narrows to one real angle; plain-generator choice (t3) and G_e lift kind stay named.
 - Lean MuTauReflectionRows.lean (sorry-free, T2).
 - Open: θ13 size; which G_e lift (strand 3 vs 4) in the Klein setting; θ23 = 45° vs upper octant ~2σ.
+
+## 2026-12-13 ~18:35Z — P11 (commit c08d61b55)
+- Corpus CP image = bar involution; q-hyperbolic lift is bar-invariant (t(1/q) = t(q)), so P10b's twist X = 1 is derived from it. The antilinear part (complex conjugation on mixing coefficients at real q0) is an identification.
+- Lean: hecke_inverse, qHyperbolic_bar_invariant (sorry-free, T2).
+- Remaining named: plain generator t3, charged-lepton lift kind, angle θ13.
