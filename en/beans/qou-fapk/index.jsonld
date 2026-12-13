@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-fapk",
+  "dcterms:title": "Task2: derive icosahedral m∈(0,1/√5) forward for b₄ cumulant — DERIVE not fit (\\U0001F534 fit-trap guard)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T20:12:08Z",
+  "dcterms:modified": "2026-08-08T20:24:19Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-fapk--task2-derive-icosahedral-m015-forward-for-b-cumula.md"
+  },
+  "dcterms:description": ""
+}

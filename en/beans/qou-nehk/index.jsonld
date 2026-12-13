@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-nehk",
+  "dcterms:title": "PROVE(lean): gram_symm — theorem gram_symm (z h : R) : ∀ i j, trM z h (mulNF h (e i) (e j)) = trM z h (mulNF h (e j [cited manuscript]",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T23:31:06Z",
+  "dcterms:modified": "2026-08-22T09:34:22Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-k1mq/",
+    "dcterms:identifier": "qou-k1mq",
+    "dcterms:title": "MILESTONE: Cited-sorry Lean formalization catalog (80 sorries / 69 files)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nehk--provelean-gram-symm-theorem-gram-symm-z-h-r-i-j-tr.md"
+  },
+  "dcterms:description": "**File:** `QOU/Machinery/MarkovTraceH4.lean` (QOU)  ·  1 cited sorry(s)\n**GitHub:** https://github.com/litlfred/qou/blob/claude/cited-sorry-formalization-catalog-2026-08-01/content/quantum-observable-universe/lean/QOU/Machinery/MarkovTraceH4.lean\n\n### `gram_symm`  —  line 185  ·  tier **P** (repo-infra-dependent)\n- **Proposition:** `theorem gram_symm (z h : R) : ∀ i j, trM z h (mulNF h (e i) (e j)) = trM z h (mulNF h (e j) (e i)) `\n- **Cited:** `[manuscript]`\n  - [manuscript] §mass-theory\n- **Tractability:** trM(ab)=trM(ba) cyclicity over the H4 normal-form multiplication; concrete algebra, heavy but repo-internal (candidate decide/ring).\n- **Next step:** Blocked on in-repo scaffolding (not Mathlib). Complete/route the named repo infra, then discharge; do NOT weaken the statement.\n\n\n## STALE — the cited sorry no longer exists (verified 2026-08-22)\n\nClosed on evidence, not on work done under this bean. The target was\n`gram_symm` at `QOU/Machinery/MarkovTraceH4.lean:185`, catalogued as 1 cited\nsorry on 2026-08-01. On `main` today that file has **zero** real `sorry`, and\nits own header says why:\n\n> `QOU.Machinery.MarkovTraceH4Gram` from `gram_symm` over the 576-entry ...\n> `trM_cyclic_of_gram_symm` below is **kept**: it is the sorry-free reduction\n> ... `BilinearTraceCyclicity.cyclic_of_gram_symm`.\n\ni.e. the sorry was discharged by the 576-entry Gram closure and the reduction\nthrough `BilinearTraceCyclicity`, not left open. Whole cluster is sorry-free:\n`MarkovTraceH4`, `H4Cyclicity`, `H4GeneratorAction`, `HeckeH4RepDecomp`,\n`BilinearTraceRepBasis`, `BilinearTraceCyclicity` — 0 real `sorry` in all six.\n\n**What is still open is a different thing, and is already tracked elsewhere.**\n`HeckeH4RepDecomp.trM4_gram_symm_of_markov_basis` is a *conditional* result:\nGram symmetry follows from the 24 basis-level Markov identities carried as the\nexplicit hypothesis `hbasis`. That file states this itself and names the owner —\n`qou-x64l` step 4. Conditional-proved is not premise-established, so do not read\n\"the cluster is sorry-free\" as \"the Wedderburn route is unconditional\". The\nenumerated 576-entry route IS unconditional; the structural one is not yet."
+}

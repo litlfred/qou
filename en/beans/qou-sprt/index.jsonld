@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-sprt",
+  "dcterms:title": "Exact (sparse) re-test of the T / 3He separation in positive_sector_operator_selection at A=3",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T21:55:00Z",
+  "dcterms:modified": "2026-12-11T21:55:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-dglp/",
+    "dcterms:identifier": "qou-dglp",
+    "dcterms:title": "Degenerate LP optima reported as unique (active set / argmin / dual not invariant)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-sprt--exact-sparse-lp-retest-of-t-3he-separation.md"
+  },
+  "dcterms:description": "The qou-dglp audit found that the A=3 T/³He separation reported by computations/probes/positive_sector_operator_selection_probe.py is not settled in exact arithmetic. A dense exact simplex over 216 variables did not finish in 20 min. Float sampling finds a shared support, e.g. {129} = L₊⊗L₊⊗L₊, which is exactly feasible and within 1e-16 of optimal but not certified. Owner ruling 2026-12-11, *\"Mark conjectural (Recommended)\"*: the citation in k_versus_selected_operator stays, marked unverified, until this re-test.\n\nDo: compute the exact optimal partition (owner ruling 'Optimal partition') at A=3 for T and ³He, using a sparse or Kronecker-structured exact LP (the LP is a tensor product of the A=1 structure), and decide whether their optimal faces are disjoint.\n\nDone when: the separation is proved or refuted with a certificate in ℚ (or ℚ(q) as needed), and the citation status is updated on a card."
+}

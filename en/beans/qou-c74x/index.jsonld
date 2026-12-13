@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-c74x",
+  "dcterms:title": "Prove that the Habiro-expansion value and the Mittag-Leffler residue value of tr_M agree at q_0 (conj:habiro-residue-sum-equivalence)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T14:38:11Z",
+  "dcterms:modified": "2026-12-11T14:38:11Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-c74x--prove-habiro-residue-sum-equivalence.md"
+  },
+  "dcterms:description": "Demoted from prop:habiro-residue-sum-equivalence by the result-completeness drain 2026-12-11 (owner standing rule, verbatim \"Yes, standing rule (Recommended)\", rule 1). The lean.ref names the class HabiroResidueSumEquivalence, which axiomatises the agreement. Not formalised: existence of the finite cyclotomic expansion of the cleared numerator in Z[u], the partial-fraction decomposition over u^e and (u^4+1)^{n-1}, and Habiro-ring membership. It depends on conj:full-pole-structure-mass-trace and conj:gb-residue-spectral-sum.\n\n## Done when\n\nLean proofs of the two expansions of f_w and of their agreement with f_w(u_0) for q_0 > 0 (both are rewritings of the same rational function, so this should follow once the expansions exist); then the block returns to a proposition."
+}

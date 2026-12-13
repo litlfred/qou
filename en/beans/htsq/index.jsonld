@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "htsq",
+  "dcterms:title": "Tranche 2: sine-normalization derivation + 5g unit anchor + pn-sign isospectrality + Lean I1/I2",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-06T18:47:08Z",
+  "dcterms:modified": "2026-07-06T21:58:57Z",
+  "dcterms:isPartOf": {
+    "@id": "../il97/",
+    "dcterms:identifier": "il97",
+    "dcterms:title": "Session: norm-mass-binding-gap — post-reset workplan 2026-07-06 (branch restarted from main)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/htsq--tranche-2-sine-normalization-derivation-5g-unit-an.md"
+  },
+  "dcterms:description": ""
+}

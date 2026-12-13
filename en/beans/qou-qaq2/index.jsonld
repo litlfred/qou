@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qaq2",
+  "dcterms:title": "SM gap (ledger C2/E9): eightfold intro row still shows odd windings {3,5,7}; N5 is the even ladder T(2,2g)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2026-12-13T12:23:38Z",
+  "dcterms:modified": "2026-12-13T12:23:38Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-4iop/",
+    "dcterms:identifier": "qou-4iop",
+    "dcterms:title": "EPIC: SM closure, every gap derived, instantiated or named"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qaq2--sm-gap-ledger-c2e9-eightfold-intro-row-still-shows.md"
+  },
+  "dcterms:description": "## Gap\nEditorial inconsistency between the eightfold intro table and N5.\n\n## Lean class / file\neightfold intro table\n\n## What would discharge it\nDocs fix after checking the chapter body. Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named premise (N-table row) or an honest scope-(a) negative.\n\n## Owner thread\n[Close the eightfold derivations](https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu5dTtqJNoFefYfnCaa8Edz7)\n\n## Source\nPR 14055 §7 C2, G19. Epic qou-4iop, milestone qou-htfv."
+}

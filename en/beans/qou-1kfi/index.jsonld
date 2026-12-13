@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-1kfi",
+  "dcterms:title": "Make knot-indexed-convolution-grid well-posed: define the placement depth of an operation",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-07T15:00:00Z",
+  "dcterms:modified": "2026-12-07T17:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-uisz/",
+    "dcterms:identifier": "qou-uisz",
+    "dcterms:title": "Fill missing narrative proofs in the QOU paper"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-1kfi--make-knot-indexed-convolution-grid-well-posed-defi.md"
+  },
+  "dcterms:description": "`prop:knot-indexed-convolution-grid` (folio/quantum-observable-universe/mass-theory) has no narrative proof because its statement cannot be proved as written. Owner card 2026-12-07 (\"Reclassify 12, bean the other 11\", thread \"Write mass-theory narrative proofs\"): bean each of these; a statement change still needs the owner's OK on a card.\n\n## Problem\n\n'Operational non-tensor product linking two morphisms' and what it means for an operation to occupy an (n, K) stratum are not defined. The Lean theorem holds by definition because placement_depth is the constant 0, while the block's table puts Vol at depth 2 and CS / the zeta5 trilog at depth 3; def:hq-bi-filtration says tr_M preserves depth. The Lk_R rows cite conj:categorical-linking-operation and conj:categorical-higgs-mechanism; uses[] is empty.\n\n## Suggested fix\n\nDefine an operation's placement depth (e.g. the depth of its output on depth-0 input), drop or mark the conjectural rows, then prove.\n\n## Done when\n\nThe statement is restated (owner card) or reclassified, and a `prf:` block is written for what is then provable, or the block is marked open with the reason.\n\n## Result\n\nDone in litlfred/qou#12946 (merged 2026-12-07): statement restated to what is provable (owner card \"Approve all 28 as drafted\", 15:44Z) and a prf: block written."
+}

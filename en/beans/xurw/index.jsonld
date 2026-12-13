@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "xurw",
+  "dcterms:title": "D1: symbolic tower-functional probe — is 5g a k=1 binding defect of the canonical H2 tower",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-07T03:46:31Z",
+  "dcterms:modified": "2026-07-07T11:26:03Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/xurw--d1-symbolic-tower-functional-probe-is-5g-a-k1-bind.md"
+  },
+  "dcterms:description": ""
+}

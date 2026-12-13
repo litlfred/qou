@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ekgf",
+  "dcterms:title": "fix the four content-block sibling reds outside qou-e7xv's sweep (confinement-level-exists, euler-char-stability, localized-knot, qz-bicompletion)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-04T20:48:19Z",
+  "dcterms:modified": "2026-11-21T15:20:53Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ekgf--fix-the-four-content-block-sibling-reds-outside-qo.md"
+  },
+  "dcterms:description": "Owner 'merge and go' after #6674 (qou-n9j7) landed; my stated judgement was this tranche next. The four files were last touched 2026-08-14 and are red on main because a library declaration each references has moved or vanished (confinement-level-exists → QOU.BraidKnot.ConfinementLevel.exists; localized-knot → QOU.KnotTheory.BraidWord.writhe; qz-bicompletion → zPochhammer) or Mathlib API drift (euler-char-stability: binder type inference at :25). Discipline: mechanical re-pointing only where the library carries the same object under a new name, verified lean-direct with the full cone; anything needing a new proof or a weakened statement is a bean, not a fix. Tracked also on qou-isps (which stays for qou-0xrn).\n\n\n\n## 2026-09-04 21:0xZ — three of four resolved; the fourth is a real gap; and a recipe defect found\n- confinement-level-exists: library theorem renamed exists → nonempty; sibling + lean.ref re-pointed (green).\n- euler-char-stability: two untyped ∀ n binders (green).\n- localized-knot: NO source change needed — BraidWord.writhe IS in the library (KnotTheory.lean:86); the cached QOU.KnotTheory olean was stale with a fresh mtime, so the mtime-based dirty closure skipped it. Rebuilt → green. Harness red, misfiled as real on qou-isps; corrected there.\n- qz-bicompletion: REAL — zPochhammer (the P_n(q,z) generator of I_{m,n}) is defined nowhere in tracked history and the .md only names it. Not invented here; stays open (qou-isps).\nRecipe correction recorded in the lean-verifier memory; seed-commit closure (1,494 modules) re-running in the background to re-establish the library claim honestly.\n\n\n\n## 2026-09-05 00:5xZ — the seed-closure rebuild finished: 1,495/1,497, one real red (qou-4a7a), one harness (UGB path, script fixed). Nothing further to fix on this branch; the two remaining sibling reds are qz-bicompletion (never-defined generator) and qou-0xrn.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-09-05 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n2026-11-21 (lean-build-red drain, issue #8817): closed. lean-direct (-DautoImplicit=false -s 65536) on main 1ec5ab23d9: confinement-level-exists, euler-char-stability, localized-knot and qz-bicompletion all exit 0 with 0 errors and no sorry. The qz-bicompletion gap is gone too."
+}

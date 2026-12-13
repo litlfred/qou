@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "xteb",
+  "dcterms:title": "T1: jet/AlphaK Wedderburn weights → wire to QPlancherel / WenzlSchurElement / q-analog",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-25T17:06:53Z",
+  "dcterms:modified": "2026-06-25T20:53:04Z",
+  "dcterms:isPartOf": {
+    "@id": "../08a2/",
+    "dcterms:identifier": "08a2",
+    "dcterms:title": "EPIC: keystone de-abstraction — hard Mathlib-gap infra (tiered)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/xteb--t1-jetalphak-wedderburn-weights-wire-to-qplanchere.md"
+  },
+  "dcterms:description": "jet_filtered_knot_factor + AlphaKCategoricalClosure use abstract weights; wire to existing MathlibExt/QPlancherel.lean, WenzlSchurElement.lean, QPartitionCombinatorics.lean (d_q(λ), W_λ = d_q²/[n]_q!).\n\nDone 2026-06-25: jet+AlphaK weights → QPlancherel.measure + proved nonneg lemmas. lean-direct exit 0."
+}

@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-bffz",
+  "dcterms:title": "Targeted rank-5 facts — ONLY on concrete consumer demand (no full iso; see rank-4 cost analysis in PR #4114 discussion)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-07-26T20:16:21Z",
+  "dcterms:modified": "2026-07-26T20:16:21Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bffz--targeted-rank-5-facts-only-on-concrete-consumer-de.md"
+  },
+  "dcterms:description": ""
+}

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "wlk9",
+  "dcterms:title": "DO-NOT-RE-WALK: cyclotomic-Galois / Li₃(ζ₅) period is period-axis, NOT an s5-so3 keystone falsifier",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-20T11:10:00Z",
+  "dcterms:modified": "2026-06-20T11:10:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../g3pl/",
+    "dcterms:identifier": "g3pl",
+    "dcterms:title": "GAP-A-3 binding P_λ probe → already run/exhausted; converges on conj:s5-so3-fiber-action"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/wlk9--do-not-rewalk-galois-period-keystone.md"
+  },
+  "dcterms:description": "Inoculation note (canonical-no-negative-result discipline).\n\n## Recurrence observed (2026-06-20)\n\nA fresh agent (`claude/kind-ptolemy-acladr`, this session) independently re-derived the\ncyclotomic-Galois / fifth-root-of-unity `Li₃(ζ₅)` period angle and **mistook it for a falsifier of\nthe s5-so3 keystone coupling**. It is not.\n\n## The correction (grounded in the live ledger)\n\n- The cyclotomic-Galois / period angle lives on the **period / z-Habiro axis** (z-side completion\n  `varprojlim ℤ[q^±1][z]/(P_n)`, the quantum-dilog Φ_q truncation tower).\n- The keystone coupling lives on the **q-side** (full-Hecke Markov trace = WRT(S³/2I) = Lawrence–Zagier).\n- These are **parallel-but-independent completions** — the 2026-06-17 sessions-log note in\n  [`docs/coordination/s5-so3-keystone.md`](../docs/coordination/s5-so3-keystone.md) explicitly says\n  **\"do not conflate.\"** Forcing the period↔knot bridge is the unfalsifiable correspondence-chain the\n  Habiro lead\n  ([`2026-06-16-keystone-habiro-coupling-lead-and-ck-exposition.md`](../docs/audits/2026-06-16-keystone-habiro-coupling-lead-and-ck-exposition.md))\n  **refused**.\n\n## Inoculation for the next agent\n\nBefore treating any cyclotomic-Galois / period identity as keystone-bearing, **verify the axis**\n(period/z vs coupling/q). A period-axis Galois fact is NOT an s5-so3 keystone constraint. The\nkeystone's single open object is the **q-Plancherel-measure geometric-realization** problem\n(full-Hecke principal-specialization trace; finite-dim Sasakian ruled out), not a period identity.\n\nRecorded as `§Refutations not to re-walk` item 4 in\n[`docs/coordination/s5-so3-keystone.md`](../docs/coordination/s5-so3-keystone.md).\nNo probe run, no fit, no new content claim — a do-not-re-walk inoculation only."
+}

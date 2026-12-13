@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "bs85",
+  "dcterms:title": "Session: close internal paper conjectures (claude/internal-paper-conjectures-7ri932)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-02T15:36:05Z",
+  "dcterms:modified": "2026-07-02T16:47:25Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/bs85--session-close-internal-paper-conjectures-claudeint.md"
+  },
+  "dcterms:description": ""
+}

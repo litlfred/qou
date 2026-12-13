@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-0vqb",
+  "dcterms:title": "P≠NP wall: faithfulness res≠0⟹P≠NP as a bundle-section vanishing — assess Euler-exclusion route",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-31T21:19:03Z",
+  "dcterms:modified": "2026-07-31T21:22:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0vqb--pnp-wall-faithfulness-res0pnp-as-a-bundle-section.md"
+  },
+  "dcterms:description": ""
+}

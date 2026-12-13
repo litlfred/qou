@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-cis9",
+  "dcterms:title": "Construct the kinetic and Coulomb Markov-trace components Phi_1^kin and Phi_1^Coul as Hecke-algebraic objects",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T20:30:00Z",
+  "dcterms:modified": "2026-12-11T20:30:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cis9--construct-the-kinetic-and-coulomb-markov-trace-com.md"
+  },
+  "dcterms:description": "The owner card of 2026-12-11 on conjectures with empty Lean (docs/coordination/owner-rulings.md): the Lean theorem `QOU.Archimedean.bohr_radius_categorical` returned a field of a context class with free functions Phi_kin, Phi_Coul; it is in fsh-guts at `retired-lean/empty-conjecture-lean-2026-12-11/`. The conjecture `conj:bohr-radius-categorical` stays (open-work work item qou-x0k9).\n\nMissing objects: Phi_1^kin and Phi_1^Coul defined from the dressed atomic transfer matrix in H_n(q) (the block lists five candidate routes).\n\nDone when: the virial balance at a_0^cat is a named Prop on these objects."
+}

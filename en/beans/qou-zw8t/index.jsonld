@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-zw8t",
+  "dcterms:title": "Walk mass chain steps 1-9a: what is proved/derived/asserted, incl. the canonical braid WORD selection",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-08T04:14:29Z",
+  "dcterms:modified": "2026-09-08T04:27:31Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-tonv/",
+    "dcterms:identifier": "qou-tonv",
+    "dcterms:title": "Session: l2-1ppq-gaps — cohesive research-program audit (mass, binding, Q_beta, open conjectures)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zw8t--walk-mass-chain-steps-1-9a-what-is-provedderivedas.md"
+  },
+  "dcterms:description": "Report received 2026-09-08: every joint between Lean-proved pieces in step 9a is a selection — beta_Bor (conj), the quark->crossing template, /q^3 (37% lever, qou-24w9), 2 and 6 (class fields, qou-mrel), hbar_q=1-1/q (a def), muon=4_1 (dictionary). Step 2 geometry is a §3b class (HeckeMonodromy); step 3 rests on two cited axioms; step 5 Wedderburn conditional on class WedderburnDecomp. m_n/Delta_pn are Q_beta propagation only."
+}

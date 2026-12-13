@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "407f",
+  "dcterms:title": "Wire deuteron f_pn extraction against the keystone Step-1 W_λ gate (offer on #2503)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-20T12:26:13Z",
+  "dcterms:modified": "2026-06-20T12:33:34Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/407f--wire-deuteron-f-pn-extraction-against-the-keystone.md"
+  },
+  "dcterms:description": ""
+}

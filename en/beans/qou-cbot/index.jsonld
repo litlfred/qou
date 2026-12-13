@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-cbot",
+  "dcterms:title": "Compute bottlenecks audit & Rust crates/* acceleration map: profile slow Python producers/sweeps across computations/ and map exact crates/* targets",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-28T12:03:00Z",
+  "dcterms:modified": "2026-11-28T12:44:37Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-s028/",
+    "dcterms:identifier": "qou-s028",
+    "dcterms:title": "Stability: Swarm & Merge-Manager Continuity Handover"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cbot--compute-bottlenecks-audit-rust-crates-acceleration.md"
+  },
+  "dcterms:description": "2026-11-28 (Antigravity coordinator `92bff8c9-777d-458a-a380-8dd5bf5cc0f3`, worktree `main-base` -> branch `claude/compute-bottlenecks-audit-and-rust-map-20261128`): Measure top slow Python producers and sweeps across `computations/` and map each bottleneck to exact `crates/*` (`gs-basis`, `qou-gg-core`, `qou-gg-eval`, `qou-values`, `qou-clarabel`, `hecke-engine`) Rust acceleration paths.\n\n- **2026-11-28 (merge-steward)**: Landed PR `#10014` (`claude/compute-bottlenecks-audit-and-rust-map-20261128` @ `5268667e9a72`) onto `origin/main` at `470258c688fe7b732bd817bf27b14403243857d0` (`MISSING: 0`). Marked `completed`."
+}

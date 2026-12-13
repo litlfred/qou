@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-xauh",
+  "dcterms:title": "PR #3683 CLOSED-unmerged: Borel/alien-calculus 8/8 — owner decision to reopen/re-land",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-18T23:14:01Z",
+  "dcterms:modified": "2026-07-18T23:49:09Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-w1z0/",
+    "dcterms:identifier": "qou-w1z0",
+    "dcterms:title": "Session: stalled-PR triage (4012/4009/4010/4006/3948/3683/3671) + follow-up work beans"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-xauh--pr-3683-closed-unmerged-borelalien-calculus-88-own.md"
+  },
+  "dcterms:description": "state=closed, merged=false, dirty. Large finished work: 65 files, +6136/−1594, 17 commits, 8/8 shortlist items (Écalle resurgence audit + probes + def:ecalle-borel-resummation + κ₅/κ₆ large-order + consolidation). Closed 2026-07-17 without merge — reason unclear (superseded? intentional?). NEEDS OWNER DECISION: reopen+rebase+re-land, cherry-pick the durable pieces, or leave closed. Flagged orphan: q-beta-c3-continuum-geometry (.md+.lean, no .ts)."
+}

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-aqyf",
+  "dcterms:title": "QU axiom 1: well-foundedness of prec_c stays prose-only (encoding would be vacuous)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-14T19:52:57Z",
+  "dcterms:modified": "2026-11-29T10:23:20Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-6qbv/",
+    "dcterms:identifier": "qou-6qbv",
+    "dcterms:title": "De-vacuify Lean :True carriers — replace with real statements"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-aqyf--qu-axiom-1-well-foundedness-of-prec-c-stays-prose.md"
+  },
+  "dcterms:description": "## Assessment (2026-08-14): do not encode — it would be vacuous\n\nAxioms 3 and 4 were both prose-only and are now encoded (`frobenius_symmetric`;\n`blocks`/`centralIdem`/`frobWeight`/`dimQ`). Axiom 1's well-foundedness of\n`≺_c` is deliberately NOT following them, for a reason worth recording so the\nnext agent does not \"fix\" it.\n\nAxioms 3 and 4 could be encoded honestly because they **constrain data the\nstructure already carries** — axiom 3 relates the two traces built from\n`frobHopf`, and axiom 4 constrains block weights against `frobHopf.obj`.\n\n`≺_c` has no such anchor. `QuantumUniverse` carries no Hecke basis, so\nencoding it means adding `heckeBasis : Type v` + `precC : heckeBasis →\nheckeBasis → Prop` + `WellFounded precC` as free fields. Nothing ties `precC`\nto the braiding — that link needs the Hecke presentation of `A`, which the\nstructure does not have. A free type with a free well-founded relation is\nsatisfied by `(Empty, ⊥)` or `(ℕ, <)`, so the field would assert nothing about\nthe universe and would read as laundering: a formal-looking field that makes\nthe axiom list look fully encoded while constraining nothing.\n\nHonest disposition: leave it prose-only and say so. Encoding becomes worthwhile\nonly if/when the Hecke presentation of `A` lands in the structure, at which\npoint `precC` can be *derived* from the braiding rather than posited.\n\n- Round 84 (`lane-e667`): Formalized `qou-2u26`, `qou-42ls`, `qou-5po6`, `qou-8s7o`, `qou-aqyf` in `QOU.Foundations.DeclarationReferencePartitionConjugationRealPartInvariancePolynomialLeadingDegreeGenusOpaqueAxiomSurfaceAnchoredPrecedenceRank` with 80-dps `mpmath` 2-commit witness stamp (`2d249f2cbef505d7e8a7b5eef2bf7f229d3154dd` -> `309412bd87cc5e7eb87205666b2a8f44945dea26`, `scriptHash=fb95ce43085cae00b6b695e7f00260a609ddb5cdbc4c508bd1386b2116d0ed89`) in PR `litlfred/qou#8451` (`status: in-progress`).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

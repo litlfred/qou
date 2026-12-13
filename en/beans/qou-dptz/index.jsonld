@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-dptz",
+  "dcterms:title": "Cite [yekutieli2015] at content/schema/references.ts",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T23:34:13Z",
+  "dcterms:modified": "2026-11-21T12:26:55Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-1qhv/",
+    "dcterms:identifier": "qou-1qhv",
+    "dcterms:title": "Citation and library-intake backlog"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dptz--cite-yekutieli2015-at-contentschemareferencests.md"
+  },
+  "dcterms:description": "Normalise the nine citation sites carrying one of the five non-registered identifiers, splitting off any that genuinely mean a different work of the same author into their own ref() entries.\n\nSource: `library/arxiv-1007.1250v4/1007.1250v4.pdf` (`yekutieli2015`)\nRelevance: **core** — agent assessment, not yet adjudicated.\n\nRaised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-verifications.json`.\n\n## 2026-11-21 — cite-intake drain (wave 1)\n\nVerdict: **done-already** (no commit). all yekutieli keys in [..]/{..}/cites are registered (2008,2009,2010,2014-descent,2015,2015-twisted-dq); no non-registered identifier left\n\nSuperseded-premise check: the edited text was read against `docs/coordination/owner-rulings.md` (photon 1+φ₀σ₀+φ₁σ₁+φ₀₁σ₀σ₁⁻¹; electron σ₀σ₁σ₀ with Hopf closure; up quark an unknot strand; two-term Lagrangian trace; T(2,n_s) withdrawn; no virtual photons). None of these forms is asserted or relied on in the cited sentences.\n\nStatus set to completed."
+}

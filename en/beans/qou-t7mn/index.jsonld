@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-t7mn",
+  "dcterms:title": "Trace-monoid remark on braid words (cited)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-10T19:33:05Z",
+  "dcterms:modified": "2026-12-10T19:33:05Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-t7mn--trace-monoid-remark-on-braid-words.md"
+  },
+  "dcterms:description": "Tracking bean for rem:trace-monoid-braid-words (Vol I, quantum-universes, after def:quantum-universe), branch claude/category-speculations-followup-2026-12-10. Owner card 2026-12-10, verbatim option: \"Trace-monoid remark, cited\". Cited background (Cartier-Foata 1969, Mazurkiewicz 1977, Diekert-Rozenberg 1995, Garside 1969, El-Rifai-Morton 1994; four bib entries added, marked unverified: verify DOIs). Related: qou-qs2b (asynchronous kite frontier). Close when the PR merges."
+}

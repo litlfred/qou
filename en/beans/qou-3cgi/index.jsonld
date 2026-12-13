@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-3cgi",
+  "dcterms:title": "GAP: C1↔SW geometric leg — finite content exhausted, residual is W1-W3 geometric-analysis program",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T01:10:50Z",
+  "dcterms:modified": "2026-11-29T10:23:49Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-frzo/",
+    "dcterms:identifier": "qou-frzo",
+    "dcterms:title": "EPIC: q-native alien calculus — the C1 successor route the RSZ closure names"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3cgi--gap-c1sw-geometric-leg-finite-content-exhausted-re.md"
+  },
+  "dcterms:description": "## Status (2026-08-01 survey)\n\nThe C1↔SW geometric leg (`conj:qdifference-kernel-prolongation-symbol`) has its\n**finite/algebraic content exhausted** — both finite sub-claims the coordination\ndoc scoped are already PROVED sorry-free on main:\n\n- **S1** (ramification monodromy = (−1)ⁿ character): `QOU/Brings/RamificationParityMonodromy.lean` (`classical_jet_not_door_v`, etc.).\n- **\"brick #7\"** (Newton-polygon slope yes/no, C1 slope-½ vs GGM Stokes {−1,+1}): `QOU/Mass/ThetaSlopeArithmetic.lean` (`ggm_anisoclinic`, `pullback_cannot_reach_ggm`, `sinhcosh_reaches_ggm`).\n- Supporting: `ColorSpectralCubicGeometry.lean` (discriminant = −branchSextic, palindromic), `ColorCubicPowerSums.lean` (power sums q-free), `sw-classical-jet-exactness.lean` (classical-jet residues = 0).\n\n**Residual = irreducibly open geometry (W1–W3, per `docs/audits/2026-07-20-zgeometric-prolongation-symbol-scoping.md`):**\n- W1: construct the q-difference prolongation `D_q` *from Σ* (no q-jet-bundle / q-D-module symbol calculus in Mathlib or corpus).\n\n> 🛑 **Scope correction (2026-09-06, bean `qou-p6m1`).** The claim above bundles two objects. The **q-D-module symbol calculus is PRESENT** — `QOU.Machinery.QuantumTorusSymbol` (QDM-1/2, 19 decls, sorry-free, on `main` by 2026-07-24) and `QOU.Mathlib.RamifiedShiftCalculus` (the same calculus at the ramified pole `z = z_c + t²`, sorry-free, 2026-09-03, and it *imports* `RamificationParityMonodromy`, the file that declared it absent). Only the **q-jet bundle over `Σ`** is absent. **W1 (construct `D_q` from `Σ`) still stands** — this is a scoping split, not a downgrade.\n\n- W2: extract its principal symbol at a ramified pole (Ramis–Sauloy–Zhang local classification — cited only for the obstruction).\n- W3: anti-fit obligation — symbol must be computed from Σ without target-matching C1.\n\nVerdict: multi-month geometric-analysis program; NOT closeable by a probe or short\nLean lemma. Not a finite sub-brick. Sibling `qCubicGradedSplit` (PR #4140, off-main)\nis the same class of open geometry.\n\n## Progress (PR #8191)\n- [x] Formalized in `folio/quantum-observable-universe/lean/QOU/MassTheory/ResurgenceCasoratianAndBarSymmetrization.lean` (`0` `sorry`, `0` `axiom`, `0 CRITICAL, 0 advisory` across all 7 static vacuity/borrowed-name audits) and wired into `QOU.lean`.\n- [x] Verified exact rational witness in `computations/probes/resurgence-casoratian-and-bar-symmetrization.witness.json` (`scriptHash: 2c8e09c0d6af`, `scriptCommitSha: e9de8818430aa7aa5b7c9bf66d2b0bab443b968f`, `allPassed: true`, `0` raw `float64` fields).\n- [ ] Awaiting Merge Manager merge of PR #8191 (`8351218487c53d0f60e66b9d4c335ccaab315d98`).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-iakc",
+  "dcterms:title": "Cite 1304.2705v1.pdf at conj:stokes-dt-bps-bridge",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T16:13:09Z",
+  "dcterms:modified": "2026-11-15T14:10:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-19m0/",
+    "dcterms:identifier": "qou-19m0",
+    "dcterms:title": "Cite queue (P5.EXPO)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-iakc--cite-13042705v1pdf-at-conjstokes-dt-bps-bridge.md"
+  },
+  "dcterms:description": "conj:stokes-dt-bps-bridge invokes Kontsevich-Soibelman DT data for the knot's q-difference structure; Cor. 1.6(b) is the published statement that these knot q-series are KS-admissible.\n\n**From the source**\n- Cor. 1.6(b), eq. (12) — F is an admissible power series in the sense of Kontsevich-Soibelman [KS11, §6]; the limit omega(x) = lim_{q->1} omega(q,x) exists and satisfies the Nahm/gluing equation (1 - omega)^B = (-1)^A x·omega^A.\n  Use here: Bridges the 4_1 q-series to the Kontsevich-Soibelman wall-crossing framework that conj:stokes-dt-bps-bridge invokes when it identifies the Stokes constant with Omega_DT — a named, published link between the knot's q-series and the DT machinery, rather than an asserted one.\n\nSource: `library/arxiv-1304.2705v1/1304.2705v1.pdf` — no `references.ts` entry yet\nRelevance: **core** — agent assessment, not yet adjudicated.\n\nRaised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-verifications.json`.\n\nSTALE LINE 2026-08-21 (bean qou-kqbk, PR #5384). The body above says 'no `references.ts` entry yet'. There is one:\n\n  library/arxiv-1304.2705v1/  ->  [garoufalidis2013]\n  FROM STATE INTEGRALS TO q-SERIES\n\nThe library registration backlog is drained to zero. NOT closing this bean — the entry existing is necessary for the task in the title and not sufficient. Use [garoufalidis2013] as the citation key when you do it.\n\nDONE 2026-11-15 on branch claude/exposition-cite-queue-2026-11-15 (thread \"Polish the paper's exposition\"). Citation added with a locator checked against the held library text; wording scoped to what the source proves."
+}

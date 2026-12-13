@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "08ds",
+  "dcterms:title": "ORD-17 bar-split: E(u~) persistence + h^3*F(u~) discriminant with DOF accounting",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-03T14:08:15Z",
+  "dcterms:modified": "2026-07-03T14:18:49Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/08ds--ord-17-bar-split-eu-persistence-h3fu-discriminant.md"
+  },
+  "dcterms:description": ""
+}

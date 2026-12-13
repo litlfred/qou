@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-z2pd",
+  "dcterms:title": "Regenerate .jsonld for edited blocks of the narrative-proof owner batch 1",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-11-29T16:33:45Z",
+  "dcterms:modified": "2026-11-29T16:33:45Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-uisz/",
+    "dcterms:identifier": "qou-uisz",
+    "dcterms:title": "Fill missing narrative proofs in the QOU paper"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-z2pd--regenerate-jsonld-for-edited-blocks-of-the-narrati.md"
+  },
+  "dcterms:description": "rem:knot-volumes-verification was re-kinded from prf: (label and builder changed) and several statements/titles changed (b1-soft-sharpness-theorem, joint-galois-braid-discharged, lambda-scale-aether-form titles). Run gen-block-jsonld for the paper and the validator; confirm the remark builder accepts the computation field.\n\nFrom the narrative-proof owner-items pass, 2026-11-29."
+}

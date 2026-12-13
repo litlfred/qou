@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-nu9d",
+  "dcterms:title": "Agent-ops traps to move into skills",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-10-04T15:10:13Z",
+  "dcterms:modified": "2026-10-04T15:10:13Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nu9d--agent-ops-traps-to-move-into-skills.md"
+  },
+  "dcterms:description": "Sub-epic P6.OPS of Platform, tooling and hygiene (work-plan reorganisation 2026-10-04)."
+}

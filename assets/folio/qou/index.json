@@ -30719,18 +30719,18 @@
         },
         {
           "path": "quantum-observable-universe/introduction/accuracy-dashboard.jsonld",
-          "bytes": 1788,
-          "size": "1.7 KB"
+          "bytes": 1827,
+          "size": "1.8 KB"
         },
         {
           "path": "quantum-observable-universe/introduction/accuracy-dashboard.md",
-          "bytes": 31609,
-          "size": "30.9 KB"
+          "bytes": 31879,
+          "size": "31.1 KB"
         },
         {
           "path": "quantum-observable-universe/introduction/accuracy-dashboard.ts",
-          "bytes": 1779,
-          "size": "1.7 KB"
+          "bytes": 1818,
+          "size": "1.8 KB"
         },
         {
           "path": "quantum-observable-universe/introduction/chapter-overview.jsonld",
@@ -32859,7 +32859,7 @@
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/electroweak-higgs-torus-link-triplet.md",
-          "bytes": 10973,
+          "bytes": 10982,
           "size": "10.7 KB"
         },
         {
@@ -45169,7 +45169,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 187095,
+          "bytes": 187131,
           "size": "182.7 KB"
         },
         {
@@ -60318,6 +60318,11 @@
           "size": "2.6 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Nuclear/NPHookProjection.lean",
+          "bytes": 5989,
+          "size": "5.8 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/NPSecondOrderBudget.lean",
           "bytes": 4556,
           "size": "4.4 KB"
@@ -60806,6 +60811,11 @@
           "path": "quantum-observable-universe/lean/QOU/Nuclear/PhotonVertexEigenphase.lean",
           "bytes": 11305,
           "size": "11.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Nuclear/PhotonWiringShareQuantisation.lean",
+          "bytes": 1731,
+          "size": "1.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/PivotVertexCommutation.lean",
@@ -61486,6 +61496,11 @@
           "path": "quantum-observable-universe/lean/QOU/Nuclear/TritonAxialMecAndRow2BondEnergy.lean",
           "bytes": 37709,
           "size": "36.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Nuclear/TurnbackTraceShare.lean",
+          "bytes": 7801,
+          "size": "7.6 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/TwelveQuarkWignerPauliBinding.lean",
@@ -63198,6 +63213,11 @@
           "size": "10.7 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/EmExponentTraceForm.lean",
+          "bytes": 6641,
+          "size": "6.5 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/EvenLeptonLadderS5Equivariance.lean",
           "bytes": 7827,
           "size": "7.6 KB"
@@ -63991,6 +64011,11 @@
           "path": "quantum-observable-universe/lean/QOU/StandardModel/WardFiltrationCounting.lean",
           "bytes": 10388,
           "size": "10.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/WeakCarrierComponents.lean",
+          "bytes": 1839,
+          "size": "1.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/WeakDecayKMSPassivityAndCouplings.lean",
@@ -124298,6 +124323,21 @@
           "size": "1.4 KB"
         },
         {
+          "path": "quantum-observable-universe/observations/closed-edge-carries-turnback.jsonld",
+          "bytes": 733,
+          "size": "733 B"
+        },
+        {
+          "path": "quantum-observable-universe/observations/closed-edge-carries-turnback.md",
+          "bytes": 1246,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/observations/closed-edge-carries-turnback.ts",
+          "bytes": 804,
+          "size": "804 B"
+        },
+        {
           "path": "quantum-observable-universe/observations/cmb-q-torsion.jsonld",
           "bytes": 677,
           "size": "677 B"
@@ -127799,7 +127839,7 @@
         },
         {
           "path": "quantum-observable-universe/observations/observations.ts",
-          "bytes": 23329,
+          "bytes": 23369,
           "size": "22.8 KB"
         },
         {
@@ -158848,6 +158888,11 @@
           "size": "530 B"
         },
         {
+          "path": "references/makowsky2023.json",
+          "bytes": 716,
+          "size": "716 B"
+        },
+        {
           "path": "references/malcev1949.json",
           "bytes": 747,
           "size": "747 B"
@@ -158911,6 +158956,11 @@
           "path": "references/margolus1998.json",
           "bytes": 573,
           "size": "573 B"
+        },
+        {
+          "path": "references/maria2019.json",
+          "bytes": 740,
+          "size": "740 B"
         },
         {
           "path": "references/marichal-zenaidi2022-bohr-mollerup-generalization.json",
@@ -161723,6 +161773,11 @@
           "size": "910 B"
         },
         {
+          "path": "references/traldi2005.json",
+          "bytes": 808,
+          "size": "808 B"
+        },
+        {
           "path": "references/tran2014.json",
           "bytes": 663,
           "size": "663 B"
@@ -162659,8 +162714,8 @@
         },
         {
           "path": "schema/references.ts",
-          "bytes": 166391,
-          "size": "162.5 KB"
+          "bytes": 166464,
+          "size": "162.6 KB"
         },
         {
           "path": "schema/subject-audiences.ts",

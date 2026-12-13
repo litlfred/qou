@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-uh9e",
+  "dcterms:title": "Formalise in Lean: the minimum number of adjacent transpositions for pi in S_n equals inv(pi) (Bjorner-Brenti Prop. 1.5.2), for prop:sorting-color-energy item 3",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T12:00:00Z",
+  "dcterms:modified": "2026-12-11T12:00:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-uh9e--formalise-length-equals-inversion-number-in-sn.md"
+  },
+  "dcterms:description": "Citation-Lean bean from the 2026-12-11 result-completeness drain (owner 2026-12-11: \"external citation counts as a proof.... but then needs bean to formalize in lean\"). Item 3 of prop:sorting-color-energy uses that the minimum number of adjacent transpositions realising pi in S_n is the inversion count inv(pi), cited from Bjorner and Brenti, Combinatorics of Coxeter Groups (bjorner-brenti2005), Proposition 1.5.2. Lean today (BraidKnotOctonion/sorting_color_energy.lean) proves only that swapping an adjacent disordered pair lowers inversionCount by one (inversionCount_swap_adj).\n\n## Done when\n\nLean proves, for lists of distinct naturals (or Equiv.Perm (Fin n)), that every adjacent swap changes the inversion count by exactly one and that a list with positive inversion count has an adjacent disordered pair, hence that inv(pi) is the minimum number of adjacent swaps that sort pi; and the citation in prf:sorting-color-energy gains the Lean reference."
+}

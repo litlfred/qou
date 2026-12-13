@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-1fyi",
+  "dcterms:title": "Prove Leitner Prop 2.2.5 in Lean (prop_2_2_5, transport along f = id - lambda*phi)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-12-12T02:50:02Z",
+  "dcterms:modified": "2026-12-12T02:50:02Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-1fyi--prove-leitner-prop-225-in-lean-prop-2-2-5-transpor.md"
+  },
+  "dcterms:description": "Demoted to conj:cohomologous in PR 13708 because the Lean proof is sorry (Pending.lean:28-33). Needs inverse of f mod lambda^(n+1) and transported coefficient maps. Narrative proof (erratum E2.9) is standard."
+}

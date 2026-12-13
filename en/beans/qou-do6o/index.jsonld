@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-do6o",
+  "dcterms:title": "W5 formalize-first: Lean two-anchor no-go for single-knob [A]_q! graded dim",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-25T20:47:32Z",
+  "dcterms:modified": "2026-07-25T20:47:33Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-do6o--w5-formalize-first-lean-two-anchor-no-go-for-singl.md"
+  },
+  "dcterms:description": ""
+}

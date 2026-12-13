@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ese5",
+  "dcterms:title": "Result-completeness: main-equivalence (Leitner Thm 1.0.1) needs the two natural isomorphisms written and formalised",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-12-12T12:13:38Z",
+  "dcterms:modified": "2026-12-12T12:13:38Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ese5--result-completeness-main-equivalence-leitner-thm-1.md"
+  },
+  "dcterms:description": "Erratum E1.3: thesis gives no proof. Needs narrative proof of FGL1->SPL1->FGL1 and SPL1->FGL1->SPL1 composites being naturally isomorphic to identities, plus Lean. Owner chose 'add proofs and Lean beans' 2026-12-12."
+}

@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-buva",
+  "dcterms:title": "Gravity C: Fefferman Einstein–Hilbert = CR Yamabe gives the trace equation (contact dim 3)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-11-29T16:44:44Z",
+  "dcterms:modified": "2026-11-29T16:44:44Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-e5dy/",
+    "dcterms:identifier": "qou-e5dy",
+    "dcterms:title": "EPIC: where Newton's constant enters QOU, and the gravitational-coupling routes A–E (2026-11-29)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-buva--gravity-c-fefferman-einsteinhilbert-cr-yamabe-give.md"
+  },
+  "dcterms:description": "Landed in #10369 (merged 2026-11-29). Varying θ in a fixed CR structure is conformal for the Fefferman metric (Lee 1986), so only the trace of Einstein's equation comes out, with coupling κ. Lean: horizontalCurvatureWeight_eq_one_iff and the Planck-cell lemmas (sorry-free).\n\nSource: /mnt/project-files/gravity-newton-g-2026-11-29/report.md (filed 2026-11-29 by the thread \"File today's explorations under milestones\")."
+}

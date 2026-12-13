@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-m3vl",
+  "dcterms:title": "Quark-mass operational extraction, stage 1: m_d - m_u in the framework scheme — decompose the derived Delta_pn into EM (Coulomb crossing term, antisymmetric q - q^-1) vs strong parts using only corpus objects, compare with the PDG/lattice m_d - m_u ~ 2.5 MeV decomposition; report the framework-scheme value + honest scheme caveats; NO extraction of m_u + m_d (m_pi is CAL-3, circular)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T11:21:51Z",
+  "dcterms:modified": "2026-08-01T11:32:46Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-m3vl--quark-mass-operational-extraction-stage-1-m-d-m-u.md"
+  },
+  "dcterms:description": ""
+}
