@@ -91,3 +91,40 @@ Scope (a): S6, alone, over-binds every nucleus except He4. It does not exclude a
 mechanism (the budget may be shared with faces, which this rule leaves at production values; see the
 W6 audit's open question). Next honest step: a preregistered N = Z quartet term restricted to
 complete pnpn tetrahedra, tested against the flat-plus-spike shape above, not the light-only shape.
+
+---
+
+## Addendum A: the flat piece (C2) and the spikes (Q6). Both fail their bars; Q6 is close
+
+Preregistered in `PREREGISTRATION.md` Addendum A (commit `5de77c23a`, before any number). Probe
+`cellpair_quartet_probe.py`, output `cellpair_quartet.out.txt`, witness `cellpair-quartet.witness.json`.
+Same production base (reproduced exactly), shell applied after.
+
+| mean \|error\| % | flat A 17–58 (10 nuclei) | spikes He4, B11, C12, N14 | primary A ≤ 16 | primary A ≥ 40 |
+|---|---|---|---|---|
+| production | 11.11 | 22.13 | 17.79 | 5.76 |
+| C2, octahedron-diagonal pairs | 8.28 | 20.84 | 16.38 | 4.62 |
+| Q6, saturation-limited quartets | 8.75 | 11.19 | 8.33 | 4.98 |
+
+**C2 (flat piece): fail, narrowly on both clauses.** The flat band improves by 2.83 points (bar 3)
+and U238 goes from −0.04 % to +5.09 % (bar: no heavy primary worse by more than 2). P-C1 failed
+(2.8, not 4 to 9 points), P-C2 held in direction, P-C3 held. C2 is about 0.39 MeV per nucleon at
+A = 238 and closes Sn120 (−6.2 → −2.3 %) and Pb208 (−2.9 → +1.9 %). The heaviest row it breaks is
+the one production gets right, so it shifts the heavy fall-off instead of removing the flat piece.
+This is the cell-pair cut-off from the 2026-12-07 audit, now preregistered on a second base: scope
+(a), not sufficient alone.
+
+**Q6 (spikes): fail on the Li6 clause only.** The spike mean drops 22.1 → 11.2 % (bar −5 points:
+held). No heavy primary moves at all: the saturation limit deg ≤ 9 leaves no eligible quartet from
+Fe56 up (P-Q4 failed, which is the useful direction). He4 → −6.28 % (P-Q1 held). But Li6 goes
++1.6 → +21.5 % and Li7 −5.6 → +10.6 % (P-Q3 held, bar clause failed). Every quartet adds the same
+6.35 MeV (half the 4a + 2b of one tetrahedron), and Li6 has no deficit to absorb it.
+
+What the Li6 failure says: Li6 and He4 both have one promotable quartet and mean degree 3 to 4, yet
+production misses He4 by −28.7 % and Li6 by +1.6 %. So production already binds Li6's extra deuteron
+pair about 6 MeV too strongly (AME: α + d is bound by only 1.47 MeV). The spike is not missing from
+He4 alone; the light pattern needs a quartet bonus **and** a correction that removes binding from
+non-quartet nucleons in light nuclei. That is a separate, unpreregistered observation.
+
+Verdict: both scope (a). Nothing wired, no Lean class (none needed for a negative). Q6 is the first
+structural rule in this arc that halves the spike error without touching heavy nuclei.
