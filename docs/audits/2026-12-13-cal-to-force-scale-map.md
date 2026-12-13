@@ -243,3 +243,75 @@ theory with no free parameter, but it is fixed by nonperturbative dynamics (latt
 The two-loop invariant of §10 fixes how Λ runs, not its ratio to f_π. Closing it needs new corpus
 structure, such as a derivation of the chiral condensate scale. Any probe toward it will be
 preregistered first.
+
+## 12. Λ/f_π through a q-Bessel / q-Jacobi dispersion: literature mapping (owner card 2026-12-13 17:12Z)
+
+The owner asked whether a q-Bessel / q-Jacobi dispersion route reaches Λ/f_π, and chose "literature
+mapping first" on the card. This section is that mapping. It runs no probe and changes no number.
+
+**The target.** In the chiral limit, f_π (written F) and Λ_MS‾ are both renormalisation-group
+invariant scales of the same theory, so F/Λ is a pure number. It depends on the number of light
+flavours, and the literature quotes it at n_f = 2 or 3, not at the n_f = 6 of §11. Which n_f applies
+is the two-stage threshold question (gap S2). It has to be settled before any value can be compared.
+
+**Two literature routes to F/Λ.**
+
+1. *Pagels–Stokar dispersion* [Pagels–Stokar 1979; corrections in hep-ph/9703304]. f_π² is an
+   integral over Euclidean momentum of the dynamical quark mass function Σ(k²):
+   `f_π² = (N_c/4π²) ∫ dk² k² Σ (Σ − k²Σ′/2) / (k² + Σ²)²`.
+   Here N_c = 3 comes from the corpus. Σ comes from the Schwinger–Dyson gap equation, and that is
+   where the nonperturbative input sits. Λ enters through the ultraviolet tail of Σ, which runs with
+   the coupling.
+2. *RG-optimised perturbation* [Kneur–Neveu, arXiv:1108.3501]. F/Λ is computed to third order in a
+   variationally optimised expansion at n_f = 2. With the measured F as input it gives
+   Λ^{(2)} ≈ 255 (−15, +40) MeV. The route needs the three-loop coefficients and a scheme (MS‾).
+
+**What the corpus q-families supply.** The source is
+[pair-determines-dispersion-lit](../../folio/quantum-observable-universe/braids-and-knots/pair-determines-dispersion-lit.md),
+with the dispersion table beside it.
+
+| family | pair | what it fixes |
+|---|---|---|
+| little q-Jacobi | compact, (SU_q(2), T×T) | one length: the hard edge at the end of the Jackson lattice, x = 1 |
+| Hahn–Exton q-Bessel | flat contraction E_q(2) | no length: a dilation by q leaves it invariant, so a scale is fixed only modulo q₀^ℤ |
+
+So the q-families supply a *measure*: Jackson integrals on q-Hankel shells in place of ∫dk², an
+infrared end from the hard edge, and a continuum from the contraction. They do not supply the
+*dynamics*. Neither family is a gap equation, and Σ(k²) is what carries F.
+
+**The steps a q-route would need, and their tier.**
+
+| step | what it says | tier |
+|---|---|---|
+| D1 | the Pagels–Stokar integral becomes a Jackson integral on the q-Hankel lattice | a choice of discretisation (Reading) |
+| I1 | the quark mass function Σ is a q-Bessel or q-Jacobi object (which one, and which order ν) | identification |
+| I2 | Λ is the hard edge, or the point where little q-Jacobi passes to Hahn–Exton (a q-Mehler–Heine limit) | identification |
+| H1 | the power of q₀ left free by the q-Bessel dilation symmetry | **selection hazard**: choosing it by the measured F/Λ is a fit |
+| S | Λ_q of the q-scheme is matched to Λ_MS‾ by a one-loop constant (as in Celmaster–Gonsalves for momentum schemes) | standard matching, needs the q-scheme one-loop vertex |
+| N | n_f = 2 or 3 light flavours | waits on gap S2 |
+
+**What is not held.**
+- No gap equation for a quark mass function exists in the corpus. A corpus-grep of `folio/`,
+  `computations/`, `docs/audits/` and beans for "gap equation" and "Schwinger–Dyson" finds only the
+  nuclear BCS pairing gap equation (bean qou-r6r0, `pairing_strand_scale/PREREGISTRATION_BCS.md`)
+  and a planned U(1) self-energy for α_em (bean qou-l4t2). Neither is a chiral quark gap equation.
+- The q-Mehler–Heine limit (little q-Jacobi → Hahn–Exton) is cited, not formalised. The dispersion
+  table warns that connection formulas must be re-derived at q₀ > 1.
+- Pagels–Stokar, Kneur–Neveu, Koelink 1994 and Koornwinder–Swarttouw 1992 are not ingested in
+  `library/`. Only bibliography entries exist for the last two.
+- The one earlier hard-edge test in the corpus (`qjacobi_hard_edge_sigma`, nuclear surface width)
+  was a scope-(a) negative: J1 and J2 failed.
+
+**Assessment.** Read this way the route needs two identifications (I1, I2) and carries one selection
+hazard (H1). A derived F/Λ needs a dynamical equation for Σ in the q-variable. The families give the
+lattice and the edges but not that equation. So the dispersion idea is consistent with the corpus,
+but as it stands it would produce a reading, not a derivation.
+
+**Proposed next steps, for the owner to choose. Nothing here runs yet.**
+1. Ingest Koelink 1994 and Koornwinder–Swarttouw 1992, and state the q-Mehler–Heine limit at q₀ > 1
+   (Lean over a CommRing where it is algebraic). This removes the "cited, not formalised" gap and
+   decides whether I2 can be a theorem rather than an identification.
+2. Look in the literature for a q-difference Schwinger–Dyson / gap equation, for example on a
+   q-lattice or in quantum-group gauge theory. Only if one exists does I1 become derivable.
+3. Only after 1 and 2: preregister a single Jackson–Pagels–Stokar evaluation with I1, I2, n_f and
+   the q₀ power fixed in writing before the run. The measured F/Λ is used only to score.
