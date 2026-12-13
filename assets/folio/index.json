@@ -44215,6 +44215,11 @@
           "size": "12.7 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/MathlibExt/QuadraticRootSheafTorsor.lean",
+          "bytes": 10410,
+          "size": "10.2 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/MathlibExt/QuadraticRootTorsor.lean",
           "bytes": 8900,
           "size": "8.7 KB"
@@ -151630,6 +151635,11 @@
           "size": "529 B"
         },
         {
+          "path": "references/abbes2022.json",
+          "bytes": 1159,
+          "size": "1.1 KB"
+        },
+        {
           "path": "references/abdo2009.json",
           "bytes": 781,
           "size": "781 B"
@@ -153425,6 +153435,11 @@
           "size": "986 B"
         },
         {
+          "path": "references/brittenham-jensen2006.json",
+          "bytes": 1129,
+          "size": "1.1 KB"
+        },
+        {
           "path": "references/broadhurst1998.json",
           "bytes": 761,
           "size": "761 B"
@@ -154685,6 +154700,11 @@
           "size": "603 B"
         },
         {
+          "path": "references/diekert-metivier1997.json",
+          "bytes": 1464,
+          "size": "1.4 KB"
+        },
+        {
           "path": "references/diekert-rozenberg1995.json",
           "bytes": 706,
           "size": "706 B"
@@ -155085,6 +155105,11 @@
           "size": "591 B"
         },
         {
+          "path": "references/earnshaw-sobocinski2023.json",
+          "bytes": 1387,
+          "size": "1.4 KB"
+        },
+        {
           "path": "references/ebeling2016hms-singularities.json",
           "bytes": 593,
           "size": "593 B"
@@ -155258,6 +155283,11 @@
           "path": "references/etingof-kannan2021-symmetric-tensor-categories.json",
           "bytes": 806,
           "size": "806 B"
+        },
+        {
+          "path": "references/etingof-kazhdan1996-quantization-i.json",
+          "bytes": 1250,
+          "size": "1.2 KB"
         },
         {
           "path": "references/etingof-moura2002.json",
@@ -156390,6 +156420,11 @@
           "size": "687 B"
         },
         {
+          "path": "references/gonzalez-meneses-manchon2013.json",
+          "bytes": 1199,
+          "size": "1.2 KB"
+        },
+        {
           "path": "references/gonzalez-ucntau2021.json",
           "bytes": 3148,
           "size": "3.1 KB"
@@ -157028,6 +157063,11 @@
           "path": "references/hirani2003.json",
           "bytes": 744,
           "size": "744 B"
+        },
+        {
+          "path": "references/hitchin1997-special-lagrangian.json",
+          "bytes": 1056,
+          "size": "1.0 KB"
         },
         {
           "path": "references/hitchin2000.json",
@@ -157888,6 +157928,11 @@
           "path": "references/kim-song2018.json",
           "bytes": 1099,
           "size": "1.1 KB"
+        },
+        {
+          "path": "references/kim2005-motivic-siegel.json",
+          "bytes": 1357,
+          "size": "1.3 KB"
         },
         {
           "path": "references/kim2020-arith-cs1.json",
@@ -159625,6 +159670,11 @@
           "size": "998 B"
         },
         {
+          "path": "references/morrison-peters-snyder2010-d2n.json",
+          "bytes": 1236,
+          "size": "1.2 KB"
+        },
+        {
           "path": "references/morrison-peters-snyder2011-knot-identities.json",
           "bytes": 1226,
           "size": "1.2 KB"
@@ -161355,6 +161405,11 @@
           "size": "851 B"
         },
         {
+          "path": "references/serot-walecka1997-qhd.json",
+          "bytes": 1417,
+          "size": "1.4 KB"
+        },
+        {
           "path": "references/serre1965.json",
           "bytes": 566,
           "size": "566 B"
@@ -162926,8 +162981,8 @@
         },
         {
           "path": "schema/references.ts",
-          "bytes": 167385,
-          "size": "163.5 KB"
+          "bytes": 167942,
+          "size": "164.0 KB"
         },
         {
           "path": "schema/subject-audiences.ts",

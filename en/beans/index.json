@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 2506,
+      "count": 2508,
       "unit": "open beans"
     }
   },
@@ -23470,6 +23470,21 @@
       "page": "qou-60re/"
     },
     {
+      "id": "qou-60sp",
+      "title": "GAP: S5-equivariant non-abelian map pi1(Bring) -> B_n (E4 follow-up)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-13T22:17:40Z",
+      "updatedAt": "2026-12-13T22:33:11Z",
+      "preview": "E4 (issue #14215, PR #14219) shows every S5-equivariant map pi1(Bring) -> B_n has writhe zero on every loop: the abelianised reading fails (trivial and sign characters absent from H1 = 2*(2,1^3); Lean twisted_equivariant_eq_zero). Open: a non-abelian equivariant map, or a reason none exists. Also open: role of (H1 (x) sgn)_{S5} = Z/5 (a sign-equivariant mod-5 label survives). Equivariant AGMV sect",
+      "file": "beans/defs/qou-60sp--gap-s5-equivariant-non-abelian-map-pi1bring-b-n-e4.md",
+      "page": "qou-60sp/"
+    },
+    {
       "id": "qou-60vx",
       "title": "PR #3671 CLOSED-unmerged: octonion G₂ Cayley-Dickson infra — superseded, confirm abandon",
       "status": "completed",
@@ -24801,7 +24816,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-07T23:45:35Z",
-      "updatedAt": "2026-12-13T21:33:02Z",
+      "updatedAt": "2026-12-13T22:05:42Z",
       "preview": "Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/three-strand-port-cap.ts` (conj:three-strand-port-cap, \"Three-strand port cap of the production binding\"). Lean carrier: `QOU.Nuclear.ProductionBindingHypotheses.ThreeStrandPortCap`.\n\n## Done when\nEither (a) the carrier is proved from the QOU axioms with no measured input and the block is promoted to a proved re",
       "file": "beans/defs/qou-6ldx--settle-conjthree-strand-port-cap-three-strand-port.md",
       "page": "qou-6ldx/"
@@ -27283,12 +27298,12 @@
       "title": "GAP: Lean proof that the HOMFLY trace degree equals word length on every homogeneous braid (MFW sharpness)",
       "status": "todo",
       "type": "task",
-      "priority": "",
+      "priority": "normal",
       "parent": "",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-13T20:19:55Z",
-      "updatedAt": "2026-12-13T20:19:55Z",
+      "updatedAt": "2026-12-13T22:17:06Z",
       "preview": "Owner 2026-12-13 adopted def:crossing-energy with sinh channel d(beta) = max deg_z P + n - 1 (card 'Adopt, citing MFW'), then said 'lean prove'. Proved in Lean (PR 14190): every particle word by kernel decide (QOU/StandardModel/CrossingEnergyTraceDegree.lean) and d(sigma0^m) = m for all m (TwoStrandLadderTraceDegree.lean). OPEN: the general statements (1) d <= p+m for every word (Morton 1986, Fran",
       "file": "beans/defs/qou-7lyl--gap-lean-proof-that-the-homfly-trace-degree-equals.md",
       "page": "qou-7lyl/"
@@ -36596,6 +36611,21 @@
       "preview": "## Summary of Changes\n\nClosed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [M] branching_two_one (RSKIdentitiesContext instance in SkewBranchingTwoOne): target decl/file sorry-free on main 2026-10-03; [B] sp00 completed epic lists bricks axiom-clean (#print axioms). Conditio",
       "file": "beans/defs/qou-apqw--prove-youngtableaustandardbranching-two-one.md",
       "page": "qou-apqw/"
+    },
+    {
+      "id": "qou-apwi",
+      "title": "Formalise Schur–Weyl commutant on (K^3)^{⊗3} (instance of SchurWeylCommutant)",
+      "status": "todo",
+      "type": "task",
+      "priority": "",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-13T22:09:34Z",
+      "updatedAt": "2026-12-13T22:09:34Z",
+      "preview": "Prove an instance of QOU.StandardModel.JimboColour.SchurWeylCommutant K for a char-0 field K: every T on (K^3)^{⊗3} commuting with lie3End x for all traceless x lies in Algebra.adjoin {rc1End 1 1, rc2End 1 1}. Cited: Fulton–Harris 1991 Lecture 6 §6.1 (classical Schur–Weyl); Jimbo 1986 for generic q. Block prop:sm-colour-schur-weyl-commutant (case c). Parent context: qou-z4wf. Owner card 2026-12-13",
+      "file": "beans/defs/qou-apwi--formalise-schurweyl-commutant-on-k33-instance-of-s.md",
+      "page": "qou-apwi/"
     },
     {
       "id": "qou-aq9i",
@@ -107626,7 +107656,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-13T12:29:44Z",
-      "updatedAt": "2026-12-13T21:18:23Z",
+      "updatedAt": "2026-12-13T22:31:34Z",
       "preview": "Ledger PR 14055 §3b found two class defects. (1) StrongCPNearestNeighborSU3Class carried the measured neutron-EDM limit (thetaNeutronEdmBound) as a class field: replaced by Jarlskog suppression |dtheta_loop| <= loopFactor*|J_CP| with loopFactor abstract; derived |J_CP|<=1 (jarlskogPlaquette12Cleared_sq_le) and theta_eff^2 <= loopFactor^2. EDM comparison stays in strong_cp_su3_audit.py. (2) ColourB",
       "file": "beans/defs/qou-z4wf--strong-cp-and-colour-bridge-classes-drop-edm-input.md",
       "page": "qou-z4wf/"
@@ -116202,8 +116232,8 @@
         "page": "qou-ufju/"
       }
     ],
-    "orphanOpen": 584,
-    "openTotal": 2506,
+    "orphanOpen": 586,
+    "openTotal": 2508,
     "coveredOpen": 1908,
     "duplicateIds": 0
   }
