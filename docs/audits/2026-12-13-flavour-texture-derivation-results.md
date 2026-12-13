@@ -129,3 +129,20 @@ thread owns:
 | same: `muon_three_strange_eq` | choice | The `-3` Clebsch needs the `45` Higgs coupling to the second generation (Georgi–Jarlskog); and it is leading order only (T4). |
 | same: `determinant_reciprocity` | consequence of the texture | Exact given the `1-2` texture zero, which is itself a choice. |
 | same: `top_gauge_yukawa_eq`, `charm_quadratic_step` | choice | Gauge–Yukawa unification and the `c10` step are premises with no derivation here. |
+
+## Conditional -> Derived: what each flavour row is waiting on (owner ask 2026-12-13)
+
+A row becomes Derived only with a real instance of its class, built from the model's own objects,
+in sorry-free Lean. For the flavour rows that is blocked as follows.
+
+| Row | Class | What an instance needs | Can it be built now? |
+|---|---|---|---|
+| `|V_ud|` (Cayley) | `WeakAxialAndCabibboCayleyClass` | nothing beyond the definition | trivially, so the row is an identification, not a conditional; it misses data at +17.2 sigma |
+| `g_A^(0)` | same | the `(2,1)` depletion identification and the cited `5/3` | as above: identification plus cited premise |
+| three-generation CKM | `ComplexSkewCayleyJarlskogClass` | `a_u, a_d, c_d, w23` | only from measured quark-mass ratios (N58); a pure-`q0` arm exists but misses `V_us` by -6.9 sigma |
+| seesaw + PMNS | `BringA4SeesawPMNSClass` | `M_R`, `m_D,i`, `(t1, t2)` | no: `(t1, t2)` is N57 and `m_D,i` are inputs |
+| `m_t`, `m_c`, `m_b` | `HeavyQuarkGeorgiJarlskogBridgeClass` | `g_U`, `c10`, the texture | no: gauge–Yukawa unification and `c10` are choices; the `-3` Clebsch is leading order |
+
+So none of the five can become Derived by proof alone. The honest moves are: label `V_ud` and `g_A`
+as identifications (the owner's new category), and keep the other three Conditional on the named
+choices N55-N58 plus the remaining premises in the table above.
