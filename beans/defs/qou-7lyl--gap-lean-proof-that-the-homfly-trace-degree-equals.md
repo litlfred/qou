@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-12-13T20:19:55Z
-updated_at: 2026-12-13T22:03:07Z
+updated_at: 2026-12-13T22:17:06Z
 ---
 
 Owner 2026-12-13 adopted def:crossing-energy with sinh channel d(beta) = max deg_z P + n - 1 (card 'Adopt, citing MFW'), then said 'lean prove'. Proved in Lean (PR 14190): every particle word by kernel decide (QOU/StandardModel/CrossingEnergyTraceDegree.lean) and d(sigma0^m) = m for all m (TwoStrandLadderTraceDegree.lean). OPEN: the general statements (1) d <= p+m for every word (Morton 1986, Franks-Williams 1987) and (2) equality on homogeneous words (Cromwell 1989; Franks-Williams). Next honest step: formalise the Ocneanu trace on H_n generically, then the leading z-coefficient argument for positive (then homogeneous) words. Not needed for any number in the paper; citation stands meanwhile.
@@ -15,3 +15,6 @@ Owner 2026-12-13 adopted def:crossing-energy with sinh channel d(beta) = max deg
 
 
 2026-12-13 step 3 partial: equality on POSITIVE words proved (positive_word_sharp, commit 3e3754844, PR 14190), via leading-coefficient positivity (Cromwell–Morton). Open: mixed-sign homogeneous words (Cromwell 1989), and a concrete Ocneanu instance of Symbol/MarkovTrace. Note: González-Meneses–Manchón Thm 3 concerns the a-degree (braid index) half, not this z-degree half.
+
+
+2026-12-13 owner ruling: cite Cromwell 1989 for mixed-sign homogeneous (done, b0ab61c42), AND keep trying an algebraic Lean proof of the column product formula (backup), AND build a concrete Lean Ocneanu/HOMFLY instance of HeckeTower+MarkovTrace+Symbol (option 3).
