@@ -3,7 +3,7 @@ Addendum 3 (q-deformed Casimir over AME chains) and Addendum 4(2) (SU(4) q-dimen
 and are NOT reproduced here; their outcomes in the audit stand as recorded. Comparison only; scope (a); nothing wired."""
 import json, pathlib
 from mpmath import mp, mpf, exp, sqrt, pi, cbrt, factorial
-import qou_substrate.precision as _P; setattr(mp, "dps", _P.COMPUTE_DPS)
+from qou_substrate.precision import set_compute_dps; set_compute_dps()
 HERE = pathlib.Path(__file__).resolve().parent
 res0 = json.loads((HERE / "result.json").read_text(), parse_float=str)
 A = res0["bands_A"]

@@ -87,7 +87,26 @@ Markov invariance gives μ = q^N / z = [2] at N=2. Multiplying by μ^n (n = 3 st
 
 With μ = [2] = 2.01090 (ln μ = 0.69858) and α = 4.2275 MeV, the quantity α(A−1) ln μ is 2.953 (A=2), 5.906 (A=3), 8.860 (A=4) MeV. These equal the framed B_sym column for 2H, 3H/3He and 4He (2.953, 5.906, 5.906, 8.860). So the framed binding of the low nuclides is, to the digits shown, the Markov strand factor and carries no information about the word. That is why 3H and 3He coincide. Consequence: the framed column cannot be read as a prediction until the strand normalisation of the production trace (tr(1)=1 convention, μ^(n−1) versus μ^n) is read from `tr_m_atom_zn`. Scope (a): a statement about this column, not about framing in general.
 
-## Addendum 5: closing items
+## Addendum 5: why the framed binding is word-blind (derived and checked)
+
+Probe: `computations/probes/framed_trace_low_nuclides/framed_bond_factor_check.py` (output `.out.txt`). Scope (a).
+
+* The production trace is normalised `tr(1) = 1` at every strand count (measured n = 3, 6, 9 at q0: `sum_lambda y_lambda f^lambda = 1` to 1e-48). So the strand factor `mu^n` is already absent; Addendum 3's `mu^n` would double-count, and the open question of Addendum 4 (`mu^(n-1)` versus `mu^n`) is settled: neither, the convention is `mu^0`.
+* In that convention one Markov stabilisation letter `sigma` joining a new component has `tr = z_D = q^2/[2]`. The framed value is `q^(-2) z_D = 1/[2]` exactly (0.49729054560491555599 both sides, 30 digits).
+* The framed binding is `alpha ln(tr_free/tr_atom)`. Each bond letter of the chain words joins separate components (the bond graph is a tree), so each contributes exactly `1/[2]` to `tr_atom` and `1` to `tr_free`. Hence `B_fr = alpha (A-1) ln[2]` (`ln[2] = 0.698581`), word-independent. This is the content of Addendum 4, now derived: for tree-like networks the framed (writhe-free, `tr(1) = 1`) trace is the unlink value, so it cannot see the word. It would first differ from `(A-1) ln[2]` on a bond graph with a cycle, not in A <= 7 chain words.
+* Consequence: the framed column is a statement about the strand count, not a prediction, and no rerun of consumers with `q^(-N e)` can improve a tree-network binding row. The 3H/3He coincidence and the neutral mass-error verdict follow.
+* Consumer triage (grep heuristic, not a rerun): of the 72 files calling `tr_m_atom_zn` or `_chain_writhe_shift`, 25 use only ratio or log forms, 3 only absolute differences (`per_braid_tower.py`, `deuteron_from_scratch_ledger.py`, `hbar_q_order_of_binding_observables_probe.py`), 7 both (`binding_canonical.py`, `mass_binding_dashboard.py`, two he4 probes, `h6_wedderburn_block_unbinding_probe.py`, `binding_chain_floor_corrected_probe.py`, `z_resolved_b3_mirror_split_probe.py`), 37 neither pattern. Per-file list: `consumer_triage.txt`. The Q_β, Δ_pn, m_n rows are word traces with exponent sum 0 (unchanged, Addendum 2) or inherit Q_β.
+* Still open: framing on a bond graph with cycles (A >= 8 clusters, 3D simplex), and the negative-kink categorical bridge (`theta_V` to `lambda^-1`).
+
+## Addendum 6: a bond-graph cycle makes the framed trace word-sensitive; kink status
+
+Probe: `computations/probes/framed_trace_low_nuclides/framed_cycle_check.py` (output `.out.txt`). Scope (a), one small word, not a nuclide.
+
+* Path `sigma1 sigma2` (tree, e = 2): framed trace 0.247297886748 = `1/[2]^2` exactly, as Addendum 5 predicts.
+* Triangle `sigma1 sigma2 sigma1` (the electron-word shape, cycle, e = 3): framed trace 0.369568606358, which is 1.4944 times the tree value. So the framed trace first sees the word once the bond graph has a cycle. This does not say a nuclide at A >= 8 has such a cycle or what its binding is; that needs the real word at n = 24 strands, not run.
+* Negative kink (from the thread owning PR 13853, as of 19:13Z): only the positive kink `ptr(beta_{V,V}) = theta_V` is proved (`T0KinkLemma.lean`). The negative curl is a Conditional class `CurlIsTwist.curl_neg`. The expectation there is that the Drinfeld kink of `beta^-1` is `theta^-2`, not `theta^-1`, so `lambda^-1 = q^2` is not to be assumed from it. No Lean source gives `theta_V` as the scalar for N = 2; `WeightTwist` (sl3, no instance) and the sl2 values `q^(2j(j+1))` are the only related statements.
+
+## Addendum 7: closing items (from PR 13873)
 
 **Strand normalisation.** Per the finding in PR 13893 the production trace already has tr(1) = 1, so a μⁿ factor is not applied (it would double-count). The column in this PR stays the exponent-sum framing only. Addendum 4's observation (framed binding = α(A−1) ln μ) is kept as an observation about this column, not as a derived normalisation.
 

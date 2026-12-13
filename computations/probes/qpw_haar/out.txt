@@ -1,0 +1,30 @@
+P5 ok: [2]=2+h^2, [3]=3+4h^2 (exact)
+(a,b)=(0,0) dim=1 nweights=1 P1=True P2=True P3=True P4=True 1/dim_q jets0,2,4 = 1, 0, 0
+(a,b)=(0,1) dim=3 nweights=3 P1=True P2=True P3=True P4=True 1/dim_q jets0,2,4 = 1/3, -4/9, 4/9
+(a,b)=(1,0) dim=3 nweights=3 P1=True P2=True P3=True P4=True 1/dim_q jets0,2,4 = 1/3, -4/9, 4/9
+(a,b)=(0,2) dim=6 nweights=6 P1=True P2=True P3=True P4=True 1/dim_q jets0,2,4 = 1/6, -5/9, 11/9
+(a,b)=(1,1) dim=8 nweights=8 P1=True P2=True P3=True P4=True 1/dim_q jets0,2,4 = 1/8, -3/8, 3/4
+(a,b)=(2,0) dim=6 nweights=6 P1=True P2=True P3=True P4=True 1/dim_q jets0,2,4 = 1/6, -5/9, 11/9
+(a,b)=(0,3) dim=10 nweights=10 P1=True P2=True P3=True P4=True 1/dim_q jets0,2,4 = 1/10, -3/5, 57/25
+(a,b)=(1,2) dim=15 nweights=15 P1=True P2=True P3=True P4=True 1/dim_q jets0,2,4 = 1/15, -16/45, 272/225
+(a,b)=(2,1) dim=15 nweights=15 P1=True P2=True P3=True P4=True 1/dim_q jets0,2,4 = 1/15, -16/45, 272/225
+(a,b)=(3,0) dim=10 nweights=10 P1=True P2=True P3=True P4=True 1/dim_q jets0,2,4 = 1/10, -3/5, 57/25
+(a,b)=(0,4) dim=15 nweights=15 P1=True P2=True P3=True P4=True 1/dim_q jets0,2,4 = 1/15, -28/45, 812/225
+(a,b)=(1,3) dim=24 nweights=24 P1=True P2=True P3=True P4=True 1/dim_q jets0,2,4 = 1/24, -25/72, 65/36
+(a,b)=(2,2) dim=27 nweights=27 P1=True P2=True P3=True P4=True 1/dim_q jets0,2,4 = 1/27, -8/27, 40/27
+(a,b)=(3,1) dim=24 nweights=24 P1=True P2=True P3=True P4=True 1/dim_q jets0,2,4 = 1/24, -25/72, 65/36
+(a,b)=(4,0) dim=15 nweights=15 P1=True P2=True P3=True P4=True 1/dim_q jets0,2,4 = 1/15, -28/45, 812/225
+(a,b)=(0,5) dim=21 nweights=21 P1=True P2=True P3=True P4=True 1/dim_q jets0,2,4 = 1/21, -40/63, 328/63
+(a,b)=(1,4) dim=35 nweights=35 P1=True P2=True P3=True P4=True 1/dim_q jets0,2,4 = 1/35, -12/35, 444/175
+(a,b)=(2,3) dim=42 nweights=42 P1=True P2=True P3=True P4=True 1/dim_q jets0,2,4 = 1/42, -17/63, 17/9
+(a,b)=(3,2) dim=42 nweights=42 P1=True P2=True P3=True P4=True 1/dim_q jets0,2,4 = 1/42, -17/63, 17/9
+(a,b)=(4,1) dim=35 nweights=35 P1=True P2=True P3=True P4=True 1/dim_q jets0,2,4 = 1/35, -12/35, 444/175
+(a,b)=(5,0) dim=21 nweights=21 P1=True P2=True P3=True P4=True 1/dim_q jets0,2,4 = 1/21, -40/63, 328/63
+(a,b)=(0,6) dim=28 nweights=28 P1=True P2=True P3=True P4=True 1/dim_q jets0,2,4 = 1/28, -9/14, 99/14
+(a,b)=(1,5) dim=48 nweights=48 P1=True P2=True P3=True P4=True 1/dim_q jets0,2,4 = 1/48, -49/144, 245/72
+(a,b)=(2,4) dim=60 nweights=60 P1=True P2=True P3=True P4=True 1/dim_q jets0,2,4 = 1/60, -23/90, 1081/450
+(a,b)=(3,3) dim=64 nweights=64 P1=True P2=True P3=True P4=True 1/dim_q jets0,2,4 = 1/64, -15/64, 69/32
+(a,b)=(4,2) dim=60 nweights=60 P1=True P2=True P3=True P4=True 1/dim_q jets0,2,4 = 1/60, -23/90, 1081/450
+(a,b)=(5,1) dim=48 nweights=48 P1=True P2=True P3=True P4=True 1/dim_q jets0,2,4 = 1/48, -49/144, 245/72
+(a,b)=(6,0) dim=28 nweights=28 P1=True P2=True P3=True P4=True 1/dim_q jets0,2,4 = 1/28, -9/14, 99/14
+blocks 28 ALL PASS

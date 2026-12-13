@@ -37,6 +37,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent.parent / "substrate"))
 from witness_base import WitnessBuilder  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps()
 
 # Arguments each probe was run with when its committed .out.txt was written.
 PROBE_ARGS: dict[str, list[str]] = {

@@ -123,6 +123,7 @@ def main() -> None:
     ctrl_ok = abs(th_ctrl - theta0) < 0.05
     narrows = th1 < theta0
 
+    from qou_substrate.precision import f64_repr_strings
     w = WitnessBuilder("h2o-bond-angle-magnitude-vsepr", engine="python")
     w.set_description(
         "H₂O H–O–H angle magnitude via trace-weighted VSEPR (points-on-a-"

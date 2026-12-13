@@ -12,6 +12,8 @@ for _p in (_ROOT / "tools" / "qou-substrate" / "python", _ROOT / "computations",
            _ROOT / "computations" / "probes" / "coulomb_alpha_one_radius", _HERE):
     sys.path.insert(0, str(_p))
 import coulomb_alpha_one_radius_probe as P  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(P.WORK_DPS)  # explicit: do not rely on the imported module having raised dps
 mp = P.mp
 
 HL = {"210Po": (84, 210, mp.mpf("138.3763") * 86400, 1), "212Po": (84, 212, mp.mpf("294.4e-9"), 1),

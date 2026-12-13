@@ -434,6 +434,7 @@ print()
 # §7. Witness
 # ══════════════════════════════════════════════════════════════
 
+from qou_substrate.precision import f64_repr_strings  # noqa: E402
 w = WitnessBuilder("molecular-frobenius-lp", engine="python")
 w.set_description(
     "Molecular covalent bonds derived from Frobenius LP dual. "
@@ -467,16 +468,11 @@ for name in ["H-H", "C-H", "C-O", "C-C", "O-H"]:
     if r:
         w.add_data(f"bond_{name}", {
             "ops": r['ops'], "n_crossings": r['n'],
-            "E_eV": float(r['E']), "tr_M": float(r['tr']),
+            "E_eV": f64_repr_strings(float(r['E'])), "tr_M": f64_repr_strings(float(r['tr'])),
             "frobenius_passes": True,
         })
 
-# `p` is an mpf built from float64 kernel values (numpy TR_M, float q0): it is a
-# 53-bit quantity, so record it as such (shortest round-trip string) instead of
-# letting the mpf pad it out to 60 digits that were never computed.
-from qou_substrate.precision import f64_repr_strings  # noqa: E402
-w.add_data("molecules", [{"name": n, "predicted_eV": f64_repr_strings(float(p)),
-                          "observed_eV": o}
+w.add_data("molecules", [{"name": n, "predicted_eV": f64_repr_strings(float(p)), "observed_eV": f64_repr_strings(o)}
                           for n, p, o in molecules])
 
 for name, pred, obs in molecules:
