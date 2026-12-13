@@ -1,0 +1,93 @@
+# Light-nuclei cluster term: saturation budget redistributed variationally (rule S6), negative
+
+**Date:** 2026-12-13. **Scope (a)** negative. Nothing is wired; no Conditional row; no Lean class
+(none is needed for a negative). Preregistration, committed before the run:
+`computations/probes/light_nuclei_saturation_budget/PREREGISTRATION.md`. Probe
+`saturation_budget_probe.py`, output `probe.out.txt`, witness `saturation-budget.witness.json`.
+Follows PR #14202 Addendum F (bean `qou-6ldx`).
+
+## Literature first
+
+Saturation of nuclear forces (Heisenberg 1932, Wigner 1933): each nucleon has a fixed bonding
+capacity, so one with few neighbours concentrates it. The alpha-cluster model (Wefelmeier 1937,
+Hafstad and Teller 1938) and Wigner SU(4) (1937) give the same picture for an N = Z quartet: all six
+pairs fully bound. Myers and Swiatecki's congruence energy (1997, about −10 exp(−4.2|I|) MeV) is its
+phenomenological trace; comparison context only. Corpus read first: the W6 budget
+(`2026-12-05-port-cap-is-the-valence-budget.md`), the cluster-coefficient negative
+(`2026-12-13-strong-deficit-cluster-term-and-first-cycles.md`), the alpha-multiple excess
+(`2026-12-06-alpha-multiple-excess-16o-20ne.md`). Saturation and the alpha model are named from
+memory; neither is ingested in `library/`.
+
+## Rule
+
+Production gives every contact share 1/2, so an FCC bulk nucleon (12 contacts) carries load 6. S6
+keeps load ≤ 6 per nucleon and chooses the occupancy x_e ∈ [0, 1] to maximise Σ w_e x_e on the
+production complex, placement and weights. Cells, Coulomb and shell are production's. The 6 is
+production's own bulk load. HiGHS proposes, mpmath certifies a half-integral primal against a
+snapped dual: 20 of 24 rows certified; C13, N13, Si28, S32 carry the HiGHS value, labelled.
+
+## Result
+
+Production reproduced exactly (primary set, with shell: 17.79 % for A ≤ 16, 5.76 % for A ≥ 40).
+
+| | A ≤ 16 | A ≥ 40 |
+|---|---|---|
+| production | 17.79 % | 5.76 % |
+| S6 | 15.10 % | 16.66 % |
+
+**Fails the criterion.** Five primary rows are worse by more than 2 points (O16, Ca40, Sn120, Pb208,
+U238). He4 reaches −6.28 % (the forecast, same as F1). Every other nucleus is over-bound by 10 to
+38 %, because mean degree is below 12 almost everywhere (3.0 at He4, 9.4 at U238), so the LP pushes
+occupancy above 1/2 through the whole nucleus, not only at the surface. The forecast expected
+heavy over-binding of "a few points"; it is 15 to 20 points.
+
+## What the deficit actually looks like (the more useful finding)
+
+Needed gain = AME − production (MeV), and production error with shell / before shell:
+
+| nuclide | A | mean deg | prod % | prod % preshell | needed MeV | S6 gain MeV |
+|---|---|---|---|---|---|---|
+| He4 | 4 | 3.0 | −28.7 | −28.7 | 8.13 | 6.35 |
+| Li6 | 6 | 3.7 | +1.6 | +1.6 | −0.52 | 11.56 |
+| Li7 | 7 | 4.0 | −5.6 | −5.6 | 2.21 | 14.50 |
+| Be9 | 9 | 4.7 | −14.1 | −14.1 | 8.19 | 20.68 |
+| B10 | 10 | 5.0 | −12.0 | −12.0 | 7.77 | 24.27 |
+| B11 | 11 | 5.1 | −19.3 | −19.3 | 14.72 | 25.41 |
+| C12 | 12 | 5.3 | −20.4 | −20.4 | 18.78 | 28.17 |
+| N14 | 14 | 5.6 | −20.1 | −20.1 | 21.02 | 32.90 |
+| O16 | 16 | 6.0 | −7.8 | −16.5 | 9.93 | 38.11 |
+| Ne20 | 20 | 6.3 | −11.9 | −11.8 | 19.09 | 46.81 |
+| Mg24 | 24 | 6.6 | −13.8 | −11.3 | 27.43 | 56.17 |
+| Si28 | 28 | 6.9 | −10.7 | −9.8 | 25.38 | 65.45 |
+| S32 | 32 | 7.1 | −10.9 | −10.1 | 29.60 | 75.46 |
+| Ar36 | 36 | 7.3 | −9.5 | −10.0 | 29.20 | 83.75 |
+| Ca40 | 40 | 7.5 | −7.6 | −10.7 | 26.16 | 90.30 |
+| Ca48 | 48 | 7.5 | −12.3 | −13.0 | 51.01 | 97.11 |
+| Fe56 | 56 | 7.9 | −12.0 | −11.1 | 59.08 | 117.37 |
+| Ni58 | 58 | 8.0 | −11.2 | −10.7 | 56.75 | 121.27 |
+| Zr90 | 90 | 8.4 | −6.5 | −7.1 | 50.69 | 175.04 |
+| Sn120 | 120 | 8.9 | −6.2 | −6.3 | 63.00 | 216.91 |
+| Pb208 | 208 | 9.2 | −2.9 | −3.6 | 48.27 | 324.22 |
+| U238 | 238 | 9.4 | −0.04 | +0.16 | 0.65 | 365.06 |
+
+1. **The target shape in the brief is a sampling artefact.** "+20 points at A = 12 falling to 0 by
+   A = 40" comes from the ten-nuclide set. Before the shell term, the deficit is a near-flat
+   10 to 14 % from A = 9 to A = 58 (Ca40 is −10.7 % preshell; the shell term moves it to −7.6 %),
+   falling only past A ≈ 90 to 0 at U238. On top sit larger light spikes at He4, B11, C12, N14
+   (19 to 29 %), while Li6 and Li7 have no deficit at all.
+2. So two pieces are needed, not one: a roughly **extensive 10 to 12 % term** that switches off in
+   the heaviest nuclei, and a **light, non-monotone piece** (He4, C12, N14 large; Li6 zero). A
+   single cluster term that vanishes by A = 40 cannot be the whole answer, and an extensive term
+   like S6 or F2 overshoots by a factor of 2 to 7 in MeV (S6 gain / needed: 0.8 at He4, 1.5 at C12,
+   3.5 at Ca40, 6.7 at Pb208).
+3. Li6 is bound right (+1.6 %) while He4 is −28.7 %: the light piece is not a function of A or of
+   coordination (both nuclei have mean degree 3 to 4). It looks like the N = Z, even-even quartet
+   structure (He4, C12, N14 odd-odd but N = Z, Be9/B11 near), consistent with the Wigner/congruence
+   picture, but this probe does not derive it.
+
+## Verdict
+
+Scope (a): S6, alone, over-binds every nucleus except He4. It does not exclude a saturation
+mechanism (the budget may be shared with faces, which this rule leaves at production values; see the
+W6 audit's open question). Next honest step: a preregistered N = Z quartet term restricted to
+complete pnpn tetrahedra, tested against the flat-plus-spike shape above, not the light-only shape.
