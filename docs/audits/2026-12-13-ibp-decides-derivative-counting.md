@@ -91,14 +91,19 @@ appears to be. This is a Reading.
     braid relation only.
 - Mixed channels, general n (added 2026-12-13, owner "work closable" and
   "try to work on braided monoidal for many, it is clearer/cleaner"):
-  - `HeckeTemperleyLieb/MurphyProductScalar.lean`,
-    `seminormalRepOf_murphyProduct` (commutative ring, `q` a unit, poles
-    invertible) and `seminormalRep_murphyProduct` (field): the ordered Murphy
-    product `L₀L₁⋯L_n` acts on the seminormal representation of EVERY shape μ
-    as the scalar `q^{2c(μ)}`. It composes Ram's Theorem 4.1
-    (`seminormalRepOf_qJM`, already proved) with `sum_cellOf_range`. Axioms:
-    propext, Classical.choice, Quot.sound; lean-direct rc 0 after a lean-direct
-    build of the 31-module cone.
+  - `HeckeTemperleyLieb/MurphyProductScalar.lean`: `murphy_eigenvalue_prod`
+    proves that the Murphy eigenvalues on the seminormal vector of every
+    standard tableau T of shape μ multiply to `q^{2c(μ)}`, the same for every T
+    (from `sum_cellOf_range`). `smul_eq_of_basis_smul` proves, basis-free, that
+    an algebra element acting by the same scalar on every vector of a basis acts
+    by that scalar on the whole module. With Ram's Theorem 4.1
+    (`seminormalRepOf_qJM`, already proved: the seminormal vectors are joint
+    eigenvectors with these eigenvalues), the Murphy product acts on every
+    channel μ as `q^{2c(μ)}`. The coordinate (Matrix) form of that last step,
+    `seminormalRepOf_murphyProduct`, was moved to the Recycle Bin
+    (fsh-guts, `retired-lean/HeckeTemperleyLieb/`) so that the new files carry
+    no Matrix use (matrix-use strangler ratchet). Axioms: propext,
+    Classical.choice, Quot.sound; lean-direct rc 0.
   - `MathlibExt/BalancedFullTwist.lean`, the braided monoidal form: in any
     balanced braided category, `fullTwist_comp_twistPow` proves
     `Δ²_n ≫ θ_X^{⊗n} = θ_{X^{⊗n}}` for every n, and `fullTwist_comm` proves that
@@ -113,9 +118,17 @@ appears to be. This is a Reading.
     In any monoid with braid and far-commutation relations (no quadratic
     relation, no inverses), `halfTwist_sq_eq_murphy` proves Δ_n² = L₀ L₁ ⋯ L_{n−1}
     for every n. `hecke_halfTwist_sq_eq_murphyProduct` specialises it to
-    `H_{n+1}(q)`, and `seminormalRep_halfTwist_sq` concludes that the full twist
-    Δ² acts on every shape μ as `q^{2c(μ)}`. Axioms: propext, Classical.choice,
+    `H_{n+1}(q)`; with MurphyProductScalar the full twist Δ² acts on every
+    shape μ as `q^{2c(μ)}` (the Matrix corollary `seminormalRep_halfTwist_sq` is
+    in the Recycle Bin, as above). Axioms: propext, Classical.choice,
     Quot.sound; lean-direct rc 0.
+    Prior work found afterwards: the same identity in the power form
+    `L₀ ⋯ L_k = (σ₀ ⋯ σ_{k−1})^{k+1}` on the bounded Hecke presentation is
+    already on main as `BraidKnotOctonion/HeckeBoundedFullTwist.lean`,
+    `jmProdB_eq_deltaB_pow`, with the weight-vector consequence
+    `fullTwistB_smul_of_weight`. FullTwistMurphy is the half-twist form over any
+    monoid; it adds generality (no Hecke relation, no algebra) but not a new
+    identity, and its docstring cites the earlier file.
   - A Lean instance that realises the Hecke channels as a balanced category,
     so that the two results above are formally the same statement.
   - A check that Yekutieli's surface-ordered correction reduces to this

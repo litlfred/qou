@@ -26,9 +26,17 @@ The proof has three steps, each using only the two relations:
 
 So `Δ_{k+1}² = Δ_k (s_{k−1}⋯s₀)(s₀⋯s_{k−1}) Δ_k = Δ_k L_k Δ_k = Δ_k² L_k`, and induction finishes.
 
-`hecke_halfTwist_sq_eq_murphyProduct` specialises to `H_{n+1}(q)`, and
-`seminormalRep_halfTwist_sq` combines it with `MurphyProductScalar`: the full twist `Δ²` acts on
-the seminormal representation of every shape `μ` as `q^{2c(μ)}`.
+`hecke_halfTwist_sq_eq_murphyProduct` specialises to `H_{n+1}(q)`. Combined with
+`MurphyProductScalar` (the Murphy eigenvalues multiply to `q^{2c(μ)}` on every tableau, and the
+same eigenvalue on a basis is a scalar), the full twist `Δ²` acts on the seminormal channel of
+every shape `μ` as `q^{2c(μ)}`.
+
+**Prior work.** The same identity in the power form `L₀ ⋯ L_k = (σ₀ ⋯ σ_{k−1})^{k+1}`, on the
+bounded Hecke presentation, is `BraidKnotOctonion.HeckeBoundedFullTwist.jmProdB_eq_deltaB_pow`,
+with the basis-free weight-vector consequence `fullTwistB_smul_of_weight`. The present file states
+it as `Δ_n² = L₀ ⋯ L_{n−1}` with the half twist, over any monoid (no Hecke quadratic relation, no
+algebra structure), which is the form the braided-category file `MathlibExt.BalancedFullTwist`
+mirrors.
 
 Refs: [jucys1974]; [murphy1992]; [kassel2008] (braid groups, the Garside element).
 -/
@@ -228,15 +236,5 @@ theorem hecke_halfTwist_sq_eq_murphyProduct (K : Type*) [CommRing K] (q qi : K) 
       = murphyProduct K q qi n := by
   rw [halfTwist_sq_eq_murphy (heckeGen_braid K q qi n) (heckeGen_far K q qi n) (n + 1) le_rfl,
     murphyProd_heckeGen K q qi n (n + 1) le_rfl, murphyProduct]
-
-/-- **The full twist acts by `q^{2c(μ)}` on every channel `μ`.** -/
-theorem seminormalRep_halfTwist_sq {μ : YoungDiagram} {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0)
-    (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ) (hN : μ.cells.card = n + 1) :
-    seminormalRep q hq0 hq2 n hN
-        (halfTwist (heckeGen K q q⁻¹ n) (n + 1) * halfTwist (heckeGen K q q⁻¹ n) (n + 1))
-      = q ^ (2 * contentSum μ)
-          • (1 : Matrix (QOU.Mathlib.StandardYoungTableau μ)
-              (QOU.Mathlib.StandardYoungTableau μ) K) := by
-  rw [hecke_halfTwist_sq_eq_murphyProduct, seminormalRep_murphyProduct]
 
 end QOU.SchurWeyl
