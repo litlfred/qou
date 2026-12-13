@@ -157,3 +157,32 @@ from a cap of 3 per nucleon. The tree prediction and the repeat prediction hold 
 for the cycle holds for `|tr|` only after removing `q^{∓3}`, which was not predicted.
 
 No AME number entered. Nothing is wired. The classical arms G/LP/ILP/M on the eight nuclides were **not run**.
+
+---
+
+## Addendum C (2026-12-13, before any AME comparison of the forest count)
+
+**Correction to the reading above, made before this test.** "The trace counts a spanning forest of the strand
+graph" is false as stated: T-repeat is a double edge whose spanning forest has one bond (predicting `ln d`),
+and the measured value is `0`. The reading survives only for strand graphs **without repeated bonds**
+(T-tree, T-cycle, the star). A repeated bond is not a second bond: `e² = d·e`.
+
+**Forest-count binding model F.** With one bond per strand pair (P1) and bonds only between strands of
+neighbouring nucleons, the most binding the vacuum-ring trace allows, read through the simple-graph rule, is
+`L_max = r · ln d` with `r` the rank of the strand graph. For a nucleus whose nucleon graph is connected and
+whose every nucleon has at least one neighbour, each neighbouring pair offers all 9 strand pairs, so the strand
+graph is connected and `r = 3A − 1`. Model F: `B_F(A) = ε · (3A − 1)`, one scale `ε` (U-1; not fixed here).
+Geometry does not enter beyond connectivity.
+
+**Test (scale-free, so `ε` never meets data).** Ratios `B_F(A)/B_F(A')` against AME2020 ratios
+(`computations/ame_2020_binding_energies.py`) for ²H, ⁴He, ¹²C, ¹⁶O, ⁴⁰Ca, ⁵⁶Fe, ²⁰⁸Pb, ²³⁸U, all against ⁵⁶Fe,
+plus `B(⁴He)/B(²H)`.
+
+Expectations stated now, from the formula alone: `B_F(⁴He)/B_F(²H) = 11/5 = 2.2` against AME ≈ 12.7, so the
+light end fails badly. Heavy ratios are close to `A/A'`, so model F is a pure volume term with a `−1` surface
+correction and should miss the surface energy (large errors at small A, small errors past A ≈ 40).
+
+**Wiring rule fixed now.** A Conditional row (with a Lean class first) is proposed only if model F's
+scale-free ratio errors beat the production binding's on the same set. If it does not, nothing is wired and
+the result is recorded as a scope-(a) negative for model F alone; the cycle phases and the arrangement sum
+that F ignores remain untested.
