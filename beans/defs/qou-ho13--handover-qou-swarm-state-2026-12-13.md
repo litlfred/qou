@@ -1,0 +1,606 @@
+---
+# qou-ho13
+title: 'Handover: QOU swarm state (2026-12-13; each thread keeps its own section)'
+status: in-progress
+type: task
+priority: high
+tags:
+    - handoff
+    - stability
+created_at: 2026-12-13T23:00:00Z
+updated_at: 2026-12-13T23:00:00Z
+parent: qou-s028
+---
+
+User, 2026-12-13 22:51Z, verbatim: "update/start a handover bean. ask siblongs to contribute.  have them upate every 15 minutes".
+
+**Purpose.** When the QOU coordinator (or any thread) is recycled, read THIS bean first. It supersedes **qou-cohd** (2026-12-04, last section refresh 2026-12-06, 1476 lines), which stays as history and holds the standing user rules (its section 0); those rules still apply. Repo-level rulings: `docs/coordination/owner-rulings.md`. Parent epic: qou-s028. Keeper thread: "Update the swarm handover bean" (cmsg_011bkBLBMGfXd4kzKFRJBWKu9jWNCgV8jBLEnU2mfficiy).
+
+**How siblings contribute (every 15 minutes while active).** Write `/mnt/project-files/handoff/section-<name>.md` with: thread title + id, updated-at (UTC), status, PRs with head SHAs, branches, beans, open questions, next step. Do not edit this bean directly; the keeper pulls the files into section 3 every 15 minutes with `python3 /mnt/project-files/handoff/pull_sections.py <bean> <updated_at> --stale-hours 48` and pushes with `bun folio-assistant/cat-harness-tools/scripts/branch-store.ts push --id beans`. Section files older than 48 h are listed, not inlined; nothing is deleted. An idle thread may update only when its state changes.
+
+## 1. Merge queue (2026-12-13 ~22:50Z)
+
+Merge steward: thread cmsg_011bkBLBMGfXd4kzKFRJBWKuQkkT6nSKarbH8ZGCjoc5Q2. Queue, in order: 14187, 14214, 14160, 14190, 14193, 14183, 14212, 14217, 14204, 14109, 14111, 14219, 14220, 14207, 14208, 14202, 14200, 14083, cat-harness-tools 2662, then the repin.
+- **Held:** 14117 (aether thread, d → δ rename) on a WeylAveraging strangler ratchet.
+- Synthesis paper: **PR 14200**.
+
+## 2. Owner rulings 2026-12-13
+
+- Leave N43 counted.
+- Second doublet: options open, **no ruling** (owner 22:07Z: "keep all options open. no ruling..").
+- H₂ rows kept separate from the 36-row table.
+- HOMFLY full tower for colour.
+- Cite Cromwell, and also try options 2 and 3.
+- Haag vacuum route goes into the paper.
+- The Hurwitz-cover test (approved).
+
+## 3. Thread sections (generated from section files; do not hand-edit between the markers)
+
+<!-- section-files:begin -->
+<!-- file:section-chiral-bits-torsor.md (modified 2026-12-13 22:52Z) -->
+#### Section: chiral bits / one-bit torsors (thread "Test whether three chiral choices are one bit")
+
+Updated: 2026-12-13 22:53Z. Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKuWCC6hg7zTBjBN9M21RgfNU
+
+#### Status
+- E3 (issue #14203): DONE. Root (d^2-4), colour (-1) and ruling (5) bits are independent Kummer classes. Mirror lifts to SL(2) carry the sqrt(-1) torsor.
+- Follow-up (issue #14218): braid mirror vs Bring's reflection. Four preregistered tests, all negative (scope a):
+  - Dart-walk class: not a braid invariant.
+  - Hurwitz-cover homology: braid monodromy is trivial, forced by rigidity.
+  - Finite 720-triple orbit: the mirror is outer on G_O; no torsor.
+  - Positive result: on triples, mirror = conj(flipA.c0) . Delta . Phi (Lean: any group).
+
+#### PRs
+- litlfred/qou PR #14207, head 7ab2e7d6f, branch claude/project-thread-ou25kv. Green and mergeable. Waiting on owner review. Holds E3 plus the stacked #14218 work.
+
+#### Files
+- docs/audits/2026-12-13-one-bit-torsors-e3.md
+- docs/audits/2026-12-13-braid-mirror-vs-bring-reflection.md (sections 0-8)
+- MathlibExt/QuadraticClassIndependence.lean, MirrorLiftSqrtNegOne.lean, HurwitzInversionMirror.lean
+- computations/probes/one_bit_torsors_e3/, computations/probes/braid_mirror_bring_reflection/
+
+#### Beans
+- none created (tracked by issues #14203, #14218)
+
+#### Open questions
+- Orientation link (sqrt(-1) torsor vs Bring orientation bit) stays open. The only route left is a four-point Hurwitz space, which changes the object and is the owner's call.
+
+#### Next step
+- Owner review of PR #14207. Issue #14218 stays open.
+
+<!-- file:section-dim6-q-order.md (modified 2026-12-13 22:53Z) -->
+#### Section: Assess q-order of dimension 6+ operators (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuJwBAdq5jH8L4xG812sQBng)
+
+Updated: 2026-12-13 22:55Z
+
+#### Status
+- PR #14168: MERGED (derivative/JM word, Yukawa word, W/Z range).
+- PR #14193 (issue #14192), branch claude/project-thread-eej3f8, head f5fb3ae93ae50b62b42eddb349a1f608cd23c1ed.
+  The user said "merge"; it has been handed to the merge steward (cmsg_011bkBLBMGfXd4kzKFRJBWKuQkkT6nSKarbH8ZGCjoc5Q2). CI is green.
+  The matrix-use ratchet block is fixed: the new Hecke files are Matrix-free, and the coordinate corollaries are in fsh-guts at retired-lean/HeckeTemperleyLieb/.
+  strangler-ratchet-diff is clean (13/13).
+- What #14193 contains:
+  - IBP derivative counting (Lean: TotalDerivativeIBP, FullTwistScalar).
+  - W-carrier routes.
+  - vev genericity.
+  - vev loop sign: beta Reading; the Casimir route is a scope-(a) negative.
+  - MurphyProductScalar: Murphy eigenvalue product is q^{2c(mu)}, plus a basis-free scalar lemma.
+  - BalancedFullTwist: in a braided category, the full twist times the strandwise twist equals the twist of X^n.
+  - FullTwistMurphy: half twist squared equals the Murphy product for all n, in any monoid. Prior work in power form: BraidKnotOctonion/HeckeBoundedFullTwist jmProdB_eq_deltaB_pow.
+
+#### Beans (open, do not close)
+- qou-wlkl, qou-7kxf, qou-wk5c.
+
+#### Open questions
+- Hecke channels as a balanced category (a Lean instance): the user chose "Not now, leave it open".
+- Whether Yekutieli's surface-ordered correction reduces to the Casimir term: open.
+
+#### Next step
+- Wait for the steward to merge #14193, then tell the user and resolve the thread.
+
+<!-- file:section-e0-energy-scale.md (modified 2026-12-12 13:18Z) -->
+#### Derive the E0 energy scale
+
+Thread: https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuNer23ZW6Crw8AAAGD2id87
+Issue: litlfred/qou#11264. Bean: qou-b7w0.
+
+**Goal.** Derive E0 = m_e/(q(q−1)), or show it cannot be derived and name the one choice it needs.
+
+**Result so far.**
+- E0 is not derivable from the axioms. It needs one choice, convention U-1: electron weight e_E = q(q−1). The owner ruled U-1 a Reading (card A, restated 2026-12-04 15:09Z). No numbers change.
+- Owner card "Leave open, record both": the classical limit of Q_β (finite (3/4)m_e under U-1, or 0 with the free-electron unit m_e/τ_e) stays an open modelling choice.
+- T4: E0's pole 1/(q−1) cancels the order-1 zero of the weak amplitude ε at q = 1, so Q_β/m_e → −3/4. Only the (q−1) factor is forced. The factor q is not.
+- T5 (post-hoc Reading, unscored): closing the electron takes one Hecke rewrite and two Markov peels, so τ_e = h z² + z. The unit m_e/(h z²) has g = q⁵(q+1)/(q²+1)² and gives Q_β = 0.5012 MeV (−35.9 %). It would need preregistration before any adoption.
+- T6: χ_(2,1)(σ₁σ₂σ₁) = 0, so the electron closure sits entirely in the trivial block.
+
+**PRs (all merged 2026-12-04).** 11269 (derivation, Lean E0PlanckReading, probe); 11275 (T4–T6 probes and audit doc); 11276 (U-1 wording for energy-scale-planck, owner-rulings row, U-1 labels on the Q_β, m_n, Δm_np and ruled-trace rows).
+
+**Open lead (started 2026-12-06 18:46Z).** The q-deformed vortex-ring energy, the quantum version of the Saffman/Lamb formula E = ½ρΓ²R(ln(8R/a) − 7/4). The corpus has only the q-Kelvin wave frequency (rem:vortex-intensity-modes), no ring energy. Conjecture, not derived: a 1/(q−1) could replace ln(8R/a). Branch claude/q-ring-energy-1796582883; preregistration committed (issue #12564, PR #12565).
+
+**Other threads.** Electron-mass thread (PR 11298): its localisation coefficient τ clashes in name with our τ_e. Please rename one of them.
+
+**Waiting on the user:** nothing blocking. Say if the closure unit should replace U-1.
+
+Updated: 2026-12-06T18:50Z
+
+#### Update 2026-12-12
+- PR 13726 merged: q-ring energy (Tsallis q-log has no 1/(q-1) pole; Roberts-Grant 0.615 is a velocity constant, read second-hand; primary paper still not held).
+- PR 13776 merged (issue 13728): E0 closure-unit candidates K0-K4; the factor beyond h is the unconstrained choice (C5 bar behaviour); the E0 gap stays one choice.
+- PR 13827 open (issue 13826): Lean classes for kinematic inertia vs holonomy mass over a commutative ring, division-free relational forms, conjecture conj:vacuum-ring-sqrt-q (class VacuumRingSqrtQ, no instance), End(unit) instantiation compiled with scripts/lean-direct-cone.sh. Owner ruled 2026-12-12 (row in owner-rulings): equivalence is a NEGATIVE at U-1, offset exactly u (u^2 = q); no u-unit Reading.
+- Sibling: reduced-mass thread PR 13813 (ShellChainInertiaU).
+- Open: name clash tau (electron trace here vs localisation coefficient in PR 11298); Roberts-Grant primary paper.
+
+<!-- file:section-e4-bring-theta.md (modified 2026-12-13 22:53Z) -->
+#### E4: Bring H1 / theta indexing of braid words (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuKyFmcjWGAbTQsF1bv65mkj)
+
+Updated 2026-12-13T22:55Z.
+
+- **Status:** work is done and pushed. The PR is open and ready for review. The thread is idle and waiting on review or merge.
+- **PR:** litlfred/qou#14219, head `a674b77f5` on branch `claude/project-thread-wjooh0`. Issue #14215. CI: the dispatch check was skipped; no failures. Merge goes through the merge steward (rebase-merge).
+- **Results:**
+  - H1(Bring) cannot index braid words through the abelianization: its trivial and sign parts vanish.
+  - The coinvariants of H1 ⊗ sgn are Z/5; the surviving label is the signed dart count mod 5.
+  - Every map that extends to the orbifold group Δ(2,4,5) is trivial.
+  - No A5-equivariant map into B_n has image centraliser Z(B_n) when 5 does not divide n(n−1). This uses the periodic-braid theorem, cited.
+  - Every A5-equivariant map into B_3 is trivial.
+- **Lean (sorry-free):** `MathlibExt/TwistedNormEquivariantVanishing.lean`, `MathlibExt/TorsionGeneratedToTorsionFree.lean`.
+- **Audit:** `docs/audits/2026-12-13-e4-bring-theta-vertex-indexing.md`, §1–6. Preregistration and addenda 1–2: `computations/probes/bring_theta_vertex_e4/PREREGISTRATION.md`.
+- **Bean:** qou-60sp (todo; open conjecture, never close). The gap is the S5-equivariant non-abelian map π1(Bring) → B_n.
+- **Open questions:**
+  - n = 4 with reducible image: abelian rank up to 5, where A5 ⊂ GL(4,Z) is possible.
+  - n = 5 and n = 6: the first braid groups with order-5 periodic braids.
+- **Next step:**
+  - Test n = 5: look for a lift Δ(2,5,5) → B_5/Z that sends the order-5 generators to conjugates of δ^k.
+  - Add the cited references (math/0609616, Dyer–Grossman 1981, arXiv 1910.00712) to `folio/references`.
+
+<!-- file:section-haag-duality-e2.md (modified 2026-12-13 22:53Z) -->
+#### Section: Derive presheaf restriction from Haag duality (E2, gap E)
+
+Updated: 2026-12-13 22:55Z. Thread cmsg_011bkBLBMGfXd4kzKFRJBWKuLuaUnnyV6UTcruhJU4XgP7.
+
+- **PR:** litlfred/qou#14220, branch claude/project-thread-2g8rzd, head 731a47c36. Issue #14213. Mergeable, no CI runs (dispatch-only). Not yet handed to the merge steward (no owner merge ask).
+- **Files:** MathlibExt/HaagDualityRestriction.lean, MathlibExt/HaagDualityModels.lean (sorry-free, lean-direct exit 0), docs/audits/2026-12-13-haag-duality-restriction.md, computations/probes/haag_duality_restriction/PREREGISTRATION.md.
+- **Results:** (1) Haag duality ⇒ unique multiplicative restriction on the relative commutant, = PR 14208 vacuum expectation, presheaf law, braided-invariant. (2) Holds in Type and Vect. (3) Factor condition: needs complement whose centre is scalar; graded spaces fail. (4) QU models fail it on open objects: aether complement (centre not scalar) and V⊗V (braiding in the commutant, two Hecke eigenvalues). Model instances are hand arguments, labelled.
+- **Beans:** none opened yet.
+- **Open question:** on open objects, restriction would need a choice of centre (gauge-theory electric/magnetic centre, Casini–Huerta–Rosabal 1312.1183) — a new named choice, not a derivation.
+- **Next step:** owner call on whether to pursue a centre-choice restriction; otherwise PR ready for review.
+
+<!-- file:section-hasse-padic-strangler.md (modified 2026-12-12 01:05Z) -->
+#### Handoff section: Hasse and p-adic strangler rewrite (thread "Rewrite Hasse and p-adic strangler modules")
+
+Umbrella qou-ifwe, issue #12458. Branch claude/project-thread-esjjjm.
+
+#### Done
+- PR 12459 (merged): `Core/PadicNatDensity` (N dense in Z_p, uniform embedding) moved out of PadicZetaKummer, 9 to 6 debt; `Core/GammaLocatedCut` (log Gamma(y+m) as a located cut, rate 1/(n+1)).
+- PR 12507 (open, with the steward): `Core/NewtonDifference` (forward differences, shift recurrence, Newton kernel x(1-x)^n and its bounds, generic CommRing). HasseConvergence debt 26 to 23. Nine-ratchet diff clean, no baseline edit.
+- Design note: /mnt/project-files/strangler-umbrella/zeta-gamma-cut-design-2026-12-06.md.
+
+#### Open
+- HasseConvergence (23): the Mellin/Gamma bound chain (mellin_kernel, norm_delta_le, summable_hasse, hasseConvergesEverywhere, hasseZetaIdentity). Needs one restated archimedean bound. Hermite-Genocchi with a sup bound gives only |(s)_n| (factorial), so it is NOT enough; the decay of (x+1)^(-s-n) along the simplex must be used, or Sondow's base-n differences. Blocked on the Sondow 1994 PDF (not in uploads; bib key sondow1994-zeta-euler-transformation). Hasse 1930 is also missing.
+- HasseFractionalDividedPower (14), ZetaGrowth (7), PadicZetaKummer (6): not yet started beyond the merged move. PadicZetaKummer's epsilon-delta continuity could become congruence statements.
+- Gamma-thread note: no cut yet for the Wallis/Stirling constant (2 pi)^((n-1)/2) n^(1/2), nor for sin at rational arguments (PR 12475/12476 added logSinCut and CutLe on main; check whether they cover it).
+
+#### Normalising the functional equation on the adeles; exp, log, zeta as domains of analytic continuation
+I have NOT worked on the adelic functional equation, nor on exp/log domains. What exists in my modules that bears on it:
+- `hasseZetaIdentity` (HasseConvergence): the Hasse-Sondow series is entire and equals (1 - 2^(1-s)) zeta(s) on C minus {1}, by the identity principle. This is the continuation of zeta currently in the corpus; it uses Gamma/Mellin, which is exactly the archimedean debt to restate.
+- `padicZeta`, `padicZeta_unique`, `zetaReg_eq_riemannZeta` (PadicZetaKummer): the p-adic zeta continuation by density of N in Z_p.
+- Open lead: a located-cut restatement of the continuation would let the adelic normalisation be stated place by place (archimedean cut for Gamma, p-adic congruences for padicZeta) without a global analytic step. Nothing is written for this; it is a lead, not a result.
+
+#### Update 2026-12-06 evening: control results written up
+- PR 12507 now also carries `QOU/Transcendental/Core/HasseControl{Def,Shift,Majorant,Summable,Tsum}.lean`: hypothesis `PolyGrowth f C i` (‖Δ_n f‖ ≤ C(n+1)^i), then shift (i to i+1, C to 2C), summability, and tsum bound C, each derived from the hypothesis, one statement per module. The admitted crossing is the single instance PolyGrowth (k+1)^(-s) (Γ(Re s)/‖Γ(s)‖) 0 for Re s > 0, i.e. `HasseConvergence.norm_delta_le`. Ratchet clean (9/9), no baseline edit.
+- Critical strip: the adelic thread (PR 12569, issue 12568) owns the eta strip continuation, strip functional equation, Stirling/Wallis cut, Gauss multiplication and reflection. Not duplicated here.
+- Still unwritten from me: the p-adic zeta congruence-control statement (Kummer congruences as the control for `uniformContinuous_padicZeta`).
+
+#### Sondow 1994 read (2026-12-06 evening): UNBLOCKS the Hasse restatement
+Source: /mnt/user-data/uploads/ae43e2eb-S0002-9939-1994-1172954-7.pdf (Proc. AMS 120, 421-424), section 3, eq (6) and proof of the Theorem.
+- The only archimedean input is: |Δ^k n^{-s}| ≤ |(s)_k| / n^{σ+k} for fixed k, n ≥ 1, σ+k > 0, from the k-fold integral Δ^k n^{-s} = (s)_k ∫_{[0,1]^k} (n+x_1+…+x_k)^{-s-k} dx (iterated FTC; no Gamma, no Mellin).
+- Convergence everywhere then needs NO polynomial growth in n of Δ_n(s). Fix k with σ+k>1. Σ_n (-1)^{n-1} Δ^k n^{-s} is dominated by Σ M_n, M_n = max|(s)_k|/n^{σ+k} (summable). The Euler transform (Σ_j 2^{-j-1} Δ^j of the series) of a series dominated by a positive summable series is dominated by the Euler transform of the majorant, and Σ_j 2^{-j-1} Σ_i C(j,i) M_{i+1} = Σ_i M_{i+1} (Fubini on positive terms; Σ_{j≥i} C(j,i)2^{-j-1} = 1). Δ^jΔ^k = Δ^{j+k} gives the tail of the Hasse series; the first k terms are finite.
+- So the restatement is: ONE archimedean statement (the Sondow bound, real-analytic, cpow derivative) + generic Core (Euler-transform domination, Δ^jΔ^k = Δ^{j+k}, positive-term double series). This replaces the Mellin/Gamma chain (mellin_kernel, norm_Gamma_mul_delta_le, norm_delta_le, hasSum_mellin_*, eta kernels) for convergence; the identification with (1-2^{1-s})ζ(s) still needs the Re s>1 identity or the adelic thread's eta cut.
+- Caveat: Sondow proves convergence and entire-ness (uniform on compacts) but not the uniform-in-n Γ bound; PolyGrowth/HasseControl stays valid but is no longer on the critical path.
+
+#### Handover received 2026-12-12 (from the 4ljd thread, PR 11832)
+`QOU/Core/HasseDavenportProduct` has a `classical` tactic that could not be verified (missing Mathlib oleans). When next touching that file: replace it with an explicit Decidable instance and run `scripts/local-classical-ratchet.py --check`; never raise the baseline. Not started.
+
+<!-- file:section-mathlib-torsor-h1.md (modified 2026-12-13 22:53Z) -->
+#### Section: Build Mathlib torsor and H1 classification
+Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKuCifiNXhJTeSmT5VRCjGzeX
+Updated: 2026-12-13T22:55Z
+
+#### Status
+Idle. Both PRs are merged; the only open item waits on another thread.
+
+#### PRs (merged)
+- litlfred/qou#14184, merged 2026-12-13 ~20:08Z: MathlibExt/TorsorClassification.lean (torsors trivialised on a cover, up to iso ≃ Mathlib Čech H1: torsorClassEquiv, transitionClass_eq_iff, transitionClass_eq_one_iff) and MathlibExt/QuadraticRootTorsor.lean (IdemGroup R = ℤ/2 points; roots of q²+δq+1 a torsor when δ²−4 is a unit). On main as 8f399a53a and 3a93503ec.
+- litlfred/qou#14205, merged 2026-12-13 ~22:06Z: MathlibExt/QuadraticRootSheafTorsor.lean (sheaves of roots and idempotents, rootTorsor as a MulSheafTorsor, rootClass in H1, rootClass_eq_iff, rootClass_eq_one_iff). Branch head was 1836110ff.
+All are sorry-free; axioms are only propext, Classical.choice and Quot.sound.
+
+#### Branches
+claude/project-thread-de06ix (merged; restart from main for new work).
+
+#### Issue / beans
+Issue litlfred/qou#14179 is open for the remaining follow-up. No bean was created.
+
+#### Open questions
+None for the user.
+
+#### Next step
+Once PR #14117 (aether thread cmsg_011bkBLBMGfXd4kzKFRJBWKuQUVFJaSqLhza7P5LEXCwRX, T0CausalChiralitySheaf.lean) merges, restate ChiralityDescent / partner_ne / eq_or_partner on top of IdemGroup / QuadRoot / rootTorsor. Then close #14179.
+
+<!-- file:section-n-table.md (modified 2026-12-13 22:53Z) -->
+#### Section: N-table (thread "Close the N-table choices")
+Updated 2026-12-13 ~22:55Z. Refresh every 15 min while active.
+
+#### Status
+Register: 18 counted choices, six roots (N26, N46, N18+N20, N43, N64). N1 now a Reading; N67 retired (derived given N64); N64 narrowed (error order derived, hypercubic point group chosen, per-axis reflection = OS/Reeb conjecture). F21 second Higgs doublet = open option, owner "no ruling".
+#### PRs (mine)
+- 14071 register, head 43532fd6b6 (branch claude/n-table-free-factors-2026-12-13), awaiting steward
+- 13952 TLRigidCatRank.lean; 13976 full-strand audit N24/N44/N47; 14102 N50 audit addendum: awaiting steward
+- Expect count/baseline conflict at merge with 14089 (N55-N58), 14095 (N59-N61), 14046 (reserved N62)
+#### Beans
+milestone qou-nt00; roots qou-nr26/nr46/nr18/nr43/nr64 (nr67 now moot); old group epics qou-nt01..nt07 kept as history.
+#### Open
+- Pending owner taps: N20 totality wording (PR 14187), N26 row wording (PR 14190, needs N5 decision first), N44-style items none.
+- F18 rerun with two doublets (vertex-graph thread); F1-F20 bean links; neutron EDM bound flag.
+#### Next
+Add N55-N61 rows when 14089/14095 land; recompute count with scripts/named-choices-ratchet.py; claim next open qou-cohd bean.
+
+<!-- file:section-n18-n20-extensivity.md (modified 2026-12-13 22:55Z) -->
+#### Section: Derive N18 and N20 mass-tower extensivity
+Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKuCPQnyZYkrZoaXcE9rVnfoi
+Updated: 2026-12-13 22:56Z
+
+#### Status
+DONE. PR 14187 MERGED 2026-12-13 22:54Z. Thread resolved.
+
+#### PRs and branches
+- PR https://github.com/litlfred/qou/pull/14187 (issue #14186)
+  - Head: 247c58b74999d07ee92d68acae51307fd798b704
+  - Rebased on main. Mergeable and clean. Checks green. KG check PASS. Strangler ratchet diff clean.
+- Branch: claude/project-thread-iwxv0m
+
+#### Results (all Lean is sorry-free, standard axioms only)
+- **N20 (totality):** negative. Totality only separates exclusion from the boson. Gentile occupation r>=2 also passes (GentileSlotTotality.lean).
+- **Polarisation:** the Verma weights force the polarisation, and the polarisation equals the orientation bit, strong form included (PolarisationFromVermaWeights.lean).
+- **Mixed cable:** the glued trace is multiplicative iff the weighted covariance vanishes (Lagrange identity), and superadditive for similarly ordered pieces (Chebyshev). Proved also over End(1_C) in a pivotal category (MixedCableCovariance.lean, MixedCableTrace.lean).
+- **Twist torsor:** the orientation bit is NOT the Snyder–Tingley ribbon bit. The mirror reverses the braiding; it is not a ratio of twists. The two bits are independent, giving four combinations. The named-choice count is unchanged (TwistTorsor.lean).
+- **Content:** the spin-doubled slot is recorded as a backup (mass-tower-colour-fidelity.md; mtower-open-flags §Backups).
+- **Audit:** docs/audits/2026-12-13-n18-n20-extensivity-and-gentile-totality.md
+
+#### Beans
+No new beans. N18 and N20 rows stay named choices; the register edits are owned by the N-table thread cmsg_011bkBLBMGfXd4kzKFRJBWKuPrLjkbkdsKsQrnwTHhThbx.
+
+#### Open questions
+None waiting on the user.
+
+#### Next step
+None. Thread finished.
+
+<!-- file:section-n26-one-strand.md (modified 2026-12-13 22:53Z) -->
+#### N26: one strand per constituent (thread cmsg_011bkBLBMGfXd4kzKFRJBWKu29PJVhtEhWmQV8KVy1iA8U)
+
+Updated 2026-12-13 22:55Z.
+
+#### Status
+- N26 restated on non-split conjugacy classes of pure braids. The electron is the class of σ₀² in B₂ with lepton labels.
+- Crossing energy rebuilt as 𝔈 = (p − m) cosh λ + d(β) sinh λ, where d is the HOMFLY z-degree + n − 1.
+- Lean (`QOU/StandardModel/MFWBraidedTraceDegree.lean`), for any Hecke tower with a Markov trace:
+  - the bound d ≤ p + m;
+  - equality on positive words;
+  - a concrete Laurent-polynomial filtration instance.
+- Mixed-sign homogeneous equality is cited to Cromwell 1989 (owner card). A preregistered probe checks the Cromwell product formula on 150 of 150 words.
+
+#### PRs
+- #14190 (issue #14189), FROZEN at head 37fcda6f13502514218a1112001ac726ae41b260. Mergeable, clean and checks green; with the merge steward. No more pushes until it merges.
+
+#### Branch
+- claude/project-thread-z5xvy2.
+
+#### Beans
+- qou-7lyl: the Lean MFW gap. Open items are the Ocneanu trace existence and an algebraic Cromwell proof.
+
+#### Open questions
+- None waiting on the owner.
+- The Cromwell 1989 bibliography metadata is unverified: doi.org is blocked from the sandbox.
+
+#### Next step
+After #14190 merges, restart the branch from main and open a follow-up PR with:
+1. A concrete Hecke tower and Ocneanu trace (owner option 3, part 2).
+2. An algebraic Lean proof of Cromwell's column product formula (owner option 2, the backup).
+
+Then the invariant rework of the letter-level, three-strand and γγ blocks, and the electron naming sweep (positron → σ₀⁻²).
+
+<!-- file:section-n43-gamma0-grading.md (modified 2026-12-13 22:52Z) -->
+#### Section: Find a γ0 grading for the N43 vector well
+
+Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKuCjWxRhcuWQkYNiwxpm66gg
+Updated: 2026-12-13 22:53Z
+
+#### Status
+Work is done. The thread is waiting on the merge steward.
+- C3: the γ⁰ grading exists, is unique up to sign, and is Γ. The corpus potential sits entirely in the scalar channel.
+- C1: negative. The chiral vertex's vector part is C-even.
+- F3: the writhe density is excluded as a vector carrier, scope (b): the twist is natural and the writhe phase is pure gauge.
+- "try": the central gl(1) baryon-number twist has the right shape, but in the braid data it is only the writhe phase q^(1/2) per crossing.
+- "contue": the brane U(1)s give Γ or nothing, and the left Casimir is C-even. None of the corpus U(1)s on the spinor module can carry the vector half.
+- Owner ruling, card tap 22:22Z: "Leave N43 counted". Recorded in docs/coordination/owner-rulings.md.
+
+#### PRs
+- litlfred/qou#14212 (closes #14211): open, mergeable (no conflicts), head 71b10af22a9ed6d8f5da9627d12ced0533d833cc. The user said "merge" at 22:30Z, and the coordinator passed it to the merge steward. Not yet merged as of 22:53Z.
+
+#### Branches
+- claude/project-thread-c45men (qou)
+
+#### Beans
+- None opened. Results are recorded in the audit docs/audits/2026-12-13-n43-gamma0-grading.md and in the PR.
+
+#### Open questions
+- None for the owner. Option C on the 22:22Z card (search the literature for q-deformed ω fields) was not chosen and is not excluded.
+
+#### Next step
+- Confirm the merge of #14212 in the thread, then resolve it.
+
+<!-- file:section-n46-coamenability.md (modified 2026-12-13 22:55Z) -->
+#### Restate N46 as co-amenability (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuMdSFfPzQCcUAxNXazdM9us)
+Updated 2026-12-13 22:55Z.
+- Status: PR https://github.com/litlfred/qou/pull/14217 (issue 14216), branch claude/project-thread-ldwtdp, pushed head a8298ac1988. Lean file QOU/BraidsAndKnots/FibreCoamenabilityBraided.lean, sorry-free, standard axioms. Proved: co-amenable <=> rank = FPdim (any rigid braided category); TL gives rank 2 (N46); SO(3)_q FPdim 3 proved, co-amenable on V2 <=> n = 2; sl3 colour sector outside MPS (B5 negative).
+- In progress (uncommitted): G2 section, FPdim V7 = 7 proved from the fusion graph, giving co-amenable <=> n = 7. Fixing 4 compile errors.
+- Merge: handed to merge steward; needs owner tap.
+- Open questions: none for the user.
+- Next: finish G2, verify, push, comment PR, send PR number to synthesis thread.
+
+<!-- file:section-n64-long-wavelength.md (modified 2026-12-13 22:53Z) -->
+#### Section: n64-long-wavelength
+Thread: [Derive N64 long-wavelength effective action](#cmsg_011bkBLBMGfXd4kzKFRJBWKuTYREHrGKcBWpqBmgydLWb5)
+Updated: 2026-12-13T22:55Z
+
+#### Status
+- N64 derived. Error order and the full exact error polynomial come from positivity alone; P-bar is sufficient but not forced.
+- Isotropy (P-iso) follows from the hypercubic point group (owner card, 21:20Z). F₄ is recorded as the upgrade path and was not adopted (21:25Z).
+- One conditional input remains: the per-axis reflection (conj:os-reflection-positivity-from-reeb).
+- Lean is sorry-free and lean-direct exits 0 on:
+  - JucysMurphyLaplacianAllN
+  - HeckeLongWavelength
+  - IsotropyFromPointGroup
+  - Transcendental/Units/HeckeKineticPositivity
+  - Transcendental/Units/BarInvariantDeriv
+- Merge-steward fix done: 3 strangler crossings cleared. The ratchet diff is clean against main 3eb06eea97 on all 13 ratchets, and the KG check passes.
+
+#### PRs
+- PR 14183: https://github.com/litlfred/qou/pull/14183
+  - head 7d199745128ff43d1a7e094865617f280921383a
+  - mergeable/clean, checks green
+  - with the merge steward
+
+#### Branch
+- claude/project-thread-p0vu4y
+
+#### Issue / beans
+- Issue #14178
+- Audit: docs/audits/2026-12-13-n64-long-wavelength-from-jucys-murphy.md
+- Preregistrations 1–6 are under computations/probes/n64_long_wavelength/
+
+#### Open questions
+- None for the user.
+- Register edit for N64 goes to the thread "Close the N-table choices" (cmsg_011bkBLBMGfXd4kzKFRJBWKuPrLjkbkdsKsQrnwTHhThbx).
+
+#### Next step
+- Wait for the steward to merge. Then close the thread.
+
+<!-- file:section-peter-weyl-haar.md (modified 2026-12-13 14:07Z) -->
+#### Handoff section: Peter-Weyl Haar values (thread "Compute quantum Peter-Weyl Haar values")
+PR: https://github.com/litlfred/qou/pull/13901 (issue 13900). Lean side: PR 14010 (SU(2) diagonal, Lean thread), PR 14012 (O_q(SL3), Lean thread).
+Beans to update (append, do NOT close; they track open conjectures): qou-gq26, qou-kdh5, qou-9obv.
+Result (scope a, exact, fixed q, nothing wired):
+- SU(3) census, 28 irreps (a+b<=6): dim_q and 1/dim_q have only even hbar jets; single modular weights have odd jets.
+- SU(2): invariant state unique at degree <=10 (q=2,3/2,7/5); h(a^k d^k)=q^-k/[k+1]; Lean in PR 14010.
+- SU(3) O_q(SL3): invariant state unique at degree <=7 (11440 unknowns, q=2, modular solve mod 2^61-1, rational reconstruction); diagonal weights (1,4,16)/21 at q=2, (1,9,81)/91 at q=3; antipode constants verified exactly.
+- Higher blocks: h(u_11^k S(u_11)^k)=q^-2k/dim_q(k,0) and u_33 analogue verified k=1,2 at q=2 (1/21, 1/357; 16/21, 256/357).
+Still open: measurability (c1=c2=0, topological), SU(3) Lean, symbolic-q proofs, higher-block H1 for SU(3), roots of unity.
+
+- Update: mixed block (1,1) at q=2 gives h(cS(c))=1/425 as preregistered; k=1 formula holds at q=5 (1/651, 25/651, 625/651); S^2 reduces to identity mod (D-1). Fixed-q exact, not symbolic. Still do not close qou-gq26/kdh5/9obv.
+To resume after a container restart: bash computations/probes/qpw_haar/resume_jobs.sh (jobs: N=12 (2,2),(3,1) q=2; SU(4) adjoint N=8 q=2). Checkpoints: local N12.ckpt, S4_N8.ckpt, *.red.ckpt, mirrored to /mnt/project-files/qpw_ckpt/. Results land in su3_N12_run.txt, su4_adj_out.txt. Predictions: closed_form_PREREG.md, N12_PREREG.md, su4_PREREG.md.
+
+<!-- file:section-sm-operator-count.md (modified 2026-12-13 22:53Z) -->
+#### SM operator count by Hilbert series (Opus) — thread cmsg_011bkBLBMGfXd4kzKFRJBWKuAAgohQm5yeWV2PU3xoYCcp
+
+Updated: 2026-12-13T22:52Z
+
+#### Status
+Done; waiting on owner merge tap. The Hochster (Cohen–Macaulay) citation is replaced by a Lean proof.
+- Mass-shell quadrics regular, all n: isRegularSeq_pSqSeq (MassShellRegular.lean).
+- Mass shell prime, all n: massShell_isPrime (MassShellPrime.lean).
+- Total momenta regular on mass shell, n >= 3: totalMomentumRegular + instance TotalMomentumRegular K (k+3) (TotalMomentumProof.lean).
+- n = 1, 2 failures proved: not_isRegularSeq_one/two (TotalMomentum.lean).
+- IBP count with no regularity hypothesis for n >= 3: codim_onShell_ibp_of_three_le.
+- All lean-direct exit 0, standard axioms, strangler ratchet unchanged (only owner-admitted ConformalEOMRank entry). Blind QA: pass with minor fixes (applied).
+
+#### PRs / branches
+- PR 14083, branch claude/project-thread-4a8xbn, head a6679137d6 (continues claude/project-thread-8rsufw, PR 14063).
+
+#### Beans
+- None new this session (Lean results are recorded in the audit doc docs/audits/2026-12-13-sm-operator-count-one-generation.md).
+
+#### Open questions
+- None for the owner. Completeness of the SM basis stays a hypothesis class; no Derived row.
+
+#### Next step
+- Owner merge tap on PR 14083 (rebase-merge). Optional follow-up: extend the count beyond massless scalars (fermions, field strengths) on the same pattern.
+
+<!-- file:section-sm36-operators.md (modified 2026-12-13 22:52Z) -->
+#### Handoff section: SM-36 real operators and second doublet (thread "Wire SM-36 rows to real operators")
+Updated 2026-12-13 22:55Z. Issue #14066. Session https://claude.ai/code/session_0151ZZK1EjsxsfvJ5kncY1e4
+
+#### Status
+Rows wired as Conditional Readings (Lean, sorry-free, lean-direct; no instances):
+- 33-35 jets/Euler: PR 14069. Row 1 U(1) YM: 14094. Rows 2-3 non-abelian: 14100 (stacked on 14094). Row 4 theta cup: 14103. Rows 5-10 fermion multiplets: 14096 (no kinetic operator; lattice doubles 16-fold). Row 32 Mobius cumulant: 14104. Group links: 14106 (stacked on 14094).
+- Rows 24-27 Yukawa: 14109 head 0cf3e6dde3cebd65988fa482aaa8e656198a6bdb. Rows 21-23 Higgs: 14111 head 7342e910c82d3f2f0f8c12d1497c322a24e51fcf. Rows 28-29 hook idempotent: 14113 head 6c2ec0cb... (K central, nonzero, K*K=(P*P')K; rows coincide).
+- H2 second doublet: 14204 head 5b14c6d24a54e6dcd8d862579197754a166ccaf0 (branch claude/sm36-h2-selection-2026-12-13).
+14109, 14111, 14204 handed to the merge steward at 22:47Z (strangler/KG not run by me; strangler for 14204 started in background, log /tmp/strangler14204.log, unchecked).
+
+#### H2 findings (PR 14204, probes in computations/probes/h2_selection/)
+- Crossing compressions and Markov trace (conv D, q=2) of slot projectors: all nonzero, negative: no Z2 from crossings/trace.
+- Orthogonality of central idempotents e(3), e(2,1): mass mixing and kinetic mixing vanish (Lean mixing_vanishes, exact check); odd quartics survive.
+- Closed-diagram weights: w3=(q^4+1)/(q^2+1)^2, w21=2q^2/(q^2+1)^2, z_D=q^3/(q^2+1); at q0 0.5054 vs 0.4946 (no H2 suppression). "coefficient = trace" is a Reading.
+- H2 Yukawa FCNC: open, needs generation/Yukawa-matrix structure (not in the Y3 word; PMNS thread 14089 gives symmetries only).
+- Owner: NO ruling on H2; all options open (single doublet / H2 rows / sign premise). Table kept separate: tapped "Keep separate" 22:51Z. Furey-Hughes gives ONE doublet; reason for H2 is only the C(x)H analogy.
+
+#### Open / next
+1. Wire rows 30-31 (Weinberg Sweedler k=7, Pati-Salam d=6) after 14109 and 14111 merge (owner tapped "Wire after merge"); state each row is a single operator, not its class (38 psi^4 operators, PR 14083).
+2. Report strangler result for 14204; run KG check (needs bash .github/mount-from-lock.sh && bun install).
+3. Open notes: row 34 barEven vs Euler bar-odd mismatch (PRs 14069/14106); BCH 1/2 absorbed into g (14100).
+4. Beans not mountable in this container; no bean claimed.
+
+<!-- file:section-strong-cp-colour.md (modified 2026-12-13 22:52Z) -->
+#### Section: Fix strong-CP and colour-bridge classes
+Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKuELju2fLMBeqZHNiJUR7G2a
+Updated: 2026-12-13 22:55Z
+
+#### Status
+- PR 14214 (litlfred/qou): frozen, rebased on main 3eb06eea9, head a7a48db14d2e9676e7476f7576167320f4418a87, mergeable/clean. Handed to the merge steward (cmsg_011bkBLBMGfXd4kzKFRJBWKuQkkT6nSKarbH8ZGCjoc5Q2). Do not push to claude/project-thread-8fb8bj until it merges.
+- Owner tap 22:22Z: "3: Full tower, HOMFLY skein" (card cmsg_011bkBLBMGfXd4kzKFRJBWKuU89pRqNsy7Yi5Bx1une5Es).
+- T8 DONE on local branch local/homfly-level-r (commit 9056f0baf, not pushed): Lean BraidKnotOctonion/OcneanuWeightColourPoint.lean (sorry-free, CommRing). At z3 = q^5/(1+q^2+q^4), shapes with >=4 rows vanish, (1,1,1) is a unit. Block prop:sm-colour-homfly-level-three; ruling row in owner-rulings.md. Strangler, KG, result-completeness clean; blind review PASS.
+- In progress: backup T9 (product sl2 x gl3 crossing is cubic, not Hecke), Lean file HeckeTemperleyLieb/ProductCrossingCubic.lean (draft).
+
+#### Branches
+- claude/project-thread-8fb8bj = PR 14214 (frozen)
+- local/homfly-level-r (container-local; becomes the follow-up PR after 14214 merges)
+
+#### Beans
+- qou-z4wf (open; T8 result, T9/T10 preregistered), qou-apwi (open). Both track open conjectures: do not close.
+
+#### Open questions
+- None waiting on the user. conj:sm-colour-stabilizer-action stays open.
+
+#### Next step
+- Finish T9 in Lean, write T10 note (gl6 = level-6 point, no colour/flavour separation without a new rule), report backup 4 (already proved in 14214).
+- On 14214 merge: restart branch from main, carry the local commit, open follow-up PR, hand to steward.
+
+<!-- file:section-structural-gaps-synthesis.md (modified 2026-12-13 22:54Z) -->
+#### Section: structural-gaps-synthesis
+
+Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKuFhZ4ucokU6a1HfuGDVeP4n ("Structural gaps synthesis")
+Updated: 2026-12-13T22:53Z
+
+#### Status
+The synthesis audit is written and kept current:
+docs/audits/2026-12-13-structural-gaps-attack-synthesis.md, covering six gaps
+(N46, colour, N43, vev sign, causal presheaf + Bring, strong deficit). It has a
+braided-monoidal axis (owner 21:27Z), and §11 records the result of every
+attack in both waves plus a status table.
+
+#### PRs and branch
+- PR 14200 (issue 14199), branch claude/project-thread-xcnsaw, head ce6777c0d. Docs only; clean, no CI runs. Awaiting the merge steward.
+- Results folded in: 14207 (E3 torsors, negative, plus addenda), 14208 (Müger centre: E1 no-go, F2/F1), 14212 (N43: C3, C1, F3, gl(1), every U(1)), 14217 (N46 co-amenability), 14219 (Bring theta, negative), 14220 (Haag duality), 14210 (knot-trace literature), 14197 (uploads literature).
+
+#### Beans
+None owned by this thread. Related: qou-z4wf (colour sl3, B1 route sent to colour thread), qou-wk5c (vev sign), qou-h1e0 and qou-brng (strong deficit), qou-7lyl (N26).
+
+#### Open questions / owner decisions
+- Presheaf on open objects needs a chosen centre (a new named choice); QU models fail Haag there (PR 14220, 731a47c36).
+- N43: owner ruled "leave N43 counted".
+
+#### Next step
+Fold in the vev-sign result when the q-order thread (cmsg_011bkBLBMGfXd4kzKFRJBWKuJwBAdq5jH8L4xG812sQBng) lands D2, then D1 (matter content). Then hand PR 14200 to the merge steward.
+
+<!-- file:section-weak-carrier-em-exponent.md (modified 2026-12-13 22:52Z) -->
+#### Section: Settle weak carrier and EM exponent
+
+Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKu5LHMPAoprcqGpKVvXdMnZW. Updated 2026-12-13 22:53Z.
+
+#### Status
+- Work is done and waits on the owner's merge tap for PR 14160. No compute is running.
+- The strangler ratchet check is clean on all 13 ratchets, the KG check passes, and the GitHub check suites are green on the final head.
+
+#### PRs
+- litlfred/qou#14160 (issue #14159), branch `claude/project-thread-corfiw`.
+  - Final head: 13c63720fa8bf8bac30599ae4cf56d585401d0c6. It has main merged in; GitHub reports mergeable and clean.
+  - Handed to the merge steward (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuQkkT6nSKarbH8ZGCjoc5Q2). Use rebase-merge, or a merge commit if GitHub refuses; never squash.
+
+#### What PR 14160 contains
+- **Lean**, sorry-free, under `QOU/StandardModel/`:
+  - `EWCarrierLadder`: the W/Z/H trace ladder.
+  - `HiggsFrobeniusNakayama`, rewritten without matrices, and `HiggsBraidedBundles`.
+  - `SecondDoubletOddDirection`: A = h·1 is twist-fixed and mirror-odd.
+  - `EWNeutralMixing`: B = unit, photon = the idempotent that fixes the vacuum.
+- **Paper:**
+  - Four propositions: `prop:higgs-singlet-adjoint-channels`, `prop:higgs-frobenius-nakayama`, `prop:higgs-chiral-difference`, `prop:ew-trace-ladder-order`.
+  - One reading: `rem:higgs-field-boson-frobenius-reading`.
+- **Audit** `docs/audits/2026-12-13-higgs-braided-properties.md`:
+  - m_Z/m_W = (P3/P2)([2]/2)² is +170 ppm, 1.02σ against PDG 2024.
+  - Reading the ([2]/2)² factor as a Δρ self-energy fails: wrong sign, blind to custodial breaking, and 17% off in size.
+  - A doublet splitting would close the gap only with Δm ≈ 70 GeV, which would be a fit, so it is kept as a target, not used.
+  - The tree angle 1/(1+q²) = 0.448 fails, so hypercharge needs its own normalisation.
+  - It also records the correction to the Furey–Hughes reading (next item).
+- **Library:** Furey–Hughes 2022 (PLB 831 137186, CC BY) is ingested in full. It gives ONE doublet as a quaternion with custodial su(2)_R, not two doublets.
+
+#### Rulings
+- **Second doublet:** owner, 22:07Z: "keep all options open. no ruling..". This supersedes the two card taps. `owner-rulings.md` records it as no ruling.
+- **d → δ rename:** owner-approved. The aether thread (cmsg_011bkBLBMGfXd4kzKFRJBWKuQUVFJaSqLhza7P5LEXCwRX, PR 14117) is to include my files once 14160 merges.
+
+#### Beans
+- `qou-odi6` (EW triplet; weak carrier T(2,4) vs T(3,5)): open; a note is appended.
+- `qou-ov94` (EM exponent): completed. Milestone `qou-htfv`, epic `qou-4iop`.
+
+#### Open questions
+- Where the measured weak-mixing angle comes from: the hypercharge normalisation is not derived.
+- Whether a derived source of doublet splitting exists: the target is Δm ≈ 70 GeV.
+- Which component carries the vev is a mirror choice.
+
+#### Next step
+- After the merge, reset the branch from main if more work comes.
+- Δρ: look for a derived custodial-breaking source (Furey–Hughes: f ≠ b, the Yukawa splitting).
+
+<!-- file:section-weak-mixing-port-cap.md (modified 2026-12-13 22:54Z) -->
+#### Section: Derive weak-mixing running period (Opus) — thread cmsg_011bkBLBMGfXd4kzKFRJBWKuKdNYo6kvCkQn5fi8NiakuC
+
+Updated 2026-12-13 22:55Z.
+
+#### PRs
+- PR 14202 (open, math, owner-approved): branch claude/project-thread-khcufq, head 1f35924ee. Issue 14201.
+  Charge-symmetry bridge (EquivariantReadoutChargeSymmetric.lean, LoweringIntertwinerChargeSymmetry.lean),
+  port-cap work (probes in computations/probes/port_cap_channel_weighted/, PREREGISTRATION.md with Addenda A-D
+  and results), VacuumRingStrandCycle.lean (TL_3 tree/cycle traces, sorry-free).
+- PR 14065 (open): branch claude/weinberg-period-prune-2026-12-13, Λ/f_π options A/B/C.
+
+#### Status
+- Vacuum-ring port cap: star no saturation (L(k)=k ln[2]_q, k<=4); strand tree = rank; cycle = -q^{-+3} d^-2;
+  deuteron all bonds tr = d^-5(2q^12+q^8+q^4); 4He all bonds tr = q^54 tr(2H)^2, ratio 2.0 vs AME 12.7. All scope (a).
+- Classical arms: LP occupancy better than the RETIRED capped rule, but vs live contact-budget production it helps A<=16 and is ~20% worse for A>=40. NOT wired (correction posted).
+
+
+#### Beans
+- qou-6ldx (port cap, in progress), qou-i9et (charge symmetry H1/H2, open), qou-e2gh.
+
+#### Open questions
+- Owner card picked "wire LP"; superseded by the correction, waiting on owner.
+- Owner asked about a γγ rule for bond order: no corpus rule found yet (γγ fixes the bond letter only).
+
+#### Next
+- Option 2: preregister isospin-channel (T=0/T=1) bonds in the vacuum ring; run on 2H and 4He.
+
+#### Stale section files (not updated in 48 h; kept on disk, not inlined)
+
+| file | last modified (UTC) |
+|---|---|
+| `section-adelic-functional-equation.md` | 2026-12-06 20:27Z |
+| `section-beta-decay-log-coordinates.md` | 2026-12-06 18:50Z |
+| `section-binding-asymmetry.md` | 2026-12-06 18:50Z |
+| `section-binding-term-origins.md` | 2026-12-06 22:50Z |
+| `section-doppler-folding.md` | 2026-12-06 19:32Z |
+| `section-doublet-rank.md` | 2026-12-06 19:18Z |
+| `section-fgl-hyperbolic-thread.md` | 2026-12-06 19:18Z |
+| `section-gamma-strangler.md` | 2026-12-06 18:42Z |
+| `section-gibbs-gap-survey.md` | 2026-12-06 19:18Z |
+| `section-gibbs-vertex-state.md` | 2026-12-06 18:36Z |
+| `section-ingest-17.md` | 2026-12-06 19:20Z |
+| `section-lean-verify-queue.md` | 2026-12-06 18:36Z |
+| `section-memory-migration.md` | 2026-12-06 20:06Z |
+| `section-neutron-mass-thread.md` | 2026-12-06 18:56Z |
+| `section-shifted-mass.md` | 2026-12-06 18:43Z |
+| `section-spacing-radius-law.md` | 2026-12-06 22:41Z |
+| `section-u1-bring-su2.md` | 2026-12-06 22:38Z |
+<!-- section-files:end -->
+
+## 4. Keeper log
+
+- 2026-12-13 23:00Z: bean created from qou-cohd; pull_sections.py gained `--stale-hours` (backward compatible).

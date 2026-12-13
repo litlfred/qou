@@ -8,11 +8,13 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-04T15:20:00Z
-updated_at: 2026-12-13T12:22:47Z
+updated_at: 2026-12-13T23:00:00Z
 parent: qou-s028
 ---
 
 User, 2026-12-04 15:04Z, verbatim: "you sthould be getting ready to stall - update you rhadover doc/bean. have sibligns add current status/PR/branches/beans to their own scetion. give LINK to bean here".
+
+**SUPERSEDED 2026-12-13: read qou-ho13 (beans/defs/qou-ho13--handover-qou-swarm-state-2026-12-13.md) first. This bean stays as history; its section 0 standing rules still apply.**
 
 **HANDOVER 2026-12-06: read section 8 first (what changed in 48 h, sibling table, update instructions).**
 
