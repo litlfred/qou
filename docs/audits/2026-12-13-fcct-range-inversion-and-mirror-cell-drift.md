@@ -28,3 +28,14 @@ Convention check: the published table in `2026-12-04-coulomb-alpha-one-radius-an
 | `coulomb_alpha_one_radius_probe` | dEC_c1 0.7696, err +0.76 %, c_req 1.0076 (³H/³He) | dEC_c1 0.9482, c=1 err +24.15 %, c=q0² err +0.763 %, c_req 1.2415 | yes (+24.2 %, +0.76 %, 1.242) |
 
 Conclusions. (a) The "T3 6.5 % beats L2" lead existed only in the drifted witness; the audit's recorded negative stands. No content block, bean or audit quotes the 6.5 % or the c_req 1.0076 (grep of `folio/`, `docs/`, `beans/`). (b) The α-WKB columns do not use the mirror numerator and did not move. (c) Headline numbers that change in the committed witnesses: law H 14.90 % to 4.848 %, skin T3 6.52 % to 17.80 %, ³H/³He c_req 1.0076 to 1.2415. No number in prose changes.
+
+## 4. qou-cdrf: the other seven callers, and a guard
+Every `mirror_displacement_mev` call under `computations/` now names `cell=`; `scripts/mirror-cell-explicit-guard.py` fails on any that does not (0 now).
+
+| caller | intent | action |
+|---|---|---|
+| `coulomb_error_attack_probe` (3 sites) | c = 1 analysis (`r_eff(c=1)`, rebuilt formula) | `cell="one"`; E1 check was FAIL, now PASS; witness regenerated (dEC_main 0.7696 to 0.9482, model/cmp 1.0076 to 1.2415) |
+| `qbeta_nine_strand_stinespring_volume_probe` | c = 1 then divides by q0² | `cell="one"`; witness regenerated. The committed `cell_q0sq` row had divided the q0² value by q0² again (ΔE 0.6246); the correct q0² cell is 0.7696 MeV, Q_β(³H) 0.01198 MeV (−35.6 %). The row labelled "production" is c = 1 (0.9482 MeV, Q_β −0.1666 MeV). |
+| `mirror_nuclei_coulomb_systematics`, `two_term_qed_isotope_and_nucleon_compute`, `coulomb_mirror_killswitch_probe`, `spin_orbit_magic_shell_and_yukawa_mirror_coulomb_probe`, `site_sum_all_mirror_probe` | production (q0²) | `cell="q0sq"` made explicit, no value change; a stale comment (+0.847 MeV, +10.95 %) in `two_term_…` corrected to +0.76 %. |
+
+Not covered: `coulomb_energy_mev` has 77 callers without `cell=`; they use the production default and were not audited for a c = 1 assumption.
