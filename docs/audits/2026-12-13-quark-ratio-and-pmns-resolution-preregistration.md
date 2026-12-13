@@ -198,3 +198,17 @@ K is complex conjugation. The real angle θ is not fixed by the residual symmetr
 4. Contrast: the plain Hecke lift is not bar-invariant; report ‖σ_i(q⁻¹) − σ_i(q)‖ = h.
 
 **Outcome rule.** If 1–3 hold, the twist X = 1 used in P10b is the corpus CP image restricted to the lift, not a new choice. What remains an identification is the antilinear part: that the CP image acts on the coefficients of the mixing matrix by complex conjugation (it coincides with q ↦ q⁻¹ only on the unit circle). If 2 fails, X = 1 stays a named choice. No data enter.
+
+## P12 — the remaining named choices of the μ–τ reflection setup (preregistered 2026-12-13, before any run)
+
+**Owner:** "work these" — the plain generator, the charged-lepton Z₃, the size of θ₁₃, and the antilinear part of CP.
+
+**(a) Plain generator.** Strands 1–3 are colour, strand 4 is weak. Of σ₁, σ₂, σ₃ only σ₃ moves strand 4. Reading tested: *a residual symmetry of the colourless neutrino sector acts through the weak strand.* Under it, the plain neutrino generator is t₃. This is a reading, not a derivation; the structural fact (only σ₃ moves strand 4) is a finite check.
+
+**(b) Charged-lepton Z₃.** P5 used one premise: the Z₃ subgroup is invariant (up to inversion) under the neutrino generator and mixes colour and weak strands. P10b used lifts fixing strand 3 or 4, which were chosen by P8's admissibility, not by that premise. Applying the P5 premise consistently with G_ν = ⟨(34)⟩: compute, by finite check, which Z₃ subgroups of S₄ are (34)-invariant and move strand 4. Expected by hand: ⟨(2 3 4)⟩ and ⟨(1 3 4)⟩ (fixing colour strand 1 or 2).
+
+Then rerun the P10b construction (plain t₃, CP = K, real rotation in the t₃ +1 eigenspace) with exactly those lifts, on the same grid, reporting reachability, μ–τ equality, sin δ, sin²θ₂₃ and the q₀ sum rule, with q → 1 control. **Outcome rule:** if those lifts reach θ₁₃ with exact μ–τ reflection, the lift kind is fixed by the same premise as P5 and the result replaces P10b's two-kind table. If they cannot reach θ₁₃, the P5 premise and the t₃ reading are incompatible, and that is reported as a negative.
+
+**(c) Size of θ₁₃.** No mechanism on record fixes the rotation angle. Several q₀ expressions lie near 0.022 (h²/2, 2tanh²λ, …); none is tested, because picking one would be selection. Stays a named angle.
+
+**(d) Antilinear part of CP.** Not computable here. Recorded: the bar involution is semilinear over q ↦ q⁻¹; on |q| = 1 that is complex conjugation. At real q₀ the reading "CP conjugates the mixing coefficients" stays an identification.
