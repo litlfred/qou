@@ -1,0 +1,166 @@
+import Mathlib.Algebra.Order.Ring.Defs
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+
+/-!
+# Incoherent composition of transmissions and the multi-channel bound
+
+Algebra behind the Landauer–Büttiker reading of a conductor as transmissions in series
+(Landauer 1957, 1970; Büttiker 1986; Datta 1995, ch. 2). Everything is stated over a linearly
+ordered commutative ring `R`, division-free: each quotient is carried by its cleared equation.
+No physical constant, material parameter or measured value enters.
+
+The physics premise that is **not** proved here, and that the Kron reduction of
+`MathlibExt.Electrical.Kron` does **not** supply, is that incoherent scatterers combine by adding
+the reflection ratios `ρ` with `ρ T = 1 - T`. Kron series reduction adds whole resistances `1/c`.
+`whole_resistances_not_additive` shows the two disagree: the cleared composite
+`T₁₂ (T₁ + T₂ - T₁ T₂) = T₁ T₂` is `1/T₁₂ = 1/T₁ + 1/T₂ - 1`, the unit contact counted once.
+
+* `IsIncoh T₁ T₂ T₁₂`: the cleared incoherent composite.
+* `incoh_pos`, `incoh_le_left`, `incoh_le_right`: for `0 < Tᵢ ≤ 1`, `0 < T₁₂ ≤ min T₁ T₂`
+  (a Rayleigh-type monotonicity).
+* `refl_add`: reflection ratios add.
+* `whole_resistances_not_additive`: `T₁₂ (T₁ + T₂) ≠ T₁ T₂`.
+* Chains (`(1 + M ρ) T_M = 1`): `chain_tail` (`(M ρ) T_M = 1 - T_M`, the exact form of
+  `T(L) = λ/(λ + L)` once `L = M λ` and `ρ = 1` are **chosen**, a choice that defines `λ`),
+  `chain_succ_incoh`, `chain_pos`, `chain_le_one`, `chain_antitone`.
+* `channel_sum_bounds`: transmissions in `[0, 1]` over `N` channels sum into `[0, N]`.
+* `series_le_left`: the two-link Kron series conductance lies in `(0, c₁]`.
+-/
+
+namespace MathlibExt.Electrical.Transmission
+
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+
+/-- `T₁₂` is the incoherent series composite of `T₁` and `T₂` (cleared form of
+`T₁₂ = T₁ T₂ / (T₁ + T₂ - T₁ T₂)`). -/
+def IsIncoh (T₁ T₂ T₁₂ : R) : Prop := T₁₂ * (T₁ + T₂ - T₁ * T₂) = T₁ * T₂
+
+theorem denom_pos {T₁ T₂ : R} (h₁ : 0 < T₁) (h₂ : 0 < T₂) (h₂' : T₂ ≤ 1) :
+    0 < T₁ + T₂ - T₁ * T₂ := by
+  have : 0 ≤ T₁ * (1 - T₂) := mul_nonneg h₁.le (by linarith)
+  nlinarith
+
+theorem incoh_pos {T₁ T₂ T₁₂ : R} (h₁ : 0 < T₁) (h₂ : 0 < T₂) (h₂' : T₂ ≤ 1)
+    (h : IsIncoh T₁ T₂ T₁₂) : 0 < T₁₂ := by
+  have hd := denom_pos h₁ h₂ h₂'
+  have hp : 0 < T₁₂ * (T₁ + T₂ - T₁ * T₂) := by rw [h]; exact mul_pos h₁ h₂
+  exact pos_of_mul_pos_left hp hd.le
+
+/-- The composite never exceeds the first factor. -/
+theorem incoh_le_left {T₁ T₂ T₁₂ : R} (h₁ : 0 < T₁) (h₂ : 0 < T₂) (h₂' : T₂ ≤ 1)
+    (h : IsIncoh T₁ T₂ T₁₂) : T₁₂ ≤ T₁ := by
+  have hd := denom_pos h₁ h₂ h₂'
+  by_contra hc
+  push_neg at hc
+  -- T₁₂ > T₁ gives T₁ T₂ = T₁₂ D > T₁ D ≥ T₁ T₂, since D - T₂ = T₁ (1 - T₂) ≥ 0
+  have h1 : T₁ * (T₁ + T₂ - T₁ * T₂) < T₁₂ * (T₁ + T₂ - T₁ * T₂) :=
+    mul_lt_mul_of_pos_right hc hd
+  have h2 : T₁ * T₂ ≤ T₁ * (T₁ + T₂ - T₁ * T₂) := by
+    apply mul_le_mul_of_nonneg_left _ h₁.le
+    nlinarith
+  unfold IsIncoh at h
+  linarith
+
+/-- The composite never exceeds the second factor. -/
+theorem incoh_le_right {T₁ T₂ T₁₂ : R} (h₁ : 0 < T₁) (h₁' : T₁ ≤ 1) (h₂ : 0 < T₂)
+    (h : IsIncoh T₁ T₂ T₁₂) : T₁₂ ≤ T₂ := by
+  have h' : IsIncoh T₂ T₁ T₁₂ := by unfold IsIncoh at *; linear_combination h
+  exact incoh_le_left h₂ h₁ h₁' h'
+
+/-- Reflection ratios (`ρ T = 1 - T`) add under incoherent composition. -/
+theorem refl_add {T₁ T₂ T₁₂ ρ₁ ρ₂ : R} (h₁ : 0 < T₁) (h₂ : 0 < T₂) (h₂' : T₂ ≤ 1)
+    (h : IsIncoh T₁ T₂ T₁₂) (hρ₁ : ρ₁ * T₁ = 1 - T₁) (hρ₂ : ρ₂ * T₂ = 1 - T₂) :
+    (ρ₁ + ρ₂) * T₁₂ = 1 - T₁₂ := by
+  have hd := (denom_pos h₁ h₂ h₂').ne'
+  have key : (T₁ + T₂ - T₁ * T₂) * ((ρ₁ + ρ₂) * T₁₂ - (1 - T₁₂)) = 0 := by
+    unfold IsIncoh at h
+    linear_combination (ρ₁ + ρ₂ + 1) * h + T₂ * hρ₁ + T₁ * hρ₂
+  have := (mul_eq_zero.mp key).resolve_left hd
+  linarith
+
+/-- Whole resistances do **not** add: the cleared composite is not the cleared sum
+`1/T₁₂ = 1/T₁ + 1/T₂`. -/
+theorem whole_resistances_not_additive {T₁ T₂ T₁₂ : R} (h₁ : 0 < T₁) (h₂ : 0 < T₂)
+    (h₂' : T₂ ≤ 1) (h : IsIncoh T₁ T₂ T₁₂) : T₁₂ * (T₁ + T₂) ≠ T₁ * T₂ := by
+  intro hsum
+  have hp := incoh_pos h₁ h₂ h₂' h
+  unfold IsIncoh at h
+  have : T₁₂ * (T₁ * T₂) = 0 := by linear_combination hsum - h
+  rcases mul_eq_zero.mp this with h0 | h0
+  · exact hp.ne' h0
+  · exact (mul_pos h₁ h₂).ne' h0
+
+/-! ### Uniform chains: `(1 + M ρ) T_M = 1` -/
+
+omit [LinearOrder R] [IsStrictOrderedRing R] in
+theorem chain_tail {ρ T : R} {M : ℕ} (hT : (1 + (M : R) * ρ) * T = 1) :
+    ((M : R) * ρ) * T = 1 - T := by
+  linear_combination hT
+
+theorem chain_pos {ρ T : R} {M : ℕ} (hρ : 0 ≤ ρ) (hT : (1 + (M : R) * ρ) * T = 1) : 0 < T := by
+  have hA : 0 < 1 + (M : R) * ρ := by
+    have : 0 ≤ (M : R) * ρ := mul_nonneg (Nat.cast_nonneg M) hρ
+    linarith
+  have hp : 0 < (1 + (M : R) * ρ) * T := by rw [hT]; exact one_pos
+  exact pos_of_mul_pos_right hp hA.le
+
+theorem chain_le_one {ρ T : R} {M : ℕ} (hρ : 0 ≤ ρ) (hT : (1 + (M : R) * ρ) * T = 1) : T ≤ 1 := by
+  have hpos := chain_pos hρ hT
+  have : 0 ≤ ((M : R) * ρ) * T := mul_nonneg (mul_nonneg (Nat.cast_nonneg M) hρ) hpos.le
+  linarith [chain_tail hT]
+
+/-- The chain of `M + 1` stages is the incoherent composite of `M` stages with one more. -/
+theorem chain_succ_incoh {ρ x y t : R} {M : ℕ} (hρ : 0 ≤ ρ)
+    (hx : (1 + (M : R) * ρ) * x = 1) (hy : (1 + ρ) * y = 1)
+    (ht : (1 + ((M : R) + 1) * ρ) * t = 1) : IsIncoh x y t := by
+  have hA : 0 < 1 + (M : R) * ρ := by
+    have : 0 ≤ (M : R) * ρ := mul_nonneg (Nat.cast_nonneg M) hρ
+    linarith
+  have hB : 0 < 1 + ρ := by linarith
+  have key : ((1 + (M : R) * ρ) * (1 + ρ)) * (t * (x + y - x * y) - x * y) = 0 := by
+    linear_combination ht
+      + (t * (1 + ρ) - t - t * ((1 + ρ) * y - 1) - 1 - ((1 + ρ) * y - 1)) * hx
+      + (t * (1 + (M : R) * ρ) - t - 1) * hy
+  have := (mul_eq_zero.mp key).resolve_left (mul_pos hA hB).ne'
+  unfold IsIncoh
+  linarith
+
+/-- Each stage only lowers the transmission. -/
+theorem chain_antitone {ρ x t : R} {M : ℕ} (hρ : 0 ≤ ρ)
+    (hx : (1 + (M : R) * ρ) * x = 1) (ht : (1 + ((M : R) + 1) * ρ) * t = 1) : t ≤ x := by
+  have hxp : 0 < x := chain_pos hρ hx
+  have htp : 0 < t := by
+    have h' : (1 + ((M + 1 : ℕ) : R) * ρ) * t = 1 := by push_cast; exact ht
+    exact chain_pos hρ h'
+  -- x - t = ρ x t, from the two cleared equations
+  have hdiff : x - t = ρ * (x * t) := by
+    linear_combination t * hx - x * ht
+  have : 0 ≤ ρ * (x * t) := mul_nonneg hρ (mul_pos hxp htp).le
+  linarith
+
+/-- **Multi-channel bound.** Transmissions in `[0, 1]` on `N` channels sum into `[0, N]`. -/
+theorem channel_sum_bounds {ι : Type*} (s : Finset ι) (T : ι → R)
+    (h0 : ∀ i ∈ s, 0 ≤ T i) (h1 : ∀ i ∈ s, T i ≤ 1) :
+    0 ≤ ∑ i ∈ s, T i ∧ ∑ i ∈ s, T i ≤ s.card := by
+  refine ⟨Finset.sum_nonneg h0, ?_⟩
+  calc ∑ i ∈ s, T i ≤ ∑ _i ∈ s, (1 : R) := Finset.sum_le_sum h1
+    _ = s.card := by simp
+
+/-- Two-link Kron series reduction (cleared: `c₁₂ (c₁ + c₂) = c₁ c₂`) is a Rayleigh bound:
+the series conductance lies in `(0, c₁]`. -/
+theorem series_le_left {c₁ c₂ c₁₂ : R} (h₁ : 0 < c₁) (h₂ : 0 < c₂)
+    (h : c₁₂ * (c₁ + c₂) = c₁ * c₂) : 0 < c₁₂ ∧ c₁₂ ≤ c₁ := by
+  have hs : 0 < c₁ + c₂ := by linarith
+  have hp : 0 < c₁₂ * (c₁ + c₂) := by rw [h]; exact mul_pos h₁ h₂
+  have hc := pos_of_mul_pos_left hp hs.le
+  refine ⟨hc, ?_⟩
+  by_contra hcon
+  push_neg at hcon
+  have : c₁ * (c₁ + c₂) < c₁₂ * (c₁ + c₂) := mul_lt_mul_of_pos_right hcon hs
+  nlinarith
+
+end MathlibExt.Electrical.Transmission

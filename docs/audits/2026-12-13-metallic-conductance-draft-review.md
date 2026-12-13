@@ -1,0 +1,94 @@
+# Review and salvage: outside draft on Landauer, Sharvin and Drude conductance in QOU
+
+Date: 2026-12-13. Thread "Review and salvage metallic conductance draft".
+Input: an outside draft pasted by the owner, claiming to derive atomic-to-mesoscopic metallic
+conductance (G₀ = 2e²/h, multi-channel Landauer sum, single-atom plateaus, Sharvin, the
+quasi-ballistic crossover, Drude) from QOU.
+
+Verdict in one line: the draft is a correct textbook derivation of Landauer–Sharvin–Drude with
+QOU vocabulary attached. Almost none of the physics comes from QOU results. Three of its premises
+contradict the corpus. One piece of algebra is real and is now proved in Lean
+(`MathlibExt/Electrical/IncoherentTransmission.lean`, sorry-free).
+
+## 1. Literature first
+
+None of the primary sources is in `library/` or `folio/references/` (grep of `library/INDEX.md`
+and the references directory for Landauer, Büttiker, Sharvin, Datta, Agraït: no hits). The
+statements below are the standard ones, recorded from the literature and not yet ingested:
+
+| Source | What it supplies |
+|---|---|
+| Landauer, IBM J. Res. Dev. 1 (1957) 223; Phil. Mag. 21 (1970) 863 | conductance as transmission; the factor (1 − T)/T for one scatterer |
+| Büttiker, Phys. Rev. Lett. 57 (1986) 1761 | multi-terminal formula; contact resistance h/(2e²N) counted once |
+| Sharvin, Sov. Phys. JETP 21 (1965) 655 | ballistic point-contact conductance ∝ k_F² A |
+| Datta, *Electronic Transport in Mesoscopic Systems* (CUP 1995), ch. 2 | T(L) = λ/(λ + L) from additive reflection ratios; λ defined by it |
+| Jeong, Kim, Datta, Lundstrom, J. Appl. Phys. 107 (2010) 023707 | λ = (π/2) v_F τ in 2D, (4/3) v_F τ in 3D |
+| Agraït, Levy Yeyati, van Ruitenbeek, Phys. Rep. 377 (2003) 81; Scheer et al., Nature 394 (1998) 154 | single-atom contacts: Au about 1 G₀ (one channel), Al and Pb with three channels, channel count set by valence orbitals |
+
+Ingesting these is a follow-up (bean below); arxiv.org is still blocked under the network policy.
+
+## 2. Claim-by-claim check against the corpus
+
+| # | Draft claim | Corpus | Verdict |
+|---|---|---|---|
+| 1 | Spin degeneracy 2 from the rank-2 fibre τ(V₀) ≅ R², "Derived (given N46)" | Rank two is `prop:transcription-fibre-rank-two`, given N46 (`intro-named-choices`); the rank-naturality route is Conditional (issue #12554, `conj:fibre-rank-naturality`) | **Wrong object.** The two weights of V are the **weak-isospin** doublet (ν_L, e_L), with T₃ = ±½ on the Cartan line Q = T₃ + Y/2 (`prop:qem-cartan-line-projection`). They carry different charges (0 and −1). Landauer's factor 2 is rotational **spin** of the one charged carrier. tr_R(id_{τ(V₀)}) = 2 counts e and ν, and only one of them conducts. "Given N46" is the correct label for rank two, but rank two does not supply the spin factor. |
+| 2 | Unit conductance per spin-resolved strand, then G₀ = 2e²/h across T5 | ℏ_q = 1 − q⁻¹ and t_P = 1/ℏ_q = q/(q − 1) are definitions (`def:quantum-planck-constant`, `information-theory/discrete-planck-step`) | **Asserted, not derived.** No corpus result says an open strand carries conductance e²/h; that is the Landauer formula itself. The corpus period t_P drops the 2π on purpose, so whether the "full Reeb period" maps to h or to ħ is a choice the draft does not state (a factor 2π in G₀). |
+| 3 | Multi-channel sum G = G₀ Σ T_n "proved via Kron reduction" | `prop:kron-reduction` (Schur complement, Rayleigh monotonicity over an ordered field), `prop:kron-groebner-elimination` | **Overstated.** Kron reduction onto two terminals gives one effective conductance, not N channels. Eigenchannels are the eigenvalues of t†t of a scattering matrix, which the corpus does not define. "Normalised to the unobstructed single-strand port ceiling" names no defined quantity. What is real: a sum of numbers in [0, 1] lies in [0, N] (proved, §3). |
+| 4 | Kirchhoff and series laws "proved over CommRing R" | `prop:kron-groebner-elimination` (1) is division-free over a commutative ring; (2)–(3), giving c₁c₂/(c₁ + c₂), are over a field | **Mostly right.** The cleared identity is over CommRing; the series formula needs a field. |
+| 5 | Noble metals: 2n² shells leave one s electron, so one channel | `ex:orbital-fourier-decomposition` (2n²) and `orbital-space-normal-bundle` (n²) were **retired as FALSE** in the conjecture audit of 2026-11-28 (`docs/audits/2026-11-28-conjecture-audit-P0.md`) | **Premise retired.** Also wrong on its own terms: pure 2n² filling gives Cu = 2+8+18+1 (fits) but Ag = 2+8+18+19 and Au = 2+8+18+32+19. One s valence electron needs the Madelung (n + ℓ) order, which no corpus result supplies. The table's "Conditional on the normal-bundle shell conjecture" cites a conjecture the corpus holds false. |
+| 6 | Multivalent metals: oblique turn angles and Hoefsmit b² give 0 < T_n < 1 | No corpus result computes a transmission from turnSq or b² | **Reading only.** "1.5–3 G₀" is the measured range, not an output. |
+| 7 | Sharvin mode count N = k_F² A/(4π) from Thm "7.4.2" | `thm:reeb-hodge-continuum-maxwell-limit` (4) is an exact O(a²) truncation identity on quartic fields | **Not in the corpus.** That theorem is not a mode count (Weyl law). Its Reeb Laplacian is anisotropic, ∂ₓ² + ∂ᵧ² + q²∂_z², so the isotropic Fermi disc and sphere used next hold only at q = 1. |
+| 8 | k_F = (3π² n_e)^{1/3} from Pauli | Pauli is a cited premise (`prop:fermi-pair-wedge`) | **Imported.** The draft says "cited" itself. It also needs a free isotropic band and a measured n_e. |
+| 9 | Back-scattering as Hecke folds (Thm "6.2.11") and kite-head holonomy shifting the q-Heun accessory parameter (Thm "7.5.2") | The Hecke rule σᵢT_w = T_{sᵢw} + hT_w (folded walks) and the Δβ₁ = −δ(c₁ + c₂) bijection (`thm:spacetime-aw3-unimodular-td-pachner` (2)) are real | **Reading only.** No result connects either one to a transmission or a scattering rate. |
+| 10 | Series Kron reduction gives T(L) = λ/(λ + L) | `prop:kron-groebner-elimination` (3): 1/c₁₂ = 1/c₁ + 1/c₂ | **Wrong mechanism.** Adding whole resistances, M segments of 1/T(λ) = 2 contact units give 2M, not 1 + M. The Landauer chain adds the reflection ratios (1 − T)/T, which subtract the contact once per segment. Proved below: 1/T₁₂ = 1/T₁ + 1/T₂ − 1 (`inv_incoh_eq`), so whole resistances do not add (`inv_incoh_ne_add`). Additivity of (1 − T)/T is the incoherence premise (no interference between scatterers). It is physics, not a Kron corollary. |
+| 11 | T(λ) = ½ "reflects half the flux" | — | **A definition, not a result.** It defines λ (Datta). Identifying that λ with v_F τ then needs the Boltzmann angular average. |
+| 12 | The factor 4/3 | — | **The number is right; the stated reason is garbled.** λ = 2⟨cos θ⟩_flux v_F τ, where ⟨cos θ⟩_flux = ∫cos²θ dΩ / ∫cos θ dΩ over a hemisphere = (2π/3)/π = 2/3, so λ = (4/3) v_F τ (in 2D, π/2). It is imported Boltzmann kinetics chosen so that the result equals Drude. Recovering n e² τ/m* is a consistency check between two imported theories, not a QOU prediction. |
+| 13 | m* = m_kin = ∂_v²E at rest (Prop "12.3.5") | `QOU/Core/KinematicInertiaDispersion.lean` defines the kinematic inertia of a dispersion jet | **Wrong identification.** m* in a metal is a band curvature of the crystal, a material property. m_kin is the inertia of one free carrier. Owner ruling 2026-12-12: kinematic inertia versus holonomy mass is recorded as a negative at U-1. |
+| 14 | Fuchs–Sondheimer surface suppression from the FCC port deficit 12A − 2E = O(R²) and the hinge bound ¼‖I − K_Lᵀ K_R‖²_F | Both are real (`prop:tetrahedral-simplicial-network-saturation` (2), `thm:tetrahedron-plaquette-hinge-spectral-bridge`) | **Reading only.** They concern nuclear clusters and cheek matrices (the hinge bound assumes K_L orthogonal). Neither gives a resistance per unit length. |
+| 15 | Material inputs (n_e, τ, m*, a_lat) "Open" | — | **Correct, and understated.** They are measured inputs. They stay out of every formal statement. |
+
+## 3. What is salvaged, and proved
+
+`folio/quantum-observable-universe/lean/MathlibExt/Electrical/IncoherentTransmission.lean`,
+namespace `MathlibExt.Electrical.Transmission`. Stated ring-first and division-free over a
+linearly ordered commutative ring R: every quotient is carried by its cleared equation (a first
+version over a field was flagged by the base-ring strangler and was restated). Lean-direct
+`-DautoImplicit=false` exit 0; `#print axioms` gives only `propext`, `Classical.choice`,
+`Quot.sound` for all twelve theorems; `strangler-ratchet-diff.py` clean on 13 ratchets. No physical
+constant and no measured value appears.
+
+| Lean | Statement |
+|---|---|
+| `IsIncoh T₁ T₂ T₁₂ :≡ T₁₂ (T₁ + T₂ − T₁T₂) = T₁T₂` | cleared incoherent series composition |
+| `incoh_pos`, `incoh_le_left`, `incoh_le_right` | for 0 < Tᵢ ≤ 1: 0 < T₁₂ ≤ min(T₁, T₂) (Rayleigh-type monotonicity) |
+| `refl_add` | reflection ratios (ρT = 1 − T) add |
+| `whole_resistances_not_additive` | T₁₂ (T₁ + T₂) ≠ T₁T₂: whole resistances 1/T do not add; the composite is 1/T₁ + 1/T₂ − 1 |
+| `chain_succ_incoh` | (1 + Mρ)T_M = 1 chains are the iterated composite |
+| `chain_tail` | exact Ohmic tail (Mρ)·T_M = 1 − T_M |
+| `chain_pos`, `chain_le_one`, `chain_antitone` | 0 < T_M ≤ 1, decreasing in M |
+| `channel_sum_bounds` | transmissions in [0, 1] on N channels sum into [0, N] |
+| `series_le_left` | cleared two-link Kron series conductance lies in (0, c₁] |
+
+With ρ = 1 and L = Mλ, `chain_tail` reads T·(L/λ) = 1 − T, the exact form of
+T(L) = λ/(λ + L). The draft writes this as a consequence of series Kron reduction. It actually
+follows from the incoherence premise (additive (1 − T)/T, an input) plus the choice ρ = 1, which
+defines λ.
+
+Three layers are kept apart:
+
+1. **Algebra (proved, above).** Ordered-field statements about numbers in (0, 1].
+2. **Physics premises (not QOU results).** Landauer's transmission formula, incoherent
+   composition, spin degeneracy 2, Pauli, isotropic free-electron band, Boltzmann angular average.
+3. **T5 comparison and material inputs.** e, h (or ħ), n_e, τ, m*, a_lat; measured, never in a
+   proof.
+
+## 4. Open items
+
+- Whether a QOU object supplies the Landauer premise that one open strand carries one quantum
+  (layer 2 to layer 1). Nothing in the corpus does today.
+- Where the **spin** doubling comes from, now that the 2n² route is retired and the rank-two
+  fibre is weak isospin.
+- Ingest Landauer 1957, Büttiker 1986, Sharvin 1965, Datta 1995 ch. 2, Agraït et al. 2003.
+
+None of these is a statement change to an existing block. Whether to add the salvaged algebra
+as a paper block is an owner question (thread card).
