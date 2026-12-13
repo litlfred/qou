@@ -3,7 +3,7 @@
  "owner": "2026-12-12 Matrix to End",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "type": 33316,
+  "type": 33288,
   "literal": 1968
  },
  "files": {
@@ -2504,7 +2504,7 @@
    "type": 5
   },
   "lean/QOU/MassTheory/DeltaNPMatrixIdentity.lean": {
-   "type": 32
+   "type": 26
   },
   "lean/QOU/MassTheory/DiagonalInsertionExpansionCommRing.lean": {
    "type": 13,
@@ -2583,7 +2583,7 @@
    "literal": 2
   },
   "lean/QOU/MassTheory/HeckePairTraces.lean": {
-   "type": 44
+   "type": 35
   },
   "lean/QOU/MassTheory/HeckeRep.lean": {
    "type": 23
@@ -2593,7 +2593,7 @@
    "literal": 5
   },
   "lean/QOU/MassTheory/HeckeTransport.lean": {
-   "type": 26
+   "type": 13
   },
   "lean/QOU/MassTheory/HoefsmitOrth42.lean": {
    "type": 16,
