@@ -31,3 +31,9 @@ Requested by the owner (15:42Z "attack options?", "try.... and 1/4 => photon con
 - B1 (¼ and the photon wirings): test whether ¼ is "one wiring of four" or the degree ratio 3/12. Prediction: it is the degree ratio (proved port count); the wiring reading can only restate `BulkBondPortHalving` (K₄ bond = 4 wirings, bulk bond = a conjugate pair), it cannot derive it.
 - B2 (Gibbs / KMS, PR 12539): prediction: classical limit 3/8, so it cannot be the q-version of ½; tr(E) → ½. Scores cannot separate them (expect TL1 = the D1 decoy row of 12539 exactly).
 - B3 (Jones–Wenzl): prediction: tr(E/[2]) = 1/[2]² (→ ¼ at q = 1), so the port-count ¼ and the bulk ½ differ by exactly the loop value [2]. Lean, ring-level.
+
+## Addendum C, 16:20Z (owner chose "A B C"): photon wiring count test, before any computation
+Hypothesis W: a bond's share is (number of photon wirings it carries)/4, the four wirings σ₀σ₁⁻¹, σ₁σ₀⁻¹, σ₀⁻¹σ₁, σ₁⁻¹σ₀ (one B₃ class, Klein-four action; PR 14123). Then every share is in {0, ¼, ½, ¾, 1}.
+- W1 (Lean, exact): the proved occupancy min(1, 3/d) equals k/4 for a natural k exactly when d ≤ 3 or d divides 12. So W is compatible with the occupancy only on degrees 1, 2, 3, 4, 6, 12.
+- W2 (count, evaluator complexes A = 2..208 as built by `TetrahedralSimplicialEvaluator.complex_for_a`): prediction: site degrees 5, 7, 8, 9, 10, 11 occur in the evaluator's complexes for most A ≥ 13, so W contradicts the occupancy on real complexes. Reported: the fraction of bond-ends at a degree not dividing 12, per A band.
+- Interpretation fixed now: if W2 holds, the ¼ at degree 12 is the degree ratio 3/12 and its equality with one wiring of four is a coincidence (scope a for W as an occupancy rule). W can still restate BulkBondPortHalving only at degree 12; that is not a derivation.
