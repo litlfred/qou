@@ -73,4 +73,14 @@ theorem qSymbol_ne_zero_on_circle {q : ℝ} (hq : 1 < q) {z : ℂ} (hz : ‖z‖
     abs_of_pos (by linarith)] at hn
   nlinarith
 
+/-- On the circle `z = c + i s`, `z⁻¹ = c - i s`, the weighted symbol times `-i` is
+    `(q + q⁻¹) s - i (q - q⁻¹) c`. Up to the factor `2` this is the Bessho-Sato model
+    `sin k + i γ cos k` with `γ = -(q - q⁻¹)/(q + q⁻¹)`: real part `(q + q⁻¹) sin k`,
+    imaginary part `-(q - q⁻¹) cos k`. At `q = q⁻¹` it is Hermitian. -/
+theorem qSymbol_trig (q qi c s : ℂ) :
+    -Complex.I * qSymbol q qi (c + s * Complex.I) (c - s * Complex.I) =
+      (q + qi) * s - Complex.I * ((q - qi) * c) := by
+  unfold qSymbol
+  linear_combination (-(q + qi) * s) * Complex.I_sq
+
 end QOU.Units.QHoppingPointGap
