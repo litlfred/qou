@@ -7,7 +7,7 @@ priority: high
 tags:
     - sm-closure
 created_at: 2026-12-13T12:23:32Z
-updated_at: 2026-12-13T12:31:26Z
+updated_at: 2026-12-13T12:40:53Z
 parent: qou-4iop
 ---
 
@@ -25,3 +25,6 @@ thread "Settle weak carrier and EM exponent" (https://claude.ai/code/project/cha
 
 ## Source
 PR 14055 §3b, §7 C6; PR 14062 §3c. Epic qou-4iop, milestone qou-htfv.
+
+## Note 2026-12-13T12:40:53Z (thread "Derive Higgs prefactor", issue #14072)
+Already claimed by thread "Settle weak carrier and EM exponent"; not double-claimed. Input for it: the EW tree N_v^tree = q*([2]/2)*[4][6][8] is symmetric in the three exponents, so the W/Z/H assignment of T(2,4), T(2,6), T(2,8) does not enter v_weak; {4,6,8} is forced given N12; only the leading q^1 is a selected integer (computations/standard_model/higgs_prefactor_ew_tree/). No instance of EWHiggsTorusLinkTriplet can be extracted from v_weak.
